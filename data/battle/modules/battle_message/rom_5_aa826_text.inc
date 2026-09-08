@@ -1,20 +1,19 @@
 	@ src/battle_message.c:499 battle_message_line_499
-	.globl gText_Rom_5AA826
+	.globl gBattleStringJP_PKMNSXPREVENTSFLINCHING
 	.globl gBattleStringJP_PKMNSXPREVENTSFLINCHING
 gBattleStringJP_PKMNSXPREVENTSFLINCHING: @ STRINGID STRINGID_PKMNSXPREVENTSFLINCHING semantic alias; opaque base retained
-gText_Rom_5AA826: @ 0x085AA826
 	.globl gBattleStringJP_PKMNSXPREVENTSYSZ
-	.set gBattleStringJP_PKMNSXPREVENTSYSZ, gText_Rom_5AA826 + 0xF @ STRINGID STRINGID_PKMNSXPREVENTSYSZ; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXPREVENTSYSZ, gBattleStringJP_PKMNSXPREVENTSFLINCHING + 0xF @ STRINGID STRINGID_PKMNSXPREVENTSYSZ; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSXCUREDITSYPROBLEM
-	.set gBattleStringJP_PKMNSXCUREDITSYPROBLEM, gText_Rom_5AA826 + 0x25 @ STRINGID STRINGID_PKMNSXCUREDITSYPROBLEM; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXCUREDITSYPROBLEM, gBattleStringJP_PKMNSXPREVENTSFLINCHING + 0x25 @ STRINGID STRINGID_PKMNSXCUREDITSYPROBLEM; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSXHADNOEFFECTONY
-	.set gBattleStringJP_PKMNSXHADNOEFFECTONY, gText_Rom_5AA826 + 0x37 @ STRINGID STRINGID_PKMNSXHADNOEFFECTONY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXHADNOEFFECTONY, gBattleStringJP_PKMNSXPREVENTSFLINCHING + 0x37 @ STRINGID STRINGID_PKMNSXHADNOEFFECTONY; non-emitting semantic alias
 	.string "{B_EFF_NAME_WITH_PREFIX}は {B_EFF_ABILITY}で\nひるまない!{EOS}"
-	.if (. - gText_Rom_5AA826) > 0xf
-	.error "gText_Rom_5AA826 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNSXPREVENTSFLINCHING) > 0xf
+	.error "gBattleStringJP_PKMNSXPREVENTSFLINCHING may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA826) < 0xf
-	.space 0xf - (. - gText_Rom_5AA826)
+	.if (. - gBattleStringJP_PKMNSXPREVENTSFLINCHING) < 0xf
+	.space 0xf - (. - gBattleStringJP_PKMNSXPREVENTSFLINCHING)
 	.endif
 	@ analyzed canonical ROM range 0x085AA835-0x085AA86B
 	@ structured u8 payload; no safe higher-level semantic type was provable

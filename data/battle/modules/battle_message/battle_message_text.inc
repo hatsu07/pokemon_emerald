@@ -33,18 +33,17 @@ gBattleStringJP_TRYTOLEARNMOVE3: @ 0x085A96A8
 	.endif
 
 	@ src/battle_message.c:200 battle_message_line_200
-	.globl gText_Rom_5A96C3
+	.globl gBattleStringJP_PKMNFORGOTMOVE
 	.globl gBattleStringJP_PKMNFORGOTMOVE
 gBattleStringJP_PKMNFORGOTMOVE: @ STRINGID STRINGID_PKMNFORGOTMOVE semantic alias; opaque base retained
-gText_Rom_5A96C3: @ 0x085A96C3
 	.globl gBattleStringJP_STOPLEARNINGMOVE
-	.set gBattleStringJP_STOPLEARNINGMOVE, gText_Rom_5A96C3 + 0x1B @ STRINGID STRINGID_STOPLEARNINGMOVE; non-emitting semantic alias
+	.set gBattleStringJP_STOPLEARNINGMOVE, gBattleStringJP_PKMNFORGOTMOVE + 0x1B @ STRINGID STRINGID_STOPLEARNINGMOVE; non-emitting semantic alias
 	.string "{B_BUFF1}は {B_BUFF2}の\nつかいかたを きれいに わすれた!\p{EOS}"
-	.if (. - gText_Rom_5A96C3) > 0x1b
-	.error "gText_Rom_5A96C3 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNFORGOTMOVE) > 0x1b
+	.error "gBattleStringJP_PKMNFORGOTMOVE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A96C3) < 0x1b
-	.space 0x1b - (. - gText_Rom_5A96C3)
+	.if (. - gBattleStringJP_PKMNFORGOTMOVE) < 0x1b
+	.space 0x1b - (. - gBattleStringJP_PKMNFORGOTMOVE)
 	.endif
 	@ analyzed canonical ROM range 0x085A96DE-0x085A96F2
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -73,26 +72,25 @@ gBattleStringJP_DIDNOTLEARNMOVE: @ 0x085A96FC
 	.endif
 
 	@ src/battle_message.c:491 battle_message_line_491
-	.globl gText_Rom_5A9711
+	.globl gBattleStringJP_USENEXTPKMN
 	.globl gBattleStringJP_USENEXTPKMN
 gBattleStringJP_USENEXTPKMN: @ STRINGID STRINGID_USENEXTPKMN semantic alias; opaque base retained
-gText_Rom_5A9711: @ 0x085A9711
 	.globl gBattleStringJP_ATTACKMISSED
-	.set gBattleStringJP_ATTACKMISSED, gText_Rom_5A9711 + 0x12 @ STRINGID STRINGID_ATTACKMISSED; non-emitting semantic alias
+	.set gBattleStringJP_ATTACKMISSED, gBattleStringJP_USENEXTPKMN + 0x12 @ STRINGID STRINGID_ATTACKMISSED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNPROTECTEDITSELF
-	.set gBattleStringJP_PKMNPROTECTEDITSELF, gText_Rom_5A9711 + 0x26 @ STRINGID STRINGID_PKMNPROTECTEDITSELF; non-emitting semantic alias
+	.set gBattleStringJP_PKMNPROTECTEDITSELF, gBattleStringJP_USENEXTPKMN + 0x26 @ STRINGID STRINGID_PKMNPROTECTEDITSELF; non-emitting semantic alias
 	.globl gBattleStringJP_AVOIDEDDAMAGE
-	.set gBattleStringJP_AVOIDEDDAMAGE, gText_Rom_5A9711 + 0x3A @ STRINGID STRINGID_AVOIDEDDAMAGE; non-emitting semantic alias
+	.set gBattleStringJP_AVOIDEDDAMAGE, gBattleStringJP_USENEXTPKMN + 0x3A @ STRINGID STRINGID_AVOIDEDDAMAGE; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNMAKESGROUNDMISS
-	.set gBattleStringJP_PKMNMAKESGROUNDMISS, gText_Rom_5A9711 + 0x4E @ STRINGID STRINGID_PKMNMAKESGROUNDMISS; non-emitting semantic alias
+	.set gBattleStringJP_PKMNMAKESGROUNDMISS, gBattleStringJP_USENEXTPKMN + 0x4E @ STRINGID STRINGID_PKMNMAKESGROUNDMISS; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNAVOIDEDATTACK
-	.set gBattleStringJP_PKMNAVOIDEDATTACK, gText_Rom_5A9711 + 0x69 @ STRINGID STRINGID_PKMNAVOIDEDATTACK; non-emitting semantic alias
+	.set gBattleStringJP_PKMNAVOIDEDATTACK, gBattleStringJP_USENEXTPKMN + 0x69 @ STRINGID STRINGID_PKMNAVOIDEDATTACK; non-emitting semantic alias
 	.string "つぎの ポケモンを つかいますか?{EOS}"
-	.if (. - gText_Rom_5A9711) > 0x12
-	.error "gText_Rom_5A9711 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_USENEXTPKMN) > 0x12
+	.error "gBattleStringJP_USENEXTPKMN may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9711) < 0x12
-	.space 0x12 - (. - gText_Rom_5A9711)
+	.if (. - gBattleStringJP_USENEXTPKMN) < 0x12
+	.space 0x12 - (. - gBattleStringJP_USENEXTPKMN)
 	.endif
 	@ analyzed canonical ROM range 0x085A9723-0x085A9782
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -115,20 +113,19 @@ gBattleStringJP_PLAYERGOTMONEY: @ 0x085A97B2
 	.endif
 
 	@ src/battle_message.c:209 battle_message_line_209
-	.globl gText_Rom_5A97CB
+	.globl gBattleStringJP_PLAYERWHITEOUT
 	.globl gBattleStringJP_PLAYERWHITEOUT
 gBattleStringJP_PLAYERWHITEOUT: @ STRINGID STRINGID_PLAYERWHITEOUT semantic alias; opaque base retained
-gText_Rom_5A97CB: @ 0x085A97CB
 	.globl gBattleStringJP_PLAYERWHITEOUT2
-	.set gBattleStringJP_PLAYERWHITEOUT2, gText_Rom_5A97CB + 0x1C @ STRINGID STRINGID_PLAYERWHITEOUT2; non-emitting semantic alias
+	.set gBattleStringJP_PLAYERWHITEOUT2, gBattleStringJP_PLAYERWHITEOUT + 0x1C @ STRINGID STRINGID_PLAYERWHITEOUT2; non-emitting semantic alias
 	.globl gBattleStringJP_PREVENTSESCAPE
-	.set gBattleStringJP_PREVENTSESCAPE, gText_Rom_5A97CB + 0x33 @ STRINGID STRINGID_PREVENTSESCAPE; non-emitting semantic alias
+	.set gBattleStringJP_PREVENTSESCAPE, gBattleStringJP_PLAYERWHITEOUT + 0x33 @ STRINGID STRINGID_PREVENTSESCAPE; non-emitting semantic alias
 	.string "{B_PLAYER_NAME}の てもとには\nたたかえる ポケモンが いない!\p{EOS}"
-	.if (. - gText_Rom_5A97CB) > 0x1c
-	.error "gText_Rom_5A97CB may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PLAYERWHITEOUT) > 0x1c
+	.error "gBattleStringJP_PLAYERWHITEOUT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A97CB) < 0x1c
-	.space 0x1c - (. - gText_Rom_5A97CB)
+	.if (. - gBattleStringJP_PLAYERWHITEOUT) < 0x1c
+	.space 0x1c - (. - gBattleStringJP_PLAYERWHITEOUT)
 	.endif
 	@ analyzed canonical ROM range 0x085A97E7-0x085A9805
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -145,18 +142,17 @@ gText_Rom_5A9806: @ 0x085A9806
 	.endif
 
 	@ src/battle_message.c:432 battle_message_line_432
-	.globl gText_Rom_5A980F
+	.globl gBattleStringJP_CANTESCAPE2
 	.globl gBattleStringJP_CANTESCAPE2
 gBattleStringJP_CANTESCAPE2: @ STRINGID STRINGID_CANTESCAPE2 semantic alias; opaque base retained
-gText_Rom_5A980F: @ 0x085A980F
 	.globl gBattleStringJP_ATTACKERCANTESCAPE
-	.set gBattleStringJP_ATTACKERCANTESCAPE, gText_Rom_5A980F + 0x9 @ STRINGID STRINGID_ATTACKERCANTESCAPE; non-emitting semantic alias
+	.set gBattleStringJP_ATTACKERCANTESCAPE, gBattleStringJP_CANTESCAPE2 + 0x9 @ STRINGID STRINGID_ATTACKERCANTESCAPE; non-emitting semantic alias
 	.string "にげられない！\p{EOS}"
-	.if (. - gText_Rom_5A980F) > 0x9
-	.error "gText_Rom_5A980F may not grow beyond its original slot"
+	.if (. - gBattleStringJP_CANTESCAPE2) > 0x9
+	.error "gBattleStringJP_CANTESCAPE2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A980F) < 0x9
-	.space 0x9 - (. - gText_Rom_5A980F)
+	.if (. - gBattleStringJP_CANTESCAPE2) < 0x9
+	.space 0x9 - (. - gBattleStringJP_CANTESCAPE2)
 	.endif
 	@ Decoded text from ROM range: offset=0x5A9818, size=0xC
 	.string "{B_ATK_NAME_WITH_PREFIX}は　にげられない！{EOS}"
@@ -173,20 +169,19 @@ gBattleStringJP_HITXTIMES: @ 0x085A9824
 	.endif
 
 	@ src/battle_message.c:215 battle_message_line_215
-	.globl gText_Rom_5A982F
+	.globl gBattleStringJP_PKMNFELLASLEEP
 	.globl gBattleStringJP_PKMNFELLASLEEP
 gBattleStringJP_PKMNFELLASLEEP: @ STRINGID STRINGID_PKMNFELLASLEEP semantic alias; opaque base retained
-gText_Rom_5A982F: @ 0x085A982F
 	.globl gBattleStringJP_PKMNMADESLEEP
-	.set gBattleStringJP_PKMNMADESLEEP, gText_Rom_5A982F + 0xE @ STRINGID STRINGID_PKMNMADESLEEP; non-emitting semantic alias
+	.set gBattleStringJP_PKMNMADESLEEP, gBattleStringJP_PKMNFELLASLEEP + 0xE @ STRINGID STRINGID_PKMNMADESLEEP; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNALREADYASLEEP
-	.set gBattleStringJP_PKMNALREADYASLEEP, gText_Rom_5A982F + 0x24 @ STRINGID STRINGID_PKMNALREADYASLEEP; non-emitting semantic alias
+	.set gBattleStringJP_PKMNALREADYASLEEP, gBattleStringJP_PKMNFELLASLEEP + 0x24 @ STRINGID STRINGID_PKMNALREADYASLEEP; non-emitting semantic alias
 	.string "{B_EFF_NAME_WITH_PREFIX}は\nねむってしまった！{EOS}"
-	.if (. - gText_Rom_5A982F) > 0xe
-	.error "gText_Rom_5A982F may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNFELLASLEEP) > 0xe
+	.error "gBattleStringJP_PKMNFELLASLEEP may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A982F) < 0xe
-	.space 0xe - (. - gText_Rom_5A982F)
+	.if (. - gBattleStringJP_PKMNFELLASLEEP) < 0xe
+	.space 0xe - (. - gBattleStringJP_PKMNFELLASLEEP)
 	.endif
 	@ analyzed canonical ROM range 0x085A983D-0x085A985D
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -195,20 +190,19 @@ gText_Rom_5A982F: @ 0x085A982F
 	.byte 0x50
 .elseif .L__inc_fragment_select_d31dea23abe1 == 4
 	@ src/battle_message.c:224 battle_message_line_224
-	.globl gText_Rom_5A98D7
+	.globl gBattleStringJP_PKMNENERGYDRAINED
 	.globl gBattleStringJP_PKMNENERGYDRAINED
 gBattleStringJP_PKMNENERGYDRAINED: @ STRINGID STRINGID_PKMNENERGYDRAINED semantic alias; opaque base retained
-gText_Rom_5A98D7: @ 0x085A98D7
 	.globl gBattleStringJP_PKMNWASBURNED
-	.set gBattleStringJP_PKMNWASBURNED, gText_Rom_5A98D7 + 0x13 @ STRINGID STRINGID_PKMNWASBURNED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNWASBURNED, gBattleStringJP_PKMNENERGYDRAINED + 0x13 @ STRINGID STRINGID_PKMNWASBURNED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNBURNEDBY
-	.set gBattleStringJP_PKMNBURNEDBY, gText_Rom_5A98D7 + 0x20 @ STRINGID STRINGID_PKMNBURNEDBY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNBURNEDBY, gBattleStringJP_PKMNENERGYDRAINED + 0x20 @ STRINGID STRINGID_PKMNBURNEDBY; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}から\nたいりょくを すいとった!{EOS}"
-	.if (. - gText_Rom_5A98D7) > 0x13
-	.error "gText_Rom_5A98D7 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNENERGYDRAINED) > 0x13
+	.error "gBattleStringJP_PKMNENERGYDRAINED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A98D7) < 0x13
-	.space 0x13 - (. - gText_Rom_5A98D7)
+	.if (. - gBattleStringJP_PKMNENERGYDRAINED) < 0x13
+	.space 0x13 - (. - gBattleStringJP_PKMNENERGYDRAINED)
 	.endif
 	@ analyzed canonical ROM range 0x085A98EA-0x085A990B
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -240,74 +234,70 @@ gText_Rom_5A9931: @ 0x085A9931
 	.endif
 
 	@ src/battle_message.c:228 battle_message_line_228
-	.globl gText_Rom_5A9935
+	.globl gBattleStringJP_PKMNWASFROZEN
 	.globl gBattleStringJP_PKMNWASFROZEN
 gBattleStringJP_PKMNWASFROZEN: @ STRINGID STRINGID_PKMNWASFROZEN semantic alias; opaque base retained
-gText_Rom_5A9935: @ 0x085A9935
 	.globl gBattleStringJP_PKMNFROZENBY
-	.set gBattleStringJP_PKMNFROZENBY, gText_Rom_5A9935 + 0xF @ STRINGID STRINGID_PKMNFROZENBY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNFROZENBY, gBattleStringJP_PKMNWASFROZEN + 0xF @ STRINGID STRINGID_PKMNFROZENBY; non-emitting semantic alias
 	.string "{B_EFF_NAME_WITH_PREFIX}は\nこおりづけになった!{EOS}"
-	.if (. - gText_Rom_5A9935) > 0xf
-	.error "gText_Rom_5A9935 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNWASFROZEN) > 0xf
+	.error "gBattleStringJP_PKMNWASFROZEN may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9935) < 0xf
-	.space 0xf - (. - gText_Rom_5A9935)
+	.if (. - gBattleStringJP_PKMNWASFROZEN) < 0xf
+	.space 0xf - (. - gBattleStringJP_PKMNWASFROZEN)
 	.endif
 	@ analyzed canonical ROM range 0x085A9944-0x085A995A
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0xFD, 0x11, 0x1A, 0x00, 0x0A, 0x05, 0x28, 0x43
 	.byte 0x09, 0x16, 0x15, 0x50, 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5A995B
+	.globl gBattleStringJP_PKMNISFROZEN
 	.globl gBattleStringJP_PKMNISFROZEN
 gBattleStringJP_PKMNISFROZEN: @ STRINGID STRINGID_PKMNISFROZEN semantic alias; opaque base retained
-gText_Rom_5A995B: @ 0x085A995B
 	.globl gBattleStringJP_PKMNWASDEFROSTED
-	.set gBattleStringJP_PKMNWASDEFROSTED, gText_Rom_5A995B + 0x15 @ STRINGID STRINGID_PKMNWASDEFROSTED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNWASDEFROSTED, gBattleStringJP_PKMNISFROZEN + 0x15 @ STRINGID STRINGID_PKMNWASDEFROSTED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNWASDEFROSTED2
-	.set gBattleStringJP_PKMNWASDEFROSTED2, gText_Rom_5A995B + 0x23 @ STRINGID STRINGID_PKMNWASDEFROSTED2; non-emitting semantic alias
+	.set gBattleStringJP_PKMNWASDEFROSTED2, gBattleStringJP_PKMNISFROZEN + 0x23 @ STRINGID STRINGID_PKMNWASDEFROSTED2; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNWASDEFROSTEDBY
-	.set gBattleStringJP_PKMNWASDEFROSTEDBY, gText_Rom_5A995B + 0x31 @ STRINGID STRINGID_PKMNWASDEFROSTEDBY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNWASDEFROSTEDBY, gBattleStringJP_PKMNISFROZEN + 0x31 @ STRINGID STRINGID_PKMNWASDEFROSTEDBY; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nこおって しまって うごかない!{EOS}"
-	.if (. - gText_Rom_5A995B) > 0x15
-	.error "gText_Rom_5A995B may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNISFROZEN) > 0x15
+	.error "gBattleStringJP_PKMNISFROZEN may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A995B) < 0x15
-	.space 0x15 - (. - gText_Rom_5A995B)
+	.if (. - gBattleStringJP_PKMNISFROZEN) < 0x15
+	.space 0x15 - (. - gBattleStringJP_PKMNISFROZEN)
 	.endif
 	@ analyzed canonical ROM range 0x085A9970-0x085A999D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x10, 0x19, 0xFE, 0x0A, 0x05, 0x28, 0x37, 0x00, 0x14, 0x09, 0x10, 0xAB, 0xFF, 0xFD, 0x0F
 	.byte 0x19, 0xFE, 0x0A, 0x05, 0x28, 0x37, 0x00, 0x14, 0x09, 0x10, 0xAB, 0xFF, 0xFD, 0x0F, 0x19, 0x00
 	.byte 0x0A, 0x05, 0x28, 0x37, 0xFE, 0xFD, 0x14, 0x44, 0x00, 0x14, 0x09, 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5A999E
+	.globl gBattleStringJP_PKMNWASPARALYZED
 	.globl gBattleStringJP_PKMNWASPARALYZED
 gBattleStringJP_PKMNWASPARALYZED: @ STRINGID STRINGID_PKMNWASPARALYZED semantic alias; opaque base retained
-gText_Rom_5A999E: @ 0x085A999E
 	.globl gBattleStringJP_PKMNWASPARALYZEDBY
-	.set gBattleStringJP_PKMNWASPARALYZEDBY, gText_Rom_5A999E + 0x16 @ STRINGID STRINGID_PKMNWASPARALYZEDBY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNWASPARALYZEDBY, gBattleStringJP_PKMNWASPARALYZED + 0x16 @ STRINGID STRINGID_PKMNWASPARALYZEDBY; non-emitting semantic alias
 	.string "{B_EFF_NAME_WITH_PREFIX}は まひして\nわざが でにくくなった!{EOS}"
-	.if (. - gText_Rom_5A999E) > 0x16
-	.error "gText_Rom_5A999E may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNWASPARALYZED) > 0x16
+	.error "gBattleStringJP_PKMNWASPARALYZED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A999E) < 0x16
-	.space 0x16 - (. - gText_Rom_5A999E)
+	.if (. - gBattleStringJP_PKMNWASPARALYZED) < 0x16
+	.space 0x16 - (. - gBattleStringJP_PKMNWASPARALYZED)
 	.endif
 	@ analyzed canonical ROM range 0x085A99B4-0x085A99D1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x11, 0x1A, 0xFE, 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFA, 0x1F, 0x1B, 0x0C, 0x13
 	.byte 0x00, 0x2C, 0x3C, 0x37, 0x00, 0x44, 0x16, 0x08, 0x08, 0x15, 0x50, 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5A99D2
+	.globl gBattleStringJP_PKMNISPARALYZED
 	.globl gBattleStringJP_PKMNISPARALYZED
 gBattleStringJP_PKMNISPARALYZED: @ STRINGID STRINGID_PKMNISPARALYZED semantic alias; opaque base retained
-gText_Rom_5A99D2: @ 0x085A99D2
 	.globl gBattleStringJP_PKMNISALREADYPARALYZED
-	.set gBattleStringJP_PKMNISALREADYPARALYZED, gText_Rom_5A99D2 + 0x14 @ STRINGID STRINGID_PKMNISALREADYPARALYZED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNISALREADYPARALYZED, gBattleStringJP_PKMNISPARALYZED + 0x14 @ STRINGID STRINGID_PKMNISALREADYPARALYZED; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nからだが しびれて うごけない{EOS}"
-	.if (. - gText_Rom_5A99D2) > 0x14
-	.error "gText_Rom_5A99D2 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNISPARALYZED) > 0x14
+	.error "gBattleStringJP_PKMNISPARALYZED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A99D2) < 0x14
-	.space 0x14 - (. - gText_Rom_5A99D2)
+	.if (. - gBattleStringJP_PKMNISPARALYZED) < 0x14
+	.space 0x14 - (. - gBattleStringJP_PKMNISPARALYZED)
 	.endif
 	@ analyzed canonical ROM range 0x085A99E6-0x085A99F0
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -325,26 +315,25 @@ gText_Rom_5A99F1: @ 0x085A99F1
 	.endif
 
 	@ src/battle_message.c:237 battle_message_line_237
-	.globl gText_Rom_5A99F5
+	.globl gBattleStringJP_PKMNHEALEDPARALYSIS
 	.globl gBattleStringJP_PKMNHEALEDPARALYSIS
 gBattleStringJP_PKMNHEALEDPARALYSIS: @ STRINGID STRINGID_PKMNHEALEDPARALYSIS semantic alias; opaque base retained
-gText_Rom_5A99F5: @ 0x085A99F5
 	.globl gBattleStringJP_PKMNDREAMEATEN
-	.set gBattleStringJP_PKMNDREAMEATEN, gText_Rom_5A99F5 + 0xE @ STRINGID STRINGID_PKMNDREAMEATEN; non-emitting semantic alias
+	.set gBattleStringJP_PKMNDREAMEATEN, gBattleStringJP_PKMNHEALEDPARALYSIS + 0xE @ STRINGID STRINGID_PKMNDREAMEATEN; non-emitting semantic alias
 	.globl gBattleStringJP_STATSWONTINCREASE
-	.set gBattleStringJP_STATSWONTINCREASE, gText_Rom_5A99F5 + 0x1B @ STRINGID STRINGID_STATSWONTINCREASE; non-emitting semantic alias
+	.set gBattleStringJP_STATSWONTINCREASE, gBattleStringJP_PKMNHEALEDPARALYSIS + 0x1B @ STRINGID STRINGID_STATSWONTINCREASE; non-emitting semantic alias
 	.globl gBattleStringJP_STATSWONTDECREASE
-	.set gBattleStringJP_STATSWONTDECREASE, gText_Rom_5A99F5 + 0x2C @ STRINGID STRINGID_STATSWONTDECREASE; non-emitting semantic alias
+	.set gBattleStringJP_STATSWONTDECREASE, gBattleStringJP_PKMNHEALEDPARALYSIS + 0x2C @ STRINGID STRINGID_STATSWONTDECREASE; non-emitting semantic alias
 	.globl gBattleStringJP_TEAMSTOPPEDWORKING
-	.set gBattleStringJP_TEAMSTOPPEDWORKING, gText_Rom_5A99F5 + 0x3D @ STRINGID STRINGID_TEAMSTOPPEDWORKING; non-emitting semantic alias
+	.set gBattleStringJP_TEAMSTOPPEDWORKING, gBattleStringJP_PKMNHEALEDPARALYSIS + 0x3D @ STRINGID STRINGID_TEAMSTOPPEDWORKING; non-emitting semantic alias
 	.globl gBattleStringJP_FOESTOPPEDWORKING
-	.set gBattleStringJP_FOESTOPPEDWORKING, gText_Rom_5A99F5 + 0x50 @ STRINGID STRINGID_FOESTOPPEDWORKING; non-emitting semantic alias
+	.set gBattleStringJP_FOESTOPPEDWORKING, gBattleStringJP_PKMNHEALEDPARALYSIS + 0x50 @ STRINGID STRINGID_FOESTOPPEDWORKING; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}の\nまひが なおった!{EOS}"
-	.if (. - gText_Rom_5A99F5) > 0xe
-	.error "gText_Rom_5A99F5 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNHEALEDPARALYSIS) > 0xe
+	.error "gBattleStringJP_PKMNHEALEDPARALYSIS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A99F5) < 0xe
-	.space 0xe - (. - gText_Rom_5A99F5)
+	.if (. - gBattleStringJP_PKMNHEALEDPARALYSIS) < 0xe
+	.space 0xe - (. - gBattleStringJP_PKMNHEALEDPARALYSIS)
 	.endif
 	@ analyzed canonical ROM range 0x085A9A03-0x085A9A57
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -388,17 +377,16 @@ gBattleStringJP_PKMNWASCONFUSED: @ 0x085A9A75
 
 	@ src/battle_message.c:243 battle_message_line_243
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5A9A81
+	.globl gBattleStringJP_PKMNALREADYCONFUSED
 	.globl gBattleStringJP_PKMNALREADYCONFUSED
 gBattleStringJP_PKMNALREADYCONFUSED: @ STRINGID STRINGID_PKMNALREADYCONFUSED semantic alias; opaque base retained
-gText_Rom_5A9A81: @ 0x085A9A81
 	.globl gBattleStringJP_PKMNFELLINLOVE
-	.set gBattleStringJP_PKMNFELLINLOVE, gText_Rom_5A9A81 + 0x12 @ STRINGID STRINGID_PKMNFELLINLOVE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNFELLINLOVE, gBattleStringJP_PKMNALREADYCONFUSED + 0x12 @ STRINGID STRINGID_PKMNFELLINLOVE; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNINLOVE
-	.set gBattleStringJP_PKMNINLOVE, gText_Rom_5A9A81 + 0x21 @ STRINGID STRINGID_PKMNINLOVE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNINLOVE, gBattleStringJP_PKMNALREADYCONFUSED + 0x21 @ STRINGID STRINGID_PKMNINLOVE; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}は\nすでに こんらん している{EOS}"
-	.if (. - gText_Rom_5A9A81) != 0x12
-	.error "gText_Rom_5A9A81 must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNALREADYCONFUSED) != 0x12
+	.error "gBattleStringJP_PKMNALREADYCONFUSED must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5A9A93, size=0x1E
 	.byte 0xFD, 0x10, 0x1A, 0xFE, 0x72, 0x7B, 0x72, 0x7B, 0x16, 0x00, 0x15, 0x50, 0x10, 0xAB, 0xFF, 0xFD
@@ -406,15 +394,14 @@ gText_Rom_5A9A81: @ 0x085A9A81
 
 	@ src/battle_message.c:246 battle_message_line_246
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5A9AB1
+	.globl gBattleStringJP_PKMNIMMOBILIZEDBYLOVE
 	.globl gBattleStringJP_PKMNIMMOBILIZEDBYLOVE
 gBattleStringJP_PKMNIMMOBILIZEDBYLOVE: @ STRINGID STRINGID_PKMNIMMOBILIZEDBYLOVE semantic alias; opaque base retained
-gText_Rom_5A9AB1: @ 0x085A9AB1
 	.globl gBattleStringJP_PKMNBLOWNAWAY
-	.set gBattleStringJP_PKMNBLOWNAWAY, gText_Rom_5A9AB1 + 0x16 @ STRINGID STRINGID_PKMNBLOWNAWAY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNBLOWNAWAY, gBattleStringJP_PKMNIMMOBILIZEDBYLOVE + 0x16 @ STRINGID STRINGID_PKMNBLOWNAWAY; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は メロメロで\nわざが だせなかった!{EOS}"
-	.if (. - gText_Rom_5A9AB1) != 0x16
-	.error "gText_Rom_5A9AB1 must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNIMMOBILIZEDBYLOVE) != 0x16
+	.error "gBattleStringJP_PKMNIMMOBILIZEDBYLOVE must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5A9AC7, size=0xD
 	.byte 0xFD, 0x10, 0x1A, 0xFE, 0x1C, 0x07, 0x14, 0x46, 0x0B, 0x2A, 0x10, 0xAB, 0xFF
@@ -451,32 +438,31 @@ gBattleStringJP_PKMNREGAINEDHEALTH: @ 0x085A9AF6
 	.endif
 
 	@ src/battle_message.c:250 battle_message_line_250
-	.globl gText_Rom_5A9B09
+	.globl gBattleStringJP_PKMNHPFULL
 	.globl gBattleStringJP_PKMNHPFULL
 gBattleStringJP_PKMNHPFULL: @ STRINGID STRINGID_PKMNHPFULL semantic alias; opaque base retained
-gText_Rom_5A9B09: @ 0x085A9B09
 	.globl gBattleStringJP_PKMNRAISEDSPDEF
-	.set gBattleStringJP_PKMNRAISEDSPDEF, gText_Rom_5A9B09 + 0x16 @ STRINGID STRINGID_PKMNRAISEDSPDEF; non-emitting semantic alias
+	.set gBattleStringJP_PKMNRAISEDSPDEF, gBattleStringJP_PKMNHPFULL + 0x16 @ STRINGID STRINGID_PKMNRAISEDSPDEF; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNRAISEDSPDEFALITTLE
-	.set gBattleStringJP_PKMNRAISEDSPDEFALITTLE, gText_Rom_5A9B09 + 0x2B @ STRINGID STRINGID_PKMNRAISEDSPDEFALITTLE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNRAISEDSPDEFALITTLE, gBattleStringJP_PKMNHPFULL + 0x2B @ STRINGID STRINGID_PKMNRAISEDSPDEFALITTLE; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNRAISEDDEF
-	.set gBattleStringJP_PKMNRAISEDDEF, gText_Rom_5A9B09 + 0x44 @ STRINGID STRINGID_PKMNRAISEDDEF; non-emitting semantic alias
+	.set gBattleStringJP_PKMNRAISEDDEF, gBattleStringJP_PKMNHPFULL + 0x44 @ STRINGID STRINGID_PKMNRAISEDDEF; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNRAISEDDEFALITTLE
-	.set gBattleStringJP_PKMNRAISEDDEFALITTLE, gText_Rom_5A9B09 + 0x5C @ STRINGID STRINGID_PKMNRAISEDDEFALITTLE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNRAISEDDEFALITTLE, gBattleStringJP_PKMNHPFULL + 0x5C @ STRINGID STRINGID_PKMNRAISEDDEFALITTLE; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNCOVEREDBYVEIL
-	.set gBattleStringJP_PKMNCOVEREDBYVEIL, gText_Rom_5A9B09 + 0x78 @ STRINGID STRINGID_PKMNCOVEREDBYVEIL; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCOVEREDBYVEIL, gBattleStringJP_PKMNHPFULL + 0x78 @ STRINGID STRINGID_PKMNCOVEREDBYVEIL; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNUSEDSAFEGUARD
-	.set gBattleStringJP_PKMNUSEDSAFEGUARD, gText_Rom_5A9B09 + 0x8B @ STRINGID STRINGID_PKMNUSEDSAFEGUARD; non-emitting semantic alias
+	.set gBattleStringJP_PKMNUSEDSAFEGUARD, gBattleStringJP_PKMNHPFULL + 0x8B @ STRINGID STRINGID_PKMNUSEDSAFEGUARD; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSAFEGUARDEXPIRED
-	.set gBattleStringJP_PKMNSAFEGUARDEXPIRED, gText_Rom_5A9B09 + 0xA1 @ STRINGID STRINGID_PKMNSAFEGUARDEXPIRED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSAFEGUARDEXPIRED, gBattleStringJP_PKMNHPFULL + 0xA1 @ STRINGID STRINGID_PKMNSAFEGUARDEXPIRED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNWENTTOSLEEP
-	.set gBattleStringJP_PKMNWENTTOSLEEP, gText_Rom_5A9B09 + 0xBC @ STRINGID STRINGID_PKMNWENTTOSLEEP; non-emitting semantic alias
+	.set gBattleStringJP_PKMNWENTTOSLEEP, gBattleStringJP_PKMNHPFULL + 0xBC @ STRINGID STRINGID_PKMNWENTTOSLEEP; non-emitting semantic alias
 	.string "しかし {B_DEF_NAME_WITH_PREFIX}の\nたいりょくは まんたんだ!{EOS}"
-	.if (. - gText_Rom_5A9B09) > 0x16
-	.error "gText_Rom_5A9B09 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNHPFULL) > 0x16
+	.error "gBattleStringJP_PKMNHPFULL may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9B09) < 0x16
-	.space 0x16 - (. - gText_Rom_5A9B09)
+	.if (. - gBattleStringJP_PKMNHPFULL) < 0x16
+	.space 0x16 - (. - gBattleStringJP_PKMNHPFULL)
 	.endif
 	@ analyzed canonical ROM range 0x085A9B1F-0x085A9BD1
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -525,18 +511,17 @@ gBattleStringJP_PKMNTOOKSUNLIGHT: @ 0x085A9BFE
 	.endif
 
 	@ src/battle_message.c:261 battle_message_line_261
-	.globl gText_Rom_5A9C11
+	.globl gBattleStringJP_PKMNLOWEREDHEAD
 	.globl gBattleStringJP_PKMNLOWEREDHEAD
 gBattleStringJP_PKMNLOWEREDHEAD: @ STRINGID STRINGID_PKMNLOWEREDHEAD semantic alias; opaque base retained
-gText_Rom_5A9C11: @ 0x085A9C11
 	.globl gBattleStringJP_PKMNISGLOWING
-	.set gBattleStringJP_PKMNISGLOWING, gText_Rom_5A9C11 + 0xF @ STRINGID STRINGID_PKMNISGLOWING; non-emitting semantic alias
+	.set gBattleStringJP_PKMNISGLOWING, gBattleStringJP_PKMNLOWEREDHEAD + 0xF @ STRINGID STRINGID_PKMNISGLOWING; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nくびを ひっこめた!{EOS}"
-	.if (. - gText_Rom_5A9C11) > 0xf
-	.error "gText_Rom_5A9C11 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNLOWEREDHEAD) > 0xf
+	.error "gBattleStringJP_PKMNLOWEREDHEAD may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9C11) < 0xf
-	.space 0xf - (. - gText_Rom_5A9C11)
+	.if (. - gBattleStringJP_PKMNLOWEREDHEAD) < 0xf
+	.space 0xf - (. - gBattleStringJP_PKMNLOWEREDHEAD)
 	.endif
 	@ analyzed canonical ROM range 0x085A9C20-0x085A9C32
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -561,43 +546,41 @@ gBattleStringJP_PKMNMAKINGUPROAR: @ 0x085A9E28
 	.endif
 
 	@ src/battle_message.c:287 battle_message_line_287
-	.globl gText_Rom_5A9E34
+	.globl gBattleStringJP_PKMNCALMEDDOWN
 	.globl gBattleStringJP_PKMNCALMEDDOWN
 gBattleStringJP_PKMNCALMEDDOWN: @ STRINGID STRINGID_PKMNCALMEDDOWN semantic alias; opaque base retained
-gText_Rom_5A9E34: @ 0x085A9E34
 	.globl gBattleStringJP_PKMNCANTSLEEPINUPROAR
-	.set gBattleStringJP_PKMNCANTSLEEPINUPROAR, gText_Rom_5A9E34 + 0xD @ STRINGID STRINGID_PKMNCANTSLEEPINUPROAR; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCANTSLEEPINUPROAR, gBattleStringJP_PKMNCALMEDDOWN + 0xD @ STRINGID STRINGID_PKMNCANTSLEEPINUPROAR; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nおとなしくなった{EOS}"
-	.if (. - gText_Rom_5A9E34) > 0xd
-	.error "gText_Rom_5A9E34 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNCALMEDDOWN) > 0xd
+	.error "gBattleStringJP_PKMNCALMEDDOWN may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9E34) < 0xd
-	.space 0xd - (. - gText_Rom_5A9E34)
+	.if (. - gBattleStringJP_PKMNCALMEDDOWN) < 0xd
+	.space 0xd - (. - gBattleStringJP_PKMNCALMEDDOWN)
 	.endif
 	@ analyzed canonical ROM range 0x085A9E41-0x085A9E55
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x0C, 0x06, 0x0C, 0xFD, 0x10, 0x1A, 0xFE, 0x0B, 0x2C, 0x02, 0x44, 0x02, 0x13, 0x00, 0x18, 0x21
 	.byte 0x27, 0x15, 0x02, 0xAB, 0xFF
-	.globl gText_Rom_5A9E56
+	.globl gBattleStringJP_PKMNSTOCKPILED
 	.globl gBattleStringJP_PKMNSTOCKPILED
 gBattleStringJP_PKMNSTOCKPILED: @ STRINGID STRINGID_PKMNSTOCKPILED semantic alias; opaque base retained
-gText_Rom_5A9E56: @ 0x085A9E56
 	.globl gBattleStringJP_PKMNCANTSTOCKPILE
-	.set gBattleStringJP_PKMNCANTSTOCKPILE, gText_Rom_5A9E56 + 0xE @ STRINGID STRINGID_PKMNCANTSTOCKPILE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCANTSTOCKPILE, gBattleStringJP_PKMNSTOCKPILED + 0xE @ STRINGID STRINGID_PKMNCANTSTOCKPILE; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNCANTSLEEPINUPROAR2
-	.set gBattleStringJP_PKMNCANTSLEEPINUPROAR2, gText_Rom_5A9E56 + 0x26 @ STRINGID STRINGID_PKMNCANTSLEEPINUPROAR2; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCANTSLEEPINUPROAR2, gBattleStringJP_PKMNSTOCKPILED + 0x26 @ STRINGID STRINGID_PKMNCANTSLEEPINUPROAR2; non-emitting semantic alias
 	.globl gBattleStringJP_UPROARKEPTPKMNAWAKE
-	.set gBattleStringJP_UPROARKEPTPKMNAWAKE, gText_Rom_5A9E56 + 0x3C @ STRINGID STRINGID_UPROARKEPTPKMNAWAKE; non-emitting semantic alias
+	.set gBattleStringJP_UPROARKEPTPKMNAWAKE, gBattleStringJP_PKMNSTOCKPILED + 0x3C @ STRINGID STRINGID_UPROARKEPTPKMNAWAKE; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSTAYEDAWAKEUSING
-	.set gBattleStringJP_PKMNSTAYEDAWAKEUSING, gText_Rom_5A9E56 + 0x52 @ STRINGID STRINGID_PKMNSTAYEDAWAKEUSING; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSTAYEDAWAKEUSING, gBattleStringJP_PKMNSTOCKPILED + 0x52 @ STRINGID STRINGID_PKMNSTAYEDAWAKEUSING; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSTORINGENERGY
-	.set gBattleStringJP_PKMNSTORINGENERGY, gText_Rom_5A9E56 + 0x61 @ STRINGID STRINGID_PKMNSTORINGENERGY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSTORINGENERGY, gBattleStringJP_PKMNSTOCKPILED + 0x61 @ STRINGID STRINGID_PKMNSTORINGENERGY; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は {B_BUFF1}つたくわえた!{EOS}"
-	.if (. - gText_Rom_5A9E56) > 0xe
-	.error "gText_Rom_5A9E56 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNSTOCKPILED) > 0xe
+	.error "gBattleStringJP_PKMNSTOCKPILED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9E56) < 0xe
-	.space 0xe - (. - gText_Rom_5A9E56)
+	.if (. - gBattleStringJP_PKMNSTOCKPILED) < 0xe
+	.space 0xe - (. - gBattleStringJP_PKMNSTOCKPILED)
 	.endif
 	@ analyzed canonical ROM range 0x085A9E64-0x085A9EBE
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -653,20 +636,19 @@ gBattleStringJP_PKMNMADESUBSTITUTE: @ 0x085A9F14
 	.endif
 
 	@ src/battle_message.c:299 battle_message_line_299
-	.globl gText_Rom_5A9F24
+	.globl gBattleStringJP_PKMNHASSUBSTITUTE
 	.globl gBattleStringJP_PKMNHASSUBSTITUTE
 gBattleStringJP_PKMNHASSUBSTITUTE: @ STRINGID STRINGID_PKMNHASSUBSTITUTE semantic alias; opaque base retained
-gText_Rom_5A9F24: @ 0x085A9F24
 	.globl gBattleStringJP_SUBSTITUTEDAMAGED
-	.set gBattleStringJP_SUBSTITUTEDAMAGED, gText_Rom_5A9F24 + 0x18 @ STRINGID STRINGID_SUBSTITUTEDAMAGED; non-emitting semantic alias
+	.set gBattleStringJP_SUBSTITUTEDAMAGED, gBattleStringJP_PKMNHASSUBSTITUTE + 0x18 @ STRINGID STRINGID_SUBSTITUTEDAMAGED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSUBSTITUTEFADED
-	.set gBattleStringJP_PKMNSUBSTITUTEFADED, gText_Rom_5A9F24 + 0x33 @ STRINGID STRINGID_PKMNSUBSTITUTEFADED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSUBSTITUTEFADED, gBattleStringJP_PKMNHASSUBSTITUTE + 0x33 @ STRINGID STRINGID_PKMNSUBSTITUTEFADED; non-emitting semantic alias
 	.string "しかし {B_ATK_NAME_WITH_PREFIX}の\nみがわりは すでに でていた!{EOS}"
-	.if (. - gText_Rom_5A9F24) > 0x18
-	.error "gText_Rom_5A9F24 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNHASSUBSTITUTE) > 0x18
+	.error "gBattleStringJP_PKMNHASSUBSTITUTE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9F24) < 0x18
-	.space 0x18 - (. - gText_Rom_5A9F24)
+	.if (. - gBattleStringJP_PKMNHASSUBSTITUTE) < 0x18
+	.space 0x18 - (. - gBattleStringJP_PKMNHASSUBSTITUTE)
 	.endif
 	@ analyzed canonical ROM range 0x085A9F3C-0x085A9F6B
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -695,36 +677,34 @@ gBattleStringJP_PKMNRAGEBUILDING: @ 0x085A9F83
 	.endif
 
 	@ src/battle_message.c:304 battle_message_line_304
-	.globl gText_Rom_5A9F9B
+	.globl gBattleStringJP_PKMNMOVEWASDISABLED
 	.globl gBattleStringJP_PKMNMOVEWASDISABLED
 gBattleStringJP_PKMNMOVEWASDISABLED: @ STRINGID STRINGID_PKMNMOVEWASDISABLED semantic alias; opaque base retained
-gText_Rom_5A9F9B: @ 0x085A9F9B
 	.globl gBattleStringJP_PKMNMOVEDISABLEDNOMORE
-	.set gBattleStringJP_PKMNMOVEDISABLEDNOMORE, gText_Rom_5A9F9B + 0x10 @ STRINGID STRINGID_PKMNMOVEDISABLEDNOMORE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNMOVEDISABLEDNOMORE, gBattleStringJP_PKMNMOVEWASDISABLED + 0x10 @ STRINGID STRINGID_PKMNMOVEDISABLEDNOMORE; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}の\n{B_BUFF1}を ふうじこめた!{EOS}"
-	.if (. - gText_Rom_5A9F9B) > 0x10
-	.error "gText_Rom_5A9F9B may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNMOVEWASDISABLED) > 0x10
+	.error "gBattleStringJP_PKMNMOVEWASDISABLED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9F9B) < 0x10
-	.space 0x10 - (. - gText_Rom_5A9F9B)
+	.if (. - gBattleStringJP_PKMNMOVEWASDISABLED) < 0x10
+	.space 0x10 - (. - gBattleStringJP_PKMNMOVEWASDISABLED)
 	.endif
 	@ analyzed canonical ROM range 0x085A9FAB-0x085A9FBA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x19, 0xFE, 0x06, 0x15, 0x0C, 0x46, 0x28, 0x37, 0x00, 0x14, 0x09, 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5A9FBB
+	.globl gBattleStringJP_PKMNGOTENCORE
 	.globl gBattleStringJP_PKMNGOTENCORE
 gBattleStringJP_PKMNGOTENCORE: @ STRINGID STRINGID_PKMNGOTENCORE semantic alias; opaque base retained
-gText_Rom_5A9FBB: @ 0x085A9FBB
 	.globl gBattleStringJP_PKMNENCOREENDED
-	.set gBattleStringJP_PKMNENCOREENDED, gText_Rom_5A9FBB + 0x10 @ STRINGID STRINGID_PKMNENCOREENDED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNENCOREENDED, gBattleStringJP_PKMNGOTENCORE + 0x10 @ STRINGID STRINGID_PKMNENCOREENDED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNTOOKAIM
-	.set gBattleStringJP_PKMNTOOKAIM, gText_Rom_5A9FBB + 0x25 @ STRINGID STRINGID_PKMNTOOKAIM; non-emitting semantic alias
+	.set gBattleStringJP_PKMNTOOKAIM, gBattleStringJP_PKMNGOTENCORE + 0x25 @ STRINGID STRINGID_PKMNTOOKAIM; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}は\nアンコールを うけた!{EOS}"
-	.if (. - gText_Rom_5A9FBB) > 0x10
-	.error "gText_Rom_5A9FBB may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNGOTENCORE) > 0x10
+	.error "gBattleStringJP_PKMNGOTENCORE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A9FBB) < 0x10
-	.space 0x10 - (. - gText_Rom_5A9FBB)
+	.if (. - gBattleStringJP_PKMNGOTENCORE) < 0x10
+	.space 0x10 - (. - gBattleStringJP_PKMNGOTENCORE)
 	.endif
 	@ analyzed canonical ROM range 0x085A9FCB-0x085A9FF2
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -743,34 +723,32 @@ gBattleStringJP_PKMNSKETCHEDMOVE: @ 0x085A9FF3
 
 	@ src/battle_message.c:312 battle_message_line_312
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5AA003
+	.globl gBattleStringJP_PKMNTRYINGTOTAKEFOE
 	.globl gBattleStringJP_PKMNTRYINGTOTAKEFOE
 gBattleStringJP_PKMNTRYINGTOTAKEFOE: @ STRINGID STRINGID_PKMNTRYINGTOTAKEFOE semantic alias; opaque base retained
-gText_Rom_5AA003: @ 0x085AA003
 	.globl gBattleStringJP_PKMNTOOKFOE
-	.set gBattleStringJP_PKMNTOOKFOE, gText_Rom_5AA003 + 0x18 @ STRINGID STRINGID_PKMNTOOKFOE; non-emitting interior alias
+	.set gBattleStringJP_PKMNTOOKFOE, gBattleStringJP_PKMNTRYINGTOTAKEFOE + 0x18 @ STRINGID STRINGID_PKMNTOOKFOE; non-emitting interior alias
 
 	.string "{B_ATK_NAME_WITH_PREFIX}は あいてを\nみちづれに しようとしている{EOS}"
-	.if (. - gText_Rom_5AA003) != 0x18
-	.error "gText_Rom_5AA003 must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNTRYINGTOTAKEFOE) != 0x18
+	.error "gBattleStringJP_PKMNTRYINGTOTAKEFOE must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5AA01B, size=0x12
 	.byte 0xFD, 0x10, 0x1A, 0x00, 0xFD, 0x0F, 0x2D, 0xFE, 0x20, 0x11, 0x43, 0x2A, 0x16, 0x00, 0x0C, 0x10
 	.byte 0xAB, 0xFF
 
 	@ src/battle_message.c:314 battle_message_line_314
-	.globl gText_Rom_5AA02D
+	.globl gBattleStringJP_PKMNREDUCEDPP
 	.globl gBattleStringJP_PKMNREDUCEDPP
 gBattleStringJP_PKMNREDUCEDPP: @ STRINGID STRINGID_PKMNREDUCEDPP semantic alias; opaque base retained
-gText_Rom_5AA02D: @ 0x085AA02D
 	.globl gBattleStringJP_PKMNSTOLEITEM
-	.set gBattleStringJP_PKMNSTOLEITEM, gText_Rom_5AA02D + 0x10 @ STRINGID STRINGID_PKMNSTOLEITEM; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSTOLEITEM, gBattleStringJP_PKMNREDUCEDPP + 0x10 @ STRINGID STRINGID_PKMNSTOLEITEM; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}の\n{B_BUFF1}を {B_BUFF2}けずった!{EOS}"
-	.if (. - gText_Rom_5AA02D) > 0x10
-	.error "gText_Rom_5AA02D may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNREDUCEDPP) > 0x10
+	.error "gBattleStringJP_PKMNREDUCEDPP may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA02D) < 0x10
-	.space 0x10 - (. - gText_Rom_5AA02D)
+	.if (. - gBattleStringJP_PKMNREDUCEDPP) < 0x10
+	.space 0x10 - (. - gBattleStringJP_PKMNREDUCEDPP)
 	.endif
 	@ analyzed canonical ROM range 0x085AA03D-0x085AA051
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -895,20 +873,19 @@ gBattleStringJP_MAGNITUDESTRENGTH: @ 0x085AA130
 	.endif
 
 	@ src/battle_message.c:328 battle_message_line_328
-	.globl gText_Rom_5AA13C
+	.globl gBattleStringJP_PKMNCUTHPMAXEDATTACK
 	.globl gBattleStringJP_PKMNCUTHPMAXEDATTACK
 gBattleStringJP_PKMNCUTHPMAXEDATTACK: @ STRINGID STRINGID_PKMNCUTHPMAXEDATTACK semantic alias; opaque base retained
-gText_Rom_5AA13C: @ 0x085AA13C
 	.globl gBattleStringJP_PKMNCOPIEDSTATCHANGES
-	.set gBattleStringJP_PKMNCOPIEDSTATCHANGES, gText_Rom_5AA13C + 0x1E @ STRINGID STRINGID_PKMNCOPIEDSTATCHANGES; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCOPIEDSTATCHANGES, gBattleStringJP_PKMNCUTHPMAXEDATTACK + 0x1E @ STRINGID STRINGID_PKMNCOPIEDSTATCHANGES; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNGOTFREE
-	.set gBattleStringJP_PKMNGOTFREE, gText_Rom_5AA13C + 0x35 @ STRINGID STRINGID_PKMNGOTFREE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNGOTFREE, gBattleStringJP_PKMNCUTHPMAXEDATTACK + 0x35 @ STRINGID STRINGID_PKMNGOTFREE; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は たいりょくを けずって\nパワーぜんかいに なった!{EOS}"
-	.if (. - gText_Rom_5AA13C) > 0x1e
-	.error "gText_Rom_5AA13C may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNCUTHPMAXEDATTACK) > 0x1e
+	.error "gBattleStringJP_PKMNCUTHPMAXEDATTACK may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA13C) < 0x1e
-	.space 0x1e - (. - gText_Rom_5AA13C)
+	.if (. - gBattleStringJP_PKMNCUTHPMAXEDATTACK) < 0x1e
+	.space 0x1e - (. - gBattleStringJP_PKMNCUTHPMAXEDATTACK)
 	.endif
 	@ analyzed canonical ROM range 0x085AA15A-0x085AA186
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -982,15 +959,14 @@ gBattleStringJP_PKMNCHOSEXASDESTINY: @ 0x085AA1E8
 
 	@ src/battle_message.c:336 battle_message_line_336
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5AA1FB
+	.globl gBattleStringJP_PKMNATTACK
 	.globl gBattleStringJP_PKMNATTACK
 gBattleStringJP_PKMNATTACK: @ STRINGID STRINGID_PKMNATTACK semantic alias; opaque base retained
-gText_Rom_5AA1FB: @ 0x085AA1FB
 	.globl gBattleStringJP_PKMNCENTERATTENTION
-	.set gBattleStringJP_PKMNCENTERATTENTION, gText_Rom_5AA1FB + 0xA @ STRINGID STRINGID_PKMNCENTERATTENTION; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCENTERATTENTION, gBattleStringJP_PKMNATTACK + 0xA @ STRINGID STRINGID_PKMNCENTERATTENTION; non-emitting semantic alias
 	.string "{B_BUFF1}の こうげき!{EOS}"
-	.if (. - gText_Rom_5AA1FB) != 0xa
-	.error "gText_Rom_5AA1FB must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNATTACK) != 0xa
+	.error "gBattleStringJP_PKMNATTACK must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5AA205, size=0x14
 	.byte 0xFD, 0x0F, 0x1A, 0xFE, 0x11, 0x35, 0x03, 0x23, 0x08, 0x19, 0x00, 0x1F, 0x14, 0x16, 0x00, 0x15
@@ -1031,60 +1007,57 @@ gBattleStringJP_PKMNSTATUSNORMAL: @ 0x085AA23C
 	.endif
 
 	@ src/battle_message.c:342 battle_message_line_342
-	.globl gText_Rom_5AA251
+	.globl gBattleStringJP_PKMNSUBJECTEDTOTORMENT
 	.globl gBattleStringJP_PKMNSUBJECTEDTOTORMENT
 gBattleStringJP_PKMNSUBJECTEDTOTORMENT: @ STRINGID STRINGID_PKMNSUBJECTEDTOTORMENT semantic alias; opaque base retained
-gText_Rom_5AA251: @ 0x085AA251
 	.globl gBattleStringJP_PKMNTIGHTENINGFOCUS
-	.set gBattleStringJP_PKMNTIGHTENINGFOCUS, gText_Rom_5AA251 + 0x12 @ STRINGID STRINGID_PKMNTIGHTENINGFOCUS; non-emitting semantic alias
+	.set gBattleStringJP_PKMNTIGHTENINGFOCUS, gBattleStringJP_PKMNSUBJECTEDTOTORMENT + 0x12 @ STRINGID STRINGID_PKMNTIGHTENINGFOCUS; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}は\nいちゃもんを つけられた!{EOS}"
-	.if (. - gText_Rom_5AA251) > 0x12
-	.error "gText_Rom_5AA251 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNSUBJECTEDTOTORMENT) > 0x12
+	.error "gBattleStringJP_PKMNSUBJECTEDTOTORMENT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA251) < 0x12
-	.space 0x12 - (. - gText_Rom_5AA251)
+	.if (. - gBattleStringJP_PKMNSUBJECTEDTOTORMENT) < 0x12
+	.space 0x12 - (. - gBattleStringJP_PKMNSUBJECTEDTOTORMENT)
 	.endif
 	@ analyzed canonical ROM range 0x085AA263-0x085AA279
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x1A, 0xFE, 0x0C, 0x35, 0x03, 0x11, 0x35, 0x03, 0x28, 0x36, 0x08, 0x2D, 0x00, 0x10
 	.byte 0x06, 0x22, 0x13, 0x02, 0x29, 0xAB, 0xFF
-	.globl gText_Rom_5AA27A
+	.globl gBattleStringJP_PKMNFELLFORTAUNT
 	.globl gBattleStringJP_PKMNFELLFORTAUNT
 gBattleStringJP_PKMNFELLFORTAUNT: @ STRINGID STRINGID_PKMNFELLFORTAUNT semantic alias; opaque base retained
-gText_Rom_5AA27A: @ 0x085AA27A
 	.globl gBattleStringJP_PKMNREADYTOHELP
-	.set gBattleStringJP_PKMNREADYTOHELP, gText_Rom_5AA27A + 0x15 @ STRINGID STRINGID_PKMNREADYTOHELP; non-emitting semantic alias
+	.set gBattleStringJP_PKMNREADYTOHELP, gBattleStringJP_PKMNFELLFORTAUNT + 0x15 @ STRINGID STRINGID_PKMNREADYTOHELP; non-emitting semantic alias
 	.string "{B_DEF_NAME_WITH_PREFIX}は \nちょうはつに のってしまった!{EOS}"
-	.if (. - gText_Rom_5AA27A) > 0x15
-	.error "gText_Rom_5AA27A may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNFELLFORTAUNT) > 0x15
+	.error "gBattleStringJP_PKMNFELLFORTAUNT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA27A) < 0x15
-	.space 0x15 - (. - gText_Rom_5AA27A)
+	.if (. - gBattleStringJP_PKMNFELLFORTAUNT) < 0x15
+	.space 0x15 - (. - gBattleStringJP_PKMNFELLFORTAUNT)
 	.endif
 	@ analyzed canonical ROM range 0x085AA28F-0x085AA2AA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x1A, 0x00, 0xFD, 0x10, 0x2D, 0xFE, 0x13, 0x41, 0x0D, 0x09, 0x00, 0x0D, 0x29, 0x00
 	.byte 0x10, 0x02, 0x0E, 0x02, 0x16, 0x00, 0x1A, 0x02, 0x50, 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5AA2AB
+	.globl gBattleStringJP_PKMNSWITCHEDITEMS
 	.globl gBattleStringJP_PKMNSWITCHEDITEMS
 gBattleStringJP_PKMNSWITCHEDITEMS: @ STRINGID STRINGID_PKMNSWITCHEDITEMS semantic alias; opaque base retained
-gText_Rom_5AA2AB: @ 0x085AA2AB
 	.globl gBattleStringJP_PKMNOBTAINEDX
-	.set gBattleStringJP_PKMNOBTAINEDX, gText_Rom_5AA2AB + 0x16 @ STRINGID STRINGID_PKMNOBTAINEDX; non-emitting semantic alias
+	.set gBattleStringJP_PKMNOBTAINEDX, gBattleStringJP_PKMNSWITCHEDITEMS + 0x16 @ STRINGID STRINGID_PKMNOBTAINEDX; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNOBTAINEDX2
-	.set gBattleStringJP_PKMNOBTAINEDX2, gText_Rom_5AA2AB + 0x26 @ STRINGID STRINGID_PKMNOBTAINEDX2; non-emitting semantic alias
+	.set gBattleStringJP_PKMNOBTAINEDX2, gBattleStringJP_PKMNSWITCHEDITEMS + 0x26 @ STRINGID STRINGID_PKMNOBTAINEDX2; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNOBTAINEDXYOBTAINEDZ
-	.set gBattleStringJP_PKMNOBTAINEDXYOBTAINEDZ, gText_Rom_5AA2AB + 0x36 @ STRINGID STRINGID_PKMNOBTAINEDXYOBTAINEDZ; non-emitting semantic alias
+	.set gBattleStringJP_PKMNOBTAINEDXYOBTAINEDZ, gBattleStringJP_PKMNSWITCHEDITEMS + 0x36 @ STRINGID STRINGID_PKMNOBTAINEDXYOBTAINEDZ; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNCOPIEDFOE
-	.set gBattleStringJP_PKMNCOPIEDFOE, gText_Rom_5AA2AB + 0x56 @ STRINGID STRINGID_PKMNCOPIEDFOE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCOPIEDFOE, gBattleStringJP_PKMNSWITCHEDITEMS + 0x56 @ STRINGID STRINGID_PKMNCOPIEDFOE; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNMADEWISH
-	.set gBattleStringJP_PKMNMADEWISH, gText_Rom_5AA2AB + 0x69 @ STRINGID STRINGID_PKMNMADEWISH; non-emitting semantic alias
+	.set gBattleStringJP_PKMNMADEWISH, gBattleStringJP_PKMNSWITCHEDITEMS + 0x69 @ STRINGID STRINGID_PKMNMADEWISH; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は おたがいの\nどうぐを いれかえた!{EOS}"
-	.if (. - gText_Rom_5AA2AB) > 0x16
-	.error "gText_Rom_5AA2AB may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNSWITCHEDITEMS) > 0x16
+	.error "gBattleStringJP_PKMNSWITCHEDITEMS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA2AB) < 0x16
-	.space 0x16 - (. - gText_Rom_5AA2AB)
+	.if (. - gBattleStringJP_PKMNSWITCHEDITEMS) < 0x16
+	.space 0x16 - (. - gBattleStringJP_PKMNSWITCHEDITEMS)
 	.endif
 	@ analyzed canonical ROM range 0x085AA2C1-0x085AA31C
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -1149,18 +1122,17 @@ gBattleStringJP_PKMNANCHOREDITSELF: @ 0x085AA355
 	.endif
 
 	@ src/battle_message.c:354 battle_message_line_354
-	.globl gText_Rom_5AA367
+	.globl gBattleStringJP_PKMNWASMADEDROWSY
 	.globl gBattleStringJP_PKMNWASMADEDROWSY
 gBattleStringJP_PKMNWASMADEDROWSY: @ STRINGID STRINGID_PKMNWASMADEDROWSY semantic alias; opaque base retained
-gText_Rom_5AA367: @ 0x085AA367
 	.globl gBattleStringJP_PKMNKNOCKEDOFF
-	.set gBattleStringJP_PKMNKNOCKEDOFF, gText_Rom_5AA367 + 0x13 @ STRINGID STRINGID_PKMNKNOCKEDOFF; non-emitting semantic alias
+	.set gBattleStringJP_PKMNKNOCKEDOFF, gBattleStringJP_PKMNWASMADEDROWSY + 0x13 @ STRINGID STRINGID_PKMNKNOCKEDOFF; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は {B_DEF_NAME_WITH_PREFIX}の\nねむけを さそった!{EOS}"
-	.if (. - gText_Rom_5AA367) > 0x13
-	.error "gText_Rom_5AA367 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNWASMADEDROWSY) > 0x13
+	.error "gBattleStringJP_PKMNWASMADEDROWSY may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA367) < 0x13
-	.space 0x13 - (. - gText_Rom_5AA367)
+	.if (. - gBattleStringJP_PKMNWASMADEDROWSY) < 0x13
+	.space 0x13 - (. - gBattleStringJP_PKMNWASMADEDROWSY)
 	.endif
 	@ analyzed canonical ROM range 0x085AA37A-0x085AA38E
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -1210,22 +1182,21 @@ gBattleStringJP_PKMNLOSTPPGRUDGE: @ 0x085AA3D6
 	.endif
 
 	@ src/battle_message.c:361 battle_message_line_361
-	.globl gText_Rom_5AA3F4
+	.globl gBattleStringJP_PKMNSHROUDEDITSELF
 	.globl gBattleStringJP_PKMNSHROUDEDITSELF
 gBattleStringJP_PKMNSHROUDEDITSELF: @ STRINGID STRINGID_PKMNSHROUDEDITSELF semantic alias; opaque base retained
-gText_Rom_5AA3F4: @ 0x085AA3F4
 	.globl gBattleStringJP_PKMNMOVEBOUNCED
-	.set gBattleStringJP_PKMNMOVEBOUNCED, gText_Rom_5AA3F4 + 0xF @ STRINGID STRINGID_PKMNMOVEBOUNCED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNMOVEBOUNCED, gBattleStringJP_PKMNSHROUDEDITSELF + 0xF @ STRINGID STRINGID_PKMNMOVEBOUNCED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNWAITSFORTARGET
-	.set gBattleStringJP_PKMNWAITSFORTARGET, gText_Rom_5AA3F4 + 0x29 @ STRINGID STRINGID_PKMNWAITSFORTARGET; non-emitting semantic alias
+	.set gBattleStringJP_PKMNWAITSFORTARGET, gBattleStringJP_PKMNSHROUDEDITSELF + 0x29 @ STRINGID STRINGID_PKMNWAITSFORTARGET; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSNATCHEDMOVE
-	.set gBattleStringJP_PKMNSNATCHEDMOVE, gText_Rom_5AA3F4 + 0x40 @ STRINGID STRINGID_PKMNSNATCHEDMOVE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSNATCHEDMOVE, gBattleStringJP_PKMNSHROUDEDITSELF + 0x40 @ STRINGID STRINGID_PKMNSNATCHEDMOVE; non-emitting semantic alias
 	.string "{B_ATK_NAME_WITH_PREFIX}は\n{B_CURRENT_MOVE}に つつまれた!{EOS}"
-	.if (. - gText_Rom_5AA3F4) > 0xf
-	.error "gText_Rom_5AA3F4 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNSHROUDEDITSELF) > 0xf
+	.error "gBattleStringJP_PKMNSHROUDEDITSELF may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA3F4) < 0xf
-	.space 0xf - (. - gText_Rom_5AA3F4)
+	.if (. - gBattleStringJP_PKMNSHROUDEDITSELF) < 0xf
+	.space 0xf - (. - gBattleStringJP_PKMNSHROUDEDITSELF)
 	.endif
 	@ analyzed canonical ROM range 0x085AA403-0x085AA447
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -1247,54 +1218,51 @@ gBattleStringJP_ELECTRICITYWEAKENED: @ 0x085AA448
 	.endif
 
 	@ src/battle_message.c:471 battle_message_line_471
-	.globl gText_Rom_5AA45A
+	.globl gBattleStringJP_FIREWEAKENED
 	.globl gBattleStringJP_FIREWEAKENED
 gBattleStringJP_FIREWEAKENED: @ STRINGID STRINGID_FIREWEAKENED semantic alias; opaque base retained
-gText_Rom_5AA45A: @ 0x085AA45A
 	.globl gBattleStringJP_XFOUNDONEY
-	.set gBattleStringJP_XFOUNDONEY, gText_Rom_5AA45A + 0x12 @ STRINGID STRINGID_XFOUNDONEY; non-emitting semantic alias
+	.set gBattleStringJP_XFOUNDONEY, gBattleStringJP_FIREWEAKENED + 0x12 @ STRINGID STRINGID_XFOUNDONEY; non-emitting semantic alias
 	.string "ほのおの いりょくが よわまった!{EOS}"
-	.if (. - gText_Rom_5AA45A) > 0x12
-	.error "gText_Rom_5AA45A may not grow beyond its original slot"
+	.if (. - gBattleStringJP_FIREWEAKENED) > 0x12
+	.error "gBattleStringJP_FIREWEAKENED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA45A) < 0x12
-	.space 0x12 - (. - gText_Rom_5AA45A)
+	.if (. - gBattleStringJP_FIREWEAKENED) < 0x12
+	.space 0x12 - (. - gBattleStringJP_FIREWEAKENED)
 	.endif
 	@ analyzed canonical ROM range 0x085AA46C-0x085AA47B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x1A, 0x00, 0xFD, 0x16, 0x2D, 0xFE, 0x1B, 0x2B, 0x50, 0x13, 0x07, 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5AA47C
+	.globl gBattleStringJP_SOOTHINGAROMA
 	.globl gBattleStringJP_SOOTHINGAROMA
 gBattleStringJP_SOOTHINGAROMA: @ STRINGID STRINGID_SOOTHINGAROMA semantic alias; opaque base retained
-gText_Rom_5AA47C: @ 0x085AA47C
 	.globl gBattleStringJP_ITEMSCANTBEUSEDNOW
-	.set gBattleStringJP_ITEMSCANTBEUSEDNOW, gText_Rom_5AA47C + 0x12 @ STRINGID STRINGID_ITEMSCANTBEUSEDNOW; non-emitting semantic alias
+	.set gBattleStringJP_ITEMSCANTBEUSEDNOW, gBattleStringJP_SOOTHINGAROMA + 0x12 @ STRINGID STRINGID_ITEMSCANTBEUSEDNOW; non-emitting semantic alias
 	.globl gBattleStringJP_FORXCOMMAYZ
-	.set gBattleStringJP_FORXCOMMAYZ, gText_Rom_5AA47C + 0x2D @ STRINGID STRINGID_FORXCOMMAYZ; non-emitting semantic alias
+	.set gBattleStringJP_FORXCOMMAYZ, gBattleStringJP_SOOTHINGAROMA + 0x2D @ STRINGID STRINGID_FORXCOMMAYZ; non-emitting semantic alias
 	.string "ここちよい かおりが ひろがった!{EOS}"
-	.if (. - gText_Rom_5AA47C) > 0x12
-	.error "gText_Rom_5AA47C may not grow beyond its original slot"
+	.if (. - gBattleStringJP_SOOTHINGAROMA) > 0x12
+	.error "gBattleStringJP_SOOTHINGAROMA may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA47C) < 0x12
-	.space 0x12 - (. - gText_Rom_5AA47C)
+	.if (. - gBattleStringJP_SOOTHINGAROMA) < 0x12
+	.space 0x12 - (. - gBattleStringJP_SOOTHINGAROMA)
 	.endif
 	@ analyzed canonical ROM range 0x085AA48E-0x085AA4B4
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x0A, 0x0A, 0x44, 0x1A, 0x00, 0x45, 0x03, 0x39, 0x2D, 0x00, 0x12, 0x06, 0x03, 0x0A, 0x14, 0x1A
 	.byte 0xFE, 0x44, 0x07, 0x1F, 0x0E, 0x2E, 0xAB, 0xFC, 0x08, 0x40, 0xFF, 0xFD, 0x16, 0x1A, 0x00, 0xFD
 	.byte 0x13, 0x16, 0x1A, 0xFE, 0xFD, 0x00, 0xFF
-	.globl gText_Rom_5AA4B5
+	.globl gBattleStringJP_PKMNUSEDXTOGETPUMPED
 	.globl gBattleStringJP_PKMNUSEDXTOGETPUMPED
 gBattleStringJP_PKMNUSEDXTOGETPUMPED: @ STRINGID STRINGID_PKMNUSEDXTOGETPUMPED semantic alias; opaque base retained
-gText_Rom_5AA4B5: @ 0x085AA4B5
 	.globl gBattleStringJP_PKMNLOSTFOCUS
-	.set gBattleStringJP_PKMNLOSTFOCUS, gText_Rom_5AA4B5 + 0x17 @ STRINGID STRINGID_PKMNLOSTFOCUS; non-emitting semantic alias
+	.set gBattleStringJP_PKMNLOSTFOCUS, gBattleStringJP_PKMNUSEDXTOGETPUMPED + 0x17 @ STRINGID STRINGID_PKMNLOSTFOCUS; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_LAST_ITEM}を つかって\nはりきり だした!{EOS}"
-	.if (. - gText_Rom_5AA4B5) > 0x17
-	.error "gText_Rom_5AA4B5 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNUSEDXTOGETPUMPED) > 0x17
+	.error "gBattleStringJP_PKMNUSEDXTOGETPUMPED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA4B5) < 0x17
-	.space 0x17 - (. - gText_Rom_5AA4B5)
+	.if (. - gBattleStringJP_PKMNUSEDXTOGETPUMPED) < 0x17
+	.space 0x17 - (. - gBattleStringJP_PKMNUSEDXTOGETPUMPED)
 	.endif
 	@ analyzed canonical ROM range 0x085AA4CC-0x085AA4CF
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -1330,23 +1298,22 @@ gBattleStringJP_THEWALLSHATTERED: @ 0x085AA501
 
 	@ src/battle_message.c:509 battle_message_line_509
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5AA50B
+	.globl gBattleStringJP_BUTNOEFFECT
 	.globl gBattleStringJP_BUTNOEFFECT
 gBattleStringJP_BUTNOEFFECT: @ STRINGID STRINGID_BUTNOEFFECT semantic alias; opaque base retained
-gText_Rom_5AA50B: @ 0x085AA50B
 	.globl gBattleStringJP_PKMNHASNOMOVESLEFT
-	.set gBattleStringJP_PKMNHASNOMOVESLEFT, gText_Rom_5AA50B + 0xF @ STRINGID STRINGID_PKMNHASNOMOVESLEFT; non-emitting semantic alias
+	.set gBattleStringJP_PKMNHASNOMOVESLEFT, gBattleStringJP_BUTNOEFFECT + 0xF @ STRINGID STRINGID_PKMNHASNOMOVESLEFT; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNMOVEISDISABLED
-	.set gBattleStringJP_PKMNMOVEISDISABLED, gText_Rom_5AA50B + 0x26 @ STRINGID STRINGID_PKMNMOVEISDISABLED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNMOVEISDISABLED, gBattleStringJP_BUTNOEFFECT + 0x26 @ STRINGID STRINGID_PKMNMOVEISDISABLED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNCANTUSEMOVETORMENT
-	.set gBattleStringJP_PKMNCANTUSEMOVETORMENT, gText_Rom_5AA50B + 0x3C @ STRINGID STRINGID_PKMNCANTUSEMOVETORMENT; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCANTUSEMOVETORMENT, gBattleStringJP_BUTNOEFFECT + 0x3C @ STRINGID STRINGID_PKMNCANTUSEMOVETORMENT; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNCANTUSEMOVETAUNT
-	.set gBattleStringJP_PKMNCANTUSEMOVETAUNT, gText_Rom_5AA50B + 0x63 @ STRINGID STRINGID_PKMNCANTUSEMOVETAUNT; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCANTUSEMOVETAUNT, gBattleStringJP_BUTNOEFFECT + 0x63 @ STRINGID STRINGID_PKMNCANTUSEMOVETAUNT; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNCANTUSEMOVESEALED
-	.set gBattleStringJP_PKMNCANTUSEMOVESEALED, gText_Rom_5AA50B + 0x7C @ STRINGID STRINGID_PKMNCANTUSEMOVESEALED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNCANTUSEMOVESEALED, gBattleStringJP_BUTNOEFFECT + 0x7C @ STRINGID STRINGID_PKMNCANTUSEMOVESEALED; non-emitting semantic alias
 	.string "しかし こうかが なかった!{EOS}"
-	.if (. - gText_Rom_5AA50B) != 0xf
-	.error "gText_Rom_5AA50B must retain its original byte length"
+	.if (. - gBattleStringJP_BUTNOEFFECT) != 0xf
+	.error "gBattleStringJP_BUTNOEFFECT must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5AA51A, size=0x82
 	.byte 0xFD, 0x12, 0x1A, 0x00, 0x41, 0x0D, 0x0A, 0x14, 0x19, 0x00, 0x44, 0x07, 0x29, 0xFE, 0x2C, 0x3C
@@ -1361,15 +1328,14 @@ gText_Rom_5AA50B: @ 0x085AA50B
 
 	@ src/battle_message.c:365 battle_message_line_365
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5AA59C
+	.globl gBattleStringJP_PKMNMADEITRAIN
 	.globl gBattleStringJP_PKMNMADEITRAIN
 gBattleStringJP_PKMNMADEITRAIN: @ STRINGID STRINGID_PKMNMADEITRAIN semantic alias; opaque base retained
-gText_Rom_5AA59C: @ 0x085AA59C
 	.globl gBattleStringJP_PKMNRAISEDSPEED
-	.set gBattleStringJP_PKMNRAISEDSPEED, gText_Rom_5AA59C + 0x14 @ STRINGID STRINGID_PKMNRAISEDSPEED; non-emitting semantic alias
+	.set gBattleStringJP_PKMNRAISEDSPEED, gBattleStringJP_PKMNMADEITRAIN + 0x14 @ STRINGID STRINGID_PKMNRAISEDSPEED; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}の {B_SCR_ABILITY}で\nあめが ふりはじめた!{EOS}"
-	.if (. - gText_Rom_5AA59C) != 0x14
-	.error "gText_Rom_5AA59C must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNMADEITRAIN) != 0x14
+	.error "gBattleStringJP_PKMNMADEITRAIN must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5AA5B0, size=0xE
 	.byte 0xFD, 0x13, 0x1A, 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0x0D, 0x46, 0x24, 0x0B, 0x37, 0x00
@@ -1429,41 +1395,39 @@ gText_Rom_5AA6AA: @ 0x085AA6AA
 	.endif
 
 	@ src/battle_message.c:374 battle_message_line_374
-	.globl gText_Rom_5AA6B0
+	.globl gBattleStringJP_PKMNPREVENTSSTATLOSSWITH
 	.globl gBattleStringJP_PKMNPREVENTSSTATLOSSWITH
 gBattleStringJP_PKMNPREVENTSSTATLOSSWITH: @ STRINGID STRINGID_PKMNPREVENTSSTATLOSSWITH semantic alias; opaque base retained
-gText_Rom_5AA6B0: @ 0x085AA6B0
 	.globl gBattleStringJP_PKMNHURTSWITH
-	.set gBattleStringJP_PKMNHURTSWITH, gText_Rom_5AA6B0 + 0x16 @ STRINGID STRINGID_PKMNHURTSWITH; non-emitting semantic alias
+	.set gBattleStringJP_PKMNHURTSWITH, gBattleStringJP_PKMNPREVENTSSTATLOSSWITH + 0x16 @ STRINGID STRINGID_PKMNHURTSWITH; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_SCR_ABILITY}で\nのうりょくが さがらない!{EOS}"
-	.if (. - gText_Rom_5AA6B0) > 0x16
-	.error "gText_Rom_5AA6B0 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNPREVENTSSTATLOSSWITH) > 0x16
+	.error "gBattleStringJP_PKMNPREVENTSSTATLOSSWITH may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA6B0) < 0x16
-	.space 0x16 - (. - gText_Rom_5AA6B0)
+	.if (. - gBattleStringJP_PKMNPREVENTSSTATLOSSWITH) < 0x16
+	.space 0x16 - (. - gBattleStringJP_PKMNPREVENTSSTATLOSSWITH)
 	.endif
 	@ analyzed canonical ROM range 0x085AA6C6-0x085AA6D8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x10, 0x19, 0x00, 0xFD, 0x19, 0x44, 0xFE, 0xFD, 0x0F, 0x1A, 0x00, 0x07, 0x3E, 0x12, 0x02
 	.byte 0x10, 0xAB, 0xFF
-	.globl gText_Rom_5AA6D9
+	.globl gBattleStringJP_PKMNTRACED
 	.globl gBattleStringJP_PKMNTRACED
 gBattleStringJP_PKMNTRACED: @ STRINGID STRINGID_PKMNTRACED semantic alias; opaque base retained
-gText_Rom_5AA6D9: @ 0x085AA6D9
 	.globl gBattleStringJP_PKMNSXPREVENTSBURNS
-	.set gBattleStringJP_PKMNSXPREVENTSBURNS, gText_Rom_5AA6D9 + 0x14 @ STRINGID STRINGID_PKMNSXPREVENTSBURNS; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXPREVENTSBURNS, gBattleStringJP_PKMNTRACED + 0x14 @ STRINGID STRINGID_PKMNSXPREVENTSBURNS; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSXBLOCKSY
-	.set gBattleStringJP_PKMNSXBLOCKSY, gText_Rom_5AA6D9 + 0x24 @ STRINGID STRINGID_PKMNSXBLOCKSY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXBLOCKSY, gBattleStringJP_PKMNTRACED + 0x24 @ STRINGID STRINGID_PKMNSXBLOCKSY; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSXBLOCKSY2
-	.set gBattleStringJP_PKMNSXBLOCKSY2, gText_Rom_5AA6D9 + 0x36 @ STRINGID STRINGID_PKMNSXBLOCKSY2; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXBLOCKSY2, gBattleStringJP_PKMNTRACED + 0x36 @ STRINGID STRINGID_PKMNSXBLOCKSY2; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSXRESTOREDHPALITTLE2
-	.set gBattleStringJP_PKMNSXRESTOREDHPALITTLE2, gText_Rom_5AA6D9 + 0x48 @ STRINGID STRINGID_PKMNSXRESTOREDHPALITTLE2; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXRESTOREDHPALITTLE2, gBattleStringJP_PKMNTRACED + 0x48 @ STRINGID STRINGID_PKMNSXRESTOREDHPALITTLE2; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_BUFF1}の\n{B_BUFF2}を トレースした!{EOS}"
-	.if (. - gText_Rom_5AA6D9) > 0x14
-	.error "gText_Rom_5AA6D9 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNTRACED) > 0x14
+	.error "gBattleStringJP_PKMNTRACED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA6D9) < 0x14
-	.space 0x14 - (. - gText_Rom_5AA6D9)
+	.if (. - gBattleStringJP_PKMNTRACED) < 0x14
+	.space 0x14 - (. - gBattleStringJP_PKMNTRACED)
 	.endif
 	@ analyzed canonical ROM range 0x085AA6ED-0x085AA72C
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -1474,19 +1438,18 @@ gText_Rom_5AA6D9: @ 0x085AA6D9
 .elseif .L__inc_fragment_select_d31dea23abe1 == 13
 	@ src/battle_message.c:486 battle_message_line_486
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5AA746
+	.globl gBattleStringJP_PKMNSXINTENSIFIEDSUN
 	.globl gBattleStringJP_PKMNSXINTENSIFIEDSUN
 gBattleStringJP_PKMNSXINTENSIFIEDSUN: @ STRINGID STRINGID_PKMNSXINTENSIFIEDSUN semantic alias; opaque base retained
-gText_Rom_5AA746: @ 0x085AA746
 	.globl gBattleStringJP_PKMNSXPREVENTSYLOSS
-	.set gBattleStringJP_PKMNSXPREVENTSYLOSS, gText_Rom_5AA746 + 0x15 @ STRINGID STRINGID_PKMNSXPREVENTSYLOSS; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXPREVENTSYLOSS, gBattleStringJP_PKMNSXINTENSIFIEDSUN + 0x15 @ STRINGID STRINGID_PKMNSXPREVENTSYLOSS; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSXINFATUATEDY
-	.set gBattleStringJP_PKMNSXINFATUATEDY, gText_Rom_5AA746 + 0x28 @ STRINGID STRINGID_PKMNSXINFATUATEDY; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXINFATUATEDY, gBattleStringJP_PKMNSXINTENSIFIEDSUN + 0x28 @ STRINGID STRINGID_PKMNSXINFATUATEDY; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNSXMADEYINEFFECTIVE
-	.set gBattleStringJP_PKMNSXMADEYINEFFECTIVE, gText_Rom_5AA746 + 0x3F @ STRINGID STRINGID_PKMNSXMADEYINEFFECTIVE; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXMADEYINEFFECTIVE, gBattleStringJP_PKMNSXINTENSIFIEDSUN + 0x3F @ STRINGID STRINGID_PKMNSXMADEYINEFFECTIVE; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}の {B_SCR_ABILITY}で\nひざしが つよくなった!{EOS}"
-	.if (. - gText_Rom_5AA746) != 0x15
-	.error "gText_Rom_5AA746 must retain its original byte length"
+	.if (. - gBattleStringJP_PKMNSXINTENSIFIEDSUN) != 0x15
+	.error "gBattleStringJP_PKMNSXINTENSIFIEDSUN must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5AA75B, size=0x3C
 	.byte 0xFD, 0x13, 0x1A, 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0xFD, 0x00, 0x37, 0x00, 0x0B, 0x37, 0x27, 0x15
@@ -1495,35 +1458,33 @@ gText_Rom_5AA746: @ 0x085AA746
 	.byte 0x44, 0xFE, 0xFD, 0x14, 0x37, 0x00, 0x07, 0x06, 0x15, 0x02, 0xAB, 0xFF
 
 	@ src/battle_message.c:504 battle_message_line_504
-	.globl gText_Rom_5AA797
+	.globl gBattleStringJP_PKMNSXCUREDYPROBLEM
 	.globl gBattleStringJP_PKMNSXCUREDYPROBLEM
 gBattleStringJP_PKMNSXCUREDYPROBLEM: @ STRINGID STRINGID_PKMNSXCUREDYPROBLEM semantic alias; opaque base retained
-gText_Rom_5AA797: @ 0x085AA797
 	.globl gBattleStringJP_ITSUCKEDLIQUIDOOZE
-	.set gBattleStringJP_ITSUCKEDLIQUIDOOZE, gText_Rom_5AA797 + 0x17 @ STRINGID STRINGID_ITSUCKEDLIQUIDOOZE; non-emitting semantic alias
+	.set gBattleStringJP_ITSUCKEDLIQUIDOOZE, gBattleStringJP_PKMNSXCUREDYPROBLEM + 0x17 @ STRINGID STRINGID_ITSUCKEDLIQUIDOOZE; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_SCR_ABILITY}で\n{B_BUFF1}じょうたいが なおった!{EOS}"
-	.if (. - gText_Rom_5AA797) > 0x17
-	.error "gText_Rom_5AA797 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNSXCUREDYPROBLEM) > 0x17
+	.error "gBattleStringJP_PKMNSXCUREDYPROBLEM may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA797) < 0x17
-	.space 0x17 - (. - gText_Rom_5AA797)
+	.if (. - gBattleStringJP_PKMNSXCUREDYPROBLEM) < 0x17
+	.space 0x17 - (. - gBattleStringJP_PKMNSXCUREDYPROBLEM)
 	.endif
 	@ Decoded text from ROM range: offset=0x5AA7AE, size=0xE
 	.string "ヘドロえきを　すいとった！{EOS}"
 
 	@ src/battle_message.c:469 battle_message_line_469
-	.globl gText_Rom_5AA7BC
+	.globl gBattleStringJP_PKMNTRANSFORMED
 	.globl gBattleStringJP_PKMNTRANSFORMED
 gBattleStringJP_PKMNTRANSFORMED: @ STRINGID STRINGID_PKMNTRANSFORMED semantic alias; opaque base retained
-gText_Rom_5AA7BC: @ 0x085AA7BC
 	.globl gBattleStringJP_PKMNSXTOOKATTACK
-	.set gBattleStringJP_PKMNSXTOOKATTACK, gText_Rom_5AA7BC + 0x10 @ STRINGID STRINGID_PKMNSXTOOKATTACK; non-emitting semantic alias
+	.set gBattleStringJP_PKMNSXTOOKATTACK, gBattleStringJP_PKMNTRANSFORMED + 0x10 @ STRINGID STRINGID_PKMNSXTOOKATTACK; non-emitting semantic alias
 	.string "{B_SCR_NAME_WITH_PREFIX}の すがたが\nへんかした!{EOS}"
-	.if (. - gText_Rom_5AA7BC) > 0x10
-	.error "gText_Rom_5AA7BC may not grow beyond its original slot"
+	.if (. - gBattleStringJP_PKMNTRANSFORMED) > 0x10
+	.error "gBattleStringJP_PKMNTRANSFORMED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA7BC) < 0x10
-	.space 0x10 - (. - gText_Rom_5AA7BC)
+	.if (. - gBattleStringJP_PKMNTRANSFORMED) < 0x10
+	.space 0x10 - (. - gBattleStringJP_PKMNTRANSFORMED)
 	.endif
 	@ analyzed canonical ROM range 0x085AA7CC-0x085AA7DE
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -1562,18 +1523,17 @@ gBattleStringJP_HAILCONTINUES: @ 0x085AAB82
 	.endif
 
 	@ src/battle_message.c:408 battle_message_line_408
-	.globl gText_Rom_5AAB90
+	.globl gBattleStringJP_HAILSTOPPED
 	.globl gBattleStringJP_HAILSTOPPED
 gBattleStringJP_HAILSTOPPED: @ STRINGID STRINGID_HAILSTOPPED semantic alias; opaque base retained
-gText_Rom_5AAB90: @ 0x085AAB90
 	.globl gBattleStringJP_FAILEDTOSPITUP
-	.set gBattleStringJP_FAILEDTOSPITUP, gText_Rom_5AAB90 + 0xC @ STRINGID STRINGID_FAILEDTOSPITUP; non-emitting semantic alias
+	.set gBattleStringJP_FAILEDTOSPITUP, gBattleStringJP_HAILSTOPPED + 0xC @ STRINGID STRINGID_FAILEDTOSPITUP; non-emitting semantic alias
 	.string "あられが ふりやんだ!{EOS}"
-	.if (. - gText_Rom_5AAB90) > 0xc
-	.error "gText_Rom_5AAB90 may not grow beyond its original slot"
+	.if (. - gBattleStringJP_HAILSTOPPED) > 0xc
+	.error "gBattleStringJP_HAILSTOPPED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AAB90) < 0xc
-	.space 0xc - (. - gText_Rom_5AAB90)
+	.if (. - gBattleStringJP_HAILSTOPPED) < 0xc
+	.space 0xc - (. - gBattleStringJP_HAILSTOPPED)
 	.endif
 	@ analyzed canonical ROM range 0x085AAB9C-0x085AABA8
 	@ structured u8 payload; no safe higher-level semantic type was provable
