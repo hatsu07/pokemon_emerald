@@ -703,6 +703,8 @@ gBattleStringJP_PKMNTURNEDAWAY: @ 0x085AACCE
 
 	@ src/battle_message.c:439 battle_message_line_439
 	.globl gText_Rom_5AACDC
+	.globl gBattleStringJP_PKMNPRETENDNOTNOTICE
+gBattleStringJP_PKMNPRETENDNOTNOTICE: @ STRINGID STRINGID_PKMNPRETENDNOTNOTICE semantic alias; opaque base retained
 gText_Rom_5AACDC: @ 0x085AACDC
 	.string "{B_ATK_NAME_WITH_PREFIX}は しらんぷりした!{EOS}"
 	.if (. - gText_Rom_5AACDC) > 0xd
@@ -784,6 +786,8 @@ gBattleStringJP_PKMNENTHRALLEDBYX: @ 0x085AAD8B
 
 	@ src/battle_message.c:446 battle_message_line_446
 	.globl gText_Rom_5AADA4
+	.globl gBattleStringJP_PKMNIGNOREDX
+gBattleStringJP_PKMNIGNOREDX: @ STRINGID STRINGID_PKMNIGNOREDX semantic alias; opaque base retained
 gText_Rom_5AADA4: @ 0x085AADA4
 	.string "{B_OPPONENT_MON1_NAME}は {B_BUFF1}に\nみむきも しない ようだ!{EOS}"
 	.if (. - gText_Rom_5AADA4) > 0x16
@@ -1370,6 +1374,8 @@ gBattleStringJP_AARGHALMOSTHADIT: @ 0x085AB192
 .elseif .L__inc_fragment_select_c3d2d9fd16ac == 9
 	@ src/battle_message.c:425 battle_message_line_425
 	.globl gText_Rom_5AB1AA
+	.globl gBattleStringJP_SHOOTSOCLOSE
+gBattleStringJP_SHOOTSOCLOSE: @ STRINGID STRINGID_SHOOTSOCLOSE semantic alias; opaque base retained
 gText_Rom_5AB1AA: @ 0x085AB1AA
 	.string "おしい!\nあと ちょっとの ところだったのに!{EOS}"
 	.if (. - gText_Rom_5AB1AA) > 0x18

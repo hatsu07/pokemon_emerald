@@ -128,6 +128,8 @@ gText_Rom_5A9806: @ 0x085A9806
 
 	@ src/battle_message.c:432 battle_message_line_432
 	.globl gText_Rom_5A980F
+	.globl gBattleStringJP_CANTESCAPE2
+gBattleStringJP_CANTESCAPE2: @ STRINGID STRINGID_CANTESCAPE2 semantic alias; opaque base retained
 gText_Rom_5A980F: @ 0x085A980F
 	.string "にげられない！\p{EOS}"
 	.if (. - gText_Rom_5A980F) > 0x9

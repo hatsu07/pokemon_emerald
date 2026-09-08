@@ -334,7 +334,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_PKMNBROKEFREE @ +0x3EC
 	.4byte gBattleStringJP_ITAPPEAREDCAUGHT @ +0x3F0
 	.4byte gBattleStringJP_AARGHALMOSTHADIT @ +0x3F4
-	.4byte gText_Rom_5AB1AA @ +0x3F8
+	.4byte gBattleStringJP_SHOOTSOCLOSE @ +0x3F8
 	@ ANALYSIS: POINTER_TABLE entries=5 size=0x14
 	.4byte gText_Rom_5AB1AA + 0x18
 	.4byte gText_Rom_5AB1AA + 0x31
@@ -343,21 +343,21 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte sText_Lanettes + 0x5
 	.4byte gBattleStringJP_ITISRAINING @ +0x410
 	.4byte gBattleStringJP_SANDSTORMISRAGING @ +0x414
-	.4byte gText_Rom_5A980F @ +0x418
+	.4byte gBattleStringJP_CANTESCAPE2 @ +0x418
 	.4byte gBattleStringJP_PKMNIGNORESASLEEP @ +0x41C
 	.4byte gBattleStringJP_PKMNIGNOREDORDERS @ +0x420
 	.4byte gBattleStringJP_PKMNBEGANTONAP @ +0x424
 	.4byte gBattleStringJP_PKMNLOAFING @ +0x428
 	.4byte gBattleStringJP_PKMNWONTOBEY @ +0x42C
 	.4byte gBattleStringJP_PKMNTURNEDAWAY @ +0x430
-	.4byte gText_Rom_5AACDC @ +0x434
+	.4byte gBattleStringJP_PKMNPRETENDNOTNOTICE @ +0x434
 	.4byte gText_Rom_5AACDC + 0xD @ +0x438
 	.4byte gBattleStringJP_CREPTCLOSER @ +0x43C
 	.4byte gBattleStringJP_CANTGETCLOSER @ +0x440
 	.4byte gBattleStringJP_PKMNWATCHINGCAREFULLY @ +0x444
 	.4byte gBattleStringJP_PKMNCURIOUSABOUTX @ +0x448
 	.4byte gBattleStringJP_PKMNENTHRALLEDBYX @ +0x44C
-	.4byte gText_Rom_5AADA4 @ +0x450
+	.4byte gBattleStringJP_PKMNIGNOREDX @ +0x450
 	.4byte gText_Rom_5AADA4 + 0x16 @ +0x454
 	.4byte gText_Rom_5AADCD @ +0x458
 	.4byte gBattleStringJP_PKMNSITEMCUREDPARALYSIS @ +0x45C
