@@ -7,6 +7,18 @@
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5AA60C
 gText_Rom_5AA60C: @ 0x085AA60C
+	.globl gBattleStringJP_PKMNCHANGEDTYPEWITH
+	.set gBattleStringJP_PKMNCHANGEDTYPEWITH, gText_Rom_5AA60C + 0x5 @ STRINGID STRINGID_PKMNCHANGEDTYPEWITH; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNPREVENTSPARALYSISWITH
+	.set gBattleStringJP_PKMNPREVENTSPARALYSISWITH, gText_Rom_5AA60C + 0x19 @ STRINGID STRINGID_PKMNPREVENTSPARALYSISWITH; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNPREVENTSROMANCEWITH
+	.set gBattleStringJP_PKMNPREVENTSROMANCEWITH, gText_Rom_5AA60C + 0x28 @ STRINGID STRINGID_PKMNPREVENTSROMANCEWITH; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNPREVENTSPOISONINGWITH
+	.set gBattleStringJP_PKMNPREVENTSPOISONINGWITH, gText_Rom_5AA60C + 0x3C @ STRINGID STRINGID_PKMNPREVENTSPOISONINGWITH; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNPREVENTSCONFUSIONWITH
+	.set gBattleStringJP_PKMNPREVENTSCONFUSIONWITH, gText_Rom_5AA60C + 0x4E @ STRINGID STRINGID_PKMNPREVENTSCONFUSIONWITH; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNRAISEDFIREPOWERWITH
+	.set gBattleStringJP_PKMNRAISEDFIREPOWERWITH, gText_Rom_5AA60C + 0x5F @ STRINGID STRINGID_PKMNRAISEDFIREPOWERWITH; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5AA60C) > 0x5
 	.error "gText_Rom_5AA60C may not grow beyond its original slot"

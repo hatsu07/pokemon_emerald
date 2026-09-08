@@ -92,6 +92,8 @@ gText_Rom_57CB84: @ 0x0857CB84
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5AA80C
 gText_Rom_5AA80C: @ 0x085AA80C
+	.globl gBattleStringJP_PKMNSXMADEITINEFFECTIVE
+	.set gBattleStringJP_PKMNSXMADEITINEFFECTIVE, gText_Rom_5AA80C + 0x5 @ STRINGID STRINGID_PKMNSXMADEITINEFFECTIVE; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5AA80C) > 0x5
 	.error "gText_Rom_5AA80C may not grow beyond its original slot"
@@ -116,6 +118,8 @@ gText_Rom_5AA821: @ 0x085AA821
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5AABA9
 gText_Rom_5AABA9: @ 0x085AABA9
+	.globl gBattleStringJP_FAILEDTOSWALLOW
+	.set gBattleStringJP_FAILEDTOSWALLOW, gText_Rom_5AABA9 + 0x5 @ STRINGID STRINGID_FAILEDTOSWALLOW; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5AABA9) > 0x5
 	.error "gText_Rom_5AABA9 may not grow beyond its original slot"
@@ -128,6 +132,8 @@ gText_Rom_5AABA9: @ 0x085AABA9
 	.byte 0x0C, 0x06, 0x0C, 0x00, 0x15, 0x16, 0x23, 0x00, 0x19, 0x20, 0x0A, 0x22, 0x15
 	.globl gText_Rom_5AABBB
 gText_Rom_5AABBB: @ 0x085AABBB
+	.globl gBattleStringJP_WINDBECAMEHEATWAVE
+	.set gBattleStringJP_WINDBECAMEHEATWAVE, gText_Rom_5AABBB + 0x5 @ STRINGID STRINGID_WINDBECAMEHEATWAVE; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5AABBB) > 0x5
 	.error "gText_Rom_5AABBB may not grow beyond its original slot"

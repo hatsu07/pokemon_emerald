@@ -613,6 +613,8 @@ gEasyChatGroup_Endings: @ 0x085764B4
 	@ src/data/easy_chat/easy_chat_group_endings.h:184 easy_chat_group_endings_line_184
 	.globl gText_Rom_5A985E
 gText_Rom_5A985E: @ 0x085A985E
+	.globl gBattleStringJP_PKMNALREADYASLEEP2
+	.set gBattleStringJP_PKMNALREADYASLEEP2, gText_Rom_5A985E + 0x4 @ STRINGID STRINGID_PKMNALREADYASLEEP2; non-emitting semantic alias
 	.string "ている{EOS}"
 	.if (. - gText_Rom_5A985E) > 0x4
 	.error "gText_Rom_5A985E may not grow beyond its original slot"
@@ -625,6 +627,8 @@ gText_Rom_5A985E: @ 0x085A985E
 	.byte 0xFD, 0x0F, 0x1A, 0x00, 0x0D, 0x44, 0x16, 0xFE, 0x18, 0x21, 0x50
 	.globl gText_Rom_5A986D
 gText_Rom_5A986D: @ 0x085A986D
+	.globl gBattleStringJP_PKMNWASNTAFFECTED
+	.set gBattleStringJP_PKMNWASNTAFFECTED, gText_Rom_5A986D + 0x4 @ STRINGID STRINGID_PKMNWASNTAFFECTED; non-emitting semantic alias
 	.string "ている{EOS}"
 	.if (. - gText_Rom_5A986D) > 0x4
 	.error "gText_Rom_5A986D may not grow beyond its original slot"

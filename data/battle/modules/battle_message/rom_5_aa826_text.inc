@@ -3,6 +3,12 @@
 	.globl gBattleStringJP_PKMNSXPREVENTSFLINCHING
 gBattleStringJP_PKMNSXPREVENTSFLINCHING: @ STRINGID STRINGID_PKMNSXPREVENTSFLINCHING semantic alias; opaque base retained
 gText_Rom_5AA826: @ 0x085AA826
+	.globl gBattleStringJP_PKMNSXPREVENTSYSZ
+	.set gBattleStringJP_PKMNSXPREVENTSYSZ, gText_Rom_5AA826 + 0xF @ STRINGID STRINGID_PKMNSXPREVENTSYSZ; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNSXCUREDITSYPROBLEM
+	.set gBattleStringJP_PKMNSXCUREDITSYPROBLEM, gText_Rom_5AA826 + 0x25 @ STRINGID STRINGID_PKMNSXCUREDITSYPROBLEM; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNSXHADNOEFFECTONY
+	.set gBattleStringJP_PKMNSXHADNOEFFECTONY, gText_Rom_5AA826 + 0x37 @ STRINGID STRINGID_PKMNSXHADNOEFFECTONY; non-emitting semantic alias
 	.string "{B_EFF_NAME_WITH_PREFIX}は {B_EFF_ABILITY}で\nひるまない!{EOS}"
 	.if (. - gText_Rom_5AA826) > 0xf
 	.error "gText_Rom_5AA826 may not grow beyond its original slot"

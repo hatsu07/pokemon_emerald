@@ -1,6 +1,8 @@
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5AA86C
 gText_Rom_5AA86C: @ 0x085AA86C
+	.globl gBattleStringJP_STATSHARPLY
+	.set gBattleStringJP_STATSHARPLY, gText_Rom_5AA86C + 0x5 @ STRINGID STRINGID_STATSHARPLY; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5AA86C) > 0x5
 	.error "gText_Rom_5AA86C may not grow beyond its original slot"

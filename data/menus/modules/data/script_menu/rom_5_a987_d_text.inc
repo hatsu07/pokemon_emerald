@@ -1,6 +1,12 @@
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5A987D
 gText_Rom_5A987D: @ 0x085A987D
+	.globl gBattleStringJP_PKMNWASPOISONED
+	.set gBattleStringJP_PKMNWASPOISONED, gText_Rom_5A987D + 0x5 @ STRINGID STRINGID_PKMNWASPOISONED; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNPOISONEDBY
+	.set gBattleStringJP_PKMNPOISONEDBY, gText_Rom_5A987D + 0x11 @ STRINGID STRINGID_PKMNPOISONEDBY; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNALREADYPOISONED
+	.set gBattleStringJP_PKMNALREADYPOISONED, gText_Rom_5A987D + 0x3A @ STRINGID STRINGID_PKMNALREADYPOISONED; non-emitting semantic alias
 	.globl gBattleStringJP_PKMNHURTBYPOISON
 	.set gBattleStringJP_PKMNHURTBYPOISON, gText_Rom_5A987D + 0x25 @ STRINGID STRINGID_PKMNHURTBYPOISON; non-emitting interior alias
 

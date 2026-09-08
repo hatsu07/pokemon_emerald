@@ -1,6 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_endings.h:184 easy_chat_group_endings_line_184
 	.globl gText_Rom_5A9EBF
 gText_Rom_5A9EBF: @ 0x085A9EBF
+	.globl gBattleStringJP_PKMNUNLEASHEDENERGY
+	.set gBattleStringJP_PKMNUNLEASHEDENERGY, gText_Rom_5A9EBF + 0x4 @ STRINGID STRINGID_PKMNUNLEASHEDENERGY; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNFATIGUECONFUSION
+	.set gBattleStringJP_PKMNFATIGUECONFUSION, gText_Rom_5A9EBF + 0x13 @ STRINGID STRINGID_PKMNFATIGUECONFUSION; non-emitting semantic alias
+	.globl gBattleStringJP_PLAYERPICKEDUPMONEY
+	.set gBattleStringJP_PLAYERPICKEDUPMONEY, gText_Rom_5A9EBF + 0x26 @ STRINGID STRINGID_PLAYERPICKEDUPMONEY; non-emitting semantic alias
 	.string "ている{EOS}"
 	.if (. - gText_Rom_5A9EBF) > 0x4
 	.error "gText_Rom_5A9EBF may not grow beyond its original slot"

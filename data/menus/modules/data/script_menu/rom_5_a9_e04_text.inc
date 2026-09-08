@@ -1,6 +1,10 @@
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5A9E04
 gText_Rom_5A9E04: @ 0x085A9E04
+	.globl gBattleStringJP_PKMNWOKEUPINUPROAR
+	.set gBattleStringJP_PKMNWOKEUPINUPROAR, gText_Rom_5A9E04 + 0x5 @ STRINGID STRINGID_PKMNWOKEUPINUPROAR; non-emitting semantic alias
+	.globl gBattleStringJP_PKMNCAUSEDUPROAR
+	.set gBattleStringJP_PKMNCAUSEDUPROAR, gText_Rom_5A9E04 + 0x18 @ STRINGID STRINGID_PKMNCAUSEDUPROAR; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5A9E04) > 0x5
 	.error "gText_Rom_5A9E04 may not grow beyond its original slot"
