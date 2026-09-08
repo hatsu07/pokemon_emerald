@@ -207,10 +207,10 @@ sRemainingTrainersHintTexts1: @ 0x085DF4EC
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
 	.globl sExitDirectionHintTexts2
 sExitDirectionHintTexts2: @ 0x085DF50C
-	.4byte EventText_JP_0822D827
-	.4byte EventText_JP_0822D842
-	.4byte EventText_JP_0822D85D
-	.4byte EventText_JP_0822D878
+	.4byte BattlePyramid_Text_ExitDirectionHint2Variant1
+	.4byte BattlePyramid_Text_ExitDirectionHint2Variant2
+	.4byte BattlePyramid_Text_ExitDirectionHint2Variant3
+	.4byte BattlePyramid_Text_ExitDirectionHint2Variant4
 	.globl sRemainingItemsHintTexts2
 sRemainingItemsHintTexts2: @ 0x085DF51C
 	.4byte BattlePyramid_Text_ZeroItemsRemaining2 @ ROM pointer 0x0822DCD0
@@ -235,10 +235,10 @@ sRemainingTrainersHintTexts2: @ 0x085DF540
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
 	.globl sExitDirectionHintTexts3
 sExitDirectionHintTexts3: @ 0x085DF560
-	.4byte EventText_JP_0822D893
-	.4byte EventText_JP_0822D8A7
-	.4byte EventText_JP_0822D8BB
-	.4byte EventText_JP_0822D8CF
+	.4byte BattlePyramid_Text_ExitDirectionHint3Variant1
+	.4byte BattlePyramid_Text_ExitDirectionHint3Variant2
+	.4byte BattlePyramid_Text_ExitDirectionHint3Variant3
+	.4byte BattlePyramid_Text_ExitDirectionHint3Variant4
 	.globl sRemainingItemsHintTexts3
 sRemainingItemsHintTexts3: @ 0x085DF570
 	.4byte BattlePyramid_Text_ZeroItemsRemaining3 @ ROM pointer 0x0822DE48
@@ -263,10 +263,10 @@ sRemainingTrainersHintTexts3: @ 0x085DF594
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
 	.globl sExitDirectionHintTexts4
 sExitDirectionHintTexts4: @ 0x085DF5B4
-	.4byte EventText_JP_0822D8E3
-	.4byte EventText_JP_0822D903
-	.4byte EventText_JP_0822D923
-	.4byte EventText_JP_0822D943
+	.4byte BattlePyramid_Text_ExitDirectionHint4Variant1
+	.4byte BattlePyramid_Text_ExitDirectionHint4Variant2
+	.4byte BattlePyramid_Text_ExitDirectionHint4Variant3
+	.4byte BattlePyramid_Text_ExitDirectionHint4Variant4
 	.globl sRemainingItemsHintTexts4
 sRemainingItemsHintTexts4: @ 0x085DF5C4
 	.4byte BattlePyramid_Text_ZeroItemsRemaining4 @ ROM pointer 0x0822DFBD
@@ -291,10 +291,10 @@ sRemainingTrainersHintTexts4: @ 0x085DF5E8
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
 	.globl sExitDirectionHintTexts5
 sExitDirectionHintTexts5: @ 0x085DF608
-	.4byte EventText_JP_0822D963
-	.4byte EventText_JP_0822D977
-	.4byte EventText_JP_0822D98B
-	.4byte EventText_JP_0822D99F
+	.4byte BattlePyramid_Text_ExitDirectionHint5Variant1
+	.4byte BattlePyramid_Text_ExitDirectionHint5Variant2
+	.4byte BattlePyramid_Text_ExitDirectionHint5Variant3
+	.4byte BattlePyramid_Text_ExitDirectionHint5Variant4
 	.globl sRemainingItemsHintTexts5
 sRemainingItemsHintTexts5: @ 0x085DF618
 	.4byte BattlePyramid_Text_ZeroItemsRemaining5 @ ROM pointer 0x0822E0E7
@@ -319,10 +319,10 @@ sRemainingTrainersHintTexts5: @ 0x085DF63C
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
 	.globl sExitDirectionHintTexts6
 sExitDirectionHintTexts6: @ 0x085DF65C
-	.4byte EventText_JP_0822D9B3
-	.4byte EventText_JP_0822D9C8
-	.4byte EventText_JP_0822D9DD
-	.4byte EventText_JP_0822D9F2
+	.4byte BattlePyramid_Text_ExitDirectionHint6Variant1
+	.4byte BattlePyramid_Text_ExitDirectionHint6Variant2
+	.4byte BattlePyramid_Text_ExitDirectionHint6Variant3
+	.4byte BattlePyramid_Text_ExitDirectionHint6Variant4
 	.globl sRemainingItemsHintTexts6
 sRemainingItemsHintTexts6: @ 0x085DF66C
 	.4byte BattlePyramid_Text_ZeroItemsRemaining6 @ ROM pointer 0x0822E24B

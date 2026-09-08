@@ -280,30 +280,30 @@ sPointerTable_08560CF4:
 	.4byte gText_Contest_DidNotAppeal @ +0x14
 	.4byte gText_Contest_JudgeImpressionUnchanged @ +0x18
 	.4byte gText_Contest_ImpressionBouncedBack @ +0x1C
-	.4byte EventText_JP_0824B4F7 @ +0x20
-	.4byte EventText_JP_0824B529 @ +0x24
-	.4byte EventText_JP_0824B53D @ +0x28
-	.4byte EventText_JP_0824B555 @ +0x2C
-	.4byte EventText_JP_0824B56E @ +0x30
-	.4byte EventText_JP_0824B580 @ +0x34
-	.4byte EventText_JP_0824B597 @ +0x38
-	.4byte EventText_JP_0824B5A8 @ +0x3C
-	.4byte EventText_JP_0824B5BA @ +0x40
-	.4byte EventText_JP_0824B5D3 @ +0x44
-	.4byte EventText_JP_0824B5ED @ +0x48
-	.4byte EventText_JP_0824B607 @ +0x4C
-	.4byte EventText_JP_0824B625 @ +0x50
-	.4byte EventText_JP_0824B641 @ +0x54
-	.4byte EventText_JP_0824B65E @ +0x58
-	.4byte EventText_JP_0824B674 @ +0x5C
-	.4byte EventText_JP_0824B693 @ +0x60
-	.4byte EventText_JP_0824B6AF @ +0x64
-	.4byte EventText_JP_0824B6C8 @ +0x68
-	.4byte EventText_JP_0824B4F7 @ +0x6C
-	.4byte EventText_JP_0824B4F7 @ +0x70
-	.4byte EventText_JP_0824B4F7 @ +0x74
-	.4byte EventText_JP_0824B6D9 @ +0x78
-	.4byte EventText_JP_0824B6F3 @ +0x7C
+	.4byte gText_Contest_EmptyEffectText @ +0x20
+	.4byte gText_Contest_AppealEffectWoreOff @ +0x24
+	.4byte gText_Contest_SpecialAppealEffectWoreOff @ +0x28
+	.4byte gText_Contest_MadeAllAppealsEqual @ +0x2C
+	.4byte gText_Contest_LoweredTargetAppeal @ +0x30
+	.4byte gText_Contest_LoweredAppealsMoreNoticeableThanUser @ +0x34
+	.4byte gText_Contest_StoleTargetAttention @ +0x38
+	.4byte gText_Contest_LoweredTargetAppealAgain @ +0x3C
+	.4byte gText_Contest_GreatlyLoweredAllAppeals @ +0x40
+	.4byte gText_Contest_AppealExpectationRoseAgain @ +0x44
+	.4byte gText_Contest_LoweredMoreNoticeableAppeals @ +0x48
+	.4byte gText_Contest_LoweredJudgeFavoriteAppeal @ +0x4C
+	.4byte gText_Contest_HalvedOtherAppeals @ +0x50
+	.4byte gText_Contest_UsedStartleFrustration @ +0x54
+	.4byte gText_Contest_CannotParticipateInAppeals @ +0x58
+	.4byte gText_Contest_WonJudgesHeart @ +0x5C
+	.4byte gText_Contest_AppealExpectationRoseSlightly @ +0x60
+	.4byte gText_Contest_StoodOutPerSpecialAppeal @ +0x64
+	.4byte gText_Contest_StoodOutAsMuchAsUser @ +0x68
+	.4byte gText_Contest_EmptyEffectText @ +0x6C
+	.4byte gText_Contest_EmptyEffectText @ +0x70
+	.4byte gText_Contest_EmptyEffectText @ +0x74
+	.4byte gText_Contest_MadeStartledAppealLessNoticeable @ +0x78
+	.4byte gText_Contest_MadeAppealEqualToAll @ +0x7C
 	.global gContestTextPointerTable
 gContestTextPointerTable:
 	.4byte gContestTextPointerTable_Entry00

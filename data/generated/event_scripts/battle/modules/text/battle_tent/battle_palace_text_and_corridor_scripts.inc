@@ -122,7 +122,7 @@ BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded: @ 0x0822A72D
 	.endif
 	@ ANALYSIS: SOURCE_RANGE offset=0x22A748, size=0x1E
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_0822A748: @ 0x0822A748
+BattleFrontier_BattlePalaceLobby_Text_AwardBattlePointsFor7WinStreak: @ 0x0822A748
 	.string "7にんぬきの　あかしに\nバトルポイントを　さしあげよう……{EOS}"
 	@ field-script:0x1F6474 BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize
 	.globl BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize

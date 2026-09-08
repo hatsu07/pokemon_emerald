@@ -554,5 +554,5 @@ SlateportCity_BattleTentLobby_Text_ExplainMonRules: @ 0x0827589C
 	.endif
 	@ analyzed canonical ROM range 0x082758DA-0x082758F7
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_082758DA: @ 0x082758DA
+VerdanturfTown_BattleTentLobby_Text_RulesAreListed: @ 0x082758DA
 	.string "バトルテント　シダケ　かいじょうの\nルールが　かかれてる!{EOS}"

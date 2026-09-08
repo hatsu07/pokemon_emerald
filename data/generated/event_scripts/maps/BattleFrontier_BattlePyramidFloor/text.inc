@@ -31,73 +31,73 @@ gText_BattlePyramidConfirmRetire: @ 0x0822D78F
 	.endif
 	@ analyzed canonical ROM range 0x0822D7B3-0x0822DA06
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_0822D7B3: @ 0x0822D7B3
+BattlePyramid_Text_ExitDirectionHint1Variant1: @ 0x0822D7B3
 	.string "この　だんの　でぐちは\n{ESCAPE}　の　ほうこうに　あるんだよ{EOS}"
-EventText_JP_0822D7D0: @ 0x0822D7D0
+BattlePyramid_Text_ExitDirectionHint1Variant2: @ 0x0822D7D0
 	.string "この　だんの　でぐちは\n{ESCAPE}いの　ほうこうに　あるんだよ{EOS}"
-EventText_JP_0822D7ED: @ 0x0822D7ED
+BattlePyramid_Text_ExitDirectionHint1Variant3: @ 0x0822D7ED
 	.string "この　だんの　でぐちは\n{ESCAPE}うの　ほうこうに　あるんだよ{EOS}"
-EventText_JP_0822D80A: @ 0x0822D80A
+BattlePyramid_Text_ExitDirectionHint1Variant4: @ 0x0822D80A
 	.string "この　だんの　でぐちは\n{ESCAPE}あの　ほうこうに　あるんだよ{EOS}"
-.globl EventText_JP_0822D827
-EventText_JP_0822D827: @ 0x0822D827
+.globl BattlePyramid_Text_ExitDirectionHint2Variant1
+BattlePyramid_Text_ExitDirectionHint2Variant1: @ 0x0822D827
 	.string "この　だんの　でぐちは\n{ESCAPE}　の　ほうこうに　あるの{EOS}"
-.globl EventText_JP_0822D842
-EventText_JP_0822D842: @ 0x0822D842
+.globl BattlePyramid_Text_ExitDirectionHint2Variant2
+BattlePyramid_Text_ExitDirectionHint2Variant2: @ 0x0822D842
 	.string "この　だんの　でぐちは\n{ESCAPE}いの　ほうこうに　あるの{EOS}"
-.globl EventText_JP_0822D85D
-EventText_JP_0822D85D: @ 0x0822D85D
+.globl BattlePyramid_Text_ExitDirectionHint2Variant3
+BattlePyramid_Text_ExitDirectionHint2Variant3: @ 0x0822D85D
 	.string "この　だんの　でぐちは\n{ESCAPE}うの　ほうこうに　あるの{EOS}"
-.globl EventText_JP_0822D878
-EventText_JP_0822D878: @ 0x0822D878
+.globl BattlePyramid_Text_ExitDirectionHint2Variant4
+BattlePyramid_Text_ExitDirectionHint2Variant4: @ 0x0822D878
 	.string "この　だんの　でぐちは\n{ESCAPE}あの　ほうこうに　あるの{EOS}"
-.globl EventText_JP_0822D893
-EventText_JP_0822D893: @ 0x0822D893
+.globl BattlePyramid_Text_ExitDirectionHint3Variant1
+BattlePyramid_Text_ExitDirectionHint3Variant1: @ 0x0822D893
 	.string "でぐちは\n{ESCAPE}　の　ほうこうに　あるよ{EOS}"
-.globl EventText_JP_0822D8A7
-EventText_JP_0822D8A7: @ 0x0822D8A7
+.globl BattlePyramid_Text_ExitDirectionHint3Variant2
+BattlePyramid_Text_ExitDirectionHint3Variant2: @ 0x0822D8A7
 	.string "でぐちは\n{ESCAPE}いの　ほうこうに　あるよ{EOS}"
-.globl EventText_JP_0822D8BB
-EventText_JP_0822D8BB: @ 0x0822D8BB
+.globl BattlePyramid_Text_ExitDirectionHint3Variant3
+BattlePyramid_Text_ExitDirectionHint3Variant3: @ 0x0822D8BB
 	.string "でぐちは\n{ESCAPE}うの　ほうこうに　あるよ{EOS}"
-.globl EventText_JP_0822D8CF
-EventText_JP_0822D8CF: @ 0x0822D8CF
+.globl BattlePyramid_Text_ExitDirectionHint3Variant4
+BattlePyramid_Text_ExitDirectionHint3Variant4: @ 0x0822D8CF
 	.string "でぐちは\n{ESCAPE}あの　ほうこうに　あるよ{EOS}"
-.globl EventText_JP_0822D8E3
-EventText_JP_0822D8E3: @ 0x0822D8E3
+.globl BattlePyramid_Text_ExitDirectionHint4Variant1
+BattlePyramid_Text_ExitDirectionHint4Variant1: @ 0x0822D8E3
 	.string "この　だんの　でぐちは\n{ESCAPE}　の　ほうこうの　どこかに　あるわ{EOS}"
-.globl EventText_JP_0822D903
-EventText_JP_0822D903: @ 0x0822D903
+.globl BattlePyramid_Text_ExitDirectionHint4Variant2
+BattlePyramid_Text_ExitDirectionHint4Variant2: @ 0x0822D903
 	.string "この　だんの　でぐちは\n{ESCAPE}いの　ほうこうの　どこかに　あるわ{EOS}"
-.globl EventText_JP_0822D923
-EventText_JP_0822D923: @ 0x0822D923
+.globl BattlePyramid_Text_ExitDirectionHint4Variant3
+BattlePyramid_Text_ExitDirectionHint4Variant3: @ 0x0822D923
 	.string "この　だんの　でぐちは\n{ESCAPE}うの　ほうこうの　どこかに　あるわ{EOS}"
-.globl EventText_JP_0822D943
-EventText_JP_0822D943: @ 0x0822D943
+.globl BattlePyramid_Text_ExitDirectionHint4Variant4
+BattlePyramid_Text_ExitDirectionHint4Variant4: @ 0x0822D943
 	.string "この　だんの　でぐちは\n{ESCAPE}あの　ほうこうの　どこかに　あるわ{EOS}"
-.globl EventText_JP_0822D963
-EventText_JP_0822D963: @ 0x0822D963
+.globl BattlePyramid_Text_ExitDirectionHint5Variant1
+BattlePyramid_Text_ExitDirectionHint5Variant1: @ 0x0822D963
 	.string "でぐちは\n{ESCAPE}　の　ほうこうに　あるぞ{EOS}"
-.globl EventText_JP_0822D977
-EventText_JP_0822D977: @ 0x0822D977
+.globl BattlePyramid_Text_ExitDirectionHint5Variant2
+BattlePyramid_Text_ExitDirectionHint5Variant2: @ 0x0822D977
 	.string "でぐちは\n{ESCAPE}いの　ほうこうに　あるぞ{EOS}"
-.globl EventText_JP_0822D98B
-EventText_JP_0822D98B: @ 0x0822D98B
+.globl BattlePyramid_Text_ExitDirectionHint5Variant3
+BattlePyramid_Text_ExitDirectionHint5Variant3: @ 0x0822D98B
 	.string "でぐちは\n{ESCAPE}うの　ほうこうに　あるぞ{EOS}"
-.globl EventText_JP_0822D99F
-EventText_JP_0822D99F: @ 0x0822D99F
+.globl BattlePyramid_Text_ExitDirectionHint5Variant4
+BattlePyramid_Text_ExitDirectionHint5Variant4: @ 0x0822D99F
 	.string "でぐちは\n{ESCAPE}あの　ほうこうに　あるぞ{EOS}"
-.globl EventText_JP_0822D9B3
-EventText_JP_0822D9B3: @ 0x0822D9B3
+.globl BattlePyramid_Text_ExitDirectionHint6Variant1
+BattlePyramid_Text_ExitDirectionHint6Variant1: @ 0x0822D9B3
 	.string "でぐちは\n{ESCAPE}　の　ほうこうに　あるわね{EOS}"
-.globl EventText_JP_0822D9C8
-EventText_JP_0822D9C8: @ 0x0822D9C8
+.globl BattlePyramid_Text_ExitDirectionHint6Variant2
+BattlePyramid_Text_ExitDirectionHint6Variant2: @ 0x0822D9C8
 	.string "でぐちは\n{ESCAPE}いの　ほうこうに　あるわね{EOS}"
-.globl EventText_JP_0822D9DD
-EventText_JP_0822D9DD: @ 0x0822D9DD
+.globl BattlePyramid_Text_ExitDirectionHint6Variant3
+BattlePyramid_Text_ExitDirectionHint6Variant3: @ 0x0822D9DD
 	.string "でぐちは\n{ESCAPE}うの　ほうこうに　あるわね{EOS}"
-.globl EventText_JP_0822D9F2
-EventText_JP_0822D9F2: @ 0x0822D9F2
+.globl BattlePyramid_Text_ExitDirectionHint6Variant4
+BattlePyramid_Text_ExitDirectionHint6Variant4: @ 0x0822D9F2
 	.string "でぐちは\n{ESCAPE}あの　ほうこうに　あるわね{EOS}"
 	@ data/maps/BattleFrontier_BattlePyramidFloor/scripts.inc:209 BattlePyramid_Text_EightItemsRemaining1
 	.globl BattlePyramid_Text_EightItemsRemaining1

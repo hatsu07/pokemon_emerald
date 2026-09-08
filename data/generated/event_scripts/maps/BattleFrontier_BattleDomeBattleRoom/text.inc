@@ -418,9 +418,9 @@ BattleFrontier_BattleDomeBattleRoom_Text_LookForwardToNextEncounter: @ 0x08229C0
 	.endif
 	@ analyzed canonical ROM range 0x08229C5D-0x08229CB6
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_08229C5D: @ 0x08229C5D
+BattleFrontier_BattleDomeBattleRoom_Text_Level50TournamentChampion: @ 0x08229C5D
 	.string "バトルトーナメント　レベル50\nゆうしょうは　{PLAYER}さんっ!\pおめでとう　ございます!!{EOS}"
-EventText_JP_08229C89: @ 0x08229C89
+BattleFrontier_BattleDomeBattleRoom_Text_OpenLevelTournamentChampion: @ 0x08229C89
 	.string "バトルトーナメント　オープンレベル\nゆうしょうは　{PLAYER}さんっ!\pおめでとう　ございます!!{EOS}"
 	@ data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc:1165 BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTucker
 	.globl BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTucker

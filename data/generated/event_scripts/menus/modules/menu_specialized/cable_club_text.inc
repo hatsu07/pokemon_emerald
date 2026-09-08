@@ -1060,8 +1060,8 @@ gText_Contest_DidNotAppeal: @ 0x0824B4CB
 	.endif
 	@ analyzed canonical ROM range 0x0824B4DD-0x0824B4F7
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_0824B4DD: @ 0x0824B4DD
+gText_Contest_AppealExpectationRose: @ 0x0824B4DD
 	.string "つぎの　{STR_VAR_1}の　アピールに\nきたいが　たかまった!{EOS}"
-.globl EventText_JP_0824B4F7
-EventText_JP_0824B4F7: @ 0x0824B4F7
+.globl gText_Contest_EmptyEffectText
+gText_Contest_EmptyEffectText: @ 0x0824B4F7
 	.string "{EOS}"

@@ -60,15 +60,15 @@ BattleFacilityProgress_Text_ReadyFor7thOpponent: @ 0x08226C8E
 	.endif
 	@ analyzed canonical ROM range 0x08226CAB-0x08226D52
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_08226CAB: @ 0x08226CAB
+BattleFacilityProgress_Text_GoodLuckFor2ndOpponent: @ 0x08226CAB
 	.string "つぎは　2くみめの　あいてです\nがんばって　ください!{EOS}"
-EventText_JP_08226CC7: @ 0x08226CC7
+BattleFacilityProgress_Text_GoodLuckFor3rdOpponent: @ 0x08226CC7
 	.string "つぎは　3くみめの　あいてです\nがんばって　ください!{EOS}"
-EventText_JP_08226CE3: @ 0x08226CE3
+BattleFacilityProgress_Text_GoodLuckFor4thOpponent: @ 0x08226CE3
 	.string "つぎは　4くみめの　あいてです\nがんばって　ください!{EOS}"
-EventText_JP_08226CFF: @ 0x08226CFF
+BattleFacilityProgress_Text_GoodLuckFor5thOpponent: @ 0x08226CFF
 	.string "つぎは　5くみめの　あいてです\nがんばって　ください!{EOS}"
-EventText_JP_08226D1B: @ 0x08226D1B
+BattleFacilityProgress_Text_GoodLuckFor6thOpponent: @ 0x08226D1B
 	.string "つぎは　6くみめの　あいてです\nがんばって　ください!{EOS}"
-EventText_JP_08226D37: @ 0x08226D37
+BattleFacilityProgress_Text_GoodLuckFor7thOpponent: @ 0x08226D37
 	.string "つぎは　7くみめの　あいてです\nがんばって　ください!{EOS}"

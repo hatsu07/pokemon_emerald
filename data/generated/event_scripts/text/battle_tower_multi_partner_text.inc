@@ -38,25 +38,25 @@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner: @ 0x
 	.endif
 	@ ANALYSIS: SOURCE_RANGE offset=0x2237EF, size=0xF1B
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_082237EF: @ 0x082237EF
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_MalePartner1Intro: @ 0x082237EF
 	.string "ぼくは\n{STR_VAR_1}さんの　{STR_VAR_2}ばん　でし\lそのなも　{STR_VAR_3}!{EOS}"
-EventText_JP_0822380A: @ 0x0822380A
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_MalePartner1Advice: @ 0x0822380A
 	.string "{STR_VAR_1}から　アドバイスを　うけて\n{STR_VAR_2}を　もつ　{STR_VAR_3}と……{EOS}"
-EventText_JP_08223827: @ 0x08223827
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_MalePartner1Request: @ 0x08223827
 	.string "{STR_VAR_1}を　もつ　{STR_VAR_2}を\nつれているんです\pおねがいです!\nぼくと　タッグを　くんでください!{EOS}"
-EventText_JP_08223855: @ 0x08223855
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_MalePartner1Accept: @ 0x08223855
 	.string "ありがとうございます!\nさっそく　うけつけを　すませてきますね!{EOS}"
-EventText_JP_08223876: @ 0x08223876
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_MalePartner1Reject: @ 0x08223876
 	.string "{PLAYER}さんと\nぜひ　タッグを　くみたかったです……{EOS}"
-EventText_JP_0822388F: @ 0x0822388F
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_FemalePartner1Intro: @ 0x0822388F
 	.string "わたしは\n{STR_VAR_1}さんの　{STR_VAR_2}ばん　でし\l{STR_VAR_3}と　いいます{EOS}"
-EventText_JP_082238AB: @ 0x082238AB
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_FemalePartner1Advice: @ 0x082238AB
 	.string "{STR_VAR_1}から　アドバイスを　うけて\n{STR_VAR_2}を　もつ　{STR_VAR_3}と……{EOS}"
-EventText_JP_082238C8: @ 0x082238C8
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_FemalePartner1Request: @ 0x082238C8
 	.string "{STR_VAR_1}を　もつ　{STR_VAR_2}を\nつれているんです\pおねがいします!\nわたしと　タッグを　くんでください!{EOS}"
-EventText_JP_082238F8: @ 0x082238F8
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_FemalePartner1Accept: @ 0x082238F8
 	.string "ありがとうございます!\nさっそく　うけつけを　すませてきます!{EOS}"
-EventText_JP_08223918: @ 0x08223918
+BattleFrontier_BattleTowerMultiPartnerRoom_Text_FemalePartner1Reject: @ 0x08223918
 	.string "{PLAYER}さんと\nぜひ　タッグを　くみたかったです……{EOS}"
 .Lbatch81_text_start_EventText_JP_08223931: @ 0x08223931
 	.string "ぼくは　{STR_VAR_3}　って　いって\n{STR_VAR_1}さんの　{STR_VAR_2}ばん　でしです\lグスっ……\pごめんなさい!\nきんちょう　して　なみだが……{EOS}"

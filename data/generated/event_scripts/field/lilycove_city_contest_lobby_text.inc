@@ -338,5 +338,5 @@ ContestHall_Text_PickUpPrizeAtCounterLater: @ 0x0824A483
 	.endif
 	@ analyzed canonical ROM range 0x0824A4B8-0x0824A50E
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_0824A4B8: @ 0x0824A4B8
+LilycoveCity_ContestLobby_Text_FourPlayerContestReceptionPrompt: @ 0x0824A4B8
 	.string "こちらは　ポケモンコンテストの\n4めいさま　せんようの　うけつけです!\pおともだちが　あと3めい　そろえば\n4にんで　おなじ　コンテストに　でられます!\lさんか　しますか?{EOS}"

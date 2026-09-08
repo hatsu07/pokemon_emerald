@@ -242,7 +242,7 @@ BerryBlender_Text_DontHavePokeblockCase2: @ 0x08258953
 	.endif
 	@ analyzed canonical ROM range 0x0825898E-0x082589B3
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_0825898E: @ 0x0825898E
+BerryBlender_Text_MakePokeblocksWithOldLadies: @ 0x0825898E
 	.string "あらあら!　おばさん　たちと　いっしょに\nポロックを　つくりたいのかしら?{EOS}"
 	@ field-script:0x258FF5 BerryBlender_Text_OhDear
 	.globl BerryBlender_Text_OhDear

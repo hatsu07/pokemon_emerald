@@ -77,7 +77,7 @@ MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales: @ 0x0825528A
 	.endif
 	@ analyzed canonical ROM range 0x082552B1-0x082552C4
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_082552B1: @ 0x082552B1
+MauvilleCity_PokemonCenter_1F_Text_AskHearAnotherLegend: @ 0x082552B1
 	.string "ところで…\nまだ　でんせつ　ききたい?{EOS}"
 	@ field-script:0x25633A MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend
 	.globl MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend

@@ -30,5 +30,5 @@ LilycoveCity_ContestLobby_Text_ContestReception: @ 0x08249C72
 	.endif
 	@ analyzed canonical ROM range 0x08249C9A-0x08249CC3
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventText_JP_08249C9A: @ 0x08249C9A
+LilycoveCity_ContestLobby_Text_FourPlayerContestReception: @ 0x08249C9A
 	.string "こんにちは\pこちらは　ポケモンコンテストの\n4めいさま　せんようの　うけつけです!{EOS}"
