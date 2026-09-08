@@ -300,7 +300,7 @@ sMathUtilWork = 0x0203A878;
 add_linker_absolute_bindings("Batch372" [=[
 sEscalatorAnim_TaskId = 0x02039C2C;
 gPartyMenu = 0x0203CB94;
-gText_PkmnHPRestoredByVar2 = 0x085C9E8F;
+
 ]=])
 
 # BEGIN MATCHING AGBCC BLIT HYBRID BATCH382
