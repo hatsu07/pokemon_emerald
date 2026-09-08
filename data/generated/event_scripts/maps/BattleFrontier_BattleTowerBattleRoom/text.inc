@@ -424,19 +424,19 @@ SouthernIsland_Interior_Movement_LatiApproach: @ 0x08222977
 	.byte 0x00
 .globl SafariZone_RestHouse_EventScript_Youngster
 SafariZone_RestHouse_EventScript_Youngster: @ 0x08222984
-	loadword 0x00, FieldScriptText_262A20
+	loadword 0x00, SafariZone_RestHouse_Text_Youngster
 	callstd 0x02
 	end
 .globl SafariZone_RestHouse_EventScript_PsychicM
 SafariZone_RestHouse_EventScript_PsychicM: @ 0x0822298D
-	loadword 0x00, FieldScriptText_262A67
+	loadword 0x00, SafariZone_RestHouse_Text_PsychicM
 	callstd 0x02
 	end
 .globl SafariZone_RestHouse_EventScript_FatMan
 SafariZone_RestHouse_EventScript_FatMan: @ 0x08222996
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_262AAF
+	loadword 0x00, SafariZone_RestHouse_Text_FatMan
 	callstd 0x02
 	end
 	.byte 0x00, 0x00

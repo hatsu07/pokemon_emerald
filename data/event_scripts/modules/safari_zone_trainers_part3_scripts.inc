@@ -201,7 +201,7 @@ EventScript_082623CD: @ 0x082623CD
 .globl SafariZone_EventScript_RetirePrompt
 SafariZone_EventScript_RetirePrompt: @ 0x082623CD
 	lockall
-	loadword 0x00, FieldScriptText_262452
+	loadword 0x00, SafariZone_Text_WouldYouLikeToExit
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SafariZone_EventScript_Retire
@@ -217,7 +217,7 @@ EventScript_082623E8: @ 0x082623E8
 SafariZone_EventScript_TimesUp: @ 0x082623E8
 	lockall
 	playse 0x0049
-	message FieldScriptText_26246D
+	message SafariZone_Text_TimesUp
 	waitmessage
 	waitbuttonpress
 	releaseall
@@ -229,7 +229,7 @@ EventScript_082623F9: @ 0x082623F9
 SafariZone_EventScript_OutOfBalls: @ 0x082623F9
 	lockall
 	playse 0x0049
-	message FieldScriptText_262491
+	message SafariZone_Text_OutOfBalls
 	waitmessage
 	waitbuttonpress
 	releaseall
@@ -245,7 +245,7 @@ EventScript_PokeBlockFeeder: @ 0x0826240A
 	special GetPokeblockFeederInFront
 	compare_var_to_value 0x800D, 0xFFFF
 	goto_if 0x05, SafariZone_EventScript_PokeblockPresent
-	loadword 0x00, FieldScriptText_2624B7
+	loadword 0x00, SafariZone_Text_PlacePokeblockOnFeeder
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, SafariZone_EventScript_ChoosePokeblock
@@ -262,13 +262,13 @@ SafariZone_EventScript_ChoosePokeblock: @ 0x0826242E
 	goto_if 0x05, SafariZone_EventScript_PokeblockPlaced
 	end
 SafariZone_EventScript_PokeblockPlaced: @ 0x08262440
-	message FieldScriptText_2624DC
+	message SafariZone_Text_PokeblockWasPlaced
 	waitmessage
 	waitbuttonpress
 	releaseall
 	end
 SafariZone_EventScript_PokeblockPresent: @ 0x08262449
-	message FieldScriptText_2624CD
+	message SafariZone_Text_PokeblockStillHere
 	waitmessage
 	waitbuttonpress
 	releaseall

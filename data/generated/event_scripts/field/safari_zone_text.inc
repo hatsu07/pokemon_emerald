@@ -1,437 +1,437 @@
-	@ field-script:0x2623D0 FieldScriptText_262452
-	.globl FieldScriptText_262452
-FieldScriptText_262452: @ 0x08262452
+	@ field-script:0x2623D0 SafariZone_Text_WouldYouLikeToExit
+	.globl SafariZone_Text_WouldYouLikeToExit
+SafariZone_Text_WouldYouLikeToExit: @ 0x08262452
 	.string "サファリゾーンを\nこのまま　しゅうりょう　しますか？{EOS}"
-	.if (. - FieldScriptText_262452) > 0x1b
-	.error "FieldScriptText_262452 may not grow beyond its original slot"
+	.if (. - SafariZone_Text_WouldYouLikeToExit) > 0x1b
+	.error "SafariZone_Text_WouldYouLikeToExit may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262452) < 0x1b
-	.space 0x1b - (. - FieldScriptText_262452)
+	.if (. - SafariZone_Text_WouldYouLikeToExit) < 0x1b
+	.space 0x1b - (. - SafariZone_Text_WouldYouLikeToExit)
 	.endif
-	@ field-script:0x2623ED FieldScriptText_26246D
+	@ field-script:0x2623ED SafariZone_Text_TimesUp
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_26246D
-FieldScriptText_26246D: @ 0x0826246D
+	.globl SafariZone_Text_TimesUp
+SafariZone_Text_TimesUp: @ 0x0826246D
 	.string "ピンポーン！　じかん　でーす！\nサファリゲームを　しゅうりょう　します{EOS}"
-	.if (. - FieldScriptText_26246D) != 0x24
-	.error "FieldScriptText_26246D must retain its original byte length"
+	.if (. - SafariZone_Text_TimesUp) != 0x24
+	.error "SafariZone_Text_TimesUp must retain its original byte length"
 	.endif
-	@ field-script:0x2623FE FieldScriptText_262491
+	@ field-script:0x2623FE SafariZone_Text_OutOfBalls
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_262491
-FieldScriptText_262491: @ 0x08262491
+	.globl SafariZone_Text_OutOfBalls
+SafariZone_Text_OutOfBalls: @ 0x08262491
 	.string "サファリボールを　つかいきったので\nサファリゲームを　しゅうりょう　します{EOS}"
-	.if (. - FieldScriptText_262491) != 0x26
-	.error "FieldScriptText_262491 must retain its original byte length"
+	.if (. - SafariZone_Text_OutOfBalls) != 0x26
+	.error "SafariZone_Text_OutOfBalls must retain its original byte length"
 	.endif
-	@ field-script:0x26241B FieldScriptText_2624B7
-	.globl FieldScriptText_2624B7
-FieldScriptText_2624B7: @ 0x082624B7
+	@ field-script:0x26241B SafariZone_Text_PlacePokeblockOnFeeder
+	.globl SafariZone_Text_PlacePokeblockOnFeeder
+SafariZone_Text_PlacePokeblockOnFeeder: @ 0x082624B7
 	.string "ポロックおきばに　ポロックを　おきますか？{EOS}"
-	.if (. - FieldScriptText_2624B7) > 0x16
-	.error "FieldScriptText_2624B7 may not grow beyond its original slot"
+	.if (. - SafariZone_Text_PlacePokeblockOnFeeder) > 0x16
+	.error "SafariZone_Text_PlacePokeblockOnFeeder may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2624B7) < 0x16
-	.space 0x16 - (. - FieldScriptText_2624B7)
+	.if (. - SafariZone_Text_PlacePokeblockOnFeeder) < 0x16
+	.space 0x16 - (. - SafariZone_Text_PlacePokeblockOnFeeder)
 	.endif
-	@ field-script:0x26244A FieldScriptText_2624CD
-	.globl FieldScriptText_2624CD
-FieldScriptText_2624CD: @ 0x082624CD
+	@ field-script:0x26244A SafariZone_Text_PokeblockStillHere
+	.globl SafariZone_Text_PokeblockStillHere
+SafariZone_Text_PokeblockStillHere: @ 0x082624CD
 	.string "まだ　{0xFD}{0x02}が　のこっています{EOS}"
-	.if (. - FieldScriptText_2624CD) > 0xf
-	.error "FieldScriptText_2624CD may not grow beyond its original slot"
+	.if (. - SafariZone_Text_PokeblockStillHere) > 0xf
+	.error "SafariZone_Text_PokeblockStillHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2624CD) < 0xf
-	.space 0xf - (. - FieldScriptText_2624CD)
+	.if (. - SafariZone_Text_PokeblockStillHere) < 0xf
+	.space 0xf - (. - SafariZone_Text_PokeblockStillHere)
 	.endif
-	@ field-script:0x262441 FieldScriptText_2624DC
-	.globl FieldScriptText_2624DC
-FieldScriptText_2624DC: @ 0x082624DC
+	@ field-script:0x262441 SafariZone_Text_PokeblockWasPlaced
+	.globl SafariZone_Text_PokeblockWasPlaced
+SafariZone_Text_PokeblockWasPlaced: @ 0x082624DC
 	.string "{0xFD}{0x02}を\nおきました！{EOS}"
-	.if (. - FieldScriptText_2624DC) > 0xb
-	.error "FieldScriptText_2624DC may not grow beyond its original slot"
+	.if (. - SafariZone_Text_PokeblockWasPlaced) > 0xb
+	.error "SafariZone_Text_PokeblockWasPlaced may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2624DC) < 0xb
-	.space 0xb - (. - FieldScriptText_2624DC)
+	.if (. - SafariZone_Text_PokeblockWasPlaced) < 0xb
+	.space 0xb - (. - SafariZone_Text_PokeblockWasPlaced)
 	.endif
-	@ field-script:0x212A12 FieldScriptText_2624E7
-	.globl FieldScriptText_2624E7
-FieldScriptText_2624E7: @ 0x082624E7
+	@ field-script:0x212A12 Route121_SafariZoneEntrance_Text_WelcomeToSafariZone
+	.globl Route121_SafariZoneEntrance_Text_WelcomeToSafariZone
+Route121_SafariZoneEntrance_Text_WelcomeToSafariZone: @ 0x082624E7
 	.string "サファリゾーンへ　ようこそ！\pここでは　ホウエンでは　なかなか\nみることの　できない　ポケモンを\pしぜんの　すがたの　まま\nめに　することが　できます\pまた　ポケモントレーナーの\nようぼうに　おこたえ　して\pポケモンを\nつかまえる　ことも　できます！\pサファリゾーンを　たのしんで　いってね！{EOS}"
-	.if (. - FieldScriptText_2624E7) > 0x93
-	.error "FieldScriptText_2624E7 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_WelcomeToSafariZone) > 0x93
+	.error "Route121_SafariZoneEntrance_Text_WelcomeToSafariZone may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2624E7) < 0x93
-	.space 0x93 - (. - FieldScriptText_2624E7)
+	.if (. - Route121_SafariZoneEntrance_Text_WelcomeToSafariZone) < 0x93
+	.space 0x93 - (. - Route121_SafariZoneEntrance_Text_WelcomeToSafariZone)
 	.endif
-	@ field-script:0x212A1D FieldScriptText_26257A
-	.globl FieldScriptText_26257A
-FieldScriptText_26257A: @ 0x0826257A
+	@ field-script:0x212A1D Route121_SafariZoneEntrance_Text_WelcomeFirstTime
+	.globl Route121_SafariZoneEntrance_Text_WelcomeFirstTime
+Route121_SafariZoneEntrance_Text_WelcomeFirstTime: @ 0x0826257A
 	.string "サファリゾーンへ　ようこそ！\nサファリゾーンは　はじめて　ですか？{EOS}"
-	.if (. - FieldScriptText_26257A) > 0x22
-	.error "FieldScriptText_26257A may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_WelcomeFirstTime) > 0x22
+	.error "Route121_SafariZoneEntrance_Text_WelcomeFirstTime may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26257A) < 0x22
-	.space 0x22 - (. - FieldScriptText_26257A)
+	.if (. - Route121_SafariZoneEntrance_Text_WelcomeFirstTime) < 0x22
+	.space 0x22 - (. - Route121_SafariZoneEntrance_Text_WelcomeFirstTime)
 	.endif
-	@ field-script:0x212A30 FieldScriptText_26259C
-	.globl FieldScriptText_26259C
-FieldScriptText_26259C: @ 0x0826259C
+	@ field-script:0x212A30 Route121_SafariZoneEntrance_Text_ComeInAndEnjoy
+	.globl Route121_SafariZoneEntrance_Text_ComeInAndEnjoy
+Route121_SafariZoneEntrance_Text_ComeInAndEnjoy: @ 0x0826259C
 	.string "サファリゾーンを　たのしんで　いってね！{EOS}"
-	.if (. - FieldScriptText_26259C) > 0x15
-	.error "FieldScriptText_26259C may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_ComeInAndEnjoy) > 0x15
+	.error "Route121_SafariZoneEntrance_Text_ComeInAndEnjoy may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26259C) < 0x15
-	.space 0x15 - (. - FieldScriptText_26259C)
+	.if (. - Route121_SafariZoneEntrance_Text_ComeInAndEnjoy) < 0x15
+	.space 0x15 - (. - Route121_SafariZoneEntrance_Text_ComeInAndEnjoy)
 	.endif
-	@ field-script:0x212A3A FieldScriptText_2625B1
-	.globl FieldScriptText_2625B1
-FieldScriptText_2625B1: @ 0x082625B1
+	@ field-script:0x212A3A Route121_SafariZoneEntrance_Text_FirstTimeInfo
+	.globl Route121_SafariZoneEntrance_Text_FirstTimeInfo
+Route121_SafariZoneEntrance_Text_FirstTimeInfo: @ 0x082625B1
 	.string "サファリゾーンでは\n30この　サファリボールを　つかって\lポケモンを　つかまえる　ことが　できます\pサファリボールを　つかいきるか\n500ぽ　あるくと\pゲームは　しゅうりょう　です\pサファリゾーンを　たのしんで　いってね！{EOS}"
-	.if (. - FieldScriptText_2625B1) > 0x70
-	.error "FieldScriptText_2625B1 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_FirstTimeInfo) > 0x70
+	.error "Route121_SafariZoneEntrance_Text_FirstTimeInfo may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2625B1) < 0x70
-	.space 0x70 - (. - FieldScriptText_2625B1)
+	.if (. - Route121_SafariZoneEntrance_Text_FirstTimeInfo) < 0x70
+	.space 0x70 - (. - Route121_SafariZoneEntrance_Text_FirstTimeInfo)
 	.endif
-	@ field-script:0x212A53 FieldScriptText_262621
-	.globl FieldScriptText_262621
-FieldScriptText_262621: @ 0x08262621
+	@ field-script:0x212A53 Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay
+	.globl Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay
+Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay: @ 0x08262621
 	.string "サファリゾーンへ　ようこそ！\p500えんで　ポケモン　つかまえほうだい！\nサファリゲームに　さんか　しますか？{EOS}"
-	.if (. - FieldScriptText_262621) > 0x38
-	.error "FieldScriptText_262621 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay) > 0x38
+	.error "Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262621) < 0x38
-	.space 0x38 - (. - FieldScriptText_262621)
+	.if (. - Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay) < 0x38
+	.space 0x38 - (. - Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay)
 	.endif
-	@ field-script:0x212A66 FieldScriptText_262659
-	.globl FieldScriptText_262659
-FieldScriptText_262659: @ 0x08262659
+	@ field-script:0x212A66 Route121_SafariZoneEntrance_Text_PlayAnotherTime
+	.globl Route121_SafariZoneEntrance_Text_PlayAnotherTime
+Route121_SafariZoneEntrance_Text_PlayAnotherTime: @ 0x08262659
 	.string "そうですか\nこんど　ぜひ　さんか　してください！{EOS}"
-	.if (. - FieldScriptText_262659) > 0x19
-	.error "FieldScriptText_262659 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_PlayAnotherTime) > 0x19
+	.error "Route121_SafariZoneEntrance_Text_PlayAnotherTime may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262659) < 0x19
-	.space 0x19 - (. - FieldScriptText_262659)
+	.if (. - Route121_SafariZoneEntrance_Text_PlayAnotherTime) < 0x19
+	.space 0x19 - (. - Route121_SafariZoneEntrance_Text_PlayAnotherTime)
 	.endif
-	@ field-script:0x212B24 FieldScriptText_262672
-	.globl FieldScriptText_262672
-FieldScriptText_262672: @ 0x08262672
+	@ field-script:0x212B24 Route121_SafariZoneEntrance_Text_NotEnoughMoney
+	.globl Route121_SafariZoneEntrance_Text_NotEnoughMoney
+Route121_SafariZoneEntrance_Text_NotEnoughMoney: @ 0x08262672
 	.string "おかねが　たりませんよ！{EOS}"
-	.if (. - FieldScriptText_262672) > 0xd
-	.error "FieldScriptText_262672 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_NotEnoughMoney) > 0xd
+	.error "Route121_SafariZoneEntrance_Text_NotEnoughMoney may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262672) < 0xd
-	.space 0xd - (. - FieldScriptText_262672)
+	.if (. - Route121_SafariZoneEntrance_Text_NotEnoughMoney) < 0xd
+	.space 0xd - (. - Route121_SafariZoneEntrance_Text_NotEnoughMoney)
 	.endif
-	@ field-script:0x212A9D FieldScriptText_26267F
-	.globl FieldScriptText_26267F
-FieldScriptText_26267F: @ 0x0826267F
+	@ field-script:0x212A9D Route121_SafariZoneEntrance_Text_ThatWillBe500Please
+	.globl Route121_SafariZoneEntrance_Text_ThatWillBe500Please
+Route121_SafariZoneEntrance_Text_ThatWillBe500Please: @ 0x0826267F
 	.string "それでは　500えん　いただきます{EOS}"
-	.if (. - FieldScriptText_26267F) > 0x12
-	.error "FieldScriptText_26267F may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_ThatWillBe500Please) > 0x12
+	.error "Route121_SafariZoneEntrance_Text_ThatWillBe500Please may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26267F) < 0x12
-	.space 0x12 - (. - FieldScriptText_26267F)
+	.if (. - Route121_SafariZoneEntrance_Text_ThatWillBe500Please) < 0x12
+	.space 0x12 - (. - Route121_SafariZoneEntrance_Text_ThatWillBe500Please)
 	.endif
-	@ field-script:0x212AAF FieldScriptText_262691
-	.globl FieldScriptText_262691
-FieldScriptText_262691: @ 0x08262691
+	@ field-script:0x212AAF Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls
+	.globl Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls
+Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls: @ 0x08262691
 	.string "では　サファリボールを　どうぞ！{EOS}"
-	.if (. - FieldScriptText_262691) > 0x11
-	.error "FieldScriptText_262691 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls) > 0x11
+	.error "Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262691) < 0x11
-	.space 0x11 - (. - FieldScriptText_262691)
+	.if (. - Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls) < 0x11
+	.space 0x11 - (. - Route121_SafariZoneEntrance_Text_HereAreYourSafariBalls)
 	.endif
-	@ field-script:0x212AB9 FieldScriptText_2626A2
-	.globl FieldScriptText_2626A2
-FieldScriptText_2626A2: @ 0x082626A2
+	@ field-script:0x212AB9 Route121_SafariZoneEntrance_Text_Received30SafariBalls
+	.globl Route121_SafariZoneEntrance_Text_Received30SafariBalls
+Route121_SafariZoneEntrance_Text_Received30SafariBalls: @ 0x082626A2
 	.string "{0xFD}{0x01}は　サファリボールを\n30こ　うけとった！{EOS}"
-	.if (. - FieldScriptText_2626A2) > 0x18
-	.error "FieldScriptText_2626A2 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_Received30SafariBalls) > 0x18
+	.error "Route121_SafariZoneEntrance_Text_Received30SafariBalls may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2626A2) < 0x18
-	.space 0x18 - (. - FieldScriptText_2626A2)
+	.if (. - Route121_SafariZoneEntrance_Text_Received30SafariBalls) < 0x18
+	.space 0x18 - (. - Route121_SafariZoneEntrance_Text_Received30SafariBalls)
 	.endif
-	@ field-script:0x212AC0 FieldScriptText_2626BA
-	.globl FieldScriptText_2626BA
-FieldScriptText_2626BA: @ 0x082626BA
+	@ field-script:0x212AC0 Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself
+	.globl Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself
+Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself: @ 0x082626BA
 	.string "じかんに　なりましたら\nこちらから　おしらせ　しますので\pぞんぶんに　おたのしみ　ください！\nでは　いってらっしゃい！{EOS}"
-	.if (. - FieldScriptText_2626BA) > 0x3c
-	.error "FieldScriptText_2626BA may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself) > 0x3c
+	.error "Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2626BA) < 0x3c
-	.space 0x3c - (. - FieldScriptText_2626BA)
+	.if (. - Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself) < 0x3c
+	.space 0x3c - (. - Route121_SafariZoneEntrance_Text_PleaseEnjoyYourself)
 	.endif
-	@ field-script:0x212B07 FieldScriptText_2626F6
-	.globl FieldScriptText_2626F6
-FieldScriptText_2626F6: @ 0x082626F6
+	@ field-script:0x212B07 Route121_SafariZoneEntrance_Text_PCIsFull
+	.globl Route121_SafariZoneEntrance_Text_PCIsFull
+Route121_SafariZoneEntrance_Text_PCIsFull: @ 0x082626F6
 	.string "おきゃくさん！\nボックスが　いっぱい　ですよ！{EOS}"
-	.if (. - FieldScriptText_2626F6) > 0x18
-	.error "FieldScriptText_2626F6 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_PCIsFull) > 0x18
+	.error "Route121_SafariZoneEntrance_Text_PCIsFull may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2626F6) < 0x18
-	.space 0x18 - (. - FieldScriptText_2626F6)
+	.if (. - Route121_SafariZoneEntrance_Text_PCIsFull) < 0x18
+	.space 0x18 - (. - Route121_SafariZoneEntrance_Text_PCIsFull)
 	.endif
-	@ field-script:0x212B16 FieldScriptText_26270E
-	.globl FieldScriptText_26270E
-FieldScriptText_26270E: @ 0x0826270E
+	@ field-script:0x212B16 Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase
+	.globl Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase
+Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase: @ 0x0826270E
 	.string "あ！　おきゃくさん\nポロックケースを　おもちで　ないですね？\pサファリゾーンは　ポロックを　つかうと\nより　おたのしみ　いただけますので\pぜひ　ポロックケースを\nおもちに　なって　おこし　ください\pポロックケースは\nミナモシティの　コンテストかいじょうで\lうけとることが　できますよ{EOS}"
-	.if (. - FieldScriptText_26270E) > 0x8e
-	.error "FieldScriptText_26270E may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase) > 0x8e
+	.error "Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26270E) < 0x8e
-	.space 0x8e - (. - FieldScriptText_26270E)
+	.if (. - Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase) < 0x8e
+	.space 0x8e - (. - Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase)
 	.endif
-	@ field-script:0x21EAB2 FieldScriptText_26279C
-	.globl FieldScriptText_26279C
-FieldScriptText_26279C: @ 0x0826279C
+	@ field-script:0x21EAB2 SafariZone_South_Text_StillHaveTimeExit
+	.globl SafariZone_South_Text_StillHaveTimeExit
+SafariZone_South_Text_StillHaveTimeExit: @ 0x0826279C
 	.string "まだ　じかんが　のこっていますが\nサファリゾーンを　やめますか？{EOS}"
-	.if (. - FieldScriptText_26279C) > 0x21
-	.error "FieldScriptText_26279C may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_StillHaveTimeExit) > 0x21
+	.error "SafariZone_South_Text_StillHaveTimeExit may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26279C) < 0x21
-	.space 0x21 - (. - FieldScriptText_26279C)
+	.if (. - SafariZone_South_Text_StillHaveTimeExit) < 0x21
+	.space 0x21 - (. - SafariZone_South_Text_StillHaveTimeExit)
 	.endif
-	@ field-script:0x21EAC5 FieldScriptText_2627BD
-	.globl FieldScriptText_2627BD
-FieldScriptText_2627BD: @ 0x082627BD
+	@ field-script:0x21EAC5 SafariZone_South_Text_EnjoyTheRestOfYourAdventure
+	.globl SafariZone_South_Text_EnjoyTheRestOfYourAdventure
+SafariZone_South_Text_EnjoyTheRestOfYourAdventure: @ 0x082627BD
 	.string "では　ひきつづき　おたのしみ　ください！{EOS}"
-	.if (. - FieldScriptText_2627BD) > 0x15
-	.error "FieldScriptText_2627BD may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_EnjoyTheRestOfYourAdventure) > 0x15
+	.error "SafariZone_South_Text_EnjoyTheRestOfYourAdventure may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2627BD) < 0x15
-	.space 0x15 - (. - FieldScriptText_2627BD)
+	.if (. - SafariZone_South_Text_EnjoyTheRestOfYourAdventure) < 0x15
+	.space 0x15 - (. - SafariZone_South_Text_EnjoyTheRestOfYourAdventure)
 	.endif
-	@ field-script:0x21EADC FieldScriptText_2627D2
-	.globl FieldScriptText_2627D2
-FieldScriptText_2627D2: @ 0x082627D2
+	@ field-script:0x21EADC SafariZone_South_Text_ExitEarlyThankYouForPlaying
+	.globl SafariZone_South_Text_ExitEarlyThankYouForPlaying
+SafariZone_South_Text_ExitEarlyThankYouForPlaying: @ 0x082627D2
 	.string "わかりました\pそれでは　のこりの　サファリボールを\nおあずかり　します\pおつかれさまでした\nまた　ごりよう　ください{EOS}"
-	.if (. - FieldScriptText_2627D2) > 0x3b
-	.error "FieldScriptText_2627D2 may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_ExitEarlyThankYouForPlaying) > 0x3b
+	.error "SafariZone_South_Text_ExitEarlyThankYouForPlaying may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2627D2) < 0x3b
-	.space 0x3b - (. - FieldScriptText_2627D2)
+	.if (. - SafariZone_South_Text_ExitEarlyThankYouForPlaying) < 0x3b
+	.space 0x3b - (. - SafariZone_South_Text_ExitEarlyThankYouForPlaying)
 	.endif
-	@ field-script:0x21EAD2 FieldScriptText_26280D
-	.globl FieldScriptText_26280D
-FieldScriptText_26280D: @ 0x0826280D
+	@ field-script:0x21EAD2 SafariZone_South_Text_GoodLuck
+	.globl SafariZone_South_Text_GoodLuck
+SafariZone_South_Text_GoodLuck: @ 0x0826280D
 	.string "それでは　いってらっしゃい！\lなにか　ありましたら\nわたしに　こえを　かけて　くださいね{EOS}"
-	.if (. - FieldScriptText_26280D) > 0x2d
-	.error "FieldScriptText_26280D may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_GoodLuck) > 0x2d
+	.error "SafariZone_South_Text_GoodLuck may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26280D) < 0x2d
-	.space 0x2d - (. - FieldScriptText_26280D)
+	.if (. - SafariZone_South_Text_GoodLuck) < 0x2d
+	.space 0x2d - (. - SafariZone_South_Text_GoodLuck)
 	.endif
-	@ field-script:0x21EA8C FieldScriptText_26283A
-	.globl FieldScriptText_26283A
-FieldScriptText_26283A: @ 0x0826283A
+	@ field-script:0x21EA8C SafariZone_South_Text_Boy
+	.globl SafariZone_South_Text_Boy
+SafariZone_South_Text_Boy: @ 0x0826283A
 	.string "しってた？\pあの　しかくい　はこに　ポロックを　おくと\nポケモンが　あつまって　くるんだよ！{EOS}"
-	.if (. - FieldScriptText_26283A) > 0x2f
-	.error "FieldScriptText_26283A may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_Boy) > 0x2f
+	.error "SafariZone_South_Text_Boy may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26283A) < 0x2f
-	.space 0x2f - (. - FieldScriptText_26283A)
+	.if (. - SafariZone_South_Text_Boy) < 0x2f
+	.space 0x2f - (. - SafariZone_South_Text_Boy)
 	.endif
-	@ field-script:0x21EA95 FieldScriptText_262869
-	.globl FieldScriptText_262869
-FieldScriptText_262869: @ 0x08262869
+	@ field-script:0x21EA95 SafariZone_South_Text_Man
+	.globl SafariZone_South_Text_Man
+SafariZone_South_Text_Man: @ 0x08262869
 	.string "この　さきに　いきたい　けど\nじてんしゃ　もって　くるの　わすれた……\pおくに　めずらしい　ポケモンが\nいそうな　きが　するのに！{EOS}"
-	.if (. - FieldScriptText_262869) > 0x42
-	.error "FieldScriptText_262869 may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_Man) > 0x42
+	.error "SafariZone_South_Text_Man may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262869) < 0x42
-	.space 0x42 - (. - FieldScriptText_262869)
+	.if (. - SafariZone_South_Text_Man) < 0x42
+	.space 0x42 - (. - SafariZone_South_Text_Man)
 	.endif
-	@ field-script:0x21EA29 FieldScriptText_2628AB
-	.globl FieldScriptText_2628AB
-FieldScriptText_2628AB: @ 0x082628AB
+	@ field-script:0x21EA29 SafariZone_Southwest_Text_Woman
+	.globl SafariZone_Southwest_Text_Woman
+SafariZone_Southwest_Text_Woman: @ 0x082628AB
 	.string "ポケモンに　ポロックを　なげても\nしらんぷり　される　ときが　あるのよ\pポケモンにも　すききらいが　あるのかしら？{EOS}"
-	.if (. - FieldScriptText_2628AB) > 0x3a
-	.error "FieldScriptText_2628AB may not grow beyond its original slot"
+	.if (. - SafariZone_Southwest_Text_Woman) > 0x3a
+	.error "SafariZone_Southwest_Text_Woman may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2628AB) < 0x3a
-	.space 0x3a - (. - FieldScriptText_2628AB)
+	.if (. - SafariZone_Southwest_Text_Woman) < 0x3a
+	.space 0x3a - (. - SafariZone_Southwest_Text_Woman)
 	.endif
 
-	@ field-script:0x21EA0C FieldScriptText_2628E5
-	.globl FieldScriptText_2628E5
-FieldScriptText_2628E5: @ 0x082628E5
+	@ field-script:0x21EA0C SafariZone_Northwest_Text_Man
+	.globl SafariZone_Northwest_Text_Man
+SafariZone_Northwest_Text_Man: @ 0x082628E5
 	.string "ぜぇ……　ぜぇ……\nやっと　ここまで　きたけど……\pつかれちゃって　ポケモン　つかまえる\nげんきも　のこって　ないよ……{EOS}"
-	.if (. - FieldScriptText_2628E5) > 0x3d
-	.error "FieldScriptText_2628E5 may not grow beyond its original slot"
+	.if (. - SafariZone_Northwest_Text_Man) > 0x3d
+	.error "SafariZone_Northwest_Text_Man may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2628E5) < 0x3d
-	.space 0x3d - (. - FieldScriptText_2628E5)
+	.if (. - SafariZone_Northwest_Text_Man) < 0x3d
+	.space 0x3d - (. - SafariZone_Northwest_Text_Man)
 	.endif
-	@ field-script:0x21EA16 FieldScriptText_262922
-	.globl FieldScriptText_262922
-FieldScriptText_262922: @ 0x08262922
+	@ field-script:0x21EA16 SafariZone_North_Text_Fisherman
+	.globl SafariZone_North_Text_Fisherman
+SafariZone_North_Text_Fisherman: @ 0x08262922
 	.string "ホウエンに　いない　みずポケモンを\nさがしに　きたんだけど……\pみずうみは　どこにあるのか\nきみ　しってるかい？{EOS}"
-	.if (. - FieldScriptText_262922) > 0x39
-	.error "FieldScriptText_262922 may not grow beyond its original slot"
+	.if (. - SafariZone_North_Text_Fisherman) > 0x39
+	.error "SafariZone_North_Text_Fisherman may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262922) < 0x39
-	.space 0x39 - (. - FieldScriptText_262922)
+	.if (. - SafariZone_North_Text_Fisherman) < 0x39
+	.space 0x39 - (. - SafariZone_North_Text_Fisherman)
 	.endif
-	@ field-script:0x21EA1F FieldScriptText_26295B
-	.globl FieldScriptText_26295B
-FieldScriptText_26295B: @ 0x0826295B
+	@ field-script:0x21EA1F SafariZone_North_Text_Man
+	.globl SafariZone_North_Text_Man
+SafariZone_North_Text_Man: @ 0x0826295B
 	.string "ここで　めずらしい　ポケモンを\nたくさん　つかまえて\lともだちと　こうかん　するんだ！{EOS}"
-	.if (. - FieldScriptText_26295B) > 0x2c
-	.error "FieldScriptText_26295B may not grow beyond its original slot"
+	.if (. - SafariZone_North_Text_Man) > 0x2c
+	.error "SafariZone_North_Text_Man may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26295B) < 0x2c
-	.space 0x2c - (. - FieldScriptText_26295B)
+	.if (. - SafariZone_North_Text_Man) < 0x2c
+	.space 0x2c - (. - SafariZone_North_Text_Man)
 	.endif
-	@ field-script:0x21EA9E FieldScriptText_262987
-	.globl FieldScriptText_262987
-FieldScriptText_262987: @ 0x08262987
+	@ field-script:0x21EA9E SafariZone_South_Text_Youngster
+	.globl SafariZone_South_Text_Youngster
+SafariZone_South_Text_Youngster: @ 0x08262987
 	.string "ポロックおきばに　おいた　ポロックが\nいつのまにか　なくなっていた……\pしらない　うちに\nポケモンが　たべちゃったのかな？{EOS}"
-	.if (. - FieldScriptText_262987) > 0x3e
-	.error "FieldScriptText_262987 may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_Youngster) > 0x3e
+	.error "SafariZone_South_Text_Youngster may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262987) < 0x3e
-	.space 0x3e - (. - FieldScriptText_262987)
+	.if (. - SafariZone_South_Text_Youngster) < 0x3e
+	.space 0x3e - (. - SafariZone_South_Text_Youngster)
 	.endif
-	@ field-script:0x212B4D FieldScriptText_2629C5
-	.globl FieldScriptText_2629C5
-FieldScriptText_2629C5: @ 0x082629C5
+	@ field-script:0x212B4D Route121_SafariZoneEntrance_Text_TrainerTip
+	.globl Route121_SafariZoneEntrance_Text_TrainerTip
+Route121_SafariZoneEntrance_Text_TrainerTip: @ 0x082629C5
 	.string "サファリゾーンの　おとくな　じょうほう！\pであった　ポケモンに\nポロックを　なげると　にげにくく　なります！{EOS}"
-	.if (. - FieldScriptText_2629C5) > 0x37
-	.error "FieldScriptText_2629C5 may not grow beyond its original slot"
+	.if (. - Route121_SafariZoneEntrance_Text_TrainerTip) > 0x37
+	.error "Route121_SafariZoneEntrance_Text_TrainerTip may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2629C5) < 0x37
-	.space 0x37 - (. - FieldScriptText_2629C5)
+	.if (. - Route121_SafariZoneEntrance_Text_TrainerTip) < 0x37
+	.space 0x37 - (. - Route121_SafariZoneEntrance_Text_TrainerTip)
 	.endif
-	@ field-script:0x21EA32 FieldScriptText_2629FC
-	.globl FieldScriptText_2629FC
-FieldScriptText_2629FC: @ 0x082629FC
+	@ field-script:0x21EA32 SafariZone_Southwest_Text_RestHouseSign
+	.globl SafariZone_Southwest_Text_RestHouseSign
+SafariZone_Southwest_Text_RestHouseSign: @ 0x082629FC
 	.string "あるき　つかれたら　ちょっと　ひといき！\n「みんなの　きゅうけいじょ」{EOS}"
-	.if (. - FieldScriptText_2629FC) > 0x24
-	.error "FieldScriptText_2629FC may not grow beyond its original slot"
+	.if (. - SafariZone_Southwest_Text_RestHouseSign) > 0x24
+	.error "SafariZone_Southwest_Text_RestHouseSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2629FC) < 0x24
-	.space 0x24 - (. - FieldScriptText_2629FC)
+	.if (. - SafariZone_Southwest_Text_RestHouseSign) < 0x24
+	.space 0x24 - (. - SafariZone_Southwest_Text_RestHouseSign)
 	.endif
-	@ field-script:0x222986 FieldScriptText_262A20
-	.globl FieldScriptText_262A20
-FieldScriptText_262A20: @ 0x08262A20
+	@ field-script:0x222986 SafariZone_RestHouse_Text_Youngster
+	.globl SafariZone_RestHouse_Text_Youngster
+SafariZone_RestHouse_Text_Youngster: @ 0x08262A20
 	.string "おれ　ポロック　もってないけど\nポケモン　たくさん　つかまえたよ\pちかづいて　ボールを　なげる　だけで\nけっこう　つかまえられる　もんだよ！{EOS}"
-	.if (. - FieldScriptText_262A20) > 0x47
-	.error "FieldScriptText_262A20 may not grow beyond its original slot"
+	.if (. - SafariZone_RestHouse_Text_Youngster) > 0x47
+	.error "SafariZone_RestHouse_Text_Youngster may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262A20) < 0x47
-	.space 0x47 - (. - FieldScriptText_262A20)
+	.if (. - SafariZone_RestHouse_Text_Youngster) < 0x47
+	.space 0x47 - (. - SafariZone_RestHouse_Text_Youngster)
 	.endif
-	@ field-script:0x22298F FieldScriptText_262A67
-	.globl FieldScriptText_262A67
-FieldScriptText_262A67: @ 0x08262A67
+	@ field-script:0x22298F SafariZone_RestHouse_Text_PsychicM
+	.globl SafariZone_RestHouse_Text_PsychicM
+SafariZone_RestHouse_Text_PsychicM: @ 0x08262A67
 	.string "ポロックを　つかうと　いつもより\nちょっぴり　にげにくく　なるみたい\pだから　にげにくい　ポケモンに　つかっても\nあんまり　いみが　ないかもね{EOS}"
-	.if (. - FieldScriptText_262A67) > 0x48
-	.error "FieldScriptText_262A67 may not grow beyond its original slot"
+	.if (. - SafariZone_RestHouse_Text_PsychicM) > 0x48
+	.error "SafariZone_RestHouse_Text_PsychicM may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262A67) < 0x48
-	.space 0x48 - (. - FieldScriptText_262A67)
+	.if (. - SafariZone_RestHouse_Text_PsychicM) < 0x48
+	.space 0x48 - (. - SafariZone_RestHouse_Text_PsychicM)
 	.endif
-	@ field-script:0x222998 FieldScriptText_262AAF
-	.globl FieldScriptText_262AAF
-FieldScriptText_262AAF: @ 0x08262AAF
+	@ field-script:0x222998 SafariZone_RestHouse_Text_FatMan
+	.globl SafariZone_RestHouse_Text_FatMan
+SafariZone_RestHouse_Text_FatMan: @ 0x08262AAF
 	.string "ポロックおきばに　ポロック　おいて\nポケモンを　つかまえると\pおなじ　ような　せいかくの　ポケモンが\nあつまる　きが　するなあ{EOS}"
-	.if (. - FieldScriptText_262AAF) > 0x40
-	.error "FieldScriptText_262AAF may not grow beyond its original slot"
+	.if (. - SafariZone_RestHouse_Text_FatMan) > 0x40
+	.error "SafariZone_RestHouse_Text_FatMan may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262AAF) < 0x40
-	.space 0x40 - (. - FieldScriptText_262AAF)
+	.if (. - SafariZone_RestHouse_Text_FatMan) < 0x40
+	.space 0x40 - (. - SafariZone_RestHouse_Text_FatMan)
 	.endif
-	@ field-script:0x21EB52 FieldScriptText_262AEF
-	.globl FieldScriptText_262AEF
-FieldScriptText_262AEF: @ 0x08262AEF
+	@ field-script:0x21EB52 SafariZone_South_Text_AreaOffLimits1
+	.globl SafariZone_South_Text_AreaOffLimits1
+SafariZone_South_Text_AreaOffLimits1: @ 0x08262AEF
 	.string "このさきは　ただいま　こうじちゅう　のため\nたちいり　きんしに　なっています{EOS}"
-	.if (. - FieldScriptText_262AEF) > 0x27
-	.error "FieldScriptText_262AEF may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_AreaOffLimits1) > 0x27
+	.error "SafariZone_South_Text_AreaOffLimits1 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262AEF) < 0x27
-	.space 0x27 - (. - FieldScriptText_262AEF)
+	.if (. - SafariZone_South_Text_AreaOffLimits1) < 0x27
+	.space 0x27 - (. - SafariZone_South_Text_AreaOffLimits1)
 	.endif
-	@ field-script:0x21EB5B FieldScriptText_262B16
-	.globl FieldScriptText_262B16
-FieldScriptText_262B16: @ 0x08262B16
+	@ field-script:0x21EB5B SafariZone_Southeast_Text_ExpansionIsFinished
+	.globl SafariZone_Southeast_Text_ExpansionIsFinished
+SafariZone_Southeast_Text_ExpansionIsFinished: @ 0x08262B16
 	.string "サファリゾーンの　かくちょう　こうじが\nしゅうりょう　しました\pあたらしい　エリアも\nたのしんで　くださいね！{EOS}"
-	.if (. - FieldScriptText_262B16) > 0x38
-	.error "FieldScriptText_262B16 may not grow beyond its original slot"
+	.if (. - SafariZone_Southeast_Text_ExpansionIsFinished) > 0x38
+	.error "SafariZone_Southeast_Text_ExpansionIsFinished may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262B16) < 0x38
-	.space 0x38 - (. - FieldScriptText_262B16)
+	.if (. - SafariZone_Southeast_Text_ExpansionIsFinished) < 0x38
+	.space 0x38 - (. - SafariZone_Southeast_Text_ExpansionIsFinished)
 	.endif
-	@ field-script:0x21EB64 FieldScriptText_262B4E
-	.globl FieldScriptText_262B4E
-FieldScriptText_262B4E: @ 0x08262B4E
+	@ field-script:0x21EB64 SafariZone_South_Text_AreaOffLimits2
+	.globl SafariZone_South_Text_AreaOffLimits2
+SafariZone_South_Text_AreaOffLimits2: @ 0x08262B4E
 	.string "このさきは　ただいま　こうじちゅう　のため\nたちいり　きんしに　なっています{EOS}"
-	.if (. - FieldScriptText_262B4E) > 0x27
-	.error "FieldScriptText_262B4E may not grow beyond its original slot"
+	.if (. - SafariZone_South_Text_AreaOffLimits2) > 0x27
+	.error "SafariZone_South_Text_AreaOffLimits2 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262B4E) < 0x27
-	.space 0x27 - (. - FieldScriptText_262B4E)
+	.if (. - SafariZone_South_Text_AreaOffLimits2) < 0x27
+	.space 0x27 - (. - SafariZone_South_Text_AreaOffLimits2)
 	.endif
-	@ field-script:0x21EB6D FieldScriptText_262B75
-	.globl FieldScriptText_262B75
-FieldScriptText_262B75: @ 0x08262B75
+	@ field-script:0x21EB6D SafariZone_Southeast_Text_LittleGirl
+	.globl SafariZone_Southeast_Text_LittleGirl
+SafariZone_Southeast_Text_LittleGirl: @ 0x08262B75
 	.string "わーい　わーい！\nはじめて　みる　ポケモンが　いっぱい！{EOS}"
-	.if (. - FieldScriptText_262B75) > 0x1d
-	.error "FieldScriptText_262B75 may not grow beyond its original slot"
+	.if (. - SafariZone_Southeast_Text_LittleGirl) > 0x1d
+	.error "SafariZone_Southeast_Text_LittleGirl may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262B75) < 0x1d
-	.space 0x1d - (. - FieldScriptText_262B75)
+	.if (. - SafariZone_Southeast_Text_LittleGirl) < 0x1d
+	.space 0x1d - (. - SafariZone_Southeast_Text_LittleGirl)
 	.endif
-	@ field-script:0x21EB76 FieldScriptText_262B92
-	.globl FieldScriptText_262B92
-FieldScriptText_262B92: @ 0x08262B92
+	@ field-script:0x21EB76 SafariZone_Southeast_Text_FatMan
+	.globl SafariZone_Southeast_Text_FatMan
+SafariZone_Southeast_Text_FatMan: @ 0x08262B92
 	.string "このへんに　いる　ポケモンは\nはじめて　みるやつ　ばっかりだ！\pそんな　めずらしい　ポケモンが\nつかまえ　ほうだい　だなんて　すげー！{EOS}"
-	.if (. - FieldScriptText_262B92) > 0x44
-	.error "FieldScriptText_262B92 may not grow beyond its original slot"
+	.if (. - SafariZone_Southeast_Text_FatMan) > 0x44
+	.error "SafariZone_Southeast_Text_FatMan may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262B92) < 0x44
-	.space 0x44 - (. - FieldScriptText_262B92)
+	.if (. - SafariZone_Southeast_Text_FatMan) < 0x44
+	.space 0x44 - (. - SafariZone_Southeast_Text_FatMan)
 	.endif
-	@ field-script:0x21EB7F FieldScriptText_262BD6
-	.globl FieldScriptText_262BD6
-FieldScriptText_262BD6: @ 0x08262BD6
+	@ field-script:0x21EB7F SafariZone_Southeast_Text_RichBoy
+	.globl SafariZone_Southeast_Text_RichBoy
+SafariZone_Southeast_Text_RichBoy: @ 0x08262BD6
 	.string "このへんに　いる　ポケモンは\nホウエンちほう　いがいの　とちに\lすんでる　ポケモン　らしいぜ{EOS}"
-	.if (. - FieldScriptText_262BD6) > 0x2f
-	.error "FieldScriptText_262BD6 may not grow beyond its original slot"
+	.if (. - SafariZone_Southeast_Text_RichBoy) > 0x2f
+	.error "SafariZone_Southeast_Text_RichBoy may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262BD6) < 0x2f
-	.space 0x2f - (. - FieldScriptText_262BD6)
+	.if (. - SafariZone_Southeast_Text_RichBoy) < 0x2f
+	.space 0x2f - (. - SafariZone_Southeast_Text_RichBoy)
 	.endif
-	@ field-script:0x21EB88 FieldScriptText_262C05
-	.globl FieldScriptText_262C05
-FieldScriptText_262C05: @ 0x08262C05
+	@ field-script:0x21EB88 SafariZone_Northeast_Text_Boy
+	.globl SafariZone_Northeast_Text_Boy
+SafariZone_Northeast_Text_Boy: @ 0x08262C05
 	.string "サファリボールが　あと　すこししか\nのこって　ないんだよ\lなにを　つかまえるか　まよっちゃうなあ{EOS}"
-	.if (. - FieldScriptText_262C05) > 0x31
-	.error "FieldScriptText_262C05 may not grow beyond its original slot"
+	.if (. - SafariZone_Northeast_Text_Boy) > 0x31
+	.error "SafariZone_Northeast_Text_Boy may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262C05) < 0x31
-	.space 0x31 - (. - FieldScriptText_262C05)
+	.if (. - SafariZone_Northeast_Text_Boy) < 0x31
+	.space 0x31 - (. - SafariZone_Northeast_Text_Boy)
 	.endif
-	@ field-script:0x21EB91 FieldScriptText_262C36
+	@ field-script:0x21EB91 SafariZone_Northeast_Text_Woman
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_262C36
-FieldScriptText_262C36: @ 0x08262C36
+	.globl SafariZone_Northeast_Text_Woman
+SafariZone_Northeast_Text_Woman: @ 0x08262C36
 	.string "ピカチュウが　ここで　みられるって\nきいたんだけど　どこに　いるのかしら{EOS}"
-	.if (. - FieldScriptText_262C36) != 0x25
-	.error "FieldScriptText_262C36 must retain its original byte length"
+	.if (. - SafariZone_Northeast_Text_Woman) != 0x25
+	.error "SafariZone_Northeast_Text_Woman must retain its original byte length"
 	.endif
-	@ field-script:0x21EB9A FieldScriptText_262C5B
-	.globl FieldScriptText_262C5B
-FieldScriptText_262C5B: @ 0x08262C5B
+	@ field-script:0x21EB9A SafariZone_Northeast_Text_Girl
+	.globl SafariZone_Northeast_Text_Girl
+SafariZone_Northeast_Text_Girl: @ 0x08262C5B
 	.string "あーん　ポケモンが\nなかなか　つかまらないわっ！\pこのままじゃ　にゅうじょうりょうの\nモトが　とれないわっ！{EOS}"
-	.if (. - FieldScriptText_262C5B) > 0x37
-	.error "FieldScriptText_262C5B may not grow beyond its original slot"
+	.if (. - SafariZone_Northeast_Text_Girl) > 0x37
+	.error "SafariZone_Northeast_Text_Girl may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_262C5B) < 0x37
-	.space 0x37 - (. - FieldScriptText_262C5B)
+	.if (. - SafariZone_Northeast_Text_Girl) < 0x37
+	.space 0x37 - (. - SafariZone_Northeast_Text_Girl)
 	.endif
 	@ Embedded ROM bytes: file offset 0x262C92, size 0x61
 	.globl Roulette_EventScript_Table1
