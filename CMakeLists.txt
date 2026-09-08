@@ -303,8 +303,8 @@ foreach(M4A_SONG_JSON IN LISTS M4A_SONG_JSONS)
         VERBATIM)
 endforeach()
 
-set_property(DIRECTORY APPEND PROPERTY ADDITIONAL_CLEAN_FILES
-    "${M4A_SONG_BUILD_DIR}")
+# M4A生成.incもDirectSound/画像と同様、通常cleanでは保持する。
+# distcleanはAUDIO_BUILD_DIR全体を削除するため、完全再生成はそちらで行う。
 # END M4A SONG EXACT PIPELINE
 
 file(GLOB_RECURSE TEXT_SOURCES CONFIGURE_DEPENDS
