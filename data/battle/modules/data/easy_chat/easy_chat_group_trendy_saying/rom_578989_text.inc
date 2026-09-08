@@ -1,51 +1,51 @@
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:196 easy_chat_group_trendy_saying_line_196
-	.globl gText_Rom_578989
-gText_Rom_578989: @ 0x08578989
+	.globl gEasyChatWordJP_TrendySaying_Index32
+gEasyChatWordJP_TrendySaying_Index32: @ 0x08578989
 	.string "レッツラゴー{EOS}"
-	.if (. - gText_Rom_578989) > 0x7
-	.error "gText_Rom_578989 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index32) > 0x7
+	.error "gEasyChatWordJP_TrendySaying_Index32 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578989) < 0x7
-	.space 0x7 - (. - gText_Rom_578989)
+	.if (. - gEasyChatWordJP_TrendySaying_Index32) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_TrendySaying_Index32)
 	.endif
 	@ analyzed canonical ROM range 0x08578990-0x08578D13
 	@ struct EasyChatWordInfo[]; format verified against every 12-byte record
 	.globl gEasyChatGroup_TrendySaying
 gEasyChatGroup_TrendySaying: @ 0x08578990
 	@ ANALYSIS: SEMANTIC_NUMERIC_EASY_CHAT_GROUP
-	easy_chat_word_info gText_Rom_5788E0, 0, 1 @ word 0
-	easy_chat_word_info gText_Rom_5788E5, 1, 1 @ word 1
-	easy_chat_word_info gText_Rom_5788EC, 2, 1 @ word 2
-	easy_chat_word_info gText_Rom_5788F4, 3, 1 @ word 3
-	easy_chat_word_info gText_Rom_5788F9, 4, 1 @ word 4
-	easy_chat_word_info gText_Rom_578900, 5, 1 @ word 5
-	easy_chat_word_info gText_Rom_578905, 6, 1 @ word 6
-	easy_chat_word_info gText_Rom_578909, 7, 1 @ word 7
-	easy_chat_word_info gText_Rom_57890E, 8, 1 @ word 8
-	easy_chat_word_info gText_Rom_578912, 9, 1 @ word 9
-	easy_chat_word_info gText_Rom_578917, 10, 1 @ word 10
-	easy_chat_word_info gText_Rom_57891C, 11, 1 @ word 11
-	easy_chat_word_info gText_Rom_578921, 12, 1 @ word 12
-	easy_chat_word_info gText_Rom_578928, 13, 1 @ word 13
-	easy_chat_word_info gText_Rom_57892C, 14, 1 @ word 14
-	easy_chat_word_info gText_Rom_578930, 15, 1 @ word 15
-	easy_chat_word_info gText_Rom_578937, 16, 1 @ word 16
-	easy_chat_word_info gText_Rom_57893B, 17, 1 @ word 17
-	easy_chat_word_info gText_Rom_578940, 18, 1 @ word 18
-	easy_chat_word_info gText_Rom_578944, 19, 1 @ word 19
-	easy_chat_word_info gText_Rom_578949, 20, 1 @ word 20
-	easy_chat_word_info gText_Rom_57894E, 21, 1 @ word 21
-	easy_chat_word_info gText_Rom_578953, 22, 1 @ word 22
-	easy_chat_word_info gText_Rom_578958, 23, 1 @ word 23
-	easy_chat_word_info gText_Rom_57895F, 24, 1 @ word 24
-	easy_chat_word_info gText_Rom_578964, 25, 1 @ word 25
-	easy_chat_word_info gText_Rom_57896A, 26, 1 @ word 26
-	easy_chat_word_info gText_Rom_578970, 27, 1 @ word 27
-	easy_chat_word_info gText_Rom_578975, 28, 1 @ word 28
-	easy_chat_word_info gText_Rom_57897A, 29, 1 @ word 29
-	easy_chat_word_info gText_Rom_578980, 30, 1 @ word 30
-	easy_chat_word_info gText_Rom_578985, 31, 1 @ word 31
-	easy_chat_word_info gText_Rom_578989, 32, 1 @ word 32
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index00, 0, 1 @ word 0
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index01, 1, 1 @ word 1
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index02, 2, 1 @ word 2
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index03, 3, 1 @ word 3
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index04, 4, 1 @ word 4
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index05, 5, 1 @ word 5
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index06, 6, 1 @ word 6
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index07, 7, 1 @ word 7
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index08, 8, 1 @ word 8
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index09, 9, 1 @ word 9
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index10, 10, 1 @ word 10
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index11, 11, 1 @ word 11
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index12, 12, 1 @ word 12
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index13, 13, 1 @ word 13
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index14, 14, 1 @ word 14
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index15, 15, 1 @ word 15
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index16, 16, 1 @ word 16
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index17, 17, 1 @ word 17
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index18, 18, 1 @ word 18
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index19, 19, 1 @ word 19
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index20, 20, 1 @ word 20
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index21, 21, 1 @ word 21
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index22, 22, 1 @ word 22
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index23, 23, 1 @ word 23
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index24, 24, 1 @ word 24
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index25, 25, 1 @ word 25
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index26, 26, 1 @ word 26
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index27, 27, 1 @ word 27
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index28, 28, 1 @ word 28
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index29, 29, 1 @ word 29
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index30, 30, 1 @ word 30
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index31, 31, 1 @ word 31
+	easy_chat_word_info gEasyChatWordJP_TrendySaying_Index32, 32, 1 @ word 32
 	@ suffix after word-info array: 0x1F8 bytes
 	.byte 0x17, 0x00, 0x18, 0x00, 0x77, 0x00, 0xA8, 0x00, 0x9F, 0x00, 0xC9, 0x00, 0x85, 0x00, 0x4A, 0x00
 	.byte 0xA7, 0x00, 0xDD, 0x00, 0x5F, 0x00, 0x3B, 0x00, 0xB9, 0x00, 0x46, 0x00, 0x47, 0x00, 0xC2, 0x00

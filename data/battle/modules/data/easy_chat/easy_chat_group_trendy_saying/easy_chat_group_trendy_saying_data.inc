@@ -1,352 +1,352 @@
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:4 easy_chat_group_trendy_saying_line_4
-	.globl gText_Rom_5788E0
-gText_Rom_5788E0: @ 0x085788E0
+	.globl gEasyChatWordJP_TrendySaying_Index00
+gEasyChatWordJP_TrendySaying_Index00: @ 0x085788E0
 	.string "4649{EOS}"
-	.if (. - gText_Rom_5788E0) > 0x5
-	.error "gText_Rom_5788E0 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index00) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index00 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5788E0) < 0x5
-	.space 0x5 - (. - gText_Rom_5788E0)
+	.if (. - gEasyChatWordJP_TrendySaying_Index00) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index00)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:10 easy_chat_group_trendy_saying_line_10
-	.globl gText_Rom_5788E5
-gText_Rom_5788E5: @ 0x085788E5
+	.globl gEasyChatWordJP_TrendySaying_Index01
+gEasyChatWordJP_TrendySaying_Index01: @ 0x085788E5
 	.string "アイアイサー{EOS}"
-	.if (. - gText_Rom_5788E5) > 0x7
-	.error "gText_Rom_5788E5 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index01) > 0x7
+	.error "gEasyChatWordJP_TrendySaying_Index01 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5788E5) < 0x7
-	.space 0x7 - (. - gText_Rom_5788E5)
+	.if (. - gEasyChatWordJP_TrendySaying_Index01) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_TrendySaying_Index01)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:16 easy_chat_group_trendy_saying_line_16
-	.globl gText_Rom_5788EC
-gText_Rom_5788EC: @ 0x085788EC
+	.globl gEasyChatWordJP_TrendySaying_Index02
+gEasyChatWordJP_TrendySaying_Index02: @ 0x085788EC
 	.string "アバンギャルド{EOS}"
-	.if (. - gText_Rom_5788EC) > 0x8
-	.error "gText_Rom_5788EC may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index02) > 0x8
+	.error "gEasyChatWordJP_TrendySaying_Index02 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5788EC) < 0x8
-	.space 0x8 - (. - gText_Rom_5788EC)
+	.if (. - gEasyChatWordJP_TrendySaying_Index02) < 0x8
+	.space 0x8 - (. - gEasyChatWordJP_TrendySaying_Index02)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:22 easy_chat_group_trendy_saying_line_22
-	.globl gText_Rom_5788F4
-gText_Rom_5788F4: @ 0x085788F4
+	.globl gEasyChatWordJP_TrendySaying_Index03
+gEasyChatWordJP_TrendySaying_Index03: @ 0x085788F4
 	.string "アベック{EOS}"
-	.if (. - gText_Rom_5788F4) > 0x5
-	.error "gText_Rom_5788F4 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index03) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index03 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5788F4) < 0x5
-	.space 0x5 - (. - gText_Rom_5788F4)
+	.if (. - gEasyChatWordJP_TrendySaying_Index03) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index03)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:28 easy_chat_group_trendy_saying_line_28
-	.globl gText_Rom_5788F9
-gText_Rom_5788F9: @ 0x085788F9
+	.globl gEasyChatWordJP_TrendySaying_Index04
+gEasyChatWordJP_TrendySaying_Index04: @ 0x085788F9
 	.string "ありがじゅう{EOS}"
-	.if (. - gText_Rom_5788F9) > 0x7
-	.error "gText_Rom_5788F9 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index04) > 0x7
+	.error "gEasyChatWordJP_TrendySaying_Index04 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5788F9) < 0x7
-	.space 0x7 - (. - gText_Rom_5788F9)
+	.if (. - gEasyChatWordJP_TrendySaying_Index04) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_TrendySaying_Index04)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:34 easy_chat_group_trendy_saying_line_34
-	.globl gText_Rom_578900
-gText_Rom_578900: @ 0x08578900
+	.globl gEasyChatWordJP_TrendySaying_Index05
+gEasyChatWordJP_TrendySaying_Index05: @ 0x08578900
 	.string "イェーイ{EOS}"
-	.if (. - gText_Rom_578900) > 0x5
-	.error "gText_Rom_578900 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index05) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index05 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578900) < 0x5
-	.space 0x5 - (. - gText_Rom_578900)
+	.if (. - gEasyChatWordJP_TrendySaying_Index05) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index05)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:40 easy_chat_group_trendy_saying_line_40
-	.globl gText_Rom_578905
-gText_Rom_578905: @ 0x08578905
+	.globl gEasyChatWordJP_TrendySaying_Index06
+gEasyChatWordJP_TrendySaying_Index06: @ 0x08578905
 	.string "イカス{EOS}"
-	.if (. - gText_Rom_578905) > 0x4
-	.error "gText_Rom_578905 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index06) > 0x4
+	.error "gEasyChatWordJP_TrendySaying_Index06 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578905) < 0x4
-	.space 0x4 - (. - gText_Rom_578905)
+	.if (. - gEasyChatWordJP_TrendySaying_Index06) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_TrendySaying_Index06)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:46 easy_chat_group_trendy_saying_line_46
-	.globl gText_Rom_578909
-gText_Rom_578909: @ 0x08578909
+	.globl gEasyChatWordJP_TrendySaying_Index07
+gEasyChatWordJP_TrendySaying_Index07: @ 0x08578909
 	.string "イチコロ{EOS}"
-	.if (. - gText_Rom_578909) > 0x5
-	.error "gText_Rom_578909 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index07) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index07 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578909) < 0x5
-	.space 0x5 - (. - gText_Rom_578909)
+	.if (. - gEasyChatWordJP_TrendySaying_Index07) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index07)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:52 easy_chat_group_trendy_saying_line_52
-	.globl gText_Rom_57890E
-gText_Rom_57890E: @ 0x0857890E
+	.globl gEasyChatWordJP_TrendySaying_Index08
+gEasyChatWordJP_TrendySaying_Index08: @ 0x0857890E
 	.string "いのち{EOS}"
-	.if (. - gText_Rom_57890E) > 0x4
-	.error "gText_Rom_57890E may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index08) > 0x4
+	.error "gEasyChatWordJP_TrendySaying_Index08 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57890E) < 0x4
-	.space 0x4 - (. - gText_Rom_57890E)
+	.if (. - gEasyChatWordJP_TrendySaying_Index08) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_TrendySaying_Index08)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:58 easy_chat_group_trendy_saying_line_58
-	.globl gText_Rom_578912
-gText_Rom_578912: @ 0x08578912
+	.globl gEasyChatWordJP_TrendySaying_Index09
+gEasyChatWordJP_TrendySaying_Index09: @ 0x08578912
 	.string "おきゃん{EOS}"
-	.if (. - gText_Rom_578912) > 0x5
-	.error "gText_Rom_578912 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index09) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index09 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578912) < 0x5
-	.space 0x5 - (. - gText_Rom_578912)
+	.if (. - gEasyChatWordJP_TrendySaying_Index09) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index09)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:64 easy_chat_group_trendy_saying_line_64
-	.globl gText_Rom_578917
-gText_Rom_578917: @ 0x08578917
+	.globl gEasyChatWordJP_TrendySaying_Index10
+gEasyChatWordJP_TrendySaying_Index10: @ 0x08578917
 	.string "おニュー{EOS}"
-	.if (. - gText_Rom_578917) > 0x5
-	.error "gText_Rom_578917 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index10) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index10 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578917) < 0x5
-	.space 0x5 - (. - gText_Rom_578917)
+	.if (. - gEasyChatWordJP_TrendySaying_Index10) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index10)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:70 easy_chat_group_trendy_saying_line_70
-	.globl gText_Rom_57891C
-gText_Rom_57891C: @ 0x0857891C
+	.globl gEasyChatWordJP_TrendySaying_Index11
+gEasyChatWordJP_TrendySaying_Index11: @ 0x0857891C
 	.string "ぎゃふん{EOS}"
-	.if (. - gText_Rom_57891C) > 0x5
-	.error "gText_Rom_57891C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index11) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index11 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57891C) < 0x5
-	.space 0x5 - (. - gText_Rom_57891C)
+	.if (. - gEasyChatWordJP_TrendySaying_Index11) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index11)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:76 easy_chat_group_trendy_saying_line_76
-	.globl gText_Rom_578921
-gText_Rom_578921: @ 0x08578921
+	.globl gEasyChatWordJP_TrendySaying_Index12
+gEasyChatWordJP_TrendySaying_Index12: @ 0x08578921
 	.string "そんなバナナ{EOS}"
-	.if (. - gText_Rom_578921) > 0x7
-	.error "gText_Rom_578921 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index12) > 0x7
+	.error "gEasyChatWordJP_TrendySaying_Index12 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578921) < 0x7
-	.space 0x7 - (. - gText_Rom_578921)
+	.if (. - gEasyChatWordJP_TrendySaying_Index12) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_TrendySaying_Index12)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:82 easy_chat_group_trendy_saying_line_82
-	.globl gText_Rom_578928
-gText_Rom_578928: @ 0x08578928
+	.globl gEasyChatWordJP_TrendySaying_Index13
+gEasyChatWordJP_TrendySaying_Index13: @ 0x08578928
 	.string "ダサイ{EOS}"
-	.if (. - gText_Rom_578928) > 0x4
-	.error "gText_Rom_578928 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index13) > 0x4
+	.error "gEasyChatWordJP_TrendySaying_Index13 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578928) < 0x4
-	.space 0x4 - (. - gText_Rom_578928)
+	.if (. - gEasyChatWordJP_TrendySaying_Index13) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_TrendySaying_Index13)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:88 easy_chat_group_trendy_saying_line_88
-	.globl gText_Rom_57892C
-gText_Rom_57892C: @ 0x0857892C
+	.globl gEasyChatWordJP_TrendySaying_Index14
+gEasyChatWordJP_TrendySaying_Index14: @ 0x0857892C
 	.string "トホホ{EOS}"
-	.if (. - gText_Rom_57892C) > 0x4
-	.error "gText_Rom_57892C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index14) > 0x4
+	.error "gEasyChatWordJP_TrendySaying_Index14 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57892C) < 0x4
-	.space 0x4 - (. - gText_Rom_57892C)
+	.if (. - gEasyChatWordJP_TrendySaying_Index14) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_TrendySaying_Index14)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:94 easy_chat_group_trendy_saying_line_94
-	.globl gText_Rom_578930
-gText_Rom_578930: @ 0x08578930
+	.globl gEasyChatWordJP_TrendySaying_Index15
+gEasyChatWordJP_TrendySaying_Index15: @ 0x08578930
 	.string "トレンディー{EOS}"
-	.if (. - gText_Rom_578930) > 0x7
-	.error "gText_Rom_578930 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index15) > 0x7
+	.error "gEasyChatWordJP_TrendySaying_Index15 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578930) < 0x7
-	.space 0x7 - (. - gText_Rom_578930)
+	.if (. - gEasyChatWordJP_TrendySaying_Index15) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_TrendySaying_Index15)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:100 easy_chat_group_trendy_saying_line_100
-	.globl gText_Rom_578937
-gText_Rom_578937: @ 0x08578937
+	.globl gEasyChatWordJP_TrendySaying_Index16
+gEasyChatWordJP_TrendySaying_Index16: @ 0x08578937
 	.string "ナウイ{EOS}"
-	.if (. - gText_Rom_578937) > 0x4
-	.error "gText_Rom_578937 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index16) > 0x4
+	.error "gEasyChatWordJP_TrendySaying_Index16 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578937) < 0x4
-	.space 0x4 - (. - gText_Rom_578937)
+	.if (. - gEasyChatWordJP_TrendySaying_Index16) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_TrendySaying_Index16)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:106 easy_chat_group_trendy_saying_line_106
-	.globl gText_Rom_57893B
-gText_Rom_57893B: @ 0x0857893B
+	.globl gEasyChatWordJP_TrendySaying_Index17
+gEasyChatWordJP_TrendySaying_Index17: @ 0x0857893B
 	.string "なるへそ{EOS}"
-	.if (. - gText_Rom_57893B) > 0x5
-	.error "gText_Rom_57893B may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index17) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index17 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57893B) < 0x5
-	.space 0x5 - (. - gText_Rom_57893B)
+	.if (. - gEasyChatWordJP_TrendySaying_Index17) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index17)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:112 easy_chat_group_trendy_saying_line_112
-	.globl gText_Rom_578940
-gText_Rom_578940: @ 0x08578940
+	.globl gEasyChatWordJP_TrendySaying_Index18
+gEasyChatWordJP_TrendySaying_Index18: @ 0x08578940
 	.string "ネクラ{EOS}"
-	.if (. - gText_Rom_578940) > 0x4
-	.error "gText_Rom_578940 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index18) > 0x4
+	.error "gEasyChatWordJP_TrendySaying_Index18 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578940) < 0x4
-	.space 0x4 - (. - gText_Rom_578940)
+	.if (. - gEasyChatWordJP_TrendySaying_Index18) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_TrendySaying_Index18)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:118 easy_chat_group_trendy_saying_line_118
-	.globl gText_Rom_578944
-gText_Rom_578944: @ 0x08578944
+	.globl gEasyChatWordJP_TrendySaying_Index19
+gEasyChatWordJP_TrendySaying_Index19: @ 0x08578944
 	.string "ノリノリ{EOS}"
-	.if (. - gText_Rom_578944) > 0x5
-	.error "gText_Rom_578944 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index19) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index19 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578944) < 0x5
-	.space 0x5 - (. - gText_Rom_578944)
+	.if (. - gEasyChatWordJP_TrendySaying_Index19) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index19)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:124 easy_chat_group_trendy_saying_line_124
-	.globl gText_Rom_578949
-gText_Rom_578949: @ 0x08578949
+	.globl gEasyChatWordJP_TrendySaying_Index20
+gEasyChatWordJP_TrendySaying_Index20: @ 0x08578949
 	.string "ハイカラ{EOS}"
-	.if (. - gText_Rom_578949) > 0x5
-	.error "gText_Rom_578949 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index20) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index20 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578949) < 0x5
-	.space 0x5 - (. - gText_Rom_578949)
+	.if (. - gEasyChatWordJP_TrendySaying_Index20) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index20)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:130 easy_chat_group_trendy_saying_line_130
-	.globl gText_Rom_57894E
-gText_Rom_57894E: @ 0x0857894E
+	.globl gEasyChatWordJP_TrendySaying_Index21
+gEasyChatWordJP_TrendySaying_Index21: @ 0x0857894E
 	.string "バイナラ{EOS}"
-	.if (. - gText_Rom_57894E) > 0x5
-	.error "gText_Rom_57894E may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index21) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index21 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57894E) < 0x5
-	.space 0x5 - (. - gText_Rom_57894E)
+	.if (. - gEasyChatWordJP_TrendySaying_Index21) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index21)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:136 easy_chat_group_trendy_saying_line_136
-	.globl gText_Rom_578953
-gText_Rom_578953: @ 0x08578953
+	.globl gEasyChatWordJP_TrendySaying_Index22
+gEasyChatWordJP_TrendySaying_Index22: @ 0x08578953
 	.string "バカウケ{EOS}"
-	.if (. - gText_Rom_578953) > 0x5
-	.error "gText_Rom_578953 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index22) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index22 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578953) < 0x5
-	.space 0x5 - (. - gText_Rom_578953)
+	.if (. - gEasyChatWordJP_TrendySaying_Index22) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index22)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:142 easy_chat_group_trendy_saying_line_142
-	.globl gText_Rom_578958
-gText_Rom_578958: @ 0x08578958
+	.globl gEasyChatWordJP_TrendySaying_Index23
+gEasyChatWordJP_TrendySaying_Index23: @ 0x08578958
 	.string "バタンキュー{EOS}"
-	.if (. - gText_Rom_578958) > 0x7
-	.error "gText_Rom_578958 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index23) > 0x7
+	.error "gEasyChatWordJP_TrendySaying_Index23 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578958) < 0x7
-	.space 0x7 - (. - gText_Rom_578958)
+	.if (. - gEasyChatWordJP_TrendySaying_Index23) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_TrendySaying_Index23)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:148 easy_chat_group_trendy_saying_line_148
-	.globl gText_Rom_57895F
-gText_Rom_57895F: @ 0x0857895F
+	.globl gEasyChatWordJP_TrendySaying_Index24
+gEasyChatWordJP_TrendySaying_Index24: @ 0x0857895F
 	.string "ハッスル{EOS}"
-	.if (. - gText_Rom_57895F) > 0x5
-	.error "gText_Rom_57895F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index24) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index24 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57895F) < 0x5
-	.space 0x5 - (. - gText_Rom_57895F)
+	.if (. - gEasyChatWordJP_TrendySaying_Index24) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index24)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:154 easy_chat_group_trendy_saying_line_154
-	.globl gText_Rom_578964
-gText_Rom_578964: @ 0x08578964
+	.globl gEasyChatWordJP_TrendySaying_Index25
+gEasyChatWordJP_TrendySaying_Index25: @ 0x08578964
 	.string "バッチグー{EOS}"
-	.if (. - gText_Rom_578964) > 0x6
-	.error "gText_Rom_578964 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index25) > 0x6
+	.error "gEasyChatWordJP_TrendySaying_Index25 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578964) < 0x6
-	.space 0x6 - (. - gText_Rom_578964)
+	.if (. - gEasyChatWordJP_TrendySaying_Index25) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_TrendySaying_Index25)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:160 easy_chat_group_trendy_saying_line_160
-	.globl gText_Rom_57896A
-gText_Rom_57896A: @ 0x0857896A
+	.globl gEasyChatWordJP_TrendySaying_Index26
+gEasyChatWordJP_TrendySaying_Index26: @ 0x0857896A
 	.string "フィーバー{EOS}"
-	.if (. - gText_Rom_57896A) > 0x6
-	.error "gText_Rom_57896A may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index26) > 0x6
+	.error "gEasyChatWordJP_TrendySaying_Index26 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57896A) < 0x6
-	.space 0x6 - (. - gText_Rom_57896A)
+	.if (. - gEasyChatWordJP_TrendySaying_Index26) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_TrendySaying_Index26)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:166 easy_chat_group_trendy_saying_line_166
-	.globl gText_Rom_578970
-gText_Rom_578970: @ 0x08578970
+	.globl gEasyChatWordJP_TrendySaying_Index27
+gEasyChatWordJP_TrendySaying_Index27: @ 0x08578970
 	.string "ぶりっこ{EOS}"
-	.if (. - gText_Rom_578970) > 0x5
-	.error "gText_Rom_578970 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index27) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index27 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578970) < 0x5
-	.space 0x5 - (. - gText_Rom_578970)
+	.if (. - gEasyChatWordJP_TrendySaying_Index27) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index27)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:172 easy_chat_group_trendy_saying_line_172
-	.globl gText_Rom_578975
-gText_Rom_578975: @ 0x08578975
+	.globl gEasyChatWordJP_TrendySaying_Index28
+gEasyChatWordJP_TrendySaying_Index28: @ 0x08578975
 	.string "ベイベー{EOS}"
-	.if (. - gText_Rom_578975) > 0x5
-	.error "gText_Rom_578975 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index28) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index28 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578975) < 0x5
-	.space 0x5 - (. - gText_Rom_578975)
+	.if (. - gEasyChatWordJP_TrendySaying_Index28) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index28)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:178 easy_chat_group_trendy_saying_line_178
-	.globl gText_Rom_57897A
-gText_Rom_57897A: @ 0x0857897A
+	.globl gEasyChatWordJP_TrendySaying_Index29
+gEasyChatWordJP_TrendySaying_Index29: @ 0x0857897A
 	.string "むねキュン{EOS}"
-	.if (. - gText_Rom_57897A) > 0x6
-	.error "gText_Rom_57897A may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index29) > 0x6
+	.error "gEasyChatWordJP_TrendySaying_Index29 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57897A) < 0x6
-	.space 0x6 - (. - gText_Rom_57897A)
+	.if (. - gEasyChatWordJP_TrendySaying_Index29) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_TrendySaying_Index29)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:184 easy_chat_group_trendy_saying_line_184
-	.globl gText_Rom_578980
-gText_Rom_578980: @ 0x08578980
+	.globl gEasyChatWordJP_TrendySaying_Index30
+gEasyChatWordJP_TrendySaying_Index30: @ 0x08578980
 	.string "モーレツ{EOS}"
-	.if (. - gText_Rom_578980) > 0x5
-	.error "gText_Rom_578980 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index30) > 0x5
+	.error "gEasyChatWordJP_TrendySaying_Index30 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578980) < 0x5
-	.space 0x5 - (. - gText_Rom_578980)
+	.if (. - gEasyChatWordJP_TrendySaying_Index30) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_TrendySaying_Index30)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trendy_saying.h:190 easy_chat_group_trendy_saying_line_190
-	.globl gText_Rom_578985
-gText_Rom_578985: @ 0x08578985
+	.globl gEasyChatWordJP_TrendySaying_Index31
+gEasyChatWordJP_TrendySaying_Index31: @ 0x08578985
 	.string "ヤング{EOS}"
-	.if (. - gText_Rom_578985) > 0x4
-	.error "gText_Rom_578985 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_TrendySaying_Index31) > 0x4
+	.error "gEasyChatWordJP_TrendySaying_Index31 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578985) < 0x4
-	.space 0x4 - (. - gText_Rom_578985)
+	.if (. - gEasyChatWordJP_TrendySaying_Index31) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_TrendySaying_Index31)
 	.endif
 
