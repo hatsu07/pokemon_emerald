@@ -75,7 +75,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 3, 1, 1, gRegionMapTextJP_Ryuuseinotaki @ mapsec 63
 	region_map_location_entry 1, 2, 1, 1, gRegionMapTextJP_Ryuuseinotaki @ mapsec 64
 	region_map_location_entry 16, 4, 1, 1, gRegionMapTextJP_Okuribiyama @ mapsec 65
-	region_map_location_entry 19, 3, 1, 1, gText_Rom_57C90F @ mapsec 66
+	region_map_location_entry 19, 3, 1, 1, gRegionMapTextJP_AkuadanAjito_Variant2 @ mapsec 66
 	region_map_location_entry 24, 4, 1, 1, gRegionMapTextJP_Asasenohoraana @ mapsec 67
 	region_map_location_entry 24, 9, 1, 1, gRegionMapTextJP_Kaiteidoukutsu @ mapsec 68
 	region_map_location_entry 24, 9, 1, 1, gRegionMapTextJP_Suichuu @ mapsec 69

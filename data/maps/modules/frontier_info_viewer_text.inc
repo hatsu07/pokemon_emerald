@@ -105,6 +105,8 @@ gRegionMapTextJP_Okuribiyama: @ 0x0857C908
 	.endif
 	@ analyzed canonical ROM range 0x0857C90F-0x0857C913
 	.globl gText_Rom_57C90F
+	.globl gRegionMapTextJP_AkuadanAjito_Variant2
+gRegionMapTextJP_AkuadanAjito_Variant2: @ Region Map semantic alias; cross-label cstring base retained
 gText_Rom_57C90F: @ 0x0857C90F
 	@ text fragment: "{AQUA}くだん　"
 	.byte 0xFD, 0x08, 0x41, 0x2E, 0x00
