@@ -634,7 +634,7 @@ EventScriptData_JP_0826439D:
 	.2byte 0x0187
 	@ Recovered proven split event command at 0x08264828
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264828 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264F8C
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_RANGE addr=0x0826482E size=0x4 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x0826482E
 	callstd 0x04
@@ -646,7 +646,7 @@ EventScriptData_JP_0826439D:
 	faceplayer
 	@ Recovered proven split event command at 0x08264834
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264834 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264FC8
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x0826483A size=0x1E source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x0826483A
 	callstd 0x04
@@ -681,7 +681,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x08264874
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264874 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_264FE6
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x0826487A size=0x4 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x0826487A
 	callstd 0x04
@@ -693,8 +693,8 @@ EventScriptData_JP_0826439D:
 	@ special 0x018D @ 0x0826487E
 	.byte 0x25
 	.2byte 0x018D
-	@ loadword 0x00, FieldScriptText_264FF8 @ 0x08264881
-	loadword 0x00, FieldScriptText_264FF8
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality @ 0x08264881
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality
 	@ callstd 0x04 @ 0x08264887
 	callstd 0x04
 	@ checkitem 0x0111, 0x0001 @ 0x08264889
@@ -703,8 +703,8 @@ EventScriptData_JP_0826439D:
 	compare_var_to_value 0x800D, 0x0000
 	@ goto_if 0x01, 0x082649B6 @ 0x08264893
 	goto_if 0x01, 0x082649B6
-	@ loadword 0x00, FieldScriptText_26509A @ 0x08264899
-	loadword 0x00, FieldScriptText_26509A
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock @ 0x08264899
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock
 	@ callstd 0x05 @ 0x0826489F
 	callstd 0x05
 	@ compare_var_to_value 0x800D, 0x0000 @ 0x082648A1
@@ -719,7 +719,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x082648B8
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x082648B8 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_2650D6
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x082648BE size=0x4 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x082648BE
 	callstd 0x04
@@ -746,8 +746,8 @@ EventScriptData_JP_0826439D:
 	@ end @ 0x082648DE
 	end
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x082648DF size=0x1F source=v45_trusted_consumer
-	@ loadword 0x00, FieldScriptText_2650C6 @ 0x082648DF
-	loadword 0x00, FieldScriptText_2650C6
+	@ loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock @ 0x082648DF
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock
 	@ callstd 0x05 @ 0x082648E5
 	callstd 0x05
 	@ compare_var_to_value 0x800D, 0x0001 @ 0x082648E7
@@ -762,7 +762,7 @@ EventScriptData_JP_0826439D:
 	end
 	@ Recovered proven split event command at 0x082648FE
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x082648FE raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_2650E0
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock
 	@ ANALYSIS: PROVEN_UNREFERENCED_STITCHED_EVENT_CFG addr=0x08264904 raw_size=0xB4 commands=50 hard_stops=11
 	@ Full bytecode/CFG identity and split final pointer operand proven; runtime reachability is not claimed.
 .LStitchedEvent_08264904:
@@ -804,7 +804,7 @@ EventScriptData_JP_0826439D:
 	goto_if 0x01, .LStitchedEvent_08264986
 	end
 .LStitchedEvent_08264978:
-	loadword 0x00, FieldScriptText_2650FD
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks
 	callstd 0x04
 	goto .LStitchedEvent_08264997
 	end
@@ -813,7 +813,7 @@ EventScriptData_JP_0826439D:
 	@ Event-script bytecode fragment retained as numeric command/operand data.
 	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x018D; no matching SPECIAL_* constant
 	.2byte 0x018D
-	loadword 0x00, FieldScriptText_26512D
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks
 	callstd 0x04
 	goto .LStitchedEvent_08264997
 	end
@@ -824,13 +824,13 @@ EventScriptData_JP_0826439D:
 	release
 	end
 .LStitchedEvent_082649A9:
-	loadword 0x00, FieldScriptText_265168
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests
 	callstd 0x04
 	.byte 0x25 @ PROVEN_UNREFERENCED_STITCHED_EVENT_CMD special 0x0192; no matching SPECIAL_* constant
 	.2byte 0x0192
 	release
 	end
-	loadword 0x00, FieldScriptText_265035
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_RANGE addr=0x082649BC size=0x4 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x082649BC
 	callstd 0x04
@@ -876,7 +876,7 @@ Movement_082649CA:
 	playmoncry 0x8005, 0x0000
 	@ Recovered proven split event command at 0x08264A1A
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264A1A raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_2651AF
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_Zigzagoon
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_RANGE addr=0x08264A20 size=0x5 source=v41_hidden_entry_bulk
 	@ callstd 0x04 @ 0x08264A20
 	callstd 0x04
@@ -890,7 +890,7 @@ Movement_082649CA:
 	faceplayer
 	waitse
 	playmoncry 0x8005, 0x0000
-	loadword 0x00, FieldScriptText_2651D7
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_Skitty
 	callstd 0x04
 	waitmoncry
 	release
@@ -899,7 +899,7 @@ Movement_082649CA:
 	faceplayer
 	waitse
 	playmoncry 0x8005, 0x0000
-	loadword 0x00, FieldScriptText_2651C3
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_Poochyena
 	callstd 0x04
 	waitmoncry
 	release
@@ -908,7 +908,7 @@ Movement_082649CA:
 	faceplayer
 	waitse
 	playmoncry 0x8005, 0x0000
-	loadword 0x00, FieldScriptText_2651B8
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_Kecleon
 	callstd 0x04
 	waitmoncry
 	release
@@ -919,7 +919,7 @@ Movement_082649CA:
 	playmoncry 0x8005, 0x0000
 	@ Recovered proven split event command at 0x08264A66
 	@ ANALYSIS: PROVEN_SPLIT_EVENT_CMD addr=0x08264A66 raw_tail=0x2 continuation=0x4; reachability not claimed
-	loadword 0x00, FieldScriptText_2651CF
+	loadword 0x00, LilycoveCity_PokemonCenter_1F_Text_Pikachu
 	@ Decoded event bytecode: exact ROM size 0x5
 	callstd 0x04
 	waitmoncry

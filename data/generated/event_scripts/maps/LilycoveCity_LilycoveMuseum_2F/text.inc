@@ -925,12 +925,12 @@ LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist: @ 0x08206EC6
 	special ClearLinkContestFlags
 	lock
 	faceplayer
-	loadword 0x00, FieldScriptText_24A6FB
+	loadword 0x00, LilycoveCity_ContestLobby_Text_LinkContestReception
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest: @ 0x08206ED9
-	message FieldScriptText_24A744
+	message LilycoveCity_ContestLobby_Text_EnterContest3
 	waitmessage
 	multichoice 0x00, 0x00, 0x02, 0x00
 	copyvar 0x8000, 0x800D
@@ -951,7 +951,7 @@ LilycoveCity_ContestLobby_EventScript_TryEnterLinkContest: @ 0x08206F16
 	call 0x082423E9
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelLinkContest
-	message FieldScriptText_24AB68
+	message LilycoveCity_ContestLobby_Text_WhichContestMode
 	waitmessage
 	specialvar_ 0x400D, 0x019C
 	multichoice 0x00, 0x00, 0x55, 0x00
@@ -982,7 +982,7 @@ LilycoveCity_ContestLobby_EventScript_GlobalMode: @ 0x08206F86
 LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType: @ 0x08206F9C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_24A755
+	message LilycoveCity_ContestLobby_Text_EnterWhichContest3
 	waitmessage
 	multichoice 0x00, 0x00, 0x04, 0x00
 	copyvar 0x8000, 0x800D
@@ -994,7 +994,7 @@ LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType: @ 0x08206F9C
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_LinkContestInfo: @ 0x08206FCD
-	message FieldScriptText_24A734
+	message LilycoveCity_ContestLobby_Text_WhichTopic2
 	waitmessage
 	multichoice 0x00, 0x00, 0x54, 0x00
 	copyvar 0x8000, 0x800D
@@ -1012,21 +1012,21 @@ LilycoveCity_ContestLobby_EventScript_LinkContestInfo: @ 0x08206FCD
 LilycoveCity_ContestLobby_EventScript_ExplainLinkContest: @ 0x08207015
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A86C
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ExplainLinkContest
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_LinkContestInfo
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_ExplainEMode: @ 0x08207023
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A9B5
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ExplainEMode
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_LinkContestInfo
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_ExplainGMode: @ 0x08207031
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24AA8A
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ExplainGMode
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_LinkContestInfo
 	.byte 0x02
@@ -1042,7 +1042,7 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkContest: @ 0x0820703F
 LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon: @ 0x0820704C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A7AE
+	loadword 0x00, LilycoveCity_ContestLobby_Text_EnterWhichPokemon3
 	callstd 0x04
 	setvar 0x8010, 0x0000
 	choosecontestmon
@@ -1071,14 +1071,14 @@ LilycoveCity_ContestLobby_EventScript_LinkCantEnterLowRank: @ 0x082070A0
 LilycoveCity_ContestLobby_EventScript_LinkCantEnterEgg: @ 0x082070AE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A790
+	loadword 0x00, LilycoveCity_ContestLobby_Text_EggCannotTakePart2
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_LinkCantEnterFainted: @ 0x082070BC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A769
+	loadword 0x00, LilycoveCity_ContestLobby_Text_MonInNoCondition2
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	.byte 0x02
@@ -1153,7 +1153,7 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentChoices: @ 0x08207193
 LilycoveCity_ContestLobby_EventScript_CancelLinkModeDifference: @ 0x082071A1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A801
+	loadword 0x00, LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_CancelLinkContest
 	.byte 0x02
@@ -1171,7 +1171,7 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkNoWirelessGMode: @ 0x082071BC
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special CloseLink
-	loadword 0x00, FieldScriptText_24AB11
+	loadword 0x00, LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode
 	callstd 0x04
 	release
 	end
@@ -1189,7 +1189,7 @@ LilycoveCity_ContestLobby_EventScript_StartLinkContest: @ 0x082071D7
 	special GetContestPlayerId
 	addvar 0x8004, 0x0001
 	buffernumberstring 0x01, 0x8004
-	messageautoscroll FieldScriptText_24A6AA
+	messageautoscroll LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX
 	waitmessage
 	subvar 0x8004, 0x0001
 	call LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall
@@ -1288,7 +1288,7 @@ LilycoveCity_ContestLobby_EventScript_LinkLeaderDecided: @ 0x082072FD
 LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall: @ 0x08207309
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	messageautoscroll FieldScriptText_24A6E8
+	messageautoscroll LilycoveCity_ContestLobby_Text_ContestBeginShortly
 	waitmessage
 	delay 0x0014
 	closemessage

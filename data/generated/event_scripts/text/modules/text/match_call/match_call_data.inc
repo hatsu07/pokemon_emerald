@@ -1,172 +1,172 @@
-	@ field-script:0x26482A FieldScriptText_264F8C
-	.globl FieldScriptText_264F8C
-FieldScriptText_264F8C: @ 0x08264F8C
+	@ field-script:0x26482A LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger
+	.globl LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger
+LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger: @ 0x08264F8C
 	.string "おつかれさまー！\pすてきな　クイズが　できたね！\pさっそく　チャレンジ　してくれる　ひとを\nさがしに　いって　くるね！{EOS}"
-	.if (. - FieldScriptText_264F8C) > 0x3c
-	.error "FieldScriptText_264F8C may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger) > 0x3c
+	.error "LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_264F8C) < 0x3c
-	.space 0x3c - (. - FieldScriptText_264F8C)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger) < 0x3c
+	.space 0x3c - (. - LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger)
 	.endif
-	@ field-script:0x264836 FieldScriptText_264FC8
-	.globl FieldScriptText_264FC8
-FieldScriptText_264FC8: @ 0x08264FC8
+	@ field-script:0x264836 LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady
+	.globl LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady
+LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady: @ 0x08264FC8
 	.string "あたし　コンテスト　おねえさん！\nコンテスト　だいすきー！{EOS}"
-	.if (. - FieldScriptText_264FC8) > 0x1e
-	.error "FieldScriptText_264FC8 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady) > 0x1e
+	.error "LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_264FC8) < 0x1e
-	.space 0x1e - (. - FieldScriptText_264FC8)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady) < 0x1e
+	.space 0x1e - (. - LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady)
 	.endif
-	@ field-script:0x264876 FieldScriptText_264FE6
-	.globl FieldScriptText_264FE6
-FieldScriptText_264FE6: @ 0x08264FE6
+	@ field-script:0x264876 LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock
+	.globl LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock
+LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock: @ 0x08264FE6
 	.string "このまえは　ポロック　ありがとー！{EOS}"
-	.if (. - FieldScriptText_264FE6) > 0x12
-	.error "FieldScriptText_264FE6 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock) > 0x12
+	.error "LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_264FE6) < 0x12
-	.space 0x12 - (. - FieldScriptText_264FE6)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock) < 0x12
+	.space 0x12 - (. - LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock)
 	.endif
-	@ field-script:0x264883 FieldScriptText_264FF8
-	.globl FieldScriptText_264FF8
-FieldScriptText_264FF8: @ 0x08264FF8
+	@ field-script:0x264883 LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality
+	.globl LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality
+LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality: @ 0x08264FF8
 	.string "こっちは　おともだちの　{0xFD}{0x02}だよ！\nとーっても　{0xFD}{0x03}い　のよ！\pでもねー　もっと　もっと\n{0xFD}{0x03}く　なると　おもうんだー！{EOS}"
-	.if (. - FieldScriptText_264FF8) > 0x3d
-	.error "FieldScriptText_264FF8 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality) > 0x3d
+	.error "LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_264FF8) < 0x3d
-	.space 0x3d - (. - FieldScriptText_264FF8)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality) < 0x3d
+	.space 0x3d - (. - LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality)
 	.endif
-	@ field-script:0x2649B8 FieldScriptText_265035
-	.globl FieldScriptText_265035
-FieldScriptText_265035: @ 0x08265035
+	@ field-script:0x2649B8 LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase
+	.globl LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase
+LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase: @ 0x08265035
 	.string "だから　おねがいー！\pあなたの　ポロックー　ひとつで　いいから\nあたしたちに　ちょうだい！\p……　って　あれー？\nあなた　ポロックケース　もってないじゃん？\lしかたないなー　じゃあ　また　こんどねー！{EOS}"
-	.if (. - FieldScriptText_265035) > 0x65
-	.error "FieldScriptText_265035 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase) > 0x65
+	.error "LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_265035) < 0x65
-	.space 0x65 - (. - FieldScriptText_265035)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase) < 0x65
+	.space 0x65 - (. - LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase)
 	.endif
-	@ field-script:0x26489B FieldScriptText_26509A
-	.globl FieldScriptText_26509A
-FieldScriptText_26509A: @ 0x0826509A
+	@ field-script:0x26489B LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock
+	.globl LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock
+LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock: @ 0x0826509A
 	.string "だから　おねがい！\pあなたの　ポロック　ひとつで　いいから\nあたしたちに　ちょうだい！{EOS}"
-	.if (. - FieldScriptText_26509A) > 0x2c
-	.error "FieldScriptText_26509A may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock) > 0x2c
+	.error "LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26509A) < 0x2c
-	.space 0x2c - (. - FieldScriptText_26509A)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock) < 0x2c
+	.space 0x2c - (. - LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock)
 	.endif
-	@ field-script:0x2648E1 FieldScriptText_2650C6
-	.globl FieldScriptText_2650C6
-FieldScriptText_2650C6: @ 0x082650C6
+	@ field-script:0x2648E1 LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock
+	.globl LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock
+LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock: @ 0x082650C6
 	.string "えー！　ポロック　くれないの？{EOS}"
-	.if (. - FieldScriptText_2650C6) > 0x10
-	.error "FieldScriptText_2650C6 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock) > 0x10
+	.error "LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2650C6) < 0x10
-	.space 0x10 - (. - FieldScriptText_2650C6)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock) < 0x10
+	.space 0x10 - (. - LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock)
 	.endif
-	@ field-script:0x2648BA FieldScriptText_2650D6
-	.globl FieldScriptText_2650D6
-FieldScriptText_2650D6: @ 0x082650D6
+	@ field-script:0x2648BA LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate
+	.globl LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate
+LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate: @ 0x082650D6
 	.string "ちぇっ！　けちー！{EOS}"
-	.if (. - FieldScriptText_2650D6) > 0xa
-	.error "FieldScriptText_2650D6 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate) > 0xa
+	.error "LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2650D6) < 0xa
-	.space 0xa - (. - FieldScriptText_2650D6)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate) < 0xa
+	.space 0xa - (. - LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate)
 	.endif
-	@ field-script:0x264900 FieldScriptText_2650E0
-	.globl FieldScriptText_2650E0
-FieldScriptText_2650E0: @ 0x082650E0
+	@ field-script:0x264900 LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock
+	.globl LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock
+LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock: @ 0x082650E0
 	.string "わーい！　やったー！\pさっそく　たべさせて　みよーっと！{EOS}"
-	.if (. - FieldScriptText_2650E0) > 0x1d
-	.error "FieldScriptText_2650E0 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock) > 0x1d
+	.error "LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2650E0) < 0x1d
-	.space 0x1d - (. - FieldScriptText_2650E0)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock) < 0x1d
+	.space 0x1d - (. - LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock)
 	.endif
-	@ field-script:0x26497A FieldScriptText_2650FD
-	.globl FieldScriptText_2650FD
-FieldScriptText_2650FD: @ 0x082650FD
+	@ field-script:0x26497A LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks
+	.globl LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks
+LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks: @ 0x082650FD
 	.string "……なんか　ぜんぜん\nかわってない　ような……\pうーん……\pまあ　いっか！\nどうも　ありがとー{EOS}"
-	.if (. - FieldScriptText_2650FD) > 0x30
-	.error "FieldScriptText_2650FD may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks) > 0x30
+	.error "LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2650FD) < 0x30
-	.space 0x30 - (. - FieldScriptText_2650FD)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks) < 0x30
+	.space 0x30 - (. - LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks)
 	.endif
-	@ field-script:0x26498B FieldScriptText_26512D
-	.globl FieldScriptText_26512D
-FieldScriptText_26512D: @ 0x0826512D
+	@ field-script:0x26498B LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks
+	.globl LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks
+LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks: @ 0x0826512D
 	.string "わーっ！　すっごく　よろこんでるよー！\pそれに　{0xFD}{0x02}の　{0xFD}{0x03}さに\nみがきが　かかった　みたい！\lどうも　ありがとー！{EOS}"
-	.if (. - FieldScriptText_26512D) > 0x3b
-	.error "FieldScriptText_26512D may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks) > 0x3b
+	.error "LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_26512D) < 0x3b
-	.space 0x3b - (. - FieldScriptText_26512D)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks) < 0x3b
+	.space 0x3b - (. - LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks)
 	.endif
-	@ field-script:0x2649AB FieldScriptText_265168
-	.globl FieldScriptText_265168
-FieldScriptText_265168: @ 0x08265168
+	@ field-script:0x2649AB LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests
+	.globl LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests
+LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests: @ 0x08265168
 	.string "うーん……\pそろそろ　コンテストに\nさんかして　みようかなー？\pもしも　どこかで　あたし　たちを\nみかけたら　ぜったい　おうえん　してねー！{EOS}"
-	.if (. - FieldScriptText_265168) > 0x47
-	.error "FieldScriptText_265168 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests) > 0x47
+	.error "LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_265168) < 0x47
-	.space 0x47 - (. - FieldScriptText_265168)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests) < 0x47
+	.space 0x47 - (. - LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests)
 	.endif
-	@ field-script:0x264A1C FieldScriptText_2651AF
-	.globl FieldScriptText_2651AF
-FieldScriptText_2651AF: @ 0x082651AF
+	@ field-script:0x264A1C LilycoveCity_PokemonCenter_1F_Text_Zigzagoon
+	.globl LilycoveCity_PokemonCenter_1F_Text_Zigzagoon
+LilycoveCity_PokemonCenter_1F_Text_Zigzagoon: @ 0x082651AF
 	.string "{0xFD}{0x02}『ぐうぐぅ！{EOS}"
-	.if (. - FieldScriptText_2651AF) > 0x9
-	.error "FieldScriptText_2651AF may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Zigzagoon) > 0x9
+	.error "LilycoveCity_PokemonCenter_1F_Text_Zigzagoon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2651AF) < 0x9
-	.space 0x9 - (. - FieldScriptText_2651AF)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Zigzagoon) < 0x9
+	.space 0x9 - (. - LilycoveCity_PokemonCenter_1F_Text_Zigzagoon)
 	.endif
-	@ field-script:0x264A55 FieldScriptText_2651B8
-	.globl FieldScriptText_2651B8
-FieldScriptText_2651B8: @ 0x082651B8
+	@ field-script:0x264A55 LilycoveCity_PokemonCenter_1F_Text_Kecleon
+	.globl LilycoveCity_PokemonCenter_1F_Text_Kecleon
+LilycoveCity_PokemonCenter_1F_Text_Kecleon: @ 0x082651B8
 	.string "{0xFD}{0x02}『いぎぎぎぃ！！{EOS}"
-	.if (. - FieldScriptText_2651B8) > 0xb
-	.error "FieldScriptText_2651B8 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Kecleon) > 0xb
+	.error "LilycoveCity_PokemonCenter_1F_Text_Kecleon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2651B8) < 0xb
-	.space 0xb - (. - FieldScriptText_2651B8)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Kecleon) < 0xb
+	.space 0xb - (. - LilycoveCity_PokemonCenter_1F_Text_Kecleon)
 	.endif
-	@ field-script:0x264A42 FieldScriptText_2651C3
-	.globl FieldScriptText_2651C3
-FieldScriptText_2651C3: @ 0x082651C3
+	@ field-script:0x264A42 LilycoveCity_PokemonCenter_1F_Text_Poochyena
+	.globl LilycoveCity_PokemonCenter_1F_Text_Poochyena
+LilycoveCity_PokemonCenter_1F_Text_Poochyena: @ 0x082651C3
 	.string "{0xFD}{0x02}『バアーゥン　……{EOS}"
-	.if (. - FieldScriptText_2651C3) > 0xc
-	.error "FieldScriptText_2651C3 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Poochyena) > 0xc
+	.error "LilycoveCity_PokemonCenter_1F_Text_Poochyena may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2651C3) < 0xc
-	.space 0xc - (. - FieldScriptText_2651C3)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Poochyena) < 0xc
+	.space 0xc - (. - LilycoveCity_PokemonCenter_1F_Text_Poochyena)
 	.endif
-	@ field-script:0x264A68 FieldScriptText_2651CF
-	.globl FieldScriptText_2651CF
-FieldScriptText_2651CF: @ 0x082651CF
+	@ field-script:0x264A68 LilycoveCity_PokemonCenter_1F_Text_Pikachu
+	.globl LilycoveCity_PokemonCenter_1F_Text_Pikachu
+LilycoveCity_PokemonCenter_1F_Text_Pikachu: @ 0x082651CF
 	.string "{0xFD}{0x02}『ぴっか！{EOS}"
-	.if (. - FieldScriptText_2651CF) > 0x8
-	.error "FieldScriptText_2651CF may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Pikachu) > 0x8
+	.error "LilycoveCity_PokemonCenter_1F_Text_Pikachu may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2651CF) < 0x8
-	.space 0x8 - (. - FieldScriptText_2651CF)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Pikachu) < 0x8
+	.space 0x8 - (. - LilycoveCity_PokemonCenter_1F_Text_Pikachu)
 	.endif
-	@ field-script:0x264A2F FieldScriptText_2651D7
-	.globl FieldScriptText_2651D7
-FieldScriptText_2651D7: @ 0x082651D7
+	@ field-script:0x264A2F LilycoveCity_PokemonCenter_1F_Text_Skitty
+	.globl LilycoveCity_PokemonCenter_1F_Text_Skitty
+LilycoveCity_PokemonCenter_1F_Text_Skitty: @ 0x082651D7
 	.string "{0xFD}{0x02}『うみゅぁぁぁん！！{EOS}"
-	.if (. - FieldScriptText_2651D7) > 0xd
-	.error "FieldScriptText_2651D7 may not grow beyond its original slot"
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Skitty) > 0xd
+	.error "LilycoveCity_PokemonCenter_1F_Text_Skitty may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2651D7) < 0xd
-	.space 0xd - (. - FieldScriptText_2651D7)
+	.if (. - LilycoveCity_PokemonCenter_1F_Text_Skitty) < 0xd
+	.space 0xd - (. - LilycoveCity_PokemonCenter_1F_Text_Skitty)
 	.endif
 	@ data/text/match_call.inc:1 MatchCall_WildBattleText1
 	.globl MatchCall_WildBattleText1
