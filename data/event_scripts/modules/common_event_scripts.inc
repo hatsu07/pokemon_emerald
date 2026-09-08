@@ -665,7 +665,7 @@ BerryTreeScript: @ 0x08244D23
 	.globl EventScriptData_JP_08244D79
 EventScriptData_JP_08244D79:
 	lockall
-	message FieldScriptText_245069
+	message BerryTree_Text_ExclamationPoint
 	@ ANALYSIS: BERRY_TREE_CFG_RECOVERY addr=0x08244D7F size=0x77 source=RAW commands=42
 	waitmessage
 	waitbuttonpress
@@ -678,14 +678,14 @@ EventScriptData_JP_08244D83:
 	specialvar_ 0x800D, 0x0031
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, EventScriptData_JP_08244D9E
-	message FieldScriptText_244F02
+	message BerryTree_Text_ItsSoftLoamySoil
 	waitmessage
 	waitbuttonpress
 	release
 	end
 	.globl EventScriptData_JP_08244D9E
 EventScriptData_JP_08244D9E:
-	loadword 0x00, FieldScriptText_244F0D
+	loadword 0x00, BerryTree_Text_WantToPlant
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, EventScriptData_JP_08244DBD
@@ -710,21 +710,21 @@ EventScriptData_JP_08244DD9:
 	.globl EventScriptData_JP_08244DDB
 EventScriptData_JP_08244DDB:
 	lockall
-	message FieldScriptText_244F3D
+	message BerryTree_Text_BerryGrowthStage1
 	waitmessage
 	waitbuttonpress
 	goto EventScriptData_JP_08244EA8
 	.globl EventScriptData_JP_08244DE8
 EventScriptData_JP_08244DE8:
 	lockall
-	message FieldScriptText_244F4D
+	message BerryTree_Text_BerryGrowthStage2
 	waitmessage
 	waitbuttonpress
 	goto EventScriptData_JP_08244EA8
 	.globl EventScriptData_JP_08244DF5
 EventScriptData_JP_08244DF5:
 	lockall
-	message FieldScriptText_244F5A
+	message BerryTree_Text_BerryGrowthStage3
 	@ ANALYSIS: BERRY_TREE_CFG_RECOVERY addr=0x08244DFB size=0x36 source=RAW commands=15
 	waitmessage
 	waitbuttonpress
@@ -733,7 +733,7 @@ EventScriptData_JP_08244DF5:
 EventScriptData_JP_08244E02:
 	call EventScriptData_JP_08244E14
 	lockall
-	message FieldScriptText_244F6E
+	message BerryTree_Text_BerryGrowthStage4
 	waitmessage
 	waitbuttonpress
 	goto EventScriptData_JP_08244EA8
@@ -743,21 +743,21 @@ EventScriptData_JP_08244E14:
 	goto_if 0x01, EventScriptData_JP_08244E38
 	compare_var_to_value 0x8005, 0x0004
 	goto_if 0x01, EventScriptData_JP_08244E31
-	bufferstring 0x01, FieldScriptText_244F8D
+	bufferstring 0x01, BerryTree_Text_CareAdverbGood
 	return
-	bufferstring 0x01, FieldScriptText_244F7F
+	bufferstring 0x01, BerryTree_Text_CareAdverbGreat
 	@ ANALYSIS: BERRY_TREE_CFG_RECOVERY addr=0x08244E37 size=0xE source=RAW commands=6
 	return
 	.globl EventScriptData_JP_08244E38
 EventScriptData_JP_08244E38:
-	bufferstring 0x01, FieldScriptText_244F88
+	bufferstring 0x01, BerryTree_Text_CareAdverbPoor
 	return
 	.globl EventScriptData_JP_08244E3F
 EventScriptData_JP_08244E3F:
 	buffernumberstring 0x01, 0x8006
 	lock
 	faceplayer
-	loadword 0x00, FieldScriptText_244F92
+	loadword 0x00, BerryTree_Text_WantToPick
 	@ ANALYSIS: BERRY_TREE_CFG_RECOVERY addr=0x08244E4B size=0x3C source=RAW commands=16
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
@@ -774,23 +774,23 @@ EventScriptData_JP_08244E63:
 	.2byte 0x015C
 	.byte 0x25 @ special 0x002F; no matching SPECIAL_* constant
 	.2byte 0x002F
-	message FieldScriptText_244FAF
+	message BerryTree_Text_PickedTheBerry
 	playfanfare 0x0183
 	waitmessage
 	waitfanfare
 	waitbuttonpress
-	message FieldScriptText_244FC2
+	message BerryTree_Text_PutAwayBerry
 	@ Decoded event bytecode: exact ROM size 0x16
 	waitmessage
 	waitbuttonpress
 	release
 	end
-	message FieldScriptText_244FEF
+	message BerryTree_Text_BerryPocketFull
 	waitmessage
 	waitbuttonpress
 	release
 	end
-	message FieldScriptText_245011
+	message BerryTree_Text_BerryLeftUnpicked
 	waitmessage
 	waitbuttonpress
 	release
@@ -807,7 +807,7 @@ EventScriptData_JP_08244E9D: @ 0x08244E9D
 	checkitem 0x010C, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08244ED6
-	loadword 0x00, FieldScriptText_245027
+	loadword 0x00, BerryTree_Text_WantToWater
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, EventScriptData_JP_08244EDC
@@ -825,14 +825,14 @@ EventScriptData_JP_08244ED8: @ 0x08244ED8
 	lockall
 	.globl EventScriptData_JP_08244EDC
 EventScriptData_JP_08244EDC:
-	message FieldScriptText_245047
+	message BerryTree_Text_WateredTheBerry
 	waitmessage
 	.byte 0x25 @ special 0x0030; no matching SPECIAL_* constant found
 	.2byte 0x0030
 	.byte 0x25 @ special 0x005E; no matching SPECIAL_* constant found
 	.2byte 0x005E
 	waitstate
-	message FieldScriptText_245058
+	message BerryTree_Text_PlantIsDelighted
 	waitmessage
 	waitbuttonpress
 	releaseall
@@ -844,7 +844,7 @@ EventScriptData_JP_08244EF2:
 	incrementgamestat 0x03
 	.byte 0x25 @ special 0x015B; no matching SPECIAL_* constant found
 	.2byte 0x015B
-	message FieldScriptText_244F24
+	message BerryTree_Text_PlantedOneBerry
 	waitmessage
 	waitbuttonpress
 	return

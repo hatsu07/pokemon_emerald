@@ -40,7 +40,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_QuitWithoutSaving: @ 0x08229DA8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	loadword 0x00, FieldScriptText_22A7B5
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge
 	callstd 0x04
 	closemessage
 	setvar 0x8004, 0x0002
@@ -70,23 +70,23 @@ BattleFrontier_BattlePalaceLobby_EventScript_WonChallenge: @ 0x08229DEF
 	special CallFrontierUtilFunc
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePalaceLobby_EventScript_DefeatedMaven
-	loadword 0x00, FieldScriptText_22A6FB
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_GiveBattlePoints
 BattleFrontier_BattlePalaceLobby_EventScript_DefeatedMaven: @ 0x08229E10
-	loadword 0x00, FieldScriptText_22ABCE
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers
 	callstd 0x04
 BattleFrontier_BattlePalaceLobby_EventScript_GiveBattlePoints: @ 0x08229E18
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_22ABEF
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints
 	callstd 0x04
 	setvar 0x8004, 0x000B
 	@ event command: special
 	special CallFrontierUtilFunc
 	loadword 0x00, BattleFrontier_Text_ObtainedXBattlePoints
 	callstd 0x09
-	message FieldScriptText_22A72D
+	message BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded
 	waitmessage
 	call BattleFrontier_BattlePalaceLobby_EventScript_SaveAfterChallenge
 	loadword 0x00, VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9
@@ -99,7 +99,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_LostChallenge: @ 0x08229E4B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	message FieldScriptText_22A6CC
+	message BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded
 	waitmessage
 	setvar 0x8004, 0x0002
 	setvar 0x8005, 0x0002
@@ -132,7 +132,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_SaveAfterChallenge: @ 0x08229E79
 	call 0x0821F921
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePalaceLobby_EventScript_EndSaveAfterChallenge
-	message FieldScriptText_22AC13
+	message BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch
 	waitmessage
 	multichoicedefault 0x14, 0x08, 0x5E, 0x01, 0x00
 	copyvar 0x8000, 0x800D
@@ -148,9 +148,9 @@ BattleFrontier_BattlePalaceLobby_EventScript_EndSaveAfterChallenge: @ 0x08229EDF
 	return
 BattleFrontier_BattlePalaceLobby_EventScript_ResumeChallenge: @ 0x08229EE0
 	lockall
-	loadword 0x00, FieldScriptText_22A790
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting
 	callstd 0x04
-	message FieldScriptText_22A79A
+	message BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge
 	waitmessage
 	setvar 0x8004, 0x0007
 	setvar 0x8005, 0x0001
@@ -217,7 +217,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_AskTakeChallenge: @ 0x08229F71
 BattleFrontier_BattlePalaceLobby_EventScript_TryEnterChallenge: @ 0x08229FBE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_22A50A
+	message BattleFrontier_BattlePalaceLobby_Text_WhichChallenge
 	waitmessage
 	multichoice 0x11, 0x06, 0x18, 0x00
 	copyvar 0x8000, 0x800D
@@ -246,7 +246,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_TryEnterChallenge: @ 0x08229FBE
 	waitstate
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BattleFrontier_BattlePalaceLobby_EventScript_LoadPartyAndCancelChallenge
-	loadword 0x00, FieldScriptText_22A69B
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
@@ -308,11 +308,11 @@ BattleFrontier_BattlePalaceLobby_EventScript_EnterChallenge: @ 0x0822A0CB
 BattleFrontier_BattlePalaceLobby_EventScript_ExplainChallenge: @ 0x0822A0F8
 	compare_var_to_value 0x40CE, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePalaceLobby_EventScript_ExplainDoublesChallenge
-	loadword 0x00, FieldScriptText_22A391
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_AskTakeChallenge
 BattleFrontier_BattlePalaceLobby_EventScript_ExplainDoublesChallenge: @ 0x0822A110
-	loadword 0x00, FieldScriptText_22AA78
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_AskTakeChallenge
 BattleFrontier_BattlePalaceLobby_EventScript_NotEnoughValidMons: @ 0x0822A11D
@@ -322,11 +322,11 @@ BattleFrontier_BattlePalaceLobby_EventScript_NotEnoughValidMons: @ 0x0822A11D
 	compare_var_to_value 0x8000, 0x0001
 	goto_if 0x01, BattleFrontier_BattlePalaceLobby_EventScript_NotEnoughValidMonsLvOpen
 BattleFrontier_BattlePalaceLobby_EventScript_NotEnoughValidMonsLv50: @ 0x0822A138
-	loadword 0x00, FieldScriptText_22A534
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_EndCancelChallenge
 BattleFrontier_BattlePalaceLobby_EventScript_NotEnoughValidMonsLvOpen: @ 0x0822A145
-	loadword 0x00, FieldScriptText_22A5DF
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_EndCancelChallenge
 BattleFrontier_BattlePalaceLobby_EventScript_CancelChallengeSaveFailed: @ 0x0822A152
@@ -350,18 +350,18 @@ BattleFrontier_BattlePalaceLobby_EventScript_EndCancelChallenge: @ 0x0822A174
 	release
 	end
 BattleFrontier_BattlePalaceLobby_EventScript_WelcomeForSingleBattle: @ 0x0822A176
-	loadword 0x00, FieldScriptText_22A333
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle
 	callstd 0x04
 	return
 BattleFrontier_BattlePalaceLobby_EventScript_WelcomeForDoubleBattle: @ 0x0822A17F
-	loadword 0x00, FieldScriptText_22AA1D
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle
 	callstd 0x04
 	return
 BattleFrontier_BattlePalaceLobby_EventScript_AskTakeSingleBattleChallenge: @ 0x0822A188
-	message FieldScriptText_22A379
+	message BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge
 	return
 BattleFrontier_BattlePalaceLobby_EventScript_AskTakeDoubleBattleChallenge: @ 0x0822A18E
-	message FieldScriptText_22AA61
+	message BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge
 	return
 BattleFrontier_BattlePalaceLobby_EventScript_WalkToDoor: @ 0x0822A194
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
@@ -454,22 +454,22 @@ BattleFrontier_BattlePalaceLobby_EventScript_ShowDoublesResults: @ 0x0822A241
 	end
 .globl BattleFrontier_BattlePalaceLobby_EventScript_BlackBelt
 BattleFrontier_BattlePalaceLobby_EventScript_BlackBelt: @ 0x0822A25A
-	loadword 0x00, FieldScriptText_22A80A
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink
 	callstd 0x02
 	end
 .globl BattleFrontier_BattlePalaceLobby_EventScript_Man
 BattleFrontier_BattlePalaceLobby_EventScript_Man: @ 0x0822A263
-	loadword 0x00, FieldScriptText_22A8D9
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere
 	callstd 0x02
 	end
 .globl BattleFrontier_BattlePalaceLobby_EventScript_Beauty
 BattleFrontier_BattlePalaceLobby_EventScript_Beauty: @ 0x0822A26C
-	loadword 0x00, FieldScriptText_22A977
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms
 	callstd 0x02
 	end
 .globl BattleFrontier_BattlePalaceLobby_EventScript_Maniac
 BattleFrontier_BattlePalaceLobby_EventScript_Maniac: @ 0x0822A275
-	loadword 0x00, FieldScriptText_22A9D6
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway
 	callstd 0x02
 	end
 .globl BattleFrontier_BattlePalaceLobby_EventScript_RulesBoard
@@ -477,7 +477,7 @@ BattleFrontier_BattlePalaceLobby_EventScript_RulesBoard: @ 0x0822A27E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	loadword 0x00, FieldScriptText_22AC3F
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_RulesAreListed
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
 	.byte 0x02
@@ -504,21 +504,21 @@ BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard: @ 0x0822A28D
 BattleFrontier_BattlePalaceLobby_EventScript_RulesBasics: @ 0x0822A2EB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_22AC64
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
 	.byte 0x02
 BattleFrontier_BattlePalaceLobby_EventScript_RulesNature: @ 0x0822A2F9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_22ACC9
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
 	.byte 0x02
 BattleFrontier_BattlePalaceLobby_EventScript_RulesMoves: @ 0x0822A307
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_22AD4C
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves
 	callstd 0x04
 	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
 	.byte 0x02

@@ -1,32 +1,32 @@
-	@ field-script:0x22A178 FieldScriptText_22A333
-	.globl FieldScriptText_22A333
-FieldScriptText_22A333: @ 0x0822A333
+	@ field-script:0x22A178 BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle
+	.globl BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle
+BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle: @ 0x0822A333
 	.string "トレーナーの　こころを　ためす　ばしょ\nバトルパレスへ　ようこそ\pここでは　シングル　バトルホールへの\nちょうせんを　うけつけて　おる……{EOS}"
-	.if (. - FieldScriptText_22A333) > 0x46
-	.error "FieldScriptText_22A333 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle) > 0x46
+	.error "BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A333) < 0x46
-	.space 0x46 - (. - FieldScriptText_22A333)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle) < 0x46
+	.space 0x46 - (. - BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle)
 	.endif
-	@ field-script:0x22A189 FieldScriptText_22A379
-	.globl FieldScriptText_22A379
-FieldScriptText_22A379: @ 0x0822A379
+	@ field-script:0x22A189 BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge
+	.globl BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge
+BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge: @ 0x0822A379
 	.string "シングル　バトルホールに\nちょうせん　するか？{EOS}"
-	.if (. - FieldScriptText_22A379) > 0x18
-	.error "FieldScriptText_22A379 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge) > 0x18
+	.error "BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A379) < 0x18
-	.space 0x18 - (. - FieldScriptText_22A379)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge) < 0x18
+	.space 0x18 - (. - BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge)
 	.endif
-	@ field-script:0x22A105 FieldScriptText_22A391
-	.globl FieldScriptText_22A391
-FieldScriptText_22A391: @ 0x0822A391
+	@ field-script:0x22A105 BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge
+	.globl BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge
+BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge: @ 0x0822A391
 	.string "ここには　シングル　バトルホールと\nよばれる　シングルバトルの　ための\lひろまを　いくつか　ようい　しておる\pここでの　たたかいには\nまもらなければ　ならない\lひとつの　おきてが　ある\pここでは　ポケモンは\nいれかえ　しか　できない！\pそれいがいの　めいれいは\nいっさい　きんし　して　おるのだ！\pポケモンには　せいかくの　ままに\nかんがえ　こうどう　して　もらう！\pおぬしは　じぶんの\nポケモンたちを　しんじて\lたたかいを　みまもって　やれ\pみごと　7にんの　トレーナーを\nうちやぶることが　できれば\lバトルポイントを　さしあげよう\pまた　とちゅうで　ちょうせんを\nちゅうだん　したい　ときは\lきちんと　レポートを　かかないと\lつづけて　ちょうせん　できんからな\lきを　つけてくれ……{EOS}"
-	.if (. - FieldScriptText_22A391) > 0x158
-	.error "FieldScriptText_22A391 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge) > 0x158
+	.error "BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A391) < 0x158
-	.space 0x158 - (. - FieldScriptText_22A391)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge) < 0x158
+	.space 0x158 - (. - BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge)
 	.endif
 	@ data/text/battle_tent.inc:156 VerdanturfTown_BattleTentLobby_Text_ReturnFortified
 	.globl VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9
@@ -38,31 +38,31 @@ VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9: @ 0x0822A4E
 	.if (. - VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9) < 0x21
 	.space 0x21 - (. - VerdanturfTown_BattleTentLobby_Text_ReturnFortified_Copy_Rom_22A4E9)
 	.endif
-	@ field-script:0x229FBF FieldScriptText_22A50A
-	.globl FieldScriptText_22A50A
-FieldScriptText_22A50A: @ 0x0822A50A
+	@ field-script:0x229FBF BattleFrontier_BattlePalaceLobby_Text_WhichChallenge
+	.globl BattleFrontier_BattlePalaceLobby_Text_WhichChallenge
+BattleFrontier_BattlePalaceLobby_Text_WhichChallenge: @ 0x0822A50A
 	.string "レベル50のへや　オープンレベルのへやが\nあるが　どちらに　ちょうせん　するのだ？{EOS}"
-	.if (. - FieldScriptText_22A50A) > 0x2a
-	.error "FieldScriptText_22A50A may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WhichChallenge) > 0x2a
+	.error "BattleFrontier_BattlePalaceLobby_Text_WhichChallenge may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A50A) < 0x2a
-	.space 0x2a - (. - FieldScriptText_22A50A)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WhichChallenge) < 0x2a
+	.space 0x2a - (. - BattleFrontier_BattlePalaceLobby_Text_WhichChallenge)
 	.endif
-	@ field-script:0x22A13A FieldScriptText_22A534
+	@ field-script:0x22A13A BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22A534
-FieldScriptText_22A534: @ 0x0822A534
+	.globl BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50
+BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50: @ 0x0822A534
 	.string "おぬし……\pちょうせん　できる　ポケモンが\n3ひき　おらんぞ！\pちょうせん　するには　レベルが　50いかで\nすべて　ちがう　しゅるいの　ポケモンを\p3ひき　ようい　してくれ\pまた　もたせる　どうぐも\nすべて　ちがう　もので　なければ　いかん\pそして　タマゴ{0xFD}{0x02}ちょうせん　させる　ことは　できん！\pじゅんびを　ととのえてから　また　きなさい{EOS}"
-	.if (. - FieldScriptText_22A534) != 0xab
-	.error "FieldScriptText_22A534 must retain its original byte length"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50) != 0xab
+	.error "BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50 must retain its original byte length"
 	.endif
-	@ field-script:0x22A147 FieldScriptText_22A5DF
+	@ field-script:0x22A147 BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22A5DF
-FieldScriptText_22A5DF: @ 0x0822A5DF
+	.globl BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen
+BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen: @ 0x0822A5DF
 	.string "おぬし……\pちょうせん　できる　ポケモンが\n3ひき　おらんぞ！\pちょうせん　するには\nすべて　ちがう　しゅるいの　ポケモンを\p3ひき　ようい　してくれ\pまた　もたせる　どうぐも\nすべて　ちがう　もので　なければ　いかん\pそして　タマゴ{0xFD}{0x02}ちょうせん　させる　ことは　できん！\pじゅんびを　ととのえてから　また　きなさい{EOS}"
-	.if (. - FieldScriptText_22A5DF) != 0xa0
-	.error "FieldScriptText_22A5DF must retain its original byte length"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen) != 0xa0
+	.error "BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen must retain its original byte length"
 	.endif
 	@ data/text/battle_tent.inc:190 VerdanturfTown_BattleTentLobby_Text_SelectThreeMons
 	.globl VerdanturfTown_BattleTentLobby_Text_SelectThreeMons_Copy_Rom_22A67F
@@ -74,15 +74,15 @@ VerdanturfTown_BattleTentLobby_Text_SelectThreeMons_Copy_Rom_22A67F: @ 0x0822A67
 	.if (. - VerdanturfTown_BattleTentLobby_Text_SelectThreeMons_Copy_Rom_22A67F) < 0x1c
 	.space 0x1c - (. - VerdanturfTown_BattleTentLobby_Text_SelectThreeMons_Copy_Rom_22A67F)
 	.endif
-	@ field-script:0x22A033 FieldScriptText_22A69B
-	.globl FieldScriptText_22A69B
-FieldScriptText_22A69B: @ 0x0822A69B
+	@ field-script:0x22A033 BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2
+	.globl BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2
+BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2: @ 0x0822A69B
 	.string "バトルホールへ　むかうまえに\nレポートを　かくが　よろしいか？{EOS}"
-	.if (. - FieldScriptText_22A69B) > 0x20
-	.error "FieldScriptText_22A69B may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2) > 0x20
+	.error "BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A69B) < 0x20
-	.space 0x20 - (. - FieldScriptText_22A69B)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2) < 0x20
+	.space 0x20 - (. - BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2)
 	.endif
 	@ data/text/battle_tent.inc:198 VerdanturfTown_BattleTentLobby_Text_NowFollowMe
 	.globl VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_22A6BB
@@ -94,75 +94,75 @@ VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_22A6BB: @ 0x0822A6BB
 	.if (. - VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_22A6BB) < 0x11
 	.space 0x11 - (. - VerdanturfTown_BattleTentLobby_Text_NowFollowMe_Copy_Rom_22A6BB)
 	.endif
-	@ field-script:0x229E4D FieldScriptText_22A6CC
+	@ field-script:0x229E4D BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22A6CC
-FieldScriptText_22A6CC: @ 0x0822A6CC
+	.globl BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded
+BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded: @ 0x0822A6CC
 	.string "よいものを　みせて　もらった\pそれでは　せいせきを　レポートに　かくぞ\nしばし　またれよ……{EOS}"
-	.if (. - FieldScriptText_22A6CC) != 0x2f
-	.error "FieldScriptText_22A6CC must retain its original byte length"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded) != 0x2f
+	.error "BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded must retain its original byte length"
 	.endif
-	@ field-script:0x229E05 FieldScriptText_22A6FB
-	.globl FieldScriptText_22A6FB
-FieldScriptText_22A6FB: @ 0x0822A6FB
+	@ field-script:0x229E05 BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak
+	.globl BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak
+BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak: @ 0x0822A6FB
 	.string "7にんぬき　たっせい　とは……\pおぬしと　ポケモンの　こころの　きずなは\nまことの　ようじゃな……{EOS}"
-	.if (. - FieldScriptText_22A6FB) > 0x32
-	.error "FieldScriptText_22A6FB may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak) > 0x32
+	.error "BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A6FB) < 0x32
-	.space 0x32 - (. - FieldScriptText_22A6FB)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak) < 0x32
+	.space 0x32 - (. - BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak)
 	.endif
-	@ field-script:0x229E31 FieldScriptText_22A72D
+	@ field-script:0x229E31 BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_22A72D
-FieldScriptText_22A72D: @ 0x0822A72D
+	.globl BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded
+BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded: @ 0x0822A72D
 	.string "せいせきを　レポートに　かくぞ\nしばし　またれよ……{EOS}"
-	.if (. - FieldScriptText_22A72D) != 0x1b
-	.error "FieldScriptText_22A72D must retain its original byte length"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded) != 0x1b
+	.error "BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded must retain its original byte length"
 	.endif
 	@ ANALYSIS: SOURCE_RANGE offset=0x22A748, size=0x1E
 	@ semantic recovery: script_data; byte-verified against linked ROM
 EventText_JP_0822A748: @ 0x0822A748
 	.string "7にんぬきの　あかしに\nバトルポイントを　さしあげよう……{EOS}"
-	@ field-script:0x1F6474 FieldScriptText_22A766
-	.globl FieldScriptText_22A766
-FieldScriptText_22A766: @ 0x0822A766
+	@ field-script:0x1F6474 BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize
+	.globl BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize
+BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize: @ 0x0822A766
 	.string "どうぐが　いっぱいの　ようだな……\pどうぐを　せいりしてから\nまた　くるがよい……{EOS}"
-	.if (. - FieldScriptText_22A766) > 0x2a
-	.error "FieldScriptText_22A766 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize) > 0x2a
+	.error "BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A766) < 0x2a
-	.space 0x2a - (. - FieldScriptText_22A766)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize) < 0x2a
+	.space 0x2a - (. - BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize)
 	.endif
-	@ field-script:0x1F64CF FieldScriptText_22A790
-	.globl FieldScriptText_22A790
-FieldScriptText_22A790: @ 0x0822A790
+	@ field-script:0x1F64CF BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting
+	.globl BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting
+BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting: @ 0x0822A790
 	.string "まっておったぞ……{EOS}"
-	.if (. - FieldScriptText_22A790) > 0xa
-	.error "FieldScriptText_22A790 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting) > 0xa
+	.error "BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A790) < 0xa
-	.space 0xa - (. - FieldScriptText_22A790)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting) < 0xa
+	.space 0xa - (. - BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting)
 	.endif
-	@ field-script:0x1F64D6 FieldScriptText_22A79A
-	.globl FieldScriptText_22A79A
-FieldScriptText_22A79A: @ 0x0822A79A
+	@ field-script:0x1F64D6 BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge
+	.globl BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge
+BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge: @ 0x0822A79A
 	.string "バトルホールへ　むかうまえに\nレポートを　かくぞ……{EOS}"
-	.if (. - FieldScriptText_22A79A) > 0x1b
-	.error "FieldScriptText_22A79A may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge) > 0x1b
+	.error "BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A79A) < 0x1b
-	.space 0x1b - (. - FieldScriptText_22A79A)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge) < 0x1b
+	.space 0x1b - (. - BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge)
 	.endif
-	@ field-script:0x1F63BA FieldScriptText_22A7B5
-	.globl FieldScriptText_22A7B5
-FieldScriptText_22A7B5: @ 0x0822A7B5
+	@ field-script:0x1F63BA BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge
+	.globl BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge
+BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge: @ 0x0822A7B5
 	.string "おぬし……\pぜんかい　ちゃんと　レポートを　かいて\nしゅうりょう　しなかったな？\pざんねんだが　そのばあい\nちょうせんは　むこうと　なる……{EOS}"
-	.if (. - FieldScriptText_22A7B5) > 0x47
-	.error "FieldScriptText_22A7B5 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge) > 0x47
+	.error "BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A7B5) < 0x47
-	.space 0x47 - (. - FieldScriptText_22A7B5)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge) < 0x47
+	.space 0x47 - (. - BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge)
 	.endif
 	@ data/maps/BattleFrontier_BattleArenaLobby/scripts.inc:461 BattleFrontier_BattleArenaLobby_Text_ReceivedPrize (+6 aliases)
 	.globl BattleFrontier_BattleArenaLobby_Text_ReceivedPrize_Copy_Battle_22A7FC
@@ -174,115 +174,115 @@ BattleFrontier_BattleArenaLobby_Text_ReceivedPrize_Copy_Battle_22A7FC: @ 0x0822A
 	.if (. - BattleFrontier_BattleArenaLobby_Text_ReceivedPrize_Copy_Battle_22A7FC) < 0xe
 	.space 0xe - (. - BattleFrontier_BattleArenaLobby_Text_ReceivedPrize_Copy_Battle_22A7FC)
 	.endif
-	@ field-script:0x22A25C FieldScriptText_22A80A
-	.globl FieldScriptText_22A80A
-FieldScriptText_22A80A: @ 0x0822A80A
+	@ field-script:0x22A25C BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink
+	.globl BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink
+BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink: @ 0x0822A80A
 	.string "ウス！　ウス！　がんばりやの　わしには\nがんばりやの　ポケモンが　ぴったりっス！\pこうげき　こそ　さいだいの　ぼうぎょ！\nガンガン　せめまくって　さいこうっス！\pところで　きいて　くださいッスよー\pときどき　ここに　とっても\nかわいい　おじょうちゃんが\lあそびに　くるッスけど\lそのこったら　ポケモンの　きもちが\lわかるとか　いうんスよー\pいやー　ほんと　かわいいッスよねー……\p……　ん　なんスか？　そのめは？{EOS}"
-	.if (. - FieldScriptText_22A80A) > 0xcf
-	.error "FieldScriptText_22A80A may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink) > 0xcf
+	.error "BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A80A) < 0xcf
-	.space 0xcf - (. - FieldScriptText_22A80A)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink) < 0xcf
+	.space 0xcf - (. - BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink)
 	.endif
-	@ field-script:0x22A265 FieldScriptText_22A8D9
-	.globl FieldScriptText_22A8D9
-FieldScriptText_22A8D9: @ 0x0822A8D9
+	@ field-script:0x22A265 BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere
+	.globl BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere
+BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere: @ 0x0822A8D9
 	.string "うーん……\pどうやら　ここでは　ポケモンの　せいかくと\nおぼえさせている　わざとの　あいしょうが\lたたかいの　カギを　にぎってる　ようだ\pそう……　もし　きみの　ポケモンが\nじぶんの　ちからが　はっき　できなくて\lこまっている　ようす　だったら\lおぼえさせている　わざから\lかんがえ　なおす　ひつようが　あるかもな{EOS}"
-	.if (. - FieldScriptText_22A8D9) > 0x9e
-	.error "FieldScriptText_22A8D9 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere) > 0x9e
+	.error "BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A8D9) < 0x9e
-	.space 0x9e - (. - FieldScriptText_22A8D9)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere) < 0x9e
+	.space 0x9e - (. - BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere)
 	.endif
-	@ field-script:0x22A26E FieldScriptText_22A977
-	.globl FieldScriptText_22A977
-FieldScriptText_22A977: @ 0x0822A977
+	@ field-script:0x22A26E BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms
+	.globl BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms
+BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms: @ 0x0822A977
 	.string "あたしの　ポケモン\nふだんは　とーっても　おとなしいのよ\pだけど　バトルホールで　たたかってると\nときどき　めつきが\lガラッと　かわっちゃうの！\pすっごい　はくりょくで　びっくりしちゃう！{EOS}"
-	.if (. - FieldScriptText_22A977) > 0x5f
-	.error "FieldScriptText_22A977 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms) > 0x5f
+	.error "BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A977) < 0x5f
-	.space 0x5f - (. - FieldScriptText_22A977)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms) < 0x5f
+	.space 0x5f - (. - BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms)
 	.endif
-	@ field-script:0x22A277 FieldScriptText_22A9D6
-	.globl FieldScriptText_22A9D6
-FieldScriptText_22A9D6: @ 0x0822A9D6
+	@ field-script:0x22A277 BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway
+	.globl BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway
+BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway: @ 0x0822A9D6
 	.string "あいてを　よわらせたり……\nじわじわ　せめて　くれるのは\lどんな　せいかくかな……\p……　いがいに　のうてんき　とか？\p……　まさかねぇ……{EOS}"
-	.if (. - FieldScriptText_22A9D6) > 0x47
-	.error "FieldScriptText_22A9D6 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway) > 0x47
+	.error "BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22A9D6) < 0x47
-	.space 0x47 - (. - FieldScriptText_22A9D6)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway) < 0x47
+	.space 0x47 - (. - BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway)
 	.endif
-	@ field-script:0x22A181 FieldScriptText_22AA1D
-	.globl FieldScriptText_22AA1D
-FieldScriptText_22AA1D: @ 0x0822AA1D
+	@ field-script:0x22A181 BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle
+	.globl BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle
+BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle: @ 0x0822AA1D
 	.string "トレーナーの　こころを　ためす　ばしょ\nバトルパレスへ　ようこそ\pここでは　ダブル　バトルホールへの\nちょうせんを　うけつけておる……{EOS}"
-	.if (. - FieldScriptText_22AA1D) > 0x44
-	.error "FieldScriptText_22AA1D may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle) > 0x44
+	.error "BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22AA1D) < 0x44
-	.space 0x44 - (. - FieldScriptText_22AA1D)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle) < 0x44
+	.space 0x44 - (. - BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle)
 	.endif
-	@ field-script:0x22A18F FieldScriptText_22AA61
-	.globl FieldScriptText_22AA61
-FieldScriptText_22AA61: @ 0x0822AA61
+	@ field-script:0x22A18F BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge
+	.globl BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge
+BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge: @ 0x0822AA61
 	.string "ダブル　バトルホールに\nちょうせん　するか？{EOS}"
-	.if (. - FieldScriptText_22AA61) > 0x17
-	.error "FieldScriptText_22AA61 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge) > 0x17
+	.error "BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22AA61) < 0x17
-	.space 0x17 - (. - FieldScriptText_22AA61)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge) < 0x17
+	.space 0x17 - (. - BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge)
 	.endif
-	@ field-script:0x22A112 FieldScriptText_22AA78
-	.globl FieldScriptText_22AA78
-FieldScriptText_22AA78: @ 0x0822AA78
+	@ field-script:0x22A112 BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge
+	.globl BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge
+BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge: @ 0x0822AA78
 	.string "ここには　ダブル　バトルホールと\nよばれる　ダブルバトルの　ための\lひろまを　いくつか　ようい　しておる\pここでの　たたかいには\nまもらなければ　ならない\lひとつの　おきてが　ある\pここでは　ポケモンは\nいれかえ　しか　できない！\pそれいがいの　めいれいは\nいっさい　きんし　して　おるのだ！\pポケモンには　せいかくの　ままに\nかんがえ　こうどう　して　もらう！\pおぬしは　じぶんの\nポケモンたちを　しんじて\lたたかいを　みまもって　やれ\pみごと　7にんの　トレーナーを\nうちやぶることが　できれば\lバトルポイントを　さしあげよう\pまた　とちゅうで　ちょうせんを\nちゅうだん　したい　ときは\lきちんと　レポートを　かかないと\lつづけて　ちょうせん　できんからな\lきを　つけてくれ……{EOS}"
-	.if (. - FieldScriptText_22AA78) > 0x156
-	.error "FieldScriptText_22AA78 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge) > 0x156
+	.error "BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22AA78) < 0x156
-	.space 0x156 - (. - FieldScriptText_22AA78)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge) < 0x156
+	.space 0x156 - (. - BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge)
 	.endif
-	@ field-script:0x229E12 FieldScriptText_22ABCE
-	.globl FieldScriptText_22ABCE
-FieldScriptText_22ABCE: @ 0x0822ABCE
+	@ field-script:0x229E12 BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers
+	.globl BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers
+BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers: @ 0x0822ABCE
 	.string "パレスガーディアンを　たおし\n7にんぬきを　たっせいするとは……{EOS}"
-	.if (. - FieldScriptText_22ABCE) > 0x21
-	.error "FieldScriptText_22ABCE may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers) > 0x21
+	.error "BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22ABCE) < 0x21
-	.space 0x21 - (. - FieldScriptText_22ABCE)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers) < 0x21
+	.space 0x21 - (. - BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers)
 	.endif
-	@ field-script:0x229E1A FieldScriptText_22ABEF
-	.globl FieldScriptText_22ABEF
-FieldScriptText_22ABEF: @ 0x0822ABEF
+	@ field-script:0x229E1A BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints
+	.globl BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints
+BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints: @ 0x0822ABEF
 	.string "おぬしと　ポケモンの　きずなを　たたえ\nバトルポイントを　おくろう……{EOS}"
-	.if (. - FieldScriptText_22ABEF) > 0x24
-	.error "FieldScriptText_22ABEF may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints) > 0x24
+	.error "BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22ABEF) < 0x24
-	.space 0x24 - (. - FieldScriptText_22ABEF)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints) < 0x24
+	.space 0x24 - (. - BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints)
 	.endif
-	@ field-script:0x229EA9 FieldScriptText_22AC13
-	.globl FieldScriptText_22AC13
-FieldScriptText_22AC13: @ 0x0822AC13
+	@ field-script:0x229EA9 BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch
+	.globl BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch
+BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch: @ 0x0822AC13
 	.string "バトルパレスで\nさいごに　おこなった　たたかいを\lフロンティアパスに　きろく　するか？{EOS}"
-	.if (. - FieldScriptText_22AC13) > 0x2c
-	.error "FieldScriptText_22AC13 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch) > 0x2c
+	.error "BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22AC13) < 0x2c
-	.space 0x2c - (. - FieldScriptText_22AC13)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch) < 0x2c
+	.space 0x2c - (. - BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch)
 	.endif
-	@ field-script:0x22A281 FieldScriptText_22AC3F
-	.globl FieldScriptText_22AC3F
-FieldScriptText_22AC3F: @ 0x0822AC3F
+	@ field-script:0x22A281 BattleFrontier_BattlePalaceLobby_Text_RulesAreListed
+	.globl BattleFrontier_BattlePalaceLobby_Text_RulesAreListed
+BattleFrontier_BattlePalaceLobby_Text_RulesAreListed: @ 0x0822AC3F
 	.string "バトルホールの　ルールが　かかれている！{EOS}"
-	.if (. - FieldScriptText_22AC3F) > 0x15
-	.error "FieldScriptText_22AC3F may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_RulesAreListed) > 0x15
+	.error "BattleFrontier_BattlePalaceLobby_Text_RulesAreListed may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22AC3F) < 0x15
-	.space 0x15 - (. - FieldScriptText_22AC3F)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_RulesAreListed) < 0x15
+	.space 0x15 - (. - BattleFrontier_BattlePalaceLobby_Text_RulesAreListed)
 	.endif
 	@ data/maps/BattleFrontier_BattleArenaLobby/scripts.inc:521 BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading (+7 aliases)
 	.globl BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading_Copy_Battle_22AC54
@@ -294,35 +294,35 @@ BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading_Copy_Battle_22AC54: @ 0x08
 	.if (. - BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading_Copy_Battle_22AC54) < 0x10
 	.space 0x10 - (. - BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading_Copy_Battle_22AC54)
 	.endif
-	@ field-script:0x1F6823 FieldScriptText_22AC64
-	.globl FieldScriptText_22AC64
-FieldScriptText_22AC64: @ 0x0822AC64
+	@ field-script:0x1F6823 BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics
+	.globl BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics
+BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics: @ 0x0822AC64
 	.string "ここでは　ポケモンたちが\nじぶんで　かんがえ　たたかいます\pじゅんすいな　やせいの　ときとは　ちがって\nひとと　くらしている　ポケモンは\lせいかくに　よって　どんな　こうどうを\lするかが　かわるのです{EOS}"
-	.if (. - FieldScriptText_22AC64) > 0x65
-	.error "FieldScriptText_22AC64 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics) > 0x65
+	.error "BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22AC64) < 0x65
-	.space 0x65 - (. - FieldScriptText_22AC64)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics) < 0x65
+	.space 0x65 - (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics)
 	.endif
-	@ field-script:0x1F6831 FieldScriptText_22ACC9
-	.globl FieldScriptText_22ACC9
-FieldScriptText_22ACC9: @ 0x0822ACC9
+	@ field-script:0x1F6831 BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature
+	.globl BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature
+BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature: @ 0x0822ACC9
 	.string "とにかく　こうげきが\nすきな　せいかく\pじぶんの　からだを　まもる　ことが\nすきな　せいかく\pあいてを　こまらせたり　かわった　ことを\nするのが　すきな　せいかく\pポケモンは　せいかくに　よって\nすきで　とくいな　わざと\lきらいで　にがてな　わざが　ちがいます{EOS}"
-	.if (. - FieldScriptText_22ACC9) > 0x83
-	.error "FieldScriptText_22ACC9 may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature) > 0x83
+	.error "BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22ACC9) < 0x83
-	.space 0x83 - (. - FieldScriptText_22ACC9)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature) < 0x83
+	.space 0x83 - (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature)
 	.endif
-	@ field-script:0x1F683F FieldScriptText_22AD4C
-	.globl FieldScriptText_22AD4C
-FieldScriptText_22AD4C: @ 0x0822AD4C
+	@ field-script:0x1F683F BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves
+	.globl BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves
+BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves: @ 0x0822AD4C
 	.string "あいてに　むかって　じぶんから\nちょくせつ　ダメージを　あたえる\lこうげきの　わざ\pたたかいの　じゅんびや　キズついた　からだの\nかいふくを　する　ぼうぎょの　わざ\pあいての　のうりょくを　さげたり\nどくや　まひに　したり　などの\lすこし　かわった　ことを　する　わざ\pポケモンは　すべての　わざを\nおおきく　3つの　しゅるいに　わけて\lどんな　わざを　だすか　かんがえて　います{EOS}"
-	.if (. - FieldScriptText_22AD4C) > 0xbf
-	.error "FieldScriptText_22AD4C may not grow beyond its original slot"
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves) > 0xbf
+	.error "BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_22AD4C) < 0xbf
-	.space 0xbf - (. - FieldScriptText_22AD4C)
+	.if (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves) < 0xbf
+	.space 0xbf - (. - BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves)
 	.endif
 	@ data/text/battle_tent.inc:419 VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules
 	.globl VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_22AE0B

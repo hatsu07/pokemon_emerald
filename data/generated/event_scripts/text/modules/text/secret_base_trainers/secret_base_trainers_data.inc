@@ -1,252 +1,252 @@
-	@ field-script:0x244D96 FieldScriptText_244F02
-	.globl FieldScriptText_244F02
-FieldScriptText_244F02: @ 0x08244F02
+	@ field-script:0x244D96 BerryTree_Text_ItsSoftLoamySoil
+	.globl BerryTree_Text_ItsSoftLoamySoil
+BerryTree_Text_ItsSoftLoamySoil: @ 0x08244F02
 	.string "ふかふかの　つちだ！{EOS}"
-	.if (. - FieldScriptText_244F02) > 0xb
-	.error "FieldScriptText_244F02 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_ItsSoftLoamySoil) > 0xb
+	.error "BerryTree_Text_ItsSoftLoamySoil may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F02) < 0xb
-	.space 0xb - (. - FieldScriptText_244F02)
+	.if (. - BerryTree_Text_ItsSoftLoamySoil) < 0xb
+	.space 0xb - (. - BerryTree_Text_ItsSoftLoamySoil)
 	.endif
-	@ field-script:0x244DA0 FieldScriptText_244F0D
-	.globl FieldScriptText_244F0D
-FieldScriptText_244F0D: @ 0x08244F0D
+	@ field-script:0x244DA0 BerryTree_Text_WantToPlant
+	.globl BerryTree_Text_WantToPlant
+BerryTree_Text_WantToPlant: @ 0x08244F0D
 	.string "ふかふかの　つちだ！\nきのみを　うめますか？{EOS}"
-	.if (. - FieldScriptText_244F0D) > 0x17
-	.error "FieldScriptText_244F0D may not grow beyond its original slot"
+	.if (. - BerryTree_Text_WantToPlant) > 0x17
+	.error "BerryTree_Text_WantToPlant may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F0D) < 0x17
-	.space 0x17 - (. - FieldScriptText_244F0D)
+	.if (. - BerryTree_Text_WantToPlant) < 0x17
+	.space 0x17 - (. - BerryTree_Text_WantToPlant)
 	.endif
-	@ field-script:0x244EFB FieldScriptText_244F24
-	.globl FieldScriptText_244F24
-FieldScriptText_244F24: @ 0x08244F24
+	@ field-script:0x244EFB BerryTree_Text_PlantedOneBerry
+	.globl BerryTree_Text_PlantedOneBerry
+BerryTree_Text_PlantedOneBerry: @ 0x08244F24
 	.string "{0xFD}{0x01}は　ふかふかの　つちに\n{0xFD}{0x02}のみを　うめた！{EOS}"
-	.if (. - FieldScriptText_244F24) > 0x19
-	.error "FieldScriptText_244F24 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_PlantedOneBerry) > 0x19
+	.error "BerryTree_Text_PlantedOneBerry may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F24) < 0x19
-	.space 0x19 - (. - FieldScriptText_244F24)
+	.if (. - BerryTree_Text_PlantedOneBerry) < 0x19
+	.space 0x19 - (. - BerryTree_Text_PlantedOneBerry)
 	.endif
-	@ field-script:0x244DDD FieldScriptText_244F3D
-	.globl FieldScriptText_244F3D
-FieldScriptText_244F3D: @ 0x08244F3D
+	@ field-script:0x244DDD BerryTree_Text_BerryGrowthStage1
+	.globl BerryTree_Text_BerryGrowthStage1
+BerryTree_Text_BerryGrowthStage1: @ 0x08244F3D
 	.string "{0xFD}{0x02}のみを　うめた　ばしょだ！{EOS}"
-	.if (. - FieldScriptText_244F3D) > 0x10
-	.error "FieldScriptText_244F3D may not grow beyond its original slot"
+	.if (. - BerryTree_Text_BerryGrowthStage1) > 0x10
+	.error "BerryTree_Text_BerryGrowthStage1 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F3D) < 0x10
-	.space 0x10 - (. - FieldScriptText_244F3D)
+	.if (. - BerryTree_Text_BerryGrowthStage1) < 0x10
+	.space 0x10 - (. - BerryTree_Text_BerryGrowthStage1)
 	.endif
-	@ field-script:0x244DEA FieldScriptText_244F4D
-	.globl FieldScriptText_244F4D
-FieldScriptText_244F4D: @ 0x08244F4D
+	@ field-script:0x244DEA BerryTree_Text_BerryGrowthStage2
+	.globl BerryTree_Text_BerryGrowthStage2
+BerryTree_Text_BerryGrowthStage2: @ 0x08244F4D
 	.string "{0xFD}{0x02}の　めが　でてきた！{EOS}"
-	.if (. - FieldScriptText_244F4D) > 0xd
-	.error "FieldScriptText_244F4D may not grow beyond its original slot"
+	.if (. - BerryTree_Text_BerryGrowthStage2) > 0xd
+	.error "BerryTree_Text_BerryGrowthStage2 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F4D) < 0xd
-	.space 0xd - (. - FieldScriptText_244F4D)
+	.if (. - BerryTree_Text_BerryGrowthStage2) < 0xd
+	.space 0xd - (. - BerryTree_Text_BerryGrowthStage2)
 	.endif
-	@ field-script:0x244DF7 FieldScriptText_244F5A
-	.globl FieldScriptText_244F5A
-FieldScriptText_244F5A: @ 0x08244F5A
+	@ field-script:0x244DF7 BerryTree_Text_BerryGrowthStage3
+	.globl BerryTree_Text_BerryGrowthStage3
+BerryTree_Text_BerryGrowthStage3: @ 0x08244F5A
 	.string "{0xFD}{0x02}の　みきが　おおきく　なってきた！{EOS}"
-	.if (. - FieldScriptText_244F5A) > 0x14
-	.error "FieldScriptText_244F5A may not grow beyond its original slot"
+	.if (. - BerryTree_Text_BerryGrowthStage3) > 0x14
+	.error "BerryTree_Text_BerryGrowthStage3 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F5A) < 0x14
-	.space 0x14 - (. - FieldScriptText_244F5A)
+	.if (. - BerryTree_Text_BerryGrowthStage3) < 0x14
+	.space 0x14 - (. - BerryTree_Text_BerryGrowthStage3)
 	.endif
-	@ field-script:0x244E09 FieldScriptText_244F6E
-	.globl FieldScriptText_244F6E
-FieldScriptText_244F6E: @ 0x08244F6E
+	@ field-script:0x244E09 BerryTree_Text_BerryGrowthStage4
+	.globl BerryTree_Text_BerryGrowthStage4
+BerryTree_Text_BerryGrowthStage4: @ 0x08244F6E
 	.string "{0xFD}{0x02}の　はなが　{0xFD}{0x03}　さいてる！{EOS}"
-	.if (. - FieldScriptText_244F6E) > 0x11
-	.error "FieldScriptText_244F6E may not grow beyond its original slot"
+	.if (. - BerryTree_Text_BerryGrowthStage4) > 0x11
+	.error "BerryTree_Text_BerryGrowthStage4 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F6E) < 0x11
-	.space 0x11 - (. - FieldScriptText_244F6E)
+	.if (. - BerryTree_Text_BerryGrowthStage4) < 0x11
+	.space 0x11 - (. - BerryTree_Text_BerryGrowthStage4)
 	.endif
-	@ field-script:0x244E33 FieldScriptText_244F7F
-	.globl FieldScriptText_244F7F
-FieldScriptText_244F7F: @ 0x08244F7F
+	@ field-script:0x244E33 BerryTree_Text_CareAdverbGreat
+	.globl BerryTree_Text_CareAdverbGreat
+BerryTree_Text_CareAdverbGreat: @ 0x08244F7F
 	.string "とてもうつくしく{EOS}"
-	.if (. - FieldScriptText_244F7F) > 0x9
-	.error "FieldScriptText_244F7F may not grow beyond its original slot"
+	.if (. - BerryTree_Text_CareAdverbGreat) > 0x9
+	.error "BerryTree_Text_CareAdverbGreat may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F7F) < 0x9
-	.space 0x9 - (. - FieldScriptText_244F7F)
+	.if (. - BerryTree_Text_CareAdverbGreat) < 0x9
+	.space 0x9 - (. - BerryTree_Text_CareAdverbGreat)
 	.endif
-	@ field-script:0x244E3A FieldScriptText_244F88
-	.globl FieldScriptText_244F88
-FieldScriptText_244F88: @ 0x08244F88
+	@ field-script:0x244E3A BerryTree_Text_CareAdverbPoor
+	.globl BerryTree_Text_CareAdverbPoor
+BerryTree_Text_CareAdverbPoor: @ 0x08244F88
 	.string "かわいく{EOS}"
-	.if (. - FieldScriptText_244F88) > 0x5
-	.error "FieldScriptText_244F88 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_CareAdverbPoor) > 0x5
+	.error "BerryTree_Text_CareAdverbPoor may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F88) < 0x5
-	.space 0x5 - (. - FieldScriptText_244F88)
+	.if (. - BerryTree_Text_CareAdverbPoor) < 0x5
+	.space 0x5 - (. - BerryTree_Text_CareAdverbPoor)
 	.endif
-	@ field-script:0x244E2C FieldScriptText_244F8D
-	.globl FieldScriptText_244F8D
-FieldScriptText_244F8D: @ 0x08244F8D
+	@ field-script:0x244E2C BerryTree_Text_CareAdverbGood
+	.globl BerryTree_Text_CareAdverbGood
+BerryTree_Text_CareAdverbGood: @ 0x08244F8D
 	.string "きれいに{EOS}"
-	.if (. - FieldScriptText_244F8D) > 0x5
-	.error "FieldScriptText_244F8D may not grow beyond its original slot"
+	.if (. - BerryTree_Text_CareAdverbGood) > 0x5
+	.error "BerryTree_Text_CareAdverbGood may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F8D) < 0x5
-	.space 0x5 - (. - FieldScriptText_244F8D)
+	.if (. - BerryTree_Text_CareAdverbGood) < 0x5
+	.space 0x5 - (. - BerryTree_Text_CareAdverbGood)
 	.endif
-	@ field-script:0x244E47 FieldScriptText_244F92
-	.globl FieldScriptText_244F92
-FieldScriptText_244F92: @ 0x08244F92
+	@ field-script:0x244E47 BerryTree_Text_WantToPick
+	.globl BerryTree_Text_WantToPick
+BerryTree_Text_WantToPick: @ 0x08244F92
 	.string "{0xFD}{0x02}のみが　{0xFD}{0x03}こ　できてる！\p{0xFD}{0x02}のみを　とりますか？{EOS}"
-	.if (. - FieldScriptText_244F92) > 0x1d
-	.error "FieldScriptText_244F92 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_WantToPick) > 0x1d
+	.error "BerryTree_Text_WantToPick may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244F92) < 0x1d
-	.space 0x1d - (. - FieldScriptText_244F92)
+	.if (. - BerryTree_Text_WantToPick) < 0x1d
+	.space 0x1d - (. - BerryTree_Text_WantToPick)
 	.endif
-	@ field-script:0x244E78 FieldScriptText_244FAF
-	.globl FieldScriptText_244FAF
-FieldScriptText_244FAF: @ 0x08244FAF
+	@ field-script:0x244E78 BerryTree_Text_PickedTheBerry
+	.globl BerryTree_Text_PickedTheBerry
+BerryTree_Text_PickedTheBerry: @ 0x08244FAF
 	.string "{0xFD}{0x01}は　{0xFD}{0x02}のみを　{0xFD}{0x03}こ　とった！{EOS}"
-	.if (. - FieldScriptText_244FAF) > 0x13
-	.error "FieldScriptText_244FAF may not grow beyond its original slot"
+	.if (. - BerryTree_Text_PickedTheBerry) > 0x13
+	.error "BerryTree_Text_PickedTheBerry may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244FAF) < 0x13
-	.space 0x13 - (. - FieldScriptText_244FAF)
+	.if (. - BerryTree_Text_PickedTheBerry) < 0x13
+	.space 0x13 - (. - BerryTree_Text_PickedTheBerry)
 	.endif
-	@ field-script:0x244E83 FieldScriptText_244FC2
-	.globl FieldScriptText_244FC2
-FieldScriptText_244FC2: @ 0x08244FC2
+	@ field-script:0x244E83 BerryTree_Text_PutAwayBerry
+	.globl BerryTree_Text_PutAwayBerry
+BerryTree_Text_PutAwayBerry: @ 0x08244FC2
 	.string "{0xFD}{0x01}は　{0xFD}{0x02}のみを\nきのみポケットに　しまった！\pつちは　もとの　ふかふかに　もどった！{EOS}"
-	.if (. - FieldScriptText_244FC2) > 0x2d
-	.error "FieldScriptText_244FC2 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_PutAwayBerry) > 0x2d
+	.error "BerryTree_Text_PutAwayBerry may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244FC2) < 0x2d
-	.space 0x2d - (. - FieldScriptText_244FC2)
+	.if (. - BerryTree_Text_PutAwayBerry) < 0x2d
+	.space 0x2d - (. - BerryTree_Text_PutAwayBerry)
 	.endif
-	@ field-script:0x244E8C FieldScriptText_244FEF
-	.globl FieldScriptText_244FEF
-FieldScriptText_244FEF: @ 0x08244FEF
+	@ field-script:0x244E8C BerryTree_Text_BerryPocketFull
+	.globl BerryTree_Text_BerryPocketFull
+BerryTree_Text_BerryPocketFull: @ 0x08244FEF
 	.string "バッグの　きのみポケットが　いっぱいだった\p{0xFD}{0x02}のみを　あきらめた{EOS}"
-	.if (. - FieldScriptText_244FEF) > 0x22
-	.error "FieldScriptText_244FEF may not grow beyond its original slot"
+	.if (. - BerryTree_Text_BerryPocketFull) > 0x22
+	.error "BerryTree_Text_BerryPocketFull may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_244FEF) < 0x22
-	.space 0x22 - (. - FieldScriptText_244FEF)
+	.if (. - BerryTree_Text_BerryPocketFull) < 0x22
+	.space 0x22 - (. - BerryTree_Text_BerryPocketFull)
 	.endif
-	@ field-script:0x244E95 FieldScriptText_245011
-	.globl FieldScriptText_245011
-FieldScriptText_245011: @ 0x08245011
+	@ field-script:0x244E95 BerryTree_Text_BerryLeftUnpicked
+	.globl BerryTree_Text_BerryLeftUnpicked
+BerryTree_Text_BerryLeftUnpicked: @ 0x08245011
 	.string "{0xFD}{0x01}は　{0xFD}{0x02}のみを\nそのままに　しておいた{EOS}"
-	.if (. - FieldScriptText_245011) > 0x16
-	.error "FieldScriptText_245011 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_BerryLeftUnpicked) > 0x16
+	.error "BerryTree_Text_BerryLeftUnpicked may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_245011) < 0x16
-	.space 0x16 - (. - FieldScriptText_245011)
+	.if (. - BerryTree_Text_BerryLeftUnpicked) < 0x16
+	.space 0x16 - (. - BerryTree_Text_BerryLeftUnpicked)
 	.endif
-	@ field-script:0x244EBA FieldScriptText_245027
-	.globl FieldScriptText_245027
-FieldScriptText_245027: @ 0x08245027
+	@ field-script:0x244EBA BerryTree_Text_WantToWater
+	.globl BerryTree_Text_WantToWater
+BerryTree_Text_WantToWater: @ 0x08245027
 	.string "もっている　ホエルコじょうろ　で\n{0xFD}{0x02}に　みずを　あげますか？{EOS}"
-	.if (. - FieldScriptText_245027) > 0x20
-	.error "FieldScriptText_245027 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_WantToWater) > 0x20
+	.error "BerryTree_Text_WantToWater may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_245027) < 0x20
-	.space 0x20 - (. - FieldScriptText_245027)
+	.if (. - BerryTree_Text_WantToWater) < 0x20
+	.space 0x20 - (. - BerryTree_Text_WantToWater)
 	.endif
-	@ field-script:0x244EDD FieldScriptText_245047
-	.globl FieldScriptText_245047
-FieldScriptText_245047: @ 0x08245047
+	@ field-script:0x244EDD BerryTree_Text_WateredTheBerry
+	.globl BerryTree_Text_WateredTheBerry
+BerryTree_Text_WateredTheBerry: @ 0x08245047
 	.string "{0xFD}{0x01}は　{0xFD}{0x02}に　みずを　あげた！{EOS}"
-	.if (. - FieldScriptText_245047) > 0x11
-	.error "FieldScriptText_245047 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_WateredTheBerry) > 0x11
+	.error "BerryTree_Text_WateredTheBerry may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_245047) < 0x11
-	.space 0x11 - (. - FieldScriptText_245047)
+	.if (. - BerryTree_Text_WateredTheBerry) < 0x11
+	.space 0x11 - (. - BerryTree_Text_WateredTheBerry)
 	.endif
-	@ field-script:0x244EEA FieldScriptText_245058
-	.globl FieldScriptText_245058
-FieldScriptText_245058: @ 0x08245058
+	@ field-script:0x244EEA BerryTree_Text_PlantIsDelighted
+	.globl BerryTree_Text_PlantIsDelighted
+BerryTree_Text_PlantIsDelighted: @ 0x08245058
 	.string "とっても　よろこんでる　みたい！{EOS}"
-	.if (. - FieldScriptText_245058) > 0x11
-	.error "FieldScriptText_245058 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_PlantIsDelighted) > 0x11
+	.error "BerryTree_Text_PlantIsDelighted may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_245058) < 0x11
-	.space 0x11 - (. - FieldScriptText_245058)
+	.if (. - BerryTree_Text_PlantIsDelighted) < 0x11
+	.space 0x11 - (. - BerryTree_Text_PlantIsDelighted)
 	.endif
-	@ field-script:0x244D7B FieldScriptText_245069
-	.globl FieldScriptText_245069
-FieldScriptText_245069: @ 0x08245069
+	@ field-script:0x244D7B BerryTree_Text_ExclamationPoint
+	.globl BerryTree_Text_ExclamationPoint
+BerryTree_Text_ExclamationPoint: @ 0x08245069
 	.string "！{EOS}"
-	.if (. - FieldScriptText_245069) > 0x2
-	.error "FieldScriptText_245069 may not grow beyond its original slot"
+	.if (. - BerryTree_Text_ExclamationPoint) > 0x2
+	.error "BerryTree_Text_ExclamationPoint may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_245069) < 0x2
-	.space 0x2 - (. - FieldScriptText_245069)
+	.if (. - BerryTree_Text_ExclamationPoint) < 0x2
+	.space 0x2 - (. - BerryTree_Text_ExclamationPoint)
 	.endif
-	@ field-script:0x245B9B FieldScriptText_24506B
-	.globl FieldScriptText_24506B
-FieldScriptText_24506B: @ 0x0824506B
+	@ field-script:0x245B9B SecretBase_Text_TreeCanBeClimbed
+	.globl SecretBase_Text_TreeCanBeClimbed
+SecretBase_Text_TreeCanBeClimbed: @ 0x0824506B
 	.string "ツルを　おとせば　うえに　のぼれそう{EOS}"
-	.if (. - FieldScriptText_24506B) > 0x13
-	.error "FieldScriptText_24506B may not grow beyond its original slot"
+	.if (. - SecretBase_Text_TreeCanBeClimbed) > 0x13
+	.error "SecretBase_Text_TreeCanBeClimbed may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24506B) < 0x13
-	.space 0x13 - (. - FieldScriptText_24506B)
+	.if (. - SecretBase_Text_TreeCanBeClimbed) < 0x13
+	.space 0x13 - (. - SecretBase_Text_TreeCanBeClimbed)
 	.endif
-	@ field-script:0x245B6A FieldScriptText_24507E
-	.globl FieldScriptText_24507E
-FieldScriptText_24507E: @ 0x0824507E
+	@ field-script:0x245B6A SecretBase_Text_TreeUseSecretPower
+	.globl SecretBase_Text_TreeUseSecretPower
+SecretBase_Text_TreeUseSecretPower: @ 0x0824507E
 	.string "ツルを　おとせば　うえに　のぼれそう\pひみつのちからを　つかいますか？{EOS}"
-	.if (. - FieldScriptText_24507E) > 0x24
-	.error "FieldScriptText_24507E may not grow beyond its original slot"
+	.if (. - SecretBase_Text_TreeUseSecretPower) > 0x24
+	.error "SecretBase_Text_TreeUseSecretPower may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24507E) < 0x24
-	.space 0x24 - (. - FieldScriptText_24507E)
+	.if (. - SecretBase_Text_TreeUseSecretPower) < 0x24
+	.space 0x24 - (. - SecretBase_Text_TreeUseSecretPower)
 	.endif
-	@ field-script:0x245BA5 FieldScriptText_2450A2
-	.globl FieldScriptText_2450A2
-FieldScriptText_2450A2: @ 0x082450A2
+	@ field-script:0x245BA5 SecretBase_Text_VineDroppedDown
+	.globl SecretBase_Text_VineDroppedDown
+SecretBase_Text_VineDroppedDown: @ 0x082450A2
 	.string "ふといツルが　おちてきた！{EOS}"
-	.if (. - FieldScriptText_2450A2) > 0xe
-	.error "FieldScriptText_2450A2 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_VineDroppedDown) > 0xe
+	.error "SecretBase_Text_VineDroppedDown may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2450A2) < 0xe
-	.space 0xe - (. - FieldScriptText_2450A2)
+	.if (. - SecretBase_Text_VineDroppedDown) < 0xe
+	.space 0xe - (. - SecretBase_Text_VineDroppedDown)
 	.endif
-	@ field-script:0x245BF4 FieldScriptText_2450B0
-	.globl FieldScriptText_2450B0
-FieldScriptText_2450B0: @ 0x082450B0
+	@ field-script:0x245BF4 SecretBase_Text_ClumpOfGrass
+	.globl SecretBase_Text_ClumpOfGrass
+SecretBase_Text_ClumpOfGrass: @ 0x082450B0
 	.string "くさのかたまりを　どければ\nなかへ　はいれそう{EOS}"
-	.if (. - FieldScriptText_2450B0) > 0x18
-	.error "FieldScriptText_2450B0 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_ClumpOfGrass) > 0x18
+	.error "SecretBase_Text_ClumpOfGrass may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2450B0) < 0x18
-	.space 0x18 - (. - FieldScriptText_2450B0)
+	.if (. - SecretBase_Text_ClumpOfGrass) < 0x18
+	.space 0x18 - (. - SecretBase_Text_ClumpOfGrass)
 	.endif
-	@ field-script:0x245BC3 FieldScriptText_2450C8
-	.globl FieldScriptText_2450C8
-FieldScriptText_2450C8: @ 0x082450C8
+	@ field-script:0x245BC3 SecretBase_Text_ClumpUseSecretPower
+	.globl SecretBase_Text_ClumpUseSecretPower
+SecretBase_Text_ClumpUseSecretPower: @ 0x082450C8
 	.string "くさのかたまりを　どければ\nなかへ　はいれそう\pひみつのちからを　つかいますか？{EOS}"
-	.if (. - FieldScriptText_2450C8) > 0x29
-	.error "FieldScriptText_2450C8 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_ClumpUseSecretPower) > 0x29
+	.error "SecretBase_Text_ClumpUseSecretPower may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2450C8) < 0x29
-	.space 0x29 - (. - FieldScriptText_2450C8)
+	.if (. - SecretBase_Text_ClumpUseSecretPower) < 0x29
+	.space 0x29 - (. - SecretBase_Text_ClumpUseSecretPower)
 	.endif
-	@ field-script:0x245BFE FieldScriptText_2450F1
-	.globl FieldScriptText_2450F1
-FieldScriptText_2450F1: @ 0x082450F1
+	@ field-script:0x245BFE SecretBase_Text_DiscoveredSmallEntrance
+	.globl SecretBase_Text_DiscoveredSmallEntrance
+SecretBase_Text_DiscoveredSmallEntrance: @ 0x082450F1
 	.string "ちいさな　いりぐちを　はっけん！{EOS}"
-	.if (. - FieldScriptText_2450F1) > 0x11
-	.error "FieldScriptText_2450F1 may not grow beyond its original slot"
+	.if (. - SecretBase_Text_DiscoveredSmallEntrance) > 0x11
+	.error "SecretBase_Text_DiscoveredSmallEntrance may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2450F1) < 0x11
-	.space 0x11 - (. - FieldScriptText_2450F1)
+	.if (. - SecretBase_Text_DiscoveredSmallEntrance) < 0x11
+	.space 0x11 - (. - SecretBase_Text_DiscoveredSmallEntrance)
 	.endif
 	@ data/text/secret_base_trainers.inc:1 SecretBase_Text_Trainer0Intro
 	.globl SecretBase_Text_Trainer0Intro

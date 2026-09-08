@@ -71,7 +71,7 @@ EventScriptData_JP_08245B58:
 	compare_var_to_value 0x800D, 0x0006
 	goto_if 0x01, EventScriptData_JP_08245B99
 	bufferpartymonnick 0x00, 0x800D
-	loadword 0x00, FieldScriptText_24507E
+	loadword 0x00, SecretBase_Text_TreeUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08245D8D
@@ -95,13 +95,13 @@ EventScriptData_JP_08245B8E: @ 0x08245B8E
 	end
 	.globl EventScriptData_JP_08245B99
 EventScriptData_JP_08245B99:
-	loadword 0x00, FieldScriptText_24506B
+	loadword 0x00, SecretBase_Text_TreeCanBeClimbed
 	callstd 0x04
 	releaseall
 	end
 	.globl EventScriptData_JP_08245BA3
 EventScriptData_JP_08245BA3:
-	loadword 0x00, FieldScriptText_2450A2
+	loadword 0x00, SecretBase_Text_VineDroppedDown
 	callstd 0x04
 	goto EventScriptData_JP_08245C0A
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245BB0
@@ -112,7 +112,7 @@ EventScriptData_JP_08245BB1:
 	compare_var_to_value 0x800D, 0x0006
 	goto_if 0x01, EventScriptData_JP_08245BF2
 	bufferpartymonnick 0x00, 0x800D
-	loadword 0x00, FieldScriptText_2450C8
+	loadword 0x00, SecretBase_Text_ClumpUseSecretPower
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, EventScriptData_JP_08245D8D
@@ -136,13 +136,13 @@ EventScriptData_JP_08245BE7: @ 0x08245BE7
 	end
 	.globl EventScriptData_JP_08245BF2
 EventScriptData_JP_08245BF2:
-	loadword 0x00, FieldScriptText_2450B0
+	loadword 0x00, SecretBase_Text_ClumpOfGrass
 	callstd 0x04
 	releaseall
 	end
 	.globl EventScriptData_JP_08245BFC
 EventScriptData_JP_08245BFC:
-	loadword 0x00, FieldScriptText_2450F1
+	loadword 0x00, SecretBase_Text_DiscoveredSmallEntrance
 	callstd 0x04
 	goto EventScriptData_JP_08245C0A
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08245C09

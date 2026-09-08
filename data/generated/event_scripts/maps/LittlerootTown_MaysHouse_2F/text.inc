@@ -3595,7 +3595,7 @@ VerdanturfTown_BattleTentLobby_EventScript_QuitWithoutSaving: @ 0x081F63B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	loadword 0x00, FieldScriptText_22A7B5
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge
 	callstd 0x04
 	closemessage
 	setvar 0x8004, 0x0002
@@ -3660,7 +3660,7 @@ VerdanturfTown_BattleTentLobby_EventScript_GivePrize: @ 0x081F6426
 	releaseall
 	end
 VerdanturfTown_BattleTentLobby_EventScript_NoRoomForPrize: @ 0x081F6472
-	loadword 0x00, FieldScriptText_22A766
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize
 	callstd 0x04
 	waitmessage
 	closemessage
@@ -3700,9 +3700,9 @@ VerdanturfTown_BattleTentLobby_EventScript_LostChallenge: @ 0x081F6492
 	end
 VerdanturfTown_BattleTentLobby_EventScript_ResumeChallenge: @ 0x081F64CC
 	lockall
-	loadword 0x00, FieldScriptText_22A790
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting
 	callstd 0x04
-	message FieldScriptText_22A79A
+	message BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge
 	waitmessage
 	setvar 0x8004, 0x0005
 	setvar 0x8005, 0x0001
@@ -4005,21 +4005,21 @@ VerdanturfTown_BattleTentLobby_EventScript_RulesLevel: @ 0x081F6813
 VerdanturfTown_BattleTentLobby_EventScript_RulesBasics: @ 0x081F6821
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_22AC64
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics
 	callstd 0x04
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
 VerdanturfTown_BattleTentLobby_EventScript_RulesNature: @ 0x081F682F
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_22ACC9
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature
 	callstd 0x04
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
 VerdanturfTown_BattleTentLobby_EventScript_RulesMoves: @ 0x081F683D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_22AD4C
+	loadword 0x00, BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves
 	callstd 0x04
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	.byte 0x02
