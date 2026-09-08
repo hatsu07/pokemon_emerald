@@ -56,21 +56,21 @@ BerryBlender_EventScript_BerryBlender1: @ 0x08258D6E
 	applymovement 0x0010, BerryBlender_Movement_BlendLeaderWalkInPlace
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, FieldScriptText_2585D8
+	loadword 0x00, BerryBlender_Text_WantToMakePokeblocks
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_TryUseBerryBlender1
 	goto BerryBlender_EventScript_DeclineBlender1
 	.byte 0x02
 BerryBlender_EventScript_DeclineBlender1: @ 0x08258DA0
-	loadword 0x00, FieldScriptText_2585FC
+	loadword 0x00, BerryBlender_Text_MadeOldTimerSad
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_Blender1NoBerries: @ 0x08258DAA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_2586A2
+	loadword 0x00, BerryBlender_Text_DontHaveAnyBerries
 	callstd 0x04
 	dotimebasedevents
 	checkflag 0x0921
@@ -78,14 +78,14 @@ BerryBlender_EventScript_Blender1NoBerries: @ 0x08258DAA
 	goto BerryBlender_EventScript_Blender1GiveSpareBerry
 	.byte 0x02
 BerryBlender_EventScript_Blender1NoSpareBerries: @ 0x08258DC2
-	loadword 0x00, FieldScriptText_258718
+	loadword 0x00, BerryBlender_Text_DontHaveAnyBerriesToSpare
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_Blender1GiveSpareBerry: @ 0x08258DCC
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_2586D2
+	loadword 0x00, BerryBlender_Text_CanHaveOneOfMyBerries
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0087
 	setorcopyvar 0x8001, 0x0001
@@ -96,7 +96,7 @@ BerryBlender_EventScript_Blender1GiveSpareBerry: @ 0x08258DCC
 BerryBlender_EventScript_UseBerryBlender1: @ 0x08258DE9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_25860C
+	loadword 0x00, BerryBlender_Text_KnowHowToMakePokeblocks
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_StartBlender1
@@ -105,14 +105,14 @@ BerryBlender_EventScript_UseBerryBlender1: @ 0x08258DE9
 BerryBlender_EventScript_StartBlender1: @ 0x08258E02
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258628
+	loadword 0x00, BerryBlender_Text_LetsBerryBlender
 	callstd 0x04
 	goto BerryBlender_EventScript_DoBerryBlending
 	.byte 0x02
 BerryBlender_EventScript_ExplainBlending1: @ 0x08258E10
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258642
+	loadword 0x00, BerryBlender_Text_ExplainBerryBlending
 	callstd 0x04
 	goto BerryBlender_EventScript_StartBlender1
 	.byte 0x02
@@ -128,7 +128,7 @@ BerryBlender_EventScript_TryUseBerryBlender1: @ 0x08258E1E
 	specialvar_ 0x800D, 0x0031
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_Blender1NoBerries
-	loadword 0x00, FieldScriptText_2585F7
+	loadword 0x00, BerryBlender_Text_Excellent
 	callstd 0x04
 	goto BerryBlender_EventScript_UseBerryBlender1
 	.byte 0x02
@@ -143,12 +143,12 @@ BerryBlender_EventScript_DoBerryBlending: @ 0x08258E5C
 	releaseall
 	end
 BerryBlender_EventScript_Blender1CaseFull: @ 0x08258E69
-	loadword 0x00, FieldScriptText_258754
+	loadword 0x00, BerryBlender_Text_PokeblockCaseIsFull
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_Blender1NoCase: @ 0x08258E73
-	loadword 0x00, FieldScriptText_25877F
+	loadword 0x00, BerryBlender_Text_DontHavePokeblockCase
 	callstd 0x04
 	releaseall
 	end
@@ -164,26 +164,26 @@ BerryBlender_EventScript_BerryBlender2: @ 0x08258E7D
 	applymovement 0x0003, BerryBlender_Movement_BlendLeaderWalkInPlace
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, FieldScriptText_2587D8
+	loadword 0x00, BerryBlender_Text_WantToBlendPokeblocksWithUs
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_TryUseBerryBlender2
 	goto BerryBlender_EventScript_DeclineBlender2
 	.byte 0x02
 BerryBlender_EventScript_DeclineBlender2: @ 0x08258EAD
-	loadword 0x00, FieldScriptText_258804
+	loadword 0x00, BerryBlender_Text_ThatsTooBad
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_Blender2NoBerries: @ 0x08258EB7
-	loadword 0x00, FieldScriptText_2588BD
+	loadword 0x00, BerryBlender_Text_DontHaveAnyBerries2
 	callstd 0x04
 	release
 	end
 BerryBlender_EventScript_UseBerryBlender2: @ 0x08258EC1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_25882D
+	loadword 0x00, BerryBlender_Text_KnowHowToMakePokeblocks2
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_StartBlender2
@@ -192,14 +192,14 @@ BerryBlender_EventScript_UseBerryBlender2: @ 0x08258EC1
 BerryBlender_EventScript_StartBlender2: @ 0x08258EDA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258848
+	loadword 0x00, BerryBlender_Text_LetsBerryBlender2
 	callstd 0x04
 	goto BerryBlender_EventScript_DoBerryBlending
 	.byte 0x02
 BerryBlender_EventScript_ExplainBlending2: @ 0x08258EE8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258868
+	loadword 0x00, BerryBlender_Text_ExplainBerryBlending2
 	callstd 0x04
 	goto BerryBlender_EventScript_StartBlender2
 	.byte 0x02
@@ -210,7 +210,7 @@ BerryBlender_EventScript_TryUseBerryBlender2: @ 0x08258EF6
 	checkitem 0x0111, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_Blender2NoCase
-	loadword 0x00, FieldScriptText_2587FE
+	loadword 0x00, BerryBlender_Text_Okay
 	callstd 0x04
 	specialvar_ 0x800D, 0x00A0
 	compare_var_to_value 0x800D, 0xFFFF
@@ -219,12 +219,12 @@ BerryBlender_EventScript_TryUseBerryBlender2: @ 0x08258EF6
 	goto_if 0x01, BerryBlender_EventScript_Blender2CaseFull
 	end
 BerryBlender_EventScript_Blender2CaseFull: @ 0x08258F3A
-	loadword 0x00, FieldScriptText_258921
+	loadword 0x00, BerryBlender_Text_PokeblockCaseIsFull2
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_Blender2NoCase: @ 0x08258F44
-	loadword 0x00, FieldScriptText_258953
+	loadword 0x00, BerryBlender_Text_DontHavePokeblockCase2
 	callstd 0x04
 	releaseall
 	end
@@ -243,26 +243,26 @@ BerryBlender_EventScript_BerryBlender3: @ 0x08258F4E
 	applymovement 0x8008, BerryBlender_Movement_BlendLeaderWalkInPlace
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, FieldScriptText_258B45
+	loadword 0x00, BerryBlender_Text_LookGoodAtBlendingJoinUs
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_TryUseBlender3
 	goto BerryBlender_EventScript_DeclineBlender3
 	.byte 0x02
 BerryBlender_EventScript_DeclineBlender3: @ 0x08258F8A
-	loadword 0x00, FieldScriptText_2589BA
+	loadword 0x00, BerryBlender_Text_LeftUsInShock
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_Blender3NoBerries: @ 0x08258F94
-	loadword 0x00, FieldScriptText_258A72
+	loadword 0x00, BerryBlender_Text_DontHaveAnyBerries3
 	callstd 0x04
 	release
 	end
 BerryBlender_EventScript_UseBerryBlender3: @ 0x08258F9E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_2589D4
+	loadword 0x00, BerryBlender_Text_KnowHowToMakePokeblocks3
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_StartBlender3
@@ -271,14 +271,14 @@ BerryBlender_EventScript_UseBerryBlender3: @ 0x08258F9E
 BerryBlender_EventScript_StartBlender3: @ 0x08258FB7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_2589F3
+	loadword 0x00, BerryBlender_Text_LetsBerryBlender3
 	callstd 0x04
 	goto BerryBlender_EventScript_DoBerryBlending
 	.byte 0x02
 BerryBlender_EventScript_ExplainBlending3: @ 0x08258FC5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258A13
+	loadword 0x00, BerryBlender_Text_ExplainBerryBlending3
 	callstd 0x04
 	goto BerryBlender_EventScript_StartBlender3
 	.byte 0x02
@@ -289,7 +289,7 @@ BerryBlender_EventScript_TryUseBlender3: @ 0x08258FD3
 	checkitem 0x0111, 0x0001
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, BerryBlender_EventScript_Blender3NoCase
-	loadword 0x00, FieldScriptText_2589B4
+	loadword 0x00, BerryBlender_Text_OhDear
 	callstd 0x04
 	specialvar_ 0x800D, 0x00A0
 	compare_var_to_value 0x800D, 0xFFFF
@@ -298,12 +298,12 @@ BerryBlender_EventScript_TryUseBlender3: @ 0x08258FD3
 	goto_if 0x01, BerryBlender_EventScript_Blender3CaseFull
 	end
 BerryBlender_EventScript_Blender3CaseFull: @ 0x08259017
-	loadword 0x00, FieldScriptText_258AD0
+	loadword 0x00, BerryBlender_Text_PokeblockCaseIsFull3
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_Blender3NoCase: @ 0x08259021
-	loadword 0x00, FieldScriptText_258AF7
+	loadword 0x00, BerryBlender_Text_DontHavePokeblockCase3
 	callstd 0x04
 	releaseall
 	end
@@ -363,17 +363,17 @@ BerryBlender_EventScript_BlendMasterCaseFull: @ 0x082590C8
 	end
 .globl BerryBlender_EventScript_Blender2Man
 BerryBlender_EventScript_Blender2Man: @ 0x082590D2
-	loadword 0x00, FieldScriptText_258B24
+	loadword 0x00, BerryBlender_Text_SetNewBlenderRecord
 	callstd 0x02
 	end
 .globl BerryBlender_EventScript_Blender3PokefanF
 BerryBlender_EventScript_Blender3PokefanF: @ 0x082590DB
-	loadword 0x00, FieldScriptText_258B45
+	loadword 0x00, BerryBlender_Text_LookGoodAtBlendingJoinUs
 	callstd 0x02
 	end
 .globl BerryBlender_EventScript_Blender2Twin
 BerryBlender_EventScript_Blender2Twin: @ 0x082590E4
-	loadword 0x00, FieldScriptText_258B67
+	loadword 0x00, BerryBlender_Text_MakeDeliciousPokeblocks
 	callstd 0x02
 	end
 .globl BerryBlender_EventScript_Blender1ExpertM
@@ -386,7 +386,7 @@ BerryBlender_EventScript_Blender1ExpertM: @ 0x082590ED
 BerryBlender_EventScript_ExpertMCheckGiveBerry: @ 0x082590F8
 	lock
 	faceplayer
-	loadword 0x00, FieldScriptText_258C88
+	loadword 0x00, BerryBlender_Text_LoveMakingPokeblocks
 	callstd 0x04
 	specialvar_ 0x800D, 0x0031
 	compare_var_to_value 0x800D, 0x0001
@@ -449,7 +449,7 @@ BerryBlender_EventScript_BerryBlenderLink: @ 0x08259185
 	goto_if 0x01, BerryBlender_EventScript_LinkBlenderCaseFull
 	end
 BerryBlender_EventScript_LinkBlenderSaveGame: @ 0x082591C2
-	loadword 0x00, FieldScriptText_258B94
+	loadword 0x00, BerryBlender_Text_SaveGameBeforeBerryBlenderLink
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_TryDoLinkBlender
@@ -457,7 +457,7 @@ BerryBlender_EventScript_LinkBlenderSaveGame: @ 0x082591C2
 	goto_if 0x01, BerryBlender_EventScript_CancelLinkBlender
 	end
 BerryBlender_EventScript_LinkBlenderNoBerries: @ 0x082591E1
-	loadword 0x00, FieldScriptText_258C2B
+	loadword 0x00, BerryBlender_Text_NoBerriesLink
 	callstd 0x04
 	releaseall
 	end
@@ -470,7 +470,7 @@ BerryBlender_EventScript_TryDoLinkBlender: @ 0x082591EB
 	specialvar_ 0x800D, 0x019C
 	compare_var_to_value 0x800D, 0x0001
 	goto_if 0x01, BerryBlender_EventScript_StartDecideLinkLeader
-	message FieldScriptText_258BDE
+	message BerryBlender_Text_SearchingForFriends
 	waitmessage
 	@ event command: special
 	special TryBerryBlenderLinkup
@@ -489,21 +489,21 @@ BerryBlender_EventScript_TryDoLinkBlender: @ 0x082591EB
 BerryBlender_EventScript_TwoPlayerLink: @ 0x0825924D
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258BFA
+	loadword 0x00, BerryBlender_Text_Player1Arrived
 	callstd 0x04
 	goto BerryBlender_EventScript_DoLinkBerryBlending
 	.byte 0x02
 BerryBlender_EventScript_ThreePlayerLink: @ 0x0825925B
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258C05
+	loadword 0x00, BerryBlender_Text_Player1And2Arrived
 	callstd 0x04
 	goto BerryBlender_EventScript_DoLinkBerryBlending
 	.byte 0x02
 BerryBlender_EventScript_FourPlayerLink: @ 0x08259269
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_258C16
+	loadword 0x00, BerryBlender_Text_AllPlayersArrived
 	callstd 0x04
 	goto BerryBlender_EventScript_DoLinkBerryBlending
 	.byte 0x02
@@ -529,12 +529,12 @@ BerryBlender_EventScript_CancelLinkBlender: @ 0x08259290
 	releaseall
 	end
 BerryBlender_EventScript_LinkBlenderCaseFull: @ 0x08259292
-	loadword 0x00, FieldScriptText_258C46
+	loadword 0x00, BerryBlender_Text_PokeblockCaseIsFullLink
 	callstd 0x04
 	releaseall
 	end
 BerryBlender_EventScript_LinkBlenderNoCase: @ 0x0825929C
-	loadword 0x00, FieldScriptText_258C69
+	loadword 0x00, BerryBlender_Text_DontHavePokeblockCaseLink
 	callstd 0x04
 	releaseall
 	end

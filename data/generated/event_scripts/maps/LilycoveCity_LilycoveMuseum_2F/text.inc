@@ -824,12 +824,12 @@ LilycoveCity_ContestLobby_EventScript_ContestWinner6: @ 0x08206E21
 	end
 .globl LilycoveCity_ContestLobby_EventScript_Blender3Boy
 LilycoveCity_ContestLobby_EventScript_Blender3Boy: @ 0x08206E28
-	loadword 0x00, FieldScriptText_2587AE
+	loadword 0x00, BerryBlender_Text_LetsGetBlendingAlready
 	callstd 0x02
 	end
 .globl LilycoveCity_ContestLobby_EventScript_Blender3Girl
 LilycoveCity_ContestLobby_EventScript_Blender3Girl: @ 0x08206E31
-	loadword 0x00, FieldScriptText_2587BA
+	loadword 0x00, BerryBlender_Text_WhatKindOfPokeblockWillIGet
 	callstd 0x02
 	end
 .globl LilycoveCity_ContestLobby_EventScript_BerryBlenderSpeedRecords
