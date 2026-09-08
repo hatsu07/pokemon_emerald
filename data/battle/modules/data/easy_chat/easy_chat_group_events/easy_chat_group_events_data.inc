@@ -1,12 +1,12 @@
 	@ src/battle_debug.c:320 battle_debug_line_320 (+3 aliases)
-	.globl gText_Rom_578490
-gText_Rom_578490: @ 0x08578490
+	.globl gEasyChatWordJP_Events_Events_Index17
+gEasyChatWordJP_Events_Events_Index17: @ 0x08578490
 	.string "ランク{EOS}"
-	.if (. - gText_Rom_578490) > 0x4
-	.error "gText_Rom_578490 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Events_Events_Index17) > 0x4
+	.error "gEasyChatWordJP_Events_Events_Index17 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_578490) < 0x4
-	.space 0x4 - (. - gText_Rom_578490)
+	.if (. - gEasyChatWordJP_Events_Events_Index17) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Events_Events_Index17)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_events.h:22 gEasyChatWord_Ribbon (+1 aliases)
 	.globl gEasyChatWord_Ribbon
@@ -121,7 +121,7 @@ gEasyChatGroup_Events: @ 0x085784C0
 	easy_chat_word_info gEasyChatWord_Blend, 14, 1 @ word 17
 	easy_chat_word_info gEasyChatWord_POKEBLOCK, 15, 1 @ word 18
 	easy_chat_word_info gEasyChatWord_Master, 16, 1 @ word 19
-	easy_chat_word_info gText_Rom_578490, 17, 1 @ word 20
+	easy_chat_word_info gEasyChatWordJP_Events_Events_Index17, 17, 1 @ word 20
 	easy_chat_word_info gEasyChatWord_Ribbon, 28, 1 @ word 21
 	easy_chat_word_info gEasyChatWord_Crush, 18, 1 @ word 22
 	easy_chat_word_info gEasyChatWord_Direct, 19, 1 @ word 23
