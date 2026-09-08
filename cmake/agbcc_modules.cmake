@@ -175,7 +175,7 @@ add_agbcc_module(GYM_LEADER_REMATCH gym_leader_rematch
         "UpdateGymLeaderRematchFromArray=248"
         "GetRematchIndex=52")
 add_agbcc_module(FLDEFF_SWEETSCENT fldeff_sweetscent)
-add_agbcc_module(OPTION_MENU option_menu
+add_agbcc_module(OPTION_MENU option_menu SOURCE option_menu DEFINES OPTION_MENU
     SYMBOL_SIZES
         "MainCB2=24")
 add_agbcc_module(COORD_EVENT_WEATHER coord_event_weather)
@@ -1143,7 +1143,7 @@ add_agbcc_module(FIELD_EFFECT_TELEPORT_WARP field_effect_teleport_warp
         "TeleportWarpInFieldEffect_SpinEnter=260"
         "TeleportWarpInFieldEffect_SpinGround=140")
 
-add_agbcc_module(FIELD_MOVE_SHOW_MON_OUTDOORS field_move_show_mon_outdoors
+add_agbcc_module(FIELD_MOVE_SHOW_MON_OUTDOORS field_move_show_mon_outdoors SOURCE field_move_show_mon_outdoors DEFINES FIELD_MOVE_SHOW_MON_OUTDOORS
     SYMBOL_SIZES
         "FldEff_FieldMoveShowMon=92"
         "FldEff_FieldMoveShowMonInit=92"
@@ -1158,7 +1158,7 @@ add_agbcc_module(FIELD_MOVE_SHOW_MON_OUTDOORS field_move_show_mon_outdoors
         "VBlankCB_FieldMoveShowMonOutdoors=104"
         "LoadFieldMoveOutdoorStreaksTilemap=64")
 
-add_agbcc_module(FIELD_MOVE_SHOW_MON_INDOORS field_move_show_mon_indoors
+add_agbcc_module(FIELD_MOVE_SHOW_MON_INDOORS field_move_show_mon_indoors SOURCE field_move_show_mon_outdoors DEFINES FIELD_MOVE_SHOW_MON_INDOORS
     SYMBOL_SIZES
         "Task_FieldMoveShowMonIndoors=48"
         "FieldMoveShowMonIndoorsEffect_Init=60"
@@ -1173,7 +1173,7 @@ add_agbcc_module(FIELD_MOVE_SHOW_MON_INDOORS field_move_show_mon_indoors
         "SlideIndoorBannerOnscreen=184"
         "SlideIndoorBannerOffscreen=112")
 
-add_agbcc_module(FIELD_MOVE_MON_SPRITE field_move_mon_sprite
+add_agbcc_module(FIELD_MOVE_MON_SPRITE field_move_mon_sprite SOURCE field_move_show_mon_outdoors DEFINES FIELD_MOVE_MON_SPRITE
     SYMBOL_SIZES
         "InitFieldMoveMonSprite=96"
         "SpriteCB_FieldMoveMonSlideOnscreen=68"
@@ -1196,7 +1196,7 @@ add_agbcc_module(RAYQUAZA_SPOTLIGHT_NPC_FLY_OUT field_effect_rayquaza_spotlight_
         "FldEff_NPCFlyOut=92"
         "SpriteCB_NPCFlyOut=124")
 
-add_agbcc_module(FLY_OUT_FIELD_EFFECT field_effect_fly_out
+add_agbcc_module(FLY_OUT_FIELD_EFFECT field_effect_fly_out SOURCE field_effect_fly_out DEFINES FLY_OUT_FIELD_EFFECT
     SYMBOL_SIZES
         "FldEff_UseFly=48"
         "Task_FlyOut=48"
@@ -1216,7 +1216,7 @@ add_agbcc_module(FLY_OUT_FIELD_EFFECT field_effect_fly_out
         "SpriteCB_FlyBirdLeaveBall=192"
         "SpriteCB_FlyBirdSwoopDown=116")
 
-add_agbcc_module(FLY_IN_FIELD_EFFECT field_effect_fly_in
+add_agbcc_module(FLY_IN_FIELD_EFFECT field_effect_fly_in SOURCE field_effect_fly_out DEFINES FLY_IN_FIELD_EFFECT
     SYMBOL_SIZES
         "SpriteCB_FlyBirdReturnToBall=228"
         "StartFlyBirdReturnToBall=44"
@@ -1259,7 +1259,7 @@ add_agbcc_module(SCANLINE_EFFECT_CORE scanline_effect
         "GenerateWave=72"
         "ScanlineEffect_InitWave=300")
 
-add_agbcc_module(OPTION_MENU_SETTINGS_CORE option_menu_settings
+add_agbcc_module(OPTION_MENU_SETTINGS_CORE option_menu_settings SOURCE option_menu DEFINES OPTION_MENU_SETTINGS_CORE
     SYMBOL_SIZES
         "MainCB2=24"
         "VBlankCB=20"
