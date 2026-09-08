@@ -9,61 +9,61 @@ gRegionMapEntries: @ 0x0857CD6C
 	@ 213 RegionMapLocation records: x, y, width, height, Japanese map-section name.
 	@ Exact JP name pointers are read from ROM. Globally-linkable exact ELF symbols
 	@ are used when available; otherwise the exact numeric pointer is preserved.
-	region_map_location_entry 4, 11, 1, 1, gText_Rom_57C6E0 @ mapsec 0
-	region_map_location_entry 4, 9, 1, 1, gText_Rom_57C6E7 @ mapsec 1
-	region_map_location_entry 2, 14, 1, 1, gText_Rom_57C6EE @ mapsec 2
-	region_map_location_entry 5, 3, 1, 1, gText_Rom_57C6F4 @ mapsec 3
-	region_map_location_entry 3, 0, 1, 1, gText_Rom_57C6FB @ mapsec 4
-	region_map_location_entry 4, 6, 1, 1, gText_Rom_57C703 @ mapsec 5
-	region_map_location_entry 17, 10, 1, 1, gText_Rom_57C70A @ mapsec 6
-	region_map_location_entry 1, 9, 1, 1, gText_Rom_57C711 @ mapsec 7
-	region_map_location_entry 8, 10, 1, 2, gText_Rom_57C718 @ mapsec 8
-	region_map_location_entry 8, 6, 2, 1, gText_Rom_57C71F @ mapsec 9
-	region_map_location_entry 0, 5, 1, 2, gText_Rom_57C727 @ mapsec 10
-	region_map_location_entry 12, 0, 1, 1, gText_Rom_57C72F @ mapsec 11
-	region_map_location_entry 18, 3, 2, 1, gText_Rom_57C737 @ mapsec 12
-	region_map_location_entry 24, 5, 2, 1, gText_Rom_57C73E @ mapsec 13
-	region_map_location_entry 21, 7, 1, 1, gText_Rom_57C746 @ mapsec 14
-	region_map_location_entry 27, 8, 1, 2, gText_Rom_57C74C @ mapsec 15
-	region_map_location_entry 4, 10, 1, 1, gText_Rom_57C754 @ mapsec 16
-	region_map_location_entry 2, 9, 2, 1, gText_Rom_57C75E @ mapsec 17
-	region_map_location_entry 4, 8, 4, 1, gText_Rom_57C768 @ mapsec 18
-	region_map_location_entry 0, 7, 1, 3, gText_Rom_57C772 @ mapsec 19
-	region_map_location_entry 0, 10, 1, 3, gText_Rom_57C77C @ mapsec 20
-	region_map_location_entry 0, 13, 2, 1, gText_Rom_57C787 @ mapsec 21
-	region_map_location_entry 3, 14, 3, 1, gText_Rom_57C792 @ mapsec 22
-	region_map_location_entry 6, 14, 2, 1, gText_Rom_57C79D @ mapsec 23
-	region_map_location_entry 8, 12, 1, 3, gText_Rom_57C7A8 @ mapsec 24
-	region_map_location_entry 8, 7, 1, 3, gText_Rom_57C7B3 @ mapsec 25
-	region_map_location_entry 8, 0, 1, 6, gText_Rom_57C7BD @ mapsec 26
-	region_map_location_entry 6, 3, 2, 1, gText_Rom_57C7C7 @ mapsec 27
-	region_map_location_entry 4, 0, 4, 1, gText_Rom_57C7D1 @ mapsec 28
-	region_map_location_entry 1, 0, 2, 3, gText_Rom_57C7DB @ mapsec 29
-	region_map_location_entry 0, 2, 1, 3, gText_Rom_57C7E5 @ mapsec 30
-	region_map_location_entry 1, 5, 4, 1, gText_Rom_57C7EF @ mapsec 31
-	region_map_location_entry 5, 6, 3, 1, gText_Rom_57C7F9 @ mapsec 32
-	region_map_location_entry 10, 6, 2, 1, gText_Rom_57C803 @ mapsec 33
-	region_map_location_entry 11, 0, 1, 6, gText_Rom_57C80D @ mapsec 34
-	region_map_location_entry 13, 0, 1, 4, gText_Rom_57C817 @ mapsec 35
-	region_map_location_entry 14, 3, 4, 1, gText_Rom_57C821 @ mapsec 36
-	region_map_location_entry 16, 4, 1, 2, gText_Rom_57C82B @ mapsec 37
-	region_map_location_entry 12, 6, 5, 1, gText_Rom_57C836 @ mapsec 38
-	region_map_location_entry 20, 3, 4, 3, gText_Rom_57C840 @ mapsec 39
-	region_map_location_entry 24, 3, 2, 2, gText_Rom_57C84B @ mapsec 40
-	region_map_location_entry 20, 6, 3, 3, gText_Rom_57C856 @ mapsec 41
-	region_map_location_entry 23, 6, 3, 3, gText_Rom_57C861 @ mapsec 42
-	region_map_location_entry 23, 9, 4, 1, gText_Rom_57C86C @ mapsec 43
-	region_map_location_entry 24, 10, 2, 1, gText_Rom_57C877 @ mapsec 44
-	region_map_location_entry 21, 10, 3, 1, gText_Rom_57C882 @ mapsec 45
-	region_map_location_entry 18, 10, 3, 1, gText_Rom_57C88D @ mapsec 46
-	region_map_location_entry 15, 10, 2, 1, gText_Rom_57C898 @ mapsec 47
-	region_map_location_entry 12, 10, 3, 1, gText_Rom_57C8A3 @ mapsec 48
-	region_map_location_entry 9, 10, 3, 1, gText_Rom_57C8AE @ mapsec 49
-	region_map_location_entry 20, 3, 4, 3, gText_Rom_57C8B9 @ mapsec 50
-	region_map_location_entry 20, 6, 3, 3, gText_Rom_57C8B9 @ mapsec 51
-	region_map_location_entry 23, 6, 3, 3, gText_Rom_57C8B9 @ mapsec 52
-	region_map_location_entry 23, 9, 4, 1, gText_Rom_57C8B9 @ mapsec 53
-	region_map_location_entry 21, 7, 1, 1, gText_Rom_57C8B9 @ mapsec 54
+	region_map_location_entry 4, 11, 1, 1, gRegionMapTextJP_Mishirotaun @ mapsec 0
+	region_map_location_entry 4, 9, 1, 1, gRegionMapTextJP_Kotokitaun @ mapsec 1
+	region_map_location_entry 2, 14, 1, 1, gRegionMapTextJP_Murotaun @ mapsec 2
+	region_map_location_entry 5, 3, 1, 1, gRegionMapTextJP_Fuentaun @ mapsec 3
+	region_map_location_entry 3, 0, 1, 1, gRegionMapTextJP_Hajitsugetaun @ mapsec 4
+	region_map_location_entry 4, 6, 1, 1, gRegionMapTextJP_Shidaketaun @ mapsec 5
+	region_map_location_entry 17, 10, 1, 1, gRegionMapTextJP_Kinagitaun @ mapsec 6
+	region_map_location_entry 1, 9, 1, 1, gRegionMapTextJP_Toukashiti @ mapsec 7
+	region_map_location_entry 8, 10, 1, 2, gRegionMapTextJP_Kainashiti @ mapsec 8
+	region_map_location_entry 8, 6, 2, 1, gRegionMapTextJP_Kinsetsushiti @ mapsec 9
+	region_map_location_entry 0, 5, 1, 2, gRegionMapTextJP_Kanazumishiti @ mapsec 10
+	region_map_location_entry 12, 0, 1, 1, gRegionMapTextJP_Hiwamakishiti @ mapsec 11
+	region_map_location_entry 18, 3, 2, 1, gRegionMapTextJP_Minamoshiti @ mapsec 12
+	region_map_location_entry 24, 5, 2, 1, gRegionMapTextJP_Tokusaneshiti @ mapsec 13
+	region_map_location_entry 21, 7, 1, 1, gRegionMapTextJP_Runeshiti @ mapsec 14
+	region_map_location_entry 27, 8, 1, 2, gRegionMapTextJP_Saiyuushiti @ mapsec 15
+	region_map_location_entry 4, 10, 1, 1, gRegionMapTextJP_Route101 @ mapsec 16
+	region_map_location_entry 2, 9, 2, 1, gRegionMapTextJP_Route102 @ mapsec 17
+	region_map_location_entry 4, 8, 4, 1, gRegionMapTextJP_Route103 @ mapsec 18
+	region_map_location_entry 0, 7, 1, 3, gRegionMapTextJP_Route104 @ mapsec 19
+	region_map_location_entry 0, 10, 1, 3, gRegionMapTextJP_Route105 @ mapsec 20
+	region_map_location_entry 0, 13, 2, 1, gRegionMapTextJP_Route106 @ mapsec 21
+	region_map_location_entry 3, 14, 3, 1, gRegionMapTextJP_Route107 @ mapsec 22
+	region_map_location_entry 6, 14, 2, 1, gRegionMapTextJP_Route108 @ mapsec 23
+	region_map_location_entry 8, 12, 1, 3, gRegionMapTextJP_Route109 @ mapsec 24
+	region_map_location_entry 8, 7, 1, 3, gRegionMapTextJP_Route110 @ mapsec 25
+	region_map_location_entry 8, 0, 1, 6, gRegionMapTextJP_Route111 @ mapsec 26
+	region_map_location_entry 6, 3, 2, 1, gRegionMapTextJP_Route112 @ mapsec 27
+	region_map_location_entry 4, 0, 4, 1, gRegionMapTextJP_Route113 @ mapsec 28
+	region_map_location_entry 1, 0, 2, 3, gRegionMapTextJP_Route114 @ mapsec 29
+	region_map_location_entry 0, 2, 1, 3, gRegionMapTextJP_Route115 @ mapsec 30
+	region_map_location_entry 1, 5, 4, 1, gRegionMapTextJP_Route116 @ mapsec 31
+	region_map_location_entry 5, 6, 3, 1, gRegionMapTextJP_Route117 @ mapsec 32
+	region_map_location_entry 10, 6, 2, 1, gRegionMapTextJP_Route118 @ mapsec 33
+	region_map_location_entry 11, 0, 1, 6, gRegionMapTextJP_Route119 @ mapsec 34
+	region_map_location_entry 13, 0, 1, 4, gRegionMapTextJP_Route120 @ mapsec 35
+	region_map_location_entry 14, 3, 4, 1, gRegionMapTextJP_Route121 @ mapsec 36
+	region_map_location_entry 16, 4, 1, 2, gRegionMapTextJP_Route122 @ mapsec 37
+	region_map_location_entry 12, 6, 5, 1, gRegionMapTextJP_Route123 @ mapsec 38
+	region_map_location_entry 20, 3, 4, 3, gRegionMapTextJP_Route124 @ mapsec 39
+	region_map_location_entry 24, 3, 2, 2, gRegionMapTextJP_Route125 @ mapsec 40
+	region_map_location_entry 20, 6, 3, 3, gRegionMapTextJP_Route126 @ mapsec 41
+	region_map_location_entry 23, 6, 3, 3, gRegionMapTextJP_Route127 @ mapsec 42
+	region_map_location_entry 23, 9, 4, 1, gRegionMapTextJP_Route128 @ mapsec 43
+	region_map_location_entry 24, 10, 2, 1, gRegionMapTextJP_Route129 @ mapsec 44
+	region_map_location_entry 21, 10, 3, 1, gRegionMapTextJP_Route130 @ mapsec 45
+	region_map_location_entry 18, 10, 3, 1, gRegionMapTextJP_Route131 @ mapsec 46
+	region_map_location_entry 15, 10, 2, 1, gRegionMapTextJP_Route132 @ mapsec 47
+	region_map_location_entry 12, 10, 3, 1, gRegionMapTextJP_Route133 @ mapsec 48
+	region_map_location_entry 9, 10, 3, 1, gRegionMapTextJP_Route134 @ mapsec 49
+	region_map_location_entry 20, 3, 4, 3, gRegionMapTextJP_Suichuu @ mapsec 50
+	region_map_location_entry 20, 6, 3, 3, gRegionMapTextJP_Suichuu @ mapsec 51
+	region_map_location_entry 23, 6, 3, 3, gRegionMapTextJP_Suichuu @ mapsec 52
+	region_map_location_entry 23, 9, 4, 1, gRegionMapTextJP_Suichuu @ mapsec 53
+	region_map_location_entry 21, 7, 1, 1, gRegionMapTextJP_Suichuu @ mapsec 54
 	region_map_location_entry 1, 13, 1, 1, gText_Rom_57C8BF @ mapsec 55
 	region_map_location_entry 6, 2, 1, 1, gText_Rom_57C8C7 @ mapsec 56
 	region_map_location_entry 16, 2, 1, 1, gText_Rom_57C8CE @ mapsec 57
@@ -78,7 +78,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 19, 3, 1, 1, gText_Rom_57C90F @ mapsec 66
 	region_map_location_entry 24, 4, 1, 1, gText_Rom_57C918 @ mapsec 67
 	region_map_location_entry 24, 9, 1, 1, gText_Rom_57C921 @ mapsec 68
-	region_map_location_entry 24, 9, 1, 1, gText_Rom_57C8B9 @ mapsec 69
+	region_map_location_entry 24, 9, 1, 1, gRegionMapTextJP_Suichuu @ mapsec 69
 	region_map_location_entry 27, 9, 1, 1, gText_Rom_57C92A @ mapsec 70
 	region_map_location_entry 17, 10, 1, 1, 0x0857C934 @ mapsec 71
 	region_map_location_entry 21, 7, 1, 1, gText_Rom_57C93B @ mapsec 72
@@ -88,7 +88,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 6, 3, 1, 1, gText_Rom_57C955 @ mapsec 76
 	region_map_location_entry 7, 2, 1, 1, gText_Rom_57C955 @ mapsec 77
 	region_map_location_entry 11, 10, 1, 1, 0x0857C95E @ mapsec 78
-	region_map_location_entry 11, 10, 1, 1, gText_Rom_57C8B9 @ mapsec 79
+	region_map_location_entry 11, 10, 1, 1, gRegionMapTextJP_Suichuu @ mapsec 79
 	region_map_location_entry 13, 0, 1, 1, gText_Rom_57C967 @ mapsec 80
 	region_map_location_entry 0, 10, 1, 1, gText_Rom_57C96F @ mapsec 81
 	region_map_location_entry 8, 3, 1, 1, gText_Rom_57C978 @ mapsec 82
@@ -145,7 +145,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB11 @ mapsec 133
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB1B @ mapsec 134
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB24 @ mapsec 135
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB2C @ mapsec 136
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Safarizoon @ mapsec 136
 	region_map_location_entry 0, 0, 1, 1, gText_PokemonLeague @ mapsec 137
 	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB3C @ mapsec 138
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB45 @ mapsec 139
@@ -213,11 +213,11 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CD38 @ mapsec 201
 	region_map_location_entry 22, 12, 1, 1, gText_Rom_57CD41 @ mapsec 202
 	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CD49 @ mapsec 203
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57C8B9 @ mapsec 204
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Suichuu @ mapsec 204
 	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CD51 @ mapsec 205
-	region_map_location_entry 0, 10, 1, 3, gText_Rom_57C8B9 @ mapsec 206
-	region_map_location_entry 24, 3, 2, 2, gText_Rom_57C8B9 @ mapsec 207
-	region_map_location_entry 24, 10, 2, 1, gText_Rom_57C8B9 @ mapsec 208
+	region_map_location_entry 0, 10, 1, 3, gRegionMapTextJP_Suichuu @ mapsec 206
+	region_map_location_entry 24, 3, 2, 2, gRegionMapTextJP_Suichuu @ mapsec 207
+	region_map_location_entry 24, 10, 2, 1, gRegionMapTextJP_Suichuu @ mapsec 208
 	region_map_location_entry 2, 0, 1, 1, gText_Rom_57CD59 @ mapsec 209
 	region_map_location_entry 6, 8, 1, 1, gText_Rom_57CC9C @ mapsec 210
 	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CC55 @ mapsec 211

@@ -48,527 +48,527 @@ gObjectEventFrameGfx_JP_084BE0D5: @ 0x084BE0D5
 	.byte 0xDD, 0xDD, 0xDD, 0xDD, 0xDD, 0xDD, 0xDD, 0x77, 0x77, 0x77, 0x77, 0x77
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 2
 	@ src/data/region_map/region_map_entries.h:14 region_map_entries_line_14
-	.globl gText_Rom_57C6E0
-gText_Rom_57C6E0: @ 0x0857C6E0
+	.globl gRegionMapTextJP_Mishirotaun
+gRegionMapTextJP_Mishirotaun: @ 0x0857C6E0
 	.string "ミシロタウン{EOS}"
-	.if (. - gText_Rom_57C6E0) > 0x7
-	.error "gText_Rom_57C6E0 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Mishirotaun) > 0x7
+	.error "gRegionMapTextJP_Mishirotaun may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C6E0) < 0x7
-	.space 0x7 - (. - gText_Rom_57C6E0)
+	.if (. - gRegionMapTextJP_Mishirotaun) < 0x7
+	.space 0x7 - (. - gRegionMapTextJP_Mishirotaun)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:21 region_map_entries_line_21
-	.globl gText_Rom_57C6E7
-gText_Rom_57C6E7: @ 0x0857C6E7
+	.globl gRegionMapTextJP_Kotokitaun
+gRegionMapTextJP_Kotokitaun: @ 0x0857C6E7
 	.string "コトキタウン{EOS}"
-	.if (. - gText_Rom_57C6E7) > 0x7
-	.error "gText_Rom_57C6E7 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Kotokitaun) > 0x7
+	.error "gRegionMapTextJP_Kotokitaun may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C6E7) < 0x7
-	.space 0x7 - (. - gText_Rom_57C6E7)
+	.if (. - gRegionMapTextJP_Kotokitaun) < 0x7
+	.space 0x7 - (. - gRegionMapTextJP_Kotokitaun)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:28 region_map_entries_line_28
-	.globl gText_Rom_57C6EE
-gText_Rom_57C6EE: @ 0x0857C6EE
+	.globl gRegionMapTextJP_Murotaun
+gRegionMapTextJP_Murotaun: @ 0x0857C6EE
 	.string "ムロタウン{EOS}"
-	.if (. - gText_Rom_57C6EE) > 0x6
-	.error "gText_Rom_57C6EE may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Murotaun) > 0x6
+	.error "gRegionMapTextJP_Murotaun may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C6EE) < 0x6
-	.space 0x6 - (. - gText_Rom_57C6EE)
+	.if (. - gRegionMapTextJP_Murotaun) < 0x6
+	.space 0x6 - (. - gRegionMapTextJP_Murotaun)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:35 region_map_entries_line_35
-	.globl gText_Rom_57C6F4
-gText_Rom_57C6F4: @ 0x0857C6F4
+	.globl gRegionMapTextJP_Fuentaun
+gRegionMapTextJP_Fuentaun: @ 0x0857C6F4
 	.string "フエンタウン{EOS}"
-	.if (. - gText_Rom_57C6F4) > 0x7
-	.error "gText_Rom_57C6F4 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Fuentaun) > 0x7
+	.error "gRegionMapTextJP_Fuentaun may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C6F4) < 0x7
-	.space 0x7 - (. - gText_Rom_57C6F4)
+	.if (. - gRegionMapTextJP_Fuentaun) < 0x7
+	.space 0x7 - (. - gRegionMapTextJP_Fuentaun)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:42 region_map_entries_line_42
-	.globl gText_Rom_57C6FB
-gText_Rom_57C6FB: @ 0x0857C6FB
+	.globl gRegionMapTextJP_Hajitsugetaun
+gRegionMapTextJP_Hajitsugetaun: @ 0x0857C6FB
 	.string "ハジツゲタウン{EOS}"
-	.if (. - gText_Rom_57C6FB) > 0x8
-	.error "gText_Rom_57C6FB may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Hajitsugetaun) > 0x8
+	.error "gRegionMapTextJP_Hajitsugetaun may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C6FB) < 0x8
-	.space 0x8 - (. - gText_Rom_57C6FB)
+	.if (. - gRegionMapTextJP_Hajitsugetaun) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Hajitsugetaun)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:49 region_map_entries_line_49
-	.globl gText_Rom_57C703
-gText_Rom_57C703: @ 0x0857C703
+	.globl gRegionMapTextJP_Shidaketaun
+gRegionMapTextJP_Shidaketaun: @ 0x0857C703
 	.string "シダケタウン{EOS}"
-	.if (. - gText_Rom_57C703) > 0x7
-	.error "gText_Rom_57C703 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Shidaketaun) > 0x7
+	.error "gRegionMapTextJP_Shidaketaun may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C703) < 0x7
-	.space 0x7 - (. - gText_Rom_57C703)
+	.if (. - gRegionMapTextJP_Shidaketaun) < 0x7
+	.space 0x7 - (. - gRegionMapTextJP_Shidaketaun)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:56 region_map_entries_line_56
-	.globl gText_Rom_57C70A
-gText_Rom_57C70A: @ 0x0857C70A
+	.globl gRegionMapTextJP_Kinagitaun
+gRegionMapTextJP_Kinagitaun: @ 0x0857C70A
 	.string "キナギタウン{EOS}"
-	.if (. - gText_Rom_57C70A) > 0x7
-	.error "gText_Rom_57C70A may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Kinagitaun) > 0x7
+	.error "gRegionMapTextJP_Kinagitaun may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C70A) < 0x7
-	.space 0x7 - (. - gText_Rom_57C70A)
+	.if (. - gRegionMapTextJP_Kinagitaun) < 0x7
+	.space 0x7 - (. - gRegionMapTextJP_Kinagitaun)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:63 region_map_entries_line_63
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C711
-gText_Rom_57C711: @ 0x0857C711
+	.globl gRegionMapTextJP_Toukashiti
+gRegionMapTextJP_Toukashiti: @ 0x0857C711
 	.string "トウカシティ{EOS}"
-	.if (. - gText_Rom_57C711) != 0x7
-	.error "gText_Rom_57C711 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Toukashiti) != 0x7
+	.error "gRegionMapTextJP_Toukashiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:70 region_map_entries_line_70 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C718
-gText_Rom_57C718: @ 0x0857C718
+	.globl gRegionMapTextJP_Kainashiti
+gRegionMapTextJP_Kainashiti: @ 0x0857C718
 	.string "カイナシティ{EOS}"
-	.if (. - gText_Rom_57C718) != 0x7
-	.error "gText_Rom_57C718 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Kainashiti) != 0x7
+	.error "gRegionMapTextJP_Kainashiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:77 region_map_entries_line_77
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C71F
-gText_Rom_57C71F: @ 0x0857C71F
+	.globl gRegionMapTextJP_Kinsetsushiti
+gRegionMapTextJP_Kinsetsushiti: @ 0x0857C71F
 	.string "キンセツシティ{EOS}"
-	.if (. - gText_Rom_57C71F) != 0x8
-	.error "gText_Rom_57C71F must retain its original byte length"
+	.if (. - gRegionMapTextJP_Kinsetsushiti) != 0x8
+	.error "gRegionMapTextJP_Kinsetsushiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:84 region_map_entries_line_84
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C727
-gText_Rom_57C727: @ 0x0857C727
+	.globl gRegionMapTextJP_Kanazumishiti
+gRegionMapTextJP_Kanazumishiti: @ 0x0857C727
 	.string "カナズミシティ{EOS}"
-	.if (. - gText_Rom_57C727) != 0x8
-	.error "gText_Rom_57C727 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Kanazumishiti) != 0x8
+	.error "gRegionMapTextJP_Kanazumishiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:91 region_map_entries_line_91
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C72F
-gText_Rom_57C72F: @ 0x0857C72F
+	.globl gRegionMapTextJP_Hiwamakishiti
+gRegionMapTextJP_Hiwamakishiti: @ 0x0857C72F
 	.string "ヒワマキシティ{EOS}"
-	.if (. - gText_Rom_57C72F) != 0x8
-	.error "gText_Rom_57C72F must retain its original byte length"
+	.if (. - gRegionMapTextJP_Hiwamakishiti) != 0x8
+	.error "gRegionMapTextJP_Hiwamakishiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:98 region_map_entries_line_98 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C737
-gText_Rom_57C737: @ 0x0857C737
+	.globl gRegionMapTextJP_Minamoshiti
+gRegionMapTextJP_Minamoshiti: @ 0x0857C737
 	.string "ミナモシティ{EOS}"
-	.if (. - gText_Rom_57C737) != 0x7
-	.error "gText_Rom_57C737 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Minamoshiti) != 0x7
+	.error "gRegionMapTextJP_Minamoshiti must retain its original byte length"
 	.endif
 
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 3
 	@ src/data/region_map/region_map_entries.h:105 region_map_entries_line_105
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C73E
-gText_Rom_57C73E: @ 0x0857C73E
+	.globl gRegionMapTextJP_Tokusaneshiti
+gRegionMapTextJP_Tokusaneshiti: @ 0x0857C73E
 	.string "トクサネシティ{EOS}"
-	.if (. - gText_Rom_57C73E) != 0x8
-	.error "gText_Rom_57C73E must retain its original byte length"
+	.if (. - gRegionMapTextJP_Tokusaneshiti) != 0x8
+	.error "gRegionMapTextJP_Tokusaneshiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:112 region_map_entries_line_112
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C746
-gText_Rom_57C746: @ 0x0857C746
+	.globl gRegionMapTextJP_Runeshiti
+gRegionMapTextJP_Runeshiti: @ 0x0857C746
 	.string "ルネシティ{EOS}"
-	.if (. - gText_Rom_57C746) != 0x6
-	.error "gText_Rom_57C746 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Runeshiti) != 0x6
+	.error "gRegionMapTextJP_Runeshiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:119 region_map_entries_line_119
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C74C
-gText_Rom_57C74C: @ 0x0857C74C
+	.globl gRegionMapTextJP_Saiyuushiti
+gRegionMapTextJP_Saiyuushiti: @ 0x0857C74C
 	.string "サイユウシティ{EOS}"
-	.if (. - gText_Rom_57C74C) != 0x8
-	.error "gText_Rom_57C74C must retain its original byte length"
+	.if (. - gRegionMapTextJP_Saiyuushiti) != 0x8
+	.error "gRegionMapTextJP_Saiyuushiti must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:126 region_map_entries_line_126
-	.globl gText_Rom_57C754
-gText_Rom_57C754: @ 0x0857C754
+	.globl gRegionMapTextJP_Route101
+gRegionMapTextJP_Route101: @ 0x0857C754
 	.string "101ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C754) > 0xa
-	.error "gText_Rom_57C754 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route101) > 0xa
+	.error "gRegionMapTextJP_Route101 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C754) < 0xa
-	.space 0xa - (. - gText_Rom_57C754)
+	.if (. - gRegionMapTextJP_Route101) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route101)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:133 region_map_entries_line_133
-	.globl gText_Rom_57C75E
-gText_Rom_57C75E: @ 0x0857C75E
+	.globl gRegionMapTextJP_Route102
+gRegionMapTextJP_Route102: @ 0x0857C75E
 	.string "102ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C75E) > 0xa
-	.error "gText_Rom_57C75E may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route102) > 0xa
+	.error "gRegionMapTextJP_Route102 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C75E) < 0xa
-	.space 0xa - (. - gText_Rom_57C75E)
+	.if (. - gRegionMapTextJP_Route102) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route102)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:140 region_map_entries_line_140
-	.globl gText_Rom_57C768
-gText_Rom_57C768: @ 0x0857C768
+	.globl gRegionMapTextJP_Route103
+gRegionMapTextJP_Route103: @ 0x0857C768
 	.string "103ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C768) > 0xa
-	.error "gText_Rom_57C768 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route103) > 0xa
+	.error "gRegionMapTextJP_Route103 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C768) < 0xa
-	.space 0xa - (. - gText_Rom_57C768)
+	.if (. - gRegionMapTextJP_Route103) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route103)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:147 region_map_entries_line_147
-	.globl gText_Rom_57C772
-gText_Rom_57C772: @ 0x0857C772
+	.globl gRegionMapTextJP_Route104
+gRegionMapTextJP_Route104: @ 0x0857C772
 	.string "104ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C772) > 0xa
-	.error "gText_Rom_57C772 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route104) > 0xa
+	.error "gRegionMapTextJP_Route104 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C772) < 0xa
-	.space 0xa - (. - gText_Rom_57C772)
+	.if (. - gRegionMapTextJP_Route104) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route104)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:154 region_map_entries_line_154
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C77C
-gText_Rom_57C77C: @ 0x0857C77C
+	.globl gRegionMapTextJP_Route105
+gRegionMapTextJP_Route105: @ 0x0857C77C
 	.string "105ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C77C) != 0xb
-	.error "gText_Rom_57C77C must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route105) != 0xb
+	.error "gRegionMapTextJP_Route105 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:161 region_map_entries_line_161
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C787
-gText_Rom_57C787: @ 0x0857C787
+	.globl gRegionMapTextJP_Route106
+gRegionMapTextJP_Route106: @ 0x0857C787
 	.string "106ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C787) != 0xb
-	.error "gText_Rom_57C787 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route106) != 0xb
+	.error "gRegionMapTextJP_Route106 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:168 region_map_entries_line_168
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C792
-gText_Rom_57C792: @ 0x0857C792
+	.globl gRegionMapTextJP_Route107
+gRegionMapTextJP_Route107: @ 0x0857C792
 	.string "107ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C792) != 0xb
-	.error "gText_Rom_57C792 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route107) != 0xb
+	.error "gRegionMapTextJP_Route107 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:175 region_map_entries_line_175
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C79D
-gText_Rom_57C79D: @ 0x0857C79D
+	.globl gRegionMapTextJP_Route108
+gRegionMapTextJP_Route108: @ 0x0857C79D
 	.string "108ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C79D) != 0xb
-	.error "gText_Rom_57C79D must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route108) != 0xb
+	.error "gRegionMapTextJP_Route108 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:182 region_map_entries_line_182
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C7A8
-gText_Rom_57C7A8: @ 0x0857C7A8
+	.globl gRegionMapTextJP_Route109
+gRegionMapTextJP_Route109: @ 0x0857C7A8
 	.string "109ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C7A8) != 0xb
-	.error "gText_Rom_57C7A8 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route109) != 0xb
+	.error "gRegionMapTextJP_Route109 must retain its original byte length"
 	.endif
 
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 4
 	@ src/data/region_map/region_map_entries.h:189 region_map_entries_line_189
-	.globl gText_Rom_57C7B3
-gText_Rom_57C7B3: @ 0x0857C7B3
+	.globl gRegionMapTextJP_Route110
+gRegionMapTextJP_Route110: @ 0x0857C7B3
 	.string "110ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7B3) > 0xa
-	.error "gText_Rom_57C7B3 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route110) > 0xa
+	.error "gRegionMapTextJP_Route110 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7B3) < 0xa
-	.space 0xa - (. - gText_Rom_57C7B3)
+	.if (. - gRegionMapTextJP_Route110) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route110)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:196 region_map_entries_line_196
-	.globl gText_Rom_57C7BD
-gText_Rom_57C7BD: @ 0x0857C7BD
+	.globl gRegionMapTextJP_Route111
+gRegionMapTextJP_Route111: @ 0x0857C7BD
 	.string "111ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7BD) > 0xa
-	.error "gText_Rom_57C7BD may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route111) > 0xa
+	.error "gRegionMapTextJP_Route111 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7BD) < 0xa
-	.space 0xa - (. - gText_Rom_57C7BD)
+	.if (. - gRegionMapTextJP_Route111) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route111)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:203 region_map_entries_line_203
-	.globl gText_Rom_57C7C7
-gText_Rom_57C7C7: @ 0x0857C7C7
+	.globl gRegionMapTextJP_Route112
+gRegionMapTextJP_Route112: @ 0x0857C7C7
 	.string "112ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7C7) > 0xa
-	.error "gText_Rom_57C7C7 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route112) > 0xa
+	.error "gRegionMapTextJP_Route112 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7C7) < 0xa
-	.space 0xa - (. - gText_Rom_57C7C7)
+	.if (. - gRegionMapTextJP_Route112) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route112)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:210 region_map_entries_line_210
-	.globl gText_Rom_57C7D1
-gText_Rom_57C7D1: @ 0x0857C7D1
+	.globl gRegionMapTextJP_Route113
+gRegionMapTextJP_Route113: @ 0x0857C7D1
 	.string "113ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7D1) > 0xa
-	.error "gText_Rom_57C7D1 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route113) > 0xa
+	.error "gRegionMapTextJP_Route113 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7D1) < 0xa
-	.space 0xa - (. - gText_Rom_57C7D1)
+	.if (. - gRegionMapTextJP_Route113) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route113)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:217 region_map_entries_line_217
-	.globl gText_Rom_57C7DB
-gText_Rom_57C7DB: @ 0x0857C7DB
+	.globl gRegionMapTextJP_Route114
+gRegionMapTextJP_Route114: @ 0x0857C7DB
 	.string "114ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7DB) > 0xa
-	.error "gText_Rom_57C7DB may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route114) > 0xa
+	.error "gRegionMapTextJP_Route114 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7DB) < 0xa
-	.space 0xa - (. - gText_Rom_57C7DB)
+	.if (. - gRegionMapTextJP_Route114) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route114)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:224 region_map_entries_line_224
-	.globl gText_Rom_57C7E5
-gText_Rom_57C7E5: @ 0x0857C7E5
+	.globl gRegionMapTextJP_Route115
+gRegionMapTextJP_Route115: @ 0x0857C7E5
 	.string "115ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7E5) > 0xa
-	.error "gText_Rom_57C7E5 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route115) > 0xa
+	.error "gRegionMapTextJP_Route115 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7E5) < 0xa
-	.space 0xa - (. - gText_Rom_57C7E5)
+	.if (. - gRegionMapTextJP_Route115) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route115)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:231 region_map_entries_line_231
-	.globl gText_Rom_57C7EF
-gText_Rom_57C7EF: @ 0x0857C7EF
+	.globl gRegionMapTextJP_Route116
+gRegionMapTextJP_Route116: @ 0x0857C7EF
 	.string "116ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7EF) > 0xa
-	.error "gText_Rom_57C7EF may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route116) > 0xa
+	.error "gRegionMapTextJP_Route116 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7EF) < 0xa
-	.space 0xa - (. - gText_Rom_57C7EF)
+	.if (. - gRegionMapTextJP_Route116) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route116)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:238 region_map_entries_line_238
-	.globl gText_Rom_57C7F9
-gText_Rom_57C7F9: @ 0x0857C7F9
+	.globl gRegionMapTextJP_Route117
+gRegionMapTextJP_Route117: @ 0x0857C7F9
 	.string "117ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C7F9) > 0xa
-	.error "gText_Rom_57C7F9 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route117) > 0xa
+	.error "gRegionMapTextJP_Route117 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C7F9) < 0xa
-	.space 0xa - (. - gText_Rom_57C7F9)
+	.if (. - gRegionMapTextJP_Route117) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route117)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:245 region_map_entries_line_245
-	.globl gText_Rom_57C803
-gText_Rom_57C803: @ 0x0857C803
+	.globl gRegionMapTextJP_Route118
+gRegionMapTextJP_Route118: @ 0x0857C803
 	.string "118ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C803) > 0xa
-	.error "gText_Rom_57C803 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route118) > 0xa
+	.error "gRegionMapTextJP_Route118 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C803) < 0xa
-	.space 0xa - (. - gText_Rom_57C803)
+	.if (. - gRegionMapTextJP_Route118) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route118)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:252 region_map_entries_line_252
-	.globl gText_Rom_57C80D
-gText_Rom_57C80D: @ 0x0857C80D
+	.globl gRegionMapTextJP_Route119
+gRegionMapTextJP_Route119: @ 0x0857C80D
 	.string "119ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C80D) > 0xa
-	.error "gText_Rom_57C80D may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route119) > 0xa
+	.error "gRegionMapTextJP_Route119 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C80D) < 0xa
-	.space 0xa - (. - gText_Rom_57C80D)
+	.if (. - gRegionMapTextJP_Route119) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route119)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:259 region_map_entries_line_259
-	.globl gText_Rom_57C817
-gText_Rom_57C817: @ 0x0857C817
+	.globl gRegionMapTextJP_Route120
+gRegionMapTextJP_Route120: @ 0x0857C817
 	.string "120ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C817) > 0xa
-	.error "gText_Rom_57C817 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route120) > 0xa
+	.error "gRegionMapTextJP_Route120 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C817) < 0xa
-	.space 0xa - (. - gText_Rom_57C817)
+	.if (. - gRegionMapTextJP_Route120) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route120)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:266 region_map_entries_line_266
-	.globl gText_Rom_57C821
-gText_Rom_57C821: @ 0x0857C821
+	.globl gRegionMapTextJP_Route121
+gRegionMapTextJP_Route121: @ 0x0857C821
 	.string "121ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C821) > 0xa
-	.error "gText_Rom_57C821 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route121) > 0xa
+	.error "gRegionMapTextJP_Route121 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C821) < 0xa
-	.space 0xa - (. - gText_Rom_57C821)
+	.if (. - gRegionMapTextJP_Route121) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route121)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:273 region_map_entries_line_273
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C82B
-gText_Rom_57C82B: @ 0x0857C82B
+	.globl gRegionMapTextJP_Route122
+gRegionMapTextJP_Route122: @ 0x0857C82B
 	.string "122ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C82B) != 0xb
-	.error "gText_Rom_57C82B must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route122) != 0xb
+	.error "gRegionMapTextJP_Route122 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:280 region_map_entries_line_280
-	.globl gText_Rom_57C836
-gText_Rom_57C836: @ 0x0857C836
+	.globl gRegionMapTextJP_Route123
+gRegionMapTextJP_Route123: @ 0x0857C836
 	.string "123ばん どうろ{EOS}"
-	.if (. - gText_Rom_57C836) > 0xa
-	.error "gText_Rom_57C836 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Route123) > 0xa
+	.error "gRegionMapTextJP_Route123 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C836) < 0xa
-	.space 0xa - (. - gText_Rom_57C836)
+	.if (. - gRegionMapTextJP_Route123) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Route123)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:287 region_map_entries_line_287
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C840
-gText_Rom_57C840: @ 0x0857C840
+	.globl gRegionMapTextJP_Route124
+gRegionMapTextJP_Route124: @ 0x0857C840
 	.string "124ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C840) != 0xb
-	.error "gText_Rom_57C840 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route124) != 0xb
+	.error "gRegionMapTextJP_Route124 must retain its original byte length"
 	.endif
 
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 5
 	@ src/data/region_map/region_map_entries.h:294 region_map_entries_line_294
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C84B
-gText_Rom_57C84B: @ 0x0857C84B
+	.globl gRegionMapTextJP_Route125
+gRegionMapTextJP_Route125: @ 0x0857C84B
 	.string "125ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C84B) != 0xb
-	.error "gText_Rom_57C84B must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route125) != 0xb
+	.error "gRegionMapTextJP_Route125 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:301 region_map_entries_line_301
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C856
-gText_Rom_57C856: @ 0x0857C856
+	.globl gRegionMapTextJP_Route126
+gRegionMapTextJP_Route126: @ 0x0857C856
 	.string "126ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C856) != 0xb
-	.error "gText_Rom_57C856 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route126) != 0xb
+	.error "gRegionMapTextJP_Route126 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:308 region_map_entries_line_308
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C861
-gText_Rom_57C861: @ 0x0857C861
+	.globl gRegionMapTextJP_Route127
+gRegionMapTextJP_Route127: @ 0x0857C861
 	.string "127ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C861) != 0xb
-	.error "gText_Rom_57C861 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route127) != 0xb
+	.error "gRegionMapTextJP_Route127 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:315 region_map_entries_line_315
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C86C
-gText_Rom_57C86C: @ 0x0857C86C
+	.globl gRegionMapTextJP_Route128
+gRegionMapTextJP_Route128: @ 0x0857C86C
 	.string "128ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C86C) != 0xb
-	.error "gText_Rom_57C86C must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route128) != 0xb
+	.error "gRegionMapTextJP_Route128 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:322 region_map_entries_line_322
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C877
-gText_Rom_57C877: @ 0x0857C877
+	.globl gRegionMapTextJP_Route129
+gRegionMapTextJP_Route129: @ 0x0857C877
 	.string "129ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C877) != 0xb
-	.error "gText_Rom_57C877 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route129) != 0xb
+	.error "gRegionMapTextJP_Route129 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:329 region_map_entries_line_329
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C882
-gText_Rom_57C882: @ 0x0857C882
+	.globl gRegionMapTextJP_Route130
+gRegionMapTextJP_Route130: @ 0x0857C882
 	.string "130ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C882) != 0xb
-	.error "gText_Rom_57C882 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route130) != 0xb
+	.error "gRegionMapTextJP_Route130 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:336 region_map_entries_line_336
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C88D
-gText_Rom_57C88D: @ 0x0857C88D
+	.globl gRegionMapTextJP_Route131
+gRegionMapTextJP_Route131: @ 0x0857C88D
 	.string "131ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C88D) != 0xb
-	.error "gText_Rom_57C88D must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route131) != 0xb
+	.error "gRegionMapTextJP_Route131 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:343 region_map_entries_line_343
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C898
-gText_Rom_57C898: @ 0x0857C898
+	.globl gRegionMapTextJP_Route132
+gRegionMapTextJP_Route132: @ 0x0857C898
 	.string "132ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C898) != 0xb
-	.error "gText_Rom_57C898 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route132) != 0xb
+	.error "gRegionMapTextJP_Route132 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:350 region_map_entries_line_350
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C8A3
-gText_Rom_57C8A3: @ 0x0857C8A3
+	.globl gRegionMapTextJP_Route133
+gRegionMapTextJP_Route133: @ 0x0857C8A3
 	.string "133ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C8A3) != 0xb
-	.error "gText_Rom_57C8A3 must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route133) != 0xb
+	.error "gRegionMapTextJP_Route133 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:357 region_map_entries_line_357
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57C8AE
-gText_Rom_57C8AE: @ 0x0857C8AE
+	.globl gRegionMapTextJP_Route134
+gRegionMapTextJP_Route134: @ 0x0857C8AE
 	.string "134ばん すいどう{EOS}"
-	.if (. - gText_Rom_57C8AE) != 0xb
-	.error "gText_Rom_57C8AE must retain its original byte length"
+	.if (. - gRegionMapTextJP_Route134) != 0xb
+	.error "gRegionMapTextJP_Route134 must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:364 region_map_entries_line_364 (+10 aliases)
-	.globl gText_Rom_57C8B9
-gText_Rom_57C8B9: @ 0x0857C8B9
+	.globl gRegionMapTextJP_Suichuu
+gRegionMapTextJP_Suichuu: @ 0x0857C8B9
 	.string "すいちゅう{EOS}"
-	.if (. - gText_Rom_57C8B9) > 0x6
-	.error "gText_Rom_57C8B9 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Suichuu) > 0x6
+	.error "gRegionMapTextJP_Suichuu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C8B9) < 0x6
-	.space 0x6 - (. - gText_Rom_57C8B9)
+	.if (. - gRegionMapTextJP_Suichuu) < 0x6
+	.space 0x6 - (. - gRegionMapTextJP_Suichuu)
 	.endif
 
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 6
 	@ src/data/region_map/region_map_entries.h:413 region_map_entries_line_413
-	.globl gText_Rom_57CB2C
-gText_Rom_57CB2C: @ 0x0857CB2C
+	.globl gRegionMapTextJP_Safarizoon
+gRegionMapTextJP_Safarizoon: @ 0x0857CB2C
 	.string "サファリゾーン{EOS}"
-	.if (. - gText_Rom_57CB2C) > 0x8
-	.error "gText_Rom_57CB2C may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Safarizoon) > 0x8
+	.error "gRegionMapTextJP_Safarizoon may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CB2C) < 0x8
-	.space 0x8 - (. - gText_Rom_57CB2C)
+	.if (. - gRegionMapTextJP_Safarizoon) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Safarizoon)
 	.endif
 
 	@ src/strings.c:623 gText_PokemonLeague
