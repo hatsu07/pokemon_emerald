@@ -142,7 +142,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, 0x0857CAF9 @ mapsec 130
 	region_map_location_entry 0, 0, 1, 1, 0x0857CAFF @ mapsec 131
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Chanpionroodo @ mapsec 132
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB11 @ mapsec 133
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_RokettodanAjito @ mapsec 133
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB1B @ mapsec 134
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB24 @ mapsec 135
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Safarizoon @ mapsec 136
