@@ -539,14 +539,14 @@ gContestTextPointerTable_Entry53: @ 0x0824BE99
 	.space 0x28 - (. - gContestTextPointerTable_Entry53)
 	.endif
 	@ asm/contest.s:4809 Task_DoAppeals
-	.globl gText_Rom_24BEC1
-gText_Rom_24BEC1: @ 0x0824BEC1
+	.globl gText_Contest_NervousCouldNotAppeal
+gText_Contest_NervousCouldNotAppeal: @ 0x0824BEC1
 	.string "{0xFD}{0x02}は　きんちょうして\nアピールが　できなかった！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24BEC1) > 0x26
-	.error "gText_Rom_24BEC1 may not grow beyond its original slot"
+	.if (. - gText_Contest_NervousCouldNotAppeal) > 0x26
+	.error "gText_Contest_NervousCouldNotAppeal may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24BEC1) < 0x26
-	.space 0x26 - (. - gText_Rom_24BEC1)
+	.if (. - gText_Contest_NervousCouldNotAppeal) < 0x26
+	.space 0x26 - (. - gText_Contest_NervousCouldNotAppeal)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText
 	.globl gContestTextPointerTable_Entry54
@@ -619,54 +619,54 @@ gContestTextPointerTable_Entry60: @ 0x0824BFA5
 	.space 0x19 - (. - gContestTextPointerTable_Entry60)
 	.endif
 	@ asm/contest.s:4091 Task_DoAppeals
-	.globl gText_Rom_24BFBE
-gText_Rom_24BFBE: @ 0x0824BFBE
+	.globl gText_Contest_DisappointedByRepeatedAppeal
+gText_Contest_DisappointedByRepeatedAppeal: @ 0x0824BFBE
 	.string "{0xFD}{0x02}は　おなじアピールを\nつづけて　がっかり　された！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24BFBE) > 0x28
-	.error "gText_Rom_24BFBE may not grow beyond its original slot"
+	.if (. - gText_Contest_DisappointedByRepeatedAppeal) > 0x28
+	.error "gText_Contest_DisappointedByRepeatedAppeal may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24BFBE) < 0x28
-	.space 0x28 - (. - gText_Rom_24BFBE)
+	.if (. - gText_Contest_DisappointedByRepeatedAppeal) < 0x28
+	.space 0x28 - (. - gText_Contest_DisappointedByRepeatedAppeal)
 	.endif
 	@ asm/contest.s:4355 Task_DoAppeals
-	.globl gText_Rom_24BFE6
-gText_Rom_24BFE6: @ 0x0824BFE6
+	.globl gText_Contest_MoveWentOverVeryWell
+gText_Contest_MoveWentOverVeryWell: @ 0x0824BFE6
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}が\nまわりに　とても　うけた！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24BFE6) > 0x22
-	.error "gText_Rom_24BFE6 may not grow beyond its original slot"
+	.if (. - gText_Contest_MoveWentOverVeryWell) > 0x22
+	.error "gText_Contest_MoveWentOverVeryWell may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24BFE6) < 0x22
-	.space 0x22 - (. - gText_Rom_24BFE6)
+	.if (. - gText_Contest_MoveWentOverVeryWell) < 0x22
+	.space 0x22 - (. - gText_Contest_MoveWentOverVeryWell)
 	.endif
 	@ asm/contest.s:4338 Task_DoAppeals
-	.globl gText_Rom_24C008
-gText_Rom_24C008: @ 0x0824C008
+	.globl gText_Contest_MoveDidNotGoOverHere
+gText_Contest_MoveDidNotGoOverHere: @ 0x0824C008
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}は\nここでは　うけなかった…{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24C008) > 0x21
-	.error "gText_Rom_24C008 may not grow beyond its original slot"
+	.if (. - gText_Contest_MoveDidNotGoOverHere) > 0x21
+	.error "gText_Contest_MoveDidNotGoOverHere may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C008) < 0x21
-	.space 0x21 - (. - gText_Rom_24C008)
+	.if (. - gText_Contest_MoveDidNotGoOverHere) < 0x21
+	.space 0x21 - (. - gText_Contest_MoveDidNotGoOverHere)
 	.endif
 	@ asm/contest.s:4363 Task_DoAppeals
-	.globl gText_Rom_24C029
-gText_Rom_24C029: @ 0x0824C029
+	.globl gText_Contest_MoveExcitedEveryone
+gText_Contest_MoveExcitedEveryone: @ 0x0824C029
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}に\nまわりが　もりあがった！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24C029) > 0x21
-	.error "gText_Rom_24C029 may not grow beyond its original slot"
+	.if (. - gText_Contest_MoveExcitedEveryone) > 0x21
+	.error "gText_Contest_MoveExcitedEveryone may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C029) < 0x21
-	.space 0x21 - (. - gText_Rom_24C029)
+	.if (. - gText_Contest_MoveExcitedEveryone) < 0x21
+	.space 0x21 - (. - gText_Contest_MoveExcitedEveryone)
 	.endif
 	@ asm/contest.s:3824 Task_DoAppeals
-	.globl gText_Rom_24C04A
-gText_Rom_24C04A: @ 0x0824C04A
+	.globl gText_Contest_CannotParticipateNextAppeal
+gText_Contest_CannotParticipateNextAppeal: @ 0x0824C04A
 	.string "{0xFD}{0x02}は　つぎの　アピールに\nさんか　できなくなった！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24C04A) > 0x27
-	.error "gText_Rom_24C04A may not grow beyond its original slot"
+	.if (. - gText_Contest_CannotParticipateNextAppeal) > 0x27
+	.error "gText_Contest_CannotParticipateNextAppeal may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C04A) < 0x27
-	.space 0x27 - (. - gText_Rom_24C04A)
+	.if (. - gText_Contest_CannotParticipateNextAppeal) < 0x27
+	.space 0x27 - (. - gText_Contest_CannotParticipateNextAppeal)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText
 	.globl gContestTextPointerTable_Entry61
@@ -679,74 +679,74 @@ gContestTextPointerTable_Entry61: @ 0x0824C071
 	.space 0x20 - (. - gContestTextPointerTable_Entry61)
 	.endif
 	@ asm/contest.s:4708 Task_DoAppeals
-	.globl gText_Rom_24C091
-gText_Rom_24C091: @ 0x0824C091
+	.globl gText_Contest_AudienceKeepsWatching
+gText_Contest_AudienceKeepsWatching: @ 0x0824C091
 	.string "かんきゃくは\n{0xFD}{0x04}を　みつづけている！{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24C091) > 0x20
-	.error "gText_Rom_24C091 may not grow beyond its original slot"
+	.if (. - gText_Contest_AudienceKeepsWatching) > 0x20
+	.error "gText_Contest_AudienceKeepsWatching may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C091) < 0x20
-	.space 0x20 - (. - gText_Rom_24C091)
+	.if (. - gText_Contest_AudienceKeepsWatching) < 0x20
+	.space 0x20 - (. - gText_Contest_AudienceKeepsWatching)
 	.endif
 	@ asm/contest.s:4741 Task_DoAppeals
-	.globl gText_Rom_24C0B1
-gText_Rom_24C0B1: @ 0x0824C0B1
+	.globl gText_Contest_AttentionTurnedAway
+gText_Contest_AttentionTurnedAway: @ 0x0824C0B1
 	.string "{0xFD}{0x02}の　{0xFD}{0x03}は\nめを　むけられなかった…{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{PAUSE}{0x0F}{EOS}"
-	.if (. - gText_Rom_24C0B1) > 0x21
-	.error "gText_Rom_24C0B1 may not grow beyond its original slot"
+	.if (. - gText_Contest_AttentionTurnedAway) > 0x21
+	.error "gText_Contest_AttentionTurnedAway may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C0B1) < 0x21
-	.space 0x21 - (. - gText_Rom_24C0B1)
+	.if (. - gText_Contest_AttentionTurnedAway) < 0x21
+	.space 0x21 - (. - gText_Contest_AttentionTurnedAway)
 	.endif
 	@ asm/contest.s:11812 PrintAppealMoveResultText
-	.globl gText_Rom_24C0D2
-gText_Rom_24C0D2: @ 0x0824C0D2
+	.globl gText_Contest_AppealMood_MojiMoji
+gText_Contest_AppealMood_MojiMoji: @ 0x0824C0D2
 	.string "モジモジ{EOS}"
-	.if (. - gText_Rom_24C0D2) > 0x5
-	.error "gText_Rom_24C0D2 may not grow beyond its original slot"
+	.if (. - gText_Contest_AppealMood_MojiMoji) > 0x5
+	.error "gText_Contest_AppealMood_MojiMoji may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C0D2) < 0x5
-	.space 0x5 - (. - gText_Rom_24C0D2)
+	.if (. - gText_Contest_AppealMood_MojiMoji) < 0x5
+	.space 0x5 - (. - gText_Contest_AppealMood_MojiMoji)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_adjectives.h:94 easy_chat_group_adjectives_line_94
-	.globl gText_Rom_24C0D7
-gText_Rom_24C0D7: @ 0x0824C0D7
+	.globl gText_Contest_AppealMood_DokiDoki
+gText_Contest_AppealMood_DokiDoki: @ 0x0824C0D7
 	.string "ドキドキ{EOS}"
-	.if (. - gText_Rom_24C0D7) > 0x5
-	.error "gText_Rom_24C0D7 may not grow beyond its original slot"
+	.if (. - gText_Contest_AppealMood_DokiDoki) > 0x5
+	.error "gText_Contest_AppealMood_DokiDoki may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C0D7) < 0x5
-	.space 0x5 - (. - gText_Rom_24C0D7)
+	.if (. - gText_Contest_AppealMood_DokiDoki) < 0x5
+	.space 0x5 - (. - gText_Contest_AppealMood_DokiDoki)
 	.endif
 	@ asm/contest.s:11840 PrintAppealMoveResultText
-	.globl gText_Rom_24C0DC
-gText_Rom_24C0DC: @ 0x0824C0DC
+	.globl gText_Contest_AppealMood_DereDere
+gText_Contest_AppealMood_DereDere: @ 0x0824C0DC
 	.string "デレデレ{EOS}"
-	.if (. - gText_Rom_24C0DC) > 0x5
-	.error "gText_Rom_24C0DC may not grow beyond its original slot"
+	.if (. - gText_Contest_AppealMood_DereDere) > 0x5
+	.error "gText_Contest_AppealMood_DereDere may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C0DC) < 0x5
-	.space 0x5 - (. - gText_Rom_24C0DC)
+	.if (. - gText_Contest_AppealMood_DereDere) < 0x5
+	.space 0x5 - (. - gText_Contest_AppealMood_DereDere)
 	.endif
 	@ asm/contest.s:11851 PrintAppealMoveResultText
-	.globl gText_Rom_24C0E1
-gText_Rom_24C0E1: @ 0x0824C0E1
+	.globl gText_Contest_AppealMood_OroOro
+gText_Contest_AppealMood_OroOro: @ 0x0824C0E1
 	.string "オロオロ{EOS}"
-	.if (. - gText_Rom_24C0E1) > 0x5
-	.error "gText_Rom_24C0E1 may not grow beyond its original slot"
+	.if (. - gText_Contest_AppealMood_OroOro) > 0x5
+	.error "gText_Contest_AppealMood_OroOro may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C0E1) < 0x5
-	.space 0x5 - (. - gText_Rom_24C0E1)
+	.if (. - gText_Contest_AppealMood_OroOro) < 0x5
+	.space 0x5 - (. - gText_Contest_AppealMood_OroOro)
 	.endif
 	@ asm/contest.s:11859 PrintAppealMoveResultText
-	.globl gText_Rom_24C0E6
-gText_Rom_24C0E6: @ 0x0824C0E6
+	.globl gText_Contest_AppealMood_BikuBiku
+gText_Contest_AppealMood_BikuBiku: @ 0x0824C0E6
 	.string "ビクビク{EOS}"
-	.if (. - gText_Rom_24C0E6) > 0x5
-	.error "gText_Rom_24C0E6 may not grow beyond its original slot"
+	.if (. - gText_Contest_AppealMood_BikuBiku) > 0x5
+	.error "gText_Contest_AppealMood_BikuBiku may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C0E6) < 0x5
-	.space 0x5 - (. - gText_Rom_24C0E6)
+	.if (. - gText_Contest_AppealMood_BikuBiku) < 0x5
+	.space 0x5 - (. - gText_Contest_AppealMood_BikuBiku)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+3 aliases)
 	.globl gContestTextPointerTable_Entry62

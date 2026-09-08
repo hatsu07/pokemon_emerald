@@ -254,8 +254,8 @@ EventScriptData_JP_082471F2: @ 0x082471F2
 	waitstate
 	end
 	@ ANALYSIS: RESIDUAL_CFG_RECOVERY addr=0x082471FA original_size=0x79 semantic_bytes=0x77
-	.globl EventScriptData_JP_082471FA
-EventScriptData_JP_082471FA:
+	.globl CableClub_EventScript_CheckMysteryEventLink
+CableClub_EventScript_CheckMysteryEventLink:
 	lock
 	faceplayer
 	setvar 0x40CF, 0x0008

@@ -13,7 +13,7 @@ EventScriptData_JP_0821D3AA: @ 0x0821D3AA
 	end
 	.globl EventScriptData_JP_0821D3C2
 EventScriptData_JP_0821D3C2:
-	message gText_Rom_24667E
+	message gText_SecretBasePC_WhatWouldYouLikeToDo
 	waitmessage
 	checkflag 0x010C
 	goto_if 0x01, EventScriptData_JP_0821D3DE
@@ -89,7 +89,7 @@ EventScriptData_JP_0821D478: @ 0x0821D478
 	end
 	.globl EventScriptData_JP_0821D490
 EventScriptData_JP_0821D490:
-	message gText_Rom_24667E
+	message gText_SecretBasePC_WhatWouldYouLikeToDo
 	waitmessage
 	multichoice 0x00, 0x00, 0x07, 0x00
 	copyvar 0x8000, 0x800D

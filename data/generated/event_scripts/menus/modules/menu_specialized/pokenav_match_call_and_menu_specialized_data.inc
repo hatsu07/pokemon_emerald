@@ -4,27 +4,27 @@ gPokenavMatchCallDataData_085F79B4: @ 0x085F79B4
 	@ analyzed canonical ROM range 0x085F79B4-0x085F7A07
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=21 size=0x54
-	.4byte gText_Rom_5F741D + 0x6B
-	.4byte gText_Rom_5F741D + 0xDF
-	.4byte gText_Rom_5F741D + 0x27B
-	.4byte gText_Rom_5F741D + 0x1EB
-	.4byte gText_Rom_5F741D + 0x2DB
-	.4byte gText_Rom_5F741D + 0xCB
-	.4byte gText_Rom_5F741D + 0x10B
-	.4byte gText_Rom_5F741D + 0x15B
-	.4byte gText_Rom_5F741D + 0x32F
-	.4byte gText_Rom_5F741D + 0x367
-	.4byte gText_Rom_5F741D + 0x3A3
-	.4byte gText_Rom_5F741D + 0x3DF
-	.4byte gText_Rom_5F741D + 0x41B
-	.4byte gText_Rom_5F741D + 0x457
-	.4byte gText_Rom_5F741D + 0x493
-	.4byte gText_Rom_5F741D + 0x4CF
-	.4byte gText_Rom_5F741D + 0x4F3
-	.4byte gText_Rom_5F741D + 0x517
-	.4byte gText_Rom_5F741D + 0x53B
-	.4byte gText_Rom_5F741D + 0x55F
-	.4byte gText_Rom_5F741D + 0x583
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x6B
+	.4byte gText_MatchCallFlavorTextBlockStart + 0xDF
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x27B
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x1EB
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x2DB
+	.4byte gText_MatchCallFlavorTextBlockStart + 0xCB
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x10B
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x15B
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x32F
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x367
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x3A3
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x3DF
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x41B
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x457
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x493
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x4CF
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x4F3
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x517
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x53B
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x55F
+	.4byte gText_MatchCallFlavorTextBlockStart + 0x583
 	.4byte MatchCallGetFlag_Type0
 	.4byte MatchCallGetFlag_Type1
 	.4byte MatchCallGetFlag_Type2
@@ -72,14 +72,14 @@ gPokenavMatchCallDataData_085F7A94: @ 0x085F7A94
 	.4byte gText_MatchCallSteven_Pokemon @ +0xC
 	@ ANALYSIS: U32_TABLE size=0x4 entries=1
 	.4byte gText_MatchCallSteven_Pokemon + 0xF @ +0x10
-	.4byte gText_Rom_5CC7CC @ +0x14
+	.4byte gText_MatchCallSteven_OverrideIntro1 @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0x004B0007 @ +0x18
 	.4byte 0x000004F6 @ +0x1C
 	.4byte gText_MatchCallSteven_Strategy @ +0x20
 	.4byte gText_MatchCallSteven_Pokemon @ +0x24
-	.4byte gText_Rom_5CC7DB @ +0x28
-	.4byte gText_Rom_5CC7EA @ +0x2C
+	.4byte gText_MatchCallSteven_OverrideIntro2 @ +0x28
+	.4byte gText_MatchCallSteven_OverrideIntro3 @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0x003C0002 @ +0x30
 	.4byte 0x0000FFFF @ +0x34

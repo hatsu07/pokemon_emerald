@@ -3341,19 +3341,19 @@
 
 @ 0x0823A34E
 .globl BattleFrontier_ReceptionGate_EventScript_Greeter
-.set BattleFrontier_ReceptionGate_EventScript_Greeter, gText_Rom_23A210 + 0x13E
+.set BattleFrontier_ReceptionGate_EventScript_Greeter, gText_BattleFrontierTutorMoveDesc_FirePunch + 0x13E
 
 @ 0x0823A362
 .globl BattleFrontier_ReceptionGate_EventScript_FacilityGuide
-.set BattleFrontier_ReceptionGate_EventScript_FacilityGuide, gText_Rom_23A210 + 0x152
+.set BattleFrontier_ReceptionGate_EventScript_FacilityGuide, gText_BattleFrontierTutorMoveDesc_FirePunch + 0x152
 
 @ 0x0823A488
 .globl BattleFrontier_ReceptionGate_EventScript_RulesGuide
-.set BattleFrontier_ReceptionGate_EventScript_RulesGuide, gText_Rom_23A210 + 0x278
+.set BattleFrontier_ReceptionGate_EventScript_RulesGuide, gText_BattleFrontierTutorMoveDesc_FirePunch + 0x278
 
 @ 0x0823A546
 .globl BattleFrontier_ReceptionGate_EventScript_FrontierPassGuide
-.set BattleFrontier_ReceptionGate_EventScript_FrontierPassGuide, gText_Rom_23A210 + 0x336
+.set BattleFrontier_ReceptionGate_EventScript_FrontierPassGuide, gText_BattleFrontierTutorMoveDesc_FirePunch + 0x336
 
 @ 0x0823AFD3
 .globl BattleFrontier_Lounge8_EventScript_Man
@@ -3902,15 +3902,15 @@
 
 @ 0x08244185
 .globl Common_EventScript_UnionRoomAttendant
-.set Common_EventScript_UnionRoomAttendant, EventScriptData_JP_082440E6 + 0x9F
+.set Common_EventScript_UnionRoomAttendant, Common_EventScript_WhiteOut + 0x9F
 
 @ 0x0824418B
 .globl Common_EventScript_WirelessClubAttendant
-.set Common_EventScript_WirelessClubAttendant, EventScriptData_JP_082440E6 + 0xA5
+.set Common_EventScript_WirelessClubAttendant, Common_EventScript_WhiteOut + 0xA5
 
 @ 0x08244191
 .globl Common_EventScript_DirectCornerAttendant
-.set Common_EventScript_DirectCornerAttendant, EventScriptData_JP_082440E6 + 0xAB
+.set Common_EventScript_DirectCornerAttendant, Common_EventScript_WhiteOut + 0xAB
 
 @ 0x08245E13
 .globl SecretBase_EventScript_RecordMixTrainer

@@ -16,35 +16,35 @@ sRleBlock_0858F0C0:
 	@ ANALYSIS: RAW_RANGE offset=0x58F0C0, size=0x510
 	@ Contest picture-frame lobby_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/lobby_map.bin.rl"
-	.4byte gText_Rom_24C22B
-	.4byte gText_Rom_24C231
-	.4byte gText_Rom_24C237
-	.4byte gText_Rom_24C23C
-	.4byte gText_Rom_24C241
-	.4byte gText_Rom_24C206
-	.4byte gText_Rom_24C20E
-	.4byte gText_Rom_24C216
-	.4byte gText_Rom_24C21E
-	.4byte gText_Rom_24C226
+	.4byte gText_ContestPainting_CategoryCoolness
+	.4byte gText_ContestPainting_CategoryBeauty
+	.4byte gText_ContestPainting_CategoryCuteness
+	.4byte gText_ContestPainting_CategorySmartness
+	.4byte gText_ContestPainting_CategoryToughness
+	.4byte gText_ContestPainting_RankNormal
+	.4byte gText_ContestPainting_RankSuper
+	.4byte gText_ContestPainting_RankHyper
+	.4byte gText_ContestPainting_RankMaster
+	.4byte gText_ContestPainting_RankLink
 	@ ANALYSIS: RAW_RANGE offset=0x58F5F8, size=0x4
 	.byte 0xA5, 0x10, 0x00, 0x00
 	@ ANALYSIS: RAW_RANGE offset=0x58F5FC, size=0x8
 	.byte 0x01, 0x05, 0x0E, 0x14, 0x04, 0x0F, 0x01, 0x00
-	.4byte gText_Rom_24C247
-	.4byte gText_Rom_24C25A
-	.4byte gText_Rom_24C26A
-	.4byte gText_Rom_24C27E
-	.4byte gText_Rom_24C298
-	.4byte gText_Rom_24C2AE
-	.4byte gText_Rom_24C2C6
-	.4byte gText_Rom_24C2D8
-	.4byte gText_Rom_24C2EE
-	.4byte gText_Rom_24C308
-	.4byte gText_Rom_24C31F
-	.4byte gText_Rom_24C33D
-	.4byte gText_Rom_24C353
-	.4byte gText_Rom_24C365
-	.4byte gText_Rom_24C37D
+	.4byte gText_ContestPainting_TitleSuperCoolNonstop
+	.4byte gText_ContestPainting_TitleGoodLookingPokemon
+	.4byte gText_ContestPainting_TitleMarvelousWonderfulGreat
+	.4byte gText_ContestPainting_TitleVenusBeauty
+	.4byte gText_ContestPainting_TitleDazzlingSmile
+	.4byte gText_ContestPainting_TitlePokemonCenterSuperIdol
+	.4byte gText_ContestPainting_TitleLovelySweet
+	.4byte gText_ContestPainting_TitlePrettyMonTan
+	.4byte gText_ContestPainting_TitleLookThisWayCutePokemon
+	.4byte gText_ContestPainting_TitleSmartnessMaestro
+	.4byte gText_ContestPainting_TitleChosenPokemonAmongPokemon
+	.4byte gText_ContestPainting_TitleExcellentElegantMoment
+	.4byte gText_ContestPainting_TitlePowerfulMuscleHustle
+	.4byte gText_ContestPainting_TitleStrongStrongerStrongest
+	.4byte gText_ContestPainting_TitleToughnessMightyHyperPokemon
 	@ ANALYSIS: RAW_RANGE offset=0x58F640, size=0x8
 	.byte 0x00, 0x30, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x00
 	.globl gStarterPokemonRecord_Rom_58F648

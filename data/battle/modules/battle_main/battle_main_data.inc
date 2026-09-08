@@ -21,14 +21,14 @@ gText_Rom_5F7416: @ 0x085F7416
 	.endif
 
 	@ src/battle_main.c:409 battle_main_line_409 (+1 aliases)
-	.globl gText_Rom_5F741D
-gText_Rom_5F741D: @ 0x085F741D
+	.globl gText_MatchCallFlavorTextBlockStart
+gText_MatchCallFlavorTextBlockStart: @ 0x085F741D
 	.string "ポケモンはかせ{EOS}"
-	.if (. - gText_Rom_5F741D) > 0x8
-	.error "gText_Rom_5F741D may not grow beyond its original slot"
+	.if (. - gText_MatchCallFlavorTextBlockStart) > 0x8
+	.error "gText_MatchCallFlavorTextBlockStart may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5F741D) < 0x8
-	.space 0x8 - (. - gText_Rom_5F741D)
+	.if (. - gText_MatchCallFlavorTextBlockStart) < 0x8
+	.space 0x8 - (. - gText_MatchCallFlavorTextBlockStart)
 	.endif
 	@ analyzed canonical ROM range 0x085F7425-0x085F79B3
 	@ structured u8 payload; no safe higher-level semantic type was provable

@@ -231,20 +231,20 @@ gContestMoveEffectDescriptionTable: @ 0x08560BB4
 	.4byte gContestMoveEffectDescription_BadlyStartleMonsWithGoodAppeals
 	.4byte gContestMoveEffectDescription_BetterWhenAudienceExcited
 	.4byte gContestMoveEffectDescription_DontExciteAudience
-	.4byte gText_Rom_24B2B0
-	.4byte gText_Rom_24B2B0
-	.4byte gText_Rom_24B2B5
-	.4byte gText_Rom_24B2B9
-	.4byte gText_Rom_24B2BF
-	.4byte gText_Rom_24B2C7
-	.4byte gText_Rom_24B2CD
-	.4byte gText_Rom_24B2D3
-	.4byte gText_Rom_24B2DA
-	.4byte gText_Rom_24B2E1
-	.4byte gText_Rom_24B2E7
-	.4byte gText_Rom_24B2EB
-	.4byte gText_Rom_24B2EF
-	.4byte gText_Rom_24B2F5
+	.4byte gText_MoveRelearnerMoveName_RainDance
+	.4byte gText_MoveRelearnerMoveName_RainDance
+	.4byte gText_MoveRelearnerMoveName_Rage
+	.4byte gText_MoveRelearnerMoveName_FocusEnergy
+	.4byte gText_MoveRelearnerMoveName_Hypnosis
+	.4byte gText_MoveRelearnerMoveName_SoftBoiled
+	.4byte gText_MoveRelearnerMoveName_HornAttack
+	.4byte gText_MoveRelearnerMoveName_SwordsDance
+	.4byte gText_MoveRelearnerMoveName_Conversion
+	.4byte gText_MoveRelearnerMoveName_SunnyDay
+	.4byte gText_MoveRelearnerMoveName_Rest
+	.4byte gText_MoveRelearnerMoveName_ViceGrip
+	.4byte gText_MoveRelearnerMoveName_DefenseCurl
+	.4byte gText_MoveRelearnerMoveName_LockOn
 	.globl gContestCategoryNameTable
 gContestCategoryNameTable: @ 0x08560CAC
 	.4byte gContestCategoryName_Cool
@@ -252,19 +252,19 @@ gContestCategoryNameTable: @ 0x08560CAC
 	.4byte gContestCategoryName_Cute
 	.4byte gContestCategoryName_Smart
 	.4byte gContestCategoryName_Tough
-	.4byte gText_Rom_24B38B
-	.4byte gText_Rom_24B399
-	.4byte gText_Rom_24B3A9
-	.4byte gText_Rom_24B3BA
-	.4byte gText_Rom_24B3BA
-	.4byte gText_Rom_24B3C9
-	.4byte gText_Rom_24B3DD
-	.4byte gText_Rom_24B3F7
-	.4byte gText_Rom_24B40B
-	.4byte gText_Rom_24B41B
-	.4byte gText_Rom_24B436
-	.4byte gText_Rom_24B44F
-	.4byte gText_Rom_24B45C
+	.4byte gText_Contest_AppealInterrupted
+	.4byte gText_Contest_StartledByOtherPokemon
+	.4byte gText_Contest_AppealFailed
+	.4byte gText_Contest_AppealWentBetterThanUsual
+	.4byte gText_Contest_AppealWentBetterThanUsual
+	.4byte gText_Contest_JudgeLookedAway
+	.4byte gText_Contest_LearnedFromPastMistakes
+	.4byte gText_Contest_CannotUseAnyMoreMoves
+	.4byte gText_Contest_ScaryGoodAppeal
+	.4byte gText_Contest_WorkedAsHardAsSpotlightMon
+	.4byte gText_Contest_JudgeLookedWithExpectation
+	.4byte gText_Contest_PrettyGoodAppeal
+	.4byte gText_Contest_SlightlyBetterAppeal
 	@ pret/pokeemerald-jp direct xref for 0x08560CF4: contest.s: Task_PrintRoundResultText
 	.globl gContestData_08560CF4
 gContestData_08560CF4: @ 0x08560CF4
@@ -272,14 +272,14 @@ gContestData_08560CF4: @ 0x08560CF4
 sPointerTable_08560CF4:
 	@ analyzed canonical ROM range 0x08560CF4-0x08560D73
 	@ pointer/nullable table
-	.4byte gText_Rom_24B470 @ +0x0
-	.4byte gText_Rom_24B484 @ +0x4
-	.4byte gText_Rom_24B498 @ +0x8
-	.4byte gText_Rom_24B4A9 @ +0xC
-	.4byte gText_Rom_24B4B9 @ +0x10
-	.4byte gText_Rom_24B4CB @ +0x14
-	.4byte gText_Rom_24B4F8 @ +0x18
-	.4byte gText_Rom_24B512 @ +0x1C
+	.4byte gText_Contest_NotNoticeableAtAll @ +0x0
+	.4byte gText_Contest_NotVeryNoticeable @ +0x4
+	.4byte gText_Contest_SomewhatNoticeable @ +0x8
+	.4byte gText_Contest_QuiteNoticeable @ +0xC
+	.4byte gText_Contest_IncrediblyNoticeable @ +0x10
+	.4byte gText_Contest_DidNotAppeal @ +0x14
+	.4byte gText_Contest_JudgeImpressionUnchanged @ +0x18
+	.4byte gText_Contest_ImpressionBouncedBack @ +0x1C
 	.4byte EventText_JP_0824B4F7 @ +0x20
 	.4byte EventText_JP_0824B529 @ +0x24
 	.4byte EventText_JP_0824B53D @ +0x28

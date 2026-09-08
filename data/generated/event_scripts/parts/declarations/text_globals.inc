@@ -3,32 +3,32 @@
 
 	.globl BattleFrontier_BattleTowerBattleRoom_Text_RecordCouldntBeSaved
 	.globl CommonLink_Text_CommunicationStandby
-	.globl gText_Rom_226D61
+	.globl gText_BattleDome_PartnerRetiredChallengeCanceled
 	.globl gText_BattlePyramidConfirmRest
 	.globl gText_BattlePyramidConfirmRetire
 	.globl gText_WhichPCShouldBeAccessed
-	.globl gText_Rom_24B317
-	.globl gText_Rom_24B32D
-	.globl gText_Rom_24B346
-	.globl gText_Rom_24B354
-	.globl gText_Rom_24B36F
+	.globl gText_Contest_AppealTurnPrompt
+	.globl gText_Contest_AppealTurnCannotParticipate
+	.globl gText_Contest_MonAppealedWithMove
+	.globl gText_Contest_MonWatchedOthers
+	.globl gText_Contest_AppealTimeEnded
 	.globl gContestTextPointerTable_Entry40
 	.globl gContestTextPointerTable_Entry41
 	.globl gContestTextPointerTable_Entry42
 	.globl gContestTextPointerTable_Entry43
-	.globl gText_Rom_24BEC1
-	.globl gText_Rom_24BFBE
-	.globl gText_Rom_24BFE6
-	.globl gText_Rom_24C008
-	.globl gText_Rom_24C029
-	.globl gText_Rom_24C04A
-	.globl gText_Rom_24C091
-	.globl gText_Rom_24C0B1
-	.globl gText_Rom_24C0D2
-	.globl gText_Rom_24C0D7
-	.globl gText_Rom_24C0DC
-	.globl gText_Rom_24C0E1
-	.globl gText_Rom_24C0E6
+	.globl gText_Contest_NervousCouldNotAppeal
+	.globl gText_Contest_DisappointedByRepeatedAppeal
+	.globl gText_Contest_MoveWentOverVeryWell
+	.globl gText_Contest_MoveDidNotGoOverHere
+	.globl gText_Contest_MoveExcitedEveryone
+	.globl gText_Contest_CannotParticipateNextAppeal
+	.globl gText_Contest_AudienceKeepsWatching
+	.globl gText_Contest_AttentionTurnedAway
+	.globl gText_Contest_AppealMood_MojiMoji
+	.globl gText_Contest_AppealMood_DokiDoki
+	.globl gText_Contest_AppealMood_DereDere
+	.globl gText_Contest_AppealMood_OroOro
+	.globl gText_Contest_AppealMood_BikuBiku
 	.globl gEasyChatWord_Contest_Copy_EasyChat
 	.globl Roulette_Text_PlayMinimumWagerIsX
 	.globl gBirchDexRatingText_AreYouCurious

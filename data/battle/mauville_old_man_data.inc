@@ -5,22 +5,22 @@ gMauvilleOldManData_0857AC08: @ 0x0857AC08
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x201E, 0x1A1A, 0x0A0F, 0x201A, 0x2696, 0x26A5
-	.4byte gText_Rom_2593C5
-	.4byte gText_Rom_2593CF
-	.4byte gText_Rom_2593D9
-	.4byte gText_Rom_2593E4
-	.4byte gText_Rom_2593F0
-	.4byte gText_Rom_2593FB
-	.4byte gText_Rom_259407
-	.4byte gText_Rom_259412
-	.4byte gText_Rom_25942A
-	.4byte gText_Rom_259445
-	.4byte gText_Rom_259461
-	.4byte gText_Rom_25947C
-	.4byte gText_Rom_25949E
-	.4byte gText_Rom_2594C5
-	.4byte gText_Rom_2594DF
-	.4byte gText_Rom_2594F8
+	.4byte gText_MauvilleOldManGiddy_ThatIsBeautiful
+	.4byte gText_MauvilleOldManGiddy_ThatIsCute
+	.4byte gText_MauvilleOldManGiddy_ThatIsRelaxing
+	.4byte gText_MauvilleOldManGiddy_ThatIsWarm
+	.4byte gText_MauvilleOldManGiddy_ThatIsAdmirable
+	.4byte gText_MauvilleOldManGiddy_ThatIsExciting
+	.4byte gText_MauvilleOldManGiddy_ThatIsFunny
+	.4byte gText_MauvilleOldManGiddy_ThatIsMysterious
+	.4byte gText_MauvilleOldManGiddy_WantToTravel
+	.4byte gText_MauvilleOldManGiddy_BoughtCrayons
+	.4byte gText_MauvilleOldManGiddy_RideBubbles
+	.4byte gText_MauvilleOldManGiddy_WritingInSand
+	.4byte gText_MauvilleOldManGiddy_OceanFloor
+	.4byte gText_MauvilleOldManGiddy_Sunset
+	.4byte gText_MauvilleOldManGiddy_GreenGrass
+	.4byte gText_MauvilleOldManGiddy_SecretBase
 	@ Resolved pointer table; original ROM range 0x57AC54..0x57AC6B.
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0

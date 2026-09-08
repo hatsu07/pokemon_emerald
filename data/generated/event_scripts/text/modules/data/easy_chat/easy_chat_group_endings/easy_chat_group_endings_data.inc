@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_endings.h:346 easy_chat_group_endings_line_346
-	.globl gText_Rom_224AC2
-gText_Rom_224AC2: @ 0x08224AC2
+	.globl gText_BattleTowerMultiPartner_IntroSuffix_Masuwa
+gText_BattleTowerMultiPartner_IntroSuffix_Masuwa: @ 0x08224AC2
 	.string "ますわ{EOS}"
-	.if (. - gText_Rom_224AC2) > 0x4
-	.error "gText_Rom_224AC2 may not grow beyond its original slot"
+	.if (. - gText_BattleTowerMultiPartner_IntroSuffix_Masuwa) > 0x4
+	.error "gText_BattleTowerMultiPartner_IntroSuffix_Masuwa may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_224AC2) < 0x4
-	.space 0x4 - (. - gText_Rom_224AC2)
+	.if (. - gText_BattleTowerMultiPartner_IntroSuffix_Masuwa) < 0x4
+	.space 0x4 - (. - gText_BattleTowerMultiPartner_IntroSuffix_Masuwa)
 	.endif
 	@ analyzed canonical ROM range 0x08224AC6-0x08224D50
 	@ semantic recovery: script_data; byte-verified against linked ROM
@@ -54,14 +54,14 @@ gText_Rom_224AC2: @ 0x08224AC2
 	.string "オレと　タッグを　くまない　なんて\nきっと　こうかい　するぜ!{EOS}"
 	.byte 0x55, 0xA0, 0x5D, 0xAB, 0xFB, 0x56, 0x77, 0x63, 0x05, 0x03, 0x00, 0xFD, 0x02, 0xFE, 0x14, 0x00
 	.byte 0x23, 0x03
-	.globl gText_Rom_224D51
-gText_Rom_224D51: @ 0x08224D51
+	.globl gText_BattleTowerMultiPartner_RequestSuffix_Shimasu
+gText_BattleTowerMultiPartner_RequestSuffix_Shimasu: @ 0x08224D51
 	.string "します{EOS}"
-	.if (. - gText_Rom_224D51) > 0x4
-	.error "gText_Rom_224D51 may not grow beyond its original slot"
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_Shimasu) > 0x4
+	.error "gText_BattleTowerMultiPartner_RequestSuffix_Shimasu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_224D51) < 0x4
-	.space 0x4 - (. - gText_Rom_224D51)
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_Shimasu) < 0x4
+	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_Shimasu)
 	.endif
 	@ analyzed canonical ROM range 0x08224D55-0x0822533F
 	@ semantic recovery: script_data; byte-verified against linked ROM
@@ -165,14 +165,14 @@ gText_Rom_224D51: @ 0x08224D51
 	.string "オレの　ポケモン　とっても　つよいぜー!\nこうかい　しないように　するんだぜー!{EOS}"
 	.byte 0x0A, 0x2E, 0x16, 0x11, 0x1A, 0xFB, 0x8D, 0x82, 0x7E, 0x64, 0x79, 0x6F, 0x7E, 0x00, 0xFD, 0x02
 	.byte 0x14, 0xFE, 0x23, 0x03
-	.globl gText_Rom_225340
-gText_Rom_225340: @ 0x08225340
+	.globl gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal
+gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal: @ 0x08225340
 	.string "します{EOS}"
-	.if (. - gText_Rom_225340) > 0x4
-	.error "gText_Rom_225340 may not grow beyond its original slot"
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal) > 0x4
+	.error "gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_225340) < 0x4
-	.space 0x4 - (. - gText_Rom_225340)
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal) < 0x4
+	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal)
 	.endif
 	@ analyzed canonical ROM range 0x08225344-0x082253E2
 	@ semantic recovery: script_data; byte-verified against linked ROM
@@ -186,14 +186,14 @@ gText_Rom_225340: @ 0x08225340
 	.string "ざんねん　ですな……\nつぎの　きかいを　きたいして　おりますぞ{EOS}"
 	.byte 0x2C, 0x10, 0x08, 0x0C, 0xFE, 0x41, 0x02, 0x0D, 0x07, 0x58, 0x77, 0x98, 0x19, 0x00, 0xFD, 0x02
 	.byte 0x14, 0xFA, 0x23, 0x03
-	.globl gText_Rom_2253E3
-gText_Rom_2253E3: @ 0x082253E3
+	.globl gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite
+gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite: @ 0x082253E3
 	.string "します{EOS}"
-	.if (. - gText_Rom_2253E3) > 0x4
-	.error "gText_Rom_2253E3 may not grow beyond its original slot"
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite) > 0x4
+	.error "gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2253E3) < 0x4
-	.space 0x4 - (. - gText_Rom_2253E3)
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite) < 0x4
+	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite)
 	.endif
 	@ analyzed canonical ROM range 0x082253E7-0x08225AB0
 	@ semantic recovery: script_data; byte-verified against linked ROM
@@ -317,14 +317,14 @@ gText_Rom_2253E3: @ 0x082253E3
 	.string "つぎこそ\nわたしの　ポケモンを　えらんでよね!{EOS}"
 	.byte 0x2C, 0x10, 0x08, 0x0C, 0xFE, 0x51, 0x7B, 0x6F, 0x15, 0x05, 0x18, 0x04, 0x0B, 0x2E, 0x00, 0xFD
 	.byte 0x02, 0x14, 0xFA, 0x23, 0x03
-	.globl gText_Rom_225AB1
-gText_Rom_225AB1: @ 0x08225AB1
+	.globl gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra
+gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra: @ 0x08225AB1
 	.string "します{EOS}"
-	.if (. - gText_Rom_225AB1) > 0x4
-	.error "gText_Rom_225AB1 may not grow beyond its original slot"
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra) > 0x4
+	.error "gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_225AB1) < 0x4
-	.space 0x4 - (. - gText_Rom_225AB1)
+	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra) < 0x4
+	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra)
 	.endif
 	@ analyzed canonical ROM range 0x08225AB5-0x082261C9
 	@ semantic recovery: script_data; byte-verified against linked ROM
@@ -455,14 +455,14 @@ gText_Rom_225AB1: @ 0x08225AB1
 	.byte 0x01, 0x28, 0x37, 0x14, 0x03, 0x3B, 0x3C, 0x02, 0x1F, 0x0D, 0xAB, 0xFB, 0x2C, 0x10, 0x08, 0x0C
 	.byte 0x00, 0x0B, 0x50, 0x0F, 0x08, 0xFE, 0x03, 0x09, 0x12, 0x09, 0x44, 0x00, 0x14, 0x03, 0x2B, 0x08
 	.byte 0x00, 0x0C, 0x13, 0x07
-	.globl gText_Rom_2261CA
-gText_Rom_2261CA: @ 0x082261CA
+	.globl gText_BattleTowerMultiPartner_RegretSuffix_Masuwa
+gText_BattleTowerMultiPartner_RegretSuffix_Masuwa: @ 0x082261CA
 	.string "ますわ{EOS}"
-	.if (. - gText_Rom_2261CA) > 0x4
-	.error "gText_Rom_2261CA may not grow beyond its original slot"
+	.if (. - gText_BattleTowerMultiPartner_RegretSuffix_Masuwa) > 0x4
+	.error "gText_BattleTowerMultiPartner_RegretSuffix_Masuwa may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2261CA) < 0x4
-	.space 0x4 - (. - gText_Rom_2261CA)
+	.if (. - gText_BattleTowerMultiPartner_RegretSuffix_Masuwa) < 0x4
+	.space 0x4 - (. - gText_BattleTowerMultiPartner_RegretSuffix_Masuwa)
 	.endif
 	@ analyzed canonical ROM range 0x082261CE-0x08226BFC
 	@ semantic recovery: script_data; byte-verified against linked ROM

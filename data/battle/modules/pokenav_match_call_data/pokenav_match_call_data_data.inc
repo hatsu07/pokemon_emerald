@@ -56,31 +56,31 @@ gText_Rom_5CC7C3: @ 0x085CC7C3
 
 	@ src/pokenav_match_call_data.c:667 pokenav_match_call_data_line_667
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CC7CC
-gText_Rom_5CC7CC: @ 0x085CC7CC
+	.globl gText_MatchCallSteven_OverrideIntro1
+gText_MatchCallSteven_OverrideIntro1: @ 0x085CC7CC
 	.string "たきだって のぼって いくよ{EOS}"
-	.if (. - gText_Rom_5CC7CC) != 0xf
-	.error "gText_Rom_5CC7CC must retain its original byte length"
+	.if (. - gText_MatchCallSteven_OverrideIntro1) != 0xf
+	.error "gText_MatchCallSteven_OverrideIntro1 must retain its original byte length"
 	.endif
 
 	@ src/pokenav_match_call_data.c:677 pokenav_match_call_data_line_677
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CC7DB
-gText_Rom_5CC7DB: @ 0x085CC7DB
+	.globl gText_MatchCallSteven_OverrideIntro2
+gText_MatchCallSteven_OverrideIntro2: @ 0x085CC7DB
 	.string "けっきょく ボクが いちばん{EOS}"
-	.if (. - gText_Rom_5CC7DB) != 0xf
-	.error "gText_Rom_5CC7DB must retain its original byte length"
+	.if (. - gText_MatchCallSteven_OverrideIntro2) != 0xf
+	.error "gText_MatchCallSteven_OverrideIntro2 must retain its original byte length"
 	.endif
 
 	@ src/pokenav_match_call_data.c:678 pokenav_match_call_data_line_678
-	.globl gText_Rom_5CC7EA
-gText_Rom_5CC7EA: @ 0x085CC7EA
+	.globl gText_MatchCallSteven_OverrideIntro3
+gText_MatchCallSteven_OverrideIntro3: @ 0x085CC7EA
 	.string "つよくて すごいんだよね{EOS}"
-	.if (. - gText_Rom_5CC7EA) > 0xd
-	.error "gText_Rom_5CC7EA may not grow beyond its original slot"
+	.if (. - gText_MatchCallSteven_OverrideIntro3) > 0xd
+	.error "gText_MatchCallSteven_OverrideIntro3 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC7EA) < 0xd
-	.space 0xd - (. - gText_Rom_5CC7EA)
+	.if (. - gText_MatchCallSteven_OverrideIntro3) < 0xd
+	.space 0xd - (. - gText_MatchCallSteven_OverrideIntro3)
 	.endif
 
 	@ src/pokenav_match_call_data.c:648 gText_MatchCallBrendan_Strategy

@@ -1,13 +1,13 @@
 	@ src/battle_main.c:312 battle_main_line_312
-	.globl gText_Rom_255CED
-gText_Rom_255CED: @ 0x08255CED
+	.globl MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin
+MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin: @ 0x08255CED
 	.string "たつじん"
 	.byte EOS
-	.if (. - gText_Rom_255CED) > 0x5
-	.error "gText_Rom_255CED may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin) > 0x5
+	.error "MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_255CED) < 0x5
-	.space 0x5 - (. - gText_Rom_255CED)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin) < 0x5
+	.space 0x5 - (. - MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin)
 	.endif
 	@ analyzed canonical ROM range 0x08255CF2-0x08255D5C
 	@ semantic recovery: script_data; byte-verified against linked ROM

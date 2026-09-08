@@ -1,13 +1,13 @@
 	@ src/data/easy_chat/easy_chat_group_endings.h:196 easy_chat_group_endings_line_196
-	.globl gText_Rom_254BE0
-gText_Rom_254BE0: @ 0x08254BE0
+	.globl gText_PokemonNews_EndingSuffixDeshita
+gText_PokemonNews_EndingSuffixDeshita: @ 0x08254BE0
 	.string "でした"
 	.byte EOS
-	.if (. - gText_Rom_254BE0) > 0x4
-	.error "gText_Rom_254BE0 may not grow beyond its original slot"
+	.if (. - gText_PokemonNews_EndingSuffixDeshita) > 0x4
+	.error "gText_PokemonNews_EndingSuffixDeshita may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_254BE0) < 0x4
-	.space 0x4 - (. - gText_Rom_254BE0)
+	.if (. - gText_PokemonNews_EndingSuffixDeshita) < 0x4
+	.space 0x4 - (. - gText_PokemonNews_EndingSuffixDeshita)
 	.endif
 	@ data/text/pokemon_news.inc:141 gPokeNewsTextBlendMaster_Ongoing
 	@ Preserve exact byte length: semantic suffix text pointer.

@@ -1128,68 +1128,68 @@ gText_Rom_5EC87F: @ 0x085EC87F
 	.byte 0x09
 .elseif .L__inc_fragment_select_54a0826dc30b == 20
 	@ src/battle_debug.c:336 battle_debug_line_336 (+1 aliases)
-	.globl gText_Rom_5FA9A4
-gText_Rom_5FA9A4: @ 0x085FA9A4
+	.globl gText_LevelUpStatName_MaxHP
+gText_LevelUpStatName_MaxHP: @ 0x085FA9A4
 	.string "さいだいHP{EOS}"
-	.if (. - gText_Rom_5FA9A4) > 0x7
-	.error "gText_Rom_5FA9A4 may not grow beyond its original slot"
+	.if (. - gText_LevelUpStatName_MaxHP) > 0x7
+	.error "gText_LevelUpStatName_MaxHP may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FA9A4) < 0x7
-	.space 0x7 - (. - gText_Rom_5FA9A4)
+	.if (. - gText_LevelUpStatName_MaxHP) < 0x7
+	.space 0x7 - (. - gText_LevelUpStatName_MaxHP)
 	.endif
 
 	@ src/battle_debug.c:337 battle_debug_line_337 (+5 aliases)
-	.globl gText_Rom_5FA9AB
-gText_Rom_5FA9AB: @ 0x085FA9AB
+	.globl gText_LevelUpStatName_Attack
+gText_LevelUpStatName_Attack: @ 0x085FA9AB
 	.string "こうげき{EOS}"
-	.if (. - gText_Rom_5FA9AB) > 0x5
-	.error "gText_Rom_5FA9AB may not grow beyond its original slot"
+	.if (. - gText_LevelUpStatName_Attack) > 0x5
+	.error "gText_LevelUpStatName_Attack may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FA9AB) < 0x5
-	.space 0x5 - (. - gText_Rom_5FA9AB)
+	.if (. - gText_LevelUpStatName_Attack) < 0x5
+	.space 0x5 - (. - gText_LevelUpStatName_Attack)
 	.endif
 
 	@ src/battle_debug.c:338 battle_debug_line_338 (+4 aliases)
-	.globl gText_Rom_5FA9B0
-gText_Rom_5FA9B0: @ 0x085FA9B0
+	.globl gText_LevelUpStatName_Defense
+gText_LevelUpStatName_Defense: @ 0x085FA9B0
 	.string "ぼうぎょ{EOS}"
-	.if (. - gText_Rom_5FA9B0) > 0x5
-	.error "gText_Rom_5FA9B0 may not grow beyond its original slot"
+	.if (. - gText_LevelUpStatName_Defense) > 0x5
+	.error "gText_LevelUpStatName_Defense may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FA9B0) < 0x5
-	.space 0x5 - (. - gText_Rom_5FA9B0)
+	.if (. - gText_LevelUpStatName_Defense) < 0x5
+	.space 0x5 - (. - gText_LevelUpStatName_Defense)
 	.endif
 
 	@ src/battle_debug.c:339 battle_debug_line_339 (+4 aliases)
-	.globl gText_Rom_5FA9B5
-gText_Rom_5FA9B5: @ 0x085FA9B5
+	.globl gText_LevelUpStatName_Speed
+gText_LevelUpStatName_Speed: @ 0x085FA9B5
 	.string "すばやさ{EOS}"
-	.if (. - gText_Rom_5FA9B5) > 0x5
-	.error "gText_Rom_5FA9B5 may not grow beyond its original slot"
+	.if (. - gText_LevelUpStatName_Speed) > 0x5
+	.error "gText_LevelUpStatName_Speed may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FA9B5) < 0x5
-	.space 0x5 - (. - gText_Rom_5FA9B5)
+	.if (. - gText_LevelUpStatName_Speed) < 0x5
+	.space 0x5 - (. - gText_LevelUpStatName_Speed)
 	.endif
 
 	@ src/battle_debug.c:340 battle_debug_line_340 (+5 aliases)
-	.globl gText_Rom_5FA9BA
-gText_Rom_5FA9BA: @ 0x085FA9BA
+	.globl gText_LevelUpStatName_SpAttack
+gText_LevelUpStatName_SpAttack: @ 0x085FA9BA
 	.string "とくこう{EOS}"
-	.if (. - gText_Rom_5FA9BA) > 0x5
-	.error "gText_Rom_5FA9BA may not grow beyond its original slot"
+	.if (. - gText_LevelUpStatName_SpAttack) > 0x5
+	.error "gText_LevelUpStatName_SpAttack may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FA9BA) < 0x5
-	.space 0x5 - (. - gText_Rom_5FA9BA)
+	.if (. - gText_LevelUpStatName_SpAttack) < 0x5
+	.space 0x5 - (. - gText_LevelUpStatName_SpAttack)
 	.endif
 
 	@ src/battle_debug.c:341 battle_debug_line_341 (+5 aliases)
-	.globl gText_Rom_5FA9BF
-gText_Rom_5FA9BF: @ 0x085FA9BF
+	.globl gText_LevelUpStatName_SpDefense
+gText_LevelUpStatName_SpDefense: @ 0x085FA9BF
 	.string "とくぼう{EOS}"
-	.if (. - gText_Rom_5FA9BF) > 0x5
-	.error "gText_Rom_5FA9BF may not grow beyond its original slot"
+	.if (. - gText_LevelUpStatName_SpDefense) > 0x5
+	.error "gText_LevelUpStatName_SpDefense may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FA9BF) < 0x5
-	.space 0x5 - (. - gText_Rom_5FA9BF)
+	.if (. - gText_LevelUpStatName_SpDefense) < 0x5
+	.space 0x5 - (. - gText_LevelUpStatName_SpDefense)
 	.endif
 .endif

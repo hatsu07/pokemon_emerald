@@ -1066,8 +1066,8 @@ EventScriptData_JP_08242EE0:
 	loadword 0x00, gText_PokemonCenterSign
 	callstd 0x03
 	end
-	.globl EventScriptData_JP_08242F08
-EventScriptData_JP_08242F08:
+	.globl Std_EventScript_ShowEasyChatScreen
+Std_EventScript_ShowEasyChatScreen:
 	fadescreen 0x01
 	.byte 0x25 @ special 0x005F; no matching SPECIAL_* constant found
 	.2byte 0x005F

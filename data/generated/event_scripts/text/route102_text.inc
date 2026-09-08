@@ -1,27 +1,27 @@
 	@ data/maps/Route102/scripts.inc:76 Route102_Text_WatchMeCatchPokemon
 	@ Preserve exact byte length: semantic suffix text pointer.
-.Lbatch81_text_start_gText_Rom_1E693C: @ 0x081E693C
+.Lbatch81_text_start_Route102_Text_WatchMeCatchPokemon: @ 0x081E693C
 	.string "ミツル『{PLAYER}さん……\nポケモンって こういう くさむらに\lいたり するんでしょ……?\pぼくが じょうずに　つかまえられるか\nそこで みてて くださいね……\p……うわっ!!{EOS}"
-	.if (. - .Lbatch81_text_start_gText_Rom_1E693C) != 0x56
-	.error ".Lbatch81_text_start_gText_Rom_1E693C must retain its original byte length"
+	.if (. - .Lbatch81_text_start_Route102_Text_WatchMeCatchPokemon) != 0x56
+	.error ".Lbatch81_text_start_Route102_Text_WatchMeCatchPokemon must retain its original byte length"
 	.endif
 	@ data/maps/Route102/scripts.inc:79 Route102_Text_WallyIDidIt
-.Lbatch81_text_start_gText_Rom_1E6992: @ 0x081E6992
+.Lbatch81_text_start_Route102_Text_WallyIDidIt: @ 0x081E6992
 	.string "ミツル『やった…… ぼくの……\nぼくの ポケモンだ……!!{EOS}"
-	.if (. - .Lbatch81_text_start_gText_Rom_1E6992) > 0x1e
-	.error ".Lbatch81_text_start_gText_Rom_1E6992 may not grow beyond its original slot"
+	.if (. - .Lbatch81_text_start_Route102_Text_WallyIDidIt) > 0x1e
+	.error ".Lbatch81_text_start_Route102_Text_WallyIDidIt may not grow beyond its original slot"
 	.endif
-	.if (. - .Lbatch81_text_start_gText_Rom_1E6992) < 0x1e
-	.space 0x1e - (. - .Lbatch81_text_start_gText_Rom_1E6992)
+	.if (. - .Lbatch81_text_start_Route102_Text_WallyIDidIt) < 0x1e
+	.space 0x1e - (. - .Lbatch81_text_start_Route102_Text_WallyIDidIt)
 	.endif
 	@ data/maps/Route102/scripts.inc:82 Route102_Text_LetsGoBack
-.Lbatch81_text_start_gText_Rom_1E69B0: @ 0x081E69B0
+.Lbatch81_text_start_Route102_Text_LetsGoBack: @ 0x081E69B0
 	.string "{PLAYER}さん ありがとう!\nジムに もどろうよ!{EOS}"
-	.if (. - .Lbatch81_text_start_gText_Rom_1E69B0) > 0x17
-	.error ".Lbatch81_text_start_gText_Rom_1E69B0 may not grow beyond its original slot"
+	.if (. - .Lbatch81_text_start_Route102_Text_LetsGoBack) > 0x17
+	.error ".Lbatch81_text_start_Route102_Text_LetsGoBack may not grow beyond its original slot"
 	.endif
-	.if (. - .Lbatch81_text_start_gText_Rom_1E69B0) < 0x17
-	.space 0x17 - (. - .Lbatch81_text_start_gText_Rom_1E69B0)
+	.if (. - .Lbatch81_text_start_Route102_Text_LetsGoBack) < 0x17
+	.space 0x17 - (. - .Lbatch81_text_start_Route102_Text_LetsGoBack)
 	.endif
 	@ data/maps/Route102/scripts.inc:85 Route102_Text_ImNotVeryTall
 	.globl Route102_Text_ImNotVeryTall

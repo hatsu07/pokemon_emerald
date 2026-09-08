@@ -1,13 +1,13 @@
 	@ src/data/easy_chat/easy_chat_group_battle.h:46 easy_chat_group_battle_line_46
-	.globl gText_Rom_2559F5
-gText_Rom_2559F5: @ 0x082559F5
+	.globl MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix
+MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix: @ 0x082559F5
 	.string "かった"
 	.byte EOS
-	.if (. - gText_Rom_2559F5) > 0x4
-	.error "gText_Rom_2559F5 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix) > 0x4
+	.error "MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2559F5) < 0x4
-	.space 0x4 - (. - gText_Rom_2559F5)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix) < 0x4
+	.space 0x4 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix)
 	.endif
 	@ analyzed canonical ROM range 0x082559F9-0x08255A4D
 	@ semantic recovery: script_data; byte-verified against linked ROM

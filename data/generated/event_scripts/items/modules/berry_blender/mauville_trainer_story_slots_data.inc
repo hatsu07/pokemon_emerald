@@ -1,13 +1,13 @@
 	@ src/berry_blender.c:273 berry_blender_line_273
-	.globl gText_Rom_255AB8
-gText_Rom_255AB8: @ 0x08255AB8
+	.globl MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin
+MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin: @ 0x08255AB8
 	.string "めいじん"
 	.byte EOS
-	.if (. - gText_Rom_255AB8) > 0x5
-	.error "gText_Rom_255AB8 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin) > 0x5
+	.error "MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_255AB8) < 0x5
-	.space 0x5 - (. - gText_Rom_255AB8)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin) < 0x5
+	.space 0x5 - (. - MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin)
 	.endif
 	@ analyzed canonical ROM range 0x08255ABD-0x08255B25
 	@ semantic recovery: script_data; byte-verified against linked ROM

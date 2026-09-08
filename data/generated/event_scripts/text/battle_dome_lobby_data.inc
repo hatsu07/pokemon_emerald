@@ -10,11 +10,11 @@ CommonLink_Text_CommunicationStandby: @ 0x08226D53
 	.endif
 	@ asm/field_specials.s:7592 Task_LinkRetireStatusWithBattleTowerPartner
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_226D61
-gText_Rom_226D61: @ 0x08226D61
+	.globl gText_BattleDome_PartnerRetiredChallengeCanceled
+gText_BattleDome_PartnerRetiredChallengeCanceled: @ 0x08226D61
 	.string "パートナーが　リタイアされました\pバトルルームの　ちょうせんを\nちゅうし　いたします{EOS}"
-	.if (. - gText_Rom_226D61) != 0x2b
-	.error "gText_Rom_226D61 must retain its original byte length"
+	.if (. - gText_BattleDome_PartnerRetiredChallengeCanceled) != 0x2b
+	.error "gText_BattleDome_PartnerRetiredChallengeCanceled must retain its original byte length"
 	.endif
 	@ ANALYSIS: SOURCE_RANGE offset=0x226D8C, size=0x6D5
 	@ semantic recovery: script_data; byte-verified against linked ROM

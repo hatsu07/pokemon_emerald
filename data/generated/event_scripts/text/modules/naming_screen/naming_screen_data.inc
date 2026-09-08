@@ -49,45 +49,45 @@ gText_LegendaryFlewAway: @ 0x08243DF4
 	.space 0x14 - (. - gText_LegendaryFlewAway)
 	.endif
 	@ asm/naming_screen.s:1055 DisplaySentToPCMessage (+1 aliases)
-	.globl gText_Rom_243E08
-gText_Rom_243E08: @ 0x08243E08
+	.globl gText_NamingScreen_SentToSomeonesPC
+gText_NamingScreen_SentToSomeonesPC: @ 0x08243E08
 	.string "{0xFD}{0x03}は　だれかのパソコンの\nボックス『{0xFD}{0x02}』に\lてんそう　された！{EOS}"
-	.if (. - gText_Rom_243E08) > 0x22
-	.error "gText_Rom_243E08 may not grow beyond its original slot"
+	.if (. - gText_NamingScreen_SentToSomeonesPC) > 0x22
+	.error "gText_NamingScreen_SentToSomeonesPC may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_243E08) < 0x22
-	.space 0x22 - (. - gText_Rom_243E08)
+	.if (. - gText_NamingScreen_SentToSomeonesPC) < 0x22
+	.space 0x22 - (. - gText_NamingScreen_SentToSomeonesPC)
 	.endif
 
 	@ asm/naming_screen.s:1055 DisplaySentToPCMessage (+1 aliases)
-	.globl gText_Rom_243E2A
-gText_Rom_243E2A: @ 0x08243E2A
+	.globl gText_NamingScreen_SentToLanettesPC
+gText_NamingScreen_SentToLanettesPC: @ 0x08243E2A
 	.string "{0xFD}{0x03}は　マユミのパソコンの\nボックス『{0xFD}{0x02}』に\lてんそう　された！{EOS}"
-	.if (. - gText_Rom_243E2A) > 0x22
-	.error "gText_Rom_243E2A may not grow beyond its original slot"
+	.if (. - gText_NamingScreen_SentToLanettesPC) > 0x22
+	.error "gText_NamingScreen_SentToLanettesPC may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_243E2A) < 0x22
-	.space 0x22 - (. - gText_Rom_243E2A)
+	.if (. - gText_NamingScreen_SentToLanettesPC) < 0x22
+	.space 0x22 - (. - gText_NamingScreen_SentToLanettesPC)
 	.endif
 
 	@ asm/naming_screen.s:1055 DisplaySentToPCMessage (+1 aliases)
-	.globl gText_Rom_243E4C
-gText_Rom_243E4C: @ 0x08243E4C
+	.globl gText_NamingScreen_SomeonesPCBoxFullSentToBox
+gText_NamingScreen_SomeonesPCBoxFullSentToBox: @ 0x08243E4C
 	.string "だれかのパソコンの\nボックス『{0xFD}{0x04}』が\lいっぱいだ！！\p{0xFD}{0x03}は\nボックス『{0xFD}{0x02}』に\lてんそう　された！{EOS}"
-	.if (. - gText_Rom_243E4C) > 0x34
-	.error "gText_Rom_243E4C may not grow beyond its original slot"
+	.if (. - gText_NamingScreen_SomeonesPCBoxFullSentToBox) > 0x34
+	.error "gText_NamingScreen_SomeonesPCBoxFullSentToBox may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_243E4C) < 0x34
-	.space 0x34 - (. - gText_Rom_243E4C)
+	.if (. - gText_NamingScreen_SomeonesPCBoxFullSentToBox) < 0x34
+	.space 0x34 - (. - gText_NamingScreen_SomeonesPCBoxFullSentToBox)
 	.endif
 
 	@ asm/naming_screen.s:1055 DisplaySentToPCMessage (+1 aliases)
-	.globl gText_Rom_243E80
-gText_Rom_243E80: @ 0x08243E80
+	.globl gText_NamingScreen_LanettesPCBoxFullSentToBox
+gText_NamingScreen_LanettesPCBoxFullSentToBox: @ 0x08243E80
 	.string "マユミのパソコンの\nボックス『{0xFD}{0x04}』が\lいっぱいだ！！\p{0xFD}{0x03}は\nボックス『{0xFD}{0x02}』に\lてんそう　された！{EOS}"
-	.if (. - gText_Rom_243E80) > 0x34
-	.error "gText_Rom_243E80 may not grow beyond its original slot"
+	.if (. - gText_NamingScreen_LanettesPCBoxFullSentToBox) > 0x34
+	.error "gText_NamingScreen_LanettesPCBoxFullSentToBox may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_243E80) < 0x34
-	.space 0x34 - (. - gText_Rom_243E80)
+	.if (. - gText_NamingScreen_LanettesPCBoxFullSentToBox) < 0x34
+	.space 0x34 - (. - gText_NamingScreen_LanettesPCBoxFullSentToBox)
 	.endif

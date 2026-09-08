@@ -1,13 +1,13 @@
 	@ src/data/easy_chat/easy_chat_group_battle.h:334 easy_chat_group_battle_line_334
-	.globl gText_Rom_255F25
-gText_Rom_255F25: @ 0x08255F25
+	.globl MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix
+MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix: @ 0x08255F25
 	.string "もらった"
 	.byte EOS
-	.if (. - gText_Rom_255F25) > 0x5
-	.error "gText_Rom_255F25 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix) > 0x5
+	.error "MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_255F25) < 0x5
-	.space 0x5 - (. - gText_Rom_255F25)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix) < 0x5
+	.space 0x5 - (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix)
 	.endif
 	@ analyzed canonical ROM range 0x08255F2A-0x08255F89
 	@ semantic recovery: script_data; byte-verified against linked ROM

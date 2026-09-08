@@ -132,21 +132,21 @@ BattleFrontier_Lounge7_Text_LadiesWereStrongAndBeautiful: @ 0x08239F73
 	.endif
 	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_23A00F
-gText_Rom_23A00F: @ 0x0823A00F
+	.globl gText_BattleFrontierTutorMoveDesc_SoftBoiled
+gText_BattleFrontierTutorMoveDesc_SoftBoiled: @ 0x0823A00F
 	.string "キズついた　からだを\nたいりょくの\nはんぶん　かいふく"
 	.byte EOS
-	.if (. - gText_Rom_23A00F) != 0x1c
-	.error "gText_Rom_23A00F must retain its original byte length"
+	.if (. - gText_BattleFrontierTutorMoveDesc_SoftBoiled) != 0x1c
+	.error "gText_BattleFrontierTutorMoveDesc_SoftBoiled must retain its original byte length"
 	.endif
 	@ asm/field_specials.s:6373 ShowBattleFrontierTutorMoveDescription (+1 aliases)
-	.globl gText_Rom_23A02B
-gText_Rom_23A02B: @ 0x0823A02B
+	.globl gText_BattleFrontierTutorMoveDesc_SeismicToss
+gText_BattleFrontierTutorMoveDesc_SeismicToss: @ 0x0823A02B
 	.string "いんりょくを　りよう\nレベル　ぶんの\nダメージを　あたえる"
 	.byte EOS
-	.if (. - gText_Rom_23A02B) > 0x1e
-	.error "gText_Rom_23A02B may not grow beyond its original slot"
+	.if (. - gText_BattleFrontierTutorMoveDesc_SeismicToss) > 0x1e
+	.error "gText_BattleFrontierTutorMoveDesc_SeismicToss may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_23A02B) < 0x1e
-	.space 0x1e - (. - gText_Rom_23A02B)
+	.if (. - gText_BattleFrontierTutorMoveDesc_SeismicToss) < 0x1e
+	.space 0x1e - (. - gText_BattleFrontierTutorMoveDesc_SeismicToss)
 	.endif

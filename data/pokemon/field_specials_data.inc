@@ -502,27 +502,27 @@ gFieldSpecialsData_08592C7C: @ 0x08592C7C
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0A07, 0x0F06, 0x0020
-	.4byte gText_Rom_23A00F
-	.4byte gText_Rom_23A02B
-	.4byte gText_Rom_23A049
-	.4byte gText_Rom_23A068
-	.4byte gText_Rom_23A085
-	.4byte gText_Rom_23A0A2
-	.4byte gText_Rom_23A0BF
-	.4byte gText_Rom_23A0D9
-	.4byte gText_Rom_23A0F2
-	.4byte gText_Rom_23A10D
+	.4byte gText_BattleFrontierTutorMoveDesc_SoftBoiled
+	.4byte gText_BattleFrontierTutorMoveDesc_SeismicToss
+	.4byte gText_BattleFrontierTutorMoveDesc_DreamEater
+	.4byte gText_BattleFrontierTutorMoveDesc_MegaPunch
+	.4byte gText_BattleFrontierTutorMoveDesc_MegaKick
+	.4byte gText_BattleFrontierTutorMoveDesc_BodySlam
+	.4byte gText_BattleFrontierTutorMoveDesc_RockSlide
+	.4byte gText_BattleFrontierTutorMoveDesc_Counter
+	.4byte gText_BattleFrontierTutorMoveDesc_ThunderWave
+	.4byte gText_BattleFrontierTutorMoveDesc_SwordsDance
 	.4byte gText_Exit
-	.4byte gText_Rom_23A127
-	.4byte gText_Rom_23A13B
-	.4byte gText_Rom_23A158
-	.4byte gText_Rom_23A16D
-	.4byte gText_Rom_23A18E
-	.4byte gText_Rom_23A1A6
-	.4byte gText_Rom_23A1C2
-	.4byte gText_Rom_23A1DA
-	.4byte gText_Rom_23A1F5
-	.4byte gText_Rom_23A210
+	.4byte gText_BattleFrontierTutorMoveDesc_DefenseCurl
+	.4byte gText_BattleFrontierTutorMoveDesc_Snore
+	.4byte gText_BattleFrontierTutorMoveDesc_MudSlap
+	.4byte gText_BattleFrontierTutorMoveDesc_Swift
+	.4byte gText_BattleFrontierTutorMoveDesc_IcyWind
+	.4byte gText_BattleFrontierTutorMoveDesc_Endure
+	.4byte gText_BattleFrontierTutorMoveDesc_PsychUp
+	.4byte gText_BattleFrontierTutorMoveDesc_IcePunch
+	.4byte gText_BattleFrontierTutorMoveDesc_ThunderPunch
+	.4byte gText_BattleFrontierTutorMoveDesc_FirePunch
 	.4byte gText_Exit
 	@ pret/pokeemerald-jp direct xref for 0x08592CDC: field_specials.s: ChangeDeoxysRockLevel, SetDeoxysRockPalette
 	.globl gFieldSpecialsData_08592CDC

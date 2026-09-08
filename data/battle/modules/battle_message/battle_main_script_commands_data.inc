@@ -454,10 +454,10 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5ABFFA + 0x18
 	.4byte sBattleStatusText_JP_0
 	.4byte sBattleStatusText_JP_1
-	.4byte gText_Rom_243E08 @ +0x5AC
-	.4byte gText_Rom_243E2A @ +0x5B0
-	.4byte gText_Rom_243E4C @ +0x5B4
-	.4byte gText_Rom_243E80 @ +0x5B8
+	.4byte gText_NamingScreen_SentToSomeonesPC @ +0x5AC
+	.4byte gText_NamingScreen_SentToLanettesPC @ +0x5B0
+	.4byte gText_NamingScreen_SomeonesPCBoxFullSentToBox @ +0x5B4
+	.4byte gText_NamingScreen_LanettesPCBoxFullSentToBox @ +0x5B8
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte sBattleStatusText_JP_2
 	.4byte sBattleStatusText_JP_3

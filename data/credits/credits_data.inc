@@ -1021,10 +1021,10 @@ gNamingScreenKeyboardSymbols_Tilemap: @ 0x08565790
 	@ Messages selected by DisplaySentToPCMessage.
 	.globl sTransferredToPCMessages
 sTransferredToPCMessages: @ 0x08565858
-	.4byte gText_Rom_243E08
-	.4byte gText_Rom_243E2A
-	.4byte gText_Rom_243E4C
-	.4byte gText_Rom_243E80
+	.4byte gText_NamingScreen_SentToSomeonesPC
+	.4byte gText_NamingScreen_SentToLanettesPC
+	.4byte gText_NamingScreen_SomeonesPCBoxFullSentToBox
+	.4byte gText_NamingScreen_LanettesPCBoxFullSentToBox
 .elseif .L__inc_fragment_select_40821341ce6f == 2
 	@ src/strings.c:918 gText_YesNo
 	@ Preserve exact byte length: semantic suffix text pointer.

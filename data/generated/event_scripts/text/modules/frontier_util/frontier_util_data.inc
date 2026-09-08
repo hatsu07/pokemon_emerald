@@ -8,22 +8,22 @@ FrontierUtil_Text_TestMessageSign: @ 0x08276D26
 	.if (. - FrontierUtil_Text_TestMessageSign) < 0x17
 	.space 0x17 - (. - FrontierUtil_Text_TestMessageSign)
 	.endif
-	.globl EventScriptData_JP_08276D3D
-EventScriptData_JP_08276D3D: @ 0x08276D3D
+	.globl FrontierUtil_Text_UnusedMysteryLines
+FrontierUtil_Text_UnusedMysteryLines: @ 0x08276D3D
 	@ Decoded text from ROM range: offset=0x276D3D, size=0x22
 	.string "そ　よヘらくけういざんねん　だよ……{EOS}"
 	.string "なるほどね……{EOS}"
 	.string "ごめんね……{EOS}"
 
 	@ src/frontier_util.c:116 frontier_util_line_116
-	.globl gText_Rom_276D5F
-gText_Rom_276D5F: @ 0x08276D5F
+	.globl gText_FrontierUtil_ThankYou
+gText_FrontierUtil_ThankYou: @ 0x08276D5F
 	.string "ありがとう……{EOS}"
-	.if (. - gText_Rom_276D5F) > 0x8
-	.error "gText_Rom_276D5F may not grow beyond its original slot"
+	.if (. - gText_FrontierUtil_ThankYou) > 0x8
+	.error "gText_FrontierUtil_ThankYou may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_276D5F) < 0x8
-	.space 0x8 - (. - gText_Rom_276D5F)
+	.if (. - gText_FrontierUtil_ThankYou) < 0x8
+	.space 0x8 - (. - gText_FrontierUtil_ThankYou)
 	.endif
 	@ analyzed canonical ROM range 0x08276D67-0x08276E15
 	@ semantic recovery: script_data; byte-verified against linked ROM
@@ -45,14 +45,14 @@ EventText_JP_08276E09: @ 0x08276E09
 	.string "なんだとぉ……{EOS}"
 EventText_JP_08276E11: @ 0x08276E11
 	.string "フン……{EOS}"
-	.globl gText_Rom_276E16
-gText_Rom_276E16: @ 0x08276E16
+	.globl gText_FrontierUtil_Frustrated
+gText_FrontierUtil_Frustrated: @ 0x08276E16
 	.string "くっ……{EOS}"
-	.if (. - gText_Rom_276E16) > 0x5
-	.error "gText_Rom_276E16 may not grow beyond its original slot"
+	.if (. - gText_FrontierUtil_Frustrated) > 0x5
+	.error "gText_FrontierUtil_Frustrated may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_276E16) < 0x5
-	.space 0x5 - (. - gText_Rom_276E16)
+	.if (. - gText_FrontierUtil_Frustrated) < 0x5
+	.space 0x5 - (. - gText_FrontierUtil_Frustrated)
 	.endif
 	@ analyzed canonical ROM range 0x08276E1B-0x08276F57
 	lock

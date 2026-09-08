@@ -1,13 +1,13 @@
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl gText_Rom_255A4E
-gText_Rom_255A4E: @ 0x08255A4E
+	.globl MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader
+MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader: @ 0x08255A4E
 	.string "トレーナー"
 	.byte EOS
-	.if (. - gText_Rom_255A4E) > 0x6
-	.error "gText_Rom_255A4E may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader) > 0x6
+	.error "MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_255A4E) < 0x6
-	.space 0x6 - (. - gText_Rom_255A4E)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader) < 0x6
+	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader)
 	.endif
 	@ analyzed canonical ROM range 0x08255A54-0x08255AB7
 	@ semantic recovery: script_data; byte-verified against linked ROM

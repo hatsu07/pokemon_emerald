@@ -1,22 +1,22 @@
 	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
-	.globl gText_Rom_24B4F8
-gText_Rom_24B4F8: @ 0x0824B4F8
+	.globl gText_Contest_JudgeImpressionUnchanged
+gText_Contest_JudgeImpressionUnchanged: @ 0x0824B4F8
 	.string "しんさいんの　{0xFD}{0x02}への\nいんしょうは　かわらない！{EOS}"
-	.if (. - gText_Rom_24B4F8) > 0x1a
-	.error "gText_Rom_24B4F8 may not grow beyond its original slot"
+	.if (. - gText_Contest_JudgeImpressionUnchanged) > 0x1a
+	.error "gText_Contest_JudgeImpressionUnchanged may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24B4F8) < 0x1a
-	.space 0x1a - (. - gText_Rom_24B4F8)
+	.if (. - gText_Contest_JudgeImpressionUnchanged) < 0x1a
+	.space 0x1a - (. - gText_Contest_JudgeImpressionUnchanged)
 	.endif
 	@ asm/menu_specialized.s:1928 MoveRelearnerCursorCallback (+1 aliases)
-	.globl gText_Rom_24B512
-gText_Rom_24B512: @ 0x0824B512
+	.globl gText_Contest_ImpressionBouncedBack
+gText_Contest_ImpressionBouncedBack: @ 0x0824B512
 	.string "{0xFD}{0x02}の　{0xFD}{0x04}は\nいんしょうを　はねかえした！{EOS}"
-	.if (. - gText_Rom_24B512) > 0x17
-	.error "gText_Rom_24B512 may not grow beyond its original slot"
+	.if (. - gText_Contest_ImpressionBouncedBack) > 0x17
+	.error "gText_Contest_ImpressionBouncedBack may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24B512) < 0x17
-	.space 0x17 - (. - gText_Rom_24B512)
+	.if (. - gText_Contest_ImpressionBouncedBack) < 0x17
+	.space 0x17 - (. - gText_Contest_ImpressionBouncedBack)
 	.endif
 	@ analyzed canonical ROM range 0x0824B529-0x0824B70B
 	@ semantic recovery: script_data; byte-verified against linked ROM

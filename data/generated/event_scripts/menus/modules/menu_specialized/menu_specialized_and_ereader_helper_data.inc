@@ -12,12 +12,12 @@ gMenuSpecializedData_085FA9C7: @ 0x085FA9C7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0xAE, 0xFF, 0x00, 0x00, 0x00
-	.4byte gText_Rom_5FA9A4
-	.4byte gText_Rom_5FA9AB
-	.4byte gText_Rom_5FA9B0
-	.4byte gText_Rom_5FA9BA
-	.4byte gText_Rom_5FA9BF
-	.4byte gText_Rom_5FA9B5
+	.4byte gText_LevelUpStatName_MaxHP
+	.4byte gText_LevelUpStatName_Attack
+	.4byte gText_LevelUpStatName_Defense
+	.4byte gText_LevelUpStatName_SpAttack
+	.4byte gText_LevelUpStatName_SpDefense
+	.4byte gText_LevelUpStatName_Speed
 	@ pret/pokeemerald-jp direct xref for 0x085FA9E4: ereader_helpers.s: TryWriteTrainerHill_r
 	.globl gEreaderHelpersData_085FA9E4
 gEreaderHelpersData_085FA9E4: @ 0x085FA9E4
