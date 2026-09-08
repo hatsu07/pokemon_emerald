@@ -416,9 +416,11 @@ gEasyChatWordJP_Time_Raishuu: @ 0x08577CFE
 	.globl gEasyChatGroup_Time
 	.globl gEasyChatWordJP_Time_Aki
 	.set gEasyChatWordJP_Time_Aki, 0x08577C40 @ JP Easy Chat word; bytes already emitted in preceding ROM data
+	.globl gEasyChatWordJP_Time_Asa
+	.set gEasyChatWordJP_Time_Asa, 0x08577C43 @ JP Easy Chat word; bytes already emitted in preceding ROM data
 gEasyChatGroup_Time: @ 0x08577D04
 	easy_chat_word_info gEasyChatWordJP_Time_Aki, 0, 1 @ word 0
-	easy_chat_word_info 0x08577C43, 1, 1 @ word 1
+	easy_chat_word_info gEasyChatWordJP_Time_Asa, 1, 1 @ word 1
 	easy_chat_word_info gEasyChatWordJP_Time_Ashita, 2, 1 @ word 2
 	easy_chat_word_info gEasyChatWordJP_Time_Ichidomo, 3, 1 @ word 3
 	easy_chat_word_info gEasyChatWordJP_Time_Ichinichi, 4, 1 @ word 4
