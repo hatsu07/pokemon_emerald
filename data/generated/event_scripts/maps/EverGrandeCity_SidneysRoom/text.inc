@@ -30,7 +30,6 @@ EverGrandeCity_SidneysRoom_Text_PostBattleSpeech: @ 0x0821032F
 	.endif
 	@ analyzed canonical ROM range 0x08210371-0x0821040A
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08210371: @ 0x08210371
 gMapScriptDispatch_EverGrandeCity_PhoebesRoom_OnLoad_OnWarpIntoMap_OnFrame: @ 0x08210371
 	@ map script dispatch table
 	.byte 0x01

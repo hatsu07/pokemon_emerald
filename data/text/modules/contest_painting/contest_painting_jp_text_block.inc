@@ -60,7 +60,6 @@ gText_Rom_24C13C: @ 0x0824C13C
 	.endif
 	@ analyzed canonical ROM range 0x0824C140-0x0824C1F4
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0824C140: @ 0x0824C140
 .globl gContestPaintingJpTextData
 gContestPaintingJpTextData: @ 0x0824C140
 	loadbytefromaddr 0x03, 0x10002E0C

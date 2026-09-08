@@ -534,7 +534,6 @@ MossdeepCity_House1_EventScript_BlackBelt: @ 0x0820C333
 	callstd 0x04
 	release
 	end
-EventScript_0820C359: @ 0x0820C359
 MossdeepCity_House1_EventScript_NeutralNature: @ 0x0820C359
 	loadword 0x00, MossdeepCity_House1_Text_DoesntLikeOrDislikePokeblocks
 	callstd 0x04

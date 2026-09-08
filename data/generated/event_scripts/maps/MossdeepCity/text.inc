@@ -186,7 +186,6 @@ MossdeepCity_Text_SootopolisNewGymLeader: @ 0x081E1C8D
 	.endif
 	@ analyzed canonical ROM range 0x081E1CF6-0x081E2C08
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_081E1CF6: @ 0x081E1CF6
 gMapScriptDispatch_SootopolisCity_OnLoad_OnTransition_OnResume_OnFrame_OnWarpIntoMap: @ 0x081E1CF6
 	@ map script dispatch table
 	.byte 0x01

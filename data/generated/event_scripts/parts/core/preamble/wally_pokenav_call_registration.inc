@@ -1,6 +1,5 @@
 	@ analyzed canonical ROM range 0x081DDDF3-0x081DDE14
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_081DDDF3: @ 0x081DDDF3
 .globl MauvilleCity_EventScript_RegisterWallyCall
 MauvilleCity_EventScript_RegisterWallyCall: @ 0x081DDDF3
 	lockall

@@ -40,7 +40,6 @@ LilycoveCity_House2_EventScript_FatMan: @ 0x08209FDD
 	callstd 0x04
 	release
 	end
-EventScript_0820A014: @ 0x0820A014
 LilycoveCity_House2_EventScript_ReceivedRest: @ 0x0820A014
 	loadword 0x00, LilycoveCity_House2_Text_SleepIsEssential
 	callstd 0x04

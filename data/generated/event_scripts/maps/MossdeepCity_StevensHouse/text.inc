@@ -102,7 +102,6 @@ MossdeepCity_House4_EventScript_Woman: @ 0x0820CC5C
 	callstd 0x04
 	release
 	end
-EventScript_0820CC71: @ 0x0820CC71
 MossdeepCity_House4_EventScript_CanBattleAtSecretBases: @ 0x0820CC71
 	loadword 0x00, MossdeepCity_House4_Text_BrotherLikesToVisitBasesAndBattle
 	callstd 0x04

@@ -41,19 +41,16 @@ SootopolisCity_House6_EventScript_Woman: @ 0x0820F6D1
 	setflag 0x00F5
 	release
 	end
-EventScript_0820F70E: @ 0x0820F70E
 SootopolisCity_House6_EventScript_DeclineWailmerDoll: @ 0x0820F70E
 	loadword 0x00, SootopolisCity_House6_Text_DontWantThisDoll
 	callstd 0x04
 	release
 	end
-EventScript_0820F718: @ 0x0820F718
 SootopolisCity_House6_EventScript_ReceivedWailmerDoll: @ 0x0820F718
 	loadword 0x00, SootopolisCity_House6_Text_LovePlushDolls
 	callstd 0x04
 	release
 	end
-EventScript_0820F722: @ 0x0820F722
 SootopolisCity_House6_EventScript_NoRoomForWailmerDoll: @ 0x0820F722
 	bufferdecorationname 0x01, 0x0075
 	loadword 0x00, gText_NoRoomLeftForAnother

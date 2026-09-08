@@ -432,13 +432,11 @@ SlateportCity_PokemonFanClub_EventScript_SwaggerTutor: @ 0x08276832
 	setflag 0x01B1
 	goto MoveTutor_EventScript_SwaggerTaught
 	.byte 0x02
-EventScript_08276886: @ 0x08276886
 MoveTutor_EventScript_SwaggerDeclined: @ 0x08276886
 	loadword 0x00, MoveTutor_Text_SwaggerDeclined
 	callstd 0x04
 	release
 	end
-EventScript_08276890: @ 0x08276890
 MoveTutor_EventScript_SwaggerTaught: @ 0x08276890
 	loadword 0x00, MoveTutor_Text_SwaggerTaught
 	callstd 0x04
@@ -759,7 +757,6 @@ MoveTutor_EventScript_OpenPartyMenu: @ 0x08276C42
 	lock
 	faceplayer
 	return
-EventScript_08276C49: @ 0x08276C49
 MoveTutor_EventScript_CanOnlyBeLearnedOnce: @ 0x08276C49
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.

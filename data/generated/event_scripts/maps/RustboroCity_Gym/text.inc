@@ -261,7 +261,6 @@ RustboroCity_PokemonSchool_EventScript_Blackboard: @ 0x08202C1B
 	callstd 0x04
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	.byte 0x02
-EventScript_08202C2A: @ 0x08202C2A
 RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic: @ 0x08202C2A
 	message RustboroCity_PokemonSchool_Text_ReadWhichTopic
 	waitmessage
@@ -282,7 +281,6 @@ RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic: @ 0x08202C2A
 	compare_var_to_value 0x8000, 0x007F
 	goto_if 0x01, RustboroCity_PokemonSchool_EventScript_ExitTopicSelect
 	end
-EventScript_08202C89: @ 0x08202C89
 RustboroCity_PokemonSchool_EventScript_Poison: @ 0x08202C89
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -290,7 +288,6 @@ RustboroCity_PokemonSchool_EventScript_Poison: @ 0x08202C89
 	callstd 0x04
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	.byte 0x02
-EventScript_08202C97: @ 0x08202C97
 RustboroCity_PokemonSchool_EventScript_Paralysis: @ 0x08202C97
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -298,7 +295,6 @@ RustboroCity_PokemonSchool_EventScript_Paralysis: @ 0x08202C97
 	callstd 0x04
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	.byte 0x02
-EventScript_08202CA5: @ 0x08202CA5
 RustboroCity_PokemonSchool_EventScript_Sleep: @ 0x08202CA5
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -306,7 +302,6 @@ RustboroCity_PokemonSchool_EventScript_Sleep: @ 0x08202CA5
 	callstd 0x04
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	.byte 0x02
-EventScript_08202CB3: @ 0x08202CB3
 RustboroCity_PokemonSchool_EventScript_Burn: @ 0x08202CB3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -314,7 +309,6 @@ RustboroCity_PokemonSchool_EventScript_Burn: @ 0x08202CB3
 	callstd 0x04
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	.byte 0x02
-EventScript_08202CC1: @ 0x08202CC1
 RustboroCity_PokemonSchool_EventScript_Freeze: @ 0x08202CC1
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -322,7 +316,6 @@ RustboroCity_PokemonSchool_EventScript_Freeze: @ 0x08202CC1
 	callstd 0x04
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	.byte 0x02
-EventScript_08202CCF: @ 0x08202CCF
 RustboroCity_PokemonSchool_EventScript_ExitTopicSelect: @ 0x08202CCF
 	releaseall
 	end

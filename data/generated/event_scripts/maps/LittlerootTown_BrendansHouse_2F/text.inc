@@ -50,7 +50,6 @@ PlayersHouse_2F_Text_ItsAGameCube: @ 0x081F0328
 	.endif
 	@ analyzed canonical ROM range 0x081F0358-0x081F0677
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_081F0358: @ 0x081F0358
 gMapScriptDispatch_LittlerootTown_MaysHouse_1F_OnLoad_OnTransition_OnFrame: @ 0x081F0358
 	@ map script dispatch table
 	.byte 0x01

@@ -70,19 +70,16 @@ FortreeCity_House2_EventScript_HiddenPowerGiver: @ 0x08204E9C
 	callstd 0x04
 	release
 	end
-EventScript_08204F33: @ 0x08204F33
 FortreeCity_House2_EventScript_Greeting: @ 0x08204F33
 	loadword 0x00, FortreeCity_House2_Text_HiddenPowersArousedByNature
 	callstd 0x04
 	setflag 0x0076
 	return
-EventScript_08204F3F: @ 0x08204F3F
 FortreeCity_House2_EventScript_ExplainHiddenPower: @ 0x08204F3F
 	loadword 0x00, FortreeCity_House2_Text_ExplainHiddenPower
 	callstd 0x04
 	release
 	end
-EventScript_08204F49: @ 0x08204F49
 FortreeCity_House2_EventScript_WrongGuess: @ 0x08204F49
 	loadword 0x00, FortreeCity_House2_Text_YouGuessedWrong
 	callstd 0x04

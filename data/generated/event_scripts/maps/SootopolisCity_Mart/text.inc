@@ -60,7 +60,6 @@ SootopolisCity_House1_EventScript_BrickBreakBlackBelt: @ 0x0820F301
 	callstd 0x04
 	release
 	end
-EventScript_0820F338: @ 0x0820F338
 SootopolisCity_House1_EventScript_ReceivedBrickBreak: @ 0x0820F338
 	loadword 0x00, SootopolisCity_House1_Text_ExplainBrickBreak
 	callstd 0x04

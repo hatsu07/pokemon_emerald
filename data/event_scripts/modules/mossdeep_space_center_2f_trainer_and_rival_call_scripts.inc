@@ -19,7 +19,6 @@ EventScriptData_JP_0820DA91: @ 0x0820DA91
 	buffertrainername 0x20, 0x0208
 	@ analyzed canonical ROM range 0x0820DA9F-0x0820DACA
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0820DA9F: @ 0x0820DA9F
 .globl MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall
 MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall: @ 0x0820DA9F
 	lockall
@@ -32,12 +31,10 @@ MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall: @ 0x0820DA9F
 	clearflag 0x0075
 	releaseall
 	end
-EventScript_0820DABD: @ 0x0820DABD
 MossdeepCity_SpaceCenter_2F_EventScript_MayRayquazaCall: @ 0x0820DABD
 	pokenavcall MatchCall_Text_MayRayquazaCall
 	waitmessage
 	return
-EventScript_0820DAC4: @ 0x0820DAC4
 MossdeepCity_SpaceCenter_2F_EventScript_BrendanRayquazaCall: @ 0x0820DAC4
 	pokenavcall MatchCall_Text_BrendanRayquazaCall
 	waitmessage

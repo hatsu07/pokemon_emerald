@@ -923,7 +923,6 @@ PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale: @ 0x082585C8
 	step_end
 	@ analyzed canonical ROM range 0x082585CF-0x082585D7
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082585CF: @ 0x082585CF
 .globl EventScript_RunningShoesManual
 EventScript_RunningShoesManual: @ 0x082585CF
 	loadword 0x00, PlayersHouse_1F_Text_RunningShoesManual

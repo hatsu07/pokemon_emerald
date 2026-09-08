@@ -44,7 +44,6 @@ SootopolisCity_House3_EventScript_Woman: @ 0x0820F47A
 	callstd 0x04
 	release
 	end
-EventScript_0820F499: @ 0x0820F499
 SootopolisCity_House3_EventScript_HaveFans: @ 0x0820F499
 	loadword 0x00, SootopolisCity_House3_Text_YouMustBePrettyStrong
 	callstd 0x04

@@ -42,12 +42,10 @@ SootopolisCity_House2_EventScript_ExpertF: @ 0x0820F3C7
 	call_if 0x01, SootopolisCity_House2_EventScript_DontKnowAboutOrbs
 	release
 	end
-EventScript_0820F3E9: @ 0x0820F3E9
 SootopolisCity_House2_EventScript_KnowAboutOrbs: @ 0x0820F3E9
 	loadword 0x00, SootopolisCity_House2_Text_YesTwoOrbsSideBySide
 	callstd 0x04
 	return
-EventScript_0820F3F2: @ 0x0820F3F2
 SootopolisCity_House2_EventScript_DontKnowAboutOrbs: @ 0x0820F3F2
 	loadword 0x00, SootopolisCity_House2_Text_OughtToVisitAndSee
 	callstd 0x04

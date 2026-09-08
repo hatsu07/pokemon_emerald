@@ -158,7 +158,6 @@ Route134_Text_HudsonPostBattle: @ 0x08262360
 	.endif
 	@ analyzed canonical ROM range 0x08262393-0x0826239B
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08262393: @ 0x08262393
 .globl EventScript_RepelWoreOff
 EventScript_RepelWoreOff: @ 0x08262393
 	loadword 0x00, FieldScriptText_26239C
@@ -197,7 +196,6 @@ SafariZone_EventScript_Exit: @ 0x082623BB
 	.byte 0x27, 0x02
 	@ analyzed canonical ROM range 0x082623CD-0x082623E7
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082623CD: @ 0x082623CD
 .globl SafariZone_EventScript_RetirePrompt
 SafariZone_EventScript_RetirePrompt: @ 0x082623CD
 	lockall
@@ -207,12 +205,10 @@ SafariZone_EventScript_RetirePrompt: @ 0x082623CD
 	goto_if 0x01, SafariZone_EventScript_Retire
 	releaseall
 	end
-EventScript_082623E3: @ 0x082623E3
 SafariZone_EventScript_Retire: @ 0x082623E3
 	goto SafariZone_EventScript_Exit
 	@ analyzed canonical ROM range 0x082623E8-0x082623F8
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082623E8: @ 0x082623E8
 .globl SafariZone_EventScript_TimesUp
 SafariZone_EventScript_TimesUp: @ 0x082623E8
 	lockall
@@ -224,7 +220,6 @@ SafariZone_EventScript_TimesUp: @ 0x082623E8
 	goto SafariZone_EventScript_Exit
 	@ analyzed canonical ROM range 0x082623F9-0x08262409
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082623F9: @ 0x082623F9
 .globl SafariZone_EventScript_OutOfBalls
 SafariZone_EventScript_OutOfBalls: @ 0x082623F9
 	lockall

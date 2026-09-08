@@ -78,7 +78,6 @@ RustboroCity_CuttersHouse_EventScript_Cutter: @ 0x08203D7D
 	callstd 0x04
 	release
 	end
-EventScript_08203DA9: @ 0x08203DA9
 RustboroCity_CuttersHouse_EventScript_ExplainCut: @ 0x08203DA9
 	loadword 0x00, RustboroCity_CuttersHouse_Text_ExplainCut
 	callstd 0x04

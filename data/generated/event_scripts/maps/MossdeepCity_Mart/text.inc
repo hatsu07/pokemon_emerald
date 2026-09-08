@@ -52,13 +52,11 @@ MossdeepCity_House3_EventScript_SuperRodFisherman: @ 0x0820C6FB
 	callstd 0x04
 	release
 	end
-EventScript_0820C73A: @ 0x0820C73A
 MossdeepCity_House3_EventScript_ReceivedSuperRod: @ 0x0820C73A
 	loadword 0x00, MossdeepCity_House3_Text_GoAfterSeafloorPokemon
 	callstd 0x04
 	release
 	end
-EventScript_0820C744: @ 0x0820C744
 MossdeepCity_House3_EventScript_DeclineSuperRod: @ 0x0820C744
 	loadword 0x00, MossdeepCity_House3_Text_DontYouLikeToFish
 	callstd 0x04

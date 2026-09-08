@@ -85,12 +85,10 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner: @ 0x08205888
 	goto_if 0x01, LilycoveCity_CoveLilyMotel_2F_EventScript_AllHoennMonsFanfare
 	release
 	end
-EventScript_082058AE: @ 0x082058AE
 LilycoveCity_CoveLilyMotel_2F_EventScript_ShowMeCompletedDex: @ 0x082058AE
 	loadword 0x00, LilycoveCity_CoveLilyMotel_2F_Text_ShowMeCompletedDex
 	callstd 0x04
 	return
-EventScript_082058B7: @ 0x082058B7
 LilycoveCity_CoveLilyMotel_2F_EventScript_AllHoennMonsFanfare: @ 0x082058B7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.

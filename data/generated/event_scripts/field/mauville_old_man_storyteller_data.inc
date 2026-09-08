@@ -44,7 +44,6 @@ FieldScriptText_2563A5: @ 0x082563A5
 	.endif
 	@ analyzed canonical ROM range 0x082563C4-0x0825645B
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082563C4: @ 0x082563C4
 MauvilleCity_PokemonCenter_1F_EventScript_Giddy: @ 0x082563C4
 	lock
 	faceplayer
@@ -96,7 +95,6 @@ MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale: @ 0x08256427
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, MauvilleCity_PokemonCenter_1F_EventScript_TryTellNewTale
 	end
-EventScript_08256448: @ 0x08256448
 MauvilleCity_PokemonCenter_1F_EventScript_DeclineGiddy: @ 0x08256448
 	loadword 0x00, FieldScriptText_25638A
 	callstd 0x04
