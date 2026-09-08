@@ -174,15 +174,21 @@
 
 ```sh
 # 日本版ROMを baserom.gba として配置したうえで
-# system の arm-none-eabi-* と /opt の agbcc/build-tools を使用
-cmake -S . -B build
-cmake --build build --target pokeemerald_jp -j4
-cmake --build build --target compare -j4
+# このワークスペースでは Docker 上のビルド環境を使う
+docker run --rm \
+  -v "$PWD:$PWD" \
+  -w "$PWD" \
+  pokeemerald-jp-build-opt-tools-check \
+  sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
 ```
 
 成果物: `build/pokeemerald_jp.gba`
 
-Docker で同じビルド環境を使う場合:
+ホスト上の `cmake --build` は Codex 検証では使用しません。`gbafix` など
+必要な GBA tools がホスト PATH にない場合があるため、ROM 一致確認は Docker
+上で行います。
+
+Docker イメージを作成する場合:
 
 ```sh
 docker build \
