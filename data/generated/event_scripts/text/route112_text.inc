@@ -48,15 +48,15 @@ Route112_Text_NotEasyToGetBackToLavaridge: @ 0x081EB0B0
 	.if (. - Route112_Text_NotEasyToGetBackToLavaridge) < 0x3c
 	.space 0x3c - (. - Route112_Text_NotEasyToGetBackToLavaridge)
 	.endif
-	@ field-script:0x1EAF2C FieldScriptText_1EB0EC
-	.globl FieldScriptText_1EB0EC
-FieldScriptText_1EB0EC: @ 0x081EB0EC
+	@ field-script:0x1EAF2C Route112_Text_MtChimneyCableCarSign
+	.globl Route112_Text_MtChimneyCableCarSign
+Route112_Text_MtChimneyCableCarSign: @ 0x081EB0EC
 	.string "「えんとつやま　ロープウェイ　のりば」\n{ESCAPE}{0x00}　このさき　すぐ！{EOS}"
-	.if (. - FieldScriptText_1EB0EC) > 0x21
-	.error "FieldScriptText_1EB0EC may not grow beyond its original slot"
+	.if (. - Route112_Text_MtChimneyCableCarSign) > 0x21
+	.error "Route112_Text_MtChimneyCableCarSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EB0EC) < 0x21
-	.space 0x21 - (. - FieldScriptText_1EB0EC)
+	.if (. - Route112_Text_MtChimneyCableCarSign) < 0x21
+	.space 0x21 - (. - Route112_Text_MtChimneyCableCarSign)
 	.endif
 	@ data/maps/Route112/scripts.inc:134 Route112_Text_MtChimneySign
 	.globl Route112_Text_MtChimneySign
@@ -68,13 +68,13 @@ Route112_Text_MtChimneySign: @ 0x081EB10D
 	.if (. - Route112_Text_MtChimneySign) < 0x2d
 	.space 0x2d - (. - Route112_Text_MtChimneySign)
 	.endif
-	@ field-script:0x1EAF3E FieldScriptText_1EB13A
+	@ field-script:0x1EAF3E Route112_Text_RouteSignLavaridge
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EB13A
-FieldScriptText_1EB13A: @ 0x081EB13A
+	.globl Route112_Text_RouteSignLavaridge
+Route112_Text_RouteSignLavaridge: @ 0x081EB13A
 	.string "ここは　112ばん　どうろ\n{ESCAPE}{0x02}　フエンタウン{EOS}"
-	.if (. - FieldScriptText_1EB13A) != 0x19
-	.error "FieldScriptText_1EB13A must retain its original byte length"
+	.if (. - Route112_Text_RouteSignLavaridge) != 0x19
+	.error "Route112_Text_RouteSignLavaridge must retain its original byte length"
 	.endif
 	@ Embedded ROM bytes: file offset 0x1EB153, size 0x208
 	@ semanticized-mass: resolved embedded ROM pointers
@@ -93,7 +93,7 @@ Route113_EventScript_NinjaBoy: @ 0x081EB193
 	.globl Route113_EventScript_RouteSign111
 Route113_EventScript_RouteSign111: @ 0x081EB19C
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_1EB3CC @ ROM pointer 0x081EB3CC
+	.4byte Route113_Text_RouteSign111 @ ROM pointer 0x081EB3CC
 	.byte 0x09, 0x03, 0x02
 	.globl Route113_EventScript_RouteSignFallarbor
 Route113_EventScript_RouteSignFallarbor: @ 0x081EB1A5

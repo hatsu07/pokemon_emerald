@@ -28,23 +28,23 @@ Route123_Text_CheckTreesWithMyGrassMon: @ 0x081EE722
 	.if (. - Route123_Text_CheckTreesWithMyGrassMon) < 0x31
 	.space 0x31 - (. - Route123_Text_CheckTreesWithMyGrassMon)
 	.endif
-	@ field-script:0x1EE43B FieldScriptText_1EE753
+	@ field-script:0x1EE43B Route123_Text_RouteSign
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EE753
-FieldScriptText_1EE753: @ 0x081EE753
+	.globl Route123_Text_RouteSign
+Route123_Text_RouteSign: @ 0x081EE753
 	.string "{ESCAPE}{0x03}　123ばん　どうろ\n{ESCAPE}{0x02}　118ばん　どうろ{EOS}"
-	.if (. - FieldScriptText_1EE753) != 0x1c
-	.error "FieldScriptText_1EE753 must retain its original byte length"
+	.if (. - Route123_Text_RouteSign) != 0x1c
+	.error "Route123_Text_RouteSign must retain its original byte length"
 	.endif
-	@ field-script:0x1EE444 FieldScriptText_1EE76F
-	.globl FieldScriptText_1EE76F
-FieldScriptText_1EE76F: @ 0x081EE76F
+	@ field-script:0x1EE444 Route123_Text_RouteSignMtPyre
+	.globl Route123_Text_RouteSignMtPyre
+Route123_Text_RouteSignMtPyre: @ 0x081EE76F
 	.string "{ESCAPE}{0x00}……　おくりびやま\nこころ　よわきもの　ちかよる　べからず{EOS}"
-	.if (. - FieldScriptText_1EE76F) > 0x21
-	.error "FieldScriptText_1EE76F may not grow beyond its original slot"
+	.if (. - Route123_Text_RouteSignMtPyre) > 0x21
+	.error "Route123_Text_RouteSignMtPyre may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EE76F) < 0x21
-	.space 0x21 - (. - FieldScriptText_1EE76F)
+	.if (. - Route123_Text_RouteSignMtPyre) < 0x21
+	.space 0x21 - (. - Route123_Text_RouteSignMtPyre)
 	.endif
 	@ data/maps/Route123/scripts.inc:196 Route123_Text_BerryMastersHouse
 	.globl Route123_Text_BerryMastersHouse

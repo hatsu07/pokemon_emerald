@@ -43,21 +43,21 @@ Route102_Text_CatchWholeBunchOfPokemon: @ 0x081E6A13
 	.if (. - Route102_Text_CatchWholeBunchOfPokemon) < 0x14
 	.space 0x14 - (. - Route102_Text_CatchWholeBunchOfPokemon)
 	.endif
-	@ field-script:0x1E6830 FieldScriptText_1E6A27
+	@ field-script:0x1E6830 Route102_Text_RouteSignOldale
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E6A27
-FieldScriptText_1E6A27: @ 0x081E6A27
+	.globl Route102_Text_RouteSignOldale
+Route102_Text_RouteSignOldale: @ 0x081E6A27
 	.string "ここは　102ばん　どうろ\n{ESCAPE}{0x03}　コトキタウン{EOS}"
-	.if (. - FieldScriptText_1E6A27) != 0x19
-	.error "FieldScriptText_1E6A27 must retain its original byte length"
+	.if (. - Route102_Text_RouteSignOldale) != 0x19
+	.error "Route102_Text_RouteSignOldale must retain its original byte length"
 	.endif
-	@ field-script:0x1E6839 FieldScriptText_1E6A40
+	@ field-script:0x1E6839 Route102_Text_RouteSignPetalburg
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E6A40
-FieldScriptText_1E6A40: @ 0x081E6A40
+	.globl Route102_Text_RouteSignPetalburg
+Route102_Text_RouteSignPetalburg: @ 0x081E6A40
 	.string "ここは　102ばん　どうろ\n{ESCAPE}{0x02}　トウカシティ{EOS}"
-	.if (. - FieldScriptText_1E6A40) != 0x19
-	.error "FieldScriptText_1E6A40 must retain its original byte length"
+	.if (. - Route102_Text_RouteSignPetalburg) != 0x19
+	.error "Route102_Text_RouteSignPetalburg must retain its original byte length"
 	.endif
 	@ Embedded ROM bytes: file offset 0x1E6A59, size 0x418
 	@ semanticized-mass: resolved embedded ROM pointers

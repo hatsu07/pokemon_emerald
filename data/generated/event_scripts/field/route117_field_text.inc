@@ -89,7 +89,7 @@ Route118_EventScript_RouteSignMauville: @ 0x081EC8A9
 	.globl Route118_EventScript_RouteSign119
 Route118_EventScript_RouteSign119: @ 0x081EC8B2
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_1ECCC9 @ ROM pointer 0x081ECCC9
+	.4byte Route118_Text_RouteSign119 @ ROM pointer 0x081ECCC9
 	.byte 0x09, 0x03, 0x02
 	.globl Route118_EventScript_StevenTrigger0
 Route118_EventScript_StevenTrigger0: @ 0x081EC8BB

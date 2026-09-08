@@ -1,35 +1,35 @@
-	@ field-script:0x21A7F8 FieldScriptText_21A8F1
-	.globl FieldScriptText_21A8F1
-FieldScriptText_21A8F1: @ 0x0821A8F1
+	@ field-script:0x21A7F8 NewMauville_Inside_Text_GeneratorRadiatingHeat
+	.globl NewMauville_Inside_Text_GeneratorRadiatingHeat
+NewMauville_Inside_Text_GeneratorRadiatingHeat: @ 0x0821A8F1
 	.string "はつでんそうちに　ちかづいた　だけで\nねっきが　つたわってくる！\pはやく　とめたほうが　よさそうだ"
 	.byte EOS
-	.if (. - FieldScriptText_21A8F1) > 0x32
-	.error "FieldScriptText_21A8F1 may not grow beyond its original slot"
+	.if (. - NewMauville_Inside_Text_GeneratorRadiatingHeat) > 0x32
+	.error "NewMauville_Inside_Text_GeneratorRadiatingHeat may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21A8F1) < 0x32
-	.space 0x32 - (. - FieldScriptText_21A8F1)
+	.if (. - NewMauville_Inside_Text_GeneratorRadiatingHeat) < 0x32
+	.space 0x32 - (. - NewMauville_Inside_Text_GeneratorRadiatingHeat)
 	.endif
-	@ field-script:0x21A802 FieldScriptText_21A923
-	.globl FieldScriptText_21A923
-FieldScriptText_21A923: @ 0x0821A923
+	@ field-script:0x21A802 NewMauville_Inside_Text_GeneratorQuietedDown
+	.globl NewMauville_Inside_Text_GeneratorQuietedDown
+NewMauville_Inside_Text_GeneratorQuietedDown: @ 0x0821A923
 	.string "はつでんそうちは　しずかに　なった"
 	.byte EOS
-	.if (. - FieldScriptText_21A923) > 0x12
-	.error "FieldScriptText_21A923 may not grow beyond its original slot"
+	.if (. - NewMauville_Inside_Text_GeneratorQuietedDown) > 0x12
+	.error "NewMauville_Inside_Text_GeneratorQuietedDown may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21A923) < 0x12
-	.space 0x12 - (. - FieldScriptText_21A923)
+	.if (. - NewMauville_Inside_Text_GeneratorQuietedDown) < 0x12
+	.space 0x12 - (. - NewMauville_Inside_Text_GeneratorQuietedDown)
 	.endif
-	@ field-script:0x21A783 FieldScriptText_21A935
-	.globl FieldScriptText_21A935
-FieldScriptText_21A935: @ 0x0821A935
+	@ field-script:0x21A783 NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped
+	.globl NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped
+NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped: @ 0x0821A935
 	.string "{0xFD}{0x01}は\nスイッチを　ふんだ！\p……ポチッとな！\p……　……　……\n……　……　……\pはつでんそうち　は\nとまった　ようだ"
 	.byte EOS
-	.if (. - FieldScriptText_21A935) > 0x3d
-	.error "FieldScriptText_21A935 may not grow beyond its original slot"
+	.if (. - NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped) > 0x3d
+	.error "NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21A935) < 0x3d
-	.space 0x3d - (. - FieldScriptText_21A935)
+	.if (. - NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped) < 0x3d
+	.space 0x3d - (. - NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped)
 	.endif
 	@ Embedded ROM bytes: file offset 0x21A972, size 0x2B
 	@ semanticized-mass: resolved embedded ROM pointers

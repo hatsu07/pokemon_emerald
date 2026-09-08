@@ -66,21 +66,21 @@ Route118_Text_CanCrossRiversWithSurf: @ 0x081ECC68
 	.if (. - Route118_Text_CanCrossRiversWithSurf) < 0x47
 	.space 0x47 - (. - Route118_Text_CanCrossRiversWithSurf)
 	.endif
-	@ field-script:0x1EC8AB FieldScriptText_1ECCAF
+	@ field-script:0x1EC8AB Route118_Text_RouteSignMauville
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1ECCAF
-FieldScriptText_1ECCAF: @ 0x081ECCAF
+	.globl Route118_Text_RouteSignMauville
+Route118_Text_RouteSignMauville: @ 0x081ECCAF
 	.string "ここは　118ばん　どうろ\n{ESCAPE}{0x02}　キンセツシティ{EOS}"
-	.if (. - FieldScriptText_1ECCAF) != 0x1a
-	.error "FieldScriptText_1ECCAF must retain its original byte length"
+	.if (. - Route118_Text_RouteSignMauville) != 0x1a
+	.error "Route118_Text_RouteSignMauville must retain its original byte length"
 	.endif
-	@ field-script:0x1EC8B4 FieldScriptText_1ECCC9
+	@ field-script:0x1EC8B4 Route118_Text_RouteSign119
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1ECCC9
-FieldScriptText_1ECCC9: @ 0x081ECCC9
+	.globl Route118_Text_RouteSign119
+Route118_Text_RouteSign119: @ 0x081ECCC9
 	.string "ここは　118ばん　どうろ\n{ESCAPE}{0x00}　119ばん　どうろ{EOS}"
-	.if (. - FieldScriptText_1ECCC9) != 0x1c
-	.error "FieldScriptText_1ECCC9 must retain its original byte length"
+	.if (. - Route118_Text_RouteSign119) != 0x1c
+	.error "Route118_Text_RouteSign119 must retain its original byte length"
 	.endif
 	@ Embedded ROM bytes: file offset 0x1ECCE5, size 0x5D9
 	@ semanticized-mass: resolved embedded ROM pointers

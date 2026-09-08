@@ -1,28 +1,28 @@
-	@ field-script:0x1EB859 FieldScriptText_1EBA39
-	.globl FieldScriptText_1EBA39
-FieldScriptText_1EBA39: @ 0x081EBA39
+	@ field-script:0x1EB859 Route115_Text_NeverKnowWhenCavePokemonWillAppear
+	.globl Route115_Text_NeverKnowWhenCavePokemonWillAppear
+Route115_Text_NeverKnowWhenCavePokemonWillAppear: @ 0x081EBA39
 	.string "どうくつの　なかって\nくさむらの　ある　どうろと　ちがって\lいつ　ポケモンが　とびだして　くるのか\lわからないから　ドキドキ　しちゃうわ{EOS}"
-	.if (. - FieldScriptText_1EBA39) > 0x45
-	.error "FieldScriptText_1EBA39 may not grow beyond its original slot"
+	.if (. - Route115_Text_NeverKnowWhenCavePokemonWillAppear) > 0x45
+	.error "Route115_Text_NeverKnowWhenCavePokemonWillAppear may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_1EBA39) < 0x45
-	.space 0x45 - (. - FieldScriptText_1EBA39)
+	.if (. - Route115_Text_NeverKnowWhenCavePokemonWillAppear) < 0x45
+	.space 0x45 - (. - Route115_Text_NeverKnowWhenCavePokemonWillAppear)
 	.endif
-	@ field-script:0x1EB862 FieldScriptText_1EBA7E
+	@ field-script:0x1EB862 Route115_Text_RouteSignRustboro
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EBA7E
-FieldScriptText_1EBA7E: @ 0x081EBA7E
+	.globl Route115_Text_RouteSignRustboro
+Route115_Text_RouteSignRustboro: @ 0x081EBA7E
 	.string "ここは　115ばん　どうろ\n{ESCAPE}{0x01}　カナズミシティ{EOS}"
-	.if (. - FieldScriptText_1EBA7E) != 0x1a
-	.error "FieldScriptText_1EBA7E must retain its original byte length"
+	.if (. - Route115_Text_RouteSignRustboro) != 0x1a
+	.error "Route115_Text_RouteSignRustboro must retain its original byte length"
 	.endif
-	@ field-script:0x1EB86B FieldScriptText_1EBA98
+	@ field-script:0x1EB86B Route115_Text_MeteorFallsSign
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EBA98
-FieldScriptText_1EBA98: @ 0x081EBA98
+	.globl Route115_Text_MeteorFallsSign
+Route115_Text_MeteorFallsSign: @ 0x081EBA98
 	.string "ここは　りゅうせいのたき\nとおりぬけると　ハジツゲタウン{EOS}"
-	.if (. - FieldScriptText_1EBA98) != 0x1d
-	.error "FieldScriptText_1EBA98 must retain its original byte length"
+	.if (. - Route115_Text_MeteorFallsSign) != 0x1d
+	.error "Route115_Text_MeteorFallsSign must retain its original byte length"
 	.endif
 	@ Embedded ROM bytes: file offset 0x1EBAB5, size 0x491
 	@ semanticized-mass: resolved embedded ROM pointers

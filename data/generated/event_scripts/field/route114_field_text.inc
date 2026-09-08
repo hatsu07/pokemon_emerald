@@ -68,7 +68,7 @@ Route114_Text_LanettesHouse: @ 0x081EB7FA
 	.globl Route115_EventScript_Woman
 Route115_EventScript_Woman: @ 0x081EB857
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_1EBA39 @ ROM pointer 0x081EBA39
+	.4byte Route115_Text_NeverKnowWhenCavePokemonWillAppear @ ROM pointer 0x081EBA39
 	.byte 0x09, 0x02, 0x02
 	.globl Route115_EventScript_RouteSignRustboro
 Route115_EventScript_RouteSignRustboro: @ 0x081EB860

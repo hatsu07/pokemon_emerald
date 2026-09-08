@@ -18,21 +18,21 @@ Route113_Text_FunWalkingThroughAsh: @ 0x081EB397
 	.if (. - Route113_Text_FunWalkingThroughAsh) < 0x35
 	.space 0x35 - (. - Route113_Text_FunWalkingThroughAsh)
 	.endif
-	@ field-script:0x1EB19E FieldScriptText_1EB3CC
+	@ field-script:0x1EB19E Route113_Text_RouteSign111
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EB3CC
-FieldScriptText_1EB3CC: @ 0x081EB3CC
+	.globl Route113_Text_RouteSign111
+Route113_Text_RouteSign111: @ 0x081EB3CC
 	.string "ここは　113ばん　どうろ\n{ESCAPE}{0x03}　111ばん　どうろ{EOS}"
-	.if (. - FieldScriptText_1EB3CC) != 0x1c
-	.error "FieldScriptText_1EB3CC must retain its original byte length"
+	.if (. - Route113_Text_RouteSign111) != 0x1c
+	.error "Route113_Text_RouteSign111 must retain its original byte length"
 	.endif
-	@ field-script:0x1EB1A7 FieldScriptText_1EB3E8
+	@ field-script:0x1EB1A7 Route113_Text_RouteSignFallarbor
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1EB3E8
-FieldScriptText_1EB3E8: @ 0x081EB3E8
+	.globl Route113_Text_RouteSignFallarbor
+Route113_Text_RouteSignFallarbor: @ 0x081EB3E8
 	.string "ここは　113ばん　どうろ\n{ESCAPE}{0x02}　ハジツゲタウン{EOS}"
-	.if (. - FieldScriptText_1EB3E8) != 0x1a
-	.error "FieldScriptText_1EB3E8 must retain its original byte length"
+	.if (. - Route113_Text_RouteSignFallarbor) != 0x1a
+	.error "Route113_Text_RouteSignFallarbor must retain its original byte length"
 	.endif
 	@ data/maps/Route113/scripts.inc:156 Route113_Text_TrainerTipsRegisterKeyItems
 	.globl Route113_Text_TrainerTipsRegisterKeyItems

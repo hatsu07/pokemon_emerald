@@ -98,21 +98,21 @@ Route104_Text_MrBrineysCottage: @ 0x081E7D58
 	.if (. - Route104_Text_MrBrineysCottage) < 0xd
 	.space 0xd - (. - Route104_Text_MrBrineysCottage)
 	.endif
-	@ field-script:0x1E751F FieldScriptText_1E7D65
+	@ field-script:0x1E751F Route104_Text_RouteSignPetalburg
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E7D65
-FieldScriptText_1E7D65: @ 0x081E7D65
+	.globl Route104_Text_RouteSignPetalburg
+Route104_Text_RouteSignPetalburg: @ 0x081E7D65
 	.string "ここは　104ばん　どうろ\n{ESCAPE}{0x03}　トウカシティ{EOS}"
-	.if (. - FieldScriptText_1E7D65) != 0x19
-	.error "FieldScriptText_1E7D65 must retain its original byte length"
+	.if (. - Route104_Text_RouteSignPetalburg) != 0x19
+	.error "Route104_Text_RouteSignPetalburg must retain its original byte length"
 	.endif
-	@ field-script:0x1E7528 FieldScriptText_1E7D7E
+	@ field-script:0x1E7528 Route104_Text_RouteSignRustboro
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_1E7D7E
-FieldScriptText_1E7D7E: @ 0x081E7D7E
+	.globl Route104_Text_RouteSignRustboro
+Route104_Text_RouteSignRustboro: @ 0x081E7D7E
 	.string "ここは　104ばん　どうろ\n{ESCAPE}{0x00}　カナズミシティ{EOS}"
-	.if (. - FieldScriptText_1E7D7E) != 0x1a
-	.error "FieldScriptText_1E7D7E must retain its original byte length"
+	.if (. - Route104_Text_RouteSignRustboro) != 0x1a
+	.error "Route104_Text_RouteSignRustboro must retain its original byte length"
 	.endif
 	@ data/maps/Route104/scripts.inc:1063 Route104_Text_PrettyPetalFlowShop
 	.globl Route104_Text_PrettyPetalFlowShop

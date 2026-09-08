@@ -187,7 +187,7 @@ Route112_EventScript_MagmaGrunts: @ 0x081EAE9B
 	.globl Route112_EventScript_MtChimneyCableCarSign
 Route112_EventScript_MtChimneyCableCarSign: @ 0x081EAF2A
 	.byte 0x0F, 0x00
-	.4byte FieldScriptText_1EB0EC @ ROM pointer 0x081EB0EC
+	.4byte Route112_Text_MtChimneyCableCarSign @ ROM pointer 0x081EB0EC
 	.byte 0x09, 0x03, 0x02
 	.globl Route112_EventScript_MtChimneySign
 Route112_EventScript_MtChimneySign: @ 0x081EAF33

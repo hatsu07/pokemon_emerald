@@ -33,45 +33,45 @@ MtChimney_CableCarStation_Text_RideAnotherTime_Copy_Rom_212112: @ 0x08212112
 	.byte 0xE0, 0x30, 0x24, 0x08, 0x29, 0x05, 0x01, 0x6C, 0x02, 0x0F, 0x00, 0xF9, 0x21, 0x21, 0x08, 0x09
 	.byte 0x04, 0x6C, 0x02, 0x0F, 0x00, 0x29, 0x22, 0x21, 0x08, 0x09, 0x03, 0x02, 0x0F, 0x00, 0x4D, 0x22
 	.byte 0x21, 0x08, 0x09, 0x03, 0x02
-	@ field-script:0x212143 FieldScriptText_212181
-	.globl FieldScriptText_212181
-FieldScriptText_212181: @ 0x08212181
+	@ field-script:0x212143 Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother
+	.globl Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother
+Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother: @ 0x08212181
 	.string "ぼくの　にいちゃん　かせきマニア……\nかせき　だいすき　ナイスガイ　さ……\pちなみに　あなを　ほるのも　だいすきで……\nこの　あなも　じぶんで　ほったんだ……\pこれを　あげるから……\nきみも　にいちゃん　みたいに\lあなを　ほってみなよ……{EOS}"
-	.if (. - FieldScriptText_212181) > 0x78
-	.error "FieldScriptText_212181 may not grow beyond its original slot"
+	.if (. - Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother) > 0x78
+	.error "Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_212181) < 0x78
-	.space 0x78 - (. - FieldScriptText_212181)
+	.if (. - Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother) < 0x78
+	.space 0x78 - (. - Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother)
 	.endif
-	@ field-script:0x212167 FieldScriptText_2121F9
-	.globl FieldScriptText_2121F9
-FieldScriptText_2121F9: @ 0x082121F9
+	@ field-script:0x212167 Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance
+	.globl Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance
+Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance: @ 0x082121F9
 	.string "ちなみに　ポケモンが　あなをほると\nどうくつの　いりぐち　まで\lいっしゅんで　もどれるんだ……{EOS}"
-	.if (. - FieldScriptText_2121F9) > 0x30
-	.error "FieldScriptText_2121F9 may not grow beyond its original slot"
+	.if (. - Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance) > 0x30
+	.error "Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2121F9) < 0x30
-	.space 0x30 - (. - FieldScriptText_2121F9)
+	.if (. - Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance) < 0x30
+	.space 0x30 - (. - Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance)
 	.endif
-	@ field-script:0x212171 FieldScriptText_212229
-	.globl FieldScriptText_212229
-FieldScriptText_212229: @ 0x08212229
+	@ field-script:0x212171 Route114_FossilManiacsHouse_Text_RocksFillDisplayCase
+	.globl Route114_FossilManiacsHouse_Text_RocksFillDisplayCase
+Route114_FossilManiacsHouse_Text_RocksFillDisplayCase: @ 0x08212229
 	.string "ケースのなかに　かわった　かたちの　いしが\nいくつも　かざってある……{EOS}"
-	.if (. - FieldScriptText_212229) > 0x24
-	.error "FieldScriptText_212229 may not grow beyond its original slot"
+	.if (. - Route114_FossilManiacsHouse_Text_RocksFillDisplayCase) > 0x24
+	.error "Route114_FossilManiacsHouse_Text_RocksFillDisplayCase may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_212229) < 0x24
-	.space 0x24 - (. - FieldScriptText_212229)
+	.if (. - Route114_FossilManiacsHouse_Text_RocksFillDisplayCase) < 0x24
+	.space 0x24 - (. - Route114_FossilManiacsHouse_Text_RocksFillDisplayCase)
 	.endif
-	@ field-script:0x21217A FieldScriptText_21224D
-	.globl FieldScriptText_21224D
-FieldScriptText_21224D: @ 0x0821224D
+	@ field-script:0x21217A Route114_FossilManiacsHouse_Text_CrammedWithBooks
+	.globl Route114_FossilManiacsHouse_Text_CrammedWithBooks
+Route114_FossilManiacsHouse_Text_CrammedWithBooks: @ 0x0821224D
 	.string "『ちそうが　できるまで』\n『あめ　ふって　じめん　かたまる』\l『いしと　つちと　がんせきと』\pたくさんの　ほんが　ならんでる！{EOS}"
-	.if (. - FieldScriptText_21224D) > 0x40
-	.error "FieldScriptText_21224D may not grow beyond its original slot"
+	.if (. - Route114_FossilManiacsHouse_Text_CrammedWithBooks) > 0x40
+	.error "Route114_FossilManiacsHouse_Text_CrammedWithBooks may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21224D) < 0x40
-	.space 0x40 - (. - FieldScriptText_21224D)
+	.if (. - Route114_FossilManiacsHouse_Text_CrammedWithBooks) < 0x40
+	.space 0x40 - (. - Route114_FossilManiacsHouse_Text_CrammedWithBooks)
 	.endif
 	@ Embedded ROM bytes: file offset 0x21228D, size 0xA8
 	.byte 0x03, 0x98, 0x22, 0x21, 0x08, 0x01, 0xAE, 0x22, 0x21, 0x08, 0x00, 0x2B, 0x64, 0x08, 0x07, 0x01

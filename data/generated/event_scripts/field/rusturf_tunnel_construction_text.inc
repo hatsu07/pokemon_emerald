@@ -1,42 +1,42 @@
-	@ field-script:0x21282C FieldScriptText_21285B
-	.globl FieldScriptText_21285B
-FieldScriptText_21285B: @ 0x0821285B
+	@ field-script:0x21282C Route116_TunnelersRestHouse_Text_WeHadToStopBoring
+	.globl Route116_TunnelersRestHouse_Text_WeHadToStopBoring
+Route116_TunnelersRestHouse_Text_WeHadToStopBoring: @ 0x0821285B
 	.string "あの　カナシダトンネル……\pはじめは　たくさんの　にんげんと\nさいしんの　キカイで　ほりすすんでいた\pだが　そのまま　ほりすすむと\nあたりの　ポケモンに\lあくえいきょうを　あたえる　らしくてね\pで　おれら　どうしようもなく\nここで　ぼんやりと　しているわけさ{EOS}"
-	.if (. - FieldScriptText_21285B) > 0x82
-	.error "FieldScriptText_21285B may not grow beyond its original slot"
+	.if (. - Route116_TunnelersRestHouse_Text_WeHadToStopBoring) > 0x82
+	.error "Route116_TunnelersRestHouse_Text_WeHadToStopBoring may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21285B) < 0x82
-	.space 0x82 - (. - FieldScriptText_21285B)
+	.if (. - Route116_TunnelersRestHouse_Text_WeHadToStopBoring) < 0x82
+	.space 0x82 - (. - Route116_TunnelersRestHouse_Text_WeHadToStopBoring)
 	.endif
-	@ field-script:0x212835 FieldScriptText_2128DD
-	.globl FieldScriptText_2128DD
-FieldScriptText_2128DD: @ 0x082128DD
+	@ field-script:0x212835 Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf
+	.globl Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf
+Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf: @ 0x082128DD
 	.string "どうしても　シダケに　いきたい\nやつが　じぶんの　ちから　だけで\lトンネルを　ほっているよ\pにんげんの　ちからで　すこしずつ　ほれば\nポケモンを　おどろかせなくて　すむし\lまわりの　しぜんにも　わるい　えいきょうを\lあたえないで　すむって　いってな{EOS}"
-	.if (. - FieldScriptText_2128DD) > 0x7d
-	.error "FieldScriptText_2128DD may not grow beyond its original slot"
+	.if (. - Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf) > 0x7d
+	.error "Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2128DD) < 0x7d
-	.space 0x7d - (. - FieldScriptText_2128DD)
+	.if (. - Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf) < 0x7d
+	.space 0x7d - (. - Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf)
 	.endif
-	@ field-script:0x212849 FieldScriptText_21295A
-	.globl FieldScriptText_21295A
-FieldScriptText_21295A: @ 0x0821295A
+	@ field-script:0x212849 Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel
+	.globl Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel
+Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel: @ 0x0821295A
 	.string "トンネルを　つかわずに　ここから\nシダケに　いくなら　うみを　わたり\lムロから　カイナ　そして\lキンセツを　とおって　いくしか　ないな！{EOS}"
-	.if (. - FieldScriptText_21295A) > 0x45
-	.error "FieldScriptText_21295A may not grow beyond its original slot"
+	.if (. - Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel) > 0x45
+	.error "Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21295A) < 0x45
-	.space 0x45 - (. - FieldScriptText_21295A)
+	.if (. - Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel) < 0x45
+	.space 0x45 - (. - Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel)
 	.endif
-	@ field-script:0x212853 FieldScriptText_21299F
-	.globl FieldScriptText_21299F
-FieldScriptText_21299F: @ 0x0821299F
+	@ field-script:0x212853 Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough
+	.globl Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough
+Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough: @ 0x0821299F
 	.string "なんでも　シダケ　までの\nトンネルが　つうじた　らしいぞ！\pねがい　つづければ\nいつかは　かなう　って　ことなんだな！{EOS}"
-	.if (. - FieldScriptText_21299F) > 0x3c
-	.error "FieldScriptText_21299F may not grow beyond its original slot"
+	.if (. - Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough) > 0x3c
+	.error "Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_21299F) < 0x3c
-	.space 0x3c - (. - FieldScriptText_21299F)
+	.if (. - Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough) < 0x3c
+	.space 0x3c - (. - Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough)
 	.endif
 	@ Embedded ROM bytes: file offset 0x2129DB, size 0x396
 	@ semanticized-mass: resolved embedded ROM pointers
