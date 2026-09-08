@@ -4,128 +4,128 @@
 	.string "ねびキくて　　　あ　　　みびキくは　　　あ　　　やびキく　　　　あ　　　るびキくと　　　あ　　　ぁびキくあ　　　あ　　　ぉびキくい　　　あ　　　がびキくう　　　あ　　　ざびキくえ　　　あ　　　だびキくお　　　あ　　　どびキくか　　　あ　　　ぼびキくき　　　あ　　　ぽびキくく　　　あ　　　オびキくけ　　　あ　　　サびキくこ　　　あ　　　タびキくさ　　　あ　　　ナびキくし　　　あ　　　ヘびキくな　　　あ　　　ユびキくに　　　あ　　　ルびキくす　　　あ　　　ヲびキくせ　　　　　　　ィびキくそ　　　　　　　ュびキくた　　　あ　　　グびキくぬ　　　　　　　ズびキくね　　　　　　　ヂびキくち　　　　　　　バびキくの　　　　　　　ボびキくつ　　　あ　　　あく"
 	.byte EOS
 	@ src/data/abilities.h:14 abilities_line_14 (+1 aliases)
-	.globl gText_Rom_5748E7
-gText_Rom_5748E7: @ 0x085748E7
+	.globl gAbilityTextJP_STENCH
+gAbilityTextJP_STENCH: @ 0x085748E7
 	.string "あくしゅう{EOS}"
-	.if (. - gText_Rom_5748E7) > 0x6
-	.error "gText_Rom_5748E7 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_STENCH) > 0x6
+	.error "gAbilityTextJP_STENCH may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5748E7) < 0x6
-	.space 0x6 - (. - gText_Rom_5748E7)
+	.if (. - gAbilityTextJP_STENCH) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_STENCH)
 	.endif
 
 	@ src/data/abilities.h:363 abilities_line_363 (+1 aliases)
-	.globl gText_Rom_5748ED
-gText_Rom_5748ED: @ 0x085748ED
+	.globl gAbilityTextJP_THICK_FAT
+gAbilityTextJP_THICK_FAT: @ 0x085748ED
 	.string "あついしぼう{EOS}"
-	.if (. - gText_Rom_5748ED) > 0x7
-	.error "gText_Rom_5748ED may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_THICK_FAT) > 0x7
+	.error "gAbilityTextJP_THICK_FAT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5748ED) < 0x7
-	.space 0x7 - (. - gText_Rom_5748ED)
+	.if (. - gAbilityTextJP_THICK_FAT) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_THICK_FAT)
 	.endif
 
 	@ src/data/abilities.h:342 abilities_line_342 (+1 aliases)
-	.globl gText_Rom_5748F4
-gText_Rom_5748F4: @ 0x085748F4
+	.globl gAbilityTextJP_RAIN_DISH
+gAbilityTextJP_RAIN_DISH: @ 0x085748F4
 	.string "あめうけざら{EOS}"
-	.if (. - gText_Rom_5748F4) > 0x7
-	.error "gText_Rom_5748F4 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_RAIN_DISH) > 0x7
+	.error "gAbilityTextJP_RAIN_DISH may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5748F4) < 0x7
-	.space 0x7 - (. - gText_Rom_5748F4)
+	.if (. - gAbilityTextJP_RAIN_DISH) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_RAIN_DISH)
 	.endif
 
 	@ src/data/abilities.h:21 abilities_line_21 (+1 aliases)
-	.globl gText_Rom_5748FB
-gText_Rom_5748FB: @ 0x085748FB
+	.globl gAbilityTextJP_DRIZZLE
+gAbilityTextJP_DRIZZLE: @ 0x085748FB
 	.string "あめふらし{EOS}"
-	.if (. - gText_Rom_5748FB) > 0x6
-	.error "gText_Rom_5748FB may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_DRIZZLE) > 0x6
+	.error "gAbilityTextJP_DRIZZLE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5748FB) < 0x6
-	.space 0x6 - (. - gText_Rom_5748FB)
+	.if (. - gAbilityTextJP_DRIZZLE) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_DRIZZLE)
 	.endif
 
 	@ src/data/abilities.h:540 abilities_line_540 (+1 aliases)
-	.globl gText_Rom_574901
-gText_Rom_574901: @ 0x08574901
+	.globl gAbilityTextJP_ARENA_TRAP
+gAbilityTextJP_ARENA_TRAP: @ 0x08574901
 	.string "ありじごく{EOS}"
-	.if (. - gText_Rom_574901) > 0x6
-	.error "gText_Rom_574901 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_ARENA_TRAP) > 0x6
+	.error "gAbilityTextJP_ARENA_TRAP may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574901) < 0x6
-	.space 0x6 - (. - gText_Rom_574901)
+	.if (. - gAbilityTextJP_ARENA_TRAP) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_ARENA_TRAP)
 	.endif
 
 	@ src/data/abilities.h:175 abilities_line_175 (+1 aliases)
-	.globl gText_Rom_574907
-gText_Rom_574907: @ 0x08574907
+	.globl gAbilityTextJP_INTIMIDATE
+gAbilityTextJP_INTIMIDATE: @ 0x08574907
 	.string "いかく{EOS}"
-	.if (. - gText_Rom_574907) > 0x4
-	.error "gText_Rom_574907 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_INTIMIDATE) > 0x4
+	.error "gAbilityTextJP_INTIMIDATE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574907) < 0x4
-	.space 0x4 - (. - gText_Rom_574907)
+	.if (. - gAbilityTextJP_INTIMIDATE) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_INTIMIDATE)
 	.endif
 
 	@ src/data/abilities.h:526 abilities_line_526 (+1 aliases)
-	.globl gText_Rom_57490B
-gText_Rom_57490B: @ 0x0857490B
+	.globl gAbilityTextJP_ROCK_HEAD
+gAbilityTextJP_ROCK_HEAD: @ 0x0857490B
 	.string "いしあたま{EOS}"
-	.if (. - gText_Rom_57490B) > 0x6
-	.error "gText_Rom_57490B may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_ROCK_HEAD) > 0x6
+	.error "gAbilityTextJP_ROCK_HEAD may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57490B) < 0x6
-	.space 0x6 - (. - gText_Rom_57490B)
+	.if (. - gAbilityTextJP_ROCK_HEAD) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_ROCK_HEAD)
 	.endif
 	@ Decoded text from ROM range: offset=0x574911, size=0x3
 	.string "いろ{EOS}"
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 2
 	@ src/data/abilities.h:43 abilities_line_43 (+1 aliases)
-	.globl gText_Rom_574972
-gText_Rom_574972: @ 0x08574972
+	.globl gAbilityTextJP_STURDY
+gAbilityTextJP_STURDY: @ 0x08574972
 	.string "がんじょう{EOS}"
-	.if (. - gText_Rom_574972) > 0x6
-	.error "gText_Rom_574972 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_STURDY) > 0x6
+	.error "gAbilityTextJP_STURDY may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574972) < 0x6
-	.space 0x6 - (. - gText_Rom_574972)
+	.if (. - gAbilityTextJP_STURDY) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_STURDY)
 	.endif
 
 	@ src/data/abilities.h:167 abilities_line_167 (+1 aliases)
-	.globl gText_Rom_574978
-gText_Rom_574978: @ 0x08574978
+	.globl gAbilityTextJP_SUCTION_CUPS
+gAbilityTextJP_SUCTION_CUPS: @ 0x08574978
 	.string "きゅうばん{EOS}"
-	.if (. - gText_Rom_574978) > 0x6
-	.error "gText_Rom_574978 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SUCTION_CUPS) > 0x6
+	.error "gAbilityTextJP_SUCTION_CUPS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574978) < 0x6
-	.space 0x6 - (. - gText_Rom_574978)
+	.if (. - gAbilityTextJP_SUCTION_CUPS) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_SUCTION_CUPS)
 	.endif
 	@ Decoded text from ROM range: offset=0x57497E, size=0x3
 	.string "くさ{EOS}"
 
 	@ src/data/abilities.h:228 abilities_line_228 (+1 aliases)
-	.globl gText_Rom_574981
-gText_Rom_574981: @ 0x08574981
+	.globl gAbilityTextJP_CLEAR_BODY
+gAbilityTextJP_CLEAR_BODY: @ 0x08574981
 	.string "クリアボディ{EOS}"
-	.if (. - gText_Rom_574981) > 0x7
-	.error "gText_Rom_574981 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_CLEAR_BODY) > 0x7
+	.error "gAbilityTextJP_CLEAR_BODY may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574981) < 0x7
-	.space 0x7 - (. - gText_Rom_574981)
+	.if (. - gAbilityTextJP_CLEAR_BODY) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_CLEAR_BODY)
 	.endif
 
 	@ src/data/abilities.h:512 abilities_line_512 (+1 aliases)
-	.globl gText_Rom_574988
-gText_Rom_574988: @ 0x08574988
+	.globl gAbilityTextJP_TORRENT
+gAbilityTextJP_TORRENT: @ 0x08574988
 	.string "げきりゅう{EOS}"
-	.if (. - gText_Rom_574988) > 0x6
-	.error "gText_Rom_574988 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_TORRENT) > 0x6
+	.error "gAbilityTextJP_TORRENT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574988) < 0x6
-	.space 0x6 - (. - gText_Rom_574988)
+	.if (. - gAbilityTextJP_TORRENT) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_TORRENT)
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 3
 	@ src/data/easy_chat/easy_chat_group_status.h:190 easy_chat_group_status_line_190 (+3 aliases)
@@ -149,56 +149,56 @@ gText_Rom_574993: @ 0x08574993
 	.space 0x4 - (. - gText_Rom_574993)
 	.endif
 	@ src/data/abilities.h:476 abilities_line_476 (+2 aliases)
-	.globl gText_Rom_574997
-gText_Rom_574997: @ 0x08574997
+	.globl gAbilityTextJP_GUTS
+gAbilityTextJP_GUTS: @ 0x08574997
 	.string "こんじょう{EOS}"
-	.if (. - gText_Rom_574997) > 0x6
-	.error "gText_Rom_574997 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_GUTS) > 0x6
+	.error "gAbilityTextJP_GUTS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574997) < 0x6
-	.space 0x6 - (. - gText_Rom_574997)
+	.if (. - gAbilityTextJP_GUTS) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_GUTS)
 	.endif
 
 	@ src/data/abilities.h:189 abilities_line_189 (+1 aliases)
-	.globl gText_Rom_57499D
-gText_Rom_57499D: @ 0x0857499D
+	.globl gAbilityTextJP_ROUGH_SKIN
+gAbilityTextJP_ROUGH_SKIN: @ 0x0857499D
 	.string "さめはだ{EOS}"
-	.if (. - gText_Rom_57499D) > 0x5
-	.error "gText_Rom_57499D may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_ROUGH_SKIN) > 0x5
+	.error "gAbilityTextJP_ROUGH_SKIN may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57499D) < 0x5
-	.space 0x5 - (. - gText_Rom_57499D)
+	.if (. - gAbilityTextJP_ROUGH_SKIN) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_ROUGH_SKIN)
 	.endif
 
 	@ src/data/abilities.h:570 abilities_line_570 (+1 aliases)
-	.globl gText_Rom_5749A2
-gText_Rom_5749A2: @ 0x085749A2
+	.globl gAbilityTextJP_SHELL_ARMOR
+gAbilityTextJP_SHELL_ARMOR: @ 0x085749A2
 	.string "シェルアーマー{EOS}"
-	.if (. - gText_Rom_5749A2) > 0x8
-	.error "gText_Rom_5749A2 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SHELL_ARMOR) > 0x8
+	.error "gAbilityTextJP_SHELL_ARMOR may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749A2) < 0x8
-	.space 0x8 - (. - gText_Rom_5749A2)
+	.if (. - gAbilityTextJP_SHELL_ARMOR) < 0x8
+	.space 0x8 - (. - gAbilityTextJP_SHELL_ARMOR)
 	.endif
 
 	@ src/data/abilities.h:236 abilities_line_236 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5749AA
-gText_Rom_5749AA: @ 0x085749AA
+	.globl gAbilityTextJP_NATURAL_CURE
+gAbilityTextJP_NATURAL_CURE: @ 0x085749AA
 	.string "しぜんかいふく{EOS}"
-	.if (. - gText_Rom_5749AA) != 0x8
-	.error "gText_Rom_5749AA must retain its original byte length"
+	.if (. - gAbilityTextJP_NATURAL_CURE) != 0x8
+	.error "gAbilityTextJP_NATURAL_CURE must retain its original byte length"
 	.endif
 
 	@ src/data/abilities.h:51 abilities_line_51 (+1 aliases)
-	.globl gText_Rom_5749B2
-gText_Rom_5749B2: @ 0x085749B2
+	.globl gAbilityTextJP_DAMP
+gAbilityTextJP_DAMP: @ 0x085749B2
 	.string "しめりけ{EOS}"
-	.if (. - gText_Rom_5749B2) > 0x5
-	.error "gText_Rom_5749B2 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_DAMP) > 0x5
+	.error "gAbilityTextJP_DAMP may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749B2) < 0x5
-	.space 0x5 - (. - gText_Rom_5749B2)
+	.if (. - gAbilityTextJP_DAMP) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_DAMP)
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 4
 	@ src/data/easy_chat/easy_chat_group_status.h:232 easy_chat_group_status_line_232 (+1 aliases)
@@ -212,164 +212,164 @@ gText_Rom_5749B7: @ 0x085749B7
 	.space 0x4 - (. - gText_Rom_5749B7)
 	.endif
 	@ src/data/abilities.h:59 abilities_line_59 (+1 aliases)
-	.globl gText_Rom_5749BB
-gText_Rom_5749BB: @ 0x085749BB
+	.globl gAbilityTextJP_LIMBER
+gAbilityTextJP_LIMBER: @ 0x085749BB
 	.string "じゅうなん{EOS}"
-	.if (. - gText_Rom_5749BB) > 0x6
-	.error "gText_Rom_5749BB may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_LIMBER) > 0x6
+	.error "gAbilityTextJP_LIMBER may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749BB) < 0x6
-	.space 0x6 - (. - gText_Rom_5749BB)
+	.if (. - gAbilityTextJP_LIMBER) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_LIMBER)
 	.endif
 
 	@ src/data/abilities.h:327 abilities_line_327 (+1 aliases)
-	.globl gText_Rom_5749C1
-gText_Rom_5749C1: @ 0x085749C1
+	.globl gAbilityTextJP_MAGNET_PULL
+gAbilityTextJP_MAGNET_PULL: @ 0x085749C1
 	.string "じりょく{EOS}"
-	.if (. - gText_Rom_5749C1) > 0x5
-	.error "gText_Rom_5749C1 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_MAGNET_PULL) > 0x5
+	.error "gAbilityTextJP_MAGNET_PULL may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749C1) < 0x5
-	.space 0x5 - (. - gText_Rom_5749C1)
+	.if (. - gAbilityTextJP_MAGNET_PULL) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_MAGNET_PULL)
 	.endif
 
 	@ src/data/abilities.h:555 abilities_line_555 (+1 aliases)
-	.globl gText_Rom_5749C6
-gText_Rom_5749C6: @ 0x085749C6
+	.globl gAbilityTextJP_WHITE_SMOKE
+gAbilityTextJP_WHITE_SMOKE: @ 0x085749C6
 	.string "しろいけむり{EOS}"
-	.if (. - gText_Rom_5749C6) > 0x7
-	.error "gText_Rom_5749C6 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_WHITE_SMOKE) > 0x7
+	.error "gAbilityTextJP_WHITE_SMOKE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749C6) < 0x7
-	.space 0x7 - (. - gText_Rom_5749C6)
+	.if (. - gAbilityTextJP_WHITE_SMOKE) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_WHITE_SMOKE)
 	.endif
 
 	@ src/data/abilities.h:221 abilities_line_221 (+1 aliases)
-	.globl gText_Rom_5749CD
-gText_Rom_5749CD: @ 0x085749CD
+	.globl gAbilityTextJP_SYNCHRONIZE
+gAbilityTextJP_SYNCHRONIZE: @ 0x085749CD
 	.string "シンクロ{EOS}"
-	.if (. - gText_Rom_5749CD) > 0x5
-	.error "gText_Rom_5749CD may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SYNCHRONIZE) > 0x5
+	.error "gAbilityTextJP_SYNCHRONIZE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749CD) < 0x5
-	.space 0x5 - (. - gText_Rom_5749CD)
+	.if (. - gAbilityTextJP_SYNCHRONIZE) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_SYNCHRONIZE)
 	.endif
 
 	@ src/data/abilities.h:498 abilities_line_498 (+1 aliases)
-	.globl gText_Rom_5749D2
-gText_Rom_5749D2: @ 0x085749D2
+	.globl gAbilityTextJP_OVERGROW
+gAbilityTextJP_OVERGROW: @ 0x085749D2
 	.string "しんりょく{EOS}"
-	.if (. - gText_Rom_5749D2) > 0x6
-	.error "gText_Rom_5749D2 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_OVERGROW) > 0x6
+	.error "gAbilityTextJP_OVERGROW may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749D2) < 0x6
-	.space 0x6 - (. - gText_Rom_5749D2)
+	.if (. - gAbilityTextJP_OVERGROW) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_OVERGROW)
 	.endif
 
 	@ src/data/abilities.h:258 abilities_line_258 (+1 aliases)
-	.globl gText_Rom_5749D8
-gText_Rom_5749D8: @ 0x085749D8
+	.globl gAbilityTextJP_SWIFT_SWIM
+gAbilityTextJP_SWIFT_SWIM: @ 0x085749D8
 	.string "すいすい{EOS}"
-	.if (. - gText_Rom_5749D8) > 0x5
-	.error "gText_Rom_5749D8 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SWIFT_SWIM) > 0x5
+	.error "gAbilityTextJP_SWIFT_SWIM may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749D8) < 0x5
-	.space 0x5 - (. - gText_Rom_5749D8)
+	.if (. - gAbilityTextJP_SWIFT_SWIM) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_SWIFT_SWIM)
 	.endif
 
 	@ src/data/abilities.h:349 abilities_line_349 (+1 aliases)
-	.globl gText_Rom_5749DD
-gText_Rom_5749DD: @ 0x085749DD
+	.globl gAbilityTextJP_SAND_STREAM
+gAbilityTextJP_SAND_STREAM: @ 0x085749DD
 	.string "すなおこし{EOS}"
-	.if (. - gText_Rom_5749DD) > 0x6
-	.error "gText_Rom_5749DD may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SAND_STREAM) > 0x6
+	.error "gAbilityTextJP_SAND_STREAM may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749DD) < 0x6
-	.space 0x6 - (. - gText_Rom_5749DD)
+	.if (. - gAbilityTextJP_SAND_STREAM) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_SAND_STREAM)
 	.endif
 
 	@ src/data/abilities.h:67 abilities_line_67 (+1 aliases)
-	.globl gText_Rom_5749E3
-gText_Rom_5749E3: @ 0x085749E3
+	.globl gAbilityTextJP_SAND_VEIL
+gAbilityTextJP_SAND_VEIL: @ 0x085749E3
 	.string "すながくれ{EOS}"
-	.if (. - gText_Rom_5749E3) > 0x6
-	.error "gText_Rom_5749E3 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SAND_VEIL) > 0x6
+	.error "gAbilityTextJP_SAND_VEIL may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749E3) < 0x6
-	.space 0x6 - (. - gText_Rom_5749E3)
+	.if (. - gAbilityTextJP_SAND_VEIL) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_SAND_VEIL)
 	.endif
 
 	@ src/data/abilities.h:392 abilities_line_392 (+1 aliases)
-	.globl gText_Rom_5749E9
-gText_Rom_5749E9: @ 0x085749E9
+	.globl gAbilityTextJP_KEEN_EYE
+gAbilityTextJP_KEEN_EYE: @ 0x085749E9
 	.string "するどいめ{EOS}"
-	.if (. - gText_Rom_5749E9) > 0x6
-	.error "gText_Rom_5749E9 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_KEEN_EYE) > 0x6
+	.error "gAbilityTextJP_KEEN_EYE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749E9) < 0x6
-	.space 0x6 - (. - gText_Rom_5749E9)
+	.if (. - gAbilityTextJP_KEEN_EYE) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_KEEN_EYE)
 	.endif
 
 	@ src/data/abilities.h:303 abilities_line_303 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5749EF
-gText_Rom_5749EF: @ 0x085749EF
+	.globl gAbilityTextJP_INNER_FOCUS
+gAbilityTextJP_INNER_FOCUS: @ 0x085749EF
 	.string "せいしんりょく{EOS}"
-	.if (. - gText_Rom_5749EF) != 0x8
-	.error "gText_Rom_5749EF must retain its original byte length"
+	.if (. - gAbilityTextJP_INNER_FOCUS) != 0x8
+	.error "gAbilityTextJP_INNER_FOCUS must retain its original byte length"
 	.endif
 
 	@ src/data/abilities.h:75 abilities_line_75 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5749F7
-gText_Rom_5749F7: @ 0x085749F7
+	.globl gAbilityTextJP_STATIC
+gAbilityTextJP_STATIC: @ 0x085749F7
 	.string "せいでんき{EOS}"
-	.if (. - gText_Rom_5749F7) != 0x6
-	.error "gText_Rom_5749F7 must retain its original byte length"
+	.if (. - gAbilityTextJP_STATIC) != 0x6
+	.error "gAbilityTextJP_STATIC must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 5
 	@ src/data/abilities.h:469 abilities_line_469 (+1 aliases)
-	.globl gText_Rom_574A0D
-gText_Rom_574A0D: @ 0x08574A0D
+	.globl gAbilityTextJP_SHED_SKIN
+gAbilityTextJP_SHED_SKIN: @ 0x08574A0D
 	.string "だっぴ{EOS}"
-	.if (. - gText_Rom_574A0D) > 0x4
-	.error "gText_Rom_574A0D may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SHED_SKIN) > 0x4
+	.error "gAbilityTextJP_SHED_SKIN may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A0D) < 0x4
-	.space 0x4 - (. - gText_Rom_574A0D)
+	.if (. - gAbilityTextJP_SHED_SKIN) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_SHED_SKIN)
 	.endif
 
 	@ src/data/abilities.h:289 abilities_line_289 (+1 aliases)
-	.globl gText_Rom_574A11
-gText_Rom_574A11: @ 0x08574A11
+	.globl gAbilityTextJP_HUGE_POWER
+gAbilityTextJP_HUGE_POWER: @ 0x08574A11
 	.string "ちからもち{EOS}"
-	.if (. - gText_Rom_574A11) > 0x6
-	.error "gText_Rom_574A11 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_HUGE_POWER) > 0x6
+	.error "gAbilityTextJP_HUGE_POWER may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A11) < 0x6
-	.space 0x6 - (. - gText_Rom_574A11)
+	.if (. - gAbilityTextJP_HUGE_POWER) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_HUGE_POWER)
 	.endif
 
 	@ src/data/abilities.h:82 abilities_line_82 (+1 aliases)
-	.globl gText_Rom_574A17
-gText_Rom_574A17: @ 0x08574A17
+	.globl gAbilityTextJP_VOLT_ABSORB
+gAbilityTextJP_VOLT_ABSORB: @ 0x08574A17
 	.string "ちくでん{EOS}"
-	.if (. - gText_Rom_574A17) > 0x5
-	.error "gText_Rom_574A17 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_VOLT_ABSORB) > 0x5
+	.error "gAbilityTextJP_VOLT_ABSORB may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A17) < 0x5
-	.space 0x5 - (. - gText_Rom_574A17)
+	.if (. - gAbilityTextJP_VOLT_ABSORB) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_VOLT_ABSORB)
 	.endif
 
 	@ src/data/abilities.h:90 abilities_line_90 (+1 aliases)
-	.globl gText_Rom_574A1C
-gText_Rom_574A1C: @ 0x08574A1C
+	.globl gAbilityTextJP_WATER_ABSORB
+gAbilityTextJP_WATER_ABSORB: @ 0x08574A1C
 	.string "ちょすい{EOS}"
-	.if (. - gText_Rom_574A1C) > 0x5
-	.error "gText_Rom_574A1C may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_WATER_ABSORB) > 0x5
+	.error "gAbilityTextJP_WATER_ABSORB may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A1C) < 0x5
-	.space 0x5 - (. - gText_Rom_574A1C)
+	.if (. - gAbilityTextJP_WATER_ABSORB) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_WATER_ABSORB)
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 6
 	@ src/data/easy_chat/easy_chat_group_status.h:346 easy_chat_group_status_line_346 (+1 aliases)
@@ -383,38 +383,38 @@ gText_Rom_574A21: @ 0x08574A21
 	.space 0x4 - (. - gText_Rom_574A21)
 	.endif
 	@ src/data/abilities.h:451 abilities_line_451 (+1 aliases)
-	.globl gText_Rom_574A25
-gText_Rom_574A25: @ 0x08574A25
+	.globl gAbilityTextJP_FORECAST
+gAbilityTextJP_FORECAST: @ 0x08574A25
 	.string "てんきや{EOS}"
-	.if (. - gText_Rom_574A25) > 0x5
-	.error "gText_Rom_574A25 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_FORECAST) > 0x5
+	.error "gAbilityTextJP_FORECAST may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A25) < 0x5
-	.space 0x5 - (. - gText_Rom_574A25)
+	.if (. - gAbilityTextJP_FORECAST) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_FORECAST)
 	.endif
 
 	@ src/data/abilities.h:251 abilities_line_251 (+1 aliases)
-	.globl gText_Rom_574A2A
-gText_Rom_574A2A: @ 0x08574A2A
+	.globl gAbilityTextJP_SERENE_GRACE
+gAbilityTextJP_SERENE_GRACE: @ 0x08574A2A
 	.string "てんのめぐみ{EOS}"
-	.if (. - gText_Rom_574A2A) > 0x7
-	.error "gText_Rom_574A2A may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SERENE_GRACE) > 0x7
+	.error "gAbilityTextJP_SERENE_GRACE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A2A) < 0x7
-	.space 0x7 - (. - gText_Rom_574A2A)
+	.if (. - gAbilityTextJP_SERENE_GRACE) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_SERENE_GRACE)
 	.endif
 	@ Decoded text from ROM range: offset=0x574A31, size=0x3
 	.string "どく{EOS}"
 
 	@ src/data/abilities.h:296 abilities_line_296 (+1 aliases)
-	.globl gText_Rom_574A34
-gText_Rom_574A34: @ 0x08574A34
+	.globl gAbilityTextJP_POISON_POINT
+gAbilityTextJP_POISON_POINT: @ 0x08574A34
 	.string "どくのトゲ{EOS}"
-	.if (. - gText_Rom_574A34) > 0x6
-	.error "gText_Rom_574A34 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_POISON_POINT) > 0x6
+	.error "gAbilityTextJP_POISON_POINT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A34) < 0x6
-	.space 0x6 - (. - gText_Rom_574A34)
+	.if (. - gAbilityTextJP_POISON_POINT) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_POISON_POINT)
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 7
 	@ src/data/easy_chat/easy_chat_group_status.h:376 easy_chat_group_status_line_376 (+2 aliases)
@@ -428,322 +428,322 @@ gText_Rom_574A3A: @ 0x08574A3A
 	.space 0x5 - (. - gText_Rom_574A3A)
 	.endif
 	@ src/data/abilities.h:280 abilities_line_280 (+1 aliases)
-	.globl gText_Rom_574A3F
-gText_Rom_574A3F: @ 0x08574A3F
+	.globl gAbilityTextJP_TRACE
+gAbilityTextJP_TRACE: @ 0x08574A3F
 	.string "トレース{EOS}"
-	.if (. - gText_Rom_574A3F) > 0x5
-	.error "gText_Rom_574A3F may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_TRACE) > 0x5
+	.error "gAbilityTextJP_TRACE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A3F) < 0x5
-	.space 0x5 - (. - gText_Rom_574A3F)
+	.if (. - gAbilityTextJP_TRACE) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_TRACE)
 	.endif
 
 	@ src/data/abilities.h:98 abilities_line_98 (+1 aliases)
-	.globl gText_Rom_574A44
-gText_Rom_574A44: @ 0x08574A44
+	.globl gAbilityTextJP_OBLIVIOUS
+gAbilityTextJP_OBLIVIOUS: @ 0x08574A44
 	.string "どんかん{EOS}"
-	.if (. - gText_Rom_574A44) > 0x5
-	.error "gText_Rom_574A44 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_OBLIVIOUS) > 0x5
+	.error "gAbilityTextJP_OBLIVIOUS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A44) < 0x5
-	.space 0x5 - (. - gText_Rom_574A44)
+	.if (. - gAbilityTextJP_OBLIVIOUS) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_OBLIVIOUS)
 	.endif
 
 	@ src/data/abilities.h:415 abilities_line_415 (+1 aliases)
-	.globl gText_Rom_574A49
-gText_Rom_574A49: @ 0x08574A49
+	.globl gAbilityTextJP_TRUANT
+gAbilityTextJP_TRUANT: @ 0x08574A49
 	.string "なまけ{EOS}"
-	.if (. - gText_Rom_574A49) > 0x4
-	.error "gText_Rom_574A49 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_TRUANT) > 0x4
+	.error "gAbilityTextJP_TRUANT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A49) < 0x4
-	.space 0x4 - (. - gText_Rom_574A49)
+	.if (. - gAbilityTextJP_TRUANT) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_TRUANT)
 	.endif
 
 	@ src/data/abilities.h:385 abilities_line_385 (+1 aliases)
-	.globl gText_Rom_574A4D
-gText_Rom_574A4D: @ 0x08574A4D
+	.globl gAbilityTextJP_RUN_AWAY
+gAbilityTextJP_RUN_AWAY: @ 0x08574A4D
 	.string "にげあし{EOS}"
-	.if (. - gText_Rom_574A4D) > 0x5
-	.error "gText_Rom_574A4D may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_RUN_AWAY) > 0x5
+	.error "gAbilityTextJP_RUN_AWAY may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A4D) < 0x5
-	.space 0x5 - (. - gText_Rom_574A4D)
+	.if (. - gAbilityTextJP_RUN_AWAY) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_RUN_AWAY)
 	.endif
 
 	@ src/data/abilities.h:461 abilities_line_461 (+1 aliases)
-	.globl gText_Rom_574A52
-gText_Rom_574A52: @ 0x08574A52
+	.globl gAbilityTextJP_STICKY_HOLD
+gAbilityTextJP_STICKY_HOLD: @ 0x08574A52
 	.string "ねんちゃく{EOS}"
-	.if (. - gText_Rom_574A52) > 0x6
-	.error "gText_Rom_574A52 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_STICKY_HOLD) > 0x6
+	.error "gAbilityTextJP_STICKY_HOLD may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A52) < 0x6
-	.space 0x6 - (. - gText_Rom_574A52)
+	.if (. - gAbilityTextJP_STICKY_HOLD) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_STICKY_HOLD)
 	.endif
 
 	@ src/data/abilities.h:106 abilities_line_106 (+1 aliases)
-	.globl gText_Rom_574A58
-gText_Rom_574A58: @ 0x08574A58
+	.globl gAbilityTextJP_CLOUD_NINE
+gAbilityTextJP_CLOUD_NINE: @ 0x08574A58
 	.string "ノーてんき{EOS}"
-	.if (. - gText_Rom_574A58) > 0x6
-	.error "gText_Rom_574A58 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_CLOUD_NINE) > 0x6
+	.error "gAbilityTextJP_CLOUD_NINE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A58) < 0x6
-	.space 0x6 - (. - gText_Rom_574A58)
+	.if (. - gAbilityTextJP_CLOUD_NINE) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_CLOUD_NINE)
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 8
 	@ src/data/abilities.h:533 abilities_line_533 (+1 aliases)
-	.globl gText_Rom_574A7E
-gText_Rom_574A7E: @ 0x08574A7E
+	.globl gAbilityTextJP_DROUGHT
+gAbilityTextJP_DROUGHT: @ 0x08574A7E
 	.string "ひでり{EOS}"
-	.if (. - gText_Rom_574A7E) > 0x4
-	.error "gText_Rom_574A7E may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_DROUGHT) > 0x4
+	.error "gAbilityTextJP_DROUGHT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A7E) < 0x4
-	.space 0x4 - (. - gText_Rom_574A7E)
+	.if (. - gAbilityTextJP_DROUGHT) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_DROUGHT)
 	.endif
 
 	@ src/data/abilities.h:243 abilities_line_243 (+1 aliases)
-	.globl gText_Rom_574A82
-gText_Rom_574A82: @ 0x08574A82
+	.globl gAbilityTextJP_LIGHTNING_ROD
+gAbilityTextJP_LIGHTNING_ROD: @ 0x08574A82
 	.string "ひらいしん{EOS}"
-	.if (. - gText_Rom_574A82) > 0x6
-	.error "gText_Rom_574A82 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_LIGHTNING_ROD) > 0x6
+	.error "gAbilityTextJP_LIGHTNING_ROD may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A82) < 0x6
-	.space 0x6 - (. - gText_Rom_574A82)
+	.if (. - gAbilityTextJP_LIGHTNING_ROD) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_LIGHTNING_ROD)
 	.endif
 
 	@ src/data/abilities.h:113 abilities_line_113 (+1 aliases)
-	.globl gText_Rom_574A88
-gText_Rom_574A88: @ 0x08574A88
+	.globl gAbilityTextJP_COMPOUND_EYES
+gAbilityTextJP_COMPOUND_EYES: @ 0x08574A88
 	.string "ふくがん{EOS}"
-	.if (. - gText_Rom_574A88) > 0x5
-	.error "gText_Rom_574A88 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_COMPOUND_EYES) > 0x5
+	.error "gAbilityTextJP_COMPOUND_EYES may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A88) < 0x5
-	.space 0x5 - (. - gText_Rom_574A88)
+	.if (. - gAbilityTextJP_COMPOUND_EYES) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_COMPOUND_EYES)
 	.endif
 
 	@ src/data/abilities.h:483 abilities_line_483 (+1 aliases)
-	.globl gText_Rom_574A8D
-gText_Rom_574A8D: @ 0x08574A8D
+	.globl gAbilityTextJP_MARVEL_SCALE
+gAbilityTextJP_MARVEL_SCALE: @ 0x08574A8D
 	.string "ふしぎなうろこ{EOS}"
-	.if (. - gText_Rom_574A8D) > 0x8
-	.error "gText_Rom_574A8D may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_MARVEL_SCALE) > 0x8
+	.error "gAbilityTextJP_MARVEL_SCALE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A8D) < 0x8
-	.space 0x8 - (. - gText_Rom_574A8D)
+	.if (. - gAbilityTextJP_MARVEL_SCALE) < 0x8
+	.space 0x8 - (. - gAbilityTextJP_MARVEL_SCALE)
 	.endif
 
 	@ src/data/abilities.h:196 abilities_line_196 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_574A95
-gText_Rom_574A95: @ 0x08574A95
+	.globl gAbilityTextJP_WONDER_GUARD
+gAbilityTextJP_WONDER_GUARD: @ 0x08574A95
 	.string "ふしぎなまもり{EOS}"
-	.if (. - gText_Rom_574A95) != 0x8
-	.error "gText_Rom_574A95 must retain its original byte length"
+	.if (. - gAbilityTextJP_WONDER_GUARD) != 0x8
+	.error "gAbilityTextJP_WONDER_GUARD must retain its original byte length"
 	.endif
 
 	@ src/data/abilities.h:120 abilities_line_120 (+1 aliases)
-	.globl gText_Rom_574A9D
-gText_Rom_574A9D: @ 0x08574A9D
+	.globl gAbilityTextJP_INSOMNIA
+gAbilityTextJP_INSOMNIA: @ 0x08574A9D
 	.string "ふみん{EOS}"
-	.if (. - gText_Rom_574A9D) > 0x4
-	.error "gText_Rom_574A9D may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_INSOMNIA) > 0x4
+	.error "gAbilityTextJP_INSOMNIA may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A9D) < 0x4
-	.space 0x4 - (. - gText_Rom_574A9D)
+	.if (. - gAbilityTextJP_INSOMNIA) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_INSOMNIA)
 	.endif
 
 	@ src/data/abilities.h:206 abilities_line_206 (+1 aliases)
-	.globl gText_Rom_574AA1
-gText_Rom_574AA1: @ 0x08574AA1
+	.globl gAbilityTextJP_LEVITATE
+gAbilityTextJP_LEVITATE: @ 0x08574AA1
 	.string "ふゆう{EOS}"
-	.if (. - gText_Rom_574AA1) > 0x4
-	.error "gText_Rom_574AA1 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_LEVITATE) > 0x4
+	.error "gAbilityTextJP_LEVITATE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AA1) < 0x4
-	.space 0x4 - (. - gText_Rom_574AA1)
+	.if (. - gAbilityTextJP_LEVITATE) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_LEVITATE)
 	.endif
 
 	@ src/data/abilities.h:437 abilities_line_437 (+1 aliases)
-	.globl gText_Rom_574AA5
-gText_Rom_574AA5: @ 0x08574AA5
+	.globl gAbilityTextJP_PLUS
+gAbilityTextJP_PLUS: @ 0x08574AA5
 	.string "プラス{EOS}"
-	.if (. - gText_Rom_574AA5) > 0x4
-	.error "gText_Rom_574AA5 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_PLUS) > 0x4
+	.error "gAbilityTextJP_PLUS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AA5) < 0x4
-	.space 0x4 - (. - gText_Rom_574AA5)
+	.if (. - gAbilityTextJP_PLUS) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_PLUS)
 	.endif
 
 	@ src/data/abilities.h:356 abilities_line_356 (+1 aliases)
-	.globl gText_Rom_574AA9
-gText_Rom_574AA9: @ 0x08574AA9
+	.globl gAbilityTextJP_PRESSURE
+gAbilityTextJP_PRESSURE: @ 0x08574AA9
 	.string "プレッシャー{EOS}"
-	.if (. - gText_Rom_574AA9) > 0x7
-	.error "gText_Rom_574AA9 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_PRESSURE) > 0x7
+	.error "gAbilityTextJP_PRESSURE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AA9) < 0x7
-	.space 0x7 - (. - gText_Rom_574AA9)
+	.if (. - gAbilityTextJP_PRESSURE) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_PRESSURE)
 	.endif
 
 	@ src/data/abilities.h:491 abilities_line_491 (+1 aliases)
-	.globl gText_Rom_574AB0
-gText_Rom_574AB0: @ 0x08574AB0
+	.globl gAbilityTextJP_LIQUID_OOZE
+gAbilityTextJP_LIQUID_OOZE: @ 0x08574AB0
 	.string "ヘドロえき{EOS}"
-	.if (. - gText_Rom_574AB0) > 0x6
-	.error "gText_Rom_574AB0 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_LIQUID_OOZE) > 0x6
+	.error "gAbilityTextJP_LIQUID_OOZE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AB0) < 0x6
-	.space 0x6 - (. - gText_Rom_574AB0)
+	.if (. - gAbilityTextJP_LIQUID_OOZE) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_LIQUID_OOZE)
 	.endif
 
 	@ src/data/abilities.h:128 abilities_line_128 (+1 aliases)
-	.globl gText_Rom_574AB6
-gText_Rom_574AB6: @ 0x08574AB6
+	.globl gAbilityTextJP_COLOR_CHANGE
+gAbilityTextJP_COLOR_CHANGE: @ 0x08574AB6
 	.string "へんしょく{EOS}"
-	.if (. - gText_Rom_574AB6) > 0x6
-	.error "gText_Rom_574AB6 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_COLOR_CHANGE) > 0x6
+	.error "gAbilityTextJP_COLOR_CHANGE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AB6) < 0x6
-	.space 0x6 - (. - gText_Rom_574AB6)
+	.if (. - gAbilityTextJP_COLOR_CHANGE) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_COLOR_CHANGE)
 	.endif
 
 	@ src/data/abilities.h:334 abilities_line_334 (+1 aliases)
-	.globl gText_Rom_574ABC
-gText_Rom_574ABC: @ 0x08574ABC
+	.globl gAbilityTextJP_SOUNDPROOF
+gAbilityTextJP_SOUNDPROOF: @ 0x08574ABC
 	.string "ぼうおん{EOS}"
-	.if (. - gText_Rom_574ABC) > 0x5
-	.error "gText_Rom_574ABC may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SOUNDPROOF) > 0x5
+	.error "gAbilityTextJP_SOUNDPROOF may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574ABC) < 0x5
-	.space 0x5 - (. - gText_Rom_574ABC)
+	.if (. - gAbilityTextJP_SOUNDPROOF) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_SOUNDPROOF)
 	.endif
 
 	@ src/data/abilities.h:214 abilities_line_214 (+1 aliases)
-	.globl gText_Rom_574AC1
-gText_Rom_574AC1: @ 0x08574AC1
+	.globl gAbilityTextJP_EFFECT_SPORE
+gAbilityTextJP_EFFECT_SPORE: @ 0x08574AC1
 	.string "ほうし{EOS}"
-	.if (. - gText_Rom_574AC1) > 0x4
-	.error "gText_Rom_574AC1 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_EFFECT_SPORE) > 0x4
+	.error "gAbilityTextJP_EFFECT_SPORE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AC1) < 0x4
-	.space 0x4 - (. - gText_Rom_574AC1)
+	.if (. - gAbilityTextJP_EFFECT_SPORE) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_EFFECT_SPORE)
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 9
 	@ src/data/abilities.h:378 abilities_line_378 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_574ACE
-gText_Rom_574ACE: @ 0x08574ACE
+	.globl gAbilityTextJP_FLAME_BODY
+gAbilityTextJP_FLAME_BODY: @ 0x08574ACE
 	.string "ほのおのからだ{EOS}"
-	.if (. - gText_Rom_574ACE) != 0x8
-	.error "gText_Rom_574ACE must retain its original byte length"
+	.if (. - gAbilityTextJP_FLAME_BODY) != 0x8
+	.error "gAbilityTextJP_FLAME_BODY must retain its original byte length"
 	.endif
 
 	@ src/data/abilities.h:444 abilities_line_444 (+1 aliases)
-	.globl gText_Rom_574AD6
-gText_Rom_574AD6: @ 0x08574AD6
+	.globl gAbilityTextJP_MINUS
+gAbilityTextJP_MINUS: @ 0x08574AD6
 	.string "マイナス{EOS}"
-	.if (. - gText_Rom_574AD6) > 0x5
-	.error "gText_Rom_574AD6 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_MINUS) > 0x5
+	.error "gAbilityTextJP_MINUS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AD6) < 0x5
-	.space 0x5 - (. - gText_Rom_574AD6)
+	.if (. - gAbilityTextJP_MINUS) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_MINUS)
 	.endif
 
 	@ src/data/abilities.h:159 abilities_line_159 (+1 aliases)
-	.globl gText_Rom_574ADB
-gText_Rom_574ADB: @ 0x08574ADB
+	.globl gAbilityTextJP_OWN_TEMPO
+gAbilityTextJP_OWN_TEMPO: @ 0x08574ADB
 	.string "マイペース{EOS}"
-	.if (. - gText_Rom_574ADB) > 0x6
-	.error "gText_Rom_574ADB may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_OWN_TEMPO) > 0x6
+	.error "gAbilityTextJP_OWN_TEMPO may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574ADB) < 0x6
-	.space 0x6 - (. - gText_Rom_574ADB)
+	.if (. - gAbilityTextJP_OWN_TEMPO) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_OWN_TEMPO)
 	.endif
 
 	@ src/data/abilities.h:311 abilities_line_311 (+1 aliases)
-	.globl gText_Rom_574AE1
-gText_Rom_574AE1: @ 0x08574AE1
+	.globl gAbilityTextJP_MAGMA_ARMOR
+gAbilityTextJP_MAGMA_ARMOR: @ 0x08574AE1
 	.string "マグマのよろい{EOS}"
-	.if (. - gText_Rom_574AE1) > 0x8
-	.error "gText_Rom_574AE1 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_MAGMA_ARMOR) > 0x8
+	.error "gAbilityTextJP_MAGMA_ARMOR may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AE1) < 0x8
-	.space 0x8 - (. - gText_Rom_574AE1)
+	.if (. - gAbilityTextJP_MAGMA_ARMOR) < 0x8
+	.space 0x8 - (. - gAbilityTextJP_MAGMA_ARMOR)
 	.endif
 	@ Decoded text from ROM range: offset=0x574AE9, size=0x3
 	.string "みず{EOS}"
 
 	@ src/data/abilities.h:319 abilities_line_319 (+1 aliases)
-	.globl gText_Rom_574AEC
-gText_Rom_574AEC: @ 0x08574AEC
+	.globl gAbilityTextJP_WATER_VEIL
+gAbilityTextJP_WATER_VEIL: @ 0x08574AEC
 	.string "みずのベール{EOS}"
-	.if (. - gText_Rom_574AEC) > 0x7
-	.error "gText_Rom_574AEC may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_WATER_VEIL) > 0x7
+	.error "gAbilityTextJP_WATER_VEIL may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AEC) < 0x7
-	.space 0x7 - (. - gText_Rom_574AEC)
+	.if (. - gAbilityTextJP_WATER_VEIL) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_WATER_VEIL)
 	.endif
 	@ Decoded text from ROM range: offset=0x574AF3, size=0x3
 	.string "むし{EOS}"
 
 	@ src/data/abilities.h:519 abilities_line_519 (+1 aliases)
-	.globl gText_Rom_574AF6
-gText_Rom_574AF6: @ 0x08574AF6
+	.globl gAbilityTextJP_SWARM
+gAbilityTextJP_SWARM: @ 0x08574AF6
 	.string "むしのしらせ{EOS}"
-	.if (. - gText_Rom_574AF6) > 0x7
-	.error "gText_Rom_574AF6 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SWARM) > 0x7
+	.error "gAbilityTextJP_SWARM may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AF6) < 0x7
-	.space 0x7 - (. - gText_Rom_574AF6)
+	.if (. - gAbilityTextJP_SWARM) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_SWARM)
 	.endif
 
 	@ src/data/abilities.h:430 abilities_line_430 (+1 aliases)
-	.globl gText_Rom_574AFD
-gText_Rom_574AFD: @ 0x08574AFD
+	.globl gAbilityTextJP_CUTE_CHARM
+gAbilityTextJP_CUTE_CHARM: @ 0x08574AFD
 	.string "メロメロボディ{EOS}"
-	.if (. - gText_Rom_574AFD) > 0x8
-	.error "gText_Rom_574AFD may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_CUTE_CHARM) > 0x8
+	.error "gAbilityTextJP_CUTE_CHARM may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574AFD) < 0x8
-	.space 0x8 - (. - gText_Rom_574AFD)
+	.if (. - gAbilityTextJP_CUTE_CHARM) < 0x8
+	.space 0x8 - (. - gAbilityTextJP_CUTE_CHARM)
 	.endif
 
 	@ src/data/abilities.h:135 abilities_line_135 (+1 aliases)
-	.globl gText_Rom_574B05
-gText_Rom_574B05: @ 0x08574B05
+	.globl gAbilityTextJP_IMMUNITY
+gAbilityTextJP_IMMUNITY: @ 0x08574B05
 	.string "めんえき{EOS}"
-	.if (. - gText_Rom_574B05) > 0x5
-	.error "gText_Rom_574B05 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_IMMUNITY) > 0x5
+	.error "gAbilityTextJP_IMMUNITY may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B05) < 0x5
-	.space 0x5 - (. - gText_Rom_574B05)
+	.if (. - gAbilityTextJP_IMMUNITY) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_IMMUNITY)
 	.endif
 
 	@ src/data/abilities.h:505 abilities_line_505 (+1 aliases)
-	.globl gText_Rom_574B0A
-gText_Rom_574B0A: @ 0x08574B0A
+	.globl gAbilityTextJP_BLAZE
+gAbilityTextJP_BLAZE: @ 0x08574B0A
 	.string "もうか{EOS}"
-	.if (. - gText_Rom_574B0A) > 0x4
-	.error "gText_Rom_574B0A may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_BLAZE) > 0x4
+	.error "gAbilityTextJP_BLAZE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B0A) < 0x4
-	.space 0x4 - (. - gText_Rom_574B0A)
+	.if (. - gAbilityTextJP_BLAZE) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_BLAZE)
 	.endif
 
 	@ src/data/abilities.h:408 abilities_line_408 (+1 aliases)
-	.globl gText_Rom_574B0E
-gText_Rom_574B0E: @ 0x08574B0E
+	.globl gAbilityTextJP_PICKUP
+gAbilityTextJP_PICKUP: @ 0x08574B0E
 	.string "ものひろい{EOS}"
-	.if (. - gText_Rom_574B0E) > 0x6
-	.error "gText_Rom_574B0E may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_PICKUP) > 0x6
+	.error "gAbilityTextJP_PICKUP may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B0E) < 0x6
-	.space 0x6 - (. - gText_Rom_574B0E)
+	.if (. - gAbilityTextJP_PICKUP) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_PICKUP)
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 10
 	@ src/data/easy_chat/easy_chat_group_status.h:622 easy_chat_group_status_line_622
@@ -757,58 +757,58 @@ gText_Rom_574B14: @ 0x08574B14
 	.space 0x4 - (. - gText_Rom_574B14)
 	.endif
 	@ src/data/abilities.h:143 abilities_line_143 (+1 aliases)
-	.globl gText_Rom_574B18
-gText_Rom_574B18: @ 0x08574B18
+	.globl gAbilityTextJP_FLASH_FIRE
+gAbilityTextJP_FLASH_FIRE: @ 0x08574B18
 	.string "もらいび{EOS}"
-	.if (. - gText_Rom_574B18) > 0x5
-	.error "gText_Rom_574B18 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_FLASH_FIRE) > 0x5
+	.error "gAbilityTextJP_FLASH_FIRE may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B18) < 0x5
-	.space 0x5 - (. - gText_Rom_574B18)
+	.if (. - gAbilityTextJP_FLASH_FIRE) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_FLASH_FIRE)
 	.endif
 
 	@ src/data/abilities.h:547 abilities_line_547 (+1 aliases)
-	.globl gText_Rom_574B1D
-gText_Rom_574B1D: @ 0x08574B1D
+	.globl gAbilityTextJP_VITAL_SPIRIT
+gAbilityTextJP_VITAL_SPIRIT: @ 0x08574B1D
 	.string "やるき{EOS}"
-	.if (. - gText_Rom_574B1D) > 0x4
-	.error "gText_Rom_574B1D may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_VITAL_SPIRIT) > 0x4
+	.error "gAbilityTextJP_VITAL_SPIRIT may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B1D) < 0x4
-	.space 0x4 - (. - gText_Rom_574B1D)
+	.if (. - gAbilityTextJP_VITAL_SPIRIT) < 0x4
+	.space 0x4 - (. - gAbilityTextJP_VITAL_SPIRIT)
 	.endif
 
 	@ src/data/abilities.h:265 abilities_line_265 (+1 aliases)
-	.globl gText_Rom_574B21
-gText_Rom_574B21: @ 0x08574B21
+	.globl gAbilityTextJP_CHLOROPHYLL
+gAbilityTextJP_CHLOROPHYLL: @ 0x08574B21
 	.string "ようりょくそ{EOS}"
-	.if (. - gText_Rom_574B21) > 0x7
-	.error "gText_Rom_574B21 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_CHLOROPHYLL) > 0x7
+	.error "gAbilityTextJP_CHLOROPHYLL may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B21) < 0x7
-	.space 0x7 - (. - gText_Rom_574B21)
+	.if (. - gAbilityTextJP_CHLOROPHYLL) < 0x7
+	.space 0x7 - (. - gAbilityTextJP_CHLOROPHYLL)
 	.endif
 
 	@ src/data/abilities.h:563 abilities_line_563 (+1 aliases)
-	.globl gText_Rom_574B28
-gText_Rom_574B28: @ 0x08574B28
+	.globl gAbilityTextJP_PURE_POWER
+gAbilityTextJP_PURE_POWER: @ 0x08574B28
 	.string "ヨガパワー{EOS}"
-	.if (. - gText_Rom_574B28) > 0x6
-	.error "gText_Rom_574B28 may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_PURE_POWER) > 0x6
+	.error "gAbilityTextJP_PURE_POWER may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B28) < 0x6
-	.space 0x6 - (. - gText_Rom_574B28)
+	.if (. - gAbilityTextJP_PURE_POWER) < 0x6
+	.space 0x6 - (. - gAbilityTextJP_PURE_POWER)
 	.endif
 
 	@ src/data/abilities.h:151 abilities_line_151 (+1 aliases)
-	.globl gText_Rom_574B2E
-gText_Rom_574B2E: @ 0x08574B2E
+	.globl gAbilityTextJP_SHIELD_DUST
+gAbilityTextJP_SHIELD_DUST: @ 0x08574B2E
 	.string "りんぷん{EOS}"
-	.if (. - gText_Rom_574B2E) > 0x5
-	.error "gText_Rom_574B2E may not grow beyond its original slot"
+	.if (. - gAbilityTextJP_SHIELD_DUST) > 0x5
+	.error "gAbilityTextJP_SHIELD_DUST may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B2E) < 0x5
-	.space 0x5 - (. - gText_Rom_574B2E)
+	.if (. - gAbilityTextJP_SHIELD_DUST) < 0x5
+	.space 0x5 - (. - gAbilityTextJP_SHIELD_DUST)
 	.endif
 	@ analyzed canonical ROM range 0x08574B33-0x0857504F
 	@ structured u8 payload; no safe higher-level semantic type was provable
