@@ -271,9 +271,9 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5AA60C + 0x5F
 	.4byte sText_PkmnAnchorsItselfWith
 	.4byte sText_PkmnCutsAttackWith
-	.4byte gText_Rom_5AA6B0 @ +0x308
+	.4byte gBattleStringJP_PKMNPREVENTSSTATLOSSWITH @ +0x308
 	.4byte gText_Rom_5AA6B0 + 0x16 @ +0x30C
-	.4byte gText_Rom_5AA6D9 @ +0x310
+	.4byte gBattleStringJP_PKMNTRACED @ +0x310
 	.4byte gText_Rom_5AA86C + 0x5 @ +0x314
 	.4byte gText_StatRose @ +0x318
 	.4byte gText_StatRose + 0x6 @ +0x31C
@@ -284,7 +284,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_StatFell + 0x2B
 	.4byte gText_StatFell + 0x36
 	.4byte gBattleStringJP_CRITICALHIT @ +0x334
-	.4byte gText_Rom_5AA8FB @ +0x338
+	.4byte gBattleStringJP_ONEHITKO @ +0x338
 	.4byte gText_Rom_5AA8FB + 0xB @ +0x33C
 	.4byte gBattleStringJP_ANDELLIPSIS @ +0x340
 	.4byte gBattleStringJP_NOTVERYEFFECTIVE @ +0x344
@@ -293,10 +293,10 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_WILDPKMNFLED @ +0x350
 	.4byte gBattleStringJP_NORUNNINGFROMTRAINERS @ +0x354
 	.4byte gBattleStringJP_CANTESCAPE @ +0x358
-	.4byte gText_Rom_5AAA8B @ +0x35C
+	.4byte gBattleStringJP_DONTLEAVEBIRCH @ +0x35C
 	.4byte gText_Rom_5AAA8B + 0x14 @ +0x360
 	.4byte gBattleStringJP_BUTITFAILED @ +0x364
-	.4byte gText_Rom_5AAABD @ +0x368
+	.4byte gBattleStringJP_ITHURTCONFUSION @ +0x368
 	.4byte gText_Rom_5AAABD + 0x16 @ +0x36C
 	.4byte gBattleStringJP_STARTEDTORAIN @ +0x370
 	.4byte gBattleStringJP_DOWNPOURSTARTED @ +0x374
@@ -311,7 +311,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_SUNLIGHTFADED @ +0x398
 	.4byte gBattleStringJP_STARTEDHAIL @ +0x39C
 	.4byte gBattleStringJP_HAILCONTINUES @ +0x3A0
-	.4byte gText_Rom_5AAB90 @ +0x3A4
+	.4byte gBattleStringJP_HAILSTOPPED @ +0x3A4
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gText_Rom_5AAB90 + 0xC
 	.4byte gText_Rom_5AABA9 + 0x5
@@ -328,7 +328,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleMessageData_085AB0D0 + 0x14
 	.4byte gText_Rom_5AB0E9 + 0xA
 	.4byte gBattleStringJP_TRAINERBLOCKEDBALL @ +0x3DC
-	.4byte gText_Rom_5AB128 @ +0x3E0
+	.4byte gBattleStringJP_DONTBEATHIEF @ +0x3E0
 	.4byte gText_Rom_5AB128 + 0x13 @ +0x3E4
 	.4byte gBattleStringJP_YOUMISSEDPKMN @ +0x3E8
 	.4byte gBattleStringJP_PKMNBROKEFREE @ +0x3EC

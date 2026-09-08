@@ -216,6 +216,8 @@ gBattleStringJP_CRITICALHIT: @ 0x085AA8EE
 
 	@ src/battle_message.c:382 battle_message_line_382
 	.globl gText_Rom_5AA8FB
+	.globl gBattleStringJP_ONEHITKO
+gBattleStringJP_ONEHITKO: @ STRINGID STRINGID_ONEHITKO semantic alias; opaque base retained
 gText_Rom_5AA8FB: @ 0x085AA8FB
 	.string "いちげき ひっさつ！{EOS}"
 	.if (. - gText_Rom_5AA8FB) > 0xb
@@ -407,6 +409,8 @@ gBattleStringJP_CANTESCAPE: @ 0x085AAA7D
 
 	@ src/battle_message.c:391 battle_message_line_391
 	.globl gText_Rom_5AAA8B
+	.globl gBattleStringJP_DONTLEAVEBIRCH
+gBattleStringJP_DONTLEAVEBIRCH: @ STRINGID STRINGID_DONTLEAVEBIRCH semantic alias; opaque base retained
 gText_Rom_5AAA8B: @ 0x085AAA8B
 	.string "オダマキ『み みすてないでくれー!』\p{EOS}"
 	.if (. - gText_Rom_5AAA8B) > 0x14
@@ -429,6 +433,8 @@ gBattleStringJP_BUTITFAILED: @ 0x085AAAAC
 
 	@ src/battle_message.c:394 battle_message_line_394
 	.globl gText_Rom_5AAABD
+	.globl gBattleStringJP_ITHURTCONFUSION
+gBattleStringJP_ITHURTCONFUSION: @ STRINGID STRINGID_ITHURTCONFUSION semantic alias; opaque base retained
 gText_Rom_5AAABD: @ 0x085AAABD
 	.string "わけも わからず\nじぶんを こうげきした!{EOS}"
 	.if (. - gText_Rom_5AAABD) > 0x16
@@ -1308,6 +1314,8 @@ gBattleStringJP_TRAINERBLOCKEDBALL: @ 0x085AB115
 
 	@ src/battle_message.c:420 battle_message_line_420
 	.globl gText_Rom_5AB128
+	.globl gBattleStringJP_DONTBEATHIEF
+gBattleStringJP_DONTBEATHIEF: @ STRINGID STRINGID_DONTBEATHIEF semantic alias; opaque base retained
 gText_Rom_5AB128: @ 0x085AB128
 	.string "ひとの ものを とったら どろぼう!{EOS}"
 	.if (. - gText_Rom_5AB128) > 0x13

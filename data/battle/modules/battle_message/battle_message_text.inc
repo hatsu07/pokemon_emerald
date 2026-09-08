@@ -1274,6 +1274,8 @@ gText_Rom_5AA6AA: @ 0x085AA6AA
 
 	@ src/battle_message.c:374 battle_message_line_374
 	.globl gText_Rom_5AA6B0
+	.globl gBattleStringJP_PKMNPREVENTSSTATLOSSWITH
+gBattleStringJP_PKMNPREVENTSSTATLOSSWITH: @ STRINGID STRINGID_PKMNPREVENTSSTATLOSSWITH semantic alias; opaque base retained
 gText_Rom_5AA6B0: @ 0x085AA6B0
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_SCR_ABILITY}で\nのうりょくが さがらない!{EOS}"
 	.if (. - gText_Rom_5AA6B0) > 0x16
@@ -1287,6 +1289,8 @@ gText_Rom_5AA6B0: @ 0x085AA6B0
 	.byte 0xFD, 0x10, 0x19, 0x00, 0xFD, 0x19, 0x44, 0xFE, 0xFD, 0x0F, 0x1A, 0x00, 0x07, 0x3E, 0x12, 0x02
 	.byte 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5AA6D9
+	.globl gBattleStringJP_PKMNTRACED
+gBattleStringJP_PKMNTRACED: @ STRINGID STRINGID_PKMNTRACED semantic alias; opaque base retained
 gText_Rom_5AA6D9: @ 0x085AA6D9
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_BUFF1}の\n{B_BUFF2}を トレースした!{EOS}"
 	.if (. - gText_Rom_5AA6D9) > 0x14
@@ -1377,6 +1381,8 @@ gBattleStringJP_HAILCONTINUES: @ 0x085AAB82
 
 	@ src/battle_message.c:408 battle_message_line_408
 	.globl gText_Rom_5AAB90
+	.globl gBattleStringJP_HAILSTOPPED
+gBattleStringJP_HAILSTOPPED: @ STRINGID STRINGID_HAILSTOPPED semantic alias; opaque base retained
 gText_Rom_5AAB90: @ 0x085AAB90
 	.string "あられが ふりやんだ!{EOS}"
 	.if (. - gText_Rom_5AAB90) > 0xc
