@@ -1,46 +1,46 @@
-	@ field-script:0x259120 FieldScriptText_258CB1
-	.globl FieldScriptText_258CB1
-FieldScriptText_258CB1: @ 0x08258CB1
+	@ field-script:0x259120 BerryBlender_Text_MakePokeblocksUsingBerryBlender
+	.globl BerryBlender_Text_MakePokeblocksUsingBerryBlender
+BerryBlender_Text_MakePokeblocksUsingBerryBlender: @ 0x08258CB1
 	.string "もし　よかったら\nいっしょに　きのみブレンダーで\lポロックを　つくろうや"
 	.byte EOS
-	.if (. - FieldScriptText_258CB1) > 0x25
-	.error "FieldScriptText_258CB1 may not grow beyond its original slot"
+	.if (. - BerryBlender_Text_MakePokeblocksUsingBerryBlender) > 0x25
+	.error "BerryBlender_Text_MakePokeblocksUsingBerryBlender may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_258CB1) < 0x25
-	.space 0x25 - (. - FieldScriptText_258CB1)
+	.if (. - BerryBlender_Text_MakePokeblocksUsingBerryBlender) < 0x25
+	.space 0x25 - (. - BerryBlender_Text_MakePokeblocksUsingBerryBlender)
 	.endif
-	@ field-script:0x259164 FieldScriptText_258CD6
-	.globl FieldScriptText_258CD6
-FieldScriptText_258CD6: @ 0x08258CD6
+	@ field-script:0x259164 BerryBlender_Text_DontHaveAnyBerriesHaveOne
+	.globl BerryBlender_Text_DontHaveAnyBerriesHaveOne
+BerryBlender_Text_DontHaveAnyBerriesHaveOne: @ 0x08258CD6
 	.string "あれ？\nきのみを　もってないの？\pしかたないなぁ　もう\pおじさんの　あまった　きのみで\nよければ　あげるよ！"
 	.byte EOS
-	.if (. - FieldScriptText_258CD6) > 0x37
-	.error "FieldScriptText_258CD6 may not grow beyond its original slot"
+	.if (. - BerryBlender_Text_DontHaveAnyBerriesHaveOne) > 0x37
+	.error "BerryBlender_Text_DontHaveAnyBerriesHaveOne may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_258CD6) < 0x37
-	.space 0x37 - (. - FieldScriptText_258CD6)
+	.if (. - BerryBlender_Text_DontHaveAnyBerriesHaveOne) < 0x37
+	.space 0x37 - (. - BerryBlender_Text_DontHaveAnyBerriesHaveOne)
 	.endif
-	@ field-script:0x25917B FieldScriptText_258D0D
-	.globl FieldScriptText_258D0D
-FieldScriptText_258D0D: @ 0x08258D0D
+	@ field-script:0x25917B BerryBlender_Text_UseItToMakePokeblocksTogether
+	.globl BerryBlender_Text_UseItToMakePokeblocksTogether
+BerryBlender_Text_UseItToMakePokeblocksTogether: @ 0x08258D0D
 	.string "これで　いっしょに　きのみブレンダーで\nポロックを　つくろうや"
 	.byte EOS
-	.if (. - FieldScriptText_258D0D) > 0x20
-	.error "FieldScriptText_258D0D may not grow beyond its original slot"
+	.if (. - BerryBlender_Text_UseItToMakePokeblocksTogether) > 0x20
+	.error "BerryBlender_Text_UseItToMakePokeblocksTogether may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_258D0D) < 0x20
-	.space 0x20 - (. - FieldScriptText_258D0D)
+	.if (. - BerryBlender_Text_UseItToMakePokeblocksTogether) < 0x20
+	.space 0x20 - (. - BerryBlender_Text_UseItToMakePokeblocksTogether)
 	.endif
-	@ field-script:0x25915A FieldScriptText_258D2D
-	.globl FieldScriptText_258D2D
-FieldScriptText_258D2D: @ 0x08258D2D
+	@ field-script:0x25915A BerryBlender_Text_DontHaveAnyBerriesNoneToSpare
+	.globl BerryBlender_Text_DontHaveAnyBerriesNoneToSpare
+BerryBlender_Text_DontHaveAnyBerriesNoneToSpare: @ 0x08258D2D
 	.string "あれ？\nきのみを　もってないの？\pおじさんの　あまりが　あれば\nあげるん　だけど…\pきょうは　もう　あまって\nないんだ　すまんな"
 	.byte EOS
-	.if (. - FieldScriptText_258D2D) > 0x41
-	.error "FieldScriptText_258D2D may not grow beyond its original slot"
+	.if (. - BerryBlender_Text_DontHaveAnyBerriesNoneToSpare) > 0x41
+	.error "BerryBlender_Text_DontHaveAnyBerriesNoneToSpare may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_258D2D) < 0x41
-	.space 0x41 - (. - FieldScriptText_258D2D)
+	.if (. - BerryBlender_Text_DontHaveAnyBerriesNoneToSpare) < 0x41
+	.space 0x41 - (. - BerryBlender_Text_DontHaveAnyBerriesNoneToSpare)
 	.endif
 	@ analyzed canonical ROM range 0x08258D6E-0x082593C4
 	@ semantic recovery: script_data; byte-verified against linked ROM
@@ -395,7 +395,7 @@ BerryBlender_EventScript_ExpertMCheckGiveBerry: @ 0x082590F8
 	goto_if 0x01, BerryBlender_EventScript_ExpertMNoBerries
 	end
 BerryBlender_EventScript_ExpertMPlayerHasBerries: @ 0x0825911E
-	loadword 0x00, FieldScriptText_258CB1
+	loadword 0x00, BerryBlender_Text_MakePokeblocksUsingBerryBlender
 	callstd 0x04
 	release
 	end
@@ -414,18 +414,18 @@ BerryBlender_EventScript_ExpertMNoBerries: @ 0x08259128
 	goto BerryBlender_EventScript_ExpertMGiveBerry
 	.byte 0x02
 BerryBlender_EventScript_ExpertMNoSpareBerries: @ 0x08259158
-	loadword 0x00, FieldScriptText_258D2D
+	loadword 0x00, BerryBlender_Text_DontHaveAnyBerriesNoneToSpare
 	callstd 0x04
 	release
 	end
 BerryBlender_EventScript_ExpertMGiveBerry: @ 0x08259162
-	loadword 0x00, FieldScriptText_258CD6
+	loadword 0x00, BerryBlender_Text_DontHaveAnyBerriesHaveOne
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0087
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	setflag 0x0921
-	loadword 0x00, FieldScriptText_258D0D
+	loadword 0x00, BerryBlender_Text_UseItToMakePokeblocksTogether
 	callstd 0x04
 	release
 	end

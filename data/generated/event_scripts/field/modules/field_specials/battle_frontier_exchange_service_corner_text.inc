@@ -1,414 +1,414 @@
-	@ field-script:0x235B01 FieldScriptText_236288
-	.globl FieldScriptText_236288
-FieldScriptText_236288: @ 0x08236288
+	@ field-script:0x235B01 BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize
+	.globl BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize
+BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize: @ 0x08236288
 	.string "ひきかえサービス　コーナーへ\nようこそ！\pこちらでは　おきゃくさまの　ためた\nバトルポイントと　すてきな　けいひんを\lこうかん　いたします！\pでは　けいひんを　おえらび　ください！"
 	.byte EOS
-	.if (. - FieldScriptText_236288) > 0x5b
-	.error "FieldScriptText_236288 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize) > 0x5b
+	.error "BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236288) < 0x5b
-	.space 0x5b - (. - FieldScriptText_236288)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize) < 0x5b
+	.space 0x5b - (. - BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize)
 	.endif
 	@ Embedded ROM bytes: file offset 0x2362E3, size 0x13
 	@ semanticized-mass: charmap string (19 bytes including EOS)
 	.string "では　けいひんを　おえらび　ください"
 	.byte EOS
-	@ field-script:0x235CAE FieldScriptText_2362F6
-	.globl FieldScriptText_2362F6
-FieldScriptText_2362F6: @ 0x082362F6
+	@ field-script:0x235CAE BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster: @ 0x082362F6
 	.string "キッスポスターで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2362F6) > 0x13
-	.error "FieldScriptText_2362F6 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2362F6) < 0x13
-	.space 0x13 - (. - FieldScriptText_2362F6)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissPoster)
 	.endif
-	@ field-script:0x235CD1 FieldScriptText_236309
-	.globl FieldScriptText_236309
-FieldScriptText_236309: @ 0x08236309
+	@ field-script:0x235CD1 BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion: @ 0x08236309
 	.string "キッスクッションで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236309) > 0x14
-	.error "FieldScriptText_236309 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236309) < 0x14
-	.space 0x14 - (. - FieldScriptText_236309)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKissCushion)
 	.endif
-	@ field-script:0x235CF4 FieldScriptText_23631D
-	.globl FieldScriptText_23631D
-FieldScriptText_23631D: @ 0x0823631D
+	@ field-script:0x235CF4 BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll: @ 0x0823631D
 	.string "ムチュールドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_23631D) > 0x14
-	.error "FieldScriptText_23631D may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23631D) < 0x14
-	.space 0x14 - (. - FieldScriptText_23631D)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmSmoochumDoll)
 	.endif
-	@ field-script:0x235D17 FieldScriptText_236331
-	.globl FieldScriptText_236331
-FieldScriptText_236331: @ 0x08236331
+	@ field-script:0x235D17 BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll: @ 0x08236331
 	.string "トゲピードールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236331) > 0x13
-	.error "FieldScriptText_236331 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236331) < 0x13
-	.space 0x13 - (. - FieldScriptText_236331)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmTogepiDoll)
 	.endif
 
-	@ field-script:0x235D3A FieldScriptText_236344
-	.globl FieldScriptText_236344
-FieldScriptText_236344: @ 0x08236344
+	@ field-script:0x235D3A BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll: @ 0x08236344
 	.string "ニャースドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236344) > 0x13
-	.error "FieldScriptText_236344 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236344) < 0x13
-	.space 0x13 - (. - FieldScriptText_236344)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmMeowthDoll)
 	.endif
-	@ field-script:0x235D5D FieldScriptText_236357
-	.globl FieldScriptText_236357
-FieldScriptText_236357: @ 0x08236357
+	@ field-script:0x235D5D BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll: @ 0x08236357
 	.string "ピッピドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236357) > 0x12
-	.error "FieldScriptText_236357 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll) > 0x12
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236357) < 0x12
-	.space 0x12 - (. - FieldScriptText_236357)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll) < 0x12
+	.space 0x12 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmClefairyDoll)
 	.endif
-	@ field-script:0x235D80 FieldScriptText_236369
-	.globl FieldScriptText_236369
-FieldScriptText_236369: @ 0x08236369
+	@ field-script:0x235D80 BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll: @ 0x08236369
 	.string "メタモンドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236369) > 0x13
-	.error "FieldScriptText_236369 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236369) < 0x13
-	.space 0x13 - (. - FieldScriptText_236369)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmDittoDoll)
 	.endif
-	@ field-script:0x235DA3 FieldScriptText_23637C
-	.globl FieldScriptText_23637C
-FieldScriptText_23637C: @ 0x0823637C
+	@ field-script:0x235DA3 BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll: @ 0x0823637C
 	.string "ヒノアラシドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_23637C) > 0x14
-	.error "FieldScriptText_23637C may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23637C) < 0x14
-	.space 0x14 - (. - FieldScriptText_23637C)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCyndaquilDoll)
 	.endif
-	@ field-script:0x235DC6 FieldScriptText_236390
-	.globl FieldScriptText_236390
-FieldScriptText_236390: @ 0x08236390
+	@ field-script:0x235DC6 BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll: @ 0x08236390
 	.string "チコリータドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236390) > 0x14
-	.error "FieldScriptText_236390 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236390) < 0x14
-	.space 0x14 - (. - FieldScriptText_236390)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmChikoritaDoll)
 	.endif
-	@ field-script:0x235DE9 FieldScriptText_2363A4
-	.globl FieldScriptText_2363A4
-FieldScriptText_2363A4: @ 0x082363A4
+	@ field-script:0x235DE9 BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll: @ 0x082363A4
 	.string "ワニノコドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2363A4) > 0x13
-	.error "FieldScriptText_2363A4 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2363A4) < 0x13
-	.space 0x13 - (. - FieldScriptText_2363A4)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmTotodileDoll)
 	.endif
-	@ field-script:0x235E80 FieldScriptText_2363B7
-	.globl FieldScriptText_2363B7
-FieldScriptText_2363B7: @ 0x082363B7
+	@ field-script:0x235E80 BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll: @ 0x082363B7
 	.string "ラプラスドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2363B7) > 0x13
-	.error "FieldScriptText_2363B7 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2363B7) < 0x13
-	.space 0x13 - (. - FieldScriptText_2363B7)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmLaprasDoll)
 	.endif
-	@ field-script:0x235EA3 FieldScriptText_2363CA
-	.globl FieldScriptText_2363CA
-FieldScriptText_2363CA: @ 0x082363CA
+	@ field-script:0x235EA3 BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll: @ 0x082363CA
 	.string "カビゴンドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2363CA) > 0x13
-	.error "FieldScriptText_2363CA may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2363CA) < 0x13
-	.space 0x13 - (. - FieldScriptText_2363CA)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmSnorlaxDoll)
 	.endif
-	@ field-script:0x235EC6 FieldScriptText_2363DD
-	.globl FieldScriptText_2363DD
-FieldScriptText_2363DD: @ 0x082363DD
+	@ field-script:0x235EC6 BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll: @ 0x082363DD
 	.string "フシギバナドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2363DD) > 0x14
-	.error "FieldScriptText_2363DD may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2363DD) < 0x14
-	.space 0x14 - (. - FieldScriptText_2363DD)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmVenusaurDoll)
 	.endif
-	@ field-script:0x235EE9 FieldScriptText_2363F1
-	.globl FieldScriptText_2363F1
-FieldScriptText_2363F1: @ 0x082363F1
+	@ field-script:0x235EE9 BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll: @ 0x082363F1
 	.string "リザードンドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2363F1) > 0x14
-	.error "FieldScriptText_2363F1 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2363F1) < 0x14
-	.space 0x14 - (. - FieldScriptText_2363F1)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCharizardDoll)
 	.endif
-	@ field-script:0x235F0C FieldScriptText_236405
-	.globl FieldScriptText_236405
-FieldScriptText_236405: @ 0x08236405
+	@ field-script:0x235F0C BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll: @ 0x08236405
 	.string "カメックスドールで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236405) > 0x14
-	.error "FieldScriptText_236405 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236405) < 0x14
-	.space 0x14 - (. - FieldScriptText_236405)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmBlastoiseDoll)
 	.endif
-	@ field-script:0x235FAE FieldScriptText_236419
-	.globl FieldScriptText_236419
-FieldScriptText_236419: @ 0x08236419
+	@ field-script:0x235FAE BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein: @ 0x08236419
 	.string "タウリンで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236419) > 0x10
-	.error "FieldScriptText_236419 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein) > 0x10
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236419) < 0x10
-	.space 0x10 - (. - FieldScriptText_236419)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein) < 0x10
+	.space 0x10 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmProtein)
 	.endif
-	@ field-script:0x235FD1 FieldScriptText_236429
-	.globl FieldScriptText_236429
-FieldScriptText_236429: @ 0x08236429
+	@ field-script:0x235FD1 BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium: @ 0x08236429
 	.string "リゾチウムで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236429) > 0x11
-	.error "FieldScriptText_236429 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium) > 0x11
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236429) < 0x11
-	.space 0x11 - (. - FieldScriptText_236429)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium) < 0x11
+	.space 0x11 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCalcium)
 	.endif
-	@ field-script:0x235FF4 FieldScriptText_23643A
-	.globl FieldScriptText_23643A
-FieldScriptText_23643A: @ 0x0823643A
+	@ field-script:0x235FF4 BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron: @ 0x0823643A
 	.string "ブロムヘキシンで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_23643A) > 0x13
-	.error "FieldScriptText_23643A may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23643A) < 0x13
-	.space 0x13 - (. - FieldScriptText_23643A)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmIron)
 	.endif
-	@ field-script:0x236017 FieldScriptText_23644D
-	.globl FieldScriptText_23644D
-FieldScriptText_23644D: @ 0x0823644D
+	@ field-script:0x236017 BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc: @ 0x0823644D
 	.string "キトサンで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_23644D) > 0x10
-	.error "FieldScriptText_23644D may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc) > 0x10
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23644D) < 0x10
-	.space 0x10 - (. - FieldScriptText_23644D)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc) < 0x10
+	.space 0x10 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmZinc)
 	.endif
-	@ field-script:0x23603A FieldScriptText_23645D
-	.globl FieldScriptText_23645D
-FieldScriptText_23645D: @ 0x0823645D
+	@ field-script:0x23603A BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos: @ 0x0823645D
 	.string "インドメタシンで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_23645D) > 0x13
-	.error "FieldScriptText_23645D may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23645D) < 0x13
-	.space 0x13 - (. - FieldScriptText_23645D)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmCarbos)
 	.endif
-	@ field-script:0x23605D FieldScriptText_236470
-	.globl FieldScriptText_236470
-FieldScriptText_236470: @ 0x08236470
+	@ field-script:0x23605D BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp: @ 0x08236470
 	.string "マックスアップで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236470) > 0x13
-	.error "FieldScriptText_236470 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236470) < 0x13
-	.space 0x13 - (. - FieldScriptText_236470)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmHPUp)
 	.endif
-	@ field-script:0x2361AC FieldScriptText_236483
-	.globl FieldScriptText_236483
-FieldScriptText_236483: @ 0x08236483
+	@ field-script:0x2361AC BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder: @ 0x08236483
 	.string "ひかりのこなで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236483) > 0x12
-	.error "FieldScriptText_236483 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder) > 0x12
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236483) < 0x12
-	.space 0x12 - (. - FieldScriptText_236483)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder) < 0x12
+	.space 0x12 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmBrightpowder)
 	.endif
-	@ field-script:0x236143 FieldScriptText_236495
-	.globl FieldScriptText_236495
-FieldScriptText_236495: @ 0x08236495
+	@ field-script:0x236143 BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb: @ 0x08236495
 	.string "しろいハーブで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236495) > 0x12
-	.error "FieldScriptText_236495 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb) > 0x12
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236495) < 0x12
-	.space 0x12 - (. - FieldScriptText_236495)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb) < 0x12
+	.space 0x12 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmWhiteHerb)
 	.endif
-	@ field-script:0x236166 FieldScriptText_2364A7
-	.globl FieldScriptText_2364A7
-FieldScriptText_2364A7: @ 0x082364A7
+	@ field-script:0x236166 BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw: @ 0x082364A7
 	.string "せんせいのツメで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2364A7) > 0x13
-	.error "FieldScriptText_2364A7 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2364A7) < 0x13
-	.space 0x13 - (. - FieldScriptText_2364A7)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmQuickClaw)
 	.endif
-	@ field-script:0x236189 FieldScriptText_2364BA
-	.globl FieldScriptText_2364BA
-FieldScriptText_2364BA: @ 0x082364BA
+	@ field-script:0x236189 BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb: @ 0x082364BA
 	.string "メンタルハーブで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2364BA) > 0x13
-	.error "FieldScriptText_2364BA may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb) > 0x13
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2364BA) < 0x13
-	.space 0x13 - (. - FieldScriptText_2364BA)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb) < 0x13
+	.space 0x13 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmMentalHerb)
 	.endif
-	@ field-script:0x2361CF FieldScriptText_2364CD
-	.globl FieldScriptText_2364CD
-FieldScriptText_2364CD: @ 0x082364CD
+	@ field-script:0x2361CF BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand: @ 0x082364CD
 	.string "こだわりハチマキで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2364CD) > 0x14
-	.error "FieldScriptText_2364CD may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2364CD) < 0x14
-	.space 0x14 - (. - FieldScriptText_2364CD)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmChoiceBand)
 	.endif
-	@ field-script:0x2361F2 FieldScriptText_2364E1
-	.globl FieldScriptText_2364E1
-FieldScriptText_2364E1: @ 0x082364E1
+	@ field-script:0x2361F2 BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock: @ 0x082364E1
 	.string "おうじゃのしるしで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2364E1) > 0x14
-	.error "FieldScriptText_2364E1 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2364E1) < 0x14
-	.space 0x14 - (. - FieldScriptText_2364E1)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmKingsRock)
 	.endif
-	@ field-script:0x236215 FieldScriptText_2364F5
-	.globl FieldScriptText_2364F5
-FieldScriptText_2364F5: @ 0x082364F5
+	@ field-script:0x236215 BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand: @ 0x082364F5
 	.string "きあいのハチマキで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_2364F5) > 0x14
-	.error "FieldScriptText_2364F5 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand) > 0x14
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2364F5) < 0x14
-	.space 0x14 - (. - FieldScriptText_2364F5)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand) < 0x14
+	.space 0x14 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmFocusBand)
 	.endif
-	@ field-script:0x236238 FieldScriptText_236509
-	.globl FieldScriptText_236509
-FieldScriptText_236509: @ 0x08236509
+	@ field-script:0x236238 BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens: @ 0x08236509
 	.string "ピントレンズで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_236509) > 0x12
-	.error "FieldScriptText_236509 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens) > 0x12
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236509) < 0x12
-	.space 0x12 - (. - FieldScriptText_236509)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens) < 0x12
+	.space 0x12 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmScopeLens)
 	.endif
-	@ field-script:0x236120 FieldScriptText_23651B
-	.globl FieldScriptText_23651B
-FieldScriptText_23651B: @ 0x0823651B
+	@ field-script:0x236120 BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers
+BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers: @ 0x0823651B
 	.string "たべのこしで　よろしい　ですか？"
 	.byte EOS
-	.if (. - FieldScriptText_23651B) > 0x11
-	.error "FieldScriptText_23651B may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers) > 0x11
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23651B) < 0x11
-	.space 0x11 - (. - FieldScriptText_23651B)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers) < 0x11
+	.space 0x11 - (. - BattleFrontier_ExchangeServiceCorner_Text_ConfirmLeftovers)
 	.endif
-	@ field-script:0x235B94 FieldScriptText_23652C
-	.globl FieldScriptText_23652C
-FieldScriptText_23652C: @ 0x0823652C
+	@ field-script:0x235B94 BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC
+	.globl BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC
+BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC: @ 0x0823652C
 	.string "ありがとう　ございます！\pごじたくの　パソコンに\nおおくりして　おきますね"
 	.byte EOS
-	.if (. - FieldScriptText_23652C) > 0x26
-	.error "FieldScriptText_23652C may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC) > 0x26
+	.error "BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23652C) < 0x26
-	.space 0x26 - (. - FieldScriptText_23652C)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC) < 0x26
+	.space 0x26 - (. - BattleFrontier_ExchangeServiceCorner_Text_WellSendItToPC)
 	.endif
-	@ field-script:0x235BDD FieldScriptText_236552
-	.globl FieldScriptText_236552
-FieldScriptText_236552: @ 0x08236552
+	@ field-script:0x235BDD BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize
+	.globl BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize
+BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize: @ 0x08236552
 	.string "どうぞ　おうけとりください！"
 	.byte EOS
-	.if (. - FieldScriptText_236552) > 0xf
-	.error "FieldScriptText_236552 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize) > 0xf
+	.error "BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236552) < 0xf
-	.space 0xf - (. - FieldScriptText_236552)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize) < 0xf
+	.space 0xf - (. - BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize)
 	.endif
-	@ field-script:0x235B2A FieldScriptText_236561
-	.globl FieldScriptText_236561
-FieldScriptText_236561: @ 0x08236561
+	@ field-script:0x235B2A BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints
+	.globl BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints
+BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints: @ 0x08236561
 	.string "おきゃくさま……\nバトルポイントが　たりません……"
 	.byte EOS
-	.if (. - FieldScriptText_236561) > 0x1a
-	.error "FieldScriptText_236561 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints) > 0x1a
+	.error "BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236561) < 0x1a
-	.space 0x1a - (. - FieldScriptText_236561)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints) < 0x1a
+	.space 0x1a - (. - BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints)
 	.endif
-	@ field-script:0x235BAD FieldScriptText_23657B
-	.globl FieldScriptText_23657B
-FieldScriptText_23657B: @ 0x0823657B
+	@ field-script:0x235BAD BattleFrontier_ExchangeServiceCorner_Text_PCIsFull
+	.globl BattleFrontier_ExchangeServiceCorner_Text_PCIsFull
+BattleFrontier_ExchangeServiceCorner_Text_PCIsFull: @ 0x0823657B
 	.string "おきゃくさま……\nパソコンが　いっぱいの　ようです……"
 	.byte EOS
-	.if (. - FieldScriptText_23657B) > 0x1c
-	.error "FieldScriptText_23657B may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_PCIsFull) > 0x1c
+	.error "BattleFrontier_ExchangeServiceCorner_Text_PCIsFull may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_23657B) < 0x1c
-	.space 0x1c - (. - FieldScriptText_23657B)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_PCIsFull) < 0x1c
+	.space 0x1c - (. - BattleFrontier_ExchangeServiceCorner_Text_PCIsFull)
 	.endif
-	@ field-script:0x235BF6 FieldScriptText_236597
-	.globl FieldScriptText_236597
-FieldScriptText_236597: @ 0x08236597
+	@ field-script:0x235BF6 BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt
+	.globl BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt
+BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt: @ 0x08236597
 	.string "おきゃくさま……\nそれいじょう　もつことは　できません……"
 	.byte EOS
-	.if (. - FieldScriptText_236597) > 0x1e
-	.error "FieldScriptText_236597 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt) > 0x1e
+	.error "BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_236597) < 0x1e
-	.space 0x1e - (. - FieldScriptText_236597)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt) < 0x1e
+	.space 0x1e - (. - BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt)
 	.endif
-	@ field-script:0x235B0D FieldScriptText_2365B5
-	.globl FieldScriptText_2365B5
-FieldScriptText_2365B5: @ 0x082365B5
+	@ field-script:0x235B0D BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints
+	.globl BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints
+BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints: @ 0x082365B5
 	.string "ありがとう　ございました\pバトルポイントが　たまりましたら\nまた　おこしください"
 	.byte EOS
-	.if (. - FieldScriptText_2365B5) > 0x29
-	.error "FieldScriptText_2365B5 may not grow beyond its original slot"
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints) > 0x29
+	.error "BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2365B5) < 0x29
-	.space 0x29 - (. - FieldScriptText_2365B5)
+	.if (. - BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints) < 0x29
+	.space 0x29 - (. - BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints)
 	.endif
 	@ data/maps/BattleFrontier_ExchangeServiceCorner/scripts.inc:386 BattleFrontier_ExchangeServiceCorner_Text_WishIHadAllDolls
 	.globl BattleFrontier_ExchangeServiceCorner_Text_WishIHadAllDolls
