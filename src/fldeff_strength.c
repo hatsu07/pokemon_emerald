@@ -24,7 +24,7 @@ extern u32 gFieldEffectArguments[];
 extern struct Task gTasks[];
 extern struct Pokemon gPlayerParty[];
 extern u8 gStringVar1[];
-extern const u8 EventScript_08256797[];
+extern const u8 EventScript_UseStrength[];
 
 bool8 CheckObjectGraphicsInFrontOfPlayer(u8 graphicsId);
 u8 GetCursorSelectionMonId(void);
@@ -55,7 +55,7 @@ bool8 SetUpFieldMove_Strength(void)
 void FieldCallback_Strength(void)
 {
     gFieldEffectArguments[0] = GetCursorSelectionMonId();
-    ScriptContext1_SetupScript(EventScript_08256797);
+    ScriptContext1_SetupScript(EventScript_UseStrength);
 }
 
 bool8 FldEff_UseStrength(void)

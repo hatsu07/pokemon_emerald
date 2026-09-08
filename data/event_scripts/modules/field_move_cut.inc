@@ -24,7 +24,6 @@ lockall
 	.byte 0x02
 	@ analyzed canonical ROM range 0x08256612-0x0825663A
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08256612: @ 0x08256612
 .globl EventScript_UseCut
 EventScript_UseCut: @ 0x08256612
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT

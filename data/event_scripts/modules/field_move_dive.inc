@@ -31,7 +31,6 @@ Text_MonUsedWaterfall: @ 0x082568D8
 	.endif
 	@ analyzed canonical ROM range 0x082568EA-0x08256934
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_082568EA: @ 0x082568EA
 .globl EventScript_UseDive
 EventScript_UseDive: @ 0x082568EA
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
@@ -52,19 +51,16 @@ EventScript_UseDive: @ 0x082568EA
 	dofieldeffect 0x002C
 	goto EventScript_EndDive
 	.byte 0x02
-EventScript_08256929: @ 0x08256929
 EventScript_CantDive: @ 0x08256929
 	loadword 0x00, Text_CantDive
 	callstd 0x04
 	releaseall
 	end
-EventScript_08256933: @ 0x08256933
 EventScript_EndDive: @ 0x08256933
 	releaseall
 	end
 	@ analyzed canonical ROM range 0x08256935-0x08256984
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08256935: @ 0x08256935
 .globl EventScript_UseDiveUnderwater
 EventScript_UseDiveUnderwater: @ 0x08256935
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
@@ -85,7 +81,6 @@ EventScript_UseDiveUnderwater: @ 0x08256935
 	dofieldeffect 0x002C
 	goto EventScript_EndSurface
 	.byte 0x02
-EventScript_08256974: @ 0x08256974
 EventScript_CantSurface: @ 0x08256974
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
@@ -94,7 +89,6 @@ EventScript_CantSurface: @ 0x08256974
 	callstd 0x04
 	goto EventScript_EndSurface
 	.byte 0x02
-EventScript_08256983: @ 0x08256983
 EventScript_EndSurface: @ 0x08256983
 	releaseall
 	end

@@ -44,7 +44,6 @@ Text_StrengthActivated: @ 0x08256843
 	.endif
 	@ analyzed canonical ROM range 0x0825685D-0x08256896
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_0825685D: @ 0x0825685D
 .globl EventScript_UseWaterfall
 EventScript_UseWaterfall: @ 0x0825685D
 	lockall
@@ -63,7 +62,6 @@ EventScript_UseWaterfall: @ 0x0825685D
 	goto EventScript_EndWaterfall
 	@ analyzed canonical ROM range 0x08256897-0x082568A1
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08256897: @ 0x08256897
 .globl EventScript_CannotUseWaterfall
 EventScript_CannotUseWaterfall: @ 0x08256897
 	lockall

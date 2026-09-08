@@ -22,7 +22,6 @@ lockall
 	.byte 0x02
 	@ analyzed canonical ROM range 0x08256797-0x082567C5
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08256797: @ 0x08256797
 .globl EventScript_UseStrength
 EventScript_UseStrength: @ 0x08256797
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
@@ -32,7 +31,6 @@ EventScript_UseStrength: @ 0x08256797
 	waitstate
 	goto EventScript_ActivateStrength
 	.byte 0x02
-EventScript_082567A2: @ 0x082567A2
 EventScript_ActivateStrength: @ 0x082567A2
 	setflag 0x0889
 	loadword 0x00, Text_MonUsedStrength

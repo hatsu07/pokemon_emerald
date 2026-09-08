@@ -77,7 +77,6 @@ FieldScriptText_257E87: @ 0x08257E87
 	.endif
 	@ analyzed canonical ROM range 0x08257EE2-0x082585CE
 	@ semantic recovery: script_data; byte-verified against linked ROM
-EventScript_08257EE2: @ 0x08257EE2
 .globl EventScript_UseFlash
 EventScript_UseFlash: @ 0x08257EE2
 	animateflash 0x01
