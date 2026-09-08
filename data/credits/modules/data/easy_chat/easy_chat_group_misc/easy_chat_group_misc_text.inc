@@ -350,8 +350,10 @@ gEasyChatWordJP_Misc_Migi: @ 0x08577FB6
 	.error "Easy Chat Misc migi prefix changed size"
 .endif
 	.globl gEasyChatGroup_Misc
+	.globl gEasyChatWordJP_Misc_Aa
+	.set gEasyChatWordJP_Misc_Aa, 0x08577F20 @ JP Easy Chat word; bytes already emitted in preceding ROM data
 gEasyChatGroup_Misc: @ 0x08577FBC
-	easy_chat_word_info 0x08577F20, 0, 1 @ word 0
+	easy_chat_word_info gEasyChatWordJP_Misc_Aa, 0, 1 @ word 0
 	easy_chat_word_info gEasyChatWordJP_Misc_Acchi, 1, 1 @ word 1
 	easy_chat_word_info gEasyChatWordJP_Misc_Ano, 2, 1 @ word 2
 	easy_chat_word_info gEasyChatWordJP_Misc_Arya, 3, 1 @ word 3
