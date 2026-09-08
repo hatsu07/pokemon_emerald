@@ -2567,4 +2567,1316 @@ World System
 16. Softlock 防止を最重要要件の一つとする。
 17. Open World の膨大な進行順を自動テスト可能にする。
 
+---
 
+# 39. Multi-Region Architecture
+
+将来的に Emerald JP を基盤として、Hoenn だけでなく Kanto / Johto / Sevii Islands、および映画・アニメ限定地域を一つの世界として扱える構造を目指す。
+
+```text
+Pokémon World
+│
+├─ Hoenn
+├─ Kanto
+├─ Johto
+├─ Sevii Islands
+└─ Special Areas
+```
+
+原則:
+
+1. Engine は Emerald JP を基準とする。
+2. 各地方のゲーム内容は元作品から抽出・変換して取り込む。
+3. グラフィック全体のテイストは Emerald に統一する。
+4. 各地方の固有キャラクター・ランドマークのみ必要に応じて新規制作する。
+5. World State / World Tier / Quest / Time / Transport は地方を跨ぐ共通システムとする。
+6. 各地方のストーリーは独立状態を持ちながら、Global World State と連携する。
+
+---
+
+## 39.1 Region と World Area
+
+地方と細かな地域を分離する。
+
+```c
+enum Region
+{
+    REGION_HOENN,
+    REGION_KANTO,
+    REGION_JOHTO,
+    REGION_SEVII,
+    REGION_SPECIAL,
+};
+```
+
+さらに必要に応じて、
+
+```c
+enum WorldArea
+{
+    AREA_HOENN_MAINLAND,
+    AREA_KANTO_MAINLAND,
+    AREA_JOHTO_MAINLAND,
+    AREA_SEVII,
+
+    AREA_ALTO_MARE,
+    AREA_FORINA,
+    // ...
+};
+```
+
+を持つ。
+
+`Region` は大きな地方単位、`WorldArea` は映画都市・孤立島・特殊ダンジョン等の細かな地理単位として使用する。
+
+---
+
+## 39.2 Global World State と Region Progress
+
+地方ごとの進行状態を完全に一つの値へ押し込まない。
+
+概念:
+
+```c
+struct WorldState
+{
+    u8 totalBadges;
+    u8 worldTier;
+
+    struct HoennProgress hoenn;
+    struct KantoProgress kanto;
+    struct JohtoProgress johto;
+    struct SeviiProgress sevii;
+};
+```
+
+用途を分ける。
+
+```text
+Global
+- total badges
+- world tier
+- common quest state
+- global time
+- global unlock
+
+Region
+- regional badges
+- regional story chapters
+- local villain-team progress
+- regional legendary quest
+```
+
+---
+
+# 40. Kanto Import Strategy
+
+Kanto は主に FRLG をデータソースとして扱う。
+
+```text
+FRLG
+↓
+map topology
+NPC placement
+trainer data
+wild encounters
+event scripts
+story structure
+↓
+Emerald-compatible representation
+```
+
+グラフィックは FRLG をそのままコピーするのではなく、Emerald のタイル・NPC・UI テイストへ変換する。
+
+---
+
+## 40.1 Kanto Maps
+
+FRLG の metatile ID は Emerald と互換ではないため、そのままコピーしない。
+
+```text
+FRLG map blocks
+        ↓
+semantic tile mapping
+        ↓
+Emerald metatiles
+        ↓
+Emerald-style Kanto map
+```
+
+例:
+
+```text
+FRLG_GRASS
+→ EMERALD_GRASS
+
+FRLG_TREE
+→ EMERALD_TREE
+
+FRLG_PATH
+→ EMERALD_PATH
+```
+
+完全自動変換を前提にせず、
+
+```text
+automatic conversion
++
+manual correction
+```
+
+を想定する。
+
+---
+
+## 40.2 Kanto NPC
+
+NPC 配置・向き・movement・script は FRLG データを利用できる。
+
+```text
+FRLG graphics_id
+↓
+Emerald-compatible sprite mapping
+```
+
+汎用 NPC は Emerald 既存画像を使う。
+
+例:
+
+```text
+Youngster
+Bug Catcher
+Old Man
+Girl
+Sailor
+Scientist
+```
+
+一方、固有キャラクターは必要に応じて Emerald 風に新規作成する。
+
+候補:
+
+- Professor Oak
+- Brock
+- Misty
+- Lt. Surge
+- Erika
+- Koga
+- Sabrina
+- Blaine
+- Giovanni
+- FRLG Rival
+- Team Rocket 固有キャラクター
+
+---
+
+## 40.3 Kanto Trainers
+
+FRLG Trainer data を Emerald Trainer 形式へ変換する。
+
+```text
+FRLG trainer
+↓
+class mapping
+trainer pic mapping
+party conversion
+AI conversion
+↓
+Emerald trainer data
+```
+
+ただしレベルを固定コピーせず、World Tier と統合する。
+
+例:
+
+```text
+Route 3 Trainer
+
+Tier 0
+→ 原作相当
+
+Tier 4
+→ 中間進化・技強化
+
+Tier 8
+→ 最終進化・持ち物・Smart AI
+```
+
+---
+
+## 40.4 Kanto Events
+
+FRLG の基本 Event Script は Emerald DSL へ変換できる。
+
+移植しやすいもの:
+
+- 会話
+- flag / var
+- NPC movement
+- item
+- trainer battle
+- warp
+- basic story sequence
+
+FRLG 固有 `special` / C 処理は、Emerald に同等処理があるか確認する。
+
+```text
+FRLG special
+    ↓
+Emerald equivalent?
+├─ YES → remap
+└─ NO  → new C implementation
+```
+
+FRLG 固有システム例:
+
+- Fame Checker
+- VS Seeker
+- Teachy TV
+- Trainer Tower
+- Sevii Network Machine
+- FRLG specific world map behavior
+
+必要なものだけ Emerald 側へ再実装する。
+
+---
+
+# 41. Johto Import Strategy
+
+Johto は Crystal と HGSS を役割分担して利用する。
+
+```text
+Crystal
+→ 2D topology
+→ event structure
+→ NPC / warp / trainer / time-based logic
+
+HGSS
+→ improved geography
+→ additional facilities
+→ modern trainer data
+→ expanded story/events
+→ modern Johto design
+
+Emerald
+→ engine
+→ graphics style
+→ runtime representation
+```
+
+原則:
+
+> HGSS を GBA へ直接移植するのではなく、HGSS のゲームデザインを Emerald Engine で再実装する。
+
+---
+
+## 41.1 Crystal の役割
+
+Crystal は 2D であるため、Emerald への地形変換の基礎に向いている。
+
+利用候補:
+
+- warp
+- coord event
+- background event
+- object event
+- trainer event
+- movement
+- flags
+- time-of-day behavior
+- phone/rematch structure
+- weekday events
+
+---
+
+## 41.2 HGSS の役割
+
+HGSS は DS 固有形式なので map model / graphics / sound を直接移植しない。
+
+代わりに、
+
+- 建物配置
+- 道路構成
+- modern Johto map design
+- Safari Zone
+- Pokéathlon
+- Kimono Girls expansion
+- Rocket event improvements
+- trainer parties
+- gym rematches
+- enhanced Kanto-Johto connection
+- additional legendary events
+
+等を設計資料・データソースとして利用する。
+
+---
+
+## 41.3 Johto Maps
+
+推奨変換:
+
+```text
+HGSS layout/design
+        +
+Crystal 2D topology
+        ↓
+Emerald metatile reconstruction
+        ↓
+Emerald-style Johto
+```
+
+例:
+
+```text
+Goldenrod
+Ecruteak
+Olivine
+Blackthorn
+New Bark
+Azalea
+Violet
+Mahogany
+```
+
+HGSS の街並みをそのまま 3D→2D 変換するのではなく、Crystal の 2D 構造を補助にして Emerald 用に再設計する。
+
+---
+
+## 41.4 Johto Trainers
+
+Johto のボス・一般トレーナーは HGSS 構成をベースにしつつ、World Tier と Smart AI へ接続する。
+
+例:
+
+```text
+Whitney as Gym #1
+→ low-tier team
+
+Whitney as Gym #4
+→ HGSS-like team
+
+Whitney as Gym #10+
+→ expanded team + items + Smart AI
+```
+
+---
+
+## 41.5 Johto 固有グラフィック
+
+Emerald に対応する固有画像がないものは Emerald 風に新規作成する。
+
+候補:
+
+- Falkner
+- Bugsy
+- Whitney
+- Morty
+- Chuck
+- Jasmine
+- Pryce
+- Clair
+- Professor Elm
+- Silver
+- Kimono Girls
+- Rocket Executives
+- Johto-specific important NPCs
+
+新規制作は主に、
+
+```text
+Battle Trainer Pic
+Overworld Sprite
+必要なら特殊 UI 用画像
+```
+
+に限定する。
+
+---
+
+# 42. Emerald-Style Visual Direction
+
+全地方を一つのゲームとして統一するため、グラフィックの基準は Emerald とする。
+
+```text
+Hoenn
+→ Emerald original
+
+Kanto
+→ FRLG geography + Emerald visuals
+
+Johto
+→ Crystal/HGSS geography + Emerald visuals
+
+Sevii
+→ FRLG geography + Emerald visuals
+
+Special Areas
+→ source setting + Emerald visuals
+```
+
+再利用優先:
+
+- grass
+- water
+- trees
+- roads
+- cliffs
+- generic houses
+- generic interiors
+- caves
+- generic NPCs
+- generic trainers
+
+新規制作優先:
+
+- gym leaders
+- champions
+- rivals
+- professors
+- villain bosses
+- iconic characters
+- unique landmarks
+- unique movie/anime locations
+
+---
+
+# 43. Music Import and Regional Audio
+
+音楽も地方ごとの個性を残しつつ、最終的な再生系は Emerald の M4A / MP2K 系へ統一する。
+
+---
+
+## 43.1 FRLG Music
+
+FRLG と Emerald は同世代 GBA のサウンドエンジン系統なので、Kanto 曲は比較的移植しやすい。
+
+必要要素:
+
+```text
+song sequence
++
+voicegroup
++
+required samples
+```
+
+曲データだけでなく、使用音色・sample の依存を確認する。
+
+---
+
+## 43.2 Emerald 音源による Kanto アレンジ
+
+より統一感を重視する場合、
+
+```text
+FRLG composition
+↓
+Emerald voicegroup / instruments
+↓
+Emerald-style Kanto BGM
+```
+
+とする。
+
+目標:
+
+> FRLG の曲だが、Emerald のゲーム世界で鳴っていて違和感がない音。
+
+---
+
+## 43.3 Crystal Music
+
+Crystal は GBC 音源なので直接バイナリ移植しない。
+
+```text
+Crystal sequence
+↓
+notes / tempo / structure extraction
+↓
+MIDI-like intermediate form
+↓
+Emerald M4A arrangement
+```
+
+---
+
+## 43.4 HGSS Music
+
+HGSS は DS サウンド形式のため直接コピーしない。
+
+```text
+HGSS arrangement
+↓
+sequence extraction / transcription
+↓
+GBA-friendly rearrangement
+↓
+Emerald instruments
+```
+
+Johto 音楽の推奨方針:
+
+```text
+HGSS arrangement
++
+Emerald instruments
++
+GBA constraints
+```
+
+つまり、
+
+> 「Emerald Engine で作られた HGSS 風 Johto」
+
+の音を目指す。
+
+---
+
+## 43.5 Regional Battle Music
+
+Battle Music は Region / Trainer Type / Special Encounter によって切り替え可能にする。
+
+```c
+u16 GetBattleMusic(
+    enum Region region,
+    u16 trainerId,
+    u16 battleType);
+```
+
+例:
+
+```text
+Hoenn wild
+→ Emerald wild
+
+Kanto wild
+→ Kanto wild theme
+
+Johto wild
+→ Johto wild theme
+
+Kanto Gym
+→ Kanto Gym theme
+
+Johto Gym
+→ Johto Gym theme
+
+Mewtwo
+→ dedicated theme
+
+Ho-Oh / Lugia
+→ dedicated theme
+```
+
+---
+
+# 44. World Time Architecture
+
+Emerald には RTC を使った時間機能が存在するが、実機カートリッジでは電池切れにより RTC が停止する。
+
+Johto の昼夜・曜日イベントを本格導入するため、ゲームシステムから Hardware RTC を直接参照しない構造へ変更する。
+
+---
+
+## 44.1 World Time Provider
+
+共通 API:
+
+```c
+struct WorldTime
+{
+    u32 days;
+    u8 hours;
+    u8 minutes;
+    u8 seconds;
+};
+
+void GetWorldTime(struct WorldTime *time);
+```
+
+内部で provider を選択する。
+
+```text
+Game Systems
+    ↓
+GetWorldTime()
+    ├─ Hardware RTC Provider
+    └─ Software Clock Provider
+```
+
+---
+
+## 44.2 Hardware RTC
+
+RTC が正常な場合は実時間を利用できる。
+
+対象:
+
+- berry growth
+- daily events
+- tide
+- day/night
+- weekday
+- time evolution
+- NPC schedule
+
+---
+
+## 44.3 Software Clock
+
+RTC が使えない場合、プレイ時間ベースで World Time を進める。
+
+```c
+struct SoftwareRtc
+{
+    u32 days;
+    u8 hours;
+    u8 minutes;
+    u8 seconds;
+};
+```
+
+セーブへ保存する。
+
+電源 OFF 中は進まないが、電池がなくてもゲームプレイ中は時間が進行する。
+
+---
+
+## 44.4 Time Scale
+
+オープンワールドでは現実 24 時間 = ゲーム 24 時間に固定しなくてもよい。
+
+例:
+
+```text
+1x
+2x
+4x
+6x
+```
+
+```c
+#define WORLD_TIME_SCALE 4
+```
+
+1回のプレイ中に昼夜変化を体験できる速度も検討する。
+
+---
+
+## 44.5 Day / Night / Weekday
+
+共通 API:
+
+```c
+enum TimeOfDay GetTimeOfDay(void);
+enum DayOfWeek GetDayOfWeek(void);
+```
+
+用途:
+
+```text
+Hoenn
+- berries
+- tides
+- daily events
+
+Kanto
+- daily / timed NPC
+
+Johto
+- Morning / Day / Night
+- weekday events
+- Bug-Catching Contest
+- time-specific encounters
+
+Pokémon
+- time-based evolution
+
+World
+- NPC schedules
+- special quests
+```
+
+---
+
+## 44.6 Manual Clock Adjustment
+
+RTC が壊れている場合や Software Clock を使う場合のため、設定画面から時刻・曜日を手動補正できるようにすることを検討する。
+
+```text
+Clock Settings
+
+Current:
+Wednesday 18:34
+
+Set Time
+Set Day
+Time Speed
+```
+
+---
+
+# 45. Inter-Region Transport
+
+地方間移動は主に船を使う。
+
+世界観・アニメ・ゲーム設定との整合性が高く、海で離れた地方を自然につなげられる。
+
+---
+
+## 45.1 Major Ports
+
+主要国際港:
+
+```text
+Hoenn
+→ Slateport
+
+Kanto
+→ Vermilion
+
+Johto
+→ Olivine
+```
+
+基本航路:
+
+```text
+Slateport ↔ Vermilion
+Slateport ↔ Olivine
+Vermilion ↔ Olivine
+```
+
+三角形の航路とし、地方間移動に余計な中継を強制しない。
+
+---
+
+## 45.2 Kanto ↔ Johto Land Connection
+
+Kanto と Johto は陸続きなので、船以外の移動も残す。
+
+候補:
+
+```text
+Route 26
+Route 27
+Tohjo Falls
+Indigo Plateau
+Magnet Train
+```
+
+原則:
+
+> 地理的に陸続きなら、船だけを唯一の移動手段にしない。
+
+---
+
+## 45.3 Sevii Islands
+
+Sevii は Vermilion を主要接続港とする。
+
+将来的には、
+
+```text
+Vermilion ↔ Sevii
+Slateport ↔ Sevii
+```
+
+等の航路も追加可能。
+
+---
+
+## 45.4 Ferry Route Data
+
+地方間移動をハードコードしない。
+
+```c
+enum Port
+{
+    PORT_SLATEPORT,
+    PORT_LILYCOVE,
+    PORT_VERMILION,
+    PORT_OLIVINE,
+    PORT_ONE_ISLAND,
+    PORT_ALTO_MARE,
+};
+```
+
+```c
+struct FerryRoute
+{
+    u16 fromPort;
+    u16 toPort;
+
+    u16 shipMap;
+
+    u16 fare;
+    u16 travelMinutes;
+
+    bool8 (*IsAvailable)(void);
+};
+```
+
+これにより将来さらに地方や島を追加しても、航路データを追加するだけで対応できる。
+
+---
+
+## 45.5 Ship Interior
+
+初回移動は単純 warp ではなく、船旅として体験できるようにしてよい。
+
+```text
+Port
+↓
+Board
+↓
+Ship Interior
+├─ cabin
+├─ deck
+├─ restaurant
+├─ trainers
+└─ special event
+↓
+Arrival
+```
+
+2回目以降:
+
+```text
+Travel immediately
+Explore ship
+```
+
+を選択可能にする。
+
+---
+
+## 45.6 Time and Ferry Events
+
+曜日・時間を交通制限には使いすぎない。
+
+通常便:
+
+```text
+always available
+```
+
+特殊時間:
+
+```text
+special trainer
+merchant
+night event
+rare NPC
+```
+
+とする。
+
+Open World の移動自由度を時間待ちで阻害しない。
+
+---
+
+## 45.7 Region Travel and Story Progress
+
+地方へ行くこと自体は、可能な限りストーリー進行でロックしない。
+
+```text
+Can enter Kanto
+≠
+Can trigger every Kanto story event
+```
+
+地方内イベントは prerequisite graph で保護する。
+
+---
+
+# 46. Global Badge and World Tier
+
+Hoenn + Kanto + Johto では最大 24 badges になる。
+
+そのため、
+
+```c
+u8 GetTotalBadgeCount(void);
+u8 GetRegionBadgeCount(enum Region region);
+```
+
+を分離する。
+
+用途:
+
+```text
+Total Badge Count
+→ World Tier
+→ global trainer scaling
+→ gym scaling
+→ shop scaling
+→ AI strength
+
+Regional Badge Count
+→ local story
+→ local unlock
+→ regional challenge
+```
+
+例:
+
+```text
+Hoenn 3
+Kanto 2
+Johto 1
+
+Total = 6
+```
+
+Johto に初到着でも、敵を完全な序盤レベルへリセットしない。
+
+---
+
+# 47. Special Areas / Movie & Anime Locations
+
+映画・アニメ限定地域を追加可能な構造にする。
+
+候補:
+
+- Alto Mare
+- Forina
+- LaRousse City
+- Tree of Beginning
+- Michina Town
+- Crown City
+- other movie / anime locations
+
+これらは必ずしも通常地方と同じ `Region` として扱わず、`WorldArea` / `Special Area` として管理する。
+
+---
+
+## 47.1 Alto Mare
+
+Alto Mare は水上都市として独立した Special Area とする。
+
+アクセス:
+
+```text
+Vermilion ↔ Alto Mare
+Slateport  ↔ Alto Mare
+```
+
+等の海路を設定できる。
+
+マップ構成候補:
+
+```text
+port
+central plaza
+canals
+bridges
+alleys
+market
+water race
+secret garden
+underground waterways
+```
+
+移動方法:
+
+```text
+walking
+gondola
+Surf shortcuts
+```
+
+Surf を必須進行条件にせず、ショートカットや探索に利用する。
+
+---
+
+## 47.2 Alto Mare Quest
+
+映画設定をそのまま再現することを義務とせず、ゲーム向けに再構成する。
+
+候補:
+
+```text
+Arrival
+↓
+Water Race
+↓
+Mysterious Girl
+↓
+Secret Garden
+↓
+Soul Dew
+↓
+Latias / Latios Quest
+```
+
+---
+
+## 47.3 Forina
+
+Forina は Hoenn 本土の追加自然地域として扱う。
+
+アクセス候補:
+
+```text
+Mt. Chimney / Lavaridge side
+↓
+mountain trail
+↓
+Forina
+```
+
+特徴:
+
+```text
+forest
+pillar-like rock formations
+caves
+underground area
+Jirachi sanctuary
+```
+
+Emerald 既存の森林・洞窟・火山タイルを再利用しやすい。
+
+---
+
+## 47.4 Forina Difficulty
+
+Forina は高難度自然エリアとして設計できる。
+
+```text
+high base difficulty
++
+World Tier scaling
+```
+
+序盤から行けても危険であることを許容する。
+
+---
+
+## 47.5 Jirachi / Millennium Comet
+
+映画設定の 1000 年周期をそのままゲーム時間へ適用しない。
+
+```c
+bool8 IsMillenniumCometActive(void);
+```
+
+等の World Event として扱う。
+
+発生条件候補:
+
+```text
+quest prerequisite
++
+specific item
++
+night
+```
+
+通常時でも Forina 自体は探索可能にする。
+
+---
+
+# 48. Official Geography Reference Policy
+
+映画・アニメ限定地域の位置は、独自解釈だけで決定しない。
+
+優先順位:
+
+1. 公式ゲーム内地理
+2. 公式パンフレット
+3. 公式プロモーション資料
+4. 公式ワールドマップ
+5. アニメ・映画中の明示的な移動関係
+6. 補助的な設定資料
+7. 最後に独自解釈
+
+特に、映画 1～10 作前後の舞台位置をまとめた公式プロモーション系ワールドマップ等を、Special Area 配置の重要な地理資料として扱う。
+
+---
+
+## 48.1 Promotional World Map as Geographic Source
+
+公式・プロモーション資料に地方と映画舞台の相対位置が示されている場合、
+
+```text
+official relative position
+↓
+World Map placement
+↓
+transport route design
+↓
+playable map connection
+```
+
+の順で利用する。
+
+例:
+
+```text
+Alto Mare
+→ promotional map の相対位置を優先
+
+Forina
+→ Hoenn 内の公式・プロモーション上の位置を優先
+```
+
+---
+
+## 48.2 Scale
+
+公式資料上の位置関係は尊重するが、ゲームマップで同じ縮尺を再現する必要はない。
+
+```text
+World Map
+→ relative geography is respected
+
+Playable Map
+→ compressed for gameplay
+```
+
+重要なのは、
+
+- 方角
+- 隣接関係
+- 海か陸か
+- どの地方に属するか
+- どの港から近いか
+
+等の関係性である。
+
+---
+
+## 48.3 Special Area Map Design
+
+映画マップを映像通りに 1:1 再現することを目的にしない。
+
+```text
+source landmarks
++
+source atmosphere
++
+gameplay-friendly layout
++
+Emerald visual style
+```
+
+で再構成する。
+
+例:
+
+```text
+Alto Mare
+→ water-city identity + playable navigation
+
+Forina
+→ mystical nature + dungeon progression
+```
+
+---
+
+# 49. Multi-Region Asset Import Tools
+
+複数作品からデータを取り込むため、将来的に importer を用意する。
+
+```text
+tools/import/
+    frlg/
+        import_maps.py
+        import_trainers.py
+        import_events.py
+        import_encounters.py
+
+    crystal/
+        import_maps.py
+        import_events.py
+        import_trainers.py
+        import_music.py
+
+    hgss/
+        extract_layout_reference.py
+        import_trainers.py
+        import_events.py
+        import_music_reference.py
+```
+
+目的は raw copy ではなく、
+
+> 元作品の意味データを Emerald 用内部形式へ変換すること。
+
+---
+
+# 50. Multi-Region Final Direction
+
+最終的な方向:
+
+```text
+                       Emerald JP Engine
+                              │
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+      Hoenn                 Kanto                 Johto
+    Emerald                  FRLG          Crystal + HGSS
+        │                     │                     │
+        └─────────────────────┼─────────────────────┘
+                              │
+                         Sevii Islands
+                              │
+                         Special Areas
+                         /           \
+                   Alto Mare        Forina
+```
+
+設計原則:
+
+```text
+Graphics
+→ Emerald style
+
+Hoenn
+→ Emerald source
+
+Kanto
+→ FRLG source + Emerald rendering
+
+Johto
+→ Crystal/HGSS source + Emerald rendering
+
+Sevii
+→ FRLG source + Emerald rendering
+
+Special Areas
+→ official/promotional geography + source setting + Emerald rendering
+
+Music
+→ source compositions reconstructed for Emerald M4A
+
+Time
+→ Hardware RTC / Software Clock abstraction
+
+Transport
+→ data-driven Ferry / Land Route system
+
+Progress
+→ Global World State + Region Progress + prerequisite graph
+
+Difficulty
+→ Global World Tier + regional baseline
+
+Gyms
+→ total badge count / challenge order scaling
+
+AI
+→ Smart AI + trainer strategy + combo awareness
+```
+
+目標は、
+
+> Emerald に地方を追加しただけの ROM ハック
+
+ではなく、
+
+> **Emerald JP Engine 上に、複数地方・映画地域・自由な攻略順・統一された世界システムを持つ Pokémon World を構築すること**
+
+である。
