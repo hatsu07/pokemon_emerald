@@ -398,20 +398,20 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5AA47C + 0x12
 	.4byte gText_Rom_5AA47C + 0x2D
 	.4byte gText_StatFell + 0x1C
-	.4byte gText_Rom_5AA4B5 @ +0x4E8
+	.4byte gBattleStringJP_PKMNUSEDXTOGETPUMPED @ +0x4E8
 	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
 	.4byte gBattleStringJP_PKMNPROTECTEDBY + 0x36
 	.4byte gText_Rom_5A9C6F + 0x31
 	.4byte gBattleControllerLinkPartnerData_085A9544 + 0xFA
 	.4byte gBattleControllerLinkPartnerData_085A9544 + 0xFD
-	.4byte gText_Rom_5AA746 @ +0x4FC
+	.4byte gBattleStringJP_PKMNSXINTENSIFIEDSUN @ +0x4FC
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gText_Rom_5A9711 + 0x4E
 	.4byte gText_Rom_5AB3AD + 0x12
 	.4byte gText_Rom_5AA7BC + 0x10
 	.4byte gBattleStringJP_PKMNCHOSEXASDESTINY @ +0x50C
 	.4byte gText_Rom_5AA4B5 + 0x17 @ +0x510
-	.4byte gText_Rom_5A9711 @ +0x514
+	.4byte gBattleStringJP_USENEXTPKMN @ +0x514
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte sText_GotAwaySafely + 0x10
 	.4byte sText_GotAwaySafely + 0x2C
@@ -423,7 +423,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gText_Rom_5A9711 + 0x69
 	.4byte gText_Rom_5AA80C + 0x5
-	.4byte gText_Rom_5AA826 @ +0x53C
+	.4byte gBattleStringJP_PKMNSXPREVENTSFLINCHING @ +0x53C
 	@ ANALYSIS: POINTER_TABLE entries=6 size=0x18
 	.4byte gBattleStringJP_PKMNHURTBYBURN + 0x16
 	.4byte gText_StatFell + 0x56
@@ -439,17 +439,17 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gText_Rom_5AA2AB + 0x16
 	.4byte gText_Rom_5AA2AB + 0x26
 	.4byte gText_Rom_5AA2AB + 0x36
-	.4byte gText_Rom_5AA50B @ +0x574
+	.4byte gBattleStringJP_BUTNOEFFECT @ +0x574
 	.4byte gText_Rom_5AA826 + 0x37 @ +0x578
 	.4byte gBattleMessageData_085ABE2F @ +0x57C
 	.4byte gText_Rom_5ABE26 + 0x27 @ +0x580
-	.4byte gText_Rom_5ABE50 @ +0x584
+	.4byte gBattleStringJP_PKMNINCAPABLEOFPOWER @ +0x584
 	.4byte gText_Rom_5ABE50 + 0x1C @ +0x588
 	.4byte gBattleStringJP_PKMNGETTINGINTOPOSITION @ +0x58C
 	.4byte gBattleStringJP_PKMNBEGANGROWLINGDEEPLY @ +0x590
-	.4byte gText_Rom_5ABEA5 @ +0x594
+	.4byte gBattleStringJP_PKMNEAGERFORMORE @ +0x594
 	.4byte gBattleStringJP_DEFEATEDOPPONENTBYREFEREE @ +0x598
-	.4byte gText_Rom_5ABFFA @ +0x59C
+	.4byte gBattleStringJP_LOSTTOOPPONENTBYREFEREE @ +0x59C
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gText_Rom_5ABFFA + 0x18
 	.4byte sBattleStatusText_JP_0

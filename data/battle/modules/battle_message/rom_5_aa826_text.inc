@@ -1,5 +1,7 @@
 	@ src/battle_message.c:499 battle_message_line_499
 	.globl gText_Rom_5AA826
+	.globl gBattleStringJP_PKMNSXPREVENTSFLINCHING
+gBattleStringJP_PKMNSXPREVENTSFLINCHING: @ STRINGID STRINGID_PKMNSXPREVENTSFLINCHING semantic alias; opaque base retained
 gText_Rom_5AA826: @ 0x085AA826
 	.string "{B_EFF_NAME_WITH_PREFIX}は {B_EFF_ABILITY}で\nひるまない!{EOS}"
 	.if (. - gText_Rom_5AA826) > 0xf

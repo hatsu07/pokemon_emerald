@@ -1725,6 +1725,8 @@ gBattleMessageData_085ABE2F:
 	.byte 0x19, 0x00, 0x0C, 0x36, 0x03, 0x48, 0x16, 0x00, 0x06, 0x50, 0x10, 0xAB, 0xFB, 0xFF, 0xFD, 0x30
 	.byte 0xFF
 	.globl gText_Rom_5ABE50
+	.globl gBattleStringJP_PKMNINCAPABLEOFPOWER
+gBattleStringJP_PKMNINCAPABLEOFPOWER: @ STRINGID STRINGID_PKMNINCAPABLEOFPOWER semantic alias; opaque base retained
 gText_Rom_5ABE50: @ 0x085ABE50
 	.string "{B_ATK_NAME_WITH_PREFIX}は\nじぶんの ちからを はっき できない ようだ!{EOS}"
 	.if (. - gText_Rom_5ABE50) > 0x1c
@@ -1760,6 +1762,8 @@ gBattleStringJP_PKMNBEGANGROWLINGDEEPLY: @ 0x085ABE93
 
 	@ src/battle_message.c:516 battle_message_line_516
 	.globl gText_Rom_5ABEA5
+	.globl gBattleStringJP_PKMNEAGERFORMORE
+gBattleStringJP_PKMNEAGERFORMORE: @ STRINGID STRINGID_PKMNEAGERFORMORE semantic alias; opaque base retained
 gText_Rom_5ABEA5: @ 0x085ABEA5
 	.string "{B_SCR_NAME_WITH_PREFIX}は まだまだ やるきだ!{EOS}"
 	.if (. - gText_Rom_5ABEA5) > 0xf
@@ -1853,6 +1857,8 @@ gBattleStringJP_DEFEATEDOPPONENTBYREFEREE: @ 0x085ABFE2
 	@ src/battle_message.c:518 battle_message_line_518
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5ABFFA
+	.globl gBattleStringJP_LOSTTOOPPONENTBYREFEREE
+gBattleStringJP_LOSTTOOPPONENTBYREFEREE: @ STRINGID STRINGID_LOSTTOOPPONENTBYREFEREE semantic alias; opaque base retained
 gText_Rom_5ABFFA: @ 0x085ABFFA
 	.string "{B_PLAYER_MON1_NAME}は はんていで\nあいての {B_OPPONENT_MON1_NAME}に まけた！{EOS}"
 	.if (. - gText_Rom_5ABFFA) != 0x18

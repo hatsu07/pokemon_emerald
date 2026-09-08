@@ -72,6 +72,8 @@ gBattleStringJP_DIDNOTLEARNMOVE: @ 0x085A96FC
 
 	@ src/battle_message.c:491 battle_message_line_491
 	.globl gText_Rom_5A9711
+	.globl gBattleStringJP_USENEXTPKMN
+gBattleStringJP_USENEXTPKMN: @ STRINGID STRINGID_USENEXTPKMN semantic alias; opaque base retained
 gText_Rom_5A9711: @ 0x085A9711
 	.string "つぎの ポケモンを つかいますか?{EOS}"
 	.if (. - gText_Rom_5A9711) > 0x12
@@ -1152,6 +1154,8 @@ gText_Rom_5AA47C: @ 0x085AA47C
 	.byte 0xFE, 0x44, 0x07, 0x1F, 0x0E, 0x2E, 0xAB, 0xFC, 0x08, 0x40, 0xFF, 0xFD, 0x16, 0x1A, 0x00, 0xFD
 	.byte 0x13, 0x16, 0x1A, 0xFE, 0xFD, 0x00, 0xFF
 	.globl gText_Rom_5AA4B5
+	.globl gBattleStringJP_PKMNUSEDXTOGETPUMPED
+gBattleStringJP_PKMNUSEDXTOGETPUMPED: @ STRINGID STRINGID_PKMNUSEDXTOGETPUMPED semantic alias; opaque base retained
 gText_Rom_5AA4B5: @ 0x085AA4B5
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_LAST_ITEM}を つかって\nはりきり だした!{EOS}"
 	.if (. - gText_Rom_5AA4B5) > 0x17
@@ -1195,6 +1199,8 @@ gBattleStringJP_THEWALLSHATTERED: @ 0x085AA501
 	@ src/battle_message.c:509 battle_message_line_509
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5AA50B
+	.globl gBattleStringJP_BUTNOEFFECT
+gBattleStringJP_BUTNOEFFECT: @ STRINGID STRINGID_BUTNOEFFECT semantic alias; opaque base retained
 gText_Rom_5AA50B: @ 0x085AA50B
 	.string "しかし こうかが なかった!{EOS}"
 	.if (. - gText_Rom_5AA50B) != 0xf
@@ -1315,6 +1321,8 @@ gText_Rom_5AA6D9: @ 0x085AA6D9
 	@ src/battle_message.c:486 battle_message_line_486
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_Rom_5AA746
+	.globl gBattleStringJP_PKMNSXINTENSIFIEDSUN
+gBattleStringJP_PKMNSXINTENSIFIEDSUN: @ STRINGID STRINGID_PKMNSXINTENSIFIEDSUN semantic alias; opaque base retained
 gText_Rom_5AA746: @ 0x085AA746
 	.string "{B_SCR_NAME_WITH_PREFIX}の {B_SCR_ABILITY}で\nひざしが つよくなった!{EOS}"
 	.if (. - gText_Rom_5AA746) != 0x15
