@@ -9,67 +9,67 @@ gText_Rom_257C35: @ 0x08257C35
 	.if (. - gText_Rom_257C35) < 0x4
 	.space 0x4 - (. - gText_Rom_257C35)
 	.endif
-	@ field-script:0x2577B6 FieldScriptText_257C39
-	.globl FieldScriptText_257C39
-FieldScriptText_257C39: @ 0x08257C39
+	@ field-script:0x2577B6 Route117_Text_YourMonsAreDoingFine
+	.globl Route117_Text_YourMonsAreDoingFine
+Route117_Text_YourMonsAreDoingFine: @ 0x08257C39
 	.string "おお　あんたか！　よくきたな\n{0xFD}{0x02}と　{0xFD}{0x03}は　げんきじゃぞ"
 	.byte EOS
-	.if (. - FieldScriptText_257C39) > 0x1e
-	.error "FieldScriptText_257C39 may not grow beyond its original slot"
+	.if (. - Route117_Text_YourMonsAreDoingFine) > 0x1e
+	.error "Route117_Text_YourMonsAreDoingFine may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257C39) < 0x1e
-	.space 0x1e - (. - FieldScriptText_257C39)
+	.if (. - Route117_Text_YourMonsAreDoingFine) < 0x1e
+	.space 0x1e - (. - Route117_Text_YourMonsAreDoingFine)
 	.endif
-	@ field-script:0x25772B FieldScriptText_257C57
-	.globl FieldScriptText_257C57
-FieldScriptText_257C57: @ 0x08257C57
+	@ field-script:0x25772B Route117_Text_IWillKeepDoYouWantIt
+	.globl Route117_Text_IWillKeepDoYouWantIt
+Route117_Text_IWillKeepDoYouWantIt: @ 0x08257C57
 	.string "わしが　もらってしまうぞ\nほんとうは　ほしいんじゃろ？"
 	.byte EOS
-	.if (. - FieldScriptText_257C57) > 0x1c
-	.error "FieldScriptText_257C57 may not grow beyond its original slot"
+	.if (. - Route117_Text_IWillKeepDoYouWantIt) > 0x1c
+	.error "Route117_Text_IWillKeepDoYouWantIt may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257C57) < 0x1c
-	.space 0x1c - (. - FieldScriptText_257C57)
+	.if (. - Route117_Text_IWillKeepDoYouWantIt) < 0x1c
+	.space 0x1c - (. - Route117_Text_IWillKeepDoYouWantIt)
 	.endif
-	@ field-script:0x257804 FieldScriptText_257C73
-	.globl FieldScriptText_257C73
-FieldScriptText_257C73: @ 0x08257C73
+	@ field-script:0x257804 Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon
+	.globl Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon
+Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon: @ 0x08257C73
 	.string "わしは　そだてや　ばあさんじゃ\pおまえさんの　かわりに　ポケモンを\nそだてて　あげるよ\pなにか　そだてて　ほしいのかい？"
 	.byte EOS
-	.if (. - FieldScriptText_257C73) > 0x3d
-	.error "FieldScriptText_257C73 may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon) > 0x3d
+	.error "Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257C73) < 0x3d
-	.space 0x3d - (. - FieldScriptText_257C73)
+	.if (. - Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon) < 0x3d
+	.space 0x3d - (. - Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon)
 	.endif
-	@ field-script:0x257841 FieldScriptText_257CB0
-	.globl FieldScriptText_257CB0
-FieldScriptText_257CB0: @ 0x08257CB0
+	@ field-script:0x257841 Route117_PokemonDayCare_Text_WhichMonShouldWeRaise
+	.globl Route117_PokemonDayCare_Text_WhichMonShouldWeRaise
+Route117_PokemonDayCare_Text_WhichMonShouldWeRaise: @ 0x08257CB0
 	.string "どのこを　そだてて　みるかね？"
 	.byte EOS
-	.if (. - FieldScriptText_257CB0) > 0x10
-	.error "FieldScriptText_257CB0 may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_WhichMonShouldWeRaise) > 0x10
+	.error "Route117_PokemonDayCare_Text_WhichMonShouldWeRaise may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257CB0) < 0x10
-	.space 0x10 - (. - FieldScriptText_257CB0)
+	.if (. - Route117_PokemonDayCare_Text_WhichMonShouldWeRaise) < 0x10
+	.space 0x10 - (. - Route117_PokemonDayCare_Text_WhichMonShouldWeRaise)
 	.endif
-	@ field-script:0x257875 FieldScriptText_257CC0
+	@ field-script:0x257875 Route117_PokemonDayCare_Text_WellRaiseYourMon
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_257CC0
-FieldScriptText_257CC0: @ 0x08257CC0
+	.globl Route117_PokemonDayCare_Text_WellRaiseYourMon
+Route117_PokemonDayCare_Text_WellRaiseYourMon: @ 0x08257CC0
 	.string "それでは　{0xFD}{0x02}を\nしばらく　あずかるぞ\pてきとうに　じかんが\nたったら　またきなさい"
 	.byte EOS
-	.if (. - FieldScriptText_257CC0) != 0x2b
-	.error "FieldScriptText_257CC0 must retain its original byte length"
+	.if (. - Route117_PokemonDayCare_Text_WellRaiseYourMon) != 0x2b
+	.error "Route117_PokemonDayCare_Text_WellRaiseYourMon must retain its original byte length"
 	.endif
-	@ field-script:0x25789F FieldScriptText_257CEB
-	.globl FieldScriptText_257CEB
-FieldScriptText_257CEB: @ 0x08257CEB
+	@ field-script:0x25789F Route117_PokemonDayCare_Text_WeCanRaiseOneMore
+	.globl Route117_PokemonDayCare_Text_WeCanRaiseOneMore
+Route117_PokemonDayCare_Text_WeCanRaiseOneMore: @ 0x08257CEB
 	.string "2ひき　までなら　あずかれるけど\nもう　1ぴき　そだててみるかい？"
 	.byte EOS
-	.if (. - FieldScriptText_257CEB) > 0x22
-	.error "FieldScriptText_257CEB may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_WeCanRaiseOneMore) > 0x22
+	.error "Route117_PokemonDayCare_Text_WeCanRaiseOneMore may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257CEB) < 0x22
-	.space 0x22 - (. - FieldScriptText_257CEB)
+	.if (. - Route117_PokemonDayCare_Text_WeCanRaiseOneMore) < 0x22
+	.space 0x22 - (. - Route117_PokemonDayCare_Text_WeCanRaiseOneMore)
 	.endif

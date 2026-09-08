@@ -1,62 +1,62 @@
-	@ field-script:0x2229E2 FieldScriptText_222BAD
-	.globl FieldScriptText_222BAD
-FieldScriptText_222BAD: @ 0x08222BAD
+	@ field-script:0x2229E2 BattleFrontier_OutsideEast_Text_BattleTowerSign
+	.globl BattleFrontier_OutsideEast_Text_BattleTowerSign
+BattleFrontier_OutsideEast_Text_BattleTowerSign: @ 0x08222BAD
 	.string "ここは　バトルタワー！\nかちぬけ！　さいきょう　トレーナー！{EOS}"
-	.if (. - FieldScriptText_222BAD) > 0x1f
-	.error "FieldScriptText_222BAD may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideEast_Text_BattleTowerSign) > 0x1f
+	.error "BattleFrontier_OutsideEast_Text_BattleTowerSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_222BAD) < 0x1f
-	.space 0x1f - (. - FieldScriptText_222BAD)
+	.if (. - BattleFrontier_OutsideEast_Text_BattleTowerSign) < 0x1f
+	.space 0x1f - (. - BattleFrontier_OutsideEast_Text_BattleTowerSign)
 	.endif
-	@ field-script:0x2229EB FieldScriptText_222BCC
-	.globl FieldScriptText_222BCC
-FieldScriptText_222BCC: @ 0x08222BCC
+	@ field-script:0x2229EB BattleFrontier_OutsideEast_Text_BattlePalaceSign
+	.globl BattleFrontier_OutsideEast_Text_BattlePalaceSign
+BattleFrontier_OutsideEast_Text_BattlePalaceSign: @ 0x08222BCC
 	.string "ここは　バトルパレス！\nみまもれ！　ポケモンバトル！{EOS}"
-	.if (. - FieldScriptText_222BCC) > 0x1b
-	.error "FieldScriptText_222BCC may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideEast_Text_BattlePalaceSign) > 0x1b
+	.error "BattleFrontier_OutsideEast_Text_BattlePalaceSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_222BCC) < 0x1b
-	.space 0x1b - (. - FieldScriptText_222BCC)
+	.if (. - BattleFrontier_OutsideEast_Text_BattlePalaceSign) < 0x1b
+	.space 0x1b - (. - BattleFrontier_OutsideEast_Text_BattlePalaceSign)
 	.endif
-	@ field-script:0x2229F4 FieldScriptText_222BE7
-	.globl FieldScriptText_222BE7
-FieldScriptText_222BE7: @ 0x08222BE7
+	@ field-script:0x2229F4 BattleFrontier_OutsideEast_Text_BattleArenaSign
+	.globl BattleFrontier_OutsideEast_Text_BattleArenaSign
+BattleFrontier_OutsideEast_Text_BattleArenaSign: @ 0x08222BE7
 	.string "ここは　バトルアリーナ！\nつどえ！　さいきょう　チーム！{EOS}"
-	.if (. - FieldScriptText_222BE7) > 0x1d
-	.error "FieldScriptText_222BE7 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideEast_Text_BattleArenaSign) > 0x1d
+	.error "BattleFrontier_OutsideEast_Text_BattleArenaSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_222BE7) < 0x1d
-	.space 0x1d - (. - FieldScriptText_222BE7)
+	.if (. - BattleFrontier_OutsideEast_Text_BattleArenaSign) < 0x1d
+	.space 0x1d - (. - BattleFrontier_OutsideEast_Text_BattleArenaSign)
 	.endif
-	@ field-script:0x2229FD FieldScriptText_222C04
-	.globl FieldScriptText_222C04
-FieldScriptText_222C04: @ 0x08222C04
+	@ field-script:0x2229FD BattleFrontier_OutsideEast_Text_BattlePyramidSign
+	.globl BattleFrontier_OutsideEast_Text_BattlePyramidSign
+BattleFrontier_OutsideEast_Text_BattlePyramidSign: @ 0x08222C04
 	.string "ここは　バトルピラミッド！\nすすめ！　バトルアドベンチャー！{EOS}"
-	.if (. - FieldScriptText_222C04) > 0x1f
-	.error "FieldScriptText_222C04 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideEast_Text_BattlePyramidSign) > 0x1f
+	.error "BattleFrontier_OutsideEast_Text_BattlePyramidSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_222C04) < 0x1f
-	.space 0x1f - (. - FieldScriptText_222C04)
+	.if (. - BattleFrontier_OutsideEast_Text_BattlePyramidSign) < 0x1f
+	.space 0x1f - (. - BattleFrontier_OutsideEast_Text_BattlePyramidSign)
 	.endif
-	@ field-script:0x222B6C FieldScriptText_222C23
-	.globl FieldScriptText_222C23
-FieldScriptText_222C23: @ 0x08222C23
+	@ field-script:0x222B6C BattleFrontier_OutsideEast_Text_RankingHallSign
+	.globl BattleFrontier_OutsideEast_Text_RankingHallSign
+BattleFrontier_OutsideEast_Text_RankingHallSign: @ 0x08222C23
 	.string "バトルフロンティア　ランキングホール\nきざめ！　さいこうの　きろく！{EOS}"
-	.if (. - FieldScriptText_222C23) > 0x23
-	.error "FieldScriptText_222C23 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideEast_Text_RankingHallSign) > 0x23
+	.error "BattleFrontier_OutsideEast_Text_RankingHallSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_222C23) < 0x23
-	.space 0x23 - (. - FieldScriptText_222C23)
+	.if (. - BattleFrontier_OutsideEast_Text_RankingHallSign) < 0x23
+	.space 0x23 - (. - BattleFrontier_OutsideEast_Text_RankingHallSign)
 	.endif
-	@ field-script:0x222B75 FieldScriptText_222C46
-	.globl FieldScriptText_222C46
-FieldScriptText_222C46: @ 0x08222C46
+	@ field-script:0x222B75 BattleFrontier_OutsideEast_Text_ExchangeCornerSign
+	.globl BattleFrontier_OutsideEast_Text_ExchangeCornerSign
+BattleFrontier_OutsideEast_Text_ExchangeCornerSign: @ 0x08222C46
 	.string "バトルポイント　ひきかえサービス　コーナー\nひきかえろ！　キミの　バトルポイント！{EOS}"
-	.if (. - FieldScriptText_222C46) > 0x2a
-	.error "FieldScriptText_222C46 may not grow beyond its original slot"
+	.if (. - BattleFrontier_OutsideEast_Text_ExchangeCornerSign) > 0x2a
+	.error "BattleFrontier_OutsideEast_Text_ExchangeCornerSign may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_222C46) < 0x2a
-	.space 0x2a - (. - FieldScriptText_222C46)
+	.if (. - BattleFrontier_OutsideEast_Text_ExchangeCornerSign) < 0x2a
+	.space 0x2a - (. - BattleFrontier_OutsideEast_Text_ExchangeCornerSign)
 	.endif
 	@ data/maps/BattleFrontier_OutsideEast/scripts.inc:258 BattleFrontier_OutsideEast_Text_BattleTowerFeelsSpecial
 	.globl BattleFrontier_OutsideEast_Text_BattleTowerFeelsSpecial

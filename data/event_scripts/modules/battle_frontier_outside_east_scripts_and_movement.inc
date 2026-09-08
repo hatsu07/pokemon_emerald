@@ -114,12 +114,12 @@ BattleFrontier_OutsideEast_EventScript_Woman3: @ 0x08222B5F
 	end
 .globl BattleFrontier_OutsideEast_EventScript_RankingHallSign
 BattleFrontier_OutsideEast_EventScript_RankingHallSign: @ 0x08222B6A
-	loadword 0x00, FieldScriptText_222C23
+	loadword 0x00, BattleFrontier_OutsideEast_Text_RankingHallSign
 	callstd 0x03
 	end
 .globl BattleFrontier_OutsideEast_EventScript_ExchangeCornerSign
 BattleFrontier_OutsideEast_EventScript_ExchangeCornerSign: @ 0x08222B73
-	loadword 0x00, FieldScriptText_222C46
+	loadword 0x00, BattleFrontier_OutsideEast_Text_ExchangeCornerSign
 	callstd 0x03
 	end
 .globl BattleFrontier_OutsideEast_EventScript_Gentleman

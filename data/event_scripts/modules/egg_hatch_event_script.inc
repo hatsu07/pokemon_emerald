@@ -5,7 +5,7 @@ EventScript_EggHatch: @ 0x08257A89
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	lockall
-	loadword 0x00, FieldScriptText_257E82
+	loadword 0x00, Text_EggHatchHuh
 	callstd 0x04
 	@ event command: special
 	special EggHatch

@@ -1,79 +1,79 @@
-	@ field-script:0x2579C2 FieldScriptText_257DF6
-	.globl FieldScriptText_257DF6
-FieldScriptText_257DF6: @ 0x08257DF6
+	@ field-script:0x2579C2 Route117_PokemonDayCare_Text_HeresYourMon
+	.globl Route117_PokemonDayCare_Text_HeresYourMon
+Route117_PokemonDayCare_Text_HeresYourMon: @ 0x08257DF6
 	.string "はいよ　たしかに！\nじゃあ　ポケモンを　つれていきなさい！"
 	.byte EOS
-	.if (. - FieldScriptText_257DF6) > 0x1e
-	.error "FieldScriptText_257DF6 may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_HeresYourMon) > 0x1e
+	.error "Route117_PokemonDayCare_Text_HeresYourMon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257DF6) < 0x1e
-	.space 0x1e - (. - FieldScriptText_257DF6)
+	.if (. - Route117_PokemonDayCare_Text_HeresYourMon) < 0x1e
+	.space 0x1e - (. - Route117_PokemonDayCare_Text_HeresYourMon)
 	.endif
-	@ field-script:0x2579D0 FieldScriptText_257E14
-	.globl FieldScriptText_257E14
-FieldScriptText_257E14: @ 0x08257E14
+	@ field-script:0x2579D0 Route117_PokemonDayCare_Text_TookBackMon
+	.globl Route117_PokemonDayCare_Text_TookBackMon
+Route117_PokemonDayCare_Text_TookBackMon: @ 0x08257E14
 	.string "{0xFD}{0x01}は　そだてや　ばあさんから\n{0xFD}{0x02}を　ひきとった！"
 	.byte EOS
-	.if (. - FieldScriptText_257E14) > 0x1b
-	.error "FieldScriptText_257E14 may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_TookBackMon) > 0x1b
+	.error "Route117_PokemonDayCare_Text_TookBackMon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257E14) < 0x1b
-	.space 0x1b - (. - FieldScriptText_257E14)
+	.if (. - Route117_PokemonDayCare_Text_TookBackMon) < 0x1b
+	.space 0x1b - (. - Route117_PokemonDayCare_Text_TookBackMon)
 	.endif
-	@ field-script:0x2578B8 FieldScriptText_257E2F
-	.globl FieldScriptText_257E2F
-FieldScriptText_257E2F: @ 0x08257E2F
+	@ field-script:0x2578B8 Route117_PokemonDayCare_Text_YouHaveJustOneMon
+	.globl Route117_PokemonDayCare_Text_YouHaveJustOneMon
+Route117_PokemonDayCare_Text_YouHaveJustOneMon: @ 0x08257E2F
 	.string "おや？　ポケモンが\n1ぴき　しか　いないようだな\pまた　きなさいよ"
 	.byte EOS
-	.if (. - FieldScriptText_257E2F) > 0x22
-	.error "FieldScriptText_257E2F may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_YouHaveJustOneMon) > 0x22
+	.error "Route117_PokemonDayCare_Text_YouHaveJustOneMon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257E2F) < 0x22
-	.space 0x22 - (. - FieldScriptText_257E2F)
+	.if (. - Route117_PokemonDayCare_Text_YouHaveJustOneMon) < 0x22
+	.space 0x22 - (. - Route117_PokemonDayCare_Text_YouHaveJustOneMon)
 	.endif
-	@ field-script:0x25791F FieldScriptText_257E51
-	.globl FieldScriptText_257E51
-FieldScriptText_257E51: @ 0x08257E51
+	@ field-script:0x25791F Route117_PokemonDayCare_Text_TakeYourMonBack
+	.globl Route117_PokemonDayCare_Text_TakeYourMonBack
+Route117_PokemonDayCare_Text_TakeYourMonBack: @ 0x08257E51
 	.string "ポケモンを　ひきとるかい？"
 	.byte EOS
-	.if (. - FieldScriptText_257E51) > 0xe
-	.error "FieldScriptText_257E51 may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_TakeYourMonBack) > 0xe
+	.error "Route117_PokemonDayCare_Text_TakeYourMonBack may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257E51) < 0xe
-	.space 0xe - (. - FieldScriptText_257E51)
+	.if (. - Route117_PokemonDayCare_Text_TakeYourMonBack) < 0xe
+	.space 0xe - (. - Route117_PokemonDayCare_Text_TakeYourMonBack)
 	.endif
-	@ field-script:0x2578C2 FieldScriptText_257E5F
-	.globl FieldScriptText_257E5F
-FieldScriptText_257E5F: @ 0x08257E5F
+	@ field-script:0x2578C2 Route117_PokemonDayCare_Text_WhatWillYouBattleWith
+	.globl Route117_PokemonDayCare_Text_WhatWillYouBattleWith
+Route117_PokemonDayCare_Text_WhatWillYouBattleWith: @ 0x08257E5F
 	.string "その　ポケモンを　あずけると\nたたかえなく　なるぞ\pまた　きなさいよ"
 	.byte EOS
-	.if (. - FieldScriptText_257E5F) > 0x23
-	.error "FieldScriptText_257E5F may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_WhatWillYouBattleWith) > 0x23
+	.error "Route117_PokemonDayCare_Text_WhatWillYouBattleWith may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257E5F) < 0x23
-	.space 0x23 - (. - FieldScriptText_257E5F)
+	.if (. - Route117_PokemonDayCare_Text_WhatWillYouBattleWith) < 0x23
+	.space 0x23 - (. - Route117_PokemonDayCare_Text_WhatWillYouBattleWith)
 	.endif
-	@ field-script:0x257A8C FieldScriptText_257E82
-	.globl FieldScriptText_257E82
-FieldScriptText_257E82: @ 0x08257E82
+	@ field-script:0x257A8C Text_EggHatchHuh
+	.globl Text_EggHatchHuh
+Text_EggHatchHuh: @ 0x08257E82
 	.string "おや…？"
 	.byte EOS
-	.if (. - FieldScriptText_257E82) > 0x5
-	.error "FieldScriptText_257E82 may not grow beyond its original slot"
+	.if (. - Text_EggHatchHuh) > 0x5
+	.error "Text_EggHatchHuh may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257E82) < 0x5
-	.space 0x5 - (. - FieldScriptText_257E82)
+	.if (. - Text_EggHatchHuh) < 0x5
+	.space 0x5 - (. - Text_EggHatchHuh)
 	.endif
-	@ field-script:0x2578CC FieldScriptText_257E87
-	.globl FieldScriptText_257E87
-FieldScriptText_257E87: @ 0x08257E87
+	@ field-script:0x2578CC Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne
+	.globl Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne
+Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne: @ 0x08257E87
 	.string "おや？　おまえさん\nその　ポケモンを　あずけると\lぜんぶで　ポケモンが　1ぴき　だけに\lなって　しまう　みたいじゃな\pもうちょっと　たくさん　つかまえてから\nきてみては　どうじゃ？"
 	.byte EOS
-	.if (. - FieldScriptText_257E87) > 0x5b
-	.error "FieldScriptText_257E87 may not grow beyond its original slot"
+	.if (. - Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne) > 0x5b
+	.error "Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257E87) < 0x5b
-	.space 0x5b - (. - FieldScriptText_257E87)
+	.if (. - Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne) < 0x5b
+	.space 0x5b - (. - Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne)
 	.endif
 	@ analyzed canonical ROM range 0x08257EE2-0x082585CE
 	@ semantic recovery: script_data; byte-verified against linked ROM

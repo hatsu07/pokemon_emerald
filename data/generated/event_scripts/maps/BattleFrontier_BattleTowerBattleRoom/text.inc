@@ -471,22 +471,22 @@ BattleFrontier_OutsideEast_EventScript_ShowSudowoodo: @ 0x082229DC
 	return
 .globl BattleFrontier_OutsideEast_EventScript_BattleTowerSign
 BattleFrontier_OutsideEast_EventScript_BattleTowerSign: @ 0x082229E0
-	loadword 0x00, FieldScriptText_222BAD
+	loadword 0x00, BattleFrontier_OutsideEast_Text_BattleTowerSign
 	callstd 0x03
 	end
 .globl BattleFrontier_OutsideEast_EventScript_BattlePalaceSign
 BattleFrontier_OutsideEast_EventScript_BattlePalaceSign: @ 0x082229E9
-	loadword 0x00, FieldScriptText_222BCC
+	loadword 0x00, BattleFrontier_OutsideEast_Text_BattlePalaceSign
 	callstd 0x03
 	end
 .globl BattleFrontier_OutsideEast_EventScript_BattleArenaSign
 BattleFrontier_OutsideEast_EventScript_BattleArenaSign: @ 0x082229F2
-	loadword 0x00, FieldScriptText_222BE7
+	loadword 0x00, BattleFrontier_OutsideEast_Text_BattleArenaSign
 	callstd 0x03
 	end
 .globl BattleFrontier_OutsideEast_EventScript_BattlePyramidSign
 BattleFrontier_OutsideEast_EventScript_BattlePyramidSign: @ 0x082229FB
-	loadword 0x00, FieldScriptText_222C04
+	loadword 0x00, BattleFrontier_OutsideEast_Text_BattlePyramidSign
 	callstd 0x03
 	end
 .globl BattleFrontier_OutsideEast_EventScript_NinjaBoy

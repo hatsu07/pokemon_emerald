@@ -9,59 +9,59 @@ BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsEnd_Copy_BattleFrontier_Ba
 	.if (. - BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsEnd_Copy_BattleFrontier_BattleTowerLobby) < 0x19
 	.space 0x19 - (. - BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsEnd_Copy_BattleFrontier_BattleTowerLobby)
 	.endif
-	@ field-script:0x2200B2 FieldScriptText_220BB9
+	@ field-script:0x2200B2 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_220BB9
-FieldScriptText_220BB9: @ 0x08220BB9
+	.globl BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles
+BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles: @ 0x08220BB9
 	.string "おきゃくさま！\pさんかできる　ポケモンが　3ひき　いません！\pさんかする　ためには　レベルが　50いかで\nすべて　ちがうしゅるいの　ポケモンを\l3ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください"
 	.byte EOS
-	.if (. - FieldScriptText_220BB9) != 0xac
-	.error "FieldScriptText_220BB9 must retain its original byte length"
+	.if (. - BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles) != 0xac
+	.error "BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles must retain its original byte length"
 	.endif
-	@ field-script:0x2200F7 FieldScriptText_220C65
+	@ field-script:0x2200F7 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_220C65
-FieldScriptText_220C65: @ 0x08220C65
+	.globl BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles
+BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles: @ 0x08220C65
 	.string "おきゃくさま！\pさんかできる　ポケモンが　3ひき　いません！\pさんかする　ためには\nすべて　ちがうしゅるいの　ポケモンを\l3ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください"
 	.byte EOS
-	.if (. - FieldScriptText_220C65) != 0xa1
-	.error "FieldScriptText_220C65 must retain its original byte length"
+	.if (. - BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles) != 0xa1
+	.error "BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles must retain its original byte length"
 	.endif
-	@ field-script:0x2200C0 FieldScriptText_220D06
+	@ field-script:0x2200C0 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_220D06
-FieldScriptText_220D06: @ 0x08220D06
+	.globl BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles
+BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles: @ 0x08220D06
 	.string "おきゃくさま！\pさんかできる　ポケモンが　4ひき　いません！\pさんかする　ためには　レベルが　50いかで\nすべて　ちがうしゅるいの　ポケモンを\l4ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください"
 	.byte EOS
-	.if (. - FieldScriptText_220D06) != 0xac
-	.error "FieldScriptText_220D06 must retain its original byte length"
+	.if (. - BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles) != 0xac
+	.error "BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles must retain its original byte length"
 	.endif
-	@ field-script:0x220105 FieldScriptText_220DB2
+	@ field-script:0x220105 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_220DB2
-FieldScriptText_220DB2: @ 0x08220DB2
+	.globl BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles
+BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles: @ 0x08220DB2
 	.string "おきゃくさま！\pさんかできる　ポケモンが　4ひき　いません！\pさんかする　ためには\nすべて　ちがうしゅるいの　ポケモンを\l4ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください"
 	.byte EOS
-	.if (. - FieldScriptText_220DB2) != 0xa1
-	.error "FieldScriptText_220DB2 must retain its original byte length"
+	.if (. - BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles) != 0xa1
+	.error "BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles must retain its original byte length"
 	.endif
-	@ field-script:0x2200A4 FieldScriptText_220E53
+	@ field-script:0x2200A4 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_220E53
-FieldScriptText_220E53: @ 0x08220E53
+	.globl BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis
+BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis: @ 0x08220E53
 	.string "おきゃくさま！\pさんかできる　ポケモンが　2ひき　いません！\pさんかする　ためには　レベルが　50いかで\nすべて　ちがうしゅるいの　ポケモンを\l2ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください"
 	.byte EOS
-	.if (. - FieldScriptText_220E53) != 0xac
-	.error "FieldScriptText_220E53 must retain its original byte length"
+	.if (. - BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis) != 0xac
+	.error "BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis must retain its original byte length"
 	.endif
-	@ field-script:0x2200E9 FieldScriptText_220EFF
+	@ field-script:0x2200E9 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_220EFF
-FieldScriptText_220EFF: @ 0x08220EFF
+	.globl BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis
+BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis: @ 0x08220EFF
 	.string "おきゃくさま！\pさんかできる　ポケモンが　2ひき　いません！\pさんかする　ためには\nすべて　ちがうしゅるいの　ポケモンを\l2ひき　よういして　ください\pまた　もたせる　どうぐも\nすべて　ちがう　どうぐに　してください！\pなお　タマゴ{0xFD}{0x02}さんか　させることは　できません！\pじゅんびが　できましたら\nまた　おこし　ください"
 	.byte EOS
-	.if (. - FieldScriptText_220EFF) != 0xa1
-	.error "FieldScriptText_220EFF must retain its original byte length"
+	.if (. - BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis) != 0xa1
+	.error "BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis must retain its original byte length"
 	.endif
 	@ data/maps/BattleFrontier_BattleTowerLobby/scripts.inc:1054 BattleFrontier_BattleTowerLobby_Text_WelcomSingleBattle
 	.globl BattleFrontier_BattleTowerLobby_Text_WelcomSingleBattle
