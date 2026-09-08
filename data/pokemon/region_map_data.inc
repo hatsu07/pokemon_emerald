@@ -150,7 +150,7 @@ gRegionMapEntries: @ 0x0857CD6C
 	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Iwayamatonneru @ mapsec 138
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB45 @ mapsec 139
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB4B @ mapsec 140
-	region_map_location_entry 0, 0, 1, 1, gText_Rom_57CB53 @ mapsec 141
+	region_map_location_entry 0, 0, 1, 1, gRegionMapTextJP_Hanadanodoukutsu @ mapsec 141
 	region_map_location_entry 0, 0, 1, 1, 0x0857CB5C @ mapsec 142
 	region_map_location_entry 0, 0, 1, 1, gText_OneIsland @ mapsec 143
 	region_map_location_entry 0, 0, 1, 1, gText_TwoIsland @ mapsec 144

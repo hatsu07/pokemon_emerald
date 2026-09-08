@@ -600,6 +600,8 @@ gText_Rom_57CB4F: @ 0x0857CB4F
 	.endif
 	@ analyzed canonical ROM range 0x0857CB53-0x0857CB56
 	.globl gText_Rom_57CB53
+	.globl gRegionMapTextJP_Hanadanodoukutsu
+gRegionMapTextJP_Hanadanodoukutsu: @ Region Map semantic alias; cross-label cstring base retained
 gText_Rom_57CB53: @ 0x0857CB53
 	@ text fragment: "ハナダの"
 	.byte 0x6A, 0x65, 0x91, 0x19
