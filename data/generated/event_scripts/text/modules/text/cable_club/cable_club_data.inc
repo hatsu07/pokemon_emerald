@@ -977,21 +977,21 @@ LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist: @ 0x08248AF4
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterContest
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_ReceptionWelcome: @ 0x08248B19
-	loadword 0x00, FieldScriptText_249C72
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ContestReception
 	callstd 0x04
 	return
 LilycoveCity_ContestLobby_EventScript_GivePokeblockCase: @ 0x08248B22
-	loadword 0x00, FieldScriptText_249BD6
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase
 	callstd 0x04
 	setorcopyvar 0x8000, 0x0111
 	setorcopyvar 0x8001, 0x0001
 	callstd 0x00
 	setflag 0x005F
-	loadword 0x00, FieldScriptText_249C39
+	loadword 0x00, LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp
 	callstd 0x04
 	return
 LilycoveCity_ContestLobby_EventScript_PickUpPrize: @ 0x08248B42
-	loadword 0x00, FieldScriptText_24A126
+	loadword 0x00, LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize
 	callstd 0x04
 	copyvar 0x8000, 0x408A
 	compare_var_to_value 0x8000, 0x0004
@@ -1009,12 +1009,12 @@ LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter: @ 0x08248B5B
 	end
 LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter: @ 0x08248B7A
 	call 0x082430EA
-	loadword 0x00, FieldScriptText_24A165
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater
 	callstd 0x04
 	release
 	end
 LilycoveCity_ContestLobby_EventScript_AskEnterContest: @ 0x08248B89
-	message FieldScriptText_249CC4
+	message LilycoveCity_ContestLobby_Text_EnterContest1
 	waitmessage
 	multichoice 0x00, 0x00, 0x02, 0x00
 	copyvar 0x8000, 0x800D
@@ -1028,7 +1028,7 @@ LilycoveCity_ContestLobby_EventScript_AskEnterContest: @ 0x08248B89
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelEnterContest
 	end
 LilycoveCity_ContestLobby_EventScript_ContestInfo: @ 0x08248BC6
-	message FieldScriptText_249CE5
+	message LilycoveCity_ContestLobby_Text_WhichTopic1
 	waitmessage
 	multichoice 0x00, 0x00, 0x03, 0x00
 	copyvar 0x8000, 0x800D
@@ -1046,33 +1046,33 @@ LilycoveCity_ContestLobby_EventScript_ContestInfo: @ 0x08248BC6
 LilycoveCity_ContestLobby_EventScript_ExplainContests: @ 0x08248C0E
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_249CF5
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ExplainContests
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_ExplainContestTypes: @ 0x08248C1C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_249E1F
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ExplainContestTypes
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_ExplainContestRanks: @ 0x08248C2A
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_249E8F
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ExplainContestRanks
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ContestInfo
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_CancelEnterContest: @ 0x08248C38
-	loadword 0x00, FieldScriptText_24A52D
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ParticipateAnotherTime
 	callstd 0x04
 	release
 	end
 LilycoveCity_ContestLobby_EventScript_ChooseContestMon: @ 0x08248C42
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_249FC9
+	loadword 0x00, LilycoveCity_ContestLobby_Text_EnterWhichPokemon1
 	callstd 0x04
 	choosecontestmon
 	compare_var_to_value 0x8004, 0x00FF
@@ -1091,7 +1091,7 @@ LilycoveCity_ContestLobby_EventScript_ChooseContestMon: @ 0x08248C42
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CantEnterFainted
 	end
 LilycoveCity_ContestLobby_EventScript_ChooseContestRank: @ 0x08248C91
-	message FieldScriptText_249FA3
+	message LilycoveCity_ContestLobby_Text_EnterWhichRank
 	waitmessage
 	multichoice 0x00, 0x00, 0x52, 0x00
 	copyvar 0x8000, 0x800D
@@ -1135,7 +1135,7 @@ LilycoveCity_ContestLobby_EventScript_EnterMasterRank: @ 0x08248D05
 LilycoveCity_ContestLobby_EventScript_ChooseContestType: @ 0x08248D10
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message FieldScriptText_249FB5
+	message LilycoveCity_ContestLobby_Text_EnterWhichContest1
 	waitmessage
 	multichoice 0x00, 0x00, 0x04, 0x00
 	copyvar 0x8000, 0x800D
@@ -1149,14 +1149,14 @@ LilycoveCity_ContestLobby_EventScript_ChooseContestType: @ 0x08248D10
 LilycoveCity_ContestLobby_EventScript_CantEnterLowRank: @ 0x08248D41
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_249FDD
+	loadword 0x00, LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	.byte 0x6C, 0x02, 0x0F, 0x00, 0xA6, 0xA0, 0x24, 0x08, 0x09, 0x05, 0x19, 0x00, 0x80, 0x0D, 0x80, 0x21
 	.byte 0x00, 0x80, 0x00, 0x00, 0x06, 0x01, 0x42, 0x8C, 0x24, 0x08, 0x21, 0x00, 0x80, 0x01, 0x00, 0x06
 	.byte 0x01, 0xB6, 0x8D, 0x24, 0x08, 0x02
 LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon: @ 0x08248D74
-	loadword 0x00, FieldScriptText_24A05C
+	loadword 0x00, LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway
 	callstd 0x05
 	copyvar 0x8000, 0x800D
 	compare_var_to_value 0x8000, 0x0000
@@ -1167,21 +1167,21 @@ LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon: @ 0x08248D74
 LilycoveCity_ContestLobby_EventScript_CantEnterEgg: @ 0x08248D98
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A016
+	loadword 0x00, LilycoveCity_ContestLobby_Text_EggCannotTakePart
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	.byte 0x6C, 0x02
 LilycoveCity_ContestLobby_EventScript_CantEnterFainted: @ 0x08248DA7
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A034
+	loadword 0x00, LilycoveCity_ContestLobby_Text_MonInNoConditionForContest
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ChooseContestMon
 	.byte 0x6C, 0x02
 LilycoveCity_ContestLobby_EventScript_EnterMon: @ 0x08248DB6
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A0BA
+	loadword 0x00, LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4
 	callstd 0x04
 	closemessage
 	releaseall

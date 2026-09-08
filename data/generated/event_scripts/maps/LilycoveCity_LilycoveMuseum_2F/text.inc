@@ -695,7 +695,7 @@ LilycoveCity_ContestLobby_EventScript_LeadToContestHall: @ 0x08206D30
 	applymovement 0x00FF, LilycoveCity_ContestLobby_Movement_PlayerApproachReceptionist
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, FieldScriptText_24A10A
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ComeThroughHere
 	callstd 0x04
 	closemessage
 	@ event command: applymovement
@@ -944,7 +944,7 @@ LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest: @ 0x08206ED9
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelLinkContest
 	end
 LilycoveCity_ContestLobby_EventScript_TryEnterLinkContest: @ 0x08206F16
-	loadword 0x00, FieldScriptText_24A50F
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ProgressWillBeSaved
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0000
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelLinkContest
@@ -1035,7 +1035,7 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkContest: @ 0x0820703F
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
 	@ event command: special
 	special CloseLink
-	loadword 0x00, FieldScriptText_24A52D
+	loadword 0x00, LilycoveCity_ContestLobby_Text_ParticipateAnotherTime
 	callstd 0x04
 	release
 	end
@@ -1064,7 +1064,7 @@ LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon: @ 0x0820704C
 LilycoveCity_ContestLobby_EventScript_LinkCantEnterLowRank: @ 0x082070A0
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_249FDD
+	loadword 0x00, LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	.byte 0x02
@@ -1112,7 +1112,7 @@ LilycoveCity_ContestLobby_EventScript_TrySetUpLinkContest: @ 0x082070D5
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelLinkError
 	compare_var_to_value 0x800D, 0x000A
 	goto_if 0x01, LilycoveCity_ContestLobby_EventScript_CancelLinkModeDifference
-	message3 FieldScriptText_24A60C
+	message3 LilycoveCity_ContestLobby_Text_Transmitting
 	contestlinktransfer
 	copyvar 0x8000, 0x8004
 	compare_var_to_value 0x8000, 0x0000
@@ -1139,14 +1139,14 @@ LilycoveCity_ContestLobby_EventScript_TryLinkGMode: @ 0x08207180
 LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentContest: @ 0x08207185
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A629
+	loadword 0x00, LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_CancelLinkContest
 	.byte 0x02
 LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentChoices: @ 0x08207193
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A646
+	loadword 0x00, LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_CancelLinkContest
 	.byte 0x02
@@ -1178,7 +1178,7 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkNoWirelessGMode: @ 0x082071BC
 LilycoveCity_ContestLobby_EventScript_CancelLinkTransmissionError: @ 0x082071C9
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_24A619
+	loadword 0x00, LilycoveCity_ContestLobby_Text_TransmissionError
 	callstd 0x04
 	goto LilycoveCity_ContestLobby_EventScript_CancelLinkContest
 	.byte 0x02
@@ -1281,7 +1281,7 @@ LilycoveCity_ContestLobby_EventScript_TryJoinLinkGroup: @ 0x082072F8
 LilycoveCity_ContestLobby_EventScript_LinkLeaderDecided: @ 0x082072FD
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	message3 FieldScriptText_24A60C
+	message3 LilycoveCity_ContestLobby_Text_Transmitting
 	contestlinktransfer
 	goto LilycoveCity_ContestLobby_EventScript_StartLinkContest
 	.byte 0x02
@@ -1319,7 +1319,7 @@ LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall: @ 0x08207309
 	applymovement 0x00FF, LilycoveCity_ContestLobby_Movement_PlayerApproachLinkReceptionist
 	@ event command: waitmovement
 	waitmovement 0x0000
-	messageautoscroll FieldScriptText_24A10A
+	messageautoscroll LilycoveCity_ContestLobby_Text_ComeThroughHere
 	waitmessage
 	delay 0x0014
 	closemessage

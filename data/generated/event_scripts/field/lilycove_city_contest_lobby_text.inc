@@ -1,310 +1,310 @@
-	@ field-script:0x248B8A FieldScriptText_249CC4
-	.globl FieldScriptText_249CC4
-FieldScriptText_249CC4: @ 0x08249CC4
+	@ field-script:0x248B8A LilycoveCity_ContestLobby_Text_EnterContest1
+	.globl LilycoveCity_ContestLobby_Text_EnterContest1
+LilycoveCity_ContestLobby_Text_EnterContest1: @ 0x08249CC4
 	.string "あなたの　ポケモンも　コンテストに\nさんか　させて　みませんか？{EOS}"
-	.if (. - FieldScriptText_249CC4) > 0x21
-	.error "FieldScriptText_249CC4 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_EnterContest1) > 0x21
+	.error "LilycoveCity_ContestLobby_Text_EnterContest1 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249CC4) < 0x21
-	.space 0x21 - (. - FieldScriptText_249CC4)
+	.if (. - LilycoveCity_ContestLobby_Text_EnterContest1) < 0x21
+	.space 0x21 - (. - LilycoveCity_ContestLobby_Text_EnterContest1)
 	.endif
-	@ field-script:0x248BC7 FieldScriptText_249CE5
-	.globl FieldScriptText_249CE5
-FieldScriptText_249CE5: @ 0x08249CE5
+	@ field-script:0x248BC7 LilycoveCity_ContestLobby_Text_WhichTopic1
+	.globl LilycoveCity_ContestLobby_Text_WhichTopic1
+LilycoveCity_ContestLobby_Text_WhichTopic1: @ 0x08249CE5
 	.string "どの　せつめいを　ききますか？{EOS}"
-	.if (. - FieldScriptText_249CE5) > 0x10
-	.error "FieldScriptText_249CE5 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_WhichTopic1) > 0x10
+	.error "LilycoveCity_ContestLobby_Text_WhichTopic1 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249CE5) < 0x10
-	.space 0x10 - (. - FieldScriptText_249CE5)
+	.if (. - LilycoveCity_ContestLobby_Text_WhichTopic1) < 0x10
+	.space 0x10 - (. - LilycoveCity_ContestLobby_Text_WhichTopic1)
 	.endif
-	@ field-script:0x248C10 FieldScriptText_249CF5
-	.globl FieldScriptText_249CF5
-FieldScriptText_249CF5: @ 0x08249CF5
+	@ field-script:0x248C10 LilycoveCity_ContestLobby_Text_ExplainContests
+	.globl LilycoveCity_ContestLobby_Text_ExplainContests
+LilycoveCity_ContestLobby_Text_ExplainContests: @ 0x08249CF5
 	.string "ポケモンコンテストは　4にんの　トレーナーが\n1ぴきずつ　ポケモンを　もちよって\l4ひきで　おこなわれます！\pコンテスト　には　1じ　しんさと\n2じ　しんさが　あります！\p1じ　しんさでは　かいじょうの\nおきゃくさまが　きにいった　ポケモンを\lとうひょう　します！\p2じ　しんさでは　ポケモンが　じゅんばんに\nとくいな　わざで　アピールを　します！\lしんさいんに　ちゅうもくされたり\lおきゃくさまに　わざを　きにいられたり……\lとにかく　たくさん　めだって　ください！\p1じしんさと　2じしんさの　けっかから\nそうごうポイントを　だして\lいちばん　たかかった　ポケモンが\lゆうしょう　できます！{EOS}"
-	.if (. - FieldScriptText_249CF5) > 0x12a
-	.error "FieldScriptText_249CF5 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ExplainContests) > 0x12a
+	.error "LilycoveCity_ContestLobby_Text_ExplainContests may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249CF5) < 0x12a
-	.space 0x12a - (. - FieldScriptText_249CF5)
+	.if (. - LilycoveCity_ContestLobby_Text_ExplainContests) < 0x12a
+	.space 0x12a - (. - LilycoveCity_ContestLobby_Text_ExplainContests)
 	.endif
-	@ field-script:0x248C1E FieldScriptText_249E1F
-	.globl FieldScriptText_249E1F
-FieldScriptText_249E1F: @ 0x08249E1F
+	@ field-script:0x248C1E LilycoveCity_ContestLobby_Text_ExplainContestTypes
+	.globl LilycoveCity_ContestLobby_Text_ExplainContestTypes
+LilycoveCity_ContestLobby_Text_ExplainContestTypes: @ 0x08249E1F
 	.string "コンテストには　5しゅるい　あります！\pかっこよさ　うつくしさ　かわいさ\nかしこさ　そして　たくましさ\lいじょうの　5しゅるい　です！\pエントリー　する　ポケモンに\nピッタリの　コンテストを\lえらんで　あげて　くださいね！{EOS}"
-	.if (. - FieldScriptText_249E1F) > 0x70
-	.error "FieldScriptText_249E1F may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ExplainContestTypes) > 0x70
+	.error "LilycoveCity_ContestLobby_Text_ExplainContestTypes may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249E1F) < 0x70
-	.space 0x70 - (. - FieldScriptText_249E1F)
+	.if (. - LilycoveCity_ContestLobby_Text_ExplainContestTypes) < 0x70
+	.space 0x70 - (. - LilycoveCity_ContestLobby_Text_ExplainContestTypes)
 	.endif
-	@ field-script:0x248C2C FieldScriptText_249E8F
-	.globl FieldScriptText_249E8F
-FieldScriptText_249E8F: @ 0x08249E8F
+	@ field-script:0x248C2C LilycoveCity_ContestLobby_Text_ExplainContestRanks
+	.globl LilycoveCity_ContestLobby_Text_ExplainContestRanks
+LilycoveCity_ContestLobby_Text_ExplainContestRanks: @ 0x08249E8F
 	.string "ポケモンコンテスト　には\nノーマルランク　スーパーランク\lハイパーランク　そしてマスターランク\lという　4つの　ランクが　あります\pノーマルランク　には　すべての\nポケモンが　でることが　できます\pノーマルランクで　ゆうしょう　できた\nポケモンは　おなじ　しゅるいの\lスーパーランクの　コンテストに　でられます\pおなじように　スーパーで　ゆうしょう　すれば\nハイパーに　ハイパーで　ゆうしょう　すれば\lマスターランクに　でられるのです\pマスターランクで　ゆうしょう　した\nポケモンは　なんどでも　マスターランクの\lコンテストに　でる　ことが　できます{EOS}"
-	.if (. - FieldScriptText_249E8F) > 0x114
-	.error "FieldScriptText_249E8F may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ExplainContestRanks) > 0x114
+	.error "LilycoveCity_ContestLobby_Text_ExplainContestRanks may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249E8F) < 0x114
-	.space 0x114 - (. - FieldScriptText_249E8F)
+	.if (. - LilycoveCity_ContestLobby_Text_ExplainContestRanks) < 0x114
+	.space 0x114 - (. - LilycoveCity_ContestLobby_Text_ExplainContestRanks)
 	.endif
-	@ field-script:0x248C92 FieldScriptText_249FA3
-	.globl FieldScriptText_249FA3
-FieldScriptText_249FA3: @ 0x08249FA3
+	@ field-script:0x248C92 LilycoveCity_ContestLobby_Text_EnterWhichRank
+	.globl LilycoveCity_ContestLobby_Text_EnterWhichRank
+LilycoveCity_ContestLobby_Text_EnterWhichRank: @ 0x08249FA3
 	.string "どの　ランクに　さんか　しますか？{EOS}"
-	.if (. - FieldScriptText_249FA3) > 0x12
-	.error "FieldScriptText_249FA3 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_EnterWhichRank) > 0x12
+	.error "LilycoveCity_ContestLobby_Text_EnterWhichRank may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249FA3) < 0x12
-	.space 0x12 - (. - FieldScriptText_249FA3)
+	.if (. - LilycoveCity_ContestLobby_Text_EnterWhichRank) < 0x12
+	.space 0x12 - (. - LilycoveCity_ContestLobby_Text_EnterWhichRank)
 	.endif
-	@ field-script:0x248D11 FieldScriptText_249FB5
-	.globl FieldScriptText_249FB5
-FieldScriptText_249FB5: @ 0x08249FB5
+	@ field-script:0x248D11 LilycoveCity_ContestLobby_Text_EnterWhichContest1
+	.globl LilycoveCity_ContestLobby_Text_EnterWhichContest1
+LilycoveCity_ContestLobby_Text_EnterWhichContest1: @ 0x08249FB5
 	.string "どの　コンテストに　さんか　しますか？{EOS}"
-	.if (. - FieldScriptText_249FB5) > 0x14
-	.error "FieldScriptText_249FB5 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_EnterWhichContest1) > 0x14
+	.error "LilycoveCity_ContestLobby_Text_EnterWhichContest1 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249FB5) < 0x14
-	.space 0x14 - (. - FieldScriptText_249FB5)
+	.if (. - LilycoveCity_ContestLobby_Text_EnterWhichContest1) < 0x14
+	.space 0x14 - (. - LilycoveCity_ContestLobby_Text_EnterWhichContest1)
 	.endif
-	@ field-script:0x248C44 FieldScriptText_249FC9
-	.globl FieldScriptText_249FC9
-FieldScriptText_249FC9: @ 0x08249FC9
+	@ field-script:0x248C44 LilycoveCity_ContestLobby_Text_EnterWhichPokemon1
+	.globl LilycoveCity_ContestLobby_Text_EnterWhichPokemon1
+LilycoveCity_ContestLobby_Text_EnterWhichPokemon1: @ 0x08249FC9
 	.string "どの　ポケモンを　さんか　させますか？{EOS}"
-	.if (. - FieldScriptText_249FC9) > 0x14
-	.error "FieldScriptText_249FC9 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_EnterWhichPokemon1) > 0x14
+	.error "LilycoveCity_ContestLobby_Text_EnterWhichPokemon1 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249FC9) < 0x14
-	.space 0x14 - (. - FieldScriptText_249FC9)
+	.if (. - LilycoveCity_ContestLobby_Text_EnterWhichPokemon1) < 0x14
+	.space 0x14 - (. - LilycoveCity_ContestLobby_Text_EnterWhichPokemon1)
 	.endif
-	@ field-script:0x2070A2 FieldScriptText_249FDD
-	.globl FieldScriptText_249FDD
-FieldScriptText_249FDD: @ 0x08249FDD
+	@ field-script:0x2070A2 LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank
+	.globl LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank
+LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank: @ 0x08249FDD
 	.string "もうしわけ　ないのですが\nおきゃくさまの　ポケモンですと\lこのランクには　まだ　しゅつじょう\lできないようです…{EOS}"
-	.if (. - FieldScriptText_249FDD) > 0x39
-	.error "FieldScriptText_249FDD may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank) > 0x39
+	.error "LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_249FDD) < 0x39
-	.space 0x39 - (. - FieldScriptText_249FDD)
+	.if (. - LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank) < 0x39
+	.space 0x39 - (. - LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank)
 	.endif
-	@ field-script:0x248D9A FieldScriptText_24A016
-	.globl FieldScriptText_24A016
-FieldScriptText_24A016: @ 0x0824A016
+	@ field-script:0x248D9A LilycoveCity_ContestLobby_Text_EggCannotTakePart
+	.globl LilycoveCity_ContestLobby_Text_EggCannotTakePart
+LilycoveCity_ContestLobby_Text_EggCannotTakePart: @ 0x0824A016
 	.string "ごめんなさい！\nタマゴは　しゅつじょう　できないんです……{EOS}"
-	.if (. - FieldScriptText_24A016) > 0x1e
-	.error "FieldScriptText_24A016 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_EggCannotTakePart) > 0x1e
+	.error "LilycoveCity_ContestLobby_Text_EggCannotTakePart may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A016) < 0x1e
-	.space 0x1e - (. - FieldScriptText_24A016)
+	.if (. - LilycoveCity_ContestLobby_Text_EggCannotTakePart) < 0x1e
+	.space 0x1e - (. - LilycoveCity_ContestLobby_Text_EggCannotTakePart)
 	.endif
-	@ field-script:0x248DA9 FieldScriptText_24A034
-	.globl FieldScriptText_24A034
-FieldScriptText_24A034: @ 0x0824A034
+	@ field-script:0x248DA9 LilycoveCity_ContestLobby_Text_MonInNoConditionForContest
+	.globl LilycoveCity_ContestLobby_Text_MonInNoConditionForContest
+LilycoveCity_ContestLobby_Text_MonInNoConditionForContest: @ 0x0824A034
 	.string "そちらの　ポケモンは　げんきがない\nようなので　しゅつじょう　できないです……{EOS}"
-	.if (. - FieldScriptText_24A034) > 0x28
-	.error "FieldScriptText_24A034 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_MonInNoConditionForContest) > 0x28
+	.error "LilycoveCity_ContestLobby_Text_MonInNoConditionForContest may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A034) < 0x28
-	.space 0x28 - (. - FieldScriptText_24A034)
+	.if (. - LilycoveCity_ContestLobby_Text_MonInNoConditionForContest) < 0x28
+	.space 0x28 - (. - LilycoveCity_ContestLobby_Text_MonInNoConditionForContest)
 	.endif
-	@ field-script:0x248D76 FieldScriptText_24A05C
-	.globl FieldScriptText_24A05C
-FieldScriptText_24A05C: @ 0x0824A05C
+	@ field-script:0x248D76 LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway
+	.globl LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway
+LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway: @ 0x0824A05C
 	.string "あら　そちらの　リボンは……\pおきゃくさまの　ポケモンは　もう\nこの　コンテストで　ゆうしょう　したことが\lあるのですね…　それでも　いいですか？{EOS}"
-	.if (. - FieldScriptText_24A05C) > 0x4a
-	.error "FieldScriptText_24A05C may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway) > 0x4a
+	.error "LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A05C) < 0x4a
-	.space 0x4a - (. - FieldScriptText_24A05C)
+	.if (. - LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway) < 0x4a
+	.space 0x4a - (. - LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway)
 	.endif
-	@ field-script:0x248D52 FieldScriptText_24A0A6
-	.globl FieldScriptText_24A0A6
-FieldScriptText_24A0A6: @ 0x0824A0A6
+	@ field-script:0x248D52 LilycoveCity_ContestLobby_Text_ConfirmContestMon
+	.globl LilycoveCity_ContestLobby_Text_ConfirmContestMon
+LilycoveCity_ContestLobby_Text_ConfirmContestMon: @ 0x0824A0A6
 	.string "そちらの　ポケモンで　よろしいですか？{EOS}"
-	.if (. - FieldScriptText_24A0A6) > 0x14
-	.error "FieldScriptText_24A0A6 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ConfirmContestMon) > 0x14
+	.error "LilycoveCity_ContestLobby_Text_ConfirmContestMon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A0A6) < 0x14
-	.space 0x14 - (. - FieldScriptText_24A0A6)
+	.if (. - LilycoveCity_ContestLobby_Text_ConfirmContestMon) < 0x14
+	.space 0x14 - (. - LilycoveCity_ContestLobby_Text_ConfirmContestMon)
 	.endif
-	@ field-script:0x248DB8 FieldScriptText_24A0BA
-	.globl FieldScriptText_24A0BA
-FieldScriptText_24A0BA: @ 0x0824A0BA
+	@ field-script:0x248DB8 LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4
+	.globl LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4
+LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4: @ 0x0824A0BA
 	.string "それでは　おきゃくさまの　ポケモンを\nエントリー　します！\lおきゃくさまの　エントリーナンバーは\l4ばん　に　なります！\lコンテストは　すぐに　はじまります！{EOS}"
-	.if (. - FieldScriptText_24A0BA) > 0x50
-	.error "FieldScriptText_24A0BA may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4) > 0x50
+	.error "LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A0BA) < 0x50
-	.space 0x50 - (. - FieldScriptText_24A0BA)
+	.if (. - LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4) < 0x50
+	.space 0x50 - (. - LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4)
 	.endif
-	@ field-script:0x206D8E FieldScriptText_24A10A
-	.globl FieldScriptText_24A10A
-FieldScriptText_24A10A: @ 0x0824A10A
+	@ field-script:0x206D8E LilycoveCity_ContestLobby_Text_ComeThroughHere
+	.globl LilycoveCity_ContestLobby_Text_ComeThroughHere
+LilycoveCity_ContestLobby_Text_ComeThroughHere: @ 0x0824A10A
 	.string "それでは　こちらへ　どうぞ！\nがんばって　くださいね！{EOS}"
-	.if (. - FieldScriptText_24A10A) > 0x1c
-	.error "FieldScriptText_24A10A may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ComeThroughHere) > 0x1c
+	.error "LilycoveCity_ContestLobby_Text_ComeThroughHere may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A10A) < 0x1c
-	.space 0x1c - (. - FieldScriptText_24A10A)
+	.if (. - LilycoveCity_ContestLobby_Text_ComeThroughHere) < 0x1c
+	.space 0x1c - (. - LilycoveCity_ContestLobby_Text_ComeThroughHere)
 	.endif
-	@ field-script:0x248B44 FieldScriptText_24A126
-	.globl FieldScriptText_24A126
-FieldScriptText_24A126: @ 0x0824A126
+	@ field-script:0x248B44 LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize
+	.globl LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize
+LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize: @ 0x0824A126
 	.string "コンテストでの　ゆうしょう\nおめでとう　ございます！\pしょうひんは　こちらで　おあずかり\nして　ありますよ！　さあ　どうぞ！{EOS}"
-	.if (. - FieldScriptText_24A126) > 0x3f
-	.error "FieldScriptText_24A126 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize) > 0x3f
+	.error "LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A126) < 0x3f
-	.space 0x3f - (. - FieldScriptText_24A126)
+	.if (. - LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize) < 0x3f
+	.space 0x3f - (. - LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize)
 	.endif
-	@ field-script:0x248B81 FieldScriptText_24A165
-	.globl FieldScriptText_24A165
-FieldScriptText_24A165: @ 0x0824A165
+	@ field-script:0x248B81 LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater
+	.globl LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater
+LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater: @ 0x0824A165
 	.string "それでは　また　あとで\nとりに　きて　くださいね！{EOS}"
-	.if (. - FieldScriptText_24A165) > 0x1a
-	.error "FieldScriptText_24A165 may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater) > 0x1a
+	.error "LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A165) < 0x1a
-	.space 0x1a - (. - FieldScriptText_24A165)
+	.if (. - LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater) < 0x1a
+	.space 0x1a - (. - LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater)
 	.endif
-	@ field-script:0x248EEE FieldScriptText_24A17F
-	.globl FieldScriptText_24A17F
-FieldScriptText_24A17F: @ 0x0824A17F
+	@ field-script:0x248EEE ContestHall_Text_GettingStartedParticipantsAsFollows
+	.globl ContestHall_Text_GettingStartedParticipantsAsFollows
+ContestHall_Text_GettingStartedParticipantsAsFollows: @ 0x0824A17F
 	.string "しかい『はい！　これより\n{0xFD}{0x04}　ランクの\lポケモン　{0xFD}{0x03}コンテストが\lはじまります！\pしゅつじょう　される　トレーナーと\nポケモンの　みなさんは　こちら！{EOS}"
-	.if (. - FieldScriptText_24A17F) > 0x4e
-	.error "FieldScriptText_24A17F may not grow beyond its original slot"
+	.if (. - ContestHall_Text_GettingStartedParticipantsAsFollows) > 0x4e
+	.error "ContestHall_Text_GettingStartedParticipantsAsFollows may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A17F) < 0x4e
-	.space 0x4e - (. - FieldScriptText_24A17F)
+	.if (. - ContestHall_Text_GettingStartedParticipantsAsFollows) < 0x4e
+	.space 0x4e - (. - ContestHall_Text_GettingStartedParticipantsAsFollows)
 	.endif
-	@ field-script:0x248F07 FieldScriptText_24A1CD
-	.globl FieldScriptText_24A1CD
-FieldScriptText_24A1CD: @ 0x0824A1CD
+	@ field-script:0x248F07 ContestHall_Text_GettingStartedParticipantsAsFollowsLink
+	.globl ContestHall_Text_GettingStartedParticipantsAsFollowsLink
+ContestHall_Text_GettingStartedParticipantsAsFollowsLink: @ 0x0824A1CD
 	.string "しかい『はい！　これより\nおともだち　4にん　つうしんの\lポケモン　{0xFD}{0x03}コンテストが\lはじまります！\pしゅつじょう　される　トレーナーと\nポケモンの　みなさんは　こちら！{EOS}"
-	.if (. - FieldScriptText_24A1CD) > 0x56
-	.error "FieldScriptText_24A1CD may not grow beyond its original slot"
+	.if (. - ContestHall_Text_GettingStartedParticipantsAsFollowsLink) > 0x56
+	.error "ContestHall_Text_GettingStartedParticipantsAsFollowsLink may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A1CD) < 0x56
-	.space 0x56 - (. - FieldScriptText_24A1CD)
+	.if (. - ContestHall_Text_GettingStartedParticipantsAsFollowsLink) < 0x56
+	.space 0x56 - (. - ContestHall_Text_GettingStartedParticipantsAsFollowsLink)
 	.endif
-	@ field-script:0x249052 FieldScriptText_24A223
-	.globl FieldScriptText_24A223
-FieldScriptText_24A223: @ 0x0824A223
+	@ field-script:0x249052 ContestHall_Text_EntryXTrainersMon
+	.globl ContestHall_Text_EntryXTrainersMon
+ContestHall_Text_EntryXTrainersMon: @ 0x0824A223
 	.string "しかい『エントリーナンバー　{0xFD}{0x03}ばん！\n{0xFD}{0x02}さんの　{0xFD}{0x04}　です！{EOS}"
-	.if (. - FieldScriptText_24A223) > 0x21
-	.error "FieldScriptText_24A223 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_EntryXTrainersMon) > 0x21
+	.error "ContestHall_Text_EntryXTrainersMon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A223) < 0x21
-	.space 0x21 - (. - FieldScriptText_24A223)
+	.if (. - ContestHall_Text_EntryXTrainersMon) < 0x21
+	.space 0x21 - (. - ContestHall_Text_EntryXTrainersMon)
 	.endif
-	@ field-script:0x2490A8 FieldScriptText_24A244
-	.globl FieldScriptText_24A244
-FieldScriptText_24A244: @ 0x0824A244
+	@ field-script:0x2490A8 ContestHall_Text_SeenContestantsAudienceWillVote
+	.globl ContestHall_Text_SeenContestantsAudienceWillVote
+ContestHall_Text_SeenContestantsAudienceWillVote: @ 0x0824A244
 	.string "しかい『さあ\nポケモンの　しょうかいが　おわりました\l1じ　しんさに　はいりましょう！\pかいじょうの　おきゃくさまに　よる\nポケモンの　にんき　とうひょうです！\pでは　さっそく　はじめましょう！\nとうひょう　おねがいします！{EOS}"
-	.if (. - FieldScriptText_24A244) > 0x71
-	.error "FieldScriptText_24A244 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_SeenContestantsAudienceWillVote) > 0x71
+	.error "ContestHall_Text_SeenContestantsAudienceWillVote may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A244) < 0x71
-	.space 0x71 - (. - FieldScriptText_24A244)
+	.if (. - ContestHall_Text_SeenContestantsAudienceWillVote) < 0x71
+	.space 0x71 - (. - ContestHall_Text_SeenContestantsAudienceWillVote)
 	.endif
-	@ field-script:0x2490F4 FieldScriptText_24A2B5
-	.globl FieldScriptText_24A2B5
-FieldScriptText_24A2B5: @ 0x0824A2B5
+	@ field-script:0x2490F4 ContestHall_Text_VotingUnderWay
+	.globl ContestHall_Text_VotingUnderWay
+ContestHall_Text_VotingUnderWay: @ 0x0824A2B5
 	.string "　　　　とうひょう　ちゅう…{EOS}"
-	.if (. - FieldScriptText_24A2B5) > 0xf
-	.error "FieldScriptText_24A2B5 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_VotingUnderWay) > 0xf
+	.error "ContestHall_Text_VotingUnderWay may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A2B5) < 0xf
-	.space 0xf - (. - FieldScriptText_24A2B5)
+	.if (. - ContestHall_Text_VotingUnderWay) < 0xf
+	.space 0xf - (. - ContestHall_Text_VotingUnderWay)
 	.endif
-	@ field-script:0x24968F FieldScriptText_24A2C4
-	.globl FieldScriptText_24A2C4
-FieldScriptText_24A2C4: @ 0x0824A2C4
+	@ field-script:0x24968F ContestHall_Text_VotingCompleteLetsAppeal
+	.globl ContestHall_Text_VotingCompleteLetsAppeal
+ContestHall_Text_VotingCompleteLetsAppeal: @ 0x0824A2C4
 	.string "さあ！\nいま　とうひょうが　おわりました！\lしゅうけいを　している　あいだに\l2じ　しんさに　うつりましょう！\p2じ　しんさは　いよいよ\nおまちかねの　アピールタイム！\lわざで　アピール　しまくりましょうー！\pでは　はりきって　どうぞ！\nレッツ！　アピール！{EOS}"
-	.if (. - FieldScriptText_24A2C4) > 0x82
-	.error "FieldScriptText_24A2C4 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_VotingCompleteLetsAppeal) > 0x82
+	.error "ContestHall_Text_VotingCompleteLetsAppeal may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A2C4) < 0x82
-	.space 0x82 - (. - FieldScriptText_24A2C4)
+	.if (. - ContestHall_Text_VotingCompleteLetsAppeal) < 0x82
+	.space 0x82 - (. - ContestHall_Text_VotingCompleteLetsAppeal)
 	.endif
-	@ field-script:0x249737 FieldScriptText_24A346
-	.globl FieldScriptText_24A346
-FieldScriptText_24A346: @ 0x0824A346
+	@ field-script:0x249737 ContestHall_Text_ThatsItForJudging
+	.globl ContestHall_Text_ThatsItForJudging
+ContestHall_Text_ThatsItForJudging: @ 0x0824A346
 	.string "しかい『はあい　そこまでえーー！{EOS}"
-	.if (. - FieldScriptText_24A346) > 0x11
-	.error "FieldScriptText_24A346 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_ThatsItForJudging) > 0x11
+	.error "ContestHall_Text_ThatsItForJudging may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A346) < 0x11
-	.space 0x11 - (. - FieldScriptText_24A346)
+	.if (. - ContestHall_Text_ThatsItForJudging) < 0x11
+	.space 0x11 - (. - ContestHall_Text_ThatsItForJudging)
 	.endif
-	@ field-script:0x24975A FieldScriptText_24A357
+	@ field-script:0x24975A ContestHall_Text_ThankYouForAppeals
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl FieldScriptText_24A357
-FieldScriptText_24A357: @ 0x0824A357
+	.globl ContestHall_Text_ThankYouForAppeals
+ContestHall_Text_ThankYouForAppeals: @ 0x0824A357
 	.string "みなさん　すばらしい　アピールでした！\nこれで　すべて　しゅうりょう　です！\lおつかれさまでした！{EOS}"
-	.if (. - FieldScriptText_24A357) != 0x32
-	.error "FieldScriptText_24A357 must retain its original byte length"
+	.if (. - ContestHall_Text_ThankYouForAppeals) != 0x32
+	.error "ContestHall_Text_ThankYouForAppeals must retain its original byte length"
 	.endif
-	@ field-script:0x24977D FieldScriptText_24A389
-	.globl FieldScriptText_24A389
-FieldScriptText_24A389: @ 0x0824A389
+	@ field-script:0x24977D ContestHall_Text_JudgeLooksReady
+	.globl ContestHall_Text_JudgeLooksReady
+ContestHall_Text_JudgeLooksReady: @ 0x0824A389
 	.string "さて　のこるは\nドキドキの　けっかはっぴょう　ですね！\lはっぴょうは　しんさいんの　ほうから\lおこなわれます！{EOS}"
-	.if (. - FieldScriptText_24A389) > 0x38
-	.error "FieldScriptText_24A389 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_JudgeLooksReady) > 0x38
+	.error "ContestHall_Text_JudgeLooksReady may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A389) < 0x38
-	.space 0x38 - (. - FieldScriptText_24A389)
+	.if (. - ContestHall_Text_JudgeLooksReady) < 0x38
+	.space 0x38 - (. - ContestHall_Text_JudgeLooksReady)
 	.endif
-	@ field-script:0x2497A0 FieldScriptText_24A3C1
-	.globl FieldScriptText_24A3C1
-FieldScriptText_24A3C1: @ 0x0824A3C1
+	@ field-script:0x2497A0 ContestHall_Text_WeWillNowDeclareWinner
+	.globl ContestHall_Text_WeWillNowDeclareWinner
+ContestHall_Text_WeWillNowDeclareWinner: @ 0x0824A3C1
 	.string "しんさいん『では…　はっぴょう　します！{EOS}"
-	.if (. - FieldScriptText_24A3C1) > 0x15
-	.error "FieldScriptText_24A3C1 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_WeWillNowDeclareWinner) > 0x15
+	.error "ContestHall_Text_WeWillNowDeclareWinner may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A3C1) < 0x15
-	.space 0x15 - (. - FieldScriptText_24A3C1)
+	.if (. - ContestHall_Text_WeWillNowDeclareWinner) < 0x15
+	.space 0x15 - (. - ContestHall_Text_WeWillNowDeclareWinner)
 	.endif
-	@ field-script:0x24983C FieldScriptText_24A3D6
-	.globl FieldScriptText_24A3D6
-FieldScriptText_24A3D6: @ 0x0824A3D6
+	@ field-script:0x24983C ContestHall_Text_CongratsTrainerXandMon
+	.globl ContestHall_Text_CongratsTrainerXandMon
+ContestHall_Text_CongratsTrainerXandMon: @ 0x0824A3D6
 	.string "しかい『エントリーナンバー　{0xFD}{0x03}ばん\n{0xFD}{0x04}さん！　そして　{0xFD}{0x02}！\lおめでとう　ございます！{EOS}"
-	.if (. - FieldScriptText_24A3D6) > 0x2e
-	.error "FieldScriptText_24A3D6 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_CongratsTrainerXandMon) > 0x2e
+	.error "ContestHall_Text_CongratsTrainerXandMon may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A3D6) < 0x2e
-	.space 0x2e - (. - FieldScriptText_24A3D6)
+	.if (. - ContestHall_Text_CongratsTrainerXandMon) < 0x2e
+	.space 0x2e - (. - ContestHall_Text_CongratsTrainerXandMon)
 	.endif
-	@ field-script:0x2499B4 FieldScriptText_24A404
-	.globl FieldScriptText_24A404
-FieldScriptText_24A404: @ 0x0824A404
+	@ field-script:0x2499B4 ContestHall_Text_CongratsPleaseCompeteAgain
+	.globl ContestHall_Text_CongratsPleaseCompeteAgain
+ContestHall_Text_CongratsPleaseCompeteAgain: @ 0x0824A404
 	.string "しかい『おめでとう　ございます！\nまた　さんか　してくださいね！{EOS}"
-	.if (. - FieldScriptText_24A404) > 0x21
-	.error "FieldScriptText_24A404 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_CongratsPleaseCompeteAgain) > 0x21
+	.error "ContestHall_Text_CongratsPleaseCompeteAgain may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A404) < 0x21
-	.space 0x21 - (. - FieldScriptText_24A404)
+	.if (. - ContestHall_Text_CongratsPleaseCompeteAgain) < 0x21
+	.space 0x21 - (. - ContestHall_Text_CongratsPleaseCompeteAgain)
 	.endif
-	@ field-script:0x249981 FieldScriptText_24A425
-	.globl FieldScriptText_24A425
-FieldScriptText_24A425: @ 0x0824A425
+	@ field-script:0x249981 ContestHall_Text_AcceptYourPrize
+	.globl ContestHall_Text_AcceptYourPrize
+ContestHall_Text_AcceptYourPrize: @ 0x0824A425
 	.string "しかい『さあ！\nしょうひんを　おうけとり　ください！{EOS}"
-	.if (. - FieldScriptText_24A425) > 0x1b
-	.error "FieldScriptText_24A425 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_AcceptYourPrize) > 0x1b
+	.error "ContestHall_Text_AcceptYourPrize may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A425) < 0x1b
-	.space 0x1b - (. - FieldScriptText_24A425)
+	.if (. - ContestHall_Text_AcceptYourPrize) < 0x1b
+	.space 0x1b - (. - ContestHall_Text_AcceptYourPrize)
 	.endif
-	@ field-script:0x249B19 FieldScriptText_24A440
-	.globl FieldScriptText_24A440
-FieldScriptText_24A440: @ 0x0824A440
+	@ field-script:0x249B19 ContestHall_Text_ConferRibbonAsPrize
+	.globl ContestHall_Text_ConferRibbonAsPrize
+ContestHall_Text_ConferRibbonAsPrize: @ 0x0824A440
 	.string "しょうひんと　して\nこの　リボンを　おうけとり　ください！{EOS}"
-	.if (. - FieldScriptText_24A440) > 0x1e
-	.error "FieldScriptText_24A440 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_ConferRibbonAsPrize) > 0x1e
+	.error "ContestHall_Text_ConferRibbonAsPrize may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A440) < 0x1e
-	.space 0x1e - (. - FieldScriptText_24A440)
+	.if (. - ContestHall_Text_ConferRibbonAsPrize) < 0x1e
+	.space 0x1e - (. - ContestHall_Text_ConferRibbonAsPrize)
 	.endif
 	@ data/maps/LilycoveCity_ContestLobby/scripts.inc:992 LilycoveCity_ContestLobby_Text_ReceivedARibbon
 	.globl LilycoveCity_ContestLobby_Text_ReceivedARibbon_Copy_Data
@@ -326,15 +326,15 @@ LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon_Copy_Data: @ 0x0824A46D
 	.if (. - LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon_Copy_Data) < 0x16
 	.space 0x16 - (. - LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon_Copy_Data)
 	.endif
-	@ field-script:0x249ADF FieldScriptText_24A483
-	.globl FieldScriptText_24A483
-FieldScriptText_24A483: @ 0x0824A483
+	@ field-script:0x249ADF ContestHall_Text_PickUpPrizeAtCounterLater
+	.globl ContestHall_Text_PickUpPrizeAtCounterLater
+ContestHall_Text_PickUpPrizeAtCounterLater: @ 0x0824A483
 	.string "それでは　しょうひんは　あとで\nうけつけで　おうけとり　ください！\lまたの　さんかを　おまち　してます！{EOS}"
-	.if (. - FieldScriptText_24A483) > 0x35
-	.error "FieldScriptText_24A483 may not grow beyond its original slot"
+	.if (. - ContestHall_Text_PickUpPrizeAtCounterLater) > 0x35
+	.error "ContestHall_Text_PickUpPrizeAtCounterLater may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A483) < 0x35
-	.space 0x35 - (. - FieldScriptText_24A483)
+	.if (. - ContestHall_Text_PickUpPrizeAtCounterLater) < 0x35
+	.space 0x35 - (. - ContestHall_Text_PickUpPrizeAtCounterLater)
 	.endif
 	@ analyzed canonical ROM range 0x0824A4B8-0x0824A50E
 	@ semantic recovery: script_data; byte-verified against linked ROM

@@ -1,22 +1,22 @@
-	@ field-script:0x206F18 FieldScriptText_24A50F
-	.globl FieldScriptText_24A50F
-FieldScriptText_24A50F: @ 0x0824A50F
+	@ field-script:0x206F18 LilycoveCity_ContestLobby_Text_ProgressWillBeSaved
+	.globl LilycoveCity_ContestLobby_Text_ProgressWillBeSaved
+LilycoveCity_ContestLobby_Text_ProgressWillBeSaved: @ 0x0824A50F
 	.string "コンテストに　エントリーする　まえに\nレポートを　かきます{EOS}"
-	.if (. - FieldScriptText_24A50F) > 0x1e
-	.error "FieldScriptText_24A50F may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ProgressWillBeSaved) > 0x1e
+	.error "LilycoveCity_ContestLobby_Text_ProgressWillBeSaved may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A50F) < 0x1e
-	.space 0x1e - (. - FieldScriptText_24A50F)
+	.if (. - LilycoveCity_ContestLobby_Text_ProgressWillBeSaved) < 0x1e
+	.space 0x1e - (. - LilycoveCity_ContestLobby_Text_ProgressWillBeSaved)
 	.endif
-	@ field-script:0x207044 FieldScriptText_24A52D
-	.globl FieldScriptText_24A52D
-FieldScriptText_24A52D: @ 0x0824A52D
+	@ field-script:0x207044 LilycoveCity_ContestLobby_Text_ParticipateAnotherTime
+	.globl LilycoveCity_ContestLobby_Text_ParticipateAnotherTime
+LilycoveCity_ContestLobby_Text_ParticipateAnotherTime: @ 0x0824A52D
 	.string "またの　さんかを　おまち　してます！{EOS}"
-	.if (. - FieldScriptText_24A52D) > 0x13
-	.error "FieldScriptText_24A52D may not grow beyond its original slot"
+	.if (. - LilycoveCity_ContestLobby_Text_ParticipateAnotherTime) > 0x13
+	.error "LilycoveCity_ContestLobby_Text_ParticipateAnotherTime may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24A52D) < 0x13
-	.space 0x13 - (. - FieldScriptText_24A52D)
+	.if (. - LilycoveCity_ContestLobby_Text_ParticipateAnotherTime) < 0x13
+	.space 0x13 - (. - LilycoveCity_ContestLobby_Text_ParticipateAnotherTime)
 	.endif
 	@ analyzed canonical ROM range 0x0824A540-0x0824A60B
 	@ semantic recovery: script_data; byte-verified against linked ROM
