@@ -1012,12 +1012,12 @@ PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollector: @ 0x08257290
 	faceplayer
 	checkflag 0x0865
 	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollectorRepeat
-	loadword 0x00, FieldScriptText_2573DE
+	loadword 0x00, ProfileMan_Text_CollectTrainerProfiles
 	callstd 0x04
 	goto PetalburgCity_PokemonCenter_1F_EventScript_AskForProfile
 	.byte 0x02
 PetalburgCity_PokemonCenter_1F_EventScript_AskForProfile: @ 0x082572A9
-	loadword 0x00, FieldScriptText_257426
+	loadword 0x00, ProfileMan_Text_MayISeeYourProfile
 	callstd 0x04
 	multichoice 0x11, 0x06, 0x14, 0x00
 	copyvar 0x8000, 0x800D
@@ -1033,12 +1033,12 @@ PetalburgCity_PokemonCenter_1F_EventScript_AskForProfile: @ 0x082572A9
 PetalburgCity_PokemonCenter_1F_EventScript_ExplainProfile: @ 0x082572E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_257449
+	loadword 0x00, ProfileMan_Text_EasyChatExplanation
 	callstd 0x04
 	goto PetalburgCity_PokemonCenter_1F_EventScript_AskForProfile
 	.byte 0x02
 PetalburgCity_PokemonCenter_1F_EventScript_CreateProfile: @ 0x082572F6
-	loadword 0x00, FieldScriptText_257557
+	loadword 0x00, ProfileMan_Text_LetsSeeItThen
 	callstd 0x04
 	closemessage
 	setvar 0x8004, 0x0000
@@ -1051,7 +1051,7 @@ PetalburgCity_PokemonCenter_1F_EventScript_CreateProfile: @ 0x082572F6
 	goto_if 0x01, PetalburgCity_PokemonCenter_1F_EventScript_ShowProfileAndThankPlayer
 	end
 PetalburgCity_PokemonCenter_1F_EventScript_CancelProfileEdit: @ 0x08257322
-	loadword 0x00, FieldScriptText_25759D
+	loadword 0x00, ProfileMan_Text_NotIntoItRightNow
 	callstd 0x04
 	release
 	end
@@ -1063,24 +1063,24 @@ PetalburgCity_PokemonCenter_1F_EventScript_ShowProfileAndThankPlayer: @ 0x082573
 	special ShowEasyChatProfile
 	waitmessage
 	delay 0x0050
-	loadword 0x00, FieldScriptText_25764E
+	loadword 0x00, ProfileMan_Text_FantasticProfile
 	callstd 0x04
 	release
 	end
 PetalburgCity_PokemonCenter_1F_EventScript_DeclineProfileRequest: @ 0x08257342
-	loadword 0x00, FieldScriptText_257572
+	loadword 0x00, ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile
 	callstd 0x04
 	release
 	end
 PetalburgCity_PokemonCenter_1F_EventScript_ProfileCollectorRepeat: @ 0x0825734C
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_2575C0
+	loadword 0x00, ProfileMan_Text_YouHaveWonderfulSmile
 	callstd 0x04
 	goto PetalburgCity_PokemonCenter_1F_EventScript_AskToUpdateProfile
 	.byte 0x02
 PetalburgCity_PokemonCenter_1F_EventScript_AskToUpdateProfile: @ 0x0825735A
-	loadword 0x00, FieldScriptText_2575D9
+	loadword 0x00, ProfileMan_Text_MayISeeYourNewProfile
 	callstd 0x04
 	multichoice 0x11, 0x06, 0x14, 0x00
 	copyvar 0x8000, 0x800D
@@ -1096,12 +1096,12 @@ PetalburgCity_PokemonCenter_1F_EventScript_AskToUpdateProfile: @ 0x0825735A
 PetalburgCity_PokemonCenter_1F_EventScript_ExplainProfileAgain: @ 0x08257399
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_257449
+	loadword 0x00, ProfileMan_Text_EasyChatExplanation
 	callstd 0x04
 	goto PetalburgCity_PokemonCenter_1F_EventScript_AskToUpdateProfile
 	.byte 0x02
 PetalburgCity_PokemonCenter_1F_EventScript_UpdateProfile: @ 0x082573A7
-	loadword 0x00, FieldScriptText_2575F8
+	loadword 0x00, ProfileMan_Text_EvenBetterThanLastProfile
 	callstd 0x04
 	closemessage
 	setvar 0x8004, 0x0000
@@ -1116,7 +1116,7 @@ PetalburgCity_PokemonCenter_1F_EventScript_UpdateProfile: @ 0x082573A7
 PetalburgCity_PokemonCenter_1F_EventScript_KeepCurrentProfile: @ 0x082573D3
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.
-	loadword 0x00, FieldScriptText_257624
+	loadword 0x00, ProfileMan_Text_LikeProfileWayItIs
 	callstd 0x04
 	release
 	end

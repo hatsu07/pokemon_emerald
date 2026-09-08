@@ -1,123 +1,123 @@
-	@ field-script:0x25729D FieldScriptText_2573DE
-	.globl FieldScriptText_2573DE
-FieldScriptText_2573DE: @ 0x082573DE
+	@ field-script:0x25729D ProfileMan_Text_CollectTrainerProfiles
+	.globl ProfileMan_Text_CollectTrainerProfiles
+ProfileMan_Text_CollectTrainerProfiles: @ 0x082573DE
 	.string "こんにちは\nえがおの　すてきな　トレーナーさん！\pぼくは　ポケモントレーナーさん　たちの\nプロフィールを　あつめるのが\lしゅみ　なんだけど……"
 	.byte EOS
-	.if (. - FieldScriptText_2573DE) > 0x48
-	.error "FieldScriptText_2573DE may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_CollectTrainerProfiles) > 0x48
+	.error "ProfileMan_Text_CollectTrainerProfiles may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2573DE) < 0x48
-	.space 0x48 - (. - FieldScriptText_2573DE)
+	.if (. - ProfileMan_Text_CollectTrainerProfiles) < 0x48
+	.space 0x48 - (. - ProfileMan_Text_CollectTrainerProfiles)
 	.endif
-	@ field-script:0x2572AB FieldScriptText_257426
-	.globl FieldScriptText_257426
-FieldScriptText_257426: @ 0x08257426
+	@ field-script:0x2572AB ProfileMan_Text_MayISeeYourProfile
+	.globl ProfileMan_Text_MayISeeYourProfile
+ProfileMan_Text_MayISeeYourProfile: @ 0x08257426
 	.string "どうかな？　きみの　プロフィール\nぼくに　おしえて　もらえないかな？"
 	.byte EOS
-	.if (. - FieldScriptText_257426) > 0x23
-	.error "FieldScriptText_257426 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_MayISeeYourProfile) > 0x23
+	.error "ProfileMan_Text_MayISeeYourProfile may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257426) < 0x23
-	.space 0x23 - (. - FieldScriptText_257426)
+	.if (. - ProfileMan_Text_MayISeeYourProfile) < 0x23
+	.space 0x23 - (. - ProfileMan_Text_MayISeeYourProfile)
 	.endif
-	@ field-script:0x2572EA FieldScriptText_257449
-	.globl FieldScriptText_257449
-FieldScriptText_257449: @ 0x08257449
+	@ field-script:0x2572EA ProfileMan_Text_EasyChatExplanation
+	.globl ProfileMan_Text_EasyChatExplanation
+ProfileMan_Text_EasyChatExplanation: @ 0x08257449
 	.string "プロフィールは　すきな　ことばを\n4つ　くみあわせて　つくるんだよ！\pこれから　ぼくが\nてきとうな　4つの　ことばで　つくった\lプロフィールを　みせるから\pきみは　その　ことばを\nすきなものに　いれかえて\lきみだけの　プロフィールに　してね！\pえらべる　ことばは\nすごく　たくさん　あるから\lグループに　わかれて　いるんだ\lポケモン　とか　せいかつ　とか　しゅみ…\lという　ぐあいにね！\pだから　まずは\nグループを　えらんで……\lそのあとに　えらんだ　グループの\lことばが　いくつも　でてくるから\lそこから　すきな　ことばを\lみつけてね！"
 	.byte EOS
-	.if (. - FieldScriptText_257449) > 0x10e
-	.error "FieldScriptText_257449 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_EasyChatExplanation) > 0x10e
+	.error "ProfileMan_Text_EasyChatExplanation may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257449) < 0x10e
-	.space 0x10e - (. - FieldScriptText_257449)
+	.if (. - ProfileMan_Text_EasyChatExplanation) < 0x10e
+	.space 0x10e - (. - ProfileMan_Text_EasyChatExplanation)
 	.endif
-	@ field-script:0x2572F8 FieldScriptText_257557
-	.globl FieldScriptText_257557
-FieldScriptText_257557: @ 0x08257557
+	@ field-script:0x2572F8 ProfileMan_Text_LetsSeeItThen
+	.globl ProfileMan_Text_LetsSeeItThen
+ProfileMan_Text_LetsSeeItThen: @ 0x08257557
 	.string "やった！　ありがとう！\nじゃ　さっそく　きかせてよ！"
 	.byte EOS
-	.if (. - FieldScriptText_257557) > 0x1b
-	.error "FieldScriptText_257557 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_LetsSeeItThen) > 0x1b
+	.error "ProfileMan_Text_LetsSeeItThen may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257557) < 0x1b
-	.space 0x1b - (. - FieldScriptText_257557)
+	.if (. - ProfileMan_Text_LetsSeeItThen) < 0x1b
+	.space 0x1b - (. - ProfileMan_Text_LetsSeeItThen)
 	.endif
-	@ field-script:0x257344 FieldScriptText_257572
-	.globl FieldScriptText_257572
-FieldScriptText_257572: @ 0x08257572
+	@ field-script:0x257344 ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile
+	.globl ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile
+ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile: @ 0x08257572
 	.string "そんなあ……\pきみの　プロフィールは　さぞかし\nすてきだと　おもうんだけど　なぁ……"
 	.byte EOS
-	.if (. - FieldScriptText_257572) > 0x2b
-	.error "FieldScriptText_257572 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile) > 0x2b
+	.error "ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257572) < 0x2b
-	.space 0x2b - (. - FieldScriptText_257572)
+	.if (. - ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile) < 0x2b
+	.space 0x2b - (. - ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile)
 	.endif
-	@ field-script:0x257324 FieldScriptText_25759D
-	.globl FieldScriptText_25759D
-FieldScriptText_25759D: @ 0x0825759D
+	@ field-script:0x257324 ProfileMan_Text_NotIntoItRightNow
+	.globl ProfileMan_Text_NotIntoItRightNow
+ProfileMan_Text_NotIntoItRightNow: @ 0x0825759D
 	.string "あれ？　いまは　きが　のらないんだね？\pだったら　いつでも　いいよ！"
 	.byte EOS
-	.if (. - FieldScriptText_25759D) > 0x23
-	.error "FieldScriptText_25759D may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_NotIntoItRightNow) > 0x23
+	.error "ProfileMan_Text_NotIntoItRightNow may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_25759D) < 0x23
-	.space 0x23 - (. - FieldScriptText_25759D)
+	.if (. - ProfileMan_Text_NotIntoItRightNow) < 0x23
+	.space 0x23 - (. - ProfileMan_Text_NotIntoItRightNow)
 	.endif
-	@ field-script:0x25734E FieldScriptText_2575C0
-	.globl FieldScriptText_2575C0
-FieldScriptText_2575C0: @ 0x082575C0
+	@ field-script:0x25734E ProfileMan_Text_YouHaveWonderfulSmile
+	.globl ProfileMan_Text_YouHaveWonderfulSmile
+ProfileMan_Text_YouHaveWonderfulSmile: @ 0x082575C0
 	.string "こんにちは\nえがおの　すてきな　トレーナーさん！"
 	.byte EOS
-	.if (. - FieldScriptText_2575C0) > 0x19
-	.error "FieldScriptText_2575C0 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_YouHaveWonderfulSmile) > 0x19
+	.error "ProfileMan_Text_YouHaveWonderfulSmile may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2575C0) < 0x19
-	.space 0x19 - (. - FieldScriptText_2575C0)
+	.if (. - ProfileMan_Text_YouHaveWonderfulSmile) < 0x19
+	.space 0x19 - (. - ProfileMan_Text_YouHaveWonderfulSmile)
 	.endif
-	@ field-script:0x25735C FieldScriptText_2575D9
-	.globl FieldScriptText_2575D9
-FieldScriptText_2575D9: @ 0x082575D9
+	@ field-script:0x25735C ProfileMan_Text_MayISeeYourNewProfile
+	.globl ProfileMan_Text_MayISeeYourNewProfile
+ProfileMan_Text_MayISeeYourNewProfile: @ 0x082575D9
 	.string "きみの　あたらしい　プロフィールを\nおしえて　くれるのかな？"
 	.byte EOS
-	.if (. - FieldScriptText_2575D9) > 0x1f
-	.error "FieldScriptText_2575D9 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_MayISeeYourNewProfile) > 0x1f
+	.error "ProfileMan_Text_MayISeeYourNewProfile may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2575D9) < 0x1f
-	.space 0x1f - (. - FieldScriptText_2575D9)
+	.if (. - ProfileMan_Text_MayISeeYourNewProfile) < 0x1f
+	.space 0x1f - (. - ProfileMan_Text_MayISeeYourNewProfile)
 	.endif
-	@ field-script:0x2573A9 FieldScriptText_2575F8
-	.globl FieldScriptText_2575F8
-FieldScriptText_2575F8: @ 0x082575F8
+	@ field-script:0x2573A9 ProfileMan_Text_EvenBetterThanLastProfile
+	.globl ProfileMan_Text_EvenBetterThanLastProfile
+ProfileMan_Text_EvenBetterThanLastProfile: @ 0x082575F8
 	.string "やった！　ありがとう！\pじゃあ　まえにも　まして\nすてきな　やつを　きたい　してるよ！"
 	.byte EOS
-	.if (. - FieldScriptText_2575F8) > 0x2c
-	.error "FieldScriptText_2575F8 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_EvenBetterThanLastProfile) > 0x2c
+	.error "ProfileMan_Text_EvenBetterThanLastProfile may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2575F8) < 0x2c
-	.space 0x2c - (. - FieldScriptText_2575F8)
+	.if (. - ProfileMan_Text_EvenBetterThanLastProfile) < 0x2c
+	.space 0x2c - (. - ProfileMan_Text_EvenBetterThanLastProfile)
 	.endif
-	@ field-script:0x2573D5 FieldScriptText_257624
-	.globl FieldScriptText_257624
-FieldScriptText_257624: @ 0x08257624
+	@ field-script:0x2573D5 ProfileMan_Text_LikeProfileWayItIs
+	.globl ProfileMan_Text_LikeProfileWayItIs
+ProfileMan_Text_LikeProfileWayItIs: @ 0x08257624
 	.string "いまの　ままが　いいんだね？\pそうだよね　とても　すてきな\nプロフィール　だもの！"
 	.byte EOS
-	.if (. - FieldScriptText_257624) > 0x2a
-	.error "FieldScriptText_257624 may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_LikeProfileWayItIs) > 0x2a
+	.error "ProfileMan_Text_LikeProfileWayItIs may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_257624) < 0x2a
-	.space 0x2a - (. - FieldScriptText_257624)
+	.if (. - ProfileMan_Text_LikeProfileWayItIs) < 0x2a
+	.space 0x2a - (. - ProfileMan_Text_LikeProfileWayItIs)
 	.endif
-	@ field-script:0x25733A FieldScriptText_25764E
-	.globl FieldScriptText_25764E
-FieldScriptText_25764E: @ 0x0825764E
+	@ field-script:0x25733A ProfileMan_Text_FantasticProfile
+	.globl ProfileMan_Text_FantasticProfile
+ProfileMan_Text_FantasticProfile: @ 0x0825764E
 	.string "すっ　すばらしい！\pまさに　きみ　そのもの　って　かんじの\nすてきな　プロフィール！\pこれを　きいた　ひとは\nだれもが　きみの　とりこに　なるだろうね！\pどうも　ありがとう！"
 	.byte EOS
-	.if (. - FieldScriptText_25764E) > 0x58
-	.error "FieldScriptText_25764E may not grow beyond its original slot"
+	.if (. - ProfileMan_Text_FantasticProfile) > 0x58
+	.error "ProfileMan_Text_FantasticProfile may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_25764E) < 0x58
-	.space 0x58 - (. - FieldScriptText_25764E)
+	.if (. - ProfileMan_Text_FantasticProfile) < 0x58
+	.space 0x58 - (. - ProfileMan_Text_FantasticProfile)
 	.endif
 	@ analyzed canonical ROM range 0x082576A6-0x08257A88
 	@ semantic recovery: script_data; byte-verified against linked ROM

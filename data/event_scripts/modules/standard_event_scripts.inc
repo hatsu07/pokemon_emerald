@@ -1,112 +1,112 @@
-	@ field-script:0x241C66 FieldScriptText_242193
-	.globl FieldScriptText_242193
-FieldScriptText_242193: @ 0x08242193
+	@ field-script:0x241C66 Route124_DivingTreasureHuntersHouse_Text_Greeting
+	.globl Route124_DivingTreasureHuntersHouse_Text_Greeting
+Route124_DivingTreasureHuntersHouse_Text_Greeting: @ 0x08242193
 	.string "オレは　ダイビング　トレジャーハンター！\pふかい　うみに　もぐっては\nかいていに　ねむる　おたからを　あつめる\lすげえ　やろう　なのさ！{EOS}"
-	.if (. - FieldScriptText_242193) > 0x45
-	.error "FieldScriptText_242193 may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_Greeting) > 0x45
+	.error "Route124_DivingTreasureHuntersHouse_Text_Greeting may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_242193) < 0x45
-	.space 0x45 - (. - FieldScriptText_242193)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_Greeting) < 0x45
+	.space 0x45 - (. - Route124_DivingTreasureHuntersHouse_Text_Greeting)
 	.endif
-	@ field-script:0x241C77 FieldScriptText_2421D8
-	.globl FieldScriptText_2421D8
-FieldScriptText_2421D8: @ 0x082421D8
+	@ field-script:0x241C77 Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards
+	.globl Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards
+Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards: @ 0x082421D8
 	.string "おおむかしに　つくられた　という\nいろいろな　かけら　みつかったかい？{EOS}"
-	.if (. - FieldScriptText_2421D8) > 0x24
-	.error "FieldScriptText_2421D8 may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards) > 0x24
+	.error "Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2421D8) < 0x24
-	.space 0x24 - (. - FieldScriptText_2421D8)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards) < 0x24
+	.space 0x24 - (. - Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards)
 	.endif
-	@ field-script:0x242180 FieldScriptText_2421FC
-	.globl FieldScriptText_2421FC
-FieldScriptText_2421FC: @ 0x082421FC
+	@ field-script:0x242180 Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards
+	.globl Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards
+Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards: @ 0x082421FC
 	.string "きみ　おたから　もってないのか……\pあかいかけら　とか\nいろいろな　かけらを　みつけたら\lこうかん　してくれよな！{EOS}"
-	.if (. - FieldScriptText_2421FC) > 0x3a
-	.error "FieldScriptText_2421FC may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards) > 0x3a
+	.error "Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2421FC) < 0x3a
-	.space 0x3a - (. - FieldScriptText_2421FC)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards) < 0x3a
+	.space 0x3a - (. - Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards)
 	.endif
-	@ field-script:0x241CF9 FieldScriptText_242236
-	.globl FieldScriptText_242236
-FieldScriptText_242236: @ 0x08242236
+	@ field-script:0x241CF9 Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou
+	.globl Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou
+Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou: @ 0x08242236
 	.string "おおっ！　それは！\nオレが　さがしている　かけら！！\pなっ　なっ！\nきみの　もってる　おたからと\lオレの　おたから　こうかん　してくれよ！{EOS}"
-	.if (. - FieldScriptText_242236) > 0x46
-	.error "FieldScriptText_242236 may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou) > 0x46
+	.error "Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_242236) < 0x46
-	.space 0x46 - (. - FieldScriptText_242236)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou) < 0x46
+	.space 0x46 - (. - Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou)
 	.endif
-	@ field-script:0x241D06 FieldScriptText_24227C
-	.globl FieldScriptText_24227C
-FieldScriptText_24227C: @ 0x0824227C
+	@ field-script:0x241D06 Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade
+	.globl Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade
+Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade: @ 0x0824227C
 	.string "どれを　こうかん　するんだい？{EOS}"
-	.if (. - FieldScriptText_24227C) > 0x10
-	.error "FieldScriptText_24227C may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade) > 0x10
+	.error "Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24227C) < 0x10
-	.space 0x10 - (. - FieldScriptText_24227C)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade) < 0x10
+	.space 0x10 - (. - Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade)
 	.endif
-	@ field-script:0x2420F1 FieldScriptText_24228C
-	.globl FieldScriptText_24228C
-FieldScriptText_24228C: @ 0x0824228C
+	@ field-script:0x2420F1 Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone
+	.globl Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone
+Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone: @ 0x0824228C
 	.string "{0xFD}{0x02}　を　{0xFD}{0x03}に\nこうかん　するんだな？{EOS}"
-	.if (. - FieldScriptText_24228C) > 0x15
-	.error "FieldScriptText_24228C may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone) > 0x15
+	.error "Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_24228C) < 0x15
-	.space 0x15 - (. - FieldScriptText_24228C)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone) < 0x15
+	.space 0x15 - (. - Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone)
 	.endif
-	@ field-script:0x24213B FieldScriptText_2422A1
-	.globl FieldScriptText_2422A1
-FieldScriptText_2422A1: @ 0x082422A1
+	@ field-script:0x24213B Route124_DivingTreasureHuntersHouse_Text_ItsADeal
+	.globl Route124_DivingTreasureHuntersHouse_Text_ItsADeal
+Route124_DivingTreasureHuntersHouse_Text_ItsADeal: @ 0x082422A1
 	.string "とりひき　せいりつ！\nだいじに　つかって　くれよな！{EOS}"
-	.if (. - FieldScriptText_2422A1) > 0x1b
-	.error "FieldScriptText_2422A1 may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ItsADeal) > 0x1b
+	.error "Route124_DivingTreasureHuntersHouse_Text_ItsADeal may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2422A1) < 0x1b
-	.space 0x1b - (. - FieldScriptText_2422A1)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ItsADeal) < 0x1b
+	.space 0x1b - (. - Route124_DivingTreasureHuntersHouse_Text_ItsADeal)
 	.endif
-	@ field-script:0x242153 FieldScriptText_2422BC
-	.globl FieldScriptText_2422BC
-FieldScriptText_2422BC: @ 0x082422BC
+	@ field-script:0x242153 Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse
+	.globl Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse
+Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse: @ 0x082422BC
 	.string "まだ　こうかん　するかい？{EOS}"
-	.if (. - FieldScriptText_2422BC) > 0xe
-	.error "FieldScriptText_2422BC may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse) > 0xe
+	.error "Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2422BC) < 0xe
-	.space 0xe - (. - FieldScriptText_2422BC)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse) < 0xe
+	.space 0xe - (. - Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse)
 	.endif
-	@ field-script:0x24216C FieldScriptText_2422CA
-	.globl FieldScriptText_2422CA
-FieldScriptText_2422CA: @ 0x082422CA
+	@ field-script:0x24216C Route124_DivingTreasureHuntersHouse_Text_BagFull
+	.globl Route124_DivingTreasureHuntersHouse_Text_BagFull
+Route124_DivingTreasureHuntersHouse_Text_BagFull: @ 0x082422CA
 	.string "おっと　バッグが　いっぱい　だぜ\nどうぐを　へらして　きなよ{EOS}"
-	.if (. - FieldScriptText_2422CA) > 0x1f
-	.error "FieldScriptText_2422CA may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_BagFull) > 0x1f
+	.error "Route124_DivingTreasureHuntersHouse_Text_BagFull may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2422CA) < 0x1f
-	.space 0x1f - (. - FieldScriptText_2422CA)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_BagFull) < 0x1f
+	.space 0x1f - (. - Route124_DivingTreasureHuntersHouse_Text_BagFull)
 	.endif
-	@ field-script:0x242176 FieldScriptText_2422E9
-	.globl FieldScriptText_2422E9
-FieldScriptText_2422E9: @ 0x082422E9
+	@ field-script:0x242176 Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind
+	.globl Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind
+Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind: @ 0x082422E9
 	.string "そいつは　がっかりだ\nきが　むいたら　また　きてくれよな！{EOS}"
-	.if (. - FieldScriptText_2422E9) > 0x1e
-	.error "FieldScriptText_2422E9 may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind) > 0x1e
+	.error "Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2422E9) < 0x1e
-	.space 0x1e - (. - FieldScriptText_2422E9)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind) < 0x1e
+	.space 0x1e - (. - Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind)
 	.endif
-	@ field-script:0x24218C FieldScriptText_242307
-	.globl FieldScriptText_242307
-FieldScriptText_242307: @ 0x08242307
+	@ field-script:0x24218C Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard
+	.globl Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard
+Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard: @ 0x08242307
 	.string "ほしいモノ　　　　　　　あげるモノ\n　あかいかけら　　　{ESCAPE}{0x02}{ESCAPE}{0x03}　ほのおのいし\pほしいモノ　　　　　　　あげるモノ\n　きいろいかけら　　{ESCAPE}{0x02}{ESCAPE}{0x03}　かみなりのいし\pほしいモノ　　　　　　　あげるモノ\n　あおいかけら　　　{ESCAPE}{0x02}{ESCAPE}{0x03}　みずのいし\pほしいモノ　　　　　　　あげるモノ\n　みどりのかけら　　{ESCAPE}{0x02}{ESCAPE}{0x03}　リーフのいし{EOS}"
-	.if (. - FieldScriptText_242307) > 0xa8
-	.error "FieldScriptText_242307 may not grow beyond its original slot"
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard) > 0xa8
+	.error "Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_242307) < 0xa8
-	.space 0xa8 - (. - FieldScriptText_242307)
+	.if (. - Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard) < 0xa8
+	.space 0xa8 - (. - Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard)
 	.endif
 	.globl Std_MsgboxNPC
 Std_MsgboxNPC: @ 0x082423AF

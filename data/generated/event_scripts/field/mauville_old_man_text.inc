@@ -1,132 +1,132 @@
-	@ field-script:0x254DAF FieldScriptText_25645C
-	.globl FieldScriptText_25645C
-FieldScriptText_25645C: @ 0x0825645C
+	@ field-script:0x254DAF MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong
+	.globl MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong: @ 0x0825645C
 	.string "わし　シンガーソングおやじ\nわしの　うた　きいてくれる？"
 	.byte EOS
-	.if (. - FieldScriptText_25645C) > 0x1d
-	.error "FieldScriptText_25645C may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong) > 0x1d
+	.error "MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_25645C) < 0x1d
-	.space 0x1d - (. - FieldScriptText_25645C)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong) < 0x1d
+	.space 0x1d - (. - MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong)
 	.endif
-	@ field-script:0x254DF1 FieldScriptText_256479
-	.globl FieldScriptText_256479
-FieldScriptText_256479: @ 0x08256479
+	@ field-script:0x254DF1 MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1
+	.globl MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1
+MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1: @ 0x08256479
 	.string "そう……\nわし　ざんねん……"
 	.byte EOS
-	.if (. - FieldScriptText_256479) > 0xf
-	.error "FieldScriptText_256479 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1) > 0xf
+	.error "MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256479) < 0xf
-	.space 0xf - (. - FieldScriptText_256479)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1) < 0xf
+	.space 0xf - (. - MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1)
 	.endif
-	@ field-script:0x254DE7 FieldScriptText_256488
-	.globl FieldScriptText_256488
-FieldScriptText_256488: @ 0x08256488
+	@ field-script:0x254DE7 MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers
+	.globl MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers
+MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers: @ 0x08256488
 	.string "あぁ　いい　うた　だなぁ\nほかの　ひとにも　きかせて　みたいなあ"
 	.byte EOS
-	.if (. - FieldScriptText_256488) > 0x21
-	.error "FieldScriptText_256488 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers) > 0x21
+	.error "MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256488) < 0x21
-	.space 0x21 - (. - FieldScriptText_256488)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers) < 0x21
+	.space 0x21 - (. - MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers)
 	.endif
-	@ field-script:0x254DFB FieldScriptText_2564A9
-	.globl FieldScriptText_2564A9
-FieldScriptText_2564A9: @ 0x082564A9
+	@ field-script:0x254DFB MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics
+	.globl MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics
+MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics: @ 0x082564A9
 	.string "どう？　わしの　うた？\pでも　ちょっと　かしが　きにいらない\pだから　きみ　ちょっと　かえてくれる？"
 	.byte EOS
-	.if (. - FieldScriptText_2564A9) > 0x33
-	.error "FieldScriptText_2564A9 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics) > 0x33
+	.error "MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2564A9) < 0x33
-	.space 0x33 - (. - FieldScriptText_2564A9)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics) < 0x33
+	.space 0x33 - (. - MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics)
 	.endif
-	@ field-script:0x254E64 FieldScriptText_2564DC
-	.globl FieldScriptText_2564DC
-FieldScriptText_2564DC: @ 0x082564DC
+	@ field-script:0x254E64 MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2
+	.globl MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2
+MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2: @ 0x082564DC
 	.string "そう……\nわし　ざんねん……"
 	.byte EOS
-	.if (. - FieldScriptText_2564DC) > 0xf
-	.error "FieldScriptText_2564DC may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2) > 0xf
+	.error "MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2 may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2564DC) < 0xf
-	.space 0xf - (. - FieldScriptText_2564DC)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2) < 0xf
+	.space 0xf - (. - MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2)
 	.endif
-	@ field-script:0x254E31 FieldScriptText_2564EB
-	.globl FieldScriptText_2564EB
-FieldScriptText_2564EB: @ 0x082564EB
+	@ field-script:0x254E31 MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou
+	.globl MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou
+MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou: @ 0x082564EB
 	.string "ありがとう！\nじゃあ　うたって　みるぞ！"
 	.byte EOS
-	.if (. - FieldScriptText_2564EB) > 0x15
-	.error "FieldScriptText_2564EB may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou) > 0x15
+	.error "MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_2564EB) < 0x15
-	.space 0x15 - (. - FieldScriptText_2564EB)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou) < 0x15
+	.space 0x15 - (. - MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou)
 	.endif
-	@ field-script:0x254E44 FieldScriptText_256500
-	.globl FieldScriptText_256500
-FieldScriptText_256500: @ 0x08256500
+	@ field-script:0x254E44 MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo
+	.globl MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo
+MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo: @ 0x08256500
 	.string "こんな　かんじで　いいの？"
 	.byte EOS
-	.if (. - FieldScriptText_256500) > 0xe
-	.error "FieldScriptText_256500 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo) > 0xe
+	.error "MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256500) < 0xe
-	.space 0xe - (. - FieldScriptText_256500)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo) < 0xe
+	.space 0xe - (. - MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo)
 	.endif
-	@ field-script:0x254E5A FieldScriptText_25650E
-	.globl FieldScriptText_25650E
-FieldScriptText_25650E: @ 0x0825650E
+	@ field-script:0x254E5A MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile
+	.globl MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile
+MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile: @ 0x0825650E
 	.string "よし　わかった！\nしばらく　このうたを　うたって　みるよ！"
 	.byte EOS
-	.if (. - FieldScriptText_25650E) > 0x1e
-	.error "FieldScriptText_25650E may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile) > 0x1e
+	.error "MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_25650E) < 0x1e
-	.space 0x1e - (. - FieldScriptText_25650E)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile) < 0x1e
+	.space 0x1e - (. - MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile)
 	.endif
-	@ field-script:0x254E73 FieldScriptText_25652C
-	.globl FieldScriptText_25652C
-FieldScriptText_25652C: @ 0x0825652C
+	@ field-script:0x254E73 MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening
+	.globl MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening
+MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening: @ 0x0825652C
 	.string "わし　ナウイおやじ\nいまどきの　ナウイことば　おしえるよ"
 	.byte EOS
-	.if (. - FieldScriptText_25652C) > 0x1d
-	.error "FieldScriptText_25652C may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening) > 0x1d
+	.error "MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_25652C) < 0x1d
-	.space 0x1d - (. - FieldScriptText_25652C)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening) < 0x1d
+	.space 0x1d - (. - MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening)
 	.endif
-	@ field-script:0x254E89 FieldScriptText_256549
-	.globl FieldScriptText_256549
-FieldScriptText_256549: @ 0x08256549
+	@ field-script:0x254E89 MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou
+	.globl MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou
+MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou: @ 0x08256549
 	.string "でも　きみには　このまえ　おしえたよね\pこんどは　ほかの　ひとに　おしえたいなぁ"
 	.byte EOS
-	.if (. - FieldScriptText_256549) > 0x29
-	.error "FieldScriptText_256549 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou) > 0x29
+	.error "MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256549) < 0x29
-	.space 0x29 - (. - FieldScriptText_256549)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou) < 0x29
+	.space 0x29 - (. - MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou)
 	.endif
-	@ field-script:0x254EA1 FieldScriptText_256572
-	.globl FieldScriptText_256572
-FieldScriptText_256572: @ 0x08256572
+	@ field-script:0x254EA1 MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach
+	.globl MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach
+MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach: @ 0x08256572
 	.string "でも　きみ　ことば　たくさん　しってるね\nおしえること　ぜんぜん　ないよ"
 	.byte EOS
-	.if (. - FieldScriptText_256572) > 0x25
-	.error "FieldScriptText_256572 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach) > 0x25
+	.error "MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256572) < 0x25
-	.space 0x25 - (. - FieldScriptText_256572)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach) < 0x25
+	.space 0x25 - (. - MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach)
 	.endif
-	@ field-script:0x254EAB FieldScriptText_256597
-	.globl FieldScriptText_256597
-FieldScriptText_256597: @ 0x08256597
+	@ field-script:0x254EAB MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord
+	.globl MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord
+MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord: @ 0x08256597
 	.string "きみ　{0xFD}{0x02}って\nことば　しってる？\pいみ？　それはね……\nおとうさんか　おかあさんに　きいてみて"
 	.byte EOS
-	.if (. - FieldScriptText_256597) > 0x31
-	.error "FieldScriptText_256597 may not grow beyond its original slot"
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord) > 0x31
+	.error "MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord may not grow beyond its original slot"
 	.endif
-	.if (. - FieldScriptText_256597) < 0x31
-	.space 0x31 - (. - FieldScriptText_256597)
+	.if (. - MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord) < 0x31
+	.space 0x31 - (. - MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord)
 	.endif
