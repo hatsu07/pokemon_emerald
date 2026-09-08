@@ -1,3 +1,17 @@
+/* Consolidated Union Room C source. Each block is compiled separately by cmake/agbcc_modules.cmake. */
+
+#if defined(UNION_ROOM_START_SCRIPT_INTERACTION)
+extern void ScriptContext2_Enable(void);
+extern void ScriptFreezeEventObjects(void);
+
+void StartScriptInteraction(void)
+{
+    ScriptContext2_Enable();
+    ScriptFreezeEventObjects();
+}
+#endif /* UNION_ROOM_START_SCRIPT_INTERACTION */
+
+#if defined(UNION_ROOM_PARTNER_TRAINER_CARD)
 typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -117,3 +131,4 @@ void ViewURoomPartnerTrainerCard(u8 *unused, struct WirelessLink_URoomJP *data, 
         StringAppend(gStringVar4, data->trainerCardMsgStrBuffer);
     }
 }
+#endif /* UNION_ROOM_PARTNER_TRAINER_CARD */

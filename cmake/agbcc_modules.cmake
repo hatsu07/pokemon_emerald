@@ -1367,10 +1367,10 @@ add_agbcc_module(EVENT_OBJECT_EXEC_HELD_MOVEMENT_ACTION event_object_movement_ex
 add_agbcc_module(EVENT_OBJECT_EXEC_SINGLE_MOVEMENT_ACTION event_object_movement_exec_single_action)
 # END MATCHING AGBCC EVENT_OBJECT DIRECTION_ACTIONS BATCH439
 
-add_agbcc_module(UNION_ROOM_PARTNER_TRAINER_CARD union_room_partner_trainer_card)
+add_agbcc_module(UNION_ROOM_PARTNER_TRAINER_CARD union_room_partner_trainer_card SOURCE union_room DEFINES UNION_ROOM_PARTNER_TRAINER_CARD)
 
 # BEGIN MATCHING AGBCC UNION ROOM START SCRIPT INTERACTION SUB706
-add_agbcc_module(UNION_ROOM_START_SCRIPT_INTERACTION union_room_start_script_interaction
+add_agbcc_module(UNION_ROOM_START_SCRIPT_INTERACTION union_room_start_script_interaction SOURCE union_room DEFINES UNION_ROOM_START_SCRIPT_INTERACTION
     SYMBOL_SIZES
         "StartScriptInteraction=16")
 # END MATCHING AGBCC UNION ROOM START SCRIPT INTERACTION SUB706
