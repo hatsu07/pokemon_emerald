@@ -1,0 +1,115 @@
+/* Consolidated script C source. Each block is compiled separately by cmake/agbcc_modules.cmake. */
+#if defined(SCRIPT_NATIVE_CONTROL)
+typedef unsigned char u8;
+typedef u8 (*NativeScriptFunc)(void);
+
+#define SCRIPT_MODE_STOPPED 0
+#define SCRIPT_MODE_NATIVE 2
+
+struct ScriptContextStub
+{
+    u8 stackDepth;
+    u8 mode;
+    u8 comparisonResult;
+    u8 pad03;
+    NativeScriptFunc nativePtr;
+    const u8 *scriptPtr;
+};
+
+void SetupNativeScript(struct ScriptContextStub *ctx, NativeScriptFunc ptr)
+{
+    ctx->mode = SCRIPT_MODE_NATIVE;
+    ctx->nativePtr = ptr;
+}
+
+void StopScript(struct ScriptContextStub *ctx)
+{
+    ctx->mode = SCRIPT_MODE_STOPPED;
+    ctx->scriptPtr = 0;
+}
+#endif /* SCRIPT_NATIVE_CONTROL */
+#if defined(SCRIPT_READ_WORD)
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct ScriptContextLayout
+{
+    u8 pad00[8];
+    const u8 *scriptPtr;
+};
+
+u32 ScriptReadWord(struct ScriptContextLayout *ctx)
+{
+    u32 value0 = *(ctx->scriptPtr++);
+    u32 value1 = *(ctx->scriptPtr++);
+    u32 value2 = *(ctx->scriptPtr++);
+    u32 value3 = *(ctx->scriptPtr++);
+    return (((((value3 << 8) + value2) << 8) + value1) << 8) + value0;
+}
+#endif /* SCRIPT_READ_WORD */
+#if defined(SCRIPT_PUSH)
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+#define TRUE 1
+#define FALSE 0
+#define SCRIPT_STACK_COUNT 20
+
+struct ScriptContextLayout
+{
+    u8 stackDepth;
+    u8 pad01[11];
+    const u8 *stack[SCRIPT_STACK_COUNT];
+};
+
+bool8 ScriptPush(struct ScriptContextLayout *ctx, const u8 *ptr)
+{
+    if (ctx->stackDepth + 1 >= SCRIPT_STACK_COUNT)
+    {
+        return TRUE;
+    }
+    else
+    {
+        ctx->stack[ctx->stackDepth] = ptr;
+        ctx->stackDepth++;
+        return FALSE;
+    }
+}
+#endif /* SCRIPT_PUSH */
+#if defined(SCRIPT_JUMP_CALL_RETURN)
+typedef unsigned char u8;
+typedef u8 bool8;
+
+#define SCRIPT_STACK_COUNT 20
+
+struct ScriptContextLayout
+{
+    u8 stackDepth;
+    u8 pad01[7];
+    const u8 *scriptPtr;
+    const u8 *stack[SCRIPT_STACK_COUNT];
+};
+
+bool8 ScriptPush(struct ScriptContextLayout *ctx, const u8 *ptr);
+const u8 *ScriptPop(struct ScriptContextLayout *ctx);
+
+void ScriptJump(struct ScriptContextLayout *ctx, const u8 *ptr)
+{
+    ctx->scriptPtr = ptr;
+}
+
+void ScriptCall(struct ScriptContextLayout *ctx, const u8 *ptr)
+{
+    ScriptPush(ctx, ctx->scriptPtr);
+    ctx->scriptPtr = ptr;
+}
+
+void ScriptReturn(struct ScriptContextLayout *ctx)
+{
+    ctx->scriptPtr = ScriptPop(ctx);
+}
+#endif /* SCRIPT_JUMP_CALL_RETURN */

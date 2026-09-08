@@ -1,0 +1,10597 @@
+/* Consolidated event object movement C source. Each block is compiled separately by cmake/agbcc_modules.cmake. */
+#if defined(EVENT_OBJECT_SET_SINGLE_MOVEMENT)
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct EventObjectMovementStub
+{
+    u8 pad00[0x1C];
+    u8 singleMovementActionId;
+};
+
+struct MovementSpriteStub
+{
+    u8 pad00[0x32];
+    u16 movementDelay;
+};
+
+void EventObjectSetSingleMovement(
+    struct EventObjectMovementStub *eventObject,
+    struct MovementSpriteStub *sprite,
+    u8 movementActionId)
+{
+    eventObject->singleMovementActionId = movementActionId;
+    sprite->movementDelay = 0;
+}
+#endif /* EVENT_OBJECT_SET_SINGLE_MOVEMENT */
+#if defined(EVENT_OBJECT_MOVEMENT_FACE_DIRECTION)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト向きスタブ構造体
+struct EventObjectFaceDirectionStub
+{
+    u8 pad00[0x18];           // パディング
+    u8 facingDirection:4;     // 向き
+    u8 upperDirectionBits:4;  // 上位方向ビット
+};
+
+// スプライト向きスタブ構造体
+struct SpriteFaceDirectionStub
+{
+    u8 pad00[0x2C];      // パディング
+    u8 flags;            // フラグ
+    u8 pad2D[0x05];      // パディング
+    s16 actionFuncId;    // アクション関数ID
+};
+
+// 外部関数宣言
+extern void SetEventObjectDirection(struct EventObjectFaceDirectionStub *eventObject, u8 direction);
+extern void ShiftStillEventObjectCoords(struct EventObjectFaceDirectionStub *eventObject);
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void obj_npc_animation_step(
+    struct EventObjectFaceDirectionStub *eventObject,
+    struct SpriteFaceDirectionStub *sprite,
+    u8 animNum);
+
+// 向きを設定する
+void FaceDirection(
+    struct EventObjectFaceDirectionStub *eventObject,
+    struct SpriteFaceDirectionStub *sprite,
+    u8 direction)
+{
+    u8 flags;
+
+    SetEventObjectDirection(eventObject, direction);
+    ShiftStillEventObjectCoords(eventObject);
+    obj_npc_animation_step(
+        eventObject,
+        sprite,
+        GetMoveDirectionAnimNum(eventObject->facingDirection));
+    flags = sprite->flags;
+    flags |= 0x40;
+    sprite->flags = flags;
+    sprite->actionFuncId = 1;
+}
+
+// 下を向くステップ0
+u8 MovementAction_FaceDown_Step0(
+    struct EventObjectFaceDirectionStub *eventObject,
+    struct SpriteFaceDirectionStub *sprite)
+{
+    FaceDirection(eventObject, sprite, 1);
+    return 1;
+}
+
+// 上を向くステップ0
+u8 MovementAction_FaceUp_Step0(
+    struct EventObjectFaceDirectionStub *eventObject,
+    struct SpriteFaceDirectionStub *sprite)
+{
+    FaceDirection(eventObject, sprite, 2);
+    return 1;
+}
+
+// 左を向くステップ0
+u8 MovementAction_FaceLeft_Step0(
+    struct EventObjectFaceDirectionStub *eventObject,
+    struct SpriteFaceDirectionStub *sprite)
+{
+    FaceDirection(eventObject, sprite, 3);
+    return 1;
+}
+
+// 右を向くステップ0
+u8 MovementAction_FaceRight_Step0(
+    struct EventObjectFaceDirectionStub *eventObject,
+    struct SpriteFaceDirectionStub *sprite)
+{
+    FaceDirection(eventObject, sprite, 4);
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FACE_DIRECTION */
+#if defined(EVENT_OBJECT_MOVEMENT_NPC_APPLY_DIRECTION)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed short s16;
+
+// NPC移動用イベントオブジェクトスタブ構造体
+struct EventObjectNpcMoveStub
+{
+    u8 flags;  // フラグ
+    u8 pad01[0x0F];  // パディング
+    s16 currentX;  // 現在のX座標
+    s16 currentY;  // 現在のY座標
+};
+
+// NPC移動用スプライトスタブ構造体
+struct SpriteNpcMoveStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 lowerFlags:6;  // 下位フラグ
+    u8 animBeginning:1;  // アニメーション開始
+    u8 upperFlag:1;  // 上位フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+extern u32 gEwram_JP_02037258;
+// イベントオブジェクトの方向を設定
+extern void SetEventObjectDirection(struct EventObjectNpcMoveStub *eventObject, u8 direction);
+// 座標を移動
+extern void MoveCoords(u8 direction, s16 *x, s16 *y);
+// イベントオブジェクトの座標をシフト
+extern void ShiftEventObjectCoords(struct EventObjectNpcMoveStub *eventObject, s16 x, s16 y);
+// NPCミニステップリセット
+extern void oamt_npc_ministep_reset(struct SpriteNpcMoveStub *sprite, u8 direction, u8 duration);
+// ロックされたオブジェクトイベントインデックスを検索
+extern u8 FindLockedObjectEventIndex(struct EventObjectNpcMoveStub *eventObject);
+
+// NPCに方向を適用
+void npc_apply_direction(
+    struct EventObjectNpcMoveStub *eventObject,
+    struct SpriteNpcMoveStub *sprite,
+    u8 direction,
+    u8 duration)
+{
+    s16 x = eventObject->currentX;
+    s16 y = eventObject->currentY;
+    u8 eventFlags;
+
+    // イベントオブジェクトの方向を設定
+    SetEventObjectDirection(eventObject, direction);
+    // 座標を移動
+    MoveCoords(direction, &x, &y);
+    // イベントオブジェクトの座標をシフト
+    ShiftEventObjectCoords(eventObject, x, y);
+    // NPCミニステップリセット
+    oamt_npc_ministep_reset(sprite, direction, duration);
+    sprite->animBeginning = 0;
+    if (gEwram_JP_02037258 != 0 && FindLockedObjectEventIndex(eventObject) != 0x10)
+        sprite->animBeginning = 1;
+    eventFlags = eventObject->flags;
+    eventFlags |= 4;
+    eventObject->flags = eventFlags;
+    sprite->actionFuncId = 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_NPC_APPLY_DIRECTION */
+#if defined(EVENT_OBJECT_MOVEMENT_DO_GO_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+
+// イベントオブジェクト実行スタブ構造体
+struct EventObjectDoGoStub
+{
+    u8 pad00[0x18];           // パディング
+    u8 facingDirection:4;     // 向き
+    u8 upperDirectionBits:4;  // 上位方向ビット
+};
+
+// スプライト実行スタブ構造体
+struct SpriteDoGoStub
+{
+    u8 pad00[0x33];           // パディング
+};
+
+// 方向アニメーション関数型
+typedef u8 (*DirectionAnimFunc)(u8 direction);
+
+// 方向アニメーション関数テーブル構造体
+struct DirectionAnimFuncTable
+{
+    DirectionAnimFunc funcs[5];  // 関数配列
+};
+
+// 外部変数宣言
+extern const struct DirectionAnimFuncTable gDirectionAnimFuncTable;
+
+// 外部関数宣言
+extern void npc_apply_direction(
+    struct EventObjectDoGoStub *eventObject,
+    struct SpriteDoGoStub *sprite,
+    u8 direction,
+    u8 duration);
+extern void npc_apply_anim_looping(
+    struct EventObjectDoGoStub *eventObject,
+    struct SpriteDoGoStub *sprite,
+    u8 animNum);
+
+// 移動アニメーションを実行する
+void do_go_anim(
+    struct EventObjectDoGoStub *eventObject,
+    struct SpriteDoGoStub *sprite,
+    u8 direction,
+    u8 animType)
+{
+    struct DirectionAnimFuncTable funcs = gDirectionAnimFuncTable;
+
+    npc_apply_direction(eventObject, sprite, direction, animType);
+    npc_apply_anim_looping(
+        eventObject,
+        sprite,
+        funcs.funcs[animType](eventObject->facingDirection));
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DO_GO_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_START_RUNNING_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+
+// 走行用イベントオブジェクトスタブ構造体
+struct EventObjectRunningStub
+{
+    u8 pad00[0x18];  // パディング
+    u8 facingDirection:4;  // 向いている方向
+    u8 upperDirectionBits:4;  // 上位方向ビット
+};
+
+// 走行用スプライトスタブ構造体
+struct SpriteRunningStub
+{
+    u8 pad00[0x33];  // パディング
+};
+
+// NPCに方向を適用
+extern void npc_apply_direction(
+    struct EventObjectRunningStub *eventObject,
+    struct SpriteRunningStub *sprite,
+    u8 direction,
+    u8 duration);
+// 走行方向のアニメーション番号を取得
+extern u8 GetRunningDirectionAnimNum(u8 direction);
+// NPCにループアニメーションを適用
+extern void npc_apply_anim_looping(
+    struct EventObjectRunningStub *eventObject,
+    struct SpriteRunningStub *sprite,
+    u8 animNum);
+
+// 走行アニメーションを開始
+void StartRunningAnim(
+    struct EventObjectRunningStub *eventObject,
+    struct SpriteRunningStub *sprite,
+    u8 direction)
+{
+    // NPCに方向を適用
+    npc_apply_direction(eventObject, sprite, direction, 1);
+    // NPCにループアニメーションを適用
+    npc_apply_anim_looping(
+        eventObject,
+        sprite,
+        GetRunningDirectionAnimNum(eventObject->facingDirection));
+}
+#endif /* EVENT_OBJECT_MOVEMENT_START_RUNNING_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_MINISTEP_STOP_ON_ARRIVAL)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+// NPCミニステップ実行
+extern u8 obj_npc_ministep(struct SpriteWalkStub *sprite);
+// 静止中のイベントオブジェクトの座標をシフト
+extern void ShiftStillEventObjectCoords(struct EventObjectWalkStub *eventObject);
+
+// NPCオブジェクトミニステップ（到着時停止）
+u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // NPCミニステップ実行
+    if (obj_npc_ministep(sprite))
+    {
+        u8 eventFlags;
+        u8 spriteFlags;
+
+        // 静止中のイベントオブジェクトの座標をシフト
+        ShiftStillEventObjectCoords(eventObject);
+        eventFlags = eventObject->flags;
+        eventFlags |= 8;
+        eventObject->flags = eventFlags;
+        spriteFlags = sprite->flags;
+        spriteFlags |= 0x40;
+        sprite->flags = spriteFlags;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_MINISTEP_STOP_ON_ARRIVAL */
+#if defined(EVENT_OBJECT_MOVEMENT_INIT_WALK_SLOW_NPC)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// ゆっくり歩行初期化用イベントオブジェクトスタブ構造体
+struct EventObjectWalkInitStub
+{
+    u8 flags;  // フラグ
+    u8 pad01[0x0F];  // パディング
+    s16 currentX;  // 現在のX座標
+    s16 currentY;  // 現在のY座標
+};
+
+// ゆっくり歩行初期化用スプライトスタブ構造体
+struct SpriteWalkInitStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 lowerFlags:6;  // 下位フラグ
+    u8 animBeginning:1;  // アニメーション開始
+    u8 upperFlag:1;  // 上位フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+// イベントオブジェクトの方向を設定
+extern void SetEventObjectDirection(struct EventObjectWalkInitStub *eventObject, u8 direction);
+// 座標を移動
+extern void MoveCoords(u8 direction, s16 *x, s16 *y);
+// イベントオブジェクトの座標をシフト
+extern void ShiftEventObjectCoords(struct EventObjectWalkInitStub *eventObject, s16 x, s16 y);
+// ゆっくり歩行スプライトデータを設定
+extern void SetWalkSlowSpriteData(struct SpriteWalkInitStub *sprite, u8 direction);
+
+// ゆっくり歩行用NPCを初期化
+void InitNpcForWalkSlow(
+    struct EventObjectWalkInitStub *eventObject,
+    struct SpriteWalkInitStub *sprite,
+    u8 direction)
+{
+    s16 x = eventObject->currentX;
+    s16 y = eventObject->currentY;
+    u8 eventFlags;
+
+    // イベントオブジェクトの方向を設定
+    SetEventObjectDirection(eventObject, direction);
+    // 座標を移動
+    MoveCoords(direction, &x, &y);
+    // イベントオブジェクトの座標をシフト
+    ShiftEventObjectCoords(eventObject, x, y);
+    // ゆっくり歩行スプライトデータを設定
+    SetWalkSlowSpriteData(sprite, direction);
+    sprite->animBeginning = 0;
+    eventFlags = eventObject->flags;
+    eventFlags |= 4;
+    eventObject->flags = eventFlags;
+    sprite->actionFuncId = 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_INIT_WALK_SLOW_NPC */
+#if defined(EVENT_OBJECT_MOVEMENT_INIT_WALK_SLOW)
+// 基本型定義
+typedef unsigned char u8;
+
+// ゆっくり歩行初期化用イベントオブジェクトスタブ構造体
+struct EventObjectWalkInitStub
+{
+    u8 pad00[0x18];  // パディング
+    u8 facingDirection:4;  // 向いている方向
+    u8 upperDirectionBits:4;  // 上位方向ビット
+};
+
+// ゆっくり歩行初期化用スプライトスタブ構造体
+struct SpriteWalkInitStub
+{
+    u8 pad00[0x33];  // パディング
+};
+
+// ゆっくり歩行用NPCを初期化
+extern void InitNpcForWalkSlow(
+    struct EventObjectWalkInitStub *eventObject,
+    struct SpriteWalkInitStub *sprite,
+    u8 direction);
+// 移動方向のアニメーション番号を取得
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+// NPCにループアニメーションを適用
+extern void npc_apply_anim_looping(
+    struct EventObjectWalkInitStub *eventObject,
+    struct SpriteWalkInitStub *sprite,
+    u8 animNum);
+
+// ゆっくり歩行を初期化
+void InitWalkSlow(
+    struct EventObjectWalkInitStub *eventObject,
+    struct SpriteWalkInitStub *sprite,
+    u8 direction)
+{
+    // ゆっくり歩行用NPCを初期化
+    InitNpcForWalkSlow(eventObject, sprite, direction);
+    // NPCにループアニメーションを適用
+    npc_apply_anim_looping(
+        eventObject,
+        sprite,
+        GetMoveDirectionAnimNum(eventObject->facingDirection));
+}
+#endif /* EVENT_OBJECT_MOVEMENT_INIT_WALK_SLOW */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_UPDATE)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+extern u8 UpdateWalkSlowAnim(struct SpriteWalkStub *sprite);
+extern void ShiftStillEventObjectCoords(struct EventObjectWalkStub *eventObject);
+
+u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (UpdateWalkSlowAnim(sprite))
+    {
+        u8 eventFlags;
+        u8 spriteFlags;
+
+        ShiftStillEventObjectCoords(eventObject);
+        eventFlags = eventObject->flags;
+        eventFlags |= 8;
+        eventObject->flags = eventFlags;
+        spriteFlags = sprite->flags;
+        spriteFlags |= 0x40;
+        sprite->flags = spriteFlags;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_UPDATE */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_LEFT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowDiagonalUpLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalUpLeft_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 7);
+    return MovementAction_WalkSlowDiagonalUpLeft_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_LEFT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalUpLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowDiagonalUpRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalUpRight_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 8);
+    return MovementAction_WalkSlowDiagonalUpRight_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_RIGHT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalUpRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_UP_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_LEFT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowDiagonalDownLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalDownLeft_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 5);
+    return MovementAction_WalkSlowDiagonalDownLeft_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_LEFT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalDownLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowDiagonalDownRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalDownRight_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 6);
+    return MovementAction_WalkSlowDiagonalDownRight_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_RIGHT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDiagonalDownRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DIAGONAL_DOWN_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DOWN_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowDown_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDown_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 1);
+    return MovementAction_WalkSlowDown_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_DOWN_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowDown_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_DOWN_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_UP_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowUp_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowUp_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 2);
+    return MovementAction_WalkSlowUp_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_UP_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowUp_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_UP_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_LEFT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowLeft_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 3);
+    return MovementAction_WalkSlowLeft_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_LEFT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void InitWalkSlow(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction);
+extern u8 MovementAction_WalkSlowRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowRight_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    InitWalkSlow(eventObject, sprite, 4);
+    return MovementAction_WalkSlowRight_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_SLOW_RIGHT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 an_walk_any_2(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkSlowRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (an_walk_any_2(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_SLOW_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_LEFT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalDiagonalUpLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalUpLeft_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 7, 0);
+    return MovementAction_WalkNormalDiagonalUpLeft_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_LEFT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalUpLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalDiagonalUpRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalUpRight_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 8, 0);
+    return MovementAction_WalkNormalDiagonalUpRight_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_RIGHT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalUpRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_UP_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_LEFT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalDiagonalDownLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalDownLeft_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 5, 0);
+    return MovementAction_WalkNormalDiagonalDownLeft_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_LEFT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalDownLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalDiagonalDownRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalDownRight_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 6, 0);
+    return MovementAction_WalkNormalDiagonalDownRight_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_RIGHT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDiagonalDownRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DIAGONAL_DOWN_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DOWN_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalDown_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDown_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 1, 0);
+    return MovementAction_WalkNormalDown_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DOWN_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalDown_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_DOWN_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_UP_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalUp_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalUp_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 2, 0);
+    return MovementAction_WalkNormalUp_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_UP_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalUp_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_UP_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_LEFT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalLeft_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 3, 0);
+    return MovementAction_WalkNormalLeft_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_LEFT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+extern u8 MovementAction_WalkNormalRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalRight_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    do_go_anim(eventObject, sprite, 4, 0);
+    return MovementAction_WalkNormalRight_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_NORMAL_RIGHT_STEP1)
+typedef unsigned char u8;
+typedef signed short s16;
+
+struct EventObjectWalkStub
+{
+    u8 flags;
+};
+
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];
+    u8 flags;
+    u8 pad2D[5];
+    s16 actionFuncId;
+};
+
+
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+u8 MovementAction_WalkNormalRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_NORMAL_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_INIT_JUMP)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// イベントオブジェクトジャンプ用スタブ構造体
+struct EventObjectJumpStub
+{
+    u8 flag0:1;  // フラグ0
+    u8 flag1:1;  // フラグ1
+    u8 flag2:1;  // フラグ2
+    u8 flag3:1;  // フラグ3
+    u8 flag4:1;  // フラグ4
+    u8 flag5:1;  // フラグ5
+    u8 flag6:1;  // フラグ6
+    u8 flag7:1;  // フラグ7
+    u8 pad01[0x0F];  // パディング
+    s16 currentX;  // 現在のX座標
+    s16 currentY;  // 現在のY座標
+    u8 pad14[4];  // パディング
+    u8 facingDirection:4;  // 向いている方向
+    u8 movementDirection:4;  // 移動方向
+};
+
+// スプライトジャンプ用スタブ構造体
+struct SpriteJumpStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flag2C0:1;  // フラグ2C0
+    u8 flag2C1:1;  // フラグ2C1
+    u8 flag2C2:1;  // フラグ2C2
+    u8 flag2C3:1;  // フラグ2C3
+    u8 flag2C4:1;  // フラグ2C4
+    u8 flag2C5:1;  // フラグ2C5
+    u8 flag2C6:1;  // フラグ2C6
+    u8 flag2C7:1;  // フラグ2C7
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+    u8 pad34[2];  // パディング
+    s16 jumpDataIndex;  // ジャンプデータインデックス
+};
+
+// 外部関数宣言
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+extern const s16 gEventObjectMovementData_084E6410[3];
+extern const s16 gEventObjectMovementData_084E6416[3];
+
+// イベントオブジェクトの方向を設定
+extern void SetEventObjectDirection(
+    struct EventObjectJumpStub *eventObject,
+    u8 direction);
+// 指定方向に座標を移動
+extern void MoveCoordsInDirection(
+    u8 direction,
+    s16 *x,
+    s16 *y,
+    s16 deltaX,
+    s16 deltaY);
+// イベントオブジェクトの座標をシフト
+extern void ShiftEventObjectCoords(
+    struct EventObjectJumpStub *eventObject,
+    s16 x,
+    s16 y);
+// 静止中のイベントオブジェクトの座標をシフト
+extern void ShiftStillEventObjectCoords(
+    struct EventObjectJumpStub *eventObject);
+// ジャンプスプライトデータを設定
+extern void SetJumpSpriteData(
+    struct SpriteJumpStub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+// 移動方向のアニメーション番号を取得
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+// NPCにループアニメーションを適用
+extern void npc_apply_anim_looping(
+    struct EventObjectJumpStub *eventObject,
+    struct SpriteJumpStub *sprite,
+    u8 animNum);
+// 影のフィールドエフェクトを実行
+extern void DoShadowFieldEffect(
+    struct EventObjectJumpStub *eventObject);
+
+// ジャンプアニメーションコールバック型定義
+typedef u8 (*JumpAnimCallback)(struct SpriteJumpStub *sprite);
+
+// ジャンプを初期化
+void InitJump(
+    struct EventObjectJumpStub *eventObject,
+    struct SpriteJumpStub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration)
+{
+    s16 jumpDistances[3];
+    s16 x;
+    s16 y;
+
+    // ジャンプ距離データをコピー
+    memcpy(jumpDistances, gEventObjectMovementData_084E6410, 6);
+    x = 0;
+    y = 0;
+    // イベントオブジェクトの方向を設定
+    SetEventObjectDirection(eventObject, direction);
+    // 指定方向に座標を移動
+    MoveCoordsInDirection(
+        direction,
+        &x,
+        &y,
+        jumpDistances[jumpDistance],
+        jumpDistances[jumpDistance]);
+    // イベントオブジェクトの座標をシフト
+    ShiftEventObjectCoords(
+        eventObject,
+        eventObject->currentX + x,
+        eventObject->currentY + y);
+    // ジャンプスプライトデータを設定
+    SetJumpSpriteData(sprite, direction, jumpDistance, jumpDuration);
+    sprite->actionFuncId = 1;
+    sprite->flag2C6 = 0;
+    eventObject->flag2 = 1;
+    eventObject->flag4 = 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_INIT_JUMP */
+#if defined(EVENT_OBJECT_MOVEMENT_MAYBE_SHADOW_1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// イベントオブジェクトジャンプ用スタブ構造体
+struct EventObjectJumpStub
+{
+    u8 flag0:1;  // フラグ0
+    u8 flag1:1;  // フラグ1
+    u8 flag2:1;  // フラグ2
+    u8 flag3:1;  // フラグ3
+    u8 flag4:1;  // フラグ4
+    u8 flag5:1;  // フラグ5
+    u8 flag6:1;  // フラグ6
+    u8 flag7:1;  // フラグ7
+    u8 pad01[0x0F];  // パディング
+    s16 currentX;  // 現在のX座標
+    s16 currentY;  // 現在のY座標
+    u8 pad14[4];  // パディング
+    u8 facingDirection:4;  // 向いている方向
+    u8 movementDirection:4;  // 移動方向
+};
+
+// スプライトジャンプ用スタブ構造体
+struct SpriteJumpStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flag2C0:1;  // フラグ2C0
+    u8 flag2C1:1;  // フラグ2C1
+    u8 flag2C2:1;  // フラグ2C2
+    u8 flag2C3:1;  // フラグ2C3
+    u8 flag2C4:1;  // フラグ2C4
+    u8 flag2C5:1;  // フラグ2C5
+    u8 flag2C6:1;  // フラグ2C6
+    u8 flag2C7:1;  // フラグ2C7
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+    u8 pad34[2];  // パディング
+    s16 jumpDataIndex;  // ジャンプデータインデックス
+};
+
+// 外部関数宣言
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+extern const s16 gEventObjectMovementData_084E6410[3];
+extern const s16 gEventObjectMovementData_084E6416[3];
+
+// イベントオブジェクトの方向を設定
+extern void SetEventObjectDirection(
+    struct EventObjectJumpStub *eventObject,
+    u8 direction);
+// 指定方向に座標を移動
+extern void MoveCoordsInDirection(
+    u8 direction,
+    s16 *x,
+    s16 *y,
+    s16 deltaX,
+    s16 deltaY);
+// イベントオブジェクトの座標をシフト
+extern void ShiftEventObjectCoords(
+    struct EventObjectJumpStub *eventObject,
+    s16 x,
+    s16 y);
+// 静止中のイベントオブジェクトの座標をシフト
+extern void ShiftStillEventObjectCoords(
+    struct EventObjectJumpStub *eventObject);
+// ジャンプスプライトデータを設定
+extern void SetJumpSpriteData(
+    struct SpriteJumpStub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+// 移動方向のアニメーション番号を取得
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+// NPCにループアニメーションを適用
+extern void npc_apply_anim_looping(
+    struct EventObjectJumpStub *eventObject,
+    struct SpriteJumpStub *sprite,
+    u8 animNum);
+// 影のフィールドエフェクトを実行
+extern void DoShadowFieldEffect(
+    struct EventObjectJumpStub *eventObject);
+
+// ジャンプアニメーションコールバック型定義
+typedef u8 (*JumpAnimCallback)(struct SpriteJumpStub *sprite);
+
+// ジャンプを初期化
+extern void InitJump(
+    struct EventObjectJumpStub *eventObject,
+    struct SpriteJumpStub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+
+// 影を表示（場合による）
+void maybe_shadow_1(
+    struct EventObjectJumpStub *eventObject,
+    struct SpriteJumpStub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration)
+{
+    // ジャンプを初期化
+    InitJump(eventObject, sprite, direction, jumpDistance, jumpDuration);
+    // NPCにループアニメーションを適用
+    npc_apply_anim_looping(
+        eventObject,
+        sprite,
+        GetMoveDirectionAnimNum(eventObject->facingDirection));
+    // 影のフィールドエフェクトを実行
+    DoShadowFieldEffect(eventObject);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_MAYBE_SHADOW_1 */
+#if defined(EVENT_OBJECT_MOVEMENT_UPDATE_JUMP_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// イベントオブジェクトジャンプ用スタブ構造体
+struct EventObjectJumpStub
+{
+    u8 flag0:1;  // フラグ0
+    u8 flag1:1;  // フラグ1
+    u8 flag2:1;  // フラグ2
+    u8 flag3:1;  // フラグ3
+    u8 flag4:1;  // フラグ4
+    u8 flag5:1;  // フラグ5
+    u8 flag6:1;  // フラグ6
+    u8 flag7:1;  // フラグ7
+    u8 pad01[0x0F];  // パディング
+    s16 currentX;  // 現在のX座標
+    s16 currentY;  // 現在のY座標
+    u8 pad14[4];  // パディング
+    u8 facingDirection:4;  // 向いている方向
+    u8 movementDirection:4;  // 移動方向
+};
+
+// スプライトジャンプ用スタブ構造体
+struct SpriteJumpStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flag2C0:1;  // フラグ2C0
+    u8 flag2C1:1;  // フラグ2C1
+    u8 flag2C2:1;  // フラグ2C2
+    u8 flag2C3:1;  // フラグ2C3
+    u8 flag2C4:1;  // フラグ2C4
+    u8 flag2C5:1;  // フラグ2C5
+    u8 flag2C6:1;  // フラグ2C6
+    u8 flag2C7:1;  // フラグ2C7
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+    u8 pad34[2];  // パディング
+    s16 jumpDataIndex;  // ジャンプデータインデックス
+};
+
+// 外部関数宣言
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+extern const s16 gEventObjectMovementData_084E6410[3];
+extern const s16 gEventObjectMovementData_084E6416[3];
+
+// イベントオブジェクトの方向を設定
+extern void SetEventObjectDirection(
+    struct EventObjectJumpStub *eventObject,
+    u8 direction);
+// 指定方向に座標を移動
+extern void MoveCoordsInDirection(
+    u8 direction,
+    s16 *x,
+    s16 *y,
+    s16 deltaX,
+    s16 deltaY);
+// イベントオブジェクトの座標をシフト
+extern void ShiftEventObjectCoords(
+    struct EventObjectJumpStub *eventObject,
+    s16 x,
+    s16 y);
+// 静止中のイベントオブジェクトの座標をシフト
+extern void ShiftStillEventObjectCoords(
+    struct EventObjectJumpStub *eventObject);
+// ジャンプスプライトデータを設定
+extern void SetJumpSpriteData(
+    struct SpriteJumpStub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+// 移動方向のアニメーション番号を取得
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+// NPCにループアニメーションを適用
+extern void npc_apply_anim_looping(
+    struct EventObjectJumpStub *eventObject,
+    struct SpriteJumpStub *sprite,
+    u8 animNum);
+// 影のフィールドエフェクトを実行
+extern void DoShadowFieldEffect(
+    struct EventObjectJumpStub *eventObject);
+
+// ジャンプアニメーションコールバック型定義
+typedef u8 (*JumpAnimCallback)(struct SpriteJumpStub *sprite);
+
+// ジャンプアニメーションを更新
+u8 UpdateJumpAnim(
+    struct EventObjectJumpStub *eventObject,
+    struct SpriteJumpStub *sprite,
+    JumpAnimCallback callback)
+{
+    s16 jumpDistances[3];
+    s16 x;
+    s16 y;
+    u8 result;
+
+    // ジャンプ距離データをコピー
+    memcpy(jumpDistances, gEventObjectMovementData_084E6416, 6);
+    result = callback(sprite);
+
+    if (result == 1 && jumpDistances[sprite->jumpDataIndex] != 0)
+    {
+        x = 0;
+        y = 0;
+        // 指定方向に座標を移動
+        MoveCoordsInDirection(
+            eventObject->movementDirection,
+            &x,
+            &y,
+            jumpDistances[sprite->jumpDataIndex],
+            jumpDistances[sprite->jumpDataIndex]);
+        // イベントオブジェクトの座標をシフト
+        ShiftEventObjectCoords(
+            eventObject,
+            eventObject->currentX + x,
+            eventObject->currentY + y);
+        eventObject->flag2 = 1;
+        eventObject->flag4 = 1;
+    }
+    else if (result == 0xFF)
+    {
+        // 静止中のイベントオブジェクトの座標をシフト
+        ShiftStillEventObjectCoords(eventObject);
+        eventObject->flag3 = 1;
+        eventObject->flag5 = 1;
+        sprite->flag2C6 = 1;
+    }
+
+    return result;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_UPDATE_JUMP_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_DO_JUMP_ANIM_STEP)
+// 基本型定義
+typedef unsigned char u8;
+
+// イベントオブジェクトジャンプステップスタブ構造体
+struct EventObjectJumpStepStub
+{
+    u8 pad00[0x18];  // パディング
+    u8 direction;    // 方向
+};
+
+// スプライトジャンプステップスタブ構造体
+struct SpriteJumpStepStub
+{
+    u8 pad00[0x2C];  // パディング
+};
+
+// ジャンプアニメーションステップコールバック関数型
+typedef u8 (*JumpAnimStepCallback)(struct SpriteJumpStepStub *sprite);
+
+// 外部関数宣言
+extern u8 UpdateJumpAnim(
+    struct EventObjectJumpStepStub *eventObject,
+    struct SpriteJumpStepStub *sprite,
+    JumpAnimStepCallback callback);
+extern u8 DoJumpSpriteMovement(struct SpriteJumpStepStub *sprite);
+
+// ジャンプアニメーションステップを実行する
+u8 DoJumpAnimStep(
+    struct EventObjectJumpStepStub *eventObject,
+    struct SpriteJumpStepStub *sprite)
+{
+    return UpdateJumpAnim(eventObject, sprite, DoJumpSpriteMovement);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DO_JUMP_ANIM_STEP */
+#if defined(EVENT_OBJECT_MOVEMENT_DO_JUMP_SPECIAL_ANIM_STEP)
+// 基本型定義
+typedef unsigned char u8;
+
+// イベントオブジェクトジャンプステップスタブ構造体
+struct EventObjectJumpStepStub
+{
+    u8 pad00[0x18];  // パディング
+    u8 direction;    // 方向
+};
+
+// スプライトジャンプステップスタブ構造体
+struct SpriteJumpStepStub
+{
+    u8 pad00[0x2C];  // パディング
+};
+
+// ジャンプアニメーションステップコールバック関数型
+typedef u8 (*JumpAnimStepCallback)(struct SpriteJumpStepStub *sprite);
+
+// 外部関数宣言
+extern u8 UpdateJumpAnim(
+    struct EventObjectJumpStepStub *eventObject,
+    struct SpriteJumpStepStub *sprite,
+    JumpAnimStepCallback callback);
+extern u8 DoJumpSpecialSpriteMovement(struct SpriteJumpStepStub *sprite);
+
+// 特殊ジャンプアニメーションステップを実行する
+u8 DoJumpSpecialAnimStep(
+    struct EventObjectJumpStepStub *eventObject,
+    struct SpriteJumpStepStub *sprite)
+{
+    return UpdateJumpAnim(eventObject, sprite, DoJumpSpecialSpriteMovement);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DO_JUMP_SPECIAL_ANIM_STEP */
+#if defined(EVENT_OBJECT_MOVEMENT_DO_JUMP_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+
+// イベントオブジェクトジャンプラッパースタブ構造体
+struct EventObjectJumpWrapperStub;
+// スプライトジャンプラッパースタブ構造体
+struct SpriteJumpWrapperStub;
+
+// 外部関数宣言
+extern u8 DoJumpAnimStep(
+    struct EventObjectJumpWrapperStub *eventObject,
+    struct SpriteJumpWrapperStub *sprite);
+
+// ジャンプアニメーションを実行する
+u8 DoJumpAnim(
+    struct EventObjectJumpWrapperStub *eventObject,
+    struct SpriteJumpWrapperStub *sprite)
+{
+    if (DoJumpAnimStep(eventObject, sprite) == 0xFF)
+        return 1;
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DO_JUMP_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_DO_JUMP_SPECIAL_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+
+// イベントオブジェクトジャンプラッパースタブ構造体
+struct EventObjectJumpWrapperStub;
+// スプライトジャンプラッパースタブ構造体
+struct SpriteJumpWrapperStub;
+
+// 外部関数宣言
+extern u8 DoJumpSpecialAnimStep(
+    struct EventObjectJumpWrapperStub *eventObject,
+    struct SpriteJumpWrapperStub *sprite);
+
+// 特殊ジャンプアニメーションを実行する
+u8 DoJumpSpecialAnim(
+    struct EventObjectJumpWrapperStub *eventObject,
+    struct SpriteJumpWrapperStub *sprite)
+{
+    if (DoJumpSpecialAnimStep(eventObject, sprite) == 0xFF)
+        return 1;
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DO_JUMP_SPECIAL_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_DO_JUMP_IN_PLACE_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+
+// イベントオブジェクトその場ジャンプスタブ構造体
+struct EventObjectJumpInPlaceStub
+{
+    u8 pad00[0x18];          // パディング
+    u8 facingDirection:4;    // 向き
+    u8 movementDirection:4;  // 移動方向
+};
+
+// スプライトその場ジャンプスタブ構造体
+struct SpriteJumpInPlaceStub
+{
+    u8 pad00[0x2C];          // パディング
+};
+
+// 外部関数宣言
+extern u8 DoJumpAnimStep(
+    struct EventObjectJumpInPlaceStub *eventObject,
+    struct SpriteJumpInPlaceStub *sprite);
+extern u8 GetOppositeDirection(u8 direction);
+extern void SetEventObjectDirection(
+    struct EventObjectJumpInPlaceStub *eventObject,
+    u8 direction);
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void obj_npc_animation_step(
+    struct EventObjectJumpInPlaceStub *eventObject,
+    struct SpriteJumpInPlaceStub *sprite,
+    u8 animNum);
+
+// その場ジャンプアニメーションを実行する
+u8 DoJumpInPlaceAnim(
+    struct EventObjectJumpInPlaceStub *eventObject,
+    struct SpriteJumpInPlaceStub *sprite)
+{
+    u8 result = DoJumpAnimStep(eventObject, sprite);
+
+    if (result == 1)
+    {
+        SetEventObjectDirection(
+            eventObject,
+            GetOppositeDirection(eventObject->movementDirection));
+        obj_npc_animation_step(
+            eventObject,
+            sprite,
+            GetMoveDirectionAnimNum(eventObject->facingDirection));
+    }
+    else if (result == 0xFF)
+    {
+        return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DO_JUMP_IN_PLACE_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_DOWN_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+
+struct EventObjectJump2Stub;
+struct SpriteJump2Stub;
+
+// 影描画関数
+extern void maybe_shadow_1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+
+// ジャンプ2下ステップ1関数
+extern u8 MovementAction_Jump2Down_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 移動アクション：ジャンプ2下ステップ0
+u8 MovementAction_Jump2Down_Step0(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    maybe_shadow_1(eventObject, sprite, 1, 2, 0);
+    return MovementAction_Jump2Down_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_DOWN_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// ジャンプ2用イベントオブジェクトスタブ構造体
+struct EventObjectJump2Stub
+{
+    u8 pad00[2];  // パディング
+    u8 flag2_0:1;  // フラグ2_0
+    u8 flag2_1:1;  // フラグ2_1
+    u8 flag2_2:1;  // フラグ2_2
+    u8 flag2_3:1;  // フラグ2_3
+    u8 flag2_4:1;  // フラグ2_4
+    u8 flag2_5:1;  // フラグ2_5
+    u8 flag2_6:1;  // フラグ2_6
+    u8 flag2_7:1;  // フラグ2_7
+};
+
+// ジャンプ2用スプライトスタブ構造体
+struct SpriteJump2Stub
+{
+    u8 pad00[0x32];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+// ジャンプアニメーションを実行
+extern u8 DoJumpAnim(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 2マス下にジャンプ（ステップ1）
+u8 MovementAction_Jump2Down_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(eventObject, sprite))
+    {
+        eventObject->flag2_6 = 0;
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_DOWN_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_UP_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+
+struct EventObjectJump2Stub;
+struct SpriteJump2Stub;
+
+// 影を表示（場合による）
+extern void maybe_shadow_1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+
+// 2マス上にジャンプ（ステップ1）
+extern u8 MovementAction_Jump2Up_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 2マス上にジャンプ（ステップ0）
+u8 MovementAction_Jump2Up_Step0(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(eventObject, sprite, 2, 2, 0);
+    return MovementAction_Jump2Up_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_UP_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// ジャンプ2用イベントオブジェクトスタブ構造体
+struct EventObjectJump2Stub
+{
+    u8 pad00[2];  // パディング
+    u8 flag2_0:1;  // フラグ2_0
+    u8 flag2_1:1;  // フラグ2_1
+    u8 flag2_2:1;  // フラグ2_2
+    u8 flag2_3:1;  // フラグ2_3
+    u8 flag2_4:1;  // フラグ2_4
+    u8 flag2_5:1;  // フラグ2_5
+    u8 flag2_6:1;  // フラグ2_6
+    u8 flag2_7:1;  // フラグ2_7
+};
+
+// ジャンプ2用スプライトスタブ構造体
+struct SpriteJump2Stub
+{
+    u8 pad00[0x32];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+// ジャンプアニメーションを実行
+extern u8 DoJumpAnim(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 2マス上にジャンプ（ステップ1）
+u8 MovementAction_Jump2Up_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(eventObject, sprite))
+    {
+        eventObject->flag2_6 = 0;
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_UP_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_LEFT_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+
+struct EventObjectJump2Stub;
+struct SpriteJump2Stub;
+
+// 影を表示（場合による）
+extern void maybe_shadow_1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+
+// 2マス左にジャンプ（ステップ1）
+extern u8 MovementAction_Jump2Left_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 2マス左にジャンプ（ステップ0）
+u8 MovementAction_Jump2Left_Step0(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(eventObject, sprite, 3, 2, 0);
+    return MovementAction_Jump2Left_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_LEFT_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// ジャンプ2用イベントオブジェクトスタブ構造体
+struct EventObjectJump2Stub
+{
+    u8 pad00[2];  // パディング
+    u8 flag2_0:1;  // フラグ2_0
+    u8 flag2_1:1;  // フラグ2_1
+    u8 flag2_2:1;  // フラグ2_2
+    u8 flag2_3:1;  // フラグ2_3
+    u8 flag2_4:1;  // フラグ2_4
+    u8 flag2_5:1;  // フラグ2_5
+    u8 flag2_6:1;  // フラグ2_6
+    u8 flag2_7:1;  // フラグ2_7
+};
+
+// ジャンプ2用スプライトスタブ構造体
+struct SpriteJump2Stub
+{
+    u8 pad00[0x32];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+// ジャンプアニメーションを実行
+extern u8 DoJumpAnim(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 2マス左にジャンプ（ステップ1）
+u8 MovementAction_Jump2Left_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(eventObject, sprite))
+    {
+        eventObject->flag2_6 = 0;
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_RIGHT_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+
+struct EventObjectJump2Stub;
+struct SpriteJump2Stub;
+
+// 影を表示（場合による）
+extern void maybe_shadow_1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite,
+    u8 direction,
+    u8 jumpDistance,
+    u8 jumpDuration);
+
+// 2マス右にジャンプ（ステップ1）
+extern u8 MovementAction_Jump2Right_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 2マス右にジャンプ（ステップ0）
+u8 MovementAction_Jump2Right_Step0(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(eventObject, sprite, 4, 2, 0);
+    return MovementAction_Jump2Right_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP2_RIGHT_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// ジャンプ2用イベントオブジェクトスタブ構造体
+struct EventObjectJump2Stub
+{
+    u8 pad00[2];  // パディング
+    u8 flag2_0:1;  // フラグ2_0
+    u8 flag2_1:1;  // フラグ2_1
+    u8 flag2_2:1;  // フラグ2_2
+    u8 flag2_3:1;  // フラグ2_3
+    u8 flag2_4:1;  // フラグ2_4
+    u8 flag2_5:1;  // フラグ2_5
+    u8 flag2_6:1;  // フラグ2_6
+    u8 flag2_7:1;  // フラグ2_7
+};
+
+// ジャンプ2用スプライトスタブ構造体
+struct SpriteJump2Stub
+{
+    u8 pad00[0x32];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+// ジャンプアニメーションを実行
+extern u8 DoJumpAnim(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite);
+
+// 2マス右にジャンプ（ステップ1）
+u8 MovementAction_Jump2Right_Step1(
+    struct EventObjectJump2Stub *eventObject,
+    struct SpriteJump2Stub *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(eventObject, sprite))
+    {
+        eventObject->flag2_6 = 0;
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP2_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_INIT_MOVEMENT_DELAY)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 移動スプライトスタブ構造体
+struct MovementSpriteStub
+{
+    u8 pad00[0x32];              // パディング
+    u16 movementDelayActive;     // 移動遅延アクティブ
+    u16 movementDelay;           // 移動遅延
+};
+
+// 移動遅延を初期化する
+void InitMovementDelay(struct MovementSpriteStub *sprite, u16 delay)
+{
+    sprite->movementDelayActive = 1;
+    sprite->movementDelay = delay;
+}
+#endif /* EVENT_OBJECT_INIT_MOVEMENT_DELAY */
+#if defined(EVENT_OBJECT_MOVEMENT_DELAY_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// イベントオブジェクト遅延スタブ構造体
+struct EventObjectDelayStub;
+
+// 移動スプライト遅延スタブ構造体
+struct MovementSpriteDelayStub
+{
+    u8 pad00[0x32];           // パディング
+    u16 movementDelayActive;  // 移動遅延アクティブ
+    u16 movementDelay;        // 移動遅延
+};
+
+// 遅延アクションステップ1
+u8 MovementAction_Delay_Step1(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite)
+{
+    if (--sprite->movementDelay == 0)
+    {
+        sprite->movementDelayActive = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DELAY_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_DELAY1_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct EventObjectDelayStub;
+
+// 移動スプライト遅延スタブ構造体
+struct MovementSpriteDelayStub
+{
+    u8 pad00[0x32];
+    u16 movementDelayActive;  // 移動遅延アクティブフラグ
+    u16 movementDelay;        // 移動遅延
+};
+
+// 移動遅延初期化関数
+extern void InitMovementDelay(
+    struct MovementSpriteDelayStub *sprite,
+    u16 delay);
+// 移動遅延ステップ1関数
+extern u8 MovementAction_Delay_Step1(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite);
+
+// 移動アクション：遅延1ステップ0
+u8 MovementAction_Delay1_Step0(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite)
+{
+    InitMovementDelay(sprite, 1);
+    return MovementAction_Delay_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DELAY1_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_DELAY2_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct EventObjectDelayStub;
+
+// 移動スプライト遅延スタブ構造体
+struct MovementSpriteDelayStub
+{
+    u8 pad00[0x32];
+    u16 movementDelayActive;  // 移動遅延アクティブフラグ
+    u16 movementDelay;        // 移動遅延
+};
+
+// 移動遅延初期化関数
+extern void InitMovementDelay(
+    struct MovementSpriteDelayStub *sprite,
+    u16 delay);
+// 移動遅延ステップ1関数
+extern u8 MovementAction_Delay_Step1(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite);
+
+// 移動アクション：遅延2ステップ0
+u8 MovementAction_Delay2_Step0(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite)
+{
+    InitMovementDelay(sprite, 2);
+    return MovementAction_Delay_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DELAY2_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_DELAY4_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct EventObjectDelayStub;
+
+// 移動スプライト遅延スタブ構造体
+struct MovementSpriteDelayStub
+{
+    u8 pad00[0x32];
+    u16 movementDelayActive;  // 移動遅延アクティブフラグ
+    u16 movementDelay;        // 移動遅延
+};
+
+// 移動遅延初期化関数
+extern void InitMovementDelay(
+    struct MovementSpriteDelayStub *sprite,
+    u16 delay);
+// 移動遅延ステップ1関数
+extern u8 MovementAction_Delay_Step1(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite);
+
+// 移動アクション：遅延4ステップ0
+u8 MovementAction_Delay4_Step0(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite)
+{
+    InitMovementDelay(sprite, 4);
+    return MovementAction_Delay_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DELAY4_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_DELAY8_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct EventObjectDelayStub;
+
+// 移動スプライト遅延スタブ構造体
+struct MovementSpriteDelayStub
+{
+    u8 pad00[0x32];
+    u16 movementDelayActive;  // 移動遅延アクティブフラグ
+    u16 movementDelay;        // 移動遅延
+};
+
+// 移動遅延初期化関数
+extern void InitMovementDelay(
+    struct MovementSpriteDelayStub *sprite,
+    u16 delay);
+// 移動遅延ステップ1関数
+extern u8 MovementAction_Delay_Step1(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite);
+
+// 移動アクション：遅延8ステップ0
+u8 MovementAction_Delay8_Step0(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite)
+{
+    InitMovementDelay(sprite, 8);
+    return MovementAction_Delay_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DELAY8_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_DELAY16_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// イベントオブジェクト遅延スタブ構造体
+struct EventObjectDelayStub;
+
+// 移動スプライト遅延スタブ構造体
+struct MovementSpriteDelayStub
+{
+    u8 pad00[0x32];              // パディング
+    u16 movementDelayActive;     // 移動遅延アクティブ
+    u16 movementDelay;           // 移動遅延
+};
+
+// 外部関数宣言
+extern void InitMovementDelay(
+    struct MovementSpriteDelayStub *sprite,
+    u16 delay);
+extern u8 MovementAction_Delay_Step1(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite);
+
+// 遅延16ステップ0
+u8 MovementAction_Delay16_Step0(
+    struct EventObjectDelayStub *eventObject,
+    struct MovementSpriteDelayStub *sprite)
+{
+    InitMovementDelay(sprite, 16);
+    return MovementAction_Delay_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DELAY16_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_DOWN_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// 移動アニメーションを実行
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+// 速歩（下）ステップ1
+extern u8 MovementAction_WalkFastDown_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（下）ステップ0
+u8 MovementAction_WalkFastDown_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // 移動アニメーションを実行
+    do_go_anim(eventObject, sprite, 1, 1);
+    return MovementAction_WalkFastDown_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_DOWN_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// NPCオブジェクトミニステップ（到着時停止）
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（下）ステップ1
+u8 MovementAction_WalkFastDown_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_DOWN_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_UP_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// 移動アニメーションを実行
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+// 速歩（上）ステップ1
+extern u8 MovementAction_WalkFastUp_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（上）ステップ0
+u8 MovementAction_WalkFastUp_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // 移動アニメーションを実行
+    do_go_anim(eventObject, sprite, 2, 1);
+    return MovementAction_WalkFastUp_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_UP_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// NPCオブジェクトミニステップ（到着時停止）
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（上）ステップ1
+u8 MovementAction_WalkFastUp_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_UP_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_LEFT_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// 移動アニメーションを実行
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+// 速歩（左）ステップ1
+extern u8 MovementAction_WalkFastLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（左）ステップ0
+u8 MovementAction_WalkFastLeft_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // 移動アニメーションを実行
+    do_go_anim(eventObject, sprite, 3, 1);
+    return MovementAction_WalkFastLeft_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_LEFT_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// NPCオブジェクトミニステップ（到着時停止）
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（左）ステップ1
+u8 MovementAction_WalkFastLeft_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_LEFT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_RIGHT_STEP0)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// 移動アニメーションを実行
+extern void do_go_anim(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite,
+    u8 direction,
+    u8 animType);
+// 速歩（右）ステップ1
+extern u8 MovementAction_WalkFastRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（右）ステップ0
+u8 MovementAction_WalkFastRight_Step0(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // 移動アニメーションを実行
+    do_go_anim(eventObject, sprite, 4, 1);
+    return MovementAction_WalkFastRight_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FAST_RIGHT_STEP1)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト歩行用スタブ構造体
+struct EventObjectWalkStub
+{
+    u8 flags;  // フラグ
+};
+
+// スプライト歩行用スタブ構造体
+struct SpriteWalkStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 flags;  // フラグ
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+};
+
+
+// NPCオブジェクトミニステップ（到着時停止）
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite);
+
+// 速歩（右）ステップ1
+u8 MovementAction_WalkFastRight_Step1(
+    struct EventObjectWalkStub *eventObject,
+    struct SpriteWalkStub *sprite)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(eventObject, sprite))
+    {
+        sprite->actionFuncId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FAST_RIGHT_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_INIT_MOVE_IN_PLACE)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+// その場移動用スプライトスタブ構造体
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];  // パディング
+    u8 field2C_0_5:6;  // フィールド2C_0_5
+    u8 flag2C6:1;  // フラグ2C6
+    u8 flag2C7:1;  // フラグ2C7
+    u8 pad2D[5];  // パディング
+    s16 actionFuncId;  // アクション関数ID
+    u16 movementDelay;  // 移動遅延
+};
+
+// イベントオブジェクトの方向を設定
+extern void SetEventObjectDirection(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    u8 direction);
+// NPCにループアニメーションを適用
+extern void npc_apply_anim_looping(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 animNum);
+
+// その場移動を初期化
+void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration)
+{
+    // イベントオブジェクトの方向を設定
+    SetEventObjectDirection(eventObject, direction);
+    // NPCにループアニメーションを適用
+    npc_apply_anim_looping(eventObject, sprite, animNum);
+    sprite->flag2C6 = 0;
+    sprite->actionFuncId = 1;
+    sprite->movementDelay = duration;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_INIT_MOVE_IN_PLACE */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_STEP1)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    if (--sprite->movementDelay == 0)
+    {
+        sprite->actionFuncId = 2;
+        sprite->flag2C6 = 1;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_STEP1)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceSlow_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    if (sprite->movementDelay & 1)
+        sprite->field2C_0_5++;
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_STEP1 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_DOWN_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlaceSlow_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceSlowDown_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(1);
+    InitMoveInPlace(eventObject, sprite, 1, animNum, 32);
+    return MovementAction_WalkInPlaceSlow_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_UP_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlaceSlow_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceSlowUp_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(2);
+    InitMoveInPlace(eventObject, sprite, 2, animNum, 32);
+    return MovementAction_WalkInPlaceSlow_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_LEFT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlaceSlow_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceSlowLeft_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(3);
+    InitMoveInPlace(eventObject, sprite, 3, animNum, 32);
+    return MovementAction_WalkInPlaceSlow_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlaceSlow_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceSlowRight_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(4);
+    InitMoveInPlace(eventObject, sprite, 4, animNum, 32);
+    return MovementAction_WalkInPlaceSlow_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_SLOW_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_DOWN_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceNormalDown_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(1);
+    InitMoveInPlace(eventObject, sprite, 1, animNum, 16);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_UP_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceNormalUp_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(2);
+    InitMoveInPlace(eventObject, sprite, 2, animNum, 16);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_LEFT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceNormalLeft_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(3);
+    InitMoveInPlace(eventObject, sprite, 3, animNum, 16);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceNormalRight_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionAnimNum(4);
+    InitMoveInPlace(eventObject, sprite, 4, animNum, 16);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_NORMAL_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_DOWN_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFastAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastDown_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFastAnimNum(1);
+    InitMoveInPlace(eventObject, sprite, 1, animNum, 8);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_UP_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFastAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastUp_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFastAnimNum(2);
+    InitMoveInPlace(eventObject, sprite, 2, animNum, 8);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_LEFT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFastAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastLeft_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFastAnimNum(3);
+    InitMoveInPlace(eventObject, sprite, 3, animNum, 8);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFastAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastRight_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFastAnimNum(4);
+    InitMoveInPlace(eventObject, sprite, 4, animNum, 8);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FAST_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_DOWN_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFasterAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastestDown_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFasterAnimNum(1);
+    InitMoveInPlace(eventObject, sprite, 1, animNum, 4);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_DOWN_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_UP_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFasterAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastestUp_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFasterAnimNum(2);
+    InitMoveInPlace(eventObject, sprite, 2, animNum, 4);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_UP_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_LEFT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFasterAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastestLeft_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFasterAnimNum(3);
+    InitMoveInPlace(eventObject, sprite, 3, animNum, 4);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_LEFT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_RIGHT_STEP0)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+struct EventObjectWalkInPlaceStub;
+
+struct SpriteWalkInPlaceStub
+{
+    u8 pad00[0x2C];
+    u8 field2C_0_5:6;
+    u8 flag2C6:1;
+    u8 flag2C7:1;
+    u8 pad2D[5];
+    s16 actionFuncId;
+    u16 movementDelay;
+};
+
+extern u8 GetMoveDirectionFasterAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite,
+    u8 direction,
+    u8 animNum,
+    u16 duration);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite);
+
+u8 MovementAction_WalkInPlaceFastestRight_Step0(
+    struct EventObjectWalkInPlaceStub *eventObject,
+    struct SpriteWalkInPlaceStub *sprite)
+{
+    u8 animNum;
+
+    animNum = GetMoveDirectionFasterAnimNum(4);
+    InitMoveInPlace(eventObject, sprite, 4, animNum, 4);
+    return MovementAction_WalkInPlace_Step1(eventObject, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_IN_PLACE_FASTEST_RIGHT_STEP0 */
+#if defined(EVENT_OBJECT_MOVEMENT_RIDE_WATER_CURRENT)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// 水流に乗る用オブジェクト構造体
+struct RideWaterCurrentObject
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 移動アニメーションを実行
+extern void do_go_anim(void *sprite, struct RideWaterCurrentObject *object, u8 direction, u8 speed);
+// NPCオブジェクトミニステップ（到着時停止）
+extern u8 npc_obj_ministep_stop_on_arrival(void *sprite, struct RideWaterCurrentObject *object);
+
+// 水流に乗る（下）ステップ1
+u8 MovementAction_RideWaterCurrentDown_Step1(void *sprite, struct RideWaterCurrentObject *object);
+// 水流に乗る（上）ステップ1
+u8 MovementAction_RideWaterCurrentUp_Step1(void *sprite, struct RideWaterCurrentObject *object);
+// 水流に乗る（左）ステップ1
+u8 MovementAction_RideWaterCurrentLeft_Step1(void *sprite, struct RideWaterCurrentObject *object);
+// 水流に乗る（右）ステップ1
+u8 MovementAction_RideWaterCurrentRight_Step1(void *sprite, struct RideWaterCurrentObject *object);
+
+// 水流に乗る（下）ステップ0
+u8 MovementAction_RideWaterCurrentDown_Step0(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 1, 2);
+    return MovementAction_RideWaterCurrentDown_Step1(sprite, object);
+}
+
+// 水流に乗る（下）ステップ1
+u8 MovementAction_RideWaterCurrentDown_Step1(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// 水流に乗る（上）ステップ0
+u8 MovementAction_RideWaterCurrentUp_Step0(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 2, 2);
+    return MovementAction_RideWaterCurrentUp_Step1(sprite, object);
+}
+
+// 水流に乗る（上）ステップ1
+u8 MovementAction_RideWaterCurrentUp_Step1(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// 水流に乗る（左）ステップ0
+u8 MovementAction_RideWaterCurrentLeft_Step0(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 3, 2);
+    return MovementAction_RideWaterCurrentLeft_Step1(sprite, object);
+}
+
+// 水流に乗る（左）ステップ1
+u8 MovementAction_RideWaterCurrentLeft_Step1(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// 水流に乗る（右）ステップ0
+u8 MovementAction_RideWaterCurrentRight_Step0(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 4, 2);
+    return MovementAction_RideWaterCurrentRight_Step1(sprite, object);
+}
+
+// 水流に乗る（右）ステップ1
+u8 MovementAction_RideWaterCurrentRight_Step1(void *sprite, struct RideWaterCurrentObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_RIDE_WATER_CURRENT */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_FASTEST)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct WalkFastestObject
+{
+    u8 filler[0x32];
+    u16 movementActionId;
+};
+
+extern void do_go_anim(void *sprite, struct WalkFastestObject *object, u8 direction, u8 speed);
+extern u8 npc_obj_ministep_stop_on_arrival(void *sprite, struct WalkFastestObject *object);
+
+u8 MovementAction_WalkFastestDown_Step1(void *sprite, struct WalkFastestObject *object);
+u8 MovementAction_WalkFastestUp_Step1(void *sprite, struct WalkFastestObject *object);
+u8 MovementAction_WalkFastestLeft_Step1(void *sprite, struct WalkFastestObject *object);
+u8 MovementAction_WalkFastestRight_Step1(void *sprite, struct WalkFastestObject *object);
+
+u8 MovementAction_WalkFastestDown_Step0(void *sprite, struct WalkFastestObject *object)
+{
+    do_go_anim(sprite, object, 1, 3);
+    return MovementAction_WalkFastestDown_Step1(sprite, object);
+}
+
+u8 MovementAction_WalkFastestDown_Step1(void *sprite, struct WalkFastestObject *object)
+{
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+u8 MovementAction_WalkFastestUp_Step0(void *sprite, struct WalkFastestObject *object)
+{
+    do_go_anim(sprite, object, 2, 3);
+    return MovementAction_WalkFastestUp_Step1(sprite, object);
+}
+
+u8 MovementAction_WalkFastestUp_Step1(void *sprite, struct WalkFastestObject *object)
+{
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+u8 MovementAction_WalkFastestLeft_Step0(void *sprite, struct WalkFastestObject *object)
+{
+    do_go_anim(sprite, object, 3, 3);
+    return MovementAction_WalkFastestLeft_Step1(sprite, object);
+}
+
+u8 MovementAction_WalkFastestLeft_Step1(void *sprite, struct WalkFastestObject *object)
+{
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+u8 MovementAction_WalkFastestRight_Step0(void *sprite, struct WalkFastestObject *object)
+{
+    do_go_anim(sprite, object, 4, 3);
+    return MovementAction_WalkFastestRight_Step1(sprite, object);
+}
+
+u8 MovementAction_WalkFastestRight_Step1(void *sprite, struct WalkFastestObject *object)
+{
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_FASTEST */
+#if defined(EVENT_OBJECT_MOVEMENT_SLIDE)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// スライド用オブジェクト構造体
+struct SlideObject
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 移動アニメーションを実行
+extern void do_go_anim(void *sprite, struct SlideObject *object, u8 direction, u8 speed);
+// NPCオブジェクトミニステップ（到着時停止）
+extern u8 npc_obj_ministep_stop_on_arrival(void *sprite, struct SlideObject *object);
+
+// スライド（下）ステップ1
+u8 MovementAction_SlideDown_Step1(void *sprite, struct SlideObject *object);
+// スライド（上）ステップ1
+u8 MovementAction_SlideUp_Step1(void *sprite, struct SlideObject *object);
+// スライド（左）ステップ1
+u8 MovementAction_SlideLeft_Step1(void *sprite, struct SlideObject *object);
+// スライド（右）ステップ1
+u8 MovementAction_SlideRight_Step1(void *sprite, struct SlideObject *object);
+
+// スライド（下）ステップ0
+u8 MovementAction_SlideDown_Step0(void *sprite, struct SlideObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 1, 4);
+    return MovementAction_SlideDown_Step1(sprite, object);
+}
+
+// スライド（下）ステップ1
+u8 MovementAction_SlideDown_Step1(void *sprite, struct SlideObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// スライド（上）ステップ0
+u8 MovementAction_SlideUp_Step0(void *sprite, struct SlideObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 2, 4);
+    return MovementAction_SlideUp_Step1(sprite, object);
+}
+
+// スライド（上）ステップ1
+u8 MovementAction_SlideUp_Step1(void *sprite, struct SlideObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// スライド（左）ステップ0
+u8 MovementAction_SlideLeft_Step0(void *sprite, struct SlideObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 3, 4);
+    return MovementAction_SlideLeft_Step1(sprite, object);
+}
+
+// スライド（左）ステップ1
+u8 MovementAction_SlideLeft_Step1(void *sprite, struct SlideObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// スライド（右）ステップ0
+u8 MovementAction_SlideRight_Step0(void *sprite, struct SlideObject *object)
+{
+    // 移動アニメーションを実行
+    do_go_anim(sprite, object, 4, 4);
+    return MovementAction_SlideRight_Step1(sprite, object);
+}
+
+// スライド（右）ステップ1
+u8 MovementAction_SlideRight_Step1(void *sprite, struct SlideObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SLIDE */
+#if defined(EVENT_OBJECT_MOVEMENT_PLAYER_RUN)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// プレイヤー走行用オブジェクト構造体
+struct PlayerRunObject
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 走行アニメーションを開始
+extern void StartRunningAnim(void *sprite, struct PlayerRunObject *object, u8 direction);
+// NPCオブジェクトミニステップ（到着時停止）
+extern u8 npc_obj_ministep_stop_on_arrival(void *sprite, struct PlayerRunObject *object);
+
+// プレイヤー走行（下）ステップ1
+u8 MovementAction_PlayerRunDown_Step1(void *sprite, struct PlayerRunObject *object);
+// プレイヤー走行（上）ステップ1
+u8 MovementAction_PlayerRunUp_Step1(void *sprite, struct PlayerRunObject *object);
+// プレイヤー走行（左）ステップ1
+u8 MovementAction_PlayerRunLeft_Step1(void *sprite, struct PlayerRunObject *object);
+// プレイヤー走行（右）ステップ1
+u8 MovementAction_PlayerRunRight_Step1(void *sprite, struct PlayerRunObject *object);
+
+// プレイヤー走行（下）ステップ0
+u8 MovementAction_PlayerRunDown_Step0(void *sprite, struct PlayerRunObject *object)
+{
+    // 走行アニメーションを開始
+    StartRunningAnim(sprite, object, 1);
+    return MovementAction_PlayerRunDown_Step1(sprite, object);
+}
+
+// プレイヤー走行（下）ステップ1
+u8 MovementAction_PlayerRunDown_Step1(void *sprite, struct PlayerRunObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// プレイヤー走行（上）ステップ0
+u8 MovementAction_PlayerRunUp_Step0(void *sprite, struct PlayerRunObject *object)
+{
+    // 走行アニメーションを開始
+    StartRunningAnim(sprite, object, 2);
+    return MovementAction_PlayerRunUp_Step1(sprite, object);
+}
+
+// プレイヤー走行（上）ステップ1
+u8 MovementAction_PlayerRunUp_Step1(void *sprite, struct PlayerRunObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// プレイヤー走行（左）ステップ0
+u8 MovementAction_PlayerRunLeft_Step0(void *sprite, struct PlayerRunObject *object)
+{
+    // 走行アニメーションを開始
+    StartRunningAnim(sprite, object, 3);
+    return MovementAction_PlayerRunLeft_Step1(sprite, object);
+}
+
+// プレイヤー走行（左）ステップ1
+u8 MovementAction_PlayerRunLeft_Step1(void *sprite, struct PlayerRunObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+
+// プレイヤー走行（右）ステップ0
+u8 MovementAction_PlayerRunRight_Step0(void *sprite, struct PlayerRunObject *object)
+{
+    // 走行アニメーションを開始
+    StartRunningAnim(sprite, object, 4);
+    return MovementAction_PlayerRunRight_Step1(sprite, object);
+}
+
+// プレイヤー走行（右）ステップ1
+u8 MovementAction_PlayerRunRight_Step1(void *sprite, struct PlayerRunObject *object)
+{
+    // NPCオブジェクトミニステップ（到着時停止）
+    if (npc_obj_ministep_stop_on_arrival(sprite, object))
+    {
+        object->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_PLAYER_RUN */
+#if defined(EVENT_OBJECT_MOVEMENT_START_SPRITE_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// スプライトアニメーション開始用オブジェクト構造体
+struct StartSpriteAnimObject
+{
+    u8 filler[0x18];  // フィラー
+    u8 direction;  // 方向
+};
+
+// スプライトアニメーション開始用スプライト構造体
+struct StartSpriteAnimSprite
+{
+    u8 filler[0x2A];  // フィラー
+    u8 animNum;  // アニメーション番号
+    u8 filler2[7];  // フィラー2
+    u16 movementActionId;  // 移動アクションID
+};
+
+// スプライトアニメーションを設定して開始
+extern void SetAndStartSpriteAnim(struct StartSpriteAnimSprite *sprite, u8 animNum, u8 animCmdIndex);
+// イベントオブジェクトの方向を設定
+extern void SetEventObjectDirection(struct StartSpriteAnimObject *object, u8 direction);
+// スプライトアニメーションが終了したかどうかをチェック
+extern u8 SpriteAnimEnded(struct StartSpriteAnimSprite *sprite);
+
+// 指定方向でスプライトアニメーションを開始
+void StartSpriteAnimInDirection(
+    struct StartSpriteAnimObject *object,
+    struct StartSpriteAnimSprite *sprite,
+    u8 direction,
+    u8 animNum)
+{
+    // スプライトアニメーションを設定して開始
+    SetAndStartSpriteAnim(sprite, animNum, 0);
+    // イベントオブジェクトの方向を設定
+    SetEventObjectDirection(object, direction);
+    sprite->movementActionId = 1;
+}
+
+// 指定方向でアニメーションを開始（ステップ0）
+u8 MovementAction_StartAnimInDirection_Step0(
+    struct StartSpriteAnimObject *object,
+    struct StartSpriteAnimSprite *sprite)
+{
+    // 指定方向でスプライトアニメーションを開始
+    StartSpriteAnimInDirection(object, sprite, object->direction >> 4, sprite->animNum);
+    return 0;
+}
+
+// スプライトアニメーション待機
+u8 MovementAction_WaitSpriteAnim(
+    struct StartSpriteAnimObject *object,
+    struct StartSpriteAnimSprite *sprite)
+{
+    // スプライトアニメーションが終了したかどうかをチェック
+    if (SpriteAnimEnded(sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_START_SPRITE_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP_SPECIAL)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 特殊ジャンプ用オブジェクト構造体
+struct JumpSpecialObject
+{
+    u32 active:1;  // アクティブ
+    u32 singleMovementActive:1;  // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;  // 移動時に地面エフェクトをトリガー
+    u32 triggerGroundEffectsOnStop:1;  // 停止時に地面エフェクトをトリガー
+    u32 disableCoveringGroundEffects:1;  // 地面エフェクトを無効化
+    u32 landingJump:1;  // 着地ジャンプ
+    u32 heldMovementActive:1;  // 保持移動アクティブ
+    u32 heldMovementFinished:1;  // 保持移動完了
+};
+
+// 特殊ジャンプ用スプライト構造体
+struct JumpSpecialSprite
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// ジャンプを初期化
+extern void InitJump(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite,
+    u8 direction,
+    u8 jumpType,
+    u8 unknown);
+// 特殊ジャンプ方向のアニメーション番号を取得
+extern u8 GetJumpSpecialDirectionAnimNum(u8 direction);
+// スプライトアニメーションを開始
+extern void StartSpriteAnim(struct JumpSpecialSprite *sprite, u8 animNum);
+// 特殊ジャンプアニメーションを実行
+extern u8 DoJumpSpecialAnim(struct JumpSpecialObject *object, struct JumpSpecialSprite *sprite);
+
+// 特殊ジャンプ（下）ステップ1
+u8 MovementAction_JumpSpecialDown_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite);
+// 特殊ジャンプ（上）ステップ1
+u8 MovementAction_JumpSpecialUp_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite);
+// 特殊ジャンプ（左）ステップ1
+u8 MovementAction_JumpSpecialLeft_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite);
+// 特殊ジャンプ（右）ステップ1
+u8 MovementAction_JumpSpecialRight_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite);
+
+// 特殊ジャンプを初期化
+void InitJumpSpecial(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite,
+    u8 direction)
+{
+    // ジャンプを初期化
+    InitJump(object, sprite, direction, 1, 0);
+    // スプライトアニメーションを開始
+    StartSpriteAnim(sprite, GetJumpSpecialDirectionAnimNum(direction));
+}
+
+// 特殊ジャンプ（下）ステップ0
+u8 MovementAction_JumpSpecialDown_Step0(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプを初期化
+    InitJumpSpecial(object, sprite, 1);
+    return MovementAction_JumpSpecialDown_Step1(object, sprite);
+}
+
+// 特殊ジャンプ（下）ステップ1
+u8 MovementAction_JumpSpecialDown_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプアニメーションを実行
+    if (DoJumpSpecialAnim(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        object->landingJump = 0;
+        return 1;
+    }
+    return 0;
+}
+
+// 特殊ジャンプ（上）ステップ0
+u8 MovementAction_JumpSpecialUp_Step0(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプを初期化
+    InitJumpSpecial(object, sprite, 2);
+    return MovementAction_JumpSpecialUp_Step1(object, sprite);
+}
+
+// 特殊ジャンプ（上）ステップ1
+u8 MovementAction_JumpSpecialUp_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプアニメーションを実行
+    if (DoJumpSpecialAnim(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        object->landingJump = 0;
+        return 1;
+    }
+    return 0;
+}
+
+// 特殊ジャンプ（左）ステップ0
+u8 MovementAction_JumpSpecialLeft_Step0(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプを初期化
+    InitJumpSpecial(object, sprite, 3);
+    return MovementAction_JumpSpecialLeft_Step1(object, sprite);
+}
+
+// 特殊ジャンプ（左）ステップ1
+u8 MovementAction_JumpSpecialLeft_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプアニメーションを実行
+    if (DoJumpSpecialAnim(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        object->landingJump = 0;
+        return 1;
+    }
+    return 0;
+}
+
+// 特殊ジャンプ（右）ステップ0
+u8 MovementAction_JumpSpecialRight_Step0(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプを初期化
+    InitJumpSpecial(object, sprite, 4);
+    return MovementAction_JumpSpecialRight_Step1(object, sprite);
+}
+
+// 特殊ジャンプ（右）ステップ1
+u8 MovementAction_JumpSpecialRight_Step1(
+    struct JumpSpecialObject *object,
+    struct JumpSpecialSprite *sprite)
+{
+    // 特殊ジャンプアニメーションを実行
+    if (DoJumpSpecialAnim(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        object->landingJump = 0;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP_SPECIAL */
+#if defined(EVENT_OBJECT_MOVEMENT_FACE_PLAYER_LOCK)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// 向き座標構造体
+struct FaceCoords
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// 向きオブジェクト構造体
+struct FaceObject
+{
+    u32 active:1;                              // アクティブ
+    u32 singleMovementActive:1;                // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;           // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;           // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;         // 覆い地面エフェクト無効
+    u32 landingJump:1;                          // 着地ジャンプ
+    u32 heldMovementActive:1;                   // 保持移動アクティブ
+    u32 heldMovementFinished:1;                 // 保持移動完了
+
+    u32 frozen:1;                               // 凍結
+    u32 facingDirectionLocked:1;               // 向きロック
+    u32 disableAnim:1;                          // アニメーション無効
+    u32 enableAnim:1;                           // アニメーション有効
+    u32 inanimate:1;                            // 無生命
+    u32 invisible:1;                            // 不可視
+    u32 offScreen:1;                            // 画面外
+    u32 trackedByCamera:1;                      // カメラ追跡
+
+    u32 isPlayer:1;                             // プレイヤー
+    u32 hasReflection:1;                        // 反射あり
+    u32 inShortGrass:1;                         // 短草中
+    u32 inShallowFlowingWater:1;                // 浅い流水中
+    u32 inSandPile:1;                           // 砂山中
+    u32 inHotSprings:1;                         // 温泉中
+    u32 hasShadow:1;                            // 影あり
+    u32 spriteAnimPausedBackup:1;               // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u32 fillerFlags:7;                          // フィラーフラグ
+
+    u8 filler[12];                              // フィラー
+    struct FaceCoords currentCoords;             // 現在の座標
+    u8 filler2[16];                             // フィラー2
+};
+
+// 向きスプライト構造体
+struct FaceSprite
+{
+    u8 filler[0x32];       // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 外部変数宣言
+extern struct FaceObject gObjectEvents[];
+
+// 外部関数宣言
+extern u8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId);
+extern u8 GetDirectionToFace(s16 x1, s16 y1, s16 x2, s16 y2);
+extern u8 GetOppositeDirection(u8 direction);
+extern void FaceDirection(struct FaceObject *object, struct FaceSprite *sprite, u8 direction);
+
+// プレイヤーを向くステップ0
+u8 MovementAction_FacePlayer_Step0(struct FaceObject *object, struct FaceSprite *sprite)
+{
+    u8 playerObjectId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(0xFF, 0, 0, &playerObjectId))
+    {
+        FaceDirection(
+            object,
+            sprite,
+            GetDirectionToFace(
+                object->currentCoords.x,
+                object->currentCoords.y,
+                gObjectEvents[playerObjectId].currentCoords.x,
+                gObjectEvents[playerObjectId].currentCoords.y));
+    }
+
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// プレイヤーに背を向けるステップ0
+u8 MovementAction_FaceAwayPlayer_Step0(struct FaceObject *object, struct FaceSprite *sprite)
+{
+    u8 playerObjectId;
+
+    if (!TryGetEventObjectIdByLocalIdAndMap(0xFF, 0, 0, &playerObjectId))
+    {
+        FaceDirection(
+            object,
+            sprite,
+            GetOppositeDirection(
+                GetDirectionToFace(
+                    object->currentCoords.x,
+                    object->currentCoords.y,
+                    gObjectEvents[playerObjectId].currentCoords.x,
+                    gObjectEvents[playerObjectId].currentCoords.y)));
+    }
+
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// 向きをロックするステップ0
+u8 MovementAction_LockFacingDirection_Step0(struct FaceObject *object, struct FaceSprite *sprite)
+{
+    object->facingDirectionLocked = 1;
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// 向きをアンロックするステップ0
+u8 MovementAction_UnlockFacingDirection_Step0(struct FaceObject *object, struct FaceSprite *sprite)
+{
+    object->facingDirectionLocked = 0;
+    sprite->movementActionId = 1;
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FACE_PLAYER_LOCK */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP_REGULAR)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 通常ジャンプ用オブジェクト構造体
+struct JumpRegularObject
+{
+    u32 active:1;  // アクティブ
+    u32 singleMovementActive:1;  // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;  // 移動時に地面エフェクトをトリガー
+    u32 triggerGroundEffectsOnStop:1;  // 停止時に地面エフェクトをトリガー
+    u32 disableCoveringGroundEffects:1;  // 地面エフェクトを無効化
+    u32 landingJump:1;  // 着地ジャンプ
+    u32 heldMovementActive:1;  // 保持移動アクティブ
+    u32 heldMovementFinished:1;  // 保持移動完了
+
+    u32 frozen:1;  // 凍結
+    u32 facingDirectionLocked:1;  // 向き固定
+    u32 disableAnim:1;  // アニメーション無効化
+    u32 enableAnim:1;  // アニメーション有効化
+    u32 inanimate:1;  // 無生物
+    u32 invisible:1;  // 不可視
+    u32 offScreen:1;  // 画面外
+    u32 trackedByCamera:1;  // カメラ追跡
+
+    u32 isPlayer:1;  // プレイヤー
+    u32 hasReflection:1;  // 反射あり
+    u32 inShortGrass:1;  // 短い草の中
+    u32 inShallowFlowingWater:1;  // 浅い流れる水の中
+    u32 inSandPile:1;  // 砂の山の中
+    u32 inHotSprings:1;  // 温泉の中
+    u32 hasShadow:1;  // 影あり
+    u32 spriteAnimPausedBackup:1;  // スプライトアニメーション一時停止バックアップ
+};
+
+// 通常ジャンプ用スプライト構造体
+struct JumpRegularSprite
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 影を表示（場合による）
+extern void maybe_shadow_1(
+    struct JumpRegularObject *object,
+    struct JumpRegularSprite *sprite,
+    u8 direction,
+    u8 distance,
+    u8 jumpType);
+// ジャンプアニメーションを実行
+extern u8 DoJumpAnim(
+    struct JumpRegularObject *object,
+    struct JumpRegularSprite *sprite);
+
+// 下にジャンプ（ステップ1）
+u8 MovementAction_JumpDown_Step1(struct JumpRegularObject *, struct JumpRegularSprite *);
+// 上にジャンプ（ステップ1）
+u8 MovementAction_JumpUp_Step1(struct JumpRegularObject *, struct JumpRegularSprite *);
+// 左にジャンプ（ステップ1）
+u8 MovementAction_JumpLeft_Step1(struct JumpRegularObject *, struct JumpRegularSprite *);
+// 右にジャンプ（ステップ1）
+u8 MovementAction_JumpRight_Step1(struct JumpRegularObject *, struct JumpRegularSprite *);
+
+// 下にジャンプ（ステップ0）
+u8 MovementAction_JumpDown_Step0(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 1, 1, 2);
+    return MovementAction_JumpDown_Step1(object, sprite);
+}
+
+// 下にジャンプ（ステップ1）
+u8 MovementAction_JumpDown_Step1(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// 上にジャンプ（ステップ0）
+u8 MovementAction_JumpUp_Step0(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 2, 1, 2);
+    return MovementAction_JumpUp_Step1(object, sprite);
+}
+
+// 上にジャンプ（ステップ1）
+u8 MovementAction_JumpUp_Step1(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// 左にジャンプ（ステップ0）
+u8 MovementAction_JumpLeft_Step0(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 3, 1, 2);
+    return MovementAction_JumpLeft_Step1(object, sprite);
+}
+
+// 左にジャンプ（ステップ1）
+u8 MovementAction_JumpLeft_Step1(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// 右にジャンプ（ステップ0）
+u8 MovementAction_JumpRight_Step0(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 4, 1, 2);
+    return MovementAction_JumpRight_Step1(object, sprite);
+}
+
+// 右にジャンプ（ステップ1）
+u8 MovementAction_JumpRight_Step1(struct JumpRegularObject *object, struct JumpRegularSprite *sprite)
+{
+    // ジャンプアニメーションを実行
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP_REGULAR */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP_IN_PLACE)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// その場ジャンプオブジェクト構造体
+struct JumpInPlaceObject
+{
+    u32 active:1;                         // アクティブ
+    u32 singleMovementActive:1;           // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;    // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;     // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;   // 地面エフェクト無効
+    u32 landingJump:1;                    // 着地ジャンプ
+    u32 heldMovementActive:1;             // ホールド移動アクティブ
+    u32 heldMovementFinished:1;           // ホールド移動完了
+
+    u32 frozen:1;                         // 凍結
+    u32 facingDirectionLocked:1;          // 向きロック
+    u32 disableAnim:1;                    // アニメーション無効
+    u32 enableAnim:1;                     // アニメーション有効
+    u32 inanimate:1;                      // 無生物
+    u32 invisible:1;                      // 不可視
+    u32 offScreen:1;                      // 画面外
+    u32 trackedByCamera:1;                 // カメラ追跡
+
+    u32 isPlayer:1;                       // プレイヤー
+    u32 hasReflection:1;                  // 反射あり
+    u32 inShortGrass:1;                   // 短い草の中
+    u32 inShallowFlowingWater:1;          // 浅い流れる水の中
+    u32 inSandPile:1;                     // 砂の中
+    u32 inHotSprings:1;                   // 温泉の中
+    u32 hasShadow:1;                      // 影あり
+    u32 spriteAnimPausedBackup:1;         // スプライトアニメーション一時停止バックアップ
+};
+
+// その場ジャンプスプライト構造体
+struct JumpInPlaceSprite
+{
+    u8 filler[0x32];          // フィラー
+    u16 movementActionId;     // 移動アクションID
+};
+
+// 影描画関数
+extern void maybe_shadow_1(
+    struct JumpInPlaceObject *object,
+    struct JumpInPlaceSprite *sprite,
+    u8 direction,
+    u8 distance,
+    u8 jumpType);
+// ジャンプアニメーション実行関数
+extern u8 DoJumpAnim(
+    struct JumpInPlaceObject *object,
+    struct JumpInPlaceSprite *sprite);
+
+// その場ジャンプステップ1関数宣言
+u8 MovementAction_JumpInPlaceDown_Step1(struct JumpInPlaceObject *, struct JumpInPlaceSprite *);
+u8 MovementAction_JumpInPlaceUp_Step1(struct JumpInPlaceObject *, struct JumpInPlaceSprite *);
+u8 MovementAction_JumpInPlaceLeft_Step1(struct JumpInPlaceObject *, struct JumpInPlaceSprite *);
+u8 MovementAction_JumpInPlaceRight_Step1(struct JumpInPlaceObject *, struct JumpInPlaceSprite *);
+
+// 移動アクション：その場ジャンプ下ステップ0
+u8 MovementAction_JumpInPlaceDown_Step0(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    maybe_shadow_1(object, sprite, 1, 0, 0);
+    return MovementAction_JumpInPlaceDown_Step1(object, sprite);
+}
+
+// 移動アクション：その場ジャンプ下ステップ1
+u8 MovementAction_JumpInPlaceDown_Step1(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// 移動アクション：その場ジャンプ上ステップ0
+u8 MovementAction_JumpInPlaceUp_Step0(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    maybe_shadow_1(object, sprite, 2, 0, 0);
+    return MovementAction_JumpInPlaceUp_Step1(object, sprite);
+}
+
+// 移動アクション：その場ジャンプ上ステップ1
+u8 MovementAction_JumpInPlaceUp_Step1(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// 移動アクション：その場ジャンプ左ステップ0
+u8 MovementAction_JumpInPlaceLeft_Step0(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    maybe_shadow_1(object, sprite, 3, 0, 0);
+    return MovementAction_JumpInPlaceLeft_Step1(object, sprite);
+}
+
+// 移動アクション：その場ジャンプ左ステップ1
+u8 MovementAction_JumpInPlaceLeft_Step1(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// 移動アクション：その場ジャンプ右ステップ0
+u8 MovementAction_JumpInPlaceRight_Step0(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    maybe_shadow_1(object, sprite, 4, 0, 0);
+    return MovementAction_JumpInPlaceRight_Step1(object, sprite);
+}
+
+// 移動アクション：その場ジャンプ右ステップ1
+u8 MovementAction_JumpInPlaceRight_Step1(struct JumpInPlaceObject *object, struct JumpInPlaceSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP_IN_PLACE */
+#if defined(EVENT_OBJECT_MOVEMENT_JUMP_IN_PLACE_ALTERNATING)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// その場ジャンプ（交互方向）用オブジェクト構造体
+struct JumpInPlaceAlternatingObject
+{
+    u32 active:1;  // アクティブ
+    u32 singleMovementActive:1;  // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;  // 移動時に地面エフェクトをトリガー
+    u32 triggerGroundEffectsOnStop:1;  // 停止時に地面エフェクトをトリガー
+    u32 disableCoveringGroundEffects:1;  // 地面エフェクトを無効化
+    u32 landingJump:1;  // 着地ジャンプ
+    u32 heldMovementActive:1;  // 保持移動アクティブ
+    u32 heldMovementFinished:1;  // 保持移動完了
+
+    u32 frozen:1;  // 凍結
+    u32 facingDirectionLocked:1;  // 向き固定
+    u32 disableAnim:1;  // アニメーション無効化
+    u32 enableAnim:1;  // アニメーション有効化
+    u32 inanimate:1;  // 無生物
+    u32 invisible:1;  // 不可視
+    u32 offScreen:1;  // 画面外
+    u32 trackedByCamera:1;  // カメラ追跡
+
+    u32 isPlayer:1;  // プレイヤー
+    u32 hasReflection:1;  // 反射あり
+    u32 inShortGrass:1;  // 短い草の中
+    u32 inShallowFlowingWater:1;  // 浅い流れる水の中
+    u32 inSandPile:1;  // 砂の山の中
+    u32 inHotSprings:1;  // 温泉の中
+    u32 hasShadow:1;  // 影あり
+    u32 spriteAnimPausedBackup:1;  // スプライトアニメーション一時停止バックアップ
+};
+
+// その場ジャンプ（交互方向）用スプライト構造体
+struct JumpInPlaceAlternatingSprite
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 影を表示（場合による）
+extern void maybe_shadow_1(
+    struct JumpInPlaceAlternatingObject *object,
+    struct JumpInPlaceAlternatingSprite *sprite,
+    u8 direction,
+    u8 distance,
+    u8 jumpType);
+// その場ジャンプアニメーションを実行
+extern u8 DoJumpInPlaceAnim(
+    struct JumpInPlaceAlternatingObject *object,
+    struct JumpInPlaceAlternatingSprite *sprite);
+
+// その場ジャンプ（下→上）ステップ1
+u8 MovementAction_JumpInPlaceDownUp_Step1(struct JumpInPlaceAlternatingObject *, struct JumpInPlaceAlternatingSprite *);
+// その場ジャンプ（上→下）ステップ1
+u8 MovementAction_JumpInPlaceUpDown_Step1(struct JumpInPlaceAlternatingObject *, struct JumpInPlaceAlternatingSprite *);
+// その場ジャンプ（左→右）ステップ1
+u8 MovementAction_JumpInPlaceLeftRight_Step1(struct JumpInPlaceAlternatingObject *, struct JumpInPlaceAlternatingSprite *);
+// その場ジャンプ（右→左）ステップ1
+u8 MovementAction_JumpInPlaceRightLeft_Step1(struct JumpInPlaceAlternatingObject *, struct JumpInPlaceAlternatingSprite *);
+
+// その場ジャンプ（下→上）ステップ0
+u8 MovementAction_JumpInPlaceDownUp_Step0(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 1, 0, 2);
+    return MovementAction_JumpInPlaceDownUp_Step1(object, sprite);
+}
+
+// その場ジャンプ（下→上）ステップ1
+u8 MovementAction_JumpInPlaceDownUp_Step1(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // その場ジャンプアニメーションを実行
+    if (DoJumpInPlaceAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// その場ジャンプ（上→下）ステップ0
+u8 MovementAction_JumpInPlaceUpDown_Step0(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 2, 0, 2);
+    return MovementAction_JumpInPlaceUpDown_Step1(object, sprite);
+}
+
+// その場ジャンプ（上→下）ステップ1
+u8 MovementAction_JumpInPlaceUpDown_Step1(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // その場ジャンプアニメーションを実行
+    if (DoJumpInPlaceAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// その場ジャンプ（左→右）ステップ0
+u8 MovementAction_JumpInPlaceLeftRight_Step0(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 3, 0, 2);
+    return MovementAction_JumpInPlaceLeftRight_Step1(object, sprite);
+}
+
+// その場ジャンプ（左→右）ステップ1
+u8 MovementAction_JumpInPlaceLeftRight_Step1(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // その場ジャンプアニメーションを実行
+    if (DoJumpInPlaceAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// その場ジャンプ（右→左）ステップ0
+u8 MovementAction_JumpInPlaceRightLeft_Step0(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // 影を表示（場合による）
+    maybe_shadow_1(object, sprite, 4, 0, 2);
+    return MovementAction_JumpInPlaceRightLeft_Step1(object, sprite);
+}
+
+// その場ジャンプ（右→左）ステップ1
+u8 MovementAction_JumpInPlaceRightLeft_Step1(struct JumpInPlaceAlternatingObject *object, struct JumpInPlaceAlternatingSprite *sprite)
+{
+    // その場ジャンプアニメーションを実行
+    if (DoJumpInPlaceAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_JUMP_IN_PLACE_ALTERNATING */
+#if defined(EVENT_OBJECT_MOVEMENT_FACE_ORIGINAL_SIMPLE_FLAGS)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// シンプル移動オブジェクト構造体
+struct SimpleMovementObject
+{
+    u32 active:1;                              // アクティブ
+    u32 singleMovementActive:1;                // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;           // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;           // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;         // 覆い地面エフェクト無効
+    u32 landingJump:1;                          // 着地ジャンプ
+    u32 heldMovementActive:1;                   // 保持移動アクティブ
+    u32 heldMovementFinished:1;                 // 保持移動完了
+
+    u32 frozen:1;                               // 凍結
+    u32 facingDirectionLocked:1;               // 向きロック
+    u32 disableAnim:1;                          // アニメーション無効
+    u32 enableAnim:1;                           // アニメーション有効
+    u32 inanimate:1;                            // 無生命
+    u32 invisible:1;                            // 不可視
+    u32 offScreen:1;                            // 画面外
+    u32 trackedByCamera:1;                      // カメラ追跡
+
+    u32 isPlayer:1;                             // プレイヤー
+    u32 hasReflection:1;                        // 反射あり
+    u32 inShortGrass:1;                         // 短草中
+    u32 inShallowFlowingWater:1;                // 浅い流水中
+    u32 inSandPile:1;                           // 砂山中
+    u32 inHotSprings:1;                         // 温泉中
+    u32 hasShadow:1;                            // 影あり
+    u32 spriteAnimPausedBackup:1;               // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;        // ジャンプ着地地面エフェクト無効
+    u32 fixedPriority:1;                         // 固定プライオリティ
+    u32 hideReflection:1;                       // 反射非表示
+    u32 fillerFlags:4;                          // フィラーフラグ
+
+    u8 filler[2];                               // フィラー
+    u8 movementType;                            // 移動タイプ
+};
+
+// シンプル移動スプライト構造体
+struct SimpleMovementSprite
+{
+    u8 filler[0x32];       // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 外部変数宣言
+extern const u8 gEventObjectMovementData_084DDA21[];
+
+// 外部関数宣言
+extern void FaceDirection(
+    struct SimpleMovementObject *object,
+    struct SimpleMovementSprite *sprite,
+    u8 direction);
+extern void StartSpriteAnimInDirection(
+    struct SimpleMovementObject *object,
+    struct SimpleMovementSprite *sprite,
+    u8 direction,
+    u8 animNum);
+
+// 元の方向を向くステップ0
+u8 MovementAction_FaceOriginalDirection_Step0(
+    struct SimpleMovementObject *object,
+    struct SimpleMovementSprite *sprite)
+{
+    FaceDirection(object, sprite, gEventObjectMovementData_084DDA21[object->movementType]);
+    return 1;
+}
+
+// ジョーイお姉さんお辞儀ステップ0
+u8 MovementAction_NurseJoyBowDown_Step0(
+    struct SimpleMovementObject *object,
+    struct SimpleMovementSprite *sprite)
+{
+    StartSpriteAnimInDirection(object, sprite, 1, 0x14);
+    return 0;
+}
+
+// ジャンプ着地地面エフェクト有効ステップ0
+u8 MovementAction_EnableJumpLandingGroundEffect_Step0(
+    struct SimpleMovementObject *object,
+    struct SimpleMovementSprite *sprite)
+{
+    object->disableJumpLandingGroundEffect = 0;
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// ジャンプ着地地面エフェクト無効ステップ0
+u8 MovementAction_DisableJumpLandingGroundEffect_Step0(
+    struct SimpleMovementObject *object,
+    struct SimpleMovementSprite *sprite)
+{
+    object->disableJumpLandingGroundEffect = 1;
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// アニメーション無効ステップ0
+u8 MovementAction_DisableAnimation_Step0(
+    struct SimpleMovementObject *object,
+    struct SimpleMovementSprite *sprite)
+{
+    object->inanimate = 1;
+    sprite->movementActionId = 1;
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FACE_ORIGINAL_SIMPLE_FLAGS */
+#if defined(EVENT_OBJECT_MOVEMENT_RESTORE_ANIMATION_VISIBILITY)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// アニメーション復元用オブジェクト構造体
+struct RestoreAnimObject
+{
+    u32 active:1;  // アクティブ
+    u32 singleMovementActive:1;  // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;  // 移動時に地面エフェクトをトリガー
+    u32 triggerGroundEffectsOnStop:1;  // 停止時に地面エフェクトをトリガー
+    u32 disableCoveringGroundEffects:1;  // 地面エフェクトを無効化
+    u32 landingJump:1;  // 着地ジャンプ
+    u32 heldMovementActive:1;  // 保持移動アクティブ
+    u32 heldMovementFinished:1;  // 保持移動完了
+
+    u32 frozen:1;  // 凍結
+    u32 facingDirectionLocked:1;  // 向き固定
+    u32 disableAnim:1;  // アニメーション無効化
+    u32 enableAnim:1;  // アニメーション有効化
+    u32 inanimate:1;  // 無生物
+    u32 invisible:1;  // 不可視
+    u32 offScreen:1;  // 画面外
+    u32 trackedByCamera:1;  // カメラ追跡
+
+    u32 isPlayer:1;  // プレイヤー
+    u32 hasReflection:1;  // 反射あり
+    u32 inShortGrass:1;  // 短い草の中
+    u32 inShallowFlowingWater:1;  // 浅い流れる水の中
+    u32 inSandPile:1;  // 砂の山の中
+    u32 inHotSprings:1;  // 温泉の中
+    u32 hasShadow:1;  // 影あり
+    u32 spriteAnimPausedBackup:1;  // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;  // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;  // ジャンプ着地地面エフェクトを無効化
+    u32 fixedPriority:1;  // 固定優先度
+    u32 hideReflection:1;  // 反射を非表示
+    u32 fillerFlags:4;  // フィラーフラグ
+
+    u8 spriteId;  // スプライトID
+    u8 graphicsId;  // グラフィックID
+};
+
+// アニメーション復元用スプライト構造体
+struct RestoreAnimSprite
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// アニメーション復元用グラフィック情報構造体
+struct RestoreAnimGraphicsInfo
+{
+    u16 tileTag;  // タイルタグ
+    u16 paletteTag;  // パレットタグ
+    u16 reflectionPaletteTag;  // 反射パレットタグ
+    u16 size;  // サイズ
+    s16 width;  // 幅
+    s16 height;  // 高さ
+    u8 paletteSlot:4;  // パレットスロット
+    u8 shadowSize:2;  // 影サイズ
+    u8 inanimate:1;  // 無生物
+    u8 disableReflectionPaletteLoad:1;  // 反射パレット読み込みを無効化
+};
+
+// イベントオブジェクトグラフィック情報を取得
+extern const struct RestoreAnimGraphicsInfo *GetEventObjectGraphicsInfo(u8 graphicsId);
+
+// アニメーション復元（ステップ0）
+u8 MovementAction_RestoreAnimation_Step0(
+    struct RestoreAnimObject *object,
+    struct RestoreAnimSprite *sprite)
+{
+    object->inanimate = GetEventObjectGraphicsInfo(object->graphicsId)->inanimate;
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// 不可視に設定（ステップ0）
+u8 MovementAction_SetInvisible_Step0(
+    struct RestoreAnimObject *object,
+    struct RestoreAnimSprite *sprite)
+{
+    object->invisible = 1;
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// 可視に設定（ステップ0）
+u8 MovementAction_SetVisible_Step0(
+    struct RestoreAnimObject *object,
+    struct RestoreAnimSprite *sprite)
+{
+    object->invisible = 0;
+    sprite->movementActionId = 1;
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_RESTORE_ANIMATION_VISIBILITY */
+#if defined(EVENT_OBJECT_MOVEMENT_EMOTES)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// エモートオブジェクト構造体
+struct EmoteObject
+{
+    u8 filler[0x24];  // フィラー
+};
+
+// エモートスプライト構造体
+struct EmoteSprite
+{
+    u8 filler[0x32];       // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 外部変数宣言
+extern u32 gFieldEffectArguments[];
+
+// 外部関数宣言
+extern void EventObjectGetLocalIdAndMap(
+    struct EmoteObject *object,
+    u32 *localId,
+    u32 *mapNum,
+    u32 *mapGroup);
+extern u32 FieldEffectStart(u8 fieldEffectId);
+
+// 感嘆符エモートステップ0
+u8 MovementAction_EmoteExclamationMark_Step0(
+    struct EmoteObject *object,
+    struct EmoteSprite *sprite)
+{
+    EventObjectGetLocalIdAndMap(
+        object,
+        &gFieldEffectArguments[0],
+        &gFieldEffectArguments[1],
+        &gFieldEffectArguments[2]);
+    FieldEffectStart(0);
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// 疑問符エモートステップ0
+u8 MovementAction_EmoteQuestionMark_Step0(
+    struct EmoteObject *object,
+    struct EmoteSprite *sprite)
+{
+    EventObjectGetLocalIdAndMap(
+        object,
+        &gFieldEffectArguments[0],
+        &gFieldEffectArguments[1],
+        &gFieldEffectArguments[2]);
+    FieldEffectStart(0x21);
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// ハートエモートステップ0
+u8 MovementAction_EmoteHeart_Step0(
+    struct EmoteObject *object,
+    struct EmoteSprite *sprite)
+{
+    EventObjectGetLocalIdAndMap(
+        object,
+        &gFieldEffectArguments[0],
+        &gFieldEffectArguments[1],
+        &gFieldEffectArguments[2]);
+    FieldEffectStart(0x2E);
+    sprite->movementActionId = 1;
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EMOTES */
+#if defined(EVENT_OBJECT_MOVEMENT_REVEAL_TRAINER)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// 列挙型定義
+enum
+{
+    MOVEMENT_TYPE_TREE_DISGUISE = 0x39,  // 木の変装移動タイプ
+    MOVEMENT_TYPE_MOUNTAIN_DISGUISE = 0x3A,  // 山の変装移動タイプ
+    MOVEMENT_TYPE_BURIED = 0x3F,  // 埋まっている移動タイプ
+};
+
+// トレーナー公開用オブジェクト構造体
+struct RevealTrainerObject
+{
+    u8 filler[6];  // フィラー
+    u8 movementType;  // 移動タイプ
+};
+
+// トレーナー公開用スプライト構造体
+struct RevealTrainerSprite
+{
+    u8 filler[0x32];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 埋まっているトレーナーの移動を設定
+extern void SetBuriedTrainerMovement(struct RevealTrainerObject *object);
+// 変装公開を開始
+extern void StartRevealDisguise(struct RevealTrainerObject *object);
+// 変装公開を更新
+extern u8 UpdateRevealDisguise(struct RevealTrainerObject *object);
+
+// トレーナー公開（ステップ1）
+u8 MovementAction_RevealTrainer_Step1(
+    struct RevealTrainerObject *object,
+    struct RevealTrainerSprite *sprite);
+
+// トレーナー公開（ステップ0）
+u8 MovementAction_RevealTrainer_Step0(
+    struct RevealTrainerObject *object,
+    struct RevealTrainerSprite *sprite)
+{
+    if (object->movementType == MOVEMENT_TYPE_BURIED)
+    {
+        // 埋まっているトレーナーの移動を設定
+        SetBuriedTrainerMovement(object);
+        return 0;
+    }
+
+    if (object->movementType != MOVEMENT_TYPE_TREE_DISGUISE
+     && object->movementType != MOVEMENT_TYPE_MOUNTAIN_DISGUISE)
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+
+    // 変装公開を開始
+    StartRevealDisguise(object);
+    sprite->movementActionId = 1;
+    return MovementAction_RevealTrainer_Step1(object, sprite);
+}
+
+// トレーナー公開（ステップ1）
+u8 MovementAction_RevealTrainer_Step1(
+    struct RevealTrainerObject *object,
+    struct RevealTrainerSprite *sprite)
+{
+    // 変装公開を更新
+    if (UpdateRevealDisguise(object))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REVEAL_TRAINER */
+#if defined(EVENT_OBJECT_MOVEMENT_BREAK_OBSTACLES)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 障害物破壊オブジェクト構造体
+struct BreakObstacleObject
+{
+    u8 flags0;  // フラグ0
+    u8 flags1;  // フラグ1
+};
+
+// 障害物破壊スプライト構造体
+struct BreakObstacleSprite
+{
+    u8 filler[0x32];       // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 外部関数宣言
+extern void SetAndStartSpriteAnim(
+    struct BreakObstacleSprite *sprite,
+    u8 animNum,
+    u8 animCmdIndex);
+extern u8 SpriteAnimEnded(struct BreakObstacleSprite *sprite);
+extern void SetMovementDelay(struct BreakObstacleSprite *sprite, u8 delay);
+extern u8 WaitForMovementDelay(struct BreakObstacleSprite *sprite);
+
+// いわくだき破壊ステップ0
+u8 MovementAction_RockSmashBreak_Step0(
+    struct BreakObstacleObject *object,
+    struct BreakObstacleSprite *sprite)
+{
+    SetAndStartSpriteAnim(sprite, 1, 0);
+    sprite->movementActionId = 1;
+    return 0;
+}
+
+// いわくだき破壊ステップ1
+u8 MovementAction_RockSmashBreak_Step1(
+    struct BreakObstacleObject *object,
+    struct BreakObstacleSprite *sprite)
+{
+    if (SpriteAnimEnded(sprite))
+    {
+        SetMovementDelay(sprite, 0x20);
+        sprite->movementActionId = 2;
+    }
+    return 0;
+}
+
+// いわくだき破壊ステップ2
+u8 MovementAction_RockSmashBreak_Step2(
+    struct BreakObstacleObject *object,
+    struct BreakObstacleSprite *sprite)
+{
+    register u32 mask asm("r0");
+    register u32 invisible asm("r1");
+    register u32 flags asm("r2");
+
+    flags = object->flags1;
+    invisible = flags;
+    invisible <<= 26;
+    invisible >>= 31;
+    mask = 1;
+    invisible ^= mask;
+    invisible <<= 5;
+    mask -= 0x22;
+    mask &= flags;
+    mask |= invisible;
+    object->flags1 = mask;
+
+    if (WaitForMovementDelay(sprite))
+    {
+        object->flags1 |= 0x20;
+        sprite->movementActionId = 3;
+    }
+    return 0;
+}
+
+// きりもみ伐採ステップ0
+u8 MovementAction_CutTree_Step0(
+    struct BreakObstacleObject *object,
+    struct BreakObstacleSprite *sprite)
+{
+    SetAndStartSpriteAnim(sprite, 1, 0);
+    sprite->movementActionId = 1;
+    return 0;
+}
+
+// きりもみ伐採ステップ1
+u8 MovementAction_CutTree_Step1(
+    struct BreakObstacleObject *object,
+    struct BreakObstacleSprite *sprite)
+{
+    if (SpriteAnimEnded(sprite))
+    {
+        SetMovementDelay(sprite, 0x20);
+        sprite->movementActionId = 2;
+    }
+    return 0;
+}
+
+// きりもみ伐採ステップ2
+u8 MovementAction_CutTree_Step2(
+    struct BreakObstacleObject *object,
+    struct BreakObstacleSprite *sprite)
+{
+    register u32 mask asm("r0");
+    register u32 invisible asm("r1");
+    register u32 flags asm("r2");
+
+    flags = object->flags1;
+    invisible = flags;
+    invisible <<= 26;
+    invisible >>= 31;
+    mask = 1;
+    invisible ^= mask;
+    invisible <<= 5;
+    mask -= 0x22;
+    mask &= flags;
+    mask |= invisible;
+    object->flags1 = mask;
+
+    if (WaitForMovementDelay(sprite))
+    {
+        object->flags1 |= 0x20;
+        sprite->movementActionId = 3;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_BREAK_OBSTACLES */
+#if defined(EVENT_OBJECT_MOVEMENT_FIXED_PRIORITY)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// 固定プライオリティオブジェクト構造体
+struct FixedPriorityObject
+{
+    u8 filler[3];                              // フィラー
+
+    u8 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u8 disableJumpLandingGroundEffect:1;      // ジャンプ着地地面エフェクト無効
+    u8 fixedPriority:1;                       // 固定プライオリティ
+    u8 hideReflection:1;                      // 反射非表示
+    u8 fillerFlags:4;                         // フィラーフラグ
+};
+
+// 固定プライオリティスプライト構造体
+struct FixedPrioritySprite
+{
+    u8 filler[0x32];       // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 固定プライオリティ設定ステップ0
+u8 MovementAction_SetFixedPriority_Step0(
+    struct FixedPriorityObject *object,
+    struct FixedPrioritySprite *sprite)
+{
+    object->fixedPriority = 1;
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// 固定プライオリティクリアステップ0
+u8 MovementAction_ClearFixedPriority_Step0(
+    struct FixedPriorityObject *object,
+    struct FixedPrioritySprite *sprite)
+{
+    object->fixedPriority = 0;
+    sprite->movementActionId = 1;
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FIXED_PRIORITY */
+#if defined(EVENT_OBJECT_MOVEMENT_AFFINE_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+
+// アフィンアニメーションOAM構造体
+struct AffineAnimOam
+{
+    u8 y;            // Y座標
+
+    u8 affineMode:2;  // アフィンモード
+    u8 objMode:2;     // オブジェクトモード
+    u8 mosaic:1;      // モザイク
+    u8 bpp:1;         // BPP
+    u8 shape:2;       // 形状
+
+    u8 xLow;         // X座標下位
+
+    u8 xHigh:1;      // X座標上位
+    u8 matrixNum:5;  // マトリックス番号
+    u8 size:2;       // サイズ
+
+    u8 filler[4];    // フィラー
+};
+
+// アフィンアニメーションスプライト構造体
+struct AffineAnimSprite
+{
+    struct AffineAnimOam oam;   // OAM
+    u8 filler08[0x24];          // フィラー
+
+    u8 filler2C:7;              // フィラー
+    u8 affineAnimPaused:1;     // アフィンアニメーション一時停止
+
+    u8 filler2D[0x15];         // フィラー
+
+    u8 filler42:6;             // フィラー
+    u8 subspriteMode:2;        // サブスプライトモード
+};
+
+// 外部関数宣言
+extern void InitSpriteAffineAnim(struct AffineAnimSprite *sprite);
+extern void FreeOamMatrix(u8 matrixNum);
+extern void CalcCenterToCornerVec(
+    struct AffineAnimSprite *sprite,
+    u8 shape,
+    u8 size,
+    u8 affineMode);
+
+// アフィンアニメーション初期化ステップ0
+u8 MovementAction_InitAffineAnim_Step0(
+    void *object,
+    struct AffineAnimSprite *sprite)
+{
+    sprite->oam.affineMode = 3;
+    InitSpriteAffineAnim(sprite);
+    sprite->affineAnimPaused = 1;
+    sprite->subspriteMode = 0;
+    return 1;
+}
+
+// アフィンアニメーションクリアステップ0
+u8 MovementAction_ClearAffineAnim_Step0(
+    void *object,
+    struct AffineAnimSprite *sprite)
+{
+    FreeOamMatrix(sprite->oam.matrixNum);
+    sprite->oam.affineMode = 0;
+    CalcCenterToCornerVec(
+        sprite,
+        sprite->oam.shape,
+        sprite->oam.size,
+        sprite->oam.affineMode);
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_AFFINE_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_REFLECTION_VISIBILITY)
+// 基本型定義
+typedef unsigned char u8;
+
+// 反射可視性用オブジェクト構造体
+struct ReflectionVisibilityObject
+{
+    u8 filler[3];  // フィラー
+
+    u8 spriteAffineAnimPausedBackup:1;  // スプライトアフィンアニメーション一時停止バックアップ
+    u8 disableJumpLandingGroundEffect:1;  // ジャンプ着地地面エフェクトを無効化
+    u8 fixedPriority:1;  // 固定優先度
+    u8 hideReflection:1;  // 反射を非表示
+    u8 fillerFlags:4;  // フィラーフラグ
+};
+
+// 反射を非表示（ステップ0）
+u8 MovementAction_HideReflection_Step0(
+    struct ReflectionVisibilityObject *object,
+    void *sprite)
+{
+    object->hideReflection = 1;
+    return 1;
+}
+
+// 反射を表示（ステップ0）
+u8 MovementAction_ShowReflection_Step0(
+    struct ReflectionVisibilityObject *object,
+    void *sprite)
+{
+    object->hideReflection = 0;
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REFLECTION_VISIBILITY */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_DOWN_START_AFFINE)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// 下アフィン開始歩行用スプライト構造体
+struct WalkDownStartAffineSprite
+{
+    u8 filler00[0x2C];  // フィラー
+
+    u8 filler2C:7;  // フィラー2C
+    u8 affineAnimPaused:1;  // アフィンアニメーション一時停止
+
+    u8 filler2D[5];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// ゆっくり歩行を初期化
+extern void InitWalkSlow(
+    void *object,
+    struct WalkDownStartAffineSprite *sprite,
+    u8 direction);
+// 任意方向歩行2
+extern u8 an_walk_any_2(
+    void *object,
+    struct WalkDownStartAffineSprite *sprite);
+// アフィンアニメーションが異なる場合に開始
+extern void StartSpriteAffineAnimIfDifferent(
+    struct WalkDownStartAffineSprite *sprite,
+    u8 animNum);
+
+// 下アフィン開始歩行（ステップ1）
+u8 MovementAction_WalkDownStartAffine_Step1(
+    void *object,
+    struct WalkDownStartAffineSprite *sprite);
+
+// 下アフィン開始歩行（ステップ0）
+u8 MovementAction_WalkDownStartAffine_Step0(
+    void *object,
+    struct WalkDownStartAffineSprite *sprite)
+{
+    // ゆっくり歩行を初期化
+    InitWalkSlow(object, sprite, 1);
+    sprite->affineAnimPaused = 0;
+    // アフィンアニメーションが異なる場合に開始
+    StartSpriteAffineAnimIfDifferent(sprite, 0);
+    return MovementAction_WalkDownStartAffine_Step1(object, sprite);
+}
+
+// 下アフィン開始歩行（ステップ1）
+u8 MovementAction_WalkDownStartAffine_Step1(
+    void *object,
+    struct WalkDownStartAffineSprite *sprite)
+{
+    // 任意方向歩行2
+    if (an_walk_any_2(object, sprite))
+    {
+        sprite->affineAnimPaused = 1;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_DOWN_START_AFFINE */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_DOWN_AFFINE)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// 下アフィン歩行用スプライト構造体
+struct WalkDownAffineSprite
+{
+    u8 filler00[0x2C];  // フィラー
+
+    u8 filler2C:7;  // フィラー2C
+    u8 affineAnimPaused:1;  // アフィンアニメーション一時停止
+
+    u8 filler2D[5];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// ゆっくり歩行を初期化
+extern void InitWalkSlow(
+    void *object,
+    struct WalkDownAffineSprite *sprite,
+    u8 direction);
+// 任意方向歩行2
+extern u8 an_walk_any_2(
+    void *object,
+    struct WalkDownAffineSprite *sprite);
+// アフィンアニメーションが異なる場合に変更
+extern void ChangeSpriteAffineAnimIfDifferent(
+    struct WalkDownAffineSprite *sprite,
+    u8 animNum);
+
+// 下アフィン歩行（ステップ1）
+u8 MovementAction_WalkDownAffine_Step1(
+    void *object,
+    struct WalkDownAffineSprite *sprite);
+
+// 下アフィン歩行（ステップ0）
+u8 MovementAction_WalkDownAffine_Step0(
+    void *object,
+    struct WalkDownAffineSprite *sprite)
+{
+    // ゆっくり歩行を初期化
+    InitWalkSlow(object, sprite, 1);
+    sprite->affineAnimPaused = 0;
+    // アフィンアニメーションが異なる場合に変更
+    ChangeSpriteAffineAnimIfDifferent(sprite, 1);
+    return MovementAction_WalkDownAffine_Step1(object, sprite);
+}
+
+// 下アフィン歩行（ステップ1）
+u8 MovementAction_WalkDownAffine_Step1(
+    void *object,
+    struct WalkDownAffineSprite *sprite)
+{
+    // 任意方向歩行2
+    if (an_walk_any_2(object, sprite))
+    {
+        sprite->affineAnimPaused = 1;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_DOWN_AFFINE */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_LEFT_AFFINE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct WalkLeftAffineSprite
+{
+    u8 filler00[0x2C];
+
+    u8 filler2C:7;
+    u8 affineAnimPaused:1;
+
+    u8 filler2D[5];
+    u16 movementActionId;
+};
+
+extern void do_go_anim(
+    void *object,
+    struct WalkLeftAffineSprite *sprite,
+    u8 direction,
+    u8 speed);
+extern u8 npc_obj_ministep_stop_on_arrival(
+    void *object,
+    struct WalkLeftAffineSprite *sprite);
+extern void ChangeSpriteAffineAnimIfDifferent(
+    struct WalkLeftAffineSprite *sprite,
+    u8 animNum);
+
+u8 MovementAction_WalkLeftAffine_Step1(
+    void *object,
+    struct WalkLeftAffineSprite *sprite);
+
+u8 MovementAction_WalkLeftAffine_Step0(
+    void *object,
+    struct WalkLeftAffineSprite *sprite)
+{
+    do_go_anim(object, sprite, 3, 1);
+    sprite->affineAnimPaused = 0;
+    ChangeSpriteAffineAnimIfDifferent(sprite, 2);
+    return MovementAction_WalkLeftAffine_Step1(object, sprite);
+}
+
+u8 MovementAction_WalkLeftAffine_Step1(
+    void *object,
+    struct WalkLeftAffineSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->affineAnimPaused = 1;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_LEFT_AFFINE */
+#if defined(EVENT_OBJECT_MOVEMENT_WALK_RIGHT_AFFINE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+struct WalkRightAffineSprite
+{
+    u8 filler00[0x2C];
+
+    u8 filler2C:7;
+    u8 affineAnimPaused:1;
+
+    u8 filler2D[5];
+    u16 movementActionId;
+};
+
+extern void do_go_anim(
+    void *object,
+    struct WalkRightAffineSprite *sprite,
+    u8 direction,
+    u8 speed);
+extern u8 npc_obj_ministep_stop_on_arrival(
+    void *object,
+    struct WalkRightAffineSprite *sprite);
+extern void ChangeSpriteAffineAnimIfDifferent(
+    struct WalkRightAffineSprite *sprite,
+    u8 animNum);
+
+u8 MovementAction_WalkRightAffine_Step1(
+    void *object,
+    struct WalkRightAffineSprite *sprite);
+
+u8 MovementAction_WalkRightAffine_Step0(
+    void *object,
+    struct WalkRightAffineSprite *sprite)
+{
+    do_go_anim(object, sprite, 4, 1);
+    sprite->affineAnimPaused = 0;
+    ChangeSpriteAffineAnimIfDifferent(sprite, 3);
+    return MovementAction_WalkRightAffine_Step1(object, sprite);
+}
+
+u8 MovementAction_WalkRightAffine_Step1(
+    void *object,
+    struct WalkRightAffineSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->affineAnimPaused = 1;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_WALK_RIGHT_AFFINE */
+#if defined(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_FACE_DIRECTION)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// アクロウィリー向きスプライト構造体
+struct AcroWheelieFaceSprite
+{
+    u8 filler00[0x2C];         // フィラー
+
+    u8 filler2C:6;             // フィラー
+    u8 animPaused:1;           // アニメーション一時停止
+    u8 affineAnimPaused:1;     // アフィンアニメーション一時停止
+
+    u8 filler2D[5];            // フィラー
+    u16 movementActionId;      // 移動アクションID
+};
+
+// 外部関数宣言
+extern void SetEventObjectDirection(void *object, u8 direction);
+extern void ShiftStillEventObjectCoords(void *object);
+extern u8 GetAcroWheeliePedalDirectionAnimNum(u8 direction);
+extern void obj_npc_animation_step(
+    void *object,
+    struct AcroWheelieFaceSprite *sprite,
+    u8 animNum);
+
+// アクロウィリー向きを設定する
+void AcroWheelieFaceDirection(
+    void *object,
+    struct AcroWheelieFaceSprite *sprite,
+    u8 direction)
+{
+    SetEventObjectDirection(object, direction);
+    ShiftStillEventObjectCoords(object);
+    obj_npc_animation_step(
+        object,
+        sprite,
+        GetAcroWheeliePedalDirectionAnimNum(direction));
+    sprite->animPaused = 1;
+    sprite->movementActionId = 1;
+}
+
+// アクロウィリー向き（下）ステップ0
+u8 MovementAction_AcroWheelieFaceDown_Step0(
+    void *object,
+    struct AcroWheelieFaceSprite *sprite)
+{
+    AcroWheelieFaceDirection(object, sprite, 1);
+    return 1;
+}
+
+// アクロウィリー向き（上）ステップ0
+u8 MovementAction_AcroWheelieFaceUp_Step0(
+    void *object,
+    struct AcroWheelieFaceSprite *sprite)
+{
+    AcroWheelieFaceDirection(object, sprite, 2);
+    return 1;
+}
+
+// アクロウィリー向き（左）ステップ0
+u8 MovementAction_AcroWheelieFaceLeft_Step0(
+    void *object,
+    struct AcroWheelieFaceSprite *sprite)
+{
+    AcroWheelieFaceDirection(object, sprite, 3);
+    return 1;
+}
+
+// アクロウィリー向き（右）ステップ0
+u8 MovementAction_AcroWheelieFaceRight_Step0(
+    void *object,
+    struct AcroWheelieFaceSprite *sprite)
+{
+    AcroWheelieFaceDirection(object, sprite, 4);
+    return 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_FACE_DIRECTION */
+#if defined(EVENT_OBJECT_MOVEMENT_ACRO_POP_END_UNUSED)
+// 基本型定義
+typedef unsigned char u8;
+
+// 外部関数宣言
+extern u8 GetAcroWheelieDirectionAnimNum(u8 direction);
+extern u8 GetAcroEndWheelieDirectionAnimNum(u8 direction);
+extern u8 GetAcroUnusedActionDirectionAnimNum(u8 direction);
+extern void StartSpriteAnimInDirection(
+    void *object,
+    void *sprite,
+    u8 direction,
+    u8 animNum);
+
+// アクロウィリー立ち上げ（下）ステップ0
+u8 MovementAction_AcroPopWheelieDown_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        1,
+        GetAcroWheelieDirectionAnimNum(1));
+    return 0;
+}
+
+// アクロウィリー立ち上げ（上）ステップ0
+u8 MovementAction_AcroPopWheelieUp_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        2,
+        GetAcroWheelieDirectionAnimNum(2));
+    return 0;
+}
+
+// アクロウィリー立ち上げ（左）ステップ0
+u8 MovementAction_AcroPopWheelieLeft_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        3,
+        GetAcroWheelieDirectionAnimNum(3));
+    return 0;
+}
+
+// アクロウィリー立ち上げ（右）ステップ0
+u8 MovementAction_AcroPopWheelieRight_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        4,
+        GetAcroWheelieDirectionAnimNum(4));
+    return 0;
+}
+
+// アクロウィリー終了（下）ステップ0
+u8 MovementAction_AcroEndWheelieFaceDown_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        1,
+        GetAcroEndWheelieDirectionAnimNum(1));
+    return 0;
+}
+
+// アクロウィリー終了（上）ステップ0
+u8 MovementAction_AcroEndWheelieFaceUp_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        2,
+        GetAcroEndWheelieDirectionAnimNum(2));
+    return 0;
+}
+
+// アクロウィリー終了（左）ステップ0
+u8 MovementAction_AcroEndWheelieFaceLeft_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        3,
+        GetAcroEndWheelieDirectionAnimNum(3));
+    return 0;
+}
+
+// アクロウィリー終了（右）ステップ0
+u8 MovementAction_AcroEndWheelieFaceRight_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        4,
+        GetAcroEndWheelieDirectionAnimNum(4));
+    return 0;
+}
+
+// 未使用アクロアクション（下）ステップ0
+u8 MovementAction_UnusedAcroActionDown_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        1,
+        GetAcroUnusedActionDirectionAnimNum(1));
+    return 0;
+}
+
+// 未使用アクロアクション（上）ステップ0
+u8 MovementAction_UnusedAcroActionUp_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        2,
+        GetAcroUnusedActionDirectionAnimNum(2));
+    return 0;
+}
+
+// 未使用アクロアクション（左）ステップ0
+u8 MovementAction_UnusedAcroActionLeft_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        3,
+        GetAcroUnusedActionDirectionAnimNum(3));
+    return 0;
+}
+
+// 未使用アクロアクション（右）ステップ0
+u8 MovementAction_UnusedAcroActionRight_Step0(
+    void *object,
+    void *sprite)
+{
+    StartSpriteAnimInDirection(
+        object,
+        sprite,
+        4,
+        GetAcroUnusedActionDirectionAnimNum(4));
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_ACRO_POP_END_UNUSED */
+#if defined(EVENT_OBJECT_MOVEMENT_FIGURE8)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// 8の字オブジェクト構造体
+struct Figure8Object
+{
+    u8 filler0:3;                      // フィラー
+    u8 triggerGroundEffectsOnStop:1;  // 停止時地面エフェクトトリガー
+    u8 fillerFlags:4;                  // フィラーフラグ
+};
+
+// 8の字スプライト構造体
+struct Figure8Sprite
+{
+    u8 filler00[0x2C];      // フィラー
+
+    u8 filler2C:6;          // フィラー
+    u8 animPaused:1;       // アニメーション一時停止
+    u8 affineAnimPaused:1; // アフィンアニメーション一時停止
+
+    u8 filler2D[5];         // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 外部関数宣言
+extern void InitSpriteForFigure8Anim(struct Figure8Sprite *sprite);
+extern u8 AnimateSpriteInFigure8(struct Figure8Sprite *sprite);
+extern void ShiftStillEventObjectCoords(struct Figure8Object *object);
+
+// 8の字アニメーションを初期化する
+void InitFigure8Anim(
+    struct Figure8Object *object,
+    struct Figure8Sprite *sprite)
+{
+    InitSpriteForFigure8Anim(sprite);
+    sprite->animPaused = 0;
+}
+
+// 8の字アニメーションを実行する
+u8 DoFigure8Anim(
+    struct Figure8Object *object,
+    struct Figure8Sprite *sprite)
+{
+    if (AnimateSpriteInFigure8(sprite))
+    {
+        ShiftStillEventObjectCoords(object);
+        object->triggerGroundEffectsOnStop = 1;
+        sprite->animPaused = 1;
+        return 1;
+    }
+    return 0;
+}
+
+// 関数宣言
+u8 MovementAction_Figure8_Step1(
+    struct Figure8Object *object,
+    struct Figure8Sprite *sprite);
+
+// 8の字アクションステップ0
+u8 MovementAction_Figure8_Step0(
+    struct Figure8Object *object,
+    struct Figure8Sprite *sprite)
+{
+    InitFigure8Anim(object, sprite);
+    sprite->movementActionId = 1;
+    return MovementAction_Figure8_Step1(object, sprite);
+}
+
+// 8の字アクションステップ1
+u8 MovementAction_Figure8_Step1(
+    struct Figure8Object *object,
+    struct Figure8Sprite *sprite)
+{
+    if (DoFigure8Anim(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FIGURE8 */
+#if defined(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_HOP_JUMP)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef unsigned short u16;
+
+// アクロウィリージャンプオブジェクト構造体
+struct AcroWheelieJumpObject
+{
+    u32 fillerFlags0:22;  // フィラーフラグ0
+    u32 hasShadow:1;      // 影を持つ
+    u32 fillerFlags23:9;  // フィラーフラグ23
+};
+
+// アクロウィリージャンプスプライト構造体
+struct AcroWheelieJumpSprite
+{
+    u8 filler00[0x32];    // フィラー
+    u16 movementActionId; // 移動アクションID
+};
+
+// 外部関数宣言
+extern void InitJump(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite,
+    u8 direction,
+    u8 distance,
+    u8 type);
+extern u8 GetAcroWheelieDirectionAnimNum(u8 direction);
+extern void StartSpriteAnimIfDifferent(
+    struct AcroWheelieJumpSprite *sprite,
+    u8 animNum);
+extern void DoShadowFieldEffect(struct AcroWheelieJumpObject *object);
+extern u8 DoJumpAnim(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite);
+
+// アクロウィリージャンプを初期化する
+void InitAcroWheelieJump(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite,
+    u8 direction,
+    u8 distance,
+    u8 type)
+{
+    InitJump(object, sprite, direction, distance, type);
+    StartSpriteAnimIfDifferent(
+        sprite,
+        GetAcroWheelieDirectionAnimNum(direction));
+    DoShadowFieldEffect(object);
+}
+
+// 関数宣言
+u8 MovementAction_AcroWheelieHopFaceDown_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieHopFaceUp_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieHopFaceLeft_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieHopFaceRight_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieHopDown_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieHopUp_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieHopLeft_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieHopRight_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieJumpDown_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieJumpUp_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieJumpLeft_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+u8 MovementAction_AcroWheelieJumpRight_Step1(struct AcroWheelieJumpObject *object, struct AcroWheelieJumpSprite *sprite);
+
+// アクロウィリーホップ向き（下）ステップ0
+u8 MovementAction_AcroWheelieHopFaceDown_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 1, 0, 1);
+    return MovementAction_AcroWheelieHopFaceDown_Step1(object, sprite);
+}
+
+// アクロウィリーホップ向き（下）ステップ1
+u8 MovementAction_AcroWheelieHopFaceDown_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリーホップ向き（上）ステップ0
+u8 MovementAction_AcroWheelieHopFaceUp_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 2, 0, 1);
+    return MovementAction_AcroWheelieHopFaceUp_Step1(object, sprite);
+}
+
+// アクロウィリーホップ向き（上）ステップ1
+u8 MovementAction_AcroWheelieHopFaceUp_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリーホップ向き（左）ステップ0
+u8 MovementAction_AcroWheelieHopFaceLeft_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 3, 0, 1);
+    return MovementAction_AcroWheelieHopFaceLeft_Step1(object, sprite);
+}
+
+// アクロウィリーホップ向き（左）ステップ1
+u8 MovementAction_AcroWheelieHopFaceLeft_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリーホップ向き（右）ステップ0
+u8 MovementAction_AcroWheelieHopFaceRight_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 4, 0, 1);
+    return MovementAction_AcroWheelieHopFaceRight_Step1(object, sprite);
+}
+
+// アクロウィリーホップ向き（右）ステップ1
+u8 MovementAction_AcroWheelieHopFaceRight_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリーホップ（下）ステップ0
+u8 MovementAction_AcroWheelieHopDown_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 1, 1, 1);
+    return MovementAction_AcroWheelieHopDown_Step1(object, sprite);
+}
+
+// アクロウィリーホップ（下）ステップ1
+u8 MovementAction_AcroWheelieHopDown_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリーホップ（上）ステップ0
+u8 MovementAction_AcroWheelieHopUp_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 2, 1, 1);
+    return MovementAction_AcroWheelieHopUp_Step1(object, sprite);
+}
+
+// アクロウィリーホップ（上）ステップ1
+u8 MovementAction_AcroWheelieHopUp_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリーホップ（左）ステップ0
+u8 MovementAction_AcroWheelieHopLeft_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 3, 1, 1);
+    return MovementAction_AcroWheelieHopLeft_Step1(object, sprite);
+}
+
+// アクロウィリーホップ（左）ステップ1
+u8 MovementAction_AcroWheelieHopLeft_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリーホップ（右）ステップ0
+u8 MovementAction_AcroWheelieHopRight_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 4, 1, 1);
+    return MovementAction_AcroWheelieHopRight_Step1(object, sprite);
+}
+
+// アクロウィリーホップ（右）ステップ1
+u8 MovementAction_AcroWheelieHopRight_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリージャンプ（下）ステップ0
+u8 MovementAction_AcroWheelieJumpDown_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 1, 2, 0);
+    return MovementAction_AcroWheelieJumpDown_Step1(object, sprite);
+}
+
+// アクロウィリージャンプ（下）ステップ1
+u8 MovementAction_AcroWheelieJumpDown_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリージャンプ（上）ステップ0
+u8 MovementAction_AcroWheelieJumpUp_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 2, 2, 0);
+    return MovementAction_AcroWheelieJumpUp_Step1(object, sprite);
+}
+
+// アクロウィリージャンプ（上）ステップ1
+u8 MovementAction_AcroWheelieJumpUp_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリージャンプ（左）ステップ0
+u8 MovementAction_AcroWheelieJumpLeft_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 3, 2, 0);
+    return MovementAction_AcroWheelieJumpLeft_Step1(object, sprite);
+}
+
+// アクロウィリージャンプ（左）ステップ1
+u8 MovementAction_AcroWheelieJumpLeft_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリージャンプ（右）ステップ0
+u8 MovementAction_AcroWheelieJumpRight_Step0(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    InitAcroWheelieJump(object, sprite, 4, 2, 0);
+    return MovementAction_AcroWheelieJumpRight_Step1(object, sprite);
+}
+
+// アクロウィリージャンプ（右）ステップ1
+u8 MovementAction_AcroWheelieJumpRight_Step1(
+    struct AcroWheelieJumpObject *object,
+    struct AcroWheelieJumpSprite *sprite)
+{
+    if (DoJumpAnim(object, sprite))
+    {
+        object->hasShadow = 0;
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_HOP_JUMP */
+#if defined(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_IN_PLACE_POP)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// アクロポップオブジェクト構造体
+struct AcroPopObject
+{
+    u8 filler00[0x18];        // フィラー
+
+    u8 facingDirection:4;     // 向き
+    u8 filler18:4;           // フィラー
+};
+
+// アクロポップスプライト構造体
+struct AcroPopSprite
+{
+    u8 filler00[0x32];       // フィラー
+    u16 movementActionId;    // 移動アクションID
+};
+
+// 外部関数宣言
+extern u8 GetAcroWheeliePedalDirectionAnimNum(u8 direction);
+extern u8 GetAcroWheelieDirectionAnimNum(u8 direction);
+extern void InitMoveInPlace(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite,
+    u8 direction,
+    u8 animNum,
+    u8 speed);
+extern u8 MovementAction_WalkInPlace_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite);
+
+extern void npc_apply_direction(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite,
+    u8 direction,
+    u8 speed);
+extern void StartSpriteAnim(struct AcroPopSprite *sprite, u8 animNum);
+extern void SeekSpriteAnim(struct AcroPopSprite *sprite, u8 frame);
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite);
+
+// アクロウィリーその場（下）ステップ0
+u8 MovementAction_AcroWheelieInPlaceDown_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitMoveInPlace(
+        object,
+        sprite,
+        1,
+        GetAcroWheeliePedalDirectionAnimNum(1),
+        8);
+    return MovementAction_WalkInPlace_Step1(object, sprite);
+}
+
+// アクロウィリーその場（上）ステップ0
+u8 MovementAction_AcroWheelieInPlaceUp_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitMoveInPlace(
+        object,
+        sprite,
+        2,
+        GetAcroWheeliePedalDirectionAnimNum(2),
+        8);
+    return MovementAction_WalkInPlace_Step1(object, sprite);
+}
+
+// アクロウィリーその場（左）ステップ0
+u8 MovementAction_AcroWheelieInPlaceLeft_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitMoveInPlace(
+        object,
+        sprite,
+        3,
+        GetAcroWheeliePedalDirectionAnimNum(3),
+        8);
+    return MovementAction_WalkInPlace_Step1(object, sprite);
+}
+
+// アクロウィリーその場（右）ステップ0
+u8 MovementAction_AcroWheelieInPlaceRight_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitMoveInPlace(
+        object,
+        sprite,
+        4,
+        GetAcroWheeliePedalDirectionAnimNum(4),
+        8);
+    return MovementAction_WalkInPlace_Step1(object, sprite);
+}
+
+// アクロポップウィリーを初期化する
+void InitAcroPopWheelie(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite,
+    u8 direction,
+    u8 speed)
+{
+    npc_apply_direction(object, sprite, direction, speed);
+    StartSpriteAnim(
+        sprite,
+        GetAcroWheelieDirectionAnimNum(object->facingDirection));
+    SeekSpriteAnim(sprite, 0);
+}
+
+// 関数宣言
+u8 MovementAction_AcroPopWheelieMoveDown_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite);
+u8 MovementAction_AcroPopWheelieMoveUp_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite);
+u8 MovementAction_AcroPopWheelieMoveLeft_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite);
+u8 MovementAction_AcroPopWheelieMoveRight_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite);
+
+// アクロポップウィリー移動（下）ステップ0
+u8 MovementAction_AcroPopWheelieMoveDown_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitAcroPopWheelie(object, sprite, 1, 1);
+    return MovementAction_AcroPopWheelieMoveDown_Step1(object, sprite);
+}
+
+// アクロポップウィリー移動（下）ステップ1
+u8 MovementAction_AcroPopWheelieMoveDown_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロポップウィリー移動（上）ステップ0
+u8 MovementAction_AcroPopWheelieMoveUp_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitAcroPopWheelie(object, sprite, 2, 1);
+    return MovementAction_AcroPopWheelieMoveUp_Step1(object, sprite);
+}
+
+// アクロポップウィリー移動（上）ステップ1
+u8 MovementAction_AcroPopWheelieMoveUp_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロポップウィリー移動（左）ステップ0
+u8 MovementAction_AcroPopWheelieMoveLeft_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitAcroPopWheelie(object, sprite, 3, 1);
+    return MovementAction_AcroPopWheelieMoveLeft_Step1(object, sprite);
+}
+
+// アクロポップウィリー移動（左）ステップ1
+u8 MovementAction_AcroPopWheelieMoveLeft_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロポップウィリー移動（右）ステップ0
+u8 MovementAction_AcroPopWheelieMoveRight_Step0(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    InitAcroPopWheelie(object, sprite, 4, 1);
+    return MovementAction_AcroPopWheelieMoveRight_Step1(object, sprite);
+}
+
+// アクロポップウィリー移動（右）ステップ1
+u8 MovementAction_AcroPopWheelieMoveRight_Step1(
+    struct AcroPopObject *object,
+    struct AcroPopSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_IN_PLACE_POP */
+#if defined(EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_MOVE_END)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// アクロ移動オブジェクト構造体
+struct AcroMoveObject
+{
+    u8 filler00[0x18];        // フィラー
+
+    u8 facingDirection:4;     // 向き
+    u8 filler18:4;           // フィラー
+};
+
+// アクロ移動スプライト構造体
+struct AcroMoveSprite
+{
+    u8 filler00[0x32];       // フィラー
+    u16 movementActionId;    // 移動アクションID
+};
+
+// 外部関数宣言
+extern void npc_apply_direction(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite,
+    u8 direction,
+    u8 speed);
+extern u8 GetAcroWheeliePedalDirectionAnimNum(u8 direction);
+extern u8 GetAcroEndWheelieDirectionAnimNum(u8 direction);
+extern void npc_apply_anim_looping(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite,
+    u8 animNum);
+extern void StartSpriteAnim(struct AcroMoveSprite *sprite, u8 animNum);
+extern void SeekSpriteAnim(struct AcroMoveSprite *sprite, u8 frame);
+extern u8 npc_obj_ministep_stop_on_arrival(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite);
+
+// アクロウィリー移動を初期化する
+void InitAcroWheelieMove(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite,
+    u8 direction,
+    u8 speed)
+{
+    npc_apply_direction(object, sprite, direction, speed);
+    npc_apply_anim_looping(
+        object,
+        sprite,
+        GetAcroWheeliePedalDirectionAnimNum(object->facingDirection));
+}
+
+// 関数宣言
+u8 MovementAction_AcroWheelieMoveDown_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+u8 MovementAction_AcroWheelieMoveUp_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+u8 MovementAction_AcroWheelieMoveLeft_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+u8 MovementAction_AcroWheelieMoveRight_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+u8 MovementAction_AcroEndWheelieMoveDown_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+u8 MovementAction_AcroEndWheelieMoveUp_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+u8 MovementAction_AcroEndWheelieMoveLeft_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+u8 MovementAction_AcroEndWheelieMoveRight_Step1(struct AcroMoveObject *object, struct AcroMoveSprite *sprite);
+
+// アクロウィリー移動（下）ステップ0
+u8 MovementAction_AcroWheelieMoveDown_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroWheelieMove(object, sprite, 1, 1);
+    return MovementAction_AcroWheelieMoveDown_Step1(object, sprite);
+}
+
+// アクロウィリー移動（下）ステップ1
+u8 MovementAction_AcroWheelieMoveDown_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリー移動（上）ステップ0
+u8 MovementAction_AcroWheelieMoveUp_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroWheelieMove(object, sprite, 2, 1);
+    return MovementAction_AcroWheelieMoveUp_Step1(object, sprite);
+}
+
+// アクロウィリー移動（上）ステップ1
+u8 MovementAction_AcroWheelieMoveUp_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリー移動（左）ステップ0
+u8 MovementAction_AcroWheelieMoveLeft_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroWheelieMove(object, sprite, 3, 1);
+    return MovementAction_AcroWheelieMoveLeft_Step1(object, sprite);
+}
+
+// アクロウィリー移動（左）ステップ1
+u8 MovementAction_AcroWheelieMoveLeft_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロウィリー移動（右）ステップ0
+u8 MovementAction_AcroWheelieMoveRight_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroWheelieMove(object, sprite, 4, 1);
+    return MovementAction_AcroWheelieMoveRight_Step1(object, sprite);
+}
+
+// アクロウィリー移動（右）ステップ1
+u8 MovementAction_AcroWheelieMoveRight_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロ終了ウィリーを初期化する
+void InitAcroEndWheelie(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite,
+    u8 direction,
+    u8 speed)
+{
+    npc_apply_direction(object, sprite, direction, speed);
+    StartSpriteAnim(
+        sprite,
+        GetAcroEndWheelieDirectionAnimNum(object->facingDirection));
+    SeekSpriteAnim(sprite, 0);
+}
+
+// アクロ終了ウィリー移動（下）ステップ0
+u8 MovementAction_AcroEndWheelieMoveDown_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroEndWheelie(object, sprite, 1, 1);
+    return MovementAction_AcroEndWheelieMoveDown_Step1(object, sprite);
+}
+
+// アクロ終了ウィリー移動（下）ステップ1
+u8 MovementAction_AcroEndWheelieMoveDown_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロ終了ウィリー移動（上）ステップ0
+u8 MovementAction_AcroEndWheelieMoveUp_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroEndWheelie(object, sprite, 2, 1);
+    return MovementAction_AcroEndWheelieMoveUp_Step1(object, sprite);
+}
+
+// アクロ終了ウィリー移動（上）ステップ1
+u8 MovementAction_AcroEndWheelieMoveUp_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロ終了ウィリー移動（左）ステップ0
+u8 MovementAction_AcroEndWheelieMoveLeft_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroEndWheelie(object, sprite, 3, 1);
+    return MovementAction_AcroEndWheelieMoveLeft_Step1(object, sprite);
+}
+
+// アクロ終了ウィリー移動（左）ステップ1
+u8 MovementAction_AcroEndWheelieMoveLeft_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+
+// アクロ終了ウィリー移動（右）ステップ0
+u8 MovementAction_AcroEndWheelieMoveRight_Step0(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    InitAcroEndWheelie(object, sprite, 4, 1);
+    return MovementAction_AcroEndWheelieMoveRight_Step1(object, sprite);
+}
+
+// アクロ終了ウィリー移動（右）ステップ1
+u8 MovementAction_AcroEndWheelieMoveRight_Step1(
+    struct AcroMoveObject *object,
+    struct AcroMoveSprite *sprite)
+{
+    if (npc_obj_ministep_stop_on_arrival(object, sprite))
+    {
+        sprite->movementActionId = 2;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_ACRO_WHEELIE_MOVE_END */
+#if defined(EVENT_OBJECT_MOVEMENT_LEVITATE_ANIM_VISIBILITY)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// 浮遊アニメーション用オブジェクト構造体
+struct LevitateAnimObject
+{
+    u32 fillerFlags0:10;  // フィラーフラグ0
+    u32 disableAnim:1;  // アニメーション無効化
+    u32 enableAnim:1;  // アニメーション有効化
+    u32 fillerFlags12:20;  // フィラーフラグ12
+
+    u8 filler04[0x17];  // フィラー
+    u8 warpArrowSpriteId;  // ワープ矢印スプライトID
+};
+
+// 浮遊アニメーション用スプライト構造体
+struct LevitateAnimSprite
+{
+    u8 filler00[0x26];  // フィラー
+    s16 y2;  // Y座標2
+
+    u8 filler28[4];  // フィラー
+
+    u8 filler2C:6;  // フィラー2C
+    u8 animPaused:1;  // アニメーション一時停止
+    u8 affineAnimPaused:1;  // アフィンアニメーション一時停止
+
+    u8 filler2D[5];  // フィラー
+    u16 movementActionId;  // 移動アクションID
+};
+
+// 浮遊移動タスクを作成
+extern void CreateLevitateMovementTask(struct LevitateAnimObject *object);
+// 浮遊移動タスクを破棄
+extern void DestroyLevitateMovementTask(u8 taskId);
+// 画面外のオブジェクトイベントを更新
+extern void UpdateObjectEventOffscreen(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite);
+// オブジェクトスプライトの可視性を更新
+extern void UpdateEventObjSpriteVisibility(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite);
+
+// 浮遊（ステップ0）
+u8 MovementAction_Levitate_Step0(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    // 浮遊移動タスクを作成
+    CreateLevitateMovementTask(object);
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// 浮遊停止（ステップ0）
+u8 MovementAction_StopLevitate_Step0(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    // 浮遊移動タスクを破棄
+    DestroyLevitateMovementTask(object->warpArrowSpriteId);
+    sprite->y2 = 0;
+    sprite->movementActionId = 1;
+    return 1;
+}
+
+// トップに到達した場合に追加タスクを破棄（ステップ0）
+u8 MovementAction_DestroyExtraTaskIfAtTop_Step0(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    if (sprite->y2 == 0)
+    {
+        // 浮遊移動タスクを破棄
+        DestroyLevitateMovementTask(object->warpArrowSpriteId);
+        sprite->movementActionId = 1;
+        return 1;
+    }
+    return 0;
+}
+
+// イベントオブジェクト移動アクション完了
+u8 EventObjectMovement_MovementAction_Finish(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    return 1;
+}
+
+// スプライトアニメーションを一時停止
+u8 MovementAction_PauseSpriteAnim(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    sprite->animPaused = 1;
+    return 1;
+}
+
+// イベントオブジェクトスプライトアニメーション一時停止を更新
+void UpdateEventObjectSpriteAnimPause(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    if (object->disableAnim)
+        sprite->animPaused = 1;
+}
+
+// イベントオブジェクトアニメーション有効化を試行
+void TryEnableEventObjectAnim(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    if (object->enableAnim)
+    {
+        sprite->animPaused = 0;
+        object->disableAnim = 0;
+        object->enableAnim = 0;
+    }
+}
+
+// イベントオブジェクト可視性を更新
+void UpdateEventObjectVisibility(
+    struct LevitateAnimObject *object,
+    struct LevitateAnimSprite *sprite)
+{
+    // 画面外のオブジェクトイベントを更新
+    UpdateObjectEventOffscreen(object, sprite);
+    // オブジェクトスプライトの可視性を更新
+    UpdateEventObjSpriteVisibility(object, sprite);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_LEVITATE_ANIM_VISIBILITY */
+#if defined(EVENT_OBJECT_MOVEMENT_OFFSCREEN_SPRITE_VISIBILITY)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// 画面外オブジェクト構造体
+struct OffscreenObject
+{
+    u32 fillerFlags0:13;  // フィラーフラグ0
+    u32 invisible:1;  // 不可視
+    u32 offScreen:1;  // 画面外
+    u32 fillerFlags15:17;  // フィラーフラグ15
+
+    u8 spriteId;  // スプライトID
+    u8 graphicsId;  // グラフィックID
+};
+
+// 画面外スプライト構造体
+struct OffscreenSprite
+{
+    u8 filler00[0x20];  // フィラー
+
+    s16 x;  // X座標
+    s16 y;  // Y座標
+    s16 x2;  // X座標2
+    s16 y2;  // Y座標2
+
+    s8 centerToCornerVecX;  // 中心から角へのベクトルX
+    s8 centerToCornerVecY;  // 中心から角へのベクトルY
+
+    u8 filler2A[0x14];  // フィラー
+
+    u8 inUse:1;  // 使用中
+    u8 coordOffsetEnabled:1;  // 座標オフセット有効
+    u8 invisible:1;  // 不可視
+    u8 filler3E:5;  // フィラー3E
+
+    u8 filler3F;  // フィラー3F
+};
+
+// 画面外グラフィック情報構造体
+struct OffscreenGraphicsInfo
+{
+    u8 filler00[8];  // フィラー
+    s16 width;  // 幅
+    s16 height;  // 高さ
+};
+
+// イベントオブジェクトグラフィック情報を取得
+extern const struct OffscreenGraphicsInfo *GetEventObjectGraphicsInfo(u8 graphicsId);
+extern s16 gSpriteCoordOffsetX;
+extern s16 gSpriteCoordOffsetY;
+
+// 画面外のオブジェクトイベントを更新
+void UpdateObjectEventOffscreen(
+    struct OffscreenObject *object,
+    struct OffscreenSprite *sprite)
+{
+    u16 x, y;
+    u16 x2, y2;
+    const struct OffscreenGraphicsInfo *graphicsInfo;
+
+    object->offScreen = 0;
+
+    // イベントオブジェクトグラフィック情報を取得
+    graphicsInfo = GetEventObjectGraphicsInfo(object->graphicsId);
+    if (sprite->coordOffsetEnabled)
+    {
+        x = sprite->x + sprite->x2 + sprite->centerToCornerVecX + gSpriteCoordOffsetX;
+        y = sprite->y + sprite->y2 + sprite->centerToCornerVecY + gSpriteCoordOffsetY;
+    }
+    else
+    {
+        x = sprite->x + sprite->x2 + sprite->centerToCornerVecX;
+        y = sprite->y + sprite->y2 + sprite->centerToCornerVecY;
+    }
+
+    x2 = graphicsInfo->width;
+    x2 += x;
+    y2 = y;
+    y2 += graphicsInfo->height;
+
+    if ((s16)x >= 256 || (s16)x2 < -16)
+        object->offScreen = 1;
+
+    if ((s16)y >= 176 || (s16)y2 < -16)
+        object->offScreen = 1;
+}
+
+// イベントオブジェクトスプライトの可視性を更新
+void UpdateEventObjSpriteVisibility(
+    struct OffscreenObject *object,
+    struct OffscreenSprite *sprite)
+{
+    sprite->invisible = 0;
+    if (object->invisible || object->offScreen)
+        sprite->invisible = 1;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_OFFSCREEN_SPRITE_VISIBILITY */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FLAG_HELPERS)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0
+#define TRUE  1
+
+// 地面エフェクトオブジェクト構造体
+struct GroundEffectObject
+{
+    u32 active:1;                              // アクティブ
+    u32 singleMovementActive:1;                // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;           // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;           // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;         // 覆い地面エフェクト無効
+    u32 landingJump:1;                          // 着地ジャンプ
+    u32 heldMovementActive:1;                   // 保持移動アクティブ
+    u32 heldMovementFinished:1;                 // 保持移動完了
+
+    u32 frozen:1;                               // 凍結
+    u32 facingDirectionLocked:1;               // 向きロック
+    u32 disableAnim:1;                          // アニメーション無効
+    u32 enableAnim:1;                           // アニメーション有効
+    u32 inanimate:1;                            // 無生命
+    u32 invisible:1;                            // 不可視
+    u32 offScreen:1;                            // 画面外
+    u32 trackedByCamera:1;                      // カメラ追跡
+
+    u32 isPlayer:1;                             // プレイヤー
+    u32 hasReflection:1;                        // 反射あり
+    u32 inShortGrass:1;                         // 短草中
+    u32 inShallowFlowingWater:1;                // 浅い流水中
+    u32 inSandPile:1;                           // 砂山中
+    u32 inHotSprings:1;                         // 温泉中
+    u32 hasShadow:1;                            // 影あり
+    u32 spriteAnimPausedBackup:1;               // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;        // ジャンプ着地地面エフェクト無効
+    u32 fixedPriority:1;                         // 固定プライオリティ
+    u32 hideReflection:1;                       // 反射非表示
+    u32 fillerFlags:4;                          // フィラーフラグ
+
+    u8 filler[26];                              // フィラー
+    u8 currentMetatileBehavior;                 // 現在のメタタイル挙動
+    u8 previousMetatileBehavior;                // 前のメタタイル挙動
+};
+
+// 外部関数宣言
+extern bool8 MetatileBehavior_IsLongGrass_Duplicate(u8);
+extern bool8 MetatileBehavior_IsDeepSand(u8);
+extern bool8 MetatileBehavior_IsSandOrDeepSand(u8);
+extern bool8 MetatileBehavior_IsFootprints(u8);
+extern bool8 MetatileBehavior_IsShallowFlowingWater(u8);
+extern bool8 MetatileBehavior_IsPacifidlogLog(u8);
+extern bool8 MetatileBehavior_IsPuddle(u8);
+extern bool8 MetatileBehavior_HasRipples(u8);
+extern bool8 MetatileBehavior_IsShortGrass(u8);
+extern bool8 MetatileBehavior_IsHotSprings(u8);
+extern bool8 MetatileBehavior_IsSeaweed(u8);
+
+// 地面エフェクトフラグ定義
+#define GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE     0x00000008  // 移動時背の高い草
+#define GROUND_EFFECT_FLAG_SHALLOW_FLOWING_WATER  0x00000040  // 浅い流水
+#define GROUND_EFFECT_FLAG_SAND                   0x00000080  // 砂
+#define GROUND_EFFECT_FLAG_DEEP_SAND              0x00000100  // 深い砂
+#define GROUND_EFFECT_FLAG_RIPPLE                 0x00000200  // 波紋
+#define GROUND_EFFECT_FLAG_PUDDLE                 0x00000400  // 水たまり
+#define GROUND_EFFECT_FLAG_SAND_PILE              0x00000800  // 砂山
+#define GROUND_EFFECT_FLAG_SHORT_GRASS            0x00020000  // 短草
+#define GROUND_EFFECT_FLAG_HOT_SPRINGS            0x00040000  // 温泉
+#define GROUND_EFFECT_FLAG_SEAWEED                0x00080000  // 海藻
+
+// 歩行開始時の背の高い草地面エフェクトフラグを取得する
+void GetGroundEffectFlags_LongGrassOnBeginStep(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsLongGrass_Duplicate(objEvent->currentMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE;
+}
+
+// 足跡地面エフェクトフラグを取得する
+void GetGroundEffectFlags_Tracks(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsDeepSand(objEvent->previousMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_DEEP_SAND;
+    else if (MetatileBehavior_IsSandOrDeepSand(objEvent->previousMetatileBehavior)
+          || MetatileBehavior_IsFootprints(objEvent->previousMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_SAND;
+}
+
+// 砂山地面エフェクトフラグを取得する
+void GetGroundEffectFlags_SandHeap(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsDeepSand(objEvent->currentMetatileBehavior)
+     && MetatileBehavior_IsDeepSand(objEvent->previousMetatileBehavior))
+    {
+        if (!objEvent->inSandPile)
+        {
+            objEvent->inSandPile = FALSE;
+            objEvent->inSandPile = TRUE;
+            *flags |= GROUND_EFFECT_FLAG_SAND_PILE;
+        }
+    }
+    else
+    {
+        objEvent->inSandPile = FALSE;
+    }
+}
+
+// 浅い流水地面エフェクトフラグを取得する
+void GetGroundEffectFlags_ShallowFlowingWater(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if ((MetatileBehavior_IsShallowFlowingWater(objEvent->currentMetatileBehavior)
+      && MetatileBehavior_IsShallowFlowingWater(objEvent->previousMetatileBehavior))
+     || (MetatileBehavior_IsPacifidlogLog(objEvent->currentMetatileBehavior)
+      && MetatileBehavior_IsPacifidlogLog(objEvent->previousMetatileBehavior)))
+    {
+        if (!objEvent->inShallowFlowingWater)
+        {
+            objEvent->inShallowFlowingWater = FALSE;
+            objEvent->inShallowFlowingWater = TRUE;
+            *flags |= GROUND_EFFECT_FLAG_SHALLOW_FLOWING_WATER;
+        }
+    }
+    else
+    {
+        objEvent->inShallowFlowingWater = FALSE;
+    }
+}
+
+// 水たまり地面エフェクトフラグを取得する
+void GetGroundEffectFlags_Puddle(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsPuddle(objEvent->currentMetatileBehavior)
+     && MetatileBehavior_IsPuddle(objEvent->previousMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_PUDDLE;
+}
+
+// 波紋地面エフェクトフラグを取得する
+void GetGroundEffectFlags_Ripple(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_HasRipples(objEvent->currentMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_RIPPLE;
+}
+
+// 短草地面エフェクトフラグを取得する
+void GetGroundEffectFlags_ShortGrass(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsShortGrass(objEvent->currentMetatileBehavior)
+     && MetatileBehavior_IsShortGrass(objEvent->previousMetatileBehavior))
+    {
+        if (!objEvent->inShortGrass)
+        {
+            objEvent->inShortGrass = FALSE;
+            objEvent->inShortGrass = TRUE;
+            *flags |= GROUND_EFFECT_FLAG_SHORT_GRASS;
+        }
+    }
+    else
+    {
+        objEvent->inShortGrass = FALSE;
+    }
+}
+
+// 温泉地面エフェクトフラグを取得する
+void GetGroundEffectFlags_HotSprings(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsHotSprings(objEvent->currentMetatileBehavior)
+     && MetatileBehavior_IsHotSprings(objEvent->previousMetatileBehavior))
+    {
+        if (!objEvent->inHotSprings)
+        {
+            objEvent->inHotSprings = FALSE;
+            objEvent->inHotSprings = TRUE;
+            *flags |= GROUND_EFFECT_FLAG_HOT_SPRINGS;
+        }
+    }
+    else
+    {
+        objEvent->inHotSprings = FALSE;
+    }
+}
+
+// 海藻地面エフェクトフラグを取得する
+void GetGroundEffectFlags_Seaweed(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (MetatileBehavior_IsSeaweed(objEvent->currentMetatileBehavior))
+        *flags |= GROUND_EFFECT_FLAG_SEAWEED;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FLAG_HELPERS */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_JUMP_LANDING)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+// 地面エフェクトオブジェクト構造体
+struct GroundEffectObject
+{
+    u32 active:1;                              // アクティブ
+    u32 singleMovementActive:1;                // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;           // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;           // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;         // 覆い地面エフェクト無効
+    u32 landingJump:1;                          // 着地ジャンプ
+    u32 heldMovementActive:1;                   // 保持移動アクティブ
+    u32 heldMovementFinished:1;                 // 保持移動完了
+
+    u32 frozen:1;                               // 凍結
+    u32 facingDirectionLocked:1;               // 向きロック
+    u32 disableAnim:1;                          // アニメーション無効
+    u32 enableAnim:1;                           // アニメーション有効
+    u32 inanimate:1;                            // 無生命
+    u32 invisible:1;                            // 不可視
+    u32 offScreen:1;                            // 画面外
+    u32 trackedByCamera:1;                      // カメラ追跡
+
+    u32 isPlayer:1;                             // プレイヤー
+    u32 hasReflection:1;                        // 反射あり
+    u32 inShortGrass:1;                         // 短草中
+    u32 inShallowFlowingWater:1;                // 浅い流水中
+    u32 inSandPile:1;                           // 砂山中
+    u32 inHotSprings:1;                         // 温泉中
+    u32 hasShadow:1;                            // 影あり
+    u32 spriteAnimPausedBackup:1;               // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;        // ジャンプ着地地面エフェクト無効
+    u32 fixedPriority:1;                         // 固定プライオリティ
+    u32 hideReflection:1;                       // 反射非表示
+    u32 fillerFlags:4;                          // フィラーフラグ
+
+    u8 filler[26];                              // フィラー
+    u8 currentMetatileBehavior;                 // 現在のメタタイル挙動
+    u8 previousMetatileBehavior;                // 前のメタタイル挙動
+};
+
+// メタタイル挙動述語関数型
+typedef bool8 (*MetatileBehaviorPredicate)(u8);
+
+// 外部変数宣言
+extern MetatileBehaviorPredicate gJumpLandingMetatileBehaviorPredicates[];
+extern u32 gEventObjectMovementData_084E6A50[];
+
+// ジャンプ着地地面エフェクトフラグを取得する
+void GetGroundEffectFlags_JumpLanding(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    u8 i;
+
+    if (objEvent->landingJump && !objEvent->disableJumpLandingGroundEffect)
+    {
+        i = 0;
+        do
+        {
+            if (gJumpLandingMetatileBehaviorPredicates[i](objEvent->currentMetatileBehavior))
+            {
+                *flags |= gEventObjectMovementData_084E6A50[i];
+                break;
+            }
+            i++;
+        } while (i <= 5);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_JUMP_LANDING */
+#if defined(EVENT_OBJECT_MOVEMENT_REFLECTION_HELPERS)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+// 16ビット座標構造体
+struct Coords16
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// 反射用オブジェクト構造体
+struct ReflectionObject
+{
+    u8 filler00[5];  // フィラー
+    u8 graphicsId;  // グラフィックID
+    u8 filler06[10];  // フィラー
+    struct Coords16 currentCoords;  // 現在の座標
+    struct Coords16 previousCoords;  // 前の座標
+};
+
+// 反射用グラフィック情報構造体
+struct ReflectionGraphicsInfo
+{
+    u16 tileTag;  // タイルタグ
+    u16 paletteTag;  // パレットタグ
+    u16 reflectionPaletteTag;  // 反射パレットタグ
+    u16 size;  // サイズ
+    s16 width;  // 幅
+    s16 height;  // 高さ
+    u8 paletteSlot:4;  // パレットスロット
+    u8 shadowSize:2;  // 影サイズ
+    u8 inanimate:1;  // 無生物
+    u8 disableReflectionPaletteLoad:1;  // 反射パレット読み込みを無効化
+};
+
+// イベントオブジェクトグラフィック情報を取得
+extern const struct ReflectionGraphicsInfo *GetEventObjectGraphicsInfo(u8 graphicsId);
+// 指定位置のメタタイル挙動を取得
+extern u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
+// 氷のメタタイル挙動かどうかをチェック
+extern bool8 MetatileBehavior_IsIce_2(u8 behavior);
+// 反射性のメタタイル挙動かどうかをチェック
+extern bool8 MetatileBehavior_IsReflective(u8 behavior);
+
+// 定数定義
+#define REFL_TYPE_NONE  0  // 反射なし
+#define REFL_TYPE_ICE   1  // 氷反射
+#define REFL_TYPE_WATER 2  // 水反射
+
+// メタタイル挙動から反射タイプを取得
+u8 GetReflectionTypeByMetatileBehavior(u32 behavior);
+
+// 指定位置の反射タイプを返すマクロ
+#define RETURN_REFLECTION_TYPE_AT(x, y)              \
+    b = MapGridGetMetatileBehaviorAt(x, y);          \
+    result = GetReflectionTypeByMetatileBehavior(b); \
+    if (result != REFL_TYPE_NONE)                    \
+        return result;
+
+// イベントオブジェクトの反射面をチェック
+u8 EventObjectCheckForReflectiveSurface(struct ReflectionObject *objEvent)
+{
+    const struct ReflectionGraphicsInfo *info = GetEventObjectGraphicsInfo(objEvent->graphicsId);
+    s16 width = (info->width + 8) >> 4;
+    s16 height = (info->height + 8) >> 4;
+    s16 i, j;
+    u8 result, b;
+    s16 one = 1;
+
+    for (i = 0; i < height; i++)
+    {
+        RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x, objEvent->currentCoords.y + one + i)
+        RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x, objEvent->previousCoords.y + one + i)
+        for (j = 1; j < width; j++)
+        {
+            RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x + j, objEvent->currentCoords.y + one + i)
+            RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x - j, objEvent->currentCoords.y + one + i)
+            RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x + j, objEvent->previousCoords.y + one + i)
+            RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x - j, objEvent->previousCoords.y + one + i)
+        }
+    }
+    return REFL_TYPE_NONE;
+}
+
+#undef RETURN_REFLECTION_TYPE_AT
+
+// メタタイル挙動から反射タイプを取得
+u8 GetReflectionTypeByMetatileBehavior(u32 behavior)
+{
+    if (MetatileBehavior_IsIce_2(behavior))
+        return REFL_TYPE_ICE;
+    else if (MetatileBehavior_IsReflective(behavior))
+        return REFL_TYPE_WATER;
+    else
+        return REFL_TYPE_NONE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_REFLECTION_HELPERS */
+#if defined(EVENT_OBJECT_MOVEMENT_LEDGE_JUMP)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
+typedef u8 bool8;
+
+// 定数定義
+#define TRUE 1
+#define DIR_NONE 0
+#define DIR_EAST 4
+
+// 振る舞い関数型定義
+typedef bool8 (*LedgeBehaviorFunc)(u8 behavior);
+
+// マップグリッド関数
+extern u8 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
+// 振る舞い述語配列
+extern const LedgeBehaviorFunc gLedgeJumpMetatileBehaviorPredicates[];
+
+// 縁（レッジ）ジャンプ方向を取得
+u8 GetLedgeJumpDirection(s16 x, s16 y, u8 direction)
+{
+    u8 behavior;
+    u8 index = direction;
+
+    if (index == DIR_NONE)
+        return DIR_NONE;
+    else if (index > DIR_EAST)
+        index -= DIR_EAST;
+    index--;
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    if (gLedgeJumpMetatileBehaviorPredicates[index](behavior) == TRUE)
+        return index + 1;
+
+    return DIR_NONE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_LEDGE_JUMP */
+#if defined(EVENT_OBJECT_MOVEMENT_LONG_GRASS_ZCOORD)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0  // 偽
+#define TRUE 1  // 真
+#define ZCOORD_TRANSITION 0  // Z座標遷移
+#define ZCOORD_MULTI_LEVEL 15  // Z座標マルチレベル
+
+// 16ビット座標構造体
+struct Coords16
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// オブジェクトイベント構造体（検証用）
+struct ProofObjectEvent
+{
+    u32 active:1;  // アクティブ
+    u32 singleMovementActive:1;  // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;  // 移動時に地面エフェクトをトリガー
+    u32 triggerGroundEffectsOnStop:1;  // 停止時に地面エフェクトをトリガー
+    u32 disableCoveringGroundEffects:1;  // 地面エフェクトを無効化
+    u32 landingJump:1;  // 着地ジャンプ
+    u32 heldMovementActive:1;  // 保持移動アクティブ
+    u32 heldMovementFinished:1;  // 保持移動完了
+    u32 frozen:1;  // 凍結
+    u32 facingDirectionLocked:1;  // 向き固定
+    u32 disableAnim:1;  // アニメーション無効化
+    u32 enableAnim:1;  // アニメーション有効化
+    u32 inanimate:1;  // 無生物
+    u32 invisible:1;  // 不可視
+    u32 offScreen:1;  // 画面外
+    u32 trackedByCamera:1;  // カメラ追跡
+    u32 isPlayer:1;  // プレイヤー
+    u32 hasReflection:1;  // 反射あり
+    u32 inShortGrass:1;  // 短い草の中
+    u32 inShallowFlowingWater:1;  // 浅い流れる水の中
+    u32 inSandPile:1;  // 砂の山の中
+    u32 inHotSprings:1;  // 温泉の中
+    u32 hasShadow:1;  // 影あり
+    u32 spriteAnimPausedBackup:1;  // スプライトアニメーション一時停止バックアップ
+    u32 spriteAffineAnimPausedBackup:1;  // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;  // ジャンプ着地地面エフェクトを無効化
+    u32 fixedPriority:1;  // 固定優先度
+    u32 hideReflection:1;  // 反射を非表示
+    u32 fillerFlags:4;  // フィラーフラグ
+
+    u8 filler04[7];  // フィラー
+    u8 currentElevation:4;  // 現在の標高
+    u8 previousElevation:4;  // 前の標高
+    u8 filler0C[4];  // フィラー
+    struct Coords16 currentCoords;  // 現在の座標
+    struct Coords16 previousCoords;  // 前の座標
+    u8 filler18[6];  // フィラー
+    u8 currentMetatileBehavior;  // 現在のメタタイル挙動
+    u8 previousMetatileBehavior;  // 前のメタタイル挙動
+};
+
+// OAMデータ構造体（検証用）
+struct ProofOamData
+{
+    u32 y:8;  // Y座標
+    u32 affineMode:2;  // アフィンモード
+    u32 objMode:2;  // オブジェクトモード
+    u32 mosaic:1;  // モザイク
+    u32 bpp:1;  // ビット深度
+    u32 shape:2;  // 形状
+
+    u32 x:9;  // X座標
+    u32 matrixNum:5;  // マトリックス番号
+    u32 size:2;  // サイズ
+
+    u16 tileNum:10;  // タイル番号
+    u16 priority:2;  // 優先度
+    u16 paletteNum:4;  // パレット番号
+
+    u16 affineParam;  // アフィンパラメータ
+};
+
+// スプライト構造体（検証用）
+struct ProofSprite
+{
+    struct ProofOamData oam;  // OAMデータ
+    u8 filler08[0x3A];  // フィラー
+    u8 subspriteTableNum:6;  // サブスプライトテーブル番号
+    u8 subspriteMode:2;  // サブスプライトモード
+};
+
+// 長い草のメタタイル挙動かどうかをチェック（重複）
+extern bool8 MetatileBehavior_IsLongGrass_Duplicate(u8 behavior);
+// 指定位置のZ座標を取得
+extern u8 MapGridGetZCoordAt(s32 x, s32 y);
+// Z座標別OAM優先度配列
+extern const u8 gObjectOamPrioritiesByZCoord[];
+// Z座標別優先度配列
+extern const u8 gObjectPrioritiesByZCoord[];
+
+// 標高を優先度に変換
+u8 ElevationToPriority(u8 elevation);
+// イベントオブジェクトZ座標を更新
+void EventObjectUpdateZCoord(struct ProofObjectEvent *objEvent);
+
+// 長い草用イベントオブジェクトスプライトOAMテーブルを設定
+void SetEventObjectSpriteOamTableForLongGrass(struct ProofObjectEvent *objEvent, struct ProofSprite *sprite)
+{
+    if (objEvent->disableCoveringGroundEffects)
+        return;
+    if (!MetatileBehavior_IsLongGrass_Duplicate(objEvent->currentMetatileBehavior))
+        return;
+    if (!MetatileBehavior_IsLongGrass_Duplicate(objEvent->previousMetatileBehavior))
+        return;
+
+    sprite->subspriteTableNum = 4;
+    if (ElevationToPriority(objEvent->previousElevation) == 1)
+        sprite->subspriteTableNum = 5;
+}
+
+// 指定位置でZ座標が不一致かどうかをチェック
+bool8 IsZCoordMismatchAt(u8 zCoord, s16 x, s16 y)
+{
+    u8 mapZCoord;
+
+    if (zCoord == ZCOORD_TRANSITION)
+        return FALSE;
+
+    // 指定位置のZ座標を取得
+    mapZCoord = MapGridGetZCoordAt(x, y);
+    if (mapZCoord == ZCOORD_TRANSITION || mapZCoord == ZCOORD_MULTI_LEVEL)
+        return FALSE;
+
+    if (mapZCoord != zCoord)
+        return TRUE;
+
+    return FALSE;
+}
+
+// イベントオブジェクトZ座標と優先度を更新
+void UpdateEventObjectZCoordAndPriority(struct ProofObjectEvent *objEvent, struct ProofSprite *sprite)
+{
+    if (objEvent->fixedPriority)
+        return;
+
+    // イベントオブジェクトZ座標を更新
+    EventObjectUpdateZCoord(objEvent);
+    sprite->subspriteTableNum = gObjectPrioritiesByZCoord[objEvent->previousElevation];
+    sprite->oam.priority = gObjectOamPrioritiesByZCoord[objEvent->previousElevation];
+}
+
+// Z座標別オブジェクト優先度を初期化
+void InitObjectPriorityByZCoord(struct ProofSprite *sprite, u8 elevation)
+{
+    sprite->subspriteTableNum = gObjectPrioritiesByZCoord[elevation];
+    sprite->oam.priority = gObjectOamPrioritiesByZCoord[elevation];
+}
+
+// 標高を優先度に変換
+u8 ElevationToPriority(u8 elevation)
+{
+    return gObjectOamPrioritiesByZCoord[elevation];
+}
+
+// イベントオブジェクトZ座標を更新
+void EventObjectUpdateZCoord(struct ProofObjectEvent *objEvent)
+{
+    u8 curZCoord = MapGridGetZCoordAt(objEvent->currentCoords.x, objEvent->currentCoords.y);
+    u8 prevZCoord = MapGridGetZCoordAt(objEvent->previousCoords.x, objEvent->previousCoords.y);
+
+    if (curZCoord == ZCOORD_MULTI_LEVEL || prevZCoord == ZCOORD_MULTI_LEVEL)
+        return;
+
+    objEvent->currentElevation = curZCoord;
+    if (curZCoord != ZCOORD_TRANSITION && curZCoord != ZCOORD_MULTI_LEVEL)
+        objEvent->previousElevation = curZCoord;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_LONG_GRASS_ZCOORD */
+#if defined(EVENT_OBJECT_MOVEMENT_SUBPRIORITY_FRONTIER)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef signed char s8;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0  // 偽
+#define TRUE 1  // 真
+#define ZCOORD_TRANSITION 0  // Z座標遷移
+
+// サブプライオリティ用オブジェクトイベント構造体
+struct SubpriorityObjectEvent
+{
+    u32 active:1;  // アクティブ
+    u32 singleMovementActive:1;  // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;  // 移動時に地面エフェクトをトリガー
+    u32 triggerGroundEffectsOnStop:1;  // 停止時に地面エフェクトをトリガー
+    u32 disableCoveringGroundEffects:1;  // 地面エフェクトを無効化
+    u32 landingJump:1;  // 着地ジャンプ
+    u32 heldMovementActive:1;  // 保持移動アクティブ
+    u32 heldMovementFinished:1;  // 保持移動完了
+    u32 frozen:1;  // 凍結
+    u32 facingDirectionLocked:1;  // 向き固定
+    u32 disableAnim:1;  // アニメーション無効化
+    u32 enableAnim:1;  // アニメーション有効化
+    u32 inanimate:1;  // 無生物
+    u32 invisible:1;  // 不可視
+    u32 offScreen:1;  // 画面外
+    u32 trackedByCamera:1;  // カメラ追跡
+    u32 isPlayer:1;  // プレイヤー
+    u32 hasReflection:1;  // 反射あり
+    u32 inShortGrass:1;  // 短い草の中
+    u32 inShallowFlowingWater:1;  // 浅い流れる水の中
+    u32 inSandPile:1;  // 砂の山の中
+    u32 inHotSprings:1;  // 温泉の中
+    u32 hasShadow:1;  // 影あり
+    u32 spriteAnimPausedBackup:1;  // スプライトアニメーション一時停止バックアップ
+    u32 spriteAffineAnimPausedBackup:1;  // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;  // ジャンプ着地地面エフェクトを無効化
+    u32 fixedPriority:1;  // 固定優先度
+    u32 hideReflection:1;  // 反射を非表示
+    u32 fillerFlags:4;  // フィラーフラグ
+
+    u8 filler04[7];  // フィラー
+    u8 currentElevation:4;  // 現在の標高
+    u8 previousElevation:4;  // 前の標高
+};
+
+// サブプライオリティ用スプライト構造体
+struct SubprioritySprite
+{
+    u8 filler00[0x22];  // フィラー
+    u16 y;  // Y座標
+    u8 filler24[4];  // フィラー
+    s8 centerToCornerVecX;  // 中心から角へのベクトルX
+    s8 centerToCornerVecY;  // 中心から角へのベクトルY
+    u8 filler2A[0x19];  // フィラー
+    u8 subpriority;  // サブプライオリティ
+};
+
+extern s16 gSpriteCoordOffsetY;
+// Z座標別オブジェクトサブプライオリティ配列
+extern const u8 gObjectSubprioritiesByZCoord[];
+
+// Z座標別オブジェクトサブプライオリティを設定
+void SetObjectSubpriorityByZCoord(u8 elevation, struct SubprioritySprite *sprite, u8 subpriority)
+{
+    u16 y = (sprite->y - sprite->centerToCornerVecY + gSpriteCoordOffsetY + 8) & 0xFF;
+    y = (16 - (y >> 4)) << 1;
+
+    sprite->subpriority = gObjectSubprioritiesByZCoord[elevation] + y + subpriority;
+}
+
+// イベントオブジェクトサブプライオリティを更新
+void EventObjectUpdateSubpriority(struct SubpriorityObjectEvent *objEvent, struct SubprioritySprite *sprite)
+{
+    if (objEvent->fixedPriority)
+        return;
+
+    // Z座標別オブジェクトサブプライオリティを設定
+    SetObjectSubpriorityByZCoord(objEvent->previousElevation, sprite, 1);
+}
+
+// Z座標が互換性があるかどうかをチェック
+bool8 AreZCoordsCompatible(u8 a, u8 b)
+{
+    if (a == ZCOORD_TRANSITION || b == ZCOORD_TRANSITION)
+        return TRUE;
+
+    if (a != b)
+        return FALSE;
+
+    return TRUE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_SUBPRIORITY_FRONTIER */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TALL_LONG_GRASS)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// 座標16構造体
+struct Coords16
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// 草オブジェクトイベント構造体
+struct GrassObjectEvent
+{
+    u8 filler00[8];              // フィラー
+    u8 localId;                  // ローカルID
+    u8 mapNum;                   // マップ番号
+    u8 mapGroup;                 // マップグループ
+    u8 currentElevation:4;      // 現在の標高
+    u8 previousElevation:4;     // 前の標高
+    u8 filler0C[4];              // フィラー
+    struct Coords16 currentCoords;  // 現在の座標
+};
+
+// セーブロック1草構造体
+struct SaveBlock1GrassJP
+{
+    u8 filler00[4];  // フィラー
+    u8 mapGroup;     // マップグループ
+    u8 mapNum;       // マップ番号
+};
+
+// 外部変数宣言
+extern u32 gFieldEffectArguments[];
+extern struct SaveBlock1GrassJP *gSaveBlock1Ptr;
+
+// 外部関数宣言
+extern u32 FieldEffectStart(u8 fieldEffectId);
+
+// 定数定義
+#define FLDEFF_TALL_GRASS_JP 0x04  // 背の高い草フィールドエフェクト
+#define FLDEFF_LONG_GRASS_JP 0x11  // 長草フィールドエフェクト
+
+// 背の高い草でスポーン地面エフェクト
+void GroundEffect_SpawnOnTallGrass(struct GrassObjectEvent *objEvent)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = 2;
+    gFieldEffectArguments[4] = (objEvent->localId << 8) | objEvent->mapNum;
+    gFieldEffectArguments[5] = objEvent->mapGroup;
+    gFieldEffectArguments[6] = (gSaveBlock1Ptr->mapNum << 8) | gSaveBlock1Ptr->mapGroup;
+    gFieldEffectArguments[7] = 1;
+    FieldEffectStart(0x04);
+}
+
+// 背の高い草を踏む地面エフェクト
+void GroundEffect_StepOnTallGrass(struct GrassObjectEvent *objEvent)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = 2;
+    gFieldEffectArguments[4] = (objEvent->localId << 8) | objEvent->mapNum;
+    gFieldEffectArguments[5] = objEvent->mapGroup;
+    gFieldEffectArguments[6] = (gSaveBlock1Ptr->mapNum << 8) | gSaveBlock1Ptr->mapGroup;
+    gFieldEffectArguments[7] = 0;
+    FieldEffectStart(0x04);
+}
+
+// 長草でスポーン地面エフェクト
+void GroundEffect_SpawnOnLongGrass(struct GrassObjectEvent *objEvent)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = 2;
+    gFieldEffectArguments[4] = (objEvent->localId << 8) | objEvent->mapNum;
+    gFieldEffectArguments[5] = objEvent->mapGroup;
+    gFieldEffectArguments[6] = (gSaveBlock1Ptr->mapNum << 8) | gSaveBlock1Ptr->mapGroup;
+    gFieldEffectArguments[7] = 1;
+    FieldEffectStart(0x11);
+}
+
+// 長草を踏む地面エフェクト
+void GroundEffect_StepOnLongGrass(struct GrassObjectEvent *objEvent)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = 2;
+    gFieldEffectArguments[4] = (objEvent->localId << 8) | objEvent->mapNum;
+    gFieldEffectArguments[5] = objEvent->mapGroup;
+    gFieldEffectArguments[6] = (gSaveBlock1Ptr->mapNum << 8) | gSaveBlock1Ptr->mapGroup;
+    gFieldEffectArguments[7] = 0;
+    FieldEffectStart(0x11);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TALL_LONG_GRASS */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_REFLECTION_WRAPPERS)
+// 基本型定義
+typedef unsigned char u8;
+
+// オブジェクトイベント構造体
+struct ObjectEvent;
+// スプライト構造体
+struct Sprite;
+
+// 外部関数宣言
+extern void SetUpReflection(struct ObjectEvent *objEvent, struct Sprite *sprite, u8 reflectionType);
+extern void StartFieldEffectForObjectEvent(u8 fieldEffectId, struct ObjectEvent *objEvent);
+
+// 水反射地面エフェクト
+void GroundEffect_WaterReflection(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    SetUpReflection(objEvent, sprite, 0);
+}
+
+// 氷反射地面エフェクト
+void GroundEffect_IceReflection(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    SetUpReflection(objEvent, sprite, 1);
+}
+
+// 流水地面エフェクト
+void GroundEffect_FlowingWater(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    StartFieldEffectForObjectEvent(0x22, objEvent);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_REFLECTION_WRAPPERS */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TRACKS_NONE)
+// 基本型定義
+typedef unsigned char u8;
+
+// オブジェクトイベント構造体
+struct ObjectEvent;
+// スプライト構造体
+struct Sprite;
+
+// 足跡なし地面エフェクト
+void DoTracksGroundEffect_None(struct ObjectEvent *objEvent, struct Sprite *sprite, u8 trackType)
+{
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TRACKS_NONE */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TRACK_DISPATCH)
+// 基本型定義
+typedef unsigned char u8;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0
+#define TRUE 1
+
+// 足跡オブジェクトイベント構造体
+struct TracksObjectEvent
+{
+    u8 filler00[5];  // フィラー
+    u8 graphicsId;  // グラフィックID
+};
+
+// 足跡スプライト構造体
+struct TracksSprite
+{
+    u8 filler00[1];  // フィラー
+};
+
+// 足跡グラフィック情報構造体
+struct TracksGraphicsInfo
+{
+    u8 filler00[0x0D];  // フィラー
+    u8 tracks;          // 足跡
+};
+
+// 足跡地面エフェクト関数型
+typedef void (*TracksGroundEffectFunc)(struct TracksObjectEvent *, struct TracksSprite *, bool8);
+
+// 外部関数宣言
+extern const struct TracksGraphicsInfo *GetEventObjectGraphicsInfo(u8 graphicsId);
+
+// 外部変数宣言
+extern TracksGroundEffectFunc gGroundEffectTracksFuncs[];
+
+// 砂足跡地面エフェクト
+void GroundEffect_SandTracks(struct TracksObjectEvent *objEvent, struct TracksSprite *sprite)
+{
+    const struct TracksGraphicsInfo *info = GetEventObjectGraphicsInfo(objEvent->graphicsId);
+    gGroundEffectTracksFuncs[info->tracks](objEvent, sprite, FALSE);
+}
+
+// 深い砂足跡地面エフェクト
+void EventObjectMovement_GroundEffect_DeepSandTracks(struct TracksObjectEvent *objEvent, struct TracksSprite *sprite)
+{
+    const struct TracksGraphicsInfo *info = GetEventObjectGraphicsInfo(objEvent->graphicsId);
+    gGroundEffectTracksFuncs[info->tracks](objEvent, sprite, TRUE);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_TRACK_DISPATCH */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FOOTPRINTS_BIKE_TRACKS)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+// 座標16構造体
+struct Coords16
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// 足跡オブジェクトイベント構造体
+struct TracksObjectEvent
+{
+    u8 filler00[0x10];              // フィラー
+    struct Coords16 currentCoords;   // 現在の座標
+    struct Coords16 previousCoords;  // 前の座標
+    u8 facingDirection:4;           // 向き
+    u8 movementDirection:4;         // 移動方向
+    u8 filler19[7];                 // フィラー
+    u8 previousMovementDirection;    // 前の移動方向
+};
+
+// 足跡スプライト構造体
+struct TracksSprite
+{
+    u8 filler00[1];  // フィラー
+};
+
+// 外部関数宣言
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+extern u32 FieldEffectStart(u8 fieldEffectId);
+
+// 外部変数宣言
+extern const u16 gFootprintFieldEffectIds[];
+extern const u8 gBikeTireTrackDirections[];
+extern u32 gFieldEffectArguments[];
+
+// 足跡地面エフェクトを実行する
+void DoTracksGroundEffect_Footprints(struct TracksObjectEvent *objEvent, struct TracksSprite *sprite, bool8 isDeepSand)
+{
+    u16 fieldEffectIds[2];
+
+    memcpy(fieldEffectIds, gFootprintFieldEffectIds, 4);
+    gFieldEffectArguments[0] = objEvent->previousCoords.x;
+    gFieldEffectArguments[1] = objEvent->previousCoords.y;
+    gFieldEffectArguments[2] = 149;
+    gFieldEffectArguments[3] = 2;
+    gFieldEffectArguments[4] = objEvent->facingDirection;
+    FieldEffectStart(fieldEffectIds[isDeepSand]);
+}
+
+// 自転車タイヤ跡地面エフェクトを実行する
+void DoTracksGroundEffect_BikeTireTracks(struct TracksObjectEvent *objEvent, struct TracksSprite *sprite, bool8 isDeepSand)
+{
+    if (objEvent->currentCoords.x != objEvent->previousCoords.x
+     || objEvent->currentCoords.y != objEvent->previousCoords.y)
+    {
+        const u8 *directions;
+        u8 facingDirection;
+        int previousDirection;
+
+        gFieldEffectArguments[0] = objEvent->previousCoords.x;
+        gFieldEffectArguments[1] = objEvent->previousCoords.y;
+        gFieldEffectArguments[2] = 149;
+        gFieldEffectArguments[3] = 2;
+        directions = gBikeTireTrackDirections;
+        facingDirection = objEvent->facingDirection;
+        previousDirection = objEvent->previousMovementDirection * 4 - 5;
+        gFieldEffectArguments[4] = directions[facingDirection + previousDirection];
+        FieldEffectStart(0x23);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_FOOTPRINTS_BIKE_TRACKS */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_RIPPLE_PUDDLE_SANDHEAP)
+// 基本型定義
+typedef unsigned char u8;
+
+// オブジェクトイベント構造体
+struct ObjectEvent;
+// スプライト構造体
+struct Sprite;
+
+// 外部関数宣言
+extern void DoRippleFieldEffect(struct ObjectEvent *objEvent, struct Sprite *sprite);
+extern void StartFieldEffectForObjectEvent(u8 fieldEffectId, struct ObjectEvent *objEvent);
+
+// 波紋地面エフェクト
+void EventObjectMovement_GroundEffect_Ripple(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    DoRippleFieldEffect(objEvent, sprite);
+}
+
+// 水たまり踏み地面エフェクト
+void GroundEffect_StepOnPuddle(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    StartFieldEffectForObjectEvent(0x0F, objEvent);
+}
+
+// 砂山地面エフェクト
+void GroundEffect_SandHeap(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    StartFieldEffectForObjectEvent(0x27, objEvent);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_RIPPLE_PUDDLE_SANDHEAP */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_JUMP_FAMILY)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned int u32;
+
+// 座標16構造体
+struct Coords16
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// ジャンプオブジェクトイベント構造体
+struct JumpObjectEvent
+{
+    u8 filler00[8];              // フィラー
+    u8 localId;                  // ローカルID
+    u8 mapNum;                   // マップ番号
+    u8 mapGroup;                 // マップグループ
+    u8 currentElevation:4;      // 現在の標高
+    u8 previousElevation:4;     // 前の標高
+    u8 filler0C[4];              // フィラー
+    struct Coords16 currentCoords;  // 現在の座標
+};
+
+// ジャンプスプライト構造体
+struct JumpSprite
+{
+    u8 filler00[5];    // フィラー
+    u8 tileNumHigh:2;  // タイル番号上位
+    u8 priority:2;     // プライオリティ
+    u8 paletteNum:4;   // パレット番号
+};
+
+// 外部変数宣言
+extern u32 gFieldEffectArguments[];
+
+// 外部関数宣言
+extern u32 FieldEffectStart(u8 fieldEffectId);
+extern u8 FindTallGrassFieldEffectSpriteId(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s16 y);
+
+/*
+ * The original call site preserves sprite in r1 when calling the already
+ * materialized tall-grass helper. Keep a two-argument local declaration
+ * so agbcc reproduces the exact original call sequence.
+ */
+extern void GroundEffect_SpawnOnTallGrass(struct JumpObjectEvent *objEvent, struct JumpSprite *sprite);
+
+// 背の高い草でジャンプ地面エフェクト
+void GroundEffect_JumpOnTallGrass(struct JumpObjectEvent *objEvent, struct JumpSprite *sprite)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = 2;
+    FieldEffectStart(0x0C);
+
+    if (FindTallGrassFieldEffectSpriteId(
+            objEvent->localId,
+            objEvent->mapNum,
+            objEvent->mapGroup,
+            objEvent->currentCoords.x,
+            objEvent->currentCoords.y) == 0x40)
+        GroundEffect_SpawnOnTallGrass(objEvent, sprite);
+}
+
+// 長草でジャンプ地面エフェクト
+void GroundEffect_JumpOnLongGrass(struct JumpObjectEvent *objEvent, struct JumpSprite *sprite)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = 2;
+    FieldEffectStart(0x12);
+}
+
+// 浅い水でジャンプ地面エフェクト
+void GroundEffect_JumpOnShallowWater(struct JumpObjectEvent *objEvent, struct JumpSprite *sprite)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = sprite->priority;
+    FieldEffectStart(0x10);
+}
+
+// 水でジャンプ地面エフェクト
+void GroundEffect_JumpOnWater(struct JumpObjectEvent *objEvent, struct JumpSprite *sprite)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = sprite->priority;
+    FieldEffectStart(0x0E);
+}
+
+// ジャンプ着地埃地面エフェクト
+void GroundEffect_JumpLandingDust(struct JumpObjectEvent *objEvent, struct JumpSprite *sprite)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    gFieldEffectArguments[2] = objEvent->previousElevation;
+    gFieldEffectArguments[3] = sprite->priority;
+    FieldEffectStart(0x0A);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_JUMP_FAMILY */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_SHORT_GRASS_HOT_SPRINGS)
+// 基本型定義
+typedef unsigned char u8;
+
+// オブジェクトイベント構造体
+struct ObjectEvent;
+// スプライト構造体
+struct Sprite;
+
+// 外部関数宣言
+extern void StartFieldEffectForObjectEvent(u8 fieldEffectId, struct ObjectEvent *objEvent);
+
+// 短草地面エフェクト
+void GroundEffect_ShortGrass(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    StartFieldEffectForObjectEvent(0x29, objEvent);
+}
+
+// 温泉地面エフェクト
+void GroundEffect_HotSprings(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    StartFieldEffectForObjectEvent(0x2A, objEvent);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_SHORT_GRASS_HOT_SPRINGS */
+#if defined(EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DISPATCH)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef u8 bool8;
+typedef signed short s16;
+
+// 定数定義
+#define FALSE 0
+#define TRUE  1
+
+// 地面エフェクトフラグ定義
+#define GROUND_EFFECT_FLAG_TALL_GRASS        (1u << 1)  // 背の高い草
+#define GROUND_EFFECT_FLAG_FLOWING_WATER     (1u << 6)  // 流水
+#define GROUND_EFFECT_FLAG_STEP_ON_PUDDLE    (1u << 10) // 水たまり踏み
+#define GROUND_EFFECT_FLAG_SAND_HEAP         (1u << 11) // 砂山
+#define GROUND_EFFECT_FLAG_SHORT_GRASS       (1u << 17) // 短草
+#define GROUND_EFFECT_FLAG_HOT_SPRINGS       (1u << 18) // 温泉
+
+// 座標16構造体
+struct Coords16
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// 地面エフェクトオブジェクト構造体
+struct GroundEffectObject
+{
+    u32 active:1;                              // アクティブ
+    u32 singleMovementActive:1;                // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;           // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;           // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;         // 覆い地面エフェクト無効
+    u32 landingJump:1;                          // 着地ジャンプ
+    u32 heldMovementActive:1;                   // 保持移動アクティブ
+    u32 heldMovementFinished:1;                 // 保持移動完了
+
+    u32 frozen:1;                               // 凍結
+    u32 facingDirectionLocked:1;               // 向きロック
+    u32 disableAnim:1;                          // アニメーション無効
+    u32 enableAnim:1;                           // アニメーション有効
+    u32 inanimate:1;                            // 無生命
+    u32 invisible:1;                            // 不可視
+    u32 offScreen:1;                            // 画面外
+    u32 trackedByCamera:1;                      // カメラ追跡
+
+    u32 isPlayer:1;                             // プレイヤー
+    u32 hasReflection:1;                        // 反射あり
+    u32 inShortGrass:1;                         // 短草中
+    u32 inShallowFlowingWater:1;                // 浅い流水中
+    u32 inSandPile:1;                           // 砂山中
+    u32 inHotSprings:1;                         // 温泉中
+    u32 hasShadow:1;                            // 影あり
+    u32 spriteAnimPausedBackup:1;               // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;        // ジャンプ着地地面エフェクト無効
+    u32 fixedPriority:1;                         // 固定プライオリティ
+    u32 hideReflection:1;                       // 反射非表示
+    u32 fillerFlags:4;                          // フィラーフラグ
+
+    u8 filler04[12];                            // フィラー
+    struct Coords16 currentCoords;               // 現在の座標
+};
+
+// 地面エフェクトスプライト構造体
+struct GroundEffectSprite
+{
+    u8 filler00[5];    // フィラー
+    u8 tileNumHigh:2;  // タイル番号上位
+    u8 priority:2;     // プライオリティ
+    u8 paletteNum:4;   // パレット番号
+};
+
+// 地面エフェクト関数型
+typedef void (*GroundEffectFunc)(struct GroundEffectObject *, struct GroundEffectSprite *);
+
+// 外部変数宣言
+extern u32 gFieldEffectArguments[];
+extern GroundEffectFunc gGroundEffectFuncs[];
+
+// 外部関数宣言
+extern u32 FieldEffectStart(u8 fieldEffectId);
+extern bool8 EventObjectIsFarawayIslandMew(struct GroundEffectObject *objEvent);
+extern bool8 ShouldMewShakeGrass(struct GroundEffectObject *objEvent);
+extern void UpdateEventObjectZCoordAndPriority(struct GroundEffectObject *objEvent);
+extern void GetAllGroundEffectFlags_OnSpawn(struct GroundEffectObject *objEvent, u32 *flags);
+extern void GetAllGroundEffectFlags_OnBeginStep(struct GroundEffectObject *objEvent, u32 *flags);
+extern void GetAllGroundEffectFlags_OnFinishStep(struct GroundEffectObject *objEvent, u32 *flags);
+extern void SetEventObjectSpriteOamTableForLongGrass(struct GroundEffectObject *objEvent, struct GroundEffectSprite *sprite);
+
+// 海藻地面エフェクト
+void GroundEffect_Seaweed(struct GroundEffectObject *objEvent, struct GroundEffectSprite *sprite)
+{
+    gFieldEffectArguments[0] = objEvent->currentCoords.x;
+    gFieldEffectArguments[1] = objEvent->currentCoords.y;
+    FieldEffectStart(0x35);
+}
+
+// フラグ付き地面エフェクトを実行する
+void DoFlaggedGroundEffects(struct GroundEffectObject *objEvent, struct GroundEffectSprite *sprite, u32 flags)
+{
+    u8 i;
+
+    if (EventObjectIsFarawayIslandMew(objEvent) == TRUE
+     && ShouldMewShakeGrass(objEvent) == FALSE)
+        return;
+
+    for (i = 0; i <= 19; i++, flags >>= 1)
+    {
+        if (flags & 1)
+            gGroundEffectFuncs[i](objEvent, sprite);
+    }
+}
+
+// 一部の地面エフェクトをフィルタリングする
+void filters_out_some_ground_effects(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (objEvent->disableCoveringGroundEffects)
+    {
+        objEvent->inShortGrass = FALSE;
+        objEvent->inSandPile = FALSE;
+        objEvent->inShallowFlowingWater = FALSE;
+        objEvent->inHotSprings = FALSE;
+        *flags &= ~(GROUND_EFFECT_FLAG_TALL_GRASS
+                  | GROUND_EFFECT_FLAG_FLOWING_WATER
+                  | GROUND_EFFECT_FLAG_SAND_HEAP
+                  | GROUND_EFFECT_FLAG_SHORT_GRASS
+                  | GROUND_EFFECT_FLAG_HOT_SPRINGS);
+    }
+}
+
+// ジャンプ中は水たまり踏み地面エフェクトをフィルタリングする
+void FilterOutStepOnPuddleGroundEffectIfJumping(struct GroundEffectObject *objEvent, u32 *flags)
+{
+    if (objEvent->landingJump)
+        *flags &= ~GROUND_EFFECT_FLAG_STEP_ON_PUDDLE;
+}
+
+// スポーン時の地面エフェクトを実行する
+void DoGroundEffects_OnSpawn(struct GroundEffectObject *objEvent, struct GroundEffectSprite *sprite)
+{
+    if (objEvent->triggerGroundEffectsOnMove)
+    {
+        u32 flags = 0;
+
+        UpdateEventObjectZCoordAndPriority(objEvent);
+        GetAllGroundEffectFlags_OnSpawn(objEvent, &flags);
+        SetEventObjectSpriteOamTableForLongGrass(objEvent, sprite);
+        DoFlaggedGroundEffects(objEvent, sprite, flags);
+        objEvent->triggerGroundEffectsOnMove = FALSE;
+        objEvent->disableCoveringGroundEffects = FALSE;
+    }
+}
+
+// 歩行開始時の地面エフェクトを実行する
+void DoGroundEffects_OnBeginStep(struct GroundEffectObject *objEvent, struct GroundEffectSprite *sprite)
+{
+    if (objEvent->triggerGroundEffectsOnMove)
+    {
+        u32 flags = 0;
+
+        UpdateEventObjectZCoordAndPriority(objEvent);
+        GetAllGroundEffectFlags_OnBeginStep(objEvent, &flags);
+        SetEventObjectSpriteOamTableForLongGrass(objEvent, sprite);
+        filters_out_some_ground_effects(objEvent, &flags);
+        DoFlaggedGroundEffects(objEvent, sprite, flags);
+        objEvent->triggerGroundEffectsOnMove = FALSE;
+        objEvent->disableCoveringGroundEffects = FALSE;
+    }
+}
+
+// 歩行完了時の地面エフェクトを実行する
+void DoGroundEffects_OnFinishStep(struct GroundEffectObject *objEvent, struct GroundEffectSprite *sprite)
+{
+    if (objEvent->triggerGroundEffectsOnStop)
+    {
+        u32 flags = 0;
+
+        UpdateEventObjectZCoordAndPriority(objEvent);
+        GetAllGroundEffectFlags_OnFinishStep(objEvent, &flags);
+        SetEventObjectSpriteOamTableForLongGrass(objEvent, sprite);
+        FilterOutStepOnPuddleGroundEffectIfJumping(objEvent, &flags);
+        DoFlaggedGroundEffects(objEvent, sprite, flags);
+        objEvent->triggerGroundEffectsOnStop = FALSE;
+        objEvent->landingJump = FALSE;
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GROUND_EFFECT_DISPATCH */
+#if defined(EVENT_OBJECT_MOVEMENT_FREEZE_UNFREEZE)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0
+#define TRUE  1
+#define OBJECT_EVENTS_COUNT 16  // オブジェクトイベント数
+
+// 凍結オブジェクトイベント構造体
+struct FreezeObjectEvent
+{
+    u32 active:1;                              // アクティブ
+    u32 singleMovementActive:1;                // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;           // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;           // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;         // 覆い地面エフェクト無効
+    u32 landingJump:1;                          // 着地ジャンプ
+    u32 heldMovementActive:1;                   // 保持移動アクティブ
+    u32 heldMovementFinished:1;                 // 保持移動完了
+
+    u32 frozen:1;                               // 凍結
+    u32 facingDirectionLocked:1;               // 向きロック
+    u32 disableAnim:1;                          // アニメーション無効
+    u32 enableAnim:1;                           // アニメーション有効
+    u32 inanimate:1;                            // 無生命
+    u32 invisible:1;                            // 不可視
+    u32 offScreen:1;                            // 画面外
+    u32 trackedByCamera:1;                      // カメラ追跡
+
+    u32 isPlayer:1;                             // プレイヤー
+    u32 hasReflection:1;                        // 反射あり
+    u32 inShortGrass:1;                         // 短草中
+    u32 inShallowFlowingWater:1;                // 浅い流水中
+    u32 inSandPile:1;                           // 砂山中
+    u32 inHotSprings:1;                         // 温泉中
+    u32 hasShadow:1;                            // 影あり
+    u32 spriteAnimPausedBackup:1;               // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;        // ジャンプ着地地面エフェクト無効
+    u32 fixedPriority:1;                         // 固定プライオリティ
+    u32 hideReflection:1;                       // 反射非表示
+    u32 fillerFlags:4;                          // フィラーフラグ
+
+    u8 spriteId;          // スプライトID
+    u8 filler05[31];      // フィラー
+};
+
+// 凍結スプライト構造体
+struct FreezeSprite
+{
+    u8 filler00[0x2C];      // フィラー
+    u8 filler2C:6;          // フィラー
+    u8 animPaused:1;       // アニメーション一時停止
+    u8 affineAnimPaused:1; // アフィンアニメーション一時停止
+    u8 filler2D[0x17];     // フィラー
+};
+
+// 凍結プレイヤーアバター構造体
+struct FreezePlayerAvatar
+{
+    u8 filler00[5];       // フィラー
+    u8 objectEventId;     // オブジェクトイベントID
+};
+
+// 外部変数宣言
+extern struct FreezeSprite gSprites[64];
+extern struct FreezeObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
+extern struct FreezePlayerAvatar gPlayerAvatar;
+
+// オブジェクトイベントを凍結する
+bool8 FreezeEventObject(struct FreezeObjectEvent *objEvent)
+{
+    if (objEvent->heldMovementActive || objEvent->frozen)
+        return TRUE;
+
+    objEvent->frozen = TRUE;
+    objEvent->spriteAnimPausedBackup = gSprites[objEvent->spriteId].animPaused;
+    objEvent->spriteAffineAnimPausedBackup = gSprites[objEvent->spriteId].affineAnimPaused;
+    gSprites[objEvent->spriteId].animPaused = TRUE;
+    gSprites[objEvent->spriteId].affineAnimPaused = TRUE;
+    return FALSE;
+}
+
+// オブジェクトイベントをすべて凍結する
+void FreezeEventObjects(void)
+{
+    u8 i;
+
+    for (i = 0; i <= 15; i++)
+    {
+        if (gObjectEvents[i].active
+         && i != gPlayerAvatar.objectEventId)
+            FreezeEventObject(&gObjectEvents[i]);
+    }
+}
+
+// 1つを除くオブジェクトイベントを凍結する
+void FreezeEventObjectsExceptOne(u8 objectEventId)
+{
+    u8 i;
+
+    for (i = 0; i <= 15; i++)
+    {
+        if (i != objectEventId
+         && gObjectEvents[i].active
+         && i != gPlayerAvatar.objectEventId)
+            FreezeEventObject(&gObjectEvents[i]);
+    }
+}
+
+// オブジェクトイベントを解凍する
+void UnfreezeEventObject(struct FreezeObjectEvent *objEvent)
+{
+    if (objEvent->active && objEvent->frozen)
+    {
+        objEvent->frozen = FALSE;
+        gSprites[objEvent->spriteId].animPaused = objEvent->spriteAnimPausedBackup;
+        gSprites[objEvent->spriteId].affineAnimPaused = objEvent->spriteAffineAnimPausedBackup;
+    }
+}
+
+// オブジェクトイベントをすべて解凍する
+void UnfreezeEventObjects(void)
+{
+    u8 i;
+
+    for (i = 0; i <= 15; i++)
+    {
+        if (gObjectEvents[i].active)
+            UnfreezeEventObject(&gObjectEvents[i]);
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FREEZE_UNFREEZE */
+#if defined(EVENT_OBJECT_MOVEMENT_MINISTEP_STEPS)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+
+// 16ビット座標構造体
+struct Coords16
+{
+    s16 x;  // X座標
+    s16 y;  // Y座標
+};
+
+// ミニステップスプライト構造体
+struct MinistepSprite
+{
+    u8 filler00[0x20];  // フィラー
+    u16 x;  // X座標
+    u16 y;  // Y座標
+};
+
+// 方向別移動座標オフセット配列
+extern const struct Coords16 gMoveCoordOffsetsByDirection[];
+
+// 1ステップ移動
+void Step1(struct MinistepSprite *sprite, u8 direction)
+{
+    sprite->x += gMoveCoordOffsetsByDirection[direction].x;
+    sprite->y += gMoveCoordOffsetsByDirection[direction].y;
+}
+
+// 2ステップ移動
+void Step2(struct MinistepSprite *sprite, u8 direction)
+{
+    sprite->x += gMoveCoordOffsetsByDirection[direction].x << 1;
+    sprite->y += gMoveCoordOffsetsByDirection[direction].y << 1;
+}
+
+// 3ステップ移動
+void Step3(struct MinistepSprite *sprite, u8 direction)
+{
+    sprite->x += gMoveCoordOffsetsByDirection[direction].x
+               + (gMoveCoordOffsetsByDirection[direction].x << 1);
+    sprite->y += gMoveCoordOffsetsByDirection[direction].y
+               + (gMoveCoordOffsetsByDirection[direction].y << 1);
+}
+
+// 4ステップ移動
+void Step4(struct MinistepSprite *sprite, u8 direction)
+{
+    sprite->x += gMoveCoordOffsetsByDirection[direction].x << 2;
+    sprite->y += gMoveCoordOffsetsByDirection[direction].y << 2;
+}
+
+// 8ステップ移動
+void Step8(struct MinistepSprite *sprite, u8 direction)
+{
+    sprite->x += gMoveCoordOffsetsByDirection[direction].x << 3;
+    sprite->y += gMoveCoordOffsetsByDirection[direction].y << 3;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_MINISTEP_STEPS */
+#if defined(EVENT_OBJECT_MOVEMENT_NPC_MINISTEP)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0  // 偽
+#define TRUE 1  // 真
+
+// NPCミニステップスプライト構造体
+struct NpcMiniStepSprite
+{
+    u8 filler00[0x2E];  // フィラー
+    s16 data[8];  // データ
+};
+
+// ミニステップコールバック型定義
+typedef void (*MiniStepCallback)(struct NpcMiniStepSprite *, u8);
+
+// 継続時間スロット別ミニステップコールバックシーケンス配列
+extern const MiniStepCallback *const gMiniStepCallbackSequencesByDurationSlot[];
+// ミニステップ継続時間配列
+extern const s16 gMiniStepDurations[];
+// 1ステップ移動
+extern void Step1(struct NpcMiniStepSprite *sprite, u8 direction);
+
+// NPCミニステップリセット
+void oamt_npc_ministep_reset(struct NpcMiniStepSprite *sprite, u8 direction, u8 durationSlot)
+{
+    sprite->data[3] = direction;
+    sprite->data[4] = durationSlot;
+    sprite->data[5] = 0;
+}
+
+// NPCミニステップ実行
+bool8 obj_npc_ministep(struct NpcMiniStepSprite *sprite)
+{
+    if (sprite->data[5] < gMiniStepDurations[sprite->data[4]])
+    {
+        gMiniStepCallbackSequencesByDurationSlot[sprite->data[4]][sprite->data[5]](
+            sprite, sprite->data[3]);
+        sprite->data[5]++;
+        if (sprite->data[5] >= gMiniStepDurations[sprite->data[4]])
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// ゆっくり歩行スプライトデータを設定
+void SetWalkSlowSpriteData(struct NpcMiniStepSprite *sprite, u8 direction)
+{
+    sprite->data[3] = direction;
+    sprite->data[4] = 0;
+    sprite->data[5] = 0;
+}
+
+// ゆっくり歩行アニメーションを更新
+bool8 UpdateWalkSlowAnim(struct NpcMiniStepSprite *sprite)
+{
+    if (!(sprite->data[4] & 1))
+    {
+        // 1ステップ移動
+        Step1(sprite, sprite->data[3]);
+        sprite->data[5]++;
+    }
+    sprite->data[4]++;
+
+    if (sprite->data[5] > 15)
+        return TRUE;
+    return FALSE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_NPC_MINISTEP */
+#if defined(EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS)
+// 基本型定義
+typedef signed char s8;
+typedef signed short s16;
+
+// 外部変数宣言
+extern const s8 gMovementOffsetTable1[];
+extern const s8 gMovementOffsetTable2[];
+
+// 8の字Yオフセットを取得する
+s16 GetFigure8YOffset(s16 index)
+{
+    return gMovementOffsetTable2[index];
+}
+
+// 8の字Xオフセットを取得する
+s16 GetFigure8XOffset(s16 index)
+{
+    return gMovementOffsetTable1[index];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FIGURE8_OFFSETS */
+#if defined(EVENT_OBJECT_MOVEMENT_LOCK_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef signed int s32;
+typedef u8 bool8;
+typedef u32 bool32;
+
+// 定数定義
+#define FALSE 0  // 偽
+#define TRUE 1  // 真
+#define NULL ((void *)0)  // NULLポインタ
+#define OBJECT_EVENTS_COUNT 16  // オブジェクトイベント数
+#define LOCALID_NONE 0  // ローカルIDなし
+
+// オブジェクトイベント構造体
+struct ObjectEvent
+{
+    u32 active:1;  // アクティブ
+    u32 singleMovementActive:1;  // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;  // 移動時に地面エフェクトをトリガー
+    u32 triggerGroundEffectsOnStop:1;  // 停止時に地面エフェクトをトリガー
+    u32 disableCoveringGroundEffects:1;  // 地面エフェクトを無効化
+    u32 landingJump:1;  // 着地ジャンプ
+    u32 heldMovementActive:1;  // 保持移動アクティブ
+    u32 heldMovementFinished:1;  // 保持移動完了
+
+    u32 frozen:1;  // 凍結
+    u32 facingDirectionLocked:1;  // 向き固定
+    u32 disableAnim:1;  // アニメーション無効化
+    u32 enableAnim:1;  // アニメーション有効化
+    u32 inanimate:1;  // 無生物
+    u32 invisible:1;  // 不可視
+    u32 offScreen:1;  // 画面外
+    u32 trackedByCamera:1;  // カメラ追跡
+
+    u32 isPlayer:1;  // プレイヤー
+    u32 hasReflection:1;  // 反射あり
+    u32 inShortGrass:1;  // 短い草の中
+    u32 inShallowFlowingWater:1;  // 浅い流れる水の中
+    u32 inSandPile:1;  // 砂の山の中
+    u32 inHotSprings:1;  // 温泉の中
+    u32 hasShadow:1;  // 影あり
+    u32 spriteAnimPausedBackup:1;  // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;  // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;  // ジャンプ着地地面エフェクトを無効化
+    u32 fixedPriority:1;  // 固定優先度
+    u32 hideReflection:1;  // 反射を非表示
+    u32 paddingFlags:4;  // パディングフラグ
+
+    u8 spriteId;  // スプライトID
+    u8 graphicsId;  // グラフィックID
+    u8 movementType;  // 移動タイプ
+    u8 trainerType;  // トレーナータイプ
+    u8 localId;  // ローカルID
+    u8 filler09[0x1B];  // フィラー
+};
+
+// スプライト構造体
+struct Sprite
+{
+    u8 filler00[0x20];  // フィラー
+    s16 x;  // X座標
+    s16 y;  // Y座標
+    s16 x2;  // X座標2
+    s16 y2;  // Y座標2
+    s8 centerToCornerVecX;  // 中心から角へのベクトルX
+    s8 centerToCornerVecY;  // 中心から角へのベクトルY
+    u8 animNum;  // アニメーション番号
+    u8 animCmdIndex;  // アニメーションコマンドインデックス
+    u8 animDelayCounter:6;  // アニメーション遅延カウンター
+    u8 animPaused:1;  // アニメーション一時停止
+    u8 affineAnimPaused:1;  // アフィンアニメーション一時停止
+    u8 animLoopCounter;  // アニメーションループカウンター
+    s16 data[8];  // データ
+};
+
+#define sActionFuncId data[2]  // アクション関数ID
+
+// ロックされたアニメーションオブジェクトイベント構造体
+struct LockedAnimObjectEvents
+{
+    u8 localIds[OBJECT_EVENTS_COUNT];  // ローカルID配列
+    u8 count;  // カウント
+    u8 padding[3];  // パディング
+};
+
+// オブジェクトイベントグラフィック情報構造体
+struct ObjectEventGraphicsInfo
+{
+    u8 filler00[0x0C];  // フィラー
+    u8 paletteSlot:4;  // パレットスロット
+    u8 shadowSize:2;  // 影サイズ
+    u8 inanimate:1;  // 無生物
+    u8 disableReflectionPaletteLoad:1;  // 反射パレット読み込みを無効化
+};
+
+extern struct LockedAnimObjectEvents *gEwram_JP_02037258;
+#define sLockedAnimObjectEvents gEwram_JP_02037258
+
+// ゼロ初期化済みメモリを割り当て
+extern void *AllocZeroed(u32 size);
+// メモリを解放
+extern void Free(void *ptr);
+// イベントオブジェクトグラフィック情報を取得
+extern const struct ObjectEventGraphicsInfo *GetEventObjectGraphicsInfo(u8 graphicsId);
+
+// ロックされたオブジェクトイベントインデックスを検索
+u8 FindLockedObjectEventIndex(struct ObjectEvent *objectEvent);
+
+// アニメーションロック（ステップ0）
+u8 MovementAction_LockAnim_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    bool32 ableToStore = FALSE;
+    if (sLockedAnimObjectEvents == NULL)
+    {
+        // ゼロ初期化済みメモリを割り当て
+        sLockedAnimObjectEvents = AllocZeroed(sizeof(struct LockedAnimObjectEvents));
+        sLockedAnimObjectEvents->localIds[0] = objectEvent->localId;
+        sLockedAnimObjectEvents->count = 1;
+        ableToStore = TRUE;
+    }
+    else
+    {
+        u8 i;
+        u8 firstFreeSlot = OBJECT_EVENTS_COUNT;
+        bool32 found = FALSE;
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            if (firstFreeSlot == OBJECT_EVENTS_COUNT
+             && sLockedAnimObjectEvents->localIds[i] == LOCALID_NONE)
+                firstFreeSlot = i;
+
+            if (sLockedAnimObjectEvents->localIds[i] == objectEvent->localId)
+            {
+                found = TRUE;
+                break;
+            }
+        }
+
+        if (!found && firstFreeSlot != OBJECT_EVENTS_COUNT)
+        {
+            sLockedAnimObjectEvents->localIds[firstFreeSlot] = objectEvent->localId;
+            sLockedAnimObjectEvents->count++;
+            ableToStore = TRUE;
+        }
+    }
+
+    if (ableToStore == TRUE)
+    {
+        objectEvent->inanimate = TRUE;
+        objectEvent->facingDirectionLocked = TRUE;
+    }
+
+    sprite->sActionFuncId = 1;
+    return TRUE;
+}
+
+// アニメーションロック解除（ステップ0）
+u8 MovementAction_UnlockAnim_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    bool32 ableToStore;
+    u8 index;
+
+    sprite->sActionFuncId = 1;
+    if (sLockedAnimObjectEvents != NULL)
+    {
+        ableToStore = FALSE;
+        // ロックされたオブジェクトイベントインデックスを検索
+        index = FindLockedObjectEventIndex(objectEvent);
+        if (index != OBJECT_EVENTS_COUNT)
+        {
+            sLockedAnimObjectEvents->localIds[index] = LOCALID_NONE;
+            sLockedAnimObjectEvents->count--;
+            ableToStore = TRUE;
+        }
+
+        if (sLockedAnimObjectEvents->count == 0)
+        {
+            // メモリを解放
+            Free(sLockedAnimObjectEvents);
+            sLockedAnimObjectEvents = NULL;
+        }
+
+        if (ableToStore == TRUE)
+        {
+            objectEvent->inanimate =
+                GetEventObjectGraphicsInfo(objectEvent->graphicsId)->inanimate;
+            objectEvent->facingDirectionLocked = FALSE;
+            sprite->animPaused = 0;
+        }
+    }
+
+    return TRUE;
+}
+
+// ロックされたオブジェクトイベントインデックスを検索
+u8 FindLockedObjectEventIndex(struct ObjectEvent *objectEvent)
+{
+    u8 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (sLockedAnimObjectEvents->localIds[i] == objectEvent->localId)
+            return i;
+    }
+
+    return OBJECT_EVENTS_COUNT;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_LOCK_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_LEVITATE_TASK)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+
+// オブジェクトイベント構造体
+struct ObjectEvent
+{
+    u8 filler00[4];  // フィラー
+    u8 spriteId;  // スプライトID
+    u8 filler05[0x16];  // フィラー
+    u8 warpArrowSpriteId;  // ワープ矢印スプライトID
+};
+
+// スプライト構造体
+struct Sprite
+{
+    u8 filler00[0x26];  // フィラー
+    s16 y2;  // Y座標2
+    u8 filler28[0x1C];  // フィラー
+};
+
+// タスク構造体
+struct Task
+{
+    u8 filler00[8];  // フィラー
+    s16 data[16];  // データ
+};
+
+extern struct Sprite gSprites[];
+extern struct Task gTasks[];
+
+// タスクを作成
+extern u8 CreateTask(void (*func)(u8), u8 priority);
+// タスクを破棄
+extern void DestroyTask(u8 taskId);
+// 2つのハーフワードにワードを格納
+extern void StoreWordInTwoHalfwords(s16 *h, u32 word);
+// 2つのハーフワードからワードを読み込み
+extern void LoadWordFromTwoHalfwords(s16 *h, u32 *word);
+
+// 浮遊移動を適用
+void ApplyLevitateMovement(u8 taskId);
+
+// 浮遊移動タスクを作成
+void CreateLevitateMovementTask(struct ObjectEvent *objectEvent)
+{
+    u8 taskId = CreateTask(ApplyLevitateMovement, 0xFF);
+    struct Task *task = &gTasks[taskId];
+
+    // 2つのハーフワードにワードを格納
+    StoreWordInTwoHalfwords(&task->data[0], (u32)objectEvent);
+    objectEvent->warpArrowSpriteId = taskId;
+    task->data[3] = 0xFFFF;
+}
+
+// 浮遊移動を適用
+void ApplyLevitateMovement(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    struct ObjectEvent *objectEvent;
+    struct Sprite *sprite;
+
+    // 2つのハーフワードからワードを読み込み
+    LoadWordFromTwoHalfwords(&task->data[0], (u32 *)&objectEvent);
+    sprite = &gSprites[objectEvent->spriteId];
+
+    if (!(task->data[2] & 3))
+        sprite->y2 += task->data[3];
+
+    if (!(task->data[2] & 0xF))
+        task->data[3] = -task->data[3];
+
+    task->data[2]++;
+}
+
+// 浮遊移動タスクを破棄
+void DestroyLevitateMovementTask(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    struct ObjectEvent *objectEvent;
+
+    // 2つのハーフワードからワードを読み込み
+    LoadWordFromTwoHalfwords(&task->data[0], (u32 *)&objectEvent);
+    // タスクを破棄
+    DestroyTask(taskId);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_LEVITATE_TASK */
+#if defined(EVENT_OBJECT_MOVEMENT_FREEZE_FLY)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0
+#define TRUE 1
+#define OBJECT_EVENTS_COUNT 16  // オブジェクトイベント数
+#define DISPLAY_HEIGHT 160      // 表示高さ
+
+// 凍結オブジェクトイベント構造体
+struct FreezeObjectEvent
+{
+    u32 active:1;                              // アクティブ
+    u32 singleMovementActive:1;                // 単一移動アクティブ
+    u32 triggerGroundEffectsOnMove:1;           // 移動時地面エフェクトトリガー
+    u32 triggerGroundEffectsOnStop:1;           // 停止時地面エフェクトトリガー
+    u32 disableCoveringGroundEffects:1;         // 覆い地面エフェクト無効
+    u32 landingJump:1;                          // 着地ジャンプ
+    u32 heldMovementActive:1;                   // 保持移動アクティブ
+    u32 heldMovementFinished:1;                 // 保持移動完了
+
+    u32 frozen:1;                               // 凍結
+    u32 facingDirectionLocked:1;               // 向きロック
+    u32 disableAnim:1;                          // アニメーション無効
+    u32 enableAnim:1;                           // アニメーション有効
+    u32 inanimate:1;                            // 無生命
+    u32 invisible:1;                            // 不可視
+    u32 offScreen:1;                            // 画面外
+    u32 trackedByCamera:1;                      // カメラ追跡
+
+    u32 isPlayer:1;                             // プレイヤー
+    u32 hasReflection:1;                        // 反射あり
+    u32 inShortGrass:1;                         // 短草中
+    u32 inShallowFlowingWater:1;                // 浅い流水中
+    u32 inSandPile:1;                           // 砂山中
+    u32 inHotSprings:1;                         // 温泉中
+    u32 hasShadow:1;                            // 影あり
+    u32 spriteAnimPausedBackup:1;               // スプライトアニメーション一時停止バックアップ
+
+    u32 spriteAffineAnimPausedBackup:1;         // スプライトアフィンアニメーション一時停止バックアップ
+    u32 disableJumpLandingGroundEffect:1;        // ジャンプ着地地面エフェクト無効
+    u32 fixedPriority:1;                         // 固定プライオリティ
+    u32 hideReflection:1;                       // 反射非表示
+    u32 fillerFlags:4;                          // フィラーフラグ
+
+    u8 spriteId;          // スプライトID
+    u8 filler05[31];      // フィラー
+};
+
+// 凍結プレイヤーアバター構造体
+struct FreezePlayerAvatar
+{
+    u8 filler00[5];       // フィラー
+    u8 objectEventId;     // オブジェクトイベントID
+};
+
+// オブジェクトイベント構造体
+struct ObjectEvent
+{
+    u8 filler00[0x24];  // フィラー
+};
+
+// スプライト構造体
+struct Sprite
+{
+    u8 filler00[0x26];  // フィラー
+    s16 y2;             // Y座標2
+    u8 filler28[6];     // フィラー
+    s16 data[8];        // データ配列
+};
+
+// 外部変数宣言
+extern struct FreezeObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
+extern struct FreezePlayerAvatar gPlayerAvatar;
+
+// 外部関数宣言
+extern bool8 FreezeEventObject(struct FreezeObjectEvent *objEvent);
+
+// 2つを除くオブジェクトイベントを凍結する
+void FreezeObjectEventsExceptTwo(u8 objectEventId1, u8 objectEventId2)
+{
+    u8 i;
+
+    for (i = 0; i <= 15; i++)
+    {
+        if (i != objectEventId1
+         && i != objectEventId2
+         && gObjectEvents[i].active
+         && i != gPlayerAvatar.objectEventId)
+            FreezeEventObject(&gObjectEvents[i]);
+    }
+}
+
+// 上に飛ぶステップ0
+u8 MovementAction_FlyUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    sprite->y2 = 0;
+    sprite->data[2]++;
+    return FALSE;
+}
+
+// 上に飛ぶステップ1
+u8 MovementAction_FlyUp_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    sprite->y2 -= 8;
+    if (sprite->y2 == -DISPLAY_HEIGHT)
+        sprite->data[2]++;
+    return FALSE;
+}
+
+// 下に飛ぶステップ0
+u8 MovementAction_FlyDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    sprite->y2 = -DISPLAY_HEIGHT;
+    sprite->data[2]++;
+    return FALSE;
+}
+
+// 下に飛ぶステップ1
+u8 MovementAction_FlyDown_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    sprite->y2 += 8;
+    if (sprite->y2 == 0)
+        sprite->data[2]++;
+    return FALSE;
+}
+
+// 完了アクション
+u8 MovementAction_Finish(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    return TRUE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FREEZE_FLY */
+#if defined(EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_HELPERS)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+
+// 定数定義
+#define TRUE 1
+
+// オブジェクトイベントフィールドエフェクト構造体
+struct ObjectEventFieldEffect
+{
+    u32 fillerBits0_21:22;  // フィラービット0-21
+    u32 hasShadow:1;        // 影を持つ
+    u32 fillerBits23_31:9;  // フィラービット23-31
+    u8 filler04;            // フィラー
+    u8 graphicsId;          // グラフィックID
+};
+
+// フィールドエフェクトスプライト構造体
+struct FieldEffectSprite
+{
+    u8 filler00[0x20];  // フィラー
+    s16 x;              // X座標
+    s16 y;              // Y座標
+};
+
+// フィールドエフェクトグラフィック情報構造体
+struct FieldEffectGraphicsInfo
+{
+    u8 filler00[0x0A];  // フィラー
+    s16 height;         // 高さ
+};
+
+// 外部変数宣言
+extern u32 gFieldEffectArguments[];
+
+// 外部関数宣言
+extern void EventObjectGetLocalIdAndMap(
+    void *objEvent,
+    u32 *arg0,
+    u32 *arg1,
+    u32 *arg2);
+extern u32 FieldEffectStart(u8 fieldEffectId);
+extern const void *GetEventObjectGraphicsInfo(u8 graphicsId);
+
+// オブジェクトイベントのフィールドエフェクトを開始する
+u32 StartFieldEffectForObjectEvent(
+    u8 fieldEffectId,
+    struct ObjectEventFieldEffect *objEvent)
+{
+    EventObjectGetLocalIdAndMap(
+        objEvent,
+        &gFieldEffectArguments[0],
+        &gFieldEffectArguments[1],
+        &gFieldEffectArguments[2]);
+    return FieldEffectStart(fieldEffectId);
+}
+
+// 影フィールドエフェクトを実行する
+void DoShadowFieldEffect(struct ObjectEventFieldEffect *objEvent)
+{
+    if (!objEvent->hasShadow)
+    {
+        objEvent->hasShadow = TRUE;
+        StartFieldEffectForObjectEvent(3, objEvent);
+    }
+}
+
+// 波紋フィールドエフェクトを実行する
+void DoRippleFieldEffect(
+    struct ObjectEventFieldEffect *objEvent,
+    struct FieldEffectSprite *sprite)
+{
+    const struct FieldEffectGraphicsInfo *graphicsInfo =
+        (const struct FieldEffectGraphicsInfo *)GetEventObjectGraphicsInfo(
+            objEvent->graphicsId);
+
+    gFieldEffectArguments[0] = sprite->x;
+    gFieldEffectArguments[1] =
+        sprite->y + (graphicsInfo->height >> 1) - 2;
+    gFieldEffectArguments[2] = 151;
+    gFieldEffectArguments[3] = 3;
+    FieldEffectStart(5);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FIELD_EFFECT_OBJECT_HELPERS */
+#if defined(EVENT_OBJECT_MOVEMENT_UNION_ROOM_VIRTUAL_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef signed int s32;
+typedef u8 bool8;
+typedef u32 bool32;
+
+// 定数定義
+#define FALSE 0  // 偽
+#define TRUE 1  // 真
+#define MAX_SPRITES 64  // 最大スプライト数
+#define DISPLAY_HEIGHT 160  // 表示高さ
+#define UNION_ROOM_SPAWN_IN  1  // ユニオンルーム出現（内部）
+#define UNION_ROOM_SPAWN_OUT 2  // ユニオンルーム出現（外部）
+
+// ユニオンスプライト構造体
+struct UnionSprite
+{
+    u8 filler00[0x20];  // フィラー
+    s16 x;  // X座標
+    s16 y;  // Y座標
+    s16 x2;  // X座標2
+    s16 y2;  // Y座標2
+    u8 filler28[6];  // フィラー
+    s16 data[8];  // データ
+    u8 filler3E[6];  // フィラー
+};
+
+extern struct UnionSprite gSprites[MAX_SPRITES];
+// 仮想オブジェクトスプライトIDを取得
+extern int GetVirtualObjectSpriteId(u8 virtualObjId);
+// AGBアサート
+extern void AGBAssert(const void *file, int line, const void *expr, int stop);
+extern const u8 gEventObjectMovementData_084E6CA8[];
+
+// ユニオンルームオブジェクトを上に移動
+void MoveUnionRoomObjectUp(struct UnionSprite *sprite)
+{
+    switch (sprite->data[4])
+    {
+    case 0:
+        sprite->y2 = 0;
+        sprite->data[4]++;
+    case 1:
+        sprite->y2 -= 8;
+        if (sprite->y2 == -DISPLAY_HEIGHT)
+        {
+            sprite->y2 = 0;
+            sprite->data[2] = TRUE;
+            sprite->data[3] = 0;
+            sprite->data[4] = 0;
+        }
+        break;
+    }
+}
+
+// ユニオンルームオブジェクトを下に移動
+void MoveUnionRoomObjectDown(struct UnionSprite *sprite)
+{
+    switch (sprite->data[4])
+    {
+    case 0:
+        sprite->y2 = -DISPLAY_HEIGHT;
+        sprite->data[4]++;
+    case 1:
+        sprite->y2 += 8;
+        if (sprite->y2 == 0)
+        {
+            sprite->data[3] = 0;
+            sprite->data[4] = 0;
+        }
+        break;
+    }
+}
+
+// 仮想オブジェクトアニメーションを更新
+void VirtualObject_UpdateAnim(struct UnionSprite *sprite)
+{
+    switch (sprite->data[3])
+    {
+    case UNION_ROOM_SPAWN_IN:
+        // ユニオンルームオブジェクトを下に移動
+        MoveUnionRoomObjectDown(sprite);
+        break;
+    case UNION_ROOM_SPAWN_OUT:
+        // ユニオンルームオブジェクトを上に移動
+        MoveUnionRoomObjectUp(sprite);
+        break;
+    case 0:
+        break;
+    default:
+        sprite->data[3] = 0;
+        // AGBアサート
+        AGBAssert(
+            gEventObjectMovementData_084E6CA8,
+            0x3106,
+            (const void *)0x084E6CB4,
+            TRUE);
+        break;
+    }
+}
+
+// 仮想オブジェクトがアニメーション中かどうかをチェック
+bool32 IsVirtualObjectAnimating(u8 virtualObjId)
+{
+    u8 spriteId = GetVirtualObjectSpriteId(virtualObjId);
+    if (spriteId == MAX_SPRITES)
+        return FALSE;
+    if (gSprites[spriteId].data[3] != 0)
+        return TRUE;
+    return FALSE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_UNION_ROOM_VIRTUAL_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_VIRTUAL_OBJECTS)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef signed int s32;
+typedef u8 bool8;
+typedef u32 bool32;
+
+// 定数定義
+#define FALSE 0  // 偽
+#define TRUE 1  // 真
+#define NULL ((void *)0)  // NULLポインタ
+#define MAX_SPRITES 64  // 最大スプライト数
+#define SUBSPRITES_OFF 0  // サブスプライトオフ
+#define SUBSPRITES_IGNORE_PRIORITY 2  // サブスプライト優先度無視
+
+struct VirtualSprite;
+// スプライトコールバック型定義
+typedef void (*SpriteCallback)(struct VirtualSprite *);
+
+// OAMデータ構造体
+struct OamData
+{
+    u16 y:8;  // Y座標
+    u16 affineMode:2;  // アフィンモード
+    u16 objMode:2;  // オブジェクトモード
+    u16 mosaic:1;  // モザイク
+    u16 bpp:1;  // ビット深度
+    u16 shape:2;  // 形状
+    u16 x:9;  // X座標
+    u16 matrixNum:5;  // マトリックス番号
+    u16 size:2;  // サイズ
+    u16 tileNum:10;  // タイル番号
+    u16 priority:2;  // 優先度
+    u16 paletteNum:4;  // パレット番号
+    u16 affineParam;  // アフィンパラメータ
+};
+
+// 仮想スプライト構造体
+struct VirtualSprite
+{
+    struct OamData oam;  // OAMデータ
+    const void *anims;  // アニメーション
+    const void *images;  // 画像
+    const void *affineAnims;  // アフィンアニメーション
+    const void *template;  // テンプレート
+    const void *subspriteTables;  // サブスプライトテーブル
+    SpriteCallback callback;  // コールバック
+    s16 x;  // X座標
+    s16 y;  // Y座標
+    s16 x2;  // X座標2
+    s16 y2;  // Y座標2
+    s8 centerToCornerVecX;  // 中心から角へのベクトルX
+    s8 centerToCornerVecY;  // 中心から角へのベクトルY
+    u8 animNum;  // アニメーション番号
+    u8 animCmdIndex;  // アニメーションコマンドインデックス
+    u8 animDelayCounter:6;  // アニメーション遅延カウンター
+    u8 animPaused:1;  // アニメーション一時停止
+    u8 affineAnimPaused:1;  // アフィンアニメーション一時停止
+    u8 animLoopCounter;  // アニメーションループカウンター
+    s16 data[8];  // データ
+
+    u16 inUse:1;  // 使用中
+    u16 coordOffsetEnabled:1;  // 座標オフセット有効
+    u16 invisible:1;  // 不可視
+    u16 flags_3:1;  // フラグ3
+    u16 flags_4:1;  // フラグ4
+    u16 flags_5:1;  // フラグ5
+    u16 flags_6:1;  // フラグ6
+    u16 flags_7:1;  // フラグ7
+
+    u16 hFlip:1;  // 水平反転
+    u16 vFlip:1;  // 垂直反転
+    u16 animBeginning:1;  // アニメーション開始
+    u16 affineAnimBeginning:1;  // アフィンアニメーション開始
+    u16 animEnded:1;  // アニメーション終了
+    u16 affineAnimEnded:1;  // アフィンアニメーション終了
+    u16 usingSheet:1;  // シート使用中
+    u16 anchored:1;  // アンカー
+
+    u16 sheetTileStart;  // シートタイル開始
+    u8 subspriteTableNum:6;  // サブスプライトテーブル番号
+    u8 subspriteMode:2;  // サブスプライトモード
+    u8 subpriority;  // サブプライオリティ
+};
+
+// 仮想オブジェクトグラフィック情報構造体
+struct VirtualObjectGraphicsInfo
+{
+    u8 filler00[0x0C];  // フィラー
+    u8 paletteSlot:4;  // パレットスロット
+    u8 filler0C_hi:4;  // フィラー0C上位
+    u8 filler0D[3];  // フィラー0D
+    const struct OamData *oam;  // OAMデータ
+    const void *subspriteTables;  // サブスプライトテーブル
+    u32 filler18;  // フィラー18
+    const void *images;  // 画像
+};
+
+extern struct VirtualSprite gSprites[MAX_SPRITES];
+// イベントオブジェクトスプライトサブプライオリティと可視性を更新
+extern void UpdateEventObjectSpriteSubpriorityAndVisibility(struct VirtualSprite *sprite);
+// スプライトを破棄
+extern void DestroySprite(struct VirtualSprite *sprite);
+// 向きアニメーション番号を取得
+extern u8 GetFaceDirectionAnimNum(u8 direction);
+// スプライトアニメーションを開始
+extern void StartSpriteAnim(struct VirtualSprite *sprite, u8 animNum);
+// イベントオブジェクトグラフィック情報を取得
+extern const struct VirtualObjectGraphicsInfo *GetEventObjectGraphicsInfo(u8 graphicsId);
+// サブスプライトテーブルを設定
+extern void SetSubspriteTables(struct VirtualSprite *sprite, const void *subspriteTables);
+
+// 仮想オブジェクトを破棄
+void DestroyVirtualObjects(void)
+{
+    int i;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct VirtualSprite *sprite = &gSprites[i];
+        if (sprite->inUse
+         && sprite->callback == UpdateEventObjectSpriteSubpriorityAndVisibility)
+            // スプライトを破棄
+            DestroySprite(sprite);
+    }
+}
+
+// 仮想オブジェクトスプライトIDを取得
+int GetVirtualObjectSpriteId(u8 virtualObjId)
+{
+    int i;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct VirtualSprite *sprite = &gSprites[i];
+        if (sprite->inUse
+         && sprite->callback == UpdateEventObjectSpriteSubpriorityAndVisibility
+         && (u8)sprite->data[0] == virtualObjId)
+            return i;
+    }
+    return MAX_SPRITES;
+}
+
+// 仮想オブジェクトを回転
+void TurnVirtualObject(u8 virtualObjId, u8 direction)
+{
+    u8 spriteId = GetVirtualObjectSpriteId(virtualObjId);
+    if (spriteId != MAX_SPRITES)
+        // スプライトアニメーションを開始
+        StartSpriteAnim(&gSprites[spriteId], GetFaceDirectionAnimNum(direction));
+}
+
+// 仮想オブジェクトグラフィックを設定
+void SetVirtualObjectGraphics(u8 virtualObjId, u8 graphicsId)
+{
+    int spriteId = GetVirtualObjectSpriteId(virtualObjId);
+    if (spriteId != MAX_SPRITES)
+    {
+        struct VirtualSprite *sprite = &gSprites[spriteId];
+        const struct VirtualObjectGraphicsInfo *graphicsInfo = GetEventObjectGraphicsInfo(graphicsId);
+        u16 tileNum = sprite->oam.tileNum;
+
+        sprite->oam = *graphicsInfo->oam;
+        sprite->oam.tileNum = tileNum;
+        sprite->oam.paletteNum = graphicsInfo->paletteSlot;
+        sprite->images = graphicsInfo->images;
+
+        if (graphicsInfo->subspriteTables == NULL)
+        {
+            sprite->subspriteTables = NULL;
+            sprite->subspriteTableNum = 0;
+            sprite->subspriteMode = SUBSPRITES_OFF;
+        }
+        else
+        {
+            // サブスプライトテーブルを設定
+            SetSubspriteTables(sprite, graphicsInfo->subspriteTables);
+            sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+        }
+        // スプライトアニメーションを開始
+        StartSpriteAnim(sprite, 0);
+    }
+}
+
+// 仮想オブジェクトの不可視性を設定
+void SetVirtualObjectInvisibility(u8 virtualObjId, bool32 invisible)
+{
+    u8 spriteId = GetVirtualObjectSpriteId(virtualObjId);
+    if (spriteId == MAX_SPRITES)
+        return;
+    if (invisible)
+        gSprites[spriteId].data[2] = TRUE;
+    else
+        gSprites[spriteId].data[2] = FALSE;
+}
+
+// 仮想オブジェクトが不可視かどうかをチェック
+bool32 IsVirtualObjectInvisible(u8 virtualObjId)
+{
+    u8 spriteId = GetVirtualObjectSpriteId(virtualObjId);
+    if (spriteId == MAX_SPRITES)
+        return FALSE;
+    return (gSprites[spriteId].data[2] == TRUE);
+}
+
+// 仮想オブジェクトスプライトアニメーションを設定
+void SetVirtualObjectSpriteAnim(u8 virtualObjId, u8 animNum)
+{
+    u8 spriteId = GetVirtualObjectSpriteId(virtualObjId);
+    if (spriteId != MAX_SPRITES)
+    {
+        gSprites[spriteId].data[3] = animNum;
+        gSprites[spriteId].data[4] = 0;
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_VIRTUAL_OBJECTS */
+#if defined(EVENT_OBJECT_MOVEMENT_VISIBILITY)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef signed short s16;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0  // 偽
+#define TRUE 1  // 真
+#define DISPLAY_WIDTH 240  // 表示幅
+#define DISPLAY_HEIGHT 160  // 表示高さ
+
+// 可視性用スプライト構造体
+struct VisibilitySprite
+{
+    u8 filler00[0x20];  // フィラー
+    s16 x;  // X座標
+    s16 y;  // Y座標
+    s16 x2;  // X座標2
+    s16 y2;  // Y座標2
+    s8 centerToCornerVecX;  // 中心から角へのベクトルX
+    s8 centerToCornerVecY;  // 中心から角へのベクトルY
+    u8 filler2A[4];  // フィラー
+    s16 data[8];  // データ
+
+    u16 inUse:1;  // 使用中
+    u16 coordOffsetEnabled:1;  // 座標オフセット有効
+    u16 invisible:1;  // 不可視
+    u16 flags_3:1;  // フラグ3
+    u16 flags_4:1;  // フラグ4
+    u16 flags_5:1;  // フラグ5
+    u16 flags_6:1;  // フラグ6
+    u16 flags_7:1;  // フラグ7
+
+    u16 hFlip:1;  // 水平反転
+    u16 vFlip:1;  // 垂直反転
+    u16 animBeginning:1;  // アニメーション開始
+    u16 affineAnimBeginning:1;  // アフィンアニメーション開始
+    u16 animEnded:1;  // アニメーション終了
+    u16 affineAnimEnded:1;  // アフィンアニメーション終了
+    u16 usingSheet:1;  // シート使用中
+    u16 anchored:1;  // アンカー
+
+    u16 sheetTileStart;  // シートタイル開始
+    u8 subspriteTableNum:6;  // サブスプライトテーブル番号
+    u8 subspriteMode:2;  // サブスプライトモード
+    u8 subpriority;  // サブプライオリティ
+};
+
+extern s16 gSpriteCoordOffsetX;
+extern s16 gSpriteCoordOffsetY;
+
+// 仮想オブジェクトアニメーションを更新
+extern void VirtualObject_UpdateAnim(struct VisibilitySprite *sprite);
+// Z座標別オブジェクトサブプライオリティを設定
+extern void SetObjectSubpriorityByZCoord(u8 elevation, struct VisibilitySprite *sprite, u8 subpriority);
+
+// イベントオブジェクトスプライト可視性を更新
+void UpdateEventObjectSpriteVisibility(struct VisibilitySprite *sprite, bool8 invisible)
+{
+    u16 x, y;
+    s16 x2, y2;
+
+    sprite->invisible = invisible;
+
+    if (sprite->coordOffsetEnabled)
+    {
+        x = sprite->x + sprite->x2 + sprite->centerToCornerVecX + gSpriteCoordOffsetX;
+        y = sprite->y + sprite->y2 + sprite->centerToCornerVecY + gSpriteCoordOffsetY;
+    }
+    else
+    {
+        x = sprite->x + sprite->x2 + sprite->centerToCornerVecX;
+        y = sprite->y + sprite->y2 + sprite->centerToCornerVecY;
+    }
+
+    x2 = x - (sprite->centerToCornerVecX >> 1);
+    y2 = y - (sprite->centerToCornerVecY >> 1);
+
+    if ((s16)x >= DISPLAY_WIDTH + 16 || x2 < -16)
+        sprite->invisible = TRUE;
+    if ((s16)y >= DISPLAY_HEIGHT + 16 || y2 < -16)
+        sprite->invisible = TRUE;
+}
+
+// イベントオブジェクトスプライトサブプライオリティと可視性を更新
+void UpdateEventObjectSpriteSubpriorityAndVisibility(struct VisibilitySprite *sprite)
+{
+    // 仮想オブジェクトアニメーションを更新
+    VirtualObject_UpdateAnim(sprite);
+    // Z座標別オブジェクトサブプライオリティを設定
+    SetObjectSubpriorityByZCoord(sprite->data[1], sprite, 1);
+    // イベントオブジェクトスプライト可視性を更新
+    UpdateEventObjectSpriteVisibility(sprite, sprite->data[2]);
+}
+#endif /* EVENT_OBJECT_MOVEMENT_VISIBILITY */
+#if defined(EVENT_OBJECT_MOVEMENT_DELAY_SPRITE_ANIM)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0
+#define TRUE 1
+
+// 移動スプライト構造体
+struct MovementSprite
+{
+    u8 filler00[0x2A];            // フィラー
+    u8 animNum;                   // アニメーション番号
+    u8 animCmdIndex;              // アニメーションコマンドインデックス
+    u8 animDelayCounter:6;        // アニメーション遅延カウンター
+    u8 animPaused:1;              // アニメーション一時停止
+    u8 affineAnimPaused:1;        // アフィンアニメーション一時停止
+    u8 animLoopCounter;           // アニメーションループカウンター
+    s16 data[8];                  // データ配列
+
+    u16 inUse:1;                  // 使用中
+    u16 coordOffsetEnabled:1;     // 座標オフセット有効
+    u16 invisible:1;              // 不可視
+    u16 flags_3:1;                // フラグ3
+    u16 flags_4:1;                // フラグ4
+    u16 flags_5:1;                // フラグ5
+    u16 flags_6:1;                // フラグ6
+    u16 flags_7:1;                // フラグ7
+
+    u16 hFlip:1;                  // 水平反転
+    u16 vFlip:1;                  // 垂直反転
+    u16 animBeginning:1;          // アニメーション開始
+    u16 affineAnimBeginning:1;    // アフィンアニメーション開始
+    u16 animEnded:1;              // アニメーション終了
+    u16 affineAnimEnded:1;        // アフィンアニメーション終了
+    u16 usingSheet:1;             // シート使用中
+    u16 anchored:1;               // アンカー
+
+    u16 sheetTileStart;           // シートタイル開始
+    u8 subspriteTableNum:6;       // サブスプライトテーブル番号
+    u8 subspriteMode:2;           // サブスプライトモード
+    u8 subpriority;               // サブプライオリティ
+};
+
+// 外部関数宣言
+extern void SeekSpriteAnim(struct MovementSprite *sprite, u8 animCmdIndex);
+
+// 移動遅延を設定する
+void SetMovementDelay(struct MovementSprite *sprite, s16 timer)
+{
+    sprite->data[3] = timer;
+}
+
+// 移動遅延を待つ
+bool8 WaitForMovementDelay(struct MovementSprite *sprite)
+{
+    if (--sprite->data[3] == 0)
+        return TRUE;
+    else
+        return FALSE;
+}
+
+// スプライトアニメーションを設定して開始する
+void SetAndStartSpriteAnim(struct MovementSprite *sprite, u8 animNum, u8 animCmdIndex)
+{
+    sprite->animNum = animNum;
+    sprite->animPaused = FALSE;
+    SeekSpriteAnim(sprite, animCmdIndex);
+}
+
+// スプライトアニメーションが終了したかどうかを確認する
+bool8 SpriteAnimEnded(struct MovementSprite *sprite)
+{
+    if (sprite->animEnded)
+        return TRUE;
+    else
+        return FALSE;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DELAY_SPRITE_ANIM */
+#if defined(EVENT_OBJECT_MOVEMENT_FIGURE8_JUMP)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed char s8;
+typedef signed short s16;
+typedef u8 bool8;
+
+// 定数定義
+#define FALSE 0
+#define TRUE 1
+#define JUMP_DISTANCE_IN_PLACE 0  // その場ジャンプ距離
+#define JUMP_HALFWAY 1            // ジャンプ中間
+#define JUMP_FINISHED 0xFF        // ジャンプ完了
+#define FIGURE_8_LENGTH 72        // 8の字長
+
+// 8の字ジャンプスプライト構造体
+struct Figure8JumpSprite
+{
+    u8 filler00[0x24];  // フィラー
+    s16 x2;              // X座標2
+    s16 y2;              // Y座標2
+    u8 filler28[0x0C];   // フィラー
+    s16 data3;           // データ3
+    s16 data4;           // データ4
+    s16 data5;           // データ5
+    s16 data6;           // データ6
+    s16 data7;           // データ7
+};
+
+// 外部関数宣言
+extern void Step1(struct Figure8JumpSprite *sprite, u8 direction);
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+extern s16 GetFigure8XOffset(s16 index);
+extern s16 GetFigure8YOffset(s16 index);
+
+// 8の字スプライトアニメーション
+bool8 AnimateSpriteInFigure8(struct Figure8JumpSprite *sprite)
+{
+    bool8 finished = FALSE;
+    switch (sprite->data7)
+    {
+    case 0:
+        sprite->x2 += GetFigure8XOffset(sprite->data6);
+        sprite->y2 += GetFigure8YOffset(sprite->data6);
+        break;
+    case 1:
+        sprite->x2 -= GetFigure8XOffset((FIGURE_8_LENGTH - 1) - sprite->data6);
+        sprite->y2 += GetFigure8YOffset((FIGURE_8_LENGTH - 1) - sprite->data6);
+        break;
+    case 2:
+        sprite->x2 -= GetFigure8XOffset(sprite->data6);
+        sprite->y2 += GetFigure8YOffset(sprite->data6);
+        break;
+    case 3:
+        sprite->x2 += GetFigure8XOffset((FIGURE_8_LENGTH - 1) - sprite->data6);
+        sprite->y2 += GetFigure8YOffset((FIGURE_8_LENGTH - 1) - sprite->data6);
+        break;
+    }
+    if (++sprite->data6 == FIGURE_8_LENGTH)
+    {
+        sprite->data6 = 0;
+        sprite->data7++;
+    }
+    if (sprite->data7 == 4)
+    {
+        sprite->y2 = 0;
+        sprite->x2 = 0;
+        finished = TRUE;
+    }
+    return finished;
+}
+
+// 外部変数宣言
+extern const s8 *const gMovementOffsetSequences[];
+extern const s16 gMovementOffsetDurations1[];
+extern const u8 gMovementOffsetShiftCounts1[];
+extern const s16 gMovementOffsetDurations2[];
+extern const u8 gMovementOffsetShiftCounts2[];
+
+// ジャンプY座標を取得する
+s16 GetJumpY(s16 i, u8 type)
+{
+    return gMovementOffsetSequences[type][i];
+}
+
+// ジャンプスプライトデータを設定する
+void SetJumpSpriteData(struct Figure8JumpSprite *sprite, u8 direction, u8 distance, u8 type)
+{
+    sprite->data3 = direction;
+    sprite->data4 = distance;
+    sprite->data5 = type;
+    sprite->data6 = 0;
+}
+
+// ジャンプスプライト移動を実行する
+u8 DoJumpSpriteMovement(struct Figure8JumpSprite *sprite)
+{
+    s16 distanceToTime[3];
+    u8 distanceToShift[3];
+    u8 result;
+    memcpy(distanceToTime, gMovementOffsetDurations1, 6);
+    memcpy(distanceToShift, gMovementOffsetShiftCounts1, 3);
+    result = 0;
+    if (sprite->data4 != JUMP_DISTANCE_IN_PLACE)
+        Step1(sprite, sprite->data3);
+    sprite->y2 = GetJumpY(sprite->data6 >> distanceToShift[sprite->data4], sprite->data5);
+    sprite->data6++;
+    if (sprite->data6 == (distanceToTime[sprite->data4] >> 1))
+        result = JUMP_HALFWAY;
+    if (sprite->data6 >= distanceToTime[sprite->data4])
+    {
+        sprite->y2 = 0;
+        result = JUMP_FINISHED;
+    }
+    return result;
+}
+
+// 特殊ジャンプスプライト移動を実行する
+u8 DoJumpSpecialSpriteMovement(struct Figure8JumpSprite *sprite)
+{
+    s16 distanceToTime[3];
+    u8 distanceToShift[3];
+    u8 result;
+    memcpy(distanceToTime, gMovementOffsetDurations2, 6);
+    memcpy(distanceToShift, gMovementOffsetShiftCounts2, 3);
+    result = 0;
+    if (sprite->data4 != JUMP_DISTANCE_IN_PLACE && !(sprite->data6 & 1))
+        Step1(sprite, sprite->data3);
+    sprite->y2 = GetJumpY(sprite->data6 >> distanceToShift[sprite->data4], sprite->data5);
+    sprite->data6++;
+    if (sprite->data6 == (distanceToTime[sprite->data4] >> 1))
+        result = JUMP_HALFWAY;
+    if (sprite->data6 >= distanceToTime[sprite->data4])
+    {
+        sprite->y2 = 0;
+        result = JUMP_FINISHED;
+    }
+    return result;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FIGURE8_JUMP */
+#if defined(EVENT_OBJECT_INIT_FIGURE8_SPRITE)
+// 基本型定義
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+// 8の字アニメーションスプライトスタブ構造体
+struct Figure8SpriteStub
+{
+    u8 pad00[0x3A];  // パディング
+    u16 data6;       // データ6
+    u16 data7;       // データ7
+};
+
+// 8の字アニメーション用スプライトを初期化する
+void InitSpriteForFigure8Anim(struct Figure8SpriteStub *sprite)
+{
+    sprite->data6 = 0;
+    sprite->data7 = 0;
+}
+#endif /* EVENT_OBJECT_INIT_FIGURE8_SPRITE */
+#if defined(EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS)
+// 基本型定義
+typedef unsigned char u8;
+
+// 外部変数宣言
+extern const u8 gFaceDirectionAnimNumsByDirection[];
+extern const u8 gMoveDirectionAnimNumsByDirection[];
+extern const u8 gMoveDirectionFastAnimNumsByDirection[];
+extern const u8 gMoveDirectionFasterAnimNumsByDirection[];
+extern const u8 gMoveDirectionFastestAnimNumsByDirection[];
+extern const u8 gJumpSpecialDirectionAnimNumsByDirection[];
+extern const u8 gAcroWheelieDirectionAnimNumsByDirection[];
+extern const u8 gAcroUnusedDirectionAnimNumsByDirection[];
+extern const u8 gAcroEndWheelieDirectionAnimNumsByDirection[];
+extern const u8 gAcroUnusedActionDirectionAnimNumsByDirection[];
+extern const u8 gAcroWheeliePedalDirectionAnimNumsByDirection[];
+extern const u8 gFishingDirectionAnimNumsByDirection[];
+extern const u8 gFishingNoCatchDirectionAnimNumsByDirection[];
+extern const u8 gFishingBiteDirectionAnimNumsByDirection[];
+extern const u8 gRunningDirectionAnimNumsByDirection[];
+
+// 向きアニメーション番号を取得する
+u8 GetFaceDirectionAnimNum(u8 direction)
+{
+    return gFaceDirectionAnimNumsByDirection[direction];
+}
+
+// 移動アニメーション番号を取得する
+u8 GetMoveDirectionAnimNum(u8 direction)
+{
+    return gMoveDirectionAnimNumsByDirection[direction];
+}
+
+// 移動（速）アニメーション番号を取得する
+u8 GetMoveDirectionFastAnimNum(u8 direction)
+{
+    return gMoveDirectionFastAnimNumsByDirection[direction];
+}
+
+// 移動（より速）アニメーション番号を取得する
+u8 GetMoveDirectionFasterAnimNum(u8 direction)
+{
+    return gMoveDirectionFasterAnimNumsByDirection[direction];
+}
+
+// 移動（最速）アニメーション番号を取得する
+u8 GetMoveDirectionFastestAnimNum(u8 direction)
+{
+    return gMoveDirectionFastestAnimNumsByDirection[direction];
+}
+
+// ジャンプ特殊アニメーション番号を取得する
+u8 GetJumpSpecialDirectionAnimNum(u8 direction)
+{
+    return gJumpSpecialDirectionAnimNumsByDirection[direction];
+}
+
+// アクロウィリーアニメーション番号を取得する
+u8 GetAcroWheelieDirectionAnimNum(u8 direction)
+{
+    return gAcroWheelieDirectionAnimNumsByDirection[direction];
+}
+
+// アクロ未使用アニメーション番号を取得する
+u8 GetAcroUnusedDirectionAnimNum(u8 direction)
+{
+    return gAcroUnusedDirectionAnimNumsByDirection[direction];
+}
+
+// アクロ終了ウィリーアニメーション番号を取得する
+u8 GetAcroEndWheelieDirectionAnimNum(u8 direction)
+{
+    return gAcroEndWheelieDirectionAnimNumsByDirection[direction];
+}
+
+// アクロ未使用アクションアニメーション番号を取得する
+u8 GetAcroUnusedActionDirectionAnimNum(u8 direction)
+{
+    return gAcroUnusedActionDirectionAnimNumsByDirection[direction];
+}
+
+// アクロウィリーペダルアニメーション番号を取得する
+u8 GetAcroWheeliePedalDirectionAnimNum(u8 direction)
+{
+    return gAcroWheeliePedalDirectionAnimNumsByDirection[direction];
+}
+
+// 釣りアニメーション番号を取得する
+u8 GetFishingDirectionAnimNum(u8 direction)
+{
+    return gFishingDirectionAnimNumsByDirection[direction];
+}
+
+// 釣り（釣れない）アニメーション番号を取得する
+u8 GetFishingNoCatchDirectionAnimNum(u8 direction)
+{
+    return gFishingNoCatchDirectionAnimNumsByDirection[direction];
+}
+
+// 釣り（ヒット）アニメーション番号を取得する
+u8 GetFishingBiteDirectionAnimNum(u8 direction)
+{
+    return gFishingBiteDirectionAnimNumsByDirection[direction];
+}
+
+// 走行アニメーション番号を取得する
+u8 GetRunningDirectionAnimNum(u8 direction)
+{
+    return gRunningDirectionAnimNumsByDirection[direction];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS */
+#if defined(EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS_STANDARD)
+// 基本型定義
+typedef unsigned char u8;
+
+// 外部変数宣言
+extern const u8 gFaceDirectionMovementActions[];
+extern const u8 gWalkSlowMovementActions[];
+extern const u8 gWalkNormalMovementActions[];
+extern const u8 gWalkFastMovementActions[];
+extern const u8 gRideWaterCurrentMovementActions[];
+extern const u8 gWalkFastestMovementActions[];
+extern const u8 gSlideMovementActions[];
+extern const u8 gPlayerRunMovementActions[];
+extern const u8 gJump2MovementActions[];
+extern const u8 gJumpInPlaceMovementActions[];
+extern const u8 gJumpInPlaceTurnAroundMovementActions[];
+extern const u8 gJumpMovementActions[];
+extern const u8 gJumpSpecialMovementActions[];
+extern const u8 gWalkInPlaceSlowMovementActions[];
+extern const u8 gWalkInPlaceNormalMovementActions[];
+extern const u8 gWalkInPlaceFastMovementActions[];
+extern const u8 gWalkInPlaceFastestMovementActions[];
+
+// 向き移動アクションを取得する
+u8 GetFaceDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gFaceDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// ゆっくり歩行移動アクションを取得する
+u8 GetWalkSlowMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkSlowMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// 普通歩行移動アクションを取得する
+u8 GetWalkNormalMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkNormalMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// 速歩移動アクションを取得する
+u8 GetWalkFastMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkFastMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// 水流に乗る移動アクションを取得する
+u8 GetRideWaterCurrentMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gRideWaterCurrentMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// 最速歩行移動アクションを取得する
+u8 GetWalkFastestMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkFastestMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// スライド移動アクションを取得する
+u8 GetSlideMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gSlideMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// プレイヤー走行移動アクションを取得する
+u8 GetPlayerRunMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gPlayerRunMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// ジャンプ2移動アクションを取得する
+u8 GetJump2MovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gJump2MovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// その場ジャンプ移動アクションを取得する
+u8 GetJumpInPlaceMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gJumpInPlaceMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// その場ジャンプ方向転換移動アクションを取得する
+u8 GetJumpInPlaceTurnAroundMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gJumpInPlaceTurnAroundMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// ジャンプ移動アクションを取得する
+u8 GetJumpMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gJumpMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// 特殊ジャンプ移動アクションを取得する
+u8 GetJumpSpecialMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gJumpSpecialMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// その場ゆっくり歩行移動アクションを取得する
+u8 GetWalkInPlaceSlowMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkInPlaceSlowMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// その場普通歩行移動アクションを取得する
+u8 GetWalkInPlaceNormalMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkInPlaceNormalMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// その場速歩移動アクションを取得する
+u8 GetWalkInPlaceFastMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkInPlaceFastMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// その場最速歩行移動アクションを取得する
+u8 GetWalkInPlaceFastestMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gWalkInPlaceFastestMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS_STANDARD */
+#if defined(EVENT_OBJECT_MOVEMENT_FACE_OPPOSITE_DIRECTION)
+// 基本型定義
+typedef unsigned char u8;
+
+// イベントオブジェクト構造体
+struct EventObjectJP;
+
+// 外部関数宣言
+extern u8 GetOppositeDirection(u8 direction);
+extern u8 GetFaceDirectionMovementAction(u8 direction);
+extern u8 EventObjectSetHeldMovement(struct EventObjectJP *eventObject, u8 movement);
+
+// 反対方向を向く
+u8 EventObjectFaceOppositeDirection(struct EventObjectJP *eventObject, u8 direction)
+{
+    return EventObjectSetHeldMovement(eventObject, GetFaceDirectionMovementAction(GetOppositeDirection(direction)));
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FACE_OPPOSITE_DIRECTION */
+#if defined(EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS_ACRO)
+// 基本型定義
+typedef unsigned char u8;
+
+// 外部変数宣言
+extern const u8 gAcroWheelieFaceDirectionMovementActions[];
+extern const u8 gAcroPopWheelieFaceDirectionMovementActions[];
+extern const u8 gAcroEndWheelieFaceDirectionMovementActions[];
+extern const u8 gAcroWheelieHopFaceDirectionMovementActions[];
+extern const u8 gAcroWheelieHopDirectionMovementActions[];
+extern const u8 gAcroWheelieJumpDirectionMovementActions[];
+extern const u8 gAcroWheelieInPlaceDirectionMovementActions[];
+extern const u8 gAcroPopWheelieMoveDirectionMovementActions[];
+extern const u8 gAcroWheelieMoveDirectionMovementActions[];
+extern const u8 gAcroEndWheelieMoveDirectionMovementActions[];
+
+// アクロウィリー向き移動アクションを取得する
+u8 GetAcroWheelieFaceDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroWheelieFaceDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロポップウィリー向き移動アクションを取得する
+u8 GetAcroPopWheelieFaceDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroPopWheelieFaceDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロ終了ウィリー向き移動アクションを取得する
+u8 GetAcroEndWheelieFaceDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroEndWheelieFaceDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロウィリーホップ向き移動アクションを取得する
+u8 GetAcroWheelieHopFaceDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroWheelieHopFaceDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロウィリーホップ移動アクションを取得する
+u8 GetAcroWheelieHopDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroWheelieHopDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロウィリージャンプ移動アクションを取得する
+u8 GetAcroWheelieJumpDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroWheelieJumpDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロウィリーその場移動アクションを取得する
+u8 GetAcroWheelieInPlaceDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroWheelieInPlaceDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロポップウィリー移動アクションを取得する
+u8 GetAcroPopWheelieMoveDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroPopWheelieMoveDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロウィリー移動アクションを取得する
+u8 GetAcroWheelieMoveDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroWheelieMoveDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+
+// アクロ終了ウィリー移動アクションを取得する
+u8 GetAcroEndWheelieMoveDirectionMovementAction(u8 direction)
+{
+    u8 actions[5];
+    memcpy(actions, gAcroEndWheelieMoveDirectionMovementActions, 5);
+    if (direction > 4)
+        direction = 0;
+    return actions[direction];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_DIRECTION_ACTIONS_ACRO */
+#if defined(EVENT_OBJECT_MOVEMENT_GET_OPPOSITE_DIRECTION)
+// 基本型定義
+typedef unsigned char u8;
+
+// 外部変数宣言
+extern const u8 gOppositeDirections[];
+
+// 外部関数宣言
+extern void *memcpy(void *dst, const void *src, unsigned long size);
+
+// 反対方向を取得する
+u8 GetOppositeDirection(u8 direction)
+{
+    u8 directions[8];
+    int index;
+
+    memcpy(directions, gOppositeDirections, 8);
+    index = direction - 1;
+    if ((u8)index > 7)
+        return direction;
+    return directions[index];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_GET_OPPOSITE_DIRECTION */
+#if defined(EVENT_OBJECT_MOVEMENT_FACING_DIRECTION_PAIR)
+// 基本型定義
+typedef unsigned char u8;
+
+// 外部変数宣言
+extern const u8 gFacingDirectionPairOffsets[4][4];
+
+// 向き方向ペアオフセット計算
+u8 zffu_offset_calc(u8 state, u8 direction)
+{
+    return gFacingDirectionPairOffsets[state - 1][direction - 1];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_FACING_DIRECTION_PAIR */
+#if defined(EVENT_OBJECT_MOVEMENT_STATE_TO_DIRECTION)
+// 基本型定義
+typedef unsigned char u8;
+
+// 状態から方向への変換テーブル
+extern const u8 gStateToDirectionTable[4][4];
+// オフセット計算
+extern u8 zffu_offset_calc(u8 state, u8 direction);
+
+// 状態から方向へ変換
+u8 state_to_direction(u8 state, u8 direction1, u8 direction2)
+{
+    if (direction1 == 0 || direction2 == 0 || direction1 > 4 || direction2 > 4)
+        return 0;
+
+    // オフセット計算
+    direction2 = zffu_offset_calc(direction1, direction2);
+    return gStateToDirectionTable[state - 1][direction2 - 1];
+}
+#endif /* EVENT_OBJECT_MOVEMENT_STATE_TO_DIRECTION */
+#if defined(EVENT_OBJECT_MOVEMENT_EXEC_HELD_ACTION)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト移動ディスパッチスタブ構造体
+struct EventObjectMovementDispatchStub
+{
+    u8 flags;              // フラグ
+    u8 pad01[0x1B];        // パディング
+    u8 movementActionId;    // 移動アクションID
+};
+
+// 移動スプライトディスパッチスタブ構造体
+struct MovementSpriteDispatchStub
+{
+    u8 pad00[0x32];        // パディング
+    s16 actionFuncId;      // アクション関数ID
+};
+
+// 移動アクション関数型
+typedef u8 (*MovementActionFunc)(
+    struct EventObjectMovementDispatchStub *,
+    struct MovementSpriteDispatchStub *);
+
+// 外部変数宣言
+extern MovementActionFunc *gMovementActionFuncTablePointers[];
+
+// 保持された移動アクションを実行する
+void EventObjectExecHeldMovementAction(
+    struct EventObjectMovementDispatchStub *eventObject,
+    struct MovementSpriteDispatchStub *sprite)
+{
+    if (gMovementActionFuncTablePointers[eventObject->movementActionId][sprite->actionFuncId](eventObject, sprite))
+    {
+        u8 flags = eventObject->flags;
+        flags |= 0x80;
+        eventObject->flags = flags;
+    }
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EXEC_HELD_ACTION */
+#if defined(EVENT_OBJECT_MOVEMENT_EXEC_SINGLE_ACTION)
+// 基本型定義
+typedef unsigned char u8;
+typedef signed short s16;
+
+// イベントオブジェクト移動ディスパッチスタブ構造体
+struct EventObjectMovementDispatchStub
+{
+    u8 flags;              // フラグ
+    u8 pad01[0x1B];        // パディング
+    u8 movementActionId;    // 移動アクションID
+};
+
+// 移動スプライトディスパッチスタブ構造体
+struct MovementSpriteDispatchStub
+{
+    u8 pad00[0x32];        // パディング
+    s16 actionFuncId;      // アクション関数ID
+};
+
+// 移動アクション関数型
+typedef u8 (*MovementActionFunc)(
+    struct EventObjectMovementDispatchStub *,
+    struct MovementSpriteDispatchStub *);
+
+// 外部変数宣言
+extern MovementActionFunc *gMovementActionFuncTablePointers[];
+
+// 単一の移動アクションを実行する
+u8 EventObjectExecSingleMovementAction(
+    struct EventObjectMovementDispatchStub *eventObject,
+    struct MovementSpriteDispatchStub *sprite)
+{
+    if (gMovementActionFuncTablePointers[eventObject->movementActionId][sprite->actionFuncId](eventObject, sprite))
+    {
+        eventObject->movementActionId = 0xFF;
+        sprite->actionFuncId = 0;
+        return 1;
+    }
+    return 0;
+}
+#endif /* EVENT_OBJECT_MOVEMENT_EXEC_SINGLE_ACTION */
