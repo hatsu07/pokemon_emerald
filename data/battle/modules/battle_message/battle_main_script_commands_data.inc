@@ -359,13 +359,13 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_PKMNENTHRALLEDBYX @ +0x44C
 	.4byte gBattleStringJP_PKMNIGNOREDX @ +0x450
 	.4byte gText_Rom_5AADA4 + 0x16 @ +0x454
-	.4byte gText_Rom_5AADCD @ +0x458
+	.4byte gBattleStringJP_OUTOFSAFARIBALLS @ +0x458
 	.4byte gBattleStringJP_PKMNSITEMCUREDPARALYSIS @ +0x45C
 	.4byte gBattleStringJP_PKMNSITEMCUREDPOISON @ +0x460
 	.4byte gBattleStringJP_PKMNSITEMHEALEDBURN @ +0x464
 	.4byte gBattleStringJP_PKMNSITEMDEFROSTEDIT @ +0x468
 	.4byte gBattleStringJP_PKMNSITEMWOKEIT @ +0x46C
-	.4byte gText_Rom_5AB2F2 @ +0x470
+	.4byte gBattleStringJP_PKMNSITEMSNAPPEDOUT @ +0x470
 	.4byte gText_Rom_5AB2F2 + 0x14 @ +0x474
 	.4byte gText_Rom_5AB336 @ +0x478
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8

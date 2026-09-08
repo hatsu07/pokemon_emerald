@@ -801,6 +801,8 @@ gText_Rom_5AADA4: @ 0x085AADA4
 	.byte 0xFD, 0x23, 0x1A, 0xFE, 0xFD, 0x06, 0x16, 0x00, 0x9F, 0x7B, 0xA0, 0x58, 0x2D, 0x00, 0x15, 0x3A
 	.byte 0x10, 0xAB, 0xFF
 	.globl gText_Rom_5AADCD
+	.globl gBattleStringJP_OUTOFSAFARIBALLS
+gBattleStringJP_OUTOFSAFARIBALLS: @ STRINGID STRINGID_OUTOFSAFARIBALLS semantic alias; opaque base retained
 gText_Rom_5AADCD: @ 0x085AADCD
 	.string "{PLAY_SE SE_DING_DONG}アナウンス『ピンポーン! サファリボールが\nなくなったので しゅうりょうでーす!\p{EOS}"
 	.if (. - gText_Rom_5AADCD) > 0x2e
@@ -1526,6 +1528,8 @@ gBattleStringJP_PKMNSITEMWOKEIT: @ 0x085AB2DF
 
 	@ src/battle_message.c:454 battle_message_line_454
 	.globl gText_Rom_5AB2F2
+	.globl gBattleStringJP_PKMNSITEMSNAPPEDOUT
+gBattleStringJP_PKMNSITEMSNAPPEDOUT: @ STRINGID STRINGID_PKMNSITEMSNAPPEDOUT semantic alias; opaque base retained
 gText_Rom_5AB2F2: @ 0x085AB2F2
 	.string "{B_SCR_NAME_WITH_PREFIX}は {B_LAST_ITEM}で\nこんらんが なおった!{EOS}"
 	.if (. - gText_Rom_5AB2F2) > 0x14
