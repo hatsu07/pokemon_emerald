@@ -1,7 +1,7 @@
-	.4byte gText_Rom_5ABD22
-	.4byte gText_Rom_5ABD26
-	.4byte gText_Rom_5ABD2A
-	.4byte gText_Rom_5ABD33
+	.4byte gText_BattleDomeRound1
+	.4byte gText_BattleDomeRound2
+	.4byte gText_BattleDomeSemifinal
+	.4byte gText_BattleDomeFinal
 
 	@ data/maps/BattleFrontier_BattleDomeBattleRoom/scripts.inc:977 BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope (+1 aliases)
 	.globl BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope_Copy_Rom_5ABD4C
