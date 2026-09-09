@@ -53,15 +53,15 @@ gPokeblockSpokeblockData_0859206C: @ 0x0859206C
 	.4byte gText_BlackPokeblock
 	.4byte gText_WhitePokeblock
 	.4byte gText_GoldPokeblock
-	.4byte gText_Rom_5C93A3
+	.4byte gText_ItemActionUse
 	.4byte PokeblockAction_UseOnField
 	.4byte gPartyMenuActionText_Toss
 	.4byte PokeblockAction_Toss
 	.4byte gText_Exit
 	.4byte PokeblockAction_Cancel
-	.4byte gText_Rom_5C93A3
+	.4byte gText_ItemActionUse
 	.4byte PokeblockAction_UseInBattle
-	.4byte gText_Rom_5C93A3
+	.4byte gText_ItemActionUse
 	.4byte PokeblockAction_UseOnPokeblockFeeder
 	.4byte gText_Rom_5C9438
 	.4byte PokeblockAction_GiveToContestLady

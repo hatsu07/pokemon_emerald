@@ -436,7 +436,7 @@ sPickupPercentages: @ 0x085DF7BE
 sPointerTable_085DF7EC:
 	@ ANALYSIS: SOURCE_RANGE offset=0x5DF7EC, size=0x78
 	@ semanticized-mass: resolved embedded ROM pointers
-	.4byte gText_Rom_5C93A3 @ ROM pointer 0x085C93A3
+	.4byte gText_ItemActionUse @ ROM pointer 0x085C93A3
 	.4byte ItemMenu_UseOutOfBattle @ ROM pointer 0x081ACC75
 	.4byte gPartyMenuActionText_Toss @ ROM pointer 0x085C93A7
 	.4byte ItemMenu_Toss @ ROM pointer 0x081ACCED
@@ -446,7 +446,7 @@ sPointerTable_085DF7EC:
 	.4byte ItemMenu_Give @ ROM pointer 0x081AD071
 	.4byte gText_Exit @ ROM pointer 0x085C93C8
 	.4byte ItemMenu_Cancel @ ROM pointer 0x081AD191
-	.4byte gText_Rom_5C93A3 @ ROM pointer 0x085C93A3
+	.4byte gText_ItemActionUse @ ROM pointer 0x085C93A3
 	.4byte ItemMenu_UseInBattle @ ROM pointer 0x081AD1D5
 	.byte 0xEA, 0x93, 0x5C, 0x08
 	.4byte ItemMenu_UseOutOfBattle @ ROM pointer 0x081ACC75

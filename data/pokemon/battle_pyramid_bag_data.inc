@@ -13,7 +13,7 @@ sPyramidBagListMenuTemplate: @ 0x085EF710
 	@ then fills items, totalItems and maxShowed at runtime.
 	@ Preserve JP packed fields exactly (not canonical EN initializer values).
 	rodata_list_menu_template 0, PyramidBagMoveCursorFunc, PrintItemQuantity, 0, 0, 0, 0, 8, 0, 2, 2, 0, 3, 0, 0, 0, 1, 0
-	.4byte gText_Rom_5C93A3
+	.4byte gText_ItemActionUse
 	.4byte BagAction_UseOnField
 	.4byte gPartyMenuActionText_Toss
 	.4byte BagAction_Toss
@@ -21,7 +21,7 @@ sPyramidBagListMenuTemplate: @ 0x085EF710
 	.4byte BagAction_Give
 	.4byte gText_Exit
 	.4byte BagAction_Cancel
-	.4byte gText_Rom_5C93A3
+	.4byte gText_ItemActionUse
 	.4byte BagAction_UseInBattle
 	.4byte gBattleSetupData_085C93D0
 	.4byte NULL
