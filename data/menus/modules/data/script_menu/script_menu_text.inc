@@ -941,14 +941,14 @@ gFieldSpecialsMenuText_Block01_Item04: @ 0x085CB060
 	.endif
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 19
 	@ src/data/script_menu.h:958 script_menu_line_958 (+1 aliases)
-	.globl gText_Rom_5FB902
-gText_Rom_5FB902: @ 0x085FB902
+	.globl gText_TrainerHillFloor2
+gText_TrainerHillFloor2: @ 0x085FB902
 	.string "2F{EOS}"
-	.if (. - gText_Rom_5FB902) > 0x3
-	.error "gText_Rom_5FB902 may not grow beyond its original slot"
+	.if (. - gText_TrainerHillFloor2) > 0x3
+	.error "gText_TrainerHillFloor2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FB902) < 0x3
-	.space 0x3 - (. - gText_Rom_5FB902)
+	.if (. - gText_TrainerHillFloor2) < 0x3
+	.space 0x3 - (. - gText_TrainerHillFloor2)
 	.endif
 
 	@ src/data/script_menu.h:957 script_menu_line_957 (+1 aliases)
