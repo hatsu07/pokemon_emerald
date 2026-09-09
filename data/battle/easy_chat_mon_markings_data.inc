@@ -7,8 +7,8 @@ sPointerTable_08579ED8:
 	@ pointer/nullable table
 	.4byte gText_EasyChatGroupPokemon @ +0x0
 	.4byte gText_EasyChatGroupTrainer @ +0x4
-	.4byte gText_Rom_579E77 @ +0x8
-	.4byte gText_Rom_579E7D @ +0xC
+	.4byte gText_EasyChatGroupStatus @ +0x8
+	.4byte gText_EasyChatGroupBattle @ +0xC
 	.4byte gText_EasyChatGroupGreetings @ +0x10
 	.4byte gText_EasyChatGroupPeople @ +0x14
 	.4byte gText_EasyChatGroupVoices @ +0x18

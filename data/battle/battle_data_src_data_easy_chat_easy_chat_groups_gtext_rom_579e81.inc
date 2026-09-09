@@ -1,22 +1,22 @@
 	@ src/battle_debug.c:319 battle_debug_line_319 (+1 aliases)
-	.globl gText_Rom_579E77
-gText_Rom_579E77: @ 0x08579E77
+	.globl gText_EasyChatGroupStatus
+gText_EasyChatGroupStatus: @ 0x08579E77
 	.string "ステータス{EOS}"
-	.if (. - gText_Rom_579E77) > 0x6
-	.error "gText_Rom_579E77 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupStatus) > 0x6
+	.error "gText_EasyChatGroupStatus may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579E77) < 0x6
-	.space 0x6 - (. - gText_Rom_579E77)
+	.if (. - gText_EasyChatGroupStatus) < 0x6
+	.space 0x6 - (. - gText_EasyChatGroupStatus)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_battle.h:244 easy_chat_group_battle_line_244 (+3 aliases)
-	.globl gText_Rom_579E7D
-gText_Rom_579E7D: @ 0x08579E7D
+	.globl gText_EasyChatGroupBattle
+gText_EasyChatGroupBattle: @ 0x08579E7D
 	.string "バトル{EOS}"
-	.if (. - gText_Rom_579E7D) > 0x4
-	.error "gText_Rom_579E7D may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupBattle) > 0x4
+	.error "gText_EasyChatGroupBattle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579E7D) < 0x4
-	.space 0x4 - (. - gText_Rom_579E7D)
+	.if (. - gText_EasyChatGroupBattle) < 0x4
+	.space 0x4 - (. - gText_EasyChatGroupBattle)
 	.endif
 	@ src/data/easy_chat/easy_chat_groups.h:57 easy_chat_groups_line_57 (+1 aliases)
 .globl gText_EasyChatGroupGreetings
