@@ -1087,7 +1087,7 @@
 	.set .L__inc_fragment_select_6d1b9ee012f2, 11
 	.include "data/battle/modules/strings/strings_data.inc"
 	.include "data/battle/modules/strings/rom_5_f7_c7_a_text.inc"
-	.include "data/generated/event_scripts/menus/modules/menu_specialized/menu_specialized_assets_and_sprite_data.inc"
+	.include "data/menus/modules/menu_specialized/menu_specialized_assets_and_sprite_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 20
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
 	.include "data/generated/event_scripts/menus/modules/menu_specialized/menu_specialized_and_ereader_helper_data.inc"
