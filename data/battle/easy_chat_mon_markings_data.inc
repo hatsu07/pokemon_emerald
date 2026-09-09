@@ -26,7 +26,7 @@ sPointerTable_08579ED8:
 	.4byte gText_EasyChatGroupMove1 @ +0x48
 	.4byte gText_EasyChatGroupMove2 @ +0x4C
 	.4byte gText_EasyChatGroupTrendySaying @ +0x50
-	.4byte gText_Rom_579ECF @ +0x54
+	.4byte gText_EasyChatGroupPokemon2 @ +0x54
 	@ pret/pokeemerald-jp direct xref for 0x08579F30: easy_chat.s: CopyEasyChatWord, GetEasyChatWordStringLength
 	.globl gEasyChatData_08579F30
 gEasyChatData_08579F30: @ 0x08579F30
