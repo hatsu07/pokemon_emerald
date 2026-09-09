@@ -63,7 +63,7 @@ gPokeblockSpokeblockData_0859206C: @ 0x0859206C
 	.4byte PokeblockAction_UseInBattle
 	.4byte gText_ItemActionUse
 	.4byte PokeblockAction_UseOnPokeblockFeeder
-	.4byte gText_Rom_5C9438
+	.4byte gText_ItemActionGive
 	.4byte PokeblockAction_GiveToContestLady
 	@ pret/pokeemerald-jp direct xref for 0x085920E4: pokeblock.s: OpenPokeblockCase
 	.globl gPokeblockSpokeblockData_085920E4
