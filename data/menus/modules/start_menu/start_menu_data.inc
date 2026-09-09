@@ -33,9 +33,9 @@ sPointerTable_084E8C2C:
 	.4byte StartMenuPokemonCallback @ +0xC
 	.4byte gText_Rom_4E8B61 @ +0x10
 	.4byte StartMenuBagCallback @ +0x14
-	.4byte gText_Rom_4E8B65 @ +0x18
+	.4byte gText_StartMenuPokeNav @ +0x18
 	.4byte StartMenuPokeNavCallback @ +0x1C
-	.4byte gText_Rom_4E8B65 + 0x5 @ +0x20
+	.4byte gText_StartMenuPlayerName @ +0x20
 	.4byte StartMenuPlayerNameCallback @ +0x24
 	.4byte gText_MenuOptionSave @ +0x28
 	.4byte StartMenuSaveCallback @ +0x2C
@@ -45,7 +45,7 @@ sPointerTable_084E8C2C:
 	.4byte StartMenuExitCallback @ +0x3C
 	.4byte gText_Retire @ +0x40
 	.4byte StartMenuSafariZoneRetireCallback @ +0x44
-	.4byte gText_Rom_4E8B65 + 0x5 @ +0x48
+	.4byte gText_StartMenuPlayerName @ +0x48
 	.4byte StartMenuLinkModePlayerNameCallback @ +0x4C
 	.4byte gText_Rest @ +0x50
 	.4byte StartMenuSaveCallback @ +0x54

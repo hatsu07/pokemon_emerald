@@ -33,18 +33,22 @@ gText_Rom_4E8B61: @ 0x084E8B61
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:82 easy_chat_group_trainer_line_82 (+2 aliases)
-	.globl gText_Rom_4E8B65
-gText_Rom_4E8B65: @ 0x084E8B65
+	.globl gText_StartMenuPokeNav
+gText_StartMenuPokeNav: @ 0x084E8B65
 	.string "ポケナビ{EOS}"
-	.if (. - gText_Rom_4E8B65) > 0x5
-	.error "gText_Rom_4E8B65 may not grow beyond its original slot"
+	.if (. - gText_StartMenuPokeNav) > 0x5
+	.error "gText_StartMenuPokeNav may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_4E8B65) < 0x5
-	.space 0x5 - (. - gText_Rom_4E8B65)
+	.if (. - gText_StartMenuPokeNav) < 0x5
+	.space 0x5 - (. - gText_StartMenuPokeNav)
 	.endif
-	@ analyzed canonical ROM range 0x084E8B6A-0x084E8B6C
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0xFD, 0x01, 0xFF
+@ Start Menu player-name entry; {PLAYER} encodes as FD 01.
+.globl gText_StartMenuPlayerName
+gText_StartMenuPlayerName: @ 0x084E8B6A
+.string "{PLAYER}{EOS}"
+.if (. - gText_StartMenuPlayerName) != 0x3
+.error "gText_StartMenuPlayerName must remain exactly 3 bytes"
+.endif
 .elseif .L__inc_fragment_select_f3098f780837 == 2
 	@ src/data/easy_chat/easy_chat_group_trainer.h:4 easy_chat_group_trainer_line_4
 	.globl gText_Rom_574718
