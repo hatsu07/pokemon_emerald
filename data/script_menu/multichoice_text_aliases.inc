@@ -84,7 +84,6 @@
 @ sScriptMenuText_HeldItem -> 0x085CAD70
 .set sScriptMenuText_HeldItem, sScriptMenuText_BattleBag + 0x7
 @ sScriptMenuText_HeldItems -> 0x085CAFD1
-.set sScriptMenuText_HeldItems, gText_Rom_5CAFCC + 0x5
 @ sScriptMenuText_HoldItems -> 0x085CAEBF
 .set sScriptMenuText_HoldItems, sScriptMenuText_OpenLevel2 + 0x15
 @ sScriptMenuText_HowToRide -> 0x085CAB3F
@@ -149,7 +148,6 @@
 @ sScriptMenuText_PokemonMoves -> 0x085CAF7F
 @ sScriptMenuText_PokemonNature -> 0x085CAF75
 @ sScriptMenuText_PokemonOrder -> 0x085CAFDA
-.set sScriptMenuText_PokemonOrder, gText_Rom_5CAFD6 + 0x4
 @ sScriptMenuText_PokenavAndBag -> 0x085CAFC7
 .set sScriptMenuText_PokenavAndBag, sScriptMenuText_BattleBag2 + 0x7
 @ sScriptMenuText_Psn -> 0x085CAAAA

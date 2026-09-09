@@ -17,17 +17,18 @@ gText_Rom_5CAFCC: @ 0x085CAFCC
 	.if (. - gText_Rom_5CAFCC) != 0x5
 	.error "gText_Rom_5CAFCC must retain its original byte length"
 	.endif
-	@ ANALYSIS: RAW_RANGE offset=0x5CAFD1, size=0x5
-	.byte 0x23, 0x10, 0x0E, 0x10, 0x00
-	@ src/data/easy_chat/easy_chat_group_lifestyle.h:178 easy_chat_group_lifestyle_line_178 (+1 aliases)
-	.globl gText_Rom_5CAFD6
-gText_Rom_5CAFD6: @ 0x085CAFD6
-	.string "どうぐ{EOS}"
-	.if (. - gText_Rom_5CAFD6) > 0x4
-	.error "gText_Rom_5CAFD6 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CAFD6) < 0x4
-	.space 0x4 - (. - gText_Rom_5CAFD6)
-	.endif
-	@ Decoded text from ROM range: offset=0x5CAFDA, size=0xC
-	.string "ポケモンの　じゅんばん{EOS}"
+@ Proven direct held-items menu text 0x085CAFD1-0x085CAFD9
+.globl sScriptMenuText_HeldItems
+sScriptMenuText_HeldItems: @ 0x085CAFD1
+.byte 0x23, 0x10, 0x0E, 0x10, 0x00, 0x45, 0x03, 0x39, 0xFF
+.if (. - sScriptMenuText_HeldItems) != 0x9
+.error "sScriptMenuText_HeldItems must retain its proven 0x9-byte text span"
+.endif
+
+@ Proven direct Pokemon-order menu text 0x085CAFDA-0x085CAFE5
+.globl sScriptMenuText_PokemonOrder
+sScriptMenuText_PokemonOrder: @ 0x085CAFDA
+.string "ポケモンの　じゅんばん{EOS}"
+.if (. - sScriptMenuText_PokemonOrder) != 0xC
+.error "sScriptMenuText_PokemonOrder must retain its proven 0xC-byte text span"
+.endif
