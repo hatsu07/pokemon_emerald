@@ -218,11 +218,11 @@ sOptionDescWindowTemplate: @ 0x085F2834
 	.2byte 0x0401, 0x1611, 0x0102, 0x0008
 	.globl sPageDescriptions
 sPageDescriptions: @ 0x085F283C
-	.4byte gText_Rom_5CB589
-	.4byte gText_Rom_5CB59B
-	.4byte gText_Rom_5CB5AC
-	.4byte gText_Rom_5CB5BE
-	.4byte gText_Rom_5CB5D0
+	.4byte gText_PokenavDescMap
+	.4byte gText_PokenavDescPokemon
+	.4byte gText_PokenavDescMatchCall
+	.4byte gText_PokenavDescRibbons
+	.4byte gText_PokenavDescExit
 	.4byte gText_Rom_5CB606
 	.4byte gText_Rom_5CB61A
 	.4byte gText_Rom_5CB62F
