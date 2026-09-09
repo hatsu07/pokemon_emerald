@@ -21,19 +21,45 @@ gText_RegionMap_MrBrineysCottage: @ 0x08598864
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:441 region_map_entries_line_441
-	.globl gText_Rom_59886E
-gText_Rom_59886E: @ 0x0859886E
+	.globl gText_RegionMap_AbandonedShip
+gText_RegionMap_AbandonedShip: @ 0x0859886E
 	.string "すてられぶね{EOS}"
-	.if (. - gText_Rom_59886E) > 0x7
-	.error "gText_Rom_59886E may not grow beyond its original slot"
+	.if (. - gText_RegionMap_AbandonedShip) > 0x7
+	.error "gText_RegionMap_AbandonedShip may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59886E) < 0x7
-	.space 0x7 - (. - gText_Rom_59886E)
+	.if (. - gText_RegionMap_AbandonedShip) < 0x7
+	.space 0x7 - (. - gText_RegionMap_AbandonedShip)
 	.endif
-	@ Decoded text from ROM range: offset=0x598875, size=0x1A
+	@ Region-map landmark name: Seashore House
+	.globl gText_RegionMap_SeashoreHouse
+gText_RegionMap_SeashoreHouse: @ 0x08598875
 	.string "うみのいえ{EOS}"
+	.if (. - gText_RegionMap_SeashoreHouse) > 0x6
+	.error "gText_RegionMap_SeashoreHouse may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_SeashoreHouse) < 0x6
+	.space 0x6 - (. - gText_RegionMap_SeashoreHouse)
+	.endif
+	@ Region-map landmark name: Slateport beach
+	.globl gText_RegionMap_SlateportBeach
+gText_RegionMap_SlateportBeach: @ 0x0859887B
 	.string "カイナのすなはま{EOS}"
+	.if (. - gText_RegionMap_SlateportBeach) > 0x9
+	.error "gText_RegionMap_SlateportBeach may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_SlateportBeach) < 0x9
+	.space 0x9 - (. - gText_RegionMap_SlateportBeach)
+	.endif
+	@ Region-map landmark name: Cycling Road
+	.globl gText_RegionMap_CyclingRoad
+gText_RegionMap_CyclingRoad: @ 0x08598884
 	.string "サイクリング　ロード{EOS}"
+	.if (. - gText_RegionMap_CyclingRoad) > 0xB
+	.error "gText_RegionMap_CyclingRoad may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_CyclingRoad) < 0xB
+	.space 0xB - (. - gText_RegionMap_CyclingRoad)
+	.endif
 
 	@ src/data/region_map/region_map_entries.h:448 region_map_entries_line_448
 	.globl gText_Rom_59888F

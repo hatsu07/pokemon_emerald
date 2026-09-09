@@ -129,25 +129,25 @@ sLandmarkInfo_085989D0: @ 0x085989D0
 	.2byte 0x089D
 	.2byte 0
 sLandmarkInfo_085989D8: @ 0x085989D8
-	.4byte gText_Rom_59886E
+	.4byte gText_RegionMap_AbandonedShip
 	.2byte 0x089E
 	.2byte 0
 sLandmarkInfo_085989E0: @ 0x085989E0
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_59886E + 0x7
+	.4byte gText_RegionMap_SeashoreHouse
 	.2byte 0x089F
 	.2byte 0
 sLandmarkInfo_085989E8: @ 0x085989E8
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_59886E + 0xD
+	.4byte gText_RegionMap_SlateportBeach
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_085989F0: @ 0x085989F0
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_59886E + 0x16
+	.4byte gText_RegionMap_CyclingRoad
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_085989F8: @ 0x085989F8
