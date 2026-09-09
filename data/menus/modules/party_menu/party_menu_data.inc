@@ -123,26 +123,26 @@ sPartyBoxSelectedForActionPalIds2: @ 0x085E13A6
 sPartyBoxNoMonPalIds: @ 0x085E13A9
 	@ semantic Party Menu palette table; exact match to pret/pokeemerald src/data/party_menu.h
 	.byte 0x11, 0x1B, 0x1C
-	.4byte gText_Rom_5CA036
-	.4byte gText_Rom_5CA159
-	.4byte gText_Rom_5CA169
-	.4byte gText_Rom_5CA046
-	.4byte gText_Rom_5CA053
-	.4byte gText_Rom_5CA063
-	.4byte gText_Rom_5CA073
-	.4byte gText_Rom_5CA08D
-	.4byte gText_Rom_5CA09B
-	.4byte gText_Rom_5CA0A6
-	.4byte gText_Rom_5CA13D
-	.4byte gText_Rom_5CA179
-	.4byte gText_Rom_5CA188
-	.4byte gText_Rom_5CA0B5
-	.4byte gText_Rom_5CA0E4
-	.4byte gText_Rom_5CA0F2
-	.4byte gText_Rom_5CA102
-	.4byte gText_Rom_5CA111
-	.4byte gText_Rom_5CA11F
-	.4byte gText_Rom_5CA12E
+	.4byte gText_ChoosePokemon_PartyMenu
+	.4byte gText_ChoosePokemonCancel
+	.4byte gText_ChoosePokemonConfirm
+	.4byte gText_MoveToWhere
+	.4byte gText_TeachWhichPokemon
+	.4byte gText_UseOnWhichPokemon
+	.4byte gText_GiveToWhichPokemon
+	.4byte gText_NothingToCut
+	.4byte gText_CantSurfHere
+	.4byte gText_AlreadySurfing
+	.4byte gText_CurrentIsTooFast
+	.4byte gText_EnjoyCycling
+	.4byte gText_InUseAlready_PM
+	.4byte gText_CantUseHere
+	.4byte gText_NoPokemonForBattle
+	.4byte gText_ChoosePokemon2
+	.4byte gText_NotEnoughHp
+	.4byte gText_PokemonAreNeeded
+	.4byte gText_PokemonCantBeSame
+	.4byte gText_NoIdenticalHoldItems
 	.4byte gBattleSetupData_085C93D0
 	.4byte gText_DoWhatWithPokemon
 	.4byte gText_RestoreWhichMove
