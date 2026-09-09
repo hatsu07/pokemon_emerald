@@ -12,18 +12,18 @@ sPointerTable_08579ED8:
 	.4byte gText_EasyChatGroupGreetings @ +0x10
 	.4byte gText_EasyChatGroupPeople @ +0x14
 	.4byte gText_EasyChatGroupVoices @ +0x18
-	.4byte gText_Rom_579E8C @ +0x1C
-	.4byte gText_Rom_579E90 @ +0x20
-	.4byte gText_Rom_579E94 @ +0x24
-	.4byte gText_Rom_579E98 @ +0x28
-	.4byte gText_Rom_579E9E @ +0x2C
-	.4byte gText_Rom_579EA3 @ +0x30
-	.4byte gText_Rom_579EA8 @ +0x34
-	.4byte gText_Rom_579EAC @ +0x38
-	.4byte gText_Rom_579EB0 @ +0x3C
-	.4byte gText_Rom_579EB5 @ +0x40
+	.4byte gText_EasyChatGroupSpeech @ +0x1C
+	.4byte gText_EasyChatGroupEndings @ +0x20
+	.4byte gText_EasyChatGroupFeelings @ +0x24
+	.4byte gText_EasyChatGroupConditions @ +0x28
+	.4byte gText_EasyChatGroupActions @ +0x2C
+	.4byte gText_EasyChatGroupLifestyle @ +0x30
+	.4byte gText_EasyChatGroupHobbies @ +0x34
+	.4byte gText_EasyChatGroupTime @ +0x38
+	.4byte gText_EasyChatGroupMisc @ +0x3C
+	.4byte gText_EasyChatGroupAdjectives @ +0x40
 	.4byte gEasyChatWord_Events_Copy_Battle @ +0x44
-	.4byte gText_Rom_579EC0 @ +0x48
+	.4byte gText_EasyChatGroupMove1 @ +0x48
 	.4byte gText_EasyChatGroupMove2 @ +0x4C
 	.4byte gText_EasyChatGroupTrendySaying @ +0x50
 	.4byte gText_Rom_579ECF @ +0x54

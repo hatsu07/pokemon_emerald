@@ -1,104 +1,104 @@
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:34 easy_chat_group_lifestyle_line_34 (+1 aliases)
-	.globl gText_Rom_579E8C
-gText_Rom_579E8C: @ 0x08579E8C
+	.globl gText_EasyChatGroupSpeech
+gText_EasyChatGroupSpeech: @ 0x08579E8C
 	.string "かいわ{EOS}"
-	.if (. - gText_Rom_579E8C) > 0x4
-	.error "gText_Rom_579E8C may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupSpeech) > 0x4
+	.error "gText_EasyChatGroupSpeech may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579E8C) < 0x4
-	.space 0x4 - (. - gText_Rom_579E8C)
+	.if (. - gText_EasyChatGroupSpeech) < 0x4
+	.space 0x4 - (. - gText_EasyChatGroupSpeech)
 	.endif
 	@ src/data/easy_chat/easy_chat_groups.h:85 easy_chat_groups_line_85
-	.globl gText_Rom_579E90
-gText_Rom_579E90: @ 0x08579E90
+	.globl gText_EasyChatGroupEndings
+gText_EasyChatGroupEndings: @ 0x08579E90
 	.string "むすび{EOS}"
-	.if (. - gText_Rom_579E90) > 0x4
-	.error "gText_Rom_579E90 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupEndings) > 0x4
+	.error "gText_EasyChatGroupEndings may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579E90) < 0x4
-	.space 0x4 - (. - gText_Rom_579E90)
+	.if (. - gText_EasyChatGroupEndings) < 0x4
+	.space 0x4 - (. - gText_EasyChatGroupEndings)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_groups.h:92 easy_chat_groups_line_92
-	.globl gText_Rom_579E94
-gText_Rom_579E94: @ 0x08579E94
+	.globl gText_EasyChatGroupFeelings
+gText_EasyChatGroupFeelings: @ 0x08579E94
 	.string "きもち{EOS}"
-	.if (. - gText_Rom_579E94) > 0x4
-	.error "gText_Rom_579E94 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupFeelings) > 0x4
+	.error "gText_EasyChatGroupFeelings may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579E94) < 0x4
-	.space 0x4 - (. - gText_Rom_579E94)
+	.if (. - gText_EasyChatGroupFeelings) < 0x4
+	.space 0x4 - (. - gText_EasyChatGroupFeelings)
 	.endif
 	@ src/battle_debug.c:321 battle_debug_line_321 (+2 aliases)
-	.globl gText_Rom_579E98
-gText_Rom_579E98: @ 0x08579E98
+	.globl gText_EasyChatGroupConditions
+gText_EasyChatGroupConditions: @ 0x08579E98
 	.string "じょうたい{EOS}"
-	.if (. - gText_Rom_579E98) > 0x6
-	.error "gText_Rom_579E98 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupConditions) > 0x6
+	.error "gText_EasyChatGroupConditions may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579E98) < 0x6
-	.space 0x6 - (. - gText_Rom_579E98)
+	.if (. - gText_EasyChatGroupConditions) < 0x6
+	.space 0x6 - (. - gText_EasyChatGroupConditions)
 	.endif
 	@ src/data/easy_chat/easy_chat_groups.h:106 easy_chat_groups_line_106
-	.globl gText_Rom_579E9E
-gText_Rom_579E9E: @ 0x08579E9E
+	.globl gText_EasyChatGroupActions
+gText_EasyChatGroupActions: @ 0x08579E9E
 	.string "こうどう{EOS}"
-	.if (. - gText_Rom_579E9E) > 0x5
-	.error "gText_Rom_579E9E may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupActions) > 0x5
+	.error "gText_EasyChatGroupActions may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579E9E) < 0x5
-	.space 0x5 - (. - gText_Rom_579E9E)
+	.if (. - gText_EasyChatGroupActions) < 0x5
+	.space 0x5 - (. - gText_EasyChatGroupActions)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:118 easy_chat_group_lifestyle_line_118 (+1 aliases)
-	.globl gText_Rom_579EA3
-gText_Rom_579EA3: @ 0x08579EA3
+	.globl gText_EasyChatGroupLifestyle
+gText_EasyChatGroupLifestyle: @ 0x08579EA3
 	.string "せいかつ{EOS}"
-	.if (. - gText_Rom_579EA3) > 0x5
-	.error "gText_Rom_579EA3 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupLifestyle) > 0x5
+	.error "gText_EasyChatGroupLifestyle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579EA3) < 0x5
-	.space 0x5 - (. - gText_Rom_579EA3)
+	.if (. - gText_EasyChatGroupLifestyle) < 0x5
+	.space 0x5 - (. - gText_EasyChatGroupLifestyle)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_hobbies.h:136 easy_chat_group_hobbies_line_136 (+1 aliases)
-	.globl gText_Rom_579EA8
-gText_Rom_579EA8: @ 0x08579EA8
+	.globl gText_EasyChatGroupHobbies
+gText_EasyChatGroupHobbies: @ 0x08579EA8
 	.string "しゅみ{EOS}"
-	.if (. - gText_Rom_579EA8) > 0x4
-	.error "gText_Rom_579EA8 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupHobbies) > 0x4
+	.error "gText_EasyChatGroupHobbies may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579EA8) < 0x4
-	.space 0x4 - (. - gText_Rom_579EA8)
+	.if (. - gText_EasyChatGroupHobbies) < 0x4
+	.space 0x4 - (. - gText_EasyChatGroupHobbies)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_time.h:118 easy_chat_group_time_line_118 (+1 aliases)
-	.globl gText_Rom_579EAC
-gText_Rom_579EAC: @ 0x08579EAC
+	.globl gText_EasyChatGroupTime
+gText_EasyChatGroupTime: @ 0x08579EAC
 	.string "じかん{EOS}"
-	.if (. - gText_Rom_579EAC) > 0x4
-	.error "gText_Rom_579EAC may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupTime) > 0x4
+	.error "gText_EasyChatGroupTime may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579EAC) < 0x4
-	.space 0x4 - (. - gText_Rom_579EAC)
+	.if (. - gText_EasyChatGroupTime) < 0x4
+	.space 0x4 - (. - gText_EasyChatGroupTime)
 	.endif
 	@ src/data/easy_chat/easy_chat_groups.h:134 easy_chat_groups_line_134
-	.globl gText_Rom_579EB0
-gText_Rom_579EB0: @ 0x08579EB0
+	.globl gText_EasyChatGroupMisc
+gText_EasyChatGroupMisc: @ 0x08579EB0
 	.string "あれこれ{EOS}"
-	.if (. - gText_Rom_579EB0) > 0x5
-	.error "gText_Rom_579EB0 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupMisc) > 0x5
+	.error "gText_EasyChatGroupMisc may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579EB0) < 0x5
-	.space 0x5 - (. - gText_Rom_579EB0)
+	.if (. - gText_EasyChatGroupMisc) < 0x5
+	.space 0x5 - (. - gText_EasyChatGroupMisc)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_groups.h:141 easy_chat_groups_line_141
-	.globl gText_Rom_579EB5
-gText_Rom_579EB5: @ 0x08579EB5
+	.globl gText_EasyChatGroupAdjectives
+gText_EasyChatGroupAdjectives: @ 0x08579EB5
 	.string "くりかえし{EOS}"
-	.if (. - gText_Rom_579EB5) > 0x6
-	.error "gText_Rom_579EB5 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupAdjectives) > 0x6
+	.error "gText_EasyChatGroupAdjectives may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579EB5) < 0x6
-	.space 0x6 - (. - gText_Rom_579EB5)
+	.if (. - gText_EasyChatGroupAdjectives) < 0x6
+	.space 0x6 - (. - gText_EasyChatGroupAdjectives)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_events.h:2 gEasyChatWord_Events (+3 aliases)
 	.globl gEasyChatWord_Events_Copy_Battle
@@ -111,14 +111,14 @@ gEasyChatWord_Events_Copy_Battle: @ 0x08579EBB
 	.space 0x5 - (. - gEasyChatWord_Events_Copy_Battle)
 	.endif
 	@ src/data/easy_chat/easy_chat_groups.h:155 easy_chat_groups_line_155
-	.globl gText_Rom_579EC0
-gText_Rom_579EC0: @ 0x08579EC0
+	.globl gText_EasyChatGroupMove1
+gText_EasyChatGroupMove1: @ 0x08579EC0
 	.string "わざ1{EOS}"
-	.if (. - gText_Rom_579EC0) > 0x4
-	.error "gText_Rom_579EC0 may not grow beyond its original slot"
+	.if (. - gText_EasyChatGroupMove1) > 0x4
+	.error "gText_EasyChatGroupMove1 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_579EC0) < 0x4
-	.space 0x4 - (. - gText_Rom_579EC0)
+	.if (. - gText_EasyChatGroupMove1) < 0x4
+	.space 0x4 - (. - gText_EasyChatGroupMove1)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_groups.h:162 easy_chat_groups_line_162
