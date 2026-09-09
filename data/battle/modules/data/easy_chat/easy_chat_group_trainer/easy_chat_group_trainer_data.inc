@@ -382,20 +382,20 @@ gText_Rom_5CAFA3: @ 0x085CAFA3
 	.if (. - gText_Rom_5CAFA3) < 0x5
 	.space 0x5 - (. - gText_Rom_5CAFA3)
 	.endif
-	@ analyzed canonical ROM range 0x085CAFA8-0x085CAFAE
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x9C, 0x77, 0x70, 0xA0, 0x95, 0x19, 0x00
-	.globl gText_Rom_5CAFAF
-gText_Rom_5CAFAF: @ 0x085CAFAF
-	.string "トレーナー{EOS}"
-	.if (. - gText_Rom_5CAFAF) > 0x6
-	.error "gText_Rom_5CAFAF may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CAFAF) < 0x6
-	.space 0x6 - (. - gText_Rom_5CAFAF)
-	.endif
-	@ Decoded text from ROM range: offset=0x5CAFB5, size=0xB
-	.string "ピラミッドの　めいろ{EOS}"
+@ Proven resegmentation of Battle Pyramid menu texts 0x085CAFA8-0x085CAFBF
+.globl sScriptMenuText_PyramidTrainers
+sScriptMenuText_PyramidTrainers: @ 0x085CAFA8
+.byte 0x9C, 0x77, 0x70, 0xA0, 0x95, 0x19, 0x00, 0x64, 0x7A, 0xAE, 0x65, 0xAE, 0xFF
+.if (. - sScriptMenuText_PyramidTrainers) != 0xD
+.error "sScriptMenuText_PyramidTrainers must retain its proven 0xD-byte text span"
+.endif
+
+.globl sScriptMenuText_PyramidMaze
+sScriptMenuText_PyramidMaze: @ 0x085CAFB5
+.string "ピラミッドの　めいろ{EOS}"
+.if (. - sScriptMenuText_PyramidMaze) != 0xB
+.error "sScriptMenuText_PyramidMaze must retain its proven 0xB-byte text span"
+.endif
 
 .elseif .L__inc_fragment_select_f3098f780837 == 9
 

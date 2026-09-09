@@ -159,12 +159,8 @@
 .set sScriptMenuText_PokenavAndBag, sScriptMenuText_BattleBag2 + 0x7
 @ sScriptMenuText_Psn -> 0x085CAAAA
 .set sScriptMenuText_Psn, sScriptMenuText_Acro + 0x4
-@ sScriptMenuText_PyramidMaze -> 0x085CAFB5
-.set sScriptMenuText_PyramidMaze, gText_Rom_5CAFAF + 0x6
 @ sScriptMenuText_PyramidPokemon -> 0x085CAF9C
 .set sScriptMenuText_PyramidPokemon, sScriptMenuText_WhenInDanger + 0x9
-@ sScriptMenuText_PyramidTrainers -> 0x085CAFA8
-.set sScriptMenuText_PyramidTrainers, gText_Rom_5CAFA3 + 0x5
 @ sScriptMenuText_Ranks -> 0x085CAA36
 .set sScriptMenuText_Ranks, sScriptMenuText_TypesOfContests + 0xc
 @ sScriptMenuText_ReadyToStart -> 0x085CAD28
