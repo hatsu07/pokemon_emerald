@@ -805,7 +805,7 @@ gStdScripts: @ 0x081DB7BC
 	.4byte Std_MsgboxGetPoints
 	.4byte Std_MsgboxPokenav
 gStdScripts_End:
-	.include "data/generated/maps/PetalburgCity.inc"
+	.include "data/maps/PetalburgCity/scripts.inc"
 	@ ANALYSIS: SOURCE_RANGE offset=0x1DBFD3, size=0x9EB
 	@ semantic recovery: script_data; byte-verified against linked ROM
 gMapScriptDispatch_SlateportCity_OnTransition_OnFrame: @ 0x081DBFD3

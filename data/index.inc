@@ -1081,7 +1081,7 @@
 	.include "data/battle/modules/pokenav_match_call_data/pokenav_match_call_data_data.inc"
 	.include "data/battle/modules/pokenav_match_call_data/fame_checker_data.inc"
 	.include "data/battle/modules/battle_main/battle_main_data.inc"
-	.include "data/generated/event_scripts/menus/modules/menu_specialized/pokenav_match_call_and_menu_specialized_data.inc"
+	.include "data/menus/modules/menu_specialized/pokenav_match_call_and_menu_specialized_data.inc"
 	.set .L__inc_fragment_select_6d1b9ee012f2, 10
 	.include "data/battle/modules/strings/strings_data.inc"
 	.set .L__inc_fragment_select_6d1b9ee012f2, 11
@@ -1090,7 +1090,7 @@
 	.include "data/menus/modules/menu_specialized/menu_specialized_assets_and_sprite_data.inc"
 	.set .L__inc_fragment_select_54a0826dc30b, 20
 	.include "data/battle/modules/battle_debug/battle_debug_data.inc"
-	.include "data/generated/event_scripts/menus/modules/menu_specialized/menu_specialized_and_ereader_helper_data.inc"
+	.include "data/menus/modules/menu_specialized/menu_specialized_and_ereader_helper_data.inc"
 	.set .L__merged_file_select_dd1e35c73864, 1
 	.include "data/battle/modules/ereader_helpers/ereader_helpers_data.inc"
 	.set .L__merged_file_select_dd1e35c73864, 2
