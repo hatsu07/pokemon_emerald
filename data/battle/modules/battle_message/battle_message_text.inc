@@ -1349,16 +1349,10 @@ gBattleStringJP_PKMNPROTECTEDBY: @ 0x085AA5C4
 	.error "gBattleStringJP_PKMNPROTECTEDBY must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_d31dea23abe1 == 12
-	@ src/battle_message.c:76 gText_StatRose
-	.globl gText_StatRoseDuplicate2
-gText_StatRoseDuplicate2: @ 0x085AA67E
-	.string "あがった！{EOS}"
-	.if (. - gText_StatRoseDuplicate2) > 0x6
-	.error "gText_StatRoseDuplicate2 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_StatRoseDuplicate2) < 0x6
-	.space 0x6 - (. - gText_StatRoseDuplicate2)
-	.endif
+@ src/battle_message.c:76 gText_StatRose
+@ Source-backed duplicate name retained without duplicate byte emission.
+.globl gText_StatRoseDuplicate2
+.set gText_StatRoseDuplicate2, gBattleStringJP_PKMNRAISEDFIREPOWERWITH + 0x13
 	@ analyzed canonical ROM range 0x085AA684-0x085AA6A9
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ STRINGID_PKMNANCHORSITSELFWITH (204), gBattleStringsTable + 0x300
