@@ -5,8 +5,8 @@ gEasyChatData_08579ED8: @ 0x08579ED8
 sPointerTable_08579ED8:
 	@ analyzed canonical ROM range 0x08579ED8-0x08579F2F
 	@ pointer/nullable table
-	.4byte gText_Rom_579E6C @ +0x0
-	.4byte gText_Rom_579E71 @ +0x4
+	.4byte gText_EasyChatGroupPokemon @ +0x0
+	.4byte gText_EasyChatGroupTrainer @ +0x4
 	.4byte gText_Rom_579E77 @ +0x8
 	.4byte gText_Rom_579E7D @ +0xC
 	.4byte gText_EasyChatGroupGreetings @ +0x10
