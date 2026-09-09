@@ -151,19 +151,19 @@ sLandmarkInfo_085989F0: @ 0x085989F0
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_085989F8: @ 0x085989F8
-	.4byte gText_Rom_59888F
+	.4byte gText_RegionMap_NewMauville
 	.2byte 0x08A0
 	.2byte 0
 sLandmarkInfo_08598A00: @ 0x08598A00
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_59888F + 0x8
+	.4byte gText_RegionMap_TrickHouse
 	.2byte 0x08A2
 	.2byte 0
 sLandmarkInfo_08598A08: @ 0x08598A08
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_59888F + 0x10
+	.4byte gText_RegionMap_OldLadysRestStop
 	.2byte 0x08A1
 	.2byte 0
 sLandmarkInfo_08598A10: @ 0x08598A10

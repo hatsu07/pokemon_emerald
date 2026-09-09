@@ -62,18 +62,35 @@ gText_RegionMap_CyclingRoad: @ 0x08598884
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:448 region_map_entries_line_448
-	.globl gText_Rom_59888F
-gText_Rom_59888F: @ 0x0859888F
+	.globl gText_RegionMap_NewMauville
+gText_RegionMap_NewMauville: @ 0x0859888F
 	.string "ニューキンセツ{EOS}"
-	.if (. - gText_Rom_59888F) > 0x8
-	.error "gText_Rom_59888F may not grow beyond its original slot"
+	.if (. - gText_RegionMap_NewMauville) > 0x8
+	.error "gText_RegionMap_NewMauville may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59888F) < 0x8
-	.space 0x8 - (. - gText_Rom_59888F)
+	.if (. - gText_RegionMap_NewMauville) < 0x8
+	.space 0x8 - (. - gText_RegionMap_NewMauville)
 	.endif
-	@ Decoded text from ROM range: offset=0x598897, size=0x11
+	@ Region-map landmark name: Trick House
+	.globl gText_RegionMap_TrickHouse
+gText_RegionMap_TrickHouse: @ 0x08598897
 	.string "カラクリやしき{EOS}"
+	.if (. - gText_RegionMap_TrickHouse) > 0x8
+	.error "gText_RegionMap_TrickHouse may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_TrickHouse) < 0x8
+	.space 0x8 - (. - gText_RegionMap_TrickHouse)
+	.endif
+	@ Region-map landmark name: Old Lady's Rest Stop
+	.globl gText_RegionMap_OldLadysRestStop
+gText_RegionMap_OldLadysRestStop: @ 0x0859889F
 	.string "ケンコーばあさん{EOS}"
+	.if (. - gText_RegionMap_OldLadysRestStop) > 0x9
+	.error "gText_RegionMap_OldLadysRestStop may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_OldLadysRestStop) < 0x9
+	.space 0x9 - (. - gText_RegionMap_OldLadysRestStop)
+	.endif
 
 .elseif .L__inc_fragment_select_d9c3ee19fced == 2
 	@ src/data/region_map/region_map_entries.h:455 region_map_entries_line_455
