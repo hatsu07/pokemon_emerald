@@ -5742,7 +5742,7 @@ _081C215C:
 	bl SummaryScreen_PrintTextOnWindow
 	b _081C218E
 	.align 2, 0
-_081C2174: .4byte 0x085C940A
+_081C2174: .4byte gText_MaleSymbol
 _081C2178:
 	ldr r1, _081C2198
 	lsls r2, r4, #0x1b
@@ -5760,7 +5760,7 @@ _081C218E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2198: .4byte 0x085C940C
+_081C2198: .4byte gText_FemaleSymbol
 	thumb_func_end Summar_PrintGenderSymbol
 
 	thumb_func_start PrintAOrBButtonIcon
@@ -7097,7 +7097,7 @@ PrintLeftColumnStats: @ 0x081C2C54
 	bx r0
 	.align 2, 0
 _081C2C7C: .4byte gPokemonSummaryScreenData_085ED114
-_081C2C80: .4byte 0x085C93F9
+_081C2C80: .4byte gText_FiveMarks
 	thumb_func_end PrintLeftColumnStats
 
 	thumb_func_start PrintRightColumnStats
@@ -7122,7 +7122,7 @@ PrintRightColumnStats: @ 0x081C2C84
 	bx r0
 	.align 2, 0
 _081C2CAC: .4byte gPokemonSummaryScreenData_085ED114
-_081C2CB0: .4byte 0x085C93F9
+_081C2CB0: .4byte gText_FiveMarks
 	thumb_func_end PrintRightColumnStats
 
 	thumb_func_start PrintEggState
@@ -7387,7 +7387,7 @@ _081C2EB4:
 	b _081C2EDA
 	.align 2, 0
 _081C2EC8: .4byte 0x0203CBE8
-_081C2ECC: .4byte 0x085C93ED
+_081C2ECC: .4byte gText_None
 _081C2ED0:
 	ldrh r0, [r1]
 	ldr r4, _081C2F00
@@ -7430,7 +7430,7 @@ PrintRibbonCount: @ 0x081C2F08
 	b _081C2F3E
 	.align 2, 0
 _081C2F20: .4byte 0x0203CBE8
-_081C2F24: .4byte 0x085C93ED
+_081C2F24: .4byte gText_None
 _081C2F28:
 	ldr r0, _081C2F64
 	ldrb r1, [r1]
@@ -8060,8 +8060,8 @@ _081C3480:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C3490: .4byte 0x085C9401
-_081C3494: .4byte 0x085C9403
+_081C3490: .4byte gText_OneDash
+_081C3494: .4byte gText_TwoDashes
 	thumb_func_end PrintMoveNameAndPP
 
 	thumb_func_start PrintMovePowerAndAccuracy
@@ -8094,7 +8094,7 @@ PrintMovePowerAndAccuracy: @ 0x081C3498
 	b _081C34E8
 	.align 2, 0
 _081C34D0: .4byte 0x082ED220
-_081C34D4: .4byte 0x085C9406
+_081C34D4: .4byte gText_ThreeDashes
 _081C34D8:
 	ldr r4, _081C350C
 	ldrb r1, [r2, #1]
@@ -8123,7 +8123,7 @@ _081C34E8:
 	.align 2, 0
 _081C350C: .4byte 0x02021C40
 _081C3510: .4byte 0x082ED220
-_081C3514: .4byte 0x085C9406
+_081C3514: .4byte gText_ThreeDashes
 _081C3518:
 	ldr r4, _081C3540
 	ldrb r1, [r1, #3]

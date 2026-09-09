@@ -5662,7 +5662,7 @@ _081B28E4:
 	.align 2, 0
 _081B2918: .4byte sGenderMalePalIds
 _081B291C: .4byte sGenderPalOffsets
-_081B2920: .4byte 0x085C940A
+_081B2920: .4byte gText_MaleSymbol
 _081B2924:
 	ldr r5, _081B2964
 	ldrb r0, [r5]
@@ -5694,7 +5694,7 @@ _081B2956:
 	.align 2, 0
 _081B2964: .4byte sGenderFemalePalIds
 _081B2968: .4byte sGenderPalOffsets
-_081B296C: .4byte 0x085C940C
+_081B296C: .4byte gText_FemaleSymbol
 	thumb_func_end DisplayPartyPokemonGender
 
 	thumb_func_start DisplayPartyPokemonHPCheck
@@ -5863,7 +5863,7 @@ DisplayPartyPokemonMaxHP: @ 0x081B2A70
 	.align 2, 0
 _081B2AB0: .4byte 0x02021C54
 _081B2AB4: .4byte 0x02021C40
-_081B2AB8: .4byte 0x085C93FF
+_081B2AB8: .4byte gText_Slash
 	thumb_func_end DisplayPartyPokemonMaxHP
 
 	thumb_func_start DisplayPartyPokemonHPBarCheck

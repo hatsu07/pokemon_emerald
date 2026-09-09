@@ -3666,10 +3666,10 @@ _080E3ECA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3ED4: .4byte 0x085C940A
+_080E3ED4: .4byte gText_MaleSymbol
 _080E3ED8: .4byte 0x02039C34
 _080E3EDC: .4byte 0x00001E36
-_080E3EE0: .4byte 0x085C940C
+_080E3EE0: .4byte gText_FemaleSymbol
 _080E3EE4: .4byte 0x00001E13
 _080E3EE8: .4byte sNamingScreenGenderColors
 	thumb_func_end DrawGenderIcon

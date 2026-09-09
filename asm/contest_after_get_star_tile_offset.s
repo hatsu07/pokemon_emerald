@@ -3287,7 +3287,7 @@ _080DC5A6:
 	bx r0
 	.align 2, 0
 _080DC5B0: .4byte 0x02039BD4
-_080DC5B4: .4byte 0x085C9401
+_080DC5B4: .4byte gText_OneDash
 _080DC5B8: .4byte 0x02039BC6
 	thumb_func_end ContestDebugDoPrint
 

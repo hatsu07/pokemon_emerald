@@ -156,7 +156,7 @@ _08133B0C: .4byte 0x03005B68
 _08133B10: .4byte 0x03005AEC
 _08133B14: .4byte 0x00002E28
 _08133B18: .4byte 0x0858F808
-_08133B1C: .4byte 0x085C93F9
+_08133B1C: .4byte gText_FiveMarks
 _08133B20:
 	ldrb r0, [r5, #6]
 	ldrb r1, [r1]

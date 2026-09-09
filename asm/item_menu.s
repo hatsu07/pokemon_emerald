@@ -6764,7 +6764,7 @@ _081ADFF2:
 	bl CopyWindowToVram
 	b _081AE118
 	.align 2, 0
-_081AE028: .4byte 0x085C9406
+_081AE028: .4byte gText_ThreeDashes
 _081AE02C:
 	adds r0, r4, #0
 	bl ItemIdToBattleMoveId
@@ -6790,7 +6790,7 @@ _081AE02C:
 	b _081AE074
 	.align 2, 0
 _081AE05C: .4byte 0x082ED220
-_081AE060: .4byte 0x085C9406
+_081AE060: .4byte gText_ThreeDashes
 _081AE064:
 	ldr r4, _081AE0A4
 	ldrb r1, [r5, #1]
@@ -6826,7 +6826,7 @@ _081AE074:
 	.align 2, 0
 _081AE0A4: .4byte 0x02021C40
 _081AE0A8: .4byte 0x082ED220
-_081AE0AC: .4byte 0x085C9406
+_081AE0AC: .4byte gText_ThreeDashes
 _081AE0B0:
 	ldr r4, _081AE128
 	ldrb r1, [r2, #3]

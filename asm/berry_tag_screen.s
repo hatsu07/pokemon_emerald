@@ -715,7 +715,7 @@ _081780FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178104: .4byte 0x085C93F5
+_08178104: .4byte gText_ThreeMarks
 	thumb_func_end BerryTagScreen_PrintBerrySize
 
 	thumb_func_start PrintBerryFirmness
@@ -777,7 +777,7 @@ _0817817A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178184: .4byte 0x085C93F5
+_08178184: .4byte gText_ThreeMarks
 	thumb_func_end PrintBerryFirmness
 
 	thumb_func_start PrintBerryDescription1

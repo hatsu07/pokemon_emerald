@@ -2978,7 +2978,7 @@ _08174B60: .4byte gHallOfFameData_085C6444
 _08174B64: .4byte gHallOfFameData_085C934F
 _08174B68: .4byte 0x02021C40
 _08174B6C: .4byte 0x085C935D
-_08174B70: .4byte 0x085C93FF
+_08174B70: .4byte gText_Slash
 	thumb_func_end HallOfFame_PrintMonInfo
 
 	thumb_func_start HallOfFame_PrintPlayerInfo

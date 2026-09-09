@@ -6872,7 +6872,7 @@ PrintContestantMonNameWithColor: @ 0x080DA6A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DA6E8: .4byte 0x085C93FF
+_080DA6E8: .4byte gText_Slash
 _080DA6EC: .4byte 0x02039AAD
 _080DA6F0: .4byte 0x02039BC6
 _080DA6F4: .4byte 0x02022AE0
@@ -7545,7 +7545,7 @@ _080DAC30: .4byte 0x00005036
 _080DAC34: .4byte 0x00005014
 _080DAC38: .4byte gContestMoveEffectDescriptionTable
 _080DAC3C: .4byte gContestMoves
-_080DAC40: .4byte 0x085C93FF
+_080DAC40: .4byte gText_Slash
 	thumb_func_end GetMoveEffectSymbolTileOffset
 
 	thumb_func_start DrawMoveEffectSymbol

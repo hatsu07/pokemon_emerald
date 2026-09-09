@@ -1825,7 +1825,7 @@ _081D20B8:
 	.align 2, 0
 _081D20F4: .4byte 0x082ED220
 _081D20F8: .4byte 0x082EBC88
-_081D20FC: .4byte 0x085C9406
+_081D20FC: .4byte gText_ThreeDashes
 _081D2100:
 	ldrb r1, [r5, #1]
 	add r0, sp, #0xc
@@ -1871,7 +1871,7 @@ _081D210C:
 	b _081D2170
 	.align 2, 0
 _081D215C: .4byte 0x082ED220
-_081D2160: .4byte 0x085C9406
+_081D2160: .4byte gText_ThreeDashes
 _081D2164:
 	ldrb r1, [r6, #3]
 	add r0, sp, #0xc

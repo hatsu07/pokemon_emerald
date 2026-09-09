@@ -350,7 +350,7 @@ _080F62E0: .4byte 0x02022AE0
 _080F62E4: .4byte 0x02039AA2
 _080F62E8: .4byte 0x02039BC5
 _080F62EC: .4byte 0x085CC4E0
-_080F62F0: .4byte 0x085C93FF
+_080F62F0: .4byte gText_Slash
 _080F62F4: .4byte 0x02039AAD
 	thumb_func_end LoadContestMonName
 
