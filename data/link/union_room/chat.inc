@@ -79,7 +79,7 @@ sPointerTable_082C5180:
 	.4byte gText_UnionRoomChatKeyboard_Emoji4 @ +0x84
 	.4byte gText_UnionRoomChatKeyboard_Emoji5 @ +0x88
 	.4byte gText_UnionRoomChatKeyboard_Emoji5 + 0xB @ +0x8C
-	.4byte gText_Rom_5CC5E6 @ +0x90
+	.4byte gText_UnionRoomChatKeyboard_Emoji7 @ +0x90
 	.4byte gText_UnionRoomChatKeyboard_Emoji8 @ +0x94
 	.4byte gText_UnionRoomChatKeyboard_Emoji9 @ +0x98
 	.4byte gText_UnionRoomChatKeyboard_Emoji9 + 0xB @ +0x9C

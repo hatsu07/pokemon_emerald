@@ -134,14 +134,14 @@ gText_UnionRoomChatKeyboard_Emoji5: @ 0x085CC5D0
 	@ analyzed canonical ROM range 0x085CC5DB-0x085CC5E5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xF9, 0xDF, 0xF9, 0xF1, 0xF9, 0xE0, 0xF9, 0xE2, 0xF9, 0xE3, 0xFF
-	.globl gText_Rom_5CC5E6
-gText_Rom_5CC5E6: @ 0x085CC5E6
+	.globl gText_UnionRoomChatKeyboard_Emoji7
+gText_UnionRoomChatKeyboard_Emoji7: @ 0x085CC5E6
 	.string "{EMOJI_RIGHT_FIST}{EMOJI_LEFT_FIST}{EMOJI_TRIANGLE_OUTLINE}{EMOJI_UNION}{EMOJI_GREATER_THAN}{EOS}"
-	.if (. - gText_Rom_5CC5E6) > 0xb
-	.error "gText_Rom_5CC5E6 may not grow beyond its original slot"
+	.if (. - gText_UnionRoomChatKeyboard_Emoji7) > 0xb
+	.error "gText_UnionRoomChatKeyboard_Emoji7 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC5E6) < 0xb
-	.space 0xb - (. - gText_Rom_5CC5E6)
+	.if (. - gText_UnionRoomChatKeyboard_Emoji7) < 0xb
+	.space 0xb - (. - gText_UnionRoomChatKeyboard_Emoji7)
 	.endif
 
 	@ src/text_input_strings.c:62 gText_UnionRoomChatKeyboard_Emoji8
