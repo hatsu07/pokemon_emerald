@@ -1,12 +1,10 @@
 	@ src/data/region_map/region_map_entries.h:1456 region_map_entries_line_1456
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_57CC9C
 	.globl gRegionMapTextJP_Hengenodoukutsu
 gRegionMapTextJP_Hengenodoukutsu: @ Region Map semantic alias; opaque base retained for internal offsets
-gText_Rom_57CC9C: @ 0x0857CC9C
 	.string "へんげのどうくつ{EOS}"
-	.if (. - gText_Rom_57CC9C) != 0x9
-	.error "gText_Rom_57CC9C must retain its original byte length"
+	.if (. - gRegionMapTextJP_Hengenodoukutsu) != 0x9
+	.error "gRegionMapTextJP_Hengenodoukutsu must retain its original byte length"
 	.endif
 	@ Decoded text from ROM range: offset=0x57CCA5, size=0x1C
 	.string "アスカナのせきしつ{EOS}"
@@ -14,16 +12,14 @@ gText_Rom_57CC9C: @ 0x0857CC9C
 	.string "アスカナのかぎ{EOS}"
 
 	@ src/data/region_map/region_map_entries.h:1386 region_map_entries_line_1386 (+1 aliases)
-	.globl gText_Rom_57CCC1
 	.globl gRegionMapTextJP_Tanjounoshima
 gRegionMapTextJP_Tanjounoshima: @ Region Map semantic alias; opaque base retained for internal offsets
-gText_Rom_57CCC1: @ 0x0857CCC1
 	.string "たんじょうのしま{EOS}"
-	.if (. - gText_Rom_57CCC1) > 0x9
-	.error "gText_Rom_57CCC1 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Tanjounoshima) > 0x9
+	.error "gRegionMapTextJP_Tanjounoshima may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CCC1) < 0x9
-	.space 0x9 - (. - gText_Rom_57CCC1)
+	.if (. - gRegionMapTextJP_Tanjounoshima) < 0x9
+	.space 0x9 - (. - gRegionMapTextJP_Tanjounoshima)
 	.endif
 	@ Decoded text from ROM range: offset=0x57CCCA, size=0x52
 	.string "イレスのせきしつ{EOS}"
