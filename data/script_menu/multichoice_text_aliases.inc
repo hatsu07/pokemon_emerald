@@ -99,12 +99,8 @@
 @ sScriptMenuText_HowToTurn -> 0x085CAB45
 .set sScriptMenuText_HowToTurn, sScriptMenuText_OpenLevel + 0x32
 @ sScriptMenuText_HyperRank -> 0x085CAD43
-@ sScriptMenuText_ILost -> 0x085CAE3A
-.set sScriptMenuText_ILost, gText_Rom_5CAE35 + 0x5
 @ sScriptMenuText_IWon -> 0x085CAE30
 .set sScriptMenuText_IWon, sScriptMenuText_FarawayIsland + 0x2E
-@ sScriptMenuText_IWontTell -> 0x085CAE44
-.set sScriptMenuText_IWontTell, gText_Rom_5CAE3F + 0x5
 @ sScriptMenuText_IllBattleNow -> 0x085CAE25
 .set sScriptMenuText_IllBattleNow, sScriptMenuText_FarawayIsland + 0x23
 @ sScriptMenuText_Info2 -> 0x085CAA15
@@ -244,8 +240,6 @@
 .set sScriptMenuText_Tourney_Tree, gText_Rom_5CAD1A + 0x4
 @ sScriptMenuText_TowerInfo -> 0x085CAEDD
 .set sScriptMenuText_TowerInfo, sScriptMenuText_BattlePts + 0x8
-@ sScriptMenuText_TradeCenter -> 0x085CAE4A
-.set sScriptMenuText_TradeCenter, gText_Rom_5CAE3F + 0xB
 @ sScriptMenuText_TreeckoDollAndPrice -> 0x085CABB1
 .set sScriptMenuText_TreeckoDollAndPrice, sScriptMenuText_GlassDesk + 0x8
 @ sScriptMenuText_TrickHouse_Mechadoll_55Yen -> 0x0824C40C

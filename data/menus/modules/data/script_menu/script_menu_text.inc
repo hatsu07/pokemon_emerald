@@ -91,7 +91,6 @@ gRegionMapTextJP_6noshima: @ Region Map semantic alias; opaque/raw base retained
 	.globl gText_Rom_5AA80C
 gText_Rom_5AA80C: @ 0x085AA80C
 	.globl gBattleStringJP_PKMNSXMADEITINEFFECTIVE
-	.set gBattleStringJP_PKMNSXMADEITINEFFECTIVE, gText_Rom_5AA80C + 0x5 @ STRINGID STRINGID_PKMNSXMADEITINEFFECTIVE; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5AA80C) > 0x5
 	.error "gText_Rom_5AA80C may not grow beyond its original slot"
@@ -99,25 +98,20 @@ gText_Rom_5AA80C: @ 0x085AA80C
 	.if (. - gText_Rom_5AA80C) < 0x5
 	.space 0x5 - (. - gText_Rom_5AA80C)
 	.endif
-	@ analyzed canonical ROM range 0x085AA811-0x085AA820
-	@ structured u16 table (semantic role inferred only to scalar width)
-	.2byte 0x13FD, 0x0019, 0x1AFD, 0xFE44, 0x1F03, 0x0008, 0x1F07, 0x1527
-	.globl gText_Rom_5AA821
-gText_Rom_5AA821: @ 0x085AA821
+gBattleStringJP_PKMNSXMADEITINEFFECTIVE: @ 0x085AA811
+@ proven battle string span 0x085AA811-0x085AA825; EOS-aligned
+.byte 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0x03, 0x1F, 0x08, 0x00, 0x07, 0x1F, 0x27, 0x15
 	.string "かった！{EOS}"
-	.if (. - gText_Rom_5AA821) > 0x5
-	.error "gText_Rom_5AA821 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AA821) < 0x5
-	.space 0x5 - (. - gText_Rom_5AA821)
-	.endif
+
+.if (. - gBattleStringJP_PKMNSXMADEITINEFFECTIVE) != 0x15
+.error "gBattleStringJP_PKMNSXMADEITINEFFECTIVE span changed from proven 0x15 bytes"
+.endif
 
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 3
 	@ src/data/script_menu.h:770 script_menu_line_770
 	.globl gText_Rom_5AABA9
 gText_Rom_5AABA9: @ 0x085AABA9
 	.globl gBattleStringJP_FAILEDTOSWALLOW
-	.set gBattleStringJP_FAILEDTOSWALLOW, gText_Rom_5AABA9 + 0x5 @ STRINGID STRINGID_FAILEDTOSWALLOW; non-emitting semantic alias
 	.string "かった！{EOS}"
 	.if (. - gText_Rom_5AABA9) > 0x5
 	.error "gText_Rom_5AABA9 may not grow beyond its original slot"
@@ -125,22 +119,22 @@ gText_Rom_5AABA9: @ 0x085AABA9
 	.if (. - gText_Rom_5AABA9) < 0x5
 	.space 0x5 - (. - gText_Rom_5AABA9)
 	.endif
-	@ analyzed canonical ROM range 0x085AABAE-0x085AABBA
-	@ structured u8 payload; no safe higher-level semantic type was provable
+gBattleStringJP_FAILEDTOSWALLOW: @ 0x085AABAE
+@ proven battle string span 0x085AABAE-0x085AABBF; EOS-aligned
 	.byte 0x0C, 0x06, 0x0C, 0x00, 0x15, 0x16, 0x23, 0x00, 0x19, 0x20, 0x0A, 0x22, 0x15
-	.globl gText_Rom_5AABBB
-gText_Rom_5AABBB: @ 0x085AABBB
 	.globl gBattleStringJP_WINDBECAMEHEATWAVE
-	.set gBattleStringJP_WINDBECAMEHEATWAVE, gText_Rom_5AABBB + 0x5 @ STRINGID STRINGID_WINDBECAMEHEATWAVE; non-emitting semantic alias
 	.string "かった！{EOS}"
-	.if (. - gText_Rom_5AABBB) > 0x5
-	.error "gText_Rom_5AABBB may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AABBB) < 0x5
-	.space 0x5 - (. - gText_Rom_5AABBB)
-	.endif
-	@ Decoded text from ROM range: offset=0x5AABC0, size=0xF
+.if (. - gBattleStringJP_FAILEDTOSWALLOW) != 0x12
+.error "gBattleStringJP_FAILEDTOSWALLOW span changed from proven 0x12 bytes"
+.endif
+
+gBattleStringJP_WINDBECAMEHEATWAVE: @ 0x085AABC0
+@ Decoded text from ROM range: offset=0x5AABC0, size=0xF
 	.string "かぜは　ねっぷうに　なった！{EOS}"
+
+.if (. - gBattleStringJP_WINDBECAMEHEATWAVE) != 0xF
+.error "gBattleStringJP_WINDBECAMEHEATWAVE span changed from proven 0xF bytes"
+.endif
 
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 4
 	@ src/data/script_menu.h:177 script_menu_line_177 (+1 aliases)
@@ -657,32 +651,34 @@ gText_Rom_5CAE35: @ 0x085CAE35
 	.if (. - gText_Rom_5CAE35) < 0x5
 	.space 0x5 - (. - gText_Rom_5CAE35)
 	.endif
-	@ analyzed canonical ROM range 0x085CAE3A-0x085CAE3E
-	@ structured u8 payload; no safe higher-level semantic type was provable
+.globl sScriptMenuText_ILost
+sScriptMenuText_ILost: @ 0x085CAE3A
+@ proven script-menu text span 0x085CAE3A-0x085CAE43; EOS-aligned
 	.byte 0x0C, 0x36, 0x03, 0x48, 0x16
-	.globl gText_Rom_5CAE3F
-gText_Rom_5CAE3F: @ 0x085CAE3F
 	.string "まけた！{EOS}"
-	.if (. - gText_Rom_5CAE3F) > 0x5
-	.error "gText_Rom_5CAE3F may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CAE3F) < 0x5
-	.space 0x5 - (. - gText_Rom_5CAE3F)
-	.endif
-	@ analyzed canonical ROM range 0x085CAE44-0x085CAE4D
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x05, 0x0C, 0x04, 0x15, 0x02, 0xFF, 0x64, 0x7A, 0xAE, 0x95
+.if (. - sScriptMenuText_ILost) != 0xA
+.error "sScriptMenuText_ILost span changed from proven 0xA bytes"
+.endif
+
+.globl sScriptMenuText_IWontTell
+sScriptMenuText_IWontTell: @ 0x085CAE44
+@ proven script-menu text span 0x085CAE44-0x085CAE49; EOS-aligned
+.byte 0x05, 0x0C, 0x04, 0x15, 0x02, 0xFF
+.if (. - sScriptMenuText_IWontTell) != 0x6
+.error "sScriptMenuText_IWontTell span changed from proven 0x6 bytes"
+.endif
+
+.globl sScriptMenuText_TradeCenter
+sScriptMenuText_TradeCenter: @ 0x085CAE4A
+@ proven script-menu text span 0x085CAE4A-0x085CAE52; EOS-aligned
+.byte 0x64, 0x7A, 0xAE, 0x95
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 14
 	@ src/data/easy_chat/easy_chat_group_trainer.h:46 easy_chat_group_trainer_line_46
-	.globl gText_Rom_5CAE4E
-gText_Rom_5CAE4E: @ 0x085CAE4E
 	.string "センター{EOS}"
-	.if (. - gText_Rom_5CAE4E) > 0x5
-	.error "gText_Rom_5CAE4E may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CAE4E) < 0x5
-	.space 0x5 - (. - gText_Rom_5CAE4E)
-	.endif
+
+.if (. - sScriptMenuText_TradeCenter) != 0x9
+.error "sScriptMenuText_TradeCenter span changed from proven 0x9 bytes"
+.endif
 
 	@ src/data/script_menu.h:480 gText_Colosseum
 	.globl sScriptMenuText_Colosseum
