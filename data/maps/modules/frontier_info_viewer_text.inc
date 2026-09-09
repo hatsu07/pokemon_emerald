@@ -104,10 +104,8 @@ gRegionMapTextJP_Okuribiyama: @ 0x0857C908
 	.space 0x7 - (. - gRegionMapTextJP_Okuribiyama)
 	.endif
 	@ analyzed canonical ROM range 0x0857C90F-0x0857C913
-	.globl gText_Rom_57C90F
 	.globl gRegionMapTextJP_AkuadanAjito_Variant2
 gRegionMapTextJP_AkuadanAjito_Variant2: @ Region Map semantic alias; cross-label cstring base retained
-gText_Rom_57C90F: @ 0x0857C90F
 	@ text fragment: "{AQUA}くだん　"
 	.byte 0xFD, 0x08, 0x41, 0x2E, 0x00
 	.globl gText_Rom_57C914
@@ -141,31 +139,27 @@ gRegionMapTextJP_Kaiteidoukutsu: @ 0x0857C921
 	.endif
 	
 	@ src/data/region_map/region_map_entries.h:504 region_map_entries_line_504
-	.globl gText_Rom_57C92A
 	.globl gRegionMapTextJP_Chanpionroodo_Variant2
 gRegionMapTextJP_Chanpionroodo_Variant2: @ Region Map semantic alias; opaque base retained for internal offsets
-gText_Rom_57C92A: @ 0x0857C92A
 	.string "チャンピオンロード{EOS}"
-	.if (. - gText_Rom_57C92A) > 0xa
-	.error "gText_Rom_57C92A may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Chanpionroodo_Variant2) > 0xa
+	.error "gRegionMapTextJP_Chanpionroodo_Variant2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C92A) < 0xa
-	.space 0xa - (. - gText_Rom_57C92A)
+	.if (. - gRegionMapTextJP_Chanpionroodo_Variant2) < 0xa
+	.space 0xa - (. - gRegionMapTextJP_Chanpionroodo_Variant2)
 	.endif
 	@ Decoded text from ROM range: offset=0x57C934, size=0x7
 	.string "まぼろしじま{EOS}"
 
 	@ src/data/region_map/region_map_entries.h:518 region_map_entries_line_518 (+1 aliases)
-	.globl gText_Rom_57C93B
 	.globl gRegionMapTextJP_Mezamenohokora
 gRegionMapTextJP_Mezamenohokora: @ Region Map semantic alias; opaque base retained for internal offsets
-gText_Rom_57C93B: @ 0x0857C93B
 	.string "めざめのほこら{EOS}"
-	.if (. - gText_Rom_57C93B) > 0x8
-	.error "gText_Rom_57C93B may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_Mezamenohokora) > 0x8
+	.error "gRegionMapTextJP_Mezamenohokora may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57C93B) < 0x8
-	.space 0x8 - (. - gText_Rom_57C93B)
+	.if (. - gRegionMapTextJP_Mezamenohokora) < 0x8
+	.space 0x8 - (. - gRegionMapTextJP_Mezamenohokora)
 	.endif
 	@ Decoded text from ROM range: offset=0x57C943, size=0x9
 	.string "みなみの　ことう{EOS}"
