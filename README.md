@@ -178,7 +178,7 @@
 docker run --rm \
   -v "$PWD:$PWD" \
   -w "$PWD" \
-  pokeemerald-jp-build-opt-tools-check \
+  pokeemerald-jp-build-opt-tools-check-opt-tools-check \
   sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
 ```
 
@@ -194,12 +194,12 @@ Docker イメージを作成する場合:
 docker build \
   --build-arg USER_ID="$(id -u)" \
   --build-arg GROUP_ID="$(id -g)" \
-  -t pokeemerald-jp-build .
+  -t pokeemerald-jp-build-opt-tools-check .
 
 docker run --rm \
   -v "$PWD:$PWD" \
   -w "$PWD" \
-  pokeemerald-jp-build \
+  pokeemerald-jp-build-opt-tools-check \
   sh -lc 'cmake -S . -B build && cmake --build build --target compare -j"$(nproc)"'
 ```
 
