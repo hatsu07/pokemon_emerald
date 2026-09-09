@@ -66,16 +66,14 @@ gRegionMapTextJP_7noshima: @ 0x0857CB7F
 	.endif
 
 	@ src/data/script_menu.h:1430 script_menu_line_1430
-	.globl gText_Rom_57CB84
 	.globl gRegionMapTextJP_6noshima
 gRegionMapTextJP_6noshima: @ Region Map semantic alias; opaque/raw base retained
-gText_Rom_57CB84: @ 0x0857CB84
 	.string "6のしま{EOS}"
-	.if (. - gText_Rom_57CB84) > 0x5
-	.error "gText_Rom_57CB84 may not grow beyond its original slot"
+	.if (. - gRegionMapTextJP_6noshima) > 0x5
+	.error "gRegionMapTextJP_6noshima may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57CB84) < 0x5
-	.space 0x5 - (. - gText_Rom_57CB84)
+	.if (. - gRegionMapTextJP_6noshima) < 0x5
+	.space 0x5 - (. - gRegionMapTextJP_6noshima)
 	.endif
 	@ analyzed canonical ROM range 0x0857CB89-0x0857CC18
 	@ structured u8 payload; no safe higher-level semantic type was provable
