@@ -132,25 +132,25 @@ gBattleStringJP_WINDBECAMEHEATWAVE: @ 0x085AABC0
 
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 4
 	@ src/data/script_menu.h:177 script_menu_line_177 (+1 aliases)
-	.globl gText_Rom_5C8E92
-gText_Rom_5C8E92: @ 0x085C8E92
+	.globl gText_ScriptMenuMale
+gText_ScriptMenuMale: @ 0x085C8E92
 	.string "おとこ{EOS}"
-	.if (. - gText_Rom_5C8E92) > 0x4
-	.error "gText_Rom_5C8E92 may not grow beyond its original slot"
+	.if (. - gText_ScriptMenuMale) > 0x4
+	.error "gText_ScriptMenuMale may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C8E92) < 0x4
-	.space 0x4 - (. - gText_Rom_5C8E92)
+	.if (. - gText_ScriptMenuMale) < 0x4
+	.space 0x4 - (. - gText_ScriptMenuMale)
 	.endif
 
 	@ src/data/script_menu.h:178 script_menu_line_178 (+1 aliases)
-	.globl gText_Rom_5C8E96
-gText_Rom_5C8E96: @ 0x085C8E96
+	.globl gText_ScriptMenuFemale
+gText_ScriptMenuFemale: @ 0x085C8E96
 	.string "おんな{EOS}"
-	.if (. - gText_Rom_5C8E96) > 0x4
-	.error "gText_Rom_5C8E96 may not grow beyond its original slot"
+	.if (. - gText_ScriptMenuFemale) > 0x4
+	.error "gText_ScriptMenuFemale may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C8E96) < 0x4
-	.space 0x4 - (. - gText_Rom_5C8E96)
+	.if (. - gText_ScriptMenuFemale) < 0x4
+	.space 0x4 - (. - gText_ScriptMenuFemale)
 	.endif
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 5
 	@ src/data/script_menu.h:4 script_menu_line_4

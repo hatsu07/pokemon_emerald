@@ -152,9 +152,9 @@ gMainMenuData_082D2980 = sBirchBgTemplate
 gMainMenuData_082D2984 = sScrollArrowsTemplate_MainMenu
 	.globl gMainMenuData_082D29A4
 gMainMenuData_082D29A4 = sSpriteAffineAnimTable_PlayerShrink
-	.4byte gText_Rom_5C8E92
+	.4byte gText_ScriptMenuMale
 	.4byte NULL
-	.4byte gText_Rom_5C8E96
+	.4byte gText_ScriptMenuFemale
 	.4byte NULL
 	@ pret/pokeemerald-jp direct xref for 0x082D29B8: main_menu.s: NewGameBirchSpeech_SetDefaultPlayerName
 	.globl gMainMenuData_082D29B8
