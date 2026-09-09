@@ -118,15 +118,15 @@ sPointerTable_085F13DC:
 	.4byte gText_PokenavMatchCall_SelfIntroduction + 0x8 @ +0x0
 	.4byte gText_PokenavMatchCall_SelfIntroduction + 0x19 @ +0x4
 	.4byte sInfoText_ChoiceBack_Copy_Battle_5CB71D + 0x4 @ +0x8
-	.4byte gText_Rom_5CB72A + 0x4 @ +0xC
-	.4byte gText_Rom_5CB73D + 0x4 @ +0x10
-	.4byte gText_Rom_5CB74B + 0x4 @ +0x14
+	.4byte gPokenavMainMenuHelpText_5CB72E @ +0xC
+	.4byte gPokenavMainMenuHelpText_5CB741 @ +0x10
+	.4byte gPokenavMainMenuHelpText_5CB74F @ +0x14
 	.4byte sText_BButtonCancel_Copy_UnionRoom + 0x6 @ +0x18
 	.4byte sInfoText_ChoiceBack_Copy_Battle_5CB768 + 0x4 @ +0x1C
-	.4byte gText_Rom_5CB775 + 0x4 @ +0x20
-	.4byte gText_Rom_5CB77B + 0x4 @ +0x24
-	.4byte gText_Rom_5CB78A + 0x4 @ +0x28
-	.4byte gText_Rom_5CB798 + 0x4 @ +0x2C
+	.4byte gPokenavMainMenuHelpText_5CB779 @ +0x20
+	.4byte gPokenavMainMenuHelpText_5CB77F @ +0x24
+	.4byte gPokenavMainMenuHelpText_5CB78E @ +0x28
+	.4byte gPokenavMainMenuHelpText_5CB79C @ +0x2C
 	@ pret/pokeemerald-jp direct xref for 0x085F140C: pokenav_main_menu.s: PrintHelpBarText
 	.globl gPokenavMainMenuData_085F140C
 gPokenavMainMenuData_085F140C: @ 0x085F140C
