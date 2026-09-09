@@ -373,12 +373,12 @@ gContestTextPointerTable:
 	.4byte gContestTextPointerTable_Entry64
 	.4byte gContestTextPointerTable_Entry65
 	.4byte gContestTextPointerTable_Entry66
-	.4byte gText_Rom_24C10D
-	.4byte gText_Rom_24C116
-	.4byte gText_Rom_24C11F
-	.4byte gText_Rom_24C127
-	.4byte gText_Rom_24C12F
-	.4byte gText_Rom_24C138
+	.4byte gText_ContestMoveCategoryCool
+	.4byte gText_ContestMoveCategoryBeauty
+	.4byte gText_ContestMoveCategoryCute
+	.4byte gText_ContestMoveCategorySmart
+	.4byte gText_ContestMoveCategoryTough
+	.4byte gText_ContestMoveCategoryUnknown
 	@ pret/pokeemerald-jp direct xref for 0x08560E98: contest.s: InitContestInfoBgs
 	.globl gContestData_08560E98
 gContestData_08560E98: @ 0x08560E98

@@ -1,52 +1,52 @@
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_24C10D
-gText_Rom_24C10D: @ 0x0824C10D
+	.globl gText_ContestMoveCategoryCool
+gText_ContestMoveCategoryCool: @ 0x0824C10D
 	.string "かっこいい　わざ{EOS}"
-	.if (. - gText_Rom_24C10D) != 0x9
-	.error "gText_Rom_24C10D must retain its original byte length"
+	.if (. - gText_ContestMoveCategoryCool) != 0x9
+	.error "gText_ContestMoveCategoryCool must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_24C116
-gText_Rom_24C116: @ 0x0824C116
+	.globl gText_ContestMoveCategoryBeauty
+gText_ContestMoveCategoryBeauty: @ 0x0824C116
 	.string "うつくしい　わざ{EOS}"
-	.if (. - gText_Rom_24C116) != 0x9
-	.error "gText_Rom_24C116 must retain its original byte length"
+	.if (. - gText_ContestMoveCategoryBeauty) != 0x9
+	.error "gText_ContestMoveCategoryBeauty must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_24C11F
-gText_Rom_24C11F: @ 0x0824C11F
+	.globl gText_ContestMoveCategoryCute
+gText_ContestMoveCategoryCute: @ 0x0824C11F
 	.string "かわいい　わざ{EOS}"
-	.if (. - gText_Rom_24C11F) != 0x8
-	.error "gText_Rom_24C11F must retain its original byte length"
+	.if (. - gText_ContestMoveCategoryCute) != 0x8
+	.error "gText_ContestMoveCategoryCute must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_24C127
-gText_Rom_24C127: @ 0x0824C127
+	.globl gText_ContestMoveCategorySmart
+gText_ContestMoveCategorySmart: @ 0x0824C127
 	.string "かしこい　わざ{EOS}"
-	.if (. - gText_Rom_24C127) != 0x8
-	.error "gText_Rom_24C127 must retain its original byte length"
+	.if (. - gText_ContestMoveCategorySmart) != 0x8
+	.error "gText_ContestMoveCategorySmart must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_24C12F
-gText_Rom_24C12F: @ 0x0824C12F
+	.globl gText_ContestMoveCategoryTough
+gText_ContestMoveCategoryTough: @ 0x0824C12F
 	.string "たくましい　わざ{EOS}"
-	.if (. - gText_Rom_24C12F) != 0x9
-	.error "gText_Rom_24C12F must retain its original byte length"
+	.if (. - gText_ContestMoveCategoryTough) != 0x9
+	.error "gText_ContestMoveCategoryTough must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
-	.globl gText_Rom_24C138
-gText_Rom_24C138: @ 0x0824C138
+	.globl gText_ContestMoveCategoryUnknown
+gText_ContestMoveCategoryUnknown: @ 0x0824C138
 	.string "？？？{EOS}"
-	.if (. - gText_Rom_24C138) > 0x4
-	.error "gText_Rom_24C138 may not grow beyond its original slot"
+	.if (. - gText_ContestMoveCategoryUnknown) > 0x4
+	.error "gText_ContestMoveCategoryUnknown may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C138) < 0x4
-	.space 0x4 - (. - gText_Rom_24C138)
+	.if (. - gText_ContestMoveCategoryUnknown) < 0x4
+	.space 0x4 - (. - gText_ContestMoveCategoryUnknown)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_hobbies.h:298 easy_chat_group_hobbies_line_298
 	.globl gText_Rom_24C13C
