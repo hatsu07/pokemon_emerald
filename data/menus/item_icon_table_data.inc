@@ -454,7 +454,7 @@ sPointerTable_085DF7EC:
 	.4byte ItemMenu_UseOutOfBattle @ ROM pointer 0x081ACC75
 	.byte 0xF0, 0x93, 0x5C, 0x08
 	.4byte ItemMenu_Register @ ROM pointer 0x081ACFE5
-	.4byte gText_Rom_5C93B5 @ ROM pointer 0x085C93B5
+	.4byte gText_ItemActionViewTag @ ROM pointer 0x085C93B5
 	.4byte ItemMenu_CheckTag @ ROM pointer 0x081AD171
 	.4byte gMenuText_Confirm_Copy_Rom_5C93BB @ ROM pointer 0x085C93BB
 	.4byte Task_FadeAndCloseBagMenu @ ROM pointer 0x081AB6A5
