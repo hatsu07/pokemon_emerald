@@ -157,7 +157,6 @@
 @ sScriptMenuText_Ranks -> 0x085CAA36
 .set sScriptMenuText_Ranks, sScriptMenuText_TypesOfContests + 0xc
 @ sScriptMenuText_ReadyToStart -> 0x085CAD28
-.set sScriptMenuText_ReadyToStart, gText_Rom_5CAD1A + 0xE
 @ sScriptMenuText_Record2 -> 0x085CAFFF
 .set sScriptMenuText_Record2, sScriptMenuText_GoOn + 0x5
 @ sScriptMenuText_Record3 -> 0x085CAECC
@@ -212,7 +211,6 @@
 .set sScriptMenuText_TorchicDollAndPrice, sScriptMenuText_GlassDesk + 0x18
 @ sScriptMenuText_ToughnessContest -> 0x085CAA74
 @ sScriptMenuText_Tourney_Tree -> 0x085CAD1E
-.set sScriptMenuText_Tourney_Tree, gText_Rom_5CAD1A + 0x4
 @ sScriptMenuText_TowerInfo -> 0x085CAEDD
 .set sScriptMenuText_TowerInfo, sScriptMenuText_BattlePts + 0x8
 @ sScriptMenuText_TreeckoDollAndPrice -> 0x085CABB1

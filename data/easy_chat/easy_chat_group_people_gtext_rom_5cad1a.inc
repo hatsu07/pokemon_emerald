@@ -8,6 +8,17 @@ gText_Rom_5CAD1A: @ 0x085CAD1A
 	.if (. - gText_Rom_5CAD1A) < 0x4
 	.space 0x4 - (. - gText_Rom_5CAD1A)
 	.endif
-	@ Decoded text from ROM range: offset=0x5CAD1E, size=0x15
-	.string "トーナメントひょう{EOS}"
-	.string "じゅんび　かんりょう{EOS}"
+@ Proven direct script-menu texts 0x085CAD1E-0x085CAD32.
+.globl sScriptMenuText_Tourney_Tree
+sScriptMenuText_Tourney_Tree: @ 0x085CAD1E
+.string "トーナメントひょう{EOS}"
+.if (. - sScriptMenuText_Tourney_Tree) != 0xA
+.error "sScriptMenuText_Tourney_Tree must retain its proven 0xA-byte span"
+.endif
+
+.globl sScriptMenuText_ReadyToStart
+sScriptMenuText_ReadyToStart: @ 0x085CAD28
+.string "じゅんび　かんりょう{EOS}"
+.if (. - sScriptMenuText_ReadyToStart) != 0xB
+.error "sScriptMenuText_ReadyToStart must retain its proven 0xB-byte span"
+.endif
