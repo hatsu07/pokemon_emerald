@@ -191,9 +191,7 @@
 @ sScriptMenuText_SouthernIsland -> 0x085CADF1
 @ sScriptMenuText_SuperRank -> 0x085CAD3B
 @ sScriptMenuText_SwapNotes -> 0x085CAF5A
-.set sScriptMenuText_SwapNotes, gText_Rom_5CAF4C + 0xE
 @ sScriptMenuText_SwapNumber -> 0x085CAF50
-.set sScriptMenuText_SwapNumber, gText_Rom_5CAF4C + 0x4
 @ sScriptMenuText_SwapPartners -> 0x085CAF47
 .set sScriptMenuText_SwapPartners, sScriptMenuText_BasicRules + 0x7
 @ sScriptMenuText_Symbols2 -> 0x085CAEC7

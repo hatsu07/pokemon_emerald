@@ -23,6 +23,17 @@ gText_Rom_5CAF4C: @ 0x085CAF4C
 	.if (. - gText_Rom_5CAF4C) < 0x4
 	.space 0x4 - (. - gText_Rom_5CAF4C)
 	.endif
-	@ Decoded text from ROM range: offset=0x5CAF50, size=0x14
-	.string "トレード　かいすう{EOS}"
-	.string "トレード　ちゅうい{EOS}"
+@ Proven direct script-menu texts 0x085CAF50-0x085CAF63.
+.globl sScriptMenuText_SwapNumber
+sScriptMenuText_SwapNumber: @ 0x085CAF50
+.string "トレード　かいすう{EOS}"
+.if (. - sScriptMenuText_SwapNumber) != 0xA
+.error "sScriptMenuText_SwapNumber must retain its proven 0xA-byte span"
+.endif
+
+.globl sScriptMenuText_SwapNotes
+sScriptMenuText_SwapNotes: @ 0x085CAF5A
+.string "トレード　ちゅうい{EOS}"
+.if (. - sScriptMenuText_SwapNotes) != 0xA
+.error "sScriptMenuText_SwapNotes must retain its proven 0xA-byte span"
+.endif
