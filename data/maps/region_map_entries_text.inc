@@ -1,16 +1,24 @@
 .if .L__inc_fragment_select_d9c3ee19fced == 1
 	@ src/data/region_map/region_map_entries.h:427 region_map_entries_line_427
-	.globl gText_Rom_59885D
-gText_Rom_59885D: @ 0x0859885D
+	.globl gText_RegionMap_PetalburgWoods
+gText_RegionMap_PetalburgWoods: @ 0x0859885D
 	.string "トウカのもり{EOS}"
-	.if (. - gText_Rom_59885D) > 0x7
-	.error "gText_Rom_59885D may not grow beyond its original slot"
+	.if (. - gText_RegionMap_PetalburgWoods) > 0x7
+	.error "gText_RegionMap_PetalburgWoods may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59885D) < 0x7
-	.space 0x7 - (. - gText_Rom_59885D)
+	.if (. - gText_RegionMap_PetalburgWoods) < 0x7
+	.space 0x7 - (. - gText_RegionMap_PetalburgWoods)
 	.endif
-	@ Decoded text from ROM range: offset=0x598864, size=0xA
+	@ Region-map landmark name: Mr. Briney's cottage
+	.globl gText_RegionMap_MrBrineysCottage
+gText_RegionMap_MrBrineysCottage: @ 0x08598864
 	.string "ハギろうじんのこや{EOS}"
+	.if (. - gText_RegionMap_MrBrineysCottage) > 0xA
+	.error "gText_RegionMap_MrBrineysCottage may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_MrBrineysCottage) < 0xA
+	.space 0xA - (. - gText_RegionMap_MrBrineysCottage)
+	.endif
 
 	@ src/data/region_map/region_map_entries.h:441 region_map_entries_line_441
 	.globl gText_Rom_59886E

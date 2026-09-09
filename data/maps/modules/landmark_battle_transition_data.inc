@@ -119,13 +119,13 @@ sLandmarkInfo_085989C0: @ 0x085989C0
 	.2byte 0x089C
 	.2byte 0
 sLandmarkInfo_085989C8: @ 0x085989C8
-	.4byte gText_Rom_59885D
+	.4byte gText_RegionMap_PetalburgWoods
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_085989D0: @ 0x085989D0
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_59885D + 0x7
+	.4byte gText_RegionMap_MrBrineysCottage
 	.2byte 0x089D
 	.2byte 0
 sLandmarkInfo_085989D8: @ 0x085989D8
