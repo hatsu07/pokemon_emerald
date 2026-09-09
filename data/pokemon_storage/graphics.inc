@@ -257,7 +257,7 @@ sPokemonStorageSpriteTemplate_DisplayMon: @ 0x0854CA04
 
 	.globl sPokemonStorageMessages
 sPokemonStorageMessages: @ 0x0854CA1C
-	storage_message gText_Rom_5CB1B9 + 0x4, STORAGE_MSG_VAR_NONE @ message 0
+	storage_message gPokemonStorageMessageText_Message00, STORAGE_MSG_VAR_NONE @ message 0
 	storage_message gPokemonStorageMessageText_Message01, STORAGE_MSG_VAR_NONE @ message 1
 	storage_message gPokemonStorageMessageText_Message02, STORAGE_MSG_VAR_NONE @ message 2
 	storage_message gPokemonStorageMessageText_Message03, STORAGE_MSG_VAR_NONE @ message 3
