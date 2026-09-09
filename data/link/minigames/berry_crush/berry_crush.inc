@@ -33,7 +33,7 @@ sBerryCrushMessages: @ 0x082C5EBC
 	.4byte gText_BerryCrushPowderResult
 	.4byte gText_RecordingGameResults + 0x1
 	.4byte gText_PlayBerryCrushAgain + 0x2
-	.4byte gText_Rom_5CC95C
+	.4byte gText_YouHaveNoBerries
 	.4byte gText_MemberDroppedOut + 0x2
 	.4byte gText_TimesUpNoGoodPowder + 0x2
 	.4byte gText_CommunicationStandby2 + 0x2

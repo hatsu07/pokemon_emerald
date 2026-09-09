@@ -306,11 +306,11 @@ gText_Rom_5C9766: @ 0x085C9766
 .elseif .L__inc_fragment_select_c243175f0c05 == 5
 	@ asm/berry_crush.s:4221 Cmd_PrintMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CC95C
-gText_Rom_5CC95C: @ 0x085CC95C
+	.globl gText_YouHaveNoBerries
+gText_YouHaveNoBerries: @ 0x085CC95C
 	.string "つかう　きのみが　ありません\nゲームを　しゅうりょうします{EOS}"
-	.if (. - gText_Rom_5CC95C) != 0x1e
-	.error "gText_Rom_5CC95C must retain its original byte length"
+	.if (. - gText_YouHaveNoBerries) != 0x1e
+	.error "gText_YouHaveNoBerries must retain its original byte length"
 	.endif
 	@ src/strings.c:761 gText_MemberDroppedOut
 	@ Preserve exact byte length: semantic suffix text pointer.
