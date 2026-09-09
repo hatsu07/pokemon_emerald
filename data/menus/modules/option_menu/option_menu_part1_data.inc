@@ -1,13 +1,13 @@
 	.space 0x2, 0x00
 	.globl sOptionMenuItemsNames
 sOptionMenuItemsNames:
-	.4byte gText_Rom_53731A
-	.4byte gText_Rom_537323
-	.4byte gText_Rom_53732D
-	.4byte gText_Rom_537336
-	.4byte gText_Rom_537345
-	.4byte gText_Rom_53733B
-	.4byte gText_Rom_537341
+	.4byte gText_OptionMenuTextSpeed
+	.4byte gText_OptionMenuBattleEffects
+	.4byte gText_OptionMenuBattleStyle
+	.4byte gText_OptionMenuSound
+	.4byte gText_OptionMenuButtonMode
+	.4byte gText_OptionMenuWindowType
+	.4byte gText_OptionMenuExit
 	@ src/option_menu.c:76 gText_TextSpeedSlow
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl gText_TextSpeedSlow

@@ -1,72 +1,72 @@
 	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+1 aliases)
-	.globl gText_Rom_53731A
-gText_Rom_53731A: @ 0x0853731A
+	.globl gText_OptionMenuTextSpeed
+gText_OptionMenuTextSpeed: @ 0x0853731A
 	.string "はなしの　はやさ{EOS}"
-	.if (. - gText_Rom_53731A) > 0x9
-	.error "gText_Rom_53731A may not grow beyond its original slot"
+	.if (. - gText_OptionMenuTextSpeed) > 0x9
+	.error "gText_OptionMenuTextSpeed may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_53731A) < 0x9
-	.space 0x9 - (. - gText_Rom_53731A)
+	.if (. - gText_OptionMenuTextSpeed) < 0x9
+	.space 0x9 - (. - gText_OptionMenuTextSpeed)
 	.endif
 
 	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts
-	.globl gText_Rom_537323
-gText_Rom_537323: @ 0x08537323
+	.globl gText_OptionMenuBattleEffects
+gText_OptionMenuBattleEffects: @ 0x08537323
 	.string "せんとうエフェクト{EOS}"
-	.if (. - gText_Rom_537323) > 0xa
-	.error "gText_Rom_537323 may not grow beyond its original slot"
+	.if (. - gText_OptionMenuBattleEffects) > 0xa
+	.error "gText_OptionMenuBattleEffects may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_537323) < 0xa
-	.space 0xa - (. - gText_Rom_537323)
+	.if (. - gText_OptionMenuBattleEffects) < 0xa
+	.space 0xa - (. - gText_OptionMenuBattleEffects)
 	.endif
 
 	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_53732D
-gText_Rom_53732D: @ 0x0853732D
+	.globl gText_OptionMenuBattleStyle
+gText_OptionMenuBattleStyle: @ 0x0853732D
 	.string "しあいの　ルール{EOS}"
-	.if (. - gText_Rom_53732D) != 0x9
-	.error "gText_Rom_53732D must retain its original byte length"
+	.if (. - gText_OptionMenuBattleStyle) != 0x9
+	.error "gText_OptionMenuBattleStyle must retain its original byte length"
 	.endif
 
 	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+1 aliases)
-	.globl gText_Rom_537336
-gText_Rom_537336: @ 0x08537336
+	.globl gText_OptionMenuSound
+gText_OptionMenuSound: @ 0x08537336
 	.string "サウンド{EOS}"
-	.if (. - gText_Rom_537336) > 0x5
-	.error "gText_Rom_537336 may not grow beyond its original slot"
+	.if (. - gText_OptionMenuSound) > 0x5
+	.error "gText_OptionMenuSound may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_537336) < 0x5
-	.space 0x5 - (. - gText_Rom_537336)
+	.if (. - gText_OptionMenuSound) < 0x5
+	.space 0x5 - (. - gText_OptionMenuSound)
 	.endif
 
 	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts
-	.globl gText_Rom_53733B
-gText_Rom_53733B: @ 0x0853733B
+	.globl gText_OptionMenuWindowType
+gText_OptionMenuWindowType: @ 0x0853733B
 	.string "ウインドウ{EOS}"
-	.if (. - gText_Rom_53733B) > 0x6
-	.error "gText_Rom_53733B may not grow beyond its original slot"
+	.if (. - gText_OptionMenuWindowType) > 0x6
+	.error "gText_OptionMenuWindowType may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_53733B) < 0x6
-	.space 0x6 - (. - gText_Rom_53733B)
+	.if (. - gText_OptionMenuWindowType) < 0x6
+	.space 0x6 - (. - gText_OptionMenuWindowType)
 	.endif
 
 	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts (+2 aliases)
-	.globl gText_Rom_537341
-gText_Rom_537341: @ 0x08537341
+	.globl gText_OptionMenuExit
+gText_OptionMenuExit: @ 0x08537341
 	.string "おわる{EOS}"
-	.if (. - gText_Rom_537341) > 0x4
-	.error "gText_Rom_537341 may not grow beyond its original slot"
+	.if (. - gText_OptionMenuExit) > 0x4
+	.error "gText_OptionMenuExit may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_537341) < 0x4
-	.space 0x4 - (. - gText_Rom_537341)
+	.if (. - gText_OptionMenuExit) < 0x4
+	.space 0x4 - (. - gText_OptionMenuExit)
 	.endif
 
 	@ asm/scanline_effect.s:2188 DrawOptionMenuTexts
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_537345
-gText_Rom_537345: @ 0x08537345
+	.globl gText_OptionMenuButtonMode
+gText_OptionMenuButtonMode: @ 0x08537345
 	.string "ボタンの　モード{EOS}"
-	.if (. - gText_Rom_537345) != 0x9
-	.error "gText_Rom_537345 must retain its original byte length"
+	.if (. - gText_OptionMenuButtonMode) != 0x9
+	.error "gText_OptionMenuButtonMode must retain its original byte length"
 	.endif
