@@ -357,7 +357,7 @@
 	.include "data/generated/event_scripts/text/modules/text/blend_master/blend_master_data.inc"
 	.include "data/text/battle_tent.inc"
 	.include "data/text/event_ticket_2.inc"
-	.include "data/generated/event_scripts/moves/modules/text/move_tutors/move_tutors_data.inc"
+	.include "data/event_scripts/modules/move_tutors.inc"
 	.include "data/event_scripts/modules/trainer_hill_timer_and_battle_scripts.inc"
 	.include "data/generated/event_scripts/text/modules/frontier_util/frontier_util_data.inc"
 	.include "data/generated/event_scripts/text/save_text.inc"
