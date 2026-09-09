@@ -94,6 +94,8 @@ gPokemonSummaryScreenData_085CA38B: @ 0x085CA38B
 	@ src/pokedex_plus_hgss.c:176 sText_Stats_ERRATIC (+1 aliases)
 	.globl sText_Stats_ERRATIC
 sText_Stats_ERRATIC: @ 0x085ECE1F
+.globl gText_NatureQuirky
+gText_NatureQuirky: @ 0x085ECE1F
 	.string "きまぐれ{EOS}"
 	.if (. - sText_Stats_ERRATIC) > 0x5
 	.error "sText_Stats_ERRATIC may not grow beyond its original slot"
@@ -101,31 +103,33 @@ sText_Stats_ERRATIC: @ 0x085ECE1F
 	.if (. - sText_Stats_ERRATIC) < 0x5
 	.space 0x5 - (. - sText_Stats_ERRATIC)
 	.endif
-	.4byte gText_Rom_5ECDA4
-	.4byte gText_Rom_5ECDAA
-	.4byte gText_Rom_5ECDB0
-	.4byte gText_Rom_5ECDB5
-	.4byte gText_Rom_5ECDBB
-	.4byte gText_Rom_5ECDC0
-	.4byte gText_Rom_5ECDC5
-	.4byte gText_Rom_5ECDC9
-	.4byte gText_Rom_5ECDCD
-	.4byte gText_Rom_5ECDD2
-	.4byte gText_Rom_5ECDD8
-	.4byte gText_Rom_5ECDDE
-	.4byte gText_Rom_5ECDE3
-	.4byte gText_Rom_5ECDE7
-	.4byte gText_Rom_5ECDEB
-	.4byte gText_Rom_5ECDF0
-	.4byte gText_Rom_5ECDF5
-	.4byte gText_Rom_5ECDFA
-	.4byte gText_Rom_5ECDFF
-	.4byte gText_Rom_5ECE03
-	.4byte gText_Rom_5ECE09
-	.4byte gText_Rom_5ECE0E
-	.4byte gText_Rom_5ECE14
-	.4byte gText_Rom_5ECE19
-	.4byte sText_Stats_ERRATIC
+.globl gNatureNamePointers
+gNatureNamePointers: @ 0x085ECE24
+	.4byte gText_NatureHardy
+	.4byte gText_NatureLonely
+	.4byte gText_NatureBrave
+	.4byte gText_NatureAdamant
+	.4byte gText_NatureNaughty
+	.4byte gText_NatureBold
+	.4byte gText_NatureDocile
+	.4byte gText_NatureRelaxed
+	.4byte gText_NatureImpish
+	.4byte gText_NatureLax
+	.4byte gText_NatureTimid
+	.4byte gText_NatureHasty
+	.4byte gText_NatureSerious
+	.4byte gText_NatureJolly
+	.4byte gText_NatureNaive
+	.4byte gText_NatureModest
+	.4byte gText_NatureMild
+	.4byte gText_NatureQuiet
+	.4byte gText_NatureBashful
+	.4byte gText_NatureRash
+	.4byte gText_NatureCalm
+	.4byte gText_NatureGentle
+	.4byte gText_NatureSassy
+	.4byte gText_NatureCareful
+	.4byte gText_NatureQuirky
 	@ pret/pokeemerald-jp direct xref for 0x085ECE88: pokemon_summary_screen.s: InitBGs
 	.globl gPokemonSummaryScreenData_085ECE88
 gPokemonSummaryScreenData_085ECE88: @ 0x085ECE88
