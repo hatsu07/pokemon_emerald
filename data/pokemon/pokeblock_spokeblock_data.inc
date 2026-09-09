@@ -39,20 +39,20 @@ gPokeblockSpokeblockData_0859206C: @ 0x0859206C
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x11F0, 0x0000, 0x01E1, 0x0000, 0x21DE, 0x0000
 	.4byte NULL
-	.4byte gText_Rom_5C97C4
-	.4byte gText_Rom_5C97CC
-	.4byte gText_Rom_5C97D4
-	.4byte gText_Rom_5C97DD
-	.4byte gText_Rom_5C97E6
-	.4byte gText_Rom_5C97EF
-	.4byte gText_Rom_5C97F8
-	.4byte gText_Rom_5C9801
-	.4byte gText_Rom_5C980A
-	.4byte gText_Rom_5C9813
-	.4byte gText_Rom_5C981C
-	.4byte gText_Rom_5C9825
-	.4byte gText_Rom_5C982D
-	.4byte gText_Rom_5C9835
+	.4byte gText_RedPokeblock
+	.4byte gText_BluePokeblock
+	.4byte gText_PinkPokeblock
+	.4byte gText_GreenPokeblock
+	.4byte gText_YellowPokeblock
+	.4byte gText_PurplePokeblock
+	.4byte gText_IndigoPokeblock
+	.4byte gText_BrownPokeblock
+	.4byte gText_LiteBluePokeblock
+	.4byte gText_OlivePokeblock
+	.4byte gText_GrayPokeblock
+	.4byte gText_BlackPokeblock
+	.4byte gText_WhitePokeblock
+	.4byte gText_GoldPokeblock
 	.4byte gText_Rom_5C93A3
 	.4byte PokeblockAction_UseOnField
 	.4byte gPartyMenuActionText_Toss

@@ -1,129 +1,129 @@
 .if .L__inc_fragment_select_de79ff27398c == 1
 	@ src/pokeblock.c:205 pokeblock_line_205
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97C4
-gText_Rom_5C97C4: @ 0x085C97C4
+	.globl gText_RedPokeblock
+gText_RedPokeblock: @ 0x085C97C4
 	.string "あかいポロック{EOS}"
-	.if (. - gText_Rom_5C97C4) != 0x8
-	.error "gText_Rom_5C97C4 must retain its original byte length"
+	.if (. - gText_RedPokeblock) != 0x8
+	.error "gText_RedPokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:206 pokeblock_line_206
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97CC
-gText_Rom_5C97CC: @ 0x085C97CC
+	.globl gText_BluePokeblock
+gText_BluePokeblock: @ 0x085C97CC
 	.string "あおいポロック{EOS}"
-	.if (. - gText_Rom_5C97CC) != 0x8
-	.error "gText_Rom_5C97CC must retain its original byte length"
+	.if (. - gText_BluePokeblock) != 0x8
+	.error "gText_BluePokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:207 pokeblock_line_207
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97D4
-gText_Rom_5C97D4: @ 0x085C97D4
+	.globl gText_PinkPokeblock
+gText_PinkPokeblock: @ 0x085C97D4
 	.string "ももいろポロック{EOS}"
-	.if (. - gText_Rom_5C97D4) != 0x9
-	.error "gText_Rom_5C97D4 must retain its original byte length"
+	.if (. - gText_PinkPokeblock) != 0x9
+	.error "gText_PinkPokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:208 pokeblock_line_208
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97DD
-gText_Rom_5C97DD: @ 0x085C97DD
+	.globl gText_GreenPokeblock
+gText_GreenPokeblock: @ 0x085C97DD
 	.string "みどりのポロック{EOS}"
-	.if (. - gText_Rom_5C97DD) != 0x9
-	.error "gText_Rom_5C97DD must retain its original byte length"
+	.if (. - gText_GreenPokeblock) != 0x9
+	.error "gText_GreenPokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:209 pokeblock_line_209
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97E6
-gText_Rom_5C97E6: @ 0x085C97E6
+	.globl gText_YellowPokeblock
+gText_YellowPokeblock: @ 0x085C97E6
 	.string "きいろのポロック{EOS}"
-	.if (. - gText_Rom_5C97E6) != 0x9
-	.error "gText_Rom_5C97E6 must retain its original byte length"
+	.if (. - gText_YellowPokeblock) != 0x9
+	.error "gText_YellowPokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:210 pokeblock_line_210
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97EF
-gText_Rom_5C97EF: @ 0x085C97EF
+	.globl gText_PurplePokeblock
+gText_PurplePokeblock: @ 0x085C97EF
 	.string "むらさきポロック{EOS}"
-	.if (. - gText_Rom_5C97EF) != 0x9
-	.error "gText_Rom_5C97EF must retain its original byte length"
+	.if (. - gText_PurplePokeblock) != 0x9
+	.error "gText_PurplePokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:211 pokeblock_line_211
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97F8
-gText_Rom_5C97F8: @ 0x085C97F8
+	.globl gText_IndigoPokeblock
+gText_IndigoPokeblock: @ 0x085C97F8
 	.string "こんいろポロック{EOS}"
-	.if (. - gText_Rom_5C97F8) != 0x9
-	.error "gText_Rom_5C97F8 must retain its original byte length"
+	.if (. - gText_IndigoPokeblock) != 0x9
+	.error "gText_IndigoPokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:212 pokeblock_line_212
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C9801
-gText_Rom_5C9801: @ 0x085C9801
+	.globl gText_BrownPokeblock
+gText_BrownPokeblock: @ 0x085C9801
 	.string "ちゃいろポロック{EOS}"
-	.if (. - gText_Rom_5C9801) != 0x9
-	.error "gText_Rom_5C9801 must retain its original byte length"
+	.if (. - gText_BrownPokeblock) != 0x9
+	.error "gText_BrownPokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:213 pokeblock_line_213
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C980A
-gText_Rom_5C980A: @ 0x085C980A
+	.globl gText_LiteBluePokeblock
+gText_LiteBluePokeblock: @ 0x085C980A
 	.string "そらいろポロック{EOS}"
-	.if (. - gText_Rom_5C980A) != 0x9
-	.error "gText_Rom_5C980A must retain its original byte length"
+	.if (. - gText_LiteBluePokeblock) != 0x9
+	.error "gText_LiteBluePokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:214 pokeblock_line_214
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C9813
-gText_Rom_5C9813: @ 0x085C9813
+	.globl gText_OlivePokeblock
+gText_OlivePokeblock: @ 0x085C9813
 	.string "きみどりポロック{EOS}"
-	.if (. - gText_Rom_5C9813) != 0x9
-	.error "gText_Rom_5C9813 must retain its original byte length"
+	.if (. - gText_OlivePokeblock) != 0x9
+	.error "gText_OlivePokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:215 pokeblock_line_215
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C981C
-gText_Rom_5C981C: @ 0x085C981C
+	.globl gText_GrayPokeblock
+gText_GrayPokeblock: @ 0x085C981C
 	.string "はいいろポロック{EOS}"
-	.if (. - gText_Rom_5C981C) != 0x9
-	.error "gText_Rom_5C981C must retain its original byte length"
+	.if (. - gText_GrayPokeblock) != 0x9
+	.error "gText_GrayPokeblock must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_de79ff27398c == 2
 
 	@ src/pokeblock.c:216 pokeblock_line_216
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C9825
-gText_Rom_5C9825: @ 0x085C9825
+	.globl gText_BlackPokeblock
+gText_BlackPokeblock: @ 0x085C9825
 	.string "くろいポロック{EOS}"
-	.if (. - gText_Rom_5C9825) != 0x8
-	.error "gText_Rom_5C9825 must retain its original byte length"
+	.if (. - gText_BlackPokeblock) != 0x8
+	.error "gText_BlackPokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:217 pokeblock_line_217
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C982D
-gText_Rom_5C982D: @ 0x085C982D
+	.globl gText_WhitePokeblock
+gText_WhitePokeblock: @ 0x085C982D
 	.string "しろいポロック{EOS}"
-	.if (. - gText_Rom_5C982D) != 0x8
-	.error "gText_Rom_5C982D must retain its original byte length"
+	.if (. - gText_WhitePokeblock) != 0x8
+	.error "gText_WhitePokeblock must retain its original byte length"
 	.endif
 
 	@ src/pokeblock.c:218 pokeblock_line_218
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C9835
-gText_Rom_5C9835: @ 0x085C9835
+	.globl gText_GoldPokeblock
+gText_GoldPokeblock: @ 0x085C9835
 	.string "きんいろポロック{EOS}"
-	.if (. - gText_Rom_5C9835) != 0x9
-	.error "gText_Rom_5C9835 must retain its original byte length"
+	.if (. - gText_GoldPokeblock) != 0x9
+	.error "gText_GoldPokeblock must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_de79ff27398c == 3
 
