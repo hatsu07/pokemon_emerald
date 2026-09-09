@@ -76,7 +76,6 @@
 .set sScriptMenuText_FreshWaterAndPrice, sScriptMenuText_OpenLevel + 0x8
 @ sScriptMenuText_Frz -> 0x085CAAB8
 @ sScriptMenuText_G_Mode -> 0x085CADA5
-.set sScriptMenuText_G_Mode, gText_Rom_5CADA1 + 0x4
 @ sScriptMenuText_GlassChair -> 0x085CABA2
 .set sScriptMenuText_GlassChair, sScriptMenuText_BlackFlute2 + 0x8
 @ sScriptMenuText_GlassDesk -> 0x085CABA9
