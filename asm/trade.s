@@ -6009,7 +6009,7 @@ PrintTradeMessage: @ 0x08079BD4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08079C24: .4byte 0x08300BDC
+_08079C24: .4byte sTradeMessages
 	thumb_func_end PrintTradeMessage
 
 	thumb_func_start LoadUISpriteGfx

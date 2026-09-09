@@ -10210,7 +10210,7 @@ _081B4DFC:
 	b _081B4E18
 	.align 2, 0
 _081B4E08: .4byte 0x02021C7C
-_081B4E0C: .4byte 0x085CA2B4
+_081B4E0C: .4byte gText_PkmnCantBeTradedNow
 _081B4E10:
 	ldr r0, _081B4E5C
 	ldr r1, _081B4E60
@@ -10248,7 +10248,7 @@ _081B4E50:
 	bx r0
 	.align 2, 0
 _081B4E5C: .4byte 0x02021C7C
-_081B4E60: .4byte 0x085CA2CC
+_081B4E60: .4byte gText_EggCantBeTradedNow
 _081B4E64: .4byte 0x0203CB90
 _081B4E68: .4byte gPartyMenuData_085CA273
 _081B4E6C: .4byte 0x03005B60
@@ -10416,7 +10416,7 @@ _081B4FCE:
 	b _081B5060
 	.align 2, 0
 _081B4FD8: .4byte 0x02021C7C
-_081B4FDC: .4byte 0x085CA294
+_081B4FDC: .4byte gText_OnlyPkmnForBattle
 _081B4FE0:
 	ldr r0, _081B4FEC
 	ldr r1, _081B4FF0
@@ -10424,7 +10424,7 @@ _081B4FE0:
 	b _081B5060
 	.align 2, 0
 _081B4FEC: .4byte 0x02021C7C
-_081B4FF0: .4byte 0x085CA2B4
+_081B4FF0: .4byte gText_PkmnCantBeTradedNow
 _081B4FF4:
 	ldr r0, _081B5000
 	ldr r1, _081B5004
@@ -10432,7 +10432,7 @@ _081B4FF4:
 	b _081B5060
 	.align 2, 0
 _081B5000: .4byte 0x02021C7C
-_081B5004: .4byte 0x085CA2CC
+_081B5004: .4byte gText_EggCantBeTradedNow
 _081B5008:
 	movs r0, #5
 	bl PlaySE

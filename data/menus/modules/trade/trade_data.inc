@@ -3950,68 +3950,70 @@ sPointerTable_08300B28:
 	.4byte Task_DrawSelectionSummary @ +0x4
 	.4byte gTradeData_08300AFC + 0x21 @ +0x8
 	.4byte Task_DrawSelectionTrade @ +0xC
-	.globl gText_Rom_300B38
-gText_Rom_300B38: @ 0x08300B38
+	.globl sTradeText_CommunicationStandby
+sTradeText_CommunicationStandby: @ 0x08300B38
 	.string "{COLOR}{0x02}{HIGHLIGHT}{0x01}{SHADOW}{0x03}つうしんたいきちゅう！\nしばらくおまちください{EOS}"
-	.if (. - gText_Rom_300B38) > 0x21
-	.error "gText_Rom_300B38 may not grow beyond its original slot"
+	.if (. - sTradeText_CommunicationStandby) > 0x21
+	.error "sTradeText_CommunicationStandby may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300B38) < 0x21
-	.space 0x21 - (. - gText_Rom_300B38)
+	.if (. - sTradeText_CommunicationStandby) < 0x21
+	.space 0x21 - (. - sTradeText_CommunicationStandby)
 	.endif
 
 	@ asm/trade.s:5988 PrintTradeMessage
-	.globl gText_Rom_300B59
-gText_Rom_300B59: @ 0x08300B59
+	.globl sTradeText_TheTradeHasBeenCanceled
+sTradeText_TheTradeHasBeenCanceled: @ 0x08300B59
 	.string "{COLOR}{0x02}{HIGHLIGHT}{0x01}{SHADOW}{0x03}こうかんは\nキャンセル　されました！{EOS}"
-	.if (. - gText_Rom_300B59) > 0x1c
-	.error "gText_Rom_300B59 may not grow beyond its original slot"
+	.if (. - sTradeText_TheTradeHasBeenCanceled) > 0x1c
+	.error "sTradeText_TheTradeHasBeenCanceled may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300B59) < 0x1c
-	.space 0x1c - (. - gText_Rom_300B59)
+	.if (. - sTradeText_TheTradeHasBeenCanceled) < 0x1c
+	.space 0x1c - (. - sTradeText_TheTradeHasBeenCanceled)
 	.endif
 
 	@ asm/trade.s:5988 PrintTradeMessage
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_300B75
-gText_Rom_300B75: @ 0x08300B75
+	.globl sTradeText_OnlyPkmnForBattle
+sTradeText_OnlyPkmnForBattle: @ 0x08300B75
 	.string "{COLOR}{0x02}{HIGHLIGHT}{0x01}{SHADOW}{0x03}そのポケモンを　こうかんすると\nせんとうできなくなっちゃうよ！{EOS}"
-	.if (. - gText_Rom_300B75) != 0x29
-	.error "gText_Rom_300B75 must retain its original byte length"
+	.if (. - sTradeText_OnlyPkmnForBattle) != 0x29
+	.error "sTradeText_OnlyPkmnForBattle must retain its original byte length"
 	.endif
 
 	@ asm/trade.s:5988 PrintTradeMessage
-	.globl gText_Rom_300B9E
-gText_Rom_300B9E: @ 0x08300B9E
+	.globl sTradeText_WaitingForYourFriend
+sTradeText_WaitingForYourFriend: @ 0x08300B9E
 	.string "{COLOR}{0x02}{HIGHLIGHT}{0x01}{SHADOW}{0x03}ともだちの　しゅうりょうを\nまっています……{EOS}"
-	.if (. - gText_Rom_300B9E) > 0x20
-	.error "gText_Rom_300B9E may not grow beyond its original slot"
+	.if (. - sTradeText_WaitingForYourFriend) > 0x20
+	.error "sTradeText_WaitingForYourFriend may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300B9E) < 0x20
-	.space 0x20 - (. - gText_Rom_300B9E)
+	.if (. - sTradeText_WaitingForYourFriend) < 0x20
+	.space 0x20 - (. - sTradeText_WaitingForYourFriend)
 	.endif
 
 	@ asm/trade.s:5988 PrintTradeMessage
-	.globl gText_Rom_300BBE
-gText_Rom_300BBE: @ 0x08300BBE
+	.globl sTradeText_YourFriendWantsToTrade
+sTradeText_YourFriendWantsToTrade: @ 0x08300BBE
 	.string "ともだちは　ポケモンの\nこうかんを　したいようです！{EOS}"
-	.if (. - gText_Rom_300BBE) > 0x1b
-	.error "gText_Rom_300BBE may not grow beyond its original slot"
+	.if (. - sTradeText_YourFriendWantsToTrade) > 0x1b
+	.error "sTradeText_YourFriendWantsToTrade may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300BBE) < 0x1b
-	.space 0x1b - (. - gText_Rom_300BBE)
+	.if (. - sTradeText_YourFriendWantsToTrade) < 0x1b
+	.space 0x1b - (. - sTradeText_YourFriendWantsToTrade)
 	.endif
 	.space 0x3, 0x00
 .elseif .L__inc_fragment_select_826ea214a185 == 5
-	.4byte gText_Rom_300B38
-	.4byte gText_Rom_300B59
-	.4byte gText_Rom_300B75
-	.4byte gText_Rom_5CA294
-	.4byte gText_Rom_300B9E
-	.4byte gText_Rom_300BBE
-	.4byte gText_Rom_5CA2B4
-	.4byte gText_Rom_5CA2CC
-	.4byte gText_Rom_5CA2E0
+	.globl sTradeMessages
+sTradeMessages: @ 0x08300BDC
+	.4byte sTradeText_CommunicationStandby
+	.4byte sTradeText_TheTradeHasBeenCanceled
+	.4byte sTradeText_OnlyPkmnForBattle
+	.4byte gText_OnlyPkmnForBattle
+	.4byte sTradeText_WaitingForYourFriend
+	.4byte sTradeText_YourFriendWantsToTrade
+	.4byte gText_PkmnCantBeTradedNow
+	.4byte gText_EggCantBeTradedNow
+	.4byte gText_OtherTrainersPkmnCantBeTraded
 	@ Trade menu text printer colors: transparent, white, dark gray.
 	@ The fourth byte is alignment padding and is intentionally preserved.
 	.globl sTradeTextColors
@@ -4693,40 +4695,40 @@ gTradeWindowTemplates: @ 0x0830D27C
 .elseif .L__inc_fragment_select_826ea214a185 == 9
 
 	@ asm/trade.s:5988 PrintTradeMessage (+1 aliases)
-	.globl gText_Rom_5CA294
-gText_Rom_5CA294: @ 0x085CA294
+	.globl gText_OnlyPkmnForBattle
+gText_OnlyPkmnForBattle: @ 0x085CA294
 	.string "そのポケモンを　こうかんすると\nせんとうできなくなっちゃうよ！{EOS}"
-	.if (. - gText_Rom_5CA294) > 0x20
-	.error "gText_Rom_5CA294 may not grow beyond its original slot"
+	.if (. - gText_OnlyPkmnForBattle) > 0x20
+	.error "gText_OnlyPkmnForBattle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA294) < 0x20
-	.space 0x20 - (. - gText_Rom_5CA294)
+	.if (. - gText_OnlyPkmnForBattle) < 0x20
+	.space 0x20 - (. - gText_OnlyPkmnForBattle)
 	.endif
 
 	@ asm/trade.s:5988 PrintTradeMessage (+3 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA2B4
-gText_Rom_5CA2B4: @ 0x085CA2B4
+	.globl gText_PkmnCantBeTradedNow
+gText_PkmnCantBeTradedNow: @ 0x085CA2B4
 	.string "その　ポケモンは　いま\nこうかんに　だせません{EOS}"
-	.if (. - gText_Rom_5CA2B4) != 0x18
-	.error "gText_Rom_5CA2B4 must retain its original byte length"
+	.if (. - gText_PkmnCantBeTradedNow) != 0x18
+	.error "gText_PkmnCantBeTradedNow must retain its original byte length"
 	.endif
 
 	@ asm/trade.s:5988 PrintTradeMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA2CC
-gText_Rom_5CA2CC: @ 0x085CA2CC
+	.globl gText_EggCantBeTradedNow
+gText_EggCantBeTradedNow: @ 0x085CA2CC
 	.string "タマゴは　いま\nこうかんに　だせません{EOS}"
-	.if (. - gText_Rom_5CA2CC) != 0x14
-	.error "gText_Rom_5CA2CC must retain its original byte length"
+	.if (. - gText_EggCantBeTradedNow) != 0x14
+	.error "gText_EggCantBeTradedNow must retain its original byte length"
 	.endif
 
 	@ asm/trade.s:5988 PrintTradeMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA2E0
-gText_Rom_5CA2E0: @ 0x085CA2E0
+	.globl gText_OtherTrainersPkmnCantBeTraded
+gText_OtherTrainersPkmnCantBeTraded: @ 0x085CA2E0
 	.string "あいての　ポケモンとは\nいまは　こうかん　できません{EOS}"
-	.if (. - gText_Rom_5CA2E0) != 0x1b
-	.error "gText_Rom_5CA2E0 must retain its original byte length"
+	.if (. - gText_OtherTrainersPkmnCantBeTraded) != 0x1b
+	.error "gText_OtherTrainersPkmnCantBeTraded must retain its original byte length"
 	.endif
 .endif
