@@ -1,13 +1,13 @@
 .if .L__inc_fragment_select_54a0826dc30b == 1
 	@ src/battle_debug.c:337 battle_debug_line_337 (+5 aliases)
-	.globl gText_Rom_5ABC0C
-gText_Rom_5ABC0C: @ 0x085ABC0C
+	.globl gBattleDebugStatTextJP_Attack_5ABC0C
+gBattleDebugStatTextJP_Attack_5ABC0C: @ 0x085ABC0C
 	.string "こうげき{EOS}"
-	.if (. - gText_Rom_5ABC0C) > 0x5
-	.error "gText_Rom_5ABC0C may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_Attack_5ABC0C) > 0x5
+	.error "gBattleDebugStatTextJP_Attack_5ABC0C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC0C) < 0x5
-	.space 0x5 - (. - gText_Rom_5ABC0C)
+	.if (. - gBattleDebugStatTextJP_Attack_5ABC0C) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_Attack_5ABC0C)
 	.endif
 
 	@ src/battle_debug.c:338 battle_debug_line_338 (+4 aliases)
@@ -44,7 +44,7 @@ gBattleDebugStatTextJP_SpDefense_5ABC1B: @ 0x085ABC1B
 	.endif
 	@ analyzed canonical ROM range 0x085ABC20-0x085ABC37
 sSpriteTemplate_085ABC20: @ 0x085ABC20
-	rodata_sprite_template 0xBC07, 0x085A, gBattleDebugStatTextJP_SpAttack_5ABC16, gText_Rom_5ABC0C, gBattleDebugStatTextJP_SpDefense_5ABC1B, gBattleDebugStatTextJP_Defense_5ABC11, gText_BattleStatName_Speed
+	rodata_sprite_template 0xBC07, 0x085A, gBattleDebugStatTextJP_SpAttack_5ABC16, gBattleDebugStatTextJP_Attack_5ABC0C, gBattleDebugStatTextJP_SpDefense_5ABC1B, gBattleDebugStatTextJP_Defense_5ABC11, gText_BattleStatName_Speed
 .elseif .L__inc_fragment_select_54a0826dc30b == 2
 
 	@ src/battle_debug.c:346 battle_debug_line_346 (+3 aliases)
