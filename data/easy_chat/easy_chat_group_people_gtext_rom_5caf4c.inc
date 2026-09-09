@@ -1,13 +1,8 @@
-	@ src/strings.c:657 gText_Knockout
-	.globl gText_Knockout
-gText_Knockout: @ 0x085CAF39
-	.string "ノックアウト{EOS}"
-	.if (. - gText_Knockout) > 0x7
-	.error "gText_Knockout may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Knockout) < 0x7
-	.space 0x7 - (. - gText_Knockout)
-	.endif
+@ src/strings.c:657 gText_Knockout
+@ Non-emitting semantic suffix alias into sScriptMenuText_DoubleKO.
+.globl gText_Knockout
+.set gText_Knockout, sScriptMenuText_DoubleKO + 0x3
+
 	@ src/data/script_menu.h:689 gText_BasicRules
 	@ Preserve exact byte length: semantic suffix text pointer.
 	.globl sScriptMenuText_BasicRules

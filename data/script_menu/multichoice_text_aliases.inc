@@ -30,8 +30,6 @@
 .set sScriptMenuText_BattleMon, sScriptMenuText_BattlePts + 0x10
 @ sScriptMenuText_BattlePokemon -> 0x085CAFE6
 @ sScriptMenuText_BattlePts -> 0x085CAED5
-@ sScriptMenuText_BattleRules -> 0x085CAEFE
-.set sScriptMenuText_BattleRules, gText_Rom_5CAEFA + 0x4
 @ sScriptMenuText_BattleSalon -> 0x085CAEEF
 @ sScriptMenuText_BattleTrainers -> 0x085CAFEF
 @ sScriptMenuText_BeautyContest -> 0x085CAA55
@@ -67,8 +65,6 @@
 .set sScriptMenuText_DodrioBerryPicking, gText_Rom_5CAE7B + 0x5
 @ sScriptMenuText_DontRemember -> 0x085CB1B1
 @ sScriptMenuText_DoubleBattle -> 0x085CAAEC
-@ sScriptMenuText_DoubleKO -> 0x085CAF36
-.set sScriptMenuText_DoubleKO, gText_Rom_5CAEFA + 0x3C
 @ sScriptMenuText_E_Mode -> 0x085CAD9C
 .set sScriptMenuText_E_Mode, sScriptMenuText_LinkContest + 0x24
 @ sScriptMenuText_Enter2 -> 0x085CAA0E
@@ -110,12 +106,6 @@
 @ sScriptMenuText_Information -> 0x085CAA98
 .set sScriptMenuText_Information, sScriptMenuText_Decoration2 + 0x19
 @ sScriptMenuText_JoinGroup -> 0x085CAE94
-@ sScriptMenuText_JudgeBody -> 0x085CAF1C
-.set sScriptMenuText_JudgeBody, gText_Rom_5CAEFA + 0x22
-@ sScriptMenuText_JudgeMind -> 0x085CAF09
-.set sScriptMenuText_JudgeMind, gText_Rom_5CAEFA + 0xF
-@ sScriptMenuText_JudgeSkill -> 0x085CAF13
-.set sScriptMenuText_JudgeSkill, gText_Rom_5CAEFA + 0x19
 @ sScriptMenuText_Jump -> 0x085CAB5B
 @ sScriptMenuText_Left -> 0x085CAC30
 @ sScriptMenuText_LemonadeAndPrice -> 0x085CAB33
@@ -126,8 +116,6 @@
 @ sScriptMenuText_Lv50_3 -> 0x085CAEA4
 @ sScriptMenuText_Mach -> 0x085CAAA2
 @ sScriptMenuText_MasterRank -> 0x085CAD4B
-@ sScriptMenuText_Matchup -> 0x085CAF26
-.set sScriptMenuText_Matchup, gText_Rom_5CAEFA + 0x2C
 @ sScriptMenuText_MenuOptionBag -> 0x085CADB7
 @ sScriptMenuText_MenuOptionExit -> 0x085CADD0
 @ sScriptMenuText_MenuOptionOption -> 0x085CADCB
@@ -234,8 +222,6 @@
 @ sScriptMenuText_TorchicDollAndPrice -> 0x085CABC1
 .set sScriptMenuText_TorchicDollAndPrice, sScriptMenuText_GlassDesk + 0x18
 @ sScriptMenuText_ToughnessContest -> 0x085CAA74
-@ sScriptMenuText_TourneyTree -> 0x085CAF2C
-.set sScriptMenuText_TourneyTree, gText_Rom_5CAEFA + 0x32
 @ sScriptMenuText_Tourney_Tree -> 0x085CAD1E
 .set sScriptMenuText_Tourney_Tree, gText_Rom_5CAD1A + 0x4
 @ sScriptMenuText_TowerInfo -> 0x085CAEDD
