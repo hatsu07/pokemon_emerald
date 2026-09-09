@@ -591,17 +591,6 @@ gBattleStringJP_PKMNSTOCKPILED: @ STRINGID STRINGID_PKMNSTOCKPILED semantic alia
 	.byte 0x15, 0x02, 0xAB, 0xFF, 0xFD, 0x10, 0x1A, 0xFE, 0xFD, 0x19, 0x44, 0x00, 0x18, 0x21, 0x27, 0x15
 	.byte 0x02, 0xAB, 0xFF, 0xFD, 0x0F, 0x1A, 0x00, 0x37, 0x1F, 0x2E, 0x0C
 .elseif .L__inc_fragment_select_d31dea23abe1 == 8
-	@ src/battle_message.c:295 battle_message_line_295
-	.globl gText_Rom_5A9EE9
-gText_Rom_5A9EE9: @ 0x085A9EE9
-	.string "{B_BUFF1}円\nひろった!\p{EOS}"
-	.if (. - gText_Rom_5A9EE9) > 0xb
-	.error "gText_Rom_5A9EE9 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5A9EE9) < 0xb
-	.space 0xb - (. - gText_Rom_5A9EE9)
-	.endif
-
 	@ src/battle_message.c:296 battle_message_line_296
 	.globl gBattleStringJP_PKMNUNAFFECTED
 gBattleStringJP_PKMNUNAFFECTED: @ 0x085A9EF4
