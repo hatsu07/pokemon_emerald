@@ -1,18 +1,9 @@
-	@ src/data/script_menu.h:770 script_menu_line_770
-	.globl gText_Rom_5A987D
-gText_Rom_5A987D: @ 0x085A987D
-	.globl gBattleStringJP_PKMNWASPOISONED
-	.globl gBattleStringJP_PKMNPOISONEDBY
-	.globl gBattleStringJP_PKMNALREADYPOISONED
-	.globl gBattleStringJP_PKMNHURTBYPOISON
+@ Poison battle-string chain begins directly at 0x085A9882 after resegmentation.
+.globl gBattleStringJP_PKMNWASPOISONED
+.globl gBattleStringJP_PKMNPOISONEDBY
+.globl gBattleStringJP_PKMNALREADYPOISONED
+.globl gBattleStringJP_PKMNHURTBYPOISON
 
-	.string "かった！{EOS}"
-	.if (. - gText_Rom_5A987D) > 0x5
-	.error "gText_Rom_5A987D may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5A987D) < 0x5
-	.space 0x5 - (. - gText_Rom_5A987D)
-	.endif
 @ Proven resegmentation of contiguous poison battle-string chain 0x085A9882-0x085A98C8
 gBattleStringJP_PKMNWASPOISONED: @ 0x085A9882
 .byte 0xFD, 0x11, 0x1A, 0x00, 0x45, 0x08, 0x2D, 0x01, 0x47, 0x10, 0xAB, 0xFF
