@@ -163,49 +163,49 @@ gMainMenuData_082D29B8: @ 0x082D29B8
 sPointerTable_082D29B8:
 	@ analyzed canonical ROM range 0x082D29B8-0x082D2A07
 	@ pointer/nullable table
-	.4byte gText_Rom_5C8E9A @ +0x0
-	.4byte gText_Rom_5C8EA0 @ +0x4
-	.4byte gText_Rom_5C8EA0 + 0x6 @ +0x8
-	.4byte gText_Rom_5C8EAC @ +0xC
-	.4byte gText_Rom_5C8EB2 @ +0x10
-	.4byte gText_Rom_5C8EB8 @ +0x14
-	.4byte gText_Rom_5C8EBE @ +0x18
-	.4byte gText_Rom_5C8EC4 @ +0x1C
-	.4byte gText_Rom_5C8ECA @ +0x20
-	.4byte gText_Rom_5C8ED0 @ +0x24
-	.4byte gText_Rom_5C8ED0 + 0x6 @ +0x28
-	.4byte gText_Rom_5C8EDC @ +0x2C
-	.4byte gText_Rom_5C8EE2 @ +0x30
-	.4byte gText_Rom_5C8EE8 @ +0x34
-	.4byte gText_Rom_5C8EEE @ +0x38
-	.4byte gText_Rom_5C8EF4 @ +0x3C
-	.4byte gText_Rom_5C8EFA @ +0x40
-	.4byte gText_Rom_5C8F00 @ +0x44
-	.4byte gText_Rom_5C8F06 @ +0x48
-	.4byte gText_Rom_5C8F0C @ +0x4C
+	.4byte gText_DefaultNameStu @ +0x0
+	.4byte gText_DefaultNameMilton @ +0x4
+	.4byte gText_DefaultNameTom @ +0x8
+	.4byte gText_DefaultNameKenny @ +0xC
+	.4byte gText_DefaultNameReid @ +0x10
+	.4byte gText_DefaultNameJude @ +0x14
+	.4byte gText_DefaultNameJaxson @ +0x18
+	.4byte gText_DefaultNameEaston @ +0x1C
+	.4byte gText_DefaultNameWalker @ +0x20
+	.4byte gText_DefaultNameTeru @ +0x24
+	.4byte gText_DefaultNameJohnny @ +0x28
+	.4byte gText_DefaultNameBrett @ +0x2C
+	.4byte gText_DefaultNameSeth @ +0x30
+	.4byte gText_DefaultNameTerry @ +0x34
+	.4byte gText_DefaultNameCasey @ +0x38
+	.4byte gText_DefaultNameDarren @ +0x3C
+	.4byte gText_DefaultNameLandon @ +0x40
+	.4byte gText_DefaultNameCollin @ +0x44
+	.4byte gText_DefaultNameStanley @ +0x48
+	.4byte gText_DefaultNameQuincy @ +0x4C
 	@ pret/pokeemerald-jp direct xref for 0x082D2A08: main_menu.s: NewGameBirchSpeech_SetDefaultPlayerName
 	.globl gMainMenuData_082D2A08
 gMainMenuData_082D2A08: @ 0x082D2A08
 	@ analyzed canonical ROM range 0x082D2A08-0x082D2A57
 	@ pointer/nullable table
-	.4byte gText_Rom_5C8F12 @ +0x0
-	.4byte gText_Rom_5C8F18 @ +0x4
-	.4byte gText_Rom_5C8F18 + 0x6 @ +0x8
-	.4byte gText_Rom_5C8F24 @ +0xC
-	.4byte gText_Rom_5C8F28 @ +0x10
-	.4byte gText_Rom_5C8F2E @ +0x14
-	.4byte gText_Rom_5C8F34 @ +0x18
+	.4byte gText_DefaultNameKimmy @ +0x0
+	.4byte gText_DefaultNameTiara @ +0x4
+	.4byte gText_DefaultNameBella @ +0x8
+	.4byte gText_DefaultNameJayla @ +0xC
+	.4byte gText_DefaultNameAllie @ +0x10
+	.4byte gText_DefaultNameLianna @ +0x14
+	.4byte gText_DefaultNameSara @ +0x18
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
-	.4byte gText_Rom_5C8F34 + 0x6
-	.4byte gText_Rom_5C8F34 + 0xC
-	.4byte gText_Rom_5C8F46 @ +0x24
-	.4byte gText_Rom_5C8F4C @ +0x28
-	.4byte gText_Rom_5C8F52 @ +0x2C
-	.4byte gText_Rom_5C8F58 @ +0x30
-	.4byte gText_Rom_5C8F5E @ +0x34
-	.4byte gText_Rom_5C8F5E + 0x6 @ +0x38
-	.4byte gText_Rom_5C8F6A @ +0x3C
-	.4byte gText_Rom_5C8F70 @ +0x40
-	.4byte gText_Rom_5C8F76 @ +0x44
-	.4byte gText_Rom_5C8F7C @ +0x48
-	.4byte gText_Rom_5C8F82 @ +0x4C
+	.4byte gText_DefaultNameMonica
+	.4byte gText_DefaultNameCamila
+	.4byte gText_DefaultNameAubree @ +0x24
+	.4byte gText_DefaultNameRuthie @ +0x28
+	.4byte gText_DefaultNameHazel @ +0x2C
+	.4byte gText_DefaultNameNadine @ +0x30
+	.4byte gText_DefaultNameTanja @ +0x34
+	.4byte gText_DefaultNameYasmin @ +0x38
+	.4byte gText_DefaultNameNicola @ +0x3C
+	.4byte gText_DefaultNameLillie @ +0x40
+	.4byte gText_DefaultNameTerra @ +0x44
+	.4byte gText_DefaultNameLucy @ +0x48
+	.4byte gText_DefaultNameHalie @ +0x4C

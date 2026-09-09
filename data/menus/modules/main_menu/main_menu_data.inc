@@ -178,26 +178,26 @@ gText_ContinueMenuPlayer: @ 0x085C8DDD
 	.endif
 .elseif .L__inc_fragment_select_fedab3ea4f48 == 4
 	@ src/main_menu.c:522 main_menu_line_522
-	.globl gText_Rom_5C8F7C
-gText_Rom_5C8F7C: @ 0x085C8F7C
+	.globl gText_DefaultNameLucy
+gText_DefaultNameLucy: @ 0x085C8F7C
 	.string "モニカ{EOS}"
-	.if (. - gText_Rom_5C8F7C) > 0x4
-	.error "gText_Rom_5C8F7C may not grow beyond its original slot"
+	.if (. - gText_DefaultNameLucy) > 0x4
+	.error "gText_DefaultNameLucy may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C8F7C) < 0x4
-	.space 0x4 - (. - gText_Rom_5C8F7C)
+	.if (. - gText_DefaultNameLucy) < 0x4
+	.space 0x4 - (. - gText_DefaultNameLucy)
 	.endif
 	.space 0x2, 0xFF
 
 	@ src/main_menu.c:523 main_menu_line_523
-	.globl gText_Rom_5C8F82
-gText_Rom_5C8F82: @ 0x085C8F82
+	.globl gText_DefaultNameHalie
+gText_DefaultNameHalie: @ 0x085C8F82
 	.string "ユウメ{EOS}"
-	.if (. - gText_Rom_5C8F82) > 0x4
-	.error "gText_Rom_5C8F82 may not grow beyond its original slot"
+	.if (. - gText_DefaultNameHalie) > 0x4
+	.error "gText_DefaultNameHalie may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C8F82) < 0x4
-	.space 0x4 - (. - gText_Rom_5C8F82)
+	.if (. - gText_DefaultNameHalie) < 0x4
+	.space 0x4 - (. - gText_DefaultNameHalie)
 	.endif
 	.space 0x2, 0xFF
 
