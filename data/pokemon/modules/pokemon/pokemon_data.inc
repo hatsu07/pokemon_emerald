@@ -12,33 +12,33 @@ gText_Rom_5AB055: @ 0x085AB055
 	.endif
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5AB057
-gText_Rom_5AB057: @ 0x085AB057
+	.globl gText_BattleStatName_HP
+gText_BattleStatName_HP: @ 0x085AB057
 	.string "たいりょく{EOS}"
-	.if (. - gText_Rom_5AB057) != 0x6
-	.error "gText_Rom_5AB057 must retain its original byte length"
+	.if (. - gText_BattleStatName_HP) != 0x6
+	.error "gText_BattleStatName_HP must retain its original byte length"
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage
-	.globl gText_Rom_5AB05D
-gText_Rom_5AB05D: @ 0x085AB05D
+	.globl gText_BattleStatName_Attack
+gText_BattleStatName_Attack: @ 0x085AB05D
 	.string "こうげきりょく{EOS}"
-	.if (. - gText_Rom_5AB05D) > 0x8
-	.error "gText_Rom_5AB05D may not grow beyond its original slot"
+	.if (. - gText_BattleStatName_Attack) > 0x8
+	.error "gText_BattleStatName_Attack may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB05D) < 0x8
-	.space 0x8 - (. - gText_Rom_5AB05D)
+	.if (. - gText_BattleStatName_Attack) < 0x8
+	.space 0x8 - (. - gText_BattleStatName_Attack)
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage
-	.globl gText_Rom_5AB065
-gText_Rom_5AB065: @ 0x085AB065
+	.globl gText_BattleStatName_Defense
+gText_BattleStatName_Defense: @ 0x085AB065
 	.string "ぼうぎょりょく{EOS}"
-	.if (. - gText_Rom_5AB065) > 0x8
-	.error "gText_Rom_5AB065 may not grow beyond its original slot"
+	.if (. - gText_BattleStatName_Defense) > 0x8
+	.error "gText_BattleStatName_Defense may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB065) < 0x8
-	.space 0x8 - (. - gText_Rom_5AB065)
+	.if (. - gText_BattleStatName_Defense) < 0x8
+	.space 0x8 - (. - gText_BattleStatName_Defense)
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+5 aliases)
@@ -53,47 +53,47 @@ gText_Rom_5AB06D: @ 0x085AB06D
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+6 aliases)
-	.globl gText_Rom_5AB072
-gText_Rom_5AB072: @ 0x085AB072
+	.globl gText_BattleStatName_SpAttack
+gText_BattleStatName_SpAttack: @ 0x085AB072
 	.string "とくこう{EOS}"
-	.if (. - gText_Rom_5AB072) > 0x5
-	.error "gText_Rom_5AB072 may not grow beyond its original slot"
+	.if (. - gText_BattleStatName_SpAttack) > 0x5
+	.error "gText_BattleStatName_SpAttack may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB072) < 0x5
-	.space 0x5 - (. - gText_Rom_5AB072)
+	.if (. - gText_BattleStatName_SpAttack) < 0x5
+	.space 0x5 - (. - gText_BattleStatName_SpAttack)
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+6 aliases)
-	.globl gText_Rom_5AB077
-gText_Rom_5AB077: @ 0x085AB077
+	.globl gText_BattleStatName_SpDefense
+gText_BattleStatName_SpDefense: @ 0x085AB077
 	.string "とくぼう{EOS}"
-	.if (. - gText_Rom_5AB077) > 0x5
-	.error "gText_Rom_5AB077 may not grow beyond its original slot"
+	.if (. - gText_BattleStatName_SpDefense) > 0x5
+	.error "gText_BattleStatName_SpDefense may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB077) < 0x5
-	.space 0x5 - (. - gText_Rom_5AB077)
+	.if (. - gText_BattleStatName_SpDefense) < 0x5
+	.space 0x5 - (. - gText_BattleStatName_SpDefense)
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+1 aliases)
-	.globl gText_Rom_5AB07C
-gText_Rom_5AB07C: @ 0x085AB07C
+	.globl gText_BattleStatName_Accuracy
+gText_BattleStatName_Accuracy: @ 0x085AB07C
 	.string "めいちゅうりつ{EOS}"
-	.if (. - gText_Rom_5AB07C) > 0x8
-	.error "gText_Rom_5AB07C may not grow beyond its original slot"
+	.if (. - gText_BattleStatName_Accuracy) > 0x8
+	.error "gText_BattleStatName_Accuracy may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB07C) < 0x8
-	.space 0x8 - (. - gText_Rom_5AB07C)
+	.if (. - gText_BattleStatName_Accuracy) < 0x8
+	.space 0x8 - (. - gText_BattleStatName_Accuracy)
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+1 aliases)
-	.globl gText_Rom_5AB084
-gText_Rom_5AB084: @ 0x085AB084
+	.globl gText_BattleStatName_Evasion
+gText_BattleStatName_Evasion: @ 0x085AB084
 	.string "かいひりつ{EOS}"
-	.if (. - gText_Rom_5AB084) > 0x6
-	.error "gText_Rom_5AB084 may not grow beyond its original slot"
+	.if (. - gText_BattleStatName_Evasion) > 0x6
+	.error "gText_BattleStatName_Evasion may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB084) < 0x6
-	.space 0x6 - (. - gText_Rom_5AB084)
+	.if (. - gText_BattleStatName_Evasion) < 0x6
+	.space 0x6 - (. - gText_BattleStatName_Evasion)
 	.endif
 	.space 0x2, 0x00
 .elseif .L__inc_fragment_select_02b974ce9e73 == 2

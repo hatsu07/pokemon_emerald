@@ -1224,14 +1224,14 @@ sText_ExclamationMark4: @ 0x085AB04E
 	.space 0x7 - (. - sText_ExclamationMark4)
 	.endif
 .elseif .L__inc_fragment_select_c3d2d9fd16ac == 8
-	.4byte gText_Rom_5AB057
-	.4byte gText_Rom_5AB05D
-	.4byte gText_Rom_5AB065
+	.4byte gText_BattleStatName_HP
+	.4byte gText_BattleStatName_Attack
+	.4byte gText_BattleStatName_Defense
 	.4byte gText_Rom_5AB06D
-	.4byte gText_Rom_5AB072
-	.4byte gText_Rom_5AB077
-	.4byte gText_Rom_5AB07C
-	.4byte gText_Rom_5AB084
+	.4byte gText_BattleStatName_SpAttack
+	.4byte gText_BattleStatName_SpDefense
+	.4byte gText_BattleStatName_Accuracy
+	.4byte gText_BattleStatName_Evasion
 
 	@ src/battle_message.c:170 battle_message_line_170
 	.globl gText_Rom_5AB0AC
