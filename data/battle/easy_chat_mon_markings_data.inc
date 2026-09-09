@@ -9,9 +9,9 @@ sPointerTable_08579ED8:
 	.4byte gText_Rom_579E71 @ +0x4
 	.4byte gText_Rom_579E77 @ +0x8
 	.4byte gText_Rom_579E7D @ +0xC
-	.4byte gText_Rom_579E81 @ +0x10
-	.4byte gText_Rom_579E81 + 0x5 @ +0x14
-	.4byte gText_Rom_579E81 + 0x8 @ +0x18
+	.4byte gText_EasyChatGroupGreetings @ +0x10
+	.4byte gText_EasyChatGroupPeople @ +0x14
+	.4byte gText_EasyChatGroupVoices @ +0x18
 	.4byte gText_Rom_579E8C @ +0x1C
 	.4byte gText_Rom_579E90 @ +0x20
 	.4byte gText_Rom_579E94 @ +0x24

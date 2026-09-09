@@ -19,15 +19,23 @@ gText_Rom_579E7D: @ 0x08579E7D
 	.space 0x4 - (. - gText_Rom_579E7D)
 	.endif
 	@ src/data/easy_chat/easy_chat_groups.h:57 easy_chat_groups_line_57 (+1 aliases)
-	.globl gText_Rom_579E81
-gText_Rom_579E81: @ 0x08579E81
-	.string "あいさつ{EOS}"
-	.if (. - gText_Rom_579E81) > 0x5
-	.error "gText_Rom_579E81 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_579E81) < 0x5
-	.space 0x5 - (. - gText_Rom_579E81)
-	.endif
-	@ Decoded text from ROM range: offset=0x579E86, size=0x6
-	.string "ひと{EOS}"
-	.string "こえ{EOS}"
+.globl gText_EasyChatGroupGreetings
+gText_EasyChatGroupGreetings: @ 0x08579E81
+.string "あいさつ{EOS}"
+.if (. - gText_EasyChatGroupGreetings) != 0x5
+.error "gText_EasyChatGroupGreetings must remain exactly 5 bytes"
+.endif
+
+.globl gText_EasyChatGroupPeople
+gText_EasyChatGroupPeople: @ 0x08579E86
+.string "ひと{EOS}"
+.if (. - gText_EasyChatGroupPeople) != 0x3
+.error "gText_EasyChatGroupPeople must remain exactly 3 bytes"
+.endif
+
+.globl gText_EasyChatGroupVoices
+gText_EasyChatGroupVoices: @ 0x08579E89
+.string "こえ{EOS}"
+.if (. - gText_EasyChatGroupVoices) != 0x3
+.error "gText_EasyChatGroupVoices must remain exactly 3 bytes"
+.endif
