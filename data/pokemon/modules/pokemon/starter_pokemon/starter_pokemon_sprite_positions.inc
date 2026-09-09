@@ -157,9 +157,9 @@ gStarterPokemonRecord_Rom_58F648: @ 0x0858F648
 sPointerTable_0858F7F4:
 	@ ANALYSIS: SOURCE_RANGE offset=0x58F7F4, size=0x10
 	@ semanticized-mass: resolved embedded ROM pointers
-	.4byte gText_Rom_5CA88C @ ROM pointer 0x085CA88C
-	.4byte gText_Rom_5CA890 @ ROM pointer 0x085CA890
-	.4byte gText_Rom_5CA894 @ ROM pointer 0x085CA894
+	.4byte gTrainerNameJP_Hiromi @ ROM pointer 0x085CA88C
+	.4byte gTrainerNameJP_Yuuri @ ROM pointer 0x085CA890
+	.4byte gTrainerNameJP_Yoshio @ ROM pointer 0x085CA894
 	.byte 0x98, 0xA8, 0x5C, 0x08
 	@ ANALYSIS: RAW_RANGE offset=0x58F804, size=0x4
 	.byte 0x5B, 0x6B, 0x25, 0x15

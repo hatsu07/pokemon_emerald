@@ -171,36 +171,36 @@ gText_NoDecorationsInUse: @ 0x085CA87A
 	.endif
 
 	@ src/data/trainers.h:2702 trainers_line_2702 (+1 aliases)
-	.globl gText_Rom_5CA88C
-gText_Rom_5CA88C: @ 0x085CA88C
+	.globl gTrainerNameJP_Hiromi
+gTrainerNameJP_Hiromi: @ 0x085CA88C
 	.string "ヒロミ{EOS}"
-	.if (. - gText_Rom_5CA88C) > 0x4
-	.error "gText_Rom_5CA88C may not grow beyond its original slot"
+	.if (. - gTrainerNameJP_Hiromi) > 0x4
+	.error "gTrainerNameJP_Hiromi may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA88C) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA88C)
+	.if (. - gTrainerNameJP_Hiromi) < 0x4
+	.space 0x4 - (. - gTrainerNameJP_Hiromi)
 	.endif
 
 	@ src/data/trainers.h:38007 trainers_line_38007
-	.globl gText_Rom_5CA890
-gText_Rom_5CA890: @ 0x085CA890
+	.globl gTrainerNameJP_Yuuri
+gTrainerNameJP_Yuuri: @ 0x085CA890
 	.string "ユウリ{EOS}"
-	.if (. - gText_Rom_5CA890) > 0x4
-	.error "gText_Rom_5CA890 may not grow beyond its original slot"
+	.if (. - gTrainerNameJP_Yuuri) > 0x4
+	.error "gTrainerNameJP_Yuuri may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA890) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA890)
+	.if (. - gTrainerNameJP_Yuuri) < 0x4
+	.space 0x4 - (. - gTrainerNameJP_Yuuri)
 	.endif
 
 	@ src/data/trainers.h:3442 trainers_line_3442
-	.globl gText_Rom_5CA894
-gText_Rom_5CA894: @ 0x085CA894
+	.globl gTrainerNameJP_Yoshio
+gTrainerNameJP_Yoshio: @ 0x085CA894
 	.string "ヨシオ{EOS}"
-	.if (. - gText_Rom_5CA894) > 0x4
-	.error "gText_Rom_5CA894 may not grow beyond its original slot"
+	.if (. - gTrainerNameJP_Yoshio) > 0x4
+	.error "gTrainerNameJP_Yoshio may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA894) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA894)
+	.if (. - gTrainerNameJP_Yoshio) < 0x4
+	.space 0x4 - (. - gTrainerNameJP_Yoshio)
 	.endif
 	@ Decoded text from ROM range: offset=0x5CA898, size=0x5
 	.string "サダハル{EOS}"
