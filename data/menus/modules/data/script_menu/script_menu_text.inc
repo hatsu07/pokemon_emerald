@@ -88,16 +88,10 @@ gRegionMapTextJP_6noshima: @ Region Map semantic alias; opaque/raw base retained
 	.byte 0x4F, 0x20, 0x11, 0xFF, 0x02, 0x0E, 0x07, 0x19, 0x10, 0x16, 0xFF, 0x64, 0x7A, 0xAE, 0x65, 0xAE
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 2
 	@ src/data/script_menu.h:770 script_menu_line_770
-	.globl gText_Rom_5AA80C
-gText_Rom_5AA80C: @ 0x085AA80C
-	.globl gBattleStringJP_PKMNSXMADEITINEFFECTIVE
-	.string "かった！{EOS}"
-	.if (. - gText_Rom_5AA80C) > 0x5
-	.error "gText_Rom_5AA80C may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AA80C) < 0x5
-	.space 0x5 - (. - gText_Rom_5AA80C)
-	.endif
+@ Continuation suffix of gBattleStringJP_PREVENTEDFROMWORKING.
+@ Proven bytes 0x085AA80C-0x085AA810; no independent consumer.
+.globl gBattleStringJP_PKMNSXMADEITINEFFECTIVE
+.string "かった！{EOS}"
 gBattleStringJP_PKMNSXMADEITINEFFECTIVE: @ 0x085AA811
 @ proven battle string span 0x085AA811-0x085AA825; EOS-aligned
 .byte 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0x03, 0x1F, 0x08, 0x00, 0x07, 0x1F, 0x27, 0x15
