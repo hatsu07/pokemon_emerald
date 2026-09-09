@@ -1,13 +1,13 @@
 .if .L__inc_fragment_select_eabef0f87f11 == 1
 	@ src/data/easy_chat/easy_chat_group_actions.h:214 easy_chat_group_actions_line_214
-	.globl gText_Rom_5E9123
-gText_Rom_5E9123: @ 0x085E9123
+	.globl gEasyChatActionTextJP_Shimau_5E9123
+gEasyChatActionTextJP_Shimau_5E9123: @ 0x085E9123
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5E9123) > 0x4
-	.error "gText_Rom_5E9123 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5E9123) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5E9123 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9123) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9123)
+	.if (. - gEasyChatActionTextJP_Shimau_5E9123) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5E9123)
 	.endif
 	@ analyzed canonical ROM range 0x085E9127-0x085E915B
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -15,14 +15,14 @@ gText_Rom_5E9123: @ 0x085E9123
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x18, 0x21, 0x08
 	.byte 0x15, 0x29, 0x00, 0x0A, 0x15, 0x2D, 0x00, 0x1C, 0x28, 0x1F, 0x07, 0xFE, 0x13, 0x07, 0x2D, 0x00
 	.byte 0x18, 0x21, 0x27, 0x0E, 0x13
-	.globl gText_Rom_5E915C
-gText_Rom_5E915C: @ 0x085E915C
+	.globl gEasyChatActionTextJP_Shimau_5E915C
+gEasyChatActionTextJP_Shimau_5E915C: @ 0x085E915C
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5E915C) > 0x4
-	.error "gText_Rom_5E915C may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5E915C) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5E915C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E915C) < 0x4
-	.space 0x4 - (. - gText_Rom_5E915C)
+	.if (. - gEasyChatActionTextJP_Shimau_5E915C) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5E915C)
 	.endif
 	@ analyzed canonical ROM range 0x085E9160-0x085E919C
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -30,14 +30,14 @@ gText_Rom_5E915C: @ 0x085E915C
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA3, 0xAE, 0xA4, 0x60
 	.byte 0xAE, 0x7E, 0x19, 0x01, 0x02, 0x41, 0x00, 0x01, 0x46, 0x2A, 0x12, 0x43, 0x09, 0x29, 0xFE, 0x01
 	.byte 0x46, 0x2A, 0x10, 0x01, 0x14, 0x1A, 0x00, 0x0A, 0x2E, 0x27, 0x2E, 0x0C, 0x13
-	.globl gText_Rom_5E919D
-gText_Rom_5E919D: @ 0x085E919D
+	.globl gEasyChatActionTextJP_Shimau_5E919D
+gEasyChatActionTextJP_Shimau_5E919D: @ 0x085E919D
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5E919D) > 0x4
-	.error "gText_Rom_5E919D may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5E919D) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5E919D may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E919D) < 0x4
-	.space 0x4 - (. - gText_Rom_5E919D)
+	.if (. - gEasyChatActionTextJP_Shimau_5E919D) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5E919D)
 	.endif
 	@ analyzed canonical ROM range 0x085E91A1-0x085E92E2
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -62,14 +62,14 @@ gText_Rom_5E919D: @ 0x085E919D
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x2600, 0x022C, 0x2E44
 	.2byte 0x073A, 0x002D, 0x0713, 0x0016, 0x1248, 0x1309, 0x1FFE, 0x0B1B
 	.2byte 0x130E
-	.globl gText_Rom_5E92E3
-gText_Rom_5E92E3: @ 0x085E92E3
+	.globl gEasyChatActionTextJP_Shimau_5E92E3
+gEasyChatActionTextJP_Shimau_5E92E3: @ 0x085E92E3
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5E92E3) > 0x4
-	.error "gText_Rom_5E92E3 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5E92E3) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5E92E3 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E92E3) < 0x4
-	.space 0x4 - (. - gText_Rom_5E92E3)
+	.if (. - gEasyChatActionTextJP_Shimau_5E92E3) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5E92E3)
 	.endif
 	@ analyzed canonical ROM range 0x085E92E7-0x085E934E
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -82,14 +82,14 @@ gText_Rom_5E92E3: @ 0x085E92E3
 	.2byte 0x0912, 0xFE13, 0x0713, 0x002D
 .elseif .L__inc_fragment_select_eabef0f87f11 == 2
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5E9519
-gText_Rom_5E9519: @ 0x085E9519
+	.globl gEasyChatActionTextJP_Ageru_5E9519
+gEasyChatActionTextJP_Ageru_5E9519: @ 0x085E9519
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E9519) > 0x4
-	.error "gText_Rom_5E9519 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E9519) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E9519 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9519) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9519)
+	.if (. - gEasyChatActionTextJP_Ageru_5E9519) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E9519)
 	.endif
 	@ analyzed canonical ROM range 0x085E951D-0x085E9550
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -97,14 +97,14 @@ gText_Rom_5E9519: @ 0x085E9519
 	.2byte 0x0000, 0x0000, 0x0000, 0x1100, 0x2706, 0x002D, 0x0217, 0x0013
 	.2byte 0x2706, 0x2D41, 0x0600, 0x0829, 0xFE0C, 0x460D, 0x0B24, 0x002D
 	.2byte 0xAE89, 0x147E
-	.globl gText_Rom_5E9551
-gText_Rom_5E9551: @ 0x085E9551
+	.globl gEasyChatActionTextJP_Ageru_5E9551
+gEasyChatActionTextJP_Ageru_5E9551: @ 0x085E9551
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E9551) > 0x4
-	.error "gText_Rom_5E9551 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E9551) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E9551 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9551) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9551)
+	.if (. - gEasyChatActionTextJP_Ageru_5E9551) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E9551)
 	.endif
 	@ analyzed canonical ROM range 0x085E9555-0x085E96D1
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -132,14 +132,14 @@ gText_Rom_5E9551: @ 0x085E9551
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x2E, 0x0C, 0x2E, 0x44, 0x00, 0x13, 0x07, 0x2D
 	.byte 0x00, 0x1F, 0x45, 0x2C, 0x0E, 0xFE, 0x06, 0x02, 0x1B, 0x28, 0x12, 0x2D, 0x00
-	.globl gText_Rom_5E96D2
-gText_Rom_5E96D2: @ 0x085E96D2
+	.globl gEasyChatActionTextJP_Ageru_5E96D2
+gEasyChatActionTextJP_Ageru_5E96D2: @ 0x085E96D2
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E96D2) > 0x4
-	.error "gText_Rom_5E96D2 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E96D2) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E96D2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E96D2) < 0x4
-	.space 0x4 - (. - gText_Rom_5E96D2)
+	.if (. - gEasyChatActionTextJP_Ageru_5E96D2) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E96D2)
 	.endif
 	@ analyzed canonical ROM range 0x085E96D6-0x085E9744
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -150,14 +150,14 @@ gText_Rom_5E96D2: @ 0x085E96D2
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3F, 0x2E, 0x0C, 0x2E, 0x16, 0x00, 0x11, 0x06, 0x27, 0x2D
 	.byte 0x0A, 0x22, 0x00, 0x06, 0x10, 0x08, 0x15, 0x28, 0xFE, 0x4A, 0x03, 0x38, 0x36, 0x2D, 0x00
-	.globl gText_Rom_5E9745
-gText_Rom_5E9745: @ 0x085E9745
+	.globl gEasyChatActionTextJP_Ageru_5E9745
+gEasyChatActionTextJP_Ageru_5E9745: @ 0x085E9745
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E9745) > 0x4
-	.error "gText_Rom_5E9745 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E9745) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E9745 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9745) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9745)
+	.if (. - gEasyChatActionTextJP_Ageru_5E9745) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E9745)
 	.endif
 	@ analyzed canonical ROM range 0x085E9749-0x085E977B
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -165,14 +165,14 @@ gText_Rom_5E9745: @ 0x085E9745
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x27, 0x41, 0x2D, 0x00
 	.byte 0x11, 0x42, 0x22, 0x13, 0x00, 0x11, 0x02, 0x0B, 0x08, 0x15, 0x28, 0xFE, 0x06, 0x02, 0x1B, 0x28
 	.byte 0x12, 0x2D, 0x00
-	.globl gText_Rom_5E977C
-gText_Rom_5E977C: @ 0x085E977C
+	.globl gEasyChatActionTextJP_Ageru_5E977C
+gEasyChatActionTextJP_Ageru_5E977C: @ 0x085E977C
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E977C) > 0x4
-	.error "gText_Rom_5E977C may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E977C) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E977C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E977C) < 0x4
-	.space 0x4 - (. - gText_Rom_5E977C)
+	.if (. - gEasyChatActionTextJP_Ageru_5E977C) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E977C)
 	.endif
 	@ analyzed canonical ROM range 0x085E9780-0x085E97EC
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -183,28 +183,28 @@ gText_Rom_5E977C: @ 0x085E977C
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x01, 0x24, 0x0C, 0x02, 0x1B, 0x06, 0x28, 0x44, 0x00, 0x13, 0x07, 0x2D
 	.byte 0xFE, 0x1F, 0x45, 0x2C, 0x0C, 0x00, 0x0A, 0x2E, 0x27, 0x2E, 0x0B, 0x0E, 0x13
-	.globl gText_Rom_5E97ED
-gText_Rom_5E97ED: @ 0x085E97ED
+	.globl gEasyChatActionTextJP_Shimau_5E97ED
+gEasyChatActionTextJP_Shimau_5E97ED: @ 0x085E97ED
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5E97ED) > 0x4
-	.error "gText_Rom_5E97ED may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5E97ED) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5E97ED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E97ED) < 0x4
-	.space 0x4 - (. - gText_Rom_5E97ED)
+	.if (. - gEasyChatActionTextJP_Shimau_5E97ED) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5E97ED)
 	.endif
 	@ analyzed canonical ROM range 0x085E97F1-0x085E981F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x10, 0x02, 0x06, 0x27
 	.byte 0x16, 0x00, 0x23, 0x39, 0x28, 0x0A, 0x2E, 0x44, 0xFE, 0x4A, 0x03, 0x38, 0x36, 0x2D, 0x00
-	.globl gText_Rom_5E9820
-gText_Rom_5E9820: @ 0x085E9820
+	.globl gEasyChatActionTextJP_Ageru_5E9820
+gEasyChatActionTextJP_Ageru_5E9820: @ 0x085E9820
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E9820) > 0x4
-	.error "gText_Rom_5E9820 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E9820) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E9820 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9820) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9820)
+	.if (. - gEasyChatActionTextJP_Ageru_5E9820) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E9820)
 	.endif
 	@ analyzed canonical ROM range 0x085E9824-0x085E985E
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -212,14 +212,14 @@ gText_Rom_5E9820: @ 0x085E9820
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x06, 0x27, 0x41, 0x2D, 0x00, 0x1F, 0x29, 0x22, 0x13, 0x00, 0x07, 0x35, 0x03, 0x0C, 0x36, 0x2D
 	.byte 0xFE, 0x06, 0x08, 0x0C, 0x00, 0x4A, 0x03, 0x38, 0x36, 0x2D, 0x00
-	.globl gText_Rom_5E985F
-gText_Rom_5E985F: @ 0x085E985F
+	.globl gEasyChatActionTextJP_Ageru_5E985F
+gEasyChatActionTextJP_Ageru_5E985F: @ 0x085E985F
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E985F) > 0x4
-	.error "gText_Rom_5E985F may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E985F) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E985F may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E985F) < 0x4
-	.space 0x4 - (. - gText_Rom_5E985F)
+	.if (. - gEasyChatActionTextJP_Ageru_5E985F) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E985F)
 	.endif
 	@ analyzed canonical ROM range 0x085E9863-0x085E9895
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -227,14 +227,14 @@ gText_Rom_5E985F: @ 0x085E985F
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x22, 0x19, 0x1F, 0x04, 0x16, 0x00, 0x06
 	.byte 0x49, 0x2D, 0x00, 0x12, 0x08, 0x28, 0x41, 0x0C, 0xFE, 0x4A, 0x03, 0x38, 0x36, 0x2D, 0x00, 0x89
 	.byte 0xAE, 0x7E, 0x14
-	.globl gText_Rom_5E9896
-gText_Rom_5E9896: @ 0x085E9896
+	.globl gEasyChatActionTextJP_Ageru_5E9896
+gEasyChatActionTextJP_Ageru_5E9896: @ 0x085E9896
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E9896) > 0x4
-	.error "gText_Rom_5E9896 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E9896) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E9896 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9896) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9896)
+	.if (. - gEasyChatActionTextJP_Ageru_5E9896) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E9896)
 	.endif
 	@ analyzed canonical ROM range 0x085E989A-0x085E9A1B
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -265,14 +265,14 @@ gText_Rom_5E9896: @ 0x085E9896
 	.2byte 0x002D
 .elseif .L__inc_fragment_select_eabef0f87f11 == 3
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5E9D31
-gText_Rom_5E9D31: @ 0x085E9D31
+	.globl gEasyChatActionTextJP_Ageru_5E9D31
+gEasyChatActionTextJP_Ageru_5E9D31: @ 0x085E9D31
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E9D31) > 0x4
-	.error "gText_Rom_5E9D31 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5E9D31) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5E9D31 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9D31) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9D31)
+	.if (. - gEasyChatActionTextJP_Ageru_5E9D31) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5E9D31)
 	.endif
 	@ analyzed canonical ROM range 0x085E9D35-0x085E9E12
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -290,14 +290,14 @@ gText_Rom_5E9D31: @ 0x085E9D31
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0500
 	.2byte 0x0615, 0x0019, 0x2623, 0x4403, 0x1300, 0x2D07, 0x0200, 0x0806
 	.2byte 0xFE0C, 0x4705, 0x0B04, 0x130E, 0x1F00, 0x0B1B, 0x130E
-	.globl gText_Rom_5E9E13
-gText_Rom_5E9E13: @ 0x085E9E13
+	.globl gEasyChatActionTextJP_Shimau_5E9E13
+gEasyChatActionTextJP_Shimau_5E9E13: @ 0x085E9E13
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5E9E13) > 0x4
-	.error "gText_Rom_5E9E13 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5E9E13) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5E9E13 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E9E13) < 0x4
-	.space 0x4 - (. - gText_Rom_5E9E13)
+	.if (. - gEasyChatActionTextJP_Shimau_5E9E13) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5E9E13)
 	.endif
 	@ analyzed canonical ROM range 0x085E9E17-0x085E9EB8
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -314,14 +314,14 @@ gText_Rom_5E9E13: @ 0x085E9E13
 	.2byte 0x0044
 .elseif .L__inc_fragment_select_eabef0f87f11 == 4
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5EA2DD
-gText_Rom_5EA2DD: @ 0x085EA2DD
+	.globl gEasyChatActionTextJP_Ageru_5EA2DD
+gEasyChatActionTextJP_Ageru_5EA2DD: @ 0x085EA2DD
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5EA2DD) > 0x4
-	.error "gText_Rom_5EA2DD may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5EA2DD) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5EA2DD may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EA2DD) < 0x4
-	.space 0x4 - (. - gText_Rom_5EA2DD)
+	.if (. - gEasyChatActionTextJP_Ageru_5EA2DD) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5EA2DD)
 	.endif
 	@ analyzed canonical ROM range 0x085EA2E1-0x085EA31A
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -329,14 +329,14 @@ gText_Rom_5EA2DD: @ 0x085EA2DD
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0500, 0x044A, 0x0213
 	.2byte 0x0029, 0x3C2C, 0x0019, 0x5260, 0x199D, 0x45FE, 0x062A, 0x0016
 	.2byte 0x483D, 0x192E, 0x6000, 0x9D52, 0x002D
-	.globl gText_Rom_5EA31B
-gText_Rom_5EA31B: @ 0x085EA31B
+	.globl gEasyChatActionTextJP_Kaeru_5EA31B
+gEasyChatActionTextJP_Kaeru_5EA31B: @ 0x085EA31B
 	.string "かえる{EOS}"
-	.if (. - gText_Rom_5EA31B) > 0x4
-	.error "gText_Rom_5EA31B may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Kaeru_5EA31B) > 0x4
+	.error "gEasyChatActionTextJP_Kaeru_5EA31B may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EA31B) < 0x4
-	.space 0x4 - (. - gText_Rom_5EA31B)
+	.if (. - gEasyChatActionTextJP_Kaeru_5EA31B) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Kaeru_5EA31B)
 	.endif
 	@ analyzed canonical ROM range 0x085EA31F-0x085EA512
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -372,14 +372,14 @@ gText_Rom_5EA31B: @ 0x085EA31B
 	.2byte 0x0000, 0x0000, 0x6800, 0x6896, 0x1496, 0x100C, 0x0200, 0x2D14
 	.2byte 0x0600, 0x1F27, 0x130E, 0x13FE, 0x2D07, 0x1600, 0x273A, 0x152A
 	.2byte 0x0008, 0x130C
-	.globl gText_Rom_5EA513
-gText_Rom_5EA513: @ 0x085EA513
+	.globl gEasyChatActionTextJP_Shimau_5EA513
+gEasyChatActionTextJP_Shimau_5EA513: @ 0x085EA513
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EA513) > 0x4
-	.error "gText_Rom_5EA513 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EA513) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EA513 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EA513) < 0x4
-	.space 0x4 - (. - gText_Rom_5EA513)
+	.if (. - gEasyChatActionTextJP_Shimau_5EA513) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EA513)
 	.endif
 	@ analyzed canonical ROM range 0x085EA517-0x085EA5F0
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -399,14 +399,14 @@ gText_Rom_5EA513: @ 0x085EA513
 	.2byte 0x0202, 0x0747, 0x0044, 0x0713, 0x002D
 .elseif .L__inc_fragment_select_eabef0f87f11 == 5
 	@ src/data/easy_chat/easy_chat_group_actions.h:118 easy_chat_group_actions_line_118
-	.globl gText_Rom_5EA696
-gText_Rom_5EA696: @ 0x085EA696
+	.globl gEasyChatActionTextJP_Kaeru_5EA696
+gEasyChatActionTextJP_Kaeru_5EA696: @ 0x085EA696
 	.string "かえる{EOS}"
-	.if (. - gText_Rom_5EA696) > 0x4
-	.error "gText_Rom_5EA696 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Kaeru_5EA696) > 0x4
+	.error "gEasyChatActionTextJP_Kaeru_5EA696 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EA696) < 0x4
-	.space 0x4 - (. - gText_Rom_5EA696)
+	.if (. - gEasyChatActionTextJP_Kaeru_5EA696) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Kaeru_5EA696)
 	.endif
 	@ analyzed canonical ROM range 0x085EA69A-0x085EA77C
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -425,14 +425,14 @@ gText_Rom_5EA696: @ 0x085EA696
 	.byte 0x00, 0x00, 0x01, 0x02, 0x13, 0x37, 0x00, 0x41, 0x0C, 0x10, 0x00, 0x2C, 0x3C, 0x2D, 0x00, 0x03
 	.byte 0x27, 0x2E, 0x44, 0xFE, 0x0F, 0x19, 0x00, 0x2C, 0x3C, 0x9F, 0x52, 0x7E, 0x64, 0x2D, 0x00, 0x1D
 	.byte 0x27, 0x0C, 0x13
-	.globl gText_Rom_5EA77D
-gText_Rom_5EA77D: @ 0x085EA77D
+	.globl gEasyChatActionTextJP_Shimau_5EA77D
+gEasyChatActionTextJP_Shimau_5EA77D: @ 0x085EA77D
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EA77D) > 0x4
-	.error "gText_Rom_5EA77D may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EA77D) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EA77D may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EA77D) < 0x4
-	.space 0x4 - (. - gText_Rom_5EA77D)
+	.if (. - gEasyChatActionTextJP_Shimau_5EA77D) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EA77D)
 	.endif
 	@ analyzed canonical ROM range 0x085EA781-0x085EA8C9
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -457,14 +457,14 @@ gText_Rom_5EA77D: @ 0x085EA77D
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x2C, 0x02, 0x02, 0x00
 	.byte 0x06, 0x05, 0x44, 0x00, 0x57, 0x5D, 0x2D, 0x00, 0x0E, 0x1F, 0x29, 0xFE, 0x57, 0x5D, 0x0B, 0x2A
 	.byte 0x29, 0x14, 0x00, 0x0A, 0x2E, 0x27, 0x2E, 0x0C, 0x13
-	.globl gText_Rom_5EA8CA
-gText_Rom_5EA8CA: @ 0x085EA8CA
+	.globl gEasyChatActionTextJP_Shimau_5EA8CA
+gEasyChatActionTextJP_Shimau_5EA8CA: @ 0x085EA8CA
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EA8CA) > 0x4
-	.error "gText_Rom_5EA8CA may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EA8CA) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EA8CA may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EA8CA) < 0x4
-	.space 0x4 - (. - gText_Rom_5EA8CA)
+	.if (. - gEasyChatActionTextJP_Shimau_5EA8CA) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EA8CA)
 	.endif
 	@ analyzed canonical ROM range 0x085EA8CE-0x085EA901
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -472,14 +472,14 @@ gText_Rom_5EA8CA: @ 0x085EA8CA
 	.2byte 0x0000, 0x0000, 0x0000, 0x483D, 0x192E, 0x1000, 0x2802, 0x0836
 	.2byte 0x002D, 0x3E09, 0x1350, 0x0AFE, 0x3A03, 0x2D07, 0x0B00, 0x4102
 	.2byte 0x1F02, 0x0044
-	.globl gText_Rom_5EA902
-gText_Rom_5EA902: @ 0x085EA902
+	.globl gEasyChatActionTextJP_Ageru_5EA902
+gEasyChatActionTextJP_Ageru_5EA902: @ 0x085EA902
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5EA902) > 0x4
-	.error "gText_Rom_5EA902 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5EA902) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5EA902 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EA902) < 0x4
-	.space 0x4 - (. - gText_Rom_5EA902)
+	.if (. - gEasyChatActionTextJP_Ageru_5EA902) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5EA902)
 	.endif
 	@ analyzed canonical ROM range 0x085EA906-0x085EAAC0
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -511,14 +511,14 @@ gText_Rom_5EA902: @ 0x085EA902
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 0x02
 	.byte 0x10, 0x00, 0x9F, 0x59, 0x73, 0x7E, 0x1A, 0x00, 0xA4, 0x60, 0xAE, 0x7E, 0x3B, 0x16, 0xFE, 0x0E
 	.byte 0x2E, 0x14, 0x03, 0x1C, 0x19, 0x03, 0x16, 0x00, 0x15, 0x50, 0x13
-	.globl gText_Rom_5EAAC1
-gText_Rom_5EAAC1: @ 0x085EAAC1
+	.globl gEasyChatActionTextJP_Shimau_5EAAC1
+gEasyChatActionTextJP_Shimau_5EAAC1: @ 0x085EAAC1
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EAAC1) > 0x4
-	.error "gText_Rom_5EAAC1 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EAAC1) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EAAC1 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EAAC1) < 0x4
-	.space 0x4 - (. - gText_Rom_5EAAC1)
+	.if (. - gEasyChatActionTextJP_Shimau_5EAAC1) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EAAC1)
 	.endif
 	@ analyzed canonical ROM range 0x085EAAC5-0x085EABDC
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -540,14 +540,14 @@ gText_Rom_5EAAC1: @ 0x085EAAC1
 	.2byte 0x0000, 0x0000, 0x0000, 0xA300, 0xA4AE, 0xAE60, 0x197E, 0x0201
 	.2byte 0x0041, 0x4601, 0x122A, 0x0943, 0xFE29, 0x4601, 0x102A, 0x1401
 	.2byte 0x001A, 0x2E0A, 0x2E27, 0x130C
-	.globl gText_Rom_5EABDD
-gText_Rom_5EABDD: @ 0x085EABDD
+	.globl gEasyChatActionTextJP_Shimau_5EABDD
+gEasyChatActionTextJP_Shimau_5EABDD: @ 0x085EABDD
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EABDD) > 0x4
-	.error "gText_Rom_5EABDD may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EABDD) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EABDD may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EABDD) < 0x4
-	.space 0x4 - (. - gText_Rom_5EABDD)
+	.if (. - gEasyChatActionTextJP_Shimau_5EABDD) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EABDD)
 	.endif
 	@ analyzed canonical ROM range 0x085EABE1-0x085EAD25
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -574,14 +574,14 @@ gText_Rom_5EABDD: @ 0x085EABDD
 	.byte 0x3A, 0x2E, 0x0C, 0x13, 0x00
 .elseif .L__inc_fragment_select_eabef0f87f11 == 6
 	@ src/data/easy_chat/easy_chat_group_actions.h:214 easy_chat_group_actions_line_214
-	.globl gText_Rom_5EAD65
-gText_Rom_5EAD65: @ 0x085EAD65
+	.globl gEasyChatActionTextJP_Shimau_5EAD65
+gEasyChatActionTextJP_Shimau_5EAD65: @ 0x085EAD65
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EAD65) > 0x4
-	.error "gText_Rom_5EAD65 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EAD65) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EAD65 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EAD65) < 0x4
-	.space 0x4 - (. - gText_Rom_5EAD65)
+	.if (. - gEasyChatActionTextJP_Shimau_5EAD65) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EAD65)
 	.endif
 	@ analyzed canonical ROM range 0x085EAD69-0x085EAE7C
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -603,14 +603,14 @@ gText_Rom_5EAD65: @ 0x085EAD65
 	.2byte 0x0000, 0x1300, 0x2D07, 0x3D00, 0x50AE, 0x0014, 0x1320, 0x2902
 	.2byte 0x0014, 0x3F15, 0xFE06, 0x0713, 0x001A, 0x3A16, 0x2A27, 0x0815
 	.2byte 0x1500, 0x1350
-	.globl gText_Rom_5EAE7D
-gText_Rom_5EAE7D: @ 0x085EAE7D
+	.globl gEasyChatActionTextJP_Shimau_5EAE7D
+gEasyChatActionTextJP_Shimau_5EAE7D: @ 0x085EAE7D
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EAE7D) > 0x4
-	.error "gText_Rom_5EAE7D may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EAE7D) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EAE7D may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EAE7D) < 0x4
-	.space 0x4 - (. - gText_Rom_5EAE7D)
+	.if (. - gEasyChatActionTextJP_Shimau_5EAE7D) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EAE7D)
 	.endif
 	@ analyzed canonical ROM range 0x085EAE81-0x085EAF59
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -630,14 +630,14 @@ gText_Rom_5EAE7D: @ 0x085EAE7D
 	.byte 0x28, 0x36, 0x08, 0x44, 0x00, 0x13, 0x07, 0x2D, 0x00
 .elseif .L__inc_fragment_select_eabef0f87f11 == 7
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5EC063
-gText_Rom_5EC063: @ 0x085EC063
+	.globl gEasyChatActionTextJP_Ageru_5EC063
+gEasyChatActionTextJP_Ageru_5EC063: @ 0x085EC063
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5EC063) > 0x4
-	.error "gText_Rom_5EC063 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5EC063) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5EC063 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC063) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC063)
+	.if (. - gEasyChatActionTextJP_Ageru_5EC063) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5EC063)
 	.endif
 	@ analyzed canonical ROM range 0x085EC067-0x085EC343
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -687,14 +687,14 @@ gText_Rom_5EC063: @ 0x085EC063
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x91, 0x72, 0xAE
 	.byte 0x8D, 0x1A, 0x00, 0x05, 0x05, 0x07, 0x02, 0x37, 0x00, 0x12, 0x06, 0x03, 0x14, 0xFE, 0x12, 0x38
 	.byte 0x19, 0x60, 0xAE, 0x7E, 0x00, 0x03, 0x3B, 0x09, 0x15, 0x08, 0x15, 0x50, 0x13
-	.globl gText_Rom_5EC344
-gText_Rom_5EC344: @ 0x085EC344
+	.globl gEasyChatActionTextJP_Shimau_5EC344
+gEasyChatActionTextJP_Shimau_5EC344: @ 0x085EC344
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EC344) > 0x4
-	.error "gText_Rom_5EC344 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EC344) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EC344 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC344) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC344)
+	.if (. - gEasyChatActionTextJP_Shimau_5EC344) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EC344)
 	.endif
 	@ analyzed canonical ROM range 0x085EC348-0x085EC37B
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -702,14 +702,14 @@ gText_Rom_5EC344: @ 0x085EC344
 	.2byte 0x0000, 0x0000, 0x7291, 0x8DAE, 0x001A, 0x0505, 0x0207, 0x0037
 	.2byte 0x0612, 0x1403, 0x12FE, 0x1938, 0xAE60, 0x007E, 0x3B03, 0x1509
 	.2byte 0x1508, 0x1350
-	.globl gText_Rom_5EC37C
-gText_Rom_5EC37C: @ 0x085EC37C
+	.globl gEasyChatActionTextJP_Shimau_5EC37C
+gEasyChatActionTextJP_Shimau_5EC37C: @ 0x085EC37C
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EC37C) > 0x4
-	.error "gText_Rom_5EC37C may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EC37C) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EC37C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC37C) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC37C)
+	.if (. - gEasyChatActionTextJP_Shimau_5EC37C) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EC37C)
 	.endif
 	@ analyzed canonical ROM range 0x085EC380-0x085EC503
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -738,14 +738,14 @@ gText_Rom_5EC37C: @ 0x085EC37C
 	.2byte 0x0000, 0x0000, 0x796C, 0x7C9B, 0x44AE, 0x0A00, 0x3A03, 0x0007
 	.2byte 0x0744, 0x3729, 0x14FE, 0x0A08, 0x3703, 0x8700, 0xA058, 0x0014
 	.2byte 0x370B, 0x1350
-	.globl gText_Rom_5EC504
-gText_Rom_5EC504: @ 0x085EC504
+	.globl gEasyChatActionTextJP_Shimau_5EC504
+gEasyChatActionTextJP_Shimau_5EC504: @ 0x085EC504
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EC504) > 0x4
-	.error "gText_Rom_5EC504 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EC504) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EC504 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC504) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC504)
+	.if (. - gEasyChatActionTextJP_Shimau_5EC504) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EC504)
 	.endif
 	@ analyzed canonical ROM range 0x085EC508-0x085EC683
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -773,14 +773,14 @@ gText_Rom_5EC504: @ 0x085EC504
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x2E0C, 0x134C, 0x1507, 0x1100, 0x2706, 0xFE44
 	.2byte 0x034A, 0x3638, 0x0014, 0x0814, 0x034A, 0x002D
-	.globl gText_Rom_5EC684
-gText_Rom_5EC684: @ 0x085EC684
+	.globl gEasyChatActionTextJP_Ageru_5EC684
+gEasyChatActionTextJP_Ageru_5EC684: @ 0x085EC684
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5EC684) > 0x4
-	.error "gText_Rom_5EC684 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5EC684) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5EC684 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC684) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC684)
+	.if (. - gEasyChatActionTextJP_Ageru_5EC684) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5EC684)
 	.endif
 	@ analyzed canonical ROM range 0x085EC688-0x085EC731
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -795,14 +795,14 @@ gText_Rom_5EC684: @ 0x085EC684
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x3A06, 0x1F16
 	.2byte 0x2A38, 0x0013, 0x7E9B, 0x2D61, 0x0800, 0x4128, 0xFE0D, 0x0713
 	.2byte 0x001A, 0x503F, 0x0210, 0x0016, 0x0926
-	.globl gText_Rom_5EC732
-gText_Rom_5EC732: @ 0x085EC732
+	.globl gEasyChatActionTextJP_Rarenai_5EC732
+gEasyChatActionTextJP_Rarenai_5EC732: @ 0x085EC732
 	.string "られない{EOS}"
-	.if (. - gText_Rom_5EC732) > 0x5
-	.error "gText_Rom_5EC732 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Rarenai_5EC732) > 0x5
+	.error "gEasyChatActionTextJP_Rarenai_5EC732 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC732) < 0x5
-	.space 0x5 - (. - gText_Rom_5EC732)
+	.if (. - gEasyChatActionTextJP_Rarenai_5EC732) < 0x5
+	.space 0x5 - (. - gEasyChatActionTextJP_Rarenai_5EC732)
 	.endif
 	@ analyzed canonical ROM range 0x085EC737-0x085EC79F
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -815,28 +815,28 @@ gText_Rom_5EC732: @ 0x085EC732
 	.byte 0x9B, 0xAE, 0x2D, 0x00, 0x08, 0x28, 0x41, 0x0C, 0x00
 .elseif .L__inc_fragment_select_eabef0f87f11 == 8
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5EC928
-gText_Rom_5EC928: @ 0x085EC928
+	.globl gEasyChatActionTextJP_Ageru_5EC928
+gEasyChatActionTextJP_Ageru_5EC928: @ 0x085EC928
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5EC928) > 0x4
-	.error "gText_Rom_5EC928 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5EC928) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5EC928 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC928) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC928)
+	.if (. - gEasyChatActionTextJP_Ageru_5EC928) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5EC928)
 	.endif
 	@ analyzed canonical ROM range 0x085EC92C-0x085EC95B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x3A16, 0x1120, 0x002D, 0x0B1C
 	.2byte 0x4402, 0x13FE, 0x2D07, 0x1600, 0x273A, 0x152A, 0x0008, 0x130C
-	.globl gText_Rom_5EC95C
-gText_Rom_5EC95C: @ 0x085EC95C
+	.globl gEasyChatActionTextJP_Shimau_5EC95C
+gEasyChatActionTextJP_Shimau_5EC95C: @ 0x085EC95C
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5EC95C) > 0x4
-	.error "gText_Rom_5EC95C may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5EC95C) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5EC95C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC95C) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC95C)
+	.if (. - gEasyChatActionTextJP_Shimau_5EC95C) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5EC95C)
 	.endif
 	@ analyzed canonical ROM range 0x085EC960-0x085EC992
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -844,14 +844,14 @@ gText_Rom_5EC95C: @ 0x085EC95C
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1E, 0x04, 0x13, 0x00
 	.byte 0x07, 0x01, 0x02, 0x2D, 0x00, 0x10, 0x06, 0x22, 0x29, 0x0A, 0x14, 0x44, 0xFE, 0x0A, 0x03, 0x3A
 	.byte 0x07, 0x2D, 0x00
-	.globl gText_Rom_5EC993
-gText_Rom_5EC993: @ 0x085EC993
+	.globl gEasyChatActionTextJP_Ageru_5EC993
+gEasyChatActionTextJP_Ageru_5EC993: @ 0x085EC993
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5EC993) > 0x4
-	.error "gText_Rom_5EC993 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5EC993) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5EC993 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC993) < 0x4
-	.space 0x4 - (. - gText_Rom_5EC993)
+	.if (. - gEasyChatActionTextJP_Ageru_5EC993) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5EC993)
 	.endif
 	@ analyzed canonical ROM range 0x085EC997-0x085EC9C9
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -861,28 +861,28 @@ gText_Rom_5EC993: @ 0x085EC993
 	.byte 0x02, 0x13, 0x00
 .elseif .L__inc_fragment_select_eabef0f87f11 == 9
 	@ src/data/easy_chat/easy_chat_group_actions.h:214 easy_chat_group_actions_line_214
-	.globl gText_Rom_5ECA0C
-gText_Rom_5ECA0C: @ 0x085ECA0C
+	.globl gEasyChatActionTextJP_Shimau_5ECA0C
+gEasyChatActionTextJP_Shimau_5ECA0C: @ 0x085ECA0C
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5ECA0C) > 0x4
-	.error "gText_Rom_5ECA0C may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5ECA0C) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5ECA0C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ECA0C) < 0x4
-	.space 0x4 - (. - gText_Rom_5ECA0C)
+	.if (. - gEasyChatActionTextJP_Shimau_5ECA0C) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5ECA0C)
 	.endif
 	@ analyzed canonical ROM range 0x085ECA10-0x085ECA39
 	@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x2706, 0x2D41, 0x0700, 0x0410, 0xFE13, 0x030A
 	.2byte 0x073A, 0x0014, 0x034A, 0x3638, 0x002D
-	.globl gText_Rom_5ECA3A
-gText_Rom_5ECA3A: @ 0x085ECA3A
+	.globl gEasyChatActionTextJP_Ageru_5ECA3A
+gEasyChatActionTextJP_Ageru_5ECA3A: @ 0x085ECA3A
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5ECA3A) > 0x4
-	.error "gText_Rom_5ECA3A may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5ECA3A) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5ECA3A may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ECA3A) < 0x4
-	.space 0x4 - (. - gText_Rom_5ECA3A)
+	.if (. - gEasyChatActionTextJP_Ageru_5ECA3A) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5ECA3A)
 	.endif
 	@ analyzed canonical ROM range 0x085ECA3E-0x085ECB8F
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -910,14 +910,14 @@ gText_Rom_5ECA3A: @ 0x085ECA3A
 	.2byte 0x002D
 .elseif .L__inc_fragment_select_eabef0f87f11 == 10
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5ECC01
-gText_Rom_5ECC01: @ 0x085ECC01
+	.globl gEasyChatActionTextJP_Ageru_5ECC01
+gEasyChatActionTextJP_Ageru_5ECC01: @ 0x085ECC01
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5ECC01) > 0x4
-	.error "gText_Rom_5ECC01 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5ECC01) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5ECC01 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ECC01) < 0x4
-	.space 0x4 - (. - gText_Rom_5ECC01)
+	.if (. - gEasyChatActionTextJP_Ageru_5ECC01) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5ECC01)
 	.endif
 	@ analyzed canonical ROM range 0x085ECC05-0x085ECC6E
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -928,14 +928,14 @@ gText_Rom_5ECC01: @ 0x085ECC01
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0C00
 	.2byte 0x4C2E, 0x0713, 0x0015, 0x021F, 0x002D, 0x4505, 0xFE28, 0x030A
 	.2byte 0x073A, 0x0014, 0x460D, 0x0B24, 0x002D
-	.globl gText_Rom_5ECC6F
-gText_Rom_5ECC6F: @ 0x085ECC6F
+	.globl gEasyChatActionTextJP_Ageru_5ECC6F
+gEasyChatActionTextJP_Ageru_5ECC6F: @ 0x085ECC6F
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5ECC6F) > 0x4
-	.error "gText_Rom_5ECC6F may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Ageru_5ECC6F) > 0x4
+	.error "gEasyChatActionTextJP_Ageru_5ECC6F may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ECC6F) < 0x4
-	.space 0x4 - (. - gText_Rom_5ECC6F)
+	.if (. - gEasyChatActionTextJP_Ageru_5ECC6F) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Ageru_5ECC6F)
 	.endif
 	@ analyzed canonical ROM range 0x085ECC73-0x085ECCA6
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -945,14 +945,14 @@ gText_Rom_5ECC6F: @ 0x085ECC6F
 	.2byte 0x0713, 0x002D
 .elseif .L__inc_fragment_select_eabef0f87f11 == 11
 	@ src/data/easy_chat/easy_chat_group_actions.h:448 easy_chat_group_actions_line_448
-	.globl gText_Rom_5ECCE0
-gText_Rom_5ECCE0: @ 0x085ECCE0
+	.globl gEasyChatActionTextJP_Rarenai_5ECCE0
+gEasyChatActionTextJP_Rarenai_5ECCE0: @ 0x085ECCE0
 	.string "られない{EOS}"
-	.if (. - gText_Rom_5ECCE0) > 0x5
-	.error "gText_Rom_5ECCE0 may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Rarenai_5ECCE0) > 0x5
+	.error "gEasyChatActionTextJP_Rarenai_5ECCE0 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ECCE0) < 0x5
-	.space 0x5 - (. - gText_Rom_5ECCE0)
+	.if (. - gEasyChatActionTextJP_Rarenai_5ECCE0) < 0x5
+	.space 0x5 - (. - gEasyChatActionTextJP_Rarenai_5ECCE0)
 	.endif
 	@ analyzed canonical ROM range 0x085ECCE5-0x085ECD8B
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -967,14 +967,14 @@ gText_Rom_5ECCE0: @ 0x085ECCE0
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x6C, 0x79, 0x9B, 0x7C, 0xAE, 0x44, 0x00, 0x0A, 0x03
 	.byte 0x3A, 0x07, 0x00, 0x44, 0x07, 0x29, 0x37, 0xFE, 0x14, 0x08, 0x0A, 0x03, 0x37, 0x00, 0x87, 0x58
 	.byte 0xA0, 0x14, 0x00, 0x0B, 0x37, 0x50, 0x13
-	.globl gText_Rom_5ECD8C
-gText_Rom_5ECD8C: @ 0x085ECD8C
+	.globl gEasyChatActionTextJP_Shimau_5ECD8C
+gEasyChatActionTextJP_Shimau_5ECD8C: @ 0x085ECD8C
 	.string "しまう{EOS}"
-	.if (. - gText_Rom_5ECD8C) > 0x4
-	.error "gText_Rom_5ECD8C may not grow beyond its original slot"
+	.if (. - gEasyChatActionTextJP_Shimau_5ECD8C) > 0x4
+	.error "gEasyChatActionTextJP_Shimau_5ECD8C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ECD8C) < 0x4
-	.space 0x4 - (. - gText_Rom_5ECD8C)
+	.if (. - gEasyChatActionTextJP_Shimau_5ECD8C) < 0x4
+	.space 0x4 - (. - gEasyChatActionTextJP_Shimau_5ECD8C)
 	.endif
 	.space 0x14, 0x00
 
