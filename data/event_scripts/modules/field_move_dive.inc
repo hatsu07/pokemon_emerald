@@ -135,3 +135,15 @@ Text_CantSurface: @ 0x082569CA
 	.if (. - Text_CantSurface) < 0x28
 	.space 0x28 - (. - Text_CantSurface)
 	.endif
+
+	@ field-script:0x256952 Text_WantToSurface
+	.globl Text_WantToSurface
+Text_WantToSurface: @ 0x082569F2
+	.string "うえから　ひかりが　さしこんでいる！\nダイビングを　つかいますか？"
+	.byte EOS
+	.if (. - Text_WantToSurface) > 0x22
+	.error "Text_WantToSurface may not grow beyond its original slot"
+	.endif
+	.if (. - Text_WantToSurface) < 0x22
+	.space 0x22 - (. - Text_WantToSurface)
+	.endif
