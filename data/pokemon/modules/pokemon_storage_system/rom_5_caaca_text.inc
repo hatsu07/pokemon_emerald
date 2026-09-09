@@ -8,6 +8,17 @@ gText_Rom_5CAACA: @ 0x085CAACA
 	.if (. - gText_Rom_5CAACA) < 0x4
 	.space 0x4 - (. - gText_Rom_5CAACA)
 	.endif
-	@ Decoded text from ROM range: offset=0x5CAACE, size=0xA
-	.string "みました{EOS}"
-	.string "これから{EOS}"
+@ Proven direct script-menu texts 0x085CAACE-0x085CAAD7.
+.globl sScriptMenuText_SawIt
+sScriptMenuText_SawIt: @ 0x085CAACE
+.string "みました{EOS}"
+.if (. - sScriptMenuText_SawIt) != 0x5
+.error "sScriptMenuText_SawIt must retain its proven 0x5-byte span"
+.endif
+
+.globl sScriptMenuText_NotYet
+sScriptMenuText_NotYet: @ 0x085CAAD3
+.string "これから{EOS}"
+.if (. - sScriptMenuText_NotYet) != 0x5
+.error "sScriptMenuText_NotYet must retain its proven 0x5-byte span"
+.endif

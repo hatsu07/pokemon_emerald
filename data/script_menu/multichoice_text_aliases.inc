@@ -134,7 +134,6 @@
 @ sScriptMenuText_NormalRank -> 0x085CAD33
 @ sScriptMenuText_NotSoGood -> 0x085CAC00
 @ sScriptMenuText_NotYet -> 0x085CAAD3
-.set sScriptMenuText_NotYet, gText_Rom_5CAACA + 0x9
 @ sScriptMenuText_OpenLevel -> 0x085CAB13
 @ sScriptMenuText_OpenLevel2 -> 0x085CAEAA
 @ sScriptMenuText_OpenLevel3 -> 0x085CAF64
@@ -179,7 +178,6 @@
 @ sScriptMenuText_SandySlopes -> 0x085CAB4B
 @ sScriptMenuText_Satisfied -> 0x085CAB60
 @ sScriptMenuText_SawIt -> 0x085CAACE
-.set sScriptMenuText_SawIt, gText_Rom_5CAACA + 0x4
 @ sScriptMenuText_SingleBattle -> 0x085CAAE4
 @ sScriptMenuText_SkyPillar -> 0x085CB1AA
 @ sScriptMenuText_Slateport -> 0x085CA9FF
