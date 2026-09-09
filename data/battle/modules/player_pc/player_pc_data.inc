@@ -1,34 +1,34 @@
 	@ src/player_pc.c:194 player_pc_line_194
-	.globl gText_Rom_5CA89D
-gText_Rom_5CA89D: @ 0x085CA89D
+	.globl gText_PlayerPCDisconnect
+gText_PlayerPCDisconnect: @ 0x085CA89D
 	.string "せつぞくを きる{EOS}"
-	.if (. - gText_Rom_5CA89D) > 0x9
-	.error "gText_Rom_5CA89D may not grow beyond its original slot"
+	.if (. - gText_PlayerPCDisconnect) > 0x9
+	.error "gText_PlayerPCDisconnect may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA89D) < 0x9
-	.space 0x9 - (. - gText_Rom_5CA89D)
+	.if (. - gText_PlayerPCDisconnect) < 0x9
+	.space 0x9 - (. - gText_PlayerPCDisconnect)
 	.endif
 
 	@ src/player_pc.c:193 player_pc_line_193
-	.globl gText_Rom_5CA8A6
-gText_Rom_5CA8A6: @ 0x085CA8A6
+	.globl gText_PlayerPCDecoration
+gText_PlayerPCDecoration: @ 0x085CA8A6
 	.string "もようがえ{EOS}"
-	.if (. - gText_Rom_5CA8A6) > 0x6
-	.error "gText_Rom_5CA8A6 may not grow beyond its original slot"
+	.if (. - gText_PlayerPCDecoration) > 0x6
+	.error "gText_PlayerPCDecoration may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA8A6) < 0x6
-	.space 0x6 - (. - gText_Rom_5CA8A6)
+	.if (. - gText_PlayerPCDecoration) < 0x6
+	.space 0x6 - (. - gText_PlayerPCDecoration)
 	.endif
 
 	@ src/player_pc.c:191 player_pc_line_191
-	.globl gText_Rom_5CA8AC
-gText_Rom_5CA8AC: @ 0x085CA8AC
+	.globl gText_PlayerPCItemStorage
+gText_PlayerPCItemStorage: @ 0x085CA8AC
 	.string "どうぐ あずかり{EOS}"
-	.if (. - gText_Rom_5CA8AC) > 0x9
-	.error "gText_Rom_5CA8AC may not grow beyond its original slot"
+	.if (. - gText_PlayerPCItemStorage) > 0x9
+	.error "gText_PlayerPCItemStorage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA8AC) < 0x9
-	.space 0x9 - (. - gText_Rom_5CA8AC)
+	.if (. - gText_PlayerPCItemStorage) < 0x9
+	.space 0x9 - (. - gText_PlayerPCItemStorage)
 	.endif
 
 	@ src/player_pc.c:174 sText_Mailbox
@@ -70,34 +70,34 @@ sText_TossItem: @ 0x085CA8D1
 	.endif
 
 	@ src/player_pc.c:184 player_pc_line_184
-	.globl gText_Rom_5CA8DA
-gText_Rom_5CA8DA: @ 0x085CA8DA
+	.globl gText_PlayerPCDepositItemDescription
+gText_PlayerPCDepositItemDescription: @ 0x085CA8DA
 	.string "パソコン に\nどうぐを あずけます{EOS}"
-	.if (. - gText_Rom_5CA8DA) > 0x12
-	.error "gText_Rom_5CA8DA may not grow beyond its original slot"
+	.if (. - gText_PlayerPCDepositItemDescription) > 0x12
+	.error "gText_PlayerPCDepositItemDescription may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA8DA) < 0x12
-	.space 0x12 - (. - gText_Rom_5CA8DA)
+	.if (. - gText_PlayerPCDepositItemDescription) < 0x12
+	.space 0x12 - (. - gText_PlayerPCDepositItemDescription)
 	.endif
 
 	@ src/player_pc.c:183 player_pc_line_183
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA8EC
-gText_Rom_5CA8EC: @ 0x085CA8EC
+	.globl gText_PlayerPCWithdrawItemDescription
+gText_PlayerPCWithdrawItemDescription: @ 0x085CA8EC
 	.string "パソコン から\nどうぐを ひきだします{EOS}"
-	.if (. - gText_Rom_5CA8EC) != 0x14
-	.error "gText_Rom_5CA8EC must retain its original byte length"
+	.if (. - gText_PlayerPCWithdrawItemDescription) != 0x14
+	.error "gText_PlayerPCWithdrawItemDescription must retain its original byte length"
 	.endif
 
 	@ src/player_pc.c:185 player_pc_line_185
-	.globl gText_Rom_5CA900
-gText_Rom_5CA900: @ 0x085CA900
+	.globl gText_PlayerPCTossItemDescription
+gText_PlayerPCTossItemDescription: @ 0x085CA900
 	.string "パソコン に あずけている\nどうぐを すてます{EOS}"
-	.if (. - gText_Rom_5CA900) > 0x18
-	.error "gText_Rom_5CA900 may not grow beyond its original slot"
+	.if (. - gText_PlayerPCTossItemDescription) > 0x18
+	.error "gText_PlayerPCTossItemDescription may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA900) < 0x18
-	.space 0x18 - (. - gText_Rom_5CA900)
+	.if (. - gText_PlayerPCTossItemDescription) < 0x18
+	.space 0x18 - (. - gText_PlayerPCTossItemDescription)
 	.endif
 
 	@ src/strings.c:452 gText_NoItems
@@ -143,32 +143,32 @@ sText_WithdrawXItems: @ 0x085CA949
 	.endif
 
 	@ src/player_pc.c:230 player_pc_line_230
-	.globl gText_Rom_5CA959
-gText_Rom_5CA959: @ 0x085CA959
+	.globl gText_PlayerPCRead
+gText_PlayerPCRead: @ 0x085CA959
 	.string "ないようを よむ{EOS}"
-	.if (. - gText_Rom_5CA959) > 0x9
-	.error "gText_Rom_5CA959 may not grow beyond its original slot"
+	.if (. - gText_PlayerPCRead) > 0x9
+	.error "gText_PlayerPCRead may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA959) < 0x9
-	.space 0x9 - (. - gText_Rom_5CA959)
+	.if (. - gText_PlayerPCRead) < 0x9
+	.space 0x9 - (. - gText_PlayerPCRead)
 	.endif
 
 	@ src/player_pc.c:231 player_pc_line_231
-	.globl gText_Rom_5CA962
-gText_Rom_5CA962: @ 0x085CA962
+	.globl gText_PlayerPCMoveToBag
+gText_PlayerPCMoveToBag: @ 0x085CA962
 	.string "バッグに もどす{EOS}"
-	.if (. - gText_Rom_5CA962) > 0x9
-	.error "gText_Rom_5CA962 may not grow beyond its original slot"
+	.if (. - gText_PlayerPCMoveToBag) > 0x9
+	.error "gText_PlayerPCMoveToBag may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA962) < 0x9
-	.space 0x9 - (. - gText_Rom_5CA962)
+	.if (. - gText_PlayerPCMoveToBag) < 0x9
+	.space 0x9 - (. - gText_PlayerPCMoveToBag)
 	.endif
 
 	@ src/player_pc.c:232 player_pc_line_232
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA96B
-gText_Rom_5CA96B: @ 0x085CA96B
+	.globl gText_PlayerPCGiveToPokemon
+gText_PlayerPCGiveToPokemon: @ 0x085CA96B
 	.string "ポケモンに もたせる{EOS}"
-	.if (. - gText_Rom_5CA96B) != 0xb
-	.error "gText_Rom_5CA96B must retain its original byte length"
+	.if (. - gText_PlayerPCGiveToPokemon) != 0xb
+	.error "gText_PlayerPCGiveToPokemon must retain its original byte length"
 	.endif

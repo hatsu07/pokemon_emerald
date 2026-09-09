@@ -87,17 +87,17 @@
 	.4byte WallyHandleResetActionMoveSelection
 	.4byte WallyHandleCmd55
 	.4byte SpriteCB_Null7
-	.4byte gText_Rom_5CA8EC
-	.4byte gText_Rom_5CA8DA
-	.4byte gText_Rom_5CA900
+	.4byte gText_PlayerPCWithdrawItemDescription
+	.4byte gText_PlayerPCDepositItemDescription
+	.4byte gText_PlayerPCTossItemDescription
 	.4byte gText_GoBackPrevMenu
-	.4byte gText_Rom_5CA8AC
+	.4byte gText_PlayerPCItemStorage
 	.4byte PlayerPC_ItemStorage
 	.4byte sText_Mailbox
 	.4byte PlayerPC_Mailbox
-	.4byte gText_Rom_5CA8A6
+	.4byte gText_PlayerPCDecoration
 	.4byte PlayerPC_Decoration
-	.4byte gText_Rom_5CA89D
+	.4byte gText_PlayerPCDisconnect
 	.4byte PlayerPC_TurnOff
 	@ pret/pokeemerald-jp direct xref for 0x085C0BB8: player_pc.s: BedroomPC
 	.globl gPlayerPcData_085C0BB8
@@ -128,11 +128,11 @@ gPlayerPcData_085C0BE0: @ 0x085C0BE0
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x000D, 0x0001, 0x0000, 0x0000
-	.4byte gText_Rom_5CA959
+	.4byte gText_PlayerPCRead
 	.4byte Mailbox_DoMailRead
-	.4byte gText_Rom_5CA962
+	.4byte gText_PlayerPCMoveToBag
 	.4byte Mailbox_MoveToBag
-	.4byte gText_Rom_5CA96B
+	.4byte gText_PlayerPCGiveToPokemon
 	.4byte Mailbox_Give
 	.4byte gText_Exit
 	.4byte Mailbox_Cancel
