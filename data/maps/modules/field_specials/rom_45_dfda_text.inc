@@ -1,20 +1,9 @@
-	@ gText_Rom_45DFDA intentionally aliases the boundary between two MapHeaders
 .include "asm/macros/semantic_raw_structs.inc"
-	.globl gText_Rom_45DFDA
-gText_Rom_45DFDA: @ 0x0845DFDA
-	.set MapHeader_JP_0845DFDC, gText_Rom_45DFDA + 2
-	.string "  ？{EOS}"
-	.if (. - gText_Rom_45DFDA) != 0x4
-	.error "gText_Rom_45DFDA must remain exactly 4 bytes"
-	.endif
 
-	@ continuation of MapHeader_JP_0845DFDC (first 2 bytes are AC FF from the string above)
-	.2byte 0x0841
-	.4byte Route110_TrickHousePuzzle2_MapEvents
-	.4byte Route110_TrickHousePuzzle1_Text_RobinPostBattle + 0x14
-	.4byte 0
-	.2byte 0x01C0, 0x00F8
-	.byte 0x19, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00
+.globl gMapHeader_Route110_TrickHousePuzzle2
+gMapHeader_Route110_TrickHousePuzzle2: @ 0x0845DFDC
+@ struct MapHeader
+semantic_map_header gMapLayout_Route110_TrickHousePuzzle2, Route110_TrickHousePuzzle2_MapEvents, Route110_TrickHousePuzzle1_Text_RobinPostBattle + 0x14, 0, 0x01C0, 0x00F8, 0x19, 0x00, 0x00, 0x08, 0x00, 0x00
 
 gMapHeader_Route110_TrickHousePuzzle3: @ 0x0845DFF8
 	@ struct MapHeader
@@ -260,7 +249,7 @@ MapGroup_JP_28: @ 0x0845E948
 
 MapGroup_JP_29: @ 0x0845E94C
 	@ 13 MapHeader pointers
-	.4byte gMapHeader_Route110_TrickHouseEntrance, gMapHeader_Route110_TrickHouseEnd, gMapHeader_Route110_TrickHouseCorridor, gMapHeader_Route110_TrickHousePuzzle1, MapHeader_JP_0845DFDC, gMapHeader_Route110_TrickHousePuzzle3
+	.4byte gMapHeader_Route110_TrickHouseEntrance, gMapHeader_Route110_TrickHouseEnd, gMapHeader_Route110_TrickHouseCorridor, gMapHeader_Route110_TrickHousePuzzle1, gMapHeader_Route110_TrickHousePuzzle2, gMapHeader_Route110_TrickHousePuzzle3
 	.4byte gMapHeader_Route110_TrickHousePuzzle4, gMapHeader_Route110_TrickHousePuzzle5, gMapHeader_Route110_TrickHousePuzzle6, gMapHeader_Route110_TrickHousePuzzle7, gMapHeader_Route110_TrickHousePuzzle8, gMapHeader_Route110_SeasideCyclingRoadSouthEntrance
 	.4byte gMapHeader_Route110_SeasideCyclingRoadNorthEntrance
 

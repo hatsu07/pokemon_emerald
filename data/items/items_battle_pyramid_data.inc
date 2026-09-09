@@ -2085,11 +2085,5 @@ gMapHeader_Route110_TrickHouseCorridor: @ 0x0845DFA4
 	semantic_map_header gMapLayout_Route110_TrickHouseCorridor, Route110_TrickHouseCorridor_MapEvents, 0x0823DEC9, 0, 0x01C0, 0x00F6, 0x19, 0x00, 0x00, 0x08, 0x00, 0x00
 
 gMapHeader_Route110_TrickHousePuzzle1: @ 0x0845DFC0
-	@ struct MapHeader
-	.4byte gMapLayout_Route110_TrickHousePuzzle1
-	.4byte Route110_TrickHousePuzzle1_MapEvents
-	.4byte Route110_TrickHouseEnd_Text_YoureIgnoringMe + 0x31
-	.4byte 0
-	.2byte 0x01C0, 0x00F7
-	.byte 0x19, 0x00, 0x00, 0x08, 0x00, 0x00
-	@ final flags/battleType bytes are shared with gText_Rom_45DFDA
+@ struct MapHeader
+semantic_map_header gMapLayout_Route110_TrickHousePuzzle1, Route110_TrickHousePuzzle1_MapEvents, Route110_TrickHouseEnd_Text_YoureIgnoringMe + 0x31, 0, 0x01C0, 0x00F7, 0x19, 0x00, 0x00, 0x08, 0x00, 0x00
