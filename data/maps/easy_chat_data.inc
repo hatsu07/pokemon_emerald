@@ -45,7 +45,7 @@ sEasyChatScreenTemplates:
 	.byte 0x04, 0x03, 0x03, 0x02
 	.4byte 0
 	.4byte gText_CombineNineWordsOrPhrases
-	.4byte gText_Rom_5CB8E6
+	.4byte gText_AndMakeAMessage_Copy_EasyChat_5CB8E6
 	.4byte gText_TheMailMessage
 	.4byte gText_IsAsShownOkay
 	@ [05] INTERVIEW
