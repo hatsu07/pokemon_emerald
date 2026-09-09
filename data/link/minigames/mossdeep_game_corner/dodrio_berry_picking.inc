@@ -587,11 +587,11 @@ sDodrioBerryPickingNameWindowCoords: @ 0x082CEC54
 	.globl sDodrioBerryPickingRankingTexts
 sDodrioBerryPickingRankingTexts: @ 0x082CEC68
 	@ canonical role: canonical sRankingTexts
-	.4byte gText_Rom_5CCD77
-	.4byte gText_Rom_5CCD7A
-	.4byte gText_Rom_5CCD7D
-	.4byte gText_Rom_5CCD80
-	.4byte gText_Rom_5CCD83
+	.4byte gText_DodrioBerryPickingRank1
+	.4byte gText_DodrioBerryPickingRank2
+	.4byte gText_DodrioBerryPickingRank3
+	.4byte gText_DodrioBerryPickingRank4
+	.4byte gText_DodrioBerryPickingRank5
 	@ pret/pokeemerald-jp direct xref for 0x082CEC7C: dodrio_berry_picking.s: ShowResults
 	.globl sDodrioBerryPickingResultsXCoords
 sDodrioBerryPickingResultsXCoords: @ 0x082CEC7C
