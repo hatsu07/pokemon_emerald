@@ -637,15 +637,32 @@ gText_RegionMap_SeafloorCavern: @ 0x08598918
 
 	@ src/data/region_map/region_map_entries.h:399 region_map_entries_line_399
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_598921
-gText_Rom_598921: @ 0x08598921
+	.globl gText_RegionMap_GraniteCave
+gText_RegionMap_GraniteCave: @ 0x08598921
 	.string "いしのどうくつ{EOS}"
-	.if (. - gText_Rom_598921) != 0x8
-	.error "gText_Rom_598921 must retain its original byte length"
+	.if (. - gText_RegionMap_GraniteCave) != 0x8
+	.error "gText_RegionMap_GraniteCave must retain its original byte length"
 	.endif
-	@ Decoded text from ROM range: offset=0x598929, size=0xD
+	@ Region-map landmark name: Ocean Current
+	.globl gText_RegionMap_OceanCurrent
+gText_RegionMap_OceanCurrent: @ 0x08598929
 	.string "かいりゅう{EOS}"
+	.if (. - gText_RegionMap_OceanCurrent) > 0x6
+	.error "gText_RegionMap_OceanCurrent may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_OceanCurrent) < 0x6
+	.space 0x6 - (. - gText_RegionMap_OceanCurrent)
+	.endif
+	@ Region-map landmark name: Lanette's House
+	.globl gText_RegionMap_LanettesHouse
+gText_RegionMap_LanettesHouse: @ 0x0859892F
 	.string "マユミのいえ{EOS}"
+	.if (. - gText_RegionMap_LanettesHouse) > 0x7
+	.error "gText_RegionMap_LanettesHouse may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_LanettesHouse) < 0x7
+	.space 0x7 - (. - gText_RegionMap_LanettesHouse)
+	.endif
 
 	@ src/data/region_map/region_map_entries.h:532 region_map_entries_line_532
 	.globl gText_RegionMap_FieryPath

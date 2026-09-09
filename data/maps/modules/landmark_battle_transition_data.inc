@@ -54,8 +54,8 @@ gText_RegionMap_FossilManiacsHouse: @ 0x08598982
 .if (. - gText_RegionMap_FossilManiacsHouse) != 0xA
 .error "gText_RegionMap_FossilManiacsHouse must retain its original byte length"
 .endif
-	.globl gText_Rom_59898C
-gText_Rom_59898C: @ 0x0859898C
+	.globl gText_RegionMap_DivingTreasureHuntersHouse
+gText_RegionMap_DivingTreasureHuntersHouse: @ 0x0859898C
 	.string "ハンターのこや{EOS}"
 	gText_Rom_598994: @ 0x08598994
 	.byte 0x6F, 0x89, 0x6F, 0x41, 0x2E
@@ -239,19 +239,19 @@ sLandmarkInfo_08598A70: @ 0x08598A70
 	.2byte 0x08A7
 	.2byte 0
 sLandmarkInfo_08598A78: @ 0x08598A78
-	.4byte gText_Rom_598921
+	.4byte gText_RegionMap_GraniteCave
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A80: @ 0x08598A80
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_598921 + 0x8
+	.4byte gText_RegionMap_OceanCurrent
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A88: @ 0x08598A88
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_598921 + 0xE
+	.4byte gText_RegionMap_LanettesHouse
 	.2byte 0x08A5
 	.2byte 0
 sLandmarkInfo_08598A90: @ 0x08598A90
@@ -293,7 +293,7 @@ sLandmarkInfo_08598AD0: @ 0x08598AD0
 	.2byte 0x08B7
 	.2byte 0
 sLandmarkInfo_08598AD8: @ 0x08598AD8
-	.4byte gText_Rom_59898C
+	.4byte gText_RegionMap_DivingTreasureHuntersHouse
 	.2byte 0x08BB
 	.2byte 0
 sLandmarkInfo_08598AE0: @ 0x08598AE0
