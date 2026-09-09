@@ -19,55 +19,55 @@ sDaycareListMenuLevelTemplate: @ 0x082FC06C
 	rodata_list_menu_template sLevelMenuItems, ListMenuDefaultCursorMoveFunc, DaycarePrintMonInfo, 3, 3, 0, 2, 12, 1, 0, 2, 1, 3, 1, 0, 0, FONT_NORMAL, 0
 
 
-	.globl gText_Rom_2FC084
-gText_Rom_2FC084: @ 0x082FC084
+	.globl gText_DaycareCompatibilityVeryGood
+gText_DaycareCompatibilityVeryGood: @ 0x082FC084
 	.string "2ひきの　なかは\nとっても　よい　ようじゃ{EOS}"
-	.if (. - gText_Rom_2FC084) > 0x16
-	.error "gText_Rom_2FC084 may not grow beyond its original slot"
+	.if (. - gText_DaycareCompatibilityVeryGood) > 0x16
+	.error "gText_DaycareCompatibilityVeryGood may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2FC084) < 0x16
-	.space 0x16 - (. - gText_Rom_2FC084)
+	.if (. - gText_DaycareCompatibilityVeryGood) < 0x16
+	.space 0x16 - (. - gText_DaycareCompatibilityVeryGood)
 	.endif
 
 	@ asm/daycare.s:2681 SetDaycareCompatibilityString (+1 aliases)
-	.globl gText_Rom_2FC09A
-gText_Rom_2FC09A: @ 0x082FC09A
+	.globl gText_DaycareCompatibilityGood
+gText_DaycareCompatibilityGood: @ 0x082FC09A
 	.string "2ひきの　なかは\nまずまずの　ようじゃ{EOS}"
-	.if (. - gText_Rom_2FC09A) > 0x14
-	.error "gText_Rom_2FC09A may not grow beyond its original slot"
+	.if (. - gText_DaycareCompatibilityGood) > 0x14
+	.error "gText_DaycareCompatibilityGood may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2FC09A) < 0x14
-	.space 0x14 - (. - gText_Rom_2FC09A)
+	.if (. - gText_DaycareCompatibilityGood) < 0x14
+	.space 0x14 - (. - gText_DaycareCompatibilityGood)
 	.endif
 
 	@ asm/daycare.s:2681 SetDaycareCompatibilityString (+1 aliases)
-	.globl gText_Rom_2FC0AE
-gText_Rom_2FC0AE: @ 0x082FC0AE
+	.globl gText_DaycareCompatibilityNotGood
+gText_DaycareCompatibilityNotGood: @ 0x082FC0AE
 	.string "2ひきの　なかは\nそれほど　よくないがなぁ{EOS}"
-	.if (. - gText_Rom_2FC0AE) > 0x16
-	.error "gText_Rom_2FC0AE may not grow beyond its original slot"
+	.if (. - gText_DaycareCompatibilityNotGood) > 0x16
+	.error "gText_DaycareCompatibilityNotGood may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2FC0AE) < 0x16
-	.space 0x16 - (. - gText_Rom_2FC0AE)
+	.if (. - gText_DaycareCompatibilityNotGood) < 0x16
+	.space 0x16 - (. - gText_DaycareCompatibilityNotGood)
 	.endif
 
 	@ asm/daycare.s:2681 SetDaycareCompatibilityString (+1 aliases)
-	.globl gText_Rom_2FC0C4
-gText_Rom_2FC0C4: @ 0x082FC0C4
+	.globl gText_DaycareCompatibilityPreferOthers
+gText_DaycareCompatibilityPreferOthers: @ 0x082FC0C4
 	.string "2ひきは　おたがいに\nちがう　ポケモンたちと\lあそんでおるがなあ{EOS}"
-	.if (. - gText_Rom_2FC0C4) > 0x21
-	.error "gText_Rom_2FC0C4 may not grow beyond its original slot"
+	.if (. - gText_DaycareCompatibilityPreferOthers) > 0x21
+	.error "gText_DaycareCompatibilityPreferOthers may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2FC0C4) < 0x21
-	.space 0x21 - (. - gText_Rom_2FC0C4)
+	.if (. - gText_DaycareCompatibilityPreferOthers) < 0x21
+	.space 0x21 - (. - gText_DaycareCompatibilityPreferOthers)
 	.endif
 	.space 0x3, 0x00
 	.globl sCompatibilityMessages
 sCompatibilityMessages: @ 0x082FC0E8
-	daycare_compatibility_message 0, gText_Rom_2FC084 @ get along very well
-	daycare_compatibility_message 1, gText_Rom_2FC09A @ get along
-	daycare_compatibility_message 2, gText_Rom_2FC0AE @ do not like each other
-	daycare_compatibility_message 3, gText_Rom_2FC0C4 @ play with other Pokemon
+	daycare_compatibility_message 0, gText_DaycareCompatibilityVeryGood @ get along very well
+	daycare_compatibility_message 1, gText_DaycareCompatibilityGood @ get along
+	daycare_compatibility_message 2, gText_DaycareCompatibilityNotGood @ do not like each other
+	daycare_compatibility_message 3, gText_DaycareCompatibilityPreferOthers @ play with other Pokemon
 	.if (. - sCompatibilityMessages) != 0x10
 	.error "sCompatibilityMessages size changed"
 	.endif
