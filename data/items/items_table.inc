@@ -1,18 +1,18 @@
-	.4byte gText_Rom_5C96DB
-	.4byte gText_Rom_5C96E1
-	.4byte gText_Rom_5C96E6
-	.4byte gText_Rom_5C96EE
-	.4byte gText_Rom_5C96DB
-	.4byte gText_Rom_5C96DB
-	.4byte gText_Rom_5C96F3
-	.4byte gText_Rom_5C96DB
-	.4byte gText_Rom_5C96DB
-	.4byte gText_Rom_5C96DB
-	.4byte gText_Rom_5C96E1
-	.4byte gText_Rom_5C96F3
-	.4byte gText_Rom_5C96DB
-	.4byte gText_Rom_5C96E1
-	.4byte gText_Rom_5C96E6
-	.4byte gText_Rom_5C96DB
+	.4byte gText_ItemUseContextField
+	.4byte gText_ItemUseContextBattle
+	.4byte gText_ItemUseContextPokemonList
+	.4byte gText_ItemUseContextShop
+	.4byte gText_ItemUseContextField
+	.4byte gText_ItemUseContextField
+	.4byte gText_ItemUseContextPC
+	.4byte gText_ItemUseContextField
+	.4byte gText_ItemUseContextField
+	.4byte gText_ItemUseContextField
+	.4byte gText_ItemUseContextBattle
+	.4byte gText_ItemUseContextPC
+	.4byte gText_ItemUseContextField
+	.4byte gText_ItemUseContextBattle
+	.4byte gText_ItemUseContextPokemonList
+	.4byte gText_ItemUseContextField
 	.globl gText_ReturnToVar1
 
