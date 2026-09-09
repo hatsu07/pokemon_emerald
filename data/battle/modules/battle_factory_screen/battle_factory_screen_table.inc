@@ -81,4 +81,4 @@ gBattleFactoryScreenData_085DC1D1: @ 0x085DC1D1
 	.4byte Swap_ActionPkmnForSwap
 	.4byte TYPE_POISON
 	.4byte Swap_ActionCancel
-	.globl gText_Rom_5DC21C
+	.globl gApprentices

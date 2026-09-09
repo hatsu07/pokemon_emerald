@@ -927,7 +927,7 @@ _0819FF48:
 	b _0819FFA2
 	.align 2, 0
 _0819FF80: .4byte 0x03005AF0
-_0819FF84: .4byte 0x085DC21C
+_0819FF84: .4byte gApprentices
 _0819FF88: .4byte 0x082F9D04
 _0819FF8C: .4byte 0x0000FFFF
 _0819FF90: .4byte 0x000001FF
@@ -1326,7 +1326,7 @@ _081A025A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A0268: .4byte 0x085DC21C
+_081A0268: .4byte gApprentices
 	thumb_func_end GetDefaultMove
 
 	thumb_func_start SaveApprenticeParty
@@ -2778,7 +2778,7 @@ _081A0D06:
 _081A0D4C: .4byte 0x03005AF0
 _081A0D50: .4byte 0x03006030
 _081A0D54: .4byte 0x02037282
-_081A0D58: .4byte 0x085DC21C
+_081A0D58: .4byte gApprentices
 _081A0D5C:
 	cmp r0, #3
 	bne _081A0E2C
@@ -2883,7 +2883,7 @@ _081A0D98:
 	b _081A0EA8
 	.align 2, 0
 _081A0E24: .4byte 0x03005AF0
-_081A0E28: .4byte 0x085DC21C
+_081A0E28: .4byte gApprentices
 _081A0E2C:
 	cmp r0, #4
 	bne _081A0EA8
@@ -2957,7 +2957,7 @@ _081A0EA8:
 	bx r0
 	.align 2, 0
 _081A0EB4: .4byte 0x03005AF0
-_081A0EB8: .4byte 0x085DC21C
+_081A0EB8: .4byte gApprentices
 	thumb_func_end InitQuestionData
 
 	thumb_func_start FreeQuestionData
@@ -3150,7 +3150,7 @@ _081A1034:
 	b _081A10F2
 	.align 2, 0
 _081A1040: .4byte 0x03005AF0
-_081A1044: .4byte 0x085DC21C
+_081A1044: .4byte gApprentices
 .LApprenticeBufferString_Case8:
 	ldr r0, _081A105C
 	ldr r0, [r0]
@@ -3243,7 +3243,7 @@ _081A10F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A10FC: .4byte 0x085DC21C
+_081A10FC: .4byte gApprentices
 _081A1100: .4byte 0x082EA31C
 	thumb_func_end ApprenticeBufferString
 
@@ -3702,7 +3702,7 @@ _081A144E:
 	bl VarSet
 	b _081A14A0
 	.align 2, 0
-_081A1460: .4byte 0x085DC21C
+_081A1460: .4byte gApprentices
 _081A1464: .4byte 0x03005AF0
 _081A1468: .4byte gTowerMaleFacilityClasses
 _081A146C: .4byte gTowerMaleTrainerGfxIds
@@ -3778,7 +3778,7 @@ _081A14E2:
 	bl VarSet
 	b _081A1534
 	.align 2, 0
-_081A14F4: .4byte 0x085DC21C
+_081A14F4: .4byte gApprentices
 _081A14F8: .4byte 0x03005AF0
 _081A14FC: .4byte gTowerMaleFacilityClasses
 _081A1500: .4byte gTowerMaleTrainerGfxIds
