@@ -1,3 +1,35 @@
+	@ src/data/pokemon/species_info/gen_1_families.h:6068 gen_1_families_line_6068 (+1 aliases)
+	.globl sScriptMenuText_TrickHouse_Mechadoll_Oddish
+sScriptMenuText_TrickHouse_Mechadoll_Oddish: @ 0x0824C395
+	.string "ナゾノクサ{EOS}"
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_Oddish) > 0x6
+	.error "sScriptMenuText_TrickHouse_Mechadoll_Oddish may not grow beyond its original slot"
+	.endif
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_Oddish) < 0x6
+	.space 0x6 - (. - sScriptMenuText_TrickHouse_Mechadoll_Oddish)
+	.endif
+
+	@ src/data/pokemon/species_info/gen_3_families.h:958 gen_3_families_line_958 (+3 aliases)
+	.globl sScriptMenuText_TrickHouse_Mechadoll_Poochyena
+sScriptMenuText_TrickHouse_Mechadoll_Poochyena: @ 0x0824C39B
+	.string "ポチエナ{EOS}"
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_Poochyena) > 0x5
+	.error "sScriptMenuText_TrickHouse_Mechadoll_Poochyena may not grow beyond its original slot"
+	.endif
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_Poochyena) < 0x5
+	.space 0x5 - (. - sScriptMenuText_TrickHouse_Mechadoll_Poochyena)
+	.endif
+	@ src/data/pokemon/species_info/gen_3_families.h:2382 gen_3_families_line_2382 (+1 aliases)
+	.globl sScriptMenuText_TrickHouse_Mechadoll_Taillow
+sScriptMenuText_TrickHouse_Mechadoll_Taillow: @ 0x0824C3A0
+	.string "スバメ{EOS}"
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_Taillow) > 0x4
+	.error "sScriptMenuText_TrickHouse_Mechadoll_Taillow may not grow beyond its original slot"
+	.endif
+	.if (. - sScriptMenuText_TrickHouse_Mechadoll_Taillow) < 0x4
+	.space 0x4 - (. - sScriptMenuText_TrickHouse_Mechadoll_Taillow)
+	.endif
+
 	@ src/data/pokemon/species_info/gen_2_families.h:2319 gen_2_families_line_2319 (+1 aliases)
 	.globl sScriptMenuText_TrickHouse_Mechadoll_Azurill
 sScriptMenuText_TrickHouse_Mechadoll_Azurill: @ 0x0824C3A4
