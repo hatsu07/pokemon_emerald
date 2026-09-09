@@ -556,3 +556,72 @@ SlateportCity_BattleTentLobby_Text_ExplainMonRules: @ 0x0827589C
 	@ semantic recovery: script_data; byte-verified against linked ROM
 VerdanturfTown_BattleTentLobby_Text_RulesAreListed: @ 0x082758DA
 	.string "バトルテント　シダケ　かいじょうの\nルールが　かかれてる!{EOS}"
+	.include "data/text/modules/battle_frontier/battle_arena_read_which_heading_copy.inc"
+	@ data/text/battle_tent.inc:383 VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules
+	.globl VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules
+VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules: @ 0x08275908
+	.string "バトルテント シダケかいじょう では\nポケモンたちが じぶんで\lかんがえ たたかいます\pじゅんすいな やせいの ときとは ちがって\nひとと くらしている ポケモンは\lせいかくに よって どんな こうどうを\lするかが かわるのです{EOS}"
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules) > 0x73
+	.error "VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules may not grow beyond its original slot"
+	.endif
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules) < 0x73
+	.space 0x73 - (. - VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules)
+	.endif
+	@ data/text/battle_tent.inc:393 VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules
+	.globl VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules
+VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules: @ 0x0827597B
+	.string "とにかく こうげきが\nすきな せいかく\pじぶんの みを まもることが\nすきな せいかく\pあいてを こまらせたり\nかわったことが すきな せいかく\pポケモンは せいかくに よって\nすきで とくいな わざと\lきらいで にがてな わざが ちがいます{EOS}"
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules) > 0x7a
+	.error "VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules may not grow beyond its original slot"
+	.endif
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules) < 0x7a
+	.space 0x7a - (. - VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules)
+	.endif
+	@ data/text/battle_tent.inc:405 VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules
+	.globl VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules
+VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules: @ 0x082759F5
+	.string "あいてに むかって じぶんから\nちょくせつ ダメージを あたえる\lこうげきの わざ\pたたかいの じゅんびや キズついた からだの\nかいふくを する ぼうぎょの わざ\pあいての のうりょくを さげたり\nどくや まひに したり など\lすこし かわった ことを する わざ\pポケモンは すべての わざを\nおおきく 3つの しゅるいに わけて\lどんな わざを だすか かんがえて います{EOS}"
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules) > 0xbe
+	.error "VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules may not grow beyond its original slot"
+	.endif
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules) < 0xbe
+	.space 0xbe - (. - VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules)
+	.endif
+	@ data/text/battle_tent.inc:419 VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules
+	.globl VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_275AB3
+VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_275AB3: @ 0x08275AB3
+	.string "トレーナーの めいれいを うけて いない\nポケモンは うまく わざを\lだせない ことが あります\pポケモンは きらいな わざを\nつかうのは とくいでは ありません\pせいかくに あわない わざ ばかりを\nおぼえさせて いると たたかいで\lポケモンが じぶんの ちからを はっき\lできない ことが おおく なります{EOS}"
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_275AB3) > 0x9c
+	.error "VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_275AB3 may not grow beyond its original slot"
+	.endif
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_275AB3) < 0x9c
+	.space 0x9c - (. - VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules_Copy_Rom_275AB3)
+	.endif
+	@ data/text/battle_tent.inc:431 VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules
+	.globl VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_275B4F
+VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_275B4F: @ 0x08275B4F
+	.string "ポケモンの せいかくの なかには\nピンチに なることで もともとの\lせいかくとは ちがう タイプの\lわざを つかう ように\lなるものが あります\pピンチに なって すこし かわった\nこうどうを はじめた ポケモンには\lじゅうぶん ちゅうい しましょう{EOS}"
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_275B4F) > 0x7e
+	.error "VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_275B4F may not grow beyond its original slot"
+	.endif
+	.if (. - VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_275B4F) < 0x7e
+	.space 0x7e - (. - VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules_Copy_Rom_275B4F)
+	.endif
+	@ data/text/battle_tent.inc:441 BattleTentLobby_Text_ExplainLevelRules
+	@ Preserve exact byte length: semantic suffix text pointer.
+	.globl BattleTentLobby_Text_ExplainLevelRules
+BattleTentLobby_Text_ExplainLevelRules: @ 0x08275BCD
+	.string "バトルテントでは\nあなたの ポケモンの レベルに あわせて\lたいせんする トレーナーの ポケモンの\lレベルが かわります\pただし レベル30より ひくい レベルの\nポケモンを つれた トレーナーが\lとうじょう することは ありません{EOS}"
+	.if (. - BattleTentLobby_Text_ExplainLevelRules) != 0x75
+	.error "BattleTentLobby_Text_ExplainLevelRules must retain its original byte length"
+	.endif
+	@ data/text/battle_tent.inc:374 VerdanturfTown_BattleTentLobby_Text_RulesAreListed2 (+1 aliases)
+	.globl VerdanturfTown_BattleTentLobby_Text_RulesAreListed2
+VerdanturfTown_BattleTentLobby_Text_RulesAreListed2: @ 0x08275C42
+	.string "バトルテント シダケかいじょうの\nルールが かかれている!{EOS}"
+	.if (. - VerdanturfTown_BattleTentLobby_Text_RulesAreListed2) > 0x1e
+	.error "VerdanturfTown_BattleTentLobby_Text_RulesAreListed2 may not grow beyond its original slot"
+	.endif
+	.if (. - VerdanturfTown_BattleTentLobby_Text_RulesAreListed2) < 0x1e
+	.space 0x1e - (. - VerdanturfTown_BattleTentLobby_Text_RulesAreListed2)
+	.endif
