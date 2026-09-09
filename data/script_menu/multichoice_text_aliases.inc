@@ -61,8 +61,6 @@
 @ sScriptMenuText_DeepSeaTooth -> 0x085CAB69
 @ sScriptMenuText_Dewford -> 0x085CAA0B
 @ sScriptMenuText_Dissatisfied -> 0x085CAB65
-@ sScriptMenuText_DodrioBerryPicking -> 0x085CAE80
-.set sScriptMenuText_DodrioBerryPicking, gText_Rom_5CAE7B + 0x5
 @ sScriptMenuText_DontRemember -> 0x085CB1B1
 @ sScriptMenuText_DoubleBattle -> 0x085CAAEC
 @ sScriptMenuText_E_Mode -> 0x085CAD9C
@@ -149,8 +147,6 @@
 @ sScriptMenuText_Par -> 0x085CAAAD
 .set sScriptMenuText_Par, sScriptMenuText_Acro + 0x7
 @ sScriptMenuText_Petalburg -> 0x085CA9FB
-@ sScriptMenuText_PokemonJump -> 0x085CAE74
-.set sScriptMenuText_PokemonJump, gText_Rom_5CAE6F + 0x5
 @ sScriptMenuText_PokemonMoves -> 0x085CAF7F
 @ sScriptMenuText_PokemonNature -> 0x085CAF75
 @ sScriptMenuText_PokemonOrder -> 0x085CAFDA

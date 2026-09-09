@@ -11,6 +11,10 @@ gText_Rom_5CAE6F: @ 0x085CAE6F
 	.if (. - gText_Rom_5CAE6F) < 0x5
 	.space 0x5 - (. - gText_Rom_5CAE6F)
 	.endif
-	@ analyzed canonical ROM range 0x085CAE74-0x085CAE7A
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x70, 0x66, 0x9F, 0x59, 0x73, 0x7E, 0x44
+@ Proven resegmentation of Pokemon Jump text 0x085CAE74-0x085CAE7F
+.globl sScriptMenuText_PokemonJump
+sScriptMenuText_PokemonJump: @ 0x085CAE74
+.byte 0x70, 0x66, 0x9F, 0x59, 0x73, 0x7E, 0x44, 0x8D, 0x84, 0x7E, 0x9D, 0xFF
+.if (. - sScriptMenuText_PokemonJump) != 0xC
+.error "sScriptMenuText_PokemonJump must retain its proven 0xC-byte text span"
+.endif
