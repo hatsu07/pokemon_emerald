@@ -164,17 +164,17 @@ gBerryTagScreenData_085CD133: @ 0x085CD133
 	.byte 0x12, 0x03, 0x0C, 0x2E, 0x59, 0xAE, 0x98, 0x79, 0x2D, 0x00, 0x17, 0x06, 0x15, 0x02, 0x44, 0x00
 	.byte 0x08, 0x41, 0x0B, 0x02, 0xFE, 0x44, 0x2E, 0x3A, 0x2E, 0x2D, 0x00, 0x07, 0x27, 0x15, 0x02, 0x44
 	.byte 0x00, 0x08, 0x41, 0x0B, 0x02, 0xFF
-	.globl gText_Rom_5CD159
+	.globl gText_EventLoadSuccess
 .elseif .L__inc_fragment_select_53efa54ccaca == 4
 	@ asm/berry_tag_screen.s:1746 GetEventLoadMessage
-	.globl gText_Rom_5CD159
-gText_Rom_5CD159: @ 0x085CD159
+	.globl gText_EventLoadSuccess
+gText_EventLoadSuccess: @ 0x085CD159
 	.string "できごとの　よみこみが\nせいじょうに　しゅうりょう　しました{EOS}"
-	.if (. - gText_Rom_5CD159) > 0x1f
-	.error "gText_Rom_5CD159 may not grow beyond its original slot"
+	.if (. - gText_EventLoadSuccess) > 0x1f
+	.error "gText_EventLoadSuccess may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CD159) < 0x1f
-	.space 0x1f - (. - gText_Rom_5CD159)
+	.if (. - gText_EventLoadSuccess) < 0x1f
+	.space 0x1f - (. - gText_EventLoadSuccess)
 	.endif
 
 	.globl gText_MysteryEventCannotConnect
@@ -187,11 +187,11 @@ gText_MysteryEventCannotConnect: @ 0x085CD178
 
 	@ asm/berry_tag_screen.s:1756 GetEventLoadMessage
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CD19F
-gText_Rom_5CD19F: @ 0x085CD19F
+	.globl gText_EventLoadError
+gText_EventLoadError: @ 0x085CD19F
 	.string "エラーがはっせいしました\nしゅうりょうします{EOS}"
-	.if (. - gText_Rom_5CD19F) != 0x17
-	.error "gText_Rom_5CD19F must retain its original byte length"
+	.if (. - gText_EventLoadError) != 0x17
+	.error "gText_EventLoadError must retain its original byte length"
 	.endif
 .elseif .L__inc_fragment_select_53efa54ccaca == 5
 	@ pret/pokeemerald-jp direct xref for 0x08D9C3E4: berry_tag_screen.s: LoadBerryTagGfx

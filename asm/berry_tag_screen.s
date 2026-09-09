@@ -1762,8 +1762,8 @@ _0817891E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08178928: .4byte gText_Rom_5CD159
-_0817892C: .4byte gText_Rom_5CD19F
+_08178928: .4byte gText_EventLoadSuccess
+_0817892C: .4byte gText_EventLoadError
 	thumb_func_end GetEventLoadMessage
 
 	thumb_func_start CB2_MysteryEventMenu
