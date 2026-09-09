@@ -18,7 +18,6 @@ sEasyChatScreenTemplates:
 	@ Keyboard rows are JP-localized; keep neutral JP row names rather than US alphabet names.
 	@ These .set directives emit no ROM bytes.
 	.set gText_CombineSixWordsOrPhrases, gText_AndMakeYourProfile + 0xE
-	.set gText_AndMakeAMessage, gText_Rom_5CB88E + 0xD
 	.set gText_EasyChatKeyboard_JPRow0, gText_Questionnaire + 0x6
 	.set gText_EasyChatKeyboard_JPRow1, gText_Questionnaire + 0x18
 	.set gText_EasyChatKeyboard_JPRow2, gText_Questionnaire + 0x28

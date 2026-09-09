@@ -8,5 +8,10 @@ gText_Rom_5CB88E: @ 0x085CB88E
 	.if (. - gText_Rom_5CB88E) < 0xd
 	.space 0xd - (. - gText_Rom_5CB88E)
 	.endif
-	@ Decoded text from ROM range: offset=0x5CB89B, size=0x16
-	.string "7もじの　ことばは　1ぎょうに　2つまで！{EOS}"
+@ Proven direct Easy Chat text 0x085CB89B-0x085CB8B0.
+.globl gText_AndMakeAMessage
+gText_AndMakeAMessage: @ 0x085CB89B
+.string "7もじの　ことばは　1ぎょうに　2つまで！{EOS}"
+.if (. - gText_AndMakeAMessage) != 0x16
+.error "gText_AndMakeAMessage must retain its proven 0x16-byte span"
+.endif
