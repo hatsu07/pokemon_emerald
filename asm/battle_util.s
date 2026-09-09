@@ -7255,11 +7255,11 @@ _08042A64:
 	bl _08044010
 	.align 2, 0
 _08042A9C: .4byte 0x02022C0C
-_08042AA0: .4byte 0x085ABC54
-_08042AA4: .4byte 0x085ABC50
-_08042AA8: .4byte 0x085ABC5B
-_08042AAC: .4byte 0x085ABC57
-_08042AB0: .4byte 0x085ABC5E
+_08042AA0: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
+_08042AA4: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
+_08042AA8: .4byte gBattleDebugStatusTextJP_Paralysis_5ABC5B
+_08042AAC: .4byte gBattleDebugStatusTextJP_Burn_5ABC57
+_08042AB0: .4byte gBattleDebugStatusTextJP_Freeze_5ABC5E
 _08042AB4: .4byte 0xF7FFFFFF
 _08042AB8: .4byte 0x02024118
 _08042ABC: .4byte 0x02023D08
@@ -8579,7 +8579,7 @@ _080436AA:
 	.align 2, 0
 _080436B0: .4byte 0x00000F88
 _080436B4: .4byte 0x02022C0C
-_080436B8: .4byte 0x085ABC54
+_080436B8: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _080436BC:
 	movs r0, #0x58
 	mov r1, sl
@@ -8603,7 +8603,7 @@ _080436D6:
 	b _080437DC
 	.align 2, 0
 _080436E4: .4byte 0x02022C0C
-_080436E8: .4byte 0x085ABC62
+_080436E8: .4byte gBattleDebugStatusTextJP_Confusion_5ABC62
 _080436EC:
 	movs r0, #0x58
 	mov r3, sl
@@ -8622,7 +8622,7 @@ _080436EC:
 	b _0804379C
 	.align 2, 0
 _0804370C: .4byte 0x02022C0C
-_08043710: .4byte 0x085ABC5B
+_08043710: .4byte gBattleDebugStatusTextJP_Paralysis_5ABC5B
 .LAbilityBattleEffects_Case8_65:
 	movs r0, #0x58
 	mov r3, sl
@@ -8650,7 +8650,7 @@ _08043710: .4byte 0x085ABC5B
 	.align 2, 0
 _08043744: .4byte 0xF7FFFFFF
 _08043748: .4byte 0x02022C0C
-_0804374C: .4byte 0x085ABC50
+_0804374C: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
 .LAbilityBattleEffects_Case34:
 	movs r0, #0x58
 	mov r1, sl
@@ -8672,7 +8672,7 @@ _0804374C: .4byte 0x085ABC50
 	b _080437DC
 	.align 2, 0
 _08043778: .4byte 0x02022C0C
-_0804377C: .4byte 0x085ABC57
+_0804377C: .4byte gBattleDebugStatusTextJP_Burn_5ABC57
 .LAbilityBattleEffects_Case33:
 	movs r0, #0x58
 	mov r3, sl
@@ -8695,7 +8695,7 @@ _0804379C:
 	b _080437DC
 	.align 2, 0
 _080437A8: .4byte 0x02022C0C
-_080437AC: .4byte 0x085ABC5E
+_080437AC: .4byte gBattleDebugStatusTextJP_Freeze_5ABC5E
 _080437B0:
 	movs r0, #0x58
 	mov r1, sl
@@ -8730,7 +8730,7 @@ _080437DC:
 	b _0804383C
 	.align 2, 0
 _080437EC: .4byte 0x02022C0C
-_080437F0: .4byte 0x085ABC67
+_080437F0: .4byte gBattleDebugStatusTextJP_Infatuation_5ABC67
 _080437F4:
 	mov r0, sb
 	cmp r0, #3
@@ -11422,13 +11422,13 @@ _08044D72:
 	b _08044DA8
 	.align 2, 0
 _08044D80: .4byte 0x02022C0C
-_08044D84: .4byte 0x085ABC54
+_08044D84: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _08044D88: .4byte 0xF7FFFFFF
-_08044D8C: .4byte 0x085ABC50
-_08044D90: .4byte 0x085ABC5B
-_08044D94: .4byte 0x085ABC57
-_08044D98: .4byte 0x085ABC5E
-_08044D9C: .4byte 0x085ABC62
+_08044D8C: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
+_08044D90: .4byte gBattleDebugStatusTextJP_Paralysis_5ABC5B
+_08044D94: .4byte gBattleDebugStatusTextJP_Burn_5ABC57
+_08044D98: .4byte gBattleDebugStatusTextJP_Freeze_5ABC5E
+_08044D9C: .4byte gBattleDebugStatusTextJP_Confusion_5ABC62
 _08044DA0: .4byte 0x02023FD6
 _08044DA4:
 	ldr r1, _08044DD4
@@ -11509,7 +11509,7 @@ _08044E1E:
 	.align 2, 0
 _08044E3C: .4byte 0xFFF0FFFF
 _08044E40: .4byte 0x02022C0C
-_08044E44: .4byte 0x085ABC67
+_08044E44: .4byte gBattleDebugStatusTextJP_Infatuation_5ABC67
 _08044E48: .4byte 0x08289D1C
 _08044E4C: .4byte 0x02023FD6
 _08044E50: .4byte 0x02024118
@@ -11852,7 +11852,7 @@ _08045120:
 _08045144: .4byte 0x02023D28
 _08045148: .4byte 0xFFF0FFFF
 _0804514C: .4byte 0x02022C0C
-_08045150: .4byte 0x085ABC67
+_08045150: .4byte gBattleDebugStatusTextJP_Infatuation_5ABC67
 _08045154: .4byte 0x02023FD6
 _08045158: .4byte 0x02023EB8
 _0804515C: .4byte 0x08289D22
@@ -11959,13 +11959,13 @@ _0804521C:
 	.align 2, 0
 _08045224: .4byte 0x02023D28
 _08045228: .4byte 0x02022C0C
-_0804522C: .4byte 0x085ABC54
+_0804522C: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _08045230: .4byte 0xF7FFFFFF
-_08045234: .4byte 0x085ABC50
-_08045238: .4byte 0x085ABC5B
-_0804523C: .4byte 0x085ABC57
-_08045240: .4byte 0x085ABC5E
-_08045244: .4byte 0x085ABC62
+_08045234: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
+_08045238: .4byte gBattleDebugStatusTextJP_Paralysis_5ABC5B
+_0804523C: .4byte gBattleDebugStatusTextJP_Burn_5ABC57
+_08045240: .4byte gBattleDebugStatusTextJP_Freeze_5ABC5E
+_08045244: .4byte gBattleDebugStatusTextJP_Confusion_5ABC62
 _08045248: .4byte 0x02023FD6
 _0804524C: .4byte 0x02023EB8
 _08045250: .4byte 0x08289D22
