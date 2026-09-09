@@ -9,7 +9,7 @@ gEasyChatGroups: @ 0x08578D14
 	.4byte sEasyChatJapaneseWordIdTable
 	.2byte 202, 202 @ numWords, numEnabledWords
 	@ EC_GROUP_TRAINER: wordData=gEasyChatGroup_Trainer (NUMERIC_POINTER_PRESERVED)
-	.4byte gText_Rom_57479A + 0x6
+	.4byte gEasyChatGroup_Trainer
 	.2byte 27, 21 @ numWords, numEnabledWords
 	@ EC_GROUP_STATUS: wordData=gEasyChatGroup_Status (NUMERIC_POINTER_PRESERVED)
 	.4byte gAbilityTextJP_SHIELD_DUST + 0x6
