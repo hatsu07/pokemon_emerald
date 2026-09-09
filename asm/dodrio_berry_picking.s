@@ -6849,7 +6849,7 @@ _08027ADE:
 	bx r0
 	.align 2, 0
 _08027AEC: .4byte 0x0202294C
-_08027AF0: .4byte 0x082CB41C
+_08027AF0: .4byte sDodrioBerryPickingDebugPlayerNames
 _08027AF4: .4byte 0x020226A8
 _08027AF8: .4byte sDodrioBerryPickingDebugBerryResults
 	thumb_func_end Debug_SetPlayerNamesAndResults

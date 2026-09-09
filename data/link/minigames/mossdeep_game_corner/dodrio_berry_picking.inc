@@ -215,14 +215,15 @@ sDodrioBerryPickingDebugBerryResults: @ 0x082CB3DC
 	.2byte 9999, 0, 9999, 0
 	.2byte 9999, 9999, 60, 0
 	.2byte 9999, 9999, 9999, 0
-	.globl gText_Rom_2CB404
-gText_Rom_2CB404: @ 0x082CB404
+	@ canonical pret/pokeemerald: sJPText_Vowels (debug player-name seed text)
+	.globl sDodrioBerryPickingJPTextVowels
+sDodrioBerryPickingJPTextVowels: @ 0x082CB404
 	.string "あいうえおかき{EOS}"
-	.if (. - gText_Rom_2CB404) > 0x8
-	.error "gText_Rom_2CB404 may not grow beyond its original slot"
+	.if (. - sDodrioBerryPickingJPTextVowels) > 0x8
+	.error "sDodrioBerryPickingJPTextVowels may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2CB404) < 0x8
-	.space 0x8 - (. - gText_Rom_2CB404)
+	.if (. - sDodrioBerryPickingJPTextVowels) < 0x8
+	.space 0x8 - (. - sDodrioBerryPickingJPTextVowels)
 	.endif
 
 	@ src/dodrio_berry_picking.c:3065 sText_Letters
@@ -246,9 +247,12 @@ sText_Digits: @ 0x082CB414
 	.if (. - sText_Digits) < 0x8
 	.space 0x8 - (. - sText_Digits)
 	.endif
-	.4byte gText_Rom_2CB404
-	.4byte gText_Rom_2CB404
-	.4byte gText_Rom_2CB404
+	@ canonical pret/pokeemerald: sDebug_PlayerNames; consumed by Debug_SetPlayerNamesAndResults
+	.globl sDodrioBerryPickingDebugPlayerNames
+sDodrioBerryPickingDebugPlayerNames: @ 0x082CB41C
+	.4byte sDodrioBerryPickingJPTextVowels
+	.4byte sDodrioBerryPickingJPTextVowels
+	.4byte sDodrioBerryPickingJPTextVowels
 	.4byte sText_Letters
 	.4byte sText_Digits
 	@ pret/pokeemerald-jp direct xref for 0x082CB430: dodrio_berry_picking.s: InitBgs
