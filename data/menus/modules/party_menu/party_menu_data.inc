@@ -445,10 +445,10 @@ sSpriteTemplate_085E18C0: @ 0x085E18C0
 	.4byte SECRET_BASE_METATILE_POWDER_SNOW_MAT_1
 	.4byte gPokemonSummaryScreenData_085CA388
 	.4byte gText_Rom_5CA36F
-	.4byte gText_Rom_5CA374
-	.4byte gText_Rom_5CA379
-	.4byte gText_Rom_5CA37E
-	.4byte gText_Rom_5CA383
+	.4byte gBattleDebugStatTextJP_Defense_5CA374
+	.4byte gBattleDebugStatTextJP_SpAttack_5CA379
+	.4byte gBattleDebugStatTextJP_SpDefense_5CA37E
+	.4byte gBattleDebugStatTextJP_Speed_5CA383
 	@ pret/pokeemerald-jp direct xref for 0x085E18F8: party_menu.s: IsMoveHm, ItemIdToBattleMoveId
 	.globl gPartyMenuData_085E18F8
 gPartyMenuData_085E18F8: @ 0x085E18F8

@@ -11,51 +11,51 @@ gText_Rom_5ABC0C: @ 0x085ABC0C
 	.endif
 
 	@ src/battle_debug.c:338 battle_debug_line_338 (+4 aliases)
-	.globl gText_Rom_5ABC11
-gText_Rom_5ABC11: @ 0x085ABC11
+	.globl gBattleDebugStatTextJP_Defense_5ABC11
+gBattleDebugStatTextJP_Defense_5ABC11: @ 0x085ABC11
 	.string "ぼうぎょ{EOS}"
-	.if (. - gText_Rom_5ABC11) > 0x5
-	.error "gText_Rom_5ABC11 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_Defense_5ABC11) > 0x5
+	.error "gBattleDebugStatTextJP_Defense_5ABC11 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC11) < 0x5
-	.space 0x5 - (. - gText_Rom_5ABC11)
+	.if (. - gBattleDebugStatTextJP_Defense_5ABC11) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_Defense_5ABC11)
 	.endif
 
 	@ src/battle_debug.c:340 battle_debug_line_340 (+5 aliases)
-	.globl gText_Rom_5ABC16
-gText_Rom_5ABC16: @ 0x085ABC16
+	.globl gBattleDebugStatTextJP_SpAttack_5ABC16
+gBattleDebugStatTextJP_SpAttack_5ABC16: @ 0x085ABC16
 	.string "とくこう{EOS}"
-	.if (. - gText_Rom_5ABC16) > 0x5
-	.error "gText_Rom_5ABC16 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_SpAttack_5ABC16) > 0x5
+	.error "gBattleDebugStatTextJP_SpAttack_5ABC16 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC16) < 0x5
-	.space 0x5 - (. - gText_Rom_5ABC16)
+	.if (. - gBattleDebugStatTextJP_SpAttack_5ABC16) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_SpAttack_5ABC16)
 	.endif
 
 	@ src/battle_debug.c:341 battle_debug_line_341 (+5 aliases)
-	.globl gText_Rom_5ABC1B
-gText_Rom_5ABC1B: @ 0x085ABC1B
+	.globl gBattleDebugStatTextJP_SpDefense_5ABC1B
+gBattleDebugStatTextJP_SpDefense_5ABC1B: @ 0x085ABC1B
 	.string "とくぼう{EOS}"
-	.if (. - gText_Rom_5ABC1B) > 0x5
-	.error "gText_Rom_5ABC1B may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_SpDefense_5ABC1B) > 0x5
+	.error "gBattleDebugStatTextJP_SpDefense_5ABC1B may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC1B) < 0x5
-	.space 0x5 - (. - gText_Rom_5ABC1B)
+	.if (. - gBattleDebugStatTextJP_SpDefense_5ABC1B) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_SpDefense_5ABC1B)
 	.endif
 	@ analyzed canonical ROM range 0x085ABC20-0x085ABC37
 sSpriteTemplate_085ABC20: @ 0x085ABC20
-	rodata_sprite_template 0xBC07, 0x085A, gText_Rom_5ABC16, gText_Rom_5ABC0C, gText_Rom_5ABC1B, gText_Rom_5ABC11, gText_Rom_5AB06D
+	rodata_sprite_template 0xBC07, 0x085A, gBattleDebugStatTextJP_SpAttack_5ABC16, gText_Rom_5ABC0C, gBattleDebugStatTextJP_SpDefense_5ABC1B, gBattleDebugStatTextJP_Defense_5ABC11, gText_Rom_5AB06D
 .elseif .L__inc_fragment_select_54a0826dc30b == 2
 
 	@ src/battle_debug.c:346 battle_debug_line_346 (+3 aliases)
-	.globl gText_Rom_5ABC50
-gText_Rom_5ABC50: @ 0x085ABC50
+	.globl gBattleDebugStatusTextJP_Sleep_5ABC50
+gBattleDebugStatusTextJP_Sleep_5ABC50: @ 0x085ABC50
 	.string "ねむり{EOS}"
-	.if (. - gText_Rom_5ABC50) > 0x4
-	.error "gText_Rom_5ABC50 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatusTextJP_Sleep_5ABC50) > 0x4
+	.error "gBattleDebugStatusTextJP_Sleep_5ABC50 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC50) < 0x4
-	.space 0x4 - (. - gText_Rom_5ABC50)
+	.if (. - gBattleDebugStatusTextJP_Sleep_5ABC50) < 0x4
+	.space 0x4 - (. - gBattleDebugStatusTextJP_Sleep_5ABC50)
 	.endif
 
 	@ asm/battle_util.s:7195 AbilityBattleEffects
@@ -70,14 +70,14 @@ gText_Rom_5ABC54: @ 0x085ABC54
 	.endif
 
 	@ src/battle_debug.c:348 battle_debug_line_348 (+3 aliases)
-	.globl gText_Rom_5ABC57
-gText_Rom_5ABC57: @ 0x085ABC57
+	.globl gBattleDebugStatusTextJP_Burn_5ABC57
+gBattleDebugStatusTextJP_Burn_5ABC57: @ 0x085ABC57
 	.string "やけど{EOS}"
-	.if (. - gText_Rom_5ABC57) > 0x4
-	.error "gText_Rom_5ABC57 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatusTextJP_Burn_5ABC57) > 0x4
+	.error "gBattleDebugStatusTextJP_Burn_5ABC57 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC57) < 0x4
-	.space 0x4 - (. - gText_Rom_5ABC57)
+	.if (. - gBattleDebugStatusTextJP_Burn_5ABC57) < 0x4
+	.space 0x4 - (. - gBattleDebugStatusTextJP_Burn_5ABC57)
 	.endif
 
 	@ asm/battle_util.s:7213 AbilityBattleEffects
@@ -92,14 +92,14 @@ gText_Rom_5ABC5B: @ 0x085ABC5B
 	.endif
 
 	@ src/battle_debug.c:349 battle_debug_line_349 (+5 aliases)
-	.globl gText_Rom_5ABC5E
-gText_Rom_5ABC5E: @ 0x085ABC5E
+	.globl gBattleDebugStatusTextJP_Freeze_5ABC5E
+gBattleDebugStatusTextJP_Freeze_5ABC5E: @ 0x085ABC5E
 	.string "こおり{EOS}"
-	.if (. - gText_Rom_5ABC5E) > 0x4
-	.error "gText_Rom_5ABC5E may not grow beyond its original slot"
+	.if (. - gBattleDebugStatusTextJP_Freeze_5ABC5E) > 0x4
+	.error "gBattleDebugStatusTextJP_Freeze_5ABC5E may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC5E) < 0x4
-	.space 0x4 - (. - gText_Rom_5ABC5E)
+	.if (. - gBattleDebugStatusTextJP_Freeze_5ABC5E) < 0x4
+	.space 0x4 - (. - gBattleDebugStatusTextJP_Freeze_5ABC5E)
 	.endif
 
 	@ src/battle_debug.c:358 battle_debug_line_358 (+2 aliases)
@@ -135,25 +135,25 @@ sText_HP: @ 0x085C9AE7
 	.endif
 
 	@ src/battle_debug.c:340 battle_debug_line_340 (+5 aliases)
-	.globl gText_Rom_5C9AED
-gText_Rom_5C9AED: @ 0x085C9AED
+	.globl gBattleDebugStatTextJP_SpAttack_5C9AED
+gBattleDebugStatTextJP_SpAttack_5C9AED: @ 0x085C9AED
 	.string "とくこう{EOS}"
-	.if (. - gText_Rom_5C9AED) > 0x5
-	.error "gText_Rom_5C9AED may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_SpAttack_5C9AED) > 0x5
+	.error "gBattleDebugStatTextJP_SpAttack_5C9AED may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9AED) < 0x5
-	.space 0x5 - (. - gText_Rom_5C9AED)
+	.if (. - gBattleDebugStatTextJP_SpAttack_5C9AED) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_SpAttack_5C9AED)
 	.endif
 
 	@ src/battle_debug.c:341 battle_debug_line_341 (+5 aliases)
-	.globl gText_Rom_5C9AF2
-gText_Rom_5C9AF2: @ 0x085C9AF2
+	.globl gBattleDebugStatTextJP_SpDefense_5C9AF2
+gBattleDebugStatTextJP_SpDefense_5C9AF2: @ 0x085C9AF2
 	.string "とくぼう{EOS}"
-	.if (. - gText_Rom_5C9AF2) > 0x5
-	.error "gText_Rom_5C9AF2 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_SpDefense_5C9AF2) > 0x5
+	.error "gBattleDebugStatTextJP_SpDefense_5C9AF2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9AF2) < 0x5
-	.space 0x5 - (. - gText_Rom_5C9AF2)
+	.if (. - gBattleDebugStatTextJP_SpDefense_5C9AF2) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_SpDefense_5C9AF2)
 	.endif
 .elseif .L__inc_fragment_select_54a0826dc30b == 4
 	@ src/strings.c:367 gText_Register
@@ -179,47 +179,47 @@ gText_Rom_5CA36F: @ 0x085CA36F
 	.endif
 
 	@ src/battle_debug.c:338 battle_debug_line_338 (+4 aliases)
-	.globl gText_Rom_5CA374
-gText_Rom_5CA374: @ 0x085CA374
+	.globl gBattleDebugStatTextJP_Defense_5CA374
+gBattleDebugStatTextJP_Defense_5CA374: @ 0x085CA374
 	.string "ぼうぎょ{EOS}"
-	.if (. - gText_Rom_5CA374) > 0x5
-	.error "gText_Rom_5CA374 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_Defense_5CA374) > 0x5
+	.error "gBattleDebugStatTextJP_Defense_5CA374 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA374) < 0x5
-	.space 0x5 - (. - gText_Rom_5CA374)
+	.if (. - gBattleDebugStatTextJP_Defense_5CA374) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_Defense_5CA374)
 	.endif
 
 	@ src/battle_debug.c:340 battle_debug_line_340 (+5 aliases)
-	.globl gText_Rom_5CA379
-gText_Rom_5CA379: @ 0x085CA379
+	.globl gBattleDebugStatTextJP_SpAttack_5CA379
+gBattleDebugStatTextJP_SpAttack_5CA379: @ 0x085CA379
 	.string "とくこう{EOS}"
-	.if (. - gText_Rom_5CA379) > 0x5
-	.error "gText_Rom_5CA379 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_SpAttack_5CA379) > 0x5
+	.error "gBattleDebugStatTextJP_SpAttack_5CA379 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA379) < 0x5
-	.space 0x5 - (. - gText_Rom_5CA379)
+	.if (. - gBattleDebugStatTextJP_SpAttack_5CA379) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_SpAttack_5CA379)
 	.endif
 
 	@ src/battle_debug.c:341 battle_debug_line_341 (+5 aliases)
-	.globl gText_Rom_5CA37E
-gText_Rom_5CA37E: @ 0x085CA37E
+	.globl gBattleDebugStatTextJP_SpDefense_5CA37E
+gBattleDebugStatTextJP_SpDefense_5CA37E: @ 0x085CA37E
 	.string "とくぼう{EOS}"
-	.if (. - gText_Rom_5CA37E) > 0x5
-	.error "gText_Rom_5CA37E may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_SpDefense_5CA37E) > 0x5
+	.error "gBattleDebugStatTextJP_SpDefense_5CA37E may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA37E) < 0x5
-	.space 0x5 - (. - gText_Rom_5CA37E)
+	.if (. - gBattleDebugStatTextJP_SpDefense_5CA37E) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_SpDefense_5CA37E)
 	.endif
 
 	@ src/battle_debug.c:339 battle_debug_line_339 (+4 aliases)
-	.globl gText_Rom_5CA383
-gText_Rom_5CA383: @ 0x085CA383
+	.globl gBattleDebugStatTextJP_Speed_5CA383
+gBattleDebugStatTextJP_Speed_5CA383: @ 0x085CA383
 	.string "すばやさ{EOS}"
-	.if (. - gText_Rom_5CA383) > 0x5
-	.error "gText_Rom_5CA383 may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_Speed_5CA383) > 0x5
+	.error "gBattleDebugStatTextJP_Speed_5CA383 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA383) < 0x5
-	.space 0x5 - (. - gText_Rom_5CA383)
+	.if (. - gBattleDebugStatTextJP_Speed_5CA383) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_Speed_5CA383)
 	.endif
 .elseif .L__inc_fragment_select_54a0826dc30b == 5
 	@ src/battle_debug.c:346 battle_debug_line_346 (+3 aliases)
