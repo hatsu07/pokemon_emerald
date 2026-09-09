@@ -1092,3 +1092,128 @@ PetalburgCity_PokemonCenter_1F_EventScript_KeepCurrentProfile: @ 0x082573D3
 	release
 	end
 	.byte 0x03
+	@ field-script:0x25729D ProfileMan_Text_CollectTrainerProfiles
+	.globl ProfileMan_Text_CollectTrainerProfiles
+ProfileMan_Text_CollectTrainerProfiles: @ 0x082573DE
+	.string "こんにちは\nえがおの　すてきな　トレーナーさん！\pぼくは　ポケモントレーナーさん　たちの\nプロフィールを　あつめるのが\lしゅみ　なんだけど……"
+	.byte EOS
+	.if (. - ProfileMan_Text_CollectTrainerProfiles) > 0x48
+	.error "ProfileMan_Text_CollectTrainerProfiles may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_CollectTrainerProfiles) < 0x48
+	.space 0x48 - (. - ProfileMan_Text_CollectTrainerProfiles)
+	.endif
+	@ field-script:0x2572AB ProfileMan_Text_MayISeeYourProfile
+	.globl ProfileMan_Text_MayISeeYourProfile
+ProfileMan_Text_MayISeeYourProfile: @ 0x08257426
+	.string "どうかな？　きみの　プロフィール\nぼくに　おしえて　もらえないかな？"
+	.byte EOS
+	.if (. - ProfileMan_Text_MayISeeYourProfile) > 0x23
+	.error "ProfileMan_Text_MayISeeYourProfile may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_MayISeeYourProfile) < 0x23
+	.space 0x23 - (. - ProfileMan_Text_MayISeeYourProfile)
+	.endif
+	@ field-script:0x2572EA ProfileMan_Text_EasyChatExplanation
+	.globl ProfileMan_Text_EasyChatExplanation
+ProfileMan_Text_EasyChatExplanation: @ 0x08257449
+	.string "プロフィールは　すきな　ことばを\n4つ　くみあわせて　つくるんだよ！\pこれから　ぼくが\nてきとうな　4つの　ことばで　つくった\lプロフィールを　みせるから\pきみは　その　ことばを\nすきなものに　いれかえて\lきみだけの　プロフィールに　してね！\pえらべる　ことばは\nすごく　たくさん　あるから\lグループに　わかれて　いるんだ\lポケモン　とか　せいかつ　とか　しゅみ…\lという　ぐあいにね！\pだから　まずは\nグループを　えらんで……\lそのあとに　えらんだ　グループの\lことばが　いくつも　でてくるから\lそこから　すきな　ことばを\lみつけてね！"
+	.byte EOS
+	.if (. - ProfileMan_Text_EasyChatExplanation) > 0x10e
+	.error "ProfileMan_Text_EasyChatExplanation may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_EasyChatExplanation) < 0x10e
+	.space 0x10e - (. - ProfileMan_Text_EasyChatExplanation)
+	.endif
+	@ field-script:0x2572F8 ProfileMan_Text_LetsSeeItThen
+	.globl ProfileMan_Text_LetsSeeItThen
+ProfileMan_Text_LetsSeeItThen: @ 0x08257557
+	.string "やった！　ありがとう！\nじゃ　さっそく　きかせてよ！"
+	.byte EOS
+	.if (. - ProfileMan_Text_LetsSeeItThen) > 0x1b
+	.error "ProfileMan_Text_LetsSeeItThen may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_LetsSeeItThen) < 0x1b
+	.space 0x1b - (. - ProfileMan_Text_LetsSeeItThen)
+	.endif
+	@ field-script:0x257344 ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile
+	.globl ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile
+ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile: @ 0x08257572
+	.string "そんなあ……\pきみの　プロフィールは　さぞかし\nすてきだと　おもうんだけど　なぁ……"
+	.byte EOS
+	.if (. - ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile) > 0x2b
+	.error "ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile) < 0x2b
+	.space 0x2b - (. - ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile)
+	.endif
+	@ field-script:0x257324 ProfileMan_Text_NotIntoItRightNow
+	.globl ProfileMan_Text_NotIntoItRightNow
+ProfileMan_Text_NotIntoItRightNow: @ 0x0825759D
+	.string "あれ？　いまは　きが　のらないんだね？\pだったら　いつでも　いいよ！"
+	.byte EOS
+	.if (. - ProfileMan_Text_NotIntoItRightNow) > 0x23
+	.error "ProfileMan_Text_NotIntoItRightNow may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_NotIntoItRightNow) < 0x23
+	.space 0x23 - (. - ProfileMan_Text_NotIntoItRightNow)
+	.endif
+	@ field-script:0x25734E ProfileMan_Text_YouHaveWonderfulSmile
+	.globl ProfileMan_Text_YouHaveWonderfulSmile
+ProfileMan_Text_YouHaveWonderfulSmile: @ 0x082575C0
+	.string "こんにちは\nえがおの　すてきな　トレーナーさん！"
+	.byte EOS
+	.if (. - ProfileMan_Text_YouHaveWonderfulSmile) > 0x19
+	.error "ProfileMan_Text_YouHaveWonderfulSmile may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_YouHaveWonderfulSmile) < 0x19
+	.space 0x19 - (. - ProfileMan_Text_YouHaveWonderfulSmile)
+	.endif
+	@ field-script:0x25735C ProfileMan_Text_MayISeeYourNewProfile
+	.globl ProfileMan_Text_MayISeeYourNewProfile
+ProfileMan_Text_MayISeeYourNewProfile: @ 0x082575D9
+	.string "きみの　あたらしい　プロフィールを\nおしえて　くれるのかな？"
+	.byte EOS
+	.if (. - ProfileMan_Text_MayISeeYourNewProfile) > 0x1f
+	.error "ProfileMan_Text_MayISeeYourNewProfile may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_MayISeeYourNewProfile) < 0x1f
+	.space 0x1f - (. - ProfileMan_Text_MayISeeYourNewProfile)
+	.endif
+	@ field-script:0x2573A9 ProfileMan_Text_EvenBetterThanLastProfile
+	.globl ProfileMan_Text_EvenBetterThanLastProfile
+ProfileMan_Text_EvenBetterThanLastProfile: @ 0x082575F8
+	.string "やった！　ありがとう！\pじゃあ　まえにも　まして\nすてきな　やつを　きたい　してるよ！"
+	.byte EOS
+	.if (. - ProfileMan_Text_EvenBetterThanLastProfile) > 0x2c
+	.error "ProfileMan_Text_EvenBetterThanLastProfile may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_EvenBetterThanLastProfile) < 0x2c
+	.space 0x2c - (. - ProfileMan_Text_EvenBetterThanLastProfile)
+	.endif
+	@ field-script:0x2573D5 ProfileMan_Text_LikeProfileWayItIs
+	.globl ProfileMan_Text_LikeProfileWayItIs
+ProfileMan_Text_LikeProfileWayItIs: @ 0x08257624
+	.string "いまの　ままが　いいんだね？\pそうだよね　とても　すてきな\nプロフィール　だもの！"
+	.byte EOS
+	.if (. - ProfileMan_Text_LikeProfileWayItIs) > 0x2a
+	.error "ProfileMan_Text_LikeProfileWayItIs may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_LikeProfileWayItIs) < 0x2a
+	.space 0x2a - (. - ProfileMan_Text_LikeProfileWayItIs)
+	.endif
+	@ field-script:0x25733A ProfileMan_Text_FantasticProfile
+	.globl ProfileMan_Text_FantasticProfile
+ProfileMan_Text_FantasticProfile: @ 0x0825764E
+	.string "すっ　すばらしい！\pまさに　きみ　そのもの　って　かんじの\nすてきな　プロフィール！\pこれを　きいた　ひとは\nだれもが　きみの　とりこに　なるだろうね！\pどうも　ありがとう！"
+	.byte EOS
+	.if (. - ProfileMan_Text_FantasticProfile) > 0x58
+	.error "ProfileMan_Text_FantasticProfile may not grow beyond its original slot"
+	.endif
+	.if (. - ProfileMan_Text_FantasticProfile) < 0x58
+	.space 0x58 - (. - ProfileMan_Text_FantasticProfile)
+	.endif
+	@ analyzed canonical ROM range 0x082576A6-0x08257A88
+	@ semantic recovery: script_data; byte-verified against linked ROM
+ProfileMan_Text_MysteryEventClubMember: @ 0x082576A6
+	.string "ややっ!\nその　ことばを　しっている　とは……\pという　ことは　きみも\nふしぎな　できごと　クラブの　なかま　だね!{EOS}"

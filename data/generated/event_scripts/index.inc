@@ -331,7 +331,7 @@
 	.include "data/event_scripts/modules/field_move_dive.inc"
 	.include "data/event_scripts/modules/field_move_sweet_scent.inc"
 	.include "data/event_scripts/modules/map_object_and_trainer_profile_event_scripts.inc"
-	.include "data/generated/event_scripts/field/trainer_profile_mystery_event_and_day_care_scripts.inc"
+	.include "data/maps/Route117/pokemon_day_care_scripts.inc"
 	.include "data/event_scripts/modules/egg_hatch_event_script.inc"
 	.include "data/generated/event_scripts/field/pokemon_day_care_egg_and_pickup_text.inc"
 	.include "data/generated/event_scripts/text/modules/data/easy_chat/easy_chat_group_conditions/field_script_text.inc"
