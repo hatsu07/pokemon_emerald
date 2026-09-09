@@ -320,8 +320,6 @@
 	.include "data/generated/event_scripts/pokemon/modules/data/pokemon/species_info/gen_3_families/gen_3_families_easy_chat_group_events_text.inc"
 	.include "data/generated/event_scripts/pokemon/modules/data/pokemon/species_info/gen_3_families/gen_3_families_contest_painting_part2_text.inc"
 	.include "data/script_menu/trick_house_mechadoll_text.inc"
-	.include "data/generated/event_scripts/text/modules/data/easy_chat/easy_chat_group_people/easy_chat_group_people_data.inc"
-	.include "data/generated/event_scripts/text/modules/data/easy_chat/easy_chat_group_conditions/easy_chat_group_conditions_text.inc"
 	.include "data/event_scripts/modules/home_tv_event_scripts.inc"
 	.include "data/text/modules/tv/tv_event_text.inc"
 	.include "data/text/pokemon_news.inc"
