@@ -444,7 +444,7 @@ sSpriteTemplate_085E18C0: @ 0x085E18C0
 	.4byte DMA_SRC_FIXED
 	.4byte SECRET_BASE_METATILE_POWDER_SNOW_MAT_1
 	.4byte gPokemonSummaryScreenData_085CA388
-	.4byte gText_Rom_5CA36F
+	.4byte gBattleDebugStatTextJP_Attack_5CA36F
 	.4byte gBattleDebugStatTextJP_Defense_5CA374
 	.4byte gBattleDebugStatTextJP_SpAttack_5CA379
 	.4byte gBattleDebugStatTextJP_SpDefense_5CA37E

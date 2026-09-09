@@ -168,14 +168,14 @@ gText_Register: @ 0x085CA368
 	.endif
 
 	@ src/battle_debug.c:337 battle_debug_line_337 (+5 aliases)
-	.globl gText_Rom_5CA36F
-gText_Rom_5CA36F: @ 0x085CA36F
+	.globl gBattleDebugStatTextJP_Attack_5CA36F
+gBattleDebugStatTextJP_Attack_5CA36F: @ 0x085CA36F
 	.string "こうげき{EOS}"
-	.if (. - gText_Rom_5CA36F) > 0x5
-	.error "gText_Rom_5CA36F may not grow beyond its original slot"
+	.if (. - gBattleDebugStatTextJP_Attack_5CA36F) > 0x5
+	.error "gBattleDebugStatTextJP_Attack_5CA36F may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA36F) < 0x5
-	.space 0x5 - (. - gText_Rom_5CA36F)
+	.if (. - gBattleDebugStatTextJP_Attack_5CA36F) < 0x5
+	.space 0x5 - (. - gBattleDebugStatTextJP_Attack_5CA36F)
 	.endif
 
 	@ src/battle_debug.c:338 battle_debug_line_338 (+4 aliases)
