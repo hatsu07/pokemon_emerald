@@ -35,51 +35,51 @@ gText_Rom_5C9786: @ 0x085C9786
 
 	@ asm/berry_tag_screen.s:752 PrintBerryFirmness (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C978E
-gText_Rom_5C978E: @ 0x085C978E
+	.globl gText_BerryFirmnessVerySoft
+gText_BerryFirmnessVerySoft: @ 0x085C978E
 	.string "とても　やわらかい{EOS}"
-	.if (. - gText_Rom_5C978E) != 0xa
-	.error "gText_Rom_5C978E must retain its original byte length"
+	.if (. - gText_BerryFirmnessVerySoft) != 0xa
+	.error "gText_BerryFirmnessVerySoft must retain its original byte length"
 	.endif
 
 	@ asm/berry_tag_screen.s:752 PrintBerryFirmness (+1 aliases)
-	.globl gText_Rom_5C9798
-gText_Rom_5C9798: @ 0x085C9798
+	.globl gText_BerryFirmnessSoft
+gText_BerryFirmnessSoft: @ 0x085C9798
 	.string "やわらかい{EOS}"
-	.if (. - gText_Rom_5C9798) > 0x6
-	.error "gText_Rom_5C9798 may not grow beyond its original slot"
+	.if (. - gText_BerryFirmnessSoft) > 0x6
+	.error "gText_BerryFirmnessSoft may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9798) < 0x6
-	.space 0x6 - (. - gText_Rom_5C9798)
+	.if (. - gText_BerryFirmnessSoft) < 0x6
+	.space 0x6 - (. - gText_BerryFirmnessSoft)
 	.endif
 
 	@ asm/berry_tag_screen.s:752 PrintBerryFirmness (+1 aliases)
-	.globl gText_Rom_5C979E
-gText_Rom_5C979E: @ 0x085C979E
+	.globl gText_BerryFirmnessHard
+gText_BerryFirmnessHard: @ 0x085C979E
 	.string "かたい{EOS}"
-	.if (. - gText_Rom_5C979E) > 0x4
-	.error "gText_Rom_5C979E may not grow beyond its original slot"
+	.if (. - gText_BerryFirmnessHard) > 0x4
+	.error "gText_BerryFirmnessHard may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C979E) < 0x4
-	.space 0x4 - (. - gText_Rom_5C979E)
+	.if (. - gText_BerryFirmnessHard) < 0x4
+	.space 0x4 - (. - gText_BerryFirmnessHard)
 	.endif
 
 	@ asm/berry_tag_screen.s:752 PrintBerryFirmness (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97A2
-gText_Rom_5C97A2: @ 0x085C97A2
+	.globl gText_BerryFirmnessVeryHard
+gText_BerryFirmnessVeryHard: @ 0x085C97A2
 	.string "とても　かたい{EOS}"
-	.if (. - gText_Rom_5C97A2) != 0x8
-	.error "gText_Rom_5C97A2 must retain its original byte length"
+	.if (. - gText_BerryFirmnessVeryHard) != 0x8
+	.error "gText_BerryFirmnessVeryHard must retain its original byte length"
 	.endif
 
 	@ asm/berry_tag_screen.s:752 PrintBerryFirmness (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C97AA
-gText_Rom_5C97AA: @ 0x085C97AA
+	.globl gText_BerryFirmnessSuperHard
+gText_BerryFirmnessSuperHard: @ 0x085C97AA
 	.string "とてつもなく　かたい{EOS}"
-	.if (. - gText_Rom_5C97AA) != 0xb
-	.error "gText_Rom_5C97AA must retain its original byte length"
+	.if (. - gText_BerryFirmnessSuperHard) != 0xb
+	.error "gText_BerryFirmnessSuperHard must retain its original byte length"
 	.endif
 
 	@ src/berry_tag_screen.c:180 sText_NumberVar1Var2
@@ -137,11 +137,11 @@ gBerryTagScreenData_085CD0A0: @ 0x085CD0A0
 	.2byte 0x0B01, 0x0704, 0x0F02, 0x0045, 0x0B01, 0x0F07, 0x0F04, 0x0053
 	.2byte 0x0401, 0x160E, 0x0F04, 0x008F, 0x0300, 0x0600, 0x0F02, 0x00E7
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
-	.4byte gText_Rom_5C978E
-	.4byte gText_Rom_5C9798
-	.4byte gText_Rom_5C979E
-	.4byte gText_Rom_5C97A2
-	.4byte gText_Rom_5C97AA
+	.4byte gText_BerryFirmnessVerySoft
+	.4byte gText_BerryFirmnessSoft
+	.4byte gText_BerryFirmnessHard
+	.4byte gText_BerryFirmnessVeryHard
+	.4byte gText_BerryFirmnessSuperHard
 	@ pret/pokeemerald-jp direct xref for 0x085CD0DC: berry_tag_screen.s: CB2_MysteryEventMenu
 	.globl gBerryTagScreenData_085CD0DC
 gBerryTagScreenData_085CD0DC: @ 0x085CD0DC
