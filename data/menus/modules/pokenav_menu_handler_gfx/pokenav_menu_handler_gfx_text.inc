@@ -1,94 +1,94 @@
 	@ src/pokenav_menu_handler_gfx.c:277 pokenav_menu_handler_gfx_line_277
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CB606
-gText_Rom_5CB606: @ 0x085CB606
+	.globl gText_PokenavDescPartyPokemon
+gText_PokenavDescPartyPokemon: @ 0x085CB606
 	.string "てもちポケモンを くわしく しらべます{EOS}"
-	.if (. - gText_Rom_5CB606) != 0x14
-	.error "gText_Rom_5CB606 must retain its original byte length"
+	.if (. - gText_PokenavDescPartyPokemon) != 0x14
+	.error "gText_PokenavDescPartyPokemon must retain its original byte length"
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:278 pokenav_menu_handler_gfx_line_278
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CB61A
-gText_Rom_5CB61A: @ 0x085CB61A
+	.globl gText_PokenavDescAllPokemon
+gText_PokenavDescAllPokemon: @ 0x085CB61A
 	.string "すべてのポケモンを くわしく しらべます{EOS}"
-	.if (. - gText_Rom_5CB61A) != 0x15
-	.error "gText_Rom_5CB61A must retain its original byte length"
+	.if (. - gText_PokenavDescAllPokemon) != 0x15
+	.error "gText_PokenavDescAllPokemon must retain its original byte length"
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:279 pokenav_menu_handler_gfx_line_279
-	.globl gText_Rom_5CB62F
-gText_Rom_5CB62F: @ 0x085CB62F
+	.globl gText_PokenavDescReturnToMenu
+gText_PokenavDescReturnToMenu: @ 0x085CB62F
 	.string "ポケナビの メニューに もどります{EOS}"
-	.if (. - gText_Rom_5CB62F) > 0x12
-	.error "gText_Rom_5CB62F may not grow beyond its original slot"
+	.if (. - gText_PokenavDescReturnToMenu) > 0x12
+	.error "gText_PokenavDescReturnToMenu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB62F) < 0x12
-	.space 0x12 - (. - gText_Rom_5CB62F)
+	.if (. - gText_PokenavDescReturnToMenu) < 0x12
+	.space 0x12 - (. - gText_PokenavDescReturnToMenu)
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:280 pokenav_menu_handler_gfx_line_280
-	.globl gText_Rom_5CB641
-gText_Rom_5CB641: @ 0x085CB641
+	.globl gText_PokenavDescFindCool
+gText_PokenavDescFindCool: @ 0x085CB641
 	.string "かっこいい ポケモンを みつけます{EOS}"
-	.if (. - gText_Rom_5CB641) > 0x12
-	.error "gText_Rom_5CB641 may not grow beyond its original slot"
+	.if (. - gText_PokenavDescFindCool) > 0x12
+	.error "gText_PokenavDescFindCool may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB641) < 0x12
-	.space 0x12 - (. - gText_Rom_5CB641)
+	.if (. - gText_PokenavDescFindCool) < 0x12
+	.space 0x12 - (. - gText_PokenavDescFindCool)
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:281 pokenav_menu_handler_gfx_line_281
-	.globl gText_Rom_5CB653
-gText_Rom_5CB653: @ 0x085CB653
+	.globl gText_PokenavDescFindBeautiful
+gText_PokenavDescFindBeautiful: @ 0x085CB653
 	.string "うつくしい ポケモンを みつけます{EOS}"
-	.if (. - gText_Rom_5CB653) > 0x12
-	.error "gText_Rom_5CB653 may not grow beyond its original slot"
+	.if (. - gText_PokenavDescFindBeautiful) > 0x12
+	.error "gText_PokenavDescFindBeautiful may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB653) < 0x12
-	.space 0x12 - (. - gText_Rom_5CB653)
+	.if (. - gText_PokenavDescFindBeautiful) < 0x12
+	.space 0x12 - (. - gText_PokenavDescFindBeautiful)
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:282 pokenav_menu_handler_gfx_line_282
-	.globl gText_Rom_5CB665
-gText_Rom_5CB665: @ 0x085CB665
+	.globl gText_PokenavDescFindCute
+gText_PokenavDescFindCute: @ 0x085CB665
 	.string "かわいい ポケモンを みつけます{EOS}"
-	.if (. - gText_Rom_5CB665) > 0x11
-	.error "gText_Rom_5CB665 may not grow beyond its original slot"
+	.if (. - gText_PokenavDescFindCute) > 0x11
+	.error "gText_PokenavDescFindCute may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB665) < 0x11
-	.space 0x11 - (. - gText_Rom_5CB665)
+	.if (. - gText_PokenavDescFindCute) < 0x11
+	.space 0x11 - (. - gText_PokenavDescFindCute)
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:283 pokenav_menu_handler_gfx_line_283
-	.globl gText_Rom_5CB676
-gText_Rom_5CB676: @ 0x085CB676
+	.globl gText_PokenavDescFindSmart
+gText_PokenavDescFindSmart: @ 0x085CB676
 	.string "かしこい ポケモンを みつけます{EOS}"
-	.if (. - gText_Rom_5CB676) > 0x11
-	.error "gText_Rom_5CB676 may not grow beyond its original slot"
+	.if (. - gText_PokenavDescFindSmart) > 0x11
+	.error "gText_PokenavDescFindSmart may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB676) < 0x11
-	.space 0x11 - (. - gText_Rom_5CB676)
+	.if (. - gText_PokenavDescFindSmart) < 0x11
+	.space 0x11 - (. - gText_PokenavDescFindSmart)
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:284 pokenav_menu_handler_gfx_line_284
-	.globl gText_Rom_5CB687
-gText_Rom_5CB687: @ 0x085CB687
+	.globl gText_PokenavDescFindTough
+gText_PokenavDescFindTough: @ 0x085CB687
 	.string "たくましい ポケモンを みつけます{EOS}"
-	.if (. - gText_Rom_5CB687) > 0x12
-	.error "gText_Rom_5CB687 may not grow beyond its original slot"
+	.if (. - gText_PokenavDescFindTough) > 0x12
+	.error "gText_PokenavDescFindTough may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB687) < 0x12
-	.space 0x12 - (. - gText_Rom_5CB687)
+	.if (. - gText_PokenavDescFindTough) < 0x12
+	.space 0x12 - (. - gText_PokenavDescFindTough)
 	.endif
 
 	@ src/pokenav_menu_handler_gfx.c:285 pokenav_menu_handler_gfx_line_285
-	.globl gText_Rom_5CB699
-gText_Rom_5CB699: @ 0x085CB699
+	.globl gText_PokenavDescReturnToConditionMenu
+gText_PokenavDescReturnToConditionMenu: @ 0x085CB699
 	.string "コンディションの メニューに もどります{EOS}"
-	.if (. - gText_Rom_5CB699) > 0x15
-	.error "gText_Rom_5CB699 may not grow beyond its original slot"
+	.if (. - gText_PokenavDescReturnToConditionMenu) > 0x15
+	.error "gText_PokenavDescReturnToConditionMenu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB699) < 0x15
-	.space 0x15 - (. - gText_Rom_5CB699)
+	.if (. - gText_PokenavDescReturnToConditionMenu) < 0x15
+	.space 0x15 - (. - gText_PokenavDescReturnToConditionMenu)
 	.endif

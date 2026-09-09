@@ -223,15 +223,15 @@ sPageDescriptions: @ 0x085F283C
 	.4byte gText_PokenavDescMatchCall
 	.4byte gText_PokenavDescRibbons
 	.4byte gText_PokenavDescExit
-	.4byte gText_Rom_5CB606
-	.4byte gText_Rom_5CB61A
-	.4byte gText_Rom_5CB62F
-	.4byte gText_Rom_5CB641
-	.4byte gText_Rom_5CB653
-	.4byte gText_Rom_5CB665
-	.4byte gText_Rom_5CB676
-	.4byte gText_Rom_5CB687
-	.4byte gText_Rom_5CB699
+	.4byte gText_PokenavDescPartyPokemon
+	.4byte gText_PokenavDescAllPokemon
+	.4byte gText_PokenavDescReturnToMenu
+	.4byte gText_PokenavDescFindCool
+	.4byte gText_PokenavDescFindBeautiful
+	.4byte gText_PokenavDescFindCute
+	.4byte gText_PokenavDescFindSmart
+	.4byte gText_PokenavDescFindTough
+	.4byte gText_PokenavDescReturnToConditionMenu
 	@ pret/pokeemerald-jp direct xref for 0x085F2874: pokenav_menu_handler_gfx.s: PrintCurrentOptionDescription
 	.globl sOptionDescTextColors
 sOptionDescTextColors: @ 0x085F2874
