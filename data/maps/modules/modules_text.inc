@@ -798,94 +798,94 @@ sScriptMenuText_5F: @ 0x085CB087
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
-	.globl gText_Rom_5CB08B
-gText_Rom_5CB08B: @ 0x085CB08B
+	.globl gText_DeptStoreFloor6
+gText_DeptStoreFloor6: @ 0x085CB08B
 	.string "6かい{EOS}"
-	.if (. - gText_Rom_5CB08B) > 0x4
-	.error "gText_Rom_5CB08B may not grow beyond its original slot"
+	.if (. - gText_DeptStoreFloor6) > 0x4
+	.error "gText_DeptStoreFloor6 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB08B) < 0x4
-	.space 0x4 - (. - gText_Rom_5CB08B)
+	.if (. - gText_DeptStoreFloor6) < 0x4
+	.space 0x4 - (. - gText_DeptStoreFloor6)
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
-	.globl gText_Rom_5CB08F
-gText_Rom_5CB08F: @ 0x085CB08F
+	.globl gText_DeptStoreFloor7
+gText_DeptStoreFloor7: @ 0x085CB08F
 	.string "7かい{EOS}"
-	.if (. - gText_Rom_5CB08F) > 0x4
-	.error "gText_Rom_5CB08F may not grow beyond its original slot"
+	.if (. - gText_DeptStoreFloor7) > 0x4
+	.error "gText_DeptStoreFloor7 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB08F) < 0x4
-	.space 0x4 - (. - gText_Rom_5CB08F)
+	.if (. - gText_DeptStoreFloor7) < 0x4
+	.space 0x4 - (. - gText_DeptStoreFloor7)
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
-	.globl gText_Rom_5CB093
-gText_Rom_5CB093: @ 0x085CB093
+	.globl gText_DeptStoreFloor8
+gText_DeptStoreFloor8: @ 0x085CB093
 	.string "8かい{EOS}"
-	.if (. - gText_Rom_5CB093) > 0x4
-	.error "gText_Rom_5CB093 may not grow beyond its original slot"
+	.if (. - gText_DeptStoreFloor8) > 0x4
+	.error "gText_DeptStoreFloor8 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB093) < 0x4
-	.space 0x4 - (. - gText_Rom_5CB093)
+	.if (. - gText_DeptStoreFloor8) < 0x4
+	.space 0x4 - (. - gText_DeptStoreFloor8)
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
-	.globl gText_Rom_5CB097
-gText_Rom_5CB097: @ 0x085CB097
+	.globl gText_DeptStoreFloor9
+gText_DeptStoreFloor9: @ 0x085CB097
 	.string "9かい{EOS}"
-	.if (. - gText_Rom_5CB097) > 0x4
-	.error "gText_Rom_5CB097 may not grow beyond its original slot"
+	.if (. - gText_DeptStoreFloor9) > 0x4
+	.error "gText_DeptStoreFloor9 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB097) < 0x4
-	.space 0x4 - (. - gText_Rom_5CB097)
+	.if (. - gText_DeptStoreFloor9) < 0x4
+	.space 0x4 - (. - gText_DeptStoreFloor9)
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
-	.globl gText_Rom_5CB09B
-gText_Rom_5CB09B: @ 0x085CB09B
+	.globl gText_DeptStoreFloor10
+gText_DeptStoreFloor10: @ 0x085CB09B
 	.string "10かい{EOS}"
-	.if (. - gText_Rom_5CB09B) > 0x5
-	.error "gText_Rom_5CB09B may not grow beyond its original slot"
+	.if (. - gText_DeptStoreFloor10) > 0x5
+	.error "gText_DeptStoreFloor10 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB09B) < 0x5
-	.space 0x5 - (. - gText_Rom_5CB09B)
+	.if (. - gText_DeptStoreFloor10) < 0x5
+	.space 0x5 - (. - gText_DeptStoreFloor10)
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CB0A0
-gText_Rom_5CB0A0: @ 0x085CB0A0
+	.globl gText_DeptStoreFloor11
+gText_DeptStoreFloor11: @ 0x085CB0A0
 	.string "11かい{EOS}"
-	.if (. - gText_Rom_5CB0A0) != 0x5
-	.error "gText_Rom_5CB0A0 must retain its original byte length"
+	.if (. - gText_DeptStoreFloor11) != 0x5
+	.error "gText_DeptStoreFloor11 must retain its original byte length"
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CB0A5
-gText_Rom_5CB0A5: @ 0x085CB0A5
+	.globl gText_DeptStoreBasement1
+gText_DeptStoreBasement1: @ 0x085CB0A5
 	.string "ビ1かい{EOS}"
-	.if (. - gText_Rom_5CB0A5) != 0x5
-	.error "gText_Rom_5CB0A5 must retain its original byte length"
+	.if (. - gText_DeptStoreBasement1) != 0x5
+	.error "gText_DeptStoreBasement1 must retain its original byte length"
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CB0AA
-gText_Rom_5CB0AA: @ 0x085CB0AA
+	.globl gText_DeptStoreBasement2
+gText_DeptStoreBasement2: @ 0x085CB0AA
 	.string "ビ2かい{EOS}"
-	.if (. - gText_Rom_5CB0AA) != 0x5
-	.error "gText_Rom_5CB0AA must retain its original byte length"
+	.if (. - gText_DeptStoreBasement2) != 0x5
+	.error "gText_DeptStoreBasement2 must retain its original byte length"
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CB0AF
-gText_Rom_5CB0AF: @ 0x085CB0AF
+	.globl gText_DeptStoreBasement3
+gText_DeptStoreBasement3: @ 0x085CB0AF
 	.string "ビ3かい{EOS}"
-	.if (. - gText_Rom_5CB0AF) != 0x5
-	.error "gText_Rom_5CB0AF must retain its original byte length"
+	.if (. - gText_DeptStoreBasement3) != 0x5
+	.error "gText_DeptStoreBasement3 must retain its original byte length"
 	.endif
 
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 10
