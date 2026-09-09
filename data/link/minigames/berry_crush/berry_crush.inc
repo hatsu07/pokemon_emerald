@@ -28,9 +28,9 @@ sBerryCrushVibrationData: @ 0x082C5EA8
 	.globl sBerryCrushMessages
 sBerryCrushMessages: @ 0x082C5EBC
 	@ canonical pret/pokeemerald sMessages[9]
-	.4byte gText_Rom_5CC8A0
+	.4byte gText_BerryCrushChooseBerryPrompt
 	.4byte gText_WaitForAllChooseBerry + 0x1
-	.4byte gText_Rom_5CC8E4
+	.4byte gText_BerryCrushPowderResult
 	.4byte gText_RecordingGameResults + 0x1
 	.4byte gText_PlayBerryCrushAgain + 0x2
 	.4byte gText_Rom_5CC95C

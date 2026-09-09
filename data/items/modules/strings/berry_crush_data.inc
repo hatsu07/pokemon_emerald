@@ -1,14 +1,14 @@
 .if .L__inc_fragment_select_3cb6dffd0a3d == 1
 
 	@ asm/berry_crush.s:4221 Cmd_PrintMessage (+2 aliases)
-	.globl gText_Rom_5CC8A0
-gText_Rom_5CC8A0: @ 0x085CC8A0
+	.globl gText_BerryCrushChooseBerryPrompt
+gText_BerryCrushChooseBerryPrompt: @ 0x085CC8A0
 	.string "きのみクラッシュを　はじめます\nつかう　きのみを　えらんでください\p{EOS}"
-	.if (. - gText_Rom_5CC8A0) > 0x23
-	.error "gText_Rom_5CC8A0 may not grow beyond its original slot"
+	.if (. - gText_BerryCrushChooseBerryPrompt) > 0x23
+	.error "gText_BerryCrushChooseBerryPrompt may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC8A0) < 0x23
-	.space 0x23 - (. - gText_Rom_5CC8A0)
+	.if (. - gText_BerryCrushChooseBerryPrompt) < 0x23
+	.space 0x23 - (. - gText_BerryCrushChooseBerryPrompt)
 	.endif
 	@ src/strings.c:756 gText_WaitForAllChooseBerry
 	@ Preserve exact byte length: semantic suffix text pointer.
@@ -20,14 +20,14 @@ gText_WaitForAllChooseBerry: @ 0x085CC8C3
 	.endif
 	.space 0x3, 0x00
 	@ asm/berry_crush.s:4221 Cmd_PrintMessage (+1 aliases)
-	.globl gText_Rom_5CC8E4
-gText_Rom_5CC8E4: @ 0x085CC8E4
+	.globl gText_BerryCrushPowderResult
+gText_BerryCrushPowderResult: @ 0x085CC8E4
 	.string "{PAUSE_MUSIC}{PLAY_BGM}{0x6F}{0x01}サラサラな　こなが\n{0xFD}{0x02}　できた！{RESUME_MUSIC}\pごうけいで　こなの　りょうが\n{0xFD}{0x03}　になった！\p{EOS}"
-	.if (. - gText_Rom_5CC8E4) > 0x33
-	.error "gText_Rom_5CC8E4 may not grow beyond its original slot"
+	.if (. - gText_BerryCrushPowderResult) > 0x33
+	.error "gText_BerryCrushPowderResult may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC8E4) < 0x33
-	.space 0x33 - (. - gText_Rom_5CC8E4)
+	.if (. - gText_BerryCrushPowderResult) < 0x33
+	.space 0x33 - (. - gText_BerryCrushPowderResult)
 	.endif
 	@ src/strings.c:758 gText_RecordingGameResults
 	@ Preserve exact byte length: semantic suffix text pointer.
