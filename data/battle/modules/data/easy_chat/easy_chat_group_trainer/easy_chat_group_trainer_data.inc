@@ -1,35 +1,35 @@
 .if .L__inc_fragment_select_f3098f780837 == 1
 	@ src/data/easy_chat/easy_chat_group_trainer.h:34 easy_chat_group_trainer_line_34 (+2 aliases)
-	.globl gText_Rom_4E8B58
-gText_Rom_4E8B58: @ 0x084E8B58
+	.globl gText_StartMenuPokedex
+gText_StartMenuPokedex: @ 0x084E8B58
 	.string "ずかん{EOS}"
-	.if (. - gText_Rom_4E8B58) > 0x4
-	.error "gText_Rom_4E8B58 may not grow beyond its original slot"
+	.if (. - gText_StartMenuPokedex) > 0x4
+	.error "gText_StartMenuPokedex may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_4E8B58) < 0x4
-	.space 0x4 - (. - gText_Rom_4E8B58)
+	.if (. - gText_StartMenuPokedex) < 0x4
+	.space 0x4 - (. - gText_StartMenuPokedex)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gText_Rom_4E8B5C
-gText_Rom_4E8B5C: @ 0x084E8B5C
+	.globl gText_StartMenuPokemon
+gText_StartMenuPokemon: @ 0x084E8B5C
 	.string "ポケモン{EOS}"
-	.if (. - gText_Rom_4E8B5C) > 0x5
-	.error "gText_Rom_4E8B5C may not grow beyond its original slot"
+	.if (. - gText_StartMenuPokemon) > 0x5
+	.error "gText_StartMenuPokemon may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_4E8B5C) < 0x5
-	.space 0x5 - (. - gText_Rom_4E8B5C)
+	.if (. - gText_StartMenuPokemon) < 0x5
+	.space 0x5 - (. - gText_StartMenuPokemon)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:130 easy_chat_group_trainer_line_130 (+2 aliases)
-	.globl gText_Rom_4E8B61
-gText_Rom_4E8B61: @ 0x084E8B61
+	.globl gText_StartMenuBag
+gText_StartMenuBag: @ 0x084E8B61
 	.string "バッグ{EOS}"
-	.if (. - gText_Rom_4E8B61) > 0x4
-	.error "gText_Rom_4E8B61 may not grow beyond its original slot"
+	.if (. - gText_StartMenuBag) > 0x4
+	.error "gText_StartMenuBag may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_4E8B61) < 0x4
-	.space 0x4 - (. - gText_Rom_4E8B61)
+	.if (. - gText_StartMenuBag) < 0x4
+	.space 0x4 - (. - gText_StartMenuBag)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:82 easy_chat_group_trainer_line_82 (+2 aliases)

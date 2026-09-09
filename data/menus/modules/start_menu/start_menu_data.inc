@@ -27,11 +27,11 @@ gStartMenuData_084E8C2C: @ 0x084E8C2C
 sPointerTable_084E8C2C:
 	@ analyzed canonical ROM range 0x084E8C2C-0x084E8C93
 	@ pointer/nullable table
-	.4byte gText_Rom_4E8B58 @ +0x0
+	.4byte gText_StartMenuPokedex @ +0x0
 	.4byte StartMenuPokedexCallback @ +0x4
-	.4byte gText_Rom_4E8B5C @ +0x8
+	.4byte gText_StartMenuPokemon @ +0x8
 	.4byte StartMenuPokemonCallback @ +0xC
-	.4byte gText_Rom_4E8B61 @ +0x10
+	.4byte gText_StartMenuBag @ +0x10
 	.4byte StartMenuBagCallback @ +0x14
 	.4byte gText_StartMenuPokeNav @ +0x18
 	.4byte StartMenuPokeNavCallback @ +0x1C
@@ -51,7 +51,7 @@ sPointerTable_084E8C2C:
 	.4byte StartMenuSaveCallback @ +0x54
 	.4byte gText_Retire @ +0x58
 	.4byte StartMenuBattlePyramidRetireCallback @ +0x5C
-	.4byte gText_Rom_4E8B61 @ +0x60
+	.4byte gText_StartMenuBag @ +0x60
 	.4byte StartMenuBattlePyramidBagCallback @ +0x64
 	@ pret/pokeemerald-jp direct xref for 0x084E8C94: start_menu.s: InitSaveWindowAfterLinkBattle
 	.globl gStartMenuData_084E8C94
