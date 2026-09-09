@@ -1,12 +1,14 @@
-	.4byte gText_Rom_5CA719
-	.4byte gText_Rom_5CA71D
-	.4byte gText_Rom_5CA720
-	.4byte gText_Rom_5CA725
-	.4byte gText_Rom_5CA72A
-	.4byte gText_Rom_5CA72E
-	.4byte gText_Rom_5CA733
-	.4byte gText_Rom_5CA739
-	.4byte gText_Rom_5CA6AC
+sDecorationCategoryNames: @ 0x08581A0C
+	.4byte gText_Desk
+	.4byte gText_Chair
+	.4byte gText_Plant
+	.4byte gText_Ornament
+	.4byte gText_Mat
+	.4byte gText_Poster
+	.4byte gText_Doll
+	.4byte gText_Cushion
+sDecorationMainMenuActions: @ 0x08581A2C
+	.4byte gText_Decorate
 	.4byte DecorationMenuAction_Decorate
 	.4byte gText_PutAway
 	.4byte DecorationMenuAction_PutAway
@@ -14,10 +16,12 @@
 	.4byte DecorationMenuAction_Toss
 	.4byte sInfoText_ChoiceBack
 	.4byte DecorationMenuAction_Cancel
-	.4byte gText_Rom_5CA6CD
-	.4byte gText_Rom_5CA6E1
-	.4byte gText_Rom_5CA6F8
-	.4byte gText_Rom_5C9423
+sSecretBasePCMenuItemDescriptions: @ 0x08581A4C
+	.4byte gText_PutOutSelectedDecorItem
+	.4byte gText_StoreChosenDecorInPC
+	.4byte gText_ThrowAwayUnwantedDecors
+	.4byte gText_GoBackPrevMenu
+sSecretBasePC_SelectedDecorationActions: @ 0x08581A5C
 	.4byte DecorationItemsMenuAction_AttemptPlace
 	.4byte DecorationItemsMenuAction_Cancel
 	.4byte DecorationItemsMenuAction_AttemptToss

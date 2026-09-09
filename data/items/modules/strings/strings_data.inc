@@ -33,14 +33,14 @@ gText_Rom_5C9421: @ 0x085C9421
 	.endif
 
 	@ asm/decoration.s:326 PrintCurMainMenuDescription (+1 aliases)
-	.globl gText_Rom_5C9423
-gText_Rom_5C9423: @ 0x085C9423
+	.globl gText_GoBackPrevMenu
+gText_GoBackPrevMenu: @ 0x085C9423
 	.string "まえに　もどります！{EOS}"
-	.if (. - gText_Rom_5C9423) > 0xb
-	.error "gText_Rom_5C9423 may not grow beyond its original slot"
+	.if (. - gText_GoBackPrevMenu) > 0xb
+	.error "gText_GoBackPrevMenu may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9423) < 0xb
-	.space 0xb - (. - gText_Rom_5C9423)
+	.if (. - gText_GoBackPrevMenu) < 0xb
+	.space 0xb - (. - gText_GoBackPrevMenu)
 	.endif
 
 	@ src/pokemon_storage_system.c:8117 pokemon_storage_system_line_8117 (+1 aliases)

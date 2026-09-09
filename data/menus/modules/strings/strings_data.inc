@@ -528,14 +528,14 @@ gText_Var3Var1SlashVar2: @ 0x085CA6A4
 	.endif
 .elseif .L__inc_fragment_select_b2cc841df96b == 6
 	@ asm/decoration.s:769 PrintDecorationCategoryMenuItem (+1 aliases)
-	.globl gText_Rom_5CA6AC
-gText_Rom_5CA6AC: @ 0x085CA6AC
+	.globl gText_Decorate
+gText_Decorate: @ 0x085CA6AC
 	.string "グッズを　おく{EOS}"
-	.if (. - gText_Rom_5CA6AC) > 0x8
-	.error "gText_Rom_5CA6AC may not grow beyond its original slot"
+	.if (. - gText_Decorate) > 0x8
+	.error "gText_Decorate may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA6AC) < 0x8
-	.space 0x8 - (. - gText_Rom_5CA6AC)
+	.if (. - gText_Decorate) < 0x8
+	.space 0x8 - (. - gText_Decorate)
 	.endif
 	@ src/strings.c:419 gText_PutAway
 	.globl gText_PutAway

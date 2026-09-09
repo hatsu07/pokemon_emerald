@@ -90,7 +90,7 @@
 	.4byte gText_Rom_5CA8EC
 	.4byte gText_Rom_5CA8DA
 	.4byte gText_Rom_5CA900
-	.4byte gText_Rom_5C9423
+	.4byte gText_GoBackPrevMenu
 	.4byte gText_Rom_5CA8AC
 	.4byte PlayerPC_ItemStorage
 	.4byte sText_Mailbox
