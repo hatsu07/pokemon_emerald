@@ -75,7 +75,7 @@ gFieldSpecialsData_08592608: @ 0x08592608
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1500, 0x0801, 0x0F04, 0x0008
-	.4byte gText_Rom_5CB0B4
+	.4byte gText_DeptStoreBasement4
 	.4byte gText_DeptStoreBasement3
 	.4byte gText_DeptStoreBasement2
 	.4byte gText_DeptStoreBasement1
@@ -90,7 +90,7 @@ gFieldSpecialsData_08592608: @ 0x08592608
 	.4byte gText_DeptStoreFloor9
 	.4byte gText_DeptStoreFloor10
 	.4byte gText_DeptStoreFloor11
-	.4byte gText_Rom_5CB0B9
+	.4byte gText_DeptStoreRooftop
 	@ pret/pokeemerald-jp direct xref for 0x08592650: field_specials.s: MoveElevatorWindowLights
 	.globl gFieldSpecialsData_08592650
 gFieldSpecialsData_08592650: @ 0x08592650

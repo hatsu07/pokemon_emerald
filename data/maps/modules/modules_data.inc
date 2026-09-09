@@ -819,22 +819,22 @@ sText_1MinutePlus: @ 0x085CB018
 .elseif .L__inc_fragment_select_d376327ef753 == 4
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CB0B4
-gText_Rom_5CB0B4: @ 0x085CB0B4
+	.globl gText_DeptStoreBasement4
+gText_DeptStoreBasement4: @ 0x085CB0B4
 	.string "ビ4かい{EOS}"
-	.if (. - gText_Rom_5CB0B4) != 0x5
-	.error "gText_Rom_5CB0B4 must retain its original byte length"
+	.if (. - gText_DeptStoreBasement4) != 0x5
+	.error "gText_DeptStoreBasement4 must retain its original byte length"
 	.endif
 
 	@ asm/field_specials.s:4112 ShowDeptStoreElevatorFloorSelect (+1 aliases)
-	.globl gText_Rom_5CB0B9
-gText_Rom_5CB0B9: @ 0x085CB0B9
+	.globl gText_DeptStoreRooftop
+gText_DeptStoreRooftop: @ 0x085CB0B9
 	.string "おくじょう{EOS}"
-	.if (. - gText_Rom_5CB0B9) > 0x6
-	.error "gText_Rom_5CB0B9 may not grow beyond its original slot"
+	.if (. - gText_DeptStoreRooftop) > 0x6
+	.error "gText_DeptStoreRooftop may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB0B9) < 0x6
-	.space 0x6 - (. - gText_Rom_5CB0B9)
+	.if (. - gText_DeptStoreRooftop) < 0x6
+	.space 0x6 - (. - gText_DeptStoreRooftop)
 	.endif
 
 	@ src/strings.c:528 gText_ElevatorNowOn
