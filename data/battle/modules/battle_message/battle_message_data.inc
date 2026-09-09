@@ -1725,8 +1725,6 @@ gBattleMessageData_085ABE13: @ 0x085ABE13
 	.byte 0x10, 0xAB, 0xFA
 	.globl gText_Rom_5ABE26
 gText_Rom_5ABE26: @ 0x085ABE26
-	.globl gBattleStringJP_TRAINER2LOSETEXT
-	.set gBattleStringJP_TRAINER2LOSETEXT, gText_Rom_5ABE26 + 0x27 @ STRINGID STRINGID_TRAINER2LOSETEXT; non-emitting semantic alias
 	.string "ゆけっ！ {B_PLAYER_MON1_NAME}！{EOS}"
 	.if (. - gText_Rom_5ABE26) > 0x9
 	.error "gText_Rom_5ABE26 may not grow beyond its original slot"
@@ -1734,16 +1732,26 @@ gText_Rom_5ABE26: @ 0x085ABE26
 	.if (. - gText_Rom_5ABE26) < 0x9
 	.space 0x9 - (. - gText_Rom_5ABE26)
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x085ABE2F: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085ABE2F
-gBattleMessageData_085ABE2F:
-	.globl gBattleMessageData_085ABE2F
-	@ analyzed canonical ROM range 0x085ABE2F-0x085ABE4F
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x21 bytes=33
-	.byte 0xFD, 0x1C, 0x19, 0x00, 0xFD, 0x1D, 0x14, 0xFE, 0xFD, 0x2E, 0x19, 0x00, 0xFD, 0x2F, 0xFA, 0x14
-	.byte 0x19, 0x00, 0x0C, 0x36, 0x03, 0x48, 0x16, 0x00, 0x06, 0x50, 0x10, 0xAB, 0xFB, 0xFF, 0xFD, 0x30
-	.byte 0xFF
+@ STRINGID STRINGID_TWOENEMIESDEFEATED; canonical table index 351
+@ Also referenced directly by battle_message.s: BufferStringBattle.
+.globl gBattleStringJP_TWOENEMIESDEFEATED
+gBattleStringJP_TWOENEMIESDEFEATED: @ 0x085ABE2F
+.byte 0xFD, 0x1C, 0x19, 0x00, 0xFD, 0x1D, 0x14, 0xFE
+.byte 0xFD, 0x2E, 0x19, 0x00, 0xFD, 0x2F, 0xFA, 0x14
+.byte 0x19, 0x00, 0x0C, 0x36, 0x03, 0x48, 0x16, 0x00
+.byte 0x06, 0x50, 0x10, 0xAB, 0xFB, 0xFF
+.if (. - gBattleStringJP_TWOENEMIESDEFEATED) != 0x1E
+.error "gBattleStringJP_TWOENEMIESDEFEATED must retain its proven 0x1E-byte text span"
+.endif
+
+@ STRINGID STRINGID_TRAINER2LOSETEXT; canonical table index 352
+.globl gBattleStringJP_TRAINER2LOSETEXT
+gBattleStringJP_TRAINER2LOSETEXT: @ 0x085ABE4D
+.byte 0xFD, 0x30, 0xFF
+.if (. - gBattleStringJP_TRAINER2LOSETEXT) != 0x3
+.error "gBattleStringJP_TRAINER2LOSETEXT must retain its proven 0x3-byte text span"
+.endif
+
 	.globl gBattleStringJP_PKMNINCAPABLEOFPOWER
 	.globl gBattleStringJP_PKMNINCAPABLEOFPOWER
 gBattleStringJP_PKMNINCAPABLEOFPOWER: @ STRINGID STRINGID_PKMNINCAPABLEOFPOWER semantic alias; opaque base retained

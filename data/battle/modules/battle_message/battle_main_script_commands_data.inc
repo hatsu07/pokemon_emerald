@@ -451,7 +451,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_PKMNOBTAINEDXYOBTAINEDZ
 	.4byte gBattleStringJP_BUTNOEFFECT @ +0x574
 	.4byte gBattleStringJP_PKMNSXHADNOEFFECTONY @ +0x578
-	.4byte gBattleMessageData_085ABE2F @ +0x57C
+	.4byte gBattleStringJP_TWOENEMIESDEFEATED @ +0x57C
 	.4byte gBattleStringJP_TRAINER2LOSETEXT @ +0x580
 	.4byte gBattleStringJP_PKMNINCAPABLEOFPOWER @ +0x584
 	.4byte gBattleStringJP_GLINTAPPEARSINEYE @ +0x588
