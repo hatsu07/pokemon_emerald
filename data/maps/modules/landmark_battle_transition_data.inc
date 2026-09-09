@@ -195,13 +195,13 @@ sLandmarkInfo_08598A30: @ 0x08598A30
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A38: @ 0x08598A38
-	.4byte gText_Rom_5988D6
+	.4byte gText_RegionMap_MeteorFalls
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A40: @ 0x08598A40
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_5988D6 + 0x9
+	.4byte gText_RegionMap_TunnelersRestHouse
 	.2byte 0x08BA
 	.2byte 0
 sLandmarkInfo_08598A48: @ 0x08598A48

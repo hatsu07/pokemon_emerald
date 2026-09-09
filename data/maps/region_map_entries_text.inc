@@ -94,17 +94,25 @@ gText_RegionMap_OldLadysRestStop: @ 0x0859889F
 
 .elseif .L__inc_fragment_select_d9c3ee19fced == 2
 	@ src/data/region_map/region_map_entries.h:455 region_map_entries_line_455
-	.globl gText_Rom_5988D6
-gText_Rom_5988D6: @ 0x085988D6
+	.globl gText_RegionMap_MeteorFalls
+gText_RegionMap_MeteorFalls: @ 0x085988D6
 	.string "りゅうせいのたき{EOS}"
-	.if (. - gText_Rom_5988D6) > 0x9
-	.error "gText_Rom_5988D6 may not grow beyond its original slot"
+	.if (. - gText_RegionMap_MeteorFalls) > 0x9
+	.error "gText_RegionMap_MeteorFalls may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5988D6) < 0x9
-	.space 0x9 - (. - gText_Rom_5988D6)
+	.if (. - gText_RegionMap_MeteorFalls) < 0x9
+	.space 0x9 - (. - gText_RegionMap_MeteorFalls)
 	.endif
-	@ Decoded text from ROM range: offset=0x5988DF, size=0xB
+	@ Region-map landmark name: Tunnelers' Rest House
+	.globl gText_RegionMap_TunnelersRestHouse
+gText_RegionMap_TunnelersRestHouse: @ 0x085988DF
 	.string "さぎょういんつめしょ{EOS}"
+	.if (. - gText_RegionMap_TunnelersRestHouse) > 0xB
+	.error "gText_RegionMap_TunnelersRestHouse may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_TunnelersRestHouse) < 0xB
+	.space 0xB - (. - gText_RegionMap_TunnelersRestHouse)
+	.endif
 
 	@ src/data/region_map/region_map_entries.h:434 region_map_entries_line_434
 	.globl gText_Rom_5988EA
