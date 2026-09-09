@@ -1,10 +1,10 @@
 	@ src/data/script_menu.h:644 script_menu_line_644 (+4 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5DD4FC
-gText_Rom_5DD4FC: @ 0x085DD4FC
+	.globl gText_FrontierOpenLevel
+gText_FrontierOpenLevel: @ 0x085DD4FC
 	.string "オープンレベル{EOS}"
-	.if (. - gText_Rom_5DD4FC) != 0x8
-	.error "gText_Rom_5DD4FC must retain its original byte length"
+	.if (. - gText_FrontierOpenLevel) != 0x8
+	.error "gText_FrontierOpenLevel must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085DD504: frontier_util.s: DomePrintPrevOrCurrentStreak
 	.globl gFrontierUtilData_085DD504
@@ -13,75 +13,75 @@ gFrontierUtilData_085DD504: @ 0x085DD504
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x4 entries=1
 	.4byte gFrontierUtilData_085DD4A4 + 0x50 @ +0x0
-	.4byte gText_Rom_5DD4FC @ +0x4
+	.4byte gText_FrontierOpenLevel @ +0x4
 	@ asm/frontier_util.s:5500 Print1PRecord
-	.globl gText_Rom_5DD50C
-gText_Rom_5DD50C: @ 0x085DD50C
+	.globl gText_FrontierWinStreak
+gText_FrontierWinStreak: @ 0x085DD50C
 	.string "{0xFD}{0x03}れんしょう{EOS}"
-	.if (. - gText_Rom_5DD50C) > 0x8
-	.error "gText_Rom_5DD50C may not grow beyond its original slot"
+	.if (. - gText_FrontierWinStreak) > 0x8
+	.error "gText_FrontierWinStreak may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD50C) < 0x8
-	.space 0x8 - (. - gText_Rom_5DD50C)
+	.if (. - gText_FrontierWinStreak) < 0x8
+	.space 0x8 - (. - gText_FrontierWinStreak)
 	.endif
 
 	@ asm/frontier_util.s:5500 Print1PRecord (+1 aliases)
-	.globl gText_Rom_5DD514
-gText_Rom_5DD514: @ 0x085DD514
+	.globl gText_FrontierConsecutiveWins
+gText_FrontierConsecutiveWins: @ 0x085DD514
 	.string "{0xFD}{0x03}れんぱ{EOS}"
-	.if (. - gText_Rom_5DD514) > 0x6
-	.error "gText_Rom_5DD514 may not grow beyond its original slot"
+	.if (. - gText_FrontierConsecutiveWins) > 0x6
+	.error "gText_FrontierConsecutiveWins may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD514) < 0x6
-	.space 0x6 - (. - gText_Rom_5DD514)
+	.if (. - gText_FrontierConsecutiveWins) < 0x6
+	.space 0x6 - (. - gText_FrontierConsecutiveWins)
 	.endif
 	.space 0x2, 0x00
 
 	@ asm/frontier_util.s:5500 Print1PRecord (+1 aliases)
-	.globl gText_Rom_5DD51C
-gText_Rom_5DD51C: @ 0x085DD51C
+	.globl gText_FrontierRoomsCleared
+gText_FrontierRoomsCleared: @ 0x085DD51C
 	.string "{0xFD}{0x03}へや　とっぱ{EOS}"
-	.if (. - gText_Rom_5DD51C) > 0x9
-	.error "gText_Rom_5DD51C may not grow beyond its original slot"
+	.if (. - gText_FrontierRoomsCleared) > 0x9
+	.error "gText_FrontierRoomsCleared may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD51C) < 0x9
-	.space 0x9 - (. - gText_Rom_5DD51C)
+	.if (. - gText_FrontierRoomsCleared) < 0x9
+	.space 0x9 - (. - gText_FrontierRoomsCleared)
 	.endif
 	.space 0x3, 0x00
 
 	@ asm/frontier_util.s:5500 Print1PRecord (+1 aliases)
-	.globl gText_Rom_5DD528
-gText_Rom_5DD528: @ 0x085DD528
+	.globl gText_FrontierTrainersDefeated
+gText_FrontierTrainersDefeated: @ 0x085DD528
 	.string "{0xFD}{0x03}にんぬき{EOS}"
-	.if (. - gText_Rom_5DD528) > 0x7
-	.error "gText_Rom_5DD528 may not grow beyond its original slot"
+	.if (. - gText_FrontierTrainersDefeated) > 0x7
+	.error "gText_FrontierTrainersDefeated may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD528) < 0x7
-	.space 0x7 - (. - gText_Rom_5DD528)
+	.if (. - gText_FrontierTrainersDefeated) < 0x7
+	.space 0x7 - (. - gText_FrontierTrainersDefeated)
 	.endif
 	.space 0x1, 0x00
 
 	@ asm/frontier_util.s:5500 Print1PRecord (+1 aliases)
-	.globl gText_Rom_5DD530
-gText_Rom_5DD530: @ 0x085DD530
+	.globl gText_FrontierFloorsCleared
+gText_FrontierFloorsCleared: @ 0x085DD530
 	.string "{0xFD}{0x03}だん　せいは{EOS}"
-	.if (. - gText_Rom_5DD530) > 0x9
-	.error "gText_Rom_5DD530 may not grow beyond its original slot"
+	.if (. - gText_FrontierFloorsCleared) > 0x9
+	.error "gText_FrontierFloorsCleared may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD530) < 0x9
-	.space 0x9 - (. - gText_Rom_5DD530)
+	.if (. - gText_FrontierFloorsCleared) < 0x9
+	.space 0x9 - (. - gText_FrontierFloorsCleared)
 	.endif
 	.space 0x3, 0x00
-	.4byte gText_Rom_5DD50C
-	.4byte gText_Rom_5DD50C
-	.4byte gText_Rom_5DD50C
-	.4byte gText_Rom_5DD514
-	.4byte gText_Rom_5DD50C
-	.4byte gText_Rom_5DD528
-	.4byte gText_Rom_5DD50C
-	.4byte gText_Rom_5DD51C
-	.4byte gText_Rom_5DD530
-	.4byte gText_Rom_5DD50C
+	.4byte gText_FrontierWinStreak
+	.4byte gText_FrontierWinStreak
+	.4byte gText_FrontierWinStreak
+	.4byte gText_FrontierConsecutiveWins
+	.4byte gText_FrontierWinStreak
+	.4byte gText_FrontierTrainersDefeated
+	.4byte gText_FrontierWinStreak
+	.4byte gText_FrontierRoomsCleared
+	.4byte gText_FrontierFloorsCleared
+	.4byte gText_FrontierWinStreak
 	@ pret/pokeemerald-jp direct xref for 0x085DD564: frontier_util.s: FactoryPrintPrevOrCurrentStreak, Print1PRecord
 	.globl gFrontierUtilData_085DD564
 gFrontierUtilData_085DD564: @ 0x085DD564
