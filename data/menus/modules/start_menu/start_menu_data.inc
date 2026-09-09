@@ -1,11 +1,11 @@
-	.4byte gText_Rom_4E8BA8
-	.4byte gText_Rom_4E8BB2
-	.4byte gText_Rom_4E8BBC
-	.4byte gText_Rom_4E8BC6
-	.4byte gText_Rom_4E8BD0
-	.4byte gText_Rom_4E8BDA
-	.4byte gText_Rom_4E8BE4
-	.4byte gText_Rom_4E8BEE
+	.4byte gText_BattlePyramidCurrentFloor1
+	.4byte gText_BattlePyramidCurrentFloor2
+	.4byte gText_BattlePyramidCurrentFloor3
+	.4byte gText_BattlePyramidCurrentFloor4
+	.4byte gText_BattlePyramidCurrentFloor5
+	.4byte gText_BattlePyramidCurrentFloor6
+	.4byte gText_BattlePyramidCurrentFloor7
+	.4byte gText_BattlePyramidCurrentPeak
 	@ pret/pokeemerald-jp direct xref for 0x084E8C1C: start_menu.s: ShowPyramidFloorWindow
 	.globl gStartMenuData_084E8C1C
 gStartMenuData_084E8C1C: @ 0x084E8C1C
