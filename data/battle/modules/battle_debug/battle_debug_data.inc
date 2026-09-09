@@ -44,7 +44,7 @@ gBattleDebugStatTextJP_SpDefense_5ABC1B: @ 0x085ABC1B
 	.endif
 	@ analyzed canonical ROM range 0x085ABC20-0x085ABC37
 sSpriteTemplate_085ABC20: @ 0x085ABC20
-	rodata_sprite_template 0xBC07, 0x085A, gBattleDebugStatTextJP_SpAttack_5ABC16, gText_Rom_5ABC0C, gBattleDebugStatTextJP_SpDefense_5ABC1B, gBattleDebugStatTextJP_Defense_5ABC11, gText_Rom_5AB06D
+	rodata_sprite_template 0xBC07, 0x085A, gBattleDebugStatTextJP_SpAttack_5ABC16, gText_Rom_5ABC0C, gBattleDebugStatTextJP_SpDefense_5ABC1B, gBattleDebugStatTextJP_Defense_5ABC11, gText_BattleStatName_Speed
 .elseif .L__inc_fragment_select_54a0826dc30b == 2
 
 	@ src/battle_debug.c:346 battle_debug_line_346 (+3 aliases)

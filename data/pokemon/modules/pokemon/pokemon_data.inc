@@ -42,14 +42,14 @@ gText_BattleStatName_Defense: @ 0x085AB065
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+5 aliases)
-	.globl gText_Rom_5AB06D
-gText_Rom_5AB06D: @ 0x085AB06D
+	.globl gText_BattleStatName_Speed
+gText_BattleStatName_Speed: @ 0x085AB06D
 	.string "すばやさ{EOS}"
-	.if (. - gText_Rom_5AB06D) > 0x5
-	.error "gText_Rom_5AB06D may not grow beyond its original slot"
+	.if (. - gText_BattleStatName_Speed) > 0x5
+	.error "gText_BattleStatName_Speed may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB06D) < 0x5
-	.space 0x5 - (. - gText_Rom_5AB06D)
+	.if (. - gText_BattleStatName_Speed) < 0x5
+	.space 0x5 - (. - gText_BattleStatName_Speed)
 	.endif
 
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+6 aliases)

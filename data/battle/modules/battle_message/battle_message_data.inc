@@ -1227,7 +1227,7 @@ sText_ExclamationMark4: @ 0x085AB04E
 	.4byte gText_BattleStatName_HP
 	.4byte gText_BattleStatName_Attack
 	.4byte gText_BattleStatName_Defense
-	.4byte gText_Rom_5AB06D
+	.4byte gText_BattleStatName_Speed
 	.4byte gText_BattleStatName_SpAttack
 	.4byte gText_BattleStatName_SpDefense
 	.4byte gText_BattleStatName_Accuracy
