@@ -167,31 +167,31 @@ sLandmarkInfo_08598A08: @ 0x08598A08
 	.2byte 0x08A1
 	.2byte 0
 sLandmarkInfo_08598A10: @ 0x08598A10
-	.4byte gText_Rom_5988A8
+	.4byte gText_RegionMap_Desert
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A18: @ 0x08598A18
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_5988A8 + 0x4
+	.4byte gText_RegionMap_WinstrateFamily
 	.2byte 0x08A3
 	.2byte 0
 sLandmarkInfo_08598A20: @ 0x08598A20
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_5988A8 + 0xF
+	.4byte gText_RegionMap_CableCarStation
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A28: @ 0x08598A28
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_5988A8 + 0x19
+	.4byte gText_RegionMap_GlassWorkshop
 	.2byte 0x08A4
 	.2byte 0
 sLandmarkInfo_08598A30: @ 0x08598A30
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_5988A8 + 0x23
+	.4byte gText_RegionMap_WeatherInstitute
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A38: @ 0x08598A38
