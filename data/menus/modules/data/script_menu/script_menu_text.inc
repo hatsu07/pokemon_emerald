@@ -952,15 +952,17 @@ gText_TrainerHillFloor2: @ 0x085FB902
 	.endif
 
 	@ src/data/script_menu.h:957 script_menu_line_957 (+1 aliases)
-	.globl gText_Rom_5FB905
-gText_Rom_5FB905: @ 0x085FB905
+	.globl gText_TrainerHillFloor3
+gText_TrainerHillFloor3: @ 0x085FB905
 	.string "3F{EOS}"
-	.if (. - gText_Rom_5FB905) > 0x3
-	.error "gText_Rom_5FB905 may not grow beyond its original slot"
+	.if (. - gText_TrainerHillFloor3) > 0x3
+	.error "gText_TrainerHillFloor3 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FB905) < 0x3
-	.space 0x3 - (. - gText_Rom_5FB905)
+	.if (. - gText_TrainerHillFloor3) < 0x3
+	.space 0x3 - (. - gText_TrainerHillFloor3)
 	.endif
+	.globl gText_TrainerHillFloor4
+gText_TrainerHillFloor4: @ 0x085FB908
 	@ analyzed canonical ROM range 0x085FB908-0x085FB90B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xA5, 0xC0, 0xFF, 0x00

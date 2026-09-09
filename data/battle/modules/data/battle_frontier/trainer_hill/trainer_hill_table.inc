@@ -7,8 +7,8 @@ sPointerTable_085FB90C:
 	@ pointer/nullable table
 	.4byte TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle + 0xE @ +0x0
 	.4byte gText_TrainerHillFloor2 @ +0x4
-	.4byte gText_Rom_5FB905 @ +0x8
-	.4byte gText_Rom_5FB905 + 0x3 @ +0xC
+	.4byte gText_TrainerHillFloor3 @ +0x8
+	.4byte gText_TrainerHillFloor4 @ +0xC
 	.4byte TrainerHillStartChallenge
 	.4byte GetOwnerState
 	.4byte GiveChallengePrize
