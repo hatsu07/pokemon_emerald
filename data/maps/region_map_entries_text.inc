@@ -115,16 +115,33 @@ gText_RegionMap_TunnelersRestHouse: @ 0x085988DF
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:434 region_map_entries_line_434
-	.globl gText_Rom_5988EA
-gText_Rom_5988EA: @ 0x085988EA
+	.globl gText_RegionMap_RusturfTunnel
+gText_RegionMap_RusturfTunnel: @ 0x085988EA
 	.string "カナシダトンネル{EOS}"
-	.if (. - gText_Rom_5988EA) > 0x9
-	.error "gText_Rom_5988EA may not grow beyond its original slot"
+	.if (. - gText_RegionMap_RusturfTunnel) > 0x9
+	.error "gText_RegionMap_RusturfTunnel may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5988EA) < 0x9
-	.space 0x9 - (. - gText_Rom_5988EA)
+	.if (. - gText_RegionMap_RusturfTunnel) < 0x9
+	.space 0x9 - (. - gText_RegionMap_RusturfTunnel)
 	.endif
-	@ Decoded text from ROM range: offset=0x5988F3, size=0x15
+	@ Region-map landmark name: Pokémon Day Care
+	.globl gText_RegionMap_PokemonDayCare
+gText_RegionMap_PokemonDayCare: @ 0x085988F3
 	.string "ポケモンそだてや{EOS}"
+	.if (. - gText_RegionMap_PokemonDayCare) > 0x9
+	.error "gText_RegionMap_PokemonDayCare may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_PokemonDayCare) < 0x9
+	.space 0x9 - (. - gText_RegionMap_PokemonDayCare)
+	.endif
+	@ Region-map landmark name: Safari Zone Entrance
+	.globl gText_RegionMap_SafariZoneEntrance
+gText_RegionMap_SafariZoneEntrance: @ 0x085988FC
 	.string "サファリゾーンいりぐち{EOS}"
+	.if (. - gText_RegionMap_SafariZoneEntrance) > 0xC
+	.error "gText_RegionMap_SafariZoneEntrance may not grow beyond its original slot"
+	.endif
+	.if (. - gText_RegionMap_SafariZoneEntrance) < 0xC
+	.space 0xC - (. - gText_RegionMap_SafariZoneEntrance)
+	.endif
 .endif

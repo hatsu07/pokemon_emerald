@@ -1,53 +1,59 @@
 	@ src/data/region_map/region_map_entries.h:581 region_map_entries_line_581
-	.globl gText_Rom_59895B
-gText_Rom_59895B: @ 0x0859895B
+	.globl gText_RegionMap_IslandCave
+gText_RegionMap_IslandCave: @ 0x0859895B
 	.string "こじまのよこあな{EOS}"
-	.if (. - gText_Rom_59895B) > 0x9
-	.error "gText_Rom_59895B may not grow beyond its original slot"
+	.if (. - gText_RegionMap_IslandCave) > 0x9
+	.error "gText_RegionMap_IslandCave may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59895B) < 0x9
-	.space 0x9 - (. - gText_Rom_59895B)
+	.if (. - gText_RegionMap_IslandCave) < 0x9
+	.space 0x9 - (. - gText_RegionMap_IslandCave)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:588 region_map_entries_line_588
-	.globl gText_Rom_598964
-gText_Rom_598964: @ 0x08598964
+	.globl gText_RegionMap_DesertRuins
+gText_RegionMap_DesertRuins: @ 0x08598964
 	.string "さばくいせき{EOS}"
-	.if (. - gText_Rom_598964) > 0x7
-	.error "gText_Rom_598964 may not grow beyond its original slot"
+	.if (. - gText_RegionMap_DesertRuins) > 0x7
+	.error "gText_RegionMap_DesertRuins may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_598964) < 0x7
-	.space 0x7 - (. - gText_Rom_598964)
+	.if (. - gText_RegionMap_DesertRuins) < 0x7
+	.space 0x7 - (. - gText_RegionMap_DesertRuins)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:574 region_map_entries_line_574
-	.globl gText_Rom_59896B
-gText_Rom_59896B: @ 0x0859896B
+	.globl gText_RegionMap_ScorchedSlab
+gText_RegionMap_ScorchedSlab: @ 0x0859896B
 	.string "ひでりのいわと{EOS}"
-	.if (. - gText_Rom_59896B) > 0x8
-	.error "gText_Rom_59896B may not grow beyond its original slot"
+	.if (. - gText_RegionMap_ScorchedSlab) > 0x8
+	.error "gText_RegionMap_ScorchedSlab may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59896B) < 0x8
-	.space 0x8 - (. - gText_Rom_59896B)
+	.if (. - gText_RegionMap_ScorchedSlab) < 0x8
+	.space 0x8 - (. - gText_RegionMap_ScorchedSlab)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:595 region_map_entries_line_595
-	.globl gText_Rom_598973
-gText_Rom_598973: @ 0x08598973
+	.globl gText_RegionMap_AncientTomb
+gText_RegionMap_AncientTomb: @ 0x08598973
 	.string "こだいづか{EOS}"
-	.if (. - gText_Rom_598973) > 0x6
-	.error "gText_Rom_598973 may not grow beyond its original slot"
+	.if (. - gText_RegionMap_AncientTomb) > 0x6
+	.error "gText_RegionMap_AncientTomb may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_598973) < 0x6
-	.space 0x6 - (. - gText_Rom_598973)
+	.if (. - gText_RegionMap_AncientTomb) < 0x6
+	.space 0x6 - (. - gText_RegionMap_AncientTomb)
 	.endif
 	@ landmark-name text fragments referenced by the landmark info table below
-	.globl gText_Rom_598979
-gText_Rom_598979: @ 0x08598979
-	.byte 0x05, 0x1C, 0x2A, 0x19, 0x0E, 0x07, 0x0C, 0x12, 0xFF
-	.globl gText_Rom_598982
-gText_Rom_598982: @ 0x08598982
-	.byte 0x06, 0x0E, 0x07, 0x6F, 0x66, 0x51, 0x19, 0x02, 0x04, 0xFF
+	.globl gText_RegionMap_SealedChamber
+gText_RegionMap_SealedChamber: @ 0x08598979
+	.string "おふれのせきしつ{EOS}"
+.if (. - gText_RegionMap_SealedChamber) != 0x9
+.error "gText_RegionMap_SealedChamber must retain its original byte length"
+.endif
+	.globl gText_RegionMap_FossilManiacsHouse
+gText_RegionMap_FossilManiacsHouse: @ 0x08598982
+	.string "かせきマニアのいえ{EOS}"
+.if (. - gText_RegionMap_FossilManiacsHouse) != 0xA
+.error "gText_RegionMap_FossilManiacsHouse must retain its original byte length"
+.endif
 	.globl gText_Rom_59898C
 gText_Rom_59898C: @ 0x0859898C
 	.string "ハンターのこや{EOS}"
@@ -64,45 +70,45 @@ gText_Rom_598999: @ 0x08598999
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1379 region_map_entries_line_1379
-	.globl gText_Rom_59899D
-gText_Rom_59899D: @ 0x0859899D
+	.globl gText_RegionMap_MirageTower
+gText_RegionMap_MirageTower: @ 0x0859899D
 	.string "げんえいのとう{EOS}"
-	.if (. - gText_Rom_59899D) > 0x8
-	.error "gText_Rom_59899D may not grow beyond its original slot"
+	.if (. - gText_RegionMap_MirageTower) > 0x8
+	.error "gText_RegionMap_MirageTower may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59899D) < 0x8
-	.space 0x8 - (. - gText_Rom_59899D)
+	.if (. - gText_RegionMap_MirageTower) < 0x8
+	.space 0x8 - (. - gText_RegionMap_MirageTower)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1456 region_map_entries_line_1456
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5989A5
-gText_Rom_5989A5: @ 0x085989A5
+	.globl gText_RegionMap_AlteringCave
+gText_RegionMap_AlteringCave: @ 0x085989A5
 	.string "へんげのどうくつ{EOS}"
-	.if (. - gText_Rom_5989A5) != 0x9
-	.error "gText_Rom_5989A5 must retain its original byte length"
+	.if (. - gText_RegionMap_AlteringCave) != 0x9
+	.error "gText_RegionMap_AlteringCave must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1449 region_map_entries_line_1449
-	.globl gText_Rom_5989AE
-gText_Rom_5989AE: @ 0x085989AE
+	.globl gText_RegionMap_DesertUnderpass
+gText_RegionMap_DesertUnderpass: @ 0x085989AE
 	.string "さばくのちかどう{EOS}"
-	.if (. - gText_Rom_5989AE) > 0x9
-	.error "gText_Rom_5989AE may not grow beyond its original slot"
+	.if (. - gText_RegionMap_DesertUnderpass) > 0x9
+	.error "gText_RegionMap_DesertUnderpass may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5989AE) < 0x9
-	.space 0x9 - (. - gText_Rom_5989AE)
+	.if (. - gText_RegionMap_DesertUnderpass) < 0x9
+	.space 0x9 - (. - gText_RegionMap_DesertUnderpass)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:1470 region_map_entries_line_1470
-	.globl gText_Rom_5989B7
-gText_Rom_5989B7: @ 0x085989B7
+	.globl gText_RegionMap_TrainerHill
+gText_RegionMap_TrainerHill: @ 0x085989B7
 	.string "トレーナーヒル{EOS}"
-	.if (. - gText_Rom_5989B7) > 0x8
-	.error "gText_Rom_5989B7 may not grow beyond its original slot"
+	.if (. - gText_RegionMap_TrainerHill) > 0x8
+	.error "gText_RegionMap_TrainerHill may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5989B7) < 0x8
-	.space 0x8 - (. - gText_Rom_5989B7)
+	.if (. - gText_RegionMap_TrainerHill) < 0x8
+	.space 0x8 - (. - gText_RegionMap_TrainerHill)
 	.endif
 	@ analyzed canonical ROM range 0x085989BF-0x08598C67
 	@ one-byte alignment padding before the landmark info table
@@ -205,31 +211,31 @@ sLandmarkInfo_08598A40: @ 0x08598A40
 	.2byte 0x08BA
 	.2byte 0
 sLandmarkInfo_08598A48: @ 0x08598A48
-	.4byte gText_Rom_5988EA
+	.4byte gText_RegionMap_RusturfTunnel
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A50: @ 0x08598A50
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_5988EA + 0x9
+	.4byte gText_RegionMap_PokemonDayCare
 	.2byte 0x08A6
 	.2byte 0
 sLandmarkInfo_08598A58: @ 0x08598A58
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_5988EA + 0x12
+	.4byte gText_RegionMap_SafariZoneEntrance
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A60: @ 0x08598A60
-	.4byte gText_Rom_598908
+	.4byte gText_RegionMap_MtPyre
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A68: @ 0x08598A68
-	.4byte gText_Rom_59890F
+	.4byte gText_RegionMap_ShoalCave
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598A70: @ 0x08598A70
-	.4byte gText_Rom_598918
+	.4byte gText_RegionMap_SeafloorCavern
 	.2byte 0x08A7
 	.2byte 0
 sLandmarkInfo_08598A78: @ 0x08598A78
@@ -249,41 +255,41 @@ sLandmarkInfo_08598A88: @ 0x08598A88
 	.2byte 0x08A5
 	.2byte 0
 sLandmarkInfo_08598A90: @ 0x08598A90
-	.4byte gText_Rom_598936
+	.4byte gText_RegionMap_FieryPath
 	.2byte 0x08AA
 	.2byte 0
 sLandmarkInfo_08598A98: @ 0x08598A98
-	.4byte gText_Rom_59893F
+	.4byte gText_RegionMap_JaggedPass
 	.2byte 0xFFFF
 	.2byte 0
 sLandmarkInfo_08598AA0: @ 0x08598AA0
 	@ ANALYSIS: SEMANTIC_NUMERIC_LANDMARK
 	@ Region-map landmark metadata/lookup data.
-	.4byte gText_Rom_598948 + 0x7
+	.4byte gText_RegionMap_BerryMastersHouse
 	.2byte 0x08C3
 	.2byte 0
 sLandmarkInfo_08598AA8: @ 0x08598AA8
-	.4byte gText_Rom_59895B
+	.4byte gText_RegionMap_IslandCave
 	.2byte 0x08B5
 	.2byte 0
 sLandmarkInfo_08598AB0: @ 0x08598AB0
-	.4byte gText_Rom_598964
+	.4byte gText_RegionMap_DesertRuins
 	.2byte 0x08B6
 	.2byte 0
 sLandmarkInfo_08598AB8: @ 0x08598AB8
-	.4byte gText_Rom_59896B
+	.4byte gText_RegionMap_ScorchedSlab
 	.2byte 0x08B8
 	.2byte 0
 sLandmarkInfo_08598AC0: @ 0x08598AC0
-	.4byte gText_Rom_598973
+	.4byte gText_RegionMap_AncientTomb
 	.2byte 0x08B9
 	.2byte 0
 sLandmarkInfo_08598AC8: @ 0x08598AC8
-	.4byte gText_Rom_598979
+	.4byte gText_RegionMap_SealedChamber
 	.2byte 0x08BC
 	.2byte 0
 sLandmarkInfo_08598AD0: @ 0x08598AD0
-	.4byte gText_Rom_598982
+	.4byte gText_RegionMap_FossilManiacsHouse
 	.2byte 0x08B7
 	.2byte 0
 sLandmarkInfo_08598AD8: @ 0x08598AD8
@@ -291,23 +297,23 @@ sLandmarkInfo_08598AD8: @ 0x08598AD8
 	.2byte 0x08BB
 	.2byte 0
 sLandmarkInfo_08598AE0: @ 0x08598AE0
-	.4byte gText_Rom_598948
+	.4byte gText_RegionMap_SkyPillar
 	.2byte 0x08BE
 	.2byte 0
 sLandmarkInfo_08598AE8: @ 0x08598AE8
-	.4byte gText_Rom_59899D
+	.4byte gText_RegionMap_MirageTower
 	.2byte 0x0078
 	.2byte 0
 sLandmarkInfo_08598AF0: @ 0x08598AF0
-	.4byte gText_Rom_5989A5
+	.4byte gText_RegionMap_AlteringCave
 	.2byte 0x08DD
 	.2byte 0
 sLandmarkInfo_08598AF8: @ 0x08598AF8
-	.4byte gText_Rom_5989AE
+	.4byte gText_RegionMap_DesertUnderpass
 	.2byte 0x08DE
 	.2byte 0
 sLandmarkInfo_08598B00: @ 0x08598B00
-	.4byte gText_Rom_5989B7
+	.4byte gText_RegionMap_TrainerHill
 	.2byte 0x08E2
 	.2byte 0
 

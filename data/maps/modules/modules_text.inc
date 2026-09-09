@@ -605,34 +605,34 @@ gRegionMapTextJP_Hanadanodoukutsu: @ Region Map semantic alias; cross-label cstr
 	.byte 0x6A, 0x65, 0x91, 0x19
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 7
 	@ src/data/region_map/region_map_entries.h:469 region_map_entries_line_469 (+1 aliases)
-	.globl gText_Rom_598908
-gText_Rom_598908: @ 0x08598908
+	.globl gText_RegionMap_MtPyre
+gText_RegionMap_MtPyre: @ 0x08598908
 	.string "おくりびやま{EOS}"
-	.if (. - gText_Rom_598908) > 0x7
-	.error "gText_Rom_598908 may not grow beyond its original slot"
+	.if (. - gText_RegionMap_MtPyre) > 0x7
+	.error "gText_RegionMap_MtPyre may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_598908) < 0x7
-	.space 0x7 - (. - gText_Rom_598908)
+	.if (. - gText_RegionMap_MtPyre) < 0x7
+	.space 0x7 - (. - gText_RegionMap_MtPyre)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:483 region_map_entries_line_483
-	.globl gText_Rom_59890F
-gText_Rom_59890F: @ 0x0859890F
+	.globl gText_RegionMap_ShoalCave
+gText_RegionMap_ShoalCave: @ 0x0859890F
 	.string "あさせのほらあな{EOS}"
-	.if (. - gText_Rom_59890F) > 0x9
-	.error "gText_Rom_59890F may not grow beyond its original slot"
+	.if (. - gText_RegionMap_ShoalCave) > 0x9
+	.error "gText_RegionMap_ShoalCave may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59890F) < 0x9
-	.space 0x9 - (. - gText_Rom_59890F)
+	.if (. - gText_RegionMap_ShoalCave) < 0x9
+	.space 0x9 - (. - gText_RegionMap_ShoalCave)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:490 region_map_entries_line_490
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_598918
-gText_Rom_598918: @ 0x08598918
+	.globl gText_RegionMap_SeafloorCavern
+gText_RegionMap_SeafloorCavern: @ 0x08598918
 	.string "かいていどうくつ{EOS}"
-	.if (. - gText_Rom_598918) != 0x9
-	.error "gText_Rom_598918 must retain its original byte length"
+	.if (. - gText_RegionMap_SeafloorCavern) != 0x9
+	.error "gText_RegionMap_SeafloorCavern must retain its original byte length"
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:399 region_map_entries_line_399
@@ -648,25 +648,25 @@ gText_Rom_598921: @ 0x08598921
 	.string "マユミのいえ{EOS}"
 
 	@ src/data/region_map/region_map_entries.h:532 region_map_entries_line_532
-	.globl gText_Rom_598936
-gText_Rom_598936: @ 0x08598936
+	.globl gText_RegionMap_FieryPath
+gText_RegionMap_FieryPath: @ 0x08598936
 	.string "ほのおのぬけみち{EOS}"
-	.if (. - gText_Rom_598936) > 0x9
-	.error "gText_Rom_598936 may not grow beyond its original slot"
+	.if (. - gText_RegionMap_FieryPath) > 0x9
+	.error "gText_RegionMap_FieryPath may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_598936) < 0x9
-	.space 0x9 - (. - gText_Rom_598936)
+	.if (. - gText_RegionMap_FieryPath) < 0x9
+	.space 0x9 - (. - gText_RegionMap_FieryPath)
 	.endif
 
 	@ src/data/region_map/region_map_entries.h:546 region_map_entries_line_546
-	.globl gText_Rom_59893F
-gText_Rom_59893F: @ 0x0859893F
+	.globl gText_RegionMap_JaggedPass
+gText_RegionMap_JaggedPass: @ 0x0859893F
 	.string "デコボコさんどう{EOS}"
-	.if (. - gText_Rom_59893F) > 0x9
-	.error "gText_Rom_59893F may not grow beyond its original slot"
+	.if (. - gText_RegionMap_JaggedPass) > 0x9
+	.error "gText_RegionMap_JaggedPass may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_59893F) < 0x9
-	.space 0x9 - (. - gText_Rom_59893F)
+	.if (. - gText_RegionMap_JaggedPass) < 0x9
+	.space 0x9 - (. - gText_RegionMap_JaggedPass)
 	.endif
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 8
 	@ src/data/region_map/region_map_entries.h:525 region_map_entries_line_525 (+1 aliases)
