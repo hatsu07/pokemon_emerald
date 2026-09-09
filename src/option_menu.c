@@ -42,7 +42,7 @@ extern u8 *gEwram_JP_0203B9BC;
 extern u8 *gSaveBlock2Ptr;
 
 extern const u8 gJPText_Player[];
-extern const u8 gText_Rom_5C8BAE[];
+extern const u8 gJPText_DiplomaHonorificSama[];
 extern const u8 gText_Rom_5C8BB1[];
 extern const u8 gText_DexNational[];
 extern const u8 gOptionMenuData_085C8BBB[];
@@ -139,7 +139,7 @@ void DisplayDiplomaText(void)
     text[i + 6] = EOS;
 
     PrintDiplomaText(text, 0x30, 2);
-    PrintDiplomaText(gText_Rom_5C8BAE, 0x58, 2);
+    PrintDiplomaText(gJPText_DiplomaHonorificSama, 0x58, 2);
     PrintDiplomaText(gOptionMenuData_085C8BBB, 0, 0x22);
 
     if (HasAllMons())
