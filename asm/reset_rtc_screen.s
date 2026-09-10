@@ -482,7 +482,7 @@ PrintTime: @ 0x0809E49C
 	.align 2, 0
 _0809E57C: .4byte 0x02021C7C
 _0809E580: .4byte 0x02021C40
-_0809E584: .4byte 0x084E8A6C
+_0809E584: .4byte gText_ResetRtcDaySuffix
 _0809E588: .4byte gResetRtcScreenData_084E8A6F
 	thumb_func_end PrintTime
 
@@ -694,7 +694,7 @@ Task_ResetRtc_1: @ 0x0809E6C0
 	b _0809E734
 	.align 2, 0
 _0809E704: .4byte 0x03005B68
-_0809E708: .4byte 0x084E8A6C
+_0809E708: .4byte gResetRtcCursorStateInfoBase
 _0809E70C: .4byte 0x03002360
 _0809E710: .4byte 0x0809E691
 _0809E714:

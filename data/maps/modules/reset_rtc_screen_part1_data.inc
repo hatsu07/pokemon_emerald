@@ -18,7 +18,9 @@ gResetRtcChooseTimeWindowTemplate: @ 0x084E8A64
 
 	@ asm/reset_rtc_screen.s:427 PrintTime
 .Lbatch85_alias_start_slot_4E8A6C: @ 0x084E8A6C
+.globl gText_ResetRtcDaySuffix
 gText_ResetRtcDaySuffix: @ 0x084E8A6C
+.globl gResetRtcCursorStateInfoBase
 gResetRtcCursorStateInfoBase: @ 0x084E8A6C
 	.string "にち{EOS}"
 	.if (. - .Lbatch85_alias_start_slot_4E8A6C) > 0x3

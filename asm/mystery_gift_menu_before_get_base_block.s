@@ -146,7 +146,7 @@ _08017F1A:
 	b _080180A4
 	.align 2, 0
 _08018004: .4byte sBGTemplates
-_08018008: .4byte 0x082C24B4
+_08018008: .4byte sMainWindows
 _0801800C:
 	ldr r0, _08018088
 	movs r1, #0

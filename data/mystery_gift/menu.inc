@@ -15,6 +15,7 @@ sBGTemplates:
 	.4byte 0x000010E1 @ BG1: charBase=0, mapBase=14, priority=1
 	.4byte 0x000020D2 @ BG2: charBase=0, mapBase=13, priority=2
 	.4byte 0x000030C3 @ BG3: charBase=0, mapBase=12, priority=3
+.globl sMainWindows
 sMainWindows:
 sWindowTemplate_MysteryGiftHeader:
 	.byte 0 @ bg
