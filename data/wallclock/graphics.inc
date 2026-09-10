@@ -12,4 +12,4 @@ gWallClock_Gfx: @ 0x0859130C
 	.if (. - gWallClock_Gfx) != 0x8F8
 	.error "gWallClock_Gfx exact asset size mismatch"
 	.endif
-	.globl gText_Rom_591C04
+	.globl gText_IsThisTheCorrectTime

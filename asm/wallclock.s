@@ -555,7 +555,7 @@ _08134CD4: .4byte 0x020205AC
 _08134CD8: .4byte gWallclockData_08591CB4
 _08134CDC: .4byte gWallclockData_08591CEC
 _08134CE0: .4byte gWallclockData_08591D04
-_08134CE4: .4byte 0x08591C1A
+_08134CE4: .4byte gText_Cancel4
 	thumb_func_end CB2_ViewWallClock
 
 	thumb_func_start WallClockMainCallback
@@ -758,7 +758,7 @@ Task_SetClock3: @ 0x08134E10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134E74: .4byte 0x08591C04
+_08134E74: .4byte gText_IsThisTheCorrectTime
 _08134E78: .4byte gWallclockData_08591C40
 _08134E7C: .4byte 0x03005B60
 _08134E80: .4byte 0x08134E85
