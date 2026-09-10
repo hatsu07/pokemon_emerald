@@ -1,14 +1,14 @@
 .if .L__inc_fragment_select_02b974ce9e73 == 1
 
 	@ asm/battle_message.s:3005 ChooseTypeOfMoveUsedString
-	.globl gText_Rom_5AB055
-gText_Rom_5AB055: @ 0x085AB055
+	.globl sText_ExclamationMark5
+sText_ExclamationMark5: @ 0x085AB055
 	.string "！{EOS}"
-	.if (. - gText_Rom_5AB055) > 0x2
-	.error "gText_Rom_5AB055 may not grow beyond its original slot"
+	.if (. - sText_ExclamationMark5) > 0x2
+	.error "sText_ExclamationMark5 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB055) < 0x2
-	.space 0x2 - (. - gText_Rom_5AB055)
+	.if (. - sText_ExclamationMark5) < 0x2
+	.space 0x2 - (. - sText_ExclamationMark5)
 	.endif
 	@ asm/pokemon.s:10677 BufferStatRoseMessage (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.

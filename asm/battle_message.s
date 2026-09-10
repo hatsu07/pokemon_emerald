@@ -3010,7 +3010,7 @@ _0814F9F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814FA00: .4byte 0x085AB055
+_0814FA00: .4byte sText_ExclamationMark5
 	thumb_func_end ChooseTypeOfMoveUsedString
 
 	thumb_func_start BattleMessage_BattlePutTextOnWindow
