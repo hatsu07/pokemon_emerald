@@ -229,7 +229,7 @@ _080F9F8C:
 	strh r0, [r4]
 	b _080F9FB2
 	.align 2, 0
-_080F9FA0: .4byte 0x085CC30F
+_080F9FA0: .4byte gText_PkmnFainted_FldPsn
 _080F9FA4:
 	ldr r0, _080F9FB8
 	strh r1, [r0]
