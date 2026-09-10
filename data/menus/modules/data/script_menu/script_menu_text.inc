@@ -76,16 +76,8 @@ gRegionMapTextJP_6noshima: @ Region Map semantic alias; opaque/raw base retained
 	.space 0x5 - (. - gRegionMapTextJP_6noshima)
 	.endif
 	@ analyzed canonical ROM range 0x0857CB89-0x0857CC18
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x1E, 0x13, 0x28, 0x19, 0x20, 0x11, 0xFF, 0x10, 0x06, 0x27, 0x19, 0x1A, 0x1F, 0xFF, 0x07, 0x2C
-	.byte 0x19, 0x20, 0x0B, 0x07, 0xFF, 0x07, 0x3E, 0x15, 0x46, 0x0C, 0xFF, 0xA4, 0x19, 0x0C, 0x1F, 0x00
-	.byte 0x20, 0x15, 0x14, 0xFF, 0xA7, 0x46, 0x2E, 0x00, 0x15, 0x15, 0x0C, 0x1F, 0xFF, 0xA8, 0x46, 0x2E
-	.byte 0x00, 0x15, 0x15, 0x0C, 0x1F, 0xFF, 0xA9, 0x46, 0x2E, 0x00, 0x15, 0x15, 0x0C, 0x1F, 0xFF, 0xAA
-	.byte 0x46, 0x2E, 0x00, 0x15, 0x15, 0x0C, 0x1F, 0xFF, 0x8B, 0xAE, 0x8D, 0x84, 0x5D, 0x78, 0x90, 0xAE
-	.byte 0x64, 0xFF, 0x20, 0x3E, 0x19, 0x22, 0x02, 0x2B, 0xFF, 0xA6, 0x19, 0x0C, 0x1F, 0x00, 0x01, 0x07
-	.byte 0x11, 0xFF, 0x05, 0x23, 0x02, 0x44, 0x19, 0x14, 0x03, 0xFF, 0x1A, 0x3E, 0x2A, 0x19, 0x0C, 0x1F
-	.byte 0xFF, 0x20, 0x45, 0x28, 0x19, 0x0B, 0x2E, 0x4F, 0x20, 0x11, 0xFF, 0x20, 0x3E, 0x19, 0x0B, 0x2E
-	.byte 0x4F, 0x20, 0x11, 0xFF, 0x02, 0x0E, 0x07, 0x19, 0x10, 0x16, 0xFF, 0x64, 0x7A, 0xAE, 0x65, 0xAE
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "ほてりのみち{EOS}たからのはま{EOS}きわのみさき{EOS}きずなばし{EOS}3のしま　みなと{EOS}6ばん　ななしま{EOS}7ばん　ななしま{EOS}8ばん　ななしま{EOS}9ばん　ななしま{EOS}ゴージャスリゾート{EOS}みずのめいろ{EOS}5のしま　あきち{EOS}おもいでのとう{EOS}はずれのしま{EOS}みどりのさんぽみち{EOS}みずのさんぽみち{EOS}いせきのたに{EOS}トレーナー"
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 2
 	@ src/data/script_menu.h:770 script_menu_line_770
 @ Continuation suffix of gBattleStringJP_PREVENTEDFROMWORKING.
@@ -107,7 +99,7 @@ gBattleStringJP_PKMNSXMADEITINEFFECTIVE: @ 0x085AA811
 	.string "かった！{EOS}"
 gBattleStringJP_FAILEDTOSWALLOW: @ 0x085AABAE
 @ proven battle string span 0x085AABAE-0x085AABBF; EOS-aligned
-	.byte 0x0C, 0x06, 0x0C, 0x00, 0x15, 0x16, 0x23, 0x00, 0x19, 0x20, 0x0A, 0x22, 0x15
+	.string "しかし　なにも　のみこめな"
 	.globl gBattleStringJP_WINDBECAMEHEATWAVE
 	.string "かった！{EOS}"
 .if (. - gBattleStringJP_FAILEDTOSWALLOW) != 0x12
@@ -632,8 +624,7 @@ sScriptMenuText_15BP: @ 0x085CADDE
 .globl sScriptMenuText_ILost
 sScriptMenuText_ILost: @ 0x085CAE3A
 @ proven script-menu text span 0x085CAE3A-0x085CAE43; EOS-aligned
-	.byte 0x0C, 0x36, 0x03, 0x48, 0x16
-	.string "まけた！{EOS}"
+	.string "しょうぶにまけた！{EOS}"
 .if (. - sScriptMenuText_ILost) != 0xA
 .error "sScriptMenuText_ILost span changed from proven 0xA bytes"
 .endif
@@ -641,7 +632,7 @@ sScriptMenuText_ILost: @ 0x085CAE3A
 .globl sScriptMenuText_IWontTell
 sScriptMenuText_IWontTell: @ 0x085CAE44
 @ proven script-menu text span 0x085CAE44-0x085CAE49; EOS-aligned
-.byte 0x05, 0x0C, 0x04, 0x15, 0x02, 0xFF
+.string "おしえない{EOS}"
 .if (. - sScriptMenuText_IWontTell) != 0x6
 .error "sScriptMenuText_IWontTell span changed from proven 0x6 bytes"
 .endif
@@ -649,7 +640,7 @@ sScriptMenuText_IWontTell: @ 0x085CAE44
 .globl sScriptMenuText_TradeCenter
 sScriptMenuText_TradeCenter: @ 0x085CAE4A
 @ proven script-menu text span 0x085CAE4A-0x085CAE52; EOS-aligned
-.byte 0x64, 0x7A, 0xAE, 0x95
+.string "トレード"
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 14
 	@ src/data/easy_chat/easy_chat_group_trainer.h:46 easy_chat_group_trainer_line_46
 	.string "センター{EOS}"
@@ -701,8 +692,7 @@ sScriptMenuText_OpenLevel2: @ 0x085CAEAA
 	.error "sScriptMenuText_OpenLevel2 must retain its original byte length"
 	.endif
 	@ ANALYSIS: RAW_RANGE offset=0x5CAEB2, size=0x11
-	.byte 0x9F, 0x59, 0x73, 0x7E, 0x19, 0x0C, 0x35, 0x29, 0x02, 0x14, 0x06, 0x3E, 0xFF, 0x23, 0x10, 0x0E
-	.byte 0x29
+	.string "ポケモンのしゅるいとかず{EOS}もたせる"
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:178 easy_chat_group_lifestyle_line_178 (+1 aliases)
 	.globl gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3
 gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3: @ 0x085CAEC3
@@ -724,9 +714,8 @@ sScriptMenuText_Symbols2: @ 0x085CAEC7
 	.space 0x5 - (. - sScriptMenuText_Symbols2)
 	.endif
 	@ analyzed canonical ROM range 0x085CAECC-0x085CAED0
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x10, 0x02, 0x0E, 0x2E, 0x19
-	.string "きろく{EOS}"
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "たいせんのきろく{EOS}"
 
 	@ src/data/script_menu.h:654 script_menu_line_654 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
@@ -738,7 +727,7 @@ sScriptMenuText_BattlePts: @ 0x085CAED5
 	.endif
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 16
 	@ ANALYSIS: RAW_RANGE offset=0x5CAEDD, size=0xD
-	.byte 0x60, 0x7C, 0xAE, 0x16, 0x12, 0x02, 0x13, 0xFF, 0x12, 0x2A, 0x13, 0x02, 0x08
+	.string "タワーについて{EOS}つれていく"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
 	.globl gEasyChatWord_Pokemon_Copy_Rom_5CAEEA
@@ -762,48 +751,47 @@ sScriptMenuText_BattleSalon: @ 0x085CAEEF
 	.space 0x7 - (. - sScriptMenuText_BattleSalon)
 	.endif
 	@ analyzed canonical ROM range 0x085CAEF6-0x085CAEF9
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x12, 0x03, 0x0C, 0x2E
-	.string "マルチ{EOS}"
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "つうしんマルチ{EOS}"
 @ Proven resegmentation of contiguous script-menu text chain 0x085CAEFE-0x085CAF3F
 .globl sScriptMenuText_BattleRules
 sScriptMenuText_BattleRules: @ 0x085CAEFE
-.byte 0x96, 0x64, 0x79, 0x44, 0x19, 0x00, 0x11, 0x35, 0x03, 0x02, 0xFF
+.string "バトルでの　ちゅうい{EOS}"
 .if (. - sScriptMenuText_BattleRules) != 0xB
 .error "sScriptMenuText_BattleRules must retain its proven 0xB-byte text span"
 .endif
 
 .globl sScriptMenuText_JudgeMind
 sScriptMenuText_JudgeMind: @ 0x085CAF09
-.byte 0x1A, 0x2E, 0x13, 0x02, 0xB3, 0x0A, 0x0A, 0x2B, 0xB4, 0xFF
+.string "はんてい「こころ」{EOS}"
 .if (. - sScriptMenuText_JudgeMind) != 0xA
 .error "sScriptMenuText_JudgeMind must retain its proven 0xA-byte text span"
 .endif
 
 .globl sScriptMenuText_JudgeSkill
 sScriptMenuText_JudgeSkill: @ 0x085CAF13
-.byte 0x1A, 0x2E, 0x13, 0x02, 0xB3, 0x2C, 0x3C, 0xB4, 0xFF
+.string "はんてい「わざ」{EOS}"
 .if (. - sScriptMenuText_JudgeSkill) != 0x9
 .error "sScriptMenuText_JudgeSkill must retain its proven 0x9-byte text span"
 .endif
 
 .globl sScriptMenuText_JudgeBody
 sScriptMenuText_JudgeBody: @ 0x085CAF1C
-.byte 0x1A, 0x2E, 0x13, 0x02, 0xB3, 0x06, 0x27, 0x41, 0xB4, 0xFF
+.string "はんてい「からだ」{EOS}"
 .if (. - sScriptMenuText_JudgeBody) != 0xA
 .error "sScriptMenuText_JudgeBody must retain its proven 0xA-byte text span"
 .endif
 
 .globl sScriptMenuText_Matchup
 sScriptMenuText_Matchup: @ 0x085CAF26
-.byte 0x08, 0x20, 0x01, 0x2C, 0x0E, 0xFF
+.string "くみあわせ{EOS}"
 .if (. - sScriptMenuText_Matchup) != 0x6
 .error "sScriptMenuText_Matchup must retain its proven 0x6-byte text span"
 .endif
 
 .globl sScriptMenuText_TourneyTree
 sScriptMenuText_TourneyTree: @ 0x085CAF2C
-.byte 0x64, 0xAE, 0x65, 0x72, 0x7E, 0x64, 0x1B, 0x36, 0x03, 0xFF
+.string "トーナメントひょう{EOS}"
 .if (. - sScriptMenuText_TourneyTree) != 0xA
 .error "sScriptMenuText_TourneyTree must retain its proven 0xA-byte text span"
 .endif
@@ -811,7 +799,7 @@ sScriptMenuText_TourneyTree: @ 0x085CAF2C
 .globl sScriptMenuText_DoubleKO
 sScriptMenuText_DoubleKO: @ 0x085CAF36
 @ Full DoubleKO text; suffix formerly emitted as gText_Knockout in easy_chat_group_people data
-.byte 0x91, 0x98, 0x79, 0x69, 0xA0, 0x58, 0x51, 0x53, 0x64, 0xFF
+.string "ダブルノックアウト{EOS}"
 .if (. - sScriptMenuText_DoubleKO) != 0xA
 .error "sScriptMenuText_DoubleKO must retain its proven 0xA-byte text span"
 .endif
@@ -932,6 +920,6 @@ gText_TrainerHillFloor3: @ 0x085FB905
 	.globl gText_TrainerHillFloor4
 gText_TrainerHillFloor4: @ 0x085FB908
 	@ analyzed canonical ROM range 0x085FB908-0x085FB90B
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0xA5, 0xC0, 0xFF, 0x00
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "4F{EOS}　"
 .endif

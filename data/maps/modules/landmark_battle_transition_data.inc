@@ -57,8 +57,7 @@ gText_RegionMap_FossilManiacsHouse: @ 0x08598982
 	.globl gText_RegionMap_DivingTreasureHuntersHouse
 gText_RegionMap_DivingTreasureHuntersHouse: @ 0x0859898C
 	.string "ハンターのこや{EOS}"
-	.byte 0x6F, 0x89, 0x6F, 0x41, 0x2E
-	.string "アジト{EOS}"
+	.string "マグマだんアジト{EOS}"
 
 	@ src/data/region_map/region_map_entries.h:1379 region_map_entries_line_1379
 	.globl gText_RegionMap_MirageTower

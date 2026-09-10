@@ -376,8 +376,8 @@ MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested: @ 0x082552ED
 	.globl MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle
 MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle: @ 0x08255316
 	@ analyzed canonical ROM range 0x08255316-0x08255322
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x7A, 0x9F, 0xAE, 0x64, 0x2D, 0x00, 0x06, 0x07, 0x1F, 0x08, 0x50, 0x10, 0x00
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "レポートを　かきまくった　"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
 	.globl MauvilleCity_PokemonCenter_1F_Text_SavedGameTrainerHeader
@@ -396,7 +396,7 @@ MauvilleCity_PokemonCenter_1F_Text_SavedGameAction: @ 0x08255329
 	.string "レポートを　かいた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SavedGameStory: @ 0x08255333
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nレポートを　かいた　らしい!\p{STR_VAR_3}ほど　ようじん　ぶかい\nトレーナーは　いない　だろう!{EOS}"
-	.byte 0x28, 0x35, 0x03, 0x0A, 0x03, 0x00, 0x1A, 0x50, 0x0C, 0x2E, 0x00
+	.string "りゅうこう　はっしん　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader: @ 0x08255387
 	.string "トレーナー"
@@ -414,7 +414,7 @@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction: @ 0x0825538D
 	.string "りゅうこうを　つくった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory: @ 0x08255399
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nりゅうこうを　うみだした　らしい!\p{STR_VAR_3}こそが　つぎつぎと\nホウエンの　りゅうこうを　うみだしている!{EOS}"
-	.byte 0x07, 0x19, 0x20, 0x2D, 0x00, 0x03, 0x04, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "きのみを　うえまくった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader: @ 0x082553F5
 	.string "トレーナー"
@@ -431,7 +431,7 @@ MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction: @ 0x082553FB
 	.string "きのみを　うえた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory: @ 0x08255404
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nきのみを　うめた　そうだ!\p{STR_VAR_3}は　でんせつの\nきのみ　ずき　だな!{EOS}"
-	.byte 0x3D, 0x13, 0x2E, 0x0C, 0x34, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "じてんしゃ　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader: @ 0x0825544E
 	.string "トレーナー"
@@ -448,7 +448,7 @@ MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction: @ 0x08255454
 	.string "じてんしゃを　こうかんした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory: @ 0x08255462
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nじてんしゃを　こうかんした　そうだ!\p{STR_VAR_3}は　よほどの\nじてんしゃ　だいすき　トレーナー　だな!{EOS}"
-	.byte 0x52, 0x7E, 0x60, 0x97, 0x85, 0xAE, 0x16, 0x00, 0x0A, 0x10, 0x04, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "インタビューに　こたえまくった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader: @ 0x082554C3
 	.string "トレーナー"
@@ -465,7 +465,7 @@ MauvilleCity_PokemonCenter_1F_Text_InterviewsAction: @ 0x082554C9
 	.string "インタビューに　こたえた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_InterviewsStory: @ 0x082554D6
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nインタビューを　うけた　そうだ!\p{STR_VAR_3}は　とても\nちゅうもく　される　トレーナー　だろう!{EOS}"
-	.byte 0x0C, 0x36, 0x03, 0x48, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "しょうぶ　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader: @ 0x0825552E
 	.string "トレーナー"
@@ -482,7 +482,7 @@ MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction: @ 0x08255534
 	.string "しょうぶ　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory: @ 0x0825553C
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nポケモン　しょうぶを　した　そうだ!\p{STR_VAR_3}は　トレーナーを　みると\nしょうぶ　せずに　おれない　トレーナーだ!{EOS}"
-	.byte 0x12, 0x06, 0x1F, 0x04, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "つかまえまくった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader: @ 0x0825559D
 	.string "トレーナー"
@@ -494,8 +494,8 @@ MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader: @ 0x0825559D
 	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader)
 	.endif
 	@ analyzed canonical ROM range 0x082555A3-0x082555A8
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x9F, 0x59, 0x73, 0x7E, 0x2D, 0x00
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "ポケモンを　"
 
 	@ src/pokedex_plus_hgss.c:202 sText_Dex_OWN
 	.globl sText_Dex_OWN
@@ -512,7 +512,7 @@ sText_Dex_OWN: @ 0x082555A9
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory: @ 0x082555AF
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}ひき　もの\nポケモンを　つかまえた　そうだ!\p{STR_VAR_3}こそ　でんせつの\nポケモン　つかまえ　じょうず　だ!{EOS}"
-	.byte 0x12, 0x28, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "つりまくった　"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
 	.globl MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTrainerHeader
@@ -531,7 +531,7 @@ MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction: @ 0x0825560C
 	.string "ポケモンを　つった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory: @ 0x08255616
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}ひき　もの\nポケモンを　つった　そうだ!\p{STR_VAR_3}こそ　でんせつの\nつり　めいじん　だ!{EOS}"
-	.byte 0x60, 0x6F, 0x8B, 0x2D, 0x00, 0x01, 0x10, 0x10, 0x22, 0x00, 0x12, 0x43, 0x09, 0x10, 0x00
+	.string "タマゴを　あたため　つづけた　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader: @ 0x0825566C
 	.string "トレーナー"
@@ -548,7 +548,7 @@ MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction: @ 0x08255672
 	.string "タマゴを　かえした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory: @ 0x0825567C
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}こ　もの　タマゴを\nかえした　そうだ!\p{STR_VAR_3}こそ　でんせつの\nタマゴ　あたため　トレーナーだ!{EOS}"
-	.byte 0x0C, 0x2E, 0x06, 0x00, 0x0B, 0x0E, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "しんか　させまくった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader: @ 0x082556CF
 	.string "トレーナー"
@@ -566,7 +566,7 @@ MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction: @ 0x082556D5
 	.string "ポケモンを　しんか　させた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory: @ 0x082556E3
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}ひきもの\nポケモンを　しんか　させたそうだ!\p{STR_VAR_3}こそ　さいこうの\nポケモン　しんか　マスターだ!{EOS}"
-	.byte 0x9F, 0x59, 0x73, 0x7E, 0x5E, 0x7E, 0x60, 0xAE, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "ポケモンセンター　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader: @ 0x0825573F
 	.string "トレーナー"
@@ -583,7 +583,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction: @ 0x08255745
 	.string "ポケモンセンターで　かいふくした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory: @ 0x08255756
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nポケモンセンターで　かいふく　したのだ!\p{STR_VAR_3}ほど　ポケモンセンターが\nすきな　トレーナーも　いない　だろう!{EOS}"
-	.byte 0x0B, 0x14, 0x37, 0x04, 0x28, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "さとがえり　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader: @ 0x082557B9
 	.string "トレーナー"
@@ -600,7 +600,7 @@ MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction: @ 0x082557BF
 	.string "じぶんの　いえで　かいふくした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory: @ 0x082557CF
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nじぶんの　いえで　かいふく　したのだ!\p{STR_VAR_3}ほど　さとがえりが\nすきな　トレーナーも　いないだろう!{EOS}"
-	.byte 0x5B, 0x6C, 0x7F, 0x78, 0x90, 0xAE, 0x7E, 0x16, 0x00, 0x02, 0x28, 0x47, 0x10, 0x50, 0x10, 0x00
+	.string "サファリゾーンに　いりびたった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader: @ 0x08255832
 	.string "トレーナー"
@@ -618,7 +618,7 @@ MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction: @ 0x08255838
 	.string "サファリゾーンに　はいった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory: @ 0x08255846
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nサファリゾーンに　はいった　そうだ!\p{STR_VAR_3}は　サファリゾーンでは\nやせいの　ちが　さわぐ　トレーナーだ!{EOS}"
-	.byte 0x02, 0x01, 0x02, 0x38, 0x28, 0x2D, 0x00, 0x0C, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "いあいぎりを　しまくった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader: @ 0x082558A8
 	.string "トレーナー"
@@ -635,7 +635,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedCutAction: @ 0x082558AE
 	.string "いあいぎり　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedCutStory: @ 0x082558B7
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nいあいぎりを　つかった　そうだ!\p{STR_VAR_3}は　いあいぎりが\nすきで　しょうがない　トレーナー　なのだ!{EOS}"
-	.byte 0x02, 0x2C, 0x2D, 0x00, 0x08, 0x41, 0x06, 0x3E, 0x16, 0x00, 0x05, 0x2A, 0x15, 0x02, 0x00
+	.string "いわを　くだかずに　おれない　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader: @ 0x08255918
 	.string "トレーナー"
@@ -652,7 +652,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction: @ 0x0825591E
 	.string "いわくだき　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory: @ 0x08255927
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nいわくだきを　つかった　そうだ!\p{STR_VAR_3}は　いわを　みたら\nくだかずに　おれない　トレーナー　なのだ!{EOS}"
-	.byte 0x1B, 0x50, 0x0A, 0x0C, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "ひっこし　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader: @ 0x08255984
 	.string "トレーナー"
@@ -670,7 +670,7 @@ MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction: @ 0x0825598A
 	.string "ひっこし　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory: @ 0x08255992
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nひみつきちを　ひっこし　したそうだ!\p{STR_VAR_3}は　ひっこしが\nとっても　すきな　トレーナー　なのだ!{EOS}"
-	.byte 0x1A, 0x18, 0x1F, 0x08, 0x28, 0x00
+	.string "はねまくり　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader: @ 0x082559E9
 	.string "トレーナー"
@@ -682,8 +682,8 @@ MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader: @ 0x082559E9
 	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader)
 	.endif
 	@ analyzed canonical ROM range 0x082559EF-0x082559F4
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x1A, 0x18, 0x29, 0x2D, 0x00, 0x12
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "はねるを　つ"
 
 	@ src/data/easy_chat/easy_chat_group_battle.h:46 easy_chat_group_battle_line_46
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix
@@ -700,7 +700,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix: @ 0x082559F5
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory: @ 0x082559F9
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nはねるを　つかった　らしい!\p{STR_VAR_3}は　はねる　のが\nとっても　すきな　トレーナー　なのだ!{EOS}"
-	.byte 0x01, 0x07, 0x27, 0x22, 0x15, 0x02, 0x00
+	.string "あきらめない　"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader
@@ -720,7 +720,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction: @ 0x08255A54
 	.string "わるあがき　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory: @ 0x08255A5D
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nわるあがきを　した　らしい!\p{STR_VAR_3}は　どんな　じょうきょう　でも\nけっして　あきらめない　トレーナーだ!{EOS}"
-	.byte 0x5D, 0x7B, 0xA0, 0x64, 0x19, 0x00
+	.string "スロットの　"
 
 	@ src/berry_blender.c:273 berry_blender_line_273
 	.globl MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin
@@ -740,7 +740,7 @@ MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction: @ 0x08255ABD
 	.string "スロットで　おおあたり　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory: @ 0x08255ACC
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nスロットで　おおあたり　した　らしい!\p{STR_VAR_3}は　スロットマシンを\nしりつくして　いる　トレーナーだ!{EOS}"
-	.byte 0x79, 0xAE, 0x7A, 0xA0, 0x64, 0x19, 0x00
+	.string "ルーレットの　"
 
 	@ src/berry_blender.c:273 berry_blender_line_273
 	.globl MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitleSuffixMeijin
@@ -765,7 +765,7 @@ MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction: @ 0x08255BA5
 	.string "バトルタワーに　ちょうせん　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory: @ 0x08255BB6
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nバトルタワーに　いどんだ　そうだ!\p{STR_VAR_3}は　バトルタワーに\nこだわりを　もっている　トレーナーだ!{EOS}"
-	.byte 0x98, 0x7A, 0x7E, 0x95, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "ブレンド　だいすき　"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
 	.globl MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTrainerHeader
@@ -784,7 +784,7 @@ MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction: @ 0x08255C18
 	.string "ポロックを　つくった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory: @ 0x08255C23
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nポロックを　つくった　そうだ!\p{STR_VAR_3}に　きのみブレンダーを\nつかわせたら　みぎに　でるものは　ないな!{EOS}"
-	.byte 0x5A, 0x7E, 0x63, 0x5D, 0x64, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "コンテスト　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader: @ 0x08255C7E
 	.string "トレーナー"
@@ -802,7 +802,7 @@ MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction: @ 0x08255C84
 	.string "コンテストに　さんか　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory: @ 0x08255C92
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nコンテストに　さんか　した　そうだ!\p{STR_VAR_3}は　じぶんの　ポケモンを\nひとに　みせるのが　だいすき　なんだろう!{EOS}"
-	.byte 0x5A, 0x7E, 0x63, 0x5D, 0x64, 0x19, 0x00
+	.string "コンテストの　"
 
 	@ src/battle_main.c:312 battle_main_line_312
 	.globl MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin
@@ -821,7 +821,7 @@ MauvilleCity_PokemonCenter_1F_Text_WonContestsAction: @ 0x08255CF2
 	.string "コンテストで　ゆうしょう　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_WonContestsStory: @ 0x08255D02
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nコンテストで　ゆうしょう　した　そうだ!\p{STR_VAR_3}は　とてつも　ない\nコンテスト　マスター　だろう!{EOS}"
-	.byte 0x06, 0x02, 0x23, 0x19, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "かいもの　だいすき　"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
 	.globl MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTrainerHeader
@@ -841,7 +841,7 @@ MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction: @ 0x08255D63
 	.string "かいものを　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory: @ 0x08255D6C
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nおみせで　かいものを　した　らしい!\p{STR_VAR_3}は　おみせに　はいると\nついつい　かいもの　する　トレーナーだな!{EOS}"
-	.byte 0x91, 0x53, 0x8D, 0x7E, 0x89, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "ダウジング　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader: @ 0x08255DCE
 	.string "トレーナー"
@@ -853,8 +853,8 @@ MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader: @ 0x08255DCE
 	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader)
 	.endif
 	@ analyzed canonical ROM range 0x08255DD4-0x08255DDE
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x91, 0x53, 0x8D, 0x7E, 0x89, 0x6F, 0x5C, 0x7E, 0x2D, 0x00, 0x12
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "ダウジングマシンを　つ"
 
 	@ src/data/easy_chat/easy_chat_group_battle.h:46 easy_chat_group_battle_line_46
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix
@@ -871,7 +871,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix: @ 0x08255DDF
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory: @ 0x08255DE3
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nダウジングマシンを　つかった　らしい!\p{STR_VAR_3}は\nさがしものが　だいすきな　トレーナーだな!{EOS}"
-	.byte 0x01, 0x22, 0x16, 0x00, 0x1C, 0x27, 0x2A, 0x10, 0x00
+	.string "あめに　ふられた　"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
 	.globl MauvilleCity_PokemonCenter_1F_Text_TimesRainedTrainerHeader
@@ -890,7 +890,7 @@ MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction: @ 0x08255E40
 	.string "あめに　ふられた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory: @ 0x08255E49
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nあめで　ずぶぬれに　なった　らしい!\p{STR_VAR_3}は　みずも　したたる\nいい　トレーナーっていう　かんじ　だな!{EOS}"
-	.byte 0x3E, 0x06, 0x2E, 0x44, 0x00, 0x0C, 0x27, 0x49, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "ずかんで　しらべまくった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader: @ 0x08255EAB
 	.string "トレーナー"
@@ -907,7 +907,7 @@ MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction: @ 0x08255EB1
 	.string "ずかんを　みた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory: @ 0x08255EB9
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nずかんを　みた　そうだ!\p{STR_VAR_3}は　ずかんで　ポケモンを\nしらべるのが　だいすきな　トレーナーだな!{EOS}"
-	.byte 0x78, 0x9A, 0x7E, 0x2D, 0x00, 0x10, 0x08, 0x0B, 0x2E, 0x00, 0x01, 0x12, 0x22, 0x10, 0x00
+	.string "リボンを　たくさん　あつめた　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader: @ 0x08255F1A
 	.string "トレーナー"
@@ -919,8 +919,8 @@ MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader: @ 0x08255F1A
 	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader)
 	.endif
 	@ analyzed canonical ROM range 0x08255F20-0x08255F24
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0x78, 0x9A, 0x7E, 0x2D, 0x00
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "リボンを　"
 
 	@ src/data/easy_chat/easy_chat_group_battle.h:334 easy_chat_group_battle_line_334
 	.globl MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix
@@ -937,7 +937,7 @@ MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix: @ 0x08255F25
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory: @ 0x08255F2A
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nリボンを　もらった　らしい!\p{STR_VAR_3}は　リボンを　あつめるのが\nとても　だいすきな　トレーナーだな!{EOS}"
-	.byte 0x41, 0x2E, 0x0B, 0x2D, 0x00, 0x14, 0x47, 0x05, 0x28, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "だんさを　とびおりまくった　"
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
 	.globl MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTrainerHeader
@@ -962,7 +962,7 @@ MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction: @ 0x08255FFE
 	.string "テレビを　みた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory: @ 0x08256006
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nテレビを　みた　らしい!\p{STR_VAR_3}は\nテレビ　だいすき　トレーナーだな!{EOS}"
-	.byte 0x3D, 0x06, 0x2E, 0x2D, 0x00, 0x07, 0x16, 0x00, 0x0D, 0x29, 0x00
+	.string "じかんを　きに　する　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader: @ 0x08256054
 	.string "トレーナー"
@@ -979,7 +979,7 @@ MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction: @ 0x0825605A
 	.string "とけいを　みた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory: @ 0x08256062
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nとけいを　みた　らしい!\p{STR_VAR_3}は　じかんを　きに　する\nきちょうめんな　トレーナーだな!{EOS}"
-	.byte 0x9F, 0x59, 0x73, 0x7E, 0x08, 0x3D, 0x16, 0x00, 0x01, 0x10, 0x28, 0x1F, 0x08, 0x50, 0x10, 0x00
+	.string "ポケモンくじに　あたりまくった　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader: @ 0x082560BF
 	.string "トレーナー"
@@ -996,7 +996,7 @@ MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction: @ 0x082560C5
 	.string "ポケモンくじで　あたった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory: @ 0x082560D2
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nポケモンくじで　あたった　らしい!\p{STR_VAR_3}は　ポケモンを　こうかん　する\nともだちが　とても　おおい　トレーナーだ!{EOS}"
-	.byte 0x0F, 0x41, 0x13, 0x24, 0x2D, 0x00, 0x12, 0x06, 0x02, 0x0A, 0x15, 0x0D, 0x00
+	.string "そだてやを　つかいこなす　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader: @ 0x08256139
 	.string "トレーナー"
@@ -1013,7 +1013,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction: @ 0x0825613F
 	.string "そだてやに　ポケモンを　あずけた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory: @ 0x08256150
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nそだてやに　あずけた　らしい!\p{STR_VAR_3}は　とにかく　そだてまくる\nモーレツな　トレーナーに　ちがいない!{EOS}"
-	.byte 0x7B, 0xAE, 0x9D, 0x53, 0x82, 0x52, 0x00, 0x41, 0x02, 0x0D, 0x07, 0x00
+	.string "ロープウェイ　だいすき　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader: @ 0x082561B0
 	.string "トレーナー"
@@ -1030,7 +1030,7 @@ MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction: @ 0x082561B6
 	.string "ロープウェイに　のった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory: @ 0x082561C2
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nロープウェイに　のった　らしい!\p{STR_VAR_3}は　うえに　したにと\nおおいそがしの　トレーナーだな!{EOS}"
-	.byte 0x05, 0x2E, 0x0E, 0x2E, 0x16, 0x00, 0x06, 0x26, 0x02, 0x43, 0x22, 0x19, 0x00
+	.string "おんせんに　かよいづめの　"
 	.globl MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader
 MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader: @ 0x0825621E
 	.string "トレーナー"

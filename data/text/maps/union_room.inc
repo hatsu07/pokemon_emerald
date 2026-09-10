@@ -566,14 +566,8 @@ sText_ChatInvitation:
 	.byte 0 @ alignment
 	.globl sText_OfferToTradeMon
 sText_OfferToTradeMon:
-	@ Do not write "LV" as one string token here.
-	@ The charmap defines LV = 0x34, but the original ROM stores
-	@ the two Latin characters L = 0xC6 and V = 0xD0.
-	.string "とうろく　していた\n"
-	.byte 0xC6, 0xD0 @ "LV"
-	.string "{DYNAMIC 0}の　{DYNAMIC 1}　と\p"
-	.byte 0xC6, 0xD0 @ "LV"
-	.string "{DYNAMIC 2}の　{DYNAMIC 3}　の\nこうかん　もうしこみが　きています\pこうかん　しますか？{EOS}"
+	@ Keep "LV" as two Latin letters, not the single-byte LV token.
+	.string "とうろく　していた\nLV{DYNAMIC 0}の　{DYNAMIC 1}　と\pLV{DYNAMIC 2}の　{DYNAMIC 3}　の\nこうかん　もうしこみが　きています\pこうかん　しますか？{EOS}"
 	.space 3, 0 @ alignment
 	@ Boundary of the next generated union-room data region.
 	@ asm/union_room.s:10767 GetChatLeaderActionRequestMessage

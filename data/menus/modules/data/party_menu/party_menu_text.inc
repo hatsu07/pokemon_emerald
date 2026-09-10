@@ -2,13 +2,11 @@
 	@ src/data/party_menu.h:802 party_menu_line_802
 	.string "いどう{EOS}"
 	@ analyzed canonical ROM range 0x0857CAA3-0x0857CAA8
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0xA3, 0xA1, 0x46, 0x2E, 0x00, 0x0D
-	.string "いどう{EOS}"
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "20ばん　すいどう{EOS}"
 	@ analyzed canonical ROM range 0x0857CAAD-0x0857CAB2
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0xA3, 0xA2, 0x46, 0x2E, 0x00, 0x0D
-	.string "いどう{EOS}"
+	@ Decoded text fragment; byte-verified against linked ROM
+	.string "21ばん　すいどう{EOS}"
 	@ Decoded text from ROM range: offset=0x57CAB7, size=0x50
 	.string "22ばん　どうろ{EOS}"
 	.string "23ばん　どうろ{EOS}"

@@ -569,16 +569,16 @@ gText_PokemonLeague: @ 0x0857CB34
 	.globl gRegionMapTextJP_Iwayamatonneru
 	.globl gRegionMapTextJP_Iwayamatonneru
 gRegionMapTextJP_Iwayamatonneru: @ Region Map semantic alias; opaque/raw base retained
-	@ text fragments: "イワヤマトンネル$", "ふたごじま$", "ポケモン"
-	.byte 0x52, 0x7C, 0x74, 0x6F, 0x64, 0x7E, 0x68, 0x79, 0xFF, 0x1C, 0x10, 0x3B, 0x3D, 0x1F, 0xFF, 0x9F
-	.byte 0x59, 0x73, 0x7E
-	.string "タワー{EOS}"
+	@ Decoded region map text fragments
+	.string "イワヤマトンネル{EOS}"
+	.string "ふたごじま{EOS}"
+	.string "ポケモンタワー{EOS}"
 	@ analyzed canonical ROM range 0x0857CB53-0x0857CB56
 	.globl gRegionMapTextJP_Hanadanodoukutsu
 	.globl gRegionMapTextJP_Hanadanodoukutsu
 gRegionMapTextJP_Hanadanodoukutsu: @ Region Map semantic alias; cross-label cstring base retained
-	@ text fragment: "ハナダの"
-	.byte 0x6A, 0x65, 0x91, 0x19
+	@ Decoded region map text fragment
+	.string "ハナダの"
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 7
 	@ src/data/region_map/region_map_entries.h:469 region_map_entries_line_469 (+1 aliases)
 	.globl gText_RegionMap_MtPyre
