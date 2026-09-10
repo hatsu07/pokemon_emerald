@@ -431,9 +431,9 @@ sPickupPercentages: @ 0x085DF7BE
 	.4byte BagMenu_MoveCursorCallback
 	.4byte PrintItemQuantityPlusGFX
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x12, 0x30, 0x00, 0x01
-	.globl sPointerTable_085DF7EC
+	.globl sItemMenuActions
 	@ confirmed contiguous ROM pointer table: 29 entries from this address
-sPointerTable_085DF7EC:
+sItemMenuActions:
 	@ ANALYSIS: SOURCE_RANGE offset=0x5DF7EC, size=0x78
 	@ semanticized-mass: resolved embedded ROM pointers
 	.4byte gText_ItemActionUse @ ROM pointer 0x085C93A3

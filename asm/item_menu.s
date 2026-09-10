@@ -3950,7 +3950,7 @@ PrintContextMenuItems: @ 0x081AC8BC
 	.align 2, 0
 _081AC92C: .4byte 0x0203CB20
 _081AC930: .4byte 0x00000828
-_081AC934: .4byte 0x085DF7EC
+_081AC934: .4byte sItemMenuActions
 	thumb_func_end PrintContextMenuItems
 
 	thumb_func_start PrintContextMenuItemGrid
@@ -4005,7 +4005,7 @@ PrintContextMenuItemGrid: @ 0x081AC938
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AC9A0: .4byte 0x085DF7EC
+_081AC9A0: .4byte sItemMenuActions
 _081AC9A4: .4byte 0x0203CB20
 	thumb_func_end PrintContextMenuItemGrid
 
@@ -4081,7 +4081,7 @@ Task_HandleInBattleItemMenuInput: @ 0x081AC9FC
 	bl _call_via_r1
 	b _081ACA62
 	.align 2, 0
-_081ACA38: .4byte 0x085DF7EC
+_081ACA38: .4byte sItemMenuActions
 _081ACA3C:
 	movs r0, #5
 	bl PlaySE
@@ -4105,7 +4105,7 @@ _081ACA62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ACA68: .4byte 0x085DF7EC
+_081ACA68: .4byte sItemMenuActions
 _081ACA6C: .4byte 0x0203CB20
 	thumb_func_end Task_HandleInBattleItemMenuInput
 
@@ -4275,7 +4275,7 @@ _081ACB92:
 	bl _call_via_r1
 	b _081ACBE8
 	.align 2, 0
-_081ACBC8: .4byte 0x085DF7EC
+_081ACBC8: .4byte sItemMenuActions
 _081ACBCC: .4byte 0x0203CB20
 _081ACBD0:
 	movs r0, #2
@@ -4293,7 +4293,7 @@ _081ACBE8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ACBF0: .4byte 0x085DF7EC
+_081ACBF0: .4byte sItemMenuActions
 	thumb_func_end Task_HandleOutOfBattleItemMenuInput
 
 	thumb_func_start IsValidContextMenuPos
