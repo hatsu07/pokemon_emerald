@@ -581,7 +581,7 @@ PrintLinkBattleRecord: @ 0x0813C384
 	b _0813C49A
 	.align 2, 0
 _0813C3FC: .4byte 0x0203A840
-_0813C400: .4byte 0x08593811
+_0813C400: .4byte sText_DashesNoPlayer
 _0813C404: .4byte 0x08593817
 _0813C408:
 	ldr r0, _0813C4A8
@@ -747,7 +747,7 @@ _0813C568: .4byte 0x02021C7C
 _0813C56C: .4byte 0x085937E0
 _0813C570: .4byte 0x03005AEC
 _0813C574: .4byte 0x00003150
-_0813C578: .4byte 0x08593801
+_0813C578: .4byte gText_WinLoseDraw
 	thumb_func_end ShowLinkBattleRecords
 
 	thumb_func_start RemoveRecordsWindow
