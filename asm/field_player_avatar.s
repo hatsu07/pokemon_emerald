@@ -4055,7 +4055,7 @@ CreateStopSurfingTask: @ 0x0808C0B4
 	bx r0
 	.align 2, 0
 _0808C100: .4byte 0x02037230
-_0808C104: .4byte 0x0808C10D
+_0808C104: .4byte taskFF_0805D1D4
 _0808C108: .4byte 0x03005B60
 	thumb_func_end CreateStopSurfingTask
 

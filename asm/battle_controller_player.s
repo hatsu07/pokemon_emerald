@@ -9328,7 +9328,7 @@ _0805BD10: .4byte 0x02023D08
 _0805BD14: .4byte gText_BattleYesNoChoice
 _0805BD18: .4byte 0x03005AD4
 _0805BD1C: .4byte 0x03005AC0
-_0805BD20: .4byte 0x080595E5
+_0805BD20: .4byte PlayerHandleUnknownYesNoInput
 _0805BD24:
 	bl PlayerBufferExecCompleted
 _0805BD28:
@@ -10688,7 +10688,7 @@ _0805C7F0: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _0805C7F4: .4byte 0x0000D6F8
 _0805C7F8: .4byte gTrainerBackPicPaletteTable
 _0805C7FC: .4byte 0x03005AF0
-_0805C800: .4byte 0x0805C885
+_0805C800: .4byte task05_08033660
 _0805C804: .4byte 0x03005B60
 _0805C808: .4byte 0x02024174
 _0805C80C: .4byte 0x02024158

@@ -34,7 +34,7 @@ CreatePokenavList: @ 0x081C797C
 	.align 2, 0
 _081C79B8: .4byte 0x000008A4
 _081C79BC: .4byte 0x00000888
-_081C79C0: .4byte 0x081C79FD
+_081C79C0: .4byte LoopedTask_sub_81C8254
 _081C79C4:
 	movs r0, #0
 _081C79C6:
@@ -51,7 +51,7 @@ IsCreatePokenavListTaskActive: @ 0x081C79CC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C79D8: .4byte 0x081C79FD
+_081C79D8: .4byte LoopedTask_sub_81C8254
 	thumb_func_end IsCreatePokenavListTaskActive
 
 	thumb_func_start DestroyPokenavList
@@ -269,7 +269,7 @@ _081C7B7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7B84: .4byte 0x081C7B99
+_081C7B84: .4byte LoopedTask_sub_81C83F0
 	thumb_func_end PrintListItems
 
 	thumb_func_start IsPrintListItemsTaskActive
@@ -280,7 +280,7 @@ IsPrintListItemsTaskActive: @ 0x081C7B88
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C7B94: .4byte 0x081C7B99
+_081C7B94: .4byte LoopedTask_sub_81C83F0
 	thumb_func_end IsPrintListItemsTaskActive
 
 	thumb_func_start LoopedTask_sub_81C83F0
@@ -514,7 +514,7 @@ _081C7D2E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7D44: .4byte 0x081C7D49
+_081C7D44: .4byte LoopedTask_sub_81C85A0
 	thumb_func_end CreateMoveListWindowTask
 
 	thumb_func_start LoopedTask_sub_81C85A0
@@ -818,7 +818,7 @@ PokenavList_EraseListForCheckPage: @ 0x081C7F24
 	bx r0
 	.align 2, 0
 _081C7F4C: .4byte 0x0000089C
-_081C7F50: .4byte 0x081C8019
+_081C7F50: .4byte LoopedTask_sub_81C8870
 	thumb_func_end PokenavList_EraseListForCheckPage
 
 	thumb_func_start PrintCheckPageInfo
@@ -852,7 +852,7 @@ PrintCheckPageInfo: @ 0x081C7F54
 	.align 2, 0
 _081C7F8C: .4byte 0x00000888
 _081C7F90: .4byte 0x0000089C
-_081C7F94: .4byte 0x081C8101
+_081C7F94: .4byte LoopedTask_sub_81C8958
 	thumb_func_end PrintCheckPageInfo
 
 	thumb_func_start PokenavList_ReshowListFromCheckPage
@@ -877,7 +877,7 @@ PokenavList_ReshowListFromCheckPage: @ 0x081C7F98
 	bx r0
 	.align 2, 0
 _081C7FC0: .4byte 0x0000089C
-_081C7FC4: .4byte 0x081C81D1
+_081C7FC4: .4byte LoopedTask_sub_81C8A28
 	thumb_func_end PokenavList_ReshowListFromCheckPage
 
 	thumb_func_start PokenavList_IsTaskActive

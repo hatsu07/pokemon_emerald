@@ -428,7 +428,7 @@ _0817573E:
 	.align 2, 0
 _08175744: .4byte 0x02037C74
 _08175748: .4byte 0x03005B60
-_0817574C: .4byte 0x08175751
+_0817574C: .4byte c2_080C9BFC
 	thumb_func_end Task_ReadyBikeScene
 
 	thumb_func_start c2_080C9BFC

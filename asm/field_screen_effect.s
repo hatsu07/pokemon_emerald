@@ -303,7 +303,7 @@ FieldCB_ReturnToFieldCableLink: @ 0x080AEB10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEB2C: .4byte 0x080AEAA1
+_080AEB2C: .4byte task_mpl_807DD60
 	thumb_func_end FieldCB_ReturnToFieldCableLink
 
 	thumb_func_start Task_ReturnToFieldWirelessLink
@@ -483,8 +483,8 @@ _080AEC7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEC8C: .4byte 0x080AEF0D
-_080AEC90: .4byte 0x080AEE4D
+_080AEC8C: .4byte task_map_chg_seq_0807E2CC
+_080AEC90: .4byte task_map_chg_seq_0807E20C
 	thumb_func_end SetUpWarpExitTask
 
 	thumb_func_start mapldr_default
@@ -541,7 +541,7 @@ FieldCB_SpinEnterWarp: @ 0x080AECE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AED04: .4byte 0x080AFA5D
+_080AED04: .4byte task0A_mpl_807E31C
 	thumb_func_end FieldCB_SpinEnterWarp
 
 	thumb_func_start FieldCB_MossdeepGymWarpExit
@@ -560,7 +560,7 @@ FieldCB_MossdeepGymWarpExit: @ 0x080AED08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AED30: .4byte 0x080AEF0D
+_080AED30: .4byte task_map_chg_seq_0807E2CC
 	thumb_func_end FieldCB_MossdeepGymWarpExit
 
 	thumb_func_start Task_ExitDoor
@@ -899,7 +899,7 @@ FieldCB_ReturnToFieldNoScript: @ 0x080AEFD0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEFE8: .4byte 0x080AEFAD
+_080AEFE8: .4byte task_mpl_807E3C8
 	thumb_func_end FieldCB_ReturnToFieldNoScript
 
 	thumb_func_start FieldCB_ReturnToFieldNoScriptCheckMusic
@@ -914,7 +914,7 @@ FieldCB_ReturnToFieldNoScriptCheckMusic: @ 0x080AEFEC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF008: .4byte 0x080AEFAD
+_080AF008: .4byte task_mpl_807E3C8
 	thumb_func_end FieldCB_ReturnToFieldNoScriptCheckMusic
 
 	thumb_func_start PaletteFadeActive
@@ -2805,7 +2805,7 @@ Script_FadeOutMapMusic: @ 0x080AFEB0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFEC4: .4byte 0x080AFEC9
+_080AFEC4: .4byte task50_0807F0C8
 	thumb_func_end Script_FadeOutMapMusic
 
 	thumb_func_start task50_0807F0C8

@@ -61,7 +61,7 @@ oei_task_add: @ 0x081354CC
 	bx r1
 	.align 2, 0
 _081354E8: .4byte 0x0203A80C
-_081354EC: .4byte 0x081354F1
+_081354EC: .4byte task08_080C9820
 	thumb_func_end oei_task_add
 
 	thumb_func_start task08_080C9820
@@ -489,6 +489,6 @@ _08135842:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135848: .4byte 0x080FEB0D
+_08135848: .4byte task08_080A1C44
 _0813584C: .4byte 0x03005B60
 	thumb_func_end FldEff_UseDigFinish

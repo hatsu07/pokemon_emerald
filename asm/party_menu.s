@@ -2381,7 +2381,7 @@ Task_ClosePartyMenu: @ 0x081B0F90
 	bx r0
 	.align 2, 0
 _081B0FC0: .4byte 0x03005B60
-_081B0FC4: .4byte 0x081B0FC9
+_081B0FC4: .4byte c3_0811FAB4
 	thumb_func_end Task_ClosePartyMenu
 
 	thumb_func_start c3_0811FAB4
@@ -8338,7 +8338,7 @@ CB2_SelectBagItemToGive: @ 0x081B3E64
 	bl GoToBagMenu
 	b _081B3E88
 	.align 2, 0
-_081B3E7C: .4byte 0x081B3E91
+_081B3E7C: .4byte c2_8123744
 _081B3E80:
 	ldr r1, _081B3E8C
 	movs r0, #2
@@ -8347,7 +8347,7 @@ _081B3E88:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B3E8C: .4byte 0x081B3E91
+_081B3E8C: .4byte c2_8123744
 	thumb_func_end CB2_SelectBagItemToGive
 
 	thumb_func_start c2_8123744
@@ -12295,7 +12295,7 @@ CB2_ShowPartyMenuForItemUse: @ 0x081B5E1C
 	lsrs r6, r0, #0x18
 	b _081B5E60
 	.align 2, 0
-_081B5E44: .4byte 0x081B5EF5
+_081B5E44: .4byte c2_815ABFC
 _081B5E48: .4byte 0x03002360
 _081B5E4C: .4byte 0x00000439
 _081B5E50:
@@ -15977,7 +15977,7 @@ _081B7C12:
 	bx r0
 	.align 2, 0
 _081B7C38: .4byte CB2_ReturnToPyramidBagMenu
-_081B7C3C: .4byte 0x081B5EF5
+_081B7C3C: .4byte c2_815ABFC
 _081B7C40: .4byte Task_HandleChooseMonInput
 _081B7C44: .4byte 0x0203CB94
 _081B7C48: .4byte 0x0203CB48
@@ -17342,7 +17342,7 @@ ChooseMonForInBattleItem: @ 0x081B8690
 	bx r0
 	.align 2, 0
 _081B86C4: .4byte Task_HandleChooseMonInput
-_081B86C8: .4byte 0x081B5EF5
+_081B86C8: .4byte c2_815ABFC
 	thumb_func_end ChooseMonForInBattleItem
 
 	thumb_func_start GetPartyMenuActionsTypeInBattle

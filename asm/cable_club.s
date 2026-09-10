@@ -1598,7 +1598,7 @@ Task_ReestablishLink: @ 0x080B28F0
 	b _080B2930
 	.align 2, 0
 _080B291C: .4byte 0x03005B68
-_080B2920: .4byte 0x080B3189
+_080B2920: .4byte task00_08081A90
 _080B2924:
 	cmp r2, #9
 	ble _080B2930
@@ -2811,7 +2811,7 @@ _080B3298:
 	bl CreateTask
 	b _080B32EE
 	.align 2, 0
-_080B32A8: .4byte 0x080B3189
+_080B32A8: .4byte task00_08081A90
 _080B32AC:
 	ldrh r0, [r5, #2]
 	adds r0, #1

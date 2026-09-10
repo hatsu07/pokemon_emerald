@@ -687,7 +687,7 @@ _08168720: .4byte 0x02023D08
 _08168724: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08168728: .4byte 0x02024174
 _0816872C: .4byte 0x000027F9
-_08168730: .4byte 0x08058D11
+_08168730: .4byte c3_0802FDF4
 _08168734: .4byte 0x02023D12
 _08168738: .4byte 0x02024190
 	thumb_func_end WallyIntro_WaitForShinyAnimAndHealthbox

@@ -25,7 +25,7 @@ EnterUnionRoomChat: @ 0x0801DBBC
 	.align 2, 0
 _0801DBE8: .4byte 0x02022938
 _0801DBEC: .4byte 0x03002350
-_0801DBF0: .4byte 0x0801DC79
+_0801DBF0: .4byte c2_081284E0
 	thumb_func_end EnterUnionRoomChat
 
 	thumb_func_start InitUnionRoomChat

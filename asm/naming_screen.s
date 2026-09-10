@@ -1470,7 +1470,7 @@ MoveCursorToOKButton: @ 0x080E2E50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E2E70: .4byte 0x080E2EED
+_080E2E70: .4byte Task_80E39BC
 _080E2E74: .4byte 0x03005B60
 	thumb_func_end MoveCursorToOKButton
 
@@ -1503,7 +1503,7 @@ TryStartButtonFlash: @ 0x080E2E78
 	strh r0, [r4, #0xc]
 	b _080E2EE4
 	.align 2, 0
-_080E2EB0: .4byte 0x080E2EED
+_080E2EB0: .4byte Task_80E39BC
 _080E2EB4: .4byte 0x03005B60
 _080E2EB8:
 	cmp r5, #3

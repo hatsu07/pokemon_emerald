@@ -3508,7 +3508,7 @@ CB2_ReturnToFieldCableClub: @ 0x080859DC
 	.align 2, 0
 _080859F4: .4byte 0x03005B0C
 _080859F8: .4byte FieldCB_ReturnToFieldWirelessLink
-_080859FC: .4byte 0x08085A01
+_080859FC: .4byte c2_80567AC
 	thumb_func_end CB2_ReturnToFieldCableClub
 
 	thumb_func_start c2_80567AC

@@ -7506,7 +7506,7 @@ _0800F2B4:
 	bx r1
 	.align 2, 0
 _0800F2BC: .4byte 0x030050A0
-_0800F2C0: .4byte 0x0800F255
+_0800F2C0: .4byte rfu_func_080F97B8
 	thumb_func_end IsSendingKeysToRfu
 
 	thumb_func_start StartSendingKeysToRfu
@@ -7532,7 +7532,7 @@ _0800F2E4: .4byte 0x030050A0
 _0800F2E8: .4byte sASCII_RfuSourceFile
 _0800F2EC: .4byte 0x000005E6
 _0800F2F0: .4byte sASCII_RfuFuncNullAssertion
-_0800F2F4: .4byte 0x0800F255
+_0800F2F4: .4byte rfu_func_080F97B8
 	thumb_func_end StartSendingKeysToRfu
 
 	thumb_func_start Rfu_set_zero
@@ -8504,7 +8504,7 @@ _0800FA32:
 	.align 2, 0
 _0800FA40: .4byte 0x0202257C
 _0800FA44: .4byte 0x030050A0
-_0800FA48: .4byte 0x0800FA4D
+_0800FA48: .4byte rfufunc_80F9F44
 	thumb_func_end Rfu_InitBlockSend
 
 	thumb_func_start rfufunc_80F9F44
@@ -8619,7 +8619,7 @@ _0800FB14:
 	.align 2, 0
 _0800FB1C: .4byte 0x030050A0
 _0800FB20: .4byte 0x030031B0
-_0800FB24: .4byte 0x0800FB29
+_0800FB24: .4byte rfufunc_80FA020
 	thumb_func_end SendNextBlock
 
 	thumb_func_start rfufunc_80FA020

@@ -2038,7 +2038,7 @@ BootUpSoundTMHM: @ 0x080FE7E4
 	bx r0
 	.align 2, 0
 _080FE808: .4byte 0x03005B60
-_080FE80C: .4byte 0x080FE811
+_080FE80C: .4byte task08_0809AD8C
 	thumb_func_end BootUpSoundTMHM
 
 	thumb_func_start task08_0809AD8C
@@ -2439,7 +2439,7 @@ re_escape_rope: @ 0x080FEB28
 	.align 2, 0
 _080FEB58: .4byte 0x03005B60
 _080FEB5C: .4byte 0x02021C7C
-_080FEB60: .4byte 0x080FEB0D
+_080FEB60: .4byte task08_080A1C44
 	thumb_func_end re_escape_rope
 
 	thumb_func_start CanUseEscapeRopeOnCurrMap
