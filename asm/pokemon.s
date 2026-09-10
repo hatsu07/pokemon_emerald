@@ -14238,7 +14238,7 @@ _0806E482:
 _0806E4B8: .4byte 0x02023D12
 _0806E4BC: .4byte 0x02022C1C
 _0806E4C0: .4byte 0x0202415C
-_0806E4C4: .4byte 0x085AA7DF
+_0806E4C4: .4byte gText_PkmnsXPreventsSwitching
 _0806E4C8: .4byte 0x02021C7C
 	thumb_func_end SetMonPreventsSwitchingString
 

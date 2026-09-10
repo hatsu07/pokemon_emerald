@@ -1,14 +1,14 @@
 
 	@ asm/pokemon.s:14238 SetMonPreventsSwitchingString
-	.globl gText_Rom_5AA7DF
-gText_Rom_5AA7DF: @ 0x085AA7DF
+	.globl gText_PkmnsXPreventsSwitching
+gText_PkmnsXPreventsSwitching: @ 0x085AA7DF
 	.globl gBattleStringJP_PREVENTEDFROMWORKING
 	.string "{0xFD}{0x00}の　{0xFD}{0x17}で\n{0xFD}{0x01}を　もどすことが　できない！\p{EOS}"
-	.if (. - gText_Rom_5AA7DF) > 0x1a
-	.error "gText_Rom_5AA7DF may not grow beyond its original slot"
+	.if (. - gText_PkmnsXPreventsSwitching) > 0x1a
+	.error "gText_PkmnsXPreventsSwitching may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AA7DF) < 0x1a
-	.space 0x1a - (. - gText_Rom_5AA7DF)
+	.if (. - gText_PkmnsXPreventsSwitching) < 0x1a
+	.space 0x1a - (. - gText_PkmnsXPreventsSwitching)
 	.endif
 @ STRINGID STRINGID_PREVENTEDFROMWORKING; direct semantic start.
 @ First 0x13 bytes are emitted here; final 0x5-byte suffix is emitted
