@@ -165,7 +165,7 @@ GetGroundEffectFlags_Reflection: @ 0x080960C0
 	str r1, [r5]
 	b _08096112
 	.align 2, 0
-_08096104: .4byte 0x084E6A30
+_08096104: .4byte sReflectionGroundEffectFlags
 _08096108:
 	ldrb r1, [r4, #2]
 	movs r0, #3

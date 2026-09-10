@@ -1672,8 +1672,11 @@ sMovementActionFuncs_DestroyExtraTaskIfAtTop: @ 0x084E6A28
 	.4byte MovementAction_DestroyExtraTaskIfAtTop_Step0
 	.4byte EventObjectMovement_MovementAction_Finish
 	@ Resolved pointer table; original ROM range 0x4E6A30..0x4E6A37.
-	.4byte PSR_T_BIT
-	.4byte TYPE_DRAGON
+    @ Local reflectionFlags initializer used by GetGroundEffectFlags_Reflection.
+    .globl sReflectionGroundEffectFlags
+sReflectionGroundEffectFlags: @ 0x084E6A30
+    .4byte (1 << 5) @ GROUND_EFFECT_FLAG_ICE_REFLECTION
+    .4byte (1 << 4) @ GROUND_EFFECT_FLAG_WATER_REFLECTION
 	.globl gJumpLandingMetatileBehaviorPredicates
 gJumpLandingMetatileBehaviorPredicates: @ 0x084E6A38
 	.4byte MetatileBehavior_IsTallGrass
