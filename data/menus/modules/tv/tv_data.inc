@@ -1,13 +1,13 @@
 
-	@ src/data/easy_chat/easy_chat_group_conditions.h:172 easy_chat_group_conditions_line_172 (+1 aliases)
-	.globl gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0
-gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0: @ 0x085CBFC0
+	@ src/strings.c: gText_Excellent; used by DoTVShow3CheersForPokeblocks
+	.globl gText_Excellent
+gText_Excellent: @ 0x085CBFC0
 	.string "さいこう{EOS}"
-	.if (. - gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0) > 0x5
-	.error "gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0 may not grow beyond its original slot"
+	.if (. - gText_Excellent) > 0x5
+	.error "gText_Excellent may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0) < 0x5
-	.space 0x5 - (. - gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0)
+	.if (. - gText_Excellent) < 0x5
+	.space 0x5 - (. - gText_Excellent)
 	.endif
 
 	@ src/data/script_menu.h:294 script_menu_line_294
@@ -21,37 +21,37 @@ gText_SoSo: @ 0x085CBFC5
 	.space 0x5 - (. - gText_SoSo)
 	.endif
 
-	@ asm/tv.s:14229 DoTVShow3CheersForPokeblocks
-	.globl gText_Rom_5CBFCA
-gText_Rom_5CBFCA: @ 0x085CBFCA
+	@ src/strings.c: gText_Bad; used by DoTVShow3CheersForPokeblocks
+	.globl gText_Bad
+gText_Bad: @ 0x085CBFCA
 	.string "まずい{EOS}"
-	.if (. - gText_Rom_5CBFCA) > 0x4
-	.error "gText_Rom_5CBFCA may not grow beyond its original slot"
+	.if (. - gText_Bad) > 0x4
+	.error "gText_Bad may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFCA) < 0x4
-	.space 0x4 - (. - gText_Rom_5CBFCA)
+	.if (. - gText_Bad) < 0x4
+	.space 0x4 - (. - gText_Bad)
 	.endif
 
-	@ asm/tv.s:14237 DoTVShow3CheersForPokeblocks
-	.globl gText_Rom_5CBFCE
-gText_Rom_5CBFCE: @ 0x085CBFCE
+	@ src/strings.c: gText_TheWorst; used by DoTVShow3CheersForPokeblocks
+	.globl gText_TheWorst
+gText_TheWorst: @ 0x085CBFCE
 	.string "さいあく{EOS}"
-	.if (. - gText_Rom_5CBFCE) > 0x5
-	.error "gText_Rom_5CBFCE may not grow beyond its original slot"
+	.if (. - gText_TheWorst) > 0x5
+	.error "gText_TheWorst may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFCE) < 0x5
-	.space 0x5 - (. - gText_Rom_5CBFCE)
+	.if (. - gText_TheWorst) < 0x5
+	.space 0x5 - (. - gText_TheWorst)
 	.endif
 
-	@ asm/tv.s:14076 DoTVShow3CheersForPokeblocks
-	.globl gText_Rom_5CBFD3
-gText_Rom_5CBFD3: @ 0x085CBFD3
+	@ src/strings.c: gText_Spicy2; used by DoTVShow3CheersForPokeblocks
+	.globl gText_Spicy2
+gText_Spicy2: @ 0x085CBFD3
 	.string "から{EOS}"
-	.if (. - gText_Rom_5CBFD3) > 0x3
-	.error "gText_Rom_5CBFD3 may not grow beyond its original slot"
+	.if (. - gText_Spicy2) > 0x3
+	.error "gText_Spicy2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFD3) < 0x3
-	.space 0x3 - (. - gText_Rom_5CBFD3)
+	.if (. - gText_Spicy2) < 0x3
+	.space 0x3 - (. - gText_Spicy2)
 	.endif
 
 	@ src/strings.c:651 gText_Dry2
@@ -65,24 +65,24 @@ gText_Dry2: @ 0x085CBFD6
 	.space 0x3 - (. - gText_Dry2)
 	.endif
 
-	@ asm/tv.s:14092 DoTVShow3CheersForPokeblocks
-	.globl gText_Rom_5CBFD9
-gText_Rom_5CBFD9: @ 0x085CBFD9
+	@ src/strings.c: gText_Sweet2; used by DoTVShow3CheersForPokeblocks
+	.globl gText_Sweet2
+gText_Sweet2: @ 0x085CBFD9
 	.string "あま{EOS}"
-	.if (. - gText_Rom_5CBFD9) > 0x3
-	.error "gText_Rom_5CBFD9 may not grow beyond its original slot"
+	.if (. - gText_Sweet2) > 0x3
+	.error "gText_Sweet2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFD9) < 0x3
-	.space 0x3 - (. - gText_Rom_5CBFD9)
+	.if (. - gText_Sweet2) < 0x3
+	.space 0x3 - (. - gText_Sweet2)
 	.endif
 
-	@ asm/tv.s:14100 DoTVShow3CheersForPokeblocks
-	.globl gText_Rom_5CBFDC
-gText_Rom_5CBFDC: @ 0x085CBFDC
+	@ src/strings.c: gText_Bitter2; used by DoTVShow3CheersForPokeblocks
+	.globl gText_Bitter2
+gText_Bitter2: @ 0x085CBFDC
 	.string "にが{EOS}"
-	.if (. - gText_Rom_5CBFDC) > 0x3
-	.error "gText_Rom_5CBFDC may not grow beyond its original slot"
+	.if (. - gText_Bitter2) > 0x3
+	.error "gText_Bitter2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFDC) < 0x3
-	.space 0x3 - (. - gText_Rom_5CBFDC)
+	.if (. - gText_Bitter2) < 0x3
+	.space 0x3 - (. - gText_Bitter2)
 	.endif

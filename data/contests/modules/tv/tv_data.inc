@@ -21,24 +21,24 @@ gText_Rom_5CBFB2: @ 0x085CBFB2
 	.space 0x6 - (. - gText_Rom_5CBFB2)
 	.endif
 
-	@ asm/tv.s:14135 DoTVShow3CheersForPokeblocks
-	.globl gText_Rom_5CBFB8
-gText_Rom_5CBFB8: @ 0x085CBFB8
+	@ src/strings.c: gText_Good; used by DoTVShow3CheersForPokeblocks
+	.globl gText_Good
+gText_Good: @ 0x085CBFB8
 	.string "いい{EOS}"
-	.if (. - gText_Rom_5CBFB8) > 0x3
-	.error "gText_Rom_5CBFB8 may not grow beyond its original slot"
+	.if (. - gText_Good) > 0x3
+	.error "gText_Good may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFB8) < 0x3
-	.space 0x3 - (. - gText_Rom_5CBFB8)
+	.if (. - gText_Good) < 0x3
+	.space 0x3 - (. - gText_Good)
 	.endif
 
-	@ asm/tv.s:14127 DoTVShow3CheersForPokeblocks
-	.globl gText_Rom_5CBFBB
-gText_Rom_5CBFBB: @ 0x085CBFBB
+	@ src/strings.c: gText_VeryGood; used by DoTVShow3CheersForPokeblocks
+	.globl gText_VeryGood
+gText_VeryGood: @ 0x085CBFBB
 	.string "おいしい{EOS}"
-	.if (. - gText_Rom_5CBFBB) > 0x5
-	.error "gText_Rom_5CBFBB may not grow beyond its original slot"
+	.if (. - gText_VeryGood) > 0x5
+	.error "gText_VeryGood may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFBB) < 0x5
-	.space 0x5 - (. - gText_Rom_5CBFBB)
+	.if (. - gText_VeryGood) < 0x5
+	.space 0x5 - (. - gText_VeryGood)
 	.endif
