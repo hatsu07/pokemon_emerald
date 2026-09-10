@@ -680,57 +680,57 @@ sText_234Players: @ 0x0830FC50
 .elseif .L__inc_fragment_select_692f753bcdb8 == 7
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_5C983E
-gText_Rom_5C983E: @ 0x085C983E
+	.globl gText_Spicy
+gText_Spicy: @ 0x085C983E
 	.string "からい{EOS}"
-	.if (. - gText_Rom_5C983E) > 0x4
-	.error "gText_Rom_5C983E may not grow beyond its original slot"
+	.if (. - gText_Spicy) > 0x4
+	.error "gText_Spicy may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C983E) < 0x4
-	.space 0x4 - (. - gText_Rom_5C983E)
+	.if (. - gText_Spicy) < 0x4
+	.space 0x4 - (. - gText_Spicy)
 	.endif
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_5C9842
-gText_Rom_5C9842: @ 0x085C9842
+	.globl gText_Dry
+gText_Dry: @ 0x085C9842
 	.string "しぶい{EOS}"
-	.if (. - gText_Rom_5C9842) > 0x4
-	.error "gText_Rom_5C9842 may not grow beyond its original slot"
+	.if (. - gText_Dry) > 0x4
+	.error "gText_Dry may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9842) < 0x4
-	.space 0x4 - (. - gText_Rom_5C9842)
+	.if (. - gText_Dry) < 0x4
+	.space 0x4 - (. - gText_Dry)
 	.endif
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+3 aliases)
-	.globl gText_Rom_5C9846
-gText_Rom_5C9846: @ 0x085C9846
+	.globl gText_Sweet
+gText_Sweet: @ 0x085C9846
 	.string "あまい{EOS}"
-	.if (. - gText_Rom_5C9846) > 0x4
-	.error "gText_Rom_5C9846 may not grow beyond its original slot"
+	.if (. - gText_Sweet) > 0x4
+	.error "gText_Sweet may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9846) < 0x4
-	.space 0x4 - (. - gText_Rom_5C9846)
+	.if (. - gText_Sweet) < 0x4
+	.space 0x4 - (. - gText_Sweet)
 	.endif
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_5C984A
-gText_Rom_5C984A: @ 0x085C984A
+	.globl gText_Bitter
+gText_Bitter: @ 0x085C984A
 	.string "にがい{EOS}"
-	.if (. - gText_Rom_5C984A) > 0x4
-	.error "gText_Rom_5C984A may not grow beyond its original slot"
+	.if (. - gText_Bitter) > 0x4
+	.error "gText_Bitter may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C984A) < 0x4
-	.space 0x4 - (. - gText_Rom_5C984A)
+	.if (. - gText_Bitter) < 0x4
+	.space 0x4 - (. - gText_Bitter)
 	.endif
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_5C984E
-gText_Rom_5C984E: @ 0x085C984E
+	.globl gText_Sour
+gText_Sour: @ 0x085C984E
 	.string "すっぱい{EOS}"
-	.if (. - gText_Rom_5C984E) > 0x5
-	.error "gText_Rom_5C984E may not grow beyond its original slot"
+	.if (. - gText_Sour) > 0x5
+	.error "gText_Sour may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C984E) < 0x5
-	.space 0x5 - (. - gText_Rom_5C984E)
+	.if (. - gText_Sour) < 0x5
+	.space 0x5 - (. - gText_Sour)
 	.endif
 .endif

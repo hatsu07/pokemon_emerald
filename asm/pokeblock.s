@@ -712,11 +712,11 @@ _08135E32:
 	bx r0
 	.align 2, 0
 _08135E48: .4byte 0x00000111
-_08135E4C: .4byte 0x085C983E
-_08135E50: .4byte 0x085C9842
-_08135E54: .4byte 0x085C9846
-_08135E58: .4byte 0x085C984A
-_08135E5C: .4byte 0x085C984E
+_08135E4C: .4byte gText_Spicy
+_08135E50: .4byte gText_Dry
+_08135E54: .4byte gText_Sweet
+_08135E58: .4byte gText_Bitter
+_08135E5C: .4byte gText_Sour
 	thumb_func_end DrawPokeblockMenuTitleText
 
 	thumb_func_start UpdatePokeblockList
