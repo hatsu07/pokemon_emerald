@@ -5018,7 +5018,7 @@ MainMenu_FormatSavegamePlayer: @ 0x08031C00
 _08031C38: .4byte 0x02021C40
 _08031C3C: .4byte 0x03005AF0
 _08031C40: .4byte 0x02021C7C
-_08031C44: .4byte 0x085CCCBD
+_08031C44: .4byte gText_ContinueMenuPlayerName
 _08031C48: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegamePlayer
 
@@ -5063,7 +5063,7 @@ _08031C98: .4byte 0x02021C40
 _08031C9C: .4byte 0x03005AF0
 _08031CA0: .4byte 0x02021C54
 _08031CA4: .4byte 0x02021C7C
-_08031CA8: .4byte 0x085CCCC7
+_08031CA8: .4byte gText_ContinueMenuPlayTime
 _08031CAC: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegameTime
 
@@ -5118,7 +5118,7 @@ _08031D0E:
 	.align 2, 0
 _08031D18: .4byte 0x02021C40
 _08031D1C: .4byte 0x02021C7C
-_08031D20: .4byte gText_MainMenuPokedexCount
+_08031D20: .4byte gText_ContinueMenuPokedexCount
 _08031D24: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegamePokedex
 
@@ -5172,7 +5172,7 @@ _08031D84: .4byte 0x00000867
 _08031D88: .4byte 0x0000086E
 _08031D8C: .4byte 0x02021C40
 _08031D90: .4byte 0x02021C7C
-_08031D94: .4byte 0x085CCCE1
+_08031D94: .4byte gText_ContinueMenuBadgeCount
 _08031D98: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegameBadges
 

@@ -214,46 +214,46 @@ gText_Rom_5C8F88: @ 0x085C8F88
 .elseif .L__inc_fragment_select_fedab3ea4f48 == 5
 
 	@ asm/main_menu.s:4999 MainMenu_FormatSavegamePlayer
-	.globl gText_Rom_5CCCBD
-gText_Rom_5CCCBD: @ 0x085CCCBD
+	.globl gText_ContinueMenuPlayerName
+gText_ContinueMenuPlayerName: @ 0x085CCCBD
 	.string "しゅじんこう　{0xFD}{0x02}{EOS}"
-	.if (. - gText_Rom_5CCCBD) > 0xa
-	.error "gText_Rom_5CCCBD may not grow beyond its original slot"
+	.if (. - gText_ContinueMenuPlayerName) > 0xa
+	.error "gText_ContinueMenuPlayerName may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCCBD) < 0xa
-	.space 0xa - (. - gText_Rom_5CCCBD)
+	.if (. - gText_ContinueMenuPlayerName) < 0xa
+	.space 0xa - (. - gText_ContinueMenuPlayerName)
 	.endif
 
 	@ asm/main_menu.s:5043 MainMenu_FormatSavegameTime
-	.globl gText_Rom_5CCCC7
-gText_Rom_5CCCC7: @ 0x085CCCC7
+	.globl gText_ContinueMenuPlayTime
+gText_ContinueMenuPlayTime: @ 0x085CCCC7
 	.string "プレイじかん　{0xFD}{0x02}:{0xFD}{0x03}{EOS}"
-	.if (. - gText_Rom_5CCCC7) > 0xd
-	.error "gText_Rom_5CCCC7 may not grow beyond its original slot"
+	.if (. - gText_ContinueMenuPlayTime) > 0xd
+	.error "gText_ContinueMenuPlayTime may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCCC7) < 0xd
-	.space 0xd - (. - gText_Rom_5CCCC7)
+	.if (. - gText_ContinueMenuPlayTime) < 0xd
+	.space 0xd - (. - gText_ContinueMenuPlayTime)
 	.endif
 
 	@ asm/main_menu.s:5099 MainMenu_FormatSavegamePokedex
-	.globl gText_MainMenuPokedexCount
-gText_MainMenuPokedexCount: @ 0x085CCCD4
+	.globl gText_ContinueMenuPokedexCount
+gText_ContinueMenuPokedexCount: @ 0x085CCCD4
 	.string "ポケモンずかん　{0xFD}{0x02}ひき{EOS}"
-	.if (. - gText_MainMenuPokedexCount) > 0xd
-	.error "gText_MainMenuPokedexCount may not grow beyond its original slot"
+	.if (. - gText_ContinueMenuPokedexCount) > 0xd
+	.error "gText_ContinueMenuPokedexCount may not grow beyond its original slot"
 	.endif
-	.if (. - gText_MainMenuPokedexCount) < 0xd
-	.space 0xd - (. - gText_MainMenuPokedexCount)
+	.if (. - gText_ContinueMenuPokedexCount) < 0xd
+	.space 0xd - (. - gText_ContinueMenuPokedexCount)
 	.endif
 
 	@ asm/main_menu.s:5152 MainMenu_FormatSavegameBadges
-	.globl gText_Rom_5CCCE1
-gText_Rom_5CCCE1: @ 0x085CCCE1
+	.globl gText_ContinueMenuBadgeCount
+gText_ContinueMenuBadgeCount: @ 0x085CCCE1
 	.string "もっているバッジ　{0xFD}{0x02}こ{EOS}"
-	.if (. - gText_Rom_5CCCE1) > 0xd
-	.error "gText_Rom_5CCCE1 may not grow beyond its original slot"
+	.if (. - gText_ContinueMenuBadgeCount) > 0xd
+	.error "gText_ContinueMenuBadgeCount may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCCE1) < 0xd
-	.space 0xd - (. - gText_Rom_5CCCE1)
+	.if (. - gText_ContinueMenuBadgeCount) < 0xd
+	.space 0xd - (. - gText_ContinueMenuBadgeCount)
 	.endif
 .endif
