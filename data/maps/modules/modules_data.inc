@@ -849,14 +849,14 @@ gText_ElevatorNowOn: @ 0x085CB0BF
 	.endif
 
 	@ asm/field_specials.s:5777 ShowBattlePointsWindow
-	.globl gText_Rom_5CB0C8
-gText_Rom_5CB0C8: @ 0x085CB0C8
+	.globl gText_BP
+gText_BP: @ 0x085CB0C8
 	.string "BP{EOS}"
-	.if (. - gText_Rom_5CB0C8) > 0x3
-	.error "gText_Rom_5CB0C8 may not grow beyond its original slot"
+	.if (. - gText_BP) > 0x3
+	.error "gText_BP may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB0C8) < 0x3
-	.space 0x3 - (. - gText_Rom_5CB0C8)
+	.if (. - gText_BP) < 0x3
+	.space 0x3 - (. - gText_BP)
 	.endif
 
 	@ src/field_specials.c:2592 field_specials_line_2592

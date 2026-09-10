@@ -5815,7 +5815,7 @@ ShowBattlePointsWindow: @ 0x0813A904
 	.align 2, 0
 _0813A974: .4byte 0x0203A839
 _0813A978: .4byte gFieldSpecialsData_08592B78
-_0813A97C: .4byte 0x085CB0C8
+_0813A97C: .4byte gText_BP
 _0813A980: .4byte 0x02021C40
 _0813A984: .4byte 0x03005AF0
 _0813A988: .4byte 0x00000EB8
