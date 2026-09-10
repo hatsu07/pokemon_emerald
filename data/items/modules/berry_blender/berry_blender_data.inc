@@ -125,15 +125,7 @@ sText_WasMade: @ 0x0830F6FD
 	.byte 0x00, 0x00, 0x00, 0x00, 0x5C, 0x8A, 0x79, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 .elseif .L__inc_fragment_select_692f753bcdb8 == 3
 	@ src/data/trainers.h:33929 trainers_line_33929
-	.globl gText_Rom_30F722
-gText_Rom_30F722: @ 0x0830F722
 	.string "ヨシノリ{EOS}"
-	.if (. - gText_Rom_30F722) > 0x5
-	.error "gText_Rom_30F722 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_30F722) < 0x5
-	.space 0x5 - (. - gText_Rom_30F722)
-	.endif
 	@ analyzed canonical ROM range 0x0830F727-0x0830F74C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0xA3, 0xCA, 0xE3, 0xDF, 0xFF, 0x00, 0xA4, 0xCA, 0xE3, 0xDF, 0xFF
@@ -158,15 +150,7 @@ gText_Rom_30F753: @ 0x0830F753
 	.endif
 
 	@ src/berry_blender.c:272 berry_blender_line_272 (+1 aliases)
-	.globl gText_Rom_30F75A
-gText_Rom_30F75A: @ 0x0830F75A
 	.string "おんなのこ{EOS}"
-	.if (. - gText_Rom_30F75A) > 0x6
-	.error "gText_Rom_30F75A may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_30F75A) < 0x6
-	.space 0x6 - (. - gText_Rom_30F75A)
-	.endif
 
 	@ src/berry_blender.c:273 berry_blender_line_273
 	.globl gText_Rom_30F760
@@ -647,63 +631,23 @@ sJPText_BadTvReady: @ 0x0830FC03
 	.endif
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_30FC10
-gText_Rom_30FC10: @ 0x0830FC10
 	.string "からい{EOS}"
-	.if (. - gText_Rom_30FC10) > 0x4
-	.error "gText_Rom_30FC10 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_30FC10) < 0x4
-	.space 0x4 - (. - gText_Rom_30FC10)
-	.endif
 	.space 0x1, 0x00
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_30FC15
-gText_Rom_30FC15: @ 0x0830FC15
 	.string "しぶい{EOS}"
-	.if (. - gText_Rom_30FC15) > 0x4
-	.error "gText_Rom_30FC15 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_30FC15) < 0x4
-	.space 0x4 - (. - gText_Rom_30FC15)
-	.endif
 	.space 0x1, 0x00
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+3 aliases)
-	.globl gText_Rom_30FC1A
-gText_Rom_30FC1A: @ 0x0830FC1A
 	.string "あまい{EOS}"
-	.if (. - gText_Rom_30FC1A) > 0x4
-	.error "gText_Rom_30FC1A may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_30FC1A) < 0x4
-	.space 0x4 - (. - gText_Rom_30FC1A)
-	.endif
 	.space 0x1, 0x00
 
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_30FC1F
-gText_Rom_30FC1F: @ 0x0830FC1F
 	.string "にがい{EOS}"
-	.if (. - gText_Rom_30FC1F) > 0x4
-	.error "gText_Rom_30FC1F may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_30FC1F) < 0x4
-	.space 0x4 - (. - gText_Rom_30FC1F)
-	.endif
 	.space 0x1, 0x00
 .elseif .L__inc_fragment_select_692f753bcdb8 == 6
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
-	.globl gText_Rom_30FC24
-gText_Rom_30FC24: @ 0x0830FC24
 	.string "すっぱい{EOS}"
-	.if (. - gText_Rom_30FC24) > 0x5
-	.error "gText_Rom_30FC24 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_30FC24) < 0x5
-	.space 0x5 - (. - gText_Rom_30FC24)
-	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0830FC29: berry_blender.s: Blender_PrintBlendingResults
 	.globl gBerryBlenderData_0830FC29
 gBerryBlenderData_0830FC29: @ 0x0830FC29

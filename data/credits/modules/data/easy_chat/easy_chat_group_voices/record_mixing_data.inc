@@ -15,15 +15,7 @@ gRecordMixingData_08566D93: @ 0x08566D93
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xD0, 0xC9, 0xC6, 0xCF, 0xC7, 0xBF
-	.globl gText_Rom_566D99
-gText_Rom_566D99: @ 0x08566D99
 	.string "………{EOS}"
-	.if (. - gText_Rom_566D99) > 0x4
-	.error "gText_Rom_566D99 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_566D99) < 0x4
-	.space 0x4 - (. - gText_Rom_566D99)
-	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08566D9D: record_mixing.s: Task_DrawDriverTestMenu
 	.globl gRecordMixingData_08566D9D
 gRecordMixingData_08566D9D: @ 0x08566D9D
@@ -31,15 +23,7 @@ gRecordMixingData_08566D9D: @ 0x08566D9D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xCA, 0xBB, 0xC8, 0xCA, 0xC9, 0xCE
-	.globl gText_Rom_566DA3
-gText_Rom_566DA3: @ 0x08566DA3
 	.string "………{EOS}"
-	.if (. - gText_Rom_566DA3) > 0x4
-	.error "gText_Rom_566DA3 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_566DA3) < 0x4
-	.space 0x4 - (. - gText_Rom_566DA3)
-	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08566DA7: record_mixing.s: Task_DrawDriverTestMenu
 	.globl gRecordMixingData_08566DA7
 gRecordMixingData_08566DA7: @ 0x08566DA7
@@ -47,15 +31,7 @@ gRecordMixingData_08566DA7: @ 0x08566DA7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xCA, 0xC3, 0xCE, 0xBD, 0xC2, 0xB0
-	.globl gText_Rom_566DAD
-gText_Rom_566DAD: @ 0x08566DAD
 	.string "………{EOS}"
-	.if (. - gText_Rom_566DAD) > 0x4
-	.error "gText_Rom_566DAD may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_566DAD) < 0x4
-	.space 0x4 - (. - gText_Rom_566DAD)
-	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08566DB1: record_mixing.s: Task_DrawDriverTestMenu
 	.globl gRecordMixingData_08566DB1
 gRecordMixingData_08566DB1: @ 0x08566DB1
