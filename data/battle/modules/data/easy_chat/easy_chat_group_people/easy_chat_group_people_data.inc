@@ -1,13 +1,13 @@
 .if .L__inc_fragment_select_8b5791fcba36 == 1
 	@ src/data/easy_chat/easy_chat_group_people.h:304 easy_chat_group_people_line_304 (+1 aliases)
-	.globl gText_Rom_5612EC
-gText_Rom_5612EC: @ 0x085612EC
+	.globl gEasyChatWordJP_People_Index50_Copy_Rom_5612EC
+gEasyChatWordJP_People_Index50_Copy_Rom_5612EC: @ 0x085612EC
 	.string "ちゃん{EOS}"
-	.if (. - gText_Rom_5612EC) > 0x4
-	.error "gText_Rom_5612EC may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5612EC) > 0x4
+	.error "gEasyChatWordJP_People_Index50_Copy_Rom_5612EC may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5612EC) < 0x4
-	.space 0x4 - (. - gText_Rom_5612EC)
+	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5612EC) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy_Rom_5612EC)
 	.endif
 	@ analyzed canonical ROM range 0x085612F0-0x0856142B
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -48,14 +48,14 @@ gText_Rom_56142C: @ 0x0856142C
 	.byte 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x11, 0x00, 0x9C
 .elseif .L__inc_fragment_select_8b5791fcba36 == 2
 	@ src/data/easy_chat/easy_chat_group_people.h:304 easy_chat_group_people_line_304 (+1 aliases)
-	.globl gText_Rom_56172C
-gText_Rom_56172C: @ 0x0856172C
+	.globl gEasyChatWordJP_People_Index50_Copy_Rom_56172C
+gEasyChatWordJP_People_Index50_Copy_Rom_56172C: @ 0x0856172C
 	.string "ちゃん{EOS}"
-	.if (. - gText_Rom_56172C) > 0x4
-	.error "gText_Rom_56172C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_56172C) > 0x4
+	.error "gEasyChatWordJP_People_Index50_Copy_Rom_56172C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_56172C) < 0x4
-	.space 0x4 - (. - gText_Rom_56172C)
+	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_56172C) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy_Rom_56172C)
 	.endif
 	@ analyzed canonical ROM range 0x08561730-0x085618EB
 	@ structured u16 table (semantic role inferred only to scalar width)
