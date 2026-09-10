@@ -471,8 +471,12 @@ sItemMenuActions:
 	.4byte gBattleSetupData_085C93D0 @ ROM pointer 0x085C93D0
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: RAW_RANGE offset=0x5DF864, size=0x4
+    .globl sContextMenuItems_ItemsPocket
+sContextMenuItems_ItemsPocket:
 	.byte 0x00, 0x03, 0x01, 0x04
 	@ ANALYSIS: RAW_RANGE offset=0x5DF868, size=0x4
+    .globl sContextMenuItems_KeyItemsPocket
+sContextMenuItems_KeyItemsPocket:
 	.byte 0x00, 0x02, 0x0E, 0x04
 	@ ANALYSIS: RAW_RANGE offset=0x5DF86C, size=0x4
     .globl sContextMenuItems_BallsPocket
@@ -494,6 +498,8 @@ sContextMenuItems_BattleUse:
     .globl sContextMenuItems_Give
 sContextMenuItems_Give:
 	.byte 0x03, 0x04
+    .globl sContextMenuItems_Cancel
+sContextMenuItems_Cancel:
 	.space 0x1, 0x04
 	@ ANALYSIS: RAW_RANGE offset=0x5DF87F, size=0x4
     .globl sContextMenuItems_BerryBlenderCrush
@@ -511,6 +517,8 @@ sContextMenuItems_FavorLady:
     .globl sContextMenuItems_QuizLady
 sContextMenuItems_QuizLady:
 	.byte 0x0D, 0x04, 0x00, 0x00, 0x00
+    .globl sContextMenuFuncs
+sContextMenuFuncs:
 	.4byte Task_ItemContext_Normal
 	.4byte Task_ItemContext_Normal
 	.4byte item_menu_type_2
@@ -523,8 +531,12 @@ sContextMenuItems_QuizLady:
 	.4byte Task_ItemContext_Normal
 	.4byte NULL
 	.4byte item_menu_type_b
+    .globl sYesNoTossFunctions
+sYesNoTossFunctions:
 	.4byte BagMenu_ConfirmToss
 	.4byte BagMenu_CancelToss
+    .globl sYesNoSellItemFunctions
+sYesNoSellItemFunctions:
 	.4byte BagMenu_ConfirmSell
 	.4byte BagMenu_CancelSell
 	@ ANALYSIS: RAW_RANGE offset=0x5DF8CC, size=0x10

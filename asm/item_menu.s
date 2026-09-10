@@ -2424,7 +2424,7 @@ _081ABC3E:
 	bx r0
 	.align 2, 0
 _081ABC50: .4byte 0x0203CB48
-_081ABC54: .4byte 0x085DF88C
+_081ABC54: .4byte sContextMenuFuncs
 	thumb_func_end Task_BagMenu
 
 	thumb_func_start set_callback3_to_bag
@@ -3427,7 +3427,7 @@ _081AC488:
 	b _081AC7D4
 	.align 2, 0
 _081AC4A0: .4byte 0x0203CB20
-_081AC4A4: .4byte 0x085DF87E
+_081AC4A4: .4byte sContextMenuItems_Cancel
 _081AC4A8: .4byte 0x00000828
 _081AC4AC:
 	ldr r0, _081AC4C4
@@ -3485,7 +3485,7 @@ _081AC50C:
 	b _081AC7D4
 	.align 2, 0
 _081AC524: .4byte 0x0203CB20
-_081AC528: .4byte 0x085DF87E
+_081AC528: .4byte sContextMenuItems_Cancel
 _081AC52C: .4byte 0x00000828
 .LOpenContextMenu_Case6:
 	ldr r4, _081AC55C
@@ -3527,7 +3527,7 @@ _081AC56C:
 	b _081AC7D4
 	.align 2, 0
 _081AC584: .4byte 0x0203CB20
-_081AC588: .4byte 0x085DF87E
+_081AC588: .4byte sContextMenuItems_Cancel
 _081AC58C: .4byte 0x00000828
 .LOpenContextMenu_Case7:
 	ldr r4, _081AC5BC
@@ -3569,7 +3569,7 @@ _081AC5CC:
 	b _081AC7D4
 	.align 2, 0
 _081AC5E4: .4byte 0x0203CB20
-_081AC5E8: .4byte 0x085DF87E
+_081AC5E8: .4byte sContextMenuItems_Cancel
 _081AC5EC: .4byte 0x00000828
 .LOpenContextMenu_Case1_2_3_5:
 	bl MenuHelpers_IsLinkActive
@@ -3607,7 +3607,7 @@ _081AC61A:
 _081AC630: .4byte 0x0203CB24
 _081AC634: .4byte 0x0203CB48
 _081AC638: .4byte 0x0203CB20
-_081AC63C: .4byte 0x085DF87E
+_081AC63C: .4byte sContextMenuItems_Cancel
 _081AC640: .4byte 0x00000828
 _081AC644:
 	ldr r0, _081AC65C
@@ -3683,7 +3683,7 @@ _081AC6CE:
 _081AC6DC: .4byte 0x0203CB20
 _081AC6E0: .4byte 0x00000824
 _081AC6E4: .4byte 0x00000828
-_081AC6E8: .4byte 0x085DF864
+_081AC6E8: .4byte sContextMenuItems_ItemsPocket
 _081AC6EC: .4byte 0x0203CB48
 _081AC6F0:
 	ldr r4, _081AC754
@@ -3740,7 +3740,7 @@ _081AC73E:
 _081AC754: .4byte 0x0203CB20
 _081AC758: .4byte 0x00000824
 _081AC75C: .4byte 0x00000828
-_081AC760: .4byte 0x085DF868
+_081AC760: .4byte sContextMenuItems_KeyItemsPocket
 _081AC764: .4byte 0x03005AEC
 _081AC768: .4byte 0x00000496
 _081AC76C: .4byte 0x0203CB48
@@ -4546,7 +4546,7 @@ _081ACDF4: .4byte 0x02021C40
 _081ACDF8: .4byte 0x02021C54
 _081ACDFC: .4byte 0x02021C7C
 _081ACE00: .4byte gText_ConfirmTossItems
-_081ACE04: .4byte 0x085DF8BC
+_081ACE04: .4byte sYesNoTossFunctions
 	thumb_func_end BagMenu_TossItems
 
 	thumb_func_start BagMenu_CancelToss
@@ -5377,7 +5377,7 @@ AskSellItems: @ 0x081AD4DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AD4F0: .4byte 0x085DF8C4
+_081AD4F0: .4byte sYesNoSellItemFunctions
 	thumb_func_end AskSellItems
 
 	thumb_func_start BagMenu_CancelSell
