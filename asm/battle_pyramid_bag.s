@@ -2013,7 +2013,7 @@ PrintMenuActionText_SingleRow: @ 0x081C56A8
 	bx r0
 	.align 2, 0
 _081C5718: .4byte 0x0203CBF8
-_081C571C: .4byte 0x085EF728
+_081C571C: .4byte sPyramidBagMenuActions
 _081C5720: .4byte 0x00000818
 	thumb_func_end PrintMenuActionText_SingleRow
 
@@ -2068,7 +2068,7 @@ PrintMenuActionText_MultiRow: @ 0x081C5724
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5788: .4byte 0x085EF728
+_081C5788: .4byte sPyramidBagMenuActions
 _081C578C: .4byte 0x0203CBF8
 _081C5790: .4byte 0x00000818
 	thumb_func_end PrintMenuActionText_MultiRow
@@ -2102,7 +2102,7 @@ HandleFewMenuActionsInput: @ 0x081C5794
 	bl _call_via_r1
 	b _081C57FC
 	.align 2, 0
-_081C57D0: .4byte 0x085EF728
+_081C57D0: .4byte sPyramidBagMenuActions
 _081C57D4:
 	movs r0, #5
 	bl PlaySE
@@ -2127,7 +2127,7 @@ _081C57FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5804: .4byte 0x085EF728
+_081C5804: .4byte sPyramidBagMenuActions
 _081C5808: .4byte 0x0203CBF8
 _081C580C: .4byte 0x00000818
 	thumb_func_end HandleFewMenuActionsInput
@@ -2299,7 +2299,7 @@ _081C592E:
 	bl _call_via_r1
 	b _081C598C
 	.align 2, 0
-_081C5968: .4byte 0x085EF728
+_081C5968: .4byte sPyramidBagMenuActions
 _081C596C: .4byte 0x0203CBF8
 _081C5970: .4byte 0x00000818
 _081C5974:
@@ -2318,7 +2318,7 @@ _081C598C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5994: .4byte 0x085EF728
+_081C5994: .4byte sPyramidBagMenuActions
 	thumb_func_end HandleMenuActionInput
 
 	thumb_func_start IsValidMenuAction
@@ -2612,7 +2612,7 @@ _081C5BE8: .4byte 0x02021C40
 _081C5BEC: .4byte 0x02021C54
 _081C5BF0: .4byte 0x02021C7C
 _081C5BF4: .4byte gText_ConfirmTossItems
-_081C5BF8: .4byte 0x085EF764
+_081C5BF8: .4byte sPyramidBagYesNoTossFunctions
 	thumb_func_end AskConfirmToss
 
 	thumb_func_start DontTossItem

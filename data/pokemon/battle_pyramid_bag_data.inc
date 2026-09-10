@@ -13,6 +13,8 @@ sPyramidBagListMenuTemplate: @ 0x085EF710
 	@ then fills items, totalItems and maxShowed at runtime.
 	@ Preserve JP packed fields exactly (not canonical EN initializer values).
 	rodata_list_menu_template 0, PyramidBagMoveCursorFunc, PrintItemQuantity, 0, 0, 0, 0, 8, 0, 2, 2, 0, 3, 0, 0, 0, 1, 0
+    .globl sPyramidBagMenuActions
+sPyramidBagMenuActions:
 	.4byte gText_ItemActionUse
 	.4byte BagAction_UseOnField
 	.4byte gPartyMenuActionText_Toss
@@ -53,6 +55,8 @@ gBattlePyramidBagData_085EF760: @ 0x085EF760
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x03, 0x00, 0x00, 0x00
+    .globl sPyramidBagYesNoTossFunctions
+sPyramidBagYesNoTossFunctions:
 	.4byte TossItem
 	.4byte DontTossItem
 	@ pret/pokeemerald-jp direct xref for 0x085EF76C: battle_pyramid_bag.s: PrintOnWindow_Font1
