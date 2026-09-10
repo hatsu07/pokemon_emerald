@@ -23,14 +23,14 @@ sText_FirmSlash: @ 0x085C9782
 	.endif
 
 	@ asm/berry_tag_screen.s:684 BerryTagScreen_PrintBerrySize
-	.globl gText_Rom_5C9786
-gText_Rom_5C9786: @ 0x085C9786
+	.globl gText_Var1DotVar2
+gText_Var1DotVar2: @ 0x085C9786
 	.string "{0xFD}{0x02},{0xFD}{0x03}cm{EOS}"
-	.if (. - gText_Rom_5C9786) > 0x8
-	.error "gText_Rom_5C9786 may not grow beyond its original slot"
+	.if (. - gText_Var1DotVar2) > 0x8
+	.error "gText_Var1DotVar2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9786) < 0x8
-	.space 0x8 - (. - gText_Rom_5C9786)
+	.if (. - gText_Var1DotVar2) < 0x8
+	.space 0x8 - (. - gText_Var1DotVar2)
 	.endif
 
 	@ asm/berry_tag_screen.s:752 PrintBerryFirmness (+1 aliases)
