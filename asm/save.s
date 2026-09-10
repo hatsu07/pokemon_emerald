@@ -289,7 +289,7 @@ _08152850: .4byte 0x03005F44
 _08152854: .4byte 0x00000FFF
 _08152858: .4byte 0x00000FF4
 _0815285C: .4byte 0x00000FF8
-_08152860: .4byte 0x08012025
+_08152860: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152864: .4byte 0x00000FFC
 _08152868: .4byte 0x00000FF6
 	thumb_func_end HandleWriteSector
@@ -350,7 +350,7 @@ _081528AE:
 _081528D0: .4byte 0x0203A888
 _081528D4: .4byte 0x00000FFF
 _081528D8: .4byte 0x00000FF8
-_081528DC: .4byte 0x08012025
+_081528DC: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _081528E0: .4byte 0x00000FF4
 	thumb_func_end HandleWriteSectorNBytes
 
@@ -645,7 +645,7 @@ _08152B30: .4byte 0x03005F44
 _08152B34: .4byte 0x00000FFF
 _08152B38: .4byte 0x00000FF4
 _08152B3C: .4byte 0x00000FF8
-_08152B40: .4byte 0x08012025
+_08152B40: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152B44: .4byte 0x00000FFC
 _08152B48: .4byte 0x00000FF6
 _08152B4C: .4byte 0x03007600
@@ -998,7 +998,7 @@ _08152E00: .4byte 0x03005F44
 _08152E04: .4byte 0x00000FF4
 _08152E08: .4byte 0x03005F30
 _08152E0C: .4byte 0x00000FF8
-_08152E10: .4byte 0x08012025
+_08152E10: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152E14: .4byte 0x00000FF6
 	thumb_func_end CopySaveSlotData
 
@@ -1076,7 +1076,7 @@ _08152E84:
 	.align 2, 0
 _08152EA4: .4byte 0x03005F44
 _08152EA8: .4byte 0x00000FF8
-_08152EAC: .4byte 0x08012025
+_08152EAC: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152EB0: .4byte 0x00000FF4
 _08152EB4: .4byte 0x00000FF6
 _08152EB8: .4byte 0x00000FFC
@@ -1147,7 +1147,7 @@ _08152F20:
 	.align 2, 0
 _08152F3C: .4byte 0x03005F44
 _08152F40: .4byte 0x00000FF8
-_08152F44: .4byte 0x08012025
+_08152F44: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152F48: .4byte 0x00000FF4
 _08152F4C: .4byte 0x00000FF6
 _08152F50: .4byte 0x00000FFC
@@ -1317,7 +1317,7 @@ _0815307A:
 	.align 2, 0
 _08153080: .4byte 0x0203A888
 _08153084: .4byte 0x00000FF8
-_08153088: .4byte 0x08012025
+_08153088: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _0815308C: .4byte 0x00000FF4
 _08153090:
 	movs r0, #2
