@@ -3723,7 +3723,7 @@ DisplayTookHeldItemMessage: @ 0x081B19A0
 _081B19DC: .4byte 0x02021C40
 _081B19E0: .4byte 0x02021C54
 _081B19E4: .4byte 0x02021C7C
-_081B19E8: .4byte 0x085C9CC6
+_081B19E8: .4byte gText_ReceivedItemFromPkmn
 	thumb_func_end DisplayTookHeldItemMessage
 
 	thumb_func_start DisplayAlreadyHoldingItemSwitchMessage
