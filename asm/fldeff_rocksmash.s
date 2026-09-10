@@ -61,11 +61,11 @@ oei_task_add: @ 0x081354CC
 	bx r1
 	.align 2, 0
 _081354E8: .4byte 0x0203A80C
-_081354EC: .4byte task08_080C9820
+_081354EC: .4byte Task_DoFieldMove_Init
 	thumb_func_end oei_task_add
 
-	thumb_func_start task08_080C9820
-task08_080C9820: @ 0x081354F0
+	thumb_func_start Task_DoFieldMove_Init
+Task_DoFieldMove_Init: @ 0x081354F0
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -130,7 +130,7 @@ _08135572:
 	.align 2, 0
 _08135578: .4byte 0x03005B60
 _0813557C: .4byte Task_DoFieldMove_ShowMonAfterPose
-	thumb_func_end task08_080C9820
+	thumb_func_end Task_DoFieldMove_Init
 
 	thumb_func_start Task_DoFieldMove_ShowMonAfterPose
 Task_DoFieldMove_ShowMonAfterPose: @ 0x08135580
@@ -489,6 +489,6 @@ _08135842:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135848: .4byte task08_080A1C44
+_08135848: .4byte Task_UseDigEscapeRopeOnField
 _0813584C: .4byte 0x03005B60
 	thumb_func_end FldEff_UseDigFinish

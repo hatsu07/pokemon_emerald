@@ -231,8 +231,8 @@ FieldCB_ContinueScript: @ 0x080AEA84
 _080AEA9C: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
 	thumb_func_end FieldCB_ContinueScript
 
-	thumb_func_start task_mpl_807DD60
-task_mpl_807DD60: @ 0x080AEAA0
+	thumb_func_start Task_ReturnToFieldCableLink
+Task_ReturnToFieldCableLink: @ 0x080AEAA0
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -289,7 +289,7 @@ _080AEB0A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end task_mpl_807DD60
+	thumb_func_end Task_ReturnToFieldCableLink
 
 	thumb_func_start FieldCB_ReturnToFieldCableLink
 FieldCB_ReturnToFieldCableLink: @ 0x080AEB10
@@ -303,7 +303,7 @@ FieldCB_ReturnToFieldCableLink: @ 0x080AEB10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEB2C: .4byte task_mpl_807DD60
+_080AEB2C: .4byte Task_ReturnToFieldCableLink
 	thumb_func_end FieldCB_ReturnToFieldCableLink
 
 	thumb_func_start Task_ReturnToFieldWirelessLink
@@ -483,8 +483,8 @@ _080AEC7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEC8C: .4byte task_map_chg_seq_0807E2CC
-_080AEC90: .4byte task_map_chg_seq_0807E20C
+_080AEC8C: .4byte Task_ExitNonDoor
+_080AEC90: .4byte Task_ExitNonAnimDoor
 	thumb_func_end SetUpWarpExitTask
 
 	thumb_func_start mapldr_default
@@ -541,7 +541,7 @@ FieldCB_SpinEnterWarp: @ 0x080AECE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AED04: .4byte task0A_mpl_807E31C
+_080AED04: .4byte Task_SpinEnterWarp
 	thumb_func_end FieldCB_SpinEnterWarp
 
 	thumb_func_start FieldCB_MossdeepGymWarpExit
@@ -560,7 +560,7 @@ FieldCB_MossdeepGymWarpExit: @ 0x080AED08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AED30: .4byte task_map_chg_seq_0807E2CC
+_080AED30: .4byte Task_ExitNonDoor
 	thumb_func_end FieldCB_MossdeepGymWarpExit
 
 	thumb_func_start Task_ExitDoor
@@ -694,8 +694,8 @@ _080AEE46:
 	bx r0
 	thumb_func_end Task_ExitDoor
 
-	thumb_func_start task_map_chg_seq_0807E20C
-task_map_chg_seq_0807E20C: @ 0x080AEE4C
+	thumb_func_start Task_ExitNonAnimDoor
+Task_ExitNonAnimDoor: @ 0x080AEE4C
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -783,10 +783,10 @@ _080AEF06:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end task_map_chg_seq_0807E20C
+	thumb_func_end Task_ExitNonAnimDoor
 
-	thumb_func_start task_map_chg_seq_0807E2CC
-task_map_chg_seq_0807E2CC: @ 0x080AEF0C
+	thumb_func_start Task_ExitNonDoor
+Task_ExitNonDoor: @ 0x080AEF0C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -823,7 +823,7 @@ _080AEF56:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end task_map_chg_seq_0807E2CC
+	thumb_func_end Task_ExitNonDoor
 
 	thumb_func_start Task_WaitForFadeShowStartMenu
 Task_WaitForFadeShowStartMenu: @ 0x080AEF5C
@@ -869,8 +869,8 @@ FieldCB_ReturnToFieldOpenStartMenu: @ 0x080AEFA0
 	bx r1
 	thumb_func_end FieldCB_ReturnToFieldOpenStartMenu
 
-	thumb_func_start task_mpl_807E3C8
-task_mpl_807E3C8: @ 0x080AEFAC
+	thumb_func_start Task_ReturnToFieldNoScript
+Task_ReturnToFieldNoScript: @ 0x080AEFAC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -886,7 +886,7 @@ _080AEFC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end task_mpl_807E3C8
+	thumb_func_end Task_ReturnToFieldNoScript
 
 	thumb_func_start FieldCB_ReturnToFieldNoScript
 FieldCB_ReturnToFieldNoScript: @ 0x080AEFD0
@@ -899,7 +899,7 @@ FieldCB_ReturnToFieldNoScript: @ 0x080AEFD0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEFE8: .4byte task_mpl_807E3C8
+_080AEFE8: .4byte Task_ReturnToFieldNoScript
 	thumb_func_end FieldCB_ReturnToFieldNoScript
 
 	thumb_func_start FieldCB_ReturnToFieldNoScriptCheckMusic
@@ -914,7 +914,7 @@ FieldCB_ReturnToFieldNoScriptCheckMusic: @ 0x080AEFEC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF008: .4byte task_mpl_807E3C8
+_080AF008: .4byte Task_ReturnToFieldNoScript
 	thumb_func_end FieldCB_ReturnToFieldNoScriptCheckMusic
 
 	thumb_func_start PaletteFadeActive
@@ -2257,8 +2257,8 @@ _080AFA54: .4byte 0x03005AF0
 _080AFA58: .4byte 0x00000E68
 	thumb_func_end WriteBattlePyramidViewScanlineEffectBuffer
 
-	thumb_func_start task0A_mpl_807E31C
-task0A_mpl_807E31C: @ 0x080AFA5C
+	thumb_func_start Task_SpinEnterWarp
+Task_SpinEnterWarp: @ 0x080AFA5C
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2299,7 +2299,7 @@ _080AFAB2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end task0A_mpl_807E31C
+	thumb_func_end Task_SpinEnterWarp
 
 	thumb_func_start Task_SpinExitWarp
 Task_SpinExitWarp: @ 0x080AFAB8
@@ -2805,11 +2805,11 @@ Script_FadeOutMapMusic: @ 0x080AFEB0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFEC4: .4byte task50_0807F0C8
+_080AFEC4: .4byte Task_EnableScriptAfterMusicFade
 	thumb_func_end Script_FadeOutMapMusic
 
-	thumb_func_start task50_0807F0C8
-task50_0807F0C8: @ 0x080AFEC8
+	thumb_func_start Task_EnableScriptAfterMusicFade
+Task_EnableScriptAfterMusicFade: @ 0x080AFEC8
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2826,4 +2826,4 @@ _080AFEE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end task50_0807F0C8
+	thumb_func_end Task_EnableScriptAfterMusicFade

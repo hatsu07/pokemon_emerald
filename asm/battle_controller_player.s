@@ -3508,8 +3508,8 @@ _08058D08: .4byte 0x03005AC0
 _08058D0C: .4byte SwitchIn_CleanShinyAnimShowSubstitute
 	thumb_func_end SwitchIn_TryShinyAnimShowHealthbox
 
-	thumb_func_start c3_0802FDF4
-c3_0802FDF4: @ 0x08058D10
+	thumb_func_start Task_PlayerController_RestoreBgmAfterCry
+Task_PlayerController_RestoreBgmAfterCry: @ 0x08058D10
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -3531,7 +3531,7 @@ _08058D32:
 	.align 2, 0
 _08058D38: .4byte 0x030074D0
 _08058D3C: .4byte 0x0000FFFF
-	thumb_func_end c3_0802FDF4
+	thumb_func_end Task_PlayerController_RestoreBgmAfterCry
 
 	thumb_func_start MoveSelectionDisplayMoveType
 MoveSelectionDisplayMoveType: @ 0x08058D40
@@ -4599,8 +4599,8 @@ _080595DE:
 	bx r0
 	thumb_func_end PlayerDoHitAnimBlinkSpriteEffect
 
-	thumb_func_start PlayerHandleUnknownYesNoInput
-PlayerHandleUnknownYesNoInput: @ 0x080595E4
+	thumb_func_start PlayerHandleYesNoInput
+PlayerHandleYesNoInput: @ 0x080595E4
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _08059674
@@ -4699,7 +4699,7 @@ _080596B0:
 	bx r0
 	.align 2, 0
 _080596B8: .4byte 0x03002360
-	thumb_func_end PlayerHandleUnknownYesNoInput
+	thumb_func_end PlayerHandleYesNoInput
 
 	thumb_func_start MoveSelectionDisplayMoveNames
 MoveSelectionDisplayMoveNames: @ 0x080596BC
@@ -9328,7 +9328,7 @@ _0805BD10: .4byte 0x02023D08
 _0805BD14: .4byte gText_BattleYesNoChoice
 _0805BD18: .4byte 0x03005AD4
 _0805BD1C: .4byte 0x03005AC0
-_0805BD20: .4byte PlayerHandleUnknownYesNoInput
+_0805BD20: .4byte PlayerHandleYesNoInput
 _0805BD24:
 	bl PlayerBufferExecCompleted
 _0805BD28:
@@ -10688,7 +10688,7 @@ _0805C7F0: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _0805C7F4: .4byte 0x0000D6F8
 _0805C7F8: .4byte gTrainerBackPicPaletteTable
 _0805C7FC: .4byte 0x03005AF0
-_0805C800: .4byte task05_08033660
+_0805C800: .4byte Task_PlayerController_StartSendOutAnim
 _0805C804: .4byte 0x03005B60
 _0805C808: .4byte 0x02024174
 _0805C80C: .4byte 0x02024158
@@ -10743,8 +10743,8 @@ _0805C87C: .4byte 0x02023E88
 _0805C880: .4byte 0x020205AC
 	thumb_func_end SpriteCB_FreePlayerSpriteLoadMonSprite
 
-	thumb_func_start task05_08033660
-task05_08033660: @ 0x0805C884
+	thumb_func_start Task_PlayerController_StartSendOutAnim
+Task_PlayerController_StartSendOutAnim: @ 0x0805C884
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10869,7 +10869,7 @@ _0805C980: .4byte 0x02024190
 _0805C984: .4byte 0x03005AC0
 _0805C988: .4byte 0x02023D08
 _0805C98C: .4byte PlayerIntro_TryShinyAnimShowHealthbox
-	thumb_func_end task05_08033660
+	thumb_func_end Task_PlayerController_StartSendOutAnim
 
 	thumb_func_start PlayerHandleDrawPartyStatusSummary
 PlayerHandleDrawPartyStatusSummary: @ 0x0805C990

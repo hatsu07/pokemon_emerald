@@ -469,7 +469,7 @@ _08076F30:
 	b _0807752A
 	.align 2, 0
 _08076F4C: .4byte 0x03002360
-_08076F50: .4byte task00_08081A90
+_08076F50: .4byte Task_WaitForLinkPlayerConnection
 _08076F54:
 	ldr r0, _08076F64
 	movs r1, #0x87
@@ -12079,7 +12079,7 @@ _0807D180:
 	.align 2, 0
 _0807D1A8: .4byte 0x020205AC
 _0807D1AC: .4byte 0x00000452
-_0807D1B0: .4byte c3_08054588
+_0807D1B0: .4byte Task_AnimateWirelessSignal
 .LDoTradeAnim_Wireless_Case126:
 	ldr r0, _0807D1D4
 	bl FuncIsActiveTask
@@ -12095,7 +12095,7 @@ _0807D1C4:
 	strh r1, [r0]
 	bl .LDoTradeAnim_Wireless_Case2_3_4_5_6_7_8_9_13_15_16_17_18_19_24_25_44_45_49_53_54_55_56_57_58_59_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90_91_92_93_94_95_96_97_98_99_100_101_102_103_104_105_106_107_108_109_110_111_112_113_114_115_116_117_118_119_120_121_122_123_127_128_129_130_131_132_133_134_135_136_137_138_139_140_141_142_143_147_148_149_150_151_152_153_154_155_156_157_158_159_160_161_162_163_164_165_166_168_169_170_171_172_173_174_175_176_177_178_179_180_181_182_183_184_185_186_187_188_189_190_191_192_193_194_195_196_197_198_199_201_202_203_204_205_206_207_208_209_210_211_212_213_214_215_216_217_218_219_220_221_222_223_224_225_226_227_228_229_230_231_232_233_234_235_236_237_238_239_240_241_242_243_244_245_246_247_248_249_250_251_252_253_254_255_256_257_258_259_260_261_262_263_264_265_266
 	.align 2, 0
-_0807D1D4: .4byte c3_08054588
+_0807D1D4: .4byte Task_AnimateWirelessSignal
 _0807D1D8: .4byte 0x02031F40
 .LDoTradeAnim_Wireless_Case26:
 	ldr r2, [r7]
@@ -12403,7 +12403,7 @@ _0807D44A:
 	b _0807D692
 	.align 2, 0
 _0807D468: .4byte 0x020205AC
-_0807D46C: .4byte c3_0805465C
+_0807D46C: .4byte Task_OpenCenterWhiteColumn
 .LDoTradeAnim_Wireless_Case34:
 	ldr r2, _0807D480
 	movs r0, #8
@@ -12930,7 +12930,7 @@ _0807D8AC:
 	b _0807DDD0
 	.align 2, 0
 _0807D8B0: .4byte 0x02031F40
-_0807D8B4: .4byte c3_08054588
+_0807D8B4: .4byte Task_AnimateWirelessSignal
 _0807D8B8: .4byte 0x03005B60
 .LDoTradeAnim_Wireless_Case145:
 	ldr r0, [r7]
@@ -12979,7 +12979,7 @@ _0807D908:
 	str r3, [r2, #0x64]
 	b .LDoTradeAnim_Wireless_Case2_3_4_5_6_7_8_9_13_15_16_17_18_19_24_25_44_45_49_53_54_55_56_57_58_59_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90_91_92_93_94_95_96_97_98_99_100_101_102_103_104_105_106_107_108_109_110_111_112_113_114_115_116_117_118_119_120_121_122_123_127_128_129_130_131_132_133_134_135_136_137_138_139_140_141_142_143_147_148_149_150_151_152_153_154_155_156_157_158_159_160_161_162_163_164_165_166_168_169_170_171_172_173_174_175_176_177_178_179_180_181_182_183_184_185_186_187_188_189_190_191_192_193_194_195_196_197_198_199_201_202_203_204_205_206_207_208_209_210_211_212_213_214_215_216_217_218_219_220_221_222_223_224_225_226_227_228_229_230_231_232_233_234_235_236_237_238_239_240_241_242_243_244_245_246_247_248_249_250_251_252_253_254_255_256_257_258_259_260_261_262_263_264_265_266
 	.align 2, 0
-_0807D918: .4byte c3_08054588
+_0807D918: .4byte Task_AnimateWirelessSignal
 _0807D91C: .4byte 0x02031F40
 .LDoTradeAnim_Wireless_Case46:
 	ldr r1, [r7]
@@ -13619,8 +13619,8 @@ _0807DE44: .4byte 0x02037C74
 _0807DE48: .4byte CB2_ReturnToField
 	thumb_func_end DoTradeAnim_Wireless
 
-	thumb_func_start c2_08053788
-c2_08053788: @ 0x0807DE4C
+	thumb_func_start CB2_TryLinkTradeEvolution
+CB2_TryLinkTradeEvolution: @ 0x0807DE4C
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -13713,7 +13713,7 @@ _0807DEFA:
 	bx r0
 	.align 2, 0
 _0807DF10: .4byte 0x02031F38
-	thumb_func_end c2_08053788
+	thumb_func_end CB2_TryLinkTradeEvolution
 
 	thumb_func_start HandleLinkDataReceive
 HandleLinkDataReceive: @ 0x0807DF14
@@ -13774,7 +13774,7 @@ _0807DF7A:
 	.align 2, 0
 _0807DF80: .4byte 0x0202207C
 _0807DF84: .4byte 0x0000DCBA
-_0807DF88: .4byte c2_08053788
+_0807DF88: .4byte CB2_TryLinkTradeEvolution
 _0807DF8C: .4byte 0x0000ABCD
 _0807DF90: .4byte 0x02031F40
 	thumb_func_end HandleLinkDataReceive
@@ -14460,7 +14460,7 @@ CB2_WaitTradeComplete: @ 0x0807E504
 	bl SetMainCallback2
 	b _0807E564
 	.align 2, 0
-_0807E520: .4byte c2_08053788
+_0807E520: .4byte CB2_TryLinkTradeEvolution
 _0807E524:
 	bl HandleLinkDataReceive
 	cmp r4, #0
@@ -15008,7 +15008,7 @@ _0807EA24: .4byte 0x03002360
 _0807EA50: .4byte 0x0300319C
 _0807EA54: .4byte CB2_StartCreateTradeMenu
 _0807EA58: .4byte 0x030027A0
-_0807EA5C: .4byte c2_080543C4
+_0807EA5C: .4byte CB2_FreeTradeAnim
 _0807EA60:
 	ldr r0, _0807EA94
 	ldrb r1, [r0]
@@ -15035,11 +15035,11 @@ _0807EA80:
 	.align 2, 0
 _0807EA94: .4byte 0x030031C4
 _0807EA98: .4byte 0x030027A0
-_0807EA9C: .4byte c2_080543C4
+_0807EA9C: .4byte CB2_FreeTradeAnim
 	thumb_func_end CB2_SaveAndEndTrade
 
-	thumb_func_start c2_080543C4
-c2_080543C4: @ 0x0807EAA0
+	thumb_func_start CB2_FreeTradeAnim
+CB2_FreeTradeAnim: @ 0x0807EAA0
 	push {r4, r5, lr}
 	ldr r0, _0807EB0C
 	ldrb r1, [r0, #7]
@@ -15086,7 +15086,7 @@ _0807EB0C: .4byte 0x02037C74
 _0807EB10: .4byte 0x02031F40
 _0807EB14: .4byte 0x0300319C
 _0807EB18: .4byte 0x03002360
-	thumb_func_end c2_080543C4
+	thumb_func_end CB2_FreeTradeAnim
 
 	thumb_func_start DoInGameTradeScene
 DoInGameTradeScene: @ 0x0807EB1C
@@ -15242,8 +15242,8 @@ DrawTextOnTradeWindow: @ 0x0807EBE0
 _0807EC44: .4byte 0x02031F40
 	thumb_func_end DrawTextOnTradeWindow
 
-	thumb_func_start c3_08054588
-c3_08054588: @ 0x0807EC48
+	thumb_func_start Task_AnimateWirelessSignal
+Task_AnimateWirelessSignal: @ 0x0807EC48
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -15350,10 +15350,10 @@ _0807ED16:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end c3_08054588
+	thumb_func_end Task_AnimateWirelessSignal
 
-	thumb_func_start c3_0805465C
-c3_0805465C: @ 0x0807ED1C
+	thumb_func_start Task_OpenCenterWhiteColumn
+Task_OpenCenterWhiteColumn: @ 0x0807ED1C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -15441,7 +15441,7 @@ _0807EDC6:
 	.align 2, 0
 _0807EDCC: .4byte 0x03005B68
 _0807EDD0: .4byte 0x02031F40
-	thumb_func_end c3_0805465C
+	thumb_func_end Task_OpenCenterWhiteColumn
 
 	thumb_func_start Task_CloseCenterWhiteColumn
 Task_CloseCenterWhiteColumn: @ 0x0807EDD4
@@ -15870,5 +15870,5 @@ _0807F152:
 	bx r0
 	.align 2, 0
 _0807F168: .4byte 0x030027A0
-_0807F16C: .4byte c2_080543C4
+_0807F16C: .4byte CB2_FreeTradeAnim
 	thumb_func_end CB2_SaveAndEndWirelessTrade

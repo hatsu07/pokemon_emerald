@@ -428,11 +428,11 @@ _0817573E:
 	.align 2, 0
 _08175744: .4byte 0x02037C74
 _08175748: .4byte 0x03005B60
-_0817574C: .4byte c2_080C9BFC
+_0817574C: .4byte Task_SetBikeScene
 	thumb_func_end Task_ReadyBikeScene
 
-	thumb_func_start c2_080C9BFC
-c2_080C9BFC: @ 0x08175750
+	thumb_func_start Task_SetBikeScene
+Task_SetBikeScene: @ 0x08175750
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -473,7 +473,7 @@ _08175798:
 _081757A0: .4byte 0x03005B60
 _081757A4: .4byte VBlankCB_Credits
 _081757A8: .4byte Task_WaitPaletteFade
-	thumb_func_end c2_080C9BFC
+	thumb_func_end Task_SetBikeScene
 
 	thumb_func_start Task_ReadyShowMons
 Task_ReadyShowMons: @ 0x081757AC

@@ -35,7 +35,7 @@ _0803251E:
 _08032524: .4byte 0x02022C90
 _08032528: .4byte 0x0300319C
 _0803252C: .4byte 0x030031C4
-_08032530: .4byte task00_08081A90
+_08032530: .4byte Task_WaitForLinkPlayerConnection
 	thumb_func_end HandleLinkBattleSetup
 
 	thumb_func_start SetUpBattleVarsAndBirchZigzagoon

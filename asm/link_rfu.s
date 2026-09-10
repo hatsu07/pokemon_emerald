@@ -7446,8 +7446,8 @@ _0800F24C: .4byte 0x00000996
 _0800F250: .4byte 0x000008F6
 	thumb_func_end LoadLinkPlayerIds
 
-	thumb_func_start rfu_func_080F97B8
-rfu_func_080F97B8: @ 0x0800F254
+	thumb_func_start SendKeysToRfu
+SendKeysToRfu: @ 0x0800F254
 	push {lr}
 	ldr r0, _0800F28C
 	ldrb r0, [r0]
@@ -7480,7 +7480,7 @@ _0800F28C: .4byte 0x030031C4
 _0800F290: .4byte 0x03005B08
 _0800F294: .4byte 0x03002354
 _0800F298: .4byte 0x03000D78
-	thumb_func_end rfu_func_080F97B8
+	thumb_func_end SendKeysToRfu
 
 	thumb_func_start GetHostRfuGameData
 GetHostRfuGameData: @ 0x0800F29C
@@ -7506,7 +7506,7 @@ _0800F2B4:
 	bx r1
 	.align 2, 0
 _0800F2BC: .4byte 0x030050A0
-_0800F2C0: .4byte rfu_func_080F97B8
+_0800F2C0: .4byte SendKeysToRfu
 	thumb_func_end IsSendingKeysToRfu
 
 	thumb_func_start StartSendingKeysToRfu
@@ -7532,7 +7532,7 @@ _0800F2E4: .4byte 0x030050A0
 _0800F2E8: .4byte sASCII_RfuSourceFile
 _0800F2EC: .4byte 0x000005E6
 _0800F2F0: .4byte sASCII_RfuFuncNullAssertion
-_0800F2F4: .4byte rfu_func_080F97B8
+_0800F2F4: .4byte SendKeysToRfu
 	thumb_func_end StartSendingKeysToRfu
 
 	thumb_func_start Rfu_set_zero
@@ -8504,11 +8504,11 @@ _0800FA32:
 	.align 2, 0
 _0800FA40: .4byte 0x0202257C
 _0800FA44: .4byte 0x030050A0
-_0800FA48: .4byte rfufunc_80F9F44
+_0800FA48: .4byte HandleBlockSend
 	thumb_func_end Rfu_InitBlockSend
 
-	thumb_func_start rfufunc_80F9F44
-rfufunc_80F9F44: @ 0x0800FA4C
+	thumb_func_start HandleBlockSend
+HandleBlockSend: @ 0x0800FA4C
 	push {r4, r5, lr}
 	ldr r0, _0800FA7C
 	ldrh r0, [r0]
@@ -8557,7 +8557,7 @@ _0800FAA0:
 	.align 2, 0
 _0800FAA8: .4byte 0x03003130
 _0800FAAC: .4byte SendNextBlock
-	thumb_func_end rfufunc_80F9F44
+	thumb_func_end HandleBlockSend
 
 	thumb_func_start SendNextBlock
 SendNextBlock: @ 0x0800FAB0
@@ -8619,11 +8619,11 @@ _0800FB14:
 	.align 2, 0
 _0800FB1C: .4byte 0x030050A0
 _0800FB20: .4byte 0x030031B0
-_0800FB24: .4byte rfufunc_80FA020
+_0800FB24: .4byte SendLastBlock
 	thumb_func_end SendNextBlock
 
-	thumb_func_start rfufunc_80FA020
-rfufunc_80FA020: @ 0x0800FB28
+	thumb_func_start SendLastBlock
+SendLastBlock: @ 0x0800FB28
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8729,7 +8729,7 @@ _0800FBF4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	thumb_func_end rfufunc_80FA020
+	thumb_func_end SendLastBlock
 
 	thumb_func_start Rfu_SendBlockRequest
 Rfu_SendBlockRequest: @ 0x0800FC00

@@ -25,7 +25,7 @@ EnterUnionRoomChat: @ 0x0801DBBC
 	.align 2, 0
 _0801DBE8: .4byte 0x02022938
 _0801DBEC: .4byte 0x03002350
-_0801DBF0: .4byte c2_081284E0
+_0801DBF0: .4byte CB2_LoadInterface
 	thumb_func_end EnterUnionRoomChat
 
 	thumb_func_start InitUnionRoomChat
@@ -95,8 +95,8 @@ FreeUnionRoomChat: @ 0x0801DC54
 _0801DC74: .4byte 0x02022938
 	thumb_func_end FreeUnionRoomChat
 
-	thumb_func_start c2_081284E0
-c2_081284E0: @ 0x0801DC78
+	thumb_func_start CB2_LoadInterface
+CB2_LoadInterface: @ 0x0801DC78
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r0, _0801DC94
@@ -186,7 +186,7 @@ _0801DD34: .4byte CB2_UnionRoomChatMain
 _0801DD38: .4byte Task_HandlePlayerInput
 _0801DD3C: .4byte 0x02022938
 _0801DD40: .4byte Task_ReceiveChatMessage
-	thumb_func_end c2_081284E0
+	thumb_func_end CB2_LoadInterface
 
 	thumb_func_start VBlankCB_UnionRoomChatMain
 VBlankCB_UnionRoomChatMain: @ 0x0801DD44

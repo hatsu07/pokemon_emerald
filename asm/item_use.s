@@ -2038,11 +2038,11 @@ BootUpSoundTMHM: @ 0x080FE7E4
 	bx r0
 	.align 2, 0
 _080FE808: .4byte 0x03005B60
-_080FE80C: .4byte task08_0809AD8C
+_080FE80C: .4byte Task_ShowTMHMContainedMessage
 	thumb_func_end BootUpSoundTMHM
 
-	thumb_func_start task08_0809AD8C
-task08_0809AD8C: @ 0x080FE810
+	thumb_func_start Task_ShowTMHMContainedMessage
+Task_ShowTMHMContainedMessage: @ 0x080FE810
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2084,7 +2084,7 @@ _080FE864: .4byte gMoveNames
 _080FE868: .4byte 0x02021C7C
 _080FE86C: .4byte sText_TMHMContainedVar1
 _080FE870: .4byte UseTMHMYesNo
-	thumb_func_end task08_0809AD8C
+	thumb_func_end Task_ShowTMHMContainedMessage
 
 	thumb_func_start UseTMHMYesNo
 UseTMHMYesNo: @ 0x080FE874
@@ -2399,8 +2399,8 @@ _080FEB04: .4byte 0x03005B60
 _080FEB08: .4byte Task_UsedBlackWhiteFlute
 	thumb_func_end ItemUseOutOfBattle_BlackWhiteFlute
 
-	thumb_func_start task08_080A1C44
-task08_080A1C44: @ 0x080FEB0C
+	thumb_func_start Task_UseDigEscapeRopeOnField
+Task_UseDigEscapeRopeOnField: @ 0x080FEB0C
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2412,7 +2412,7 @@ task08_080A1C44: @ 0x080FEB0C
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end task08_080A1C44
+	thumb_func_end Task_UseDigEscapeRopeOnField
 
 	thumb_func_start re_escape_rope
 re_escape_rope: @ 0x080FEB28
@@ -2439,7 +2439,7 @@ re_escape_rope: @ 0x080FEB28
 	.align 2, 0
 _080FEB58: .4byte 0x03005B60
 _080FEB5C: .4byte 0x02021C7C
-_080FEB60: .4byte task08_080A1C44
+_080FEB60: .4byte Task_UseDigEscapeRopeOnField
 	thumb_func_end re_escape_rope
 
 	thumb_func_start CanUseEscapeRopeOnCurrMap

@@ -3508,11 +3508,11 @@ CB2_ReturnToFieldCableClub: @ 0x080859DC
 	.align 2, 0
 _080859F4: .4byte 0x03005B0C
 _080859F8: .4byte FieldCB_ReturnToFieldWirelessLink
-_080859FC: .4byte c2_80567AC
+_080859FC: .4byte CB2_LoadMapOnReturnToFieldCableClub
 	thumb_func_end CB2_ReturnToFieldCableClub
 
-	thumb_func_start c2_80567AC
-c2_80567AC: @ 0x08085A00
+	thumb_func_start CB2_LoadMapOnReturnToFieldCableClub
+CB2_LoadMapOnReturnToFieldCableClub: @ 0x08085A00
 	push {lr}
 	ldr r0, _08085A24
 	bl map_loading_iteration_3
@@ -3531,7 +3531,7 @@ _08085A20:
 _08085A24: .4byte 0x03002798
 _08085A28: .4byte CB1_UpdateLinkState
 _08085A2C: .4byte CB2_Overworld
-	thumb_func_end c2_80567AC
+	thumb_func_end CB2_LoadMapOnReturnToFieldCableClub
 
 	thumb_func_start CB2_ReturnToField
 CB2_ReturnToField: @ 0x08085A30

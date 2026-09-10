@@ -1598,7 +1598,7 @@ Task_ReestablishLink: @ 0x080B28F0
 	b _080B2930
 	.align 2, 0
 _080B291C: .4byte 0x03005B68
-_080B2920: .4byte task00_08081A90
+_080B2920: .4byte Task_WaitForLinkPlayerConnection
 _080B2924:
 	cmp r2, #9
 	ble _080B2930
@@ -2667,8 +2667,8 @@ _080B3182:
 	bx r1
 	thumb_func_end GetLinkTrainerCardColor
 
-	thumb_func_start task00_08081A90
-task00_08081A90: @ 0x080B3188
+	thumb_func_start Task_WaitForLinkPlayerConnection
+Task_WaitForLinkPlayerConnection: @ 0x080B3188
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2723,7 +2723,7 @@ _080B31FE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	thumb_func_end task00_08081A90
+	thumb_func_end Task_WaitForLinkPlayerConnection
 
 	thumb_func_start Task_WaitExitToScript
 Task_WaitExitToScript: @ 0x080B3204
@@ -2811,7 +2811,7 @@ _080B3298:
 	bl CreateTask
 	b _080B32EE
 	.align 2, 0
-_080B32A8: .4byte task00_08081A90
+_080B32A8: .4byte Task_WaitForLinkPlayerConnection
 _080B32AC:
 	ldrh r0, [r5, #2]
 	adds r0, #1

@@ -4055,12 +4055,12 @@ CreateStopSurfingTask: @ 0x0808C0B4
 	bx r0
 	.align 2, 0
 _0808C100: .4byte 0x02037230
-_0808C104: .4byte taskFF_0805D1D4
+_0808C104: .4byte Task_StopSurfingInit
 _0808C108: .4byte 0x03005B60
 	thumb_func_end CreateStopSurfingTask
 
-	thumb_func_start taskFF_0805D1D4
-taskFF_0805D1D4: @ 0x0808C10C
+	thumb_func_start Task_StopSurfingInit
+Task_StopSurfingInit: @ 0x0808C10C
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4108,7 +4108,7 @@ _0808C168: .4byte 0x02037230
 _0808C16C: .4byte 0x02036FF0
 _0808C170: .4byte 0x03005B60
 _0808C174: .4byte Task_WaitStopSurfing
-	thumb_func_end taskFF_0805D1D4
+	thumb_func_end Task_StopSurfingInit
 
 	thumb_func_start Task_WaitStopSurfing
 Task_WaitStopSurfing: @ 0x0808C178

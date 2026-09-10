@@ -1470,7 +1470,7 @@ MoveCursorToOKButton: @ 0x080E2E50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E2E70: .4byte Task_80E39BC
+_080E2E70: .4byte Task_UpdateButtonFlash
 _080E2E74: .4byte 0x03005B60
 	thumb_func_end MoveCursorToOKButton
 
@@ -1503,7 +1503,7 @@ TryStartButtonFlash: @ 0x080E2E78
 	strh r0, [r4, #0xc]
 	b _080E2EE4
 	.align 2, 0
-_080E2EB0: .4byte Task_80E39BC
+_080E2EB0: .4byte Task_UpdateButtonFlash
 _080E2EB4: .4byte 0x03005B60
 _080E2EB8:
 	cmp r5, #3
@@ -1535,8 +1535,8 @@ _080E2EE4:
 	.align 2, 0
 	thumb_func_end TryStartButtonFlash
 
-	thumb_func_start Task_80E39BC
-Task_80E39BC: @ 0x080E2EEC
+	thumb_func_start Task_UpdateButtonFlash
+Task_UpdateButtonFlash: @ 0x080E2EEC
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1633,7 +1633,7 @@ _080E2F9E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	thumb_func_end Task_80E39BC
+	thumb_func_end Task_UpdateButtonFlash
 
 	thumb_func_start GetButtonPalOffset
 GetButtonPalOffset: @ 0x080E2FA4

@@ -2381,11 +2381,11 @@ Task_ClosePartyMenu: @ 0x081B0F90
 	bx r0
 	.align 2, 0
 _081B0FC0: .4byte 0x03005B60
-_081B0FC4: .4byte c3_0811FAB4
+_081B0FC4: .4byte Task_ClosePartyMenuAndSetCB2
 	thumb_func_end Task_ClosePartyMenu
 
-	thumb_func_start c3_0811FAB4
-c3_0811FAB4: @ 0x081B0FC8
+	thumb_func_start Task_ClosePartyMenuAndSetCB2
+Task_ClosePartyMenuAndSetCB2: @ 0x081B0FC8
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2427,7 +2427,7 @@ _081B101C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-	thumb_func_end c3_0811FAB4
+	thumb_func_end Task_ClosePartyMenuAndSetCB2
 
 	thumb_func_start GetCursorSelectionMonId
 GetCursorSelectionMonId: @ 0x081B1024
@@ -8338,7 +8338,7 @@ CB2_SelectBagItemToGive: @ 0x081B3E64
 	bl GoToBagMenu
 	b _081B3E88
 	.align 2, 0
-_081B3E7C: .4byte c2_8123744
+_081B3E7C: .4byte CB2_GiveHoldItem
 _081B3E80:
 	ldr r1, _081B3E8C
 	movs r0, #2
@@ -8347,11 +8347,11 @@ _081B3E88:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B3E8C: .4byte c2_8123744
+_081B3E8C: .4byte CB2_GiveHoldItem
 	thumb_func_end CB2_SelectBagItemToGive
 
-	thumb_func_start c2_8123744
-c2_8123744: @ 0x081B3E90
+	thumb_func_start CB2_GiveHoldItem
+CB2_GiveHoldItem: @ 0x081B3E90
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8455,7 +8455,7 @@ _081B3F60:
 	bx r0
 	.align 2, 0
 _081B3F6C: .4byte Task_GiveHoldItem
-	thumb_func_end c2_8123744
+	thumb_func_end CB2_GiveHoldItem
 
 	thumb_func_start Task_GiveHoldItem
 Task_GiveHoldItem: @ 0x081B3F70
@@ -12295,7 +12295,7 @@ CB2_ShowPartyMenuForItemUse: @ 0x081B5E1C
 	lsrs r6, r0, #0x18
 	b _081B5E60
 	.align 2, 0
-_081B5E44: .4byte c2_815ABFC
+_081B5E44: .4byte CB2_ReturnToBagMenu
 _081B5E48: .4byte 0x03002360
 _081B5E4C: .4byte 0x00000439
 _081B5E50:
@@ -12381,8 +12381,8 @@ _081B5ED0:
 _081B5EF0: .4byte Task_HandleChooseMonInput
 	thumb_func_end CB2_ShowPartyMenuForItemUse
 
-	thumb_func_start c2_815ABFC
-c2_815ABFC: @ 0x081B5EF4
+	thumb_func_start CB2_ReturnToBagMenu
+CB2_ReturnToBagMenu: @ 0x081B5EF4
 	push {lr}
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -12403,7 +12403,7 @@ _081B5F16:
 	bx r0
 	.align 2, 0
 _081B5F1C: .4byte 0x0203CBFC
-	thumb_func_end c2_815ABFC
+	thumb_func_end CB2_ReturnToBagMenu
 
 	thumb_func_start Task_SetSacredAshCB
 Task_SetSacredAshCB: @ 0x081B5F20
@@ -15977,7 +15977,7 @@ _081B7C12:
 	bx r0
 	.align 2, 0
 _081B7C38: .4byte CB2_ReturnToPyramidBagMenu
-_081B7C3C: .4byte c2_815ABFC
+_081B7C3C: .4byte CB2_ReturnToBagMenu
 _081B7C40: .4byte Task_HandleChooseMonInput
 _081B7C44: .4byte 0x0203CB94
 _081B7C48: .4byte 0x0203CB48
@@ -17342,7 +17342,7 @@ ChooseMonForInBattleItem: @ 0x081B8690
 	bx r0
 	.align 2, 0
 _081B86C4: .4byte Task_HandleChooseMonInput
-_081B86C8: .4byte c2_815ABFC
+_081B86C8: .4byte CB2_ReturnToBagMenu
 	thumb_func_end ChooseMonForInBattleItem
 
 	thumb_func_start GetPartyMenuActionsTypeInBattle

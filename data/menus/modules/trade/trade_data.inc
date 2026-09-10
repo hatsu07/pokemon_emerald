@@ -4305,7 +4305,7 @@ sWirelessCloseup_Map: @ 0x0830BBE4
 	.if (. - sWirelessCloseup_Map) != 0x100
 	.error "sWirelessCloseup_Map compressed size mismatch"
 	.endif
-	@ pret/pokeemerald-jp direct xref for 0x0830BCE4: trade.s: c3_08054588
+	@ pret/pokeemerald-jp direct xref for 0x0830BCE4: trade.s: Task_AnimateWirelessSignal
 	.globl sWirelessSignalSend_Pal
 sWirelessSignalSend_Pal: @ 0x0830BCE4
 	@ 16 animation frames x 16 BGR555 colors.
