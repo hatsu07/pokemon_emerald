@@ -129,24 +129,24 @@ gAbilityTextJP_TORRENT: @ 0x08574988
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 3
 	@ src/data/easy_chat/easy_chat_group_status.h:190 easy_chat_group_status_line_190 (+3 aliases)
-	.globl gText_Rom_57498E
-gText_Rom_57498E: @ 0x0857498E
+	.globl gEasyChatWordJP_Status_Ghost
+gEasyChatWordJP_Status_Ghost: @ 0x0857498E
 	.string "ゴースト{EOS}"
-	.if (. - gText_Rom_57498E) > 0x5
-	.error "gText_Rom_57498E may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Status_Ghost) > 0x5
+	.error "gEasyChatWordJP_Status_Ghost may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_57498E) < 0x5
-	.space 0x5 - (. - gText_Rom_57498E)
+	.if (. - gEasyChatWordJP_Status_Ghost) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Status_Ghost)
 	.endif
 	@ src/battle_debug.c:349 battle_debug_line_349 (+5 aliases)
-	.globl gText_Rom_574993
-gText_Rom_574993: @ 0x08574993
+	.globl gEasyChatWordJP_Status_Ice
+gEasyChatWordJP_Status_Ice: @ 0x08574993
 	.string "こおり{EOS}"
-	.if (. - gText_Rom_574993) > 0x4
-	.error "gText_Rom_574993 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Status_Ice) > 0x4
+	.error "gEasyChatWordJP_Status_Ice may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574993) < 0x4
-	.space 0x4 - (. - gText_Rom_574993)
+	.if (. - gEasyChatWordJP_Status_Ice) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Status_Ice)
 	.endif
 	@ src/data/abilities.h:476 abilities_line_476 (+2 aliases)
 	.globl gAbilityTextJP_GUTS
@@ -202,14 +202,14 @@ gAbilityTextJP_DAMP: @ 0x085749B2
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 4
 	@ src/data/easy_chat/easy_chat_group_status.h:232 easy_chat_group_status_line_232 (+1 aliases)
-	.globl gText_Rom_5749B7
-gText_Rom_5749B7: @ 0x085749B7
+	.globl gEasyChatWordJP_Status_Ground
+gEasyChatWordJP_Status_Ground: @ 0x085749B7
 	.string "じめん{EOS}"
-	.if (. - gText_Rom_5749B7) > 0x4
-	.error "gText_Rom_5749B7 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Status_Ground) > 0x4
+	.error "gEasyChatWordJP_Status_Ground may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5749B7) < 0x4
-	.space 0x4 - (. - gText_Rom_5749B7)
+	.if (. - gEasyChatWordJP_Status_Ground) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Status_Ground)
 	.endif
 	@ src/data/abilities.h:59 abilities_line_59 (+1 aliases)
 	.globl gAbilityTextJP_LIMBER
@@ -373,14 +373,14 @@ gAbilityTextJP_WATER_ABSORB: @ 0x08574A1C
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 6
 	@ src/data/easy_chat/easy_chat_group_status.h:346 easy_chat_group_status_line_346 (+1 aliases)
-	.globl gText_Rom_574A21
-gText_Rom_574A21: @ 0x08574A21
+	.globl gEasyChatWordJP_Status_Electric
+gEasyChatWordJP_Status_Electric: @ 0x08574A21
 	.string "でんき{EOS}"
-	.if (. - gText_Rom_574A21) > 0x4
-	.error "gText_Rom_574A21 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Status_Electric) > 0x4
+	.error "gEasyChatWordJP_Status_Electric may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A21) < 0x4
-	.space 0x4 - (. - gText_Rom_574A21)
+	.if (. - gEasyChatWordJP_Status_Electric) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Status_Electric)
 	.endif
 	@ src/data/abilities.h:451 abilities_line_451 (+1 aliases)
 	.globl gAbilityTextJP_FORECAST
@@ -418,14 +418,14 @@ gAbilityTextJP_POISON_POINT: @ 0x08574A34
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 7
 	@ src/data/easy_chat/easy_chat_group_status.h:376 easy_chat_group_status_line_376 (+2 aliases)
-	.globl gText_Rom_574A3A
-gText_Rom_574A3A: @ 0x08574A3A
+	.globl gEasyChatWordJP_Status_Dragon
+gEasyChatWordJP_Status_Dragon: @ 0x08574A3A
 	.string "ドラゴン{EOS}"
-	.if (. - gText_Rom_574A3A) > 0x5
-	.error "gText_Rom_574A3A may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Status_Dragon) > 0x5
+	.error "gEasyChatWordJP_Status_Dragon may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574A3A) < 0x5
-	.space 0x5 - (. - gText_Rom_574A3A)
+	.if (. - gEasyChatWordJP_Status_Dragon) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Status_Dragon)
 	.endif
 	@ src/data/abilities.h:280 abilities_line_280 (+1 aliases)
 	.globl gAbilityTextJP_TRACE
@@ -747,14 +747,14 @@ gAbilityTextJP_PICKUP: @ 0x08574B0E
 	.endif
 .elseif .L__inc_fragment_select_b4591cc7ae9e == 10
 	@ src/data/easy_chat/easy_chat_group_status.h:622 easy_chat_group_status_line_622
-	.globl gText_Rom_574B14
-gText_Rom_574B14: @ 0x08574B14
+	.globl gEasyChatWordJP_Status_Pattern
+gEasyChatWordJP_Status_Pattern: @ 0x08574B14
 	.string "もよう{EOS}"
-	.if (. - gText_Rom_574B14) > 0x4
-	.error "gText_Rom_574B14 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Status_Pattern) > 0x4
+	.error "gEasyChatWordJP_Status_Pattern may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_574B14) < 0x4
-	.space 0x4 - (. - gText_Rom_574B14)
+	.if (. - gEasyChatWordJP_Status_Pattern) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Status_Pattern)
 	.endif
 	@ src/data/abilities.h:143 abilities_line_143 (+1 aliases)
 	.globl gAbilityTextJP_FLASH_FIRE
