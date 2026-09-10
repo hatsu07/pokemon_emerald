@@ -3922,8 +3922,8 @@ _0811C62C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811C63C: .4byte 0x085CBC85
-_0811C640: .4byte gEasyChatData_085CBC7B
+_0811C63C: .4byte gText_Lady
+_0811C640: .4byte gText_F700sQuiz
 	thumb_func_end GetQuizTitle
 
 	thumb_func_start BufferCurrentPhraseToStringVar2

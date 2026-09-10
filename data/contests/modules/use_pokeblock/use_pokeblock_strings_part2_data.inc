@@ -8,8 +8,9 @@ gText_Quiz: @ 0x085CBC81
 	.if (. - gText_Quiz) < 0x4
 	.space 0x4 - (. - gText_Quiz)
 	.endif
-	.globl gText_Rom_5CBC85
-gText_Rom_5CBC85: @ 0x085CBC85
+	@ src/easy_chat.c: GetQuizTitle fallback author when Quiz Lady playerName is empty
+	.globl gText_Lady
+gText_Lady: @ 0x085CBC85
 	@ Decoded text from ROM range: offset=0x5CBC85, size=0x4
 	.string "おねえ{EOS}"
 
