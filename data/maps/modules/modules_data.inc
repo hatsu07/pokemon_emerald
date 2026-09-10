@@ -1166,5 +1166,5 @@ gText_Marco: @ 0x085CC31B
 	.if (. - gText_Marco) < 0x4
 	.space 0x4 - (. - gText_Marco)
 	.endif
-	.globl gText_Rom_5CC31F
+	.globl gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F
 .endif

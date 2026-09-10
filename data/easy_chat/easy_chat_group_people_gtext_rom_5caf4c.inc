@@ -14,14 +14,14 @@ sScriptMenuText_BasicRules: @ 0x085CAF40
 	@ ANALYSIS: RAW_RANGE offset=0x5CAF47, size=0x5
 	.byte 0x64, 0x7A, 0xAE, 0x95, 0x00
 	@ src/data/easy_chat/easy_chat_group_people.h:4 easy_chat_group_people_line_4 (+1 aliases)
-	.globl gText_Rom_5CAF4C
-gText_Rom_5CAF4C: @ 0x085CAF4C
+	.globl gEasyChatWordJP_People_Index00_Copy_Rom_5CAF4C
+gEasyChatWordJP_People_Index00_Copy_Rom_5CAF4C: @ 0x085CAF4C
 	.string "あいて{EOS}"
-	.if (. - gText_Rom_5CAF4C) > 0x4
-	.error "gText_Rom_5CAF4C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index00_Copy_Rom_5CAF4C) > 0x4
+	.error "gEasyChatWordJP_People_Index00_Copy_Rom_5CAF4C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CAF4C) < 0x4
-	.space 0x4 - (. - gText_Rom_5CAF4C)
+	.if (. - gEasyChatWordJP_People_Index00_Copy_Rom_5CAF4C) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index00_Copy_Rom_5CAF4C)
 	.endif
 @ Proven direct script-menu texts 0x085CAF50-0x085CAF63.
 .globl sScriptMenuText_SwapNumber

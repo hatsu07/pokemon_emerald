@@ -720,14 +720,14 @@ sScriptMenuText_OpenLevel2: @ 0x085CAEAA
 	.byte 0x9F, 0x59, 0x73, 0x7E, 0x19, 0x0C, 0x35, 0x29, 0x02, 0x14, 0x06, 0x3E, 0xFF, 0x23, 0x10, 0x0E
 	.byte 0x29
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:178 easy_chat_group_lifestyle_line_178 (+1 aliases)
-	.globl gText_Rom_5CAEC3
-gText_Rom_5CAEC3: @ 0x085CAEC3
+	.globl gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3
+gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3: @ 0x085CAEC3
 	.string "どうぐ{EOS}"
-	.if (. - gText_Rom_5CAEC3) > 0x4
-	.error "gText_Rom_5CAEC3 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3) > 0x4
+	.error "gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CAEC3) < 0x4
-	.space 0x4 - (. - gText_Rom_5CAEC3)
+	.if (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Dougu_Copy_Rom_5CAEC3)
 	.endif
 	@ src/data/script_menu.h:652 script_menu_line_652
 	.globl sScriptMenuText_Symbols2

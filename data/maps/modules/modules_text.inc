@@ -1483,14 +1483,14 @@ gFieldSpecialsMenuText_Block09_Item05: @ 0x085CC23D
 
 .elseif .L__inc_fragment_select_5e7795a77bd8 == 14
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:184 easy_chat_group_lifestyle_line_184 (+5 aliases)
-	.globl gText_Rom_5CC31F
-gText_Rom_5CC31F: @ 0x085CC31F
+	.globl gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F
+gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F: @ 0x085CC31F
 	.string "なまえ{EOS}"
-	.if (. - gText_Rom_5CC31F) > 0x4
-	.error "gText_Rom_5CC31F may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F) > 0x4
+	.error "gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC31F) < 0x4
-	.space 0x4 - (. - gText_Rom_5CC31F)
+	.if (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F)
 	.endif
 	.globl gText_Rom_5CC323
 gText_Rom_5CC323: @ 0x085CC323
@@ -1498,13 +1498,13 @@ gText_Rom_5CC323: @ 0x085CC323
 	.string "IDNo,{EOS}"
 
 	@ src/data/easy_chat/easy_chat_group_lifestyle.h:22 easy_chat_group_lifestyle_line_22 (+1 aliases)
-	.globl gText_Rom_5CC329
-gText_Rom_5CC329: @ 0x085CC329
+	.globl gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329
+gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329: @ 0x085CC329
 	.string "おこづかい{EOS}"
-	.if (. - gText_Rom_5CC329) > 0x6
-	.error "gText_Rom_5CC329 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329) > 0x6
+	.error "gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC329) < 0x6
-	.space 0x6 - (. - gText_Rom_5CC329)
+	.if (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329)
 	.endif
 .endif

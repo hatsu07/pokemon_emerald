@@ -3055,7 +3055,7 @@ _08174BD2:
 	.align 2, 0
 _08174C04: .4byte 0x0000021D
 _08174C08: .4byte gHallOfFameData_085C6448
-_08174C0C: .4byte 0x085C9359
+_08174C0C: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5C9359
 _08174C10: .4byte 0x03005AF0
 _08174C14:
 	str r4, [sp]
