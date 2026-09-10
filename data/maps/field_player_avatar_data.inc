@@ -463,6 +463,8 @@ sPlayerAvatarTransitionFuncs: @ 0x0846F8D8
 	.4byte PlayerAvatarTransition_ReturnToField
 	.4byte PlayerAvatarTransition_Dummy
 	.4byte PlayerAvatarTransition_Dummy
+    .globl sArrowWarpMetatileBehaviorChecks
+sArrowWarpMetatileBehaviorChecks: @ 0x0846F8F8
 	.4byte MetatileBehavior_IsSouthArrowWarp
 	.4byte MetatileBehavior_IsNorthArrowWarp
 	.4byte MetatileBehavior_IsWestArrowWarp
@@ -531,6 +533,8 @@ gPlayerAvatarGraphicsIdToStateFlagTable: @ 0x0846F92C
 	.byte 0x5B, 0x04 @ acro bike
 	.byte 0x5C, 0x08 @ surfing
 	.byte 0x70, 0x10 @ underwater
+    .globl sArrowWarpMetatileBehaviorChecks2
+sArrowWarpMetatileBehaviorChecks2: @ 0x0846F940
 	.4byte MetatileBehavior_IsSouthArrowWarp
 	.4byte MetatileBehavior_IsNorthArrowWarp
 	.4byte MetatileBehavior_IsWestArrowWarp

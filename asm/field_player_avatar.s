@@ -2323,7 +2323,7 @@ _0808B3B8:
 	.align 2, 0
 _0808B3C0: .4byte 0x02036FF0
 _0808B3C4: .4byte 0x02037230
-_0808B3C8: .4byte 0x0846F8F8
+_0808B3C8: .4byte sArrowWarpMetatileBehaviorChecks
 	thumb_func_end PlayCollisionSoundIfNotFacingWarp
 
 	thumb_func_start GetXYCoordsOneStepInFrontOfPlayer
@@ -3449,7 +3449,7 @@ _0808BC06:
 	bl ShowWarpArrowSprite
 	b _0808BC66
 	.align 2, 0
-_0808BC48: .4byte 0x0846F940
+_0808BC48: .4byte sArrowWarpMetatileBehaviorChecks2
 _0808BC4C:
 	ldrh r1, [r4]
 	adds r1, #1
