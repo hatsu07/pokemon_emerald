@@ -1054,7 +1054,7 @@ SlotAction_PrintYouDontHaveThreeCoins: @ 0x0812AD04
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AD3C: .4byte 0x08588641
+_0812AD3C: .4byte gText_YouDontHaveThreeCoins
 _0812AD40: .4byte 0x0203A800
 	thumb_func_end SlotAction_PrintYouDontHaveThreeCoins
 
@@ -1739,7 +1739,7 @@ SlotAction_PrintMessage_9999Coins: @ 0x0812B224
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B25C: .4byte 0x08588612
+_0812B25C: .4byte gText_YouveGot9999Coins
 _0812B260: .4byte 0x0203A800
 	thumb_func_end SlotAction_PrintMessage_9999Coins
 
@@ -1796,7 +1796,7 @@ SlotAction_PrintMessage_NoMoreCoins: @ 0x0812B290
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B2C8: .4byte 0x08588627
+_0812B2C8: .4byte gText_YouveRunOutOfCoins
 _0812B2CC: .4byte 0x0203A800
 	thumb_func_end SlotAction_PrintMessage_NoMoreCoins
 
