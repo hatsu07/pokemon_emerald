@@ -34,21 +34,10 @@ sScriptMenuText_LinkContest: @ 0x085CAD78
 	.if (. - sScriptMenuText_LinkContest) != 0xa
 	.error "sScriptMenuText_LinkContest must retain its original byte length"
 	.endif
-	@ Charmap text. The final prefix intentionally has no terminator:
-	@ it shares the following gEasyChatWordJP_Speech_Index53_Copy_Rom_5CADA1 = "モード$" suffix.
+	@ Charmap text.
 	.string "エメラルドモードについて{EOS}"
 	.string "グローバルモードについて{EOS}"
-	.string "エメラルド"
-	@ src/data/easy_chat/easy_chat_group_speech.h:322 easy_chat_group_speech_line_322
-	.globl gEasyChatWordJP_Speech_Index53_Copy_Rom_5CADA1
-gEasyChatWordJP_Speech_Index53_Copy_Rom_5CADA1: @ 0x085CADA1
-	.string "モード{EOS}"
-	.if (. - gEasyChatWordJP_Speech_Index53_Copy_Rom_5CADA1) > 0x4
-	.error "gEasyChatWordJP_Speech_Index53_Copy_Rom_5CADA1 may not grow beyond its original slot"
-	.endif
-	.if (. - gEasyChatWordJP_Speech_Index53_Copy_Rom_5CADA1) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Speech_Index53_Copy_Rom_5CADA1)
-	.endif
+	.string "エメラルドモード{EOS}"
 @ src/data/script_menu.h: G Mode multichoice text
 .globl sScriptMenuText_G_Mode
 sScriptMenuText_G_Mode: @ 0x085CADA5

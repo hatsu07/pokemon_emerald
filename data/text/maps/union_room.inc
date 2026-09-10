@@ -447,19 +447,7 @@ sDoYouWantModeTexts:
 	.4byte sText_DoYouWantXMode2
 
 sText_CommunicatingPleaseWait:
-	@ Continues in the next generated data file.
-	.string "はなしかけています…\n"
-
-	@ data/text/cable_club.inc:142 CableClub_Text_PleaseWait
-	.globl CableClub_Text_PleaseWait_Copy_Rom_2C0B6F
-CableClub_Text_PleaseWait_Copy_Rom_2C0B6F: @ 0x082C0B6F
-	.string "しょうしょう おまちください{EOS}"
-	.if (. - CableClub_Text_PleaseWait_Copy_Rom_2C0B6F) > 0xf
-	.error "CableClub_Text_PleaseWait_Copy_Rom_2C0B6F may not grow beyond its original slot"
-	.endif
-	.if (. - CableClub_Text_PleaseWait_Copy_Rom_2C0B6F) < 0xf
-	.space 0xf - (. - CableClub_Text_PleaseWait_Copy_Rom_2C0B6F)
-	.endif
+	.string "はなしかけています…\nしょうしょう おまちください{EOS}"
 	.space 0x2, 0x00
 
 	.globl gText_Rom_2C0B80
@@ -999,19 +987,7 @@ sText_RegistrationCanceled2:
 	.space 3, 0 @ align sText_TradeTrainersWillBeListed
 
 sText_TradeTrainersWillBeListed: @ 0x082C1894
-	@ Continues in the next generated union-room data file.
-	.string "こうかんを　きぼうしているひとを\nひょうじ"
-	@ src/data/easy_chat/easy_chat_group_endings.h:64 easy_chat_group_endings_line_64
-	.globl gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9
-gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9: @ 0x082C18A9
-	@ Continuation of sText_TradeTrainersWillBeListed from the preceding file.
-	.string "します{EOS}"
-	.if (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9) > 0x4
-	.error "gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9 may not grow beyond its original slot"
-	.endif
-	.if (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9)
-	.endif
+	.string "こうかんを　きぼうしているひとを\nひょうじします{EOS}"
 	.space 3, 0 @ align sText_ChooseTrainerToTradeWith2
 sText_ChooseTrainerToTradeWith2:
 	.string "こうかん　したい　トレーナーを\nえらんで　ください{EOS}"
@@ -1046,33 +1022,11 @@ sText_TradeOfferRejected:
 	.space 3, 0 @ alignment
 	.globl sText_EggTrade
 sText_EggTrade:
-	.string "タマゴの"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:16 easy_chat_group_trainer_line_16 (+2 aliases)
-	.globl gEasyChatWord_Trade_Copy_Rom_2C19B0
-gEasyChatWord_Trade_Copy_Rom_2C19B0: @ 0x082C19B0
-	@ Suffix of sText_EggTrade.
-	.string "こうかん{EOS}"
-	.if (. - gEasyChatWord_Trade_Copy_Rom_2C19B0) > 0x5
-	.error "gEasyChatWord_Trade_Copy_Rom_2C19B0 may not grow beyond its original slot"
-	.endif
-	.if (. - gEasyChatWord_Trade_Copy_Rom_2C19B0) < 0x5
-	.space 0x5 - (. - gEasyChatWord_Trade_Copy_Rom_2C19B0)
-	.endif
+	.string "タマゴのこうかん{EOS}"
 	.space 0x3, 0x00
 	.globl sText_ChooseJoinCancel
 sText_ChooseJoinCancel:
-	.string "{DPAD_UPDOWN}えらぶ:{A_BUTTON}さんかする:"
-
-	@ src/data/union_room.h:88 sText_BButtonCancel (+2 aliases)
-	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl sText_BButtonCancel_Copy_Text
-sText_BButtonCancel_Copy_Text: @ 0x082C19C6
-	@ Suffix of sText_ChooseJoinCancel.
-	.string "{B_BUTTON}やめる{EOS}"
-	.if (. - sText_BButtonCancel_Copy_Text) != 0x6
-	.error "sText_BButtonCancel_Copy_Text must retain its original byte length"
-	.endif
+	.string "{DPAD_UPDOWN}えらぶ:{A_BUTTON}さんかする:{B_BUTTON}やめる{EOS}"
 
 	@ asm/union_room.s:4950 Task_CardOrNewsWithFriend
 .Lbatch81_text_start_gText_Rom_2C19CC: @ 0x082C19CC
@@ -1210,18 +1164,7 @@ sText_AwaitingResponseFromWirelessSystem:
 	.endif
 	.byte 0 @ align sText_PleaseWaitForOtherTrainersToGather
 sText_PleaseWaitForOtherTrainersToGather:
-	.string "ほかの　さんかしゃが　そろうまで\n"
-	@ data/text/cable_club.inc:142 CableClub_Text_PleaseWait
-	.globl CableClub_Text_PleaseWait_Copy_Rom_2C1CE1
-CableClub_Text_PleaseWait_Copy_Rom_2C1CE1: @ 0x082C1CE1
-	@ Suffix of sText_PleaseWaitForOtherTrainersToGather.
-	.string "しょうしょう おまちください{EOS}"
-	.if (. - CableClub_Text_PleaseWait_Copy_Rom_2C1CE1) > 0xf
-	.error "CableClub_Text_PleaseWait_Copy_Rom_2C1CE1 may not grow beyond its original slot"
-	.endif
-	.if (. - CableClub_Text_PleaseWait_Copy_Rom_2C1CE1) < 0xf
-	.space 0xf - (. - CableClub_Text_PleaseWait_Copy_Rom_2C1CE1)
-	.endif
+	.string "ほかの　さんかしゃが　そろうまで\nしょうしょう おまちください{EOS}"
 sText_NoCardsSharedRightNow:
 	.string "ただいま　カードの　はいふは\nおこなわれて　いないようです…{EOS}"
 	.byte 0 @ align sText_NoNewsSharedRightNow

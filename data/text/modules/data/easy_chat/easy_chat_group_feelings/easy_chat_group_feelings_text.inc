@@ -70,4 +70,4 @@ gEasyChatWord_Want_Copy_EasyChat: @ 0x0822470A
 	.string "わたくし\n{STR_VAR_1}を　つかう　{STR_VAR_2}と……{EOS}"
 .Lbatch81_text_start_EventText_JP_08224A67: @ 0x08224A67
 	.string "{STR_VAR_1}を　つかう　{STR_VAR_2}を\nつれていますの\pどうですか?\pわたくしと　いっしょに\nタッグを　くんで　いただけませんか?{EOS}"
-	.string "ありがとうございます！\pでは　わたくしは　\nとうろくを　すませてき"
+	.string "ありがとうございます！\pでは　わたくしは　\nとうろくを　すませてきますわ{EOS}"

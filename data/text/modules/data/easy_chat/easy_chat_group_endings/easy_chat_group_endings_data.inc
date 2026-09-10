@@ -1,13 +1,3 @@
-	@ src/data/easy_chat/easy_chat_group_endings.h:346 easy_chat_group_endings_line_346
-	.globl gText_BattleTowerMultiPartner_IntroSuffix_Masuwa
-gText_BattleTowerMultiPartner_IntroSuffix_Masuwa: @ 0x08224AC2
-	.string "ますわ{EOS}"
-	.if (. - gText_BattleTowerMultiPartner_IntroSuffix_Masuwa) > 0x4
-	.error "gText_BattleTowerMultiPartner_IntroSuffix_Masuwa may not grow beyond its original slot"
-	.endif
-	.if (. - gText_BattleTowerMultiPartner_IntroSuffix_Masuwa) < 0x4
-	.space 0x4 - (. - gText_BattleTowerMultiPartner_IntroSuffix_Masuwa)
-	.endif
 	@ analyzed canonical ROM range 0x08224AC6-0x08224D50
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .Lbatch81_text_start_EventText_JP_08224AC6: @ 0x08224AC6
@@ -52,17 +42,7 @@ gText_BattleTowerMultiPartner_IntroSuffix_Masuwa: @ 0x08224AC2
 	.string "よし!\pじゃあ　いまから\nうけつけで　とうろくを　すませてくるぜ!{EOS}"
 .Lbatch81_text_start_EventText_JP_08224D1F: @ 0x08224D1F
 	.string "オレと　タッグを　くまない　なんて\nきっと　こうかい　するぜ!{EOS}"
-	.byte 0x55, 0xA0, 0x5D, 0xAB, 0xFB, 0x56, 0x77, 0x63, 0x05, 0x03, 0x00, 0xFD, 0x02, 0xFE, 0x14, 0x00
-	.byte 0x23, 0x03
-	.globl gText_BattleTowerMultiPartner_RequestSuffix_Shimasu
-gText_BattleTowerMultiPartner_RequestSuffix_Shimasu: @ 0x08224D51
-	.string "します{EOS}"
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_Shimasu) > 0x4
-	.error "gText_BattleTowerMultiPartner_RequestSuffix_Shimasu may not grow beyond its original slot"
-	.endif
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_Shimasu) < 0x4
-	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_Shimasu)
-	.endif
+	.string "オッス！\pカラテおう　{STR_VAR_1}\nと　もうします{EOS}"
 	@ analyzed canonical ROM range 0x08224D55-0x0822533F
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .Lbatch81_text_start_EventText_JP_08224D55: @ 0x08224D55
@@ -163,17 +143,7 @@ gText_BattleTowerMultiPartner_RequestSuffix_Shimasu: @ 0x08224D51
 	.string "イエーイ!\pいまから\nうけつけで　とうろく　してくるぜー!{EOS}"
 .Lbatch81_text_start_EventText_JP_08225303: @ 0x08225303
 	.string "オレの　ポケモン　とっても　つよいぜー!\nこうかい　しないように　するんだぜー!{EOS}"
-	.byte 0x0A, 0x2E, 0x16, 0x11, 0x1A, 0xFB, 0x8D, 0x82, 0x7E, 0x64, 0x79, 0x6F, 0x7E, 0x00, 0xFD, 0x02
-	.byte 0x14, 0xFE, 0x23, 0x03
-	.globl gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal
-gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal: @ 0x08225340
-	.string "します{EOS}"
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal) > 0x4
-	.error "gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal may not grow beyond its original slot"
-	.endif
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal) < 0x4
-	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal)
-	.endif
+	.string "こんにちは\pジェントルマン　{STR_VAR_1}と\nもうします{EOS}"
 	@ analyzed canonical ROM range 0x08225344-0x082253E2
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .Lbatch81_text_start_EventText_JP_08225344: @ 0x08225344
@@ -184,17 +154,7 @@ gText_BattleTowerMultiPartner_RequestSuffix_ShimasuFormal: @ 0x08225340
 	.string "よろしく　おねがいしますぞ!\pでは\nうけつけで　とうろく　してきます!{EOS}"
 .Lbatch81_text_start_EventText_JP_082253AF: @ 0x082253AF
 	.string "ざんねん　ですな……\nつぎの　きかいを　きたいして　おりますぞ{EOS}"
-	.byte 0x2C, 0x10, 0x08, 0x0C, 0xFE, 0x41, 0x02, 0x0D, 0x07, 0x58, 0x77, 0x98, 0x19, 0x00, 0xFD, 0x02
-	.byte 0x14, 0xFA, 0x23, 0x03
-	.globl gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite
-gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite: @ 0x082253E3
-	.string "します{EOS}"
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite) > 0x4
-	.error "gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite may not grow beyond its original slot"
-	.endif
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite) < 0x4
-	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite)
-	.endif
+	.string "わたくし\nだいすきクラブの　{STR_VAR_1}と\lもうします{EOS}"
 	@ analyzed canonical ROM range 0x082253E7-0x08225AB0
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .Lbatch81_text_start_EventText_JP_082253E7: @ 0x082253E7
@@ -315,17 +275,7 @@ gText_BattleTowerMultiPartner_RequestSuffix_ShimasuPolite: @ 0x082253E3
 	.string "がんばるわよー!\nすぐ　うけつけで　とうろく　してくるね!{EOS}"
 .Lbatch81_text_start_EventText_JP_08225A84: @ 0x08225A84
 	.string "つぎこそ\nわたしの　ポケモンを　えらんでよね!{EOS}"
-	.byte 0x2C, 0x10, 0x08, 0x0C, 0xFE, 0x51, 0x7B, 0x6F, 0x15, 0x05, 0x18, 0x04, 0x0B, 0x2E, 0x00, 0xFD
-	.byte 0x02, 0x14, 0xFA, 0x23, 0x03
-	.globl gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra
-gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra: @ 0x08225AB1
-	.string "します{EOS}"
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra) > 0x4
-	.error "gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra may not grow beyond its original slot"
-	.endif
-	.if (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra) < 0x4
-	.space 0x4 - (. - gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra)
-	.endif
+	.string "わたくし\nアロマなおねえさん　{STR_VAR_1}と\lもうします{EOS}"
 	@ analyzed canonical ROM range 0x08225AB5-0x082261C9
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .Lbatch81_text_start_EventText_JP_08225AB5: @ 0x08225AB5
@@ -452,16 +402,7 @@ gText_BattleTowerMultiPartner_RequestSuffix_ShimasuExtra: @ 0x08225AB1
 	.string "わたくしの　そだてた　ポケモンちゃんは\n{STR_VAR_1}を　もつ　{STR_VAR_2}と……{EOS}"
 .Lbatch81_text_start_EventText_JP_0822617D: @ 0x0822617D
 	.string "{STR_VAR_1}を　もつ　{STR_VAR_2}　ですの\pどうでしょう?\nわたくしと　タッグを　くみませんか?{EOS}"
-	.string "ありがとうございます！\pわたくし　さっそく\nうけつけで　とうろく　してき"
-	.globl gText_BattleTowerMultiPartner_RegretSuffix_Masuwa
-gText_BattleTowerMultiPartner_RegretSuffix_Masuwa: @ 0x082261CA
-	.string "ますわ{EOS}"
-	.if (. - gText_BattleTowerMultiPartner_RegretSuffix_Masuwa) > 0x4
-	.error "gText_BattleTowerMultiPartner_RegretSuffix_Masuwa may not grow beyond its original slot"
-	.endif
-	.if (. - gText_BattleTowerMultiPartner_RegretSuffix_Masuwa) < 0x4
-	.space 0x4 - (. - gText_BattleTowerMultiPartner_RegretSuffix_Masuwa)
-	.endif
+	.string "ありがとうございます！\pわたくし　さっそく\nうけつけで　とうろく　してきますわ{EOS}"
 	@ analyzed canonical ROM range 0x082261CE-0x08226BFC
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .Lbatch81_text_start_EventText_JP_082261CE: @ 0x082261CE

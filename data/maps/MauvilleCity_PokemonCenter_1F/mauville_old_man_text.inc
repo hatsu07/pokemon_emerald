@@ -1013,34 +1013,14 @@ MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction: @ 0x0825613F
 	.string "そだてやに　ポケモンを　あずけた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory: @ 0x08256150
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nそだてやに　あずけた　らしい!\p{STR_VAR_3}は　とにかく　そだてまくる\nモーレツな　トレーナーに　ちがいない!{EOS}"
-	.string "ロープウェイ　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader: @ 0x082561B0
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTrainerHeader)
-	.endif
+	.string "ロープウェイ　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082561B6-0x0825621D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction: @ 0x082561B6
 	.string "ロープウェイに　のった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory: @ 0x082561C2
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nロープウェイに　のった　らしい!\p{STR_VAR_3}は　うえに　したにと\nおおいそがしの　トレーナーだな!{EOS}"
-	.string "おんせんに　かよいづめの　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader: @ 0x0825621E
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_VisitedHotSpringsTrainerHeader)
-	.endif
+	.string "おんせんに　かよいづめの　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08256224-0x08256361
 	@ semantic recovery: script_data; byte-verified against linked ROM
 .globl MauvilleOldMan_Text_BathedInHotSprings
