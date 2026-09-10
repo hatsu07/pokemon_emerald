@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_voices.h:346 easy_chat_group_voices_line_346
-	.globl gText_Rom_582A2D
-gText_Rom_582A2D: @ 0x08582A2D
+	.globl gEasyChatWordJP_Voices_Index57_Copy_Rom_582A2D
+gEasyChatWordJP_Voices_Index57_Copy_Rom_582A2D: @ 0x08582A2D
 	.string "ラララ{EOS}"
-	.if (. - gText_Rom_582A2D) > 0x4
-	.error "gText_Rom_582A2D may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_582A2D) > 0x4
+	.error "gEasyChatWordJP_Voices_Index57_Copy_Rom_582A2D may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_582A2D) < 0x4
-	.space 0x4 - (. - gText_Rom_582A2D)
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_582A2D) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_582A2D)
 	.endif
 	@ analyzed canonical ROM range 0x08582A31-0x085843A7
 	@ structured u8 payload; no safe higher-level semantic type was provable

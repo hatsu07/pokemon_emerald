@@ -1,13 +1,13 @@
 .if .L__inc_fragment_select_5e7795a77bd8 == 1
 	@ src/data/easy_chat/easy_chat_group_voices.h:346 easy_chat_group_voices_line_346
-	.globl gText_Rom_4BE091
-gText_Rom_4BE091: @ 0x084BE091
+	.globl gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091
+gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091: @ 0x084BE091
 	.string "ラララ{EOS}"
-	.if (. - gText_Rom_4BE091) > 0x4
-	.error "gText_Rom_4BE091 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091) > 0x4
+	.error "gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_4BE091) < 0x4
-	.space 0x4 - (. - gText_Rom_4BE091)
+	.if (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE091)
 	.endif
 	@ analyzed canonical ROM range 0x084BE095-0x084BE0B0
 gObjectEventFrameGfx_JP_084BE095: @ 0x084BE095

@@ -5130,7 +5130,7 @@ _08079544:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08079560: .4byte 0x08300AA5
+_08079560: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5
 	thumb_func_end GetMonNicknameWidth
 
 	thumb_func_start BufferMovesString

@@ -1,13 +1,13 @@
 
 	@ src/data/easy_chat/easy_chat_group_conditions.h:172 easy_chat_group_conditions_line_172 (+1 aliases)
-	.globl gText_Rom_5CBFC0
-gText_Rom_5CBFC0: @ 0x085CBFC0
+	.globl gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0
+gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0: @ 0x085CBFC0
 	.string "さいこう{EOS}"
-	.if (. - gText_Rom_5CBFC0) > 0x5
-	.error "gText_Rom_5CBFC0 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0) > 0x5
+	.error "gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFC0) < 0x5
-	.space 0x5 - (. - gText_Rom_5CBFC0)
+	.if (. - gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0)
 	.endif
 
 	@ src/data/script_menu.h:294 script_menu_line_294
