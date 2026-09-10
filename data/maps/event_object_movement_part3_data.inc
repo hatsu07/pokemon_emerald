@@ -4,6 +4,8 @@ gEventObjectMovementData_084E5B40:
 	@ analyzed canonical ROM range 0x084E5B40-0x084E5B47
 sMovementDelayDurations_FaceDirectionPairs: @ 0x084E5B40
 	.2byte 0x0020, 0x0030, 0x0040, 0x0050
+    .globl gMovementTypeFuncs_WanderAround
+gMovementTypeFuncs_WanderAround: @ 0x084E5B48
 	.4byte MovementType_WanderAround_Step0
 	.4byte MovementType_WanderAround_Step1
 	.4byte MovementType_WanderAround_Step2
@@ -17,6 +19,8 @@ gEventObjectMovementData_084E5B64:
 	@ analyzed canonical ROM range 0x084E5B64-0x084E5B67
 sMovementDirections_DownUpLeftRight: @ 0x084E5B64
 	.byte 0x01, 0x02, 0x03, 0x04
+    .globl gGetVectorDirectionFuncs
+gGetVectorDirectionFuncs: @ 0x084E5B68
 	.4byte GetVectorDirection
 	.4byte GetLimitedVectorDirection_SouthNorth
 	.4byte GetLimitedVectorDirection_WestEast
@@ -28,11 +32,15 @@ sMovementDirections_DownUpLeftRight: @ 0x084E5B64
 	.4byte GetLimitedVectorDirection_SouthNorthEast
 	.4byte GetLimitedVectorDirection_NorthWestEast
 	.4byte GetLimitedVectorDirection_SouthWestEast
+    .globl gMovementTypeFuncs_LookAround
+gMovementTypeFuncs_LookAround: @ 0x084E5B94
 	.4byte MovementType_LookAround_Step0
 	.4byte MovementType_LookAround_Step1
 	.4byte MovementType_LookAround_Step2
 	.4byte MovementType_LookAround_Step3
 	.4byte MovementType_LookAround_Step4
+    .globl gMovementTypeFuncs_WanderUpAndDown
+gMovementTypeFuncs_WanderUpAndDown: @ 0x084E5BA8
 	.4byte MovementType_WanderUpAndDown_Step0
 	.4byte MovementType_WanderUpAndDown_Step1
 	.4byte MovementType_WanderUpAndDown_Step2
@@ -46,6 +54,8 @@ gEventObjectMovementData_084E5BC4:
 	@ analyzed canonical ROM range 0x084E5BC4-0x084E5BC7
 sMovementDirections_DownUp: @ 0x084E5BC4
 	.byte 0x01, 0x02, 0x00, 0x00
+    .globl gMovementTypeFuncs_WanderLeftAndRight
+gMovementTypeFuncs_WanderLeftAndRight: @ 0x084E5BC8
 	.4byte MovementType_WanderLeftAndRight_Step0
 	.4byte MovementType_WanderLeftAndRight_Step1
 	.4byte MovementType_WanderLeftAndRight_Step2
@@ -59,24 +69,34 @@ gEventObjectMovementData_084E5BE4:
 	@ analyzed canonical ROM range 0x084E5BE4-0x084E5BE7
 sMovementDirections_LeftRight: @ 0x084E5BE4
 	.byte 0x03, 0x04, 0x00, 0x00
+    .globl gMovementTypeFuncs_FaceDirection
+gMovementTypeFuncs_FaceDirection: @ 0x084E5BE8
 	.4byte MovementType_FaceDirection_Step0
 	.4byte MovementType_FaceDirection_Step1
 	.4byte MovementType_Invisible_Step2
+    .globl gMovementTypeFuncs_BerryTreeGrowth
+gMovementTypeFuncs_BerryTreeGrowth: @ 0x084E5BF4
 	.4byte MovementType_BerryTreeGrowth_Step0
 	.4byte MovementType_BerryTreeGrowth_Step1
 	.4byte MovementType_BerryTreeGrowth_Step2
 	.4byte MovementType_BerryTreeGrowth_Step3
 	.4byte MovementType_BerryTreeGrowth_Step4
+    .globl gMovementTypeFuncs_FaceDownAndUp
+gMovementTypeFuncs_FaceDownAndUp: @ 0x084E5C08
 	.4byte MovementType_FaceDownAndUp_Step0
 	.4byte MovementType_FaceDownAndUp_Step1
 	.4byte MovementType_FaceDownAndUp_Step2
 	.4byte MovementType_FaceDownAndUp_Step3
 	.4byte MovementType_FaceDownAndUp_Step4
+    .globl gMovementTypeFuncs_FaceLeftAndRight
+gMovementTypeFuncs_FaceLeftAndRight: @ 0x084E5C1C
 	.4byte MovementType_FaceLeftAndRight_Step0
 	.4byte MovementType_FaceLeftAndRight_Step1
 	.4byte MovementType_FaceLeftAndRight_Step2
 	.4byte MovementType_FaceLeftAndRight_Step3
 	.4byte MovementType_FaceLeftAndRight_Step4
+    .globl gMovementTypeFuncs_FaceUpAndLeft
+gMovementTypeFuncs_FaceUpAndLeft: @ 0x084E5C30
 	.4byte MovementType_FaceUpAndLeft_Step0
 	.4byte MovementType_FaceUpAndLeft_Step1
 	.4byte MovementType_FaceUpAndLeft_Step2
@@ -88,6 +108,8 @@ gEventObjectMovementData_084E5C44:
 	@ analyzed canonical ROM range 0x084E5C44-0x084E5C47
 sMovementDirections_UpLeft: @ 0x084E5C44
 	.byte 0x02, 0x03, 0x00, 0x00
+    .globl gMovementTypeFuncs_FaceUpAndRight
+gMovementTypeFuncs_FaceUpAndRight: @ 0x084E5C48
 	.4byte MovementType_FaceUpAndRight_Step0
 	.4byte MovementType_FaceUpAndRight_Step1
 	.4byte MovementType_FaceUpAndRight_Step2
@@ -99,6 +121,8 @@ gEventObjectMovementData_084E5C5C:
 	@ analyzed canonical ROM range 0x084E5C5C-0x084E5C5F
 sMovementDirections_UpRight: @ 0x084E5C5C
 	.byte 0x02, 0x04, 0x00, 0x00
+    .globl gMovementTypeFuncs_FaceDownAndLeft
+gMovementTypeFuncs_FaceDownAndLeft: @ 0x084E5C60
 	.4byte MovementType_FaceDownAndLeft_Step0
 	.4byte MovementType_FaceDownAndLeft_Step1
 	.4byte MovementType_FaceDownAndLeft_Step2
@@ -110,6 +134,8 @@ gEventObjectMovementData_084E5C74:
 	@ analyzed canonical ROM range 0x084E5C74-0x084E5C77
 sMovementDirections_DownLeft: @ 0x084E5C74
 	.byte 0x01, 0x03, 0x00, 0x00
+    .globl gMovementTypeFuncs_FaceDownAndRight
+gMovementTypeFuncs_FaceDownAndRight: @ 0x084E5C78
 	.4byte MovementType_FaceDownAndRight_Step0
 	.4byte MovementType_FaceDownAndRight_Step1
 	.4byte MovementType_FaceDownAndRight_Step2
@@ -121,6 +147,8 @@ gEventObjectMovementData_084E5C8C:
 	@ analyzed canonical ROM range 0x084E5C8C-0x084E5C8F
 sMovementDirections_DownRight: @ 0x084E5C8C
 	.byte 0x01, 0x04, 0x00, 0x00
+    .globl gMovementTypeFuncs_FaceDownUpAndLeft
+gMovementTypeFuncs_FaceDownUpAndLeft: @ 0x084E5C90
 	.4byte MovementType_FaceDownUpAndLeft_Step0
 	.4byte MovementType_FaceDownUpAndLeft_Step1
 	.4byte MovementType_FaceDownUpAndLeft_Step2
@@ -132,6 +160,8 @@ gEventObjectMovementData_084E5CA4:
 	@ analyzed canonical ROM range 0x084E5CA4-0x084E5CA7
 sMovementDirections_DownUpLeft: @ 0x084E5CA4
 	.byte 0x02, 0x01, 0x03, 0x01
+    .globl gMovementTypeFuncs_FaceDownUpAndRight
+gMovementTypeFuncs_FaceDownUpAndRight: @ 0x084E5CA8
 	.4byte MovementType_FaceDownUpAndRight_Step0
 	.4byte MovementType_FaceDownUpAndRight_Step1
 	.4byte MovementType_FaceDownUpAndRight_Step2
@@ -143,6 +173,8 @@ gEventObjectMovementData_084E5CBC:
 	@ analyzed canonical ROM range 0x084E5CBC-0x084E5CBF
 sMovementDirections_DownUpRight: @ 0x084E5CBC
 	.byte 0x01, 0x02, 0x04, 0x01
+    .globl gMovementTypeFuncs_FaceUpLeftAndRight
+gMovementTypeFuncs_FaceUpLeftAndRight: @ 0x084E5CC0
 	.4byte MovementType_FaceUpLeftAndRight_Step0
 	.4byte MovementType_FaceUpLeftAndRight_Step1
 	.4byte MovementType_FaceUpLeftAndRight_Step2
@@ -154,6 +186,8 @@ gEventObjectMovementData_084E5CD4:
 	@ analyzed canonical ROM range 0x084E5CD4-0x084E5CD7
 sMovementDirections_UpLeftRight: @ 0x084E5CD4
 	.byte 0x02, 0x03, 0x04, 0x02
+    .globl gMovementTypeFuncs_FaceDownLeftAndRight
+gMovementTypeFuncs_FaceDownLeftAndRight: @ 0x084E5CD8
 	.4byte MovementType_FaceDownLeftAndRight_Step0
 	.4byte MovementType_FaceDownLeftAndRight_Step1
 	.4byte MovementType_FaceDownLeftAndRight_Step2
@@ -165,6 +199,8 @@ gEventObjectMovementData_084E5CEC:
 	@ analyzed canonical ROM range 0x084E5CEC-0x084E5CEF
 sMovementDirections_DownLeftRight: @ 0x084E5CEC
 	.byte 0x03, 0x04, 0x01, 0x01
+    .globl gMovementTypeFuncs_RotateCounterclockwise
+gMovementTypeFuncs_RotateCounterclockwise: @ 0x084E5CF0
 	.4byte MovementType_RotateCounterclockwise_Step0
 	.4byte MovementType_RotateCounterclockwise_Step1
 	.4byte MovementType_RotateCounterclockwise_Step2
@@ -175,6 +211,8 @@ gEventObjectMovementData_084E5D00:
 	@ analyzed canonical ROM range 0x084E5D00-0x084E5D07
 sMovementDirections_RotateCounterclockwise: @ 0x084E5D00
 	.byte 0x01, 0x04, 0x03, 0x01, 0x02, 0x00, 0x00, 0x00
+    .globl gMovementTypeFuncs_RotateClockwise
+gMovementTypeFuncs_RotateClockwise: @ 0x084E5D08
 	.4byte MovementType_RotateClockwise_Step0
 	.4byte MovementType_RotateClockwise_Step1
 	.4byte MovementType_RotateClockwise_Step2
@@ -185,10 +223,14 @@ gEventObjectMovementData_084E5D18:
 	@ analyzed canonical ROM range 0x084E5D18-0x084E5D1F
 sMovementDirections_RotateClockwise: @ 0x084E5D18
 	.byte 0x01, 0x03, 0x04, 0x02, 0x01, 0x00, 0x00, 0x00
+    .globl gMovementTypeFuncs_WalkBackAndForth
+gMovementTypeFuncs_WalkBackAndForth: @ 0x084E5D20
 	.4byte MovementType_WalkBackAndForth_Step0
 	.4byte MovementType_WalkBackAndForth_Step1
 	.4byte MovementType_WalkBackAndForth_Step2
 	.4byte MovementType_WalkBackAndForth_Step3
+    .globl gMovementTypeFuncs_WalkSequenceUpRightLeftDown
+gMovementTypeFuncs_WalkSequenceUpRightLeftDown: @ 0x084E5D30
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceUpRightLeftDown_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -198,6 +240,8 @@ gEventObjectMovementData_084E5D3C:
 	@ analyzed canonical ROM range 0x084E5D3C-0x084E5D3F
 sMovementDirections_WalkSequenceUpRightLeftDown: @ 0x084E5D3C
 	.byte 0x02, 0x04, 0x03, 0x01
+    .globl gMovementTypeFuncs_WalkSequenceRightLeftDownUp
+gMovementTypeFuncs_WalkSequenceRightLeftDownUp: @ 0x084E5D40
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceRightLeftDownUp_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -207,6 +251,8 @@ gEventObjectMovementData_084E5D4C:
 	@ analyzed canonical ROM range 0x084E5D4C-0x084E5D4F
 sMovementDirections_WalkSequenceRightLeftDownUp: @ 0x084E5D4C
 	.byte 0x04, 0x03, 0x01, 0x02
+    .globl gMovementTypeFuncs_WalkSequenceDownUpRightLeft
+gMovementTypeFuncs_WalkSequenceDownUpRightLeft: @ 0x084E5D50
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceDownUpRightLeft_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -216,6 +262,8 @@ gEventObjectMovementData_084E5D5C:
 	@ analyzed canonical ROM range 0x084E5D5C-0x084E5D5F
 sMovementDirections_WalkSequenceDownUpRightLeft: @ 0x084E5D5C
 	.byte 0x01, 0x02, 0x04, 0x03
+    .globl gMovementTypeFuncs_WalkSequenceLeftDownUpRight
+gMovementTypeFuncs_WalkSequenceLeftDownUpRight: @ 0x084E5D60
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceLeftDownUpRight_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -225,6 +273,8 @@ gEventObjectMovementData_084E5D6C:
 	@ analyzed canonical ROM range 0x084E5D6C-0x084E5D6F
 sMovementDirections_WalkSequenceLeftDownUpRight: @ 0x084E5D6C
 	.byte 0x03, 0x01, 0x02, 0x04
+    .globl gMovementTypeFuncs_WalkSequenceUpLeftRightDown
+gMovementTypeFuncs_WalkSequenceUpLeftRightDown: @ 0x084E5D70
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceUpLeftRightDown_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -234,6 +284,8 @@ gEventObjectMovementData_084E5D7C:
 	@ analyzed canonical ROM range 0x084E5D7C-0x084E5D7F
 sMovementDirections_WalkSequenceUpLeftRightDown: @ 0x084E5D7C
 	.byte 0x02, 0x03, 0x04, 0x01
+    .globl gMovementTypeFuncs_WalkSequenceLeftRightDownUp
+gMovementTypeFuncs_WalkSequenceLeftRightDownUp: @ 0x084E5D80
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceLeftRightDownUp_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -243,9 +295,13 @@ gEventObjectMovementData_084E5D8C:
 	@ analyzed canonical ROM range 0x084E5D8C-0x084E5D8F
 sMovementDirections_WalkSequenceLeftRightDownUp: @ 0x084E5D8C
 	.byte 0x03, 0x04, 0x01, 0x02
+    .globl gMovementTypeFuncs_WalkSequenceDownUpLeftRight
+gMovementTypeFuncs_WalkSequenceDownUpLeftRight: @ 0x084E5D90
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceDownUpLeftRight_Step1
 	.4byte MovementType_WalkSequence_Step2
+    .globl gMovementTypeFuncs_WalkSequenceRightDownUpLeft
+gMovementTypeFuncs_WalkSequenceRightDownUpLeft: @ 0x084E5D9C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceRightDownUpLeft_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -255,6 +311,8 @@ gEventObjectMovementData_084E5DA8:
 	@ analyzed canonical ROM range 0x084E5DA8-0x084E5DAB
 sMovementDirections_WalkSequenceRightDownUpLeft: @ 0x084E5DA8
 	.byte 0x04, 0x01, 0x02, 0x03
+    .globl gMovementTypeFuncs_WalkSequenceLeftUpDownRight
+gMovementTypeFuncs_WalkSequenceLeftUpDownRight: @ 0x084E5DAC
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceLeftUpDownRight_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -264,6 +322,8 @@ gEventObjectMovementData_084E5DB8:
 	@ analyzed canonical ROM range 0x084E5DB8-0x084E5DBB
 sMovementDirections_WalkSequenceLeftUpDownRight: @ 0x084E5DB8
 	.byte 0x03, 0x02, 0x01, 0x04
+    .globl gMovementTypeFuncs_WalkSequenceUpDownRightLeft
+gMovementTypeFuncs_WalkSequenceUpDownRightLeft: @ 0x084E5DBC
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceUpDownRightLeft_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -273,6 +333,8 @@ gEventObjectMovementData_084E5DC8:
 	@ analyzed canonical ROM range 0x084E5DC8-0x084E5DCB
 sMovementDirections_WalkSequenceUpDownRightLeft: @ 0x084E5DC8
 	.byte 0x02, 0x01, 0x04, 0x03
+    .globl gMovementTypeFuncs_WalkSequenceRightLeftUpDown
+gMovementTypeFuncs_WalkSequenceRightLeftUpDown: @ 0x084E5DCC
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceRightLeftUpDown_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -282,6 +344,8 @@ gEventObjectMovementData_084E5DD8:
 	@ analyzed canonical ROM range 0x084E5DD8-0x084E5DDB
 sMovementDirections_WalkSequenceRightLeftUpDown: @ 0x084E5DD8
 	.byte 0x04, 0x03, 0x02, 0x01
+    .globl gMovementTypeFuncs_WalkSequenceDownRightLeftUp
+gMovementTypeFuncs_WalkSequenceDownRightLeftUp: @ 0x084E5DDC
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceDownRightLeftUp_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -291,6 +355,8 @@ gEventObjectMovementData_084E5DE8:
 	@ analyzed canonical ROM range 0x084E5DE8-0x084E5DEB
 sMovementDirections_WalkSequenceDownRightLeftUp: @ 0x084E5DE8
 	.byte 0x01, 0x04, 0x03, 0x02
+    .globl gMovementTypeFuncs_WalkSequenceRightUpDownLeft
+gMovementTypeFuncs_WalkSequenceRightUpDownLeft: @ 0x084E5DEC
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceRightUpDownLeft_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -300,6 +366,8 @@ gEventObjectMovementData_084E5DF8:
 	@ analyzed canonical ROM range 0x084E5DF8-0x084E5DFB
 sMovementDirections_WalkSequenceRightUpDownLeft: @ 0x084E5DF8
 	.byte 0x04, 0x02, 0x01, 0x03
+    .globl gMovementTypeFuncs_WalkSequenceUpDownLeftRight
+gMovementTypeFuncs_WalkSequenceUpDownLeftRight: @ 0x084E5DFC
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceUpDownLeftRight_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -309,6 +377,8 @@ gEventObjectMovementData_084E5E08:
 	@ analyzed canonical ROM range 0x084E5E08-0x084E5E0B
 sMovementDirections_WalkSequenceUpDownLeftRight: @ 0x084E5E08
 	.byte 0x02, 0x01, 0x03, 0x04
+    .globl gMovementTypeFuncs_WalkSequenceLeftRightUpDown
+gMovementTypeFuncs_WalkSequenceLeftRightUpDown: @ 0x084E5E0C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceLeftRightUpDown_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -318,6 +388,8 @@ gEventObjectMovementData_084E5E18:
 	@ analyzed canonical ROM range 0x084E5E18-0x084E5E1B
 sMovementDirections_WalkSequenceLeftRightUpDown: @ 0x084E5E18
 	.byte 0x03, 0x04, 0x02, 0x01
+    .globl gMovementTypeFuncs_WalkSequenceDownLeftRightUp
+gMovementTypeFuncs_WalkSequenceDownLeftRightUp: @ 0x084E5E1C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceDownLeftRightUp_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -327,6 +399,8 @@ gEventObjectMovementData_084E5E28:
 	@ analyzed canonical ROM range 0x084E5E28-0x084E5E2B
 sMovementDirections_WalkSequenceDownLeftRightUp: @ 0x084E5E28
 	.byte 0x01, 0x03, 0x04, 0x02
+    .globl gMovementTypeFuncs_WalkSequenceUpLeftDownRight
+gMovementTypeFuncs_WalkSequenceUpLeftDownRight: @ 0x084E5E2C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceUpLeftDownRight_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -336,6 +410,8 @@ gEventObjectMovementData_084E5E38:
 	@ analyzed canonical ROM range 0x084E5E38-0x084E5E3B
 sMovementDirections_WalkSequenceUpLeftDownRight: @ 0x084E5E38
 	.byte 0x02, 0x03, 0x01, 0x04
+    .globl gMovementTypeFuncs_WalkSequenceDownRightUpLeft
+gMovementTypeFuncs_WalkSequenceDownRightUpLeft: @ 0x084E5E3C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceDownRightUpLeft_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -345,6 +421,8 @@ gEventObjectMovementData_084E5E48:
 	@ analyzed canonical ROM range 0x084E5E48-0x084E5E4B
 sMovementDirections_WalkSequenceDownRightUpLeft: @ 0x084E5E48
 	.byte 0x01, 0x04, 0x02, 0x03
+    .globl gMovementTypeFuncs_WalkSequenceLeftDownRightUp
+gMovementTypeFuncs_WalkSequenceLeftDownRightUp: @ 0x084E5E4C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceLeftDownRightUp_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -354,6 +432,8 @@ gEventObjectMovementData_084E5E58:
 	@ analyzed canonical ROM range 0x084E5E58-0x084E5E5B
 sMovementDirections_WalkSequenceLeftDownRightUp: @ 0x084E5E58
 	.byte 0x03, 0x01, 0x04, 0x02
+    .globl gMovementTypeFuncs_WalkSequenceRightUpLeftDown
+gMovementTypeFuncs_WalkSequenceRightUpLeftDown: @ 0x084E5E5C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceRightUpLeftDown_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -363,6 +443,8 @@ gEventObjectMovementData_084E5E68:
 	@ analyzed canonical ROM range 0x084E5E68-0x084E5E6B
 sMovementDirections_WalkSequenceRightUpLeftDown: @ 0x084E5E68
 	.byte 0x04, 0x02, 0x03, 0x01
+    .globl gMovementTypeFuncs_WalkSequenceUpRightDownLeft
+gMovementTypeFuncs_WalkSequenceUpRightDownLeft: @ 0x084E5E6C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceUpRightDownLeft_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -372,6 +454,8 @@ gEventObjectMovementData_084E5E78:
 	@ analyzed canonical ROM range 0x084E5E78-0x084E5E7B
 sMovementDirections_WalkSequenceUpRightDownLeft: @ 0x084E5E78
 	.byte 0x02, 0x04, 0x01, 0x03
+    .globl gMovementTypeFuncs_WalkSequenceDownLeftUpRight
+gMovementTypeFuncs_WalkSequenceDownLeftUpRight: @ 0x084E5E7C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceDownLeftUpRight_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -381,6 +465,8 @@ gEventObjectMovementData_084E5E88:
 	@ analyzed canonical ROM range 0x084E5E88-0x084E5E8B
 sMovementDirections_WalkSequenceDownLeftUpRight: @ 0x084E5E88
 	.byte 0x01, 0x03, 0x02, 0x04
+    .globl gMovementTypeFuncs_WalkSequenceLeftUpRightDown
+gMovementTypeFuncs_WalkSequenceLeftUpRightDown: @ 0x084E5E8C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceLeftUpRightDown_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -390,6 +476,8 @@ gEventObjectMovementData_084E5E98:
 	@ analyzed canonical ROM range 0x084E5E98-0x084E5E9B
 sMovementDirections_WalkSequenceLeftUpRightDown: @ 0x084E5E98
 	.byte 0x03, 0x02, 0x04, 0x01
+    .globl gMovementTypeFuncs_WalkSequenceRightDownLeftUp
+gMovementTypeFuncs_WalkSequenceRightDownLeftUp: @ 0x084E5E9C
 	.4byte MovementType_WalkSequence_Step0
 	.4byte MovementType_WalkSequenceRightDownLeftUp_Step1
 	.4byte MovementType_WalkSequence_Step2
@@ -399,9 +487,13 @@ gEventObjectMovementData_084E5EA8:
 	@ analyzed canonical ROM range 0x084E5EA8-0x084E5EAB
 sMovementDirections_WalkSequenceRightDownLeftUp: @ 0x084E5EA8
 	.byte 0x04, 0x01, 0x03, 0x02
+    .globl gMovementTypeFuncs_CopyPlayer
+gMovementTypeFuncs_CopyPlayer: @ 0x084E5EAC
 	.4byte MovementType_CopyPlayer_Step0
 	.4byte MovementType_CopyPlayer_Step1
 	.4byte MovementType_CopyPlayer_Step2
+    .globl gCopyPlayerMovementFuncs
+gCopyPlayerMovementFuncs: @ 0x084E5EB8
 	.4byte CopyablePlayerMovement_None
 	.4byte CopyablePlayerMovement_FaceDirection
 	.4byte CopyablePlayerMovement_GoSpeed0
@@ -413,18 +505,32 @@ sMovementDirections_WalkSequenceRightDownLeftUp: @ 0x084E5EA8
 	.4byte CopyablePlayerMovement_Jump
 	.4byte CopyablePlayerMovement_None
 	.4byte CopyablePlayerMovement_None
+    .globl gMovementTypeFuncs_CopyPlayerInGrass
+gMovementTypeFuncs_CopyPlayerInGrass: @ 0x084E5EE4
 	.4byte MovementType_CopyPlayer_Step0
 	.4byte MovementType_CopyPlayerInGrass_Step1
 	.4byte MovementType_CopyPlayer_Step2
+    .globl gMovementTypeFuncs_Buried
+gMovementTypeFuncs_Buried: @ 0x084E5EF0
 	.4byte MovementType_Hidden_Step0
+    .globl gMovementTypeFuncs_WalkInPlace
+gMovementTypeFuncs_WalkInPlace: @ 0x084E5EF4
 	.4byte MovementType_WalkInPlace_Step0
 	.4byte MovementType_MoveInPlace_Step1
+    .globl gMovementTypeFuncs_WalkSlowlyInPlace
+gMovementTypeFuncs_WalkSlowlyInPlace: @ 0x084E5EFC
 	.4byte MovementType_WalkSlowlyInPlace_Step0
 	.4byte MovementType_MoveInPlace_Step1
+    .globl gMovementTypeFuncs_JogInPlace
+gMovementTypeFuncs_JogInPlace: @ 0x084E5F04
 	.4byte MovementType_JogInPlace_Step0
 	.4byte MovementType_MoveInPlace_Step1
+    .globl gMovementTypeFuncs_RunInPlace
+gMovementTypeFuncs_RunInPlace: @ 0x084E5F0C
 	.4byte MovementType_RunInPlace_Step0
 	.4byte MovementType_MoveInPlace_Step1
+    .globl gMovementTypeFuncs_Invisible
+gMovementTypeFuncs_Invisible: @ 0x084E5F14
 	.4byte MovementType_Invisible_Step0
 	.4byte MovementType_Invisible_Step1
 	.4byte MovementType_FaceDirection_Step2
@@ -539,10 +645,14 @@ gEventObjectMovementData_084E5FA7:
 gDeepSandTracksSpriteAnimByDirection: @ 0x084E5FA7
 	@ Indexed by direction id 0-8.
 	.byte 0x08, 0x08, 0x07, 0x09, 0x0A, 0x08, 0x08, 0x07, 0x07
+    .globl gOppositeDirectionBlockedMetatileFuncs
+gOppositeDirectionBlockedMetatileFuncs: @ 0x084E5FB0
 	.4byte MetatileBehavior_IsSouthBlocked
 	.4byte MetatileBehavior_IsNorthBlocked
 	.4byte MetatileBehavior_IsWestBlocked
 	.4byte MetatileBehavior_IsEastBlocked
+    .globl gDirectionBlockedMetatileFuncs
+gDirectionBlockedMetatileFuncs: @ 0x084E5FC0
 	.4byte MetatileBehavior_IsNorthBlocked
 	.4byte MetatileBehavior_IsSouthBlocked
 	.4byte MetatileBehavior_IsEastBlocked

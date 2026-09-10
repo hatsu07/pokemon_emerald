@@ -531,8 +531,8 @@ _0809277A:
 	movs r0, #1
 	b _0809278A
 	.align 2, 0
-_08092780: .4byte 0x084E5FB0
-_08092784: .4byte 0x084E5FC0
+_08092780: .4byte gOppositeDirectionBlockedMetatileFuncs
+_08092784: .4byte gDirectionBlockedMetatileFuncs
 _08092788:
 	movs r0, #0
 _0809278A:
