@@ -254,14 +254,14 @@ gText_MailToBagMessageErased: @ 0x085CA9C2
 .elseif .L__inc_fragment_select_6d1b9ee012f2 == 6
 
 	@ asm/trainer_card.s:3231 BufferLinkPokeblocksNum
-	.globl gText_Rom_5CC3CF
-gText_Rom_5CC3CF: @ 0x085CC3CF
+	.globl gText_NumPokeblocks
+gText_NumPokeblocks: @ 0x085CC3CF
 	.string "{0xFD}{0x02}{COLOR}{0x02}{SHADOW}{0x03}こ{EOS}"
-	.if (. - gText_Rom_5CC3CF) > 0xa
-	.error "gText_Rom_5CC3CF may not grow beyond its original slot"
+	.if (. - gText_NumPokeblocks) > 0xa
+	.error "gText_NumPokeblocks may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC3CF) < 0xa
-	.space 0xa - (. - gText_Rom_5CC3CF)
+	.if (. - gText_NumPokeblocks) < 0xa
+	.space 0xa - (. - gText_NumPokeblocks)
 	.endif
 
 	@ src/strings.c:689 gText_WonContestsWFriends

@@ -3240,7 +3240,7 @@ _080C374C: .4byte 0x00000516
 _080C3750: .4byte 0x0000053E
 _080C3754: .4byte 0x02021C40
 _080C3758: .4byte 0x00000381
-_080C375C: .4byte 0x085CC3CF
+_080C375C: .4byte gText_NumPokeblocks
 	thumb_func_end BufferLinkPokeblocksNum
 
 	thumb_func_start PrintPokeblockStringOnCard
