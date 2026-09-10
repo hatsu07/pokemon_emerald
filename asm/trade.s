@@ -2635,8 +2635,8 @@ PrintIsThisTradeOkay: @ 0x08078120
 _080781AC: .4byte 0x02031F3C
 _080781B0: .4byte 0x02024190
 _080781B4: .4byte 0x020243E8
-_080781B8: .4byte 0x08300AAE
-_080781BC: .4byte 0x08300AB1
+_080781B8: .4byte sJPText_TradeConfirmBetweenMons
+_080781BC: .4byte sJPText_TradeConfirmSuffix
 _080781C0: .4byte 0x06010000
 	thumb_func_end PrintIsThisTradeOkay
 

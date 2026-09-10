@@ -3896,26 +3896,26 @@ sText_FourQuestionMarks: @ 0x08300AA9
 	.space 0x5 - (. - sText_FourQuestionMarks)
 	.endif
 
-	@ asm/trade.s:2612 PrintIsThisTradeOkay
-	.globl gText_Rom_300AAE
-gText_Rom_300AAE: @ 0x08300AAE
+	@ JP-specific PrintIsThisTradeOkay fragment between the two Pokémon names
+	.globl sJPText_TradeConfirmBetweenMons
+sJPText_TradeConfirmBetweenMons: @ 0x08300AAE
 	.string "と　{EOS}"
-	.if (. - gText_Rom_300AAE) > 0x3
-	.error "gText_Rom_300AAE may not grow beyond its original slot"
+	.if (. - sJPText_TradeConfirmBetweenMons) > 0x3
+	.error "sJPText_TradeConfirmBetweenMons may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300AAE) < 0x3
-	.space 0x3 - (. - gText_Rom_300AAE)
+	.if (. - sJPText_TradeConfirmBetweenMons) < 0x3
+	.space 0x3 - (. - sJPText_TradeConfirmBetweenMons)
 	.endif
 
-	@ asm/trade.s:2618 PrintIsThisTradeOkay
-	.globl gText_Rom_300AB1
-gText_Rom_300AB1: @ 0x08300AB1
+	@ JP-specific PrintIsThisTradeOkay suffix after the second Pokémon name
+	.globl sJPText_TradeConfirmSuffix
+sJPText_TradeConfirmSuffix: @ 0x08300AB1
 	.string "を　こうかんしますか？{EOS}"
-	.if (. - gText_Rom_300AB1) > 0xc
-	.error "gText_Rom_300AB1 may not grow beyond its original slot"
+	.if (. - sJPText_TradeConfirmSuffix) > 0xc
+	.error "sJPText_TradeConfirmSuffix may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300AB1) < 0xc
-	.space 0xc - (. - gText_Rom_300AB1)
+	.if (. - sJPText_TradeConfirmSuffix) < 0xc
+	.space 0xc - (. - sJPText_TradeConfirmSuffix)
 	.endif
 .elseif .L__inc_fragment_select_826ea214a185 == 4
 	@ src/data/trade.h:49 sJPText_PressBButtonToQuit
