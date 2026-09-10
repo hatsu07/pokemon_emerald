@@ -100,7 +100,7 @@ MatchCallFlagGetByIndex: @ 0x081D0D10
 	b _081D0D3E
 	.align 2, 0
 _081D0D34: .4byte gPokenavMatchCallDataData_085F79B4
-_081D0D38: .4byte 0x085F7A08
+_081D0D38: .4byte sMatchCallGetEnabledFuncs
 _081D0D3C:
 	movs r0, #0
 _081D0D3E:
@@ -245,7 +245,7 @@ MatchCallMapSecGetByIndex: @ 0x081D0DF8
 	b _081D0E2A
 	.align 2, 0
 _081D0E20: .4byte gPokenavMatchCallDataData_085F79B4
-_081D0E24: .4byte 0x085F7A1C
+_081D0E24: .4byte sMatchCallGetMapSecFuncs
 _081D0E28:
 	movs r0, #0
 _081D0E2A:
@@ -329,7 +329,7 @@ MatchCall_IsRematchable: @ 0x081D0E74
 	b _081D0EA2
 	.align 2, 0
 _081D0E98: .4byte gPokenavMatchCallDataData_085F79B4
-_081D0E9C: .4byte 0x085F7A30
+_081D0E9C: .4byte sMatchCall_IsRematchableFunctions
 _081D0EA0:
 	movs r0, #0
 _081D0EA2:
@@ -429,7 +429,7 @@ _081D0F2E:
 	b _081D0F50
 	.align 2, 0
 _081D0F34: .4byte gPokenavMatchCallDataData_085F79B4
-_081D0F38: .4byte 0x085F7A44
+_081D0F38: .4byte sMatchCall_HasCheckPageFunctions
 _081D0F3C:
 	movs r2, #0
 	ldr r1, _081D0F58
@@ -501,7 +501,7 @@ MatchCall_GetRematchTableIdx: @ 0x081D0F70
 	b _081D0F9E
 	.align 2, 0
 _081D0F94: .4byte gPokenavMatchCallDataData_085F79B4
-_081D0F98: .4byte 0x085F7A58
+_081D0F98: .4byte sMatchCall_GetRematchTableIdxFunctions
 _081D0F9C:
 	movs r0, #0x4e
 _081D0F9E:
@@ -565,7 +565,7 @@ _081D0FDE:
 	bx r0
 	.align 2, 0
 _081D0FE4: .4byte gPokenavMatchCallDataData_085F79B4
-_081D0FE8: .4byte 0x085F7A6C
+_081D0FE8: .4byte sMatchCall_GetMessageFunctions
 	thumb_func_end MatchCall_GetMessage
 
 	thumb_func_start MatchCall_GetMessage_Type0
@@ -818,7 +818,7 @@ _081D11A2:
 	bx r0
 	.align 2, 0
 _081D11A8: .4byte gPokenavMatchCallDataData_085F79B4
-_081D11AC: .4byte 0x085F7A80
+_081D11AC: .4byte sMatchCall_GetNameAndDescFunctions
 	thumb_func_end MatchCall_GetNameAndDesc
 
 	thumb_func_start MatchCall_GetNameAndDesc_Type3
