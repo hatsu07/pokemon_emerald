@@ -831,7 +831,6 @@
 	.include "data/text/modules/strings/rom_5_cbc22_text.inc"
 	.include "data/text/modules/strings/rom_5_cbc50_text.inc"
 	.include "data/contests/modules/use_pokeblock/use_pokeblock_strings_part1_data.inc"
-	.include "data/contests/modules/use_pokeblock/use_pokeblock_easy_chat_data.inc"
 	.include "data/contests/modules/use_pokeblock/use_pokeblock_strings_part2_data.inc"
 	.include "data/contests/modules/use_pokeblock/use_pokeblock_gift_ribbon_descriptions_data.inc"
 	.include "data/contests/modules/use_pokeblock/use_pokeblock_strings_part3_data.inc"
