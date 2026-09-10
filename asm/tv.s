@@ -16078,7 +16078,7 @@ _080F4E54: .4byte 0x02037290
 _080F4E58: .4byte 0x02039CFC
 _080F4E5C: .4byte 0x02021C40
 _080F4E60: .4byte 0x02021C54
-_080F4E64: .4byte 0x085CBFEC
+_080F4E64: .4byte gText_Jackpot
 _080F4E68:
 	ldrb r1, [r5, #4]
 	movs r0, #1
