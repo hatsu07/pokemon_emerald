@@ -570,14 +570,14 @@ gText_Color161Shadow161: @ 0x085CA6C6
 .elseif .L__inc_fragment_select_b2cc841df96b == 7
 
 	@ asm/fldeff_misc.s:2181 GetShieldToyTVDecorationInfo
-	.globl gText_Rom_5CA73F
-gText_Rom_5CA73F: @ 0x085CA73F
+	.globl gText_Gold
+gText_Gold: @ 0x085CA73F
 	.string "きん{EOS}"
-	.if (. - gText_Rom_5CA73F) > 0x3
-	.error "gText_Rom_5CA73F may not grow beyond its original slot"
+	.if (. - gText_Gold) > 0x3
+	.error "gText_Gold may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA73F) < 0x3
-	.space 0x3 - (. - gText_Rom_5CA73F)
+	.if (. - gText_Gold) < 0x3
+	.space 0x3 - (. - gText_Gold)
 	.endif
 
 	@ src/strings.c:435 gText_Silver
