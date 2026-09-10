@@ -3513,7 +3513,7 @@ _08078814:
 	.align 2, 0
 _08078888: .4byte 0x02031F3C
 _0807888C: .4byte 0x03002360
-_08078890: .4byte gTradeData_08300B28
+_08078890: .4byte sSelectTradeMonActions
 _08078894:
 	cmp r0, #0xb
 	bhi _080788B2
