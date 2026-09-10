@@ -79,7 +79,7 @@ _08084058: .4byte 0x0000088D
 _0808405C: .4byte 0x0000088C
 _08084060: .4byte 0x00000889
 _08084064: .4byte 0x00000888
-_08084068: .4byte 0x082428FC
+_08084068: .4byte EventScript_ResetMrBriney
 	thumb_func_end Overworld_ResetStateAfterTeleport
 
 	thumb_func_start Overworld_ResetStateAfterFly

@@ -548,7 +548,7 @@ ShowChooseTimeWindow: @ 0x0809E58C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E60C: .4byte 0x084E8A71
+_0809E60C: .4byte gText_ResetRtcConfirm
 	thumb_func_end ShowChooseTimeWindow
 
 	thumb_func_start MoveTimeUpDown

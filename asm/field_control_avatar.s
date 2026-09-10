@@ -922,7 +922,7 @@ _0809BEBC:
 	ldr r0, _0809BED0
 	b _0809C0BC
 	.align 2, 0
-_0809BED0: .4byte 0x0824311B
+_0809BED0: .4byte EventScript_RegionMap
 _0809BED4:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsRunningShoesManual
@@ -1494,7 +1494,7 @@ _0809C354:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C368: .4byte 0x0821B7F4
+_0809C368: .4byte IslandCave_EventScript_OpenRegiEntrance
 _0809C36C:
 	bl ShouldDoWallyCall
 	cmp r0, #1

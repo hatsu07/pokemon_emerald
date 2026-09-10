@@ -23,4 +23,4 @@ gText_TrainerCardColon: @ 0x085CC33C
 .globl gText_TrainerCardPoints
 gText_TrainerCardPoints: @ 0x085CC33E
 .string "てん{EOS}"
-	.globl gText_ContinueMenuTime_Copy_Rom_5CC341
+	.globl gText_TrainerCardPlayTime

@@ -2363,7 +2363,7 @@ _080C2FFC: .4byte 0x00000517
 _080C3000: .4byte sTrainerCardTimeYByLayout
 _080C3004: .4byte sTrainerCardFontIds
 _080C3008: .4byte sTrainerCardTextColors
-_080C300C: .4byte 0x085CC341
+_080C300C: .4byte gText_TrainerCardPlayTime
 _080C3010:
 	ldr r0, _080C30DC
 	ldrb r1, [r0, #1]
@@ -2464,7 +2464,7 @@ _080C302C:
 	.align 2, 0
 _080C30DC: .4byte sTrainerCardFontIds
 _080C30E0: .4byte sTrainerCardTextColors
-_080C30E4: .4byte 0x085CC341
+_080C30E4: .4byte gText_TrainerCardPlayTime
 _080C30E8: .4byte 0x02021C7C
 _080C30EC: .4byte sTrainerCardTimeHoursXByLayout
 _080C30F0: .4byte 0x02039988

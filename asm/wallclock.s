@@ -397,7 +397,7 @@ _08134B78: .4byte 0x020205AC
 _08134B7C: .4byte gWallclockData_08591CB4
 _08134B80: .4byte gWallclockData_08591CEC
 _08134B84: .4byte gWallclockData_08591D04
-_08134B88: .4byte 0x08591C15
+_08134B88: .4byte gText_WallClockConfirm
 	thumb_func_end CB2_StartWallClock
 
 	thumb_func_start CB2_ViewWallClock

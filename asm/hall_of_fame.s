@@ -3250,7 +3250,7 @@ _08174DB4: .4byte 0x03005AF0
 _08174DB8: .4byte gText_IDNumber
 _08174DBC: .4byte 0x000186A0
 _08174DC0: .4byte 0x00002710
-_08174DC4: .4byte 0x085C8DEC
+_08174DC4: .4byte gText_HallOfFamePlayTime
 	thumb_func_end HallOfFame_PrintPlayerInfo
 
 	thumb_func_start ClearVramOamPltt_LoadHofPal

@@ -2543,111 +2543,111 @@
 
 @ 0x0821B834
 .globl IslandCave_EventScript_CaveEntranceMiddle
-.set IslandCave_EventScript_CaveEntranceMiddle, EventScriptData_JP_0821B7F4 + 0x40
+.set IslandCave_EventScript_CaveEntranceMiddle, IslandCave_EventScript_OpenRegiEntrance + 0x40
 
 @ 0x0821B862
 .globl IslandCave_EventScript_CaveEntranceSide
-.set IslandCave_EventScript_CaveEntranceSide, EventScriptData_JP_0821B7F4 + 0x6E
+.set IslandCave_EventScript_CaveEntranceSide, IslandCave_EventScript_OpenRegiEntrance + 0x6E
 
 @ 0x0821B89D
 .globl IslandCave_EventScript_Regice
-.set IslandCave_EventScript_Regice, EventScriptData_JP_0821B7F4 + 0xA9
+.set IslandCave_EventScript_Regice, IslandCave_EventScript_OpenRegiEntrance + 0xA9
 
 @ 0x0821B978
 .globl AncientTomb_EventScript_CaveEntranceMiddle
-.set AncientTomb_EventScript_CaveEntranceMiddle, EventScriptData_JP_0821B7F4 + 0x184
+.set AncientTomb_EventScript_CaveEntranceMiddle, IslandCave_EventScript_OpenRegiEntrance + 0x184
 
 @ 0x0821B995
 .globl AncientTomb_EventScript_CaveEntranceSide
-.set AncientTomb_EventScript_CaveEntranceSide, EventScriptData_JP_0821B7F4 + 0x1A1
+.set AncientTomb_EventScript_CaveEntranceSide, IslandCave_EventScript_OpenRegiEntrance + 0x1A1
 
 @ 0x0821B99F
 .globl AncientTomb_EventScript_Registeel
-.set AncientTomb_EventScript_Registeel, EventScriptData_JP_0821B7F4 + 0x1AB
+.set AncientTomb_EventScript_Registeel, IslandCave_EventScript_OpenRegiEntrance + 0x1AB
 
 @ 0x0821BA41
 .globl Underwater_SealedChamber_EventScript_Braille
-.set Underwater_SealedChamber_EventScript_Braille, EventScriptData_JP_0821B7F4 + 0x24D
+.set Underwater_SealedChamber_EventScript_Braille, IslandCave_EventScript_OpenRegiEntrance + 0x24D
 
 @ 0x0821BAB1
 .globl SealedChamber_OuterRoom_EventScript_BrailleABC
-.set SealedChamber_OuterRoom_EventScript_BrailleABC, EventScriptData_JP_0821B7F4 + 0x2BD
+.set SealedChamber_OuterRoom_EventScript_BrailleABC, IslandCave_EventScript_OpenRegiEntrance + 0x2BD
 
 @ 0x0821BABB
 .globl SealedChamber_OuterRoom_EventScript_BrailleGHI
-.set SealedChamber_OuterRoom_EventScript_BrailleGHI, EventScriptData_JP_0821B7F4 + 0x2C7
+.set SealedChamber_OuterRoom_EventScript_BrailleGHI, IslandCave_EventScript_OpenRegiEntrance + 0x2C7
 
 @ 0x0821BAC5
 .globl SealedChamber_OuterRoom_EventScript_BrailleMNO
-.set SealedChamber_OuterRoom_EventScript_BrailleMNO, EventScriptData_JP_0821B7F4 + 0x2D1
+.set SealedChamber_OuterRoom_EventScript_BrailleMNO, IslandCave_EventScript_OpenRegiEntrance + 0x2D1
 
 @ 0x0821BACF
 .globl SealedChamber_OuterRoom_EventScript_BrailleTUV
-.set SealedChamber_OuterRoom_EventScript_BrailleTUV, EventScriptData_JP_0821B7F4 + 0x2DB
+.set SealedChamber_OuterRoom_EventScript_BrailleTUV, IslandCave_EventScript_OpenRegiEntrance + 0x2DB
 
 @ 0x0821BAD9
 .globl SealedChamber_OuterRoom_EventScript_BrailleDEF
-.set SealedChamber_OuterRoom_EventScript_BrailleDEF, EventScriptData_JP_0821B7F4 + 0x2E5
+.set SealedChamber_OuterRoom_EventScript_BrailleDEF, IslandCave_EventScript_OpenRegiEntrance + 0x2E5
 
 @ 0x0821BAE3
 .globl SealedChamber_OuterRoom_EventScript_BrailleJKL
-.set SealedChamber_OuterRoom_EventScript_BrailleJKL, EventScriptData_JP_0821B7F4 + 0x2EF
+.set SealedChamber_OuterRoom_EventScript_BrailleJKL, IslandCave_EventScript_OpenRegiEntrance + 0x2EF
 
 @ 0x0821BAED
 .globl SealedChamber_OuterRoom_EventScript_BraillePQRS
-.set SealedChamber_OuterRoom_EventScript_BraillePQRS, EventScriptData_JP_0821B7F4 + 0x2F9
+.set SealedChamber_OuterRoom_EventScript_BraillePQRS, IslandCave_EventScript_OpenRegiEntrance + 0x2F9
 
 @ 0x0821BAF7
 .globl SealedChamber_OuterRoom_EventScript_BraillePeriod
-.set SealedChamber_OuterRoom_EventScript_BraillePeriod, EventScriptData_JP_0821B7F4 + 0x303
+.set SealedChamber_OuterRoom_EventScript_BraillePeriod, IslandCave_EventScript_OpenRegiEntrance + 0x303
 
 @ 0x0821BB01
 .globl SealedChamber_OuterRoom_EventScript_BrailleWXYZ
-.set SealedChamber_OuterRoom_EventScript_BrailleWXYZ, EventScriptData_JP_0821B7F4 + 0x30D
+.set SealedChamber_OuterRoom_EventScript_BrailleWXYZ, IslandCave_EventScript_OpenRegiEntrance + 0x30D
 
 @ 0x0821BB0B
 .globl SealedChamber_OuterRoom_EventScript_BrailleComma
-.set SealedChamber_OuterRoom_EventScript_BrailleComma, EventScriptData_JP_0821B7F4 + 0x317
+.set SealedChamber_OuterRoom_EventScript_BrailleComma, IslandCave_EventScript_OpenRegiEntrance + 0x317
 
 @ 0x0821BB15
 .globl SealedChamber_OuterRoom_EventScript_InnerRoomEntranceWall
-.set SealedChamber_OuterRoom_EventScript_InnerRoomEntranceWall, EventScriptData_JP_0821B7F4 + 0x321
+.set SealedChamber_OuterRoom_EventScript_InnerRoomEntranceWall, IslandCave_EventScript_OpenRegiEntrance + 0x321
 
 @ 0x0821BB32
 .globl SealedChamber_OuterRoom_EventScript_BrailleDigHere
-.set SealedChamber_OuterRoom_EventScript_BrailleDigHere, EventScriptData_JP_0821B7F4 + 0x33E
+.set SealedChamber_OuterRoom_EventScript_BrailleDigHere, IslandCave_EventScript_OpenRegiEntrance + 0x33E
 
 @ 0x0821BB3D
 .globl SealedChamber_InnerRoom_EventScript_BrailleBackWall
-.set SealedChamber_InnerRoom_EventScript_BrailleBackWall, EventScriptData_JP_0821B7F4 + 0x349
+.set SealedChamber_InnerRoom_EventScript_BrailleBackWall, IslandCave_EventScript_OpenRegiEntrance + 0x349
 
 @ 0x0821BB9A
 .globl SealedChamber_InnerRoom_EventScript_BrailleStoryPart1
-.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart1, EventScriptData_JP_0821B7F4 + 0x3A6
+.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart1, IslandCave_EventScript_OpenRegiEntrance + 0x3A6
 
 @ 0x0821BBA4
 .globl SealedChamber_InnerRoom_EventScript_BrailleStoryPart2
-.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart2, EventScriptData_JP_0821B7F4 + 0x3B0
+.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart2, IslandCave_EventScript_OpenRegiEntrance + 0x3B0
 
 @ 0x0821BBAE
 .globl SealedChamber_InnerRoom_EventScript_BrailleStoryPart3
-.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart3, EventScriptData_JP_0821B7F4 + 0x3BA
+.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart3, IslandCave_EventScript_OpenRegiEntrance + 0x3BA
 
 @ 0x0821BBB8
 .globl SealedChamber_InnerRoom_EventScript_BrailleStoryPart4
-.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart4, EventScriptData_JP_0821B7F4 + 0x3C4
+.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart4, IslandCave_EventScript_OpenRegiEntrance + 0x3C4
 
 @ 0x0821BBC2
 .globl SealedChamber_InnerRoom_EventScript_BrailleStoryPart5
-.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart5, EventScriptData_JP_0821B7F4 + 0x3CE
+.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart5, IslandCave_EventScript_OpenRegiEntrance + 0x3CE
 
 @ 0x0821BBCC
 .globl SealedChamber_InnerRoom_EventScript_BrailleStoryPart6
-.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart6, EventScriptData_JP_0821B7F4 + 0x3D8
+.set SealedChamber_InnerRoom_EventScript_BrailleStoryPart6, IslandCave_EventScript_OpenRegiEntrance + 0x3D8
 
 @ 0x0821BD3D
 .globl SkyPillar_Outside_EventScript_Wallace
-.set SkyPillar_Outside_EventScript_Wallace, EventScriptData_JP_0821B7F4 + 0x549
+.set SkyPillar_Outside_EventScript_Wallace, IslandCave_EventScript_OpenRegiEntrance + 0x549
 
 @ 0x0821BF92
 .globl SkyPillar_Top_EventScript_Rayquaza
@@ -3878,27 +3878,27 @@
 
 @ 0x082431CD
 .globl ProfBirch_EventScript_RatePokedexOrRegister
-.set ProfBirch_EventScript_RatePokedexOrRegister, EventScriptData_JP_0824311B + 0xB2
+.set ProfBirch_EventScript_RatePokedexOrRegister, EventScript_RegionMap + 0xB2
 
 @ 0x0824335E
 .globl Route120_EventScript_Kecleon1
-.set Route120_EventScript_Kecleon1, EventScriptData_JP_0824311B + 0x243
+.set Route120_EventScript_Kecleon1, EventScript_RegionMap + 0x243
 
 @ 0x0824336B
 .globl Route120_EventScript_Kecleon2
-.set Route120_EventScript_Kecleon2, EventScriptData_JP_0824311B + 0x250
+.set Route120_EventScript_Kecleon2, EventScript_RegionMap + 0x250
 
 @ 0x08243378
 .globl Route120_EventScript_Kecleon3
-.set Route120_EventScript_Kecleon3, EventScriptData_JP_0824311B + 0x25D
+.set Route120_EventScript_Kecleon3, EventScript_RegionMap + 0x25D
 
 @ 0x08243385
 .globl Route120_EventScript_Kecleon4
-.set Route120_EventScript_Kecleon4, EventScriptData_JP_0824311B + 0x26A
+.set Route120_EventScript_Kecleon4, EventScript_RegionMap + 0x26A
 
 @ 0x08243392
 .globl Route120_EventScript_Kecleon5
-.set Route120_EventScript_Kecleon5, EventScriptData_JP_0824311B + 0x277
+.set Route120_EventScript_Kecleon5, EventScript_RegionMap + 0x277
 
 @ 0x08244185
 .globl Common_EventScript_UnionRoomAttendant
@@ -4082,11 +4082,11 @@
 
 @ 0x0824339F
 .globl Route119_EventScript_Kecleon1
-.set Route119_EventScript_Kecleon1, EventScriptData_JP_0824311B + 0x284
+.set Route119_EventScript_Kecleon1, EventScript_RegionMap + 0x284
 
 @ 0x082433AC
 .globl Route119_EventScript_Kecleon2
-.set Route119_EventScript_Kecleon2, EventScriptData_JP_0824311B + 0x291
+.set Route119_EventScript_Kecleon2, EventScript_RegionMap + 0x291
 
 @ 0x081ED0BA
 .globl Route119_EventScript_Kent

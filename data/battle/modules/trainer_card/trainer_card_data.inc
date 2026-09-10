@@ -1,11 +1,11 @@
 .if .L__merged_file_select_86f1543a12f3 == 1
 	@ src/main_menu.c:275 gText_ContinueMenuTime (+3 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_ContinueMenuTime_Copy_Rom_5CC341
-gText_ContinueMenuTime_Copy_Rom_5CC341: @ 0x085CC341
+	.globl gText_TrainerCardPlayTime
+gText_TrainerCardPlayTime: @ 0x085CC341
 	.string "プレイじかん{EOS}"
-	.if (. - gText_ContinueMenuTime_Copy_Rom_5CC341) != 0x7
-	.error "gText_ContinueMenuTime_Copy_Rom_5CC341 must retain its original byte length"
+	.if (. - gText_TrainerCardPlayTime) != 0x7
+	.error "gText_TrainerCardPlayTime must retain its original byte length"
 	.endif
 	@ src/strings.c:677 gJPText_BattlePoints
 	@ Preserve exact byte length: semantic suffix text pointer.

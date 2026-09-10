@@ -1,6 +1,6 @@
 
-	.globl EventScriptData_JP_0821B7F4
-EventScriptData_JP_0821B7F4: @ 0x0821B7F4
+	.globl IslandCave_EventScript_OpenRegiEntrance
+IslandCave_EventScript_OpenRegiEntrance: @ 0x0821B7F4
 	@ Embedded ROM bytes: file offset 0x21B7F4, size 0xB5
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x40 residual=0x75
 	setmetatile 0x0007, 0x0013, 0x022A, 0x0001

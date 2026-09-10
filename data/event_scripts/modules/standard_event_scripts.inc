@@ -549,11 +549,11 @@ EventScriptData_JP_082428EB:
 	@ Embedded ROM bytes: file offset 0x2428F1, size 0xB
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0xA residual=0x1
 	call EventScriptData_JP_08242966
-	goto EventScriptData_JP_082428FC
+	goto EventScript_ResetMrBriney
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x082428FB
 	end
-	.globl EventScriptData_JP_082428FC
-EventScriptData_JP_082428FC: @ 0x082428FC
+	.globl EventScript_ResetMrBriney
+EventScript_ResetMrBriney: @ 0x082428FC
 	@ Embedded ROM bytes: file offset 0x2428FC, size 0x271
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x7C residual=0xB0
@@ -1261,8 +1261,8 @@ EventScriptData_JP_082430C1:
 	.2byte 0x0000
 	fadescreen 0x00
 	return
-	.globl EventScriptData_JP_0824311B
-EventScriptData_JP_0824311B: @ 0x0824311B
+	.globl EventScript_RegionMap
+EventScript_RegionMap: @ 0x0824311B
 	@ Embedded ROM bytes: file offset 0x24311B, size 0x2F4
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x0824311B size=0x1 commands=1

@@ -456,13 +456,13 @@ sPointerTable_085DF7EC:
 	.4byte ItemMenu_Register @ ROM pointer 0x081ACFE5
 	.4byte gText_ItemActionViewTag @ ROM pointer 0x085C93B5
 	.4byte ItemMenu_CheckTag @ ROM pointer 0x081AD171
-	.4byte gMenuText_Confirm_Copy_Rom_5C93BB @ ROM pointer 0x085C93BB
+	.4byte gText_PartyMenuConfirm @ ROM pointer 0x085C93BB
 	.4byte Task_FadeAndCloseBagMenu @ ROM pointer 0x081AB6A5
 	.4byte gText_ItemActionShow @ ROM pointer 0x085C93CC
 	.4byte ItemMenu_Show @ ROM pointer 0x081ADC45
 	.4byte gText_ItemActionGive @ ROM pointer 0x085C9438
 	.4byte ItemMenu_GiveFavorLady @ ROM pointer 0x081ADC99
-	.4byte gMenuText_Confirm_Copy_Rom_5C93BB @ ROM pointer 0x085C93BB
+	.4byte gText_PartyMenuConfirm @ ROM pointer 0x085C93BB
 	.4byte ItemMenu_ConfirmQuizLady @ ROM pointer 0x081ADCE9
 	.4byte gBattleSetupData_085C93D0 @ ROM pointer 0x085C93D0
 	.byte 0x00, 0x00, 0x00, 0x00
