@@ -1133,7 +1133,7 @@ _08160F04:
 	b _08160F5C
 	.align 2, 0
 _08160F28: .4byte 0x02021C7C
-_08160F2C: .4byte 0x085ADAAF
+_08160F2C: .4byte gText_MoveRelearnerGiveUp
 _08160F30:
 	movs r0, #5
 	bl PlaySE
@@ -1160,7 +1160,7 @@ _08160F5C:
 _08160F64: .4byte 0x02021C54
 _08160F68: .4byte 0x082EACC4
 _08160F6C: .4byte 0x02021C7C
-_08160F70: .4byte 0x085AD9B2
+_08160F70: .4byte gText_MoveRelearnerTeachMoveConfirm
 	thumb_func_end MoveRelearner_HandleInput
 
 	thumb_func_start GetCurrentSelectedMove

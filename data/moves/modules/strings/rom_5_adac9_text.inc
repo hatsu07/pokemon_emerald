@@ -1,11 +1,11 @@
 
 	@ asm/move_relearner.s:1128 MoveRelearner_HandleInput
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5ADAAF
-gText_Rom_5ADAAF: @ 0x085ADAAF
+	.globl gText_MoveRelearnerGiveUp
+gText_MoveRelearnerGiveUp: @ 0x085ADAAF
 	.string "{0xFD}{0x02}に　わざを　おぼえさせるのを\nあきらめますか？{EOS}"
-	.if (. - gText_Rom_5ADAAF) != 0x1a
-	.error "gText_Rom_5ADAAF must retain its original byte length"
+	.if (. - gText_MoveRelearnerGiveUp) != 0x1a
+	.error "gText_MoveRelearnerGiveUp must retain its original byte length"
 	.endif
 
 	@ src/strings.c:1131 gText_MoveRelearnerWhichMoveToForget
