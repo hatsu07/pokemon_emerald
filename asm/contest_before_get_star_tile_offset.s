@@ -1825,7 +1825,7 @@ _080D7DAA:
 	bx r0
 	.align 2, 0
 _080D7E20: .4byte gContestMoves
-_080D7E24: .4byte 0x085CC493
+_080D7E24: .4byte gText_ColorBlue
 _080D7E28: .4byte 0x082EACC4
 _080D7E2C: .4byte 0x02039BD4
 _080D7E30: .4byte 0x02039AA0

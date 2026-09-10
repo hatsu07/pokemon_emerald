@@ -11,14 +11,14 @@ gText_ColorLightShadowDarkGray: @ 0x085CC48C
 	.endif
 
 	@ src/contest.c:2078 contest_line_2078 (+1 aliases)
-	.globl gText_Rom_5CC493
-gText_Rom_5CC493: @ 0x085CC493
+	.globl gText_ColorBlue
+gText_ColorBlue: @ 0x085CC493
 	.string "{COLOR BLUE}{EOS}"
-	.if (. - gText_Rom_5CC493) > 0x4
-	.error "gText_Rom_5CC493 may not grow beyond its original slot"
+	.if (. - gText_ColorBlue) > 0x4
+	.error "gText_ColorBlue may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC493) < 0x4
-	.space 0x4 - (. - gText_Rom_5CC493)
+	.if (. - gText_ColorBlue) < 0x4
+	.space 0x4 - (. - gText_ColorBlue)
 	.endif
 
 	@ asm/contest.s:6814 Contest_CopyStringWithColor
