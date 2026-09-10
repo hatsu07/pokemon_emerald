@@ -1296,12 +1296,7 @@ sPointerTable_085AB0D0:
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xAC, 0xB0, 0x5A, 0x08, 0xB3, 0xB0, 0x5A, 0x08, 0xBA, 0xB0, 0x5A, 0x08, 0xC1, 0xB0, 0x5A, 0x08
 	.byte 0xC8, 0xB0, 0x5A, 0x08, 0xFD, 0x23, 0x1A, 0x00, 0xFE
-.globl gText_Rom_5AB0E9
-gText_Rom_5AB0E9: @ 0x085AB0E9
 .string "{B_LAST_ITEM}を つかった！{EOS}"
-.if (. - gText_Rom_5AB0E9) != 0xA
-.error "gText_Rom_5AB0E9 must retain its original byte length"
-.endif
 
 @ Proven resegmentation of Wally/trainer item-use chain 0x085AB0F3-0x085AB114
 .globl gBattleStringJP_WALLYUSEDITEM

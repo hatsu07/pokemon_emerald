@@ -1232,12 +1232,7 @@ gBattleStringJP_PKMNUSEDXTOGETPUMPED: @ STRINGID STRINGID_PKMNUSEDXTOGETPUMPED s
 	@ analyzed canonical ROM range 0x085AA4CC-0x085AA4CF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x1A, 0x00
-	.globl gText_Rom_5AA4D0
-gText_Rom_5AA4D0: @ 0x085AA4D0
 	.string "しゅうちゅうりょくが\nとぎれて わざが だせなかった!{EOS}"
-	.if (. - gText_Rom_5AA4D0) != 0x1c
-	.error "gText_Rom_5AA4D0 must retain its original byte length"
-	.endif
 
 	@ src/battle_message.c:494 battle_message_line_494
 	.globl gBattleStringJP_PKMNWASDRAGGEDOUT

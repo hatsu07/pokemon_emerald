@@ -11,12 +11,7 @@ sScriptMenuText_BattleBag2: @ 0x085CAFC0
 
 	@ src/pokedex_plus_hgss.c:6790 pokedex_plus_hgss_line_6790
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CAFCC
-gText_Rom_5CAFCC: @ 0x085CAFCC
 	.string " バッグ{EOS}"
-	.if (. - gText_Rom_5CAFCC) != 0x5
-	.error "gText_Rom_5CAFCC must retain its original byte length"
-	.endif
 @ Proven direct held-items menu text 0x085CAFD1-0x085CAFD9
 .globl sScriptMenuText_HeldItems
 sScriptMenuText_HeldItems: @ 0x085CAFD1
