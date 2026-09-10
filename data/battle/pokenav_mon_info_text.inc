@@ -22,5 +22,5 @@ gText_PokenavMonInfo_Genderless: @ 0x085CB7FE
 	.if (. - gText_PokenavMonInfo_Genderless) != 0xA
 	.error "gText_PokenavMonInfo_Genderless size mismatch"
 	.endif
-	.globl gText_Rom_5CB808
+	.globl gText_Unknown
 

@@ -1625,7 +1625,7 @@ _081CB66C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB6A8: .4byte 0x085CB808
+_081CB6A8: .4byte gText_Unknown
 	thumb_func_end PrintMatchCallLocation
 
 	thumb_func_start PrintMatchCallSelectionOptions
