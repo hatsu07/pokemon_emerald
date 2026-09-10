@@ -13152,7 +13152,7 @@ _081B6564:
 	b _081B6580
 	.align 2, 0
 _081B6570: .4byte 0x02021C7C
-_081B6574: .4byte 0x085C9FC1
+_081B6574: .4byte gText_PkmnFriendlyBaseVar2CantFall
 _081B6578:
 	ldr r0, _081B65B0
 	ldr r1, _081B65B4

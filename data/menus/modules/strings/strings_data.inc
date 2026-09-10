@@ -309,14 +309,14 @@ gText_PkmnAdoresBaseVar2Fell: @ 0x085C9F9B
 .elseif .L__inc_fragment_select_b2cc841df96b == 3
 
 	@ asm/party_menu.s:13150 ItemUseCB_ReduceEV
-	.globl gText_Rom_5C9FC1
-gText_Rom_5C9FC1: @ 0x085C9FC1
+	.globl gText_PkmnFriendlyBaseVar2CantFall
+gText_PkmnFriendlyBaseVar2CantFall: @ 0x085C9FC1
 	.string "{0xFD}{0x02}は　ちょっと　なついた！\n{0xFD}{0x03}の　きそポイントは　もうさがらない！{PAUSE_UNTIL_PRESS}{EOS}"
-	.if (. - gText_Rom_5C9FC1) > 0x26
-	.error "gText_Rom_5C9FC1 may not grow beyond its original slot"
+	.if (. - gText_PkmnFriendlyBaseVar2CantFall) > 0x26
+	.error "gText_PkmnFriendlyBaseVar2CantFall may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9FC1) < 0x26
-	.space 0x26 - (. - gText_Rom_5C9FC1)
+	.if (. - gText_PkmnFriendlyBaseVar2CantFall) < 0x26
+	.space 0x26 - (. - gText_PkmnFriendlyBaseVar2CantFall)
 	.endif
 
 	@ src/strings.c:299 gText_PkmnSnappedOutOfConfusion
