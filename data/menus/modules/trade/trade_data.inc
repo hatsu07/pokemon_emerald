@@ -3852,37 +3852,37 @@ gTradeData_08300A8A: @ 0x08300A8A
 	@ pret/pokeemerald-jp direct xref for 0x08300A95: daycare.s: AppendGenderSymbol
 .elseif .L__inc_fragment_select_826ea214a185 == 2
 	@ asm/trade.s:5088 GetMonNicknameWidth
-	.globl gText_Rom_300AA0
-gText_Rom_300AA0: @ 0x08300AA0
+	.globl sText_Slash
+sText_Slash: @ 0x08300AA0
 	.string "/{EOS}"
-	.if (. - gText_Rom_300AA0) > 0x2
-	.error "gText_Rom_300AA0 may not grow beyond its original slot"
+	.if (. - sText_Slash) > 0x2
+	.error "sText_Slash may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300AA0) < 0x2
-	.space 0x2 - (. - gText_Rom_300AA0)
+	.if (. - sText_Slash) < 0x2
+	.space 0x2 - (. - sText_Slash)
 	.endif
 
 	@ asm/trade.s:5098 GetMonNicknameWidth
-	.globl gText_Rom_300AA2
-gText_Rom_300AA2: @ 0x08300AA2
+	.globl sText_Lv
+sText_Lv: @ 0x08300AA2
 	.string "Lv{EOS}"
-	.if (. - gText_Rom_300AA2) > 0x3
-	.error "gText_Rom_300AA2 may not grow beyond its original slot"
+	.if (. - sText_Lv) > 0x3
+	.error "sText_Lv may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300AA2) < 0x3
-	.space 0x3 - (. - gText_Rom_300AA2)
+	.if (. - sText_Lv) < 0x3
+	.space 0x3 - (. - sText_Lv)
 	.endif
 .elseif .L__inc_fragment_select_826ea214a185 == 3
 
-	@ src/data/easy_chat/easy_chat_group_voices.h:52 easy_chat_group_voices_line_52 (+3 aliases)
-	.globl gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5
-gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5: @ 0x08300AA5
+	@ upstream Trade text sequence: sText_ThreeDashes; local xref asm/trade.s GetMonNicknameWidth
+	.globl sText_ThreeDashes
+sText_ThreeDashes: @ 0x08300AA5
 	.string "ーーー{EOS}"
-	.if (. - gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5) > 0x4
-	.error "gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5 may not grow beyond its original slot"
+	.if (. - sText_ThreeDashes) > 0x4
+	.error "sText_ThreeDashes may not grow beyond its original slot"
 	.endif
-	.if (. - gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5) < 0x4
-	.space 0x4 - (. - gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5)
+	.if (. - sText_ThreeDashes) < 0x4
+	.space 0x4 - (. - sText_ThreeDashes)
 	.endif
 
 	@ asm/trade.s:5229 BufferMovesString

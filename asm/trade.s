@@ -4973,7 +4973,7 @@ _08079408: .4byte 0x020205AC
 _0807940C: .4byte 0x02031F3C
 _08079410: .4byte gTradeData_08300A1C
 _08079414: .4byte sTradeTextColors
-_08079418: .4byte 0x08300A9B
+_08079418: .4byte sText_SpaceMove
 _0807941C:
 	ldr r0, _08079464
 	lsls r1, r7, #1
@@ -5110,8 +5110,8 @@ _080794F6:
 	.align 2, 0
 _0807952C: .4byte 0x020243E8
 _08079530: .4byte 0x02031F3C
-_08079534: .4byte 0x08300AA0
-_08079538: .4byte 0x08300AA2
+_08079534: .4byte sText_Slash
+_08079538: .4byte sText_Lv
 _0807953C:
 	ldr r1, _08079560
 	adds r0, r5, #0
@@ -5130,7 +5130,7 @@ _08079544:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08079560: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5
+_08079560: .4byte sText_ThreeDashes
 	thumb_func_end GetMonNicknameWidth
 
 	thumb_func_start BufferMovesString
@@ -5221,7 +5221,7 @@ _080795FA:
 	.align 2, 0
 _08079610: .4byte gTradeData_08300A8A
 _08079614: .4byte 0x082EACC4
-_08079618: .4byte gTradeData_08300A9E
+_08079618: .4byte sText_NewLine
 _0807961C:
 	ldr r1, _0807963C
 	adds r0, r6, #0

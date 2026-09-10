@@ -2,18 +2,18 @@
 	.globl gMenuRecord_Rom_300A99
 gMenuRecord_Rom_300A99: @ 0x08300A99
 	.space 0x2, 0xFF
-	.globl gText_Rom_300A9B
-gText_Rom_300A9B: @ 0x08300A9B
+	.globl sText_SpaceMove
+sText_SpaceMove: @ 0x08300A9B
 	@ Decoded text from ROM range: offset=0x300A9B, size=0x3
 	.string "わざ{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x08300A9E: trade.s: BufferMovesString
-	.globl gTradeData_08300A9E
-gTradeData_08300A9E: @ 0x08300A9E
+	.globl sText_NewLine
+sText_NewLine: @ 0x08300A9E
 	@ analyzed canonical ROM range 0x08300A9E-0x08300A9F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0xFE, 0xFF
-	.globl gText_Rom_300AA0
+	.globl sText_Slash
 .elseif .L__inc_fragment_select_04e1de15a4d1 == 2
 	.globl gEvolutionSceneWindowTemplate
 gEvolutionSceneWindowTemplate: @ 0x0830D28C
