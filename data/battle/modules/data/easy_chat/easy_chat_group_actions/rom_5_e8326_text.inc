@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
-	.globl gText_Rom_5E8326
-gText_Rom_5E8326: @ 0x085E8326
+	.globl gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E8326
+gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E8326: @ 0x085E8326
 	.string "あげる{EOS}"
-	.if (. - gText_Rom_5E8326) > 0x4
-	.error "gText_Rom_5E8326 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E8326) > 0x4
+	.error "gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E8326 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5E8326) < 0x4
-	.space 0x4 - (. - gText_Rom_5E8326)
+	.if (. - gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E8326) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Actions_Ageru_Copy_Rom_5E8326)
 	.endif
 	@ analyzed canonical ROM range 0x085E832A-0x085E8360
 	@ structured u8 payload; no safe higher-level semantic type was provable

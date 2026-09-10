@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_actions.h:448 easy_chat_group_actions_line_448
-	.globl gText_Rom_5EC8B5
-gText_Rom_5EC8B5: @ 0x085EC8B5
+	.globl gEasyChatWordJP_Actions_Rarenai_Copy_Rom_5EC8B5
+gEasyChatWordJP_Actions_Rarenai_Copy_Rom_5EC8B5: @ 0x085EC8B5
 	.string "られない{EOS}"
-	.if (. - gText_Rom_5EC8B5) > 0x5
-	.error "gText_Rom_5EC8B5 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Actions_Rarenai_Copy_Rom_5EC8B5) > 0x5
+	.error "gEasyChatWordJP_Actions_Rarenai_Copy_Rom_5EC8B5 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5EC8B5) < 0x5
-	.space 0x5 - (. - gText_Rom_5EC8B5)
+	.if (. - gEasyChatWordJP_Actions_Rarenai_Copy_Rom_5EC8B5) < 0x5
+	.space 0x5 - (. - gEasyChatWordJP_Actions_Rarenai_Copy_Rom_5EC8B5)
 	.endif
 	@ analyzed canonical ROM range 0x085EC8BA-0x085EC8EF
 	@ structured u16 table (semantic role inferred only to scalar width)
