@@ -45,7 +45,7 @@ _080D2BD2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D2BDC: .4byte 0x080D2F01
+_080D2BDC: .4byte ScriptMovement_MoveObjects
 	thumb_func_end ScriptMovement_StartObjectMovementScript
 
 	thumb_func_start ScriptMovement_IsObjectMovementFinished
@@ -139,7 +139,7 @@ _080D2C6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2C88: .4byte 0x080D2F01
+_080D2C88: .4byte ScriptMovement_MoveObjects
 _080D2C8C: .4byte 0x03005B68
 _080D2C90: .4byte 0x0000FFFF
 	thumb_func_end ScriptMovement_StartMoveObjects
@@ -154,7 +154,7 @@ GetMoveObjectsTaskId: @ 0x080D2C94
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D2CA4: .4byte 0x080D2F01
+_080D2CA4: .4byte ScriptMovement_MoveObjects
 	thumb_func_end GetMoveObjectsTaskId
 
 	thumb_func_start ScriptMovement_TryAddNewMovement

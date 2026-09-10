@@ -37,7 +37,7 @@ RecordedOpponentBufferExecCompleted: @ 0x08186ED8
 	.align 2, 0
 _08186F18: .4byte 0x03005AC0
 _08186F1C: .4byte 0x02023D08
-_08186F20: .4byte 0x08186235
+_08186F20: .4byte RecordedOpponentBufferRunCommand
 _08186F24: .4byte 0x02022C90
 _08186F28: .4byte 0x02022D08
 _08186F2C:
@@ -2353,7 +2353,7 @@ _081882A4: .4byte 0x020205AC
 _081882A8: .4byte 0x0000FF10
 _081882AC: .4byte 0x02024188
 _081882B0: .4byte 0x03005AC0
-_081882B4: .4byte 0x08186975
+_081882B4: .4byte RecordedOpponentTryShinyAnimAfterMonAnim
 	thumb_func_end RecordedOpponentHandleLoadMonSprite
 
 	thumb_func_start RecordedOpponentHandleSwitchInAnim
@@ -2390,7 +2390,7 @@ _081882F0: .4byte 0x02023D12
 _081882F4: .4byte 0x02023D08
 _081882F8: .4byte 0x02022D08
 _081882FC: .4byte 0x03005AC0
-_08188300: .4byte 0x08186DB1
+_08188300: .4byte RecordedOpponentSwitchIn_TryShinyAnim
 	thumb_func_end RecordedOpponentHandleSwitchInAnim
 
 	thumb_func_start RecordedOpponentStartSendOutAnim
@@ -2567,7 +2567,7 @@ RecordedOpponentStartSendOutAnim: @ 0x08188304
 _0818846C: .4byte 0x02023D12
 _08188470: .4byte 0x02022D08
 _08188474: .4byte 0x020243E8
-_08188478: .4byte 0x0805D331
+_08188478: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0818847C: .4byte 0x03005ADC
 _08188480: .4byte 0x02024640
 _08188484: .4byte 0x02023E88
@@ -2608,7 +2608,7 @@ _081884C8: .4byte 0x02022D08
 _081884CC: .4byte 0x02023D08
 _081884D0: .4byte 0x02024174
 _081884D4: .4byte 0x03005AC0
-_081884D8: .4byte 0x0818852D
+_081884D8: .4byte RecordedOpponentDoSwitchOutAnimation
 _081884DC:
 	ldr r5, _08188520
 	adds r0, r2, r5
@@ -2716,7 +2716,7 @@ _081885AA:
 	bx r0
 	.align 2, 0
 _081885B0: .4byte 0x03005AC0
-_081885B4: .4byte 0x08186AC9
+_081885B4: .4byte RecordedOpponentFreeMonSpriteAfterSwitchOutAnim
 	thumb_func_end RecordedOpponentDoSwitchOutAnimation
 
 	thumb_func_start RecordedOpponentHandleDrawTrainerPic
@@ -2917,9 +2917,9 @@ _08188750: .4byte 0x02023E88
 _08188754: .4byte 0x020205AC
 _08188758: .4byte 0x0000FF10
 _0818875C: .4byte gTrainerFrontPicPaletteTable
-_08188760: .4byte 0x0805D3C9
+_08188760: .4byte SpriteCB_TrainerSlideIn
 _08188764: .4byte 0x03005AC0
-_08188768: .4byte 0x08186285
+_08188768: .4byte RecordedOpponentCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end RecordedOpponentHandleDrawTrainerPic
 
 	thumb_func_start RecordedOpponentHandleTrainerSlide
@@ -3006,10 +3006,10 @@ RecordedOpponentHandleTrainerSlideBack: @ 0x08188778
 _08188808: .4byte 0x02023E88
 _0818880C: .4byte 0x02023D08
 _08188810: .4byte 0x020205AC
-_08188814: .4byte 0x080A67B5
+_08188814: .4byte InitAndRunAnimFastLinearTranslation
 _08188818: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818881C: .4byte 0x03005AC0
-_08188820: .4byte 0x081862F5
+_08188820: .4byte RecordedOpponentFreeTrainerSpriteAfterSlide
 	thumb_func_end RecordedOpponentHandleTrainerSlideBack
 
 	thumb_func_start RecordedOpponentHandleFaintAnimation
@@ -3091,9 +3091,9 @@ _081888B4:
 	.align 2, 0
 _081888BC: .4byte 0x020205AC
 _081888C0: .4byte 0x02023E88
-_081888C4: .4byte 0x08039579
+_081888C4: .4byte SpriteCB_FaintOpponentMon
 _081888C8: .4byte 0x03005AC0
-_081888CC: .4byte 0x08186A85
+_081888CC: .4byte RecordedOpponentHideHealthboxAfterMonFaint
 	thumb_func_end RecordedOpponentHandleFaintAnimation
 
 	thumb_func_start RecordedOpponentHandlePaletteFade
@@ -3278,7 +3278,7 @@ _08188A26:
 	.align 2, 0
 _08188A2C: .4byte 0x02024174
 _08188A30: .4byte 0x03005AC0
-_08188A34: .4byte 0x08188A39
+_08188A34: .4byte RecordedOpponentDoMoveAnimation
 	thumb_func_end RecordedOpponentHandleMoveAnimation
 
 	thumb_func_start RecordedOpponentDoMoveAnimation
@@ -3507,7 +3507,7 @@ _08188BFC: .4byte 0x02023D08
 _08188C00: .4byte 0x02022D0A
 _08188C04: .4byte 0x02022AE0
 _08188C08: .4byte 0x03005AC0
-_08188C0C: .4byte 0x08186B3D
+_08188C0C: .4byte RecordedOpponentCompleteOnInactiveTextPrinter
 	thumb_func_end RecordedOpponentHandlePrintString
 
 	thumb_func_start RecordedOpponentHandlePrintSelectionString
@@ -3744,7 +3744,7 @@ _08188DD8: .4byte 0x020243E8
 _08188DDC: .4byte 0x03005AD0
 _08188DE0: .4byte 0x03005AC0
 _08188DE4: .4byte 0x02023D08
-_08188DE8: .4byte 0x08186A31
+_08188DE8: .4byte RecordedOpponentCompleteOnHealthbarDone
 	thumb_func_end RecordedOpponentHandleHealthBarUpdate
 
 	thumb_func_start RecordedOpponentHandleExpUpdate
@@ -3809,7 +3809,7 @@ _08188E5C: .4byte 0x02023D12
 _08188E60: .4byte 0x020243E8
 _08188E64: .4byte 0x02024174
 _08188E68: .4byte 0x03005AC0
-_08188E6C: .4byte 0x08186E79
+_08188E6C: .4byte RecordedOpponentCompleteOnFinishedStatusAnimation
 	thumb_func_end RecordedOpponentHandleStatusIconUpdate
 
 	thumb_func_start RecordedOpponentHandleStatusAnimation
@@ -3860,7 +3860,7 @@ _08188EC0:
 _08188EC8: .4byte 0x02023D08
 _08188ECC: .4byte 0x02022D08
 _08188ED0: .4byte 0x03005AC0
-_08188ED4: .4byte 0x08186E79
+_08188ED4: .4byte RecordedOpponentCompleteOnFinishedStatusAnimation
 	thumb_func_end RecordedOpponentHandleStatusAnimation
 
 	thumb_func_start RecordedOpponentHandleStatusXor
@@ -4077,7 +4077,7 @@ _08189036:
 	.align 2, 0
 _0818903C: .4byte 0x0202415D
 _08189040: .4byte 0x03005AC0
-_08189044: .4byte 0x08186B55
+_08189044: .4byte RecordedOpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end RecordedOpponentHandleHitAnimation
 
 	thumb_func_start RecordedOpponentHandleCmd42
@@ -4340,15 +4340,15 @@ _08189226:
 _08189244: .4byte 0x02023E88
 _08189248: .4byte 0x02023D08
 _0818924C: .4byte 0x020205AC
-_08189250: .4byte 0x080A67B5
-_08189254: .4byte 0x08189359
-_08189258: .4byte 0x08189275
+_08189250: .4byte InitAndRunAnimFastLinearTranslation
+_08189254: .4byte RecordedOpponentSpriteCB_FreeOpponentSprite
+_08189258: .4byte RecordedOpponentTask_StartSendOutAnim
 _0818925C: .4byte 0x03005B60
 _08189260: .4byte 0x02024174
 _08189264: .4byte 0x02024158
-_08189268: .4byte 0x0807352D
+_08189268: .4byte Task_HidePartyStatusSummary
 _0818926C: .4byte 0x03005AC0
-_08189270: .4byte 0x08186215
+_08189270: .4byte RecordedOpponentDummy
 	thumb_func_end RecordedOpponentHandleIntroTrainerBallThrow
 
 	thumb_func_start RecordedOpponentTask_StartSendOutAnim
@@ -4456,7 +4456,7 @@ _08189344: .4byte 0x02022D08
 _08189348: .4byte 0x02023D12
 _0818934C: .4byte 0x03005AC0
 _08189350: .4byte 0x02023D08
-_08189354: .4byte 0x08186599
+_08189354: .4byte RecordedOpponentIntro_TryShinyAnimShowHealthbox
 	thumb_func_end RecordedOpponentTask_StartSendOutAnim
 
 	thumb_func_start RecordedOpponentSpriteCB_FreeOpponentSprite
@@ -4606,7 +4606,7 @@ _08189474: .4byte 0x02022D0C
 _08189478: .4byte 0x02024158
 _0818947C: .4byte 0x02024174
 _08189480: .4byte 0x03005AC0
-_08189484: .4byte 0x08189489
+_08189484: .4byte EndDrawPartyStatusSummary
 	thumb_func_end RecordedOpponentHandleDrawPartyStatusSummary
 
 	thumb_func_start EndDrawPartyStatusSummary
@@ -4683,7 +4683,7 @@ _0818950C: .4byte 0x02024174
 _08189510: .4byte 0x02023D08
 _08189514: .4byte 0x03005B60
 _08189518: .4byte 0x02024158
-_0818951C: .4byte 0x0807352D
+_0818951C: .4byte Task_HidePartyStatusSummary
 	thumb_func_end RecordedOpponentHandleHidePartyStatusSummary
 
 	thumb_func_start RecordedOpponentHandleEndBounceEffect
@@ -4792,7 +4792,7 @@ _081895E4:
 	bx r0
 	.align 2, 0
 _081895EC: .4byte 0x03005AC0
-_081895F0: .4byte 0x08186EA9
+_081895F0: .4byte RecordedOpponentCompleteOnFinishedBattleAnimation
 	thumb_func_end RecordedOpponentHandleBattleAnimation
 
 	thumb_func_start RecordedOpponentHandleLinkStandbyMsg
@@ -4856,7 +4856,7 @@ _0818963C:
 _08189660: .4byte 0x02023FDE
 _08189664: .4byte 0x03005AC0
 _08189668: .4byte 0x02023D08
-_0818966C: .4byte 0x080583C1
+_0818966C: .4byte SetBattleEndCallbacks
 	thumb_func_end RecordedOpponentHandleCmd55
 
 	thumb_func_start RecordedOpponentCmdEnd

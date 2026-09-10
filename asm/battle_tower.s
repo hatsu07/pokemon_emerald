@@ -3468,7 +3468,7 @@ _08163998: .4byte 0x02024190
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081639B0: .4byte 0x08085B35
+_081639B0: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end HandleSpecialTrainerBattleEnd
 
 	thumb_func_start Task_StartBattleAfterTransition
@@ -3494,8 +3494,8 @@ _081639D8:
 	bx r0
 	.align 2, 0
 _081639E0: .4byte 0x03002360
-_081639E4: .4byte 0x081638D5
-_081639E8: .4byte 0x080365B5
+_081639E4: .4byte HandleSpecialTrainerBattleEnd
+_081639E8: .4byte CB2_InitBattle
 	thumb_func_end Task_StartBattleAfterTransition
 
 	thumb_func_start DoSpecialTrainerBattle
@@ -3608,7 +3608,7 @@ _08163ACE:
 	b _08163D38
 	.align 2, 0
 _08163AE0: .4byte 0x00800043
-_08163AE4: .4byte 0x081639B5
+_08163AE4: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case1:
 	movs r5, #0
 	ldr r6, _08163B2C
@@ -3643,7 +3643,7 @@ _08163AEC:
 	.align 2, 0
 _08163B2C: .4byte 0x03005AEC
 _08163B30: .4byte 0x02024190
-_08163B34: .4byte 0x081639B5
+_08163B34: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case2:
 	bl ZeroEnemyPartyMons
 	movs r5, #0
@@ -3684,7 +3684,7 @@ _08163B84: .4byte 0x020243E8
 _08163B88: .4byte 0x02022C90
 _08163B8C: .4byte 0x00000808
 _08163B90: .4byte 0x0203886A
-_08163B94: .4byte 0x081639B5
+_08163B94: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case3:
 	ldr r4, _08163BD4
 	ldr r0, _08163BD8
@@ -3720,7 +3720,7 @@ _08163BD8: .4byte 0x00010008
 _08163BDC: .4byte 0x000040CE
 _08163BE0: .4byte 0x0203886A
 _08163BE4: .4byte 0x000003FE
-_08163BE8: .4byte 0x081639B5
+_08163BE8: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case4:
 	ldr r4, _08163C20
 	ldr r0, _08163C24
@@ -3765,7 +3765,7 @@ _08163C3A:
 	movs r0, #4
 	b _08163D38
 	.align 2, 0
-_08163C4C: .4byte 0x081639B5
+_08163C4C: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case5:
 	ldr r1, _08163C70
 	ldr r0, _08163C74
@@ -3799,7 +3799,7 @@ _08163C86:
 	movs r0, #5
 	b _08163D38
 	.align 2, 0
-_08163C98: .4byte 0x081639B5
+_08163C98: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case6:
 	ldr r4, _08163CCC
 	ldr r0, _08163CD0
@@ -3826,7 +3826,7 @@ _08163CB6:
 _08163CCC: .4byte 0x02022C90
 _08163CD0: .4byte 0x00080008
 _08163CD4: .4byte 0x000040CE
-_08163CD8: .4byte 0x081639B5
+_08163CD8: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case7:
 	ldr r1, _08163CEC
 	movs r0, #0x84
@@ -3853,7 +3853,7 @@ _08163CEC: .4byte 0x02022C90
 	.align 2, 0
 _08163D10: .4byte 0x02022C90
 _08163D14: .4byte 0x00200008
-_08163D18: .4byte 0x081639B5
+_08163D18: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case9:
 	ldr r1, _08163D48
 	ldr r0, _08163D4C
@@ -3876,7 +3876,7 @@ _08163D38:
 	.align 2, 0
 _08163D48: .4byte 0x02022C90
 _08163D4C: .4byte 0x00008109
-_08163D50: .4byte 0x081639B5
+_08163D50: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case8:
 	ldr r1, _08163D98
 	ldr r0, _08163D9C
@@ -3915,7 +3915,7 @@ _08163DA4: .4byte 0x0203889C
 _08163DA8: .4byte MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload
 _08163DAC: .4byte MossdeepCity_SpaceCenter_2F_EventScript_MaxieTrainerBattleTail
 _08163DB0: .4byte 0x0203886E
-_08163DB4: .4byte 0x081639B5
+_08163DB4: .4byte Task_StartBattleAfterTransition
 	thumb_func_end DoSpecialTrainerBattle
 
 	thumb_func_start SaveCurrentWinStreak

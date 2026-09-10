@@ -1454,7 +1454,7 @@ ShowPokedexAreaScreen: @ 0x0813D4DC
 	.align 2, 0
 _0813D520: .4byte 0x0203A848
 _0813D524: .4byte 0x000015BC
-_0813D528: .4byte 0x0813D531
+_0813D528: .4byte Task_PokedexAreaScreen_0
 _0813D52C: .4byte 0x03005B60
 	thumb_func_end ShowPokedexAreaScreen
 
@@ -1605,7 +1605,7 @@ _0813D66C: .4byte 0x00003F41
 	strh r1, [r0, #8]
 	b _0813D698
 	.align 2, 0
-_0813D684: .4byte 0x0813D6A5
+_0813D684: .4byte Task_PokedexAreaScreen_1
 _0813D688:
 	ldr r0, _0813D6A0
 	lsls r1, r4, #2

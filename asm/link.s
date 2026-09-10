@@ -269,15 +269,15 @@ _0800913C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080091A0: .4byte 0x08009259
+_080091A0: .4byte VBlankCB_LinkError
 _080091A4: .4byte 0x0202267E
 _080091A8: .4byte 0x00001111
 _080091AC: .4byte 0x03002360
 _080091B0: .4byte 0x03005AF0
-_080091B4: .4byte 0x08008FA1
+_080091B4: .4byte Task_DestroySelf
 _080091B8: .4byte 0x03000D60
-_080091BC: .4byte 0x0800A415
-_080091C0: .4byte 0x08009559
+_080091BC: .4byte Task_PrintTestData
+_080091C0: .4byte CB2_LinkTest
 	thumb_func_end LinkTestScreen
 
 	thumb_func_start SetLocalLinkPlayerId
@@ -454,7 +454,7 @@ OpenLink: @ 0x080092D0
 	.align 2, 0
 _08009318: .4byte 0x0300319C
 _0800931C: .4byte 0x030031E0
-_08009320: .4byte 0x0800A3E9
+_08009320: .4byte LinkCB_RequestPlayerDataExchange
 _08009324: .4byte 0x030027E8
 _08009328: .4byte 0x0300310C
 _0800932C: .4byte 0x03003198
@@ -462,7 +462,7 @@ _08009330: .4byte 0x03000D54
 _08009334: .4byte 0x03003188
 _08009338: .4byte 0x03003184
 _0800933C: .4byte 0x03003194
-_08009340: .4byte 0x08009299
+_08009340: .4byte Task_TriggerHandshake
 _08009344:
 	bl InitRFUAPI
 _08009348:
@@ -1143,7 +1143,7 @@ _08009890: .4byte 0x03003130
 _08009894: .4byte 0x03003118
 _08009898: .4byte 0x020226A0
 _0800989C: .4byte sASCIIGameFreakInc
-_080098A0: .4byte 0x0800AA0D
+_080098A0: .4byte CB2_LinkError
 _080098A4:
 	lsls r0, r6, #0x18
 	lsrs r0, r0, #0x18
@@ -1429,7 +1429,7 @@ _08009ABE:
 	.align 2, 0
 _08009AC8: .4byte 0x0300319C
 _08009ACC: .4byte 0x030031E0
-_08009AD0: .4byte 0x08009B09
+_08009AD0: .4byte LinkCB_SendHeldKeys
 	thumb_func_end StartSendingKeysToLink
 
 	thumb_func_start IsSendingKeysToLink
@@ -1453,7 +1453,7 @@ _08009AE8:
 	b _08009B02
 	.align 2, 0
 _08009AF8: .4byte 0x030031E0
-_08009AFC: .4byte 0x08009B09
+_08009AFC: .4byte LinkCB_SendHeldKeys
 _08009B00:
 	movs r0, #1
 _08009B02:
@@ -2049,7 +2049,7 @@ _08009F0E:
 _08009F14: .4byte 0x0202257C
 _08009F18: .4byte 0x0000BBBB
 _08009F1C: .4byte 0x030031E0
-_08009F20: .4byte 0x08009F29
+_08009F20: .4byte LinkCB_BlockSendBegin
 _08009F24: .4byte 0x03000D50
 	thumb_func_end InitBlockSend
 
@@ -2071,7 +2071,7 @@ _08009F3C:
 	.align 2, 0
 _08009F40: .4byte 0x03000D50
 _08009F44: .4byte 0x030031E0
-_08009F48: .4byte 0x08009F4D
+_08009F48: .4byte LinkCB_BlockSend
 	thumb_func_end LinkCB_BlockSendBegin
 
 	thumb_func_start LinkCB_BlockSend
@@ -2122,7 +2122,7 @@ _08009F9C: .4byte 0x03000D10
 _08009FA0: .4byte 0x030031B0
 _08009FA4: .4byte 0x00008888
 _08009FA8: .4byte 0x030031E0
-_08009FAC: .4byte 0x08009FB1
+_08009FAC: .4byte LinkCB_BlockSendEnd
 	thumb_func_end LinkCB_BlockSend
 
 	thumb_func_start LinkCB_BlockSendEnd
@@ -2176,7 +2176,7 @@ _0800A002:
 	bx r0
 	.align 2, 0
 _0800A008: .4byte 0x030031E0
-_0800A00C: .4byte 0x08009FBD
+_0800A00C: .4byte LinkCB_BerryBlenderSendHeldKeys
 	thumb_func_end SetBerryBlenderLinkCallback
 
 	thumb_func_start GetBerryBlenderKeySendAttempts
@@ -3192,7 +3192,7 @@ _0800A748: .4byte 0x030031A0
 _0800A74C: .4byte 0x0202272C
 _0800A750: .4byte 0x020226A0
 _0800A754: .4byte 0x0300310C
-_0800A758: .4byte 0x0800AA0D
+_0800A758: .4byte CB2_LinkError
 	thumb_func_end CheckLinkPlayersMatchSaved
 
 	thumb_func_start ResetLinkPlayerCount
@@ -3283,7 +3283,7 @@ _0800A7E4:
 	bx r0
 	.align 2, 0
 _0800A7E8: .4byte 0x030031E0
-_0800A7EC: .4byte 0x0800A845
+_0800A7EC: .4byte LinkCB_ReadyCloseLink
 _0800A7F0: .4byte 0x03003184
 _0800A7F4: .4byte 0x03003194
 	thumb_func_end SetCloseLinkCallbackAndType
@@ -3323,7 +3323,7 @@ _0800A834:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A838: .4byte 0x0800A845
+_0800A838: .4byte LinkCB_ReadyCloseLink
 _0800A83C: .4byte 0x03003184
 _0800A840: .4byte 0x03003194
 	thumb_func_end SetCloseLinkCallback
@@ -3347,7 +3347,7 @@ _0800A85A:
 _0800A860: .4byte 0x030041D0
 _0800A864: .4byte 0x00005FFF
 _0800A868: .4byte 0x030031E0
-_0800A86C: .4byte 0x0800A871
+_0800A86C: .4byte LinkCB_WaitCloseLink
 	thumb_func_end LinkCB_ReadyCloseLink
 
 	thumb_func_start LinkCB_WaitCloseLink
@@ -3428,7 +3428,7 @@ _0800A8FA:
 	bx r0
 	.align 2, 0
 _0800A900: .4byte 0x030031E0
-_0800A904: .4byte 0x0800A90D
+_0800A904: .4byte LinkCB_Standby
 _0800A908: .4byte 0x03003184
 	thumb_func_end SetLinkStandbyCallback
 
@@ -3451,7 +3451,7 @@ _0800A922:
 _0800A928: .4byte 0x030041D0
 _0800A92C: .4byte 0x00002FFE
 _0800A930: .4byte 0x030031E0
-_0800A934: .4byte 0x0800A939
+_0800A934: .4byte LinkCB_StandbyForAll
 	thumb_func_end LinkCB_Standby
 
 	thumb_func_start LinkCB_StandbyForAll
@@ -3546,7 +3546,7 @@ _0800A9DC: .4byte 0x03003198
 _0800A9E0: .4byte 0x020227B8
 _0800A9E4: .4byte 0x030041D0
 _0800A9E8: .4byte 0x03003200
-_0800A9EC: .4byte 0x0800AA0D
+_0800A9EC: .4byte CB2_LinkError
 _0800A9F0: .4byte 0x0300310C
 	thumb_func_end CheckErrorStatus
 
@@ -3679,15 +3679,15 @@ _0800AB28: .4byte 0x030075A0
 _0800AB2C: .4byte 0x02000000
 _0800AB30: .4byte 0x0300319C
 _0800AB34: .4byte 0x020227B8
-_0800AB38: .4byte 0x08009259
+_0800AB38: .4byte VBlankCB_LinkError
 _0800AB3C: .4byte sLinkErrorBgTemplates
 _0800AB40: .4byte 0x020227C4
 _0800AB44: .4byte sLinkErrorWindowTemplates
 _0800AB48: .4byte gStandardMenuPalette
 _0800AB4C: .4byte 0x030027A0
-_0800AB50: .4byte 0x08008FA1
+_0800AB50: .4byte Task_DestroySelf
 _0800AB54: .4byte 0x03002360
-_0800AB58: .4byte 0x0800AC7D
+_0800AB58: .4byte CB2_PrintErrorMessage
 	thumb_func_end CB2_LinkError
 
 	thumb_func_start ErrorMsg_MoveCloserToPartner
@@ -4126,7 +4126,7 @@ _0800AEC8:
 _0800AED0: .4byte 0x0202207C
 _0800AED4: .4byte 0x020226A0
 _0800AED8: .4byte sASCIIGameFreakInc
-_0800AEDC: .4byte 0x0800AA0D
+_0800AEDC: .4byte CB2_LinkError
 	thumb_func_end LinkPlayerFromBlock
 
 	thumb_func_start HandleLinkConnection

@@ -145,7 +145,7 @@ _08124F02:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08124F0C: .4byte 0x081B5549
+_08124F0C: .4byte CB2_ReturnToPartyMenuFromFlyMap
 _08124F10: .4byte 0x02039E14
 	thumb_func_end CB_FadeOutFlyMap
 

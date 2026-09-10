@@ -121,7 +121,7 @@ _08173426:
 	strb r0, [r1]
 	b _0817346C
 	.align 2, 0
-_08173438: .4byte 0x08173331
+_08173438: .4byte VBlankCB_HallOfFame
 _0817343C: .4byte 0x03002360
 .LInitHallOfFameScreen_Case4:
 	bl UpdatePaletteFade
@@ -140,7 +140,7 @@ _0817343C: .4byte 0x03002360
 	b _0817346E
 	.align 2, 0
 _08173464: .4byte 0x02037C74
-_08173468: .4byte 0x08173345
+_08173468: .4byte CB2_HallOfFame
 _0817346C:
 	movs r0, #1
 _0817346E:
@@ -179,7 +179,7 @@ _081734A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081734B0: .4byte 0x08173501
+_081734B0: .4byte Task_Hof_InitMonData
 _081734B4: .4byte 0x03005B60
 _081734B8: .4byte 0x0203B9A4
 	thumb_func_end CB2_DoHallOfFameScreen
@@ -212,7 +212,7 @@ _081734EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081734F4: .4byte 0x08173501
+_081734F4: .4byte Task_Hof_InitMonData
 _081734F8: .4byte 0x03005B60
 _081734FC: .4byte 0x0203B9A4
 	thumb_func_end CB2_DoHallOfFameScreenDontSaveData
@@ -405,7 +405,7 @@ _0817364E:
 _08173678: .4byte 0xFFFFFE00
 _0817367C: .4byte 0x0203B9A0
 _08173680: .4byte 0x03005B60
-_08173684: .4byte 0x08173871
+_08173684: .4byte Task_Hof_SetMonDisplayTask
 _08173688:
 	ldr r0, _0817369C
 _0817368A:
@@ -418,7 +418,7 @@ _0817368A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817369C: .4byte 0x081736A1
+_0817369C: .4byte Task_Hof_InitTeamSaveData
 	thumb_func_end Task_Hof_InitMonData
 
 	thumb_func_start Task_Hof_InitTeamSaveData
@@ -546,7 +546,7 @@ _08173794: .4byte 0x0201C000
 _08173798: .4byte 0x0203B9A4
 _0817379C: .4byte gText_SavingDontTurnOffPower
 _081737A0: .4byte 0x03005B60
-_081737A4: .4byte 0x081737A9
+_081737A4: .4byte Task_Hof_TrySaveData
 	thumb_func_end Task_Hof_InitTeamSaveData
 
 	thumb_func_start Task_Hof_TrySaveData
@@ -593,7 +593,7 @@ _081737FA:
 	b _08173830
 	.align 2, 0
 _08173804: .4byte 0x03005F54
-_08173808: .4byte 0x081734BD
+_08173808: .4byte CB2_DoHallOfFameScreenDontSaveData
 _0817380C: .4byte 0x03005F3C
 _08173810: .4byte 0x0203B9A8
 _08173814: .4byte 0x0203B9A4
@@ -615,7 +615,7 @@ _08173830:
 	bx r0
 	.align 2, 0
 _08173838: .4byte 0x03005B60
-_0817383C: .4byte 0x08173841
+_0817383C: .4byte Task_Hof_WaitForFrames
 	thumb_func_end Task_Hof_TrySaveData
 
 	thumb_func_start Task_Hof_WaitForFrames
@@ -645,7 +645,7 @@ _08173868:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817386C: .4byte 0x08173871
+_0817386C: .4byte Task_Hof_SetMonDisplayTask
 	thumb_func_end Task_Hof_WaitForFrames
 
 	thumb_func_start Task_Hof_SetMonDisplayTask
@@ -662,7 +662,7 @@ Task_Hof_SetMonDisplayTask: @ 0x08173870
 	bx lr
 	.align 2, 0
 _08173884: .4byte 0x03005B60
-_08173888: .4byte 0x0817388D
+_08173888: .4byte Task_Hof_DisplayMon
 	thumb_func_end Task_Hof_SetMonDisplayTask
 
 	thumb_func_start Task_Hof_DisplayMon
@@ -796,9 +796,9 @@ _08173988: .4byte gHallOfFameData_085C64A0
 _0817398C: .4byte 0x000001FF
 _08173990: .4byte 0x0000FFFF
 _08173994: .4byte 0x020205AC
-_08173998: .4byte 0x08175025
+_08173998: .4byte SpriteCB_GetOnScreenAndAnimate
 _0817399C: .4byte 0x03005B60
-_081739A0: .4byte 0x081739A5
+_081739A0: .4byte Task_Hof_PrintMonInfoAfterAnimating
 	thumb_func_end Task_Hof_DisplayMon
 
 	thumb_func_start Task_Hof_PrintMonInfoAfterAnimating
@@ -856,7 +856,7 @@ _08173A04: .4byte 0x03005B60
 _08173A08: .4byte 0x0203B9A4
 _08173A0C: .4byte 0x020205AC
 _08173A10: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08173A14: .4byte 0x08173A19
+_08173A14: .4byte Task_Hof_TryDisplayAnotherMon
 	thumb_func_end Task_Hof_PrintMonInfoAfterAnimating
 
 	thumb_func_start Task_Hof_TryDisplayAnotherMon
@@ -958,7 +958,7 @@ _08173AD4: .4byte 0x0203B9A0
 _08173AD8: .4byte 0x020205AC
 _08173ADC: .4byte 0x000001FF
 _08173AE0: .4byte 0x000063B0
-_08173AE4: .4byte 0x0817388D
+_08173AE4: .4byte Task_Hof_DisplayMon
 _08173AE8:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -975,7 +975,7 @@ _08173AF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173B04: .4byte 0x08173B09
+_08173B04: .4byte Task_Hof_PaletteFadeAndPrintWelcomeText
 	thumb_func_end Task_Hof_TryDisplayAnotherMon
 
 	thumb_func_start Task_Hof_PaletteFadeAndPrintWelcomeText
@@ -1052,7 +1052,7 @@ _08173B90: .4byte 0xFFFF0000
 _08173B94: .4byte 0x03005B68
 _08173B98: .4byte 0x020205AC
 _08173B9C: .4byte 0x03005B60
-_08173BA0: .4byte 0x08173BA5
+_08173BA0: .4byte Task_Hof_DoConfetti
 	thumb_func_end Task_Hof_PaletteFadeAndPrintWelcomeText
 
 	thumb_func_start Task_Hof_DoConfetti
@@ -1164,7 +1164,7 @@ _08173C74: .4byte 0x0203B9A0
 _08173C78: .4byte 0x020205AC
 _08173C7C: .4byte 0x000063B0
 _08173C80: .4byte 0x03005B60
-_08173C84: .4byte 0x08173C89
+_08173C84: .4byte Task_Hof_WaitToDisplayPlayer
 	thumb_func_end Task_Hof_DoConfetti
 
 	thumb_func_start Task_Hof_WaitToDisplayPlayer
@@ -1187,7 +1187,7 @@ Task_Hof_WaitToDisplayPlayer: @ 0x08173C88
 	b _08173CC2
 	.align 2, 0
 _08173CA8: .4byte 0x03005B60
-_08173CAC: .4byte 0x08173CC9
+_08173CAC: .4byte Task_Hof_DisplayPlayer
 _08173CB0:
 	adds r0, r2, #1
 	strh r0, [r1, #0xe]
@@ -1269,7 +1269,7 @@ _08173D54: .4byte 0x0000FFFF
 _08173D58: .4byte 0x03005B60
 _08173D5C: .4byte gHallOfFameData_085C643C
 _08173D60: .4byte 0x0000021D
-_08173D64: .4byte 0x08173D69
+_08173D64: .4byte Task_Hof_WaitAndPrintPlayerInfo
 	thumb_func_end Task_Hof_DisplayPlayer
 
 	thumb_func_start Task_Hof_WaitAndPrintPlayerInfo
@@ -1350,7 +1350,7 @@ _08173DFC:
 	bx r0
 	.align 2, 0
 _08173E04: .4byte gText_LeagueChamp
-_08173E08: .4byte 0x08173E0D
+_08173E08: .4byte Task_Hof_ExitOnKeyPressed
 	thumb_func_end Task_Hof_WaitAndPrintPlayerInfo
 
 	thumb_func_start Task_Hof_ExitOnKeyPressed
@@ -1380,7 +1380,7 @@ _08173E32:
 	.align 2, 0
 _08173E38: .4byte 0x03002360
 _08173E3C: .4byte 0x03005B60
-_08173E40: .4byte 0x08173E45
+_08173E40: .4byte Task_Hof_HandlePaletteOnExit
 	thumb_func_end Task_Hof_ExitOnKeyPressed
 
 	thumb_func_start Task_Hof_HandlePaletteOnExit
@@ -1418,7 +1418,7 @@ Task_Hof_HandlePaletteOnExit: @ 0x08173E44
 _08173E84: .4byte 0x020377B4
 _08173E88: .4byte 0x020373B4
 _08173E8C: .4byte 0x03005B60
-_08173E90: .4byte 0x08173E95
+_08173E90: .4byte Task_Hof_HandleExit
 	thumb_func_end Task_Hof_HandlePaletteOnExit
 
 	thumb_func_start Task_Hof_HandleExit
@@ -1526,7 +1526,7 @@ SetCallback2AfterHallOfFameDisplay: @ 0x08173F68
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173F74: .4byte 0x0817553D
+_08173F74: .4byte CB2_StartCreditsSequence
 	thumb_func_end SetCallback2AfterHallOfFameDisplay
 
 	thumb_func_start CB2_DoHallOfFamePC
@@ -1625,7 +1625,7 @@ _08174020: .4byte 0x03002360
 	.align 2, 0
 _08174054: .4byte 0x0201C000
 _08174058: .4byte gHallOfFameData_085C6790
-_0817405C: .4byte 0x08173331
+_0817405C: .4byte VBlankCB_HallOfFame
 _08174060: .4byte 0x03002360
 .LCB2_DoHallOfFamePC_Case4:
 	bl RunTasks
@@ -1693,10 +1693,10 @@ _081740EC:
 	bx r0
 	.align 2, 0
 _081740F4: .4byte 0x00003F42
-_081740F8: .4byte 0x08174109
+_081740F8: .4byte Task_HofPC_CopySaveData
 _081740FC: .4byte 0x03005B68
 _08174100: .4byte 0x0203B9A4
-_08174104: .4byte 0x08173345
+_08174104: .4byte CB2_HallOfFame
 	thumb_func_end CB2_DoHallOfFamePC
 
 	thumb_func_start Task_HofPC_CopySaveData
@@ -1728,7 +1728,7 @@ Task_HofPC_CopySaveData: @ 0x08174108
 	.align 2, 0
 _0817413C: .4byte 0x00000226
 _08174140: .4byte 0x03005B60
-_08174144: .4byte 0x08174785
+_08174144: .4byte Task_HofPC_PrintDataIsCorrupted
 _08174148:
 	ldr r0, _08174190
 	ldr r4, _08174194
@@ -1795,7 +1795,7 @@ _081741BE:
 	bx r0
 	.align 2, 0
 _081741C8: .4byte 0x03005B60
-_081741CC: .4byte 0x081741D1
+_081741CC: .4byte Task_HofPC_DrawSpritesPrintText
 	thumb_func_end Task_HofPC_CopySaveData
 
 	thumb_func_start Task_HofPC_DrawSpritesPrintText
@@ -2050,7 +2050,7 @@ _081743B4:
 	.align 2, 0
 _081743D4: .4byte gHallOfFameData_085C8E68
 _081743D8: .4byte 0x03005B60
-_081743DC: .4byte 0x081743E1
+_081743DC: .4byte Task_HofPC_PrintMonInfo
 	thumb_func_end Task_HofPC_DrawSpritesPrintText
 
 	thumb_func_start Task_HofPC_PrintMonInfo
@@ -2196,7 +2196,7 @@ _081744F8: .4byte 0xFFFF0000
 _081744FC: .4byte 0x0203B9A0
 _08174500: .4byte 0x000063B0
 _08174504: .4byte 0x000001FF
-_08174508: .4byte 0x0817450D
+_08174508: .4byte Task_HofPC_HandleInput
 	thumb_func_end Task_HofPC_PrintMonInfo
 
 	thumb_func_start Task_HofPC_HandleInput
@@ -2271,7 +2271,7 @@ _08174588:
 	.align 2, 0
 _08174590: .4byte 0x03002360
 _08174594: .4byte 0x03005B60
-_08174598: .4byte 0x081741D1
+_08174598: .4byte Task_HofPC_DrawSpritesPrintText
 _0817459C:
 	bl IsCryPlayingOrClearCrySongs
 	lsls r0, r0, #0x18
@@ -2290,7 +2290,7 @@ _081745B6:
 	.align 2, 0
 _081745BC: .4byte 0x030074D0
 _081745C0: .4byte 0x0000FFFF
-_081745C4: .4byte 0x0817467D
+_081745C4: .4byte Task_HofPC_HandlePaletteOnExit
 _081745C8:
 	movs r0, #2
 	ands r0, r2
@@ -2319,7 +2319,7 @@ _081745EA:
 _081745FC: .4byte 0x030074D0
 _08174600: .4byte 0x0000FFFF
 _08174604: .4byte 0x03005B60
-_08174608: .4byte 0x0817467D
+_08174608: .4byte Task_HofPC_HandlePaletteOnExit
 _0817460C:
 	movs r0, #0x40
 	ands r0, r2
@@ -2342,7 +2342,7 @@ _0817460C:
 	b _08174668
 	.align 2, 0
 _08174634: .4byte 0x03005B60
-_08174638: .4byte 0x081743E1
+_08174638: .4byte Task_HofPC_PrintMonInfo
 _0817463C:
 	ldrh r1, [r3, #0x2e]
 	movs r0, #0x80
@@ -2375,7 +2375,7 @@ _08174668:
 	bx r0
 	.align 2, 0
 _08174674: .4byte 0x03005B60
-_08174678: .4byte 0x081743E1
+_08174678: .4byte Task_HofPC_PrintMonInfo
 	thumb_func_end Task_HofPC_HandleInput
 
 	thumb_func_start Task_HofPC_HandlePaletteOnExit
@@ -2415,7 +2415,7 @@ _081746C0: .4byte 0x020373B4
 _081746C4: .4byte 0x0201C000
 _081746C8: .4byte gHallOfFameData_085C6790
 _081746CC: .4byte 0x03005B60
-_081746D0: .4byte 0x081746D5
+_081746D0: .4byte Task_HofPC_HandleExit
 	thumb_func_end Task_HofPC_HandlePaletteOnExit
 
 	thumb_func_start Task_HofPC_HandleExit
@@ -2543,7 +2543,7 @@ Task_HofPC_PrintDataIsCorrupted: @ 0x08174784
 _081747DC: .4byte gText_AButtonExit
 _081747E0: .4byte gText_HOFCorrupted
 _081747E4: .4byte 0x03005B60
-_081747E8: .4byte 0x081747ED
+_081747E8: .4byte Task_HofPC_ExitOnButtonPress
 	thumb_func_end Task_HofPC_PrintDataIsCorrupted
 
 	thumb_func_start Task_HofPC_ExitOnButtonPress
@@ -2570,7 +2570,7 @@ _0817480C:
 	.align 2, 0
 _08174810: .4byte 0x03002360
 _08174814: .4byte 0x03005B60
-_08174818: .4byte 0x0817467D
+_08174818: .4byte Task_HofPC_HandlePaletteOnExit
 	thumb_func_end Task_HofPC_ExitOnButtonPress
 
 	thumb_func_start HallOfFame_PrintWelcomeText
@@ -3746,7 +3746,7 @@ _081751AE:
 	bx r0
 	.align 2, 0
 _081751B4: .4byte 0x02037280
-_081751B8: .4byte 0x08175269
+_081751B8: .4byte Task_DoDomeConfetti
 _081751BC: .4byte 0x03005B60
 _081751C0: .4byte 0x02037282
 	thumb_func_end DoDomeConfetti
@@ -3772,7 +3772,7 @@ _081751D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081751F0: .4byte 0x08175269
+_081751F0: .4byte Task_DoDomeConfetti
 _081751F4: .4byte 0x000003E9
 	thumb_func_end StopDomeConfetti
 
@@ -3972,7 +3972,7 @@ _0817537C:
 	.align 2, 0
 _0817538C: .4byte gHallOfFameData_085C64B8
 _08175390: .4byte 0x000003E9
-_08175394: .4byte 0x081751F9
+_08175394: .4byte UpdateDomeConfetti
 _08175398:
 	ldrh r0, [r6, #0x1e]
 	cmp r0, #0

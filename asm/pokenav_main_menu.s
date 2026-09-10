@@ -22,7 +22,7 @@ InitPokenavMainMenu: @ 0x081C6E84
 	b _081C6EB6
 	.align 2, 0
 _081C6EAC: .4byte 0x0000082C
-_081C6EB0: .4byte 0x081C6F25
+_081C6EB0: .4byte LoopedTask_InitPokenavMenu
 _081C6EB4:
 	movs r0, #0
 _081C6EB6:
@@ -247,7 +247,7 @@ StartMenuHeaderScrollDown: @ 0x081C7040
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C705C: .4byte 0x081C7095
+_081C705C: .4byte LoopedTask_ScrollMenuHeaderDown
 	thumb_func_end StartMenuHeaderScrollDown
 
 	thumb_func_start StartMenuHeaderScrollUp
@@ -264,7 +264,7 @@ StartMenuHeaderScrollUp: @ 0x081C7060
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C707C: .4byte 0x081C70DD
+_081C707C: .4byte LoopedTask_ScrollMenuHeaderUp
 	thumb_func_end StartMenuHeaderScrollUp
 
 	thumb_func_start MainMenuLoopedTaskIsBusy
@@ -885,7 +885,7 @@ ResumeSpinningPokenavSprite: @ 0x081C74A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C74E4: .4byte 0x081C7475
+_081C74E4: .4byte SpriteCB_SpinningPokenav
 	thumb_func_end ResumeSpinningPokenavSprite
 
 	thumb_func_start InitHoennMapHeaderSprites
@@ -1454,7 +1454,7 @@ MoveLeftHeader: @ 0x081C78F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7920: .4byte 0x081C7925
+_081C7920: .4byte SpriteCB_MoveLeftHeader
 	thumb_func_end MoveLeftHeader
 
 	thumb_func_start SpriteCB_MoveLeftHeader

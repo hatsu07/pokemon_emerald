@@ -57,9 +57,9 @@ _08020974:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802097C: .4byte 0x08085A31
+_0802097C: .4byte CB2_ReturnToField
 _08020980: .4byte 0x030030B4
-_08020984: .4byte 0x0808576D
+_08020984: .4byte CB1_Overworld
 	thumb_func_end QuitBerryCrush
 
 	thumb_func_start StartBerryCrush
@@ -191,8 +191,8 @@ _08020A8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020A98: .4byte 0x08020CA5
-_08020A9C: .4byte 0x08020CBD
+_08020A98: .4byte BerryCrushMainCB
+_08020A9C: .4byte MainTask
 _08020AA0: .4byte 0x030030B4
 	thumb_func_end StartBerryCrush
 
@@ -264,8 +264,8 @@ _08020AC8:
 	.align 2, 0
 _08020B28: .4byte 0x02022944
 _08020B2C: .4byte 0x0203CB48
-_08020B30: .4byte 0x08020CBD
-_08020B34: .4byte 0x08020CA5
+_08020B30: .4byte MainTask
+_08020B34: .4byte BerryCrushMainCB
 	thumb_func_end GetBerryFromBag
 
 	thumb_func_start ChooseBerry
@@ -281,7 +281,7 @@ ChooseBerry: @ 0x08020B38
 	bx r0
 	.align 2, 0
 _08020B50: .4byte 0x02022944
-_08020B54: .4byte 0x08020AA5
+_08020B54: .4byte GetBerryFromBag
 	thumb_func_end ChooseBerry
 
 	thumb_func_start BerryCrush_SetVBlankCB
@@ -292,7 +292,7 @@ BerryCrush_SetVBlankCB: @ 0x08020B58
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020B64: .4byte 0x08020C91
+_08020B64: .4byte BerryCrushVBlankCB
 	thumb_func_end BerryCrush_SetVBlankCB
 
 	thumb_func_start BerryCrush_InitVBlankCB
@@ -1548,7 +1548,7 @@ _08021518:
 	bl StartSpriteAnim
 	b _08021598
 	.align 2, 0
-_08021584: .4byte 0x0802288D
+_08021584: .4byte SpriteCB_Sparkle_Init
 _08021588: .4byte sBerryCrushSparkleCoords
 _0802158C: .4byte sBerryCrushSparkleCoordsYField
 _08021590:
@@ -3137,7 +3137,7 @@ ShowBerryCrushRankings: @ 0x08022230
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08022278: .4byte 0x08021FC1
+_08022278: .4byte Task_ShowRankings
 _0802227C: .4byte 0x03005B60
 _08022280: .4byte 0x03005AF0
 	thumb_func_end ShowBerryCrushRankings
@@ -3908,7 +3908,7 @@ _0802287E:
 	bx r0
 	.align 2, 0
 _08022884: .4byte 0x00007FFF
-_08022888: .4byte 0x080227B1
+_08022888: .4byte SpriteCB_Sparkle_End
 	thumb_func_end BerryCrushSpriteCB_Sparkle
 
 	thumb_func_start SpriteCB_Sparkle_Init
@@ -4005,7 +4005,7 @@ _0802290A:
 	bx r0
 	.align 2, 0
 _08022948: .4byte 0xFFFF8000
-_0802294C: .4byte 0x080227F9
+_0802294C: .4byte BerryCrushSpriteCB_Sparkle
 	thumb_func_end SpriteCB_Sparkle_Init
 
 	thumb_func_start RunOrScheduleCommand
@@ -4453,7 +4453,7 @@ Cmd_GoToBerryPouch: @ 0x08022C68
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08022C7C: .4byte 0x08020B39
+_08022C7C: .4byte ChooseBerry
 	thumb_func_end Cmd_GoToBerryPouch
 
 	thumb_func_start Cmd_WaitForOthersToPickBerries
@@ -4706,7 +4706,7 @@ _08022E50: .4byte 0x00000125
 	bl PlaySE
 	b _08022F14
 	.align 2, 0
-_08022E88: .4byte 0x08021339
+_08022E88: .4byte SpriteCB_DropBerryIntoCrusher
 .LCmd_DropBerriesIntoCrusher_Case3:
 	movs r3, #0x92
 	lsls r3, r3, #1
@@ -4729,7 +4729,7 @@ _08022E88: .4byte 0x08021339
 	bl Rfu_SetLinkStandbyCallback
 	b _08022F14
 	.align 2, 0
-_08022EB8: .4byte 0x08021339
+_08022EB8: .4byte SpriteCB_DropBerryIntoCrusher
 .LCmd_DropBerriesIntoCrusher_Case4:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -6934,7 +6934,7 @@ _08023F64: .4byte 0x00008C9F
 	b _08023FE0
 	.align 2, 0
 _08023FB0: .4byte gText_SavingDontTurnOffPower
-_08023FB4: .4byte 0x081535C5
+_08023FB4: .4byte Task_LinkFullSave
 .LCmd_SaveGame_Case3:
 	ldr r0, _08023FC8
 	bl FuncIsActiveTask
@@ -6943,7 +6943,7 @@ _08023FB4: .4byte 0x081535C5
 	beq _08023FE0
 	b _08023FE6
 	.align 2, 0
-_08023FC8: .4byte 0x081535C5
+_08023FC8: .4byte Task_LinkFullSave
 .LCmd_SaveGame_Case4:
 	movs r0, #0x14
 	movs r1, #1

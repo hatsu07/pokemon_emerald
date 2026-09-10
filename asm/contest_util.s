@@ -453,12 +453,12 @@ CB2_StartShowContestResults: @ 0x080F6318
 	.align 2, 0
 _080F63D8: .4byte 0x02037C74
 _080F63DC: .4byte 0x02039D00
-_080F63E0: .4byte 0x080F64FD
-_080F63E4: .4byte 0x080F6419
+_080F63E0: .4byte Task_ShowContestResults
+_080F63E4: .4byte CB2_ShowContestResults
 _080F63E8: .4byte 0x02022ADC
 _080F63EC: .4byte 0x02022ADE
 _080F63F0: .4byte 0x000080A0
-_080F63F4: .4byte 0x080F70D9
+_080F63F4: .4byte Task_SlideContestResultsBg
 _080F63F8: .4byte 0x02039BCA
 _080F63FC:
 	movs r0, #0xdf
@@ -472,7 +472,7 @@ _080F6404:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6414: .4byte 0x080F643D
+_080F6414: .4byte VBlankCB_ShowContestResults
 	thumb_func_end CB2_StartShowContestResults
 
 	thumb_func_start CB2_ShowContestResults
@@ -740,7 +740,7 @@ _080F667C: .4byte 0x02037C74
 _080F6680: .4byte 0x03005B60
 _080F6684: .4byte 0x02039BCA
 _080F6688: .4byte gText_CommunicationStandby
-_080F668C: .4byte 0x080F66F1
+_080F668C: .4byte Task_WaitForLinkPartnersBeforeResults
 _080F6690:
 	movs r0, #0x24
 	bl IncrementGameStat
@@ -781,7 +781,7 @@ _080F66DC: .4byte 0x02039BC5
 _080F66E0: .4byte 0x02039BCE
 _080F66E4: .4byte 0x02039BFC
 _080F66E8: .4byte 0x02039BFD
-_080F66EC: .4byte 0x080F678D
+_080F66EC: .4byte Task_AnnouncePreliminaryResults
 	thumb_func_end Task_ShowContestResults
 
 	thumb_func_start Task_WaitForLinkPartnersBeforeResults
@@ -809,9 +809,9 @@ _080F6714:
 	bx r0
 	.align 2, 0
 _080F671C: .4byte 0x030031C4
-_080F6720: .4byte 0x080F672D
+_080F6720: .4byte Task_CommunicateMonIdxsForResults
 _080F6724: .4byte 0x03005B60
-_080F6728: .4byte 0x080A8A41
+_080F6728: .4byte TaskDummy
 	thumb_func_end Task_WaitForLinkPartnersBeforeResults
 
 	thumb_func_start Task_CommunicateMonIdxsForResults
@@ -825,8 +825,8 @@ Task_CommunicateMonIdxsForResults: @ 0x080F672C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6740: .4byte 0x080FD1ED
-_080F6744: .4byte 0x080F6749
+_080F6740: .4byte Task_LinkContest_CommunicateMonIdxs
+_080F6744: .4byte Task_WaitForLinkPartnerMonIdxs
 	thumb_func_end Task_CommunicateMonIdxsForResults
 
 	thumb_func_start Task_WaitForLinkPartnerMonIdxs
@@ -859,7 +859,7 @@ _080F6778:
 	.align 2, 0
 _080F6780: .4byte 0x03005B60
 _080F6784: .4byte 0x02039D00
-_080F6788: .4byte 0x080F678D
+_080F6788: .4byte Task_AnnouncePreliminaryResults
 	thumb_func_end Task_WaitForLinkPartnerMonIdxs
 
 	thumb_func_start Task_AnnouncePreliminaryResults
@@ -898,7 +898,7 @@ Task_AnnouncePreliminaryResults: @ 0x080F678C
 	b _080F683E
 	.align 2, 0
 _080F67D4: .4byte 0x03005B60
-_080F67D8: .4byte 0x080F7115
+_080F67D8: .4byte Task_FlashStarsAndHearts
 _080F67DC: .4byte gText_AnnouncingResults
 _080F67E0: .4byte 0x02039D00
 _080F67E4:
@@ -976,7 +976,7 @@ _080F6870:
 	bx r0
 	.align 2, 0
 _080F6878: .4byte 0x02039D00
-_080F687C: .4byte 0x080F6881
+_080F687C: .4byte Task_ShowPreliminaryResults
 	thumb_func_end Task_AnnouncePreliminaryResults
 
 	thumb_func_start Task_ShowPreliminaryResults
@@ -1058,7 +1058,7 @@ _080F690E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6914: .4byte 0x080F6919
+_080F6914: .4byte Task_AnnounceRound2Results
 	thumb_func_end Task_ShowPreliminaryResults
 
 	thumb_func_start Task_AnnounceRound2Results
@@ -1122,7 +1122,7 @@ _080F698E:
 	bx r0
 	.align 2, 0
 _080F6994: .4byte 0x03005B60
-_080F6998: .4byte 0x080F699D
+_080F6998: .4byte Task_ShowRound2Results
 	thumb_func_end Task_AnnounceRound2Results
 
 	thumb_func_start Task_ShowRound2Results
@@ -1203,7 +1203,7 @@ _080F6A28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6A30: .4byte 0x080F6A35
+_080F6A30: .4byte Task_AnnounceWinner
 	thumb_func_end Task_ShowRound2Results
 
 	thumb_func_start Task_AnnounceWinner
@@ -1300,7 +1300,7 @@ _080F6AC4:
 	b _080F6BDC
 	.align 2, 0
 _080F6AEC: .4byte 0x03005B60
-_080F6AF0: .4byte 0x080F7C6D
+_080F6AF0: .4byte Task_DrawFinalStandingNumber
 _080F6AF4: .4byte 0x02039BC0
 .LTask_AnnounceWinner_Case3:
 	ldr r0, _080F6B54
@@ -1353,7 +1353,7 @@ _080F6B48:
 	b _080F6C1C
 	.align 2, 0
 _080F6B54: .4byte 0x02039D00
-_080F6B58: .4byte 0x080F7D4D
+_080F6B58: .4byte Task_StartHighlightWinnersBox
 _080F6B5C: .4byte 0x02039BC0
 .LTask_AnnounceWinner_Case4:
 	lsls r1, r5, #2
@@ -1448,7 +1448,7 @@ _080F6C1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6C24: .4byte 0x080F6C29
+_080F6C24: .4byte Task_ShowWinnerMonBanner
 	thumb_func_end Task_AnnounceWinner
 
 	thumb_func_start Task_ShowWinnerMonBanner
@@ -1618,11 +1618,11 @@ _080F6D16:
 	.align 2, 0
 _080F6D90: .4byte 0x02024640
 _080F6D94: .4byte 0x020205AC
-_080F6D98: .4byte 0x080F7E39
+_080F6D98: .4byte SpriteCB_WinnerMonSlideIn
 _080F6D9C: .4byte 0x02039D00
 _080F6DA0: .4byte 0x08569324
 _080F6DA4: .4byte 0x0856932C
-_080F6DA8: .4byte 0x080F7F01
+_080F6DA8: .4byte Task_CreateConfetti
 _080F6DAC: .4byte 0x03005B60
 .LTask_ShowWinnerMonBanner_Case1:
 	lsls r0, r7, #2
@@ -1710,7 +1710,7 @@ _080F6E10: .4byte 0x02039D00
 	.align 2, 0
 _080F6E50: .4byte 0x020205AC
 _080F6E54: .4byte 0x02039D00
-_080F6E58: .4byte 0x080F7EB1
+_080F6E58: .4byte SpriteCB_WinnerMonSlideOut
 .LTask_ShowWinnerMonBanner_Case4:
 	ldr r0, _080F6E98
 	ldr r0, [r0]
@@ -1774,7 +1774,7 @@ _080F6EC0:
 	bx r0
 	.align 2, 0
 _080F6ED0: .4byte 0x02039D00
-_080F6ED4: .4byte 0x080F6ED9
+_080F6ED4: .4byte Task_SetSeenWinnerMon
 	thumb_func_end Task_ShowWinnerMonBanner
 
 	thumb_func_start Task_SetSeenWinnerMon
@@ -1827,7 +1827,7 @@ _080F6F2C: .4byte 0x03002360
 _080F6F30: .4byte 0x02039BCA
 _080F6F34: .4byte 0x02039AA0
 _080F6F38: .4byte 0x03005B60
-_080F6F3C: .4byte 0x080F6F41
+_080F6F3C: .4byte Task_TryDisconnectLinkPartners
 	thumb_func_end Task_SetSeenWinnerMon
 
 	thumb_func_start Task_TryDisconnectLinkPartners
@@ -1860,7 +1860,7 @@ Task_TryDisconnectLinkPartners: @ 0x080F6F40
 _080F6F74: .4byte 0x02039BCA
 _080F6F78: .4byte 0x03005B60
 _080F6F7C: .4byte gText_CommunicationStandby
-_080F6F80: .4byte 0x080F6FA1
+_080F6F80: .4byte Task_WaitForLinkPartnersDisconnect
 _080F6F84:
 	ldr r0, _080F6F98
 	lsls r1, r2, #2
@@ -1875,7 +1875,7 @@ _080F6F92:
 	bx r0
 	.align 2, 0
 _080F6F98: .4byte 0x03005B60
-_080F6F9C: .4byte 0x080F6FE9
+_080F6F9C: .4byte Task_TrySetContestInterviewData
 	thumb_func_end Task_TryDisconnectLinkPartners
 
 	thumb_func_start Task_WaitForLinkPartnersDisconnect
@@ -1911,7 +1911,7 @@ _080F6FD0:
 _080F6FD8: .4byte 0x030031C4
 _080F6FDC: .4byte 0x02039BCA
 _080F6FE0: .4byte 0x03005B60
-_080F6FE4: .4byte 0x080F6FE9
+_080F6FE4: .4byte Task_TrySetContestInterviewData
 	thumb_func_end Task_WaitForLinkPartnersDisconnect
 
 	thumb_func_start Task_TrySetContestInterviewData
@@ -1956,7 +1956,7 @@ _080F7030: .4byte 0x02039BCA
 _080F7034: .4byte 0x02039BC0
 _080F7038: .4byte 0x02039BC5
 _080F703C: .4byte 0x03005B60
-_080F7040: .4byte 0x080F7045
+_080F7040: .4byte Task_EndShowContestResults
 	thumb_func_end Task_TrySetContestInterviewData
 
 	thumb_func_start Task_EndShowContestResults
@@ -2024,7 +2024,7 @@ _080F70CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F70D4: .4byte 0x08085B35
+_080F70D4: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end Task_EndShowContestResults
 
 	thumb_func_start Task_SlideContestResultsBg
@@ -2860,7 +2860,7 @@ StartTextBoxSlideIn: @ 0x080F7708
 	.align 2, 0
 _080F7754: .4byte 0x02039D00
 _080F7758: .4byte 0x020205AC
-_080F775C: .4byte 0x080F77D5
+_080F775C: .4byte SpriteCB_TextBoxSlideIn
 	thumb_func_end StartTextBoxSlideIn
 
 	thumb_func_start StartTextBoxSlideOut
@@ -2899,7 +2899,7 @@ StartTextBoxSlideOut: @ 0x080F7760
 	.align 2, 0
 _080F77A0: .4byte 0x02039D00
 _080F77A4: .4byte 0x020205AC
-_080F77A8: .4byte 0x080F7881
+_080F77A8: .4byte SpriteCB_TextBoxSlideOut
 	thumb_func_end StartTextBoxSlideOut
 
 	thumb_func_start EndTextBoxSlideOut
@@ -2985,7 +2985,7 @@ _080F7838:
 	bx r0
 	.align 2, 0
 _080F7840: .4byte 0x020205AC
-_080F7844: .4byte 0x080F7849
+_080F7844: .4byte SpriteCB_EndTextBoxSlideIn
 	thumb_func_end SpriteCB_TextBoxSlideIn
 
 	thumb_func_start SpriteCB_EndTextBoxSlideIn
@@ -3706,7 +3706,7 @@ _080F7D6E:
 _080F7DBC: .4byte 0x02039BC0
 _080F7DC0: .4byte 0x02039D00
 _080F7DC4: .4byte 0x03005B60
-_080F7DC8: .4byte 0x080F7DCD
+_080F7DC8: .4byte Task_HighlightWinnersBox
 	thumb_func_end Task_StartHighlightWinnersBox
 
 	thumb_func_start Task_HighlightWinnersBox
@@ -4084,7 +4084,7 @@ BounceMonIconInBox: @ 0x080F8070
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F80A8: .4byte 0x080F80B5
+_080F80A8: .4byte Task_BounceMonIconInBox
 _080F80AC: .4byte 0x03005B60
 _080F80B0: .4byte 0x02039AA0
 	thumb_func_end BounceMonIconInBox
@@ -4504,7 +4504,7 @@ _080F83BE:
 	.align 2, 0
 _080F83D4: .4byte 0x02039D00
 _080F83D8: .4byte 0x000060B3
-_080F83DC: .4byte 0x080F8539
+_080F83DC: .4byte Task_UpdateContestResultBar
 _080F83E0: .4byte 0x0000FFFF
 _080F83E4: .4byte 0x00007FFF
 _080F83E8: .4byte 0x03005B60
@@ -4595,7 +4595,7 @@ _080F846A:
 	.align 2, 0
 _080F8494: .4byte 0x02039D00
 _080F8498: .4byte 0x000060A3
-_080F849C: .4byte 0x080F8539
+_080F849C: .4byte Task_UpdateContestResultBar
 _080F84A0: .4byte 0x0000FFFF
 _080F84A4: .4byte 0x00007FFF
 _080F84A8: .4byte 0x03005B60
@@ -5590,7 +5590,7 @@ CB2_SetStartContestCallback: @ 0x080F8C54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8C60: .4byte 0x080D7351
+_080F8C60: .4byte CB2_StartContest
 	thumb_func_end CB2_SetStartContestCallback
 
 	thumb_func_start Task_StartContest
@@ -5613,7 +5613,7 @@ _080F8C82:
 	bx r0
 	.align 2, 0
 _080F8C88: .4byte 0x02037C74
-_080F8C8C: .4byte 0x080F8C55
+_080F8C8C: .4byte CB2_SetStartContestCallback
 	thumb_func_end Task_StartContest
 
 	thumb_func_start StartContest
@@ -5635,7 +5635,7 @@ StartContest: @ 0x080F8C90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8CB8: .4byte 0x080F8C65
+_080F8CB8: .4byte Task_StartContest
 	thumb_func_end StartContest
 
 	thumb_func_start BufferContestantMonSpecies
@@ -5675,7 +5675,7 @@ _080F8CFA:
 	bx r0
 	.align 2, 0
 _080F8D00: .4byte 0x02037C74
-_080F8D04: .4byte 0x080F6319
+_080F8D04: .4byte CB2_StartShowContestResults
 	thumb_func_end Task_StartShowContestResults
 
 	thumb_func_start ShowContestResults
@@ -5697,7 +5697,7 @@ ShowContestResults: @ 0x080F8D08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8D30: .4byte 0x080F8CDD
+_080F8D30: .4byte Task_StartShowContestResults
 	thumb_func_end ShowContestResults
 
 	thumb_func_start GetContestPlayerId
@@ -5740,8 +5740,8 @@ ContestLinkTransfer: @ 0x080F8D48
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8D80: .4byte 0x080FCDF1
-_080F8D84: .4byte 0x080F8D8D
+_080F8D80: .4byte Task_LinkContest_Init
+_080F8D84: .4byte Task_StartCommunication
 _080F8D88: .4byte 0x03005B60
 	thumb_func_end ContestLinkTransfer
 
@@ -5767,8 +5767,8 @@ Task_StartCommunication: @ 0x080F8D8C
 	.align 2, 0
 _080F8DB4: .4byte 0x02039BCA
 _080F8DB8: .4byte 0x02039BC4
-_080F8DBC: .4byte 0x080FCF2D
-_080F8DC0: .4byte 0x080F8DED
+_080F8DBC: .4byte Task_LinkContest_CommunicateMonsRS
+_080F8DC0: .4byte Task_StartCommunicateRngRS
 _080F8DC4:
 	ldr r0, _080F8DE0
 	ldrb r0, [r0]
@@ -5787,7 +5787,7 @@ _080F8DDA:
 	.align 2, 0
 _080F8DE0: .4byte 0x02039BC4
 _080F8DE4: .4byte 0x03005B60
-_080F8DE8: .4byte 0x081D9691
+_080F8DE8: .4byte Task_LinkContest_StartCommunicationEm
 	thumb_func_end Task_StartCommunication
 
 	thumb_func_start Task_StartCommunicateRngRS
@@ -5801,8 +5801,8 @@ Task_StartCommunicateRngRS: @ 0x080F8DEC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8E00: .4byte 0x080FD059
-_080F8E04: .4byte 0x080F8E09
+_080F8E00: .4byte Task_LinkContest_CommunicateRngRS
+_080F8E04: .4byte Task_StartCommunicateLeaderIdsRS
 	thumb_func_end Task_StartCommunicateRngRS
 
 	thumb_func_start Task_StartCommunicateLeaderIdsRS
@@ -5816,8 +5816,8 @@ Task_StartCommunicateLeaderIdsRS: @ 0x080F8E08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8E1C: .4byte 0x080FD69D
-_080F8E20: .4byte 0x080F8E25
+_080F8E1C: .4byte Task_LinkContest_CommunicateLeaderIdsRS
+_080F8E20: .4byte Task_StartCommunicateCategoryRS
 	thumb_func_end Task_StartCommunicateLeaderIdsRS
 
 	thumb_func_start Task_StartCommunicateCategoryRS
@@ -5831,8 +5831,8 @@ Task_StartCommunicateCategoryRS: @ 0x080F8E24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8E38: .4byte 0x080FD0E9
-_080F8E3C: .4byte 0x080F8E41
+_080F8E38: .4byte Task_LinkContest_CommunicateCategoryRS
+_080F8E3C: .4byte Task_LinkContest_SetUpContestRS
 	thumb_func_end Task_StartCommunicateCategoryRS
 
 	thumb_func_start Task_LinkContest_SetUpContestRS
@@ -5958,8 +5958,8 @@ _080F8EFC:
 _080F8F28: .4byte 0x03005B68
 _080F8F2C: .4byte 0x02039BCB
 _080F8F30: .4byte 0x02039BCC
-_080F8F34: .4byte 0x080FD795
-_080F8F38: .4byte 0x080F8F3D
+_080F8F34: .4byte Task_LinkContest_CommunicateRound1Points
+_080F8F38: .4byte Task_LinkContest_CalculateTurnOrderRS
 	thumb_func_end Task_LinkContest_SetUpContestRS
 
 	thumb_func_start Task_LinkContest_CalculateTurnOrderRS
@@ -5978,8 +5978,8 @@ Task_LinkContest_CalculateTurnOrderRS: @ 0x080F8F3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8F5C: .4byte 0x080FD825
-_080F8F60: .4byte 0x080F8F99
+_080F8F5C: .4byte Task_LinkContest_CommunicateRngJP
+_080F8F60: .4byte Task_LinkContest_FinalizeConnection
 	thumb_func_end Task_LinkContest_CalculateTurnOrderRS
 
 	thumb_func_start LinkContest_GetLeaderIndex
@@ -6039,7 +6039,7 @@ Task_LinkContest_FinalizeConnection: @ 0x080F8F98
 	.align 2, 0
 _080F8FC0: .4byte 0x02037280
 _080F8FC4: .4byte 0x03005B60
-_080F8FC8: .4byte 0x080F901D
+_080F8FC8: .4byte Task_LinkContest_Disconnect
 _080F8FCC:
 	ldr r0, _080F9014
 	adds r4, r0, #2
@@ -6097,7 +6097,7 @@ Task_LinkContest_Disconnect: @ 0x080F901C
 	bx r0
 	.align 2, 0
 _080F903C: .4byte 0x03005B60
-_080F9040: .4byte 0x080F9045
+_080F9040: .4byte Task_LinkContest_WaitDisconnect
 	thumb_func_end Task_LinkContest_Disconnect
 
 	thumb_func_start Task_LinkContest_WaitDisconnect

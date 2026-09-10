@@ -54,7 +54,7 @@ _08115FCA:
 	bx r0
 	.align 2, 0
 _08115FE0: .4byte 0x020380BE
-_08115FE4: .4byte 0x08115FE9
+_08115FE4: .4byte AnimConfusionDuckStep
 	thumb_func_end AnimConfusionDuck
 
 	thumb_func_start AnimConfusionDuckStep
@@ -141,7 +141,7 @@ AnimSimplePaletteBlend: @ 0x0811604C
 	bx r0
 	.align 2, 0
 _08116084: .4byte 0x020380BE
-_08116088: .4byte 0x081160D5
+_08116088: .4byte AnimSimplePaletteBlendStep
 	thumb_func_end AnimSimplePaletteBlend
 
 	thumb_func_start UnpackSelectedBattleAnimPalettes
@@ -241,7 +241,7 @@ AnimComplexPaletteBlend: @ 0x081160F4
 	bx r0
 	.align 2, 0
 _08116140: .4byte 0x020380BE
-_08116144: .4byte 0x08116149
+_08116144: .4byte AnimComplexPaletteBlend_Step1
 	thumb_func_end AnimComplexPaletteBlend
 
 	thumb_func_start AnimComplexPaletteBlend_Step1
@@ -272,7 +272,7 @@ _0811615C:
 	b _081161CC
 	.align 2, 0
 _08116178: .4byte 0x02037C74
-_0811617C: .4byte 0x081161D5
+_0811617C: .4byte AnimComplexPaletteBlend_Step2
 _08116180:
 	movs r2, #0x3c
 	ldrsh r0, [r4, r2]
@@ -380,8 +380,8 @@ AnimCirclingSparkle: @ 0x08116204
 	bx r0
 	.align 2, 0
 _08116248: .4byte 0x020380BE
-_0811624C: .4byte 0x080A6015
-_08116250: .4byte 0x080A5C15
+_0811624C: .4byte DestroySpriteAndMatrix
+_08116250: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimCirclingSparkle
 
 	thumb_func_start AnimTask_BlendColorCycle
@@ -421,7 +421,7 @@ AnimTask_BlendColorCycle: @ 0x08116254
 	.align 2, 0
 _08116298: .4byte 0x03005B60
 _0811629C: .4byte 0x020380BE
-_081162A0: .4byte 0x081162F5
+_081162A0: .4byte AnimTask_BlendColorCycleLoop
 	thumb_func_end AnimTask_BlendColorCycle
 
 	thumb_func_start BlendColorCycle
@@ -616,7 +616,7 @@ _08116404: .4byte 0x020380BE
 _08116408: .4byte 0x02023D10
 _0811640C: .4byte 0x020380D6
 _08116410: .4byte 0x020380D7
-_08116414: .4byte 0x08116469
+_08116414: .4byte AnimTask_BlendColorCycleExcludeLoop
 	thumb_func_end AnimTask_BlendColorCycleExclude
 
 	thumb_func_start BlendColorCycleExclude
@@ -756,7 +756,7 @@ AnimTask_BlendColorCycleByTag: @ 0x081164D0
 	.align 2, 0
 _08116514: .4byte 0x03005B60
 _08116518: .4byte 0x020380BE
-_0811651C: .4byte 0x0811657D
+_0811651C: .4byte AnimTask_BlendColorCycleByTagLoop
 	thumb_func_end AnimTask_BlendColorCycleByTag
 
 	thumb_func_start BlendColorCycleByTag
@@ -915,7 +915,7 @@ AnimTask_FlashAnimTagWithColor: @ 0x081165E4
 	.align 2, 0
 _08116644: .4byte 0x03005B60
 _08116648: .4byte 0x020380BE
-_0811664C: .4byte 0x08116651
+_0811664C: .4byte AnimTask_FlashAnimTagWithColor_Step1
 	thumb_func_end AnimTask_FlashAnimTagWithColor
 
 	thumb_func_start AnimTask_FlashAnimTagWithColor_Step1
@@ -955,7 +955,7 @@ _08116678:
 	b _081166FC
 	.align 2, 0
 _08116694: .4byte 0x02037C74
-_08116698: .4byte 0x08116709
+_08116698: .4byte AnimTask_FlashAnimTagWithColor_Step2
 _0811669C:
 	ldrh r0, [r4, #0x16]
 	bl IndexOfSpritePaletteTag
@@ -1343,7 +1343,7 @@ _08116980:
 	.align 2, 0
 _0811698C: .4byte 0x02021B3A
 _08116990: .4byte 0x020380BE
-_08116994: .4byte 0x08116999
+_08116994: .4byte AnimShakeMonOrBattlePlatforms_Step
 	thumb_func_end AnimShakeMonOrBattlePlatforms
 
 	thumb_func_start AnimShakeMonOrBattlePlatforms_Step
@@ -1680,8 +1680,8 @@ _08116C04:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116C18: .4byte 0x080A6085
-_08116C1C: .4byte 0x080A34C5
+_08116C18: .4byte RunStoredCallbackWhenAffineAnimEnds
+_08116C1C: .4byte DestroyAnimSprite
 	thumb_func_end AnimHitSplatBasic
 
 	thumb_func_start AnimHitSplatPersistent
@@ -1719,8 +1719,8 @@ _08116C4C:
 	bx r0
 	.align 2, 0
 _08116C64: .4byte 0x020380BE
-_08116C68: .4byte 0x080A6085
-_08116C6C: .4byte 0x0810EB19
+_08116C68: .4byte RunStoredCallbackWhenAffineAnimEnds
+_08116C6C: .4byte DestroyAnimSpriteAfterTimer
 	thumb_func_end AnimHitSplatPersistent
 
 	thumb_func_start AnimHitSplatHandleInvert
@@ -1817,8 +1817,8 @@ _08116CEC:
 	.align 2, 0
 _08116D30: .4byte 0x0000FFE8
 _08116D34: .4byte 0x0000FFF4
-_08116D38: .4byte 0x080A6015
-_08116D3C: .4byte 0x080A6085
+_08116D38: .4byte DestroySpriteAndMatrix
+_08116D3C: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimHitSplatRandom
 
 	thumb_func_start AnimHitSplatOnMonEdge
@@ -1870,8 +1870,8 @@ AnimHitSplatOnMonEdge: @ 0x08116D40
 	.align 2, 0
 _08116DA0: .4byte 0x020380BE
 _08116DA4: .4byte 0x020205AC
-_08116DA8: .4byte 0x080A6015
-_08116DAC: .4byte 0x080A6085
+_08116DA8: .4byte DestroySpriteAndMatrix
+_08116DAC: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimHitSplatOnMonEdge
 
 	thumb_func_start AnimCrossImpact
@@ -1907,8 +1907,8 @@ _08116DD4:
 	bx r0
 	.align 2, 0
 _08116DEC: .4byte 0x020380BE
-_08116DF0: .4byte 0x080A34C5
-_08116DF4: .4byte 0x080A5D79
+_08116DF0: .4byte DestroyAnimSprite
+_08116DF4: .4byte WaitAnimForDuration
 	thumb_func_end AnimCrossImpact
 
 	thumb_func_start AnimFlashingHitSplat

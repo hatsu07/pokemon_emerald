@@ -2069,7 +2069,7 @@ _0828E654:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E678: .4byte 0x0828D669
+_0828E678: .4byte SoundMainRAM
 _0828E67C: .4byte 0x03001B50
 _0828E680: .4byte 0x04000200
 _0828E684: .4byte 0x03006120
@@ -2545,18 +2545,18 @@ _0828E9F0: .4byte 0x04000063
 _0828E9F4: .4byte 0x03007FF0
 _0828E9F8: .4byte 0x68736D53
 _0828E9FC: .4byte 0x030071C0
-_0828EA00: .4byte 0x0828F8F1
-_0828EA04: .4byte 0x0828E52D
-_0828EA08: .4byte 0x0828E541
-_0828EA0C: .4byte 0x0828FA49
-_0828EA10: .4byte 0x0828E4C5
-_0828EA14: .4byte 0x0828EB5D
-_0828EA18: .4byte 0x0828E24D
-_0828EA1C: .4byte 0x0828EF41
-_0828EA20: .4byte 0x0828F009
-_0828EA24: .4byte 0x0828F231
-_0828EA28: .4byte 0x0828F165
-_0828EA2C: .4byte 0x0828F0BD
+_0828EA00: .4byte ply_memacc
+_0828EA04: .4byte ply_lfos
+_0828EA08: .4byte ply_mod
+_0828EA0C: .4byte ply_xcmd
+_0828EA10: .4byte ply_endtie
+_0828EA14: .4byte SampleFreqSet
+_0828EA18: .4byte TrackStop
+_0828EA1C: .4byte FadeOutBody
+_0828EA20: .4byte TrkVolPitSet
+_0828EA24: .4byte CgbSound
+_0828EA28: .4byte CgbOscOff
+_0828EA2C: .4byte MidiKeyToCgbFreq
 _0828EA30: .4byte 0x00000000
 _0828EA34: .4byte 0x05000040
 	thumb_func_end MPlayExtender
@@ -2697,8 +2697,8 @@ _0828EB3C: .4byte 0x040000A0
 _0828EB40: .4byte 0x040000A4
 _0828EB44: .4byte 0x03007FF0
 _0828EB48: .4byte 0x050003EC
-_0828EB4C: .4byte 0x0828E2C1
-_0828EB50: .4byte 0x0828FBF9
+_0828EB4C: .4byte ply_note
+_0828EB50: .4byte DummyFunc
 _0828EB54: .4byte 0x030071C0
 _0828EB58: .4byte 0x68736D53
 	thumb_func_end SoundInit
@@ -3063,7 +3063,7 @@ _0828EE08:
 	.align 2, 0
 _0828EE10: .4byte 0x03007FF0
 _0828EE14: .4byte 0x68736D53
-_0828EE18: .4byte 0x0828DFE5
+_0828EE18: .4byte MPlayMain
 	thumb_func_end MPlayOpen
 
 	thumb_func_start MPlayStart

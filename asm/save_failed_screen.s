@@ -65,7 +65,7 @@ DoSaveFailedScreen: @ 0x08178E48
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178E70: .4byte 0x08178E95
+_08178E70: .4byte CB2_SaveFailedScreen
 _08178E74: .4byte 0x0203B9C8
 _08178E78: .4byte 0x0203B9CA
 _08178E7C: .4byte 0x0203B9DA
@@ -346,8 +346,8 @@ _0817912A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08179138: .4byte 0x08179141
-_0817913C: .4byte 0x0817930D
+_08179138: .4byte CB2_WipeSave
+_0817913C: .4byte VBlankCB_UpdateClockGraphics
 	thumb_func_end CB2_SaveFailedScreen
 
 	thumb_func_start CB2_WipeSave
@@ -449,7 +449,7 @@ _08179200:
 	.align 2, 0
 _0817921C: .4byte 0x0203B9DA
 _08179220: .4byte gSaveFailedScreenData_085CBDB2
-_08179224: .4byte 0x08179249
+_08179224: .4byte CB2_GameplayCannotBeContinued
 _08179228:
 	ldr r0, _08179240
 	movs r1, #1
@@ -464,7 +464,7 @@ _08179238:
 	bx r0
 	.align 2, 0
 _08179240: .4byte gSaveFailedScreenData_085CBE90
-_08179244: .4byte 0x08179299
+_08179244: .4byte CB2_FadeAndReturnToTitleScreen
 	thumb_func_end CB2_WipeSave
 
 	thumb_func_start CB2_GameplayCannotBeContinued
@@ -500,7 +500,7 @@ _08179284: .4byte 0x03002360
 _08179288: .4byte 0x0203B9DA
 _0817928C: .4byte gSaveFailedScreenData_085CBDF7
 _08179290: .4byte VBlankCB_SaveFailedScreen + 1
-_08179294: .4byte 0x08179299
+_08179294: .4byte CB2_FadeAndReturnToTitleScreen
 	thumb_func_end CB2_GameplayCannotBeContinued
 
 	thumb_func_start CB2_FadeAndReturnToTitleScreen
@@ -534,7 +534,7 @@ _081792C8:
 _081792D0: .4byte 0x0203B9CA
 _081792D4: .4byte 0x03002360
 _081792D8: .4byte VBlankCB_SaveFailedScreen + 1
-_081792DC: .4byte 0x081792E1
+_081792DC: .4byte CB2_ReturnToTitleScreen
 	thumb_func_end CB2_FadeAndReturnToTitleScreen
 
 	thumb_func_start CB2_ReturnToTitleScreen

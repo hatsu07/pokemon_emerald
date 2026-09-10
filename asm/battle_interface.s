@@ -388,7 +388,7 @@ _08071FEC: .4byte sHealthboxOpponentSpriteTemplates
 _08071FF0: .4byte 0x020205AC
 _08071FF4: .4byte 0x000003FF
 _08071FF8: .4byte 0xFFFFFC00
-_08071FFC: .4byte 0x08072335
+_08071FFC: .4byte SpriteCB_HealthBoxOther
 _08072000:
 	mov r0, sl
 	bl GetBattlerSide
@@ -462,7 +462,7 @@ _08072090: .4byte sHealthboxPlayerSpriteTemplates
 _08072094: .4byte 0x020205AC
 _08072098: .4byte 0x000003FF
 _0807209C: .4byte 0xFFFFFC00
-_080720A0: .4byte 0x08072335
+_080720A0: .4byte SpriteCB_HealthBoxOther
 _080720A4:
 	mov r0, sl
 	bl GetBattlerPosition
@@ -626,7 +626,7 @@ _080721EC: .4byte sHealthboxOpponentSpriteTemplates
 _080721F0: .4byte 0x020205AC
 _080721F4: .4byte 0x000003FF
 _080721F8: .4byte 0xFFFFFC00
-_080721FC: .4byte 0x08072335
+_080721FC: .4byte SpriteCB_HealthBoxOther
 _08072200: .4byte 0x02023D1A
 _08072204: .4byte sHealthbarSpriteTemplates
 _08072208: .4byte sHealthBar_SubspriteTables
@@ -708,7 +708,7 @@ _080722A0: .4byte sHealthboxSafariSpriteTemplate
 _080722A4: .4byte 0x020205AC
 _080722A8: .4byte 0x000003FF
 _080722AC: .4byte 0xFFFFFC00
-_080722B0: .4byte 0x08072335
+_080722B0: .4byte SpriteCB_HealthBoxOther
 	thumb_func_end CreateSafariPlayerHealthboxSprites
 
 	thumb_func_start GetHealthboxElementGfxPtr
@@ -2487,7 +2487,7 @@ _080730B0: .4byte 0x020205AC
 _080730B4: .4byte sStatusSummaryBallsSpriteTemplates
 _080730B8: .4byte 0xFFFC0000
 _080730BC: .4byte 0x020205C8
-_080730C0: .4byte 0x08073AC5
+_080730C0: .4byte SpriteCB_StatusSummaryBallsOnSwitchout
 _080730C4:
 	ldrb r0, [r7]
 	lsls r2, r0, #4
@@ -3054,7 +3054,7 @@ _08073506:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08073520: .4byte 0x080A8A41
+_08073520: .4byte TaskDummy
 _08073524: .4byte 0x03005B60
 _08073528: .4byte 0x02024174
 	thumb_func_end CreatePartyStatusSummarySprites
@@ -3200,7 +3200,7 @@ _080735E4:
 	.align 2, 0
 _0807363C: .4byte 0x03005B60
 _08073640: .4byte 0x020205AC
-_08073644: .4byte 0x08073A55
+_08073644: .4byte SpriteCB_StatusSummaryBalls_Exit
 _08073648:
 	ldrb r1, [r4]
 	lsls r0, r1, #4
@@ -3264,12 +3264,12 @@ _0807367E:
 	str r1, [r0]
 	b _080736EA
 	.align 2, 0
-_080736C4: .4byte 0x08073A55
+_080736C4: .4byte SpriteCB_StatusSummaryBalls_Exit
 _080736C8: .4byte 0x020205AC
-_080736CC: .4byte 0x0807398D
+_080736CC: .4byte SpriteCB_StatusSummaryBar_Exit
 _080736D0: .4byte sStatusSummaryBar_SubspriteTable_Exit
 _080736D4: .4byte 0x03005B60
-_080736D8: .4byte 0x08073705
+_080736D8: .4byte Task_HidePartyStatusSummary_BattleStart_1
 _080736DC:
 	ldr r0, _080736FC
 	ldr r1, [sp, #0xc]
@@ -3289,7 +3289,7 @@ _080736EA:
 	bx r0
 	.align 2, 0
 _080736FC: .4byte 0x03005B60
-_08073700: .4byte 0x08073895
+_08073700: .4byte Task_HidePartyStatusSummary_DuringBattle
 	thumb_func_end Task_HidePartyStatusSummary
 
 	thumb_func_start Task_HidePartyStatusSummary_BattleStart_1
@@ -3338,7 +3338,7 @@ _08073750:
 	bx r0
 	.align 2, 0
 _08073758: .4byte 0x03005B60
-_0807375C: .4byte 0x08073761
+_0807375C: .4byte Task_HidePartyStatusSummary_BattleStart_2
 	thumb_func_end Task_HidePartyStatusSummary_BattleStart_1
 
 	thumb_func_start Task_HidePartyStatusSummary_BattleStart_2

@@ -95,8 +95,8 @@ _08110C14:
 	.align 2, 0
 _08110C78: .4byte 0x020380D7
 _08110C7C: .4byte 0x020380BE
-_08110C80: .4byte 0x080A67B5
-_08110C84: .4byte 0x080A34C5
+_08110C80: .4byte InitAndRunAnimFastLinearTranslation
+_08110C84: .4byte DestroyAnimSprite
 	thumb_func_end AnimMegahornHorn
 
 	thumb_func_start AnimLeechLifeNeedle
@@ -175,8 +175,8 @@ _08110CC8:
 	.align 2, 0
 _08110D24: .4byte 0x020380D7
 _08110D28: .4byte 0x020380BE
-_08110D2C: .4byte 0x080A67B5
-_08110D30: .4byte 0x080A34C5
+_08110D2C: .4byte InitAndRunAnimFastLinearTranslation
+_08110D30: .4byte DestroyAnimSprite
 	thumb_func_end AnimLeechLifeNeedle
 
 	thumb_func_start AnimTranslateWebThread
@@ -249,7 +249,7 @@ _08110DAA:
 	.align 2, 0
 _08110DC0: .4byte 0x020380D7
 _08110DC4: .4byte 0x020380BE
-_08110DC8: .4byte 0x08110DCD
+_08110DC8: .4byte AnimTranslateWebThread_Step
 	thumb_func_end AnimTranslateWebThread
 
 	thumb_func_start AnimTranslateWebThread_Step
@@ -341,7 +341,7 @@ _08110E68:
 	.align 2, 0
 _08110E74: .4byte 0x020380BE
 _08110E78: .4byte 0x020380D7
-_08110E7C: .4byte 0x08110E81
+_08110E7C: .4byte AnimStringWrap_Step
 	thumb_func_end AnimStringWrap
 
 	thumb_func_start AnimStringWrap_Step
@@ -406,7 +406,7 @@ AnimSpiderWeb: @ 0x08110ECC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110EF0: .4byte 0x08110EF5
+_08110EF0: .4byte AnimSpiderWeb_Step
 	thumb_func_end AnimSpiderWeb
 
 	thumb_func_start AnimSpiderWeb_Step
@@ -457,7 +457,7 @@ _08110F46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110F4C: .4byte 0x08110F51
+_08110F4C: .4byte AnimSpiderWeb_End
 	thumb_func_end AnimSpiderWeb_Step
 
 	thumb_func_start AnimSpiderWeb_End
@@ -614,8 +614,8 @@ _08111002:
 _0811108C: .4byte 0x020380D6
 _08111090: .4byte 0x020380BE
 _08111094: .4byte 0x020380D7
-_08111098: .4byte 0x080A67B5
-_0811109C: .4byte 0x080A34C5
+_08111098: .4byte InitAndRunAnimFastLinearTranslation
+_0811109C: .4byte DestroyAnimSprite
 	thumb_func_end AnimTranslateStinger
 
 	thumb_func_start AnimMissileArc
@@ -674,7 +674,7 @@ _081110C0:
 _0811110C: .4byte 0x020380D6
 _08111110: .4byte 0x020380BE
 _08111114: .4byte 0x020380D7
-_08111118: .4byte 0x0811111D
+_08111118: .4byte AnimMissileArcStep
 	thumb_func_end AnimMissileArc
 
 	thumb_func_start AnimMissileArcStep
@@ -820,7 +820,7 @@ _08111202:
 	bx r0
 	.align 2, 0
 _08111234: .4byte 0x020380D7
-_08111238: .4byte 0x080A6015
-_0811123C: .4byte 0x080A6085
+_08111238: .4byte DestroySpriteAndMatrix
+_0811123C: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimTailGlowOrb
 

@@ -204,7 +204,7 @@ _081D14B0: .4byte 0x03006050
 _081D14B4: .4byte 0x0203CC14
 _081D14B8: .4byte 0x03005AEC
 _081D14BC: .4byte 0x00002CB8
-_081D14C0: .4byte 0x081D14C5
+_081D14C0: .4byte MailboxMenu_MoveCursorFunc
 	thumb_func_end MailboxMenu_CreateList
 
 	thumb_func_start MailboxMenu_MoveCursorFunc
@@ -2935,7 +2935,7 @@ _081D293C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2940: .4byte 0x081D2905
+_081D2940: .4byte SpriteCB_ConditionSparkle_DoNextAfterDelay
 	thumb_func_end SpriteCB_ConditionSparkle_WaitForAllAnim
 
 	thumb_func_start SetConditionSparklePosition
@@ -3038,7 +3038,7 @@ _081D29F4:
 	str r0, [r1, #0x1c]
 	b _081D2A20
 	.align 2, 0
-_081D29FC: .4byte 0x081D2B95
+_081D29FC: .4byte SpriteCB_ConditionSparkle
 _081D2A00:
 	ldr r0, [r4]
 	bl SetConditionSparklePosition
@@ -3066,7 +3066,7 @@ _081D2A20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2A34: .4byte 0x081D2925
+_081D2A34: .4byte SpriteCB_ConditionSparkle_WaitForAllAnim
 	thumb_func_end InitConditionSparkles
 
 	thumb_func_start SetNextConditionSparkle
@@ -3116,7 +3116,7 @@ _081D2A84:
 	bx r0
 	.align 2, 0
 _081D2A8C: .4byte 0x020205AC
-_081D2A90: .4byte 0x081D2B95
+_081D2A90: .4byte SpriteCB_ConditionSparkle
 	thumb_func_end SetNextConditionSparkle
 
 	thumb_func_start ResetConditionSparkleSprites
@@ -3315,12 +3315,12 @@ _081D2BC2:
 	ldr r0, _081D2BFC
 	b _081D2C0A
 	.align 2, 0
-_081D2BFC: .4byte 0x081D2925
+_081D2BFC: .4byte SpriteCB_ConditionSparkle_WaitForAllAnim
 _081D2C00:
 	ldr r0, _081D2C04
 	b _081D2C0A
 	.align 2, 0
-_081D2C04: .4byte 0x081D2905
+_081D2C04: .4byte SpriteCB_ConditionSparkle_DoNextAfterDelay
 _081D2C08:
 	ldr r0, _081D2C14
 _081D2C0A:

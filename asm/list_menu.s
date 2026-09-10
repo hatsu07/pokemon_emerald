@@ -732,7 +732,7 @@ _081AE644:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AE67C: .4byte 0x081AE131
+_081AE67C: .4byte Task_RedArrowCursor
 _081AE680: .4byte 0x03005B68
 _081AE684: .4byte 0x03006040
 _081AE688: .4byte 0xFFFC0FFF
@@ -2186,7 +2186,7 @@ _081AF154:
 	bx r1
 	.align 2, 0
 _081AF164: .4byte sRedInterface_Pal
-_081AF168: .4byte 0x081AF1DD
+_081AF168: .4byte Task_ScrollIndicatorArrowPair
 _081AF16C: .4byte 0x03005B68
 _081AF170: .4byte 0x0000FFFF
 _081AF174: .4byte 0x020205AC
@@ -2844,7 +2844,7 @@ _081AF646:
 	bx r1
 	.align 2, 0
 _081AF654: .4byte sRedInterface_Pal
-_081AF658: .4byte 0x081AF3BD
+_081AF658: .4byte Task_RedOutlineCursor
 _081AF65C: .4byte 0x03005B68
 _081AF660: .4byte gDummySpriteTemplate
 _081AF664: .4byte 0x020205AC
@@ -3080,7 +3080,7 @@ _081AF81E:
 	bx r1
 	.align 2, 0
 _081AF828: .4byte sRedInterface_Pal
-_081AF82C: .4byte 0x081AF735
+_081AF82C: .4byte ListMenuDummyTask
 _081AF830: .4byte 0x03005B68
 _081AF834: .4byte sSpriteTemplate_RedArrowCursor
 _081AF838: .4byte 0x020205AC

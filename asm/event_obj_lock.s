@@ -52,7 +52,7 @@ IsFreezePlayerFinished: @ 0x08097D4C
 	movs r0, #1
 	b _08097D6A
 	.align 2, 0
-_08097D64: .4byte 0x08097D2D
+_08097D64: .4byte Task_FreezePlayer
 _08097D68:
 	movs r0, #0
 _08097D6A:
@@ -71,7 +71,7 @@ ScriptFreezeEventObjects: @ 0x08097D70
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097D84: .4byte 0x08097D2D
+_08097D84: .4byte Task_FreezePlayer
 	thumb_func_end ScriptFreezeEventObjects
 
 	thumb_func_start Task_FreezeSelectedObjectAndPlayer
@@ -148,7 +148,7 @@ IsFreezeSelectedObjectAndPlayerFinished: @ 0x08097E04
 	movs r0, #1
 	b _08097E22
 	.align 2, 0
-_08097E1C: .4byte 0x08097D89
+_08097E1C: .4byte Task_FreezeSelectedObjectAndPlayer
 _08097E20:
 	movs r0, #0
 _08097E22:
@@ -193,7 +193,7 @@ _08097E66:
 	bx r0
 	.align 2, 0
 _08097E6C: .4byte 0x03005B50
-_08097E70: .4byte 0x08097D89
+_08097E70: .4byte Task_FreezeSelectedObjectAndPlayer
 _08097E74: .4byte 0x02036FF0
 _08097E78: .4byte 0x03005B60
 	thumb_func_end LockSelectedEventObject
@@ -438,7 +438,7 @@ _08098022:
 	b _080980A2
 	.align 2, 0
 _08098058: .4byte 0x03005E08
-_0809805C: .4byte 0x08097F45
+_0809805C: .4byte Task_FreezeObjectAndPlayer
 _08098060: .4byte 0x03005B60
 _08098064: .4byte 0x02036FF0
 _08098068:
@@ -476,7 +476,7 @@ _080980A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080980B0: .4byte 0x08097F45
+_080980B0: .4byte Task_FreezeObjectAndPlayer
 _080980B4: .4byte 0x03005B60
 _080980B8: .4byte 0x02036FF0
 	thumb_func_end FreezeForApproachingTrainers
@@ -493,7 +493,7 @@ IsFreezeForApproachingTrainersFinished: @ 0x080980BC
 	movs r0, #1
 	b _080980DA
 	.align 2, 0
-_080980D4: .4byte 0x08097F45
+_080980D4: .4byte Task_FreezeObjectAndPlayer
 _080980D8:
 	movs r0, #0
 _080980DA:

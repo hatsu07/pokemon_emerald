@@ -223,9 +223,9 @@ _081BF094: .4byte 0x0000FFFF
 _081BF098: .4byte 0x040000D4
 _081BF09C: .4byte 0x85006000
 _081BF0A0: .4byte 0x85000100
-_081BF0A4: .4byte 0x081BF0BD
+_081BF0A4: .4byte berry_fix_main
 _081BF0A8: .4byte 0x03005B60
-_081BF0AC: .4byte 0x081BF0B1
+_081BF0AC: .4byte berry_fix_text_print
 	thumb_func_end berry_fix_bg_hide
 
 	thumb_func_start berry_fix_text_print

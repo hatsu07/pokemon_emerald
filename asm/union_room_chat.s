@@ -149,7 +149,7 @@ _0801DCE0:
 	strb r0, [r6]
 	b _0801DD28
 	.align 2, 0
-_0801DCE8: .4byte 0x0801DD45
+_0801DCE8: .4byte VBlankCB_UnionRoomChatMain
 _0801DCEC:
 	bl UpdatePaletteFade
 	ldr r0, _0801DD30
@@ -182,10 +182,10 @@ _0801DD28:
 	bx r0
 	.align 2, 0
 _0801DD30: .4byte 0x02037C74
-_0801DD34: .4byte 0x0801DD5D
-_0801DD38: .4byte 0x0801DD79
+_0801DD34: .4byte CB2_UnionRoomChatMain
+_0801DD38: .4byte Task_HandlePlayerInput
 _0801DD3C: .4byte 0x02022938
-_0801DD40: .4byte 0x0801F0C5
+_0801DD40: .4byte Task_ReceiveChatMessage
 	thumb_func_end c2_081284E0
 
 	thumb_func_start VBlankCB_UnionRoomChatMain
@@ -903,7 +903,7 @@ _0801E2D6:
 	ldr r1, [r0]
 	b _0801E3BE
 	.align 2, 0
-_0801E2E4: .4byte 0x0801F0C5
+_0801E2E4: .4byte Task_ReceiveChatMessage
 _0801E2E8: .4byte 0x02022938
 .LChat_Exit_Case1:
 	movs r0, #0
@@ -1058,7 +1058,7 @@ _0801E40E:
 	bl StartDisplaySubtask
 	b _0801E464
 	.align 2, 0
-_0801E424: .4byte 0x0801F0C5
+_0801E424: .4byte Task_ReceiveChatMessage
 _0801E428:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1154,7 +1154,7 @@ _0801E4DE:
 	ldr r1, [r4]
 	b _0801E55E
 	.align 2, 0
-_0801E4E4: .4byte 0x0801F0C5
+_0801E4E4: .4byte Task_ReceiveChatMessage
 _0801E4E8: .4byte 0x02022938
 .LChat_Disbanded_Case1:
 	movs r0, #0
@@ -1775,7 +1775,7 @@ _0801E9E6:
 	bx r0
 	.align 2, 0
 _0801E9F0: .4byte 0x02037C74
-_0801E9F4: .4byte 0x08085A31
+_0801E9F4: .4byte CB2_ReturnToField
 	thumb_func_end Chat_SaveAndExit
 
 	thumb_func_start SetChatFunction
@@ -3141,7 +3141,7 @@ _0801F3B8:
 	bx r0
 	.align 2, 0
 _0801F3C0: .4byte 0x0202293C
-_0801F3C4: .4byte 0x0801FBE9
+_0801F3C4: .4byte DisplaySubtask_Done
 	thumb_func_end ResetDisplaySubtasks
 
 	thumb_func_start RunDisplaySubtasks
@@ -3209,7 +3209,7 @@ _0801F41E:
 	b _0801F44E
 	.align 2, 0
 _0801F438: .4byte 0x0202293C
-_0801F43C: .4byte 0x0801FBE9
+_0801F43C: .4byte DisplaySubtask_Done
 _0801F440: .4byte 0x082C572C
 _0801F444:
 	adds r1, #8

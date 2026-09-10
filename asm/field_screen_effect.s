@@ -181,7 +181,7 @@ FieldCB_ContinueScriptUnionRoom: @ 0x080AEA24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEA40: .4byte 0x080AEA09
+_080AEA40: .4byte task0A_nop_for_a_while
 	thumb_func_end FieldCB_ContinueScriptUnionRoom
 
 	thumb_func_start task0A_asap_script_env_2_enable_and_set_ctx_running
@@ -214,7 +214,7 @@ FieldCallback_ReturnToEventScript2: @ 0x080AEA64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEA80: .4byte 0x080AEA45
+_080AEA80: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
 	thumb_func_end FieldCallback_ReturnToEventScript2
 
 	thumb_func_start FieldCB_ContinueScript
@@ -228,7 +228,7 @@ FieldCB_ContinueScript: @ 0x080AEA84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEA9C: .4byte 0x080AEA45
+_080AEA9C: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
 	thumb_func_end FieldCB_ContinueScript
 
 	thumb_func_start task_mpl_807DD60
@@ -435,7 +435,7 @@ FieldCB_ReturnToFieldWirelessLink: @ 0x080AEC10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEC2C: .4byte 0x080AEB31
+_080AEC2C: .4byte Task_ReturnToFieldWirelessLink
 	thumb_func_end FieldCB_ReturnToFieldWirelessLink
 
 	thumb_func_start SetUpWarpExitTask
@@ -464,7 +464,7 @@ SetUpWarpExitTask: @ 0x080AEC30
 	ldr r1, _080AEC64
 	b _080AEC7A
 	.align 2, 0
-_080AEC64: .4byte 0x080AED35
+_080AEC64: .4byte Task_ExitDoor
 _080AEC68:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsNonAnimDoor
@@ -843,7 +843,7 @@ _080AEF78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEF80: .4byte 0x0809F30D
+_080AEF80: .4byte Task_ShowStartMenu
 	thumb_func_end Task_WaitForFadeShowStartMenu
 
 	thumb_func_start ReturnToFieldOpenStartMenu
@@ -857,7 +857,7 @@ ReturnToFieldOpenStartMenu: @ 0x080AEF84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AEF9C: .4byte 0x080AEF5D
+_080AEF9C: .4byte Task_WaitForFadeShowStartMenu
 	thumb_func_end ReturnToFieldOpenStartMenu
 
 	thumb_func_start FieldCB_ReturnToFieldOpenStartMenu
@@ -963,8 +963,8 @@ DoWarp: @ 0x080AF030
 	bx r0
 	.align 2, 0
 _080AF05C: .4byte 0x03005B0C
-_080AF060: .4byte 0x080AEC95
-_080AF064: .4byte 0x080AF309
+_080AF060: .4byte mapldr_default
+_080AF064: .4byte Task_WarpAndLoadMap
 	thumb_func_end DoWarp
 
 	thumb_func_start DoDiveWarp
@@ -984,8 +984,8 @@ DoDiveWarp: @ 0x080AF068
 	bx r0
 	.align 2, 0
 _080AF08C: .4byte 0x03005B0C
-_080AF090: .4byte 0x080AEC95
-_080AF094: .4byte 0x080AF309
+_080AF090: .4byte mapldr_default
+_080AF094: .4byte Task_WarpAndLoadMap
 	thumb_func_end DoDiveWarp
 
 	thumb_func_start DoWhiteFadeWarp
@@ -1007,8 +1007,8 @@ DoWhiteFadeWarp: @ 0x080AF098
 	bx r0
 	.align 2, 0
 _080AF0C0: .4byte 0x03005B0C
-_080AF0C4: .4byte 0x080AECAD
-_080AF0C8: .4byte 0x080AF309
+_080AF0C4: .4byte FieldCB_WarpExitFadeFromWhite
+_080AF0C8: .4byte Task_WarpAndLoadMap
 	thumb_func_end DoWhiteFadeWarp
 
 	thumb_func_start DoDoorWarp
@@ -1025,8 +1025,8 @@ DoDoorWarp: @ 0x080AF0CC
 	bx r0
 	.align 2, 0
 _080AF0E4: .4byte 0x03005B0C
-_080AF0E8: .4byte 0x080AEC95
-_080AF0EC: .4byte 0x080AF385
+_080AF0E8: .4byte mapldr_default
+_080AF0EC: .4byte Task_DoDoorWarp
 	thumb_func_end DoDoorWarp
 
 	thumb_func_start DoFallWarp
@@ -1040,7 +1040,7 @@ DoFallWarp: @ 0x080AF0F0
 	bx r0
 	.align 2, 0
 _080AF100: .4byte 0x03005B0C
-_080AF104: .4byte 0x080B62C1
+_080AF104: .4byte FieldCB_FallWarpExit
 	thumb_func_end DoFallWarp
 
 	thumb_func_start DoEscalatorWarp
@@ -1096,9 +1096,9 @@ DoTeleportTileWarp: @ 0x080AF144
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF16C: .4byte 0x080AF309
+_080AF16C: .4byte Task_WarpAndLoadMap
 _080AF170: .4byte 0x03005B0C
-_080AF174: .4byte 0x080AECE5
+_080AF174: .4byte FieldCB_SpinEnterWarp
 	thumb_func_end DoTeleportTileWarp
 
 	thumb_func_start DoMossdeepGymWarp
@@ -1121,9 +1121,9 @@ DoMossdeepGymWarp: @ 0x080AF178
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF1A8: .4byte 0x080AF309
+_080AF1A8: .4byte Task_WarpAndLoadMap
 _080AF1AC: .4byte 0x03005B0C
-_080AF1B0: .4byte 0x080AED09
+_080AF1B0: .4byte FieldCB_MossdeepGymWarpExit
 	thumb_func_end DoMossdeepGymWarp
 
 	thumb_func_start DoPortholeWarp
@@ -1140,9 +1140,9 @@ DoPortholeWarp: @ 0x080AF1B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF1D0: .4byte 0x080AF309
+_080AF1D0: .4byte Task_WarpAndLoadMap
 _080AF1D4: .4byte 0x03005B0C
-_080AF1D8: .4byte 0x080FBFD9
+_080AF1D8: .4byte FieldCB_ShowPortholeView
 	thumb_func_end DoPortholeWarp
 
 	thumb_func_start Task_DoCableClubWarp
@@ -1197,7 +1197,7 @@ _080AF23A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF240: .4byte 0x080859DD
+_080AF240: .4byte CB2_ReturnToFieldCableClub
 	thumb_func_end Task_DoCableClubWarp
 
 	thumb_func_start DoCableClubWarp
@@ -1214,7 +1214,7 @@ DoCableClubWarp: @ 0x080AF244
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF264: .4byte 0x080AF1DD
+_080AF264: .4byte Task_DoCableClubWarp
 	thumb_func_end DoCableClubWarp
 
 	thumb_func_start Task_ReturnToWorldFromLinkRoom
@@ -1281,7 +1281,7 @@ _080AF2E4:
 	bx r0
 	.align 2, 0
 _080AF2EC: .4byte 0x030031C4
-_080AF2F0: .4byte 0x08085935
+_080AF2F0: .4byte CB2_LoadMap
 	thumb_func_end Task_ReturnToWorldFromLinkRoom
 
 	thumb_func_start ReturnFromLinkRoom
@@ -1293,7 +1293,7 @@ ReturnFromLinkRoom: @ 0x080AF2F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF304: .4byte 0x080AF269
+_080AF304: .4byte Task_ReturnToWorldFromLinkRoom
 	thumb_func_end ReturnFromLinkRoom
 
 	thumb_func_start Task_WarpAndLoadMap
@@ -1356,7 +1356,7 @@ _080AF378:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF380: .4byte 0x08085935
+_080AF380: .4byte CB2_LoadMap
 	thumb_func_end Task_WarpAndLoadMap
 
 	thumb_func_start Task_DoDoorWarp
@@ -1527,7 +1527,7 @@ _080AF4E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF4EC: .4byte 0x080AF309
+_080AF4EC: .4byte Task_WarpAndLoadMap
 	thumb_func_end Task_DoDoorWarp
 
 	thumb_func_start task0A_fade_n_map_maybe
@@ -1583,7 +1583,7 @@ _080AF552:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF558: .4byte 0x0808598D
+_080AF558: .4byte CB2_ReturnToFieldContestHall
 	thumb_func_end task0A_fade_n_map_maybe
 
 	thumb_func_start DoContestHallWarp
@@ -1605,8 +1605,8 @@ DoContestHallWarp: @ 0x080AF55C
 	bx r0
 	.align 2, 0
 _080AF588: .4byte 0x03005B0C
-_080AF58C: .4byte 0x080AECC5
-_080AF590: .4byte 0x080AF4F1
+_080AF58C: .4byte FieldCB_WarpExitFadeFromBlack
+_080AF590: .4byte task0A_fade_n_map_maybe
 	thumb_func_end DoContestHallWarp
 
 	thumb_func_start SetFlashScanlineEffectWindowBoundary
@@ -2031,7 +2031,7 @@ _080AF8A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF8B0: .4byte 0x080AF705
+_080AF8B0: .4byte UpdateFlashLevelEffect
 	thumb_func_end Task_WaitForFlashUpdate
 
 	thumb_func_start StartWaitForFlashUpdate
@@ -2051,7 +2051,7 @@ _080AF8CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AF8D4: .4byte 0x080AF88D
+_080AF8D4: .4byte Task_WaitForFlashUpdate
 	thumb_func_end StartWaitForFlashUpdate
 
 	thumb_func_start StartUpdateFlashLevelEffect
@@ -2090,7 +2090,7 @@ StartUpdateFlashLevelEffect: @ 0x080AF8D8
 	strh r7, [r1, #0xa]
 	b _080AF928
 	.align 2, 0
-_080AF91C: .4byte 0x080AF705
+_080AF91C: .4byte UpdateFlashLevelEffect
 _080AF920: .4byte 0x03005B68
 _080AF924:
 	rsbs r0, r7, #0
@@ -2142,7 +2142,7 @@ StartUpdateOrbFlashEffect: @ 0x080AF938
 	strh r7, [r1, #0xa]
 	b _080AF988
 	.align 2, 0
-_080AF97C: .4byte 0x080AF7C9
+_080AF97C: .4byte UpdateFlash2LevelEffect
 _080AF980: .4byte 0x03005B68
 _080AF984:
 	rsbs r0, r7, #0
@@ -2365,7 +2365,7 @@ _080AFB36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFB3C: .4byte 0x08085935
+_080AFB3C: .4byte CB2_LoadMap
 	thumb_func_end Task_SpinExitWarp
 
 	thumb_func_start DoSpinEnterWarp
@@ -2381,9 +2381,9 @@ DoSpinEnterWarp: @ 0x080AFB40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFB58: .4byte 0x080AF309
+_080AFB58: .4byte Task_WarpAndLoadMap
 _080AFB5C: .4byte 0x03005B0C
-_080AFB60: .4byte 0x080AECE5
+_080AFB60: .4byte FieldCB_SpinEnterWarp
 	thumb_func_end DoSpinEnterWarp
 
 	thumb_func_start DoSpinExitWarp
@@ -2400,8 +2400,8 @@ DoSpinExitWarp: @ 0x080AFB64
 	bx r0
 	.align 2, 0
 _080AFB7C: .4byte 0x03005B0C
-_080AFB80: .4byte 0x080AEC95
-_080AFB84: .4byte 0x080AFAB9
+_080AFB80: .4byte mapldr_default
+_080AFB84: .4byte Task_SpinExitWarp
 	thumb_func_end DoSpinExitWarp
 
 	thumb_func_start LoadOrbEffectPalette
@@ -2629,7 +2629,7 @@ _080AFD1C: .4byte gFieldScreenEffectData_0852AB18
 	strh r0, [r5]
 	b _080AFE28
 	.align 2, 0
-_080AFD64: .4byte 0x080AF7C9
+_080AFD64: .4byte UpdateFlash2LevelEffect
 .LTask_OrbEffect_Case3:
 	bl InstallCameraPanAheadCallback
 	movs r0, #0
@@ -2746,7 +2746,7 @@ DoOrbEffect: @ 0x080AFE30
 	movs r0, #0x68
 	b _080AFE7C
 	.align 2, 0
-_080AFE58: .4byte 0x080AFC15
+_080AFE58: .4byte Task_OrbEffect
 _080AFE5C: .4byte 0x03005B68
 _080AFE60: .4byte 0x02037290
 _080AFE64:
@@ -2791,7 +2791,7 @@ FadeOutOrbEffect: @ 0x080AFE88
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFEA8: .4byte 0x080AFC15
+_080AFEA8: .4byte Task_OrbEffect
 _080AFEAC: .4byte 0x03005B60
 	thumb_func_end FadeOutOrbEffect
 

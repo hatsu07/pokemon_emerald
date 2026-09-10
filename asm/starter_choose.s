@@ -310,9 +310,9 @@ _08134164: .4byte 0x0858F810
 _08134168: .4byte 0x08590CE8
 _0813416C: .4byte 0x08590CF8
 _08134170: .4byte 0x08590D08
-_08134174: .4byte 0x08133EB1
-_08134178: .4byte 0x08134199
-_0813417C: .4byte 0x081341B5
+_08134174: .4byte VblankCB_StarterChoose
+_08134178: .4byte MainCallback2_StarterChoose
+_0813417C: .4byte Task_StarterChoose1
 _08134180: .4byte 0x03005B60
 _08134184: .4byte 0x08590D20
 _08134188: .4byte 0x020205AC
@@ -375,7 +375,7 @@ Task_StarterChoose1: @ 0x081341B4
 	.align 2, 0
 _08134208: .4byte 0x03005B60
 _0813420C: .4byte gText_BirchInTrouble
-_08134210: .4byte 0x08134215
+_08134210: .4byte Task_StarterChoose2
 	thumb_func_end Task_StarterChoose1
 
 	thumb_func_start Task_StarterChoose2
@@ -445,8 +445,8 @@ _08134298: .4byte 0x08590D50
 _0813429C: .4byte gStarterPokemonSpritePositions
 _081342A0: .4byte 0x020205AC
 _081342A4: .4byte 0x08590CE0
-_081342A8: .4byte 0x081347BD
-_081342AC: .4byte 0x081342F9
+_081342A8: .4byte StarterPokemonSpriteCallback
+_081342AC: .4byte Task_StarterChoose3
 _081342B0:
 	movs r0, #0x20
 	ands r0, r3
@@ -460,7 +460,7 @@ _081342B0:
 	str r0, [r6]
 	b _081342EC
 	.align 2, 0
-_081342C8: .4byte 0x08134689
+_081342C8: .4byte Task_MoveStarterChooseCursor
 _081342CC:
 	ldrh r1, [r1, #0x2e]
 	movs r0, #0x10
@@ -483,7 +483,7 @@ _081342EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081342F4: .4byte 0x08134689
+_081342F4: .4byte Task_MoveStarterChooseCursor
 	thumb_func_end Task_StarterChoose2
 
 	thumb_func_start Task_StarterChoose3
@@ -525,7 +525,7 @@ _08134336:
 	.align 2, 0
 _0813433C: .4byte 0x020205AC
 _08134340: .4byte 0x03005B60
-_08134344: .4byte 0x08134349
+_08134344: .4byte Task_StarterChoose4
 	thumb_func_end Task_StarterChoose3
 
 	thumb_func_start Task_StarterChoose4
@@ -575,7 +575,7 @@ Task_StarterChoose4: @ 0x08134348
 _081343A8: .4byte 0x03005B60
 _081343AC: .4byte gText_ConfirmStarterChoice
 _081343B0: .4byte 0x08590BEC
-_081343B4: .4byte 0x081343B9
+_081343B4: .4byte Task_StarterChoose5
 	thumb_func_end Task_StarterChoose4
 
 	thumb_func_start Task_StarterChoose5
@@ -657,7 +657,7 @@ _08134452:
 	.align 2, 0
 _08134458: .4byte 0x03005B60
 _0813445C: .4byte 0x020205AC
-_08134460: .4byte 0x08134465
+_08134460: .4byte Task_StarterChoose6
 	thumb_func_end Task_StarterChoose5
 
 	thumb_func_start Task_StarterChoose6
@@ -674,7 +674,7 @@ Task_StarterChoose6: @ 0x08134464
 	bx lr
 	.align 2, 0
 _08134478: .4byte 0x03005B60
-_0813447C: .4byte 0x081341B5
+_0813447C: .4byte Task_StarterChoose1
 	thumb_func_end Task_StarterChoose6
 
 	thumb_func_start CreateStarterPokemonLabel
@@ -944,7 +944,7 @@ Task_MoveStarterChooseCursor: @ 0x08134688
 	bx r0
 	.align 2, 0
 _081346A8: .4byte 0x03005B60
-_081346AC: .4byte 0x081346B1
+_081346AC: .4byte Task_CreateStarterLabel
 	thumb_func_end Task_MoveStarterChooseCursor
 
 	thumb_func_start Task_CreateStarterLabel
@@ -966,7 +966,7 @@ Task_CreateStarterLabel: @ 0x081346B0
 	bx r0
 	.align 2, 0
 _081346D0: .4byte 0x03005B60
-_081346D4: .4byte 0x08134215
+_081346D4: .4byte Task_StarterChoose2
 	thumb_func_end Task_CreateStarterLabel
 
 	thumb_func_start CreatePokemonFrontSprite

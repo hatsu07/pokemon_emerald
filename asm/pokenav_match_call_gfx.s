@@ -24,8 +24,8 @@ OpenMatchCall: @ 0x081CAA04
 	b _081CAA3A
 	.align 2, 0
 _081CAA2C: .4byte 0x00002048
-_081CAA30: .4byte 0x081CAAC9
-_081CAA34: .4byte 0x081CAAB5
+_081CAA30: .4byte LoopedTask_OpenMatchCall
+_081CAA34: .4byte GetCurrentLoopedTaskActive
 _081CAA38:
 	movs r0, #0
 _081CAA3A:
@@ -55,7 +55,7 @@ CreateMatchCallLoopedTask: @ 0x081CAA40
 	bx r0
 	.align 2, 0
 _081CAA68: .4byte 0x085F4138
-_081CAA6C: .4byte 0x081CAAB5
+_081CAA6C: .4byte GetCurrentLoopedTaskActive
 	thumb_func_end CreateMatchCallLoopedTask
 
 	thumb_func_start IsMatchCallLoopedTaskActive
@@ -1218,10 +1218,10 @@ CreateMatchCallList: @ 0x081CB32C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB37C: .4byte 0x081CA7F5
-_081CB380: .4byte 0x081CB45D
+_081CB37C: .4byte BufferMatchCallNameAndDesc
+_081CB380: .4byte TryDrawRematchPokeballIcon
 _081CB384: .4byte sMatchCallBgTemplates + 8
-_081CB388: .4byte 0x081CB3D5
+_081CB388: .4byte Task_FlashPokeballIcons
 	thumb_func_end CreateMatchCallList
 
 	thumb_func_start DestroyMatchCallList
@@ -1236,7 +1236,7 @@ DestroyMatchCallList: @ 0x081CB38C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB3A4: .4byte 0x081CB3D5
+_081CB3A4: .4byte Task_FlashPokeballIcons
 	thumb_func_end DestroyMatchCallList
 
 	thumb_func_start SetPokeballIconsFlashing
@@ -1260,7 +1260,7 @@ _081CB3C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB3CC: .4byte 0x081CB3D5
+_081CB3CC: .4byte Task_FlashPokeballIcons
 _081CB3D0: .4byte 0x03005B60
 	thumb_func_end SetPokeballIconsFlashing
 
@@ -2263,7 +2263,7 @@ _081CBB60: .4byte 0x00001828
 _081CBB64: .4byte gTrainerFrontPicPaletteTable
 _081CBB68: .4byte 0x00002028
 _081CBB6C: .4byte 0x00001824
-_081CBB70: .4byte 0x081CBB95
+_081CBB70: .4byte SpriteCB_TrainerPicSlideOnscreen
 	thumb_func_end LoadCheckPageTrainerPic
 
 	thumb_func_start TrainerPicSlideOffscreen
@@ -2273,7 +2273,7 @@ TrainerPicSlideOffscreen: @ 0x081CBB74
 	str r0, [r1, #0x1c]
 	bx lr
 	.align 2, 0
-_081CBB7C: .4byte 0x081CBBF9
+_081CBB7C: .4byte SpriteCB_MatchCallTrainerPicSlideOffscreen
 	thumb_func_end TrainerPicSlideOffscreen
 
 	thumb_func_start WaitForTrainerPic
@@ -2403,7 +2403,7 @@ _081CBC4C:
 	b _081CBC6A
 	.align 2, 0
 _081CBC60: .4byte 0x02036FB8
-_081CBC64: .4byte 0x081CBCBD
+_081CBC64: .4byte HandleRegionMapInput
 _081CBC68:
 	ldr r0, _081CBC74
 _081CBC6A:
@@ -2414,7 +2414,7 @@ _081CBC6E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CBC74: .4byte 0x081CBD09
+_081CBC74: .4byte HandleRegionMapInputZoomDisabled
 	thumb_func_end PokenavCallback_Init_RegionMap
 
 	thumb_func_start FreeRegionMapSubstruct1
@@ -2491,7 +2491,7 @@ _081CBCF2:
 	movs r0, #4
 	b _081CBD02
 	.align 2, 0
-_081CBCFC: .4byte 0x081CBD31
+_081CBCFC: .4byte GetExitRegionMapMenuId
 _081CBD00:
 	movs r0, #0
 _081CBD02:
@@ -2522,7 +2522,7 @@ _081CBD26:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CBD2C: .4byte 0x081CBD31
+_081CBD2C: .4byte GetExitRegionMapMenuId
 	thumb_func_end HandleRegionMapInputZoomDisabled
 
 	thumb_func_start GetExitRegionMapMenuId
@@ -2563,8 +2563,8 @@ OpenPokenavRegionMap: @ 0x081CBD48
 	b _081CBD7A
 	.align 2, 0
 _081CBD6C: .4byte 0x00001948
-_081CBD70: .4byte 0x081CBE49
-_081CBD74: .4byte 0x081CBE11
+_081CBD70: .4byte LoopedTask_OpenRegionMap
+_081CBD74: .4byte GetRegionMapCurrentLoopedTaskActive
 _081CBD78:
 	movs r0, #0
 _081CBD7A:
@@ -2594,7 +2594,7 @@ CreateRegionMapLoopedTask: @ 0x081CBD80
 	bx r0
 	.align 2, 0
 _081CBDA8: .4byte sRegionMapLoopTaskFuncs
-_081CBDAC: .4byte 0x081CBE11
+_081CBDAC: .4byte GetRegionMapCurrentLoopedTaskActive
 	thumb_func_end CreateRegionMapLoopedTask
 
 	thumb_func_start IsRegionMapLoopedTaskActive
@@ -2790,7 +2790,7 @@ _081CBF0E:
 	bl InitKeys_
 	b _081CBED0
 	.align 2, 0
-_081CBF54: .4byte 0x081CBDF9
+_081CBF54: .4byte VBlankCB_RegionMap
 .LLoopedTask_OpenRegionMap_Case6:
 	bl ShouldOpenRegionMapZoomed
 	lsls r0, r0, #0x18
@@ -3353,7 +3353,7 @@ ChangeBgYForZoom: @ 0x081CC39C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CC3C0: .4byte 0x081CC3DD
+_081CC3C0: .4byte Task_ChangeBgYForZoom
 _081CC3C4: .4byte 0x03005B60
 	thumb_func_end ChangeBgYForZoom
 
@@ -3367,7 +3367,7 @@ IsChangeBgYForZoomActive: @ 0x081CC3C8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CC3D8: .4byte 0x081CC3DD
+_081CC3D8: .4byte Task_ChangeBgYForZoom
 	thumb_func_end IsChangeBgYForZoomActive
 
 	thumb_func_start Task_ChangeBgYForZoom
@@ -3436,7 +3436,7 @@ DecompressCityMaps: @ 0x081CC450
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CC460: .4byte 0x081CC475
+_081CC460: .4byte LoopedTask_DecompressCityMaps
 	thumb_func_end DecompressCityMaps
 
 	thumb_func_start IsDecompressCityMapsActive
@@ -3447,7 +3447,7 @@ IsDecompressCityMapsActive: @ 0x081CC464
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CC470: .4byte 0x081CC475
+_081CC470: .4byte LoopedTask_DecompressCityMaps
 	thumb_func_end IsDecompressCityMapsActive
 
 	thumb_func_start LoopedTask_DecompressCityMaps
@@ -3841,7 +3841,7 @@ _081CC748: .4byte 0x0000678C
 _081CC74C: .4byte 0x00006428
 _081CC750: .4byte 0x03002350
 _081CC754: .4byte 0x00006304
-_081CC758: .4byte 0x081CC7CD
+_081CC758: .4byte HandlePokenavConditionMenuInput
 _081CC75C:
 	movs r0, #0
 _081CC75E:
@@ -3877,7 +3877,7 @@ _081CC794: .4byte 0x0000678C
 _081CC798: .4byte 0x00006428
 _081CC79C: .4byte 0x03002350
 _081CC7A0: .4byte 0x00006304
-_081CC7A4: .4byte 0x081CC7CD
+_081CC7A4: .4byte HandlePokenavConditionMenuInput
 _081CC7A8:
 	movs r0, #0
 _081CC7AA:
@@ -3947,7 +3947,7 @@ _081CC810:
 	.align 2, 0
 _081CC824: .4byte 0x03002360
 _081CC828: .4byte 0x00006304
-_081CC82C: .4byte 0x081CC8DD
+_081CC82C: .4byte GetConditionReturnCallback
 _081CC830:
 	movs r0, #5
 	bl PlaySE
@@ -3963,7 +3963,7 @@ _081CC840:
 	bx r1
 	.align 2, 0
 _081CC848: .4byte 0x00006304
-_081CC84C: .4byte 0x081CC851
+_081CC84C: .4byte OpenMarkingsMenu
 	thumb_func_end HandlePokenavConditionMenuInput
 
 	thumb_func_start OpenMarkingsMenu
@@ -4032,7 +4032,7 @@ _081CC8CA:
 	bx r1
 	.align 2, 0
 _081CC8D4: .4byte 0x00006304
-_081CC8D8: .4byte 0x081CC7CD
+_081CC8D8: .4byte HandlePokenavConditionMenuInput
 	thumb_func_end OpenMarkingsMenu
 
 	thumb_func_start GetConditionReturnCallback
@@ -5699,9 +5699,9 @@ OpenConditionGraphMenu: @ 0x081CD534
 	.align 2, 0
 _081CD56C: .4byte 0x000038AC
 _081CD570: .4byte 0x00001816
-_081CD574: .4byte 0x081CD5F5
+_081CD574: .4byte LoopedTask_OpenConditionGraphMenu
 _081CD578: .4byte 0x00001810
-_081CD57C: .4byte 0x081CD5E1
+_081CD57C: .4byte GetConditionGraphMenuLoopedTaskActive
 _081CD580: .4byte 0x00002908
 _081CD584:
 	movs r0, #0
@@ -5735,7 +5735,7 @@ CreateConditionGraphMenuLoopedTask: @ 0x081CD58C
 	.align 2, 0
 _081CD5B8: .4byte sLoopedTaskFuncs
 _081CD5BC: .4byte 0x00001810
-_081CD5C0: .4byte 0x081CD5E1
+_081CD5C0: .4byte GetConditionGraphMenuLoopedTaskActive
 	thumb_func_end CreateConditionGraphMenuLoopedTask
 
 	thumb_func_start IsConditionGraphMenuLoopedTaskActive
@@ -6159,7 +6159,7 @@ _081CD990:
 	bl InitKeys_
 	b _081CD710
 	.align 2, 0
-_081CD998: .4byte 0x081CE579
+_081CD998: .4byte VBlankCB_PokenavConditionGraph
 .LLoopedTask_OpenConditionGraphMenu_Case17:
 	bl DoConditionGraphEnterTransition
 	bl GetConditionGraphPtr
@@ -7165,7 +7165,7 @@ CreateMonMarkingsOrPokeballIndicators: @ 0x081CE118
 _081CE198: .4byte 0x00001824
 _081CE19C: .4byte 0x00001826
 _081CE1A0: .4byte sConditionMonMarkings_Pal
-_081CE1A4: .4byte 0x081CE0FD
+_081CE1A4: .4byte MonMarkingsCallback
 _081CE1A8: .4byte 0x000028DC
 _081CE1AC:
 	mov r0, sp
@@ -7210,7 +7210,7 @@ _081CE1C0:
 	.align 2, 0
 _081CE200: .4byte 0x00001806
 _081CE204: .4byte 0x020205AC
-_081CE208: .4byte 0x081CE099
+_081CE208: .4byte SpriteCB_PartyPokeball
 _081CE20C:
 	ldr r3, _081CE274
 	adds r0, r6, r3
@@ -7322,7 +7322,7 @@ _081CE290:
 	strb r1, [r2, #3]
 	b _081CE2FA
 	.align 2, 0
-_081CE2E4: .4byte 0x081CE0C5
+_081CE2E4: .4byte HighlightCurrentPartyIndexPokeball
 _081CE2E8: .4byte 0x00001806
 _081CE2EC: .4byte 0x020205AC
 _081CE2F0:
@@ -7585,7 +7585,7 @@ _081CE4F0:
 	b _081CE55A
 	.align 2, 0
 _081CE520: .4byte 0x020205AC
-_081CE524: .4byte 0x081CE445
+_081CE524: .4byte MonPicGfxSpriteCallback
 _081CE528: .4byte 0x0000181C
 _081CE52C: .4byte 0x06010000
 _081CE530:
@@ -7786,8 +7786,8 @@ PokenavCallback_Init_ConditionSearch: @ 0x081CE670
 	b _081CE6C6
 	.align 2, 0
 _081CE6B4: .4byte 0x000006AC
-_081CE6B8: .4byte 0x081CE745
-_081CE6BC: .4byte 0x081CE851
+_081CE6B8: .4byte HandleConditionSearchInput_WaitSetup
+_081CE6BC: .4byte GetConditionSearchLoopedTask
 _081CE6C0: .4byte sSearchMonDataIds
 _081CE6C4:
 	movs r0, #0
@@ -7822,7 +7822,7 @@ PokenavCallback_Init_ReturnToMonSearchList: @ 0x081CE6CC
 	movs r0, #1
 	b _081CE70A
 	.align 2, 0
-_081CE700: .4byte 0x081CE765
+_081CE700: .4byte HandleConditionSearchInput
 _081CE704: .4byte sSearchMonDataIds
 _081CE708:
 	movs r0, #0
@@ -7878,7 +7878,7 @@ _081CE756:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CE760: .4byte 0x081CE765
+_081CE760: .4byte HandleConditionSearchInput
 	thumb_func_end HandleConditionSearchInput_WaitSetup
 
 	thumb_func_start HandleConditionSearchInput
@@ -7930,7 +7930,7 @@ _081CE7A6:
 	movs r0, #5
 	b _081CE7DA
 	.align 2, 0
-_081CE7B8: .4byte 0x081CE7E5
+_081CE7B8: .4byte ReturnToConditionSearchList
 _081CE7BC:
 	movs r5, #1
 	adds r0, r5, #0
@@ -7952,7 +7952,7 @@ _081CE7DA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CE7E0: .4byte 0x081CE7ED
+_081CE7E0: .4byte OpenConditionGraphFromSearchList
 	thumb_func_end HandleConditionSearchInput
 
 	thumb_func_start ReturnToConditionSearchList
@@ -8343,8 +8343,8 @@ OpenConditionSearchResults: @ 0x081CEA64
 	movs r0, #1
 	b _081CEA96
 	.align 2, 0
-_081CEA8C: .4byte 0x081CEB4D
-_081CEA90: .4byte 0x081CEB19
+_081CEA8C: .4byte LoopedTask_OpenConditionSearchResults
+_081CEA90: .4byte GetSearchResultCurrentLoopedTaskActive
 _081CEA94:
 	movs r0, #0
 _081CEA96:
@@ -8373,8 +8373,8 @@ OpenConditionSearchListFromGraph: @ 0x081CEA9C
 	str r0, [r4, #0xc]
 	b _081CEACE
 	.align 2, 0
-_081CEAC4: .4byte 0x081CEB4D
-_081CEAC8: .4byte 0x081CEB19
+_081CEAC4: .4byte LoopedTask_OpenConditionSearchResults
+_081CEAC8: .4byte GetSearchResultCurrentLoopedTaskActive
 _081CEACC:
 	movs r0, #0
 _081CEACE:
@@ -8404,7 +8404,7 @@ CreateSearchResultsLoopedTask: @ 0x081CEAD4
 	bx r0
 	.align 2, 0
 _081CEAFC: .4byte sSearchResultLoopTaskFuncs
-_081CEB00: .4byte 0x081CEB19
+_081CEB00: .4byte GetSearchResultCurrentLoopedTaskActive
 	thumb_func_end CreateSearchResultsLoopedTask
 
 	thumb_func_start IsSearchResultLoopedTaskActive
@@ -9007,7 +9007,7 @@ CreateSearchResultsList: @ 0x081CEF4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CEF98: .4byte 0x081CEFA1
+_081CEF98: .4byte BufferSearchMonListItem
 _081CEF9C: .4byte sConditionSearchResultBgTemplates + 4
 	thumb_func_end CreateSearchResultsList
 
@@ -9146,8 +9146,8 @@ PokenavCallback_Init_MonRibbonList: @ 0x081CF090
 	b _081CF0D2
 	.align 2, 0
 _081CF0C4: .4byte 0x000006AC
-_081CF0C8: .4byte 0x081CF13D
-_081CF0CC: .4byte 0x081CF249
+_081CF0C8: .4byte HandleRibbonsMonListInput_WaitListInit
+_081CF0CC: .4byte GetMonRibbonListLoopTaskFunc
 _081CF0D0:
 	movs r0, #0
 _081CF0D2:
@@ -9174,7 +9174,7 @@ PokenavCallback_Init_RibbonsMonListFromSummary: @ 0x081CF0D8
 	str r0, [r4, #0x14]
 	b _081CF102
 	.align 2, 0
-_081CF0FC: .4byte 0x081CF15D
+_081CF0FC: .4byte HandleRibbonsMonListInput
 _081CF100:
 	movs r0, #0
 _081CF102:
@@ -9229,7 +9229,7 @@ _081CF14E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CF158: .4byte 0x081CF15D
+_081CF158: .4byte HandleRibbonsMonListInput
 	thumb_func_end HandleRibbonsMonListInput_WaitListInit
 
 	thumb_func_start HandleRibbonsMonListInput
@@ -9281,7 +9281,7 @@ _081CF19E:
 	movs r0, #5
 	b _081CF1D2
 	.align 2, 0
-_081CF1B0: .4byte 0x081CF1DD
+_081CF1B0: .4byte RibbonsMonMenu_ReturnToMainMenu
 _081CF1B4:
 	movs r5, #1
 	adds r0, r5, #0
@@ -9303,7 +9303,7 @@ _081CF1D2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CF1D8: .4byte 0x081CF1E5
+_081CF1D8: .4byte RibbonsMonMenu_ToSummaryScreen
 	thumb_func_end HandleRibbonsMonListInput
 
 	thumb_func_start RibbonsMonMenu_ReturnToMainMenu
@@ -9725,8 +9725,8 @@ OpenRibbonsMonList: @ 0x081CF4A4
 	movs r0, #1
 	b _081CF4D6
 	.align 2, 0
-_081CF4CC: .4byte 0x081CF58D
-_081CF4D0: .4byte 0x081CF559
+_081CF4CC: .4byte LoopedTask_OpenRibbonsMonList
+_081CF4D0: .4byte GetRibbonsMonCurrentLoopedTaskActive
 _081CF4D4:
 	movs r0, #0
 _081CF4D6:
@@ -9755,8 +9755,8 @@ OpenRibbonsMonListFromRibbonsSummary: @ 0x081CF4DC
 	str r0, [r4, #0xc]
 	b _081CF50E
 	.align 2, 0
-_081CF504: .4byte 0x081CF58D
-_081CF508: .4byte 0x081CF559
+_081CF504: .4byte LoopedTask_OpenRibbonsMonList
+_081CF508: .4byte GetRibbonsMonCurrentLoopedTaskActive
 _081CF50C:
 	movs r0, #0
 _081CF50E:
@@ -9786,7 +9786,7 @@ CreateRibbonsMonListLoopedTask: @ 0x081CF514
 	bx r0
 	.align 2, 0
 _081CF53C: .4byte sRibbonsMonMenuLoopTaskFuncs
-_081CF540: .4byte 0x081CF559
+_081CF540: .4byte GetRibbonsMonCurrentLoopedTaskActive
 	thumb_func_end CreateRibbonsMonListLoopedTask
 
 	thumb_func_start IsRibbonsMonListLoopedTaskActive
@@ -10398,7 +10398,7 @@ CreateRibbonMonsList: @ 0x081CF9A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CF9F0: .4byte 0x081CF9F9
+_081CF9F0: .4byte BufferRibbonMonInfoText
 _081CF9F4: .4byte sMonRibbonListBgTemplates + 4
 	thumb_func_end CreateRibbonMonsList
 

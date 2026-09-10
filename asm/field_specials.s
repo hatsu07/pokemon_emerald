@@ -12,7 +12,7 @@ Special_ShowDiploma: @ 0x08137D24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137D34: .4byte 0x08177715
+_08137D34: .4byte CB2_ShowDiploma
 	thumb_func_end Special_ShowDiploma
 
 	thumb_func_start Special_ViewWallClock
@@ -28,8 +28,8 @@ Special_ViewWallClock: @ 0x08137D38
 	bx r0
 	.align 2, 0
 _08137D50: .4byte 0x03002360
-_08137D54: .4byte 0x08085A31
-_08137D58: .4byte 0x08134B8D
+_08137D54: .4byte CB2_ReturnToField
+_08137D58: .4byte CB2_ViewWallClock
 	thumb_func_end Special_ViewWallClock
 
 	thumb_func_start ResetCyclingRoadChallengeData
@@ -1572,7 +1572,7 @@ PetalburgGymSpecial1: @ 0x08138954
 	.align 2, 0
 _08138974: .4byte 0x0203A828
 _08138978: .4byte 0x0203A829
-_0813897C: .4byte 0x08138981
+_0813897C: .4byte Task_PetalburgGym
 	thumb_func_end PetalburgGymSpecial1
 
 	thumb_func_start Task_PetalburgGym
@@ -2052,7 +2052,7 @@ CB2_FieldShowRegionMap: @ 0x08138CF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138D00: .4byte 0x08085B35
+_08138D00: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_FieldShowRegionMap
 
 	thumb_func_start FieldShowRegionMap
@@ -2063,7 +2063,7 @@ FieldShowRegionMap: @ 0x08138D04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138D10: .4byte 0x08138CF5
+_08138D10: .4byte CB2_FieldShowRegionMap
 	thumb_func_end FieldShowRegionMap
 
 	thumb_func_start DoLotteryCornerComputerEffect
@@ -2097,7 +2097,7 @@ _08138D48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138D50: .4byte 0x08138D59
+_08138D50: .4byte Task_PCTurnOnEffect
 _08138D54: .4byte 0x03005B60
 	thumb_func_end DoLotteryCornerComputerEffect
 
@@ -2394,7 +2394,7 @@ _08138F64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138F6C: .4byte 0x08138F75
+_08138F6C: .4byte Task_LotteryCornerComputerEffect
 _08138F70: .4byte 0x03005B60
 	thumb_func_end DoPCTurnOnEffect
 
@@ -3303,7 +3303,7 @@ ShakeCamera: @ 0x081395D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139614: .4byte 0x0813962D
+_08139614: .4byte Task_ShakeCamera
 _08139618: .4byte 0x03005B60
 _0813961C: .4byte 0x02037282
 _08139620: .4byte 0x02037284
@@ -3997,7 +3997,7 @@ ShakeScreenInElevator: @ 0x08139AEC
 	strh r6, [r4, #0xc]
 	b _08139B3C
 	.align 2, 0
-_08139B24: .4byte 0x08139B69
+_08139B24: .4byte Task_MoveElevator
 _08139B28: .4byte 0x03005B68
 _08139B2C: .4byte 0x02037282
 _08139B30: .4byte 0x02037284
@@ -4187,7 +4187,7 @@ _08139CA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139CB0: .4byte 0x08139CBD
+_08139CB0: .4byte MoveElevatorWindowLights
 _08139CB4: .4byte 0x03005B60
 _08139CB8: .4byte gFieldSpecialsData_0859267D
 	thumb_func_end FieldSpecial_MoveElevatorWindowLights
@@ -4815,7 +4815,7 @@ _0813A18A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813A194: .4byte 0x0813A319
+_0813A194: .4byte Task_ShowScrollableMultichoice
 _0813A198: .4byte 0x03005B60
 _0813A19C: .4byte 0x02037280
 _0813A1A0: .4byte 0x0813A1A4
@@ -5136,7 +5136,7 @@ _0813A420: .4byte 0x0203A836
 _0813A424: .4byte gFieldSpecialsData_0859274C
 _0813A428: .4byte 0x02037280
 _0813A42C: .4byte 0x03005F10
-_0813A430: .4byte 0x0813A4F5
+_0813A430: .4byte ScrollableMultichoice_ProcessInput
 	thumb_func_end Task_ShowScrollableMultichoice
 
 	thumb_func_start InitScrollableMultichoice
@@ -5170,7 +5170,7 @@ InitScrollableMultichoice: @ 0x0813A434
 	.align 2, 0
 _0813A468: .4byte 0x03005F10
 _0813A46C: .4byte 0x0203A830
-_0813A470: .4byte 0x0813A475
+_0813A470: .4byte ScrollableMultichoice_MoveCursor
 	thumb_func_end InitScrollableMultichoice
 
 	thumb_func_start ScrollableMultichoice_MoveCursor
@@ -5226,7 +5226,7 @@ _0813A4DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A4E4: .4byte 0x0813A4F5
+_0813A4E4: .4byte ScrollableMultichoice_ProcessInput
 _0813A4E8: .4byte 0x03005B60
 _0813A4EC: .4byte 0x0203A834
 _0813A4F0: .4byte 0x0203A836
@@ -5297,7 +5297,7 @@ _0813A56E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A574: .4byte 0x0813A609
+_0813A574: .4byte Task_ScrollableMultichoice_WaitReturnToList
 	thumb_func_end ScrollableMultichoice_ProcessInput
 
 	thumb_func_start CloseScrollableMultichoice
@@ -5388,7 +5388,7 @@ _0813A62C:
 	bx r0
 	.align 2, 0
 _0813A630: .4byte 0x03005B60
-_0813A634: .4byte 0x0813A66D
+_0813A634: .4byte Task_ScrollableMultichoice_ReturnToList
 	thumb_func_end Task_ScrollableMultichoice_WaitReturnToList
 
 	thumb_func_start ScrollableMultichoice_TryReturnToList
@@ -5403,7 +5403,7 @@ ScrollableMultichoice_TryReturnToList: @ 0x0813A638
 	bl EnableBothScriptContexts
 	b _0813A664
 	.align 2, 0
-_0813A650: .4byte 0x0813A609
+_0813A650: .4byte Task_ScrollableMultichoice_WaitReturnToList
 _0813A654:
 	ldr r0, _0813A668
 	lsls r1, r2, #2
@@ -5441,7 +5441,7 @@ Task_ScrollableMultichoice_ReturnToList: @ 0x0813A66C
 	bx r0
 	.align 2, 0
 _0813A694: .4byte 0x03005B60
-_0813A698: .4byte 0x0813A4F5
+_0813A698: .4byte ScrollableMultichoice_ProcessInput
 	thumb_func_end Task_ScrollableMultichoice_ReturnToList
 
 	thumb_func_start ScrollableMultichoice_UpdateScrollArrows
@@ -6503,7 +6503,7 @@ _0813AEC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AED8: .4byte 0x0813A609
+_0813AED8: .4byte Task_ScrollableMultichoice_WaitReturnToList
 _0813AEDC: .4byte 0x03005B60
 _0813AEE0: .4byte gFieldSpecialsData_0859274C
 _0813AEE4: .4byte 0x02037280
@@ -6637,7 +6637,7 @@ _0813AFEE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AFF4: .4byte 0x0813A609
+_0813AFF4: .4byte Task_ScrollableMultichoice_WaitReturnToList
 _0813AFF8: .4byte 0x03005B60
 _0813AFFC: .4byte 0x0203A830
 	thumb_func_end ScrollableMultichoice_ClosePersistentMenu
@@ -6651,7 +6651,7 @@ DoDeoxysRockInteraction: @ 0x0813B000
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B010: .4byte 0x0813B015
+_0813B010: .4byte Task_DeoxysRockInteraction
 	thumb_func_end DoDeoxysRockInteraction
 
 	thumb_func_start Task_DeoxysRockInteraction
@@ -6810,7 +6810,7 @@ _0813B130:
 	movs r0, #0x3c
 	b _0813B172
 	.align 2, 0
-_0813B164: .4byte 0x0813B199
+_0813B164: .4byte WaitForDeoxysRockMovement
 _0813B168: .4byte 0x020388A8
 _0813B16C: .4byte gFieldSpecialsData_08592E3C
 _0813B170:
@@ -7368,7 +7368,7 @@ _0813B58A:
 _0813B590: .4byte 0x0203A83C
 _0813B594: .4byte 0x02022C90
 _0813B598: .4byte 0x030031C4
-_0813B59C: .4byte 0x080B3251
+_0813B59C: .4byte Task_ReconnectWithLinkPlayers
 	thumb_func_end BattleTowerReconnectLink
 
 	thumb_func_start LinkRetireStatusWithBattleTowerPartner
@@ -7380,7 +7380,7 @@ LinkRetireStatusWithBattleTowerPartner: @ 0x0813B5A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B5B0: .4byte 0x0813B5B5
+_0813B5B0: .4byte Task_LinkRetireStatusWithBattleTowerPartner
 	thumb_func_end LinkRetireStatusWithBattleTowerPartner
 
 	thumb_func_start Task_LinkRetireStatusWithBattleTowerPartner
@@ -7428,7 +7428,7 @@ _0813B5E0: @ jump table
 _0813B616:
 	b _0813B7C8
 	.align 2, 0
-_0813B618: .4byte 0x080B3251
+_0813B618: .4byte Task_ReconnectWithLinkPlayers
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case1:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -7677,7 +7677,7 @@ Script_DoRayquazaScene: @ 0x0813B810
 	b _0813B83A
 	.align 2, 0
 _0813B828: .4byte 0x02037280
-_0813B82C: .4byte 0x08085B35
+_0813B82C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _0813B830:
 	ldr r2, _0813B840
 	movs r0, #1
@@ -7687,7 +7687,7 @@ _0813B83A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B840: .4byte 0x08085B35
+_0813B840: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end Script_DoRayquazaScene
 
 	thumb_func_start LoopWingFlapSE
@@ -7701,7 +7701,7 @@ LoopWingFlapSE: @ 0x0813B844
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B858: .4byte 0x0813B85D
+_0813B858: .4byte Task_LoopWingFlapSE
 	thumb_func_end LoopWingFlapSE
 
 	thumb_func_start Task_LoopWingFlapSE
@@ -7773,7 +7773,7 @@ CloseBattlePikeCurtain: @ 0x0813B8B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B8E0: .4byte 0x0813B8E9
+_0813B8E0: .4byte Task_CloseBattlePikeCurtain
 _0813B8E4: .4byte 0x03005B60
 	thumb_func_end CloseBattlePikeCurtain
 

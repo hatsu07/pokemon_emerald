@@ -444,7 +444,7 @@ CreateTask_AnimateUnionRoomPlayers: @ 0x08019878
 	lsrs r0, r0, #0x18
 	b _080198AA
 	.align 2, 0
-_08019898: .4byte 0x08019839
+_08019898: .4byte Task_AnimateUnionRoomPlayers
 _0801989C:
 	ldr r0, _080198B0
 	ldr r1, _080198B4
@@ -476,7 +476,7 @@ _080198D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080198D4: .4byte 0x08019839
+_080198D4: .4byte Task_AnimateUnionRoomPlayers
 	thumb_func_end DestroyTask_AnimateUnionRoomPlayers
 
 	thumb_func_start DestroyUnionRoomPlayerObjects
@@ -1280,7 +1280,7 @@ ShowWirelessCommunicationScreen: @ 0x08019EE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08019EF0: .4byte 0x08019EF5
+_08019EF0: .4byte CB2_InitWirelessCommunicationScreen
 	thumb_func_end ShowWirelessCommunicationScreen
 
 	thumb_func_start CB2_InitWirelessCommunicationScreen
@@ -1401,10 +1401,10 @@ _0801A01C: .4byte sWirelessStatusBgTemplates
 _0801A020: .4byte sWirelessStatusBgTiles_Gfx
 _0801A024: .4byte sWirelessStatusBgTiles_Tilemap
 _0801A028: .4byte sWirelessStatusWindowTemplates
-_0801A02C: .4byte 0x08019ED1
-_0801A030: .4byte 0x0801A169
+_0801A02C: .4byte VBlankCB_WirelessCommunicationScreen
+_0801A030: .4byte Task_WirelessCommunicationScreen
 _0801A034: .4byte sWirelessStatusPalettes
-_0801A038: .4byte 0x08019EAD
+_0801A038: .4byte CB2_RunWirelessCommunicationScreen
 	thumb_func_end CB2_InitWirelessCommunicationScreen
 
 	thumb_func_start CB2_ExitWirelessCommunicationStatusScreen
@@ -1430,7 +1430,7 @@ _0801A044:
 	bx r0
 	.align 2, 0
 _0801A06C: .4byte 0x03000DAC
-_0801A070: .4byte 0x08085B35
+_0801A070: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_ExitWirelessCommunicationStatusScreen
 
 	thumb_func_start CyclePalette
@@ -1806,7 +1806,7 @@ _0801A36C:
 	bx r0
 	.align 2, 0
 _0801A37C: .4byte 0x02037C74
-_0801A380: .4byte 0x0801A03D
+_0801A380: .4byte CB2_ExitWirelessCommunicationStatusScreen
 	thumb_func_end Task_WirelessCommunicationScreen
 
 	thumb_func_start WCSS_AddTextPrinterParameterized
@@ -2177,7 +2177,7 @@ _0801A628: .4byte 0x02024190
 _0801A62C: .4byte 0x020243E8
 _0801A630: .4byte 0x0203CBC4
 _0801A634: .4byte 0x0203886A
-_0801A638: .4byte 0x080365B5
+_0801A638: .4byte CB2_InitBattle
 	thumb_func_end CB2_SetUpPartiesAndStartBattle
 
 	thumb_func_start AddTextPrinterForUnionRoomBattle
@@ -2443,7 +2443,7 @@ _0801A860:
 _0801A8BC: .4byte 0x02022920
 _0801A8C0: .4byte sUnionRoomBattleBgTemplates
 _0801A8C4: .4byte sUnionRoomBattleWindowTemplates
-_0801A8C8: .4byte 0x0801A715
+_0801A8C8: .4byte VBlankCB_UnionRoomBattle
 _0801A8CC: .4byte 0x03002360
 .LCB2_UnionRoomBattle_Case1:
 	ldr r0, _0801A8EC
@@ -2606,7 +2606,7 @@ _0801AA10: .4byte 0x03002360
 	bl SetMainCallback2
 	b .LCB2_UnionRoomBattle_Case5_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_0801AA28: .4byte 0x0801A5A9
+_0801AA28: .4byte CB2_SetUpPartiesAndStartBattle
 .LCB2_UnionRoomBattle_Case7:
 	ldr r0, _0801AA44
 	ldr r0, [r0]
@@ -2621,7 +2621,7 @@ _0801AA28: .4byte 0x0801A5A9
 	.align 2, 0
 _0801AA44: .4byte 0x02022920
 _0801AA48: .4byte gText_RefusedBattle
-_0801AA4C: .4byte 0x08085A31
+_0801AA4C: .4byte CB2_ReturnToField
 .LCB2_UnionRoomBattle_Case6_8:
 	ldr r0, _0801AA68
 	ldrb r0, [r0]
@@ -2661,7 +2661,7 @@ _0801AA96:
 	.align 2, 0
 _0801AAA0: .4byte 0x02022920
 _0801AAA4: .4byte gText_BattleWasRefused
-_0801AAA8: .4byte 0x08085A31
+_0801AAA8: .4byte CB2_ReturnToField
 	thumb_func_end CB2_UnionRoomBattle
 
 	thumb_func_start ClearMysteryGift

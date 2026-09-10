@@ -113,7 +113,7 @@ ShowFrontierPass: @ 0x080C4AC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C4AD0: .4byte 0x080C4D49
+_080C4AD0: .4byte CB2_InitFrontierPass
 	thumb_func_end ShowFrontierPass
 
 	thumb_func_start LeaveFrontierPass
@@ -456,8 +456,8 @@ _080C4D60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C4D64: .4byte 0x080C5345
-_080C4D68: .4byte 0x080C4D35
+_080C4D64: .4byte Task_HandleFrontierPassInput
+_080C4D68: .4byte CB2_FrontierPass
 	thumb_func_end CB2_InitFrontierPass
 
 	thumb_func_start CB2_HideFrontierPass
@@ -713,7 +713,7 @@ _080C4F7C: .4byte 0x0203998C
 	bl BeginNormalPaletteFade
 	b _080C4FF0
 	.align 2, 0
-_080C4FC8: .4byte 0x080C4CA9
+_080C4FC8: .4byte VblankCb_FrontierPass
 .LInitFrontierPass_Case10:
 	bl AnimateSprites
 	bl BuildOamBuffer
@@ -946,7 +946,7 @@ CB2_ReshowFrontierPass: @ 0x080C5164
 	b _080C51BC
 	.align 2, 0
 _080C519C: .4byte 0x0203998C
-_080C51A0: .4byte 0x080C54D5
+_080C51A0: .4byte Task_DoFadeEffect
 _080C51A4: .4byte 0x03005B60
 _080C51A8:
 	ldr r2, [r1]
@@ -965,8 +965,8 @@ _080C51C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C51C8: .4byte 0x080C5345
-_080C51CC: .4byte 0x080C4D35
+_080C51C8: .4byte Task_HandleFrontierPassInput
+_080C51CC: .4byte CB2_FrontierPass
 	thumb_func_end CB2_ReshowFrontierPass
 
 	thumb_func_start CB2_ReturnFromRecord
@@ -1014,7 +1014,7 @@ _080C5220:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C522C: .4byte 0x080C5165
+_080C522C: .4byte CB2_ReshowFrontierPass
 	thumb_func_end CB2_ReturnFromRecord
 
 	thumb_func_start CB2_ShowFrontierPassFeature
@@ -1046,7 +1046,7 @@ _080C525E:
 	bl ShowFrontierMap
 	b _080C5296
 	.align 2, 0
-_080C5268: .4byte 0x080C5165
+_080C5268: .4byte CB2_ReshowFrontierPass
 _080C526C:
 	ldr r1, _080C5288
 	ldr r0, [r2]
@@ -1061,7 +1061,7 @@ _080C526C:
 	b _080C5296
 	.align 2, 0
 _080C5288: .4byte 0x02039998
-_080C528C: .4byte 0x080C51D1
+_080C528C: .4byte CB2_ReturnFromRecord
 _080C5290:
 	ldr r0, _080C529C
 	bl ShowPlayerTrainerCard
@@ -1069,7 +1069,7 @@ _080C5296:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C529C: .4byte 0x080C5165
+_080C529C: .4byte CB2_ReshowFrontierPass
 	thumb_func_end CB2_ShowFrontierPassFeature
 
 	thumb_func_start TryCallPassAreaFunction
@@ -1112,7 +1112,7 @@ _080C52D0:
 	bl SetMainCallback2
 	b _080C5316
 	.align 2, 0
-_080C52EC: .4byte 0x080C5231
+_080C52EC: .4byte CB2_ShowFrontierPassFeature
 _080C52F0:
 	ldr r0, _080C5334
 	ldr r3, [r0]
@@ -1152,7 +1152,7 @@ _080C532C:
 	.align 2, 0
 _080C5334: .4byte 0x0203998C
 _080C5338: .4byte 0x03005B60
-_080C533C: .4byte 0x080C54D5
+_080C533C: .4byte Task_DoFadeEffect
 _080C5340: .4byte 0x02039990
 	thumb_func_end TryCallPassAreaFunction
 
@@ -1314,7 +1314,7 @@ _080C545A:
 	bl DestroyTask
 	b _080C54C6
 	.align 2, 0
-_080C547C: .4byte 0x080C4D6D
+_080C547C: .4byte CB2_HideFrontierPass
 _080C5480: .4byte 0x03002360
 _080C5484:
 	ldr r0, _080C54CC
@@ -1471,7 +1471,7 @@ _080C55A0:
 	strh r0, [r1, #0x30]
 	b _080C5698
 	.align 2, 0
-_080C55C4: .4byte 0x080C4CA9
+_080C55C4: .4byte VblankCb_FrontierPass
 _080C55C8: .4byte 0x00007FFF
 _080C55CC: .4byte 0x02039990
 _080C55D0:
@@ -1542,7 +1542,7 @@ _080C5638:
 	b _080C567E
 	.align 2, 0
 _080C5658: .4byte 0x02039990
-_080C565C: .4byte 0x080C5231
+_080C565C: .4byte CB2_ShowFrontierPassFeature
 _080C5660:
 	movs r0, #0
 	movs r1, #0
@@ -1568,7 +1568,7 @@ _080C567E:
 	movs r0, #0
 	b _080C56A0
 	.align 2, 0
-_080C5690: .4byte 0x080C5345
+_080C5690: .4byte Task_HandleFrontierPassInput
 _080C5694: .4byte 0x0203998C
 _080C5698:
 	ldr r0, _080C56B0
@@ -2432,8 +2432,8 @@ _080C5D52:
 	.align 2, 0
 _080C5D74: .4byte 0x02039994
 _080C5D78: .4byte 0x00003014
-_080C5D7C: .4byte 0x080C60A9
-_080C5D80: .4byte 0x080C4D35
+_080C5D7C: .4byte Task_HandleFrontierMap
+_080C5D80: .4byte CB2_FrontierPass
 	thumb_func_end ShowFrontierMap
 
 	thumb_func_start FreeFrontierMap
@@ -2630,7 +2630,7 @@ _080C5F10: .4byte gFrontierPassMapScreen_Tilemap
 	bl BeginNormalPaletteFade
 	b _080C5F80
 	.align 2, 0
-_080C5F5C: .4byte 0x080C4CA9
+_080C5F5C: .4byte VblankCb_FrontierPass
 _080C5F60: .4byte 0x00007FFF
 .LInitFrontierMap_Case7:
 	bl UpdatePaletteFade

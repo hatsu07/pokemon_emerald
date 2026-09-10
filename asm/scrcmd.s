@@ -1413,7 +1413,7 @@ ScrCmd_fadescreen: @ 0x08099650
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099674: .4byte 0x08099631
+_08099674: .4byte IsPaletteNotActive
 	thumb_func_end ScrCmd_fadescreen
 
 	thumb_func_start ScrCmd_fadescreenspeed
@@ -1438,7 +1438,7 @@ ScrCmd_fadescreenspeed: @ 0x08099678
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080996A4: .4byte 0x08099631
+_080996A4: .4byte IsPaletteNotActive
 	thumb_func_end ScrCmd_fadescreenspeed
 
 	thumb_func_start ScrCmd_fadescreenswapbuffers
@@ -1492,7 +1492,7 @@ _080996FA:
 _0809970C: .4byte 0x02037C88
 _08099710: .4byte 0x020373B4
 _08099714: .4byte 0x04000100
-_08099718: .4byte 0x08099631
+_08099718: .4byte IsPaletteNotActive
 	thumb_func_end ScrCmd_fadescreenswapbuffers
 
 	thumb_func_start RunPauseTimer
@@ -1533,7 +1533,7 @@ ScrCmd_delay: @ 0x0809973C
 	bx r1
 	.align 2, 0
 _08099758: .4byte 0x02037268
-_0809975C: .4byte 0x0809971D
+_0809975C: .4byte RunPauseTimer
 	thumb_func_end ScrCmd_delay
 
 	thumb_func_start ScrCmd_initclock
@@ -2446,7 +2446,7 @@ ScrCmd_waitse: @ 0x08099E68
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099E78: .4byte 0x08099E51
+_08099E78: .4byte WaitForSoundEffectFinish
 	thumb_func_end ScrCmd_waitse
 
 	thumb_func_start ScrCmd_playfanfare
@@ -2481,7 +2481,7 @@ ScrCmd_waitfanfare: @ 0x08099EA0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099EB0: .4byte 0x08099E91
+_08099EB0: .4byte WaitForFanfareFinish
 	thumb_func_end ScrCmd_waitfanfare
 
 	thumb_func_start ScrCmd_playbgm
@@ -2569,7 +2569,7 @@ _08099F38:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099F48: .4byte 0x080A2AC9
+_08099F48: .4byte IsBGMPausedOrStopped
 	thumb_func_end ScrCmd_fadeoutbgm
 
 	thumb_func_start ScrCmd_fadeinbgm
@@ -2717,7 +2717,7 @@ _0809A060: .4byte 0x0203726A
 _0809A064: .4byte 0x0203726C
 _0809A068: .4byte 0x03005AEC
 _0809A06C: .4byte 0x0203726E
-_0809A070: .4byte 0x08099FF9
+_0809A070: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement
 
 	thumb_func_start ScrCmd_waitmovement_at
@@ -2757,7 +2757,7 @@ _0809A090:
 _0809A0B8: .4byte 0x0203726A
 _0809A0BC: .4byte 0x0203726C
 _0809A0C0: .4byte 0x0203726E
-_0809A0C4: .4byte 0x08099FF9
+_0809A0C4: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement_at
 
 	thumb_func_start ScrCmd_removeobject
@@ -3232,7 +3232,7 @@ ScrCmd_lockall: @ 0x0809A44C
 	movs r0, #1
 	b _0809A46E
 	.align 2, 0
-_0809A468: .4byte 0x08097D4D
+_0809A468: .4byte IsFreezePlayerFinished
 _0809A46C:
 	movs r0, #0
 _0809A46E:
@@ -3270,7 +3270,7 @@ _0809A484:
 	.align 2, 0
 _0809A4A8: .4byte 0x02036FF0
 _0809A4AC: .4byte 0x03005B50
-_0809A4B0: .4byte 0x08097E05
+_0809A4B0: .4byte IsFreezeSelectedObjectAndPlayerFinished
 _0809A4B4:
 	bl ScriptFreezeEventObjects
 	ldr r1, _0809A4C8
@@ -3283,7 +3283,7 @@ _0809A4C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A4C8: .4byte 0x08097D4D
+_0809A4C8: .4byte IsFreezePlayerFinished
 	thumb_func_end ScrCmd_lock
 
 	thumb_func_start ScrCmd_releaseall
@@ -3454,7 +3454,7 @@ ScrCmd_waitmessage: @ 0x0809A600
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A610: .4byte 0x08097CC5
+_0809A610: .4byte IsFieldMessageBoxHidden
 	thumb_func_end ScrCmd_waitmessage
 
 	thumb_func_start ScrCmd_closemessage
@@ -3500,7 +3500,7 @@ ScrCmd_waitbuttonpress: @ 0x0809A648
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A658: .4byte 0x0809A621
+_0809A658: .4byte WaitForAorBPress
 	thumb_func_end ScrCmd_waitbuttonpress
 
 	thumb_func_start ScrCmd_yesnobox
@@ -4795,7 +4795,7 @@ ScrCmd_playslotmachine: @ 0x0809AFCC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AFF0: .4byte 0x08085B35
+_0809AFF0: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end ScrCmd_playslotmachine
 
 	thumb_func_start ScrCmd_setberrytree
@@ -4984,7 +4984,7 @@ ScrCmd_waitfieldeffect: @ 0x0809B11C
 	bx r1
 	.align 2, 0
 _0809B140: .4byte 0x02037270
-_0809B144: .4byte 0x0809B0FD
+_0809B144: .4byte WaitForFieldEffectFinish
 	thumb_func_end ScrCmd_waitfieldeffect
 
 	thumb_func_start ScrCmd_setrespawn
@@ -5052,7 +5052,7 @@ ScrCmd_waitdooranim: @ 0x0809B1B4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B1C4: .4byte 0x080A2F41
+_0809B1C4: .4byte IsCryFinished
 	thumb_func_end ScrCmd_waitdooranim
 
 	thumb_func_start ScrCmd_setmetatile
@@ -5215,7 +5215,7 @@ ScrCmd_waitmoncry: @ 0x0809B2FC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B30C: .4byte 0x0809B2E5
+_0809B30C: .4byte IsDoorAnimationStopped
 	thumb_func_end ScrCmd_waitmoncry
 
 	thumb_func_start ScrCmd_setdooropen

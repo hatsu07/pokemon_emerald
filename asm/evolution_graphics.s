@@ -187,7 +187,7 @@ _0817BA42:
 	.align 2, 0
 _0817BA48: .4byte gEvolutionSparkleSpriteTemplate
 _0817BA4C: .4byte 0x020205AC
-_0817BA50: .4byte 0x0817B93D
+_0817BA50: .4byte SpriteCB_PreEvoSparkleSet1
 	thumb_func_end CreatePreEvoSparkleSet1
 
 	thumb_func_start SpriteCB_PreEvoSparkleSet2
@@ -301,7 +301,7 @@ _0817BB1E:
 	.align 2, 0
 _0817BB24: .4byte gEvolutionSparkleSpriteTemplate
 _0817BB28: .4byte 0x020205AC
-_0817BB2C: .4byte 0x0817BA55
+_0817BB2C: .4byte SpriteCB_PreEvoSparkleSet2
 	thumb_func_end CreatePreEvoSparkleSet2
 
 	thumb_func_start SpriteCB_PostEvoSparkleSet1
@@ -394,7 +394,7 @@ _0817BBCE:
 	.align 2, 0
 _0817BBD4: .4byte gEvolutionSparkleSpriteTemplate
 _0817BBD8: .4byte 0x020205AC
-_0817BBDC: .4byte 0x0817BB31
+_0817BBDC: .4byte SpriteCB_PostEvoSparkleSet1
 	thumb_func_end CreatePostEvoSparkleSet1
 
 	thumb_func_start SpriteCB_PostEvoSparkleSet2
@@ -572,7 +572,7 @@ _0817BD20:
 	.align 2, 0
 _0817BD2C: .4byte gEvolutionSparkleSpriteTemplate
 _0817BD30: .4byte 0x020205AC
-_0817BD34: .4byte 0x0817BBE1
+_0817BD34: .4byte SpriteCB_PostEvoSparkleSet2
 	thumb_func_end CreatePostEvoSparkleSet2
 
 	thumb_func_start LoadEvoSparkleSpriteAndPal
@@ -610,7 +610,7 @@ LaunchTask_PreEvoSparklesSet1: @ 0x0817BD54
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817BD7C: .4byte 0x0817BD85
+_0817BD7C: .4byte EvoTask_BeginPreSet1_FadeAndPlaySE
 _0817BD80: .4byte 0x03005B60
 	thumb_func_end LaunchTask_PreEvoSparklesSet1
 
@@ -650,7 +650,7 @@ EvoTask_BeginPreSet1_FadeAndPlaySE: @ 0x0817BD84
 	.align 2, 0
 _0817BDC8: .4byte 0x03005B60
 _0817BDCC: .4byte 0x00007FFF
-_0817BDD0: .4byte 0x0817BDD5
+_0817BDD0: .4byte EvoTask_CreatePreEvoSparkleSet1
 	thumb_func_end EvoTask_BeginPreSet1_FadeAndPlaySE
 
 	thumb_func_start EvoTask_CreatePreEvoSparkleSet1
@@ -711,7 +711,7 @@ _0817BE38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817BE40: .4byte 0x0817BE45
+_0817BE40: .4byte EvoTask_WaitForPre1SparklesToGoUp
 	thumb_func_end EvoTask_CreatePreEvoSparkleSet1
 
 	thumb_func_start EvoTask_WaitForPre1SparklesToGoUp
@@ -754,7 +754,7 @@ LaunchTask_PostEvoSparklesSet1: @ 0x0817BE74
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817BE88: .4byte 0x0817BE8D
+_0817BE88: .4byte EvoTask_BeginPreSparklesSet2
 	thumb_func_end LaunchTask_PostEvoSparklesSet1
 
 	thumb_func_start EvoTask_BeginPreSparklesSet2
@@ -780,7 +780,7 @@ EvoTask_BeginPreSparklesSet2: @ 0x0817BE8C
 	bx r0
 	.align 2, 0
 _0817BEB8: .4byte 0x03005B60
-_0817BEBC: .4byte 0x0817BEC1
+_0817BEBC: .4byte EvoTask_CreatePreEvoSparklesSet2
 	thumb_func_end EvoTask_BeginPreSparklesSet2
 
 	thumb_func_start EvoTask_CreatePreEvoSparklesSet2
@@ -829,7 +829,7 @@ _0817BF0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817BF14: .4byte 0x0817BF19
+_0817BF14: .4byte EvoTask_DestroyPreSet2Task
 	thumb_func_end EvoTask_CreatePreEvoSparklesSet2
 
 	thumb_func_start EvoTask_DestroyPreSet2Task
@@ -854,7 +854,7 @@ LaunchTask_PreEvoSparklesSet2: @ 0x0817BF28
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817BF3C: .4byte 0x0817BF41
+_0817BF3C: .4byte EvoTask_BeginPostSparklesSet1
 	thumb_func_end LaunchTask_PreEvoSparklesSet2
 
 	thumb_func_start EvoTask_BeginPostSparklesSet1
@@ -880,7 +880,7 @@ EvoTask_BeginPostSparklesSet1: @ 0x0817BF40
 	bx r0
 	.align 2, 0
 _0817BF6C: .4byte 0x03005B60
-_0817BF70: .4byte 0x0817BF75
+_0817BF70: .4byte EvoTask_CreatePostEvoSparklesSet1
 	thumb_func_end EvoTask_BeginPostSparklesSet1
 
 	thumb_func_start EvoTask_CreatePostEvoSparklesSet1
@@ -950,7 +950,7 @@ _0817BFE8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817BFF0: .4byte 0x0817BFF5
+_0817BFF0: .4byte EvoTask_DestroyPostSet1Task
 	thumb_func_end EvoTask_CreatePostEvoSparklesSet1
 
 	thumb_func_start EvoTask_DestroyPostSet1Task
@@ -985,7 +985,7 @@ LaunchTask_PostEvoSparklesSet2AndFlash: @ 0x0817C004
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817C02C: .4byte 0x0817C035
+_0817C02C: .4byte EvoTask_BeginPostSparklesSet2_AndFlash
 _0817C030: .4byte 0x03005B60
 	thumb_func_end LaunchTask_PostEvoSparklesSet2AndFlash
 
@@ -1029,7 +1029,7 @@ _0817C080: .4byte 0x020377F4
 _0817C084: .4byte 0x020373F4
 _0817C088: .4byte 0xFFF9041C
 _0817C08C: .4byte 0x00007FFF
-_0817C090: .4byte 0x0817C095
+_0817C090: .4byte EvoTask_CreatePostEvoSparklesSet2_AndFlash
 	thumb_func_end EvoTask_BeginPostSparklesSet2_AndFlash
 
 	thumb_func_start EvoTask_CreatePostEvoSparklesSet2_AndFlash
@@ -1102,7 +1102,7 @@ _0817C114:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817C11C: .4byte 0x0817C121
+_0817C11C: .4byte EvoTask_DestroyPostSet2AndFlashTask
 	thumb_func_end EvoTask_CreatePostEvoSparklesSet2_AndFlash
 
 	thumb_func_start EvoTask_DestroyPostSet2AndFlashTask
@@ -1146,7 +1146,7 @@ LaunchTask_PostEvoSparklesSet2AndFlash_Trade: @ 0x0817C140
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817C168: .4byte 0x0817C171
+_0817C168: .4byte EvoTask_BeginPostSparklesSet2_AndFlash_Trade
 _0817C16C: .4byte 0x03005B60
 	thumb_func_end LaunchTask_PostEvoSparklesSet2AndFlash_Trade
 
@@ -1190,7 +1190,7 @@ _0817C1BC: .4byte 0x020377F4
 _0817C1C0: .4byte 0x020373F4
 _0817C1C4: .4byte 0xFFF90400
 _0817C1C8: .4byte 0x00007FFF
-_0817C1CC: .4byte 0x0817C1D1
+_0817C1CC: .4byte EvoTask_CreatePostEvoSparklesSet2_AndFlash_Trade
 	thumb_func_end EvoTask_BeginPostSparklesSet2_AndFlash_Trade
 
 	thumb_func_start EvoTask_CreatePostEvoSparklesSet2_AndFlash_Trade
@@ -1263,7 +1263,7 @@ _0817C250:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817C258: .4byte 0x0817C121
+_0817C258: .4byte EvoTask_DestroyPostSet2AndFlashTask
 	thumb_func_end EvoTask_CreatePostEvoSparklesSet2_AndFlash_Trade
 
 	thumb_func_start EvoSparkle_DummySpriteCb
@@ -1424,11 +1424,11 @@ _0817C27A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817C394: .4byte 0x0817C3AD
+_0817C394: .4byte Task_CycleEvolutionMonSprite_Init
 _0817C398: .4byte 0x00007FFF
 _0817C39C: .4byte 0x03005B60
 _0817C3A0: .4byte 0x020205AC
-_0817C3A4: .4byte 0x0817C25D
+_0817C3A4: .4byte EvoSparkle_DummySpriteCb
 _0817C3A8: .4byte 0x020379B4
 	thumb_func_end CycleEvolutionMonSprite
 
@@ -1450,7 +1450,7 @@ Task_CycleEvolutionMonSprite_Init: @ 0x0817C3AC
 	bx lr
 	.align 2, 0
 _0817C3C8: .4byte 0x03005B60
-_0817C3CC: .4byte 0x0817C3D1
+_0817C3CC: .4byte Task_CycleEvolutionMonSprite_TryEnd
 	thumb_func_end Task_CycleEvolutionMonSprite_Init
 
 	thumb_func_start Task_CycleEvolutionMonSprite_TryEnd
@@ -1495,7 +1495,7 @@ _0817C416:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817C41C: .4byte 0x0817C421
+_0817C41C: .4byte Task_CycleEvolutionMonSprite_UpdateSize
 	thumb_func_end Task_CycleEvolutionMonSprite_TryEnd
 
 	thumb_func_start Task_CycleEvolutionMonSprite_UpdateSize
@@ -1519,7 +1519,7 @@ Task_CycleEvolutionMonSprite_UpdateSize: @ 0x0817C420
 	b _0817C530
 	.align 2, 0
 _0817C444: .4byte 0x03005B60
-_0817C448: .4byte 0x0817C5ED
+_0817C448: .4byte PreEvoVisible_PostEvoInvisible_KillTask
 _0817C44C:
 	movs r6, #0
 	movs r7, #0x12
@@ -1646,7 +1646,7 @@ _0817C530:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817C538: .4byte 0x0817C3D1
+_0817C538: .4byte Task_CycleEvolutionMonSprite_TryEnd
 	thumb_func_end Task_CycleEvolutionMonSprite_UpdateSize
 
 	thumb_func_start PreEvoInvisible_PostEvoVisible_KillTask

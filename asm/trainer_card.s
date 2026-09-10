@@ -239,7 +239,7 @@ _080C1E82:
 _080C1EB8: .4byte 0x0300319C
 _080C1EBC: .4byte 0x030031C4
 _080C1EC0: .4byte 0x02039988
-_080C1EC4: .4byte 0x080C1CBD
+_080C1EC4: .4byte VblankCb_TrainerCard
 .LTask_TrainerCard_Case8:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1674,7 +1674,7 @@ SetTrainerCardCb2: @ 0x080C2A34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C2A40: .4byte 0x080C1D3D
+_080C2A40: .4byte CB2_TrainerCard
 	thumb_func_end SetTrainerCardCb2
 
 	thumb_func_start SetUpTrainerCardTask
@@ -1690,7 +1690,7 @@ SetUpTrainerCardTask: @ 0x080C2A44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C2A64: .4byte 0x080C1D8D
+_080C2A64: .4byte Task_TrainerCard
 	thumb_func_end SetUpTrainerCardTask
 
 	thumb_func_start PrintAllOnCardFront
@@ -4606,8 +4606,8 @@ FlipTrainerCard: @ 0x080C424C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C426C: .4byte 0x080C4295
-_080C4270: .4byte 0x080C1D01
+_080C426C: .4byte Task_DoCardFlipTask
+_080C4270: .4byte HblankCb_TrainerCard
 	thumb_func_end FlipTrainerCard
 
 	thumb_func_start IsCardFlipTaskActive
@@ -4622,7 +4622,7 @@ IsCardFlipTaskActive: @ 0x080C4274
 	movs r0, #0
 	b _080C428E
 	.align 2, 0
-_080C4288: .4byte 0x080C4295
+_080C4288: .4byte Task_DoCardFlipTask
 _080C428C:
 	movs r0, #1
 _080C428E:
@@ -5209,7 +5209,7 @@ Task_EndCardFlip: @ 0x080C46E4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C470C: .4byte 0x080C4295
+_080C470C: .4byte Task_DoCardFlipTask
 	thumb_func_end Task_EndCardFlip
 
 	thumb_func_start ShowPlayerTrainerCard
@@ -5236,7 +5236,7 @@ ShowPlayerTrainerCard: @ 0x080C4710
 _080C4738: .4byte 0x02039988
 _080C473C: .4byte 0x00007C98
 _080C4740: .4byte 0x0000051C
-_080C4744: .4byte 0x080C5165
+_080C4744: .4byte CB2_ReshowFrontierPass
 _080C4748: .4byte 0x00007FFF
 _080C474C:
 	movs r2, #0xa3
@@ -5274,7 +5274,7 @@ _080C4776:
 	bx r0
 	.align 2, 0
 _080C4790: .4byte 0x02039988
-_080C4794: .4byte 0x080C22B5
+_080C4794: .4byte CB2_InitTrainerCard
 	thumb_func_end ShowPlayerTrainerCard
 
 	thumb_func_start ShowTrainerCardInLink
@@ -5313,7 +5313,7 @@ _080C47D8: .4byte 0x02039988
 _080C47DC: .4byte 0x00007C98
 _080C47E0: .4byte 0x0000051C
 _080C47E4: .4byte 0x020397F8
-_080C47E8: .4byte 0x080C22B5
+_080C47E8: .4byte CB2_InitTrainerCard
 	thumb_func_end ShowTrainerCardInLink
 
 	thumb_func_start InitTrainerCardData

@@ -246,9 +246,9 @@ _0812FFE4: .4byte 0x02039BFC
 _0812FFE8: .4byte 0x0858F648
 _0812FFEC: .4byte 0x040000D4
 _0812FFF0: .4byte 0x85000100
-_0812FFF4: .4byte 0x08130329
+_0812FFF4: .4byte VBlankCB_ContestPainting
 _0812FFF8: .4byte 0x030011F0
-_0812FFFC: .4byte 0x0812FE31
+_0812FFFC: .4byte CB2_HoldContestPainting
 	thumb_func_end ShowContestPainting
 
 	thumb_func_start HoldContestPainting
@@ -352,7 +352,7 @@ _081300BA:
 	bx r0
 	.align 2, 0
 _081300C0: .4byte 0x02037C74
-_081300C4: .4byte 0x0812FE45
+_081300C4: .4byte CB2_QuitContestPainting
 _081300C8: .4byte 0x030011F6
 _081300CC: .4byte 0x030011F4
 	thumb_func_end HoldContestPainting

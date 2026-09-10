@@ -68,7 +68,7 @@ _080E22BC: .4byte 0x00001E34
 _080E22C0: .4byte 0x00001E38
 _080E22C4: .4byte 0x00001E30
 _080E22C8: .4byte 0x00001E3C
-_080E22CC: .4byte 0x080E22D1
+_080E22CC: .4byte C2_NamingScreen
 	thumb_func_end DoNamingScreen
 
 	thumb_func_start C2_NamingScreen
@@ -498,8 +498,8 @@ CreateNamingScreenTask: @ 0x080E265C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E2670: .4byte 0x080E2679
-_080E2674: .4byte 0x080E474D
+_080E2670: .4byte Task_NamingScreen
+_080E2674: .4byte CB2_NamingScreen
 	thumb_func_end CreateNamingScreenTask
 
 	thumb_func_start Task_NamingScreen
@@ -977,7 +977,7 @@ _080E2A64: .4byte 0x02037C74
 _080E2A68: .4byte 0x02039C34
 _080E2A6C: .4byte 0x00001E2C
 _080E2A70: .4byte 0x00001E3C
-_080E2A74: .4byte 0x080E2679
+_080E2A74: .4byte Task_NamingScreen
 	thumb_func_end MainState_WaitFadeOutAndExit
 
 	thumb_func_start DisplaySentToPCMessage
@@ -1214,7 +1214,7 @@ StartPageSwapAnim: @ 0x080E2C6C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E2C88: .4byte 0x080E2C8D
+_080E2C88: .4byte Task_HandlePageSwapAnim
 	thumb_func_end StartPageSwapAnim
 
 	thumb_func_start Task_HandlePageSwapAnim
@@ -1259,7 +1259,7 @@ IsPageSwapAnimNotInProgress: @ 0x080E2CC4
 	movs r0, #0
 	b _080E2CDE
 	.align 2, 0
-_080E2CD8: .4byte 0x080E2C8D
+_080E2CD8: .4byte Task_HandlePageSwapAnim
 _080E2CDC:
 	movs r0, #1
 _080E2CDE:
@@ -1449,7 +1449,7 @@ PageSwapAnimState_Done: @ 0x080E2E34
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2E4C: .4byte 0x080E2C8D
+_080E2E4C: .4byte Task_HandlePageSwapAnim
 	thumb_func_end PageSwapAnimState_Done
 
 	thumb_func_start MoveCursorToOKButton
@@ -3122,7 +3122,7 @@ InputInit: @ 0x080E3AD0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3AE0: .4byte 0x080E3B35
+_080E3AE0: .4byte NamingScreen_Task_HandleInput
 	thumb_func_end InputInit
 
 	thumb_func_start GetInputEvent
@@ -3141,7 +3141,7 @@ GetInputEvent: @ 0x080E3AE4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E3B00: .4byte 0x080E3B35
+_080E3B00: .4byte NamingScreen_Task_HandleInput
 _080E3B04: .4byte 0x03005B60
 	thumb_func_end GetInputEvent
 
@@ -3165,7 +3165,7 @@ SetInputState: @ 0x080E3B08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3B2C: .4byte 0x080E3B35
+_080E3B2C: .4byte NamingScreen_Task_HandleInput
 _080E3B30: .4byte 0x03005B60
 	thumb_func_end SetInputState
 
@@ -4825,7 +4825,7 @@ NamingScreen_InitDisplayMode: @ 0x080E4778
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E4784: .4byte 0x080E4789
+_080E4784: .4byte VBlankCB_NamingScreen
 	thumb_func_end NamingScreen_InitDisplayMode
 
 	thumb_func_start VBlankCB_NamingScreen
@@ -4952,7 +4952,7 @@ Debug_NamingScreenPlayer: @ 0x080E4868
 	bx r0
 	.align 2, 0
 _080E4888: .4byte 0x03005AF0
-_080E488C: .4byte 0x08085AFD
+_080E488C: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end Debug_NamingScreenPlayer
 
 	thumb_func_start Debug_NamingScreenBox
@@ -4974,7 +4974,7 @@ Debug_NamingScreenBox: @ 0x080E4890
 	bx r0
 	.align 2, 0
 _080E48B0: .4byte 0x03005AF0
-_080E48B4: .4byte 0x08085AFD
+_080E48B4: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end Debug_NamingScreenBox
 
 	thumb_func_start Debug_NamingScreenCaughtMon
@@ -4996,7 +4996,7 @@ Debug_NamingScreenCaughtMon: @ 0x080E48B8
 	bx r0
 	.align 2, 0
 _080E48D8: .4byte 0x03005AF0
-_080E48DC: .4byte 0x08085AFD
+_080E48DC: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end Debug_NamingScreenCaughtMon
 
 	thumb_func_start Debug_NamingScreenNickname
@@ -5018,6 +5018,6 @@ Debug_NamingScreenNickname: @ 0x080E48E0
 	bx r0
 	.align 2, 0
 _080E4900: .4byte 0x03005AF0
-_080E4904: .4byte 0x08085AFD
+_080E4904: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end Debug_NamingScreenNickname
 

@@ -2704,7 +2704,7 @@ _0804053E:
 	bx r1
 	.align 2, 0
 _0804055C: .4byte 0x03005A64
-_08040560: .4byte 0x0803B601
+_08040560: .4byte BattleTurnPassed
 	thumb_func_end DoFieldEndTurnEffects
 
 	thumb_func_start BattleScriptPop
@@ -9860,7 +9860,7 @@ BattleScriptExecute: @ 0x08044098
 _080440C4: .4byte 0x02023EB8
 _080440C8: .4byte 0x0202414C
 _080440CC: .4byte 0x03005A64
-_080440D0: .4byte 0x0803DC59
+_080440D0: .4byte RunBattleScriptCommands_PopCallbacksStack
 _080440D4: .4byte 0x02023D27
 	thumb_func_end BattleScriptExecute
 
@@ -9894,7 +9894,7 @@ BattleScriptPushCursorAndCallback: @ 0x080440D8
 _0804410C: .4byte 0x02023EB8
 _08044110: .4byte 0x0202414C
 _08044114: .4byte 0x03005A64
-_08044118: .4byte 0x0803DCCD
+_08044118: .4byte RunBattleScriptCommands
 	thumb_func_end BattleScriptPushCursorAndCallback
 
 	thumb_func_start ItemBattleEffects

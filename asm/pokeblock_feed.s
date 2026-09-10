@@ -230,8 +230,8 @@ _08179C04:
 	movs r0, #1
 	b _08179C1E
 	.align 2, 0
-_08179C14: .4byte 0x08179A3D
-_08179C18: .4byte 0x08179A21
+_08179C14: .4byte VBlankCB_PokeblockFeed
+_08179C18: .4byte CB2_PokeblockFeed
 _08179C1C:
 	movs r0, #0
 _08179C1E:
@@ -656,7 +656,7 @@ _08179FB0:
 	str r0, [r1]
 	b _0817A00C
 	.align 2, 0
-_08179FB8: .4byte 0x0817A07D
+_08179FB8: .4byte Task_HandleMonAtePokeblock
 _08179FBC:
 	ldr r0, _08179FD8
 	ldr r0, [r0]
@@ -727,7 +727,7 @@ LaunchPokeblockFeedTask: @ 0x0817A020
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A044: .4byte 0x08179EE9
+_0817A044: .4byte Task_HandlePokeblockFeed
 _0817A048: .4byte 0x03005B60
 	thumb_func_end LaunchPokeblockFeedTask
 
@@ -755,7 +755,7 @@ _0817A06E:
 	bx r0
 	.align 2, 0
 _0817A074: .4byte 0x03005B60
-_0817A078: .4byte 0x0817A1D9
+_0817A078: .4byte Task_PaletteFadeToReturn
 	thumb_func_end Task_WaitForAtePokeblockText
 
 	thumb_func_start Task_HandleMonAtePokeblock
@@ -864,7 +864,7 @@ _0817A164: .4byte 0x02021C7C
 _0817A168: .4byte sText_Var1DisdainfullyAteVar2
 _0817A16C: .4byte 0x030030B4
 _0817A170: .4byte 0x03005B60
-_0817A174: .4byte 0x0817A04D
+_0817A174: .4byte Task_WaitForAtePokeblockText
 	thumb_func_end Task_HandleMonAtePokeblock
 
 	thumb_func_start Task_ReturnAfterPaletteFade
@@ -934,7 +934,7 @@ Task_PaletteFadeToReturn: @ 0x0817A1D8
 	bx r0
 	.align 2, 0
 _0817A208: .4byte 0x03005B60
-_0817A20C: .4byte 0x0817A179
+_0817A20C: .4byte Task_ReturnAfterPaletteFade
 	thumb_func_end Task_PaletteFadeToReturn
 
 	thumb_func_start CreateMonSprite
@@ -1064,7 +1064,7 @@ PrepareMonToMoveToPokeblock: @ 0x0817A2EC
 	.align 2, 0
 _0817A314: .4byte 0x020205AC
 _0817A318: .4byte 0x0000FFF8
-_0817A31C: .4byte 0x0817A321
+_0817A31C: .4byte SpriteCB_MonJumpForPokeblock
 	thumb_func_end PrepareMonToMoveToPokeblock
 
 	thumb_func_start SpriteCB_MonJumpForPokeblock

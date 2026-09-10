@@ -3151,7 +3151,7 @@ IsUpdateLinkStateCBActive: @ 0x080856F4
 	b _0808570E
 	.align 2, 0
 _08085704: .4byte 0x03002360
-_08085708: .4byte 0x0808653D
+_08085708: .4byte CB1_UpdateLinkState
 _0808570C:
 	movs r0, #1
 _0808570E:
@@ -3218,7 +3218,7 @@ _08085780:
 	bx r0
 	.align 2, 0
 _08085784: .4byte 0x03002360
-_08085788: .4byte 0x080857C5
+_08085788: .4byte CB2_Overworld
 	thumb_func_end CB1_Overworld
 
 	thumb_func_start OverworldBasic
@@ -3365,11 +3365,11 @@ CB2_NewGame: @ 0x08085860
 	bx r0
 	.align 2, 0
 _080858A8: .4byte 0x03005B0C
-_080858AC: .4byte 0x080FBD51
+_080858AC: .4byte ExecuteTruckSequence
 _080858B0: .4byte 0x03005B10
 _080858B4: .4byte 0x03002798
-_080858B8: .4byte 0x0808576D
-_080858BC: .4byte 0x080857C5
+_080858B8: .4byte CB1_Overworld
+_080858BC: .4byte CB2_Overworld
 	thumb_func_end CB2_NewGame
 
 	thumb_func_start CB2_WhiteOut
@@ -3414,9 +3414,9 @@ _08085918:
 	.align 2, 0
 _08085920: .4byte 0x03002360
 _08085924: .4byte 0x03005B0C
-_08085928: .4byte 0x080AECC5
-_0808592C: .4byte 0x0808576D
-_08085930: .4byte 0x080857C5
+_08085928: .4byte FieldCB_WarpExitFadeFromBlack
+_0808592C: .4byte CB1_Overworld
+_08085930: .4byte CB2_Overworld
 	thumb_func_end CB2_WhiteOut
 
 	thumb_func_start CB2_LoadMap
@@ -3435,9 +3435,9 @@ CB2_LoadMap: @ 0x08085934
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085958: .4byte 0x08137271
+_08085958: .4byte c2_change_map
 _0808595C: .4byte 0x03002360
-_08085960: .4byte 0x08085965
+_08085960: .4byte CB2_LoadMap2
 	thumb_func_end CB2_LoadMap
 
 	thumb_func_start CB2_LoadMap2
@@ -3454,8 +3454,8 @@ CB2_LoadMap2: @ 0x08085964
 	bx r0
 	.align 2, 0
 _08085980: .4byte 0x03002798
-_08085984: .4byte 0x0808576D
-_08085988: .4byte 0x080857C5
+_08085984: .4byte CB1_Overworld
+_08085988: .4byte CB2_Overworld
 	thumb_func_end CB2_LoadMap2
 
 	thumb_func_start CB2_ReturnToFieldContestHall
@@ -3490,8 +3490,8 @@ _080859CA:
 	bx r0
 	.align 2, 0
 _080859D0: .4byte 0x03002360
-_080859D4: .4byte 0x0808576D
-_080859D8: .4byte 0x080857C5
+_080859D4: .4byte CB1_Overworld
+_080859D8: .4byte CB2_Overworld
 	thumb_func_end CB2_ReturnToFieldContestHall
 
 	thumb_func_start CB2_ReturnToFieldCableClub
@@ -3507,7 +3507,7 @@ CB2_ReturnToFieldCableClub: @ 0x080859DC
 	bx r0
 	.align 2, 0
 _080859F4: .4byte 0x03005B0C
-_080859F8: .4byte 0x080AEC11
+_080859F8: .4byte FieldCB_ReturnToFieldWirelessLink
 _080859FC: .4byte 0x08085A01
 	thumb_func_end CB2_ReturnToFieldCableClub
 
@@ -3529,8 +3529,8 @@ _08085A20:
 	bx r0
 	.align 2, 0
 _08085A24: .4byte 0x03002798
-_08085A28: .4byte 0x0808653D
-_08085A2C: .4byte 0x080857C5
+_08085A28: .4byte CB1_UpdateLinkState
+_08085A2C: .4byte CB2_Overworld
 	thumb_func_end c2_80567AC
 
 	thumb_func_start CB2_ReturnToField
@@ -3543,7 +3543,7 @@ CB2_ReturnToField: @ 0x08085A30
 	bl SetMainCallback2
 	b _08085A52
 	.align 2, 0
-_08085A44: .4byte 0x08085A81
+_08085A44: .4byte CB2_ReturnToFieldLink
 _08085A48:
 	bl FieldClearVBlankHBlankCallbacks
 	ldr r0, _08085A58
@@ -3552,7 +3552,7 @@ _08085A52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085A58: .4byte 0x08085A5D
+_08085A58: .4byte CB2_ReturnToFieldLocal
 	thumb_func_end CB2_ReturnToField
 
 	thumb_func_start CB2_ReturnToFieldLocal
@@ -3570,7 +3570,7 @@ _08085A72:
 	bx r0
 	.align 2, 0
 _08085A78: .4byte 0x03002798
-_08085A7C: .4byte 0x080857C5
+_08085A7C: .4byte CB2_Overworld
 	thumb_func_end CB2_ReturnToFieldLocal
 
 	thumb_func_start CB2_ReturnToFieldLink
@@ -3590,7 +3590,7 @@ _08085A9A:
 	bx r0
 	.align 2, 0
 _08085AA0: .4byte 0x03002798
-_08085AA4: .4byte 0x080857C5
+_08085AA4: .4byte CB2_Overworld
 	thumb_func_end CB2_ReturnToFieldLink
 
 	thumb_func_start CB2_ReturnToFieldFromMultiplayer
@@ -3609,10 +3609,10 @@ CB2_ReturnToFieldFromMultiplayer: @ 0x08085AA8
 	ldr r0, _08085AD8
 	b _08085AE0
 	.align 2, 0
-_08085ACC: .4byte 0x0808653D
+_08085ACC: .4byte CB1_UpdateLinkState
 _08085AD0: .4byte 0x0300319C
 _08085AD4: .4byte 0x03005B0C
-_08085AD8: .4byte 0x080AEC11
+_08085AD8: .4byte FieldCB_ReturnToFieldWirelessLink
 _08085ADC:
 	ldr r1, _08085AF4
 	ldr r0, _08085AF8
@@ -3625,7 +3625,7 @@ _08085AE0:
 	bx r0
 	.align 2, 0
 _08085AF4: .4byte 0x03005B0C
-_08085AF8: .4byte 0x080AEB11
+_08085AF8: .4byte FieldCB_ReturnToFieldCableLink
 	thumb_func_end CB2_ReturnToFieldFromMultiplayer
 
 	thumb_func_start CB2_ReturnToFieldWithOpenMenu
@@ -3640,7 +3640,7 @@ CB2_ReturnToFieldWithOpenMenu: @ 0x08085AFC
 	bx r0
 	.align 2, 0
 _08085B10: .4byte 0x03005B10
-_08085B14: .4byte 0x080AEFA1
+_08085B14: .4byte FieldCB_ReturnToFieldOpenStartMenu
 	thumb_func_end CB2_ReturnToFieldWithOpenMenu
 
 	thumb_func_start CB2_ReturnToFieldContinueScript
@@ -3655,7 +3655,7 @@ CB2_ReturnToFieldContinueScript: @ 0x08085B18
 	bx r0
 	.align 2, 0
 _08085B2C: .4byte 0x03005B0C
-_08085B30: .4byte 0x080AEA85
+_08085B30: .4byte FieldCB_ContinueScript
 	thumb_func_end CB2_ReturnToFieldContinueScript
 
 	thumb_func_start CB2_ReturnToFieldContinueScriptPlayMapMusic
@@ -3670,7 +3670,7 @@ CB2_ReturnToFieldContinueScriptPlayMapMusic: @ 0x08085B34
 	bx r0
 	.align 2, 0
 _08085B48: .4byte 0x03005B0C
-_08085B4C: .4byte 0x080AEA65
+_08085B4C: .4byte FieldCallback_ReturnToEventScript2
 	thumb_func_end CB2_ReturnToFieldContinueScriptPlayMapMusic
 
 	thumb_func_start CB2_ReturnToFieldFadeFromBlack
@@ -3685,7 +3685,7 @@ CB2_ReturnToFieldFadeFromBlack: @ 0x08085B50
 	bx r0
 	.align 2, 0
 _08085B64: .4byte 0x03005B0C
-_08085B68: .4byte 0x080AECC5
+_08085B68: .4byte FieldCB_WarpExitFadeFromBlack
 	thumb_func_end CB2_ReturnToFieldFadeFromBlack
 
 	thumb_func_start FieldCB_FadeTryShowMapPopup
@@ -3785,7 +3785,7 @@ _08085C22:
 	bl SetMainCallback2
 	b _08085C6C
 	.align 2, 0
-_08085C54: .4byte 0x08085935
+_08085C54: .4byte CB2_LoadMap
 _08085C58:
 	bl TryPutTodaysRivalTrainerOnAir
 	ldr r0, _08085C74
@@ -3800,8 +3800,8 @@ _08085C6C:
 	bx r0
 	.align 2, 0
 _08085C74: .4byte 0x03005B0C
-_08085C78: .4byte 0x08085B6D
-_08085C7C: .4byte 0x0808576D
+_08085C78: .4byte FieldCB_FadeTryShowMapPopup
+_08085C7C: .4byte CB1_Overworld
 	thumb_func_end CB2_ContinueSavedGame
 
 	thumb_func_start FieldClearVBlankHBlankCallbacks
@@ -3861,7 +3861,7 @@ SetFieldVBlankCallback: @ 0x08085CE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085CF0: .4byte 0x08085CF5
+_08085CF0: .4byte VBlankCB_Field
 	thumb_func_end SetFieldVBlankCallback
 
 	thumb_func_start VBlankCB_Field
@@ -4887,7 +4887,7 @@ ResetAllMultiplayerState: @ 0x08086590
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080865A0: .4byte 0x08086A15
+_080865A0: .4byte KeyInterCB_SelfIdle
 	thumb_func_end ResetAllMultiplayerState
 
 	thumb_func_start ClearAllPlayerKeys
@@ -5064,7 +5064,7 @@ _080866BC:
 	b _0808688A
 	.align 2, 0
 _080866CC: .4byte 0x03000E10
-_080866D0: .4byte 0x08086A5D
+_080866D0: .4byte KeyInterCB_DeferToEventScript
 _080866D4:
 	movs r0, #0x83
 	bl IsAnyPlayerInTradingState
@@ -5082,7 +5082,7 @@ _080866EA:
 	bl RunTerminateLinkScript
 	b _0808688A
 	.align 2, 0
-_080866F8: .4byte 0x08086A5D
+_080866F8: .4byte KeyInterCB_DeferToEventScript
 _080866FC:
 	mov r0, r8
 	subs r0, #0x12
@@ -5127,7 +5127,7 @@ _08086714: @ jump table
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _08086764: .4byte 0x03000E10
-_08086768: .4byte 0x08086A5D
+_08086768: .4byte KeyInterCB_DeferToEventScript
 .LHandleLinkPlayerKeyInput_Case0:
 	adds r0, r6, #0
 	bl PlayerIsAtSouthExit
@@ -5146,7 +5146,7 @@ _08086768: .4byte 0x08086A5D
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _08086790: .4byte 0x03000E10
-_08086794: .4byte 0x08086A5D
+_08086794: .4byte KeyInterCB_DeferToEventScript
 .LHandleLinkPlayerKeyInput_Case7:
 	adds r0, r6, #0
 	bl TryInteractWithPlayer
@@ -5167,7 +5167,7 @@ _08086794: .4byte 0x08086A5D
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _080867C0: .4byte 0x03000E10
-_080867C4: .4byte 0x08086A5D
+_080867C4: .4byte KeyInterCB_DeferToEventScript
 .LHandleLinkPlayerKeyInput_Case9:
 	adds r0, r6, #0
 	bl IsCableClubPlayerUnfrozen
@@ -5186,7 +5186,7 @@ _080867C4: .4byte 0x08086A5D
 	b .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8
 	.align 2, 0
 _080867EC: .4byte 0x03000E10
-_080867F0: .4byte 0x08086A81
+_080867F0: .4byte KeyInterCB_DeferToRecvQueue
 .LHandleLinkPlayerKeyInput_Case10:
 	adds r0, r6, #0
 	bl IsCableClubPlayerUnfrozen
@@ -5213,7 +5213,7 @@ _080867F0: .4byte 0x08086A81
 	b _0808688A
 	.align 2, 0
 _08086828: .4byte 0x03000E10
-_0808682C: .4byte 0x08086AA5
+_0808682C: .4byte KeyInterCB_DeferToSendQueue
 _08086830:
 	mov r1, r8
 	cmp r1, #0x1a
@@ -5250,7 +5250,7 @@ _0808685C:
 	b _0808688A
 	.align 2, 0
 _08086874: .4byte 0x03000E10
-_08086878: .4byte 0x08086A15
+_08086878: .4byte KeyInterCB_SelfIdle
 _0808687C:
 	ldr r0, _08086898
 	adds r1, r7, r0
@@ -5547,7 +5547,7 @@ _08086A74:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086A7C: .4byte 0x08086A51
+_08086A7C: .4byte KeyInterCB_Idle
 	thumb_func_end KeyInterCB_DeferToEventScript
 
 	thumb_func_start KeyInterCB_DeferToRecvQueue
@@ -5567,7 +5567,7 @@ _08086A98:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086AA0: .4byte 0x08086A51
+_08086AA0: .4byte KeyInterCB_Idle
 	thumb_func_end KeyInterCB_DeferToRecvQueue
 
 	thumb_func_start KeyInterCB_DeferToSendQueue
@@ -5587,7 +5587,7 @@ _08086ABC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086AC4: .4byte 0x08086A51
+_08086AC4: .4byte KeyInterCB_Idle
 	thumb_func_end KeyInterCB_DeferToSendQueue
 
 	thumb_func_start KeyInterCB_DoNothingAndKeepAlive
@@ -5620,7 +5620,7 @@ KeyInterCB_Ready: @ 0x08086AD4
 	.align 2, 0
 _08086AF8: .4byte 0x03000E10
 _08086AFC: .4byte 0x03002360
-_08086B00: .4byte 0x08086AC9
+_08086B00: .4byte KeyInterCB_DoNothingAndKeepAlive
 _08086B04:
 	bl CheckRfuKeepAliveTimer
 _08086B08:
@@ -5640,7 +5640,7 @@ KeyInterCB_SetReady: @ 0x08086B10
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086B20: .4byte 0x08086AD5
+_08086B20: .4byte KeyInterCB_Ready
 	thumb_func_end KeyInterCB_SetReady
 
 	thumb_func_start KeyInterCB_SendNothing_2
@@ -5674,7 +5674,7 @@ _08086B4E:
 	.align 2, 0
 _08086B54: .4byte 0x03000E10
 _08086B58: .4byte CableClub_EventScript_InitWirelessLink
-_08086B5C: .4byte 0x08086B25
+_08086B5C: .4byte KeyInterCB_SendNothing_2
 	thumb_func_end KeyInterCB_WaitForPlayersToExit
 
 	thumb_func_start KeyInterCB_SendExitRoomKey
@@ -5686,7 +5686,7 @@ KeyInterCB_SendExitRoomKey: @ 0x08086B60
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086B70: .4byte 0x08086B29
+_08086B70: .4byte KeyInterCB_WaitForPlayersToExit
 	thumb_func_end KeyInterCB_SendExitRoomKey
 
 	thumb_func_start KeyInterCB_SendNothing
@@ -5732,10 +5732,10 @@ _08086BB4:
 	b _08086BDC
 	.align 2, 0
 _08086BB8: .4byte 0x03000E14
-_08086BBC: .4byte 0x08086AD5
+_08086BBC: .4byte KeyInterCB_Ready
 _08086BC0: .4byte 0x03000E10
 _08086BC4: .4byte 0x03005B14
-_08086BC8: .4byte 0x08086AC9
+_08086BC8: .4byte KeyInterCB_DoNothingAndKeepAlive
 _08086BCC:
 	movs r0, #0x82
 	bl AreAllPlayersInTradingState
@@ -5769,7 +5769,7 @@ SetInCableClubSeat: @ 0x08086BEC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086BFC: .4byte 0x08086B11
+_08086BFC: .4byte KeyInterCB_SetReady
 	thumb_func_end SetInCableClubSeat
 
 	thumb_func_start SetLinkWaitingForScript
@@ -5781,7 +5781,7 @@ SetLinkWaitingForScript: @ 0x08086C00
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086C10: .4byte 0x08086A5D
+_08086C10: .4byte KeyInterCB_DeferToEventScript
 	thumb_func_end SetLinkWaitingForScript
 
 	thumb_func_start QueueExitLinkRoomKey
@@ -5793,7 +5793,7 @@ QueueExitLinkRoomKey: @ 0x08086C14
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086C24: .4byte 0x08086B61
+_08086C24: .4byte KeyInterCB_SendExitRoomKey
 	thumb_func_end QueueExitLinkRoomKey
 
 	thumb_func_start SetStartedCableClubActivity
@@ -5805,7 +5805,7 @@ SetStartedCableClubActivity: @ 0x08086C28
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08086C38: .4byte 0x08086B75
+_08086C38: .4byte KeyInterCB_SendNothing
 	thumb_func_end SetStartedCableClubActivity
 
 	thumb_func_start LoadTradeRoomPlayer
@@ -6263,8 +6263,8 @@ _08086F78:
 	b _08086F92
 	.align 2, 0
 _08086F7C: .4byte 0x03000E14
-_08086F80: .4byte 0x08086A81
-_08086F84: .4byte 0x08086A5D
+_08086F80: .4byte KeyInterCB_DeferToRecvQueue
+_08086F84: .4byte KeyInterCB_DeferToEventScript
 _08086F88: .4byte 0x03000E18
 _08086F8C: .4byte 0x02037C74
 _08086F90:
@@ -6298,7 +6298,7 @@ _08086FBC:
 	b _08086FCA
 	.align 2, 0
 _08086FC0: .4byte 0x03000E14
-_08086FC4: .4byte 0x08086AA5
+_08086FC4: .4byte KeyInterCB_DeferToSendQueue
 _08086FC8:
 	movs r0, #1
 _08086FCA:
@@ -7160,7 +7160,7 @@ _080875DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080875E8: .4byte 0x080875F1
+_080875E8: .4byte SpriteCB_LinkPlayer
 _080875EC: .4byte 0x020205AC
 	thumb_func_end CreateLinkPlayerSprite
 

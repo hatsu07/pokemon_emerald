@@ -255,7 +255,7 @@ ExecuteWhiteOut: @ 0x080F9FBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9FD0: .4byte 0x080F9EE5
+_080F9FD0: .4byte Task_WhiteOut
 	thumb_func_end ExecuteWhiteOut
 
 	thumb_func_start DoPoisonFieldEffect

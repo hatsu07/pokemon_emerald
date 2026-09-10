@@ -104,7 +104,7 @@ _081BE3B4:
 	.align 2, 0
 _081BE3BC: .4byte 0x03005AEC
 _081BE3C0: .4byte gMirageTowerData_085E7FD4
-_081BE3C4: .4byte 0x081BE335
+_081BE3C4: .4byte UpdateMirageTowerPulseBlend
 	thumb_func_end TryStartMirageTowerPulseBlendEffect
 
 	thumb_func_start ClearMirageTowerPulseBlendEffect
@@ -157,7 +157,7 @@ _081BE424:
 	.align 2, 0
 _081BE42C: .4byte 0x03005AEC
 _081BE430: .4byte 0x0203CBE4
-_081BE434: .4byte 0x081BE335
+_081BE434: .4byte UpdateMirageTowerPulseBlend
 	thumb_func_end ClearMirageTowerPulseBlendEffect
 
 	thumb_func_start SetMirageTowerVisibility
@@ -214,7 +214,7 @@ StartPlayerDescendMirageTower: @ 0x081BE490
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE4A0: .4byte 0x081BE4A5
+_081BE4A0: .4byte PlayerDescendMirageTower
 	thumb_func_end StartPlayerDescendMirageTower
 
 	thumb_func_start PlayerDescendMirageTower
@@ -334,7 +334,7 @@ StartScreenShake: @ 0x081BE538
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE594: .4byte 0x081BE59D
+_081BE594: .4byte DoScreenShake
 _081BE598: .4byte 0x03005B60
 	thumb_func_end StartScreenShake
 
@@ -410,7 +410,7 @@ _081BE624:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE628: .4byte 0x081BE65D
+_081BE628: .4byte WaitCeilingCrumble
 _081BE62C: .4byte 0x03005B60
 	thumb_func_end IncrementCeilingCrumbleFinishedCount
 
@@ -432,7 +432,7 @@ DoMirageTowerCeilingCrumble: @ 0x081BE630
 	bx r0
 	.align 2, 0
 _081BE654: .4byte gMirageTowerData_085E7F50
-_081BE658: .4byte 0x081BE65D
+_081BE658: .4byte WaitCeilingCrumble
 	thumb_func_end DoMirageTowerCeilingCrumble
 
 	thumb_func_start WaitCeilingCrumble
@@ -468,7 +468,7 @@ _081BE68C:
 	bx r0
 	.align 2, 0
 _081BE694: .4byte 0x03005B68
-_081BE698: .4byte 0x081BE69D
+_081BE698: .4byte FinishCeilingCrumbleTask
 	thumb_func_end WaitCeilingCrumble
 
 	thumb_func_start FinishCeilingCrumbleTask
@@ -658,7 +658,7 @@ StartMirageTowerDisintegration: @ 0x081BE7F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE800: .4byte 0x081BE9ED
+_081BE800: .4byte DoMirageTowerDisintegration
 	thumb_func_end StartMirageTowerDisintegration
 
 	thumb_func_start StartMirageTowerFossilFallAndSink
@@ -670,7 +670,7 @@ StartMirageTowerFossilFallAndSink: @ 0x081BE804
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE814: .4byte 0x081BE891
+_081BE814: .4byte InitMirageTowerShake
 	thumb_func_end StartMirageTowerFossilFallAndSink
 
 	thumb_func_start StartMirageTowerShake
@@ -682,7 +682,7 @@ StartMirageTowerShake: @ 0x081BE818
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE828: .4byte 0x081BECC5
+_081BE828: .4byte DoFossilFallAndSink
 	thumb_func_end StartMirageTowerShake
 
 	thumb_func_start SetBgShakeOffsets
@@ -891,7 +891,7 @@ _081BE9DC:
 	bx r0
 	.align 2, 0
 _081BE9E4: .4byte 0x0203CBE0
-_081BE9E8: .4byte 0x081BE851
+_081BE9E8: .4byte UpdateBgShake
 	thumb_func_end InitMirageTowerShake
 
 	thumb_func_start DoMirageTowerDisintegration
@@ -1171,7 +1171,7 @@ _081BEC18:
 	bl SetBgShakeOffsets
 	b .LDoMirageTowerDisintegration_Case1
 	.align 2, 0
-_081BEC28: .4byte 0x081BE851
+_081BEC28: .4byte UpdateBgShake
 _081BEC2C: .4byte 0x0203CBE0
 .LDoMirageTowerDisintegration_Case4:
 	ldr r4, _081BEC5C
@@ -1438,7 +1438,7 @@ _081BEE14:
 _081BEE58: .4byte 0x000001FF
 _081BEE5C: .4byte 0x0203CBD8
 _081BEE60: .4byte 0x020205AC
-_081BEE64: .4byte 0x081BEEE5
+_081BEE64: .4byte berry_fix_text_update
 .LDoFossilFallAndSink_Case6:
 	ldr r3, _081BEEB4
 	ldr r5, _081BEEB8

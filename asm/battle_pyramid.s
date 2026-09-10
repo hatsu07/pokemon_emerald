@@ -1200,7 +1200,7 @@ SetPyramidFloorPalette: @ 0x081A9540
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9550: .4byte 0x081A9555
+_081A9550: .4byte Task_SetPyramidFloorPalette
 	thumb_func_end SetPyramidFloorPalette
 
 	thumb_func_start Task_SetPyramidFloorPalette

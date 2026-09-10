@@ -192,7 +192,7 @@ _081AFE6C:
 	.align 2, 0
 _081AFE7C: .4byte 0x02024190
 _081AFE80: .4byte 0x030030B4
-_081AFE84: .4byte 0x081AFEB9
+_081AFE84: .4byte PartyMenuInitCallback
 	thumb_func_end InitPartyMenu
 
 	thumb_func_start PartyMenuCallback
@@ -548,8 +548,8 @@ _081B0170:
 	movs r0, #1
 	b _081B018A
 	.align 2, 0
-_081B0180: .4byte 0x081AFEA5
-_081B0184: .4byte 0x081AFE89
+_081B0180: .4byte PartyMenuVBlankCallback
+_081B0184: .4byte PartyMenuCallback
 _081B0188:
 	movs r0, #0
 _081B018A:
@@ -582,9 +582,9 @@ PartyMenuExit: @ 0x081B0194
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B01C4: .4byte 0x081B01D1
-_081B01C8: .4byte 0x081AFEA5
-_081B01CC: .4byte 0x081AFE89
+_081B01C4: .4byte PartyMenuExitTask
+_081B01C8: .4byte PartyMenuVBlankCallback
+_081B01CC: .4byte PartyMenuCallback
 	thumb_func_end PartyMenuExit
 
 	thumb_func_start PartyMenuExitTask
@@ -2627,9 +2627,9 @@ _081B118E:
 	.align 2, 0
 _081B11A4: .4byte 0x0203CB94
 _081B11A8: .4byte 0x0203CB90
-_081B11AC: .4byte 0x081B8DE1
+_081B11AC: .4byte CB2_SetUpExitToBattleScreen
 _081B11B0: .4byte 0x03006068
-_081B11B4: .4byte 0x081B6435
+_081B11B4: .4byte Task_ClosePartyMenuAfterText
 .LHandleChooseMonSelection_Case9:
 	adds r0, r4, #0
 	bl IsSelectedMonNotEgg
@@ -2860,7 +2860,7 @@ _081B135A:
 _081B138C: .4byte 0x0203CB90
 _081B1390: .4byte 0x02021C7C
 _081B1394: .4byte 0x03005B60
-_081B1398: .4byte 0x081B13A5
+_081B1398: .4byte Task_CancelChooseMonYesNo
 _081B139C:
 	movs r0, #0
 _081B139E:
@@ -2893,7 +2893,7 @@ _081B13C8:
 	bx r0
 	.align 2, 0
 _081B13D0: .4byte 0x03005B60
-_081B13D4: .4byte 0x081B13D9
+_081B13D4: .4byte Task_HandleCancelChooseMonYesNoInput
 	thumb_func_end Task_CancelChooseMonYesNo
 
 	thumb_func_start Task_HandleCancelChooseMonYesNoInput
@@ -3527,7 +3527,7 @@ DisplayPartyMenuMessage: @ 0x081B182C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B1854: .4byte 0x081B185D
+_081B1854: .4byte Task_PrintAndWaitForText
 _081B1858: .4byte 0x03005B60
 	thumb_func_end DisplayPartyMenuMessage
 
@@ -3578,7 +3578,7 @@ IsPartyMenuTextPrinterActive: @ 0x081B18A4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B18B4: .4byte 0x081B185D
+_081B18B4: .4byte Task_PrintAndWaitForText
 	thumb_func_end IsPartyMenuTextPrinterActive
 
 	thumb_func_start Task_WaitForLinkAndReturnToChooseMon
@@ -3606,7 +3606,7 @@ _081B18DE:
 	bx r0
 	.align 2, 0
 _081B18E4: .4byte 0x03005B60
-_081B18E8: .4byte 0x081B1041
+_081B18E8: .4byte Task_HandleChooseMonInput
 	thumb_func_end Task_WaitForLinkAndReturnToChooseMon
 
 	thumb_func_start Task_ReturnToChooseMonAfterText
@@ -3639,7 +3639,7 @@ Task_ReturnToChooseMonAfterText: @ 0x081B18EC
 	b _081B1942
 	.align 2, 0
 _081B1928: .4byte 0x03005B60
-_081B192C: .4byte 0x081B18B9
+_081B192C: .4byte Task_WaitForLinkAndReturnToChooseMon
 _081B1930:
 	movs r0, #0
 	bl DisplayPartyMenuStdMessage
@@ -3657,7 +3657,7 @@ _081B1944:
 	bx r0
 	.align 2, 0
 _081B194C: .4byte 0x03005B60
-_081B1950: .4byte 0x081B1041
+_081B1950: .4byte Task_HandleChooseMonInput
 	thumb_func_end Task_ReturnToChooseMonAfterText
 
 	thumb_func_start DisplayGaveHeldItemMessage
@@ -4044,7 +4044,7 @@ PartyMenuModifyHP: @ 0x081B1BE8
 	.align 2, 0
 _081B1C6C: .4byte 0x02024190
 _081B1C70: .4byte 0x03005B68
-_081B1C74: .4byte 0x081B1B31
+_081B1C74: .4byte Task_PartyMenuModifyHP
 	thumb_func_end PartyMenuModifyHP
 
 	thumb_func_start ResetHPTaskData
@@ -4101,7 +4101,7 @@ _081B1CDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B1CE0: .4byte 0x081B1B31
+_081B1CE0: .4byte Task_PartyMenuModifyHP
 	thumb_func_end ResetHPTaskData
 
 	thumb_func_start pokemon_ailments_get_primary
@@ -4380,7 +4380,7 @@ _081B1ECE:
 	.align 2, 0
 _081B1ED4: .4byte gText_PkmnCantParticipate
 _081B1ED8: .4byte 0x03005B60
-_081B1EDC: .4byte 0x081B18ED
+_081B1EDC: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end TryEnterMonForMinigame
 
 	thumb_func_start CancelParticipationPrompt
@@ -4407,7 +4407,7 @@ CancelParticipationPrompt: @ 0x081B1EE0
 	.align 2, 0
 _081B1F0C: .4byte gText_CancelParticipation
 _081B1F10: .4byte 0x03005B60
-_081B1F14: .4byte 0x081B1F19
+_081B1F14: .4byte Task_CancelParticipationYesNo
 	thumb_func_end CancelParticipationPrompt
 
 	thumb_func_start Task_CancelParticipationYesNo
@@ -4434,7 +4434,7 @@ _081B1F3C:
 	bx r0
 	.align 2, 0
 _081B1F44: .4byte 0x03005B60
-_081B1F48: .4byte 0x081B1F4D
+_081B1F48: .4byte Task_HandleCancelParticipationYesNoInput
 	thumb_func_end Task_CancelParticipationYesNo
 
 	thumb_func_start Task_HandleCancelParticipationYesNoInput
@@ -4484,7 +4484,7 @@ _081B1F98:
 	bx r0
 	.align 2, 0
 _081B1FA0: .4byte 0x03005B60
-_081B1FA4: .4byte 0x081B18ED
+_081B1FA4: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end Task_HandleCancelParticipationYesNoInput
 
 	thumb_func_start CanMonLearnTMTutor
@@ -6963,7 +6963,7 @@ _081B3314:
 _081B3350: .4byte 0x02021C7C
 _081B3354: .4byte gText_PkmnNotHolding
 _081B3358: .4byte 0x03005B60
-_081B335C: .4byte 0x081B433D
+_081B335C: .4byte Task_UpdateHeldItemSprite
 _081B3360:
 	ldrb r4, [r4, #9]
 	adds r0, r5, #0
@@ -7018,7 +7018,7 @@ _081B33C0:
 	bx r0
 	.align 2, 0
 _081B33C8: .4byte 0x03005B60
-_081B33CC: .4byte 0x081B33D1
+_081B33CC: .4byte HandleMenuInput
 	thumb_func_end Task_TryCreateSelectionWindow
 
 	thumb_func_start HandleMenuInput
@@ -7136,7 +7136,7 @@ CursorCb_Give: @ 0x081B349C
 	bx r0
 	.align 2, 0
 _081B34C0: .4byte 0x0203CB90
-_081B34C4: .4byte 0x081B34C9
+_081B34C4: .4byte CB2_ShowPokemonSummaryScreen
 	thumb_func_end CursorCb_Give
 
 	thumb_func_start CB2_ShowPokemonSummaryScreen
@@ -7166,7 +7166,7 @@ CB2_ShowPokemonSummaryScreen: @ 0x081B34C8
 _081B34F8: .4byte 0x0203CB94
 _081B34FC: .4byte 0x02024190
 _081B3500: .4byte 0x0202418D
-_081B3504: .4byte 0x081B3535
+_081B3504: .4byte CB2_ReturnToPartyMenuFromSummaryScreen
 _081B3508:
 	ldr r1, _081B3528
 	ldrb r2, [r4, #9]
@@ -7187,7 +7187,7 @@ _081B3520:
 	.align 2, 0
 _081B3528: .4byte 0x02024190
 _081B352C: .4byte 0x0202418D
-_081B3530: .4byte 0x081B3535
+_081B3530: .4byte CB2_ReturnToPartyMenuFromSummaryScreen
 	thumb_func_end CB2_ShowPokemonSummaryScreen
 
 	thumb_func_start CB2_ReturnToPartyMenuFromSummaryScreen
@@ -7223,7 +7223,7 @@ CB2_ReturnToPartyMenuFromSummaryScreen: @ 0x081B3534
 _081B356C: .4byte 0x02037C74
 _081B3570: .4byte 0x0203CB94
 _081B3574: .4byte 0x0203CBEC
-_081B3578: .4byte 0x081B339D
+_081B3578: .4byte Task_TryCreateSelectionWindow
 	thumb_func_end CB2_ReturnToPartyMenuFromSummaryScreen
 
 	thumb_func_start CursorCb_Switch
@@ -7265,7 +7265,7 @@ CursorCb_Switch: @ 0x081B357C
 _081B35C8: .4byte 0x0203CB94
 _081B35CC: .4byte 0x0203CB90
 _081B35D0: .4byte 0x03005B60
-_081B35D4: .4byte 0x081B1041
+_081B35D4: .4byte Task_HandleChooseMonInput
 	thumb_func_end CursorCb_Switch
 
 	thumb_func_start SwitchSelectedMons
@@ -7456,7 +7456,7 @@ _081B3764: .4byte 0x0203CBBC
 _081B3768: .4byte 0x0203CBC0
 _081B376C: .4byte 0x0203CB94
 _081B3770: .4byte 0x03005B60
-_081B3774: .4byte 0x081B39E9
+_081B3774: .4byte Task_SlideSelectedSlotsOffscreen
 	thumb_func_end SwitchSelectedMons
 
 	thumb_func_start TryMovePartySlot
@@ -7912,7 +7912,7 @@ _081B3AEC: .4byte 0x0203CB94
 _081B3AF0: .4byte 0x0203CBA8
 _081B3AF4: .4byte 0x0203CBBC
 _081B3AF8: .4byte 0x0203CBC0
-_081B3AFC: .4byte 0x081B3B01
+_081B3AFC: .4byte Task_SlideSelectedSlotsOnscreen
 	thumb_func_end Task_SlideSelectedSlotsOffscreen
 
 	thumb_func_start Task_SlideSelectedSlotsOnscreen
@@ -8211,7 +8211,7 @@ FinishTwoMonAction: @ 0x081B3D1C
 _081B3D64: .4byte 0x0203CB90
 _081B3D68: .4byte 0x0203CB94
 _081B3D6C: .4byte 0x03005B60
-_081B3D70: .4byte 0x081B1041
+_081B3D70: .4byte Task_HandleChooseMonInput
 	thumb_func_end FinishTwoMonAction
 
 	thumb_func_start CursorCb_Cancel1
@@ -8256,7 +8256,7 @@ _081B3DB6:
 	bx r0
 	.align 2, 0
 _081B3DCC: .4byte 0x03005B60
-_081B3DD0: .4byte 0x081B1041
+_081B3DD0: .4byte Task_HandleChooseMonInput
 	thumb_func_end CursorCb_Cancel1
 
 	thumb_func_start CursorCb_Item
@@ -8300,7 +8300,7 @@ _081B3E24: .4byte 0x0203CB90
 _081B3E28: .4byte 0x02024190
 _081B3E2C: .4byte 0x0203CB94
 _081B3E30: .4byte 0x03005B60
-_081B3E34: .4byte 0x081B33D1
+_081B3E34: .4byte HandleMenuInput
 	thumb_func_end CursorCb_Item
 
 	thumb_func_start CursorCb_Summary
@@ -8322,7 +8322,7 @@ CursorCb_Summary: @ 0x081B3E38
 	bx r0
 	.align 2, 0
 _081B3E5C: .4byte 0x0203CB90
-_081B3E60: .4byte 0x081B3E65
+_081B3E60: .4byte CB2_SelectBagItemToGive
 	thumb_func_end CursorCb_Summary
 
 	thumb_func_start CB2_SelectBagItemToGive
@@ -8374,7 +8374,7 @@ c2_8123744: @ 0x081B3E90
 	.align 2, 0
 _081B3EB8: .4byte 0x0203CB48
 _081B3EBC: .4byte 0x0203CB94
-_081B3EC0: .4byte 0x081B339D
+_081B3EC0: .4byte Task_TryCreateSelectionWindow
 _081B3EC4:
 	ldr r4, _081B3F08
 	ldr r5, _081B3F0C
@@ -8412,7 +8412,7 @@ _081B3EFA:
 _081B3F08: .4byte 0x0203CBC8
 _081B3F0C: .4byte 0x0203CB94
 _081B3F10: .4byte 0x02024190
-_081B3F14: .4byte 0x081B3FF1
+_081B3F14: .4byte Task_SwitchHoldItemsPrompt
 _081B3F18:
 	ldrh r0, [r6]
 	bl ItemIsMail
@@ -8454,7 +8454,7 @@ _081B3F60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B3F6C: .4byte 0x081B3F71
+_081B3F6C: .4byte Task_GiveHoldItem
 	thumb_func_end c2_8123744
 
 	thumb_func_start Task_GiveHoldItem
@@ -8514,7 +8514,7 @@ _081B3FDC: .4byte 0x0203CB48
 _081B3FE0: .4byte 0x0203CB94
 _081B3FE4: .4byte 0x02024190
 _081B3FE8: .4byte 0x03005B60
-_081B3FEC: .4byte 0x081B433D
+_081B3FEC: .4byte Task_UpdateHeldItemSprite
 	thumb_func_end Task_GiveHoldItem
 
 	thumb_func_start Task_SwitchHoldItemsPrompt
@@ -8556,7 +8556,7 @@ _081B4034: .4byte 0x0203CB94
 _081B4038: .4byte 0x02024190
 _081B403C: .4byte 0x0203CBC8
 _081B4040: .4byte 0x03005B60
-_081B4044: .4byte 0x081B4049
+_081B4044: .4byte Task_SwitchItemsYesNo
 	thumb_func_end Task_SwitchHoldItemsPrompt
 
 	thumb_func_start Task_SwitchItemsYesNo
@@ -8583,7 +8583,7 @@ _081B406C:
 	bx r0
 	.align 2, 0
 _081B4074: .4byte 0x03005B60
-_081B4078: .4byte 0x081B407D
+_081B4078: .4byte Task_HandleSwitchItemsYesNoInput
 	thumb_func_end Task_SwitchItemsYesNo
 
 	thumb_func_start Task_HandleSwitchItemsYesNoInput
@@ -8640,7 +8640,7 @@ _081B40E4: .4byte 0x0203CB48
 _081B40E8: .4byte 0x0203CBC8
 _081B40EC: .4byte 0x02021C7C
 _081B40F0: .4byte 0x03005B60
-_081B40F4: .4byte 0x081B18ED
+_081B40F4: .4byte Task_ReturnToChooseMonAfterText
 _081B40F8:
 	ldrh r0, [r5]
 	bl ItemIsMail
@@ -8668,7 +8668,7 @@ _081B40F8:
 _081B4128: .4byte 0x0203CB94
 _081B412C: .4byte 0x02024190
 _081B4130: .4byte 0x03005B60
-_081B4134: .4byte 0x081B419D
+_081B4134: .4byte Task_WriteMailToGiveMonAfterText
 _081B4138:
 	ldr r0, _081B4168
 	movs r1, #9
@@ -8695,7 +8695,7 @@ _081B4138:
 _081B4168: .4byte 0x0203CB94
 _081B416C: .4byte 0x02024190
 _081B4170: .4byte 0x03005B60
-_081B4174: .4byte 0x081B433D
+_081B4174: .4byte Task_UpdateHeldItemSprite
 _081B4178:
 	movs r0, #5
 	bl PlaySE
@@ -8713,7 +8713,7 @@ _081B418C:
 	bx r0
 	.align 2, 0
 _081B4194: .4byte 0x03005B60
-_081B4198: .4byte 0x081B18ED
+_081B4198: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end Task_HandleSwitchItemsYesNoInput
 
 	thumb_func_start Task_WriteMailToGiveMonAfterText
@@ -8738,7 +8738,7 @@ _081B41BC:
 	bx r0
 	.align 2, 0
 _081B41C4: .4byte 0x0203CB90
-_081B41C8: .4byte 0x081B41CD
+_081B41C8: .4byte CB2_WriteMailToGiveMon
 	thumb_func_end Task_WriteMailToGiveMonAfterText
 
 	thumb_func_start CB2_WriteMailToGiveMon
@@ -8774,7 +8774,7 @@ _081B4204: .4byte 0x0203CB94
 _081B4208: .4byte 0x02024190
 _081B420C: .4byte 0x03005AEC
 _081B4210: .4byte 0x00002BE0
-_081B4214: .4byte 0x081B4219
+_081B4214: .4byte CB2_ReturnToPartyMenuFromWritingMail
 	thumb_func_end CB2_WriteMailToGiveMon
 
 	thumb_func_start CB2_ReturnToPartyMenuFromWritingMail
@@ -8831,7 +8831,7 @@ _081B4284: .4byte 0x0203CB94
 _081B4288: .4byte 0x02024190
 _081B428C: .4byte 0x02037290
 _081B4290: .4byte 0x0203CBC8
-_081B4294: .4byte 0x081B339D
+_081B4294: .4byte Task_TryCreateSelectionWindow
 _081B4298:
 	ldrb r0, [r6, #8]
 	lsls r0, r0, #0x1c
@@ -8854,7 +8854,7 @@ _081B42B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B42C0: .4byte 0x081B42C5
+_081B42C0: .4byte Task_DisplayGaveMailFromPartyMessage
 	thumb_func_end CB2_ReturnToPartyMenuFromWritingMail
 
 	thumb_func_start Task_DisplayGaveMailFromPartyMessage
@@ -8912,7 +8912,7 @@ _081B432A:
 	.align 2, 0
 _081B4330: .4byte 0x0203CB48
 _081B4334: .4byte 0x03005B60
-_081B4338: .4byte 0x081B433D
+_081B4338: .4byte Task_UpdateHeldItemSprite
 	thumb_func_end Task_DisplayGaveMailFromPartyMessage
 
 	thumb_func_start Task_UpdateHeldItemSprite
@@ -9062,7 +9062,7 @@ _081B445A:
 	.align 2, 0
 _081B4474: .4byte 0x02021C7C
 _081B4478: .4byte 0x03005B60
-_081B447C: .4byte 0x081B433D
+_081B447C: .4byte Task_UpdateHeldItemSprite
 	thumb_func_end CursorCb_TakeItem
 
 	thumb_func_start CursorCb_Toss
@@ -9118,7 +9118,7 @@ _081B44F0: .4byte 0x02021C40
 _081B44F4: .4byte 0x02021C7C
 _081B44F8: .4byte gText_PkmnNotHolding
 _081B44FC: .4byte 0x03005B60
-_081B4500: .4byte 0x081B433D
+_081B4500: .4byte Task_UpdateHeldItemSprite
 _081B4504:
 	ldr r1, _081B4534
 	adds r0, r5, #0
@@ -9146,7 +9146,7 @@ _081B4534: .4byte 0x02021C40
 _081B4538: .4byte 0x02021C7C
 _081B453C: .4byte gText_ThrowAwayItem
 _081B4540: .4byte 0x03005B60
-_081B4544: .4byte 0x081B4549
+_081B4544: .4byte Task_TossHeldItemYesNo
 	thumb_func_end CursorCb_Toss
 
 	thumb_func_start Task_TossHeldItemYesNo
@@ -9173,7 +9173,7 @@ _081B456C:
 	bx r0
 	.align 2, 0
 _081B4574: .4byte 0x03005B60
-_081B4578: .4byte 0x081B457D
+_081B4578: .4byte Task_HandleTossHeldItemYesNoInput
 	thumb_func_end Task_TossHeldItemYesNo
 
 	thumb_func_start Task_HandleTossHeldItemYesNoInput
@@ -9235,7 +9235,7 @@ _081B45F0: .4byte 0x02021C40
 _081B45F4: .4byte 0x02021C7C
 _081B45F8: .4byte gText_ItemThrownAway
 _081B45FC: .4byte 0x03005B60
-_081B4600: .4byte 0x081B4629
+_081B4600: .4byte Task_TossHeldItem
 _081B4604:
 	movs r0, #5
 	bl PlaySE
@@ -9253,7 +9253,7 @@ _081B4618:
 	bx r0
 	.align 2, 0
 _081B4620: .4byte 0x03005B60
-_081B4624: .4byte 0x081B18ED
+_081B4624: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end Task_HandleTossHeldItemYesNoInput
 
 	thumb_func_start Task_TossHeldItem
@@ -9314,7 +9314,7 @@ _081B4694: .4byte 0x0203CB94
 _081B4698: .4byte 0x02024190
 _081B469C: .4byte 0x0203CBA8
 _081B46A0: .4byte 0x03005B60
-_081B46A4: .4byte 0x081B18ED
+_081B46A4: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end Task_TossHeldItem
 
 	thumb_func_start CursorCb_Mail
@@ -9358,7 +9358,7 @@ _081B46F8: .4byte 0x0203CB90
 _081B46FC: .4byte 0x02024190
 _081B4700: .4byte 0x0203CB94
 _081B4704: .4byte 0x03005B60
-_081B4708: .4byte 0x081B33D1
+_081B4708: .4byte HandleMenuInput
 	thumb_func_end CursorCb_Mail
 
 	thumb_func_start CursorCb_Read
@@ -9380,7 +9380,7 @@ CursorCb_Read: @ 0x081B470C
 	bx r0
 	.align 2, 0
 _081B4730: .4byte 0x0203CB90
-_081B4734: .4byte 0x081B4739
+_081B4734: .4byte CB2_ReadHeldMail
 	thumb_func_end CursorCb_Read
 
 	thumb_func_start CB2_ReadHeldMail
@@ -9413,7 +9413,7 @@ _081B476C: .4byte 0x0203CB94
 _081B4770: .4byte 0x02024190
 _081B4774: .4byte 0x03005AEC
 _081B4778: .4byte 0x00002BE0
-_081B477C: .4byte 0x081B4781
+_081B477C: .4byte CB2_ReturnToPartyMenuFromReadingMail
 	thumb_func_end CB2_ReadHeldMail
 
 	thumb_func_start CB2_ReturnToPartyMenuFromReadingMail
@@ -9445,7 +9445,7 @@ CB2_ReturnToPartyMenuFromReadingMail: @ 0x081B4780
 	.align 2, 0
 _081B47B4: .4byte 0x02037C74
 _081B47B8: .4byte 0x0203CB94
-_081B47BC: .4byte 0x081B339D
+_081B47BC: .4byte Task_TryCreateSelectionWindow
 	thumb_func_end CB2_ReturnToPartyMenuFromReadingMail
 
 	thumb_func_start CursorCb_TakeMail
@@ -9480,7 +9480,7 @@ CursorCb_TakeMail: @ 0x081B47C0
 _081B47FC: .4byte 0x0203CB90
 _081B4800: .4byte gText_SendMailToPC
 _081B4804: .4byte 0x03005B60
-_081B4808: .4byte 0x081B480D
+_081B4808: .4byte Task_SendMailToPCYesNo
 	thumb_func_end CursorCb_TakeMail
 
 	thumb_func_start Task_SendMailToPCYesNo
@@ -9507,7 +9507,7 @@ _081B4830:
 	bx r0
 	.align 2, 0
 _081B4838: .4byte 0x03005B60
-_081B483C: .4byte 0x081B4841
+_081B483C: .4byte Task_HandleSendMailToPCYesNoInput
 	thumb_func_end Task_SendMailToPCYesNo
 
 	thumb_func_start Task_HandleSendMailToPCYesNoInput
@@ -9559,7 +9559,7 @@ _081B4898: .4byte 0x0203CB94
 _081B489C: .4byte 0x02024190
 _081B48A0: .4byte gText_MailSentToPC
 _081B48A4: .4byte 0x03005B60
-_081B48A8: .4byte 0x081B433D
+_081B48A8: .4byte Task_UpdateHeldItemSprite
 _081B48AC:
 	ldr r0, _081B48C4
 	movs r1, #0
@@ -9574,7 +9574,7 @@ _081B48AC:
 	.align 2, 0
 _081B48C4: .4byte gText_PCMailboxFull
 _081B48C8: .4byte 0x03005B60
-_081B48CC: .4byte 0x081B18ED
+_081B48CC: .4byte Task_ReturnToChooseMonAfterText
 _081B48D0:
 	movs r0, #5
 	bl PlaySE
@@ -9597,7 +9597,7 @@ _081B48EC:
 	.align 2, 0
 _081B48F4: .4byte gText_MailMessageWillBeLost
 _081B48F8: .4byte 0x03005B60
-_081B48FC: .4byte 0x081B4901
+_081B48FC: .4byte Task_LoseMailMessageYesNo
 	thumb_func_end Task_HandleSendMailToPCYesNoInput
 
 	thumb_func_start Task_LoseMailMessageYesNo
@@ -9624,7 +9624,7 @@ _081B4924:
 	bx r0
 	.align 2, 0
 _081B492C: .4byte 0x03005B60
-_081B4930: .4byte 0x081B4935
+_081B4930: .4byte Task_HandleLoseMailMessageYesNoInput
 	thumb_func_end Task_LoseMailMessageYesNo
 
 	thumb_func_start Task_HandleLoseMailMessageYesNoInput
@@ -9693,7 +9693,7 @@ _081B49B0: .4byte 0x0203CB94
 _081B49B4: .4byte 0x02024190
 _081B49B8: .4byte gText_MailTakenFromPkmn
 _081B49BC: .4byte 0x03005B60
-_081B49C0: .4byte 0x081B433D
+_081B49C0: .4byte Task_UpdateHeldItemSprite
 _081B49C4:
 	adds r0, r4, #0
 	bl pokemon_item_not_removed
@@ -9711,7 +9711,7 @@ _081B49C4:
 	.align 2, 0
 _081B49E4: .4byte 0x02021C7C
 _081B49E8: .4byte 0x03005B60
-_081B49EC: .4byte 0x081B18ED
+_081B49EC: .4byte Task_ReturnToChooseMonAfterText
 _081B49F0:
 	movs r0, #5
 	bl PlaySE
@@ -9731,7 +9731,7 @@ _081B4A04:
 	bx r0
 	.align 2, 0
 _081B4A10: .4byte 0x03005B60
-_081B4A14: .4byte 0x081B18ED
+_081B4A14: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end Task_HandleLoseMailMessageYesNoInput
 
 	thumb_func_start CursorCb_Cancel2
@@ -9812,7 +9812,7 @@ _081B4AA2:
 	.align 2, 0
 _081B4AC0: .4byte 0x02021C54
 _081B4AC4: .4byte 0x03005B60
-_081B4AC8: .4byte 0x081B33D1
+_081B4AC8: .4byte HandleMenuInput
 	thumb_func_end CursorCb_Cancel2
 
 	thumb_func_start CursorCb_SendMon
@@ -9857,7 +9857,7 @@ _081B4B1A:
 	.align 2, 0
 _081B4B20: .4byte 0x02021C7C
 _081B4B24: .4byte 0x03005B60
-_081B4B28: .4byte 0x081B18ED
+_081B4B28: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_SendMon
 
 	thumb_func_start CursorCb_Enter
@@ -9930,7 +9930,7 @@ _081B4BB8: .4byte 0x0203CB94
 _081B4BBC: .4byte 0x03005B60
 _081B4BC0: .4byte 0x0203CBC4
 _081B4BC4: .4byte 0x0203CBA8
-_081B4BC8: .4byte 0x081B1041
+_081B4BC8: .4byte Task_HandleChooseMonInput
 _081B4BCC:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -9971,7 +9971,7 @@ _081B4C14: .4byte 0x02021C40
 _081B4C18: .4byte 0x02021C7C
 _081B4C1C: .4byte gText_NoMoreThanVar1Pkmn
 _081B4C20: .4byte 0x03005B60
-_081B4C24: .4byte 0x081B18ED
+_081B4C24: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_Enter
 
 	thumb_func_start MoveCursorToConfirm
@@ -10117,7 +10117,7 @@ _081B4D38: .4byte 0x0203CBA8
 _081B4D3C: .4byte 0x0203CB94
 _081B4D40: .4byte 0x0203CBC4
 _081B4D44: .4byte 0x03005B60
-_081B4D48: .4byte 0x081B1041
+_081B4D48: .4byte Task_HandleChooseMonInput
 	thumb_func_end CursorCb_NoEntry
 
 	thumb_func_start CursorCb_Store
@@ -10252,7 +10252,7 @@ _081B4E60: .4byte gText_EggCantBeTradedNow
 _081B4E64: .4byte 0x0203CB90
 _081B4E68: .4byte gPartyMenuData_085CA273
 _081B4E6C: .4byte 0x03005B60
-_081B4E70: .4byte 0x081B18ED
+_081B4E70: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_Register
 
 	thumb_func_start CursorCb_Trade1
@@ -10357,7 +10357,7 @@ _081B4F54: .4byte gPartyMenuData_085E16C4
 _081B4F58: .4byte 0x0203CB90
 _081B4F5C: .4byte gPartyMenuData_085CA273
 _081B4F60: .4byte 0x03005B60
-_081B4F64: .4byte 0x081B18ED
+_081B4F64: .4byte Task_ReturnToChooseMonAfterText
 _081B4F68:
 	movs r0, #5
 	bl PlaySE
@@ -10466,7 +10466,7 @@ _081B504C: .4byte 0x02021C40
 _081B5050: .4byte 0x02021C7C
 _081B5054: .4byte gJPText_AreYouSureYouWantToSpinTradeMon
 _081B5058: .4byte 0x03005B60
-_081B505C: .4byte 0x081B509D
+_081B505C: .4byte Task_SpinTradeYesNo
 _081B5060:
 	movs r0, #0x20
 	bl PlaySE
@@ -10492,7 +10492,7 @@ _081B5084:
 _081B508C: .4byte 0x02021C7C
 _081B5090: .4byte gPartyMenuData_085CA273
 _081B5094: .4byte 0x03005B60
-_081B5098: .4byte 0x081B18ED
+_081B5098: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_Trade2
 
 	thumb_func_start Task_SpinTradeYesNo
@@ -10519,7 +10519,7 @@ _081B50C0:
 	bx r0
 	.align 2, 0
 _081B50C8: .4byte 0x03005B60
-_081B50CC: .4byte 0x081B50D1
+_081B50CC: .4byte Task_HandleSpinTradeYesNoInput
 	thumb_func_end Task_SpinTradeYesNo
 
 	thumb_func_start Task_HandleSpinTradeYesNoInput
@@ -10640,7 +10640,7 @@ _081B5188:
 _081B51B4: .4byte 0x00000867
 _081B51B8: .4byte gText_CantUseUntilNewBadge
 _081B51BC: .4byte 0x03005B60
-_081B51C0: .4byte 0x081B18ED
+_081B51C0: .4byte Task_ReturnToChooseMonAfterText
 _081B51C4:
 	ldr r1, _081B51EC
 	lsls r0, r4, #3
@@ -10748,7 +10748,7 @@ _081B52B0: .4byte 0x0203CB90
 	b _081B52C8
 	.align 2, 0
 _081B52BC: .4byte 0x0203CB94
-_081B52C0: .4byte 0x0812469D
+_081B52C0: .4byte MCB2_FlyMap
 .LCursorCb_FieldMove_Case1_2_5:
 	ldr r1, _081B52D4
 	ldr r0, _081B52D8
@@ -10759,7 +10759,7 @@ _081B52C8:
 	b _081B5304
 	.align 2, 0
 _081B52D4: .4byte 0x0203CB94
-_081B52D8: .4byte 0x08085A31
+_081B52D8: .4byte CB2_ReturnToField
 _081B52DC:
 	cmp r4, #1
 	beq _081B52EA
@@ -10788,7 +10788,7 @@ _081B5304:
 	bx r0
 	.align 2, 0
 _081B530C: .4byte 0x03005B60
-_081B5310: .4byte 0x081B5455
+_081B5310: .4byte task_brm_cancel_1_on_keypad_a_or_b
 	thumb_func_end CursorCb_FieldMove
 
 	thumb_func_start DisplayFieldMoveExitAreaMessage
@@ -10813,7 +10813,7 @@ DisplayFieldMoveExitAreaMessage: @ 0x081B5314
 	.align 2, 0
 _081B5338: .4byte 0x02021C7C
 _081B533C: .4byte 0x03005B60
-_081B5340: .4byte 0x081B5345
+_081B5340: .4byte Task_FieldMoveExitAreaYesNo
 	thumb_func_end DisplayFieldMoveExitAreaMessage
 
 	thumb_func_start Task_FieldMoveExitAreaYesNo
@@ -10840,7 +10840,7 @@ _081B5368:
 	bx r0
 	.align 2, 0
 _081B5370: .4byte 0x03005B60
-_081B5374: .4byte 0x081B5379
+_081B5374: .4byte Task_HandleFieldMoveExitAreaYesNoInput
 	thumb_func_end Task_FieldMoveExitAreaYesNo
 
 	thumb_func_start Task_HandleFieldMoveExitAreaYesNoInput
@@ -10873,7 +10873,7 @@ _081B539E:
 	b _081B53CA
 	.align 2, 0
 _081B53AC: .4byte 0x0203CB94
-_081B53B0: .4byte 0x08085A31
+_081B53B0: .4byte CB2_ReturnToField
 _081B53B4:
 	movs r0, #5
 	bl PlaySE
@@ -10905,7 +10905,7 @@ FieldCallback_PrepareFadeInFromMenu: @ 0x081B53D8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B53EC: .4byte 0x081B53F1
+_081B53EC: .4byte task_launch_hm_phase_2
 	thumb_func_end FieldCallback_PrepareFadeInFromMenu
 
 	thumb_func_start task_launch_hm_phase_2
@@ -11045,9 +11045,9 @@ SetUpFieldMove_Surf: @ 0x081B54C0
 	b _081B54FE
 	.align 2, 0
 _081B54EC: .4byte 0x03005B10
-_081B54F0: .4byte 0x081B53D9
+_081B54F0: .4byte FieldCallback_PrepareFadeInFromMenu
 _081B54F4: .4byte 0x0203CBB8
-_081B54F8: .4byte 0x081B54A5
+_081B54F8: .4byte hm_surf_run_dp02scr
 _081B54FC:
 	movs r0, #0
 _081B54FE:
@@ -11116,8 +11116,8 @@ CB2_ReturnToPartyMenuFromFlyMap: @ 0x081B5548
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B556C: .4byte 0x081B1041
-_081B5570: .4byte 0x08085AFD
+_081B556C: .4byte Task_HandleChooseMonInput
+_081B5570: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end CB2_ReturnToPartyMenuFromFlyMap
 
 	thumb_func_start hm2_waterfall
@@ -11173,9 +11173,9 @@ SetUpFieldMove_Waterfall: @ 0x081B5590
 	b _081B55EE
 	.align 2, 0
 _081B55DC: .4byte 0x03005B10
-_081B55E0: .4byte 0x081B53D9
+_081B55E0: .4byte FieldCallback_PrepareFadeInFromMenu
 _081B55E4: .4byte 0x0203CBB8
-_081B55E8: .4byte 0x081B5575
+_081B55E8: .4byte hm2_waterfall
 _081B55EC:
 	movs r0, #0
 _081B55EE:
@@ -11229,9 +11229,9 @@ _081B563E:
 	bx r1
 	.align 2, 0
 _081B5644: .4byte 0x03005B10
-_081B5648: .4byte 0x081B53D9
+_081B5648: .4byte FieldCallback_PrepareFadeInFromMenu
 _081B564C: .4byte 0x0203CBB8
-_081B5650: .4byte 0x081B55F9
+_081B5650: .4byte FieldCallback_Dive
 	thumb_func_end SetUpFieldMove_Dive
 
 	thumb_func_start party_menu_icon_anim
@@ -11337,7 +11337,7 @@ _081B571A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5724: .4byte 0x080D28B5
+_081B5724: .4byte SpriteCB_MonIcon
 _081B5728: .4byte 0x020205AC
 	thumb_func_end party_menu_link_mon_icon_anim
 
@@ -11496,7 +11496,7 @@ _081B584A:
 	b _081B5870
 	.align 2, 0
 _081B585C: .4byte 0x0000FFFC
-_081B5860: .4byte 0x081B58A9
+_081B5860: .4byte UpdatePartyMonIconFrame
 _081B5864:
 	strh r3, [r2, #0x24]
 	strh r3, [r2, #0x26]
@@ -11510,7 +11510,7 @@ _081B5870:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5878: .4byte 0x081B587D
+_081B5878: .4byte UpdatePartyMonIconFrameAndBounce
 	thumb_func_end AnimateSelectedPartyIcon
 
 	thumb_func_start UpdatePartyMonIconFrameAndBounce
@@ -11858,7 +11858,7 @@ CreateHeldItemSpriteForTrade: @ 0x081B5A90
 	.align 2, 0
 _081B5B08: .4byte 0x020205AC
 _081B5B0C: .4byte gPartyMenuData_085E1778
-_081B5B10: .4byte 0x081B5B15
+_081B5B10: .4byte SpriteCB_HeldItem
 	thumb_func_end CreateHeldItemSpriteForTrade
 
 	thumb_func_start SpriteCB_HeldItem
@@ -12349,7 +12349,7 @@ _081B5EA4:
 _081B5EAC: .4byte 0x0203CB48
 _081B5EB0: .4byte 0x0203CB94
 _081B5EB4: .4byte 0x02024190
-_081B5EB8: .4byte 0x081B5F21
+_081B5EB8: .4byte Task_SetSacredAshCB
 _081B5EBC:
 	ldrh r0, [r4]
 	bl GetPocketByItemId
@@ -12378,7 +12378,7 @@ _081B5ED0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5EF0: .4byte 0x081B1041
+_081B5EF0: .4byte Task_HandleChooseMonInput
 	thumb_func_end CB2_ShowPartyMenuForItemUse
 
 	thumb_func_start c2_815ABFC
@@ -12439,9 +12439,9 @@ _081B5F52:
 _081B5F58: .4byte 0x02037C74
 _081B5F5C: .4byte 0x0203CB94
 _081B5F60: .4byte 0x0203CB90
-_081B5F64: .4byte 0x081B8DE1
+_081B5F64: .4byte CB2_SetUpExitToBattleScreen
 _081B5F68: .4byte 0x03006068
-_081B5F6C: .4byte 0x081B6435
+_081B5F6C: .4byte Task_ClosePartyMenuAfterText
 	thumb_func_end Task_SetSacredAshCB
 
 	thumb_func_start IsHPRecoveryItem
@@ -12926,7 +12926,7 @@ _081B6348:
 _081B6374: .4byte 0x0203CBA8
 _081B6378: .4byte 0x0203CB94
 _081B637C: .4byte 0x020205AC
-_081B6380: .4byte 0x081B63CD
+_081B6380: .4byte Task_DisplayHPRestoredMessage
 _081B6384:
 	ldr r1, _081B63C0
 	adds r0, r5, #0
@@ -13004,7 +13004,7 @@ _081B6420: .4byte 0x02021C40
 _081B6424: .4byte 0x02021C7C
 _081B6428: .4byte gText_PkmnHPRestoredByVar2
 _081B642C: .4byte 0x03005B60
-_081B6430: .4byte 0x081B6435
+_081B6430: .4byte Task_ClosePartyMenuAfterText
 	thumb_func_end Task_DisplayHPRestoredMessage
 
 	thumb_func_start Task_ClosePartyMenuAfterText
@@ -13514,7 +13514,7 @@ _081B6836:
 	.align 2, 0
 _081B683C: .4byte 0x0203CB94
 _081B6840: .4byte 0x03005B60
-_081B6844: .4byte 0x081B677D
+_081B6844: .4byte ether_effect_related_3
 	thumb_func_end dp05_ether
 
 	thumb_func_start ether_effect_related_2
@@ -13566,7 +13566,7 @@ ReturnToUseOnWhichMon: @ 0x081B687C
 	bx r0
 	.align 2, 0
 _081B68A8: .4byte 0x03005B60
-_081B68AC: .4byte 0x081B1041
+_081B68AC: .4byte Task_HandleChooseMonInput
 _081B68B0: .4byte 0x0203CB90
 	thumb_func_end ReturnToUseOnWhichMon
 
@@ -13652,7 +13652,7 @@ _081B6964: .4byte 0x02021C40
 _081B6968: .4byte gMoveNames
 _081B696C: .4byte 0x02021C7C
 _081B6970: .4byte 0x03005B60
-_081B6974: .4byte 0x081B6435
+_081B6974: .4byte Task_ClosePartyMenuAfterText
 	thumb_func_end ether_effect_related
 
 	thumb_func_start dp05_pp_up
@@ -13681,7 +13681,7 @@ dp05_pp_up: @ 0x081B6978
 	.align 2, 0
 _081B69A8: .4byte 0x0203CB94
 _081B69AC: .4byte 0x03005B60
-_081B69B0: .4byte 0x081B677D
+_081B69B0: .4byte ether_effect_related_3
 	thumb_func_end dp05_pp_up
 
 	thumb_func_start ItemIdToBattleMoveId
@@ -13799,7 +13799,7 @@ DisplayLearnMoveMessageAndClose: @ 0x081B6A50
 	bx r0
 	.align 2, 0
 _081B6A74: .4byte 0x03005B60
-_081B6A78: .4byte 0x081B6435
+_081B6A78: .4byte Task_ClosePartyMenuAfterText
 	thumb_func_end DisplayLearnMoveMessageAndClose
 
 	thumb_func_start ItemUseCB_TMHM
@@ -13873,7 +13873,7 @@ _081B6B10: .4byte 0x02021C54
 _081B6B14: .4byte gMoveNames
 _081B6B18: .4byte 0xFFFF0000
 _081B6B1C: .4byte 0x03005B60
-_081B6B20: .4byte 0x081B6B69
+_081B6B20: .4byte Task_LearnedMove
 _081B6B24:
 	ldr r1, _081B6B28
 	b _081B6B2E
@@ -13906,7 +13906,7 @@ _081B6B50:
 	.align 2, 0
 _081B6B5C: .4byte gText_PkmnNeedsToReplaceMove
 _081B6B60: .4byte 0x03005B60
-_081B6B64: .4byte 0x081B6CA5
+_081B6B64: .4byte Task_ReplaceMoveYesNo
 	thumb_func_end ItemUseCB_TMHM
 
 	thumb_func_start Task_LearnedMove
@@ -13979,7 +13979,7 @@ _081B6BFC: .4byte gMoveNames
 _081B6C00: .4byte 0x02021C7C
 _081B6C04: .4byte gText_PkmnLearnedMove3
 _081B6C08: .4byte 0x03005B60
-_081B6C0C: .4byte 0x081B6C11
+_081B6C0C: .4byte Task_DoLearnedMoveFanfareAfterText
 	thumb_func_end Task_LearnedMove
 
 	thumb_func_start Task_DoLearnedMoveFanfareAfterText
@@ -14008,7 +14008,7 @@ _081B6C36:
 	.align 2, 0
 _081B6C3C: .4byte 0x0000016F
 _081B6C40: .4byte 0x03005B60
-_081B6C44: .4byte 0x081B6C49
+_081B6C44: .4byte Task_LearnNextMoveOrClosePartyMenu
 	thumb_func_end Task_DoLearnedMoveFanfareAfterText
 
 	thumb_func_start Task_LearnNextMoveOrClosePartyMenu
@@ -14084,7 +14084,7 @@ _081B6CC8:
 	bx r0
 	.align 2, 0
 _081B6CD0: .4byte 0x03005B60
-_081B6CD4: .4byte 0x081B6CD9
+_081B6CD4: .4byte Task_HandleReplaceMoveYesNoInput
 	thumb_func_end Task_ReplaceMoveYesNo
 
 	thumb_func_start Task_HandleReplaceMoveYesNoInput
@@ -14123,7 +14123,7 @@ _081B6CFE:
 	.align 2, 0
 _081B6D18: .4byte gText_WhichMoveToForget
 _081B6D1C: .4byte 0x03005B60
-_081B6D20: .4byte 0x081B6D39
+_081B6D20: .4byte Task_ShowSummaryScreenToForgetMove
 _081B6D24:
 	movs r0, #5
 	bl PlaySE
@@ -14159,7 +14159,7 @@ _081B6D58:
 	bx r0
 	.align 2, 0
 _081B6D60: .4byte 0x0203CB90
-_081B6D64: .4byte 0x081B6D69
+_081B6D64: .4byte CB2_ShowSummaryScreenToForgetMove
 	thumb_func_end Task_ShowSummaryScreenToForgetMove
 
 	thumb_func_start CB2_ShowSummaryScreenToForgetMove
@@ -14186,7 +14186,7 @@ CB2_ShowSummaryScreenToForgetMove: @ 0x081B6D68
 _081B6D90: .4byte 0x02024190
 _081B6D94: .4byte 0x0203CB94
 _081B6D98: .4byte 0x0202418D
-_081B6D9C: .4byte 0x081B6DA1
+_081B6D9C: .4byte CB2_ReturnToPartyMenuWhileLearningMove
 	thumb_func_end CB2_ShowSummaryScreenToForgetMove
 
 	thumb_func_start CB2_ReturnToPartyMenuWhileLearningMove
@@ -14209,7 +14209,7 @@ CB2_ReturnToPartyMenuWhileLearningMove: @ 0x081B6DA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B6DC4: .4byte 0x081B6DCD
+_081B6DC4: .4byte Task_ReturnToPartyMenuWhileLearningMove
 _081B6DC8: .4byte 0x0203CB94
 	thumb_func_end CB2_ReturnToPartyMenuWhileLearningMove
 
@@ -14297,7 +14297,7 @@ _081B6E70: .4byte 0x02021C54
 _081B6E74: .4byte gMoveNames
 _081B6E78: .4byte gText_12PoofForgotMove
 _081B6E7C: .4byte 0x03005B60
-_081B6E80: .4byte 0x081B6E85
+_081B6E80: .4byte Task_PartyMenuReplaceMove
 	thumb_func_end DisplayPartyMenuForgotMoveMessage
 
 	thumb_func_start Task_PartyMenuReplaceMove
@@ -14383,7 +14383,7 @@ _081B6F30: .4byte gMoveNames
 _081B6F34: .4byte 0x02021C7C
 _081B6F38: .4byte gText_StopLearningMove2
 _081B6F3C: .4byte 0x03005B60
-_081B6F40: .4byte 0x081B6F45
+_081B6F40: .4byte Task_StopLearningMoveYesNo
 	thumb_func_end StopLearningMovePrompt
 
 	thumb_func_start Task_StopLearningMoveYesNo
@@ -14410,7 +14410,7 @@ _081B6F68:
 	bx r0
 	.align 2, 0
 _081B6F70: .4byte 0x03005B60
-_081B6F74: .4byte 0x081B6F79
+_081B6F74: .4byte Task_HandleStopLearningMoveYesNoInput
 	thumb_func_end Task_StopLearningMoveYesNo
 
 	thumb_func_start Task_HandleStopLearningMoveYesNoInput
@@ -14481,7 +14481,7 @@ _081B7000: .4byte gMoveNames
 _081B7004: .4byte 0x02021C7C
 _081B7008: .4byte gText_MoveNotLearned
 _081B700C: .4byte 0x03005B60
-_081B7010: .4byte 0x081B7091
+_081B7010: .4byte Task_TryLearningNextMoveAfterText
 _081B7014:
 	cmp r0, #2
 	bne _081B701C
@@ -14499,7 +14499,7 @@ _081B701C:
 	.align 2, 0
 _081B702C: .4byte 0x02037290
 _081B7030: .4byte 0x03005B60
-_081B7034: .4byte 0x081B6435
+_081B7034: .4byte Task_ClosePartyMenuAfterText
 _081B7038:
 	movs r0, #5
 	bl PlaySE
@@ -14535,7 +14535,7 @@ _081B707C: .4byte 0x0203CB94
 _081B7080: .4byte gMoveNames
 _081B7084: .4byte gText_PkmnNeedsToReplaceMove
 _081B7088: .4byte 0x03005B60
-_081B708C: .4byte 0x081B6CA5
+_081B708C: .4byte Task_ReplaceMoveYesNo
 	thumb_func_end Task_HandleStopLearningMoveYesNoInput
 
 	thumb_func_start Task_TryLearningNextMoveAfterText
@@ -14694,7 +14694,7 @@ _081B71E4: .4byte 0x02021C54
 _081B71E8: .4byte 0x02021C7C
 _081B71EC: .4byte gText_PkmnElevatedToLvVar2
 _081B71F0: .4byte 0x03005B60
-_081B71F4: .4byte 0x081B7281
+_081B71F4: .4byte Task_DisplayLevelUpStatsPg1
 	thumb_func_end dp05_rare_candy
 
 	thumb_func_start UpdateMonDisplayInfoAfterRareCandy
@@ -14804,7 +14804,7 @@ _081B72CC:
 	.align 2, 0
 _081B72D4: .4byte 0x03002360
 _081B72D8: .4byte 0x03005B60
-_081B72DC: .4byte 0x081B72E1
+_081B72DC: .4byte Task_DisplayLevelUpStatsPg2
 	thumb_func_end Task_DisplayLevelUpStatsPg1
 
 	thumb_func_start Task_DisplayLevelUpStatsPg2
@@ -14841,7 +14841,7 @@ _081B7314:
 	.align 2, 0
 _081B731C: .4byte 0x03002360
 _081B7320: .4byte 0x03005B60
-_081B7324: .4byte 0x081B73B1
+_081B7324: .4byte Task_TryLearnNewMoves
 	thumb_func_end Task_DisplayLevelUpStatsPg2
 
 	thumb_func_start DisplayLevelUpStatsPg1
@@ -14986,7 +14986,7 @@ _081B7434:
 	b _081B7452
 	.align 2, 0
 _081B7444: .4byte 0x03005B60
-_081B7448: .4byte 0x081B7459
+_081B7448: .4byte Task_TryLearningNextMove
 _081B744C:
 	adds r0, r5, #0
 	bl PartyMenuDisplayMonLearnedMove
@@ -15098,7 +15098,7 @@ _081B751A:
 	bx r0
 	.align 2, 0
 _081B7520: .4byte 0x03005B60
-_081B7524: .4byte 0x081B6435
+_081B7524: .4byte Task_ClosePartyMenuAfterText
 	thumb_func_end PartyMenuTryEvolution
 
 	thumb_func_start PartyMenuDisplayMonNeedsToReplaceMove
@@ -15160,7 +15160,7 @@ _081B75A4: .4byte gMoveNames
 _081B75A8: .4byte 0x02021C7C
 _081B75AC: .4byte gText_PkmnNeedsToReplaceMove
 _081B75B0: .4byte 0x03005B60
-_081B75B4: .4byte 0x081B6CA5
+_081B75B4: .4byte Task_ReplaceMoveYesNo
 	thumb_func_end PartyMenuDisplayMonNeedsToReplaceMove
 
 	thumb_func_start PartyMenuDisplayMonLearnedMove
@@ -15221,7 +15221,7 @@ _081B7630: .4byte gMoveNames
 _081B7634: .4byte 0x02021C7C
 _081B7638: .4byte gText_PkmnLearnedMove3
 _081B763C: .4byte 0x03005B60
-_081B7640: .4byte 0x081B6C11
+_081B7640: .4byte Task_DoLearnedMoveFanfareAfterText
 	thumb_func_end PartyMenuDisplayMonLearnedMove
 
 	thumb_func_start BufferMonStatsToTaskData
@@ -15339,7 +15339,7 @@ _081B7724: .4byte 0x0203CB94
 _081B7728: .4byte 0x02024190
 _081B772C: .4byte 0x0203CB48
 _081B7730: .4byte 0x03005B60
-_081B7734: .4byte 0x081B77F1
+_081B7734: .4byte task_sacred_ash_party_loop
 _081B7738:
 	movs r0, #1
 	bl PlaySE
@@ -15420,7 +15420,7 @@ _081B77CE:
 _081B77DC: .4byte 0x0203CBA8
 _081B77E0: .4byte 0x020205AC
 _081B77E4: .4byte 0x0203CB90
-_081B77E8: .4byte 0x081B78B5
+_081B77E8: .4byte Task_SacredAshDisplayHPRestored
 _081B77EC: .4byte 0x0000021A
 	thumb_func_end UseSacredAsh
 
@@ -15505,7 +15505,7 @@ _081B787C:
 _081B7894: .4byte 0x0203CBB4
 _081B7898: .4byte 0x0203CB48
 _081B789C: .4byte 0x03005B60
-_081B78A0: .4byte 0x081B6435
+_081B78A0: .4byte Task_ClosePartyMenuAfterText
 _081B78A4: .4byte 0x0203CB94
 _081B78A8:
 	adds r0, r4, #0
@@ -15557,7 +15557,7 @@ _081B7904: .4byte 0x02021C40
 _081B7908: .4byte 0x02021C7C
 _081B790C: .4byte gText_PkmnHPRestoredByVar2
 _081B7910: .4byte 0x03005B60
-_081B7914: .4byte 0x081B77F1
+_081B7914: .4byte task_sacred_ash_party_loop
 	thumb_func_end Task_SacredAshDisplayHPRestored
 
 	thumb_func_start ItemUseCB_EvolutionStone
@@ -15921,7 +15921,7 @@ _081B7BBC:
 	.align 2, 0
 _081B7BC8: .4byte gText_PkmnNeedsToReplaceMove
 _081B7BCC: .4byte 0x03005B60
-_081B7BD0: .4byte 0x081B6CA5
+_081B7BD0: .4byte Task_ReplaceMoveYesNo
 	thumb_func_end TryTutorSelectedMon
 
 	thumb_func_start CB2_PartyMenuFromStartMenu
@@ -15943,8 +15943,8 @@ CB2_PartyMenuFromStartMenu: @ 0x081B7BD4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B7BF8: .4byte 0x081B1041
-_081B7BFC: .4byte 0x08085AFD
+_081B7BF8: .4byte Task_HandleChooseMonInput
+_081B7BFC: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end CB2_PartyMenuFromStartMenu
 
 	thumb_func_start CB2_ChooseMonToGiveItem
@@ -15976,9 +15976,9 @@ _081B7C12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B7C38: .4byte 0x081C478D
+_081B7C38: .4byte CB2_ReturnToPyramidBagMenu
 _081B7C3C: .4byte 0x081B5EF5
-_081B7C40: .4byte 0x081B1041
+_081B7C40: .4byte Task_HandleChooseMonInput
 _081B7C44: .4byte 0x0203CB94
 _081B7C48: .4byte 0x0203CB48
 	thumb_func_end CB2_ChooseMonToGiveItem
@@ -16054,7 +16054,7 @@ _081B7CD0:
 	bx r0
 	.align 2, 0
 _081B7CDC: .4byte 0x03005B60
-_081B7CE0: .4byte 0x081B7F41
+_081B7CE0: .4byte Task_SwitchItemsFromBagYesNo
 	thumb_func_end TryGiveItemOrMailToSelectedMon
 
 	thumb_func_start GiveItemOrMailToSelectedMon
@@ -16080,7 +16080,7 @@ GiveItemOrMailToSelectedMon: @ 0x081B7CE4
 	.align 2, 0
 _081B7D10: .4byte 0x0203CB94
 _081B7D14: .4byte 0x0203CB90
-_081B7D18: .4byte 0x081B7DED
+_081B7D18: .4byte CB2_WriteMailToGiveMonFromBag
 _081B7D1C:
 	adds r0, r4, #0
 	bl GiveItemToSelectedMon
@@ -16146,7 +16146,7 @@ _081B7D90: .4byte 0x02037C74
 _081B7D94: .4byte 0x0203CB94
 _081B7D98: .4byte 0x02024190
 _081B7D9C: .4byte 0x03005B60
-_081B7DA0: .4byte 0x081B7DA5
+_081B7DA0: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end GiveItemToSelectedMon
 
 	thumb_func_start Task_UpdateHeldItemSpriteAndClosePartyMenu
@@ -16224,7 +16224,7 @@ _081B7E34: .4byte 0x0203CB94
 _081B7E38: .4byte 0x02024190
 _081B7E3C: .4byte 0x03005AEC
 _081B7E40: .4byte 0x00002BE0
-_081B7E44: .4byte 0x081B7E49
+_081B7E44: .4byte CB2_ReturnToPartyOrBagMenuFromWritingMail
 	thumb_func_end CB2_WriteMailToGiveMonFromBag
 
 	thumb_func_start CB2_ReturnToPartyOrBagMenuFromWritingMail
@@ -16287,7 +16287,7 @@ _081B7EC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B7ECC: .4byte 0x081B7ED1
+_081B7ECC: .4byte Task_DisplayGaveMailFromBagMessage
 	thumb_func_end CB2_ReturnToPartyOrBagMenuFromWritingMail
 
 	thumb_func_start Task_DisplayGaveMailFromBagMessage
@@ -16343,7 +16343,7 @@ _081B7F2A:
 _081B7F30: .4byte 0x0203CB94
 _081B7F34: .4byte 0x02024190
 _081B7F38: .4byte 0x03005B60
-_081B7F3C: .4byte 0x081B7DA5
+_081B7F3C: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end Task_DisplayGaveMailFromBagMessage
 
 	thumb_func_start Task_SwitchItemsFromBagYesNo
@@ -16370,7 +16370,7 @@ _081B7F64:
 	bx r0
 	.align 2, 0
 _081B7F6C: .4byte 0x03005B60
-_081B7F70: .4byte 0x081B7F75
+_081B7F70: .4byte Task_HandleSwitchItemsFromBagYesNoInput
 	thumb_func_end Task_SwitchItemsFromBagYesNo
 
 	thumb_func_start Task_HandleSwitchItemsFromBagYesNoInput
@@ -16433,7 +16433,7 @@ _081B7FD8:
 	b _081B8048
 	.align 2, 0
 _081B7FF4: .4byte 0x0203CB90
-_081B7FF8: .4byte 0x081B7DED
+_081B7FF8: .4byte CB2_WriteMailToGiveMonFromBag
 _081B7FFC:
 	movs r1, #9
 	ldrsb r1, [r7, r1]
@@ -16459,7 +16459,7 @@ _081B8018:
 	.align 2, 0
 _081B8028: .4byte 0x02024190
 _081B802C: .4byte 0x03005B60
-_081B8030: .4byte 0x081B7DA5
+_081B8030: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 _081B8034:
 	movs r0, #5
 	bl PlaySE
@@ -16477,7 +16477,7 @@ _081B8048:
 	bx r0
 	.align 2, 0
 _081B8050: .4byte 0x03005B60
-_081B8054: .4byte 0x081B7DA5
+_081B8054: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end Task_HandleSwitchItemsFromBagYesNoInput
 
 	thumb_func_start DisplayItemMustBeRemovedFirstMessage
@@ -16504,7 +16504,7 @@ DisplayItemMustBeRemovedFirstMessage: @ 0x081B8058
 	.align 2, 0
 _081B8084: .4byte gText_RemoveMailBeforeItem
 _081B8088: .4byte 0x03005B60
-_081B808C: .4byte 0x081B7DA5
+_081B808C: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end DisplayItemMustBeRemovedFirstMessage
 
 	thumb_func_start RemoveItemToGiveFromBag
@@ -16577,8 +16577,8 @@ ChooseMonToGiveMailFromMailbox: @ 0x081B80E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B810C: .4byte 0x081B1041
-_081B8110: .4byte 0x0816B969
+_081B810C: .4byte Task_HandleChooseMonInput
+_081B8110: .4byte Mailbox_ReturnToMailListAfterDeposit
 	thumb_func_end ChooseMonToGiveMailFromMailbox
 
 	thumb_func_start TryGiveMailToSelectedMon
@@ -16651,7 +16651,7 @@ _081B8192:
 	.align 2, 0
 _081B81AC: .4byte gText_MailTransferredFromMailbox
 _081B81B0: .4byte 0x03005B60
-_081B81B4: .4byte 0x081B7DA5
+_081B81B4: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end TryGiveMailToSelectedMon
 
 	thumb_func_start InitChooseHalfPartyForBattle
@@ -16678,10 +16678,10 @@ InitChooseHalfPartyForBattle: @ 0x081B81B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B81E8: .4byte 0x081B1041
+_081B81E8: .4byte Task_HandleChooseMonInput
 _081B81EC: .4byte 0x03002360
 _081B81F0: .4byte 0x0203CB94
-_081B81F4: .4byte 0x081B843D
+_081B81F4: .4byte Task_ValidateChosenHalfParty
 	thumb_func_end InitChooseHalfPartyForBattle
 
 	thumb_func_start ClearSelectedPartyOrder
@@ -17015,7 +17015,7 @@ Task_ValidateChosenHalfParty: @ 0x081B843C
 	b _081B8480
 	.align 2, 0
 _081B846C: .4byte 0x03005B60
-_081B8470: .4byte 0x081B8489
+_081B8470: .4byte Task_ContinueChoosingHalfParty
 _081B8474:
 	movs r0, #5
 	bl PlaySE
@@ -17062,7 +17062,7 @@ _081B84BC:
 	.align 2, 0
 _081B84C4: .4byte 0x03002360
 _081B84C8: .4byte 0x03005B60
-_081B84CC: .4byte 0x081B1041
+_081B84CC: .4byte Task_HandleChooseMonInput
 	thumb_func_end Task_ContinueChoosingHalfParty
 
 	thumb_func_start GetMaxBattleEntries
@@ -17211,7 +17211,7 @@ ChooseMonForTradingBoard: @ 0x081B85A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B85C8: .4byte 0x081B1041
+_081B85C8: .4byte Task_HandleChooseMonInput
 	thumb_func_end ChooseMonForTradingBoard
 
 	thumb_func_start ChooseMonForMoveTutor
@@ -17233,8 +17233,8 @@ ChooseMonForMoveTutor: @ 0x081B85CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B85F0: .4byte 0x081B1041
-_081B85F4: .4byte 0x08085B35
+_081B85F0: .4byte Task_HandleChooseMonInput
+_081B85F4: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end ChooseMonForMoveTutor
 
 	thumb_func_start ChooseMonForWirelessMinigame
@@ -17256,8 +17256,8 @@ ChooseMonForWirelessMinigame: @ 0x081B85F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B861C: .4byte 0x081B1041
-_081B8620: .4byte 0x08085B35
+_081B861C: .4byte Task_HandleChooseMonInput
+_081B8620: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end ChooseMonForWirelessMinigame
 
 	thumb_func_start GetPartyLayoutFromBattleType
@@ -17313,8 +17313,8 @@ OpenPartyMenuInBattle: @ 0x081B864C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8688: .4byte 0x081B1041
-_081B868C: .4byte 0x0805995D
+_081B8688: .4byte Task_HandleChooseMonInput
+_081B868C: .4byte SetCB2ToReshowScreenAfterMenu2
 	thumb_func_end OpenPartyMenuInBattle
 
 	thumb_func_start ChooseMonForInBattleItem
@@ -17341,7 +17341,7 @@ ChooseMonForInBattleItem: @ 0x081B8690
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B86C4: .4byte 0x081B1041
+_081B86C4: .4byte Task_HandleChooseMonInput
 _081B86C8: .4byte 0x081B5EF5
 	thumb_func_end ChooseMonForInBattleItem
 
@@ -18279,7 +18279,7 @@ CB2_SetUpExitToBattleScreen: @ 0x081B8DE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8DEC: .4byte 0x0805995D
+_081B8DEC: .4byte SetCB2ToReshowScreenAfterMenu2
 	thumb_func_end CB2_SetUpExitToBattleScreen
 
 	thumb_func_start ShowPartyMenuToShowcaseMultiBattleParty
@@ -18302,7 +18302,7 @@ ShowPartyMenuToShowcaseMultiBattleParty: @ 0x081B8DF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8E14: .4byte 0x081B8E1D
+_081B8E14: .4byte Task_InitMultiPartnerPartySlideIn
 _081B8E18: .4byte 0x03002360
 	thumb_func_end ShowPartyMenuToShowcaseMultiBattleParty
 
@@ -18332,7 +18332,7 @@ Task_InitMultiPartnerPartySlideIn: @ 0x081B8E1C
 	bx r0
 	.align 2, 0
 _081B8E4C: .4byte 0x03005B60
-_081B8E50: .4byte 0x081B8E55
+_081B8E50: .4byte Task_MultiPartnerPartySlideIn
 	thumb_func_end Task_InitMultiPartnerPartySlideIn
 
 	thumb_func_start Task_MultiPartnerPartySlideIn
@@ -18400,7 +18400,7 @@ _081B8ECC: .4byte 0x02037C74
 _081B8ED0: .4byte 0x02022C9C
 _081B8ED4: .4byte 0x0203CBA8
 _081B8ED8: .4byte 0x03005B60
-_081B8EDC: .4byte 0x081B8EE1
+_081B8EDC: .4byte Task_WaitAfterMultiPartnerPartySlideIn
 	thumb_func_end Task_MultiPartnerPartySlideIn
 
 	thumb_func_start Task_WaitAfterMultiPartnerPartySlideIn
@@ -18544,8 +18544,8 @@ ChooseMonForDaycare: @ 0x081B8FC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8FEC: .4byte 0x081B1041
-_081B8FF0: .4byte 0x081B9031
+_081B8FEC: .4byte Task_HandleChooseMonInput
+_081B8FF0: .4byte BufferMonSelection
 	thumb_func_end ChooseMonForDaycare
 
 	thumb_func_start ChoosePartyMonByMenuType
@@ -18572,9 +18572,9 @@ ChoosePartyMonByMenuType: @ 0x081B8FF4
 	bx r0
 	.align 2, 0
 _081B9020: .4byte 0x03005B10
-_081B9024: .4byte 0x081B9069
-_081B9028: .4byte 0x081B1041
-_081B902C: .4byte 0x08085A31
+_081B9024: .4byte hm_add_c3_without_phase_2
+_081B9028: .4byte Task_HandleChooseMonInput
+_081B902C: .4byte CB2_ReturnToField
 	thumb_func_end ChoosePartyMonByMenuType
 
 	thumb_func_start BufferMonSelection
@@ -18601,8 +18601,8 @@ _081B9046:
 	.align 2, 0
 _081B9058: .4byte 0x02037280
 _081B905C: .4byte 0x03005B10
-_081B9060: .4byte 0x081B9069
-_081B9064: .4byte 0x08085A31
+_081B9060: .4byte hm_add_c3_without_phase_2
+_081B9064: .4byte CB2_ReturnToField
 	thumb_func_end BufferMonSelection
 
 	thumb_func_start hm_add_c3_without_phase_2
@@ -18616,7 +18616,7 @@ hm_add_c3_without_phase_2: @ 0x081B9068
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B907C: .4byte 0x081B9081
+_081B907C: .4byte task_hm_without_phase_2
 	thumb_func_end hm_add_c3_without_phase_2
 
 	thumb_func_start task_hm_without_phase_2
@@ -18651,7 +18651,7 @@ ChooseContestMon: @ 0x081B90A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B90C0: .4byte 0x081B90C5
+_081B90C0: .4byte Task_ChooseContestMon
 	thumb_func_end ChooseContestMon
 
 	thumb_func_start Task_ChooseContestMon
@@ -18688,8 +18688,8 @@ _081B90FC:
 	bx r0
 	.align 2, 0
 _081B9104: .4byte 0x02037C74
-_081B9108: .4byte 0x081B1041
-_081B910C: .4byte 0x081B9111
+_081B9108: .4byte Task_HandleChooseMonInput
+_081B910C: .4byte CB2_ChooseContestMon
 	thumb_func_end Task_ChooseContestMon
 
 	thumb_func_start CB2_ChooseContestMon
@@ -18719,8 +18719,8 @@ _081B9126:
 _081B913C: .4byte 0x02039BC4
 _081B9140: .4byte 0x02037280
 _081B9144: .4byte 0x03005B10
-_081B9148: .4byte 0x081B9069
-_081B914C: .4byte 0x08085A31
+_081B9148: .4byte hm_add_c3_without_phase_2
+_081B914C: .4byte CB2_ReturnToField
 	thumb_func_end CB2_ChooseContestMon
 
 	thumb_func_start PartyMenuChooseContestMon
@@ -18736,7 +18736,7 @@ PartyMenuChooseContestMon: @ 0x081B9150
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B916C: .4byte 0x081B9171
+_081B916C: .4byte Task_PartyMenuChooseContestMon
 	thumb_func_end PartyMenuChooseContestMon
 
 	thumb_func_start Task_PartyMenuChooseContestMon
@@ -18773,8 +18773,8 @@ _081B91A8:
 	bx r0
 	.align 2, 0
 _081B91B0: .4byte 0x02037C74
-_081B91B4: .4byte 0x081B1041
-_081B91B8: .4byte 0x081B9031
+_081B91B4: .4byte Task_HandleChooseMonInput
+_081B91B8: .4byte BufferMonSelection
 	thumb_func_end Task_PartyMenuChooseContestMon
 
 	thumb_func_start PartyMenuChooseMonForMoveRelearner
@@ -18790,7 +18790,7 @@ PartyMenuChooseMonForMoveRelearner: @ 0x081B91BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B91D8: .4byte 0x081B91DD
+_081B91D8: .4byte Task_PartyMenuChooseMonForMoveRelearner
 	thumb_func_end PartyMenuChooseMonForMoveRelearner
 
 	thumb_func_start Task_PartyMenuChooseMonForMoveRelearner
@@ -18827,8 +18827,8 @@ _081B9214:
 	bx r0
 	.align 2, 0
 _081B921C: .4byte 0x02037C74
-_081B9220: .4byte 0x081B1041
-_081B9224: .4byte 0x081B9229
+_081B9220: .4byte Task_HandleChooseMonInput
+_081B9224: .4byte CB2_ChooseMonForMoveRelearner
 	thumb_func_end Task_PartyMenuChooseMonForMoveRelearner
 
 	thumb_func_start CB2_ChooseMonForMoveRelearner
@@ -18870,8 +18870,8 @@ _081B925A:
 _081B926C: .4byte 0x02037282
 _081B9270: .4byte 0x02024190
 _081B9274: .4byte 0x03005B10
-_081B9278: .4byte 0x081B9069
-_081B927C: .4byte 0x08085A31
+_081B9278: .4byte hm_add_c3_without_phase_2
+_081B927C: .4byte CB2_ReturnToField
 	thumb_func_end CB2_ChooseMonForMoveRelearner
 
 	thumb_func_start DoBattlePyramidMonsHaveHeldItem
@@ -18923,7 +18923,7 @@ BattlePyramidChooseMonHeldItems: @ 0x081B92C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B92DC: .4byte 0x081B92E1
+_081B92DC: .4byte Task_BattlePyramidChooseMonHeldItems
 	thumb_func_end BattlePyramidChooseMonHeldItems
 
 	thumb_func_start Task_BattlePyramidChooseMonHeldItems
@@ -18960,8 +18960,8 @@ _081B9318:
 	bx r0
 	.align 2, 0
 _081B9320: .4byte 0x02037C74
-_081B9324: .4byte 0x081B1041
-_081B9328: .4byte 0x081B9031
+_081B9324: .4byte Task_HandleChooseMonInput
+_081B9328: .4byte BufferMonSelection
 	thumb_func_end Task_BattlePyramidChooseMonHeldItems
 
 	thumb_func_start MoveDeleterChooseMoveToForget
@@ -18990,9 +18990,9 @@ MoveDeleterChooseMoveToForget: @ 0x081B932C
 _081B9358: .4byte 0x02024190
 _081B935C: .4byte 0x02037280
 _081B9360: .4byte 0x0202418D
-_081B9364: .4byte 0x08085A31
+_081B9364: .4byte CB2_ReturnToField
 _081B9368: .4byte 0x03005B0C
-_081B936C: .4byte 0x080AEA65
+_081B936C: .4byte FieldCallback_ReturnToEventScript2
 	thumb_func_end MoveDeleterChooseMoveToForget
 
 	thumb_func_start GetNumMovesSelectedMonHas

@@ -898,7 +898,7 @@ Bag_ChooseBerry: @ 0x080E1154
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1160: .4byte 0x081AA955
+_080E1160: .4byte CB2_ChooseBerry
 	thumb_func_end Bag_ChooseBerry
 
 	thumb_func_start EventObjectInteractionPlantBerryTree

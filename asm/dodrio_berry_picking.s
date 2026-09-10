@@ -85,8 +85,8 @@ _080247BC: .4byte 0x000032CC
 _080247C0: .4byte 0x000031A0
 _080247C4: .4byte 0x0000318C
 _080247C8: .4byte 0x02024190
-_080247CC: .4byte 0x08024991
-_080247D0: .4byte 0x08025F95
+_080247CC: .4byte Task_StartDodrioGame
+_080247D0: .4byte CB2_DodrioGame
 _080247D4: .4byte 0x0000021E
 _080247D8:
 	adds r0, r5, #0
@@ -357,7 +357,7 @@ _080249B8: @ jump table
 	bl CreateTask_
 	b _08024AE8
 	.align 2, 0
-_080249E8: .4byte 0x080256D9
+_080249E8: .4byte Task_CommunicateMonInfo
 .LTask_StartDodrioGame_Case1:
 	ldr r0, _08024A0C
 	bl FuncIsActiveTask
@@ -375,7 +375,7 @@ _080249FA:
 	ldr r1, [r4]
 	b _08024AEC
 	.align 2, 0
-_08024A0C: .4byte 0x080256D9
+_08024A0C: .4byte Task_CommunicateMonInfo
 _08024A10: .4byte 0x0202294C
 .LTask_StartDodrioGame_Case2:
 	bl IsGfxFuncActive
@@ -464,7 +464,7 @@ _08024A98: .4byte 0x0000318C
 	bl SetVBlankCallback
 	b _08024AE8
 	.align 2, 0
-_08024AD4: .4byte 0x08025FAD
+_08024AD4: .4byte VBlankCB_DodrioGame
 .LTask_StartDodrioGame_Case7:
 	bl UpdatePaletteFade
 	ldr r0, _08024AF4
@@ -495,7 +495,7 @@ _08024B08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08024B10: .4byte 0x08025665
+_08024B10: .4byte Task_NewGameIntro
 	thumb_func_end Task_StartDodrioGame
 
 	thumb_func_start Task_DodrioGame_Leader
@@ -1939,7 +1939,7 @@ _08025654:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802565C: .4byte 0x08025665
+_0802565C: .4byte Task_NewGameIntro
 _08025660: .4byte 0x030031C4
 	thumb_func_end ResetGame
 
@@ -1992,7 +1992,7 @@ _080256A8:
 	bl CreateDodrioGameTask
 	b _080256C6
 	.align 2, 0
-_080256BC: .4byte 0x08024B15
+_080256BC: .4byte Task_DodrioGame_Leader
 _080256C0:
 	ldr r0, _080256D4
 	bl CreateDodrioGameTask
@@ -2004,7 +2004,7 @@ _080256CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080256D4: .4byte 0x08024B4D
+_080256D4: .4byte Task_DodrioGame_Member
 	thumb_func_end Task_NewGameIntro
 
 	thumb_func_start Task_CommunicateMonInfo
@@ -6544,7 +6544,7 @@ ShowDodrioBerryPickingRecords: @ 0x0802786C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08027888: .4byte 0x0802788D
+_08027888: .4byte Task_ShowDodrioBerryPickingRecords
 	thumb_func_end ShowDodrioBerryPickingRecords
 
 	thumb_func_start Task_ShowDodrioBerryPickingRecords
@@ -7754,7 +7754,7 @@ CreateDodrioSprite: @ 0x08028134
 _080281C0: .4byte gDodrioBerryPickingData_082CEA6C
 _080281C4: .4byte gDodrioBerryPickingData_082CEAB4
 _080281C8: .4byte gDummySpriteAffineAnimTable
-_080281CC: .4byte 0x080281D5
+_080281CC: .4byte SpriteCB_Dodrio
 _080281D0: .4byte 0x02022950
 	thumb_func_end CreateDodrioSprite
 
@@ -9644,9 +9644,9 @@ InitGameGfx: @ 0x08028FA0
 _08028FE8: .4byte 0x020229AC
 _08028FEC: .4byte 0x00003014
 _08028FF0: .4byte 0x00003018
-_08028FF4: .4byte 0x08029041
+_08028FF4: .4byte Task_TryRunGfxFunc
 _08028FF8: .4byte 0x00003004
-_08028FFC: .4byte 0x08029065
+_08028FFC: .4byte LoadGfx
 	thumb_func_end InitGameGfx
 
 	thumb_func_start FreeAllWindowBuffers_
@@ -11632,7 +11632,7 @@ _0802A0E0:
 	bl CreateTask
 	b _0802A104
 	.align 2, 0
-_0802A0F4: .4byte 0x081535C5
+_0802A0F4: .4byte Task_LinkFullSave
 _0802A0F8:
 	ldr r0, _0802A110
 	bl FuncIsActiveTask
@@ -11648,7 +11648,7 @@ _0802A108:
 	strb r0, [r1]
 	b _0802A13C
 	.align 2, 0
-_0802A110: .4byte 0x081535C5
+_0802A110: .4byte Task_LinkFullSave
 _0802A114:
 	movs r0, #0x1e
 	str r0, [sp]

@@ -22,7 +22,7 @@ AnimEllipticalGust: @ 0x0810E6C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E6E4: .4byte 0x0810E6E9
+_0810E6E4: .4byte AnimEllipticalGust_Step
 	thumb_func_end AnimEllipticalGust
 
 	thumb_func_start AnimEllipticalGust_Step
@@ -88,7 +88,7 @@ AnimTask_AnimateGustTornadoPalette: @ 0x0810E728
 _0810E758: .4byte 0x03005B60
 _0810E75C: .4byte 0x020380BE
 _0810E760: .4byte 0x00002719
-_0810E764: .4byte 0x0810E769
+_0810E764: .4byte AnimTask_AnimateGustTornadoPalette_Step
 	thumb_func_end AnimTask_AnimateGustTornadoPalette
 
 	thumb_func_start AnimTask_AnimateGustTornadoPalette_Step
@@ -220,8 +220,8 @@ _0810E818:
 _0810E864: .4byte 0x020380D6
 _0810E868: .4byte 0x020380BE
 _0810E86C: .4byte 0x020380D7
-_0810E870: .4byte 0x080A6085
-_0810E874: .4byte 0x0810E879
+_0810E870: .4byte RunStoredCallbackWhenAffineAnimEnds
+_0810E874: .4byte AnimGustToTarget_Step
 	thumb_func_end AnimGustToTarget
 
 	thumb_func_start AnimGustToTarget_Step
@@ -353,8 +353,8 @@ _0810E94E:
 	.align 2, 0
 _0810E97C: .4byte 0x020380D7
 _0810E980: .4byte 0x020380BE
-_0810E984: .4byte 0x080A67B5
-_0810E988: .4byte 0x080A34C5
+_0810E984: .4byte InitAndRunAnimFastLinearTranslation
+_0810E988: .4byte DestroyAnimSprite
 	thumb_func_end AnimAirWaveCrescent
 
 	thumb_func_start AnimFlyBallUp
@@ -389,7 +389,7 @@ AnimFlyBallUp: @ 0x0810E98C
 	bx r0
 	.align 2, 0
 _0810E9C8: .4byte 0x020380BE
-_0810E9CC: .4byte 0x0810E9D5
+_0810E9CC: .4byte AnimFlyBallUp_Step
 _0810E9D0: .4byte 0x020205AC
 	thumb_func_end AnimFlyBallUp
 
@@ -491,7 +491,7 @@ _0810EA4E:
 _0810EA8C: .4byte 0x0000FFE0
 _0810EA90: .4byte 0x020380BE
 _0810EA94: .4byte 0x020380D7
-_0810EA98: .4byte 0x0810EA9D
+_0810EA98: .4byte AnimFlyBallAttack_Step
 	thumb_func_end AnimFlyBallAttack
 
 	thumb_func_start AnimFlyBallAttack_Step
@@ -858,7 +858,7 @@ _0810ECFA:
 	.align 2, 0
 _0810ED64: .4byte gSineTable
 _0810ED68: .4byte 0x02021B3C
-_0810ED6C: .4byte 0x0810ED71
+_0810ED6C: .4byte AnimFallingFeather_Step
 	thumb_func_end AnimFallingFeather
 
 	thumb_func_start AnimFallingFeather_Step
@@ -1569,7 +1569,7 @@ _0810F286:
 	bx r0
 	.align 2, 0
 _0810F294: .4byte 0x00007FFF
-_0810F298: .4byte 0x0810EB19
+_0810F298: .4byte DestroyAnimSpriteAfterTimer
 	thumb_func_end AnimFallingFeather_Step
 
 	thumb_func_start AnimUnusedBubbleThrow
@@ -1609,7 +1609,7 @@ AnimUnusedBubbleThrow: @ 0x0810F29C
 	.align 2, 0
 _0810F2E4: .4byte 0x020380D7
 _0810F2E8: .4byte 0x020380D6
-_0810F2EC: .4byte 0x080A70E9
+_0810F2EC: .4byte TranslateAnimSpriteToTargetMonLocation
 	thumb_func_end AnimUnusedBubbleThrow
 
 	thumb_func_start AnimWhirlwindLine
@@ -1689,7 +1689,7 @@ _0810F37C: .4byte 0x020380BE
 _0810F380: .4byte 0x020380D6
 _0810F384: .4byte 0x020380D7
 _0810F388: .4byte 0x00000CCC
-_0810F38C: .4byte 0x0810F391
+_0810F38C: .4byte AnimWhirlwindLine_Step
 	thumb_func_end AnimWhirlwindLine
 
 	thumb_func_start AnimWhirlwindLine_Step
@@ -1979,7 +1979,7 @@ AnimDiveBall: @ 0x0810F578
 	bx r0
 	.align 2, 0
 _0810F5B4: .4byte 0x020380BE
-_0810F5B8: .4byte 0x0810F5C1
+_0810F5B8: .4byte AnimDiveBall_Step1
 _0810F5BC: .4byte 0x020205AC
 	thumb_func_end AnimDiveBall
 
@@ -2035,7 +2035,7 @@ _0810F618:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F61C: .4byte 0x0810F621
+_0810F61C: .4byte AnimDiveBall_Step2
 	thumb_func_end AnimDiveBall_Step1
 
 	thumb_func_start AnimDiveBall_Step2
@@ -2283,7 +2283,7 @@ _0810F7C6:
 	bx r0
 	.align 2, 0
 _0810F7F0: .4byte 0x020380D7
-_0810F7F4: .4byte 0x0810F7F9
+_0810F7F4: .4byte AnimSprayWaterDroplet_Step
 	thumb_func_end AnimSprayWaterDroplet
 
 	thumb_func_start AnimSprayWaterDroplet_Step
@@ -2349,7 +2349,7 @@ AnimUnusedFlashingLight: @ 0x0810F854
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
-_0810F864: .4byte 0x0810F869
+_0810F864: .4byte AnimUnusedFlashingLight_Step
 	thumb_func_end AnimUnusedFlashingLight
 
 	thumb_func_start AnimUnusedFlashingLight_Step
@@ -2499,7 +2499,7 @@ AnimSkyAttackBird: @ 0x0810F8D4
 	bx r0
 	.align 2, 0
 _0810F988: .4byte 0x020380D6
-_0810F98C: .4byte 0x0810F991
+_0810F98C: .4byte AnimSkyAttackBird_Step
 	thumb_func_end AnimSkyAttackBird
 
 	thumb_func_start AnimSkyAttackBird_Step

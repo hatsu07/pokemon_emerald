@@ -148,7 +148,7 @@ SetFlashTimerIntr: @ 0x0828FECC
 _0828FEF0: .4byte 0x03001A68
 _0828FEF4: .4byte 0x03001A6C
 _0828FEF8: .4byte 0x04000100
-_0828FEFC: .4byte 0x0828FEA5
+_0828FEFC: .4byte FlashTimerIntr
 _0828FF00:
 	movs r0, #1
 _0828FF02:
@@ -292,8 +292,8 @@ SetReadFlash1: @ 0x0828FFF8
 	b _0829002C
 	.align 2, 0
 _08290014: .4byte 0x030075E4
-_08290018: .4byte 0x0828FFF5
-_0829001C: .4byte 0x0828FFF9
+_08290018: .4byte ReadFlash1
+_0829001C: .4byte SetReadFlash1
 _08290020:
 	ldrh r0, [r3]
 	strh r0, [r2]
@@ -377,8 +377,8 @@ _08290094:
 _082900A8: .4byte 0x04000204
 _082900AC: .4byte 0x0000FFFC
 _082900B0: .4byte 0x030075F0
-_082900B4: .4byte 0x08290039
-_082900B8: .4byte 0x0829005D
+_082900B4: .4byte ReadFlash_Core
+_082900B8: .4byte ReadFlash
 _082900BC:
 	ldrh r0, [r3]
 	strh r0, [r2]
@@ -485,8 +485,8 @@ _0829015C:
 _08290170: .4byte 0x04000204
 _08290174: .4byte 0x0000FFFC
 _08290178: .4byte 0x030075F0
-_0829017C: .4byte 0x082900F9
-_08290180: .4byte 0x08290129
+_0829017C: .4byte VerifyFlashSector_Core
+_08290180: .4byte VerifyFlashSector
 _08290184:
 	ldrh r0, [r3]
 	strh r0, [r2]
@@ -561,8 +561,8 @@ _082901E8:
 _08290208: .4byte 0x030075F0
 _0829020C: .4byte 0x04000204
 _08290210: .4byte 0x0000FFFC
-_08290214: .4byte 0x082900F9
-_08290218: .4byte 0x08290129
+_08290214: .4byte VerifyFlashSector_Core
+_08290218: .4byte VerifyFlashSector
 _0829021C:
 	ldrh r0, [r3]
 	strh r0, [r2]

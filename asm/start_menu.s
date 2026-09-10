@@ -476,7 +476,7 @@ _0809F0B2:
 _0809F0F0: .4byte gStartMenuData_084E8C2C
 _0809F0F4: .4byte 0x02021C7C
 _0809F0F8: .4byte 0x020372B0
-_0809F0FC: .4byte 0x0809F565
+_0809F0FC: .4byte StartMenuPlayerNameCallback
 _0809F100:
 	mov r1, sb
 	adds r0, r3, r1
@@ -710,7 +710,7 @@ CreateStartMenuTask: @ 0x0809F2A8
 	bx r0
 	.align 2, 0
 _0809F2D0: .4byte 0x020372B9
-_0809F2D4: .4byte 0x0809F28D
+_0809F2D4: .4byte StartMenuTask
 	thumb_func_end CreateStartMenuTask
 
 	thumb_func_start FieldCB_ReturnToFieldStartMenu
@@ -742,7 +742,7 @@ ShowReturnToFieldStartMenu: @ 0x0809F2F0
 	.align 2, 0
 _0809F300: .4byte 0x020372B9
 _0809F304: .4byte 0x03005B10
-_0809F308: .4byte 0x0809F2D9
+_0809F308: .4byte FieldCB_ReturnToFieldStartMenu
 	thumb_func_end ShowReturnToFieldStartMenu
 
 	thumb_func_start Task_ShowStartMenu
@@ -779,7 +779,7 @@ _0809F33C:
 	b _0809F36A
 	.align 2, 0
 _0809F34C: .4byte 0x03005B54
-_0809F350: .4byte 0x0809F39D
+_0809F350: .4byte HandleStartMenuInput
 _0809F354:
 	ldr r0, _0809F370
 	ldr r0, [r0]
@@ -814,7 +814,7 @@ _0809F38A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F398: .4byte 0x0809F30D
+_0809F398: .4byte Task_ShowStartMenu
 	thumb_func_end ShowStartMenu
 
 	thumb_func_start HandleStartMenuInput
@@ -905,12 +905,12 @@ _0809F448: .4byte 0x03002360
 _0809F44C: .4byte 0x020372AE
 _0809F450: .4byte gStartMenuData_084E8C2C
 _0809F454: .4byte 0x020372B0
-_0809F458: .4byte 0x0809F48D
+_0809F458: .4byte StartMenuPokedexCallback
 _0809F45C: .4byte 0x03005B54
-_0809F460: .4byte 0x0809F5D5
-_0809F464: .4byte 0x0809F63D
-_0809F468: .4byte 0x0809F64D
-_0809F46C: .4byte 0x0809F699
+_0809F460: .4byte StartMenuSaveCallback
+_0809F464: .4byte StartMenuExitCallback
+_0809F468: .4byte StartMenuSafariZoneRetireCallback
+_0809F46C: .4byte StartMenuBattlePyramidRetireCallback
 _0809F470:
 	movs r0, #0xa
 	ands r0, r1
@@ -955,7 +955,7 @@ _0809F4BE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F4C4: .4byte 0x080BAC71
+_0809F4C4: .4byte CB2_OpenPokedex
 	thumb_func_end StartMenuPokedexCallback
 
 	thumb_func_start StartMenuPokemonCallback
@@ -982,7 +982,7 @@ _0809F4F4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F4F8: .4byte 0x081B7BD5
+_0809F4F8: .4byte CB2_PartyMenuFromStartMenu
 	thumb_func_end StartMenuPokemonCallback
 
 	thumb_func_start StartMenuBagCallback
@@ -1009,7 +1009,7 @@ _0809F528:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F52C: .4byte 0x081AA915
+_0809F52C: .4byte CB2_BagMenuFromStartMenu
 	thumb_func_end StartMenuBagCallback
 
 	thumb_func_start StartMenuPokeNavCallback
@@ -1036,7 +1036,7 @@ _0809F55C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F560: .4byte 0x081C6A11
+_0809F560: .4byte CB2_InitPokeNav
 	thumb_func_end StartMenuPokeNavCallback
 
 	thumb_func_start StartMenuPlayerNameCallback
@@ -1063,7 +1063,7 @@ _0809F58E:
 	b _0809F5C2
 	.align 2, 0
 _0809F598: .4byte 0x02037C74
-_0809F59C: .4byte 0x08085AFD
+_0809F59C: .4byte CB2_ReturnToFieldWithOpenMenu
 _0809F5A0:
 	ldr r0, _0809F5B4
 	bl FlagGet
@@ -1075,7 +1075,7 @@ _0809F5A0:
 	b _0809F5C2
 	.align 2, 0
 _0809F5B4: .4byte 0x000008D2
-_0809F5B8: .4byte 0x08085AFD
+_0809F5B8: .4byte CB2_ReturnToFieldWithOpenMenu
 _0809F5BC:
 	ldr r0, _0809F5C8
 	bl ShowPlayerTrainerCard
@@ -1083,7 +1083,7 @@ _0809F5C2:
 	movs r0, #1
 	b _0809F5CE
 	.align 2, 0
-_0809F5C8: .4byte 0x08085AFD
+_0809F5C8: .4byte CB2_ReturnToFieldWithOpenMenu
 _0809F5CC:
 	movs r0, #0
 _0809F5CE:
@@ -1109,7 +1109,7 @@ _0809F5E4:
 	bx r1
 	.align 2, 0
 _0809F5F0: .4byte 0x03005B54
-_0809F5F4: .4byte 0x0809F701
+_0809F5F4: .4byte SaveStartCallback
 	thumb_func_end StartMenuSaveCallback
 
 	thumb_func_start StartMenuOptionCallback
@@ -1139,9 +1139,9 @@ _0809F62A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F630: .4byte 0x080B9C35
+_0809F630: .4byte CB2_InitOptionMenu
 _0809F634: .4byte 0x03002360
-_0809F638: .4byte 0x08085AFD
+_0809F638: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end StartMenuOptionCallback
 
 	thumb_func_start StartMenuExitCallback
@@ -1191,7 +1191,7 @@ _0809F68C:
 	bx r1
 	.align 2, 0
 _0809F690: .4byte 0x03005B14
-_0809F694: .4byte 0x08085AFD
+_0809F694: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end StartMenuLinkModePlayerNameCallback
 
 	thumb_func_start StartMenuBattlePyramidRetireCallback
@@ -1203,7 +1203,7 @@ StartMenuBattlePyramidRetireCallback: @ 0x0809F698
 	bx lr
 	.align 2, 0
 _0809F6A4: .4byte 0x03005B54
-_0809F6A8: .4byte 0x0809F775
+_0809F6A8: .4byte BattlePyramidRetireStartCallback
 	thumb_func_end StartMenuBattlePyramidRetireCallback
 
 	thumb_func_start ShowBattlePyramidStartMenu
@@ -1219,7 +1219,7 @@ ShowBattlePyramidStartMenu: @ 0x0809F6AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F6C8: .4byte 0x0809F30D
+_0809F6C8: .4byte Task_ShowStartMenu
 	thumb_func_end ShowBattlePyramidStartMenu
 
 	thumb_func_start StartMenuBattlePyramidBagCallback
@@ -1246,7 +1246,7 @@ _0809F6F8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F6FC: .4byte 0x081C4705
+_0809F6FC: .4byte CB2_PyramidBagMenuFromStartMenu
 	thumb_func_end StartMenuBattlePyramidBagCallback
 
 	thumb_func_start SaveStartCallback
@@ -1261,7 +1261,7 @@ SaveStartCallback: @ 0x0809F700
 	bx r1
 	.align 2, 0
 _0809F714: .4byte 0x03005B54
-_0809F718: .4byte 0x0809F71D
+_0809F718: .4byte SaveCallback
 	thumb_func_end SaveStartCallback
 
 	thumb_func_start SaveCallback
@@ -1290,7 +1290,7 @@ _0809F738:
 	b _0809F76C
 	.align 2, 0
 _0809F74C: .4byte 0x03005B54
-_0809F750: .4byte 0x0809F39D
+_0809F750: .4byte HandleStartMenuInput
 _0809F754:
 	movs r0, #0
 	movs r1, #1
@@ -1320,7 +1320,7 @@ BattlePyramidRetireStartCallback: @ 0x0809F774
 	bx r1
 	.align 2, 0
 _0809F788: .4byte 0x03005B54
-_0809F78C: .4byte 0x0809F7AD
+_0809F78C: .4byte BattlePyramidRetireCallback
 	thumb_func_end BattlePyramidRetireStartCallback
 
 	thumb_func_start BattlePyramidRetireReturnCallback
@@ -1335,7 +1335,7 @@ BattlePyramidRetireReturnCallback: @ 0x0809F790
 	bx r1
 	.align 2, 0
 _0809F7A4: .4byte 0x03005B54
-_0809F7A8: .4byte 0x0809F39D
+_0809F7A8: .4byte HandleStartMenuInput
 	thumb_func_end BattlePyramidRetireReturnCallback
 
 	thumb_func_start BattlePyramidRetireCallback
@@ -1359,7 +1359,7 @@ _0809F7C4:
 	b _0809F7F8
 	.align 2, 0
 _0809F7D0: .4byte 0x03005B54
-_0809F7D4: .4byte 0x0809F791
+_0809F7D4: .4byte BattlePyramidRetireReturnCallback
 _0809F7D8:
 	movs r0, #0
 	movs r1, #1
@@ -1394,7 +1394,7 @@ InitSave: @ 0x0809F800
 	bx r0
 	.align 2, 0
 _0809F818: .4byte 0x020372BC
-_0809F81C: .4byte 0x0809F979
+_0809F81C: .4byte SaveConfirmSaveCallback
 _0809F820: .4byte 0x020372C1
 	thumb_func_end InitSave
 
@@ -1436,7 +1436,7 @@ SaveGame: @ 0x0809F858
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F86C: .4byte 0x0809F8A9
+_0809F86C: .4byte SaveGameTask
 	thumb_func_end SaveGame
 
 	thumb_func_start ShowSaveMessage
@@ -1615,7 +1615,7 @@ SaveConfirmSaveCallback: @ 0x0809F978
 	b _0809F9B4
 	.align 2, 0
 _0809F9A4: .4byte gText_BattlePyramidConfirmRest
-_0809F9A8: .4byte 0x0809F9C5
+_0809F9A8: .4byte SaveConfirmOverwriteCallback
 _0809F9AC:
 	ldr r0, _0809F9BC
 	ldr r1, _0809F9C0
@@ -1626,7 +1626,7 @@ _0809F9B4:
 	bx r1
 	.align 2, 0
 _0809F9BC: .4byte gText_ConfirmSave
-_0809F9C0: .4byte 0x0809F9C5
+_0809F9C0: .4byte SaveConfirmOverwriteCallback
 	thumb_func_end SaveConfirmSaveCallback
 
 	thumb_func_start SaveConfirmOverwriteCallback
@@ -1641,7 +1641,7 @@ SaveConfirmOverwriteCallback: @ 0x0809F9C4
 	bx r1
 	.align 2, 0
 _0809F9D8: .4byte 0x020372BC
-_0809F9DC: .4byte 0x0809F9E1
+_0809F9DC: .4byte SaveConfirmInputCallback
 	thumb_func_end SaveConfirmOverwriteCallback
 
 	thumb_func_start SaveConfirmInputCallback
@@ -1684,7 +1684,7 @@ _0809FA16:
 _0809FA20: .4byte 0x03005F50
 _0809FA24: .4byte 0x02031F74
 _0809FA28: .4byte 0x020372BC
-_0809FA2C: .4byte 0x0809FA55
+_0809FA2C: .4byte SaveFileExistsCallback
 _0809FA30:
 	ldr r1, _0809FA38
 	ldr r0, _0809FA3C
@@ -1692,7 +1692,7 @@ _0809FA30:
 	b _0809FA4C
 	.align 2, 0
 _0809FA38: .4byte 0x020372BC
-_0809FA3C: .4byte 0x0809FB0D
+_0809FA3C: .4byte SaveSavingMessageCallback
 _0809FA40:
 	bl HideSaveInfoWindow
 	bl HideSaveMessageWindow
@@ -1720,7 +1720,7 @@ SaveFileExistsCallback: @ 0x0809FA54
 	.align 2, 0
 _0809FA68: .4byte 0x02031F74
 _0809FA6C: .4byte gText_DifferentSaveFile
-_0809FA70: .4byte 0x0809FA8D
+_0809FA70: .4byte BattlePyramidRetireYesNoCallback
 _0809FA74:
 	ldr r0, _0809FA84
 	ldr r1, _0809FA88
@@ -1731,7 +1731,7 @@ _0809FA7C:
 	bx r1
 	.align 2, 0
 _0809FA84: .4byte gText_AlreadySavedFile
-_0809FA88: .4byte 0x0809FAA9
+_0809FA88: .4byte SaveYesNoCallback
 	thumb_func_end SaveFileExistsCallback
 
 	thumb_func_start BattlePyramidRetireYesNoCallback
@@ -1747,7 +1747,7 @@ BattlePyramidRetireYesNoCallback: @ 0x0809FA8C
 	bx r1
 	.align 2, 0
 _0809FAA0: .4byte 0x020372BC
-_0809FAA4: .4byte 0x0809FAC5
+_0809FAA4: .4byte SaveOverwriteInputCallback
 	thumb_func_end BattlePyramidRetireYesNoCallback
 
 	thumb_func_start SaveYesNoCallback
@@ -1762,7 +1762,7 @@ SaveYesNoCallback: @ 0x0809FAA8
 	bx r1
 	.align 2, 0
 _0809FABC: .4byte 0x020372BC
-_0809FAC0: .4byte 0x0809FAC5
+_0809FAC0: .4byte SaveOverwriteInputCallback
 	thumb_func_end SaveYesNoCallback
 
 	thumb_func_start SaveOverwriteInputCallback
@@ -1791,7 +1791,7 @@ _0809FAE6:
 	b _0809FB04
 	.align 2, 0
 _0809FAF0: .4byte 0x020372BC
-_0809FAF4: .4byte 0x0809FB0D
+_0809FAF4: .4byte SaveSavingMessageCallback
 _0809FAF8:
 	bl HideSaveInfoWindow
 	bl HideSaveMessageWindow
@@ -1816,7 +1816,7 @@ SaveSavingMessageCallback: @ 0x0809FB0C
 	bx r1
 	.align 2, 0
 _0809FB1C: .4byte gText_SavingDontTurnOff
-_0809FB20: .4byte 0x0809FB25
+_0809FB20: .4byte SaveDoSaveCallback
 	thumb_func_end SaveSavingMessageCallback
 
 	thumb_func_start SaveDoSaveCallback
@@ -1852,7 +1852,7 @@ _0809FB56:
 	b _0809FB74
 	.align 2, 0
 _0809FB64: .4byte Text_08276FBB
-_0809FB68: .4byte 0x0809FB89
+_0809FB68: .4byte SaveSuccessCallback
 _0809FB6C:
 	ldr r0, _0809FB80
 	ldr r1, _0809FB84
@@ -1865,7 +1865,7 @@ _0809FB74:
 	bx r1
 	.align 2, 0
 _0809FB80: .4byte gText_SaveError
-_0809FB84: .4byte 0x0809FBD5
+_0809FB84: .4byte SaveErrorCallback
 	thumb_func_end SaveDoSaveCallback
 
 	thumb_func_start SaveSuccessCallback
@@ -1887,7 +1887,7 @@ _0809FBA2:
 	bx r1
 	.align 2, 0
 _0809FBA8: .4byte 0x020372BC
-_0809FBAC: .4byte 0x0809FBB1
+_0809FBAC: .4byte SaveReturnSuccessCallback
 	thumb_func_end SaveSuccessCallback
 
 	thumb_func_start SaveReturnSuccessCallback
@@ -1930,7 +1930,7 @@ _0809FBEE:
 	bx r1
 	.align 2, 0
 _0809FBF4: .4byte 0x020372BC
-_0809FBF8: .4byte 0x0809FBFD
+_0809FBF8: .4byte SaveReturnErrorCallback
 	thumb_func_end SaveErrorCallback
 
 	thumb_func_start SaveReturnErrorCallback
@@ -1962,7 +1962,7 @@ InitBattlePyramidRetire: @ 0x0809FC18
 	bx lr
 	.align 2, 0
 _0809FC28: .4byte 0x020372BC
-_0809FC2C: .4byte 0x0809FC35
+_0809FC2C: .4byte BattlePyramidConfirmRetireCallback
 _0809FC30: .4byte 0x020372C1
 	thumb_func_end InitBattlePyramidRetire
 
@@ -1983,7 +1983,7 @@ BattlePyramidConfirmRetireCallback: @ 0x0809FC34
 	bx r1
 	.align 2, 0
 _0809FC58: .4byte gText_BattlePyramidConfirmRetire
-_0809FC5C: .4byte 0x0809FC61
+_0809FC5C: .4byte SaveConfirmOverwriteDefaultNoCallback
 	thumb_func_end BattlePyramidConfirmRetireCallback
 
 	thumb_func_start SaveConfirmOverwriteDefaultNoCallback
@@ -1999,7 +1999,7 @@ SaveConfirmOverwriteDefaultNoCallback: @ 0x0809FC60
 	bx r1
 	.align 2, 0
 _0809FC74: .4byte 0x020372BC
-_0809FC78: .4byte 0x0809FC7D
+_0809FC78: .4byte BattlePyramidRetireInputCallback
 	thumb_func_end SaveConfirmOverwriteDefaultNoCallback
 
 	thumb_func_start BattlePyramidRetireInputCallback
@@ -2164,7 +2164,7 @@ _0809FDA8: .4byte gStartMenuData_084E8C98
 	bl EnableInterrupts
 	b _0809FDD4
 	.align 2, 0
-_0809FDCC: .4byte 0x0809FCB1
+_0809FDCC: .4byte VBlankCB_LinkBattleSave
 .LInitSaveWindowAfterLinkBattle_Case4:
 	movs r0, #1
 	b _0809FDDE
@@ -2201,8 +2201,8 @@ _0809FE06:
 	bx r0
 	.align 2, 0
 _0809FE0C: .4byte 0x03002798
-_0809FE10: .4byte 0x0809FE29
-_0809FE14: .4byte 0x0809FE19
+_0809FE10: .4byte Task_SaveAfterLinkBattle
+_0809FE14: .4byte CB2_SaveAfterLinkBattle
 	thumb_func_end CB2_SetUpSaveAfterLinkBattle
 
 	thumb_func_start CB2_SaveAfterLinkBattle
@@ -2362,7 +2362,7 @@ _0809FF5C: .4byte 0x03002360
 	movs r0, #6
 	b _0809FF7E
 	.align 2, 0
-_0809FF6C: .4byte 0x081535C5
+_0809FF6C: .4byte Task_LinkFullSave
 .LTask_SaveAfterLinkBattle_Case6:
 	ldr r0, _0809FF88
 	bl FuncIsActiveTask
@@ -2378,7 +2378,7 @@ _0809FF80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809FF88: .4byte 0x081535C5
+_0809FF88: .4byte Task_LinkFullSave
 	thumb_func_end Task_SaveAfterLinkBattle
 
 	thumb_func_start ShowSaveInfoWindow
@@ -2620,7 +2620,7 @@ _080A0188:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A0190: .4byte 0x081535C5
+_080A0190: .4byte Task_LinkFullSave
 	thumb_func_end Task_WaitForBattleTowerLinkSave
 
 	thumb_func_start SaveForBattleTowerLink
@@ -2653,9 +2653,9 @@ SaveForBattleTowerLink: @ 0x080A0194
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A01D0: .4byte 0x081535C5
+_080A01D0: .4byte Task_LinkFullSave
 _080A01D4: .4byte 0x03005B60
-_080A01D8: .4byte 0x080A016D
+_080A01D8: .4byte Task_WaitForBattleTowerLinkSave
 	thumb_func_end SaveForBattleTowerLink
 
 	thumb_func_start HideStartMenuWindow

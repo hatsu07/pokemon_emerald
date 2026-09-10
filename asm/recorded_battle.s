@@ -352,7 +352,7 @@ _08184F08: .4byte 0x00000297
 _08184F0C: .4byte 0x0203BA00
 _08184F10: .4byte 0x02037290
 _08184F14: .4byte 0x02023FDE
-_08184F18: .4byte 0x080381C1
+_08184F18: .4byte CB2_QuitRecordedBattle
 _08184F1C:
 	adds r0, r1, #1
 	strh r0, [r2]
@@ -1617,8 +1617,8 @@ _08185906:
 	.align 2, 0
 _0818590C: .4byte 0x03005B60
 _08185910: .4byte 0x03002360
-_08185914: .4byte 0x0818586D
-_08185918: .4byte 0x080365B5
+_08185914: .4byte CB2_RecordedBattleEnd
+_08185918: .4byte CB2_InitBattle
 	thumb_func_end Task_StartAfterCountdown
 
 	thumb_func_start SetVariablesForRecordedBattle
@@ -1942,10 +1942,10 @@ _08185BC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08185BD4: .4byte 0x081858D9
+_08185BD4: .4byte Task_StartAfterCountdown
 _08185BD8: .4byte 0x03005B60
 _08185BDC: .4byte 0x0203C47C
-_08185BE0: .4byte 0x08185BE5
+_08185BE0: .4byte CB2_RecordedBattle
 	thumb_func_end PlayRecordedBattle
 
 	thumb_func_start CB2_RecordedBattle
@@ -2822,7 +2822,7 @@ SetControllerToRecordedOpponent: @ 0x08186218
 	.align 2, 0
 _08186228: .4byte 0x03005AC0
 _0818622C: .4byte 0x02023D08
-_08186230: .4byte 0x08186235
+_08186230: .4byte RecordedOpponentBufferRunCommand
 	thumb_func_end SetControllerToRecordedOpponent
 
 	thumb_func_start RecordedOpponentBufferRunCommand
@@ -3249,7 +3249,7 @@ _08186584: .4byte 0x02023E88
 _08186588: .4byte 0x02024174
 _0818658C: .4byte 0x000027F9
 _08186590: .4byte 0x03005AC0
-_08186594: .4byte 0x0818635D
+_08186594: .4byte RecordedOpponentIntro_DelayAndEnd
 	thumb_func_end RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start RecordedOpponentIntro_TryShinyAnimShowHealthbox
@@ -3716,7 +3716,7 @@ _08186960: .4byte 0x02023D12
 _08186964: .4byte 0x020243E8
 _08186968: .4byte 0x02024174
 _0818696C: .4byte 0x03005AC0
-_08186970: .4byte 0x081863A5
+_08186970: .4byte RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end RecordedOpponentIntro_TryShinyAnimShowHealthbox
 
 	thumb_func_start RecordedOpponentTryShinyAnimAfterMonAnim
@@ -4067,7 +4067,7 @@ _08186C2C: .4byte 0x02023D08
 _08186C30: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186C34: .4byte 0x02024174
 _08186C38: .4byte 0x03005AC0
-_08186C3C: .4byte 0x08186C41
+_08186C3C: .4byte RecordedOpponentSwitchIn_HandleSoundAndEnd
 	thumb_func_end RecordedOpponentSwitchIn_ShowSubstitute
 
 	thumb_func_start RecordedOpponentSwitchIn_HandleSoundAndEnd
@@ -4125,7 +4125,7 @@ _08186CA4: .4byte 0x02023D08
 _08186CA8: .4byte 0x020205AC
 _08186CAC: .4byte 0x02023E88
 _08186CB0: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08186CB4: .4byte 0x080394FD
+_08186CB4: .4byte SpriteCallbackDummy_2
 _08186CB8: .4byte 0x030074D0
 _08186CBC: .4byte 0x0000FFFF
 	thumb_func_end RecordedOpponentSwitchIn_HandleSoundAndEnd
@@ -4234,7 +4234,7 @@ _08186D9C: .4byte 0x03005AD0
 _08186DA0: .4byte 0x02023D12
 _08186DA4: .4byte 0x020243E8
 _08186DA8: .4byte 0x03005AC0
-_08186DAC: .4byte 0x08186BD1
+_08186DAC: .4byte RecordedOpponentSwitchIn_ShowSubstitute
 	thumb_func_end RecordedOpponentSwitchIn_ShowHealthbox
 
 	thumb_func_start RecordedOpponentSwitchIn_TryShinyAnim
@@ -4327,7 +4327,7 @@ _08186E64: .4byte 0x020205AC
 _08186E68: .4byte 0x03005ADC
 _08186E6C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186E70: .4byte 0x03005AC0
-_08186E74: .4byte 0x08186CC1
+_08186E74: .4byte RecordedOpponentSwitchIn_ShowHealthbox
 	thumb_func_end RecordedOpponentSwitchIn_TryShinyAnim
 
 	thumb_func_start RecordedOpponentCompleteOnFinishedStatusAnimation

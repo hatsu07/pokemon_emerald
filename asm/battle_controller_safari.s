@@ -22,7 +22,7 @@ SetControllerToSafari: @ 0x081592A8
 	.align 2, 0
 _081592B8: .4byte 0x03005AC0
 _081592BC: .4byte 0x02023D08
-_081592C0: .4byte 0x081592C5
+_081592C0: .4byte SafariBufferRunCommand
 	thumb_func_end SetControllerToSafari
 
 	thumb_func_start SafariBufferRunCommand
@@ -416,7 +416,7 @@ _081595C0:
 _081595C4: .4byte 0x02037C74
 _081595C8: .4byte 0x03005AC0
 _081595CC: .4byte 0x02023D08
-_081595D0: .4byte 0x081595D5
+_081595D0: .4byte SafariCompleteWhenChosePokeblock
 	thumb_func_end SafariOpenPokeblockCase
 
 	thumb_func_start SafariCompleteWhenChosePokeblock
@@ -443,7 +443,7 @@ _081595FA:
 	bx r0
 	.align 2, 0
 _08159600: .4byte 0x03002360
-_08159604: .4byte 0x080380FD
+_08159604: .4byte BattleMainCB2
 _08159608: .4byte 0x02037C74
 _0815960C: .4byte 0x0203CB48
 	thumb_func_end SafariCompleteWhenChosePokeblock
@@ -508,7 +508,7 @@ SafariBufferExecCompleted: @ 0x08159640
 	.align 2, 0
 _08159680: .4byte 0x03005AC0
 _08159684: .4byte 0x02023D08
-_08159688: .4byte 0x081592C5
+_08159688: .4byte SafariBufferRunCommand
 _0815968C: .4byte 0x02022C90
 _08159690: .4byte 0x02022D08
 _08159694:
@@ -718,9 +718,9 @@ _08159800: .4byte gTrainerBackPicCoords
 _08159804: .4byte 0x02023E88
 _08159808: .4byte 0x020205AC
 _0815980C: .4byte 0x0000FFFE
-_08159810: .4byte 0x0805D3C9
+_08159810: .4byte SpriteCB_TrainerSlideIn
 _08159814: .4byte 0x03005AC0
-_08159818: .4byte 0x08159499
+_08159818: .4byte CompleteOnHealthboxSpriteCallbackDummy
 	thumb_func_end SafariHandleDrawTrainerPic
 
 	thumb_func_start SafariHandleTrainerSlide
@@ -795,7 +795,7 @@ _0815988C: .4byte 0x02024174
 _08159890: .4byte 0x0202415D
 _08159894: .4byte 0x02023D08
 _08159898: .4byte 0x03005AC0
-_0815989C: .4byte 0x08159561
+_0815989C: .4byte CompleteOnSpecialAnimDone
 	thumb_func_end BattleControllerSafari_SafariHandleSuccessBallThrowAnim
 
 	thumb_func_start BattleControllerSafari_SafariHandleBallThrowAnim
@@ -840,7 +840,7 @@ _081598EC: .4byte 0x02023D08
 _081598F0: .4byte 0x02024174
 _081598F4: .4byte 0x0202415D
 _081598F8: .4byte 0x03005AC0
-_081598FC: .4byte 0x08159561
+_081598FC: .4byte CompleteOnSpecialAnimDone
 	thumb_func_end BattleControllerSafari_SafariHandleBallThrowAnim
 
 	thumb_func_start SafariHandlePause
@@ -895,7 +895,7 @@ _08159958: .4byte 0x02023D08
 _0815995C: .4byte 0x02022D0A
 _08159960: .4byte 0x02022AE0
 _08159964: .4byte 0x03005AC0
-_08159968: .4byte 0x081594D1
+_08159968: .4byte SafariCompleteOnInactiveTextPrinter
 	thumb_func_end SafariHandlePrintString
 
 	thumb_func_start SafariHandlePrintSelectionString
@@ -946,7 +946,7 @@ _081599BC: .4byte 0x02022AC8
 _081599C0: .4byte 0x02022ACA
 _081599C4: .4byte 0x03005AC0
 _081599C8: .4byte 0x02023D08
-_081599CC: .4byte 0x08159315
+_081599CC: .4byte HandleInputChooseAction
 	thumb_func_end SafariHandleChooseActionAfterDma3
 
 	thumb_func_start SafariHandleChooseAction
@@ -988,7 +988,7 @@ _081599EA:
 	.align 2, 0
 _08159A1C: .4byte 0x03005AC0
 _08159A20: .4byte 0x02023D08
-_08159A24: .4byte 0x08159991
+_08159A24: .4byte SafariHandleChooseActionAfterDma3
 _08159A28: .4byte gBattleControllerSafariData_085ABB86
 _08159A2C: .4byte 0x02024150
 _08159A30: .4byte gText_WhatWillPkmnDo2
@@ -1040,7 +1040,7 @@ SafariHandleChooseItem: @ 0x08159A50
 	.align 2, 0
 _08159A80: .4byte 0x03005AC0
 _08159A84: .4byte 0x02023D08
-_08159A88: .4byte 0x0815959D
+_08159A88: .4byte SafariOpenPokeblockCase
 _08159A8C: .4byte 0x0202415C
 	thumb_func_end SafariHandleChooseItem
 
@@ -1425,7 +1425,7 @@ _08159D14: .4byte 0x02023D08
 _08159D18: .4byte 0x02023D12
 _08159D1C: .4byte 0x02024190
 _08159D20: .4byte 0x03005AC0
-_08159D24: .4byte 0x081594E9
+_08159D24: .4byte CompleteWhenChosePokeblock
 	thumb_func_end SafariHandleIntroTrainerBallThrow
 
 	thumb_func_start SafariHandleDrawPartyStatusSummary
@@ -1509,7 +1509,7 @@ _08159DA4:
 	bx r0
 	.align 2, 0
 _08159DAC: .4byte 0x03005AC0
-_08159DB0: .4byte 0x08159611
+_08159DB0: .4byte SafariHandleSuccessBallThrowAnim
 	thumb_func_end SafariHandleBattleAnimation
 
 	thumb_func_start SafariHandleLinkStandbyMsg
@@ -1569,7 +1569,7 @@ _08159E14: .4byte 0x02022D08
 _08159E18: .4byte 0x02023D08
 _08159E1C: .4byte 0x02022C90
 _08159E20: .4byte 0x03005AC0
-_08159E24: .4byte 0x08159521
+_08159E24: .4byte SafariSetBattleEndCallbacks
 	thumb_func_end SafariHandleCmd55
 
 	thumb_func_start SafariCmdEnd

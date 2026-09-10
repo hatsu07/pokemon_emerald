@@ -438,7 +438,7 @@ CreateAvailableDecorationsMenu: @ 0x08133D40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133D50: .4byte 0x081271C1
+_08133D50: .4byte ShowDecorationCategoriesWindow
 	thumb_func_end CreateAvailableDecorationsMenu
 
 	thumb_func_start DecorationItemsMenuAction_Trade
@@ -588,5 +588,5 @@ ScrSpecial_TraderMenuGetDecoration: @ 0x08133E78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133E90: .4byte 0x08133C01
+_08133E90: .4byte Task_HandleGetDecorationMenuInput
 	thumb_func_end ScrSpecial_TraderMenuGetDecoration

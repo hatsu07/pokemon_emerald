@@ -23,7 +23,7 @@ CB2_PyramidBagMenuFromStartMenu: @ 0x081C4704
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4714: .4byte 0x08085AFD
+_081C4714: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end CB2_PyramidBagMenuFromStartMenu
 
 	thumb_func_start OpenBattlePyramidBagInBattle
@@ -35,7 +35,7 @@ OpenBattlePyramidBagInBattle: @ 0x081C4718
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4728: .4byte 0x0805996D
+_081C4728: .4byte CB2_SetUpReshowBattleScreenAfterMenu
 	thumb_func_end OpenBattlePyramidBagInBattle
 
 	thumb_func_start ChooseItemsToTossFromPyramidBag
@@ -51,7 +51,7 @@ ChooseItemsToTossFromPyramidBag: @ 0x081C472C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4748: .4byte 0x081C474D
+_081C4748: .4byte Task_ChooseItemsToTossFromPyramidBag
 	thumb_func_end ChooseItemsToTossFromPyramidBag
 
 	thumb_func_start Task_ChooseItemsToTossFromPyramidBag
@@ -81,8 +81,8 @@ _081C4776:
 	.align 2, 0
 _081C477C: .4byte 0x02037C74
 _081C4780: .4byte 0x03005B10
-_081C4784: .4byte 0x081B9069
-_081C4788: .4byte 0x08085A31
+_081C4784: .4byte hm_add_c3_without_phase_2
+_081C4788: .4byte CB2_ReturnToField
 	thumb_func_end Task_ChooseItemsToTossFromPyramidBag
 
 	thumb_func_start CB2_ReturnToPyramidBagMenu
@@ -156,7 +156,7 @@ _081C4810: .4byte 0x00000814
 _081C4814: .4byte 0x00000816
 _081C4818: .4byte 0x00000804
 _081C481C: .4byte 0x0000080F
-_081C4820: .4byte 0x081C4855
+_081C4820: .4byte CB2_LoadPyramidBagMenu
 	thumb_func_end GoToBattlePyramidBagMenu
 
 	thumb_func_start CB2_PyramidBag
@@ -358,8 +358,8 @@ _081C49C4:
 	movs r0, #1
 	b _081C49DE
 	.align 2, 0
-_081C49D4: .4byte 0x081C4841
-_081C49D8: .4byte 0x081C4825
+_081C49D4: .4byte VBlankCB_PyramidBag
+_081C49D8: .4byte CB2_PyramidBag
 _081C49DC:
 	movs r0, #0
 _081C49DE:
@@ -1004,7 +1004,7 @@ CreatePyramidBagInputTask: @ 0x081C4EF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4F24: .4byte 0x081C53C5
+_081C4F24: .4byte Task_HandlePyramidBagInput
 _081C4F28: .4byte 0x03005B68
 _081C4F2C: .4byte 0x03006050
 _081C4F30: .4byte 0x0203CBFC
@@ -1555,7 +1555,7 @@ CloseBattlePyramidBag: @ 0x081C5310
 	bx r0
 	.align 2, 0
 _081C5340: .4byte 0x03005B60
-_081C5344: .4byte 0x081C5349
+_081C5344: .4byte Task_ClosePyramidBag
 	thumb_func_end CloseBattlePyramidBag
 
 	thumb_func_start Task_ClosePyramidBag
@@ -2419,7 +2419,7 @@ _081C5A38:
 	.align 2, 0
 _081C5A48: .4byte 0x0203CB48
 _081C5A4C: .4byte gText_DadsAdvice
-_081C5A50: .4byte 0x081C5F25
+_081C5A50: .4byte Task_CloseBattlePyramidBagMessage
 _081C5A54:
 	ldrh r0, [r4]
 	bl ItemId_GetFieldFunc
@@ -2492,7 +2492,7 @@ SetTaskToMainPyramidBagInputHandler: @ 0x081C5AC8
 	bx r0
 	.align 2, 0
 _081C5AE8: .4byte 0x03005B60
-_081C5AEC: .4byte 0x081C53C5
+_081C5AEC: .4byte Task_HandlePyramidBagInput
 	thumb_func_end SetTaskToMainPyramidBagInputHandler
 
 	thumb_func_start BagAction_Toss
@@ -2556,7 +2556,7 @@ _081C5B68: .4byte 0x0203CB48
 _081C5B6C: .4byte 0x02021C40
 _081C5B70: .4byte 0x02021C7C
 _081C5B74: .4byte gText_TossHowManyVar1s
-_081C5B78: .4byte 0x081C5CC5
+_081C5B78: .4byte PyramidBag_Task_ChooseHowManyToToss
 	thumb_func_end BagAction_Toss
 
 	thumb_func_start AskConfirmToss
@@ -2833,7 +2833,7 @@ _081C5DC8: .4byte 0x02021C40
 _081C5DCC: .4byte 0x02021C54
 _081C5DD0: .4byte 0x02021C7C
 _081C5DD4: .4byte gText_ThrewAwayVar2Var1s
-_081C5DD8: .4byte 0x081C5DDD
+_081C5DD8: .4byte Task_TossItem
 	thumb_func_end TossItem
 
 	thumb_func_start Task_TossItem
@@ -2912,7 +2912,7 @@ BagAction_Give: @ 0x081C5E58
 	.align 2, 0
 _081C5E80: .4byte 0x0203CB48
 _081C5E84: .4byte gText_CantWriteMail
-_081C5E88: .4byte 0x081C5EFD
+_081C5E88: .4byte Task_WaitCloseErrorMessage
 _081C5E8C:
 	ldrh r0, [r5]
 	bl ItemId_GetImportance
@@ -2928,7 +2928,7 @@ _081C5E8C:
 	b _081C5EB6
 	.align 2, 0
 _081C5EA8: .4byte 0x0203CBF8
-_081C5EAC: .4byte 0x081B7C01
+_081C5EAC: .4byte CB2_ChooseMonToGiveItem
 _081C5EB0:
 	adds r0, r6, #0
 	bl ShowCantHoldMessage
@@ -2964,7 +2964,7 @@ _081C5EE8: .4byte 0x0203CB48
 _081C5EEC: .4byte 0x02021C40
 _081C5EF0: .4byte 0x02021C7C
 _081C5EF4: .4byte gText_Var1CantBeHeld
-_081C5EF8: .4byte 0x081C5EFD
+_081C5EF8: .4byte Task_WaitCloseErrorMessage
 	thumb_func_end ShowCantHoldMessage
 
 	thumb_func_start Task_WaitCloseErrorMessage
@@ -3037,7 +3037,7 @@ TryCloseBagToGiveItem: @ 0x081C5F5C
 	.align 2, 0
 _081C5F80: .4byte 0x0203CB48
 _081C5F84: .4byte gText_CantWriteMail
-_081C5F88: .4byte 0x081C5EFD
+_081C5F88: .4byte Task_WaitCloseErrorMessage
 _081C5F8C:
 	ldrh r0, [r5]
 	bl ItemId_GetImportance
@@ -3182,7 +3182,7 @@ _081C60B4: .4byte 0x00000E2C
 _081C60B8: .4byte 0x02021C40
 _081C60BC: .4byte 0x02021C7C
 _081C60C0: .4byte gText_MoveVar1Where
-_081C60C4: .4byte 0x081C60C9
+_081C60C4: .4byte Task_ItemSwapHandleInput
 	thumb_func_end Task_BeginItemSwap
 
 	thumb_func_start Task_ItemSwapHandleInput
@@ -3970,7 +3970,7 @@ _081C6710:
 _081C6718: .4byte 0x0203CBF8
 _081C671C: .4byte 0x00000804
 _081C6720: .4byte 0x020205AC
-_081C6724: .4byte 0x081C6729
+_081C6724: .4byte SpriteCB_BagWaitForShake
 	thumb_func_end ShakePyramidBag
 
 	thumb_func_start SpriteCB_BagWaitForShake

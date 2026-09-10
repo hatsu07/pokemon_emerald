@@ -300,7 +300,7 @@ AnimPosToTranslateLinear: @ 0x080A5D98
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A5DB0: .4byte 0x080A5E05
+_080A5DB0: .4byte TranslateSpriteLinear
 	thumb_func_end AnimPosToTranslateLinear
 
 	thumb_func_start ConvertPosDataToTranslateLinearData
@@ -481,7 +481,7 @@ TranslateSpriteToBattleTargetPos: @ 0x080A5EB4
 	bx r0
 	.align 2, 0
 _080A5EF0: .4byte 0x020380D7
-_080A5EF4: .4byte 0x080A5D99
+_080A5EF4: .4byte AnimPosToTranslateLinear
 	thumb_func_end TranslateSpriteToBattleTargetPos
 
 	thumb_func_start TranslateMonSpriteLinear
@@ -683,7 +683,7 @@ TranslateSpriteToBattleAttackerPos: @ 0x080A6028
 	bx r0
 	.align 2, 0
 _080A6064: .4byte 0x020380D6
-_080A6068: .4byte 0x080A5D99
+_080A6068: .4byte AnimPosToTranslateLinear
 	thumb_func_end TranslateSpriteToBattleAttackerPos
 
 	thumb_func_start EndUnkPaletteAnim
@@ -1577,7 +1577,7 @@ Trade_MoveSelectedMonToTarget: @ 0x080A66B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A66D8: .4byte 0x080A5E71
+_080A66D8: .4byte TranslateSpriteLinearFixedPointIconFrame
 	thumb_func_end Trade_MoveSelectedMonToTarget
 
 	thumb_func_start InitSpriteDataForLinearTranslation
@@ -1715,7 +1715,7 @@ InitAndRunAnimFastLinearTranslation: @ 0x080A67B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A67D8: .4byte 0x080A6861
+_080A67D8: .4byte AnimTranslateLinear_WithFollowup
 	thumb_func_end InitAndRunAnimFastLinearTranslation
 
 	thumb_func_start StartAnimLinearTranslation_SetCornerVecX
@@ -1736,7 +1736,7 @@ StartAnimLinearTranslation_SetCornerVecX: @ 0x080A67DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6800: .4byte 0x080A687D
+_080A6800: .4byte AnimTranslateLinear_WithFollowup_SetCornerVecX
 	thumb_func_end StartAnimLinearTranslation_SetCornerVecX
 
 	thumb_func_start AnimTranslateLinear
@@ -1873,7 +1873,7 @@ InitAnimLinearTranslationWithSpeedAndPos: @ 0x080A68C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A68EC: .4byte 0x080A6861
+_080A68EC: .4byte AnimTranslateLinear_WithFollowup
 	thumb_func_end InitAnimLinearTranslationWithSpeedAndPos
 
 	thumb_func_start InitAnimFastLinearTranslation
@@ -1977,7 +1977,7 @@ StartAnimLinearTranslation: @ 0x080A6988
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A69AC: .4byte 0x080A6A0D
+_080A69AC: .4byte AnimFastTranslateLinearWaitEnd
 	thumb_func_end StartAnimLinearTranslation
 
 	thumb_func_start AnimFastTranslateLinear
@@ -2096,7 +2096,7 @@ InitAnimFastLinearTranslationWithSpeedAndPos: @ 0x080A6A54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6A78: .4byte 0x080A6A0D
+_080A6A78: .4byte AnimFastTranslateLinearWaitEnd
 	thumb_func_end InitAnimFastLinearTranslationWithSpeedAndPos
 
 	thumb_func_start SetSpriteRotScale
@@ -3019,8 +3019,8 @@ _080A7124:
 _080A7160: .4byte 0x020380BE
 _080A7164: .4byte 0x020380D6
 _080A7168: .4byte 0x020380D7
-_080A716C: .4byte 0x080A67B5
-_080A7170: .4byte 0x080A34C5
+_080A716C: .4byte InitAndRunAnimFastLinearTranslation
+_080A7170: .4byte DestroyAnimSprite
 	thumb_func_end TranslateAnimSpriteToTargetMonLocation
 
 	thumb_func_start AnimThrowProjectile
@@ -3073,7 +3073,7 @@ _080A7194:
 _080A71D4: .4byte 0x020380D6
 _080A71D8: .4byte 0x020380BE
 _080A71DC: .4byte 0x020380D7
-_080A71E0: .4byte 0x080A71E5
+_080A71E0: .4byte AnimThrowProjectile_Step
 	thumb_func_end AnimThrowProjectile
 
 	thumb_func_start AnimThrowProjectile_Step
@@ -3174,8 +3174,8 @@ _080A7256:
 _080A729C: .4byte 0x020380D7
 _080A72A0: .4byte 0x020380D6
 _080A72A4: .4byte 0x020380BE
-_080A72A8: .4byte 0x080A67B5
-_080A72AC: .4byte 0x080A34C5
+_080A72A8: .4byte InitAndRunAnimFastLinearTranslation
+_080A72AC: .4byte DestroyAnimSprite
 	thumb_func_end AnimTravelDiagonally
 
 	thumb_func_start CloneBattlerSpriteWithBlend
@@ -3325,7 +3325,7 @@ _080A7370:
 _080A73B4: .4byte 0x020380BE
 _080A73B8: .4byte 0x0000FFFF
 _080A73BC: .4byte 0x03005B60
-_080A73C0: .4byte 0x080A73C5
+_080A73C0: .4byte AnimTask_AlphaFadeIn_Step
 	thumb_func_end AnimTask_AlphaFadeIn
 
 	thumb_func_start AnimTask_AlphaFadeIn_Step
@@ -3476,7 +3476,7 @@ AnimTask_BlendMonInAndOutSetup: @ 0x080A74BC
 	bx lr
 	.align 2, 0
 _080A74DC: .4byte 0x020380BE
-_080A74E0: .4byte 0x080A74E5
+_080A74E0: .4byte AnimTask_BlendMonInAndOutStep
 	thumb_func_end AnimTask_BlendMonInAndOutSetup
 
 	thumb_func_start AnimTask_BlendMonInAndOutStep

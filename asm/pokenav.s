@@ -14,7 +14,7 @@ CreateLoopedTask: @ 0x081C6838
 	ldr r0, _081C684C
 	b _081C6852
 	.align 2, 0
-_081C684C: .4byte 0x081C6931
+_081C684C: .4byte Task_RunLoopedTask
 _081C6850:
 	ldr r0, _081C688C
 _081C6852:
@@ -45,7 +45,7 @@ _081C6852:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C688C: .4byte 0x081C69A5
+_081C688C: .4byte Task_RunLoopedTask_LinkMode
 _081C6890: .4byte 0x03005B60
 _081C6894: .4byte 0x0203CC08
 	thumb_func_end CreateLoopedTask
@@ -81,8 +81,8 @@ _081C68BE:
 	.align 2, 0
 _081C68CC: .4byte 0x0000FFFF
 _081C68D0: .4byte 0x03005B60
-_081C68D4: .4byte 0x081C6931
-_081C68D8: .4byte 0x081C69A5
+_081C68D4: .4byte Task_RunLoopedTask
+_081C68D8: .4byte Task_RunLoopedTask_LinkMode
 _081C68DC:
 	movs r0, #0
 _081C68DE:
@@ -119,8 +119,8 @@ _081C6900:
 	b _081C692A
 	.align 2, 0
 _081C6914: .4byte 0x03005B60
-_081C6918: .4byte 0x081C6931
-_081C691C: .4byte 0x081C69A5
+_081C6918: .4byte Task_RunLoopedTask
+_081C691C: .4byte Task_RunLoopedTask_LinkMode
 _081C6920:
 	adds r4, #0x28
 	adds r5, #1
@@ -262,7 +262,7 @@ CB2_InitPokeNav: @ 0x081C6A10
 	b _081C6A52
 	.align 2, 0
 _081C6A28: .4byte 0x0203CC0C
-_081C6A2C: .4byte 0x08085AFD
+_081C6A2C: .4byte CB2_ReturnToFieldWithOpenMenu
 _081C6A30:
 	bl InitPokenavResources
 	bl ResetTasks
@@ -280,9 +280,9 @@ _081C6A52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6A58: .4byte 0x081C6BED
-_081C6A5C: .4byte 0x081C6BC1
-_081C6A60: .4byte 0x081C6BD9
+_081C6A58: .4byte Task_Pokenav
+_081C6A5C: .4byte CB2_Pokenav
+_081C6A60: .4byte VBlankCB_Pokenav
 	thumb_func_end CB2_InitPokeNav
 
 	thumb_func_start OpenPokenavForTutorial
@@ -296,7 +296,7 @@ OpenPokenavForTutorial: @ 0x081C6A64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6A78: .4byte 0x081C6A7D
+_081C6A78: .4byte CB2_InitPokenavForTutorial
 	thumb_func_end OpenPokenavForTutorial
 
 	thumb_func_start CB2_InitPokenavForTutorial
@@ -321,7 +321,7 @@ CB2_InitPokenavForTutorial: @ 0x081C6A7C
 	.align 2, 0
 _081C6AA4: .4byte 0x02037C74
 _081C6AA8: .4byte 0x0203CC0C
-_081C6AAC: .4byte 0x08085B35
+_081C6AAC: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _081C6AB0:
 	bl InitPokenavResources
 	ldr r1, [r4]
@@ -344,9 +344,9 @@ _081C6AE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6AE8: .4byte 0x081C6BED
-_081C6AEC: .4byte 0x081C6BC1
-_081C6AF0: .4byte 0x081C6BD9
+_081C6AE8: .4byte Task_Pokenav
+_081C6AEC: .4byte CB2_Pokenav
+_081C6AF0: .4byte VBlankCB_Pokenav
 	thumb_func_end CB2_InitPokenavForTutorial
 
 	thumb_func_start FreePokenavResources
@@ -620,7 +620,7 @@ _081C6CC6:
 	b _081C6D22
 	.align 2, 0
 _081C6D14: .4byte 0x0203CC0C
-_081C6D18: .4byte 0x08085B35
+_081C6D18: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _081C6D1C:
 	ldr r0, _081C6D28
 	bl SetMainCallback2
@@ -629,7 +629,7 @@ _081C6D22:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6D28: .4byte 0x08085AFD
+_081C6D28: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end Task_Pokenav
 
 	thumb_func_start CanViewRibbonsMenu
@@ -740,7 +740,7 @@ SetPokenavVBlankCallback: @ 0x081C6DCC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6DD8: .4byte 0x081C6BD9
+_081C6DD8: .4byte VBlankCB_Pokenav
 	thumb_func_end SetPokenavVBlankCallback
 
 	thumb_func_start AllocSubstruct

@@ -175,7 +175,7 @@ _0817AE50: .4byte 0x0600F000
 _0817AE54: .4byte 0x000003FF
 _0817AE58: .4byte gClearSaveDataScreenBgTemplates
 _0817AE5C: .4byte 0x0000FFFF
-_0817AE60: .4byte 0x0817ACB5
+_0817AE60: .4byte VBlankCB
 _0817AE64:
 	bl UpdatePaletteFade
 	ldr r0, _0817AE80
@@ -190,7 +190,7 @@ _0817AE64:
 	b _0817AE8A
 	.align 2, 0
 _0817AE80: .4byte 0x02037C74
-_0817AE84: .4byte 0x0817ACA5
+_0817AE84: .4byte MainCB
 _0817AE88:
 	movs r0, #0
 _0817AE8A:

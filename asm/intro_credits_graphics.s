@@ -413,7 +413,7 @@ CreateBicycleAnimationTask: @ 0x0817B29C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817B310: .4byte 0x0817B319
+_0817B310: .4byte Task_BicycleBgAnimation
 _0817B314: .4byte 0x03005B60
 	thumb_func_end CreateBicycleAnimationTask
 

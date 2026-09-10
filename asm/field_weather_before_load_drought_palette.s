@@ -97,7 +97,7 @@ _080AA95C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA964: .4byte 0x080AAAAD
+_080AA964: .4byte Task_WeatherMain
 _080AA968: .4byte gFogPalette
 _080AA96C: .4byte 0x020375B4
 _080AA970: .4byte 0x04000008
@@ -107,7 +107,7 @@ _080AA97C: .4byte 0x00001201
 _080AA980: .4byte 0x000006D4
 _080AA984: .4byte 0x000006DA
 _080AA988: .4byte 0x000006C6
-_080AA98C: .4byte 0x080AAA5D
+_080AA98C: .4byte Task_WeatherInit
 _080AA990: .4byte 0x000006C9
 	thumb_func_end StartWeather
 
@@ -251,7 +251,7 @@ _080AAA94:
 _080AAA9C: .4byte 0x020380F4
 _080AAAA0: .4byte sWeatherFuncs
 _080AAAA4: .4byte 0x03005B60
-_080AAAA8: .4byte 0x080AAAAD
+_080AAAA8: .4byte Task_WeatherMain
 	thumb_func_end Task_WeatherInit
 
 	thumb_func_start Task_WeatherMain

@@ -48,7 +48,7 @@ AnimConfuseRayBallBounce: @ 0x08111E5C
 	.align 2, 0
 _08111EB8: .4byte 0x020380BE
 _08111EBC: .4byte 0x020380D7
-_08111EC0: .4byte 0x08111EC5
+_08111EC0: .4byte AnimConfuseRayBallBounce_Step1
 	thumb_func_end AnimConfuseRayBallBounce
 
 	thumb_func_start AnimConfuseRayBallBounce_Step1
@@ -65,7 +65,7 @@ AnimConfuseRayBallBounce_Step1: @ 0x08111EC4
 	str r0, [r4, #0x1c]
 	b _08111F2E
 	.align 2, 0
-_08111EE0: .4byte 0x08111F39
+_08111EE0: .4byte AnimConfuseRayBallBounce_Step2
 _08111EE4:
 	movs r1, #0x38
 	ldrsh r0, [r4, r1]
@@ -165,7 +165,7 @@ _08111F8A:
 	str r0, [r4, #0x1c]
 	b _08111FAE
 	.align 2, 0
-_08111FA4: .4byte 0x080A60BD
+_08111FA4: .4byte DestroyAnimSpriteAndDisableBlend
 _08111FA8:
 	adds r0, r4, #0
 	bl UpdateConfuseRayBallBlend
@@ -269,7 +269,7 @@ AnimConfuseRayBallSpiral: @ 0x08112044
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08112060: .4byte 0x08112065
+_08112060: .4byte AnimConfuseRayBallSpiral_Step
 	thumb_func_end AnimConfuseRayBallSpiral
 
 	thumb_func_start AnimConfuseRayBallSpiral_Step
@@ -397,7 +397,7 @@ AnimTask_NightShadeClone: @ 0x081120DC
 _08112154: .4byte 0x020205AC
 _08112158: .4byte 0x03005B60
 _0811215C: .4byte 0x020380BE
-_08112160: .4byte 0x08112165
+_08112160: .4byte AnimTask_NightShadeClone_Step1
 	thumb_func_end AnimTask_NightShadeClone
 
 	thumb_func_start AnimTask_NightShadeClone_Step1
@@ -443,7 +443,7 @@ _081121AC:
 	bx r0
 	.align 2, 0
 _081121B4: .4byte 0x03005B60
-_081121B8: .4byte 0x081121BD
+_081121B8: .4byte AnimTask_NightShadeClone_Step2
 	thumb_func_end AnimTask_NightShadeClone_Step1
 
 	thumb_func_start AnimTask_NightShadeClone_Step2
@@ -583,7 +583,7 @@ InitAnimShadowBall: @ 0x08112230
 	.align 2, 0
 _081122CC: .4byte 0x020380D6
 _081122D0: .4byte 0x020380BE
-_081122D4: .4byte 0x081122D9
+_081122D4: .4byte AnimShadowBallStep
 	thumb_func_end InitAnimShadowBall
 
 	thumb_func_start AnimShadowBallStep
@@ -738,7 +738,7 @@ AnimLick: @ 0x081123EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08112400: .4byte 0x08112405
+_08112400: .4byte AnimLick_Step
 	thumb_func_end AnimLick
 
 	thumb_func_start AnimLick_Step
@@ -968,8 +968,8 @@ _081125AC:
 _081125B4: .4byte 0x0000FF90
 _081125B8: .4byte 0x020205AC
 _081125BC: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_081125C0: .4byte 0x080A5E35
-_081125C4: .4byte 0x081125C9
+_081125C0: .4byte TranslateSpriteLinearFixedPoint
+_081125C4: .4byte AnimTask_NightmareClone_Step
 	thumb_func_end AnimTask_NightmareClone
 
 	thumb_func_start AnimTask_NightmareClone_Step
@@ -1105,7 +1105,7 @@ AnimTask_SpiteTargetShadow: @ 0x081126A0
 	bx r0
 	.align 2, 0
 _081126C0: .4byte 0x03005B60
-_081126C4: .4byte 0x081126C9
+_081126C4: .4byte AnimTask_SpiteTargetShadow_Step1
 	thumb_func_end AnimTask_SpiteTargetShadow
 
 	thumb_func_start AnimTask_SpiteTargetShadow_Step1
@@ -1404,7 +1404,7 @@ _0811291C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08112928: .4byte 0x0811292D
+_08112928: .4byte AnimTask_SpiteTargetShadow_Step2
 	thumb_func_end AnimTask_SpiteTargetShadow_Step1
 
 	thumb_func_start AnimTask_SpiteTargetShadow_Step2
@@ -1479,7 +1479,7 @@ _081129AE:
 	.align 2, 0
 _081129B4: .4byte 0x03005B60
 _081129B8: .4byte gSineTable
-_081129BC: .4byte 0x081129C1
+_081129BC: .4byte AnimTask_SpiteTargetShadow_Step3
 	thumb_func_end AnimTask_SpiteTargetShadow_Step2
 
 	thumb_func_start AnimTask_SpiteTargetShadow_Step3
@@ -1733,7 +1733,7 @@ _08112B20:
 _08112BC4: .4byte 0x020380D7
 _08112BC8: .4byte 0x020380D6
 _08112BCC: .4byte 0x020380BE
-_08112BD0: .4byte 0x08112BD5
+_08112BD0: .4byte AnimDestinyBondWhiteShadow_Step
 	thumb_func_end AnimDestinyBondWhiteShadow
 
 	thumb_func_start AnimDestinyBondWhiteShadow_Step
@@ -1942,7 +1942,7 @@ _08112D6C: .4byte 0x020380D6
 _08112D70: .4byte gDestinyBondWhiteShadowSpriteTemplate
 _08112D74: .4byte 0x020205AC
 _08112D78: .4byte 0x020205C8
-_08112D7C: .4byte 0x08112BD5
+_08112D7C: .4byte AnimDestinyBondWhiteShadow_Step
 _08112D80:
 	ldr r0, _08112E1C
 	ldr r7, [sp, #4]
@@ -2023,8 +2023,8 @@ _08112E04:
 _08112E1C: .4byte gDestinyBondWhiteShadowSpriteTemplate
 _08112E20: .4byte 0x020205AC
 _08112E24: .4byte 0x020380BE
-_08112E28: .4byte 0x08112BD5
-_08112E2C: .4byte 0x08112E31
+_08112E28: .4byte AnimDestinyBondWhiteShadow_Step
+_08112E2C: .4byte AnimTask_DestinyBondWhiteShadow_Step
 	thumb_func_end AnimTask_DestinyBondWhiteShadow
 
 	thumb_func_start AnimTask_DestinyBondWhiteShadow_Step
@@ -2307,7 +2307,7 @@ _08113048: .4byte 0x02022AD8
 _0811304C: .4byte 0x02022ADA
 _08113050: .4byte 0x00002828
 _08113054: .4byte 0x03005B60
-_08113058: .4byte 0x0811305D
+_08113058: .4byte AnimTask_CurseStretchingBlackBg_Step1
 	thumb_func_end AnimTask_CurseStretchingBlackBg
 
 	thumb_func_start AnimTask_CurseStretchingBlackBg_Step1
@@ -2479,7 +2479,7 @@ _081131B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081131D8: .4byte 0x081131E5
+_081131D8: .4byte AnimTask_CurseStretchingBlackBg_Step2
 _081131DC: .4byte 0x02022AD8
 _081131E0: .4byte 0x02022ADA
 	thumb_func_end AnimTask_CurseStretchingBlackBg_Step1
@@ -2571,7 +2571,7 @@ _08113278:
 	bx r0
 	.align 2, 0
 _08113294: .4byte 0x0000FFE8
-_08113298: .4byte 0x0811329D
+_08113298: .4byte AnimCurseNail_Step1
 	thumb_func_end AnimCurseNail
 
 	thumb_func_start AnimCurseNail_Step1
@@ -2629,8 +2629,8 @@ _081132AE:
 	.align 2, 0
 _08113300: .4byte 0x000003FF
 _08113304: .4byte 0xFFFFFC00
-_08113308: .4byte 0x080A5D79
-_0811330C: .4byte 0x0811331D
+_08113308: .4byte WaitAnimForDuration
+_0811330C: .4byte AnimCurseNail_Step2
 _08113310:
 	movs r0, #0x28
 _08113312:
@@ -2703,7 +2703,7 @@ _0811338A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113390: .4byte 0x08113395
+_08113390: .4byte AnimCurseNail_End
 	thumb_func_end AnimCurseNail_Step2
 
 	thumb_func_start AnimCurseNail_End
@@ -2836,7 +2836,7 @@ _08113490:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113498: .4byte 0x0811349D
+_08113498: .4byte AnimGhostStatusSprite_Step
 	thumb_func_end AnimGhostStatusSprite
 
 	thumb_func_start AnimGhostStatusSprite_Step
@@ -2930,7 +2930,7 @@ AnimTask_GrudgeFlames: @ 0x081134BC
 	.align 2, 0
 _08113554: .4byte 0x03005B60
 _08113558: .4byte 0x020380D6
-_0811355C: .4byte 0x08113561
+_0811355C: .4byte AnimTask_GrudgeFlames_Step
 	thumb_func_end AnimTask_GrudgeFlames
 
 	thumb_func_start AnimTask_GrudgeFlames_Step

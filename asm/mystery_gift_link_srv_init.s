@@ -24,6 +24,6 @@ mevent_srv_sub_init: @ 0x0801D6E8
 	str r1, [r0, #0x20]
 	bx lr
 	.align 2, 0
-_0801D70C: .4byte 0x0801D86D
-_0801D710: .4byte 0x0801D799
+_0801D70C: .4byte mevent_send_func
+_0801D710: .4byte mevent_receive_func
 	thumb_func_end mevent_srv_sub_init

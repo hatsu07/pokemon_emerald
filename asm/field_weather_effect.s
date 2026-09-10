@@ -534,7 +534,7 @@ StartDroughtWeatherBlend: @ 0x080AC118
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AC128: .4byte 0x080AC12D
+_080AC128: .4byte UpdateDroughtBlend
 	thumb_func_end StartDroughtWeatherBlend
 
 	thumb_func_start UpdateDroughtBlend
@@ -1104,7 +1104,7 @@ WaitRainSprite: @ 0x080AC584
 	str r0, [r4, #0x1c]
 	b _080AC5A8
 	.align 2, 0
-_080AC5A0: .4byte 0x080AC481
+_080AC5A0: .4byte UpdateRainSprite
 _080AC5A4:
 	subs r0, r1, #1
 	strh r0, [r4, #0x2e]
@@ -1350,8 +1350,8 @@ _080AC760:
 	.align 2, 0
 _080AC778: .4byte gWeatherPtr
 _080AC77C: .4byte 0x000006DA
-_080AC780: .4byte 0x080AC481
-_080AC784: .4byte 0x080AC585
+_080AC780: .4byte UpdateRainSprite
+_080AC784: .4byte WaitRainSprite
 _080AC788:
 	str r4, [r2, #0x1c]
 _080AC78A:
@@ -1952,7 +1952,7 @@ _080ACBF2:
 	.align 2, 0
 _080ACBF8: .4byte gWeatherPtr
 _080ACBFC: .4byte 0x000006E2
-_080ACC00: .4byte 0x080ACC09
+_080ACC00: .4byte UpdateSnowflakeSprite
 _080ACC04: .4byte 0x02021B3A
 	thumb_func_end WaitSnowflakeSprite
 
@@ -2115,7 +2115,7 @@ _080ACD34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ACD3C: .4byte 0x080ACBAD
+_080ACD3C: .4byte WaitSnowflakeSprite
 	thumb_func_end UpdateSnowflakeSprite
 
 	thumb_func_start MedRain_InitVars
@@ -4736,7 +4736,7 @@ _080AE1A4: .4byte gFieldWeatherEffectData_0852AA60
 _080AE1A8: .4byte 0x020205AC
 _080AE1AC: .4byte 0x00006730
 _080AE1B0: .4byte gFieldWeatherEffectData_0852AA80
-_080AE1B4: .4byte 0x080AE255
+_080AE1B4: .4byte WaitSandSwirlSpriteEntrance
 _080AE1B8:
 	mov r2, sb
 	ldr r0, [r2]
@@ -4839,7 +4839,7 @@ _080AE26E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE274: .4byte 0x080AE279
+_080AE274: .4byte UpdateSandstormSwirlSprite
 	thumb_func_end WaitSandSwirlSpriteEntrance
 
 	thumb_func_start UpdateSandstormSwirlSprite
@@ -5366,7 +5366,7 @@ CreateAlternatingWeatherTask: @ 0x080AE624
 	movs r0, #0xc
 	b _080AE662
 	.align 2, 0
-_080AE650: .4byte 0x080AE5A5
+_080AE650: .4byte Task_DoAlternatingWeather
 _080AE654: .4byte 0x03005B68
 _080AE658: .4byte 0x02038864
 _080AE65C:
@@ -5496,7 +5496,7 @@ _080AE73A:
 	ldrb r4, [r0]
 	b _080AE76A
 	.align 2, 0
-_080AE740: .4byte 0x080AE5A5
+_080AE740: .4byte Task_DoAlternatingWeather
 _080AE744: .4byte 0x02038864
 _080AE748:
 	ldr r5, _080AE778
@@ -5521,7 +5521,7 @@ _080AE76A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE778: .4byte 0x080AE5A5
+_080AE778: .4byte Task_DoAlternatingWeather
 _080AE77C: .4byte 0x02038864
 	thumb_func_end DoCurrentWeather
 
@@ -5544,7 +5544,7 @@ _080AE79E:
 	ldrb r4, [r0]
 	b _080AE7CE
 	.align 2, 0
-_080AE7A4: .4byte 0x080AE5A5
+_080AE7A4: .4byte Task_DoAlternatingWeather
 _080AE7A8: .4byte 0x02038864
 _080AE7AC:
 	ldr r5, _080AE7DC
@@ -5569,7 +5569,7 @@ _080AE7CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE7DC: .4byte 0x080AE5A5
+_080AE7DC: .4byte Task_DoAlternatingWeather
 _080AE7E0: .4byte 0x02038864
 	thumb_func_end ResumePausedWeather
 

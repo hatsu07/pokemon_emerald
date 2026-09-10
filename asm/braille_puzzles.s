@@ -163,7 +163,7 @@ DoSealedChamberShakingEffect1: @ 0x081795B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081795EC: .4byte 0x08179631
+_081795EC: .4byte SealedChamberShakingEffect
 _081795F0: .4byte 0x03005B60
 	thumb_func_end DoSealedChamberShakingEffect1
 
@@ -194,7 +194,7 @@ DoSealedChamberShakingEffect2: @ 0x081795F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08179628: .4byte 0x08179631
+_08179628: .4byte SealedChamberShakingEffect
 _0817962C: .4byte 0x03005B60
 	thumb_func_end DoSealedChamberShakingEffect2
 
@@ -498,7 +498,7 @@ FldEff_UsePuzzleEffect: @ 0x08179870
 	.align 2, 0
 _08179890: .4byte 0x0203B9E0
 _08179894: .4byte 0x03005B60
-_08179898: .4byte 0x081797ED
+_08179898: .4byte UseRegisteelHm_Callback
 _0817989C:
 	ldr r1, _081798B4
 	lsls r0, r2, #2
@@ -515,7 +515,7 @@ _081798A8:
 	bx r1
 	.align 2, 0
 _081798B4: .4byte 0x03005B60
-_081798B8: .4byte 0x08179709
+_081798B8: .4byte UseRegirockHm_Callback
 	thumb_func_end FldEff_UsePuzzleEffect
 
 	thumb_func_start ShouldDoBrailleRegicePuzzle

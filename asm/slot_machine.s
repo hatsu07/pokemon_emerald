@@ -53,7 +53,7 @@ _0812A540:
 	bx r0
 	.align 2, 0
 _0812A548: .4byte 0x02037C74
-_0812A54C: .4byte 0x0812A599
+_0812A54C: .4byte CB2_SlotMachineSetup
 	thumb_func_end Task_FadeToSlotMachine
 
 	thumb_func_start PlaySlotMachine
@@ -87,7 +87,7 @@ PlaySlotMachine: @ 0x0812A550
 	bx r0
 	.align 2, 0
 _0812A58C: .4byte 0x0203A800
-_0812A590: .4byte 0x0812A4ED
+_0812A590: .4byte Task_FadeToSlotMachine
 _0812A594: .4byte 0x03005B60
 	thumb_func_end PlaySlotMachine
 
@@ -191,7 +191,7 @@ _0812A676:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A67C: .4byte 0x0812A681
+_0812A67C: .4byte CB2_SlotMachineLoop
 	thumb_func_end CB2_SlotMachineSetup
 
 	thumb_func_start CB2_SlotMachineLoop
@@ -266,7 +266,7 @@ PlaySlotMachine_Internal: @ 0x0812A6E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A718: .4byte 0x0812A75D
+_0812A718: .4byte SlotMachineDummyTask
 _0812A71C: .4byte 0x03005B60
 	thumb_func_end PlaySlotMachine_Internal
 
@@ -294,7 +294,7 @@ SlotMachine_InitFromTask: @ 0x0812A720
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A750: .4byte 0x0812A75D
+_0812A750: .4byte SlotMachineDummyTask
 _0812A754: .4byte 0x03005B60
 _0812A758: .4byte 0x0203A800
 	thumb_func_end SlotMachine_InitFromTask
@@ -352,7 +352,7 @@ SlotMachineSetup_6_0: @ 0x0812A7AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A7C8: .4byte 0x0812A699
+_0812A7C8: .4byte SlotMachine_VBlankCallback
 	thumb_func_end SlotMachineSetup_6_0
 
 	thumb_func_start SlotMachineSetup_1_0
@@ -722,7 +722,7 @@ GameplayTasks_Slots: @ 0x0812AAB8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812AAD4: .4byte 0x0812AAD9
+_0812AAD4: .4byte RunSlotActions
 	thumb_func_end GameplayTasks_Slots
 
 	thumb_func_start RunSlotActions
@@ -2830,7 +2830,7 @@ AwardPayout: @ 0x0812BACC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812BAE8: .4byte 0x0812BB0D
+_0812BAE8: .4byte RunAwardPayoutActions
 	thumb_func_end AwardPayout
 
 	thumb_func_start IsFinalTask_RunAwardPayoutActions
@@ -2845,7 +2845,7 @@ IsFinalTask_RunAwardPayoutActions: @ 0x0812BAEC
 	movs r0, #0
 	b _0812BB06
 	.align 2, 0
-_0812BB00: .4byte 0x0812BB0D
+_0812BB00: .4byte RunAwardPayoutActions
 _0812BB04:
 	movs r0, #1
 _0812BB06:
@@ -3027,7 +3027,7 @@ _0812BC4A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BC50: .4byte 0x0812BB0D
+_0812BC50: .4byte RunAwardPayoutActions
 	thumb_func_end AwardPayoutAction_FreeTask
 
 	thumb_func_start GetNearbyTag_Quantized
@@ -3345,7 +3345,7 @@ _0812BE74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812BEA8: .4byte 0x0812BF3D
+_0812BEA8: .4byte RunSlotReelActions
 _0812BEAC: .4byte 0x03005B60
 _0812BEB0: .4byte 0x0203A800
 	thumb_func_end GameplayTask_StopSlotReel
@@ -5399,7 +5399,7 @@ PressStopReelButton: @ 0x0812CD50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812CD7C: .4byte 0x0812CD85
+_0812CD7C: .4byte Task_PressStopReelButton
 _0812CD80: .4byte 0x03005B60
 	thumb_func_end PressStopReelButton
 
@@ -5648,7 +5648,7 @@ _0812CF0A:
 	bx r0
 	.align 2, 0
 _0812CF38: .4byte 0x020205AC
-_0812CF3C: .4byte 0x0812D035
+_0812CF3C: .4byte SpriteCB_FlashMatchingLines
 _0812CF40: .4byte 0x0203A800
 	thumb_func_end CreateInvisibleFlashMatchLineSprites
 
@@ -5891,7 +5891,7 @@ FlashSlotMachineLights: @ 0x0812D0C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D0E8: .4byte 0x0812D139
+_0812D0E8: .4byte Task_FlashSlotMachineLights
 _0812D0EC: .4byte 0x03005B60
 	thumb_func_end FlashSlotMachineLights
 
@@ -5914,7 +5914,7 @@ TryStopSlotMachineLights: @ 0x0812D0F0
 	movs r0, #0
 	b _0812D130
 	.align 2, 0
-_0812D114: .4byte 0x0812D139
+_0812D114: .4byte Task_FlashSlotMachineLights
 _0812D118: .4byte 0x03005B60
 _0812D11C:
 	adds r0, r2, #0
@@ -5996,7 +5996,7 @@ GameplayTask_PikaPower: @ 0x0812D198
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D1B0: .4byte 0x0812D241
+_0812D1B0: .4byte RunInfoBoxActions
 _0812D1B4: .4byte 0x0203A800
 	thumb_func_end GameplayTask_PikaPower
 
@@ -6433,7 +6433,7 @@ BeginReeltime: @ 0x0812D4BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D4D8: .4byte 0x0812D4FD
+_0812D4D8: .4byte RunReeltimeActions
 	thumb_func_end BeginReeltime
 
 	thumb_func_start IsFinalTask_RunReelTimeActions
@@ -6448,7 +6448,7 @@ IsFinalTask_RunReelTimeActions: @ 0x0812D4DC
 	movs r0, #0
 	b _0812D4F6
 	.align 2, 0
-_0812D4F0: .4byte 0x0812D4FD
+_0812D4F0: .4byte RunReeltimeActions
 _0812D4F4:
 	movs r0, #1
 _0812D4F6:
@@ -7104,7 +7104,7 @@ ReelTime_DestroySprites: @ 0x0812D9B4
 	.align 2, 0
 _0812DA08: .4byte 0x0203A800
 _0812DA0C: .4byte 0x02021B38
-_0812DA10: .4byte 0x0812D4FD
+_0812DA10: .4byte RunReeltimeActions
 _0812DA14:
 	movs r0, #4
 	bl CreateDigitalDisplayScene
@@ -7180,7 +7180,7 @@ _0812DA96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DA9C: .4byte 0x0812D4FD
+_0812DA9C: .4byte RunReeltimeActions
 	thumb_func_end ReelTime_EndSuccess
 
 	thumb_func_start ReelTime_ExplodeMachine
@@ -7357,7 +7357,7 @@ ReelTime_EndFailure: @ 0x0812DBCC
 	.align 2, 0
 _0812DC0C: .4byte 0x02021B38
 _0812DC10: .4byte 0x0203A800
-_0812DC14: .4byte 0x0812D4FD
+_0812DC14: .4byte RunReeltimeActions
 	thumb_func_end ReelTime_EndFailure
 
 	thumb_func_start LoadReelTimeWindowTilemap
@@ -7449,7 +7449,7 @@ OpenInfoBox: @ 0x0812DC90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DCBC: .4byte 0x0812DCE5
+_0812DCBC: .4byte Task_InfoBox
 _0812DCC0: .4byte 0x03005B60
 	thumb_func_end OpenInfoBox
 
@@ -7465,7 +7465,7 @@ IsInfoBoxClosed: @ 0x0812DCC4
 	movs r0, #0
 	b _0812DCDE
 	.align 2, 0
-_0812DCD8: .4byte 0x0812DCE5
+_0812DCD8: .4byte Task_InfoBox
 _0812DCDC:
 	movs r0, #1
 _0812DCDE:
@@ -7710,7 +7710,7 @@ InfoBox_FreeTask: @ 0x0812DE8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DEA0: .4byte 0x0812DCE5
+_0812DEA0: .4byte Task_InfoBox
 	thumb_func_end InfoBox_FreeTask
 
 	thumb_func_start CreateDigitalDisplayTask
@@ -7748,7 +7748,7 @@ _0812DED0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DEE4: .4byte 0x0812E0C1
+_0812DEE4: .4byte Task_DigitalDisplay
 _0812DEE8: .4byte 0x0203A800
 _0812DEEC: .4byte 0x03005B60
 _0812DEF0: .4byte 0x0000FFFF

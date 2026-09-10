@@ -205,7 +205,7 @@ _081C8B60: @ jump table
 	ldr r0, _081C8B84
 	b _081C8B8A
 	.align 2, 0
-_081C8B84: .4byte 0x081C8DE9
+_081C8B84: .4byte HandleConditionMenuInput
 .LSetMenuInputHandler_Case4:
 	ldr r0, _081C8B94
 _081C8B8A:
@@ -215,7 +215,7 @@ _081C8B8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C8B94: .4byte 0x081C8EA9
+_081C8B94: .4byte HandleConditionSearchMenuInput
 	thumb_func_end SetMenuInputHandler
 
 	thumb_func_start GetMainMenuInputHandler
@@ -232,19 +232,19 @@ _081C8BAA:
 	ldr r0, _081C8BB0
 	b _081C8BBE
 	.align 2, 0
-_081C8BB0: .4byte 0x081C8BE9
+_081C8BB0: .4byte Pokenav_HandleMainMenuInput
 _081C8BB4:
 	ldr r0, _081C8BB8
 	b _081C8BBE
 	.align 2, 0
-_081C8BB8: .4byte 0x081C8CCD
+_081C8BB8: .4byte HandleMainMenuInputTutorial
 _081C8BBC:
 	ldr r0, _081C8BC4
 _081C8BBE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C8BC4: .4byte 0x081C8D35
+_081C8BC4: .4byte HandleMainMenuInputEndTutorial
 	thumb_func_end GetMainMenuInputHandler
 
 	thumb_func_start GetMenuHandlerCallback
@@ -341,7 +341,7 @@ _081C8C68:
 	movs r0, #2
 	b _081C8CC6
 	.align 2, 0
-_081C8C7C: .4byte 0x081C8DE9
+_081C8C7C: .4byte HandleConditionMenuInput
 _081C8C80:
 	movs r0, #6
 	strh r0, [r4, #6]
@@ -369,7 +369,7 @@ _081C8CA8:
 	movs r0, #6
 	b _081C8CC6
 	.align 2, 0
-_081C8CB0: .4byte 0x081C8DAD
+_081C8CB0: .4byte HandleCantOpenRibbonsInput
 _081C8CB4:
 	ldrh r1, [r5, #0x2e]
 	movs r0, #2
@@ -593,7 +593,7 @@ _081C8E3A:
 	movs r0, #4
 	b _081C8EA2
 	.align 2, 0
-_081C8E4C: .4byte 0x081C8EA9
+_081C8E4C: .4byte HandleConditionSearchMenuInput
 _081C8E50:
 	strh r3, [r4, #6]
 	ldr r1, _081C8E60
@@ -624,7 +624,7 @@ _081C8E64:
 	b _081C8EA2
 	.align 2, 0
 _081C8E88: .4byte sLastCursorPositions
-_081C8E8C: .4byte 0x081C8F45
+_081C8E8C: .4byte CB2_ReturnToMainMenu
 _081C8E90:
 	movs r0, #5
 	bl PlaySE
@@ -701,7 +701,7 @@ _081C8F00:
 	b _081C8F3E
 	.align 2, 0
 _081C8F24: .4byte sLastCursorPositions
-_081C8F28: .4byte 0x081C8F51
+_081C8F28: .4byte CB2_ReturnToConditionMenu
 _081C8F2C:
 	movs r0, #5
 	bl PlaySE
@@ -742,7 +742,7 @@ SetMenuIdAndCB: @ 0x081C8F5C
 	str r1, [r0, #0xc]
 	bx lr
 	.align 2, 0
-_081C8F64: .4byte 0x081C8F69
+_081C8F64: .4byte GetMenuId
 	thumb_func_end SetMenuIdAndCB
 
 	thumb_func_start GetMenuId
@@ -777,7 +777,7 @@ ReturnToMainMenu: @ 0x081C8F6C
 	bx r0
 	.align 2, 0
 _081C8F9C: .4byte sMenuItems
-_081C8FA0: .4byte 0x081C8BE9
+_081C8FA0: .4byte Pokenav_HandleMainMenuInput
 	thumb_func_end ReturnToMainMenu
 
 	thumb_func_start ReturnToConditionMenu
@@ -794,7 +794,7 @@ ReturnToConditionMenu: @ 0x081C8FA4
 	bx lr
 	.align 2, 0
 _081C8FB8: .4byte sMenuItems
-_081C8FBC: .4byte 0x081C8DE9
+_081C8FBC: .4byte HandleConditionMenuInput
 	thumb_func_end ReturnToConditionMenu
 
 	thumb_func_start UpdateMenuCursorPos

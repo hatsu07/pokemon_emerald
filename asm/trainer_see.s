@@ -649,7 +649,7 @@ TrainerApproachPlayer: @ 0x080B37C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B3810: .4byte 0x080B3871
+_080B3810: .4byte Task_RunTrainerSeeFuncList
 _080B3814: .4byte 0x03005DF0
 _080B3818: .4byte 0x03005E08
 _080B381C: .4byte 0x03005B60
@@ -691,7 +691,7 @@ _080B3840:
 	bx r0
 	.align 2, 0
 _080B3864: .4byte 0x03005DF0
-_080B3868: .4byte 0x080B3871
+_080B3868: .4byte Task_RunTrainerSeeFuncList
 _080B386C: .4byte 0x03005B60
 	thumb_func_end StartTrainerApproach
 
@@ -1299,7 +1299,7 @@ SetBuriedTrainerMovement: @ 0x080B3CD0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B3CFC: .4byte 0x080B3C21
+_080B3CFC: .4byte Task_SetBuriedTrainerMovement
 _080B3D00: .4byte 0x03005B68
 	thumb_func_end SetBuriedTrainerMovement
 
@@ -1311,7 +1311,7 @@ EndTrainerApproach: @ 0x080B3D04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B3D10: .4byte 0x080B3D15
+_080B3D10: .4byte Task_DestroyTrainerApproachTask
 	thumb_func_end EndTrainerApproach
 
 	thumb_func_start Task_DestroyTrainerApproachTask

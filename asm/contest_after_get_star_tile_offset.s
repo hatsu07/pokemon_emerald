@@ -1508,7 +1508,7 @@ _080DB818:
 	b _080DB83A
 	.align 2, 0
 _080DB820: .4byte 0x02039BD4
-_080DB824: .4byte 0x080DB859
+_080DB824: .4byte Task_UpdateAppealHearts
 _080DB828: .4byte 0x03005B60
 _080DB82C:
 	ldr r2, _080DB850
@@ -1886,7 +1886,7 @@ _080DBAF2:
 	bx r0
 	.align 2, 0
 _080DBB08: .4byte 0x0000FFFF
-_080DBB0C: .4byte 0x080DBB6D
+_080DBB0C: .4byte SpriteCB_UpdateHeartSlider
 	thumb_func_end UpdateHeartSlider
 
 	thumb_func_start UpdateHeartSliders
@@ -2222,7 +2222,7 @@ _080DBD6E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DBD88: .4byte 0x080DBE8D
+_080DBD88: .4byte Task_FlashJudgeAttentionEye
 _080DBD8C: .4byte 0x02039BD4
 _080DBD90: .4byte 0x03005B68
 	thumb_func_end CreateJudgeAttentionEyeTask
@@ -2285,7 +2285,7 @@ StopFlashJudgeAttentionEye: @ 0x080DBDD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DBE00: .4byte 0x080DBE09
+_080DBE00: .4byte Task_StopFlashJudgeAttentionEye
 _080DBE04: .4byte 0x03005B60
 	thumb_func_end StopFlashJudgeAttentionEye
 
@@ -2484,7 +2484,7 @@ _080DBF64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DBF78: .4byte 0x080DC035
+_080DBF78: .4byte Task_UnusedBlend
 _080DBF7C: .4byte 0x02039BD4
 	thumb_func_end CreateUnusedBlendTask
 
@@ -3035,7 +3035,7 @@ BlinkContestantBox: @ 0x080DC34C
 	.align 2, 0
 _080DC3C4: .4byte 0x02039BD4
 _080DC3C8: .4byte 0x020205AC
-_080DC3CC: .4byte 0x080DC3E9
+_080DC3CC: .4byte SpriteCB_BlinkContestantBox
 _080DC3D0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DC3D4:
 	movs r0, #2
@@ -3093,7 +3093,7 @@ _080DC430:
 	bx r0
 	.align 2, 0
 _080DC434: .4byte 0x020205AC
-_080DC438: .4byte 0x080DC43D
+_080DC438: .4byte SpriteCB_EndBlinkContestantBox
 	thumb_func_end SpriteCB_BlinkContestantBox
 
 	thumb_func_start SpriteCB_EndBlinkContestantBox
@@ -4701,7 +4701,7 @@ _080DD05C:
 _080DD090: .4byte 0x020205AC
 _080DD094: .4byte 0x000003FF
 _080DD098: .4byte 0xFFFFFC00
-_080DD09C: .4byte 0x080DCE41
+_080DD09C: .4byte SpriteCB_JudgeSpeechBubble
 _080DD0A0: .4byte 0x02039BD4
 	thumb_func_end DoJudgeSpeechBubble
 
@@ -4843,7 +4843,7 @@ StartApplauseOverflowAnimation: @ 0x080DD184
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DD1B8: .4byte 0x080DD1C5
+_080DD1B8: .4byte Task_ApplauseOverflowAnimation
 _080DD1BC: .4byte 0x03005B60
 _080DD1C0: .4byte 0x0000ABE2
 	thumb_func_end StartApplauseOverflowAnimation
@@ -4979,7 +4979,7 @@ StartMoveApplauseMeterOnscreen: @ 0x080DD270
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DD2C0: .4byte 0x080DD2D1
+_080DD2C0: .4byte Task_MoveApplauseMeterOnscreen
 _080DD2C4: .4byte 0x020205AC
 _080DD2C8: .4byte 0x02039BD4
 _080DD2CC: .4byte 0x0000FFBA
@@ -5100,7 +5100,7 @@ _080DD3A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DD3AC: .4byte 0x080DD3B1
+_080DD3AC: .4byte Task_MoveApplauseMeterOffscreen
 	thumb_func_end TryMoveApplauseMeterOffscreen
 
 	thumb_func_start Task_MoveApplauseMeterOffscreen
@@ -5206,7 +5206,7 @@ ShowAndUpdateApplauseMeter: @ 0x080DD440
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DD478: .4byte 0x080DD485
+_080DD478: .4byte Task_ShowAndUpdateApplauseMeter
 _080DD47C: .4byte 0x03005B60
 _080DD480: .4byte 0x02039BD4
 	thumb_func_end ShowAndUpdateApplauseMeter
@@ -5356,7 +5356,7 @@ AnimateAudience: @ 0x080DD570
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DD58C: .4byte 0x080DD595
+_080DD58C: .4byte Task_AnimateAudience
 _080DD590: .4byte 0x02039BD4
 	thumb_func_end AnimateAudience
 
@@ -5471,7 +5471,7 @@ BlendAudienceBackground: @ 0x080DD634
 	lsrs r3, r0, #0x18
 	b _080DD6B2
 	.align 2, 0
-_080DD674: .4byte 0x080DD6E5
+_080DD674: .4byte Task_BlendAudienceBackground
 _080DD678: .4byte 0x0000237E
 _080DD67C: .4byte 0x02039BD4
 _080DD680:
@@ -6146,7 +6146,7 @@ Task_StartDropCurtainAtRoundEnd: @ 0x080DDB88
 _080DDBB8: .4byte 0x02022ACC
 _080DDBBC: .4byte 0x02022ACE
 _080DDBC0: .4byte 0x03005B60
-_080DDBC4: .4byte 0x080DDBC9
+_080DDBC4: .4byte Task_UpdateCurtainDropAtRoundEnd
 	thumb_func_end Task_StartDropCurtainAtRoundEnd
 
 	thumb_func_start Task_UpdateCurtainDropAtRoundEnd
@@ -6183,7 +6183,7 @@ _080DDBFA:
 	.align 2, 0
 _080DDC00: .4byte 0x02022ACE
 _080DDC04: .4byte 0x03005B60
-_080DDC08: .4byte 0x080DDC0D
+_080DDC08: .4byte Task_ResetForNextRound
 	thumb_func_end Task_UpdateCurtainDropAtRoundEnd
 
 	thumb_func_start Task_ResetForNextRound
@@ -6282,8 +6282,8 @@ _080DDCB6:
 	.align 2, 0
 _080DDCD8: .4byte 0x02039BCA
 _080DDCDC: .4byte 0x02039BD4
-_080DDCE0: .4byte 0x080FD4DD
-_080DDCE4: .4byte 0x080D9901
+_080DDCE0: .4byte Task_LinkContest_CommunicateAppealsState
+_080DDCE4: .4byte Task_EndWaitForLink
 _080DDCE8:
 	bl SetContestantStatusesForNextRound
 	b _080DDCFE
@@ -6314,7 +6314,7 @@ _080DDD18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDD20: .4byte 0x080DDD59
+_080DDD20: .4byte Task_WaitRaiseCurtainAtRoundEnd
 	thumb_func_end Task_ResetForNextRound
 
 	thumb_func_start Task_UpdateRaiseCurtainAtRoundEnd
@@ -6343,7 +6343,7 @@ _080DDD48:
 	.align 2, 0
 _080DDD4C: .4byte 0x02022ACE
 _080DDD50: .4byte 0x03005B60
-_080DDD54: .4byte 0x080D9CE5
+_080DDD54: .4byte Task_UpdateContestantBoxOrder
 	thumb_func_end Task_UpdateRaiseCurtainAtRoundEnd
 
 	thumb_func_start Task_WaitRaiseCurtainAtRoundEnd
@@ -6395,7 +6395,7 @@ _080DDD9A:
 	str r0, [r1]
 	b _080DDDB8
 	.align 2, 0
-_080DDDB0: .4byte 0x080DDDC1
+_080DDDB0: .4byte Task_StartRaiseCurtainAtRoundEnd
 _080DDDB4:
 	subs r0, #1
 _080DDDB6:
@@ -6440,7 +6440,7 @@ _080DDDF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDDFC: .4byte 0x080DDD25
+_080DDDFC: .4byte Task_UpdateRaiseCurtainAtRoundEnd
 	thumb_func_end Task_StartRaiseCurtainAtRoundEnd
 
 	thumb_func_start AnimateSliderHearts
@@ -6562,7 +6562,7 @@ _080DDEB0:
 	.align 2, 0
 _080DDEE8: .4byte 0x020205AC
 _080DDEEC: .4byte 0x02039BD4
-_080DDEF0: .4byte 0x080DDEF9
+_080DDEF0: .4byte Task_WaitForSliderHeartAnim
 _080DDEF4: .4byte 0x03005B60
 	thumb_func_end AnimateSliderHearts
 

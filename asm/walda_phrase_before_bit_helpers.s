@@ -50,7 +50,7 @@ DoWaldaNamingScreen: @ 0x081D9320
 	bx r0
 	.align 2, 0
 _081D9350: .4byte 0x02021C54
-_081D9354: .4byte 0x081D9359
+_081D9354: .4byte CB2_HandleGivenWaldaPhrase
 	thumb_func_end DoWaldaNamingScreen
 
 	thumb_func_start CB2_HandleGivenWaldaPhrase
@@ -107,8 +107,8 @@ _081D93A4:
 	.align 2, 0
 _081D93C4: .4byte 0x02021C40
 _081D93C8: .4byte 0x03005B0C
-_081D93CC: .4byte 0x080AEA65
-_081D93D0: .4byte 0x08085A31
+_081D93CC: .4byte FieldCallback_ReturnToEventScript2
+_081D93D0: .4byte CB2_ReturnToField
 	thumb_func_end CB2_HandleGivenWaldaPhrase
 
 	thumb_func_start GetWaldaPhraseInputCase

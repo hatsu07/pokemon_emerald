@@ -4475,7 +4475,7 @@ fflush: @ 0x08299F08
 	b _08299F9A
 	.align 2, 0
 _08299F1C: .4byte 0x0203CF1C
-_08299F20: .4byte 0x08299F09
+_08299F20: .4byte fflush
 _08299F24:
 	ldr r0, [r4, #0x54]
 	cmp r0, #0
@@ -4567,10 +4567,10 @@ std: @ 0x08299F9C
 	str r3, [r0, #0x54]
 	pop {r4, pc}
 	.align 2, 0
-_08299FC4: .4byte 0x0829B6C5
-_08299FC8: .4byte 0x0829B6F9
-_08299FCC: .4byte 0x0829B739
-_08299FD0: .4byte 0x0829B779
+_08299FC4: .4byte __sread
+_08299FC8: .4byte __swrite
+_08299FCC: .4byte __sseek
+_08299FD0: .4byte __sclose
 	thumb_func_end std
 
 	thumb_func_start __sfmoreglue
@@ -4674,7 +4674,7 @@ _cleanup_r: @ 0x0829A078
 	bl _fwalk
 	pop {pc}
 	.align 2, 0
-_0829A084: .4byte 0x08299F09
+_0829A084: .4byte fflush
 	thumb_func_end _cleanup_r
 
 	thumb_func_start _cleanup
@@ -4734,7 +4734,7 @@ __sinit: @ 0x0829A098
 	str r4, [r0]
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829A0F4: .4byte 0x0829A079
+_0829A0F4: .4byte _cleanup_r
 	thumb_func_end __sinit
 
 	thumb_func_start _free_r
@@ -5539,7 +5539,7 @@ _0829A69E:
 	str r6, [r4, #0x4c]
 	b _0829A6D0
 	.align 2, 0
-_0829A6C0: .4byte 0x0829B739
+_0829A6C0: .4byte __sseek
 _0829A6C4:
 	movs r2, #0x80
 	lsls r2, r2, #4
@@ -5594,7 +5594,7 @@ _0829A722:
 	add sp, #0x3c
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0829A728: .4byte 0x0829A079
+_0829A728: .4byte _cleanup_r
 	thumb_func_end __smakebuf
 
 	thumb_func_start malloc_extend_top

@@ -106,8 +106,8 @@ _081C9126:
 	bx r1
 	.align 2, 0
 _081C9130: .4byte 0x0000088C
-_081C9134: .4byte 0x081C91BD
-_081C9138: .4byte 0x081C91A9
+_081C9134: .4byte LoopedTask_OpenMenu
+_081C9138: .4byte PokenavMenu_GetCurrentLoopedTaskActive
 	thumb_func_end OpenPokenavMenu
 
 	thumb_func_start CreateMenuHandlerLoopedTask
@@ -131,7 +131,7 @@ CreateMenuHandlerLoopedTask: @ 0x081C913C
 	bx r0
 	.align 2, 0
 _081C9164: .4byte sMenuHandlerLoopTaskFuncs
-_081C9168: .4byte 0x081C91A9
+_081C9168: .4byte PokenavMenu_GetCurrentLoopedTaskActive
 	thumb_func_end CreateMenuHandlerLoopedTask
 
 	thumb_func_start IsMenuHandlerLoopedTaskActive
@@ -1402,7 +1402,7 @@ _081C9B2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9B5C: .4byte 0x081C9C21
+_081C9B5C: .4byte SpriteCB_OptionSlide
 	thumb_func_end StartOptionSlide
 
 	thumb_func_start StartOptionZoom
@@ -1472,8 +1472,8 @@ _081C9B74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9BE8: .4byte 0x081C9C59
-_081C9BEC: .4byte 0x081C9D2D
+_081C9BE8: .4byte SpriteCB_OptionZoom
+_081C9BEC: .4byte Task_OptionBlend
 _081C9BF0: .4byte 0x03005B60
 	thumb_func_end StartOptionZoom
 
@@ -1783,7 +1783,7 @@ CreateMatchCallBlueLightSprite: @ 0x081C9DEC
 	.align 2, 0
 _081C9E24: .4byte sMatchCallBlueLightSpriteTemplate
 _081C9E28: .4byte 0x020205AC
-_081C9E2C: .4byte 0x081C9E59
+_081C9E2C: .4byte SpriteCB_BlinkingBlueLight
 _081C9E30:
 	ldr r0, [r4, #0x28]
 	adds r0, #0x3e
@@ -1975,7 +1975,7 @@ CreateMovingBgDotsTask: @ 0x081C9F80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9F9C: .4byte 0x081C9FB5
+_081C9F9C: .4byte Task_MoveBgDots
 	thumb_func_end CreateMovingBgDotsTask
 
 	thumb_func_start DestroyMovingDotsBgTask
@@ -2024,7 +2024,7 @@ CreateBgDotPurplePalTask: @ 0x081C9FC4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9FF4: .4byte 0x081CA05D
+_081C9FF4: .4byte Task_UpdateBgDotsPalette
 _081C9FF8: .4byte sPokenavBgDotsPal + 2
 	thumb_func_end CreateBgDotPurplePalTask
 
@@ -2064,7 +2064,7 @@ CreateBgDotLightBluePalTask: @ 0x081CA010
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CA040: .4byte 0x081CA05D
+_081CA040: .4byte Task_UpdateBgDotsPalette
 _081CA044: .4byte sPokenavBgDotsPal + 14
 	thumb_func_end CreateBgDotLightBluePalTask
 
@@ -2078,7 +2078,7 @@ IsTaskActive_UpdateBgDotsPalette: @ 0x081CA048
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CA058: .4byte 0x081CA05D
+_081CA058: .4byte Task_UpdateBgDotsPalette
 	thumb_func_end IsTaskActive_UpdateBgDotsPalette
 
 	thumb_func_start Task_UpdateBgDotsPalette
@@ -2181,8 +2181,8 @@ SetupPokenavMenuScanlineEffects: @ 0x081CA0D8
 	bx r0
 	.align 2, 0
 _081CA134: .4byte sPokenavMainMenuScanlineEffectParams
-_081CA138: .4byte 0x081CA0C1
-_081CA13C: .4byte 0x081CA199
+_081CA138: .4byte VBlankCB_PokenavMainMenu
+_081CA13C: .4byte Task_CurrentMenuOptionGlow
 	thumb_func_end SetupPokenavMenuScanlineEffects
 
 	thumb_func_start DestroyMenuOptionGlowTask
@@ -2205,7 +2205,7 @@ DestroyMenuOptionGlowTask: @ 0x081CA140
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CA170: .4byte 0x081CA199
+_081CA170: .4byte Task_CurrentMenuOptionGlow
 	thumb_func_end DestroyMenuOptionGlowTask
 
 	thumb_func_start ResetBldCnt

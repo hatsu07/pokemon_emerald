@@ -230,7 +230,7 @@ _080180AC:
 	b _080180DA
 	.align 2, 0
 _080180D0: .4byte 0x0000021D
-_080180D4: .4byte 0x08017EBD
+_080180D4: .4byte vblankcb_mystery_gift_e_reader_run
 _080180D8:
 	movs r0, #0
 _080180DA:
@@ -259,7 +259,7 @@ _08018100:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08018108: .4byte 0x08017ED1
+_08018108: .4byte c2_mystery_gift_e_reader_run
 _0801810C: .4byte 0x02022914
 	thumb_func_end c2_mystery_gift
 
@@ -280,7 +280,7 @@ _0801812C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08018130: .4byte 0x08017ED1
+_08018130: .4byte c2_mystery_gift_e_reader_run
 _08018134: .4byte 0x02022914
 	thumb_func_end c2_ereader
 
@@ -309,7 +309,7 @@ MainCB_FreeAllBuffersAndReturnToInitTitleScreen: @ 0x08018138
 	bx r0
 	.align 2, 0
 _08018178: .4byte 0x02022914
-_0801817C: .4byte 0x080AA06D
+_0801817C: .4byte CB2_InitTitleScreen
 	thumb_func_end MainCB_FreeAllBuffersAndReturnToInitTitleScreen
 
 	thumb_func_start PrintMysteryGiftOrEReaderTopMenu
@@ -1751,7 +1751,7 @@ task_add_00_mystery_gift: @ 0x08018C14
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08018C54: .4byte 0x08018C5D
+_08018C54: .4byte task00_mystery_gift
 _08018C58: .4byte 0x03005B68
 	thumb_func_end task_add_00_mystery_gift
 
@@ -2596,5 +2596,5 @@ _08019300: .4byte gText_CommunicationError
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08019324: .4byte 0x08018139
+_08019324: .4byte MainCB_FreeAllBuffersAndReturnToInitTitleScreen
 	thumb_func_end task00_mystery_gift

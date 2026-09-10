@@ -1385,8 +1385,8 @@ _080A837E:
 	bx r0
 	.align 2, 0
 _080A83A8: .4byte 0x020380BE
-_080A83AC: .4byte 0x080A6015
-_080A83B0: .4byte 0x080A5FA5
+_080A83AC: .4byte DestroySpriteAndMatrix
+_080A83B0: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimTranslateLinearAndFlicker_Flipped
 
 	thumb_func_start AnimTranslateLinearAndFlicker
@@ -1445,8 +1445,8 @@ _080A83EE:
 	bx r0
 	.align 2, 0
 _080A8420: .4byte 0x020380BE
-_080A8424: .4byte 0x080A6015
-_080A8428: .4byte 0x080A5FA5
+_080A8424: .4byte DestroySpriteAndMatrix
+_080A8428: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimTranslateLinearAndFlicker
 
 	thumb_func_start AnimSpinningSparkle
@@ -1491,8 +1491,8 @@ _080A8464:
 	bx r0
 	.align 2, 0
 _080A8480: .4byte 0x020380BE
-_080A8484: .4byte 0x080A60A1
-_080A8488: .4byte 0x080A34C5
+_080A8484: .4byte RunStoredCallbackWhenAnimEnds
+_080A8488: .4byte DestroyAnimSprite
 	thumb_func_end AnimSpinningSparkle
 
 	thumb_func_start AnimTask_AttackerPunchWithTrace
@@ -1602,7 +1602,7 @@ _080A8560: .4byte 0x020373B4
 _080A8564: .4byte 0x020377B4
 _080A8568: .4byte 0x04000008
 _080A856C: .4byte 0x020380BE
-_080A8570: .4byte 0x080A8575
+_080A8570: .4byte AnimTask_AttackerPunchWithTrace_Step
 	thumb_func_end AnimTask_AttackerPunchWithTrace
 
 	thumb_func_start AnimTask_AttackerPunchWithTrace_Step
@@ -1774,7 +1774,7 @@ _080A86B0:
 	bx r0
 	.align 2, 0
 _080A86BC: .4byte 0x020205AC
-_080A86C0: .4byte 0x080A86C5
+_080A86C0: .4byte AnimBattlerTrace
 	thumb_func_end CreateBattlerTrace
 
 	thumb_func_start AnimBattlerTrace
@@ -1846,7 +1846,7 @@ _080A8732:
 	.align 2, 0
 _080A8744: .4byte 0x0000FFF6
 _080A8748: .4byte 0x0000FFD8
-_080A874C: .4byte 0x080A8751
+_080A874C: .4byte AnimWeatherBallUp_Step
 	thumb_func_end AnimWeatherBallUp
 
 	thumb_func_start AnimWeatherBallUp_Step
@@ -1949,7 +1949,7 @@ _080A87FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A8810: .4byte 0x080A67B5
-_080A8814: .4byte 0x080A34C5
+_080A8810: .4byte InitAndRunAnimFastLinearTranslation
+_080A8814: .4byte DestroyAnimSprite
 	thumb_func_end AnimWeatherBallDown
 

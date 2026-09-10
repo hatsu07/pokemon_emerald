@@ -444,7 +444,7 @@ IsFanfareTaskInactive: @ 0x080A29E8
 	movs r0, #1
 	b _080A2A02
 	.align 2, 0
-_080A29FC: .4byte 0x080A2A09
+_080A29FC: .4byte Task_Fanfare
 _080A2A00:
 	movs r0, #0
 _080A2A02:
@@ -498,7 +498,7 @@ _080A2A52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2A58: .4byte 0x080A2A09
+_080A2A58: .4byte Task_Fanfare
 	thumb_func_end CreateFanfareTask
 
 	thumb_func_start FadeInNewBGM
@@ -1150,7 +1150,7 @@ IsCryFinished: @ 0x080A2F40
 	movs r0, #1
 	b _080A2F5E
 	.align 2, 0
-_080A2F58: .4byte 0x080A2FD5
+_080A2F58: .4byte Task_DuckBGMForPokemonCry
 _080A2F5C:
 	movs r0, #0
 _080A2F5E:
@@ -1280,7 +1280,7 @@ _080A3036:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A303C: .4byte 0x080A2FD5
+_080A303C: .4byte Task_DuckBGMForPokemonCry
 	thumb_func_end RestoreBGMVolumeAfterPokemonCry
 
 	thumb_func_start PlayBGM

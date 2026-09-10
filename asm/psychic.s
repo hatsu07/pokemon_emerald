@@ -154,7 +154,7 @@ _0810FB42:
 	.align 2, 0
 _0810FB70: .4byte 0x020380D6
 _0810FB74: .4byte 0x020380BE
-_0810FB78: .4byte 0x0810FC19
+_0810FB78: .4byte AnimDefensiveWall_Step2
 _0810FB7C:
 	ldr r0, _0810FB8C
 	str r0, [r5, #0x1c]
@@ -165,7 +165,7 @@ _0810FB80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FB8C: .4byte 0x0810FB91
+_0810FB8C: .4byte AnimDefensiveWall_Step1
 	thumb_func_end AnimDefensiveWall
 
 	thumb_func_start AnimDefensiveWall_Step1
@@ -235,7 +235,7 @@ _0810FC06:
 	.align 2, 0
 _0810FC0C: .4byte 0x020205AC
 _0810FC10: .4byte 0x02023E88
-_0810FC14: .4byte 0x0810FC19
+_0810FC14: .4byte AnimDefensiveWall_Step2
 	thumb_func_end AnimDefensiveWall_Step1
 
 	thumb_func_start AnimDefensiveWall_Step2
@@ -260,7 +260,7 @@ AnimDefensiveWall_Step2: @ 0x0810FC18
 	str r0, [r4, #0x1c]
 	b _0810FC48
 	.align 2, 0
-_0810FC40: .4byte 0x0810FC51
+_0810FC40: .4byte AnimDefensiveWall_Step3
 _0810FC44:
 	adds r0, r1, #1
 	strh r0, [r4, #0x34]
@@ -327,7 +327,7 @@ _0810FCAE:
 	bx r0
 	.align 2, 0
 _0810FCB4: .4byte 0x020377B4
-_0810FCB8: .4byte 0x0810FCBD
+_0810FCB8: .4byte AnimDefensiveWall_Step4
 	thumb_func_end AnimDefensiveWall_Step3
 
 	thumb_func_start AnimDefensiveWall_Step4
@@ -419,7 +419,7 @@ _0810FD62:
 	.align 2, 0
 _0810FD68: .4byte 0x020205AC
 _0810FD6C: .4byte 0x02023E88
-_0810FD70: .4byte 0x0810FD75
+_0810FD70: .4byte AnimDefensiveWall_Step5
 	thumb_func_end AnimDefensiveWall_Step4
 
 	thumb_func_start AnimDefensiveWall_Step5
@@ -469,7 +469,7 @@ _0810FDCC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FDD8: .4byte 0x080A34C5
+_0810FDD8: .4byte DestroyAnimSprite
 	thumb_func_end AnimDefensiveWall_Step5
 
 	thumb_func_start AnimWallSparkle
@@ -614,8 +614,8 @@ _0810FEE2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FEF8: .4byte 0x080A34C5
-_0810FEFC: .4byte 0x080A60A1
+_0810FEF8: .4byte DestroyAnimSprite
+_0810FEFC: .4byte RunStoredCallbackWhenAnimEnds
 	thumb_func_end AnimBentSpoon
 
 	thumb_func_start AnimQuestionMark
@@ -684,8 +684,8 @@ _0810FF72:
 	bx r0
 	.align 2, 0
 _0810FF84: .4byte 0x020380D6
-_0810FF88: .4byte 0x0810FF91
-_0810FF8C: .4byte 0x080A60A1
+_0810FF88: .4byte AnimQuestionMark_Step1
+_0810FF8C: .4byte RunStoredCallbackWhenAnimEnds
 	thumb_func_end AnimQuestionMark
 
 	thumb_func_start AnimQuestionMark_Step1
@@ -712,7 +712,7 @@ AnimQuestionMark_Step1: @ 0x0810FF90
 	bx r0
 	.align 2, 0
 _0810FFBC: .4byte sAffineAnims_QuestionMark
-_0810FFC0: .4byte 0x0810FFC5
+_0810FFC0: .4byte AnimQuestionMark_Step2
 	thumb_func_end AnimQuestionMark_Step1
 
 	thumb_func_start AnimQuestionMark_Step2
@@ -795,7 +795,7 @@ AnimTask_MeditateStretchAttacker: @ 0x08110024
 	.align 2, 0
 _08110054: .4byte 0x03005B60
 _08110058: .4byte sAffineAnim_MeditateStretchAttacker
-_0811005C: .4byte 0x08110061
+_0811005C: .4byte AnimTask_MeditateStretchAttacker_Step
 	thumb_func_end AnimTask_MeditateStretchAttacker
 
 	thumb_func_start AnimTask_MeditateStretchAttacker_Step
@@ -863,7 +863,7 @@ _081100C0:
 _081100D8: .4byte 0x03005B60
 _081100DC: .4byte 0x020380D6
 _081100E0: .4byte sAffineAnim_Teleport
-_081100E4: .4byte 0x081100E9
+_081100E4: .4byte AnimTask_Teleport_Step
 	thumb_func_end AnimTask_Teleport
 
 	thumb_func_start AnimTask_Teleport_Step
@@ -1020,7 +1020,7 @@ _081101FA:
 	.align 2, 0
 _08110218: .4byte 0x03005B60
 _0811021C: .4byte 0x020380D6
-_08110220: .4byte 0x08110225
+_08110220: .4byte AnimTask_ImprisonOrbs_Step
 	thumb_func_end AnimTask_ImprisonOrbs
 
 	thumb_func_start AnimTask_ImprisonOrbs_Step
@@ -1310,7 +1310,7 @@ _08110424:
 	.align 2, 0
 _08110434: .4byte 0x020380BE
 _08110438: .4byte 0x020380D6
-_0811043C: .4byte 0x081103B1
+_0811043C: .4byte AnimRedX_Step
 	thumb_func_end AnimRedX
 
 	thumb_func_start AnimTask_SkillSwap
@@ -1457,7 +1457,7 @@ _0811056E:
 	.align 2, 0
 _08110580: .4byte 0x020380D6
 _08110584: .4byte 0x020380D7
-_08110588: .4byte 0x0811058D
+_08110588: .4byte AnimTask_SkillSwap_Step
 	thumb_func_end AnimTask_SkillSwap
 
 	thumb_func_start AnimTask_SkillSwap_Step
@@ -1716,7 +1716,7 @@ _08110770: .4byte 0x02022AD0
 _08110774: .4byte 0x04000018
 _08110778: .4byte 0x020388C8
 _0811077C: .4byte 0xA2600001
-_08110780: .4byte 0x08110785
+_08110780: .4byte AnimTask_ExtrasensoryDistortion_Step
 	thumb_func_end AnimTask_ExtrasensoryDistortion
 
 	thumb_func_start AnimTask_ExtrasensoryDistortion_Step
@@ -1978,7 +1978,7 @@ _08110966:
 _08110974: .4byte 0x020205AC
 _08110978: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0811097C: .4byte 0x020380BE
-_08110980: .4byte 0x08110985
+_08110980: .4byte AnimTask_TransparentCloneGrowAndShrink_Step
 	thumb_func_end AnimTask_TransparentCloneGrowAndShrink
 
 	thumb_func_start AnimTask_TransparentCloneGrowAndShrink_Step

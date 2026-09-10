@@ -20,7 +20,7 @@ MovementType_Player: @ 0x0808A2FC
 	bx r0
 	.align 2, 0
 _0808A318: .4byte 0x02036FF0
-_0808A31C: .4byte 0x0808A321
+_0808A31C: .4byte EventObjectCB2_NoMovement2
 	thumb_func_end MovementType_Player
 
 	thumb_func_start EventObjectCB2_NoMovement2
@@ -426,7 +426,7 @@ ForcedMovement_Slip: @ 0x0808A5F0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A600: .4byte 0x0808B09D
+_0808A600: .4byte PlayerGoSpeed2
 	thumb_func_end ForcedMovement_Slip
 
 	thumb_func_start ForcedMovement_WalkSouth
@@ -440,7 +440,7 @@ ForcedMovement_WalkSouth: @ 0x0808A604
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A618: .4byte 0x0808B085
+_0808A618: .4byte PlayerGoSpeed1
 	thumb_func_end ForcedMovement_WalkSouth
 
 	thumb_func_start ForcedMovement_WalkNorth
@@ -454,7 +454,7 @@ ForcedMovement_WalkNorth: @ 0x0808A61C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A630: .4byte 0x0808B085
+_0808A630: .4byte PlayerGoSpeed1
 	thumb_func_end ForcedMovement_WalkNorth
 
 	thumb_func_start ForcedMovement_WalkWest
@@ -468,7 +468,7 @@ ForcedMovement_WalkWest: @ 0x0808A634
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A648: .4byte 0x0808B085
+_0808A648: .4byte PlayerGoSpeed1
 	thumb_func_end ForcedMovement_WalkWest
 
 	thumb_func_start ForcedMovement_WalkEast
@@ -482,7 +482,7 @@ ForcedMovement_WalkEast: @ 0x0808A64C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A660: .4byte 0x0808B085
+_0808A660: .4byte PlayerGoSpeed1
 	thumb_func_end ForcedMovement_WalkEast
 
 	thumb_func_start ForcedMovement_PushedSouthByCurrent
@@ -496,7 +496,7 @@ ForcedMovement_PushedSouthByCurrent: @ 0x0808A664
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A678: .4byte 0x0808B0B5
+_0808A678: .4byte PlayerRideWaterCurrent
 	thumb_func_end ForcedMovement_PushedSouthByCurrent
 
 	thumb_func_start ForcedMovement_PushedNorthByCurrent
@@ -510,7 +510,7 @@ ForcedMovement_PushedNorthByCurrent: @ 0x0808A67C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A690: .4byte 0x0808B0B5
+_0808A690: .4byte PlayerRideWaterCurrent
 	thumb_func_end ForcedMovement_PushedNorthByCurrent
 
 	thumb_func_start ForcedMovement_PushedWestByCurrent
@@ -524,7 +524,7 @@ ForcedMovement_PushedWestByCurrent: @ 0x0808A694
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A6A8: .4byte 0x0808B0B5
+_0808A6A8: .4byte PlayerRideWaterCurrent
 	thumb_func_end ForcedMovement_PushedWestByCurrent
 
 	thumb_func_start ForcedMovement_PushedEastByCurrent
@@ -538,7 +538,7 @@ ForcedMovement_PushedEastByCurrent: @ 0x0808A6AC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A6C0: .4byte 0x0808B0B5
+_0808A6C0: .4byte PlayerRideWaterCurrent
 	thumb_func_end ForcedMovement_PushedEastByCurrent
 
 	thumb_func_start ForcedMovement_Slide
@@ -581,7 +581,7 @@ ForcedMovement_SlideSouth: @ 0x0808A6FC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A710: .4byte 0x0808B09D
+_0808A710: .4byte PlayerGoSpeed2
 	thumb_func_end ForcedMovement_SlideSouth
 
 	thumb_func_start ForcedMovement_SlideNorth
@@ -595,7 +595,7 @@ ForcedMovement_SlideNorth: @ 0x0808A714
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A728: .4byte 0x0808B09D
+_0808A728: .4byte PlayerGoSpeed2
 	thumb_func_end ForcedMovement_SlideNorth
 
 	thumb_func_start ForcedMovement_SlideWest
@@ -609,7 +609,7 @@ ForcedMovement_SlideWest: @ 0x0808A72C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A740: .4byte 0x0808B09D
+_0808A740: .4byte PlayerGoSpeed2
 	thumb_func_end ForcedMovement_SlideWest
 
 	thumb_func_start ForcedMovement_SlideEast
@@ -623,7 +623,7 @@ ForcedMovement_SlideEast: @ 0x0808A744
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A758: .4byte 0x0808B09D
+_0808A758: .4byte PlayerGoSpeed2
 	thumb_func_end ForcedMovement_SlideEast
 
 	thumb_func_start ForcedMovement_0xBB
@@ -680,7 +680,7 @@ _0808A79A:
 	.align 2, 0
 _0808A7B8: .4byte 0x02037230
 _0808A7BC: .4byte 0x02036FF0
-_0808A7C0: .4byte 0x0808B09D
+_0808A7C0: .4byte PlayerGoSpeed2
 _0808A7C4:
 	movs r0, #0
 _0808A7C6:
@@ -3500,7 +3500,7 @@ StartStrengthAnim: @ 0x0808BC74
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BCA8: .4byte 0x0808BCB1
+_0808BCA8: .4byte Task_BumpBoulder
 _0808BCAC: .4byte 0x03005B60
 	thumb_func_end StartStrengthAnim
 
@@ -3690,7 +3690,7 @@ _0808BE2A:
 	bx r1
 	.align 2, 0
 _0808BE34: .4byte 0x02037230
-_0808BE38: .4byte 0x0808BCB1
+_0808BE38: .4byte Task_BumpBoulder
 	thumb_func_end PushBoulder_End
 
 	thumb_func_start DoPlayerMatJump
@@ -3707,7 +3707,7 @@ DoPlayerMatJump: @ 0x0808BE3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BE58: .4byte 0x0808BE5D
+_0808BE58: .4byte DoPlayerAvatarSecretBaseMatJump
 	thumb_func_end DoPlayerMatJump
 
 	thumb_func_start DoPlayerAvatarSecretBaseMatJump
@@ -3802,7 +3802,7 @@ _0808BF04:
 	bx r1
 	.align 2, 0
 _0808BF0C: .4byte 0x02037230
-_0808BF10: .4byte 0x0808BE5D
+_0808BF10: .4byte DoPlayerAvatarSecretBaseMatJump
 	thumb_func_end PlayerAvatar_DoSecretBaseMatJump
 
 	thumb_func_start DoPlayerMatSpin
@@ -3819,7 +3819,7 @@ DoPlayerMatSpin: @ 0x0808BF14
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BF30: .4byte 0x0808BF35
+_0808BF30: .4byte PlayerAvatar_DoSecretBaseMatSpin
 	thumb_func_end DoPlayerMatSpin
 
 	thumb_func_start PlayerAvatar_DoSecretBaseMatSpin
@@ -4016,7 +4016,7 @@ _0808C0A4:
 	bx r1
 	.align 2, 0
 _0808C0AC: .4byte 0x02037230
-_0808C0B0: .4byte 0x0808BF35
+_0808C0B0: .4byte PlayerAvatar_DoSecretBaseMatSpin
 	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep3
 
 	thumb_func_start CreateStopSurfingTask
@@ -4107,7 +4107,7 @@ _0808C160:
 _0808C168: .4byte 0x02037230
 _0808C16C: .4byte 0x02036FF0
 _0808C170: .4byte 0x03005B60
-_0808C174: .4byte 0x0808C179
+_0808C174: .4byte Task_WaitStopSurfing
 	thumb_func_end taskFF_0805D1D4
 
 	thumb_func_start Task_WaitStopSurfing
@@ -4188,7 +4188,7 @@ StartFishing: @ 0x0808C1F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808C21C: .4byte 0x0808C225
+_0808C21C: .4byte Task_Fishing
 _0808C220: .4byte 0x03005B60
 	thumb_func_end StartFishing
 
@@ -4824,7 +4824,7 @@ _0808C6F0:
 	bx r1
 	.align 2, 0
 _0808C6FC: .4byte 0x02037230
-_0808C700: .4byte 0x0808C225
+_0808C700: .4byte Task_Fishing
 	thumb_func_end Fishing11
 
 	thumb_func_start Fishing12
@@ -5054,7 +5054,7 @@ _0808C8D8:
 	bx r1
 	.align 2, 0
 _0808C8E0: .4byte 0x02037230
-_0808C8E4: .4byte 0x0808C225
+_0808C8E4: .4byte Task_Fishing
 	thumb_func_end Fishing16
 
 	thumb_func_start AlignFishingAnimationFrames
@@ -5353,7 +5353,7 @@ StartPlayerSpinEntranceTask: @ 0x0808CB04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808CB20: .4byte 0x0808CB6D
+_0808CB20: .4byte Task_DoPlayerSpinEntrance
 	thumb_func_end StartPlayerSpinEntranceTask
 
 	thumb_func_start IsPlayerSpinEntranceTaskActive
@@ -5366,7 +5366,7 @@ IsPlayerSpinEntranceTaskActive: @ 0x0808CB24
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808CB34: .4byte 0x0808CB6D
+_0808CB34: .4byte Task_DoPlayerSpinEntrance
 	thumb_func_end IsPlayerSpinEntranceTaskActive
 
 	thumb_func_start StartPlayerSpinExitTask
@@ -5383,7 +5383,7 @@ StartPlayerSpinExitTask: @ 0x0808CB38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808CB54: .4byte 0x0808CA05
+_0808CB54: .4byte Task_DoPlayerSpinExit
 	thumb_func_end StartPlayerSpinExitTask
 
 	thumb_func_start IsPlayerSpinExitTaskActive
@@ -5396,7 +5396,7 @@ IsPlayerSpinExitTaskActive: @ 0x0808CB58
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808CB68: .4byte 0x0808CA05
+_0808CB68: .4byte Task_DoPlayerSpinExit
 	thumb_func_end IsPlayerSpinExitTaskActive
 
 	thumb_func_start Task_DoPlayerSpinEntrance

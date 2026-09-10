@@ -181,7 +181,7 @@ _08121EFC: .4byte 0x02021C7C
 _08121F00: .4byte 0x030030B4
 _08121F04: .4byte 0x0300117C
 _08121F08: .4byte 0x03005B60
-_08121F0C: .4byte 0x08121F2D
+_08121F0C: .4byte Task_ContinueTaskAfterMessagePrints
 	thumb_func_end DisplayMessageAndContinueTask
 
 	thumb_func_start RunTextPrintersRetIsActive
@@ -244,7 +244,7 @@ DoYesNoFuncWithChoice: @ 0x08121F58
 	.align 2, 0
 _08121F78: .4byte 0x02039E04
 _08121F7C: .4byte 0x03005B60
-_08121F80: .4byte 0x08121FE9
+_08121F80: .4byte Task_CallYesOrNoCallback
 	thumb_func_end DoYesNoFuncWithChoice
 
 	thumb_func_start CreateYesNoMenuWithCallbacks
@@ -295,7 +295,7 @@ CreateYesNoMenuWithCallbacks: @ 0x08121F84
 	.align 2, 0
 _08121FDC: .4byte 0x02039E04
 _08121FE0: .4byte 0x03005B60
-_08121FE4: .4byte 0x08121FE9
+_08121FE4: .4byte Task_CallYesOrNoCallback
 	thumb_func_end CreateYesNoMenuWithCallbacks
 
 	thumb_func_start Task_CallYesOrNoCallback

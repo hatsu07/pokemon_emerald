@@ -341,9 +341,9 @@ CreateCursor: @ 0x0809E3DC
 _0809E44C: .4byte gResetRtcScreenData_084E8B14
 _0809E450: .4byte gResetRtcScreenData_084E8B40
 _0809E454: .4byte 0x020205AC
-_0809E458: .4byte 0x0809E1C1
+_0809E458: .4byte SpriteCB_ResetRtcCursor0
 _0809E45C: .4byte 0x0000FFFF
-_0809E460: .4byte 0x0809E2DD
+_0809E460: .4byte SpriteCB_ResetRtcCursor1
 	thumb_func_end CreateCursor
 
 	thumb_func_start FreeCursorPalette
@@ -653,7 +653,7 @@ Task_ResetRtc_2: @ 0x0809E690
 	bx r0
 	.align 2, 0
 _0809E6B8: .4byte 0x03005B68
-_0809E6BC: .4byte 0x0809E679
+_0809E6BC: .4byte Task_ResetRtc_3
 	thumb_func_end Task_ResetRtc_2
 
 	thumb_func_start Task_ResetRtc_1
@@ -696,7 +696,7 @@ Task_ResetRtc_1: @ 0x0809E6C0
 _0809E704: .4byte 0x03005B68
 _0809E708: .4byte gResetRtcCursorStateInfoBase
 _0809E70C: .4byte 0x03002360
-_0809E710: .4byte 0x0809E691
+_0809E710: .4byte Task_ResetRtc_2
 _0809E714:
 	movs r0, #0x10
 	ands r0, r3
@@ -755,7 +755,7 @@ _0809E73E:
 	.align 2, 0
 _0809E780: .4byte 0x03005A50
 _0809E784: .4byte 0x03005B60
-_0809E788: .4byte 0x0809E691
+_0809E788: .4byte Task_ResetRtc_2
 _0809E78C:
 	ldrb r0, [r2]
 	lsls r0, r0, #1
@@ -857,7 +857,7 @@ Task_ResetRtc_0: @ 0x0809E7D8
 _0809E850: .4byte 0x03005B68
 _0809E854: .4byte 0x03005A50
 _0809E858: .4byte gResetRtcScreenData_084E8A64
-_0809E85C: .4byte 0x0809E6C1
+_0809E85C: .4byte Task_ResetRtc_1
 	thumb_func_end Task_ResetRtc_0
 
 	thumb_func_start CB2_InitResetRtcScreen
@@ -939,8 +939,8 @@ _0809E908: .4byte 0x040000D4
 _0809E90C: .4byte 0x81000200
 _0809E910: .4byte 0x81000800
 _0809E914: .4byte VBlankCB_ResetRtcScreen + 1
-_0809E918: .4byte 0x0809E969
-_0809E91C: .4byte 0x0809EAD9
+_0809E918: .4byte CB2_ResetRtcScreen
+_0809E91C: .4byte Task_ResetRtcScreen
 	thumb_func_end CB2_InitResetRtcScreen
 
 	thumb_func_start InitResetRtcScreenBgAndWindows
@@ -1229,7 +1229,7 @@ _0809EB74:
 	strh r0, [r5, #2]
 	b _0809EC0C
 	.align 2, 0
-_0809EB88: .4byte 0x0809E9D1
+_0809EB88: .4byte Task_ShowResetRtcPrompt
 .LTask_ResetRtcScreen_Case2:
 	ldr r2, _0809EBD4
 	movs r0, #2
@@ -1270,7 +1270,7 @@ _0809EBD4: .4byte 0x03005B60
 _0809EBD8: .4byte gText_PleaseResetTime
 _0809EBDC: .4byte 0x03005A50
 _0809EBE0: .4byte 0x03005AF0
-_0809EBE4: .4byte 0x0809E7D9
+_0809EBE4: .4byte Task_ResetRtc_0
 .LTask_ResetRtcScreen_Case3:
 	ldr r2, _0809EC14
 	movs r0, #2

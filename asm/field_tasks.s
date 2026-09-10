@@ -145,10 +145,10 @@ _0809D26A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809D270: .4byte 0x0809D165
+_0809D270: .4byte Task_RunPerStepCallback
 _0809D274: .4byte 0x03005B60
-_0809D278: .4byte 0x0809DF11
-_0809D27C: .4byte 0x0809D1E1
+_0809D278: .4byte Task_MuddySlope
+_0809D27C: .4byte Task_RunTimeBasedEvents
 	thumb_func_end SetUpFieldTasks
 
 	thumb_func_start ActivatePerStepCallback
@@ -181,7 +181,7 @@ _0809D2A4:
 	strh r0, [r1]
 	b _0809D2C2
 	.align 2, 0
-_0809D2B8: .4byte 0x0809D165
+_0809D2B8: .4byte Task_RunPerStepCallback
 _0809D2BC: .4byte 0x03005B68
 _0809D2C0:
 	strh r4, [r1]
@@ -216,8 +216,8 @@ _0809D2F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809D2F8: .4byte 0x0809D165
-_0809D2FC: .4byte 0x0809D1E1
+_0809D2F8: .4byte Task_RunPerStepCallback
+_0809D2FC: .4byte Task_RunTimeBasedEvents
 _0809D300: .4byte 0x03005B68
 	thumb_func_end ResetFieldTasksArgs
 

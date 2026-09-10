@@ -43,7 +43,7 @@ _08145F80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08145F98: .4byte 0x08085A31
+_08145F98: .4byte CB2_ReturnToField
 	thumb_func_end CB2_TestBattleTransition
 
 	thumb_func_start TestBattleTransition
@@ -57,7 +57,7 @@ TestBattleTransition: @ 0x08145F9C
 	bx r0
 	.align 2, 0
 _08145FAC: .4byte 0x0300120A
-_08145FB0: .4byte 0x08145F45
+_08145FB0: .4byte CB2_TestBattleTransition
 	thumb_func_end TestBattleTransition
 
 	thumb_func_start BattleTransition_StartOnField
@@ -73,7 +73,7 @@ BattleTransition_StartOnField: @ 0x08145FB4
 	bx r0
 	.align 2, 0
 _08145FC8: .4byte 0x03002360
-_08145FCC: .4byte 0x080857B9
+_08145FCC: .4byte ResetSafariZoneFlag_
 	thumb_func_end BattleTransition_StartOnField
 
 	thumb_func_start BattleTransition_Start
@@ -106,7 +106,7 @@ IsBattleTransitionDone: @ 0x08145FE0
 	movs r0, #0
 	b _08146020
 	.align 2, 0
-_08146004: .4byte 0x08146069
+_08146004: .4byte Phase2Task_29
 _08146008: .4byte 0x03005B60
 _0814600C:
 	adds r0, r2, #0
@@ -150,7 +150,7 @@ LaunchBattleTransitionTask: @ 0x0814602C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814605C: .4byte 0x08146069
+_0814605C: .4byte Phase2Task_29
 _08146060: .4byte 0x03005B60
 _08146064: .4byte 0x0203A86C
 	thumb_func_end LaunchBattleTransitionTask
@@ -478,7 +478,7 @@ _081462B4:
 	bx r1
 	.align 2, 0
 _081462BC: .4byte 0x02037C74
-_081462C0: .4byte 0x081461CD
+_081462C0: .4byte Phase2Task_30
 	thumb_func_end Phase2_Blur_Func3
 
 	thumb_func_start Phase2Task_31
@@ -554,8 +554,8 @@ Phase2_Swirl_Func1: @ 0x081462FC
 	.align 2, 0
 _08146358: .4byte 0x02039048
 _0814635C: .4byte 0x0203A86C
-_08146360: .4byte 0x081463E1
-_08146364: .4byte 0x08146419
+_08146360: .4byte VBlankCB_Phase2_Swirl
+_08146364: .4byte HBlankCB_Phase2_Shuffle
 	thumb_func_end Phase2_Swirl_Func1
 
 	thumb_func_start Phase2_Swirl_Func2
@@ -613,7 +613,7 @@ _081463BA:
 _081463D0: .4byte 0x0203A86C
 _081463D4: .4byte 0x020388C8
 _081463D8: .4byte 0x02037C74
-_081463DC: .4byte 0x081462C5
+_081463DC: .4byte Phase2Task_31
 	thumb_func_end Phase2_Swirl_Func2
 
 	thumb_func_start VBlankCB_Phase2_Swirl
@@ -739,8 +739,8 @@ Phase2_Shuffle_Func1: @ 0x0814647C
 	.align 2, 0
 _081464D0: .4byte 0x0203A86C
 _081464D4: .4byte 0x02039048
-_081464D8: .4byte 0x08146571
-_081464DC: .4byte 0x081465A9
+_081464D8: .4byte VBlankCB_Phase2_Shuffle
+_081464DC: .4byte HBlankCB_Phase2_Swirl
 	thumb_func_end Phase2_Shuffle_Func1
 
 	thumb_func_start Phase2_Shuffle_Func2
@@ -812,7 +812,7 @@ _0814654E:
 _08146560: .4byte 0x0203A86C
 _08146564: .4byte 0x020388C8
 _08146568: .4byte 0x02037C74
-_0814656C: .4byte 0x08146445
+_0814656C: .4byte Phase2Task_32
 	thumb_func_end Phase2_Shuffle_Func2
 
 	thumb_func_start VBlankCB_Phase2_Shuffle
@@ -1129,7 +1129,7 @@ _081467B8: .4byte 0x0203A86C
 _081467BC: .4byte 0x00003F41
 _081467C0: .4byte 0x020388C8
 _081467C4: .4byte 0x000008BE
-_081467C8: .4byte 0x08146FFD
+_081467C8: .4byte VBlankCB0_Phase2_BigPokeball
 	thumb_func_end InitPatternWeaveTransition
 
 	thumb_func_start Phase2_Aqua_Func1
@@ -2116,7 +2116,7 @@ _08146F70:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146F78: .4byte 0x08147029
+_08146F78: .4byte VBlankCB1_Phase2_BigPokeball
 _08146F7C: .4byte 0x0203A86C
 	thumb_func_end Phase2_BigPokeball_Func6
 
@@ -2375,7 +2375,7 @@ _08147184:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814718C: .4byte 0x08147055
+_0814718C: .4byte Phase2Task_GridSquares
 	thumb_func_end Phase2_PokeballsTrail_Func3
 
 	thumb_func_start FldEff_Pokeball
@@ -2609,7 +2609,7 @@ _08147350: .4byte 0x0203A86C
 _08147354: .4byte 0x0000F0F1
 _08147358: .4byte 0x02039048
 _0814735C: .4byte 0x0000F3F4
-_08147360: .4byte 0x08147749
+_08147360: .4byte VBlankCB_Phase2_Clockwise_BlackFade
 	thumb_func_end Phase2_Clockwise_BlackFade_Func1
 
 	thumb_func_start Phase2_Clockwise_BlackFade_Func2
@@ -3123,7 +3123,7 @@ Phase2_Clockwise_BlackFade_Func7: @ 0x08147708
 _08147738: .4byte 0x040000B0
 _0814773C: .4byte 0x0000C5FF
 _08147740: .4byte 0x00007FFF
-_08147744: .4byte 0x081472C5
+_08147744: .4byte Phase2Task_Groudon
 	thumb_func_end Phase2_Clockwise_BlackFade_Func7
 
 	thumb_func_start VBlankCB_Phase2_Clockwise_BlackFade
@@ -3259,8 +3259,8 @@ _08147822:
 	.align 2, 0
 _08147858: .4byte 0x02039048
 _0814785C: .4byte 0x0203A86C
-_08147860: .4byte 0x08147949
-_08147864: .4byte 0x08147981
+_08147860: .4byte VBlankCB_Phase2_Ripple
+_08147864: .4byte HBlankCB_Phase2_Ripple
 	thumb_func_end Phase2_Ripple_Func1
 
 	thumb_func_start Phase2_Ripple_Func2
@@ -3372,7 +3372,7 @@ _08147934: .4byte 0x0203A86C
 _08147938: .4byte 0x1FFF0000
 _0814793C: .4byte 0x020388C8
 _08147940: .4byte 0x02037C74
-_08147944: .4byte 0x081477D9
+_08147944: .4byte Phase2Task_Kyogre
 	thumb_func_end Phase2_Ripple_Func2
 
 	thumb_func_start VBlankCB_Phase2_Ripple
@@ -3498,7 +3498,7 @@ _08147A0A:
 	.align 2, 0
 _08147A30: .4byte 0x0203A86C
 _08147A34: .4byte 0x02039048
-_08147A38: .4byte 0x08147B19
+_08147A38: .4byte VBlankCB_Phase2_Wave
 	thumb_func_end Phase2_Wave_Func1
 
 	thumb_func_start Phase2_Wave_Func2
@@ -3611,7 +3611,7 @@ Phase2_Wave_Func3: @ 0x08147AD8
 _08147B08: .4byte 0x040000B0
 _08147B0C: .4byte 0x0000C5FF
 _08147B10: .4byte 0x00007FFF
-_08147B14: .4byte 0x081479AD
+_08147B14: .4byte Phase2Task_MugShotTransition
 	thumb_func_end Phase2_Wave_Func3
 
 	thumb_func_start VBlankCB_Phase2_Wave
@@ -3850,7 +3850,7 @@ _08147CB0:
 _08147CD4: .4byte 0x0203A86C
 _08147CD8: .4byte 0x02039048
 _08147CDC: .4byte 0x0000F0F1
-_08147CE0: .4byte 0x0814818D
+_08147CE0: .4byte VBlankCB0_Phase2_Mugshots
 	thumb_func_end Phase2_Mugshot_Func1
 
 	thumb_func_start Phase2_Mugshot_Func2
@@ -3941,7 +3941,7 @@ _08147D90: .4byte gBattleTransitionData_085995A0
 _08147D94: .4byte gBattleTransitionData_085A8A8C
 _08147D98: .4byte gBattleTransitionData_085A8AA0
 _08147D9C: .4byte 0x03005AF0
-_08147DA0: .4byte 0x081482A1
+_08147DA0: .4byte HBlankCB_Phase2_Mugshots
 	thumb_func_end Phase2_Mugshot_Func2
 
 	thumb_func_start Phase2_Mugshot_Func3
@@ -4248,7 +4248,7 @@ _08147FEC: .4byte 0x040000B0
 _08147FF0: .4byte 0x0000C5FF
 _08147FF4: .4byte 0x00007FFF
 _08147FF8: .4byte 0x020388C8
-_08147FFC: .4byte 0x08148221
+_08147FFC: .4byte VBlankCB1_Phase2_Mugshots
 	thumb_func_end Phase2_Mugshot_Func6
 
 	thumb_func_start Phase2_Mugshot_Func7
@@ -4777,7 +4777,7 @@ _08148424: .4byte gBattleTransitionData_085A86BE
 _08148428: .4byte 0x0201C000
 _0814842C: .4byte 0x03005AF0
 _08148430: .4byte 0x020205AC
-_08148434: .4byte 0x08148441
+_08148434: .4byte SpriteCB_MugshotTrainerPic
 _08148438: .4byte gBattleTransitionData_085A86AA
 _0814843C: .4byte 0xFFFFFE00
 	thumb_func_end Mugshots_CreateOpponentPlayerSprites
@@ -5075,8 +5075,8 @@ _081485FA:
 	.align 2, 0
 _08148640: .4byte 0x0203A86C
 _08148644: .4byte 0x02039048
-_08148648: .4byte 0x0814875D
-_0814864C: .4byte 0x081487E9
+_08148648: .4byte VBlankCB_Phase2_Slice
+_0814864C: .4byte HBlankCB_Phase2_Slice
 	thumb_func_end Phase2_Slice_Func1
 
 	thumb_func_start Phase2_Slice_Func2
@@ -5215,7 +5215,7 @@ Phase2_Slice_Func3: @ 0x0814871C
 _0814874C: .4byte 0x040000B0
 _08148750: .4byte 0x0000C5FF
 _08148754: .4byte 0x00007FFF
-_08148758: .4byte 0x08148591
+_08148758: .4byte Phase2Task_Rayquaza
 	thumb_func_end Phase2_Slice_Func3
 
 	thumb_func_start VBlankCB_Phase2_Slice
@@ -5436,8 +5436,8 @@ _0814888C:
 	.align 2, 0
 _08148914: .4byte 0x0203A86C
 _08148918: .4byte 0x020388C8
-_0814891C: .4byte 0x0814875D
-_08148920: .4byte 0x081487E9
+_0814891C: .4byte VBlankCB_Phase2_Slice
+_08148920: .4byte HBlankCB_Phase2_Slice
 	thumb_func_end Phase2_ShredSplit_Func1
 
 	thumb_func_start Phase2_ShredSplit_Func2
@@ -5825,7 +5825,7 @@ Phase2_ShredSplit_Func4: @ 0x08148BD4
 _08148C04: .4byte 0x040000B0
 _08148C08: .4byte 0x0000C5FF
 _08148C0C: .4byte 0x00007FFF
-_08148C10: .4byte 0x08148821
+_08148C10: .4byte Phase2Task_RectangularSpiral
 	thumb_func_end Phase2_ShredSplit_Func4
 
 	thumb_func_start Phase2Task_Regice
@@ -5934,7 +5934,7 @@ _08148CAE:
 _08148CD8: .4byte 0x0203A86C
 _08148CDC: .4byte 0x020388C8
 _08148CE0: .4byte 0x000008BE
-_08148CE4: .4byte 0x08147029
+_08148CE4: .4byte VBlankCB1_Phase2_BigPokeball
 	thumb_func_end Phase2_Blackhole_Func1
 
 	thumb_func_start Phase2_Blackhole1_Func3
@@ -6865,7 +6865,7 @@ _08149404: .4byte gBattleTransitionData_0859F150
 _08149408: .4byte 0x0203A86C
 _0814940C: .4byte gBattleTransitionData_0859EFF0
 _08149410: .4byte 0x020388C8
-_08149414: .4byte 0x081495C9
+_08149414: .4byte VBlankCB_Phase2_Rayquaza
 	thumb_func_end Phase2_Rayquaza_Func3
 
 	thumb_func_start Phase2_Rayquaza_Func4
@@ -7093,7 +7093,7 @@ _081495B0:
 	.align 2, 0
 _081495B8: .4byte gBattleTransitionData_0859EF50
 _081495BC: .4byte 0x0203A86C
-_081495C0: .4byte 0x08147029
+_081495C0: .4byte VBlankCB1_Phase2_BigPokeball
 _081495C4: .4byte 0x02039048
 	thumb_func_end Phase2_Rayquaza_Func9
 
@@ -7231,8 +7231,8 @@ _0814969C:
 	.align 2, 0
 _081496D8: .4byte 0x0203A86C
 _081496DC: .4byte 0x02039048
-_081496E0: .4byte 0x08149901
-_081496E4: .4byte 0x08149835
+_081496E0: .4byte HBlankCB_Phase2_WhiteFade
+_081496E4: .4byte VBlankCB0_Phase2_WhiteFade
 	thumb_func_end Phase2_WhiteFade_Func1
 
 	thumb_func_start Phase2_WhiteFade_Func2
@@ -7289,7 +7289,7 @@ _081496FC:
 	bx r1
 	.align 2, 0
 _08149750: .4byte gBattleTransitionData_085A8850
-_08149754: .4byte 0x08149925
+_08149754: .4byte SpriteCB_WhiteBarFade
 _08149758: .4byte 0x020205AC
 	thumb_func_end Phase2_WhiteFade_Func2
 
@@ -7370,7 +7370,7 @@ _081497EC: .4byte 0x0203A86C
 _081497F0: .4byte 0x040000B0
 _081497F4: .4byte 0x0000C5FF
 _081497F8: .4byte 0x00007FFF
-_081497FC: .4byte 0x081498C5
+_081497FC: .4byte VBlankCB1_Phase2_WhiteFade
 	thumb_func_end Phase2_WhiteFade_Func4
 
 	thumb_func_start Phase2_WhiteFade_Func5
@@ -7397,7 +7397,7 @@ _08149826:
 	bx r1
 	.align 2, 0
 _0814982C: .4byte 0x0203A86C
-_08149830: .4byte 0x08149639
+_08149830: .4byte Phase2Task_ShredSplit
 	thumb_func_end Phase2_WhiteFade_Func5
 
 	thumb_func_start VBlankCB0_Phase2_WhiteFade
@@ -7784,7 +7784,7 @@ _08149B20:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149B28: .4byte 0x08149A1D
+_08149B28: .4byte Phase2Task_Shuffle
 	thumb_func_end Phase2_GridSquares_Func3
 
 	thumb_func_start Phase2Task_Slice
@@ -7862,7 +7862,7 @@ _08149B88:
 	.align 2, 0
 _08149BBC: .4byte 0x0203A86C
 _08149BC0: .4byte 0x020388C8
-_08149BC4: .4byte 0x08149DA9
+_08149BC4: .4byte VBlankCB_Phase2_Shards
 	thumb_func_end Phase2_Shards_Func1
 
 	thumb_func_start Phase2_Shards_Func2
@@ -8079,7 +8079,7 @@ Phase2_Shards_Func4: @ 0x08149D20
 _08149D5C: .4byte 0x040000B0
 _08149D60: .4byte 0x0000C5FF
 _08149D64: .4byte 0x00007FFF
-_08149D68: .4byte 0x08149B2D
+_08149D68: .4byte Phase2Task_Slice
 _08149D6C:
 	ldrh r0, [r2, #8]
 	adds r0, #1
@@ -8235,7 +8235,7 @@ CreatePhase1Task: @ 0x08149E38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08149E94: .4byte 0x08149EBD
+_08149E94: .4byte Phase2Task_Magma
 _08149E98: .4byte 0x03005B60
 	thumb_func_end CreatePhase1Task
 
@@ -8251,7 +8251,7 @@ IsPhase1Done: @ 0x08149E9C
 	movs r0, #0
 	b _08149EB6
 	.align 2, 0
-_08149EB0: .4byte 0x08149EBD
+_08149EB0: .4byte Phase2Task_Magma
 _08149EB4:
 	movs r0, #1
 _08149EB6:
@@ -8393,7 +8393,7 @@ _08149F8A:
 	b _08149FBE
 	.align 2, 0
 _08149FB0: .4byte 0x00002D6B
-_08149FB4: .4byte 0x08149EBD
+_08149FB4: .4byte Phase2Task_Magma
 _08149FB8:
 	ldrh r0, [r4, #0xa]
 	strh r0, [r4, #0x14]
@@ -9246,10 +9246,10 @@ _0814A5CC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814A600: .4byte 0x0814A745
+_0814A600: .4byte VBlankCB_Phase2_30
 _0814A604: .4byte 0x02039048
 _0814A608: .4byte 0x0203A86C
-_0814A60C: .4byte 0x0814A78D
+_0814A60C: .4byte HBlankCB_Phase2_30
 	thumb_func_end Phase2_30_Func3
 
 	thumb_func_start Phase2_30_Func4
@@ -9406,7 +9406,7 @@ _0814A714:
 _0814A734: .4byte 0x020388C8
 _0814A738: .4byte 0x0203A86C
 _0814A73C: .4byte 0x02037C74
-_0814A740: .4byte 0x0814A4B5
+_0814A740: .4byte Phase2Task_Wave
 	thumb_func_end Phase2_30_Func4
 
 	thumb_func_start VBlankCB_Phase2_30
@@ -10200,7 +10200,7 @@ _0814AD74: .4byte sFrontierSquares_FilledBg_Tileset
 _0814AD78: .4byte gBattleTransitionData_085A8028
 _0814AD7C: .4byte 0x02022AC8
 _0814AD80: .4byte 0x02022ACA
-_0814AD84: .4byte 0x0814ACA5
+_0814AD84: .4byte Task_ScrollBg
 _0814AD88:
 	cmp r1, #2
 	beq _0814ADC0
@@ -10394,7 +10394,7 @@ _0814AEEE:
 	bx r1
 	.align 2, 0
 _0814AEF8: .4byte gBattleTransitionData_085A9503
-_0814AEFC: .4byte 0x0814ACA5
+_0814AEFC: .4byte Task_ScrollBg
 	thumb_func_end Phase2_32_Func4
 
 	thumb_func_start Phase2_32_Func5

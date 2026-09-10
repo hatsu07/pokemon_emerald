@@ -557,6 +557,6 @@ _0817787C: .4byte 0x0203B9BC
 _08177880: .4byte gLotteryCornerData_085C81B0
 _08177884: .4byte gLotteryCornerData_085C7A74
 _08177888: .4byte VBlankCB_Diploma + 1
-_0817788C: .4byte 0x08177895
-_08177890: .4byte 0x081778AD
+_0817788C: .4byte MainCB2
+_08177890: .4byte Task_DiplomaFadeIn
 	thumb_func_end CB2_ShowDiploma

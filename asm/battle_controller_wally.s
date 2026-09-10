@@ -36,7 +36,7 @@ SetControllerToWally: @ 0x081681C0
 	.align 2, 0
 _081681EC: .4byte 0x03005AC0
 _081681F0: .4byte 0x02023D08
-_081681F4: .4byte 0x081681FD
+_081681F4: .4byte WallyBufferRunCommand
 _081681F8: .4byte 0x02024140
 	thumb_func_end SetControllerToWally
 
@@ -310,7 +310,7 @@ _08168404:
 _08168408: .4byte 0x02037C74
 _0816840C: .4byte 0x03005AC0
 _08168410: .4byte 0x02023D08
-_08168414: .4byte 0x08168419
+_08168414: .4byte WallyHandleCmd39
 	thumb_func_end OpenBagAfterPaletteFade
 
 	thumb_func_start WallyHandleCmd39
@@ -337,7 +337,7 @@ _0816843E:
 	bx r0
 	.align 2, 0
 _08168444: .4byte 0x03002360
-_08168448: .4byte 0x080380FD
+_08168448: .4byte BattleMainCB2
 _0816844C: .4byte 0x02037C74
 _08168450: .4byte 0x0203CB48
 	thumb_func_end WallyHandleCmd39
@@ -555,7 +555,7 @@ _0816860C: .4byte 0x02023E88
 _08168610: .4byte 0x02022C90
 _08168614: .4byte 0x03005AD0
 _08168618: .4byte 0x03005AC0
-_0816861C: .4byte 0x08168621
+_0816861C: .4byte WallyIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end WallyIntro_TryShinyAnimShowHealthbox
 
 	thumb_func_start WallyIntro_WaitForShinyAnimAndHealthbox
@@ -951,7 +951,7 @@ WallyBufferExecCompleted: @ 0x08168900
 	.align 2, 0
 _08168940: .4byte 0x03005AC0
 _08168944: .4byte 0x02023D08
-_08168948: .4byte 0x081681FD
+_08168948: .4byte WallyBufferRunCommand
 _0816894C: .4byte 0x02022C90
 _08168950: .4byte 0x02022D08
 _08168954:
@@ -3237,7 +3237,7 @@ WallyHandleReturnMonToBall: @ 0x08169C4C
 _08169C78: .4byte 0x02022D08
 _08169C7C: .4byte 0x02023D08
 _08169C80: .4byte 0x03005AC0
-_08169C84: .4byte 0x08168829
+_08169C84: .4byte WallyFreeMonSpriteAfterSwitchOutAnim
 _08169C88:
 	ldr r5, _08169CC4
 	adds r0, r2, r5
@@ -3361,9 +3361,9 @@ _08169D80: .4byte gTrainerBackPicCoords
 _08169D84: .4byte 0x02023E88
 _08169D88: .4byte 0x020205AC
 _08169D8C: .4byte 0x0000FFFE
-_08169D90: .4byte 0x0805D3C9
+_08169D90: .4byte SpriteCB_TrainerSlideIn
 _08169D94: .4byte 0x03005AC0
-_08169D98: .4byte 0x08168375
+_08169D98: .4byte CompleteOnChosenItem
 	thumb_func_end WallyHandleDrawTrainerPic
 
 	thumb_func_start WallyHandleTrainerSlide
@@ -3455,9 +3455,9 @@ _08169E4C: .4byte gTrainerBackPicCoords
 _08169E50: .4byte 0x02023E88
 _08169E54: .4byte 0x020205AC
 _08169E58: .4byte 0x0000FFA0
-_08169E5C: .4byte 0x0805D3C9
+_08169E5C: .4byte SpriteCB_TrainerSlideIn
 _08169E60: .4byte 0x03005AC0
-_08169E64: .4byte 0x08168899
+_08169E64: .4byte WallyHandleOneReturnValue
 	thumb_func_end WallyHandleTrainerSlide
 
 	thumb_func_start WallyHandleTrainerSlideBack
@@ -3523,7 +3523,7 @@ _08169ECC: .4byte 0x02024174
 _08169ED0: .4byte 0x0202415D
 _08169ED4: .4byte 0x02023D08
 _08169ED8: .4byte 0x03005AC0
-_08169EDC: .4byte 0x081683C5
+_08169EDC: .4byte CompleteOnFinishedAnimation
 	thumb_func_end WallyHandleSuccessBallThrowAnim
 
 	thumb_func_start WallyHandleBallThrowAnim
@@ -3568,7 +3568,7 @@ _08169F2C: .4byte 0x02023D08
 _08169F30: .4byte 0x02024174
 _08169F34: .4byte 0x0202415D
 _08169F38: .4byte 0x03005AC0
-_08169F3C: .4byte 0x081683C5
+_08169F3C: .4byte CompleteOnFinishedAnimation
 	thumb_func_end WallyHandleBallThrowAnim
 
 	thumb_func_start WallyHandlePause
@@ -3719,7 +3719,7 @@ _0816A062:
 	.align 2, 0
 _0816A068: .4byte 0x02024174
 _0816A06C: .4byte 0x03005AC0
-_0816A070: .4byte 0x0816A075
+_0816A070: .4byte WallyDoMoveAnimation
 	thumb_func_end WallyHandleMoveAnimation
 
 	thumb_func_start WallyDoMoveAnimation
@@ -3921,7 +3921,7 @@ _0816A200: .4byte 0x02023D08
 _0816A204: .4byte 0x02022D0A
 _0816A208: .4byte 0x02022AE0
 _0816A20C: .4byte 0x03005AC0
-_0816A210: .4byte 0x081683AD
+_0816A210: .4byte WallyHandleChosenMonReturnValue
 	thumb_func_end WallyHandlePrintString
 
 	thumb_func_start WallyHandlePrintSelectionString
@@ -3972,7 +3972,7 @@ _0816A264: .4byte 0x02022AC8
 _0816A268: .4byte 0x02022ACA
 _0816A26C: .4byte 0x03005AC0
 _0816A270: .4byte 0x02023D08
-_0816A274: .4byte 0x0816824D
+_0816A274: .4byte WallyHandleActions
 	thumb_func_end HandleChooseActionAfterDma3
 
 	thumb_func_start WallyHandleChooseAction
@@ -4014,7 +4014,7 @@ _0816A292:
 	.align 2, 0
 _0816A2C4: .4byte 0x03005AC0
 _0816A2C8: .4byte 0x02023D08
-_0816A2CC: .4byte 0x0816A239
+_0816A2CC: .4byte HandleChooseActionAfterDma3
 _0816A2D0: .4byte gText_BattleMenu
 _0816A2D4: .4byte 0x02024150
 _0816A2D8: .4byte gText_WhatWillWallyDo
@@ -4135,7 +4135,7 @@ WallyHandleChooseItem: @ 0x0816A384
 	.align 2, 0
 _0816A3B4: .4byte 0x03005AC0
 _0816A3B8: .4byte 0x02023D08
-_0816A3BC: .4byte 0x081683DD
+_0816A3BC: .4byte OpenBagAfterPaletteFade
 _0816A3C0: .4byte 0x0202415C
 	thumb_func_end WallyHandleChooseItem
 
@@ -4269,7 +4269,7 @@ _0816A4C8: .4byte 0x02024190
 _0816A4CC: .4byte 0x03005AD0
 _0816A4D0: .4byte 0x03005AC0
 _0816A4D4: .4byte 0x02023D08
-_0816A4D8: .4byte 0x0816873D
+_0816A4D8: .4byte WallyCompleteOnHealthbarDone
 	thumb_func_end WallyHandleHealthBarUpdate
 
 	thumb_func_start WallyHandleExpUpdate
@@ -4468,7 +4468,7 @@ _0816A5FA:
 	.align 2, 0
 _0816A600: .4byte 0x0202415D
 _0816A604: .4byte 0x03005AC0
-_0816A608: .4byte 0x081687AD
+_0816A608: .4byte WallyHandleGetRawMonData
 	thumb_func_end WallyHandleHitAnimation
 
 	thumb_func_start WallyHandleCmd42
@@ -4760,17 +4760,17 @@ _0816A84C: .4byte 0x02023E88
 _0816A850: .4byte 0x02023D08
 _0816A854: .4byte 0x020205AC
 _0816A858: .4byte 0x0000FFD8
-_0816A85C: .4byte 0x080A67B5
-_0816A860: .4byte 0x0805C81D
+_0816A85C: .4byte InitAndRunAnimFastLinearTranslation
+_0816A860: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _0816A864: .4byte 0x0000D6F8
 _0816A868: .4byte gTrainerBackPicPaletteTable
-_0816A86C: .4byte 0x0816AA0D
+_0816A86C: .4byte WallyTask_StartSendOutAnim
 _0816A870: .4byte 0x03005B60
 _0816A874: .4byte 0x02024174
 _0816A878: .4byte 0x02024158
-_0816A87C: .4byte 0x0807352D
+_0816A87C: .4byte Task_HidePartyStatusSummary
 _0816A880: .4byte 0x03005AC0
-_0816A884: .4byte 0x08057069
+_0816A884: .4byte nullsub_21
 	thumb_func_end WallyHandleIntroTrainerBallThrow
 
 	thumb_func_start WallyStartSendOutAnim
@@ -4941,7 +4941,7 @@ _0816A9E0: .4byte 0x02024174
 _0816A9E4: .4byte 0x02023D12
 _0816A9E8: .4byte 0x02022D08
 _0816A9EC: .4byte 0x02024190
-_0816A9F0: .4byte 0x0805D331
+_0816A9F0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0816A9F4: .4byte 0x03005ADC
 _0816A9F8: .4byte 0x02024640
 _0816A9FC: .4byte 0x02023E88
@@ -5005,7 +5005,7 @@ _0816AA6C: .4byte 0x02023D08
 _0816AA70: .4byte 0x02022D08
 _0816AA74: .4byte 0x02023D12
 _0816AA78: .4byte 0x03005AC0
-_0816AA7C: .4byte 0x08168455
+_0816AA7C: .4byte WallyIntro_TryShinyAnimShowHealthbox
 	thumb_func_end WallyTask_StartSendOutAnim
 
 	thumb_func_start WallyHandleDrawPartyStatusSummary
@@ -5143,7 +5143,7 @@ _0816AB74:
 	bx r0
 	.align 2, 0
 _0816AB7C: .4byte 0x03005AC0
-_0816AB80: .4byte 0x081688D1
+_0816AB80: .4byte WallyCompleteOnFinishedBattleAnimation
 	thumb_func_end WallyHandleBattleAnimation
 
 	thumb_func_start WallyHandleLinkStandbyMsg
@@ -5203,7 +5203,7 @@ _0816ABE4: .4byte 0x02022D08
 _0816ABE8: .4byte 0x02023D08
 _0816ABEC: .4byte 0x02022C90
 _0816ABF0: .4byte 0x03005AC0
-_0816ABF4: .4byte 0x080583C1
+_0816ABF4: .4byte SetBattleEndCallbacks
 	thumb_func_end WallyHandleCmd55
 
 	thumb_func_start SpriteCB_Null7

@@ -739,8 +739,8 @@ _080E9CDC: .4byte 0x00004054
 _080E9CE0: .4byte 0x03005AEC
 _080E9CE4: .4byte 0x00001AAC
 _080E9CE8: .4byte 0x03005B0C
-_080E9CEC: .4byte 0x080AEA65
-_080E9CF0: .4byte 0x08085935
+_080E9CEC: .4byte FieldCallback_ReturnToEventScript2
+_080E9CF0: .4byte CB2_LoadMap
 	thumb_func_end Task_EnterSecretBase
 
 	thumb_func_start EnterSecretBase
@@ -765,7 +765,7 @@ EnterSecretBase: @ 0x080E9CF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9D20: .4byte 0x080E9C5D
+_080E9D20: .4byte Task_EnterSecretBase
 _080E9D24: .4byte 0x03005AEC
 	thumb_func_end EnterSecretBase
 
@@ -869,7 +869,7 @@ EnterNewlyCreatedSecretBase_StartFadeIn: @ 0x080E9D94
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9DF4: .4byte 0x080E9D55
+_080E9DF4: .4byte EnterNewlyCreatedSecretBase_WaitFadeIn
 	thumb_func_end EnterNewlyCreatedSecretBase_StartFadeIn
 
 	thumb_func_start Task_EnterNewlyCreatedSecretBase
@@ -932,8 +932,8 @@ _080E9E6C: .4byte 0x02039CE8
 _080E9E70: .4byte 0x03005AEC
 _080E9E74: .4byte 0x08568A94
 _080E9E78: .4byte 0x03005B0C
-_080E9E7C: .4byte 0x080E9D95
-_080E9E80: .4byte 0x08085935
+_080E9E7C: .4byte EnterNewlyCreatedSecretBase_StartFadeIn
+_080E9E80: .4byte CB2_LoadMap
 	thumb_func_end Task_EnterNewlyCreatedSecretBase
 
 	thumb_func_start EnterNewlyCreatedSecretBase
@@ -948,7 +948,7 @@ EnterNewlyCreatedSecretBase: @ 0x080E9E84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9E9C: .4byte 0x080E9DF9
+_080E9E9C: .4byte Task_EnterNewlyCreatedSecretBase
 	thumb_func_end EnterNewlyCreatedSecretBase
 
 	thumb_func_start CurMapIsSecretBase
@@ -1606,8 +1606,8 @@ _080EA3B4:
 	bx r0
 	.align 2, 0
 _080EA3BC: .4byte 0x03005B0C
-_080EA3C0: .4byte 0x080AEC95
-_080EA3C4: .4byte 0x08085935
+_080EA3C0: .4byte mapldr_default
+_080EA3C4: .4byte CB2_LoadMap
 	thumb_func_end Task_WarpOutOfSecretBase
 
 	thumb_func_start WarpOutOfSecretBase
@@ -1622,7 +1622,7 @@ WarpOutOfSecretBase: @ 0x080EA3C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA3E0: .4byte 0x080EA345
+_080EA3E0: .4byte Task_WarpOutOfSecretBase
 	thumb_func_end WarpOutOfSecretBase
 
 	thumb_func_start IsCurSecretBaseOwnedByAnotherPlayer
@@ -2271,7 +2271,7 @@ ShowSecretBaseDecorationMenu: @ 0x080EA8D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA8E4: .4byte 0x08126AA1
+_080EA8E4: .4byte DoSecretBaseDecorationMenu
 	thumb_func_end ShowSecretBaseDecorationMenu
 
 	thumb_func_start ShowSecretBaseRegistryMenu
@@ -2283,7 +2283,7 @@ ShowSecretBaseRegistryMenu: @ 0x080EA8E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA8F8: .4byte 0x080EA8FD
+_080EA8F8: .4byte Task_ShowSecretBaseRegistryMenu
 	thumb_func_end ShowSecretBaseRegistryMenu
 
 	thumb_func_start Task_ShowSecretBaseRegistryMenu
@@ -2334,7 +2334,7 @@ Task_ShowSecretBaseRegistryMenu: @ 0x080EA8FC
 _080EA960: .4byte 0x03005B68
 _080EA964: .4byte 0x02039CEC
 _080EA968: .4byte 0x08568B18
-_080EA96C: .4byte 0x080EAAF1
+_080EA96C: .4byte HandleRegistryMenuInput
 _080EA970:
 	ldr r1, _080EA984
 	ldr r2, _080EA988
@@ -2348,7 +2348,7 @@ _080EA97A:
 	bx r0
 	.align 2, 0
 _080EA984: .4byte gText_NoRegistry
-_080EA988: .4byte 0x080EAE19
+_080EA988: .4byte GoToSecretBasePCMainMenu
 	thumb_func_end Task_ShowSecretBaseRegistryMenu
 
 	thumb_func_start BuildRegistryMenuItems
@@ -2653,7 +2653,7 @@ ShowRegistryMenuActions: @ 0x080EAB80
 _080EABE8: .4byte 0x03005B68
 _080EABEC: .4byte 0x08568B20
 _080EABF0: .4byte 0x08568AF4
-_080EABF4: .4byte 0x080EABF9
+_080EABF4: .4byte HandleRegistryMenuActionsInput
 	thumb_func_end ShowRegistryMenuActions
 
 	thumb_func_start HandleRegistryMenuActionsInput
@@ -2739,7 +2739,7 @@ _080EACA0: .4byte 0x03005B68
 _080EACA4: .4byte 0x02021C40
 _080EACA8: .4byte 0x02021C7C
 _080EACAC: .4byte gText_OkayToDeleteFromRegistry
-_080EACB0: .4byte 0x080EACB5
+_080EACB0: .4byte ShowRegistryMenuDeleteYesNo
 	thumb_func_end ShowRegistryMenuDeleteConfirmation
 
 	thumb_func_start ShowRegistryMenuDeleteYesNo
@@ -2826,7 +2826,7 @@ DeleteRegistry_Yes_Callback: @ 0x080EACD4
 _080EAD58: .4byte 0x03005B68
 _080EAD5C: .4byte 0x03005AEC
 _080EAD60: .4byte 0x00001A9D
-_080EAD64: .4byte 0x080EAAF1
+_080EAD64: .4byte HandleRegistryMenuInput
 	thumb_func_end DeleteRegistry_Yes_Callback
 
 	thumb_func_start DeleteRegistry_Yes_ShowDeletedMessage
@@ -2841,7 +2841,7 @@ DeleteRegistry_Yes_ShowDeletedMessage: @ 0x080EAD68
 	bx r0
 	.align 2, 0
 _080EAD7C: .4byte gText_RegisteredDataDeleted
-_080EAD80: .4byte 0x080EACD5
+_080EAD80: .4byte DeleteRegistry_Yes_Callback
 	thumb_func_end DeleteRegistry_Yes_ShowDeletedMessage
 
 	thumb_func_start DeleteRegistry_No
@@ -2881,7 +2881,7 @@ DeleteRegistry_No: @ 0x080EAD84
 	bx r0
 	.align 2, 0
 _080EADCC: .4byte 0x03005B68
-_080EADD0: .4byte 0x080EAAF1
+_080EADD0: .4byte HandleRegistryMenuInput
 	thumb_func_end DeleteRegistry_No
 
 	thumb_func_start ReturnToMainRegistryMenu
@@ -2913,7 +2913,7 @@ ReturnToMainRegistryMenu: @ 0x080EADD4
 	bx r0
 	.align 2, 0
 _080EAE10: .4byte 0x03005B68
-_080EAE14: .4byte 0x080EAAF1
+_080EAE14: .4byte HandleRegistryMenuInput
 	thumb_func_end ReturnToMainRegistryMenu
 
 	thumb_func_start GoToSecretBasePCMainMenu

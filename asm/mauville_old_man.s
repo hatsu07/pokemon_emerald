@@ -798,7 +798,7 @@ StartBardSong: @ 0x08120BA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120BC8: .4byte 0x08120C2D
+_08120BC8: .4byte Task_BardSong
 _08120BCC: .4byte 0x03005B60
 	thumb_func_end StartBardSong
 
@@ -851,7 +851,7 @@ ScrSpecial_StorytellerDisplayStory: @ 0x08120BE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120C24: .4byte 0x08120BDD
+_08120C24: .4byte BardSong_TextSubPrinter
 _08120C28: .4byte 0x03003024
 	thumb_func_end ScrSpecial_StorytellerDisplayStory
 
@@ -1981,7 +1981,7 @@ ScrSpecial_StorytellerStoryListMenu: @ 0x08121478
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121488: .4byte 0x081213ED
+_08121488: .4byte Task_StoryListMenu
 	thumb_func_end ScrSpecial_StorytellerStoryListMenu
 
 	thumb_func_start Script_StorytellerDisplayStory

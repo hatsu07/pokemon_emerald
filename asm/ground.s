@@ -48,7 +48,7 @@ AnimBonemerangProjectile: @ 0x081151E4
 _0811523C: .4byte 0x020380D6
 _08115240: .4byte 0x020380D7
 _08115244: .4byte 0x0000FFD8
-_08115248: .4byte 0x0811524D
+_08115248: .4byte AnimBonemerangProjectileStep
 	thumb_func_end AnimBonemerangProjectile
 
 	thumb_func_start AnimBonemerangProjectileStep
@@ -97,7 +97,7 @@ _081152A0:
 	bx r0
 	.align 2, 0
 _081152A8: .4byte 0x020380D6
-_081152AC: .4byte 0x081152B1
+_081152AC: .4byte AnimFissureDirtPlumeParticleStep
 	thumb_func_end AnimBonemerangProjectileStep
 
 	thumb_func_start AnimFissureDirtPlumeParticleStep
@@ -166,8 +166,8 @@ _081152EC:
 _0811532C: .4byte 0x020380D6
 _08115330: .4byte 0x020380BE
 _08115334: .4byte 0x020380D7
-_08115338: .4byte 0x080A67B5
-_0811533C: .4byte 0x080A34C5
+_08115338: .4byte InitAndRunAnimFastLinearTranslation
+_0811533C: .4byte DestroyAnimSprite
 	thumb_func_end AnimBoneHitProjectile
 
 	thumb_func_start AnimDirtScatter
@@ -234,8 +234,8 @@ _08115398:
 	.align 2, 0
 _081153C0: .4byte 0x020380D7
 _081153C4: .4byte 0x020380BE
-_081153C8: .4byte 0x080A67B5
-_081153CC: .4byte 0x080A6015
+_081153C8: .4byte InitAndRunAnimFastLinearTranslation
+_081153CC: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimDirtScatter
 
 	thumb_func_start AnimMudSportDirt
@@ -292,7 +292,7 @@ _08115430: .4byte 0x000003FF
 _08115434: .4byte 0xFFFFFC00
 _08115438: .4byte 0x020380BE
 _0811543C: .4byte 0x020380D6
-_08115440: .4byte 0x08115461
+_08115440: .4byte AnimMudSportDirtRising
 _08115444:
 	ldrh r0, [r6, #2]
 	strh r0, [r5, #0x20]
@@ -307,7 +307,7 @@ _08115452:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811545C: .4byte 0x0811549D
+_0811545C: .4byte AnimMudSportDirtFalling
 	thumb_func_end AnimMudSportDirt
 
 	thumb_func_start AnimMudSportDirtRising
@@ -427,7 +427,7 @@ AnimTask_DigDownMovement: @ 0x0811550C
 	.align 2, 0
 _0811552C: .4byte 0x03005B60
 _08115530: .4byte 0x020380BE
-_08115534: .4byte 0x0811554D
+_08115534: .4byte AnimTask_DigBounceMovement
 _08115538:
 	ldr r0, _08115548
 _0811553A:
@@ -438,7 +438,7 @@ _0811553A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115548: .4byte 0x08115705
+_08115548: .4byte AnimTask_DigEndBounceMovementSetInvisible
 	thumb_func_end AnimTask_DigDownMovement
 
 	thumb_func_start AnimTask_DigBounceMovement
@@ -731,7 +731,7 @@ AnimTask_DigUpMovement: @ 0x08115764
 	.align 2, 0
 _08115784: .4byte 0x03005B60
 _08115788: .4byte 0x020380BE
-_0811578C: .4byte 0x081157A5
+_0811578C: .4byte AnimTask_DigSetVisibleUnderground
 _08115790:
 	ldr r0, _081157A0
 _08115792:
@@ -742,7 +742,7 @@ _08115792:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081157A0: .4byte 0x08115829
+_081157A0: .4byte AnimTask_DigRiseUpFromHole
 	thumb_func_end AnimTask_DigUpMovement
 
 	thumb_func_start AnimTask_DigSetVisibleUnderground
@@ -1110,7 +1110,7 @@ _08115A2A:
 	bx r0
 	.align 2, 0
 _08115A70: .4byte 0x020380D7
-_08115A74: .4byte 0x08115A79
+_08115A74: .4byte AnimBonemerangProjectileEnd
 	thumb_func_end AnimFissureDirtPlumeParticle
 
 	thumb_func_start AnimBonemerangProjectileEnd
@@ -1197,8 +1197,8 @@ _08115B14: .4byte 0x0000FFF0
 _08115B18: .4byte 0x020380BE
 _08115B1C: .4byte 0x000003FF
 _08115B20: .4byte 0xFFFFFC00
-_08115B24: .4byte 0x080A34C5
-_08115B28: .4byte 0x080A5D79
+_08115B24: .4byte DestroyAnimSprite
+_08115B28: .4byte WaitAnimForDuration
 	thumb_func_end AnimDigDirtMound
 
 	thumb_func_start AnimTask_HorizontalShake
@@ -1249,7 +1249,7 @@ _08115B64:
 	.align 2, 0
 _08115B84: .4byte 0x020380A8
 _08115B88: .4byte 0x02022AD4
-_08115B8C: .4byte 0x08115BFD
+_08115B8C: .4byte AnimTask_ShakePlatforms
 _08115B90:
 	movs r0, #0
 	strh r0, [r4, #0x22]
@@ -1307,7 +1307,7 @@ _08115BF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115BF8: .4byte 0x08115CF5
+_08115BF8: .4byte AnimTask_ShakeBattlers
 	thumb_func_end AnimTask_HorizontalShake
 
 	thumb_func_start AnimTask_ShakePlatforms
@@ -1731,7 +1731,7 @@ _08115EAA:
 	bx r0
 	.align 2, 0
 _08115F08: .4byte 0x020380D6
-_08115F0C: .4byte 0x08115F21
+_08115F0C: .4byte WaitForFissureCompletion
 _08115F10: .4byte 0x03005B60
 _08115F14: .4byte 0x000001FF
 _08115F18: .4byte 0x02022AD4

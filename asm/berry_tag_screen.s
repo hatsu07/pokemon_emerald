@@ -29,7 +29,7 @@ DoBerryTagScreen: @ 0x08177AFC
 _08177B2C: .4byte 0x0203B9C0
 _08177B30: .4byte 0x0000180C
 _08177B34: .4byte 0x0203CB48
-_08177B38: .4byte 0x08177B6D
+_08177B38: .4byte CB2_InitBerryTagScreen
 	thumb_func_end DoBerryTagScreen
 
 	thumb_func_start CB2_BerryTagScreen
@@ -189,7 +189,7 @@ _08177C5C: .4byte 0x00001808
 	bl CreateTask
 	b _08177CC4
 	.align 2, 0
-_08177C98: .4byte 0x0817850D
+_08177C98: .4byte Task_HandleInput
 .LInitBerryTagScreen_Case14:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -231,8 +231,8 @@ _08177CDC:
 	movs r0, #1
 	b _08177CF6
 	.align 2, 0
-_08177CEC: .4byte 0x08177B59
-_08177CF0: .4byte 0x08177B3D
+_08177CEC: .4byte VblankCB
+_08177CF0: .4byte CB2_BerryTagScreen
 _08177CF4:
 	movs r0, #0
 _08177CF6:
@@ -1194,7 +1194,7 @@ PrepareToCloseBerryTagScreen: @ 0x08178488
 	bx r0
 	.align 2, 0
 _081784C0: .4byte 0x03005B60
-_081784C4: .4byte 0x081784C9
+_081784C4: .4byte Task_CloseBerryTagScreen
 	thumb_func_end PrepareToCloseBerryTagScreen
 
 	thumb_func_start Task_CloseBerryTagScreen
@@ -1225,7 +1225,7 @@ _081784FA:
 	.align 2, 0
 _08178500: .4byte 0x02037C74
 _08178504: .4byte 0x0203B9C0
-_08178508: .4byte 0x081AD205
+_08178508: .4byte bag_menu_mail_related
 	thumb_func_end Task_CloseBerryTagScreen
 
 	thumb_func_start Task_HandleInput
@@ -1335,7 +1335,7 @@ _081785D0:
 	bx r0
 	.align 2, 0
 _081785D8: .4byte 0x03005B60
-_081785DC: .4byte 0x08178665
+_081785DC: .4byte Task_DisplayAnotherBerry
 	thumb_func_end TryChangeDisplayedBerry
 
 	thumb_func_start HandleBagCursorPositionChange
@@ -1623,7 +1623,7 @@ _081787E8: .4byte 0x0203B9C0
 _081787EC: .4byte 0x00001802
 _081787F0: .4byte 0x00001803
 _081787F4: .4byte 0x03005B60
-_081787F8: .4byte 0x0817850D
+_081787F8: .4byte Task_HandleInput
 	thumb_func_end Task_DisplayAnotherBerry
 
 	thumb_func_start VBlankCB_BerryTagScreen
@@ -1731,8 +1731,8 @@ _081788DA:
 _081788E4: .4byte VBlankCB_BerryTagScreen + 1
 _081788E8: .4byte gMysteryEventBgTemplates
 _081788EC: .4byte gMysteryEventWindowTemplates
-_081788F0: .4byte 0x08008FA1
-_081788F4: .4byte 0x08178931
+_081788F0: .4byte Task_DestroySelf
+_081788F4: .4byte CB2_MysteryEventMenu
 	thumb_func_end CB2_InitMysteryEventMenu
 
 	thumb_func_start GetEventLoadMessage

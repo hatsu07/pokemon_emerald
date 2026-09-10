@@ -14,8 +14,8 @@ Task_LinkContest_StartCommunicateLeaderIdsEm: @ 0x081D97DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D97F0: .4byte 0x081D9B79
-_081D97F4: .4byte 0x081D97F9
+_081D97F0: .4byte Task_LinkContest_CommunicateLeaderIdsEm
+_081D97F4: .4byte Task_LinkContest_StartCommunicateCategoryEm
 	thumb_func_end Task_LinkContest_StartCommunicateLeaderIdsEm
 
 	thumb_func_start Task_LinkContest_StartCommunicateCategoryEm
@@ -29,8 +29,8 @@ Task_LinkContest_StartCommunicateCategoryEm: @ 0x081D97F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D980C: .4byte 0x081D9C49
-_081D9810: .4byte 0x081D9815
+_081D980C: .4byte Task_LinkContest_CommunicateCategoryEm
+_081D9810: .4byte Task_LinkContest_SetUpContestEm
 	thumb_func_end Task_LinkContest_StartCommunicateCategoryEm
 
 	thumb_func_start Task_LinkContest_SetUpContestEm
@@ -228,8 +228,8 @@ _081D9964:
 	.align 2, 0
 _081D9984: .4byte 0x02039BCB
 _081D9988: .4byte 0x02039BD0
-_081D998C: .4byte 0x081D9D19
-_081D9990: .4byte 0x081D99B9
+_081D998C: .4byte Task_LinkContest_CommunicateAIMonsEm
+_081D9990: .4byte Task_LinkContest_CalculateRound1Em
 _081D9994:
 	ldr r0, _081D99B0
 	lsls r1, r6, #2
@@ -248,7 +248,7 @@ _081D99A2:
 	bx r0
 	.align 2, 0
 _081D99B0: .4byte 0x03005B60
-_081D99B4: .4byte 0x081D99B9
+_081D99B4: .4byte Task_LinkContest_CalculateRound1Em
 	thumb_func_end Task_LinkContest_SetUpContestEm
 
 	thumb_func_start Task_LinkContest_CalculateRound1Em
@@ -269,8 +269,8 @@ Task_LinkContest_CalculateRound1Em: @ 0x081D99B8
 	bx r0
 	.align 2, 0
 _081D99D8: .4byte 0x02039BCC
-_081D99DC: .4byte 0x080FD795
-_081D99E0: .4byte 0x081D99E5
+_081D99DC: .4byte Task_LinkContest_CommunicateRound1Points
+_081D99E0: .4byte Task_LinkContest_CalculateTurnOrderEm
 	thumb_func_end Task_LinkContest_CalculateRound1Em
 
 	thumb_func_start Task_LinkContest_CalculateTurnOrderEm
@@ -289,8 +289,8 @@ Task_LinkContest_CalculateTurnOrderEm: @ 0x081D99E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D9A04: .4byte 0x080FD825
-_081D9A08: .4byte 0x080F8F99
+_081D9A04: .4byte Task_LinkContest_CommunicateRngJP
+_081D9A08: .4byte Task_LinkContest_FinalizeConnection
 	thumb_func_end Task_LinkContest_CalculateTurnOrderEm
 
 	thumb_func_start Task_LinkContest_CommunicateMonsEm

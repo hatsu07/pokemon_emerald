@@ -109,7 +109,7 @@ _08135544: .4byte 0x02037230
 _08135548: .4byte 0x02036FF0
 _0813554C: .4byte 0x02036FB8
 _08135550: .4byte 0x03005B60
-_08135554: .4byte 0x081355CD
+_08135554: .4byte Task_DoFieldMove_WaitForMon
 _08135558:
 	bl SetPlayerAvatarFieldMove
 	adds r0, r4, #0
@@ -129,7 +129,7 @@ _08135572:
 	bx r0
 	.align 2, 0
 _08135578: .4byte 0x03005B60
-_0813557C: .4byte 0x08135581
+_0813557C: .4byte Task_DoFieldMove_ShowMonAfterPose
 	thumb_func_end task08_080C9820
 
 	thumb_func_start Task_DoFieldMove_ShowMonAfterPose
@@ -166,7 +166,7 @@ _081355B4:
 _081355BC: .4byte 0x02037230
 _081355C0: .4byte 0x02036FF0
 _081355C4: .4byte 0x03005B60
-_081355C8: .4byte 0x081355CD
+_081355C8: .4byte Task_DoFieldMove_WaitForMon
 	thumb_func_end Task_DoFieldMove_ShowMonAfterPose
 
 	thumb_func_start Task_DoFieldMove_WaitForMon
@@ -245,7 +245,7 @@ _0813565C: .4byte 0x02037230
 _08135660: .4byte 0x02036FF0
 _08135664: .4byte 0x020205AC
 _08135668: .4byte 0x03005B60
-_0813566C: .4byte 0x08135671
+_0813566C: .4byte Task_DoFieldMove_RunFunc
 	thumb_func_end Task_DoFieldMove_WaitForMon
 
 	thumb_func_start Task_DoFieldMove_RunFunc
@@ -298,9 +298,9 @@ SetUpFieldMove_RockSmash: @ 0x081356A8
 	.align 2, 0
 _081356CC: .4byte 0x02037290
 _081356D0: .4byte 0x03005B10
-_081356D4: .4byte 0x081B53D9
+_081356D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _081356D8: .4byte 0x0203CBB8
-_081356DC: .4byte 0x081796ED
+_081356DC: .4byte SetUpPuzzleEffectRegirock
 _081356E0:
 	movs r0, #0x56
 	bl CheckObjectGraphicsInFrontOfPlayer
@@ -325,7 +325,7 @@ _08135700:
 	bx r1
 	.align 2, 0
 _08135708: .4byte 0x03005B10
-_0813570C: .4byte 0x081B53D9
+_0813570C: .4byte FieldCallback_PrepareFadeInFromMenu
 _08135710: .4byte 0x0203CBB8
 _08135714: .4byte FieldCallback_RockSmash + 1
 	thumb_func_end SetUpFieldMove_RockSmash
@@ -408,7 +408,7 @@ _081357A0:
 	bx r1
 	.align 2, 0
 _081357A4: .4byte 0x03005B10
-_081357A8: .4byte 0x081B53D9
+_081357A8: .4byte FieldCallback_PrepareFadeInFromMenu
 _081357AC: .4byte 0x0203CBB8
 _081357B0: .4byte FieldCallback_Dig + 1
 	thumb_func_end SetUpFieldMove_Dig

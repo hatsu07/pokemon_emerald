@@ -16181,7 +16181,7 @@ _0804DDCC: .4byte 0x02037C74
 _0804DDD0: .4byte 0x02024190
 _0804DDD4: .4byte 0x02024140
 _0804DDD8: .4byte 0x0202418D
-_0804DDDC: .4byte 0x080A8BC1
+_0804DDDC: .4byte ReshowBattleScreenAfterMenu
 _0804DDE0: .4byte 0x02024186
 _0804DDE4: .4byte 0x02024118
 .Latk5A_yesnoboxlearnmove_Case3:
@@ -16206,7 +16206,7 @@ _0804DE02:
 	.align 2, 0
 _0804DE08: .4byte 0x02037C74
 _0804DE0C: .4byte 0x03002360
-_0804DE10: .4byte 0x080380FD
+_0804DE10: .4byte BattleMainCB2
 .Latk5A_yesnoboxlearnmove_Case4:
 	ldr r0, _0804DE44
 	ldrb r1, [r0, #7]
@@ -16236,7 +16236,7 @@ _0804DE3A:
 	.align 2, 0
 _0804DE44: .4byte 0x02037C74
 _0804DE48: .4byte 0x03002360
-_0804DE4C: .4byte 0x080380FD
+_0804DE4C: .4byte BattleMainCB2
 _0804DE50: .4byte 0x02024118
 _0804DE54:
 	ldr r6, _0804DE90
@@ -33254,10 +33254,10 @@ _08056584: .4byte 0x02023FD6
 	.align 2, 0
 _080565C0: .4byte 0x02037C74
 _080565C4: .4byte 0x03002360
-_080565C8: .4byte 0x080380FD
+_080565C8: .4byte BattleMainCB2
 _080565CC: .4byte 0x03005B60
 _080565D0: .4byte 0x02023FD6
-_080565D4: .4byte 0x080386DD
+_080565D4: .4byte VBlankCB_Battle
 .LatkF2_displaydexinfo_Case3:
 	bl InitBattleBgsVideo
 	bl LoadBattleTextboxAndBackground
@@ -33766,7 +33766,7 @@ _080569CC: .4byte 0x02023D12
 _080569D0: .4byte 0x02023EAF
 _080569D4: .4byte 0x020243E8
 _080569D8: .4byte 0x02024140
-_080569DC: .4byte 0x080380FD
+_080569DC: .4byte BattleMainCB2
 _080569E0: .4byte 0x02023FD6
 .LatkF3_trygivecaughtmonnick_Case3:
 	ldr r0, _08056A20
@@ -33800,7 +33800,7 @@ _080569E0: .4byte 0x02023FD6
 	b _08056A58
 	.align 2, 0
 _08056A20: .4byte 0x03002360
-_08056A24: .4byte 0x080380FD
+_08056A24: .4byte BattleMainCB2
 _08056A28: .4byte 0x02037C74
 _08056A2C: .4byte 0x02023D12
 _08056A30: .4byte 0x02023EAF

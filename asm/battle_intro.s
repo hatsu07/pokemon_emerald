@@ -244,7 +244,7 @@ HandleIntroSlide: @ 0x08118A24
 _08118A48: .4byte 0x02022C90
 _08118A4C: .4byte 0x0203886E
 _08118A50: .4byte 0x00000C03
-_08118A54: .4byte 0x081195B9
+_08118A54: .4byte BattleIntroSlidePartner
 _08118A58:
 	ldr r2, [r2]
 	movs r0, #2
@@ -254,7 +254,7 @@ _08118A58:
 	ldr r0, _08118A68
 	b _08118AA8
 	.align 2, 0
-_08118A68: .4byte 0x08119311
+_08118A68: .4byte BattleIntroSlideLink
 _08118A6C:
 	ldr r0, _08118A78
 	ands r0, r2
@@ -264,7 +264,7 @@ _08118A6C:
 	b _08118AA8
 	.align 2, 0
 _08118A78: .4byte 0x003F0100
-_08118A7C: .4byte 0x08119095
+_08118A7C: .4byte BattleIntroSlide3
 _08118A80:
 	movs r0, #0x80
 	lsls r0, r0, #5
@@ -280,7 +280,7 @@ _08118A80:
 	b _08118AA8
 	.align 2, 0
 _08118A98: .4byte gGameVersion
-_08118A9C: .4byte 0x08118D89
+_08118A9C: .4byte BattleIntroSlide2
 _08118AA0:
 	ldr r1, _08118AD4
 	lsls r0, r4, #2
@@ -1514,7 +1514,7 @@ _081193F8:
 	.align 2, 0
 _08119478: .4byte 0x020205AC
 _0811947C: .4byte 0x02024140
-_08119480: .4byte 0x08038829
+_08119480: .4byte SpriteCB_VsLetterInit
 _08119484: .4byte 0x00003F06
 .LBattleIntroSlideLink_Case2:
 	ldr r1, _081194C0

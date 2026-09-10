@@ -421,7 +421,7 @@ ShowContestWinnerCleanup: @ 0x080F935C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9368: .4byte 0x08085B35
+_080F9368: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end ShowContestWinnerCleanup
 
 	thumb_func_start ShowContestWinner
@@ -435,9 +435,9 @@ ShowContestWinner: @ 0x080F936C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9380: .4byte 0x0812FE25
+_080F9380: .4byte CB2_ContestPainting
 _080F9384: .4byte 0x03002360
-_080F9388: .4byte 0x080F935D
+_080F9388: .4byte ShowContestWinnerCleanup
 	thumb_func_end ShowContestWinner
 
 	thumb_func_start SetLinkContestPlayerGfx
@@ -777,7 +777,7 @@ _080F95D4:
 	bl HandleLoadSpecialPokePic_2
 	b _080F9668
 	.align 2, 0
-_080F9638: .4byte 0x080F9779
+_080F9638: .4byte Task_ShowContestEntryMonPic
 _080F963C: .4byte 0x02039AA0
 _080F9640: .4byte 0x02037284
 _080F9644: .4byte 0x03005B60
@@ -921,7 +921,7 @@ _080F976C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9770: .4byte 0x080F9779
+_080F9770: .4byte Task_ShowContestEntryMonPic
 _080F9774: .4byte 0x03005B60
 	thumb_func_end HideContestEntryMonPic
 
@@ -1133,7 +1133,7 @@ _080F990E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080F9914: .4byte 0x080F9919
+_080F9914: .4byte Task_LinkContestWaitForConnection
 	thumb_func_end LinkContestWaitForConnection
 
 	thumb_func_start Task_LinkContestWaitForConnection
@@ -1656,7 +1656,7 @@ ChooseHalfPartyForBattle: @ 0x080F9CC8
 	bx r0
 	.align 2, 0
 _080F9CE4: .4byte 0x03002360
-_080F9CE8: .4byte 0x080F9CF1
+_080F9CE8: .4byte CB2_ReturnFromChooseHalfParty
 _080F9CEC: .4byte 0x000040CF
 	thumb_func_end ChooseHalfPartyForBattle
 
@@ -1684,7 +1684,7 @@ _080F9D0E:
 	bx r0
 	.align 2, 0
 _080F9D18: .4byte 0x02037290
-_080F9D1C: .4byte 0x08085B35
+_080F9D1C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_ReturnFromChooseHalfParty
 
 	thumb_func_start ChoosePartyForBattleFrontier
@@ -1703,7 +1703,7 @@ ChoosePartyForBattleFrontier: @ 0x080F9D20
 	bx r0
 	.align 2, 0
 _080F9D3C: .4byte 0x03002360
-_080F9D40: .4byte 0x080F9D49
+_080F9D40: .4byte CB2_ReturnFromChooseBattleFrontierParty
 _080F9D44: .4byte 0x02037280
 	thumb_func_end ChoosePartyForBattleFrontier
 
@@ -1731,7 +1731,7 @@ _080F9D66:
 	bx r0
 	.align 2, 0
 _080F9D70: .4byte 0x02037290
-_080F9D74: .4byte 0x08085B35
+_080F9D74: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_ReturnFromChooseBattleFrontierParty
 
 	thumb_func_start ReducePlayerPartyToSelectedMons

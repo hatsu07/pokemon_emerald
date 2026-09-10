@@ -1502,7 +1502,7 @@ _0808D854:
 	bl LoadSpecialObjectReflectionPalette
 	b _0808D89C
 	.align 2, 0
-_0808D87C: .4byte 0x08097439
+_0808D87C: .4byte UpdateEventObjectSpriteSubpriorityAndVisibility
 _0808D880: .4byte 0x0000FFFF
 _0808D884: .4byte 0x020205AC
 _0808D888:
@@ -3604,7 +3604,7 @@ _0808E7BE:
 	b _0808E7F4
 	.align 2, 0
 _0808E7E0: .4byte 0x020205AC
-_0808E7E4: .4byte 0x0808E6E9
+_0808E7E4: .4byte ObjectCB_CameraObject
 _0808E7E8:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -4409,7 +4409,7 @@ MovementType_None: @ 0x0808ED50
 	bx r0
 	.align 2, 0
 _0808ED6C: .4byte 0x02036FF0
-_0808ED70: .4byte 0x0808ED75
+_0808ED70: .4byte MovementType_None_callback
 	thumb_func_end MovementType_None
 
 	thumb_func_start MovementType_None_callback
@@ -4435,7 +4435,7 @@ MovementType_WanderAround: @ 0x0808ED78
 	bx r0
 	.align 2, 0
 _0808ED94: .4byte 0x02036FF0
-_0808ED98: .4byte 0x0808ED9D
+_0808ED98: .4byte MovementType_CopyPlayerInGrass_callback
 	thumb_func_end MovementType_WanderAround
 
 	thumb_func_start MovementType_CopyPlayerInGrass_callback
@@ -5188,7 +5188,7 @@ MovementType_LookAround: @ 0x0808F2B4
 	bx r0
 	.align 2, 0
 _0808F2D0: .4byte 0x02036FF0
-_0808F2D4: .4byte 0x0808F2D9
+_0808F2D4: .4byte MovementType_CopyPlayer_callback
 	thumb_func_end MovementType_LookAround
 
 	thumb_func_start MovementType_CopyPlayer_callback
@@ -5368,7 +5368,7 @@ MovementType_WanderUpAndDown: @ 0x0808F3F4
 	bx r0
 	.align 2, 0
 _0808F410: .4byte 0x02036FF0
-_0808F414: .4byte 0x0808F419
+_0808F414: .4byte MovementType_FaceDirection_callback
 	thumb_func_end MovementType_WanderUpAndDown
 
 	thumb_func_start MovementType_FaceDirection_callback
@@ -5590,7 +5590,7 @@ MovementType_WanderLeftAndRight: @ 0x0808F578
 	bx r0
 	.align 2, 0
 _0808F594: .4byte 0x02036FF0
-_0808F598: .4byte 0x0808F59D
+_0808F598: .4byte MovementType_FaceDownAndLeft_callback
 	thumb_func_end MovementType_WanderLeftAndRight
 
 	thumb_func_start MovementType_FaceDownAndLeft_callback
@@ -5812,7 +5812,7 @@ MovementType_FaceDirection: @ 0x0808F6FC
 	bx r0
 	.align 2, 0
 _0808F718: .4byte 0x02036FF0
-_0808F71C: .4byte 0x0808F721
+_0808F71C: .4byte MovementType_FaceDownAndRight_callback
 	thumb_func_end MovementType_FaceDirection
 
 	thumb_func_start MovementType_FaceDownAndRight_callback
@@ -5927,7 +5927,7 @@ _0808F7C8:
 	bx r0
 	.align 2, 0
 _0808F7D8: .4byte 0x02036FF0
-_0808F7DC: .4byte 0x0808F7E1
+_0808F7DC: .4byte MovementType_FaceDownAndUp_callback
 	thumb_func_end MovementType_BerryTreeGrowth
 
 	thumb_func_start MovementType_FaceDownAndUp_callback
@@ -6215,7 +6215,7 @@ MovementType_FaceDownAndUp: @ 0x0808F9C0
 	bx r0
 	.align 2, 0
 _0808F9DC: .4byte 0x02036FF0
-_0808F9E0: .4byte 0x0808F9E5
+_0808F9E0: .4byte MovementType_FaceDownRightAndLeft_callback
 	thumb_func_end MovementType_FaceDownAndUp
 
 	thumb_func_start MovementType_FaceDownRightAndLeft_callback
@@ -6395,7 +6395,7 @@ MovementType_FaceLeftAndRight: @ 0x0808FB00
 	bx r0
 	.align 2, 0
 _0808FB1C: .4byte 0x02036FF0
-_0808FB20: .4byte 0x0808FB25
+_0808FB20: .4byte MovementType_FaceDownUpAndLeft_callback
 	thumb_func_end MovementType_FaceLeftAndRight
 
 	thumb_func_start MovementType_FaceDownUpAndLeft_callback
@@ -6575,7 +6575,7 @@ MovementType_FaceUpAndLeft: @ 0x0808FC40
 	bx r0
 	.align 2, 0
 _0808FC5C: .4byte 0x02036FF0
-_0808FC60: .4byte 0x0808FC65
+_0808FC60: .4byte MovementType_FaceDownUpAndRight_callback
 	thumb_func_end MovementType_FaceUpAndLeft
 
 	thumb_func_start MovementType_FaceDownUpAndRight_callback
@@ -6755,7 +6755,7 @@ MovementType_FaceUpAndRight: @ 0x0808FD80
 	bx r0
 	.align 2, 0
 _0808FD9C: .4byte 0x02036FF0
-_0808FDA0: .4byte 0x0808FDA5
+_0808FDA0: .4byte MovementType_FaceLeftAndRight_callback
 	thumb_func_end MovementType_FaceUpAndRight
 
 	thumb_func_start MovementType_FaceLeftAndRight_callback
@@ -6935,7 +6935,7 @@ MovementType_FaceDownAndLeft: @ 0x0808FEC0
 	bx r0
 	.align 2, 0
 _0808FEDC: .4byte 0x02036FF0
-_0808FEE0: .4byte 0x0808FEE5
+_0808FEE0: .4byte MovementType_FaceUpAndLeft_callback
 	thumb_func_end MovementType_FaceDownAndLeft
 
 	thumb_func_start MovementType_FaceUpAndLeft_callback
@@ -7115,7 +7115,7 @@ MovementType_FaceDownAndRight: @ 0x08090000
 	bx r0
 	.align 2, 0
 _0809001C: .4byte 0x02036FF0
-_08090020: .4byte 0x08090025
+_08090020: .4byte MovementType_FaceUpAndRight_callback
 	thumb_func_end MovementType_FaceDownAndRight
 
 	thumb_func_start MovementType_FaceUpAndRight_callback
@@ -7295,7 +7295,7 @@ MovementType_FaceDownUpAndLeft: @ 0x08090140
 	bx r0
 	.align 2, 0
 _0809015C: .4byte 0x02036FF0
-_08090160: .4byte 0x08090165
+_08090160: .4byte MovementType_FaceUpRightAndLeft_callback
 	thumb_func_end MovementType_FaceDownUpAndLeft
 
 	thumb_func_start MovementType_FaceUpRightAndLeft_callback
@@ -7475,7 +7475,7 @@ MovementType_FaceDownUpAndRight: @ 0x08090280
 	bx r0
 	.align 2, 0
 _0809029C: .4byte 0x02036FF0
-_080902A0: .4byte 0x080902A5
+_080902A0: .4byte MovementType_Hidden_Callback
 	thumb_func_end MovementType_FaceDownUpAndRight
 
 	thumb_func_start MovementType_Hidden_Callback
@@ -7655,7 +7655,7 @@ MovementType_FaceUpRightAndLeft: @ 0x080903C0
 	bx r0
 	.align 2, 0
 _080903DC: .4byte 0x02036FF0
-_080903E0: .4byte 0x080903E5
+_080903E0: .4byte MovementType_Invisible_callback
 	thumb_func_end MovementType_FaceUpRightAndLeft
 
 	thumb_func_start MovementType_Invisible_callback
@@ -7837,7 +7837,7 @@ MovementType_FaceDownRightAndLeft_CodeAddress:
 	bx r0
 	.align 2, 0
 _0809051C: .4byte 0x02036FF0
-_08090520: .4byte 0x08090525
+_08090520: .4byte MovementType_JogInPlace_callback
 	thumb_func_end MovementType_FaceDownRightAndLeft
 
 	thumb_func_start MovementType_JogInPlace_callback
@@ -8017,7 +8017,7 @@ MovementType_RotateCounterclockwise: @ 0x08090640
 	bx r0
 	.align 2, 0
 _0809065C: .4byte 0x02036FF0
-_08090660: .4byte 0x08090665
+_08090660: .4byte MovementType_LookAround_callback
 	thumb_func_end MovementType_RotateCounterclockwise
 
 	thumb_func_start MovementType_LookAround_callback
@@ -8166,7 +8166,7 @@ MovementType_RotateClockwise: @ 0x08090744
 	bx r0
 	.align 2, 0
 _08090760: .4byte 0x02036FF0
-_08090764: .4byte 0x08090769
+_08090764: .4byte MovementType_RotateClockwise_callback
 	thumb_func_end MovementType_RotateClockwise
 
 	thumb_func_start MovementType_RotateClockwise_callback
@@ -8315,7 +8315,7 @@ MovementType_WalkBackAndForth: @ 0x08090848
 	bx r0
 	.align 2, 0
 _08090864: .4byte 0x02036FF0
-_08090868: .4byte 0x0809086D
+_08090868: .4byte MovementType_RotateCounterclockwise_callback
 	thumb_func_end MovementType_WalkBackAndForth
 
 	thumb_func_start MovementType_RotateCounterclockwise_callback
@@ -8641,7 +8641,7 @@ MovementType_WalkSequenceUpRightLeftDown: @ 0x08090AA8
 	bx r0
 	.align 2, 0
 _08090AC4: .4byte 0x02036FF0
-_08090AC8: .4byte 0x08090ACD
+_08090AC8: .4byte EventObjectCB2_BerryTree
 	thumb_func_end MovementType_WalkSequenceUpRightLeftDown
 
 	thumb_func_start EventObjectCB2_BerryTree
@@ -8722,7 +8722,7 @@ MovementType_WalkSequenceRightLeftDownUp: @ 0x08090B34
 	bx r0
 	.align 2, 0
 _08090B50: .4byte 0x02036FF0
-_08090B54: .4byte 0x08090B59
+_08090B54: .4byte MovementType_RunInPlace_callback
 	thumb_func_end MovementType_WalkSequenceRightLeftDownUp
 
 	thumb_func_start MovementType_RunInPlace_callback
@@ -8803,7 +8803,7 @@ MovementType_WalkSequenceDownUpRightLeft: @ 0x08090BC0
 	bx r0
 	.align 2, 0
 _08090BDC: .4byte 0x02036FF0
-_08090BE0: .4byte 0x08090BE5
+_08090BE0: .4byte MovementType_WalkBackAndForth_callback
 	thumb_func_end MovementType_WalkSequenceDownUpRightLeft
 
 	thumb_func_start MovementType_WalkBackAndForth_callback
@@ -8884,7 +8884,7 @@ MovementType_WalkSequenceLeftDownUpRight: @ 0x08090C4C
 	bx r0
 	.align 2, 0
 _08090C68: .4byte 0x02036FF0
-_08090C6C: .4byte 0x08090C71
+_08090C6C: .4byte MovementType_WalkInPlace_callback
 	thumb_func_end MovementType_WalkSequenceLeftDownUpRight
 
 	thumb_func_start MovementType_WalkInPlace_callback
@@ -8965,7 +8965,7 @@ MovementType_WalkSequenceUpLeftRightDown: @ 0x08090CD8
 	bx r0
 	.align 2, 0
 _08090CF4: .4byte 0x02036FF0
-_08090CF8: .4byte 0x08090CFD
+_08090CF8: .4byte MovementType_WalkSequenceDownLeftRightUp_callback
 	thumb_func_end MovementType_WalkSequenceUpLeftRightDown
 
 	thumb_func_start MovementType_WalkSequenceDownLeftRightUp_callback
@@ -9046,7 +9046,7 @@ MovementType_WalkSequenceLeftRightDownUp: @ 0x08090D64
 	bx r0
 	.align 2, 0
 _08090D80: .4byte 0x02036FF0
-_08090D84: .4byte 0x08090D89
+_08090D84: .4byte MovementType_WalkSequenceDownLeftUpRight_callback
 	thumb_func_end MovementType_WalkSequenceLeftRightDownUp
 
 	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_callback
@@ -9127,7 +9127,7 @@ MovementType_WalkSequenceDownUpLeftRight: @ 0x08090DF0
 	bx r0
 	.align 2, 0
 _08090E0C: .4byte 0x02036FF0
-_08090E10: .4byte 0x08090E15
+_08090E10: .4byte MovementType_WalkSequenceDownRightLeftUp_callback
 	thumb_func_end MovementType_WalkSequenceDownUpLeftRight
 
 	thumb_func_start MovementType_WalkSequenceDownRightLeftUp_callback
@@ -9208,7 +9208,7 @@ MovementType_WalkSequenceRightDownUpLeft: @ 0x08090E7C
 	bx r0
 	.align 2, 0
 _08090E98: .4byte 0x02036FF0
-_08090E9C: .4byte 0x08090EA1
+_08090E9C: .4byte MovementType_WalkSequenceDownRightUpLeft_callback
 	thumb_func_end MovementType_WalkSequenceRightDownUpLeft
 
 	thumb_func_start MovementType_WalkSequenceDownRightUpLeft_callback
@@ -9289,7 +9289,7 @@ MovementType_WalkSequenceLeftUpDownRight: @ 0x08090F08
 	bx r0
 	.align 2, 0
 _08090F24: .4byte 0x02036FF0
-_08090F28: .4byte 0x08090F2D
+_08090F28: .4byte MovementType_WalkSequenceDownUpLeftRight_callback
 	thumb_func_end MovementType_WalkSequenceLeftUpDownRight
 
 	thumb_func_start MovementType_WalkSequenceDownUpLeftRight_callback
@@ -9370,7 +9370,7 @@ MovementType_WalkSequenceUpDownRightLeft: @ 0x08090F94
 	bx r0
 	.align 2, 0
 _08090FB0: .4byte 0x02036FF0
-_08090FB4: .4byte 0x08090FB9
+_08090FB4: .4byte MovementType_WalkSequenceLeftDownRightUp_callback
 	thumb_func_end MovementType_WalkSequenceUpDownRightLeft
 
 	thumb_func_start MovementType_WalkSequenceLeftDownRightUp_callback
@@ -9451,7 +9451,7 @@ MovementType_WalkSequenceRightLeftUpDown: @ 0x08091020
 	bx r0
 	.align 2, 0
 _0809103C: .4byte 0x02036FF0
-_08091040: .4byte 0x08091045
+_08091040: .4byte MovementType_WalkSequenceLeftRightDownUp_callback
 	thumb_func_end MovementType_WalkSequenceRightLeftUpDown
 
 	thumb_func_start MovementType_WalkSequenceLeftRightDownUp_callback
@@ -9532,7 +9532,7 @@ MovementType_WalkSequenceDownRightLeftUp: @ 0x080910AC
 	bx r0
 	.align 2, 0
 _080910C8: .4byte 0x02036FF0
-_080910CC: .4byte 0x080910D1
+_080910CC: .4byte MovementType_WalkSequenceLeftUpDownRight_callback
 	thumb_func_end MovementType_WalkSequenceDownRightLeftUp
 
 	thumb_func_start MovementType_WalkSequenceLeftUpDownRight_callback
@@ -9613,7 +9613,7 @@ MovementType_WalkSequenceRightUpDownLeft: @ 0x08091138
 	bx r0
 	.align 2, 0
 _08091154: .4byte 0x02036FF0
-_08091158: .4byte 0x0809115D
+_08091158: .4byte MovementType_WalkSequenceRightDownLeftUp_callback
 	thumb_func_end MovementType_WalkSequenceRightUpDownLeft
 
 	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_callback
@@ -9694,7 +9694,7 @@ MovementType_WalkSequenceUpDownLeftRight: @ 0x080911C4
 	bx r0
 	.align 2, 0
 _080911E0: .4byte 0x02036FF0
-_080911E4: .4byte 0x080911E9
+_080911E4: .4byte MovementType_WalkSequenceRightLeftDownUp_callback
 	thumb_func_end MovementType_WalkSequenceUpDownLeftRight
 
 	thumb_func_start MovementType_WalkSequenceRightLeftDownUp_callback
@@ -9775,7 +9775,7 @@ MovementType_WalkSequenceLeftRightUpDown: @ 0x08091250
 	bx r0
 	.align 2, 0
 _0809126C: .4byte 0x02036FF0
-_08091270: .4byte 0x08091275
+_08091270: .4byte MovementType_WalkSequenceRightUpDownLeft_callback
 	thumb_func_end MovementType_WalkSequenceLeftRightUpDown
 
 	thumb_func_start MovementType_WalkSequenceRightUpDownLeft_callback
@@ -9856,7 +9856,7 @@ MovementType_WalkSequenceDownLeftRightUp: @ 0x080912DC
 	bx r0
 	.align 2, 0
 _080912F8: .4byte 0x02036FF0
-_080912FC: .4byte 0x08091301
+_080912FC: .4byte MovementType_WalkSequenceUpDownLeftRight_callback
 	thumb_func_end MovementType_WalkSequenceDownLeftRightUp
 
 	thumb_func_start MovementType_WalkSequenceUpDownLeftRight_callback
@@ -9937,7 +9937,7 @@ MovementType_WalkSequenceUpLeftDownRight: @ 0x08091368
 	bx r0
 	.align 2, 0
 _08091384: .4byte 0x02036FF0
-_08091388: .4byte 0x0809138D
+_08091388: .4byte MovementType_WalkSequenceUpLeftDownRight_callback
 	thumb_func_end MovementType_WalkSequenceUpLeftDownRight
 
 	thumb_func_start MovementType_WalkSequenceUpLeftDownRight_callback
@@ -10018,7 +10018,7 @@ MovementType_WalkSequenceDownRightUpLeft: @ 0x080913F4
 	bx r0
 	.align 2, 0
 _08091410: .4byte 0x02036FF0
-_08091414: .4byte 0x08091419
+_08091414: .4byte MovementType_WalkSequenceUpRightDownLeft_callback
 	thumb_func_end MovementType_WalkSequenceDownRightUpLeft
 
 	thumb_func_start MovementType_WalkSequenceUpRightDownLeft_callback
@@ -10099,7 +10099,7 @@ MovementType_WalkSequenceLeftDownRightUp: @ 0x08091480
 	bx r0
 	.align 2, 0
 _0809149C: .4byte 0x02036FF0
-_080914A0: .4byte 0x080914A5
+_080914A0: .4byte MovementType_WalkSlowlyInPlace_callback
 	thumb_func_end MovementType_WalkSequenceLeftDownRightUp
 
 	thumb_func_start MovementType_WalkSlowlyInPlace_callback
@@ -10180,7 +10180,7 @@ MovementType_WalkSequenceRightUpLeftDown: @ 0x0809150C
 	bx r0
 	.align 2, 0
 _08091528: .4byte 0x02036FF0
-_0809152C: .4byte 0x08091531
+_0809152C: .4byte MovementType_WanderLeftAndRight_callback
 	thumb_func_end MovementType_WalkSequenceRightUpLeftDown
 
 	thumb_func_start MovementType_WanderLeftAndRight_callback
@@ -10261,7 +10261,7 @@ MovementType_WalkSequenceUpRightDownLeft: @ 0x08091598
 	bx r0
 	.align 2, 0
 _080915B4: .4byte 0x02036FF0
-_080915B8: .4byte 0x080915BD
+_080915B8: .4byte MovementType_WalkSequenceUpRightDownLeft_Dispatch
 	thumb_func_end MovementType_WalkSequenceUpRightDownLeft
 
 	thumb_func_start MovementType_WalkSequenceUpRightDownLeft_Dispatch
@@ -10342,7 +10342,7 @@ MovementType_WalkSequenceDownLeftUpRight: @ 0x08091624
 	bx r0
 	.align 2, 0
 _08091640: .4byte 0x02036FF0
-_08091644: .4byte 0x08091649
+_08091644: .4byte MovementType_WalkSequenceDownLeftUpRight_Dispatch
 	thumb_func_end MovementType_WalkSequenceDownLeftUpRight
 
 	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_Dispatch
@@ -10419,7 +10419,7 @@ MovementType_WalkSequenceLeftUpRightDown: @ 0x080916B0
 	bx r0
 	.align 2, 0
 _080916CC: .4byte 0x02036FF0
-_080916D0: .4byte 0x080916D5
+_080916D0: .4byte MovementType_WalkSequenceLeftUpRightDown_Dispatch
 	thumb_func_end MovementType_WalkSequenceLeftUpRightDown
 
 	thumb_func_start MovementType_WalkSequenceLeftUpRightDown_Dispatch
@@ -10500,7 +10500,7 @@ MovementType_WalkSequenceRightDownLeftUp: @ 0x0809173C
 	bx r0
 	.align 2, 0
 _08091758: .4byte 0x02036FF0
-_0809175C: .4byte 0x08091761
+_0809175C: .4byte MovementType_WalkSequenceRightDownLeftUp_Dispatch
 	thumb_func_end MovementType_WalkSequenceRightDownLeftUp
 
 	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_Dispatch
@@ -10581,7 +10581,7 @@ MovementType_CopyPlayer: @ 0x080917C8
 	bx r0
 	.align 2, 0
 _080917E4: .4byte 0x02036FF0
-_080917E8: .4byte 0x080917ED
+_080917E8: .4byte MovementType_CopyPlayerDispatch
 	thumb_func_end MovementType_CopyPlayer
 
 	thumb_func_start MovementType_CopyPlayerDispatch
@@ -11377,7 +11377,7 @@ MovementType_CopyPlayerInGrass: @ 0x08091E04
 	bx r0
 	.align 2, 0
 _08091E20: .4byte 0x02036FF0
-_08091E24: .4byte 0x08091E29
+_08091E24: .4byte StartFieldEffectForEventObject
 	thumb_func_end MovementType_CopyPlayerInGrass
 
 	thumb_func_start StartFieldEffectForEventObject
@@ -11451,7 +11451,7 @@ _08091E9C:
 	bx r1
 	.align 2, 0
 _08091EA4: .4byte 0x084E5EB8
-_08091EA8: .4byte 0x080887C9
+_08091EA8: .4byte MetatileBehavior_IsPokeGrass
 	thumb_func_end MovementType_CopyPlayerInGrass_Step1
 
 	thumb_func_start MovementType_TreeDisguise
@@ -11508,7 +11508,7 @@ _08091EF4:
 	.align 2, 0
 _08091F10: .4byte 0x02036FF0
 _08091F14: .4byte 0x020388A8
-_08091F18: .4byte 0x08091F1D
+_08091F18: .4byte MovementType_Disguise_Callback
 	thumb_func_end MovementType_TreeDisguise
 
 	thumb_func_start MovementType_Disguise_Callback
@@ -11574,7 +11574,7 @@ _08091F70:
 	.align 2, 0
 _08091F8C: .4byte 0x02036FF0
 _08091F90: .4byte 0x020388A8
-_08091F94: .4byte 0x08091F1D
+_08091F94: .4byte MovementType_Disguise_Callback
 	thumb_func_end MovementType_MountainDisguise
 
 	thumb_func_start MovementType_Hidden
@@ -11626,7 +11626,7 @@ _08091FD8:
 	bx r0
 	.align 2, 0
 _08091FF4: .4byte 0x02036FF0
-_08091FF8: .4byte 0x08091FFD
+_08091FF8: .4byte MovementType_Hidden_Dispatch
 	thumb_func_end MovementType_Hidden
 
 	thumb_func_start MovementType_Hidden_Dispatch
@@ -11696,7 +11696,7 @@ MovementType_WalkInPlace: @ 0x08092044
 	bx r0
 	.align 2, 0
 _08092060: .4byte 0x02036FF0
-_08092064: .4byte 0x08092069
+_08092064: .4byte MovementType_WalkInPlace_Dispatch
 	thumb_func_end MovementType_WalkInPlace
 
 	thumb_func_start MovementType_WalkInPlace_Dispatch
@@ -11762,7 +11762,7 @@ MovementType_WalkSlowlyInPlace: @ 0x080920B4
 	bx r0
 	.align 2, 0
 _080920D0: .4byte 0x02036FF0
-_080920D4: .4byte 0x080920D9
+_080920D4: .4byte MovementType_WalkSlowlyInPlace_Dispatch
 	thumb_func_end MovementType_WalkSlowlyInPlace
 
 	thumb_func_start MovementType_WalkSlowlyInPlace_Dispatch
@@ -11828,7 +11828,7 @@ MovementType_JogInPlace: @ 0x08092124
 	bx r0
 	.align 2, 0
 _08092140: .4byte 0x02036FF0
-_08092144: .4byte 0x08092149
+_08092144: .4byte MovementType_JogInPlace_Dispatch
 	thumb_func_end MovementType_JogInPlace
 
 	thumb_func_start MovementType_JogInPlace_Dispatch
@@ -11894,7 +11894,7 @@ MovementType_RunInPlace: @ 0x08092194
 	bx r0
 	.align 2, 0
 _080921B0: .4byte 0x02036FF0
-_080921B4: .4byte 0x080921B9
+_080921B4: .4byte MovementType_RunInPlace_Dispatch
 	thumb_func_end MovementType_RunInPlace
 
 	thumb_func_start MovementType_RunInPlace_Dispatch
@@ -11960,7 +11960,7 @@ MovementType_Invisible: @ 0x08092204
 	bx r0
 	.align 2, 0
 _08092220: .4byte 0x02036FF0
-_08092224: .4byte 0x08092229
+_08092224: .4byte MovementType_Invisible_Dispatch
 	thumb_func_end MovementType_Invisible
 
 	thumb_func_start MovementType_Invisible_Dispatch

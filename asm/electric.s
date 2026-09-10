@@ -41,7 +41,7 @@ _0810AA2C:
 	bx r0
 	.align 2, 0
 _0810AA40: .4byte 0x020380BE
-_0810AA44: .4byte 0x0810AA49
+_0810AA44: .4byte AnimLightning_Step
 	thumb_func_end AnimLightning
 
 	thumb_func_start AnimLightning_Step
@@ -95,7 +95,7 @@ _0810AA96:
 	bx r0
 	.align 2, 0
 _0810AAA0: .4byte 0x020380BE
-_0810AAA4: .4byte 0x0810AAA9
+_0810AAA4: .4byte AnimUnusedSpinningFist_Step
 	thumb_func_end AnimUnusedSpinningFist
 
 	thumb_func_start AnimUnusedSpinningFist_Step
@@ -183,8 +183,8 @@ _0810AB28:
 	bx r0
 	.align 2, 0
 _0810AB4C: .4byte 0x020380BE
-_0810AB50: .4byte 0x080A6015
-_0810AB54: .4byte 0x080A5BB5
+_0810AB50: .4byte DestroySpriteAndMatrix
+_0810AB54: .4byte TranslateSpriteInCircleOverDuration
 	thumb_func_end AnimUnusedCirclingShock
 
 	thumb_func_start AnimSparkElectricity
@@ -362,7 +362,7 @@ _0810AC72:
 _0810ACAC: .4byte gSineTable
 _0810ACB0: .4byte 0x020380BE
 _0810ACB4: .4byte 0x02021B3C
-_0810ACB8: .4byte 0x0810EB19
+_0810ACB8: .4byte DestroyAnimSpriteAfterTimer
 	thumb_func_end AnimSparkElectricity
 
 	thumb_func_start AnimZapCannonSpark
@@ -425,7 +425,7 @@ _0810AD30: .4byte 0x020380BE
 _0810AD34: .4byte 0x020380D7
 _0810AD38: .4byte 0x000003FF
 _0810AD3C: .4byte 0xFFFFFC00
-_0810AD40: .4byte 0x0810AD45
+_0810AD40: .4byte AnimZapCannonSpark_Step
 	thumb_func_end AnimZapCannonSpark
 
 	thumb_func_start AnimZapCannonSpark_Step
@@ -585,7 +585,7 @@ _0810AE30:
 	.align 2, 0
 _0810AE6C: .4byte 0x020380D7
 _0810AE70: .4byte 0x020380BE
-_0810AE74: .4byte 0x0810ADBD
+_0810AE74: .4byte AnimThunderboltOrb_Step
 	thumb_func_end AnimThunderboltOrb
 
 	thumb_func_start AnimSparkElectricityFlashing
@@ -680,7 +680,7 @@ _0810AF28: .4byte 0x020380BE
 _0810AF2C: .4byte 0x00007FFF
 _0810AF30: .4byte 0x000003FF
 _0810AF34: .4byte 0xFFFFFC00
-_0810AF38: .4byte 0x0810AF3D
+_0810AF38: .4byte AnimSparkElectricityFlashing_Step
 	thumb_func_end AnimSparkElectricityFlashing
 
 	thumb_func_start AnimSparkElectricityFlashing_Step
@@ -801,8 +801,8 @@ _0810B006:
 	bx r0
 	.align 2, 0
 _0810B020: .4byte 0x020380BE
-_0810B024: .4byte 0x080A5D79
-_0810B028: .4byte 0x080A34C5
+_0810B024: .4byte WaitAnimForDuration
+_0810B028: .4byte DestroyAnimSprite
 	thumb_func_end AnimElectricity
 
 	thumb_func_start AnimTask_ElectricBolt
@@ -845,7 +845,7 @@ AnimTask_ElectricBolt: @ 0x0810B02C
 _0810B074: .4byte 0x020380D7
 _0810B078: .4byte 0x03005B60
 _0810B07C: .4byte 0x020380BE
-_0810B080: .4byte 0x0810B085
+_0810B080: .4byte AnimTask_ElectricBolt_Step
 	thumb_func_end AnimTask_ElectricBolt
 
 	thumb_func_start AnimTask_ElectricBolt_Step
@@ -1164,7 +1164,7 @@ _0810B2EC: .4byte 0x020205AC
 _0810B2F0: .4byte 0x000003FF
 _0810B2F4: .4byte 0xFFFFFC00
 _0810B2F8: .4byte 0x0203809E
-_0810B2FC: .4byte 0x0810B301
+_0810B2FC: .4byte AnimThunderWave_Step
 	thumb_func_end AnimThunderWave
 
 	thumb_func_start AnimThunderWave_Step
@@ -1267,7 +1267,7 @@ _0810B37A:
 	.align 2, 0
 _0810B3BC: .4byte 0x020380D7
 _0810B3C0: .4byte 0x020380BE
-_0810B3C4: .4byte 0x0810B3C9
+_0810B3C4: .4byte AnimTask_ElectricChargingParticles_Step
 	thumb_func_end AnimTask_ElectricChargingParticles
 
 	thumb_func_start AnimTask_ElectricChargingParticles_Step
@@ -1392,8 +1392,8 @@ _0810B4B0: .4byte 0x03005B60
 _0810B4B4: .4byte gElectricChargingParticlesSpriteTemplate
 _0810B4B8: .4byte 0x020205AC
 _0810B4BC: .4byte sElectricChargingParticleCoordOffsets
-_0810B4C0: .4byte 0x0810B511
-_0810B4C4: .4byte 0x080A60A1
+_0810B4C0: .4byte AnimElectricChargingParticles
+_0810B4C4: .4byte RunStoredCallbackWhenAnimEnds
 _0810B4C8:
 	movs r1, #0x16
 	ldrsh r0, [r5, r1]
@@ -1447,7 +1447,7 @@ AnimElectricChargingParticles: @ 0x0810B510
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810B524: .4byte 0x0810B4DD
+_0810B524: .4byte AnimElectricChargingParticles_Step
 	thumb_func_end AnimElectricChargingParticles
 
 	thumb_func_start AnimGrowingChargeOrb
@@ -1489,8 +1489,8 @@ _0810B546:
 	bx r0
 	.align 2, 0
 _0810B574: .4byte 0x020380D7
-_0810B578: .4byte 0x080A6015
-_0810B57C: .4byte 0x080A6085
+_0810B578: .4byte DestroySpriteAndMatrix
+_0810B57C: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimGrowingChargeOrb
 
 	thumb_func_start AnimElectricPuff
@@ -1538,8 +1538,8 @@ _0810B59E:
 	.align 2, 0
 _0810B5D8: .4byte 0x020380D7
 _0810B5DC: .4byte 0x020380BE
-_0810B5E0: .4byte 0x080A34C5
-_0810B5E4: .4byte 0x080A60A1
+_0810B5E0: .4byte DestroyAnimSprite
+_0810B5E4: .4byte RunStoredCallbackWhenAnimEnds
 	thumb_func_end AnimElectricPuff
 
 	thumb_func_start AnimVoltTackleOrbSlide
@@ -1586,7 +1586,7 @@ _0810B636:
 	bx r0
 	.align 2, 0
 _0810B640: .4byte 0x020380D6
-_0810B644: .4byte 0x0810B649
+_0810B644: .4byte AnimVoltTackleOrbSlide_Step
 	thumb_func_end AnimVoltTackleOrbSlide
 
 	thumb_func_start AnimVoltTackleOrbSlide_Step

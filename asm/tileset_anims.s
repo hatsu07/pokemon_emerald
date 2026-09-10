@@ -262,7 +262,7 @@ InitTilesetAnim_General: @ 0x080A03E8
 _080A0400: .4byte 0x03000F36
 _080A0404: .4byte 0x03000F38
 _080A0408: .4byte 0x03000F40
-_080A040C: .4byte 0x080A0439
+_080A040C: .4byte TilesetAnim_General
 	thumb_func_end InitTilesetAnim_General
 
 	thumb_func_start InitTilesetAnim_Building
@@ -283,7 +283,7 @@ InitTilesetAnim_Building: @ 0x080A0410
 _080A0428: .4byte 0x03000F36
 _080A042C: .4byte 0x03000F38
 _080A0430: .4byte 0x03000F40
-_080A0434: .4byte 0x080A047D
+_080A0434: .4byte TilesetAnim_Building
 	thumb_func_end InitTilesetAnim_Building
 
 	thumb_func_start TilesetAnim_General
@@ -464,7 +464,7 @@ _080A0574: .4byte 0x03000F3A
 _080A0578: .4byte 0x03000F3C
 _080A057C: .4byte 0x03000F38
 _080A0580: .4byte 0x03000F44
-_080A0584: .4byte 0x080A0905
+_080A0584: .4byte TilesetAnim_Rustboro
 	thumb_func_end InitTilesetAnim_BattleFrontierOutsideEast
 
 	thumb_func_start InitTilesetAnim_BattleFrontierOutsideWest
@@ -485,7 +485,7 @@ _080A05A0: .4byte 0x03000F3A
 _080A05A4: .4byte 0x03000F3C
 _080A05A8: .4byte 0x03000F38
 _080A05AC: .4byte 0x03000F44
-_080A05B0: .4byte 0x080A0981
+_080A05B0: .4byte TilesetAnim_Dewford
 	thumb_func_end InitTilesetAnim_BattleFrontierOutsideWest
 
 	thumb_func_start InitTilesetAnim_BattlePyramid
@@ -506,7 +506,7 @@ _080A05CC: .4byte 0x03000F3A
 _080A05D0: .4byte 0x03000F3C
 _080A05D4: .4byte 0x03000F38
 _080A05D8: .4byte 0x03000F44
-_080A05DC: .4byte 0x080A0999
+_080A05DC: .4byte TilesetAnim_Slateport
 	thumb_func_end InitTilesetAnim_BattlePyramid
 
 	thumb_func_start InitTilesetAnim_Mauville
@@ -529,7 +529,7 @@ _080A05FC: .4byte 0x03000F36
 _080A0600: .4byte 0x03000F3C
 _080A0604: .4byte 0x03000F38
 _080A0608: .4byte 0x03000F44
-_080A060C: .4byte 0x080A09B1
+_080A060C: .4byte TilesetAnim_Mauville
 	thumb_func_end InitTilesetAnim_Mauville
 
 	thumb_func_start InitTilesetAnim_BikeShop
@@ -550,7 +550,7 @@ _080A0628: .4byte 0x03000F3A
 _080A062C: .4byte 0x03000F3C
 _080A0630: .4byte 0x03000F38
 _080A0634: .4byte 0x03000F44
-_080A0638: .4byte 0x080A0A25
+_080A0638: .4byte TilesetAnim_Lavaridge
 	thumb_func_end InitTilesetAnim_BikeShop
 
 	thumb_func_start InitTilesetAnim_Fortree
@@ -651,7 +651,7 @@ _080A06F4: .4byte 0x03000F3A
 _080A06F8: .4byte 0x03000F3C
 _080A06FC: .4byte 0x03000F38
 _080A0700: .4byte 0x03000F44
-_080A0704: .4byte 0x080A0A51
+_080A0704: .4byte TilesetAnim_EverGrande
 	thumb_func_end InitTilesetAnim_Cave
 
 	thumb_func_start InitTilesetAnim_Pacifidlog
@@ -674,7 +674,7 @@ _080A0724: .4byte 0x03000F36
 _080A0728: .4byte 0x03000F3C
 _080A072C: .4byte 0x03000F38
 _080A0730: .4byte 0x03000F44
-_080A0734: .4byte 0x080A0AC5
+_080A0734: .4byte TilesetAnim_Pacifidlog
 	thumb_func_end InitTilesetAnim_Pacifidlog
 
 	thumb_func_start InitTilesetAnim_Dewford
@@ -695,7 +695,7 @@ _080A0750: .4byte 0x03000F3A
 _080A0754: .4byte 0x03000F3C
 _080A0758: .4byte 0x03000F38
 _080A075C: .4byte 0x03000F44
-_080A0760: .4byte 0x080A0AF5
+_080A0760: .4byte TilesetAnim_Sootopolis
 	thumb_func_end InitTilesetAnim_Dewford
 
 	thumb_func_start InitTilesetAnim_EverGrande
@@ -716,7 +716,7 @@ _080A077C: .4byte 0x03000F3A
 _080A0780: .4byte 0x03000F3C
 _080A0784: .4byte 0x03000F38
 _080A0788: .4byte 0x03000F44
-_080A078C: .4byte 0x080A0B45
+_080A078C: .4byte TilesetAnim_BattleFrontierOutsideWest
 	thumb_func_end InitTilesetAnim_EverGrande
 
 	thumb_func_start InitTilesetAnim_Lavaridge
@@ -737,7 +737,7 @@ _080A07A8: .4byte 0x03000F3A
 _080A07AC: .4byte 0x03000F3C
 _080A07B0: .4byte 0x03000F38
 _080A07B4: .4byte 0x03000F44
-_080A07B8: .4byte 0x080A0B5D
+_080A07B8: .4byte TilesetAnim_BattleFrontierOutsideEast
 	thumb_func_end InitTilesetAnim_Lavaridge
 
 	thumb_func_start InitTilesetAnim_EliteFour
@@ -756,7 +756,7 @@ InitTilesetAnim_EliteFour: @ 0x080A07BC
 _080A07D0: .4byte 0x03000F3A
 _080A07D4: .4byte 0x03000F3C
 _080A07D8: .4byte 0x03000F44
-_080A07DC: .4byte 0x080A0B0D
+_080A07DC: .4byte TilesetAnim_Underwater
 	thumb_func_end InitTilesetAnim_EliteFour
 
 	thumb_func_start InitTilesetAnim_SootopolisGym
@@ -775,7 +775,7 @@ InitTilesetAnim_SootopolisGym: @ 0x080A07E0
 _080A07F4: .4byte 0x03000F3A
 _080A07F8: .4byte 0x03000F3C
 _080A07FC: .4byte 0x03000F44
-_080A0800: .4byte 0x080A0EA1
+_080A0800: .4byte TilesetAnim_SootopolisGym
 	thumb_func_end InitTilesetAnim_SootopolisGym
 
 	thumb_func_start InitTilesetAnim_MauvilleGym
@@ -796,7 +796,7 @@ _080A081C: .4byte 0x03000F3A
 _080A0820: .4byte 0x03000F3C
 _080A0824: .4byte 0x03000F38
 _080A0828: .4byte 0x03000F44
-_080A082C: .4byte 0x080A0B29
+_080A082C: .4byte TilesetAnim_Cave
 	thumb_func_end InitTilesetAnim_MauvilleGym
 
 	thumb_func_start InitTilesetAnim_Underwater
@@ -815,7 +815,7 @@ InitTilesetAnim_Underwater: @ 0x080A0830
 _080A0844: .4byte 0x03000F3A
 _080A0848: .4byte 0x03000F3C
 _080A084C: .4byte 0x03000F44
-_080A0850: .4byte 0x080A0EB9
+_080A0850: .4byte TilesetAnim_EliteFour
 	thumb_func_end InitTilesetAnim_Underwater
 
 	thumb_func_start InitTilesetAnim_Rustboro
@@ -836,7 +836,7 @@ _080A086C: .4byte 0x03000F3A
 _080A0870: .4byte 0x03000F3C
 _080A0874: .4byte 0x03000F38
 _080A0878: .4byte 0x03000F44
-_080A087C: .4byte 0x080A0E89
+_080A087C: .4byte TilesetAnim_MauvilleGym
 	thumb_func_end InitTilesetAnim_Rustboro
 
 	thumb_func_start InitTilesetAnim_Slateport
@@ -857,7 +857,7 @@ _080A0898: .4byte 0x03000F3A
 _080A089C: .4byte 0x03000F3C
 _080A08A0: .4byte 0x03000F38
 _080A08A4: .4byte 0x03000F44
-_080A08A8: .4byte 0x080A0EE5
+_080A08A8: .4byte TilesetAnim_BikeShop
 	thumb_func_end InitTilesetAnim_Slateport
 
 	thumb_func_start InitTilesetAnim_Sootopolis
@@ -878,7 +878,7 @@ _080A08C4: .4byte 0x03000F3A
 _080A08C8: .4byte 0x03000F3C
 _080A08CC: .4byte 0x03000F38
 _080A08D0: .4byte 0x03000F44
-_080A08D4: .4byte 0x080A0EFD
+_080A08D4: .4byte TilesetAnim_BattlePyramid
 	thumb_func_end InitTilesetAnim_Sootopolis
 
 	thumb_func_start InitTilesetAnim_BattleDome
@@ -899,7 +899,7 @@ _080A08F0: .4byte 0x03000F3A
 _080A08F4: .4byte 0x03000F3C
 _080A08F8: .4byte 0x03000F38
 _080A08FC: .4byte 0x03000F44
-_080A0900: .4byte 0x080A0F21
+_080A0900: .4byte TilesetAnim_BattleDome
 	thumb_func_end InitTilesetAnim_BattleDome
 
 	thumb_func_start TilesetAnim_Rustboro
@@ -2044,9 +2044,9 @@ _080A112A:
 _080A1130: .4byte gTilesetAnims_BattleDomeFloorLightPals
 _080A1134: .4byte 0x020374B4
 _080A1138: .4byte 0x02037C74
-_080A113C: .4byte 0x08149EBD
+_080A113C: .4byte Phase2Task_Magma
 _080A1140: .4byte 0x03000F44
-_080A1144: .4byte 0x080A0F39
+_080A1144: .4byte TilesetAnim_BattleDome2
 _080A1148: .4byte 0x03000F3C
 	thumb_func_end BlendAnimPalette_BattleDome_FloorLights
 
@@ -2096,7 +2096,7 @@ _080A119E:
 	.align 2, 0
 _080A11A4: .4byte gTilesetAnims_BattleDomeFloorLightPals
 _080A11A8: .4byte 0x020374B4
-_080A11AC: .4byte 0x08149EBD
+_080A11AC: .4byte Phase2Task_Magma
 _080A11B0: .4byte 0x02037C74
 _080A11B4: .4byte 0x03000F3C
 _080A11B8: .4byte 0x03000F44

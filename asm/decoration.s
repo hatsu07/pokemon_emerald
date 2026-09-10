@@ -204,7 +204,7 @@ _08126AE0: .4byte 0x03005AEC
 _08126AE4: .4byte 0x00001AAE
 _08126AE8: .4byte 0x00001ABE
 _08126AEC: .4byte 0x03005B60
-_08126AF0: .4byte 0x08126B49
+_08126AF0: .4byte HandleDecorationActionsMenuInput
 	thumb_func_end DoSecretBaseDecorationMenu
 
 	thumb_func_start DoPlayerRoomDecorationMenu
@@ -243,7 +243,7 @@ _08126B34: .4byte 0x03005AEC
 _08126B38: .4byte 0x0000271C
 _08126B3C: .4byte 0x00002728
 _08126B40: .4byte 0x03005B60
-_08126B44: .4byte 0x08126B49
+_08126B44: .4byte HandleDecorationActionsMenuInput
 	thumb_func_end DoPlayerRoomDecorationMenu
 
 	thumb_func_start HandleDecorationActionsMenuInput
@@ -365,7 +365,7 @@ DecorationMenuAction_Decorate: @ 0x08126C10
 	.align 2, 0
 _08126C38: .4byte 0x02021C7C
 _08126C3C: .4byte gText_NoDecorations
-_08126C40: .4byte 0x08126D6D
+_08126C40: .4byte ReturnToDecorationActionsAfterInvalidSelection
 _08126C44:
 	ldr r1, _08126C64
 	lsls r0, r5, #2
@@ -410,7 +410,7 @@ DecorationMenuAction_PutAway: @ 0x08126C6C
 	.align 2, 0
 _08126C94: .4byte 0x02021C7C
 _08126C98: .4byte gText_NoDecorationsInUse
-_08126C9C: .4byte 0x08126D6D
+_08126C9C: .4byte ReturnToDecorationActionsAfterInvalidSelection
 _08126CA0:
 	movs r0, #0
 	bl RemoveDecorationWindow
@@ -435,7 +435,7 @@ _08126CC8:
 	bx r0
 	.align 2, 0
 _08126CD0: .4byte 0x03005B60
-_08126CD4: .4byte 0x08129AAD
+_08126CD4: .4byte Task_ContinuePuttingAwayDecorations
 	thumb_func_end DecorationMenuAction_PutAway
 
 	thumb_func_start DecorationMenuAction_Toss
@@ -459,7 +459,7 @@ DecorationMenuAction_Toss: @ 0x08126CD8
 	.align 2, 0
 _08126D00: .4byte 0x02021C7C
 _08126D04: .4byte gText_NoDecorations
-_08126D08: .4byte 0x08126D6D
+_08126D08: .4byte ReturnToDecorationActionsAfterInvalidSelection
 _08126D0C:
 	ldr r1, _08126D2C
 	lsls r0, r5, #2
@@ -529,7 +529,7 @@ ReturnToDecorationActionsAfterInvalidSelection: @ 0x08126D6C
 	bx r0
 	.align 2, 0
 _08126D8C: .4byte 0x03005B60
-_08126D90: .4byte 0x08126B49
+_08126D90: .4byte HandleDecorationActionsMenuInput
 	thumb_func_end ReturnToDecorationActionsAfterInvalidSelection
 
 	thumb_func_start SecretBasePC_PrepMenuForSelectingStoredDecors
@@ -596,7 +596,7 @@ InitDecorationCategoriesWindow: @ 0x08126DC4
 	.align 2, 0
 _08126E10: .4byte 0x02039E3F
 _08126E14: .4byte 0x03005B60
-_08126E18: .4byte 0x08127041
+_08126E18: .4byte HandleDecorationCategoriesMenuInput
 	thumb_func_end InitDecorationCategoriesWindow
 
 	thumb_func_start InitDecorationCategoriesMenuInExistingWindow
@@ -639,7 +639,7 @@ InitDecorationCategoriesMenuInExistingWindow: @ 0x08126E1C
 _08126E68: .4byte 0x02039E54
 _08126E6C: .4byte 0x02039E3F
 _08126E70: .4byte 0x03005B60
-_08126E74: .4byte 0x08127041
+_08126E74: .4byte HandleDecorationCategoriesMenuInput
 	thumb_func_end InitDecorationCategoriesMenuInExistingWindow
 
 	thumb_func_start PrintDecorationCategoryMenuItems
@@ -959,7 +959,7 @@ _081270F8: .4byte 0x0203B90C
 _081270FC: .4byte 0x02039E3C
 _08127100: .4byte 0x02039E3A
 _08127104: .4byte 0x03005B60
-_08127108: .4byte 0x081275CD
+_08127108: .4byte ShowDecorationItemsWindow
 _0812710C:
 	movs r0, #1
 	bl RemoveDecorationWindow
@@ -978,7 +978,7 @@ _08127126:
 	.align 2, 0
 _0812712C: .4byte 0x02021C7C
 _08127130: .4byte gText_NoDecorations
-_08127134: .4byte 0x08127139
+_08127134: .4byte ReturnToDecorationCategoriesAfterInvalidSelection
 	thumb_func_end SelectDecorationCategory
 
 	thumb_func_start ReturnToDecorationCategoriesAfterInvalidSelection
@@ -1050,7 +1050,7 @@ ReturnToActionsMenuFromCategories: @ 0x08127184
 	bx r0
 	.align 2, 0
 _081271B8: .4byte 0x03005B60
-_081271BC: .4byte 0x08126B49
+_081271BC: .4byte HandleDecorationActionsMenuInput
 	thumb_func_end ReturnToActionsMenuFromCategories
 
 	thumb_func_start ShowDecorationCategoriesWindow
@@ -1592,7 +1592,7 @@ ShowDecorationItemsWindow: @ 0x081275CC
 	bx r0
 	.align 2, 0
 _081275F0: .4byte 0x03005B60
-_081275F4: .4byte 0x081275F9
+_081275F4: .4byte HandleDecorationItemsMenuInput
 	thumb_func_end ShowDecorationItemsWindow
 
 	thumb_func_start HandleDecorationItemsMenuInput
@@ -2132,7 +2132,7 @@ DontTossDecoration: @ 0x081279E0
 	bx r0
 	.align 2, 0
 _08127A04: .4byte 0x03005B60
-_08127A08: .4byte 0x081279C5
+_08127A08: .4byte Task_ShowDecorationItemsWindow
 	thumb_func_end DontTossDecoration
 
 	thumb_func_start ReturnToDecorationItemsAfterInvalidSelection
@@ -2840,7 +2840,7 @@ _08127F6C: .4byte 0x02039E48
 _08127F70: .4byte 0x02039E3F
 _08127F74: .4byte 0x02021C7C
 _08127F78: .4byte gText_CantPlaceInRoom
-_08127F7C: .4byte 0x08127A0D
+_08127F7C: .4byte ReturnToDecorationItemsAfterInvalidSelection
 _08127F80:
 	bl IsSelectedDecorInThePC
 	lsls r0, r0, #0x18
@@ -2867,7 +2867,7 @@ _08127F80:
 	b _08128020
 	.align 2, 0
 _08127FB4: .4byte 0x03005B60
-_08127FB8: .4byte 0x08128035
+_08127FB8: .4byte Task_PlaceDecoration
 _08127FBC:
 	ldr r0, _08127FDC
 	ldr r4, _08127FE0
@@ -2900,7 +2900,7 @@ _08127FF4:
 	.align 2, 0
 _08128000: .4byte 0x02021C7C
 _08128004: .4byte gText_NoMoreDecorations2
-_08128008: .4byte 0x08127A0D
+_08128008: .4byte ReturnToDecorationItemsAfterInvalidSelection
 _0812800C:
 	ldr r4, _08128028
 	ldr r1, _0812802C
@@ -2917,7 +2917,7 @@ _08128020:
 	.align 2, 0
 _08128028: .4byte 0x02021C7C
 _0812802C: .4byte gText_InUseAlready
-_08128030: .4byte 0x08127A0D
+_08128030: .4byte ReturnToDecorationItemsAfterInvalidSelection
 	thumb_func_end DecorationItemsMenuAction_AttemptPlace
 
 	thumb_func_start Task_PlaceDecoration
@@ -3075,7 +3075,7 @@ ConfigureCameraObjectForPlacingDecoration: @ 0x081280EC
 _08128168: .4byte 0x0203A704
 _0812816C: .4byte 0x020205AC
 _08128170: .4byte 0x03005B30
-_08128174: .4byte 0x081292B1
+_08128174: .4byte InitializePuttingAwayCursorSprite
 _08128178: .4byte gDecorationData_08582134
 	thumb_func_end ConfigureCameraObjectForPlacingDecoration
 
@@ -3432,7 +3432,7 @@ _08128448: .4byte 0x0203A704
 _0812844C: .4byte 0x0203A705
 _08128450: .4byte 0x02021C7C
 _08128454: .4byte gText_CancelDecorating
-_08128458: .4byte 0x08128B61
+_08128458: .4byte CancelDecoratingPrompt
 	thumb_func_end AttemptCancelPlaceDecoration
 
 	thumb_func_start IsSecretBaseTrainerSpot
@@ -4111,7 +4111,7 @@ _0812896C: .4byte 0x02039E18
 _08128970: .4byte gDecorations
 _08128974: .4byte 0x02021C7C
 _08128978: .4byte gText_PlaceItHere
-_0812897C: .4byte 0x081289AD
+_0812897C: .4byte PlaceDecorationPrompt
 _08128980:
 	movs r0, #0x20
 	bl PlaySE
@@ -4130,7 +4130,7 @@ _0812899A:
 	.align 2, 0
 _081289A0: .4byte 0x02021C7C
 _081289A4: .4byte gText_CantBePlacedHere
-_081289A8: .4byte 0x08129001
+_081289A8: .4byte CantPlaceDecorationPrompt
 	thumb_func_end AttemptPlaceDecoration_
 
 	thumb_func_start PlaceDecorationPrompt
@@ -4406,7 +4406,7 @@ CancelDecorating_: @ 0x08128B9C
 	bx r0
 	.align 2, 0
 _08128BC4: .4byte 0x03005B60
-_08128BC8: .4byte 0x08128BCD
+_08128BC8: .4byte c1_overworld_prev_quest
 	thumb_func_end CancelDecorating_
 
 	thumb_func_start c1_overworld_prev_quest
@@ -4461,8 +4461,8 @@ _08128C2C:
 	.align 2, 0
 _08128C34: .4byte 0x00000BE5
 _08128C38: .4byte 0x03005B0C
-_08128C3C: .4byte 0x08128CB5
-_08128C40: .4byte 0x08085A31
+_08128C3C: .4byte FieldCB_InitDecorationItemsWindow
+_08128C40: .4byte CB2_ReturnToField
 	thumb_func_end c1_overworld_prev_quest
 
 	thumb_func_start Task_InitDecorationItemsWindow
@@ -4524,7 +4524,7 @@ _08128CAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128CB0: .4byte 0x081275F9
+_08128CB0: .4byte HandleDecorationItemsMenuInput
 	thumb_func_end Task_InitDecorationItemsWindow
 
 	thumb_func_start FieldCB_InitDecorationItemsWindow
@@ -4551,7 +4551,7 @@ FieldCB_InitDecorationItemsWindow: @ 0x08128CB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128CE8: .4byte 0x08128C45
+_08128CE8: .4byte Task_InitDecorationItemsWindow
 _08128CEC: .4byte 0x03005B60
 	thumb_func_end FieldCB_InitDecorationItemsWindow
 
@@ -4966,7 +4966,7 @@ ContinueDecorating: @ 0x08128FB8
 _08128FF0: .4byte 0x020205AC
 _08128FF4: .4byte 0x0203A704
 _08128FF8: .4byte 0x03005B60
-_08128FFC: .4byte 0x08128DF9
+_08128FFC: .4byte Task_SelectLocation
 	thumb_func_end ContinueDecorating
 
 	thumb_func_start CantPlaceDecorationPrompt
@@ -5358,7 +5358,7 @@ InitializePuttingAwayCursorSprite: @ 0x081292B0
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
-_081292C4: .4byte 0x081292C9
+_081292C4: .4byte InitializePuttingAwayCursorSprite2
 	thumb_func_end InitializePuttingAwayCursorSprite
 
 	thumb_func_start InitializePuttingAwayCursorSprite2
@@ -6226,7 +6226,7 @@ _08129984:
 	.align 2, 0
 _0812998C: .4byte 0x02021C7C
 _08129990: .4byte gText_DecorationReturnedToPC
-_08129994: .4byte 0x08129D55
+_08129994: .4byte ContinuePuttingAwayDecorationsPrompt
 _08129998: .4byte 0x02036FB8
 	thumb_func_end Task_PutAwayDecoration
 
@@ -6494,10 +6494,10 @@ ContinuePuttingAwayDecorations: @ 0x08129B24
 	.align 2, 0
 _08129BA4: .4byte 0x020205AC
 _08129BA8: .4byte 0x0203A704
-_08129BAC: .4byte 0x0812A379
+_08129BAC: .4byte InitializeCameraSprite1
 _08129BB0: .4byte 0x0203A705
 _08129BB4: .4byte 0x03005B60
-_08129BB8: .4byte 0x08128DF9
+_08129BB8: .4byte Task_SelectLocation
 	thumb_func_end ContinuePuttingAwayDecorations
 
 	thumb_func_start AttemptPutAwayDecoration
@@ -6576,7 +6576,7 @@ _08129C50: .4byte 0x0203A704
 _08129C54: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129C58: .4byte 0x02021C7C
 _08129C5C: .4byte gText_StopPuttingAwayDecorations
-_08129C60: .4byte 0x0812A1FD
+_08129C60: .4byte StopPuttingAwayDecorationsPrompt
 	thumb_func_end AttemptCancelPutAwayDecoration
 
 	thumb_func_start AttemptPutAwayDecoration_
@@ -6600,7 +6600,7 @@ AttemptPutAwayDecoration_: @ 0x08129C64
 _08129C88: .4byte 0x0203A790
 _08129C8C: .4byte 0x02021C7C
 _08129C90: .4byte gText_ReturnDecorationToPC
-_08129C94: .4byte 0x0812A1AD
+_08129C94: .4byte ReturnDecorationPrompt
 _08129C98:
 	lsls r1, r5, #2
 	adds r1, r1, r5
@@ -6665,7 +6665,7 @@ _08129D18: .4byte 0x0203A704
 _08129D1C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129D20: .4byte 0x02021C7C
 _08129D24: .4byte gText_StopPuttingAwayDecorations
-_08129D28: .4byte 0x0812A1FD
+_08129D28: .4byte StopPuttingAwayDecorationsPrompt
 _08129D2C:
 	ldr r4, _08129D48
 	ldr r1, _08129D4C
@@ -6682,7 +6682,7 @@ _08129D40:
 	.align 2, 0
 _08129D48: .4byte 0x02021C7C
 _08129D4C: .4byte gText_NoDecorationHere
-_08129D50: .4byte 0x08129D55
+_08129D50: .4byte ContinuePuttingAwayDecorationsPrompt
 	thumb_func_end AttemptPutAwayDecoration_
 
 	thumb_func_start ContinuePuttingAwayDecorationsPrompt
@@ -7304,7 +7304,7 @@ PutAwayDecoration: @ 0x0812A1CC
 	bx r0
 	.align 2, 0
 _0812A1F4: .4byte 0x03005B60
-_0812A1F8: .4byte 0x081298DD
+_0812A1F8: .4byte Task_PutAwayDecoration
 	thumb_func_end PutAwayDecoration
 
 	thumb_func_start StopPuttingAwayDecorationsPrompt
@@ -7363,7 +7363,7 @@ StopPuttingAwayDecorations_: @ 0x0812A238
 	bx r0
 	.align 2, 0
 _0812A260: .4byte 0x03005B60
-_0812A264: .4byte 0x0812A269
+_0812A264: .4byte Task_StopPuttingAwayDecorations
 	thumb_func_end StopPuttingAwayDecorations_
 
 	thumb_func_start Task_StopPuttingAwayDecorations
@@ -7414,8 +7414,8 @@ _0812A2BE:
 	bx r0
 	.align 2, 0
 _0812A2C4: .4byte 0x03005B0C
-_0812A2C8: .4byte 0x0812A341
-_0812A2CC: .4byte 0x08085A31
+_0812A2C8: .4byte FieldCB_StopPuttingAwayDecorations
+_0812A2CC: .4byte CB2_ReturnToField
 	thumb_func_end Task_StopPuttingAwayDecorations
 
 	thumb_func_start Task_ReinitializeDecorationMenuHandler
@@ -7477,7 +7477,7 @@ _0812A336:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A33C: .4byte 0x08126B49
+_0812A33C: .4byte HandleDecorationActionsMenuInput
 	thumb_func_end Task_ReinitializeDecorationMenuHandler
 
 	thumb_func_start FieldCB_StopPuttingAwayDecorations
@@ -7503,7 +7503,7 @@ FieldCB_StopPuttingAwayDecorations: @ 0x0812A340
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A370: .4byte 0x0812A2D1
+_0812A370: .4byte Task_ReinitializeDecorationMenuHandler
 _0812A374: .4byte 0x03005B60
 	thumb_func_end FieldCB_StopPuttingAwayDecorations
 
@@ -7609,7 +7609,7 @@ _0812A42C: .4byte 0x02039E18
 _0812A430: .4byte 0x08580CD1
 _0812A434: .4byte 0x02021C7C
 _0812A438: .4byte gText_DecorationWillBeDiscarded
-_0812A43C: .4byte 0x0812A469
+_0812A43C: .4byte TossDecorationPrompt
 _0812A440:
 	ldr r4, _0812A45C
 	ldr r1, _0812A460
@@ -7626,7 +7626,7 @@ _0812A454:
 	.align 2, 0
 _0812A45C: .4byte 0x02021C7C
 _0812A460: .4byte gText_CantThrowAwayInUse
-_0812A464: .4byte 0x08127A0D
+_0812A464: .4byte ReturnToDecorationItemsAfterInvalidSelection
 	thumb_func_end DecorationItemsMenuAction_AttemptToss
 
 	thumb_func_start TossDecorationPrompt
@@ -7686,6 +7686,6 @@ _0812A4D8: .4byte 0x02039E3F
 _0812A4DC: .4byte 0x02039E1D
 _0812A4E0: .4byte 0x02021C7C
 _0812A4E4: .4byte gText_DecorationThrownAway
-_0812A4E8: .4byte 0x08127A0D
+_0812A4E8: .4byte ReturnToDecorationItemsAfterInvalidSelection
 	thumb_func_end TossDecoration
 

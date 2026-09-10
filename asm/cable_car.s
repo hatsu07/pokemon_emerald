@@ -24,7 +24,7 @@ _0814FC6A:
 	bx r0
 	.align 2, 0
 _0814FC70: .4byte 0x02037C74
-_0814FC74: .4byte 0x0814FCA5
+_0814FC74: .4byte CableCarMainCallback_Setup
 	thumb_func_end CableCarTask1
 
 	thumb_func_start CableCar
@@ -46,7 +46,7 @@ CableCar: @ 0x0814FC78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814FCA0: .4byte 0x0814FC4D
+_0814FCA0: .4byte CableCarTask1
 	thumb_func_end CableCar
 
 	thumb_func_start CableCarMainCallback_Setup
@@ -642,11 +642,11 @@ _081501A0: .4byte 0x03002360
 	.align 2, 0
 _081501D8: .4byte 0x04000208
 _081501DC: .4byte 0x04000200
-_081501E0: .4byte 0x081507DD
-_081501E4: .4byte 0x08150219
-_081501E8: .4byte 0x081503C1
+_081501E0: .4byte CableCarVblankCallback
+_081501E4: .4byte CableCarMainCallback_Run
+_081501E8: .4byte Task_CableCar
 _081501EC: .4byte 0x02037280
-_081501F0: .4byte 0x0815052D
+_081501F0: .4byte Task_AnimateBgGoingUp
 _081501F4:
 	ldr r0, _08150210
 _081501F6:
@@ -665,7 +665,7 @@ _08150202:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08150210: .4byte 0x08150641
+_08150210: .4byte Task_AnimateBgGoingDown
 _08150214: .4byte 0x0203A878
 	thumb_func_end CableCarMainCallback_Setup
 
@@ -852,7 +852,7 @@ _081503AC: .4byte 0x000040FC
 _081503B0: .4byte 0x040000D4
 _081503B4: .4byte 0x81000800
 _081503B8: .4byte 0x03005B0C
-_081503BC: .4byte 0x08085935
+_081503BC: .4byte CB2_LoadMap
 	thumb_func_end CleanupCableCar
 
 	thumb_func_start Task_CableCar
@@ -1044,7 +1044,7 @@ _0815051E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08150528: .4byte 0x08150235
+_08150528: .4byte CleanupCableCar
 	thumb_func_end Task_CableCar
 
 	thumb_func_start Task_AnimateBgGoingUp
@@ -2149,7 +2149,7 @@ _08150E24: .4byte gCableCarData_085AC9FA
 _08150E28: .4byte 0x085ACA00
 _08150E2C: .4byte 0x02037280
 _08150E30: .4byte 0x03005AF0
-_08150E34: .4byte 0x08150925
+_08150E34: .4byte SpriteCB_Player
 _08150E38: .4byte 0x020205AC
 _08150E3C: .4byte gCableCarData_085AC9A4
 _08150E40: .4byte 0x0203A878
@@ -2361,7 +2361,7 @@ _08150F1A:
 _08150FE4: .4byte 0x0203A878
 _08150FE8: .4byte 0x000040FC
 _08150FEC: .4byte 0x03005AF0
-_08150FF0: .4byte 0x08150925
+_08150FF0: .4byte SpriteCB_Player
 _08150FF4: .4byte 0x020205AC
 _08150FF8: .4byte gCableCarData_085AC9A4
 _08150FFC: .4byte 0x00000109

@@ -697,10 +697,10 @@ _080D7482:
 _080D7488: .4byte 0x02022ACC
 _080D748C: .4byte 0x02022ACE
 _080D7490: .4byte 0x02037C74
-_080D7494: .4byte 0x080D7AA9
-_080D7498: .4byte 0x080D74A9
+_080D7494: .4byte vblank_cb_battle
+_080D7498: .4byte Task_StartContestWaitFade
 _080D749C: .4byte 0x02039BD4
-_080D74A0: .4byte 0x080D7A69
+_080D74A0: .4byte CB2_ContestMain
 _080D74A4: .4byte 0x02039BCA
 	thumb_func_end CB2_StartContest
 
@@ -731,7 +731,7 @@ _080D74CE:
 	.align 2, 0
 _080D74D4: .4byte 0x02037C74
 _080D74D8: .4byte 0x03005B60
-_080D74DC: .4byte 0x080D74E1
+_080D74DC: .4byte Task_TryStartLinkContest
 	thumb_func_end Task_StartContestWaitFade
 
 	thumb_func_start Task_TryStartLinkContest
@@ -837,9 +837,9 @@ _080D758E:
 	.align 2, 0
 _080D75A8: .4byte 0x02037C74
 _080D75AC: .4byte 0x02039BCA
-_080D75B0: .4byte 0x080D75D9
+_080D75B0: .4byte Task_CommunicateMonIdxs
 _080D75B4: .4byte 0x03005B60
-_080D75B8: .4byte 0x080D6E95
+_080D75B8: .4byte TaskDummy1
 _080D75BC:
 	ldr r0, _080D75D0
 	lsls r1, r5, #2
@@ -854,7 +854,7 @@ _080D75CA:
 	bx r0
 	.align 2, 0
 _080D75D0: .4byte 0x03005B60
-_080D75D4: .4byte 0x080D78F5
+_080D75D4: .4byte Task_WaitToRaiseCurtainAtStart
 	thumb_func_end Task_TryStartLinkContest
 
 	thumb_func_start Task_CommunicateMonIdxs
@@ -868,8 +868,8 @@ Task_CommunicateMonIdxs: @ 0x080D75D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D75EC: .4byte 0x080FD1ED
-_080D75F0: .4byte 0x080D75F5
+_080D75EC: .4byte Task_LinkContest_CommunicateMonIdxs
+_080D75F0: .4byte Task_EndCommunicateMonIdxs
 	thumb_func_end Task_CommunicateMonIdxs
 
 	thumb_func_start Task_EndCommunicateMonIdxs
@@ -888,7 +888,7 @@ Task_EndCommunicateMonIdxs: @ 0x080D75F4
 	bx lr
 	.align 2, 0
 _080D760C: .4byte 0x03005B60
-_080D7610: .4byte 0x080D7615
+_080D7610: .4byte Task_ReadyStartLinkContest
 	thumb_func_end Task_EndCommunicateMonIdxs
 
 	thumb_func_start Task_ReadyStartLinkContest
@@ -931,7 +931,7 @@ _080D7656:
 	.align 2, 0
 _080D765C: .4byte 0x03005B60
 _080D7660: .4byte 0x02039BD4
-_080D7664: .4byte 0x080D78F5
+_080D7664: .4byte Task_WaitToRaiseCurtainAtStart
 _080D7668: .4byte 0x03005AE0
 _080D766C: .4byte 0x03005E18
 	thumb_func_end Task_ReadyStartLinkContest
@@ -1243,7 +1243,7 @@ _080D7924:
 	.align 2, 0
 _080D7928: .4byte 0x02037C74
 _080D792C: .4byte 0x03005B60
-_080D7930: .4byte 0x080D7935
+_080D7930: .4byte Task_RaiseCurtainAtStart
 	thumb_func_end Task_WaitToRaiseCurtainAtStart
 
 	thumb_func_start Task_RaiseCurtainAtStart
@@ -1392,7 +1392,7 @@ _080D7A58:
 	bx r0
 	.align 2, 0
 _080D7A60: .4byte 0x02039BD4
-_080D7A64: .4byte 0x080D7B69
+_080D7A64: .4byte Task_DisplayAppealNumberText
 	thumb_func_end Task_RaiseCurtainAtStart
 
 	thumb_func_start CB2_ContestMain
@@ -1597,7 +1597,7 @@ _080D7C46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D7C4C: .4byte 0x080D7C51
+_080D7C4C: .4byte Task_TryShowMoveSelectScreen
 	thumb_func_end Task_DisplayAppealNumberText
 
 	thumb_func_start Task_TryShowMoveSelectScreen
@@ -1636,7 +1636,7 @@ _080D7C68:
 _080D7C90: .4byte 0x03002360
 _080D7C94: .4byte 0x02039BC5
 _080D7C98: .4byte 0x03005B60
-_080D7C9C: .4byte 0x080D7CBD
+_080D7C9C: .4byte Task_ShowMoveSelectScreen
 _080D7CA0:
 	ldr r0, _080D7CB4
 	lsls r1, r5, #2
@@ -1652,7 +1652,7 @@ _080D7CAE:
 	bx r0
 	.align 2, 0
 _080D7CB4: .4byte 0x03005B60
-_080D7CB8: .4byte 0x080D8091
+_080D7CB8: .4byte Task_SelectedMove
 	thumb_func_end Task_TryShowMoveSelectScreen
 
 	thumb_func_start Task_ShowMoveSelectScreen
@@ -1831,7 +1831,7 @@ _080D7E2C: .4byte 0x02039BD4
 _080D7E30: .4byte 0x02039AA0
 _080D7E34: .4byte 0x02039BC5
 _080D7E38: .4byte 0x03005B60
-_080D7E3C: .4byte 0x080D7E41
+_080D7E3C: .4byte Task_HandleMoveSelectInput
 	thumb_func_end Task_ShowMoveSelectScreen
 
 	thumb_func_start Task_HandleMoveSelectInput
@@ -1880,7 +1880,7 @@ _080D7E8C: .4byte 0x03002360
 _080D7E90: .4byte 0x02039AA0
 _080D7E94: .4byte 0x02039BC5
 _080D7E98: .4byte 0x03005B60
-_080D7E9C: .4byte 0x080D8091
+_080D7E9C: .4byte Task_SelectedMove
 _080D7EA0:
 	ldrh r0, [r3, #0x30]
 	cmp r0, #0x20
@@ -1963,7 +1963,7 @@ _080D7F48: .4byte 0x02022AE0
 _080D7F4C: .4byte 0x02022ACA
 _080D7F50: .4byte 0x02022AD2
 _080D7F54: .4byte 0x03005B60
-_080D7F58: .4byte 0x080D7C51
+_080D7F58: .4byte Task_TryShowMoveSelectScreen
 _080D7F5C:
 	ldr r4, _080D7F7C
 	ldr r0, [r4]
@@ -2167,10 +2167,10 @@ Task_SelectedMove: @ 0x080D8090
 _080D80EC: .4byte 0x02039BCA
 _080D80F0: .4byte 0x02039BC5
 _080D80F4: .4byte 0x02039BD4
-_080D80F8: .4byte 0x080FD24D
-_080D80FC: .4byte 0x080D8129
+_080D80F8: .4byte Task_LinkContest_CommunicateMoveSelections
+_080D80FC: .4byte Task_EndCommunicateMoveSelections
 _080D8100: .4byte 0x03005B60
-_080D8104: .4byte 0x080D6E95
+_080D8104: .4byte TaskDummy1
 _080D8108:
 	bl GetAllChosenMoves
 	ldr r0, _080D8120
@@ -2186,7 +2186,7 @@ _080D811A:
 	bx r0
 	.align 2, 0
 _080D8120: .4byte 0x03005B60
-_080D8124: .4byte 0x080D8159
+_080D8124: .4byte Task_HideMoveSelectScreen
 	thumb_func_end Task_SelectedMove
 
 	thumb_func_start Task_EndCommunicateMoveSelections
@@ -2211,7 +2211,7 @@ Task_EndCommunicateMoveSelections: @ 0x080D8128
 	.align 2, 0
 _080D814C: .4byte 0x03005B60
 _080D8150: .4byte 0x02039BD4
-_080D8154: .4byte 0x080D8159
+_080D8154: .4byte Task_HideMoveSelectScreen
 	thumb_func_end Task_EndCommunicateMoveSelections
 
 	thumb_func_start Task_HideMoveSelectScreen
@@ -2286,7 +2286,7 @@ _080D81EC: .4byte 0x0201A604
 _080D81F0: .4byte 0x040000D4
 _080D81F4: .4byte 0xFFFFFC00
 _080D81F8: .4byte 0x03005B60
-_080D81FC: .4byte 0x080D8201
+_080D81FC: .4byte Task_HideApplauseMeterForAppealStart
 	thumb_func_end Task_HideMoveSelectScreen
 
 	thumb_func_start Task_HideApplauseMeterForAppealStart
@@ -2326,7 +2326,7 @@ _080D823E:
 	bx r0
 	.align 2, 0
 _080D8244: .4byte 0x03005B60
-_080D8248: .4byte 0x080D824D
+_080D8248: .4byte Task_WaitHideApplauseMeterForAppealStart
 	thumb_func_end Task_HideApplauseMeterForAppealStart
 
 	thumb_func_start Task_WaitHideApplauseMeterForAppealStart
@@ -2356,7 +2356,7 @@ _080D8272:
 	.align 2, 0
 _080D8278: .4byte 0x02039BD4
 _080D827C: .4byte 0x03005B60
-_080D8280: .4byte 0x080D8285
+_080D8280: .4byte Task_AppealSetup
 	thumb_func_end Task_WaitHideApplauseMeterForAppealStart
 
 	thumb_func_start Task_AppealSetup
@@ -2443,7 +2443,7 @@ _080D8320: .4byte 0x02039BD4
 _080D8324: .4byte 0x03005AE0
 _080D8328: .4byte 0x02039BCA
 _080D832C: .4byte 0x02039BD0
-_080D8330: .4byte 0x080D8335
+_080D8330: .4byte Task_DoAppeals
 	thumb_func_end Task_AppealSetup
 
 	thumb_func_start Task_DoAppeals
@@ -2614,8 +2614,8 @@ _080D84D0:
 	.align 2, 0
 _080D84FC: .4byte 0x02039BD4
 _080D8500: .4byte 0x02039BCA
-_080D8504: .4byte 0x080FD4DD
-_080D8508: .4byte 0x080D9901
+_080D8504: .4byte Task_LinkContest_CommunicateAppealsState
+_080D8508: .4byte Task_EndWaitForLink
 _080D850C: .4byte 0x03005B60
 _080D8510:
 	adds r0, r6, #0
@@ -2776,7 +2776,7 @@ _080D85CC:
 _080D865C: .4byte 0x02024188
 _080D8660: .4byte 0x02039AA0
 _080D8664: .4byte 0x020205AC
-_080D8668: .4byte 0x080D9925
+_080D8668: .4byte SpriteCB_MonSlideIn
 _080D866C: .4byte 0x03005B60
 _080D8670: .4byte 0x02023E88
 _080D8674: .4byte 0x02023EAF
@@ -4911,7 +4911,7 @@ _080D97AC: .4byte 0x03005B60
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D97D4: .4byte 0x020205AC
-_080D97D8: .4byte 0x080D9955
+_080D97D8: .4byte SpriteCB_MonSlideOut
 .LTask_DoAppeals_Case11:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -5036,7 +5036,7 @@ _080D988C: .4byte 0x03005B60
 	str r1, [r0]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D98E0: .4byte 0x080D9989
+_080D98E0: .4byte Task_FinishRoundOfAppeals
 _080D98E4:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -5197,8 +5197,8 @@ _080D99E4:
 	.align 2, 0
 _080D9A04: .4byte 0x02039BCA
 _080D9A08: .4byte 0x02039BD4
-_080D9A0C: .4byte 0x080FD4DD
-_080D9A10: .4byte 0x080D9901
+_080D9A0C: .4byte Task_LinkContest_CommunicateAppealsState
+_080D9A10: .4byte Task_EndWaitForLink
 _080D9A14:
 	bl RankContestants
 	bl SetAttentionLevels
@@ -5228,7 +5228,7 @@ _080D9A40:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9A48: .4byte 0x080D9A4D
+_080D9A48: .4byte Task_ReadyUpdateHeartSliders
 	thumb_func_end Task_FinishRoundOfAppeals
 
 	thumb_func_start Task_ReadyUpdateHeartSliders
@@ -5254,7 +5254,7 @@ Task_ReadyUpdateHeartSliders: @ 0x080D9A4C
 	bx r0
 	.align 2, 0
 _080D9A74: .4byte 0x03005B60
-_080D9A78: .4byte 0x080D9A7D
+_080D9A78: .4byte Task_UpdateHeartSliders
 	thumb_func_end Task_ReadyUpdateHeartSliders
 
 	thumb_func_start Task_UpdateHeartSliders
@@ -5332,7 +5332,7 @@ _080D9B02:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9B08: .4byte 0x080D9B0D
+_080D9B08: .4byte Task_WaitForHeartSliders
 	thumb_func_end Task_UpdateHeartSliders
 
 	thumb_func_start Task_WaitForHeartSliders
@@ -5357,7 +5357,7 @@ _080D9B2A:
 	bx r0
 	.align 2, 0
 _080D9B30: .4byte 0x03005B60
-_080D9B34: .4byte 0x080D9B39
+_080D9B34: .4byte Task_RestorePlttBufferUnfaded
 	thumb_func_end Task_WaitForHeartSliders
 
 	thumb_func_start Task_RestorePlttBufferUnfaded
@@ -5390,7 +5390,7 @@ _080D9B68: .4byte 0x020373B4
 _080D9B6C: .4byte 0x040000D4
 _080D9B70: .4byte 0x84000100
 _080D9B74: .4byte 0x03005B60
-_080D9B78: .4byte 0x080D9B7D
+_080D9B78: .4byte Task_WaitPrintRoundResult
 	thumb_func_end Task_RestorePlttBufferUnfaded
 
 	thumb_func_start Task_WaitPrintRoundResult
@@ -5425,7 +5425,7 @@ _080D9BAE:
 	bx r0
 	.align 2, 0
 _080D9BB4: .4byte 0x03005B60
-_080D9BB8: .4byte 0x080D9BBD
+_080D9BB8: .4byte Task_PrintRoundResultText
 	thumb_func_end Task_WaitPrintRoundResult
 
 	thumb_func_start Task_PrintRoundResultText
@@ -5494,7 +5494,7 @@ _080D9C4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9C50: .4byte 0x080D9C55
+_080D9C50: .4byte Task_ReUpdateHeartSliders
 	thumb_func_end Task_PrintRoundResultText
 
 	thumb_func_start Task_ReUpdateHeartSliders
@@ -5525,7 +5525,7 @@ _080D9C7E:
 	bx r0
 	.align 2, 0
 _080D9C84: .4byte 0x03005B60
-_080D9C88: .4byte 0x080D9C8D
+_080D9C88: .4byte Task_WaitForHeartSlidersAgain
 	thumb_func_end Task_ReUpdateHeartSliders
 
 	thumb_func_start Task_WaitForHeartSlidersAgain
@@ -5552,7 +5552,7 @@ _080D9CAE:
 	bx r0
 	.align 2, 0
 _080D9CB4: .4byte 0x03005B60
-_080D9CB8: .4byte 0x080D9CBD
+_080D9CB8: .4byte Task_DropCurtainAtRoundEnd
 	thumb_func_end Task_WaitForHeartSlidersAgain
 
 	thumb_func_start Task_DropCurtainAtRoundEnd
@@ -5574,7 +5574,7 @@ Task_DropCurtainAtRoundEnd: @ 0x080D9CBC
 	bx r0
 	.align 2, 0
 _080D9CDC: .4byte 0x03005B60
-_080D9CE0: .4byte 0x080DDB89
+_080D9CE0: .4byte Task_StartDropCurtainAtRoundEnd
 	thumb_func_end Task_DropCurtainAtRoundEnd
 
 	thumb_func_start Task_UpdateContestantBoxOrder
@@ -5596,7 +5596,7 @@ Task_UpdateContestantBoxOrder: @ 0x080D9CE4
 	bx r0
 	.align 2, 0
 _080D9D04: .4byte 0x03005B60
-_080D9D08: .4byte 0x080D9D0D
+_080D9D08: .4byte Task_TryStartNextRoundOfAppeals
 	thumb_func_end Task_UpdateContestantBoxOrder
 
 	thumb_func_start Task_TryStartNextRoundOfAppeals
@@ -5652,7 +5652,7 @@ Task_TryStartNextRoundOfAppeals: @ 0x080D9D0C
 	.align 2, 0
 _080D9D74: .4byte 0x02039BD4
 _080D9D78: .4byte 0x03005B60
-_080D9D7C: .4byte 0x080D9DD9
+_080D9D7C: .4byte Task_EndAppeals
 _080D9D80:
 	bl StartMoveApplauseMeterOnscreen
 	ldr r0, _080D9D9C
@@ -5669,7 +5669,7 @@ _080D9D90:
 	bx r0
 	.align 2, 0
 _080D9D9C: .4byte 0x03005B60
-_080D9DA0: .4byte 0x080D9DA5
+_080D9DA0: .4byte Task_StartNewRoundOfAppeals
 	thumb_func_end Task_TryStartNextRoundOfAppeals
 
 	thumb_func_start Task_StartNewRoundOfAppeals
@@ -5698,7 +5698,7 @@ _080D9DC8:
 	.align 2, 0
 _080D9DCC: .4byte 0x02039BD4
 _080D9DD0: .4byte 0x03005B60
-_080D9DD4: .4byte 0x080D7B69
+_080D9DD4: .4byte Task_DisplayAppealNumberText
 	thumb_func_end Task_StartNewRoundOfAppeals
 
 	thumb_func_start Task_EndAppeals
@@ -5787,7 +5787,7 @@ _080D9E90: .4byte 0x03005AE0
 _080D9E94: .4byte 0x02021C7C
 _080D9E98: .4byte gText_Contest_AppealTimeEnded
 _080D9E9C: .4byte 0x03005B60
-_080D9EA0: .4byte 0x080D9EA5
+_080D9EA0: .4byte Task_WaitForOutOfTimeMsg
 	thumb_func_end Task_EndAppeals
 
 	thumb_func_start Task_WaitForOutOfTimeMsg
@@ -5824,7 +5824,7 @@ _080D9EDA:
 _080D9EE0: .4byte 0x02022ACC
 _080D9EE4: .4byte 0x02022ACE
 _080D9EE8: .4byte 0x03005B60
-_080D9EEC: .4byte 0x080D9EF1
+_080D9EEC: .4byte Task_DropCurtainAtAppealsEnd
 	thumb_func_end Task_WaitForOutOfTimeMsg
 
 	thumb_func_start Task_DropCurtainAtAppealsEnd
@@ -5859,7 +5859,7 @@ _080D9F1E:
 	.align 2, 0
 _080D9F24: .4byte 0x02022ACE
 _080D9F28: .4byte 0x03005B60
-_080D9F2C: .4byte 0x080D9F31
+_080D9F2C: .4byte Task_TryCommunicateFinalStandings
 	thumb_func_end Task_DropCurtainAtAppealsEnd
 
 	thumb_func_start Task_TryCommunicateFinalStandings
@@ -5893,7 +5893,7 @@ Task_TryCommunicateFinalStandings: @ 0x080D9F30
 	.align 2, 0
 _080D9F64: .4byte 0x03005B60
 _080D9F68: .4byte 0x02039BCA
-_080D9F6C: .4byte 0x080D9F91
+_080D9F6C: .4byte Task_CommunicateFinalStandings
 _080D9F70:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -5911,7 +5911,7 @@ _080D9F84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9F8C: .4byte 0x080DA021
+_080D9F8C: .4byte Task_ContestReturnToField
 	thumb_func_end Task_TryCommunicateFinalStandings
 
 	thumb_func_start Task_CommunicateFinalStandings
@@ -5943,10 +5943,10 @@ Task_CommunicateFinalStandings: @ 0x080D9F90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9FCC: .4byte 0x080FD321
-_080D9FD0: .4byte 0x080D9FDD
+_080D9FCC: .4byte Task_LinkContest_CommunicateFinalStandings
+_080D9FD0: .4byte Task_EndCommunicateFinalStandings
 _080D9FD4: .4byte 0x03005B60
-_080D9FD8: .4byte 0x080D6E95
+_080D9FD8: .4byte TaskDummy1
 	thumb_func_end Task_CommunicateFinalStandings
 
 	thumb_func_start Task_EndCommunicateFinalStandings
@@ -5980,7 +5980,7 @@ Task_EndCommunicateFinalStandings: @ 0x080D9FDC
 	.align 2, 0
 _080DA014: .4byte 0x03005B60
 _080DA018: .4byte 0x02039BD4
-_080DA01C: .4byte 0x080DA021
+_080DA01C: .4byte Task_ContestReturnToField
 	thumb_func_end Task_EndCommunicateFinalStandings
 
 	thumb_func_start Task_ContestReturnToField
@@ -6010,8 +6010,8 @@ _080DA050:
 	.align 2, 0
 _080DA054: .4byte 0x02037C74
 _080DA058: .4byte 0x03005B0C
-_080DA05C: .4byte 0x080DA065
-_080DA060: .4byte 0x08085A31
+_080DA05C: .4byte FieldCB_ContestReturnToField
+_080DA060: .4byte CB2_ReturnToField
 	thumb_func_end Task_ContestReturnToField
 
 	thumb_func_start FieldCB_ContestReturnToField

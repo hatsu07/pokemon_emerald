@@ -116,7 +116,7 @@ _08135930: .4byte 0x0203A81C
 _08135934: .4byte 0x00000804
 _08135938: .4byte gPokeblockSpokeblockData_085920E4
 _0813593C: .4byte 0x00000808
-_08135940: .4byte 0x0813599D
+_08135940: .4byte CB2_InitPokeblockMenu
 	thumb_func_end OpenPokeblockCase
 
 	thumb_func_start OpenPokeblockCaseInBattle
@@ -128,7 +128,7 @@ OpenPokeblockCaseInBattle: @ 0x08135944
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135954: .4byte 0x0805996D
+_08135954: .4byte CB2_SetUpReshowBattleScreenAfterMenu
 	thumb_func_end OpenPokeblockCaseInBattle
 
 	thumb_func_start OpenPokeblockCaseOnFeeder
@@ -140,7 +140,7 @@ OpenPokeblockCaseOnFeeder: @ 0x08135958
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135968: .4byte 0x08085A31
+_08135968: .4byte CB2_ReturnToField
 	thumb_func_end OpenPokeblockCaseOnFeeder
 
 	thumb_func_start CB2_PokeblockMenu
@@ -398,7 +398,7 @@ _08135B60: .4byte 0x03002360
 	adds r1, r1, r0
 	b _08135BF6
 	.align 2, 0
-_08135BA0: .4byte 0x08136609
+_08135BA0: .4byte Task_HandlePokeblockMenuInput
 _08135BA4: .4byte 0x03006050
 _08135BA8: .4byte 0x0203A814
 _08135BAC: .4byte 0x03005B60
@@ -453,8 +453,8 @@ _08135C08:
 	movs r0, #1
 	b _08135C22
 	.align 2, 0
-_08135C18: .4byte 0x08135989
-_08135C1C: .4byte 0x0813596D
+_08135C18: .4byte VBlankCB_PokeblockMenu
+_08135C1C: .4byte CB2_PokeblockMenu
 _08135C20:
 	movs r0, #0
 _08135C22:
@@ -921,7 +921,7 @@ _08135FF4:
 _08135FFC: .4byte 0x020205AC
 _08136000: .4byte 0x0203A81C
 _08136004: .4byte 0x00000D2C
-_08136008: .4byte 0x081364B1
+_08136008: .4byte SpriteCB_ShakePokeblockCase
 _0813600C: .4byte 0x00000D35
 	thumb_func_end MovePokeblockMenuCursor
 
@@ -1635,7 +1635,7 @@ FadePaletteAndSetTaskToClosePokeblockCase: @ 0x0813652C
 	bx r0
 	.align 2, 0
 _0813655C: .4byte 0x03005B60
-_08136560: .4byte 0x08136565
+_08136560: .4byte Task_FreeDataAndExitPokeblockCase
 	thumb_func_end FadePaletteAndSetTaskToClosePokeblockCase
 
 	thumb_func_start Task_FreeDataAndExitPokeblockCase
@@ -1691,7 +1691,7 @@ _081365CC: .4byte 0x02037C74
 _081365D0: .4byte 0x0203A81C
 _081365D4: .4byte 0x00000809
 _081365D8: .4byte 0x03005B0C
-_081365DC: .4byte 0x080AEA65
+_081365DC: .4byte FieldCallback_ReturnToEventScript2
 _081365E0: .4byte 0x0203A81A
 _081365E4:
 	subs r0, r4, #6
@@ -1799,7 +1799,7 @@ _081366B4: .4byte 0x0203A81C
 _081366B8: .4byte 0x0000080A
 _081366BC: .4byte 0x00002005
 _081366C0: .4byte 0x00000D35
-_081366C4: .4byte 0x0813675D
+_081366C4: .4byte Task_HandlePokeblocksSwapInput
 _081366C8:
 	ldr r5, _08136708
 	ldrh r2, [r5, #4]
@@ -2121,7 +2121,7 @@ _08136964: .4byte 0x03006050
 _08136968: .4byte 0x00000D2D
 _0813696C: .4byte 0x00001005
 _08136970: .4byte 0x03005B60
-_08136974: .4byte 0x08136609
+_08136974: .4byte Task_HandlePokeblockMenuInput
 	thumb_func_end UpdatePokeblockSwapMenu
 
 	thumb_func_start ShowPokeblockActionsWindow
@@ -2221,7 +2221,7 @@ _08136A3C: .4byte 0x00000808
 _08136A40: .4byte 0x085920B4
 _08136A44: .4byte 0x00000804
 _08136A48: .4byte 0x03005B60
-_08136A4C: .4byte 0x08136A51
+_08136A4C: .4byte Task_HandlePokeblockActionsInput
 	thumb_func_end ShowPokeblockActionsWindow
 
 	thumb_func_start Task_HandlePokeblockActionsInput
@@ -2294,7 +2294,7 @@ PokeblockAction_UseOnField: @ 0x08136AC0
 	bx r0
 	.align 2, 0
 _08136ADC: .4byte 0x0203A81C
-_08136AE0: .4byte 0x08136AE5
+_08136AE0: .4byte UsePokeblockOnField
 	thumb_func_end PokeblockAction_UseOnField
 
 	thumb_func_start UsePokeblockOnField
@@ -2316,7 +2316,7 @@ UsePokeblockOnField: @ 0x08136AE4
 _08136B00: .4byte 0x03005AEC
 _08136B04: .4byte 0x0203CB48
 _08136B08: .4byte 0x00000848
-_08136B0C: .4byte 0x08136B11
+_08136B0C: .4byte ReturnToPokeblockCaseOnField
 	thumb_func_end UsePokeblockOnField
 
 	thumb_func_start ReturnToPokeblockCaseOnField
@@ -2393,7 +2393,7 @@ _08136BA4: .4byte 0x0203CB48
 _08136BA8: .4byte 0x00000848
 _08136BAC: .4byte 0x02021C7C
 _08136BB0: .4byte sText_ThrowAwayVar1
-_08136BB4: .4byte 0x08136BB9
+_08136BB4: .4byte CreateTossPokeblockYesNoMenu
 	thumb_func_end PokeblockAction_Toss
 
 	thumb_func_start CreateTossPokeblockYesNoMenu
@@ -2454,7 +2454,7 @@ TossedPokeblockMessage: @ 0x08136BE8
 	.align 2, 0
 _08136C24: .4byte 0x02021C7C
 _08136C28: .4byte sText_Var1ThrownAway
-_08136C2C: .4byte 0x08136C31
+_08136C2C: .4byte TossPokeblock
 	thumb_func_end TossedPokeblockMessage
 
 	thumb_func_start TossPokeblock
@@ -2543,7 +2543,7 @@ CloseTossPokeblockWindow: @ 0x08136CC4
 	bx r0
 	.align 2, 0
 _08136CF4: .4byte 0x03005B60
-_08136CF8: .4byte 0x08136609
+_08136CF8: .4byte Task_HandlePokeblockMenuInput
 	thumb_func_end CloseTossPokeblockWindow
 
 	thumb_func_start PokeblockAction_UseInBattle
@@ -2733,7 +2733,7 @@ PokeblockAction_Cancel: @ 0x08136E58
 	bx r0
 	.align 2, 0
 _08136E88: .4byte 0x03005B68
-_08136E8C: .4byte 0x08136609
+_08136E8C: .4byte Task_HandlePokeblockMenuInput
 	thumb_func_end PokeblockAction_Cancel
 
 	thumb_func_start ClearPokeblock

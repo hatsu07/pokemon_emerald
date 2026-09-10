@@ -34,7 +34,7 @@ ScriptMenu_Multichoice: @ 0x080E12C8
 	movs r0, #1
 	b _080E130E
 	.align 2, 0
-_080E1304: .4byte 0x080E1569
+_080E1304: .4byte Task_HandleMultichoiceInput
 _080E1308: .4byte 0x02037290
 _080E130C:
 	movs r0, #0
@@ -82,7 +82,7 @@ ScriptMenu_MultichoiceWithDefault: @ 0x080E1318
 	movs r0, #1
 	b _080E136A
 	.align 2, 0
-_080E1360: .4byte 0x080E1569
+_080E1360: .4byte Task_HandleMultichoiceInput
 _080E1364: .4byte 0x02037290
 _080E1368:
 	movs r0, #0
@@ -325,7 +325,7 @@ _080E1500:
 	b _080E153E
 	.align 2, 0
 _080E152C: .4byte 0x02039C30
-_080E1530: .4byte 0x080E1569
+_080E1530: .4byte Task_HandleMultichoiceInput
 _080E1534: .4byte sLinkServicesMultichoiceIds
 _080E1538: .4byte 0x03005B60
 _080E153C:
@@ -459,7 +459,7 @@ ScriptMenu_YesNo: @ 0x080E1618
 	movs r0, #1
 	b _080E164A
 	.align 2, 0
-_080E1640: .4byte 0x080E166D
+_080E1640: .4byte Task_HandleYesNoInput
 _080E1644: .4byte 0x02037290
 _080E1648:
 	movs r0, #0
@@ -661,7 +661,7 @@ sp106_CreateStartMenu: @ 0x080E16E0
 	movs r0, #1
 	b _080E17DA
 	.align 2, 0
-_080E17C8: .4byte 0x080E17ED
+_080E17C8: .4byte Task_HandleMultichoiceGridInput
 _080E17CC: .4byte 0x02037290
 _080E17D0: .4byte sMultichoiceLists
 _080E17D4: .4byte 0x03005B60
@@ -745,7 +745,7 @@ ScriptMenu_CreatePCMultichoice: @ 0x080E1850
 	movs r0, #1
 	b _080E187A
 	.align 2, 0
-_080E1870: .4byte 0x080E1569
+_080E1870: .4byte Task_HandleMultichoiceInput
 _080E1874: .4byte 0x02037290
 _080E1878:
 	movs r0, #0
@@ -977,7 +977,7 @@ display_text_and_get_width_internal: @ 0x080E1A40
 	movs r0, #1
 	b _080E1A6A
 	.align 2, 0
-_080E1A60: .4byte 0x080E1569
+_080E1A60: .4byte Task_HandleMultichoiceInput
 _080E1A64: .4byte 0x02037290
 _080E1A68:
 	movs r0, #0
@@ -1508,7 +1508,7 @@ ScriptMenu_ShowPokemonPic: @ 0x080E1DF4
 	movs r0, #1
 	b _080E1EAE
 	.align 2, 0
-_080E1E9C: .4byte 0x080E1D8D
+_080E1E9C: .4byte Task_PokemonPicWindow
 _080E1EA0: .4byte 0x03005B60
 _080E1EA4: .4byte 0x020205AC
 _080E1EA8: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -1542,9 +1542,9 @@ ScriptMenu_GetPicboxWaitFunc: @ 0x080E1EB8
 	ldr r0, _080E1EE4
 	b _080E1EEA
 	.align 2, 0
-_080E1EDC: .4byte 0x080E1D8D
+_080E1EDC: .4byte Task_PokemonPicWindow
 _080E1EE0: .4byte 0x03005B60
-_080E1EE4: .4byte 0x080E1EF1
+_080E1EE4: .4byte IsPicboxClosed
 _080E1EE8:
 	movs r0, #0
 _080E1EEA:
@@ -1565,7 +1565,7 @@ IsPicboxClosed: @ 0x080E1EF0
 	movs r0, #0
 	b _080E1F0A
 	.align 2, 0
-_080E1F04: .4byte 0x080E1D8D
+_080E1F04: .4byte Task_PokemonPicWindow
 _080E1F08:
 	movs r0, #1
 _080E1F0A:
@@ -1765,7 +1765,7 @@ convert_pixel_width_to_tile_width: @ 0x080E2070
 	movs r0, #1
 	b _080E209A
 	.align 2, 0
-_080E2090: .4byte 0x080E1569
+_080E2090: .4byte Task_HandleMultichoiceInput
 _080E2094: .4byte 0x02037290
 _080E2098:
 	movs r0, #0
@@ -1963,7 +1963,7 @@ InitMultichoiceNoWrap: @ 0x080E21F8
 	bx r0
 	.align 2, 0
 _080E2238: .4byte 0x02039C30
-_080E223C: .4byte 0x080E1569
+_080E223C: .4byte Task_HandleMultichoiceInput
 _080E2240: .4byte 0x03005B60
 	thumb_func_end InitMultichoiceNoWrap
 

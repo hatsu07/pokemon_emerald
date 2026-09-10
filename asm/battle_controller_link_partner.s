@@ -22,7 +22,7 @@ SetControllerToLinkPartner: @ 0x0814AF70
 	.align 2, 0
 _0814AF80: .4byte 0x03005AC0
 _0814AF84: .4byte 0x02023D08
-_0814AF88: .4byte 0x0814AF8D
+_0814AF88: .4byte LinkPartnerBufferRunCommand
 	thumb_func_end SetControllerToLinkPartner
 
 	thumb_func_start LinkPartnerBufferRunCommand
@@ -289,7 +289,7 @@ _0814B194: .4byte 0x02023D08
 _0814B198: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B19C: .4byte 0x02024174
 _0814B1A0: .4byte 0x03005AC0
-_0814B1A4: .4byte 0x0814B07D
+_0814B1A4: .4byte LinkPartnerIntro_DelayAndEnd
 	thumb_func_end LinkPartnerIntro_WaitForHealthbox
 
 	thumb_func_start LinkPartnerIntro_ShowHealthbox
@@ -489,7 +489,7 @@ _0814B33C: .4byte 0x03005AD0
 _0814B340: .4byte 0x02023D12
 _0814B344: .4byte 0x02024190
 _0814B348: .4byte 0x03005AC0
-_0814B34C: .4byte 0x0814B0C5
+_0814B34C: .4byte LinkPartnerIntro_WaitForHealthbox
 	thumb_func_end LinkPartnerIntro_ShowHealthbox
 
 	thumb_func_start LinkPartnerWaitForMonAnimAfterLoad
@@ -834,7 +834,7 @@ _0814B600: .4byte 0x02023D08
 _0814B604: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B608: .4byte 0x02024174
 _0814B60C: .4byte 0x03005AC0
-_0814B610: .4byte 0x0814B615
+_0814B610: .4byte LinkPartnerSwitchIn_WaitAndEnd
 	thumb_func_end LinkPartnerSwitchIn_ShowSubstitute
 
 	thumb_func_start LinkPartnerSwitchIn_WaitAndEnd
@@ -984,7 +984,7 @@ _0814B748: .4byte 0x02023E88
 _0814B74C: .4byte 0x020205AC
 _0814B750: .4byte 0x03005AD0
 _0814B754: .4byte 0x03005AC0
-_0814B758: .4byte 0x0814B5A1
+_0814B758: .4byte LinkPartnerSwitchIn_ShowSubstitute
 	thumb_func_end LinkPartnerSwitchIn_ShowHealthbox
 
 	thumb_func_start LinkPartnerSwitchIn_TryShinyAnim
@@ -1061,7 +1061,7 @@ _0814B7EC: .4byte 0x020205AC
 _0814B7F0: .4byte 0x03005ADC
 _0814B7F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B7F8: .4byte 0x03005AC0
-_0814B7FC: .4byte 0x0814B669
+_0814B7FC: .4byte LinkPartnerSwitchIn_ShowHealthbox
 	thumb_func_end LinkPartnerSwitchIn_TryShinyAnim
 
 	thumb_func_start LinkPartnerBufferExecCompleted
@@ -1098,7 +1098,7 @@ LinkPartnerBufferExecCompleted: @ 0x0814B800
 	.align 2, 0
 _0814B840: .4byte 0x03005AC0
 _0814B844: .4byte 0x02023D08
-_0814B848: .4byte 0x0814AF8D
+_0814B848: .4byte LinkPartnerBufferRunCommand
 _0814B84C: .4byte 0x02022C90
 _0814B850: .4byte 0x02022D08
 _0814B854:
@@ -3539,7 +3539,7 @@ _0814CCD4: .4byte 0x020205AC
 _0814CCD8: .4byte 0x0000FF10
 _0814CCDC: .4byte 0x02024188
 _0814CCE0: .4byte 0x03005AC0
-_0814CCE4: .4byte 0x0814B351
+_0814CCE4: .4byte LinkPartnerWaitForMonAnimAfterLoad
 	thumb_func_end LinkPartnerHandleLoadMonSprite
 
 	thumb_func_start LinkPartnerHandleSwitchInAnim
@@ -3591,7 +3591,7 @@ _0814CD44: .4byte 0x02022D08
 _0814CD48: .4byte 0x02023D12
 _0814CD4C: .4byte 0x02024190
 _0814CD50: .4byte 0x03005AC0
-_0814CD54: .4byte 0x0814B75D
+_0814CD54: .4byte LinkPartnerSwitchIn_TryShinyAnim
 	thumb_func_end LinkPartnerHandleSwitchInAnim
 
 	thumb_func_start LinkPartnerStartSendOutAnim
@@ -3758,7 +3758,7 @@ LinkPartnerStartSendOutAnim: @ 0x0814CD58
 _0814CEAC: .4byte 0x02023D12
 _0814CEB0: .4byte 0x02022D08
 _0814CEB4: .4byte 0x02024190
-_0814CEB8: .4byte 0x0805D331
+_0814CEB8: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0814CEBC: .4byte 0x03005ADC
 _0814CEC0: .4byte 0x02024640
 _0814CEC4: .4byte 0x02023E88
@@ -3799,7 +3799,7 @@ _0814CF08: .4byte 0x02022D08
 _0814CF0C: .4byte 0x02023D08
 _0814CF10: .4byte 0x02024174
 _0814CF14: .4byte 0x03005AC0
-_0814CF18: .4byte 0x0814CF65
+_0814CF18: .4byte LinkPartnerDoSwitchOutAnimation
 _0814CF1C:
 	ldr r5, _0814CF58
 	adds r0, r2, r5
@@ -3905,7 +3905,7 @@ _0814CFE2:
 	bx r0
 	.align 2, 0
 _0814CFE8: .4byte 0x03005AC0
-_0814CFEC: .4byte 0x0814B49D
+_0814CFEC: .4byte LinkPartnerFreeMonSpriteAfterSwitchOutAnim
 	thumb_func_end LinkPartnerDoSwitchOutAnimation
 
 	thumb_func_start LinkPartnerHandleDrawTrainerPic
@@ -4109,9 +4109,9 @@ _0814D188: .4byte gTrainerBackPicCoords
 _0814D18C: .4byte 0x02023E88
 _0814D190: .4byte 0x020205AC
 _0814D194: .4byte 0x0000FFFE
-_0814D198: .4byte 0x0805D3C9
+_0814D198: .4byte SpriteCB_TrainerSlideIn
 _0814D19C: .4byte 0x03005AC0
-_0814D1A0: .4byte 0x0814AFDD
+_0814D1A0: .4byte LinkPartnerCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end LinkPartnerHandleDrawTrainerPic
 
 	thumb_func_start LinkPartnerHandleTrainerSlide
@@ -4198,10 +4198,10 @@ _0814D23C: .4byte 0x02023E88
 _0814D240: .4byte 0x02023D08
 _0814D244: .4byte 0x020205AC
 _0814D248: .4byte 0x0000FFD8
-_0814D24C: .4byte 0x080A67B5
+_0814D24C: .4byte InitAndRunAnimFastLinearTranslation
 _0814D250: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814D254: .4byte 0x03005AC0
-_0814D258: .4byte 0x0814B015
+_0814D258: .4byte LinkPartnerFreeTrainerSpriteAfterSlide
 	thumb_func_end LinkPartnerHandleTrainerSlideBack
 
 	thumb_func_start LinkPartnerHandleFaintAnimation
@@ -4313,9 +4313,9 @@ _0814D32C: .4byte 0x02023D12
 _0814D330: .4byte 0x02024190
 _0814D334: .4byte 0x020205AC
 _0814D338: .4byte 0x02023E88
-_0814D33C: .4byte 0x08039845
+_0814D33C: .4byte SpriteCB_FaintSlideAnim
 _0814D340: .4byte 0x03005AC0
-_0814D344: .4byte 0x0814B401
+_0814D344: .4byte LinkPartnerFreeMonSpriteAfterFaintAnim
 	thumb_func_end LinkPartnerHandleFaintAnimation
 
 	thumb_func_start LinkPartnerHandlePaletteFade
@@ -4512,7 +4512,7 @@ _0814D4B4:
 	.align 2, 0
 _0814D4C0: .4byte 0x02024174
 _0814D4C4: .4byte 0x03005AC0
-_0814D4C8: .4byte 0x0814D4CD
+_0814D4C8: .4byte LinkPartnerDoMoveAnimation
 	thumb_func_end LinkPartnerHandleMoveAnimation
 
 	thumb_func_start LinkPartnerDoMoveAnimation
@@ -4743,7 +4743,7 @@ _0814D694: .4byte 0x02023D08
 _0814D698: .4byte 0x02022D0A
 _0814D69C: .4byte 0x02022AE0
 _0814D6A0: .4byte 0x03005AC0
-_0814D6A4: .4byte 0x0814B50D
+_0814D6A4: .4byte LinkPartnerHandlePlaySE
 	thumb_func_end LinkPartnerHandlePrintString
 
 	thumb_func_start LinkPartnerHandlePrintSelectionString
@@ -4914,7 +4914,7 @@ _0814D7D8: .4byte 0x02024190
 _0814D7DC: .4byte 0x03005AD0
 _0814D7E0: .4byte 0x03005AC0
 _0814D7E4: .4byte 0x02023D08
-_0814D7E8: .4byte 0x0814B391
+_0814D7E8: .4byte LinkPartnerCompleteOnHealthbarDone
 	thumb_func_end LinkPartnerHandleHealthBarUpdate
 
 	thumb_func_start LinkPartnerHandleExpUpdate
@@ -4979,7 +4979,7 @@ _0814D85C: .4byte 0x02023D12
 _0814D860: .4byte 0x02024190
 _0814D864: .4byte 0x02024174
 _0814D868: .4byte 0x03005AC0
-_0814D86C: .4byte 0x0814B879
+_0814D86C: .4byte LinkPartnerHandleStatusAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleStatusIconUpdate
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
@@ -5030,7 +5030,7 @@ _0814D8C0:
 _0814D8C8: .4byte 0x02023D08
 _0814D8CC: .4byte 0x02022D08
 _0814D8D0: .4byte 0x03005AC0
-_0814D8D4: .4byte 0x0814B879
+_0814D8D4: .4byte LinkPartnerHandleStatusAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleStatusAnimation
 
 	thumb_func_start LinkPartnerHandleStatusXor
@@ -5247,7 +5247,7 @@ _0814DA36:
 	.align 2, 0
 _0814DA3C: .4byte 0x0202415D
 _0814DA40: .4byte 0x03005AC0
-_0814DA44: .4byte 0x0814B525
+_0814DA44: .4byte LinkPartnerHandleHitAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
 
 	thumb_func_start LinkPartnerHandleCmd42
@@ -5514,8 +5514,8 @@ _0814DC54: .4byte 0x02023E88
 _0814DC58: .4byte 0x02023D08
 _0814DC5C: .4byte 0x020205AC
 _0814DC60: .4byte 0x0000FFD8
-_0814DC64: .4byte 0x080A67B5
-_0814DC68: .4byte 0x0805C81D
+_0814DC64: .4byte InitAndRunAnimFastLinearTranslation
+_0814DC68: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _0814DC6C: .4byte 0x0000D6F9
 _0814DC70: .4byte 0x020226A0
 _0814DC74:
@@ -5639,13 +5639,13 @@ _0814DD60: .4byte gTrainerBackPicPaletteTable
 _0814DD64: .4byte 0x020205AC
 _0814DD68: .4byte 0x02023E88
 _0814DD6C: .4byte 0x02023D08
-_0814DD70: .4byte 0x0814DD8D
+_0814DD70: .4byte LinkPartnerTask_StartSendOutAnim
 _0814DD74: .4byte 0x03005B60
 _0814DD78: .4byte 0x02024174
 _0814DD7C: .4byte 0x02024158
-_0814DD80: .4byte 0x0807352D
+_0814DD80: .4byte Task_HidePartyStatusSummary
 _0814DD84: .4byte 0x03005AC0
-_0814DD88: .4byte 0x0814AF6D
+_0814DD88: .4byte SpriteCB_Null2
 	thumb_func_end LinkPartnerHandleIntroTrainerBallThrow
 
 	thumb_func_start LinkPartnerTask_StartSendOutAnim
@@ -5773,7 +5773,7 @@ _0814DE84: .4byte 0x02023D12
 _0814DE88: .4byte 0x02024190
 _0814DE8C: .4byte 0x03005AC0
 _0814DE90: .4byte 0x02023D08
-_0814DE94: .4byte 0x0814B1A9
+_0814DE94: .4byte LinkPartnerIntro_ShowHealthbox
 	thumb_func_end LinkPartnerTask_StartSendOutAnim
 
 	thumb_func_start LinkPartnerHandleDrawPartyStatusSummary
@@ -5867,7 +5867,7 @@ _0814DF48: .4byte 0x02023D08
 _0814DF4C: .4byte 0x02022D0C
 _0814DF50: .4byte 0x02024158
 _0814DF54: .4byte 0x03005AC0
-_0814DF58: .4byte 0x0814DF5D
+_0814DF58: .4byte LinkPartnerEndDrawPartyStatusSummary
 	thumb_func_end LinkPartnerHandleDrawPartyStatusSummary
 
 	thumb_func_start LinkPartnerEndDrawPartyStatusSummary
@@ -5944,7 +5944,7 @@ _0814DFE0: .4byte 0x02024174
 _0814DFE4: .4byte 0x02023D08
 _0814DFE8: .4byte 0x03005B60
 _0814DFEC: .4byte 0x02024158
-_0814DFF0: .4byte 0x0807352D
+_0814DFF0: .4byte Task_HidePartyStatusSummary
 	thumb_func_end LinkPartnerHandleHidePartyStatusSummary
 
 	thumb_func_start LinkPartnerHandleEndBounceEffect
@@ -6057,7 +6057,7 @@ _0814E0C2:
 	bx r0
 	.align 2, 0
 _0814E0CC: .4byte 0x03005AC0
-_0814E0D0: .4byte 0x0814B8A9
+_0814E0D0: .4byte LinkPartnerHandleStatusIconUpdate
 	thumb_func_end LinkPartnerHandleBattleAnimation
 
 	thumb_func_start LinkPartnerHandleLinkStandbyMsg
@@ -6141,7 +6141,7 @@ _0814E16C: .4byte 0x02023FDE
 _0814E170: .4byte 0x03005AF0
 _0814E174: .4byte 0x00000CA9
 _0814E178: .4byte 0x03005AC0
-_0814E17C: .4byte 0x080583C1
+_0814E17C: .4byte SetBattleEndCallbacks
 	thumb_func_end LinkPartnerHandleCmd55
 
 	thumb_func_start LinkPartnerCmdEnd

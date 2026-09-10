@@ -485,7 +485,7 @@ EggHatch: @ 0x08071148
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08071164: .4byte 0x08071169
+_08071164: .4byte Task_EggHatch
 	thumb_func_end EggHatch
 
 	thumb_func_start Task_EggHatch
@@ -513,9 +513,9 @@ _08071190:
 	bx r0
 	.align 2, 0
 _08071198: .4byte 0x02037C74
-_0807119C: .4byte 0x080711A9
+_0807119C: .4byte CB2_EggHatch_0
 _080711A0: .4byte 0x03005B0C
-_080711A4: .4byte 0x080AEA65
+_080711A4: .4byte FieldCallback_ReturnToEventScript2
 	thumb_func_end Task_EggHatch
 
 	thumb_func_start CB2_EggHatch_0
@@ -620,7 +620,7 @@ _080711D0: @ jump table
 	.align 2, 0
 _080712AC: .4byte 0x03000DE0
 _080712B0: .4byte 0x02037280
-_080712B4: .4byte 0x08071135
+_080712B4: .4byte VBlankCB_EggHatch
 _080712B8: .4byte 0x02037282
 _080712BC: .4byte sBgTemplates_EggHatch
 .LCB2_EggHatch_0_Case1:
@@ -756,7 +756,7 @@ _080713DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080713F8: .4byte 0x08071499
+_080713F8: .4byte CB2_EggHatch_1
 _080713FC: .4byte 0x03000DE0
 	thumb_func_end CB2_EggHatch_0
 
@@ -785,7 +785,7 @@ _0807142C: .4byte 0x02037280
 _08071430: .4byte 0x02024190
 _08071434: .4byte 0x02021C68
 _08071438: .4byte 0x03000DE0
-_0807143C: .4byte 0x08085A31
+_0807143C: .4byte CB2_ReturnToField
 	thumb_func_end EggHatchSetMonNickname
 
 	thumb_func_start Task_EggHatchPlayBGM
@@ -901,7 +901,7 @@ _080714C4: @ jump table
 	.align 2, 0
 _08071538: .4byte sSpriteTemplate_Egg
 _0807153C: .4byte 0x03000DE0
-_08071540: .4byte 0x08071441
+_08071540: .4byte Task_EggHatchPlayBGM
 .LCB2_EggHatch_1_Case1:
 	ldr r0, _08071568
 	ldrb r1, [r0, #7]
@@ -951,7 +951,7 @@ _0807157E:
 	b _08071816
 	.align 2, 0
 _0807159C: .4byte 0x020205AC
-_080715A0: .4byte 0x08071845
+_080715A0: .4byte SpriteCB_Egg_0
 .LCB2_EggHatch_1_Case3:
 	ldr r4, _080715F0
 	ldr r2, [r5]
@@ -1198,7 +1198,7 @@ _0807174C:
 _080717B4: .4byte 0x03000DE0
 _080717B8: .4byte 0x02024190
 _080717BC: .4byte 0x02021C68
-_080717C0: .4byte 0x08071401
+_080717C0: .4byte EggHatchSetMonNickname
 .LCB2_EggHatch_1_Case11:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1253,7 +1253,7 @@ _08071816:
 	.align 2, 0
 _08071838: .4byte 0x02037C74
 _0807183C: .4byte 0x03000DE0
-_08071840: .4byte 0x08085A31
+_08071840: .4byte CB2_ReturnToField
 	thumb_func_end CB2_EggHatch_1
 
 	thumb_func_start SpriteCB_Egg_0
@@ -1273,7 +1273,7 @@ SpriteCB_Egg_0: @ 0x08071844
 	strh r0, [r4, #0x2e]
 	b _08071894
 	.align 2, 0
-_08071860: .4byte 0x0807189D
+_08071860: .4byte SpriteCB_Egg_1
 _08071864:
 	ldrh r0, [r4, #0x30]
 	adds r0, #0x14
@@ -1327,7 +1327,7 @@ SpriteCB_Egg_1: @ 0x0807189C
 	strh r1, [r4, #0x32]
 	b _080718F8
 	.align 2, 0
-_080718C8: .4byte 0x08071901
+_080718C8: .4byte SpriteCB_Egg_2
 _080718CC:
 	ldrh r0, [r4, #0x30]
 	adds r0, #0x14
@@ -1402,7 +1402,7 @@ SpriteCB_Egg_2: @ 0x08071900
 	strh r5, [r0, #0x26]
 	b _080719AE
 	.align 2, 0
-_0807195C: .4byte 0x080719B5
+_0807195C: .4byte SpriteCB_Egg_3
 _08071960: .4byte 0x03000DE0
 _08071964: .4byte 0x02024190
 _08071968: .4byte 0x020205AC
@@ -1460,7 +1460,7 @@ _080719CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080719D4: .4byte 0x080719D9
+_080719D4: .4byte SpriteCB_Egg_4
 	thumb_func_end SpriteCB_Egg_3
 
 	thumb_func_start SpriteCB_Egg_4
@@ -1526,7 +1526,7 @@ _08071A42:
 	.align 2, 0
 _08071A4C: .4byte 0x0000FFFF
 _08071A50: .4byte 0x02037C74
-_08071A54: .4byte 0x08071A59
+_08071A54: .4byte SpriteCB_Egg_5
 	thumb_func_end SpriteCB_Egg_4
 
 	thumb_func_start SpriteCB_Egg_5

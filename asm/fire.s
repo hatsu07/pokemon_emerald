@@ -31,8 +31,8 @@ AnimFireSpiralInward: @ 0x08109718
 	bx r0
 	.align 2, 0
 _0810974C: .4byte 0x020380BE
-_08109750: .4byte 0x080A34C5
-_08109754: .4byte 0x080A5C15
+_08109750: .4byte DestroyAnimSprite
+_08109754: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimFireSpiralInward
 
 	thumb_func_start AnimFireSpread
@@ -64,8 +64,8 @@ AnimFireSpread: @ 0x08109758
 	bx r0
 	.align 2, 0
 _08109790: .4byte 0x020380BE
-_08109794: .4byte 0x080A5E35
-_08109798: .4byte 0x080A34C5
+_08109794: .4byte TranslateSpriteLinearFixedPoint
+_08109798: .4byte DestroyAnimSprite
 	thumb_func_end AnimFireSpread
 
 	thumb_func_start AnimFirePlume
@@ -122,7 +122,7 @@ _081097EE:
 	bx r0
 	.align 2, 0
 _08109804: .4byte 0x020380BE
-_08109808: .4byte 0x08109879
+_08109808: .4byte AnimLargeFlame_Step
 	thumb_func_end AnimFirePlume
 
 	thumb_func_start AnimLargeFlame
@@ -178,7 +178,7 @@ _08109858:
 	bx r0
 	.align 2, 0
 _08109870: .4byte 0x020380BE
-_08109874: .4byte 0x08109879
+_08109874: .4byte AnimLargeFlame_Step
 	thumb_func_end AnimLargeFlame
 
 	thumb_func_start AnimLargeFlame_Step
@@ -271,7 +271,7 @@ _081098F2:
 	bx r0
 	.align 2, 0
 _08109920: .4byte 0x020380BE
-_08109924: .4byte 0x08109929
+_08109924: .4byte AnimUnusedSmallEmber_Step
 	thumb_func_end AnimUnusedSmallEmber
 
 	thumb_func_start AnimUnusedSmallEmber_Step
@@ -372,8 +372,8 @@ AnimSunlight: @ 0x081099BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081099E0: .4byte 0x080A67B5
-_081099E4: .4byte 0x080A34C5
+_081099E0: .4byte InitAndRunAnimFastLinearTranslation
+_081099E4: .4byte DestroyAnimSprite
 	thumb_func_end AnimSunlight
 
 	thumb_func_start AnimEmberFlare
@@ -422,7 +422,7 @@ _08109A2E:
 _08109A40: .4byte 0x020380D6
 _08109A44: .4byte 0x020380D7
 _08109A48: .4byte 0x020380BE
-_08109A4C: .4byte 0x080A7201
+_08109A4C: .4byte AnimTravelDiagonally
 	thumb_func_end AnimEmberFlare
 
 	thumb_func_start AnimBurnFlame
@@ -439,7 +439,7 @@ AnimBurnFlame: @ 0x08109A50
 	bx lr
 	.align 2, 0
 _08109A64: .4byte 0x020380BE
-_08109A68: .4byte 0x080A7201
+_08109A68: .4byte AnimTravelDiagonally
 	thumb_func_end AnimBurnFlame
 
 	thumb_func_start AnimFireRing
@@ -460,7 +460,7 @@ AnimFireRing: @ 0x08109A6C
 	bx r0
 	.align 2, 0
 _08109A8C: .4byte 0x020380BE
-_08109A90: .4byte 0x08109A95
+_08109A90: .4byte AnimFireRingStep1
 	thumb_func_end AnimFireRing
 
 	thumb_func_start AnimFireRingStep1
@@ -504,7 +504,7 @@ _08109ADE:
 	bx r0
 	.align 2, 0
 _08109AE4: .4byte 0x020380D7
-_08109AE8: .4byte 0x08109AED
+_08109AE8: .4byte AnimFireRingStep2
 	thumb_func_end AnimFireRingStep1
 
 	thumb_func_start AnimFireRingStep2
@@ -539,7 +539,7 @@ AnimFireRingStep2: @ 0x08109AEC
 	b _08109B5E
 	.align 2, 0
 _08109B2C: .4byte 0x020380D7
-_08109B30: .4byte 0x08109B65
+_08109B30: .4byte AnimFireRingStep3
 _08109B34:
 	movs r1, #0x3c
 	ldrsh r0, [r6, r1]
@@ -640,8 +640,8 @@ AnimFireCross: @ 0x08109BB4
 	bx r0
 	.align 2, 0
 _08109BE8: .4byte 0x020380BE
-_08109BEC: .4byte 0x080A34C5
-_08109BF0: .4byte 0x080A5E05
+_08109BEC: .4byte DestroyAnimSprite
+_08109BF0: .4byte TranslateSpriteLinear
 	thumb_func_end AnimFireCross
 
 	thumb_func_start AnimFireSpiralOutward
@@ -671,8 +671,8 @@ AnimFireSpiralOutward: @ 0x08109BF4
 	bx r0
 	.align 2, 0
 _08109C28: .4byte 0x020380BE
-_08109C2C: .4byte 0x080A5D79
-_08109C30: .4byte 0x08109C35
+_08109C2C: .4byte WaitAnimForDuration
+_08109C30: .4byte AnimFireSpiralOutward_Step1
 	thumb_func_end AnimFireSpiralOutward
 
 	thumb_func_start AnimFireSpiralOutward_Step1
@@ -695,7 +695,7 @@ AnimFireSpiralOutward_Step1: @ 0x08109C34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08109C58: .4byte 0x08109C5D
+_08109C58: .4byte AnimFireSpiralOutward_Step2
 	thumb_func_end AnimFireSpiralOutward_Step1
 
 	thumb_func_start AnimFireSpiralOutward_Step2
@@ -792,7 +792,7 @@ AnimTask_EruptionLaunchRocks: @ 0x08109CB0
 _08109D10: .4byte 0x03005B60
 _08109D14: .4byte 0x020205AC
 _08109D18: .4byte 0x020380D6
-_08109D1C: .4byte 0x08109D21
+_08109D1C: .4byte AnimTask_EruptionLaunchRocks_Step
 	thumb_func_end AnimTask_EruptionLaunchRocks
 
 	thumb_func_start AnimTask_EruptionLaunchRocks_Step
@@ -1526,7 +1526,7 @@ AnimEruptionFallingRock: @ 0x0810A260
 _0810A2A4: .4byte 0x020380BE
 _0810A2A8: .4byte 0x000003FF
 _0810A2AC: .4byte 0xFFFFFC00
-_0810A2B0: .4byte 0x0810A2B5
+_0810A2B0: .4byte AnimEruptionFallingRock_Step
 	thumb_func_end AnimEruptionFallingRock
 
 	thumb_func_start AnimEruptionFallingRock_Step
@@ -1782,7 +1782,7 @@ _0810A48E:
 	bx r0
 	.align 2, 0
 _0810A494: .4byte 0x020380D7
-_0810A498: .4byte 0x0810A49D
+_0810A498: .4byte AnimWillOWispOrb_Step
 	thumb_func_end AnimWillOWispOrb
 
 	thumb_func_start AnimWillOWispOrb_Step
@@ -2025,7 +2025,7 @@ _0810A632:
 _0810A66C: .4byte 0x03005B60
 _0810A670: .4byte 0x020380D6
 _0810A674: .4byte 0x020380D7
-_0810A678: .4byte 0x0810A67D
+_0810A678: .4byte AnimTask_MoveHeatWaveTargets_Step
 	thumb_func_end AnimTask_MoveHeatWaveTargets
 
 	thumb_func_start AnimTask_MoveHeatWaveTargets_Step

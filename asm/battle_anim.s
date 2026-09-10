@@ -200,7 +200,7 @@ _080A339C: .4byte 0x020380D4
 _080A33A0: .4byte 0x020380D0
 _080A33A4: .4byte 0x0203809D
 _080A33A8: .4byte 0x02038098
-_080A33AC: .4byte 0x080A35AD
+_080A33AC: .4byte ScriptCmd_hang1
 _080A33B0:
 	ldr r3, _080A33E4
 	ldr r5, _080A33E8
@@ -234,7 +234,7 @@ _080A33E4: .4byte 0x020380D4
 _080A33E8: .4byte 0x020380D0
 _080A33EC: .4byte 0x0203809D
 _080A33F0: .4byte 0x02038098
-_080A33F4: .4byte 0x080A35AD
+_080A33F4: .4byte ScriptCmd_hang1
 _080A33F8: .4byte 0x02039BD4
 _080A33FC: .4byte 0x020380D8
 _080A3400:
@@ -460,7 +460,7 @@ WaitAnimFrameCount: @ 0x080A3580
 	.align 2, 0
 _080A3598: .4byte 0x0203809C
 _080A359C: .4byte 0x02038098
-_080A35A0: .4byte 0x080A35AD
+_080A35A0: .4byte ScriptCmd_hang1
 _080A35A4:
 	subs r0, r1, #1
 _080A35A6:
@@ -550,7 +550,7 @@ _080A3640: .4byte gBattleAnimData_084EA2D8
 _080A3644: .4byte 0xFFFFD8F0
 _080A3648: .4byte 0x0203809C
 _080A364C: .4byte 0x02038098
-_080A3650: .4byte 0x080A3581
+_080A3650: .4byte WaitAnimFrameCount
 	thumb_func_end ScriptCmd_loadspritegfx
 
 	thumb_func_start ScriptCmd_unloadspritegfx
@@ -809,7 +809,7 @@ _080A382E:
 _080A3840: .4byte 0x02038090
 _080A3844: .4byte 0x0203809C
 _080A3848: .4byte 0x02038098
-_080A384C: .4byte 0x080A3581
+_080A384C: .4byte WaitAnimFrameCount
 	thumb_func_end ScriptCmd_delay
 
 	thumb_func_start ScriptCmd_waitbgfadein
@@ -1070,7 +1070,7 @@ _080A3A10:
 	ldr r0, _080A3A54
 	b _080A3A60
 	.align 2, 0
-_080A3A4C: .4byte 0x080A40A1
+_080A3A4C: .4byte task_pA_ma0A_obj_to_bg_pal
 _080A3A50: .4byte 0x02022ACC
 _080A3A54: .4byte 0x02022ACE
 _080A3A58:
@@ -1206,7 +1206,7 @@ _080A3B5C:
 	movs r5, #0
 	b _080A3B6E
 	.align 2, 0
-_080A3B60: .4byte 0x080A39BD
+_080A3B60: .4byte Task_InitUpdateMonBg
 _080A3B64: .4byte 0x0203809E
 _080A3B68: .4byte 0x03005B60
 _080A3B6C:
@@ -1250,13 +1250,13 @@ _080A3BA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3BBC: .4byte 0x080A39BD
+_080A3BBC: .4byte Task_InitUpdateMonBg
 _080A3BC0: .4byte 0x0203809E
 _080A3BC4: .4byte 0x03005B60
 _080A3BC8: .4byte 0x02038090
 _080A3BCC: .4byte 0x0203809C
 _080A3BD0: .4byte 0x02038098
-_080A3BD4: .4byte 0x080A3581
+_080A3BD4: .4byte WaitAnimFrameCount
 	thumb_func_end ScriptCmd_monbg
 
 	thumb_func_start IsBattlerSpriteVisible
@@ -2048,7 +2048,7 @@ _080A4212:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A423C: .4byte 0x080A4249
+_080A423C: .4byte Task_ClearMonBg
 _080A4240: .4byte 0x03005B60
 _080A4244: .4byte 0x02038090
 	thumb_func_end ScriptCmd_clearmonbg
@@ -2342,7 +2342,7 @@ _080A4442:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A446C: .4byte 0x080A4479
+_080A446C: .4byte Task_ClearMonBgStatic
 _080A4470: .4byte 0x03005B60
 _080A4474: .4byte 0x02038090
 	thumb_func_end ScriptCmd_clearmonbg_23
@@ -2714,7 +2714,7 @@ ScriptCmd_fadetobg: @ 0x080A46E0
 	bx r0
 	.align 2, 0
 _080A4714: .4byte 0x02038090
-_080A4718: .4byte 0x080A47BD
+_080A4718: .4byte Task_FadeToBg
 _080A471C: .4byte 0x03005B60
 _080A4720: .4byte 0x020380D3
 	thumb_func_end ScriptCmd_fadetobg
@@ -2753,7 +2753,7 @@ ScriptCmd_fadetobgfromset: @ 0x080A4724
 	b _080A47A2
 	.align 2, 0
 _080A4764: .4byte 0x02038090
-_080A4768: .4byte 0x080A47BD
+_080A4768: .4byte Task_FadeToBg
 _080A476C: .4byte 0x03005B60
 _080A4770:
 	ldr r0, _080A478C
@@ -3035,7 +3035,7 @@ ScriptCmd_restorebg: @ 0x080A4974
 	bx r0
 	.align 2, 0
 _080A49A4: .4byte 0x02038090
-_080A49A8: .4byte 0x080A47BD
+_080A49A8: .4byte Task_FadeToBg
 _080A49AC: .4byte 0x03005B60
 _080A49B0: .4byte 0x0000FFFF
 _080A49B4: .4byte 0x020380D3
@@ -3512,7 +3512,7 @@ ScriptCmd_panse_1B: @ 0x080A4C80
 	bx r0
 	.align 2, 0
 _080A4D30: .4byte 0x02038090
-_080A4D34: .4byte 0x080A4D41
+_080A4D34: .4byte Task_PanFromInitialToTarget
 _080A4D38: .4byte 0x03005B60
 _080A4D3C: .4byte 0x0203809F
 	thumb_func_end ScriptCmd_panse_1B
@@ -3662,7 +3662,7 @@ ScriptCmd_panse_26: @ 0x080A4DD0
 	bx r0
 	.align 2, 0
 _080A4E54: .4byte 0x02038090
-_080A4E58: .4byte 0x080A4D41
+_080A4E58: .4byte Task_PanFromInitialToTarget
 _080A4E5C: .4byte 0x03005B60
 _080A4E60: .4byte 0x0203809F
 	thumb_func_end ScriptCmd_panse_26
@@ -3754,7 +3754,7 @@ ScriptCmd_panse_27: @ 0x080A4E64
 	bx r0
 	.align 2, 0
 _080A4F14: .4byte 0x02038090
-_080A4F18: .4byte 0x080A4D41
+_080A4F18: .4byte Task_PanFromInitialToTarget
 _080A4F1C: .4byte 0x03005B60
 _080A4F20: .4byte 0x0203809F
 	thumb_func_end ScriptCmd_panse_27
@@ -3820,7 +3820,7 @@ ScriptCmd_loopsewithpan: @ 0x080A4F24
 	bx r0
 	.align 2, 0
 _080A4F9C: .4byte 0x02038090
-_080A4FA0: .4byte 0x080A4FAD
+_080A4FA0: .4byte Task_LoopAndPlaySE
 _080A4FA4: .4byte 0x03005B60
 _080A4FA8: .4byte 0x0203809F
 	thumb_func_end ScriptCmd_loopsewithpan
@@ -3924,7 +3924,7 @@ ScriptCmd_waitplaysewithpan: @ 0x080A5008
 	bx r0
 	.align 2, 0
 _080A506C: .4byte 0x02038090
-_080A5070: .4byte 0x080A507D
+_080A5070: .4byte Task_WaitAndPlaySE
 _080A5074: .4byte 0x03005B60
 _080A5078: .4byte 0x0203809F
 	thumb_func_end ScriptCmd_waitplaysewithpan

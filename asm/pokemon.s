@@ -13764,7 +13764,7 @@ CreateTask_PlayMapChosenOrBattleBGM: @ 0x0806E120
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E150: .4byte 0x0806E159
+_0806E150: .4byte Task_PlayMapChosenOrBattleBGM
 _0806E154: .4byte 0x03005B60
 	thumb_func_end CreateTask_PlayMapChosenOrBattleBGM
 
@@ -14717,7 +14717,7 @@ _0806E832:
 	b _0806E884
 	.align 2, 0
 _0806E868: .4byte sMonAnimationDelayTable
-_0806E86C: .4byte 0x0806E6FD
+_0806E86C: .4byte Task_AnimateAfterDelay
 _0806E870: .4byte 0x03005B60
 _0806E874: .4byte sMonFrontAnimIdsTable
 _0806E878:
@@ -14735,7 +14735,7 @@ _0806E886:
 	bx r0
 	.align 2, 0
 _0806E890: .4byte sMonFrontAnimIdsTable
-_0806E894: .4byte 0x080394FD
+_0806E894: .4byte SpriteCallbackDummy_2
 	thumb_func_end DoMonFrontSpriteAnimation
 
 	thumb_func_start PokemonSummaryDoMonAnimation
@@ -14787,7 +14787,7 @@ _0806E8BA:
 	b _0806E918
 	.align 2, 0
 _0806E8FC: .4byte sMonAnimationDelayTable
-_0806E900: .4byte 0x0806E739
+_0806E900: .4byte Task_PokemonSummaryAnimateAfterDelay
 _0806E904: .4byte 0x03005B60
 _0806E908: .4byte sMonFrontAnimIdsTable
 _0806E90C:
@@ -14818,7 +14818,7 @@ _0806E938:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E93C: .4byte 0x0806E739
+_0806E93C: .4byte Task_PokemonSummaryAnimateAfterDelay
 	thumb_func_end StopPokemonAnimationDelayTask
 
 	thumb_func_start BattleAnimateBackSprite
@@ -14861,7 +14861,7 @@ _0806E988:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E990: .4byte 0x080394FD
+_0806E990: .4byte SpriteCallbackDummy_2
 	thumb_func_end BattleAnimateBackSprite
 
 	thumb_func_start GetOwnOpposingLinkMultiBattlerId

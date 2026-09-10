@@ -816,7 +816,7 @@ _08089AB4:
 	.align 2, 0
 _08089ACC: .4byte 0x03005B30
 _08089AD0: .4byte 0x020205AC
-_08089AD4: .4byte 0x08089A59
+_08089AD4: .4byte CameraUpdateCallback
 	thumb_func_end InitCameraUpdateCallback
 
 	thumb_func_start CameraUpdate
@@ -1028,7 +1028,7 @@ InstallCameraPanAheadCallback: @ 0x08089C48
 	bx lr
 	.align 2, 0
 _08089C64: .4byte 0x03000E30
-_08089C68: .4byte 0x08089CC5
+_08089C68: .4byte CameraPanningCB_PanAhead
 _08089C6C: .4byte 0x03000E2C
 _08089C70: .4byte 0x03000E28
 _08089C74: .4byte 0x03000E2A

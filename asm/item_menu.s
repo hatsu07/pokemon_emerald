@@ -36,7 +36,7 @@ CB2_BagMenuFromStartMenu: @ 0x081AA914
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA924: .4byte 0x08085AFD
+_081AA924: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end CB2_BagMenuFromStartMenu
 
 	thumb_func_start CB2_BagMenuFromBattle
@@ -52,7 +52,7 @@ CB2_BagMenuFromBattle: @ 0x081AA928
 	bl GoToBagMenu
 	b _081AA94C
 	.align 2, 0
-_081AA940: .4byte 0x0805996D
+_081AA940: .4byte CB2_SetUpReshowBattleScreenAfterMenu
 _081AA944:
 	ldr r1, _081AA950
 	movs r0, #1
@@ -61,7 +61,7 @@ _081AA94C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA950: .4byte 0x0805996D
+_081AA950: .4byte CB2_SetUpReshowBattleScreenAfterMenu
 	thumb_func_end CB2_BagMenuFromBattle
 
 	thumb_func_start CB2_ChooseBerry
@@ -74,7 +74,7 @@ CB2_ChooseBerry: @ 0x081AA954
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA964: .4byte 0x08085B19
+_081AA964: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end CB2_ChooseBerry
 
 	thumb_func_start ChooseBerryForMachine
@@ -98,7 +98,7 @@ CB2_GoToSellMenu: @ 0x081AA978
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA988: .4byte 0x080DF195
+_081AA988: .4byte CB2_ExitSellMenu
 	thumb_func_end CB2_GoToSellMenu
 
 	thumb_func_start CB2_GoToItemDepositMenu
@@ -111,7 +111,7 @@ CB2_GoToItemDepositMenu: @ 0x081AA98C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA99C: .4byte 0x0816B141
+_081AA99C: .4byte CB2_PlayerPCExitBagMenu
 	thumb_func_end CB2_GoToItemDepositMenu
 
 	thumb_func_start ApprenticeOpenBagMenu
@@ -129,7 +129,7 @@ ApprenticeOpenBagMenu: @ 0x081AA9A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA9BC: .4byte 0x081ADC79
+_081AA9BC: .4byte bag_menu_leave_maybe_3
 _081AA9C0: .4byte 0x02037282
 _081AA9C4: .4byte 0x02037290
 	thumb_func_end ApprenticeOpenBagMenu
@@ -147,7 +147,7 @@ FavorLadyOpenBagMenu: @ 0x081AA9C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AA9E0: .4byte 0x081ADCC9
+_081AA9E0: .4byte CB2_FavorLadyExitBagMenu
 _081AA9E4: .4byte 0x02037290
 	thumb_func_end FavorLadyOpenBagMenu
 
@@ -164,7 +164,7 @@ QuizLadyOpenBagMenu: @ 0x081AA9E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AAA00: .4byte 0x081ADD0D
+_081AAA00: .4byte CB2_QuizLadyExitBagMenu
 _081AAA04: .4byte 0x02037290
 	thumb_func_end QuizLadyOpenBagMenu
 
@@ -264,7 +264,7 @@ _081AAAC0: .4byte 0x0000081A
 _081AAAC4: .4byte 0x0000081E
 _081AAAC8: .4byte 0x0000081F
 _081AAACC: .4byte 0x00000804
-_081AAAD0: .4byte 0x081AAB05
+_081AAAD0: .4byte CB2_Bag
 	thumb_func_end GoToBagMenu
 
 	thumb_func_start c2_bag_3
@@ -598,8 +598,8 @@ _081AAD9C:
 	movs r0, #1
 	b _081AADB6
 	.align 2, 0
-_081AADAC: .4byte 0x081AAAF1
-_081AADB0: .4byte 0x081AAAD5
+_081AADAC: .4byte vblank_cb_bag_menu
+_081AADB0: .4byte c2_bag_3
 _081AADB4:
 	movs r0, #0
 _081AADB6:
@@ -810,7 +810,7 @@ CreateBagInputHandlerTask: @ 0x081AAF60
 	ldr r0, _081AAF70
 	b _081AAF76
 	.align 2, 0
-_081AAF70: .4byte 0x081ADBA5
+_081AAF70: .4byte Task_WallyTutorialBagMenu
 _081AAF74:
 	ldr r0, _081AAF84
 _081AAF76:
@@ -821,7 +821,7 @@ _081AAF76:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AAF84: .4byte 0x081ABAB5
+_081AAF84: .4byte Task_BagMenu
 	thumb_func_end CreateBagInputHandlerTask
 
 	thumb_func_start AllocateBagItemListBuffers
@@ -1729,7 +1729,7 @@ Task_FadeAndCloseBagMenu: @ 0x081AB6A4
 	bx r0
 	.align 2, 0
 _081AB6D4: .4byte 0x03005B60
-_081AB6D8: .4byte 0x081AB6DD
+_081AB6D8: .4byte TaskCloseBagMenu_2
 	thumb_func_end Task_FadeAndCloseBagMenu
 
 	thumb_func_start TaskCloseBagMenu_2
@@ -2380,7 +2380,7 @@ _081ABBCC:
 	.align 2, 0
 _081ABBE8: .4byte 0x0203CB48
 _081ABBEC: .4byte 0x03005B68
-_081ABBF0: .4byte 0x081AB6A5
+_081ABBF0: .4byte Task_FadeAndCloseBagMenu
 _081ABBF4:
 	movs r0, #5
 	bl PlaySE
@@ -2455,7 +2455,7 @@ set_callback3_to_bag: @ 0x081ABC58
 	bx r0
 	.align 2, 0
 _081ABC94: .4byte 0x03005B60
-_081ABC98: .4byte 0x081ABAB5
+_081ABC98: .4byte Task_BagMenu
 	thumb_func_end set_callback3_to_bag
 
 	thumb_func_start GetSwitchBagPocketDirection
@@ -2714,7 +2714,7 @@ _081ABE46:
 _081ABEAC: .4byte 0x02021C7C
 _081ABEB0: .4byte gText_BagPocketNameTable
 _081ABEB4: .4byte 0x0203CB24
-_081ABEB8: .4byte 0x081ABEC1
+_081ABEB8: .4byte Task_SwitchBagPocket
 _081ABEBC: .4byte 0x03005B60
 	thumb_func_end SwitchBagPocket
 
@@ -3054,7 +3054,7 @@ _081AC170: .4byte 0x0000081A
 _081AC174: .4byte 0x02021C40
 _081AC178: .4byte 0x02021C7C
 _081AC17C: .4byte gText_MoveVar1Where
-_081AC180: .4byte 0x081AC185
+_081AC180: .4byte Task_HandleSwappingItemsInput
 	thumb_func_end BagMenu_SwapItems
 
 	thumb_func_start Task_HandleSwappingItemsInput
@@ -3273,7 +3273,7 @@ _081AC340: .4byte 0x0000081A
 _081AC344: .4byte 0x0203CB2C
 _081AC348: .4byte 0x03006050
 _081AC34C: .4byte 0x03005B68
-_081AC350: .4byte 0x081ABAB5
+_081AC350: .4byte Task_BagMenu
 	thumb_func_end DoItemSwap
 
 	thumb_func_start BagMenu_CancelItemSwap
@@ -3357,7 +3357,7 @@ _081AC3F4: .4byte 0x0203CB24
 _081AC3F8: .4byte 0x0203CB20
 _081AC3FC: .4byte 0x0000081A
 _081AC400: .4byte 0x03006050
-_081AC404: .4byte 0x081ABAB5
+_081AC404: .4byte Task_BagMenu
 	thumb_func_end BagMenu_CancelItemSwap
 
 	thumb_func_start OpenContextMenu
@@ -4034,7 +4034,7 @@ Task_ItemContext_Normal: @ 0x081AC9A8
 _081AC9D0: .4byte 0x0203CB20
 _081AC9D4: .4byte 0x00000828
 _081AC9D8: .4byte 0x03005B60
-_081AC9DC: .4byte 0x081AC9FD
+_081AC9DC: .4byte Task_HandleInBattleItemMenuInput
 _081AC9E0:
 	ldr r0, _081AC9F4
 	lsls r1, r4, #2
@@ -4049,7 +4049,7 @@ _081AC9EC:
 	bx r0
 	.align 2, 0
 _081AC9F4: .4byte 0x03005B60
-_081AC9F8: .4byte 0x081ACA71
+_081AC9F8: .4byte Task_HandleOutOfBattleItemMenuInput
 	thumb_func_end Task_ItemContext_Normal
 
 	thumb_func_start Task_HandleInBattleItemMenuInput
@@ -4487,7 +4487,7 @@ _081ACD6C: .4byte 0x0203CB48
 _081ACD70: .4byte 0x02021C40
 _081ACD74: .4byte 0x02021C7C
 _081ACD78: .4byte gText_TossHowManyVar1s
-_081ACD7C: .4byte 0x081ACE3D
+_081ACD7C: .4byte Task_ChooseHowManyToToss
 	thumb_func_end ItemMenu_Toss
 
 	thumb_func_start BagMenu_TossItems
@@ -4695,7 +4695,7 @@ _081ACF34: .4byte 0x02021C40
 _081ACF38: .4byte 0x02021C54
 _081ACF3C: .4byte 0x02021C7C
 _081ACF40: .4byte gText_ThrewAwayVar2Var1s
-_081ACF44: .4byte 0x081ACF49
+_081ACF44: .4byte Task_ActuallyToss
 	thumb_func_end BagMenu_ConfirmToss
 
 	thumb_func_start Task_ActuallyToss
@@ -4855,7 +4855,7 @@ ItemMenu_Give: @ 0x081AD070
 	.align 2, 0
 _081AD098: .4byte 0x0203CB48
 _081AD09C: .4byte gText_CantWriteMail
-_081AD0A0: .4byte 0x081AD149
+_081AD0A0: .4byte HandleErrorMessage
 _081AD0A4:
 	ldrh r0, [r5]
 	bl ItemId_GetImportance
@@ -4879,7 +4879,7 @@ _081AD0C2:
 	b _081AD0E2
 	.align 2, 0
 _081AD0D4: .4byte 0x0203CB20
-_081AD0D8: .4byte 0x081B7C01
+_081AD0D8: .4byte CB2_ChooseMonToGiveItem
 _081AD0DC:
 	adds r0, r6, #0
 	bl BagMenu_PrintItemCantBeHeld
@@ -4902,7 +4902,7 @@ BagMenu_PrintThereIsNoPokemon: @ 0x081AD0E8
 	bx r0
 	.align 2, 0
 _081AD0FC: .4byte gText_NoPokemon
-_081AD100: .4byte 0x081AD149
+_081AD100: .4byte HandleErrorMessage
 	thumb_func_end BagMenu_PrintThereIsNoPokemon
 
 	thumb_func_start BagMenu_PrintItemCantBeHeld
@@ -4932,7 +4932,7 @@ _081AD134: .4byte 0x0203CB48
 _081AD138: .4byte 0x02021C40
 _081AD13C: .4byte 0x02021C7C
 _081AD140: .4byte gText_Var1CantBeHeld
-_081AD144: .4byte 0x081AD149
+_081AD144: .4byte HandleErrorMessage
 	thumb_func_end BagMenu_PrintItemCantBeHeld
 
 	thumb_func_start HandleErrorMessage
@@ -4972,7 +4972,7 @@ ItemMenu_CheckTag: @ 0x081AD170
 	bx r0
 	.align 2, 0
 _081AD188: .4byte 0x0203CB20
-_081AD18C: .4byte 0x08177AFD
+_081AD18C: .4byte DoBerryTagScreen
 	thumb_func_end ItemMenu_CheckTag
 
 	thumb_func_start ItemMenu_Cancel
@@ -5061,7 +5061,7 @@ item_menu_type_2: @ 0x081AD214
 	.align 2, 0
 _081AD238: .4byte 0x0203CB48
 _081AD23C: .4byte gText_CantWriteMail
-_081AD240: .4byte 0x081AD149
+_081AD240: .4byte HandleErrorMessage
 _081AD244:
 	ldrh r0, [r4]
 	bl IsHoldingItemAllowed
@@ -5085,7 +5085,7 @@ _081AD244:
 _081AD270: .4byte 0x02021C40
 _081AD274: .4byte 0x02021C7C
 _081AD278: .4byte sText_Var1CantBeHeldHere
-_081AD27C: .4byte 0x081AD149
+_081AD27C: .4byte HandleErrorMessage
 _081AD280:
 	ldr r0, _081AD29C
 	ldrb r0, [r0, #5]
@@ -5131,7 +5131,7 @@ item_menu_type_b: @ 0x081AD2AC
 	.align 2, 0
 _081AD2D0: .4byte 0x0203CB48
 _081AD2D4: .4byte gText_CantWriteMail
-_081AD2D8: .4byte 0x081AD149
+_081AD2D8: .4byte HandleErrorMessage
 _081AD2DC:
 	ldr r0, _081AD300
 	ldrb r0, [r0, #5]
@@ -5153,7 +5153,7 @@ _081AD2DC:
 	.align 2, 0
 _081AD300: .4byte 0x0203CB24
 _081AD304: .4byte 0x03005B60
-_081AD308: .4byte 0x081AB6A5
+_081AD308: .4byte Task_FadeAndCloseBagMenu
 _081AD30C:
 	adds r0, r4, #0
 	bl BagMenu_PrintItemCantBeHeld
@@ -5285,7 +5285,7 @@ _081AD418: .4byte 0x0203CB48
 _081AD41C: .4byte 0x02021C54
 _081AD420: .4byte 0x02021C7C
 _081AD424: .4byte gText_CantBuyKeyItem
-_081AD428: .4byte 0x081AB969
+_081AD428: .4byte BagMenu_InitListsMenu
 _081AD42C:
 	movs r0, #1
 	strh r0, [r4, #0x10]
@@ -5318,7 +5318,7 @@ _081AD462:
 _081AD468: .4byte 0x02021C54
 _081AD46C: .4byte 0x02021C7C
 _081AD470: .4byte gText_HowManyToSell
-_081AD474: .4byte 0x081AD529
+_081AD474: .4byte InitSellHowManyInput
 	thumb_func_end DisplaySellItemAskString
 
 	thumb_func_start DisplaySellItemPriceAndConfirm
@@ -5363,7 +5363,7 @@ _081AD4C8: .4byte 0x02021C40
 _081AD4CC: .4byte 0x0203CB48
 _081AD4D0: .4byte 0x02021C7C
 _081AD4D4: .4byte gText_ICanPayVar1
-_081AD4D8: .4byte 0x081AD4DD
+_081AD4D8: .4byte AskSellItems
 	thumb_func_end DisplaySellItemPriceAndConfirm
 
 	thumb_func_start AskSellItems
@@ -5442,7 +5442,7 @@ InitSellHowManyInput: @ 0x081AD528
 	.align 2, 0
 _081AD570: .4byte 0x03005B68
 _081AD574: .4byte 0x0203CB48
-_081AD578: .4byte 0x081AD5A9
+_081AD578: .4byte Task_ChooseHowManyToSell
 	thumb_func_end InitSellHowManyInput
 
 	thumb_func_start bag_menu_leave_maybe_2
@@ -5601,7 +5601,7 @@ _081AD6C8: .4byte 0x02021C54
 _081AD6CC: .4byte 0x02021C40
 _081AD6D0: .4byte 0x02021C7C
 _081AD6D4: .4byte gText_TurnedOverVar1ForVar2
-_081AD6D8: .4byte 0x081AD6DD
+_081AD6D8: .4byte SellItem
 	thumb_func_end BagMenu_ConfirmSell
 
 	thumb_func_start SellItem
@@ -5710,7 +5710,7 @@ _081AD7C0: .4byte 0x03005AEC
 _081AD7C4: .4byte 0x03006050
 _081AD7C8: .4byte 0x0203CB20
 _081AD7CC: .4byte 0x00000819
-_081AD7D0: .4byte 0x081AD7D5
+_081AD7D0: .4byte WaitAfterItemSell
 	thumb_func_end SellItem
 
 	thumb_func_start WaitAfterItemSell
@@ -5800,7 +5800,7 @@ _081AD87C: .4byte 0x0203CB48
 _081AD880: .4byte 0x02021C40
 _081AD884: .4byte 0x02021C7C
 _081AD888: .4byte sText_DepositHowManyVar1
-_081AD88C: .4byte 0x081AD891
+_081AD88C: .4byte Task_ChooseHowManyToDeposit
 	thumb_func_end DisplayDepositItemAskString
 
 	thumb_func_start Task_ChooseHowManyToDeposit
@@ -5953,7 +5953,7 @@ _081AD9CC: .4byte 0x02021C40
 _081AD9D0: .4byte 0x02021C54
 _081AD9D4: .4byte 0x02021C7C
 _081AD9D8: .4byte sText_DepositedVar2Var1s
-_081AD9DC: .4byte 0x081ACF49
+_081AD9DC: .4byte Task_ActuallyToss
 _081AD9E0:
 	ldr r2, _081ADA10
 	movs r0, #2
@@ -5981,7 +5981,7 @@ _081ADA00:
 	bx r0
 	.align 2, 0
 _081ADA10: .4byte sText_NoRoomForItems
-_081ADA14: .4byte 0x081ADA19
+_081ADA14: .4byte WaitDepositErrorMessage
 	thumb_func_end TryDepositItem
 
 	thumb_func_start WaitDepositErrorMessage
@@ -6180,7 +6180,7 @@ DoWallyTutorialBagMenu: @ 0x081ADB7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ADBA0: .4byte 0x0805996D
+_081ADBA0: .4byte CB2_SetUpReshowBattleScreenAfterMenu
 	thumb_func_end DoWallyTutorialBagMenu
 
 	thumb_func_start Task_WallyTutorialBagMenu
@@ -6298,8 +6298,8 @@ bag_menu_leave_maybe_3: @ 0x081ADC78
 	bx r0
 	.align 2, 0
 _081ADC8C: .4byte 0x03005B0C
-_081ADC90: .4byte 0x0819F929
-_081ADC94: .4byte 0x08085A31
+_081ADC90: .4byte Apprentice_EnableBothScriptContexts
+_081ADC94: .4byte CB2_ReturnToField
 	thumb_func_end bag_menu_leave_maybe_3
 
 	thumb_func_start ItemMenu_GiveFavorLady
@@ -6338,8 +6338,8 @@ CB2_FavorLadyExitBagMenu: @ 0x081ADCC8
 	bx r0
 	.align 2, 0
 _081ADCDC: .4byte 0x03005B0C
-_081ADCE0: .4byte 0x0818DC01
-_081ADCE4: .4byte 0x08085A31
+_081ADCE0: .4byte FieldCallback_FavorLadyEnableScriptContexts
+_081ADCE4: .4byte CB2_ReturnToField
 	thumb_func_end CB2_FavorLadyExitBagMenu
 
 	thumb_func_start ItemMenu_ConfirmQuizLady
@@ -6373,8 +6373,8 @@ CB2_QuizLadyExitBagMenu: @ 0x081ADD0C
 	bx r0
 	.align 2, 0
 _081ADD20: .4byte 0x03005B0C
-_081ADD24: .4byte 0x0818E1C1
-_081ADD28: .4byte 0x08085A31
+_081ADD24: .4byte FieldCallback_QuizLadyEnableScriptContexts
+_081ADD28: .4byte CB2_ReturnToField
 	thumb_func_end CB2_QuizLadyExitBagMenu
 
 	thumb_func_start SetupBagMenu_Textboxes

@@ -474,7 +474,7 @@ _080AA02E:
 	.align 2, 0
 _080AA03C: .4byte sPokemonLogoShineSpriteTemplate
 _080AA040: .4byte 0x020205AC
-_080AA044: .4byte 0x080A9F1D
+_080AA044: .4byte SpriteCB_PokemonLogoShine2
 	thumb_func_end StartPokemonLogoShine
 
 	thumb_func_start CB2_GoToClearSaveDataScreen
@@ -719,7 +719,7 @@ _080AA268: .4byte 0x03002360
 	strb r1, [r0]
 	b _080AA3F2
 	.align 2, 0
-_080AA2A4: .4byte 0x080AA419
+_080AA2A4: .4byte Task_TitleScreenPhase1
 _080AA2A8: .4byte 0x03005B60
 _080AA2AC: .4byte 0x0000FFF0
 _080AA2B0: .4byte 0x03002360
@@ -743,7 +743,7 @@ _080AA2B0: .4byte 0x03002360
 	b _080AA3F2
 	.align 2, 0
 _080AA2DC: .4byte 0x0000FFFF
-_080AA2E0: .4byte 0x080AA049
+_080AA2E0: .4byte CB2_GoToClearSaveDataScreen
 _080AA2E4: .4byte 0x03002360
 .LCB2_InitTitleScreen_Case4:
 	movs r2, #0x80
@@ -853,7 +853,7 @@ _080AA3F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA3FC: .4byte 0x080AA401
+_080AA3FC: .4byte CB2_GoToCopyrightScreen
 	thumb_func_end CB2_InitTitleScreen
 
 	thumb_func_start CB2_GoToCopyrightScreen
@@ -994,7 +994,7 @@ _080AA514: .4byte 0x00003F50
 _080AA518: .4byte sVersionBannerLeftSpriteTemplate
 _080AA51C: .4byte 0x020205AC
 _080AA520: .4byte sVersionBannerRightSpriteTemplate
-_080AA524: .4byte 0x080AA529
+_080AA524: .4byte Task_TitleScreenPhase2
 	thumb_func_end Task_TitleScreenPhase1
 
 	thumb_func_start Task_TitleScreenPhase2
@@ -1136,7 +1136,7 @@ _080AA5F8:
 _080AA63C: .4byte 0x00002142
 _080AA640: .4byte 0x00000F06
 _080AA644: .4byte 0x00001741
-_080AA648: .4byte 0x080AA651
+_080AA648: .4byte Task_TitleScreenPhase3
 _080AA64C: .4byte 0x03005B60
 	thumb_func_end Task_TitleScreenPhase2
 
@@ -1175,7 +1175,7 @@ _080AA670:
 	.align 2, 0
 _080AA690: .4byte 0x03002360
 _080AA694: .4byte 0x0000FFFF
-_080AA698: .4byte 0x080AA7B5
+_080AA698: .4byte CB2_GoToMainMenu
 _080AA69C:
 	ldrh r1, [r2, #0x2c]
 	movs r0, #0x46
@@ -1230,7 +1230,7 @@ _080AA6E8:
 	b _080AA794
 	.align 2, 0
 _080AA714: .4byte 0x03002360
-_080AA718: .4byte 0x080AA825
+_080AA718: .4byte CB2_GoToBerryFixScreen
 _080AA71C:
 	movs r0, #0x28
 	movs r1, #0
@@ -1297,7 +1297,7 @@ _080AA7A0: .4byte 0x02022ACE
 _080AA7A4: .4byte 0x02022ACC
 _080AA7A8: .4byte 0x030074D0
 _080AA7AC: .4byte 0x0000FFFF
-_080AA7B0: .4byte 0x080AA7D1
+_080AA7B0: .4byte CB2_GoToResetRtcScreen
 	thumb_func_end Task_TitleScreenPhase3
 
 	thumb_func_start CB2_GoToMainMenu
@@ -1313,7 +1313,7 @@ _080AA7C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA7CC: .4byte 0x0802F341
+_080AA7CC: .4byte CB2_InitMainMenu
 	thumb_func_end CB2_GoToMainMenu
 
 	thumb_func_start CB2_GoToResetRtcScreen
@@ -1329,7 +1329,7 @@ _080AA7E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA7E8: .4byte 0x0816CCF1
+_080AA7E8: .4byte CB2_InitCopyrightScreenAfterTitleScreen
 	thumb_func_end CB2_GoToResetRtcScreen
 
 	thumb_func_start CB2_FadeToClearSaveDataScreen
@@ -1345,7 +1345,7 @@ _080AA7FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA804: .4byte 0x0817AB81
+_080AA804: .4byte CB2_InitClearSaveDataScreen
 	thumb_func_end CB2_FadeToClearSaveDataScreen
 
 	thumb_func_start CB2_GoToResetRtcScreenFromTitle
@@ -1361,7 +1361,7 @@ _080AA81A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA820: .4byte 0x0809E861
+_080AA820: .4byte CB2_InitResetRtcScreen
 	thumb_func_end CB2_GoToResetRtcScreenFromTitle
 
 	thumb_func_start CB2_GoToBerryFixScreen
@@ -1378,7 +1378,7 @@ _080AA83A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA840: .4byte 0x081BF021
+_080AA840: .4byte berry_fix_bg_hide
 	thumb_func_end CB2_GoToBerryFixScreen
 
 	thumb_func_start UpdateLegendaryMarkingColor

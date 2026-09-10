@@ -78,9 +78,9 @@ BedroomPC: @ 0x0816AC60
 _0816AC88: .4byte 0x0203B97C
 _0816AC8C: .4byte gPlayerPcData_085C0BB8
 _0816AC90: .4byte 0x0203B980
-_0816AC94: .4byte 0x080A8A41
+_0816AC94: .4byte TaskDummy
 _0816AC98: .4byte gText_PCWhatDoYouWantToDo
-_0816AC9C: .4byte 0x0816ACE1
+_0816AC9C: .4byte InitPlayerPCMenu
 	thumb_func_end BedroomPC
 
 	thumb_func_start PlayerPC
@@ -106,9 +106,9 @@ PlayerPC: @ 0x0816ACA0
 _0816ACC8: .4byte 0x0203B97C
 _0816ACCC: .4byte gPlayerPcData_085C0BBC
 _0816ACD0: .4byte 0x0203B980
-_0816ACD4: .4byte 0x080A8A41
+_0816ACD4: .4byte TaskDummy
 _0816ACD8: .4byte gText_PCWhatDoYouWantToDo
-_0816ACDC: .4byte 0x0816ACE1
+_0816ACDC: .4byte InitPlayerPCMenu
 	thumb_func_end PlayerPC
 
 	thumb_func_start InitPlayerPCMenu
@@ -203,7 +203,7 @@ _0816AD9C: .4byte 0x0203B980
 _0816ADA0: .4byte 0x085C0B98
 _0816ADA4: .4byte 0x0203B97C
 _0816ADA8: .4byte 0x03005B60
-_0816ADAC: .4byte 0x0816ADB1
+_0816ADAC: .4byte PlayerPCProcessMenuInput
 	thumb_func_end InitPlayerPCMenu
 
 	thumb_func_start PlayerPCProcessMenuInput
@@ -260,7 +260,7 @@ _0816ADDC:
 	b _0816AE64
 	.align 2, 0
 _0816AE24: .4byte 0x03005B60
-_0816AE28: .4byte 0x0816AF61
+_0816AE28: .4byte PlayerPC_TurnOff
 _0816AE2C:
 	ldrb r0, [r4, #8]
 	movs r1, #0
@@ -308,7 +308,7 @@ ReshowPlayerPC: @ 0x0816AE78
 	bx r0
 	.align 2, 0
 _0816AE8C: .4byte gText_PCWhatDoYouWantToDo
-_0816AE90: .4byte 0x0816ACE1
+_0816AE90: .4byte InitPlayerPCMenu
 	thumb_func_end ReshowPlayerPC
 
 	thumb_func_start PlayerPC_ItemStorage
@@ -332,7 +332,7 @@ PlayerPC_ItemStorage: @ 0x0816AE94
 	bx r0
 	.align 2, 0
 _0816AEB8: .4byte 0x03005B60
-_0816AEBC: .4byte 0x0816B06D
+_0816AEBC: .4byte ItemStorageMenuProcessInput
 	thumb_func_end PlayerPC_ItemStorage
 
 	thumb_func_start PlayerPC_Mailbox
@@ -356,7 +356,7 @@ PlayerPC_Mailbox: @ 0x0816AEC0
 	.align 2, 0
 _0816AEE4: .4byte 0x0203B984
 _0816AEE8: .4byte gText_NoMailHere
-_0816AEEC: .4byte 0x0816AE79
+_0816AEEC: .4byte ReshowPlayerPC
 _0816AEF0:
 	strh r1, [r5]
 	strh r1, [r5, #2]
@@ -386,7 +386,7 @@ _0816AEF0:
 	b _0816AF42
 	.align 2, 0
 _0816AF30: .4byte 0x03005B60
-_0816AF34: .4byte 0x0816B489
+_0816AF34: .4byte Mailbox_ProcessInput
 _0816AF38:
 	ldr r1, _0816AF48
 	ldr r2, _0816AF4C
@@ -398,7 +398,7 @@ _0816AF42:
 	bx r0
 	.align 2, 0
 _0816AF48: .4byte gText_NoMailHere
-_0816AF4C: .4byte 0x0816AE79
+_0816AF4C: .4byte ReshowPlayerPC
 	thumb_func_end PlayerPC_Mailbox
 
 	thumb_func_start PlayerPC_Decoration
@@ -623,7 +623,7 @@ ItemStorage_Deposit: @ 0x0816B0EC
 	bx r0
 	.align 2, 0
 _0816B10C: .4byte 0x03005B60
-_0816B110: .4byte 0x0816B115
+_0816B110: .4byte Task_ItemStorage_Deposit
 	thumb_func_end ItemStorage_Deposit
 
 	thumb_func_start Task_ItemStorage_Deposit
@@ -661,8 +661,8 @@ CB2_PlayerPCExitBagMenu: @ 0x0816B140
 	bx r0
 	.align 2, 0
 _0816B154: .4byte 0x03005B0C
-_0816B158: .4byte 0x0816B161
-_0816B15C: .4byte 0x08085A31
+_0816B158: .4byte Mailbox_DoRedrawMailboxMenuAfterReturn
+_0816B15C: .4byte CB2_ReturnToField
 	thumb_func_end CB2_PlayerPCExitBagMenu
 
 	thumb_func_start Mailbox_DoRedrawMailboxMenuAfterReturn
@@ -683,7 +683,7 @@ Mailbox_DoRedrawMailboxMenuAfterReturn: @ 0x0816B160
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B188: .4byte 0x0816B18D
+_0816B188: .4byte ItemStorage_HandleReturnToProcessInput
 	thumb_func_end Mailbox_DoRedrawMailboxMenuAfterReturn
 
 	thumb_func_start ItemStorage_HandleReturnToProcessInput
@@ -709,7 +709,7 @@ _0816B1AC:
 	bx r0
 	.align 2, 0
 _0816B1B4: .4byte 0x03005B60
-_0816B1B8: .4byte 0x0816B06D
+_0816B1B8: .4byte ItemStorageMenuProcessInput
 	thumb_func_end ItemStorage_HandleReturnToProcessInput
 
 	thumb_func_start ItemStorage_Withdraw
@@ -747,7 +747,7 @@ _0816B1F8:
 	bx r0
 	.align 2, 0
 _0816B200: .4byte gText_NoItems
-_0816B204: .4byte 0x0816AE95
+_0816B204: .4byte PlayerPC_ItemStorage
 	thumb_func_end ItemStorage_Withdraw
 
 	thumb_func_start ItemStorage_Toss
@@ -785,7 +785,7 @@ _0816B244:
 	bx r0
 	.align 2, 0
 _0816B24C: .4byte gText_NoItems
-_0816B250: .4byte 0x0816AE95
+_0816B250: .4byte PlayerPC_ItemStorage
 	thumb_func_end ItemStorage_Toss
 
 	thumb_func_start ItemStorage_WithdrawToss_Helper
@@ -836,7 +836,7 @@ ItemStorage_WithdrawToss_Helper: @ 0x0816B254
 _0816B2B8: .4byte 0x03005B68
 _0816B2BC: .4byte 0x0203B984
 _0816B2C0: .4byte 0x0203B990
-_0816B2C4: .4byte 0x0816BF8D
+_0816B2C4: .4byte ItemStorage_ProcessWithdrawTossInput
 	thumb_func_end ItemStorage_WithdrawToss_Helper
 
 	thumb_func_start ItemStorage_Exit
@@ -1160,7 +1160,7 @@ _0816B532:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B540: .4byte 0x0816B545
+_0816B540: .4byte Mailbox_PrintWhatToDoWithPlayerMailText
 	thumb_func_end Mailbox_ProcessInput
 
 	thumb_func_start Mailbox_PrintWhatToDoWithPlayerMailText
@@ -1202,7 +1202,7 @@ _0816B590: .4byte 0x0203B984
 _0816B594: .4byte 0x00002BF2
 _0816B598: .4byte 0x02021C7C
 _0816B59C: .4byte gText_WhatToDoWithVar1sMail
-_0816B5A0: .4byte 0x0816B5E9
+_0816B5A0: .4byte Mailbox_PrintMailOptions
 	thumb_func_end Mailbox_PrintWhatToDoWithPlayerMailText
 
 	thumb_func_start Mailbox_ReturnToPlayerPC
@@ -1295,7 +1295,7 @@ Mailbox_PrintMailOptions: @ 0x0816B5E8
 	.align 2, 0
 _0816B660: .4byte 0x085C0BE8
 _0816B664: .4byte 0x03005B60
-_0816B668: .4byte 0x0816B66D
+_0816B668: .4byte Mailbox_MailOptionsProcessInput
 	thumb_func_end Mailbox_PrintMailOptions
 
 	thumb_func_start Mailbox_MailOptionsProcessInput
@@ -1358,7 +1358,7 @@ Mailbox_DoMailRead: @ 0x0816B6B8
 	bx r0
 	.align 2, 0
 _0816B6DC: .4byte 0x03005B60
-_0816B6E0: .4byte 0x0816B6E5
+_0816B6E0: .4byte Mailbox_FadeAndReadMail
 	thumb_func_end Mailbox_DoMailRead
 
 	thumb_func_start Mailbox_FadeAndReadMail
@@ -1401,7 +1401,7 @@ _0816B72C: .4byte 0x02037C74
 _0816B730: .4byte 0x03005AEC
 _0816B734: .4byte 0x0203B984
 _0816B738: .4byte 0x00002BE0
-_0816B73C: .4byte 0x0816B741
+_0816B73C: .4byte Mailbox_ReturnToFieldFromReadMail
 	thumb_func_end Mailbox_FadeAndReadMail
 
 	thumb_func_start Mailbox_ReturnToFieldFromReadMail
@@ -1416,8 +1416,8 @@ Mailbox_ReturnToFieldFromReadMail: @ 0x0816B740
 	bx r0
 	.align 2, 0
 _0816B754: .4byte 0x03005B0C
-_0816B758: .4byte 0x0816B761
-_0816B75C: .4byte 0x08085A31
+_0816B758: .4byte pal_fill_for_maplights_or_black
+_0816B75C: .4byte CB2_ReturnToField
 	thumb_func_end Mailbox_ReturnToFieldFromReadMail
 
 	thumb_func_start pal_fill_for_maplights_or_black
@@ -1440,7 +1440,7 @@ pal_fill_for_maplights_or_black: @ 0x0816B760
 	bl Mailbox_DrawMailboxMenu
 	b _0816B79A
 	.align 2, 0
-_0816B78C: .4byte 0x0816B7A5
+_0816B78C: .4byte Mailbox_HandleReturnToProcessInput
 _0816B790: .4byte 0x0203B984
 _0816B794:
 	adds r0, r4, #0
@@ -1475,7 +1475,7 @@ _0816B7C4:
 	bx r0
 	.align 2, 0
 _0816B7CC: .4byte 0x03005B60
-_0816B7D0: .4byte 0x0816B489
+_0816B7D0: .4byte Mailbox_ProcessInput
 	thumb_func_end Mailbox_HandleReturnToProcessInput
 
 	thumb_func_start Mailbox_MoveToBag
@@ -1490,7 +1490,7 @@ Mailbox_MoveToBag: @ 0x0816B7D4
 	bx r0
 	.align 2, 0
 _0816B7E8: .4byte gText_MessageWillBeLost
-_0816B7EC: .4byte 0x0816B7F1
+_0816B7EC: .4byte Mailbox_DrawYesNoBeforeMove
 	thumb_func_end Mailbox_MoveToBag
 
 	thumb_func_start Mailbox_DrawYesNoBeforeMove
@@ -1512,7 +1512,7 @@ Mailbox_DrawYesNoBeforeMove: @ 0x0816B7F0
 	bx r0
 	.align 2, 0
 _0816B810: .4byte 0x03005B60
-_0816B814: .4byte 0x0816B819
+_0816B814: .4byte Mailbox_MoveToBagYesNoPrompt
 	thumb_func_end Mailbox_DrawYesNoBeforeMove
 
 	thumb_func_start Mailbox_MoveToBagYesNoPrompt
@@ -1585,7 +1585,7 @@ _0816B894: .4byte 0x03005AEC
 _0816B898: .4byte 0x0203B984
 _0816B89C: .4byte 0x00002BE0
 _0816B8A0: .4byte gText_BagIsFull
-_0816B8A4: .4byte 0x0816BA15
+_0816B8A4: .4byte Mailbox_Cancel
 _0816B8A8:
 	ldr r1, _0816B8E4
 	ldr r2, _0816B8E8
@@ -1616,7 +1616,7 @@ _0816B8DC:
 	bx r0
 	.align 2, 0
 _0816B8E4: .4byte gText_MailToBagMessageErased
-_0816B8E8: .4byte 0x0816BA15
+_0816B8E8: .4byte Mailbox_Cancel
 	thumb_func_end Mailbox_DoMailMoveToBag
 
 	thumb_func_start Mailbox_CancelMoveToBag
@@ -1659,7 +1659,7 @@ _0816B92A:
 	bx r0
 	.align 2, 0
 _0816B930: .4byte 0x03005B60
-_0816B934: .4byte 0x0816B939
+_0816B934: .4byte Mailbox_DoGiveMailPokeMenu
 	thumb_func_end Mailbox_Give
 
 	thumb_func_start Mailbox_DoGiveMailPokeMenu
@@ -1698,8 +1698,8 @@ Mailbox_ReturnToMailListAfterDeposit: @ 0x0816B968
 	bx r0
 	.align 2, 0
 _0816B97C: .4byte 0x03005B0C
-_0816B980: .4byte 0x0816B989
-_0816B984: .4byte 0x08085A31
+_0816B980: .4byte Mailbox_UpdateMailListAfterDeposit
+_0816B984: .4byte CB2_ReturnToField
 	thumb_func_end Mailbox_ReturnToMailListAfterDeposit
 
 	thumb_func_start Mailbox_UpdateMailListAfterDeposit
@@ -1743,7 +1743,7 @@ _0816B9BE:
 	bl Mailbox_DrawMailboxMenu
 	b _0816B9EE
 	.align 2, 0
-_0816B9E0: .4byte 0x0816B7A5
+_0816B9E0: .4byte Mailbox_HandleReturnToProcessInput
 _0816B9E4: .4byte 0x0203B984
 _0816B9E8:
 	adds r0, r6, #0
@@ -1767,7 +1767,7 @@ Mailbox_NoPokemonForMail: @ 0x0816B9F8
 	bx r0
 	.align 2, 0
 _0816BA0C: .4byte gText_NoPokemon
-_0816BA10: .4byte 0x0816BA15
+_0816BA10: .4byte Mailbox_Cancel
 	thumb_func_end Mailbox_NoPokemonForMail
 
 	thumb_func_start Mailbox_Cancel
@@ -1797,7 +1797,7 @@ Mailbox_Cancel: @ 0x0816BA14
 	bx r0
 	.align 2, 0
 _0816BA4C: .4byte 0x03005B60
-_0816BA50: .4byte 0x0816B489
+_0816BA50: .4byte Mailbox_ProcessInput
 	thumb_func_end Mailbox_Cancel
 
 	thumb_func_start ItemStorage_Init
@@ -2573,7 +2573,7 @@ _0816C05C: .4byte 0x00000662
 _0816C060: .4byte 0x03006050
 _0816C064: .4byte 0x0203B984
 _0816C068: .4byte 0x03005B60
-_0816C06C: .4byte 0x0816C155
+_0816C06C: .4byte ItemStorage_ProcessInput
 	thumb_func_end ItemStorage_ProcessWithdrawTossInput
 
 	thumb_func_start ItemStorage_GetItemPcResponse
@@ -2821,7 +2821,7 @@ _0816C24C:
 	bx r0
 	.align 2, 0
 _0816C260: .4byte 0x03005B60
-_0816C264: .4byte 0x0816B06D
+_0816C264: .4byte ItemStorageMenuProcessInput
 	thumb_func_end ItemStorage_GoBackToPlayerPCMenu_InitStorage
 
 	thumb_func_start ItemStorage_ItemSwapChoosePrompt
@@ -2898,7 +2898,7 @@ _0816C300: .4byte 0x00000666
 _0816C304: .4byte 0x03005AEC
 _0816C308: .4byte 0x02021C40
 _0816C30C: .4byte 0x0000FFF7
-_0816C310: .4byte 0x0816C315
+_0816C310: .4byte ItemStorage_ProcessItemSwapInput
 	thumb_func_end ItemStorage_ItemSwapChoosePrompt
 
 	thumb_func_start ItemStorage_ProcessItemSwapInput
@@ -3090,7 +3090,7 @@ _0816C494: .4byte 0x00000666
 _0816C498: .4byte 0x03005AEC
 _0816C49C: .4byte 0x03006050
 _0816C4A0: .4byte 0x03005B60
-_0816C4A4: .4byte 0x0816C155
+_0816C4A4: .4byte ItemStorage_ProcessInput
 	thumb_func_end ItemStorage_DoItemSwap
 
 	thumb_func_start ItemStorage_UpdateSwapLinePos
@@ -3274,7 +3274,7 @@ _0816C616:
 _0816C620: .4byte 0x02021C40
 _0816C624: .4byte 0x0000FFFC
 _0816C628: .4byte 0x03005B60
-_0816C62C: .4byte 0x0816C631
+_0816C62C: .4byte ItemStorage_HandleQuantityRolling
 	thumb_func_end ItemStorage_DoItemAction
 
 	thumb_func_start ItemStorage_HandleQuantityRolling
@@ -3441,7 +3441,7 @@ _0816C788: .4byte 0x03005AEC
 _0816C78C: .4byte 0x02021C40
 _0816C790: .4byte 0x02021C54
 _0816C794: .4byte 0x0000FFFD
-_0816C798: .4byte 0x0816C915
+_0816C798: .4byte ItemStorage_HandleRemoveItem
 _0816C79C:
 	movs r0, #0
 	strh r0, [r4, #4]
@@ -3461,7 +3461,7 @@ _0816C7B2:
 	bx r0
 	.align 2, 0
 _0816C7C0: .4byte 0x0000FFFA
-_0816C7C4: .4byte 0x0816C985
+_0816C7C4: .4byte ItemStorage_WaitPressHandleResumeProcessInput
 	thumb_func_end ItemStorage_DoItemWithdraw
 
 	thumb_func_start ItemStorage_DoItemToss
@@ -3560,7 +3560,7 @@ _0816C88C:
 	bx r0
 	.align 2, 0
 _0816C89C: .4byte 0x0000FFF9
-_0816C8A0: .4byte 0x0816C985
+_0816C8A0: .4byte ItemStorage_WaitPressHandleResumeProcessInput
 	thumb_func_end ItemStorage_DoItemToss
 
 	thumb_func_start ItemStorage_ResumeInputFromYesToss
@@ -3585,7 +3585,7 @@ ItemStorage_ResumeInputFromYesToss: @ 0x0816C8A4
 	.align 2, 0
 _0816C8CC: .4byte 0x0000FFFB
 _0816C8D0: .4byte 0x03005B60
-_0816C8D4: .4byte 0x0816C915
+_0816C8D4: .4byte ItemStorage_HandleRemoveItem
 	thumb_func_end ItemStorage_ResumeInputFromYesToss
 
 	thumb_func_start ItemStorage_ResumeInputFromNoToss
@@ -3725,6 +3725,6 @@ ItemStorage_StartScrollIndicatorAndProcessInput: @ 0x0816C9D0
 	bx r0
 	.align 2, 0
 _0816C9F0: .4byte 0x03005B60
-_0816C9F4: .4byte 0x0816C155
+_0816C9F4: .4byte ItemStorage_ProcessInput
 	thumb_func_end ItemStorage_StartScrollIndicatorAndProcessInput
 

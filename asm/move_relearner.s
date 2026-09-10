@@ -33,7 +33,7 @@ TeachMoveRelearnerMove: @ 0x08160570
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160598: .4byte 0x0816059D
+_08160598: .4byte Task_WaitForFadeOut
 	thumb_func_end TeachMoveRelearnerMove
 
 	thumb_func_start Task_WaitForFadeOut
@@ -60,9 +60,9 @@ _081605C0:
 	bx r0
 	.align 2, 0
 _081605C8: .4byte 0x02037C74
-_081605CC: .4byte 0x081605D9
+_081605CC: .4byte CB2_InitLearnMove
 _081605D0: .4byte 0x03005B0C
-_081605D4: .4byte 0x080AEA65
+_081605D4: .4byte FieldCallback_ReturnToEventScript2
 	thumb_func_end Task_WaitForFadeOut
 
 	thumb_func_start CB2_InitLearnMove
@@ -119,12 +119,12 @@ CB2_InitLearnMove: @ 0x081605D8
 	.align 2, 0
 _08160658: .4byte 0x0203B900
 _0816065C: .4byte 0x02037280
-_08160660: .4byte 0x0816055D
+_08160660: .4byte VBlankCB_MoveRelearner
 _08160664: .4byte 0x0203B904
 _08160668: .4byte sMoveRelearnerSpriteSheet
 _0816066C: .4byte sMoveRelearnerPalette
 _08160670: .4byte 0x03006050
-_08160674: .4byte 0x08160765
+_08160674: .4byte CB2_MoveRelearnerMain
 	thumb_func_end CB2_InitLearnMove
 
 	thumb_func_start CB2_InitLearnMoveReturnFromSelectMove
@@ -185,12 +185,12 @@ CB2_InitLearnMoveReturnFromSelectMove: @ 0x08160678
 _08160700: .4byte 0x0203B900
 _08160704: .4byte 0x02037280
 _08160708: .4byte 0x02037282
-_0816070C: .4byte 0x0816055D
+_0816070C: .4byte VBlankCB_MoveRelearner
 _08160710: .4byte 0x0203B904
 _08160714: .4byte sMoveRelearnerSpriteSheet
 _08160718: .4byte sMoveRelearnerPalette
 _0816071C: .4byte 0x03006050
-_08160720: .4byte 0x08160765
+_08160720: .4byte CB2_MoveRelearnerMain
 	thumb_func_end CB2_InitLearnMoveReturnFromSelectMove
 
 	thumb_func_start InitMoveRelearnerBackgroundLayers
@@ -733,7 +733,7 @@ _08160BB8: .4byte 0x02037C74
 _08160BBC: .4byte 0x02024190
 _08160BC0: .4byte 0x0203B900
 _08160BC4: .4byte 0x0202418D
-_08160BC8: .4byte 0x08160679
+_08160BC8: .4byte CB2_InitLearnMoveReturnFromSelectMove
 .LDoMoveRelearnerMain_Case21:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
@@ -782,7 +782,7 @@ _08160C1A:
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
 _08160C28: .4byte 0x02037C74
-_08160C2C: .4byte 0x08085A31
+_08160C2C: .4byte CB2_ReturnToField
 .LDoMoveRelearnerMain_Case28:
 	movs r0, #1
 	rsbs r0, r0, #0

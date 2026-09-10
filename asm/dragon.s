@@ -87,7 +87,7 @@ _081138A4:
 	bx r0
 	.align 2, 0
 _081138AC: .4byte 0x020205AC
-_081138B0: .4byte 0x080A6015
+_081138B0: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimMonMoveCircular_Step
 
 	thumb_func_start AnimOutrageFlame
@@ -163,8 +163,8 @@ _0811390E:
 	bx r0
 	.align 2, 0
 _08113944: .4byte 0x020380BE
-_08113948: .4byte 0x080A6015
-_0811394C: .4byte 0x080A5FA5
+_08113948: .4byte DestroySpriteAndMatrix
+_0811394C: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimOutrageFlame
 
 	thumb_func_start StartDragonFireTranslation
@@ -247,8 +247,8 @@ _081139DE:
 	bx r0
 	.align 2, 0
 _081139F8: .4byte 0x020380BE
-_081139FC: .4byte 0x080A67B5
-_08113A00: .4byte 0x080A6015
+_081139FC: .4byte InitAndRunAnimFastLinearTranslation
+_08113A00: .4byte DestroySpriteAndMatrix
 	thumb_func_end StartDragonFireTranslation
 
 	thumb_func_start AnimDragonRageFirePlume
@@ -300,8 +300,8 @@ _08113A22:
 	.align 2, 0
 _08113A64: .4byte 0x020380D7
 _08113A68: .4byte 0x020380BE
-_08113A6C: .4byte 0x080A60A1
-_08113A70: .4byte 0x080A6015
+_08113A6C: .4byte RunStoredCallbackWhenAnimEnds
+_08113A70: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimDragonRageFirePlume
 
 	thumb_func_start AnimDragonFireToTarget
@@ -392,7 +392,7 @@ _08113B02:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113B2C: .4byte 0x08113B31
+_08113B2C: .4byte AnimDragonDanceOrb_Step
 	thumb_func_end AnimDragonDanceOrb
 
 	thumb_func_start AnimDragonDanceOrb_Step
@@ -629,7 +629,7 @@ _08113CF4: .4byte 0x02022AD0
 _08113CF8: .4byte 0xA2600001
 _08113CFC: .4byte 0x020380D6
 _08113D00: .4byte 0x020388C8
-_08113D04: .4byte 0x08113D09
+_08113D04: .4byte AnimTask_DragonDanceWaver_Step
 	thumb_func_end AnimTask_DragonDanceWaver
 
 	thumb_func_start AnimTask_DragonDanceWaver_Step

@@ -790,7 +790,7 @@ _0813C5B8:
 	.align 2, 0
 _0813C5BC: .4byte 0x02037C74
 _0813C5C0: .4byte 0x03005B60
-_0813C5C4: .4byte 0x0813C5C9
+_0813C5C4: .4byte Task_CloseTrainerHillRecordsOnButton
 	thumb_func_end Task_TrainerHillWaitForPaletteFade
 
 	thumb_func_start Task_CloseTrainerHillRecordsOnButton
@@ -825,7 +825,7 @@ _0813C5F6:
 	.align 2, 0
 _0813C5FC: .4byte 0x03005B60
 _0813C600: .4byte 0x03002360
-_0813C604: .4byte 0x0813C609
+_0813C604: .4byte Task_BeginPaletteFade
 	thumb_func_end Task_CloseTrainerHillRecordsOnButton
 
 	thumb_func_start Task_BeginPaletteFade
@@ -855,7 +855,7 @@ Task_BeginPaletteFade: @ 0x0813C608
 	bx r0
 	.align 2, 0
 _0813C638: .4byte 0x03005B60
-_0813C63C: .4byte 0x0813C641
+_0813C63C: .4byte Task_ExitTrainerHillRecords
 	thumb_func_end Task_BeginPaletteFade
 
 	thumb_func_start Task_ExitTrainerHillRecords
@@ -885,7 +885,7 @@ _0813C670:
 	bx r0
 	.align 2, 0
 _0813C678: .4byte 0x02037C74
-_0813C67C: .4byte 0x08085B35
+_0813C67C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _0813C680: .4byte 0x0203A844
 	thumb_func_end Task_ExitTrainerHillRecords
 
@@ -1182,7 +1182,7 @@ ShowTrainerHillRecords: @ 0x0813C8E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C8F4: .4byte 0x0813C8F9
+_0813C8F4: .4byte CB2_ShowTrainerHillRecords
 	thumb_func_end ShowTrainerHillRecords
 
 	thumb_func_start CB2_ShowTrainerHillRecords
@@ -1313,9 +1313,9 @@ _0813CA18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813CA20: .4byte 0x0813C8B5
-_0813CA24: .4byte 0x0813C599
-_0813CA28: .4byte 0x0813C8C9
+_0813CA20: .4byte VblankCB_TrainerHillRecords
+_0813CA24: .4byte Task_TrainerHillWaitForPaletteFade
+_0813CA28: .4byte MainCB2_TrainerHillRecords
 _0813CA2C: .4byte 0x03002360
 	thumb_func_end CB2_ShowTrainerHillRecords
 

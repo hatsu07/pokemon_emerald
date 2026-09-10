@@ -193,7 +193,7 @@ _0810C05A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C094: .4byte 0x0810C099
+_0810C094: .4byte AnimUnusedIceCrystalThrow_Step
 	thumb_func_end AnimUnusedIceCrystalThrow
 
 	thumb_func_start AnimUnusedIceCrystalThrow_Step
@@ -277,8 +277,8 @@ AnimIcePunchSwirlingParticle: @ 0x0810C0FC
 	bx r0
 	.align 2, 0
 _0810C130: .4byte 0x020380BE
-_0810C134: .4byte 0x080A34C5
-_0810C138: .4byte 0x080A5C15
+_0810C134: .4byte DestroyAnimSprite
+_0810C138: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimIcePunchSwirlingParticle
 
 	thumb_func_start AnimIceBeamParticle
@@ -340,8 +340,8 @@ _0810C186:
 	.align 2, 0
 _0810C1B4: .4byte 0x020380BE
 _0810C1B8: .4byte 0x020380D7
-_0810C1BC: .4byte 0x080A34C5
-_0810C1C0: .4byte 0x080A67B5
+_0810C1BC: .4byte DestroyAnimSprite
+_0810C1C0: .4byte InitAndRunAnimFastLinearTranslation
 	thumb_func_end AnimIceBeamParticle
 
 	thumb_func_start AnimIceEffectParticle
@@ -398,8 +398,8 @@ _0810C216:
 	.align 2, 0
 _0810C228: .4byte 0x020380D7
 _0810C22C: .4byte 0x020380D6
-_0810C230: .4byte 0x0810C239
-_0810C234: .4byte 0x080A6085
+_0810C230: .4byte AnimFlickerIceEffectParticle
+_0810C234: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimIceEffectParticle
 
 	thumb_func_start AnimFlickerIceEffectParticle
@@ -588,8 +588,8 @@ _0810C386:
 	bx r0
 	.align 2, 0
 _0810C3A4: .4byte 0x020380BE
-_0810C3A8: .4byte 0x080A6A55
-_0810C3AC: .4byte 0x0810C3B1
+_0810C3A8: .4byte InitAnimFastLinearTranslationWithSpeedAndPos
+_0810C3AC: .4byte AnimSwirlingSnowball_Step2
 	thumb_func_end AnimSwirlingSnowball_Step1
 
 	thumb_func_start AnimSwirlingSnowball_Step2
@@ -640,7 +640,7 @@ _0810C3E0:
 	.align 2, 0
 _0810C40C: .4byte 0x020380D6
 _0810C410: .4byte 0x0000FFEC
-_0810C414: .4byte 0x0810C419
+_0810C414: .4byte AnimSwirlingSnowball_Step3
 	thumb_func_end AnimSwirlingSnowball_Step2
 
 	thumb_func_start AnimSwirlingSnowball_Step3
@@ -708,7 +708,7 @@ _0810C492:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C498: .4byte 0x0810C49D
+_0810C498: .4byte AnimSwirlingSnowball_End
 	thumb_func_end AnimSwirlingSnowball_Step3
 
 	thumb_func_start AnimSwirlingSnowball_End
@@ -908,7 +908,7 @@ _0810C5FE:
 	bx r0
 	.align 2, 0
 _0810C620: .4byte 0x020380BE
-_0810C624: .4byte 0x0810C629
+_0810C624: .4byte AnimWiggleParticleTowardsTarget
 	thumb_func_end AnimMoveParticleBeyondTarget
 
 	thumb_func_start AnimWiggleParticleTowardsTarget
@@ -1197,7 +1197,7 @@ _0810C81C:
 	.align 2, 0
 _0810C84C: .4byte 0x020380D7
 _0810C850: .4byte 0x020380BE
-_0810C854: .4byte 0x0810C859
+_0810C854: .4byte AnimSwirlingFogAnim
 	thumb_func_end InitSwirlingFogAnim
 
 	thumb_func_start AnimSwirlingFogAnim
@@ -1358,7 +1358,7 @@ _0810C9A0: .4byte gWeatherFogHorizontalTiles
 _0810C9A4: .4byte gBattleAnimFogTilemap
 _0810C9A8: .4byte gFogPalette
 _0810C9AC: .4byte 0x03005B60
-_0810C9B0: .4byte 0x0810C9B5
+_0810C9B0: .4byte AnimTask_Haze2
 	thumb_func_end AnimTask_Haze1
 
 	thumb_func_start AnimTask_Haze2
@@ -1574,7 +1574,7 @@ AnimThrowMistBall: @ 0x0810CB40
 	bx r0
 	.align 2, 0
 _0810CB6C: .4byte 0x020380D6
-_0810CB70: .4byte 0x080A70E9
+_0810CB70: .4byte TranslateAnimSpriteToTargetMonLocation
 	thumb_func_end AnimThrowMistBall
 
 	thumb_func_start AnimTask_LoadMistTiles
@@ -1660,7 +1660,7 @@ _0810CC2C: .4byte gBattleAnimFogTilemap
 _0810CC30: .4byte gFogPalette
 _0810CC34: .4byte 0x03005B60
 _0810CC38: .4byte 0x0000FFFF
-_0810CC3C: .4byte 0x0810CC41
+_0810CC3C: .4byte AnimTask_OverlayFogTiles
 	thumb_func_end AnimTask_LoadMistTiles
 
 	thumb_func_start AnimTask_OverlayFogTiles
@@ -2015,7 +2015,7 @@ _0810CF08:
 	bx r0
 	.align 2, 0
 _0810CF1C: .4byte 0x020380D7
-_0810CF20: .4byte 0x0810CF25
+_0810CF20: .4byte MovePoisonGasCloud
 	thumb_func_end InitPoisonGasCloudAnim
 
 	thumb_func_start MovePoisonGasCloud
@@ -2328,7 +2328,7 @@ AnimTask_Hail1: @ 0x0810D168
 	bx lr
 	.align 2, 0
 _0810D17C: .4byte 0x03005B60
-_0810D180: .4byte 0x0810D185
+_0810D180: .4byte AnimTask_Hail2
 	thumb_func_end AnimTask_Hail1
 
 	thumb_func_start AnimTask_Hail2
@@ -2695,7 +2695,7 @@ _0810D436:
 	.align 2, 0
 _0810D448: .4byte gIceCrystalHitLargeSpriteTemplateSpriteTemplate
 _0810D44C: .4byte 0x020205AC
-_0810D450: .4byte 0x0810D48D
+_0810D450: .4byte AnimHailContinue
 _0810D454:
 	ldr r3, _0810D488
 	movs r2, #0x3c
@@ -2833,7 +2833,7 @@ _0810D558: .4byte 0x020380A0
 _0810D55C: .4byte 0x020380BE
 _0810D560: .4byte 0x020380D6
 _0810D564: .4byte 0x020380D7
-_0810D568: .4byte 0x0810D56D
+_0810D568: .4byte AnimThrowIceBall
 	thumb_func_end InitIceBallAnim
 
 	thumb_func_start AnimThrowIceBall
@@ -2857,8 +2857,8 @@ _0810D58E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D594: .4byte 0x080A60A1
-_0810D598: .4byte 0x080A34C5
+_0810D594: .4byte RunStoredCallbackWhenAnimEnds
+_0810D598: .4byte DestroyAnimSprite
 	thumb_func_end AnimThrowIceBall
 
 	thumb_func_start InitIceBallParticle
@@ -2907,7 +2907,7 @@ _0810D5E2:
 _0810D5F0: .4byte 0x000003FF
 _0810D5F4: .4byte 0xFFFFFC00
 _0810D5F8: .4byte 0x000001FF
-_0810D5FC: .4byte 0x0810D601
+_0810D5FC: .4byte AnimIceBallParticle
 	thumb_func_end InitIceBallParticle
 
 	thumb_func_start AnimIceBallParticle

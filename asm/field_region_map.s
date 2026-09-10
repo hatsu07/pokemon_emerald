@@ -27,7 +27,7 @@ FieldInitRegionMap: @ 0x0816FF84
 	.align 2, 0
 _0816FFB0: .4byte 0x0203B99C
 _0816FFB4: .4byte 0x0000088C
-_0816FFB8: .4byte 0x0816FFBD
+_0816FFB8: .4byte MCB2_InitRegionMapRegisters
 	thumb_func_end FieldInitRegionMap
 
 	thumb_func_start MCB2_InitRegionMapRegisters
@@ -85,8 +85,8 @@ MCB2_InitRegionMapRegisters: @ 0x0816FFBC
 	.align 2, 0
 _08170048: .4byte gFieldRegionMapData_085C6124
 _0817004C: .4byte gFieldRegionMapData_085C612C
-_08170050: .4byte 0x0817006D
-_08170054: .4byte 0x08170059
+_08170050: .4byte MCB2_FieldUpdateRegionMap
+_08170054: .4byte VBCB_FieldUpdateRegionMap
 	thumb_func_end MCB2_InitRegionMapRegisters
 
 	thumb_func_start VBCB_FieldUpdateRegionMap

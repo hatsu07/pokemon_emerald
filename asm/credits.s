@@ -56,7 +56,7 @@ _08175434: .4byte 0x03002360
 _08175438: .4byte 0x0203B9B0
 _0817543C: .4byte 0x03005B60
 _08175440: .4byte 0x0203B9AE
-_08175444: .4byte 0x0817567D
+_08175444: .4byte Task_CreditsMain
 _08175448: .4byte 0x0203B9B1
 	thumb_func_end CB2_Credits
 
@@ -282,13 +282,13 @@ _08175582:
 	bx r0
 	.align 2, 0
 _08175620: .4byte 0x02000000
-_08175624: .4byte 0x0817564D
+_08175624: .4byte Task_WaitPaletteFade
 _08175628: .4byte 0x03005B60
 _0817562C: .4byte 0x0000FFFC
-_08175630: .4byte 0x08175CAD
-_08175634: .4byte 0x081753CD
+_08175630: .4byte Task_UpdatePage
+_08175634: .4byte VBlankCB_Credits
 _08175638: .4byte 0x000001C7
-_0817563C: .4byte 0x081753E1
+_0817563C: .4byte CB2_Credits
 _08175640: .4byte 0x0203B9B1
 _08175644: .4byte 0x0203B9B4
 _08175648: .4byte 0x0203B9AE
@@ -318,7 +318,7 @@ _0817566C:
 	.align 2, 0
 _08175670: .4byte 0x02037C74
 _08175674: .4byte 0x03005B60
-_08175678: .4byte 0x0817567D
+_08175678: .4byte Task_CreditsMain
 	thumb_func_end Task_WaitPaletteFade
 
 	thumb_func_start Task_CreditsMain
@@ -351,7 +351,7 @@ Task_CreditsMain: @ 0x0817567C
 	b _08175702
 	.align 2, 0
 _081756B0: .4byte 0x03005B60
-_081756B4: .4byte 0x081759A5
+_081756B4: .4byte Task_CreditsTheEnd1
 _081756B8:
 	ldr r0, _081756E0
 	strh r1, [r0]
@@ -373,7 +373,7 @@ _081756B8:
 	b _08175702
 	.align 2, 0
 _081756E0: .4byte 0x0203B9AC
-_081756E4: .4byte 0x08175711
+_081756E4: .4byte Task_ReadyBikeScene
 _081756E8:
 	cmp r0, #2
 	bne _08175704
@@ -395,7 +395,7 @@ _08175704:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817570C: .4byte 0x081757AD
+_0817570C: .4byte Task_ReadyShowMons
 	thumb_func_end Task_CreditsMain
 
 	thumb_func_start Task_ReadyBikeScene
@@ -471,8 +471,8 @@ _08175798:
 	bx r0
 	.align 2, 0
 _081757A0: .4byte 0x03005B60
-_081757A4: .4byte 0x081753CD
-_081757A8: .4byte 0x0817564D
+_081757A4: .4byte VBlankCB_Credits
+_081757A8: .4byte Task_WaitPaletteFade
 	thumb_func_end c2_080C9BFC
 
 	thumb_func_start Task_ReadyShowMons
@@ -505,7 +505,7 @@ _081757DA:
 	.align 2, 0
 _081757E0: .4byte 0x02037C74
 _081757E4: .4byte 0x03005B60
-_081757E8: .4byte 0x081757ED
+_081757E8: .4byte Task_LoadShowMons
 	thumb_func_end Task_ReadyShowMons
 
 	thumb_func_start Task_LoadShowMons
@@ -697,11 +697,11 @@ _08175982:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175990: .4byte 0x08176025
+_08175990: .4byte Task_ShowMons
 _08175994: .4byte 0x03005B60
 _08175998: .4byte 0x00000703
 _0817599C: .4byte 0x0203B9F4
-_081759A0: .4byte 0x0817564D
+_081759A0: .4byte Task_WaitPaletteFade
 	thumb_func_end Task_LoadShowMons
 
 	thumb_func_start Task_CreditsTheEnd1
@@ -741,7 +741,7 @@ _081759E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081759E8: .4byte 0x081759ED
+_081759E8: .4byte Task_CreditsTheEnd2
 	thumb_func_end Task_CreditsTheEnd1
 
 	thumb_func_start Task_CreditsTheEnd2
@@ -771,7 +771,7 @@ _08175A12:
 	.align 2, 0
 _08175A18: .4byte 0x02037C74
 _08175A1C: .4byte 0x03005B60
-_08175A20: .4byte 0x08175A25
+_08175A20: .4byte Task_CreditsTheEnd3
 	thumb_func_end Task_CreditsTheEnd2
 
 	thumb_func_start Task_CreditsTheEnd3
@@ -824,7 +824,7 @@ Task_CreditsTheEnd3: @ 0x08175A24
 	bx r0
 	.align 2, 0
 _08175A94: .4byte 0x03005B60
-_08175A98: .4byte 0x08175A9D
+_08175A98: .4byte Task_CreditsTheEnd4
 	thumb_func_end Task_CreditsTheEnd3
 
 	thumb_func_start Task_CreditsTheEnd4
@@ -864,7 +864,7 @@ _08175AD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175AE0: .4byte 0x08175AE5
+_08175AE0: .4byte Task_CreditsTheEnd5
 	thumb_func_end Task_CreditsTheEnd4
 
 	thumb_func_start Task_CreditsTheEnd5
@@ -910,7 +910,7 @@ _08175B2A:
 	.align 2, 0
 _08175B34: .4byte 0x02037C74
 _08175B38: .4byte 0x03005B60
-_08175B3C: .4byte 0x08175B41
+_08175B3C: .4byte Task_CreditsTheEnd6
 	thumb_func_end Task_CreditsTheEnd5
 
 	thumb_func_start Task_CreditsTheEnd6
@@ -957,7 +957,7 @@ _08175B8C: .4byte 0x02037C74
 _08175B90: .4byte 0x03005B60
 _08175B94: .4byte 0x03002360
 _08175B98: .4byte 0x0000FFFF
-_08175B9C: .4byte 0x08175BD5
+_08175B9C: .4byte Task_CreditsSoftReset
 _08175BA0:
 	ldr r0, _08175BCC
 	cmp r1, r0
@@ -1239,7 +1239,7 @@ _08175D8A:
 	ldr r1, _08175DF4
 	b _08175DFE
 	.align 2, 0
-_08175DE8: .4byte 0x0817567D
+_08175DE8: .4byte Task_CreditsMain
 _08175DEC: .4byte sCreditsPages
 _08175DF0: .4byte 0x03005B60
 _08175DF4: .4byte 0x0000328D
@@ -1643,7 +1643,7 @@ _0817606C:
 	b _0817610A
 	.align 2, 0
 _081760E8: .4byte 0x0203B9B4
-_081760EC: .4byte 0x0817567D
+_081760EC: .4byte Task_CreditsMain
 _081760F0: .4byte gCreditsData_085C7928
 _081760F4: .4byte 0x020205AC
 _081760F8:
@@ -2597,8 +2597,8 @@ _0817681C:
 	.align 2, 0
 _081768A8: .4byte 0x020205AC
 _081768AC: .4byte 0x03005B60
-_081768B0: .4byte 0x0817642D
-_081768B4: .4byte 0x0817615D
+_081768B0: .4byte Task_CycleSceneryPalette
+_081768B4: .4byte Task_BikeScene
 	thumb_func_end SetBikeScene
 
 	thumb_func_start LoadBikeScene
@@ -2724,7 +2724,7 @@ _081769C8: .4byte gCreditsBicycleSpriteSheet
 _081769CC: .4byte gCreditsBikeRideSpritePalettes
 _081769D0: .4byte 0x03005B60
 _081769D4: .4byte 0x020205AC
-_081769D8: .4byte 0x08176D75
+_081769D8: .4byte Credits_SpriteCB_Player
 _081769DC: .4byte gCreditsData_085C797C
 _081769E0:
 	ldr r0, _08176A5C
@@ -2791,9 +2791,9 @@ _08176A64: .4byte gCreditsBicycleSpriteSheet
 _08176A68: .4byte gCreditsBikeRideSpritePalettes
 _08176A6C: .4byte 0x03005B60
 _08176A70: .4byte 0x020205AC
-_08176A74: .4byte 0x08176D75
+_08176A74: .4byte Credits_SpriteCB_Player
 _08176A78: .4byte gCreditsData_085C797C
-_08176A7C: .4byte 0x08176E1D
+_08176A7C: .4byte SpriteCB_Rival
 _08176A80: .4byte gCreditsData_085C79BC
 _08176A84: .4byte 0x03002360
 _08176A88:
@@ -3673,7 +3673,7 @@ CreateCreditsMonSprite: @ 0x081770B0
 	bx r1
 	.align 2, 0
 _08177138: .4byte 0x020205AC
-_0817713C: .4byte 0x08176EDD
+_0817713C: .4byte SpriteCB_CreditsMon
 _08177140: .4byte gCreditsData_085C7A14
 	thumb_func_end CreateCreditsMonSprite
 

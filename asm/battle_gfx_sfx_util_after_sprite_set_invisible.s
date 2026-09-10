@@ -48,7 +48,7 @@ _0805EA9A:
 _0805EAC0: .4byte 0x02024174
 _0805EAC4: .4byte gEnemyMonElevation
 _0805EAC8: .4byte 0x020205AC
-_0805EACC: .4byte 0x0805E98D
+_0805EACC: .4byte SpriteCB_EnemyShadow
 _0805EAD0:
 	ldr r2, _0805EAF4
 	ldr r1, [r3, #4]
@@ -71,7 +71,7 @@ _0805EAEC:
 	bx r0
 	.align 2, 0
 _0805EAF4: .4byte 0x020205AC
-_0805EAF8: .4byte 0x0805EA65
+_0805EAF8: .4byte SpriteCB_SetInvisible
 	thumb_func_end SetBattlerShadowSpriteCallback
 
 	thumb_func_start HideBattlerShadowSprite
@@ -98,7 +98,7 @@ HideBattlerShadowSprite: @ 0x0805EAFC
 	.align 2, 0
 _0805EB24: .4byte 0x020205AC
 _0805EB28: .4byte 0x02024174
-_0805EB2C: .4byte 0x0805EA65
+_0805EB2C: .4byte SpriteCB_SetInvisible
 	thumb_func_end HideBattlerShadowSprite
 
 	thumb_func_start FillAroundBattleWindows

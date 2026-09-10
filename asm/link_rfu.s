@@ -106,8 +106,8 @@ rfu_LMAN_initializeManager: @ 0x0800BA08
 	.align 2, 0
 _0800BA40: .4byte 0x030041E0
 _0800BA44: .4byte 0x01000024
-_0800BA48: .4byte 0x0800C96D
-_0800BA4C: .4byte 0x0800C271
+_0800BA48: .4byte rfu_LMAN_MSC_callback
+_0800BA4C: .4byte rfu_LMAN_REQ_callback
 _0800BA50:
 	movs r0, #4
 _0800BA52:
@@ -2944,7 +2944,7 @@ rfu_LMAN_setMSCCallback: @ 0x0800CFE8
 	bx r0
 	.align 2, 0
 _0800CFF8: .4byte 0x030041E0
-_0800CFFC: .4byte 0x0800C96D
+_0800CFFC: .4byte rfu_LMAN_MSC_callback
 	thumb_func_end rfu_LMAN_setMSCCallback
 
 	thumb_func_start rfu_LMAN_setLMANCallback
@@ -5515,9 +5515,9 @@ _0800E2E8: .4byte 0x030050A0
 	.align 2, 0
 _0800E32C: .4byte 0x030050A0
 _0800E330: .4byte 0x00000993
-_0800E334: .4byte 0x0800E87D
+_0800E334: .4byte MSCCallback_Parent
 _0800E338: .4byte 0x03005B60
-_0800E33C: .4byte 0x0801034D
+_0800E33C: .4byte Task_PlayerExchange
 	thumb_func_end Task_ParentSearchForChildren
 
 	thumb_func_start Rfu_GetIndexOfNewestChild
@@ -5802,7 +5802,7 @@ _0800E564: .4byte 0x000008F6
 _0800E568: .4byte 0x000008F7
 _0800E56C: .4byte 0x03005B60
 _0800E570: .4byte 0x020227FC
-_0800E574: .4byte 0x0801034D
+_0800E574: .4byte Task_PlayerExchange
 	thumb_func_end Task_ChildSearchForParent
 
 	thumb_func_start InitChildRecvBuffers
@@ -5968,7 +5968,7 @@ _0800E6D0: .4byte 0x03005B60
 	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
 _0800E6F0: .4byte sAcceptedSerialNos
-_0800E6F4: .4byte 0x0800E7F5
+_0800E6F4: .4byte MSCCallback_Child
 _0800E6F8: .4byte 0x030050A0
 .LTask_UnionRoomListen_Case13:
 	ldr r1, _0800E740
@@ -6005,14 +6005,14 @@ _0800E6F8: .4byte 0x030050A0
 	.align 2, 0
 _0800E740: .4byte 0x000008F6
 _0800E744: .4byte 0x03005B60
-_0800E748: .4byte 0x080107FD
+_0800E748: .4byte Task_PlayerExchangeChat
 _0800E74C:
 	ldr r0, _0800E758
 	movs r1, #5
 	bl CreateTask
 	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
-_0800E758: .4byte 0x0801034D
+_0800E758: .4byte Task_PlayerExchange
 .LTask_UnionRoomListen_Case14:
 	movs r0, #0
 	bl rfu_LMAN_stopManager
@@ -6060,9 +6060,9 @@ _0800E76C: .4byte 0x030050A0
 	bx r0
 	.align 2, 0
 _0800E7C0: .4byte 0x00000993
-_0800E7C4: .4byte 0x0800E87D
+_0800E7C4: .4byte MSCCallback_Parent
 _0800E7C8: .4byte 0x03005B60
-_0800E7CC: .4byte 0x0801034D
+_0800E7CC: .4byte Task_PlayerExchange
 	thumb_func_end Task_UnionRoomListen
 
 	thumb_func_start LinkRfu_CreateConnectionAsParent
@@ -6176,7 +6176,7 @@ LinkRfu_Shutdown: @ 0x0800E894
 	b _0800E8B6
 	.align 2, 0
 _0800E8A8: .4byte 0x030050A0
-_0800E8AC: .4byte 0x0800E20D
+_0800E8AC: .4byte Task_ParentSearchForChildren
 _0800E8B0:
 	cmp r0, #0
 	bne _0800E8D8
@@ -6194,7 +6194,7 @@ _0800E8B6:
 	bl ResetLinkRfuGFLayer
 	b _0800E8F8
 	.align 2, 0
-_0800E8D4: .4byte 0x0800E411
+_0800E8D4: .4byte Task_ChildSearchForParent
 _0800E8D8:
 	cmp r0, #2
 	bne _0800E8F8
@@ -6237,7 +6237,7 @@ _0800E91E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800E930: .4byte 0x0800E609
+_0800E930: .4byte Task_UnionRoomListen
 _0800E934: .4byte sRfuShutdownTasks
 	thumb_func_end LinkRfu_Shutdown
 
@@ -6253,7 +6253,7 @@ CreateTask_ParentSearchForChildren: @ 0x0800E938
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800E94C: .4byte 0x0800E20D
+_0800E94C: .4byte Task_ParentSearchForChildren
 _0800E950: .4byte 0x030050A0
 	thumb_func_end CreateTask_ParentSearchForChildren
 
@@ -6330,7 +6330,7 @@ CreateTask_ChildSearchForParent: @ 0x0800E9C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800E9D4: .4byte 0x0800E411
+_0800E9D4: .4byte Task_ChildSearchForParent
 _0800E9D8: .4byte 0x030050A0
 	thumb_func_end CreateTask_ChildSearchForParent
 
@@ -7004,7 +7004,7 @@ _0800EEF0: .4byte 0x0000099D
 _0800EEF4: .4byte 0x00000991
 _0800EEF8: .4byte 0x020227FC
 _0800EEFC: .4byte 0x00000992
-_0800EF00: .4byte 0x080105A5
+_0800EF00: .4byte Task_PlayerExchangeUpdate
 _0800EF04:
 	ldr r2, _0800EF34
 	adds r1, r4, r2
@@ -7584,7 +7584,7 @@ _0800F342:
 	bx r0
 	.align 2, 0
 _0800F348: .4byte 0x030050A0
-_0800F34C: .4byte 0x0800F305
+_0800F34C: .4byte Rfu_BerryBlenderSendHeldKeys
 	thumb_func_end Rfu_SetBerryBlenderLinkCallback
 
 	thumb_func_start RfuHandleReceiveCommand
@@ -8556,7 +8556,7 @@ _0800FAA0:
 	bx r0
 	.align 2, 0
 _0800FAA8: .4byte 0x03003130
-_0800FAAC: .4byte 0x0800FAB1
+_0800FAAC: .4byte SendNextBlock
 	thumb_func_end rfufunc_80F9F44
 
 	thumb_func_start SendNextBlock
@@ -8810,7 +8810,7 @@ _0800FC8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800FC94: .4byte 0x0800FC49
+_0800FC94: .4byte DisconnectRfu
 	thumb_func_end TryDisconnectRfu
 
 	thumb_func_start LinkRfu_FatalError
@@ -8888,7 +8888,7 @@ _0800FD20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800FD28: .4byte 0x0800FC69
+_0800FD28: .4byte TryDisconnectRfu
 	thumb_func_end WaitAllReadyToCloseLink
 
 	thumb_func_start SendReadyCloseLink
@@ -8917,7 +8917,7 @@ _0800FD50:
 	.align 2, 0
 _0800FD58: .4byte 0x030031B0
 _0800FD5C: .4byte 0x030050A0
-_0800FD60: .4byte 0x0800FCCD
+_0800FD60: .4byte WaitAllReadyToCloseLink
 	thumb_func_end SendReadyCloseLink
 
 	thumb_func_start Task_TryReadyCloseLink
@@ -8943,7 +8943,7 @@ _0800FD84:
 	.align 2, 0
 _0800FD88: .4byte 0x030050A0
 _0800FD8C: .4byte 0x00000991
-_0800FD90: .4byte 0x0800FD2D
+_0800FD90: .4byte SendReadyCloseLink
 	thumb_func_end Task_TryReadyCloseLink
 
 	thumb_func_start task_add_05_task_del_08FA224_when_no_RfuFunc
@@ -8963,7 +8963,7 @@ _0800FDAC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800FDB4: .4byte 0x0800FD65
+_0800FDB4: .4byte Task_TryReadyCloseLink
 	thumb_func_end task_add_05_task_del_08FA224_when_no_RfuFunc
 
 	thumb_func_start SendReadyExitStandbyUntilAllReady
@@ -9076,7 +9076,7 @@ _0800FE7A:
 _0800FE80: .4byte 0x030050A0
 _0800FE84: .4byte 0x0000069E
 _0800FE88: .4byte 0x030031B0
-_0800FE8C: .4byte 0x0800FDB9
+_0800FE8C: .4byte SendReadyExitStandbyUntilAllReady
 	thumb_func_end LinkLeaderReadyToExitStandby
 
 	thumb_func_start Rfu_LinkStandby
@@ -9105,7 +9105,7 @@ Rfu_LinkStandby: @ 0x0800FE90
 _0800FEBC: .4byte 0x030050A0
 _0800FEC0: .4byte 0x0000069E
 _0800FEC4: .4byte 0x030031B0
-_0800FEC8: .4byte 0x0800FDB9
+_0800FEC8: .4byte SendReadyExitStandbyUntilAllReady
 _0800FECC:
 	bl GetLinkPlayerCount
 	lsls r0, r0, #0x18
@@ -9157,7 +9157,7 @@ _0800FF1E:
 _0800FF24: .4byte 0x030050A0
 _0800FF28: .4byte 0x0000069E
 _0800FF2C: .4byte 0x030031B0
-_0800FF30: .4byte 0x0800FE59
+_0800FF30: .4byte LinkLeaderReadyToExitStandby
 	thumb_func_end Rfu_LinkStandby
 
 	thumb_func_start Rfu_SetLinkStandbyCallback
@@ -9177,7 +9177,7 @@ _0800FF48:
 	bx r0
 	.align 2, 0
 _0800FF4C: .4byte 0x030050A0
-_0800FF50: .4byte 0x0800FE91
+_0800FF50: .4byte Rfu_LinkStandby
 	thumb_func_end Rfu_SetLinkStandbyCallback
 
 	thumb_func_start IsRfuSerialNumberValid
@@ -10486,9 +10486,9 @@ _08010910:
 _0801092C: .4byte 0x030050A0
 _08010930: .4byte 0x030041E0
 _08010934: .4byte 0x03002360
-_08010938: .4byte 0x08017ED1
+_08010938: .4byte c2_mystery_gift_e_reader_run
 _0801093C: .4byte 0x0300319C
-_08010940: .4byte 0x0800AA0D
+_08010940: .4byte CB2_LinkError
 _08010944: .4byte 0x0000069E
 _08010948: .4byte 0x000008D2
 _0801094C:
@@ -11008,7 +11008,7 @@ StartDisconnectNewChild: @ 0x08010CEC
 	bx lr
 	.align 2, 0
 _08010CF4: .4byte 0x030050A0
-_08010CF8: .4byte 0x08010CCD
+_08010CF8: .4byte DisconnectNewChild
 	thumb_func_end StartDisconnectNewChild
 
 	thumb_func_start LinkManagerCB_Parent
@@ -11883,7 +11883,7 @@ _08011374:
 	.align 2, 0
 _08011394: .4byte 0x030050A0
 _08011398: .4byte 0x00000987
-_0801139C: .4byte 0x08011B89
+_0801139C: .4byte Task_TryConnectToUnionRoomParent
 _080113A0:
 	movs r0, #2
 	movs r1, #0x23
@@ -12038,7 +12038,7 @@ _080114D4: .4byte 0x0000099C
 _080114D8: .4byte 0x030031C4
 _080114DC: .4byte 0x03007630
 _080114E0: .4byte 0x030041E0
-_080114E4: .4byte 0x0800E609
+_080114E4: .4byte Task_UnionRoomListen
 _080114E8: .4byte 0x030050A0
 _080114EC:
 	ldr r0, _080114F4
@@ -12246,12 +12246,12 @@ _0801165C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08011664: .4byte 0x080115D5
+_08011664: .4byte VBlank_RfuIdle
 _08011668: .4byte 0x0202267E
 _0801166C: .4byte 0x00001111
 _08011670: .4byte 0x03002360
 _08011674: .4byte 0x03005AF0
-_08011678: .4byte 0x080116E5
+_08011678: .4byte CB2_RfuIdle
 	thumb_func_end Debug_RfuIdle
 
 	thumb_func_start IsUnionRoomListenTaskActive
@@ -12264,7 +12264,7 @@ IsUnionRoomListenTaskActive: @ 0x0801167C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801168C: .4byte 0x0800E609
+_0801168C: .4byte Task_UnionRoomListen
 	thumb_func_end IsUnionRoomListenTaskActive
 
 	thumb_func_start CreateTask_RfuIdle
@@ -12287,7 +12287,7 @@ _080116AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080116B4: .4byte 0x08011FD5
+_080116B4: .4byte nullsub_14
 _080116B8: .4byte 0x030050A0
 	thumb_func_end CreateTask_RfuIdle
 
@@ -12308,7 +12308,7 @@ _080116D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080116DC: .4byte 0x08011FD5
+_080116DC: .4byte nullsub_14
 _080116E0: .4byte 0x030050A0
 	thumb_func_end DestroyTask_RfuIdle
 
@@ -12353,7 +12353,7 @@ InitializeRfuLinkManager_LinkLeader: @ 0x080116FC
 	bx r0
 	.align 2, 0
 _08011734: .4byte 0x030050A0
-_08011738: .4byte 0x08010CFD
+_08011738: .4byte LinkManagerCB_Parent
 _0801173C: .4byte 0x020227E4
 _08011740: .4byte sRfuReqConfigTemplate
 _08011744: .4byte sAvailSlots
@@ -12374,8 +12374,8 @@ InitializeRfuLinkManager_JoinGroup: @ 0x08011748
 	bx r0
 	.align 2, 0
 _08011764: .4byte 0x030050A0
-_08011768: .4byte 0x08010EF5
-_0801176C: .4byte 0x0800E7F5
+_08011768: .4byte LinkManagerCB_Child
+_0801176C: .4byte MSCCallback_Child
 	thumb_func_end InitializeRfuLinkManager_JoinGroup
 
 	thumb_func_start InitializeRfuLinkManager_EnterUnionRoom
@@ -12410,10 +12410,10 @@ InitializeRfuLinkManager_EnterUnionRoom: @ 0x08011770
 	bx r0
 	.align 2, 0
 _080117B0: .4byte 0x030050A0
-_080117B4: .4byte 0x08011165
+_080117B4: .4byte LinkManagerCB_UnionRoom
 _080117B8: .4byte 0x020227E4
 _080117BC: .4byte sRfuReqConfigTemplate
-_080117C0: .4byte 0x0800E609
+_080117C0: .4byte Task_UnionRoomListen
 	thumb_func_end InitializeRfuLinkManager_EnterUnionRoom
 
 	thumb_func_start ReadU16
@@ -12674,7 +12674,7 @@ SendDisconnectCommand: @ 0x08011980
 	strh r4, [r0, #8]
 	b _080119C8
 	.align 2, 0
-_080119B0: .4byte 0x08011919
+_080119B0: .4byte Task_SendDisconnectCommand
 _080119B4: .4byte 0x03005B60
 _080119B8:
 	ldr r0, _080119DC
@@ -12829,7 +12829,7 @@ CreateTask_RfuReconnectWithParent: @ 0x08011AB4
 	bx r0
 	.align 2, 0
 _08011AEC: .4byte 0x030050A0
-_08011AF0: .4byte 0x080119E1
+_08011AF0: .4byte Task_RfuReconnectWithParent
 _08011AF4: .4byte 0x03005B68
 	thumb_func_end CreateTask_RfuReconnectWithParent
 
@@ -13079,9 +13079,9 @@ TryConnectToUnionRoomParent: @ 0x08011C74
 _08011CE4: .4byte 0x030050A0
 _08011CE8: .4byte 0x00000987
 _08011CEC: .4byte 0x00000119
-_08011CF0: .4byte 0x08011B89
+_08011CF0: .4byte Task_TryConnectToUnionRoomParent
 _08011CF4: .4byte 0x03005B60
-_08011CF8: .4byte 0x0800E609
+_08011CF8: .4byte Task_UnionRoomListen
 _08011CFC:
 	cmp r2, #0xff
 	beq _08011D0A

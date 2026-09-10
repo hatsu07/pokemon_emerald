@@ -115,11 +115,11 @@ _080325C0:
 	bx r0
 	.align 2, 0
 _080325D0: .4byte 0x03005A64
-_080325D4: .4byte 0x08039B0D
+_080325D4: .4byte BeginBattleIntroDummy
 _080325D8: .4byte 0x03005AC0
 _080325DC: .4byte 0x02024150
 _080325E0: .4byte 0x02024154
-_080325E4: .4byte 0x08057069
+_080325E4: .4byte nullsub_21
 _080325E8: .4byte 0x02023D1A
 _080325EC: .4byte 0x02023D0C
 _080325F0: .4byte 0x02022C90
@@ -258,9 +258,9 @@ InitSinglePlayerBtlControllers: @ 0x080326BC
 	.align 2, 0
 _080326F4: .4byte 0x02022C90
 _080326F8: .4byte 0x03005A64
-_080326FC: .4byte 0x08039B11
+_080326FC: .4byte BeginBattleIntro
 _08032700: .4byte 0x03005AC0
-_08032704: .4byte 0x08189679
+_08032704: .4byte SetControllerToRecordedPlayer
 _08032708: .4byte 0x02023D1A
 _0803270C:
 	ldr r2, _08032760
@@ -303,10 +303,10 @@ _08032716:
 	b _0803290E
 	.align 2, 0
 _08032760: .4byte 0x03005AC0
-_08032764: .4byte 0x0805706D
+_08032764: .4byte SetControllerToPlayer
 _08032768: .4byte 0x02023D1A
-_0803276C: .4byte 0x0805ED81
-_08032770: .4byte 0x081BAA91
+_0803276C: .4byte SetControllerToOpponent
+_08032770: .4byte SetControllerToPlayerPartner
 _08032774: .4byte 0x02023D10
 _08032778: .4byte 0x02023D12
 _0803277C:
@@ -330,9 +330,9 @@ _08032788:
 	b _080327CC
 	.align 2, 0
 _080327A0: .4byte 0x03005A64
-_080327A4: .4byte 0x08039B11
+_080327A4: .4byte BeginBattleIntro
 _080327A8: .4byte 0x03005AC0
-_080327AC: .4byte 0x081592A9
+_080327AC: .4byte SetControllerToSafari
 _080327B0:
 	movs r0, #0x80
 	lsls r0, r0, #2
@@ -344,7 +344,7 @@ _080327B0:
 	b _080327CC
 	.align 2, 0
 _080327C0: .4byte 0x03005AC0
-_080327C4: .4byte 0x081681C1
+_080327C4: .4byte SetControllerToWally
 _080327C8:
 	ldr r1, _08032828
 	ldr r0, _0803282C
@@ -398,14 +398,14 @@ _080327FC:
 	b _08032B4A
 	.align 2, 0
 _08032828: .4byte 0x03005AC0
-_0803282C: .4byte 0x0805706D
+_0803282C: .4byte SetControllerToPlayer
 _08032830: .4byte 0x02023D1A
-_08032834: .4byte 0x0805ED81
+_08032834: .4byte SetControllerToOpponent
 _08032838: .4byte 0x02023D10
 _0803283C: .4byte 0x02022C90
 _08032840: .4byte 0x03005A64
-_08032844: .4byte 0x08189679
-_08032848: .4byte 0x08186219
+_08032844: .4byte SetControllerToRecordedPlayer
+_08032848: .4byte SetControllerToRecordedOpponent
 _0803284C:
 	ldr r0, _0803285C
 	str r0, [r5, #4]
@@ -416,8 +416,8 @@ _0803284C:
 	strb r7, [r2]
 	b _08032B4A
 	.align 2, 0
-_0803285C: .4byte 0x08189679
-_08032860: .4byte 0x08186219
+_0803285C: .4byte SetControllerToRecordedPlayer
+_08032860: .4byte SetControllerToRecordedOpponent
 _08032864:
 	ldr r0, _08032874
 	mov r2, sl
@@ -428,7 +428,7 @@ _08032864:
 	strb r6, [r4, #1]
 	b _08032B4A
 	.align 2, 0
-_08032874: .4byte 0x08189679
+_08032874: .4byte SetControllerToRecordedPlayer
 _08032878:
 	ldr r1, _08032914
 	ldr r2, _08032918
@@ -507,14 +507,14 @@ _0803290E:
 	strh r1, [r0, #6]
 	b _08032B4A
 	.align 2, 0
-_08032914: .4byte 0x08039B11
+_08032914: .4byte BeginBattleIntro
 _08032918: .4byte 0x03005A64
 _0803291C: .4byte 0x03005AC0
-_08032920: .4byte 0x0805706D
+_08032920: .4byte SetControllerToPlayer
 _08032924: .4byte 0x02023D1A
-_08032928: .4byte 0x0805ED81
+_08032928: .4byte SetControllerToOpponent
 _0803292C: .4byte 0x02023D10
-_08032930: .4byte 0x08189679
+_08032930: .4byte SetControllerToRecordedPlayer
 _08032934: .4byte 0x02023D12
 _08032938:
 	movs r5, #0x40
@@ -590,7 +590,7 @@ _0803299E:
 	.align 2, 0
 _080329C4: .4byte 0x020226A0
 _080329C8: .4byte 0x03005AC0
-_080329CC: .4byte 0x08189679
+_080329CC: .4byte SetControllerToRecordedPlayer
 _080329D0:
 	cmp r1, #3
 	bne _08032AC4
@@ -660,7 +660,7 @@ _08032A2A:
 	b _08032AC4
 	.align 2, 0
 _08032A4C: .4byte 0x03005AC0
-_08032A50: .4byte 0x08189679
+_08032A50: .4byte SetControllerToRecordedPlayer
 _08032A54:
 	cmp r1, #3
 	bne _08032AC4
@@ -697,7 +697,7 @@ _08032A70:
 	b _08032AC4
 	.align 2, 0
 _08032A90: .4byte 0x03005AC0
-_08032A94: .4byte 0x08186219
+_08032A94: .4byte SetControllerToRecordedOpponent
 _08032A98:
 	cmp r0, #3
 	bne _08032AC4
@@ -760,8 +760,8 @@ _08032AD4:
 	strb r1, [r4, #3]
 	b _08032B4A
 	.align 2, 0
-_08032B00: .4byte 0x08189679
-_08032B04: .4byte 0x08186219
+_08032B00: .4byte SetControllerToRecordedPlayer
+_08032B04: .4byte SetControllerToRecordedOpponent
 _08032B08:
 	str r6, [r2, #4]
 	strb r7, [r4, #1]
@@ -789,8 +789,8 @@ _08032B14:
 	strb r1, [r4, #2]
 	b _08032B4A
 	.align 2, 0
-_08032B38: .4byte 0x08189679
-_08032B3C: .4byte 0x08186219
+_08032B38: .4byte SetControllerToRecordedPlayer
+_08032B3C: .4byte SetControllerToRecordedOpponent
 _08032B40:
 	str r6, [r2]
 	strb r7, [r4]
@@ -842,11 +842,11 @@ InitLinkBtlControllers: @ 0x08032B58
 	.align 2, 0
 _08032B94: .4byte 0x02022C90
 _08032B98: .4byte 0x03005A64
-_08032B9C: .4byte 0x08039B11
+_08032B9C: .4byte BeginBattleIntro
 _08032BA0: .4byte 0x03005AC0
-_08032BA4: .4byte 0x0805706D
+_08032BA4: .4byte SetControllerToPlayer
 _08032BA8: .4byte 0x02023D1A
-_08032BAC: .4byte 0x08063F79
+_08032BAC: .4byte SetControllerToLinkOpponent
 _08032BB0: .4byte 0x02023D10
 _08032BB4:
 	ldr r2, _08032BCC
@@ -862,9 +862,9 @@ _08032BB4:
 	b _08032ED2
 	.align 2, 0
 _08032BCC: .4byte 0x03005AC0
-_08032BD0: .4byte 0x0805706D
+_08032BD0: .4byte SetControllerToPlayer
 _08032BD4: .4byte 0x02023D1A
-_08032BD8: .4byte 0x08063F79
+_08032BD8: .4byte SetControllerToLinkOpponent
 _08032BDC: .4byte 0x02023D10
 _08032BE0:
 	movs r0, #0x41
@@ -897,11 +897,11 @@ _08032BE0:
 	b _08032C4C
 	.align 2, 0
 _08032C18: .4byte 0x03005A64
-_08032C1C: .4byte 0x08039B11
+_08032C1C: .4byte BeginBattleIntro
 _08032C20: .4byte 0x03005AC0
-_08032C24: .4byte 0x0805706D
+_08032C24: .4byte SetControllerToPlayer
 _08032C28: .4byte 0x02023D1A
-_08032C2C: .4byte 0x08063F79
+_08032C2C: .4byte SetControllerToLinkOpponent
 _08032C30:
 	ldr r2, _08032C54
 	ldr r0, _08032C58
@@ -923,9 +923,9 @@ _08032C4C:
 	b _08032ED4
 	.align 2, 0
 _08032C54: .4byte 0x03005AC0
-_08032C58: .4byte 0x0805706D
+_08032C58: .4byte SetControllerToPlayer
 _08032C5C: .4byte 0x02023D1A
-_08032C60: .4byte 0x08063F79
+_08032C60: .4byte SetControllerToLinkOpponent
 _08032C64: .4byte 0x02023D10
 _08032C68:
 	movs r0, #0x80
@@ -954,12 +954,12 @@ _08032C68:
 	b _08032CC6
 	.align 2, 0
 _08032C98: .4byte 0x03005A64
-_08032C9C: .4byte 0x08039B11
+_08032C9C: .4byte BeginBattleIntro
 _08032CA0: .4byte 0x03005AC0
-_08032CA4: .4byte 0x0805706D
+_08032CA4: .4byte SetControllerToPlayer
 _08032CA8: .4byte 0x02023D1A
-_08032CAC: .4byte 0x0805ED81
-_08032CB0: .4byte 0x0814AF71
+_08032CAC: .4byte SetControllerToOpponent
+_08032CB0: .4byte SetControllerToLinkPartner
 _08032CB4:
 	ldr r2, _08032D08
 	ldr r0, _08032D0C
@@ -1001,10 +1001,10 @@ _08032CC6:
 	b _08032ED4
 	.align 2, 0
 _08032D08: .4byte 0x03005AC0
-_08032D0C: .4byte 0x0814AF71
+_08032D0C: .4byte SetControllerToLinkPartner
 _08032D10: .4byte 0x02023D1A
-_08032D14: .4byte 0x08063F79
-_08032D18: .4byte 0x0805706D
+_08032D14: .4byte SetControllerToLinkOpponent
+_08032D18: .4byte SetControllerToPlayer
 _08032D1C: .4byte 0x02023D10
 _08032D20: .4byte 0x02023D12
 _08032D24:
@@ -1043,7 +1043,7 @@ _08032D50:
 	b _08032D9A
 	.align 2, 0
 _08032D64: .4byte 0x03005A64
-_08032D68: .4byte 0x08039B11
+_08032D68: .4byte BeginBattleIntro
 _08032D6C: .4byte 0x020226A0
 _08032D70: .4byte 0x02023D1A
 _08032D74: .4byte 0x02023D12
@@ -1087,7 +1087,7 @@ _08032D9A:
 	.align 2, 0
 _08032DC0: .4byte 0x020226A0
 _08032DC4: .4byte 0x03005AC0
-_08032DC8: .4byte 0x0805706D
+_08032DC8: .4byte SetControllerToPlayer
 _08032DCC:
 	cmp r1, #3
 	bne _08032EC0
@@ -1157,7 +1157,7 @@ _08032E26:
 	b _08032EC0
 	.align 2, 0
 _08032E48: .4byte 0x03005AC0
-_08032E4C: .4byte 0x0814AF71
+_08032E4C: .4byte SetControllerToLinkPartner
 _08032E50:
 	cmp r1, #3
 	bne _08032EC0
@@ -1194,7 +1194,7 @@ _08032E6C:
 	b _08032EC0
 	.align 2, 0
 _08032E8C: .4byte 0x03005AC0
-_08032E90: .4byte 0x08063F79
+_08032E90: .4byte SetControllerToLinkOpponent
 _08032E94:
 	cmp r0, #3
 	bne _08032EC0
@@ -1577,10 +1577,10 @@ CreateTasksForSendRecvLinkBuffers: @ 0x080330DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08033174: .4byte 0x0803330D
+_08033174: .4byte Task_HandleSendLinkBuffersData
 _08033178: .4byte 0x020229BC
 _0803317C: .4byte 0x03005B60
-_08033180: .4byte 0x080335F5
+_08033180: .4byte Task_HandleCopyReceivedLinkBuffersData
 _08033184: .4byte 0x020229BD
 _08033188: .4byte 0x020229BE
 	thumb_func_end CreateTasksForSendRecvLinkBuffers

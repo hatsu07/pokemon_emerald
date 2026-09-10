@@ -365,7 +365,7 @@ IsMatchCallTaskActive: @ 0x08195C94
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08195CA4: .4byte 0x08195CE1
+_08195CA4: .4byte ExecuteMatchCall
 	thumb_func_end IsMatchCallTaskActive
 
 	thumb_func_start StartMatchCall
@@ -390,7 +390,7 @@ _08195CC2:
 	.align 2, 0
 _08195CD4: .4byte 0x0203CA4C
 _08195CD8: .4byte 0x00000107
-_08195CDC: .4byte 0x08195CE1
+_08195CDC: .4byte ExecuteMatchCall
 	thumb_func_end StartMatchCall
 
 	thumb_func_start ExecuteMatchCall
@@ -574,7 +574,7 @@ MoveMatchCallWindowToVram: @ 0x08195DF0
 	.align 2, 0
 _08195E5C: .4byte 0x03005B68
 _08195E60: .4byte 0x0000F279
-_08195E64: .4byte 0x08196295
+_08195E64: .4byte Task_SpinPokenavIcon
 _08195E68:
 	movs r0, #0
 _08195E6A:

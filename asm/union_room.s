@@ -309,7 +309,7 @@ BerryBlenderLinkBecomeLeader: @ 0x08012244
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08012274: .4byte 0x08012289
+_08012274: .4byte Task_TryBecomeLinkLeader
 _08012278: .4byte 0x020228E4
 _0801227C: .4byte 0x03005B68
 _08012280: .4byte 0x03000DA0
@@ -1901,7 +1901,7 @@ BerryBlenderLinkJoinGroup: @ 0x08012FA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08012FD8: .4byte 0x08012FED
+_08012FD8: .4byte Task_TryJoinLinkGroup
 _08012FDC: .4byte 0x020228E4
 _08012FE0: .4byte 0x03005B68
 _08012FE4: .4byte 0x03000DA4
@@ -2739,7 +2739,7 @@ CreateTask_ListenToWireless: @ 0x08013748
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08013774: .4byte 0x08013785
+_08013774: .4byte Task_ListenToWireless
 _08013778: .4byte 0x020228E4
 _0801377C: .4byte 0x03005B68
 _08013780: .4byte 0x03000DA4
@@ -3146,7 +3146,7 @@ CreateTask_CreateTradeMenu: @ 0x08013A80
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08013A94: .4byte 0x08013A69
+_08013A94: .4byte Task_CreateTradeMenu
 	thumb_func_end CreateTask_CreateTradeMenu
 
 	thumb_func_start Task_StartUnionRoomTrade
@@ -3295,8 +3295,8 @@ _08013BD0: .4byte 0x02031E60
 _08013BD4: .4byte 0x0202207C
 _08013BD8: .4byte 0x02031F38
 _08013BDC: .4byte 0x03002360
-_08013BE0: .4byte 0x08085A31
-_08013BE4: .4byte 0x0807A8AD
+_08013BE0: .4byte CB2_ReturnToField
+_08013BE4: .4byte CB2_LinkTrade
 	thumb_func_end Task_StartUnionRoomTrade
 
 	thumb_func_start Task_ExchangeCards
@@ -3418,7 +3418,7 @@ _08013CC8:
 	strb r0, [r4]
 	b _08013CFA
 	.align 2, 0
-_08013CD8: .4byte 0x08013BE9
+_08013CD8: .4byte Task_ExchangeCards
 _08013CDC:
 	ldr r0, _08013D10
 	bl FuncIsActiveTask
@@ -3441,8 +3441,8 @@ _08013CFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08013D10: .4byte 0x08013BE9
-_08013D14: .4byte 0x08085A31
+_08013D10: .4byte Task_ExchangeCards
+_08013D14: .4byte CB2_ReturnToField
 	thumb_func_end CB2_ShowCard
 
 	thumb_func_start StartUnionRoomBattle
@@ -3497,7 +3497,7 @@ StartUnionRoomBattle: @ 0x08013D18
 _08013D84: .4byte 0x020226A0
 _08013D88: .4byte 0x00002211
 _08013D8C: .4byte 0x03002360
-_08013D90: .4byte 0x080B2D69
+_08013D90: .4byte CB2_ReturnFromCableClubBattle
 _08013D94: .4byte 0x02022C90
 	thumb_func_end StartUnionRoomBattle
 
@@ -3641,7 +3641,7 @@ _08013EA8:
 	strb r0, [r4]
 	b _08013ECE
 	.align 2, 0
-_08013EB8: .4byte 0x08013BE9
+_08013EB8: .4byte Task_ExchangeCards
 _08013EBC:
 	ldr r0, _08013EE4
 	bl FuncIsActiveTask
@@ -3659,8 +3659,8 @@ _08013ECE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08013EE4: .4byte 0x08013BE9
-_08013EE8: .4byte 0x080859DD
+_08013EE4: .4byte Task_ExchangeCards
+_08013EE8: .4byte CB2_ReturnToFieldCableClub
 	thumb_func_end CB2_TransitionToCableClub
 
 	thumb_func_start CreateTrainerCardInBuffer
@@ -3833,7 +3833,7 @@ _08013F9C: @ jump table
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
 _080140F4: .4byte 0x03002360
-_080140F8: .4byte 0x0801A729
+_080140F8: .4byte CB2_UnionRoomBattle
 .LTask_StartActivity_Case0:
 	bl CleanupOverworldWindowsAndTilemaps
 	ldr r0, _08014124
@@ -3917,7 +3917,7 @@ _080141B8:
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
 _080141C4: .4byte 0x0202257C
-_080141C8: .4byte 0x08013E8D
+_080141C8: .4byte CB2_TransitionToCableClub
 .LTask_StartActivity_Case67:
 	bl CleanupOverworldWindowsAndTilemaps
 	ldr r0, _080141DC
@@ -3925,7 +3925,7 @@ _080141C8: .4byte 0x08013E8D
 	bl CreateTask
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
-_080141DC: .4byte 0x08013A99
+_080141DC: .4byte Task_StartUnionRoomTrade
 .LTask_StartActivity_Case4_68:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
@@ -3951,7 +3951,7 @@ _080141FE:
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
 _08014214: .4byte 0x0202257C
-_08014218: .4byte 0x08013CAD
+_08014218: .4byte CB2_ShowCard
 .LTask_StartActivity_Case8:
 	movs r0, #8
 	movs r1, #5
@@ -3964,7 +3964,7 @@ _08014218: .4byte 0x08013CAD
 	bl StartPokemonJump
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
-_08014238: .4byte 0x08085935
+_08014238: .4byte CB2_LoadMap
 .LTask_StartActivity_Case9:
 	movs r0, #7
 	movs r1, #9
@@ -3974,7 +3974,7 @@ _08014238: .4byte 0x08085935
 	bl StartBerryCrush
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
-_08014250: .4byte 0x08085935
+_08014250: .4byte CB2_LoadMap
 .LTask_StartActivity_Case10:
 	movs r0, #8
 	movs r1, #5
@@ -4002,7 +4002,7 @@ _08014284:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801428C: .4byte 0x08085935
+_0801428C: .4byte CB2_LoadMap
 _08014290: .4byte 0x02037290
 _08014294: .4byte 0x020228E0
 	thumb_func_end Task_StartActivity
@@ -4163,7 +4163,7 @@ _080143BC: .4byte 0x03002360
 	.align 2, 0
 _08014410: .4byte 0x02037C74
 _08014414: .4byte 0x020228E0
-_08014418: .4byte 0x08076DB5
+_08014418: .4byte CB2_StartCreateTradeMenu
 _0801441C:
 	bl SetLinkStandbyCallback
 	movs r0, #3
@@ -4255,7 +4255,7 @@ CreateTask_RunScriptAndFadeToActivity: @ 0x080144CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080144DC: .4byte 0x08014299
+_080144DC: .4byte Task_RunScriptAndFadeToActivity
 	thumb_func_end CreateTask_RunScriptAndFadeToActivity
 
 	thumb_func_start CreateTask_StartActivity
@@ -4276,7 +4276,7 @@ CreateTask_StartActivity: @ 0x080144E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08014500: .4byte 0x08013F15
+_08014500: .4byte Task_StartActivity
 _08014504: .4byte 0x03005B60
 	thumb_func_end CreateTask_StartActivity
 
@@ -4306,7 +4306,7 @@ MEvent_CreateTask_Leader: @ 0x08014508
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08014538: .4byte 0x08014549
+_08014538: .4byte Task_SendMysteryGift
 _0801453C: .4byte 0x020228E4
 _08014540: .4byte 0x03005B68
 _08014544: .4byte 0x02037290
@@ -4883,7 +4883,7 @@ MEvent_CreateTask_CardOrNewsWithFriend: @ 0x08014A04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08014A3C: .4byte 0x08014A51
+_08014A3C: .4byte Task_CardOrNewsWithFriend
 _08014A40: .4byte 0x020228E4
 _08014A44: .4byte 0x03005B68
 _08014A48: .4byte 0x03000DA4
@@ -5298,7 +5298,7 @@ MEvent_CreateTask_CardOrNewsOverWireless: @ 0x08014DB0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08014DE8: .4byte 0x08014DFD
+_08014DE8: .4byte Task_CardOrNewsOverWireless
 _08014DEC: .4byte 0x020228E4
 _08014DF0: .4byte 0x03005B68
 _08014DF4: .4byte 0x03000DA4
@@ -5691,7 +5691,7 @@ UnionRoomSpecial: @ 0x08015114
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08015150: .4byte 0x080151E9
+_08015150: .4byte Task_RunUnionRoom
 _08015154: .4byte 0x020228E4
 _08015158: .4byte 0x03000DA8
 _0801515C: .4byte 0x02037290
@@ -6200,7 +6200,7 @@ _080155F2:
 	movs r0, #4
 	bl _0801638A
 	.align 2, 0
-_08015604: .4byte 0x0809F30D
+_08015604: .4byte Task_ShowStartMenu
 .LTask_RunUnionRoom_Case24:
 	bl UR_RunTextPrinters
 	movs r3, #2
@@ -6306,7 +6306,7 @@ _080156E8: .4byte sText_TrainerAppearsBusy
 _080156EC: .4byte 0x020228E0
 _080156F0: .4byte 0x030031C4
 _080156F4: .4byte 0x0202257C
-_080156F8: .4byte 0x08013BE9
+_080156F8: .4byte Task_ExchangeCards
 .LTask_RunUnionRoom_Case38:
 	ldr r0, _08015720
 	bl FuncIsActiveTask
@@ -6324,7 +6324,7 @@ _0801570C:
 	bl ScheduleFieldMessageWithFollowupState
 	bl _0801638C
 	.align 2, 0
-_08015720: .4byte 0x08013BE9
+_08015720: .4byte Task_ExchangeCards
 _08015724: .4byte 0x020228E0
 _08015728: .4byte 0x082C0B80
 _0801572C:
@@ -6875,7 +6875,7 @@ _08015BEE:
 	.align 2, 0
 _08015C04: .4byte 0x030031C4
 _08015C08: .4byte 0x0202257C
-_08015C0C: .4byte 0x08013BE9
+_08015C0C: .4byte Task_ExchangeCards
 .LTask_RunUnionRoom_Case39:
 	adds r0, r6, #0
 	bl ReceiveUnionRoomActivityPacket
@@ -6906,7 +6906,7 @@ _08015C24:
 	bl StringExpandPlaceholders
 	b _0801638C
 	.align 2, 0
-_08015C50: .4byte 0x08013BE9
+_08015C50: .4byte Task_ExchangeCards
 _08015C54: .4byte 0x02021C40
 _08015C58: .4byte 0x020226C4
 _08015C5C: .4byte 0x02021C7C
@@ -7357,8 +7357,8 @@ _08016012:
 _08016028: .4byte 0x02037C74
 _0801602C: .4byte 0x020228F4
 _08016030: .4byte 0x03005B0C
-_08016034: .4byte 0x080AEA25
-_08016038: .4byte 0x08085A31
+_08016034: .4byte FieldCB_ContinueScriptUnionRoom
+_08016038: .4byte CB2_ReturnToField
 .LTask_RunUnionRoom_Case52:
 	adds r0, r6, #0
 	adds r0, #0x16
@@ -7692,8 +7692,8 @@ _080162F0: .4byte 0x020228EC
 _080162F4: .4byte 0x020228F2
 _080162F8: .4byte 0x020228F0
 _080162FC: .4byte 0x03005B0C
-_08016300: .4byte 0x080AEA25
-_08016304: .4byte 0x08085A31
+_08016300: .4byte FieldCB_ContinueScriptUnionRoom
+_08016304: .4byte CB2_ReturnToField
 .LTask_RunUnionRoom_Case51:
 	ldr r1, _08016340
 	movs r0, #0x44
@@ -7892,7 +7892,7 @@ InitUnionRoom: @ 0x08016448
 	bx r0
 	.align 2, 0
 _08016480: .4byte 0x020228D8
-_08016484: .4byte 0x08016491
+_08016484: .4byte Task_InitUnionRoom
 _08016488: .4byte 0x020228E4
 _0801648C: .4byte 0x03000DA8
 	thumb_func_end InitUnionRoom
@@ -8488,7 +8488,7 @@ CreateTask_SearchForChildOrParent: @ 0x08016900
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801692C: .4byte 0x080167B1
+_0801692C: .4byte Task_SearchForChildOrParent
 _08016930: .4byte 0x03005B68
 	thumb_func_end CreateTask_SearchForChildOrParent
 
@@ -8732,7 +8732,7 @@ CreateTask_ListenForCompatiblePartners: @ 0x08016AD0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08016AF8: .4byte 0x08016935
+_08016AF8: .4byte Task_ListenForCompatiblePartners
 _08016AFC: .4byte 0x03005B68
 	thumb_func_end CreateTask_ListenForCompatiblePartners
 
@@ -8758,7 +8758,7 @@ CreateTask_ListenForWonderDistributor: @ 0x08016B00
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08016B28: .4byte 0x08016A55
+_08016B28: .4byte Task_ListenForWonderDistributor
 _08016B2C: .4byte 0x03005B68
 	thumb_func_end CreateTask_ListenForWonderDistributor
 

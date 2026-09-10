@@ -698,7 +698,7 @@ StatusInflictionScreenFade: @ 0x081A7300
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7310: .4byte 0x081A7C65
+_081A7310: .4byte Task_DoStatusInflictionScreenFade
 	thumb_func_end StatusInflictionScreenFade
 
 	thumb_func_start HealMon
@@ -1863,7 +1863,7 @@ _081A7BA2:
 	b _081A7BD6
 	.align 2, 0
 _081A7BC8: .4byte 0x00002D6B
-_081A7BCC: .4byte 0x081A7AD5
+_081A7BCC: .4byte DoStatusInflictionScreenFade
 _081A7BD0:
 	ldrh r0, [r4, #0xa]
 	strh r0, [r4, #0x14]
@@ -1924,7 +1924,7 @@ StartStatusInflictionScreenFade: @ 0x081A7BE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7C3C: .4byte 0x081A7AD5
+_081A7C3C: .4byte DoStatusInflictionScreenFade
 _081A7C40: .4byte 0x03005B60
 	thumb_func_end StartStatusInflictionScreenFade
 
@@ -1940,7 +1940,7 @@ IsStatusInflictionScreenFadeTaskFinished: @ 0x081A7C44
 	movs r0, #0
 	b _081A7C5E
 	.align 2, 0
-_081A7C58: .4byte 0x081A7AD5
+_081A7C58: .4byte DoStatusInflictionScreenFade
 _081A7C5C:
 	movs r0, #1
 _081A7C5E:

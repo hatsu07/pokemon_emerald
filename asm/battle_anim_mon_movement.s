@@ -57,7 +57,7 @@ _080D4A90:
 	.align 2, 0
 _080D4A98: .4byte 0x020205AC
 _080D4A9C: .4byte 0x03005B60
-_080D4AA0: .4byte 0x080D4AA5
+_080D4AA0: .4byte AnimTask_ShakeMonStep
 	thumb_func_end AnimTask_ShakeMon
 
 	thumb_func_start AnimTask_ShakeMonStep
@@ -276,7 +276,7 @@ _080D4C2A:
 _080D4C30: .4byte 0x020205AC
 _080D4C34: .4byte 0x020380BE
 _080D4C38: .4byte 0x03005B60
-_080D4C3C: .4byte 0x080D4C41
+_080D4C3C: .4byte AnimTask_ShakeMon2Step
 	thumb_func_end AnimTask_ShakeMon2
 
 	thumb_func_start AnimTask_ShakeMon2Step
@@ -450,7 +450,7 @@ _080D4D7A:
 	.align 2, 0
 _080D4D80: .4byte 0x020205AC
 _080D4D84: .4byte 0x03005B60
-_080D4D88: .4byte 0x080D4D8D
+_080D4D88: .4byte AnimTask_ShakeMonInPlaceStep
 	thumb_func_end AnimTask_ShakeMonInPlace
 
 	thumb_func_start AnimTask_ShakeMonInPlaceStep
@@ -665,7 +665,7 @@ AnimTask_ShakeAndSinkMon_Return: @ 0x080D4F10
 _080D4F18: .4byte 0x020380BE
 _080D4F1C: .4byte 0x020205AC
 _080D4F20: .4byte 0x03005B60
-_080D4F24: .4byte 0x080D4F29
+_080D4F24: .4byte AnimTask_ShakeAndSinkMonStep
 	thumb_func_end AnimTask_ShakeAndSinkMon_Return
 
 	thumb_func_start AnimTask_ShakeAndSinkMonStep
@@ -810,7 +810,7 @@ _080D5006:
 	.align 2, 0
 _080D5030: .4byte 0x020380BE
 _080D5034: .4byte 0x03005B60
-_080D5038: .4byte 0x080D503D
+_080D5038: .4byte AnimTask_TranslateMonElliptical_Step
 	thumb_func_end AnimTask_TranslateMonElliptical
 
 	thumb_func_start AnimTask_TranslateMonElliptical_Step
@@ -952,8 +952,8 @@ _080D5118:
 _080D5144: .4byte 0x020380BE
 _080D5148: .4byte 0x02023E88
 _080D514C: .4byte 0x020380D6
-_080D5150: .4byte 0x080D5159
-_080D5154: .4byte 0x080A5EF9
+_080D5150: .4byte ReverseHorizontalLungeDirection
+_080D5154: .4byte TranslateMonSpriteLinear
 	thumb_func_end DoHorizontalLunge
 
 	thumb_func_start ReverseHorizontalLungeDirection
@@ -971,8 +971,8 @@ ReverseHorizontalLungeDirection: @ 0x080D5158
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D5174: .4byte 0x080A5EF9
-_080D5178: .4byte 0x080A34C5
+_080D5174: .4byte TranslateMonSpriteLinear
+_080D5178: .4byte DestroyAnimSprite
 	thumb_func_end ReverseHorizontalLungeDirection
 
 	thumb_func_start DoVerticalDip
@@ -1008,8 +1008,8 @@ DoVerticalDip: @ 0x080D517C
 	bx r0
 	.align 2, 0
 _080D51BC: .4byte 0x020380BE
-_080D51C0: .4byte 0x080D51C9
-_080D51C4: .4byte 0x080A5EF9
+_080D51C0: .4byte ReverseVerticalDipDirection
+_080D51C4: .4byte TranslateMonSpriteLinear
 	thumb_func_end DoVerticalDip
 
 	thumb_func_start ReverseVerticalDipDirection
@@ -1027,8 +1027,8 @@ ReverseVerticalDipDirection: @ 0x080D51C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D51E4: .4byte 0x080A5EF9
-_080D51E8: .4byte 0x080A34C5
+_080D51E4: .4byte TranslateMonSpriteLinear
+_080D51E8: .4byte DestroyAnimSprite
 	thumb_func_end ReverseVerticalDipDirection
 
 	thumb_func_start SlideMonToOriginalPos
@@ -1121,7 +1121,7 @@ _080D528A:
 	bx r0
 	.align 2, 0
 _080D52A0: .4byte 0x020380BE
-_080D52A4: .4byte 0x080D52A9
+_080D52A4: .4byte SlideMonToOriginalPosStep
 	thumb_func_end SlideMonToOriginalPos
 
 	thumb_func_start SlideMonToOriginalPosStep
@@ -1271,8 +1271,8 @@ _080D53B4: .4byte 0x020380D7
 _080D53B8: .4byte 0x02023E88
 _080D53BC: .4byte 0x020380BE
 _080D53C0: .4byte 0x020205AC
-_080D53C4: .4byte 0x080A34C5
-_080D53C8: .4byte 0x080A5F49
+_080D53C4: .4byte DestroyAnimSprite
+_080D53C8: .4byte TranslateMonSpriteLinearFixedPoint
 	thumb_func_end SlideMonToOffset
 
 	thumb_func_start SlideMonToOffsetAndBack
@@ -1364,7 +1364,7 @@ _080D5474: .4byte 0x020380D7
 _080D5478: .4byte 0x02023E88
 _080D547C: .4byte 0x020380BE
 _080D5480: .4byte 0x020205AC
-_080D5484: .4byte 0x080A34C5
+_080D5484: .4byte DestroyAnimSprite
 _080D5488:
 	ldr r1, _080D549C
 	adds r0, r6, #0
@@ -1376,8 +1376,8 @@ _080D5490:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D549C: .4byte 0x080D54A5
-_080D54A0: .4byte 0x080A5F49
+_080D549C: .4byte SlideMonToOffsetAndBack_End
+_080D54A0: .4byte TranslateMonSpriteLinearFixedPoint
 	thumb_func_end SlideMonToOffsetAndBack
 
 	thumb_func_start SlideMonToOffsetAndBack_End
@@ -1475,7 +1475,7 @@ _080D5506:
 _080D5558: .4byte 0x020380BE
 _080D555C: .4byte 0x020380D6
 _080D5560: .4byte 0x03005B60
-_080D5564: .4byte 0x080D5569
+_080D5564: .4byte AnimTask_WindUpLungePart1
 	thumb_func_end AnimTask_WindUpLunge
 
 	thumb_func_start AnimTask_WindUpLungePart1
@@ -1526,7 +1526,7 @@ _080D55B8:
 	.align 2, 0
 _080D55C0: .4byte 0x03005B60
 _080D55C4: .4byte 0x020205AC
-_080D55C8: .4byte 0x080D55CD
+_080D55C8: .4byte AnimTask_WindUpLungePart2
 	thumb_func_end AnimTask_WindUpLungePart1
 
 	thumb_func_start AnimTask_WindUpLungePart2
@@ -1676,7 +1676,7 @@ _080D56DC:
 	.align 2, 0
 _080D56E4: .4byte 0x020380BE
 _080D56E8: .4byte 0x03005B60
-_080D56EC: .4byte 0x080D56F1
+_080D56EC: .4byte AnimTask_SlideOffScreen_Step
 	thumb_func_end AnimTask_SlideOffScreen
 
 	thumb_func_start AnimTask_SlideOffScreen_Step
@@ -1784,7 +1784,7 @@ _080D579C:
 	.align 2, 0
 _080D57B4: .4byte 0x020380D7
 _080D57B8: .4byte 0x03005B60
-_080D57BC: .4byte 0x080D57C1
+_080D57BC: .4byte AnimTask_SwayMonStep
 	thumb_func_end AnimTask_SwayMon
 
 	thumb_func_start AnimTask_SwayMonStep
@@ -1983,7 +1983,7 @@ AnimTask_ScaleMonAndRestore: @ 0x080D58E8
 	.align 2, 0
 _080D5934: .4byte 0x020380BE
 _080D5938: .4byte 0x03005B60
-_080D593C: .4byte 0x080D5941
+_080D593C: .4byte AnimTask_ScaleMonAndRestoreStep
 	thumb_func_end AnimTask_ScaleMonAndRestore
 
 	thumb_func_start AnimTask_ScaleMonAndRestoreStep
@@ -2172,7 +2172,7 @@ _080D5A8C:
 	.align 2, 0
 _080D5AA4: .4byte 0x020380D7
 _080D5AA8: .4byte 0x03005B60
-_080D5AAC: .4byte 0x080D5B8D
+_080D5AAC: .4byte AnimTask_RotateMonSpriteToSide_Step
 	thumb_func_end AnimTask_RotateMonSpriteToSide
 
 	thumb_func_start AnimTask_RotateMonToSideAndRestore
@@ -2282,7 +2282,7 @@ _080D5B4E:
 	bx r0
 	.align 2, 0
 _080D5B84: .4byte 0x03005B60
-_080D5B88: .4byte 0x080D5B8D
+_080D5B88: .4byte AnimTask_RotateMonSpriteToSide_Step
 	thumb_func_end AnimTask_RotateMonToSideAndRestore
 
 	thumb_func_start AnimTask_RotateMonSpriteToSide_Step

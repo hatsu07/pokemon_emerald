@@ -58,8 +58,8 @@ _08111260:
 _081112AC: .4byte 0x020380BE
 _081112B0: .4byte 0x020380D7
 _081112B4: .4byte 0x0000FFBA
-_081112B8: .4byte 0x081112C1
-_081112BC: .4byte 0x080A5D19
+_081112B8: .4byte AnimFallingRock_Step
+_081112BC: .4byte TranslateSpriteInEllipseOverDuration
 	thumb_func_end AnimFallingRock
 
 	thumb_func_start AnimFallingRock_Step
@@ -91,8 +91,8 @@ AnimFallingRock_Step: @ 0x081112C0
 	bx r0
 	.align 2, 0
 _081112F8: .4byte 0x0000FFE8
-_081112FC: .4byte 0x080A6015
-_08111300: .4byte 0x080A5D19
+_081112FC: .4byte DestroySpriteAndMatrix
+_08111300: .4byte TranslateSpriteInEllipseOverDuration
 	thumb_func_end AnimFallingRock_Step
 
 	thumb_func_start AnimRockFragment
@@ -154,8 +154,8 @@ _0811133A:
 	bx r0
 	.align 2, 0
 _0811137C: .4byte 0x020380BE
-_08111380: .4byte 0x080A5E35
-_08111384: .4byte 0x080A6015
+_08111380: .4byte TranslateSpriteLinearFixedPoint
+_08111384: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimRockFragment
 
 	thumb_func_start AnimParticleInVortex
@@ -194,7 +194,7 @@ _081113AC:
 	bx r0
 	.align 2, 0
 _081113C8: .4byte 0x020380BE
-_081113CC: .4byte 0x081113D1
+_081113CC: .4byte AnimParticleInVortex_Step
 	thumb_func_end AnimParticleInVortex
 
 	thumb_func_start AnimParticleInVortex_Step
@@ -332,7 +332,7 @@ _081114EC: .4byte gBattleAnimSpritePal_FlyingDirt
 _081114F0: .4byte 0x020380BE
 _081114F4: .4byte 0x020380D6
 _081114F8: .4byte 0x03005B60
-_081114FC: .4byte 0x08111501
+_081114FC: .4byte AnimTask_LoadSandstormBackground_Step
 	thumb_func_end AnimTask_LoadSandstormBackground
 
 	thumb_func_start AnimTask_LoadSandstormBackground_Step
@@ -647,7 +647,7 @@ _08111774:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811177C: .4byte 0x080A34C5
+_0811177C: .4byte DestroyAnimSprite
 	thumb_func_end AnimDirtParticleAcrossScreen
 
 	thumb_func_start AnimRaiseSprite
@@ -678,8 +678,8 @@ AnimRaiseSprite: @ 0x08111780
 	bx r0
 	.align 2, 0
 _081117B8: .4byte 0x020380BE
-_081117BC: .4byte 0x080A67B5
-_081117C0: .4byte 0x080A34C5
+_081117BC: .4byte InitAndRunAnimFastLinearTranslation
+_081117C0: .4byte DestroyAnimSprite
 	thumb_func_end AnimRaiseSprite
 
 	thumb_func_start AnimTask_Rollout
@@ -825,7 +825,7 @@ _0811186E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081118F0: .4byte 0x081118F5
+_081118F0: .4byte AnimTask_Rollout_Step
 	thumb_func_end AnimTask_Rollout
 
 	thumb_func_start AnimTask_Rollout_Step
@@ -1176,7 +1176,7 @@ _08111B9E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08111BA4: .4byte 0x081118F5
+_08111BA4: .4byte AnimTask_Rollout_Step
 _08111BA8: .4byte 0x03005B60
 	thumb_func_end AnimRolloutParticle
 
@@ -1238,7 +1238,7 @@ AnimRockTomb: @ 0x08111BD8
 	bx r0
 	.align 2, 0
 _08111C10: .4byte 0x020380BE
-_08111C14: .4byte 0x08111C19
+_08111C14: .4byte AnimRockTomb_Step
 	thumb_func_end AnimRockTomb
 
 	thumb_func_start AnimRockTomb_Step
@@ -1349,7 +1349,7 @@ AnimRockScatter: @ 0x08111C94
 	.align 2, 0
 _08111CE0: .4byte 0x020380D7
 _08111CE4: .4byte 0x020380BE
-_08111CE8: .4byte 0x08111CED
+_08111CE8: .4byte AnimRockScatter_Step
 	thumb_func_end AnimRockScatter
 
 	thumb_func_start AnimRockScatter_Step

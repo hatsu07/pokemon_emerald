@@ -25,8 +25,8 @@ PokenavCallback_Init_MatchCall: @ 0x081CA294
 	movs r0, #1
 	b _081CA2CA
 	.align 2, 0
-_081CA2C0: .4byte 0x081CA2F1
-_081CA2C4: .4byte 0x081CA4CD
+_081CA2C0: .4byte CB2_HandleMatchCallInput
+_081CA2C4: .4byte LoopedTask_BuildMatchCallList
 _081CA2C8:
 	movs r0, #0
 _081CA2CA:
@@ -120,7 +120,7 @@ _081CA35A:
 	strh r0, [r4, #2]
 	b _081CA372
 	.align 2, 0
-_081CA364: .4byte 0x081CA3B1
+_081CA364: .4byte CB2_HandleMatchCallOptionsInput
 _081CA368: .4byte sMatchCallOptionsHasCheckPage
 _081CA36C:
 	ldr r0, _081CA378
@@ -144,7 +144,7 @@ _081CA37C:
 	movs r0, #0xf
 	b _081CA3A0
 	.align 2, 0
-_081CA394: .4byte 0x081CA3A9
+_081CA394: .4byte GetExitMatchCallMenuId
 _081CA398:
 	movs r0, #0x20
 	bl PlaySE
@@ -233,7 +233,7 @@ _081CA41E:
 	movs r0, #9
 	b _081CA458
 	.align 2, 0
-_081CA430: .4byte 0x081CA4A5
+_081CA430: .4byte CB2_HandleCallExitInput
 _081CA434:
 	movs r0, #8
 	b _081CA458
@@ -243,7 +243,7 @@ _081CA438:
 	movs r0, #0xb
 	b _081CA458
 	.align 2, 0
-_081CA440: .4byte 0x081CA465
+_081CA440: .4byte CB2_HandleCheckPageInput
 _081CA444:
 	ldrh r1, [r2, #0x2e]
 	movs r0, #2
@@ -261,7 +261,7 @@ _081CA458:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CA460: .4byte 0x081CA2F1
+_081CA460: .4byte CB2_HandleMatchCallInput
 	thumb_func_end CB2_HandleMatchCallOptionsInput
 
 	thumb_func_start CB2_HandleCheckPageInput
@@ -301,7 +301,7 @@ _081CA49C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CA4A0: .4byte 0x081CA2F1
+_081CA4A0: .4byte CB2_HandleMatchCallInput
 	thumb_func_end CB2_HandleCheckPageInput
 
 	thumb_func_start CB2_HandleCallExitInput
@@ -326,7 +326,7 @@ _081CA4C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CA4C8: .4byte 0x081CA2F1
+_081CA4C8: .4byte CB2_HandleMatchCallInput
 	thumb_func_end CB2_HandleCallExitInput
 
 	thumb_func_start LoopedTask_BuildMatchCallList

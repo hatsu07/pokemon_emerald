@@ -164,7 +164,7 @@ _081DA048:
 	bx r1
 	.align 2, 0
 _081DA090: .4byte 0x020205AC
-_081DA094: .4byte 0x081DA099
+_081DA094: .4byte SpriteCB_LogoCircleSlide
 	thumb_func_end CreateSlidingLogoCircleSprite
 
 	thumb_func_start SpriteCB_LogoCircleSlide
@@ -363,7 +363,7 @@ _081DA1C2:
 	bx r1
 	.align 2, 0
 _081DA204: .4byte 0x020205AC
-_081DA208: .4byte 0x081DA20D
+_081DA208: .4byte SpriteCB_LogoCircleSpiral
 	thumb_func_end CreateSpiralingLogoCircleSprite
 
 	thumb_func_start SpriteCB_LogoCircleSpiral
@@ -756,7 +756,7 @@ _081DA4F4:
 	bx r1
 	.align 2, 0
 _081DA4FC: .4byte 0x02037C74
-_081DA500: .4byte 0x081DA42D
+_081DA500: .4byte Phase2Task_34
 	thumb_func_end CirclesMeet_End
 
 	thumb_func_start Phase2Task_35
@@ -867,7 +867,7 @@ _081DA5CC:
 	bx r1
 	.align 2, 0
 _081DA5D4: .4byte 0x02037C74
-_081DA5D8: .4byte 0x081DA505
+_081DA5D8: .4byte Phase2Task_35
 	thumb_func_end CirclesCross_End
 
 	thumb_func_start Phase2Task_36
@@ -988,7 +988,7 @@ _081DA6B8:
 	bx r1
 	.align 2, 0
 _081DA6C0: .4byte 0x02037C74
-_081DA6C4: .4byte 0x081DA5DD
+_081DA6C4: .4byte Phase2Task_36
 	thumb_func_end CirclesAsymmetricSpiral_End
 
 	thumb_func_start Phase2Task_37
@@ -1111,7 +1111,7 @@ _081DA7A8:
 	bx r1
 	.align 2, 0
 _081DA7B0: .4byte 0x02037C74
-_081DA7B4: .4byte 0x081DA6C9
+_081DA7B4: .4byte Phase2Task_37
 	thumb_func_end CirclesSymmetricSpiral_End
 
 	thumb_func_start Phase2Task_38
@@ -1241,7 +1241,7 @@ _081DA8A0:
 	bx r1
 	.align 2, 0
 _081DA8A8: .4byte 0x02037C74
-_081DA8AC: .4byte 0x081DA7B9
+_081DA8AC: .4byte Phase2Task_38
 	thumb_func_end CirclesMeetInSeq_End
 
 	thumb_func_start Phase2Task_39
@@ -1371,7 +1371,7 @@ _081DA998:
 	bx r1
 	.align 2, 0
 _081DA9A0: .4byte 0x02037C74
-_081DA9A4: .4byte 0x081DA8B1
+_081DA9A4: .4byte Phase2Task_39
 	thumb_func_end CirclesCrossInSeq_End
 
 	thumb_func_start Phase2Task_40
@@ -1505,7 +1505,7 @@ _081DAA98:
 	bx r1
 	.align 2, 0
 _081DAAA0: .4byte 0x02037C74
-_081DAAA4: .4byte 0x081DA9A9
+_081DAAA4: .4byte Phase2Task_40
 	thumb_func_end CirclesAsymmetricSpiralInSeq_End
 
 	thumb_func_start Phase2Task_41
@@ -1641,5 +1641,5 @@ _081DAB9C:
 	bx r1
 	.align 2, 0
 _081DABA4: .4byte 0x02037C74
-_081DABA8: .4byte 0x081DAAA9
+_081DABA8: .4byte Phase2Task_41
 	thumb_func_end CirclesSymmetricSpiralInSeq_End

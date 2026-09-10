@@ -54,7 +54,7 @@ ShowMapNamePopup: @ 0x080D4068
 	strh r1, [r0, #0xc]
 	b _080D40F0
 	.align 2, 0
-_080D40BC: .4byte 0x080D4101
+_080D40BC: .4byte Task_MapNamePopUpWindow
 _080D40C0: .4byte 0x02039A74
 _080D40C4: .4byte 0x03005B60
 _080D40C8:
@@ -236,7 +236,7 @@ _080D4228:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D422C: .4byte 0x080D4101
+_080D422C: .4byte Task_MapNamePopUpWindow
 _080D4230: .4byte 0x02039A74
 	thumb_func_end HideMapNamePopUpWindow
 
@@ -564,7 +564,7 @@ _080D448E:
 _080D44D8: .4byte sMapSectionToThemeId_JP
 _080D44DC: .4byte sMapPopUp_OutlineTable
 _080D44E0: .4byte 0x0000021D
-_080D44E4: .4byte 0x080D42FD
+_080D44E4: .4byte DrawMapNamePopUpFrame
 _080D44E8: .4byte 0x02036FB8
 _080D44EC: .4byte sMapPopUp_Palette_Underwater
 _080D44F0:

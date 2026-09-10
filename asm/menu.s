@@ -293,7 +293,7 @@ _08196FE6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196FEC: .4byte 0x081971E9
+_08196FEC: .4byte WindowFunc_DrawDialogueFrame
 	thumb_func_end ClearDialogWindowAndFrame
 
 	thumb_func_start ClearStdWindowAndFrame
@@ -322,7 +322,7 @@ _0819701E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197024: .4byte 0x08197099
+_08197024: .4byte WindowFunc_DrawStandardFrame
 	thumb_func_end ClearStdWindowAndFrame
 
 	thumb_func_start DrawDialogueFrame
@@ -351,7 +351,7 @@ _08197056:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819705C: .4byte 0x081975E9
+_0819705C: .4byte WindowFunc_ClearDialogWindowAndFrame
 	thumb_func_end DrawDialogueFrame
 
 	thumb_func_start DrawStdWindowFrame
@@ -380,7 +380,7 @@ _0819708E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197094: .4byte 0x081975A1
+_08197094: .4byte WindowFunc_ClearStdWindowAndFrame
 	thumb_func_end DrawStdWindowFrame
 
 	thumb_func_start WindowFunc_DrawStandardFrame
@@ -1521,7 +1521,7 @@ _0819795A:
 	.align 2, 0
 _08197960: .4byte 0x0203CA68
 _08197964: .4byte 0x0203CA6A
-_08197968: .4byte 0x081979BD
+_08197968: .4byte WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 	thumb_func_end DrawDialogFrameWithCustomTileAndPalette
 
 	thumb_func_start DrawDialogFrameWithCustomTile
@@ -1559,7 +1559,7 @@ _081979AA:
 	.align 2, 0
 _081979B0: .4byte 0x0203CA68
 _081979B4: .4byte 0x0203CA6A
-_081979B8: .4byte 0x081979BD
+_081979B8: .4byte WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 	thumb_func_end DrawDialogFrameWithCustomTile
 
 	thumb_func_start WindowFunc_DrawDialogFrameWithCustomTileAndPalette
@@ -2186,7 +2186,7 @@ _08197EEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197EF0: .4byte 0x08197EF5
+_08197EF0: .4byte WindowFunc_ClearDialogWindowAndFrameNullPalette
 	thumb_func_end ClearDialogWindowAndFrameToTransparent
 
 	thumb_func_start WindowFunc_ClearDialogWindowAndFrameNullPalette
@@ -2264,7 +2264,7 @@ _08197F7A:
 	.align 2, 0
 _08197F80: .4byte 0x0203CA68
 _08197F84: .4byte 0x0203CA6A
-_08197F88: .4byte 0x08197FDD
+_08197F88: .4byte WindowFunc_DrawStdFrameWithCustomTileAndPalette
 	thumb_func_end DrawStdFrameWithCustomTileAndPalette
 
 	thumb_func_start DrawStdFrameWithCustomTile
@@ -2302,7 +2302,7 @@ _08197FCA:
 	.align 2, 0
 _08197FD0: .4byte 0x0203CA68
 _08197FD4: .4byte 0x0203CA6A
-_08197FD8: .4byte 0x08197FDD
+_08197FD8: .4byte WindowFunc_DrawStdFrameWithCustomTileAndPalette
 	thumb_func_end DrawStdFrameWithCustomTile
 
 	thumb_func_start WindowFunc_DrawStdFrameWithCustomTileAndPalette
@@ -2497,7 +2497,7 @@ _08198162:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08198168: .4byte 0x0819816D
+_08198168: .4byte WindowFunc_ClearStdWindowAndFrameToTransparent
 	thumb_func_end ClearStdWindowAndFrameToTransparent
 
 	thumb_func_start WindowFunc_ClearStdWindowAndFrameToTransparent
@@ -5547,7 +5547,7 @@ _08199806:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08199814: .4byte 0x0819981D
+_08199814: .4byte task_free_buf_after_copying_tile_data_to_vram
 _08199818: .4byte 0x03005B60
 	thumb_func_end DecompressAndLoadBgGfxUsingHeap
 

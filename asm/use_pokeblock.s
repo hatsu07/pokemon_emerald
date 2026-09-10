@@ -30,7 +30,7 @@ _08166040: .4byte 0x0203B978
 _08166044: .4byte 0x00008058
 _08166048: .4byte 0x0203B95C
 _0816604C: .4byte 0x00007FD0
-_08166050: .4byte 0x0816618D
+_08166050: .4byte LoadUsePokeblockMenu
 _08166054: .4byte CB2_UsePokeblockMenu + 1
 	thumb_func_end ChooseMonToGivePokeblock
 
@@ -81,7 +81,7 @@ _081660B4: .4byte 0x00007FD0
 _081660B8: .4byte 0x0203B964
 _081660BC: .4byte 0x0203B960
 _081660C0: .4byte 0x0203B968
-_081660C4: .4byte 0x0816618D
+_081660C4: .4byte LoadUsePokeblockMenu
 _081660C8: .4byte CB2_ReturnToUsePokeblockMenu + 1
 	thumb_func_end CB2_ReturnAndChooseMonToGivePokeblock
 
@@ -116,8 +116,8 @@ _081660FC:
 	bx r0
 	.align 2, 0
 _08166104: .4byte 0x0203B95C
-_08166108: .4byte 0x08166371
-_0816610C: .4byte 0x08166111
+_08166108: .4byte ShowUsePokeblockMenu
+_0816610C: .4byte CB2_ShowUsePokeblockMenuForResults
 	thumb_func_end CB2_ReturnToUsePokeblockMenu_Return
 
 	thumb_func_start CB2_ShowUsePokeblockMenuForResults
@@ -392,7 +392,7 @@ _08166362:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816636C: .4byte 0x08166371
+_0816636C: .4byte ShowUsePokeblockMenu
 	thumb_func_end LoadUsePokeblockMenu
 
 	thumb_func_start ShowUsePokeblockMenu
@@ -435,7 +435,7 @@ _0816638C:
 	strb r0, [r1]
 	b _0816641C
 	.align 2, 0
-_081663C8: .4byte 0x0816614D
+_081663C8: .4byte VBlankCB_UsePokeblockMenu
 _081663CC:
 	ldr r0, _08166424
 	ldrb r1, [r0, #7]
@@ -487,7 +487,7 @@ _0816642C: .4byte 0x00007B1C
 _08166430: .4byte 0x00008041
 _08166434: .4byte 0x00008040
 _08166438: .4byte 0x00007FB3
-_0816643C: .4byte 0x08166441
+_0816643C: .4byte UsePokeblockMenu
 	thumb_func_end ShowUsePokeblockMenu
 
 	thumb_func_start UsePokeblockMenu
@@ -643,7 +643,7 @@ _08166590: .4byte 0x0203B95C
 	bl SetUsePokeblockCallback
 	b .LUsePokeblockMenu_Case2_4
 	.align 2, 0
-_0816659C: .4byte 0x081669F9
+_0816659C: .4byte CloseUsePokeblockMenu
 .LUsePokeblockMenu_Case5:
 	bl AskUsePokeblock
 	ldr r0, _081665B4
@@ -690,7 +690,7 @@ _081665F4:
 	bl SetUsePokeblockCallback
 	b .LUsePokeblockMenu_Case2_4
 	.align 2, 0
-_081665FC: .4byte 0x08166629
+_081665FC: .4byte FeedPokeblockToMon
 .LUsePokeblockMenu_Case7:
 	ldr r0, _08166620
 	ldrh r1, [r0, #0x2e]
@@ -808,7 +808,7 @@ _081666F0: .4byte 0x0203B970
 _081666F4: .4byte 0x0203B974
 _081666F8: .4byte 0x0203B978
 _081666FC: .4byte 0x03002360
-_08166700: .4byte 0x08166059
+_08166700: .4byte CB2_ReturnAndChooseMonToGivePokeblock
 	thumb_func_end FeedPokeblockToMon
 
 	thumb_func_start ShowUsePokeblockMenuForResults
@@ -923,7 +923,7 @@ _081667EE:
 	strb r0, [r1]
 	b .LShowUsePokeblockMenuForResults_Case2
 	.align 2, 0
-_081667F8: .4byte 0x0816614D
+_081667F8: .4byte VBlankCB_UsePokeblockMenu
 _081667FC: .4byte 0x0203B95C
 .LShowUsePokeblockMenuForResults_Case6:
 	ldr r0, _0816682C
@@ -950,7 +950,7 @@ _081667FC: .4byte 0x0203B95C
 _0816682C: .4byte 0x02037C74
 _08166830: .4byte 0x0203B978
 _08166834: .4byte 0x00007B1C
-_08166838: .4byte 0x08166841
+_08166838: .4byte ShowPokeblockResults
 _0816683C: .4byte CB2_UsePokeblockMenu + 1
 	thumb_func_end ShowUsePokeblockMenuForResults
 
@@ -1152,7 +1152,7 @@ _081669E6:
 	.align 2, 0
 _081669EC: .4byte 0x03002360
 _081669F0: .4byte 0x0203CB48
-_081669F4: .4byte 0x081669F9
+_081669F4: .4byte CloseUsePokeblockMenu
 	thumb_func_end ShowPokeblockResults
 
 	thumb_func_start CloseUsePokeblockMenu
@@ -2169,7 +2169,7 @@ _081671CC: .4byte 0x0203B95C
 _081671D0: .4byte sUpDownCoordsOnGraph
 _081671D4: .4byte 0x020205C8
 _081671D8: .4byte sSpriteTemplate_UpDown
-_081671DC: .4byte 0x081671E1
+_081671DC: .4byte SpriteCB_UpDown
 	thumb_func_end LoadAndCreateUpDownSprites
 
 	thumb_func_start SpriteCB_UpDown
@@ -2567,7 +2567,7 @@ _081674B0:
 	b _08167546
 	.align 2, 0
 _08167504: .4byte 0x020205AC
-_08167508: .4byte 0x08167F71
+_08167508: .4byte SpriteCB_MonPic
 _0816750C: .4byte 0x00007B18
 _08167510: .4byte 0x06010000
 _08167514: .4byte 0x00007B12
@@ -2680,7 +2680,7 @@ _081675EC: .4byte 0x0203B978
 _081675F0: .4byte 0x00008040
 _081675F4: .4byte 0x020205AC
 _081675F8: .4byte 0x00007B06
-_081675FC: .4byte 0x08167F89
+_081675FC: .4byte SpriteCB_SelectionIconPokeball
 _08167600:
 	ldr r0, [r5]
 	ldr r1, _08167668
@@ -2800,7 +2800,7 @@ _0816768E:
 	b _08167706
 	.align 2, 0
 _081676E8: .4byte 0x00007B06
-_081676EC: .4byte 0x08167FBD
+_081676EC: .4byte SpriteCB_SelectionIconCancel
 _081676F0: .4byte 0x0203B978
 _081676F4: .4byte 0x020205AC
 _081676F8:
@@ -3432,7 +3432,7 @@ _08167C64: .4byte 0x00008041
 _08167C68: .4byte 0x00008040
 _08167C6C: .4byte 0x00007B1C
 _08167C70: .4byte 0x00008044
-_08167C74: .4byte 0x08167CAD
+_08167C74: .4byte LoadNewSelection_CancelToMon
 _08167C78:
 	cmp r4, #0
 	bne _08167C90
@@ -3443,7 +3443,7 @@ _08167C78:
 	b _08167C98
 	.align 2, 0
 _08167C88: .4byte 0x00008044
-_08167C8C: .4byte 0x08167DAD
+_08167C8C: .4byte LoadNewSelection_MonToCancel
 _08167C90:
 	ldr r0, [r6]
 	ldr r1, _08167CA4
@@ -3458,7 +3458,7 @@ _08167C98:
 	bx r0
 	.align 2, 0
 _08167CA4: .4byte 0x00008044
-_08167CA8: .4byte 0x08167E51
+_08167CA8: .4byte LoadNewSelection_MonToMon
 	thumb_func_end UpdateSelection
 
 	thumb_func_start LoadNewSelection_CancelToMon

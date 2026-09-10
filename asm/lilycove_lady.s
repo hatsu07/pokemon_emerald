@@ -1998,7 +1998,7 @@ OpenPokeblockCaseForContestLady: @ 0x0818E588
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E598: .4byte 0x08085A31
+_0818E598: .4byte CB2_ReturnToField
 	thumb_func_end OpenPokeblockCaseForContestLady
 
 	thumb_func_start LilycoveLadySetContestLadyGivenPokeblock

@@ -802,7 +802,7 @@ _080E7888: .4byte 0x030031C4
 	bl CreateTask
 	b .LTask_DoRecordMixing_Case0
 	.align 2, 0
-_080E78A4: .4byte 0x081535C5
+_080E78A4: .4byte Task_LinkFullSave
 .LTask_DoRecordMixing_Case7:
 	ldr r0, _080E78C8
 	bl FuncIsActiveTask
@@ -819,7 +819,7 @@ _080E78A4: .4byte 0x081535C5
 	strh r0, [r4, #8]
 	b _080E78F2
 	.align 2, 0
-_080E78C8: .4byte 0x081535C5
+_080E78C8: .4byte Task_LinkFullSave
 _080E78CC: .4byte 0x0300319C
 _080E78D0:
 	movs r0, #4
@@ -2349,9 +2349,9 @@ _080E8480:
 	bx r0
 	.align 2, 0
 _080E8488: .4byte 0x00001111
-_080E848C: .4byte 0x080E82F5
-_080E8490: .4byte 0x080E82DD
-_080E8494: .4byte 0x080E84A5
+_080E848C: .4byte VBlankCB_SoundCheckMenu
+_080E8490: .4byte CB2_SoundCheckMenu
+_080E8494: .4byte Task_InitSoundCheckMenu_CreateWindows
 _080E8498: .4byte 0x03005B60
 _080E849C: .4byte 0x02039CBC
 _080E84A0: .4byte 0x03002360
@@ -2499,7 +2499,7 @@ _080E85E0: .4byte 0x08566D4A
 _080E85E4: .4byte 0x08566D56
 _080E85E8: .4byte 0x02037C74
 _080E85EC: .4byte 0x03005B60
-_080E85F0: .4byte 0x080E85F5
+_080E85F0: .4byte Task_HandleDrawingSoundCheckMenuText
 	thumb_func_end Task_InitSoundCheckMenu_CreateWindows
 
 	thumb_func_start Task_HandleDrawingSoundCheckMenuText
@@ -2567,7 +2567,7 @@ _080E8674: .4byte 0x03005B60
 _080E8678: .4byte 0x0000015D
 _080E867C: .4byte 0x08568730
 _080E8680: .4byte 0x085682F8
-_080E8684: .4byte 0x080E8879
+_080E8684: .4byte Task_ProcessSoundCheckMenuInputAndRedraw
 	thumb_func_end Task_HandleDrawingSoundCheckMenuText
 
 	thumb_func_start Task_ProcessSoundCheckMenuInput
@@ -2601,7 +2601,7 @@ _080E86B4:
 	.align 2, 0
 _080E86BC: .4byte 0x03005B60
 _080E86C0: .4byte 0x03002360
-_080E86C4: .4byte 0x080E89ED
+_080E86C4: .4byte Task_DrawSubmenu
 _080E86C8:
 	movs r0, #0x80
 	lsls r0, r0, #2
@@ -2720,7 +2720,7 @@ _080E878C:
 	str r0, [r5]
 	b _080E8868
 	.align 2, 0
-_080E87B0: .4byte 0x080E88A9
+_080E87B0: .4byte Task_ExitToTitleScreen
 _080E87B4:
 	ldrh r1, [r6, #0x30]
 	movs r0, #0xc0
@@ -2857,7 +2857,7 @@ _080E8898:
 	bx r0
 	.align 2, 0
 _080E88A0: .4byte 0x03005B60
-_080E88A4: .4byte 0x080E85F5
+_080E88A4: .4byte Task_HandleDrawingSoundCheckMenuText
 	thumb_func_end Task_ProcessSoundCheckMenuInputAndRedraw
 
 	thumb_func_start Task_ExitToTitleScreen
@@ -2890,7 +2890,7 @@ _080E88D8:
 	bx r0
 	.align 2, 0
 _080E88E0: .4byte 0x02037C74
-_080E88E4: .4byte 0x080AA06D
+_080E88E4: .4byte CB2_InitTitleScreen
 	thumb_func_end Task_ExitToTitleScreen
 
 	thumb_func_start HighlightSelectedWindow
@@ -3108,7 +3108,7 @@ _080E8A70:
 	ldr r0, _080E8A8C
 	b _080E8A92
 	.align 2, 0
-_080E8A8C: .4byte 0x080E91E5
+_080E8A8C: .4byte Task_DrawPanTestMenu
 _080E8A90:
 	ldr r0, _080E8A9C
 _080E8A92:
@@ -3118,7 +3118,7 @@ _080E8A94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8A9C: .4byte 0x080E8AA1
+_080E8A9C: .4byte Task_DrawDriverTestMenu
 	thumb_func_end Task_DrawSubmenu
 
 	thumb_func_start Task_DrawDriverTestMenu
@@ -3423,7 +3423,7 @@ _080E8D54: .4byte 0x02039CE4
 _080E8D58: .4byte 0x02039CE5
 _080E8D5C: .4byte 0x02039CC0
 _080E8D60: .4byte 0x03005B60
-_080E8D64: .4byte 0x080E8D69
+_080E8D64: .4byte Task_ProcessDriverTestInput
 	thumb_func_end Task_DrawDriverTestMenu
 
 	thumb_func_start Task_ProcessDriverTestInput
@@ -3450,7 +3450,7 @@ Task_ProcessDriverTestInput: @ 0x080E8D68
 	.align 2, 0
 _080E8D90: .4byte 0x03002360
 _080E8D94: .4byte 0x03005B60
-_080E8D98: .4byte 0x080E9411
+_080E8D98: .4byte Task_InitSoundCheckMenu
 _080E8D9C:
 	ldrh r1, [r1, #0x30]
 	movs r0, #0x40
@@ -4062,7 +4062,7 @@ _080E9270: .4byte gRecordMixingData_08566E5D
 _080E9274: .4byte gRecordMixingData_08566E60
 _080E9278: .4byte 0x02039CC0
 _080E927C: .4byte 0x03005B60
-_080E9280: .4byte 0x080E9285
+_080E9280: .4byte Task_ProcessPanTestInput
 	thumb_func_end Task_DrawPanTestMenu
 
 	thumb_func_start Task_ProcessPanTestInput
@@ -4139,7 +4139,7 @@ _080E92EA:
 	.align 2, 0
 _080E9310: .4byte 0x03002360
 _080E9314: .4byte 0x03005B60
-_080E9318: .4byte 0x080E9411
+_080E9318: .4byte Task_InitSoundCheckMenu
 _080E931C:
 	movs r6, #1
 	adds r2, r6, #0
@@ -4340,7 +4340,7 @@ _080E94A2:
 _080E94A8: .4byte 0x00007140
 _080E94AC: .4byte 0x000011DF
 _080E94B0: .4byte 0x0000011F
-_080E94B4: .4byte 0x080E84A5
+_080E94B4: .4byte Task_InitSoundCheckMenu_CreateWindows
 	thumb_func_end Task_InitSoundCheckMenu
 
 	thumb_func_start PrintPanTestMenuText

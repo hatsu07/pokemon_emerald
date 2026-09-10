@@ -261,7 +261,7 @@ _080FBB18:
 	bx r0
 	.align 2, 0
 _080FBB20: .4byte sTruckCamera_HorizontalTable
-_080FBB24: .4byte 0x080FBB31
+_080FBB24: .4byte Task_Truck3
 _080FBB28: .4byte 0x03005AEC
 _080FBB2C: .4byte 0xFFFD0000
 	thumb_func_end Task_Truck2
@@ -409,7 +409,7 @@ _080FBC30:
 	bl PlaySE
 	b _080FBD48
 	.align 2, 0
-_080FBC54: .4byte 0x080FB969
+_080FBC54: .4byte Task_Truck1
 .LTask_HandleTruckSequence_Case1:
 	ldrh r0, [r4, #2]
 	adds r0, #1
@@ -457,7 +457,7 @@ _080FBC54: .4byte 0x080FB969
 	b _080FBD48
 	.align 2, 0
 _080FBCB8: .4byte 0x02037C74
-_080FBCBC: .4byte 0x080FBA1D
+_080FBCBC: .4byte Task_Truck2
 .LTask_HandleTruckSequence_Case3:
 	ldr r2, _080FBCE0
 	movs r0, #6
@@ -563,7 +563,7 @@ _080FBD9C: .4byte 0x00000215
 _080FBDA0: .4byte 0x0000021D
 _080FBDA4: .4byte 0x020377B4
 _080FBDA8: .4byte 0x01000100
-_080FBDAC: .4byte 0x080FBBDD
+_080FBDAC: .4byte Task_HandleTruckSequence
 	thumb_func_end ExecuteTruckSequence
 
 	thumb_func_start EndTruckSequence
@@ -607,7 +607,7 @@ _080FBDFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FBE04: .4byte 0x080FBBDD
+_080FBE04: .4byte Task_HandleTruckSequence
 _080FBE08: .4byte 0x03005AEC
 	thumb_func_end EndTruckSequence
 
@@ -870,7 +870,7 @@ FieldCB_ShowPortholeView: @ 0x080FBFD8
 	.align 2, 0
 _080FC008: .4byte 0x02036FF0
 _080FC00C: .4byte 0x02037230
-_080FC010: .4byte 0x080FBE59
+_080FC010: .4byte Task_HandlePorthole
 	thumb_func_end FieldCB_ShowPortholeView
 
 	thumb_func_start LookThroughPorthole

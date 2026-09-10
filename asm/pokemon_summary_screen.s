@@ -159,7 +159,7 @@ _081BF3B8: .4byte 0x0203CBE8
 _081BF3BC: .4byte 0x000040C1
 _081BF3C0: .4byte 0x000040C2
 _081BF3C4: .4byte 0x02024178
-_081BF3C8: .4byte 0x081BF445
+_081BF3C8: .4byte SummaryScreen_LoadingCB2
 	thumb_func_end ShowPokemonSummaryScreen
 
 	thumb_func_start ShowSelectMovePokemonSummaryScreen
@@ -533,14 +533,14 @@ _081BF6D0: .4byte 0x03002360
 	.align 2, 0
 _081BF6F4: .4byte 0x0203CBE8
 _081BF6F8: .4byte 0x000040BC
-_081BF6FC: .4byte 0x081BFE45
+_081BF6FC: .4byte HandleInput
 _081BF700:
 	ldr r0, _081BF70C
 	movs r1, #0
 	bl CreateTask
 	b _081BF746
 	.align 2, 0
-_081BF70C: .4byte 0x081C1051
+_081BF70C: .4byte Task_SetHandleReplaceMoveInput
 .LSummaryScreen_LoadGraphics_Case23:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -589,8 +589,8 @@ _081BF760:
 	movs r0, #1
 	b _081BF77A
 	.align 2, 0
-_081BF770: .4byte 0x081BF431
-_081BF774: .4byte 0x081BF415
+_081BF770: .4byte SummaryScreen_VBlank
+_081BF774: .4byte SummaryScreen_Main
 _081BF778:
 	movs r0, #0
 _081BF77A:
@@ -1318,7 +1318,7 @@ BeginCloseSummaryScreen: @ 0x081BFD80
 	bx r0
 	.align 2, 0
 _081BFDB0: .4byte 0x03005B60
-_081BFDB4: .4byte 0x081BFDB9
+_081BFDB4: .4byte CloseSummaryScreen
 	thumb_func_end BeginCloseSummaryScreen
 
 	thumb_func_start CloseSummaryScreen
@@ -1619,7 +1619,7 @@ _081C0022:
 _081C0028: .4byte 0x0203CBE8
 _081C002C: .4byte 0x000040BE
 _081C0030: .4byte 0x03005B60
-_081C0034: .4byte 0x081C0039
+_081C0034: .4byte Task_ChangeSummaryMon
 	thumb_func_end ChangeSummaryPokemon
 
 	thumb_func_start Task_ChangeSummaryMon
@@ -1839,8 +1839,8 @@ _081C01F0:
 	str r1, [r0]
 	b _081C0226
 	.align 2, 0
-_081C0218: .4byte 0x081C1A25
-_081C021C: .4byte 0x081BFE45
+_081C0218: .4byte Task_SlideStatusWindow
+_081C021C: .4byte HandleInput
 _081C0220:
 	ldrh r0, [r5]
 	adds r0, #1
@@ -2157,7 +2157,7 @@ _081C046C: .4byte 0x03005B68
 _081C0470: .4byte 0x000040C0
 _081C0474: .4byte 0x000040C1
 _081C0478: .4byte 0x000040C2
-_081C047C: .4byte 0x081C04C1
+_081C047C: .4byte PssScrollRight
 _081C0480:
 	ldr r1, _081C04B4
 	mov r0, sb
@@ -2184,7 +2184,7 @@ _081C04A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C04B4: .4byte 0x081C05F9
+_081C04B4: .4byte PssScrollLeft
 _081C04B8: .4byte 0x0203CBE8
 _081C04BC: .4byte 0x000040C0
 	thumb_func_end ChangePage
@@ -2287,7 +2287,7 @@ _081C0586:
 _081C058C: .4byte 0x0203CBE8
 _081C0590: .4byte 0x000040C0
 _081C0594: .4byte 0x03005B60
-_081C0598: .4byte 0x081C059D
+_081C0598: .4byte PssScrollRightEnd
 	thumb_func_end PssScrollRight
 
 	thumb_func_start PssScrollRightEnd
@@ -2394,7 +2394,7 @@ _081C0668:
 	bx r0
 	.align 2, 0
 _081C0670: .4byte 0x03005B60
-_081C0674: .4byte 0x081C0679
+_081C0674: .4byte PssScrollLeftEnd
 	thumb_func_end PssScrollLeft
 
 	thumb_func_start PssScrollLeftEnd
@@ -2620,7 +2620,7 @@ _081C0864: .4byte 0x000040C8
 _081C0868: .4byte 0x000020BC
 _081C086C: .4byte 0x000030BC
 _081C0870: .4byte 0x03005B60
-_081C0874: .4byte 0x081C0879
+_081C0874: .4byte HandleInput_MoveSelect
 	thumb_func_end SwitchToMoveSelection
 
 	thumb_func_start HandleInput_MoveSelect
@@ -3026,7 +3026,7 @@ _081C0BBC: .4byte 0x000020BC
 _081C0BC0: .4byte 0x000030BC
 _081C0BC4: .4byte 0x000040C6
 _081C0BC8: .4byte 0x03005B60
-_081C0BCC: .4byte 0x081BFE45
+_081C0BCC: .4byte HandleInput
 	thumb_func_end CloseMoveSelectMode
 
 	thumb_func_start SwitchToMovePositionSwitchMode
@@ -3061,7 +3061,7 @@ SwitchToMovePositionSwitchMode: @ 0x081C0BD0
 _081C0C08: .4byte 0x0203CBE8
 _081C0C0C: .4byte 0x000040C6
 _081C0C10: .4byte 0x03005B60
-_081C0C14: .4byte 0x081C0C19
+_081C0C14: .4byte Task_HandleInput_MovePositionSwitch
 	thumb_func_end SwitchToMovePositionSwitchMode
 
 	thumb_func_start Task_HandleInput_MovePositionSwitch
@@ -3278,7 +3278,7 @@ _081C0DDC: .4byte 0x000040C6
 _081C0DE0: .4byte 0x0203CBE8
 _081C0DE4: .4byte 0x000040C7
 _081C0DE8: .4byte 0x03005B60
-_081C0DEC: .4byte 0x081C0879
+_081C0DEC: .4byte HandleInput_MoveSelect
 	thumb_func_end ExitMovePositionSwitchMode
 
 	thumb_func_start SwapBoxMonMoves
@@ -3602,7 +3602,7 @@ Task_SetHandleReplaceMoveInput: @ 0x081C1050
 	bx r0
 	.align 2, 0
 _081C1078: .4byte 0x03005B60
-_081C107C: .4byte 0x081C1081
+_081C107C: .4byte HandleReplaceMoveInput
 	thumb_func_end Task_SetHandleReplaceMoveInput
 
 	thumb_func_start HandleReplaceMoveInput
@@ -3840,7 +3840,7 @@ ShowHMMovesCantBeForgottenWindow: @ 0x081C1228
 	bx r0
 	.align 2, 0
 _081C126C: .4byte 0x03005B60
-_081C1270: .4byte 0x081C1275
+_081C1270: .4byte HandleHMMovesCantBeForgottenInput
 	thumb_func_end ShowHMMovesCantBeForgottenWindow
 
 	thumb_func_start HandleHMMovesCantBeForgottenInput
@@ -3892,7 +3892,7 @@ _081C12A0:
 	b _081C149E
 	.align 2, 0
 _081C12D0: .4byte 0x03005B68
-_081C12D4: .4byte 0x081C1755
+_081C12D4: .4byte Task_SlidePowerAccWindow
 _081C12D8: .4byte 0x03002360
 _081C12DC: .4byte 0x0203CBE8
 _081C12E0: .4byte 0x000040C6
@@ -3979,7 +3979,7 @@ _081C1384: .4byte 0x000040C0
 _081C1388: .4byte 0x020205AC
 _081C138C: .4byte 0x000040D5
 _081C1390: .4byte 0x000040C6
-_081C1394: .4byte 0x081C1081
+_081C1394: .4byte HandleReplaceMoveInput
 _081C1398:
 	ldrh r1, [r6, #0x2e]
 	movs r0, #0x10
@@ -4051,7 +4051,7 @@ _081C1424: .4byte 0x000040C0
 _081C1428: .4byte 0x020205AC
 _081C142C: .4byte 0x000040D5
 _081C1430: .4byte 0x000040C6
-_081C1434: .4byte 0x081C1081
+_081C1434: .4byte HandleReplaceMoveInput
 _081C1438:
 	ldrh r1, [r6, #0x2e]
 	movs r0, #3
@@ -4117,7 +4117,7 @@ _081C14B4: .4byte 0x020205AC
 _081C14B8: .4byte 0x0203CBE8
 _081C14BC: .4byte 0x000040D5
 _081C14C0: .4byte 0x000040C6
-_081C14C4: .4byte 0x081C1081
+_081C14C4: .4byte HandleReplaceMoveInput
 	thumb_func_end HandleHMMovesCantBeForgottenInput
 
 	thumb_func_start GetMoveSlotToReplace
@@ -4459,7 +4459,7 @@ _081C1746:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C174C: .4byte 0x081C1755
+_081C174C: .4byte Task_SlidePowerAccWindow
 _081C1750: .4byte 0x03005B60
 	thumb_func_end PositionPowerAccSlidingWindow
 
@@ -4633,7 +4633,7 @@ _081C18A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C18AC: .4byte 0x081C18B5
+_081C18AC: .4byte Task_SlideAppealJamWindow
 _081C18B0: .4byte 0x03005B60
 	thumb_func_end PositionAppealJamSlidingWindow
 
@@ -4713,7 +4713,7 @@ _081C1944: .4byte gPokemonSummaryScreenData_085ED058
 _081C1948: .4byte 0x0203CBE8
 _081C194C: .4byte 0x000030BC
 _081C1950: .4byte 0x000040C0
-_081C1954: .4byte 0x081C04C1
+_081C1954: .4byte PssScrollRight
 _081C1958:
 	ldr r2, _081C19A0
 	ldr r0, [r5]
@@ -4811,7 +4811,7 @@ _081C1A16:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C1A1C: .4byte 0x081C1A25
+_081C1A1C: .4byte Task_SlideStatusWindow
 _081C1A20: .4byte 0x03005B60
 	thumb_func_end PositionStatusSlidingWindow
 
@@ -9527,7 +9527,7 @@ SummaryScreen_CreateMonSprite: @ 0x081C3FBC
 _081C4020: .4byte 0x0203CBE8
 _081C4024: .4byte 0x02024640
 _081C4028: .4byte 0x020205AC
-_081C402C: .4byte 0x081C404D
+_081C402C: .4byte SpriteCB_Pokemon
 _081C4030:
 	adds r2, r7, #0
 	adds r2, #0x3f
@@ -10011,7 +10011,7 @@ _081C43DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C43E8: .4byte 0x081C43ED
+_081C43E8: .4byte SpriteCB_MoveSelector
 	thumb_func_end CreateMoveSelectorSprites
 
 	thumb_func_start SpriteCB_MoveSelector

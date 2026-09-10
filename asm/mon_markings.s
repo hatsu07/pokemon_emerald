@@ -707,10 +707,10 @@ _081203A0: .4byte gMonMarkingsMenu_Pal
 _081203A4: .4byte 0x0857AAA0
 _081203A8: .4byte gMonMarkingsData_0857AB38
 _081203AC: .4byte gDummySpriteAffineAnimTable
-_081203B0: .4byte 0x0812045D
+_081203B0: .4byte TaskDummy7
 _081203B4: .4byte 0x020205AC
 _081203B8: .4byte gMonMarkingsData_0857AB00
-_081203BC: .4byte 0x08120461
+_081203BC: .4byte SpriteCB_Marking
 _081203C0: .4byte gMonMarkingsData_0857AAA8
 _081203C4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081203C8:
@@ -950,7 +950,7 @@ _08120574: .4byte 0xFFFF0000
 _08120578: .4byte gMonMarkingsData_0857AB40
 _0812057C: .4byte gMonMarkingsData_0857ABC8
 _08120580: .4byte gDummySpriteAffineAnimTable
-_08120584: .4byte 0x0812045D
+_08120584: .4byte TaskDummy7
 _08120588:
 	lsls r0, r1, #4
 	adds r0, r0, r1

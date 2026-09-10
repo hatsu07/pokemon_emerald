@@ -91,7 +91,7 @@ _08003120:
 	b _08003234
 	.align 2, 0
 _08003124: .4byte 0x03003010
-_08003128: .4byte 0x0800308D
+_08003128: .4byte nullsub_9
 _0800312C: .4byte sDummyWindowTemplate
 _08003130: .4byte 0x02020004
 _08003134: .4byte 0x03002FF4
@@ -170,7 +170,7 @@ _0800319A:
 	b _08003120
 	.align 2, 0
 _080031D4: .4byte 0x03003010
-_080031D8: .4byte 0x0800308D
+_080031D8: .4byte nullsub_9
 _080031DC:
 	ldr r1, _08003244
 	adds r0, r1, #0
@@ -358,7 +358,7 @@ _08003340: .4byte 0x02020004
 _08003344: .4byte 0x03002FF4
 _08003348: .4byte 0x03003010
 _0800334C: .4byte 0x0000FFFF
-_08003350: .4byte 0x0800308D
+_08003350: .4byte nullsub_9
 _08003354:
 	ldr r2, _080033A0
 	lsls r1, r6, #1
@@ -554,7 +554,7 @@ _080034C0: .4byte 0x02020004
 _080034C4: .4byte 0x03002FF4
 _080034C8: .4byte sDummyWindowTemplate
 _080034CC: .4byte 0x03003010
-_080034D0: .4byte 0x0800308D
+_080034D0: .4byte nullsub_9
 	thumb_func_end RemoveWindow
 
 	thumb_func_start FreeAllWindowBuffers
@@ -599,7 +599,7 @@ _0800350E:
 	bx r0
 	.align 2, 0
 _0800351C: .4byte 0x03003010
-_08003520: .4byte 0x0800308D
+_08003520: .4byte nullsub_9
 _08003524: .4byte 0x02020004
 	thumb_func_end FreeAllWindowBuffers
 
@@ -2335,7 +2335,7 @@ _080041F2:
 _080041F8: .4byte 0x02020004
 _080041FC: .4byte 0x03003010
 _08004200: .4byte 0x0000FFFF
-_08004204: .4byte 0x0800412D
+_08004204: .4byte DummyWindowBgTilemap8Bit
 _08004208:
 	ldr r1, _08004234
 	lsls r2, r6, #1

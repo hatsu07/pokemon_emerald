@@ -22,7 +22,7 @@ SetControllerToPlayerPartner: @ 0x081BAA90
 	.align 2, 0
 _081BAAA0: .4byte 0x03005AC0
 _081BAAA4: .4byte 0x02023D08
-_081BAAA8: .4byte 0x081BAAAD
+_081BAAA8: .4byte PlayerPartnerBufferRunCommand
 	thumb_func_end SetControllerToPlayerPartner
 
 	thumb_func_start PlayerPartnerBufferRunCommand
@@ -289,7 +289,7 @@ _081BACB4: .4byte 0x02023D08
 _081BACB8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081BACBC: .4byte 0x02024174
 _081BACC0: .4byte 0x03005AC0
-_081BACC4: .4byte 0x081BAB9D
+_081BACC4: .4byte Intro_DelayAndEnd
 	thumb_func_end Intro_WaitForHealthbox
 
 	thumb_func_start Intro_ShowHealthbox
@@ -489,7 +489,7 @@ _081BAE5C: .4byte 0x03005AD0
 _081BAE60: .4byte 0x02023D12
 _081BAE64: .4byte 0x02024190
 _081BAE68: .4byte 0x03005AC0
-_081BAE6C: .4byte 0x081BABE5
+_081BAE6C: .4byte Intro_WaitForHealthbox
 	thumb_func_end Intro_ShowHealthbox
 
 	thumb_func_start WaitForMonAnimAfterLoad
@@ -724,7 +724,7 @@ _081BB040: .4byte 0x02024190
 _081BB044: .4byte gExperienceTables
 _081BB048: .4byte gSpeciesInfo
 _081BB04C: .4byte 0x02023D08
-_081BB050: .4byte 0x081BB2C5
+_081BB050: .4byte PlayerPartnerTask_LaunchLvlUpAnim
 _081BB054:
 	ldr r0, _081BB064
 	mov r2, sb
@@ -736,7 +736,7 @@ _081BB054:
 	b _081BB098
 	.align 2, 0
 _081BB064: .4byte 0x03005B60
-_081BB068: .4byte 0x081BB3DD
+_081BB068: .4byte DestroyExpTaskAndCompleteOnInactiveTextPrinter
 _081BB06C:
 	str r0, [sp, #4]
 	add r2, sp, #4
@@ -754,7 +754,7 @@ _081BB06C:
 	b _081BB09A
 	.align 2, 0
 _081BB08C: .4byte 0x03005AC0
-_081BB090: .4byte 0x081BAF21
+_081BB090: .4byte CompleteOnInactiveTextPrinter
 _081BB094:
 	ldr r0, _081BB0AC
 _081BB096:
@@ -771,7 +771,7 @@ _081BB09A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BB0AC: .4byte 0x081BB0B1
+_081BB0AC: .4byte Task_PrepareToGiveExpWithExpBar
 	thumb_func_end Task_GiveExpToMon
 
 	thumb_func_start Task_PrepareToGiveExpWithExpBar
@@ -869,7 +869,7 @@ _081BB16C: .4byte 0x02024190
 _081BB170: .4byte gExperienceTables
 _081BB174: .4byte gSpeciesInfo
 _081BB178: .4byte 0x03005AD0
-_081BB17C: .4byte 0x081BB181
+_081BB17C: .4byte Task_GiveExpWithExpBar
 	thumb_func_end Task_PrepareToGiveExpWithExpBar
 
 	thumb_func_start Task_GiveExpWithExpBar
@@ -996,7 +996,7 @@ _081BB27C: .4byte 0x02024190
 _081BB280: .4byte gExperienceTables
 _081BB284: .4byte gSpeciesInfo
 _081BB288: .4byte 0x02023D08
-_081BB28C: .4byte 0x081BB2C5
+_081BB28C: .4byte PlayerPartnerTask_LaunchLvlUpAnim
 _081BB290:
 	str r0, [sp, #4]
 	add r2, sp, #4
@@ -1021,7 +1021,7 @@ _081BB2AC:
 	bx r0
 	.align 2, 0
 _081BB2BC: .4byte 0x03005AC0
-_081BB2C0: .4byte 0x081BAF21
+_081BB2C0: .4byte CompleteOnInactiveTextPrinter
 	thumb_func_end Task_GiveExpWithExpBar
 
 	thumb_func_start PlayerPartnerTask_LaunchLvlUpAnim
@@ -1070,7 +1070,7 @@ _081BB2F8:
 	.align 2, 0
 _081BB318: .4byte 0x03005B60
 _081BB31C: .4byte 0x02023D12
-_081BB320: .4byte 0x081BB325
+_081BB320: .4byte PlayerPartnerTask_UpdateLvlInHealthbox
 	thumb_func_end PlayerPartnerTask_LaunchLvlUpAnim
 
 	thumb_func_start PlayerPartnerTask_UpdateLvlInHealthbox
@@ -1158,7 +1158,7 @@ _081BB3C6:
 _081BB3CC: .4byte 0x03005AD0
 _081BB3D0: .4byte 0x02024190
 _081BB3D4: .4byte 0x03005B60
-_081BB3D8: .4byte 0x081BB3DD
+_081BB3D8: .4byte DestroyExpTaskAndCompleteOnInactiveTextPrinter
 	thumb_func_end PlayerPartnerTask_UpdateLvlInHealthbox
 
 	thumb_func_start DestroyExpTaskAndCompleteOnInactiveTextPrinter
@@ -1194,7 +1194,7 @@ DestroyExpTaskAndCompleteOnInactiveTextPrinter: @ 0x081BB3DC
 _081BB418: .4byte 0x03005B60
 _081BB41C: .4byte 0x02024190
 _081BB420: .4byte 0x03005AC0
-_081BB424: .4byte 0x081BAF21
+_081BB424: .4byte CompleteOnInactiveTextPrinter
 	thumb_func_end DestroyExpTaskAndCompleteOnInactiveTextPrinter
 
 	thumb_func_start FreeMonSpriteAfterFaintAnim
@@ -1452,7 +1452,7 @@ _081BB628: .4byte 0x02023D08
 _081BB62C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081BB630: .4byte 0x02024174
 _081BB634: .4byte 0x03005AC0
-_081BB638: .4byte 0x081BB63D
+_081BB638: .4byte SwitchIn_WaitAndEnd
 	thumb_func_end SwitchIn_ShowSubstitute
 
 	thumb_func_start SwitchIn_WaitAndEnd
@@ -1602,7 +1602,7 @@ _081BB770: .4byte 0x02023E88
 _081BB774: .4byte 0x020205AC
 _081BB778: .4byte 0x03005AD0
 _081BB77C: .4byte 0x03005AC0
-_081BB780: .4byte 0x081BB5C9
+_081BB780: .4byte SwitchIn_ShowSubstitute
 	thumb_func_end SwitchIn_ShowHealthbox
 
 	thumb_func_start SwitchIn_TryShinyAnim
@@ -1679,7 +1679,7 @@ _081BB814: .4byte 0x020205AC
 _081BB818: .4byte 0x03005ADC
 _081BB81C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081BB820: .4byte 0x03005AC0
-_081BB824: .4byte 0x081BB691
+_081BB824: .4byte SwitchIn_ShowHealthbox
 	thumb_func_end SwitchIn_TryShinyAnim
 
 	thumb_func_start PlayerPartnerBufferExecCompleted
@@ -1716,7 +1716,7 @@ PlayerPartnerBufferExecCompleted: @ 0x081BB828
 	.align 2, 0
 _081BB868: .4byte 0x03005AC0
 _081BB86C: .4byte 0x02023D08
-_081BB870: .4byte 0x081BAAAD
+_081BB870: .4byte PlayerPartnerBufferRunCommand
 _081BB874: .4byte 0x02022C90
 _081BB878: .4byte 0x02022D08
 _081BB87C:
@@ -4157,7 +4157,7 @@ _081BCCFC: .4byte 0x020205AC
 _081BCD00: .4byte 0x0000FF10
 _081BCD04: .4byte 0x02024188
 _081BCD08: .4byte 0x03005AC0
-_081BCD0C: .4byte 0x081BAE71
+_081BCD0C: .4byte WaitForMonAnimAfterLoad
 	thumb_func_end PlayerPartnerHandleLoadMonSprite
 
 	thumb_func_start PlayerPartnerHandleSwitchInAnim
@@ -4209,7 +4209,7 @@ _081BCD6C: .4byte 0x02022D08
 _081BCD70: .4byte 0x02023D12
 _081BCD74: .4byte 0x02024190
 _081BCD78: .4byte 0x03005AC0
-_081BCD7C: .4byte 0x081BB785
+_081BCD7C: .4byte SwitchIn_TryShinyAnim
 	thumb_func_end PlayerPartnerHandleSwitchInAnim
 
 	thumb_func_start PlayerPartnerStartSendOutAnim
@@ -4376,7 +4376,7 @@ PlayerPartnerStartSendOutAnim: @ 0x081BCD80
 _081BCED4: .4byte 0x02023D12
 _081BCED8: .4byte 0x02022D08
 _081BCEDC: .4byte 0x02024190
-_081BCEE0: .4byte 0x0805D331
+_081BCEE0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _081BCEE4: .4byte 0x03005ADC
 _081BCEE8: .4byte 0x02024640
 _081BCEEC: .4byte 0x02023E88
@@ -4417,7 +4417,7 @@ _081BCF30: .4byte 0x02022D08
 _081BCF34: .4byte 0x02023D08
 _081BCF38: .4byte 0x02024174
 _081BCF3C: .4byte 0x03005AC0
-_081BCF40: .4byte 0x081BCF8D
+_081BCF40: .4byte DoSwitchOutAnimation
 _081BCF44:
 	ldr r5, _081BCF80
 	adds r0, r2, r5
@@ -4523,7 +4523,7 @@ _081BD00A:
 	bx r0
 	.align 2, 0
 _081BD010: .4byte 0x03005AC0
-_081BD014: .4byte 0x081BB4C5
+_081BD014: .4byte FreeMonSpriteAfterSwitchOutAnim
 	thumb_func_end DoSwitchOutAnimation
 
 	thumb_func_start PlayerPartnerHandleDrawTrainerPic
@@ -4651,7 +4651,7 @@ _081BD11C: .4byte 0x02024640
 _081BD120: .4byte 0x02023E88
 _081BD124: .4byte 0x020205AC
 _081BD128: .4byte 0x0000FFFE
-_081BD12C: .4byte 0x0805D3C9
+_081BD12C: .4byte SpriteCB_TrainerSlideIn
 _081BD130:
 	adds r5, r4, #0
 	ldr r6, _081BD234
@@ -4784,9 +4784,9 @@ _081BD23C: .4byte 0x02023E88
 _081BD240: .4byte gTrainerFrontPicPaletteTable
 _081BD244: .4byte 0x020205AC
 _081BD248: .4byte 0x0000FFFE
-_081BD24C: .4byte 0x0805D3C9
+_081BD24C: .4byte SpriteCB_TrainerSlideIn
 _081BD250: .4byte 0x03005AC0
-_081BD254: .4byte 0x081BAAFD
+_081BD254: .4byte CompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end PlayerPartnerHandleDrawTrainerPic
 
 	thumb_func_start PlayerPartnerHandleTrainerSlide
@@ -4873,10 +4873,10 @@ _081BD2F0: .4byte 0x02023E88
 _081BD2F4: .4byte 0x02023D08
 _081BD2F8: .4byte 0x020205AC
 _081BD2FC: .4byte 0x0000FFD8
-_081BD300: .4byte 0x080A67B5
+_081BD300: .4byte InitAndRunAnimFastLinearTranslation
 _081BD304: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081BD308: .4byte 0x03005AC0
-_081BD30C: .4byte 0x081BAB35
+_081BD30C: .4byte FreeTrainerSpriteAfterSlide
 	thumb_func_end PlayerPartnerHandleTrainerSlideBack
 
 	thumb_func_start PlayerPartnerHandleFaintAnimation
@@ -4988,9 +4988,9 @@ _081BD3E0: .4byte 0x02023D12
 _081BD3E4: .4byte 0x02024190
 _081BD3E8: .4byte 0x020205AC
 _081BD3EC: .4byte 0x02023E88
-_081BD3F0: .4byte 0x08039845
+_081BD3F0: .4byte SpriteCB_FaintSlideAnim
 _081BD3F4: .4byte 0x03005AC0
-_081BD3F8: .4byte 0x081BB429
+_081BD3F8: .4byte FreeMonSpriteAfterFaintAnim
 	thumb_func_end PlayerPartnerHandleFaintAnimation
 
 	thumb_func_start PlayerPartnerHandlePaletteFade
@@ -5175,7 +5175,7 @@ _081BD552:
 	.align 2, 0
 _081BD558: .4byte 0x02024174
 _081BD55C: .4byte 0x03005AC0
-_081BD560: .4byte 0x081BD565
+_081BD560: .4byte PlayerPartnerDoMoveAnimation
 	thumb_func_end PlayerPartnerHandleMoveAnimation
 
 	thumb_func_start PlayerPartnerDoMoveAnimation
@@ -5404,7 +5404,7 @@ _081BD728: .4byte 0x02023D08
 _081BD72C: .4byte 0x02022D0A
 _081BD730: .4byte 0x02022AE0
 _081BD734: .4byte 0x03005AC0
-_081BD738: .4byte 0x081BB535
+_081BD738: .4byte CompleteOnInactiveTextPrinter2
 	thumb_func_end PlayerPartnerHandlePrintString
 
 	thumb_func_start PlayerPartnerHandlePrintSelectionString
@@ -5702,7 +5702,7 @@ _081BD988: .4byte 0x02024190
 _081BD98C: .4byte 0x03005AD0
 _081BD990: .4byte 0x03005AC0
 _081BD994: .4byte 0x02023D08
-_081BD998: .4byte 0x081BAEB1
+_081BD998: .4byte CompleteOnHealthbarDone
 	thumb_func_end PlayerPartnerHandleHealthBarUpdate
 
 	thumb_func_start PlayerPartnerHandleExpUpdate
@@ -5772,10 +5772,10 @@ _081BDA20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BDA28: .4byte 0x081BAF39
+_081BDA28: .4byte Task_GiveExpToMon
 _081BDA2C: .4byte 0x03005B60
 _081BDA30: .4byte 0x03005AC0
-_081BDA34: .4byte 0x08057069
+_081BDA34: .4byte nullsub_21
 	thumb_func_end PlayerPartnerHandleExpUpdate
 
 	thumb_func_start PlayerPartnerHandleStatusIconUpdate
@@ -5831,7 +5831,7 @@ _081BDA9C: .4byte 0x02023D12
 _081BDAA0: .4byte 0x02024190
 _081BDAA4: .4byte 0x02024174
 _081BDAA8: .4byte 0x03005AC0
-_081BDAAC: .4byte 0x081BB8A1
+_081BDAAC: .4byte CompleteOnFinishedStatusAnimation
 	thumb_func_end PlayerPartnerHandleStatusIconUpdate
 
 	thumb_func_start PlayerPartnerHandleStatusAnimation
@@ -5882,7 +5882,7 @@ _081BDB00:
 _081BDB08: .4byte 0x02023D08
 _081BDB0C: .4byte 0x02022D08
 _081BDB10: .4byte 0x03005AC0
-_081BDB14: .4byte 0x081BB8A1
+_081BDB14: .4byte CompleteOnFinishedStatusAnimation
 	thumb_func_end PlayerPartnerHandleStatusAnimation
 
 	thumb_func_start PlayerPartnerHandleStatusXor
@@ -6099,7 +6099,7 @@ _081BDC76:
 	.align 2, 0
 _081BDC7C: .4byte 0x0202415D
 _081BDC80: .4byte 0x03005AC0
-_081BDC84: .4byte 0x081BB54D
+_081BDC84: .4byte DoHitAnimBlinkSpriteEffect
 	thumb_func_end PlayerPartnerHandleHitAnimation
 
 	thumb_func_start PlayerPartnerHandleCmd42
@@ -6348,8 +6348,8 @@ _081BDE70: .4byte 0x02023E88
 _081BDE74: .4byte 0x02023D08
 _081BDE78: .4byte 0x020205AC
 _081BDE7C: .4byte 0x0000FFD8
-_081BDE80: .4byte 0x080A67B5
-_081BDE84: .4byte 0x0805C81D
+_081BDE80: .4byte InitAndRunAnimFastLinearTranslation
+_081BDE84: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _081BDE88: .4byte 0x0000D6F9
 _081BDE8C: .4byte 0x0203886E
 _081BDE90: .4byte 0x00000C03
@@ -6439,13 +6439,13 @@ _081BDF38: .4byte gTrainerFrontPicPaletteTable
 _081BDF3C: .4byte 0x020205AC
 _081BDF40: .4byte 0x02023E88
 _081BDF44: .4byte 0x02023D08
-_081BDF48: .4byte 0x081BDF65
+_081BDF48: .4byte PlayerPartnerTask_StartSendOutAnim
 _081BDF4C: .4byte 0x03005B60
 _081BDF50: .4byte 0x02024174
 _081BDF54: .4byte 0x02024158
-_081BDF58: .4byte 0x0807352D
+_081BDF58: .4byte Task_HidePartyStatusSummary
 _081BDF5C: .4byte 0x03005AC0
-_081BDF60: .4byte 0x081BAA8D
+_081BDF60: .4byte PlayerPartnerCmdEnd
 	thumb_func_end PlayerPartnerHandleIntroTrainerBallThrow
 
 	thumb_func_start PlayerPartnerTask_StartSendOutAnim
@@ -6573,7 +6573,7 @@ _081BE05C: .4byte 0x02023D12
 _081BE060: .4byte 0x02024190
 _081BE064: .4byte 0x03005AC0
 _081BE068: .4byte 0x02023D08
-_081BE06C: .4byte 0x081BACC9
+_081BE06C: .4byte Intro_ShowHealthbox
 	thumb_func_end PlayerPartnerTask_StartSendOutAnim
 
 	thumb_func_start PlayerPartnerHandleDrawPartyStatusSummary
@@ -6667,7 +6667,7 @@ _081BE120: .4byte 0x02023D08
 _081BE124: .4byte 0x02022D0C
 _081BE128: .4byte 0x02024158
 _081BE12C: .4byte 0x03005AC0
-_081BE130: .4byte 0x081BE135
+_081BE130: .4byte PlayerPartnerEndDrawPartyStatusSummary
 	thumb_func_end PlayerPartnerHandleDrawPartyStatusSummary
 
 	thumb_func_start PlayerPartnerEndDrawPartyStatusSummary
@@ -6744,7 +6744,7 @@ _081BE1B8: .4byte 0x02024174
 _081BE1BC: .4byte 0x02023D08
 _081BE1C0: .4byte 0x03005B60
 _081BE1C4: .4byte 0x02024158
-_081BE1C8: .4byte 0x0807352D
+_081BE1C8: .4byte Task_HidePartyStatusSummary
 	thumb_func_end PlayerPartnerHandleHidePartyStatusSummary
 
 	thumb_func_start PlayerPartnerHandleEndBounceEffect
@@ -6853,7 +6853,7 @@ _081BE290:
 	bx r0
 	.align 2, 0
 _081BE298: .4byte 0x03005AC0
-_081BE29C: .4byte 0x081BB8D1
+_081BE29C: .4byte CompleteOnFinishedBattleAnimation
 	thumb_func_end PlayerPartnerHandleBattleAnimation
 
 	thumb_func_start PlayerPartnerHandleLinkStandbyMsg
@@ -6905,7 +6905,7 @@ _081BE2F0: .4byte 0x02023FDE
 _081BE2F4: .4byte 0x02022D08
 _081BE2F8: .4byte 0x02023D08
 _081BE2FC: .4byte 0x03005AC0
-_081BE300: .4byte 0x080583C1
+_081BE300: .4byte SetBattleEndCallbacks
 	thumb_func_end PlayerPartnerHandleCmd55
 
 	thumb_func_start nullsub_77

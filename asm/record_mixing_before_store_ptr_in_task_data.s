@@ -11,7 +11,7 @@ RecordMixingPlayerSpotTriggered: @ 0x080E63C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E63D0: .4byte 0x080E6935
+_080E63D0: .4byte Task_RecordMixing_Main
 	thumb_func_end RecordMixingPlayerSpotTriggered
 
 	thumb_func_start SetSrcLookupPointers
@@ -664,8 +664,8 @@ _080E69D8: .4byte 0x02039CB4
 _080E69DC: .4byte 0x00005110
 _080E69E0: .4byte 0x02037282
 _080E69E4: .4byte 0x03001130
-_080E69E8: .4byte 0x080E6AFD
-_080E69EC: .4byte 0x080E6901
+_080E69E8: .4byte Task_MixingRecordsRecv
+_080E69EC: .4byte Task_RecordMixing_SoundEffect
 .LTask_RecordMixing_Main_Case1:
 	ldr r2, _080E6A1C
 	movs r0, #0x14
@@ -701,7 +701,7 @@ _080E6A20: .4byte 0x00000894
 	bl PlaySE
 	b _080E6AE2
 	.align 2, 0
-_080E6A40: .4byte 0x080E77E1
+_080E6A40: .4byte Task_DoRecordMixing
 .LTask_RecordMixing_Main_Case3:
 	ldr r2, _080E6A78
 	movs r0, #0x14
@@ -784,7 +784,7 @@ _080E6AE8: .4byte 0x03005B60
 _080E6AEC: .4byte 0x02039CB4
 _080E6AF0: .4byte 0x02039CB8
 _080E6AF4: .4byte 0x0300319C
-_080E6AF8: .4byte 0x080AEBB1
+_080E6AF8: .4byte Task_ReturnToFieldRecordMixing
 	thumb_func_end Task_RecordMixing_Main
 
 	thumb_func_start Task_MixingRecordsRecv
@@ -1017,9 +1017,9 @@ _080E6C68:
 	str r0, [r1]
 	b _080E6D3E
 	.align 2, 0
-_080E6CC4: .4byte 0x080E6D45
+_080E6CC4: .4byte Task_SendPacket
 _080E6CC8: .4byte 0x02039CB8
-_080E6CCC: .4byte 0x080E6E09
+_080E6CCC: .4byte Task_CopyReceiveBuffer
 _080E6CD0: .4byte 0x02039CB4
 _080E6CD4: .4byte 0x0300115C
 _080E6CD8: .4byte 0x00001230
@@ -1051,7 +1051,7 @@ _080E6CDC:
 	b _080E6D3E
 	.align 2, 0
 _080E6D14: .4byte 0x02039CB8
-_080E6D18: .4byte 0x080E6E09
+_080E6D18: .4byte Task_CopyReceiveBuffer
 _080E6D1C: .4byte 0x02039CB4
 _080E6D20: .4byte 0x0300115C
 _080E6D24: .4byte 0x00001444
@@ -1168,7 +1168,7 @@ _080E6DE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E6E04: .4byte 0x080E6FAD
+_080E6E04: .4byte Task_SendPacket_SwitchToReceive
 	thumb_func_end Task_SendPacket
 
 	thumb_func_start Task_CopyReceiveBuffer
@@ -1379,7 +1379,7 @@ _080E6F9C:
 	bx r0
 	.align 2, 0
 _080E6FA0: .4byte 0x03005B60
-_080E6FA4: .4byte 0x080E6F45
+_080E6FA4: .4byte Task_WaitReceivePacket
 _080E6FA8: .4byte 0x03001130
 	thumb_func_end Task_ReceivePacket
 
@@ -1400,7 +1400,7 @@ Task_SendPacket_SwitchToReceive: @ 0x080E6FAC
 	bx lr
 	.align 2, 0
 _080E6FC8: .4byte 0x03005B60
-_080E6FCC: .4byte 0x080E6F79
+_080E6FCC: .4byte Task_ReceivePacket
 _080E6FD0: .4byte 0x03001130
 	thumb_func_end Task_SendPacket_SwitchToReceive
 

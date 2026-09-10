@@ -1875,8 +1875,8 @@ _081C877C: .4byte 0x020205AC
 _081C8780: .4byte gPokenavMatchCallUiData_085F1600
 _081C8784: .4byte 0x000003FF
 _081C8788: .4byte 0xFFFFFC00
-_081C878C: .4byte 0x081C8855
-_081C8790: .4byte 0x081C88A9
+_081C878C: .4byte SpriteCB_MatchCallDownArrow
+_081C8790: .4byte SpriteCB_MatchCallUpArrow
 	thumb_func_end CreateListArrowSprites
 
 	thumb_func_start DestroyListArrows
@@ -1955,9 +1955,9 @@ _081C87EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C8828: .4byte 0x081C8835
-_081C882C: .4byte 0x081C88A9
-_081C8830: .4byte 0x081C8855
+_081C8828: .4byte SpriteCB_MatchCallRightArrow
+_081C882C: .4byte SpriteCB_MatchCallUpArrow
+_081C8830: .4byte SpriteCB_MatchCallDownArrow
 	thumb_func_end ToggleMatchCallArrows
 
 	thumb_func_start SpriteCB_MatchCallRightArrow

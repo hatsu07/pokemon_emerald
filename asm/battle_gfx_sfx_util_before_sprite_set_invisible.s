@@ -834,7 +834,7 @@ SpriteCB_TrainerSlideIn: @ 0x0805D3C8
 	b _0805D3FE
 	.align 2, 0
 _0805D3F4: .4byte 0x020240A0
-_0805D3F8: .4byte 0x0805D409
+_0805D3F8: .4byte SpriteCB_TrainerSlideVertical
 _0805D3FC:
 	ldr r0, _0805D404
 _0805D3FE:
@@ -1146,7 +1146,7 @@ _0805D64C: .4byte 0x020380D6
 _0805D650: .4byte 0x020380D7
 _0805D654: .4byte 0x02024174
 _0805D658: .4byte gBattleAnims_General
-_0805D65C: .4byte 0x0805D665
+_0805D65C: .4byte nullsub_23
 _0805D660: .4byte 0x03005B60
 	thumb_func_end TryHandleLaunchBattleTableAnimation
 
@@ -1271,7 +1271,7 @@ InitAndLaunchSpecialAnimation: @ 0x0805D6E0
 _0805D738: .4byte 0x020380D6
 _0805D73C: .4byte 0x020380D7
 _0805D740: .4byte gBattleAnims_Special
-_0805D744: .4byte 0x0805D751
+_0805D744: .4byte nullsub_24
 _0805D748: .4byte 0x03005B60
 _0805D74C: .4byte 0x02024174
 	thumb_func_end InitAndLaunchSpecialAnimation
@@ -3573,7 +3573,7 @@ _0805E9C8:
 	.align 2, 0
 _0805E9D0: .4byte 0x02023E88
 _0805E9D4: .4byte 0x020205AC
-_0805E9D8: .4byte 0x0805EA65
+_0805E9D8: .4byte SpriteCB_SetInvisible
 _0805E9DC:
 	ldr r0, _0805E9F8
 	ldrb r0, [r0]

@@ -43,7 +43,7 @@ InitRegionMapData: @ 0x08122D04
 	b _08122D36
 	.align 2, 0
 _08122D2C: .4byte 0x02039E10
-_08122D30: .4byte 0x08123261
+_08122D30: .4byte ProcessRegionMapInput_Zoomed
 _08122D34:
 	ldr r0, _08122D6C
 _08122D36:
@@ -74,7 +74,7 @@ _08122D36:
 	strb r1, [r0]
 	b _08122D8C
 	.align 2, 0
-_08122D6C: .4byte 0x081230D1
+_08122D6C: .4byte ProcessRegionMapInput_Full
 _08122D70:
 	ldr r0, [r3]
 	adds r0, #0x80
@@ -608,7 +608,7 @@ _08123190:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08123198: .4byte 0x0812319D
+_08123198: .4byte MoveRegionMapCursor_Full
 	thumb_func_end ProcessRegionMapInput_Full
 
 	thumb_func_start MoveRegionMapCursor_Full
@@ -712,7 +712,7 @@ _08123254:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812325C: .4byte 0x081230D1
+_0812325C: .4byte ProcessRegionMapInput_Full
 	thumb_func_end MoveRegionMapCursor_Full
 
 	thumb_func_start ProcessRegionMapInput_Zoomed
@@ -831,7 +831,7 @@ _08123326:
 _08123330: .4byte 0x02039E10
 _08123334: .4byte 0x03002360
 _08123338: .4byte 0x0000FFFF
-_0812333C: .4byte 0x08123341
+_0812333C: .4byte MoveRegionMapCursor_Zoomed
 	thumb_func_end ProcessRegionMapInput_Zoomed
 
 	thumb_func_start MoveRegionMapCursor_Zoomed
@@ -943,7 +943,7 @@ _081233FE:
 	b _0812341E
 	.align 2, 0
 _08123414: .4byte 0x02039E10
-_08123418: .4byte 0x08123261
+_08123418: .4byte ProcessRegionMapInput_Zoomed
 _0812341C:
 	movs r0, #2
 _0812341E:
@@ -1158,8 +1158,8 @@ _08123590:
 	movs r4, #0
 	b _08123692
 	.align 2, 0
-_081235A8: .4byte 0x08123261
-_081235AC: .4byte 0x081230D1
+_081235A8: .4byte ProcessRegionMapInput_Zoomed
+_081235AC: .4byte ProcessRegionMapInput_Full
 _081235B0:
 	ldr r2, [r3, #0x3c]
 	ldr r0, [r3, #0x44]
@@ -2746,7 +2746,7 @@ _08124150: .4byte sRegionMapCursorSpritePalette
 _08124154: .4byte sRegionMapCursorSpriteTemplate
 _08124158: .4byte 0x02039E10
 _0812415C: .4byte 0xFFFF0000
-_08124160: .4byte 0x08124095
+_08124160: .4byte SpriteCallback_CursorFull
 _08124164:
 	movs r3, #0xa1
 	lsls r3, r3, #2
@@ -2806,7 +2806,7 @@ _0812417A:
 	bl StartSpriteAnim
 	b _08124210
 	.align 2, 0
-_081241DC: .4byte 0x081240DD
+_081241DC: .4byte SpriteCallback_CursorZoomed
 _081241E0: .4byte 0x02039E10
 _081241E4: .4byte 0x020205AC
 _081241E8:
@@ -3018,7 +3018,7 @@ _0812437C: .4byte gRegionMapData_0857C4BC
 _08124380: .4byte gRegionMapData_0857C49C
 _08124384: .4byte 0x02039E10
 _08124388: .4byte 0x020205AC
-_0812438C: .4byte 0x081244F9
+_0812438C: .4byte RegionMapPlayerIconSpriteCallback_Full
 _08124390:
 	adds r0, r2, #0
 	adds r0, #0x74
@@ -3043,7 +3043,7 @@ _081243B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081243B8: .4byte 0x08124469
+_081243B8: .4byte RegionMapPlayerIconSpriteCallback_Zoomed
 	thumb_func_end CreateRegionMapPlayerIcon
 
 	thumb_func_start HideRegionMapPlayerIcon
@@ -3102,7 +3102,7 @@ UnhideRegionMapPlayerIcon: @ 0x081243E8
 	b _08124450
 	.align 2, 0
 _08124420: .4byte 0x02039E10
-_08124424: .4byte 0x08124469
+_08124424: .4byte RegionMapPlayerIconSpriteCallback_Zoomed
 _08124428:
 	adds r0, r3, #0
 	adds r0, #0x74
@@ -3136,7 +3136,7 @@ _0812445E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08124464: .4byte 0x081244F9
+_08124464: .4byte RegionMapPlayerIconSpriteCallback_Full
 	thumb_func_end UnhideRegionMapPlayerIcon
 
 	thumb_func_start RegionMapPlayerIconSpriteCallback_Zoomed
@@ -3543,7 +3543,7 @@ _081246C4: @ jump table
 	.align 2, 0
 _08124754: .4byte 0x02039E14
 _08124758: .4byte 0x00000A74
-_0812475C: .4byte 0x08085AFD
+_0812475C: .4byte CB2_ReturnToFieldWithOpenMenu
 _08124760:
 	bl ResetPaletteFade
 	bl ResetSpriteData
@@ -3658,7 +3658,7 @@ _08124854: .4byte gText_FlyToWhere
 	bl SetVBlankCallback
 	b _081248A8
 	.align 2, 0
-_08124874: .4byte 0x081248CD
+_08124874: .4byte VBlankCB_FlyMap
 .LMCB2_FlyMap_Case10:
 	movs r0, #0x50
 	movs r1, #0
@@ -4036,7 +4036,7 @@ _08124B2C:
 	.align 2, 0
 _08124B78: .4byte sFlyDestIconSpriteTemplate
 _08124B7C: .4byte 0x020205AC
-_08124B80: .4byte 0x08124CA5
+_08124B80: .4byte SpriteCB_FlyDestIcon
 _08124B84:
 	adds r0, r7, #3
 	lsls r0, r0, #0x10
@@ -4182,7 +4182,7 @@ _08124C84:
 _08124C94: .4byte sRedOutlineFlyDestinations
 _08124C98: .4byte 0x020205AC
 _08124C9C: .4byte sFlyDestIconSpriteTemplate
-_08124CA0: .4byte 0x08124CA5
+_08124CA0: .4byte SpriteCB_FlyDestIcon
 	thumb_func_end TryCreateRedOutlineFlyDestIcons
 
 	thumb_func_start SpriteCB_FlyDestIcon

@@ -325,7 +325,7 @@ StartBlendAnimSpriteColor: @ 0x081170C4
 	.align 2, 0
 _081170FC: .4byte 0x03005B60
 _08117100: .4byte 0x020380BE
-_08117104: .4byte 0x08117109
+_08117104: .4byte AnimTask_BlendSpriteColor_Step2
 	thumb_func_end StartBlendAnimSpriteColor
 
 	thumb_func_start AnimTask_BlendSpriteColor_Step2
@@ -450,7 +450,7 @@ AnimTask_HardwarePaletteFade: @ 0x081171B0
 	.align 2, 0
 _081171E4: .4byte 0x020380BE
 _081171E8: .4byte 0x03005B60
-_081171EC: .4byte 0x081171F1
+_081171EC: .4byte AnimTask_HardwarePaletteFade_Step
 	thumb_func_end AnimTask_HardwarePaletteFade
 
 	thumb_func_start AnimTask_HardwarePaletteFade_Step
@@ -500,7 +500,7 @@ AnimTask_TraceMonBlended: @ 0x08117210
 	.align 2, 0
 _0811723C: .4byte 0x03005B60
 _08117240: .4byte 0x020380BE
-_08117244: .4byte 0x08117249
+_08117244: .4byte AnimTask_TraceMonBlended_Step
 	thumb_func_end AnimTask_TraceMonBlended
 
 	thumb_func_start AnimTask_TraceMonBlended_Step
@@ -601,7 +601,7 @@ _081172F6:
 	b _0811731A
 	.align 2, 0
 _08117304: .4byte 0x020205AC
-_08117308: .4byte 0x08117321
+_08117308: .4byte AnimMonTrace
 _0811730C:
 	movs r1, #0x12
 	ldrsh r0, [r4, r1]
@@ -911,7 +911,7 @@ _081175A0: .4byte 0x02022ACC
 _081175A4: .4byte 0x020205AC
 _081175A8: .4byte 0x02022ACE
 _081175AC: .4byte 0x03005B60
-_081175B0: .4byte 0x081175B5
+_081175B0: .4byte AnimTask_DrawFallingWhiteLinesOnAttacker_Step
 	thumb_func_end AnimTask_DrawFallingWhiteLinesOnAttacker
 
 	thumb_func_start AnimTask_DrawFallingWhiteLinesOnAttacker_Step
@@ -1104,7 +1104,7 @@ _08117718:
 _08117744: .4byte 0x02039DDC
 _08117748: .4byte 0x020380BE
 _0811774C: .4byte 0x03005B60
-_08117750: .4byte 0x08117755
+_08117750: .4byte StatsChangeAnimation_Step1
 	thumb_func_end InitStatsChangeAnimation
 
 	thumb_func_start StatsChangeAnimation_Step1
@@ -1326,7 +1326,7 @@ _08117914:
 _0811792C: .4byte 0x02023D12
 _08117930: .4byte 0x02024190
 _08117934: .4byte 0x03005B60
-_08117938: .4byte 0x0811793D
+_08117938: .4byte StatsChangeAnimation_Step2
 	thumb_func_end StatsChangeAnimation_Step1
 
 	thumb_func_start StatsChangeAnimation_Step2
@@ -1557,7 +1557,7 @@ _08117AD0:
 	b _08117B30
 	.align 2, 0
 _08117B14: .4byte 0x02023E88
-_08117B18: .4byte 0x08117B3D
+_08117B18: .4byte StatsChangeAnimation_Step3
 _08117B1C:
 	movs r0, #0x40
 	rsbs r0, r0, #0
@@ -1832,7 +1832,7 @@ AnimTask_Flash: @ 0x08117CE4
 	.align 2, 0
 _08117D44: .4byte 0x03005B60
 _08117D48: .4byte 0x0000FFFF
-_08117D4C: .4byte 0x08117D51
+_08117D4C: .4byte AnimTask_Flash_Step
 	thumb_func_end AnimTask_Flash
 
 	thumb_func_start AnimTask_Flash_Step
@@ -2081,7 +2081,7 @@ _08117EEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08117F18: .4byte 0x08117F29
+_08117F18: .4byte AnimTask_UpdateSlidingBg
 _08117F1C: .4byte 0x020380BE
 _08117F20: .4byte 0x020380D6
 _08117F24: .4byte 0x03005B60
@@ -2520,7 +2520,7 @@ _0811829C: .4byte 0x02023E88
 _081182A0: .4byte 0x02022ACC
 _081182A4: .4byte 0x02022ACE
 _081182A8: .4byte 0x03005B60
-_081182AC: .4byte 0x081182B1
+_081182AC: .4byte UpdateMonScrollingBgMask
 	thumb_func_end StartMonScrollingBgMask
 
 	thumb_func_start UpdateMonScrollingBgMask

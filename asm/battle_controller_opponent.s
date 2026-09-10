@@ -22,7 +22,7 @@ SetControllerToOpponent: @ 0x0805ED80
 	.align 2, 0
 _0805ED90: .4byte 0x03005AC0
 _0805ED94: .4byte 0x02023D08
-_0805ED98: .4byte 0x0805ED9D
+_0805ED98: .4byte OpponentBufferRunCommand
 	thumb_func_end SetControllerToOpponent
 
 	thumb_func_start OpponentBufferRunCommand
@@ -490,7 +490,7 @@ _0805F138: .4byte 0x000027F9
 _0805F13C: .4byte 0x02024174
 _0805F140: .4byte 0x02023D08
 _0805F144: .4byte 0x03005AC0
-_0805F148: .4byte 0x0805EEC5
+_0805F148: .4byte OpponentIntro_DelayAndEnd
 	thumb_func_end OpponentIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start OpponentIntro_TryShinyAnimShowHealthbox
@@ -996,7 +996,7 @@ _0805F56C: .4byte 0x02023D12
 _0805F570: .4byte 0x020243E8
 _0805F574: .4byte 0x02024174
 _0805F578: .4byte 0x03005AC0
-_0805F57C: .4byte 0x0805EF0D
+_0805F57C: .4byte OpponentIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end OpponentIntro_TryShinyAnimShowHealthbox
 
 	thumb_func_start OpponentTryShinyAnimAfterMonAnim
@@ -1362,7 +1362,7 @@ _0805F858: .4byte 0x02023D08
 _0805F85C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805F860: .4byte 0x02024174
 _0805F864: .4byte 0x03005AC0
-_0805F868: .4byte 0x0805F86D
+_0805F868: .4byte OpponentSwitchIn_HandleSoundAndEnd
 	thumb_func_end OpponentSwitchIn_ShowSubstitute
 
 	thumb_func_start OpponentSwitchIn_HandleSoundAndEnd
@@ -1420,7 +1420,7 @@ _0805F8D0: .4byte 0x02023D08
 _0805F8D4: .4byte 0x020205AC
 _0805F8D8: .4byte 0x02023E88
 _0805F8DC: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0805F8E0: .4byte 0x080394FD
+_0805F8E0: .4byte SpriteCallbackDummy_2
 _0805F8E4: .4byte 0x030074D0
 _0805F8E8: .4byte 0x0000FFFF
 	thumb_func_end OpponentSwitchIn_HandleSoundAndEnd
@@ -1529,7 +1529,7 @@ _0805F9C8: .4byte 0x03005AD0
 _0805F9CC: .4byte 0x02023D12
 _0805F9D0: .4byte 0x020243E8
 _0805F9D4: .4byte 0x03005AC0
-_0805F9D8: .4byte 0x0805F7FD
+_0805F9D8: .4byte OpponentSwitchIn_ShowSubstitute
 	thumb_func_end OpponentSwitchIn_ShowHealthbox
 
 	thumb_func_start OpponentSwitchIn_TryShinyAnim
@@ -1622,7 +1622,7 @@ _0805FA90: .4byte 0x020205AC
 _0805FA94: .4byte 0x03005ADC
 _0805FA98: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805FA9C: .4byte 0x03005AC0
-_0805FAA0: .4byte 0x0805F8ED
+_0805FAA0: .4byte OpponentSwitchIn_ShowHealthbox
 	thumb_func_end OpponentSwitchIn_TryShinyAnim
 
 	thumb_func_start OpponentHandleCmd37
@@ -1711,7 +1711,7 @@ OpponentBufferExecCompleted: @ 0x0805FB04
 	.align 2, 0
 _0805FB44: .4byte 0x03005AC0
 _0805FB48: .4byte 0x02023D08
-_0805FB4C: .4byte 0x0805ED9D
+_0805FB4C: .4byte OpponentBufferRunCommand
 _0805FB50: .4byte 0x02022C90
 _0805FB54: .4byte 0x02022D08
 _0805FB58:
@@ -4091,7 +4091,7 @@ _08060F54: .4byte 0x020205AC
 _08060F58: .4byte 0x0000FF10
 _08060F5C: .4byte 0x02024188
 _08060F60: .4byte 0x03005AC0
-_08060F64: .4byte 0x0805F581
+_08060F64: .4byte OpponentTryShinyAnimAfterMonAnim
 	thumb_func_end OpponentHandleLoadMonSprite
 
 	thumb_func_start OpponentHandleSwitchInAnim
@@ -4136,7 +4136,7 @@ _08060FB4: .4byte 0x02024140
 _08060FB8: .4byte 0x02023D12
 _08060FBC: .4byte 0x02022D08
 _08060FC0: .4byte 0x03005AC0
-_08060FC4: .4byte 0x0805F9DD
+_08060FC4: .4byte OpponentSwitchIn_TryShinyAnim
 	thumb_func_end OpponentHandleSwitchInAnim
 
 	thumb_func_start OpponentStartSendOutAnim
@@ -4313,7 +4313,7 @@ OpponentStartSendOutAnim: @ 0x08060FC8
 _08061130: .4byte 0x02023D12
 _08061134: .4byte 0x02022D08
 _08061138: .4byte 0x020243E8
-_0806113C: .4byte 0x0805D331
+_0806113C: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _08061140: .4byte 0x03005ADC
 _08061144: .4byte 0x02024640
 _08061148: .4byte 0x02023E88
@@ -4354,7 +4354,7 @@ _0806118C: .4byte 0x02022D08
 _08061190: .4byte 0x02023D08
 _08061194: .4byte 0x02024174
 _08061198: .4byte 0x03005AC0
-_0806119C: .4byte 0x080611F1
+_0806119C: .4byte OpponentDoSwitchOutAnimation
 _080611A0:
 	ldr r5, _080611E4
 	adds r0, r2, r5
@@ -4462,7 +4462,7 @@ _0806126E:
 	bx r0
 	.align 2, 0
 _08061274: .4byte 0x03005AC0
-_08061278: .4byte 0x0805F6F5
+_08061278: .4byte OpponentFreeMonSpriteAfterSwitchOutAnim
 	thumb_func_end OpponentDoSwitchOutAnimation
 
 	thumb_func_start OpponentHandleDrawTrainerPic
@@ -4732,9 +4732,9 @@ _080614A4: .4byte 0x02023E88
 _080614A8: .4byte 0x020205AC
 _080614AC: .4byte 0x0000FF10
 _080614B0: .4byte gTrainerFrontPicPaletteTable
-_080614B4: .4byte 0x0805D3C9
+_080614B4: .4byte SpriteCB_TrainerSlideIn
 _080614B8: .4byte 0x03005AC0
-_080614BC: .4byte 0x0805EDED
+_080614BC: .4byte OpponentCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end OpponentHandleDrawTrainerPic
 
 	thumb_func_start OpponentHandleTrainerSlide
@@ -4981,9 +4981,9 @@ _080616B8: .4byte 0x02023E88
 _080616BC: .4byte 0x020205AC
 _080616C0: .4byte 0x0000FFFE
 _080616C4: .4byte gTrainerFrontPicPaletteTable
-_080616C8: .4byte 0x0805D3C9
+_080616C8: .4byte SpriteCB_TrainerSlideIn
 _080616CC: .4byte 0x03005AC0
-_080616D0: .4byte 0x0805EE25
+_080616D0: .4byte OpponentCompleteOnBankSpriteCallbackDummy2
 	thumb_func_end OpponentHandleTrainerSlide
 
 	thumb_func_start OpponentHandleTrainerSlideBack
@@ -5061,10 +5061,10 @@ OpponentHandleTrainerSlideBack: @ 0x080616D4
 _08061764: .4byte 0x02023E88
 _08061768: .4byte 0x02023D08
 _0806176C: .4byte 0x020205AC
-_08061770: .4byte 0x080A67B5
+_08061770: .4byte InitAndRunAnimFastLinearTranslation
 _08061774: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08061778: .4byte 0x03005AC0
-_0806177C: .4byte 0x0805EE5D
+_0806177C: .4byte OpponentFreeTrainerSpriteAfterSlide
 	thumb_func_end OpponentHandleTrainerSlideBack
 
 	thumb_func_start OpponentHandleFaintAnimation
@@ -5146,9 +5146,9 @@ _08061810:
 	.align 2, 0
 _08061818: .4byte 0x020205AC
 _0806181C: .4byte 0x02023E88
-_08061820: .4byte 0x08039579
+_08061820: .4byte SpriteCB_FaintOpponentMon
 _08061824: .4byte 0x03005AC0
-_08061828: .4byte 0x0805F6B1
+_08061828: .4byte OpponentHandleCmd38
 	thumb_func_end OpponentHandleFaintAnimation
 
 	thumb_func_start OpponentHandlePaletteFade
@@ -5333,7 +5333,7 @@ _08061982:
 	.align 2, 0
 _08061988: .4byte 0x02024174
 _0806198C: .4byte 0x03005AC0
-_08061990: .4byte 0x08061995
+_08061990: .4byte OpponentDoMoveAnimation
 	thumb_func_end OpponentHandleMoveAnimation
 
 	thumb_func_start OpponentDoMoveAnimation
@@ -5565,7 +5565,7 @@ _08061B60: .4byte 0x02023D08
 _08061B64: .4byte 0x02022D0A
 _08061B68: .4byte 0x02022AE0
 _08061B6C: .4byte 0x03005AC0
-_08061B70: .4byte 0x0805F769
+_08061B70: .4byte OpponentCompleteOnInactiveTextPrinter
 	thumb_func_end OpponentHandlePrintString
 
 	thumb_func_start OpponentHandlePrintSelectionString
@@ -6066,7 +6066,7 @@ _08061F54: .4byte 0x020243E8
 _08061F58: .4byte 0x03005AD0
 _08061F5C: .4byte 0x03005AC0
 _08061F60: .4byte 0x02023D08
-_08061F64: .4byte 0x0805F65D
+_08061F64: .4byte OpponentCompleteOnHealthbarDone
 	thumb_func_end OpponentHandleHealthBarUpdate
 
 	thumb_func_start OpponentHandleExpUpdate
@@ -6131,7 +6131,7 @@ _08061FD8: .4byte 0x02023D12
 _08061FDC: .4byte 0x020243E8
 _08061FE0: .4byte 0x02024174
 _08061FE4: .4byte 0x03005AC0
-_08061FE8: .4byte 0x0805FAA5
+_08061FE8: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusIconUpdate
 
 	thumb_func_start OpponentHandleStatusAnimation
@@ -6182,7 +6182,7 @@ _0806203C:
 _08062044: .4byte 0x02023D08
 _08062048: .4byte 0x02022D08
 _0806204C: .4byte 0x03005AC0
-_08062050: .4byte 0x0805FAA5
+_08062050: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusAnimation
 
 	thumb_func_start OpponentHandleStatusXor
@@ -6399,7 +6399,7 @@ _080621B2:
 	.align 2, 0
 _080621B8: .4byte 0x0202415D
 _080621BC: .4byte 0x03005AC0
-_080621C0: .4byte 0x0805F781
+_080621C0: .4byte OpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end OpponentHandleHitAnimation
 
 	thumb_func_start OpponentHandleCantSwitch
@@ -6662,15 +6662,15 @@ _080623A2:
 _080623C0: .4byte 0x02023E88
 _080623C4: .4byte 0x02023D08
 _080623C8: .4byte 0x020205AC
-_080623CC: .4byte 0x080A67B5
-_080623D0: .4byte 0x080623F1
-_080623D4: .4byte 0x0806240D
+_080623CC: .4byte InitAndRunAnimFastLinearTranslation
+_080623D0: .4byte OpponentSpriteCB_FreeOpponentSprite
+_080623D4: .4byte OpponentTask_StartSendOutAnim
 _080623D8: .4byte 0x03005B60
 _080623DC: .4byte 0x02024174
 _080623E0: .4byte 0x02024158
-_080623E4: .4byte 0x0807352D
+_080623E4: .4byte Task_HidePartyStatusSummary
 _080623E8: .4byte 0x03005AC0
-_080623EC: .4byte 0x0805ED7D
+_080623EC: .4byte OpponentDummy
 	thumb_func_end OpponentHandleIntroTrainerBallThrow
 
 	thumb_func_start OpponentSpriteCB_FreeOpponentSprite
@@ -6798,7 +6798,7 @@ _080624E8: .4byte 0x02022D08
 _080624EC: .4byte 0x02023D12
 _080624F0: .4byte 0x03005AC0
 _080624F4: .4byte 0x02023D08
-_080624F8: .4byte 0x0805F14D
+_080624F8: .4byte OpponentIntro_TryShinyAnimShowHealthbox
 	thumb_func_end OpponentTask_StartSendOutAnim
 
 	thumb_func_start OpponentHandleDrawPartyStatusSummary
@@ -6933,7 +6933,7 @@ _080625FC: .4byte 0x02022D0C
 _08062600: .4byte 0x02024158
 _08062604: .4byte 0x02024174
 _08062608: .4byte 0x03005AC0
-_0806260C: .4byte 0x08062611
+_0806260C: .4byte OpponentEndDrawPartyStatusSummary
 	thumb_func_end OpponentHandleDrawPartyStatusSummary
 
 	thumb_func_start OpponentEndDrawPartyStatusSummary
@@ -7010,7 +7010,7 @@ _08062694: .4byte 0x02024174
 _08062698: .4byte 0x02023D08
 _0806269C: .4byte 0x03005B60
 _080626A0: .4byte 0x02024158
-_080626A4: .4byte 0x0807352D
+_080626A4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end OpponentHandleHidePartyStatusSummary
 
 	thumb_func_start OpponentHandleEndBounceEffect
@@ -7119,7 +7119,7 @@ _0806276C:
 	bx r0
 	.align 2, 0
 _08062774: .4byte 0x03005AC0
-_08062778: .4byte 0x0805FAD5
+_08062778: .4byte OpponentHandleCmd39
 	thumb_func_end OpponentHandleBattleAnimation
 
 	thumb_func_start OpponentHandleLinkStandbyMsg

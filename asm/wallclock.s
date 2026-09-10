@@ -244,8 +244,8 @@ WallClockInit: @ 0x081349D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134A34: .4byte 0x081347FD
-_08134A38: .4byte 0x08134CE9
+_08134A34: .4byte WallClockVblankCallback
+_08134A38: .4byte WallClockMainCallback
 	thumb_func_end WallClockInit
 
 	thumb_func_start CB2_StartWallClock
@@ -390,7 +390,7 @@ CB2_StartWallClock: @ 0x08134A3C
 	.align 2, 0
 _08134B64: .4byte gWallClockStart_Tilemap
 _08134B68: .4byte 0x06003800
-_08134B6C: .4byte 0x08134D05
+_08134B6C: .4byte Task_ViewClock1
 _08134B70: .4byte 0x03005B60
 _08134B74: .4byte gWallclockData_08591C9C
 _08134B78: .4byte 0x020205AC
@@ -436,7 +436,7 @@ CB2_ViewWallClock: @ 0x08134B8C
 	.align 2, 0
 _08134BD4: .4byte gWallclockHand_Gfx
 _08134BD8: .4byte 0x06003800
-_08134BDC: .4byte 0x08134F65
+_08134BDC: .4byte Task_SetClock1
 _08134BE0: .4byte 0x03005B60
 _08134BE4:
 	movs r1, #0x5a
@@ -595,7 +595,7 @@ _08134D24:
 	.align 2, 0
 _08134D28: .4byte 0x02037C74
 _08134D2C: .4byte 0x03005B60
-_08134D30: .4byte 0x08134D35
+_08134D30: .4byte Task_SetClock2
 	thumb_func_end Task_ViewClock1
 
 	thumb_func_start Task_SetClock2
@@ -661,7 +661,7 @@ _08134D68:
 	b _08134E0A
 	.align 2, 0
 _08134DB4: .4byte 0x03002360
-_08134DB8: .4byte 0x08134E11
+_08134DB8: .4byte Task_SetClock3
 _08134DBC:
 	strh r1, [r5, #0x10]
 	ldrh r1, [r2, #0x2c]
@@ -761,7 +761,7 @@ Task_SetClock3: @ 0x08134E10
 _08134E74: .4byte gText_IsThisTheCorrectTime
 _08134E78: .4byte gWallclockData_08591C40
 _08134E7C: .4byte 0x03005B60
-_08134E80: .4byte 0x08134E85
+_08134E80: .4byte Task_SetClock4
 	thumb_func_end Task_SetClock3
 
 	thumb_func_start Task_SetClock4
@@ -797,7 +797,7 @@ _08134EAA:
 	b _08134EE8
 	.align 2, 0
 _08134EC0: .4byte 0x03005B60
-_08134EC4: .4byte 0x08134EF9
+_08134EC4: .4byte Task_SetClock5
 _08134EC8:
 	movs r0, #5
 	bl PlaySE
@@ -820,7 +820,7 @@ _08134EEA:
 	bx r0
 	.align 2, 0
 _08134EF0: .4byte 0x03005B60
-_08134EF4: .4byte 0x08134D35
+_08134EF4: .4byte Task_SetClock2
 	thumb_func_end Task_SetClock4
 
 	thumb_func_start Task_SetClock5
@@ -854,7 +854,7 @@ Task_SetClock5: @ 0x08134EF8
 	bx r0
 	.align 2, 0
 _08134F34: .4byte 0x03005B60
-_08134F38: .4byte 0x08134F3D
+_08134F38: .4byte Task_SetClock6
 	thumb_func_end Task_SetClock5
 
 	thumb_func_start Task_SetClock6
@@ -902,7 +902,7 @@ _08134F84:
 	.align 2, 0
 _08134F88: .4byte 0x02037C74
 _08134F8C: .4byte 0x03005B60
-_08134F90: .4byte 0x08134F95
+_08134F90: .4byte Task_ViewClock2
 	thumb_func_end Task_SetClock1
 
 	thumb_func_start Task_ViewClock2
@@ -932,7 +932,7 @@ _08134FBA:
 	.align 2, 0
 _08134FC0: .4byte 0x03002360
 _08134FC4: .4byte 0x03005B60
-_08134FC8: .4byte 0x08134FCD
+_08134FC8: .4byte Task_ViewClock3
 	thumb_func_end Task_ViewClock2
 
 	thumb_func_start Task_ViewClock3
@@ -962,7 +962,7 @@ Task_ViewClock3: @ 0x08134FCC
 	bx r0
 	.align 2, 0
 _08134FFC: .4byte 0x03005B60
-_08135000: .4byte 0x08135005
+_08135000: .4byte Task_ViewClock4
 	thumb_func_end Task_ViewClock3
 
 	thumb_func_start Task_ViewClock4

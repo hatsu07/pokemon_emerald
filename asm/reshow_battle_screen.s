@@ -38,7 +38,7 @@ ReshowBattleScreenAfterMenu: @ 0x080A8BC0
 	.align 2, 0
 _080A8BF8: .4byte 0x02037C74
 _080A8BFC: .4byte 0x02024118
-_080A8C00: .4byte 0x080A8C05
+_080A8C00: .4byte CB2_ReshowBattleScreenAfterMenu
 	thumb_func_end ReshowBattleScreenAfterMenu
 
 	thumb_func_start CB2_ReshowBattleScreenAfterMenu
@@ -336,9 +336,9 @@ _080A8E9A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A8EAC: .4byte 0x080386DD
+_080A8EAC: .4byte VBlankCB_Battle
 _080A8EB0: .4byte 0x02037C74
-_080A8EB4: .4byte 0x080380FD
+_080A8EB4: .4byte BattleMainCB2
 _080A8EB8: .4byte 0x02024118
 	thumb_func_end CB2_ReshowBattleScreenAfterMenu
 

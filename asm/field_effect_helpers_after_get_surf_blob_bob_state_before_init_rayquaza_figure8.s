@@ -285,7 +285,7 @@ StartUnderwaterSurfBlobBobbing: @ 0x0815573C
 	.align 2, 0
 _08155780: .4byte gDummySpriteTemplate
 _08155784: .4byte 0x020205AC
-_08155788: .4byte 0x0815578D
+_08155788: .4byte SpriteCB_UnderwaterSurfBlob
 	thumb_func_end StartUnderwaterSurfBlobBobbing
 
 	thumb_func_start SpriteCB_UnderwaterSurfBlob

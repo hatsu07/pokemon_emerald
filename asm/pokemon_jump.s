@@ -60,10 +60,10 @@ StartPokemonJump: @ 0x0802A69C
 _0802A714: .4byte 0x030031C4
 _0802A718: .4byte 0x020229B0
 _0802A71C: .4byte 0x0000839C
-_0802A720: .4byte 0x0802A995
+_0802A720: .4byte Task_StartPokemonJump
 _0802A724: .4byte 0x000082A8
 _0802A728: .4byte 0x02024190
-_0802A72C: .4byte 0x0802A961
+_0802A72C: .4byte CB2_PokemonJump
 _0802A730:
 	adds r0, r6, #0
 	bl SetMainCallback2
@@ -430,7 +430,7 @@ _0802A9BC: @ jump table
 	ldr r1, [r0]
 	b _0802AAB4
 	.align 2, 0
-_0802A9F8: .4byte 0x0802BA79
+_0802A9F8: .4byte Task_CommunicatePokemonJumpMonInfo
 _0802A9FC: .4byte 0x020229B0
 .LTask_StartPokemonJump_Case1:
 	ldr r0, _0802AA28
@@ -449,7 +449,7 @@ _0802A9FC: .4byte 0x020229B0
 	ldr r1, [r4]
 	b _0802AAB4
 	.align 2, 0
-_0802AA28: .4byte 0x0802BA79
+_0802AA28: .4byte Task_CommunicatePokemonJumpMonInfo
 _0802AA2C: .4byte 0x020229B0
 .LTask_StartPokemonJump_Case2:
 	bl IsPokeJumpGfxFuncFinished
@@ -493,7 +493,7 @@ _0802AA58: .4byte 0x020229B0
 	ldr r1, [r0]
 	b _0802AAB4
 	.align 2, 0
-_0802AA90: .4byte 0x0802A94D
+_0802AA90: .4byte VBlankCB_PokemonJump
 _0802AA94: .4byte 0x020229B0
 .LTask_StartPokemonJump_Case4:
 	bl UpdatePaletteFade
@@ -535,7 +535,7 @@ _0802AAC0: .4byte 0x020229B0
 	bl SetPokeJumpTask
 	b _0802AAF2
 	.align 2, 0
-_0802AAE8: .4byte 0x0802AC75
+_0802AAE8: .4byte Task_PokemonJump_Leader
 _0802AAEC:
 	ldr r0, _0802AB04
 	bl SetPokeJumpTask
@@ -549,7 +549,7 @@ _0802AAFC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802AB04: .4byte 0x0802AE89
+_0802AB04: .4byte Task_PokemonJump_Member
 	thumb_func_end Task_StartPokemonJump
 
 	thumb_func_start SetLinkTimeInterval
@@ -1846,7 +1846,7 @@ _0802B434: @ jump table
 	bl CreateTask
 	b _0802B49C
 	.align 2, 0
-_0802B488: .4byte 0x081535C5
+_0802B488: .4byte Task_LinkFullSave
 .LSavePokeJump_Case3:
 	ldr r0, _0802B4A8
 	bl FuncIsActiveTask
@@ -1863,7 +1863,7 @@ _0802B4A0:
 	strh r0, [r1, #8]
 	b _0802B4CC
 	.align 2, 0
-_0802B4A8: .4byte 0x081535C5
+_0802B4A8: .4byte Task_LinkFullSave
 _0802B4AC: .4byte 0x020229B0
 .LSavePokeJump_Case4:
 	bl RemoveMessageWindow
@@ -4551,7 +4551,7 @@ DoStarAnim: @ 0x0802C808
 _0802C860: .4byte 0x000081BC
 _0802C864: .4byte 0x000081A8
 _0802C868: .4byte 0x020205AC
-_0802C86C: .4byte 0x0802C871
+_0802C86C: .4byte SpriteCB_Star
 	thumb_func_end DoStarAnim
 
 	thumb_func_start SpriteCB_Star
@@ -4639,7 +4639,7 @@ Gfx_StartMonHitShake: @ 0x0802C8E4
 	bx r0
 	.align 2, 0
 _0802C904: .4byte 0x000081A8
-_0802C908: .4byte 0x0802C935
+_0802C908: .4byte SpriteCB_MonHitShake
 	thumb_func_end Gfx_StartMonHitShake
 
 	thumb_func_start Gfx_IsMonHitShakeActive
@@ -4662,7 +4662,7 @@ _0802C924:
 	bx r1
 	.align 2, 0
 _0802C92C: .4byte 0x000081A8
-_0802C930: .4byte 0x0802C935
+_0802C930: .4byte SpriteCB_MonHitShake
 	thumb_func_end Gfx_IsMonHitShakeActive
 
 	thumb_func_start SpriteCB_MonHitShake
@@ -4726,7 +4726,7 @@ Gfx_StartMonHitFlash: @ 0x0802C97C
 	bx r0
 	.align 2, 0
 _0802C99C: .4byte 0x000081A8
-_0802C9A0: .4byte 0x0802C9FD
+_0802C9A0: .4byte SpriteCB_MonHitFlash
 	thumb_func_end Gfx_StartMonHitFlash
 
 	thumb_func_start Gfx_StopMonHitFlash
@@ -4772,7 +4772,7 @@ _0802C9E8:
 	bx r0
 	.align 2, 0
 _0802C9F0: .4byte 0x000081A8
-_0802C9F4: .4byte 0x0802C9FD
+_0802C9F4: .4byte SpriteCB_MonHitFlash
 _0802C9F8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end Gfx_StopMonHitFlash
 
@@ -4856,7 +4856,7 @@ Gfx_StartMonIntroBounce: @ 0x0802CA64
 	bx r0
 	.align 2, 0
 _0802CA84: .4byte 0x000081A8
-_0802CA88: .4byte 0x0802CAC9
+_0802CA88: .4byte SpriteCB_MonIntroBounce
 	thumb_func_end Gfx_StartMonIntroBounce
 
 	thumb_func_start Gfx_IsMonIntroBounceActive
@@ -4880,7 +4880,7 @@ _0802CAA4:
 	movs r0, #1
 	b _0802CAC2
 	.align 2, 0
-_0802CAB0: .4byte 0x0802CAC9
+_0802CAB0: .4byte SpriteCB_MonIntroBounce
 _0802CAB4: .4byte 0x000081A8
 _0802CAB8:
 	adds r1, #4
@@ -5270,8 +5270,8 @@ StartPokeJumpGfx: @ 0x0802CD68
 	bx r0
 	.align 2, 0
 _0802CD94: .4byte 0x020229B4
-_0802CD98: .4byte 0x0802CE21
-_0802CD9C: .4byte 0x0802CE45
+_0802CD98: .4byte Task_RunPokeJumpGfxFunc
+_0802CD9C: .4byte LoadPokeJumpGfx
 	thumb_func_end StartPokeJumpGfx
 
 	thumb_func_start FreeWindowsAndDigitObj
@@ -7310,7 +7310,7 @@ ShowBonus: @ 0x0802DD04
 	bx r0
 	.align 2, 0
 _0802DD48: .4byte 0x020229B4
-_0802DD4C: .4byte 0x0802DD89
+_0802DD4C: .4byte Task_UpdateBonus
 	thumb_func_end ShowBonus
 
 	thumb_func_start UpdateBonus
@@ -7821,7 +7821,7 @@ ShowPokemonJumpRecords: @ 0x0802E0BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802E0D8: .4byte 0x0802E0DD
+_0802E0D8: .4byte Task_ShowPokemonJumpRecords
 	thumb_func_end ShowPokemonJumpRecords
 
 	thumb_func_start Task_ShowPokemonJumpRecords
@@ -8080,7 +8080,7 @@ CreateStaticCountdownTask: @ 0x0802E2A0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802E2E0: .4byte 0x0802E335
+_0802E2E0: .4byte Task_StaticCountdown
 _0802E2E4: .4byte 0x03005B60
 _0802E2E8: .4byte gPokemonJumpData_082D1FD4
 	thumb_func_end CreateStaticCountdownTask
@@ -8104,7 +8104,7 @@ StartStaticCountdown: @ 0x0802E2EC
 	movs r0, #1
 	b _0802E31A
 	.align 2, 0
-_0802E310: .4byte 0x0802E335
+_0802E310: .4byte Task_StaticCountdown
 _0802E314: .4byte 0x03005B60
 _0802E318:
 	movs r0, #0
@@ -8124,7 +8124,7 @@ IsStaticCountdownRunning: @ 0x0802E320
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802E330: .4byte 0x0802E335
+_0802E330: .4byte Task_StaticCountdown
 	thumb_func_end IsStaticCountdownRunning
 
 	thumb_func_start Task_StaticCountdown
@@ -8621,7 +8621,7 @@ Task_StaticCountdown_Start: @ 0x0802E6B4
 	.align 2, 0
 _0802E708: .4byte 0x03005B68
 _0802E70C: .4byte 0x020205AC
-_0802E710: .4byte 0x0802E59D
+_0802E710: .4byte SpriteCB_StaticCountdown
 	thumb_func_end Task_StaticCountdown_Start
 
 	thumb_func_start Task_StaticCountdown_Run
@@ -8729,7 +8729,7 @@ StartMinigameCountdown: @ 0x0802E788
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802E7E0: .4byte 0x0802E7FD
+_0802E7E0: .4byte Task_MinigameCountdown
 _0802E7E4: .4byte 0x03005B60
 	thumb_func_end StartMinigameCountdown
 
@@ -8743,7 +8743,7 @@ IsMinigameCountdownRunning: @ 0x0802E7E8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802E7F8: .4byte 0x0802E7FD
+_0802E7F8: .4byte Task_MinigameCountdown
 	thumb_func_end IsMinigameCountdownRunning
 
 	thumb_func_start Task_MinigameCountdown
@@ -9079,7 +9079,7 @@ InitStartGraphic: @ 0x0802EA30
 	.align 2, 0
 _0802EA88: .4byte 0x020205AC
 _0802EA8C: .4byte 0x0000FFD8
-_0802EA90: .4byte 0x0802EAC1
+_0802EA90: .4byte SpriteCB_MinigameCountdownStart
 	thumb_func_end InitStartGraphic
 
 	thumb_func_start IsStartGraphicAnimRunning
@@ -9105,7 +9105,7 @@ _0802EAB2:
 	bx r1
 	.align 2, 0
 _0802EAB8: .4byte 0x020205AC
-_0802EABC: .4byte 0x0802EAC1
+_0802EABC: .4byte SpriteCB_MinigameCountdownStart
 	thumb_func_end IsStartGraphicAnimRunning
 
 	thumb_func_start SpriteCB_MinigameCountdownStart

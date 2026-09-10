@@ -412,7 +412,7 @@ _0807F4CA:
 _0807F4F0: .4byte 0x02031F44
 _0807F4F4: .4byte 0x000011DC
 _0807F4F8: .4byte 0x02037280
-_0807F4FC: .4byte 0x0807F501
+_0807F4FC: .4byte CB2_LoadBerryBlender
 	thumb_func_end DoBerryBlending
 
 	thumb_func_start CB2_LoadBerryBlender
@@ -573,7 +573,7 @@ _0807F65C: .4byte gBerryBlenderData_0830F9C8
 _0807F660: .4byte 0x020205AC
 _0807F664: .4byte 0x030031C4
 _0807F668: .4byte 0x0300319C
-_0807F66C: .4byte 0x0807F19D
+_0807F66C: .4byte VBlankCB0_BerryBlender
 .LCB2_LoadBerryBlender_Case2:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -664,7 +664,7 @@ _0807F71A:
 	bx r0
 	.align 2, 0
 _0807F734: .4byte 0x02037C74
-_0807F738: .4byte 0x0807F9AD
+_0807F738: .4byte StartBlender
 _0807F73C: .4byte 0x02031F44
 	thumb_func_end CB2_LoadBerryBlender
 
@@ -741,7 +741,7 @@ SetBerrySpriteData: @ 0x0807F79C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807F7C4: .4byte 0x0807F741
+_0807F7C4: .4byte SpriteCB_Berry
 	thumb_func_end SetBerrySpriteData
 
 	thumb_func_start BerryBlender_CreateBerrySprite
@@ -1023,7 +1023,7 @@ _0807F9DC:
 _0807FA00: .4byte 0x02031F44
 _0807FA04: .4byte 0x000011DC
 _0807FA08: .4byte 0x02037280
-_0807FA0C: .4byte 0x0807FA21
+_0807FA0C: .4byte CB2_StartBlenderLink
 _0807FA10:
 	ldr r0, _0807FA1C
 	bl SetMainCallback2
@@ -1032,7 +1032,7 @@ _0807FA16:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807FA1C: .4byte 0x080802F1
+_0807FA1C: .4byte CB2_StartBlenderLocal
 	thumb_func_end StartBlender
 
 	thumb_func_start CB2_StartBlenderLink
@@ -1680,7 +1680,7 @@ _0807FF48:
 	bx r0
 	.align 2, 0
 _0807FF84: .4byte 0x02031F44
-_0807FF88: .4byte 0x080812B5
+_0807FF88: .4byte CB2_PlayBlender
 _0807FF8C: .4byte 0x00000193
 	thumb_func_end CB2_StartBlenderLink
 
@@ -1744,7 +1744,7 @@ InitBlenderBgs: @ 0x0807FF90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808001C: .4byte 0x0807F19D
+_0808001C: .4byte VBlankCB0_BerryBlender
 _08080020: .4byte gBerryBlenderData_0830F864
 _08080024: .4byte 0x02031F44
 _08080028: .4byte 0x000009B4
@@ -2631,9 +2631,9 @@ _080806DC: .4byte 0x02031F44
 	.align 2, 0
 _08080738: .4byte 0x02031F44
 _0808073C: .4byte 0x00000123
-_08080740: .4byte 0x080812B5
+_08080740: .4byte CB2_PlayBlender
 _08080744: .4byte 0x02037280
-_08080748: .4byte 0x08080C41
+_08080748: .4byte Task_HandleBerryMaster
 _0808074C:
 	ldr r0, _08080804
 	ldr r0, [r0]
@@ -2813,7 +2813,7 @@ CreateOpponentMissTask: @ 0x08080888
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080808B8: .4byte 0x0808083D
+_080808B8: .4byte Task_OpponentMiss
 _080808BC: .4byte 0x03005B60
 	thumb_func_end CreateOpponentMissTask
 
@@ -3372,7 +3372,7 @@ _08080D1C: .4byte gBerryBlenderData_0830F8B8
 _08080D20: .4byte gBerryBlenderData_0830F8B0
 _08080D24: .4byte 0x00004523
 _08080D28: .4byte 0x020205AC
-_08080D2C: .4byte 0x080829B9
+_08080D2C: .4byte SpriteCB_ScoreSymbolBest
 _08080D30:
 	ldr r0, _08080D50
 	cmp r7, r0
@@ -4150,7 +4150,7 @@ _08081336:
 _0808136C: .4byte 0x02031F44
 _08081370: .4byte 0x00057E03
 _08081374: .4byte 0x000003E7
-_08081378: .4byte 0x080819E5
+_08081378: .4byte CB2_HandleBlenderEndGame
 	thumb_func_end CB2_PlayBlender
 
 	thumb_func_start Blender_DummiedOutFunc
@@ -5614,7 +5614,7 @@ _08081E48: .4byte 0x00008888
 	b _08081EB8
 	.align 2, 0
 _08081E68: .4byte 0x03005AF8
-_08081E6C: .4byte 0x08082341
+_08081E6C: .4byte CB2_HandlePlayerPlayAgainChoice
 _08081E70: .4byte 0x02031F44
 .LCB2_HandleBlenderEndGame_Case7:
 	ldr r0, _08081E84
@@ -5686,7 +5686,7 @@ _08081EBA:
 _08081F08: .4byte 0x02031F44
 _08081F0C: .4byte 0x000011B4
 _08081F10: .4byte sText_CommunicationStandby
-_08081F14: .4byte 0x08082061
+_08081F14: .4byte CB2_HandlePlayerLinkPlayAgainChoice
 	thumb_func_end CB2_HandleBlenderEndGame
 
 	thumb_func_start LinkPlayAgainHandleSaving
@@ -6123,7 +6123,7 @@ _08082264: .4byte 0x02031F44
 	.align 2, 0
 _080822A8: .4byte 0x02037C74
 _080822AC: .4byte 0x00002222
-_080822B0: .4byte 0x0807F4B9
+_080822B0: .4byte DoBerryBlending
 _080822B4:
 	movs r1, #0x84
 	lsls r1, r1, #1
@@ -6186,7 +6186,7 @@ _080822F8:
 	bx r0
 	.align 2, 0
 _08082334: .4byte 0x030031C4
-_08082338: .4byte 0x08085B35
+_08082338: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _0808233C: .4byte 0x02031F44
 	thumb_func_end CB2_HandlePlayerLinkPlayAgainChoice
 
@@ -6340,7 +6340,7 @@ _08082460: .4byte 0x02031F44
 	b _08082492
 	.align 2, 0
 _08082484: .4byte 0x02037C74
-_08082488: .4byte 0x0807F4B9
+_08082488: .4byte DoBerryBlending
 _0808248C:
 	ldr r0, _080824E8
 	bl SetMainCallback2
@@ -6379,7 +6379,7 @@ _08082492:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080824E8: .4byte 0x08085B35
+_080824E8: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _080824EC: .4byte 0x02031F44
 	thumb_func_end CB2_HandlePlayerPlayAgainChoice
 
@@ -6971,7 +6971,7 @@ _08082970: .4byte 0x020205AC
 _08082974: .4byte 0x02031F44
 _08082978: .4byte gBerryBlenderData_0830FAD0
 _0808297C: .4byte 0x020205C8
-_08082980: .4byte 0x08082859
+_08082980: .4byte SpriteCB_Particle
 	thumb_func_end CreateParticleSprites
 
 	thumb_func_start SpriteCB_ScoreSymbol
@@ -8123,7 +8123,7 @@ _08083248:
 	b _0808328C
 	.align 2, 0
 _08083250: .4byte 0x02031F44
-_08083254: .4byte 0x080838C5
+_08083254: .4byte Task_PlayPokeblockFanfare
 _08083258: .4byte 0x0203CB48
 _0808325C: .4byte 0x000011B4
 .LBlender_PrintBlendingResults_Case6:

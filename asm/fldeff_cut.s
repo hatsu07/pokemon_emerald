@@ -27,9 +27,9 @@ SetUpFieldMove_Cut: @ 0x080D2FB8
 	b _080D32CC
 	.align 2, 0
 _080D2FE4: .4byte 0x03005B10
-_080D2FE8: .4byte 0x081B53D9
+_080D2FE8: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D2FEC: .4byte 0x0203CBB8
-_080D2FF0: .4byte 0x080D333D
+_080D2FF0: .4byte FieldCallback_CutTree
 _080D2FF4:
 	ldr r0, _080D3028
 	adds r1, r0, #2
@@ -351,9 +351,9 @@ _080D3274: .4byte 0x0203A80C
 _080D3278: .4byte 0x08557164
 _080D327C: .4byte sHyperCutStruct
 _080D3280: .4byte 0x03005B10
-_080D3284: .4byte 0x081B53D9
+_080D3284: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D3288: .4byte 0x0203CBB8
-_080D328C: .4byte 0x080D32F1
+_080D328C: .4byte FieldCallback_CutGrass
 _080D3290: .4byte 0x03001108
 _080D3294:
 	movs r7, #0
@@ -400,9 +400,9 @@ _080D32CC:
 	.align 2, 0
 _080D32DC: .4byte 0x03001108
 _080D32E0: .4byte 0x03005B10
-_080D32E4: .4byte 0x081B53D9
+_080D32E4: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D32E8: .4byte 0x0203CBB8
-_080D32EC: .4byte 0x080D32F1
+_080D32EC: .4byte FieldCallback_CutGrass
 	thumb_func_end SetUpFieldMove_Cut
 
 	thumb_func_start FieldCallback_CutGrass
@@ -443,7 +443,7 @@ FldEff_UseCutOnGrass: @ 0x080D330C
 	bx r1
 	.align 2, 0
 _080D3334: .4byte 0x03005B60
-_080D3338: .4byte 0x080D338D
+_080D3338: .4byte StartCutGrassFieldEffect
 	thumb_func_end FldEff_UseCutOnGrass
 
 	thumb_func_start FieldCallback_CutTree
@@ -485,7 +485,7 @@ FldEff_UseCutOnTree: @ 0x080D335C
 	bx r1
 	.align 2, 0
 _080D3384: .4byte 0x03005B60
-_080D3388: .4byte 0x080D3BF5
+_080D3388: .4byte StartCutTreeFieldEffect
 	thumb_func_end FldEff_UseCutOnTree
 
 	thumb_func_start StartCutGrassFieldEffect
@@ -1319,7 +1319,7 @@ CutGrassSpriteCallback1: @ 0x080D3A00
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
-_080D3A10: .4byte 0x080D3A15
+_080D3A10: .4byte CutGrassSpriteCallback2
 	thumb_func_end CutGrassSpriteCallback1
 
 	thumb_func_start CutGrassSpriteCallback2
@@ -1368,7 +1368,7 @@ _080D3A64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D3A6C: .4byte 0x080D3A71
+_080D3A6C: .4byte CutGrassSpriteCallbackEnd
 	thumb_func_end CutGrassSpriteCallback2
 
 	thumb_func_start CutGrassSpriteCallbackEnd

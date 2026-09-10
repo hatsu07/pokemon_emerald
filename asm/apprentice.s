@@ -1924,7 +1924,7 @@ CreateChooseAnswerTask: @ 0x081A06CC
 	movs r0, #1
 	b _081A070A
 	.align 2, 0
-_081A0700: .4byte 0x081A05D5
+_081A0700: .4byte Task_ChooseAnswer
 _081A0704: .4byte 0x03005B60
 _081A0708:
 	movs r0, #0
@@ -2233,7 +2233,7 @@ Task_WaitForPrintingMessage: @ 0x081A08FC
 	b _081A0930
 	.align 2, 0
 _081A0924: .4byte 0x02037282
-_081A0928: .4byte 0x080988C5
+_081A0928: .4byte EnableBothScriptContexts
 _081A092C:
 	bl EnableBothScriptContexts
 _081A0930:
@@ -2513,7 +2513,7 @@ _081A0B56:
 	bx r0
 	.align 2, 0
 _081A0B5C: .4byte 0x02021C7C
-_081A0B60: .4byte 0x081A08FD
+_081A0B60: .4byte Task_WaitForPrintingMessage
 	thumb_func_end PrintMessage
 
 	thumb_func_start Script_PrintMessage
@@ -3923,7 +3923,7 @@ ExecuteFuncAfterButtonPress: @ 0x081A15D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A15FC: .4byte 0x081A1585
+_081A15FC: .4byte Task_ExecuteFuncAfterButtonPress
 _081A1600: .4byte 0x03005B60
 	thumb_func_end ExecuteFuncAfterButtonPress
 
@@ -3944,6 +3944,6 @@ ExecuteFollowupFuncAfterButtonPress: @ 0x081A1604
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1624: .4byte 0x081A155D
+_081A1624: .4byte Task_SwitchToFollowupFuncAfterButtonPress
 	thumb_func_end ExecuteFollowupFuncAfterButtonPress
 

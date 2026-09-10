@@ -93,7 +93,7 @@ _08153EB6:
 	bx r0
 	.align 2, 0
 _08153EC0: .4byte 0x020205AC
-_08153EC4: .4byte 0x08153FE5
+_08153EC4: .4byte UpdateObjectReflectionSprite
 _08153EC8: .4byte sObjectReflectionPaletteSlots
 _08153ECC: .4byte gDummySpriteAnimTable
 _08153ED0: .4byte gDummySpriteAffineAnimTable
@@ -1094,7 +1094,7 @@ _08154628:
 	b _08154688
 	.align 2, 0
 _08154674: .4byte 0x020205AC
-_08154678: .4byte 0x0815448D
+_08154678: .4byte UpdateTallGrassFieldEffect
 _0815467C:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -2184,7 +2184,7 @@ _08154ED8: .4byte 0x020388A8
 _08154EDC: .4byte 0x02036FF0
 _08154EE0: .4byte gFieldEffectObjectTemplatePointers
 _08154EE4: .4byte 0x020205AC
-_08154EE8: .4byte 0x08154EF1
+_08154EE8: .4byte UpdateFeetInFlowingWaterFieldEffect
 _08154EEC: .4byte 0x0000FFFF
 	thumb_func_end FldEff_FeetInFlowingWater
 

@@ -50,7 +50,7 @@ SoundTask_FireBlast: @ 0x08158A6C
 	.align 2, 0
 _08158AC8: .4byte 0x03005B60
 _08158ACC: .4byte 0x020380BE
-_08158AD0: .4byte 0x08158AD5
+_08158AD0: .4byte SoundTask_FireBlast_Step1
 	thumb_func_end SoundTask_FireBlast
 
 	thumb_func_start SoundTask_FireBlast_Step1
@@ -81,7 +81,7 @@ SoundTask_FireBlast_Step1: @ 0x08158AD4
 	b _08158B3A
 	.align 2, 0
 _08158B04: .4byte 0x03005B60
-_08158B08: .4byte 0x08158B41
+_08158B08: .4byte SoundTask_FireBlast_Step2
 _08158B0C:
 	ldrh r0, [r4, #0x1c]
 	adds r0, #1
@@ -240,7 +240,7 @@ SoundTask_LoopSEAdjustPanning_Return: @ 0x08158C28
 	.align 2, 0
 _08158C38: .4byte 0x020380BE
 _08158C3C: .4byte 0x03005B60
-_08158C40: .4byte 0x08158C45
+_08158C40: .4byte SoundTask_LoopSEAdjustPanning_Step
 	thumb_func_end SoundTask_LoopSEAdjustPanning_Return
 
 	thumb_func_start SoundTask_LoopSEAdjustPanning_Step
@@ -775,7 +775,7 @@ _0815903E:
 _0815905C: .4byte 0x020380D8
 _08159060: .4byte 0x020380D6
 _08159064: .4byte 0x03005B60
-_08159068: .4byte 0x08159079
+_08159068: .4byte SoundTask_PlayCryWithEcho_Step
 _0815906C:
 	adds r0, r4, #0
 	bl DestroyAnimVisualTask
@@ -1014,7 +1014,7 @@ SoundTask_AdjustPanningVar_Return: @ 0x0815922C
 	.align 2, 0
 _08159238: .4byte 0x020380BE
 _0815923C: .4byte 0x03005B60
-_08159240: .4byte 0x08159245
+_08159240: .4byte SoundTask_AdjustPanningVar_Step
 	thumb_func_end SoundTask_AdjustPanningVar_Return
 
 	thumb_func_start SoundTask_AdjustPanningVar_Step

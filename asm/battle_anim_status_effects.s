@@ -87,7 +87,7 @@ _080A95D0:
 	b _080A9658
 	.align 2, 0
 _080A95DC: .4byte 0x02023E88
-_080A95E0: .4byte 0x080A967D
+_080A95E0: .4byte Task_UpdateFlashingCircleImpacts
 _080A95E4: .4byte gBattleAnimStatusEffectsData_084FD690
 _080A95E8: .4byte gBattleAnimStatusEffectsData_084FDF98
 _080A95EC: .4byte 0x03005B60
@@ -260,7 +260,7 @@ AnimFlashingCircleImpact: @ 0x080A970C
 	bl _call_via_r1
 	b _080A973C
 	.align 2, 0
-_080A9734: .4byte 0x080A9741
+_080A9734: .4byte AnimFlashingCircleImpact_Step
 _080A9738:
 	subs r0, r1, #1
 	strh r0, [r2, #0x3a]
@@ -429,7 +429,7 @@ _080A9884: .4byte 0xFFFF0000
 _080A9888: .4byte 0x020205AC
 _080A988C: .4byte gBattleAnimFrozenIceCubeSubspriteTable
 _080A9890: .4byte 0x03005B60
-_080A9894: .4byte 0x080A9899
+_080A9894: .4byte AnimTask_FrozenIceCube_Step1
 	thumb_func_end AnimTask_FrozenIceCube
 
 	thumb_func_start AnimTask_FrozenIceCube_Step1
@@ -457,7 +457,7 @@ AnimTask_FrozenIceCube_Step1: @ 0x080A9898
 	b _080A98E2
 	.align 2, 0
 _080A98C4: .4byte 0x03005B60
-_080A98C8: .4byte 0x080A98E9
+_080A98C8: .4byte AnimTask_FrozenIceCube_Step2
 _080A98CC:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
@@ -558,7 +558,7 @@ _080A9984: .4byte 0x03005B60
 _080A9988: .4byte 0x020377B4
 _080A998C: .4byte 0x0000010D
 _080A9990: .4byte 0x0000010F
-_080A9994: .4byte 0x080A9999
+_080A9994: .4byte AnimTask_FrozenIceCube_Step3
 	thumb_func_end AnimTask_FrozenIceCube_Step2
 
 	thumb_func_start AnimTask_FrozenIceCube_Step3
@@ -588,7 +588,7 @@ AnimTask_FrozenIceCube_Step3: @ 0x080A9998
 	b _080A99E6
 	.align 2, 0
 _080A99C8: .4byte 0x03005B60
-_080A99CC: .4byte 0x080A99ED
+_080A99CC: .4byte AnimTask_FrozenIceCube_Step4
 _080A99D0:
 	lsls r0, r3, #0x18
 	lsrs r0, r0, #0x18
@@ -890,7 +890,7 @@ _080A9C1A:
 	.align 2, 0
 _080A9C20: .4byte 0x020380BE
 _080A9C24: .4byte 0x03005B60
-_080A9C28: .4byte 0x08117705
+_080A9C28: .4byte InitStatsChangeAnimation
 	thumb_func_end AnimTask_StatsChange
 
 	thumb_func_start LaunchStatusAnimation
@@ -926,7 +926,7 @@ LaunchStatusAnimation: @ 0x080A9C2C
 _080A9C68: .4byte 0x020380D6
 _080A9C6C: .4byte 0x020380D7
 _080A9C70: .4byte gBattleAnims_StatusConditions
-_080A9C74: .4byte 0x080A9C7D
+_080A9C74: .4byte Task_DoStatusAnimation
 _080A9C78: .4byte 0x03005B60
 	thumb_func_end LaunchStatusAnimation
 

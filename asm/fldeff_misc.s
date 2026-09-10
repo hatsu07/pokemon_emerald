@@ -23,7 +23,7 @@ ComputerScreenOpenEffect: @ 0x080FA43C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA460: .4byte 0x080FA501
+_080FA460: .4byte Task_ComputerScreenOpenEffect
 	thumb_func_end ComputerScreenOpenEffect
 
 	thumb_func_start ComputerScreenCloseEffect
@@ -46,7 +46,7 @@ ComputerScreenCloseEffect: @ 0x080FA464
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA488: .4byte 0x080FA66D
+_080FA488: .4byte Task_ComputerScreenCloseEffect
 	thumb_func_end ComputerScreenCloseEffect
 
 	thumb_func_start IsComputerScreenOpenEffectActive
@@ -59,7 +59,7 @@ IsComputerScreenOpenEffectActive: @ 0x080FA48C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080FA49C: .4byte 0x080FA501
+_080FA49C: .4byte Task_ComputerScreenOpenEffect
 	thumb_func_end IsComputerScreenOpenEffectActive
 
 	thumb_func_start IsComputerScreenCloseEffectActive
@@ -72,7 +72,7 @@ IsComputerScreenCloseEffectActive: @ 0x080FA4A0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080FA4B0: .4byte 0x080FA66D
+_080FA4B0: .4byte Task_ComputerScreenCloseEffect
 	thumb_func_end IsComputerScreenCloseEffectActive
 
 	thumb_func_start CreateComputerScreenEffectTask
@@ -616,9 +616,9 @@ SetUpFieldMove_SecretPower: @ 0x080FA874
 _080FA8C8: .4byte 0x02037290
 _080FA8CC: .4byte 0x0203A80C
 _080FA8D0: .4byte 0x03005B10
-_080FA8D4: .4byte 0x081B53D9
+_080FA8D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _080FA8D8: .4byte 0x0203CBB8
-_080FA8DC: .4byte 0x080FA94D
+_080FA8DC: .4byte FieldCallback_SecretBaseCave
 _080FA8E0:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsSecretBaseTree
@@ -635,9 +635,9 @@ _080FA8E0:
 	b _080FA930
 	.align 2, 0
 _080FA900: .4byte 0x03005B10
-_080FA904: .4byte 0x081B53D9
+_080FA904: .4byte FieldCallback_PrepareFadeInFromMenu
 _080FA908: .4byte 0x0203CBB8
-_080FA90C: .4byte 0x080FAA59
+_080FA90C: .4byte FieldCallback_SecretBaseShrub
 _080FA910:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsSecretBaseShrub
@@ -664,9 +664,9 @@ _080FA934:
 	bx r1
 	.align 2, 0
 _080FA93C: .4byte 0x03005B10
-_080FA940: .4byte 0x081B53D9
+_080FA940: .4byte FieldCallback_PrepareFadeInFromMenu
 _080FA944: .4byte 0x0203CBB8
-_080FA948: .4byte 0x080FABBD
+_080FA948: .4byte FieldCallback_SecretBaseTree
 	thumb_func_end SetUpFieldMove_SecretPower
 
 	thumb_func_start FieldCallback_SecretBaseCave
@@ -706,7 +706,7 @@ FldEff_UseSecretPowerCave: @ 0x080FA96C
 	bx r1
 	.align 2, 0
 _080FA990: .4byte 0x03005B60
-_080FA994: .4byte 0x080FA999
+_080FA994: .4byte StartSecretBaseCaveFieldEffect
 	thumb_func_end FldEff_UseSecretPowerCave
 
 	thumb_func_start StartSecretBaseCaveFieldEffect
@@ -773,7 +773,7 @@ CaveEntranceSpriteCallback1: @ 0x080FA9FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FAA14: .4byte 0x080FAA19
+_080FAA14: .4byte ShrubEntranceSpriteCallback2
 	thumb_func_end CaveEntranceSpriteCallback1
 
 	thumb_func_start ShrubEntranceSpriteCallback2
@@ -802,7 +802,7 @@ _080FAA40:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FAA44: .4byte 0x080FAA49
+_080FAA44: .4byte CaveEntranceSpriteCallbackEnd
 	thumb_func_end ShrubEntranceSpriteCallback2
 
 	thumb_func_start CaveEntranceSpriteCallbackEnd
@@ -852,7 +852,7 @@ FldEff_UseSecretPowerShrub: @ 0x080FAA78
 	bx r1
 	.align 2, 0
 _080FAA9C: .4byte 0x03005B60
-_080FAAA0: .4byte 0x080FAAA5
+_080FAAA0: .4byte StartSecretBaseTreeFieldEffect
 	thumb_func_end FldEff_UseSecretPowerShrub
 
 	thumb_func_start StartSecretBaseTreeFieldEffect
@@ -957,7 +957,7 @@ TreeEntranceSpriteCallback1: @ 0x080FAB48
 	bx r0
 	.align 2, 0
 _080FAB6C: .4byte 0x020388A8
-_080FAB70: .4byte 0x080FAB75
+_080FAB70: .4byte TreeEntranceSpriteCallback2
 	thumb_func_end TreeEntranceSpriteCallback1
 
 	thumb_func_start TreeEntranceSpriteCallback2
@@ -990,7 +990,7 @@ _080FAB9E:
 	bx r0
 	.align 2, 0
 _080FABA4: .4byte 0x020388A8
-_080FABA8: .4byte 0x080FABAD
+_080FABA8: .4byte TreeEntranceSpriteCallbackEnd
 	thumb_func_end TreeEntranceSpriteCallback2
 
 	thumb_func_start TreeEntranceSpriteCallbackEnd
@@ -1040,7 +1040,7 @@ FldEff_UseSecretPowerTree: @ 0x080FABDC
 	bx r1
 	.align 2, 0
 _080FAC00: .4byte 0x03005B60
-_080FAC04: .4byte 0x080FAC09
+_080FAC04: .4byte StartSecretBaseShrubFieldEffect
 	thumb_func_end FldEff_UseSecretPowerTree
 
 	thumb_func_start StartSecretBaseShrubFieldEffect
@@ -1107,7 +1107,7 @@ ShrubEntranceSpriteCallback1: @ 0x080FAC6C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FAC84: .4byte 0x080FAC89
+_080FAC84: .4byte CaveEntranceSpriteCallback2
 	thumb_func_end ShrubEntranceSpriteCallback1
 
 	thumb_func_start CaveEntranceSpriteCallback2
@@ -1136,7 +1136,7 @@ _080FACB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FACB4: .4byte 0x080FACB9
+_080FACB4: .4byte ShrubEntranceSpriteCallbackEnd
 	thumb_func_end CaveEntranceSpriteCallback2
 
 	thumb_func_start ShrubEntranceSpriteCallbackEnd
@@ -1181,7 +1181,7 @@ FldEff_SecretBasePCTurnOn: @ 0x080FACC8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080FAD08: .4byte 0x080FAD11
+_080FAD08: .4byte Task_SecretBasePCTurnOn
 _080FAD0C: .4byte 0x03005B60
 	thumb_func_end FldEff_SecretBasePCTurnOn
 
@@ -1363,7 +1363,7 @@ PopSecretBaseBalloon: @ 0x080FAE54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FAE94: .4byte 0x080FAE9D
+_080FAE94: .4byte Task_PopSecretBaseBalloon
 _080FAE98: .4byte 0x03005B60
 	thumb_func_end PopSecretBaseBalloon
 
@@ -1608,7 +1608,7 @@ _080FB04E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB054: .4byte 0x080FAFC5
+_080FB054: .4byte Task_ShatterSecretBaseBreakableDoor
 _080FB058: .4byte 0x03005B60
 	thumb_func_end ShatterSecretBaseBreakableDoor
 
@@ -1776,7 +1776,7 @@ PlaySecretBaseMusicNoteMatSound: @ 0x080FB1E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB20C: .4byte 0x080FB05D
+_080FB20C: .4byte Task_SecretBaseMusicNoteMatSound
 _080FB210: .4byte 0x03005B60
 	thumb_func_end PlaySecretBaseMusicNoteMatSound
 
@@ -1887,7 +1887,7 @@ _080FB2D8: .4byte 0x02036FF0
 _080FB2DC: .4byte 0x02037230
 _080FB2E0: .4byte gFieldEffectObjectTemplatePointers
 _080FB2E4: .4byte 0x020205AC
-_080FB2E8: .4byte 0x080FB215
+_080FB2E8: .4byte SpriteCB_GlitterMatSparkle
 	thumb_func_end DoSecretBaseGlitterMatSparkle
 
 	thumb_func_start FldEff_SandPillar
@@ -2085,7 +2085,7 @@ _080FB45A:
 	.align 2, 0
 _080FB488: .4byte 0x020388A8
 _080FB48C: .4byte 0x0000020A
-_080FB490: .4byte 0x080FB495
+_080FB490: .4byte SpriteCB_SandPillar_1
 	thumb_func_end SpriteCB_SandPillar_0
 
 	thumb_func_start SpriteCB_SandPillar_1
@@ -2120,7 +2120,7 @@ _080FB4C4:
 	.align 2, 0
 _080FB4CC: .4byte 0x020388A8
 _080FB4D0: .4byte 0x00000E8C
-_080FB4D4: .4byte 0x080FB4D9
+_080FB4D4: .4byte SpriteCB_SandPillar_2
 	thumb_func_end SpriteCB_SandPillar_1
 
 	thumb_func_start SpriteCB_SandPillar_2
@@ -2416,7 +2416,7 @@ FldEffPoison_Start: @ 0x080FB718
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB72C: .4byte 0x080FB6A9
+_080FB72C: .4byte Task_FieldPoisonEffect
 	thumb_func_end FldEffPoison_Start
 
 	thumb_func_start FldEffPoison_IsActive
@@ -2429,7 +2429,7 @@ FldEffPoison_IsActive: @ 0x080FB730
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080FB740: .4byte 0x080FB6A9
+_080FB740: .4byte Task_FieldPoisonEffect
 	thumb_func_end FldEffPoison_IsActive
 
 	thumb_func_start Task_WateringBerryTreeAnim_0
@@ -2446,7 +2446,7 @@ Task_WateringBerryTreeAnim_0: @ 0x080FB744
 	bx lr
 	.align 2, 0
 _080FB758: .4byte 0x03005B60
-_080FB75C: .4byte 0x080FB761
+_080FB75C: .4byte Task_WateringBerryTreeAnim_1
 	thumb_func_end Task_WateringBerryTreeAnim_0
 
 	thumb_func_start Task_WateringBerryTreeAnim_1
@@ -2500,7 +2500,7 @@ _080FB7BE:
 _080FB7C4: .4byte 0x02037230
 _080FB7C8: .4byte 0x02036FF0
 _080FB7CC: .4byte 0x03005B60
-_080FB7D0: .4byte 0x080FB7D5
+_080FB7D0: .4byte Task_WateringBerryTreeAnim_2
 	thumb_func_end Task_WateringBerryTreeAnim_1
 
 	thumb_func_start Task_WateringBerryTreeAnim_2
@@ -2554,7 +2554,7 @@ _080FB838:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB840: .4byte 0x080FB845
+_080FB840: .4byte Task_WateringBerryTreeAnim_3
 	thumb_func_end Task_WateringBerryTreeAnim_2
 
 	thumb_func_start Task_WateringBerryTreeAnim_3
@@ -2584,7 +2584,7 @@ DoWateringBerryTreeAnim: @ 0x080FB868
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB878: .4byte 0x080FB745
+_080FB878: .4byte Task_WateringBerryTreeAnim_0
 	thumb_func_end DoWateringBerryTreeAnim
 
 	thumb_func_start CreateRecordMixingSprite

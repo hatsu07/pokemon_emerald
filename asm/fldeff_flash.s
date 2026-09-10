@@ -24,9 +24,9 @@ SetUpFieldMove_Flash: @ 0x0813716C
 	.align 2, 0
 _08137190: .4byte 0x02037290
 _08137194: .4byte 0x03005B10
-_08137198: .4byte 0x081B53D9
+_08137198: .4byte FieldCallback_PrepareFadeInFromMenu
 _0813719C: .4byte 0x0203CBB8
-_081371A0: .4byte 0x081797D1
+_081371A0: .4byte SetUpPuzzleEffectRegisteel
 _081371A4:
 	ldr r0, _081371C8
 	ldrb r0, [r0, #0x15]
@@ -50,9 +50,9 @@ _081371C2:
 _081371C8: .4byte 0x02036FB8
 _081371CC: .4byte 0x00000888
 _081371D0: .4byte 0x03005B10
-_081371D4: .4byte 0x081B53D9
+_081371D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _081371D8: .4byte 0x0203CBB8
-_081371DC: .4byte 0x081371E9
+_081371DC: .4byte hm2_flash
 _081371E0:
 	movs r0, #0
 _081371E2:
@@ -88,7 +88,7 @@ hm2_flash: @ 0x081371E8
 	.align 2, 0
 _08137218: .4byte 0x020388A8
 _0813721C: .4byte 0x03005B60
-_08137220: .4byte 0x08137225
+_08137220: .4byte FldEff_UseFlash
 	thumb_func_end hm2_flash
 
 	thumb_func_start FldEff_UseFlash
@@ -232,8 +232,8 @@ _08137358: .4byte 0x05000002
 _0813735C: .4byte 0x810001FF
 _08137360: .4byte 0x04000208
 _08137364: .4byte 0x04000200
-_08137368: .4byte 0x0813725D
-_0813736C: .4byte 0x08137245
+_08137368: .4byte VBC_ChangeMapVBlank
+_0813736C: .4byte CB2_ChangeMapMain
 _08137370: .4byte 0x03002360
 	thumb_func_end c2_change_map
 

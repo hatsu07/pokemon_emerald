@@ -22,7 +22,7 @@ SetControllerToRecordedPlayer: @ 0x08189678
 	.align 2, 0
 _08189688: .4byte 0x03005AC0
 _0818968C: .4byte 0x02023D08
-_08189690: .4byte 0x08189695
+_08189690: .4byte RecordedPlayerBufferRunCommand
 	thumb_func_end SetControllerToRecordedPlayer
 
 	thumb_func_start RecordedPlayerBufferRunCommand
@@ -501,7 +501,7 @@ _08189A58: .4byte 0x02023D08
 _08189A5C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08189A60: .4byte 0x02024174
 _08189A64: .4byte 0x03005AC0
-_08189A68: .4byte 0x08189785
+_08189A68: .4byte RecordedPlayerIntro_DelayAndEnd
 	thumb_func_end Intro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start Intro_TryShinyAnimShowHealthbox
@@ -883,7 +883,7 @@ _08189D7C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08189D80: .4byte 0x02023E88
 _08189D84: .4byte 0x02022C90
 _08189D88: .4byte 0x03005AC0
-_08189D8C: .4byte 0x081897CD
+_08189D8C: .4byte Intro_WaitForShinyAnimAndHealthbox
 	thumb_func_end Intro_TryShinyAnimShowHealthbox
 
 	thumb_func_start RecordedPlayerWaitForMonAnimAfterLoad
@@ -1228,7 +1228,7 @@ _0818A040: .4byte 0x02023D08
 _0818A044: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818A048: .4byte 0x02024174
 _0818A04C: .4byte 0x03005AC0
-_0818A050: .4byte 0x0818A055
+_0818A050: .4byte RecordedPlayerSwitchIn_WaitAndEnd
 	thumb_func_end RecordedPlayerSwitchIn_ShowSubstitute
 
 	thumb_func_start RecordedPlayerSwitchIn_WaitAndEnd
@@ -1378,7 +1378,7 @@ _0818A188: .4byte 0x02023E88
 _0818A18C: .4byte 0x020205AC
 _0818A190: .4byte 0x03005AD0
 _0818A194: .4byte 0x03005AC0
-_0818A198: .4byte 0x08189FE1
+_0818A198: .4byte RecordedPlayerSwitchIn_ShowSubstitute
 	thumb_func_end RecordedPlayerSwitchIn_ShowHealthbox
 
 	thumb_func_start RecordedPlayerSwitchIn_TryShinyAnim
@@ -1455,7 +1455,7 @@ _0818A22C: .4byte 0x020205AC
 _0818A230: .4byte 0x03005ADC
 _0818A234: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818A238: .4byte 0x03005AC0
-_0818A23C: .4byte 0x0818A0A9
+_0818A23C: .4byte RecordedPlayerSwitchIn_ShowHealthbox
 	thumb_func_end RecordedPlayerSwitchIn_TryShinyAnim
 
 	thumb_func_start RecordedPlayerBufferExecCompleted
@@ -1492,7 +1492,7 @@ RecordedPlayerBufferExecCompleted: @ 0x0818A240
 	.align 2, 0
 _0818A280: .4byte 0x03005AC0
 _0818A284: .4byte 0x02023D08
-_0818A288: .4byte 0x08189695
+_0818A288: .4byte RecordedPlayerBufferRunCommand
 _0818A28C: .4byte 0x02022C90
 _0818A290: .4byte 0x02022D08
 _0818A294:
@@ -3933,7 +3933,7 @@ _0818B714: .4byte 0x020205AC
 _0818B718: .4byte 0x0000FF10
 _0818B71C: .4byte 0x02024188
 _0818B720: .4byte 0x03005AC0
-_0818B724: .4byte 0x08189D91
+_0818B724: .4byte RecordedPlayerWaitForMonAnimAfterLoad
 	thumb_func_end RecordedPlayerHandleLoadMonSprite
 
 	thumb_func_start RecordedPlayerHandleSwitchInAnim
@@ -3985,7 +3985,7 @@ _0818B784: .4byte 0x02022D08
 _0818B788: .4byte 0x02023D12
 _0818B78C: .4byte 0x02024190
 _0818B790: .4byte 0x03005AC0
-_0818B794: .4byte 0x0818A19D
+_0818B794: .4byte RecordedPlayerSwitchIn_TryShinyAnim
 	thumb_func_end RecordedPlayerHandleSwitchInAnim
 
 	thumb_func_start RecordedPlayerStartSendOutAnim
@@ -4152,7 +4152,7 @@ RecordedPlayerStartSendOutAnim: @ 0x0818B798
 _0818B8EC: .4byte 0x02023D12
 _0818B8F0: .4byte 0x02022D08
 _0818B8F4: .4byte 0x02024190
-_0818B8F8: .4byte 0x0805D331
+_0818B8F8: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0818B8FC: .4byte 0x03005ADC
 _0818B900: .4byte 0x02024640
 _0818B904: .4byte 0x02023E88
@@ -4193,7 +4193,7 @@ _0818B948: .4byte 0x02022D08
 _0818B94C: .4byte 0x02023D08
 _0818B950: .4byte 0x02024174
 _0818B954: .4byte 0x03005AC0
-_0818B958: .4byte 0x0818B9A5
+_0818B958: .4byte RecordedPlayerDoSwitchOutAnimation
 _0818B95C:
 	ldr r5, _0818B998
 	adds r0, r2, r5
@@ -4299,7 +4299,7 @@ _0818BA22:
 	bx r0
 	.align 2, 0
 _0818BA28: .4byte 0x03005AC0
-_0818BA2C: .4byte 0x08189EDD
+_0818BA2C: .4byte RecordedPlayerFreeMonSpriteAfterSwitchOutAnim
 	thumb_func_end RecordedPlayerDoSwitchOutAnimation
 
 	thumb_func_start RecordedPlayerHandleDrawTrainerPic
@@ -4526,7 +4526,7 @@ _0818BBF4: .4byte 0x02023E88
 _0818BBF8: .4byte gTrainerFrontPicPaletteTable
 _0818BBFC: .4byte 0x020205AC
 _0818BC00: .4byte 0x0000FFFE
-_0818BC04: .4byte 0x0805D3C9
+_0818BC04: .4byte SpriteCB_TrainerSlideIn
 _0818BC08:
 	ldr r5, _0818BCB8
 	ldrb r1, [r5]
@@ -4618,9 +4618,9 @@ _0818BCBC: .4byte 0x02024640
 _0818BCC0: .4byte 0x02023E88
 _0818BCC4: .4byte 0x020205AC
 _0818BCC8: .4byte 0x0000FFFE
-_0818BCCC: .4byte 0x0805D3C9
+_0818BCCC: .4byte SpriteCB_TrainerSlideIn
 _0818BCD0: .4byte 0x03005AC0
-_0818BCD4: .4byte 0x081896E5
+_0818BCD4: .4byte RecordedPlayerCompleteOnBattlerSpriteCallbackDummy
 	thumb_func_end RecordedPlayerHandleDrawTrainerPic
 
 	thumb_func_start RecordedPlayerHandleTrainerSlide
@@ -4707,10 +4707,10 @@ _0818BD70: .4byte 0x02023E88
 _0818BD74: .4byte 0x02023D08
 _0818BD78: .4byte 0x020205AC
 _0818BD7C: .4byte 0x0000FFD8
-_0818BD80: .4byte 0x080A67B5
+_0818BD80: .4byte InitAndRunAnimFastLinearTranslation
 _0818BD84: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818BD88: .4byte 0x03005AC0
-_0818BD8C: .4byte 0x0818971D
+_0818BD8C: .4byte RecordedPlayerFreeTrainerSpriteAfterSlide
 	thumb_func_end RecordedPlayerHandleTrainerSlideBack
 
 	thumb_func_start RecordedPlayerHandleFaintAnimation
@@ -4822,9 +4822,9 @@ _0818BE60: .4byte 0x02023D12
 _0818BE64: .4byte 0x02024190
 _0818BE68: .4byte 0x020205AC
 _0818BE6C: .4byte 0x02023E88
-_0818BE70: .4byte 0x08039845
+_0818BE70: .4byte SpriteCB_FaintSlideAnim
 _0818BE74: .4byte 0x03005AC0
-_0818BE78: .4byte 0x08189E41
+_0818BE78: .4byte RecordedPlayerFreeMonSpriteAfterFaintAnim
 	thumb_func_end RecordedPlayerHandleFaintAnimation
 
 	thumb_func_start RecordedPlayerHandlePaletteFade
@@ -5009,7 +5009,7 @@ _0818BFD2:
 	.align 2, 0
 _0818BFD8: .4byte 0x02024174
 _0818BFDC: .4byte 0x03005AC0
-_0818BFE0: .4byte 0x0818BFE5
+_0818BFE0: .4byte RecordedPlayerDoMoveAnimation
 	thumb_func_end RecordedPlayerHandleMoveAnimation
 
 	thumb_func_start RecordedPlayerDoMoveAnimation
@@ -5238,7 +5238,7 @@ _0818C1A8: .4byte 0x02023D08
 _0818C1AC: .4byte 0x02022D0A
 _0818C1B0: .4byte 0x02022AE0
 _0818C1B4: .4byte 0x03005AC0
-_0818C1B8: .4byte 0x08189F4D
+_0818C1B8: .4byte RecordedPlayerCompleteOnInactiveTextPrinter
 	thumb_func_end RecordedPlayerHandlePrintString
 
 	thumb_func_start RecordedPlayerHandlePrintSelectionString
@@ -5301,7 +5301,7 @@ RecordedPlayerHandleChooseAction: @ 0x0818C204
 _0818C224: .4byte 0x02022C90
 _0818C228: .4byte 0x03005AC0
 _0818C22C: .4byte 0x02023D08
-_0818C230: .4byte 0x0818C1C9
+_0818C230: .4byte ChooseActionInBattlePalace
 _0818C234:
 	ldr r0, _0818C254
 	ldrb r0, [r0]
@@ -5533,7 +5533,7 @@ _0818C400: .4byte 0x02024190
 _0818C404: .4byte 0x03005AD0
 _0818C408: .4byte 0x03005AC0
 _0818C40C: .4byte 0x02023D08
-_0818C410: .4byte 0x08189DD1
+_0818C410: .4byte RecordedPlayerCompleteOnHealthbarDone
 	thumb_func_end RecordedPlayerHandleHealthBarUpdate
 
 	thumb_func_start RecordedPlayerHandleExpUpdate
@@ -5598,7 +5598,7 @@ _0818C484: .4byte 0x02023D12
 _0818C488: .4byte 0x02024190
 _0818C48C: .4byte 0x02024174
 _0818C490: .4byte 0x03005AC0
-_0818C494: .4byte 0x0818A2B9
+_0818C494: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
 	thumb_func_end RecordedPlayerHandleStatusIconUpdate
 
 	thumb_func_start RecordedPlayerHandleStatusAnimation
@@ -5649,7 +5649,7 @@ _0818C4E8:
 _0818C4F0: .4byte 0x02023D08
 _0818C4F4: .4byte 0x02022D08
 _0818C4F8: .4byte 0x03005AC0
-_0818C4FC: .4byte 0x0818A2B9
+_0818C4FC: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
 	thumb_func_end RecordedPlayerHandleStatusAnimation
 
 	thumb_func_start RecordedPlayerHandleStatusXor
@@ -5866,7 +5866,7 @@ _0818C65E:
 	.align 2, 0
 _0818C664: .4byte 0x0202415D
 _0818C668: .4byte 0x03005AC0
-_0818C66C: .4byte 0x08189F65
+_0818C66C: .4byte RecordedPlayerDoHitAnimBlinkSpriteEffect
 	thumb_func_end RecordedPlayerHandleHitAnimation
 
 	thumb_func_start RecordedPlayerHandleCantSwitch
@@ -6117,8 +6117,8 @@ _0818C85C: .4byte 0x02023E88
 _0818C860: .4byte 0x02023D08
 _0818C864: .4byte 0x020205AC
 _0818C868: .4byte 0x0000FFD8
-_0818C86C: .4byte 0x080A67B5
-_0818C870: .4byte 0x0805C81D
+_0818C86C: .4byte InitAndRunAnimFastLinearTranslation
+_0818C870: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _0818C874: .4byte 0x0000D6F9
 _0818C878: .4byte 0x02022C90
 _0818C87C: .4byte 0x020226A0
@@ -6208,13 +6208,13 @@ _0818C924: .4byte gTrainerBackPicPaletteTable
 _0818C928: .4byte 0x020205AC
 _0818C92C: .4byte 0x02023E88
 _0818C930: .4byte 0x02023D08
-_0818C934: .4byte 0x0818C951
+_0818C934: .4byte RecordedPlayerTask_StartSendOutAnim
 _0818C938: .4byte 0x03005B60
 _0818C93C: .4byte 0x02024174
 _0818C940: .4byte 0x02024158
-_0818C944: .4byte 0x0807352D
+_0818C944: .4byte Task_HidePartyStatusSummary
 _0818C948: .4byte 0x03005AC0
-_0818C94C: .4byte 0x08189675
+_0818C94C: .4byte nullsub_120
 	thumb_func_end RecordedPlayerHandleIntroTrainerBallThrow
 
 	thumb_func_start RecordedPlayerTask_StartSendOutAnim
@@ -6342,7 +6342,7 @@ _0818CA48: .4byte 0x02023D12
 _0818CA4C: .4byte 0x02024190
 _0818CA50: .4byte 0x03005AC0
 _0818CA54: .4byte 0x02023D08
-_0818CA58: .4byte 0x08189A6D
+_0818CA58: .4byte Intro_TryShinyAnimShowHealthbox
 	thumb_func_end RecordedPlayerTask_StartSendOutAnim
 
 	thumb_func_start RecordedPlayerHandleDrawPartyStatusSummary
@@ -6436,7 +6436,7 @@ _0818CB0C: .4byte 0x02023D08
 _0818CB10: .4byte 0x02022D0C
 _0818CB14: .4byte 0x02024158
 _0818CB18: .4byte 0x03005AC0
-_0818CB1C: .4byte 0x0818CB21
+_0818CB1C: .4byte RecordedPlayerEndDrawPartyStatusSummary
 	thumb_func_end RecordedPlayerHandleDrawPartyStatusSummary
 
 	thumb_func_start RecordedPlayerEndDrawPartyStatusSummary
@@ -6513,7 +6513,7 @@ _0818CBA4: .4byte 0x02024174
 _0818CBA8: .4byte 0x02023D08
 _0818CBAC: .4byte 0x03005B60
 _0818CBB0: .4byte 0x02024158
-_0818CBB4: .4byte 0x0807352D
+_0818CBB4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end RecordedPlayerHandleHidePartyStatusSummary
 
 	thumb_func_start RecordedPlayerHandleEndBounceEffect
@@ -6622,7 +6622,7 @@ _0818CC7C:
 	bx r0
 	.align 2, 0
 _0818CC84: .4byte 0x03005AC0
-_0818CC88: .4byte 0x0818A2E9
+_0818CC88: .4byte RecordedPlayerCompleteOnFinishedBattleAnimation
 	thumb_func_end RecordedPlayerHandleBattleAnimation
 
 	thumb_func_start RecordedPlayerHandleLinkStandbyMsg
@@ -6674,7 +6674,7 @@ _0818CCDC: .4byte 0x02023FDE
 _0818CCE0: .4byte 0x02022D08
 _0818CCE4: .4byte 0x02023D08
 _0818CCE8: .4byte 0x03005AC0
-_0818CCEC: .4byte 0x080583C1
+_0818CCEC: .4byte SetBattleEndCallbacks
 	thumb_func_end RecordedPlayerHandleEndLinkBattle
 
 	thumb_func_start RecordedPlayerCmdEnd

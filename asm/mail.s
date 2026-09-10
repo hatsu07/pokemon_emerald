@@ -45,8 +45,8 @@ ReadMail: @ 0x08121568
 	.align 2, 0
 _081215B4: .4byte 0x02039E00
 _081215B8: .4byte 0x000020EC
-_081215BC: .4byte 0x0811F181
-_081215C0: .4byte 0x0811F1CD
+_081215BC: .4byte CopyEasyChatWord
+_081215C0: .4byte ConvertEasyChatWordsToString
 _081215C4:
 	adds r0, r2, #0
 	adds r0, #0xda
@@ -145,7 +145,7 @@ _08121660:
 	bx r0
 	.align 2, 0
 _08121680: .4byte 0x02039E00
-_08121684: .4byte 0x08121A61
+_08121684: .4byte CB2_InitMailRead
 	thumb_func_end ReadMail
 
 	thumb_func_start MailReadBuildGraphics
@@ -482,7 +482,7 @@ _08121968: .4byte 0x02039E00
 	strb r0, [r2, #8]
 	b _08121A44
 	.align 2, 0
-_08121988: .4byte 0x08121C61
+_08121988: .4byte VBlankCB_MailRead
 _0812198C: .4byte 0x02037C74
 .LMailReadBuildGraphics_Case17:
 	ldr r5, _081219B4
@@ -566,7 +566,7 @@ _081219F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	.align 2, 0
 _08121A38: .4byte 0x02037C74
 _08121A3C: .4byte 0x02039E00
-_08121A40: .4byte 0x08121CA1
+_08121A40: .4byte CB2_WaitForPaletteExitOnKeyPress
 _08121A44:
 	ldr r1, _08121A5C
 	movs r0, #0x87
@@ -599,7 +599,7 @@ _08121A62:
 	bl SetMainCallback2
 	b _08121A88
 	.align 2, 0
-_08121A78: .4byte 0x08121C75
+_08121A78: .4byte CB2_MailRead
 _08121A7C:
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
@@ -897,7 +897,7 @@ _08121CB6:
 	bx r0
 	.align 2, 0
 _08121CBC: .4byte 0x02039E00
-_08121CC0: .4byte 0x08121CC5
+_08121CC0: .4byte CB2_ExitOnKeyPress
 	thumb_func_end CB2_WaitForPaletteExitOnKeyPress
 
 	thumb_func_start CB2_ExitOnKeyPress
@@ -929,7 +929,7 @@ _08121CEE:
 	.align 2, 0
 _08121CF4: .4byte 0x03002360
 _08121CF8: .4byte 0x02039E00
-_08121CFC: .4byte 0x08121D01
+_08121CFC: .4byte CB2_ExitMailReadFreeVars
 	thumb_func_end CB2_ExitOnKeyPress
 
 	thumb_func_start CB2_ExitMailReadFreeVars

@@ -32,7 +32,7 @@ PokenavCallback_Init_RibbonsSummaryMenu: @ 0x081CFB00
 	movs r0, #1
 	b _081CFB4A
 	.align 2, 0
-_081CFB3C: .4byte 0x081CFB75
+_081CFB3C: .4byte RibbonsSummaryHandleInput
 _081CFB40: .4byte 0x0300279C
 _081CFB44: .4byte 0x03002350
 _081CFB48:
@@ -118,7 +118,7 @@ _081CFBBC:
 	movs r0, #2
 	b _081CFBEE
 	.align 2, 0
-_081CFBD4: .4byte 0x081CFBF9
+_081CFBD4: .4byte HandleExpandedRibbonInput
 _081CFBD8:
 	movs r0, #2
 	ands r0, r2
@@ -137,7 +137,7 @@ _081CFBEE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CFBF4: .4byte 0x081CFC85
+_081CFBF4: .4byte ReturnToRibbonsListFromSummary
 	thumb_func_end RibbonsSummaryHandleInput
 
 	thumb_func_start HandleExpandedRibbonInput
@@ -214,7 +214,7 @@ _081CFC7A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CFC80: .4byte 0x081CFB75
+_081CFC80: .4byte RibbonsSummaryHandleInput
 	thumb_func_end HandleExpandedRibbonInput
 
 	thumb_func_start ReturnToRibbonsListFromSummary
@@ -762,8 +762,8 @@ OpenRibbonsSummaryMenu: @ 0x081D0028
 	b _081D005A
 	.align 2, 0
 _081D004C: .4byte 0x0000101C
-_081D0050: .4byte 0x081D011D
-_081D0054: .4byte 0x081D0109
+_081D0050: .4byte LoopedTask_OpenRibbonsSummaryMenu
+_081D0054: .4byte GetRibbonsSummaryCurrentLoopedTaskActive
 _081D0058:
 	movs r0, #0
 _081D005A:
@@ -793,7 +793,7 @@ CreateRibbonsSummaryLoopedTask: @ 0x081D0060
 	bx r0
 	.align 2, 0
 _081D0088: .4byte sRibbonsSummaryMenuLoopTaskFuncs
-_081D008C: .4byte 0x081D0109
+_081D008C: .4byte GetRibbonsSummaryCurrentLoopedTaskActive
 	thumb_func_end CreateRibbonsSummaryLoopedTask
 
 	thumb_func_start IsRibbonsSummaryLoopedTaskActive
@@ -1911,7 +1911,7 @@ StartMonSpriteSlide: @ 0x081D0974
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D099C: .4byte 0x081D09A1
+_081D099C: .4byte SpriteCB_MonSpriteSlide
 	thumb_func_end StartMonSpriteSlide
 
 	thumb_func_start SpriteCB_MonSpriteSlide
@@ -2234,7 +2234,7 @@ UpdateAndZoomInSelectedRibbon: @ 0x081D0B64
 _081D0C0C: .4byte sRibbonGfxData
 _081D0C10: .4byte 0x000003FF
 _081D0C14: .4byte 0xFFFFFC00
-_081D0C18: .4byte 0x081D0C55
+_081D0C18: .4byte SpriteCB_WaitForRibbonAnimation
 	thumb_func_end UpdateAndZoomInSelectedRibbon
 
 	thumb_func_start ZoomOutSelectedRibbon
@@ -2254,7 +2254,7 @@ ZoomOutSelectedRibbon: @ 0x081D0C1C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0C3C: .4byte 0x081D0C55
+_081D0C3C: .4byte SpriteCB_WaitForRibbonAnimation
 	thumb_func_end ZoomOutSelectedRibbon
 
 	thumb_func_start IsRibbonAnimating

@@ -151,7 +151,7 @@ _0829254C: .4byte 0x03007634
 _08292550: .4byte 0x03007638
 _08292554: .4byte 0x03007620
 _08292558: .4byte 0x03007610
-_0829255C: .4byte 0x0829397D
+_0829255C: .4byte rfu_STC_fastCopy
 _08292560: .4byte 0x0000FFFF
 	thumb_func_end rfu_initializeAPI
 
@@ -230,7 +230,7 @@ rfu_REQ_PARENT_resumeRetransmitAndChange: @ 0x082925EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_082925FC: .4byte 0x082926C1
+_082925FC: .4byte rfu_STC_REQ_callback
 	thumb_func_end rfu_REQ_PARENT_resumeRetransmitAndChange
 
 	thumb_func_start rfu_UNI_PARENT_getDRAC_ACK
@@ -384,7 +384,7 @@ _082926EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_082926F4: .4byte 0x08292701
+_082926F4: .4byte rfu_CB_defaultCallback
 _082926F8: .4byte 0x03007634
 _082926FC: .4byte 0x03007638
 	thumb_func_end rfu_STC_REQ_callback
@@ -470,7 +470,7 @@ rfu_REQ_RFUStatus: @ 0x08292784
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292794: .4byte 0x082926C1
+_08292794: .4byte rfu_STC_REQ_callback
 	thumb_func_end rfu_REQ_RFUStatus
 
 	thumb_func_start rfu_getRFUStatus
@@ -634,7 +634,7 @@ _082928C4: .4byte 0x00008001
 _082928C8: .4byte 0x03007608
 _082928CC: .4byte 0x04000100
 _082928D0: .4byte 0x0105FFFF
-_082928D4: .4byte 0x082928F5
+_082928D4: .4byte rfu_CB_stopMode
 _082928D8:
 	ldr r1, _082928F0
 	movs r2, #0x80
@@ -720,7 +720,7 @@ rfu_REQ_reset: @ 0x0829295C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0829296C: .4byte 0x08292971
+_0829296C: .4byte rfu_CB_reset
 	thumb_func_end rfu_REQ_reset
 
 	thumb_func_start rfu_CB_reset
@@ -773,7 +773,7 @@ rfu_REQ_configSystem: @ 0x08292994
 	strh r0, [r1, #0x1a]
 	b _082929EE
 	.align 2, 0
-_082929CC: .4byte 0x082926C1
+_082929CC: .4byte rfu_STC_REQ_callback
 _082929D0: .4byte 0x03007634
 _082929D4:
 	ldr r5, _082929F4
@@ -870,7 +870,7 @@ _08292A6E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292A84: .4byte 0x08292A89
+_08292A84: .4byte rfu_CB_configGameData
 	thumb_func_end rfu_REQ_configGameData
 
 	thumb_func_start rfu_CB_configGameData
@@ -994,7 +994,7 @@ _08292B2E:
 	bl rfu_STC_clearLinkStatus
 	b _08292B7E
 	.align 2, 0
-_08292B6C: .4byte 0x08292701
+_08292B6C: .4byte rfu_CB_defaultCallback
 _08292B70: .4byte 0x03007634
 _08292B74: .4byte 0x03007638
 _08292B78:
@@ -1008,7 +1008,7 @@ _08292B7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292B90: .4byte 0x08292B95
+_08292B90: .4byte rfu_CB_startSearchChild
 	thumb_func_end rfu_REQ_startSearchChild
 
 	thumb_func_start rfu_CB_startSearchChild
@@ -1097,7 +1097,7 @@ rfu_REQ_pollSearchChild: @ 0x08292C20
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292C30: .4byte 0x08292C49
+_08292C30: .4byte rfu_CB_pollAndEndSearchChild
 	thumb_func_end rfu_REQ_pollSearchChild
 
 	thumb_func_start rfu_REQ_endSearchChild
@@ -1109,7 +1109,7 @@ rfu_REQ_endSearchChild: @ 0x08292C34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292C44: .4byte 0x08292C49
+_08292C44: .4byte rfu_CB_pollAndEndSearchChild
 	thumb_func_end rfu_REQ_endSearchChild
 
 	thumb_func_start rfu_CB_pollAndEndSearchChild
@@ -1149,7 +1149,7 @@ _08292C5A:
 	b _08292CB8
 	.align 2, 0
 _08292C90: .4byte 0x03007630
-_08292C94: .4byte 0x08292701
+_08292C94: .4byte rfu_CB_defaultCallback
 _08292C98: .4byte 0x03007638
 _08292C9C:
 	cmp r4, #0x1b
@@ -1287,7 +1287,7 @@ rfu_REQ_startSearchParent: @ 0x08292D8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292D9C: .4byte 0x08292DA1
+_08292D9C: .4byte rfu_CB_startSearchParent
 	thumb_func_end rfu_REQ_startSearchParent
 
 	thumb_func_start rfu_CB_startSearchParent
@@ -1320,7 +1320,7 @@ rfu_REQ_pollSearchParent: @ 0x08292DC4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292DD4: .4byte 0x08292DD9
+_08292DD4: .4byte rfu_CB_pollSearchParent
 	thumb_func_end rfu_REQ_pollSearchParent
 
 	thumb_func_start rfu_CB_pollSearchParent
@@ -1353,7 +1353,7 @@ rfu_REQ_endSearchParent: @ 0x08292DFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292E0C: .4byte 0x082926C1
+_08292E0C: .4byte rfu_STC_REQ_callback
 	thumb_func_end rfu_REQ_endSearchParent
 
 	thumb_func_start rfu_STC_readParentCandidateList
@@ -1544,7 +1544,7 @@ _08292F54:
 	.align 2, 0
 _08292F6C: .4byte 0x03007630
 _08292F70: .4byte 0x03007634
-_08292F74: .4byte 0x082926C1
+_08292F74: .4byte rfu_STC_REQ_callback
 _08292F78:
 	movs r0, #0x1f
 	adds r1, r3, #0
@@ -1565,7 +1565,7 @@ rfu_REQ_pollConnectParent: @ 0x08292F88
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08292F98: .4byte 0x08292F9D
+_08292F98: .4byte rfu_CB_pollConnectParent
 	thumb_func_end rfu_REQ_pollConnectParent
 
 	thumb_func_start rfu_CB_pollConnectParent
@@ -1769,7 +1769,7 @@ _08293118:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0829311C: .4byte 0x08292F9D
+_0829311C: .4byte rfu_CB_pollConnectParent
 _08293120: .4byte 0x03007638
 _08293124: .4byte 0x03007634
 	thumb_func_end rfu_REQ_endConnectParent
@@ -2074,7 +2074,7 @@ _08293344:
 	.align 2, 0
 _08293364: .4byte 0x03007638
 _08293368: .4byte 0x03007630
-_0829336C: .4byte 0x08292701
+_0829336C: .4byte rfu_CB_defaultCallback
 _08293370:
 	movs r0, #0x11
 	ldr r1, [sp, #0xc]
@@ -2556,7 +2556,7 @@ _08293700:
 	bl rfu_STC_REQ_callback
 	b _08293738
 	.align 2, 0
-_08293728: .4byte 0x08292701
+_08293728: .4byte rfu_CB_defaultCallback
 _0829372C:
 	ldr r0, _08293740
 	bl STWI_set_Callback_M

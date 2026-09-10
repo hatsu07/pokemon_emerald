@@ -95,7 +95,7 @@ _08113F8C:
 	.align 2, 0
 _08113FA0: .4byte 0x00003F44
 _08113FA4: .4byte 0x03005B60
-_08113FA8: .4byte 0x08113FAD
+_08113FA8: .4byte AnimTask_AttackerFadeToInvisible_Step
 	thumb_func_end AnimTask_AttackerFadeToInvisible
 
 	thumb_func_start AnimTask_AttackerFadeToInvisible_Step
@@ -191,7 +191,7 @@ AnimTask_AttackerFadeFromInvisible: @ 0x08114034
 	.align 2, 0
 _08114060: .4byte 0x03005B60
 _08114064: .4byte 0x020380BE
-_08114068: .4byte 0x0811406D
+_08114068: .4byte AnimTask_AttackerFadeFromInvisible_Step
 	thumb_func_end AnimTask_AttackerFadeFromInvisible
 
 	thumb_func_start AnimTask_AttackerFadeFromInvisible_Step
@@ -340,7 +340,7 @@ AnimUnusedBagSteal: @ 0x08114124
 _08114190: .4byte 0x020380D7
 _08114194: .4byte 0x020380D6
 _08114198: .4byte 0x0000FFD8
-_0811419C: .4byte 0x081141A1
+_0811419C: .4byte AnimUnusedBagSteal_Step
 	thumb_func_end AnimUnusedBagSteal
 
 	thumb_func_start AnimUnusedBagSteal_Step
@@ -447,7 +447,7 @@ AnimBite: @ 0x0811422C
 	bx r0
 	.align 2, 0
 _08114260: .4byte 0x020380BE
-_08114264: .4byte 0x08114269
+_08114264: .4byte AnimBite_Step1
 	thumb_func_end AnimBite
 
 	thumb_func_start AnimBite_Step1
@@ -483,7 +483,7 @@ _0811429E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081142A4: .4byte 0x081142A9
+_081142A4: .4byte AnimBite_Step2
 	thumb_func_end AnimBite_Step1
 
 	thumb_func_start AnimBite_Step2
@@ -641,7 +641,7 @@ _081143B0:
 	bx r0
 	.align 2, 0
 _081143D8: .4byte 0x0000FFF4
-_081143DC: .4byte 0x081143E1
+_081143DC: .4byte AnimTearDrop_Step
 	thumb_func_end AnimTearDrop
 
 	thumb_func_start AnimTearDrop_Step
@@ -854,7 +854,7 @@ _0811459C: .4byte 0x020388C8
 _081145A0: .4byte 0x00003F3F
 _081145A4: .4byte 0x02022AD8
 _081145A8: .4byte 0x02022ADA
-_081145AC: .4byte 0x081145B1
+_081145AC: .4byte AnimTask_MoveAttackerMementoShadow_Step
 	thumb_func_end AnimTask_MoveAttackerMementoShadow
 
 	thumb_func_start AnimTask_MoveAttackerMementoShadow_Step
@@ -1276,7 +1276,7 @@ _08114904: .4byte 0x00003F3F
 _08114908: .4byte 0x02022AD8
 _0811490C: .4byte 0x02022ADA
 _08114910: .4byte 0x0000080C
-_08114914: .4byte 0x08114919
+_08114914: .4byte AnimTask_MoveTargetMementoShadow_Step
 	thumb_func_end AnimTask_MoveTargetMementoShadow
 
 	thumb_func_start AnimTask_MoveTargetMementoShadow_Step
@@ -1828,8 +1828,8 @@ AnimClawSlash: @ 0x08114D0C
 	bx r0
 	.align 2, 0
 _08114D3C: .4byte 0x020380BE
-_08114D40: .4byte 0x080A60A1
-_08114D44: .4byte 0x080A34C5
+_08114D40: .4byte RunStoredCallbackWhenAnimEnds
+_08114D44: .4byte DestroyAnimSprite
 	thumb_func_end AnimClawSlash
 
 	thumb_func_start AnimTask_MetallicShine
@@ -2088,7 +2088,7 @@ _08114F64:
 	.align 2, 0
 _08114F8C: .4byte 0x03005B60
 _08114F90: .4byte 0x020380BE
-_08114F94: .4byte 0x08114F99
+_08114F94: .4byte AnimTask_MetallicShine_Step
 	thumb_func_end AnimTask_MetallicShine
 
 	thumb_func_start AnimTask_MetallicShine_Step

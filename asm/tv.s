@@ -8028,7 +8028,7 @@ _080F0950: .4byte 0x02037280
 _080F0954: .4byte 0x02024190
 _080F0958: .4byte 0x02021C68
 _080F095C: .4byte 0x02021C54
-_080F0960: .4byte 0x080F0965
+_080F0960: .4byte ChangePokemonNickname_CB
 	thumb_func_end ChangePokemonNickname
 
 	thumb_func_start ChangePokemonNickname_CB
@@ -8108,7 +8108,7 @@ _080F0A00: .4byte 0x02037296
 _080F0A04: .4byte 0x02037298
 _080F0A08: .4byte 0x02021C68
 _080F0A0C: .4byte 0x02021C54
-_080F0A10: .4byte 0x080F0A15
+_080F0A10: .4byte ChangeBoxPokemonNickname_CB
 	thumb_func_end ChangeBoxPokemonNickname
 
 	thumb_func_start ChangeBoxPokemonNickname_CB

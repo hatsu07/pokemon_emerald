@@ -36,9 +36,9 @@ BeginEvolutionScene: @ 0x0813DB44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813DB84: .4byte 0x0813DAC5
+_0813DB84: .4byte Task_BeginEvolutionScene
 _0813DB88: .4byte 0x03005B60
-_0813DB8C: .4byte 0x0813DAB5
+_0813DB8C: .4byte CB2_BeginEvolutionScene
 	thumb_func_end BeginEvolutionScene
 
 	thumb_func_start EvolutionScene
@@ -342,13 +342,13 @@ _0813DE54: .4byte 0x02024178
 _0813DE58: .4byte 0x02024640
 _0813DE5C: .4byte gDummySpriteAffineAnimTable
 _0813DE60: .4byte 0x020205AC
-_0813DE64: .4byte 0x080394FD
-_0813DE68: .4byte 0x0813E639
+_0813DE64: .4byte SpriteCallbackDummy_2
+_0813DE68: .4byte Task_EvolutionScene
 _0813DE6C: .4byte 0x03005B60
 _0813DE70: .4byte 0x020373F4
-_0813DE74: .4byte 0x0813FDA1
-_0813DE78: .4byte 0x0813FDA5
-_0813DE7C: .4byte 0x0813E4A9
+_0813DE74: .4byte EvoDummyFunc
+_0813DE78: .4byte VBlankCB_EvolutionScene
+_0813DE7C: .4byte CB2_EvolutionSceneUpdate
 	thumb_func_end EvolutionScene
 
 	thumb_func_start CB2_EvolutionSceneLoadGraphics
@@ -545,10 +545,10 @@ _0813E054: .4byte 0x02024178
 _0813E058: .4byte 0x02024640
 _0813E05C: .4byte gDummySpriteAffineAnimTable
 _0813E060: .4byte 0x020205AC
-_0813E064: .4byte 0x080394FD
-_0813E068: .4byte 0x0813FDA1
-_0813E06C: .4byte 0x0813FDA5
-_0813E070: .4byte 0x0813E4A9
+_0813E064: .4byte SpriteCallbackDummy_2
+_0813E068: .4byte EvoDummyFunc
+_0813E06C: .4byte VBlankCB_EvolutionScene
+_0813E070: .4byte CB2_EvolutionSceneUpdate
 	thumb_func_end CB2_EvolutionSceneLoadGraphics
 
 	thumb_func_start CB2_TradeEvolutionSceneLoadGraphics
@@ -655,8 +655,8 @@ _0813E150: .4byte 0x02022AD6
 	adds r1, r1, r3
 	b _0813E28C
 	.align 2, 0
-_0813E170: .4byte 0x0813FDA1
-_0813E174: .4byte 0x0813FE2D
+_0813E170: .4byte EvoDummyFunc
+_0813E174: .4byte VBlankCB_TradeEvolutionScene
 _0813E178: .4byte 0x03002360
 .LCB2_TradeEvolutionSceneLoadGraphics_Case2:
 	bl LoadTradeAnimGfx
@@ -757,7 +757,7 @@ _0813E24C: .4byte 0x02024640
 _0813E250: .4byte gDummySpriteAffineAnimTable
 _0813E254: .4byte 0x0203A84C
 _0813E258: .4byte 0x020205AC
-_0813E25C: .4byte 0x080394FD
+_0813E25C: .4byte SpriteCallbackDummy_2
 _0813E260: .4byte 0x03002360
 .LCB2_TradeEvolutionSceneLoadGraphics_Case6:
 	ldr r0, _0813E294
@@ -812,7 +812,7 @@ _0813E2CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813E2D4: .4byte 0x0813E4C5
+_0813E2D4: .4byte CB2_TradeEvolutionSceneUpdate
 	thumb_func_end CB2_TradeEvolutionSceneLoadGraphics
 
 	thumb_func_start TradeEvolutionScene
@@ -996,8 +996,8 @@ _0813E460: .4byte 0x02024178
 _0813E464: .4byte 0x02024640
 _0813E468: .4byte gDummySpriteAffineAnimTable
 _0813E46C: .4byte 0x020205AC
-_0813E470: .4byte 0x080394FD
-_0813E474: .4byte 0x0813F281
+_0813E470: .4byte SpriteCallbackDummy_2
+_0813E474: .4byte Task_TradeEvolutionScene
 _0813E478: .4byte 0x03005B60
 _0813E47C: .4byte 0x02022AC8
 _0813E480: .4byte 0x02022ACA
@@ -1008,8 +1008,8 @@ _0813E490: .4byte 0x02022AD2
 _0813E494: .4byte 0x02022AD4
 _0813E498: .4byte 0x02022AD6
 _0813E49C: .4byte 0x030030B4
-_0813E4A0: .4byte 0x0813FE2D
-_0813E4A4: .4byte 0x0813E4C5
+_0813E4A0: .4byte VBlankCB_TradeEvolutionScene
+_0813E4A4: .4byte CB2_TradeEvolutionSceneUpdate
 	thumb_func_end TradeEvolutionScene
 
 	thumb_func_start CB2_EvolutionSceneUpdate
@@ -2345,7 +2345,7 @@ _0813F038: .4byte 0x02037C74
 _0813F03C: .4byte 0x02024190
 _0813F040: .4byte 0x03005B60
 _0813F044: .4byte 0x0202418D
-_0813F048: .4byte 0x0813DE81
+_0813F048: .4byte CB2_EvolutionSceneLoadGraphics
 _0813F04C: .4byte 0x02024186
 _0813F050:
 	ldr r0, _0813F084
@@ -2376,7 +2376,7 @@ _0813F068:
 	b _0813F26A
 	.align 2, 0
 _0813F084: .4byte 0x02037C74
-_0813F088: .4byte 0x0813E4A9
+_0813F088: .4byte CB2_EvolutionSceneUpdate
 _0813F08C: .4byte 0x03005B60
 _0813F090:
 	adds r1, r6, #0
@@ -3609,7 +3609,7 @@ _0813FB58: .4byte 0x0300319C
 _0813FB5C: .4byte 0x02024190
 _0813FB60: .4byte 0x03005B60
 _0813FB64: .4byte 0x0202418D
-_0813FB68: .4byte 0x0813E075
+_0813FB68: .4byte CB2_TradeEvolutionSceneLoadGraphics
 _0813FB6C: .4byte 0x02024186
 _0813FB70:
 	ldr r0, _0813FBA4
@@ -3642,7 +3642,7 @@ _0813FB8A:
 	.align 2, 0
 _0813FBA4: .4byte 0x02037C74
 _0813FBA8: .4byte 0x03002360
-_0813FBAC: .4byte 0x0813E4C5
+_0813FBAC: .4byte CB2_TradeEvolutionSceneUpdate
 _0813FBB0: .4byte 0x03005B60
 _0813FBB4:
 	adds r1, r6, #0
@@ -4089,7 +4089,7 @@ CreateBgAnimTask: @ 0x0813FF6C
 	strh r4, [r0, #0xc]
 	b _0813FFA6
 	.align 2, 0
-_0813FF90: .4byte 0x0813FFB1
+_0813FF90: .4byte Task_AnimateBg
 _0813FF94: .4byte 0x03005B60
 _0813FF98:
 	ldr r0, _0813FFAC
@@ -4206,7 +4206,7 @@ _0814006E:
 	.align 2, 0
 _0814007C: .4byte 0x02022AD4
 _08140080: .4byte 0x02022AD6
-_08140084: .4byte 0x0813FEB5
+_08140084: .4byte Task_UpdateBgPalette
 	thumb_func_end Task_AnimateBg
 
 	thumb_func_start InitMovingBgValues
@@ -4349,7 +4349,7 @@ _081401A6:
 	.align 2, 0
 _081401BC: .4byte 0x00000842
 _081401C0: .4byte 0x00000808
-_081401C4: .4byte 0x0813FEB5
+_081401C4: .4byte Task_UpdateBgPalette
 	thumb_func_end InitMovingBackgroundTask
 
 	thumb_func_start PauseBgPaletteAnim
@@ -4376,7 +4376,7 @@ _081401E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081401F4: .4byte 0x0813FEB5
+_081401F4: .4byte Task_UpdateBgPalette
 _081401F8: .4byte 0x03005B60
 	thumb_func_end PauseBgPaletteAnim
 
@@ -4407,8 +4407,8 @@ _08140222:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08140234: .4byte 0x0813FEB5
-_08140238: .4byte 0x0813FFB1
+_08140234: .4byte Task_UpdateBgPalette
+_08140238: .4byte Task_AnimateBg
 	thumb_func_end StopBgAnimation
 
 	thumb_func_start RestoreBgAfterAnim

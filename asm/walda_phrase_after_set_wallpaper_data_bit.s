@@ -195,8 +195,8 @@ _081D97A8: .4byte 0x02024190
 _081D97AC: .4byte 0x02039AA0
 _081D97B0: .4byte 0x02039BC5
 _081D97B4: .4byte 0x00000864
-_081D97B8: .4byte 0x081D9A0D
-_081D97BC: .4byte 0x081D97C1
+_081D97B8: .4byte Task_LinkContest_CommunicateMonsEm
+_081D97BC: .4byte GetLetterTableId
 	thumb_func_end Task_LinkContest_StartCommunicationEm
 
 	thumb_func_start GetLetterTableId
@@ -210,6 +210,6 @@ GetLetterTableId: @ 0x081D97C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D97D4: .4byte 0x081D9AD5
+_081D97D4: .4byte Task_LinkContest_CommunicateRngEm
 _081D97D8: .4byte Task_LinkContest_StartCommunicateLeaderIdsEm + 1
 	thumb_func_end GetLetterTableId

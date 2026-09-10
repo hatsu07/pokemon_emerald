@@ -48,9 +48,9 @@ DoEasyChatScreen: @ 0x0811AA5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811AABC: .4byte 0x0811AB11
+_0811AABC: .4byte Task_InitEasyChatScreen
 _0811AAC0: .4byte 0x03005B60
-_0811AAC4: .4byte 0x0811AAC9
+_0811AAC4: .4byte MainCallback_EasyChatScreen
 	thumb_func_end DoEasyChatScreen
 
 	thumb_func_start MainCallback_EasyChatScreen
@@ -124,7 +124,7 @@ _0811AB42:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811AB48: .4byte 0x0811AB4D
+_0811AB48: .4byte Task_EasyChatScreen
 	thumb_func_end Task_InitEasyChatScreen
 
 	thumb_func_start Task_EasyChatScreen
@@ -178,7 +178,7 @@ _0811AB7C: @ jump table
 	movs r0, #5
 	b _0811AC6A
 	.align 2, 0
-_0811ABBC: .4byte 0x0811AAE1
+_0811ABBC: .4byte VBlankCallback_EasyChatScreen
 .LTask_EasyChatScreen_Case1:
 	bl HandleEasyChatInput
 	lsls r0, r0, #0x10
@@ -697,7 +697,7 @@ _0811B012:
 	bx r0
 	.align 2, 0
 _0811B02C: .4byte 0x02037280
-_0811B030: .4byte 0x08085B19
+_0811B030: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end ShowEasyChatScreen
 
 	thumb_func_start CB2_QuizLadyQuestion
@@ -765,7 +765,7 @@ QuizLadyShowQuizQuestion: @ 0x0811B0A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811B0B4: .4byte 0x0811B035
+_0811B0B4: .4byte CB2_QuizLadyQuestion
 	thumb_func_end QuizLadyShowQuizQuestion
 
 	thumb_func_start GetQuizLadyScreenByFuncId
@@ -844,7 +844,7 @@ DoQuizAnswerEasyChatScreen: @ 0x0811B11C
 	.align 2, 0
 _0811B134: .4byte 0x03005AEC
 _0811B138: .4byte 0x00003B6E
-_0811B13C: .4byte 0x08085B19
+_0811B13C: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end DoQuizAnswerEasyChatScreen
 
 	thumb_func_start DoQuizQuestionEasyChatScreen
@@ -863,7 +863,7 @@ DoQuizQuestionEasyChatScreen: @ 0x0811B140
 	.align 2, 0
 _0811B158: .4byte 0x03005AEC
 _0811B15C: .4byte 0x00003B5A
-_0811B160: .4byte 0x08085B19
+_0811B160: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end DoQuizQuestionEasyChatScreen
 
 	thumb_func_start DoQuizSetAnswerEasyChatScreen
@@ -882,7 +882,7 @@ DoQuizSetAnswerEasyChatScreen: @ 0x0811B164
 	.align 2, 0
 _0811B17C: .4byte 0x03005AEC
 _0811B180: .4byte 0x00003B6C
-_0811B184: .4byte 0x08085B19
+_0811B184: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end DoQuizSetAnswerEasyChatScreen
 
 	thumb_func_start DoQuizSetQuestionEasyChatScreen
@@ -901,7 +901,7 @@ DoQuizSetQuestionEasyChatScreen: @ 0x0811B188
 	.align 2, 0
 _0811B1A0: .4byte 0x03005AEC
 _0811B1A4: .4byte 0x00003B5A
-_0811B1A8: .4byte 0x08085B19
+_0811B1A8: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end DoQuizSetQuestionEasyChatScreen
 
 	thumb_func_start EasyChat_AllocateResources
@@ -8564,7 +8564,7 @@ CreateWordSelectCursorSprite: @ 0x0811E9D0
 _0811EA14: .4byte sSpriteTemplate_TriangleCursor
 _0811EA18: .4byte 0x02039DE8
 _0811EA1C: .4byte 0x020205AC
-_0811EA20: .4byte 0x0811EA25
+_0811EA20: .4byte SpriteCB_WordSelectCursor
 	thumb_func_end CreateWordSelectCursorSprite
 
 	thumb_func_start SpriteCB_WordSelectCursor
