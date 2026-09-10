@@ -1,13 +1,6 @@
 	@ src/data/moves_info.h:530 moves_info_line_530
-	.globl gText_Rom_5E8C8F
-gText_Rom_5E8C8F: @ 0x085E8C8F
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "たたきつける{EOS}"
-	.if (. - gText_Rom_5E8C8F) > 0x7
-	.error "gText_Rom_5E8C8F may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5E8C8F) < 0x7
-	.space 0x7 - (. - gText_Rom_5E8C8F)
-	.endif
 	@ analyzed canonical ROM range 0x085E8C96-0x085E8DE3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000

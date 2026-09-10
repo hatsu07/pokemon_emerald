@@ -1,13 +1,6 @@
 	@ src/battle_debug.c:337 battle_debug_line_337 (+5 aliases)
-	.globl gText_Rom_5ECCA7
-gText_Rom_5ECCA7: @ 0x085ECCA7
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "こうげき{EOS}"
-	.if (. - gText_Rom_5ECCA7) > 0x5
-	.error "gText_Rom_5ECCA7 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5ECCA7) < 0x5
-	.space 0x5 - (. - gText_Rom_5ECCA7)
-	.endif
 	@ analyzed canonical ROM range 0x085ECCAC-0x085ECCDF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000

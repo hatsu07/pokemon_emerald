@@ -1,13 +1,6 @@
 	@ src/data/moves_info.h:1741 moves_info_line_1741
-	.globl gText_Rom_5E9012
-gText_Rom_5E9012: @ 0x085E9012
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "すいとる{EOS}"
-	.if (. - gText_Rom_5E9012) > 0x5
-	.error "gText_Rom_5E9012 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5E9012) < 0x5
-	.space 0x5 - (. - gText_Rom_5E9012)
-	.endif
 	@ analyzed canonical ROM range 0x085E9017-0x085E9044
 	@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000

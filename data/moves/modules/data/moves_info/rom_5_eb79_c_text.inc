@@ -1,13 +1,6 @@
 	@ src/data/moves_info.h:6328 moves_info_line_6328
-	.globl gText_Rom_5EB79C
-gText_Rom_5EB79C: @ 0x085EB79C
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "たくわえる{EOS}"
-	.if (. - gText_Rom_5EB79C) > 0x6
-	.error "gText_Rom_5EB79C may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5EB79C) < 0x6
-	.space 0x6 - (. - gText_Rom_5EB79C)
-	.endif
 	@ analyzed canonical ROM range 0x085EB7A2-0x085EB8F6
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
