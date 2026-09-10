@@ -5118,7 +5118,7 @@ _08031D0E:
 	.align 2, 0
 _08031D18: .4byte 0x02021C40
 _08031D1C: .4byte 0x02021C7C
-_08031D20: .4byte 0x085CCCD4
+_08031D20: .4byte gText_MainMenuPokedexCount
 _08031D24: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegamePokedex
 
