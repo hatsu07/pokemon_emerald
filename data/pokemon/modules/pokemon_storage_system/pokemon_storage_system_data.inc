@@ -1,87 +1,31 @@
 .if .L__inc_fragment_select_408eedb34782 == 1
 	@ src/pokemon_storage_system.c:8102 pokemon_storage_system_line_8102
-	.globl gText_Rom_57C9A9
-gText_Rom_57C9A9: @ 0x0857C9A9
 	.string "シティ{EOS}"
-	.if (. - gText_Rom_57C9A9) > 0x4
-	.error "gText_Rom_57C9A9 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C9A9) < 0x4
-	.space 0x4 - (. - gText_Rom_57C9A9)
-	.endif
 	@ analyzed canonical ROM range 0x0857C9AD-0x0857C9AE
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x66, 0x97
-	.globl gText_Rom_57C9AF
-gText_Rom_57C9AF: @ 0x0857C9AF
 	.string "シティ{EOS}"
-	.if (. - gText_Rom_57C9AF) > 0x4
-	.error "gText_Rom_57C9AF may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C9AF) < 0x4
-	.space 0x4 - (. - gText_Rom_57C9AF)
-	.endif
 	@ analyzed canonical ROM range 0x0857C9B3-0x0857C9B5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x6A, 0x65, 0x91
-	.globl gText_Rom_57C9B6
-gText_Rom_57C9B6: @ 0x0857C9B6
 	.string "シティ{EOS}"
-	.if (. - gText_Rom_57C9B6) > 0x4
-	.error "gText_Rom_57C9B6 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C9B6) < 0x4
-	.space 0x4 - (. - gText_Rom_57C9B6)
-	.endif
 	@ analyzed canonical ROM range 0x0857C9BA-0x0857C9C3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x5C, 0x55, 0x7E, 0x60, 0x53, 0x7E, 0xFF, 0x58, 0x61, 0x96
-	.globl gText_Rom_57C9C4
-gText_Rom_57C9C4: @ 0x0857C9C4
 	.string "シティ{EOS}"
-	.if (. - gText_Rom_57C9C4) > 0x4
-	.error "gText_Rom_57C9C4 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C9C4) < 0x4
-	.space 0x4 - (. - gText_Rom_57C9C4)
-	.endif
 	@ analyzed canonical ROM range 0x0857C9C8-0x0857C9CB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x60, 0x6F, 0x71, 0x5C
-	.globl gText_Rom_57C9CC
-gText_Rom_57C9CC: @ 0x0857C9CC
 	.string "シティ{EOS}"
-	.if (. - gText_Rom_57C9CC) > 0x4
-	.error "gText_Rom_57C9CC may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C9CC) < 0x4
-	.space 0x4 - (. - gText_Rom_57C9CC)
-	.endif
 	@ analyzed canonical ROM range 0x0857C9D0-0x0857C9D3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x5E, 0x57, 0x61, 0x58
-	.globl gText_Rom_57C9D4
-gText_Rom_57C9D4: @ 0x0857C9D4
 	.string "シティ{EOS}"
-	.if (. - gText_Rom_57C9D4) > 0x4
-	.error "gText_Rom_57C9D4 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C9D4) < 0x4
-	.space 0x4 - (. - gText_Rom_57C9D4)
-	.endif
 	@ analyzed canonical ROM range 0x0857C9D8-0x0857C9EA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x89, 0x7A, 0x7E, 0x3D, 0x1F, 0xFF, 0x5E, 0x57, 0x54, 0x52, 0x0A, 0x03, 0x3A, 0x2E, 0xFF, 0x74
 	.byte 0x6F, 0x98, 0x57
-	.globl gText_Rom_57C9EB
-gText_Rom_57C9EB: @ 0x0857C9EB
 	.string "シティ{EOS}"
-	.if (. - gText_Rom_57C9EB) > 0x4
-	.error "gText_Rom_57C9EB may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C9EB) < 0x4
-	.space 0x4 - (. - gText_Rom_57C9EB)
-	.endif
 	@ analyzed canonical ROM range 0x0857C9EF-0x0857CA9E
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xA5, 0x46, 0x2E, 0x00, 0x45, 0x03, 0x2B, 0xFF, 0xA2, 0xA1, 0x46, 0x2E, 0x00, 0x45, 0x03, 0x2B
@@ -608,15 +552,7 @@ gPokemonStorageMenuText_Simple: @ 0x085CB43A
 	.endif
 
 	@ src/pokemon_storage_system.c:8117 pokemon_storage_system_line_8117 (+1 aliases)
-	.globl gText_Rom_5CB43F
-gText_Rom_5CB43F: @ 0x085CB43F
 	.string "なにを しますか?{EOS}"
-	.if (. - gText_Rom_5CB43F) > 0xa
-	.error "gText_Rom_5CB43F may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CB43F) < 0xa
-	.space 0xa - (. - gText_Rom_5CB43F)
-	.endif
 
 	@ src/pokemon_storage_system.c:870 pokemon_storage_system_line_870
 	@ Preserve exact byte length: semantic suffix text pointer.

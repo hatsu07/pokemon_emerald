@@ -63,15 +63,7 @@ gRecordMixingData_08566DB1: @ 0x08566DB1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xC6, 0xBF, 0xC8, 0xC1, 0xCE, 0xC2
-	.globl gText_Rom_566DB7
-gText_Rom_566DB7: @ 0x08566DB7
 	.string "………{EOS}"
-	.if (. - gText_Rom_566DB7) > 0x4
-	.error "gText_Rom_566DB7 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_566DB7) < 0x4
-	.space 0x4 - (. - gText_Rom_566DB7)
-	.endif
 	.globl gText_Rom_566DBB
 gText_Rom_566DBB: @ 0x08566DBB
 	@ Decoded text from ROM range: offset=0x566DBB, size=0xA
@@ -87,15 +79,7 @@ gRecordMixingData_08566DCF: @ 0x08566DCF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xBD, 0xC2, 0xC9, 0xCC, 0xCF, 0xCD
-	.globl gText_Rom_566DD5
-gText_Rom_566DD5: @ 0x08566DD5
 	.string "………{EOS}"
-	.if (. - gText_Rom_566DD5) > 0x4
-	.error "gText_Rom_566DD5 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_566DD5) < 0x4
-	.space 0x4 - (. - gText_Rom_566DD5)
-	.endif
 	.globl gText_Rom_566DD9
 gText_Rom_566DD9: @ 0x08566DD9
 	@ Decoded text from ROM range: offset=0x566DD9, size=0xA
@@ -111,15 +95,7 @@ gRecordMixingData_08566DEC: @ 0x08566DEC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x1A, 0x2E, 0x13, 0x2E, 0xB0
-	.globl gText_Rom_566DF1
-gText_Rom_566DF1: @ 0x08566DF1
 	.string "………{EOS}"
-	.if (. - gText_Rom_566DF1) > 0x4
-	.error "gText_Rom_566DF1 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_566DF1) < 0x4
-	.space 0x4 - (. - gText_Rom_566DF1)
-	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08566DF5: record_mixing.s: Task_DrawDriverTestMenu
 	.globl gRecordMixingData_08566DF5
 gRecordMixingData_08566DF5: @ 0x08566DF5
@@ -127,13 +103,5 @@ gRecordMixingData_08566DF5: @ 0x08566DF5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x5D, 0x63, 0x7A, 0x55, 0xB0
-	.globl gText_Rom_566DFA
-gText_Rom_566DFA: @ 0x08566DFA
 	.string "………{EOS}"
-	.if (. - gText_Rom_566DFA) > 0x4
-	.error "gText_Rom_566DFA may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_566DFA) < 0x4
-	.space 0x4 - (. - gText_Rom_566DFA)
-	.endif
 	.space 0x2, 0x00
