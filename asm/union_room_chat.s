@@ -2731,7 +2731,7 @@ copy_strings_to_sav1: @ 0x0801EFEC
 	.align 2, 0
 _0801F070: .4byte 0x03005AEC
 _0801F074: .4byte 0x00003C88
-_0801F078: .4byte 0x085CC769
+_0801F078: .4byte gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769
 _0801F07C: .4byte 0x00003C9D
 _0801F080: .4byte gEasyChatWord_Pokemon_Copy_Rom_5CC76F
 _0801F084: .4byte 0x00003CB2

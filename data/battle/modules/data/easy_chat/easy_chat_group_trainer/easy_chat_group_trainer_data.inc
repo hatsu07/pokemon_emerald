@@ -265,14 +265,14 @@ gText_EasyChatGroupTrainer: @ 0x08579E71
 	.endif
 .elseif .L__inc_fragment_select_f3098f780837 == 5
 	@ src/data/easy_chat/easy_chat_group_people.h:304 easy_chat_group_people_line_304 (+1 aliases)
-	.globl gText_Rom_5C8C28
-gText_Rom_5C8C28: @ 0x085C8C28
+	.globl gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28
+gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28: @ 0x085C8C28
 	.string "ちゃん{EOS}"
-	.if (. - gText_Rom_5C8C28) > 0x4
-	.error "gText_Rom_5C8C28 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28) > 0x4
+	.error "gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C8C28) < 0x4
-	.space 0x4 - (. - gText_Rom_5C8C28)
+	.if (. - gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:22 easy_chat_group_trainer_line_22 (+1 aliases)
@@ -406,14 +406,14 @@ sScriptMenuText_PyramidMaze: @ 0x085CAFB5
 .elseif .L__inc_fragment_select_f3098f780837 == 9
 
 	@ src/data/easy_chat/easy_chat_group_greetings.h:94 easy_chat_group_greetings_line_94 (+1 aliases)
-	.globl gText_Rom_5CC769
-gText_Rom_5CC769: @ 0x085CC769
+	.globl gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769
+gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769: @ 0x085CC769
 	.string "こんにちは{EOS}"
-	.if (. - gText_Rom_5CC769) > 0x6
-	.error "gText_Rom_5CC769 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769) > 0x6
+	.error "gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC769) < 0x6
-	.space 0x6 - (. - gText_Rom_5CC769)
+	.if (. - gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769) < 0x6
+	.space 0x6 - (. - gEasyChatWordJP_Greetings_Index15_Copy_Rom_5CC769)
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
