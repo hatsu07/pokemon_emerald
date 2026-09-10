@@ -1,6 +1,4 @@
 .if .L__inc_fragment_select_04e1de15a4d1 == 1
-	.globl gMenuRecord_Rom_300A99
-gMenuRecord_Rom_300A99: @ 0x08300A99
 	.space 0x2, 0xFF
 	.globl sText_SpaceMove
 sText_SpaceMove: @ 0x08300A9B

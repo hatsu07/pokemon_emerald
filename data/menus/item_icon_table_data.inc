@@ -480,8 +480,6 @@ sPointerTable_085DF7EC:
 	.byte 0x05, 0x04
 	@ ANALYSIS: RAW_RANGE offset=0x5DF87C, size=0x2
 	.byte 0x03, 0x04
-	.globl gMenuRecord_Rom_5DF87E
-gMenuRecord_Rom_5DF87E: @ 0x085DF87E
 	.space 0x1, 0x04
 	@ ANALYSIS: RAW_RANGE offset=0x5DF87F, size=0x4
 	.byte 0x0A, 0x09, 0x0E, 0x04

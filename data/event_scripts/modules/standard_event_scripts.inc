@@ -327,8 +327,6 @@ Std_MsgboxAutoclose: @ 0x0824252E
 	.byte 0x05, 0x8A, 0x0F, 0x15, 0x05, 0x8A, 0x1E, 0x15, 0x05, 0x8A, 0x41, 0x19, 0x05, 0x8A, 0x48, 0x19
 	.byte 0x05, 0x8A, 0x49, 0x17, 0x05, 0x8A, 0x4A, 0x17, 0x05, 0x8A, 0x57, 0x03, 0x05, 0x8A, 0x58, 0x0A
 	.byte 0x05, 0x8A, 0x59, 0x04, 0x05, 0x8A, 0x52, 0x24, 0x05, 0x03
-	.globl EventScriptData_JP_08242678
-EventScriptData_JP_08242678: @ 0x08242678
 	@ Embedded ROM bytes: file offset 0x242678, size 0x279
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x08242678 size=0x279 commands=161
 	setflag 0x0056
@@ -492,8 +490,6 @@ EventScriptData_JP_08242678: @ 0x08242678
 	setflag 0x0050
 	call EventScriptData_JP_08242537
 	end
-	.globl EventScriptData_JP_0824285B
-EventScriptData_JP_0824285B:
 	.byte 0x25 @ special 0x0154; no matching SPECIAL_* constant
 	.2byte 0x0154
 	setflag 0x087F
@@ -550,8 +546,6 @@ EventScriptData_JP_082428DD:
 EventScriptData_JP_082428EB:
 	setvar 0x40D3, 0x0001
 	return
-	.globl EventScriptData_JP_082428F1
-EventScriptData_JP_082428F1: @ 0x082428F1
 	@ Embedded ROM bytes: file offset 0x2428F1, size 0xB
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0xA residual=0x1
 	call EventScriptData_JP_08242966
@@ -611,8 +605,6 @@ EventScriptData_JP_08242966:
 	setvar 0x409C, 0x0000
 	return
 	@ ANALYSIS: RESIDUAL_CFG_RECOVERY addr=0x08242978 original_size=0xB0 semantic_bytes=0xAE
-	.globl EventScriptData_JP_08242978
-EventScriptData_JP_08242978:
 	checkflag 0x00BC
 	goto_if 0x00, 0x08244178
 	checkflag 0x04F4
@@ -636,8 +628,6 @@ EventScriptData_JP_082429AC:
 EventScriptData_JP_082429B2:
 	setvar 0x4096, 0x0003
 	return
-	.globl EventScriptData_JP_082429B8
-EventScriptData_JP_082429B8:
 	lock
 	faceplayer
 	setvar 0x8004, 0x0000
@@ -948,8 +938,6 @@ Common_EventScript_FindItemBagFull:
 	end
 		@ ANALYSIS: UNREFERENCED_CLOSED_EVENT_CFG addr=0x08242DEA size=0x34 commands=18
 	@ No external consumer was found; bytecode/CFG identity is proven, runtime reachability is not claimed.
-	.globl EventScriptData_JP_08242DEA
-EventScriptData_JP_08242DEA:
 	lock
 	faceplayer
 	loadword 0x00, Text_WouldYouLikeToMixRecords
@@ -1297,8 +1285,6 @@ EventScriptData_JP_0824311B: @ 0x0824311B
 	clearflag 0x4001
 	fadedefaultbgm
 	return
-	.globl EventScriptData_JP_08243139
-EventScriptData_JP_08243139:
 	compare_var_to_value 0x4085, 0x0000
 	goto_if 0x01, 0x08244178
 	checkflag 0x0864

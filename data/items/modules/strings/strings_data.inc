@@ -479,8 +479,6 @@ gText_FirstPlacePrize: @ 0x085CCD86
 	.if (. - gText_FirstPlacePrize) < 0x19
 	.space 0x19 - (. - gText_FirstPlacePrize)
 	.endif
-	.globl gText_Rom_5CCD9F
-gText_Rom_5CCD9F: @ 0x085CCD9F
 	@ Decoded text from ROM range: offset=0x5CCD9F, size=0xC
 	.string "{SE_M_HYPER_BEAM2}は　いっぱいです…{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085CCDAB: dodrio_berry_picking.s: ShowResults

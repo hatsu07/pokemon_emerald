@@ -10,8 +10,6 @@ gText_Rom_5CA3CF: @ 0x085CA3CF
 	.if (. - gText_Rom_5CA3CF) < 0x9
 	.space 0x9 - (. - gText_Rom_5CA3CF)
 	.endif
-	.globl gPokemonRecord_Rom_5CA3D8
-gPokemonRecord_Rom_5CA3D8: @ 0x085CA3D8
 	.space 0x1, 0x15
 	.space 0x1, 0xFF
 

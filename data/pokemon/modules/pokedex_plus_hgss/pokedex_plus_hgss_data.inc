@@ -16,8 +16,6 @@ sText_Stats_EvStr1Str2_Copy_Rom_5C9771: @ 0x085C9771
 	.if (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9771) < 0x5
 	.space 0x5 - (. - sText_Stats_EvStr1Str2_Copy_Rom_5C9771)
 	.endif
-	.globl gPokedexRecord_Rom_5C9776
-gPokedexRecord_Rom_5C9776: @ 0x085C9776
 	.space 0x2, 0x00
 
 	@ src/pokedex_plus_hgss.c:146 sText_Stats_EvStr1Str2

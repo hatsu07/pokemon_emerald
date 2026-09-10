@@ -450,8 +450,6 @@ sText_CommunicatingPleaseWait:
 	.string "はなしかけています…\nしょうしょう おまちください{EOS}"
 	.space 0x2, 0x00
 
-	.globl gText_Rom_2C0B80
-gText_Rom_2C0B80: @ 0x082C0B80
 	@ Continuation of sText_AwaitingPlayersResponseAboutTrade,
 	@ which starts in the preceding generated file.
 	.string "{STR_VAR_1}からの　こうかんの\nへんじを　まっています…{EOS}"

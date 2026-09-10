@@ -108,8 +108,6 @@ sText_UsedVar2WildRepelled: @ 0x085C9699
 	.if (. - sText_UsedVar2WildRepelled) < 0x24
 	.space 0x24 - (. - sText_UsedVar2WildRepelled)
 	.endif
-	.globl gText_Rom_5C96BD
-gText_Rom_5C96BD: @ 0x085C96BD
 	@ Decoded text from ROM range: offset=0x5C96BD, size=0x11
 	.string "ボックスが　いっぱい　です！{PAUSE_UNTIL_PRESS}{EOS}"
 

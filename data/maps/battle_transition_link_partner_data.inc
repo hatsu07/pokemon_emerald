@@ -552,8 +552,6 @@ gBattleTransitionMugshotSpriteOffsetValues: @ 0x085A86BE
 	.4byte MugshotTrainerPic_Pause
 	.4byte MugshotTrainerPic_SlideOffscreen
 	.4byte MugshotTrainerPic_Pause
-	.globl gText_Rom_5A86F0
-gText_Rom_5A86F0: @ 0x085A86F0
 	@ Decoded text from ROM range: offset=0x5A86F0, size=0x4
 	.string "し　ä{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085A86F4: battle_transition.s: MugshotTrainerPic_Init

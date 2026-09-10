@@ -1197,8 +1197,6 @@ sText_ExclamationMark: @ 0x085AB03C
 	.if (. - sText_ExclamationMark) != 0x8
 	.error "sText_ExclamationMark must retain its original byte length"
 	.endif
-	.globl gText_Rom_5AB044
-gText_Rom_5AB044: @ 0x085AB044
 	@ Decoded text from ROM range: offset=0x5AB044, size=0x4
 	.string "した！{EOS}"
 
@@ -1663,8 +1661,6 @@ gText_Mind: @ 0x085ABDA3
 	.if (. - gText_Mind) < 0x4
 	.space 0x4 - (. - gText_Mind)
 	.endif
-	.globl gText_Rom_5ABDA7
-gText_Rom_5ABDA7: @ 0x085ABDA7
 	@ Decoded text from ROM range: offset=0x5ABDA7, size=0x3
 	.string "わざ{EOS}"
 

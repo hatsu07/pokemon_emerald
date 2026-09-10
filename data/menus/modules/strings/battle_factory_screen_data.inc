@@ -41,8 +41,6 @@ gText_TheseThreePkmnOkay: @ 0x085DBBF6
 	.if (. - gText_TheseThreePkmnOkay) < 0x14
 	.space 0x14 - (. - gText_TheseThreePkmnOkay)
 	.endif
-	.globl gText_Rom_5DBC0A
-gText_Rom_5DBC0A: @ 0x085DBC0A
 	@ Decoded text from ROM range: offset=0x5DBC0A, size=0x3
 	.string "はい{EOS}"
 

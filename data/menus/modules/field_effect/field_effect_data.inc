@@ -602,10 +602,8 @@ gFieldEffectData_0853706C: @ 0x0853706C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: LZ77_STREAM compressed_payload_size=0x4 decompressed_size=0x80C
 	.byte 0x10, 0x0C, 0x08, 0x00
-	.globl gMenuRecord_Rom_537070
 .global sPokeballGlowBlues
 sPokeballGlowBlues:
-gMenuRecord_Rom_537070: @ 0x08537070
 	.space 0x4, 0x00
 .global sFallWarpFieldEffectFuncs
 sFallWarpFieldEffectFuncs:

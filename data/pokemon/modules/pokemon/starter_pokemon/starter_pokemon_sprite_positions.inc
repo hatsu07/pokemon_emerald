@@ -47,8 +47,6 @@ sRleBlock_0858F0C0:
 	.4byte gText_ContestPainting_TitleToughnessMightyHyperPokemon
 	@ ANALYSIS: RAW_RANGE offset=0x58F640, size=0x8
 	.byte 0x00, 0x30, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x00
-	.globl gStarterPokemonRecord_Rom_58F648
-gStarterPokemonRecord_Rom_58F648: @ 0x0858F648
 	.space 0x4, 0x00
 	.4byte BattleAICmd_if_random_less_than
 	.4byte BattleAICmd_if_random_greater_than

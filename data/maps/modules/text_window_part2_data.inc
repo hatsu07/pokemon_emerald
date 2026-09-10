@@ -162,6 +162,4 @@ gTextWindowData_084E8860: @ 0x084E8860
 	.4byte gTextWindowFramePalette_18
 	.4byte gTextWindowFrameTiles_19
 	.4byte gTextWindowFramePalette_19
-	.globl gMapRecord_Rom_4E8900
-gMapRecord_Rom_4E8900: @ 0x084E8900
 	.space 0x4, 0x00

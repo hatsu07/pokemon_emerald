@@ -4,8 +4,6 @@
 gSpindaSpotGraphics: @ 0x082EEC78
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 16, 7 @ spot 0: x, y
-	.globl gPokemonBinaryAsset_Rom_2EEC7A
-gPokemonBinaryAsset_Rom_2EEC7A:
 	.incbin "build/graphics/pokemon/spinda/spots/spot_0.1bpp"
 	@ spot 0 padding follows; spot 1 coordinates are the next two bytes
 	.2byte 0x0000

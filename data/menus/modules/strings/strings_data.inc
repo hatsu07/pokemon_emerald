@@ -950,8 +950,6 @@ gText_QuitSwapping: @ 0x085DC0FB
 	.space 0x11 - (. - gText_QuitSwapping)
 	.endif
 .elseif .L__inc_fragment_select_b2cc841df96b == 12
-	.globl gText_Rom_5DC10C
-gText_Rom_5DC10C: @ 0x085DC10C
 	@ Decoded text from ROM range: offset=0x5DC10C, size=0x3
 	.string "はい{EOS}"
 
