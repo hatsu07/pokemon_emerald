@@ -50,7 +50,7 @@ _08045C90: .4byte 0x02023D28
 _08045C94: .4byte 0x02023EAF
 _08045C98: .4byte 0x02023F24
 _08045C9C: .4byte 0x02023EB8
-_08045CA0: .4byte 0x08286FD6
+_08045CA0: .4byte BattleScript_MoveEnd
 _08045CA4:
 	bl AtkCanceller_UnableToUseMove
 	lsls r0, r0, #0x18
@@ -6490,7 +6490,7 @@ _08049032:
 _0804904C: .4byte 0x02023FD6
 _08049050: .4byte 0x02024118
 _08049054: .4byte 0x02023EB8
-_08049058: .4byte 0x0828725C
+_08049058: .4byte BattleScript_StatUp
 .LSetMoveEffect_Case15_16_17_18_19_20_21:
 	movs r0, #0x70
 	rsbs r0, r0, #0
@@ -6524,7 +6524,7 @@ _0804907C:
 _08049098: .4byte 0x02023FD6
 _0804909C: .4byte 0x02024118
 _080490A0: .4byte 0x02023EB8
-_080490A4: .4byte 0x082872ED
+_080490A4: .4byte BattleScript_StatDown
 .LSetMoveEffect_Case32_33_34_35_36_37_38:
 	ldr r4, _080490E0
 	ldrb r1, [r4, #3]
@@ -6557,7 +6557,7 @@ _080490C6:
 _080490E0: .4byte 0x02023FD6
 _080490E4: .4byte 0x02024118
 _080490E8: .4byte 0x02023EB8
-_080490EC: .4byte 0x0828725C
+_080490EC: .4byte BattleScript_StatUp
 .LSetMoveEffect_Case39_40_41_42_43_44_45:
 	movs r0, #0x60
 	rsbs r0, r0, #0
@@ -6591,7 +6591,7 @@ _08049110:
 _0804912C: .4byte 0x02023FD6
 _08049130: .4byte 0x02024118
 _08049134: .4byte 0x02023EB8
-_08049138: .4byte 0x082872ED
+_08049138: .4byte BattleScript_StatDown
 .LSetMoveEffect_Case22:
 	mov r0, sb
 	ldrb r1, [r0]
@@ -21385,7 +21385,7 @@ _08050778:
 	.align 2, 0
 _0805077C: .4byte 0x02023E8E
 _08050780: .4byte 0x02023EB8
-_08050784: .4byte 0x082884A4
+_08050784: .4byte BattleScript_ButItFailed
 _08050788:
 	ldr r2, _080507D0
 	ldr r1, _080507D4
@@ -27176,7 +27176,7 @@ atkB3_rolloutdamagecalculation: @ 0x08053524
 _08053548: .4byte 0x02023F20
 _0805354C: .4byte 0x02023EAF
 _08053550: .4byte 0x02023EB8
-_08053554: .4byte 0x08286FE8
+_08053554: .4byte BattleScript_MoveMissedPause
 _08053558:
 	ldr r2, _0805367C
 	ldr r1, _08053680
@@ -27424,7 +27424,7 @@ _08053730: .4byte 0x02023F20
 _08053734: .4byte 0x02023F60
 _08053738: .4byte 0x02023EAF
 _0805373C: .4byte 0x02023EB8
-_08053740: .4byte 0x08286FE8
+_08053740: .4byte BattleScript_MoveMissedPause
 _08053744:
 	ldr r5, _080537A4
 	ldr r4, _080537A8
@@ -27610,7 +27610,7 @@ _080538A8: .4byte 0x02023E94
 _080538AC: .4byte 0x02023D28
 _080538B0: .4byte 0x02023EB0
 _080538B4: .4byte 0x02023EB8
-_080538B8: .4byte 0x08286FB8
+_080538B8: .4byte BattleScript_HitFromCritCalc
 _080538BC:
 	ldr r2, _080538D8
 	ldr r0, _080538DC
@@ -27629,7 +27629,7 @@ _080538BC:
 _080538D8: .4byte 0x02023D28
 _080538DC: .4byte 0x02023EB0
 _080538E0: .4byte 0x02023EB8
-_080538E4: .4byte 0x08288483
+_080538E4: .4byte BattleScript_AlreadyAtFullHp
 _080538E8:
 	ldr r2, _08053900
 	ldrb r1, [r2]
@@ -27646,7 +27646,7 @@ _080538F6:
 	.align 2, 0
 _08053900: .4byte 0x02023F20
 _08053904: .4byte 0x02023EB8
-_08053908: .4byte 0x08288469
+_08053908: .4byte BattleScript_PresentHealTarget
 	thumb_func_end atkB7_presentdamagecalculation
 
 	thumb_func_start atkB8_setsafeguard
@@ -32508,7 +32508,7 @@ _08055F58: .4byte 0x02023EAF
 _08055F5C: .4byte 0x02023EB0
 _08055F60: .4byte 0x02022C90
 _08055F64: .4byte 0x02023EB8
-_08055F68: .4byte 0x0828A38A
+_08055F68: .4byte BattleScript_TrainerBallBlock
 _08055F6C:
 	movs r0, #0x80
 	lsls r0, r0, #2
@@ -32525,7 +32525,7 @@ _08055F6C:
 	b _080562A4
 	.align 2, 0
 _08055F8C: .4byte 0x02023EB8
-_08055F90: .4byte 0x0828A352
+_08055F90: .4byte BattleScript_WallyBallThrow
 _08055F94:
 	ldr r0, _08055FB8
 	ldrh r0, [r0]
@@ -32791,7 +32791,7 @@ _08056174:
 _080561B8: .4byte 0x03005A70
 _080561BC: .4byte 0x02023D08
 _080561C0: .4byte 0x02023EB8
-_080561C4: .4byte 0x0828A30C
+_080561C4: .4byte BattleScript_SuccessBallThrow
 _080561C8: .4byte 0x02023D12
 _080561CC: .4byte 0x02023EB0
 _080561D0: .4byte 0x020243E8
@@ -32872,7 +32872,7 @@ _08056266:
 _08056270: .4byte 0x02023EAC
 _08056274: .4byte 0x02023D08
 _08056278: .4byte 0x02023EB8
-_0805627C: .4byte 0x0828A30C
+_0805627C: .4byte BattleScript_SuccessBallThrow
 _08056280: .4byte 0x02023D12
 _08056284: .4byte 0x02023EB0
 _08056288: .4byte 0x020243E8
@@ -32898,7 +32898,7 @@ _080562A6:
 	.align 2, 0
 _080562AC: .4byte 0x02023FD6
 _080562B0: .4byte 0x02023EB8
-_080562B4: .4byte 0x0828A35C
+_080562B4: .4byte BattleScript_ShakeBallThrow
 	thumb_func_end atkEF_handleballthrow
 
 	thumb_func_start atkF0_givecaughtmon

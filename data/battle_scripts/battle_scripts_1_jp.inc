@@ -227,6 +227,8 @@ BattleScript_EFFECT_HIT: @ 0x08286F88
 	bs_accuracycheck 0x08286FE6, 0x0000
 	bs_attackstring
 	bs_ppreduce
+    .globl BattleScript_HitFromCritCalc
+BattleScript_HitFromCritCalc:
 	bs_critcalc
 	bs_damagecalc
 	bs_typecalc
@@ -244,46 +246,50 @@ BattleScript_EFFECT_HIT: @ 0x08286F88
 	bs_waitmessage 0x0040
 	bs_seteffectwithchance
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
+    .globl BattleScript_MoveEnd
+BattleScript_MoveEnd:
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x00, 0x00
 	bs_end
 	bs_orbyte 0x02023F20, 0x01
 	bs_attackstring
 	bs_ppreduce
+    .globl BattleScript_MoveMissedPause
+BattleScript_MoveMissedPause:
 	bs_pause 0x0020
 	bs_effectivenesssound
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SLEEP: @ 0x08286FF5
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_jumpifstatus 0x00, 0x00000007, 0x08287038
 	bs_jumpifcantmakeasleep 0x08287057
-	bs_jumpifstatus 0x00, 0x000000FF, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_jumpifstatus 0x00, 0x000000FF, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02023FD9, 0x01
 	bs_seteffectprimary
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_various 0x01, 0x17
 	bs_pause 0x0020
 	bs_printstring 0x0025
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x0027
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printfromtable 0x085ABA02
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_POISON_HIT: @ 0x08287067
 	bs_setbyte 0x02023FD9, 0x02
@@ -323,7 +329,7 @@ BattleScript_EFFECT_ABSORB: @ 0x08287072
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_BURN_HIT: @ 0x082870E0
 	bs_setbyte 0x02023FD9, 0x03
@@ -418,7 +424,7 @@ BattleScript_EFFECT_DREAM_EATER: @ 0x08287181
 	bs_printstring 0x003C
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_MIRROR_MOVE: @ 0x082871EA
 	bs_attackcanceler
@@ -429,7 +435,7 @@ BattleScript_EFFECT_MIRROR_MOVE: @ 0x082871EA
 	bs_orbyte 0x02023F20, 0x20
 	bs_printstring 0x00E7
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_ATTACK_UP: @ 0x08287202
 	bs_setbyte 0x02024132, 0x11
@@ -458,7 +464,9 @@ BattleScript_EFFECT_EVASION_UP: @ 0x08287223
 	bs_playanimation 0x01, 0x01, 0x02024128
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
+    .globl BattleScript_StatUp
+BattleScript_StatUp:
 	bs_playanimation 0x02, 0x01, 0x02024128
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
@@ -498,7 +506,9 @@ BattleScript_EFFECT_EVASION_DOWN: @ 0x08287298
 	bs_playanimation 0x00, 0x01, 0x02024128
 	bs_printfromtable 0x085ABA14
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
+    .globl BattleScript_StatDown
+BattleScript_StatDown:
 	bs_playanimation 0x02, 0x01, 0x02024128
 	bs_printfromtable 0x085ABA14
 	bs_waitmessage 0x0040
@@ -513,7 +523,7 @@ BattleScript_EFFECT_HAZE: @ 0x082872FD
 	bs_normalisebuffs
 	bs_printstring 0x00F9
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_BIDE: @ 0x0828730E
 	bs_attackcanceler
@@ -523,7 +533,7 @@ BattleScript_EFFECT_BIDE: @ 0x0828730E
 	bs_waitanimation
 	bs_orword 0x02023F24, 0x08000000
 	bs_setbide
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RAMPAGE: @ 0x08287322
 	bs_attackcanceler
@@ -532,7 +542,7 @@ BattleScript_EFFECT_RAMPAGE: @ 0x08287322
 	bs_jumpifstatus2 0x01, 0x00001000, 0x08287336
 	bs_ppreduce
 	bs_confuseifrepeatingattackends
-	bs_goto 0x08286FB8
+	bs_goto BattleScript_HitFromCritCalc
 
 BattleScript_EFFECT_ROAR: @ 0x0828733C
 	bs_attackcanceler
@@ -540,10 +550,10 @@ BattleScript_EFFECT_ROAR: @ 0x0828733C
 	bs_ppreduce
 	bs_jumpifability 0x00, 0x15, 0x08289B41
 	bs_jumpifstatus3condition 0x00, 0x00000400, 0x00, 0x08289691
-	bs_accuracycheck 0x082884A4, 0xFFFF
-	bs_accuracycheck 0x08286FE8, 0x0000
-	bs_jumpifword 0x04, 0x02022C90, 0x00040000, 0x082884A4
-	bs_forcerandomswitch 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
+	bs_accuracycheck BattleScript_MoveMissedPause, 0x0000
+	bs_jumpifword 0x04, 0x02022C90, 0x00040000, BattleScript_ButItFailed
+	bs_forcerandomswitch BattleScript_ButItFailed
 
 BattleScript_EFFECT_MULTI_HIT: @ 0x08287372
 	bs_attackcanceler
@@ -600,12 +610,12 @@ BattleScript_EFFECT_CONVERSION: @ 0x08287436
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_tryconversiontypechange 0x082884A4
+	bs_tryconversiontypechange BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0049
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FLINCH_HIT: @ 0x0828744B
 	bs_setbyte 0x02023FD9, 0x08
@@ -615,7 +625,7 @@ BattleScript_EFFECT_RESTORE_HP: @ 0x08287456
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_tryhealhalfhealth 0x08288483, 0x01
+	bs_tryhealhalfhealth BattleScript_AlreadyAtFullHp, 0x01
 	bs_attackanimation
 	bs_waitanimation
 	bs_orword 0x02023F24, 0x00000100
@@ -623,20 +633,20 @@ BattleScript_EFFECT_RESTORE_HP: @ 0x08287456
 	bs_datahpupdate 0x01
 	bs_printstring 0x004B
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_TOXIC: @ 0x08287479
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
 	bs_jumpifability 0x00, 0x11, 0x082874EB
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_jumpifstatus 0x00, 0x00000008, 0x082874DA
 	bs_jumpifstatus 0x00, 0x00000080, 0x082874DA
-	bs_jumpifstatus 0x00, 0x000000FF, 0x082884A4
+	bs_jumpifstatus 0x00, 0x000000FF, BattleScript_ButItFailed
 	bs_jumpiftype 0x00, 0x03, 0x082884B6
 	bs_jumpiftype 0x00, 0x08, 0x082884B6
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_attackanimation
 	bs_waitanimation
@@ -644,16 +654,16 @@ BattleScript_EFFECT_TOXIC: @ 0x08287479
 	bs_seteffectprimary
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_various 0x01, 0x17
 	bs_pause 0x0040
 	bs_printstring 0x002B
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_copyarray 0x02023EB2, 0x02023EB0, 0x01
 	bs_setbyte 0x02023FDB, 0x00
 	bs_call 0x08289B71
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_PAY_DAY: @ 0x08287505
 	bs_setbyte 0x02023FD9, 0x0B
@@ -676,28 +686,28 @@ BattleScript_EFFECT_REST: @ 0x08287524
 	bs_ppreduce
 	bs_jumpifstatus 0x01, 0x00000007, 0x0828755E
 	bs_jumpifcantmakeasleep 0x0828754E
-	bs_trysetrest 0x08288483
+	bs_trysetrest BattleScript_AlreadyAtFullHp
 	bs_pause 0x0020
 	bs_printfromtable 0x085AB9EE
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
 	bs_waitstate
-	bs_goto 0x08288469
+	bs_goto BattleScript_PresentHealTarget
 	bs_pause 0x0040
 	bs_printfromtable 0x085ABA02
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_various 0x01, 0x17
 	bs_pause 0x0020
 	bs_printstring 0x0026
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_OHKO: @ 0x0828756F
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0xFFFF
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
 	bs_typecalc
 	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x08286FBC
 	bs_tryKO 0x08287590
@@ -706,14 +716,14 @@ BattleScript_EFFECT_OHKO: @ 0x0828756F
 	bs_pause 0x0040
 	bs_printfromtable 0x085ABA60
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RAZOR_WIND: @ 0x082875A0
 	bs_jumpifstatus2 0x01, 0x00001000, 0x082875C8
 	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x00
 	bs_call 0x082875F7
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_attackcanceler
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_setbyte 0x02024130, 0x01
@@ -786,7 +796,7 @@ BattleScript_EFFECT_RECOIL_IF_MISS: @ 0x082876B0
 	bs_pause 0x0040
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_jumpifbyte 0x04, 0x02023F20, 0x08, 0x08286FD6
+	bs_jumpifbyte 0x04, 0x02023F20, 0x08, BattleScript_MoveEnd
 	bs_printstring 0x0060
 	bs_waitmessage 0x0040
 	bs_damagecalc
@@ -799,7 +809,7 @@ BattleScript_EFFECT_RECOIL_IF_MISS: @ 0x082876B0
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_orbyte 0x02023F20, 0x01
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_MIST: @ 0x08287701
 	bs_attackcanceler
@@ -810,19 +820,19 @@ BattleScript_EFFECT_MIST: @ 0x08287701
 	bs_waitanimation
 	bs_printfromtable 0x085ABA38
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FOCUS_ENERGY: @ 0x08287714
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x01, 0x00100000, 0x082884A4
+	bs_jumpifstatus2 0x01, 0x00100000, BattleScript_ButItFailed
 	bs_setfocusenergy
 	bs_attackanimation
 	bs_waitanimation
 	bs_printfromtable 0x085ABA3C
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RECOIL: @ 0x08287731
 	bs_setbyte 0x02023FD9, 0xCE
@@ -835,9 +845,9 @@ BattleScript_EFFECT_CONFUSE: @ 0x0828774A
 	bs_attackstring
 	bs_ppreduce
 	bs_jumpifability 0x00, 0x14, 0x08289B99
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_jumpifstatus2 0x00, 0x00000007, 0x08287789
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_attackanimation
 	bs_waitanimation
@@ -845,12 +855,12 @@ BattleScript_EFFECT_CONFUSE: @ 0x0828774A
 	bs_seteffectprimary
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_various 0x01, 0x17
 	bs_pause 0x0020
 	bs_printstring 0x0044
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_ATTACK_UP_2: @ 0x0828779A
 	bs_setbyte 0x02024132, 0x21
@@ -881,7 +891,7 @@ BattleScript_EFFECT_TRANSFORM: @ 0x082877D1
 	bs_waitanimation
 	bs_printfromtable 0x085ABA40
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_ATTACK_DOWN_2: @ 0x082877E4
 	bs_setbyte 0x02024132, 0xA1
@@ -908,20 +918,20 @@ BattleScript_EFFECT_REFLECT: @ 0x08287810
 	bs_waitanimation
 	bs_printfromtable 0x085AB9D8
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_POISON: @ 0x08287823
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
 	bs_jumpifability 0x00, 0x11, 0x082874EB
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_jumpifstatus 0x00, 0x00000008, 0x082874DA
 	bs_jumpifstatus 0x00, 0x00000080, 0x082874DA
 	bs_jumpiftype 0x00, 0x03, 0x082884B6
 	bs_jumpiftype 0x00, 0x08, 0x082884B6
-	bs_jumpifstatus 0x00, 0x000000FF, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_jumpifstatus 0x00, 0x000000FF, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_attackanimation
 	bs_waitanimation
@@ -929,19 +939,19 @@ BattleScript_EFFECT_POISON: @ 0x08287823
 	bs_seteffectprimary
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_PARALYZE: @ 0x08287884
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
 	bs_jumpifability 0x00, 0x07, 0x082878EA
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_typecalc
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x082884A4
+	bs_jumpifbyte 0x04, 0x02023F20, 0x29, BattleScript_ButItFailed
 	bs_jumpifstatus 0x00, 0x00000040, 0x082878D9
-	bs_jumpifstatus 0x00, 0x000000FF, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_jumpifstatus 0x00, 0x000000FF, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_attackanimation
 	bs_waitanimation
@@ -949,16 +959,16 @@ BattleScript_EFFECT_PARALYZE: @ 0x08287884
 	bs_seteffectprimary
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_various 0x01, 0x17
 	bs_pause 0x0020
 	bs_printstring 0x003A
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_copyarray 0x02023EB2, 0x02023EB0, 0x01
 	bs_setbyte 0x02023FDB, 0x00
 	bs_call 0x08289B65
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_ATTACK_DOWN_HIT: @ 0x08287904
 	bs_setbyte 0x02023FD9, 0x16
@@ -989,7 +999,7 @@ BattleScript_EFFECT_SKY_ATTACK: @ 0x08287946
 	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x03
 	bs_call 0x082875F7
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_CONFUSE_HIT: @ 0x0828796E
 	bs_setbyte 0x02023FD9, 0x07
@@ -1021,21 +1031,23 @@ BattleScript_EFFECT_SUBSTITUTE: @ 0x08287991
 	bs_datahpupdate 0x01
 	bs_printfromtable 0x085ABA44
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_various 0x01, 0x17
 	bs_pause 0x0020
 	bs_printstring 0x007F
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RECHARGE: @ 0x082879D7
 	bs_attackcanceler
 	bs_accuracycheck 0x08286FE6, 0x0000
 	bs_setbyte 0x02023FD9, 0xDD
 	bs_goto 0x08286FB6
+    .globl BattleScript_MoveUsedMustRecharge
+BattleScript_MoveUsedMustRecharge:
 	bs_printstring 0x0082
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RAGE: @ 0x082879F5
 	bs_attackcanceler
@@ -1052,14 +1064,14 @@ BattleScript_EFFECT_MIMIC: @ 0x08287A1C
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0xFFFF
-	bs_mimicattackcopy 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
+	bs_mimicattackcopy BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0016
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_METRONOME: @ 0x08287A42
 	bs_attackcanceler
@@ -1076,14 +1088,14 @@ BattleScript_EFFECT_LEECH_SEED: @ 0x08287A56
 	bs_attackstring
 	bs_pause 0x0020
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_accuracycheck 0x08287A6D, 0x0000
 	bs_setseeded
 	bs_attackanimation
 	bs_waitanimation
 	bs_printfromtable 0x085AB9E4
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SPLASH: @ 0x08287A7D
 	bs_attackcanceler
@@ -1094,19 +1106,19 @@ BattleScript_EFFECT_SPLASH: @ 0x08287A7D
 	bs_incrementgamestat 0x1A
 	bs_printstring 0x00E4
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_DISABLE: @ 0x08287A8F
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0x0000
-	bs_disablelastusedattack 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
+	bs_disablelastusedattack BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0084
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_LEVEL_DAMAGE: @ 0x08287AAB
 	bs_attackcanceler
@@ -1145,19 +1157,19 @@ BattleScript_EFFECT_ENCORE: @ 0x08287AF1
 	bs_accuracycheck 0x08286FE6, 0x0000
 	bs_attackstring
 	bs_ppreduce
-	bs_trysetencore 0x082884A4
+	bs_trysetencore BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0087
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_PAIN_SPLIT: @ 0x08287B0D
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0xFFFF
-	bs_painsplitdmgcalc 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
+	bs_painsplitdmgcalc BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_orword 0x02023F24, 0x00000100
@@ -1168,66 +1180,66 @@ BattleScript_EFFECT_PAIN_SPLIT: @ 0x08287B0D
 	bs_datahpupdate 0x00
 	bs_printstring 0x00FC
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SNORE: @ 0x08287B44
 	bs_attackcanceler
 	bs_jumpifstatus 0x01, 0x00000007, 0x08287B56
 	bs_attackstring
 	bs_ppreduce
-	bs_goto 0x082884A4
+	bs_goto BattleScript_ButItFailed
 	bs_jumpifhalfword 0x00, 0x02023E90, 0x00D6, 0x08287B6A
 	bs_printstring 0x006B
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x08286FE8, 0x0000
+	bs_accuracycheck BattleScript_MoveMissedPause, 0x0000
 	bs_setbyte 0x02023FD9, 0x08
-	bs_goto 0x08286FB8
+	bs_goto BattleScript_HitFromCritCalc
 
 BattleScript_EFFECT_CONVERSION_2: @ 0x08287B7E
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_settypetorandomresistance 0x082884A4
+	bs_settypetorandomresistance BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0049
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_LOCK_ON: @ 0x08287B93
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_setalwayshitflag
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0089
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SKETCH: @ 0x08287BB5
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
-	bs_copymovepermanently 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
+	bs_copymovepermanently BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x008A
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SLEEP_TALK: @ 0x08287BD4
 	bs_attackcanceler
 	bs_jumpifstatus 0x01, 0x00000007, 0x08287BE6
 	bs_attackstring
 	bs_ppreduce
-	bs_goto 0x082884A4
+	bs_goto BattleScript_ButItFailed
 	bs_printstring 0x006B
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
@@ -1236,7 +1248,7 @@ BattleScript_EFFECT_SLEEP_TALK: @ 0x08287BD4
 	bs_orword 0x02023F24, 0x00000800
 	bs_trychoosesleeptalkmove 0x08287C06
 	bs_pause 0x0040
-	bs_goto 0x082884A4
+	bs_goto BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02024130, 0x00
@@ -1252,7 +1264,7 @@ BattleScript_EFFECT_DESTINY_BOND: @ 0x08287C16
 	bs_waitanimation
 	bs_printstring 0x008B
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FLAIL: @ 0x08287C27
 	bs_remaininghptopower
@@ -1262,13 +1274,13 @@ BattleScript_EFFECT_SPITE: @ 0x08287C2D
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0x0000
-	bs_tryspiteppreduce 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
+	bs_tryspiteppreduce BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x008D
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_HEAL_BELL: @ 0x08287C49
 	bs_attackcanceler
@@ -1289,7 +1301,7 @@ BattleScript_EFFECT_HEAL_BELL: @ 0x08287C49
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x04
 	bs_waitstate
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_TRIPLE_KICK: @ 0x08287C8E
 	bs_attackcanceler
@@ -1353,32 +1365,32 @@ BattleScript_EFFECT_MEAN_LOOK: @ 0x08287D7C
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0xFFFE
-	bs_jumpifstatus2 0x00, 0x04000000, 0x082884A4
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFE
+	bs_jumpifstatus2 0x00, 0x04000000, BattleScript_ButItFailed
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02023FD9, 0x20
 	bs_seteffectprimary
 	bs_printstring 0x008F
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_NIGHTMARE: @ 0x08287DAE
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
-	bs_jumpifstatus2 0x00, 0x08000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
+	bs_jumpifstatus2 0x00, 0x08000000, BattleScript_ButItFailed
 	bs_jumpifstatus 0x00, 0x00000007, 0x08287DD4
-	bs_goto 0x082884A4
+	bs_goto BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02023FD9, 0x21
 	bs_seteffectprimary
 	bs_printstring 0x0090
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_MINIMIZE: @ 0x08287DE8
 	bs_attackcanceler
@@ -1393,7 +1405,7 @@ BattleScript_EFFECT_CURSE: @ 0x08287DF5
 	bs_ppreduce
 	bs_jumpifstat 0x01, 0x02, 0x03, 0x00, 0x08287E1A
 	bs_jumpifstat 0x01, 0x01, 0x01, 0x0C, 0x08287E1A
-	bs_jumpifstat 0x01, 0x00, 0x02, 0x0C, 0x082884A4
+	bs_jumpifstat 0x01, 0x00, 0x02, 0x0C, BattleScript_ButItFailed
 	bs_copyarray 0x02023EB0, 0x02023EAF, 0x01
 	bs_setbyte 0x02024130, 0x01
 	bs_attackanimation
@@ -1410,15 +1422,15 @@ BattleScript_EFFECT_CURSE: @ 0x08287DF5
 	bs_statbuffchange 0x41, 0x08287E68
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_jumpifarraynotequal 0x02023EAF, 0x02023EB0, 0x01, 0x08287E7E
 	bs_various 0x01, 0x03
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0xFFFF
-	bs_cursetarget 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
+	bs_cursetarget BattleScript_ButItFailed
 	bs_orword 0x02023F24, 0x00000100
 	bs_setbyte 0x02024130, 0x00
 	bs_attackanimation
@@ -1428,7 +1440,7 @@ BattleScript_EFFECT_CURSE: @ 0x08287DF5
 	bs_printstring 0x0092
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_PROTECT: @ 0x08287EBE
 	bs_attackcanceler
@@ -1439,7 +1451,7 @@ BattleScript_EFFECT_PROTECT: @ 0x08287EBE
 	bs_waitanimation
 	bs_printfromtable 0x085AB9D2
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SPIKES: @ 0x08287ED1
 	bs_attackcanceler
@@ -1450,7 +1462,7 @@ BattleScript_EFFECT_SPIKES: @ 0x08287ED1
 	bs_waitanimation
 	bs_printstring 0x0094
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FORESIGHT: @ 0x08287EE6
 	bs_attackcanceler
@@ -1462,13 +1474,13 @@ BattleScript_EFFECT_FORESIGHT: @ 0x08287EE6
 	bs_waitanimation
 	bs_printstring 0x0096
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_PERISH_SONG: @ 0x08287EFE
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_trysetperishsong 0x082884A4
+	bs_trysetperishsong BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00FE
@@ -1477,7 +1489,7 @@ BattleScript_EFFECT_PERISH_SONG: @ 0x08287EFE
 	bs_jumpifability 0x0A, 0x2B, 0x08287F34
 	bs_addbyte 0x0202412F, 0x01
 	bs_jumpifarraynotequal 0x0202412F, 0x02023D10, 0x01, 0x08287F14
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x015E
 	bs_waitmessage 0x0040
 	bs_goto 0x08287F1B
@@ -1497,7 +1509,7 @@ BattleScript_EFFECT_ROLLOUT: @ 0x08287F48
 	bs_accuracycheck 0x08287F5C, 0x0000
 	bs_typecalc2
 	bs_rolloutdamagecalculation
-	bs_goto 0x08286FB8
+	bs_goto BattleScript_HitFromCritCalc
 
 BattleScript_EFFECT_SWAGGER: @ 0x08287F63
 	bs_attackcanceler
@@ -1505,7 +1517,7 @@ BattleScript_EFFECT_SWAGGER: @ 0x08287F63
 	bs_accuracycheck 0x08286FE6, 0x0000
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifconfusedandstatmaxed 0x01, 0x082884A4
+	bs_jumpifconfusedandstatmaxed 0x01, BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02024132, 0x21
@@ -1519,7 +1531,7 @@ BattleScript_EFFECT_SWAGGER: @ 0x08287F63
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_setbyte 0x02023FD9, 0x07
 	bs_seteffectprimary
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FURY_CUTTER: @ 0x08287FC1
 	bs_attackcanceler
@@ -1538,13 +1550,13 @@ BattleScript_EFFECT_ATTRACT: @ 0x08287FE0
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0x0000
-	bs_tryinfatuating 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
+	bs_tryinfatuating BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0045
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RETURN: @ 0x08287FFC
 	bs_attackcanceler
@@ -1586,11 +1598,11 @@ BattleScript_EFFECT_BATON_PASS: @ 0x0828803D
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifword 0x04, 0x02022C90, 0x00040000, 0x082884A4
-	bs_jumpifcantswitch 0x81, 0x082884A4
+	bs_jumpifword 0x04, 0x02022C90, 0x00040000, BattleScript_ButItFailed
+	bs_jumpifcantswitch 0x81, BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
-	bs_openpartyscreen 0x01, 0x082884A4
+	bs_openpartyscreen 0x01, BattleScript_ButItFailed
 	bs_switchoutabilities 0x01
 	bs_waitstate
 	bs_switchhandleorder 0x01, 0x02
@@ -1602,7 +1614,7 @@ BattleScript_EFFECT_BATON_PASS: @ 0x0828803D
 	bs_switchinanim 0x01, 0x01
 	bs_waitstate
 	bs_switchineffects 0x01
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RAPID_SPIN: @ 0x08288078
 	bs_setbyte 0x02023FD9, 0xE3
@@ -1626,8 +1638,8 @@ BattleScript_EFFECT_MORNING_SUN: @ 0x082880B2
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_recoverbasedonsunlight 0x08288483
-	bs_goto 0x08288469
+	bs_recoverbasedonsunlight BattleScript_AlreadyAtFullHp
+	bs_goto BattleScript_PresentHealTarget
 
 BattleScript_EFFECT_HIDDEN_POWER: @ 0x082880BF
 	bs_hiddenpowercalc
@@ -1643,7 +1655,7 @@ BattleScript_EFFECT_RAIN_DANCE: @ 0x082880C5
 	bs_printfromtable 0x085AB9B4
 	bs_waitmessage 0x0040
 	bs_call 0x08289A15
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SUNNY_DAY: @ 0x082880DD
 	bs_attackcanceler
@@ -1668,7 +1680,7 @@ BattleScript_EFFECT_BELLY_DRUM: @ 0x08288107
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_maxattackhalvehp 0x082884A4
+	bs_maxattackhalvehp BattleScript_ButItFailed
 	bs_orword 0x02023F24, 0x00000100
 	bs_attackanimation
 	bs_waitanimation
@@ -1676,18 +1688,18 @@ BattleScript_EFFECT_BELLY_DRUM: @ 0x08288107
 	bs_datahpupdate 0x01
 	bs_printstring 0x009B
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_PSYCH_UP: @ 0x08288129
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_copyfoestats 0x082884A4
+	bs_copyfoestats BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x009C
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_MIRROR_COAT: @ 0x0828813E
 	bs_attackcanceler
@@ -1711,7 +1723,7 @@ BattleScript_EFFECT_SKULL_BASH: @ 0x08288154
 	bs_playanimation 0x01, 0x01, 0x02024128
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_TWISTER: @ 0x082881A3
 	bs_jumpifstatus3condition 0x00, 0x00000040, 0x01, 0x082881BD
@@ -1769,12 +1781,12 @@ BattleScript_EFFECT_FUTURE_SIGHT: @ 0x0828824C
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_trysetfutureattack 0x082884A4
+	bs_trysetfutureattack BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printfromtable 0x085ABA7A
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_GUST: @ 0x08288263
 	bs_jumpifstatus3condition 0x00, 0x00000040, 0x01, BattleScript_EFFECT_HIT
@@ -1795,7 +1807,7 @@ BattleScript_EFFECT_SOLAR_BEAM: @ 0x08288298
 	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x01
 	bs_call 0x082875F7
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_orword 0x02023F24, 0x08000000
 	bs_setbyte 0x02023FD9, 0x4C
 	bs_seteffectprimary
@@ -1811,16 +1823,16 @@ BattleScript_EFFECT_TELEPORT: @ 0x08288302
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifword 0x04, 0x02022C90, 0x00000008, 0x082884A4
+	bs_jumpifword 0x04, 0x02022C90, 0x00000008, BattleScript_ButItFailed
 	bs_various 0x01, 0x02
-	bs_jumpifbyte 0x00, 0x02023FD6, 0x01, 0x082884A4
+	bs_jumpifbyte 0x00, 0x02023FD6, 0x01, BattleScript_ButItFailed
 	bs_jumpifbyte 0x00, 0x02023FD6, 0x02, 0x0828890A
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00A0
 	bs_waitmessage 0x0040
 	bs_various 0x01, 0x19
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_BEAT_UP: @ 0x0828833C
 	bs_attackcanceler
@@ -1830,7 +1842,7 @@ BattleScript_EFFECT_BEAT_UP: @ 0x0828833C
 	bs_ppreduce
 	bs_setbyte 0x02023FD6, 0x00
 	bs_movevaluescleanup
-	bs_trydobeatup 0x08288392, 0x082884A4
+	bs_trydobeatup 0x08288392, BattleScript_ButItFailed
 	bs_printstring 0x00A3
 	bs_critcalc
 	bs_jumpifbyte 0x01, 0x02023EB5, 0x02, 0x0828836A
@@ -1868,7 +1880,7 @@ BattleScript_EFFECT_SEMI_INVULNERABLE: @ 0x08288393
 	bs_setbyte 0x02024127, 0x04
 	bs_call 0x082875F7
 	bs_setsemiinvulnerablebit
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_attackcanceler
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_setbyte 0x02024130, 0x01
@@ -1898,7 +1910,9 @@ BattleScript_EFFECT_SOFTBOILED: @ 0x08288460
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_tryhealhalfhealth 0x08288483, 0x00
+	bs_tryhealhalfhealth BattleScript_AlreadyAtFullHp, 0x00
+    .globl BattleScript_PresentHealTarget
+BattleScript_PresentHealTarget:
 	bs_attackanimation
 	bs_waitanimation
 	bs_orword 0x02023F24, 0x00000100
@@ -1906,11 +1920,13 @@ BattleScript_EFFECT_SOFTBOILED: @ 0x08288460
 	bs_datahpupdate 0x00
 	bs_printstring 0x004B
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
+    .globl BattleScript_AlreadyAtFullHp
+BattleScript_AlreadyAtFullHp:
 	bs_pause 0x0020
 	bs_printstring 0x004C
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FAKE_OUT: @ 0x08288491
 	bs_attackcanceler
@@ -1919,16 +1935,18 @@ BattleScript_EFFECT_FAKE_OUT: @ 0x08288491
 	bs_goto BattleScript_EFFECT_HIT
 	bs_attackstring
 	bs_ppreduce
+    .globl BattleScript_ButItFailed
+BattleScript_ButItFailed:
 	bs_pause 0x0020
 	bs_orbyte 0x02023F20, 0x20
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_orbyte 0x02023F20, 0x08
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_UPROAR: @ 0x082884C8
 	bs_attackcanceler
@@ -1938,7 +1956,7 @@ BattleScript_EFFECT_UPROAR: @ 0x082884C8
 	bs_jumpifstatus2 0x01, 0x00001000, 0x082884E2
 	bs_ppreduce
 	bs_nop
-	bs_goto 0x08286FB8
+	bs_goto BattleScript_HitFromCritCalc
 
 BattleScript_EFFECT_STOCKPILE: @ 0x082884E8
 	bs_attackcanceler
@@ -1949,7 +1967,7 @@ BattleScript_EFFECT_STOCKPILE: @ 0x082884E8
 	bs_waitanimation
 	bs_printfromtable 0x085AB9F6
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SPIT_UP: @ 0x082884FB
 	bs_attackcanceler
@@ -1964,25 +1982,25 @@ BattleScript_EFFECT_SPIT_UP: @ 0x082884FB
 	bs_pause 0x0020
 	bs_printstring 0x00F6
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_attackstring
 	bs_ppreduce
 	bs_pause 0x0040
 	bs_stockpiletobasedamage 0x0828851C
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SWALLOW: @ 0x0828853D
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
 	bs_stockpiletohpheal 0x0828854A
-	bs_goto 0x08288469
+	bs_goto BattleScript_PresentHealTarget
 	bs_pause 0x0020
 	bs_printfromtable 0x085AB9FE
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_HAIL: @ 0x0828855A
 	bs_attackcanceler
@@ -1995,13 +2013,13 @@ BattleScript_EFFECT_TORMENT: @ 0x08288563
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0x0000
-	bs_settorment 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
+	bs_settorment BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00A9
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FLATTER: @ 0x0828857F
 	bs_attackcanceler
@@ -2009,7 +2027,7 @@ BattleScript_EFFECT_FLATTER: @ 0x0828857F
 	bs_accuracycheck 0x08286FE6, 0x0000
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifconfusedandstatmaxed 0x04, 0x082884A4
+	bs_jumpifconfusedandstatmaxed 0x04, BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02024132, 0x14
@@ -2023,40 +2041,40 @@ BattleScript_EFFECT_FLATTER: @ 0x0828857F
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_setbyte 0x02023FD9, 0x07
 	bs_seteffectprimary
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_WILL_O_WISP: @ 0x082885DD
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_jumpifstatus 0x00, 0x00000010, 0x08288643
 	bs_jumpiftype 0x00, 0x0A, 0x082884B6
 	bs_jumpifability 0x00, 0x29, 0x08288629
-	bs_jumpifstatus 0x00, 0x000000FF, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_jumpifstatus 0x00, 0x000000FF, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02023FD9, 0x03
 	bs_seteffectprimary
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_copyarray 0x02023EB2, 0x02023EB0, 0x01
 	bs_setbyte 0x02023FDB, 0x00
 	bs_call 0x08289B59
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_various 0x01, 0x17
 	bs_pause 0x0020
 	bs_printstring 0x015C
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_MEMENTO: @ 0x08288654
 	bs_attackcanceler
 	bs_jumpifbyte 0x00, 0x02023FDC, 0x01, 0x082886DB
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifattackandspecialattackcannotfall 0x082884A4
+	bs_jumpifattackandspecialattackcannotfall BattleScript_ButItFailed
 	bs_setatkhptozero
 	bs_attackanimation
 	bs_waitanimation
@@ -2076,7 +2094,7 @@ BattleScript_EFFECT_MEMENTO: @ 0x08288654
 	bs_printfromtable 0x085ABA14
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x0169
 	bs_waitmessage 0x0040
 	bs_goto 0x082886C4
@@ -2089,7 +2107,7 @@ BattleScript_EFFECT_MEMENTO: @ 0x08288654
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_FACADE: @ 0x082886F7
 	bs_jumpifstatus 0x01, 0x000000D8, 0x08288706
@@ -2103,7 +2121,7 @@ BattleScript_EFFECT_FOCUS_PUNCH: @ 0x08288711
 	bs_ppreduce
 	bs_printstring 0x0150
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SMELLINGSALT: @ 0x08288723
 	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_EFFECT_HIT
@@ -2122,7 +2140,7 @@ BattleScript_EFFECT_FOLLOW_ME: @ 0x0828874D
 	bs_waitanimation
 	bs_printstring 0x00A4
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_NATURE_POWER: @ 0x0828875E
 	bs_attackcanceler
@@ -2142,66 +2160,66 @@ BattleScript_EFFECT_CHARGE: @ 0x0828876B
 	bs_waitanimation
 	bs_printstring 0x00A5
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_TAUNT: @ 0x0828877C
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0x0000
-	bs_settaunt 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
+	bs_settaunt BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00AC
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_HELPING_HAND: @ 0x08288798
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_trysethelpinghand 0x082884A4
+	bs_trysethelpinghand BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00AE
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_TRICK: @ 0x082887AD
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
-	bs_accuracycheck 0x082884A4, 0x0000
-	bs_tryswapitems 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
+	bs_tryswapitems BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00AF
 	bs_waitmessage 0x0040
 	bs_printfromtable 0x085ABADC
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_ROLE_PLAY: @ 0x082887DB
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0xFFFF
-	bs_trycopyability 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
+	bs_trycopyability BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00B0
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_WISH: @ 0x082887F7
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_trywish 0x00, 0x082884A4
+	bs_trywish 0x00, BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_ASSIST: @ 0x08288807
 	bs_attackcanceler
@@ -2217,12 +2235,12 @@ BattleScript_EFFECT_INGRAIN: @ 0x0828881E
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_trysetroots 0x082884A4
+	bs_trysetroots BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00B3
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SUPERPOWER: @ 0x08288833
 	bs_setbyte 0x02023FD9, 0xE5
@@ -2237,18 +2255,18 @@ BattleScript_EFFECT_MAGIC_COAT: @ 0x0828883E
 	bs_waitanimation
 	bs_printstring 0x00BD
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_RECYCLE: @ 0x08288853
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_tryrecycleitem 0x082884A4
+	bs_tryrecycleitem BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0140
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_REVENGE: @ 0x08288868
 	bs_doubledamagedealtifdamaged
@@ -2283,7 +2301,7 @@ BattleScript_EFFECT_BRICK_BREAK: @ 0x0828886E
 	bs_waitmessage 0x0040
 	bs_seteffectwithchance
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_YAWN: @ 0x082888BF
 	bs_attackcanceler
@@ -2291,21 +2309,21 @@ BattleScript_EFFECT_YAWN: @ 0x082888BF
 	bs_ppreduce
 	bs_jumpifability 0x00, 0x48, 0x08288900
 	bs_jumpifability 0x00, 0x0F, 0x08288900
-	bs_jumpifstatus2 0x00, 0x01000000, 0x082884A4
+	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_jumpifsideaffecting 0x00, 0x0020, 0x08289289
-	bs_accuracycheck 0x082884A4, 0xFFFF
-	bs_jumpifcantmakeasleep 0x082884A4
-	bs_setyawn 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
+	bs_jumpifcantmakeasleep BattleScript_ButItFailed
+	bs_setyawn BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00B6
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_copyarray 0x0202412F, 0x0202412D, 0x01
 	bs_pause 0x0020
 	bs_printstring 0x015A
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_KNOCK_OFF: @ 0x08288918
 	bs_setbyte 0x02023FD9, 0x36
@@ -2315,9 +2333,9 @@ BattleScript_EFFECT_ENDEAVOR: @ 0x08288923
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_setdamagetohealthdifference 0x082884A4
+	bs_setdamagetohealthdifference BattleScript_ButItFailed
 	bs_copyarray 0x02023E98, 0x02023E94, 0x04
-	bs_accuracycheck 0x08286FE8, 0x0000
+	bs_accuracycheck BattleScript_MoveMissedPause, 0x0000
 	bs_typecalc
 	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x08286FBC
 	bs_bicbyte 0x02023F20, 0x06
@@ -2333,47 +2351,47 @@ BattleScript_EFFECT_SKILL_SWAP: @ 0x08288964
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_accuracycheck 0x082884A4, 0xFFFF
-	bs_tryswapabilities 0x082884A4
+	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
+	bs_tryswapabilities BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00B8
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_IMPRISON: @ 0x08288980
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_tryimprison 0x082884A4
+	bs_tryimprison BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00B9
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_REFRESH: @ 0x08288995
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_cureifburnedparalysedorpoisoned 0x082884A4
+	bs_cureifburnedparalysedorpoisoned BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00A7
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_GRUDGE: @ 0x082889AC
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_trysetgrudge 0x082884A4
+	bs_trysetgrudge BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x00BB
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SNATCH: @ 0x082889C1
 	bs_attackcanceler
@@ -2385,15 +2403,15 @@ BattleScript_EFFECT_SNATCH: @ 0x082889C1
 	bs_pause 0x0020
 	bs_printstring 0x00BF
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_LOW_KICK: @ 0x082889D9
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
 	bs_weightdamagecalculation
-	bs_accuracycheck 0x08286FE8, 0x0000
-	bs_goto 0x08286FB8
+	bs_accuracycheck BattleScript_MoveMissedPause, 0x0000
+	bs_goto BattleScript_HitFromCritCalc
 
 BattleScript_EFFECT_SECRET_POWER: @ 0x082889E9
 	bs_getsecretpowereffect
@@ -2452,12 +2470,12 @@ BattleScript_EFFECT_MUD_SPORT: @ 0x08288AB1
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_settypebasedhalvers 0x082884A4
+	bs_settypebasedhalvers BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printfromtable 0x085ABA6C
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_POISON_FANG: @ 0x08288AC8
 	bs_setbyte 0x02023FD9, 0x06
@@ -2477,7 +2495,7 @@ BattleScript_EFFECT_TICKLE: @ 0x08288AE4
 	bs_ppreduce
 	bs_jumpifstat 0x00, 0x02, 0x01, 0x00, 0x08288AF9
 	bs_jumpifstat 0x00, 0x00, 0x02, 0x00, 0x08288B57
-	bs_accuracycheck 0x082884A4, 0x0000
+	bs_accuracycheck BattleScript_ButItFailed, 0x0000
 	bs_attackanimation
 	bs_waitanimation
 	bs_setbyte 0x02024133, 0x00
@@ -2494,12 +2512,12 @@ BattleScript_EFFECT_TICKLE: @ 0x08288AE4
 	bs_jumpifbyte 0x00, 0x02023FDB, 0x02, 0x08288B52
 	bs_printfromtable 0x085ABA14
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_orbyte 0x02023F20, 0x20
 	bs_printstring 0x015D
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_COSMIC_POWER: @ 0x08288B6B
 	bs_attackcanceler
@@ -2521,7 +2539,7 @@ BattleScript_EFFECT_COSMIC_POWER: @ 0x08288B6B
 	bs_jumpifbyte 0x00, 0x02023FDB, 0x02, 0x08288BCA
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SKY_UPPERCUT: @ 0x08288BCF
 	bs_orword 0x02023F24, 0x00010000
@@ -2547,7 +2565,7 @@ BattleScript_EFFECT_BULK_UP: @ 0x08288BDD
 	bs_jumpifbyte 0x00, 0x02023FDB, 0x02, 0x08288C3C
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_CALM_MIND: @ 0x08288C41
 	bs_attackcanceler
@@ -2569,12 +2587,12 @@ BattleScript_EFFECT_CALM_MIND: @ 0x08288C41
 	bs_jumpifbyte 0x00, 0x02023FDB, 0x02, 0x08288CA0
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_orbyte 0x02023F20, 0x20
 	bs_printstring 0x0019
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_DRAGON_DANCE: @ 0x08288CB9
 	bs_attackcanceler
@@ -2596,19 +2614,19 @@ BattleScript_EFFECT_DRAGON_DANCE: @ 0x08288CB9
 	bs_jumpifbyte 0x00, 0x02023FDB, 0x02, 0x08288D18
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 
 .globl BattleScript_EFFECT_CAMOUFLAGE
 BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_settypetoterrain 0x082884A4
+	bs_settypetoterrain BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_printstring 0x0049
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_playfaintcry 0x01
 	bs_pause 0x0040
 	bs_dofaintanimation 0x01
@@ -2983,7 +3001,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_end2
 	bs_printstring 0x0078
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_attackcanceler
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_clearstatusfromeffect 0x01
@@ -3005,13 +3023,13 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_attackcanceler
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_clearstatusfromeffect 0x01
 	bs_printstring 0x0079
 	bs_waitmessage 0x0040
-	bs_goto 0x082884A4
+	bs_goto BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
 	bs_switchoutabilities 0x00
@@ -3026,7 +3044,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_waitstate
 	bs_printstring 0x0154
 	bs_switchineffects 0x00
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x0062
 	bs_waitmessage 0x0040
@@ -3036,7 +3054,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_return
 	bs_printstring 0x0085
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printselectionstring 0x0085
 	bs_endselectionscript
 	bs_printstring 0x0086
@@ -3186,19 +3204,19 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_pause 0x0020
 	bs_printstring 0x0100
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printselectionstring 0x00AA
 	bs_endselectionscript
 	bs_printstring 0x00AA
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x00AA
 	bs_goto 0x082893B5
 	bs_printselectionstring 0x00AD
 	bs_endselectionscript
 	bs_printstring 0x00AD
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x00AD
 	bs_goto 0x082893B5
 	bs_trywish 0x01, 0x08289666
@@ -3227,7 +3245,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_pause 0x0020
 	bs_printstring 0x00B5
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_setbyte 0x02024133, 0x00
 	bs_playstatchangeanimation 0x01, 0x06, 0x0D
 	bs_playstatchangeanimation 0x01, 0x02, 0x09
@@ -3249,7 +3267,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_return
 	bs_printstring 0x00BA
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printselectionstring 0x00BA
 	bs_endselectionscript
 	bs_printstring 0x00BA
@@ -3297,7 +3315,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_printstring 0x006B
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_bicword 0x02023F24, 0x00000010
 	bs_printfromtable 0x085AB9FA
 	bs_waitmessage 0x0040
@@ -3322,7 +3340,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_printstring 0x0033
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printfromtable 0x085ABA5C
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
@@ -3335,10 +3353,10 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
 	bs_various 0x01, 0x00
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x004A
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printfromtable 0x085AB9F2
 	bs_waitmessage 0x0040
 	bs_end2
@@ -3363,7 +3381,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_return
 	bs_printstring 0x0042
 	bs_waitmessage 0x0040
@@ -3384,7 +3402,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_return
 	bs_printstring 0x0047
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x0091
 	bs_waitmessage 0x0040
 	bs_status2animation 0x01, 0x08000000
@@ -3536,11 +3554,11 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_pause 0x0020
 	bs_printstring 0x00C3
 	bs_pause 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x00C4
 	bs_pause 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_ppreduce
 	bs_attackstring
 	bs_pause 0x0020
@@ -3550,24 +3568,24 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_printstring 0x00C5
 	bs_waitmessage 0x0040
 	bs_orbyte 0x02023F20, 0x08
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_ppreduce
 	bs_attackstring
 	bs_pause 0x0020
 	bs_printstring 0x0147
 	bs_waitmessage 0x0040
 	bs_orbyte 0x02023F20, 0x08
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_ppreduce
 	bs_attackstring
 	bs_pause 0x0020
 	bs_printfromtable 0x085ABAE2
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x00CC
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x00CE
 	bs_waitmessage 0x0040
@@ -3587,21 +3605,21 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_pause 0x0020
 	bs_printstring 0x00C8
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x015B
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x00CA
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_attackstring
 	bs_ppreduce
 	bs_pause 0x0020
 	bs_printstring 0x0132
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
 	bs_printstring 0x0135
 	bs_waitmessage 0x0040
@@ -3610,7 +3628,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_pause 0x0020
 	bs_printstring 0x0137
 	bs_waitmessage 0x0040
-	bs_goto 0x08286FD6
+	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x00C6
 	bs_waitmessage 0x0040
 	bs_return
@@ -3774,7 +3792,7 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_playanimation 0x01, 0x07, 0x00000000
 	bs_statbuffchange 0x41, 0x08289DE3
 	bs_setbyte 0x02023FDB, 0x04
-	bs_call 0x0828725C
+	bs_call BattleScript_StatUp
 	bs_removeitem 0x01
 	bs_end2
 	bs_playanimation 0x01, 0x07, 0x00000000

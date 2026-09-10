@@ -48,6 +48,8 @@ BattleScript_SafariBallThrow: @ 0x0828A306
 	bs_printstring 0x0101
 	bs_updatestatusicon 0x01
 	bs_handleballthrow
+    .globl BattleScript_SuccessBallThrow
+BattleScript_SuccessBallThrow:
 	bs_jumpifhalfword 0x00, 0x02023EAC, 0x0005, 0x0828A31A
 	bs_incrementgamestat 0x0B
 	bs_printstring 0x010B
@@ -67,9 +69,13 @@ BattleScript_SafariBallThrow: @ 0x0828A306
 	bs_givecaughtmon
 	bs_setbyte 0x02023FDE, 0x07
 	bs_finishturn
+    .globl BattleScript_WallyBallThrow
+BattleScript_WallyBallThrow:
 	bs_printstring 0x010C
 	bs_setbyte 0x02023FDE, 0x07
 	bs_finishturn
+    .globl BattleScript_ShakeBallThrow
+BattleScript_ShakeBallThrow:
 	bs_printfromtable 0x085ABA7E
 	bs_waitmessage 0x0040
 	bs_jumpifword 0x05, 0x02022C90, 0x00000080, 0x0828A389
@@ -78,6 +84,8 @@ BattleScript_SafariBallThrow: @ 0x0828A306
 	bs_waitmessage 0x0040
 	bs_setbyte 0x02023FDE, 0x08
 	bs_finishaction
+    .globl BattleScript_TrainerBallBlock
+BattleScript_TrainerBallBlock:
 	bs_waitmessage 0x0040
 	bs_printstring 0x0103
 	bs_waitmessage 0x0040
