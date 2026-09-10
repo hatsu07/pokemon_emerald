@@ -1,5 +1,9 @@
 .include "asm/macros.inc"
 .include "constants/constants.inc"
+.equ SIIRTC_GPIO_DATA, 0x080000C4
+.equ SIIRTC_GPIO_DIRECTION, 0x080000C6
+.equ SIIRTC_GPIO_CONTROL, 0x080000C8
+
 .text
 .syntax unified
 
@@ -206,8 +210,8 @@ _082907F8:
 	b _0829085C
 	.align 2, 0
 _08290850: .4byte 0x03001A76
-_08290854: .4byte 0x080000C4
-_08290858: .4byte 0x080000C6
+_08290854: .4byte SIIRTC_GPIO_DATA
+_08290858: .4byte SIIRTC_GPIO_DIRECTION
 _0829085C:
 	add sp, #0x10
 	pop {r7}
@@ -310,8 +314,8 @@ _0829087C:
 	b _08290928
 	.align 2, 0
 _0829091C: .4byte 0x03001A76
-_08290920: .4byte 0x080000C4
-_08290924: .4byte 0x080000C6
+_08290920: .4byte SIIRTC_GPIO_DATA
+_08290924: .4byte SIIRTC_GPIO_DIRECTION
 _08290928:
 	add sp, #8
 	pop {r4, r7}
@@ -395,8 +399,8 @@ _08290948:
 	b _082909D0
 	.align 2, 0
 _082909C4: .4byte 0x03001A76
-_082909C8: .4byte 0x080000C4
-_082909CC: .4byte 0x080000C6
+_082909C8: .4byte SIIRTC_GPIO_DATA
+_082909CC: .4byte SIIRTC_GPIO_DIRECTION
 _082909D0:
 	add sp, #8
 	pop {r4, r7}
@@ -447,8 +451,8 @@ _08290A1A:
 	b _08290A4E
 	.align 2, 0
 _08290A24: .4byte 0x03001A76
-_08290A28: .4byte 0x080000C4
-_08290A2C: .4byte 0x080000C6
+_08290A28: .4byte SIIRTC_GPIO_DATA
+_08290A2C: .4byte SIIRTC_GPIO_DIRECTION
 _08290A30:
 	bl ReadData
 	adds r1, r7, #4
@@ -487,7 +491,7 @@ _08290A4E:
 	movs r0, #1
 	b _08290A80
 	.align 2, 0
-_08290A78: .4byte 0x080000C4
+_08290A78: .4byte SIIRTC_GPIO_DATA
 _08290A7C: .4byte 0x03001A76
 _08290A80:
 	add sp, #8
@@ -536,8 +540,8 @@ _08290AC4:
 	b _08290AFC
 	.align 2, 0
 _08290AD0: .4byte 0x03001A76
-_08290AD4: .4byte 0x080000C4
-_08290AD8: .4byte 0x080000C6
+_08290AD4: .4byte SIIRTC_GPIO_DATA
+_08290AD8: .4byte SIIRTC_GPIO_DIRECTION
 _08290ADC:
 	adds r0, r7, #4
 	ldrb r1, [r0]
@@ -567,7 +571,7 @@ _08290AFC:
 	movs r0, #1
 	b _08290B1C
 	.align 2, 0
-_08290B14: .4byte 0x080000C4
+_08290B14: .4byte SIIRTC_GPIO_DATA
 _08290B18: .4byte 0x03001A76
 _08290B1C:
 	add sp, #8
@@ -619,8 +623,8 @@ _08290B66:
 	b _08290B9C
 	.align 2, 0
 _08290B70: .4byte 0x03001A76
-_08290B74: .4byte 0x080000C4
-_08290B78: .4byte 0x080000C6
+_08290B74: .4byte SIIRTC_GPIO_DATA
+_08290B78: .4byte SIIRTC_GPIO_DIRECTION
 _08290B7C:
 	bl ReadData
 	adds r1, r7, #4
@@ -660,7 +664,7 @@ _08290B9C:
 	movs r0, #1
 	b _08290BD0
 	.align 2, 0
-_08290BC8: .4byte 0x080000C4
+_08290BC8: .4byte SIIRTC_GPIO_DATA
 _08290BCC: .4byte 0x03001A76
 _08290BD0:
 	add sp, #8
@@ -709,8 +713,8 @@ _08290C14:
 	b _08290C4E
 	.align 2, 0
 _08290C20: .4byte 0x03001A76
-_08290C24: .4byte 0x080000C4
-_08290C28: .4byte 0x080000C6
+_08290C24: .4byte SIIRTC_GPIO_DATA
+_08290C28: .4byte SIIRTC_GPIO_DIRECTION
 _08290C2C:
 	adds r0, r7, #4
 	ldrb r1, [r0]
@@ -741,7 +745,7 @@ _08290C4E:
 	movs r0, #1
 	b _08290C6C
 	.align 2, 0
-_08290C64: .4byte 0x080000C4
+_08290C64: .4byte SIIRTC_GPIO_DATA
 _08290C68: .4byte 0x03001A76
 _08290C6C:
 	add sp, #8
@@ -868,8 +872,8 @@ _08290D4C:
 	bls _08290D60
 	b _08290D82
 	.align 2, 0
-_08290D58: .4byte 0x080000C4
-_08290D5C: .4byte 0x080000C6
+_08290D58: .4byte SIIRTC_GPIO_DATA
+_08290D5C: .4byte SIIRTC_GPIO_DIRECTION
 _08290D60:
 	adds r0, r7, #0
 	adds r0, #8
@@ -900,7 +904,7 @@ _08290D82:
 	movs r0, #1
 	b _08290DA0
 	.align 2, 0
-_08290D98: .4byte 0x080000C4
+_08290D98: .4byte SIIRTC_GPIO_DATA
 _08290D9C: .4byte 0x03001A76
 _08290DA0:
 	add sp, #0xc
@@ -990,7 +994,7 @@ _08290DC4:
 	strb r3, [r1]
 	b _08290DBA
 	.align 2, 0
-_08290E40: .4byte 0x080000C4
+_08290E40: .4byte SIIRTC_GPIO_DATA
 _08290E44:
 	add sp, #4
 	pop {r4, r5, r7}
@@ -1077,7 +1081,7 @@ _08290E68:
 	strb r3, [r1]
 	b _08290E5E
 	.align 2, 0
-_08290EE0: .4byte 0x080000C4
+_08290EE0: .4byte SIIRTC_GPIO_DATA
 _08290EE4:
 	add sp, #4
 	pop {r4, r7}
@@ -1149,7 +1153,7 @@ _08290F02:
 	strb r2, [r0]
 	b _08290EF8
 	.align 2, 0
-_08290F64: .4byte 0x080000C4
+_08290F64: .4byte SIIRTC_GPIO_DATA
 _08290F68:
 	adds r0, r7, #2
 	ldrb r1, [r0]
@@ -1173,7 +1177,7 @@ EnableGpioPortRead: @ 0x08290F78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08290F88: .4byte 0x080000C8
+_08290F88: .4byte SIIRTC_GPIO_CONTROL
 	thumb_func_end EnableGpioPortRead
 
 	thumb_func_start DisableGpioPortRead
@@ -1187,6 +1191,6 @@ DisableGpioPortRead: @ 0x08290F8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08290F9C: .4byte 0x080000C8
+_08290F9C: .4byte SIIRTC_GPIO_CONTROL
 	thumb_func_end DisableGpioPortRead
 
