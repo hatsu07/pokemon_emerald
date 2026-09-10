@@ -906,8 +906,8 @@ _0810B0D2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0810B0F0: .4byte 0x0810B0F4
-_0810B0F4: @ jump table
+_0810B0F0: .4byte .LAnimTask_ElectricBolt_Step_JumpTable
+.LAnimTask_ElectricBolt_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_ElectricBolt_Step_Case0 @ case 0
 	.4byte .LAnimTask_ElectricBolt_Step_Case1_3_5_7_9 @ case 1
 	.4byte .LAnimTask_ElectricBolt_Step_Case2 @ case 2
@@ -2237,8 +2237,8 @@ _0810BB06:
 	mov pc, r0
 	.align 2, 0
 _0810BB10: .4byte 0x03005B60
-_0810BB14: .4byte 0x0810BB18
-_0810BB18: @ jump table
+_0810BB14: .4byte .LAnimTask_ShockWaveProgressingBolt_JumpTable
+.LAnimTask_ShockWaveProgressingBolt_JumpTable: @ jump table
 	.4byte .LAnimTask_ShockWaveProgressingBolt_Case0 @ case 0
 	.4byte .LAnimTask_ShockWaveProgressingBolt_Case1 @ case 1
 	.4byte .LAnimTask_ShockWaveProgressingBolt_Case2 @ case 2

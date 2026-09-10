@@ -458,8 +458,8 @@ GetSSTidalLocation: @ 0x0813806C
 	.align 2, 0
 _0813809C: .4byte 0x0000404A
 _081380A0: .4byte 0x000040B4
-_081380A4: .4byte 0x081380A8
-_081380A8: @ jump table
+_081380A4: .4byte .LGetSSTidalLocation_JumpTable
+.LGetSSTidalLocation_JumpTable: @ jump table
 	.4byte .LGetSSTidalLocation_Case0_7 @ case 0
 	.4byte .LGetSSTidalLocation_Case1 @ case 1
 	.4byte .LGetSSTidalLocation_Case2_8 @ case 2
@@ -1174,8 +1174,8 @@ _081385CA:
 	mov pc, r0
 	.align 2, 0
 _081385D4: .4byte 0xFFFFFDE6
-_081385D8: .4byte 0x081385DC
-_081385DC: @ jump table
+_081385D8: .4byte .LMauvilleGymSpecial2_JumpTable
+.LMauvilleGymSpecial2_JumpTable: @ jump table
 	.4byte .LMauvilleGymSpecial2_Case0 @ case 0
 	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 1
 	.4byte .LMauvilleGymSpecial2_Case1_2_3_4_5_10_11_12_13_18_19_20_21_26_27_28_29_34_35_36_37_42_43_44_45_48_49_50_51_52_53 @ case 2
@@ -1423,8 +1423,8 @@ _081387F0:
 _081387FC: .4byte gFieldSpecialsData_085925B4
 _08138800: .4byte 0x00000206
 _08138804: .4byte 0xFFFFFDE0
-_08138808: .4byte 0x0813880C
-_0813880C: @ jump table
+_08138808: .4byte .LMauvilleGymSpecial3_JumpTable
+.LMauvilleGymSpecial3_JumpTable: @ jump table
 	.4byte .LMauvilleGymSpecial3_Case0 @ case 0
 	.4byte .LMauvilleGymSpecial3_Case1 @ case 1
 	.4byte .LMauvilleGymSpecial3_Case2 @ case 2
@@ -1646,8 +1646,8 @@ PetalburgGymFunc: @ 0x081389E8
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08138A0C: .4byte 0x08138A10
-_08138A10: @ jump table
+_08138A0C: .4byte .LPetalburgGymFunc_JumpTable
+.LPetalburgGymFunc_JumpTable: @ jump table
 	.4byte .LPetalburgGymFunc_Case0 @ case 0
 	.4byte .LPetalburgGymFunc_Case1 @ case 1
 	.4byte .LPetalburgGymFunc_Case2 @ case 2
@@ -3687,8 +3687,8 @@ GetMysteryGiftCardStat: @ 0x081398CC
 	mov pc, r0
 	.align 2, 0
 _081398E0: .4byte 0x02037290
-_081398E4: .4byte 0x081398E8
-_081398E8: @ jump table
+_081398E4: .4byte .LGetMysteryGiftCardStat_JumpTable
+.LGetMysteryGiftCardStat_JumpTable: @ jump table
 	.4byte _081398FC @ case 0
 	.4byte _08139900 @ case 1
 	.4byte _08139904 @ case 2
@@ -3863,8 +3863,8 @@ SetDepartmentStoreFloorVar: @ 0x08139A08
 	mov pc, r0
 	.align 2, 0
 _08139A24: .4byte 0x03005AEC
-_08139A28: .4byte 0x08139A2C
-_08139A2C: @ jump table
+_08139A28: .4byte .LSetDepartmentStoreFloorVar_JumpTable
+.LSetDepartmentStoreFloorVar_JumpTable: @ jump table
 	.4byte .LSetDepartmentStoreFloorVar_Case0 @ case 0
 	.4byte .LSetDepartmentStoreFloorVar_Case1 @ case 1
 	.4byte .LSetDepartmentStoreFloorVar_Case2 @ case 2
@@ -3927,8 +3927,8 @@ GetDeptStoreDefaultFloorChoice: @ 0x08139A68
 _08139A98: .4byte 0x0203A82C
 _08139A9C: .4byte 0x0203A82E
 _08139AA0: .4byte 0x03005AEC
-_08139AA4: .4byte 0x08139AA8
-_08139AA8: @ jump table
+_08139AA4: .4byte .LGetDeptStoreDefaultFloorChoice_JumpTable
+.LGetDeptStoreDefaultFloorChoice_JumpTable: @ jump table
 	.4byte .LGetDeptStoreDefaultFloorChoice_Case0 @ case 0
 	.4byte .LGetDeptStoreDefaultFloorChoice_Case1 @ case 1
 	.4byte .LGetDeptStoreDefaultFloorChoice_Case2 @ case 2
@@ -4559,8 +4559,8 @@ _08139F70:
 	mov pc, r1
 	.align 2, 0
 _08139F7C: .4byte 0x0000402F
-_08139F80: .4byte 0x08139F84
-_08139F84: @ jump table
+_08139F80: .4byte .LShowFrontierManiacMessage_JumpTable
+.LShowFrontierManiacMessage_JumpTable: @ jump table
 	.4byte .LShowFrontierManiacMessage_Case0_1_2_3 @ case 0
 	.4byte .LShowFrontierManiacMessage_Case0_1_2_3 @ case 1
 	.4byte .LShowFrontierManiacMessage_Case0_1_2_3 @ case 2
@@ -4818,8 +4818,8 @@ _0813A18A:
 _0813A194: .4byte Task_ShowScrollableMultichoice
 _0813A198: .4byte 0x03005B60
 _0813A19C: .4byte 0x02037280
-_0813A1A0: .4byte 0x0813A1A4
-_0813A1A4: @ jump table
+_0813A1A0: .4byte .LShowScrollableMultichoice_JumpTable
+.LShowScrollableMultichoice_JumpTable: @ jump table
 	.4byte .LShowScrollableMultichoice_Case0 @ case 0
 	.4byte .LShowScrollableMultichoice_Case1 @ case 1
 	.4byte .LShowScrollableMultichoice_Case2 @ case 2
@@ -7406,8 +7406,8 @@ _0813B5CE:
 	mov pc, r0
 	.align 2, 0
 _0813B5D8: .4byte 0x03005B60
-_0813B5DC: .4byte 0x0813B5E0
-_0813B5E0: @ jump table
+_0813B5DC: .4byte .LTask_LinkRetireStatusWithBattleTowerPartner_JumpTable
+.LTask_LinkRetireStatusWithBattleTowerPartner_JumpTable: @ jump table
 	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case0 @ case 0
 	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case1 @ case 1
 	.4byte .LTask_LinkRetireStatusWithBattleTowerPartner_Case2 @ case 2
@@ -8458,8 +8458,8 @@ BufferStreakTrainerText: @ 0x0813BDEC
 	mov pc, r0
 	.align 2, 0
 _0813BE08: .4byte 0x02037280
-_0813BE0C: .4byte 0x0813BE10
-_0813BE10: @ jump table
+_0813BE0C: .4byte .LBufferStreakTrainerText_JumpTable
+.LBufferStreakTrainerText_JumpTable: @ jump table
 	.4byte .LBufferStreakTrainerText_Case0_1_7 @ case 0
 	.4byte .LBufferStreakTrainerText_Case0_1_7 @ case 1
 	.4byte .LBufferStreakTrainerText_Case2 @ case 2
@@ -8520,8 +8520,8 @@ BufferFanClubTrainerName_: @ 0x0813BE68
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813BE88: .4byte 0x0813BE8C
-_0813BE8C: @ jump table
+_0813BE88: .4byte .LBufferFanClubTrainerName__JumpTable
+.LBufferFanClubTrainerName__JumpTable: @ jump table
 	.4byte .LBufferFanClubTrainerName__Case0 @ case 0
 	.4byte .LBufferFanClubTrainerName__Case1 @ case 1
 	.4byte .LBufferFanClubTrainerName__Case2 @ case 2

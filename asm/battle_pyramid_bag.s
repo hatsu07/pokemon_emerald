@@ -228,8 +228,8 @@ _081C4894:
 	mov pc, r0
 	.align 2, 0
 _081C48A0: .4byte 0x03002360
-_081C48A4: .4byte 0x081C48A8
-_081C48A8: @ jump table
+_081C48A4: .4byte .LLoadPyramidBagMenu_JumpTable
+.LLoadPyramidBagMenu_JumpTable: @ jump table
 	.4byte .LLoadPyramidBagMenu_Case0 @ case 0
 	.4byte .LLoadPyramidBagMenu_Case1 @ case 1
 	.4byte .LLoadPyramidBagMenu_Case2 @ case 2
@@ -426,8 +426,8 @@ LoadPyramidBagGfx: @ 0x081C4A40
 	.align 2, 0
 _081C4A60: .4byte 0x0203CBF8
 _081C4A64: .4byte 0x00000984
-_081C4A68: .4byte 0x081C4A6C
-_081C4A6C: @ jump table
+_081C4A68: .4byte .LLoadPyramidBagGfx_JumpTable
+.LLoadPyramidBagGfx_JumpTable: @ jump table
 	.4byte .LLoadPyramidBagGfx_Case0 @ case 0
 	.4byte .LLoadPyramidBagGfx_Case1 @ case 1
 	.4byte .LLoadPyramidBagGfx_Case2 @ case 2

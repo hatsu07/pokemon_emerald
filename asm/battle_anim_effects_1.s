@@ -5352,8 +5352,8 @@ _08101996:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081019A0: .4byte 0x081019A4
-_081019A4: @ jump table
+_081019A0: .4byte .LAnimMilkBottle_Step1_JumpTable
+.LAnimMilkBottle_Step1_JumpTable: @ jump table
 	.4byte .LAnimMilkBottle_Step1_Case0 @ case 0
 	.4byte .LAnimMilkBottle_Step1_Case1 @ case 1
 	.4byte .LAnimMilkBottle_Step1_Case2 @ case 2
@@ -6950,8 +6950,8 @@ _08102596:
 	mov pc, r0
 	.align 2, 0
 _081025A0: .4byte 0x03005B60
-_081025A4: .4byte 0x081025A8
-_081025A8: @ jump table
+_081025A4: .4byte .LAnimTask_SkullBashPositionSet_JumpTable
+.LAnimTask_SkullBashPositionSet_JumpTable: @ jump table
 	.4byte .LAnimTask_SkullBashPositionSet_Case0 @ case 0
 	.4byte .LAnimTask_SkullBashPositionSet_Case1 @ case 1
 	.4byte .LAnimTask_SkullBashPositionSet_Case2 @ case 2

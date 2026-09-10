@@ -1881,8 +1881,8 @@ _081BB99E:
 	.align 2, 0
 _081BB9A8: .4byte 0x02022D08
 _081BB9AC: .4byte 0x02023D08
-_081BB9B0: .4byte 0x081BB9B4
-_081BB9B4: @ jump table
+_081BB9B0: .4byte .LCopyPlayerPartnerMonData_JumpTable
+.LCopyPlayerPartnerMonData_JumpTable: @ jump table
 	.4byte .LCopyPlayerPartnerMonData_Case0 @ case 0
 	.4byte .LCopyPlayerPartnerMonData_Case1 @ case 1
 	.4byte .LCopyPlayerPartnerMonData_Case2 @ case 2
@@ -2870,8 +2870,8 @@ _081BC1B0:
 	.align 2, 0
 _081BC1BC: .4byte 0x02023D08
 _081BC1C0: .4byte 0x02022D0B
-_081BC1C4: .4byte 0x081BC1C8
-_081BC1C8: @ jump table
+_081BC1C4: .4byte .LSetPlayerPartnerMonData_JumpTable
+.LSetPlayerPartnerMonData_JumpTable: @ jump table
 	.4byte .LSetPlayerPartnerMonData_Case0 @ case 0
 	.4byte .LSetPlayerPartnerMonData_Case1 @ case 1
 	.4byte .LSetPlayerPartnerMonData_Case2 @ case 2

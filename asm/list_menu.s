@@ -1676,8 +1676,8 @@ ListMenuGetUnkIndicatorsStructFields: @ 0x081AED64
 	mov pc, r0
 	.align 2, 0
 _081AED88: .4byte 0x03005B68
-_081AED8C: .4byte 0x081AED90
-_081AED90: @ jump table
+_081AED8C: .4byte .LListMenuGetUnkIndicatorsStructFields_JumpTable
+.LListMenuGetUnkIndicatorsStructFields_JumpTable: @ jump table
 	.4byte .LListMenuGetUnkIndicatorsStructFields_Case0_1 @ case 0
 	.4byte .LListMenuGetUnkIndicatorsStructFields_Case0_1 @ case 1
 	.4byte .LListMenuGetUnkIndicatorsStructFields_Case2 @ case 2
@@ -1785,8 +1785,8 @@ ListMenuSetUnkIndicatorsStructField: @ 0x081AEE34
 	mov pc, r0
 	.align 2, 0
 _081AEE58: .4byte 0x03005B68
-_081AEE5C: .4byte 0x081AEE60
-_081AEE60: @ jump table
+_081AEE5C: .4byte .LListMenuSetUnkIndicatorsStructField_JumpTable
+.LListMenuSetUnkIndicatorsStructField_JumpTable: @ jump table
 	.4byte .LListMenuSetUnkIndicatorsStructField_Case0_1 @ case 0
 	.4byte .LListMenuSetUnkIndicatorsStructField_Case0_1 @ case 1
 	.4byte .LListMenuSetUnkIndicatorsStructField_Case2 @ case 2

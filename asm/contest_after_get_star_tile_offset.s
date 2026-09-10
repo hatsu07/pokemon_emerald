@@ -217,8 +217,8 @@ GetStatusSymbolTileOffset: @ 0x080DAEAC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080DAEC4: .4byte 0x080DAEC8
-_080DAEC8: @ jump table
+_080DAEC4: .4byte .LGetStatusSymbolTileOffset_JumpTable
+.LGetStatusSymbolTileOffset_JumpTable: @ jump table
 	.4byte .LGetStatusSymbolTileOffset_Case0 @ case 0
 	.4byte .LGetStatusSymbolTileOffset_Case1 @ case 1
 	.4byte .LGetStatusSymbolTileOffset_Case2 @ case 2
@@ -4482,8 +4482,8 @@ _080DCE98:
 	mov pc, r0
 	.align 2, 0
 _080DCEA4: .4byte 0x02039BD4
-_080DCEA8: .4byte 0x080DCEAC
-_080DCEAC: @ jump table
+_080DCEA8: .4byte .LDoJudgeSpeechBubble_JumpTable
+.LDoJudgeSpeechBubble_JumpTable: @ jump table
 	.4byte .LDoJudgeSpeechBubble_Case0_1 @ case 0
 	.4byte .LDoJudgeSpeechBubble_Case0_1 @ case 1
 	.4byte .LDoJudgeSpeechBubble_Case2 @ case 2
@@ -6997,8 +6997,8 @@ SelectContestMoveBankTarget: @ 0x080DE20C
 	mov pc, r0
 	.align 2, 0
 _080DE22C: .4byte gBattleMoves
-_080DE230: .4byte 0x080DE234
-_080DE234: @ jump table
+_080DE230: .4byte .LSelectContestMoveBankTarget_JumpTable
+.LSelectContestMoveBankTarget_JumpTable: @ jump table
 	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 0
 	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 1
 	.4byte .LSelectContestMoveBankTarget_Case2_16 @ case 2
@@ -7363,8 +7363,8 @@ _080DE508:
 	mov pc, r0
 	.align 2, 0
 _080DE51C: .4byte 0x02039BCC
-_080DE520: .4byte 0x080DE524
-_080DE524: @ jump table
+_080DE520: .4byte .LSaveContestWinner_JumpTable
+.LSaveContestWinner_JumpTable: @ jump table
 	.4byte .LSaveContestWinner_Case0 @ case 0
 	.4byte .LSaveContestWinner_Case1 @ case 1
 	.4byte .LSaveContestWinner_Case2 @ case 2
@@ -7608,8 +7608,8 @@ _080DE700:
 	mov pc, r0
 	.align 2, 0
 _080DE714: .4byte 0x02039BCC
-_080DE718: .4byte 0x080DE71C
-_080DE71C: @ jump table
+_080DE718: .4byte .LGetContestWinnerSaveIdx_JumpTable
+.LGetContestWinnerSaveIdx_JumpTable: @ jump table
 	.4byte .LGetContestWinnerSaveIdx_Case0 @ case 0
 	.4byte .LGetContestWinnerSaveIdx_Case1 @ case 1
 	.4byte .LGetContestWinnerSaveIdx_Case2 @ case 2

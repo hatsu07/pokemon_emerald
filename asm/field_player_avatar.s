@@ -2438,8 +2438,8 @@ _0808B488:
 _0808B494: .4byte 0x02037230
 _0808B498: .4byte 0x02036FF0
 _0808B49C: .4byte 0x020205AC
-_0808B4A0: .4byte 0x0808B4A4
-_0808B4A4: @ jump table
+_0808B4A0: .4byte .Lplayer_get_pos_including_state_based_drift_JumpTable
+.Lplayer_get_pos_including_state_based_drift_JumpTable: @ jump table
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case0_45 @ case 0
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case1_46 @ case 1
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case2_47 @ case 2

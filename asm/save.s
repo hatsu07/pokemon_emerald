@@ -1451,8 +1451,8 @@ HandleSavingData: @ 0x08153154
 	mov pc, r0
 	.align 2, 0
 _08153174: .4byte 0x0203CC28
-_08153178: .4byte 0x0815317C
-_0815317C: @ jump table
+_08153178: .4byte .LHandleSavingData_JumpTable
+.LHandleSavingData_JumpTable: @ jump table
 	.4byte .LHandleSavingData_Case0 @ case 0
 	.4byte .LHandleSavingData_Case1_2 @ case 1
 	.4byte .LHandleSavingData_Case1_2 @ case 2
@@ -2025,8 +2025,8 @@ _081535DE:
 	mov pc, r0
 	.align 2, 0
 _081535E8: .4byte 0x03005B68
-_081535EC: .4byte 0x081535F0
-_081535F0: @ jump table
+_081535EC: .4byte .LTask_LinkFullSave_JumpTable
+.LTask_LinkFullSave_JumpTable: @ jump table
 	.4byte .LTask_LinkFullSave_Case0 @ case 0
 	.4byte .LTask_LinkFullSave_Case1 @ case 1
 	.4byte .LTask_LinkFullSave_Case2 @ case 2

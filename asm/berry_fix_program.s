@@ -261,8 +261,8 @@ _081BF0D8:
 	mov pc, r0
 	.align 2, 0
 _081BF0E4: .4byte 0x03005B68
-_081BF0E8: .4byte 0x081BF0EC
-_081BF0EC: @ jump table
+_081BF0E8: .4byte .Lberry_fix_main_JumpTable
+.Lberry_fix_main_JumpTable: @ jump table
 	.4byte .Lberry_fix_main_Case0 @ case 0
 	.4byte .Lberry_fix_main_Case1 @ case 1
 	.4byte .Lberry_fix_main_Case2 @ case 2

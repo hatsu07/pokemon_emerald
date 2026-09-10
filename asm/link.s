@@ -4416,8 +4416,8 @@ LinkMain1: @ 0x0800B0F4
 	mov pc, r0
 	.align 2, 0
 _0800B110: .4byte 0x03003210
-_0800B114: .4byte 0x0800B118
-_0800B118: @ jump table
+_0800B114: .4byte .LLinkMain1_JumpTable
+.LLinkMain1_JumpTable: @ jump table
 	.4byte .LLinkMain1_Case0 @ case 0
 	.4byte .LLinkMain1_Case1 @ case 1
 	.4byte .LLinkMain1_Case2 @ case 2

@@ -181,8 +181,8 @@ _0817C97E:
 _0817C988: .4byte 0x02023EAF
 _0817C98C: .4byte 0x02023EB0
 _0817C990: .4byte 0x02023EB2
-_0817C994: .4byte 0x0817C998
-_0817C998: @ jump table
+_0817C994: .4byte .LBattleTv_SetDataBasedOnString_JumpTable
+.LBattleTv_SetDataBasedOnString_JumpTable: @ jump table
 	.4byte _0817DC26 @ case 0
 	.4byte _0817DF52 @ case 1
 	.4byte _0817DF52 @ case 2
@@ -3401,8 +3401,8 @@ _0817E580:
 _0817E58C: .4byte 0x02024140
 _0817E590: .4byte 0x02023EAF
 _0817E594: .4byte 0x02023EB0
-_0817E598: .4byte 0x0817E59C
-_0817E59C: @ jump table
+_0817E598: .4byte .LAddMovePoints_JumpTable
+.LAddMovePoints_JumpTable: @ jump table
 	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 0
 	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 1
 	.4byte .LAddMovePoints_Case2 @ case 2
@@ -3898,8 +3898,8 @@ _0817E97C:
 _0817E988: .4byte 0x02024140
 _0817E98C: .4byte 0x02023EAF
 _0817E990: .4byte 0x02023EB0
-_0817E994: .4byte 0x0817E998
-_0817E998: @ jump table
+_0817E994: .4byte .LAddPointsOnFainting_JumpTable
+.LAddPointsOnFainting_JumpTable: @ jump table
 	.4byte .LAddPointsOnFainting_Case0 @ case 0
 	.4byte .LAddPointsOnFainting_Case1 @ case 1
 	.4byte .LAddPointsOnFainting_Case2 @ case 2

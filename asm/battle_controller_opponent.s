@@ -1824,8 +1824,8 @@ _0805FC1A:
 	.align 2, 0
 _0805FC24: .4byte 0x02022D08
 _0805FC28: .4byte 0x02023D08
-_0805FC2C: .4byte 0x0805FC30
-_0805FC30: @ jump table
+_0805FC2C: .4byte .LGetOpponentMonData_JumpTable
+.LGetOpponentMonData_JumpTable: @ jump table
 	.4byte .LGetOpponentMonData_Case0 @ case 0
 	.4byte .LGetOpponentMonData_Case1 @ case 1
 	.4byte .LGetOpponentMonData_Case2 @ case 2
@@ -2873,8 +2873,8 @@ _080604AA:
 	.align 2, 0
 _080604B4: .4byte 0x02023D08
 _080604B8: .4byte 0x02022D0B
-_080604BC: .4byte 0x080604C0
-_080604C0: @ jump table
+_080604BC: .4byte .LSetOpponentMonData_JumpTable
+.LSetOpponentMonData_JumpTable: @ jump table
 	.4byte .LSetOpponentMonData_Case0 @ case 0
 	.4byte .LSetOpponentMonData_Case1 @ case 1
 	.4byte .LSetOpponentMonData_Case2 @ case 2

@@ -1432,8 +1432,8 @@ _0816D614:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816D620: .4byte 0x0816D624
-_0816D624: @ jump table
+_0816D620: .4byte .LSpriteCB_Volbeat_JumpTable
+.LSpriteCB_Volbeat_JumpTable: @ jump table
 	.4byte .LSpriteCB_Volbeat_Case0 @ case 0
 	.4byte .LSpriteCB_Volbeat_Case1 @ case 1
 	.4byte .LSpriteCB_Volbeat_Case2 @ case 2
@@ -1644,8 +1644,8 @@ _0816D7B2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816D7BC: .4byte 0x0816D7C0
-_0816D7C0: @ jump table
+_0816D7BC: .4byte .LSpriteCB_Torchic_JumpTable
+.LSpriteCB_Torchic_JumpTable: @ jump table
 	.4byte .LSpriteCB_Torchic_Case0 @ case 0
 	.4byte .LSpriteCB_Torchic_Case1 @ case 1
 	.4byte .LSpriteCB_Torchic_Case2 @ case 2
@@ -2350,8 +2350,8 @@ _0816DD64:
 	mov pc, r0
 	.align 2, 0
 _0816DD70: .4byte 0x03005B68
-_0816DD74: .4byte 0x0816DD78
-_0816DD78: @ jump table
+_0816DD74: .4byte .LTask_IntroGroudonScene_JumpTable
+.LTask_IntroGroudonScene_JumpTable: @ jump table
 	.4byte .LTask_IntroGroudonScene_Case0 @ case 0
 	.4byte .LTask_IntroGroudonScene_Case1 @ case 1
 	.4byte .LTask_IntroGroudonScene_Case2 @ case 2
@@ -2855,8 +2855,8 @@ _0816E164:
 	mov pc, r0
 	.align 2, 0
 _0816E170: .4byte 0x03005B68
-_0816E174: .4byte 0x0816E178
-_0816E178: @ jump table
+_0816E174: .4byte .LTask_IntroKyogreScene_JumpTable
+.LTask_IntroKyogreScene_JumpTable: @ jump table
 	.4byte .LTask_IntroKyogreScene_Case0 @ case 0
 	.4byte .LTask_IntroKyogreScene_Case1 @ case 1
 	.4byte .LTask_IntroKyogreScene_Case2 @ case 2
@@ -4268,8 +4268,8 @@ _0816ECAE:
 	mov pc, r0
 	.align 2, 0
 _0816ECB8: .4byte 0x03005B68
-_0816ECBC: .4byte 0x0816ECC0
-_0816ECC0: @ jump table
+_0816ECBC: .4byte .LTask_IntroRayquazaGlowScene_1_JumpTable
+.LTask_IntroRayquazaGlowScene_1_JumpTable: @ jump table
 	.4byte .LTask_IntroRayquazaGlowScene_1_Case0 @ case 0
 	.4byte .LTask_IntroRayquazaGlowScene_1_Case1 @ case 1
 	.4byte .LTask_IntroRayquazaGlowScene_1_Case2 @ case 2
@@ -5689,8 +5689,8 @@ SpriteCB_IntroGraphicsBicycle: @ 0x0816F7B8
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816F7D0: .4byte 0x0816F7D4
-_0816F7D4: @ jump table
+_0816F7D0: .4byte .LSpriteCB_IntroGraphicsBicycle_JumpTable
+.LSpriteCB_IntroGraphicsBicycle_JumpTable: @ jump table
 	.4byte .LSpriteCB_IntroGraphicsBicycle_Case0 @ case 0
 	.4byte .LSpriteCB_IntroGraphicsBicycle_Case1 @ case 1
 	.4byte .LSpriteCB_IntroGraphicsBicycle_Case2 @ case 2
@@ -5886,8 +5886,8 @@ _0816F92A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816F934: .4byte 0x0816F938
-_0816F938: @ jump table
+_0816F934: .4byte .LSpriteCB_LogoLetter_JumpTable
+.LSpriteCB_LogoLetter_JumpTable: @ jump table
 	.4byte .LSpriteCB_LogoLetter_Case0 @ case 0
 	.4byte .LSpriteCB_LogoLetter_Case1 @ case 1
 	.4byte .LSpriteCB_LogoLetter_Case2 @ case 2

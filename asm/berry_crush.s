@@ -602,8 +602,8 @@ _08020D90:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08020D9C: .4byte 0x08020DA0
-_08020DA0: @ jump table
+_08020D9C: .4byte .LShowGameDisplay_JumpTable
+.LShowGameDisplay_JumpTable: @ jump table
 	.4byte .LShowGameDisplay_Case0 @ case 0
 	.4byte .LShowGameDisplay_Case1 @ case 1
 	.4byte .LShowGameDisplay_Case2 @ case 2
@@ -899,8 +899,8 @@ _08021054:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08021060: .4byte 0x08021064
-_08021064: @ jump table
+_08021060: .4byte .LHideGameDisplay_JumpTable
+.LHideGameDisplay_JumpTable: @ jump table
 	.4byte .LHideGameDisplay_Case0 @ case 0
 	.4byte .LHideGameDisplay_Case1 @ case 1
 	.4byte .LHideGameDisplay_Case2 @ case 2
@@ -2593,8 +2593,8 @@ _08021DF0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08021DFC: .4byte 0x08021E00
-_08021E00: @ jump table
+_08021DFC: .4byte .LOpenResultsWindow_JumpTable
+.LOpenResultsWindow_JumpTable: @ jump table
 	.4byte .LOpenResultsWindow_Case0 @ case 0
 	.4byte .LOpenResultsWindow_Case1 @ case 1
 	.4byte .LOpenResultsWindow_Case2 @ case 2
@@ -4473,8 +4473,8 @@ _08022C90:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08022C9C: .4byte 0x08022CA0
-_08022CA0: @ jump table
+_08022C9C: .4byte .LCmd_WaitForOthersToPickBerries_JumpTable
+.LCmd_WaitForOthersToPickBerries_JumpTable: @ jump table
 	.4byte .LCmd_WaitForOthersToPickBerries_Case0 @ case 0
 	.4byte .LCmd_WaitForOthersToPickBerries_Case1 @ case 1
 	.4byte .LCmd_WaitForOthersToPickBerries_Case2 @ case 2
@@ -4641,8 +4641,8 @@ _08022DE8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08022DF4: .4byte 0x08022DF8
-_08022DF8: @ jump table
+_08022DF4: .4byte .LCmd_DropBerriesIntoCrusher_JumpTable
+.LCmd_DropBerriesIntoCrusher_JumpTable: @ jump table
 	.4byte .LCmd_DropBerriesIntoCrusher_Case0 @ case 0
 	.4byte .LCmd_DropBerriesIntoCrusher_Case1 @ case 1
 	.4byte .LCmd_DropBerriesIntoCrusher_Case2 @ case 2
@@ -5949,8 +5949,8 @@ _080237D0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080237DC: .4byte 0x080237E0
-_080237E0: @ jump table
+_080237DC: .4byte .LCmd_FinishGame_JumpTable
+.LCmd_FinishGame_JumpTable: @ jump table
 	.4byte .LCmd_FinishGame_Case0 @ case 0
 	.4byte .LCmd_FinishGame_Case1 @ case 1
 	.4byte .LCmd_FinishGame_Case2 @ case 2
@@ -6263,8 +6263,8 @@ _08023A56:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08023A60: .4byte 0x08023A64
-_08023A64: @ jump table
+_08023A60: .4byte .LCmd_TabulateResults_JumpTable
+.LCmd_TabulateResults_JumpTable: @ jump table
 	.4byte .LCmd_TabulateResults_Case0 @ case 0
 	.4byte .LCmd_TabulateResults_Case1 @ case 1
 	.4byte .LCmd_TabulateResults_Case2 @ case 2
@@ -6750,8 +6750,8 @@ Cmd_ShowResults: @ 0x08023E10
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08023E28: .4byte 0x08023E2C
-_08023E2C: @ jump table
+_08023E28: .4byte .LCmd_ShowResults_JumpTable
+.LCmd_ShowResults_JumpTable: @ jump table
 	.4byte .LCmd_ShowResults_Case0 @ case 0
 	.4byte .LCmd_ShowResults_Case1 @ case 1
 	.4byte .LCmd_ShowResults_Case2 @ case 2
@@ -6866,8 +6866,8 @@ Cmd_SaveGame: @ 0x08023EFC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08023F14: .4byte 0x08023F18
-_08023F18: @ jump table
+_08023F14: .4byte .LCmd_SaveGame_JumpTable
+.LCmd_SaveGame_JumpTable: @ jump table
 	.4byte .LCmd_SaveGame_Case0 @ case 0
 	.4byte .LCmd_SaveGame_Case1 @ case 1
 	.4byte .LCmd_SaveGame_Case2 @ case 2

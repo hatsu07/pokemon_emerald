@@ -6636,8 +6636,8 @@ BufferSaveMenuText: @ 0x08199FDC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0819A018: .4byte 0x0819A01C
-_0819A01C: @ jump table
+_0819A018: .4byte .LBufferSaveMenuText_JumpTable
+.LBufferSaveMenuText_JumpTable: @ jump table
 	.4byte .LBufferSaveMenuText_Case0 @ case 0
 	.4byte .LBufferSaveMenuText_Case1 @ case 1
 	.4byte .LBufferSaveMenuText_Case2 @ case 2

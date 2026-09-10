@@ -589,8 +589,8 @@ Task_ExitDoor: @ 0x080AED34
 	mov pc, r0
 	.align 2, 0
 _080AED60: .4byte 0x03005B60
-_080AED64: .4byte 0x080AED68
-_080AED68: @ jump table
+_080AED64: .4byte .LTask_ExitDoor_JumpTable
+.LTask_ExitDoor_JumpTable: @ jump table
 	.4byte .LTask_ExitDoor_Case0 @ case 0
 	.4byte .LTask_ExitDoor_Case1 @ case 1
 	.4byte .LTask_ExitDoor_Case2 @ case 2
@@ -1387,8 +1387,8 @@ _080AF3A8:
 	mov pc, r0
 	.align 2, 0
 _080AF3B4: .4byte 0x03005B60
-_080AF3B8: .4byte 0x080AF3BC
-_080AF3BC: @ jump table
+_080AF3B8: .4byte .LTask_DoDoorWarp_JumpTable
+.LTask_DoDoorWarp_JumpTable: @ jump table
 	.4byte .LTask_DoDoorWarp_Case0 @ case 0
 	.4byte .LTask_DoDoorWarp_Case1 @ case 1
 	.4byte .LTask_DoDoorWarp_Case2 @ case 2
@@ -2511,8 +2511,8 @@ _080AFC30:
 	mov pc, r0
 	.align 2, 0
 _080AFC3C: .4byte 0x03005B68
-_080AFC40: .4byte 0x080AFC44
-_080AFC44: @ jump table
+_080AFC40: .4byte .LTask_OrbEffect_JumpTable
+.LTask_OrbEffect_JumpTable: @ jump table
 	.4byte .LTask_OrbEffect_Case0 @ case 0
 	.4byte .LTask_OrbEffect_Case1 @ case 1
 	.4byte .LTask_OrbEffect_Case2 @ case 2

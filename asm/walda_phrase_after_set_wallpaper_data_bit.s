@@ -86,8 +86,8 @@ Task_LinkContest_StartCommunicationEm: @ 0x081D9690
 	mov pc, r0
 	.align 2, 0
 _081D96B4: .4byte 0x03005B60
-_081D96B8: .4byte 0x081D96BC
-_081D96BC: @ jump table
+_081D96B8: .4byte .LTask_LinkContest_StartCommunicationEm_JumpTable
+.LTask_LinkContest_StartCommunicationEm_JumpTable: @ jump table
 	.4byte _081D96D0 @ case 0
 	.4byte _081D96F0 @ case 1
 	.4byte _081D9710 @ case 2

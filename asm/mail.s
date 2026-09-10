@@ -168,8 +168,8 @@ _0812169C:
 	mov pc, r0
 	.align 2, 0
 _081216A8: .4byte 0x03002360
-_081216AC: .4byte 0x081216B0
-_081216B0: @ jump table
+_081216AC: .4byte .LMailReadBuildGraphics_JumpTable
+.LMailReadBuildGraphics_JumpTable: @ jump table
 	.4byte .LMailReadBuildGraphics_Case0 @ case 0
 	.4byte .LMailReadBuildGraphics_Case1 @ case 1
 	.4byte .LMailReadBuildGraphics_Case2 @ case 2

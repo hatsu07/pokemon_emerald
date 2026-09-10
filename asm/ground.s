@@ -464,8 +464,8 @@ _08115566:
 	mov pc, r0
 	.align 2, 0
 _08115570: .4byte 0x03005B60
-_08115574: .4byte 0x08115578
-_08115578: @ jump table
+_08115574: .4byte .LAnimTask_DigBounceMovement_JumpTable
+.LAnimTask_DigBounceMovement_JumpTable: @ jump table
 	.4byte .LAnimTask_DigBounceMovement_Case0 @ case 0
 	.4byte .LAnimTask_DigBounceMovement_Case1 @ case 1
 	.4byte .LAnimTask_DigBounceMovement_Case2 @ case 2
@@ -836,8 +836,8 @@ AnimTask_DigRiseUpFromHole: @ 0x08115828
 	mov pc, r0
 	.align 2, 0
 _0811584C: .4byte 0x03005B60
-_08115850: .4byte 0x08115854
-_08115854: @ jump table
+_08115850: .4byte .LAnimTask_DigRiseUpFromHole_JumpTable
+.LAnimTask_DigRiseUpFromHole_JumpTable: @ jump table
 	.4byte .LAnimTask_DigRiseUpFromHole_Case0 @ case 0
 	.4byte .LAnimTask_DigRiseUpFromHole_Case1 @ case 1
 	.4byte .LAnimTask_DigRiseUpFromHole_Case2 @ case 2

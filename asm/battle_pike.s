@@ -54,8 +54,8 @@ SetupRoomEventObjects: @ 0x081A6E08
 	mov pc, r0
 	.align 2, 0
 _081A6E24: .4byte 0x03001288
-_081A6E28: .4byte 0x081A6E2C
-_081A6E2C: @ jump table
+_081A6E28: .4byte .LSetupRoomEventObjects_JumpTable
+.LSetupRoomEventObjects_JumpTable: @ jump table
 	.4byte .LSetupRoomEventObjects_Case0 @ case 0
 	.4byte .LSetupRoomEventObjects_Case1 @ case 1
 	.4byte .LSetupRoomEventObjects_Case2 @ case 2
@@ -153,8 +153,8 @@ GetBattlePikeData: @ 0x081A6EC0
 _081A6EE4: .4byte 0x03005AF0
 _081A6EE8: .4byte 0x00000CA9
 _081A6EEC: .4byte 0x02037282
-_081A6EF0: .4byte 0x081A6EF4
-_081A6EF4: @ jump table
+_081A6EF0: .4byte .LGetBattlePikeData_JumpTable
+.LGetBattlePikeData_JumpTable: @ jump table
 	.4byte .LGetBattlePikeData_Case0 @ case 0
 	.4byte .LGetBattlePikeData_Case1 @ case 1
 	.4byte .LGetBattlePikeData_Case2 @ case 2
@@ -282,8 +282,8 @@ _081A6FE4:
 _081A6FF0: .4byte 0x03005AF0
 _081A6FF4: .4byte 0x00000CA9
 _081A6FF8: .4byte 0x02037282
-_081A6FFC: .4byte 0x081A7000
-_081A7000: @ jump table
+_081A6FFC: .4byte .LSetBattlePikeData_JumpTable
+.LSetBattlePikeData_JumpTable: @ jump table
 	.4byte .LSetBattlePikeData_Case0 @ case 0
 	.4byte .LSetBattlePikeData_Case1 @ case 1
 	.4byte .LSetBattlePikeData_Case2 @ case 2

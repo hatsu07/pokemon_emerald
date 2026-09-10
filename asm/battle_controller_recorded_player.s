@@ -1657,8 +1657,8 @@ _0818A3B6:
 	.align 2, 0
 _0818A3C0: .4byte 0x02022D08
 _0818A3C4: .4byte 0x02023D08
-_0818A3C8: .4byte 0x0818A3CC
-_0818A3CC: @ jump table
+_0818A3C8: .4byte .LCopyRecordedPlayerMonData_JumpTable
+.LCopyRecordedPlayerMonData_JumpTable: @ jump table
 	.4byte .LCopyRecordedPlayerMonData_Case0 @ case 0
 	.4byte .LCopyRecordedPlayerMonData_Case1 @ case 1
 	.4byte .LCopyRecordedPlayerMonData_Case2 @ case 2
@@ -2646,8 +2646,8 @@ _0818ABC8:
 	.align 2, 0
 _0818ABD4: .4byte 0x02023D08
 _0818ABD8: .4byte 0x02022D0B
-_0818ABDC: .4byte 0x0818ABE0
-_0818ABE0: @ jump table
+_0818ABDC: .4byte .LSetRecordedPlayerMonData_JumpTable
+.LSetRecordedPlayerMonData_JumpTable: @ jump table
 	.4byte .LSetRecordedPlayerMonData_Case0 @ case 0
 	.4byte .LSetRecordedPlayerMonData_Case1 @ case 1
 	.4byte .LSetRecordedPlayerMonData_Case2 @ case 2

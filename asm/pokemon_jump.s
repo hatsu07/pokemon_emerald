@@ -408,8 +408,8 @@ _0802A9AA:
 	mov pc, r0
 	.align 2, 0
 _0802A9B4: .4byte 0x020229B0
-_0802A9B8: .4byte 0x0802A9BC
-_0802A9BC: @ jump table
+_0802A9B8: .4byte .LTask_StartPokemonJump_JumpTable
+.LTask_StartPokemonJump_JumpTable: @ jump table
 	.4byte .LTask_StartPokemonJump_Case0 @ case 0
 	.4byte .LTask_StartPokemonJump_Case1 @ case 1
 	.4byte .LTask_StartPokemonJump_Case2 @ case 2
@@ -1810,8 +1810,8 @@ SavePokeJump: @ 0x0802B414
 	mov pc, r0
 	.align 2, 0
 _0802B42C: .4byte 0x020229B0
-_0802B430: .4byte 0x0802B434
-_0802B434: @ jump table
+_0802B430: .4byte .LSavePokeJump_JumpTable
+.LSavePokeJump_JumpTable: @ jump table
 	.4byte .LSavePokeJump_Case0 @ case 0
 	.4byte .LSavePokeJump_Case1 @ case 1
 	.4byte .LSavePokeJump_Case2 @ case 2
@@ -1902,8 +1902,8 @@ DoPokemonJumpIntro: @ 0x0802B4D4
 	mov pc, r0
 	.align 2, 0
 _0802B4EC: .4byte 0x020229B0
-_0802B4F0: .4byte 0x0802B4F4
-_0802B4F4: @ jump table
+_0802B4F0: .4byte .LDoPokemonJumpIntro_JumpTable
+.LDoPokemonJumpIntro_JumpTable: @ jump table
 	.4byte .LDoPokemonJumpIntro_Case0 @ case 0
 	.4byte .LDoPokemonJumpIntro_Case1 @ case 1
 	.4byte .LDoPokemonJumpIntro_Case2 @ case 2
@@ -2093,8 +2093,8 @@ DoVineHitEffect: @ 0x0802B658
 	mov pc, r0
 	.align 2, 0
 _0802B670: .4byte 0x020229B0
-_0802B674: .4byte 0x0802B678
-_0802B678: @ jump table
+_0802B674: .4byte .LDoVineHitEffect_JumpTable
+.LDoVineHitEffect_JumpTable: @ jump table
 	.4byte .LDoVineHitEffect_Case0 @ case 0
 	.4byte .LDoVineHitEffect_Case1 @ case 1
 	.4byte .LDoVineHitEffect_Case2 @ case 2
@@ -2221,8 +2221,8 @@ _0802B75C:
 	mov pc, r0
 	.align 2, 0
 _0802B768: .4byte 0x020229B0
-_0802B76C: .4byte 0x0802B770
-_0802B770: @ jump table
+_0802B76C: .4byte .LTryGivePokemonJumpPrize_JumpTable
+.LTryGivePokemonJumpPrize_JumpTable: @ jump table
 	.4byte .LTryGivePokemonJumpPrize_Case0 @ case 0
 	.4byte .LTryGivePokemonJumpPrize_Case1_4 @ case 1
 	.4byte .LTryGivePokemonJumpPrize_Case2_5 @ case 2
@@ -2364,8 +2364,8 @@ DoPlayAgainPrompt: @ 0x0802B878
 	mov pc, r0
 	.align 2, 0
 _0802B890: .4byte 0x020229B0
-_0802B894: .4byte 0x0802B898
-_0802B898: @ jump table
+_0802B894: .4byte .LDoPlayAgainPrompt_JumpTable
+.LDoPlayAgainPrompt_JumpTable: @ jump table
 	.4byte .LDoPlayAgainPrompt_Case0 @ case 0
 	.4byte .LDoPlayAgainPrompt_Case1 @ case 1
 	.4byte .LDoPlayAgainPrompt_Case2 @ case 2
@@ -2479,8 +2479,8 @@ ClosePokeJumpLink: @ 0x0802B954
 	mov pc, r0
 	.align 2, 0
 _0802B970: .4byte 0x020229B0
-_0802B974: .4byte 0x0802B978
-_0802B978: @ jump table
+_0802B974: .4byte .LClosePokeJumpLink_JumpTable
+.LClosePokeJumpLink_JumpTable: @ jump table
 	.4byte .LClosePokeJumpLink_Case0 @ case 0
 	.4byte .LClosePokeJumpLink_Case1 @ case 1
 	.4byte .LClosePokeJumpLink_Case2 @ case 2
@@ -8474,8 +8474,8 @@ SpriteCB_StaticCountdown: @ 0x0802E59C
 	mov pc, r0
 	.align 2, 0
 _0802E5E0: .4byte 0x03005B68
-_0802E5E4: .4byte 0x0802E5E8
-_0802E5E8: @ jump table
+_0802E5E4: .4byte .LSpriteCB_StaticCountdown_JumpTable
+.LSpriteCB_StaticCountdown_JumpTable: @ jump table
 	.4byte .LSpriteCB_StaticCountdown_Case0 @ case 0
 	.4byte .LSpriteCB_StaticCountdown_Case1_2 @ case 1
 	.4byte .LSpriteCB_StaticCountdown_Case1_2 @ case 2
@@ -8892,8 +8892,8 @@ _0802E916:
 	mov pc, r0
 	.align 2, 0
 _0802E920: .4byte 0x020205AC
-_0802E924: .4byte 0x0802E928
-_0802E928: @ jump table
+_0802E924: .4byte .LRunMinigameCountdownDigitsAnim_JumpTable
+.LRunMinigameCountdownDigitsAnim_JumpTable: @ jump table
 	.4byte .LRunMinigameCountdownDigitsAnim_Case0 @ case 0
 	.4byte .LRunMinigameCountdownDigitsAnim_Case1 @ case 1
 	.4byte .LRunMinigameCountdownDigitsAnim_Case2 @ case 2
@@ -9124,8 +9124,8 @@ SpriteCB_MinigameCountdownStart: @ 0x0802EAC0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0802EADC: .4byte 0x0802EAE0
-_0802EAE0: @ jump table
+_0802EADC: .4byte .LSpriteCB_MinigameCountdownStart_JumpTable
+.LSpriteCB_MinigameCountdownStart_JumpTable: @ jump table
 	.4byte .LSpriteCB_MinigameCountdownStart_Case0 @ case 0
 	.4byte .LSpriteCB_MinigameCountdownStart_Case1 @ case 1
 	.4byte .LSpriteCB_MinigameCountdownStart_Case2 @ case 2

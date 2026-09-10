@@ -1394,8 +1394,8 @@ _0810C9DE:
 _0810C9E8: .4byte 0x02022ACC
 _0810C9EC: .4byte 0x0000FFFF
 _0810C9F0: .4byte 0x03005B60
-_0810C9F4: .4byte 0x0810C9F8
-_0810C9F8: @ jump table
+_0810C9F4: .4byte .LAnimTask_Haze2_JumpTable
+.LAnimTask_Haze2_JumpTable: @ jump table
 	.4byte .LAnimTask_Haze2_Case0 @ case 0
 	.4byte .LAnimTask_Haze2_Case1 @ case 1
 	.4byte .LAnimTask_Haze2_Case2 @ case 2
@@ -1693,8 +1693,8 @@ _0810CC66:
 	.align 2, 0
 _0810CC70: .4byte 0x02022ACC
 _0810CC74: .4byte 0x03005B60
-_0810CC78: .4byte 0x0810CC7C
-_0810CC7C: @ jump table
+_0810CC78: .4byte .LAnimTask_OverlayFogTiles_JumpTable
+.LAnimTask_OverlayFogTiles_JumpTable: @ jump table
 	.4byte .LAnimTask_OverlayFogTiles_Case0 @ case 0
 	.4byte .LAnimTask_OverlayFogTiles_Case1 @ case 1
 	.4byte .LAnimTask_OverlayFogTiles_Case2 @ case 2

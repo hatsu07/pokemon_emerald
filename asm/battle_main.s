@@ -1068,8 +1068,8 @@ _08036E2C:
 	.align 2, 0
 _08036E38: .4byte 0x02024118
 _08036E3C: .4byte 0x02023FD6
-_08036E40: .4byte 0x08036E44
-_08036E44: @ jump table
+_08036E40: .4byte .LCB2_HandleStartBattle_JumpTable
+.LCB2_HandleStartBattle_JumpTable: @ jump table
 	.4byte .LCB2_HandleStartBattle_Case0 @ case 0
 	.4byte .LCB2_HandleStartBattle_Case1 @ case 1
 	.4byte .LCB2_HandleStartBattle_Case2 @ case 2
@@ -1568,8 +1568,8 @@ _080372A0:
 	.align 2, 0
 _080372AC: .4byte 0x02024118
 _080372B0: .4byte 0x02023FD6
-_080372B4: .4byte 0x080372B8
-_080372B8: @ jump table
+_080372B4: .4byte .LCB2_HandleStartMultiPartnerBattle_JumpTable
+.LCB2_HandleStartMultiPartnerBattle_JumpTable: @ jump table
 	.4byte .LCB2_HandleStartMultiPartnerBattle_Case0 @ case 0
 	.4byte .LCB2_HandleStartMultiPartnerBattle_Case1 @ case 1
 	.4byte .LCB2_HandleStartMultiPartnerBattle_Case2 @ case 2
@@ -2584,8 +2584,8 @@ _08037B70:
 	.align 2, 0
 _08037B7C: .4byte 0x02024118
 _08037B80: .4byte 0x02023FD6
-_08037B84: .4byte 0x08037B88
-_08037B88: @ jump table
+_08037B84: .4byte .LCB2_HandleStartMultiBattle_JumpTable
+.LCB2_HandleStartMultiBattle_JumpTable: @ jump table
 	.4byte .LCB2_HandleStartMultiBattle_Case0 @ case 0
 	.4byte .LCB2_HandleStartMultiBattle_Case1 @ case 1
 	.4byte .LCB2_HandleStartMultiBattle_Case2 @ case 2
@@ -4635,8 +4635,8 @@ _08038BF8:
 	mov pc, r0
 	.align 2, 0
 _08038C04: .4byte 0x02023FD6
-_08038C08: .4byte 0x08038C0C
-_08038C0C: @ jump table
+_08038C08: .4byte .LEndLinkBattleInSteps_JumpTable
+.LEndLinkBattleInSteps_JumpTable: @ jump table
 	.4byte .LEndLinkBattleInSteps_Case0 @ case 0
 	.4byte .LEndLinkBattleInSteps_Case1 @ case 1
 	.4byte .LEndLinkBattleInSteps_Case2 @ case 2
@@ -4945,8 +4945,8 @@ GetBattleBgTemplateData: @ 0x08038E94
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08038EB0: .4byte 0x08038EB4
-_08038EB4: @ jump table
+_08038EB0: .4byte .LGetBattleBgTemplateData_JumpTable
+.LGetBattleBgTemplateData_JumpTable: @ jump table
 	.4byte .LGetBattleBgTemplateData_Case0 @ case 0
 	.4byte .LGetBattleBgTemplateData_Case1 @ case 1
 	.4byte .LGetBattleBgTemplateData_Case2 @ case 2
@@ -5145,8 +5145,8 @@ _08039060:
 	mov pc, r0
 	.align 2, 0
 _0803906C: .4byte 0x02023FD6
-_08039070: .4byte 0x08039074
-_08039074: @ jump table
+_08039070: .4byte .LAskRecordBattle_JumpTable
+.LAskRecordBattle_JumpTable: @ jump table
 	.4byte .LAskRecordBattle_Case0 @ case 0
 	.4byte .LAskRecordBattle_Case1 @ case 1
 	.4byte .LAskRecordBattle_Case2 @ case 2
@@ -10536,8 +10536,8 @@ _0803BAFC:
 	.align 2, 0
 _0803BB08: .4byte 0x02023D08
 _0803BB0C: .4byte 0x02023FD6
-_0803BB10: .4byte 0x0803BB14
-_0803BB14: @ jump table
+_0803BB10: .4byte .LHandleTurnActionSelectionState_JumpTable1
+.LHandleTurnActionSelectionState_JumpTable1: @ jump table
 	.4byte _0803BB38 @ case 0
 	.4byte _0803BB50 @ case 1
 	.4byte _0803BC70 @ case 2
@@ -10745,8 +10745,8 @@ _0803BCD8: .4byte gBitTable
 _0803BCDC: .4byte 0x02023D08
 _0803BCE0: .4byte 0x02023508
 _0803BCE4: .4byte 0x02023EC0
-_0803BCE8: .4byte 0x0803BCEC
-_0803BCEC: @ jump table
+_0803BCE8: .4byte .LHandleTurnActionSelectionState_JumpTable2
+.LHandleTurnActionSelectionState_JumpTable2: @ jump table
 	.4byte _0803BD20 @ case 0
 	.4byte _0803BE74 @ case 1
 	.4byte _0803BEAC @ case 2
@@ -11619,8 +11619,8 @@ _0803C460: .4byte 0x02023D0C
 _0803C464: .4byte gBitTable
 _0803C468: .4byte 0x02023D08
 _0803C46C: .4byte 0x02023EC0
-_0803C470: .4byte 0x0803C474
-_0803C474: @ jump table
+_0803C470: .4byte .LHandleTurnActionSelectionState_JumpTable3
+.LHandleTurnActionSelectionState_JumpTable3: @ jump table
 	.4byte _0803C49C @ case 0
 	.4byte _0803C5E0 @ case 1
 	.4byte _0803C618 @ case 2
@@ -13794,8 +13794,8 @@ _0803D5D4: .4byte 0x02023EB8
 _0803D5D8: .4byte 0x08288EB5
 _0803D5DC: .4byte gTrainers
 _0803D5E0: .4byte 0x0203886A
-_0803D5E4: .4byte 0x0803D5E8
-_0803D5E8: @ jump table
+_0803D5E4: .4byte .LHandleEndTurn_BattleWon_JumpTable
+.LHandleEndTurn_BattleWon_JumpTable: @ jump table
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 0
 	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 1
 	.4byte .LHandleEndTurn_BattleWon_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_47_48_49 @ case 2
@@ -15715,8 +15715,8 @@ _0803E664: .4byte 0x02024140
 _0803E668: .4byte 0x02023EB8
 _0803E66C: .4byte gBattlescriptsForUsingItem
 _0803E670: .4byte 0x02023D27
-_0803E674: .4byte 0x0803E678
-_0803E678: @ jump table
+_0803E674: .4byte .LHandleAction_UseItem_JumpTable
+.LHandleAction_UseItem_JumpTable: @ jump table
 	.4byte .LHandleAction_UseItem_Case0_1 @ case 0
 	.4byte .LHandleAction_UseItem_Case0_1 @ case 1
 	.4byte .LHandleAction_UseItem_Case2 @ case 2

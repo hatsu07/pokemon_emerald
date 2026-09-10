@@ -538,8 +538,8 @@ _080711BC:
 	mov pc, r0
 	.align 2, 0
 _080711C8: .4byte 0x03002360
-_080711CC: .4byte 0x080711D0
-_080711D0: @ jump table
+_080711CC: .4byte .LCB2_EggHatch_0_JumpTable
+.LCB2_EggHatch_0_JumpTable: @ jump table
 	.4byte .LCB2_EggHatch_0_Case0 @ case 0
 	.4byte .LCB2_EggHatch_0_Case1 @ case 1
 	.4byte .LCB2_EggHatch_0_Case2 @ case 2
@@ -855,8 +855,8 @@ _080714B0:
 	mov pc, r0
 	.align 2, 0
 _080714BC: .4byte 0x03000DE0
-_080714C0: .4byte 0x080714C4
-_080714C4: @ jump table
+_080714C0: .4byte .LCB2_EggHatch_1_JumpTable
+.LCB2_EggHatch_1_JumpTable: @ jump table
 	.4byte .LCB2_EggHatch_1_Case0 @ case 0
 	.4byte .LCB2_EggHatch_1_Case1 @ case 1
 	.4byte .LCB2_EggHatch_1_Case2 @ case 2

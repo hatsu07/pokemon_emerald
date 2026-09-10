@@ -2592,8 +2592,8 @@ ItemStorage_GetItemPcResponse: @ 0x0816C070
 	mov pc, r0
 	.align 2, 0
 _0816C088: .4byte 0xFFFF0009
-_0816C08C: .4byte 0x0816C090
-_0816C090: @ jump table
+_0816C08C: .4byte .LItemStorage_GetItemPcResponse_JumpTable
+.LItemStorage_GetItemPcResponse_JumpTable: @ jump table
 	.4byte .LItemStorage_GetItemPcResponse_Case0 @ case 0
 	.4byte .LItemStorage_GetItemPcResponse_Case1 @ case 1
 	.4byte .LItemStorage_GetItemPcResponse_Case2 @ case 2

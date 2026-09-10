@@ -126,8 +126,8 @@ _0819A1C8:
 	mov pc, r0
 	.align 2, 0
 _0819A1D4: .4byte 0x03002360
-_0819A1D8: .4byte 0x0819A1DC
-_0819A1DC: @ jump table
+_0819A1D8: .4byte .LCB2_InitSelectScreen_JumpTable
+.LCB2_InitSelectScreen_JumpTable: @ jump table
 	.4byte .LCB2_InitSelectScreen_Case0 @ case 0
 	.4byte .LCB2_InitSelectScreen_Case1 @ case 1
 	.4byte .LCB2_InitSelectScreen_Case2 @ case 2
@@ -1576,8 +1576,8 @@ _0819ADE4:
 	mov pc, r0
 	.align 2, 0
 _0819ADF0: .4byte 0x03005B60
-_0819ADF4: .4byte 0x0819ADF8
-_0819ADF8: @ jump table
+_0819ADF4: .4byte .LTask_HandleSelectionScreenMenu_JumpTable
+.LTask_HandleSelectionScreenMenu_JumpTable: @ jump table
 	.4byte .LTask_HandleSelectionScreenMenu_Case0 @ case 0
 	.4byte .LTask_HandleSelectionScreenMenu_Case1 @ case 1
 	.4byte .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9 @ case 2
@@ -6223,8 +6223,8 @@ _0819D292:
 	mov pc, r0
 	.align 2, 0
 _0819D29C: .4byte 0x03005B60
-_0819D2A0: .4byte 0x0819D2A4
-_0819D2A4: @ jump table
+_0819D2A0: .4byte .LSwap_Task_ScreenInfoTransitionOut_JumpTable
+.LSwap_Task_ScreenInfoTransitionOut_JumpTable: @ jump table
 	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case0 @ case 0
 	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case1 @ case 1
 	.4byte .LSwap_Task_ScreenInfoTransitionOut_Case2 @ case 2
@@ -6469,8 +6469,8 @@ _0819D48C:
 	.align 2, 0
 _0819D498: .4byte 0x03001280
 _0819D49C: .4byte 0x03005B60
-_0819D4A0: .4byte 0x0819D4A4
-_0819D4A4: @ jump table
+_0819D4A0: .4byte .LSwap_Task_ScreenInfoTransitionIn_JumpTable
+.LSwap_Task_ScreenInfoTransitionIn_JumpTable: @ jump table
 	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case0 @ case 0
 	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case1 @ case 1
 	.4byte .LSwap_Task_ScreenInfoTransitionIn_Case2 @ case 2
@@ -6769,8 +6769,8 @@ _0819D700:
 	.align 2, 0
 _0819D70C: .4byte 0x03001280
 _0819D710: .4byte 0x03005B60
-_0819D714: .4byte 0x0819D718
-_0819D718: @ jump table
+_0819D714: .4byte .LSwap_Task_SwitchPartyScreen_JumpTable
+.LSwap_Task_SwitchPartyScreen_JumpTable: @ jump table
 	.4byte .LSwap_Task_SwitchPartyScreen_Case0 @ case 0
 	.4byte .LSwap_Task_SwitchPartyScreen_Case1 @ case 1
 	.4byte .LSwap_Task_SwitchPartyScreen_Case2 @ case 2
@@ -7032,8 +7032,8 @@ _0819D91A:
 	mov pc, r0
 	.align 2, 0
 _0819D924: .4byte 0x03002360
-_0819D928: .4byte 0x0819D92C
-_0819D92C: @ jump table
+_0819D928: .4byte .LCB2_InitSwapScreen_JumpTable
+.LCB2_InitSwapScreen_JumpTable: @ jump table
 	.4byte .LCB2_InitSwapScreen_Case0 @ case 0
 	.4byte .LCB2_InitSwapScreen_Case1 @ case 1
 	.4byte .LCB2_InitSwapScreen_Case2 @ case 2
@@ -10307,8 +10307,8 @@ Task_SwapCantHaveSameMons: @ 0x0819F374
 	.align 2, 0
 _0819F3A8: .4byte 0x03001280
 _0819F3AC: .4byte 0x03005B60
-_0819F3B0: .4byte 0x0819F3B4
-_0819F3B4: @ jump table
+_0819F3B0: .4byte .LTask_SwapCantHaveSameMons_JumpTable
+.LTask_SwapCantHaveSameMons_JumpTable: @ jump table
 	.4byte .LTask_SwapCantHaveSameMons_Case0 @ case 0
 	.4byte .LTask_SwapCantHaveSameMons_Case1 @ case 1
 	.4byte .LTask_SwapCantHaveSameMons_Case2 @ case 2

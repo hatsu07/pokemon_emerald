@@ -31,8 +31,8 @@ SpriteCB_ResetRtcCursor0: @ 0x0809E1C0
 	mov pc, r0
 	.align 2, 0
 _0809E1F0: .4byte 0x03005B60
-_0809E1F4: .4byte 0x0809E1F8
-_0809E1F8: @ jump table
+_0809E1F4: .4byte .LSpriteCB_ResetRtcCursor0_JumpTable
+.LSpriteCB_ResetRtcCursor0_JumpTable: @ jump table
 	.4byte .LSpriteCB_ResetRtcCursor0_Case0 @ case 0
 	.4byte .LSpriteCB_ResetRtcCursor0_Case1 @ case 1
 	.4byte .LSpriteCB_ResetRtcCursor0_Case2 @ case 2
@@ -178,8 +178,8 @@ SpriteCB_ResetRtcCursor1: @ 0x0809E2DC
 	mov pc, r0
 	.align 2, 0
 _0809E30C: .4byte 0x03005B60
-_0809E310: .4byte 0x0809E314
-_0809E314: @ jump table
+_0809E310: .4byte .LSpriteCB_ResetRtcCursor1_JumpTable
+.LSpriteCB_ResetRtcCursor1_JumpTable: @ jump table
 	.4byte .LSpriteCB_ResetRtcCursor1_Case0 @ case 0
 	.4byte .LSpriteCB_ResetRtcCursor1_Case1 @ case 1
 	.4byte .LSpriteCB_ResetRtcCursor1_Case2 @ case 2
@@ -1171,8 +1171,8 @@ _0809EAF4:
 	mov pc, r0
 	.align 2, 0
 _0809EB00: .4byte 0x03005B68
-_0809EB04: .4byte 0x0809EB08
-_0809EB08: @ jump table
+_0809EB04: .4byte .LTask_ResetRtcScreen_JumpTable
+.LTask_ResetRtcScreen_JumpTable: @ jump table
 	.4byte .LTask_ResetRtcScreen_Case0 @ case 0
 	.4byte .LTask_ResetRtcScreen_Case1 @ case 1
 	.4byte .LTask_ResetRtcScreen_Case2 @ case 2

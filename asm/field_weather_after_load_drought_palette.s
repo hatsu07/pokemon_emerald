@@ -404,8 +404,8 @@ SetFieldWeather: @ 0x080ABB70
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080ABB88: .4byte 0x080ABB8C
-_080ABB8C: @ jump table
+_080ABB88: .4byte .LSetFieldWeather_JumpTable
+.LSetFieldWeather_JumpTable: @ jump table
 	.4byte .LSetFieldWeather_Case0 @ case 0
 	.4byte .LSetFieldWeather_Case1 @ case 1
 	.4byte .LSetFieldWeather_Case2 @ case 2

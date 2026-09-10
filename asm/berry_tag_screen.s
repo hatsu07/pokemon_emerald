@@ -101,8 +101,8 @@ _08177BAC:
 	mov pc, r0
 	.align 2, 0
 _08177BB8: .4byte 0x03002360
-_08177BBC: .4byte 0x08177BC0
-_08177BC0: @ jump table
+_08177BBC: .4byte .LInitBerryTagScreen_JumpTable
+.LInitBerryTagScreen_JumpTable: @ jump table
 	.4byte .LInitBerryTagScreen_Case0 @ case 0
 	.4byte .LInitBerryTagScreen_Case1 @ case 1
 	.4byte .LInitBerryTagScreen_Case2 @ case 2
@@ -310,8 +310,8 @@ _08177D86:
 	.align 2, 0
 _08177D90: .4byte 0x0203B9C0
 _08177D94: .4byte 0x00001808
-_08177D98: .4byte 0x08177D9C
-_08177D9C: @ jump table
+_08177D98: .4byte .LLoadBerryTagGfx_JumpTable
+.LLoadBerryTagGfx_JumpTable: @ jump table
 	.4byte .LLoadBerryTagGfx_Case0 @ case 0
 	.4byte .LLoadBerryTagGfx_Case1 @ case 1
 	.4byte .LLoadBerryTagGfx_Case2 @ case 2
@@ -1787,8 +1787,8 @@ _08178946:
 	mov pc, r0
 	.align 2, 0
 _08178950: .4byte 0x03002360
-_08178954: .4byte 0x08178958
-_08178958: @ jump table
+_08178954: .4byte .LCB2_MysteryEventMenu_JumpTable
+.LCB2_MysteryEventMenu_JumpTable: @ jump table
 	.4byte .LCB2_MysteryEventMenu_Case0 @ case 0
 	.4byte .LCB2_MysteryEventMenu_Case1 @ case 1
 	.4byte .LCB2_MysteryEventMenu_Case2 @ case 2

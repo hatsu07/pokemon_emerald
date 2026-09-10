@@ -393,8 +393,8 @@ _0811155C:
 _08111568: .4byte 0x02022ACC
 _0811156C: .4byte 0x02022ACE
 _08111570: .4byte 0x0000FFFF
-_08111574: .4byte 0x08111578
-_08111578: @ jump table
+_08111574: .4byte .LAnimTask_LoadSandstormBackground_Step_JumpTable
+.LAnimTask_LoadSandstormBackground_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_LoadSandstormBackground_Step_Case0 @ case 0
 	.4byte .LAnimTask_LoadSandstormBackground_Step_Case1 @ case 1
 	.4byte .LAnimTask_LoadSandstormBackground_Step_Case2 @ case 2
@@ -851,8 +851,8 @@ _0811190E:
 	mov pc, r0
 	.align 2, 0
 _08111918: .4byte 0x03005B60
-_0811191C: .4byte 0x08111920
-_08111920: @ jump table
+_0811191C: .4byte .LAnimTask_Rollout_Step_JumpTable
+.LAnimTask_Rollout_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_Rollout_Step_Case0 @ case 0
 	.4byte .LAnimTask_Rollout_Step_Case1 @ case 1
 	.4byte .LAnimTask_Rollout_Step_Case2 @ case 2
@@ -1033,8 +1033,8 @@ CreateRolloutDirtSprite: @ 0x08111A64
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08111A80: .4byte 0x08111A84
-_08111A84: @ jump table
+_08111A80: .4byte .LCreateRolloutDirtSprite_JumpTable
+.LCreateRolloutDirtSprite_JumpTable: @ jump table
 	.4byte .LCreateRolloutDirtSprite_Case0 @ case 0
 	.4byte .LCreateRolloutDirtSprite_Case1_2 @ case 1
 	.4byte .LCreateRolloutDirtSprite_Case1_2 @ case 2

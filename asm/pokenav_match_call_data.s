@@ -15,8 +15,8 @@ MatchCallGetFunctionIndex: @ 0x081D0C90
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081D0CA4: .4byte 0x081D0CA8
-_081D0CA8: @ jump table
+_081D0CA4: .4byte .LMatchCallGetFunctionIndex_JumpTable
+.LMatchCallGetFunctionIndex_JumpTable: @ jump table
 	.4byte .LMatchCallGetFunctionIndex_Case0 @ case 0
 	.4byte .LMatchCallGetFunctionIndex_Case1_5 @ case 1
 	.4byte .LMatchCallGetFunctionIndex_Case2 @ case 2

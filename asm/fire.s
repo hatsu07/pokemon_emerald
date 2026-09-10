@@ -819,8 +819,8 @@ _08109D3C:
 	mov pc, r0
 	.align 2, 0
 _08109D48: .4byte 0x03005B60
-_08109D4C: .4byte 0x08109D50
-_08109D50: @ jump table
+_08109D4C: .4byte .LAnimTask_EruptionLaunchRocks_Step_JumpTable
+.LAnimTask_EruptionLaunchRocks_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case0 @ case 0
 	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case1 @ case 1
 	.4byte .LAnimTask_EruptionLaunchRocks_Step_Case2 @ case 2

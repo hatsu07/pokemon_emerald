@@ -746,8 +746,8 @@ _080B0512:
 	mov pc, r0
 	.align 2, 0
 _080B0534: .4byte 0x02036FB8
-_080B0538: .4byte 0x080B053C
-_080B053C: @ jump table
+_080B0538: .4byte .LBattleSetup_GetTerrainId_JumpTable
+.LBattleSetup_GetTerrainId_JumpTable: @ jump table
 	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 0
 	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 1
 	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 2
@@ -1609,8 +1609,8 @@ IsPlayerDefeated: @ 0x080B0B94
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080B0BA8: .4byte 0x080B0BAC
-_080B0BAC: @ jump table
+_080B0BA8: .4byte .LIsPlayerDefeated_JumpTable
+.LIsPlayerDefeated_JumpTable: @ jump table
 	.4byte .LIsPlayerDefeated_Case0_3_4_5_6 @ case 0
 	.4byte .LIsPlayerDefeated_Case1_2 @ case 1
 	.4byte .LIsPlayerDefeated_Case1_2 @ case 2
@@ -1710,8 +1710,8 @@ _080B0C62:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080B0C74: .4byte 0x080B0C78
-_080B0C78: @ jump table
+_080B0C74: .4byte .LTrainerBattleLoadArgs_JumpTable
+.LTrainerBattleLoadArgs_JumpTable: @ jump table
 	.4byte .LTrainerBattleLoadArgs_Case0 @ case 0
 	.4byte .LTrainerBattleLoadArgs_Case1 @ case 1
 	.4byte .LTrainerBattleLoadArgs_Case2 @ case 2
@@ -1818,8 +1818,8 @@ _080B0D3C:
 	mov pc, r0
 	.align 2, 0
 _080B0D48: .4byte 0x02038868
-_080B0D4C: .4byte 0x080B0D50
-_080B0D50: @ jump table
+_080B0D4C: .4byte .LBattleSetup_ConfigureTrainerBattle_JumpTable
+.LBattleSetup_ConfigureTrainerBattle_JumpTable: @ jump table
 	.4byte .LBattleSetup_ConfigureTrainerBattle_Case0 @ case 0
 	.4byte .LBattleSetup_ConfigureTrainerBattle_Case1 @ case 1
 	.4byte .LBattleSetup_ConfigureTrainerBattle_Case2 @ case 2
@@ -2711,8 +2711,8 @@ _080B1476:
 	.align 2, 0
 _080B149C: .4byte 0x0203886C
 _080B14A0: .4byte 0x02038868
-_080B14A4: .4byte 0x080B14A8
-_080B14A8: @ jump table
+_080B14A4: .4byte .LSetUpTrainerEncounterMusic_JumpTable
+.LSetUpTrainerEncounterMusic_JumpTable: @ jump table
 	.4byte .LSetUpTrainerEncounterMusic_Case0 @ case 0
 	.4byte .LSetUpTrainerEncounterMusic_Case1 @ case 1
 	.4byte .LSetUpTrainerEncounterMusic_Case2 @ case 2

@@ -17,8 +17,8 @@ GetBattlerForBattleScript: @ 0x0803F00C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0803F024: .4byte 0x0803F028
-_0803F028: @ jump table
+_0803F024: .4byte .LGetBattlerForBattleScript_JumpTable
+.LGetBattlerForBattleScript_JumpTable: @ jump table
 	.4byte .LGetBattlerForBattleScript_Case0 @ case 0
 	.4byte .LGetBattlerForBattleScript_Case1 @ case 1
 	.4byte .LGetBattlerForBattleScript_Case2 @ case 2
@@ -1896,8 +1896,8 @@ _0803FEBC: .4byte 0x02023EB0
 _0803FEC0: .4byte 0x02024140
 _0803FEC4: .4byte 0x02023EB4
 _0803FEC8: .4byte gBitTable
-_0803FECC: .4byte 0x0803FED0
-_0803FED0: @ jump table
+_0803FECC: .4byte .LDoFieldEndTurnEffects_JumpTable
+.LDoFieldEndTurnEffects_JumpTable: @ jump table
 	.4byte .LDoFieldEndTurnEffects_Case0 @ case 0
 	.4byte .LDoFieldEndTurnEffects_Case1 @ case 1
 	.4byte .LDoFieldEndTurnEffects_Case2 @ case 2
@@ -2785,8 +2785,8 @@ _080405FA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08040604: .4byte 0x08040608
-_08040608: @ jump table
+_08040604: .4byte .LDoBattlerEndTurnEffects_JumpTable
+.LDoBattlerEndTurnEffects_JumpTable: @ jump table
 	.4byte .LDoBattlerEndTurnEffects_Case0 @ case 0
 	.4byte .LDoBattlerEndTurnEffects_Case1 @ case 1
 	.4byte .LDoBattlerEndTurnEffects_Case2 @ case 2
@@ -4512,8 +4512,8 @@ _080413C2:
 	mov pc, r0
 	.align 2, 0
 _080413CC: .4byte 0x02024140
-_080413D0: .4byte 0x080413D4
-_080413D4: @ jump table
+_080413D0: .4byte .LHandleFaintedMonActions_JumpTable
+.LHandleFaintedMonActions_JumpTable: @ jump table
 	.4byte .LHandleFaintedMonActions_Case0 @ case 0
 	.4byte .LHandleFaintedMonActions_Case1 @ case 1
 	.4byte .LHandleFaintedMonActions_Case2 @ case 2
@@ -4917,8 +4917,8 @@ _080416EC:
 	mov pc, r0
 	.align 2, 0
 _080416F8: .4byte 0x000001A3
-_080416FC: .4byte 0x08041700
-_08041700: @ jump table
+_080416FC: .4byte .LAtkCanceller_UnableToUseMove_JumpTable
+.LAtkCanceller_UnableToUseMove_JumpTable: @ jump table
 	.4byte .LAtkCanceller_UnableToUseMove_Case0 @ case 0
 	.4byte .LAtkCanceller_UnableToUseMove_Case1 @ case 1
 	.4byte .LAtkCanceller_UnableToUseMove_Case2 @ case 2
@@ -6715,8 +6715,8 @@ _080425F6:
 	mov pc, r0
 	.align 2, 0
 _08042600: .4byte gBattleMoves
-_08042604: .4byte 0x08042608
-_08042608: @ jump table
+_08042604: .4byte .LAbilityBattleEffects_JumpTable1
+.LAbilityBattleEffects_JumpTable1: @ jump table
 	.4byte _08042658 @ case 0
 	.4byte .LAbilityBattleEffects_Case1 @ case 1
 	.4byte .LAbilityBattleEffects_Case2 @ case 2
@@ -6820,8 +6820,8 @@ _080426C6:
 	mov pc, r0
 	.align 2, 0
 _080426EC: .4byte 0x02022C90
-_080426F0: .4byte 0x080426F4
-_080426F4: @ jump table
+_080426F0: .4byte .LAbilityBattleEffects_JumpTable2
+.LAbilityBattleEffects_JumpTable2: @ jump table
 	.4byte .LAbilityBattleEffects_Case0_2_10 @ case 0
 	.4byte .LAbilityBattleEffects_Case1_3_4_6_7_8 @ case 1
 	.4byte .LAbilityBattleEffects_Case0_2_10 @ case 2
@@ -7662,8 +7662,8 @@ _08042DF8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08042E04: .4byte 0x08042E08
-_08042E08: @ jump table
+_08042E04: .4byte .LAbilityBattleEffects_JumpTable3
+.LAbilityBattleEffects_JumpTable3: @ jump table
 	.4byte _08043224 @ case 0
 	.4byte _0804405E @ case 1
 	.4byte _0804405E @ case 2
@@ -8490,8 +8490,8 @@ _08043572:
 	.align 2, 0
 _0804357C: .4byte 0x02023D10
 _08043580: .4byte 0x02023D28
-_08043584: .4byte 0x08043588
-_08043588: @ jump table
+_08043584: .4byte .LAbilityBattleEffects_JumpTable4
+.LAbilityBattleEffects_JumpTable4: @ jump table
 	.4byte _080436EC @ case 0
 	.4byte .LAbilityBattleEffects_Case1_2_3_4_6_7_9_11_12_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64 @ case 1
 	.4byte .LAbilityBattleEffects_Case1_2_3_4_6_7_9_11_12_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64 @ case 2
@@ -10014,8 +10014,8 @@ _080441FC:
 	.align 2, 0
 _08044208: .4byte 0x02023D28
 _0804420C: .4byte 0x02023EB0
-_08044210: .4byte 0x08044214
-_08044214: @ jump table
+_08044210: .4byte .LItemBattleEffects_JumpTable1
+.LItemBattleEffects_JumpTable1: @ jump table
 	.4byte _08044228 @ case 0
 	.4byte _080442C8 @ case 1
 	.4byte .LItemBattleEffects_Case2 @ case 2
@@ -10117,8 +10117,8 @@ _080442E6:
 	mov pc, r0
 	.align 2, 0
 _080442F0: .4byte 0x02023D28
-_080442F4: .4byte 0x080442F8
-_080442F8: @ jump table
+_080442F4: .4byte .LItemBattleEffects_JumpTable2
+.LItemBattleEffects_JumpTable2: @ jump table
 	.4byte _080443A4 @ case 0
 	.4byte _08044B84 @ case 1
 	.4byte _08044C48 @ case 2
@@ -11615,8 +11615,8 @@ _08044F18:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08044F24: .4byte 0x08044F28
-_08044F28: @ jump table
+_08044F24: .4byte .LItemBattleEffects_JumpTable3
+.LItemBattleEffects_JumpTable3: @ jump table
 	.4byte _08044F94 @ case 0
 	.4byte _08045084 @ case 1
 	.4byte _08044FD0 @ case 2
@@ -12346,8 +12346,8 @@ _08045550:
 	mov pc, r0
 	.align 2, 0
 _0804555C: .4byte gBattleMoves
-_08045560: .4byte 0x08045564
-_08045564: @ jump table
+_08045560: .4byte .LGetMoveTarget_JumpTable
+.LGetMoveTarget_JumpTable: @ jump table
 	.4byte .LGetMoveTarget_Case0 @ case 0
 	.4byte .LGetMoveTarget_Case1_8_32_64 @ case 1
 	.4byte .LGetMoveTarget_Case2_16 @ case 2

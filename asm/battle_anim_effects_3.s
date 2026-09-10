@@ -432,8 +432,8 @@ AnimMeanLookEye_Step3: @ 0x0815A32C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0815A344: .4byte 0x0815A348
-_0815A348: @ jump table
+_0815A344: .4byte .LAnimMeanLookEye_Step3_JumpTable
+.LAnimMeanLookEye_Step3_JumpTable: @ jump table
 	.4byte .LAnimMeanLookEye_Step3_Case0_1 @ case 0
 	.4byte .LAnimMeanLookEye_Step3_Case0_1 @ case 1
 	.4byte .LAnimMeanLookEye_Step3_Case2_3 @ case 2
@@ -1180,8 +1180,8 @@ AnimSpotlight_Step1: @ 0x0815A8DC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0815A8F4: .4byte 0x0815A8F8
-_0815A8F8: @ jump table
+_0815A8F4: .4byte .LAnimSpotlight_Step1_JumpTable
+.LAnimSpotlight_Step1_JumpTable: @ jump table
 	.4byte .LAnimSpotlight_Step1_Case0 @ case 0
 	.4byte .LAnimSpotlight_Step1_Case1_3 @ case 1
 	.4byte .LAnimSpotlight_Step1_Case2 @ case 2
@@ -2064,8 +2064,8 @@ _0815AFB0:
 	mov pc, r0
 	.align 2, 0
 _0815AFBC: .4byte 0x03005B60
-_0815AFC0: .4byte 0x0815AFC4
-_0815AFC4: @ jump table
+_0815AFC0: .4byte .LTormentAttacker_Step_JumpTable
+.LTormentAttacker_Step_JumpTable: @ jump table
 	.4byte .LTormentAttacker_Step_Case0 @ case 0
 	.4byte .LTormentAttacker_Step_Case1 @ case 1
 	.4byte .LTormentAttacker_Step_Case2 @ case 2
@@ -3061,8 +3061,8 @@ _0815B732:
 	mov pc, r0
 	.align 2, 0
 _0815B73C: .4byte 0x03005B60
-_0815B740: .4byte 0x0815B744
-_0815B744: @ jump table
+_0815B740: .4byte .LAnimTask_TransformMon_JumpTable
+.LAnimTask_TransformMon_JumpTable: @ jump table
 	.4byte .LAnimTask_TransformMon_Case0 @ case 0
 	.4byte .LAnimTask_TransformMon_Case1 @ case 1
 	.4byte .LAnimTask_TransformMon_Case2 @ case 2
@@ -3511,8 +3511,8 @@ _0815BADE:
 	mov pc, r0
 	.align 2, 0
 _0815BAE8: .4byte 0x03005B60
-_0815BAEC: .4byte 0x0815BAF0
-_0815BAF0: @ jump table
+_0815BAEC: .4byte .LAnimTask_MorningSunLightBeam_JumpTable
+.LAnimTask_MorningSunLightBeam_JumpTable: @ jump table
 	.4byte .LAnimTask_MorningSunLightBeam_Case0 @ case 0
 	.4byte .LAnimTask_MorningSunLightBeam_Case1 @ case 1
 	.4byte .LAnimTask_MorningSunLightBeam_Case2 @ case 2
@@ -4146,8 +4146,8 @@ _0815BFFE:
 	mov pc, r0
 	.align 2, 0
 _0815C008: .4byte 0x03005B60
-_0815C00C: .4byte 0x0815C010
-_0815C010: @ jump table
+_0815C00C: .4byte .LAnimTask_DoomDesireLightBeam_JumpTable
+.LAnimTask_DoomDesireLightBeam_JumpTable: @ jump table
 	.4byte .LAnimTask_DoomDesireLightBeam_Case0 @ case 0
 	.4byte .LAnimTask_DoomDesireLightBeam_Case1 @ case 1
 	.4byte .LAnimTask_DoomDesireLightBeam_Case2 @ case 2
@@ -9528,8 +9528,8 @@ _0815E9A6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0815E9B0: .4byte 0x0815E9B4
-_0815E9B4: @ jump table
+_0815E9B0: .4byte .LAnimHelpingHandClapStep_JumpTable
+.LAnimHelpingHandClapStep_JumpTable: @ jump table
 	.4byte .LAnimHelpingHandClapStep_Case0 @ case 0
 	.4byte .LAnimHelpingHandClapStep_Case1 @ case 1
 	.4byte .LAnimHelpingHandClapStep_Case2 @ case 2
@@ -9864,8 +9864,8 @@ _0815EC36:
 	mov pc, r0
 	.align 2, 0
 _0815EC40: .4byte 0x03005B60
-_0815EC44: .4byte 0x0815EC48
-_0815EC48: @ jump table
+_0815EC44: .4byte .LAnimTask_HelpingHandAttackerMovementStep_JumpTable
+.LAnimTask_HelpingHandAttackerMovementStep_JumpTable: @ jump table
 	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case0 @ case 0
 	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case1 @ case 1
 	.4byte .LAnimTask_HelpingHandAttackerMovementStep_Case2 @ case 2
@@ -10140,8 +10140,8 @@ _0815EE4E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0815EE58: .4byte 0x0815EE5C
-_0815EE5C: @ jump table
+_0815EE58: .4byte .LAnimForesightMagnifyingGlassStep_JumpTable1
+.LAnimForesightMagnifyingGlassStep_JumpTable1: @ jump table
 	.4byte .LAnimForesightMagnifyingGlassStep_Case0 @ case 0
 	.4byte _0815EF70 @ case 1
 	.4byte _0815EFD8 @ case 2
@@ -10158,8 +10158,8 @@ _0815EE5C: @ jump table
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0815EE84: .4byte 0x0815EE88
-_0815EE88: @ jump table
+_0815EE84: .4byte .LAnimForesightMagnifyingGlassStep_JumpTable2
+.LAnimForesightMagnifyingGlassStep_JumpTable2: @ jump table
 	.4byte .LAnimForesightMagnifyingGlassStep_Case0_4 @ case 0
 	.4byte _0815EEC0 @ case 1
 	.4byte _0815EEE2 @ case 2
@@ -10907,8 +10907,8 @@ _0815F436:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0815F440: .4byte 0x0815F444
-_0815F444: @ jump table
+_0815F440: .4byte .LAnimBlockXStep_JumpTable
+.LAnimBlockXStep_JumpTable: @ jump table
 	.4byte .LAnimBlockXStep_Case0 @ case 0
 	.4byte .LAnimBlockXStep_Case1 @ case 1
 	.4byte .LAnimBlockXStep_Case2 @ case 2
@@ -11443,8 +11443,8 @@ _0815F852:
 	mov pc, r0
 	.align 2, 0
 _0815F85C: .4byte 0x03005B60
-_0815F860: .4byte 0x0815F864
-_0815F864: @ jump table
+_0815F860: .4byte .LAnimTask_SnatchOpposingMonMove_JumpTable
+.LAnimTask_SnatchOpposingMonMove_JumpTable: @ jump table
 	.4byte .LAnimTask_SnatchOpposingMonMove_Case0 @ case 0
 	.4byte .LAnimTask_SnatchOpposingMonMove_Case1 @ case 1
 	.4byte .LAnimTask_SnatchOpposingMonMove_Case2 @ case 2
@@ -12272,8 +12272,8 @@ _0815FF18:
 	mov pc, r0
 	.align 2, 0
 _0815FF24: .4byte 0x03005B60
-_0815FF28: .4byte 0x0815FF2C
-_0815FF2C: @ jump table
+_0815FF28: .4byte .LAnimTask_SnatchPartnerMove_JumpTable
+.LAnimTask_SnatchPartnerMove_JumpTable: @ jump table
 	.4byte .LAnimTask_SnatchPartnerMove_Case0 @ case 0
 	.4byte .LAnimTask_SnatchPartnerMove_Case1 @ case 1
 	.4byte .LAnimTask_SnatchPartnerMove_Case2 @ case 2

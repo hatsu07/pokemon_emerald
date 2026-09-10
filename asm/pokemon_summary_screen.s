@@ -269,8 +269,8 @@ _081BF484:
 	mov pc, r0
 	.align 2, 0
 _081BF490: .4byte 0x03002360
-_081BF494: .4byte 0x081BF498
-_081BF498: @ jump table
+_081BF494: .4byte .LSummaryScreen_LoadGraphics_JumpTable
+.LSummaryScreen_LoadGraphics_JumpTable: @ jump table
 	.4byte .LSummaryScreen_LoadGraphics_Case0 @ case 0
 	.4byte .LSummaryScreen_LoadGraphics_Case1 @ case 1
 	.4byte .LSummaryScreen_LoadGraphics_Case2 @ case 2
@@ -680,8 +680,8 @@ _081BF828:
 	.align 2, 0
 _081BF834: .4byte 0x0203CBE8
 _081BF838: .4byte 0x000040F0
-_081BF83C: .4byte 0x081BF840
-_081BF840: @ jump table
+_081BF83C: .4byte .LSummaryScreen_DecompressGraphics_JumpTable
+.LSummaryScreen_DecompressGraphics_JumpTable: @ jump table
 	.4byte .LSummaryScreen_DecompressGraphics_Case0 @ case 0
 	.4byte .LSummaryScreen_DecompressGraphics_Case1 @ case 1
 	.4byte .LSummaryScreen_DecompressGraphics_Case2 @ case 2
@@ -1645,8 +1645,8 @@ _081C0052:
 	mov pc, r0
 	.align 2, 0
 _081C005C: .4byte 0x03005B68
-_081C0060: .4byte 0x081C0064
-_081C0064: @ jump table
+_081C0060: .4byte .LTask_ChangeSummaryMon_JumpTable
+.LTask_ChangeSummaryMon_JumpTable: @ jump table
 	.4byte .LTask_ChangeSummaryMon_Case0 @ case 0
 	.4byte .LTask_ChangeSummaryMon_Case1 @ case 1
 	.4byte .LTask_ChangeSummaryMon_Case2 @ case 2
@@ -6444,8 +6444,8 @@ Task_PrintInfoPage: @ 0x081C2734
 	mov pc, r0
 	.align 2, 0
 _081C275C: .4byte 0x03005B68
-_081C2760: .4byte 0x081C2764
-_081C2764: @ jump table
+_081C2760: .4byte .LTask_PrintInfoPage_JumpTable
+.LTask_PrintInfoPage_JumpTable: @ jump table
 	.4byte .LTask_PrintInfoPage_Case0 @ case 0
 	.4byte .LTask_PrintInfoPage_Case1 @ case 1
 	.4byte .LTask_PrintInfoPage_Case2 @ case 2
@@ -7296,8 +7296,8 @@ Task_PrintSkillsPage: @ 0x081C2DE0
 	mov pc, r0
 	.align 2, 0
 _081C2E08: .4byte 0x03005B68
-_081C2E0C: .4byte 0x081C2E10
-_081C2E10: @ jump table
+_081C2E0C: .4byte .LTask_PrintSkillsPage_JumpTable
+.LTask_PrintSkillsPage_JumpTable: @ jump table
 	.4byte .LTask_PrintSkillsPage_Case0 @ case 0
 	.4byte .LTask_PrintSkillsPage_Case1 @ case 1
 	.4byte .LTask_PrintSkillsPage_Case2 @ case 2
@@ -7813,8 +7813,8 @@ Task_PrintBattleMoves: @ 0x081C3244
 	mov pc, r0
 	.align 2, 0
 _081C326C: .4byte 0x03005B68
-_081C3270: .4byte 0x081C3274
-_081C3274: @ jump table
+_081C3270: .4byte .LTask_PrintBattleMoves_JumpTable
+.LTask_PrintBattleMoves_JumpTable: @ jump table
 	.4byte .LTask_PrintBattleMoves_Case0 @ case 0
 	.4byte .LTask_PrintBattleMoves_Case1 @ case 1
 	.4byte .LTask_PrintBattleMoves_Case2 @ case 2
@@ -8206,8 +8206,8 @@ Task_PrintContestMoves: @ 0x081C3590
 	mov pc, r0
 	.align 2, 0
 _081C35B8: .4byte 0x03005B68
-_081C35BC: .4byte 0x081C35C0
-_081C35C0: @ jump table
+_081C35BC: .4byte .LTask_PrintContestMoves_JumpTable
+.LTask_PrintContestMoves_JumpTable: @ jump table
 	.4byte .LTask_PrintContestMoves_Case0 @ case 0
 	.4byte .LTask_PrintContestMoves_Case1 @ case 1
 	.4byte .LTask_PrintContestMoves_Case2 @ case 2

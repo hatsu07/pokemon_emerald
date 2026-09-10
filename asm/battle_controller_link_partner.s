@@ -1263,8 +1263,8 @@ _0814B976:
 	.align 2, 0
 _0814B980: .4byte 0x02022D08
 _0814B984: .4byte 0x02023D08
-_0814B988: .4byte 0x0814B98C
-_0814B98C: @ jump table
+_0814B988: .4byte .LCopyLinkPartnerMonData_JumpTable
+.LCopyLinkPartnerMonData_JumpTable: @ jump table
 	.4byte .LCopyLinkPartnerMonData_Case0 @ case 0
 	.4byte .LCopyLinkPartnerMonData_Case1 @ case 1
 	.4byte .LCopyLinkPartnerMonData_Case2 @ case 2
@@ -2252,8 +2252,8 @@ _0814C188:
 	.align 2, 0
 _0814C194: .4byte 0x02023D08
 _0814C198: .4byte 0x02022D0B
-_0814C19C: .4byte 0x0814C1A0
-_0814C1A0: @ jump table
+_0814C19C: .4byte .LSetLinkPartnerMonData_JumpTable
+.LSetLinkPartnerMonData_JumpTable: @ jump table
 	.4byte .LSetLinkPartnerMonData_Case0 @ case 0
 	.4byte .LSetLinkPartnerMonData_Case1 @ case 1
 	.4byte .LSetLinkPartnerMonData_Case2 @ case 2

@@ -4579,8 +4579,8 @@ GetStatusIconForBattlerId: @ 0x08074118
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08074134: .4byte 0x08074138
-_08074138: @ jump table
+_08074134: .4byte .LGetStatusIconForBattlerId_JumpTable
+.LGetStatusIconForBattlerId_JumpTable: @ jump table
 	.4byte .LGetStatusIconForBattlerId_Case0 @ case 0
 	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 1
 	.4byte .LGetStatusIconForBattlerId_Case1_2_4_5_7_8_10_11 @ case 2

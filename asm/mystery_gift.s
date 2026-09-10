@@ -1069,8 +1069,8 @@ MysteryGift_GetCardStatFromLinkData: @ 0x0801B244
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801B258: .4byte 0x0801B25C
-_0801B25C: @ jump table
+_0801B258: .4byte .LMysteryGift_GetCardStatFromLinkData_JumpTable
+.LMysteryGift_GetCardStatFromLinkData_JumpTable: @ jump table
 	.4byte .LMysteryGift_GetCardStatFromLinkData_Case0 @ case 0
 	.4byte .LMysteryGift_GetCardStatFromLinkData_Case1 @ case 1
 	.4byte .LMysteryGift_GetCardStatFromLinkData_Case2 @ case 2
@@ -1137,8 +1137,8 @@ IncrementCardStat: @ 0x0801B2B0
 	.align 2, 0
 _0801B2D8: .4byte 0x03005AEC
 _0801B2DC: .4byte 0x00003314
-_0801B2E0: .4byte 0x0801B2E4
-_0801B2E4: @ jump table
+_0801B2E0: .4byte .LIncrementCardStat_JumpTable
+.LIncrementCardStat_JumpTable: @ jump table
 	.4byte _0801B2F8 @ case 0
 	.4byte _0801B304 @ case 1
 	.4byte _0801B310 @ case 2

@@ -544,8 +544,8 @@ _0800BD58:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0800BD6C: .4byte 0x0800BD70
-_0800BD70: @ jump table
+_0800BD6C: .4byte .Lrfu_LMAN_stopManager_JumpTable
+.Lrfu_LMAN_stopManager_JumpTable: @ jump table
 	.4byte .Lrfu_LMAN_stopManager_Case0 @ case 0
 	.4byte .Lrfu_LMAN_stopManager_Case1_2 @ case 1
 	.4byte .Lrfu_LMAN_stopManager_Case1_2 @ case 2
@@ -930,8 +930,8 @@ _0800C04E:
 	mov pc, r0
 	.align 2, 0
 _0800C058: .4byte 0x030041E0
-_0800C05C: .4byte 0x0800C060
-_0800C060: @ jump table
+_0800C05C: .4byte .Lrfu_LMAN_manager_entity_JumpTable
+.Lrfu_LMAN_manager_entity_JumpTable: @ jump table
 	.4byte .Lrfu_LMAN_manager_entity_Case0 @ case 0
 	.4byte .Lrfu_LMAN_manager_entity_Case1 @ case 1
 	.4byte .Lrfu_LMAN_manager_entity_Case2 @ case 2
@@ -1209,8 +1209,8 @@ _0800C29C:
 	mov pc, r0
 	.align 2, 0
 _0800C2A8: .4byte 0x030041E0
-_0800C2AC: .4byte 0x0800C2B0
-_0800C2B0: @ jump table
+_0800C2AC: .4byte .Lrfu_LMAN_REQ_callback_JumpTable
+.Lrfu_LMAN_REQ_callback_JumpTable: @ jump table
 	.4byte .Lrfu_LMAN_REQ_callback_Case0 @ case 0
 	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 1
 	.4byte .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44 @ case 2
@@ -3131,8 +3131,8 @@ rfu_LMAN_forceChangeSP: @ 0x0800D114
 	mov pc, r0
 	.align 2, 0
 _0800D134: .4byte 0x030041E0
-_0800D138: .4byte 0x0800D13C
-_0800D13C: @ jump table
+_0800D138: .4byte .Lrfu_LMAN_forceChangeSP_JumpTable
+.Lrfu_LMAN_forceChangeSP_JumpTable: @ jump table
 	.4byte .Lrfu_LMAN_forceChangeSP_Case0 @ case 0
 	.4byte .Lrfu_LMAN_forceChangeSP_Case1 @ case 1
 	.4byte .Lrfu_LMAN_forceChangeSP_Case2_3 @ case 2
@@ -5415,8 +5415,8 @@ _0800E220:
 	mov pc, r0
 	.align 2, 0
 _0800E22C: .4byte 0x030050A0
-_0800E230: .4byte 0x0800E234
-_0800E234: @ jump table
+_0800E230: .4byte .LTask_ParentSearchForChildren_JumpTable
+.LTask_ParentSearchForChildren_JumpTable: @ jump table
 	.4byte .LTask_ParentSearchForChildren_Case0 @ case 0
 	.4byte .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17 @ case 1
 	.4byte .LTask_ParentSearchForChildren_Case2 @ case 2
@@ -5662,8 +5662,8 @@ _0800E422:
 	mov pc, r0
 	.align 2, 0
 _0800E42C: .4byte 0x030050A0
-_0800E430: .4byte 0x0800E434
-_0800E434: @ jump table
+_0800E430: .4byte .LTask_ChildSearchForParent_JumpTable
+.LTask_ChildSearchForParent_JumpTable: @ jump table
 	.4byte .LTask_ChildSearchForParent_Case0 @ case 0
 	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 1
 	.4byte .LTask_ChildSearchForParent_Case1_2_3_4_5_7_8_10 @ case 2
@@ -5916,8 +5916,8 @@ _0800E648:
 	.align 2, 0
 _0800E654: .4byte 0x030041E0
 _0800E658: .4byte 0x030050A0
-_0800E65C: .4byte 0x0800E660
-_0800E660: @ jump table
+_0800E65C: .4byte .LTask_UnionRoomListen_JumpTable
+.LTask_UnionRoomListen_JumpTable: @ jump table
 	.4byte .LTask_UnionRoomListen_Case0 @ case 0
 	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 1
 	.4byte .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18 @ case 2
@@ -10102,8 +10102,8 @@ _08010608: .4byte sSlotToLinkPlayerTableId
 _0801060C: .4byte 0x000009A1
 _08010610: .4byte 0x00000996
 _08010614: .4byte 0x03005B60
-_08010618: .4byte 0x0801061C
-_0801061C: @ jump table
+_08010618: .4byte .LTask_PlayerExchangeUpdate_JumpTable
+.LTask_PlayerExchangeUpdate_JumpTable: @ jump table
 	.4byte .LTask_PlayerExchangeUpdate_Case0 @ case 0
 	.4byte .LTask_PlayerExchangeUpdate_Case1 @ case 1
 	.4byte .LTask_PlayerExchangeUpdate_Case2 @ case 2

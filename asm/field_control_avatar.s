@@ -758,8 +758,8 @@ _0809BD68:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0809BD78: .4byte 0x0809BD7C
-_0809BD7C: @ jump table
+_0809BD78: .4byte .LGetInteractedBackgroundEventScript_JumpTable
+.LGetInteractedBackgroundEventScript_JumpTable: @ jump table
 	.4byte .LGetInteractedBackgroundEventScript_Case0 @ case 0
 	.4byte .LGetInteractedBackgroundEventScript_Case1 @ case 1
 	.4byte .LGetInteractedBackgroundEventScript_Case2 @ case 2

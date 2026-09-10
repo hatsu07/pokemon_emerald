@@ -212,8 +212,8 @@ _081359DC:
 	mov pc, r0
 	.align 2, 0
 _081359E8: .4byte 0x03002360
-_081359EC: .4byte 0x081359F0
-_081359F0: @ jump table
+_081359EC: .4byte .LInitPokeblockMenu_JumpTable
+.LInitPokeblockMenu_JumpTable: @ jump table
 	.4byte .LInitPokeblockMenu_Case0 @ case 0
 	.4byte .LInitPokeblockMenu_Case1 @ case 1
 	.4byte .LInitPokeblockMenu_Case2 @ case 2
@@ -522,8 +522,8 @@ LoadPokeblockMenuGfx: @ 0x08135C88
 	.align 2, 0
 _08135CA8: .4byte 0x0203A81C
 _08135CAC: .4byte 0x00000D36
-_08135CB0: .4byte 0x08135CB4
-_08135CB4: @ jump table
+_08135CB0: .4byte .LLoadPokeblockMenuGfx_JumpTable
+.LLoadPokeblockMenuGfx_JumpTable: @ jump table
 	.4byte .LLoadPokeblockMenuGfx_Case0 @ case 0
 	.4byte .LLoadPokeblockMenuGfx_Case1 @ case 1
 	.4byte .LLoadPokeblockMenuGfx_Case2 @ case 2

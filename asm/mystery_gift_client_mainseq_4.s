@@ -25,8 +25,8 @@ _0801D464:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801D470: .4byte 0x0801D474
-_0801D474: @ jump table
+_0801D470: .4byte .Lmainseq_4_JumpTable
+.Lmainseq_4_JumpTable: @ jump table
 	.4byte .Lmainseq_4_Case0 @ case 0
 	.4byte .Lmainseq_4_Case1 @ case 1
 	.4byte .Lmainseq_4_Case2 @ case 2

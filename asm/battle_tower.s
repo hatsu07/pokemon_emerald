@@ -3389,8 +3389,8 @@ HandleSpecialTrainerBattleEnd: @ 0x081638D4
 	mov pc, r0
 	.align 2, 0
 _081638F0: .4byte 0x02024118
-_081638F4: .4byte 0x081638F8
-_081638F8: @ jump table
+_081638F4: .4byte .LHandleSpecialTrainerBattleEnd_JumpTable
+.LHandleSpecialTrainerBattleEnd_JumpTable: @ jump table
 	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 0
 	.4byte .LHandleSpecialTrainerBattleEnd_Case1 @ case 1
 	.4byte .LHandleSpecialTrainerBattleEnd_Case2 @ case 2
@@ -3520,8 +3520,8 @@ _08163A02:
 	.align 2, 0
 _08163A0C: .4byte 0x02024118
 _08163A10: .4byte 0x02037280
-_08163A14: .4byte 0x08163A18
-_08163A18: @ jump table
+_08163A14: .4byte .LDoSpecialTrainerBattle_JumpTable
+.LDoSpecialTrainerBattle_JumpTable: @ jump table
 	.4byte .LDoSpecialTrainerBattle_Case0 @ case 0
 	.4byte .LDoSpecialTrainerBattle_Case1 @ case 1
 	.4byte .LDoSpecialTrainerBattle_Case2 @ case 2
@@ -5153,8 +5153,8 @@ _08164794:
 	mov pc, r0
 	.align 2, 0
 _081647A0: .4byte 0x02037282
-_081647A4: .4byte 0x081647A8
-_081647A8: @ jump table
+_081647A4: .4byte .LShowPartnerCandidateMessage_JumpTable
+.LShowPartnerCandidateMessage_JumpTable: @ jump table
 	.4byte .LShowPartnerCandidateMessage_Case0 @ case 0
 	.4byte .LShowPartnerCandidateMessage_Case1 @ case 1
 	.4byte .LShowPartnerCandidateMessage_Case2 @ case 2
@@ -5518,8 +5518,8 @@ _08164A9C: .4byte 0x00000CA9
 _08164AA0: .4byte 0x000040CE
 _08164AA4: .4byte 0x00000CB2
 _08164AA8: .4byte 0x02037290
-_08164AAC: .4byte 0x08164AB0
-_08164AB0: @ jump table
+_08164AAC: .4byte .LLoadLinkMultiOpponentsData_JumpTable
+.LLoadLinkMultiOpponentsData_JumpTable: @ jump table
 	.4byte .LLoadLinkMultiOpponentsData_Case0 @ case 0
 	.4byte .LLoadLinkMultiOpponentsData_Case1 @ case 1
 	.4byte .LLoadLinkMultiOpponentsData_Case2 @ case 2

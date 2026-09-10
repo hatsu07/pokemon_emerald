@@ -1742,8 +1742,8 @@ _08064D62:
 	.align 2, 0
 _08064D6C: .4byte 0x02022D08
 _08064D70: .4byte 0x02023D08
-_08064D74: .4byte 0x08064D78
-_08064D78: @ jump table
+_08064D74: .4byte .LCopyLinkOpponentMonData_JumpTable
+.LCopyLinkOpponentMonData_JumpTable: @ jump table
 	.4byte .LCopyLinkOpponentMonData_Case0 @ case 0
 	.4byte .LCopyLinkOpponentMonData_Case1 @ case 1
 	.4byte .LCopyLinkOpponentMonData_Case2 @ case 2
@@ -2732,8 +2732,8 @@ _08065576:
 	.align 2, 0
 _08065580: .4byte 0x02023D08
 _08065584: .4byte 0x02022D0B
-_08065588: .4byte 0x0806558C
-_0806558C: @ jump table
+_08065588: .4byte .LSetLinkOpponentMonData_JumpTable
+.LSetLinkOpponentMonData_JumpTable: @ jump table
 	.4byte .LSetLinkOpponentMonData_Case0 @ case 0
 	.4byte .LSetLinkOpponentMonData_Case1 @ case 1
 	.4byte .LSetLinkOpponentMonData_Case2 @ case 2

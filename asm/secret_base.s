@@ -5289,8 +5289,8 @@ SetSecretBaseSecretsTvFlags_Poster: @ 0x080EC038
 	mov pc, r0
 	.align 2, 0
 _080EC068: .4byte 0xFFFFFCE4
-_080EC06C: .4byte 0x080EC070
-_080EC070: @ jump table
+_080EC06C: .4byte .LSetSecretBaseSecretsTvFlags_Poster_JumpTable
+.LSetSecretBaseSecretsTvFlags_Poster_JumpTable: @ jump table
 	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 0
 	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 1
 	.4byte .LSetSecretBaseSecretsTvFlags_Poster_Case0_1_2_3_8_9_10_11_16_17_20_21_22_23_24 @ case 2
@@ -5372,8 +5372,8 @@ _080EC134:
 	mov pc, r0
 	.align 2, 0
 _080EC140: .4byte 0xFFFFFDD4
-_080EC144: .4byte 0x080EC148
-_080EC148: @ jump table
+_080EC144: .4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_JumpTable
+.LSetSecretBaseSecretsTvFlags_MiscFurnature_JumpTable: @ jump table
 	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case0_7 @ case 0
 	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case1_2_3 @ case 1
 	.4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case1_2_3 @ case 2
@@ -5719,8 +5719,8 @@ _080EC5A8:
 	mov pc, r0
 	.align 2, 0
 _080EC5B4: .4byte 0xFFFFFD6F
-_080EC5B8: .4byte 0x080EC5BC
-_080EC5BC: @ jump table
+_080EC5B8: .4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_JumpTable
+.LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_JumpTable: @ jump table
 	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case0_3_6_16_20_24_28_42_45_50_53 @ case 0
 	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case1_2_4_5_7_8_9_10_11_12_13_14_15_17_18_19_21_22_23_25_26_27_29_30_31_32_33_34_35_36_37_38_39_40_41_43_44_46_47_48_49_51_52 @ case 1
 	.4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_Case1_2_4_5_7_8_9_10_11_12_13_14_15_17_18_19_21_22_23_25_26_27_29_30_31_32_33_34_35_36_37_38_39_40_41_43_44_46_47_48_49_51_52 @ case 2
@@ -5829,8 +5829,8 @@ _080EC6F0:
 	mov pc, r0
 	.align 2, 0
 _080EC6FC: .4byte 0xFFFFFDDB
-_080EC700: .4byte 0x080EC704
-_080EC704: @ jump table
+_080EC700: .4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_JumpTable
+.LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_JumpTable: @ jump table
 	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2 @ case 0
 	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2 @ case 1
 	.4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2 @ case 2

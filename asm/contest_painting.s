@@ -109,8 +109,8 @@ _0812FEA6:
 	mov pc, r0
 	.align 2, 0
 _0812FEB0: .4byte 0x03002360
-_0812FEB4: .4byte 0x0812FEB8
-_0812FEB8: @ jump table
+_0812FEB4: .4byte .LShowContestPainting_JumpTable
+.LShowContestPainting_JumpTable: @ jump table
 	.4byte .LShowContestPainting_Case0 @ case 0
 	.4byte .LShowContestPainting_Case1 @ case 1
 	.4byte .LShowContestPainting_Case2 @ case 2
@@ -840,8 +840,8 @@ _081304A6:
 	.align 2, 0
 _081304C4: .4byte gContestPaintingData_085886AC
 _081304C8: .4byte 0x03005F00
-_081304CC: .4byte 0x081304D0
-_081304D0: @ jump table
+_081304CC: .4byte .LLoadContestPaintingFrame_JumpTable1
+.LLoadContestPaintingFrame_JumpTable1: @ jump table
 	.4byte _081304E4 @ case 0
 	.4byte _081304FC @ case 1
 	.4byte _08130514 @ case 2
@@ -1006,8 +1006,8 @@ _08130618:
 	mov pc, r0
 	.align 2, 0
 _08130638: .4byte 0x03005F00
-_0813063C: .4byte 0x08130640
-_08130640: @ jump table
+_0813063C: .4byte .LLoadContestPaintingFrame_JumpTable2
+.LLoadContestPaintingFrame_JumpTable2: @ jump table
 	.4byte _08130654 @ case 0
 	.4byte _0813066C @ case 1
 	.4byte _08130684 @ case 2
@@ -1140,8 +1140,8 @@ _0813074C:
 	mov pc, r0
 	.align 2, 0
 _0813075C: .4byte 0x03005F00
-_08130760: .4byte 0x08130764
-_08130764: @ jump table
+_08130760: .4byte .LGetImageEffectForContestWinner_JumpTable
+.LGetImageEffectForContestWinner_JumpTable: @ jump table
 	.4byte .LGetImageEffectForContestWinner_Case0 @ case 0
 	.4byte .LGetImageEffectForContestWinner_Case1 @ case 1
 	.4byte .LGetImageEffectForContestWinner_Case2 @ case 2
@@ -1227,8 +1227,8 @@ _081307F8: .4byte 0x03005EE0
 _081307FC: .4byte 0x03005ED0
 _08130800: .4byte 0x03005F04
 _08130804: .4byte 0x03005F00
-_08130808: .4byte 0x0813080C
-_0813080C: @ jump table
+_08130808: .4byte .LDoContestPaintingImageProcessing_JumpTable
+.LDoContestPaintingImageProcessing_JumpTable: @ jump table
 	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 0
 	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 1
 	.4byte .LDoContestPaintingImageProcessing_Case0_1_2_3_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33 @ case 2

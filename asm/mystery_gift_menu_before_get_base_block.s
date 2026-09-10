@@ -1316,8 +1316,8 @@ mevent_save_game: @ 0x080188FC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08018910: .4byte 0x08018914
-_08018914: @ jump table
+_08018910: .4byte .Lmevent_save_game_JumpTable
+.Lmevent_save_game_JumpTable: @ jump table
 	.4byte .Lmevent_save_game_Case0 @ case 0
 	.4byte .Lmevent_save_game_Case1 @ case 1
 	.4byte .Lmevent_save_game_Case2 @ case 2
@@ -1387,8 +1387,8 @@ _0801898A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08018994: .4byte 0x08018998
-_08018998: @ jump table
+_08018994: .4byte .Lmevent_message_JumpTable
+.Lmevent_message_JumpTable: @ jump table
 	.4byte .Lmevent_message_Case0 @ case 0
 	.4byte .Lmevent_message_Case1 @ case 1
 	.4byte .Lmevent_message_Case2 @ case 2
@@ -1598,8 +1598,8 @@ mevent_message_stamp_card_etc_send_status: @ 0x08018B0C
 	mov pc, r0
 	.align 2, 0
 _08018B28: .4byte gText_CommunicationError
-_08018B2C: .4byte 0x08018B30
-_08018B30: @ jump table
+_08018B2C: .4byte .Lmevent_message_stamp_card_etc_send_status_JumpTable
+.Lmevent_message_stamp_card_etc_send_status_JumpTable: @ jump table
 	.4byte .Lmevent_message_stamp_card_etc_send_status_Case0 @ case 0
 	.4byte .Lmevent_message_stamp_card_etc_send_status_Case1 @ case 1
 	.4byte .Lmevent_message_stamp_card_etc_send_status_Case2 @ case 2
@@ -1778,8 +1778,8 @@ _08018C76:
 	mov pc, r0
 	.align 2, 0
 _08018C80: .4byte 0x03005B68
-_08018C84: .4byte 0x08018C88
-_08018C88: @ jump table
+_08018C84: .4byte .Ltask00_mystery_gift_JumpTable1
+.Ltask00_mystery_gift_JumpTable1: @ jump table
 	.4byte _08018D20 @ case 0
 	.4byte _08018D26 @ case 1
 	.4byte _08018D64 @ case 2
@@ -2024,8 +2024,8 @@ _08018EAE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08018EB8: .4byte 0x08018EBC
-_08018EBC: @ jump table
+_08018EB8: .4byte .Ltask00_mystery_gift_JumpTable2
+.Ltask00_mystery_gift_JumpTable2: @ jump table
 	.4byte _08018EF6 @ case 0
 	.4byte _08018EF2 @ case 1
 	.4byte _08018EFA @ case 2

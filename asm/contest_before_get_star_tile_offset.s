@@ -956,8 +956,8 @@ _080D7686:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080D7690: .4byte 0x080D7694
-_080D7694: @ jump table
+_080D7690: .4byte .LSetupContestGraphics_JumpTable
+.LSetupContestGraphics_JumpTable: @ jump table
 	.4byte .LSetupContestGraphics_Case0 @ case 0
 	.4byte .LSetupContestGraphics_Case1 @ case 1
 	.4byte .LSetupContestGraphics_Case2 @ case 2
@@ -1269,8 +1269,8 @@ Task_RaiseCurtainAtStart: @ 0x080D7934
 	mov pc, r0
 	.align 2, 0
 _080D795C: .4byte 0x03005B60
-_080D7960: .4byte 0x080D7964
-_080D7964: @ jump table
+_080D7960: .4byte .LTask_RaiseCurtainAtStart_JumpTable
+.LTask_RaiseCurtainAtStart_JumpTable: @ jump table
 	.4byte .LTask_RaiseCurtainAtStart_Case0 @ case 0
 	.4byte .LTask_RaiseCurtainAtStart_Case1 @ case 1
 	.4byte .LTask_RaiseCurtainAtStart_Case2 @ case 2
@@ -2483,8 +2483,8 @@ _080D836A:
 	.align 2, 0
 _080D8374: .4byte 0x02039BD4
 _080D8378: .4byte 0x03005B60
-_080D837C: .4byte 0x080D8380
-_080D8380: @ jump table
+_080D837C: .4byte .LTask_DoAppeals_JumpTable1
+.LTask_DoAppeals_JumpTable1: @ jump table
 	.4byte _080D8470 @ case 0
 	.4byte _080D852C @ case 1
 	.4byte _080D8552 @ case 2
@@ -4507,8 +4507,8 @@ _080D9476:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080D9480: .4byte 0x080D9484
-_080D9484: @ jump table
+_080D9480: .4byte .LTask_DoAppeals_JumpTable2
+.LTask_DoAppeals_JumpTable2: @ jump table
 	.4byte _080D9498 @ case 0
 	.4byte _080D94A8 @ case 1
 	.4byte _080D94CC @ case 2
@@ -6719,8 +6719,8 @@ _080DA5AE:
 	mov pc, r0
 	.align 2, 0
 _080DA5C0: .4byte 0x02039BCC
-_080DA5C4: .4byte 0x080DA5C8
-_080DA5C8: @ jump table
+_080DA5C4: .4byte .LGetContestEntryEligibility_JumpTable
+.LGetContestEntryEligibility_JumpTable: @ jump table
 	.4byte .LGetContestEntryEligibility_Case0 @ case 0
 	.4byte .LGetContestEntryEligibility_Case1 @ case 1
 	.4byte .LGetContestEntryEligibility_Case2 @ case 2
@@ -6934,8 +6934,8 @@ CalculateContestantRound1Points: @ 0x080DA744
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080DA75C: .4byte 0x080DA760
-_080DA760: @ jump table
+_080DA75C: .4byte .LCalculateContestantRound1Points_JumpTable
+.LCalculateContestantRound1Points_JumpTable: @ jump table
 	.4byte .LCalculateContestantRound1Points_Case0 @ case 0
 	.4byte .LCalculateContestantRound1Points_Case1 @ case 1
 	.4byte .LCalculateContestantRound1Points_Case2 @ case 2
@@ -7335,8 +7335,8 @@ GetMoveEffectSymbolTileOffset_JP: @ 0x080DAA50
 	.align 2, 0
 _080DAA78: .4byte gContestEffects
 _080DAA7C: .4byte gContestMoves
-_080DAA80: .4byte 0x080DAA84
-_080DAA84: @ jump table
+_080DAA80: .4byte .LGetMoveEffectSymbolTileOffset_JP_JumpTable
+.LGetMoveEffectSymbolTileOffset_JP_JumpTable: @ jump table
 	.4byte _080DAAA8 @ case 0
 	.4byte _080DAAA8 @ case 1
 	.4byte _080DAAB0 @ case 2

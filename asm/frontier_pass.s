@@ -493,8 +493,8 @@ _080C4D94:
 	mov pc, r0
 	.align 2, 0
 _080C4DA0: .4byte 0x0203998C
-_080C4DA4: .4byte 0x080C4DA8
-_080C4DA8: @ jump table
+_080C4DA4: .4byte .LInitFrontierPass_JumpTable
+.LInitFrontierPass_JumpTable: @ jump table
 	.4byte .LInitFrontierPass_Case0 @ case 0
 	.4byte .LInitFrontierPass_Case1 @ case 1
 	.4byte .LInitFrontierPass_Case2 @ case 2
@@ -763,8 +763,8 @@ HideFrontierPass: @ 0x080C5008
 	mov pc, r0
 	.align 2, 0
 _080C5024: .4byte 0x0203998C
-_080C5028: .4byte 0x080C502C
-_080C502C: @ jump table
+_080C5028: .4byte .LHideFrontierPass_JumpTable
+.LHideFrontierPass_JumpTable: @ jump table
 	.4byte .LHideFrontierPass_Case0 @ case 0
 	.4byte .LHideFrontierPass_Case1 @ case 1
 	.4byte .LHideFrontierPass_Case2 @ case 2
@@ -2478,8 +2478,8 @@ _080C5DC8:
 	mov pc, r0
 	.align 2, 0
 _080C5DD4: .4byte 0x0203998C
-_080C5DD8: .4byte 0x080C5DDC
-_080C5DDC: @ jump table
+_080C5DD8: .4byte .LInitFrontierMap_JumpTable
+.LInitFrontierMap_JumpTable: @ jump table
 	.4byte .LInitFrontierMap_Case0 @ case 0
 	.4byte .LInitFrontierMap_Case1 @ case 1
 	.4byte .LInitFrontierMap_Case2 @ case 2
@@ -2678,8 +2678,8 @@ ExitFrontierMap: @ 0x080C5F98
 	mov pc, r0
 	.align 2, 0
 _080C5FB0: .4byte 0x0203998C
-_080C5FB4: .4byte 0x080C5FB8
-_080C5FB8: @ jump table
+_080C5FB4: .4byte .LExitFrontierMap_JumpTable
+.LExitFrontierMap_JumpTable: @ jump table
 	.4byte .LExitFrontierMap_Case0 @ case 0
 	.4byte .LExitFrontierMap_Case1 @ case 1
 	.4byte .LExitFrontierMap_Case2 @ case 2
@@ -2809,8 +2809,8 @@ _080C60C2:
 	mov pc, r0
 	.align 2, 0
 _080C60CC: .4byte 0x03005B68
-_080C60D0: .4byte 0x080C60D4
-_080C60D4: @ jump table
+_080C60D0: .4byte .LTask_HandleFrontierMap_JumpTable
+.LTask_HandleFrontierMap_JumpTable: @ jump table
 	.4byte .LTask_HandleFrontierMap_Case0 @ case 0
 	.4byte .LTask_HandleFrontierMap_Case1 @ case 1
 	.4byte .LTask_HandleFrontierMap_Case2 @ case 2

@@ -161,8 +161,8 @@ _081C694C:
 	mov pc, r0
 	.align 2, 0
 _081C6964: .4byte 0x03005B68
-_081C6968: .4byte 0x081C696C
-_081C696C: @ jump table
+_081C6968: .4byte .LTask_RunLoopedTask_JumpTable
+.LTask_RunLoopedTask_JumpTable: @ jump table
 	.4byte .LTask_RunLoopedTask_Case0 @ case 0
 	.4byte .LTask_RunLoopedTask_Case1 @ case 1
 	.4byte .LTask_RunLoopedTask_Case2 @ case 2
@@ -223,8 +223,8 @@ Task_RunLoopedTask_LinkMode: @ 0x081C69A4
 	mov pc, r0
 	.align 2, 0
 _081C69DC: .4byte 0x03005B68
-_081C69E0: .4byte 0x081C69E4
-_081C69E4: @ jump table
+_081C69E0: .4byte .LTask_RunLoopedTask_LinkMode_JumpTable
+.LTask_RunLoopedTask_LinkMode_JumpTable: @ jump table
 	.4byte .LTask_RunLoopedTask_LinkMode_Case0_1 @ case 0
 	.4byte .LTask_RunLoopedTask_LinkMode_Case0_1 @ case 1
 	.4byte .LTask_RunLoopedTask_LinkMode_Case2_3 @ case 2
@@ -507,8 +507,8 @@ _081C6C06:
 	mov pc, r0
 	.align 2, 0
 _081C6C10: .4byte 0x03005B68
-_081C6C14: .4byte 0x081C6C18
-_081C6C18: @ jump table
+_081C6C14: .4byte .LTask_Pokenav_JumpTable
+.LTask_Pokenav_JumpTable: @ jump table
 	.4byte .LTask_Pokenav_Case0 @ case 0
 	.4byte .LTask_Pokenav_Case1 @ case 1
 	.4byte .LTask_Pokenav_Case2 @ case 2

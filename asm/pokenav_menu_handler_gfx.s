@@ -193,8 +193,8 @@ _081C91D0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C91DC: .4byte 0x081C91E0
-_081C91E0: @ jump table
+_081C91DC: .4byte .LLoopedTask_OpenMenu_JumpTable
+.LLoopedTask_OpenMenu_JumpTable: @ jump table
 	.4byte .LLoopedTask_OpenMenu_Case0 @ case 0
 	.4byte .LLoopedTask_OpenMenu_Case1 @ case 1
 	.4byte .LLoopedTask_OpenMenu_Case2 @ case 2

@@ -205,8 +205,8 @@ _081661A0:
 	mov pc, r0
 	.align 2, 0
 _081661AC: .4byte 0x0203B95C
-_081661B0: .4byte 0x081661B4
-_081661B4: @ jump table
+_081661B0: .4byte .LLoadUsePokeblockMenu_JumpTable
+.LLoadUsePokeblockMenu_JumpTable: @ jump table
 	.4byte .LLoadUsePokeblockMenu_Case0 @ case 0
 	.4byte .LLoadUsePokeblockMenu_Case1 @ case 1
 	.4byte .LLoadUsePokeblockMenu_Case2 @ case 2
@@ -508,8 +508,8 @@ _08166450:
 	mov pc, r0
 	.align 2, 0
 _0816645C: .4byte 0x0203B95C
-_08166460: .4byte 0x08166464
-_08166464: @ jump table
+_08166460: .4byte .LUsePokeblockMenu_JumpTable
+.LUsePokeblockMenu_JumpTable: @ jump table
 	.4byte .LUsePokeblockMenu_Case0 @ case 0
 	.4byte .LUsePokeblockMenu_Case1 @ case 1
 	.4byte .LUsePokeblockMenu_Case2_4 @ case 2
@@ -831,8 +831,8 @@ _08166718:
 	mov pc, r0
 	.align 2, 0
 _08166724: .4byte 0x0203B95C
-_08166728: .4byte 0x0816672C
-_0816672C: @ jump table
+_08166728: .4byte .LShowUsePokeblockMenuForResults_JumpTable
+.LShowUsePokeblockMenuForResults_JumpTable: @ jump table
 	.4byte .LShowUsePokeblockMenuForResults_Case0 @ case 0
 	.4byte .LShowUsePokeblockMenuForResults_Case1 @ case 1
 	.4byte .LShowUsePokeblockMenuForResults_Case2 @ case 2
@@ -973,8 +973,8 @@ _08166852:
 	mov pc, r0
 	.align 2, 0
 _0816685C: .4byte 0x0203B95C
-_08166860: .4byte 0x08166864
-_08166864: @ jump table
+_08166860: .4byte .LShowPokeblockResults_JumpTable
+.LShowPokeblockResults_JumpTable: @ jump table
 	.4byte .LShowPokeblockResults_Case0 @ case 0
 	.4byte .LShowPokeblockResults_Case1 @ case 1
 	.4byte .LShowPokeblockResults_Case2 @ case 2
@@ -2853,8 +2853,8 @@ _08167748:
 	.align 2, 0
 _08167754: .4byte 0x0203B978
 _08167758: .4byte 0x00008048
-_0816775C: .4byte 0x08167760
-_08167760: @ jump table
+_0816775C: .4byte .LLoadUsePokeblockMenuGfx_JumpTable
+.LLoadUsePokeblockMenuGfx_JumpTable: @ jump table
 	.4byte .LLoadUsePokeblockMenuGfx_Case0 @ case 0
 	.4byte .LLoadUsePokeblockMenuGfx_Case1 @ case 1
 	.4byte .LLoadUsePokeblockMenuGfx_Case2 @ case 2

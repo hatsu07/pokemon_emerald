@@ -653,8 +653,8 @@ AnimTask_DragonDanceWaver_Step: @ 0x08113D08
 	mov pc, r0
 	.align 2, 0
 _08113D2C: .4byte 0x03005B60
-_08113D30: .4byte 0x08113D34
-_08113D34: @ jump table
+_08113D30: .4byte .LAnimTask_DragonDanceWaver_Step_JumpTable
+.LAnimTask_DragonDanceWaver_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_DragonDanceWaver_Step_Case0 @ case 0
 	.4byte .LAnimTask_DragonDanceWaver_Step_Case1 @ case 1
 	.4byte .LAnimTask_DragonDanceWaver_Step_Case2 @ case 2

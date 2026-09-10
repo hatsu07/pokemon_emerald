@@ -880,8 +880,8 @@ _081145CA:
 	mov pc, r0
 	.align 2, 0
 _081145D4: .4byte 0x03005B60
-_081145D8: .4byte 0x081145DC
-_081145DC: @ jump table
+_081145D8: .4byte .LAnimTask_MoveAttackerMementoShadow_Step_JumpTable
+.LAnimTask_MoveAttackerMementoShadow_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case0 @ case 0
 	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case1 @ case 1
 	.4byte .LAnimTask_MoveAttackerMementoShadow_Step_Case2 @ case 2
@@ -1026,8 +1026,8 @@ _081146E4:
 	mov pc, r0
 	.align 2, 0
 _081146F0: .4byte 0x03005B60
-_081146F4: .4byte 0x081146F8
-_081146F8: @ jump table
+_081146F4: .4byte .LAnimTask_MoveTargetMementoShadow_JumpTable
+.LAnimTask_MoveTargetMementoShadow_JumpTable: @ jump table
 	.4byte .LAnimTask_MoveTargetMementoShadow_Case0 @ case 0
 	.4byte .LAnimTask_MoveTargetMementoShadow_Case1 @ case 1
 	.4byte .LAnimTask_MoveTargetMementoShadow_Case2 @ case 2
@@ -1302,8 +1302,8 @@ _08114932:
 	mov pc, r0
 	.align 2, 0
 _0811493C: .4byte 0x03005B60
-_08114940: .4byte 0x08114944
-_08114944: @ jump table
+_08114940: .4byte .LAnimTask_MoveTargetMementoShadow_Step_JumpTable
+.LAnimTask_MoveTargetMementoShadow_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case0 @ case 0
 	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case1 @ case 1
 	.4byte .LAnimTask_MoveTargetMementoShadow_Step_Case2 @ case 2
@@ -2267,8 +2267,8 @@ AnimTask_SetGreyscaleOrOriginalPal: @ 0x081150EC
 	mov pc, r0
 	.align 2, 0
 _0811510C: .4byte 0x020380BE
-_08115110: .4byte 0x08115114
-_08115114: @ jump table
+_08115110: .4byte .LAnimTask_SetGreyscaleOrOriginalPal_JumpTable
+.LAnimTask_SetGreyscaleOrOriginalPal_JumpTable: @ jump table
 	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3 @ case 0
 	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3 @ case 1
 	.4byte .LAnimTask_SetGreyscaleOrOriginalPal_Case0_1_2_3 @ case 2

@@ -1151,8 +1151,8 @@ _0806FD2A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806FD40: .4byte 0x0806FD44
-_0806FD44: @ jump table
+_0806FD40: .4byte .LInheritIVs_JumpTable
+.LInheritIVs_JumpTable: @ jump table
 	.4byte .LInheritIVs_Case0 @ case 0
 	.4byte .LInheritIVs_Case1 @ case 1
 	.4byte .LInheritIVs_Case2 @ case 2

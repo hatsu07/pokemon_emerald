@@ -5990,8 +5990,8 @@ _08048BB0:
 	.align 2, 0
 _08048BBC: .4byte gBattleScriptCommandsData_082ECAB8
 _08048BC0: .4byte 0x02023FD6
-_08048BC4: .4byte 0x08048BC8
-_08048BC8: @ jump table
+_08048BC4: .4byte .LSetMoveEffect_JumpTable
+.LSetMoveEffect_JumpTable: @ jump table
 	.4byte .LSetMoveEffect_Case0 @ case 0
 	.4byte .LSetMoveEffect_Case1 @ case 1
 	.4byte .LSetMoveEffect_Case2 @ case 2
@@ -8136,8 +8136,8 @@ atk20_jumpifstat: @ 0x08049D94
 	.align 2, 0
 _08049DC8: .4byte 0x02023EB8
 _08049DCC: .4byte 0x02023D28
-_08049DD0: .4byte 0x08049DD4
-_08049DD4: @ jump table
+_08049DD0: .4byte .Latk20_jumpifstat_JumpTable
+.Latk20_jumpifstat_JumpTable: @ jump table
 	.4byte .Latk20_jumpifstat_Case0 @ case 0
 	.4byte .Latk20_jumpifstat_Case1 @ case 1
 	.4byte .Latk20_jumpifstat_Case2 @ case 2
@@ -8396,8 +8396,8 @@ _08049FB8: .4byte 0x02023EB8
 _08049FBC: .4byte 0x02023EB1
 _08049FC0: .4byte 0x020240A2
 _08049FC4: .4byte 0x02024118
-_08049FC8: .4byte 0x08049FCC
-_08049FCC: @ jump table
+_08049FC8: .4byte .Latk23_getexp_JumpTable
+.Latk23_getexp_JumpTable: @ jump table
 	.4byte .Latk23_getexp_Case0 @ case 0
 	.4byte .Latk23_getexp_Case1 @ case 1
 	.4byte .Latk23_getexp_Case2 @ case 2
@@ -9954,8 +9954,8 @@ atk29_jumpifbyte: @ 0x0804AC38
 	mov pc, r0
 	.align 2, 0
 _0804AC7C: .4byte 0x02023EB8
-_0804AC80: .4byte 0x0804AC84
-_0804AC84: @ jump table
+_0804AC80: .4byte .Latk29_jumpifbyte_JumpTable
+.Latk29_jumpifbyte_JumpTable: @ jump table
 	.4byte .Latk29_jumpifbyte_Case0 @ case 0
 	.4byte .Latk29_jumpifbyte_Case1 @ case 1
 	.4byte .Latk29_jumpifbyte_Case2 @ case 2
@@ -10043,8 +10043,8 @@ atk2A_jumpifhalfword: @ 0x0804ACD8
 	mov pc, r0
 	.align 2, 0
 _0804AD24: .4byte 0x02023EB8
-_0804AD28: .4byte 0x0804AD2C
-_0804AD2C: @ jump table
+_0804AD28: .4byte .Latk2A_jumpifhalfword_JumpTable
+.Latk2A_jumpifhalfword_JumpTable: @ jump table
 	.4byte .Latk2A_jumpifhalfword_Case0 @ case 0
 	.4byte .Latk2A_jumpifhalfword_Case1 @ case 1
 	.4byte .Latk2A_jumpifhalfword_Case2 @ case 2
@@ -10138,8 +10138,8 @@ atk2B_jumpifword: @ 0x0804AD80
 	mov pc, r0
 	.align 2, 0
 _0804ADD8: .4byte 0x02023EB8
-_0804ADDC: .4byte 0x0804ADE0
-_0804ADE0: @ jump table
+_0804ADDC: .4byte .Latk2B_jumpifword_JumpTable
+.Latk2B_jumpifword_JumpTable: @ jump table
 	.4byte .Latk2B_jumpifword_Case0 @ case 0
 	.4byte .Latk2B_jumpifword_Case1 @ case 1
 	.4byte .Latk2B_jumpifword_Case2 @ case 2
@@ -11714,8 +11714,8 @@ _0804B95A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0804B964: .4byte 0x0804B968
-_0804B968: @ jump table
+_0804B964: .4byte .Latk49_moveend_JumpTable
+.Latk49_moveend_JumpTable: @ jump table
 	.4byte .Latk49_moveend_Case0 @ case 0
 	.4byte .Latk49_moveend_Case1 @ case 1
 	.4byte .Latk49_moveend_Case2 @ case 2
@@ -16036,8 +16036,8 @@ _0804DC82:
 	.align 2, 0
 _0804DC8C: .4byte 0x02023D08
 _0804DC90: .4byte 0x02024118
-_0804DC94: .4byte 0x0804DC98
-_0804DC98: @ jump table
+_0804DC94: .4byte .Latk5A_yesnoboxlearnmove_JumpTable
+.Latk5A_yesnoboxlearnmove_JumpTable: @ jump table
 	.4byte .Latk5A_yesnoboxlearnmove_Case0 @ case 0
 	.4byte .Latk5A_yesnoboxlearnmove_Case1 @ case 1
 	.4byte .Latk5A_yesnoboxlearnmove_Case2 @ case 2
@@ -17862,8 +17862,8 @@ _0804EB4A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0804EB54: .4byte 0x0804EB58
-_0804EB58: @ jump table
+_0804EB54: .4byte .Latk6C_drawlvlupbox_JumpTable
+.Latk6C_drawlvlupbox_JumpTable: @ jump table
 	.4byte .Latk6C_drawlvlupbox_Case0 @ case 0
 	.4byte .Latk6C_drawlvlupbox_Case1 @ case 1
 	.4byte .Latk6C_drawlvlupbox_Case2 @ case 2
@@ -18935,8 +18935,8 @@ _0804F3D6:
 	.align 2, 0
 _0804F3E0: .4byte 0x02023EB8
 _0804F3E4: .4byte 0x02023D08
-_0804F3E8: .4byte 0x0804F3EC
-_0804F3EC: @ jump table
+_0804F3E8: .4byte .Latk76_various_JumpTable
+.Latk76_various_JumpTable: @ jump table
 	.4byte .Latk76_various_Case0 @ case 0
 	.4byte .Latk76_various_Case1 @ case 1
 	.4byte .Latk76_various_Case2 @ case 2
@@ -31512,8 +31512,8 @@ atkE4_getsecretpowereffect: @ 0x08055758
 	mov pc, r0
 	.align 2, 0
 _0805576C: .4byte 0x02022C94
-_08055770: .4byte 0x08055774
-_08055774: @ jump table
+_08055770: .4byte .LatkE4_getsecretpowereffect_JumpTable
+.LatkE4_getsecretpowereffect_JumpTable: @ jump table
 	.4byte .LatkE4_getsecretpowereffect_Case0 @ case 0
 	.4byte .LatkE4_getsecretpowereffect_Case1 @ case 1
 	.4byte .LatkE4_getsecretpowereffect_Case2 @ case 2
@@ -32581,8 +32581,8 @@ _08055FEA:
 _08055FF4: .4byte gSpeciesInfo
 _08055FF8: .4byte 0x02023D28
 _08055FFC: .4byte 0x02023EAC
-_08056000: .4byte 0x08056004
-_08056004: @ jump table
+_08056000: .4byte .LatkEF_handleballthrow_JumpTable
+.LatkEF_handleballthrow_JumpTable: @ jump table
 	.4byte .LatkEF_handleballthrow_Case0 @ case 0
 	.4byte .LatkEF_handleballthrow_Case1 @ case 1
 	.4byte .LatkEF_handleballthrow_Case2 @ case 2
@@ -33171,8 +33171,8 @@ _080564F8:
 	.align 2, 0
 _08056504: .4byte 0x020243E8
 _08056508: .4byte 0x02023FD6
-_0805650C: .4byte 0x08056510
-_08056510: @ jump table
+_0805650C: .4byte .LatkF2_displaydexinfo_JumpTable
+.LatkF2_displaydexinfo_JumpTable: @ jump table
 	.4byte .LatkF2_displaydexinfo_Case0 @ case 0
 	.4byte .LatkF2_displaydexinfo_Case1 @ case 1
 	.4byte .LatkF2_displaydexinfo_Case2 @ case 2
@@ -33569,8 +33569,8 @@ _08056814:
 	mov pc, r0
 	.align 2, 0
 _08056820: .4byte 0x02023FD6
-_08056824: .4byte 0x08056828
-_08056828: @ jump table
+_08056824: .4byte .LatkF3_trygivecaughtmonnick_JumpTable
+.LatkF3_trygivecaughtmonnick_JumpTable: @ jump table
 	.4byte .LatkF3_trygivecaughtmonnick_Case0 @ case 0
 	.4byte .LatkF3_trygivecaughtmonnick_Case1 @ case 1
 	.4byte .LatkF3_trygivecaughtmonnick_Case2 @ case 2

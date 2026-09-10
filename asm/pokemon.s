@@ -1718,8 +1718,8 @@ ShouldIgnoreDeoxysForm: @ 0x08068438
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08068450: .4byte 0x08068454
-_08068454: @ jump table
+_08068450: .4byte .LShouldIgnoreDeoxysForm_JumpTable
+.LShouldIgnoreDeoxysForm_JumpTable: @ jump table
 	.4byte .LShouldIgnoreDeoxysForm_Case0 @ case 0
 	.4byte .LShouldIgnoreDeoxysForm_Case1 @ case 1
 	.4byte .LShouldIgnoreDeoxysForm_Case2_4 @ case 2
@@ -5021,8 +5021,8 @@ _08069DC8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08069DD4: .4byte 0x08069DD8
-_08069DD8: @ jump table
+_08069DD4: .4byte .LGetSubstruct_JumpTable
+.LGetSubstruct_JumpTable: @ jump table
 	.4byte .LGetSubstruct_Case0 @ case 0
 	.4byte .LGetSubstruct_Case1 @ case 1
 	.4byte .LGetSubstruct_Case2 @ case 2
@@ -5407,8 +5407,8 @@ _0806A068:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806A074: .4byte 0x0806A078
-_0806A078: @ jump table
+_0806A074: .4byte .LGetMonData_JumpTable
+.LGetMonData_JumpTable: @ jump table
 	.4byte .LGetMonData_Case0 @ case 0
 	.4byte .LGetMonData_Case1 @ case 1
 	.4byte .LGetMonData_Case2 @ case 2
@@ -5617,8 +5617,8 @@ _0806A23A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806A244: .4byte 0x0806A248
-_0806A248: @ jump table
+_0806A244: .4byte .LGetBoxMonData_JumpTable
+.LGetBoxMonData_JumpTable: @ jump table
 	.4byte .LGetBoxMonData_Case0 @ case 0
 	.4byte .LGetBoxMonData_Case1 @ case 1
 	.4byte .LGetBoxMonData_Case2 @ case 2
@@ -6301,8 +6301,8 @@ SetMonData: @ 0x0806A774
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806A78C: .4byte 0x0806A790
-_0806A790: @ jump table
+_0806A78C: .4byte .LSetMonData_JumpTable
+.LSetMonData_JumpTable: @ jump table
 	.4byte .LSetMonData_Case0 @ case 0
 	.4byte .LSetMonData_Case1 @ case 1
 	.4byte .LSetMonData_Case2 @ case 2
@@ -6482,8 +6482,8 @@ _0806A8EC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806A8F8: .4byte 0x0806A8FC
-_0806A8FC: @ jump table
+_0806A8F8: .4byte .LSetBoxMonData_JumpTable
+.LSetBoxMonData_JumpTable: @ jump table
 	.4byte .LSetBoxMonData_Case0 @ case 0
 	.4byte .LSetBoxMonData_Case1 @ case 1
 	.4byte .LSetBoxMonData_Case2 @ case 2
@@ -8637,8 +8637,8 @@ _0806B9CA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806B9D4: .4byte 0x0806B9D8
-_0806B9D8: @ jump table
+_0806B9D4: .4byte .LPokemonUseItemEffects_JumpTable1
+.LPokemonUseItemEffects_JumpTable1: @ jump table
 	.4byte .LPokemonUseItemEffects_Case0 @ case 0
 	.4byte .LPokemonUseItemEffects_Case1 @ case 1
 	.4byte _0806BB50 @ case 2
@@ -9252,8 +9252,8 @@ _0806BEBE:
 	.align 2, 0
 _0806BEC8: .4byte gPPUpGetMask
 _0806BECC: .4byte gPPUpAddValues
-_0806BED0: .4byte 0x0806BED4
-_0806BED4: @ jump table
+_0806BED0: .4byte .LPokemonUseItemEffects_JumpTable2
+.LPokemonUseItemEffects_JumpTable2: @ jump table
 	.4byte .LPokemonUseItemEffects_Case0_1 @ case 0
 	.4byte .LPokemonUseItemEffects_Case0_1 @ case 1
 	.4byte _0806BFA0 @ case 2
@@ -9973,8 +9973,8 @@ _0806C4AC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806C4B8: .4byte 0x0806C4BC
-_0806C4BC: @ jump table
+_0806C4B8: .4byte .LPokemonUseItemEffects_JumpTable3
+.LPokemonUseItemEffects_JumpTable3: @ jump table
 	.4byte .LPokemonUseItemEffects_Case0_1_2_3 @ case 0
 	.4byte .LPokemonUseItemEffects_Case0_1_2_3 @ case 1
 	.4byte .LPokemonUseItemEffects_Case0_1_2_3 @ case 2
@@ -10552,8 +10552,8 @@ _0806C918:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806C930: .4byte 0x0806C934
-_0806C934: @ jump table
+_0806C930: .4byte .LGetItemEffectParamOffset_JumpTable
+.LGetItemEffectParamOffset_JumpTable: @ jump table
 	.4byte .LGetItemEffectParamOffset_Case0_1_3 @ case 0
 	.4byte .LGetItemEffectParamOffset_Case0_1_3 @ case 1
 	.4byte .LGetItemEffectParamOffset_Case2 @ case 2
@@ -10960,8 +10960,8 @@ _0806CC4A:
 	mov pc, r0
 	.align 2, 0
 _0806CC54: .4byte gEvolutionTable_None
-_0806CC58: .4byte 0x0806CC5C
-_0806CC5C: @ jump table
+_0806CC58: .4byte .LGetEvolutionTargetSpecies_JumpTable
+.LGetEvolutionTargetSpecies_JumpTable: @ jump table
 	.4byte .LGetEvolutionTargetSpecies_Case0 @ case 0
 	.4byte .LGetEvolutionTargetSpecies_Case1 @ case 1
 	.4byte .LGetEvolutionTargetSpecies_Case2 @ case 2
@@ -12268,8 +12268,8 @@ _0806D5BA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806D5C8: .4byte 0x0806D5CC
-_0806D5CC: @ jump table
+_0806D5C8: .4byte .LMonGainEVs_JumpTable
+.LMonGainEVs_JumpTable: @ jump table
 	.4byte .LMonGainEVs_Case0 @ case 0
 	.4byte .LMonGainEVs_Case1 @ case 1
 	.4byte .LMonGainEVs_Case2 @ case 2
@@ -13570,8 +13570,8 @@ _0806DF4A:
 	.align 2, 0
 _0806DF54: .4byte gTrainers
 _0806DF58: .4byte 0x0203886A
-_0806DF5C: .4byte 0x0806DF60
-_0806DF60: @ jump table
+_0806DF5C: .4byte .LGetBattleBGM_JumpTable
+.LGetBattleBGM_JumpTable: @ jump table
 	.4byte .LGetBattleBGM_Case0_6_8_46 @ case 0
 	.4byte .LGetBattleBGM_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_48_49_51_52_53_54 @ case 1
 	.4byte .LGetBattleBGM_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_48_49_51_52_53_54 @ case 2

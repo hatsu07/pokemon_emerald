@@ -737,8 +737,8 @@ _080E77FA:
 	mov pc, r0
 	.align 2, 0
 _080E7804: .4byte 0x03005B60
-_080E7808: .4byte 0x080E780C
-_080E780C: @ jump table
+_080E7808: .4byte .LTask_DoRecordMixing_JumpTable
+.LTask_DoRecordMixing_JumpTable: @ jump table
 	.4byte .LTask_DoRecordMixing_Case0 @ case 0
 	.4byte .LTask_DoRecordMixing_Case1 @ case 1
 	.4byte .LTask_DoRecordMixing_Case2 @ case 2
@@ -2207,8 +2207,8 @@ _080E8336:
 	mov pc, r0
 	.align 2, 0
 _080E8340: .4byte 0x03002360
-_080E8344: .4byte 0x080E8348
-_080E8348: @ jump table
+_080E8344: .4byte .LCB2_StartSoundCheckMenu_JumpTable
+.LCB2_StartSoundCheckMenu_JumpTable: @ jump table
 	.4byte _080E8368 @ case 0
 	.4byte _080E8380 @ case 1
 	.4byte _080E8386 @ case 2

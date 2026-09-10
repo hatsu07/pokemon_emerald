@@ -433,8 +433,8 @@ Drought_Main: @ 0x080AC030
 	.align 2, 0
 _080AC04C: .4byte gWeatherPtr
 _080AC050: .4byte 0x000006CC
-_080AC054: .4byte 0x080AC058
-_080AC058: @ jump table
+_080AC054: .4byte .LDrought_Main_JumpTable
+.LDrought_Main_JumpTable: @ jump table
 	.4byte .LDrought_Main_Case0 @ case 0
 	.4byte .LDrought_Main_Case1 @ case 1
 	.4byte .LDrought_Main_Case2 @ case 2
@@ -558,8 +558,8 @@ UpdateDroughtBlend: @ 0x080AC12C
 	mov pc, r0
 	.align 2, 0
 _080AC150: .4byte 0x03005B60
-_080AC154: .4byte 0x080AC158
-_080AC158: @ jump table
+_080AC154: .4byte .LUpdateDroughtBlend_JumpTable
+.LUpdateDroughtBlend_JumpTable: @ jump table
 	.4byte .LUpdateDroughtBlend_Case0 @ case 0
 	.4byte .LUpdateDroughtBlend_Case1 @ case 1
 	.4byte .LUpdateDroughtBlend_Case2 @ case 2
@@ -2296,8 +2296,8 @@ _080ACE96:
 	.align 2, 0
 _080ACEA0: .4byte gWeatherPtr
 _080ACEA4: .4byte 0x000006CC
-_080ACEA8: .4byte 0x080ACEAC
-_080ACEAC: @ jump table
+_080ACEA8: .4byte .LRain_Main_JumpTable
+.LRain_Main_JumpTable: @ jump table
 	.4byte .LRain_Main_Case0 @ case 0
 	.4byte .LRain_Main_Case1 @ case 1
 	.4byte .LRain_Main_Case2 @ case 2
@@ -5586,8 +5586,8 @@ TranslateWeatherNum: @ 0x080AE7E4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080AE7F8: .4byte 0x080AE7FC
-_080AE7FC: @ jump table
+_080AE7F8: .4byte .LTranslateWeatherNum_JumpTable
+.LTranslateWeatherNum_JumpTable: @ jump table
 	.4byte .LTranslateWeatherNum_Case0_16_17_18_19 @ case 0
 	.4byte .LTranslateWeatherNum_Case1 @ case 1
 	.4byte .LTranslateWeatherNum_Case2 @ case 2

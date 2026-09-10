@@ -446,8 +446,8 @@ _081406A8:
 	mov pc, r0
 	.align 2, 0
 _081406B4: .4byte 0x03002360
-_081406B8: .4byte 0x081406BC
-_081406BC: @ jump table
+_081406B8: .4byte .LCB2_LoadRoulette_JumpTable
+.LCB2_LoadRoulette_JumpTable: @ jump table
 	.4byte .LCB2_LoadRoulette_Case0 @ case 0
 	.4byte .LCB2_LoadRoulette_Case1 @ case 1
 	.4byte .LCB2_LoadRoulette_Case2 @ case 2
@@ -888,8 +888,8 @@ _08140A92:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08140A9C: .4byte 0x08140AA0
-_08140AA0: @ jump table
+_08140A9C: .4byte .LUpdateGridSelectionRect_JumpTable
+.LUpdateGridSelectionRect_JumpTable: @ jump table
 	.4byte .LUpdateGridSelectionRect_Case0 @ case 0
 	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 1
 	.4byte .LUpdateGridSelectionRect_Case1_2_3_4 @ case 2
@@ -3919,8 +3919,8 @@ IsHitInBetSelection: @ 0x081422B0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081422D4: .4byte 0x081422D8
-_081422D8: @ jump table
+_081422D4: .4byte .LIsHitInBetSelection_JumpTable
+.LIsHitInBetSelection_JumpTable: @ jump table
 	.4byte .LIsHitInBetSelection_Case0 @ case 0
 	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 1
 	.4byte .LIsHitInBetSelection_Case1_2_3_4 @ case 2
@@ -4329,8 +4329,8 @@ DrawGridBackground: @ 0x081425C4
 _08142610: .4byte 0x0203A854
 _08142614: .4byte 0x0000117C
 _08142618: .4byte 0x0000397C
-_0814261C: .4byte 0x08142620
-_08142620: @ jump table
+_0814261C: .4byte .LDrawGridBackground_JumpTable
+.LDrawGridBackground_JumpTable: @ jump table
 	.4byte .LDrawGridBackground_Case0 @ case 0
 	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 1
 	.4byte .LDrawGridBackground_Case1_2_3_4 @ case 2
@@ -6604,8 +6604,8 @@ _08143818:
 	mov pc, r0
 	.align 2, 0
 _08143824: .4byte 0x0203A854
-_08143828: .4byte 0x0814382C
-_0814382C: @ jump table
+_08143828: .4byte .LSetBallCounterNumLeft_JumpTable
+.LSetBallCounterNumLeft_JumpTable: @ jump table
 	.4byte .LSetBallCounterNumLeft_Case0 @ case 0
 	.4byte .LSetBallCounterNumLeft_Case1 @ case 1
 	.4byte .LSetBallCounterNumLeft_Case2 @ case 2

@@ -597,8 +597,8 @@ StringExpandPlaceholders: @ 0x08008BCC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08008BE8: .4byte 0x08008BEC
-_08008BEC: @ jump table
+_08008BE8: .4byte .LStringExpandPlaceholders_JumpTable1
+.LStringExpandPlaceholders_JumpTable1: @ jump table
 	.4byte .LStringExpandPlaceholders_Case0_1_4 @ case 0
 	.4byte .LStringExpandPlaceholders_Case0_1_4 @ case 1
 	.4byte .LStringExpandPlaceholders_Case2 @ case 2
@@ -630,8 +630,8 @@ _08008BEC: @ jump table
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08008C34: .4byte 0x08008C38
-_08008C38: @ jump table
+_08008C34: .4byte .LStringExpandPlaceholders_JumpTable2
+.LStringExpandPlaceholders_JumpTable2: @ jump table
 	.4byte .LStringExpandPlaceholders_Case0 @ case 0
 	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 1
 	.4byte .LStringExpandPlaceholders_Case1_2_4_6_8_9_10_12_13_14_15_16 @ case 2

@@ -951,8 +951,8 @@ _0817F95C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0817F970: .4byte 0x0817F974
-_0817F974: @ jump table
+_0817F970: .4byte .Lpokemonanimfunc_06_JumpTable
+.Lpokemonanimfunc_06_JumpTable: @ jump table
 	.4byte .Lpokemonanimfunc_06_Case0_1 @ case 0
 	.4byte .Lpokemonanimfunc_06_Case0_1 @ case 1
 	.4byte .Lpokemonanimfunc_06_Case2 @ case 2
@@ -7539,8 +7539,8 @@ _08182B0C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08182B20: .4byte 0x08182B24
-_08182B24: @ jump table
+_08182B20: .4byte .Lpokemonanimfunc_44_JumpTable
+.Lpokemonanimfunc_44_JumpTable: @ jump table
 	.4byte .Lpokemonanimfunc_44_Case0_4 @ case 0
 	.4byte .Lpokemonanimfunc_44_Case1 @ case 1
 	.4byte .Lpokemonanimfunc_44_Case2 @ case 2

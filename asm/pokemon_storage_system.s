@@ -20,8 +20,8 @@ _080C875E:
 	mov pc, r0
 	.align 2, 0
 _080C8768: .4byte 0x020399A8
-_080C876C: .4byte 0x080C8770
-_080C8770: @ jump table
+_080C876C: .4byte .LCb_ReleaseMon_JumpTable
+.LCb_ReleaseMon_JumpTable: @ jump table
 	.4byte .LCb_ReleaseMon_Case0 @ case 0
 	.4byte .LCb_ReleaseMon_Case1 @ case 1
 	.4byte .LCb_ReleaseMon_Case2 @ case 2
@@ -395,8 +395,8 @@ Cb_GiveMovingItemToMon: @ 0x080C8A78
 	mov pc, r0
 	.align 2, 0
 _080C8A90: .4byte 0x020399A8
-_080C8A94: .4byte 0x080C8A98
-_080C8A98: @ jump table
+_080C8A94: .4byte .LCb_GiveMovingItemToMon_JumpTable
+.LCb_GiveMovingItemToMon_JumpTable: @ jump table
 	.4byte .LCb_GiveMovingItemToMon_Case0 @ case 0
 	.4byte .LCb_GiveMovingItemToMon_Case1 @ case 1
 	.4byte .LCb_GiveMovingItemToMon_Case2 @ case 2
@@ -483,8 +483,8 @@ _080C8B44:
 	mov pc, r0
 	.align 2, 0
 _080C8B50: .4byte 0x020399A8
-_080C8B54: .4byte 0x080C8B58
-_080C8B58: @ jump table
+_080C8B54: .4byte .LCb_ItemToBag_JumpTable
+.LCb_ItemToBag_JumpTable: @ jump table
 	.4byte .LCb_ItemToBag_Case0 @ case 0
 	.4byte .LCb_ItemToBag_Case1 @ case 1
 	.4byte .LCb_ItemToBag_Case2 @ case 2
@@ -607,8 +607,8 @@ Cb_SwitchSelectedItem: @ 0x080C8C4C
 	mov pc, r0
 	.align 2, 0
 _080C8C64: .4byte 0x020399A8
-_080C8C68: .4byte 0x080C8C6C
-_080C8C6C: @ jump table
+_080C8C68: .4byte .LCb_SwitchSelectedItem_JumpTable
+.LCb_SwitchSelectedItem_JumpTable: @ jump table
 	.4byte .LCb_SwitchSelectedItem_Case0 @ case 0
 	.4byte .LCb_SwitchSelectedItem_Case1 @ case 1
 	.4byte .LCb_SwitchSelectedItem_Case2 @ case 2
@@ -712,8 +712,8 @@ Cb_ShowItemInfo: @ 0x080C8D34
 	mov pc, r0
 	.align 2, 0
 _080C8D4C: .4byte 0x020399A8
-_080C8D50: .4byte 0x080C8D54
-_080C8D54: @ jump table
+_080C8D50: .4byte .LCb_ShowItemInfo_JumpTable
+.LCb_ShowItemInfo_JumpTable: @ jump table
 	.4byte .LCb_ShowItemInfo_Case0 @ case 0
 	.4byte .LCb_ShowItemInfo_Case1 @ case 1
 	.4byte .LCb_ShowItemInfo_Case2 @ case 2
@@ -798,8 +798,8 @@ _080C8DF6:
 	mov pc, r0
 	.align 2, 0
 _080C8E00: .4byte 0x020399A8
-_080C8E04: .4byte 0x080C8E08
-_080C8E08: @ jump table
+_080C8E04: .4byte .LCb_CloseBoxWhileHoldingItem_JumpTable
+.LCb_CloseBoxWhileHoldingItem_JumpTable: @ jump table
 	.4byte .LCb_CloseBoxWhileHoldingItem_Case0 @ case 0
 	.4byte .LCb_CloseBoxWhileHoldingItem_Case1 @ case 1
 	.4byte .LCb_CloseBoxWhileHoldingItem_Case2 @ case 2
@@ -1068,8 +1068,8 @@ _080C9010:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C9028: .4byte 0x080C902C
-_080C902C: @ jump table
+_080C9028: .4byte .LCb_HandleBoxOptions_JumpTable
+.LCb_HandleBoxOptions_JumpTable: @ jump table
 	.4byte .LCb_HandleBoxOptions_Case0_1 @ case 0
 	.4byte .LCb_HandleBoxOptions_Case0_1 @ case 1
 	.4byte .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9 @ case 2
@@ -1140,8 +1140,8 @@ _080C90CE:
 	mov pc, r0
 	.align 2, 0
 _080C90D8: .4byte 0x020399A8
-_080C90DC: .4byte 0x080C90E0
-_080C90E0: @ jump table
+_080C90DC: .4byte .LCb_HandleWallpapers_JumpTable
+.LCb_HandleWallpapers_JumpTable: @ jump table
 	.4byte .LCb_HandleWallpapers_Case0 @ case 0
 	.4byte .LCb_HandleWallpapers_Case1 @ case 1
 	.4byte .LCb_HandleWallpapers_Case2 @ case 2
@@ -1606,8 +1606,8 @@ _080C9492:
 	mov pc, r0
 	.align 2, 0
 _080C949C: .4byte 0x020399A8
-_080C94A0: .4byte 0x080C94A4
-_080C94A4: @ jump table
+_080C94A0: .4byte .LCb_OnCloseBoxPressed_JumpTable
+.LCb_OnCloseBoxPressed_JumpTable: @ jump table
 	.4byte .LCb_OnCloseBoxPressed_Case0 @ case 0
 	.4byte .LCb_OnCloseBoxPressed_Case1 @ case 1
 	.4byte .LCb_OnCloseBoxPressed_Case2 @ case 2
@@ -1747,8 +1747,8 @@ _080C95C6:
 	mov pc, r0
 	.align 2, 0
 _080C95D0: .4byte 0x020399A8
-_080C95D4: .4byte 0x080C95D8
-_080C95D8: @ jump table
+_080C95D4: .4byte .LCb_OnBPressed_JumpTable
+.LCb_OnBPressed_JumpTable: @ jump table
 	.4byte .LCb_OnBPressed_Case0 @ case 0
 	.4byte .LCb_OnBPressed_Case1 @ case 1
 	.4byte .LCb_OnBPressed_Case2 @ case 2
@@ -3626,8 +3626,8 @@ PrintStorageActionText: @ 0x080CA4BC
 	mov pc, r0
 	.align 2, 0
 _080CA4E0: .4byte sPokemonStorageMessages
-_080CA4E4: .4byte 0x080CA4E8
-_080CA4E8: @ jump table
+_080CA4E4: .4byte .LPrintStorageActionText_JumpTable
+.LPrintStorageActionText_JumpTable: @ jump table
 	.4byte .LPrintStorageActionText_Case0 @ case 0
 	.4byte .LPrintStorageActionText_Case1_2_3 @ case 1
 	.4byte .LPrintStorageActionText_Case1_2_3 @ case 2
@@ -6675,8 +6675,8 @@ Task_InitBox: @ 0x080CBBE4
 	mov pc, r0
 	.align 2, 0
 _080CBC08: .4byte 0x03005B60
-_080CBC0C: .4byte 0x080CBC10
-_080CBC10: @ jump table
+_080CBC0C: .4byte .LTask_InitBox_JumpTable
+.LTask_InitBox_JumpTable: @ jump table
 	.4byte .LTask_InitBox_Case0 @ case 0
 	.4byte .LTask_InitBox_Case1 @ case 1
 	.4byte .LTask_InitBox_Case2 @ case 2
@@ -7086,8 +7086,8 @@ DoWallpaperGfxChange: @ 0x080CBF24
 	.align 2, 0
 _080CBF44: .4byte 0x020399A8
 _080CBF48: .4byte 0x00000A62
-_080CBF4C: .4byte 0x080CBF50
-_080CBF50: @ jump table
+_080CBF4C: .4byte .LDoWallpaperGfxChange_JumpTable
+.LDoWallpaperGfxChange_JumpTable: @ jump table
 	.4byte .LDoWallpaperGfxChange_Case0 @ case 0
 	.4byte .LDoWallpaperGfxChange_Case1 @ case 1
 	.4byte .LDoWallpaperGfxChange_Case2 @ case 2
@@ -8511,8 +8511,8 @@ SpriteCB_Arrow: @ 0x080CCA8C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080CCAA4: .4byte 0x080CCAA8
-_080CCAA8: @ jump table
+_080CCAA4: .4byte .LSpriteCB_Arrow_JumpTable
+.LSpriteCB_Arrow_JumpTable: @ jump table
 	.4byte .LSpriteCB_Arrow_Case0 @ case 0
 	.4byte .LSpriteCB_Arrow_Case1 @ case 1
 	.4byte .LSpriteCB_Arrow_Case2 @ case 2
@@ -8790,8 +8790,8 @@ GetCursorCoordsByPos: @ 0x080CCCC0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080CCCDC: .4byte 0x080CCCE0
-_080CCCE0: @ jump table
+_080CCCDC: .4byte .LGetCursorCoordsByPos_JumpTable
+.LGetCursorCoordsByPos_JumpTable: @ jump table
 	.4byte .LGetCursorCoordsByPos_Case0 @ case 0
 	.4byte .LGetCursorCoordsByPos_Case1 @ case 1
 	.4byte .LGetCursorCoordsByPos_Case2 @ case 2
@@ -12603,8 +12603,8 @@ _080CEAD0:
 	mov pc, r0
 	.align 2, 0
 _080CEAEC: .4byte 0x02039A1A
-_080CEAF0: .4byte 0x080CEAF4
-_080CEAF4: @ jump table
+_080CEAF0: .4byte .LInBoxInput_Normal_JumpTable
+.LInBoxInput_Normal_JumpTable: @ jump table
 	.4byte .LInBoxInput_Normal_Case0 @ case 0
 	.4byte .LInBoxInput_Normal_Case1 @ case 1
 	.4byte .LInBoxInput_Normal_Case2 @ case 2
@@ -13191,8 +13191,8 @@ _080CEF5C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080CEF78: .4byte 0x080CEF7C
-_080CEF7C: @ jump table
+_080CEF78: .4byte .LHandleInput_InParty_JumpTable
+.LHandleInput_InParty_JumpTable: @ jump table
 	.4byte .LHandleInput_InParty_Case0 @ case 0
 	.4byte .LHandleInput_InParty_Case1 @ case 1
 	.4byte .LHandleInput_InParty_Case2 @ case 2
@@ -14653,8 +14653,8 @@ MultiMove_RunFunction: @ 0x080CFA84
 	mov pc, r0
 	.align 2, 0
 _080CFA9C: .4byte 0x02039A20
-_080CFAA0: .4byte 0x080CFAA4
-_080CFAA4: @ jump table
+_080CFAA0: .4byte .LMultiMove_RunFunction_JumpTable
+.LMultiMove_RunFunction_JumpTable: @ jump table
 	.4byte .LMultiMove_RunFunction_Case0 @ case 0
 	.4byte .LMultiMove_RunFunction_Case1 @ case 1
 	.4byte .LMultiMove_RunFunction_Case2 @ case 2
@@ -17316,8 +17316,8 @@ _080D0EC2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080D0ECC: .4byte 0x080D0ED0
-_080D0ED0: @ jump table
+_080D0ECC: .4byte .LSetItemIconCallback_JumpTable
+.LSetItemIconCallback_JumpTable: @ jump table
 	.4byte .LSetItemIconCallback_Case0 @ case 0
 	.4byte .LSetItemIconCallback_Case1 @ case 1
 	.4byte .LSetItemIconCallback_Case2 @ case 2
@@ -19807,8 +19807,8 @@ _080D20B6:
 	.align 2, 0
 _080D20C0: .4byte 0x02039A28
 _080D20C4: .4byte 0x02039A24
-_080D20C8: .4byte 0x080D20CC
-_080D20CC: @ jump table
+_080D20C8: .4byte .LTilemapUtil_Move_JumpTable
+.LTilemapUtil_Move_JumpTable: @ jump table
 	.4byte .LTilemapUtil_Move_Case0 @ case 0
 	.4byte .LTilemapUtil_Move_Case1 @ case 1
 	.4byte .LTilemapUtil_Move_Case2 @ case 2

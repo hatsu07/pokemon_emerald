@@ -512,8 +512,8 @@ CB2_InitTitleScreen: @ 0x080AA06C
 	mov pc, r0
 	.align 2, 0
 _080AA088: .4byte 0x03002360
-_080AA08C: .4byte 0x080AA090
-_080AA090: @ jump table
+_080AA08C: .4byte .LCB2_InitTitleScreen_JumpTable
+.LCB2_InitTitleScreen_JumpTable: @ jump table
 	.4byte .LCB2_InitTitleScreen_Case0 @ case 0
 	.4byte .LCB2_InitTitleScreen_Case1 @ case 1
 	.4byte .LCB2_InitTitleScreen_Case2 @ case 2

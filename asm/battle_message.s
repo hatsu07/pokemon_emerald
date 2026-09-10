@@ -103,8 +103,8 @@ _0814E248: .4byte 0x02023EB3
 _0814E24C: .4byte 0x02022C0C
 _0814E250: .4byte 0x0203A870
 _0814E254: .4byte 0x02022C1C
-_0814E258: .4byte 0x0814E25C
-_0814E25C: @ jump table
+_0814E258: .4byte .LBufferStringBattle_JumpTable
+.LBufferStringBattle_JumpTable: @ jump table
 	.4byte .LBufferStringBattle_Case0 @ case 0
 	.4byte .LBufferStringBattle_Case1 @ case 1
 	.4byte .LBufferStringBattle_Case2 @ case 2
@@ -849,8 +849,8 @@ _0814E808:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0814E814: .4byte 0x0814E818
-_0814E818: @ jump table
+_0814E814: .4byte .LBattleStringExpandPlaceholders_JumpTable
+.LBattleStringExpandPlaceholders_JumpTable: @ jump table
 	.4byte .LBattleStringExpandPlaceholders_Case0 @ case 0
 	.4byte .LBattleStringExpandPlaceholders_Case1 @ case 1
 	.4byte .LBattleStringExpandPlaceholders_Case2 @ case 2
@@ -2577,8 +2577,8 @@ _0814F68E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0814F698: .4byte 0x0814F69C
-_0814F69C: @ jump table
+_0814F698: .4byte .LExpandBattleTextBuffPlaceholders_JumpTable
+.LExpandBattleTextBuffPlaceholders_JumpTable: @ jump table
 	.4byte .LExpandBattleTextBuffPlaceholders_Case0 @ case 0
 	.4byte .LExpandBattleTextBuffPlaceholders_Case1 @ case 1
 	.4byte .LExpandBattleTextBuffPlaceholders_Case2 @ case 2
@@ -2971,8 +2971,8 @@ _0814F99C:
 	.align 2, 0
 _0814F9A8: .4byte sGrammarMoveUsedTable
 _0814F9AC: .4byte 0x0203A874
-_0814F9B0: .4byte 0x0814F9B4
-_0814F9B4: @ jump table
+_0814F9B0: .4byte .LChooseTypeOfMoveUsedString_JumpTable
+.LChooseTypeOfMoveUsedString_JumpTable: @ jump table
 	.4byte .LChooseTypeOfMoveUsedString_Case0 @ case 0
 	.4byte .LChooseTypeOfMoveUsedString_Case1 @ case 1
 	.4byte .LChooseTypeOfMoveUsedString_Case2 @ case 2

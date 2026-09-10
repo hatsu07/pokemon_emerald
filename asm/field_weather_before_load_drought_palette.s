@@ -636,8 +636,8 @@ _080AAD4E:
 _080AAD68: .4byte 0x020380F4
 _080AAD6C: .4byte 0x000006CB
 _080AAD70: .4byte 0x000006CA
-_080AAD74: .4byte 0x080AAD78
-_080AAD78: @ jump table
+_080AAD74: .4byte .LFadeInScreenWithWeather_JumpTable
+.LFadeInScreenWithWeather_JumpTable: @ jump table
 	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 0
 	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 1
 	.4byte .LFadeInScreenWithWeather_Case0_1_2_8_10 @ case 2

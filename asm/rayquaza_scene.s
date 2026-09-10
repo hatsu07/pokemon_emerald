@@ -3772,8 +3772,8 @@ Task_HandleRayDescends: @ 0x081D7EB8
 	mov pc, r0
 	.align 2, 0
 _081D7EDC: .4byte 0x03005B68
-_081D7EE0: .4byte 0x081D7EE4
-_081D7EE4: @ jump table
+_081D7EE0: .4byte .LTask_HandleRayDescends_JumpTable
+.LTask_HandleRayDescends_JumpTable: @ jump table
 	.4byte .LTask_HandleRayDescends_Case0 @ case 0
 	.4byte .LTask_HandleRayDescends_Case1 @ case 1
 	.4byte .LTask_HandleRayDescends_Case2 @ case 2

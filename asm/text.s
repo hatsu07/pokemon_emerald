@@ -2633,8 +2633,8 @@ _08005770:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0800577C: .4byte 0x08005780
-_08005780: @ jump table
+_0800577C: .4byte .LRenderText_JumpTable1
+.LRenderText_JumpTable1: @ jump table
 	.4byte _0800579C @ case 0
 	.4byte _08005B50 @ case 1
 	.4byte _08005B62 @ case 2
@@ -2729,8 +2729,8 @@ _08005836:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08005840: .4byte 0x08005844
-_08005844: @ jump table
+_08005840: .4byte .LRenderText_JumpTable2
+.LRenderText_JumpTable2: @ jump table
 	.4byte _08005AAC @ case 0
 	.4byte .LRenderText_Case1_11 @ case 1
 	.4byte _08005A8C @ case 2
@@ -2773,8 +2773,8 @@ _08005898:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080058A4: .4byte 0x080058A8
-_080058A8: @ jump table
+_080058A4: .4byte .LRenderText_JumpTable3
+.LRenderText_JumpTable3: @ jump table
 	.4byte _08005908 @ case 0
 	.4byte _0800592A @ case 1
 	.4byte _0800594E @ case 2
@@ -3058,8 +3058,8 @@ _08005AD4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08005AE8: .4byte 0x08005AEC
-_08005AEC: @ jump table
+_08005AE8: .4byte .LRenderText_JumpTable4
+.LRenderText_JumpTable4: @ jump table
 	.4byte _08005B04 @ case 0
 	.4byte _08005B0C @ case 1
 	.4byte _08005B14 @ case 2
@@ -3272,8 +3272,8 @@ _08005C70:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08005C88: .4byte 0x08005C8C
-_08005C8C: @ jump table
+_08005C88: .4byte .LGetStringWidthFixedWidthFont_JumpTable1
+.LGetStringWidthFixedWidthFont_JumpTable1: @ jump table
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 0
 	.4byte .LGetStringWidthFixedWidthFont_Case1_2 @ case 1
 	.4byte .LGetStringWidthFixedWidthFont_Case1_2 @ case 2
@@ -3305,8 +3305,8 @@ _08005C8C: @ jump table
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08005CD8: .4byte 0x08005CDC
-_08005CDC: @ jump table
+_08005CD8: .4byte .LGetStringWidthFixedWidthFont_JumpTable2
+.LGetStringWidthFixedWidthFont_JumpTable2: @ jump table
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 0
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 1
 	.4byte .LGetStringWidthFixedWidthFont_Case0_1_2_4_5_6_7_11_12_13_16_17_18_19 @ case 2
@@ -3461,8 +3461,8 @@ _08005E04:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08005E10: .4byte 0x08005E14
-_08005E14: @ jump table
+_08005E10: .4byte .LGetStringWidth_JumpTable1
+.LGetStringWidth_JumpTable1: @ jump table
 	.4byte .LGetStringWidth_Case0 @ case 0
 	.4byte .LGetStringWidth_Case1_2 @ case 1
 	.4byte .LGetStringWidth_Case1_2 @ case 2
@@ -3540,8 +3540,8 @@ _08005E9A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08005EB0: .4byte 0x08005EB4
-_08005EB4: @ jump table
+_08005EB0: .4byte .LGetStringWidth_JumpTable2
+.LGetStringWidth_JumpTable2: @ jump table
 	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 0
 	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 1
 	.4byte .LGetStringWidth_Case0_1_2_4_7_11_12_13_16_17_18_19 @ case 2
@@ -3679,8 +3679,8 @@ _08005FBE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08005FD8: .4byte 0x08005FDC
-_08005FDC: @ jump table
+_08005FD8: .4byte .LRenderTextFont9_JumpTable1
+.LRenderTextFont9_JumpTable1: @ jump table
 	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 0
 	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 1
 	.4byte .LRenderTextFont9_Case0_1_2_4_6_7_11_12_13_16_17_18_19 @ case 2
@@ -3703,8 +3703,8 @@ _08006000:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08006018: .4byte 0x0800601C
-_0800601C: @ jump table
+_08006018: .4byte .LRenderTextFont9_JumpTable2
+.LRenderTextFont9_JumpTable2: @ jump table
 	.4byte .LRenderTextFont9_Case0 @ case 0
 	.4byte .LRenderTextFont9_Case1 @ case 1
 	.4byte .LRenderTextFont9_Case2 @ case 2
@@ -3927,8 +3927,8 @@ GetFontAttribute: @ 0x080061B4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080061D0: .4byte 0x080061D4
-_080061D4: @ jump table
+_080061D0: .4byte .LGetFontAttribute_JumpTable
+.LGetFontAttribute_JumpTable: @ jump table
 	.4byte .LGetFontAttribute_Case0 @ case 0
 	.4byte .LGetFontAttribute_Case1 @ case 1
 	.4byte .LGetFontAttribute_Case2 @ case 2

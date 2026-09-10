@@ -679,8 +679,8 @@ _080A9A6C:
 	mov pc, r0
 	.align 2, 0
 _080A9A78: .4byte 0x02024174
-_080A9A7C: .4byte 0x080A9A80
-_080A9A80: @ jump table
+_080A9A7C: .4byte .LAnimTask_StatsChange_JumpTable
+.LAnimTask_StatsChange_JumpTable: @ jump table
 	.4byte .LAnimTask_StatsChange_Case0 @ case 0
 	.4byte .LAnimTask_StatsChange_Case1 @ case 1
 	.4byte .LAnimTask_StatsChange_Case2 @ case 2

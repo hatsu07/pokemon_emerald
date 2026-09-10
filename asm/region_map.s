@@ -139,8 +139,8 @@ _08122DCE:
 	mov pc, r0
 	.align 2, 0
 _08122DD8: .4byte 0x02039E10
-_08122DDC: .4byte 0x08122DE0
-_08122DE0: @ jump table
+_08122DDC: .4byte .LLoadRegionMapGfx_JumpTable
+.LLoadRegionMapGfx_JumpTable: @ jump table
 	.4byte .LLoadRegionMapGfx_Case0 @ case 0
 	.4byte .LLoadRegionMapGfx_Case1 @ case 1
 	.4byte .LLoadRegionMapGfx_Case2 @ case 2
@@ -1615,8 +1615,8 @@ _081238E8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0812390C: .4byte 0x08123910
-_08123910: @ jump table
+_0812390C: .4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_JumpTable
+.LRegionMap_InitializeStateBasedOnPlayerLocation_JumpTable: @ jump table
 	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 0
 	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 1
 	.4byte .LRegionMap_InitializeStateBasedOnPlayerLocation_Case0_1_2_4_5 @ case 2
@@ -2027,8 +2027,8 @@ RegionMap_InitializeStateBasedOnSSTidalLocation: @ 0x08123C0C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08123C48: .4byte 0x08123C4C
-_08123C4C: @ jump table
+_08123C48: .4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_JumpTable
+.LRegionMap_InitializeStateBasedOnSSTidalLocation_JumpTable: @ jump table
 	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case0 @ case 0
 	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case1 @ case 1
 	.4byte .LRegionMap_InitializeStateBasedOnSSTidalLocation_Case2 @ case 2
@@ -3488,8 +3488,8 @@ _081246B0:
 	mov pc, r0
 	.align 2, 0
 _081246BC: .4byte 0x03002360
-_081246C0: .4byte 0x081246C4
-_081246C4: @ jump table
+_081246C0: .4byte .LMCB2_FlyMap_JumpTable
+.LMCB2_FlyMap_JumpTable: @ jump table
 	.4byte .LMCB2_FlyMap_Case0 @ case 0
 	.4byte .LMCB2_FlyMap_Case1 @ case 1
 	.4byte .LMCB2_FlyMap_Case2 @ case 2
@@ -4298,8 +4298,8 @@ CB_FlyMapInput: @ 0x08124D4C
 	mov pc, r0
 	.align 2, 0
 _08124D70: .4byte 0x02039E14
-_08124D74: .4byte 0x08124D78
-_08124D78: @ jump table
+_08124D74: .4byte .LCB_FlyMapInput_JumpTable
+.LCB_FlyMapInput_JumpTable: @ jump table
 	.4byte .LCB_FlyMapInput_Case0_1_2 @ case 0
 	.4byte .LCB_FlyMapInput_Case0_1_2 @ case 1
 	.4byte .LCB_FlyMapInput_Case0_1_2 @ case 2

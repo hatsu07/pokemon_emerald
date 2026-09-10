@@ -1140,8 +1140,8 @@ _081126F4:
 	.align 2, 0
 _08112700: .4byte 0x03005B60
 _08112704: .4byte 0x020380D7
-_08112708: .4byte 0x0811270C
-_0811270C: @ jump table
+_08112708: .4byte .LAnimTask_SpiteTargetShadow_Step1_JumpTable
+.LAnimTask_SpiteTargetShadow_Step1_JumpTable: @ jump table
 	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case0 @ case 0
 	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case1 @ case 1
 	.4byte .LAnimTask_SpiteTargetShadow_Step1_Case2 @ case 2
@@ -2956,8 +2956,8 @@ _0811357A:
 	mov pc, r0
 	.align 2, 0
 _08113584: .4byte 0x03005B60
-_08113588: .4byte 0x0811358C
-_0811358C: @ jump table
+_08113588: .4byte .LAnimTask_GrudgeFlames_Step_JumpTable
+.LAnimTask_GrudgeFlames_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_GrudgeFlames_Step_Case0 @ case 0
 	.4byte .LAnimTask_GrudgeFlames_Step_Case1 @ case 1
 	.4byte .LAnimTask_GrudgeFlames_Step_Case2 @ case 2

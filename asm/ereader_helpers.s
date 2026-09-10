@@ -675,8 +675,8 @@ _081D3406:
 	mov pc, r0
 	.align 2, 0
 _081D3410: .4byte 0x030012C0
-_081D3414: .4byte 0x081D3418
-_081D3418: @ jump table
+_081D3414: .4byte .LEReaderHandleTransfer_JumpTable
+.LEReaderHandleTransfer_JumpTable: @ jump table
 	.4byte .LEReaderHandleTransfer_Case0 @ case 0
 	.4byte .LEReaderHandleTransfer_Case1 @ case 1
 	.4byte .LEReaderHandleTransfer_Case2 @ case 2

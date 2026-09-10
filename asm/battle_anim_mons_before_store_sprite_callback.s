@@ -28,8 +28,8 @@ _080A5552:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080A5560: .4byte 0x080A5564
-_080A5564: @ jump table
+_080A5560: .4byte .LGetBattlerSpriteCoord_JumpTable
+.LGetBattlerSpriteCoord_JumpTable: @ jump table
 	.4byte .LGetBattlerSpriteCoord_Case0_2 @ case 0
 	.4byte .LGetBattlerSpriteCoord_Case1 @ case 1
 	.4byte .LGetBattlerSpriteCoord_Case0_2 @ case 2

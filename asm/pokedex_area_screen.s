@@ -36,8 +36,8 @@ DrawAreaGlow: @ 0x0813CA44
 	mov pc, r0
 	.align 2, 0
 _0813CA64: .4byte 0x0203A848
-_0813CA68: .4byte 0x0813CA6C
-_0813CA6C: @ jump table
+_0813CA68: .4byte .LDrawAreaGlow_JumpTable
+.LDrawAreaGlow_JumpTable: @ jump table
 	.4byte .LDrawAreaGlow_Case0 @ case 0
 	.4byte .LDrawAreaGlow_Case1 @ case 1
 	.4byte .LDrawAreaGlow_Case2 @ case 2
@@ -1005,8 +1005,8 @@ _0813D198: .4byte 0x0000FFCF
 _0813D19C: .4byte 0x0000FF3F
 _0813D1A0: .4byte 0x0000FFAF
 _0813D1A4: .4byte 0x0000FF5F
-_0813D1A8: .4byte 0x0813D1AC
-_0813D1AC: @ jump table
+_0813D1A8: .4byte .LBuildAreaGlowTilemap_JumpTable
+.LBuildAreaGlowTilemap_JumpTable: @ jump table
 	.4byte .LBuildAreaGlowTilemap_Case0 @ case 0
 	.4byte .LBuildAreaGlowTilemap_Case1 @ case 1
 	.4byte .LBuildAreaGlowTilemap_Case2 @ case 2
@@ -1483,8 +1483,8 @@ _0813D54E:
 	mov pc, r0
 	.align 2, 0
 _0813D558: .4byte 0x03005B60
-_0813D55C: .4byte 0x0813D560
-_0813D560: @ jump table
+_0813D55C: .4byte .LTask_PokedexAreaScreen_0_JumpTable
+.LTask_PokedexAreaScreen_0_JumpTable: @ jump table
 	.4byte .LTask_PokedexAreaScreen_0_Case0 @ case 0
 	.4byte .LTask_PokedexAreaScreen_0_Case1 @ case 1
 	.4byte .LTask_PokedexAreaScreen_0_Case2 @ case 2

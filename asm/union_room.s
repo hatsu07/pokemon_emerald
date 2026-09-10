@@ -198,8 +198,8 @@ GetAwaitingCommunicationText: @ 0x08012134
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801214C: .4byte 0x08012150
-_08012150: @ jump table
+_0801214C: .4byte .LGetAwaitingCommunicationText_JumpTable
+.LGetAwaitingCommunicationText_JumpTable: @ jump table
 	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 0
 	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 1
 	.4byte .LGetAwaitingCommunicationText_Case0_1_2_3_5_6_8_9_10_13_14_15_22_23_24_25_26_27 @ case 2
@@ -252,8 +252,8 @@ IsActivityWithVariableGroupSize: @ 0x080121D4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080121E8: .4byte 0x080121EC
-_080121EC: @ jump table
+_080121E8: .4byte .LIsActivityWithVariableGroupSize_JumpTable
+.LIsActivityWithVariableGroupSize_JumpTable: @ jump table
 	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 0
 	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 1
 	.4byte .LIsActivityWithVariableGroupSize_Case0_1_2_6_7_14_15_16_17_18 @ case 2
@@ -336,8 +336,8 @@ _0801229E:
 	mov pc, r0
 	.align 2, 0
 _080122A8: .4byte 0x020228E4
-_080122AC: .4byte 0x080122B0
-_080122B0: @ jump table
+_080122AC: .4byte .LTask_TryBecomeLinkLeader_JumpTable
+.LTask_TryBecomeLinkLeader_JumpTable: @ jump table
 	.4byte .LTask_TryBecomeLinkLeader_Case0 @ case 0
 	.4byte .LTask_TryBecomeLinkLeader_Case1_2_8_25_27_28 @ case 1
 	.4byte .LTask_TryBecomeLinkLeader_Case1_2_8_25_27_28 @ case 2
@@ -1305,8 +1305,8 @@ Leader_GetAcceptNewMemberPrompt: @ 0x08012AC4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08012ADC: .4byte 0x08012AE0
-_08012AE0: @ jump table
+_08012ADC: .4byte .LLeader_GetAcceptNewMemberPrompt_JumpTable
+.LLeader_GetAcceptNewMemberPrompt_JumpTable: @ jump table
 	.4byte .LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27 @ case 0
 	.4byte .LLeader_GetAcceptNewMemberPrompt_Case0_1_3_13_27 @ case 1
 	.4byte .LLeader_GetAcceptNewMemberPrompt_Case2_8_9_10_14_15_22_23_24_25_26 @ case 2
@@ -1409,8 +1409,8 @@ GetYouAskedToJoinGroupPleaseWaitMessage: @ 0x08012BB4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08012BCC: .4byte 0x08012BD0
-_08012BD0: @ jump table
+_08012BCC: .4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_JumpTable
+.LGetYouAskedToJoinGroupPleaseWaitMessage_JumpTable: @ jump table
 	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 0
 	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case0_1_3_5_6_13_27 @ case 1
 	.4byte .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 2
@@ -1472,8 +1472,8 @@ GetGroupLeaderSentAnOKMessage: @ 0x08012C60
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08012C78: .4byte 0x08012C7C
-_08012C7C: @ jump table
+_08012C78: .4byte .LGetGroupLeaderSentAnOKMessage_JumpTable
+.LGetGroupLeaderSentAnOKMessage_JumpTable: @ jump table
 	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 0
 	.4byte .LGetGroupLeaderSentAnOKMessage_Case0_1_3_5_6_13_27 @ case 1
 	.4byte .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26 @ case 2
@@ -1928,8 +1928,8 @@ _08013000:
 	mov pc, r0
 	.align 2, 0
 _0801300C: .4byte 0x020228E4
-_08013010: .4byte 0x08013014
-_08013014: @ jump table
+_08013010: .4byte .LTask_TryJoinLinkGroup_JumpTable1
+.LTask_TryJoinLinkGroup_JumpTable1: @ jump table
 	.4byte _08013074 @ case 0
 	.4byte .LTask_TryJoinLinkGroup_Case1 @ case 1
 	.4byte .LTask_TryJoinLinkGroup_Case2 @ case 2
@@ -2244,8 +2244,8 @@ _080132C8:
 	.align 2, 0
 _080132FC: .4byte 0x030031C4
 _08013300: .4byte 0x020228E0
-_08013304: .4byte 0x08013308
-_08013308: @ jump table
+_08013304: .4byte .LTask_TryJoinLinkGroup_JumpTable2
+.LTask_TryJoinLinkGroup_JumpTable2: @ jump table
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 0
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 1
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 2
@@ -2293,8 +2293,8 @@ _0801338E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08013398: .4byte 0x0801339C
-_0801339C: @ jump table
+_08013398: .4byte .LTask_TryJoinLinkGroup_JumpTable3
+.LTask_TryJoinLinkGroup_JumpTable3: @ jump table
 	.4byte _080133C0 @ case 0
 	.4byte .LTask_TryJoinLinkGroup_Case1_5_8 @ case 1
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_7_13_27 @ case 2
@@ -2391,8 +2391,8 @@ _08013460:
 	mov pc, r0
 	.align 2, 0
 _08013474: .4byte 0x020228E0
-_08013478: .4byte 0x0801347C
-_0801347C: @ jump table
+_08013478: .4byte .LTask_TryJoinLinkGroup_JumpTable4
+.LTask_TryJoinLinkGroup_JumpTable4: @ jump table
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_7_13_27 @ case 0
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_7_13_27 @ case 1
 	.4byte .LTask_TryJoinLinkGroup_Case2_4_5_6_7_8_9_10_11_12_14_15_16_17_18_19_20_21_22_23_24_25_26 @ case 2
@@ -2762,8 +2762,8 @@ Task_ListenToWireless: @ 0x08013784
 	mov pc, r0
 	.align 2, 0
 _080137A0: .4byte 0x020228E4
-_080137A4: .4byte 0x080137A8
-_080137A8: @ jump table
+_080137A4: .4byte .LTask_ListenToWireless_JumpTable
+.LTask_ListenToWireless_JumpTable: @ jump table
 	.4byte .LTask_ListenToWireless_Case0 @ case 0
 	.4byte .LTask_ListenToWireless_Case1_4_5_6_7_8_9 @ case 1
 	.4byte .LTask_ListenToWireless_Case2 @ case 2
@@ -3706,8 +3706,8 @@ Task_StartActivity: @ 0x08013F14
 	mov pc, r0
 	.align 2, 0
 _08013F34: .4byte 0x020228E0
-_08013F38: .4byte 0x08013F3C
-_08013F3C: @ jump table
+_08013F38: .4byte .LTask_StartActivity_JumpTable1
+.LTask_StartActivity_JumpTable1: @ jump table
 	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 0
 	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 1
 	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 2
@@ -3740,8 +3740,8 @@ _08013F88:
 	mov pc, r0
 	.align 2, 0
 _08013F94: .4byte 0x020228E0
-_08013F98: .4byte 0x08013F9C
-_08013F9C: @ jump table
+_08013F98: .4byte .LTask_StartActivity_JumpTable2
+.LTask_StartActivity_JumpTable2: @ jump table
 	.4byte .LTask_StartActivity_Case0 @ case 0
 	.4byte .LTask_StartActivity_Case1 @ case 1
 	.4byte .LTask_StartActivity_Case2 @ case 2
@@ -4037,8 +4037,8 @@ _080142BE:
 	.align 2, 0
 _080142C8: .4byte 0x03005B68
 _080142CC: .4byte 0x0202257C
-_080142D0: .4byte 0x080142D4
-_080142D4: @ jump table
+_080142D0: .4byte .LTask_RunScriptAndFadeToActivity_JumpTable1
+.LTask_RunScriptAndFadeToActivity_JumpTable1: @ jump table
 	.4byte .LTask_RunScriptAndFadeToActivity_Case0 @ case 0
 	.4byte .LTask_RunScriptAndFadeToActivity_Case1 @ case 1
 	.4byte .LTask_RunScriptAndFadeToActivity_Case2 @ case 2
@@ -4065,8 +4065,8 @@ _080142D4: @ jump table
 	.align 2, 0
 _08014314: .4byte 0x02037290
 _08014318: .4byte 0x020228E0
-_0801431C: .4byte 0x08014320
-_08014320: @ jump table
+_0801431C: .4byte .LTask_RunScriptAndFadeToActivity_JumpTable2
+.LTask_RunScriptAndFadeToActivity_JumpTable2: @ jump table
 	.4byte .LTask_RunScriptAndFadeToActivity_Case0_14 @ case 0
 	.4byte .LTask_RunScriptAndFadeToActivity_Case1_3_4_5_6_7_8 @ case 1
 	.4byte .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13 @ case 2
@@ -4332,8 +4332,8 @@ _0801455C:
 	mov pc, r0
 	.align 2, 0
 _08014568: .4byte 0x020228E4
-_0801456C: .4byte 0x08014570
-_08014570: @ jump table
+_0801456C: .4byte .LTask_SendMysteryGift_JumpTable
+.LTask_SendMysteryGift_JumpTable: @ jump table
 	.4byte .LTask_SendMysteryGift_Case0 @ case 0
 	.4byte .LTask_SendMysteryGift_Case1 @ case 1
 	.4byte .LTask_SendMysteryGift_Case2 @ case 2
@@ -4910,8 +4910,8 @@ _08014A64:
 	mov pc, r0
 	.align 2, 0
 _08014A70: .4byte 0x020228E4
-_08014A74: .4byte 0x08014A78
-_08014A78: @ jump table
+_08014A74: .4byte .LTask_CardOrNewsWithFriend_JumpTable
+.LTask_CardOrNewsWithFriend_JumpTable: @ jump table
 	.4byte .LTask_CardOrNewsWithFriend_Case0 @ case 0
 	.4byte .LTask_CardOrNewsWithFriend_Case1 @ case 1
 	.4byte .LTask_CardOrNewsWithFriend_Case2 @ case 2
@@ -5325,8 +5325,8 @@ _08014E10:
 	mov pc, r0
 	.align 2, 0
 _08014E1C: .4byte 0x020228E4
-_08014E20: .4byte 0x08014E24
-_08014E24: @ jump table
+_08014E20: .4byte .LTask_CardOrNewsOverWireless_JumpTable
+.LTask_CardOrNewsOverWireless_JumpTable: @ jump table
 	.4byte .LTask_CardOrNewsOverWireless_Case0 @ case 0
 	.4byte .LTask_CardOrNewsOverWireless_Case1 @ case 1
 	.4byte .LTask_CardOrNewsOverWireless_Case2 @ case 2
@@ -5806,8 +5806,8 @@ _0801520A:
 	.align 2, 0
 _08015214: .4byte 0x020228E4
 _08015218: .4byte 0x03005B68
-_0801521C: .4byte 0x08015220
-_08015220: @ jump table
+_0801521C: .4byte .LTask_RunUnionRoom_JumpTable
+.LTask_RunUnionRoom_JumpTable: @ jump table
 	.4byte .LTask_RunUnionRoom_Case0 @ case 0
 	.4byte .LTask_RunUnionRoom_Case1 @ case 1
 	.4byte .LTask_RunUnionRoom_Case2 @ case 2
@@ -7916,8 +7916,8 @@ _080164A2:
 	mov pc, r0
 	.align 2, 0
 _080164AC: .4byte 0x020228E4
-_080164B0: .4byte 0x080164B4
-_080164B4: @ jump table
+_080164B0: .4byte .LTask_InitUnionRoom_JumpTable
+.LTask_InitUnionRoom_JumpTable: @ jump table
 	.4byte .LTask_InitUnionRoom_Case0 @ case 0
 	.4byte .LTask_InitUnionRoom_Case1 @ case 1
 	.4byte .LTask_InitUnionRoom_Case2 @ case 2
@@ -9260,8 +9260,8 @@ _08016EE6:
 	mov pc, r0
 	.align 2, 0
 _08016EF0: .4byte 0x030030B4
-_08016EF4: .4byte 0x08016EF8
-_08016EF8: @ jump table
+_08016EF4: .4byte .LPrintUnionRoomText_JumpTable
+.LPrintUnionRoomText_JumpTable: @ jump table
 	.4byte .LPrintUnionRoomText_Case0 @ case 0
 	.4byte .LPrintUnionRoomText_Case1 @ case 1
 	.4byte .LPrintUnionRoomText_Case2 @ case 2
@@ -10689,8 +10689,8 @@ _0801797A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08017984: .4byte 0x08017988
-_08017988: @ jump table
+_08017984: .4byte .LGetChatLeaderActionRequestMessage_JumpTable
+.LGetChatLeaderActionRequestMessage_JumpTable: @ jump table
 	.4byte .LGetChatLeaderActionRequestMessage_Case0 @ case 0
 	.4byte .LGetChatLeaderActionRequestMessage_Case1 @ case 1
 	.4byte .LGetChatLeaderActionRequestMessage_Case2_3_6_7 @ case 2

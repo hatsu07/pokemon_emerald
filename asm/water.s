@@ -2045,8 +2045,8 @@ _081089AC:
 	mov pc, r0
 	.align 2, 0
 _081089B8: .4byte 0x03005B60
-_081089BC: .4byte 0x081089C0
-_081089C0: @ jump table
+_081089BC: .4byte .LAnimTask_WaterSpoutLaunch_Step_JumpTable
+.LAnimTask_WaterSpoutLaunch_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case0 @ case 0
 	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case1 @ case 1
 	.4byte .LAnimTask_WaterSpoutLaunch_Step_Case2 @ case 2
@@ -3104,8 +3104,8 @@ _081091E2:
 	mov pc, r0
 	.align 2, 0
 _081091EC: .4byte 0x03005B60
-_081091F0: .4byte 0x081091F4
-_081091F4: @ jump table
+_081091F0: .4byte .LAnimTask_WaterSport_Step_JumpTable
+.LAnimTask_WaterSport_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_WaterSport_Step_Case0 @ case 0
 	.4byte .LAnimTask_WaterSport_Step_Case1 @ case 1
 	.4byte .LAnimTask_WaterSport_Step_Case2 @ case 2

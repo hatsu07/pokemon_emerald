@@ -652,8 +652,8 @@ _081BA850:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BA870: .4byte 0x081BA874
-_081BA874: @ jump table
+_081BA870: .4byte .LMultiBootStartMaster_JumpTable
+.LMultiBootStartMaster_JumpTable: @ jump table
 	.4byte .LMultiBootStartMaster_Case0_1_2_3 @ case 0
 	.4byte .LMultiBootStartMaster_Case0_1_2_3 @ case 1
 	.4byte .LMultiBootStartMaster_Case0_1_2_3 @ case 2

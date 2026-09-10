@@ -61,8 +61,8 @@ AnimTask_BlendBattleAnimPalExclude: @ 0x08116EB4
 	mov pc, r0
 	.align 2, 0
 _08116EE0: .4byte 0x020380BE
-_08116EE4: .4byte 0x08116EE8
-_08116EE8: @ jump table
+_08116EE4: .4byte .LAnimTask_BlendBattleAnimPalExclude_JumpTable
+.LAnimTask_BlendBattleAnimPalExclude_JumpTable: @ jump table
 	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case0 @ case 0
 	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case1 @ case 1
 	.4byte .LAnimTask_BlendBattleAnimPalExclude_Case2 @ case 2
@@ -185,8 +185,8 @@ AnimTask_SetCamouflageBlend: @ 0x08116FAC
 	.align 2, 0
 _08116FD0: .4byte 0x020380BE
 _08116FD4: .4byte 0x02022C94
-_08116FD8: .4byte 0x08116FDC
-_08116FDC: @ jump table
+_08116FD8: .4byte .LAnimTask_SetCamouflageBlend_JumpTable
+.LAnimTask_SetCamouflageBlend_JumpTable: @ jump table
 	.4byte .LAnimTask_SetCamouflageBlend_Case0 @ case 0
 	.4byte .LAnimTask_SetCamouflageBlend_Case1 @ case 1
 	.4byte .LAnimTask_SetCamouflageBlend_Case2 @ case 2
@@ -1406,8 +1406,8 @@ _081179B2:
 _081179D8: .4byte gStatAnim_Decrease_Tilemap
 _081179DC: .4byte gStatAnim_Gfx
 _081179E0: .4byte 0x02039DDC
-_081179E4: .4byte 0x081179E8
-_081179E8: @ jump table
+_081179E4: .4byte .LStatsChangeAnimation_Step2_JumpTable
+.LStatsChangeAnimation_Step2_JumpTable: @ jump table
 	.4byte .LStatsChangeAnimation_Step2_Case0 @ case 0
 	.4byte .LStatsChangeAnimation_Step2_Case1 @ case 1
 	.4byte .LStatsChangeAnimation_Step2_Case2 @ case 2

@@ -110,8 +110,8 @@ Task_MapNamePopUpWindow: @ 0x080D4100
 	mov pc, r0
 	.align 2, 0
 _080D4124: .4byte 0x03005B60
-_080D4128: .4byte 0x080D412C
-_080D412C: @ jump table
+_080D4128: .4byte .LTask_MapNamePopUpWindow_JumpTable
+.LTask_MapNamePopUpWindow_JumpTable: @ jump table
 	.4byte .LTask_MapNamePopUpWindow_Case0 @ case 0
 	.4byte .LTask_MapNamePopUpWindow_Case1 @ case 1
 	.4byte .LTask_MapNamePopUpWindow_Case2 @ case 2

@@ -32,8 +32,8 @@ _08118890:
 	.align 2, 0
 _081188AC: .4byte gBattleAnimBgCntSet
 _081188B0: .4byte 0x02039DE0
-_081188B4: .4byte 0x081188B8
-_081188B8: @ jump table
+_081188B4: .4byte .LSetAnimBgAttribute_JumpTable
+.LSetAnimBgAttribute_JumpTable: @ jump table
 	.4byte .LSetAnimBgAttribute_Case0 @ case 0
 	.4byte .LSetAnimBgAttribute_Case1 @ case 1
 	.4byte .LSetAnimBgAttribute_Case2 @ case 2
@@ -167,8 +167,8 @@ GetAnimBgAttribute: @ 0x08118990
 	mov pc, r0
 	.align 2, 0
 _081189BC: .4byte gBattleAnimBgCntGet
-_081189C0: .4byte 0x081189C4
-_081189C4: @ jump table
+_081189C0: .4byte .LGetAnimBgAttribute_JumpTable
+.LGetAnimBgAttribute_JumpTable: @ jump table
 	.4byte .LGetAnimBgAttribute_Case0 @ case 0
 	.4byte .LGetAnimBgAttribute_Case1 @ case 1
 	.4byte .LGetAnimBgAttribute_Case2 @ case 2
@@ -387,8 +387,8 @@ _08118B68:
 	.align 2, 0
 _08118B74: .4byte 0x02022ACC
 _08118B78: .4byte 0x03005B60
-_08118B7C: .4byte 0x08118B80
-_08118B80: @ jump table
+_08118B7C: .4byte .LBattleIntroSlide1_JumpTable
+.LBattleIntroSlide1_JumpTable: @ jump table
 	.4byte .LBattleIntroSlide1_Case0 @ case 0
 	.4byte .LBattleIntroSlide1_Case1 @ case 1
 	.4byte .LBattleIntroSlide1_Case2 @ case 2
@@ -752,8 +752,8 @@ _08118E44:
 	mov pc, r0
 	.align 2, 0
 _08118E50: .4byte 0x03005B60
-_08118E54: .4byte 0x08118E58
-_08118E58: @ jump table
+_08118E54: .4byte .LBattleIntroSlide2_JumpTable
+.LBattleIntroSlide2_JumpTable: @ jump table
 	.4byte .LBattleIntroSlide2_Case0 @ case 0
 	.4byte .LBattleIntroSlide2_Case1 @ case 1
 	.4byte .LBattleIntroSlide2_Case2 @ case 2
@@ -1060,8 +1060,8 @@ _081190BE:
 	.align 2, 0
 _081190C8: .4byte 0x02022ACC
 _081190CC: .4byte 0x03005B60
-_081190D0: .4byte 0x081190D4
-_081190D4: @ jump table
+_081190D0: .4byte .LBattleIntroSlide3_JumpTable
+.LBattleIntroSlide3_JumpTable: @ jump table
 	.4byte .LBattleIntroSlide3_Case0 @ case 0
 	.4byte .LBattleIntroSlide3_Case1 @ case 1
 	.4byte .LBattleIntroSlide3_Case2 @ case 2
@@ -1420,8 +1420,8 @@ _081193A8: .4byte 0x0600E000
 _081193AC: .4byte 0x05000200
 _081193B0: .4byte 0x0600F000
 _081193B4: .4byte 0x03005B60
-_081193B8: .4byte 0x081193BC
-_081193BC: @ jump table
+_081193B8: .4byte .LBattleIntroSlideLink_JumpTable
+.LBattleIntroSlideLink_JumpTable: @ jump table
 	.4byte .LBattleIntroSlideLink_Case0 @ case 0
 	.4byte .LBattleIntroSlideLink_Case1 @ case 1
 	.4byte .LBattleIntroSlideLink_Case2 @ case 2
@@ -1693,8 +1693,8 @@ _081195D6:
 	mov pc, r0
 	.align 2, 0
 _081195E0: .4byte 0x03005B60
-_081195E4: .4byte 0x081195E8
-_081195E8: @ jump table
+_081195E4: .4byte .LBattleIntroSlidePartner_JumpTable
+.LBattleIntroSlidePartner_JumpTable: @ jump table
 	.4byte .LBattleIntroSlidePartner_Case0 @ case 0
 	.4byte .LBattleIntroSlidePartner_Case1 @ case 1
 	.4byte .LBattleIntroSlidePartner_Case2 @ case 2

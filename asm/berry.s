@@ -322,8 +322,8 @@ _080E0D26:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E0D38: .4byte 0x080E0D3C
-_080E0D3C: @ jump table
+_080E0D38: .4byte .LBerryTreeGrow_JumpTable
+.LBerryTreeGrow_JumpTable: @ jump table
 	.4byte .LBerryTreeGrow_Case0 @ case 0
 	.4byte .LBerryTreeGrow_Case1_2_3 @ case 1
 	.4byte .LBerryTreeGrow_Case1_2_3 @ case 2

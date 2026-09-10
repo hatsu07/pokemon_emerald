@@ -119,8 +119,8 @@ _0818E710: .4byte 0x03005AF0
 _0818E714: .4byte 0x00000CA9
 _0818E718: .4byte 0x000040CE
 _0818E71C: .4byte 0x02037282
-_0818E720: .4byte 0x0818E724
-_0818E724: @ jump table
+_0818E720: .4byte .LGetDomeData_JumpTable
+.LGetDomeData_JumpTable: @ jump table
 	.4byte .LGetDomeData_Case0 @ case 0
 	.4byte .LGetDomeData_Case1 @ case 1
 	.4byte .LGetDomeData_Case2 @ case 2
@@ -426,8 +426,8 @@ _0818E9B4: .4byte 0x03005AF0
 _0818E9B8: .4byte 0x00000CA9
 _0818E9BC: .4byte 0x000040CE
 _0818E9C0: .4byte 0x02037282
-_0818E9C4: .4byte 0x0818E9C8
-_0818E9C8: @ jump table
+_0818E9C4: .4byte .LSetDomeData_JumpTable
+.LSetDomeData_JumpTable: @ jump table
 	.4byte .LSetDomeData_Case0 @ case 0
 	.4byte .LSetDomeData_Case1 @ case 1
 	.4byte .LSetDomeData_Case2 @ case 2
@@ -4470,8 +4470,8 @@ _08190962:
 	mov pc, r0
 	.align 2, 0
 _0819096C: .4byte 0x03005B60
-_08190970: .4byte 0x08190974
-_08190974: @ jump table
+_08190970: .4byte .LTask_HandleInfoCardInput_JumpTable1
+.LTask_HandleInfoCardInput_JumpTable1: @ jump table
 	.4byte .LTask_HandleInfoCardInput_Case0 @ case 0
 	.4byte .LTask_HandleInfoCardInput_Case1 @ case 1
 	.4byte _08190A04 @ case 2
@@ -4632,8 +4632,8 @@ _08190AC0:
 	mov pc, r0
 	.align 2, 0
 _08190ACC: .4byte 0x03005B60
-_08190AD0: .4byte 0x08190AD4
-_08190AD4: @ jump table
+_08190AD0: .4byte .LTask_HandleInfoCardInput_JumpTable2
+.LTask_HandleInfoCardInput_JumpTable2: @ jump table
 	.4byte .LTask_HandleInfoCardInput_Case0_4 @ case 0
 	.4byte .LTask_HandleInfoCardInput_Case1_5 @ case 1
 	.4byte _08191228 @ case 2
@@ -9928,8 +9928,8 @@ _0819355E:
 	mov pc, r0
 	.align 2, 0
 _08193568: .4byte 0x03005B60
-_0819356C: .4byte 0x08193570
-_08193570: @ jump table
+_0819356C: .4byte .LTask_HandleTourneyTreeInput_JumpTable
+.LTask_HandleTourneyTreeInput_JumpTable: @ jump table
 	.4byte .LTask_HandleTourneyTreeInput_Case0 @ case 0
 	.4byte .LTask_HandleTourneyTreeInput_Case1 @ case 1
 	.4byte .LTask_HandleTourneyTreeInput_Case2 @ case 2
@@ -11046,8 +11046,8 @@ _08193E30:
 	mov pc, r0
 	.align 2, 0
 _08193E3C: .4byte 0x03005B60
-_08193E40: .4byte 0x08193E44
-_08193E44: @ jump table
+_08193E40: .4byte .LTask_ShowTourneyTree_JumpTable
+.LTask_ShowTourneyTree_JumpTable: @ jump table
 	.4byte .LTask_ShowTourneyTree_Case0 @ case 0
 	.4byte .LTask_ShowTourneyTree_Case1 @ case 1
 	.4byte .LTask_ShowTourneyTree_Case2 @ case 2
@@ -11849,8 +11849,8 @@ _0819451A:
 	mov pc, r0
 	.align 2, 0
 _08194524: .4byte 0x03005B60
-_08194528: .4byte 0x0819452C
-_0819452C: @ jump table
+_08194528: .4byte .LTask_HandleStaticTourneyTreeInput_JumpTable
+.LTask_HandleStaticTourneyTreeInput_JumpTable: @ jump table
 	.4byte .LTask_HandleStaticTourneyTreeInput_Case0 @ case 0
 	.4byte .LTask_HandleStaticTourneyTreeInput_Case1 @ case 1
 	.4byte .LTask_HandleStaticTourneyTreeInput_Case2 @ case 2

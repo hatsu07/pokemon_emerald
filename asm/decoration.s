@@ -2551,8 +2551,8 @@ ShowDecorationOnMap: @ 0x08127D08
 	mov pc, r0
 	.align 2, 0
 _08127D34: .4byte gDecorations
-_08127D38: .4byte 0x08127D3C
-_08127D3C: @ jump table
+_08127D38: .4byte .LShowDecorationOnMap_JumpTable
+.LShowDecorationOnMap_JumpTable: @ jump table
 	.4byte .LShowDecorationOnMap_Case0 @ case 0
 	.4byte .LShowDecorationOnMap_Case1 @ case 1
 	.4byte .LShowDecorationOnMap_Case2 @ case 2
@@ -3206,8 +3206,8 @@ _08128264:
 _08128270: .4byte gDecorations
 _08128274: .4byte 0x02039E3E
 _08128278: .4byte 0x02039E18
-_0812827C: .4byte 0x08128280
-_08128280: @ jump table
+_0812827C: .4byte .LSetUpDecorationShape_JumpTable
+.LSetUpDecorationShape_JumpTable: @ jump table
 	.4byte .LSetUpDecorationShape_Case0 @ case 0
 	.4byte .LSetUpDecorationShape_Case1 @ case 1
 	.4byte .LSetUpDecorationShape_Case2 @ case 2
@@ -3579,8 +3579,8 @@ _08128546:
 	mov pc, r0
 	.align 2, 0
 _08128550: .4byte 0x03005B60
-_08128554: .4byte 0x08128558
-_08128558: @ jump table
+_08128554: .4byte .LCanPlaceDecoration_JumpTable
+.LCanPlaceDecoration_JumpTable: @ jump table
 	.4byte .LCanPlaceDecoration_Case0_1 @ case 0
 	.4byte .LCanPlaceDecoration_Case0_1 @ case 1
 	.4byte .LCanPlaceDecoration_Case2 @ case 2

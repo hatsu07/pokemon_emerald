@@ -2851,8 +2851,8 @@ BattleAICmd_get_type: @ 0x08131DB4
 	mov pc, r0
 	.align 2, 0
 _08131DCC: .4byte 0x0203A804
-_08131DD0: .4byte 0x08131DD4
-_08131DD4: @ jump table
+_08131DD0: .4byte .LBattleAICmd_get_type_JumpTable
+.LBattleAICmd_get_type_JumpTable: @ jump table
 	.4byte .LBattleAICmd_get_type_Case0 @ case 0
 	.4byte .LBattleAICmd_get_type_Case1 @ case 1
 	.4byte .LBattleAICmd_get_type_Case2 @ case 2

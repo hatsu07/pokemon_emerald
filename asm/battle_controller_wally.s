@@ -99,8 +99,8 @@ _0816825E:
 	mov pc, r0
 	.align 2, 0
 _08168268: .4byte 0x02024140
-_0816826C: .4byte 0x08168270
-_08168270: @ jump table
+_0816826C: .4byte .LWallyHandleActions_JumpTable
+.LWallyHandleActions_JumpTable: @ jump table
 	.4byte .LWallyHandleActions_Case0 @ case 0
 	.4byte .LWallyHandleActions_Case1 @ case 1
 	.4byte .LWallyHandleActions_Case2 @ case 2
@@ -1090,8 +1090,8 @@ _08168A46:
 	.align 2, 0
 _08168A50: .4byte 0x02022D08
 _08168A54: .4byte 0x02023D08
-_08168A58: .4byte 0x08168A5C
-_08168A5C: @ jump table
+_08168A58: .4byte .LCopyWallyMonData_JumpTable
+.LCopyWallyMonData_JumpTable: @ jump table
 	.4byte .LCopyWallyMonData_Case0 @ case 0
 	.4byte .LCopyWallyMonData_Case1 @ case 1
 	.4byte .LCopyWallyMonData_Case2 @ case 2
@@ -2079,8 +2079,8 @@ _08169258:
 	.align 2, 0
 _08169264: .4byte 0x02023D08
 _08169268: .4byte 0x02022D0B
-_0816926C: .4byte 0x08169270
-_08169270: @ jump table
+_0816926C: .4byte .LSetWallyMonData_JumpTable
+.LSetWallyMonData_JumpTable: @ jump table
 	.4byte .LSetWallyMonData_Case0 @ case 0
 	.4byte .LSetWallyMonData_Case1 @ case 1
 	.4byte .LSetWallyMonData_Case2 @ case 2

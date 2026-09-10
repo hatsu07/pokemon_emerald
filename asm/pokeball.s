@@ -725,8 +725,8 @@ SpriteCB_BallThrow_Shake: @ 0x08075378
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08075390: .4byte 0x08075394
-_08075394: @ jump table
+_08075390: .4byte .LSpriteCB_BallThrow_Shake_JumpTable
+.LSpriteCB_BallThrow_Shake_JumpTable: @ jump table
 	.4byte .LSpriteCB_BallThrow_Shake_Case0_2 @ case 0
 	.4byte .LSpriteCB_BallThrow_Shake_Case1 @ case 1
 	.4byte .LSpriteCB_BallThrow_Shake_Case0_2 @ case 2
@@ -916,8 +916,8 @@ Task_PlayCryWhenReleasedFromBall: @ 0x080754C4
 	mov pc, r0
 	.align 2, 0
 _08075504: .4byte 0x03005B60
-_08075508: .4byte 0x0807550C
-_0807550C: @ jump table
+_08075508: .4byte .LTask_PlayCryWhenReleasedFromBall_JumpTable
+.LTask_PlayCryWhenReleasedFromBall_JumpTable: @ jump table
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case0_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29 @ case 0
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case1 @ case 1
 	.4byte .LTask_PlayCryWhenReleasedFromBall_Case2 @ case 2

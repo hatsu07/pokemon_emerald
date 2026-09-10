@@ -130,8 +130,8 @@ SetMauvilleOldMan: @ 0x08120680
 	mov pc, r0
 	.align 2, 0
 _081206A8: .4byte 0x03005AF0
-_081206AC: .4byte 0x081206B0
-_081206B0: @ jump table
+_081206AC: .4byte .LSetMauvilleOldMan_JumpTable
+.LSetMauvilleOldMan_JumpTable: @ jump table
 	.4byte .LSetMauvilleOldMan_Case0 @ case 0
 	.4byte .LSetMauvilleOldMan_Case1 @ case 1
 	.4byte .LSetMauvilleOldMan_Case2 @ case 2
@@ -752,8 +752,8 @@ ResetMauvilleOldManFlag: @ 0x08120B50
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08120B68: .4byte 0x08120B6C
-_08120B6C: @ jump table
+_08120B68: .4byte .LResetMauvilleOldManFlag_JumpTable
+.LResetMauvilleOldManFlag_JumpTable: @ jump table
 	.4byte .LResetMauvilleOldManFlag_Case0 @ case 0
 	.4byte .LResetMauvilleOldManFlag_Case1 @ case 1
 	.4byte .LResetMauvilleOldManFlag_Case2 @ case 2
@@ -878,8 +878,8 @@ _08120C46:
 	mov pc, r0
 	.align 2, 0
 _08120C50: .4byte 0x03005B60
-_08120C54: .4byte 0x08120C58
-_08120C58: @ jump table
+_08120C54: .4byte .LTask_BardSong_JumpTable
+.LTask_BardSong_JumpTable: @ jump table
 	.4byte .LTask_BardSong_Case0 @ case 0
 	.4byte .LTask_BardSong_Case1 @ case 1
 	.4byte .LTask_BardSong_Case2 @ case 2
@@ -1193,8 +1193,8 @@ SetMauvilleOldManLanguage: @ 0x08120E90
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08120EAC: .4byte 0x08120EB0
-_08120EB0: @ jump table
+_08120EAC: .4byte .LSetMauvilleOldManLanguage_JumpTable
+.LSetMauvilleOldManLanguage_JumpTable: @ jump table
 	.4byte .LSetMauvilleOldManLanguage_Case0 @ case 0
 	.4byte .LSetMauvilleOldManLanguage_Case1 @ case 1
 	.4byte .LSetMauvilleOldManLanguage_Case2 @ case 2

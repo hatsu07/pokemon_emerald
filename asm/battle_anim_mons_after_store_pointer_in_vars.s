@@ -1076,8 +1076,8 @@ _080A812E:
 	mov pc, r0
 	.align 2, 0
 _080A8140: .4byte gMonFrontPicCoords
-_080A8144: .4byte 0x080A8148
-_080A8148: @ jump table
+_080A8144: .4byte .LGetBattlerSpriteCoordAttr_JumpTable
+.LGetBattlerSpriteCoordAttr_JumpTable: @ jump table
 	.4byte .LGetBattlerSpriteCoordAttr_Case0 @ case 0
 	.4byte .LGetBattlerSpriteCoordAttr_Case1 @ case 1
 	.4byte .LGetBattlerSpriteCoordAttr_Case2 @ case 2

@@ -98,8 +98,8 @@ DoesContestCategoryHaveMuseumPainting: @ 0x080F90F4
 	mov pc, r0
 	.align 2, 0
 _080F9108: .4byte 0x02039BCC
-_080F910C: .4byte 0x080F9110
-_080F9110: @ jump table
+_080F910C: .4byte .LDoesContestCategoryHaveMuseumPainting_JumpTable
+.LDoesContestCategoryHaveMuseumPainting_JumpTable: @ jump table
 	.4byte .LDoesContestCategoryHaveMuseumPainting_Case0 @ case 0
 	.4byte .LDoesContestCategoryHaveMuseumPainting_Case1 @ case 1
 	.4byte .LDoesContestCategoryHaveMuseumPainting_Case2 @ case 2
@@ -947,8 +947,8 @@ Task_ShowContestEntryMonPic: @ 0x080F9778
 	mov pc, r0
 	.align 2, 0
 _080F979C: .4byte 0x03005B60
-_080F97A0: .4byte 0x080F97A4
-_080F97A4: @ jump table
+_080F97A0: .4byte .LTask_ShowContestEntryMonPic_JumpTable
+.LTask_ShowContestEntryMonPic_JumpTable: @ jump table
 	.4byte .LTask_ShowContestEntryMonPic_Case0 @ case 0
 	.4byte .LTask_ShowContestEntryMonPic_Case1 @ case 1
 	.4byte .LTask_ShowContestEntryMonPic_Case2 @ case 2

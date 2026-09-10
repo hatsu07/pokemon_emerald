@@ -337,8 +337,8 @@ _081AAB46:
 	mov pc, r0
 	.align 2, 0
 _081AAB50: .4byte 0x03002360
-_081AAB54: .4byte 0x081AAB58
-_081AAB58: @ jump table
+_081AAB54: .4byte .LSetupBagMenu_JumpTable
+.LSetupBagMenu_JumpTable: @ jump table
 	.4byte .LSetupBagMenu_Case0 @ case 0
 	.4byte .LSetupBagMenu_Case1 @ case 1
 	.4byte .LSetupBagMenu_Case2 @ case 2
@@ -677,8 +677,8 @@ _081AAE42:
 	.align 2, 0
 _081AAE4C: .4byte 0x0203CB20
 _081AAE50: .4byte 0x00000834
-_081AAE54: .4byte 0x081AAE58
-_081AAE58: @ jump table
+_081AAE54: .4byte .LLoadBagMenu_Graphics_JumpTable
+.LLoadBagMenu_Graphics_JumpTable: @ jump table
 	.4byte .LLoadBagMenu_Graphics_Case0 @ case 0
 	.4byte .LLoadBagMenu_Graphics_Case1 @ case 1
 	.4byte .LLoadBagMenu_Graphics_Case2 @ case 2
@@ -3378,8 +3378,8 @@ _081AC418:
 	mov pc, r0
 	.align 2, 0
 _081AC424: .4byte 0x0203CB24
-_081AC428: .4byte 0x081AC42C
-_081AC42C: @ jump table
+_081AC428: .4byte .LOpenContextMenu_JumpTable1
+.LOpenContextMenu_JumpTable1: @ jump table
 	.4byte .LOpenContextMenu_Case0_9 @ case 0
 	.4byte .LOpenContextMenu_Case1_2_3_5 @ case 1
 	.4byte .LOpenContextMenu_Case1_2_3_5 @ case 2
@@ -3639,8 +3639,8 @@ _081AC672:
 	mov pc, r0
 	.align 2, 0
 _081AC67C: .4byte 0x0203CB24
-_081AC680: .4byte 0x081AC684
-_081AC684: @ jump table
+_081AC680: .4byte .LOpenContextMenu_JumpTable2
+.LOpenContextMenu_JumpTable2: @ jump table
 	.4byte .LOpenContextMenu_Case0 @ case 0
 	.4byte .LOpenContextMenu_Case1 @ case 1
 	.4byte .LOpenContextMenu_Case2 @ case 2

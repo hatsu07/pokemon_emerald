@@ -270,8 +270,8 @@ _081607B2:
 	mov pc, r0
 	.align 2, 0
 _081607BC: .4byte 0x0203B900
-_081607C0: .4byte 0x081607C4
-_081607C4: @ jump table
+_081607C0: .4byte .LDoMoveRelearnerMain_JumpTable
+.LDoMoveRelearnerMain_JumpTable: @ jump table
 	.4byte .LDoMoveRelearnerMain_Case0 @ case 0
 	.4byte .LDoMoveRelearnerMain_Case1 @ case 1
 	.4byte .LDoMoveRelearnerMain_Case2 @ case 2

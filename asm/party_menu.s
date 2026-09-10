@@ -265,8 +265,8 @@ _081AFEFA:
 	mov pc, r0
 	.align 2, 0
 _081AFF04: .4byte 0x03002360
-_081AFF08: .4byte 0x081AFF0C
-_081AFF0C: @ jump table
+_081AFF08: .4byte .LPartyMenuSetup_JumpTable
+.LPartyMenuSetup_JumpTable: @ jump table
 	.4byte .LPartyMenuSetup_Case0 @ case 0
 	.4byte .LPartyMenuSetup_Case1 @ case 1
 	.4byte .LPartyMenuSetup_Case2 @ case 2
@@ -704,8 +704,8 @@ AllocPartyMiscGfx: @ 0x081B02A0
 	mov pc, r0
 	.align 2, 0
 _081B02C0: .4byte 0x0203CB90
-_081B02C4: .4byte 0x081B02C8
-_081B02C8: @ jump table
+_081B02C4: .4byte .LAllocPartyMiscGfx_JumpTable
+.LAllocPartyMiscGfx_JumpTable: @ jump table
 	.4byte .LAllocPartyMiscGfx_Case0 @ case 0
 	.4byte .LAllocPartyMiscGfx_Case1 @ case 1
 	.4byte .LAllocPartyMiscGfx_Case2 @ case 2
@@ -1365,8 +1365,8 @@ DisplayPartyPokemonSelectForContest: @ 0x081B07E0
 	mov pc, r0
 	.align 2, 0
 _081B0804: .4byte 0x02024190
-_081B0808: .4byte 0x081B080C
-_081B080C: @ jump table
+_081B0808: .4byte .LDisplayPartyPokemonSelectForContest_JumpTable
+.LDisplayPartyPokemonSelectForContest_JumpTable: @ jump table
 	.4byte .LDisplayPartyPokemonSelectForContest_Case0_3_4 @ case 0
 	.4byte .LDisplayPartyPokemonSelectForContest_Case1_2 @ case 1
 	.4byte .LDisplayPartyPokemonSelectForContest_Case1_2 @ case 2
@@ -2566,8 +2566,8 @@ _081B1108:
 	mov pc, r0
 	.align 2, 0
 _081B1114: .4byte 0x0203CB94
-_081B1118: .4byte 0x081B111C
-_081B111C: @ jump table
+_081B1118: .4byte .LHandleChooseMonSelection_JumpTable
+.LHandleChooseMonSelection_JumpTable: @ jump table
 	.4byte .LHandleChooseMonSelection_Case0 @ case 0
 	.4byte .LHandleChooseMonSelection_Case1_6 @ case 1
 	.4byte .LHandleChooseMonSelection_Case2_3 @ case 2
@@ -4068,8 +4068,8 @@ ResetHPTaskData: @ 0x081B1C78
 	mov pc, r0
 	.align 2, 0
 _081B1C9C: .4byte 0x03005B68
-_081B1CA0: .4byte 0x081B1CA4
-_081B1CA4: @ jump table
+_081B1CA0: .4byte .LResetHPTaskData_JumpTable
+.LResetHPTaskData_JumpTable: @ jump table
 	.4byte .LResetHPTaskData_Case0 @ case 0
 	.4byte .LResetHPTaskData_Case1 @ case 1
 	.4byte .LResetHPTaskData_Case2 @ case 2
@@ -6159,8 +6159,8 @@ _081B2CF2:
 	mov pc, r0
 	.align 2, 0
 _081B2D08: .4byte 0x0203CB90
-_081B2D0C: .4byte 0x081B2D10
-_081B2D10: @ jump table
+_081B2D0C: .4byte .LDisplayPartyMenuStdMessage_JumpTable
+.LDisplayPartyMenuStdMessage_JumpTable: @ jump table
 	.4byte .LDisplayPartyMenuStdMessage_Case0 @ case 0
 	.4byte .LDisplayPartyMenuStdMessage_Case1_2 @ case 1
 	.4byte .LDisplayPartyMenuStdMessage_Case1_2 @ case 2
@@ -6803,8 +6803,8 @@ GetPartyMenuActionsType: @ 0x081B31DC
 	mov pc, r0
 	.align 2, 0
 _081B31F8: .4byte 0x0203CB94
-_081B31FC: .4byte 0x081B3200
-_081B3200: @ jump table
+_081B31FC: .4byte .LGetPartyMenuActionsType_JumpTable
+.LGetPartyMenuActionsType_JumpTable: @ jump table
 	.4byte .LGetPartyMenuActionsType_Case0 @ case 0
 	.4byte .LGetPartyMenuActionsType_Case1 @ case 1
 	.4byte .LGetPartyMenuActionsType_Case2_3_5_7_11 @ case 2
@@ -10663,8 +10663,8 @@ _081B51DA:
 	mov pc, r0
 	.align 2, 0
 _081B51EC: .4byte 0x085E1654
-_081B51F0: .4byte 0x081B51F4
-_081B51F4: @ jump table
+_081B51F0: .4byte .LCursorCb_FieldMove_JumpTable
+.LCursorCb_FieldMove_JumpTable: @ jump table
 	.4byte .LCursorCb_FieldMove_Case0 @ case 0
 	.4byte .LCursorCb_FieldMove_Case1_2_5 @ case 1
 	.4byte .LCursorCb_FieldMove_Case1_2_5 @ case 2
@@ -12502,8 +12502,8 @@ _081B5FC6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081B5FD0: .4byte 0x081B5FD4
-_081B5FD4: @ jump table
+_081B5FD0: .4byte .LGetMedicineItemEffectMessage_JumpTable
+.LGetMedicineItemEffectMessage_JumpTable: @ jump table
 	.4byte .LGetMedicineItemEffectMessage_Case0 @ case 0
 	.4byte .LGetMedicineItemEffectMessage_Case1 @ case 1
 	.4byte .LGetMedicineItemEffectMessage_Case2 @ case 2
@@ -13202,8 +13202,8 @@ ItemEffectToMonEv: @ 0x081B65BC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081B65D8: .4byte 0x081B65DC
-_081B65DC: @ jump table
+_081B65D8: .4byte .LItemEffectToMonEv_JumpTable
+.LItemEffectToMonEv_JumpTable: @ jump table
 	.4byte .LItemEffectToMonEv_Case0 @ case 0
 	.4byte .LItemEffectToMonEv_Case1 @ case 1
 	.4byte .LItemEffectToMonEv_Case2 @ case 2
@@ -13270,8 +13270,8 @@ ItemEffectToStatString: @ 0x081B663C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081B6654: .4byte 0x081B6658
-_081B6658: @ jump table
+_081B6654: .4byte .LItemEffectToStatString_JumpTable
+.LItemEffectToStatString_JumpTable: @ jump table
 	.4byte .LItemEffectToStatString_Case0 @ case 0
 	.4byte .LItemEffectToStatString_Case1 @ case 1
 	.4byte .LItemEffectToStatString_Case2 @ case 2

@@ -1111,8 +1111,8 @@ Task_UpdatePage: @ 0x08175CAC
 	mov pc, r0
 	.align 2, 0
 _08175CD8: .4byte 0x03005B60
-_08175CDC: .4byte 0x08175CE0
-_08175CE0: @ jump table
+_08175CDC: .4byte .LTask_UpdatePage_JumpTable
+.LTask_UpdatePage_JumpTable: @ jump table
 	.4byte .LTask_UpdatePage_Case0_6_7_8_9 @ case 0
 	.4byte .LTask_UpdatePage_Case1 @ case 1
 	.4byte .LTask_UpdatePage_Case2 @ case 2
@@ -1725,8 +1725,8 @@ _08176178:
 	mov pc, r0
 	.align 2, 0
 _08176184: .4byte 0x03005B60
-_08176188: .4byte 0x0817618C
-_0817618C: @ jump table
+_08176188: .4byte .LTask_BikeScene_JumpTable
+.LTask_BikeScene_JumpTable: @ jump table
 	.4byte .LTask_BikeScene_Case0 @ case 0
 	.4byte .LTask_BikeScene_Case1 @ case 1
 	.4byte .LTask_BikeScene_Case2 @ case 2
@@ -2046,8 +2046,8 @@ Task_CycleSceneryPalette: @ 0x0817642C
 	mov pc, r0
 	.align 2, 0
 _08176450: .4byte 0x03005B60
-_08176454: .4byte 0x08176458
-_08176458: @ jump table
+_08176454: .4byte .LTask_CycleSceneryPalette_JumpTable
+.LTask_CycleSceneryPalette_JumpTable: @ jump table
 	.4byte .LTask_CycleSceneryPalette_Case0_1 @ case 0
 	.4byte .LTask_CycleSceneryPalette_Case0_1 @ case 1
 	.4byte .LTask_CycleSceneryPalette_Case2_3 @ case 2
@@ -2090,8 +2090,8 @@ _0817649E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081764A8: .4byte 0x081764AC
-_081764AC: @ jump table
+_081764A8: .4byte .LSetBikeScene_JumpTable
+.LSetBikeScene_JumpTable: @ jump table
 	.4byte .LSetBikeScene_Case0 @ case 0
 	.4byte .LSetBikeScene_Case1 @ case 1
 	.4byte .LSetBikeScene_Case2 @ case 2
@@ -3207,8 +3207,8 @@ _08176D90:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08176DA4: .4byte 0x08176DA8
-_08176DA8: @ jump table
+_08176DA4: .4byte .LCredits_SpriteCB_Player_JumpTable
+.LCredits_SpriteCB_Player_JumpTable: @ jump table
 	.4byte _08176DC0 @ case 0
 	.4byte _08176DCA @ case 1
 	.4byte _08176DD0 @ case 2
@@ -3399,8 +3399,8 @@ _08176EF8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08176F10: .4byte 0x08176F14
-_08176F14: @ jump table
+_08176F10: .4byte .LSpriteCB_CreditsMon_JumpTable
+.LSpriteCB_CreditsMon_JumpTable: @ jump table
 	.4byte .LSpriteCB_CreditsMon_Case0_4_5_6_7_8 @ case 0
 	.4byte .LSpriteCB_CreditsMon_Case1 @ case 1
 	.4byte .LSpriteCB_CreditsMon_Case2 @ case 2

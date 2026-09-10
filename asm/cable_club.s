@@ -153,8 +153,8 @@ ExchangeDataAndGetLinkupStatus: @ 0x080B1D54
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080B1D78: .4byte 0x080B1D7C
-_080B1D7C: @ jump table
+_080B1D78: .4byte .LExchangeDataAndGetLinkupStatus_JumpTable
+.LExchangeDataAndGetLinkupStatus_JumpTable: @ jump table
 	.4byte .LExchangeDataAndGetLinkupStatus_Case0 @ case 0
 	.4byte .LExchangeDataAndGetLinkupStatus_Case1 @ case 1
 	.4byte .LExchangeDataAndGetLinkupStatus_Case2 @ case 2
@@ -1491,8 +1491,8 @@ _080B2814:
 	mov pc, r0
 	.align 2, 0
 _080B2828: .4byte 0x02037280
-_080B282C: .4byte 0x080B2830
-_080B2830: @ jump table
+_080B282C: .4byte .LCreateTask_ReestablishCableClubLink_JumpTable
+.LCreateTask_ReestablishCableClubLink_JumpTable: @ jump table
 	.4byte .LCreateTask_ReestablishCableClubLink_Case0 @ case 0
 	.4byte .LCreateTask_ReestablishCableClubLink_Case1 @ case 1
 	.4byte .LCreateTask_ReestablishCableClubLink_Case2 @ case 2
@@ -1794,8 +1794,8 @@ Task_StartWiredCableClubBattle: @ 0x080B2A60
 	mov pc, r0
 	.align 2, 0
 _080B2A84: .4byte 0x03005B60
-_080B2A88: .4byte 0x080B2A8C
-_080B2A8C: @ jump table
+_080B2A88: .4byte .LTask_StartWiredCableClubBattle_JumpTable
+.LTask_StartWiredCableClubBattle_JumpTable: @ jump table
 	.4byte .LTask_StartWiredCableClubBattle_Case0 @ case 0
 	.4byte .LTask_StartWiredCableClubBattle_Case1 @ case 1
 	.4byte .LTask_StartWiredCableClubBattle_Case2 @ case 2
@@ -1917,8 +1917,8 @@ _080B2B82:
 	mov pc, r0
 	.align 2, 0
 _080B2B8C: .4byte 0x03005B68
-_080B2B90: .4byte 0x080B2B94
-_080B2B94: @ jump table
+_080B2B90: .4byte .LTask_StartWirelessCableClubBattle_JumpTable
+.LTask_StartWirelessCableClubBattle_JumpTable: @ jump table
 	.4byte .LTask_StartWirelessCableClubBattle_Case0 @ case 0
 	.4byte .LTask_StartWirelessCableClubBattle_Case1 @ case 1
 	.4byte .LTask_StartWirelessCableClubBattle_Case2 @ case 2

@@ -523,8 +523,8 @@ _082980A0:
 _082980AC: .4byte 0x0203CF1C
 _082980B0: .4byte 0x0203CF20
 _082980B4: .4byte 0x000001C9
-_082980B8: .4byte 0x082980BC
-_082980BC: @ jump table
+_082980B8: .4byte .L_vfprintf_r_JumpTable
+.L_vfprintf_r_JumpTable: @ jump table
 	.4byte .L_vfprintf_r_Case0 @ case 0
 	.4byte .L_vfprintf_r_Case1_2_4_5_6_7_8_9_12_15_26_27_28_29_30_31_32_33_34_35_38_40_41_42_43_45_46_48_49_50_51_52_54_55_57_58_59_60_61_62_63_64_65_66_74_75_77_82_84_86_87 @ case 1
 	.4byte .L_vfprintf_r_Case1_2_4_5_6_7_8_9_12_15_26_27_28_29_30_31_32_33_34_35_38_40_41_42_43_45_46_48_49_50_51_52_54_55_57_58_59_60_61_62_63_64_65_66_74_75_77_82_84_86_87 @ case 2
@@ -3169,8 +3169,8 @@ _082994D0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_082994E4: .4byte 0x082994E8
-_082994E8: @ jump table
+_082994E4: .4byte .L_dtoa_r_JumpTable
+.L_dtoa_r_JumpTable: @ jump table
 	.4byte .L_dtoa_r_Case0_1 @ case 0
 	.4byte .L_dtoa_r_Case0_1 @ case 1
 	.4byte .L_dtoa_r_Case2 @ case 2

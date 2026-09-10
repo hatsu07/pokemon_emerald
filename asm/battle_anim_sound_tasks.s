@@ -813,8 +813,8 @@ SoundTask_PlayCryWithEcho_Step: @ 0x08159078
 	mov pc, r0
 	.align 2, 0
 _081590A8: .4byte 0x03005B60
-_081590AC: .4byte 0x081590B0
-_081590B0: @ jump table
+_081590AC: .4byte .LSoundTask_PlayCryWithEcho_Step_JumpTable
+.LSoundTask_PlayCryWithEcho_Step_JumpTable: @ jump table
 	.4byte .LSoundTask_PlayCryWithEcho_Step_Case0 @ case 0
 	.4byte .LSoundTask_PlayCryWithEcho_Step_Case1_3_4 @ case 1
 	.4byte .LSoundTask_PlayCryWithEcho_Step_Case2 @ case 2

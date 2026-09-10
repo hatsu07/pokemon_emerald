@@ -133,8 +133,8 @@ _08155ECA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08155ED4: .4byte 0x08155ED8
-_08155ED8: @ jump table
+_08155ED4: .4byte .LUpdateRayquazaSpotlightEffect_JumpTable
+.LUpdateRayquazaSpotlightEffect_JumpTable: @ jump table
 	.4byte .LUpdateRayquazaSpotlightEffect_Case0 @ case 0
 	.4byte .LUpdateRayquazaSpotlightEffect_Case1 @ case 1
 	.4byte .LUpdateRayquazaSpotlightEffect_Case2 @ case 2

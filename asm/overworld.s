@@ -2703,8 +2703,8 @@ UpdateAmbientCry: @ 0x080853A4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080853C4: .4byte 0x080853C8
-_080853C8: @ jump table
+_080853C4: .4byte .LUpdateAmbientCry_JumpTable
+.LUpdateAmbientCry_JumpTable: @ jump table
 	.4byte .LUpdateAmbientCry_Case0 @ case 0
 	.4byte .LUpdateAmbientCry_Case1 @ case 1
 	.4byte .LUpdateAmbientCry_Case2 @ case 2
@@ -3928,8 +3928,8 @@ _08085D68:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08085D74: .4byte 0x08085D78
-_08085D78: @ jump table
+_08085D74: .4byte .Lmap_loading_iteration_3_JumpTable
+.Lmap_loading_iteration_3_JumpTable: @ jump table
 	.4byte .Lmap_loading_iteration_3_Case0 @ case 0
 	.4byte .Lmap_loading_iteration_3_Case1 @ case 1
 	.4byte .Lmap_loading_iteration_3_Case2 @ case 2
@@ -4055,8 +4055,8 @@ _08085E8E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08085E98: .4byte 0x08085E9C
-_08085E9C: @ jump table
+_08085E98: .4byte .Lload_map_stuff_JumpTable
+.Lload_map_stuff_JumpTable: @ jump table
 	.4byte .Lload_map_stuff_Case0 @ case 0
 	.4byte .Lload_map_stuff_Case1 @ case 1
 	.4byte .Lload_map_stuff_Case2 @ case 2
@@ -4233,8 +4233,8 @@ _08086008:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08086014: .4byte 0x08086018
-_08086018: @ jump table
+_08086014: .4byte .Lmap_loading_iteration_2_link_JumpTable
+.Lmap_loading_iteration_2_link_JumpTable: @ jump table
 	.4byte .Lmap_loading_iteration_2_link_Case0 @ case 0
 	.4byte .Lmap_loading_iteration_2_link_Case1 @ case 1
 	.4byte .Lmap_loading_iteration_2_link_Case2 @ case 2
@@ -5096,8 +5096,8 @@ _08086706:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08086710: .4byte 0x08086714
-_08086714: @ jump table
+_08086710: .4byte .LHandleLinkPlayerKeyInput_JumpTable
+.LHandleLinkPlayerKeyInput_JumpTable: @ jump table
 	.4byte .LHandleLinkPlayerKeyInput_Case0 @ case 0
 	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 1
 	.4byte .LHandleLinkPlayerKeyInput_Case1_2_3_4_5_8 @ case 2
@@ -6961,8 +6961,8 @@ FlipVerticalAndClearForced: @ 0x08087444
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08087460: .4byte 0x08087464
-_08087464: @ jump table
+_08087460: .4byte .LFlipVerticalAndClearForced_JumpTable
+.LFlipVerticalAndClearForced_JumpTable: @ jump table
 	.4byte .LFlipVerticalAndClearForced_Case0_6 @ case 0
 	.4byte .LFlipVerticalAndClearForced_Case1_7 @ case 1
 	.4byte .LFlipVerticalAndClearForced_Case2_8 @ case 2
@@ -7101,8 +7101,8 @@ CreateLinkPlayerSprite: @ 0x08087530
 	.align 2, 0
 _08087564: .4byte 0x02031FA8
 _08087568: .4byte 0x02036FF0
-_0808756C: .4byte 0x08087570
-_08087570: @ jump table
+_0808756C: .4byte .LCreateLinkPlayerSprite_JumpTable
+.LCreateLinkPlayerSprite_JumpTable: @ jump table
 	.4byte .LCreateLinkPlayerSprite_Case0_1 @ case 0
 	.4byte .LCreateLinkPlayerSprite_Case0_1 @ case 1
 	.4byte .LCreateLinkPlayerSprite_Case2 @ case 2

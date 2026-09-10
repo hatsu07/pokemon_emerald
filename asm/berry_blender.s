@@ -100,8 +100,8 @@ _0807F220:
 	mov pc, r0
 	.align 2, 0
 _0807F22C: .4byte 0x02031F44
-_0807F230: .4byte 0x0807F234
-_0807F234: @ jump table
+_0807F230: .4byte .LLoadBerryBlenderGfx_JumpTable
+.LLoadBerryBlenderGfx_JumpTable: @ jump table
 	.4byte .LLoadBerryBlenderGfx_Case0 @ case 0
 	.4byte .LLoadBerryBlenderGfx_Case1 @ case 1
 	.4byte .LLoadBerryBlenderGfx_Case2 @ case 2
@@ -434,8 +434,8 @@ _0807F512:
 	mov pc, r0
 	.align 2, 0
 _0807F51C: .4byte 0x02031F44
-_0807F520: .4byte 0x0807F524
-_0807F524: @ jump table
+_0807F520: .4byte .LCB2_LoadBerryBlender_JumpTable
+.LCB2_LoadBerryBlender_JumpTable: @ jump table
 	.4byte .LCB2_LoadBerryBlender_Case0 @ case 0
 	.4byte .LCB2_LoadBerryBlender_Case1 @ case 1
 	.4byte .LCB2_LoadBerryBlender_Case2 @ case 2
@@ -1054,8 +1054,8 @@ _0807FA32:
 	mov pc, r0
 	.align 2, 0
 _0807FA3C: .4byte 0x02031F44
-_0807FA40: .4byte 0x0807FA44
-_0807FA44: @ jump table
+_0807FA40: .4byte .LCB2_StartBlenderLink_JumpTable
+.LCB2_StartBlenderLink_JumpTable: @ jump table
 	.4byte .LCB2_StartBlenderLink_Case0 @ case 0
 	.4byte .LCB2_StartBlenderLink_Case1 @ case 1
 	.4byte .LCB2_StartBlenderLink_Case2 @ case 2
@@ -2139,8 +2139,8 @@ _08080302:
 	mov pc, r0
 	.align 2, 0
 _0808030C: .4byte 0x02031F44
-_08080310: .4byte 0x08080314
-_08080314: @ jump table
+_08080310: .4byte .LCB2_StartBlenderLocal_JumpTable
+.LCB2_StartBlenderLocal_JumpTable: @ jump table
 	.4byte .LCB2_StartBlenderLocal_Case0 @ case 0
 	.4byte .LCB2_StartBlenderLocal_Case1 @ case 1
 	.4byte .LCB2_StartBlenderLocal_Case2 @ case 2
@@ -5086,8 +5086,8 @@ _08081A0C:
 	mov pc, r0
 	.align 2, 0
 _08081A18: .4byte 0x02031F44
-_08081A1C: .4byte 0x08081A20
-_08081A20: @ jump table
+_08081A1C: .4byte .LCB2_HandleBlenderEndGame_JumpTable
+.LCB2_HandleBlenderEndGame_JumpTable: @ jump table
 	.4byte .LCB2_HandleBlenderEndGame_Case0 @ case 0
 	.4byte .LCB2_HandleBlenderEndGame_Case1 @ case 1
 	.4byte .LCB2_HandleBlenderEndGame_Case2 @ case 2
@@ -5710,8 +5710,8 @@ _08081F2E:
 	mov pc, r0
 	.align 2, 0
 _08081F38: .4byte 0x02031F44
-_08081F3C: .4byte 0x08081F40
-_08081F40: @ jump table
+_08081F3C: .4byte .LLinkPlayAgainHandleSaving_JumpTable
+.LLinkPlayAgainHandleSaving_JumpTable: @ jump table
 	.4byte .LLinkPlayAgainHandleSaving_Case0 @ case 0
 	.4byte .LLinkPlayAgainHandleSaving_Case1 @ case 1
 	.4byte .LLinkPlayAgainHandleSaving_Case2 @ case 2
@@ -5872,8 +5872,8 @@ _08082074:
 	mov pc, r0
 	.align 2, 0
 _08082080: .4byte 0x02031F44
-_08082084: .4byte 0x08082088
-_08082088: @ jump table
+_08082084: .4byte .LCB2_HandlePlayerLinkPlayAgainChoice_JumpTable
+.LCB2_HandlePlayerLinkPlayAgainChoice_JumpTable: @ jump table
 	.4byte .LCB2_HandlePlayerLinkPlayAgainChoice_Case0 @ case 0
 	.4byte .LCB2_HandlePlayerLinkPlayAgainChoice_Case1 @ case 1
 	.4byte .LCB2_HandlePlayerLinkPlayAgainChoice_Case2 @ case 2
@@ -6209,8 +6209,8 @@ _08082352:
 	mov pc, r0
 	.align 2, 0
 _0808235C: .4byte 0x02031F44
-_08082360: .4byte 0x08082364
-_08082364: @ jump table
+_08082360: .4byte .LCB2_HandlePlayerPlayAgainChoice_JumpTable
+.LCB2_HandlePlayerPlayAgainChoice_JumpTable: @ jump table
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case0 @ case 0
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case1 @ case 1
 	.4byte .LCB2_HandlePlayerPlayAgainChoice_Case2 @ case 2
@@ -7688,8 +7688,8 @@ _08082E86:
 	mov pc, r0
 	.align 2, 0
 _08082E90: .4byte 0x02031F44
-_08082E94: .4byte 0x08082E98
-_08082E98: @ jump table
+_08082E94: .4byte .LBlender_PrintBlendingResults_JumpTable
+.LBlender_PrintBlendingResults_JumpTable: @ jump table
 	.4byte .LBlender_PrintBlendingResults_Case0 @ case 0
 	.4byte .LBlender_PrintBlendingResults_Case1 @ case 1
 	.4byte .LBlender_PrintBlendingResults_Case2 @ case 2
@@ -8487,8 +8487,8 @@ _08083514:
 	mov pc, r0
 	.align 2, 0
 _08083520: .4byte 0x02031F44
-_08083524: .4byte 0x08083528
-_08083528: @ jump table
+_08083524: .4byte .LBlender_PrintBlendingRanking_JumpTable
+.LBlender_PrintBlendingRanking_JumpTable: @ jump table
 	.4byte .LBlender_PrintBlendingRanking_Case0 @ case 0
 	.4byte .LBlender_PrintBlendingRanking_Case1 @ case 1
 	.4byte .LBlender_PrintBlendingRanking_Case2 @ case 2

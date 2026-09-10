@@ -876,8 +876,8 @@ _081D0130:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081D013C: .4byte 0x081D0140
-_081D0140: @ jump table
+_081D013C: .4byte .LLoopedTask_OpenRibbonsSummaryMenu_JumpTable
+.LLoopedTask_OpenRibbonsSummaryMenu_JumpTable: @ jump table
 	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case0 @ case 0
 	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case1 @ case 1
 	.4byte .LLoopedTask_OpenRibbonsSummaryMenu_Case2 @ case 2
@@ -1113,8 +1113,8 @@ LoopedTask_SwitchRibbonsSummaryMon: @ 0x081D0334
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081D0350: .4byte 0x081D0354
-_081D0354: @ jump table
+_081D0350: .4byte .LLoopedTask_SwitchRibbonsSummaryMon_JumpTable
+.LLoopedTask_SwitchRibbonsSummaryMon_JumpTable: @ jump table
 	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case0 @ case 0
 	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case1 @ case 1
 	.4byte .LLoopedTask_SwitchRibbonsSummaryMon_Case2 @ case 2

@@ -2566,8 +2566,8 @@ _08063BFE:
 	.align 2, 0
 _08063C08: .4byte 0x02023D08
 _08063C0C: .4byte 0x02024140
-_08063C10: .4byte 0x08063C14
-_08063C14: @ jump table
+_08063C10: .4byte .LShouldUseItem_JumpTable
+.LShouldUseItem_JumpTable: @ jump table
 	.4byte .LShouldUseItem_Case0 @ case 0
 	.4byte .LShouldUseItem_Case1 @ case 1
 	.4byte .LShouldUseItem_Case2 @ case 2

@@ -1530,8 +1530,8 @@ _081A03DC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A03E8: .4byte 0x081A03EC
-_081A03EC: @ jump table
+_081A03E8: .4byte .LCreateMenuWithAnswers_JumpTable
+.LCreateMenuWithAnswers_JumpTable: @ jump table
 	.4byte .LCreateMenuWithAnswers_Case0 @ case 0
 	.4byte .LCreateMenuWithAnswers_Case1 @ case 1
 	.4byte .LCreateMenuWithAnswers_Case2 @ case 2
@@ -3021,8 +3021,8 @@ _081A0F14:
 	.align 2, 0
 _081A0F20: .4byte 0x02021C68
 _081A0F24: .4byte 0x02037284
-_081A0F28: .4byte 0x081A0F2C
-_081A0F2C: @ jump table
+_081A0F28: .4byte .LApprenticeBufferString_JumpTable
+.LApprenticeBufferString_JumpTable: @ jump table
 	.4byte .LApprenticeBufferString_Case0 @ case 0
 	.4byte .LApprenticeBufferString_Case1 @ case 1
 	.4byte .LApprenticeBufferString_Case2 @ case 2

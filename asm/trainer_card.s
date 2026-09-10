@@ -126,8 +126,8 @@ _080C1DA2:
 	mov pc, r0
 	.align 2, 0
 _080C1DAC: .4byte 0x02039988
-_080C1DB0: .4byte 0x080C1DB4
-_080C1DB4: @ jump table
+_080C1DB0: .4byte .LTask_TrainerCard_JumpTable
+.LTask_TrainerCard_JumpTable: @ jump table
 	.4byte .LTask_TrainerCard_Case0 @ case 0
 	.4byte .LTask_TrainerCard_Case1 @ case 1
 	.4byte .LTask_TrainerCard_Case2 @ case 2
@@ -534,8 +534,8 @@ _080C2112:
 	mov pc, r0
 	.align 2, 0
 _080C211C: .4byte 0x02039988
-_080C2120: .4byte 0x080C2124
-_080C2124: @ jump table
+_080C2120: .4byte .LLoadCardGfx_JumpTable
+.LLoadCardGfx_JumpTable: @ jump table
 	.4byte .LLoadCardGfx_Case0 @ case 0
 	.4byte .LLoadCardGfx_Case1 @ case 1
 	.4byte .LLoadCardGfx_Case2 @ case 2
@@ -737,8 +737,8 @@ _080C22CA:
 	mov pc, r0
 	.align 2, 0
 _080C22D4: .4byte 0x03002360
-_080C22D8: .4byte 0x080C22DC
-_080C22DC: @ jump table
+_080C22D8: .4byte .LCB2_InitTrainerCard_JumpTable
+.LCB2_InitTrainerCard_JumpTable: @ jump table
 	.4byte .LCB2_InitTrainerCard_Case0 @ case 0
 	.4byte .LCB2_InitTrainerCard_Case1 @ case 1
 	.4byte .LCB2_InitTrainerCard_Case2 @ case 2
@@ -1708,8 +1708,8 @@ PrintAllOnCardFront: @ 0x080C2A68
 	mov pc, r0
 	.align 2, 0
 _080C2A80: .4byte 0x02039988
-_080C2A84: .4byte 0x080C2A88
-_080C2A88: @ jump table
+_080C2A84: .4byte .LPrintAllOnCardFront_JumpTable
+.LPrintAllOnCardFront_JumpTable: @ jump table
 	.4byte .LPrintAllOnCardPage1_Case0 @ case 0
 	.4byte .LPrintAllOnCardPage1_Case1 @ case 1
 	.4byte .LPrintAllOnCardPage1_Case2 @ case 2
@@ -1768,8 +1768,8 @@ PrintAllOnCardBack: @ 0x080C2AE0
 	mov pc, r0
 	.align 2, 0
 _080C2AF8: .4byte 0x02039988
-_080C2AFC: .4byte 0x080C2B00
-_080C2B00: @ jump table
+_080C2AFC: .4byte .LPrintAllOnCardBack_JumpTable
+.LPrintAllOnCardBack_JumpTable: @ jump table
 	.4byte .LPrintStringsOnCardPage2_Case0 @ case 0
 	.4byte .LPrintStringsOnCardPage2_Case1 @ case 1
 	.4byte .LPrintStringsOnCardPage2_Case2 @ case 2
@@ -3928,8 +3928,8 @@ _080C3CF4:
 	mov pc, r0
 	.align 2, 0
 _080C3D00: .4byte 0x02039988
-_080C3D04: .4byte 0x080C3D08
-_080C3D08: @ jump table
+_080C3D04: .4byte .LSetCardBgsAndPals_JumpTable
+.LSetCardBgsAndPals_JumpTable: @ jump table
 	.4byte .LSetCardBgsAndPals_Case0 @ case 0
 	.4byte .LSetCardBgsAndPals_Case1 @ case 1
 	.4byte .LSetCardBgsAndPals_Case2 @ case 2
@@ -4877,8 +4877,8 @@ _080C4454:
 	mov pc, r0
 	.align 2, 0
 _080C4468: .4byte 0x02039988
-_080C446C: .4byte 0x080C4470
-_080C4470: @ jump table
+_080C446C: .4byte .LTask_DrawFlippedCardSide_JumpTable
+.LTask_DrawFlippedCardSide_JumpTable: @ jump table
 	.4byte .LTask_DrawFlippedCardSide_Case0 @ case 0
 	.4byte .LTask_DrawFlippedCardSide_Case1 @ case 1
 	.4byte .LTask_DrawFlippedCardSide_Case2 @ case 2

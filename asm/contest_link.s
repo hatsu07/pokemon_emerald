@@ -781,8 +781,8 @@ _080FD33C:
 	mov pc, r0
 	.align 2, 0
 _080FD348: .4byte 0x03005B60
-_080FD34C: .4byte 0x080FD350
-_080FD350: @ jump table
+_080FD34C: .4byte .LTask_LinkContest_CommunicateFinalStandings_JumpTable
+.LTask_LinkContest_CommunicateFinalStandings_JumpTable: @ jump table
 	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case0 @ case 0
 	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case1 @ case 1
 	.4byte .LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11 @ case 2
@@ -986,8 +986,8 @@ _080FD4F8:
 	mov pc, r0
 	.align 2, 0
 _080FD504: .4byte 0x03005B60
-_080FD508: .4byte 0x080FD50C
-_080FD50C: @ jump table
+_080FD508: .4byte .LTask_LinkContest_CommunicateAppealsState_JumpTable
+.LTask_LinkContest_CommunicateAppealsState_JumpTable: @ jump table
 	.4byte .LTask_LinkContest_CommunicateAppealsState_Case0 @ case 0
 	.4byte .LTask_LinkContest_CommunicateAppealsState_Case1 @ case 1
 	.4byte .LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11 @ case 2

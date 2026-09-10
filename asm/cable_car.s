@@ -73,8 +73,8 @@ CableCarMainCallback_Setup: @ 0x0814FCA4
 	mov pc, r0
 	.align 2, 0
 _0814FCCC: .4byte 0x03002360
-_0814FCD0: .4byte 0x0814FCD4
-_0814FCD4: @ jump table
+_0814FCD0: .4byte .LCableCarMainCallback_Setup_JumpTable
+.LCableCarMainCallback_Setup_JumpTable: @ jump table
 	.4byte .LCableCarMainCallback_Setup_Case0 @ case 0
 	.4byte .LCableCarMainCallback_Setup_Case1 @ case 1
 	.4byte .LCableCarMainCallback_Setup_Case2 @ case 2

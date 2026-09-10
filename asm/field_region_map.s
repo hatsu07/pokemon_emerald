@@ -135,8 +135,8 @@ _0817009E:
 	.align 2, 0
 _081700A8: .4byte 0x0203B99C
 _081700AC: .4byte 0x0000088C
-_081700B0: .4byte 0x081700B4
-_081700B4: @ jump table
+_081700B0: .4byte .LFieldUpdateRegionMap_JumpTable
+.LFieldUpdateRegionMap_JumpTable: @ jump table
 	.4byte .LFieldUpdateRegionMap_Case0 @ case 0
 	.4byte .LFieldUpdateRegionMap_Case1 @ case 1
 	.4byte .LFieldUpdateRegionMap_Case2 @ case 2

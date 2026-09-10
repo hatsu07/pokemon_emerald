@@ -120,8 +120,8 @@ _081CAADC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CAAE8: .4byte 0x081CAAEC
-_081CAAEC: @ jump table
+_081CAAE8: .4byte .LLoopedTask_OpenMatchCall_JumpTable
+.LLoopedTask_OpenMatchCall_JumpTable: @ jump table
 	.4byte .LLoopedTask_OpenMatchCall_Case0 @ case 0
 	.4byte .LLoopedTask_OpenMatchCall_Case1 @ case 1
 	.4byte .LLoopedTask_OpenMatchCall_Case2 @ case 2
@@ -793,8 +793,8 @@ CloseMatchCallMessage: @ 0x081CAFFC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CB018: .4byte 0x081CB01C
-_081CB01C: @ jump table
+_081CB018: .4byte .LCloseMatchCallMessage_JumpTable
+.LCloseMatchCallMessage_JumpTable: @ jump table
 	.4byte .LCloseMatchCallMessage_Case0 @ case 0
 	.4byte .LCloseMatchCallMessage_Case1 @ case 1
 	.4byte .LCloseMatchCallMessage_Case2 @ case 2
@@ -950,8 +950,8 @@ ShowCheckPageDown: @ 0x081CB13C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CB158: .4byte 0x081CB15C
-_081CB15C: @ jump table
+_081CB158: .4byte .LShowCheckPageDown_JumpTable
+.LShowCheckPageDown_JumpTable: @ jump table
 	.4byte .LShowCheckPageDown_Case0 @ case 0
 	.4byte .LShowCheckPageDown_Case1 @ case 1
 	.4byte .LShowCheckPageDown_Case2 @ case 2
@@ -1082,8 +1082,8 @@ ShowCheckPageUp: @ 0x081CB248
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CB264: .4byte 0x081CB268
-_081CB268: @ jump table
+_081CB264: .4byte .LShowCheckPageUp_JumpTable
+.LShowCheckPageUp_JumpTable: @ jump table
 	.4byte .LShowCheckPageUp_Case0 @ case 0
 	.4byte .LShowCheckPageUp_Case1 @ case 1
 	.4byte .LShowCheckPageUp_Case2 @ case 2
@@ -2694,8 +2694,8 @@ _081CBE5A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CBE64: .4byte 0x081CBE68
-_081CBE68: @ jump table
+_081CBE64: .4byte .LLoopedTask_OpenRegionMap_JumpTable
+.LLoopedTask_OpenRegionMap_JumpTable: @ jump table
 	.4byte .LLoopedTask_OpenRegionMap_Case0 @ case 0
 	.4byte .LLoopedTask_OpenRegionMap_Case1 @ case 1
 	.4byte .LLoopedTask_OpenRegionMap_Case2 @ case 2
@@ -3203,8 +3203,8 @@ _081CC276:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CC280: .4byte 0x081CC284
-_081CC284: @ jump table
+_081CC280: .4byte .LUpdateMapSecInfoWindow_JumpTable
+.LUpdateMapSecInfoWindow_JumpTable: @ jump table
 	.4byte .LUpdateMapSecInfoWindow_Case0 @ case 0
 	.4byte .LUpdateMapSecInfoWindow_Case1_4 @ case 1
 	.4byte .LUpdateMapSecInfoWindow_Case2 @ case 2
@@ -4350,8 +4350,8 @@ _081CCB22:
 	mov pc, r0
 	.align 2, 0
 _081CCB2C: .4byte 0x0000678A
-_081CCB30: .4byte 0x081CCB34
-_081CCB34: @ jump table
+_081CCB30: .4byte .LLoadConditionGraphMenuGfx_JumpTable
+.LLoadConditionGraphMenuGfx_JumpTable: @ jump table
 	.4byte _081CCB5C @ case 0
 	.4byte _081CCB68 @ case 1
 	.4byte _081CCB74 @ case 2
@@ -5785,8 +5785,8 @@ _081CD608:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CD614: .4byte 0x081CD618
-_081CD618: @ jump table
+_081CD614: .4byte .LLoopedTask_OpenConditionGraphMenu_JumpTable
+.LLoopedTask_OpenConditionGraphMenu_JumpTable: @ jump table
 	.4byte .LLoopedTask_OpenConditionGraphMenu_Case0 @ case 0
 	.4byte .LLoopedTask_OpenConditionGraphMenu_Case1 @ case 1
 	.4byte .LLoopedTask_OpenConditionGraphMenu_Case2 @ case 2
@@ -6331,8 +6331,8 @@ _081CDAF4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CDB00: .4byte 0x081CDB04
-_081CDB04: @ jump table
+_081CDB00: .4byte .LLoopedTask_TransitionMons_JumpTable
+.LLoopedTask_TransitionMons_JumpTable: @ jump table
 	.4byte .LLoopedTask_TransitionMons_Case0 @ case 0
 	.4byte .LLoopedTask_TransitionMons_Case1 @ case 1
 	.4byte .LLoopedTask_TransitionMons_Case2 @ case 2
@@ -6486,8 +6486,8 @@ LoopedTask_MoveCursorNoTransition: @ 0x081CDC38
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CDC54: .4byte 0x081CDC58
-_081CDC58: @ jump table
+_081CDC54: .4byte .LLoopedTask_MoveCursorNoTransition_JumpTable
+.LLoopedTask_MoveCursorNoTransition_JumpTable: @ jump table
 	.4byte .LLoopedTask_MoveCursorNoTransition_Case0 @ case 0
 	.4byte .LLoopedTask_MoveCursorNoTransition_Case1 @ case 1
 	.4byte .LLoopedTask_MoveCursorNoTransition_Case2 @ case 2
@@ -6611,8 +6611,8 @@ LoopedTask_SlideMonOut: @ 0x081CDD44
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CDD60: .4byte 0x081CDD64
-_081CDD64: @ jump table
+_081CDD60: .4byte .LLoopedTask_SlideMonOut_JumpTable
+.LLoopedTask_SlideMonOut_JumpTable: @ jump table
 	.4byte _081CDD84 @ case 0
 	.4byte _081CDD88 @ case 1
 	.4byte _081CDD92 @ case 2
@@ -8464,8 +8464,8 @@ _081CEB60:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CEB6C: .4byte 0x081CEB70
-_081CEB70: @ jump table
+_081CEB6C: .4byte .LLoopedTask_OpenConditionSearchResults_JumpTable
+.LLoopedTask_OpenConditionSearchResults_JumpTable: @ jump table
 	.4byte _081CEB88 @ case 0
 	.4byte _081CEBE0 @ case 1
 	.4byte _081CEBF4 @ case 2
@@ -9846,8 +9846,8 @@ _081CF5A0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081CF5AC: .4byte 0x081CF5B0
-_081CF5B0: @ jump table
+_081CF5AC: .4byte .LLoopedTask_OpenRibbonsMonList_JumpTable
+.LLoopedTask_OpenRibbonsMonList_JumpTable: @ jump table
 	.4byte _081CF5C8 @ case 0
 	.4byte _081CF61C @ case 1
 	.4byte _081CF64A @ case 2

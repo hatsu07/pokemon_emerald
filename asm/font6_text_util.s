@@ -20,8 +20,8 @@ _081B9F00:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081B9F0C: .4byte 0x081B9F10
-_081B9F10: @ jump table
+_081B9F0C: .4byte .LFontFunc_Braille_JumpTable1
+.LFontFunc_Braille_JumpTable1: @ jump table
 	.4byte _081B9F2C @ case 0
 	.4byte _081BA1F4 @ case 1
 	.4byte _081BA206 @ case 2
@@ -108,8 +108,8 @@ _081B9FB2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081B9FBC: .4byte 0x081B9FC0
-_081B9FC0: @ jump table
+_081B9FBC: .4byte .LFontFunc_Braille_JumpTable2
+.LFontFunc_Braille_JumpTable2: @ jump table
 	.4byte _081BA1C4 @ case 0
 	.4byte _081BA1B2 @ case 1
 	.4byte _081BA1A4 @ case 2
@@ -159,8 +159,8 @@ _081BA01E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BA028: .4byte 0x081BA02C
-_081BA02C: @ jump table
+_081BA028: .4byte .LFontFunc_Braille_JumpTable3
+.LFontFunc_Braille_JumpTable3: @ jump table
 	.4byte _081BA06C @ case 0
 	.4byte _081BA08E @ case 1
 	.4byte _081BA0B2 @ case 2

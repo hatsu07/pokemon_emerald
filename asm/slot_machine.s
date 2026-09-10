@@ -109,8 +109,8 @@ CB2_SlotMachineSetup: @ 0x0812A598
 	mov pc, r0
 	.align 2, 0
 _0812A5B4: .4byte 0x03002360
-_0812A5B8: .4byte 0x0812A5BC
-_0812A5BC: @ jump table
+_0812A5B8: .4byte .LCB2_SlotMachineSetup_JumpTable
+.LCB2_SlotMachineSetup_JumpTable: @ jump table
 	.4byte .LCB2_SlotMachineSetup_Case0 @ case 0
 	.4byte .LCB2_SlotMachineSetup_Case1 @ case 1
 	.4byte .LCB2_SlotMachineSetup_Case2 @ case 2
@@ -10315,8 +10315,8 @@ SpriteCB_DigitalDisplay_ReelTimeNumber: @ 0x0812F22C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0812F244: .4byte 0x0812F248
-_0812F248: @ jump table
+_0812F244: .4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_JumpTable
+.LSpriteCB_DigitalDisplay_ReelTimeNumber_JumpTable: @ jump table
 	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case0 @ case 0
 	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case1 @ case 1
 	.4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case2 @ case 2

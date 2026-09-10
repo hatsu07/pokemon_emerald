@@ -47,8 +47,8 @@ _08179A64:
 	mov pc, r0
 	.align 2, 0
 _08179A70: .4byte 0x03002360
-_08179A74: .4byte 0x08179A78
-_08179A78: @ jump table
+_08179A74: .4byte .LTransitionToPokeblockFeedScene_JumpTable
+.LTransitionToPokeblockFeedScene_JumpTable: @ jump table
 	.4byte .LTransitionToPokeblockFeedScene_Case0 @ case 0
 	.4byte .LTransitionToPokeblockFeedScene_Case1 @ case 1
 	.4byte .LTransitionToPokeblockFeedScene_Case2 @ case 2
@@ -326,8 +326,8 @@ _08179CC4:
 	.align 2, 0
 _08179CD0: .4byte 0x0203B9E4
 _08179CD4: .4byte 0x0000107E
-_08179CD8: .4byte 0x08179CDC
-_08179CDC: @ jump table
+_08179CD8: .4byte .LLoadMonAndSceneGfx_JumpTable
+.LLoadMonAndSceneGfx_JumpTable: @ jump table
 	.4byte .LLoadMonAndSceneGfx_Case0 @ case 0
 	.4byte .LLoadMonAndSceneGfx_Case1 @ case 1
 	.4byte .LLoadMonAndSceneGfx_Case2 @ case 2
@@ -1329,8 +1329,8 @@ _0817A4FE:
 	.align 2, 0
 _0817A508: .4byte 0x0203B9E4
 _0817A50C: .4byte 0x00001050
-_0817A510: .4byte 0x0817A514
-_0817A514: @ jump table
+_0817A510: .4byte .LUpdateMonAnim_JumpTable
+.LUpdateMonAnim_JumpTable: @ jump table
 	.4byte .LUpdateMonAnim_Case0 @ case 0
 	.4byte .LUpdateMonAnim_Case1_2_3_4_5_6_7_8_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_51_52_53_54_55_56_57_58_59_61_62_63_64_65_66_67_68_69_71_72_73_74_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90 @ case 1
 	.4byte .LUpdateMonAnim_Case1_2_3_4_5_6_7_8_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_51_52_53_54_55_56_57_58_59_61_62_63_64_65_66_67_68_69_71_72_73_74_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90 @ case 2

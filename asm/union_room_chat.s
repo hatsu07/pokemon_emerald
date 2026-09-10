@@ -472,8 +472,8 @@ _0801DF52:
 	mov pc, r0
 	.align 2, 0
 _0801DF5C: .4byte 0x02022938
-_0801DF60: .4byte 0x0801DF64
-_0801DF64: @ jump table
+_0801DF60: .4byte .LChat_Switch_JumpTable
+.LChat_Switch_JumpTable: @ jump table
 	.4byte .LChat_Switch_Case0 @ case 0
 	.4byte .LChat_Switch_Case1 @ case 1
 	.4byte .LChat_Switch_Case2 @ case 2
@@ -611,8 +611,8 @@ _0801E074:
 	mov pc, r0
 	.align 2, 0
 _0801E080: .4byte 0x02022938
-_0801E084: .4byte 0x0801E088
-_0801E088: @ jump table
+_0801E084: .4byte .LChat_AskQuitChatting_JumpTable
+.LChat_AskQuitChatting_JumpTable: @ jump table
 	.4byte .LChat_AskQuitChatting_Case0 @ case 0
 	.4byte .LChat_AskQuitChatting_Case1 @ case 1
 	.4byte .LChat_AskQuitChatting_Case2 @ case 2
@@ -878,8 +878,8 @@ _0801E294:
 	mov pc, r0
 	.align 2, 0
 _0801E2A0: .4byte 0x02022938
-_0801E2A4: .4byte 0x0801E2A8
-_0801E2A8: @ jump table
+_0801E2A4: .4byte .LChat_Exit_JumpTable
+.LChat_Exit_JumpTable: @ jump table
 	.4byte .LChat_Exit_Case0 @ case 0
 	.4byte .LChat_Exit_Case1 @ case 1
 	.4byte .LChat_Exit_Case2 @ case 2
@@ -1129,8 +1129,8 @@ Chat_Disbanded: @ 0x0801E48C
 	mov pc, r0
 	.align 2, 0
 _0801E4A4: .4byte 0x02022938
-_0801E4A8: .4byte 0x0801E4AC
-_0801E4AC: @ jump table
+_0801E4A8: .4byte .LChat_Disbanded_JumpTable
+.LChat_Disbanded_JumpTable: @ jump table
 	.4byte .LChat_Disbanded_Case0 @ case 0
 	.4byte .LChat_Disbanded_Case1 @ case 1
 	.4byte .LChat_Disbanded_Case2 @ case 2
@@ -1251,8 +1251,8 @@ Chat_SendMessage: @ 0x0801E588
 	mov pc, r0
 	.align 2, 0
 _0801E5A0: .4byte 0x02022938
-_0801E5A4: .4byte 0x0801E5A8
-_0801E5A8: @ jump table
+_0801E5A4: .4byte .LChat_SendMessage_JumpTable
+.LChat_SendMessage_JumpTable: @ jump table
 	.4byte .LChat_SendMessage_Case0 @ case 0
 	.4byte .LChat_SendMessage_Case1 @ case 1
 	.4byte .LChat_SendMessage_Case2 @ case 2
@@ -1355,8 +1355,8 @@ _0801E66A:
 	mov pc, r0
 	.align 2, 0
 _0801E674: .4byte 0x02022938
-_0801E678: .4byte 0x0801E67C
-_0801E67C: @ jump table
+_0801E678: .4byte .LChat_Register_JumpTable
+.LChat_Register_JumpTable: @ jump table
 	.4byte .LChat_Register_Case0 @ case 0
 	.4byte .LChat_Register_Case1 @ case 1
 	.4byte .LChat_Register_Case2 @ case 2
@@ -1511,8 +1511,8 @@ _0801E7AE:
 	mov pc, r0
 	.align 2, 0
 _0801E7B8: .4byte 0x02022938
-_0801E7BC: .4byte 0x0801E7C0
-_0801E7C0: @ jump table
+_0801E7BC: .4byte .LChat_SaveAndExit_JumpTable
+.LChat_SaveAndExit_JumpTable: @ jump table
 	.4byte .LChat_SaveAndExit_Case0 @ case 0
 	.4byte .LChat_SaveAndExit_Case1 @ case 1
 	.4byte .LChat_SaveAndExit_Case2 @ case 2
@@ -2775,8 +2775,8 @@ _0801F0DE:
 	mov pc, r0
 	.align 2, 0
 _0801F0E8: .4byte 0x03005B68
-_0801F0EC: .4byte 0x0801F0F0
-_0801F0F0: @ jump table
+_0801F0EC: .4byte .LTask_ReceiveChatMessage_JumpTable1
+.LTask_ReceiveChatMessage_JumpTable1: @ jump table
 	.4byte .LTask_ReceiveChatMessage_Case0 @ case 0
 	.4byte _0801F11E @ case 1
 	.4byte _0801F2B8 @ case 2
@@ -2890,8 +2890,8 @@ _0801F1B2:
 	mov pc, r0
 	.align 2, 0
 _0801F1D8: .4byte 0x0202207C
-_0801F1DC: .4byte 0x0801F1E0
-_0801F1E0: @ jump table
+_0801F1DC: .4byte .LTask_ReceiveChatMessage_JumpTable2
+.LTask_ReceiveChatMessage_JumpTable2: @ jump table
 	.4byte _0801F1F4 @ case 0
 	.4byte _0801F1F8 @ case 1
 	.4byte _0801F1FC @ case 2
@@ -3254,8 +3254,8 @@ Display_LoadGfx: @ 0x0801F468
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801F488: .4byte 0x0801F48C
-_0801F48C: @ jump table
+_0801F488: .4byte .LDisplay_LoadGfx_JumpTable
+.LDisplay_LoadGfx_JumpTable: @ jump table
 	.4byte .LDisplay_LoadGfx_Case0 @ case 0
 	.4byte .LDisplay_LoadGfx_Case1 @ case 1
 	.4byte .LDisplay_LoadGfx_Case2 @ case 2
@@ -3793,8 +3793,8 @@ Display_ScrollChat: @ 0x0801F878
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801F88C: .4byte 0x0801F890
-_0801F890: @ jump table
+_0801F88C: .4byte .LDisplay_ScrollChat_JumpTable
+.LDisplay_ScrollChat_JumpTable: @ jump table
 	.4byte .LDisplay_ScrollChat_Case0 @ case 0
 	.4byte .LDisplay_ScrollChat_Case1 @ case 1
 	.4byte .LDisplay_ScrollChat_Case2 @ case 2

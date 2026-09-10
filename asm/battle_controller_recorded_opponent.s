@@ -150,8 +150,8 @@ _08186FEE:
 	.align 2, 0
 _08186FF8: .4byte 0x02022D08
 _08186FFC: .4byte 0x02023D08
-_08187000: .4byte 0x08187004
-_08187004: @ jump table
+_08187000: .4byte .LCopyRecordedOpponentMonData_JumpTable
+.LCopyRecordedOpponentMonData_JumpTable: @ jump table
 	.4byte .LCopyRecordedOpponentMonData_Case0 @ case 0
 	.4byte .LCopyRecordedOpponentMonData_Case1 @ case 1
 	.4byte .LCopyRecordedOpponentMonData_Case2 @ case 2
@@ -1140,8 +1140,8 @@ _08187802:
 	.align 2, 0
 _0818780C: .4byte 0x02023D08
 _08187810: .4byte 0x02022D0B
-_08187814: .4byte 0x08187818
-_08187818: @ jump table
+_08187814: .4byte .LSetRecordedOpponentMonData_JumpTable
+.LSetRecordedOpponentMonData_JumpTable: @ jump table
 	.4byte .LSetRecordedOpponentMonData_Case0 @ case 0
 	.4byte .LSetRecordedOpponentMonData_Case1 @ case 1
 	.4byte .LSetRecordedOpponentMonData_Case2 @ case 2

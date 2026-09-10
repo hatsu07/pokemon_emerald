@@ -47,8 +47,8 @@ _08173374:
 	mov pc, r0
 	.align 2, 0
 _08173380: .4byte 0x03002360
-_08173384: .4byte 0x08173388
-_08173388: @ jump table
+_08173384: .4byte .LInitHallOfFameScreen_JumpTable
+.LInitHallOfFameScreen_JumpTable: @ jump table
 	.4byte .LInitHallOfFameScreen_Case0 @ case 0
 	.4byte .LInitHallOfFameScreen_Case1 @ case 1
 	.4byte .LInitHallOfFameScreen_Case2 @ case 2
@@ -1546,8 +1546,8 @@ CB2_DoHallOfFamePC: @ 0x08173F78
 	mov pc, r0
 	.align 2, 0
 _08173F94: .4byte 0x03002360
-_08173F98: .4byte 0x08173F9C
-_08173F9C: @ jump table
+_08173F98: .4byte .LCB2_DoHallOfFamePC_JumpTable
+.LCB2_DoHallOfFamePC_JumpTable: @ jump table
 	.4byte .LCB2_DoHallOfFamePC_Case0 @ case 0
 	.4byte .LCB2_DoHallOfFamePC_Case1 @ case 1
 	.4byte .LCB2_DoHallOfFamePC_Case2 @ case 2
@@ -3431,8 +3431,8 @@ LoadHofBgs: @ 0x08174F28
 	mov pc, r0
 	.align 2, 0
 _08174F40: .4byte 0x0203B9A8
-_08174F44: .4byte 0x08174F48
-_08174F48: @ jump table
+_08174F44: .4byte .LLoadHofBgs_JumpTable
+.LLoadHofBgs_JumpTable: @ jump table
 	.4byte .LLoadHofBgs_Case0 @ case 0
 	.4byte .LLoadHofBgs_Case1 @ case 1
 	.4byte .LLoadHofBgs_Case2 @ case 2

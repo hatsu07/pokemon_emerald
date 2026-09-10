@@ -489,8 +489,8 @@ _0805D0DE:
 	mov pc, r0
 	.align 2, 0
 _0805D0E8: .4byte gBattleMoves
-_0805D0EC: .4byte 0x0805D0F0
-_0805D0F0: @ jump table
+_0805D0EC: .4byte .LGetBattlePalaceMoveGroup_JumpTable
+.LGetBattlePalaceMoveGroup_JumpTable: @ jump table
 	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 0
 	.4byte .LGetBattlePalaceMoveGroup_Case1_64 @ case 1
 	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 2
@@ -2126,8 +2126,8 @@ _0805DE04:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0805DE10: .4byte 0x0805DE14
-_0805DE14: @ jump table
+_0805DE10: .4byte .LBattleInitAllSprites_JumpTable
+.LBattleInitAllSprites_JumpTable: @ jump table
 	.4byte .LBattleInitAllSprites_Case0 @ case 0
 	.4byte .LBattleInitAllSprites_Case1 @ case 1
 	.4byte .LBattleInitAllSprites_Case2 @ case 2

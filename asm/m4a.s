@@ -4625,8 +4625,8 @@ _0828F914:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0828F920: .4byte 0x0828F924
-_0828F924: @ jump table
+_0828F920: .4byte .Lply_memacc_JumpTable
+.Lply_memacc_JumpTable: @ jump table
 	.4byte .Lply_memacc_Case0 @ case 0
 	.4byte .Lply_memacc_Case1 @ case 1
 	.4byte .Lply_memacc_Case2 @ case 2

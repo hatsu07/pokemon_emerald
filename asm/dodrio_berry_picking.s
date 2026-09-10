@@ -339,8 +339,8 @@ _080249A4:
 	mov pc, r0
 	.align 2, 0
 _080249B0: .4byte 0x0202294C
-_080249B4: .4byte 0x080249B8
-_080249B8: @ jump table
+_080249B4: .4byte .LTask_StartDodrioGame_JumpTable
+.LTask_StartDodrioGame_JumpTable: @ jump table
 	.4byte .LTask_StartDodrioGame_Case0 @ case 0
 	.4byte .LTask_StartDodrioGame_Case1 @ case 1
 	.4byte .LTask_StartDodrioGame_Case2 @ case 2
@@ -644,8 +644,8 @@ DoCountdown: @ 0x08024C00
 	mov pc, r0
 	.align 2, 0
 _08024C1C: .4byte 0x0202294C
-_08024C20: .4byte 0x08024C24
-_08024C24: @ jump table
+_08024C20: .4byte .LDoCountdown_JumpTable
+.LDoCountdown_JumpTable: @ jump table
 	.4byte .LDoCountdown_Case0 @ case 0
 	.4byte .LDoCountdown_Case1 @ case 1
 	.4byte .LDoCountdown_Case2 @ case 2
@@ -1293,8 +1293,8 @@ _08025102:
 	mov pc, r0
 	.align 2, 0
 _0802510C: .4byte 0x0202294C
-_08025110: .4byte 0x08025114
-_08025114: @ jump table
+_08025110: .4byte .LDoResults_JumpTable
+.LDoResults_JumpTable: @ jump table
 	.4byte .LDoResults_Case0 @ case 0
 	.4byte .LDoResults_Case1 @ case 1
 	.4byte .LDoResults_Case2 @ case 2
@@ -1451,8 +1451,8 @@ _08025248:
 	mov pc, r0
 	.align 2, 0
 _08025254: .4byte 0x0202294C
-_08025258: .4byte 0x0802525C
-_0802525C: @ jump table
+_08025258: .4byte .LAskPlayAgain_JumpTable
+.LAskPlayAgain_JumpTable: @ jump table
 	.4byte .LAskPlayAgain_Case0 @ case 0
 	.4byte .LAskPlayAgain_Case1 @ case 1
 	.4byte .LAskPlayAgain_Case2 @ case 2
@@ -1816,8 +1816,8 @@ _08025530:
 	mov pc, r0
 	.align 2, 0
 _0802553C: .4byte 0x0202294C
-_08025540: .4byte 0x08025544
-_08025544: @ jump table
+_08025540: .4byte .LResetGame_JumpTable
+.LResetGame_JumpTable: @ jump table
 	.4byte .LResetGame_Case0 @ case 0
 	.4byte .LResetGame_Case1_6 @ case 1
 	.4byte .LResetGame_Case2 @ case 2
@@ -4419,8 +4419,8 @@ GetActiveBerryColumns: @ 0x0802691C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08026934: .4byte 0x08026938
-_08026938: @ jump table
+_08026934: .4byte .LGetActiveBerryColumns_JumpTable
+.LGetActiveBerryColumns_JumpTable: @ jump table
 	.4byte .LGetActiveBerryColumns_Case0 @ case 0
 	.4byte .LGetActiveBerryColumns_Case1 @ case 1
 	.4byte .LGetActiveBerryColumns_Case2 @ case 2
@@ -4866,8 +4866,8 @@ GetNewBerryIdByDifficulty: @ 0x08026C30
 	mov pc, r0
 	.align 2, 0
 _08026C5C: .4byte 0x0202294C
-_08026C60: .4byte 0x08026C64
-_08026C64: @ jump table
+_08026C60: .4byte .LGetNewBerryIdByDifficulty_JumpTable
+.LGetNewBerryIdByDifficulty_JumpTable: @ jump table
 	.4byte .LGetNewBerryIdByDifficulty_Case0 @ case 0
 	.4byte .LGetNewBerryIdByDifficulty_Case1 @ case 1
 	.4byte .LGetNewBerryIdByDifficulty_Case2 @ case 2
@@ -5025,8 +5025,8 @@ _08026D6A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08026D74: .4byte 0x08026D78
-_08026D78: @ jump table
+_08026D74: .4byte .LIncrementBerryResult_JumpTable1
+.LIncrementBerryResult_JumpTable1: @ jump table
 	.4byte _08026DA0 @ case 0
 	.4byte _08026DB8 @ case 1
 	.4byte _08026DC4 @ case 2
@@ -5142,8 +5142,8 @@ _08026E58:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08026E64: .4byte 0x08026E68
-_08026E68: @ jump table
+_08026E64: .4byte .LIncrementBerryResult_JumpTable2
+.LIncrementBerryResult_JumpTable2: @ jump table
 	.4byte _08026E88 @ case 0
 	.4byte _08026EA0 @ case 1
 	.4byte _08026EAC @ case 2
@@ -5236,8 +5236,8 @@ _08026F14:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08026F24: .4byte 0x08026F28
-_08026F28: @ jump table
+_08026F24: .4byte .LIncrementBerryResult_JumpTable3
+.LIncrementBerryResult_JumpTable3: @ jump table
 	.4byte _08026F40 @ case 0
 	.4byte _08026F58 @ case 1
 	.4byte _08026F64 @ case 2
@@ -9178,8 +9178,8 @@ GetDodrioXPos: @ 0x08028C40
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08028C5C: .4byte 0x08028C60
-_08028C60: @ jump table
+_08028C5C: .4byte .LGetDodrioXPos_JumpTable1
+.LGetDodrioXPos_JumpTable1: @ jump table
 	.4byte .LGetDodrioXPos_Case0 @ case 0
 	.4byte .LGetDodrioXPos_Case1 @ case 1
 	.4byte _08028C7E @ case 2
@@ -9238,8 +9238,8 @@ _08028CB6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08028CC8: .4byte 0x08028CCC
-_08028CCC: @ jump table
+_08028CC8: .4byte .LGetDodrioXPos_JumpTable2
+.LGetDodrioXPos_JumpTable2: @ jump table
 	.4byte .LGetDodrioXPos_Case0 @ case 0
 	.4byte _08028CE4 @ case 1
 	.4byte _08028CE8 @ case 2
@@ -9726,8 +9726,8 @@ LoadGfx: @ 0x08029064
 	.align 2, 0
 _08029080: .4byte 0x020229AC
 _08029084: .4byte 0x00003014
-_08029088: .4byte 0x0802908C
-_0802908C: @ jump table
+_08029088: .4byte .LLoadGfx_JumpTable
+.LLoadGfx_JumpTable: @ jump table
 	.4byte .LLoadGfx_Case0 @ case 0
 	.4byte .LLoadGfx_Case1 @ case 1
 	.4byte .LLoadGfx_Case2 @ case 2
@@ -10374,8 +10374,8 @@ _080295CA:
 	.align 2, 0
 _080295D4: .4byte 0x020229AC
 _080295D8: .4byte 0x00003014
-_080295DC: .4byte 0x080295E0
-_080295E0: @ jump table
+_080295DC: .4byte .LShowResults_JumpTable
+.LShowResults_JumpTable: @ jump table
 	.4byte .LShowResults_Case0 @ case 0
 	.4byte .LShowResults_Case1 @ case 1
 	.4byte .LShowResults_Case2 @ case 2
@@ -12271,8 +12271,8 @@ LoadBgGfx: @ 0x0802A5DC
 	.align 2, 0
 _0802A5F8: .4byte 0x020229AC
 _0802A5FC: .4byte 0x00003018
-_0802A600: .4byte 0x0802A604
-_0802A604: @ jump table
+_0802A600: .4byte .LLoadBgGfx_JumpTable
+.LLoadBgGfx_JumpTable: @ jump table
 	.4byte _0802A61C @ case 0
 	.4byte _0802A62C @ case 1
 	.4byte _0802A632 @ case 2

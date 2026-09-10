@@ -1557,8 +1557,8 @@ _08030086:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08030098: .4byte 0x0803009C
-_0803009C: @ jump table
+_08030098: .4byte .LTask_HandleMainMenuAPressed_JumpTable1
+.LTask_HandleMainMenuAPressed_JumpTable1: @ jump table
 	.4byte _080300B0 @ case 0
 	.4byte _080300B4 @ case 1
 	.4byte _080300B8 @ case 2
@@ -1634,8 +1634,8 @@ _0803010E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08030130: .4byte 0x08030134
-_08030134: @ jump table
+_08030130: .4byte .LTask_HandleMainMenuAPressed_JumpTable2
+.LTask_HandleMainMenuAPressed_JumpTable2: @ jump table
 	.4byte _08030150 @ case 0
 	.4byte .LTask_HandleMainMenuAPressed_Case1 @ case 1
 	.4byte _08030198 @ case 2
@@ -2047,8 +2047,8 @@ _08030468:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08030478: .4byte 0x0803047C
-_0803047C: @ jump table
+_08030478: .4byte .LHighlightSelectedMainMenuItem_JumpTable
+.LHighlightSelectedMainMenuItem_JumpTable: @ jump table
 	.4byte .LHighlightSelectedMainMenuItem_Case0 @ case 0
 	.4byte .LHighlightSelectedMainMenuItem_Case1 @ case 1
 	.4byte .LHighlightSelectedMainMenuItem_Case2 @ case 2

@@ -1652,8 +1652,8 @@ DrawLinkServicesMultichoiceMenu: @ 0x080E1F88
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E1FA0: .4byte 0x080E1FA4
-_080E1FA4: @ jump table
+_080E1FA0: .4byte .LDrawLinkServicesMultichoiceMenu_JumpTable
+.LDrawLinkServicesMultichoiceMenu_JumpTable: @ jump table
 	.4byte .LDrawLinkServicesMultichoiceMenu_Case0 @ case 0
 	.4byte .LDrawLinkServicesMultichoiceMenu_Case1 @ case 1
 	.4byte .LDrawLinkServicesMultichoiceMenu_Case2 @ case 2

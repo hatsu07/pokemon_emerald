@@ -2407,8 +2407,8 @@ _08104F36:
 	mov pc, r0
 	.align 2, 0
 _08104F40: .4byte 0x03005B60
-_08104F44: .4byte 0x08104F48
-_08104F48: @ jump table
+_08104F44: .4byte .LAnimTask_MinimizeStep1_JumpTable
+.LAnimTask_MinimizeStep1_JumpTable: @ jump table
 	.4byte .LAnimTask_MinimizeStep1_Case0 @ case 0
 	.4byte .LAnimTask_MinimizeStep1_Case1 @ case 1
 	.4byte .LAnimTask_MinimizeStep1_Case2 @ case 2
@@ -6147,8 +6147,8 @@ _08106C16:
 	mov pc, r0
 	.align 2, 0
 _08106C20: .4byte 0x03005B60
-_08106C24: .4byte 0x08106C28
-_08106C28: @ jump table
+_08106C24: .4byte .LAnimTask_HeartsBackground_Step_JumpTable
+.LAnimTask_HeartsBackground_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_HeartsBackground_Step_Case0 @ case 0
 	.4byte .LAnimTask_HeartsBackground_Step_Case1 @ case 1
 	.4byte .LAnimTask_HeartsBackground_Step_Case2 @ case 2
@@ -6419,8 +6419,8 @@ _08106E5A:
 	mov pc, r0
 	.align 2, 0
 _08106E64: .4byte 0x03005B60
-_08106E68: .4byte 0x08106E6C
-_08106E6C: @ jump table
+_08106E68: .4byte .LAnimTask_ScaryFace_Step_JumpTable
+.LAnimTask_ScaryFace_Step_JumpTable: @ jump table
 	.4byte .LAnimTask_ScaryFace_Step_Case0 @ case 0
 	.4byte .LAnimTask_ScaryFace_Step_Case1 @ case 1
 	.4byte .LAnimTask_ScaryFace_Step_Case2 @ case 2

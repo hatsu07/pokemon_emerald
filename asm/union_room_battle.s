@@ -920,8 +920,8 @@ SpawnGroupLeaderAndMembers: @ 0x08019C08
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08019C24: .4byte 0x08019C28
-_08019C28: @ jump table
+_08019C24: .4byte .LSpawnGroupLeaderAndMembers_JumpTable
+.LSpawnGroupLeaderAndMembers_JumpTable: @ jump table
 	.4byte .LSpawnGroupLeaderAndMembers_Case0_20 @ case 0
 	.4byte .LSpawnGroupLeaderAndMembers_Case1_4_5_8_17_18_19 @ case 1
 	.4byte .LSpawnGroupLeaderAndMembers_Case2_3_6_7_9_10_11_12_13_14_15_16 @ case 2
@@ -1583,8 +1583,8 @@ _0801A18C:
 	mov pc, r0
 	.align 2, 0
 _0801A198: .4byte 0x03005B60
-_0801A19C: .4byte 0x0801A1A0
-_0801A1A0: @ jump table
+_0801A19C: .4byte .LTask_WirelessCommunicationScreen_JumpTable
+.LTask_WirelessCommunicationScreen_JumpTable: @ jump table
 	.4byte .LTask_WirelessCommunicationScreen_Case0 @ case 0
 	.4byte .LTask_WirelessCommunicationScreen_Case1 @ case 1
 	.4byte .LTask_WirelessCommunicationScreen_Case2 @ case 2
@@ -1834,8 +1834,8 @@ WCSS_AddTextPrinterParameterized: @ 0x0801A384
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801A3B0: .4byte 0x0801A3B4
-_0801A3B4: @ jump table
+_0801A3B0: .4byte .LWCSS_AddTextPrinterParameterized_JumpTable
+.LWCSS_AddTextPrinterParameterized_JumpTable: @ jump table
 	.4byte .LWCSS_AddTextPrinterParameterized_Case0 @ case 0
 	.4byte .LWCSS_AddTextPrinterParameterized_Case1 @ case 1
 	.4byte .LWCSS_AddTextPrinterParameterized_Case2 @ case 2
@@ -2324,8 +2324,8 @@ _0801A73E:
 	mov pc, r0
 	.align 2, 0
 _0801A748: .4byte 0x03002360
-_0801A74C: .4byte 0x0801A750
-_0801A750: @ jump table
+_0801A74C: .4byte .LCB2_UnionRoomBattle_JumpTable
+.LCB2_UnionRoomBattle_JumpTable: @ jump table
 	.4byte .LCB2_UnionRoomBattle_Case0 @ case 0
 	.4byte .LCB2_UnionRoomBattle_Case1 @ case 1
 	.4byte .LCB2_UnionRoomBattle_Case2 @ case 2

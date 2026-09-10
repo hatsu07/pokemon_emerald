@@ -551,8 +551,8 @@ InitStartMenuStep: @ 0x0809F16C
 	mov pc, r0
 	.align 2, 0
 _0809F188: .4byte 0x020372B9
-_0809F18C: .4byte 0x0809F190
-_0809F190: @ jump table
+_0809F18C: .4byte .LInitStartMenuStep_JumpTable
+.LInitStartMenuStep_JumpTable: @ jump table
 	.4byte .LInitStartMenuStep_Case0 @ case 0
 	.4byte .LInitStartMenuStep_Case1 @ case 1
 	.4byte .LInitStartMenuStep_Case2 @ case 2
@@ -2062,8 +2062,8 @@ _0809FCCE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0809FCD8: .4byte 0x0809FCDC
-_0809FCDC: @ jump table
+_0809FCD8: .4byte .LInitSaveWindowAfterLinkBattle_JumpTable
+.LInitSaveWindowAfterLinkBattle_JumpTable: @ jump table
 	.4byte .LInitSaveWindowAfterLinkBattle_Case0 @ case 0
 	.4byte .LInitSaveWindowAfterLinkBattle_Case1 @ case 1
 	.4byte .LInitSaveWindowAfterLinkBattle_Case2 @ case 2
@@ -2248,8 +2248,8 @@ _0809FE52:
 	.align 2, 0
 _0809FE5C: .4byte 0x03005B68
 _0809FE60: .4byte 0x02037C74
-_0809FE64: .4byte 0x0809FE68
-_0809FE68: @ jump table
+_0809FE64: .4byte .LTask_SaveAfterLinkBattle_JumpTable
+.LTask_SaveAfterLinkBattle_JumpTable: @ jump table
 	.4byte .LTask_SaveAfterLinkBattle_Case0 @ case 0
 	.4byte .LTask_SaveAfterLinkBattle_Case1 @ case 1
 	.4byte .LTask_SaveAfterLinkBattle_Case2 @ case 2

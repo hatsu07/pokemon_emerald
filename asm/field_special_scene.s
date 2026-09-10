@@ -375,8 +375,8 @@ _080FBBF6:
 	mov pc, r0
 	.align 2, 0
 _080FBC00: .4byte 0x03005B68
-_080FBC04: .4byte 0x080FBC08
-_080FBC08: @ jump table
+_080FBC04: .4byte .LTask_HandleTruckSequence_JumpTable
+.LTask_HandleTruckSequence_JumpTable: @ jump table
 	.4byte .LTask_HandleTruckSequence_Case0 @ case 0
 	.4byte .LTask_HandleTruckSequence_Case1 @ case 1
 	.4byte .LTask_HandleTruckSequence_Case2 @ case 2

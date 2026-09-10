@@ -39,8 +39,8 @@ _081A4E58:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A4E64: .4byte 0x081A4E68
-_081A4E68: @ jump table
+_081A4E64: .4byte .LBattleArena_ShowJudgmentWindow_JumpTable
+.LBattleArena_ShowJudgmentWindow_JumpTable: @ jump table
 	.4byte .LBattleArena_ShowJudgmentWindow_Case0 @ case 0
 	.4byte .LBattleArena_ShowJudgmentWindow_Case1 @ case 1
 	.4byte .LBattleArena_ShowJudgmentWindow_Case2 @ case 2

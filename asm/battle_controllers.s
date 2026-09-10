@@ -1801,8 +1801,8 @@ _08033328:
 	mov pc, r0
 	.align 2, 0
 _08033334: .4byte 0x03005B60
-_08033338: .4byte 0x0803333C
-_0803333C: @ jump table
+_08033338: .4byte .LTask_HandleSendLinkBuffersData_JumpTable
+.LTask_HandleSendLinkBuffersData_JumpTable: @ jump table
 	.4byte .LTask_HandleSendLinkBuffersData_Case0 @ case 0
 	.4byte .LTask_HandleSendLinkBuffersData_Case1 @ case 1
 	.4byte .LTask_HandleSendLinkBuffersData_Case2 @ case 2

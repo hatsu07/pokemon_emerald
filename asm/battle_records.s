@@ -1205,8 +1205,8 @@ _0813C90C:
 	mov pc, r0
 	.align 2, 0
 _0813C918: .4byte 0x03002360
-_0813C91C: .4byte 0x0813C920
-_0813C920: @ jump table
+_0813C91C: .4byte .LCB2_ShowTrainerHillRecords_JumpTable
+.LCB2_ShowTrainerHillRecords_JumpTable: @ jump table
 	.4byte .LCB2_ShowTrainerHillRecords_Case0 @ case 0
 	.4byte .LCB2_ShowTrainerHillRecords_Case1 @ case 1
 	.4byte .LCB2_ShowTrainerHillRecords_Case2 @ case 2

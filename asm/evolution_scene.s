@@ -589,8 +589,8 @@ _0813E0B0: .4byte 0x03005B60
 _0813E0B4: .4byte 0x0203A84C
 _0813E0B8: .4byte 0x02024190
 _0813E0BC: .4byte 0x03002360
-_0813E0C0: .4byte 0x0813E0C4
-_0813E0C4: @ jump table
+_0813E0C0: .4byte .LCB2_TradeEvolutionSceneLoadGraphics_JumpTable
+.LCB2_TradeEvolutionSceneLoadGraphics_JumpTable: @ jump table
 	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case0 @ case 0
 	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case1 @ case 1
 	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case2 @ case 2
@@ -1277,8 +1277,8 @@ _0813E6CE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813E6D8: .4byte 0x0813E6DC
-_0813E6DC: @ jump table
+_0813E6D8: .4byte .LTask_EvolutionScene_JumpTable1
+.LTask_EvolutionScene_JumpTable1: @ jump table
 	.4byte _0813E738 @ case 0
 	.4byte _0813E79C @ case 1
 	.4byte _0813E7DC @ case 2
@@ -2041,8 +2041,8 @@ _0813ED82:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813ED8C: .4byte 0x0813ED90
-_0813ED90: @ jump table
+_0813ED8C: .4byte .LTask_EvolutionScene_JumpTable2
+.LTask_EvolutionScene_JumpTable2: @ jump table
 	.4byte _0813EDC4 @ case 0
 	.4byte _0813EE10 @ case 1
 	.4byte _0813EE58 @ case 2
@@ -2637,8 +2637,8 @@ _0813F2B4:
 	.align 2, 0
 _0813F2C0: .4byte 0x03005B60
 _0813F2C4: .4byte 0x02024190
-_0813F2C8: .4byte 0x0813F2CC
-_0813F2CC: @ jump table
+_0813F2C8: .4byte .LTask_TradeEvolutionScene_JumpTable1
+.LTask_TradeEvolutionScene_JumpTable1: @ jump table
 	.4byte _0813F320 @ case 0
 	.4byte _0813F34C @ case 1
 	.4byte _0813F374 @ case 2
@@ -3315,8 +3315,8 @@ _0813F8B4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813F8C0: .4byte 0x0813F8C4
-_0813F8C4: @ jump table
+_0813F8C0: .4byte .LTask_TradeEvolutionScene_JumpTable2
+.LTask_TradeEvolutionScene_JumpTable2: @ jump table
 	.4byte _0813F8F4 @ case 0
 	.4byte _0813F940 @ case 1
 	.4byte _0813F988 @ case 2

@@ -272,8 +272,8 @@ _08035718:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08035730: .4byte 0x08035734
-_08035734: @ jump table
+_08035730: .4byte .LDrawMainBattleBackground_JumpTable
+.LDrawMainBattleBackground_JumpTable: @ jump table
 	.4byte .LDrawMainBattleBackground_Case0 @ case 0
 	.4byte .LDrawMainBattleBackground_Case1 @ case 1
 	.4byte .LDrawMainBattleBackground_Case2 @ case 2
@@ -1570,8 +1570,8 @@ _08036232:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0803623C: .4byte 0x08036240
-_08036240: @ jump table
+_0803623C: .4byte .LLoadChosenBattleElement_JumpTable1
+.LLoadChosenBattleElement_JumpTable1: @ jump table
 	.4byte .LLoadChosenBattleElement_Case0 @ case 0
 	.4byte _0803626A @ case 1
 	.4byte _08036284 @ case 2
@@ -1656,8 +1656,8 @@ _080362E8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08036300: .4byte 0x08036304
-_08036304: @ jump table
+_08036300: .4byte .LLoadChosenBattleElement_JumpTable2
+.LLoadChosenBattleElement_JumpTable2: @ jump table
 	.4byte _08036328 @ case 0
 	.4byte _08036374 @ case 1
 	.4byte _08036344 @ case 2
@@ -1782,8 +1782,8 @@ _080363F0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08036408: .4byte 0x0803640C
-_0803640C: @ jump table
+_08036408: .4byte .LLoadChosenBattleElement_JumpTable3
+.LLoadChosenBattleElement_JumpTable3: @ jump table
 	.4byte _08036430 @ case 0
 	.4byte _0803647C @ case 1
 	.4byte _0803644C @ case 2
@@ -1914,8 +1914,8 @@ _08036500:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08036518: .4byte 0x0803651C
-_0803651C: @ jump table
+_08036518: .4byte .LLoadChosenBattleElement_JumpTable4
+.LLoadChosenBattleElement_JumpTable4: @ jump table
 	.4byte _08036540 @ case 0
 	.4byte _0803655C @ case 1
 	.4byte _08036564 @ case 2

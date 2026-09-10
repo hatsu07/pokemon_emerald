@@ -2011,8 +2011,8 @@ SetWindowAttribute: @ 0x08003F78
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08003F90: .4byte 0x08003F94
-_08003F94: @ jump table
+_08003F90: .4byte .LSetWindowAttribute_JumpTable
+.LSetWindowAttribute_JumpTable: @ jump table
 	.4byte .LSetWindowAttribute_Case0_3_4 @ case 0
 	.4byte .LSetWindowAttribute_Case1 @ case 1
 	.4byte .LSetWindowAttribute_Case2 @ case 2
@@ -2097,8 +2097,8 @@ GetWindowAttribute: @ 0x0800401C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08004034: .4byte 0x08004038
-_08004038: @ jump table
+_08004034: .4byte .LGetWindowAttribute_JumpTable
+.LGetWindowAttribute_JumpTable: @ jump table
 	.4byte .LGetWindowAttribute_Case0 @ case 0
 	.4byte .LGetWindowAttribute_Case1 @ case 1
 	.4byte .LGetWindowAttribute_Case2 @ case 2

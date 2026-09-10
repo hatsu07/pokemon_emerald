@@ -88,8 +88,8 @@ C2_NamingScreen: @ 0x080E22D0
 	mov pc, r0
 	.align 2, 0
 _080E22EC: .4byte 0x03002360
-_080E22F0: .4byte 0x080E22F4
-_080E22F4: @ jump table
+_080E22F0: .4byte .LC2_NamingScreen_JumpTable
+.LC2_NamingScreen_JumpTable: @ jump table
 	.4byte .LC2_NamingScreen_Case0 @ case 0
 	.4byte .LC2_NamingScreen_Case1 @ case 1
 	.4byte .LC2_NamingScreen_Case2 @ case 2
@@ -520,8 +520,8 @@ Task_NamingScreen: @ 0x080E2678
 	.align 2, 0
 _080E2694: .4byte 0x02039C34
 _080E2698: .4byte 0x00001E10
-_080E269C: .4byte 0x080E26A0
-_080E26A0: @ jump table
+_080E269C: .4byte .LTask_NamingScreen_JumpTable
+.LTask_NamingScreen_JumpTable: @ jump table
 	.4byte .LTask_NamingScreen_Case0 @ case 0
 	.4byte .LTask_NamingScreen_Case1 @ case 1
 	.4byte .LTask_NamingScreen_Case2 @ case 2

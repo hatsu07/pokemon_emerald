@@ -44,8 +44,8 @@ GetChallengeStatus: @ 0x081A1648
 	.align 2, 0
 _081A166C: .4byte 0x03005AF0
 _081A1670: .4byte 0x00000CA8
-_081A1674: .4byte 0x081A1678
-_081A1678: @ jump table
+_081A1674: .4byte .LGetChallengeStatus_JumpTable
+.LGetChallengeStatus_JumpTable: @ jump table
 	.4byte .LGetChallengeStatus_Case0 @ case 0
 	.4byte .LGetChallengeStatus_Case1 @ case 1
 	.4byte .LGetChallengeStatus_Case2 @ case 2
@@ -119,8 +119,8 @@ _081A16FE:
 	.align 2, 0
 _081A1708: .4byte 0x000040CF
 _081A170C: .4byte 0x02037282
-_081A1710: .4byte 0x081A1714
-_081A1714: @ jump table
+_081A1710: .4byte .LGetFrontierData_JumpTable
+.LGetFrontierData_JumpTable: @ jump table
 	.4byte .LGetFrontierData_Case0 @ case 0
 	.4byte .LGetFrontierData_Case1 @ case 1
 	.4byte .LGetFrontierData_Case2 @ case 2
@@ -265,8 +265,8 @@ _081A1836:
 	.align 2, 0
 _081A1840: .4byte 0x000040CF
 _081A1844: .4byte 0x02037282
-_081A1848: .4byte 0x081A184C
-_081A184C: @ jump table
+_081A1848: .4byte .LSetFrontierData_JumpTable
+.LSetFrontierData_JumpTable: @ jump table
 	.4byte .LSetFrontierData_Case0 @ case 0
 	.4byte .LSetFrontierData_Case1 @ case 1
 	.4byte .LSetFrontierData_Case2 @ case 2
@@ -534,8 +534,8 @@ _081A1A50:
 	.align 2, 0
 _081A1A64: .4byte 0x02037284
 _081A1A68: .4byte 0x02037282
-_081A1A6C: .4byte 0x081A1A70
-_081A1A70: @ jump table
+_081A1A6C: .4byte .LShowFacilityResultsWindow_JumpTable
+.LShowFacilityResultsWindow_JumpTable: @ jump table
 	.4byte .LShowFacilityResultsWindow_Case0 @ case 0
 	.4byte .LShowFacilityResultsWindow_Case1 @ case 1
 	.4byte .LShowFacilityResultsWindow_Case2 @ case 2
@@ -3131,8 +3131,8 @@ _081A2FD0: .4byte 0x03005AF0
 _081A2FD4: .4byte 0x00000CA9
 _081A2FD8: .4byte 0x000040CF
 _081A2FDC: .4byte 0x000040CE
-_081A2FE0: .4byte 0x081A2FE4
-_081A2FE4: @ jump table
+_081A2FE0: .4byte .LCheckPutFrontierTVShowOnAir_JumpTable
+.LCheckPutFrontierTVShowOnAir_JumpTable: @ jump table
 	.4byte .LCheckPutFrontierTVShowOnAir_Case0 @ case 0
 	.4byte .LCheckPutFrontierTVShowOnAir_Case1 @ case 1
 	.4byte .LCheckPutFrontierTVShowOnAir_Case2 @ case 2
@@ -4093,8 +4093,8 @@ _081A3790: .4byte 0x03005AF0
 _081A3794: .4byte 0x00000CA9
 _081A3798: .4byte 0x000040CE
 _081A379C: .4byte 0x000040CF
-_081A37A0: .4byte 0x081A37A4
-_081A37A4: @ jump table
+_081A37A0: .4byte .LGetCurrentFacilityWinStreak_JumpTable
+.LGetCurrentFacilityWinStreak_JumpTable: @ jump table
 	.4byte .LGetCurrentFacilityWinStreak_Case0 @ case 0
 	.4byte .LGetCurrentFacilityWinStreak_Case1 @ case 1
 	.4byte .LGetCurrentFacilityWinStreak_Case2 @ case 2
@@ -4299,8 +4299,8 @@ _081A3938: .4byte 0x03005AF0
 _081A393C: .4byte 0x00000CA9
 _081A3940: .4byte 0x000040CF
 _081A3944: .4byte 0x000040CE
-_081A3948: .4byte 0x081A394C
-_081A394C: @ jump table
+_081A3948: .4byte .LGiveBattlePoints_JumpTable
+.LGiveBattlePoints_JumpTable: @ jump table
 	.4byte .LGiveBattlePoints_Case0 @ case 0
 	.4byte .LGiveBattlePoints_Case1 @ case 1
 	.4byte .LGiveBattlePoints_Case2 @ case 2
@@ -5029,8 +5029,8 @@ _081A3EF0: .4byte 0x03005AF0
 _081A3EF4: .4byte 0x00000CA9
 _081A3EF8: .4byte 0x000040CE
 _081A3EFC: .4byte 0x000040CF
-_081A3F00: .4byte 0x081A3F04
-_081A3F04: @ jump table
+_081A3F00: .4byte .LIncrementWinStreak_JumpTable
+.LIncrementWinStreak_JumpTable: @ jump table
 	.4byte .LIncrementWinStreak_Case0 @ case 0
 	.4byte .LIncrementWinStreak_Case1 @ case 1
 	.4byte .LIncrementWinStreak_Case2 @ case 2

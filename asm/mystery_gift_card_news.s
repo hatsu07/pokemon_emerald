@@ -134,8 +134,8 @@ _0801B6BE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801B6C8: .4byte 0x0801B6CC
-_0801B6CC: @ jump table
+_0801B6C8: .4byte .LFadeToWonderCardMenu_JumpTable
+.LFadeToWonderCardMenu_JumpTable: @ jump table
 	.4byte .LFadeToWonderCardMenu_Case0 @ case 0
 	.4byte .LFadeToWonderCardMenu_Case1 @ case 1
 	.4byte .LFadeToWonderCardMenu_Case2 @ case 2
@@ -373,8 +373,8 @@ _0801B8C8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801B8DC: .4byte 0x0801B8E0
-_0801B8E0: @ jump table
+_0801B8DC: .4byte .LFadeOutFromWonderCard_JumpTable
+.LFadeOutFromWonderCard_JumpTable: @ jump table
 	.4byte .LFadeOutFromWonderCard_Case0 @ case 0
 	.4byte .LFadeOutFromWonderCard_Case1 @ case 1
 	.4byte .LFadeOutFromWonderCard_Case2 @ case 2
@@ -1636,8 +1636,8 @@ _0801C2D8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801C2E4: .4byte 0x0801C2E8
-_0801C2E8: @ jump table
+_0801C2E4: .4byte .LFadeToWonderNewsMenu_JumpTable
+.LFadeToWonderNewsMenu_JumpTable: @ jump table
 	.4byte .LFadeToWonderNewsMenu_Case0 @ case 0
 	.4byte .LFadeToWonderNewsMenu_Case1 @ case 1
 	.4byte .LFadeToWonderNewsMenu_Case2 @ case 2
@@ -1960,8 +1960,8 @@ _0801C5AC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801C5B8: .4byte 0x0801C5BC
-_0801C5BC: @ jump table
+_0801C5B8: .4byte .LFadeOutFromWonderNews_JumpTable
+.LFadeOutFromWonderNews_JumpTable: @ jump table
 	.4byte .LFadeOutFromWonderNews_Case0 @ case 0
 	.4byte .LFadeOutFromWonderNews_Case1 @ case 1
 	.4byte .LFadeOutFromWonderNews_Case2 @ case 2

@@ -613,8 +613,8 @@ _080E694E:
 	mov pc, r0
 	.align 2, 0
 _080E6958: .4byte 0x03005B68
-_080E695C: .4byte 0x080E6960
-_080E6960: @ jump table
+_080E695C: .4byte .LTask_RecordMixing_Main_JumpTable
+.LTask_RecordMixing_Main_JumpTable: @ jump table
 	.4byte .LTask_RecordMixing_Main_Case0 @ case 0
 	.4byte .LTask_RecordMixing_Main_Case1 @ case 1
 	.4byte .LTask_RecordMixing_Main_Case2 @ case 2
@@ -1096,8 +1096,8 @@ Task_SendPacket: @ 0x080E6D44
 	mov pc, r0
 	.align 2, 0
 _080E6D68: .4byte 0x03005B60
-_080E6D6C: .4byte 0x080E6D70
-_080E6D70: @ jump table
+_080E6D6C: .4byte .LTask_SendPacket_JumpTable
+.LTask_SendPacket_JumpTable: @ jump table
 	.4byte .LTask_SendPacket_Case0 @ case 0
 	.4byte .LTask_SendPacket_Case1 @ case 1
 	.4byte .LTask_SendPacket_Case2 @ case 2

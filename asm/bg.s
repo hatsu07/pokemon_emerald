@@ -280,8 +280,8 @@ GetBgControlAttribute: @ 0x080014C4
 	mov pc, r0
 	.align 2, 0
 _080014FC: .4byte 0x030008E0
-_08001500: .4byte 0x08001504
-_08001504: @ jump table
+_08001500: .4byte .LGetBgControlAttribute_JumpTable
+.LGetBgControlAttribute_JumpTable: @ jump table
 	.4byte .LGetBgControlAttribute_Case0 @ case 0
 	.4byte .LGetBgControlAttribute_Case1 @ case 1
 	.4byte .LGetBgControlAttribute_Case2 @ case 2
@@ -1179,8 +1179,8 @@ SetBgAttribute: @ 0x08001B70
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08001B90: .4byte 0x08001B94
-_08001B94: @ jump table
+_08001B90: .4byte .LSetBgAttribute_JumpTable
+.LSetBgAttribute_JumpTable: @ jump table
 	.4byte .LSetBgAttribute_Case0 @ case 0
 	.4byte .LSetBgAttribute_Case1 @ case 1
 	.4byte .LSetBgAttribute_Case2 @ case 2
@@ -1280,8 +1280,8 @@ GetBgAttribute: @ 0x08001C34
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08001C50: .4byte 0x08001C54
-_08001C54: @ jump table
+_08001C50: .4byte .LGetBgAttribute_JumpTable
+.LGetBgAttribute_JumpTable: @ jump table
 	.4byte .LGetBgAttribute_Case0 @ case 0
 	.4byte .LGetBgAttribute_Case1 @ case 1
 	.4byte .LGetBgAttribute_Case2 @ case 2
@@ -1829,8 +1829,8 @@ Unused_AdjustBgMosaic: @ 0x0800204C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08002080: .4byte 0x08002084
-_08002084: @ jump table
+_08002080: .4byte .LUnused_AdjustBgMosaic_JumpTable
+.LUnused_AdjustBgMosaic_JumpTable: @ jump table
 	.4byte .LUnused_AdjustBgMosaic_Case0 @ case 0
 	.4byte .LUnused_AdjustBgMosaic_Case1 @ case 1
 	.4byte .LUnused_AdjustBgMosaic_Case2 @ case 2

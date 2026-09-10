@@ -172,8 +172,8 @@ _0817B0AC: .4byte gIntroCreditsCommonBgGfx
 _0817B0B0: .4byte 0x06004000
 _0817B0B4: .4byte gIntroCreditsCommonBgTilemap
 _0817B0B8: .4byte 0x06007800
-_0817B0BC: .4byte 0x0817B0C0
-_0817B0C0: @ jump table
+_0817B0BC: .4byte .LLoadCreditsSceneGraphics_JumpTable
+.LLoadCreditsSceneGraphics_JumpTable: @ jump table
 	.4byte .LLoadCreditsSceneGraphics_Case0 @ case 0
 	.4byte .LLoadCreditsSceneGraphics_Case1 @ case 1
 	.4byte .LLoadCreditsSceneGraphics_Case2_3 @ case 2

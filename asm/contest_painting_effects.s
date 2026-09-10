@@ -196,8 +196,8 @@ _08124F6C: .4byte 0x03005EB0
 _08124F70: .4byte 0x03005EA8
 _08124F74: .4byte 0x03005EBC
 _08124F78: .4byte 0x03005EAC
-_08124F7C: .4byte 0x08124F80
-_08124F80: @ jump table
+_08124F7C: .4byte .LApplyImageProcessingEffects_JumpTable
+.LApplyImageProcessingEffects_JumpTable: @ jump table
 	.4byte .LApplyImageProcessingEffects_Case0 @ case 0
 	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 1
 	.4byte .LApplyImageProcessingEffects_Case1_2_3_5_10_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_32_33 @ case 2
@@ -1789,8 +1789,8 @@ GetCoolColorFromPersonality: @ 0x08125B80
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08125BC4: .4byte 0x08125BC8
-_08125BC8: @ jump table
+_08125BC4: .4byte .LGetCoolColorFromPersonality_JumpTable
+.LGetCoolColorFromPersonality_JumpTable: @ jump table
 	.4byte .LGetCoolColorFromPersonality_Case0 @ case 0
 	.4byte .LGetCoolColorFromPersonality_Case1 @ case 1
 	.4byte .LGetCoolColorFromPersonality_Case2 @ case 2
@@ -2642,8 +2642,8 @@ _081261F0: .4byte 0x03005EB0
 _081261F4: .4byte 0x03005EA8
 _081261F8: .4byte 0x03005EBC
 _081261FC: .4byte 0x03005EAC
-_08126200: .4byte 0x08126204
-_08126204: @ jump table
+_08126200: .4byte .LApplyImageProcessingQuantization_JumpTable
+.LApplyImageProcessingQuantization_JumpTable: @ jump table
 	.4byte .LApplyImageProcessingQuantization_Case0 @ case 0
 	.4byte .LApplyImageProcessingQuantization_Case1 @ case 1
 	.4byte .LApplyImageProcessingQuantization_Case2 @ case 2

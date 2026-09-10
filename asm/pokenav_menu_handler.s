@@ -188,8 +188,8 @@ SetMenuInputHandler: @ 0x081C8B48
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C8B5C: .4byte 0x081C8B60
-_081C8B60: @ jump table
+_081C8B5C: .4byte .LSetMenuInputHandler_JumpTable
+.LSetMenuInputHandler_JumpTable: @ jump table
 	.4byte .LSetMenuInputHandler_Case0 @ case 0
 	.4byte .LSetMenuInputHandler_Case1_2 @ case 1
 	.4byte .LSetMenuInputHandler_Case1_2 @ case 2
@@ -305,8 +305,8 @@ _081C8BF8:
 	.align 2, 0
 _081C8C28: .4byte 0x03002360
 _081C8C2C: .4byte sMenuItems
-_081C8C30: .4byte 0x081C8C34
-_081C8C34: @ jump table
+_081C8C30: .4byte .LPokenav_HandleMainMenuInput_JumpTable
+.LPokenav_HandleMainMenuInput_JumpTable: @ jump table
 	.4byte _081C8C48 @ case 0
 	.4byte _081C8C68 @ case 1
 	.4byte _081C8C80 @ case 2

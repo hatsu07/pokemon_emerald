@@ -1208,8 +1208,8 @@ Task_SecretBasePCTurnOn: @ 0x080FAD10
 	mov pc, r0
 	.align 2, 0
 _080FAD38: .4byte 0x03005B68
-_080FAD3C: .4byte 0x080FAD40
-_080FAD40: @ jump table
+_080FAD3C: .4byte .LTask_SecretBasePCTurnOn_JumpTable
+.LTask_SecretBasePCTurnOn_JumpTable: @ jump table
 	.4byte .LTask_SecretBasePCTurnOn_Case0_8 @ case 0
 	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 1
 	.4byte .LTask_SecretBasePCTurnOn_Case1_2_3_5_6_7_9_10_11_13_14_15 @ case 2
@@ -1647,8 +1647,8 @@ _080FB08A:
 	.align 2, 0
 _080FB094: .4byte 0x03005B60
 _080FB098: .4byte 0xFFFFFD88
-_080FB09C: .4byte 0x080FB0A0
-_080FB0A0: @ jump table
+_080FB09C: .4byte .LTask_SecretBaseMusicNoteMatSound_JumpTable
+.LTask_SecretBaseMusicNoteMatSound_JumpTable: @ jump table
 	.4byte .LTask_SecretBaseMusicNoteMatSound_Case0 @ case 0
 	.4byte .LTask_SecretBaseMusicNoteMatSound_Case1 @ case 1
 	.4byte .LTask_SecretBaseMusicNoteMatSound_Case2 @ case 2

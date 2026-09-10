@@ -31,8 +31,8 @@ MapMusicMain: @ 0x080A26B0
 	mov pc, r0
 	.align 2, 0
 _080A26C8: .4byte 0x03000F4C
-_080A26CC: .4byte 0x080A26D0
-_080A26D0: @ jump table
+_080A26CC: .4byte .LMapMusicMain_JumpTable
+.LMapMusicMain_JumpTable: @ jump table
 	.4byte .LMapMusicMain_Case0_2_3_4 @ case 0
 	.4byte .LMapMusicMain_Case1 @ case 1
 	.4byte .LMapMusicMain_Case0_2_3_4 @ case 2
@@ -903,8 +903,8 @@ PlayCryInternal: @ 0x080A2D14
 	mov pc, r0
 	.align 2, 0
 _080A2D5C: .4byte 0xFFFF0000
-_080A2D60: .4byte 0x080A2D64
-_080A2D64: @ jump table
+_080A2D60: .4byte .LPlayCryInternal_JumpTable
+.LPlayCryInternal_JumpTable: @ jump table
 	.4byte .LPlayCryInternal_Case0 @ case 0
 	.4byte .LPlayCryInternal_Case1 @ case 1
 	.4byte .LPlayCryInternal_Case2 @ case 2

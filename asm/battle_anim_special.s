@@ -1133,8 +1133,8 @@ ItemIdToBallId: @ 0x08170B68
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08170B80: .4byte 0x08170B84
-_08170B84: @ jump table
+_08170B80: .4byte .LItemIdToBallId_JumpTable
+.LItemIdToBallId_JumpTable: @ jump table
 	.4byte .LItemIdToBallId_Case0 @ case 0
 	.4byte .LItemIdToBallId_Case1 @ case 1
 	.4byte .LItemIdToBallId_Case2 @ case 2
@@ -2097,8 +2097,8 @@ _08171314:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08171320: .4byte 0x08171324
-_08171324: @ jump table
+_08171320: .4byte .LSpriteCB_Ball_Wobble_Step_JumpTable
+.LSpriteCB_Ball_Wobble_Step_JumpTable: @ jump table
 	.4byte .LSpriteCB_Ball_Wobble_Step_Case0 @ case 0
 	.4byte .LSpriteCB_Ball_Wobble_Step_Case1 @ case 1
 	.4byte .LSpriteCB_Ball_Wobble_Step_Case2 @ case 2

@@ -123,8 +123,8 @@ _081A8CD4:
 _081A8CE0: .4byte 0x03005AF0
 _081A8CE4: .4byte 0x00000CA9
 _081A8CE8: .4byte 0x02037282
-_081A8CEC: .4byte 0x081A8CF0
-_081A8CF0: @ jump table
+_081A8CEC: .4byte .LGetBattlePyramidData_JumpTable
+.LGetBattlePyramidData_JumpTable: @ jump table
 	.4byte .LGetBattlePyramidData_Case0 @ case 0
 	.4byte .LGetBattlePyramidData_Case1 @ case 1
 	.4byte .LGetBattlePyramidData_Case2 @ case 2
@@ -822,8 +822,8 @@ _081A9260: .4byte 0x0203B954
 _081A9264: .4byte 0x085DF710
 _081A9268: .4byte 0x02036FF0
 _081A926C: .4byte 0x03005B50
-_081A9270: .4byte 0x081A9274
-_081A9274: @ jump table
+_081A9270: .4byte .LShowPostBattleHintText_JumpTable
+.LShowPostBattleHintText_JumpTable: @ jump table
 	.4byte .LShowPostBattleHintText_Case0 @ case 0
 	.4byte .LShowPostBattleHintText_Case1 @ case 1
 	.4byte .LShowPostBattleHintText_Case2 @ case 2
@@ -2582,8 +2582,8 @@ _081A9FD4:
 	mov pc, r0
 	.align 2, 0
 _081A9FE4: .4byte 0x085DEE88
-_081A9FE8: .4byte 0x081A9FEC
-_081A9FEC: @ jump table
+_081A9FE8: .4byte .LLoadBattlePyramidEventObjectTemplates_JumpTable
+.LLoadBattlePyramidEventObjectTemplates_JumpTable: @ jump table
 	.4byte .LLoadBattlePyramidEventObjectTemplates_Case0 @ case 0
 	.4byte .LLoadBattlePyramidEventObjectTemplates_Case1 @ case 1
 	.4byte .LLoadBattlePyramidEventObjectTemplates_Case2 @ case 2

@@ -1068,8 +1068,8 @@ _0809D93C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0809D968: .4byte 0x0809D96C
-_0809D96C: @ jump table
+_0809D968: .4byte .LFortreeBridgePerStepCallback_JumpTable
+.LFortreeBridgePerStepCallback_JumpTable: @ jump table
 	.4byte .LFortreeBridgePerStepCallback_Case0 @ case 0
 	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 1
 	.4byte .LFortreeBridgePerStepCallback_Case1_2_3_5_6_7 @ case 2

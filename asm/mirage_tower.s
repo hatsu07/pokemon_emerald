@@ -763,8 +763,8 @@ _081BE8AC:
 	mov pc, r0
 	.align 2, 0
 _081BE8B8: .4byte 0x03005B60
-_081BE8BC: .4byte 0x081BE8C0
-_081BE8C0: @ jump table
+_081BE8BC: .4byte .LInitMirageTowerShake_JumpTable
+.LInitMirageTowerShake_JumpTable: @ jump table
 	.4byte .LInitMirageTowerShake_Case0 @ case 0
 	.4byte .LInitMirageTowerShake_Case1 @ case 1
 	.4byte .LInitMirageTowerShake_Case2 @ case 2
@@ -926,8 +926,8 @@ _081BEA18:
 	mov pc, r0
 	.align 2, 0
 _081BEA24: .4byte 0x03005B60
-_081BEA28: .4byte 0x081BEA2C
-_081BEA2C: @ jump table
+_081BEA28: .4byte .LDoMirageTowerDisintegration_JumpTable
+.LDoMirageTowerDisintegration_JumpTable: @ jump table
 	.4byte .LDoMirageTowerDisintegration_Case0 @ case 0
 	.4byte .LDoMirageTowerDisintegration_Case1 @ case 1
 	.4byte .LDoMirageTowerDisintegration_Case2 @ case 2
@@ -1269,8 +1269,8 @@ _081BECE8:
 	mov pc, r0
 	.align 2, 0
 _081BECF4: .4byte 0x03005B60
-_081BECF8: .4byte 0x081BECFC
-_081BECFC: @ jump table
+_081BECF8: .4byte .LDoFossilFallAndSink_JumpTable
+.LDoFossilFallAndSink_JumpTable: @ jump table
 	.4byte .LDoFossilFallAndSink_Case0 @ case 0
 	.4byte .LDoFossilFallAndSink_Case1 @ case 1
 	.4byte .LDoFossilFallAndSink_Case2 @ case 2

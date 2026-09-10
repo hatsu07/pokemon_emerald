@@ -1721,8 +1721,8 @@ GivePokeblockToContestLady: @ 0x0818E360
 _0818E388: .4byte 0x0203CA38
 _0818E38C: .4byte 0x03005AEC
 _0818E390: .4byte 0x00003B58
-_0818E394: .4byte 0x0818E398
-_0818E398: @ jump table
+_0818E394: .4byte .LGivePokeblockToContestLady_JumpTable
+.LGivePokeblockToContestLady_JumpTable: @ jump table
 	.4byte .LGivePokeblockToContestLady_Case0 @ case 0
 	.4byte .LGivePokeblockToContestLady_Case1 @ case 1
 	.4byte .LGivePokeblockToContestLady_Case2 @ case 2

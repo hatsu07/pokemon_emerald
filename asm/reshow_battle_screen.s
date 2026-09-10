@@ -59,8 +59,8 @@ _080A8C14:
 	mov pc, r0
 	.align 2, 0
 _080A8C20: .4byte 0x02024118
-_080A8C24: .4byte 0x080A8C28
-_080A8C28: @ jump table
+_080A8C24: .4byte .LCB2_ReshowBattleScreenAfterMenu_JumpTable
+.LCB2_ReshowBattleScreenAfterMenu_JumpTable: @ jump table
 	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case0 @ case 0
 	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case1 @ case 1
 	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case2 @ case 2
