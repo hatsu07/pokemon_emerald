@@ -3636,7 +3636,7 @@ _080EE760:
 	.align 2, 0
 _080EE768: .4byte 0x02036FB8
 _080EE76C: .4byte 0x08568B8A
-_080EE770: .4byte 0x08568B7C
+_080EE770: .4byte sGoldSymbolFlags
 _080EE774: .4byte 0x03005AF0
 _080EE778: .4byte 0x00000EB8
 _080EE77C: .4byte gGameLanguage

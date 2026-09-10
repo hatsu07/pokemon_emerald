@@ -1,18 +1,18 @@
-	.globl sRleBlock_0858E6A8
+	.globl sPictureFrameTilemap_Smart
 	@ confirmed GBA RLE stream: compressed=0x509, decompressed=0x800
-sRleBlock_0858E6A8:
+sPictureFrameTilemap_Smart:
 	@ ANALYSIS: RAW_RANGE offset=0x58E6A8, size=0x50C
 	@ Contest picture-frame smart_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/smart_map.bin.rl"
-	.globl sRleBlock_0858EBB4
+	.globl sPictureFrameTilemap_Tough
 	@ confirmed GBA RLE stream: compressed=0x509, decompressed=0x800
-sRleBlock_0858EBB4:
+sPictureFrameTilemap_Tough:
 	@ ANALYSIS: RAW_RANGE offset=0x58EBB4, size=0x50C
 	@ Contest picture-frame tough_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/tough_map.bin.rl"
-	.globl sRleBlock_0858F0C0
+	.globl sPictureFrameTilemap_HallLobby
 	@ confirmed GBA RLE stream: compressed=0x50F, decompressed=0x800
-sRleBlock_0858F0C0:
+sPictureFrameTilemap_HallLobby:
 	@ ANALYSIS: RAW_RANGE offset=0x58F0C0, size=0x510
 	@ Contest picture-frame lobby_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/lobby_map.bin.rl"
@@ -150,9 +150,9 @@ sRleBlock_0858F0C0:
 	@ ANALYSIS: RAW_RANGE offset=0x58F7D8, size=0x1C
 	.byte 0x07, 0x00, 0x08, 0x00, 0x27, 0x00, 0x4B, 0x00, 0x50, 0x00, 0x91, 0x00, 0x97, 0x00, 0xA1, 0x00
 	.byte 0xAA, 0x00, 0xB6, 0x00, 0xBE, 0x00, 0xCC, 0x00, 0xFF, 0xFF, 0x00, 0x00
-	.globl sPointerTable_0858F7F4
+	.globl sDefaultTraderNames
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_0858F7F4:
+sDefaultTraderNames:
 	@ ANALYSIS: SOURCE_RANGE offset=0x58F7F4, size=0x10
 	@ semanticized-mass: resolved embedded ROM pointers
 	.4byte gTrainerNameJP_Hiromi @ ROM pointer 0x085CA88C

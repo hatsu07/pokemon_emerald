@@ -86,7 +86,7 @@ _08133A46:
 _08133A80: .4byte 0x03005AEC
 _08133A84: .4byte 0x00002E28
 _08133A88: .4byte 0x00002E59
-_08133A8C: .4byte 0x0858F7F4
+_08133A8C: .4byte sDefaultTraderNames
 _08133A90: .4byte 0x0858F804
 	thumb_func_end TraderSetup
 

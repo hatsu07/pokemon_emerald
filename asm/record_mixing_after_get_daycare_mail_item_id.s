@@ -2566,7 +2566,7 @@ Task_HandleDrawingSoundCheckMenuText: @ 0x080E85F4
 _080E8674: .4byte 0x03005B60
 _080E8678: .4byte 0x0000015D
 _080E867C: .4byte 0x08568730
-_080E8680: .4byte 0x085682F8
+_080E8680: .4byte gBGMNames
 _080E8684: .4byte Task_ProcessSoundCheckMenuInputAndRedraw
 	thumb_func_end Task_HandleDrawingSoundCheckMenuText
 

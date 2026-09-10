@@ -890,7 +890,7 @@ _08130538:
 	b _08130564
 	.align 2, 0
 _08130544: .4byte gContestPaintingData_0858B098
-_08130548: .4byte 0x0858E6A8
+_08130548: .4byte sPictureFrameTilemap_Smart
 _0813054C: .4byte 0x03005ED0
 _08130550:
 	ldr r0, _081305E0
@@ -971,7 +971,7 @@ _081305C8:
 	b _081306CE
 	.align 2, 0
 _081305E0: .4byte gContestPaintingData_0858C050
-_081305E4: .4byte 0x0858EBB4
+_081305E4: .4byte sPictureFrameTilemap_Tough
 _081305E8: .4byte 0x03005ED0
 _081305EC: .4byte 0x06006000
 _081305F0: .4byte 0x00001015
@@ -988,7 +988,7 @@ _081305FC:
 	b _081306A8
 	.align 2, 0
 _08130610: .4byte gContestPaintingData_0858D180
-_08130614: .4byte 0x0858F0C0
+_08130614: .4byte sPictureFrameTilemap_HallLobby
 _08130618:
 	ldr r0, _08130638
 	ldr r0, [r0]
@@ -1055,7 +1055,7 @@ _081306A8:
 	b _081306CE
 	.align 2, 0
 _081306B0: .4byte gContestPaintingData_0858B098
-_081306B4: .4byte 0x0858E6A8
+_081306B4: .4byte sPictureFrameTilemap_Smart
 _081306B8: .4byte 0x06006000
 _081306BC:
 	ldr r0, _081306D4
@@ -1071,7 +1071,7 @@ _081306CE:
 	bx r0
 	.align 2, 0
 _081306D4: .4byte gContestPaintingData_0858C050
-_081306D8: .4byte 0x0858EBB4
+_081306D8: .4byte sPictureFrameTilemap_Tough
 _081306DC: .4byte 0x06006000
 	thumb_func_end LoadContestPaintingFrame
 

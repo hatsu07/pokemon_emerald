@@ -3482,7 +3482,7 @@ ObjectCB_CameraObject: @ 0x0808E6E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E70C: .4byte 0x0846FA40
+_0808E70C: .4byte sCameraObjectFuncs
 	thumb_func_end ObjectCB_CameraObject
 
 	thumb_func_start CameraObject_0

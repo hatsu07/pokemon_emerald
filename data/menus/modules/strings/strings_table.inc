@@ -15,7 +15,8 @@
 	.4byte JumpInPlaceHiddenTrainer
 	.4byte WaitRevealHiddenTrainer
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_0852B418:
+.globl sTrainerSeeFuncList2
+sTrainerSeeFuncList2:
 	@ ANALYSIS: SOURCE_RANGE offset=0x52B418, size=0x48
 	@ semantic recovery: rodata; byte-verified against linked ROM
 

@@ -1262,7 +1262,7 @@ _080B3C52:
 	b _080B3CC6
 	.align 2, 0
 _080B3CB4: .4byte 0x03005B60
-_080B3CB8: .4byte 0x0852B418
+_080B3CB8: .4byte sTrainerSeeFuncList2
 _080B3CBC:
 	ldr r2, [sp]
 	ldrb r1, [r2]

@@ -1730,7 +1730,7 @@ _081A695A:
 	adds r0, r2, #0
 	b _081A6986
 	.align 2, 0
-_081A6968: .4byte 0x085DD93C
+_081A6968: .4byte sMoveStyles
 _081A696C:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
