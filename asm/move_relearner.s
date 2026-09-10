@@ -582,7 +582,7 @@ _08160A5C: .4byte 0x0203B900
 	b _08160DB4
 	.align 2, 0
 _08160A84: .4byte 0x02021C54
-_08160A88: .4byte 0x082EACC4
+_08160A88: .4byte gMoveNames
 _08160A8C: .4byte gText_StopLearningMove2_Copy_Moves
 _08160A90: .4byte 0x0203B900
 .LDoMoveRelearnerMain_Case25:
@@ -896,7 +896,7 @@ _08160CA0:
 	.align 2, 0
 _08160D20: .4byte 0x02024190
 _08160D24: .4byte 0x02021C68
-_08160D28: .4byte 0x082EACC4
+_08160D28: .4byte gMoveNames
 _08160D2C: .4byte 0x02021C54
 _08160D30: .4byte gMoveRelearnerData_085ADA42
 _08160D34: .4byte 0x02037280
@@ -1158,7 +1158,7 @@ _08160F5C:
 	bx r0
 	.align 2, 0
 _08160F64: .4byte 0x02021C54
-_08160F68: .4byte 0x082EACC4
+_08160F68: .4byte gMoveNames
 _08160F6C: .4byte 0x02021C7C
 _08160F70: .4byte gText_MoveRelearnerTeachMoveConfirm
 	thumb_func_end MoveRelearner_HandleInput
@@ -1546,7 +1546,7 @@ _081611FE:
 	.align 2, 0
 _08161268: .4byte 0x0203B900
 _0816126C: .4byte 0x02024190
-_08161270: .4byte 0x082EACC4
+_08161270: .4byte gMoveNames
 _08161274: .4byte 0x02021C40
 _08161278: .4byte sInfoText_ChoiceBack
 _0816127C: .4byte 0x00000111

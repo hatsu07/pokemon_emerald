@@ -307,6 +307,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC: @ 0x081F01D5
 	waitstate
 	releaseall
 	end
+.globl LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC
 LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC: @ 0x081F01EE
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.

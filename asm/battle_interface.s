@@ -328,7 +328,7 @@ CreateBattlerHealthboxSprites: @ 0x08071EEC
 	strh r0, [r2, #4]
 	b _08071FCA
 	.align 2, 0
-_08071F74: .4byte 0x082FCB38
+_08071F74: .4byte sHealthboxPlayerSpriteTemplates
 _08071F78: .4byte 0x020205AC
 _08071F7C: .4byte 0x000003FF
 _08071F80: .4byte 0xFFFFFC00
@@ -384,7 +384,7 @@ _08071FCA:
 	str r1, [r0]
 	b _08072128
 	.align 2, 0
-_08071FEC: .4byte 0x082FCB68
+_08071FEC: .4byte sHealthboxOpponentSpriteTemplates
 _08071FF0: .4byte 0x020205AC
 _08071FF4: .4byte 0x000003FF
 _08071FF8: .4byte 0xFFFFFC00
@@ -458,7 +458,7 @@ _08072000:
 	movs r0, #1
 	b _08072126
 	.align 2, 0
-_08072090: .4byte 0x082FCB38
+_08072090: .4byte sHealthboxPlayerSpriteTemplates
 _08072094: .4byte 0x020205AC
 _08072098: .4byte 0x000003FF
 _0807209C: .4byte 0xFFFFFC00
@@ -622,14 +622,14 @@ _08072128:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080721EC: .4byte 0x082FCB68
+_080721EC: .4byte sHealthboxOpponentSpriteTemplates
 _080721F0: .4byte 0x020205AC
 _080721F4: .4byte 0x000003FF
 _080721F8: .4byte 0xFFFFFC00
 _080721FC: .4byte 0x08072335
 _08072200: .4byte 0x02023D1A
-_08072204: .4byte 0x082FCBB8
-_08072208: .4byte 0x082FCC84
+_08072204: .4byte sHealthbarSpriteTemplates
+_08072208: .4byte sHealthBar_SubspriteTables
 _0807220C: .4byte 0x06010000
 _08072210: .4byte 0x04000010
 	thumb_func_end CreateBattlerHealthboxSprites
@@ -704,7 +704,7 @@ CreateSafariPlayerHealthboxSprites: @ 0x08072214
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080722A0: .4byte 0x082FCB98
+_080722A0: .4byte sHealthboxSafariSpriteTemplate
 _080722A4: .4byte 0x020205AC
 _080722A8: .4byte 0x000003FF
 _080722AC: .4byte 0xFFFFFC00
@@ -2382,13 +2382,13 @@ _08072F68:
 	b _08073002
 	.align 2, 0
 _08072FDC: .4byte 0x0000FF9C
-_08072FE0: .4byte 0x082FCD2C
-_08072FE4: .4byte 0x082FCD44
-_08072FE8: .4byte 0x082FCD34
-_08072FEC: .4byte 0x082FCD3C
-_08072FF0: .4byte 0x082FCD5C
+_08072FE0: .4byte sStatusSummaryBarSpriteSheet
+_08072FE4: .4byte sStatusSummaryBallsSpriteSheet
+_08072FE8: .4byte sStatusSummaryBarSpritePal
+_08072FEC: .4byte sStatusSummaryBallsSpritePal
+_08072FF0: .4byte sStatusSummaryBarSpriteTemplates
 _08072FF4: .4byte 0x020205AC
-_08072FF8: .4byte 0x082FCCBC
+_08072FF8: .4byte sStatusSummaryBar_SubspriteTable_Enter
 _08072FFC:
 	ldrh r0, [r7, #0x20]
 	adds r0, #0x60
@@ -2484,7 +2484,7 @@ _0807306A:
 	b _08073106
 	.align 2, 0
 _080730B0: .4byte 0x020205AC
-_080730B4: .4byte 0x082FCD8C
+_080730B4: .4byte sStatusSummaryBallsSpriteTemplates
 _080730B8: .4byte 0xFFFC0000
 _080730BC: .4byte 0x020205C8
 _080730C0: .4byte 0x08073AC5
@@ -3267,7 +3267,7 @@ _0807367E:
 _080736C4: .4byte 0x08073A55
 _080736C8: .4byte 0x020205AC
 _080736CC: .4byte 0x0807398D
-_080736D0: .4byte 0x082FCCC4
+_080736D0: .4byte sStatusSummaryBar_SubspriteTable_Exit
 _080736D4: .4byte 0x03005B60
 _080736D8: .4byte 0x08073705
 _080736DC:

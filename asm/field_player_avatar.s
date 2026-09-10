@@ -1312,7 +1312,7 @@ _0808AC54:
 	strb r0, [r6]
 	b _0808AC82
 	.align 2, 0
-_0808AC70: .4byte 0x0846F8BC
+_0808AC70: .4byte sAcroBikeTrickMetatiles
 _0808AC74: .4byte gFieldPlayerAvatarData_0846F8D0
 _0808AC78:
 	adds r0, r4, #1

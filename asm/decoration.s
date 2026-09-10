@@ -149,7 +149,7 @@ AddDecorationActionsWindow: @ 0x08126A28
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126A7C: .4byte 0x08581A2C
+_08126A7C: .4byte sDecorationMainMenuActions
 _08126A80: .4byte 0x02039E1C
 	thumb_func_end AddDecorationActionsWindow
 
@@ -284,7 +284,7 @@ HandleDecorationActionsMenuInput: @ 0x08126B48
 	b _08126BC8
 	.align 2, 0
 _08126B94: .4byte 0x02037C74
-_08126B98: .4byte 0x08581A2C
+_08126B98: .4byte sDecorationMainMenuActions
 _08126B9C: .4byte 0x02039E1C
 _08126BA0:
 	bl Menu_GetCursorPos
@@ -340,7 +340,7 @@ PrintCurMainMenuDescription: @ 0x08126BD0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126C08: .4byte 0x08581A4C
+_08126C08: .4byte sSecretBasePCMenuItemDescriptions
 _08126C0C: .4byte 0x02039E1C
 	thumb_func_end PrintCurMainMenuDescription
 
@@ -828,7 +828,7 @@ PrintDecorationCategoryMenuItem: @ 0x08126F20
 	.align 2, 0
 _08126FF4: .4byte 0x02021C68
 _08126FF8: .4byte 0x02021C7C
-_08126FFC: .4byte 0x08581A0C
+_08126FFC: .4byte sDecorationCategoryNames
 _08127000: .4byte 0x02021C40
 _08127004: .4byte 0x02021C54
 _08127008: .4byte 0x0203B90C
@@ -1099,7 +1099,7 @@ CopyDecorationCategoryName: @ 0x08127208
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812721C: .4byte 0x08581A0C
+_0812721C: .4byte sDecorationCategoryNames
 	thumb_func_end CopyDecorationCategoryName
 
 	thumb_func_start ExitTraderDecorationMenu
@@ -1650,7 +1650,7 @@ _08127650:
 	bl _call_via_r1
 	b _081276AC
 	.align 2, 0
-_0812766C: .4byte 0x08581A5C
+_0812766C: .4byte sSecretBasePC_SelectedDecorationActions
 _08127670:
 	movs r0, #5
 	bl PlaySE
@@ -1684,7 +1684,7 @@ _081276AC:
 	.align 2, 0
 _081276B8: .4byte 0x02039E3E
 _081276BC: .4byte 0x02039E58
-_081276C0: .4byte 0x08581A5C
+_081276C0: .4byte sSecretBasePC_SelectedDecorationActions
 	thumb_func_end HandleDecorationItemsMenuInput
 
 	thumb_func_start ShowDecorationCategorySummaryWindow

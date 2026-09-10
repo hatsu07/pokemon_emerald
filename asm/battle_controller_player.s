@@ -4757,7 +4757,7 @@ _08059720: .4byte 0x02023D08
 _08059724: .4byte 0x02022D0C
 _08059728: .4byte 0x03005AD8
 _0805972C: .4byte 0x02022AE0
-_08059730: .4byte 0x082EACC4
+_08059730: .4byte gMoveNames
 	thumb_func_end MoveSelectionDisplayMoveNames
 
 	thumb_func_start MoveSelectionDisplayPPString
@@ -4879,7 +4879,7 @@ _08059828: .4byte 0x02022D0C
 _0805982C: .4byte 0x02022AE0
 _08059830: .4byte gBattleMoves
 _08059834: .4byte 0x02024154
-_08059838: .4byte 0x082EBC88
+_08059838: .4byte gTypeNames
 	thumb_func_end ActionSelectionCreateCursorAt
 
 	thumb_func_start MoveSelectionCreateCursorAt

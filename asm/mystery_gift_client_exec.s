@@ -26,5 +26,5 @@ mevent_client_exec: @ 0x0801D6A4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801D6CC: .4byte 0x082C4B34
+_0801D6CC: .4byte sMEventClientMainSeqFuncs
 	thumb_func_end mevent_client_exec

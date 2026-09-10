@@ -26,6 +26,7 @@ sCombinedMoves: @ 0x082EE2C4
 	.2byte \value
 .endm
 
+.globl sSpeciesToHoennPokedexNum
 sSpeciesToHoennPokedexNum: @ 0x082EE2D4
 	pokedex_species_value sSpeciesToHoennPokedexNum, SPECIES_BULBASAUR             , 0x00CB
 	pokedex_species_value sSpeciesToHoennPokedexNum, SPECIES_IVYSAUR               , 0x00CC
@@ -442,6 +443,7 @@ sSpeciesToHoennPokedexNum: @ 0x082EE2D4
 	.error "sSpeciesToHoennPokedexNum size mismatch"
 	.endif
 
+.globl sSpeciesToNationalPokedexNum
 sSpeciesToNationalPokedexNum: @ 0x082EE60A
 	pokedex_species_value sSpeciesToNationalPokedexNum, SPECIES_BULBASAUR             , 0x0001
 	pokedex_species_value sSpeciesToNationalPokedexNum, SPECIES_IVYSAUR               , 0x0002
@@ -858,6 +860,7 @@ sSpeciesToNationalPokedexNum: @ 0x082EE60A
 	.error "sSpeciesToNationalPokedexNum size mismatch"
 	.endif
 
+.globl sHoennToNationalOrder
 sHoennToNationalOrder: @ 0x082EE940
 	pokedex_order_value sHoennToNationalOrder,   1, 0x00FC
 	pokedex_order_value sHoennToNationalOrder,   2, 0x00FD

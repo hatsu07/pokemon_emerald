@@ -5,6 +5,7 @@
 
 @ Daycare menu text address aliases.
 @ Used only when no unique exported definition is available in the JP source split.
+.globl sDaycareLevelMenuWindowTemplate
 sDaycareLevelMenuWindowTemplate: @ 0x082FC04C
 	@ JP layout differs from upstream: left=12, width=17.
 	window_template 0, 12, 1, 17, 6, 15, 8
@@ -14,6 +15,7 @@ sLevelMenuItems: @ 0x082FC054
 	rodata_list_menu_item gText_ExpandedPlaceholder_Empty, 1 @ gText_ExpandedPlaceholder_Empty
 	rodata_list_menu_item gText_Exit, 5 @ gText_Exit / DAYCARE_LEVEL_MENU_EXIT
 
+.globl sDaycareListMenuLevelTemplate
 sDaycareListMenuLevelTemplate: @ 0x082FC06C
 	@ items, cursor callback, item printer, counts, coordinates and packed style fields.
 	rodata_list_menu_template sLevelMenuItems, ListMenuDefaultCursorMoveFunc, DaycarePrintMonInfo, 3, 3, 0, 2, 12, 1, 0, 2, 1, 3, 1, 0, 0, FONT_NORMAL, 0

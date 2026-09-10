@@ -4155,7 +4155,7 @@ _080DCC20: .4byte 0x02021C40
 _080DCC24: .4byte 0x02039AA2
 _080DCC28: .4byte 0x02021C54
 _080DCC2C: .4byte 0x02039BD4
-_080DCC30: .4byte 0x082EACC4
+_080DCC30: .4byte gMoveNames
 _080DCC34: .4byte gContestMoves
 _080DCC38: .4byte 0x02021C68
 _080DCC3C: .4byte gText_Contest_AppealMood_MojiMoji

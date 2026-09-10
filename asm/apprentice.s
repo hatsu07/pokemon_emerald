@@ -1671,7 +1671,7 @@ _081A04E4: .4byte gSpeciesNames
 	b _081A0556
 	.align 2, 0
 _081A050C: .4byte 0x03006030
-_081A0510: .4byte 0x082EACC4
+_081A0510: .4byte gMoveNames
 .LCreateMenuWithAnswers_Case4:
 	movs r0, #0x12
 	mov sl, r0
@@ -3082,7 +3082,7 @@ _081A0FA4: .4byte gSpeciesNames
 	b _081A107C
 	.align 2, 0
 _081A0FB8: .4byte 0x03006030
-_081A0FBC: .4byte 0x082EACC4
+_081A0FBC: .4byte gMoveNames
 .LApprenticeBufferString_Case4:
 	ldr r0, _081A0FD0
 	ldr r0, [r0]
@@ -3093,7 +3093,7 @@ _081A0FBC: .4byte 0x082EACC4
 	b _081A107C
 	.align 2, 0
 _081A0FD0: .4byte 0x03006030
-_081A0FD4: .4byte 0x082EACC4
+_081A0FD4: .4byte gMoveNames
 .LApprenticeBufferString_Case5:
 	ldr r0, _081A0FF8
 	ldr r1, [r0]

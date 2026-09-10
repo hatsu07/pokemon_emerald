@@ -870,7 +870,7 @@ _0809BE4C:
 	ldr r0, _0809BE60
 	b _0809C0BC
 	.align 2, 0
-_0809BE60: .4byte 0x081E27F7
+_0809BE60: .4byte EventScript_ClosedSootopolisDoor
 _0809BE64:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsUnknownClosedDoor

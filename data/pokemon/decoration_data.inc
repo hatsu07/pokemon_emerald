@@ -1,3 +1,4 @@
+.globl sDecorationCategoryNames
 sDecorationCategoryNames: @ 0x08581A0C
 	.4byte gText_Desk
 	.4byte gText_Chair
@@ -7,6 +8,7 @@ sDecorationCategoryNames: @ 0x08581A0C
 	.4byte gText_Poster
 	.4byte gText_Doll
 	.4byte gText_Cushion
+.globl sDecorationMainMenuActions
 sDecorationMainMenuActions: @ 0x08581A2C
 	.4byte gText_Decorate
 	.4byte DecorationMenuAction_Decorate
@@ -16,11 +18,13 @@ sDecorationMainMenuActions: @ 0x08581A2C
 	.4byte DecorationMenuAction_Toss
 	.4byte sInfoText_ChoiceBack
 	.4byte DecorationMenuAction_Cancel
+.globl sSecretBasePCMenuItemDescriptions
 sSecretBasePCMenuItemDescriptions: @ 0x08581A4C
 	.4byte gText_PutOutSelectedDecorItem
 	.4byte gText_StoreChosenDecorInPC
 	.4byte gText_ThrowAwayUnwantedDecors
 	.4byte gText_GoBackPrevMenu
+.globl sSecretBasePC_SelectedDecorationActions
 sSecretBasePC_SelectedDecorationActions: @ 0x08581A5C
 	.4byte DecorationItemsMenuAction_AttemptPlace
 	.4byte DecorationItemsMenuAction_Cancel

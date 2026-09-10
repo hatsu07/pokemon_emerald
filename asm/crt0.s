@@ -16,6 +16,7 @@ _start: @ 0x08000000
 
 @ 0x08000004 - 0x0800009F
 @ Nintendo logo data checked by the GBA BIOS.
+.globl gNintendoLogo
 gNintendoLogo:
 	.incbin "graphics/gba_nintendo_logo.bin"
 
@@ -25,6 +26,7 @@ gRomHeaderGameTitle:
 
 @ 0x080000AC - 4-byte game code.
 @ BPEJ = Japanese Pokémon Emerald.
+.globl gRomHeaderGameCode
 gRomHeaderGameCode:
 	.ascii "BPEJ"
 
@@ -50,6 +52,7 @@ gRomHeaderReserved1:
 	.space 7, 0
 
 @ 0x080000BC - Software revision.
+.globl gRomHeaderSoftwareVersion
 gRomHeaderSoftwareVersion:
 	.byte 0
 

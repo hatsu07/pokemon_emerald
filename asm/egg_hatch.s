@@ -622,7 +622,7 @@ _080712AC: .4byte 0x03000DE0
 _080712B0: .4byte 0x02037280
 _080712B4: .4byte 0x08071135
 _080712B8: .4byte 0x02037282
-_080712BC: .4byte 0x082FCA5C
+_080712BC: .4byte sBgTemplates_EggHatch
 .LCB2_EggHatch_0_Case1:
 	ldr r0, _080712D0
 	bl InitWindows
@@ -632,7 +632,7 @@ _080712BC: .4byte 0x082FCA5C
 	strb r0, [r1, #8]
 	b _080713AA
 	.align 2, 0
-_080712D0: .4byte 0x082FCA64
+_080712D0: .4byte sWinTemplates_EggHatch
 _080712D4: .4byte 0x03000DE0
 .LCB2_EggHatch_0_Case2:
 	movs r1, #0x8c
@@ -664,9 +664,9 @@ _08071304: .4byte gBattleInterface_Textbox_Pal
 	bl LoadSpritePalette
 	b _080713AA
 	.align 2, 0
-_0807131C: .4byte 0x082FC9DC
-_08071320: .4byte 0x082FC9E4
-_08071324: .4byte 0x082FC9EC
+_0807131C: .4byte sEggHatch_Sheet
+_08071320: .4byte sEggShards_Sheet
+_08071324: .4byte sEgg_SpritePalette
 .LCB2_EggHatch_0_Case4:
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
@@ -899,7 +899,7 @@ _080714C4: @ jump table
 	bl CreateTask
 	b _08071816
 	.align 2, 0
-_08071538: .4byte 0x082FC9F4
+_08071538: .4byte sSpriteTemplate_Egg
 _0807153C: .4byte 0x03000DE0
 _08071540: .4byte 0x08071441
 .LCB2_EggHatch_1_Case1:
@@ -1129,7 +1129,7 @@ _080716FE:
 	ldr r1, [r5]
 	b _080717D8
 	.align 2, 0
-_08071728: .4byte 0x082FCA74
+_08071728: .4byte sYesNoWinTemplate
 .LCB2_EggHatch_1_Case10:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -1765,7 +1765,7 @@ CreateEggShardSprite: @ 0x08071BA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08071C1C: .4byte 0x082FCA44
+_08071C1C: .4byte sSpriteTemplate_EggShard
 _08071C20: .4byte 0x020205AC
 	thumb_func_end CreateEggShardSprite
 

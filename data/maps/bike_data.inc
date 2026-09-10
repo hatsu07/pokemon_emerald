@@ -32,6 +32,7 @@ sAcroBikeTricksList:
 	jp_acro_bike_trick JP_ACRO_DIR_NORTH
 	jp_acro_bike_trick JP_ACRO_DIR_WEST
 	jp_acro_bike_trick JP_ACRO_DIR_EAST
+.globl sQuizLadyEasyChatScreens
 sQuizLadyEasyChatScreens:
 	@ Resolved pointer table; original ROM range 0x573114..0x573133.
 	.4byte ABILITY_LEVITATE

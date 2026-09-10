@@ -1824,7 +1824,7 @@ _081D20B8:
 	b _081D210C
 	.align 2, 0
 _081D20F4: .4byte gBattleMoves
-_081D20F8: .4byte 0x082EBC88
+_081D20F8: .4byte gTypeNames
 _081D20FC: .4byte gText_ThreeDashes
 _081D2100:
 	ldrb r1, [r5, #1]

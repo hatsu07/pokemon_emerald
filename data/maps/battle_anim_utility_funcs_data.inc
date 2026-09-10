@@ -14,6 +14,7 @@ gBattleAnimBgCntGet:
 	.byte 0x08, 0x0A, 0x0C, 0x0E
 	@ original alignment before sBattleIntroSlideFuncs
 	.byte 0x00, 0x00
+.globl sBattleIntroSlideFuncs
 sBattleIntroSlideFuncs:
 	.4byte BattleIntroSlide1
 	.4byte BattleIntroSlide1
@@ -25,15 +26,18 @@ sBattleIntroSlideFuncs:
 	.4byte BattleIntroSlide1
 	.4byte BattleIntroSlide3
 	.4byte BattleIntroSlide3
+.globl sMachBikeTransitions
 sMachBikeTransitions:
 	.4byte MachBikeTransition_FaceDirection
 	.4byte MachBikeTransition_TurnDirection
 	.4byte MachBikeTransition_TrySpeedUp
 	.4byte MachBikeTransition_TrySlowDown
+.globl sMachBikeSpeedCallbacks
 sMachBikeSpeedCallbacks:
 	.4byte PlayerGoSpeed1
 	.4byte PlayerGoSpeed2
 	.4byte PlayerGoSpeed4
+.globl sAcroBikeTransitions
 sAcroBikeTransitions:
 	.4byte AcroBikeTransition_TurnJump
 	.4byte AcroBikeTransition_TurnDirection
@@ -48,6 +52,7 @@ sAcroBikeTransitions:
 	.4byte AcroBikeTransition_WheelieMoving
 	.4byte AcroBikeTransition_WheelieRisingMoving
 	.4byte AcroBikeTransition_WheelieLoweringMoving
+.globl sAcroBikeInputHandlers
 sAcroBikeInputHandlers:
 	.4byte AcroBikeHandleInputNormal
 	.4byte AcroBikeHandleInputTurning

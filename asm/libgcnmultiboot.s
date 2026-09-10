@@ -156,7 +156,7 @@ _0828D3FE:
 	.align 2, 0
 _0828D400: .4byte 0x0000A1C1
 _0828D404: .4byte 0x6177614B
-_0828D408: .4byte 0x08000004
+_0828D408: .4byte gNintendoLogo
 	thumb_func_end sGameCubeMultiBoot_Main
 
 	thumb_func_start GameCubeMultiBoot_ExecuteProgram

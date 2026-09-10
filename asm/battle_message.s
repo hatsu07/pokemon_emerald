@@ -564,7 +564,7 @@ _0814E5EA:
 	b _0814E788
 	.align 2, 0
 _0814E5F4: .4byte 0x02022C1C
-_0814E5F8: .4byte 0x082EACC4
+_0814E5F8: .4byte gMoveNames
 _0814E5FC: .4byte sText_AttackerUsedX
 .LBufferStringBattle_Case5:
 	ldr r4, _0814E640
@@ -1681,7 +1681,7 @@ _0814EFA2:
 	adds r4, r0, r1
 	b _0814F5DC
 	.align 2, 0
-_0814EFAC: .4byte 0x082EACC4
+_0814EFAC: .4byte gMoveNames
 .LBattleStringExpandPlaceholders_Case22:
 	ldr r0, _0814EFE4
 	ldr r1, [r0]
@@ -2663,7 +2663,7 @@ _0814F722:
 	adds r1, r1, r0
 	b _0814F8D6
 	.align 2, 0
-_0814F74C: .4byte 0x082EACC4
+_0814F74C: .4byte gMoveNames
 .LExpandBattleTextBuffPlaceholders_Case3:
 	adds r0, r5, r7
 	ldrb r0, [r0, #1]
@@ -2672,7 +2672,7 @@ _0814F74C: .4byte 0x082EACC4
 	ldr r0, _0814F75C
 	b _0814F860
 	.align 2, 0
-_0814F75C: .4byte 0x082EBC88
+_0814F75C: .4byte gTypeNames
 .LExpandBattleTextBuffPlaceholders_Case4:
 	ldrb r0, [r4, #1]
 	bl GetBattlerSide

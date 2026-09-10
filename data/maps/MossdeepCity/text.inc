@@ -1231,6 +1231,7 @@ SootopolisCity_EventScript_CitySign: @ 0x081E27EE
 	loadword 0x00, SootopolisCity_Text_CitySign
 	callstd 0x03
 	end
+.globl EventScript_ClosedSootopolisDoor
 EventScript_ClosedSootopolisDoor: @ 0x081E27F7
 	loadword 0x00, SkyPillar_Outside_Text_DoorIsClosed_Copy_SootopolisCity
 	callstd 0x03

@@ -43,15 +43,19 @@ sSpriteAnim_Egg_Cracked3: @ 0x082FC9C4
 sSpriteAnimTable_Egg: @ 0x082FC9CC
 	.4byte sSpriteAnim_Egg_Normal, sSpriteAnim_Egg_Cracked1, sSpriteAnim_Egg_Cracked2, sSpriteAnim_Egg_Cracked3
 
+.globl sEggHatch_Sheet
 sEggHatch_Sheet: @ 0x082FC9DC
 	rodata_sprite_sheet sEggHatchTiles, 0x0800, GFXTAG_EGG
 
+.globl sEggShards_Sheet
 sEggShards_Sheet: @ 0x082FC9E4
 	rodata_sprite_sheet sEggShardTiles, 0x0080, GFXTAG_EGG_SHARD
 
+.globl sEgg_SpritePalette
 sEgg_SpritePalette: @ 0x082FC9EC
 	rodata_sprite_palette sEggPalette, PALTAG_EGG
 
+.globl sSpriteTemplate_Egg
 sSpriteTemplate_Egg: @ 0x082FC9F4
 	rodata_sprite_template GFXTAG_EGG, PALTAG_EGG, sOamData_Egg, sSpriteAnimTable_Egg, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 
@@ -78,17 +82,21 @@ sSpriteAnim_EggShard3: @ 0x082FCA2C
 sSpriteAnimTable_EggShard: @ 0x082FCA34
 	.4byte sSpriteAnim_EggShard0, sSpriteAnim_EggShard1, sSpriteAnim_EggShard2, sSpriteAnim_EggShard3
 
+.globl sSpriteTemplate_EggShard
 sSpriteTemplate_EggShard: @ 0x082FCA44
 	rodata_sprite_template GFXTAG_EGG_SHARD, PALTAG_EGG, sOamData_EggShard, sSpriteAnimTable_EggShard, NULL, gDummySpriteAffineAnimTable, SpriteCB_EggShard
 
+.globl sBgTemplates_EggHatch
 sBgTemplates_EggHatch: @ 0x082FCA5C
 	bg_template 0, 2, 24, 3, 0, 0, 0
 	bg_template 1, 0, 8, 1, 0, 2, 0
 
+.globl sWinTemplates_EggHatch
 sWinTemplates_EggHatch: @ 0x082FCA64
 	window_template 0, 2, 15, 26, 4, 0, 64
 	null_window_template
 
+.globl sYesNoWinTemplate
 sYesNoWinTemplate: @ 0x082FCA74
 	window_template 0, 21, 9, 5, 4, 15, 424
 

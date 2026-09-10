@@ -5220,7 +5220,7 @@ _080795FA:
 	b _0807962C
 	.align 2, 0
 _08079610: .4byte gTradeData_08300A8A
-_08079614: .4byte 0x082EACC4
+_08079614: .4byte gMoveNames
 _08079618: .4byte sText_NewLine
 _0807961C:
 	ldr r1, _0807963C

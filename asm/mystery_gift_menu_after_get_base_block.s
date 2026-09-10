@@ -18,6 +18,6 @@ bgid_upload_textbox_1: @ 0x08019330
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801934C: .4byte 0x082C2474
+_0801934C: .4byte sTextboxBorder_Gfx
 	thumb_func_end bgid_upload_textbox_1
 

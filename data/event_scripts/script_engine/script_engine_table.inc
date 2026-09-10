@@ -792,6 +792,7 @@ gSpecials: @ 0x081DAF8C
 	.if (. - gSpecials) != 0x830
 	.error "gSpecials size changed"
 	.endif
+.globl gStdScripts
 gStdScripts: @ 0x081DB7BC
 	.4byte Std_ObtainItem
 	.4byte Std_FindItem

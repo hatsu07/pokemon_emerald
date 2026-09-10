@@ -260,6 +260,7 @@ sPlayersNeededOrModeTexts: @ 0x082C0840, const u8 *[5][5]
 
 	@ src/data/union_room.h:88 sText_BButtonCancel (+2 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
+.globl sText_BButtonCancel
 sText_BButtonCancel:
 	.string "{B_BUTTON}やめる{EOS}"
 	.if (. - sText_BButtonCancel) != 0x6
@@ -282,6 +283,7 @@ sText_PlayerContactedYouShareX: @ 0x082C08DC
 	.space 3, 0 @ alignment
 
 	@ asm/union_room.s:1352 Leader_GetAcceptNewMemberPrompt
+.globl sText_PlayerContactedYouAddToMembers
 sText_PlayerContactedYouAddToMembers:
 	.string "{STR_VAR_2}から　れんらくあり！\nメンバーに　しますか？{EOS}"
 	.if (. - sText_PlayerContactedYouAddToMembers) > 0x19
@@ -303,6 +305,7 @@ sText_CancelModeWithTheseMembers: @ 0x082C092C
 	.space 3, 0 @ alignment
 
 	@ asm/union_room.s:931 Task_TryBecomeLinkLeader
+.globl sText_AnOKWasSentToPlayer
 sText_AnOKWasSentToPlayer:
 	.string "{STR_VAR_1}に　OKの\nへんじを　だしました{EOS}"
 	.if (. - sText_AnOKWasSentToPlayer) > 0x13
@@ -344,6 +347,7 @@ sText_TrainerAppearsUnavailable: @ 0x082C09E8
 	.space 2, 0 @ alignment
 
 	@ asm/union_room.s:1506 GetGroupLeaderSentAnOKMessage
+.globl sText_PlayerSentBackOK
 sText_PlayerSentBackOK:
 	.string "{STR_VAR_1}から　OKとの\nへんじが　ありました！{EOS}"
 	.if (. - sText_PlayerSentBackOK) > 0x16
@@ -355,6 +359,7 @@ sText_PlayerSentBackOK:
 	.space 0x2, 0x00
 
 	@ asm/union_room.s:1513 GetGroupLeaderSentAnOKMessage
+.globl sText_PlayerOKdRegistration
 sText_PlayerOKdRegistration:
 	.string "{STR_VAR_1}から　メンバー　とうろく\nOKとの　れんらくが　きました！{EOS}"
 	.if (. - sText_PlayerOKdRegistration) > 0x20
@@ -369,6 +374,7 @@ sText_PlayerRepliedNo: @ 0x082C0A30
 	.space 2, 0 @ alignment
 
 	@ asm/union_room.s:2354 Task_TryJoinLinkGroup
+.globl sText_AwaitingOtherMembers
 sText_AwaitingOtherMembers:
 	.string "{STR_VAR_1}！\nほかの　メンバーを　まっています！{EOS}"
 	.if (. - sText_AwaitingOtherMembers) > 0x16
@@ -401,6 +407,7 @@ sPlayerDisconnectedTexts: @ 0x082C0A84
 	.4byte sText_StoppedBeingMember @ RFU_STATUS_LEAVE_GROUP
 
 	@ asm/union_room.s:5578 Task_CardOrNewsOverWireless
+.globl sText_WirelessLinkEstablished
 sText_WirelessLinkEstablished:
 	.string "ジョイスポットとの　せつぞくに\nせいこう　しました！{EOS}"
 	.if (. - sText_WirelessLinkEstablished) > 0x1b
@@ -558,6 +565,7 @@ sText_OfferToTradeMon:
 	@ Boundary of the next generated union-room data region.
 	@ asm/union_room.s:10767 GetChatLeaderActionRequestMessage
 .Lbatch81_text_start_slot_2C0EA8: @ 0x082C0EA8
+.globl sText_OfferToTradeEgg
 sText_OfferToTradeEgg:
 	.string "とうろく　していた　タマゴの\nこうかん　もうしこみが　きています\lこうかん　しますか？{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C0EA8) > 0x2c
@@ -569,6 +577,7 @@ sText_OfferToTradeEgg:
 
 	@ asm/union_room.s:10805 GetChatLeaderActionRequestMessage
 .Lbatch81_text_start_slot_2C0ED4: @ 0x082C0ED4
+.globl sText_ChatDropped
 sText_ChatDropped:
 	.string "かいわが　きれました\p{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C0ED4) > 0xc
@@ -580,6 +589,7 @@ sText_ChatDropped:
 
 	@ asm/union_room.s:1382 GetYouDeclinedTheOfferMessage
 .Lbatch81_text_start_slot_2C0EE0: @ 0x082C0EE0
+.globl sText_OfferDeclined1
 sText_OfferDeclined1:
 	.string "もうしこみを\nことわり　ました\p{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C0EE0) > 0x11
@@ -592,6 +602,7 @@ sText_OfferDeclined1:
 
 	@ asm/union_room.s:1388 GetYouDeclinedTheOfferMessage
 .Lbatch81_text_start_slot_2C0EF4: @ 0x082C0EF4
+.globl sText_OfferDeclined2
 sText_OfferDeclined2:
 	.string "おさそいを\nことわり　ました\p{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C0EF4) > 0x10
@@ -603,6 +614,7 @@ sText_OfferDeclined2:
 
 	@ asm/union_room.s:6950 Task_RunUnionRoom
 .Lbatch81_text_start_slot_2C0F04: @ 0x082C0F04
+.globl sText_ChatEnded
 sText_ChatEnded:
 	.string "かいわを　きりました\p{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C0F04) > 0xc
@@ -672,6 +684,7 @@ sJoinChatTexts:
 
 	@ asm/union_room.s:10185 UnionRoomGetPlayerInteractionResponse
 .Lbatch81_text_start_slot_2C0FE0: @ 0x082C0FE0
+.globl sText_TrainerAppearsBusy
 sText_TrainerAppearsBusy:
 	.string "……\nいまは　とりこみちゅうの　ようだ\p{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C0FE0) > 0x15
@@ -774,6 +787,7 @@ sIfYouWantToDoSomethingTexts:
 
 	@ asm/union_room.s:6451 Task_RunUnionRoom
 .Lbatch81_text_start_slot_2C12C4: @ 0x082C12C4
+.globl sText_TrainerBattleBusy
 sText_TrainerBattleBusy:
 	.string "あ！　ごめん\nほかに　ようじが　あるから\lまたこんどね\p{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C12C4) > 0x1d
@@ -789,6 +803,7 @@ sText_NeedTwoMonsOfLevel30OrLower1:
 
 	@ asm/union_room.s:7041 Task_RunUnionRoom
 .Lbatch81_text_start_slot_2C1310: @ 0x082C1310
+.globl sText_NeedTwoMonsOfLevel30OrLower2
 sText_NeedTwoMonsOfLevel30OrLower2:
 	.string "たいせんを　するためには\nレベル30　よりひくい　ポケモンが\l2ひき　ひつようです\p{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C1310) > 0x2b
@@ -959,6 +974,7 @@ sText_TradeCanceled:
 
 	@ asm/union_room.s:7248 Task_RunUnionRoom
 .Lbatch81_text_start_slot_2C1844: @ 0x082C1844
+.globl sText_CancelRegistrationOfMon
 sText_CancelRegistrationOfMon:
 	.string "とうろく　されている　{STR_VAR_1}\nレベル{STR_VAR_2}を　かいじょ　しますか？{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C1844) > 0x20
@@ -970,6 +986,7 @@ sText_CancelRegistrationOfMon:
 
 	@ asm/union_room.s:7220 Task_RunUnionRoom
 .Lbatch81_text_start_slot_2C1864: @ 0x082C1864
+.globl sText_CancelRegistrationOfEgg
 sText_CancelRegistrationOfEgg:
 	.string "とうろく　されている　タマゴを\nかいじょ　しますか？{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C1864) > 0x1b
@@ -1028,6 +1045,7 @@ sText_ChooseJoinCancel:
 
 	@ asm/union_room.s:4950 Task_CardOrNewsWithFriend
 .Lbatch81_text_start_slot_2C19CC: @ 0x082C19CC
+.globl sText_ChooseTrainer
 sText_ChooseTrainer:
 	.string "ともだちを　えらんでください{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C19CC) > 0xf
@@ -1116,6 +1134,7 @@ sChooseTrainerTexts:
 	@ asm/union_room.s:5364 Task_CardOrNewsOverWireless
 	@ Preserve exact byte length: semantic suffix text pointer.
 .Lbatch81_text_start_slot_2C1C3C: @ 0x082C1C3C
+.globl sText_SearchingForWirelessSystemWait
 sText_SearchingForWirelessSystemWait:
 	.string "ジョイスポットを　さがしています\nしばらく　おまちください{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C1C3C) != 0x1e
@@ -1128,6 +1147,7 @@ sText_MustHaveTwoMonsForDoubleBattle:
 
 	@ asm/union_room.s:1443 GetYouAskedToJoinGroupPleaseWaitMessage
 .Lbatch81_text_start_slot_2C1C80: @ 0x082C1C80
+.globl sText_AwaitingPlayersResponse
 sText_AwaitingPlayersResponse:
 	.string "{STR_VAR_1}からの\nへんじを　まっています{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C1C80) > 0x12
@@ -1140,6 +1160,7 @@ sText_AwaitingPlayersResponse:
 
 	@ asm/union_room.s:1450 GetYouAskedToJoinGroupPleaseWaitMessage
 .Lbatch81_text_start_slot_2C1C94: @ 0x082C1C94
+.globl sText_PlayerHasBeenAskedToRegisterYouPleaseWait
 sText_PlayerHasBeenAskedToRegisterYouPleaseWait:
 	.string "{STR_VAR_1}に　メンバー　とうろくを\nおねがいしています！　おまちください{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C1C94) > 0x22
@@ -1152,6 +1173,7 @@ sText_PlayerHasBeenAskedToRegisterYouPleaseWait:
 
 	@ asm/union_room.s:5523 Task_CardOrNewsOverWireless
 .Lbatch81_text_start_slot_2C1CB8: @ 0x082C1CB8
+.globl sText_AwaitingResponseFromWirelessSystem
 sText_AwaitingResponseFromWirelessSystem:
 	.string "ジョイスポットからの\nへんじを　まっています{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C1CB8) > 0x17

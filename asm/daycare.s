@@ -3245,8 +3245,8 @@ ShowDaycareLevelMenu: @ 0x08070CE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070D40: .4byte 0x082FC04C
-_08070D44: .4byte 0x082FC06C
+_08070D40: .4byte sDaycareLevelMenuWindowTemplate
+_08070D44: .4byte sDaycareListMenuLevelTemplate
 _08070D48: .4byte 0x08070C25
 _08070D4C: .4byte 0x03005B60
 	thumb_func_end ShowDaycareLevelMenu

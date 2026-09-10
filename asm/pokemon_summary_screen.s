@@ -8024,7 +8024,7 @@ PrintMoveNameAndPP: @ 0x081C335C
 	.align 2, 0
 _081C3438: .4byte 0x0203CBE8
 _081C343C: .4byte gPokemonSummaryScreenData_085ED15C
-_081C3440: .4byte 0x082EACC4
+_081C3440: .4byte gMoveNames
 _081C3444: .4byte 0x02021C40
 _081C3448: .4byte 0x02021C54
 _081C344C: .4byte 0x02021C7C
@@ -8480,7 +8480,7 @@ _081C37D4:
 	b _081C381C
 	.align 2, 0
 _081C37FC: .4byte 0x000040C0
-_081C3800: .4byte 0x082EACC4
+_081C3800: .4byte gMoveNames
 _081C3804:
 	lsls r1, r5, #3
 	ldr r0, _081C3874
@@ -8533,7 +8533,7 @@ _081C3866:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C3874: .4byte 0x082EACC4
+_081C3874: .4byte gMoveNames
 _081C3878: .4byte 0x02021C40
 _081C387C: .4byte gBattleMoves
 _081C3880: .4byte 0x02021C7C

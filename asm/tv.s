@@ -10955,7 +10955,7 @@ _080F20AC: .4byte 0x02039CFC
 _080F20E0: .4byte 0x02021C40
 _080F20E4: .4byte gSpeciesNames
 _080F20E8: .4byte 0x02021C54
-_080F20EC: .4byte 0x082EACC4
+_080F20EC: .4byte gMoveNames
 _080F20F0: .4byte 0x02021C68
 _080F20F4: .4byte 0x02039CFC
 .LDoTVShowBravoTrainerPokemonProfile_Case7:
@@ -13543,7 +13543,7 @@ _080F3806:
 _080F3814: .4byte 0x02021C54
 _080F3818: .4byte gSpeciesNames
 _080F381C: .4byte 0x02021C68
-_080F3820: .4byte 0x082EACC4
+_080F3820: .4byte gMoveNames
 _080F3824: .4byte 0x02039CFC
 .LDoTVShowPokemonContestLiveUpdates_Case23:
 	ldr r0, _080F386C
@@ -13873,7 +13873,7 @@ _080F3AD4: .4byte 0x02021C40
 _080F3AD8: .4byte 0x02021C54
 _080F3ADC: .4byte gSpeciesNames
 _080F3AE0: .4byte 0x02021C68
-_080F3AE4: .4byte 0x082EACC4
+_080F3AE4: .4byte gMoveNames
 _080F3AE8: .4byte 0x02039CFC
 .LDoTVShowPokemonBattleUpdate_Case3:
 	ldr r0, _080F3B10
@@ -13953,7 +13953,7 @@ _080F3B98: .4byte 0x02021C40
 _080F3B9C: .4byte 0x02021C54
 _080F3BA0: .4byte gSpeciesNames
 _080F3BA4: .4byte 0x02021C68
-_080F3BA8: .4byte 0x082EACC4
+_080F3BA8: .4byte gMoveNames
 _080F3BAC: .4byte 0x02039CFC
 .LDoTVShowPokemonBattleUpdate_Case7:
 	ldr r0, _080F3BEC
@@ -14437,7 +14437,7 @@ _080F3FF0: .4byte 0x00002BA4
 _080F3FF4: .4byte gSpeciesNames
 _080F3FF8: .4byte 0x02021C54
 _080F3FFC: .4byte 0x00002BA8
-_080F4000: .4byte 0x082EACC4
+_080F4000: .4byte gMoveNames
 _080F4004: .4byte 0x02021C68
 _080F4008: .4byte 0x00002BA6
 _080F400C: .4byte 0x02039CFC
@@ -15678,7 +15678,7 @@ _080F4ABC: .4byte 0x02039CFC
 	b _080F4B18
 	.align 2, 0
 _080F4AE0: .4byte 0x02021C40
-_080F4AE4: .4byte 0x082EACC4
+_080F4AE4: .4byte gMoveNames
 _080F4AE8: .4byte 0x02021C54
 _080F4AEC: .4byte gSpeciesNames
 .LDoTVShowBreakingNewsTV_Case12:
@@ -16024,7 +16024,7 @@ _080F4DD8: .4byte 0x02021C40
 _080F4DDC: .4byte 0x02021C54
 _080F4DE0: .4byte gSpeciesNames
 _080F4DE4: .4byte 0x02021C68
-_080F4DE8: .4byte 0x082EACC4
+_080F4DE8: .4byte gMoveNames
 _080F4DEC: .4byte 0x02039CFC
 .LDoTVShowSecretBaseVisit_Case13:
 	bl TVShowDone
@@ -16204,7 +16204,7 @@ _080F4F80: .4byte 0x02021C40
 _080F4F84: .4byte 0x02021C54
 _080F4F88: .4byte gSpeciesNames
 _080F4F8C: .4byte 0x02021C68
-_080F4F90: .4byte 0x082EACC4
+_080F4F90: .4byte gMoveNames
 _080F4F94: .4byte 0x02039CFC
 .LDoTVShowThePokemonBattleSeminar_Case2:
 	ldr r0, _080F4FBC
@@ -16269,7 +16269,7 @@ _080F4FEC: .4byte 0x02039CFC
 	b _080F5052
 	.align 2, 0
 _080F5014: .4byte 0x02021C40
-_080F5018: .4byte 0x082EACC4
+_080F5018: .4byte gMoveNames
 _080F501C: .4byte 0x02021C54
 _080F5020: .4byte 0x02021C68
 .LDoTVShowThePokemonBattleSeminar_Case4:
@@ -16286,7 +16286,7 @@ _080F5020: .4byte 0x02021C68
 	b _080F5052
 	.align 2, 0
 _080F503C: .4byte 0x02021C40
-_080F5040: .4byte 0x082EACC4
+_080F5040: .4byte gMoveNames
 _080F5044: .4byte 0x02021C54
 .LDoTVShowThePokemonBattleSeminar_Case5:
 	ldr r0, _080F5060
@@ -16303,7 +16303,7 @@ _080F5056:
 	b _080F508A
 	.align 2, 0
 _080F5060: .4byte 0x02021C54
-_080F5064: .4byte 0x082EACC4
+_080F5064: .4byte gMoveNames
 _080F5068: .4byte 0x02039CFC
 .LDoTVShowThePokemonBattleSeminar_Case6:
 	ldr r0, _080F509C
@@ -16329,7 +16329,7 @@ _080F508A:
 	bx r0
 	.align 2, 0
 _080F509C: .4byte 0x02021C40
-_080F50A0: .4byte 0x082EACC4
+_080F50A0: .4byte gMoveNames
 _080F50A4: .4byte 0x02021C54
 _080F50A8: .4byte 0x08568F44
 	thumb_func_end DoTVShowThePokemonBattleSeminar

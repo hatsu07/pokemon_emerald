@@ -572,7 +572,7 @@ CheckReceivedGiftFromWonderCard: @ 0x0801AEB8
 	movs r0, #1
 	b _0801AEF2
 	.align 2, 0
-_0801AEE8: .4byte 0x082C3304
+_0801AEE8: .4byte sReceivedGiftFlags
 _0801AEEC: .4byte 0xFFFFFC18
 _0801AEF0:
 	movs r0, #0
@@ -909,8 +909,8 @@ _0801B148: .4byte 0x03005AF0
 _0801B14C: .4byte 0x03005AEC
 _0801B150: .4byte 0x000033E0
 _0801B154: .4byte 0x00002BB0
-_0801B158: .4byte 0x080000AC
-_0801B15C: .4byte 0x080000BC
+_0801B158: .4byte gRomHeaderGameCode
+_0801B15C: .4byte gRomHeaderSoftwareVersion
 	thumb_func_end MysteryGift_LoadLinkGameData
 
 	thumb_func_start MysteryGift_ValidateLinkGameData
@@ -1107,9 +1107,9 @@ _0801B29E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801B2A4: .4byte 0x082C332C
+_0801B2A4: .4byte sDebugFile_MEvent
 _0801B2A8: .4byte 0x0000034F
-_0801B2AC: .4byte 0x082C3338
+_0801B2AC: .4byte sMEventAssertLine
 	thumb_func_end MysteryGift_GetCardStatFromLinkData
 
 	thumb_func_start IncrementCardStat
@@ -1172,9 +1172,9 @@ _0801B318:
 	bl AGBAssert
 	b _0801B34A
 	.align 2, 0
-_0801B32C: .4byte 0x082C332C
+_0801B32C: .4byte sDebugFile_MEvent
 _0801B330: .4byte 0x0000037A
-_0801B334: .4byte 0x082C3338
+_0801B334: .4byte sMEventAssertLine
 _0801B338:
 	ldrh r0, [r2]
 	adds r0, #1
@@ -1308,9 +1308,9 @@ _0801B446:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801B44C: .4byte 0x082C332C
+_0801B44C: .4byte sDebugFile_MEvent
 _0801B450: .4byte 0x000003A7
-_0801B454: .4byte 0x082C3338
+_0801B454: .4byte sMEventAssertLine
 	thumb_func_end mevent_081445C0
 
 	thumb_func_start MysteryGift_DisableStats
@@ -1416,9 +1416,9 @@ _0801B514:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801B518: .4byte 0x082C332C
+_0801B518: .4byte sDebugFile_MEvent
 _0801B51C: .4byte 0x000003F2
-_0801B520: .4byte 0x082C3338
+_0801B520: .4byte sMEventAssertLine
 	thumb_func_end MysteryGift_TryIncrementStat
 
 	thumb_func_start ClearSavedTrainerIds

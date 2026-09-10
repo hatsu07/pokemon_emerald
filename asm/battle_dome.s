@@ -8871,7 +8871,7 @@ _08192C42:
 _08192CD8: .4byte 0x03005AF0
 _08192CDC: .4byte 0x00000D25
 _08192CE0: .4byte gBattleDomeTourneyTreeTrainerIds2
-_08192CE4: .4byte 0x082EACC4
+_08192CE4: .4byte gMoveNames
 _08192CE8: .4byte 0x02021C54
 _08192CEC:
 	ldr r5, _08192D04

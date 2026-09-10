@@ -98,7 +98,7 @@ _080195F8: .4byte 0x0202291C
 _080195FC: .4byte 0x02022918
 _08019600: .4byte sUnionRoomAssertFile
 _08019604: .4byte 0x000001B9
-_08019608: .4byte 0x082C2BF4
+_08019608: .4byte sAssert_UnionObjWorkNotNull
 	thumb_func_end InitUnionRoomPlayerAnimationStates
 
 	thumb_func_start AnimateUnionRoomPlayerDespawn
@@ -126,7 +126,7 @@ _08019620:
 	strb r0, [r5]
 	b _0801965E
 	.align 2, 0
-_0801963C: .4byte 0x082C2C09
+_0801963C: .4byte sMovement_UnionPlayerExit
 _08019640:
 	adds r0, r4, #0
 	bl WaitUnionRoomPlayerEnterExitMovement
@@ -222,7 +222,7 @@ _080196EC:
 	strb r0, [r6]
 	b _08019716
 	.align 2, 0
-_08019700: .4byte 0x082C2C0B
+_08019700: .4byte sMovement_UnionPlayerEnter
 _08019704:
 	adds r0, r5, #0
 	bl WaitUnionRoomPlayerEnterExitMovement
@@ -273,7 +273,7 @@ _08019740:
 	.align 2, 0
 _08019758: .4byte 0x02022918
 _0801975C: .4byte sUnionRoomAssertFile
-_08019760: .4byte 0x082C2BF4
+_08019760: .4byte sAssert_UnionObjWorkNotNull
 _08019764:
 	movs r0, #1
 _08019766:
@@ -308,7 +308,7 @@ _08019788:
 	.align 2, 0
 _08019798: .4byte 0x02022918
 _0801979C: .4byte sUnionRoomAssertFile
-_080197A0: .4byte 0x082C2BF4
+_080197A0: .4byte sAssert_UnionObjWorkNotNull
 _080197A4:
 	movs r0, #1
 _080197A6:
@@ -424,7 +424,7 @@ _08019850:
 _08019868: .4byte 0x02022918
 _0801986C: .4byte sUnionRoomAssertFile
 _08019870: .4byte 0x00000282
-_08019874: .4byte 0x082C2BF4
+_08019874: .4byte sAssert_UnionObjWorkNotNull
 	thumb_func_end Task_AnimateUnionRoomPlayers
 
 	thumb_func_start CreateTask_AnimateUnionRoomPlayers
@@ -649,7 +649,7 @@ GetUnionRoomMemberFacingDirection: @ 0x08019A00
 	ldrb r0, [r0]
 	b _08019A24
 	.align 2, 0
-_08019A10: .4byte 0x082C2BBF
+_08019A10: .4byte sMemberFacingDirections
 _08019A14:
 	ldrb r1, [r2, #0xa]
 	movs r0, #0x7f
@@ -1104,7 +1104,7 @@ _08019D7C:
 	movs r0, #1
 	b _08019E50
 	.align 2, 0
-_08019DA4: .4byte 0x082C2BBA
+_08019DA4: .4byte sOppositeFacingDirection
 _08019DA8:
 	mov r4, sp
 	adds r4, #2
@@ -1397,13 +1397,13 @@ CB2_InitWirelessCommunicationScreen: @ 0x08019EF4
 	bx r0
 	.align 2, 0
 _0801A018: .4byte 0x03000DAC
-_0801A01C: .4byte 0x082C31B4
-_0801A020: .4byte 0x082C2E10
-_0801A024: .4byte 0x082C3020
-_0801A028: .4byte 0x082C31BC
+_0801A01C: .4byte sWirelessStatusBgTemplates
+_0801A020: .4byte sWirelessStatusBgTiles_Gfx
+_0801A024: .4byte sWirelessStatusBgTiles_Tilemap
+_0801A028: .4byte sWirelessStatusWindowTemplates
 _0801A02C: .4byte 0x08019ED1
 _0801A030: .4byte 0x0801A169
-_0801A034: .4byte 0x082C2C10
+_0801A034: .4byte sWirelessStatusPalettes
 _0801A038: .4byte 0x08019EAD
 	thumb_func_end CB2_InitWirelessCommunicationScreen
 
@@ -1469,7 +1469,7 @@ _0801A09C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801A0B4: .4byte 0x082C2C10
+_0801A0B4: .4byte sWirelessStatusPalettes
 	thumb_func_end CyclePalette
 
 	thumb_func_start PrintHeaderTexts
@@ -1552,7 +1552,7 @@ _0801A0EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801A164: .4byte 0x082C3238
+_0801A164: .4byte sWirelessStatusHeaderTexts
 	thumb_func_end PrintHeaderTexts
 
 	thumb_func_start Task_WirelessCommunicationScreen
@@ -1969,7 +1969,7 @@ _0801A498:
 	adds r1, r1, r7
 	b _0801A4BC
 	.align 2, 0
-_0801A4AC: .4byte 0x082C324C
+_0801A4AC: .4byte sWirelessStatusActivityGroupInfo
 _0801A4B0:
 	mov r1, sl
 	adds r0, r2, r1
@@ -2236,7 +2236,7 @@ AddTextPrinterForUnionRoomBattle: @ 0x0801A63C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801A6AC: .4byte 0x082C32C0
+_0801A6AC: .4byte sUnionRoomBattleTextColors
 	thumb_func_end AddTextPrinterForUnionRoomBattle
 
 	thumb_func_start PrintUnionRoomBattleMessage
@@ -2441,8 +2441,8 @@ _0801A860:
 	b _0801AA5E
 	.align 2, 0
 _0801A8BC: .4byte 0x02022920
-_0801A8C0: .4byte 0x082C32AC
-_0801A8C4: .4byte 0x082C32B0
+_0801A8C0: .4byte sUnionRoomBattleBgTemplates
+_0801A8C4: .4byte sUnionRoomBattleWindowTemplates
 _0801A8C8: .4byte 0x0801A715
 _0801A8CC: .4byte 0x03002360
 .LCB2_UnionRoomBattle_Case1:

@@ -3764,7 +3764,7 @@ _08139972:
 	bx r1
 	.align 2, 0
 _08139978: .4byte 0x02021C54
-_0813997C: .4byte 0x082EACC4
+_0813997C: .4byte gMoveNames
 	thumb_func_end BufferTMHMMoveName
 
 	thumb_func_start IsBadEggInParty
@@ -6266,7 +6266,7 @@ _0813ACEC: .4byte 0x02037282
 _0813ACF0: .4byte 0x02021C40
 _0813ACF4: .4byte gFieldSpecialsData_08592C68
 _0813ACF8: .4byte 0x02037280
-_0813ACFC: .4byte 0x082EACC4
+_0813ACFC: .4byte gMoveNames
 _0813AD00:
 	ldr r0, _0813AD1C
 	ldr r2, _0813AD20
@@ -6286,7 +6286,7 @@ _0813AD18:
 _0813AD1C: .4byte 0x02021C40
 _0813AD20: .4byte gFieldSpecialsData_08592C54
 _0813AD24: .4byte 0x02037280
-_0813AD28: .4byte 0x082EACC4
+_0813AD28: .4byte gMoveNames
 	thumb_func_end BufferBattleFrontierTutorMoveName
 
 	thumb_func_start ShowBattleFrontierTutorWindow

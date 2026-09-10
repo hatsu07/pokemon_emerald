@@ -451,6 +451,7 @@ LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC: @ 0x081F0DC2
 	waitstate
 	releaseall
 	end
+.globl LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC
 LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC: @ 0x081F0DDB
 	@ ANALYSIS: SEMANTIC_NUMERIC_EVENT_SCRIPT
 	@ Event-script bytecode; numeric values are script commands and operands, not unidentified raw bytes.

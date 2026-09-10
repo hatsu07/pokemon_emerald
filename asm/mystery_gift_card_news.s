@@ -82,7 +82,7 @@ _0801B664:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801B66C: .4byte 0x082C428C
+_0801B66C: .4byte sCardGraphics
 	thumb_func_end InitWonderCardResources
 
 	thumb_func_start DestroyWonderCardResources
@@ -223,7 +223,7 @@ _0801B70A:
 	b _0801B896
 	.align 2, 0
 _0801B798: .4byte 0x02022928
-_0801B79C: .4byte 0x082C3348
+_0801B79C: .4byte sCard_WindowTemplates
 .LFadeToWonderCardMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -1025,7 +1025,7 @@ _0801BDC4:
 	bl AddTextPrinterParameterized3
 	b _0801C02A
 	.align 2, 0
-_0801BE1C: .4byte 0x082C333C
+_0801BE1C: .4byte sCard_TextColorTable
 _0801BE20:
 	mov r8, r7
 _0801BE22:
@@ -1073,7 +1073,7 @@ _0801BE22:
 	b _0801C02A
 	.align 2, 0
 _0801BE78: .4byte 0x02022928
-_0801BE7C: .4byte 0x082C333C
+_0801BE7C: .4byte sCard_TextColorTable
 _0801BE80: .4byte 0x0000010B
 _0801BE84:
 	ldr r4, _0801BF08
@@ -1141,8 +1141,8 @@ _0801BE84:
 	mov r8, r7
 	b _0801C02A
 	.align 2, 0
-_0801BF08: .4byte 0x082C3344
-_0801BF0C: .4byte 0x082C333C
+_0801BF08: .4byte sCard_FooterTextOffsets
+_0801BF0C: .4byte sCard_TextColorTable
 _0801BF10: .4byte 0x0000015F
 _0801BF14:
 	movs r3, #0xde
@@ -1295,8 +1295,8 @@ _0801C02A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801C044: .4byte 0x082C3344
-_0801C048: .4byte 0x082C333C
+_0801C044: .4byte sCard_FooterTextOffsets
+_0801C048: .4byte sCard_TextColorTable
 	thumb_func_end DrawCardWindow
 
 	thumb_func_start CreateCardSprites
@@ -1442,9 +1442,9 @@ _0801C156:
 _0801C164: .4byte 0x02022928
 _0801C168: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0801C16C: .4byte 0x020205AC
-_0801C170: .4byte 0x082C422C
-_0801C174: .4byte 0x082C4234
-_0801C178: .4byte 0x082C4274
+_0801C170: .4byte sSpriteSheet_StampShadow
+_0801C174: .4byte sSpritePalettes_StampShadow
+_0801C178: .4byte sSpriteTemplate_StampShadow
 	thumb_func_end CreateCardSprites
 
 	thumb_func_start DestroyCardSprites
@@ -1579,7 +1579,7 @@ _0801C274:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801C27C: .4byte 0x082C49F4
+_0801C27C: .4byte sNewsGraphics
 	thumb_func_end InitWonderNewsResources
 
 	thumb_func_start DestroyWonderNewsResources
@@ -1761,7 +1761,7 @@ _0801C378: .4byte 0x00001C98
 	b _0801C55A
 	.align 2, 0
 _0801C410: .4byte 0x0202292C
-_0801C414: .4byte 0x082C4314
+_0801C414: .4byte sNews_WindowTemplates
 .LFadeToWonderNewsMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -2420,7 +2420,7 @@ _0801C916:
 _0801C94C: .4byte 0x0202292C
 _0801C950: .4byte 0x00000107
 _0801C954: .4byte 0x0000011B
-_0801C958: .4byte 0x082C4324
+_0801C958: .4byte sNews_ArrowsTemplate
 	thumb_func_end BufferNewsText
 
 	thumb_func_start DrawNewsWindows
@@ -2547,7 +2547,7 @@ _0801C9F4:
 	bx r0
 	.align 2, 0
 _0801CA60: .4byte 0x0202292C
-_0801CA64: .4byte 0x082C430C
+_0801CA64: .4byte sNews_TextColorTable
 _0801CA68: .4byte 0x00000107
 	thumb_func_end DrawNewsWindows
 

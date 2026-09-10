@@ -2005,7 +2005,7 @@ ItemId_GetName: @ 0x080D6C8C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6CAC: .4byte 0x0855CEE8
+_080D6CAC: .4byte gItemsInfo
 	thumb_func_end ItemId_GetName
 
 	thumb_func_start ItemId_GetId
@@ -2026,7 +2026,7 @@ ItemId_GetId: @ 0x080D6CB0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6CD0: .4byte 0x0855CEE8
+_080D6CD0: .4byte gItemsInfo
 	thumb_func_end ItemId_GetId
 
 	thumb_func_start ItemId_GetPrice
@@ -2047,7 +2047,7 @@ ItemId_GetPrice: @ 0x080D6CD4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6CF4: .4byte 0x0855CEE8
+_080D6CF4: .4byte gItemsInfo
 	thumb_func_end ItemId_GetPrice
 
 	thumb_func_start ItemId_GetHoldEffect
@@ -2068,7 +2068,7 @@ ItemId_GetHoldEffect: @ 0x080D6CF8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6D18: .4byte 0x0855CEE8
+_080D6D18: .4byte gItemsInfo
 	thumb_func_end ItemId_GetHoldEffect
 
 	thumb_func_start ItemId_GetHoldEffectParam
@@ -2089,7 +2089,7 @@ ItemId_GetHoldEffectParam: @ 0x080D6D1C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6D3C: .4byte 0x0855CEE8
+_080D6D3C: .4byte gItemsInfo
 	thumb_func_end ItemId_GetHoldEffectParam
 
 	thumb_func_start ItemId_GetDescription
@@ -2111,7 +2111,7 @@ ItemId_GetDescription: @ 0x080D6D40
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6D64: .4byte 0x0855CEE8
+_080D6D64: .4byte gItemsInfo
 	thumb_func_end ItemId_GetDescription
 
 	thumb_func_start ItemId_GetImportance
@@ -2132,7 +2132,7 @@ ItemId_GetImportance: @ 0x080D6D68
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6D88: .4byte 0x0855CEE8
+_080D6D88: .4byte gItemsInfo
 	thumb_func_end ItemId_GetImportance
 
 	thumb_func_start ItemId_GetUnknownValue
@@ -2153,7 +2153,7 @@ ItemId_GetUnknownValue: @ 0x080D6D8C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6DAC: .4byte 0x0855CEE8
+_080D6DAC: .4byte gItemsInfo
 	thumb_func_end ItemId_GetUnknownValue
 
 	thumb_func_start ItemId_GetPocket
@@ -2174,7 +2174,7 @@ ItemId_GetPocket: @ 0x080D6DB0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6DD0: .4byte 0x0855CEE8
+_080D6DD0: .4byte gItemsInfo
 	thumb_func_end ItemId_GetPocket
 
 	thumb_func_start ItemId_GetType
@@ -2195,7 +2195,7 @@ ItemId_GetType: @ 0x080D6DD4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6DF4: .4byte 0x0855CEE8
+_080D6DF4: .4byte gItemsInfo
 	thumb_func_end ItemId_GetType
 
 	thumb_func_start ItemId_GetFieldFunc
@@ -2217,7 +2217,7 @@ ItemId_GetFieldFunc: @ 0x080D6DF8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6E1C: .4byte 0x0855CEE8
+_080D6E1C: .4byte gItemsInfo
 	thumb_func_end ItemId_GetFieldFunc
 
 	thumb_func_start ItemId_GetBattleUsage
@@ -2238,7 +2238,7 @@ ItemId_GetBattleUsage: @ 0x080D6E20
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6E40: .4byte 0x0855CEE8
+_080D6E40: .4byte gItemsInfo
 	thumb_func_end ItemId_GetBattleUsage
 
 	thumb_func_start ItemId_GetBattleFunc
@@ -2260,7 +2260,7 @@ ItemId_GetBattleFunc: @ 0x080D6E44
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6E68: .4byte 0x0855CEE8
+_080D6E68: .4byte gItemsInfo
 	thumb_func_end ItemId_GetBattleFunc
 
 	thumb_func_start ItemId_GetSecondaryId
@@ -2282,6 +2282,6 @@ ItemId_GetSecondaryId: @ 0x080D6E6C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6E90: .4byte 0x0855CEE8
+_080D6E90: .4byte gItemsInfo
 	thumb_func_end ItemId_GetSecondaryId
 

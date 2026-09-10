@@ -145,7 +145,7 @@ _08017F1A:
 	bl SetGpuReg
 	b _080180A4
 	.align 2, 0
-_08018004: .4byte 0x082C24A4
+_08018004: .4byte sBGTemplates
 _08018008: .4byte 0x082C24B4
 _0801800C:
 	ldr r0, _08018088
@@ -200,7 +200,7 @@ _0801800C:
 	bl PrintMysteryGiftOrEReaderTopMenu
 	b _080180A4
 	.align 2, 0
-_08018088: .4byte 0x082C2454
+_08018088: .4byte sTextboxBorder_Pal
 _0801808C:
 	movs r0, #3
 	bl CopyBgTilemapBufferToVram
@@ -348,7 +348,7 @@ PrintMysteryGiftOrEReaderTopMenu: @ 0x08018180
 	bl AddTextPrinterParameterized4
 	b _08018208
 	.align 2, 0
-_080181C8: .4byte 0x082C2B64
+_080181C8: .4byte sTextColors_Header
 _080181CC: .4byte gText_MysteryGift
 _080181D0: .4byte gText_PickOKCancel
 _080181D4:
@@ -387,7 +387,7 @@ _08018208:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08018220: .4byte 0x082C2B64
+_08018220: .4byte sTextColors_Header
 _08018224: .4byte gJPText_MysteryGift
 _08018228: .4byte gJPText_DecideStop
 	thumb_func_end PrintMysteryGiftOrEReaderTopMenu
@@ -571,7 +571,7 @@ AddTextPrinterToWindow1: @ 0x0801832C
 	bx r0
 	.align 2, 0
 _08018380: .4byte 0x02021C7C
-_08018384: .4byte 0x082C2B6C
+_08018384: .4byte sMG_Ereader_TextColor_2
 	thumb_func_end AddTextPrinterToWindow1
 
 	thumb_func_start ClearTextWindow
@@ -799,8 +799,8 @@ MysteryGift_HandleThreeOptionMenu: @ 0x080184FC
 	ldr r0, _0801851C
 	b _08018522
 	.align 2, 0
-_08018518: .4byte 0x082C256C
-_0801851C: .4byte 0x082C253C
+_08018518: .4byte sListMenuTemplate_ThreeOptions
+_0801851C: .4byte sListMenuItems_CardsOrNews
 _08018520:
 	ldr r0, _08018558
 _08018522:
@@ -829,8 +829,8 @@ _0801854C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08018558: .4byte 0x082C2554
-_0801855C: .4byte 0x082C24EC
+_08018558: .4byte sListMenuItems_WirelessOrFriend
+_0801855C: .4byte sWindowTemplate_ThreeOptions
 	thumb_func_end MysteryGift_HandleThreeOptionMenu
 
 	thumb_func_start mevent_message_print_and_prompt_yes_no
@@ -867,7 +867,7 @@ _0801858A:
 	b _080185A2
 	.align 2, 0
 _08018598: .4byte 0x02021C7C
-_0801859C: .4byte 0x082C24D4
+_0801859C: .4byte sWindowTemplate_YesNoMsg_Wide
 _080185A0:
 	ldr r0, _080185E8
 _080185A2:
@@ -901,8 +901,8 @@ _080185A2:
 	bl PutWindowTilemap
 	b _0801863E
 	.align 2, 0
-_080185E8: .4byte 0x082C24DC
-_080185EC: .4byte 0x082C2B6C
+_080185E8: .4byte sWindowTemplate_YesNoMsg
+_080185EC: .4byte sMG_Ereader_TextColor_2
 _080185F0: .4byte 0x02021C7C
 _080185F4:
 	ldr r0, _08018610
@@ -919,7 +919,7 @@ _080185F4:
 	lsls r0, r0, #0xc
 	b _08018622
 	.align 2, 0
-_08018610: .4byte 0x082C24F4
+_08018610: .4byte sWindowTemplate_YesNoBox
 _08018614: .4byte 0xFF00FFFF
 _08018618:
 	ldr r0, _08018648
@@ -1069,8 +1069,8 @@ _080186F4:
 	.align 2, 0
 _08018744: .4byte 0x02021C7C
 _08018748: .4byte gText_WhatToDoWithNews
-_0801874C: .4byte 0x082C24E4
-_08018750: .4byte 0x082C2B6C
+_0801874C: .4byte sWindowTemplate_GiftSelect
+_08018750: .4byte sMG_Ereader_TextColor_2
 _08018754:
 	cmp r3, #0
 	beq _0801877C
@@ -1080,15 +1080,15 @@ _08018754:
 	ldr r1, _08018768
 	b _08018794
 	.align 2, 0
-_08018764: .4byte 0x082C2504
-_08018768: .4byte 0x082C260C
+_08018764: .4byte sWindowTemplate_GiftSelect_2Options
+_08018768: .4byte sListMenu_ReceiveToss
 _0801876C:
 	ldr r0, _08018774
 	ldr r1, _08018778
 	b _08018794
 	.align 2, 0
-_08018774: .4byte 0x082C250C
-_08018778: .4byte 0x082C263C
+_08018774: .4byte sWindowTemplate_GiftSelect_1Option
+_08018778: .4byte sListMenu_Receive
 _0801877C:
 	cmp r2, #0
 	bne _08018790
@@ -1096,8 +1096,8 @@ _0801877C:
 	ldr r1, _0801878C
 	b _08018794
 	.align 2, 0
-_08018788: .4byte 0x082C24FC
-_0801878C: .4byte 0x082C25F4
+_08018788: .4byte sWindowTemplate_GiftSelect_3Options
+_0801878C: .4byte sListMenu_ReceiveSendToss
 _08018790:
 	ldr r0, _080187CC
 	ldr r1, _080187D0
@@ -1126,8 +1126,8 @@ _08018794:
 	adds r0, r4, #0
 	b _080187FC
 	.align 2, 0
-_080187CC: .4byte 0x082C2504
-_080187D0: .4byte 0x082C2624
+_080187CC: .4byte sWindowTemplate_GiftSelect_2Options
+_080187D0: .4byte sListMenu_ReceiveSend
 _080187D4:
 	movs r0, #0
 	strb r0, [r6]
@@ -1867,7 +1867,7 @@ _08018D64:
 	bl MG_PrintTextOnWindow1AndWaitButton
 	b _080191D2
 	.align 2, 0
-_08018D78: .4byte 0x082C26C4
+_08018D78: .4byte gText_DontHaveCardNewOneInput
 _08018D7C:
 	adds r0, r5, #0
 	adds r0, #9
@@ -1875,7 +1875,7 @@ _08018D7C:
 	bl MG_PrintTextOnWindow1AndWaitButton
 	b _080191D2
 	.align 2, 0
-_08018D88: .4byte 0x082C26E8
+_08018D88: .4byte gText_DontHaveNewsNewOneInput
 _08018D8C:
 	ldrb r0, [r5, #0xc]
 	cmp r0, #0

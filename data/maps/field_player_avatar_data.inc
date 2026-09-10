@@ -429,6 +429,7 @@ gDoorAnimGraphicsTable:
 	.4byte PlayerNotOnBikeNotMoving
 	.4byte PlayerNotOnBikeTurningInPlace
 	.4byte PlayerNotOnBikeMoving
+.globl sAcroBikeTrickMetatiles
 sAcroBikeTrickMetatiles: @ 0x0846F8BC
 	.4byte MetatileBehavior_IsBumpySlope
 	.4byte MetatileBehavior_IsIsolatedVerticalRail

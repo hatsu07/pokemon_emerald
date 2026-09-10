@@ -61,7 +61,7 @@ AcroBikeTransition_FaceDirection: @ 0x08119A10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08119A18: .4byte 0x08573030
+_08119A18: .4byte sMachBikeTransitions
 	thumb_func_end AcroBikeTransition_FaceDirection
 
 	thumb_func_start GetMachBikeTransition
@@ -259,7 +259,7 @@ _08119B8A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08119B90: .4byte 0x08573040
+_08119B90: .4byte sMachBikeSpeedCallbacks
 	thumb_func_end MachBikeTransition_TrySpeedUp
 
 	thumb_func_start MachBikeTransition_TrySlowDown
@@ -327,7 +327,7 @@ _08119C0E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08119C14: .4byte 0x08573040
+_08119C14: .4byte sMachBikeSpeedCallbacks
 	thumb_func_end MachBikeTransition_TrySlowDown
 
 	thumb_func_start MovePlayerOnAcroBike
@@ -360,7 +360,7 @@ MovePlayerOnAcroBike_Return: @ 0x08119C44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08119C4C: .4byte 0x0857304C
+_08119C4C: .4byte sAcroBikeTransitions
 	thumb_func_end MovePlayerOnAcroBike_Return
 
 	thumb_func_start CheckMovementInputAcroBike
@@ -383,7 +383,7 @@ CheckMovementInputAcroBike: @ 0x08119C50
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08119C74: .4byte 0x08573080
+_08119C74: .4byte sAcroBikeInputHandlers
 _08119C78: .4byte 0x02037230
 	thumb_func_end CheckMovementInputAcroBike
 

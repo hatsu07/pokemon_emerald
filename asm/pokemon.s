@@ -1361,7 +1361,7 @@ _08068130:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08068170: .4byte 0x085DC21C
+_08068170: .4byte gApprentices
 	thumb_func_end CreateApprenticeMon
 
 	thumb_func_start CreateMonWithEVSpreadNatureOTID
@@ -1911,7 +1911,7 @@ _080685DA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080685E0: .4byte 0x082FA6D6
+_080685E0: .4byte sDeoxysBaseStats
 	thumb_func_end GetDeoxysStat
 
 	thumb_func_start SetDeoxysStats
@@ -3548,7 +3548,7 @@ _08069274:
 _080692A4: .4byte 0x00000867
 _080692A8: .4byte 0x0000086B
 _080692AC: .4byte 0x0000086D
-_080692B0: .4byte 0x082FA702
+_080692B0: .4byte sHoldEffectToType
 _080692B4:
 	adds r3, #2
 	adds r2, #1
@@ -4854,7 +4854,7 @@ _08069C84:
 	b _08069CF0
 	.align 2, 0
 _08069CA4: .4byte 0x02024640
-_08069CA8: .4byte 0x082FA784
+_08069CA8: .4byte sTrainerBackSpriteTemplates
 _08069CAC: .4byte gTrainerBackAnimsPtrTable
 _08069CB0:
 	ldr r0, _08069CD0
@@ -7794,7 +7794,7 @@ GetSecretBaseTrainerClass: @ 0x0806B2F8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806B32C: .4byte 0x082FA844
+_0806B32C: .4byte sSecretBaseFacilityClasses
 _0806B330: .4byte 0x0202414C
 _0806B334: .4byte gFacilityClassToPicIndex
 	thumb_func_end GetSecretBaseTrainerClass
@@ -7826,7 +7826,7 @@ GetSecretBaseTrainerPicIndex: @ 0x0806B338
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806B36C: .4byte 0x082FA844
+_0806B36C: .4byte sSecretBaseFacilityClasses
 _0806B370: .4byte 0x0202414C
 _0806B374: .4byte gFacilityClassToTrainerClass
 	thumb_func_end GetSecretBaseTrainerPicIndex
@@ -9302,7 +9302,7 @@ _0806BF32:
 	subs r5, r0, r1
 	b _0806BF4A
 	.align 2, 0
-_0806BF40: .4byte 0x082FA84E
+_0806BF40: .4byte sGetMonDataEVConstants
 _0806BF44: .4byte 0x000001FD
 _0806BF48:
 	adds r5, r2, #0
@@ -9351,7 +9351,7 @@ _0806BF78:
 	str r0, [sp, #0x28]
 	b _0806C43C
 	.align 2, 0
-_0806BF9C: .4byte 0x082FA84E
+_0806BF9C: .4byte sGetMonDataEVConstants
 _0806BFA0:
 	movs r0, #0x10
 	mov r1, sl
@@ -10024,7 +10024,7 @@ _0806C51E:
 	subs r5, r0, r1
 	b _0806C536
 	.align 2, 0
-_0806C52C: .4byte 0x082FA84E
+_0806C52C: .4byte sGetMonDataEVConstants
 _0806C530: .4byte 0x000001FD
 _0806C534:
 	adds r5, r2, #0
@@ -10066,7 +10066,7 @@ _0806C55E:
 	str r3, [sp, #0x20]
 	b _0806C7F4
 	.align 2, 0
-_0806C578: .4byte 0x082FA84E
+_0806C578: .4byte sGetMonDataEVConstants
 _0806C57C:
 	mov r0, r8
 	movs r1, #0x15
@@ -10682,7 +10682,7 @@ _0806CA1C: .4byte 0x02023EB0
 _0806CA20: .4byte 0x0202415C
 _0806CA24: .4byte 0x02022C0C
 _0806CA28: .4byte 0x085AB08C
-_0806CA2C: .4byte 0x082FA854
+_0806CA2C: .4byte sStatsToRaise
 _0806CA30: .4byte 0x02022C1C
 _0806CA34: .4byte gText_StatRose
 _0806CA38: .4byte gPokemonData_085AA894
@@ -11276,7 +11276,7 @@ _0806CEB0:
 	lsrs r0, r0, #0x10
 	b _0806CECA
 	.align 2, 0
-_0806CEC0: .4byte 0x082EE2D4
+_0806CEC0: .4byte sSpeciesToHoennPokedexNum
 _0806CEC4: .4byte 0x0000019B
 _0806CEC8:
 	movs r0, #0
@@ -11320,7 +11320,7 @@ _0806CEFC:
 	lsrs r0, r0, #0x10
 	b _0806CF16
 	.align 2, 0
-_0806CF0C: .4byte 0x082EE60A
+_0806CF0C: .4byte sSpeciesToNationalPokedexNum
 _0806CF10: .4byte 0x0000019B
 _0806CF14:
 	movs r0, #0
@@ -11364,7 +11364,7 @@ _0806CF48:
 	lsrs r0, r0, #0x10
 	b _0806CF62
 	.align 2, 0
-_0806CF58: .4byte 0x082EE940
+_0806CF58: .4byte sHoennToNationalOrder
 _0806CF5C: .4byte 0x0000019B
 _0806CF60:
 	movs r0, #0
@@ -11388,7 +11388,7 @@ HoennToNationalOrder: @ 0x0806CF68
 	ldrh r0, [r1]
 	b _0806CF86
 	.align 2, 0
-_0806CF80: .4byte 0x082EE60A
+_0806CF80: .4byte sSpeciesToNationalPokedexNum
 _0806CF84:
 	movs r0, #0
 _0806CF86:
@@ -11411,7 +11411,7 @@ SpeciesToHoennPokedexNum: @ 0x0806CF8C
 	ldrh r0, [r1]
 	b _0806CFAA
 	.align 2, 0
-_0806CFA4: .4byte 0x082EE2D4
+_0806CFA4: .4byte sSpeciesToHoennPokedexNum
 _0806CFA8:
 	movs r0, #0
 _0806CFAA:
@@ -11434,7 +11434,7 @@ SpeciesToNationalPokedexNum: @ 0x0806CFB0
 	ldrh r0, [r1]
 	b _0806CFCE
 	.align 2, 0
-_0806CFC8: .4byte 0x082EE940
+_0806CFC8: .4byte sHoennToNationalOrder
 _0806CFCC:
 	movs r0, #0
 _0806CFCE:
@@ -12217,7 +12217,7 @@ _0806D556:
 _0806D560: .4byte 0x02022C90
 _0806D564: .4byte gTrainers
 _0806D568: .4byte 0x0203886A
-_0806D56C: .4byte 0x082FA85A
+_0806D56C: .4byte sFriendshipEventModifiers
 	thumb_func_end AdjustFriendship
 
 	thumb_func_start MonGainEVs
@@ -13957,7 +13957,7 @@ _0806E2A4:
 	movs r0, #1
 	b _0806E2C4
 	.align 2, 0
-_0806E2B4: .4byte 0x082FA876
+_0806E2B4: .4byte sHMMoves
 _0806E2B8: .4byte 0x0000FFFF
 _0806E2BC:
 	ldrh r0, [r1]
@@ -14256,7 +14256,7 @@ _0806E4D6:
 	adds r0, r1, #0
 	b _0806E4EE
 	.align 2, 0
-_0806E4E0: .4byte 0x082FA888
+_0806E4E0: .4byte sAlteringCaveWildMonHeldItems
 _0806E4E4:
 	adds r2, #4
 	adds r1, #1
@@ -14716,10 +14716,10 @@ _0806E832:
 	strh r0, [r1, #0xe]
 	b _0806E884
 	.align 2, 0
-_0806E868: .4byte 0x082FA50F
+_0806E868: .4byte sMonAnimationDelayTable
 _0806E86C: .4byte 0x0806E6FD
 _0806E870: .4byte 0x03005B60
-_0806E874: .4byte 0x082FA374
+_0806E874: .4byte sMonFrontAnimIdsTable
 _0806E878:
 	ldr r0, _0806E890
 	adds r0, r4, r0
@@ -14734,7 +14734,7 @@ _0806E886:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E890: .4byte 0x082FA374
+_0806E890: .4byte sMonFrontAnimIdsTable
 _0806E894: .4byte 0x080394FD
 	thumb_func_end DoMonFrontSpriteAnimation
 
@@ -14786,10 +14786,10 @@ _0806E8BA:
 	bl SetSpriteCB_MonAnimDummy
 	b _0806E918
 	.align 2, 0
-_0806E8FC: .4byte 0x082FA50F
+_0806E8FC: .4byte sMonAnimationDelayTable
 _0806E900: .4byte 0x0806E739
 _0806E904: .4byte 0x03005B60
-_0806E908: .4byte 0x082FA374
+_0806E908: .4byte sMonFrontAnimIdsTable
 _0806E90C:
 	ldr r0, _0806E920
 	adds r0, r4, r0
@@ -14801,7 +14801,7 @@ _0806E918:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E920: .4byte 0x082FA374
+_0806E920: .4byte sMonFrontAnimIdsTable
 	thumb_func_end PokemonSummaryDoMonAnimation
 
 	thumb_func_start StopPokemonAnimationDelayTask
@@ -15377,7 +15377,7 @@ _0806ED1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806ED28: .4byte 0x082FA8B4
+_0806ED28: .4byte sSpriteTemplate_64x64
 _0806ED2C: .4byte gAnims_MonPic
 	thumb_func_end InitMonSpritesGfx_FullParty
 

@@ -2670,7 +2670,7 @@ _081AF4CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF4E0: .4byte 0x085DFB14
+_081AF4E0: .4byte sSubsprite_RedOutline1
 _081AF4E4: .4byte sSubsprite_RedOutline2
 _081AF4E8: .4byte sSubsprite_RedOutline7
 _081AF4EC: .4byte sSubsprite_RedOutline8

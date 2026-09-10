@@ -545,7 +545,7 @@ _0801243C:
 	.align 2, 0
 _080124B8: .4byte sWindowTemplate_5PlayerList
 _080124BC: .4byte sWindowTemplate_NumPlayerMode
-_080124C0: .4byte 0x082C08A4
+_080124C0: .4byte sText_BButtonCancel
 _080124C4: .4byte 0x03006050
 _080124C8: .4byte sListMenuTemplate_PossibleGroupMembers
 .LTask_TryBecomeLinkLeader_Case4:
@@ -943,7 +943,7 @@ _080127E4:
 	.align 2, 0
 _080127F8: .4byte 0x02021C40
 _080127FC: .4byte 0x02021C7C
-_08012800: .4byte 0x082C0948
+_08012800: .4byte sText_AnOKWasSentToPlayer
 _08012804: .4byte 0x020228E1
 _08012808:
 	ldrb r1, [r5, #0x13]
@@ -1356,7 +1356,7 @@ _08012B64: .4byte sText_PlayerContactedYouShareX
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08012B74: .4byte 0x082C08F8
+_08012B74: .4byte sText_PlayerContactedYouAddToMembers
 	thumb_func_end Leader_GetAcceptNewMemberPrompt
 
 	thumb_func_start GetYouDeclinedTheOfferMessage
@@ -1383,7 +1383,7 @@ _08012B98:
 	bl StringExpandPlaceholders
 	b _08012BAA
 	.align 2, 0
-_08012BA0: .4byte 0x082C0EE0
+_08012BA0: .4byte sText_OfferDeclined1
 _08012BA4:
 	ldr r1, _08012BB0
 	bl StringExpandPlaceholders
@@ -1391,7 +1391,7 @@ _08012BAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08012BB0: .4byte 0x082C0EF4
+_08012BB0: .4byte sText_OfferDeclined2
 	thumb_func_end GetYouDeclinedTheOfferMessage
 
 	thumb_func_start GetYouAskedToJoinGroupPleaseWaitMessage
@@ -1445,7 +1445,7 @@ _08012BD0: @ jump table
 	bl StringExpandPlaceholders
 	b .LGetYouAskedToJoinGroupPleaseWaitMessage_Case4_7_11_12_16_17_18_19_20_21
 	.align 2, 0
-_08012C4C: .4byte 0x082C1C80
+_08012C4C: .4byte sText_AwaitingPlayersResponse
 .LGetYouAskedToJoinGroupPleaseWaitMessage_Case2_8_9_10_14_15_22_23_24_25_26:
 	ldr r1, _08012C5C
 	adds r0, r2, #0
@@ -1454,7 +1454,7 @@ _08012C4C: .4byte 0x082C1C80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08012C5C: .4byte 0x082C1C94
+_08012C5C: .4byte sText_PlayerHasBeenAskedToRegisterYouPleaseWait
 	thumb_func_end GetYouAskedToJoinGroupPleaseWaitMessage
 
 	thumb_func_start GetGroupLeaderSentAnOKMessage
@@ -1508,7 +1508,7 @@ _08012C7C: @ jump table
 	bl StringExpandPlaceholders
 	b .LGetGroupLeaderSentAnOKMessage_Case4_7_11_12_16_17_18_19_20_21
 	.align 2, 0
-_08012CF8: .4byte 0x082C09F8
+_08012CF8: .4byte sText_PlayerSentBackOK
 .LGetGroupLeaderSentAnOKMessage_Case2_8_9_10_14_15_22_23_24_25_26:
 	ldr r1, _08012D08
 	adds r0, r2, #0
@@ -1517,7 +1517,7 @@ _08012CF8: .4byte 0x082C09F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08012D08: .4byte 0x082C0A10
+_08012D08: .4byte sText_PlayerOKdRegistration
 	thumb_func_end GetGroupLeaderSentAnOKMessage
 
 	thumb_func_start Leader_SetStateIfMemberListChanged
@@ -2358,7 +2358,7 @@ _08013408:
 	.align 2, 0
 _0801342C: .4byte 0x02021C40
 _08013430: .4byte sLinkGroupActivityNameTexts
-_08013434: .4byte 0x082C0A4C
+_08013434: .4byte sText_AwaitingOtherMembers
 _08013438:
 	ldrb r0, [r6, #0x15]
 	adds r2, r0, #0
@@ -4663,7 +4663,7 @@ _080147F0:
 	.align 2, 0
 _08014860: .4byte 0x02021C40
 _08014864: .4byte 0x02021C7C
-_08014868: .4byte 0x082C0948
+_08014868: .4byte sText_AnOKWasSentToPlayer
 _0801486C:
 	ldrb r1, [r5, #0x13]
 	lsls r1, r1, #5
@@ -4953,7 +4953,7 @@ _08014A78: @ jump table
 	strb r0, [r7, #8]
 	b _08014DA8
 	.align 2, 0
-_08014AEC: .4byte 0x082C19CC
+_08014AEC: .4byte sText_ChooseTrainer
 .LTask_CardOrNewsWithFriend_Case2:
 	ldr r0, [r7, #4]
 	movs r1, #4
@@ -5146,7 +5146,7 @@ _08014C84: .4byte 0x03002360
 	strb r0, [r7, #8]
 	b _08014DA8
 	.align 2, 0
-_08014CA4: .4byte 0x082C1C80
+_08014CA4: .4byte sText_AwaitingPlayersResponse
 _08014CA8: .4byte 0x02021C40
 .LTask_CardOrNewsWithFriend_Case5:
 	ldr r0, _08014CE4
@@ -5195,7 +5195,7 @@ _08014CF6:
 	bl RfuSetStatus
 	b _08014DA8
 	.align 2, 0
-_08014D08: .4byte 0x082C09F8
+_08014D08: .4byte sText_PlayerSentBackOK
 .LTask_CardOrNewsWithFriend_Case6_8_10:
 	ldrb r0, [r7, #0xe]
 	movs r1, #0
@@ -5367,7 +5367,7 @@ _08014E24: @ jump table
 	strb r0, [r5, #8]
 	b _0801510C
 	.align 2, 0
-_08014E9C: .4byte 0x082C1C3C
+_08014E9C: .4byte sText_SearchingForWirelessSystemWait
 .LTask_CardOrNewsOverWireless_Case2:
 	ldr r0, [r5, #4]
 	movs r1, #4
@@ -5533,7 +5533,7 @@ _08014FE4: .4byte 0x03002360
 	strb r0, [r5, #8]
 	b _0801510C
 	.align 2, 0
-_08015004: .4byte 0x082C1CB8
+_08015004: .4byte sText_AwaitingResponseFromWirelessSystem
 _08015008: .4byte 0x02021C40
 .LTask_CardOrNewsOverWireless_Case5:
 	ldr r0, _08015044
@@ -5582,7 +5582,7 @@ _08015056:
 	bl RfuSetStatus
 	b _0801510C
 	.align 2, 0
-_08015068: .4byte 0x082C0AAC
+_08015068: .4byte sText_WirelessLinkEstablished
 .LTask_CardOrNewsOverWireless_Case6_8_10_12:
 	ldrb r0, [r5, #0x13]
 	cmp r0, #0
@@ -6277,7 +6277,7 @@ _080156A2:
 	bl ScheduleFieldMessageAndExit
 	b _080156C0
 	.align 2, 0
-_080156B4: .4byte 0x082C0FE0
+_080156B4: .4byte sText_TrainerAppearsBusy
 _080156B8:
 	ldr r1, _080156E8
 	movs r0, #0x1e
@@ -6302,7 +6302,7 @@ _080156D2:
 	movs r0, #0x26
 	bl _0801638A
 	.align 2, 0
-_080156E8: .4byte 0x082C0FE0
+_080156E8: .4byte sText_TrainerAppearsBusy
 _080156EC: .4byte 0x020228E0
 _080156F0: .4byte 0x030031C4
 _080156F4: .4byte 0x0202257C
@@ -6454,7 +6454,7 @@ _08015838: .4byte 0x020228E0
 	bl _0801638A
 	.align 2, 0
 _0801584C: .4byte 0x02021C7C
-_08015850: .4byte 0x082C12C4
+_08015850: .4byte sText_TrainerBattleBusy
 .LTask_RunUnionRoom_Case27:
 	adds r0, r6, #0
 	bl PollPartnerYesNoResponse
@@ -6526,7 +6526,7 @@ _080158D4: .4byte 0x020228F4
 	.align 2, 0
 _080158F0: .4byte 0x030031C4
 _080158F4: .4byte 0x02021C7C
-_080158F8: .4byte 0x082C12C4
+_080158F8: .4byte sText_TrainerBattleBusy
 _080158FC:
 	adds r0, r6, #0
 	bl PollPartnerYesNoResponse
@@ -6954,7 +6954,7 @@ _08015CA4:
 	.align 2, 0
 _08015CB8: .4byte 0x03002360
 _08015CBC: .4byte 0x02021C7C
-_08015CC0: .4byte 0x082C0F04
+_08015CC0: .4byte sText_ChatEnded
 .LTask_RunUnionRoom_Case35:
 	ldr r1, _08015CD0
 	movs r0, #9
@@ -7044,7 +7044,7 @@ _08015D4A:
 	.align 2, 0
 _08015D7C: .4byte 0x020228E0
 _08015D80: .4byte 0x02021C7C
-_08015D84: .4byte 0x082C1310
+_08015D84: .4byte sText_NeedTwoMonsOfLevel30OrLower2
 _08015D88:
 	adds r0, r5, #0
 	bl Rfu_SendPacket
@@ -7222,7 +7222,7 @@ _08015EF0:
 	b _08015F4C
 	.align 2, 0
 _08015F0C: .4byte 0x02021C7C
-_08015F10: .4byte 0x082C1864
+_08015F10: .4byte sText_CancelRegistrationOfEgg
 _08015F14:
 	ldr r4, _08015F58
 	bl GetHostRfuGameData
@@ -7257,7 +7257,7 @@ _08015F58: .4byte 0x02021C40
 _08015F5C: .4byte gSpeciesNames
 _08015F60: .4byte 0x02021C54
 _08015F64: .4byte 0x02021C7C
-_08015F68: .4byte 0x082C1844
+_08015F68: .4byte sText_CancelRegistrationOfMon
 .LTask_RunUnionRoom_Case43:
 	adds r0, r6, #0
 	adds r0, #0x16
@@ -7578,7 +7578,7 @@ _080161D8:
 	.align 2, 0
 _08016200: .4byte 0x02021C40
 _08016204: .4byte 0x02021C54
-_08016208: .4byte 0x082EBC88
+_08016208: .4byte gTypeNames
 _0801620C: .4byte sText_DontHaveTypeTrainerWants
 _08016210:
 	ldr r0, _0801623C
@@ -7604,7 +7604,7 @@ _08016234:
 	.align 2, 0
 _0801623C: .4byte 0x02021C40
 _08016240: .4byte 0x02021C54
-_08016244: .4byte 0x082EBC88
+_08016244: .4byte gTypeNames
 _08016248: .4byte sText_DontHaveEggTrainerWants
 .LTask_RunUnionRoom_Case49:
 	adds r0, r6, #0
@@ -10192,7 +10192,7 @@ _080175DE:
 	bx r1
 	.align 2, 0
 _080175E4: .4byte 0x02021C7C
-_080175E8: .4byte 0x082C0FE0
+_080175E8: .4byte sText_TrainerAppearsBusy
 	thumb_func_end UnionRoomGetPlayerInteractionResponse
 
 	thumb_func_start nullsub_89
@@ -10772,7 +10772,7 @@ _08017A20:
 _08017A34: .4byte 0x020228F4
 _08017A38: .4byte gSpeciesNames
 _08017A3C: .4byte 0x03007630
-_08017A40: .4byte 0x082C0EA8
+_08017A40: .4byte sText_OfferToTradeEgg
 _08017A44:
 	movs r4, #0
 	adds r5, #0x58
@@ -10814,7 +10814,7 @@ _08017A74: .4byte sText_ShowTrainerCard
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08017A90: .4byte 0x082C0ED4
+_08017A90: .4byte sText_ChatDropped
 	thumb_func_end GetChatLeaderActionRequestMessage
 
 	thumb_func_start PollPartnerYesNoResponse

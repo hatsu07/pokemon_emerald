@@ -1,12 +1,15 @@
 	@ Six JP-only bytes following the 22-entry table.
 	.byte 0xF7, 0x00, 0xAF, 0xF7, 0x01, 0xFF
+.globl sTextboxBorder_Pal
 sTextboxBorder_Pal:
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	.incbin "build/graphics/mystery_gift/palettes/sTextboxBorder_Pal.gbapal"
+.globl sTextboxBorder_Gfx
 sTextboxBorder_Gfx:
 	@ GBA LZ77 stream, decompressed size 0x100 bytes.
 	@ Mystery Gift textbox border tiles; exact LZ77 rebuilt from editable PNG.
 	.incbin "build/graphics/mystery_gift/textbox_border.4bpp.lz"
+.globl sBGTemplates
 sBGTemplates:
 	.4byte 0x000000F8 @ BG0: charBase=2, mapBase=15, priority=0
 	.4byte 0x000010E1 @ BG1: charBase=0, mapBase=14, priority=1
@@ -43,6 +46,7 @@ sWindowTemplate_MysteryGiftUnused:
 sWindowTemplate_MysteryGiftDummy:
 	.byte 0xFF, 0, 0, 0, 0, 0
 	.2byte 0
+.globl sWindowTemplate_YesNoMsg_Wide
 sWindowTemplate_YesNoMsg_Wide:
 	.byte 0 @ bg
 	.byte 1 @ tilemapLeft
@@ -51,6 +55,7 @@ sWindowTemplate_YesNoMsg_Wide:
 	.byte 4 @ height
 	.byte 12 @ paletteNum
 	.2byte 0x00E5 @ baseBlock
+.globl sWindowTemplate_YesNoMsg
 sWindowTemplate_YesNoMsg:
 	.byte 0 @ bg
 	.byte 1 @ tilemapLeft
@@ -59,6 +64,7 @@ sWindowTemplate_YesNoMsg:
 	.byte 4 @ height
 	.byte 12 @ paletteNum
 	.2byte 0x00E5 @ baseBlock
+.globl sWindowTemplate_GiftSelect
 sWindowTemplate_GiftSelect:
 	.byte 0 @ bg
 	.byte 1 @ tilemapLeft
@@ -67,6 +73,7 @@ sWindowTemplate_GiftSelect:
 	.byte 4 @ height
 	.byte 12 @ paletteNum
 	.2byte 0x00E5 @ baseBlock
+.globl sWindowTemplate_ThreeOptions
 sWindowTemplate_ThreeOptions:
 	.byte 0 @ bg
 	.byte 8 @ tilemapLeft
@@ -75,6 +82,7 @@ sWindowTemplate_ThreeOptions:
 	.byte 6 @ height
 	.byte 12 @ paletteNum
 	.2byte 0x0155 @ baseBlock
+.globl sWindowTemplate_YesNoBox
 sWindowTemplate_YesNoBox:
 	.byte 0 @ bg
 	.byte 23 @ tilemapLeft
@@ -83,6 +91,7 @@ sWindowTemplate_YesNoBox:
 	.byte 4 @ height
 	.byte 12 @ paletteNum
 	.2byte 0x0155 @ baseBlock
+.globl sWindowTemplate_GiftSelect_3Options
 sWindowTemplate_GiftSelect_3Options:
 	.byte 0 @ bg
 	.byte 22 @ tilemapLeft
@@ -91,6 +100,7 @@ sWindowTemplate_GiftSelect_3Options:
 	.byte 8 @ height
 	.byte 12 @ paletteNum
 	.2byte 0x0155 @ baseBlock
+.globl sWindowTemplate_GiftSelect_2Options
 sWindowTemplate_GiftSelect_2Options:
 	.byte 0 @ bg
 	.byte 22 @ tilemapLeft
@@ -99,6 +109,7 @@ sWindowTemplate_GiftSelect_2Options:
 	.byte 6 @ height
 	.byte 12 @ paletteNum
 	.2byte 0x0155 @ baseBlock
+.globl sWindowTemplate_GiftSelect_1Option
 sWindowTemplate_GiftSelect_1Option:
 	.byte 0 @ bg
 	.byte 22 @ tilemapLeft
@@ -159,6 +170,7 @@ gText_Cancel2:
 	@ address range through .Lbatch81_text_start_slot_2C251C, so define the semantic alias here.
 	.globl gText_WirelessCommunication
 	.set gText_WirelessCommunication, .Lbatch81_text_start_slot_2C251C + 0xC
+.globl sListMenuItems_CardsOrNews
 sListMenuItems_CardsOrNews:
 	.4byte gText_WonderCards
 	.4byte 0
@@ -166,6 +178,7 @@ sListMenuItems_CardsOrNews:
 	.4byte 1
 	.4byte gText_Exit3
 	.4byte -2 @ LIST_CANCEL
+.globl sListMenuItems_WirelessOrFriend
 sListMenuItems_WirelessOrFriend:
 	.4byte gText_WirelessCommunication
 	.4byte 0
@@ -173,6 +186,7 @@ sListMenuItems_WirelessOrFriend:
 	.4byte 1
 	.4byte gText_Cancel2
 	.4byte -2 @ LIST_CANCEL
+.globl sListMenuTemplate_ThreeOptions
 sListMenuTemplate_ThreeOptions:
 	.4byte 0 @ items; supplied at runtime
 	.4byte ListMenuDefaultCursorMoveFunc
@@ -245,6 +259,7 @@ sListMenuItems_Receive:
 	.4byte 0
 	.4byte gText_Cancel2
 	.4byte -2 @ LIST_CANCEL
+.globl sListMenu_ReceiveSendToss
 sListMenu_ReceiveSendToss:
 	.4byte sListMenuItems_ReceiveSendToss
 	.4byte ListMenuDefaultCursorMoveFunc
@@ -259,6 +274,7 @@ sListMenu_ReceiveSendToss:
 	.byte (3 << 4) | 1 @ cursorShadowPal=3, fillValue=1
 	.byte (0 << 6) | (0 << 3) | 1 @ scrollMultiple=0, itemVerticalPadding=0, lettersSpacing=1
 	.byte (0 << 6) | 1 @ cursorKind=0, fontId=1
+.globl sListMenu_ReceiveToss
 sListMenu_ReceiveToss:
 	.4byte sListMenuItems_ReceiveToss
 	.4byte ListMenuDefaultCursorMoveFunc
@@ -273,6 +289,7 @@ sListMenu_ReceiveToss:
 	.byte (3 << 4) | 1 @ cursorShadowPal=3, fillValue=1
 	.byte (0 << 6) | (0 << 3) | 0 @ scrollMultiple=0, itemVerticalPadding=0, lettersSpacing=0
 	.byte (0 << 6) | 1 @ cursorKind=0, fontId=1
+.globl sListMenu_ReceiveSend
 sListMenu_ReceiveSend:
 	.4byte sListMenuItems_ReceiveSend
 	.4byte ListMenuDefaultCursorMoveFunc
@@ -287,6 +304,7 @@ sListMenu_ReceiveSend:
 	.byte (3 << 4) | 1 @ cursorShadowPal=3, fillValue=1
 	.byte (0 << 6) | (0 << 3) | 1 @ scrollMultiple=0, itemVerticalPadding=0, lettersSpacing=1
 	.byte (0 << 6) | 1 @ cursorKind=0, fontId=1
+.globl sListMenu_Receive
 sListMenu_Receive:
 	.4byte sListMenuItems_Receive
 	.4byte ListMenuDefaultCursorMoveFunc
@@ -353,6 +371,7 @@ sUnusedMenuTexts:
 
 	@ src/strings.c:1054 gText_DontHaveCardNewOneInput
 .Lbatch81_text_start_slot_2C26C4: @ 0x082C26C4
+.globl gText_DontHaveCardNewOneInput
 gText_DontHaveCardNewOneInput:
 	.string "ふしぎなカードを もっていないので\nあたらしく カードを よみこみます{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C26C4) > 0x24
@@ -364,6 +383,7 @@ gText_DontHaveCardNewOneInput:
 
 	@ src/strings.c:1055 gText_DontHaveNewsNewOneInput
 .Lbatch81_text_start_slot_2C26E8: @ 0x082C26E8
+.globl gText_DontHaveNewsNewOneInput
 gText_DontHaveNewsNewOneInput:
 	.string "ふしぎなニュースを もっていないので\nあたらしく ニュースを よみこみます{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C26E8) > 0x26
@@ -797,12 +817,14 @@ gText_PickOKCancel: @ 0x082C2B50
 	.error "gText_PickOKCancel must retain its original byte length"
 	.endif
 	.space 0x1, 0x00
+.globl sTextColors_Header
 sTextColors_Header:
 	.byte 0, 1, 2 @ TRANSPARENT, WHITE, DARK_GRAY
 	.byte 0 @ alignment
 sTextColors_Header_Copy:
 	.byte 0, 1, 2 @ TRANSPARENT, WHITE, DARK_GRAY
 	.byte 0 @ alignment
+.globl sMG_Ereader_TextColor_2
 sMG_Ereader_TextColor_2:
 	.byte 1, 2, 3 @ WHITE, DARK_GRAY, LIGHT_GRAY
 
@@ -838,8 +860,10 @@ sUnionRoomGroupOffsets:
 	.byte 0, -1
 	.byte -1, 0
 	.byte 0, 1
+.globl sOppositeFacingDirection
 sOppositeFacingDirection:
 	.byte 0, 2, 1, 4, 3 @ NONE, NORTH, SOUTH, EAST, WEST
+.globl sMemberFacingDirections
 sMemberFacingDirections:
 	.byte 1, 3, 1, 4, 2 @ SOUTH, WEST, SOUTH, EAST, NORTH
 sUnionRoomLocalIds:
@@ -851,13 +875,17 @@ sDebugFile_RfuUnionTool:
 	.space 3, 0 @ alignment
 sRfuUnionToolAssertLine:
 	.4byte 48
+.globl sAssert_UnionObjWorkNotNull
 sAssert_UnionObjWorkNotNull:
 	.asciz "UnionObjWork != NULL"
+.globl sMovement_UnionPlayerExit
 sMovement_UnionPlayerExit:
 	.byte 0x9C, 0xFE @ FLY_UP, STEP_END
+.globl sMovement_UnionPlayerEnter
 sMovement_UnionPlayerEnter:
 	.byte 0x9D, 0xFE @ FLY_DOWN, STEP_END
 	.space 3, 0 @ alignment
+.globl sWirelessStatusPalettes
 sWirelessStatusPalettes:
 	@ ANALYSIS: SEMANTIC_NUMERIC_WIRELESS_STATUS_PALETTES
 	@ palette 0
@@ -877,21 +905,25 @@ sWirelessStatusPalettes:
 	@ palette 13
 	@ palette 14
 	@ palette 15
+.globl sWirelessStatusBgTiles_Gfx
 sWirelessStatusBgTiles_Gfx:
 	@ GBA LZ77: decompressed=0x800, stream=0x210, stored=0x210
 	.incbin "build/graphics/mystery_gift/wireless_status_bg_tiles.4bpp.lz"
 	.if (. - sWirelessStatusBgTiles_Gfx) > 0x210
 	.error "sWirelessStatusBgTiles_Gfx exceeds its exact ROM slot"
 	.endif
+.globl sWirelessStatusBgTiles_Tilemap
 sWirelessStatusBgTiles_Tilemap:
 	@ GBA LZ77: decompressed=0x800, stream=0x193, stored=0x194
 	.incbin "build/graphics/mystery_gift/wireless_status_bg_tiles.bin.lz"
 	.if (. - sWirelessStatusBgTiles_Tilemap) > 0x194
 	.error "sWirelessStatusBgTiles_Tilemap exceeds its exact ROM slot"
 	.endif
+.globl sWirelessStatusBgTemplates
 sWirelessStatusBgTemplates:
 	.4byte 0x000001F8 @ bg=0, charBase=2, mapBase=31, priority=0
 	.4byte 0x00001081 @ bg=1, charBase=0, mapBase=8, priority=1
+.globl sWirelessStatusWindowTemplates
 sWirelessStatusWindowTemplates:
 	@ WIN_TITLE
 	.byte 0, 6, 0, 24, 3, 15
@@ -980,12 +1012,14 @@ gText_F703Players: @ 0x082C3232
 	.space 0x5 - (. - gText_F703Players)
 	.endif
 	.space 0x1, 0x00
+.globl sWirelessStatusHeaderTexts
 sWirelessStatusHeaderTexts:
 	.4byte gText_WirelessCommStatus
 	.4byte gText_PeopleTrading
 	.4byte gText_PeopleBattling
 	.4byte gText_PeopleInUnionRoom
 	.4byte gText_PeopleCommunicating
+.globl sWirelessStatusActivityGroupInfo
 sWirelessStatusActivityGroupInfo:
 	@ ANALYSIS: SEMANTIC_NUMERIC_WIRELESS_STATUS_TABLE
 	.byte 0x01, 0x01, 2 @ BATTLE_SINGLE, BATTLE, 2
@@ -1020,8 +1054,10 @@ sWirelessStatusActivityGroupInfo:
 	.byte 0x1C, 0x01, 2 @ BATTLE_TOWER, BATTLE, 2
 	.byte 0x0E, 0x01, 2 @ BATTLE_TOWER_OPEN, BATTLE, 2
 	.space 3, 0 @ alignment
+.globl sUnionRoomBattleBgTemplates
 sUnionRoomBattleBgTemplates:
 	.4byte 0x000001FC @ bg=0, charBase=3, mapBase=31
+.globl sUnionRoomBattleWindowTemplates
 sUnionRoomBattleWindowTemplates:
 	@ message window
 	.byte 0, 3, 15, 24, 4, 14
@@ -1029,6 +1065,7 @@ sUnionRoomBattleWindowTemplates:
 	@ DUMMY_WIN_TEMPLATE
 	.byte 255, 0, 0, 0, 0, 0
 	.2byte 0x0000
+.globl sUnionRoomBattleTextColors
 sUnionRoomBattleTextColors:
 	.byte 1, 2, 3 @ WHITE, DARK_GRAY, LIGHT_GRAY
 
@@ -1067,20 +1104,26 @@ gText_RefusedBattle: @ 0x082C32F3
 	.if (. - gText_RefusedBattle) < 0x11
 	.space 0x11 - (. - gText_RefusedBattle)
 	.endif
+.globl sReceivedGiftFlags
 sReceivedGiftFlags:
 	.2byte 0x013A, 0x013B, 0x013C, 0x013D, 0x013E, 0x013F, 0x0140, 0x0141, 0x0142, 0x0143, 0x0144, 0x0145, 0x0146, 0x0147, 0x0148, 0x0149, 0x014A, 0x014B, 0x014C, 0x014D
+.globl sDebugFile_MEvent
 sDebugFile_MEvent:
 	.asciz "mevent.c"
 	.space 3, 0 @ alignment
+.globl sMEventAssertLine
 sMEventAssertLine:
 	.4byte 48
+.globl sCard_TextColorTable
 sCard_TextColorTable:
 	.byte 0, 2, 3 @ TRANSPARENT, DARK_GRAY, LIGHT_GRAY
 	.byte 0, 1, 2 @ TRANSPARENT, WHITE, DARK_GRAY
 	.space 2, 0 @ alignment
+.globl sCard_FooterTextOffsets
 sCard_FooterTextOffsets:
 	.byte 7, 4, 7
 	.byte 0 @ alignment
+.globl sCard_WindowTemplates
 sCard_WindowTemplates:
 	@ CARD_WIN_HEADER
 	.byte 1, 1, 1, 25, 4, 2
@@ -1216,10 +1259,12 @@ sStampShadowGfx: @ 0x082C41C8
 	.if (. - sStampShadowGfx) > 0x64
 	.error "sStampShadowGfx exceeds its exact ROM slot"
 	.endif
+.globl sSpriteSheet_StampShadow
 sSpriteSheet_StampShadow:
 	.4byte sStampShadowGfx
 	.2byte 0x0100 @ size
 	.2byte 0x8000 @ TAG_STAMP_SHADOW
+.globl sSpritePalettes_StampShadow
 sSpritePalettes_StampShadow:
 	.4byte sStampShadowPal1
 	.2byte 0x8000 @ TAG_STAMP_SHADOW
@@ -1245,6 +1290,7 @@ sSpritePalettes_StampShadow:
 	.4byte sStampShadowPal8
 	.2byte 0x8000 @ TAG_STAMP_SHADOW
 	.2byte 0 @ padding
+.globl sSpriteTemplate_StampShadow
 sSpriteTemplate_StampShadow:
 	.2byte 0x8000 @ tileTag
 	.2byte 0x8000 @ paletteTag
@@ -1253,6 +1299,7 @@ sSpriteTemplate_StampShadow:
 	.4byte 0 @ images
 	.4byte gDummySpriteAffineAnimTable @ gDummySpriteAffineAnimTable
 	.4byte SpriteCallbackDummy @ SpriteCallbackDummy
+.globl sCardGraphics
 sCardGraphics:
 	@ bgType 0
 	.byte 0x01, 0x00, 0x00, 0x00 @ packed palettes + padding
@@ -1294,10 +1341,12 @@ sCardGraphics:
 	.4byte sWonderCardBgGfx8
 	.4byte sWonderCardBgTilemap8
 	.4byte sWonderCardBgPal8
+.globl sNews_TextColorTable
 sNews_TextColorTable:
 	.byte 0, 2, 3 @ TRANSPARENT, DARK_GRAY, LIGHT_GRAY
 	.byte 0, 1, 2 @ TRANSPARENT, WHITE, DARK_GRAY
 	.space 2, 0 @ alignment
+.globl sNews_WindowTemplates
 sNews_WindowTemplates:
 	@ NEWS_WIN_TITLE
 	.byte 0, 1, 0, 28, 3, 2
@@ -1305,6 +1354,7 @@ sNews_WindowTemplates:
 	@ NEWS_WIN_BODY
 	.byte 2, 1, 3, 28, 20, 2
 	.2byte 0x007C
+.globl sNews_ArrowsTemplate
 sNews_ArrowsTemplate:
 	@ ScrollArrowsTemplate (up/down arrows, thresholds/tags)
 	.byte 0x02, 0xE8, 0x18, 0x03, 0xE8, 0x98, 0x00, 0x00, 0x02, 0x00, 0x00, 0x10, 0x00, 0x10, 0x00, 0x00
@@ -1387,6 +1437,7 @@ sWonderNewsTilemap8: @ 0x082C4918
 	.if (. - sWonderNewsTilemap8) > 0xDC
 	.error "sWonderNewsTilemap8 exceeds its exact ROM slot"
 	.endif
+.globl sNewsGraphics
 sNewsGraphics:
 	@ bgType 0
 	.byte 0x01, 0x00, 0x00, 0x00 @ packed palettes + padding
@@ -1428,29 +1479,37 @@ sNewsGraphics:
 	.4byte sWonderNewsGfx8
 	.4byte sWonderNewsTilemap8
 	.4byte sWonderNewsPal8
+.globl sDebugFile_MEventServer
 sDebugFile_MEventServer:
 	.asciz "mevent_server.c"
+.globl sAssert_MEventSendSize
 sAssert_MEventSendSize:
 	.asciz "size <= ME_SEND_BUF_SIZE"
 	.space 3, 0 @ alignment
+.globl sAssert_MEventCmdParameterNull
 sAssert_MEventCmdParameterNull:
 	.asciz "cmd->parameter == NULL"
 	.space 1, 0 @ alignment
+.globl sAssert_MEventCmdFlagFalse
 sAssert_MEventCmdFlagFalse:
 	.asciz "cmd->flag == FALSE"
 	.space 1, 0 @ alignment
+.globl sAssert_MEventCmdFlagFalseParameterNull
 sAssert_MEventCmdFlagFalseParameterNull:
 	.asciz "cmd->flag == FALSE && cmd->parameter == NULL"
 	.space 3, 0 @ alignment
+.globl sMEventServerMainSeqFuncs
 sMEventServerMainSeqFuncs:
 	.4byte common_mainseq_0
 	.4byte common_mainseq_1
 	.4byte common_mainseq_2
 	.4byte common_mainseq_3
 	.4byte common_mainseq_4
+.globl sAssert_MEventServerMainSeqInRange
 sAssert_MEventServerMainSeqInRange:
 	.asciz "svr->mainseqno < NELEMS(func_tbl)"
 	.space 2, 0 @ alignment
+.globl sMEventClientMainSeqFuncs
 sMEventClientMainSeqFuncs:
 	.4byte mainseq_0 @ Client_Init
 	.4byte mainseq_1 @ Client_Done
@@ -1742,6 +1801,7 @@ sServerScript_NothingSent: @ 0x082C4F30
 	.4byte 0 @ SVR_RETURN
 	.4byte 0x0 @ flag / size
 	.4byte 0
+.globl gMysteryGiftServerScript_SendWonderNews
 gMysteryGiftServerScript_SendWonderNews: @ 0x082C4F60
 	@ ANALYSIS: SEMANTIC_NUMERIC_MYSTERY_GIFT_SERVER_SCRIPT
 	.4byte 27 @ SVR_COPY_SAVED_NEWS
@@ -1768,6 +1828,7 @@ gMysteryGiftServerScript_SendWonderNews: @ 0x082C4F60
 	.4byte 3 @ SVR_GOTO
 	.4byte 0x0 @ flag / size
 	.4byte sServerScript_SendNews
+.globl gMysteryGiftServerScript_SendWonderCard
 gMysteryGiftServerScript_SendWonderCard: @ 0x082C4FC0
 	@ ANALYSIS: SEMANTIC_NUMERIC_MYSTERY_GIFT_SERVER_SCRIPT
 	.4byte 26 @ SVR_COPY_SAVED_CARD

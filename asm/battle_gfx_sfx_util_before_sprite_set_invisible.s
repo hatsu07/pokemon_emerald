@@ -1895,9 +1895,9 @@ BattleLoadAllHealthBoxesGfxAtOnce: @ 0x0805DC18
 	movs r5, #2
 	b _0805DC72
 	.align 2, 0
-_0805DC44: .4byte 0x082FCB20
-_0805DC48: .4byte 0x082FCAC8
-_0805DC4C: .4byte 0x082FCAD0
+_0805DC44: .4byte sSpritePalettes_HealthBoxHealthBar
+_0805DC48: .4byte sSpriteSheet_SinglesPlayerHealthbox
+_0805DC4C: .4byte sSpriteSheet_SinglesOpponentHealthbox
 _0805DC50:
 	ldr r4, _0805DC98
 	adds r0, r4, #0
@@ -1934,10 +1934,10 @@ _0805DC92:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805DC98: .4byte 0x082FCAD8
-_0805DC9C: .4byte 0x082FCAE8
+_0805DC98: .4byte sSpriteSheets_DoublesPlayerHealthbox_0
+_0805DC9C: .4byte sSpriteSheets_DoublesOpponentHealthbox_0
 _0805DCA0: .4byte 0x02023D1A
-_0805DCA4: .4byte 0x082FCB00
+_0805DCA4: .4byte sSpriteSheets_HealthBar
 	thumb_func_end BattleLoadAllHealthBoxesGfxAtOnce
 
 	thumb_func_start BattleLoadAllHealthBoxesGfx
@@ -1961,7 +1961,7 @@ _0805DCB8:
 	bl LoadSpritePalette
 	b _0805DDCA
 	.align 2, 0
-_0805DCD0: .4byte 0x082FCB20
+_0805DCD0: .4byte sSpritePalettes_HealthBoxHealthBar
 _0805DCD4:
 	bl IsDoubleBattle
 	lsls r0, r0, #0x18
@@ -1980,13 +1980,13 @@ _0805DCD4:
 	b _0805DDCA
 	.align 2, 0
 _0805DCF8: .4byte 0x02022C90
-_0805DCFC: .4byte 0x082FCAF8
+_0805DCFC: .4byte sSpriteSheet_SafariHealthbox
 _0805DD00:
 	ldr r0, _0805DD08
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DD08: .4byte 0x082FCAC8
+_0805DD08: .4byte sSpriteSheet_SinglesPlayerHealthbox
 _0805DD0C:
 	cmp r4, #3
 	bne _0805DD1C
@@ -1994,7 +1994,7 @@ _0805DD0C:
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DD18: .4byte 0x082FCAD0
+_0805DD18: .4byte sSpriteSheet_SinglesOpponentHealthbox
 _0805DD1C:
 	cmp r4, #4
 	bne _0805DD2C
@@ -2018,7 +2018,7 @@ _0805DD3C:
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DD48: .4byte 0x082FCAD8
+_0805DD48: .4byte sSpriteSheets_DoublesPlayerHealthbox_0
 _0805DD4C:
 	cmp r4, #3
 	bne _0805DD5C
@@ -2026,7 +2026,7 @@ _0805DD4C:
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DD58: .4byte 0x082FCAE0
+_0805DD58: .4byte sSpriteSheets_DoublesPlayerHealthbox_1
 _0805DD5C:
 	cmp r4, #4
 	bne _0805DD6C
@@ -2034,7 +2034,7 @@ _0805DD5C:
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DD68: .4byte 0x082FCAE8
+_0805DD68: .4byte sSpriteSheets_DoublesOpponentHealthbox_0
 _0805DD6C:
 	cmp r4, #5
 	bne _0805DD7C
@@ -2042,7 +2042,7 @@ _0805DD6C:
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DD78: .4byte 0x082FCAF0
+_0805DD78: .4byte sSpriteSheets_DoublesOpponentHealthbox_1
 _0805DD7C:
 	cmp r4, #6
 	bne _0805DD8C
@@ -2080,7 +2080,7 @@ _0805DDB4:
 	b _0805DDCA
 	.align 2, 0
 _0805DDC0: .4byte 0x02023D1A
-_0805DDC4: .4byte 0x082FCB00
+_0805DDC4: .4byte sSpriteSheets_HealthBar
 _0805DDC8:
 	movs r6, #1
 _0805DDCA:

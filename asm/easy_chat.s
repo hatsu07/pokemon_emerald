@@ -789,7 +789,7 @@ _0811B0D4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0811B0D8: .4byte 0x08573114
+_0811B0D8: .4byte sQuizLadyEasyChatScreens
 	thumb_func_end GetQuizLadyScreenByFuncId
 
 	thumb_func_start IsFuncIdForQuizLadyScreen
@@ -825,7 +825,7 @@ EnterQuizLadyScreen: @ 0x0811B0F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811B118: .4byte 0x08573114
+_0811B118: .4byte sQuizLadyEasyChatScreens
 	thumb_func_end EnterQuizLadyScreen
 
 	thumb_func_start DoQuizAnswerEasyChatScreen
@@ -9580,7 +9580,7 @@ _0811F158:
 	adds r0, r0, r1
 	b _0811F176
 	.align 2, 0
-_0811F160: .4byte 0x082EACC4
+_0811F160: .4byte gMoveNames
 _0811F164:
 	ldr r1, _0811F17C
 	lsls r0, r0, #3

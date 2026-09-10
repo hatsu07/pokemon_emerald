@@ -308,7 +308,7 @@ _08118AA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08118AD4: .4byte 0x08573008
+_08118AD4: .4byte sBattleIntroSlideFuncs
 _08118AD8: .4byte 0x03005B60
 	thumb_func_end HandleIntroSlide
 

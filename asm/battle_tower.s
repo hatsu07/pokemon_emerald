@@ -947,7 +947,7 @@ _081625E0:
 	bne _0816263A
 	b _0816265C
 	.align 2, 0
-_081625F8: .4byte 0x085DC21C
+_081625F8: .4byte gApprentices
 _081625FC: .4byte 0x03005AF0
 _08162600: .4byte 0xFFFFFE70
 _08162604: .4byte gTowerMaleFacilityClasses
@@ -1131,7 +1131,7 @@ _08162754:
 	ldr r0, _0816276C
 	b _08162796
 	.align 2, 0
-_0816275C: .4byte 0x085DC21C
+_0816275C: .4byte gApprentices
 _08162760: .4byte 0x03005AF0
 _08162764: .4byte 0xFFFFFE70
 _08162768: .4byte gTowerMaleFacilityClasses
@@ -1560,7 +1560,7 @@ _08162A68:
 	.align 2, 0
 _08162AA0: .4byte 0x02022C90
 _08162AA4: .4byte gFacilityClassToPicIndex
-_08162AA8: .4byte 0x085DC21C
+_08162AA8: .4byte gApprentices
 _08162AAC: .4byte 0x03005AF0
 _08162AB0: .4byte 0xFFFFFE70
 _08162AB4:
@@ -1583,7 +1583,7 @@ _08162ACE:
 	bx r1
 	.align 2, 0
 _08162AD4: .4byte gFacilityClassToPicIndex
-_08162AD8: .4byte 0x085DC21C
+_08162AD8: .4byte gApprentices
 	thumb_func_end GetFrontierTrainerFrontSpriteId
 
 	thumb_func_start GetFrontierOpponentClass
@@ -1716,7 +1716,7 @@ _08162BC0:
 	.align 2, 0
 _08162BEC: .4byte 0x02022C90
 _08162BF0: .4byte gFacilityClassToTrainerClass
-_08162BF4: .4byte 0x085DC21C
+_08162BF4: .4byte gApprentices
 _08162BF8:
 	ldr r4, _08162C28
 	ldr r3, _08162C2C
@@ -1745,7 +1745,7 @@ _08162C22:
 	bx r1
 	.align 2, 0
 _08162C28: .4byte gFacilityClassToTrainerClass
-_08162C2C: .4byte 0x085DC21C
+_08162C2C: .4byte gApprentices
 _08162C30: .4byte 0x03005AF0
 _08162C34: .4byte 0xFFFFFE70
 	thumb_func_end GetFrontierOpponentClass
@@ -1835,7 +1835,7 @@ _08162CC0:
 	b _08162D10
 	.align 2, 0
 _08162CE4: .4byte 0x02022C90
-_08162CE8: .4byte 0x085DC21C
+_08162CE8: .4byte gApprentices
 _08162CEC:
 	ldr r3, _08162D18
 	ldr r0, _08162D1C
@@ -1860,7 +1860,7 @@ _08162D10:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08162D18: .4byte 0x085DC21C
+_08162D18: .4byte gApprentices
 _08162D1C: .4byte 0x03005AF0
 _08162D20: .4byte 0xFFFFFE70
 	thumb_func_end GetFrontierTrainerFacilityClass
@@ -2008,7 +2008,7 @@ _08162E1C:
 	b _08162E76
 	.align 2, 0
 _08162E3C: .4byte 0x02022C90
-_08162E40: .4byte 0x085DC21C
+_08162E40: .4byte gApprentices
 _08162E44:
 	ldr r7, _08162E84
 	ldr r0, _08162E88
@@ -2045,7 +2045,7 @@ _08162E7C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08162E84: .4byte 0x085DC21C
+_08162E84: .4byte gApprentices
 _08162E88: .4byte 0x03005AF0
 _08162E8C: .4byte 0xFFFFFE70
 	thumb_func_end GetFrontierTrainerName
@@ -2150,7 +2150,7 @@ _08162F48:
 	movs r0, #0
 	b _08162F62
 	.align 2, 0
-_08162F50: .4byte 0x085DC21C
+_08162F50: .4byte gApprentices
 _08162F54: .4byte 0x03005AF0
 _08162F58: .4byte 0xFFFFFE70
 _08162F5C: .4byte gTowerFemaleFacilityClasses
@@ -5081,7 +5081,7 @@ _081646FC: .4byte 0x02037282
 _08164700: .4byte 0xFFFFFE70
 _08164704: .4byte 0x02021C68
 _08164708: .4byte 0x02021C40
-_0816470C: .4byte 0x082EACC4
+_0816470C: .4byte gMoveNames
 _08164710: .4byte 0x02021C54
 _08164714: .4byte gSpeciesNames
 	thumb_func_end GetPotentialPartnerMoveAndSpecies
