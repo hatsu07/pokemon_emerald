@@ -652,7 +652,7 @@ BagMenu_InitBGs: @ 0x081AADC0
 	bx r0
 	.align 2, 0
 _081AAE24: .4byte 0x0203CB20
-_081AAE28: .4byte 0x085DF7C8
+_081AAE28: .4byte sBgTemplates_ItemMenu
 	thumb_func_end BagMenu_InitBGs
 
 	thumb_func_start LoadBagMenu_Graphics
@@ -1008,7 +1008,7 @@ _081AB0F4: .4byte 0x0203CB44
 _081AB0F8: .4byte 0x0203CB40
 _081AB0FC: .4byte 0x0203CB20
 _081AB100: .4byte 0x03006050
-_081AB104: .4byte 0x085DF7D4
+_081AB104: .4byte sItemListMenu
 _081AB108: .4byte 0x0000082E
 	thumb_func_end LoadBagItemListBuffers
 
@@ -1300,7 +1300,7 @@ _081AB32E:
 	.align 2, 0
 _081AB368: .4byte 0x0203CB24
 _081AB36C: .4byte 0xFFFFFEAD
-_081AB370: .4byte 0x085DF99C
+_081AB370: .4byte gBagMenuHMIcon_Gfx
 _081AB374: .4byte 0x02021C40
 _081AB378: .4byte 0x02021C7C
 _081AB37C: .4byte gText_xVar1
@@ -1370,7 +1370,7 @@ _081AB3FA:
 	.align 2, 0
 _081AB408: .4byte 0x03005AEC
 _081AB40C: .4byte 0x00000496
-_081AB410: .4byte 0x085DF8DC
+_081AB410: .4byte sRegisteredSelect_Gfx
 	thumb_func_end PrintItemQuantityPlusGFX
 
 	thumb_func_start BagMenu_PrintDescription
@@ -1652,7 +1652,7 @@ _081AB62E:
 _081AB634: .4byte 0x0203CB20
 _081AB638: .4byte 0x0000081B
 _081AB63C: .4byte 0x0000081F
-_081AB640: .4byte 0x085DF8CC
+_081AB640: .4byte sBagScrollArrowsTemplate
 _081AB644: .4byte 0x0203CB2A
 	thumb_func_end bag_menu_add_list_scroll_arrow_indicators_maybe
 
@@ -3411,7 +3411,7 @@ _081AC428: .4byte .LOpenContextMenu_JumpTable1
 	.align 2, 0
 _081AC478: .4byte 0x0203CB48
 _081AC47C: .4byte 0x0203CB20
-_081AC480: .4byte 0x085DF87A
+_081AC480: .4byte sContextMenuItems_BattleUse
 _081AC484: .4byte 0x00000828
 _081AC488:
 	ldr r0, _081AC4A0
@@ -3443,7 +3443,7 @@ _081AC4AC:
 	b _081AC7D4
 	.align 2, 0
 _081AC4C4: .4byte 0x0203CB20
-_081AC4C8: .4byte 0x085DF87F
+_081AC4C8: .4byte sContextMenuItems_BerryBlenderCrush
 _081AC4CC: .4byte 0x00000828
 .LOpenContextMenu_Case8:
 	ldr r4, _081AC4FC
@@ -3469,7 +3469,7 @@ _081AC4CC: .4byte 0x00000828
 	.align 2, 0
 _081AC4FC: .4byte 0x0203CB48
 _081AC500: .4byte 0x0203CB20
-_081AC504: .4byte 0x085DF883
+_081AC504: .4byte sContextMenuItems_Apprentice
 _081AC508: .4byte 0x00000828
 _081AC50C:
 	ldr r0, _081AC524
@@ -3511,7 +3511,7 @@ _081AC52C: .4byte 0x00000828
 	.align 2, 0
 _081AC55C: .4byte 0x0203CB48
 _081AC560: .4byte 0x0203CB20
-_081AC564: .4byte 0x085DF885
+_081AC564: .4byte sContextMenuItems_FavorLady
 _081AC568: .4byte 0x00000828
 _081AC56C:
 	ldr r0, _081AC584
@@ -3553,7 +3553,7 @@ _081AC58C: .4byte 0x00000828
 	.align 2, 0
 _081AC5BC: .4byte 0x0203CB48
 _081AC5C0: .4byte 0x0203CB20
-_081AC5C4: .4byte 0x085DF887
+_081AC5C4: .4byte sContextMenuItems_QuizLady
 _081AC5C8: .4byte 0x00000828
 _081AC5CC:
 	ldr r0, _081AC5E4
@@ -3623,7 +3623,7 @@ _081AC644:
 	b _081AC7D4
 	.align 2, 0
 _081AC65C: .4byte 0x0203CB20
-_081AC660: .4byte 0x085DF87C
+_081AC660: .4byte sContextMenuItems_Give
 _081AC664: .4byte 0x00000828
 _081AC668:
 	ldr r0, _081AC67C
@@ -3760,7 +3760,7 @@ _081AC774: .4byte 0x00000103
 	b _081AC7D4
 	.align 2, 0
 _081AC790: .4byte 0x0203CB20
-_081AC794: .4byte 0x085DF86C
+_081AC794: .4byte sContextMenuItems_BallsPocket
 _081AC798: .4byte 0x00000828
 .LOpenContextMenu_Case2:
 	ldr r0, _081AC7B4
@@ -3776,7 +3776,7 @@ _081AC798: .4byte 0x00000828
 	b _081AC7D4
 	.align 2, 0
 _081AC7B4: .4byte 0x0203CB20
-_081AC7B8: .4byte 0x085DF870
+_081AC7B8: .4byte sContextMenuItems_TmHmPocket
 _081AC7BC: .4byte 0x00000828
 .LOpenContextMenu_Case3:
 	ldr r0, _081AC800
@@ -3810,7 +3810,7 @@ _081AC7D6:
 	b _081AC84A
 	.align 2, 0
 _081AC800: .4byte 0x0203CB20
-_081AC804: .4byte 0x085DF874
+_081AC804: .4byte sContextMenuItems_BerriesPocket
 _081AC808: .4byte 0x00000828
 _081AC80C: .4byte 0x0203CB24
 _081AC810: .4byte 0x0203CB48
@@ -6418,7 +6418,7 @@ _081ADD60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ADD8C: .4byte 0x085DFA2C
+_081ADD8C: .4byte sDefaultBagWindows
 _081ADD90: .4byte gStandardMenuPalette
 	thumb_func_end SetupBagMenu_Textboxes
 
@@ -6474,7 +6474,7 @@ BagMenu_Print: @ 0x081ADD94
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ADDF8: .4byte 0x085DFA1C
+_081ADDF8: .4byte sFontColorTable
 	thumb_func_end BagMenu_Print
 
 	thumb_func_start BagMenu_GetWindowId
@@ -6526,7 +6526,7 @@ _081ADE4A:
 	bx r1
 	.align 2, 0
 _081ADE54: .4byte 0x0203CB20
-_081ADE58: .4byte 0x085DFA64
+_081ADE58: .4byte sContextMenuWindowTemplates
 	thumb_func_end BagMenu_AddWindow
 
 	thumb_func_start BagMenu_RemoveWindow
@@ -6587,7 +6587,7 @@ _081ADEC0:
 	bx r1
 	.align 2, 0
 _081ADEC8: .4byte 0x0203CB20
-_081ADECC: .4byte 0x085DFA64
+_081ADECC: .4byte sContextMenuWindowTemplates
 	thumb_func_end AddItemMessageWindow
 
 	thumb_func_start bag_menu_RemoveBagItem_message_window
@@ -6646,7 +6646,7 @@ BagMenu_YesNo: @ 0x081ADF10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ADF3C: .4byte 0x085DFA64
+_081ADF3C: .4byte sContextMenuWindowTemplates
 	thumb_func_end BagMenu_YesNo
 
 	thumb_func_start bag_menu_AddMoney_window
