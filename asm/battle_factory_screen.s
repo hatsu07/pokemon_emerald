@@ -3121,7 +3121,7 @@ _0819BA44:
 	.align 2, 0
 _0819BA4C: .4byte 0x03001278
 _0819BA50: .4byte 0x0854069C
-_0819BA54: .4byte 0x085C8C66
+_0819BA54: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 	thumb_func_end Select_PrintMonCategory
 
 	thumb_func_start Summary_ShowMonSprite
@@ -9726,7 +9726,7 @@ _0819EF20:
 	.align 2, 0
 _0819EF28: .4byte 0x020243E8
 _0819EF2C: .4byte 0x0854069C
-_0819EF30: .4byte 0x085C8C66
+_0819EF30: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 	thumb_func_end Swap_PrintMonCategory
 
 	thumb_func_start Swap_InitActions

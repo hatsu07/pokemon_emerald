@@ -718,7 +718,7 @@ MEScrCmd_givepokemon: @ 0x08153C04
 	b _08153C5E
 	.align 2, 0
 _08153C4C: .4byte 0x02021C40
-_08153C50: .4byte 0x085C8C62
+_08153C50: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
 _08153C54:
 	ldr r0, _08153C74
 	ldr r1, _08153C78
@@ -736,7 +736,7 @@ _08153C5E:
 	b _08153CF2
 	.align 2, 0
 _08153C74: .4byte 0x02021C40
-_08153C78: .4byte 0x085C8C66
+_08153C78: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 _08153C7C: .4byte 0x0202418D
 _08153C80: .4byte 0x02021C7C
 _08153C84: .4byte 0x085FCB90

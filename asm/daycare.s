@@ -2056,7 +2056,7 @@ _08070428:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070444: .4byte 0x085C8C62
+_08070444: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
 _08070448: .4byte 0x082F0D65
 	thumb_func_end CreateEgg
 
@@ -2119,7 +2119,7 @@ SetInitialEggData: @ 0x0807044C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080704C8: .4byte 0x085C8C62
+_080704C8: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
 _080704CC: .4byte 0x082F0D65
 	thumb_func_end SetInitialEggData
 

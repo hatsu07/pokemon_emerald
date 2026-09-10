@@ -824,7 +824,7 @@ ExpandPlaceholder_Version: @ 0x08008D8C
 	ldr r0, _08008D90
 	bx lr
 	.align 2, 0
-_08008D90: .4byte 0x085C8C36
+_08008D90: .4byte gEasyChatWord_Emerald_Copy_Rom_5C8C36
 	thumb_func_end ExpandPlaceholder_Version
 
 	thumb_func_start ExpandPlaceholder_Aqua

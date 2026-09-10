@@ -2,14 +2,14 @@
 	.byte 0x39, 0x29, 0x39, 0x29
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:16 easy_chat_group_trainer_line_16 (+2 aliases)
-	.globl gText_Rom_5CAE6F
-gText_Rom_5CAE6F: @ 0x085CAE6F
+	.globl gEasyChatWord_Trade_Copy_Rom_5CAE6F
+gEasyChatWord_Trade_Copy_Rom_5CAE6F: @ 0x085CAE6F
 	.string "こうかん{EOS}"
-	.if (. - gText_Rom_5CAE6F) > 0x5
-	.error "gText_Rom_5CAE6F may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Trade_Copy_Rom_5CAE6F) > 0x5
+	.error "gEasyChatWord_Trade_Copy_Rom_5CAE6F may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CAE6F) < 0x5
-	.space 0x5 - (. - gText_Rom_5CAE6F)
+	.if (. - gEasyChatWord_Trade_Copy_Rom_5CAE6F) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Trade_Copy_Rom_5CAE6F)
 	.endif
 @ Proven resegmentation of Pokemon Jump text 0x085CAE74-0x085CAE7F
 .globl sScriptMenuText_PokemonJump

@@ -1,13 +1,13 @@
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:88 easy_chat_group_trainer_line_88 (+7 aliases)
-	.globl gText_Rom_5C9393
-gText_Rom_5C9393: @ 0x085C9393
+	.globl gEasyChatWord_Pokemon_Copy_Rom_5C9393
+gEasyChatWord_Pokemon_Copy_Rom_5C9393: @ 0x085C9393
 	.string "ポケモン{EOS}"
-	.if (. - gText_Rom_5C9393) > 0x5
-	.error "gText_Rom_5C9393 may not grow beyond its original slot"
+	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C9393) > 0x5
+	.error "gEasyChatWord_Pokemon_Copy_Rom_5C9393 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9393) < 0x5
-	.space 0x5 - (. - gText_Rom_5C9393)
+	.if (. - gEasyChatWord_Pokemon_Copy_Rom_5C9393) < 0x5
+	.space 0x5 - (. - gEasyChatWord_Pokemon_Copy_Rom_5C9393)
 	.endif
 
 	@ src/strings.c:129 gText_FlyToWhere

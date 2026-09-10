@@ -2,11 +2,11 @@
 
 	@ src/data/easy_chat/easy_chat_group_trainer.h:100 easy_chat_group_trainer_line_100 (+4 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_4E8CC0
-gText_Rom_4E8CC0: @ 0x084E8CC0
+	.globl gEasyChatWord_Pokedex_Copy_Rom_4E8CC0
+gEasyChatWord_Pokedex_Copy_Rom_4E8CC0: @ 0x084E8CC0
 	.string "ポケモンずかん{EOS}"
-	.if (. - gText_Rom_4E8CC0) != 0x8
-	.error "gText_Rom_4E8CC0 must retain its original byte length"
+	.if (. - gEasyChatWord_Pokedex_Copy_Rom_4E8CC0) != 0x8
+	.error "gEasyChatWord_Pokedex_Copy_Rom_4E8CC0 must retain its original byte length"
 	.endif
 
 	@ src/main_menu.c:275 gText_ContinueMenuTime (+3 aliases)
@@ -39,11 +39,11 @@ tileset_anims_space_0: @ 0x084E8E50
 .elseif .L__inc_fragment_select_83da6c8dfbd5 == 2
 	@ src/data/easy_chat/easy_chat_group_trainer.h:100 easy_chat_group_trainer_line_100 (+4 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5C8DE4
-gText_Rom_5C8DE4: @ 0x085C8DE4
+	.globl gEasyChatWord_Pokedex_Copy_Rom_5C8DE4
+gEasyChatWord_Pokedex_Copy_Rom_5C8DE4: @ 0x085C8DE4
 	.string "ポケモンずかん{EOS}"
-	.if (. - gText_Rom_5C8DE4) != 0x8
-	.error "gText_Rom_5C8DE4 must retain its original byte length"
+	.if (. - gEasyChatWord_Pokedex_Copy_Rom_5C8DE4) != 0x8
+	.error "gEasyChatWord_Pokedex_Copy_Rom_5C8DE4 must retain its original byte length"
 	.endif
 
 	@ src/main_menu.c:275 gText_ContinueMenuTime (+3 aliases)
