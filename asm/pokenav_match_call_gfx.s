@@ -6791,7 +6791,7 @@ UnusedPrintNumberString: @ 0x081CDE98
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CDEB0: .4byte 0x085CB7CE
+_081CDEB0: .4byte gText_Number2
 	thumb_func_end UnusedPrintNumberString
 
 	thumb_func_start UpdateConditionGraphMenuWindows
