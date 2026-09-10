@@ -1,24 +1,24 @@
 
-	@ asm/tv.s:15280 DoTVShowFindThatGamer
-	.globl gText_Rom_5CBFAD
-gText_Rom_5CBFAD: @ 0x085CBFAD
+	@ src/strings.c: gText_Slots; used by DoTVShowFindThatGamer
+	.globl gText_Slots
+gText_Slots: @ 0x085CBFAD
 	.string "スロット{EOS}"
-	.if (. - gText_Rom_5CBFAD) > 0x5
-	.error "gText_Rom_5CBFAD may not grow beyond its original slot"
+	.if (. - gText_Slots) > 0x5
+	.error "gText_Slots may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFAD) < 0x5
-	.space 0x5 - (. - gText_Rom_5CBFAD)
+	.if (. - gText_Slots) < 0x5
+	.space 0x5 - (. - gText_Slots)
 	.endif
 
-	@ asm/tv.s:15288 DoTVShowFindThatGamer
-	.globl gText_Rom_5CBFB2
-gText_Rom_5CBFB2: @ 0x085CBFB2
+	@ src/strings.c: gText_Roulette; used by DoTVShowFindThatGamer
+	.globl gText_Roulette
+gText_Roulette: @ 0x085CBFB2
 	.string "ルーレット{EOS}"
-	.if (. - gText_Rom_5CBFB2) > 0x6
-	.error "gText_Rom_5CBFB2 may not grow beyond its original slot"
+	.if (. - gText_Roulette) > 0x6
+	.error "gText_Roulette may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFB2) < 0x6
-	.space 0x6 - (. - gText_Rom_5CBFB2)
+	.if (. - gText_Roulette) < 0x6
+	.space 0x6 - (. - gText_Roulette)
 	.endif
 
 	@ src/strings.c: gText_Good; used by DoTVShow3CheersForPokeblocks

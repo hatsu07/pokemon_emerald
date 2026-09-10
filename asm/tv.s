@@ -15282,7 +15282,7 @@ _080F474C:
 	b _080F4768
 	.align 2, 0
 _080F4758: .4byte 0x02021C54
-_080F475C: .4byte 0x085CBFAD
+_080F475C: .4byte gText_Slots
 _080F4760:
 	ldr r0, _080F4774
 	ldr r1, _080F4778
@@ -15296,7 +15296,7 @@ _080F4768:
 	b _080F486C
 	.align 2, 0
 _080F4774: .4byte 0x02021C54
-_080F4778: .4byte 0x085CBFB2
+_080F4778: .4byte gText_Roulette
 _080F477C: .4byte 0x02039CFC
 _080F4780:
 	ldr r1, _080F4788
@@ -15325,7 +15325,7 @@ _080F47A8:
 	b _080F47C4
 	.align 2, 0
 _080F47B4: .4byte 0x02021C54
-_080F47B8: .4byte 0x085CBFAD
+_080F47B8: .4byte gText_Slots
 _080F47BC:
 	ldr r0, _080F47D4
 	ldr r1, _080F47D8
@@ -15338,7 +15338,7 @@ _080F47C4:
 	b _080F486C
 	.align 2, 0
 _080F47D4: .4byte 0x02021C54
-_080F47D8: .4byte 0x085CBFB2
+_080F47D8: .4byte gText_Roulette
 _080F47DC:
 	ldr r0, _080F47F4
 	adds r1, r4, #0
@@ -15359,7 +15359,7 @@ _080F47F8:
 	b _080F4814
 	.align 2, 0
 _080F4804: .4byte 0x02021C54
-_080F4808: .4byte 0x085CBFAD
+_080F4808: .4byte gText_Slots
 _080F480C:
 	ldr r0, _080F4824
 	ldr r1, _080F4828
@@ -15374,7 +15374,7 @@ _080F4814:
 	b _080F486C
 	.align 2, 0
 _080F4824: .4byte 0x02021C54
-_080F4828: .4byte 0x085CBFB2
+_080F4828: .4byte gText_Roulette
 _080F482C: .4byte 0x02039CFC
 _080F4830:
 	ldr r0, _080F4848
@@ -15396,7 +15396,7 @@ _080F484C:
 	b _080F4868
 	.align 2, 0
 _080F4858: .4byte 0x02021C54
-_080F485C: .4byte 0x085CBFB2
+_080F485C: .4byte gText_Roulette
 _080F4860:
 	ldr r0, _080F4880
 	ldr r1, _080F4884
@@ -15414,7 +15414,7 @@ _080F486C:
 	bx r0
 	.align 2, 0
 _080F4880: .4byte 0x02021C54
-_080F4884: .4byte 0x085CBFAD
+_080F4884: .4byte gText_Slots
 _080F4888: .4byte 0x08568EC4
 	thumb_func_end DoTVShowFindThatGamer
 
