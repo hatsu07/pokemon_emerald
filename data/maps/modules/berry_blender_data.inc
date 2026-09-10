@@ -11,14 +11,14 @@ sText_Sec_Copy_BerryBlender: @ 0x085CB021
 	.endif
 
 	@ asm/field_specials.s:111 DetermineCyclingRoadResults
-	.globl gText_Rom_5CB025
-gText_Rom_5CB025: @ 0x085CB025
+	.globl gText_SpaceTimes
+gText_SpaceTimes: @ 0x085CB025
 	.string "かい{EOS}"
-	.if (. - gText_Rom_5CB025) > 0x3
-	.error "gText_Rom_5CB025 may not grow beyond its original slot"
+	.if (. - gText_SpaceTimes) > 0x3
+	.error "gText_SpaceTimes may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CB025) < 0x3
-	.space 0x3 - (. - gText_Rom_5CB025)
+	.if (. - gText_SpaceTimes) < 0x3
+	.space 0x3 - (. - gText_SpaceTimes)
 	.endif
 	@ analyzed canonical ROM range 0x085CB028-0x085CB029
 gText_CyclingRoadTimesSuffix: @ 0x085CB028

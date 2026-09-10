@@ -114,7 +114,7 @@ DetermineCyclingRoadResults: @ 0x08137DCC
 	b _08137E00
 	.align 2, 0
 _08137DF0: .4byte 0x02021C40
-_08137DF4: .4byte 0x085CB025
+_08137DF4: .4byte gText_SpaceTimes
 _08137DF8:
 	ldr r0, _08137E4C
 	ldr r1, _08137E50
@@ -153,10 +153,10 @@ _08137E00:
 	b _08137E68
 	.align 2, 0
 _08137E4C: .4byte 0x02021C40
-_08137E50: .4byte 0x085CB00E
+_08137E50: .4byte sText_99TimesPlus
 _08137E54: .4byte 0x00000E0F
 _08137E58: .4byte 0x02021C54
-_08137E5C: .4byte 0x085CB021
+_08137E5C: .4byte sText_Sec_Copy_BerryBlender
 _08137E60:
 	ldr r0, _08137E74
 	ldr r1, _08137E78
@@ -169,7 +169,7 @@ _08137E68:
 	b _08137E9A
 	.align 2, 0
 _08137E74: .4byte 0x02021C54
-_08137E78: .4byte 0x085CB018
+_08137E78: .4byte sText_1MinutePlus
 _08137E7C:
 	cmp r6, #3
 	bhi _08137E84
