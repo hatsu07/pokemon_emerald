@@ -1,12 +1,12 @@
 	@ src/data/easy_chat/easy_chat_group_endings.h:64 easy_chat_group_endings_line_64
-	.globl gText_Rom_5CD0FA
-gText_Rom_5CD0FA: @ 0x085CD0FA
+	.globl gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA
+gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA: @ 0x085CD0FA
 	.string "します{EOS}"
-	.if (. - gText_Rom_5CD0FA) > 0x4
-	.error "gText_Rom_5CD0FA may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA) > 0x4
+	.error "gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CD0FA) < 0x4
-	.space 0x4 - (. - gText_Rom_5CD0FA)
+	.if (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085CD0FE: berry_tag_screen.s: CB2_MysteryEventMenu
 	.globl gBerryTagScreenData_085CD0FE

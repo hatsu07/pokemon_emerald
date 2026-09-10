@@ -1008,15 +1008,15 @@ sText_TradeTrainersWillBeListed: @ 0x082C1894
 	@ Continues in the next generated union-room data file.
 	.string "こうかんを　きぼうしているひとを\nひょうじ"
 	@ src/data/easy_chat/easy_chat_group_endings.h:64 easy_chat_group_endings_line_64
-	.globl gText_Rom_2C18A9
-gText_Rom_2C18A9: @ 0x082C18A9
+	.globl gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9
+gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9: @ 0x082C18A9
 	@ Continuation of sText_TradeTrainersWillBeListed from the preceding file.
 	.string "します{EOS}"
-	.if (. - gText_Rom_2C18A9) > 0x4
-	.error "gText_Rom_2C18A9 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9) > 0x4
+	.error "gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2C18A9) < 0x4
-	.space 0x4 - (. - gText_Rom_2C18A9)
+	.if (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_2C18A9)
 	.endif
 	.space 3, 0 @ align sText_ChooseTrainerToTradeWith2
 sText_ChooseTrainerToTradeWith2:

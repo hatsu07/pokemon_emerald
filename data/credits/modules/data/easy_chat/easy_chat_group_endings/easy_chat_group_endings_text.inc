@@ -611,14 +611,14 @@ gEasyChatGroup_Endings: @ 0x085764B4
 	easy_chat_word_info gEasyChatWordJP_Endings_WayoExclamation, 68, 1 @ word 68
 .elseif .L__inc_fragment_select_bbed4fda48c1 == 4
 	@ src/data/easy_chat/easy_chat_group_endings.h:184 easy_chat_group_endings_line_184
-	.globl gText_Rom_5A985E
-gText_Rom_5A985E: @ 0x085A985E
+	.globl gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A985E
+gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A985E: @ 0x085A985E
 	.string "ている{EOS}"
-	.if (. - gText_Rom_5A985E) > 0x4
-	.error "gText_Rom_5A985E may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A985E) > 0x4
+	.error "gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A985E may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5A985E) < 0x4
-	.space 0x4 - (. - gText_Rom_5A985E)
+	.if (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A985E) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Teiru_Copy_Rom_5A985E)
 	.endif
 
 @ Proven resegmentation of sleep/unaffected battle-string chain 0x085A9862-0x085A9881
@@ -637,14 +637,14 @@ gBattleStringJP_PKMNWASNTAFFECTED: @ 0x085A9871
 .endif
 .elseif .L__inc_fragment_select_bbed4fda48c1 == 5
 	@ src/data/easy_chat/easy_chat_group_endings.h:196 easy_chat_group_endings_line_196
-	.globl gText_Rom_5CD1E2
-gText_Rom_5CD1E2: @ 0x085CD1E2
+	.globl gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1E2
+gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1E2: @ 0x085CD1E2
 	.string "でした{EOS}"
-	.if (. - gText_Rom_5CD1E2) > 0x4
-	.error "gText_Rom_5CD1E2 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1E2) > 0x4
+	.error "gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1E2 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CD1E2) < 0x4
-	.space 0x4 - (. - gText_Rom_5CD1E2)
+	.if (. - gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1E2) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1E2)
 	.endif
 
 	.globl gText_MysteryEventSaveSucceeded
@@ -663,13 +663,13 @@ gText_MysteryEventLoadFailed: @ 0x085CD1EF
 	.endif
 
 	@ src/data/easy_chat/easy_chat_group_endings.h:196 easy_chat_group_endings_line_196
-	.globl gText_Rom_5CD1F7
-gText_Rom_5CD1F7: @ 0x085CD1F7
+	.globl gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1F7
+gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1F7: @ 0x085CD1F7
 	.string "でした{EOS}"
-	.if (. - gText_Rom_5CD1F7) > 0x4
-	.error "gText_Rom_5CD1F7 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1F7) > 0x4
+	.error "gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1F7 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CD1F7) < 0x4
-	.space 0x4 - (. - gText_Rom_5CD1F7)
+	.if (. - gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1F7) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Endings_Deshita_Copy_Rom_5CD1F7)
 	.endif
 .endif
