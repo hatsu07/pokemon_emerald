@@ -1914,7 +1914,7 @@ ToggleMatchCallArrows: @ 0x081C87BC
 	str r1, [r0, #0x1c]
 	b _081C87EE
 	.align 2, 0
-_081C87D8: .4byte 0x08007141
+_081C87D8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081C87DC:
 	ldr r2, [r5, #0x3c]
 	ldr r0, _081C8828

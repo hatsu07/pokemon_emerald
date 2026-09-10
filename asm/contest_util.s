@@ -310,7 +310,7 @@ LoadContestMonName: @ 0x080F626C
 	.align 2, 0
 _080F6288: .4byte 0x02039BC5
 _080F628C: .4byte 0x02022AE0
-_080F6290: .4byte 0x085CC4E0
+_080F6290: .4byte gText_ColorDarkGray
 _080F6294:
 	ldr r5, _080F62E0
 _080F6296:
@@ -349,7 +349,7 @@ _080F62BE:
 _080F62E0: .4byte 0x02022AE0
 _080F62E4: .4byte 0x02039AA2
 _080F62E8: .4byte 0x02039BC5
-_080F62EC: .4byte 0x085CC4E0
+_080F62EC: .4byte gText_ColorDarkGray
 _080F62F0: .4byte gText_Slash
 _080F62F4: .4byte 0x02039AAD
 	thumb_func_end LoadContestMonName
@@ -739,7 +739,7 @@ _080F6646:
 _080F667C: .4byte 0x02037C74
 _080F6680: .4byte 0x03005B60
 _080F6684: .4byte 0x02039BCA
-_080F6688: .4byte 0x085CC4D5
+_080F6688: .4byte gText_CommunicationStandby
 _080F668C: .4byte 0x080F66F1
 _080F6690:
 	movs r0, #0x24
@@ -899,7 +899,7 @@ Task_AnnouncePreliminaryResults: @ 0x080F678C
 	.align 2, 0
 _080F67D4: .4byte 0x03005B60
 _080F67D8: .4byte 0x080F7115
-_080F67DC: .4byte 0x085CC4A3
+_080F67DC: .4byte gText_AnnouncingResults
 _080F67E0: .4byte 0x02039D00
 _080F67E4:
 	cmp r0, #1
@@ -954,7 +954,7 @@ _080F683E:
 	strh r0, [r5, #8]
 	b _080F6870
 	.align 2, 0
-_080F684C: .4byte 0x085CC4AE
+_080F684C: .4byte gText_PreliminaryResults
 _080F6850: .4byte 0x02039D00
 _080F6854: .4byte 0x0000FFFF
 _080F6858:
@@ -1104,7 +1104,7 @@ Task_AnnounceRound2Results: @ 0x080F6918
 	.align 2, 0
 _080F696C: .4byte 0x02039D00
 _080F6970: .4byte 0x03005B60
-_080F6974: .4byte 0x085CC4BA
+_080F6974: .4byte gText_Round2Results
 _080F6978: .4byte 0x0000FFFF
 _080F697C:
 	cmp r3, #2
@@ -1429,7 +1429,7 @@ _080F6BEC: .4byte 0x02039BC0
 _080F6BF0: .4byte 0x02021C40
 _080F6BF4: .4byte 0x02039AAD
 _080F6BF8: .4byte 0x02021C54
-_080F6BFC: .4byte 0x085CC4C6
+_080F6BFC: .4byte gText_ContestantsMonWon
 _080F6C00: .4byte 0x02039D00
 _080F6C04: .4byte 0x0000FFFF
 _080F6C08: .4byte 0x03005B60
@@ -1549,7 +1549,7 @@ _080F6CEC: .4byte 0x00005050
 _080F6CF0: .4byte 0x02039BC0
 _080F6CF4: .4byte 0x02039AA0
 _080F6CF8: .4byte 0x02039BC5
-_080F6CFC: .4byte 0x082DDA1C
+_080F6CFC: .4byte gMonFrontPicTable
 _080F6D00: .4byte 0x02024178
 _080F6D04:
 	lsls r0, r6, #3
@@ -1859,7 +1859,7 @@ Task_TryDisconnectLinkPartners: @ 0x080F6F40
 	.align 2, 0
 _080F6F74: .4byte 0x02039BCA
 _080F6F78: .4byte 0x03005B60
-_080F6F7C: .4byte 0x085CC4D5
+_080F6F7C: .4byte gText_CommunicationStandby
 _080F6F80: .4byte 0x080F6FA1
 _080F6F84:
 	ldr r0, _080F6F98
@@ -2319,9 +2319,9 @@ _080F72CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7300: .4byte 0x08556EE4
+_080F7300: .4byte gMonIconPaletteIndices
 _080F7304: .4byte 0x02039AA0
-_080F7308: .4byte 0x085567A4
+_080F7308: .4byte gMonIconPalette0
 	thumb_func_end LoadAllContestMonIconPalettes
 
 	thumb_func_start TryCreateWirelessSprites
@@ -2921,7 +2921,7 @@ EndTextBoxSlideOut: @ 0x080F77AC
 	strb r3, [r0, #4]
 	bx lr
 	.align 2, 0
-_080F77CC: .4byte 0x08007141
+_080F77CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080F77D0: .4byte 0x02039D00
 	thumb_func_end EndTextBoxSlideOut
 
@@ -3827,7 +3827,7 @@ _080F7EA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7EA8: .4byte 0x08007141
+_080F7EA8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080F7EAC: .4byte 0x02039D00
 	thumb_func_end SpriteCB_WinnerMonSlideIn
 
@@ -3871,7 +3871,7 @@ _080F7EF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7EF8: .4byte 0x08007141
+_080F7EF8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080F7EFC: .4byte 0x02039D00
 	thumb_func_end SpriteCB_WinnerMonSlideOut
 

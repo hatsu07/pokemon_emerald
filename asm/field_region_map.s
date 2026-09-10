@@ -193,7 +193,7 @@ _081700F4: .4byte 0x0000088C
 	movs r3, #0
 	b _081701B8
 	.align 2, 0
-_08170140: .4byte 0x085C611C
+_08170140: .4byte gText_Hoenn
 .LFieldUpdateRegionMap_Case2:
 	movs r1, #0x82
 	lsls r1, r1, #5

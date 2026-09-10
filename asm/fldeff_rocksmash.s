@@ -344,7 +344,7 @@ FieldCallback_RockSmash: @ 0x08135718
 	bx r0
 	.align 2, 0
 _08135730: .4byte 0x020388A8
-_08135734: .4byte 0x082566C6
+_08135734: .4byte EventScript_UseRockSmash
 	thumb_func_end FieldCallback_RockSmash
 
 	thumb_func_start FldEff_UseRockSmash

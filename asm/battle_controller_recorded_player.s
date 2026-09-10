@@ -54,7 +54,7 @@ RecordedPlayerBufferRunCommand: @ 0x08189694
 	b _081896E0
 	.align 2, 0
 _081896C8: .4byte 0x02023D0C
-_081896CC: .4byte 0x082FACB4
+_081896CC: .4byte gBitTable
 _081896D0: .4byte 0x02023D08
 _081896D4: .4byte 0x02022D08
 _081896D8: .4byte gRecordedPlayerBufferCommands
@@ -91,7 +91,7 @@ _08189708:
 _0818970C: .4byte 0x020205AC
 _08189710: .4byte 0x02023E88
 _08189714: .4byte 0x02023D08
-_08189718: .4byte 0x08007141
+_08189718: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedPlayerCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start RecordedPlayerFreeTrainerSpriteAfterSlide
@@ -140,7 +140,7 @@ _0818976C:
 _08189774: .4byte 0x020205AC
 _08189778: .4byte 0x02023E88
 _0818977C: .4byte 0x02023D08
-_08189780: .4byte 0x08007141
+_08189780: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedPlayerFreeTrainerSpriteAfterSlide
 
 	thumb_func_start RecordedPlayerIntro_DelayAndEnd
@@ -231,7 +231,7 @@ _08189824: .4byte 0x02023D08
 _08189828: .4byte 0x02022C90
 _0818982C: .4byte 0x020205AC
 _08189830: .4byte 0x03005AD0
-_08189834: .4byte 0x08007141
+_08189834: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08189838:
 	ldr r2, _08189968
 	ldr r5, _0818996C
@@ -389,7 +389,7 @@ _0818994E:
 _08189968: .4byte 0x020205AC
 _0818996C: .4byte 0x03005AD0
 _08189970: .4byte 0x02023D08
-_08189974: .4byte 0x08007141
+_08189974: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08189978: .4byte 0x02024174
 _0818997C: .4byte 0x000027F9
 _08189980: .4byte 0x02023D12
@@ -430,7 +430,7 @@ _081899AC:
 _081899CC: .4byte 0x02022C90
 _081899D0: .4byte 0x020205AC
 _081899D4: .4byte 0x03005AD0
-_081899D8: .4byte 0x08007141
+_081899D8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081899DC:
 	ldr r2, _08189A50
 	ldr r5, _08189A54
@@ -498,7 +498,7 @@ _08189A44:
 _08189A50: .4byte 0x020205AC
 _08189A54: .4byte 0x03005AD0
 _08189A58: .4byte 0x02023D08
-_08189A5C: .4byte 0x08007141
+_08189A5C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08189A60: .4byte 0x02024174
 _08189A64: .4byte 0x03005AC0
 _08189A68: .4byte 0x08189785
@@ -879,7 +879,7 @@ _08189D6C: .4byte 0x02024174
 _08189D70: .4byte 0x02023D08
 _08189D74: .4byte 0x020205AC
 _08189D78: .4byte 0x03005ADC
-_08189D7C: .4byte 0x08007141
+_08189D7C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08189D80: .4byte 0x02023E88
 _08189D84: .4byte 0x02022C90
 _08189D88: .4byte 0x03005AC0
@@ -1225,7 +1225,7 @@ _0818A032:
 _0818A038: .4byte 0x020205AC
 _0818A03C: .4byte 0x03005AD0
 _0818A040: .4byte 0x02023D08
-_0818A044: .4byte 0x08007141
+_0818A044: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818A048: .4byte 0x02024174
 _0818A04C: .4byte 0x03005AC0
 _0818A050: .4byte 0x0818A055
@@ -1270,7 +1270,7 @@ _0818A094: .4byte 0x02024174
 _0818A098: .4byte 0x02023D08
 _0818A09C: .4byte 0x020205AC
 _0818A0A0: .4byte 0x02023E88
-_0818A0A4: .4byte 0x08007141
+_0818A0A4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedPlayerSwitchIn_WaitAndEnd
 
 	thumb_func_start RecordedPlayerSwitchIn_ShowHealthbox
@@ -1453,7 +1453,7 @@ _0818A224: .4byte 0x02023D12
 _0818A228: .4byte 0x02024190
 _0818A22C: .4byte 0x020205AC
 _0818A230: .4byte 0x03005ADC
-_0818A234: .4byte 0x08007141
+_0818A234: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818A238: .4byte 0x03005AC0
 _0818A23C: .4byte 0x0818A0A9
 	thumb_func_end RecordedPlayerSwitchIn_TryShinyAnim
@@ -1512,7 +1512,7 @@ _0818A2A6:
 	bx r0
 	.align 2, 0
 _0818A2B0: .4byte 0x02023D0C
-_0818A2B4: .4byte 0x082FACB4
+_0818A2B4: .4byte gBitTable
 	thumb_func_end RecordedPlayerBufferExecCompleted
 
 	thumb_func_start RecordedPlayerCompleteOnFinishedStatusAnimation
@@ -4158,7 +4158,7 @@ _0818B900: .4byte 0x02024640
 _0818B904: .4byte 0x02023E88
 _0818B908: .4byte 0x020205AC
 _0818B90C: .4byte 0x02024188
-_0818B910: .4byte 0x08007141
+_0818B910: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedPlayerStartSendOutAnim
 
 	thumb_func_start RecordedPlayerHandleReturnMonToBall
@@ -4375,7 +4375,7 @@ _0818BA9E:
 _0818BAB4: .4byte 0x020226A0
 _0818BAB8: .4byte 0x02022C90
 _0818BABC: .4byte 0x02023D08
-_0818BAC0: .4byte 0x082D8D70
+_0818BAC0: .4byte gTrainerFrontPicCoords
 _0818BAC4:
 	movs r0, #0x50
 	mov sb, r0
@@ -4518,12 +4518,12 @@ _0818BAEC:
 	strb r1, [r0]
 	b _0818BC9E
 	.align 2, 0
-_0818BBE4: .4byte 0x082D95BC
+_0818BBE4: .4byte gTrainerBackPicCoords
 _0818BBE8: .4byte 0x03005AF0
 _0818BBEC: .4byte 0x02023D08
 _0818BBF0: .4byte 0x02024640
 _0818BBF4: .4byte 0x02023E88
-_0818BBF8: .4byte 0x082D91CC
+_0818BBF8: .4byte gTrainerFrontPicPaletteTable
 _0818BBFC: .4byte 0x020205AC
 _0818BC00: .4byte 0x0000FFFE
 _0818BC04: .4byte 0x0805D3C9
@@ -4708,7 +4708,7 @@ _0818BD74: .4byte 0x02023D08
 _0818BD78: .4byte 0x020205AC
 _0818BD7C: .4byte 0x0000FFD8
 _0818BD80: .4byte 0x080A67B5
-_0818BD84: .4byte 0x08007141
+_0818BD84: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818BD88: .4byte 0x03005AC0
 _0818BD8C: .4byte 0x0818971D
 	thumb_func_end RecordedPlayerHandleTrainerSlideBack
@@ -6204,7 +6204,7 @@ _0818C900:
 	bx r0
 	.align 2, 0
 _0818C920: .4byte 0x03005AF0
-_0818C924: .4byte 0x082D961C
+_0818C924: .4byte gTrainerBackPicPaletteTable
 _0818C928: .4byte 0x020205AC
 _0818C92C: .4byte 0x02023E88
 _0818C930: .4byte 0x02023D08

@@ -2061,7 +2061,7 @@ _0810CF46:
 	subs r0, #8
 	b _0810CF78
 	.align 2, 0
-_0810CF70: .4byte 0x082FA8CC
+_0810CF70: .4byte gSineTable
 _0810CF74:
 	ldrh r0, [r4, #0x38]
 	adds r0, #8
@@ -2136,7 +2136,7 @@ _0810CFDE:
 	bl InitAnimLinearTranslation
 	b _0810D15C
 	.align 2, 0
-_0810D008: .4byte 0x082FA8CC
+_0810D008: .4byte gSineTable
 _0810D00C:
 	adds r0, r4, #0
 	bl AnimTranslateLinear
@@ -2182,7 +2182,7 @@ _0810D00C:
 	asrs r1, r1, #0x18
 	b _0810D074
 	.align 2, 0
-_0810D068: .4byte 0x082FA8CC
+_0810D068: .4byte gSineTable
 _0810D06C:
 	ldrh r1, [r4, #0x3c]
 	lsls r1, r1, #0x10

@@ -374,7 +374,7 @@ Task_StarterChoose1: @ 0x081341B4
 	bx r0
 	.align 2, 0
 _08134208: .4byte 0x03005B60
-_0813420C: .4byte 0x085C9363
+_0813420C: .4byte gText_BirchInTrouble
 _08134210: .4byte 0x08134215
 	thumb_func_end Task_StarterChoose1
 
@@ -573,7 +573,7 @@ Task_StarterChoose4: @ 0x08134348
 	bx r0
 	.align 2, 0
 _081343A8: .4byte 0x03005B60
-_081343AC: .4byte 0x085C9386
+_081343AC: .4byte gText_ConfirmStarterChoice
 _081343B0: .4byte 0x08590BEC
 _081343B4: .4byte 0x081343B9
 	thumb_func_end Task_StarterChoose4
@@ -887,7 +887,7 @@ _08134558:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813462C: .4byte 0x082EA31C
+_0813462C: .4byte gSpeciesNames
 _08134630: .4byte 0x08590BF4
 _08134634: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C9393
 _08134638: .4byte 0x08590C02

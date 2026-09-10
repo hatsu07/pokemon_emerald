@@ -1724,7 +1724,7 @@ _08072A72:
 _08072A78: .4byte sEmptyWhiteText_GrayHighlight
 _08072A7C: .4byte 0x020205AC
 _08072A80: .4byte 0x02024178
-_08072A84: .4byte 0x085ECE24
+_08072A84: .4byte gNatureNamePointers
 _08072A88:
 	adds r0, r1, #0
 	subs r0, #0x4b
@@ -2073,7 +2073,7 @@ _08072D3C: .4byte 0x02023D10
 _08072D40: .4byte 0x020205AC
 _08072D44: .4byte 0x02023D12
 _08072D48: .4byte 0x03005AD0
-_08072D4C: .4byte 0x08007141
+_08072D4C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08072D50: .4byte 0x02024174
 _08072D54: .4byte 0x02022C90
 _08072D58: .4byte 0x06010000
@@ -2736,7 +2736,7 @@ _0807326C:
 	.align 2, 0
 _080732A8: .4byte 0x02022C90
 _080732AC: .4byte 0x02024140
-_080732B0: .4byte 0x082FACB4
+_080732B0: .4byte gBitTable
 _080732B4:
 	ldr r0, [r6, #4]
 	cmp r0, #0
@@ -2955,7 +2955,7 @@ _0807341C:
 _08073458: .4byte 0x02022C90
 _0807345C: .4byte 0x02024140
 _08073460: .4byte 0x000002A1
-_08073464: .4byte 0x082FACB4
+_08073464: .4byte gBitTable
 _08073468:
 	ldr r0, [r6, #4]
 	cmp r0, #0
@@ -3733,7 +3733,7 @@ _08073A4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08073A50: .4byte 0x08007141
+_08073A50: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_StatusSummaryBallsOnBattleStart
 
 	thumb_func_start SpriteCB_StatusSummaryBalls_Exit
@@ -3796,7 +3796,7 @@ _08073AB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08073AC0: .4byte 0x08007141
+_08073AC0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_StatusSummaryBalls_Exit
 
 	thumb_func_start SpriteCB_StatusSummaryBallsOnSwitchout
@@ -3881,13 +3881,13 @@ _08073B56:
 	.align 2, 0
 _08073B64: .4byte 0x02022AE0
 _08073B68: .4byte gBattleInterfaceData_085CC4EA
-_08073B6C: .4byte 0x082EA31C
-_08073B70: .4byte 0x085CC4FA
+_08073B6C: .4byte gSpeciesNames
+_08073B70: .4byte gText_HealthboxGender_None
 _08073B74:
 	ldr r1, _08073B78
 	b _08073B7E
 	.align 2, 0
-_08073B78: .4byte 0x085CC4F0
+_08073B78: .4byte gText_HealthboxGender_Male
 _08073B7C:
 	ldr r1, _08073C20
 _08073B7E:
@@ -3969,7 +3969,7 @@ _08073C1C:
 	movs r0, #0x2c
 	b _08073C52
 	.align 2, 0
-_08073C20: .4byte 0x085CC4F5
+_08073C20: .4byte gText_HealthboxGender_Female
 _08073C24: .4byte 0x020205AC
 _08073C28: .4byte 0x02024178
 _08073C2C: .4byte 0x02022AE0
@@ -5125,8 +5125,8 @@ _08074586:
 	b _0807461E
 	.align 2, 0
 _0807459C: .4byte 0x020205AC
-_080745A0: .4byte 0x082F00B4
-_080745A4: .4byte 0x082F0D54
+_080745A0: .4byte gExperienceTables
+_080745A4: .4byte gSpeciesInfo
 _080745A8:
 	cmp r7, #3
 	beq _080745B0

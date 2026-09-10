@@ -849,7 +849,7 @@ MEScrCmd_givenationaldex: @ 0x08153D58
 	bx r1
 	.align 2, 0
 _08153D74: .4byte 0x02021C7C
-_08153D78: .4byte 0x085CBF86
+_08153D78: .4byte gText_InGameClockUsable
 	thumb_func_end MEScrCmd_givenationaldex
 
 	thumb_func_start MEScrCmd_checksum

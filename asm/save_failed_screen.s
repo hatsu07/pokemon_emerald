@@ -411,7 +411,7 @@ _081791A4:
 _081791B8: .4byte 0x0203B9CA
 _081791BC: .4byte 0x03005F3C
 _081791C0: .4byte 0x0203B9DA
-_081791C4: .4byte 0x085CBE20
+_081791C4: .4byte gText_CheckCompleted
 _081791C8: .4byte 0x0203B9C8
 _081791CC: .4byte gSaveFailedScreenData_085CBD6B
 _081791D0: .4byte gSaveFailedScreenData_085CBDB2

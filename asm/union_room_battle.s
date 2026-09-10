@@ -34,7 +34,7 @@ WaitUnionRoomPlayerEnterExitMovement: @ 0x08019548
 	movs r0, #0
 	b _080195AA
 	.align 2, 0
-_08019584: .4byte 0x082C2BC4
+_08019584: .4byte sUnionRoomLocalIds
 _08019588: .4byte 0x03005AEC
 _0801958C: .4byte 0x02036FF0
 _08019590:
@@ -96,7 +96,7 @@ _080195D8:
 	.align 2, 0
 _080195F8: .4byte 0x0202291C
 _080195FC: .4byte 0x02022918
-_08019600: .4byte 0x082C2BDC
+_08019600: .4byte sUnionRoomAssertFile
 _08019604: .4byte 0x000001B9
 _08019608: .4byte 0x082C2BF4
 	thumb_func_end InitUnionRoomPlayerAnimationStates
@@ -272,7 +272,7 @@ _08019740:
 	b _08019766
 	.align 2, 0
 _08019758: .4byte 0x02022918
-_0801975C: .4byte 0x082C2BDC
+_0801975C: .4byte sUnionRoomAssertFile
 _08019760: .4byte 0x082C2BF4
 _08019764:
 	movs r0, #1
@@ -307,7 +307,7 @@ _08019788:
 	b _080197A6
 	.align 2, 0
 _08019798: .4byte 0x02022918
-_0801979C: .4byte 0x082C2BDC
+_0801979C: .4byte sUnionRoomAssertFile
 _080197A0: .4byte 0x082C2BF4
 _080197A4:
 	movs r0, #1
@@ -422,7 +422,7 @@ _08019850:
 	bx r0
 	.align 2, 0
 _08019868: .4byte 0x02022918
-_0801986C: .4byte 0x082C2BDC
+_0801986C: .4byte sUnionRoomAssertFile
 _08019870: .4byte 0x00000282
 _08019874: .4byte 0x082C2BF4
 	thumb_func_end Task_AnimateUnionRoomPlayers
@@ -457,9 +457,9 @@ _080198AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080198B0: .4byte 0x082C2BDC
+_080198B0: .4byte sUnionRoomAssertFile
 _080198B4: .4byte 0x0000028E
-_080198B8: .4byte 0x082C2BF0
+_080198B8: .4byte sUnionRoomAssertExpr
 	thumb_func_end CreateTask_AnimateUnionRoomPlayers
 
 	thumb_func_start DestroyTask_AnimateUnionRoomPlayers
@@ -578,8 +578,8 @@ _0801993A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08019998: .4byte 0x082C2B90
-_0801999C: .4byte 0x082C2BB0
+_08019998: .4byte sUnionRoomPlayerCoords
+_0801999C: .4byte sUnionRoomGroupOffsets
 	thumb_func_end CreateUnionRoomPlayerSprites
 
 	thumb_func_start DestroyUnionRoomPlayerSprites
@@ -977,9 +977,9 @@ _08019CB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08019CC0: .4byte 0x082C2BDC
+_08019CC0: .4byte sUnionRoomAssertFile
 _08019CC4: .4byte 0x000003D3
-_08019CC8: .4byte 0x082C2BF0
+_08019CC8: .4byte sUnionRoomAssertExpr
 	thumb_func_end SpawnGroupLeaderAndMembers
 
 	thumb_func_start DespawnGroupLeaderAndMembers
@@ -1201,8 +1201,8 @@ _08019E50:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08019E60: .4byte 0x082C2B90
-_08019E64: .4byte 0x082C2BB0
+_08019E60: .4byte sUnionRoomPlayerCoords
+_08019E64: .4byte sUnionRoomGroupOffsets
 	thumb_func_end TryInteractWithUnionRoomMember
 
 	thumb_func_start TurnUnionRoomMember
@@ -1693,7 +1693,7 @@ _0801A246:
 	.align 2, 0
 _0801A28C: .4byte 0x03000DAC
 _0801A290: .4byte 0x02021C7C
-_0801A294: .4byte 0x082C3220
+_0801A294: .4byte gText_F700Players
 _0801A298:
 	movs r0, #0x64
 	str r0, [sp]
@@ -2462,7 +2462,7 @@ _0801A8E2:
 	b _0801AA5E
 	.align 2, 0
 _0801A8EC: .4byte 0x02022920
-_0801A8F0: .4byte 0x082C32C3
+_0801A8F0: .4byte gText_CommStandbyAwaitingOtherPlayer
 _0801A8F4: .4byte 0x03002360
 .LCB2_UnionRoomBattle_Case2:
 	movs r0, #1
@@ -2620,7 +2620,7 @@ _0801AA28: .4byte 0x0801A5A9
 	b .LCB2_UnionRoomBattle_Case5_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
 _0801AA44: .4byte 0x02022920
-_0801AA48: .4byte 0x082C32F3
+_0801AA48: .4byte gText_RefusedBattle
 _0801AA4C: .4byte 0x08085A31
 .LCB2_UnionRoomBattle_Case6_8:
 	ldr r0, _0801AA68
@@ -2660,7 +2660,7 @@ _0801AA96:
 	bx r0
 	.align 2, 0
 _0801AAA0: .4byte 0x02022920
-_0801AAA4: .4byte 0x082C32E1
+_0801AAA4: .4byte gText_BattleWasRefused
 _0801AAA8: .4byte 0x08085A31
 	thumb_func_end CB2_UnionRoomBattle
 

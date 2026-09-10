@@ -925,7 +925,7 @@ LaunchStatusAnimation: @ 0x080A9C2C
 	.align 2, 0
 _080A9C68: .4byte 0x020380D6
 _080A9C6C: .4byte 0x020380D7
-_080A9C70: .4byte 0x08277888
+_080A9C70: .4byte gBattleAnims_StatusConditions
 _080A9C74: .4byte 0x080A9C7D
 _080A9C78: .4byte 0x03005B60
 	thumb_func_end LaunchStatusAnimation

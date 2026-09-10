@@ -315,7 +315,7 @@ _0810D8F0: .4byte 0x02023D1A
 _0810D8F4: .4byte 0xFFF00000
 _0810D8F8: .4byte gBasicHitSplatSpriteTemplateSpriteTemplate
 _0810D8FC: .4byte 0x020205AC
-_0810D900: .4byte 0x08007141
+_0810D900: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0810D904: .4byte 0x0810D909
 	thumb_func_end AnimFistOrFootRandomPos
 

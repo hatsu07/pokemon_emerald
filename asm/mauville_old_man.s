@@ -476,9 +476,9 @@ _08120944: .4byte 0x00002E28
 _08120948: .4byte 0x00002E2C
 _0812094C: .4byte 0x0000FFFF
 _08120950: .4byte 0x02021C7C
-_08120954: .4byte 0x0825941C
+_08120954: .4byte gText_MauvilleOldManGiddy_QuoteSuffix
 _08120958: .4byte 0x0857AC14
-_0812095C: .4byte 0x0825941F
+_0812095C: .4byte gText_MauvilleOldManGiddy_DontYouThinkSo
 _08120960:
 	ldr r0, _0812099C
 	ldr r3, _081209A0
@@ -1899,7 +1899,7 @@ _08121392:
 	.align 2, 0
 _081213E0: .4byte 0x02039DFC
 _081213E4: .4byte 0x02039DF8
-_081213E8: .4byte 0x085CB1B9
+_081213E8: .4byte gText_PokemonStorageCancel
 	thumb_func_end PrintStoryList
 
 	thumb_func_start Task_StoryListMenu

@@ -330,7 +330,7 @@ _081C9322:
 	.align 2, 0
 _081C9328: .4byte sPokenavBgDotsTiles
 _081C932C: .4byte sPokenavBgDotsTilemap
-_081C9330: .4byte 0x085F163C
+_081C9330: .4byte sPokenavBgDotsPal
 .LLoopedTask_OpenMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -1349,7 +1349,7 @@ _081C9AE2:
 	movs r0, #0
 	b _081C9B02
 	.align 2, 0
-_081C9AFC: .4byte 0x08007141
+_081C9AFC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081C9B00:
 	movs r0, #1
 _081C9B02:
@@ -1534,7 +1534,7 @@ _081C9C4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9C54: .4byte 0x08007141
+_081C9C54: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_OptionSlide
 
 	thumb_func_start SpriteCB_OptionZoom
@@ -1643,7 +1643,7 @@ _081C9CD2:
 	str r0, [r4, #0x1c]
 	b _081C9D24
 	.align 2, 0
-_081C9D1C: .4byte 0x08007141
+_081C9D1C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081C9D20:
 	subs r0, r1, #1
 	strh r0, [r4, #0x2e]
@@ -1946,7 +1946,7 @@ PrintNoRibbonWinners: @ 0x081C9F1C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C9F68: .4byte 0x085CB5DC
+_081C9F68: .4byte gText_NoRibbonWinners
 _081C9F6C: .4byte sOptionDescTextColors2
 	thumb_func_end PrintNoRibbonWinners
 
@@ -2271,7 +2271,7 @@ _081CA1DC:
 	bx r0
 	.align 2, 0
 _081CA1E0: .4byte 0x03005B68
-_081CA1E4: .4byte 0x082FA8CC
+_081CA1E4: .4byte gSineTable
 	thumb_func_end Task_CurrentMenuOptionGlow
 
 	thumb_func_start SetMenuOptionGlow

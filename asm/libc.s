@@ -5434,7 +5434,7 @@ _setlocale_r: @ 0x0829A5E4
 	b _0829A61A
 	.align 2, 0
 _0829A60C: .4byte gLibcData_0890F224
-_0829A610: .4byte 0x0890F21C
+_0829A610: .4byte gLibcLocaleEmptyString
 _0829A614:
 	str r6, [r5, #0x30]
 	str r4, [r5, #0x34]

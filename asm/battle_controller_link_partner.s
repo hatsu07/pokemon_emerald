@@ -54,7 +54,7 @@ LinkPartnerBufferRunCommand: @ 0x0814AF8C
 	b _0814AFD8
 	.align 2, 0
 _0814AFC0: .4byte 0x02023D0C
-_0814AFC4: .4byte 0x082FACB4
+_0814AFC4: .4byte gBitTable
 _0814AFC8: .4byte 0x02023D08
 _0814AFCC: .4byte 0x02022D08
 _0814AFD0: .4byte gBattleControllerLinkPartnerData_085A9544
@@ -91,7 +91,7 @@ _0814B000:
 _0814B004: .4byte 0x020205AC
 _0814B008: .4byte 0x02023E88
 _0814B00C: .4byte 0x02023D08
-_0814B010: .4byte 0x08007141
+_0814B010: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start LinkPartnerFreeTrainerSpriteAfterSlide
@@ -140,7 +140,7 @@ _0814B064:
 _0814B06C: .4byte 0x020205AC
 _0814B070: .4byte 0x02023E88
 _0814B074: .4byte 0x02023D08
-_0814B078: .4byte 0x08007141
+_0814B078: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerFreeTrainerSpriteAfterSlide
 
 	thumb_func_start LinkPartnerIntro_DelayAndEnd
@@ -221,7 +221,7 @@ _0814B108: .4byte 0x02022C90
 _0814B10C: .4byte 0x020205AC
 _0814B110: .4byte 0x03005AD0
 _0814B114: .4byte 0x02023D08
-_0814B118: .4byte 0x08007141
+_0814B118: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B11C:
 	ldr r2, _0814B18C
 	ldr r5, _0814B190
@@ -286,7 +286,7 @@ _0814B186:
 _0814B18C: .4byte 0x020205AC
 _0814B190: .4byte 0x03005AD0
 _0814B194: .4byte 0x02023D08
-_0814B198: .4byte 0x08007141
+_0814B198: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B19C: .4byte 0x02024174
 _0814B1A0: .4byte 0x03005AC0
 _0814B1A4: .4byte 0x0814B07D
@@ -482,7 +482,7 @@ _0814B320: .4byte 0x02024174
 _0814B324: .4byte 0x02023D08
 _0814B328: .4byte 0x020205AC
 _0814B32C: .4byte 0x03005ADC
-_0814B330: .4byte 0x08007141
+_0814B330: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B334: .4byte 0x02023E88
 _0814B338: .4byte 0x02022C90
 _0814B33C: .4byte 0x03005AD0
@@ -831,7 +831,7 @@ _0814B5F2:
 _0814B5F8: .4byte 0x020205AC
 _0814B5FC: .4byte 0x03005AD0
 _0814B600: .4byte 0x02023D08
-_0814B604: .4byte 0x08007141
+_0814B604: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B608: .4byte 0x02024174
 _0814B60C: .4byte 0x03005AC0
 _0814B610: .4byte 0x0814B615
@@ -876,7 +876,7 @@ _0814B654: .4byte 0x02024174
 _0814B658: .4byte 0x02023D08
 _0814B65C: .4byte 0x020205AC
 _0814B660: .4byte 0x02023E88
-_0814B664: .4byte 0x08007141
+_0814B664: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerSwitchIn_WaitAndEnd
 
 	thumb_func_start LinkPartnerSwitchIn_ShowHealthbox
@@ -1059,7 +1059,7 @@ _0814B7E4: .4byte 0x02023D12
 _0814B7E8: .4byte 0x02024190
 _0814B7EC: .4byte 0x020205AC
 _0814B7F0: .4byte 0x03005ADC
-_0814B7F4: .4byte 0x08007141
+_0814B7F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B7F8: .4byte 0x03005AC0
 _0814B7FC: .4byte 0x0814B669
 	thumb_func_end LinkPartnerSwitchIn_TryShinyAnim
@@ -1118,7 +1118,7 @@ _0814B866:
 	bx r0
 	.align 2, 0
 _0814B870: .4byte 0x02023D0C
-_0814B874: .4byte 0x082FACB4
+_0814B874: .4byte gBitTable
 	thumb_func_end LinkPartnerBufferExecCompleted
 
 	thumb_func_start LinkPartnerHandleStatusAnimation
@@ -3764,7 +3764,7 @@ _0814CEC0: .4byte 0x02024640
 _0814CEC4: .4byte 0x02023E88
 _0814CEC8: .4byte 0x020205AC
 _0814CECC: .4byte 0x02024188
-_0814CED0: .4byte 0x08007141
+_0814CED0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerStartSendOutAnim
 
 	thumb_func_start LinkPartnerHandleReturnMonToBall
@@ -4105,7 +4105,7 @@ _0814D0C2:
 	.align 2, 0
 _0814D180: .4byte 0x02023D08
 _0814D184: .4byte 0x02024640
-_0814D188: .4byte 0x082D95BC
+_0814D188: .4byte gTrainerBackPicCoords
 _0814D18C: .4byte 0x02023E88
 _0814D190: .4byte 0x020205AC
 _0814D194: .4byte 0x0000FFFE
@@ -4199,7 +4199,7 @@ _0814D240: .4byte 0x02023D08
 _0814D244: .4byte 0x020205AC
 _0814D248: .4byte 0x0000FFD8
 _0814D24C: .4byte 0x080A67B5
-_0814D250: .4byte 0x08007141
+_0814D250: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814D254: .4byte 0x03005AC0
 _0814D258: .4byte 0x0814B015
 	thumb_func_end LinkPartnerHandleTrainerSlideBack
@@ -5635,7 +5635,7 @@ _0814DD40:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814DD60: .4byte 0x082D961C
+_0814DD60: .4byte gTrainerBackPicPaletteTable
 _0814DD64: .4byte 0x020205AC
 _0814DD68: .4byte 0x02023E88
 _0814DD6C: .4byte 0x02023D08

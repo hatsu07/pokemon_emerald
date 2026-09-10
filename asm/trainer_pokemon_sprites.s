@@ -60,13 +60,13 @@ DecompressPic: @ 0x0818CD20
 	ldr r1, _0818CD50
 	b _0818CD68
 	.align 2, 0
-_0818CD50: .4byte 0x082DDA1C
+_0818CD50: .4byte gMonFrontPicTable
 _0818CD54:
 	lsls r0, r4, #3
 	ldr r1, _0818CD5C
 	b _0818CD80
 	.align 2, 0
-_0818CD5C: .4byte 0x082DDA1C
+_0818CD5C: .4byte gMonFrontPicTable
 _0818CD60:
 	cmp r0, #0
 	bne _0818CD7C
@@ -81,7 +81,7 @@ _0818CD68:
 	bl LoadSpecialPokePic
 	b _0818CDBA
 	.align 2, 0
-_0818CD78: .4byte 0x082D6148
+_0818CD78: .4byte gMonBackPicTable
 _0818CD7C:
 	lsls r0, r4, #3
 	ldr r1, _0818CD90
@@ -94,7 +94,7 @@ _0818CD80:
 	bl LoadSpecialPokePic_DontHandleDeoxys
 	b _0818CDBA
 	.align 2, 0
-_0818CD90: .4byte 0x082D6148
+_0818CD90: .4byte gMonBackPicTable
 _0818CD94:
 	cmp r2, #0
 	beq _0818CDAC
@@ -106,7 +106,7 @@ _0818CD94:
 	bl DecompressPicFromTable
 	b _0818CDBA
 	.align 2, 0
-_0818CDA8: .4byte 0x082D8EE4
+_0818CDA8: .4byte gTrainerFrontPicTable
 _0818CDAC:
 	lsls r0, r7, #3
 	ldr r1, _0818CDC4
@@ -121,7 +121,7 @@ _0818CDBA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818CDC4: .4byte 0x082D95DC
+_0818CDC4: .4byte gTrainerBackPicTable
 	thumb_func_end DecompressPic
 
 	thumb_func_start DecompressPic_HandleDeoxys
@@ -222,7 +222,7 @@ _0818CE70:
 	.align 2, 0
 _0818CE80: .4byte 0x0000FFFF
 _0818CE84: .4byte 0x0203C9B8
-_0818CE88: .4byte 0x082D91CC
+_0818CE88: .4byte gTrainerFrontPicPaletteTable
 _0818CE8C:
 	ldr r0, _0818CEA4
 	strh r1, [r0, #2]
@@ -238,7 +238,7 @@ _0818CE9A:
 	bx r0
 	.align 2, 0
 _0818CEA4: .4byte 0x0203C9B8
-_0818CEA8: .4byte 0x082D91CC
+_0818CEA8: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end LoadPicPaletteByTagOrSlot
 
 	thumb_func_start LoadPicPaletteBySlot
@@ -272,7 +272,7 @@ _0818CEE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818CEE8: .4byte 0x082D91CC
+_0818CEE8: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end LoadPicPaletteBySlot
 
 	thumb_func_start AssignSpriteAnimsTable
@@ -287,7 +287,7 @@ AssignSpriteAnimsTable: @ 0x0818CEEC
 	b _0818CF0C
 	.align 2, 0
 _0818CEFC: .4byte 0x0203C9B8
-_0818CF00: .4byte 0x082D2F9C
+_0818CF00: .4byte gAnims_MonPic
 _0818CF04:
 	ldr r0, _0818CF10
 	ldr r1, _0818CF14
@@ -298,7 +298,7 @@ _0818CF0C:
 	bx r0
 	.align 2, 0
 _0818CF10: .4byte 0x0203C9B8
-_0818CF14: .4byte 0x082D8BFC
+_0818CF14: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end AssignSpriteAnimsTable
 
 	thumb_func_start CreatePicSprite
@@ -690,8 +690,8 @@ _0818D1EC:
 	.align 2, 0
 _0818D214: .4byte 0x0203C9B8
 _0818D218: .4byte 0x0000FFFF
-_0818D21C: .4byte 0x082DD33C
-_0818D220: .4byte 0x082D2F24
+_0818D21C: .4byte gMonFrontPicAnimTable
+_0818D220: .4byte gAffineAnims_BattleSpriteOpponentSide
 _0818D224:
 	mov r1, sb
 	cmp r1, #0
@@ -703,7 +703,7 @@ _0818D22C:
 	str r0, [r4, #4]
 	b _0818D244
 	.align 2, 0
-_0818D234: .4byte 0x082D2EA8
+_0818D234: .4byte gAffineAnims_BattleSpritePlayerSide
 _0818D238: .4byte gPicSpriteOamDataAffine
 _0818D23C:
 	ldr r0, _0818D2C4

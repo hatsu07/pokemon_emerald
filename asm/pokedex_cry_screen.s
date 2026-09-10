@@ -1013,7 +1013,7 @@ _08145BD6:
 	.align 2, 0
 _08145BE4: .4byte 0xFFFF0000
 _08145BE8: .4byte 0x0000FFFF
-_08145BEC: .4byte 0x082FA8CC
+_08145BEC: .4byte gSineTable
 	thumb_func_end SpriteCB_CryMeterNeedle
 
 	thumb_func_start SetCryMeterNeedleTarget

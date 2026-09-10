@@ -4575,7 +4575,7 @@ Fishing7: @ 0x0808C4D4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C510: .4byte 0x0846F9CA
+_0808C510: .4byte gFishingMonOnHookText
 	thumb_func_end Fishing7
 
 	thumb_func_start Fishing8

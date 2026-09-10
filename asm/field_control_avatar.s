@@ -466,13 +466,13 @@ _0809BB24:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809BB2C: .4byte 0x081F01BC
-_0809BB30: .4byte 0x081F0D9F
-_0809BB34: .4byte 0x0821D3AA
-_0809BB38: .4byte 0x0821D478
-_0809BB3C: .4byte 0x082465B5
-_0809BB40: .4byte 0x082465B9
-_0809BB44: .4byte 0x08242E1E
+_0809BB2C: .4byte LittlerootTown_BrendansHouse_2F_EventScript_PC
+_0809BB30: .4byte LittlerootTown_MaysHouse_2F_EventScript_PC
+_0809BB34: .4byte SecretBase_EventScript_BootUpPC
+_0809BB38: .4byte SecretBase_EventScript_BootUpRecordMixingPC
+_0809BB3C: .4byte SecretBase_EventScript_SetBattleWonResult
+_0809BB40: .4byte SecretBase_EventScript_SetBattleLostResult
+_0809BB44: .4byte Common_EventScript_PlayerPCAndSigns
 	thumb_func_end TryStartInteractionScript
 
 	thumb_func_start GetInteractionScript
@@ -747,7 +747,7 @@ GetInteractedBackgroundEventScript: @ 0x0809BD30
 	b _0809BE0A
 	.align 2, 0
 _0809BD60: .4byte 0x02036FB8
-_0809BD64: .4byte 0x08276D3D
+_0809BD64: .4byte FrontierUtil_Text_UnusedMysteryLines
 _0809BD68:
 	ldrb r0, [r0, #5]
 	cmp r0, #8
@@ -807,7 +807,7 @@ _0809BDA4:
 	.align 2, 0
 _0809BDDC: .4byte 0x02037280
 _0809BDE0: .4byte 0x02037282
-_0809BDE4: .4byte 0x08242D49
+_0809BDE4: .4byte Common_EventScript_FindItem
 .LGetInteractedBackgroundEventScript_Case8:
 	cmp r5, #2
 	bne _0809BDA4
@@ -821,7 +821,7 @@ _0809BDE4: .4byte 0x08242D49
 	b _0809BE0A
 	.align 2, 0
 _0809BE00: .4byte 0x02037280
-_0809BE04: .4byte 0x08245AA0
+_0809BE04: .4byte SecretBase_EventScript_TryUseSecretPower
 .LGetInteractedBackgroundEventScript_Case0:
 	adds r0, r2, #0
 _0809BE0A:
@@ -848,7 +848,7 @@ GetInteractedMetatileScript: @ 0x0809BE10
 	ldr r0, _0809BE30
 	b _0809C0BC
 	.align 2, 0
-_0809BE30: .4byte 0x0824C47B
+_0809BE30: .4byte PlayersHouse_1F_EventScript_WatchTV
 _0809BE34:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsPC
@@ -859,7 +859,7 @@ _0809BE34:
 	ldr r0, _0809BE48
 	b _0809C0BC
 	.align 2, 0
-_0809BE48: .4byte 0x08242E1E
+_0809BE48: .4byte Common_EventScript_PlayerPCAndSigns
 _0809BE4C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsClosedSootopolisDoor
@@ -881,7 +881,7 @@ _0809BE64:
 	ldr r0, _0809BE78
 	b _0809C0BC
 	.align 2, 0
-_0809BE78: .4byte 0x0821BD3E
+_0809BE78: .4byte SkyPillar_Outside_EventScript_DoorIsClosed
 _0809BE7C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsCableBoxResults1
@@ -900,7 +900,7 @@ _0809BE8C:
 	ldr r0, _0809BEA0
 	b _0809C0BC
 	.align 2, 0
-_0809BEA0: .4byte 0x0826240A
+_0809BEA0: .4byte EventScript_PokeBlockFeeder
 _0809BEA4:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsTrickHousePuzzleDoor
@@ -911,7 +911,7 @@ _0809BEA4:
 	ldr r0, _0809BEB8
 	b _0809C0BC
 	.align 2, 0
-_0809BEB8: .4byte 0x0823CFFB
+_0809BEB8: .4byte Route110_TrickHouse_EventScript_CheckPuzzleDoor
 _0809BEBC:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsRegionMap
@@ -933,7 +933,7 @@ _0809BED4:
 	ldr r0, _0809BEE8
 	b _0809C0BC
 	.align 2, 0
-_0809BEE8: .4byte 0x082585CF
+_0809BEE8: .4byte EventScript_RunningShoesManual
 _0809BEEC:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsPictureBookShelf
@@ -944,7 +944,7 @@ _0809BEEC:
 	ldr r0, _0809BF00
 	b _0809C0BC
 	.align 2, 0
-_0809BF00: .4byte 0x08243651
+_0809BF00: .4byte Common_EventScript_PictureBookShelf
 _0809BF04:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsBookShelf
@@ -955,7 +955,7 @@ _0809BF04:
 	ldr r0, _0809BF18
 	b _0809C0BC
 	.align 2, 0
-_0809BF18: .4byte 0x0824365A
+_0809BF18: .4byte Common_EventScript_BookShelf
 _0809BF1C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsPokeCenterBookShelf
@@ -966,7 +966,7 @@ _0809BF1C:
 	ldr r0, _0809BF30
 	b _0809C0BC
 	.align 2, 0
-_0809BF30: .4byte 0x08243663
+_0809BF30: .4byte Common_EventScript_PokemonCenterBookShelf
 _0809BF34:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsVase
@@ -977,7 +977,7 @@ _0809BF34:
 	ldr r0, _0809BF48
 	b _0809C0BC
 	.align 2, 0
-_0809BF48: .4byte 0x0824366C
+_0809BF48: .4byte Common_EventScript_Vase
 _0809BF4C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsTrashCan
@@ -988,7 +988,7 @@ _0809BF4C:
 	ldr r0, _0809BF60
 	b _0809C0BC
 	.align 2, 0
-_0809BF60: .4byte 0x08243675
+_0809BF60: .4byte Common_EventScript_EmptyTrashCan
 _0809BF64:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsShopShelf
@@ -999,7 +999,7 @@ _0809BF64:
 	ldr r0, _0809BF78
 	b _0809C0BC
 	.align 2, 0
-_0809BF78: .4byte 0x0824367E
+_0809BF78: .4byte Common_EventScript_ShopShelf
 _0809BF7C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsBlueprint
@@ -1010,7 +1010,7 @@ _0809BF7C:
 	ldr r0, _0809BF90
 	b _0809C0BC
 	.align 2, 0
-_0809BF90: .4byte 0x08243687
+_0809BF90: .4byte Common_EventScript_Blueprint
 _0809BF94:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -1022,7 +1022,7 @@ _0809BF94:
 	ldr r0, _0809BFA8
 	b _0809C0BC
 	.align 2, 0
-_0809BFA8: .4byte 0x08247869
+_0809BFA8: .4byte CableClub_EventScript_CheckWirelessClub
 _0809BFAC:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -1035,7 +1035,7 @@ _0809BFBC:
 	ldr r0, _0809BFC0
 	b _0809C0BC
 	.align 2, 0
-_0809BFC0: .4byte 0x08247044
+_0809BFC0: .4byte CableClub_EventScript_OpenWirelessCommunicationScreen
 _0809BFC4:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsQuestionnaire
@@ -1046,7 +1046,7 @@ _0809BFC4:
 	ldr r0, _0809BFD8
 	b _0809C0BC
 	.align 2, 0
-_0809BFD8: .4byte 0x08244245
+_0809BFD8: .4byte Questionnaire_EventScript_TryEnableMysteryWordFeature
 _0809BFDC:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsTrainerHillTimer
@@ -1057,7 +1057,7 @@ _0809BFDC:
 	ldr r0, _0809BFF0
 	b _0809C0BC
 	.align 2, 0
-_0809BFF0: .4byte 0x08276CAF
+_0809BFF0: .4byte EventScript_TrainerHillTimer
 _0809BFF4:
 	movs r4, #4
 	ldrsb r4, [r6, r4]
@@ -1079,7 +1079,7 @@ _0809BFF4:
 	ldr r0, _0809C020
 	b _0809C0BC
 	.align 2, 0
-_0809C020: .4byte 0x0821D3AA
+_0809C020: .4byte SecretBase_EventScript_BootUpPC
 _0809C024:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsRecordMixingSecretBasePC
@@ -1090,7 +1090,7 @@ _0809C024:
 	ldr r0, _0809C038
 	b _0809C0BC
 	.align 2, 0
-_0809C038: .4byte 0x0821D478
+_0809C038: .4byte SecretBase_EventScript_BootUpRecordMixingPC
 _0809C03C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsSecretBaseSandOrnament
@@ -1101,7 +1101,7 @@ _0809C03C:
 	ldr r0, _0809C050
 	b _0809C0BC
 	.align 2, 0
-_0809C050: .4byte 0x0821D573
+_0809C050: .4byte SecretBase_EventScript_TurnOnPCFieldEffect
 _0809C054:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsSecretBaseShieldOrToyTV
@@ -1112,7 +1112,7 @@ _0809C054:
 	ldr r0, _0809C068
 	b _0809C0BC
 	.align 2, 0
-_0809C068: .4byte 0x0821D57B
+_0809C068: .4byte SecretBase_EventScript_ShowDecorationDescription
 _0809C06C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsMB_C6
@@ -1182,7 +1182,7 @@ GetInteractedWaterScript: @ 0x0809C0C4
 	b _0809C13A
 	.align 2, 0
 _0809C0F4: .4byte 0x0000086B
-_0809C0F8: .4byte 0x08242F2C
+_0809C0F8: .4byte Common_EventScript_TryUseSurf
 _0809C0FC:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsWaterfall
@@ -1205,12 +1205,12 @@ _0809C0FC:
 	b _0809C13A
 	.align 2, 0
 _0809C128: .4byte 0x0000086E
-_0809C12C: .4byte 0x0825685D
+_0809C12C: .4byte EventScript_UseWaterfall
 _0809C130:
 	ldr r0, _0809C134
 	b _0809C13A
 	.align 2, 0
-_0809C134: .4byte 0x08256897
+_0809C134: .4byte EventScript_CannotUseWaterfall
 _0809C138:
 	movs r0, #0
 _0809C13A:
@@ -1238,7 +1238,7 @@ TrySetupDiveDownScript: @ 0x0809C140
 	b _0809C16E
 	.align 2, 0
 _0809C164: .4byte 0x0000086D
-_0809C168: .4byte 0x082568EA
+_0809C168: .4byte EventScript_UseDive
 _0809C16C:
 	movs r0, #0
 _0809C16E:
@@ -1271,7 +1271,7 @@ TrySetupDiveEmergeScript: @ 0x0809C174
 	.align 2, 0
 _0809C1A0: .4byte 0x0000086D
 _0809C1A4: .4byte 0x02036FB8
-_0809C1A8: .4byte 0x08256935
+_0809C1A8: .4byte EventScript_UseDiveUnderwater
 _0809C1AC:
 	movs r0, #0
 _0809C1AE:
@@ -1371,7 +1371,7 @@ TryStartMiscWalkingScripts: @ 0x0809C244
 	ldr r0, _0809C25C
 	b _0809C26E
 	.align 2, 0
-_0809C25C: .4byte 0x0826433F
+_0809C25C: .4byte LilycoveCity_PokemonCenter_1F_EventScript_WarpOutByFavorLady
 _0809C260:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsBattlePyramidWarp
@@ -1384,7 +1384,7 @@ _0809C26E:
 	movs r0, #1
 	b _0809C2C2
 	.align 2, 0
-_0809C278: .4byte 0x0822D6B1
+_0809C278: .4byte BattlePyramid_WarpToNextFloor
 _0809C27C:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsSecretBaseGlitterMat
@@ -1460,7 +1460,7 @@ _0809C2DC:
 	b _0809C400
 	.align 2, 0
 _0809C318: .4byte 0x02037230
-_0809C31C: .4byte 0x082440E6
+_0809C31C: .4byte Common_EventScript_WhiteOut
 _0809C320:
 	bl ShouldEggHatch
 	lsls r0, r0, #0x18
@@ -1472,7 +1472,7 @@ _0809C320:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C338: .4byte 0x08257A89
+_0809C338: .4byte EventScript_EggHatch
 _0809C33C:
 	bl UnusualWeatherHasExpired
 	lsls r0, r0, #0x18
@@ -1483,7 +1483,7 @@ _0809C33C:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C350: .4byte 0x08244749
+_0809C350: .4byte Common_EventScript_EndAbnormalWeather
 _0809C354:
 	bl ShouldDoBrailleRegicePuzzle
 	lsls r0, r0, #0x18
@@ -1503,7 +1503,7 @@ _0809C36C:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C37C: .4byte 0x081DDDF3
+_0809C37C: .4byte MauvilleCity_EventScript_RegisterWallyCall
 _0809C380:
 	bl ShouldDoWinonaCall
 	cmp r0, #1
@@ -1521,7 +1521,7 @@ _0809C394:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C3A4: .4byte 0x081F1A71
+_0809C3A4: .4byte LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall
 _0809C3A8:
 	bl ShouldDoRoxanneCall
 	cmp r0, #1
@@ -1530,7 +1530,7 @@ _0809C3A8:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C3B8: .4byte 0x08202410
+_0809C3B8: .4byte RustboroCity_Gym_EventScript_RegisterRoxanne
 _0809C3BC:
 	bl ShouldDoRivalRayquazaCall
 	cmp r0, #1
@@ -1539,7 +1539,7 @@ _0809C3BC:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C3CC: .4byte 0x0820DA9F
+_0809C3CC: .4byte MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall
 _0809C3D0:
 	bl SafariZoneTakeStep
 	lsls r0, r0, #0x18
@@ -1554,7 +1554,7 @@ _0809C3D0:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C3F0: .4byte 0x0821DEC7
+_0809C3F0: .4byte SSTidal_EventScript_CheckArrivalAnnouncement
 _0809C3F4:
 	bl TryStartMatchCall
 	cmp r0, #0
@@ -1864,7 +1864,7 @@ _0809C628:
 	movs r0, #1
 	b _0809C664
 	.align 2, 0
-_0809C640: .4byte 0x08264358
+_0809C640: .4byte LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut
 _0809C644:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsMossdeepGymWarp

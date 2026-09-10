@@ -57,7 +57,7 @@ _08186F3E:
 	bx r0
 	.align 2, 0
 _08186F48: .4byte 0x02023D0C
-_08186F4C: .4byte 0x082FACB4
+_08186F4C: .4byte gBitTable
 	thumb_func_end RecordedOpponentBufferExecCompleted
 
 	thumb_func_start RecordedOpponentHandleGetMonData
@@ -2573,7 +2573,7 @@ _08188480: .4byte 0x02024640
 _08188484: .4byte 0x02023E88
 _08188488: .4byte 0x020205AC
 _0818848C: .4byte 0x02024188
-_08188490: .4byte 0x08007141
+_08188490: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentStartSendOutAnim
 
 	thumb_func_start RecordedOpponentHandleReturnMonToBall
@@ -2912,11 +2912,11 @@ _0818873C: .4byte 0x020226A0
 _08188740: .4byte 0x0203C480
 _08188744: .4byte 0x02023D08
 _08188748: .4byte 0x02024640
-_0818874C: .4byte 0x082D8D70
+_0818874C: .4byte gTrainerFrontPicCoords
 _08188750: .4byte 0x02023E88
 _08188754: .4byte 0x020205AC
 _08188758: .4byte 0x0000FF10
-_0818875C: .4byte 0x082D91CC
+_0818875C: .4byte gTrainerFrontPicPaletteTable
 _08188760: .4byte 0x0805D3C9
 _08188764: .4byte 0x03005AC0
 _08188768: .4byte 0x08186285
@@ -3007,7 +3007,7 @@ _08188808: .4byte 0x02023E88
 _0818880C: .4byte 0x02023D08
 _08188810: .4byte 0x020205AC
 _08188814: .4byte 0x080A67B5
-_08188818: .4byte 0x08007141
+_08188818: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0818881C: .4byte 0x03005AC0
 _08188820: .4byte 0x081862F5
 	thumb_func_end RecordedOpponentHandleTrainerSlideBack

@@ -54,10 +54,10 @@ LinkOpponentBufferRunCommand: @ 0x08063F94
 	b _08063FE0
 	.align 2, 0
 _08063FC8: .4byte 0x02023D0C
-_08063FCC: .4byte 0x082FACB4
+_08063FCC: .4byte gBitTable
 _08063FD0: .4byte 0x02023D08
 _08063FD4: .4byte 0x02022D08
-_08063FD8: .4byte 0x082ED13C
+_08063FD8: .4byte sLinkOpponentBufferCommands
 _08063FDC:
 	bl LinkOpponentBufferExecCompleted
 _08063FE0:
@@ -91,7 +91,7 @@ _08064008:
 _0806400C: .4byte 0x020205AC
 _08064010: .4byte 0x02023E88
 _08064014: .4byte 0x02023D08
-_08064018: .4byte 0x08007141
+_08064018: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkOpponentCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start LinkOpponentCompleteOnBankSpriteCallbackDummy2
@@ -120,7 +120,7 @@ _08064040:
 _08064044: .4byte 0x020205AC
 _08064048: .4byte 0x02023E88
 _0806404C: .4byte 0x02023D08
-_08064050: .4byte 0x08007141
+_08064050: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkOpponentCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start LinkOpponentFreeTrainerSpriteAfterSlide
@@ -170,7 +170,7 @@ _080640A6:
 _080640AC: .4byte 0x020205AC
 _080640B0: .4byte 0x02023E88
 _080640B4: .4byte 0x02023D08
-_080640B8: .4byte 0x08007141
+_080640B8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkOpponentFreeTrainerSpriteAfterSlide
 
 	thumb_func_start LinkOpponentIntro_DelayAndEnd
@@ -256,7 +256,7 @@ _08064154: .4byte 0x02022C90
 _08064158: .4byte 0x020205AC
 _0806415C: .4byte 0x03005AD0
 _08064160: .4byte 0x02023D08
-_08064164: .4byte 0x08007141
+_08064164: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064168:
 	ldr r3, _08064268
 	ldr r6, _0806426C
@@ -391,7 +391,7 @@ _080641E4:
 _08064268: .4byte 0x020205AC
 _0806426C: .4byte 0x03005AD0
 _08064270: .4byte 0x02023D08
-_08064274: .4byte 0x08007141
+_08064274: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064278: .4byte 0x02024174
 _0806427C: .4byte 0x000027F9
 _08064280:
@@ -923,7 +923,7 @@ _080646BC: .4byte 0x02024174
 _080646C0: .4byte 0x02023D08
 _080646C4: .4byte 0x020205AC
 _080646C8: .4byte 0x03005ADC
-_080646CC: .4byte 0x08007141
+_080646CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080646D0: .4byte 0x02023E88
 _080646D4: .4byte 0x02022C90
 _080646D8: .4byte 0x02023D12
@@ -982,7 +982,7 @@ LinkOpponentTryShinyAnimAfterMonAnim: @ 0x080646E8
 _08064744: .4byte 0x020205AC
 _08064748: .4byte 0x02023E88
 _0806474C: .4byte 0x02023D08
-_08064750: .4byte 0x08007141
+_08064750: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064754: .4byte 0x02024174
 _08064758: .4byte 0x02023D12
 _0806475C: .4byte 0x020243E8
@@ -1277,7 +1277,7 @@ _08064990:
 _08064998: .4byte 0x020205AC
 _0806499C: .4byte 0x03005AD0
 _080649A0: .4byte 0x02023D08
-_080649A4: .4byte 0x08007141
+_080649A4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080649A8: .4byte 0x02024174
 _080649AC: .4byte 0x03005AC0
 _080649B0: .4byte 0x080649B5
@@ -1337,7 +1337,7 @@ _08064A14: .4byte 0x02024174
 _08064A18: .4byte 0x02023D08
 _08064A1C: .4byte 0x020205AC
 _08064A20: .4byte 0x02023E88
-_08064A24: .4byte 0x08007141
+_08064A24: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064A28: .4byte 0x080394FD
 _08064A2C: .4byte 0x030074D0
 _08064A30: .4byte 0x0000FFFF
@@ -1441,7 +1441,7 @@ _08064AF8: .4byte 0x02024174
 _08064AFC: .4byte 0x02023D08
 _08064B00: .4byte 0x020205AC
 _08064B04: .4byte 0x02023E88
-_08064B08: .4byte 0x08007141
+_08064B08: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064B0C: .4byte 0x000027F9
 _08064B10: .4byte 0x03005AD0
 _08064B14: .4byte 0x02023D12
@@ -1538,7 +1538,7 @@ _08064BD0: .4byte 0x02023D12
 _08064BD4: .4byte 0x020243E8
 _08064BD8: .4byte 0x020205AC
 _08064BDC: .4byte 0x03005ADC
-_08064BE0: .4byte 0x08007141
+_08064BE0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064BE4: .4byte 0x03005AC0
 _08064BE8: .4byte 0x08064A35
 	thumb_func_end LinkOpponentSwitchIn_TryShinyAnim
@@ -1649,7 +1649,7 @@ _08064CB2:
 	bx r0
 	.align 2, 0
 _08064CBC: .4byte 0x02023D0C
-_08064CC0: .4byte 0x082FACB4
+_08064CC0: .4byte gBitTable
 	thumb_func_end LinkOpponentBufferExecCompleted
 
 	thumb_func_start LinkOpponentHandleGetMonData
@@ -4165,7 +4165,7 @@ _080661F4: .4byte 0x02024640
 _080661F8: .4byte 0x02023E88
 _080661FC: .4byte 0x020205AC
 _08066200: .4byte 0x02024188
-_08066204: .4byte 0x08007141
+_08066204: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkOpponentStartSendOutAnim
 
 	thumb_func_start LinkOpponentHandleReturnMonToBall
@@ -4676,11 +4676,11 @@ _08066530:
 	.align 2, 0
 _08066614: .4byte 0x02023D08
 _08066618: .4byte 0x02024640
-_0806661C: .4byte 0x082D8D70
+_0806661C: .4byte gTrainerFrontPicCoords
 _08066620: .4byte 0x02023E88
 _08066624: .4byte 0x020205AC
 _08066628: .4byte 0x0000FF10
-_0806662C: .4byte 0x082D91CC
+_0806662C: .4byte gTrainerFrontPicPaletteTable
 _08066630: .4byte 0x0805D3C9
 _08066634: .4byte 0x03005AC0
 _08066638: .4byte 0x08063FE5
@@ -4821,11 +4821,11 @@ _0806665A:
 _0806674C: .4byte 0x0203886C
 _08066750: .4byte 0x02023D08
 _08066754: .4byte 0x02024640
-_08066758: .4byte 0x082D8D70
+_08066758: .4byte gTrainerFrontPicCoords
 _0806675C: .4byte 0x02023E88
 _08066760: .4byte 0x020205AC
 _08066764: .4byte 0x0000FFFE
-_08066768: .4byte 0x082D91CC
+_08066768: .4byte gTrainerFrontPicPaletteTable
 _0806676C: .4byte 0x0805D3C9
 _08066770: .4byte 0x03005AC0
 _08066774: .4byte 0x0806401D
@@ -4907,7 +4907,7 @@ _08066808: .4byte 0x02023E88
 _0806680C: .4byte 0x02023D08
 _08066810: .4byte 0x020205AC
 _08066814: .4byte 0x080A67B5
-_08066818: .4byte 0x08007141
+_08066818: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0806681C: .4byte 0x03005AC0
 _08066820: .4byte 0x08064055
 	thumb_func_end LinkOpponentHandleTrainerSlideBack

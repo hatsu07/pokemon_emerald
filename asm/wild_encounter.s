@@ -863,7 +863,7 @@ _080B45F0:
 	movs r4, #0
 	b _080B465A
 	.align 2, 0
-_080B4650: .4byte 0x082F0D54
+_080B4650: .4byte gSpeciesInfo
 _080B4654: .4byte 0x02024190
 _080B4658:
 	movs r4, #0xfe
@@ -2109,7 +2109,7 @@ UpdateRepelCounter: @ 0x080B4FC8
 	b _080B501E
 	.align 2, 0
 _080B5014: .4byte 0x00004021
-_080B5018: .4byte 0x08262393
+_080B5018: .4byte EventScript_RepelWoreOff
 _080B501C:
 	movs r0, #0
 _080B501E:
@@ -2303,7 +2303,7 @@ _080B5172:
 	movs r0, #0
 	b _080B5194
 	.align 2, 0
-_080B5178: .4byte 0x082F0D54
+_080B5178: .4byte gSpeciesInfo
 _080B517C:
 	bl Random
 	lsls r0, r0, #0x10

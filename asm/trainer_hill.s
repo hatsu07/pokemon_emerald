@@ -1308,7 +1308,7 @@ _081D551E:
 	.align 2, 0
 _081D5560: .4byte 0x085FB960
 _081D5564: .4byte gTrainerHillData_085FB8E0
-_081D5568: .4byte 0x085FB8E3
+_081D5568: .4byte gText_TimeBoard
 _081D556C: .4byte 0x085FB8EA
 _081D5570: .4byte 0x0203CC20
 _081D5574: .4byte 0x03005AEC
@@ -1317,7 +1317,7 @@ _081D557C: .4byte 0x02021C40
 _081D5580: .4byte 0x02021C54
 _081D5584: .4byte 0x02021C68
 _081D5588: .4byte 0x02021C7C
-_081D558C: .4byte 0x085FB8F1
+_081D558C: .4byte TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle
 _081D5590: .4byte 0x03005AF0
 _081D5594: .4byte 0x00000EF9
 _081D5598: .4byte gTrainerHillData_085FB90C
@@ -1404,7 +1404,7 @@ _081D5636:
 _081D5638: .4byte 0x0203CC20
 _081D563C: .4byte gFacilityClassToTrainerClass
 _081D5640: .4byte gTrainerHillData_085FB8E0
-_081D5644: .4byte 0x082E3564
+_081D5644: .4byte gTrainerClassNames
 _081D5648:
 	movs r4, #0
 	add r2, sp, #0x10
@@ -1653,7 +1653,7 @@ _081D582C: .4byte 0x0203CC20
 _081D5830: .4byte gTrainerHillTrainerObjectEventTemplate
 _081D5834: .4byte 0x000003BA
 _081D5838: .4byte 0x000003BB
-_081D583C: .4byte 0x08276D0C
+_081D583C: .4byte TrainerHill_EventScript_TrainerBattle
 	thumb_func_end LoadTrainerHillObjectEventTemplates
 
 	thumb_func_start LoadTrainerHillFloorObjectEventScripts
@@ -2089,7 +2089,7 @@ GetHillTrainerFlag: @ 0x081D5B38
 	.align 2, 0
 _081D5B78: .4byte 0x02036FF0
 _081D5B7C: .4byte 0x03005AF0
-_081D5B80: .4byte 0x082FACB4
+_081D5B80: .4byte gBitTable
 	thumb_func_end GetHillTrainerFlag
 
 	thumb_func_start SetHillTrainerFlag
@@ -2132,7 +2132,7 @@ _081D5BA0:
 	.align 2, 0
 _081D5BCC: .4byte 0x0203886A
 _081D5BD0: .4byte 0x03005AF0
-_081D5BD4: .4byte 0x082FACB4
+_081D5BD4: .4byte gBitTable
 _081D5BD8: .4byte 0x00000CB4
 _081D5BDC:
 	adds r0, r3, #1
@@ -2176,7 +2176,7 @@ _081D5BFC:
 	.align 2, 0
 _081D5C24: .4byte 0x02022C90
 _081D5C28: .4byte 0x0203886C
-_081D5C2C: .4byte 0x082FACB4
+_081D5C2C: .4byte gBitTable
 _081D5C30: .4byte 0x00000CB4
 _081D5C34:
 	adds r0, r3, #1
@@ -2197,7 +2197,7 @@ GetTrainerHillTrainerScript: @ 0x081D5C48
 	ldr r0, _081D5C4C
 	bx lr
 	.align 2, 0
-_081D5C4C: .4byte 0x08276D0C
+_081D5C4C: .4byte TrainerHill_EventScript_TrainerBattle
 	thumb_func_end GetTrainerHillTrainerScript
 
 	thumb_func_start ShowTrainerHillPostBattleText
@@ -2443,8 +2443,8 @@ SetTrainerHillMonLevel: @ 0x081D5DCC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5E28: .4byte 0x082F00B4
-_081D5E2C: .4byte 0x082F0D54
+_081D5E28: .4byte gExperienceTables
+_081D5E2C: .4byte gSpeciesInfo
 	thumb_func_end SetTrainerHillMonLevel
 
 	thumb_func_start GetNumFloorsInTrainerHillChallenge

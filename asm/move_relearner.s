@@ -121,8 +121,8 @@ _08160658: .4byte 0x0203B900
 _0816065C: .4byte 0x02037280
 _08160660: .4byte 0x0816055D
 _08160664: .4byte 0x0203B904
-_08160668: .4byte 0x085ADAF4
-_0816066C: .4byte 0x085ADAFC
+_08160668: .4byte sMoveRelearnerSpriteSheet
+_0816066C: .4byte sMoveRelearnerPalette
 _08160670: .4byte 0x03006050
 _08160674: .4byte 0x08160765
 	thumb_func_end CB2_InitLearnMove
@@ -187,8 +187,8 @@ _08160704: .4byte 0x02037280
 _08160708: .4byte 0x02037282
 _0816070C: .4byte 0x0816055D
 _08160710: .4byte 0x0203B904
-_08160714: .4byte 0x085ADAF4
-_08160718: .4byte 0x085ADAFC
+_08160714: .4byte sMoveRelearnerSpriteSheet
+_08160718: .4byte sMoveRelearnerPalette
 _0816071C: .4byte 0x03006050
 _08160720: .4byte 0x08160765
 	thumb_func_end CB2_InitLearnMoveReturnFromSelectMove
@@ -218,7 +218,7 @@ InitMoveRelearnerBackgroundLayers: @ 0x08160724
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160760: .4byte 0x085ADB6C
+_08160760: .4byte sMoveRelearnerMenuBackgroundTemplates
 	thumb_func_end InitMoveRelearnerBackgroundLayers
 
 	thumb_func_start CB2_MoveRelearnerMain
@@ -415,7 +415,7 @@ _081608D8: .4byte 0x0203B900
 _08160924: .4byte 0x0203B900
 _08160928: .4byte 0x02024190
 _0816092C: .4byte 0xFFFF0000
-_08160930: .4byte 0x085AD9C0
+_08160930: .4byte gText_PkmnLearnedMove3_Copy_Moves
 _08160934: .4byte 0x02037280
 _08160938:
 	ldr r1, [r5]
@@ -547,7 +547,7 @@ _08160A1C: .4byte 0x0203B900
 	movs r0, #0x13
 	b _08160DB4
 	.align 2, 0
-_08160A3C: .4byte 0x085ADAC9
+_08160A3C: .4byte gText_MoveRelearnerWhichMoveToForget
 _08160A40: .4byte 0x0203B900
 _08160A44:
 	movs r0, #1
@@ -583,7 +583,7 @@ _08160A5C: .4byte 0x0203B900
 	.align 2, 0
 _08160A84: .4byte 0x02021C54
 _08160A88: .4byte 0x082EACC4
-_08160A8C: .4byte 0x085ADA27
+_08160A8C: .4byte gText_StopLearningMove2_Copy_Moves
 _08160A90: .4byte 0x0203B900
 .LDoMoveRelearnerMain_Case25:
 	bl MoveRelearnerRunTextPrinters
@@ -1331,7 +1331,7 @@ _0816108E:
 	.align 2, 0
 _081610B4: .4byte 0x0203B900
 _081610B8: .4byte 0x00000113
-_081610BC: .4byte 0x085ADB54
+_081610BC: .4byte sContestMoveHeartSprite
 _081610C0: .4byte 0x020205AC
 	thumb_func_end CreateUISprites
 
@@ -1392,10 +1392,10 @@ _08161128:
 	bx r0
 	.align 2, 0
 _08161130: .4byte 0x0203B900
-_08161134: .4byte 0x085ADB04
+_08161134: .4byte sDisplayModeArrowsTemplate
 _08161138: .4byte 0x00000113
 _0816113C: .4byte 0x0203CB58
-_08161140: .4byte 0x085ADB14
+_08161140: .4byte sMoveListScrollArrowsTemplate
 _08161144: .4byte 0x00000111
 _08161148: .4byte 0x0203B904
 	thumb_func_end AddScrollArrows
@@ -1548,7 +1548,7 @@ _08161268: .4byte 0x0203B900
 _0816126C: .4byte 0x02024190
 _08161270: .4byte 0x082EACC4
 _08161274: .4byte 0x02021C40
-_08161278: .4byte 0x085C93C4
+_08161278: .4byte sInfoText_ChoiceBack
 _0816127C: .4byte 0x00000111
 	thumb_func_end CreateLearnableMovesList
 

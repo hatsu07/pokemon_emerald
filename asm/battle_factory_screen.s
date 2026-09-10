@@ -2641,7 +2641,7 @@ Select_PrintRentalPkmnString: @ 0x0819B654
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B684: .4byte 0x085DBB98
+_0819B684: .4byte gText_RentalPkmn2
 	thumb_func_end Select_PrintRentalPkmnString
 
 	thumb_func_start Select_PrintMonSpecies
@@ -2699,7 +2699,7 @@ Select_PrintMonSpecies: @ 0x0819B688
 	.align 2, 0
 _0819B6F8: .4byte 0x03001278
 _0819B6FC: .4byte 0x02021C7C
-_0819B700: .4byte 0x082EA31C
+_0819B700: .4byte gSpeciesNames
 _0819B704: .4byte gBattleFactoryScreenData_085DBC81
 	thumb_func_end Select_PrintMonSpecies
 
@@ -2719,14 +2719,14 @@ Select_PrintSelectMonString: @ 0x0819B708
 	b _0819B740
 	.align 2, 0
 _0819B724: .4byte 0x03001278
-_0819B728: .4byte 0x085DBBA1
+_0819B728: .4byte gText_SelectFirstPkmn
 _0819B72C:
 	cmp r0, #2
 	bne _0819B738
 	ldr r2, _0819B734
 	b _0819B740
 	.align 2, 0
-_0819B734: .4byte 0x085DBBB5
+_0819B734: .4byte gText_SelectSecondPkmn
 _0819B738:
 	ldr r2, _0819B764
 	cmp r0, #3
@@ -2749,8 +2749,8 @@ _0819B740:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B764: .4byte 0x085DBBF6
-_0819B768: .4byte 0x085DBBC9
+_0819B764: .4byte gText_TheseThreePkmnOkay
+_0819B768: .4byte gText_SelectThirdPkmn
 	thumb_func_end Select_PrintSelectMonString
 
 	thumb_func_start Select_PrintCantSelectSameMon
@@ -2777,7 +2777,7 @@ Select_PrintCantSelectSameMon: @ 0x0819B76C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B79C: .4byte 0x085DBC11
+_0819B79C: .4byte gText_CantSelectSamePkmn
 	thumb_func_end Select_PrintCantSelectSameMon
 
 	thumb_func_start Select_PrintMenuOptions
@@ -2854,9 +2854,9 @@ _0819B818:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B840: .4byte 0x085DBBDD
+_0819B840: .4byte gText_Rent
 _0819B844: .4byte gBattleFactoryScreenData_085DBC7E
-_0819B848: .4byte 0x085DBBEB
+_0819B848: .4byte gText_Others2
 	thumb_func_end Select_PrintMenuOptions
 
 	thumb_func_start Select_PrintYesNoOptions
@@ -3120,7 +3120,7 @@ _0819BA44:
 	bx r0
 	.align 2, 0
 _0819BA4C: .4byte 0x03001278
-_0819BA50: .4byte 0x0854069C
+_0819BA50: .4byte gPokedexEntries
 _0819BA54: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 	thumb_func_end Select_PrintMonCategory
 
@@ -3567,7 +3567,7 @@ _0819BDD4: .4byte 0x00000295
 _0819BDD8: .4byte 0x0000029D
 _0819BDDC: .4byte 0x0819BEB9
 _0819BDE0: .4byte 0x03005B60
-_0819BDE4: .4byte 0x08007141
+_0819BDE4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_OpenChosenMonPics
 
 	thumb_func_start SpriteCB_CloseChosenMonPics
@@ -3944,7 +3944,7 @@ _0819C0E0: .4byte 0x03001278
 _0819C0E4: .4byte 0x00000299
 _0819C0E8: .4byte 0x0819BDE9
 _0819C0EC: .4byte 0x00000295
-_0819C0F0: .4byte 0x08007141
+_0819C0F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0819C0F4: .4byte 0x0000029D
 _0819C0F8:
 	movs r0, #0x10
@@ -4110,7 +4110,7 @@ _0819C23C: .4byte 0x00000295
 _0819C240: .4byte 0x0000029D
 _0819C244: .4byte 0x020205AC
 _0819C248: .4byte 0x0819BD29
-_0819C24C: .4byte 0x08007141
+_0819C24C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end Select_ShowChosenMons
 
 	thumb_func_start Select_HideChosenMons
@@ -4999,7 +4999,7 @@ _0819C942:
 	bx r0
 	.align 2, 0
 _0819C948: .4byte 0x03005B60
-_0819C94C: .4byte 0x085DC0FB
+_0819C94C: .4byte gText_QuitSwapping
 _0819C950: .4byte 0x03001280
 _0819C954: .4byte 0x0819C8C5
 _0819C958: .4byte 0x0819C805
@@ -5096,7 +5096,7 @@ _0819CA02:
 	.align 2, 0
 _0819CA08: .4byte 0x03005B60
 _0819CA0C: .4byte 0x03001280
-_0819CA10: .4byte 0x085DC12B
+_0819CA10: .4byte gText_AcceptThisPkmn
 _0819CA14: .4byte 0x0819C95D
 _0819CA18: .4byte 0x0819C805
 	thumb_func_end Swap_AskAcceptMon
@@ -6666,7 +6666,7 @@ _0819D60C: .4byte 0x02037C74
 	b _0819D652
 	.align 2, 0
 _0819D644: .4byte 0x03001280
-_0819D648: .4byte 0x085DC0C2
+_0819D648: .4byte gText_SelectPkmnToSwap
 _0819D64C:
 	ldr r0, _0819D688
 	bl Swap_PrintOnInfoWindow
@@ -6700,7 +6700,7 @@ _0819D678:
 	strh r0, [r1, #8]
 	b _0819D6C0
 	.align 2, 0
-_0819D688: .4byte 0x085DC0D5
+_0819D688: .4byte gText_SelectPkmnToAccept
 _0819D68C: .4byte 0x03001280
 _0819D690: .4byte 0x020205AC
 _0819D694: .4byte 0x03005B60
@@ -7319,7 +7319,7 @@ _0819DBF4: .4byte 0x03001280
 	adds r1, r1, r0
 	b _0819DD16
 	.align 2, 0
-_0819DC10: .4byte 0x085DC0C2
+_0819DC10: .4byte gText_SelectPkmnToSwap
 _0819DC14: .4byte 0x03002360
 .LCB2_InitSwapScreen_Case8:
 	bl Swap_PrintMonCategory
@@ -8922,7 +8922,7 @@ Swap_PrintPkmnSwap: @ 0x0819E864
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E894: .4byte 0x085DC0B4
+_0819E894: .4byte gText_PkmnSwap
 	thumb_func_end Swap_PrintPkmnSwap
 
 	thumb_func_start Swap_PrintMonSpecies
@@ -9001,7 +9001,7 @@ _0819E924:
 	.align 2, 0
 _0819E92C: .4byte 0x020243E8
 _0819E930: .4byte 0x02021C7C
-_0819E934: .4byte 0x082EA31C
+_0819E934: .4byte gSpeciesNames
 _0819E938: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies
 
@@ -9080,8 +9080,8 @@ Swap_PrintMenuOptions: @ 0x0819E970
 	.align 2, 0
 _0819E9D4: .4byte gBattleFactoryScreenData_085DC1CE
 _0819E9D8: .4byte gText_BattleFactorySwapSummaryOption
-_0819E9DC: .4byte 0x085DC0E8
-_0819E9E0: .4byte 0x085DC0F4
+_0819E9DC: .4byte gText_Swap
+_0819E9E0: .4byte gText_Rechoose
 	thumb_func_end Swap_PrintMenuOptions
 
 	thumb_func_start Swap_PrintYesNoOptions
@@ -9154,7 +9154,7 @@ Swap_PrintActionString: @ 0x0819EA40
 	.align 2, 0
 _0819EA74: .4byte 0x03001280
 _0819EA78: .4byte gBattleFactoryScreenData_085DC1D1
-_0819EA7C: .4byte 0x085DC121
+_0819EA7C: .4byte gText_SwapAction
 _0819EA80:
 	ldr r0, _0819EAA8
 	str r0, [sp]
@@ -9176,7 +9176,7 @@ _0819EA98:
 	bx r0
 	.align 2, 0
 _0819EAA8: .4byte gBattleFactoryScreenData_085DC1D1
-_0819EAAC: .4byte 0x085DC126
+_0819EAAC: .4byte gText_Accept
 	thumb_func_end Swap_PrintActionString
 
 	thumb_func_start Swap_PrintActionStrings
@@ -9226,8 +9226,8 @@ _0819EAFA:
 	.align 2, 0
 _0819EB08: .4byte 0x03001280
 _0819EB0C: .4byte gBattleFactoryScreenData_085DC1CE
-_0819EB10: .4byte 0x085DC113
-_0819EB14: .4byte 0x085DC11C
+_0819EB10: .4byte gText_PkmnForSwap
+_0819EB14: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintActionStrings
 
 	thumb_func_start Swap_PrintActionStrings2
@@ -9277,8 +9277,8 @@ _0819EB62:
 	.align 2, 0
 _0819EB70: .4byte 0x03001280
 _0819EB74: .4byte gBattleFactoryScreenData_085DC1CE
-_0819EB78: .4byte 0x085DC113
-_0819EB7C: .4byte 0x085DC11C
+_0819EB78: .4byte gText_PkmnForSwap
+_0819EB7C: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintActionStrings2
 
 	thumb_func_start Swap_PrintOneActionString
@@ -9312,7 +9312,7 @@ _0819EB92:
 	.align 2, 0
 _0819EBB4: .4byte 0x03001280
 _0819EBB8: .4byte gBattleFactoryScreenData_085DC1CE
-_0819EBBC: .4byte 0x085DC113
+_0819EBBC: .4byte gText_PkmnForSwap
 _0819EBC0:
 	ldr r0, _0819EBE8
 	str r0, [sp]
@@ -9334,7 +9334,7 @@ _0819EBD8:
 	bx r0
 	.align 2, 0
 _0819EBE8: .4byte gBattleFactoryScreenData_085DC1CE
-_0819EBEC: .4byte 0x085DC11C
+_0819EBEC: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintOneActionString
 
 	thumb_func_start Swap_PrintMonSpecies2
@@ -9392,7 +9392,7 @@ _0819EC2A:
 	.align 2, 0
 _0819EC5C: .4byte 0x03001280
 _0819EC60: .4byte gBattleFactoryScreenData_085DC1D1
-_0819EC64: .4byte 0x085DC121
+_0819EC64: .4byte gText_SwapAction
 _0819EC68:
 	ldr r0, _0819ECAC
 	str r0, [sp]
@@ -9425,7 +9425,7 @@ _0819EC80:
 	b _0819ED20
 	.align 2, 0
 _0819ECAC: .4byte gBattleFactoryScreenData_085DC1D1
-_0819ECB0: .4byte 0x085DC126
+_0819ECB0: .4byte gText_Accept
 _0819ECB4: .4byte 0x03001280
 _0819ECB8:
 	ldrb r2, [r1, #3]
@@ -9485,7 +9485,7 @@ _0819ED20:
 	.align 2, 0
 _0819ED28: .4byte 0x020243E8
 _0819ED2C: .4byte 0x02021C7C
-_0819ED30: .4byte 0x082EA31C
+_0819ED30: .4byte gSpeciesNames
 _0819ED34: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies2
 
@@ -9525,7 +9525,7 @@ _0819ED7C: .4byte 0x02037594
 _0819ED80: .4byte 0x02037974
 _0819ED84: .4byte 0x03001280
 _0819ED88: .4byte gBattleFactoryScreenData_085DC1D1
-_0819ED8C: .4byte 0x085DC121
+_0819ED8C: .4byte gText_SwapAction
 _0819ED90:
 	ldr r0, _0819EDC4
 	str r0, [sp]
@@ -9553,7 +9553,7 @@ _0819EDA8:
 	b _0819EE38
 	.align 2, 0
 _0819EDC4: .4byte gBattleFactoryScreenData_085DC1D1
-_0819EDC8: .4byte 0x085DC126
+_0819EDC8: .4byte gText_Accept
 _0819EDCC: .4byte 0x03001280
 _0819EDD0:
 	ldrb r2, [r1, #3]
@@ -9613,7 +9613,7 @@ _0819EE38:
 	.align 2, 0
 _0819EE40: .4byte 0x020243E8
 _0819EE44: .4byte 0x02021C7C
-_0819EE48: .4byte 0x082EA31C
+_0819EE48: .4byte gSpeciesNames
 _0819EE4C: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies3
 
@@ -9725,7 +9725,7 @@ _0819EF20:
 	bx r0
 	.align 2, 0
 _0819EF28: .4byte 0x020243E8
-_0819EF2C: .4byte 0x0854069C
+_0819EF2C: .4byte gPokedexEntries
 _0819EF30: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 	thumb_func_end Swap_PrintMonCategory
 
@@ -10324,7 +10324,7 @@ _0819F3B4: @ jump table
 	strb r1, [r0]
 	b _0819F43A
 	.align 2, 0
-_0819F3DC: .4byte 0x085DC141
+_0819F3DC: .4byte gText_SamePkmnInPartyAlready
 _0819F3E0: .4byte 0x03001280
 .LTask_SwapCantHaveSameMons_Case1:
 	ldr r0, _0819F410
@@ -10376,7 +10376,7 @@ _0819F43A:
 	strh r0, [r1, #8]
 	b _0819F476
 	.align 2, 0
-_0819F44C: .4byte 0x085DC0D5
+_0819F44C: .4byte gText_SelectPkmnToAccept
 _0819F450: .4byte 0x03005B60
 .LTask_SwapCantHaveSameMons_Case4:
 	bl Swap_PrintMonSpecies3
@@ -10495,7 +10495,7 @@ _0819F52C:
 	.align 2, 0
 _0819F534: .4byte 0x0819F589
 _0819F538: .4byte 0x03005B60
-_0819F53C: .4byte 0x08007141
+_0819F53C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_OpenMonPic
 
 	thumb_func_start SpriteCB_CloseMonPic

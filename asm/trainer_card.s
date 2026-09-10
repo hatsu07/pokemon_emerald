@@ -460,7 +460,7 @@ _080C2054: .4byte 0x02039988
 	strb r0, [r1]
 	b _080C20F6
 	.align 2, 0
-_080C208C: .4byte 0x085CC3A7
+_080C208C: .4byte gText_WaitingTrainerFinishReading
 _080C2090: .4byte 0x02039988
 .LTask_TrainerCard_Case16:
 	ldr r0, _080C20C0
@@ -1226,7 +1226,7 @@ _080C2696:
 	.align 2, 0
 _080C26A8: .4byte 0x03005AF0
 _080C26AC: .4byte 0x00000EBA
-_080C26B0: .4byte 0x082FA6E2
+_080C26B0: .4byte gUnionRoomFacilityClasses
 _080C26B4:
 	ldr r2, _080C26D0
 	ldrh r0, [r4, #0xe]
@@ -1243,7 +1243,7 @@ _080C26BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C26D0: .4byte 0x082FA6E2
+_080C26D0: .4byte gUnionRoomFacilityClasses
 	thumb_func_end TrainerCard_GenerateCardForLinkPlayer
 
 	thumb_func_start TrainerCard_GenerateCardForPlayer
@@ -1288,7 +1288,7 @@ _080C2710:
 	.align 2, 0
 _080C2724: .4byte 0x03005AF0
 _080C2728: .4byte 0x00000EBA
-_080C272C: .4byte 0x082FA6E2
+_080C272C: .4byte gUnionRoomFacilityClasses
 _080C2730:
 	ldr r2, _080C274C
 	ldrh r0, [r4, #0xe]
@@ -1305,7 +1305,7 @@ _080C2738:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C274C: .4byte 0x082FA6E2
+_080C274C: .4byte gUnionRoomFacilityClasses
 	thumb_func_end TrainerCard_GenerateCardForPlayer
 
 	thumb_func_start CopyTrainerCardData
@@ -2733,7 +2733,7 @@ _080C331C: .4byte 0x00000526
 _080C3320: .4byte 0x02021C54
 _080C3324: .4byte 0x02021C68
 _080C3328: .4byte 0x0000052A
-_080C332C: .4byte 0x085467B8
+_080C332C: .4byte sText_HofTime
 	thumb_func_end BufferHofDebutTime
 
 	thumb_func_start PrintHofDebutTimeOnCard
@@ -2992,7 +2992,7 @@ _080C3540: .4byte sTrainerCardFontIds
 _080C3544: .4byte sTrainerCardStatLabelXByLayout
 _080C3548: .4byte 0x00000517
 _080C354C: .4byte sTrainerCardTextColors
-_080C3550: .4byte 0x085CC383
+_080C3550: .4byte gText_PokemonTrades
 _080C3554: .4byte sTrainerCardStatColors
 _080C3558: .4byte 0x00000223
 _080C355C:
@@ -3106,7 +3106,7 @@ _080C3630: .4byte sTrainerCardFontIds
 _080C3634: .4byte sTrainerCardStatLabelXByLayout
 _080C3638: .4byte 0x00000517
 _080C363C: .4byte sTrainerCardTextColors
-_080C3640: .4byte 0x085CC39E
+_080C3640: .4byte gText_BerryCrush
 _080C3644: .4byte sTrainerCardStatColors
 _080C3648: .4byte 0x000002AF
 	thumb_func_end PrintBerryCrushStringOnCard
@@ -3200,7 +3200,7 @@ _080C36F4: .4byte sTrainerCardFontIds
 _080C36F8: .4byte sTrainerCardStatLabelXByLayout
 _080C36FC: .4byte 0x00000517
 _080C3700: .4byte sTrainerCardTextColors
-_080C3704: .4byte 0x085CC390
+_080C3704: .4byte gText_UnionTradesAndBattles
 _080C3708: .4byte sTrainerCardStatColors
 _080C370C: .4byte 0x0000033B
 	thumb_func_end PrintUnionStringOnCard
@@ -3302,7 +3302,7 @@ _080C37D0: .4byte sTrainerCardFontIds
 _080C37D4: .4byte sTrainerCardStatLabelXByLayout
 _080C37D8: .4byte 0x00000517
 _080C37DC: .4byte sTrainerCardTextColors
-_080C37E0: .4byte 0x085CC3BF
+_080C37E0: .4byte gText_PokeblocksWithFriends
 _080C37E4: .4byte sTrainerCardStatColors
 _080C37E8: .4byte 0x00000381
 	thumb_func_end PrintPokeblockStringOnCard
@@ -3397,7 +3397,7 @@ _080C3898: .4byte sTrainerCardFontIds
 _080C389C: .4byte sTrainerCardStatLabelXByLayout
 _080C38A0: .4byte 0x00000517
 _080C38A4: .4byte sTrainerCardTextColors
-_080C38A8: .4byte 0x085CC3D9
+_080C38A8: .4byte gText_WonContestsWFriends
 _080C38AC: .4byte sTrainerCardStatColors
 _080C38B0: .4byte 0x000003C7
 	thumb_func_end PrintContestStringOnCard
@@ -3476,7 +3476,7 @@ _080C3946:
 _080C394C: .4byte 0x00000582
 _080C3950: .4byte 0x02021C40
 _080C3954: .4byte 0x0000040D
-_080C3958: .4byte 0x085CC3F8
+_080C3958: .4byte gText_NumBP
 	thumb_func_end BufferBattleFacilityStats
 
 	thumb_func_start PrintBattleFacilityStringOnCard
@@ -3599,7 +3599,7 @@ _080C3A54: .4byte sTrainerCardFontIds
 _080C3A58: .4byte sTrainerCardStatLabelXByLayout
 _080C3A5C: .4byte 0x00000517
 _080C3A60: .4byte sTrainerCardTextColors
-_080C3A64: .4byte 0x085CC3EA
+_080C3A64: .4byte gText_BattlePtsWon
 _080C3A68: .4byte sTrainerCardStatColors
 _080C3A6C: .4byte 0x0000040D
 	thumb_func_end PrintBattleFacilityStringOnCard
@@ -3705,7 +3705,7 @@ LoadMonIconGfx: @ 0x080C3B0C
 	beq _080C3B7C
 	b _080C3B84
 	.align 2, 0
-_080C3B3C: .4byte 0x085567A4
+_080C3B3C: .4byte gMonIconPalette0
 _080C3B40: .4byte 0x02039988
 _080C3B44: .4byte 0x00000454
 _080C3B48: .4byte 0x0000056E

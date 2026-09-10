@@ -78,7 +78,7 @@ PrintNumPlayersInLink: @ 0x080B1C9C
 	.align 2, 0
 _080B1CEC: .4byte 0x02021C40
 _080B1CF0: .4byte 0x02021C7C
-_080B1CF4: .4byte 0x0852B230
+_080B1CF4: .4byte gText_NumPlayerLink
 	thumb_func_end PrintNumPlayersInLink
 
 	thumb_func_start ClearLinkPlayerCountWindow
@@ -454,7 +454,7 @@ Task_LinkupAwaitConnection: @ 0x080B1F64
 	b _080B1FD6
 	.align 2, 0
 _080B1FBC: .4byte 0x03005B60
-_080B1FC0: .4byte 0x08247C97
+_080B1FC0: .4byte gText_ConfirmLinkWhenPlayersReady
 _080B1FC4: .4byte 0x080B1FE9
 _080B1FC8:
 	movs r0, #0x16
@@ -469,7 +469,7 @@ _080B1FD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B1FE0: .4byte 0x08247CDA
+_080B1FE0: .4byte gText_AwaitingLinkup
 _080B1FE4: .4byte 0x080B21F5
 	thumb_func_end Task_LinkupAwaitConnection
 
@@ -584,7 +584,7 @@ _080B20C0:
 _080B20CC: .4byte 0x03005B68
 _080B20D0: .4byte 0x03002360
 _080B20D4: .4byte 0x02021C40
-_080B20D8: .4byte 0x08247CB5
+_080B20D8: .4byte gText_ConfirmStartLinkWithXPlayers
 _080B20DC: .4byte 0x080B20E1
 	thumb_func_end Task_LinkupAwaitConfirmation
 
@@ -636,7 +636,7 @@ _080B212E:
 	b _080B2174
 	.align 2, 0
 _080B2144: .4byte 0x03002360
-_080B2148: .4byte 0x08247C97
+_080B2148: .4byte gText_ConfirmLinkWhenPlayersReady
 _080B214C: .4byte 0x03005B60
 _080B2150: .4byte 0x080B1FE9
 _080B2154:
@@ -1012,7 +1012,7 @@ _080B243A:
 	.align 2, 0
 _080B2460: .4byte 0x02021C40
 _080B2464: .4byte 0x02021C54
-_080B2468: .4byte 0x082EA31C
+_080B2468: .4byte gSpeciesNames
 _080B246C: .4byte 0x02037282
 	thumb_func_end AreBattleTowerLinkSpeciesSame
 
@@ -2307,7 +2307,7 @@ _080B2EB6:
 	strh r0, [r5, #8]
 	b _080B2F28
 	.align 2, 0
-_080B2EC4: .4byte 0x08247C79
+_080B2EC4: .4byte gText_PleaseWaitForLink
 _080B2EC8:
 	bl IsFieldMessageBoxHidden
 	lsls r0, r0, #0x18

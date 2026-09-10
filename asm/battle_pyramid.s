@@ -18,7 +18,7 @@ CallBattlePyramidFunction: @ 0x081A8BFC
 
 	bx r0
 	.align 2, 0
-_081A8C14: .4byte 0x085DF718
+_081A8C14: .4byte sBattlePyramidFunctions
 _081A8C18: .4byte 0x02037280
 	thumb_func_end CallBattlePyramidFunction
 
@@ -765,7 +765,7 @@ ShowPostBattleHintText: @ 0x081A919C
 _081A91EC: .4byte 0x03005AEC
 _081A91F0: .4byte 0x02036FF0
 _081A91F4: .4byte 0x03005B50
-_081A91F8: .4byte 0x085DF454
+_081A91F8: .4byte sTrainerClassEncounterMusic
 _081A91FC: .4byte 0x0203B954
 _081A9200:
 	adds r6, #1
@@ -817,7 +817,7 @@ _081A9250:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A925C: .4byte 0x085DF454
+_081A925C: .4byte sTrainerClassEncounterMusic
 _081A9260: .4byte 0x0203B954
 _081A9264: .4byte 0x085DF710
 _081A9268: .4byte 0x02036FF0
@@ -907,7 +907,7 @@ _081A9310:
 _081A931C: .4byte 0x085DEE88
 _081A9320: .4byte 0x03005AF0
 _081A9324: .4byte 0x00000E2A
-_081A9328: .4byte 0x082FACB4
+_081A9328: .4byte gBitTable
 .LShowPostBattleHintText_Case3:
 	mov r0, sp
 	movs r1, #8
@@ -963,7 +963,7 @@ _081A9366:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A938C: .4byte 0x085DF6F8
+_081A938C: .4byte sPostBattleTexts
 	thumb_func_end ShowPostBattleHintText
 
 	thumb_func_start UpdatePyramidWinStreak
@@ -1618,7 +1618,7 @@ GetBattlePyramidTrainerFlag: @ 0x081A983C
 	.align 2, 0
 _081A986C: .4byte 0x03005AF0
 _081A9870: .4byte 0x00000E2A
-_081A9874: .4byte 0x082FACB4
+_081A9874: .4byte gBitTable
 _081A9878: .4byte 0x02036FF0
 	thumb_func_end GetBattlePyramidTrainerFlag
 
@@ -1739,7 +1739,7 @@ _081A995C: .4byte 0x03005B50
 _081A9960: .4byte 0x03005AEC
 _081A9964: .4byte 0x03005AF0
 _081A9968: .4byte 0x00000CB4
-_081A996C: .4byte 0x082FACB4
+_081A996C: .4byte gBitTable
 _081A9970: .4byte 0x00000E2A
 _081A9974: .4byte 0x02037292
 _081A9978: .4byte 0x00000C79
@@ -1781,7 +1781,7 @@ _081A99B2:
 _081A99BC: .4byte 0x03005AF0
 _081A99C0: .4byte 0x00000CA9
 _081A99C4: .4byte 0x00000E1A
-_081A99C8: .4byte 0x085DEE38
+_081A99C8: .4byte sOpenLevelWildMons
 _081A99CC:
 	ldr r1, _081A9A44
 _081A99CE:
@@ -1837,7 +1837,7 @@ _081A99CE:
 	adds r5, r5, r0
 	b _081A9A6E
 	.align 2, 0
-_081A9A44: .4byte 0x085DE668
+_081A9A44: .4byte sLevel50WildMons
 _081A9A48: .4byte 0x020243E8
 _081A9A4C:
 	bl Random
@@ -1894,8 +1894,8 @@ _081A9A6E:
 	b _081A9AF4
 	.align 2, 0
 _081A9AB8: .4byte 0x020243E8
-_081A9ABC: .4byte 0x082F0D54
-_081A9AC0: .4byte 0x082F00B4
+_081A9ABC: .4byte gSpeciesInfo
+_081A9AC0: .4byte gExperienceTables
 _081A9AC4:
 	ldr r2, _081A9B00
 	ldr r1, [sp, #0x10]
@@ -1926,7 +1926,7 @@ _081A9AF4:
 	bl SetMonData
 	b _081A9B14
 	.align 2, 0
-_081A9B00: .4byte 0x082F0D54
+_081A9B00: .4byte gSpeciesInfo
 _081A9B04: .4byte 0x020243E8
 _081A9B08:
 	str r0, [sp, #0xc]
@@ -2208,7 +2208,7 @@ BattlePyramidRetireChallenge: @ 0x081A9CF8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9D04: .4byte 0x0822D751
+_081A9D04: .4byte BattlePyramid_Retire
 	thumb_func_end BattlePyramidRetireChallenge
 
 	thumb_func_start GetUniqueTrainerId
@@ -2669,8 +2669,8 @@ _081AA088:
 	b _081AA0A2
 	.align 2, 0
 _081AA094: .4byte 0x03005AEC
-_081AA098: .4byte 0x0822D718
-_081AA09C: .4byte 0x0822D733
+_081AA098: .4byte BattlePyramid_TrainerBattle
+_081AA09C: .4byte BattlePyramid_FindItemBall
 _081AA0A0:
 	str r4, [r1]
 _081AA0A2:
@@ -2831,7 +2831,7 @@ _081AA1B6:
 	bne _081AA1EC
 	b _081AA1EA
 	.align 2, 0
-_081AA1D0: .4byte 0x082FACB4
+_081AA1D0: .4byte gBitTable
 _081AA1D4: .4byte 0x03005AF0
 _081AA1D8: .4byte 0x00000E28
 _081AA1DC:
@@ -3779,7 +3779,7 @@ _081AA8B4:
 _081AA8BC: .4byte 0x03005AF0
 _081AA8C0: .4byte 0x00000CA9
 _081AA8C4: .4byte 0x00000E1A
-_081AA8C8: .4byte 0x085DF7BE
+_081AA8C8: .4byte sPickupPercentages
 _081AA8CC: .4byte 0x085DEFD4
 _081AA8D0:
 	ldr r2, _081AA8E4

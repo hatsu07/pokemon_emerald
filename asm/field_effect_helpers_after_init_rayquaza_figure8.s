@@ -229,7 +229,7 @@ _08155F6C: .4byte 0x00000137
 	strh r1, [r5, #0x2e]
 	b _08156092
 	.align 2, 0
-_08155FA4: .4byte 0x082FA8CC
+_08155FA4: .4byte gSineTable
 .LUpdateRayquazaSpotlightEffect_Case2:
 	movs r3, #0x2e
 	ldrsh r0, [r5, r3]

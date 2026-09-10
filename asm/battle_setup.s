@@ -988,7 +988,7 @@ _080B06FA:
 	beq _080B071A
 	b _080B07B0
 	.align 2, 0
-_080B070C: .4byte 0x082E383C
+_080B070C: .4byte gTrainers
 _080B0710:
 	cmp r0, #2
 	beq _080B0766
@@ -1164,7 +1164,7 @@ GetTrainerBattleTransition: @ 0x080B0824
 	b _080B08EC
 	.align 2, 0
 _080B084C: .4byte 0x0203886A
-_080B0850: .4byte 0x082E383C
+_080B0850: .4byte gTrainers
 _080B0854: .4byte 0x00000105
 _080B0858:
 	movs r0, #0x83
@@ -1840,7 +1840,7 @@ _080B0D50: @ jump table
 	b _080B0F0A
 	.align 2, 0
 _080B0D8C: .4byte gBattleSetupData_0852AC20
-_080B0D90: .4byte 0x0824245C
+_080B0D90: .4byte Std_EventScript_StartTrainerBattleAfterApproach
 .LBattleSetup_ConfigureTrainerBattle_Case3:
 	ldr r0, _080B0D98
 	b _080B0DC2
@@ -1876,7 +1876,7 @@ _080B0DC2:
 	b _080B0F0A
 	.align 2, 0
 _080B0DD0: .4byte gBattleSetupData_0852AC68
-_080B0DD4: .4byte 0x08242424
+_080B0DD4: .4byte Std_EventScript_StartTrainerApproachRematchBattle
 .LBattleSetup_ConfigureTrainerBattle_Case6:
 	ldr r0, _080B0DF4
 	adds r1, r5, #0
@@ -1891,7 +1891,7 @@ _080B0DD4: .4byte 0x08242424
 	.align 2, 0
 _080B0DF4: .4byte gBattleSetupData_0852ABD8
 _080B0DF8: .4byte 0x0203886A
-_080B0DFC: .4byte 0x08242492
+_080B0DFC: .4byte Std_EventScript_StartDoubleTrainerApproachRematchBattle
 .LBattleSetup_ConfigureTrainerBattle_Case4:
 	ldr r0, _080B0E1C
 	adds r1, r5, #0
@@ -1906,7 +1906,7 @@ _080B0DFC: .4byte 0x08242492
 	.align 2, 0
 _080B0E1C: .4byte gBattleSetupData_0852AB48
 _080B0E20: .4byte 0x0203886A
-_080B0E24: .4byte 0x0824246B
+_080B0E24: .4byte Std_EventScript_StartDoubleTrainerApproachBattle
 .LBattleSetup_ConfigureTrainerBattle_Case8:
 	ldr r0, _080B0E48
 	ldrb r0, [r0]
@@ -2013,7 +2013,7 @@ _080B0F0A:
 	bx r1
 	.align 2, 0
 _080B0F10: .4byte gBattleSetupData_0852ACB0
-_080B0F14: .4byte 0x082423FC
+_080B0F14: .4byte Std_EventScript_StartTrainerApproachBattle
 	thumb_func_end BattleSetup_ConfigureTrainerBattle
 
 	thumb_func_start ConfigureAndSetUpOneTrainerBattle
@@ -2044,7 +2044,7 @@ ConfigureAndSetUpOneTrainerBattle: @ 0x080B0F18
 _080B0F4C: .4byte 0x03005B50
 _080B0F50: .4byte 0x02037292
 _080B0F54: .4byte 0x02036FF0
-_080B0F58: .4byte 0x082423EE
+_080B0F58: .4byte Std_EventScript_StartWiredTrainerBattle
 	thumb_func_end ConfigureAndSetUpOneTrainerBattle
 
 	thumb_func_start ConfigureTwoTrainersBattle
@@ -2083,7 +2083,7 @@ SetUpTwoTrainersBattle: @ 0x080B0F90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0FA0: .4byte 0x082423EE
+_080B0FA0: .4byte Std_EventScript_StartWiredTrainerBattle
 	thumb_func_end SetUpTwoTrainersBattle
 
 	thumb_func_start GetTrainerFlagFromScriptPointer
@@ -2619,7 +2619,7 @@ _080B13F0:
 	bx r1
 	.align 2, 0
 _080B13F4: .4byte 0x0203888C
-_080B13F8: .4byte 0x08276D3D
+_080B13F8: .4byte FrontierUtil_Text_UnusedMysteryLines
 	thumb_func_end BattleSetup_GetScriptAddrAfterBattle
 
 	thumb_func_start BattleSetup_GetTrainerPostBattleScript
@@ -2662,7 +2662,7 @@ _080B1442:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B1448: .4byte 0x08244D10
+_080B1448: .4byte BattleTower_EventScript_CheckTrainerCanBattle
 	thumb_func_end BattleSetup_GetTrainerPostBattleScript
 
 	thumb_func_start ShowTrainerCantBattleSpeech

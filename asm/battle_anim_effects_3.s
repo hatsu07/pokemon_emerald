@@ -1671,7 +1671,7 @@ AnimRapidSpin_Step: @ 0x0815AC88
 	bl DestroyAnimSprite
 	b _0815ACE6
 	.align 2, 0
-_0815ACD0: .4byte 0x082FA8CC
+_0815ACD0: .4byte gSineTable
 _0815ACD4:
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
@@ -2164,7 +2164,7 @@ _0815B074:
 	.align 2, 0
 _0815B08C: .4byte gBattleAnimSpriteTemplate_FingerWag
 _0815B090: .4byte 0x020205AC
-_0815B094: .4byte 0x08007141
+_0815B094: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0815B098: .4byte gTormentAttackerAffineAnimCmds
 .LTormentAttacker_Step_Case1:
 	adds r0, r6, #0
@@ -3287,7 +3287,7 @@ _0815B914: .4byte 0x04000200
 _0815B918: .4byte 0x02039BD4
 _0815B91C: .4byte 0x020205AC
 _0815B920: .4byte 0x02023E88
-_0815B924: .4byte 0x082D2F50
+_0815B924: .4byte gAffineAnims_BattleSpriteContest
 _0815B928:
 	ldr r3, _0815B96C
 	ldr r4, _0815B970
@@ -3328,7 +3328,7 @@ _0815B962:
 _0815B96C: .4byte 0x020205AC
 _0815B970: .4byte 0x02023E88
 _0815B974: .4byte 0x020380D6
-_0815B978: .4byte 0x082D2F24
+_0815B978: .4byte gAffineAnims_BattleSpriteOpponentSide
 _0815B97C: .4byte 0x03005B60
 .LAnimTask_TransformMon_Case3:
 	mov r1, r8
@@ -4071,7 +4071,7 @@ _0815BF7C:
 	bx r0
 	.align 2, 0
 _0815BF84: .4byte 0x020205AC
-_0815BF88: .4byte 0x08007141
+_0815BF88: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end AnimGreenStar_Step2
 
 	thumb_func_start AnimGreenStar_Callback
@@ -4118,7 +4118,7 @@ _0815BFD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815BFDC: .4byte 0x08007141
+_0815BFDC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end AnimGreenStar_Callback
 
 	thumb_func_start AnimTask_DoomDesireLightBeam
@@ -6774,7 +6774,7 @@ _0815D496:
 	.align 2, 0
 _0815D4C0: .4byte 0x020397C8
 _0815D4C4: .4byte 0x020388C8
-_0815D4C8: .4byte 0x082FA8CC
+_0815D4C8: .4byte gSineTable
 _0815D4CC: .4byte 0xFFFF0000
 _0815D4D0:
 	ldrh r0, [r6, #0x10]
@@ -9610,7 +9610,7 @@ _0815EA1A:
 _0815EA54:
 	b _0815EB4A
 	.align 2, 0
-_0815EA58: .4byte 0x082FA8CC
+_0815EA58: .4byte gSineTable
 .LAnimHelpingHandClapStep_Case3:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
@@ -9652,7 +9652,7 @@ _0815EA6C:
 	bne _0815EB78
 	b _0815EB4E
 	.align 2, 0
-_0815EAA8: .4byte 0x082FA8CC
+_0815EAA8: .4byte gSineTable
 .LAnimHelpingHandClapStep_Case5:
 	ldrh r2, [r4, #0x30]
 	adds r2, #1
@@ -9699,7 +9699,7 @@ _0815EAF8:
 	bne _0815EB78
 	b _0815EB4A
 	.align 2, 0
-_0815EB04: .4byte 0x082FA8CC
+_0815EB04: .4byte gSineTable
 _0815EB08: .4byte 0x000003FF
 _0815EB0C: .4byte 0xFFFFFC00
 .LAnimHelpingHandClapStep_Case6:
@@ -10660,7 +10660,7 @@ _0815F248:
 _0815F254: .4byte 0x020380D6
 _0815F258: .4byte 0x020205AC
 _0815F25C: .4byte 0x02023E88
-_0815F260: .4byte 0x082D2F50
+_0815F260: .4byte gAffineAnims_BattleSpriteContest
 _0815F264: .4byte 0x0815F269
 	thumb_func_end AnimTask_MonToSubstitute
 
@@ -10961,7 +10961,7 @@ _0815F444: @ jump table
 	strh r5, [r4, #0x26]
 	b _0815F510
 	.align 2, 0
-_0815F4B8: .4byte 0x082FA8CC
+_0815F4B8: .4byte gSineTable
 .LAnimBlockXStep_Case2:
 	ldrh r1, [r4, #0x30]
 	adds r1, #6
@@ -10985,7 +10985,7 @@ _0815F4B8: .4byte 0x082FA8CC
 	strh r3, [r4, #0x26]
 	b _0815F510
 	.align 2, 0
-_0815F4E8: .4byte 0x082FA8CC
+_0815F4E8: .4byte gSineTable
 .LAnimBlockXStep_Case3:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
@@ -12597,7 +12597,7 @@ _08160142:
 	b _081601FC
 	.align 2, 0
 _081601B4: .4byte 0x020205AC
-_081601B8: .4byte 0x082FA8CC
+_081601B8: .4byte gSineTable
 _081601BC:
 	ldrh r0, [r4, #0x1e]
 	adds r0, #8
@@ -12638,7 +12638,7 @@ _081601FC:
 	b _08160212
 	.align 2, 0
 _08160204: .4byte 0x020205AC
-_08160208: .4byte 0x082FA8CC
+_08160208: .4byte gSineTable
 _0816020C:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask

@@ -856,7 +856,7 @@ _0810ECFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810ED64: .4byte 0x082FA8CC
+_0810ED64: .4byte gSineTable
 _0810ED68: .4byte 0x02021B3C
 _0810ED6C: .4byte 0x0810ED71
 	thumb_func_end AnimFallingFeather
@@ -1535,7 +1535,7 @@ _0810F1CC:
 	strh r0, [r4, #2]
 	b _0810F26C
 	.align 2, 0
-_0810F254: .4byte 0x082FA8CC
+_0810F254: .4byte gSineTable
 _0810F258: .4byte 0x02021B3C
 _0810F25C:
 	ldrh r0, [r4, #4]

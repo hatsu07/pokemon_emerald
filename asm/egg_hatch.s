@@ -418,7 +418,7 @@ _08071090:
 	strh r4, [r0]
 	b _0807111A
 	.align 2, 0
-_080710D8: .4byte 0x082DDA1C
+_080710D8: .4byte gMonFrontPicTable
 _080710DC: .4byte 0x02024178
 _080710E0:
 	adds r0, r5, #0
@@ -458,7 +458,7 @@ _0807111A:
 	.align 2, 0
 _08071128: .4byte 0x02024640
 _0807112C: .4byte 0x020205AC
-_08071130: .4byte 0x08007141
+_08071130: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end EggHatchCreateMonSprite
 
 	thumb_func_start VBlankCB_EggHatch
@@ -991,7 +991,7 @@ _080715C0:
 	b _080717D8
 	.align 2, 0
 _080715F0: .4byte 0x020205AC
-_080715F4: .4byte 0x08007141
+_080715F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080715F8: .4byte 0x02024190
 .LCB2_EggHatch_1_Case4:
 	ldr r2, _08071620
@@ -1014,7 +1014,7 @@ _08071616:
 	b _08071816
 	.align 2, 0
 _08071620: .4byte 0x020205AC
-_08071624: .4byte 0x08007141
+_08071624: .4byte gPriorityABattleAnimSpriteCallbackDummy
 .LCB2_EggHatch_1_Case5:
 	ldr r0, [r5]
 	ldrb r1, [r0, #4]
@@ -1054,7 +1054,7 @@ _08071624: .4byte 0x08007141
 _08071678: .4byte 0x02024190
 _0807167C: .4byte 0x02021C40
 _08071680: .4byte 0x02021C7C
-_08071684: .4byte 0x085CC874
+_08071684: .4byte gText_HatchedFromEgg
 _08071688: .4byte 0x00000173
 .LCB2_EggHatch_1_Case6:
 	bl IsFanfareTaskInactive
@@ -1099,7 +1099,7 @@ _080716A6:
 _080716DC: .4byte 0x02024190
 _080716E0: .4byte 0x02021C40
 _080716E4: .4byte 0x02021C7C
-_080716E8: .4byte 0x085CC888
+_080716E8: .4byte gText_NicknameHatchPrompt
 .LCB2_EggHatch_1_Case9:
 	ldr r0, [r5]
 	ldrb r0, [r0, #8]
@@ -1608,7 +1608,7 @@ _08071ADA:
 _08071AE8: .4byte 0x020205AC
 _08071AEC: .4byte 0x03000DE0
 _08071AF0: .4byte 0x0000FFFF
-_08071AF4: .4byte 0x08007141
+_08071AF4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Egg_5
 
 	thumb_func_start SpriteCB_EggShard

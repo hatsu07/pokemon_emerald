@@ -613,7 +613,7 @@ _0807F698: .4byte 0x02037C74
 	b _0807F6DC
 	.align 2, 0
 _0807F6C0: .4byte 0x000011B4
-_0807F6C4: .4byte 0x0830F6AE
+_0807F6C4: .4byte sText_BerryBlenderStart
 .LCB2_LoadBerryBlender_Case5:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1246,7 +1246,7 @@ _0807FBCC: .4byte 0x02037C74
 	.align 2, 0
 _0807FBF4: .4byte 0x02031F44
 _0807FBF8: .4byte 0x000011B4
-_0807FBFC: .4byte 0x0830F78E
+_0807FBFC: .4byte sText_CommunicationStandby
 .LCB2_StartBlenderLink_Case8:
 	ldr r4, _0807FC44
 	ldr r1, [r4]
@@ -5685,7 +5685,7 @@ _08081EBA:
 	.align 2, 0
 _08081F08: .4byte 0x02031F44
 _08081F0C: .4byte 0x000011B4
-_08081F10: .4byte 0x0830F78E
+_08081F10: .4byte sText_CommunicationStandby
 _08081F14: .4byte 0x08082061
 	thumb_func_end CB2_HandleBlenderEndGame
 
@@ -5947,7 +5947,7 @@ _08082104: .4byte 0x0000AAAA
 	.align 2, 0
 _0808212C: .4byte 0x02021C7C
 _08082130: .4byte 0x020226A8
-_08082134: .4byte 0x0830F808
+_08082134: .4byte sText_ApostropheSPokeblockCaseIsFull
 .LCB2_HandlePlayerLinkPlayAgainChoice_Case2:
 	ldr r1, [r6]
 	adds r1, #0x63
@@ -5973,7 +5973,7 @@ _0808215C:
 	.align 2, 0
 _08082164: .4byte 0x02021C7C
 _08082168: .4byte 0x020226A8
-_0808216C: .4byte 0x0830F7ED
+_0808216C: .4byte sText_HasNoBerriesToPut
 .LCB2_HandlePlayerLinkPlayAgainChoice_Case3:
 	ldr r4, [r6]
 	ldr r0, _080821A0
@@ -6029,7 +6029,7 @@ _080821BE:
 	b _080822D6
 	.align 2, 0
 _080821DC: .4byte 0x000011B4
-_080821E0: .4byte 0x0830FBC8
+_080821E0: .4byte sText_SavingDontTurnOff2
 .LCB2_HandlePlayerLinkPlayAgainChoice_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -6269,7 +6269,7 @@ _080823B2:
 	.align 2, 0
 _080823E4: .4byte 0x000011B4
 _080823E8: .4byte 0x02021C7C
-_080823EC: .4byte 0x0830F7D8
+_080823EC: .4byte sText_YourPokeblockCaseIsFull
 .LCB2_HandlePlayerPlayAgainChoice_Case2:
 	ldr r1, [r6]
 	adds r1, #0x63
@@ -6288,7 +6288,7 @@ _080823EC: .4byte 0x0830F7D8
 	.align 2, 0
 _08082410: .4byte 0x000011B4
 _08082414: .4byte 0x02021C7C
-_08082418: .4byte 0x0830F7B2
+_08082418: .4byte sText_RunOutOfBerriesForBlending
 .LCB2_HandlePlayerPlayAgainChoice_Case3:
 	ldr r4, [r6]
 	ldr r2, _08082444
@@ -6966,7 +6966,7 @@ _0808295C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808296C: .4byte 0x082FA8CC
+_0808296C: .4byte gSineTable
 _08082970: .4byte 0x020205AC
 _08082974: .4byte 0x02031F44
 _08082978: .4byte gBerryBlenderData_0830FAD0
@@ -8012,18 +8012,18 @@ _0808302A:
 	bl CopyWindowToVram
 	b _0808328C
 	.align 2, 0
-_08083154: .4byte 0x0830F81F
+_08083154: .4byte sText_BlendingResults
 _08083158: .4byte 0x02031F44
 _0808315C: .4byte gBerryBlenderData_0830FC2E
 _08083160: .4byte gText_BerryBlenderCommaSeparator
 _08083164: .4byte 0x020226A8
 _08083168: .4byte gBerryBlenderData_0830FC29
 _0808316C: .4byte gText_BerryBlenderBerryNameSuffix
-_08083170: .4byte 0x0830F83B
-_08083174: .4byte 0x0830F843
+_08083170: .4byte sText_MaximumSpeed
+_08083174: .4byte sText_RPM
 _08083178: .4byte gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830
 _0808317C: .4byte sText_Min
-_08083180: .4byte 0x0830F837
+_08083180: .4byte sText_Sec
 .LBlender_PrintBlendingResults_Case4:
 	ldr r0, _08083198
 	ldrh r1, [r0, #0x2e]
@@ -8223,11 +8223,11 @@ Blender_PrintMadePokeblockString: @ 0x080832A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083334: .4byte 0x08592078
-_08083338: .4byte 0x0830F6FD
+_08083334: .4byte gPokeblockNames
+_08083338: .4byte sText_WasMade
 _0808333C: .4byte gBerryBlenderData_0830F849
-_08083340: .4byte 0x0830F853
-_08083344: .4byte 0x0830F857
+_08083340: .4byte sText_BerryBlenderTheLevelIs
+_08083344: .4byte sText_TheFeelIs
 _08083348: .4byte gText_BerryBlenderMadePokeblockCopulaDa
 _0808334C: .4byte gBerryBlenderData_0830F6FB
 	thumb_func_end Blender_PrintMadePokeblockString
@@ -8749,11 +8749,11 @@ _0808372C:
 	str r0, [r2]
 	b _0808379C
 	.align 2, 0
-_0808374C: .4byte 0x0830F84D
+_0808374C: .4byte sText_Ranking
 _08083750: .4byte gBerryBlenderData_0830FA30
 _08083754: .4byte 0x02031F44
 _08083758: .4byte 0x020205AC
-_0808375C: .4byte 0x08007141
+_0808375C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08083760: .4byte gBerryBlenderData_0830FC33
 _08083764: .4byte gText_BerryBlenderCommaSeparator
 _08083768: .4byte 0x020226A8
@@ -8910,12 +8910,12 @@ _08083820:
 	.align 2, 0
 _080838A4: .4byte gBerryBlenderData_0830FC60
 _080838A8: .4byte 0x0203A840
-_080838AC: .4byte 0x0830FC38
-_080838B0: .4byte 0x0830FC50
+_080838AC: .4byte sText_BlenderMaxSpeedRecord
+_080838B0: .4byte sText_234Players
 _080838B4: .4byte 0x03005AEC
 _080838B8: .4byte 0x000009BC
 _080838BC: .4byte gText_BerryBlenderCommaSeparator
-_080838C0: .4byte 0x0830F843
+_080838C0: .4byte sText_RPM
 	thumb_func_end ShowBerryBlenderRecordWindow
 
 	thumb_func_start Task_PlayPokeblockFanfare

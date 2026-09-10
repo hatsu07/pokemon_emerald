@@ -848,7 +848,7 @@ PauseSpinningPokenavSprite: @ 0x081C748C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C74A0: .4byte 0x08007141
+_081C74A0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end PauseSpinningPokenavSprite
 
 	thumb_func_start ResumeSpinningPokenavSprite
@@ -1266,7 +1266,7 @@ AreLeftHeaderSpritesMoving: @ 0x081C77B8
 	movs r0, #0
 	b _081C77DE
 	.align 2, 0
-_081C77D8: .4byte 0x08007141
+_081C77D8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081C77DC:
 	movs r0, #1
 _081C77DE:
@@ -1505,5 +1505,5 @@ _081C7974:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7978: .4byte 0x08007141
+_081C7978: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MoveLeftHeader

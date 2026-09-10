@@ -572,7 +572,7 @@ PrintBerrySize: @ 0x08177F78
 	bx r0
 	.align 2, 0
 _08177FC4: .4byte 0x0203B9C0
-_08177FC8: .4byte 0x085C97BD
+_08177FC8: .4byte sText_BerryTag
 	thumb_func_end PrintBerrySize
 
 	thumb_func_start PrintAllBerryData
@@ -630,7 +630,7 @@ _08178038: .4byte 0x0203B9C0
 _0817803C: .4byte 0x02021C40
 _08178040: .4byte 0x02021C54
 _08178044: .4byte 0x02021C7C
-_08178048: .4byte 0x085C97B5
+_08178048: .4byte sText_NumberVar1Var2
 	thumb_func_end PrintBerryNumberAndName
 
 	thumb_func_start BerryTagScreen_PrintBerrySize
@@ -695,7 +695,7 @@ BerryTagScreen_PrintBerrySize: @ 0x0817804C
 	b _081780FA
 	.align 2, 0
 _081780D0: .4byte 0x0203B9C0
-_081780D4: .4byte 0x085C977D
+_081780D4: .4byte sText_SizeSlash
 _081780D8: .4byte 0x02021C40
 _081780DC: .4byte 0x02021C54
 _081780E0: .4byte 0x02021C7C
@@ -760,7 +760,7 @@ PrintBerryFirmness: @ 0x08178108
 	b _0817817A
 	.align 2, 0
 _0817815C: .4byte 0x0203B9C0
-_08178160: .4byte 0x085C9782
+_08178160: .4byte sText_FirmSlash
 _08178164: .4byte 0x085CD0C8
 _08178168:
 	ldr r2, _08178184

@@ -908,8 +908,8 @@ MatchCall_GetNameAndDescByRematchIdx: @ 0x081D120C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D1234: .4byte 0x082E383C
-_081D1238: .4byte 0x082E3564
+_081D1234: .4byte gTrainers
+_081D1238: .4byte gTrainerClassNames
 	thumb_func_end MatchCall_GetNameAndDescByRematchIdx
 
 	thumb_func_start MatchCall_GetOverrideFlavorText

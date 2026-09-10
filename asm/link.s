@@ -206,7 +206,7 @@ _080090F8: .4byte 0x040000D4
 _080090FC: .4byte sLinkTestDigitsGfx
 _08009100: .4byte 0x80000110
 _08009104: .4byte 0x030031D0
-_08009108: .4byte 0x082BFF20
+_08009108: .4byte sLinkBGControlRegs
 	thumb_func_end LoadLinkTestBgGfx
 
 	thumb_func_start LinkTestScreen
@@ -978,7 +978,7 @@ _08009704:
 	.align 2, 0
 _08009748: .4byte 0x030030D0
 _0800974C: .4byte 0x02022684
-_08009750: .4byte 0x082BFF24
+_08009750: .4byte sASCIIGameFreakInc
 _08009754:
 	ldr r1, _0800975C
 	movs r0, #1
@@ -1142,7 +1142,7 @@ _0800988C: .4byte 0x0202207C
 _08009890: .4byte 0x03003130
 _08009894: .4byte 0x03003118
 _08009898: .4byte 0x020226A0
-_0800989C: .4byte 0x082BFF24
+_0800989C: .4byte sASCIIGameFreakInc
 _080098A0: .4byte 0x0800AA0D
 _080098A4:
 	lsls r0, r6, #0x18
@@ -1187,7 +1187,7 @@ _080098D6:
 	bl SendBlock
 	b _08009906
 	.align 2, 0
-_080098F4: .4byte 0x082BFEF8
+_080098F4: .4byte sLinkBlockRequests
 _080098F8: .4byte 0x03003130
 _080098FC:
 	ldr r0, _08009924
@@ -2899,7 +2899,7 @@ _0800A512:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A534: .4byte 0x082BFF34
+_0800A534: .4byte sASCIITestPrint
 _0800A538: .4byte 0x030031E4
 _0800A53C: .4byte 0x03003180
 _0800A540: .4byte 0x03003210
@@ -3680,9 +3680,9 @@ _0800AB2C: .4byte 0x02000000
 _0800AB30: .4byte 0x0300319C
 _0800AB34: .4byte 0x020227B8
 _0800AB38: .4byte 0x08009259
-_0800AB3C: .4byte 0x082BFF4C
+_0800AB3C: .4byte sLinkErrorBgTemplates
 _0800AB40: .4byte 0x020227C4
-_0800AB44: .4byte 0x082BFF54
+_0800AB44: .4byte sLinkErrorWindowTemplates
 _0800AB48: .4byte gStandardMenuPalette
 _0800AB4C: .4byte 0x030027A0
 _0800AB50: .4byte 0x08008FA1
@@ -3761,7 +3761,7 @@ _0800ABF8: .4byte 0x082BFEB8
 _0800ABFC: .4byte sWirelessLinkDisplayGfx
 _0800AC00: .4byte sWirelessLinkDisplayTilemap
 _0800AC04: .4byte sWirelessLinkDisplayPal
-_0800AC08: .4byte 0x082BFF74
+_0800AC08: .4byte sLinkTextColors
 _0800AC0C: .4byte 0x082BFE50
 _0800AC10: .4byte 0x082BFE62
 	thumb_func_end ErrorMsg_MoveCloserToPartner
@@ -3807,7 +3807,7 @@ ErrorMsg_CheckConnections: @ 0x0800AC14
 	bx r0
 	.align 2, 0
 _0800AC70: .4byte 0x082BFEB8
-_0800AC74: .4byte 0x082BFF74
+_0800AC74: .4byte sLinkTextColors
 _0800AC78: .4byte 0x082BFE00
 	thumb_func_end ErrorMsg_CheckConnections
 
@@ -3890,7 +3890,7 @@ _0800ACF0:
 	b _0800AD3C
 	.align 2, 0
 _0800AD14: .4byte 0x0300319C
-_0800AD18: .4byte 0x082BFF74
+_0800AD18: .4byte sLinkTextColors
 _0800AD1C: .4byte 0x082BFE9F
 _0800AD20:
 	cmp r0, #1
@@ -3932,7 +3932,7 @@ _0800AD3C:
 	bl ReloadSave
 	b _0800AD9E
 	.align 2, 0
-_0800AD70: .4byte 0x082BFF74
+_0800AD70: .4byte sLinkTextColors
 _0800AD74: .4byte 0x082BFE8D
 _0800AD78: .4byte 0x03002360
 _0800AD7C: .4byte 0x0300319C
@@ -4078,7 +4078,7 @@ LocalLinkPlayerToBlock: @ 0x0800AE24
 	.align 2, 0
 _0800AE70: .4byte 0x030030D0
 _0800AE74: .4byte 0x02022684
-_0800AE78: .4byte 0x082BFF24
+_0800AE78: .4byte sASCIIGameFreakInc
 _0800AE7C: .4byte 0x0202257C
 	thumb_func_end LocalLinkPlayerToBlock
 
@@ -4125,7 +4125,7 @@ _0800AEC8:
 	.align 2, 0
 _0800AED0: .4byte 0x0202207C
 _0800AED4: .4byte 0x020226A0
-_0800AED8: .4byte 0x082BFF24
+_0800AED8: .4byte sASCIIGameFreakInc
 _0800AEDC: .4byte 0x0800AA0D
 	thumb_func_end LinkPlayerFromBlock
 

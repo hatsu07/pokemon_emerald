@@ -789,7 +789,7 @@ _08113E1A:
 	bx r0
 	.align 2, 0
 _08113E30: .4byte 0x020388C8
-_08113E34: .4byte 0x082FA8CC
+_08113E34: .4byte gSineTable
 _08113E38: .4byte 0x020397C8
 	thumb_func_end UpdateDragonDanceScanlineEffect
 

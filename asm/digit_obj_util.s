@@ -1309,7 +1309,7 @@ GetTilesPerImage: @ 0x08035450
 	ldrb r0, [r1]
 	bx lr
 	.align 2, 0
-_0803545C: .4byte 0x082D2A58
+_0803545C: .4byte sTilesPerImage
 	thumb_func_end GetTilesPerImage
 
 	thumb_func_start UnusedBattleInit
@@ -1338,7 +1338,7 @@ UnusedBattleInit: @ 0x08035460
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08035494: .4byte 0x082EBAE0
+_08035494: .4byte gUnusedBattleInitSprite
 _08035498: .4byte 0x020205AC
 _0803549C: .4byte 0x080354A1
 	thumb_func_end UnusedBattleInit

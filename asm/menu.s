@@ -4078,7 +4078,7 @@ CreateYesNoMenu: @ 0x08198C08
 	bx r0
 	.align 2, 0
 _08198D3C: .4byte 0x0203CA6B
-_08198D40: .4byte 0x085D7B40
+_08198D40: .4byte gText_YesNo
 	thumb_func_end CreateYesNoMenu
 
 	thumb_func_start CreateYesNoMenuInTopLeft

@@ -468,13 +468,13 @@ PrintContestPaintingCaption: @ 0x08130144
 _081301C8: .4byte 0x03005F00
 _081301CC: .4byte 0x02021C40
 _081301D0: .4byte 0x0858F5D0
-_081301D4: .4byte 0x0824C200
+_081301D4: .4byte gEasyChatWord_Contest_Copy_EasyChat
 _081301D8: .4byte gText_ContestPaintingCaptionSpace
 _081301DC: .4byte 0x0858F5E4
 _081301E0: .4byte 0x02021C54
 _081301E4: .4byte 0x02021C68
 _081301E8: .4byte 0x02021C7C
-_081301EC: .4byte 0x0824C1F5
+_081301EC: .4byte gText_ContestPainting_CaptionPlayerMonMove
 _081301F0: .4byte 0x030011F7
 _081301F4:
 	ldr r0, _08130234
@@ -676,7 +676,7 @@ InitContestMonPixels: @ 0x08130340
 	.align 2, 0
 _0813038C: .4byte 0x03005F00
 _08130390: .4byte 0x03005F04
-_08130394: .4byte 0x082DDA1C
+_08130394: .4byte gMonFrontPicTable
 _08130398: .4byte 0x02024178
 _0813039C: .4byte 0x03005ED0
 _081303A0:
@@ -701,7 +701,7 @@ _081303C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081303CC: .4byte 0x082D6148
+_081303CC: .4byte gMonBackPicTable
 _081303D0: .4byte 0x02024178
 _081303D4: .4byte 0x03005ED0
 	thumb_func_end InitContestMonPixels

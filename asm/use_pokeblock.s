@@ -1377,7 +1377,7 @@ AskUsePokeblock: @ 0x08166B50
 _08166BD8: .4byte 0x0203B978
 _08166BDC: .4byte 0x00008041
 _08166BE0: .4byte 0x02024190
-_08166BE4: .4byte 0x085CBD12
+_08166BE4: .4byte sText_GetsAPokeBlockQuestion
 _08166BE8: .4byte 0x02021C7C
 _08166BEC: .4byte sUsePokeblockYesNoWinTemplate
 	thumb_func_end AskUsePokeblock
@@ -1594,7 +1594,7 @@ PrintWontEatAnymore: @ 0x08166D5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166D94: .4byte 0x085CBD57
+_08166D94: .4byte sText_WontEatAnymore
 	thumb_func_end PrintWontEatAnymore
 
 	thumb_func_start EraseMenuWindow
@@ -1671,7 +1671,7 @@ _08166E1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166E24: .4byte 0x085CBD4A
+_08166E24: .4byte sText_NothingChanged
 	thumb_func_end Pokeblock_BufferEnhancedStatText
 
 	thumb_func_start Pokeblock_GetMonContestStats
@@ -3194,8 +3194,8 @@ _08167A70: .4byte 0x00008040
 _08167A74: .4byte 0x00007B95
 _08167A78: .4byte 0x02024190
 _08167A7C: .4byte 0x0000804A
-_08167A80: .4byte 0x085CB7A2
-_08167A84: .4byte 0x085ECE24
+_08167A80: .4byte sText_NatureSlash
+_08167A84: .4byte gNatureNamePointers
 _08167A88: .4byte sNatureTextColors
 _08167A8C:
 	movs r0, #0
@@ -4121,5 +4121,5 @@ _081681B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081681B8: .4byte 0x08007141
+_081681B8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Condition

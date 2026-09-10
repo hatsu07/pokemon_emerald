@@ -315,7 +315,7 @@ _0809EF8C: .4byte gStartMenuData_084E8B94
 _0809EF90: .4byte 0x02021C40
 _0809EF94: .4byte 0x02039D18
 _0809EF98: .4byte 0x02021C7C
-_0809EF9C: .4byte 0x084E8B84
+_0809EF9C: .4byte gText_SafariBallStock
 	thumb_func_end ShowSafariBallsWindow
 
 	thumb_func_start ShowPyramidFloorWindow
@@ -390,7 +390,7 @@ _0809F038: .4byte 0x084E8BFC
 _0809F03C: .4byte 0x03005AF0
 _0809F040: .4byte 0x00000CB2
 _0809F044: .4byte 0x02021C7C
-_0809F048: .4byte 0x084E8B9C
+_0809F048: .4byte gText_BattlePyramidFloor
 	thumb_func_end ShowPyramidFloorWindow
 
 	thumb_func_start RemoveExtraStartMenuWindows
@@ -1371,7 +1371,7 @@ _0809F7D8:
 	movs r0, #1
 	b _0809F7FA
 	.align 2, 0
-_0809F7F4: .4byte 0x0822D751
+_0809F7F4: .4byte BattlePyramid_Retire
 _0809F7F8:
 	movs r0, #0
 _0809F7FA:
@@ -1614,7 +1614,7 @@ SaveConfirmSaveCallback: @ 0x0809F978
 	bl ShowSaveMessage
 	b _0809F9B4
 	.align 2, 0
-_0809F9A4: .4byte 0x0822D762
+_0809F9A4: .4byte gText_BattlePyramidConfirmRest
 _0809F9A8: .4byte 0x0809F9C5
 _0809F9AC:
 	ldr r0, _0809F9BC
@@ -1625,7 +1625,7 @@ _0809F9B4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F9BC: .4byte 0x08276F58
+_0809F9BC: .4byte gText_ConfirmSave
 _0809F9C0: .4byte 0x0809F9C5
 	thumb_func_end SaveConfirmSaveCallback
 
@@ -1719,7 +1719,7 @@ SaveFileExistsCallback: @ 0x0809FA54
 	b _0809FA7C
 	.align 2, 0
 _0809FA68: .4byte 0x02031F74
-_0809FA6C: .4byte 0x08276FD3
+_0809FA6C: .4byte gText_DifferentSaveFile
 _0809FA70: .4byte 0x0809FA8D
 _0809FA74:
 	ldr r0, _0809FA84
@@ -1730,7 +1730,7 @@ _0809FA7C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FA84: .4byte 0x08276F77
+_0809FA84: .4byte gText_AlreadySavedFile
 _0809FA88: .4byte 0x0809FAA9
 	thumb_func_end SaveFileExistsCallback
 
@@ -1815,7 +1815,7 @@ SaveSavingMessageCallback: @ 0x0809FB0C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FB1C: .4byte 0x08276F97
+_0809FB1C: .4byte gText_SavingDontTurnOff
 _0809FB20: .4byte 0x0809FB25
 	thumb_func_end SaveSavingMessageCallback
 
@@ -1864,7 +1864,7 @@ _0809FB74:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FB80: .4byte 0x08277048
+_0809FB80: .4byte gText_SaveError
 _0809FB84: .4byte 0x0809FBD5
 	thumb_func_end SaveDoSaveCallback
 
@@ -1982,7 +1982,7 @@ BattlePyramidConfirmRetireCallback: @ 0x0809FC34
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FC58: .4byte 0x0822D78F
+_0809FC58: .4byte gText_BattlePyramidConfirmRetire
 _0809FC5C: .4byte 0x0809FC61
 	thumb_func_end BattlePyramidConfirmRetireCallback
 
@@ -2303,7 +2303,7 @@ _0809FE68: @ jump table
 	strh r6, [r5]
 	b _0809FF80
 	.align 2, 0
-_0809FEEC: .4byte 0x08277071
+_0809FEEC: .4byte gText_SavingDontTurnOffPower
 _0809FEF0: .4byte 0x0300319C
 _0809FEF4:
 	movs r0, #5
@@ -2555,8 +2555,8 @@ _080A00FC: .4byte 0xFFFFFF00
 _080A0100: .4byte 0x020372C2
 _080A0104: .4byte 0x03005AF0
 _080A0108: .4byte 0x02021C7C
-_080A010C: .4byte 0x084E8CB0
-_080A0110: .4byte 0x084E8CB7
+_080A010C: .4byte gText_ContinueMenuPlayer_Copy_MainMenu
+_080A0110: .4byte gText_ContinueMenuBadges
 _080A0114: .4byte gEasyChatWord_Pokedex_Copy_Rom_4E8CC0
 _080A0118: .4byte 0x084E8CC8
 _080A011C:

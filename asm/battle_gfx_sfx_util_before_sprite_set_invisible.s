@@ -118,7 +118,7 @@ ChooseMoveAndTargetInBattlePalace: @ 0x0805CDB8
 _0805CE18: .4byte 0x02023D08
 _0805CE1C: .4byte 0x02022D0C
 _0805CE20: .4byte 0x02024140
-_0805CE24: .4byte 0x082FACB4
+_0805CE24: .4byte gBitTable
 _0805CE28:
 	adds r4, #1
 _0805CE2A:
@@ -313,7 +313,7 @@ _0805CF82:
 _0805CF8C: .4byte 0x02023D08
 _0805CF90: .4byte 0x02023D70
 _0805CF94: .4byte gBattleGfxSfxUtilData_082ECE18
-_0805CF98: .4byte 0x082FACB4
+_0805CF98: .4byte gBitTable
 _0805CF9C: .4byte 0x02024140
 _0805CFA0: .4byte 0x000001FF
 _0805CFA4:
@@ -380,7 +380,7 @@ _0805D006:
 	movs r0, #0
 	b _0805D0B2
 	.align 2, 0
-_0805D01C: .4byte 0x082FACB4
+_0805D01C: .4byte gBitTable
 _0805D020: .4byte 0x02023FE0
 _0805D024: .4byte 0x02023D08
 _0805D028:
@@ -422,7 +422,7 @@ _0805D05E:
 	lsls r0, r0, #8
 	b _0805D0A6
 	.align 2, 0
-_0805D070: .4byte 0x082ED220
+_0805D070: .4byte gBattleMoves
 _0805D074: .4byte 0x02023D08
 _0805D078:
 	cmp r5, #0
@@ -488,7 +488,7 @@ _0805D0DE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0805D0E8: .4byte 0x082ED220
+_0805D0E8: .4byte gBattleMoves
 _0805D0EC: .4byte 0x0805D0F0
 _0805D0F0: @ jump table
 	.4byte .LGetBattlePalaceMoveGroup_Case0_2_4_8_32 @ case 0
@@ -773,7 +773,7 @@ _0805D382:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805D388: .4byte 0x08007141
+_0805D388: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_WaitForBattlerBallReleaseAnim
 
 	thumb_func_start UnusedDoBattleSpriteAffineAnim
@@ -796,7 +796,7 @@ UnusedDoBattleSpriteAffineAnim: @ 0x0805D38C
 	bl StartSpriteAffineAnim
 	b _0805D3BC
 	.align 2, 0
-_0805D3B0: .4byte 0x08007141
+_0805D3B0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805D3B4:
 	adds r0, r4, #0
 	movs r1, #1
@@ -843,7 +843,7 @@ _0805D400:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805D404: .4byte 0x08007141
+_0805D404: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TrainerSlideIn
 
 	thumb_func_start SpriteCB_TrainerSlideVertical
@@ -862,7 +862,7 @@ _0805D41C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805D420: .4byte 0x08007141
+_0805D420: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TrainerSlideVertical
 
 	thumb_func_start InitAndLaunchChosenStatusAnimation
@@ -1145,7 +1145,7 @@ _0805D63A:
 _0805D64C: .4byte 0x020380D6
 _0805D650: .4byte 0x020380D7
 _0805D654: .4byte 0x02024174
-_0805D658: .4byte 0x082778AC
+_0805D658: .4byte gBattleAnims_General
 _0805D65C: .4byte 0x0805D665
 _0805D660: .4byte 0x03005B60
 	thumb_func_end TryHandleLaunchBattleTableAnimation
@@ -1270,7 +1270,7 @@ InitAndLaunchSpecialAnimation: @ 0x0805D6E0
 	.align 2, 0
 _0805D738: .4byte 0x020380D6
 _0805D73C: .4byte 0x020380D7
-_0805D740: .4byte 0x08277908
+_0805D740: .4byte gBattleAnims_Special
 _0805D744: .4byte 0x0805D751
 _0805D748: .4byte 0x03005B60
 _0805D74C: .4byte 0x02024174
@@ -1473,7 +1473,7 @@ _0805D874:
 	b _0805D8E2
 	.align 2, 0
 _0805D8C8: .4byte 0x02024160
-_0805D8CC: .4byte 0x082DDA1C
+_0805D8CC: .4byte gMonFrontPicTable
 _0805D8D0: .4byte 0x02024178
 _0805D8D4: .4byte 0x02024174
 _0805D8D8:
@@ -1642,7 +1642,7 @@ _0805DA1C:
 	.align 2, 0
 _0805DA38: .4byte 0x02024160
 _0805DA3C: .4byte 0x02024174
-_0805DA40: .4byte 0x082D6148
+_0805DA40: .4byte gMonBackPicTable
 _0805DA44: .4byte 0x02024178
 _0805DA48:
 	lsls r0, r5, #3
@@ -1675,7 +1675,7 @@ _0805DA62:
 	bl GetMonFrontSpritePal
 	b _0805DA9A
 	.align 2, 0
-_0805DA84: .4byte 0x082D6148
+_0805DA84: .4byte gMonBackPicTable
 _0805DA88: .4byte 0x02024178
 _0805DA8C: .4byte 0x02024174
 _0805DA90:
@@ -1805,9 +1805,9 @@ DecompressTrainerFrontPic: @ 0x0805DB54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805DB94: .4byte 0x082D8EE4
+_0805DB94: .4byte gTrainerFrontPicTable
 _0805DB98: .4byte 0x02024178
-_0805DB9C: .4byte 0x082D91CC
+_0805DB9C: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end DecompressTrainerFrontPic
 
 	thumb_func_start DecompressTrainerBackPic
@@ -1849,9 +1849,9 @@ DecompressTrainerBackPic: @ 0x0805DBA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805DBF0: .4byte 0x082D95DC
+_0805DBF0: .4byte gTrainerBackPicTable
 _0805DBF4: .4byte 0x02024178
-_0805DBF8: .4byte 0x082D961C
+_0805DBF8: .4byte gTrainerBackPicPaletteTable
 	thumb_func_end DecompressTrainerBackPic
 
 	thumb_func_start BattleGfxSfxDummy3
@@ -1872,7 +1872,7 @@ FreeTrainerFrontPicPalette: @ 0x0805DC00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805DC14: .4byte 0x082D91CC
+_0805DC14: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end FreeTrainerFrontPicPalette
 
 	thumb_func_start BattleLoadAllHealthBoxesGfxAtOnce
@@ -2541,7 +2541,7 @@ _0805E138:
 	b _0805E216
 	.align 2, 0
 _0805E168: .4byte 0x02039BD4
-_0805E16C: .4byte 0x082D6148
+_0805E16C: .4byte gMonBackPicTable
 _0805E170: .4byte 0x02024178
 _0805E174:
 	adds r0, r7, #0
@@ -2627,7 +2627,7 @@ _0805E216:
 	.align 2, 0
 _0805E220: .4byte 0x02023D12
 _0805E224: .4byte 0x02024190
-_0805E228: .4byte 0x082D6148
+_0805E228: .4byte gMonBackPicTable
 _0805E22C: .4byte 0x02024178
 _0805E230: .4byte 0x02024160
 _0805E234:
@@ -2810,7 +2810,7 @@ _0805E396:
 	.align 2, 0
 _0805E3A8: .4byte 0x02023D12
 _0805E3AC: .4byte 0x020243E8
-_0805E3B0: .4byte 0x082DDA1C
+_0805E3B0: .4byte gMonFrontPicTable
 _0805E3B4: .4byte 0x02024178
 _0805E3B8: .4byte 0x02024160
 _0805E3BC: .4byte 0x02023E88
@@ -2820,7 +2820,7 @@ _0805E3C8: .4byte 0x040000D4
 _0805E3CC: .4byte 0x84000200
 _0805E3D0: .4byte 0x0201C000
 _0805E3D4: .4byte 0x00000181
-_0805E3D8: .4byte 0x082DD33C
+_0805E3D8: .4byte gMonFrontPicAnimTable
 _0805E3DC: .4byte 0x02024140
 _0805E3E0: .4byte 0x02024188
 _0805E3E4: .4byte 0x00007FFF
@@ -3645,5 +3645,5 @@ _0805EA52:
 	bx r0
 	.align 2, 0
 _0805EA5C: .4byte 0x02024174
-_0805EA60: .4byte 0x082D965C
+_0805EA60: .4byte gEnemyMonElevation
 	thumb_func_end SpriteCB_EnemyShadow

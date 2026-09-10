@@ -244,7 +244,7 @@ _08107B28:
 _08107BB8: .4byte 0x020380BE
 _08107BBC: .4byte 0x020380D6
 _08107BC0: .4byte 0x020380D7
-_08107BC4: .4byte 0x08007141
+_08107BC4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08107BC8: .4byte 0x020205AC
 _08107BCC: .4byte 0x08107BD1
 	thumb_func_end AnimWaterBubbleProjectile
@@ -2853,7 +2853,7 @@ _08108FC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08108FF8: .4byte 0x082FA8CC
+_08108FF8: .4byte gSineTable
 _08108FFC: .4byte gSmallWaterOrbSpriteTemplate
 _08109000: .4byte 0x020205AC
 _08109004: .4byte 0x08109011

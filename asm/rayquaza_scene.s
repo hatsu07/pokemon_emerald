@@ -5497,7 +5497,7 @@ _081D8CDA:
 	b _081D8D0E
 	.align 2, 0
 _081D8D00: .4byte 0x020205AC
-_081D8D04: .4byte 0x08007141
+_081D8D04: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081D8D08:
 	ldrh r0, [r4, #0x36]
 	adds r0, #1

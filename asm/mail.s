@@ -514,7 +514,7 @@ _081219B8:
 	movs r2, #0x60
 	b _081219E2
 	.align 2, 0
-_081219CC: .4byte 0x08007141
+_081219CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081219D0:
 	adds r0, r4, #0
 	bl LoadMonIconPalette
@@ -532,7 +532,7 @@ _081219E2:
 	strb r0, [r1]
 	b _08121A44
 	.align 2, 0
-_081219F0: .4byte 0x08007141
+_081219F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 .LMailReadBuildGraphics_Case18:
 	movs r1, #0x82
 	lsls r1, r1, #5

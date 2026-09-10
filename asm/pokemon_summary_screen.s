@@ -3428,7 +3428,7 @@ SwapBoxMonMoves: @ 0x081C0DF0
 	bx r0
 	.align 2, 0
 _081C0F18: .4byte 0x0203CBE8
-_081C0F1C: .4byte 0x082FA6AA
+_081C0F1C: .4byte gPPUpGetMask
 	thumb_func_end SwapBoxMonMoves
 
 	thumb_func_start SwapMonMoves
@@ -3578,7 +3578,7 @@ SwapMonMoves: @ 0x081C0F20
 	bx r0
 	.align 2, 0
 _081C1048: .4byte 0x0203CBE8
-_081C104C: .4byte 0x082FA6AA
+_081C104C: .4byte gPPUpGetMask
 	thumb_func_end SwapMonMoves
 
 	thumb_func_start Task_SetHandleReplaceMoveInput
@@ -5109,8 +5109,8 @@ DrawExperienceProgressBar: @ 0x081C1C00
 	b _081C1C78
 	.align 2, 0
 _081C1C68: .4byte 0x0203CBE8
-_081C1C6C: .4byte 0x082F00B4
-_081C1C70: .4byte 0x082F0D54
+_081C1C6C: .4byte gExperienceTables
+_081C1C70: .4byte gSpeciesInfo
 _081C1C74:
 	movs r6, #0
 	movs r7, #0
@@ -5663,7 +5663,7 @@ _081C2094:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C20D4: .4byte 0x082EA31C
+_081C20D4: .4byte gSpeciesNames
 	thumb_func_end Summary_PrintNotEggInfo
 
 	thumb_func_start Summary_PrintEggInfo
@@ -5729,7 +5729,7 @@ Summar_PrintGenderSymbol: @ 0x081C2120
 	beq _081C2178
 	b _081C218E
 	.align 2, 0
-_081C2158: .4byte 0x082EA31C
+_081C2158: .4byte gSpeciesNames
 _081C215C:
 	ldr r1, _081C2174
 	lsls r2, r4, #0x1b
@@ -5978,30 +5978,30 @@ PrintPageNamesAndStatsPageToWindows: @ 0x081C21CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2374: .4byte 0x085CA3E4
-_081C2378: .4byte 0x085CA3EE
-_081C237C: .4byte 0x085CA3F8
-_081C2380: .4byte 0x085CA3FF
-_081C2384: .4byte 0x085C93C8
-_081C2388: .4byte 0x085CA407
+_081C2374: .4byte gText_PkmnInfo
+_081C2378: .4byte gText_PkmnSkills
+_081C237C: .4byte gText_BattleMoves
+_081C2380: .4byte gText_ContestMoves
+_081C2384: .4byte gText_Exit
+_081C2388: .4byte gText_Info
 _081C238C: .4byte gText_SummarySwitchLabel
-_081C2390: .4byte 0x085CA38E
-_081C2394: .4byte 0x085CA392
-_081C2398: .4byte 0x085C941A
-_081C239C: .4byte 0x085CA39B
+_081C2390: .4byte gText_OTSlash
+_081C2394: .4byte gText_RentalPkmn
+_081C2398: .4byte gText_IDNumber2
+_081C239C: .4byte gText_MoveInterfaceType_Copy_BattleMessage
 _081C23A0: .4byte gPokemonSummaryScreenData_085CA388
-_081C23A4: .4byte 0x085CA36F
-_081C23A8: .4byte 0x085CA374
-_081C23AC: .4byte 0x085CA379
-_081C23B0: .4byte 0x085CA37E
-_081C23B4: .4byte 0x085CA383
-_081C23B8: .4byte 0x085CA3BB
-_081C23BC: .4byte 0x085CA3C6
+_081C23A4: .4byte gBattleDebugStatTextJP_Attack_5CA36F
+_081C23A8: .4byte gBattleDebugStatTextJP_Defense_5CA374
+_081C23AC: .4byte gBattleDebugStatTextJP_SpAttack_5CA379
+_081C23B0: .4byte gBattleDebugStatTextJP_SpDefense_5CA37E
+_081C23B4: .4byte gBattleDebugStatTextJP_Speed_5CA383
+_081C23B8: .4byte gText_ExpPoints
+_081C23BC: .4byte gText_NextLv
 _081C23C0: .4byte gText_SummaryStatusLabel
 _081C23C4: .4byte 0x085CA3A0
 _081C23C8: .4byte 0x085CA3A5
-_081C23CC: .4byte 0x085CA3AB
-_081C23D0: .4byte 0x085CA3B0
+_081C23CC: .4byte gText_Appeal
+_081C23D0: .4byte gText_Jam
 	thumb_func_end PrintPageNamesAndStatsPageToWindows
 
 	thumb_func_start CreatePageWindowTilemaps
@@ -6626,7 +6626,7 @@ PrintMonAbilityDescription: @ 0x081C288C
 	.align 2, 0
 _081C28D4: .4byte 0x0203CBE8
 _081C28D8: .4byte gPokemonSummaryScreenData_085ED114
-_081C28DC: .4byte 0x082EBDC4
+_081C28DC: .4byte gAbilityNames
 	thumb_func_end PrintMonAbilityDescription
 
 	thumb_func_start PrintMonAbilityName
@@ -6667,7 +6667,7 @@ PrintMonAbilityName: @ 0x081C28E0
 	.align 2, 0
 _081C2928: .4byte 0x0203CBE8
 _081C292C: .4byte gPokemonSummaryScreenData_085ED114
-_081C2930: .4byte 0x082EC034
+_081C2930: .4byte gAbilityDescriptions
 	thumb_func_end PrintMonAbilityName
 
 	thumb_func_start BufferMonTrainerMemo
@@ -6707,10 +6707,10 @@ _081C297A:
 	b _081C2A3A
 	.align 2, 0
 _081C2984: .4byte 0x0203CBE8
-_081C2988: .4byte 0x085ED2C4
-_081C298C: .4byte 0x085ED2CB
+_081C2988: .4byte sMemoNatureTextColor
+_081C298C: .4byte sMemoMiscTextColor
 _081C2990: .4byte 0x02021C7C
-_081C2994: .4byte 0x085CA563
+_081C2994: .4byte gText_XNature
 _081C2998:
 	movs r0, #0x20
 	bl Alloc
@@ -6745,8 +6745,8 @@ _081C29C4:
 	ldr r1, _081C29E8
 	b _081C2A28
 	.align 2, 0
-_081C29E4: .4byte 0x085CA4CC
-_081C29E8: .4byte 0x085CA593
+_081C29E4: .4byte gText_XNatureHatchedAtYZ
+_081C29E8: .4byte gText_XNatureHatchedSomewhereAt
 _081C29EC:
 	ldrb r0, [r4, #9]
 	ldr r1, _081C29F8
@@ -6755,8 +6755,8 @@ _081C29EC:
 	ldr r1, _081C29FC
 	b _081C2A28
 	.align 2, 0
-_081C29F8: .4byte 0x085CA4A6
-_081C29FC: .4byte 0x085CA570
+_081C29F8: .4byte gText_XNatureMetAtYZ
+_081C29FC: .4byte gText_XNatureMetSomewhereAt
 _081C2A00:
 	ldrb r0, [r4, #9]
 	cmp r0, #0xff
@@ -6764,7 +6764,7 @@ _081C2A00:
 	ldr r1, _081C2A0C
 	b _081C2A28
 	.align 2, 0
-_081C2A0C: .4byte 0x085CA512
+_081C2A0C: .4byte gText_XNatureFatefulEncounter
 _081C2A10:
 	cmp r0, #0xfe
 	beq _081C2A26
@@ -6843,7 +6843,7 @@ _081C2A9A:
 	b _081C2AB8
 	.align 2, 0
 _081C2AA4: .4byte 0x0203CBE8
-_081C2AA8: .4byte 0x085ECE24
+_081C2AA8: .4byte gNatureNamePointers
 _081C2AAC: .4byte 0x085CA3D9
 _081C2AB0:
 	ldr r1, _081C2AC0
@@ -7141,7 +7141,7 @@ PrintEggState: @ 0x081C2CB4
 	b _081C2CF8
 	.align 2, 0
 _081C2CCC: .4byte 0x0203CBE8
-_081C2CD0: .4byte 0x085CA40C
+_081C2CD0: .4byte gText_EggWillTakeALongTime
 _081C2CD4:
 	ldrh r0, [r1, #0x30]
 	cmp r0, #5
@@ -7149,14 +7149,14 @@ _081C2CD4:
 	ldr r4, _081C2CE0
 	b _081C2CF8
 	.align 2, 0
-_081C2CE0: .4byte 0x085CA46B
+_081C2CE0: .4byte gText_EggAboutToHatch
 _081C2CE4:
 	cmp r0, #0xa
 	bhi _081C2CF0
 	ldr r4, _081C2CEC
 	b _081C2CF8
 	.align 2, 0
-_081C2CEC: .4byte 0x085CA448
+_081C2CEC: .4byte gText_EggWillHatchSoon
 _081C2CF0:
 	ldr r4, _081C2D1C
 	cmp r0, #0x28
@@ -7180,8 +7180,8 @@ _081C2CF8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2D1C: .4byte 0x085CA40C
-_081C2D20: .4byte 0x085CA425
+_081C2D1C: .4byte gText_EggWillTakeALongTime
+_081C2D20: .4byte gText_EggWillTakeSomeTime
 _081C2D24: .4byte gPokemonSummaryScreenData_085ED114
 	thumb_func_end PrintEggState
 
@@ -7204,7 +7204,7 @@ PrintEggMemo: @ 0x081C2D28
 	b _081C2D8E
 	.align 2, 0
 _081C2D48: .4byte 0x0203CBE8
-_081C2D4C: .4byte 0x085CA5D5
+_081C2D4C: .4byte gText_PeculiarEggNicePlace
 _081C2D50:
 	bl DidMonComeFromGBAGames
 	lsls r0, r0, #0x18
@@ -7218,7 +7218,7 @@ _081C2D64:
 	ldr r4, _081C2D68
 	b _081C2D8E
 	.align 2, 0
-_081C2D68: .4byte 0x085CA5F8
+_081C2D68: .4byte gText_PeculiarEggTrade
 _081C2D6C:
 	ldrb r0, [r4, #9]
 	cmp r0, #0xfd
@@ -7232,8 +7232,8 @@ _081C2D6C:
 	ldr r4, _081C2D88
 	b _081C2D8E
 	.align 2, 0
-_081C2D84: .4byte 0x085CA635
-_081C2D88: .4byte 0x085CA616
+_081C2D84: .4byte gText_EggFromTraveler
+_081C2D88: .4byte gText_EggFromHotSprings
 _081C2D8C:
 	ldr r4, _081C2DB4
 _081C2D8E:
@@ -7254,7 +7254,7 @@ _081C2D8E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2DB4: .4byte 0x085CA5B6
+_081C2DB4: .4byte gText_OddEggFoundByCouple
 _081C2DB8: .4byte gPokemonSummaryScreenData_085ED114
 	thumb_func_end PrintEggMemo
 
@@ -7545,7 +7545,7 @@ BufferLeftColumnStats: @ 0x081C2F74
 	.align 2, 0
 _081C3030: .4byte 0x0203CBE8
 _081C3034: .4byte 0x02021C7C
-_081C3038: .4byte 0x085ED2D2
+_081C3038: .4byte sStatsLeftColumnLayout
 	thumb_func_end BufferLeftColumnStats
 
 	thumb_func_start PrintLeftColumnStatsJapaneseLayout
@@ -7626,7 +7626,7 @@ _081C30DC: .4byte 0x0203CBE8
 _081C30E0: .4byte 0x02021C54
 _081C30E4: .4byte 0x02021C68
 _081C30E8: .4byte 0x02021C7C
-_081C30EC: .4byte 0x085ED2DE
+_081C30EC: .4byte sStatsLeftIVEVColumnLayout
 	thumb_func_end BufferRightColumnStats
 
 	thumb_func_start ShowPokemonSummaryScreenSet40EF
@@ -7714,8 +7714,8 @@ _081C3194: .4byte 0x0203CBE8
 _081C3198: .4byte gPokemonSummaryScreenData_085ED134
 _081C319C: .4byte 0x02021C40
 _081C31A0: .4byte gPokemonSummaryScreenData_085CA38B
-_081C31A4: .4byte 0x082F00B4
-_081C31A8: .4byte 0x082F0D54
+_081C31A4: .4byte gExperienceTables
+_081C31A8: .4byte gSpeciesInfo
 _081C31AC:
 	movs r1, #0
 _081C31AE:
@@ -8028,7 +8028,7 @@ _081C3440: .4byte 0x082EACC4
 _081C3444: .4byte 0x02021C40
 _081C3448: .4byte 0x02021C54
 _081C344C: .4byte 0x02021C7C
-_081C3450: .4byte 0x085ED2E7
+_081C3450: .4byte sMovesPPLayout
 _081C3454:
 	ldr r1, _081C3490
 	lsls r4, r7, #4
@@ -8093,7 +8093,7 @@ PrintMovePowerAndAccuracy: @ 0x081C3498
 	ldr r1, _081C34D4
 	b _081C34E8
 	.align 2, 0
-_081C34D0: .4byte 0x082ED220
+_081C34D0: .4byte gBattleMoves
 _081C34D4: .4byte gText_ThreeDashes
 _081C34D8:
 	ldr r4, _081C350C
@@ -8122,7 +8122,7 @@ _081C34E8:
 	b _081C3528
 	.align 2, 0
 _081C350C: .4byte 0x02021C40
-_081C3510: .4byte 0x082ED220
+_081C3510: .4byte gBattleMoves
 _081C3514: .4byte gText_ThreeDashes
 _081C3518:
 	ldr r4, _081C3540
@@ -8458,7 +8458,7 @@ PrintNewMoveDetailsOrCancelText: @ 0x081C377C
 _081C37C4: .4byte gPokemonSummaryScreenData_085ED15C
 _081C37C8: .4byte 0x0203CBE8
 _081C37CC: .4byte 0x000040C4
-_081C37D0: .4byte 0x085C93C4
+_081C37D0: .4byte sInfoText_ChoiceBack
 _081C37D4:
 	ldrh r5, [r0]
 	ldr r2, _081C37FC
@@ -8535,9 +8535,9 @@ _081C3866:
 	.align 2, 0
 _081C3874: .4byte 0x082EACC4
 _081C3878: .4byte 0x02021C40
-_081C387C: .4byte 0x082ED220
+_081C387C: .4byte gBattleMoves
 _081C3880: .4byte 0x02021C7C
-_081C3884: .4byte 0x085ED2E7
+_081C3884: .4byte sMovesPPLayout
 	thumb_func_end PrintNewMoveDetailsOrCancelText
 
 	thumb_func_start AddAndFillMoveNamesWindow
@@ -8683,7 +8683,7 @@ PrintHMMovesCantBeForgotten: @ 0x081C3978
 	bx r0
 	.align 2, 0
 _081C39AC: .4byte gPokemonSummaryScreenData_085ED15C
-_081C39B0: .4byte 0x085CA487
+_081C39B0: .4byte gText_HMMovesCantBeForgotten2
 	thumb_func_end PrintHMMovesCantBeForgotten
 
 	thumb_func_start ResetSpriteIds
@@ -9013,7 +9013,7 @@ _081C3BF0:
 	bl SetSpriteInvisibility
 	b _081C3C3C
 	.align 2, 0
-_081C3C30: .4byte 0x082F0D54
+_081C3C30: .4byte gSpeciesInfo
 _081C3C34:
 	movs r0, #4
 	movs r1, #1
@@ -9061,7 +9061,7 @@ _081C3C52:
 	b _081C3C98
 	.align 2, 0
 _081C3C84: .4byte 0x0203CBE8
-_081C3C88: .4byte 0x082ED220
+_081C3C88: .4byte gBattleMoves
 _081C3C8C:
 	adds r0, r4, #3
 	lsls r0, r0, #0x18
@@ -9173,7 +9173,7 @@ _081C3D38:
 	b _081C3D84
 	.align 2, 0
 _081C3D5C: .4byte 0x000040C0
-_081C3D60: .4byte 0x082ED220
+_081C3D60: .4byte gBattleMoves
 _081C3D64:
 	ldr r1, _081C3D88
 	ldrh r0, [r3]
@@ -9321,7 +9321,7 @@ _081C3E44:
 _081C3E78: .4byte 0x03002360
 _081C3E7C: .4byte 0x00000439
 _081C3E80: .4byte 0x000040BE
-_081C3E84: .4byte 0x082DDA1C
+_081C3E84: .4byte gMonFrontPicTable
 _081C3E88: .4byte 0x02024178
 _081C3E8C:
 	ldrh r2, [r5, #2]
@@ -9333,7 +9333,7 @@ _081C3E8C:
 	ldr r1, [r1, #8]
 	b _081C3EC8
 	.align 2, 0
-_081C3E9C: .4byte 0x082DDA1C
+_081C3E9C: .4byte gMonFrontPicTable
 _081C3EA0: .4byte 0x02024178
 _081C3EA4:
 	ldr r0, _081C3ED0
@@ -9363,7 +9363,7 @@ _081C3EC8:
 _081C3ED0: .4byte 0x02024178
 _081C3ED4: .4byte 0x02024190
 _081C3ED8: .4byte 0x000040BC
-_081C3EDC: .4byte 0x082DDA1C
+_081C3EDC: .4byte gMonFrontPicTable
 _081C3EE0:
 	ldrh r2, [r5, #2]
 	lsls r0, r2, #3
@@ -9375,7 +9375,7 @@ _081C3EEA:
 	bl HandleLoadSpecialPokePic_DontHandleDeoxys
 	b _081C3F70
 	.align 2, 0
-_081C3EF4: .4byte 0x082DDA1C
+_081C3EF4: .4byte gMonFrontPicTable
 _081C3EF8:
 	ldr r1, [r2]
 	ldr r0, _081C3F28
@@ -9403,7 +9403,7 @@ _081C3F0A:
 	.align 2, 0
 _081C3F28: .4byte 0x02024190
 _081C3F2C: .4byte 0x000040BC
-_081C3F30: .4byte 0x082DDA1C
+_081C3F30: .4byte gMonFrontPicTable
 _081C3F34:
 	ldrh r4, [r5, #2]
 	lsls r4, r4, #3
@@ -9419,7 +9419,7 @@ _081C3F34:
 	bl HandleLoadSpecialPokePic_DontHandleDeoxys
 	b _081C3F70
 	.align 2, 0
-_081C3F54: .4byte 0x082DDA1C
+_081C3F54: .4byte gMonFrontPicTable
 _081C3F58:
 	ldrh r0, [r5, #2]
 	ldr r1, [r5, #0x48]
@@ -9634,7 +9634,7 @@ SummaryScreen_DoesSpriteHaveCallback: @ 0x081C40BC
 _081C40E0: .4byte 0x020205AC
 _081C40E4: .4byte 0x0203CBE8
 _081C40E8: .4byte 0x000040D3
-_081C40EC: .4byte 0x08007141
+_081C40EC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081C40F0:
 	movs r0, #0
 _081C40F2:
@@ -9710,7 +9710,7 @@ _081C4154:
 _081C4174: .4byte 0x020205AC
 _081C4178: .4byte 0x0203CBE8
 _081C417C: .4byte 0x000040D3
-_081C4180: .4byte 0x08007141
+_081C4180: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081C4184: .4byte 0x020373B4
 _081C4188: .4byte 0x020377B4
 	thumb_func_end StopPokemonAnimations
@@ -9833,11 +9833,11 @@ CreateCaughtBallSprite: @ 0x081C4210
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C427C: .4byte 0x082FCF94
+_081C427C: .4byte gBallSpriteTemplates
 _081C4280: .4byte 0x0203CBE8
 _081C4284: .4byte 0x000040D4
 _081C4288: .4byte 0x020205AC
-_081C428C: .4byte 0x08007141
+_081C428C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CreateCaughtBallSprite
 
 	thumb_func_start CreateSetStatusSprite

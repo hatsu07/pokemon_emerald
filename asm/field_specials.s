@@ -1859,7 +1859,7 @@ GetPlayerBigGuyGirlString: @ 0x08138B80
 	.align 2, 0
 _08138B98: .4byte 0x03005AF0
 _08138B9C: .4byte 0x02021C40
-_08138BA0: .4byte 0x085CB02A
+_08138BA0: .4byte sText_BigGuy
 _08138BA4:
 	ldr r0, _08138BB0
 	ldr r1, _08138BB4
@@ -1869,7 +1869,7 @@ _08138BAC:
 	bx r0
 	.align 2, 0
 _08138BB0: .4byte 0x02021C40
-_08138BB4: .4byte 0x085CB031
+_08138BB4: .4byte sText_BigGirl
 	thumb_func_end GetPlayerBigGuyGirlString
 
 	thumb_func_start GetRivalSonDaughterString
@@ -1887,7 +1887,7 @@ GetRivalSonDaughterString: @ 0x08138BB8
 	.align 2, 0
 _08138BD0: .4byte 0x03005AF0
 _08138BD4: .4byte 0x02021C40
-_08138BD8: .4byte 0x085CB03C
+_08138BD8: .4byte sText_Daughter
 _08138BDC:
 	ldr r0, _08138BE8
 	ldr r1, _08138BEC
@@ -1897,7 +1897,7 @@ _08138BE4:
 	bx r0
 	.align 2, 0
 _08138BE8: .4byte 0x02021C40
-_08138BEC: .4byte 0x085CB038
+_08138BEC: .4byte sText_Son
 	thumb_func_end GetRivalSonDaughterString
 
 	thumb_func_start GetBattleOutcome
@@ -2701,7 +2701,7 @@ _08139198:
 	movs r0, #1
 	b _081391BA
 	.align 2, 0
-_081391A0: .4byte 0x082F0D54
+_081391A0: .4byte gSpeciesInfo
 _081391A4: .4byte 0x02024190
 _081391A8: .4byte 0x02037290
 _081391AC:
@@ -4129,7 +4129,7 @@ ShowDeptStoreElevatorFloorSelect: @ 0x08139BD4
 	.align 2, 0
 _08139C38: .4byte 0x0203A82A
 _08139C3C: .4byte gFieldSpecialsData_08592608
-_08139C40: .4byte 0x085CB0BF
+_08139C40: .4byte gText_ElevatorNowOn
 _08139C44: .4byte 0x08592610
 _08139C48: .4byte 0x02037282
 	thumb_func_end ShowDeptStoreElevatorFloorSelect
@@ -6507,7 +6507,7 @@ _0813AED8: .4byte 0x0813A609
 _0813AEDC: .4byte 0x03005B60
 _0813AEE0: .4byte gFieldSpecialsData_0859274C
 _0813AEE4: .4byte 0x02037280
-_0813AEE8: .4byte 0x085C9299
+_0813AEE8: .4byte gText_SelectorArrow
 	thumb_func_end ScrollableMultichoice_RedrawPersistentMenu
 
 	thumb_func_start GetBattleFrontierTutorMoveIndex
@@ -6549,7 +6549,7 @@ _0813AF1A:
 _0813AF30: .4byte 0x02037282
 _0813AF34: .4byte 0x0000400E
 _0813AF38: .4byte 0x0000400D
-_0813AF3C: .4byte 0x085E08C4
+_0813AF3C: .4byte gTutorMoves
 _0813AF40: .4byte gFieldSpecialsData_08592C68
 _0813AF44:
 	ldr r0, _0813AF4C
@@ -6580,7 +6580,7 @@ _0813AF70:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AF78: .4byte 0x085E08C4
+_0813AF78: .4byte gTutorMoves
 _0813AF7C: .4byte gFieldSpecialsData_08592C54
 	thumb_func_end GetBattleFrontierTutorMoveIndex
 
@@ -7594,7 +7594,7 @@ _0813B75C: .4byte 0x03005B60
 	b _0813B7C8
 	.align 2, 0
 _0813B77C: .4byte 0x02037290
-_0813B780: .4byte 0x08226D61
+_0813B780: .4byte gText_BattleDome_PartnerRetiredChallengeCanceled
 _0813B784:
 	ldr r0, _0813B794
 	ldrh r0, [r0]
@@ -7605,7 +7605,7 @@ _0813B784:
 	b _0813B7C8
 	.align 2, 0
 _0813B794: .4byte 0x02037290
-_0813B798: .4byte 0x08226D61
+_0813B798: .4byte gText_BattleDome_PartnerRetiredChallengeCanceled
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case6:
 	movs r0, #0
 	bl IsTextPrinterActive

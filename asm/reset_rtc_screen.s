@@ -1125,9 +1125,9 @@ _0809EA8A:
 	bl DoSoftReset
 	b _0809EAD0
 	.align 2, 0
-_0809EAA4: .4byte 0x085CBEE9
+_0809EAA4: .4byte gText_PresentTime
 _0809EAA8: .4byte 0x03005A50
-_0809EAAC: .4byte 0x085CBEF9
+_0809EAAC: .4byte gText_PreviousTime
 _0809EAB0: .4byte 0x03005AF0
 _0809EAB4: .4byte gResetRtcScreenData_085CBECB
 _0809EAB8: .4byte 0x03002360
@@ -1218,7 +1218,7 @@ _0809EB5A:
 	.align 2, 0
 _0809EB68: .4byte 0x02037C74
 _0809EB6C: .4byte 0x03005F50
-_0809EB70: .4byte 0x085CBF69
+_0809EB70: .4byte gText_NoSaveFileCantSetTime
 _0809EB74:
 	bl RtcCalcLocalTime
 	ldr r0, _0809EB88
@@ -1267,7 +1267,7 @@ _0809EBA2:
 	b _0809ECDC
 	.align 2, 0
 _0809EBD4: .4byte 0x03005B60
-_0809EBD8: .4byte 0x085CBF09
+_0809EBD8: .4byte gText_PleaseResetTime
 _0809EBDC: .4byte 0x03005A50
 _0809EBE0: .4byte 0x03005AF0
 _0809EBE4: .4byte 0x0809E7D9
@@ -1329,7 +1329,7 @@ _0809EC18:
 _0809EC60: .4byte 0x03005A50
 _0809EC64: .4byte 0x03005AF0
 _0809EC68: .4byte 0x00004040
-_0809EC6C: .4byte 0x085CBF1C
+_0809EC6C: .4byte gText_ClockHasBeenReset
 .LTask_ResetRtcScreen_Case4:
 	movs r0, #0
 	bl TrySavingData
@@ -1343,7 +1343,7 @@ _0809EC6C: .4byte 0x085CBF1C
 	bl PlaySE
 	b _0809EC9C
 	.align 2, 0
-_0809EC8C: .4byte 0x085CBF43
+_0809EC8C: .4byte gText_SaveCompleted
 _0809EC90:
 	ldr r0, _0809ECE4
 	bl ShowMessage
@@ -1386,7 +1386,7 @@ _0809ECDC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809ECE4: .4byte 0x085CBF52
+_0809ECE4: .4byte gText_SaveFailed
 _0809ECE8: .4byte 0x03002360
 _0809ECEC: .4byte 0x0000FFFF
 _0809ECF0: .4byte 0x02037C74

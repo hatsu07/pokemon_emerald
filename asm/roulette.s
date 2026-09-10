@@ -575,7 +575,7 @@ _08140784: .4byte sWheel_Tilemap
 	b _081408C0
 	.align 2, 0
 _08140808: .4byte 0x0203A858
-_0814080C: .4byte 0x08262D3F
+_0814080C: .4byte Roulette_Text_ControlsInstruction
 _08140810: .4byte 0x02021B38
 _08140814: .4byte 0x02021B3A
 .LCB2_LoadRoulette_Case7:
@@ -822,7 +822,7 @@ Task_AskKeepPlaying: @ 0x081409DC
 	bx r0
 	.align 2, 0
 _08140A24: .4byte 0x0203A858
-_08140A28: .4byte 0x08262DA3
+_08140A28: .4byte Roulette_Text_KeepPlaying
 _08140A2C: .4byte 0x08595FC4
 	thumb_func_end Task_AskKeepPlaying
 
@@ -1840,7 +1840,7 @@ _0814121C: .4byte 0x03005B60
 _08141220: .4byte 0x02021B38
 _08141224: .4byte 0x0203A854
 _08141228: .4byte 0x020205AC
-_0814122C: .4byte 0x08007141
+_0814122C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08141230:
 	movs r0, #1
 	movs r1, #0xff
@@ -2785,7 +2785,7 @@ Task_PrintSpinResult: @ 0x08141964
 _081419A4: .4byte 0x03005B60
 _081419A8: .4byte 0x00000185
 _081419AC: .4byte 0x0203A858
-_081419B0: .4byte 0x08262D6C
+_081419B0: .4byte Roulette_Text_Jackpot
 _081419B4:
 	movs r0, #0xc3
 	lsls r0, r0, #1
@@ -2812,7 +2812,7 @@ _081419CA:
 	b _08141A20
 	.align 2, 0
 _081419E8: .4byte 0x0203A858
-_081419EC: .4byte 0x08262D66
+_081419EC: .4byte Roulette_Text_ItsAHit
 _081419F0:
 	movs r0, #0x20
 	bl m4aSongNumStart
@@ -2850,7 +2850,7 @@ _08141A20:
 	bx r0
 	.align 2, 0
 _08141A3C: .4byte 0x0203A858
-_08141A40: .4byte 0x08262D74
+_08141A40: .4byte Roulette_Text_NothingDoing
 _08141A44: .4byte 0x03005B60
 _08141A48: .4byte 0x081418C9
 	thumb_func_end Task_PrintSpinResult
@@ -3003,7 +3003,7 @@ _08141B6C: .4byte 0x02021C40
 _08141B70: .4byte 0x0203A854
 _08141B74: .4byte 0x03005B60
 _08141B78: .4byte 0x02021C7C
-_08141B7C: .4byte 0x08262D79
+_08141B7C: .4byte Roulette_Text_YouveWonXCoins
 _08141B80: .4byte 0x0203A858
 _08141B84: .4byte 0x08141A4D
 	thumb_func_end Task_PrintPayout
@@ -3199,7 +3199,7 @@ _08141D08: .4byte 0x020205AC
 _08141D0C: .4byte 0xFFFFFC00
 _08141D10: .4byte 0x000003FF
 _08141D14: .4byte 0x0203A858
-_08141D18: .4byte 0x08262DB0
+_08141D18: .4byte Roulette_Text_BoardWillBeCleared
 _08141D1C: .4byte 0x08141DD5
 _08141D20:
 	movs r0, #0x22
@@ -3235,7 +3235,7 @@ _08141D56:
 	.align 2, 0
 _08141D64: .4byte 0x0000270F
 _08141D68: .4byte 0x0203A858
-_08141D6C: .4byte 0x08262DD5
+_08141D6C: .4byte Roulette_Text_CoinCaseIsFull
 _08141D70: .4byte 0x081409DD
 _08141D74: .4byte 0x0000FFFF
 _08141D78:
@@ -3277,7 +3277,7 @@ _08141DBA:
 	bx r0
 	.align 2, 0
 _08141DC8: .4byte 0x0203A858
-_08141DCC: .4byte 0x08262D96
+_08141DCC: .4byte Roulette_Text_NoCoinsLeft
 _08141DD0: .4byte 0x08140A5D
 	thumb_func_end Task_TryPrintEndTurnMsg
 
@@ -3365,7 +3365,7 @@ _08141E80: .4byte 0x020205AC
 _08141E84: .4byte 0x0203A854
 _08141E88: .4byte 0x0000270F
 _08141E8C: .4byte 0x0203A858
-_08141E90: .4byte 0x08262DD5
+_08141E90: .4byte Roulette_Text_CoinCaseIsFull
 _08141E94: .4byte 0x081409DD
 _08141E98: .4byte 0x0000FFFF
 _08141E9C:
@@ -4972,7 +4972,7 @@ _08142B34: .4byte sTableMinBets
 _08142B38: .4byte 0x02037280
 _08142B3C: .4byte 0x02021C40
 _08142B40: .4byte 0x02021C7C
-_08142B44: .4byte 0x08262CF3
+_08142B44: .4byte Roulette_Text_PlayMinimumWagerIsX
 _08142B48: .4byte 0x03005B60
 _08142B4C: .4byte 0x0814298D
 	thumb_func_end Task_PrintMinBet
@@ -5046,7 +5046,7 @@ _08142BD8: .4byte 0x03005B60
 _08142BDC: .4byte sTableMinBets
 _08142BE0: .4byte 0x02037280
 _08142BE4: .4byte 0x02021C40
-_08142BE8: .4byte 0x08262D23
+_08142BE8: .4byte Roulette_Text_SpecialRateTable
 _08142BEC: .4byte 0x08142AB9
 _08142BF0:
 	ldr r4, _08142C30
@@ -5079,7 +5079,7 @@ _08142BF0:
 	b _08142C7A
 	.align 2, 0
 _08142C30: .4byte 0x02021C7C
-_08142C34: .4byte 0x08262CF3
+_08142C34: .4byte Roulette_Text_PlayMinimumWagerIsX
 _08142C38: .4byte 0x03005B60
 _08142C3C: .4byte 0x0814298D
 _08142C40:
@@ -5117,7 +5117,7 @@ _08142C7A:
 	bx r0
 	.align 2, 0
 _08142C88: .4byte 0x02021C7C
-_08142C8C: .4byte 0x08262D18
+_08142C8C: .4byte Roulette_Text_NotEnoughCoins
 _08142C90: .4byte 0x08142A69
 	thumb_func_end Task_Roulette_0
 
@@ -7043,7 +7043,7 @@ _08143B58:
 	.align 2, 0
 _08143B88: .4byte 0x0203A854
 _08143B8C: .4byte 0x020205AC
-_08143B90: .4byte 0x08007141
+_08143B90: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end HideWheelBalls
 
 	thumb_func_start UpdateBallRelativeWheelAngle
@@ -9631,7 +9631,7 @@ _08145048:
 _08145050: .4byte sRouletteTables
 _08145054: .4byte 0x020205AC
 _08145058: .4byte 0x08144E61
-_0814505C: .4byte 0x08007141
+_0814505C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Shroomish
 
 	thumb_func_start SpriteCB_TaillowShadow_Flash
@@ -9710,7 +9710,7 @@ _081450E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081450F0: .4byte 0x08007141
+_081450F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081450F4: .4byte 0x020205AC
 _081450F8: .4byte 0x0203A854
 	thumb_func_end SpriteCB_Taillow_FlyAway

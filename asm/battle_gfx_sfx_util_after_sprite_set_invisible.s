@@ -46,7 +46,7 @@ _0805EA9A:
 	b _0805EAEA
 	.align 2, 0
 _0805EAC0: .4byte 0x02024174
-_0805EAC4: .4byte 0x082D965C
+_0805EAC4: .4byte gEnemyMonElevation
 _0805EAC8: .4byte 0x020205AC
 _0805EACC: .4byte 0x0805E98D
 _0805EAD0:
@@ -303,7 +303,7 @@ _0805EC36:
 	bx r0
 	.align 2, 0
 _0805ECA8: .4byte 0x02024178
-_0805ECAC: .4byte 0x082FA724
+_0805ECAC: .4byte gBattlerSpriteTemplates
 	thumb_func_end AllocateMonSpritesGfx
 
 	thumb_func_start FreeMonSpritesGfx

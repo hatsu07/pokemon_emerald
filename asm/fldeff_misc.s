@@ -683,7 +683,7 @@ FieldCallback_SecretBaseCave: @ 0x080FA94C
 	bx r0
 	.align 2, 0
 _080FA964: .4byte 0x020388A8
-_080FA968: .4byte 0x08245B35
+_080FA968: .4byte SecretBase_EventScript_OpenIndentEntranceAfterMove
 	thumb_func_end FieldCallback_SecretBaseCave
 
 	thumb_func_start FldEff_UseSecretPowerCave
@@ -829,7 +829,7 @@ FieldCallback_SecretBaseShrub: @ 0x080FAA58
 	bx r0
 	.align 2, 0
 _080FAA70: .4byte 0x020388A8
-_080FAA74: .4byte 0x08245B8E
+_080FAA74: .4byte SecretBase_EventScript_OpenTreeEntranceAfterMove
 	thumb_func_end FieldCallback_SecretBaseShrub
 
 	thumb_func_start FldEff_UseSecretPowerShrub
@@ -1017,7 +1017,7 @@ FieldCallback_SecretBaseTree: @ 0x080FABBC
 	bx r0
 	.align 2, 0
 _080FABD4: .4byte 0x020388A8
-_080FABD8: .4byte 0x08245BE7
+_080FABD8: .4byte SecretBase_EventScript_OpenClumpEntranceAfterMove
 	thumb_func_end FieldCallback_SecretBaseTree
 
 	thumb_func_start FldEff_UseSecretPowerTree

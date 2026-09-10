@@ -189,7 +189,7 @@ SpriteCB_LogoCircleSlide: @ 0x081DA098
 	str r0, [r3, #0x1c]
 	b _081DA104
 	.align 2, 0
-_081DA0C0: .4byte 0x08007141
+_081DA0C0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081DA0C4:
 	ldrh r4, [r2, #8]
 	movs r5, #8
@@ -416,7 +416,7 @@ _081DA266:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081DA26C: .4byte 0x08007141
+_081DA26C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_LogoCircleSpiral
 
 	thumb_func_start DestroyLogoCirclesGfx
@@ -497,7 +497,7 @@ IsLogoCirclesAnimFinished: @ 0x081DA2C4
 	b _081DA316
 	.align 2, 0
 _081DA30C: .4byte 0x020205AC
-_081DA310: .4byte 0x08007141
+_081DA310: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081DA314:
 	movs r0, #0
 _081DA316:

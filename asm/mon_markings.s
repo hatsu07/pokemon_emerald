@@ -712,7 +712,7 @@ _081203B4: .4byte 0x020205AC
 _081203B8: .4byte gMonMarkingsData_0857AB00
 _081203BC: .4byte 0x08120461
 _081203C0: .4byte gMonMarkingsData_0857AAA8
-_081203C4: .4byte 0x08007141
+_081203C4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081203C8:
 	ldr r1, [r6]
 	movs r0, #0

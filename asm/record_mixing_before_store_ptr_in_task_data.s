@@ -731,7 +731,7 @@ _080E6A6E:
 	.align 2, 0
 _080E6A78: .4byte 0x03005B60
 _080E6A7C: .4byte 0x0300319C
-_080E6A80: .4byte 0x08566CB1
+_080E6A80: .4byte gText_RecordMixingComplete
 .LTask_RecordMixing_Main_Case4:
 	ldrh r0, [r5, #0x10]
 	adds r0, #1
@@ -854,7 +854,7 @@ _080E6B5C:
 	bl ClearLinkCallback_2
 	b _080E6D3E
 	.align 2, 0
-_080E6B74: .4byte 0x08566CA4
+_080E6B74: .4byte gText_MixingRecords
 _080E6B78:
 	ldrh r0, [r5, #0x20]
 	adds r0, #1

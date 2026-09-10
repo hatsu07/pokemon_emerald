@@ -5138,7 +5138,7 @@ _0816F382:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816F394: .4byte 0x082FA8CC
+_0816F394: .4byte gSineTable
 	thumb_func_end SpriteCB_WaterDrop_Slide
 
 	thumb_func_start SpriteCB_WaterDrop_ReachLeafEnd
@@ -5217,7 +5217,7 @@ _0816F426:
 	strh r0, [r4, #0x26]
 	b _0816F438
 	.align 2, 0
-_0816F42C: .4byte 0x082FA8CC
+_0816F42C: .4byte gSineTable
 _0816F430:
 	movs r0, #0
 	strh r0, [r4, #0x36]
@@ -5283,7 +5283,7 @@ _0816F498:
 	strh r0, [r1, #0x26]
 	b _0816F4A8
 	.align 2, 0
-_0816F4A0: .4byte 0x082FA8CC
+_0816F4A0: .4byte gSineTable
 _0816F4A4:
 	ldr r0, _0816F4B0
 	str r0, [r1, #0x1c]
@@ -6436,7 +6436,7 @@ _0816FD50:
 	strh r1, [r4, #0x34]
 	b _0816FE30
 	.align 2, 0
-_0816FD90: .4byte 0x082FA8CC
+_0816FD90: .4byte gSineTable
 _0816FD94:
 	ldrh r0, [r4, #0x34]
 	lsls r0, r0, #0x18
@@ -6614,6 +6614,6 @@ _0816FEB6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816FEEC: .4byte 0x082FA8CC
+_0816FEEC: .4byte gSineTable
 	thumb_func_end SpriteCB_IntroRayquazaHyperbeam
 

@@ -166,7 +166,7 @@ _08074ECA:
 	.align 2, 0
 _08074F38: .4byte 0x02023D12
 _08074F3C: .4byte 0x02024190
-_08074F40: .4byte 0x082FCF94
+_08074F40: .4byte gBallSpriteTemplates
 _08074F44: .4byte 0x020205AC
 _08074F48: .4byte 0x02023EB0
 _08074F4C: .4byte 0x08075BBD
@@ -2158,9 +2158,9 @@ CreatePokeballSpriteToReleaseMon: @ 0x08075E40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08075F18: .4byte 0x082FCE0C
-_08075F1C: .4byte 0x082FCE6C
-_08075F20: .4byte 0x082FCF94
+_08075F18: .4byte gBallSpriteSheets
+_08075F1C: .4byte gBallSpritePalettes
+_08075F20: .4byte gBallSpriteTemplates
 _08075F24: .4byte 0x020205AC
 _08075F28: .4byte 0x08075F2D
 	thumb_func_end CreatePokeballSpriteToReleaseMon
@@ -2366,7 +2366,7 @@ _08076098:
 	b _080760C2
 	.align 2, 0
 _080760AC: .4byte 0x020205AC
-_080760B0: .4byte 0x082FA8CC
+_080760B0: .4byte gSineTable
 _080760B4:
 	ldrh r0, [r4, #0x38]
 	strh r0, [r5, #0x20]
@@ -2508,9 +2508,9 @@ CreateTradePokeballSprite: @ 0x08076124
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080761C8: .4byte 0x082FCE0C
-_080761CC: .4byte 0x082FCE6C
-_080761D0: .4byte 0x082FCF94
+_080761C8: .4byte gBallSpriteSheets
+_080761CC: .4byte gBallSpritePalettes
+_080761D0: .4byte gBallSpriteTemplates
 _080761D4: .4byte 0x020205AC
 _080761D8: .4byte 0x080761DD
 	thumb_func_end CreateTradePokeballSprite
@@ -2678,7 +2678,7 @@ _0807630C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08076310: .4byte 0x08007141
+_08076310: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TradePokeballEnd
 
 	thumb_func_start Unref_DestroySpriteAndFreeResources
@@ -2804,7 +2804,7 @@ _080763F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080763F8: .4byte 0x08007141
+_080763F8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_HealthboxSlideIn
 
 	thumb_func_start DoHitAnimHealthboxEffect
@@ -2923,9 +2923,9 @@ _080764D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080764DC: .4byte 0x082FCE0C
+_080764DC: .4byte gBallSpriteSheets
 _080764E0: .4byte 0xFFFF0000
-_080764E4: .4byte 0x082FCE6C
+_080764E4: .4byte gBallSpritePalettes
 _080764E8: .4byte gOpenPokeballGfx
 _080764EC: .4byte 0x06010100
 	thumb_func_end LoadBallGfx
@@ -2948,8 +2948,8 @@ FreeBallGfx: @ 0x080764F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08076514: .4byte 0x082FCE0C
-_08076518: .4byte 0x082FCE6C
+_08076514: .4byte gBallSpriteSheets
+_08076518: .4byte gBallSpritePalettes
 	thumb_func_end FreeBallGfx
 
 	thumb_func_start GetBattlerPokeballItemId

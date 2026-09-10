@@ -1224,7 +1224,7 @@ _081D4258: .4byte 0x02037294
 _081D425C: .4byte gFarawayIslandData_084E4E1C
 _081D4260: .4byte gFieldEffectObjectTemplatePointers
 _081D4264: .4byte 0x0203CC1C
-_081D4268: .4byte 0x08007141
+_081D4268: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SetMewAboveGrass
 
 	thumb_func_start DestroyMewEmergingGrassSprite

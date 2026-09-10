@@ -637,9 +637,9 @@ GetMonSizeRecordInfo: @ 0x080FA280
 	.align 2, 0
 _080FA2C0: .4byte 0x02021C68
 _080FA2C4: .4byte 0x02021C40
-_080FA2C8: .4byte 0x082EA31C
+_080FA2C8: .4byte gSpeciesNames
 _080FA2CC: .4byte 0x02021C54
-_080FA2D0: .4byte 0x085CC31B
+_080FA2D0: .4byte gText_Marco
 _080FA2D4:
 	ldr r0, _080FA2E4
 	ldr r1, _080FA2E8

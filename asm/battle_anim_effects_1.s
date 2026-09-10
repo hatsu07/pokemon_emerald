@@ -4082,7 +4082,7 @@ AnimFlyingParticle_Step: @ 0x08100F9C
 	ble _0810100C
 	b _08101006
 	.align 2, 0
-_08100FF0: .4byte 0x082FA8CC
+_08100FF0: .4byte gSineTable
 _08100FF4:
 	movs r1, #0x24
 	ldrsh r0, [r4, r1]
@@ -8853,7 +8853,7 @@ _08103412:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08103418: .4byte 0x082FA8CC
+_08103418: .4byte gSineTable
 	thumb_func_end AnimDoubleTeam
 
 	thumb_func_start AnimSuperFang
@@ -9875,7 +9875,7 @@ _08103BD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08103BDC: .4byte 0x082FA8CC
+_08103BDC: .4byte gSineTable
 	thumb_func_end AnimFollowMeFinger_Step2
 
 	thumb_func_start AnimTauntFinger

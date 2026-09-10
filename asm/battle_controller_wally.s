@@ -69,7 +69,7 @@ WallyBufferRunCommand: @ 0x081681FC
 	b _08168248
 	.align 2, 0
 _08168230: .4byte 0x02023D0C
-_08168234: .4byte 0x082FACB4
+_08168234: .4byte gBitTable
 _08168238: .4byte 0x02023D08
 _0816823C: .4byte 0x02022D08
 _08168240: .4byte 0x085C0AA4
@@ -251,7 +251,7 @@ _08168398:
 _0816839C: .4byte 0x020205AC
 _081683A0: .4byte 0x02023E88
 _081683A4: .4byte 0x02023D08
-_081683A8: .4byte 0x08007141
+_081683A8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteOnChosenItem
 
 	thumb_func_start WallyHandleChosenMonReturnValue
@@ -550,7 +550,7 @@ _081685F8: .4byte 0x02023D12
 _081685FC: .4byte 0x02024190
 _08168600: .4byte 0x020205AC
 _08168604: .4byte 0x03005ADC
-_08168608: .4byte 0x08007141
+_08168608: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0816860C: .4byte 0x02023E88
 _08168610: .4byte 0x02022C90
 _08168614: .4byte 0x03005AD0
@@ -684,7 +684,7 @@ _0816870C:
 _08168718: .4byte 0x020205AC
 _0816871C: .4byte 0x03005AD0
 _08168720: .4byte 0x02023D08
-_08168724: .4byte 0x08007141
+_08168724: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08168728: .4byte 0x02024174
 _0816872C: .4byte 0x000027F9
 _08168730: .4byte 0x08058D11
@@ -888,7 +888,7 @@ _081688BC:
 _081688C0: .4byte 0x020205AC
 _081688C4: .4byte 0x02023E88
 _081688C8: .4byte 0x02023D08
-_081688CC: .4byte 0x08007141
+_081688CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WallyHandleOneReturnValue
 
 	thumb_func_start WallyCompleteOnFinishedBattleAnimation
@@ -971,7 +971,7 @@ _08168966:
 	bx r0
 	.align 2, 0
 _08168970: .4byte 0x02023D0C
-_08168974: .4byte 0x082FACB4
+_08168974: .4byte gBitTable
 	thumb_func_end WallyBufferExecCompleted
 
 	thumb_func_start WallyCompleteOnFinishedStatusAnimation
@@ -3357,7 +3357,7 @@ WallyHandleDrawTrainerPic: @ 0x08169CD0
 	.align 2, 0
 _08169D78: .4byte 0x02023D08
 _08169D7C: .4byte 0x02024640
-_08169D80: .4byte 0x082D95BC
+_08169D80: .4byte gTrainerBackPicCoords
 _08169D84: .4byte 0x02023E88
 _08169D88: .4byte 0x020205AC
 _08169D8C: .4byte 0x0000FFFE
@@ -3451,7 +3451,7 @@ WallyHandleTrainerSlide: @ 0x08169D9C
 	.align 2, 0
 _08169E44: .4byte 0x02023D08
 _08169E48: .4byte 0x02024640
-_08169E4C: .4byte 0x082D95BC
+_08169E4C: .4byte gTrainerBackPicCoords
 _08169E50: .4byte 0x02023E88
 _08169E54: .4byte 0x020205AC
 _08169E58: .4byte 0x0000FFA0
@@ -4017,7 +4017,7 @@ _0816A2C8: .4byte 0x02023D08
 _0816A2CC: .4byte 0x0816A239
 _0816A2D0: .4byte gText_BattleMenu
 _0816A2D4: .4byte 0x02024150
-_0816A2D8: .4byte 0x085ABB57
+_0816A2D8: .4byte gText_WhatWillWallyDo
 _0816A2DC: .4byte 0x02022AE0
 	thumb_func_end WallyHandleChooseAction
 
@@ -4763,7 +4763,7 @@ _0816A858: .4byte 0x0000FFD8
 _0816A85C: .4byte 0x080A67B5
 _0816A860: .4byte 0x0805C81D
 _0816A864: .4byte 0x0000D6F8
-_0816A868: .4byte 0x082D961C
+_0816A868: .4byte gTrainerBackPicPaletteTable
 _0816A86C: .4byte 0x0816AA0D
 _0816A870: .4byte 0x03005B60
 _0816A874: .4byte 0x02024174
@@ -4947,7 +4947,7 @@ _0816A9F8: .4byte 0x02024640
 _0816A9FC: .4byte 0x02023E88
 _0816AA00: .4byte 0x020205AC
 _0816AA04: .4byte 0x02024188
-_0816AA08: .4byte 0x08007141
+_0816AA08: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WallyStartSendOutAnim
 
 	thumb_func_start WallyTask_StartSendOutAnim

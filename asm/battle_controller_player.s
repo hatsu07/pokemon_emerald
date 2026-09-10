@@ -86,7 +86,7 @@ _08057102:
 	bx r0
 	.align 2, 0
 _0805710C: .4byte 0x02023D0C
-_08057110: .4byte 0x082FACB4
+_08057110: .4byte gBitTable
 	thumb_func_end PlayerBufferExecCompleted
 
 	thumb_func_start PlayerBufferRunCommand
@@ -118,10 +118,10 @@ PlayerBufferRunCommand: @ 0x08057114
 	b _08057160
 	.align 2, 0
 _08057148: .4byte 0x02023D0C
-_0805714C: .4byte 0x082FACB4
+_0805714C: .4byte gBitTable
 _08057150: .4byte 0x02023D08
 _08057154: .4byte 0x02022D08
-_08057158: .4byte 0x082ECE9C
+_08057158: .4byte sPlayerBufferCommands
 _0805715C:
 	bl PlayerBufferExecCompleted
 _08057160:
@@ -437,7 +437,7 @@ _080573D2:
 _080573D8: .4byte 0x02022C90
 _080573DC: .4byte 0x02023D08
 _080573E0: .4byte 0x02023EB4
-_080573E4: .4byte 0x082FACB4
+_080573E4: .4byte gBitTable
 _080573E8: .4byte 0x02022D08
 _080573EC:
 	movs r0, #8
@@ -773,9 +773,9 @@ _080576A0: .4byte 0x02023D08
 _080576A4: .4byte 0x02023D12
 _080576A8: .4byte 0x02024190
 _080576AC: .4byte 0x02024154
-_080576B0: .4byte 0x082ED220
+_080576B0: .4byte gBattleMoves
 _080576B4: .4byte 0x02023EB4
-_080576B8: .4byte 0x082FACB4
+_080576B8: .4byte gBitTable
 _080576BC: .4byte 0x03005AD4
 _080576C0:
 	movs r0, #0x90
@@ -931,9 +931,9 @@ _080577E0: .4byte 0x02023D08
 _080577E4: .4byte 0x02023D12
 _080577E8: .4byte 0x02024190
 _080577EC: .4byte 0x02024154
-_080577F0: .4byte 0x082ED220
+_080577F0: .4byte gBattleMoves
 _080577F4: .4byte 0x02023EB4
-_080577F8: .4byte 0x082FACB4
+_080577F8: .4byte gBitTable
 _080577FC: .4byte 0x03005AD4
 _08057800: .4byte 0x020205AC
 _08057804: .4byte 0x02023E88
@@ -1035,7 +1035,7 @@ _080578B6:
 	strb r1, [r0]
 	b _080578EE
 	.align 2, 0
-_080578C8: .4byte 0x082ED220
+_080578C8: .4byte gBattleMoves
 _080578CC: .4byte 0x03005AD4
 _080578D0: .4byte 0x02023D08
 _080578D4:
@@ -1164,7 +1164,7 @@ _080579B8:
 	b _080579E2
 	.align 2, 0
 _080579D8: .4byte 0x02023EB4
-_080579DC: .4byte 0x082FACB4
+_080579DC: .4byte gBitTable
 _080579E0:
 	movs r0, #1
 _080579E2:
@@ -2053,7 +2053,7 @@ _080580E8: .4byte 0x02023D08
 _080580EC: .4byte 0x03005AD4
 _080580F0: .4byte 0x02022D0C
 _080580F4: .4byte 0x02023F60
-_080580F8: .4byte 0x082FACB4
+_080580F8: .4byte gBitTable
 _080580FC: .4byte 0x02023D28
 _08058100: .4byte 0x02023D12
 _08058104: .4byte 0x02024190
@@ -2471,7 +2471,7 @@ _08058478:
 _0805847C: .4byte 0x020205AC
 _08058480: .4byte 0x02023E88
 _08058484: .4byte 0x02023D08
-_08058488: .4byte 0x08007141
+_08058488: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end PlayerCompleteOnBattlerSpriteCallbackDummy
 
 	thumb_func_start PlayerCompleteOnBankSpriteCallbackDummy2
@@ -2500,7 +2500,7 @@ _080584B0:
 _080584B4: .4byte 0x020205AC
 _080584B8: .4byte 0x02023E88
 _080584BC: .4byte 0x02023D08
-_080584C0: .4byte 0x08007141
+_080584C0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end PlayerCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start PlayerFreeTrainerSpriteAfterSlide
@@ -2551,7 +2551,7 @@ _08058518:
 _08058520: .4byte 0x020205AC
 _08058524: .4byte 0x02023E88
 _08058528: .4byte 0x02023D08
-_0805852C: .4byte 0x08007141
+_0805852C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08058530: .4byte 0x03005AF0
 	thumb_func_end PlayerFreeTrainerSpriteAfterSlide
 
@@ -2638,7 +2638,7 @@ _080585CC: .4byte 0x02022C90
 _080585D0: .4byte 0x020205AC
 _080585D4: .4byte 0x03005AD0
 _080585D8: .4byte 0x02023D08
-_080585DC: .4byte 0x08007141
+_080585DC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080585E0:
 	ldr r3, _08058728
 	ldr r6, _0805872C
@@ -2806,7 +2806,7 @@ _08058718:
 _08058728: .4byte 0x020205AC
 _0805872C: .4byte 0x03005AD0
 _08058730: .4byte 0x02023D08
-_08058734: .4byte 0x08007141
+_08058734: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08058738: .4byte 0x02024174
 _0805873C: .4byte 0x000027F9
 _08058740: .4byte 0x02023D12
@@ -3104,7 +3104,7 @@ _080589A4: .4byte 0x02023D08
 _080589A8: .4byte 0x02022C90
 _080589AC: .4byte 0x020205AC
 _080589B0: .4byte 0x03005ADC
-_080589B4: .4byte 0x08007141
+_080589B4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080589B8: .4byte 0x02023E88
 _080589BC:
 	ldr r2, _08058AC8
@@ -3245,7 +3245,7 @@ _08058ABA:
 _08058AC8: .4byte 0x020205AC
 _08058ACC: .4byte 0x03005ADC
 _08058AD0: .4byte 0x02023D08
-_08058AD4: .4byte 0x08007141
+_08058AD4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08058AD8: .4byte 0x02023E88
 _08058ADC: .4byte 0x02022C90
 _08058AE0: .4byte 0x02024174
@@ -3352,7 +3352,7 @@ _08058BA4:
 _08058BAC: .4byte 0x020205AC
 _08058BB0: .4byte 0x03005AD0
 _08058BB4: .4byte 0x02023D08
-_08058BB8: .4byte 0x08007141
+_08058BB8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08058BBC: .4byte 0x02024174
 _08058BC0: .4byte 0x02023E88
 _08058BC4: .4byte 0x000027F9
@@ -3502,7 +3502,7 @@ _08058CF0: .4byte 0x02023D12
 _08058CF4: .4byte 0x02024190
 _08058CF8: .4byte 0x020205AC
 _08058CFC: .4byte 0x03005ADC
-_08058D00: .4byte 0x08007141
+_08058D00: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08058D04: .4byte 0x03005AD0
 _08058D08: .4byte 0x03005AC0
 _08058D0C: .4byte 0x08058AED
@@ -3729,8 +3729,8 @@ _08058EC2:
 _08058EC8: .4byte 0x03005B60
 _08058ECC: .4byte 0x02023D12
 _08058ED0: .4byte 0x02024190
-_08058ED4: .4byte 0x082F00B4
-_08058ED8: .4byte 0x082F0D54
+_08058ED4: .4byte gExperienceTables
+_08058ED8: .4byte gSpeciesInfo
 _08058EDC: .4byte 0x02023D08
 _08058EE0: .4byte 0x08059155
 _08058EE4:
@@ -3874,8 +3874,8 @@ PlayerTask_PrepareToGiveExpWithExpBar: @ 0x08058F40
 	.align 2, 0
 _08058FF8: .4byte 0x03005B60
 _08058FFC: .4byte 0x02024190
-_08059000: .4byte 0x082F00B4
-_08059004: .4byte 0x082F0D54
+_08059000: .4byte gExperienceTables
+_08059004: .4byte gSpeciesInfo
 _08059008: .4byte 0x03005AD0
 _0805900C: .4byte 0x08059011
 	thumb_func_end PlayerTask_PrepareToGiveExpWithExpBar
@@ -4001,8 +4001,8 @@ _08059040:
 	.align 2, 0
 _08059108: .4byte 0x03005AD0
 _0805910C: .4byte 0x02024190
-_08059110: .4byte 0x082F00B4
-_08059114: .4byte 0x082F0D54
+_08059110: .4byte gExperienceTables
+_08059114: .4byte gSpeciesInfo
 _08059118: .4byte 0x02023D08
 _0805911C: .4byte 0x08059155
 _08059120:
@@ -4877,7 +4877,7 @@ ActionSelectionCreateCursorAt: @ 0x080597E0
 _08059824: .4byte 0x02023D08
 _08059828: .4byte 0x02022D0C
 _0805982C: .4byte 0x02022AE0
-_08059830: .4byte 0x082ED220
+_08059830: .4byte gBattleMoves
 _08059834: .4byte 0x02024154
 _08059838: .4byte 0x082EBC88
 	thumb_func_end ActionSelectionCreateCursorAt
@@ -5131,7 +5131,7 @@ _080599FC:
 _08059A00: .4byte 0x02022C90
 _08059A04: .4byte 0x02022AC8
 _08059A08: .4byte 0x02022ACA
-_08059A0C: .4byte 0x085ABB62
+_08059A0C: .4byte gText_LinkStandby
 	thumb_func_end PrintLinkStandbyMsg
 
 	thumb_func_start PlayerHandleGetMonData
@@ -7716,7 +7716,7 @@ _0805AFDC: .4byte 0x02024640
 _0805AFE0: .4byte 0x02023E88
 _0805AFE4: .4byte 0x020205AC
 _0805AFE8: .4byte 0x02024188
-_0805AFEC: .4byte 0x08007141
+_0805AFEC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end PlayerStartSendOutAnim
 
 	thumb_func_start PlayerHandleReturnMonToBall
@@ -8000,7 +8000,7 @@ _0805B220: .4byte 0x02022C90
 _0805B224: .4byte 0x02023D08
 _0805B228: .4byte 0x0203886E
 _0805B22C: .4byte 0x00000C03
-_0805B230: .4byte 0x082D8D70
+_0805B230: .4byte gTrainerFrontPicCoords
 _0805B234:
 	ldr r1, _0805B250
 	lsls r0, r4, #2
@@ -8016,7 +8016,7 @@ _0805B234:
 	ldr r5, _0805B254
 	b _0805B272
 	.align 2, 0
-_0805B250: .4byte 0x082D95BC
+_0805B250: .4byte gTrainerBackPicCoords
 _0805B254: .4byte 0x02022C90
 _0805B258:
 	movs r0, #0x50
@@ -8167,14 +8167,14 @@ _0805B28C:
 	strb r1, [r0]
 	b _0805B446
 	.align 2, 0
-_0805B384: .4byte 0x082D95BC
+_0805B384: .4byte gTrainerBackPicCoords
 _0805B388: .4byte 0x0203886E
 _0805B38C: .4byte 0x00000C03
 _0805B390: .4byte 0x03005AF0
 _0805B394: .4byte 0x02023D08
 _0805B398: .4byte 0x02024640
 _0805B39C: .4byte 0x02023E88
-_0805B3A0: .4byte 0x082D91CC
+_0805B3A0: .4byte gTrainerFrontPicPaletteTable
 _0805B3A4: .4byte 0x020205AC
 _0805B3A8: .4byte 0x0000FFFE
 _0805B3AC: .4byte 0x0805D3C9
@@ -8456,7 +8456,7 @@ _0805B542:
 _0805B5EC: .4byte 0x03005AF0
 _0805B5F0: .4byte 0x02023D08
 _0805B5F4: .4byte 0x02024640
-_0805B5F8: .4byte 0x082D95BC
+_0805B5F8: .4byte gTrainerBackPicCoords
 _0805B5FC: .4byte 0x02023E88
 _0805B600: .4byte 0x020205AC
 _0805B604: .4byte 0x0000FFA0
@@ -8550,7 +8550,7 @@ _0805B6B8: .4byte 0x02023D08
 _0805B6BC: .4byte 0x020205AC
 _0805B6C0: .4byte 0x0000FFD8
 _0805B6C4: .4byte 0x080A67B5
-_0805B6C8: .4byte 0x08007141
+_0805B6C8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0805B6CC: .4byte 0x03005AC0
 _0805B6D0: .4byte 0x080584C5
 	thumb_func_end PlayerHandleTrainerSlideBack
@@ -10686,7 +10686,7 @@ _0805C7E8: .4byte 0x0000FFD8
 _0805C7EC: .4byte 0x080A67B5
 _0805C7F0: .4byte 0x0805C81D
 _0805C7F4: .4byte 0x0000D6F8
-_0805C7F8: .4byte 0x082D961C
+_0805C7F8: .4byte gTrainerBackPicPaletteTable
 _0805C7FC: .4byte 0x03005AF0
 _0805C800: .4byte 0x0805C885
 _0805C804: .4byte 0x03005B60

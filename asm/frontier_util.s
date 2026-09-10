@@ -670,7 +670,7 @@ _081A1B78: .4byte 0x0203A840
 _081A1B7C: .4byte 0x0000270F
 _081A1B80: .4byte 0x02021C40
 _081A1B84: .4byte 0x02021C7C
-_081A1B88: .4byte 0x085DD41D
+_081A1B88: .4byte gText_WinStreak
 	thumb_func_end TowerPrintStreak
 
 	thumb_func_start TowerPrintRecordStreak
@@ -806,7 +806,7 @@ _081A1C62:
 	bl TowerPrintStreak
 	b _081A1C8C
 	.align 2, 0
-_081A1C7C: .4byte 0x085DD425
+_081A1C7C: .4byte gText_Current
 _081A1C80:
 	ldr r0, _081A1C98
 	adds r1, r6, #0
@@ -820,7 +820,7 @@ _081A1C8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1C98: .4byte 0x085DD42F
+_081A1C98: .4byte gText_Prev
 	thumb_func_end TowerPrintPrevOrCurrentStreak
 
 	thumb_func_start ShowTowerResultsWindow
@@ -958,7 +958,7 @@ _081A1D56:
 _081A1DC4: .4byte 0x02021C7C
 _081A1DC8: .4byte gText_FrontierTowerMultiLinkResultsTitle
 _081A1DCC: .4byte 0x0203A840
-_081A1DD0: .4byte 0x085DD40E
+_081A1DD0: .4byte gText_Lv502
 _081A1DD4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowTowerResultsWindow
@@ -1116,8 +1116,8 @@ _081A1EE8:
 	bl PrintTwoStrings
 	b _081A1F1A
 	.align 2, 0
-_081A1F04: .4byte 0x085DD425
-_081A1F08: .4byte 0x085DD447
+_081A1F04: .4byte gText_Current
+_081A1F08: .4byte gText_ClearStreak
 _081A1F0C:
 	ldr r0, _081A1F28
 	ldr r1, _081A1F2C
@@ -1133,8 +1133,8 @@ _081A1F1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1F28: .4byte 0x085DD42F
-_081A1F2C: .4byte 0x085DD447
+_081A1F28: .4byte gText_Prev
+_081A1F2C: .4byte gText_ClearStreak
 	thumb_func_end PyramidPrintPrevOrCurrentStreak
 
 	thumb_func_start ShowDomeResultsWindow
@@ -1303,15 +1303,15 @@ _081A1FC4:
 _081A2094: .4byte 0x02021C7C
 _081A2098: .4byte gText_FrontierDomeDoubleResultsTitle
 _081A209C: .4byte 0x0203A840
-_081A20A0: .4byte 0x085DD40E
+_081A20A0: .4byte gText_Lv502
 _081A20A4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A20A8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A20AC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 _081A20B0: .4byte 0x03005AF0
 _081A20B4: .4byte 0x00000D14
-_081A20B8: .4byte 0x085DD447
-_081A20BC: .4byte 0x085DD442
-_081A20C0: .4byte 0x085DD44D
+_081A20B8: .4byte gText_ClearStreak
+_081A20BC: .4byte gText_Total
+_081A20C0: .4byte gText_Championships
 _081A20C4: .4byte 0x00000D1C
 _081A20C8: .4byte 0x00000D16
 _081A20CC: .4byte 0x00000D1E
@@ -1386,7 +1386,7 @@ _081A2154: .4byte 0x0203A840
 _081A2158: .4byte 0x0000270F
 _081A215C: .4byte 0x02021C40
 _081A2160: .4byte 0x02021C7C
-_081A2164: .4byte 0x085DD41D
+_081A2164: .4byte gText_WinStreak
 	thumb_func_end PalacePrintStreak
 
 	thumb_func_start PalacePrintRecordStreak
@@ -1498,7 +1498,7 @@ _081A2216:
 	bl PalacePrintStreak
 	b _081A2240
 	.align 2, 0
-_081A2230: .4byte 0x085DD425
+_081A2230: .4byte gText_Current
 _081A2234:
 	ldr r0, _081A224C
 	adds r1, r6, #0
@@ -1512,7 +1512,7 @@ _081A2240:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A224C: .4byte 0x085DD42F
+_081A224C: .4byte gText_Prev
 	thumb_func_end ArenaPrintPrevOrCurrentStreak
 
 	thumb_func_start ShowPalaceResultsWindow
@@ -1629,7 +1629,7 @@ _081A22DA:
 _081A2348: .4byte 0x02021C7C
 _081A234C: .4byte gText_FrontierPalaceDoubleResultsTitle
 _081A2350: .4byte 0x0203A840
-_081A2354: .4byte 0x085DD40E
+_081A2354: .4byte gText_Lv502
 _081A2358: .4byte gText_FrontierOpenLevelResultsLabel
 _081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowPalaceResultsWindow
@@ -1766,8 +1766,8 @@ _081A244A:
 	bl PrintTwoStrings
 	b _081A247E
 	.align 2, 0
-_081A2468: .4byte 0x085DD425
-_081A246C: .4byte 0x085DD458
+_081A2468: .4byte gText_Current
+_081A246C: .4byte gText_RoomsCleared
 _081A2470:
 	ldr r0, _081A2488
 	ldr r1, _081A248C
@@ -1781,8 +1781,8 @@ _081A247E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2488: .4byte 0x085DD42F
-_081A248C: .4byte 0x085DD458
+_081A2488: .4byte gText_Prev
+_081A248C: .4byte gText_RoomsCleared
 	thumb_func_end PikePrintPrevOrCurrentStreak
 
 	thumb_func_start ShowPikeResultsWindow
@@ -1926,14 +1926,14 @@ _081A25BC: .4byte 0x0203A840
 _081A25C0: .4byte gFrontierUtilData_085DD2B8
 _081A25C4: .4byte 0x02021C7C
 _081A25C8: .4byte gText_FrontierPikeResultsTitle
-_081A25CC: .4byte 0x085DD40E
+_081A25CC: .4byte gText_Lv502
 _081A25D0: .4byte gText_FrontierOpenLevelResultsLabel
 _081A25D4: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A25D8: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
-_081A25DC: .4byte 0x085DD458
+_081A25DC: .4byte gText_RoomsCleared
 _081A25E0: .4byte 0x03005AF0
 _081A25E4: .4byte 0x00000E08
-_081A25E8: .4byte 0x085DD442
+_081A25E8: .4byte gText_Total
 _081A25EC: .4byte 0x085DD461
 _081A25F0: .4byte 0x00000E0C
 _081A25F4: .4byte 0x00000E0A
@@ -2011,7 +2011,7 @@ _081A2684: .4byte 0x0203A840
 _081A2688: .4byte 0x0000270F
 _081A268C: .4byte 0x02021C40
 _081A2690: .4byte 0x02021C7C
-_081A2694: .4byte 0x085DD46A
+_081A2694: .4byte gText_KOsInARow
 	thumb_func_end ArenaPrintStreak
 
 	thumb_func_start ArenaPrintRecordStreak
@@ -2100,7 +2100,7 @@ _081A2720:
 	bl ArenaPrintStreak
 	b _081A274C
 	.align 2, 0
-_081A273C: .4byte 0x085DD425
+_081A273C: .4byte gText_Current
 _081A2740:
 	ldr r0, _081A2754
 	adds r1, r5, #0
@@ -2112,7 +2112,7 @@ _081A274C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2754: .4byte 0x085DD42F
+_081A2754: .4byte gText_Prev
 	thumb_func_end Pike_PrintPrevOrCurrentStreak
 
 	thumb_func_start ShowArenaResultsWindow
@@ -2213,7 +2213,7 @@ _081A282C: .4byte gFrontierUtilData_085DD2C0
 _081A2830: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A2834: .4byte 0x02021C7C
 _081A2838: .4byte gText_FrontierArenaResultsTitle
-_081A283C: .4byte 0x085DD40E
+_081A283C: .4byte gText_Lv502
 _081A2840: .4byte gText_FrontierOpenLevelResultsLabel
 	thumb_func_end ShowArenaResultsWindow
 
@@ -2317,8 +2317,8 @@ _081A290C: .4byte 0x0203A840
 _081A2910: .4byte 0x0000270F
 _081A2914: .4byte 0x02021C40
 _081A2918: .4byte 0x02021C7C
-_081A291C: .4byte 0x085DD41D
-_081A2920: .4byte 0x085DD471
+_081A291C: .4byte gText_WinStreak
+_081A2920: .4byte gText_TimesVar1
 	thumb_func_end FactoryPrintStreak
 
 	thumb_func_start PyramidPrintRecordStreak
@@ -2480,7 +2480,7 @@ _081A2A30:
 	bl FactoryPrintStreak
 	b _081A2A64
 	.align 2, 0
-_081A2A50: .4byte 0x085DD425
+_081A2A50: .4byte gText_Current
 _081A2A54:
 	ldr r0, _081A2A74
 	mov r1, r8
@@ -2498,7 +2498,7 @@ _081A2A64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2A74: .4byte 0x085DD42F
+_081A2A74: .4byte gText_Prev
 	thumb_func_end PalacePrintPrevOrCurrentStreak
 
 	thumb_func_start ShowFactoryResultsWindow
@@ -2623,8 +2623,8 @@ _081A2B14:
 _081A2B80: .4byte 0x02021C7C
 _081A2B84: .4byte gText_FrontierFactoryDoubleResultsTitle
 _081A2B88: .4byte 0x0203A840
-_081A2B8C: .4byte 0x085DD40E
-_081A2B90: .4byte 0x085DD438
+_081A2B8C: .4byte gText_Lv502
+_081A2B90: .4byte gText_RentalSwap
 _081A2B94: .4byte gText_FrontierOpenLevelResultsLabel
 _081A2B98: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowFactoryResultsWindow
@@ -2700,7 +2700,7 @@ _081A2C24: .4byte 0x0203A840
 _081A2C28: .4byte 0x0000270F
 _081A2C2C: .4byte 0x02021C40
 _081A2C30: .4byte 0x02021C7C
-_081A2C34: .4byte 0x085DD476
+_081A2C34: .4byte gText_FloorsCleared
 	thumb_func_end PyramidPrintStreak
 
 	thumb_func_start PyramidGetWinStreak
@@ -2791,7 +2791,7 @@ _081A2CC4:
 	bl PyramidPrintStreak
 	b _081A2CF0
 	.align 2, 0
-_081A2CE0: .4byte 0x085DD425
+_081A2CE0: .4byte gText_Current
 _081A2CE4:
 	ldr r0, _081A2CF8
 	adds r1, r5, #0
@@ -2803,7 +2803,7 @@ _081A2CF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2CF8: .4byte 0x085DD42F
+_081A2CF8: .4byte gText_Prev
 	thumb_func_end Pyramid_PrintPrevOrCurrentStreak
 
 	thumb_func_start ShowPyramidResultsWindow
@@ -2902,7 +2902,7 @@ _081A2DC8: .4byte 0x0203A840
 _081A2DCC: .4byte gFrontierUtilData_085DD2D0
 _081A2DD0: .4byte 0x02021C7C
 _081A2DD4: .4byte gText_FrontierPyramidResultsTitle
-_081A2DD8: .4byte 0x085DD40E
+_081A2DD8: .4byte gText_Lv502
 _081A2DDC: .4byte gText_FrontierOpenLevelResultsLabel
 _081A2DE0: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowPyramidResultsWindow
@@ -3080,16 +3080,16 @@ _081A2EF2:
 _081A2F54: .4byte 0x0203A840
 _081A2F58: .4byte gFrontierUtilData_085DD2D8
 _081A2F5C: .4byte 0x02021C7C
-_081A2F60: .4byte 0x085CCEA5
+_081A2F60: .4byte gText_LinkContestResults
 _081A2F64: .4byte gText_FrontierRankingFirstPlaceLabel
-_081A2F68: .4byte 0x085CCEBC
-_081A2F6C: .4byte 0x085CCEBF
-_081A2F70: .4byte 0x085CCEC2
-_081A2F74: .4byte 0x085CAC84
-_081A2F78: .4byte 0x085CAC8A
-_081A2F7C: .4byte 0x085CAC90
-_081A2F80: .4byte 0x085CAC95
-_081A2F84: .4byte 0x085CAC9A
+_081A2F68: .4byte gText_2nd
+_081A2F6C: .4byte gText_3rd
+_081A2F70: .4byte gText_4th
+_081A2F74: .4byte gStdString_Cool
+_081A2F78: .4byte gStdString_Beauty
+_081A2F7C: .4byte gStdString_Cute
+_081A2F80: .4byte gStdString_Smart
+_081A2F84: .4byte gStdString_Tough
 _081A2F88: .4byte 0x03005AF0
 _081A2F8C: .4byte 0x00000624
 	thumb_func_end PrintHallRecords
@@ -4607,7 +4607,7 @@ _081A3B94:
 	.align 2, 0
 _081A3BBC: .4byte 0x02021C40
 _081A3BC0: .4byte gText_FrontierBannedSpeciesSeparatorSpace
-_081A3BC4: .4byte 0x082EA31C
+_081A3BC4: .4byte gSpeciesNames
 _081A3BC8:
 	cmp r4, #8
 	beq _081A3BE0
@@ -6286,7 +6286,7 @@ _081A48D6:
 	bx r1
 	.align 2, 0
 _081A48EC: .4byte 0x000040CF
-_081A48F0: .4byte 0x082E383C
+_081A48F0: .4byte gTrainers
 _081A48F4: .4byte gFrontierUtilData_085DD56A
 	thumb_func_end PrintHyphens
 
@@ -6324,7 +6324,7 @@ _081A4922:
 	bx r1
 	.align 2, 0
 _081A4938: .4byte 0x000040CF
-_081A493C: .4byte 0x082E383C
+_081A493C: .4byte gTrainers
 _081A4940: .4byte gFrontierUtilData_085DD56A
 	thumb_func_end FrontierUtil_GetFrontierBrainTrainerClass
 
@@ -6376,7 +6376,7 @@ _081A4980:
 	bx r0
 	.align 2, 0
 _081A499C: .4byte 0x000040CF
-_081A49A0: .4byte 0x082E383C
+_081A49A0: .4byte gTrainers
 _081A49A4: .4byte gFrontierUtilData_085DD56A
 	thumb_func_end CopyFrontierBrainTrainerName
 

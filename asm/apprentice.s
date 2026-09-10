@@ -928,7 +928,7 @@ _0819FF48:
 	.align 2, 0
 _0819FF80: .4byte 0x03005AF0
 _0819FF84: .4byte gApprentices
-_0819FF88: .4byte 0x082F9D04
+_0819FF88: .4byte gLevelUpLearnsets
 _0819FF8C: .4byte 0x0000FFFF
 _0819FF90: .4byte 0x000001FF
 _0819FF94: .4byte 0x00000121
@@ -1180,7 +1180,7 @@ _081A0148:
 	bx r0
 	.align 2, 0
 _081A0150: .4byte 0x03005AF0
-_081A0154: .4byte 0x082F9D04
+_081A0154: .4byte gLevelUpLearnsets
 _081A0158: .4byte 0x0000FFFF
 _081A015C: .4byte 0x000001FF
 	thumb_func_end GetLatestLearnedMoves
@@ -1551,8 +1551,8 @@ _081A03EC: @ jump table
 	str r0, [sp, #0x10]
 	b _081A0556
 	.align 2, 0
-_081A041C: .4byte 0x085CAB0D
-_081A0420: .4byte 0x085CAB13
+_081A041C: .4byte sScriptMenuText_Lv50
+_081A0420: .4byte sScriptMenuText_OpenLevel
 .LCreateMenuWithAnswers_Case1:
 	movs r7, #3
 	movs r0, #0x12
@@ -1612,7 +1612,7 @@ _081A0448:
 	bls _081A0448
 	b _081A0556
 	.align 2, 0
-_081A0494: .4byte 0x082EA31C
+_081A0494: .4byte gSpeciesNames
 _081A0498: .4byte 0x03005AF0
 _081A049C: .4byte gApprenticeData_085DC228
 .LCreateMenuWithAnswers_Case2:
@@ -1650,7 +1650,7 @@ _081A04BC:
 	.align 2, 0
 _081A04DC: .4byte 0x03005AF0
 _081A04E0: .4byte 0x03006030
-_081A04E4: .4byte 0x082EA31C
+_081A04E4: .4byte gSpeciesNames
 .LCreateMenuWithAnswers_Case3:
 	movs r0, #0x11
 	mov sl, r0
@@ -1684,8 +1684,8 @@ _081A0510: .4byte 0x082EACC4
 	str r0, [sp, #0x10]
 	b _081A0556
 	.align 2, 0
-_081A0528: .4byte 0x085CC47F
-_081A052C: .4byte 0x085CC486
+_081A0528: .4byte gText_Give
+_081A052C: .4byte gText_NoNeed
 .LCreateMenuWithAnswers_Case6:
 	movs r0, #0x14
 	mov sl, r0
@@ -1698,8 +1698,8 @@ _081A052C: .4byte 0x085CC486
 	str r0, [sp, #0x10]
 	b _081A0556
 	.align 2, 0
-_081A0544: .4byte 0x085CAAD8
-_081A0548: .4byte 0x085CAADB
+_081A0544: .4byte sScriptMenuText_Yes
+_081A0548: .4byte sScriptMenuText_No
 .LCreateMenuWithAnswers_Case5:
 	movs r0, #0
 	mov sl, r0
@@ -3045,7 +3045,7 @@ _081A0F2C: @ jump table
 	b _081A107C
 	.align 2, 0
 _081A0F68: .4byte 0x03006030
-_081A0F6C: .4byte 0x082EA31C
+_081A0F6C: .4byte gSpeciesNames
 .LApprenticeBufferString_Case1:
 	ldr r0, _081A0F84
 	ldr r0, [r0]
@@ -3058,7 +3058,7 @@ _081A0F6C: .4byte 0x082EA31C
 	b _081A107C
 	.align 2, 0
 _081A0F84: .4byte 0x03006030
-_081A0F88: .4byte 0x082EA31C
+_081A0F88: .4byte gSpeciesNames
 .LApprenticeBufferString_Case2:
 	ldr r0, _081A0FA0
 	ldr r0, [r0]
@@ -3071,7 +3071,7 @@ _081A0F88: .4byte 0x082EA31C
 	b _081A107C
 	.align 2, 0
 _081A0FA0: .4byte 0x03006030
-_081A0FA4: .4byte 0x082EA31C
+_081A0FA4: .4byte gSpeciesNames
 .LApprenticeBufferString_Case3:
 	ldr r0, _081A0FB8
 	ldr r0, [r0]
@@ -3164,12 +3164,12 @@ _081A1044: .4byte gApprentices
 	b _081A107C
 	.align 2, 0
 _081A105C: .4byte 0x03005AF0
-_081A1060: .4byte 0x085CAB0D
+_081A1060: .4byte sScriptMenuText_Lv50
 _081A1064:
 	ldr r1, _081A1068
 	b _081A107C
 	.align 2, 0
-_081A1068: .4byte 0x085CAB13
+_081A1068: .4byte sScriptMenuText_OpenLevel
 .LApprenticeBufferString_Case7:
 	ldr r0, _081A1084
 	ldr r0, [r0]
@@ -3244,7 +3244,7 @@ _081A10F2:
 	bx r0
 	.align 2, 0
 _081A10FC: .4byte gApprentices
-_081A1100: .4byte 0x082EA31C
+_081A1100: .4byte gSpeciesNames
 	thumb_func_end ApprenticeBufferString
 
 	thumb_func_start SetLeadApprenticeMon

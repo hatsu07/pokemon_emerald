@@ -1440,7 +1440,7 @@ _0801C156:
 	bx r0
 	.align 2, 0
 _0801C164: .4byte 0x02022928
-_0801C168: .4byte 0x08007141
+_0801C168: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0801C16C: .4byte 0x020205AC
 _0801C170: .4byte 0x082C422C
 _0801C174: .4byte 0x082C4234

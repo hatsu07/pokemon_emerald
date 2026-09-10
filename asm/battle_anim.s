@@ -126,7 +126,7 @@ _080A32FC: .4byte 0x020380D6
 _080A3300: .4byte 0x02023EAF
 _080A3304: .4byte 0x020380D7
 _080A3308: .4byte 0x02023EB0
-_080A330C: .4byte 0x082772F8
+_080A330C: .4byte gBattleAnims_Moves
 	thumb_func_end DoMoveAnim
 
 	thumb_func_start LaunchBattleAnimation
@@ -291,7 +291,7 @@ _080A345C: .4byte 0x02038090
 _080A3460: .4byte 0x0203809C
 _080A3464: .4byte 0x0000FFFF
 _080A3468: .4byte 0x020380AA
-_080A346C: .4byte 0x082772F0
+_080A346C: .4byte gMovesWithQuietBGM
 _080A3470:
 	adds r4, #1
 _080A3472:

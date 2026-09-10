@@ -2073,6 +2073,6 @@ CallLilycoveLadyFunction: @ 0x0818E608
 
 	bx r0
 	.align 2, 0
-_0818E620: .4byte 0x085D5B0C
+_0818E620: .4byte gBattleDomeFunctions
 _0818E624: .4byte 0x02037280
 	thumb_func_end CallLilycoveLadyFunction

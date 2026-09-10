@@ -642,7 +642,7 @@ _080A9118: .4byte 0x020243E8
 _080A911C: .4byte 0x02024640
 _080A9120: .4byte 0x02023E88
 _080A9124: .4byte 0x020205AC
-_080A9128: .4byte 0x08007141
+_080A9128: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A912C: .4byte 0x02024188
 _080A9130: .4byte 0x02024174
 _080A9134:
@@ -689,7 +689,7 @@ _080A9134:
 _080A9188: .4byte 0x02022C90
 _080A918C: .4byte 0x03005AF0
 _080A9190: .4byte 0x02024640
-_080A9194: .4byte 0x082D95BC
+_080A9194: .4byte gTrainerBackPicCoords
 _080A9198:
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -756,10 +756,10 @@ _080A91DC:
 	b _080A9338
 	.align 2, 0
 _080A921C: .4byte 0x02024640
-_080A9220: .4byte 0x082D95BC
+_080A9220: .4byte gTrainerBackPicCoords
 _080A9224: .4byte 0x02023E88
 _080A9228: .4byte 0x020205AC
-_080A922C: .4byte 0x08007141
+_080A922C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A9230:
 	ldr r1, _080A9378
 	lsls r0, r7, #1
@@ -926,11 +926,11 @@ _080A937C: .4byte 0x02024190
 _080A9380: .4byte 0x02024640
 _080A9384: .4byte 0x02023E88
 _080A9388: .4byte 0x020205AC
-_080A938C: .4byte 0x08007141
+_080A938C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A9390: .4byte 0x02024188
 _080A9394: .4byte 0x02024174
 _080A9398: .4byte 0x00000181
-_080A939C: .4byte 0x082DD33C
+_080A939C: .4byte gMonFrontPicAnimTable
 _080A93A0: .4byte 0x00000604
 	thumb_func_end CreateBattlerSprite
 

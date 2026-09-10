@@ -635,7 +635,7 @@ GetMatchCallTrainerPic: @ 0x081CA6B0
 	ldrb r0, [r0, #3]
 	b _081CA710
 	.align 2, 0
-_081CA6D8: .4byte 0x082E383C
+_081CA6D8: .4byte gTrainers
 _081CA6DC:
 	ldrh r5, [r1, #0x1e]
 	adds r0, r5, #0
@@ -665,7 +665,7 @@ _081CA710:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CA718: .4byte 0x082E383C
+_081CA718: .4byte gTrainers
 	thumb_func_end GetMatchCallTrainerPic
 
 	thumb_func_start GetMatchCallMessageText
@@ -817,8 +817,8 @@ BufferMatchCallNameAndDesc: @ 0x081CA7F4
 	str r0, [sp, #4]
 	b _081CA83E
 	.align 2, 0
-_081CA82C: .4byte 0x082E383C
-_081CA830: .4byte 0x082E3564
+_081CA82C: .4byte gTrainers
+_081CA830: .4byte gTrainerClassNames
 _081CA834:
 	ldrh r0, [r4, #2]
 	add r2, sp, #4

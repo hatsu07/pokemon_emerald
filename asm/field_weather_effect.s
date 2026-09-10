@@ -2021,7 +2021,7 @@ _080ACC6C:
 	subs r0, r0, r1
 	b _080ACC98
 	.align 2, 0
-_080ACC80: .4byte 0x082FA8CC
+_080ACC80: .4byte gSineTable
 _080ACC84: .4byte 0x02021B38
 _080ACC88: .4byte 0x000001FF
 _080ACC8C: .4byte 0xFFFFFF00
@@ -4471,7 +4471,7 @@ UpdateSandstormMovement: @ 0x080ADF20
 	.align 2, 0
 _080ADF84: .4byte gWeatherPtr
 _080ADF88: .4byte 0x00000704
-_080ADF8C: .4byte 0x082FA8CC
+_080ADF8C: .4byte gSineTable
 _080ADF90: .4byte 0x00000712
 _080ADF94: .4byte 0x02021B38
 _080ADF98: .4byte 0x0000070E
@@ -4903,7 +4903,7 @@ _080AE2E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE2E8: .4byte 0x082FA8CC
+_080AE2E8: .4byte gSineTable
 	thumb_func_end UpdateSandstormSwirlSprite
 
 	thumb_func_start Shade_InitVars

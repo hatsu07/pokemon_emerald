@@ -1630,7 +1630,7 @@ _08162B2A:
 	b _08162C22
 	.align 2, 0
 _08162B30: .4byte 0x00000C03
-_08162B34: .4byte 0x082E383C
+_08162B34: .4byte gTrainers
 _08162B38: .4byte 0x00006481
 _08162B3C:
 	ldr r0, _08162B58
@@ -3912,8 +3912,8 @@ _08163D98: .4byte 0x02022C90
 _08163D9C: .4byte 0x00408049
 _08163DA0: .4byte 0x00000C03
 _08163DA4: .4byte 0x0203889C
-_08163DA8: .4byte 0x0820DA82
-_08163DAC: .4byte 0x0820DA91
+_08163DA8: .4byte MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload
+_08163DAC: .4byte MossdeepCity_SpaceCenter_2F_EventScript_MaxieTrainerBattleTail
 _08163DB0: .4byte 0x0203886E
 _08163DB4: .4byte 0x081639B5
 	thumb_func_end DoSpecialTrainerBattle
@@ -5083,7 +5083,7 @@ _08164704: .4byte 0x02021C68
 _08164708: .4byte 0x02021C40
 _0816470C: .4byte 0x082EACC4
 _08164710: .4byte 0x02021C54
-_08164714: .4byte 0x082EA31C
+_08164714: .4byte gSpeciesNames
 	thumb_func_end GetPotentialPartnerMoveAndSpecies
 
 	thumb_func_start ShowPartnerCandidateMessage
@@ -8296,8 +8296,8 @@ _08165FF4:
 	.align 2, 0
 _08165FFC: .4byte 0x02022C90
 _08166000: .4byte 0x02000002
-_08166004: .4byte 0x082F0D54
-_08166008: .4byte 0x082F00B4
+_08166004: .4byte gSpeciesInfo
+_08166008: .4byte gExperienceTables
 _0816600C: .4byte 0x020243E8
 	thumb_func_end TrySetLinkBattleTowerEnemyPartyLevel
 

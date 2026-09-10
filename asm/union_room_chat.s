@@ -2450,7 +2450,7 @@ _0801EE96:
 	b _0801EEAA
 	.align 2, 0
 _0801EEA0: .4byte 0x02022938
-_0801EEA4: .4byte 0x085CC672
+_0801EEA4: .4byte gText_F700LeftChat
 _0801EEA8:
 	movs r0, #0
 _0801EEAA:
@@ -2739,17 +2739,17 @@ _0801F088: .4byte gEasyChatWord_Trade_Copy_Rom_5CC774
 _0801F08C: .4byte 0x00003CC7
 _0801F090: .4byte gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779
 _0801F094: .4byte 0x00003CDC
-_0801F098: .4byte 0x085CC77E
+_0801F098: .4byte gText_Lets
 _0801F09C: .4byte 0x00003CF1
-_0801F0A0: .4byte 0x085CC783
+_0801F0A0: .4byte gText_Ok
 _0801F0A4: .4byte 0x00003D06
-_0801F0A8: .4byte 0x085CC787
+_0801F0A8: .4byte gText_Sorry
 _0801F0AC: .4byte 0x00003D1B
-_0801F0B0: .4byte 0x085CC78C
+_0801F0B0: .4byte gText_YaySmileEmoji
 _0801F0B4: .4byte 0x00003D30
 _0801F0B8: .4byte gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792
 _0801F0BC: .4byte 0x00003D45
-_0801F0C0: .4byte 0x085CC798
+_0801F0C0: .4byte gText_ByeBye
 	thumb_func_end copy_strings_to_sav1
 
 	thumb_func_start Task_ReceiveChatMessage
@@ -4370,8 +4370,8 @@ _0801FCCC: .4byte 0xFF00FFFF
 _0801FCD0: .4byte 0x00FFFFFF
 _0801FCD4: .4byte 0x0000FFFF
 _0801FCD8: .4byte 0x0202293C
-_0801FCDC: .4byte 0x085CAAD8
-_0801FCE0: .4byte 0x085CAADB
+_0801FCDC: .4byte sScriptMenuText_Yes
+_0801FCE0: .4byte sScriptMenuText_No
 	thumb_func_end AddYesNoMenuAt
 
 	thumb_func_start HideYesNoMenuWindow

@@ -1414,7 +1414,7 @@ CalcZoomScrollParams: @ 0x081236D0
 	bx r0
 	.align 2, 0
 _08123790: .4byte 0x02039E10
-_08123794: .4byte 0x082FA8CC
+_08123794: .4byte gSineTable
 	thumb_func_end CalcZoomScrollParams
 
 	thumb_func_start RegionMap_SetBG2XAndBG2Y
@@ -2958,7 +2958,7 @@ _081242F4: .4byte 0xFFFF0000
 _081242F8: .4byte sRegionMapPlayerIconOam
 _081242FC: .4byte sRegionMapPlayerIconAnimTable
 _08124300: .4byte gDummySpriteAffineAnimTable
-_08124304: .4byte 0x08007141
+_08124304: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08124308: .4byte 0x02036FB8
 _0812430C: .4byte 0x02039E10
 _08124310:
@@ -3068,7 +3068,7 @@ _081243DA:
 	bx r0
 	.align 2, 0
 _081243E0: .4byte 0x02039E10
-_081243E4: .4byte 0x08007141
+_081243E4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end HideRegionMapPlayerIcon
 
 	thumb_func_start UnhideRegionMapPlayerIcon
@@ -3373,13 +3373,13 @@ GetMapNameGeneric: @ 0x081245E8
 	bl StringCopy
 	b _08124616
 	.align 2, 0
-_08124600: .4byte 0x085CBEBA
+_08124600: .4byte gText_Ferry
 _08124604:
 	ldr r1, _0812460C
 	bl StringCopy
 	b _08124616
 	.align 2, 0
-_0812460C: .4byte 0x085CBEC1
+_0812460C: .4byte gEasyChatWord_SecretBase_Copy_Contests
 _08124610:
 	movs r2, #0
 	bl GetMapName
@@ -3405,7 +3405,7 @@ _08124632:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08124638: .4byte 0x085CBEC7
+_08124638: .4byte gText_Hideout
 	thumb_func_end GetMapNameHandleAquaHideout
 
 	thumb_func_start GetMapSecDimensions
@@ -3644,7 +3644,7 @@ _08124814: .4byte 0x0600F000
 	b _081248A8
 	.align 2, 0
 _08124850: .4byte sRegionMapFramePal
-_08124854: .4byte 0x085C9398
+_08124854: .4byte gText_FlyToWhere
 .LMCB2_FlyMap_Case8:
 	bl LoadFlyDestIcons
 	b _081248A8

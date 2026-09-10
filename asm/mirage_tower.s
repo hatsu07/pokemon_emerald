@@ -1476,7 +1476,7 @@ _081BEE64: .4byte 0x081BEEE5
 	.align 2, 0
 _081BEEB4: .4byte 0x020205AC
 _081BEEB8: .4byte 0x0203CBD8
-_081BEEBC: .4byte 0x08007141
+_081BEEBC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 .LDoFossilFallAndSink_Case7:
 	bl EnableBothScriptContexts
 _081BEEC4:

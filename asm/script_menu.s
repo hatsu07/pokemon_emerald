@@ -784,8 +784,8 @@ CreatePCMenu: @ 0x080E1880
 	lsrs r4, r0, #0x18
 	b _080E18C6
 	.align 2, 0
-_080E18BC: .4byte 0x085CACFE
-_080E18C0: .4byte 0x085CACEC
+_080E18BC: .4byte gText_PlayersPC
+_080E18C0: .4byte gText_SomeonesPC
 _080E18C4:
 	movs r4, #8
 _080E18C6:
@@ -832,8 +832,8 @@ _080E18C6:
 	b _080E1966
 	.align 2, 0
 _080E1924: .4byte 0x00000864
-_080E1928: .4byte 0x085CAD06
-_080E192C: .4byte 0x085CAD0D
+_080E1928: .4byte gEasyChatWord_HallOfFame_Copy_Menus
+_080E192C: .4byte gText_LogOff
 _080E1930:
 	movs r0, #3
 	mov r8, r0
@@ -879,9 +879,9 @@ _080E1966:
 	bl AddTextPrinterParameterized
 	b _080E19B2
 	.align 2, 0
-_080E1990: .4byte 0x085CAD0D
+_080E1990: .4byte gText_LogOff
 _080E1994: .4byte 0x000008AB
-_080E1998: .4byte 0x085CACF5
+_080E1998: .4byte gText_LanettesPC
 _080E199C:
 	ldr r2, _080E1A00
 	movs r0, #2
@@ -929,9 +929,9 @@ _080E19B2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1A00: .4byte 0x085CACEC
+_080E1A00: .4byte gText_SomeonesPC
 _080E1A04: .4byte 0x02021C7C
-_080E1A08: .4byte 0x085CACFE
+_080E1A08: .4byte gText_PlayersPC
 	thumb_func_end CreatePCMenu
 
 	thumb_func_start ScriptMenu_DisplayPCStartupPrompt
@@ -958,7 +958,7 @@ ScriptMenu_DisplayPCStartupPrompt: @ 0x080E1A0C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1A3C: .4byte 0x082436CD
+_080E1A3C: .4byte gText_WhichPCShouldBeAccessed
 	thumb_func_end ScriptMenu_DisplayPCStartupPrompt
 
 	thumb_func_start display_text_and_get_width_internal
@@ -1348,7 +1348,7 @@ _080E1D54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1D64: .4byte 0x08564620
+_080E1D64: .4byte sLilycoveSSTidalDestinations
 _080E1D68: .4byte 0x03001124
 	thumb_func_end CreateLilycoveSSTidalMultichoice
 
@@ -1511,7 +1511,7 @@ ScriptMenu_ShowPokemonPic: @ 0x080E1DF4
 _080E1E9C: .4byte 0x080E1D8D
 _080E1EA0: .4byte 0x03005B60
 _080E1EA4: .4byte 0x020205AC
-_080E1EA8: .4byte 0x08007141
+_080E1EA8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E1EAC:
 	movs r0, #0
 _080E1EAE:
@@ -1667,7 +1667,7 @@ _080E1FA4: @ jump table
 	ldr r4, _080E1FC8
 	b _080E2006
 	.align 2, 0
-_080E1FC8: .4byte 0x0856464C
+_080E1FC8: .4byte sWirelessOptionsNoBerryCrush
 .LDrawLinkServicesMultichoiceMenu_Case2:
 	movs r0, #0
 	movs r1, #0x11
@@ -1675,7 +1675,7 @@ _080E1FC8: .4byte 0x0856464C
 	ldr r4, _080E1FD8
 	b _080E2006
 	.align 2, 0
-_080E1FD8: .4byte 0x0856463C
+_080E1FD8: .4byte sCableClubOptions_WithRecordMix
 .LDrawLinkServicesMultichoiceMenu_Case4:
 	movs r0, #0
 	movs r1, #0x11
@@ -1683,7 +1683,7 @@ _080E1FD8: .4byte 0x0856463C
 	ldr r4, _080E1FE8
 	b _080E2006
 	.align 2, 0
-_080E1FE8: .4byte 0x0856465C
+_080E1FE8: .4byte sWirelessOptions_NoRecordMix
 .LDrawLinkServicesMultichoiceMenu_Case5:
 	movs r0, #0
 	movs r1, #0x11
@@ -1691,7 +1691,7 @@ _080E1FE8: .4byte 0x0856465C
 	ldr r4, _080E1FF8
 	b _080E2006
 	.align 2, 0
-_080E1FF8: .4byte 0x0856466C
+_080E1FF8: .4byte sWirelessOptions_AllServices
 .LDrawLinkServicesMultichoiceMenu_Case1:
 	movs r0, #0
 	movs r1, #0x11
@@ -1746,7 +1746,7 @@ _080E2064:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E206C: .4byte 0x08564680
+_080E206C: .4byte sCableClubOptions_NoRecordMix
 	thumb_func_end DrawLinkServicesMultichoiceMenu
 
 	thumb_func_start convert_pixel_width_to_tile_width
@@ -1918,14 +1918,14 @@ CreateStartMenu: @ 0x080E20A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E21D8: .4byte 0x085CADAE
-_080E21DC: .4byte 0x085CADB2
-_080E21E0: .4byte 0x085CADB7
-_080E21E4: .4byte 0x085CADBB
+_080E21D8: .4byte sScriptMenuText_MenuOptionPokedex
+_080E21DC: .4byte sScriptMenuText_MenuOptionPokemon
+_080E21E0: .4byte sScriptMenuText_MenuOptionBag
+_080E21E4: .4byte sScriptMenuText_MenuOptionPokenav
 _080E21E8: .4byte 0x03005AF0
-_080E21EC: .4byte 0x085CADC6
-_080E21F0: .4byte 0x085CADCB
-_080E21F4: .4byte 0x085CADD0
+_080E21EC: .4byte sScriptMenuText_MenuOptionSave
+_080E21F0: .4byte sScriptMenuText_MenuOptionOption
+_080E21F4: .4byte sScriptMenuText_MenuOptionExit
 	thumb_func_end CreateStartMenu
 
 	thumb_func_start InitMultichoiceNoWrap

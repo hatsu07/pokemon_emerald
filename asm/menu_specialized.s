@@ -199,7 +199,7 @@ _081D1440:
 	bx r1
 	.align 2, 0
 _081D14A8: .4byte 0x0203CC18
-_081D14AC: .4byte 0x085C93C8
+_081D14AC: .4byte gText_Exit
 _081D14B0: .4byte 0x03006050
 _081D14B4: .4byte 0x0203CC14
 _081D14B8: .4byte 0x03005AEC
@@ -1499,7 +1499,7 @@ _081D1E1C:
 	bx r0
 	.align 2, 0
 _081D1E38: .4byte gMenuSpecializedData_085F7B18
-_081D1E3C: .4byte 0x082FA8CC
+_081D1E3C: .4byte gSineTable
 	thumb_func_end ConditionGraph_CalcPositions
 
 	thumb_func_start InitMoveRelearnerWindows
@@ -1674,14 +1674,14 @@ MoveRelearnerPrintStaticWindowText: @ 0x081D1EE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D1FB8: .4byte 0x085F7C50
-_081D1FBC: .4byte 0x085F7C5F
-_081D1FC0: .4byte 0x085F7C68
-_081D1FC4: .4byte 0x085F7C64
-_081D1FC8: .4byte 0x085F7C6E
-_081D1FCC: .4byte 0x085F7C57
-_081D1FD0: .4byte 0x085F7C75
-_081D1FD4: .4byte 0x085F7C7A
+_081D1FB8: .4byte gText_BattleMoves_Copy_Battle
+_081D1FBC: .4byte gText_MoveInterfaceType
+_081D1FC0: .4byte gText_MoveRelearnerPower
+_081D1FC4: .4byte gText_MoveRelearnerPP
+_081D1FC8: .4byte gText_MoveRelearnerAccuracy
+_081D1FCC: .4byte gText_ContestMoves_Copy_Battle
+_081D1FD0: .4byte gText_MoveRelearnerAppeal
+_081D1FD4: .4byte gText_MoveRelearnerJam
 	thumb_func_end MoveRelearnerPrintStaticWindowText
 
 	thumb_func_start LoadMoveRelearnerMovesList
@@ -1823,7 +1823,7 @@ _081D20B8:
 	bl StringCopy
 	b _081D210C
 	.align 2, 0
-_081D20F4: .4byte 0x082ED220
+_081D20F4: .4byte gBattleMoves
 _081D20F8: .4byte 0x082EBC88
 _081D20FC: .4byte gText_ThreeDashes
 _081D2100:
@@ -1870,7 +1870,7 @@ _081D210C:
 	bl StringCopy
 	b _081D2170
 	.align 2, 0
-_081D215C: .4byte 0x082ED220
+_081D215C: .4byte gBattleMoves
 _081D2160: .4byte gText_ThreeDashes
 _081D2164:
 	ldrb r1, [r6, #3]
@@ -2180,7 +2180,7 @@ _081D23C4:
 	movs r2, #0
 	b _081D23D8
 	.align 2, 0
-_081D23CC: .4byte 0x082EA31C
+_081D23CC: .4byte gSpeciesNames
 _081D23D0:
 	adds r3, #1
 	adds r0, r2, #1
@@ -2657,7 +2657,7 @@ _081D274A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2758: .4byte 0x082DDA1C
+_081D2758: .4byte gMonFrontPicTable
 	thumb_func_end GetConditionMenuMonGfx
 
 	thumb_func_start MoveConditionMonOnscreen
@@ -3330,7 +3330,7 @@ _081D2C0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2C14: .4byte 0x08007141
+_081D2C14: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_ConditionSparkle
 
 	thumb_func_start ShowAllConditionSparkles

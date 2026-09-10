@@ -792,7 +792,7 @@ CreateRibbonsSummaryLoopedTask: @ 0x081D0060
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0088: .4byte 0x085F721C
+_081D0088: .4byte sRibbonsSummaryMenuLoopTaskFuncs
 _081D008C: .4byte 0x081D0109
 	thumb_func_end CreateRibbonsSummaryLoopedTask
 
@@ -1412,7 +1412,7 @@ PrintCurrentMonRibbonCount: @ 0x081D0534
 _081D059C: .4byte sRibbonSummaryTextColors
 _081D05A0: .4byte 0x02021C40
 _081D05A4: .4byte 0x02021C7C
-_081D05A8: .4byte 0x085CB821
+_081D05A8: .4byte gText_RibbonsF700
 	thumb_func_end PrintCurrentMonRibbonCount
 
 	thumb_func_start PrintRibbonNameAndDescription
@@ -1886,7 +1886,7 @@ IsMonSpriteAnimating: @ 0x081D0950
 	bx lr
 	.align 2, 0
 _081D096C: .4byte 0x020205AC
-_081D0970: .4byte 0x08007141
+_081D0970: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end IsMonSpriteAnimating
 
 	thumb_func_start StartMonSpriteSlide
@@ -1960,7 +1960,7 @@ _081D09EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D09F0: .4byte 0x08007141
+_081D09F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonSpriteSlide
 
 	thumb_func_start DrawAllRibbonsSmall
@@ -2268,7 +2268,7 @@ IsRibbonAnimating: @ 0x081D0C40
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_081D0C50: .4byte 0x08007141
+_081D0C50: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end IsRibbonAnimating
 
 	thumb_func_start SpriteCB_WaitForRibbonAnimation
@@ -2302,6 +2302,6 @@ _081D0C86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0C8C: .4byte 0x08007141
+_081D0C8C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_WaitForRibbonAnimation
 

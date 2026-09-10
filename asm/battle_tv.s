@@ -2911,7 +2911,7 @@ _0817E1BC:
 	bx r0
 	.align 2, 0
 _0817E1CC: .4byte 0x02023D12
-_0817E1D0: .4byte 0x082ED220
+_0817E1D0: .4byte gBattleMoves
 _0817E1D4: .4byte 0x00000111
 	thumb_func_end BattleTv_SetDataBasedOnMove
 
@@ -4783,7 +4783,7 @@ _0817F040: .4byte 0x02023D28
 _0817F044: .4byte 0x02023EB0
 _0817F048: .4byte 0x02023E8E
 _0817F04C: .4byte 0x00000137
-_0817F050: .4byte 0x082ED220
+_0817F050: .4byte gBattleMoves
 _0817F054: .4byte 0x02024154
 _0817F058: .4byte gBattleTvMovesExcludedFromDamageCalculation
 _0817F05C: .4byte 0x0000FFFF
@@ -4873,7 +4873,7 @@ _0817F0FE:
 	str r0, [r6]
 	b _0817F14C
 	.align 2, 0
-_0817F110: .4byte 0x082ED220
+_0817F110: .4byte gBattleMoves
 _0817F114: .4byte gBattleTvMovesExcludedFromDamageCalculation
 _0817F118: .4byte 0x0000FFFF
 _0817F11C:

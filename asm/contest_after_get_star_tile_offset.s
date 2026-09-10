@@ -1343,7 +1343,7 @@ ContestPrintLinkStandby: @ 0x080DB6CC
 	.align 2, 0
 _080DB6E8: .4byte 0x02022ACA
 _080DB6EC: .4byte 0x02022AD2
-_080DB6F0: .4byte 0x0824C140
+_080DB6F0: .4byte gContestPaintingJpTextData
 	thumb_func_end ContestPrintLinkStandby
 
 	thumb_func_start FillContestantWindowBgs
@@ -1974,7 +1974,7 @@ SpriteCB_UpdateHeartSlider: @ 0x080DBB6C
 	b _080DBBAA
 	.align 2, 0
 _080DBB9C: .4byte 0x02039BD4
-_080DBBA0: .4byte 0x08007141
+_080DBBA0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DBBA4:
 	ldrh r0, [r3, #0x32]
 	adds r0, r2, r0
@@ -3036,7 +3036,7 @@ BlinkContestantBox: @ 0x080DC34C
 _080DC3C4: .4byte 0x02039BD4
 _080DC3C8: .4byte 0x020205AC
 _080DC3CC: .4byte 0x080DC3E9
-_080DC3D0: .4byte 0x08007141
+_080DC3D0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DC3D4:
 	movs r0, #2
 	bl PlaySE
@@ -4158,7 +4158,7 @@ _080DCC2C: .4byte 0x02039BD4
 _080DCC30: .4byte 0x082EACC4
 _080DCC34: .4byte gContestMoves
 _080DCC38: .4byte 0x02021C68
-_080DCC3C: .4byte 0x0824C0D2
+_080DCC3C: .4byte gText_Contest_AppealMood_MojiMoji
 _080DCC40:
 	lsrs r0, r1, #0x1d
 	cmp r0, #1
@@ -4169,7 +4169,7 @@ _080DCC40:
 	b _080DCC90
 	.align 2, 0
 _080DCC50: .4byte 0x02021C68
-_080DCC54: .4byte 0x0824C0D7
+_080DCC54: .4byte gText_Contest_AppealMood_DokiDoki
 _080DCC58:
 	lsrs r0, r1, #0x1d
 	cmp r0, #2
@@ -4180,7 +4180,7 @@ _080DCC58:
 	b _080DCC90
 	.align 2, 0
 _080DCC68: .4byte 0x02021C68
-_080DCC6C: .4byte 0x0824C0DC
+_080DCC6C: .4byte gText_Contest_AppealMood_DereDere
 _080DCC70:
 	lsrs r0, r1, #0x1d
 	cmp r0, #3
@@ -4191,7 +4191,7 @@ _080DCC70:
 	b _080DCC90
 	.align 2, 0
 _080DCC80: .4byte 0x02021C68
-_080DCC84: .4byte 0x0824C0E1
+_080DCC84: .4byte gText_Contest_AppealMood_OroOro
 _080DCC88:
 	ldr r0, _080DCCB4
 	ldr r1, _080DCCB8
@@ -4213,7 +4213,7 @@ _080DCC90:
 	bx r0
 	.align 2, 0
 _080DCCB4: .4byte 0x02021C68
-_080DCCB8: .4byte 0x0824C0E6
+_080DCCB8: .4byte gText_Contest_AppealMood_BikuBiku
 _080DCCBC: .4byte 0x02021C7C
 _080DCCC0: .4byte gContestTextPointerTable
 	thumb_func_end PrintAppealMoveResultText
@@ -4458,7 +4458,7 @@ _080DCE76:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DCE7C: .4byte 0x08007141
+_080DCE7C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DCE80: .4byte 0x02039BD4
 	thumb_func_end SpriteCB_JudgeSpeechBubble
 
@@ -6775,7 +6775,7 @@ _080DE074:
 	movs r0, #0
 	b _080DE104
 	.align 2, 0
-_080DE07C: .4byte 0x082F0D54
+_080DE07C: .4byte gSpeciesInfo
 _080DE080: .4byte 0x020380D2
 _080DE084:
 	ldr r6, _080DE0BC
@@ -6933,7 +6933,7 @@ CreateInvisibleBattleTargetSprite: @ 0x080DE184
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DE1B0: .4byte 0x08007141
+_080DE1B0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DE1B4: .4byte 0x02023E88
 _080DE1B8: .4byte 0x02023EB0
 _080DE1BC: .4byte 0x020205AC
@@ -6996,7 +6996,7 @@ SelectContestMoveBankTarget: @ 0x080DE20C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080DE22C: .4byte 0x082ED220
+_080DE22C: .4byte gBattleMoves
 _080DE230: .4byte 0x080DE234
 _080DE234: @ jump table
 	.4byte .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32 @ case 0

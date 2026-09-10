@@ -209,7 +209,7 @@ _08170414: .4byte 0x00003F3D
 _08170418: .4byte 0x00003F42
 _0817041C: .4byte 0x03005AD0
 _08170420: .4byte 0x020205AC
-_08170424: .4byte 0x08007141
+_08170424: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08170428: .4byte UnusedLevelupAnimationTilemap
 _0817042C: .4byte UnusedLevelupAnimationGfx
 _08170430: .4byte gCureBubblesPal
@@ -1287,7 +1287,7 @@ AnimTask_ThrowBall: @ 0x08170BE8
 	bx r0
 	.align 2, 0
 _08170CB0: .4byte 0x02023EAC
-_08170CB4: .4byte 0x082FCF94
+_08170CB4: .4byte gBallSpriteTemplates
 _08170CB8: .4byte 0x020205AC
 _08170CBC: .4byte 0x020380D7
 _08170CC0: .4byte 0x08170EE9
@@ -1439,10 +1439,10 @@ _08170D38:
 	bx r0
 	.align 2, 0
 _08170DF0: .4byte 0x02023EAC
-_08170DF4: .4byte 0x082FCF94
+_08170DF4: .4byte gBallSpriteTemplates
 _08170DF8: .4byte 0x020205AC
 _08170DFC: .4byte 0x020380D7
-_08170E00: .4byte 0x08007141
+_08170E00: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08170E04: .4byte 0x02023E88
 _08170E08: .4byte 0x08039AC9
 _08170E0C: .4byte 0x03005B60

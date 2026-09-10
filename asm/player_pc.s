@@ -355,7 +355,7 @@ PlayerPC_Mailbox: @ 0x0816AEC0
 	b _0816AF42
 	.align 2, 0
 _0816AEE4: .4byte 0x0203B984
-_0816AEE8: .4byte 0x085CA976
+_0816AEE8: .4byte gText_NoMailHere
 _0816AEEC: .4byte 0x0816AE79
 _0816AEF0:
 	strh r1, [r5]
@@ -397,7 +397,7 @@ _0816AF42:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816AF48: .4byte 0x085CA976
+_0816AF48: .4byte gText_NoMailHere
 _0816AF4C: .4byte 0x0816AE79
 	thumb_func_end PlayerPC_Mailbox
 
@@ -746,7 +746,7 @@ _0816B1F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B200: .4byte 0x085CA918
+_0816B200: .4byte gText_NoItems
 _0816B204: .4byte 0x0816AE95
 	thumb_func_end ItemStorage_Withdraw
 
@@ -784,7 +784,7 @@ _0816B244:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B24C: .4byte 0x085CA918
+_0816B24C: .4byte gText_NoItems
 _0816B250: .4byte 0x0816AE95
 	thumb_func_end ItemStorage_Toss
 
@@ -1071,7 +1071,7 @@ Mailbox_DrawMailboxMenu: @ 0x0816B41C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B47C: .4byte 0x085CA8B5
+_0816B47C: .4byte sText_Mailbox
 _0816B480: .4byte 0x0203B984
 _0816B484: .4byte 0x03005B60
 	thumb_func_end Mailbox_DrawMailboxMenu
@@ -1201,7 +1201,7 @@ _0816B58C: .4byte 0x03005AEC
 _0816B590: .4byte 0x0203B984
 _0816B594: .4byte 0x00002BF2
 _0816B598: .4byte 0x02021C7C
-_0816B59C: .4byte 0x085CA988
+_0816B59C: .4byte gText_WhatToDoWithVar1sMail
 _0816B5A0: .4byte 0x0816B5E9
 	thumb_func_end Mailbox_PrintWhatToDoWithPlayerMailText
 
@@ -1489,7 +1489,7 @@ Mailbox_MoveToBag: @ 0x0816B7D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B7E8: .4byte 0x085CA99A
+_0816B7E8: .4byte gText_MessageWillBeLost
 _0816B7EC: .4byte 0x0816B7F1
 	thumb_func_end Mailbox_MoveToBag
 
@@ -1584,7 +1584,7 @@ Mailbox_DoMailMoveToBag: @ 0x0816B858
 _0816B894: .4byte 0x03005AEC
 _0816B898: .4byte 0x0203B984
 _0816B89C: .4byte 0x00002BE0
-_0816B8A0: .4byte 0x085CA9B3
+_0816B8A0: .4byte gText_BagIsFull
 _0816B8A4: .4byte 0x0816BA15
 _0816B8A8:
 	ldr r1, _0816B8E4
@@ -1615,7 +1615,7 @@ _0816B8DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B8E4: .4byte 0x085CA9C2
+_0816B8E4: .4byte gText_MailToBagMessageErased
 _0816B8E8: .4byte 0x0816BA15
 	thumb_func_end Mailbox_DoMailMoveToBag
 
@@ -1766,7 +1766,7 @@ Mailbox_NoPokemonForMail: @ 0x0816B9F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816BA0C: .4byte 0x085C9472
+_0816BA0C: .4byte gText_NoPokemon
 _0816BA10: .4byte 0x0816BA15
 	thumb_func_end Mailbox_NoPokemonForMail
 
@@ -2014,7 +2014,7 @@ _0816BB98:
 _0816BBF0: .4byte 0x0203B984
 _0816BBF4: .4byte 0x0203B990
 _0816BBF8: .4byte 0x03005AEC
-_0816BBFC: .4byte 0x085C93C8
+_0816BBFC: .4byte gText_Exit
 _0816BC00: .4byte 0x03006050
 _0816BC04: .4byte gPlayerPcData_085C0C28
 	thumb_func_end ItemStorage_RefreshListMenu
@@ -2156,7 +2156,7 @@ _0816BD10: .4byte 0x02021C40
 _0816BD14: .4byte 0x03005AEC
 _0816BD18: .4byte 0x0000049A
 _0816BD1C: .4byte 0x02021C7C
-_0816BD20: .4byte 0x085C943C
+_0816BD20: .4byte gText_xVar1
 	thumb_func_end fish4_goto_x5_or_x6
 
 	thumb_func_start ItemStorage_PrintDescription
@@ -2516,7 +2516,7 @@ _0816BFA0:
 _0816BFD4: .4byte 0x03005B68
 _0816BFD8: .4byte 0x0203B990
 _0816BFDC: .4byte 0x00000663
-_0816BFE0: .4byte 0x085CA8C7
+_0816BFE0: .4byte sText_WithdrawItem
 _0816BFE4:
 	ldr r0, _0816C050
 	ldr r0, [r0]
@@ -2568,7 +2568,7 @@ _0816C002:
 	.align 2, 0
 _0816C050: .4byte 0x0203B990
 _0816C054: .4byte 0x00000663
-_0816C058: .4byte 0x085CA8D1
+_0816C058: .4byte sText_TossItem
 _0816C05C: .4byte 0x00000662
 _0816C060: .4byte 0x03006050
 _0816C064: .4byte 0x0203B984
@@ -2607,47 +2607,47 @@ _0816C090: @ jump table
 	ldr r0, _0816C0B8
 	b _0816C102
 	.align 2, 0
-_0816C0B8: .4byte 0x085C9423
+_0816C0B8: .4byte gText_GoBackPrevMenu
 .LItemStorage_GetItemPcResponse_Case7:
 	ldr r0, _0816C0C0
 	b _0816C102
 	.align 2, 0
-_0816C0C0: .4byte 0x085CA938
+_0816C0C0: .4byte sText_WithdrawHowManyItems
 .LItemStorage_GetItemPcResponse_Case6:
 	ldr r0, _0816C0C8
 	b _0816C102
 	.align 2, 0
-_0816C0C8: .4byte 0x085CA949
+_0816C0C8: .4byte sText_WithdrawXItems
 .LItemStorage_GetItemPcResponse_Case5:
 	ldr r0, _0816C0D0
 	b _0816C102
 	.align 2, 0
-_0816C0D0: .4byte 0x085C9523
+_0816C0D0: .4byte gText_TossHowManyVar1s
 .LItemStorage_GetItemPcResponse_Case4:
 	ldr r0, _0816C0D8
 	b _0816C102
 	.align 2, 0
-_0816C0D8: .4byte 0x085C9532
+_0816C0D8: .4byte gText_ThrewAwayVar2Var1s
 .LItemStorage_GetItemPcResponse_Case3:
 	ldr r0, _0816C0E0
 	b _0816C102
 	.align 2, 0
-_0816C0E0: .4byte 0x085CA925
+_0816C0E0: .4byte sText_NoRoomInBag
 .LItemStorage_GetItemPcResponse_Case2:
 	ldr r0, _0816C0E8
 	b _0816C102
 	.align 2, 0
-_0816C0E8: .4byte 0x085C9506
+_0816C0E8: .4byte sText_TooImportantToToss
 .LItemStorage_GetItemPcResponse_Case1:
 	ldr r0, _0816C0F0
 	b _0816C102
 	.align 2, 0
-_0816C0F0: .4byte 0x085C9540
+_0816C0F0: .4byte gText_ConfirmTossItems
 .LItemStorage_GetItemPcResponse_Case0:
 	ldr r0, _0816C0F8
 	b _0816C102
 	.align 2, 0
-_0816C0F8: .4byte 0x085C947F
+_0816C0F8: .4byte gText_MoveVar1Where
 _0816C0FC:
 	adds r0, r1, #0
 	bl ItemId_GetDescription
@@ -3161,7 +3161,7 @@ ItemStorage_PrintItemQuantity: @ 0x0816C4D4
 	.align 2, 0
 _0816C528: .4byte 0x02021C40
 _0816C52C: .4byte 0x02021C7C
-_0816C530: .4byte 0x085C943C
+_0816C530: .4byte gText_xVar1
 	thumb_func_end ItemStorage_PrintItemQuantity
 
 	thumb_func_start ItemStorage_DoItemAction

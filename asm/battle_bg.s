@@ -32,7 +32,7 @@ BattleInitBgsAndWindows: @ 0x080354B0
 	bl SetBgTilemapBuffer
 	b _08035502
 	.align 2, 0
-_080354EC: .4byte 0x082EB860
+_080354EC: .4byte gBattleBgTemplates
 _080354F0: .4byte 0x02022C90
 _080354F4: .4byte 0x02024118
 _080354F8: .4byte 0x02022D04
@@ -55,7 +55,7 @@ _08035502:
 	bx r0
 	.align 2, 0
 _08035520: .4byte 0x02024118
-_08035524: .4byte 0x082EB9F8
+_08035524: .4byte gBattleWindowTemplates
 	thumb_func_end BattleInitBgsAndWindows
 
 	thumb_func_start InitBattleBgsVideo
@@ -236,7 +236,7 @@ _080356A4:
 	ldr r0, _080356E8
 	b _080358A6
 	.align 2, 0
-_080356D0: .4byte 0x082E383C
+_080356D0: .4byte gTrainers
 _080356D4: .4byte 0x0203886A
 _080356D8: .4byte gBattleEnvironmentTiles_Building
 _080356DC: .4byte 0x06008000
@@ -312,7 +312,7 @@ _08035734: @ jump table
 	ldr r0, [r0]
 	b _080358A6
 	.align 2, 0
-_08035794: .4byte 0x082EBA00
+_08035794: .4byte sBattleEnvironmentTable
 _08035798: .4byte 0x02022C94
 _0803579C: .4byte 0x06008000
 _080357A0: .4byte 0x0600D000
@@ -1054,9 +1054,9 @@ _08035DA8: .4byte 0x020373B4
 _08035DAC: .4byte 0x0000021E
 _08035DB0: .4byte 0x020377B4
 _08035DB4: .4byte 0x00007FFF
-_08035DB8: .4byte 0x082EB828
+_08035DB8: .4byte sVsLetter_V_SpriteTemplate
 _08035DBC: .4byte 0x02024140
-_08035DC0: .4byte 0x082EB840
+_08035DC0: .4byte sVsLetter_S_SpriteTemplate
 _08035DC4: .4byte 0x020205AC
 _08035DC8:
 	movs r1, #0x12
@@ -1366,7 +1366,7 @@ _08036058: .4byte gBattleVSFrame_Tilemap
 _0803605C: .4byte 0x02022ACE
 _08036060: .4byte 0x0000FF5C
 _08036064: .4byte 0x02022AD2
-_08036068: .4byte 0x082EB858
+_08036068: .4byte sVsLettersSpriteSheet
 _0803606C:
 	ldr r0, _08036094
 	ands r0, r1
@@ -1486,7 +1486,7 @@ _0803615C:
 	ldr r0, _08036190
 	b _080361E2
 	.align 2, 0
-_08036180: .4byte 0x082E383C
+_08036180: .4byte gTrainers
 _08036184: .4byte 0x0203886A
 _08036188: .4byte gBattleEnvironmentAnimTiles_Building
 _0803618C: .4byte 0x06004000
@@ -1532,7 +1532,7 @@ _080361E2:
 	bl LZDecompressWram
 	b _0803620C
 	.align 2, 0
-_080361EC: .4byte 0x082EBA00
+_080361EC: .4byte sBattleEnvironmentTable
 _080361F0: .4byte 0x02022C94
 _080361F4: .4byte 0x06004000
 _080361F8: .4byte 0x0600E000
@@ -1641,7 +1641,7 @@ _080362BC:
 	ldr r0, _080362E4
 	b _08036376
 	.align 2, 0
-_080362DC: .4byte 0x082E383C
+_080362DC: .4byte gTrainers
 _080362E0: .4byte 0x0203886A
 _080362E4: .4byte gBattleEnvironmentTiles_Stadium
 _080362E8:
@@ -1678,7 +1678,7 @@ _08036328:
 	ldr r0, [r0]
 	b _08036376
 	.align 2, 0
-_0803633C: .4byte 0x082EBA00
+_0803633C: .4byte sBattleEnvironmentTable
 _08036340: .4byte 0x02022C94
 _08036344:
 	ldr r0, _08036348
@@ -1767,7 +1767,7 @@ _080363C4:
 	ldr r0, _080363EC
 	b _0803647E
 	.align 2, 0
-_080363E4: .4byte 0x082E383C
+_080363E4: .4byte gTrainers
 _080363E8: .4byte 0x0203886A
 _080363EC: .4byte gBattleEnvironmentTilemap_Stadium
 _080363F0:
@@ -1805,7 +1805,7 @@ _08036430:
 	ldr r0, [r0]
 	b _0803647E
 	.align 2, 0
-_08036444: .4byte 0x082EBA00
+_08036444: .4byte sBattleEnvironmentTable
 _08036448: .4byte 0x02022C94
 _0803644C:
 	ldr r0, _08036450
@@ -1892,7 +1892,7 @@ _080364CC:
 	ldr r0, _080364F0
 	b _08036596
 	.align 2, 0
-_080364E8: .4byte 0x082E383C
+_080364E8: .4byte gTrainers
 _080364EC: .4byte 0x0203886A
 _080364F0: .4byte gBattleEnvironmentPalette_BuildingLeader
 _080364F4:
@@ -1937,7 +1937,7 @@ _08036540:
 	ldr r0, [r0]
 	b _08036596
 	.align 2, 0
-_08036554: .4byte 0x082EBA00
+_08036554: .4byte sBattleEnvironmentTable
 _08036558: .4byte 0x02022C94
 _0803655C:
 	ldr r0, _08036560

@@ -1910,7 +1910,7 @@ _08196822:
 	.align 2, 0
 _0819684C: .4byte 0x0852D9F4
 _08196850: .4byte gRematchTable
-_08196854: .4byte 0x082EA31C
+_08196854: .4byte gSpeciesNames
 _08196858:
 	movs r0, #0xff
 	mov r5, r8
@@ -1966,7 +1966,7 @@ _081968B6:
 	b _081968CA
 	.align 2, 0
 _081968BC: .4byte gMatchCallTrainers
-_081968C0: .4byte 0x082E383C
+_081968C0: .4byte gTrainers
 _081968C4:
 	lsls r0, r0, #3
 	b _081968CA
@@ -1986,7 +1986,7 @@ _081968CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081968E4: .4byte 0x082EA31C
+_081968E4: .4byte gSpeciesNames
 	thumb_func_end PopulateSpeciesFromTrainerParty
 
 	thumb_func_start PopulateBattleFrontierFacilityName
@@ -2595,10 +2595,10 @@ _08196D50:
 	.align 2, 0
 _08196D60: .4byte 0x02021C40
 _08196D64: .4byte 0x02021C54
-_08196D68: .4byte 0x08262DF5
-_08196D6C: .4byte 0x08262E39
+_08196D68: .4byte gBirchDexRatingText_AreYouCurious
+_08196D6C: .4byte gBirchDexRatingText_SoYouveSeenAndCaught
 _08196D70: .4byte gMatchCallPokedexRatingTextTable
-_08196D74: .4byte 0x0826316A
+_08196D74: .4byte gBirchDexRatingText_OnANationwideBasis
 	thumb_func_end BufferPokedexRatingForMatchCall
 
 	thumb_func_start MatchCall_LoadWindowTilesAndPalette

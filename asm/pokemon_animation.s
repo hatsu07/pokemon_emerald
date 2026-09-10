@@ -182,7 +182,7 @@ _0817F3D4:
 	bx r0
 	.align 2, 0
 _0817F3E0: .4byte 0x03005B60
-_0817F3E4: .4byte 0x08007141
+_0817F3E4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0817F3E8: .4byte gMonAnimFunctions
 _0817F3EC: .4byte 0x03001274
 	thumb_func_end Task_HandleMonAnimation
@@ -12135,5 +12135,5 @@ _08184C48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08184C4C: .4byte 0x08007141
+_08184C4C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_SetDummyOnAnimEnd

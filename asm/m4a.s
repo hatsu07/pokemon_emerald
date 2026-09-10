@@ -2076,7 +2076,7 @@ _0828E684: .4byte 0x03006120
 _0828E688: .4byte 0x03007250
 _0828E68C: .4byte 0x0094C500
 _0828E690: .4byte 0x00000004
-_0828E694: .4byte 0x0863C27C
+_0828E694: .4byte gMPlayTable
 _0828E698: .4byte 0x03007590
 _0828E69C: .4byte 0x03007490
 _0828E6A0: .4byte gPokemonCrySongTemplate
@@ -2113,8 +2113,8 @@ m4aSongNumStart: @ 0x0828E6B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E6DC: .4byte 0x0863C27C
-_0828E6E0: .4byte 0x0863C2AC
+_0828E6DC: .4byte gMPlayTable
+_0828E6E0: .4byte gSongTable
 	thumb_func_end m4aSongNumStart
 
 	thumb_func_start m4aSongNumStartOrChange
@@ -2140,8 +2140,8 @@ m4aSongNumStartOrChange: @ 0x0828E6E4
 	bl MPlayStart
 	b _0828E72C
 	.align 2, 0
-_0828E710: .4byte 0x0863C27C
-_0828E714: .4byte 0x0863C2AC
+_0828E710: .4byte gMPlayTable
+_0828E714: .4byte gSongTable
 _0828E718:
 	ldr r2, [r1, #4]
 	ldrh r0, [r1, #4]
@@ -2181,8 +2181,8 @@ m4aSongNumStartOrContinue: @ 0x0828E730
 	bl MPlayStart
 	b _0828E780
 	.align 2, 0
-_0828E75C: .4byte 0x0863C27C
-_0828E760: .4byte 0x0863C2AC
+_0828E75C: .4byte gMPlayTable
+_0828E760: .4byte gSongTable
 _0828E764:
 	ldr r2, [r1, #4]
 	ldrh r0, [r1, #4]
@@ -2226,8 +2226,8 @@ _0828E7AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E7B0: .4byte 0x0863C27C
-_0828E7B4: .4byte 0x0863C2AC
+_0828E7B0: .4byte gMPlayTable
+_0828E7B4: .4byte gSongTable
 	thumb_func_end m4aSongNumStop
 
 	thumb_func_start m4aSongNumContinue
@@ -2254,8 +2254,8 @@ _0828E7DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E7E4: .4byte 0x0863C27C
-_0828E7E8: .4byte 0x0863C2AC
+_0828E7E4: .4byte gMPlayTable
+_0828E7E8: .4byte gSongTable
 	thumb_func_end m4aSongNumContinue
 
 	thumb_func_start m4aMPlayAllStop
@@ -2290,7 +2290,7 @@ _0828E80E:
 	bx r0
 	.align 2, 0
 _0828E824: .4byte 0x00000004
-_0828E828: .4byte 0x0863C27C
+_0828E828: .4byte gMPlayTable
 _0828E82C: .4byte 0x03007140
 	thumb_func_end m4aMPlayAllStop
 
@@ -2335,7 +2335,7 @@ _0828E85E:
 	bx r0
 	.align 2, 0
 _0828E874: .4byte 0x00000004
-_0828E878: .4byte 0x0863C27C
+_0828E878: .4byte gMPlayTable
 _0828E87C: .4byte 0x03007140
 	thumb_func_end m4aMPlayAllContinue
 
@@ -4791,7 +4791,7 @@ ply_xcmd: @ 0x0828FA48
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828FA64: .4byte 0x085FD7EC
+_0828FA64: .4byte gXcmdTable
 	thumb_func_end ply_xcmd
 
 	thumb_func_start ply_xxx

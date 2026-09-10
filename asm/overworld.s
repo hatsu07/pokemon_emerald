@@ -5673,7 +5673,7 @@ _08086B4E:
 	bx r1
 	.align 2, 0
 _08086B54: .4byte 0x03000E10
-_08086B58: .4byte 0x082471F2
+_08086B58: .4byte CableClub_EventScript_InitWirelessLink
 _08086B5C: .4byte 0x08086B25
 	thumb_func_end KeyInterCB_WaitForPlayersToExit
 
@@ -6018,7 +6018,7 @@ _08086DA0: .4byte 0xFFFF0000
 _08086DA4: .4byte 0x0000FFFF
 _08086DA8: .4byte 0xFFFFFF00
 _08086DAC: .4byte 0x03000E10
-_08086DB0: .4byte 0x0824717B
+_08086DB0: .4byte CableClub_EventScript_AttendantMessages
 _08086DB4:
 	adds r0, r2, #0
 	bl GetLinkTrainerCardColor
@@ -6027,12 +6027,12 @@ _08086DB4:
 	ldr r0, _08086DC4
 	b _08086DDA
 	.align 2, 0
-_08086DC4: .4byte 0x0824715D
+_08086DC4: .4byte CableClub_EventScript_ShowTrainerCard
 _08086DC8:
 	ldr r0, _08086DCC
 	b _08086DDA
 	.align 2, 0
-_08086DCC: .4byte 0x0824716C
+_08086DCC: .4byte CableClub_EventScript_ShowColoredTrainerCard
 _08086DD0:
 	ldrb r1, [r4, #0xc]
 	ldrb r2, [r4, #3]
@@ -6087,17 +6087,17 @@ _08086E2A:
 	movs r0, #0xa
 	b _08086E6E
 	.align 2, 0
-_08086E30: .4byte 0x08247067
-_08086E34: .4byte 0x08247082
-_08086E38: .4byte 0x0824709D
-_08086E3C: .4byte 0x082470B8
-_08086E40: .4byte 0x082470FC
-_08086E44: .4byte 0x08247111
-_08086E48: .4byte 0x08247126
-_08086E4C: .4byte 0x0824713B
-_08086E50: .4byte 0x08247053
-_08086E54: .4byte 0x0824705D
-_08086E58: .4byte 0x082470D4
+_08086E30: .4byte EventScript_BattleColosseum_4P_PlayerSpot0
+_08086E34: .4byte EventScript_BattleColosseum_4P_PlayerSpot1
+_08086E38: .4byte EventScript_BattleColosseum_4P_PlayerSpot2
+_08086E3C: .4byte EventScript_BattleColosseum_4P_PlayerSpot3
+_08086E40: .4byte EventScript_RecordCenter_Spot0
+_08086E44: .4byte EventScript_RecordCenter_Spot1
+_08086E48: .4byte EventScript_RecordCenter_Spot2
+_08086E4C: .4byte EventScript_RecordCenter_Spot3
+_08086E50: .4byte EventScript_BattleColosseum_2P_PlayerSpot0
+_08086E54: .4byte EventScript_BattleColosseum_2P_PlayerSpot1
+_08086E58: .4byte EventScript_TradeCenter_Chair0
 _08086E5C:
 	ldr r0, _08086E68
 	cmp r1, r0
@@ -6105,7 +6105,7 @@ _08086E5C:
 	movs r0, #0
 	b _08086E6E
 	.align 2, 0
-_08086E68: .4byte 0x082470DE
+_08086E68: .4byte EventScript_TradeCenter_Chair1
 _08086E6C:
 	movs r0, #9
 _08086E6E:
@@ -6160,7 +6160,7 @@ CreateConfirmLeaveTradeRoomPrompt: @ 0x08086EB0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086EC8: .4byte 0x082471CE
+_08086EC8: .4byte CableClub_EventScript_TerminateLinkPrompt
 	thumb_func_end CreateConfirmLeaveTradeRoomPrompt
 
 	thumb_func_start RunInteractLocalPlayerScript
@@ -6187,7 +6187,7 @@ RunTerminateLinkScript: @ 0x08086EE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086EF8: .4byte 0x082471E8
+_08086EF8: .4byte CableClub_EventScript_TerminateLink
 	thumb_func_end RunTerminateLinkScript
 
 	thumb_func_start Overworld_IsRecvQueueAtMax

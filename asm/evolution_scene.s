@@ -336,8 +336,8 @@ _0813DE3C: .4byte 0x030030BC
 _0813DE40: .4byte 0x0203A84C
 _0813DE44: .4byte 0x02021C40
 _0813DE48: .4byte 0x02021C54
-_0813DE4C: .4byte 0x082EA31C
-_0813DE50: .4byte 0x082DDA1C
+_0813DE4C: .4byte gSpeciesNames
+_0813DE50: .4byte gMonFrontPicTable
 _0813DE54: .4byte 0x02024178
 _0813DE58: .4byte 0x02024640
 _0813DE5C: .4byte gDummySpriteAffineAnimTable
@@ -540,7 +540,7 @@ _0813E040: .4byte 0x02022AD4
 _0813E044: .4byte 0x02022AD6
 _0813E048: .4byte 0x02022C94
 _0813E04C: .4byte 0x030030BC
-_0813E050: .4byte 0x082DDA1C
+_0813E050: .4byte gMonFrontPicTable
 _0813E054: .4byte 0x02024178
 _0813E058: .4byte 0x02024640
 _0813E05C: .4byte gDummySpriteAffineAnimTable
@@ -709,7 +709,7 @@ _0813E1A8: .4byte 0x03002360
 	bl LoadCompressedPalette
 	b _0813E284
 	.align 2, 0
-_0813E1EC: .4byte 0x082DDA1C
+_0813E1EC: .4byte gMonFrontPicTable
 _0813E1F0: .4byte 0x02024178
 .LCB2_TradeEvolutionSceneLoadGraphics_Case5:
 	adds r0, r6, #0
@@ -988,10 +988,10 @@ TradeEvolutionScene: @ 0x0813E2D8
 	.align 2, 0
 _0813E448: .4byte 0x02021C40
 _0813E44C: .4byte 0x02021C54
-_0813E450: .4byte 0x082EA31C
+_0813E450: .4byte gSpeciesNames
 _0813E454: .4byte 0x02021C3C
 _0813E458: .4byte 0x0203A84C
-_0813E45C: .4byte 0x082DDA1C
+_0813E45C: .4byte gMonFrontPicTable
 _0813E460: .4byte 0x02024178
 _0813E464: .4byte 0x02024640
 _0813E468: .4byte gDummySpriteAffineAnimTable
@@ -1192,10 +1192,10 @@ _0813E616:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813E628: .4byte 0x082F5CA4
+_0813E628: .4byte gEvolutionTable_None
 _0813E62C: .4byte 0x0202418D
 _0813E630: .4byte 0x02024190
-_0813E634: .4byte 0x082EA31C
+_0813E634: .4byte gSpeciesNames
 	thumb_func_end CreateShedinja
 
 	thumb_func_start Task_EvolutionScene
@@ -1370,7 +1370,7 @@ _0813E7AC:
 	.align 2, 0
 _0813E7CC: .4byte 0x02037C74
 _0813E7D0: .4byte 0x02021C7C
-_0813E7D4: .4byte 0x085ABAFC
+_0813E7D4: .4byte gText_PkmnIsEvolving
 _0813E7D8: .4byte 0x03005B60
 _0813E7DC:
 	movs r0, #0
@@ -1715,7 +1715,7 @@ _0813EA66:
 	b _0813F26C
 	.align 2, 0
 _0813EAD4: .4byte 0x02021C7C
-_0813EAD8: .4byte 0x085ABB0F
+_0813EAD8: .4byte gText_CongratsPkmnEvolved
 _0813EADC: .4byte 0x00000173
 _0813EAE0: .4byte 0x03005B60
 .LTask_EvolutionScene_Case15:
@@ -2677,7 +2677,7 @@ _0813F320:
 	b _0813F770
 	.align 2, 0
 _0813F340: .4byte 0x02021C7C
-_0813F344: .4byte 0x085ABAFC
+_0813F344: .4byte gText_PkmnIsEvolving
 _0813F348: .4byte 0x03005B60
 _0813F34C:
 	movs r0, #0
@@ -3002,7 +3002,7 @@ _0813F5AE:
 	b _0813FD8C
 	.align 2, 0
 _0813F61C: .4byte 0x02021C7C
-_0813F620: .4byte 0x085ABB0F
+_0813F620: .4byte gText_CongratsPkmnEvolved
 _0813F624: .4byte 0x00000173
 _0813F628: .4byte 0x03005B60
 .LTask_TradeEvolutionScene_Case13:
@@ -3086,7 +3086,7 @@ _0813F6B8:
 	b _0813F848
 	.align 2, 0
 _0813F6D4: .4byte 0x00000179
-_0813F6D8: .4byte 0x08595430
+_0813F6D8: .4byte sText_CommunicationStandby_Copy_BerryBlender
 _0813F6DC: .4byte 0x03005B60
 .LTask_TradeEvolutionScene_Case14:
 	movs r0, #0
@@ -4499,7 +4499,7 @@ EvoScene_IsMonAnimFinished: @ 0x081402D0
 	b _081402FA
 	.align 2, 0
 _081402F0: .4byte 0x020205AC
-_081402F4: .4byte 0x08007141
+_081402F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081402F8:
 	movs r0, #1
 _081402FA:

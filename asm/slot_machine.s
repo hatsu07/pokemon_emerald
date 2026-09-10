@@ -1656,7 +1656,7 @@ SlotAction_PrintQuitTheGame: @ 0x0812B168
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B1B8: .4byte 0x08588606
+_0812B1B8: .4byte sText_QuitTheGame
 _0812B1BC: .4byte 0x0203A800
 	thumb_func_end SlotAction_PrintQuitTheGame
 
@@ -11035,7 +11035,7 @@ _0812F77C:
 	bx r0
 	.align 2, 0
 _0812F784: .4byte 0x0203A800
-_0812F788: .4byte 0x08007141
+_0812F788: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0812F78C: .4byte 0x0000C0E0
 	thumb_func_end SpriteCB_DigitalDisplay_AButtonStart
 

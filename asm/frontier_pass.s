@@ -1701,8 +1701,8 @@ _080C577E:
 	bx r0
 	.align 2, 0
 _080C57A4: .4byte gFrontierPassTextColors
-_080C57A8: .4byte 0x085CCA93
-_080C57AC: .4byte 0x085CCA9E
+_080C57A8: .4byte gText_SymbolsEarned
+_080C57AC: .4byte gText_BattleRecord
 _080C57B0: .4byte gText_FrontierPassBattlePointsLabel
 _080C57B4: .4byte 0x02021C7C
 _080C57B8: .4byte 0x0203998C

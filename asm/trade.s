@@ -2061,10 +2061,10 @@ _08077C9C:
 	bl LoadBgTilemap
 	b _08077D46
 	.align 2, 0
-_08077CDC: .4byte 0x082FD0CC
-_08077CE0: .4byte 0x082FD14C
-_08077CE4: .4byte 0x082FE3CC
-_08077CE8: .4byte 0x082FEFC8
+_08077CDC: .4byte sTradeEarlyPalette0
+_08077CE0: .4byte sTradeEarlyTiles
+_08077CE4: .4byte sTradeEarlyTilemap
+_08077CE8: .4byte sTradeStripesBG2Tilemap
 _08077CEC:
 	ldr r1, _08077D10
 	movs r2, #0x80
@@ -2080,7 +2080,7 @@ _08077CEC:
 	bl CopyBgTilemapBufferToVram
 	b _08077D46
 	.align 2, 0
-_08077D10: .4byte 0x082FF7C8
+_08077D10: .4byte sTradeStripesBG3Tilemap
 _08077D14:
 	movs r5, #0x80
 	lsls r5, r5, #0x15
@@ -4798,7 +4798,7 @@ _0807928C: .4byte 0x020205AC
 _08079290: .4byte 0x02031F3C
 _08079294: .4byte gTradeData_08300A1C
 _08079298: .4byte 0x080D28B5
-_0807929C: .4byte 0x082FEDCA
+_0807929C: .4byte sTradePartyBoxTilemap
 _080792A0:
 	ldr r2, _080792D0
 	ldr r1, [sp, #0x50]
@@ -4968,7 +4968,7 @@ _080792D8:
 	ldr r1, [r0]
 	b _0807944A
 	.align 2, 0
-_08079404: .4byte 0x082FEBCC
+_08079404: .4byte sTradeMovesBoxTilemap
 _08079408: .4byte 0x020205AC
 _0807940C: .4byte 0x02031F3C
 _08079410: .4byte gTradeData_08300A1C
@@ -5750,7 +5750,7 @@ RedrawPartyWindow: @ 0x080799C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08079A28: .4byte 0x082FEDCA
+_08079A28: .4byte sTradePartyBoxTilemap
 _08079A2C: .4byte sActionTexts
 _08079A30: .4byte 0x02031F3C
 _08079A34: .4byte 0x06010000
@@ -6907,7 +6907,7 @@ _0807A2BE:
 	movs r0, #1
 	b _0807A330
 	.align 2, 0
-_0807A2D8: .4byte 0x082F0D54
+_0807A2D8: .4byte gSpeciesInfo
 _0807A2DC:
 	movs r0, #0xce
 	lsls r0, r0, #1
@@ -7611,7 +7611,7 @@ _0807A7B4:
 	movs r4, #0
 	b _0807A80E
 	.align 2, 0
-_0807A7E8: .4byte 0x082DDA1C
+_0807A7E8: .4byte gMonFrontPicTable
 _0807A7EC: .4byte 0x02024178
 _0807A7F0:
 	lsls r0, r5, #3
@@ -7644,7 +7644,7 @@ _0807A80E:
 	str r7, [r1]
 	b _0807A892
 	.align 2, 0
-_0807A830: .4byte 0x082DDA1C
+_0807A830: .4byte gMonFrontPicTable
 _0807A834: .4byte 0x02024178
 _0807A838: .4byte 0x02031F40
 _0807A83C:
@@ -7698,7 +7698,7 @@ _0807A892:
 _0807A89C: .4byte 0x02024640
 _0807A8A0: .4byte 0x02031F40
 _0807A8A4: .4byte 0x020205AC
-_0807A8A8: .4byte 0x08007141
+_0807A8A8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LoadTradeMonPic
 
 	thumb_func_start CB2_LinkTrade
@@ -9580,7 +9580,7 @@ _0807B654: @ jump table
 	.align 2, 0
 _0807BAEC: .4byte 0x020205AC
 _0807BAF0: .4byte 0x0000FF4C
-_0807BAF4: .4byte 0x082D45C8
+_0807BAF4: .4byte gMonFrontPicCoords
 _0807BAF8: .4byte 0x00000179
 .LDoTradeAnim_Cable_Case1:
 	ldr r5, [r7]
@@ -9756,7 +9756,7 @@ _0807BC34:
 	bl _0807C984
 	.align 2, 0
 _0807BC70: .4byte 0x020205AC
-_0807BC74: .4byte 0x08007141
+_0807BC74: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0807BC78: .4byte sSpriteTemplate_Pokeball
 _0807BC7C: .4byte 0x0807E011
 .LDoTradeAnim_Cable_Case14:
@@ -11074,8 +11074,8 @@ _0807C726:
 	b _0807C984
 	.align 2, 0
 _0807C744: .4byte 0x020205AC
-_0807C748: .4byte 0x08007141
-_0807C74C: .4byte 0x082DDA1C
+_0807C748: .4byte gPriorityABattleAnimSpriteCallbackDummy
+_0807C74C: .4byte gMonFrontPicTable
 _0807C750: .4byte 0x02024178
 .LDoTradeAnim_Cable_Case66:
 	ldr r4, _0807C808
@@ -11166,7 +11166,7 @@ _0807C750: .4byte 0x02024178
 	b _0807C984
 	.align 2, 0
 _0807C808: .4byte 0x020205AC
-_0807C80C: .4byte 0x082D45C8
+_0807C80C: .4byte gMonFrontPicCoords
 _0807C810: .4byte 0x000FFFFF
 .LDoTradeAnim_Cable_Case67:
 	movs r1, #0xaa
@@ -11747,7 +11747,7 @@ _0807CA30: @ jump table
 	.align 2, 0
 _0807CEC8: .4byte 0x020205AC
 _0807CECC: .4byte 0x0000FF4C
-_0807CED0: .4byte 0x082D45C8
+_0807CED0: .4byte gMonFrontPicCoords
 _0807CED4: .4byte 0x00000179
 .LDoTradeAnim_Wireless_Case1:
 	ldr r5, [r7]
@@ -11923,7 +11923,7 @@ _0807D010:
 	bl _0807DDD0
 	.align 2, 0
 _0807D04C: .4byte 0x020205AC
-_0807D050: .4byte 0x08007141
+_0807D050: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0807D054: .4byte sSpriteTemplate_Pokeball
 _0807D058: .4byte 0x0807E011
 .LDoTradeAnim_Wireless_Case14:
@@ -13291,8 +13291,8 @@ _0807DB72:
 	b _0807DDD0
 	.align 2, 0
 _0807DB90: .4byte 0x020205AC
-_0807DB94: .4byte 0x08007141
-_0807DB98: .4byte 0x082DDA1C
+_0807DB94: .4byte gPriorityABattleAnimSpriteCallbackDummy
+_0807DB98: .4byte gMonFrontPicTable
 _0807DB9C: .4byte 0x02024178
 .LDoTradeAnim_Wireless_Case66:
 	ldr r4, _0807DC54
@@ -13383,7 +13383,7 @@ _0807DB9C: .4byte 0x02024178
 	b _0807DDD0
 	.align 2, 0
 _0807DC54: .4byte 0x020205AC
-_0807DC58: .4byte 0x082D45C8
+_0807DC58: .4byte gMonFrontPicCoords
 _0807DC5C: .4byte 0x000FFFFF
 .LDoTradeAnim_Wireless_Case67:
 	movs r1, #0xaa
@@ -13842,7 +13842,7 @@ _0807E006:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807E00C: .4byte 0x08007141
+_0807E00C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BouncingPokeball
 
 	thumb_func_start SpriteCB_BouncingPokeballDepart
@@ -14026,7 +14026,7 @@ _0807E164:
 	bx r0
 	.align 2, 0
 _0807E16C: .4byte gTradeSpriteMotionYDeltaTable
-_0807E170: .4byte 0x08007141
+_0807E170: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BouncingPokeballArrive
 
 	thumb_func_start GetInGameTradeSpeciesInfo
@@ -14062,7 +14062,7 @@ GetInGameTradeSpeciesInfo: @ 0x0807E174
 _0807E1B0: .4byte 0x02037280
 _0807E1B4: .4byte sIngameTrades
 _0807E1B8: .4byte 0x02021C40
-_0807E1BC: .4byte 0x082EA31C
+_0807E1BC: .4byte gSpeciesNames
 _0807E1C0: .4byte 0x02021C54
 	thumb_func_end GetInGameTradeSpeciesInfo
 
@@ -14108,7 +14108,7 @@ _0807E214: .4byte 0x02037282
 _0807E218: .4byte 0x02024190
 _0807E21C: .4byte 0x02021C40
 _0807E220: .4byte 0x02021C54
-_0807E224: .4byte 0x082EA31C
+_0807E224: .4byte gSpeciesNames
 	thumb_func_end BufferInGameTradeMonName
 
 	thumb_func_start _CreateInGameTradePokemon
@@ -14642,7 +14642,7 @@ _0807E5B0: @ jump table
 	b _0807E7DE
 	.align 2, 0
 _0807E75C: .4byte 0x02021C7C
-_0807E760: .4byte 0x08595430
+_0807E760: .4byte sText_CommunicationStandby_Copy_BerryBlender
 .LCB2_SaveAndEndTrade_Case1:
 	movs r0, #0
 	bl SetTradeLinkStandbyCallback
@@ -14718,7 +14718,7 @@ _0807E7DE:
 	b .LCB2_SaveAndEndTrade_Case3_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_43_44_45_46_47_48_49_53_54_55_56_57_58_59_60_61_62_63_64_65_66_67_68_69_70_71_72_73_74_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90_91_92_93_94_95_96_97_98_99
 	.align 2, 0
 _0807E7F0: .4byte 0x02021C7C
-_0807E7F4: .4byte 0x08277071
+_0807E7F4: .4byte gText_SavingDontTurnOffPower
 .LCB2_SaveAndEndTrade_Case50:
 	bl InUnionRoom
 	cmp r0, #0
@@ -15594,7 +15594,7 @@ _0807EEC4: @ jump table
 	b _0807F144
 	.align 2, 0
 _0807EF18: .4byte 0x02021C7C
-_0807EF1C: .4byte 0x08595430
+_0807EF1C: .4byte sText_CommunicationStandby_Copy_BerryBlender
 .LCB2_SaveAndEndWirelessTrade_Case1:
 	movs r0, #0
 	bl SetTradeLinkStandbyCallback
@@ -15638,7 +15638,7 @@ _0807EF42:
 	.align 2, 0
 _0807EF78: .4byte 0x03002360
 _0807EF7C: .4byte 0x02021C7C
-_0807EF80: .4byte 0x08277071
+_0807EF80: .4byte gText_SavingDontTurnOffPower
 _0807EF84: .4byte 0x02031F40
 .LCB2_SaveAndEndWirelessTrade_Case3:
 	ldr r0, _0807EFA4

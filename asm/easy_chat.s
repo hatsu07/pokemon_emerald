@@ -3470,7 +3470,7 @@ GetEasyChatConfirmExitText: @ 0x0811C344
 	b _0811C37E
 	.align 2, 0
 _0811C358: .4byte 0x02039DE4
-_0811C35C: .4byte 0x085CBA71
+_0811C35C: .4byte gText_StopGivingPkmnMail
 _0811C360:
 	cmp r0, #4
 	blt _0811C37C
@@ -3483,8 +3483,8 @@ _0811C360:
 	ldr r0, _0811C378
 	b _0811C382
 	.align 2, 0
-_0811C374: .4byte 0x085CBCAB
-_0811C378: .4byte 0x085CBCB7
+_0811C374: .4byte gText_LikeToQuitQuiz
+_0811C378: .4byte gText_ChallengeQuestionMark
 _0811C37C:
 	ldr r0, _0811C388
 _0811C37E:
@@ -3495,7 +3495,7 @@ _0811C382:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811C388: .4byte 0x085CBA63
+_0811C388: .4byte gText_QuitEditing
 	thumb_func_end GetEasyChatConfirmExitText
 
 	thumb_func_start GetEasyChatConfirmDeletionText
@@ -3506,8 +3506,8 @@ GetEasyChatConfirmDeletionText: @ 0x0811C38C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0811C398: .4byte 0x085CBAA7
-_0811C39C: .4byte 0x085CBAB6
+_0811C398: .4byte gText_AllTextBeingEditedWill
+_0811C39C: .4byte gText_BeDeletedThatOkay
 	thumb_func_end GetEasyChatConfirmDeletionText
 
 	thumb_func_start GetKeyboardCursorColAndRow
@@ -6472,33 +6472,33 @@ _0811D9F8: @ jump table
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
-_0811DA50: .4byte 0x085CBCD0
+_0811DA50: .4byte gText_CreateAQuiz2
 .LPrintEasyChatStdMessage_Case5:
 	ldr r0, _0811DA5C
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
-_0811DA5C: .4byte 0x085CBCE0
+_0811DA5C: .4byte gText_SetTheAnswer
 .LPrintEasyChatStdMessage_Case6:
 	ldr r0, _0811DA68
 	str r0, [sp, #0xc]
 	ldr r0, _0811DA6C
 	b _0811DA8E
 	.align 2, 0
-_0811DA68: .4byte 0x085CBB1B
-_0811DA6C: .4byte 0x085CBB2F
+_0811DA68: .4byte gText_OnlyOnePhrase
+_0811DA6C: .4byte gText_OriginalSongWillBeUsed
 .LPrintEasyChatStdMessage_Case7:
 	ldr r0, _0811DA78
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
-_0811DA78: .4byte 0x085CBCEF
+_0811DA78: .4byte gText_LyricsCantBeDeleted
 .LPrintEasyChatStdMessage_Case8:
 	ldr r0, _0811DA84
 	str r0, [sp, #0xc]
 	b _0811DA90
 	.align 2, 0
-_0811DA84: .4byte 0x085CBB4E
+_0811DA84: .4byte gText_CombineTwoWordsOrPhrases3
 .LPrintEasyChatStdMessage_Case9:
 	ldr r0, _0811DADC
 	str r0, [sp, #0xc]
@@ -6543,8 +6543,8 @@ _0811DACE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811DADC: .4byte 0x085CBC62
-_0811DAE0: .4byte 0x085CBC6D
+_0811DADC: .4byte gText_YouCannotQuitHere
+_0811DAE0: .4byte gText_SectionMustBeCompleted
 	thumb_func_end PrintEasyChatStdMessage
 
 	thumb_func_start CreateEasyChatYesNoMenu
@@ -9407,7 +9407,7 @@ _0811F02E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811F038: .4byte 0x08007141
+_0811F038: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0811F03C: .4byte 0x020205AC
 _0811F040: .4byte 0x03005AF0
 	thumb_func_end TryAddInterviewObjectEvents
@@ -9573,7 +9573,7 @@ _0811F148:
 	adds r0, r0, r1
 	b _0811F176
 	.align 2, 0
-_0811F154: .4byte 0x082EA31C
+_0811F154: .4byte gSpeciesNames
 _0811F158:
 	lsls r0, r2, #3
 	ldr r1, _0811F160

@@ -157,9 +157,9 @@ _081A4F84: .4byte gBattleArenaData_085ABD9A
 _081A4F88: .4byte 0x02022AE0
 _081A4F8C: .4byte gBattleArenaData_085ABD9D
 _081A4F90: .4byte gBattleArenaData_085ABDA0
-_081A4F94: .4byte 0x085ABDA3
+_081A4F94: .4byte gText_Mind
 _081A4F98: .4byte 0x085ABDA7
-_081A4F9C: .4byte 0x085ABDAA
+_081A4F9C: .4byte gText_Body
 _081A4FA0: .4byte gBattleArenaData_085ABDAE
 .LBattleArena_ShowJudgmentWindow_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -624,7 +624,7 @@ _081A5348: .4byte 0x02024140
 _081A534C: .4byte 0x0000029A
 _081A5350: .4byte 0x02023F24
 _081A5354: .4byte 0x000002A2
-_081A5358: .4byte 0x082FACB4
+_081A5358: .4byte gBitTable
 _081A535C:
 	ldr r0, _081A5380
 	ldrb r1, [r0]

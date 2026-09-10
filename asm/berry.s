@@ -240,7 +240,7 @@ IsPlayerFacingEmptyBerryTreePatch: @ 0x080E0C84
 	movs r0, #1
 	b _080E0CB6
 	.align 2, 0
-_080E0CAC: .4byte 0x08244D23
+_080E0CAC: .4byte BerryTreeScript
 _080E0CB0: .4byte 0x03005B50
 _080E0CB4:
 	movs r0, #0
@@ -262,7 +262,7 @@ TryToWaterBerryTree: @ 0x080E0CBC
 	lsrs r0, r0, #0x18
 	b _080E0CDA
 	.align 2, 0
-_080E0CD4: .4byte 0x08244D23
+_080E0CD4: .4byte BerryTreeScript
 _080E0CD8:
 	movs r0, #0
 _080E0CDA:

@@ -360,7 +360,7 @@ _08179CDC: @ jump table
 	ldr r1, [r0]
 	b _08179E16
 	.align 2, 0
-_08179D30: .4byte 0x082DDA1C
+_08179D30: .4byte gMonFrontPicTable
 _08179D34: .4byte 0x02024178
 _08179D38: .4byte 0x0203B9E4
 .LLoadMonAndSceneGfx_Case1:
@@ -811,7 +811,7 @@ _0817A0EC: .4byte 0x0203B96A
 _0817A0F0: .4byte 0x02021C40
 _0817A0F4: .4byte 0x02021C54
 _0817A0F8: .4byte 0x02021C7C
-_0817A0FC: .4byte 0x085C9885
+_0817A0FC: .4byte sText_Var1AteTheVar2
 _0817A100:
 	cmp r0, #0
 	ble _0817A118
@@ -821,7 +821,7 @@ _0817A100:
 	b _0817A120
 	.align 2, 0
 _0817A110: .4byte 0x02021C7C
-_0817A114: .4byte 0x085C9894
+_0817A114: .4byte sText_Var1HappilyAteVar2
 _0817A118:
 	ldr r0, _0817A164
 	ldr r1, _0817A168
@@ -861,7 +861,7 @@ _0817A120:
 	bx r0
 	.align 2, 0
 _0817A164: .4byte 0x02021C7C
-_0817A168: .4byte 0x085C98A9
+_0817A168: .4byte sText_Var1DisdainfullyAteVar2
 _0817A16C: .4byte 0x030030B4
 _0817A170: .4byte 0x03005B60
 _0817A174: .4byte 0x0817A04D
@@ -1034,7 +1034,7 @@ _0817A2D0: .4byte 0x00001054
 _0817A2D4: .4byte 0x0000105B
 _0817A2D8: .4byte 0x0000105A
 _0817A2DC: .4byte 0x020205AC
-_0817A2E0: .4byte 0x08007141
+_0817A2E0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0817A2E4: .4byte 0x00001053
 _0817A2E8: .4byte gPokeblockFeedMonAffineAnimTable
 	thumb_func_end CreateMonSprite
@@ -1099,7 +1099,7 @@ _0817A352:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A358: .4byte 0x08007141
+_0817A358: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonJumpForPokeblock
 
 	thumb_func_start CreatePokeblockCaseSpriteForFeeding
@@ -1141,7 +1141,7 @@ CreatePokeblockCaseSpriteForFeeding: @ 0x0817A35C
 	.align 2, 0
 _0817A3A4: .4byte 0x020205AC
 _0817A3A8: .4byte gPokeblockCaseAffineAnimTable
-_0817A3AC: .4byte 0x08007141
+_0817A3AC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CreatePokeblockCaseSpriteForFeeding
 
 	thumb_func_start DoPokeblockCaseThrowEffect

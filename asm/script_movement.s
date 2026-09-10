@@ -347,7 +347,7 @@ ClearMovementScriptFinished: @ 0x080D2DCC
 	strh r2, [r1, #8]
 	bx lr
 	.align 2, 0
-_080D2DF4: .4byte 0x082FACB4
+_080D2DF4: .4byte gBitTable
 _080D2DF8: .4byte 0x03005B60
 	thumb_func_end ClearMovementScriptFinished
 
@@ -371,7 +371,7 @@ SetMovementScriptFinished: @ 0x080D2DFC
 	bx lr
 	.align 2, 0
 _080D2E1C: .4byte 0x03005B60
-_080D2E20: .4byte 0x082FACB4
+_080D2E20: .4byte gBitTable
 	thumb_func_end SetMovementScriptFinished
 
 	thumb_func_start IsMovementScriptFinished
@@ -397,7 +397,7 @@ IsMovementScriptFinished: @ 0x080D2E24
 	b _080D2E56
 	.align 2, 0
 _080D2E4C: .4byte 0x03005B60
-_080D2E50: .4byte 0x082FACB4
+_080D2E50: .4byte gBitTable
 _080D2E54:
 	movs r0, #1
 _080D2E56:

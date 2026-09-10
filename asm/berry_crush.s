@@ -1323,7 +1323,7 @@ _080213CA:
 	bx r0
 	.align 2, 0
 _080213D0: .4byte 0x00007FFF
-_080213D4: .4byte 0x08007141
+_080213D4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_DropBerryIntoCrusher
 
 	thumb_func_start BerryCrushFreeBerrySpriteGfx
@@ -1410,7 +1410,7 @@ _08021434:
 	bl StartSpriteAnim
 	b _0802148A
 	.align 2, 0
-_08021474: .4byte 0x082C7A58
+_08021474: .4byte sBerryCrushImpactCoords
 _08021478:
 	mov r0, sb
 	lsls r4, r0, #2
@@ -1549,7 +1549,7 @@ _08021518:
 	b _08021598
 	.align 2, 0
 _08021584: .4byte 0x0802288D
-_08021588: .4byte 0x082C7A5E
+_08021588: .4byte sBerryCrushSparkleCoords
 _0802158C: .4byte sBerryCrushSparkleCoordsYField
 _08021590:
 	ldr r0, [r7]
@@ -2488,7 +2488,7 @@ _08021D08: .4byte 0x02021C7C
 _08021D0C: .4byte gText_BerryCrushResultValuePair
 _08021D10: .4byte 0x085CCA08
 _08021D14: .4byte gBerryCrushData_085CCA04
-_08021D18: .4byte 0x085CC9F4
+_08021D18: .4byte gText_PressingSpeed
 _08021D1C: .4byte 0x085CCA20
 _08021D20: .4byte sBerryCrushPressingSpeedConversionTable
 _08021D24: .4byte 0x000F4240
@@ -2708,7 +2708,7 @@ _08021EBA:
 	movs r0, #5
 	b _08021F90
 	.align 2, 0
-_08021EF0: .4byte 0x085CCA30
+_08021EF0: .4byte gText_PressesRankings
 _08021EF4: .4byte gBerryCrushData_082C5F5C
 _08021EF8:
 	adds r0, r6, #0
@@ -3049,7 +3049,7 @@ _08022136:
 	bl CopyWindowToVram
 	b _0802221A
 	.align 2, 0
-_080221B0: .4byte 0x085CCA70
+_080221B0: .4byte gText_BerryCrush2
 _080221B4: .4byte gBerryCrushData_082C5EF9
 _080221B8: .4byte 0x085CCA7C
 _080221BC: .4byte 0x02021C40
@@ -3669,7 +3669,7 @@ _080226A4: .4byte gBerryCrushData_082C7AA8
 _080226A8: .4byte gBerryCrushData_082C7B98
 _080226AC: .4byte 0x020205AC
 _080226B0: .4byte gBerryCrushData_082C7BB0
-_080226B4: .4byte 0x082C7A5E
+_080226B4: .4byte sBerryCrushSparkleCoords
 _080226B8: .4byte gBerryCrushData_082C7BC8
 _080226BC: .4byte gBerryCrushData_082C7BE0
 _080226C0: .4byte sBerryCrushDigitObjTemplates
@@ -3830,7 +3830,7 @@ _080227BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080227F4: .4byte 0x08007141
+_080227F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Sparkle_End
 
 	thumb_func_start BerryCrushSpriteCB_Sparkle
@@ -4052,7 +4052,7 @@ _08022996:
 	lsls r1, r1, #2
 	b _080229A8
 	.align 2, 0
-_080229A0: .4byte 0x082C7C58
+_080229A0: .4byte sBerryCrushCommands
 _080229A4:
 	ldr r0, _080229B8
 	lsls r1, r5, #2
@@ -4067,7 +4067,7 @@ _080229AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080229B8: .4byte 0x082C7C58
+_080229B8: .4byte sBerryCrushCommands
 	thumb_func_end RunOrScheduleCommand
 
 	thumb_func_start Cmd_BeginNormalPaletteFade
@@ -4236,7 +4236,7 @@ _08022AA6:
 	b _08022B16
 	.align 2, 0
 _08022AEC: .4byte 0x02021C7C
-_08022AF0: .4byte 0x082C5EBC
+_08022AF0: .4byte sBerryCrushMessages
 _08022AF4:
 	ldr r1, _08022B20
 	ldrb r0, [r5]
@@ -4260,7 +4260,7 @@ _08022B16:
 	bl CopyWindowToVram
 	b _08022B6C
 	.align 2, 0
-_08022B20: .4byte 0x082C5EBC
+_08022B20: .4byte sBerryCrushMessages
 _08022B24:
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -6933,7 +6933,7 @@ _08023F64: .4byte 0x00008C9F
 	bl CreateTask
 	b _08023FE0
 	.align 2, 0
-_08023FB0: .4byte 0x08277071
+_08023FB0: .4byte gText_SavingDontTurnOffPower
 _08023FB4: .4byte 0x081535C5
 .LCmd_SaveGame_Case3:
 	ldr r0, _08023FC8
@@ -7292,7 +7292,7 @@ _08024228:
 	bl AddTextPrinterParameterized2
 	b _08024274
 	.align 2, 0
-_08024254: .4byte 0x082C5EBC
+_08024254: .4byte sBerryCrushMessages
 _08024258:
 	ldr r0, _08024280
 	ldr r2, [r0, #0x18]
@@ -7313,7 +7313,7 @@ _08024274:
 	bl CopyWindowToVram
 	b _080242BE
 	.align 2, 0
-_08024280: .4byte 0x082C5EBC
+_08024280: .4byte sBerryCrushMessages
 _08024284:
 	movs r0, #0
 	bl IsTextPrinterActive

@@ -572,7 +572,7 @@ _080A7D3C: .4byte sSpriteSheets_MoveEffectMons
 _080A7D40: .4byte sSpriteTemplates_MoveEffectMons
 _080A7D44: .4byte 0x02024178
 _080A7D48: .4byte 0x02024174
-_080A7D4C: .4byte 0x082DDA1C
+_080A7D4C: .4byte gMonFrontPicTable
 _080A7D50:
 	lsls r0, r6, #3
 	ldr r1, _080A7D70
@@ -590,7 +590,7 @@ _080A7D50:
 	bl LoadSpecialPokePic_2
 	b _080A7E08
 	.align 2, 0
-_080A7D70: .4byte 0x082DDA1C
+_080A7D70: .4byte gMonFrontPicTable
 _080A7D74: .4byte 0x02024178
 _080A7D78:
 	adds r0, r6, #0
@@ -644,7 +644,7 @@ _080A7DD2:
 	b _080A7E08
 	.align 2, 0
 _080A7DE0: .4byte 0x02024174
-_080A7DE4: .4byte 0x082D6148
+_080A7DE4: .4byte gMonBackPicTable
 _080A7DE8: .4byte 0x02024178
 _080A7DEC:
 	lsls r0, r6, #3
@@ -697,11 +697,11 @@ _080A7E08:
 	ldr r3, _080A7E64
 	b _080A7E7A
 	.align 2, 0
-_080A7E54: .4byte 0x082D6148
+_080A7E54: .4byte gMonBackPicTable
 _080A7E58: .4byte 0x02024178
 _080A7E5C: .4byte 0x06010000
 _080A7E60: .4byte sSpriteTemplates_MoveEffectMons
-_080A7E64: .4byte 0x082D45C8
+_080A7E64: .4byte gMonFrontPicCoords
 _080A7E68:
 	lsls r0, r7, #1
 	adds r0, r0, r7
@@ -752,9 +752,9 @@ _080A7EB6:
 	bx r1
 	.align 2, 0
 _080A7EC8: .4byte sSpriteTemplates_MoveEffectMons
-_080A7ECC: .4byte 0x082D5A68
+_080A7ECC: .4byte gMonBackPicCoords
 _080A7ED0: .4byte 0x020205AC
-_080A7ED4: .4byte 0x082D2F50
+_080A7ED4: .4byte gAffineAnims_BattleSpriteContest
 	thumb_func_end CreateAdditionalMonSpriteForMoveAnim
 
 	thumb_func_start DestroySpriteAndFreeResources_
@@ -837,7 +837,7 @@ _080A7F62:
 	ldr r0, _080A7F68
 	b _080A812C
 	.align 2, 0
-_080A7F68: .4byte 0x082D5A68
+_080A7F68: .4byte gMonBackPicCoords
 _080A7F6C:
 	ldr r0, _080A7F84
 	cmp r7, r0
@@ -853,7 +853,7 @@ _080A7F74:
 	b _080A812C
 	.align 2, 0
 _080A7F84: .4byte 0x00000181
-_080A7F88: .4byte 0x082D5A68
+_080A7F88: .4byte gMonBackPicCoords
 _080A7F8C:
 	mov r0, r8
 	bl GetBattlerSide
@@ -939,7 +939,7 @@ _080A8032:
 	ldr r0, _080A8038
 	b _080A812C
 	.align 2, 0
-_080A8038: .4byte 0x082D5A68
+_080A8038: .4byte gMonBackPicCoords
 _080A803C:
 	movs r0, #0xce
 	lsls r0, r0, #1
@@ -949,13 +949,13 @@ _080A8044:
 	ldr r4, _080A8048
 	b _080A812E
 	.align 2, 0
-_080A8048: .4byte 0x082D5A68
+_080A8048: .4byte gMonBackPicCoords
 _080A804C:
 	lsls r1, r7, #2
 	ldr r0, _080A8054
 	b _080A812C
 	.align 2, 0
-_080A8054: .4byte 0x082D5A68
+_080A8054: .4byte gMonBackPicCoords
 _080A8058:
 	ldr r0, _080A8098
 	ldr r0, [r0]
@@ -1058,7 +1058,7 @@ _080A8118:
 	ldr r4, _080A8124
 	b _080A812E
 	.align 2, 0
-_080A8124: .4byte 0x082D45C8
+_080A8124: .4byte gMonFrontPicCoords
 _080A8128:
 	lsls r1, r7, #2
 _080A812A:
@@ -1075,7 +1075,7 @@ _080A812E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080A8140: .4byte 0x082D45C8
+_080A8140: .4byte gMonFrontPicCoords
 _080A8144: .4byte 0x080A8148
 _080A8148: @ jump table
 	.4byte .LGetBattlerSpriteCoordAttr_Case0 @ case 0
@@ -1321,7 +1321,7 @@ CreateInvisibleSpriteCopy: @ 0x080A8290
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A8328: .4byte 0x08007141
+_080A8328: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A832C: .4byte 0x020205AC
 _080A8330: .4byte 0xFFFFFC00
 	thumb_func_end CreateInvisibleSpriteCopy

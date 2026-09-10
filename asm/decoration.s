@@ -364,7 +364,7 @@ DecorationMenuAction_Decorate: @ 0x08126C10
 	b _08126C5E
 	.align 2, 0
 _08126C38: .4byte 0x02021C7C
-_08126C3C: .4byte 0x085CA70B
+_08126C3C: .4byte gText_NoDecorations
 _08126C40: .4byte 0x08126D6D
 _08126C44:
 	ldr r1, _08126C64
@@ -409,7 +409,7 @@ DecorationMenuAction_PutAway: @ 0x08126C6C
 	b _08126CC8
 	.align 2, 0
 _08126C94: .4byte 0x02021C7C
-_08126C98: .4byte 0x085CA87A
+_08126C98: .4byte gText_NoDecorationsInUse
 _08126C9C: .4byte 0x08126D6D
 _08126CA0:
 	movs r0, #0
@@ -458,7 +458,7 @@ DecorationMenuAction_Toss: @ 0x08126CD8
 	b _08126D26
 	.align 2, 0
 _08126D00: .4byte 0x02021C7C
-_08126D04: .4byte 0x085CA70B
+_08126D04: .4byte gText_NoDecorations
 _08126D08: .4byte 0x08126D6D
 _08126D0C:
 	ldr r1, _08126D2C
@@ -500,7 +500,7 @@ DecorationMenuAction_Cancel: @ 0x08126D34
 	b _08126D66
 	.align 2, 0
 _08126D58: .4byte 0x02039E48
-_08126D5C: .4byte 0x0821D3D7
+_08126D5C: .4byte SecretBase_EventScript_OpenPCMainMenu
 _08126D60:
 	adds r0, r4, #0
 	bl ReshowPlayerPC
@@ -724,7 +724,7 @@ _08126EE8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126F1C: .4byte 0x085C93C4
+_08126F1C: .4byte sInfoText_ChoiceBack
 	thumb_func_end PrintDecorationCategoryMenuItems
 
 	thumb_func_start PrintDecorationCategoryMenuItem
@@ -832,7 +832,7 @@ _08126FFC: .4byte 0x08581A0C
 _08127000: .4byte 0x02021C40
 _08127004: .4byte 0x02021C54
 _08127008: .4byte 0x0203B90C
-_0812700C: .4byte 0x085CA6A4
+_0812700C: .4byte gText_Var3Var1SlashVar2
 	thumb_func_end PrintDecorationCategoryMenuItem
 
 	thumb_func_start ColorMenuItemString
@@ -850,7 +850,7 @@ ColorMenuItemString: @ 0x08127010
 	movs r0, #5
 	b _08127036
 	.align 2, 0
-_0812702C: .4byte 0x085CA6C6
+_0812702C: .4byte gText_Color161Shadow161
 _08127030:
 	movs r0, #2
 	strb r0, [r5, #2]
@@ -977,7 +977,7 @@ _08127126:
 	bx r0
 	.align 2, 0
 _0812712C: .4byte 0x02021C7C
-_08127130: .4byte 0x085CA70B
+_08127130: .4byte gText_NoDecorations
 _08127134: .4byte 0x08127139
 	thumb_func_end SelectDecorationCategory
 
@@ -1335,7 +1335,7 @@ _0812738A:
 _081273E4: .4byte 0x02021C40
 _081273E8: .4byte 0x02039E58
 _081273EC: .4byte 0x02039E18
-_081273F0: .4byte 0x085C93C4
+_081273F0: .4byte sInfoText_ChoiceBack
 _081273F4: .4byte 0x03006050
 _081273F8: .4byte gDecorationData_08581AB4
 _081273FC: .4byte 0x02039E54
@@ -1730,7 +1730,7 @@ PrintDecorationItemDescription: @ 0x081276F0
 	.align 2, 0
 _08127710: .4byte 0x02039E54
 _08127714: .4byte 0x02039E1D
-_08127718: .4byte 0x085C9423
+_08127718: .4byte gText_GoBackPrevMenu
 _0812771C:
 	ldr r2, _08127750
 	ldr r0, _08127754
@@ -1758,7 +1758,7 @@ _08127732:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08127750: .4byte 0x08580CD0
+_08127750: .4byte gDecorations
 _08127754: .4byte 0x02039E18
 	thumb_func_end PrintDecorationItemDescription
 
@@ -2402,7 +2402,7 @@ _08127C06:
 	mov sl, r2
 	b _08127C1C
 	.align 2, 0
-_08127C10: .4byte 0x08580CD0
+_08127C10: .4byte gDecorations
 _08127C14: .4byte 0x08580CE8
 _08127C18:
 	movs r3, #0
@@ -2470,7 +2470,7 @@ _08127C4A:
 	bl MapGridSetMetatileEntryAt
 	b _08127CD2
 	.align 2, 0
-_08127C9C: .4byte 0x08580CD0
+_08127C9C: .4byte gDecorations
 _08127CA0: .4byte 0x0000FFFF
 _08127CA4: .4byte 0x08580CE8
 _08127CA8:
@@ -2550,7 +2550,7 @@ ShowDecorationOnMap: @ 0x08127D08
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08127D34: .4byte 0x08580CD0
+_08127D34: .4byte gDecorations
 _08127D38: .4byte 0x08127D3C
 _08127D3C: @ jump table
 	.4byte .LShowDecorationOnMap_Case0 @ case 0
@@ -2839,7 +2839,7 @@ DecorationItemsMenuAction_AttemptPlace: @ 0x08127F3C
 _08127F6C: .4byte 0x02039E48
 _08127F70: .4byte 0x02039E3F
 _08127F74: .4byte 0x02021C7C
-_08127F78: .4byte 0x085CA7D9
+_08127F78: .4byte gText_CantPlaceInRoom
 _08127F7C: .4byte 0x08127A0D
 _08127F80:
 	bl IsSelectedDecorInThePC
@@ -2886,7 +2886,7 @@ _08127FBC:
 _08127FDC: .4byte 0x02021C40
 _08127FE0: .4byte 0x02039E48
 _08127FE4: .4byte 0x02021C7C
-_08127FE8: .4byte 0x085CA776
+_08127FE8: .4byte gText_NoMoreDecorations
 _08127FEC:
 	ldr r0, _08128000
 	ldr r1, _08128004
@@ -2899,7 +2899,7 @@ _08127FF4:
 	b _08128020
 	.align 2, 0
 _08128000: .4byte 0x02021C7C
-_08128004: .4byte 0x085CA799
+_08128004: .4byte gText_NoMoreDecorations2
 _08128008: .4byte 0x08127A0D
 _0812800C:
 	ldr r4, _08128028
@@ -2916,7 +2916,7 @@ _08128020:
 	bx r0
 	.align 2, 0
 _08128028: .4byte 0x02021C7C
-_0812802C: .4byte 0x085CA768
+_0812802C: .4byte gText_InUseAlready
 _08128030: .4byte 0x08127A0D
 	thumb_func_end DecorationItemsMenuAction_AttemptPlace
 
@@ -3129,7 +3129,7 @@ _081281BE:
 _081281D0: .4byte 0x03005B60
 _081281D4: .4byte gDecorationData_08582134
 _081281D8: .4byte 0x03005AF0
-_081281DC: .4byte 0x08007141
+_081281DC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081281E0:
 	ldr r1, _0812822C
 	movs r0, #0
@@ -3169,7 +3169,7 @@ _081281E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812822C: .4byte 0x08007141
+_0812822C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08128230: .4byte 0x0203A705
 _08128234: .4byte 0x020205AC
 _08128238: .4byte 0x0203A704
@@ -3203,7 +3203,7 @@ _08128264:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08128270: .4byte 0x08580CD0
+_08128270: .4byte gDecorations
 _08128274: .4byte 0x02039E3E
 _08128278: .4byte 0x02039E18
 _0812827C: .4byte 0x08128280
@@ -3431,7 +3431,7 @@ _08128444: .4byte 0x020205AC
 _08128448: .4byte 0x0203A704
 _0812844C: .4byte 0x0203A705
 _08128450: .4byte 0x02021C7C
-_08128454: .4byte 0x085CA75C
+_08128454: .4byte gText_CancelDecorating
 _08128458: .4byte 0x08128B61
 	thumb_func_end AttemptCancelPlaceDecoration
 
@@ -4108,9 +4108,9 @@ AttemptPlaceDecoration_: @ 0x08128928
 	.align 2, 0
 _08128968: .4byte 0x02039E3E
 _0812896C: .4byte 0x02039E18
-_08128970: .4byte 0x08580CD0
+_08128970: .4byte gDecorations
 _08128974: .4byte 0x02021C7C
-_08128978: .4byte 0x085CA745
+_08128978: .4byte gText_PlaceItHere
 _0812897C: .4byte 0x081289AD
 _08128980:
 	movs r0, #0x20
@@ -4129,7 +4129,7 @@ _0812899A:
 	bx r0
 	.align 2, 0
 _081289A0: .4byte 0x02021C7C
-_081289A4: .4byte 0x085CA750
+_081289A4: .4byte gText_CantBePlacedHere
 _081289A8: .4byte 0x08129001
 	thumb_func_end AttemptPlaceDecoration_
 
@@ -4185,7 +4185,7 @@ PlaceDecoration: @ 0x081289CC
 	bl ShowDecorationOnMap
 	b _08128A44
 	.align 2, 0
-_08128A14: .4byte 0x08580CD0
+_08128A14: .4byte gDecorations
 _08128A18: .4byte 0x02039E3E
 _08128A1C: .4byte 0x02039E18
 _08128A20: .4byte 0x03005B60
@@ -4231,7 +4231,7 @@ _08128A64:
 _08128A70: .4byte 0x0203A700
 _08128A74: .4byte 0x03005B60
 _08128A78: .4byte 0x0203A702
-_08128A7C: .4byte 0x08245DCE
+_08128A7C: .4byte SecretBase_EventScript_InitDecorationPlacement
 _08128A80: .4byte 0x020205AC
 _08128A84: .4byte 0x0203A704
 _08128A88: .4byte 0x02036FB8
@@ -4500,7 +4500,7 @@ _08128C7C:
 	bl ScriptContext1_SetupScript
 	b _08128C8C
 	.align 2, 0
-_08128C84: .4byte 0x08245DBB
+_08128C84: .4byte SecretBase_EventScript_ResetDecorationPlacementVars
 _08128C88:
 	bl ScriptContext2_Enable
 _08128C8C:
@@ -5455,7 +5455,7 @@ gpu_pal_decompress_alloc_tag_and_upload: @ 0x08129314
 	bl CreateSprite
 	b _081293AA
 	.align 2, 0
-_08129380: .4byte 0x08580CD0
+_08129380: .4byte gDecorations
 _08129384: .4byte 0x00000BE5
 _08129388: .4byte 0x00000884
 _0812938C: .4byte gDecorationData_083B8098
@@ -5478,7 +5478,7 @@ _081293AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081293B8: .4byte 0x08007141
+_081293B8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end gpu_pal_decompress_alloc_tag_and_upload
 
 	thumb_func_start AddDecorationIconObjectFromIconTable
@@ -5689,7 +5689,7 @@ AddDecorationIconObjectFromEventObject: @ 0x081294A4
 	b _081295A2
 	.align 2, 0
 _08129570: .4byte 0x02039E5C
-_08129574: .4byte 0x08580CD0
+_08129574: .4byte gDecorations
 _08129578: .4byte 0x00000884
 _0812957C: .4byte gDecorationData_083B8098
 _08129580: .4byte gDecorationData_085821D8
@@ -5715,7 +5715,7 @@ _081295A2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081295B0: .4byte 0x08007141
+_081295B0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end AddDecorationIconObjectFromEventObject
 
 	thumb_func_start AddDecorationIconObject
@@ -5964,7 +5964,7 @@ _08129782:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08129788: .4byte 0x08580CD0
+_08129788: .4byte gDecorations
 _0812978C: .4byte 0x02039E48
 _08129790: .4byte 0x0203A710
 _08129794: .4byte 0x02036FB8
@@ -6136,7 +6136,7 @@ _081298AE:
 	.align 2, 0
 _081298C8: .4byte 0x0203A710
 _081298CC: .4byte 0x02039E48
-_081298D0: .4byte 0x08580CD0
+_081298D0: .4byte gDecorations
 _081298D4: .4byte 0x02036FB8
 _081298D8: .4byte 0x0203A790
 	thumb_func_end ClearRearrangementNonSprites
@@ -6191,7 +6191,7 @@ _08129918:
 	b _08129984
 	.align 2, 0
 _0812993C: .4byte 0x02037C74
-_08129940: .4byte 0x08245DDD
+_08129940: .4byte SecretBase_EventScript_ShowRecordMixTrainer
 _08129944:
 	bl ScriptContext2_Enable
 	adds r0, r5, #0
@@ -6225,7 +6225,7 @@ _08129984:
 	bx r0
 	.align 2, 0
 _0812998C: .4byte 0x02021C7C
-_08129990: .4byte 0x085CA867
+_08129990: .4byte gText_DecorationReturnedToPC
 _08129994: .4byte 0x08129D55
 _08129998: .4byte 0x02036FB8
 	thumb_func_end Task_PutAwayDecoration
@@ -6302,7 +6302,7 @@ _08129A18: .4byte 0x020205AC
 _08129A1C: .4byte 0x03005B30
 _08129A20: .4byte gDecorationData_085822E8
 _08129A24: .4byte 0x03005AF0
-_08129A28: .4byte 0x08007141
+_08129A28: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129A2C:
 	ldr r1, _08129A98
 	movs r0, #0
@@ -6358,7 +6358,7 @@ _08129A34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08129A98: .4byte 0x08007141
+_08129A98: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129A9C: .4byte 0x0203A705
 _08129AA0: .4byte 0x020205AC
 _08129AA4: .4byte 0x0203A704
@@ -6573,9 +6573,9 @@ AttemptCancelPutAwayDecoration: @ 0x08129BE8
 _08129C48: .4byte 0x03005B60
 _08129C4C: .4byte 0x020205AC
 _08129C50: .4byte 0x0203A704
-_08129C54: .4byte 0x08007141
+_08129C54: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129C58: .4byte 0x02021C7C
-_08129C5C: .4byte 0x085CA835
+_08129C5C: .4byte gText_StopPuttingAwayDecorations
 _08129C60: .4byte 0x0812A1FD
 	thumb_func_end AttemptCancelPutAwayDecoration
 
@@ -6599,7 +6599,7 @@ AttemptPutAwayDecoration_: @ 0x08129C64
 	.align 2, 0
 _08129C88: .4byte 0x0203A790
 _08129C8C: .4byte 0x02021C7C
-_08129C90: .4byte 0x085CA852
+_08129C90: .4byte gText_ReturnDecorationToPC
 _08129C94: .4byte 0x0812A1AD
 _08129C98:
 	lsls r1, r5, #2
@@ -6662,9 +6662,9 @@ _08129D04:
 _08129D10: .4byte 0x03005B68
 _08129D14: .4byte 0x020205AC
 _08129D18: .4byte 0x0203A704
-_08129D1C: .4byte 0x08007141
+_08129D1C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129D20: .4byte 0x02021C7C
-_08129D24: .4byte 0x085CA835
+_08129D24: .4byte gText_StopPuttingAwayDecorations
 _08129D28: .4byte 0x0812A1FD
 _08129D2C:
 	ldr r4, _08129D48
@@ -6681,7 +6681,7 @@ _08129D40:
 	bx r0
 	.align 2, 0
 _08129D48: .4byte 0x02021C7C
-_08129D4C: .4byte 0x085CA842
+_08129D4C: .4byte gText_NoDecorationHere
 _08129D50: .4byte 0x08129D55
 	thumb_func_end AttemptPutAwayDecoration_
 
@@ -6728,7 +6728,7 @@ SetDecorRearrangementShape: @ 0x08129D7C
 	strb r0, [r3, #1]
 	b _08129DFE
 	.align 2, 0
-_08129D9C: .4byte 0x08580CD0
+_08129D9C: .4byte gDecorations
 _08129DA0:
 	cmp r1, #1
 	bne _08129DAC
@@ -6842,7 +6842,7 @@ SetCameraSpritePosition: @ 0x08129E04
 	.align 2, 0
 _08129E5C: .4byte 0x020205AC
 _08129E60: .4byte 0x0203A704
-_08129E64: .4byte 0x08007141
+_08129E64: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129E68: .4byte 0x0203A705
 	thumb_func_end SetCameraSpritePosition
 
@@ -7067,7 +7067,7 @@ _08129FD8:
 	b _0812A040
 	.align 2, 0
 _0812A020: .4byte 0x02039E48
-_0812A024: .4byte 0x08580CD0
+_0812A024: .4byte gDecorations
 _0812A028: .4byte 0x0203A710
 _0812A02C: .4byte 0x0203A790
 _0812A030:
@@ -7170,7 +7170,7 @@ _0812A0D4:
 	.align 2, 0
 _0812A0E4: .4byte 0x02039E48
 _0812A0E8: .4byte 0x0203A790
-_0812A0EC: .4byte 0x08580CD0
+_0812A0EC: .4byte gDecorations
 _0812A0F0: .4byte 0x0203A710
 	thumb_func_end MarkSpriteDecorsInBoundsForRemoval
 
@@ -7453,7 +7453,7 @@ _0812A308:
 	bl ScriptContext1_SetupScript
 	b _0812A318
 	.align 2, 0
-_0812A310: .4byte 0x08245DBB
+_0812A310: .4byte SecretBase_EventScript_ResetDecorationPlacementVars
 _0812A314:
 	bl ScriptContext2_Enable
 _0812A318:
@@ -7608,7 +7608,7 @@ _0812A428: .4byte 0x02039E3E
 _0812A42C: .4byte 0x02039E18
 _0812A430: .4byte 0x08580CD1
 _0812A434: .4byte 0x02021C7C
-_0812A438: .4byte 0x085CA812
+_0812A438: .4byte gText_DecorationWillBeDiscarded
 _0812A43C: .4byte 0x0812A469
 _0812A440:
 	ldr r4, _0812A45C
@@ -7625,7 +7625,7 @@ _0812A454:
 	bx r0
 	.align 2, 0
 _0812A45C: .4byte 0x02021C7C
-_0812A460: .4byte 0x085CA7F2
+_0812A460: .4byte gText_CantThrowAwayInUse
 _0812A464: .4byte 0x08127A0D
 	thumb_func_end DecorationItemsMenuAction_AttemptToss
 
@@ -7685,7 +7685,7 @@ _0812A4D4: .4byte 0x02039E18
 _0812A4D8: .4byte 0x02039E3F
 _0812A4DC: .4byte 0x02039E1D
 _0812A4E0: .4byte 0x02021C7C
-_0812A4E4: .4byte 0x085CA829
+_0812A4E4: .4byte gText_DecorationThrownAway
 _0812A4E8: .4byte 0x08127A0D
 	thumb_func_end TossDecoration
 

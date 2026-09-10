@@ -104,7 +104,7 @@ FldEff_UseFlash: @ 0x08137224
 	bx r0
 	.align 2, 0
 _0813723C: .4byte 0x00000888
-_08137240: .4byte 0x08257EE2
+_08137240: .4byte EventScript_UseFlash
 	thumb_func_end FldEff_UseFlash
 
 	thumb_func_start CB2_ChangeMapMain

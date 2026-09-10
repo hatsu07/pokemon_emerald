@@ -1467,8 +1467,8 @@ _0818F23C: .4byte 0xFFFFFC00
 _0818F240: .4byte 0x00000D64
 _0818F244: .4byte 0x0203B958
 _0818F248: .4byte 0x00000D25
-_0818F24C: .4byte 0x082FACB4
-_0818F250: .4byte 0x082F0D54
+_0818F24C: .4byte gBitTable
+_0818F250: .4byte gSpeciesInfo
 _0818F254: .4byte 0x00000CAA
 _0818F258: .4byte 0x02024190
 _0818F25C:
@@ -1854,7 +1854,7 @@ _0818F524:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818F55C: .4byte 0x082F0D54
+_0818F55C: .4byte gSpeciesInfo
 	thumb_func_end CalcDomeMonStats
 
 	thumb_func_start SwapDomeTrainers
@@ -2634,7 +2634,7 @@ _0818FB72:
 	bne _0818FB4C
 	b _0818FC06
 	.align 2, 0
-_0818FB78: .4byte 0x082FACB4
+_0818FB78: .4byte gBitTable
 _0818FB7C:
 	movs r3, #0
 	mov sb, sp
@@ -2721,7 +2721,7 @@ _0818FC06:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818FC18: .4byte 0x082FACB4
+_0818FC18: .4byte gBitTable
 	thumb_func_end SelectOpponentMonsFromParty
 
 	thumb_func_start GetTypeEffectivenessPoints
@@ -2755,7 +2755,7 @@ _0818FC4C:
 	b _0818FDB2
 	.align 2, 0
 _0818FC50: .4byte 0x0000FFFF
-_0818FC54: .4byte 0x082ED220
+_0818FC54: .4byte gBattleMoves
 _0818FC58:
 	ldr r1, _0818FC84
 	lsls r0, r4, #3
@@ -2780,7 +2780,7 @@ _0818FC58:
 	movs r2, #8
 	b _0818FD00
 	.align 2, 0
-_0818FC84: .4byte 0x082F0D54
+_0818FC84: .4byte gSpeciesInfo
 _0818FC88:
 	ldr r0, _0818FD14
 	adds r1, r6, r0
@@ -2857,7 +2857,7 @@ _0818FD06:
 	beq _0818FD20
 	b _0818FDB0
 	.align 2, 0
-_0818FD14: .4byte 0x082EBB38
+_0818FD14: .4byte gTypeEffectiveness
 _0818FD18:
 	ldr r0, [sp]
 	cmp r0, #2
@@ -3743,7 +3743,7 @@ _08190418:
 	str r0, [r2, #0x1c]
 	b _0819044C
 	.align 2, 0
-_0819042C: .4byte 0x08007141
+_0819042C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08190430:
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
@@ -3799,7 +3799,7 @@ _0819047C:
 	str r0, [r2, #0x1c]
 	b _081904B4
 	.align 2, 0
-_08190490: .4byte 0x08007141
+_08190490: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08190494:
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
@@ -3859,7 +3859,7 @@ _081904E8:
 	str r0, [r2, #0x1c]
 	b _0819051C
 	.align 2, 0
-_081904FC: .4byte 0x08007141
+_081904FC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08190500:
 	lsls r1, r1, #0x10
 	ldr r0, _08190520
@@ -3917,7 +3917,7 @@ _08190552:
 	str r0, [r2, #0x1c]
 	b _0819058C
 	.align 2, 0
-_08190568: .4byte 0x08007141
+_08190568: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0819056C:
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
@@ -7775,7 +7775,7 @@ _08192426:
 	bl StringAppend
 	b _08192492
 	.align 2, 0
-_0819244C: .4byte 0x082E3564
+_0819244C: .4byte gTrainerClassNames
 _08192450: .4byte 0x02021C40
 _08192454: .4byte 0x000003FF
 _08192458: .4byte 0x03005AF0
@@ -7852,7 +7852,7 @@ _081924D2:
 	.align 2, 0
 _081924F4: .4byte 0x02021C54
 _081924F8: .4byte 0x02021C40
-_081924FC: .4byte 0x082EA31C
+_081924FC: .4byte gSpeciesNames
 _08192500: .4byte gBattleDomeSpeciesNameTextYCoords
 _08192504: .4byte 0x000003FF
 _08192508: .4byte 0x03005AF0
@@ -8211,7 +8211,7 @@ _081927B2:
 	.align 2, 0
 _081927DC: .4byte 0x03005AF0
 _081927E0: .4byte 0x00000F0A
-_081927E4: .4byte 0x082EF1A0
+_081927E4: .4byte gNatureStatTable
 _081927E8:
 	cmp r0, #0
 	bge _08192808
@@ -8385,7 +8385,7 @@ _081928E8:
 _08192928: .4byte 0x0203B958
 _0819292C: .4byte 0x03005AF0
 _08192930: .4byte 0x00000D64
-_08192934: .4byte 0x082EF1A0
+_08192934: .4byte gNatureStatTable
 _08192938:
 	cmp r0, #0
 	bge _08192958
@@ -10681,7 +10681,7 @@ _08193B6C:
 	.align 2, 0
 _08193B8C: .4byte 0x00000D64
 _08193B90: .4byte 0x0203B958
-_08193B94: .4byte 0x082ED220
+_08193B94: .4byte gBattleMoves
 _08193B98:
 	cmp r6, #1
 	bne _08193BA0
@@ -10769,7 +10769,7 @@ _08193BCE:
 _08193C38: .4byte 0x03005AF0
 _08193C3C: .4byte 0x00000D64
 _08193C40: .4byte 0x0203B958
-_08193C44: .4byte 0x082F0D54
+_08193C44: .4byte gSpeciesInfo
 _08193C48:
 	lsls r0, r1, #3
 	subs r0, r0, r1
@@ -10795,7 +10795,7 @@ _08193C54:
 	adds r1, r3, r0
 	b _08193CB8
 	.align 2, 0
-_08193C78: .4byte 0x082F0D54
+_08193C78: .4byte gSpeciesInfo
 _08193C7C:
 	movs r0, #0x29
 	ands r0, r5
@@ -11367,7 +11367,7 @@ _0819410C:
 	subs r1, #2
 	b _0819418A
 	.align 2, 0
-_0819414C: .4byte 0x085ABD18
+_0819414C: .4byte gText_BattleTourney
 _08194150: .4byte 0x03005AF0
 _08194154: .4byte 0x00000D24
 _08194158: .4byte 0x02022AE0
@@ -11816,8 +11816,8 @@ _081944DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081944EC: .4byte 0x085D678C
-_081944F0: .4byte 0x085D688C
+_081944EC: .4byte gBattleDomeTourneyTreeLineSectionPointers
+_081944F0: .4byte gBattleDomeTourneyTreeLineSectionCounts
 	thumb_func_end DrawTourneyAdvancementLine
 
 	thumb_func_start Task_HandleStaticTourneyTreeInput
@@ -13029,8 +13029,8 @@ _08194EAC: .4byte 0xFFFFFC00
 _08194EB0: .4byte 0x0203B958
 _08194EB4: .4byte 0x00000D64
 _08194EB8: .4byte 0x00000D25
-_08194EBC: .4byte 0x082F0D54
-_08194EC0: .4byte 0x082FACB4
+_08194EBC: .4byte gSpeciesInfo
+_08194EC0: .4byte gBitTable
 _08194EC4:
 	cmp r1, r0
 	bne _08194EF0
@@ -13641,7 +13641,7 @@ _08195282:
 _08195370: .4byte 0x03005AF0
 _08195374: .4byte 0x00000D64
 _08195378: .4byte 0x0203B958
-_0819537C: .4byte 0x082F0D54
+_0819537C: .4byte gSpeciesInfo
 _08195380: .4byte 0x00000D25
 _08195384:
 	ldr r3, [sp, #0xc]
@@ -13854,7 +13854,7 @@ CallBattleDomeFunction: @ 0x08195510
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0819551C: .4byte 0x082E383C
+_0819551C: .4byte gTrainers
 _08195520: .4byte 0x000064C3
 	thumb_func_end CallBattleDomeFunction
 
@@ -13866,7 +13866,7 @@ GetDomeBrainTrainerClass: @ 0x08195524
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_08195530: .4byte 0x082E383C
+_08195530: .4byte gTrainers
 _08195534: .4byte 0x000064C1
 	thumb_func_end GetDomeBrainTrainerClass
 

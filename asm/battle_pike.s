@@ -864,7 +864,7 @@ _081A7416:
 	bne _081A749C
 	b _081A749A
 	.align 2, 0
-_081A7440: .4byte 0x082F0D54
+_081A7440: .4byte gSpeciesInfo
 _081A7444:
 	ldr r0, _081A745C
 	lsls r1, r2, #3
@@ -879,7 +879,7 @@ _081A7444:
 	bne _081A749C
 	b _081A749A
 	.align 2, 0
-_081A745C: .4byte 0x082F0D54
+_081A745C: .4byte gSpeciesInfo
 _081A7460:
 	ldr r1, _081A7480
 	lsls r0, r2, #3
@@ -898,7 +898,7 @@ _081A7460:
 	bne _081A749C
 	b _081A749A
 	.align 2, 0
-_081A7480: .4byte 0x082F0D54
+_081A7480: .4byte gSpeciesInfo
 _081A7484:
 	ldr r0, _081A74A4
 	lsls r1, r2, #3
@@ -918,7 +918,7 @@ _081A749C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A74A4: .4byte 0x082F0D54
+_081A74A4: .4byte gSpeciesInfo
 	thumb_func_end DoesTypePreventStatus
 
 	thumb_func_start TryInflictRandomStatus
@@ -1680,8 +1680,8 @@ _081A7A62:
 	bx r1
 	.align 2, 0
 _081A7A74: .4byte 0x020243E8
-_081A7A78: .4byte 0x082F0D54
-_081A7A7C: .4byte 0x082F00B4
+_081A7A78: .4byte gSpeciesInfo
+_081A7A7C: .4byte gExperienceTables
 	thumb_func_end TryGenerateBattlePikeWildMon
 
 	thumb_func_start GetBattlePikeWildMonHeaderId

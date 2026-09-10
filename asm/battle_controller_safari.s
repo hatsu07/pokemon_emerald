@@ -54,7 +54,7 @@ SafariBufferRunCommand: @ 0x081592C4
 	b _08159310
 	.align 2, 0
 _081592F8: .4byte 0x02023D0C
-_081592FC: .4byte 0x082FACB4
+_081592FC: .4byte gBitTable
 _08159300: .4byte 0x02023D08
 _08159304: .4byte 0x02022D08
 _08159308: .4byte gBattleControllerSafariData_085ACD28
@@ -280,7 +280,7 @@ _081594BC:
 _081594C0: .4byte 0x020205AC
 _081594C4: .4byte 0x02023E88
 _081594C8: .4byte 0x02023D08
-_081594CC: .4byte 0x08007141
+_081594CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteOnHealthboxSpriteCallbackDummy
 
 	thumb_func_start SafariCompleteOnInactiveTextPrinter
@@ -324,7 +324,7 @@ _0815950C:
 _08159510: .4byte 0x020205AC
 _08159514: .4byte 0x03005AD0
 _08159518: .4byte 0x02023D08
-_0815951C: .4byte 0x08007141
+_0815951C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteWhenChosePokeblock
 
 	thumb_func_start SafariSetBattleEndCallbacks
@@ -528,7 +528,7 @@ _081596A6:
 	bx r0
 	.align 2, 0
 _081596B0: .4byte 0x02023D0C
-_081596B4: .4byte 0x082FACB4
+_081596B4: .4byte gBitTable
 	thumb_func_end SafariBufferExecCompleted
 
 	thumb_func_start SafariHandleBallThrowAnim
@@ -714,7 +714,7 @@ SafariHandleDrawTrainerPic: @ 0x0815973C
 _081597F4: .4byte 0x03005AF0
 _081597F8: .4byte 0x02023D08
 _081597FC: .4byte 0x02024640
-_08159800: .4byte 0x082D95BC
+_08159800: .4byte gTrainerBackPicCoords
 _08159804: .4byte 0x02023E88
 _08159808: .4byte 0x020205AC
 _0815980C: .4byte 0x0000FFFE
@@ -991,7 +991,7 @@ _08159A20: .4byte 0x02023D08
 _08159A24: .4byte 0x08159991
 _08159A28: .4byte gBattleControllerSafariData_085ABB86
 _08159A2C: .4byte 0x02024150
-_08159A30: .4byte 0x085ABB4D
+_08159A30: .4byte gText_WhatWillPkmnDo2
 _08159A34: .4byte 0x02022AE0
 	thumb_func_end SafariHandleChooseAction
 

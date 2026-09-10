@@ -1321,7 +1321,7 @@ _081CB438:
 	bx r0
 	.align 2, 0
 _081CB440: .4byte 0x03005B68
-_081CB444: .4byte 0x082FA8CC
+_081CB444: .4byte gSineTable
 _081CB448: .4byte sMatchCallPokeball_Pal
 _081CB44C: .4byte 0x02037454
 _081CB450: .4byte 0x02037C74
@@ -1468,7 +1468,7 @@ PrintNumberRegisteredLabel: @ 0x081CB564
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB578: .4byte 0x085CB6AE
+_081CB578: .4byte gText_NumberRegistered
 	thumb_func_end PrintNumberRegisteredLabel
 
 	thumb_func_start PrintNumberRegistered
@@ -1505,7 +1505,7 @@ PrintNumberOfBattlesLabel: @ 0x081CB5A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB5BC: .4byte 0x085CB6B8
+_081CB5BC: .4byte gText_NumberOfBattles
 	thumb_func_end PrintNumberOfBattlesLabel
 
 	thumb_func_start PrintNumberOfBattles
@@ -1851,7 +1851,7 @@ PrintCallingDots: @ 0x081CB82C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB850: .4byte 0x085F4194
+_081CB850: .4byte sText_CallingDots
 	thumb_func_end PrintCallingDots
 
 	thumb_func_start WaitForCallingDotsText
@@ -1887,7 +1887,7 @@ PrintTrainerIsCloseBy: @ 0x081CB86C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB890: .4byte 0x085CB7A8
+_081CB890: .4byte gText_TrainerCloseBy
 	thumb_func_end PrintTrainerIsCloseBy
 
 	thumb_func_start WaitForTrainerIsCloseByText
@@ -2258,9 +2258,9 @@ _081CBB54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CBB5C: .4byte 0x082D8EE4
+_081CBB5C: .4byte gTrainerFrontPicTable
 _081CBB60: .4byte 0x00001828
-_081CBB64: .4byte 0x082D91CC
+_081CBB64: .4byte gTrainerFrontPicPaletteTable
 _081CBB68: .4byte 0x00002028
 _081CBB6C: .4byte 0x00001824
 _081CBB70: .4byte 0x081CBB95
@@ -2287,7 +2287,7 @@ WaitForTrainerPic: @ 0x081CBB80
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_081CBB90: .4byte 0x08007141
+_081CBB90: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WaitForTrainerPic
 
 	thumb_func_start SpriteCB_TrainerPicSlideOnscreen
@@ -2342,7 +2342,7 @@ _081CBBEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CBBF4: .4byte 0x08007141
+_081CBBF4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TrainerPicSlideOnscreen
 
 	thumb_func_start SpriteCB_MatchCallTrainerPicSlideOffscreen
@@ -2370,7 +2370,7 @@ _081CBC1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CBC24: .4byte 0x08007141
+_081CBC24: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MatchCallTrainerPicSlideOffscreen
 
 	thumb_func_start PokenavCallback_Init_RegionMap
@@ -4759,7 +4759,7 @@ _081CCE5C:
 	movs r4, #0
 	b _081CCE70
 	.align 2, 0
-_081CCE64: .4byte 0x082EA31C
+_081CCE64: .4byte gSpeciesNames
 _081CCE68:
 	adds r3, #1
 	adds r0, r4, #1
@@ -5431,7 +5431,7 @@ _081CD39E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CD3AC: .4byte 0x082DDA1C
+_081CD3AC: .4byte gMonFrontPicTable
 	thumb_func_end ConditionGraphDrawMonPic
 
 	thumb_func_start GetMonListCount
@@ -7267,7 +7267,7 @@ _081CE23E:
 	b _081CE286
 	.align 2, 0
 _081CE274: .4byte 0x00001806
-_081CE278: .4byte 0x08007141
+_081CE278: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081CE27C: .4byte 0x020205AC
 _081CE280:
 	adds r1, r5, r4
@@ -8968,7 +8968,7 @@ PrintSearchResultListMenuItems: @ 0x081CEEE8
 	.align 2, 0
 _081CEF40: .4byte 0x02021C40
 _081CEF44: .4byte 0x02021C54
-_081CEF48: .4byte 0x085CB81B
+_081CEF48: .4byte gText_NumberIndex
 	thumb_func_end PrintSearchResultListMenuItems
 
 	thumb_func_start CreateSearchResultsList

@@ -170,7 +170,7 @@ _080FD9F4:
 	bl DisplayItemMessageInBattlePyramid
 	b _080FDA12
 	.align 2, 0
-_080FDA00: .4byte 0x085C9556
+_080FDA00: .4byte gText_DadsAdvice
 _080FDA04: .4byte 0x081C5F25
 _080FDA08:
 	ldr r2, _080FDA18
@@ -197,7 +197,7 @@ DisplayDadsAdviceCannotUseItemMessage: @ 0x080FDA1C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDA30: .4byte 0x085C9556
+_080FDA30: .4byte gText_DadsAdvice
 	thumb_func_end DisplayDadsAdviceCannotUseItemMessage
 
 	thumb_func_start DisplayCannotDismountBikeMessage
@@ -212,7 +212,7 @@ DisplayCannotDismountBikeMessage: @ 0x080FDA34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDA48: .4byte 0x085C957F
+_080FDA48: .4byte sText_CantDismountBike
 	thumb_func_end DisplayCannotDismountBikeMessage
 
 	thumb_func_start CleanUpAfterFailingToUseRegisteredKeyItemOnField
@@ -607,7 +607,7 @@ _080FDD4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDD50: .4byte 0x085C95D3
+_080FDD50: .4byte sText_ItemFinderNothing
 _080FDD54: .4byte 0x080FDE21
 	thumb_func_end ItemUseOnFieldCB_Itemfinder
 
@@ -1483,7 +1483,7 @@ _080FE3A4:
 _080FE3AC: .4byte 0x03005B68
 _080FE3B0: .4byte 0x02036FF0
 _080FE3B4: .4byte gItemUseFacingDirectionOrder
-_080FE3B8: .4byte 0x085C95B6
+_080FE3B8: .4byte sText_ItemFinderOnTop
 _080FE3BC: .4byte 0x080FDE21
 	thumb_func_end Task_StandingOnHiddenItem
 
@@ -1622,7 +1622,7 @@ ItemUseOutOfBattle_CoinCase: @ 0x080FE488
 	.align 2, 0
 _080FE4D0: .4byte 0x02021C40
 _080FE4D4: .4byte 0x02021C7C
-_080FE4D8: .4byte 0x085C95F0
+_080FE4D8: .4byte sText_CoinCase
 _080FE4DC: .4byte 0x03005B60
 _080FE4E0: .4byte 0x081AB969
 _080FE4E4:
@@ -1672,7 +1672,7 @@ ItemUseOutOfBattle_PowderJar: @ 0x080FE4F8
 	.align 2, 0
 _080FE53C: .4byte 0x02021C40
 _080FE540: .4byte 0x02021C7C
-_080FE544: .4byte 0x085C96CE
+_080FE544: .4byte sText_PowderQty
 _080FE548: .4byte 0x03005B60
 _080FE54C: .4byte 0x081AB969
 _080FE550:
@@ -1753,7 +1753,7 @@ ItemUseOnFieldCB_Berry: @ 0x080FE5C8
 	bx r0
 	.align 2, 0
 _080FE5F0: .4byte 0x0203CB48
-_080FE5F4: .4byte 0x08244E9D
+_080FE5F4: .4byte BerryTree_EventScript_CheckWatering
 	thumb_func_end ItemUseOnFieldCB_Berry
 
 	thumb_func_start ItemUseOutOfBattle_WailmerPail
@@ -1821,7 +1821,7 @@ ItemUseOnFieldCB_WailmerPailBerry: @ 0x080FE65C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE67C: .4byte 0x08244ED8
+_080FE67C: .4byte BerryTree_EventScript_WaterBerryFromOverworld
 	thumb_func_end ItemUseOnFieldCB_WailmerPailBerry
 
 	thumb_func_start TryToWaterSudowoodo
@@ -1883,7 +1883,7 @@ ItemUseOnFieldCB_WailmerPailSudowoodo: @ 0x080FE6D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE6F0: .4byte 0x08222A99
+_080FE6F0: .4byte BattleFrontier_OutsideEast_EventScript_WaterSudowoodo
 	thumb_func_end ItemUseOnFieldCB_WailmerPailSudowoodo
 
 	thumb_func_start ItemUseOutOfBattle_Medicine
@@ -2001,7 +2001,7 @@ ItemUseOutOfBattle_TMHM: @ 0x080FE79C
 	b _080FE7D4
 	.align 2, 0
 _080FE7BC: .4byte 0x0203CB48
-_080FE7C0: .4byte 0x085C960E
+_080FE7C0: .4byte sText_BootedUpHM
 _080FE7C4: .4byte 0x080FE7E5
 _080FE7C8:
 	ldr r2, _080FE7DC
@@ -2014,7 +2014,7 @@ _080FE7D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE7DC: .4byte 0x085C9600
+_080FE7DC: .4byte sText_BootedUpTM
 _080FE7E0: .4byte 0x080FE7E5
 	thumb_func_end ItemUseOutOfBattle_TMHM
 
@@ -2082,7 +2082,7 @@ _080FE85C: .4byte 0x02021C40
 _080FE860: .4byte 0x0203CB48
 _080FE864: .4byte 0x082EACC4
 _080FE868: .4byte 0x02021C7C
-_080FE86C: .4byte 0x085C961D
+_080FE86C: .4byte sText_TMHMContainedVar1
 _080FE870: .4byte 0x080FE875
 	thumb_func_end task08_0809AD8C
 
@@ -2148,7 +2148,7 @@ RemoveUsedItem: @ 0x080FE8A8
 _080FE8EC: .4byte 0x0203CB48
 _080FE8F0: .4byte 0x02021C54
 _080FE8F4: .4byte 0x02021C7C
-_080FE8F8: .4byte 0x085C9644
+_080FE8F8: .4byte gText_PlayerUsedVar2
 _080FE8FC:
 	bl UpdatePyramidBagList
 	bl UpdatePyramidBagCursorPos
@@ -2194,7 +2194,7 @@ _080FE93C:
 	bl DisplayItemMessage
 	b _080FE966
 	.align 2, 0
-_080FE954: .4byte 0x085C9654
+_080FE954: .4byte gText_RepelEffectsLingered
 _080FE958: .4byte 0x081AB969
 _080FE95C:
 	ldr r1, _080FE96C
@@ -2206,7 +2206,7 @@ _080FE966:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE96C: .4byte 0x085C9654
+_080FE96C: .4byte gText_RepelEffectsLingered
 _080FE970: .4byte 0x081C5F25
 	thumb_func_end ItemUseOutOfBattle_Repel
 
@@ -2368,7 +2368,7 @@ _080FEAB4: .4byte 0x02021C54
 _080FEAB8: .4byte 0x000008AD
 _080FEABC: .4byte 0x000008AE
 _080FEAC0: .4byte 0x02021C7C
-_080FEAC4: .4byte 0x085C9675
+_080FEAC4: .4byte sText_UsedVar2WildLured
 _080FEAC8:
 	ldr r0, _080FEAF4
 	bl FlagSet
@@ -2394,7 +2394,7 @@ _080FEADC:
 _080FEAF4: .4byte 0x000008AE
 _080FEAF8: .4byte 0x000008AD
 _080FEAFC: .4byte 0x02021C7C
-_080FEB00: .4byte 0x085C9699
+_080FEB00: .4byte sText_UsedVar2WildRepelled
 _080FEB04: .4byte 0x03005B60
 _080FEB08: .4byte 0x080FEA21
 	thumb_func_end ItemUseOutOfBattle_BlackWhiteFlute
@@ -2695,7 +2695,7 @@ _080FED50: .4byte 0x02023D12
 _080FED54: .4byte 0x0202415C
 _080FED58: .4byte 0x02024190
 _080FED5C: .4byte 0x0203CB48
-_080FED60: .4byte 0x085C9AF7
+_080FED60: .4byte gText_WontHaveEffect
 _080FED64: .4byte 0x081AB969
 _080FED68:
 	ldr r1, _080FED74
@@ -2704,7 +2704,7 @@ _080FED68:
 	bl DisplayItemMessageInBattlePyramid
 	b _080FED8C
 	.align 2, 0
-_080FED74: .4byte 0x085C9AF7
+_080FED74: .4byte gText_WontHaveEffect
 _080FED78: .4byte 0x081C5F25
 _080FED7C:
 	ldr r0, _080FED94

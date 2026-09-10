@@ -1952,7 +1952,7 @@ _081AEF8C:
 	strh r0, [r4, #0x24]
 	b _081AEFB6
 	.align 2, 0
-_081AEF94: .4byte 0x082FA8CC
+_081AEF94: .4byte gSineTable
 _081AEF98:
 	movs r0, #0x34
 	ldrsh r3, [r4, r0]
@@ -1979,7 +1979,7 @@ _081AEFBC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AEFC4: .4byte 0x082FA8CC
+_081AEFC4: .4byte gSineTable
 	thumb_func_end SpriteCallback_ScrollIndicatorArrow
 
 	thumb_func_start AddScrollIndicatorArrowObject
@@ -2049,9 +2049,9 @@ AddScrollIndicatorArrowObject: @ 0x081AEFC8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AF04C: .4byte 0x085DFAFC
+_081AF04C: .4byte sSpriteTemplate_ScrollArrowIndicator
 _081AF050: .4byte 0x020205AC
-_081AF054: .4byte 0x085DFAB4
+_081AF054: .4byte sScrollIndicatorTemplates
 	thumb_func_end AddScrollIndicatorArrowObject
 
 	thumb_func_start AddScrollIndicatorArrowPair
@@ -2096,7 +2096,7 @@ AddScrollIndicatorArrowPair: @ 0x081AF058
 _081AF0A4: .4byte gScrollIndicatorArrow_Gfx
 _081AF0A8: .4byte 0xFFFF0000
 _081AF0AC: .4byte 0x0000FFFF
-_081AF0B0: .4byte 0x085DFB60
+_081AF0B0: .4byte sRedInterface_Pal
 _081AF0B4:
 	ldr r0, _081AF164
 	str r0, [sp, #0xc]
@@ -2185,7 +2185,7 @@ _081AF154:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AF164: .4byte 0x085DFB60
+_081AF164: .4byte sRedInterface_Pal
 _081AF168: .4byte 0x081AF1DD
 _081AF16C: .4byte 0x03005B68
 _081AF170: .4byte 0x0000FFFF
@@ -2671,13 +2671,13 @@ _081AF4CE:
 	bx r0
 	.align 2, 0
 _081AF4E0: .4byte 0x085DFB14
-_081AF4E4: .4byte 0x085DFB18
-_081AF4E8: .4byte 0x085DFB2C
-_081AF4EC: .4byte 0x085DFB30
-_081AF4F0: .4byte 0x085DFB1C
-_081AF4F4: .4byte 0x085DFB28
-_081AF4F8: .4byte 0x085DFB20
-_081AF4FC: .4byte 0x085DFB24
+_081AF4E4: .4byte sSubsprite_RedOutline2
+_081AF4E8: .4byte sSubsprite_RedOutline7
+_081AF4EC: .4byte sSubsprite_RedOutline8
+_081AF4F0: .4byte sSubsprite_RedOutline3
+_081AF4F4: .4byte sSubsprite_RedOutline6
+_081AF4F8: .4byte sSubsprite_RedOutline4
+_081AF4FC: .4byte sSubsprite_RedOutline5
 	thumb_func_end ListMenuSetUpRedOutlineCursorSpriteOamTable
 
 	thumb_func_start ListMenuAddRedOutlineCursorObject
@@ -2721,7 +2721,7 @@ ListMenuAddRedOutlineCursorObject: @ 0x081AF500
 _081AF54C: .4byte gListMenuRedOutlineCursor_Gfx
 _081AF550: .4byte 0xFFFF0000
 _081AF554: .4byte 0x0000FFFF
-_081AF558: .4byte 0x085DFB60
+_081AF558: .4byte sRedInterface_Pal
 _081AF55C:
 	ldr r0, _081AF654
 	str r0, [sp, #0x20]
@@ -2843,7 +2843,7 @@ _081AF646:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AF654: .4byte 0x085DFB60
+_081AF654: .4byte sRedInterface_Pal
 _081AF658: .4byte 0x081AF3BD
 _081AF65C: .4byte 0x03005B68
 _081AF660: .4byte gDummySpriteTemplate
@@ -2953,7 +2953,7 @@ _081AF720:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF730: .4byte 0x082FA8CC
+_081AF730: .4byte gSineTable
 	thumb_func_end SpriteCallback_RedArrowCursor
 
 	thumb_func_start ListMenuDummyTask
@@ -2999,7 +2999,7 @@ ListMenuAddRedArrowCursorObject: @ 0x081AF738
 _081AF77C: .4byte gListMenuRedArrowCursor_Gfx
 _081AF780: .4byte 0xFFFF0000
 _081AF784: .4byte 0x0000FFFF
-_081AF788: .4byte 0x085DFB60
+_081AF788: .4byte sRedInterface_Pal
 _081AF78C:
 	ldr r0, _081AF828
 	str r0, [sp, #0x20]
@@ -3079,10 +3079,10 @@ _081AF81E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AF828: .4byte 0x085DFB60
+_081AF828: .4byte sRedInterface_Pal
 _081AF82C: .4byte 0x081AF735
 _081AF830: .4byte 0x03005B68
-_081AF834: .4byte 0x085DFB48
+_081AF834: .4byte sSpriteTemplate_RedArrowCursor
 _081AF838: .4byte 0x020205AC
 _081AF83C: .4byte 0x0000FFFF
 	thumb_func_end ListMenuAddRedArrowCursorObject

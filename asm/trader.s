@@ -215,7 +215,7 @@ _08133B48:
 	bx r0
 	.align 2, 0
 _08133B94: .4byte 0x08580CD1
-_08133B98: .4byte 0x085C93C8
+_08133B98: .4byte gText_Exit
 	thumb_func_end DrawTraderDecorationMenu
 
 	thumb_func_start ScrSpecial_IsDecorationFull
@@ -423,7 +423,7 @@ _08133D26:
 	bx r0
 	.align 2, 0
 _08133D2C: .4byte 0x02037290
-_08133D30: .4byte 0x08580CD0
+_08133D30: .4byte gDecorations
 _08133D34: .4byte 0x02037280
 _08133D38: .4byte 0x02037284
 _08133D3C: .4byte 0x02021C54

@@ -524,7 +524,7 @@ _08024B38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08024B40: .4byte 0x082CB350
+_08024B40: .4byte sDodrioBerryPickingLeaderFuncs
 _08024B44: .4byte 0x0202294C
 _08024B48: .4byte 0x03000DB0
 	thumb_func_end UpdateAndSendLinkData_Leader
@@ -555,7 +555,7 @@ _08024B70:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08024B78: .4byte 0x082CB380
+_08024B78: .4byte sDodrioBerryPickingMemberFuncs
 _08024B7C: .4byte 0x0202294C
 _08024B80: .4byte 0x03000DB0
 	thumb_func_end UpdateAndSendLinkData_Member
@@ -6751,10 +6751,10 @@ _080279A2:
 _08027A28: .4byte 0x03005AF0
 _08027A2C: .4byte 0x00000212
 _08027A30: .4byte 0x0000021D
-_08027A34: .4byte 0x085CCCF5
+_08027A34: .4byte gText_BerryPickingRecords
 _08027A38: .4byte 0x02021C40
 _08027A3C: .4byte sDodrioBerryPickingRecordNumMaxDigits
-_08027A40: .4byte 0x082CB3C0
+_08027A40: .4byte sDodrioBerryPickingRecordsTexts
 _08027A44: .4byte sDodrioBerryPickingRecordTextYCoords
 _08027A48: .4byte sDodrioBerryPickingRecordNumYCoords
 	thumb_func_end PrintRecordsText
@@ -9685,7 +9685,7 @@ _0802902A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802903C: .4byte 0x082CEC98
+_0802903C: .4byte sDodrioBerryPickingGfxFuncs
 	thumb_func_end SetGfxFuncById
 
 	thumb_func_start Task_TryRunGfxFunc
@@ -10339,7 +10339,7 @@ _08029576:
 _08029588: .4byte gDodrioBerryPickingData_082CECE8
 _0802958C: .4byte 0x00003009
 _08029590: .4byte 0x020229AC
-_08029594: .4byte 0x082CEC68
+_08029594: .4byte sDodrioBerryPickingRankingTexts
 _08029598: .4byte sDodrioBerryPickingRankingYCoords
 _0802959C: .4byte sDodrioBerryPickingTextColorTable
 _080295A0: .4byte gText_DodrioBerryPickingPointsSuffix
@@ -10595,7 +10595,7 @@ _08029752:
 _080297D0: .4byte 0x020229AC
 _080297D4: .4byte 0x00003008
 _080297D8: .4byte 0x00003009
-_080297DC: .4byte 0x085CCD34
+_080297DC: .4byte gText_BerryPickingResults
 _080297E0: .4byte gText_DodrioBerryPickingScoreThresholds
 _080297E4: .4byte sDodrioBerryPickingResultsYCoords
 _080297E8: .4byte sDodrioBerryPickingTextColorTable
@@ -10772,7 +10772,7 @@ _08029914: .4byte 0x03002360
 _0802996C: .4byte 0x020229AC
 _08029970: .4byte 0x00003008
 _08029974: .4byte 0x00003009
-_08029978: .4byte 0x085CCD5A
+_08029978: .4byte gText_AnnouncingRankings
 .LShowResults_Case6:
 	ldr r0, [sp, #0xc]
 	bl PrintRankedScores
@@ -11008,10 +11008,10 @@ _08029B94: .4byte 0x0000016F
 _08029B98: .4byte 0x020229AC
 _08029B9C: .4byte 0x00003008
 _08029BA0: .4byte 0x00003009
-_08029BA4: .4byte 0x085CCD68
+_08029BA4: .4byte gText_AnnouncingPrizes
 _08029BA8: .4byte 0x02021C40
 _08029BAC: .4byte 0x02021C7C
-_08029BB0: .4byte 0x085CCD86
+_08029BB0: .4byte gText_FirstPlacePrize
 _08029BB4: .4byte 0x085CCD9F
 _08029BB8:
 	cmp r6, #1
@@ -11343,8 +11343,8 @@ _08029DDC:
 _08029E84: .4byte 0x00003008
 _08029E88: .4byte 0x00003009
 _08029E8C: .4byte gText_DodrioBerryPickingPlayAgainPrompt
-_08029E90: .4byte 0x085CAAD8
-_08029E94: .4byte 0x085CAADB
+_08029E90: .4byte sScriptMenuText_Yes
+_08029E94: .4byte sScriptMenuText_No
 _08029E98: .4byte gText_MenuSelectorArrow
 _08029E9C: .4byte 0x00003014
 _08029EA0:
@@ -11451,8 +11451,8 @@ _08029EE2:
 	.align 2, 0
 _08029F7C: .4byte 0x00003020
 _08029F80: .4byte 0x00003009
-_08029F84: .4byte 0x085CAAD8
-_08029F88: .4byte 0x085CAADB
+_08029F84: .4byte sScriptMenuText_Yes
+_08029F88: .4byte sScriptMenuText_No
 _08029F8C: .4byte gText_MenuSelectorArrow
 _08029F90: .4byte 0x03002360
 _08029F94:
@@ -11611,7 +11611,7 @@ _0802A0A2:
 	bl AddTextPrinterParameterized2
 	b _0802A104
 	.align 2, 0
-_0802A0C8: .4byte 0x08277071
+_0802A0C8: .4byte gText_SavingDontTurnOffPower
 _0802A0CC:
 	movs r0, #0
 	movs r1, #3
@@ -11749,7 +11749,7 @@ _0802A1A0:
 	b _0802A208
 	.align 2, 0
 _0802A1DC: .4byte 0x00003008
-_0802A1E0: .4byte 0x085CCDEA
+_0802A1E0: .4byte gText_CommunicationStandby3
 _0802A1E4: .4byte 0x00003014
 _0802A1E8:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -11921,7 +11921,7 @@ _0802A304:
 	b _0802A36C
 	.align 2, 0
 _0802A340: .4byte 0x00003008
-_0802A344: .4byte 0x085CCDCB
+_0802A344: .4byte gText_SomeoneDroppedOut
 _0802A348: .4byte 0x00003014
 _0802A34C:
 	bl IsDma3ManagerBusyWithBgCopy

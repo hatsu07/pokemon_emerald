@@ -347,7 +347,7 @@ _0802F614:
 	adds r0, r6, r0
 	b _0802F696
 	.align 2, 0
-_0802F624: .4byte 0x085C8D6B
+_0802F624: .4byte gText_SaveFileErased
 _0802F628:
 	ldr r0, _0802F664
 	bl CreateMainMenuErrorWindow
@@ -377,7 +377,7 @@ _0802F652:
 	strh r0, [r4]
 	b _0802F69A
 	.align 2, 0
-_0802F664: .4byte 0x085C8D44
+_0802F664: .4byte gText_SaveFileCorrupted
 _0802F668: .4byte 0x0802F719
 _0802F66C:
 	movs r0, #0
@@ -421,7 +421,7 @@ _0802F69A:
 	beq _0802F6EE
 	b _0802F6F2
 	.align 2, 0
-_0802F6BC: .4byte 0x085C8D80
+_0802F6BC: .4byte gJPText_No1MSubCircuit
 _0802F6C0: .4byte 0x0802F719
 _0802F6C4: .4byte 0x020229BA
 _0802F6C8:
@@ -574,7 +574,7 @@ _0802F7F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802F800: .4byte 0x085C8D93
+_0802F800: .4byte gText_BatteryRunDry
 _0802F804: .4byte 0x03005B60
 _0802F808: .4byte 0x0802F80D
 	thumb_func_end Task_MainMenuCheckBattery
@@ -794,8 +794,8 @@ _0802F978:
 _0802F9E4: .4byte 0x0000547F
 _0802F9E8: .4byte 0x03005B60
 _0802F9EC: .4byte sTextColor_Headers
-_0802F9F0: .4byte 0x085C8C70
-_0802F9F4: .4byte 0x085C8C87
+_0802F9F0: .4byte gText_MainMenuNewGame
+_0802F9F4: .4byte gText_MainMenuOption
 _0802F9F8: .4byte sWindowTemplates_MainMenu
 _0802F9FC: .4byte 0x000001D5
 _0802FA00:
@@ -867,9 +867,9 @@ _0802FA00:
 	b _0802FBDC
 	.align 2, 0
 _0802FAA4: .4byte sTextColor_Headers
-_0802FAA8: .4byte 0x085C8C7C
-_0802FAAC: .4byte 0x085C8C70
-_0802FAB0: .4byte 0x085C8C87
+_0802FAA8: .4byte gText_MainMenuContinue
+_0802FAAC: .4byte gText_MainMenuNewGame
+_0802FAB0: .4byte gText_MainMenuOption
 _0802FAB4: .4byte sWindowTemplates_MainMenu + 0x10
 _0802FAB8: .4byte 0x000001D5
 _0802FABC:
@@ -916,9 +916,9 @@ _0802FABC:
 	b _0802FB3A
 	.align 2, 0
 _0802FB1C: .4byte sTextColor_Headers
-_0802FB20: .4byte 0x085C8C7C
-_0802FB24: .4byte 0x085C8C70
-_0802FB28: .4byte 0x085C8C91
+_0802FB20: .4byte gText_MainMenuContinue
+_0802FB24: .4byte gText_MainMenuNewGame
+_0802FB28: .4byte gText_MainMenuMysteryGift
 _0802FB2C:
 	bl IsMysteryEventEnabled
 	cmp r0, #0
@@ -935,7 +935,7 @@ _0802FB3A:
 	bl AddTextPrinterParameterized3
 	b _0802FB64
 	.align 2, 0
-_0802FB4C: .4byte 0x085C8CA7
+_0802FB4C: .4byte gText_MainMenuMysteryEvents
 _0802FB50:
 	str r4, [sp]
 	str r5, [sp, #4]
@@ -1000,9 +1000,9 @@ _0802FBDC:
 	bl DrawMainMenuWindowBorder
 	b _0802FD5E
 	.align 2, 0
-_0802FBE8: .4byte 0x085C8C9C
+_0802FBE8: .4byte gText_MainMenuMysteryGift2
 _0802FBEC: .4byte sTextColor_Headers
-_0802FBF0: .4byte 0x085C8C87
+_0802FBF0: .4byte gText_MainMenuOption
 _0802FBF4: .4byte sWindowTemplates_MainMenu + 0x10
 _0802FBF8: .4byte 0x000001D5
 _0802FBFC:
@@ -1172,11 +1172,11 @@ _0802FD6C:
 	bx r0
 	.align 2, 0
 _0802FD7C: .4byte sTextColor_Headers
-_0802FD80: .4byte 0x085C8C7C
-_0802FD84: .4byte 0x085C8C70
-_0802FD88: .4byte 0x085C8C9C
-_0802FD8C: .4byte 0x085C8CA7
-_0802FD90: .4byte 0x085C8C87
+_0802FD80: .4byte gText_MainMenuContinue
+_0802FD84: .4byte gText_MainMenuNewGame
+_0802FD88: .4byte gText_MainMenuMysteryGift2
+_0802FD8C: .4byte gText_MainMenuMysteryEvents
+_0802FD90: .4byte gText_MainMenuOption
 _0802FD94: .4byte sWindowTemplates_MainMenu + 0x10
 _0802FD98: .4byte 0x000001D5
 _0802FD9C: .4byte sScrollArrowsTemplate_MainMenu
@@ -1886,13 +1886,13 @@ _08030342:
 	bl CreateMainMenuErrorWindow
 	b _08030362
 	.align 2, 0
-_0803034C: .4byte 0x085C8CB1
+_0803034C: .4byte gText_WirelessNotConnected
 _08030350:
 	ldr r0, _08030358
 	bl CreateMainMenuErrorWindow
 	b _08030362
 	.align 2, 0
-_08030358: .4byte 0x085C8CC7
+_08030358: .4byte gText_MysteryGiftCantUse
 _0803035C:
 	ldr r0, _08030374
 	bl CreateMainMenuErrorWindow
@@ -1907,7 +1907,7 @@ _08030362:
 	strh r0, [r1, #0xa]
 	b _080303C8
 	.align 2, 0
-_08030374: .4byte 0x085C8CEB
+_08030374: .4byte gText_MysteryEventsCantUse
 _08030378: .4byte 0x03005B60
 _0803037C:
 	ldr r0, _08030388
@@ -2560,7 +2560,7 @@ _080308A4:
 	strb r0, [r3, #1]
 	b _080308D8
 	.align 2, 0
-_080308B8: .4byte 0x08007141
+_080308B8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080308BC:
 	movs r1, #0x16
 	ldrsh r0, [r6, r1]

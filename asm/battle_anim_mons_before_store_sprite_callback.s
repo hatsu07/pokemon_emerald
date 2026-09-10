@@ -273,7 +273,7 @@ _080A574E:
 	lsls r0, r0, #2
 	b _080A5858
 	.align 2, 0
-_080A5754: .4byte 0x082D5A68
+_080A5754: .4byte gMonBackPicCoords
 _080A5758:
 	ldr r0, _080A576C
 	cmp r5, r0
@@ -287,7 +287,7 @@ _080A5758:
 	b _080A585C
 	.align 2, 0
 _080A576C: .4byte 0x00000181
-_080A5770: .4byte 0x084FE698
+_080A5770: .4byte sCastformBackSpriteYCoords
 _080A5774: .4byte 0x02024188
 _080A5778:
 	movs r0, #0xce
@@ -297,12 +297,12 @@ _080A5778:
 	ldr r0, _080A5784
 	b _080A585A
 	.align 2, 0
-_080A5784: .4byte 0x082D5A68
+_080A5784: .4byte gMonBackPicCoords
 _080A5788:
 	ldr r1, _080A578C
 	b _080A5856
 	.align 2, 0
-_080A578C: .4byte 0x082D5A68
+_080A578C: .4byte gMonBackPicCoords
 _080A5790:
 	cmp r5, #0xc9
 	bne _080A5820
@@ -373,7 +373,7 @@ _080A5816:
 	lsls r0, r0, #2
 	b _080A5858
 	.align 2, 0
-_080A581C: .4byte 0x082D45C8
+_080A581C: .4byte gMonFrontPicCoords
 _080A5820:
 	ldr r0, _080A5838
 	cmp r5, r0
@@ -398,7 +398,7 @@ _080A5844:
 	ldr r0, _080A5850
 	b _080A585A
 	.align 2, 0
-_080A5850: .4byte 0x082D45C8
+_080A5850: .4byte gMonFrontPicCoords
 _080A5854:
 	ldr r1, _080A5864
 _080A5856:
@@ -412,7 +412,7 @@ _080A585C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A5864: .4byte 0x082D45C8
+_080A5864: .4byte gMonFrontPicCoords
 	thumb_func_end GetBattlerYDelta
 
 	thumb_func_start GetBattlerElevation
@@ -456,7 +456,7 @@ _080A58B0:
 	ldr r0, _080A58BC
 	b _080A58C4
 	.align 2, 0
-_080A58BC: .4byte 0x082D965C
+_080A58BC: .4byte gEnemyMonElevation
 _080A58C0:
 	ldr r0, _080A58D0
 	adds r0, r7, r0
@@ -468,7 +468,7 @@ _080A58C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A58D0: .4byte 0x082D965C
+_080A58D0: .4byte gEnemyMonElevation
 	thumb_func_end GetBattlerElevation
 
 	thumb_func_start GetBattlerSpriteFinal_Y

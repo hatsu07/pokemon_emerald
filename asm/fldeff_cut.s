@@ -460,7 +460,7 @@ FieldCallback_CutTree: @ 0x080D333C
 	bx r0
 	.align 2, 0
 _080D3354: .4byte 0x020388A8
-_080D3358: .4byte 0x08256612
+_080D3358: .4byte EventScript_UseCut
 	thumb_func_end FieldCallback_CutTree
 
 	thumb_func_start FldEff_UseCutOnTree
@@ -1419,7 +1419,7 @@ _080D3ACA:
 	.align 2, 0
 _080D3AD0: .4byte 0x02039A70
 _080D3AD4: .4byte 0x020205AC
-_080D3AD8: .4byte 0x0823B5A9
+_080D3AD8: .4byte FarawayIsland_Interior_EventScript_HideMewAfterGrassCut
 	thumb_func_end CutGrassSpriteCallbackEnd
 
 	thumb_func_start FixLongGrassMetatilesWindowTop

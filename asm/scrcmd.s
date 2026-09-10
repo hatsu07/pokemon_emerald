@@ -357,7 +357,7 @@ _08098EB0:
 	bx r1
 	.align 2, 0
 _08098EB8: .4byte 0x081DB7BC
-_08098EBC: .4byte 0x081DB7E8
+_08098EBC: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_gotostd
 
 	thumb_func_start ScrCmd_callstd
@@ -383,7 +383,7 @@ _08098EE0:
 	bx r1
 	.align 2, 0
 _08098EE8: .4byte 0x081DB7BC
-_08098EEC: .4byte 0x081DB7E8
+_08098EEC: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_callstd
 
 	thumb_func_start ScrCmd_gotostd_if
@@ -423,7 +423,7 @@ _08098F28:
 	.align 2, 0
 _08098F30: .4byte gScrcmdData_084E8904
 _08098F34: .4byte 0x081DB7BC
-_08098F38: .4byte 0x081DB7E8
+_08098F38: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_gotostd_if
 
 	thumb_func_start ScrCmd_callstd_if
@@ -463,7 +463,7 @@ _08098F74:
 	.align 2, 0
 _08098F7C: .4byte gScrcmdData_084E8904
 _08098F80: .4byte 0x081DB7BC
-_08098F84: .4byte 0x081DB7E8
+_08098F84: .4byte PetalburgCity_MapScripts
 	thumb_func_end ScrCmd_callstd_if
 
 	thumb_func_start ScrCmd_returnram
@@ -3909,7 +3909,7 @@ ScrCmd_buffermovename: @ 0x0809A90C
 	bx r1
 	.align 2, 0
 _0809A948: .4byte gScrcmdData_084E8918
-_0809A94C: .4byte 0x082EA31C
+_0809A94C: .4byte gSpeciesNames
 	thumb_func_end ScrCmd_buffermovename
 
 	thumb_func_start ScrCmd_bufferleadmonspeciesname
@@ -3947,7 +3947,7 @@ ScrCmd_bufferleadmonspeciesname: @ 0x0809A950
 	.align 2, 0
 _0809A994: .4byte gScrcmdData_084E8918
 _0809A998: .4byte 0x02024190
-_0809A99C: .4byte 0x082EA31C
+_0809A99C: .4byte gSpeciesNames
 	thumb_func_end ScrCmd_bufferleadmonspeciesname
 
 	thumb_func_start ScrCmd_bufferpartymonnick

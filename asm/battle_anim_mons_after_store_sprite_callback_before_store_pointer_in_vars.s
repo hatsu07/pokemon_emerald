@@ -3923,7 +3923,7 @@ _080A782C: .4byte 0x02023E88
 _080A7830: .4byte 0x00000181
 _080A7834: .4byte 0x02024188
 _080A7838: .4byte 0x02039BD4
-_080A783C: .4byte 0x082D5A68
+_080A783C: .4byte gMonBackPicCoords
 _080A7840:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18
@@ -3964,12 +3964,12 @@ _080A788A:
 	ldr r0, _080A7894
 	b _080A78E0
 	.align 2, 0
-_080A7894: .4byte 0x084FE698
+_080A7894: .4byte sCastformBackSpriteYCoords
 _080A7898:
 	ldr r0, _080A789C
 	b _080A78EE
 	.align 2, 0
-_080A789C: .4byte 0x082D5A68
+_080A789C: .4byte gMonBackPicCoords
 _080A78A0:
 	ldr r0, _080A78CC
 	ldr r0, [r0]
@@ -4017,7 +4017,7 @@ _080A78EE:
 	ldrb r0, [r1, #1]
 	b _080A790A
 	.align 2, 0
-_080A78F8: .4byte 0x082D45C8
+_080A78F8: .4byte gMonFrontPicCoords
 _080A78FC:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10

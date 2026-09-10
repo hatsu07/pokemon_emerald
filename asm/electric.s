@@ -359,7 +359,7 @@ _0810AC72:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810ACAC: .4byte 0x082FA8CC
+_0810ACAC: .4byte gSineTable
 _0810ACB0: .4byte 0x020380BE
 _0810ACB4: .4byte 0x02021B3C
 _0810ACB8: .4byte 0x0810EB19

@@ -137,7 +137,7 @@ DecompressPicFromTable: @ 0x08034448
 	bl LZ77UnCompWram
 	b _08034470
 	.align 2, 0
-_08034464: .4byte 0x082DDA1C
+_08034464: .4byte gMonFrontPicTable
 _08034468:
 	ldr r0, [r3]
 	adds r1, r4, #0
@@ -175,7 +175,7 @@ _08034496:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080344A8: .4byte 0x082DDA1C
+_080344A8: .4byte gMonFrontPicTable
 	thumb_func_end HandleLoadSpecialPokePic
 
 	thumb_func_start LoadSpecialPokePic
@@ -234,7 +234,7 @@ _08034504:
 	ldr r0, [r1]
 	b _08034534
 	.align 2, 0
-_08034514: .4byte 0x082D6148
+_08034514: .4byte gMonBackPicTable
 _08034518:
 	ldr r0, _08034524
 	lsls r1, r1, #3
@@ -242,7 +242,7 @@ _08034518:
 	ldr r0, [r1]
 	b _08034534
 	.align 2, 0
-_08034524: .4byte 0x082DDA1C
+_08034524: .4byte gMonFrontPicTable
 _08034528:
 	movs r0, #0xce
 	lsls r0, r0, #1
@@ -255,7 +255,7 @@ _08034534:
 	bl LZ77UnCompWram
 	b _08034548
 	.align 2, 0
-_0803453C: .4byte 0x082DDA1C
+_0803453C: .4byte gMonFrontPicTable
 _08034540:
 	ldr r0, [r6]
 	adds r1, r4, #0
@@ -719,7 +719,7 @@ DecompressPicFromTable_2: @ 0x08034860
 	bl LZ77UnCompWram
 	b _08034888
 	.align 2, 0
-_0803487C: .4byte 0x082DDA1C
+_0803487C: .4byte gMonFrontPicTable
 _08034880:
 	ldr r0, [r3]
 	adds r1, r4, #0
@@ -790,7 +790,7 @@ _080348F0:
 	ldr r0, [r1]
 	b _08034920
 	.align 2, 0
-_08034900: .4byte 0x082D6148
+_08034900: .4byte gMonBackPicTable
 _08034904:
 	ldr r0, _08034910
 	lsls r1, r1, #3
@@ -798,7 +798,7 @@ _08034904:
 	ldr r0, [r1]
 	b _08034920
 	.align 2, 0
-_08034910: .4byte 0x082DDA1C
+_08034910: .4byte gMonFrontPicTable
 _08034914:
 	movs r0, #0xce
 	lsls r0, r0, #1
@@ -811,7 +811,7 @@ _08034920:
 	bl LZ77UnCompWram
 	b _08034934
 	.align 2, 0
-_08034928: .4byte 0x082DDA1C
+_08034928: .4byte gMonFrontPicTable
 _0803492C:
 	ldr r0, [r6]
 	adds r1, r4, #0
@@ -856,7 +856,7 @@ _0803496A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803497C: .4byte 0x082DDA1C
+_0803497C: .4byte gMonFrontPicTable
 	thumb_func_end HandleLoadSpecialPokePic_2
 
 	thumb_func_start DecompressPicFromTable_DontHandleDeoxys
@@ -872,7 +872,7 @@ DecompressPicFromTable_DontHandleDeoxys: @ 0x08034980
 	bl LZ77UnCompWram
 	b _080349A2
 	.align 2, 0
-_08034998: .4byte 0x082DDA1C
+_08034998: .4byte gMonFrontPicTable
 _0803499C:
 	ldr r0, [r3]
 	bl LZ77UnCompWram
@@ -905,7 +905,7 @@ _080349BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080349D0: .4byte 0x082DDA1C
+_080349D0: .4byte gMonFrontPicTable
 	thumb_func_end HandleLoadSpecialPokePic_DontHandleDeoxys
 
 	thumb_func_start LoadSpecialPokePic_DontHandleDeoxys
@@ -964,7 +964,7 @@ _08034A2C:
 	ldr r0, [r1]
 	b _08034A5C
 	.align 2, 0
-_08034A3C: .4byte 0x082D6148
+_08034A3C: .4byte gMonBackPicTable
 _08034A40:
 	ldr r0, _08034A4C
 	lsls r1, r1, #3
@@ -972,7 +972,7 @@ _08034A40:
 	ldr r0, [r1]
 	b _08034A5C
 	.align 2, 0
-_08034A4C: .4byte 0x082DDA1C
+_08034A4C: .4byte gMonFrontPicTable
 _08034A50:
 	movs r0, #0xce
 	lsls r0, r0, #1
@@ -985,7 +985,7 @@ _08034A5C:
 	bl LZ77UnCompWram
 	b _08034A70
 	.align 2, 0
-_08034A64: .4byte 0x082DDA1C
+_08034A64: .4byte gMonFrontPicTable
 _08034A68:
 	ldr r0, [r6]
 	adds r1, r5, #0

@@ -517,7 +517,7 @@ _0813C36C: .4byte 0x02021C40
 _0813C370: .4byte 0x02021C54
 _0813C374: .4byte 0x02021C68
 _0813C378: .4byte 0x02021C7C
-_0813C37C: .4byte 0x085937EF
+_0813C37C: .4byte gText_TotalRecordWLD
 _0813C380: .4byte 0x0203A840
 	thumb_func_end PrintLinkBattleWinsLossesDraws
 
@@ -582,7 +582,7 @@ PrintLinkBattleRecord: @ 0x0813C384
 	.align 2, 0
 _0813C3FC: .4byte 0x0203A840
 _0813C400: .4byte sText_DashesNoPlayer
-_0813C404: .4byte 0x08593817
+_0813C404: .4byte sText_DashesNoScore
 _0813C408:
 	ldr r0, _0813C4A8
 	movs r1, #8
@@ -744,7 +744,7 @@ _0813C52A:
 _0813C560: .4byte 0x0203A840
 _0813C564: .4byte sLinkBattleRecordsWindow
 _0813C568: .4byte 0x02021C7C
-_0813C56C: .4byte 0x085937E0
+_0813C56C: .4byte gText_PlayersBattleResults
 _0813C570: .4byte 0x03005AEC
 _0813C574: .4byte 0x00003150
 _0813C578: .4byte gText_WinLoseDraw

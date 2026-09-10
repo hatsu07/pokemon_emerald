@@ -18,7 +18,7 @@ berry_fix_text_update: @ 0x081BEEE4
 	b _081BEF4C
 	.align 2, 0
 _081BEEFC: .4byte 0x0203CBD8
-_081BEF00: .4byte 0x08007141
+_081BEF00: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081BEF04:
 	ldrh r1, [r5, #0x22]
 	movs r2, #0x22

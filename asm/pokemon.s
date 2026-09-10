@@ -405,8 +405,8 @@ _0806786E:
 	.align 2, 0
 _08067998: .4byte 0x03005AF0
 _0806799C: .4byte gGameLanguage
-_080679A0: .4byte 0x082F0D54
-_080679A4: .4byte 0x082F00B4
+_080679A0: .4byte gSpeciesInfo
+_080679A4: .4byte gExperienceTables
 _080679A8: .4byte gGameVersion
 _080679AC:
 	bl Random
@@ -500,7 +500,7 @@ _08067A5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08067A70: .4byte 0x082F0D54
+_08067A70: .4byte gSpeciesInfo
 	thumb_func_end CreateBoxMon
 
 	thumb_func_start CreateMonWithNature
@@ -2039,7 +2039,7 @@ _080686B8:
 	bx r1
 	.align 2, 0
 _080686E8: .4byte 0x020226A0
-_080686EC: .4byte 0x082FA6E2
+_080686EC: .4byte gUnionRoomFacilityClasses
 	thumb_func_end GetUnionRoomTrainerPic
 
 	thumb_func_start GetUnionRoomTrainerClass
@@ -2092,7 +2092,7 @@ _08068720:
 	.align 2, 0
 _0806874C: .4byte 0x020226A0
 _08068750: .4byte gFacilityClassToTrainerClass
-_08068754: .4byte 0x082FA6E2
+_08068754: .4byte gUnionRoomFacilityClasses
 	thumb_func_end GetUnionRoomTrainerClass
 
 	thumb_func_start CreateObedientEnemyMon
@@ -2540,7 +2540,7 @@ _08068AFE:
 	movs r0, #1
 	b _08068B28
 	.align 2, 0
-_08068B04: .4byte 0x082F0D54
+_08068B04: .4byte gSpeciesInfo
 _08068B08: .4byte 0x02024118
 _08068B0C: .4byte 0x0000012F
 _08068B10:
@@ -2664,8 +2664,8 @@ _08068BEA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08068BF8: .4byte 0x082F00B4
-_08068BFC: .4byte 0x082F0D54
+_08068BF8: .4byte gExperienceTables
+_08068BFC: .4byte gSpeciesInfo
 	thumb_func_end GetLevelFromMonExp
 
 	thumb_func_start GetLevelFromBoxMonExp
@@ -2720,8 +2720,8 @@ _08068C56:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08068C64: .4byte 0x082F00B4
-_08068C68: .4byte 0x082F0D54
+_08068C64: .4byte gExperienceTables
+_08068C68: .4byte gSpeciesInfo
 	thumb_func_end GetLevelFromBoxMonExp
 
 	thumb_func_start GiveMoveToMon
@@ -2823,7 +2823,7 @@ _08068D0A:
 	adds r0, r4, #0
 	b _08068D2A
 	.align 2, 0
-_08068D1C: .4byte 0x082ED220
+_08068D1C: .4byte gBattleMoves
 _08068D20:
 	adds r1, #2
 	adds r3, #1
@@ -2897,7 +2897,7 @@ SetBattleMonMoveSlot: @ 0x08068D74
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08068DA0: .4byte 0x082ED220
+_08068DA0: .4byte gBattleMoves
 	thumb_func_end SetBattleMonMoveSlot
 
 	thumb_func_start MonRestorePP
@@ -2989,7 +2989,7 @@ _08068E3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08068E4C: .4byte 0x082F9D04
+_08068E4C: .4byte gLevelUpLearnsets
 _08068E50: .4byte 0xFFFF0000
 _08068E54: .4byte 0x000001FF
 	thumb_func_end GiveBoxMonInitialMoveset
@@ -3063,7 +3063,7 @@ _08068EC4:
 	b _08068F44
 	.align 2, 0
 _08068EDC: .4byte 0x0202418C
-_08068EE0: .4byte 0x082F9D04
+_08068EE0: .4byte gLevelUpLearnsets
 _08068EE4: .4byte 0x0000FFFF
 _08068EE8:
 	adds r0, r6, #0
@@ -3124,7 +3124,7 @@ _08068F44:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08068F54: .4byte 0x082F9D04
+_08068F54: .4byte gLevelUpLearnsets
 _08068F58: .4byte 0x0202418C
 _08068F5C: .4byte 0x02024186
 _08068F60: .4byte 0x000001FF
@@ -3213,7 +3213,7 @@ _08068FD4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806900C: .4byte 0x082ED220
+_0806900C: .4byte gBattleMoves
 	thumb_func_end DeleteFirstMoveAndGiveMoveToMon
 
 	thumb_func_start DeleteFirstMoveAndGiveMoveToBoxMon
@@ -3299,7 +3299,7 @@ _08069080:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080690B8: .4byte 0x082ED220
+_080690B8: .4byte gBattleMoves
 	thumb_func_end DeleteFirstMoveAndGiveMoveToBoxMon
 
 	thumb_func_start CalculateBaseDamage
@@ -3345,7 +3345,7 @@ CalculateBaseDamage: @ 0x080690BC
 	b _08069118
 	.align 2, 0
 _0806910C: .4byte 0x02024184
-_08069110: .4byte 0x082ED220
+_08069110: .4byte gBattleMoves
 _08069114:
 	ldr r0, _08069130
 	strh r3, [r0]
@@ -3363,7 +3363,7 @@ _08069118:
 	b _08069142
 	.align 2, 0
 _08069130: .4byte 0x02024184
-_08069134: .4byte 0x082ED220
+_08069134: .4byte gBattleMoves
 _08069138:
 	movs r0, #0x3f
 	mov sl, r0
@@ -3945,10 +3945,10 @@ _080695BC: .4byte 0x003F0100
 _080695C0: .4byte 0xFFFFFE69
 _080695C4: .4byte 0x00000175
 _080695C8: .4byte 0x02024184
-_080695CC: .4byte 0x082ED220
+_080695CC: .4byte gBattleMoves
 _080695D0: .4byte 0x02023E8E
 _080695D4: .4byte 0x02023EB5
-_080695D8: .4byte 0x082FA6B6
+_080695D8: .4byte gStatStageRatios
 _080695DC:
 	adds r5, r7, #0
 	b _080695FE
@@ -3994,7 +3994,7 @@ _080695FE:
 	ldrsb r0, [r3, r0]
 	b _08069644
 	.align 2, 0
-_08069630: .4byte 0x082FA6B6
+_08069630: .4byte gStatStageRatios
 _08069634: .4byte 0x02024184
 _08069638:
 	ldr r3, [sp, #0x18]
@@ -4063,7 +4063,7 @@ _08069688:
 	lsls r5, r0, #1
 	b _080696CA
 	.align 2, 0
-_080696BC: .4byte 0x082FA6B6
+_080696BC: .4byte gStatStageRatios
 _080696C0: .4byte 0x02022C90
 _080696C4:
 	lsrs r0, r5, #0x1f
@@ -4122,9 +4122,9 @@ _08069712:
 	b _08069742
 	.align 2, 0
 _08069728: .4byte 0x02022C90
-_0806972C: .4byte 0x082ED220
+_0806972C: .4byte gBattleMoves
 _08069730: .4byte 0x02023EB5
-_08069734: .4byte 0x082FA6B6
+_08069734: .4byte gStatStageRatios
 _08069738:
 	mov r5, r8
 	b _0806975A
@@ -4167,7 +4167,7 @@ _0806975A:
 	ldr r2, _08069788
 	b _0806979C
 	.align 2, 0
-_08069788: .4byte 0x082FA6B6
+_08069788: .4byte gStatStageRatios
 _0806978C: .4byte 0x02024184
 _08069790:
 	ldr r3, [sp, #0x1c]
@@ -4223,7 +4223,7 @@ _080697B6:
 	lsls r5, r0, #1
 	b _0806980A
 	.align 2, 0
-_080697FC: .4byte 0x082FA6B6
+_080697FC: .4byte gStatStageRatios
 _08069800: .4byte 0x02022C90
 _08069804:
 	lsrs r0, r5, #0x1f
@@ -4290,7 +4290,7 @@ _0806983C:
 	b _080698A4
 	.align 2, 0
 _08069884: .4byte 0x02022C90
-_08069888: .4byte 0x082ED220
+_08069888: .4byte gBattleMoves
 _0806988C: .4byte 0x02024070
 _08069890:
 	lsrs r0, r5, #0x1f
@@ -4419,7 +4419,7 @@ _08069968:
 	.align 2, 0
 _08069974: .4byte 0x02023D08
 _08069978: .4byte 0x02023EB4
-_0806997C: .4byte 0x082FACB4
+_0806997C: .4byte gBitTable
 _08069980:
 	movs r5, #0
 _08069982:
@@ -4454,7 +4454,7 @@ _080699B4:
 	.align 2, 0
 _080699BC: .4byte 0x02023EAF
 _080699C0: .4byte 0x02023EB4
-_080699C4: .4byte 0x082FACB4
+_080699C4: .4byte gBitTable
 _080699C8:
 	movs r5, #0
 _080699CA:
@@ -4493,7 +4493,7 @@ _08069A02:
 	.align 2, 0
 _08069A0C: .4byte 0x02023EB0
 _08069A10: .4byte 0x02023EB4
-_08069A14: .4byte 0x082FACB4
+_08069A14: .4byte gBitTable
 	thumb_func_end CountAliveMonsInBattle
 
 	thumb_func_start ShouldGetStatBadgeBoost
@@ -4599,7 +4599,7 @@ _08069AC0:
 	b _08069AE6
 	.align 2, 0
 _08069AD8: .4byte 0x02023EB4
-_08069ADC: .4byte 0x082FACB4
+_08069ADC: .4byte gBitTable
 _08069AE0:
 	movs r0, #2
 	eors r5, r0
@@ -4666,7 +4666,7 @@ _08069B3C:
 	movs r0, #0
 	b _08069B5A
 	.align 2, 0
-_08069B54: .4byte 0x082F0D54
+_08069B54: .4byte gSpeciesInfo
 _08069B58:
 	movs r0, #0xfe
 _08069B5A:
@@ -4708,7 +4708,7 @@ _08069B84:
 	movs r0, #0
 	b _08069BA2
 	.align 2, 0
-_08069B9C: .4byte 0x082F0D54
+_08069B9C: .4byte gSpeciesInfo
 _08069BA0:
 	movs r0, #0xfe
 _08069BA2:
@@ -4790,8 +4790,8 @@ _08069C26:
 	b _08069C62
 	.align 2, 0
 _08069C2C: .4byte 0x02024640
-_08069C30: .4byte 0x082FA724
-_08069C34: .4byte 0x082D2F9C
+_08069C30: .4byte gBattlerSpriteTemplates
+_08069C34: .4byte gAnims_MonPic
 _08069C38:
 	movs r0, #0xfa
 	lsls r0, r0, #1
@@ -4806,7 +4806,7 @@ _08069C38:
 	str r0, [r2, #8]
 	b _08069C62
 	.align 2, 0
-_08069C50: .4byte 0x082DD33C
+_08069C50: .4byte gMonFrontPicAnimTable
 _08069C54: .4byte 0xFFFFFE0C
 _08069C58:
 	ldr r0, _08069C68
@@ -4819,7 +4819,7 @@ _08069C62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08069C68: .4byte 0x082DD33C
+_08069C68: .4byte gMonFrontPicAnimTable
 	thumb_func_end SetMultiuseSpriteTemplateToPokemon
 
 	thumb_func_start SetMultiuseSpriteTemplateToTrainerBack
@@ -4855,7 +4855,7 @@ _08069C84:
 	.align 2, 0
 _08069CA4: .4byte 0x02024640
 _08069CA8: .4byte 0x082FA784
-_08069CAC: .4byte 0x082D959C
+_08069CAC: .4byte gTrainerBackAnimsPtrTable
 _08069CB0:
 	ldr r0, _08069CD0
 	ldr r1, [r0]
@@ -4896,8 +4896,8 @@ _08069CF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08069CF8: .4byte 0x082FA724
-_08069CFC: .4byte 0x082D8BFC
+_08069CF8: .4byte gBattlerSpriteTemplates
+_08069CFC: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end SetMultiuseSpriteTemplateToTrainerBack
 
 	thumb_func_start SetMultiuseSpriteTemplateToTrainerFront
@@ -4951,8 +4951,8 @@ _08069D4A:
 	bx r0
 	.align 2, 0
 _08069D5C: .4byte 0x02024640
-_08069D60: .4byte 0x082FA724
-_08069D64: .4byte 0x082D8BFC
+_08069D60: .4byte gBattlerSpriteTemplates
+_08069D64: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end SetMultiuseSpriteTemplateToTrainerFront
 
 	thumb_func_start EncryptBoxMon
@@ -5730,7 +5730,7 @@ _0806A3B4:
 	bls _0806A3B4
 	b _0806A40A
 	.align 2, 0
-_0806A3C4: .4byte 0x085ABC78
+_0806A3C4: .4byte gText_BadEgg
 _0806A3C8:
 	movs r4, #0
 	mov r2, sb
@@ -6121,7 +6121,7 @@ _0806A622:
 	b .LGetBoxMonData_Case55_56_57_58_59_60_61_62_63_64
 	.align 2, 0
 _0806A630: .4byte 0x00000163
-_0806A634: .4byte 0x082FACB4
+_0806A634: .4byte gBitTable
 .LGetBoxMonData_Case82:
 	movs r4, #0
 	mov r1, r8
@@ -7577,7 +7577,7 @@ GetAbilityBySpecies: @ 0x0806B15C
 	b _0806B18E
 	.align 2, 0
 _0806B178: .4byte 0x02023EAE
-_0806B17C: .4byte 0x082F0D54
+_0806B17C: .4byte gSpeciesInfo
 _0806B180:
 	ldr r2, _0806B198
 	ldr r1, _0806B19C
@@ -7593,7 +7593,7 @@ _0806B18E:
 	bx r1
 	.align 2, 0
 _0806B198: .4byte 0x02023EAE
-_0806B19C: .4byte 0x082F0D54
+_0806B19C: .4byte gSpeciesInfo
 	thumb_func_end GetAbilityBySpecies
 
 	thumb_func_start GetMonAbility
@@ -7915,7 +7915,7 @@ _0806B3F6:
 	ldrb r0, [r0]
 	b _0806B406
 	.align 2, 0
-_0806B400: .4byte 0x082EA31C
+_0806B400: .4byte gSpeciesNames
 _0806B404:
 	ldrb r0, [r3]
 _0806B406:
@@ -7970,8 +7970,8 @@ CalculatePPWithBonus: @ 0x0806B424
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806B464: .4byte 0x082ED220
-_0806B468: .4byte 0x082FA6AA
+_0806B464: .4byte gBattleMoves
+_0806B468: .4byte gPPUpGetMask
 	thumb_func_end CalculatePPWithBonus
 
 	thumb_func_start RemoveMonPPBonus
@@ -8003,7 +8003,7 @@ RemoveMonPPBonus: @ 0x0806B46C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806B4A4: .4byte 0x082FA6AE
+_0806B4A4: .4byte gPPUpClearMask
 	thumb_func_end RemoveMonPPBonus
 
 	thumb_func_start RemoveBattleMonPPBonus
@@ -8019,7 +8019,7 @@ RemoveBattleMonPPBonus: @ 0x0806B4A8
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_0806B4BC: .4byte 0x082FA6AE
+_0806B4BC: .4byte gPPUpClearMask
 	thumb_func_end RemoveBattleMonPPBonus
 
 	thumb_func_start CopyPlayerPartyMonToBattleData
@@ -8373,7 +8373,7 @@ _0806B7B0: .4byte 0x02023D28
 _0806B7B4: .4byte 0xFFFFFC1F
 _0806B7B8: .4byte 0xFFF07FFF
 _0806B7BC: .4byte 0xFFFFFE0F
-_0806B7C0: .4byte 0x082F0D54
+_0806B7C0: .4byte gSpeciesInfo
 _0806B7C4: .4byte 0x02024140
 	thumb_func_end CopyPlayerPartyMonToBattleData
 
@@ -8571,7 +8571,7 @@ _0806B934:
 	b _0806B9B4
 	.align 2, 0
 _0806B950: .4byte 0x02023D08
-_0806B954: .4byte 0x082EEF14
+_0806B954: .4byte gItemEffectTable
 _0806B958:
 	ldr r1, [sp, #0xc]
 	cmp r1, #0xaf
@@ -9118,8 +9118,8 @@ _0806BD90:
 	.align 2, 0
 _0806BDA0: .4byte 0x02023F38
 _0806BDA4: .4byte 0x02023D08
-_0806BDA8: .4byte 0x082F00B4
-_0806BDAC: .4byte 0x082F0D54
+_0806BDA8: .4byte gExperienceTables
+_0806BDAC: .4byte gSpeciesInfo
 _0806BDB0: .4byte 0x02023D28
 _0806BDB4: .4byte 0xF7FFFFFF
 _0806BDB8: .4byte 0x00000F88
@@ -9250,8 +9250,8 @@ _0806BEBE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806BEC8: .4byte 0x082FA6AA
-_0806BECC: .4byte 0x082FA6B2
+_0806BEC8: .4byte gPPUpGetMask
+_0806BECC: .4byte gPPUpAddValues
 _0806BED0: .4byte 0x0806BED4
 _0806BED4: @ jump table
 	.4byte .LPokemonUseItemEffects_Case0_1 @ case 0
@@ -9406,7 +9406,7 @@ _0806BFC0:
 _0806C008: .4byte 0x03002360
 _0806C00C: .4byte 0x00000439
 _0806C010: .4byte 0x02023EB4
-_0806C014: .4byte 0x082FACB4
+_0806C014: .4byte gBitTable
 _0806C018: .4byte 0x02023D12
 _0806C01C: .4byte 0x02023D08
 _0806C020:
@@ -9436,7 +9436,7 @@ _0806C038:
 	b _0806C076
 	.align 2, 0
 _0806C050: .4byte 0x02023EB4
-_0806C054: .4byte 0x082FACB4
+_0806C054: .4byte gBitTable
 _0806C058: .4byte 0x02023D08
 _0806C05C: .4byte 0x03005A70
 _0806C060:
@@ -9773,7 +9773,7 @@ _0806C308: .4byte 0x03002360
 _0806C30C: .4byte 0x00000439
 _0806C310: .4byte 0x02023D28
 _0806C314: .4byte 0x02023F60
-_0806C318: .4byte 0x082FACB4
+_0806C318: .4byte gBitTable
 _0806C31C:
 	ldr r6, [sp, #0x14]
 	adds r6, #0x11
@@ -9919,7 +9919,7 @@ _0806C444: .4byte 0x03002360
 _0806C448: .4byte 0x00000439
 _0806C44C: .4byte 0x02023D28
 _0806C450: .4byte 0x02023F60
-_0806C454: .4byte 0x082FACB4
+_0806C454: .4byte gBitTable
 _0806C458:
 	mov r0, r8
 	movs r1, #2
@@ -10165,9 +10165,9 @@ _0806C5D4:
 	str r5, [sp, #0x20]
 	b _0806C7FE
 	.align 2, 0
-_0806C64C: .4byte 0x082FA6AA
-_0806C650: .4byte 0x082FA6AE
-_0806C654: .4byte 0x082FA6B2
+_0806C64C: .4byte gPPUpGetMask
+_0806C650: .4byte gPPUpClearMask
+_0806C654: .4byte gPPUpAddValues
 _0806C658:
 	mov r0, r8
 	movs r1, #0x20
@@ -10494,7 +10494,7 @@ _0806C8C4:
 	movs r0, #0
 	b _0806C9E0
 	.align 2, 0
-_0806C8C8: .4byte 0x082EEF14
+_0806C8C8: .4byte gItemEffectTable
 _0806C8CC:
 	cmp r3, #0xaf
 	bne _0806C8DE
@@ -10684,7 +10684,7 @@ _0806CA24: .4byte 0x02022C0C
 _0806CA28: .4byte 0x085AB08C
 _0806CA2C: .4byte 0x082FA854
 _0806CA30: .4byte 0x02022C1C
-_0806CA34: .4byte 0x085AA877
+_0806CA34: .4byte gText_StatRose
 _0806CA38: .4byte gPokemonData_085AA894
 	thumb_func_end BufferStatRoseMessage
 
@@ -10764,7 +10764,7 @@ _0806CABC:
 	bl BufferStatRoseMessage
 	b _0806CAF2
 	.align 2, 0
-_0806CAD4: .4byte 0x082EEF14
+_0806CAD4: .4byte gItemEffectTable
 _0806CAD8: .4byte 0x0202415C
 _0806CADC: .4byte 0x02023EB3
 _0806CAE0: .4byte 0x02023EAF
@@ -10918,7 +10918,7 @@ _0806CBFA:
 	lsls r6, r7, #2
 	b _0806CE52
 	.align 2, 0
-_0806CC04: .4byte 0x082F5CA4
+_0806CC04: .4byte gEvolutionTable_None
 _0806CC08:
 	mov r0, r8
 	movs r1, #0x38
@@ -10959,7 +10959,7 @@ _0806CC4A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806CC54: .4byte 0x082F5CA4
+_0806CC54: .4byte gEvolutionTable_None
 _0806CC58: .4byte 0x0806CC5C
 _0806CC5C: @ jump table
 	.4byte .LGetEvolutionTargetSpecies_Case0 @ case 0
@@ -11031,7 +11031,7 @@ _0806CCEC:
 	b .LGetEvolutionTargetSpecies_Case4_5_6_13
 	.align 2, 0
 _0806CCF4: .4byte 0x03005A50
-_0806CCF8: .4byte 0x082F5CA4
+_0806CCF8: .4byte gEvolutionTable_None
 .LGetEvolutionTargetSpecies_Case3:
 	adds r0, r6, r7
 	lsls r0, r0, #3
@@ -11206,7 +11206,7 @@ _0806CE38:
 	bge _0806CE14
 	b _0806CE72
 	.align 2, 0
-_0806CE48: .4byte 0x082F5CA4
+_0806CE48: .4byte gEvolutionTable_None
 _0806CE4C:
 	ldrh r1, [r1, #4]
 	mov sl, r1
@@ -11463,7 +11463,7 @@ SpeciesToCryId: @ 0x0806CFD4
 	b _0806D002
 	.align 2, 0
 _0806CFF4: .4byte 0x00000113
-_0806CFF8: .4byte 0x082EFFA4
+_0806CFF8: .4byte gSpeciesIdToCryId
 _0806CFFC: .4byte 0xFFFFFEEC
 _0806D000:
 	movs r0, #0xc8
@@ -11584,7 +11584,7 @@ _0806D098:
 	b _0806D0F6
 	.align 2, 0
 _0806D0D8: .4byte 0x02024178
-_0806D0DC: .4byte 0x082EEC78
+_0806D0DC: .4byte gSpindaSpotGraphics
 _0806D0E0: .4byte 0x082EEC7A
 _0806D0E4:
 	ldrb r1, [r2]
@@ -11734,7 +11734,7 @@ _0806D1B0:
 	adds r0, #0x40
 	b _0806D20A
 	.align 2, 0
-_0806D1F0: .4byte 0x082EEC78
+_0806D1F0: .4byte gSpindaSpotGraphics
 _0806D1F4: .4byte 0x082EEC7A
 _0806D1F8:
 	ldrb r1, [r2]
@@ -11812,7 +11812,7 @@ _0806D278:
 	bx r0
 	.align 2, 0
 _0806D280: .4byte 0x02021C40
-_0806D284: .4byte 0x082EA31C
+_0806D284: .4byte gSpeciesNames
 	thumb_func_end EvolutionRenameMonIfDefaultNickname
 
 	thumb_func_start GetPlayerFlankId
@@ -11939,7 +11939,7 @@ _0806D33E:
 	ands r0, r1
 	b _0806D366
 	.align 2, 0
-_0806D358: .4byte 0x082E383C
+_0806D358: .4byte gTrainers
 _0806D35C:
 	adds r0, r5, #0
 	bl GetTrainerEncounterMusicIdInTrainerHill
@@ -12215,7 +12215,7 @@ _0806D556:
 	bx r0
 	.align 2, 0
 _0806D560: .4byte 0x02022C90
-_0806D564: .4byte 0x082E383C
+_0806D564: .4byte gTrainers
 _0806D568: .4byte 0x0203886A
 _0806D56C: .4byte 0x082FA85A
 	thumb_func_end AdjustFriendship
@@ -12286,7 +12286,7 @@ _0806D5CC: @ jump table
 	lsls r0, r0, #0x1e
 	b _0806D656
 	.align 2, 0
-_0806D5F4: .4byte 0x082F0D54
+_0806D5F4: .4byte gSpeciesInfo
 .LMonGainEVs_Case1:
 	ldr r0, _0806D608
 	lsls r1, r5, #3
@@ -12296,7 +12296,7 @@ _0806D5F4: .4byte 0x082F0D54
 	ldrb r0, [r1, #0xa]
 	b _0806D654
 	.align 2, 0
-_0806D608: .4byte 0x082F0D54
+_0806D608: .4byte gSpeciesInfo
 .LMonGainEVs_Case2:
 	ldr r0, _0806D61C
 	lsls r1, r5, #3
@@ -12307,7 +12307,7 @@ _0806D608: .4byte 0x082F0D54
 	lsls r0, r0, #0x1a
 	b _0806D656
 	.align 2, 0
-_0806D61C: .4byte 0x082F0D54
+_0806D61C: .4byte gSpeciesInfo
 .LMonGainEVs_Case3:
 	ldr r0, _0806D630
 	lsls r1, r5, #3
@@ -12318,7 +12318,7 @@ _0806D61C: .4byte 0x082F0D54
 	lsrs r0, r0, #6
 	b _0806D658
 	.align 2, 0
-_0806D630: .4byte 0x082F0D54
+_0806D630: .4byte gSpeciesInfo
 .LMonGainEVs_Case4:
 	ldr r0, _0806D644
 	lsls r1, r5, #3
@@ -12329,7 +12329,7 @@ _0806D630: .4byte 0x082F0D54
 	lsls r0, r0, #0x1e
 	b _0806D656
 	.align 2, 0
-_0806D644: .4byte 0x082F0D54
+_0806D644: .4byte gSpeciesInfo
 .LMonGainEVs_Case5:
 	ldr r0, _0806D684
 	lsls r1, r5, #3
@@ -12365,7 +12365,7 @@ _0806D65C:
 	ldrb r0, [r0, #7]
 	b _0806D6B0
 	.align 2, 0
-_0806D684: .4byte 0x082F0D54
+_0806D684: .4byte gSpeciesInfo
 _0806D688: .4byte 0x03002360
 _0806D68C: .4byte 0x00000439
 _0806D690: .4byte 0x020240A8
@@ -12566,7 +12566,7 @@ _0806D804:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806D80C: .4byte 0x082FACB4
+_0806D80C: .4byte gBitTable
 	thumb_func_end RandomlyGivePartyPokerus
 
 	thumb_func_start CheckPartyPokerus
@@ -12902,8 +12902,8 @@ _0806DA7E:
 	movs r0, #0
 	b _0806DA98
 	.align 2, 0
-_0806DA84: .4byte 0x082F00B4
-_0806DA88: .4byte 0x082F0D54
+_0806DA84: .4byte gExperienceTables
+_0806DA88: .4byte gSpeciesInfo
 _0806DA8C:
 	adds r0, r5, #0
 	movs r1, #0x38
@@ -12950,7 +12950,7 @@ _0806DAC2:
 	ands r0, r2
 	b _0806DAEE
 	.align 2, 0
-_0806DADC: .4byte 0x082EF220
+_0806DADC: .4byte gTMHMLearnsets
 _0806DAE0:
 	movs r1, #1
 	lsls r1, r5
@@ -12964,7 +12964,7 @@ _0806DAEE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806DAF4: .4byte 0x082EF220
+_0806DAF4: .4byte gTMHMLearnsets
 	thumb_func_end CanMonLearnTMHM
 
 	thumb_func_start CanSpeciesLearnTMHM
@@ -12997,7 +12997,7 @@ _0806DB12:
 	ands r0, r2
 	b _0806DB3E
 	.align 2, 0
-_0806DB2C: .4byte 0x082EF220
+_0806DB2C: .4byte gTMHMLearnsets
 _0806DB30:
 	movs r1, #1
 	lsls r1, r2
@@ -13011,7 +13011,7 @@ _0806DB3E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806DB44: .4byte 0x082EF220
+_0806DB44: .4byte gTMHMLearnsets
 	thumb_func_end CanSpeciesLearnTMHM
 
 	thumb_func_start GetMoveRelearnerMoves
@@ -13183,7 +13183,7 @@ _0806DC78:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806DC8C: .4byte 0x082F9D04
+_0806DC8C: .4byte gLevelUpLearnsets
 _0806DC90: .4byte 0x0000FFFF
 _0806DC94: .4byte 0x000001FF
 	thumb_func_end GetMoveRelearnerMoves
@@ -13231,7 +13231,7 @@ _0806DCDC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806DCE4: .4byte 0x082F9D04
+_0806DCE4: .4byte gLevelUpLearnsets
 _0806DCE8: .4byte 0x0000FFFF
 _0806DCEC: .4byte 0x000001FF
 	thumb_func_end GetLevelUpMovesBySpecies
@@ -13417,7 +13417,7 @@ _0806DE36:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806DE48: .4byte 0x082F9D04
+_0806DE48: .4byte gLevelUpLearnsets
 _0806DE4C: .4byte 0x0000FFFF
 _0806DE50: .4byte 0x000001FF
 	thumb_func_end GetNumberOfRelearnableMoves
@@ -13568,7 +13568,7 @@ _0806DF4A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0806DF54: .4byte 0x082E383C
+_0806DF54: .4byte gTrainers
 _0806DF58: .4byte 0x0203886A
 _0806DF5C: .4byte 0x0806DF60
 _0806DF60: @ jump table
@@ -13681,7 +13681,7 @@ _0806E094:
 	.align 2, 0
 _0806E0AC: .4byte 0x0203886A
 _0806E0B0: .4byte 0x082E3840
-_0806E0B4: .4byte 0x085ABC7E
+_0806E0B4: .4byte gText_BattleWallyName
 .LGetBattleBGM_Case28:
 	movs r0, #0xf1
 	lsls r0, r0, #1
@@ -13843,7 +13843,7 @@ GetMonSpritePalFromSpeciesAndPersonality: @ 0x0806E1CC
 	ldr r0, [r0]
 	b _0806E214
 	.align 2, 0
-_0806E1E4: .4byte 0x082D6F08
+_0806E1E4: .4byte gMonPaletteTable
 _0806E1E8:
 	lsrs r0, r1, #0x10
 	ldr r2, _0806E204
@@ -13860,7 +13860,7 @@ _0806E1E8:
 	b _0806E210
 	.align 2, 0
 _0806E204: .4byte 0x0000FFFF
-_0806E208: .4byte 0x082D6F08
+_0806E208: .4byte gMonPaletteTable
 _0806E20C:
 	ldr r0, _0806E21C
 	lsls r1, r5, #3
@@ -13872,7 +13872,7 @@ _0806E214:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806E21C: .4byte 0x082D7CC8
+_0806E21C: .4byte gMonShinyPaletteTable
 	thumb_func_end GetMonSpritePalFromSpeciesAndPersonality
 
 	thumb_func_start GetMonSpritePalStruct
@@ -13923,7 +13923,7 @@ GetMonSpritePalStructFromOtIdPersonality: @ 0x0806E258
 	b _0806E284
 	.align 2, 0
 _0806E278: .4byte 0x0000FFFF
-_0806E27C: .4byte 0x082D6F08
+_0806E27C: .4byte gMonPaletteTable
 _0806E280:
 	lsls r0, r4, #3
 	ldr r1, _0806E28C
@@ -13933,7 +13933,7 @@ _0806E284:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806E28C: .4byte 0x082D7CC8
+_0806E28C: .4byte gMonShinyPaletteTable
 	thumb_func_end GetMonSpritePalStructFromOtIdPersonality
 
 	thumb_func_start IsHMMove2
@@ -13985,7 +13985,7 @@ IsMonSpriteNotFlipped: @ 0x0806E2CC
 	lsrs r0, r0, #7
 	bx lr
 	.align 2, 0
-_0806E2E0: .4byte 0x082F0D54
+_0806E2E0: .4byte gSpeciesInfo
 	thumb_func_end IsMonSpriteNotFlipped
 
 	thumb_func_start GetMonFlavorRelation
@@ -14380,7 +14380,7 @@ _0806E5B8:
 	adds r2, r5, r2
 	b _0806E5FA
 	.align 2, 0
-_0806E5E0: .4byte 0x082F0D54
+_0806E5E0: .4byte gSpeciesInfo
 _0806E5E4: .4byte 0x020243E8
 _0806E5E8:
 	cmp r6, r8
@@ -14672,7 +14672,7 @@ _0806E808:
 	ldr r0, _0806E80C
 	b _0806E886
 	.align 2, 0
-_0806E80C: .4byte 0x08007141
+_0806E80C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0806E810:
 	cmp r2, #0
 	bne _0806E832
@@ -14845,7 +14845,7 @@ BattleAnimateBackSprite: @ 0x0806E940
 _0806E964: .4byte 0x02023F24
 _0806E968: .4byte 0x02022C90
 _0806E96C: .4byte 0x02000002
-_0806E970: .4byte 0x08007141
+_0806E970: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0806E974:
 	adds r0, r2, #0
 	bl GetSpeciesBackAnimSet
@@ -15099,8 +15099,8 @@ _0806EB16:
 	bx r1
 	.align 2, 0
 _0806EB2C: .4byte 0x00000356
-_0806EB30: .4byte 0x082E383C
-_0806EB34: .4byte 0x082E3564
+_0806EB30: .4byte gTrainers
+_0806EB34: .4byte gTrainerClassNames
 	thumb_func_end GetTrainerClassNameFromId
 
 	thumb_func_start GetTrainerNameFromId
@@ -15283,7 +15283,7 @@ _0806EC6E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806EC7C: .4byte 0x082FA724
+_0806EC7C: .4byte gBattlerSpriteTemplates
 	thumb_func_end InitMonSpritesGfx_Battle
 
 	thumb_func_start InitMonSpritesGfx_FullParty
@@ -15378,7 +15378,7 @@ _0806ED1A:
 	bx r0
 	.align 2, 0
 _0806ED28: .4byte 0x082FA8B4
-_0806ED2C: .4byte 0x082D2F9C
+_0806ED2C: .4byte gAnims_MonPic
 	thumb_func_end InitMonSpritesGfx_FullParty
 
 	thumb_func_start CreateMonSpritesGfxManager

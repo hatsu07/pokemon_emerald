@@ -967,7 +967,7 @@ _081125AC:
 	.align 2, 0
 _081125B4: .4byte 0x0000FF90
 _081125B8: .4byte 0x020205AC
-_081125BC: .4byte 0x08007141
+_081125BC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081125C0: .4byte 0x080A5E35
 _081125C4: .4byte 0x081125C9
 	thumb_func_end AnimTask_NightmareClone
@@ -1478,7 +1478,7 @@ _081129AE:
 	bx r0
 	.align 2, 0
 _081129B4: .4byte 0x03005B60
-_081129B8: .4byte 0x082FA8CC
+_081129B8: .4byte gSineTable
 _081129BC: .4byte 0x081129C1
 	thumb_func_end AnimTask_SpiteTargetShadow_Step2
 

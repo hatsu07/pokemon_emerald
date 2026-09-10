@@ -325,7 +325,7 @@ Task_ReturnToShopMenu: @ 0x080DF244
 	b _080DF282
 	.align 2, 0
 _080DF26C: .4byte 0x02039C00
-_080DF270: .4byte 0x085C9A15
+_080DF270: .4byte gText_CanIHelpWithAnythingElse
 _080DF274: .4byte 0x080DF291
 _080DF278:
 	ldr r1, _080DF288
@@ -337,7 +337,7 @@ _080DF282:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF288: .4byte 0x085C99F5
+_080DF288: .4byte gText_AnythingElseICanHelp
 _080DF28C: .4byte 0x080DF291
 	thumb_func_end Task_ReturnToShopMenu
 
@@ -640,7 +640,7 @@ _080DF4CA:
 _080DF518: .4byte 0x02039C14
 _080DF51C: .4byte 0x02039C00
 _080DF520: .4byte 0x02039C18
-_080DF524: .4byte 0x085C93C8
+_080DF524: .4byte gText_Exit
 _080DF528: .4byte 0x03006050
 _080DF52C: .4byte gShopData_085629CC
 _080DF530:
@@ -781,7 +781,7 @@ _080DF630:
 	ldr r4, [r0]
 	b _080DF646
 	.align 2, 0
-_080DF640: .4byte 0x08580CD0
+_080DF640: .4byte gDecorations
 _080DF644:
 	ldr r4, _080DF66C
 _080DF646:
@@ -803,7 +803,7 @@ _080DF646:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF66C: .4byte 0x085C98E0
+_080DF66C: .4byte gText_QuitShopping
 	thumb_func_end BuyMenuPrintItemDescriptionAndShowItemIcon
 
 	thumb_func_start CreateShopMenu
@@ -876,9 +876,9 @@ _080DF6F4:
 	bx r0
 	.align 2, 0
 _080DF6FC: .4byte 0x02021C40
-_080DF700: .4byte 0x08580CD0
+_080DF700: .4byte gDecorations
 _080DF704: .4byte 0x02021C7C
-_080DF708: .4byte 0x085C9A9D
+_080DF708: .4byte gText_PokedollarVar1
 	thumb_func_end CreateShopMenu
 
 	thumb_func_start BuyMenuAddScrollIndicatorArrows
@@ -1922,7 +1922,7 @@ _080DFF40: .4byte 0x020205AC
 _080DFF44: .4byte 0x00002010
 _080DFF48: .4byte 0x00002012
 _080DFF4C: .4byte 0x00002014
-_080DFF50: .4byte 0x08007141
+_080DFF50: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DFF54: .4byte 0x00002016
 	thumb_func_end BuyMenuDrawEventObjects
 
@@ -2147,10 +2147,10 @@ _080E00DA:
 	ldr r2, _080E0114
 	b _080E0170
 	.align 2, 0
-_080E0104: .4byte 0x08580CD0
+_080E0104: .4byte gDecorations
 _080E0108: .4byte 0x03005AEC
 _080E010C: .4byte 0x02039C10
-_080E0110: .4byte 0x085C99B8
+_080E0110: .4byte gText_YouDontHaveMoney
 _080E0114: .4byte 0x080E05ED
 _080E0118:
 	ldr r4, _080E0158
@@ -2195,7 +2195,7 @@ _080E0170:
 	bl BuyMenuDisplayMessage
 	b _080E01DA
 	.align 2, 0
-_080E0178: .4byte 0x085C98EC
+_080E0178: .4byte gText_Var1CertainlyHowMany
 _080E017C: .4byte 0x080E01F1
 _080E0180:
 	ldr r0, _080E01B4
@@ -2225,7 +2225,7 @@ _080E01B4: .4byte 0x02021C40
 _080E01B8: .4byte 0x08580CD1
 _080E01BC: .4byte 0x02021C54
 _080E01C0: .4byte 0x02021C7C
-_080E01C4: .4byte 0x085C9936
+_080E01C4: .4byte gText_Var1IsItThatllBeVar2
 _080E01C8:
 	ldr r0, _080E01E4
 	ldr r1, _080E01E8
@@ -2243,7 +2243,7 @@ _080E01DA:
 	bx r0
 	.align 2, 0
 _080E01E4: .4byte 0x02021C7C
-_080E01E8: .4byte 0x085C994B
+_080E01E8: .4byte gText_YouWantedVar1ThatllBeVar2
 _080E01EC: .4byte 0x080E03F9
 	thumb_func_end Task_BuyMenu
 
@@ -2322,7 +2322,7 @@ Task_BuyHowManyDialogueInit: @ 0x080E01F0
 _080E0290: .4byte 0x03005B68
 _080E0294: .4byte 0x02021C40
 _080E0298: .4byte 0x02021C7C
-_080E029C: .4byte 0x085C98D5
+_080E029C: .4byte gText_InBagVar1
 _080E02A0: .4byte 0x03005AEC
 _080E02A4: .4byte 0x02039C10
 _080E02A8: .4byte 0x0000200A
@@ -2444,7 +2444,7 @@ _080E03A8: .4byte 0x03002360
 _080E03AC: .4byte 0x02021C40
 _080E03B0: .4byte 0x02021C54
 _080E03B4: .4byte 0x02021C68
-_080E03B8: .4byte 0x085C991F
+_080E03B8: .4byte gText_Var1AndYouWantedVar2
 _080E03BC: .4byte 0x080E03F9
 _080E03C0:
 	movs r0, #2
@@ -2532,14 +2532,14 @@ BuyMenuTryMakePurchase: @ 0x080E0428
 	.align 2, 0
 _080E046C: .4byte 0x03005B68
 _080E0470: .4byte 0x02039C00
-_080E0474: .4byte 0x085C9962
+_080E0474: .4byte gText_HereYouGoThankYou
 _080E0478: .4byte 0x080E04D5
 _080E047C:
 	ldr r1, _080E0484
 	ldr r2, _080E0488
 	b _080E04AC
 	.align 2, 0
-_080E0484: .4byte 0x085C99C8
+_080E0484: .4byte gText_NoMoreRoomForThis
 _080E0488: .4byte 0x080E05ED
 _080E048C:
 	ldrb r0, [r4, #0xa]
@@ -2553,7 +2553,7 @@ _080E048C:
 	ldr r1, _080E04A4
 	b _080E04AA
 	.align 2, 0
-_080E04A4: .4byte 0x085C9976
+_080E04A4: .4byte MauvilleCity_GameCorner_Text_SendToYourHomePC
 _080E04A8:
 	ldr r1, _080E04B4
 _080E04AA:
@@ -2563,7 +2563,7 @@ _080E04AC:
 	bl BuyMenuDisplayMessage
 	b _080E04C6
 	.align 2, 0
-_080E04B4: .4byte 0x085C9998
+_080E04B4: .4byte gText_ThanksIllSendItHome
 _080E04B8: .4byte 0x080E04D5
 _080E04BC:
 	ldr r1, _080E04CC
@@ -2575,7 +2575,7 @@ _080E04C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E04CC: .4byte 0x085C99DE
+_080E04CC: .4byte gText_SpaceForVar1Full
 _080E04D0: .4byte 0x080E05ED
 	thumb_func_end BuyMenuTryMakePurchase
 
@@ -2682,7 +2682,7 @@ Task_ReturnToItemListAfterItemPurchase: @ 0x080E0558
 	.align 2, 0
 _080E05A8: .4byte 0x03005B68
 _080E05AC: .4byte 0x03002360
-_080E05B0: .4byte 0x085C9A2D
+_080E05B0: .4byte gText_ThrowInPremierBall
 _080E05B4: .4byte 0x080E05ED
 _080E05B8:
 	adds r0, r4, #0
@@ -2804,7 +2804,7 @@ _080E06A0: .4byte 0x03005B68
 _080E06A4: .4byte 0x02039C10
 _080E06A8: .4byte 0x02021C40
 _080E06AC: .4byte 0x02021C7C
-_080E06B0: .4byte 0x085C943C
+_080E06B0: .4byte gText_xVar1
 	thumb_func_end BuyMenuPrintItemQuantityAndPrice
 
 	thumb_func_start ExitBuyMenu

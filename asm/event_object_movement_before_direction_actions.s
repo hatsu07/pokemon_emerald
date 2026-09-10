@@ -3459,7 +3459,7 @@ AddCameraObject: @ 0x0808E6A4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808E6E0: .4byte 0x0846FA28
+_0808E6E0: .4byte sCameraObjectSpriteTemplate
 _0808E6E4: .4byte 0x020205AC
 	thumb_func_end AddCameraObject
 
@@ -4252,7 +4252,7 @@ _0808EC26:
 	b _0808EC58
 	.align 2, 0
 _0808EC3C: .4byte 0x02036FF0
-_0808EC40: .4byte 0x082465B5
+_0808EC40: .4byte SecretBase_EventScript_SetBattleWonResult
 _0808EC44:
 	mov r0, sp
 	ldrb r1, [r0]
@@ -4270,7 +4270,7 @@ _0808EC58:
 	bx r0
 	.align 2, 0
 _0808EC60: .4byte 0x02036FF0
-_0808EC64: .4byte 0x082465B9
+_0808EC64: .4byte SecretBase_EventScript_SetBattleLostResult
 	thumb_func_end OverrideSecretBaseDecorationSpriteScript
 
 	thumb_func_start InitEventObjectPalettes

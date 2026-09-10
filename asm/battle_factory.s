@@ -1567,7 +1567,7 @@ _081A6830: .4byte 0x0203B958
 _081A6834: .4byte gBattleFrontierMons
 _081A6838: .4byte 0x02037290
 _081A683C: .4byte 0x03005FD8
-_081A6840: .4byte 0x082F0D54
+_081A6840: .4byte gSpeciesInfo
 _081A6844:
 	cmp r2, r0
 	bne _081A684A

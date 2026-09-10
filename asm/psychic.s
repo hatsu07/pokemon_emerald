@@ -1786,7 +1786,7 @@ _081107D8:
 	adds r0, r3, r0
 	b _08110814
 	.align 2, 0
-_08110800: .4byte 0x082FA8CC
+_08110800: .4byte gSineTable
 _08110804: .4byte 0x020388C8
 _08110808:
 	cmp r3, #0
@@ -1976,7 +1976,7 @@ _08110966:
 	bx r0
 	.align 2, 0
 _08110974: .4byte 0x020205AC
-_08110978: .4byte 0x08007141
+_08110978: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0811097C: .4byte 0x020380BE
 _08110980: .4byte 0x08110985
 	thumb_func_end AnimTask_TransparentCloneGrowAndShrink
@@ -2046,7 +2046,7 @@ _081109B6:
 	bne _08110A88
 	b _08110A6A
 	.align 2, 0
-_08110A04: .4byte 0x082FA8CC
+_08110A04: .4byte gSineTable
 _08110A08:
 	ldrh r0, [r4, #0xa]
 	subs r0, #4
@@ -2085,7 +2085,7 @@ _08110A08:
 	bne _08110A88
 	b _08110A6A
 	.align 2, 0
-_08110A54: .4byte 0x082FA8CC
+_08110A54: .4byte gSineTable
 _08110A58:
 	movs r0, #0x26
 	ldrsh r1, [r4, r0]

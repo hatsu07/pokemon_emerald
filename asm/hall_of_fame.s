@@ -544,7 +544,7 @@ _0817373A:
 _08173790: .4byte 0x000001FF
 _08173794: .4byte 0x0201C000
 _08173798: .4byte 0x0203B9A4
-_0817379C: .4byte 0x08277071
+_0817379C: .4byte gText_SavingDontTurnOffPower
 _081737A0: .4byte 0x03005B60
 _081737A4: .4byte 0x081737A9
 	thumb_func_end Task_Hof_InitTeamSaveData
@@ -855,7 +855,7 @@ _081739FE:
 _08173A04: .4byte 0x03005B60
 _08173A08: .4byte 0x0203B9A4
 _08173A0C: .4byte 0x020205AC
-_08173A10: .4byte 0x08007141
+_08173A10: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08173A14: .4byte 0x08173A19
 	thumb_func_end Task_Hof_PrintMonInfoAfterAnimating
 
@@ -1349,7 +1349,7 @@ _08173DFC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173E04: .4byte 0x085C9337
+_08173E04: .4byte gText_LeagueChamp
 _08173E08: .4byte 0x08173E0D
 	thumb_func_end Task_Hof_WaitAndPrintPlayerInfo
 
@@ -2540,8 +2540,8 @@ Task_HofPC_PrintDataIsCorrupted: @ 0x08174784
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081747DC: .4byte 0x085C8E8C
-_081747E0: .4byte 0x085C9311
+_081747DC: .4byte gText_AButtonExit
+_081747E0: .4byte gText_HOFCorrupted
 _081747E4: .4byte 0x03005B60
 _081747E8: .4byte 0x081747ED
 	thumb_func_end Task_HofPC_PrintDataIsCorrupted
@@ -2614,7 +2614,7 @@ HallOfFame_PrintWelcomeText: @ 0x0817481C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08174874: .4byte 0x085C929D
+_08174874: .4byte gText_WelcomeToHOF
 _08174878: .4byte gHallOfFameData_085C6444
 	thumb_func_end HallOfFame_PrintWelcomeText
 
@@ -2865,7 +2865,7 @@ _08174A52:
 	b _08174AAC
 	.align 2, 0
 _08174A7C: .4byte gHallOfFameData_085C6444
-_08174A80: .4byte 0x082EA31C
+_08174A80: .4byte gSpeciesNames
 _08174A84: .4byte 0x000001FF
 _08174A88:
 	cmp r0, #0xff
@@ -3652,7 +3652,7 @@ _081750F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081750FC: .4byte 0x082FA8CC
+_081750FC: .4byte gSineTable
 	thumb_func_end SpriteCB_HofConfetti
 
 	thumb_func_start CreateHofConfettiSprite
@@ -3832,7 +3832,7 @@ _0817525C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175264: .4byte 0x082FA8CC
+_08175264: .4byte gSineTable
 	thumb_func_end UpdateDomeConfetti
 
 	thumb_func_start Task_DoDomeConfetti

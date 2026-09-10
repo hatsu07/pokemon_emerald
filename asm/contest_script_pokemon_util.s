@@ -782,7 +782,7 @@ _080F963C: .4byte 0x02039AA0
 _080F9640: .4byte 0x02037284
 _080F9644: .4byte 0x03005B60
 _080F9648: .4byte 0x02039BC5
-_080F964C: .4byte 0x082DDA1C
+_080F964C: .4byte gMonFrontPicTable
 _080F9650: .4byte 0x02024178
 _080F9654:
 	lsls r0, r6, #3
@@ -845,7 +845,7 @@ _080F9668:
 	bl DoMonFrontSpriteAnimation
 	b _080F96FC
 	.align 2, 0
-_080F96D4: .4byte 0x082DDA1C
+_080F96D4: .4byte gMonFrontPicTable
 _080F96D8: .4byte 0x02024178
 _080F96DC: .4byte 0x02024640
 _080F96E0: .4byte 0x02039BCA
@@ -896,7 +896,7 @@ _080F972C:
 	.align 2, 0
 _080F973C: .4byte 0x020205AC
 _080F9740: .4byte 0x03005B60
-_080F9744: .4byte 0x08007141
+_080F9744: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end ShowContestEntryMonPic
 
 	thumb_func_start HideContestEntryMonPic

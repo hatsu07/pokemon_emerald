@@ -144,7 +144,7 @@ _0814E2A8:
 	.align 2, 0
 _0814E2AC: .4byte 0x02022C90
 _0814E2B0: .4byte 0x02000002
-_0814E2B4: .4byte 0x085AAE91
+_0814E2B4: .4byte sText_TwoLinkTrainersWantToBattle
 _0814E2B8: .4byte gBattleMessageData_085AC12D
 _0814E2BC:
 	ldr r0, _0814E2CC
@@ -170,7 +170,7 @@ _0814E2E2:
 	ldr r7, _0814E2EC
 	b _0814E788
 	.align 2, 0
-_0814E2E8: .4byte 0x085AAE7F
+_0814E2E8: .4byte sText_LinkTrainerWantsToBattle
 _0814E2EC: .4byte gBattleMessageData_085AC118
 _0814E2F0:
 	movs r0, #0x80
@@ -256,7 +256,7 @@ _0814E384:
 	ldr r7, _0814E394
 	b _0814E788
 	.align 2, 0
-_0814E394: .4byte 0x085AAF4B
+_0814E394: .4byte sText_GoTwoPkmn
 _0814E398:
 	movs r0, #0x40
 	ands r1, r0
@@ -268,13 +268,13 @@ _0814E3A4:
 	ldr r7, _0814E3AC
 	b _0814E788
 	.align 2, 0
-_0814E3A8: .4byte 0x085AAF4B
+_0814E3A8: .4byte sText_GoTwoPkmn
 _0814E3AC: .4byte sText_LinkPartnerSentOutPkmnGoPkmn
 _0814E3B0:
 	ldr r7, _0814E3B4
 	b _0814E788
 	.align 2, 0
-_0814E3B4: .4byte 0x085AAF42
+_0814E3B4: .4byte sText_GoPkmn
 _0814E3B8:
 	ldr r0, _0814E3DC
 	ldr r1, [r0]
@@ -359,7 +359,7 @@ _0814E438: .4byte sText_Trainer1SentOutPkmn
 	b _0814E788
 	.align 2, 0
 _0814E45C: .4byte 0x02024140
-_0814E460: .4byte 0x085AAFA6
+_0814E460: .4byte sText_PkmnThatsEnough
 _0814E464:
 	cmp r2, #1
 	beq _0814E474
@@ -374,7 +374,7 @@ _0814E474:
 	b _0814E788
 	.align 2, 0
 _0814E478: .4byte 0x02022C90
-_0814E47C: .4byte 0x085AAFB4
+_0814E47C: .4byte sText_PkmnComeBack
 _0814E480:
 	ldr r7, _0814E48C
 	cmp r2, #2
@@ -384,8 +384,8 @@ _0814E488:
 	ldr r7, _0814E490
 	b _0814E788
 	.align 2, 0
-_0814E48C: .4byte 0x085AAFC9
-_0814E490: .4byte 0x085AAFBC
+_0814E48C: .4byte sText_PkmnGoodComeBack
+_0814E490: .4byte sText_PkmnOkComeBack
 _0814E494:
 	ldr r0, _0814E4C0
 	ldrh r1, [r0]
@@ -446,14 +446,14 @@ _0814E4FE:
 	.align 2, 0
 _0814E504: .4byte 0x02024140
 _0814E508: .4byte 0x02022C90
-_0814E50C: .4byte 0x085AAF58
+_0814E50C: .4byte sText_GoPkmn2
 _0814E510:
 	cmp r2, #1
 	bne _0814E51C
 	ldr r7, _0814E518
 	b _0814E788
 	.align 2, 0
-_0814E518: .4byte 0x085AAF61
+_0814E518: .4byte sText_DoItPkmn
 _0814E51C:
 	ldr r7, _0814E528
 	cmp r2, #2
@@ -463,8 +463,8 @@ _0814E524:
 	ldr r7, _0814E52C
 	b _0814E788
 	.align 2, 0
-_0814E528: .4byte 0x085AAF76
-_0814E52C: .4byte 0x085AAF6C
+_0814E528: .4byte sText_YourFoesWeakGetEmPkmn
+_0814E52C: .4byte sText_GoForItPkmn
 _0814E530:
 	ldr r0, _0814E54C
 	ldr r1, [r0]
@@ -490,7 +490,7 @@ _0814E554:
 	ldr r7, _0814E560
 	b _0814E788
 	.align 2, 0
-_0814E560: .4byte 0x085AAF33
+_0814E560: .4byte sText_LinkTrainerMultiSentOutPkmn
 _0814E564:
 	ldr r0, _0814E578
 	ldrh r1, [r0]
@@ -601,7 +601,7 @@ _0814E62E:
 	b _0814E788
 	.align 2, 0
 _0814E640: .4byte 0x02022C0C
-_0814E644: .4byte 0x085AA970
+_0814E644: .4byte sText_GotAwaySafely
 _0814E648:
 	ldr r0, _0814E658
 	ldr r0, [r0]
@@ -623,7 +623,7 @@ _0814E660:
 	b _0814E788
 	.align 2, 0
 _0814E66C: .4byte 0x0203886A
-_0814E670: .4byte 0x085AAA36
+_0814E670: .4byte sText_WildFled
 _0814E674:
 	mov r1, ip
 	ldrb r0, [r1]
@@ -671,18 +671,18 @@ _0814E6BE:
 	ldr r7, _0814E6D4
 	b _0814E788
 	.align 2, 0
-_0814E6D0: .4byte 0x085AA9D6
+_0814E6D0: .4byte sText_TwoLinkTrainersDefeated
 _0814E6D4: .4byte gBattleStringJP_TWOENEMIESDEFEATED
 _0814E6D8:
 	ldr r7, _0814E6DC
 	b _0814E788
 	.align 2, 0
-_0814E6DC: .4byte 0x085AA9FA
+_0814E6DC: .4byte sText_PlayerLostToTwo
 _0814E6E0:
 	ldr r7, _0814E6E4
 	b _0814E788
 	.align 2, 0
-_0814E6E4: .4byte 0x085AAA20
+_0814E6E4: .4byte sText_PlayerBattledToDrawVsTwo
 _0814E6E8:
 	ldr r0, _0814E708
 	ldrh r1, [r0]
@@ -741,17 +741,17 @@ _0814E74E:
 	ldr r7, _0814E754
 	b _0814E788
 	.align 2, 0
-_0814E754: .4byte 0x085AA9C6
+_0814E754: .4byte sText_PlayerDefeatedLinkTrainer
 _0814E758:
 	ldr r7, _0814E75C
 	b _0814E788
 	.align 2, 0
-_0814E75C: .4byte 0x085AA9EA
+_0814E75C: .4byte sText_PlayerLostAgainstLinkTrainer
 _0814E760:
 	ldr r7, _0814E764
 	b _0814E788
 	.align 2, 0
-_0814E764: .4byte 0x085AAA0E
+_0814E764: .4byte sText_PlayerBattledToDrawLinkTrainer
 _0814E768:
 	movs r0, #0xbe
 	lsls r0, r0, #1
@@ -1155,8 +1155,8 @@ _0814EB0C: .4byte 0x020243E8
 	.align 2, 0
 _0814EB34: .4byte 0x02023EAF
 _0814EB38: .4byte 0x02022C90
-_0814EB3C: .4byte 0x085AB009
-_0814EB40: .4byte 0x085AB00F
+_0814EB3C: .4byte sText_WildPkmnPrefix
+_0814EB40: .4byte sText_FoePkmnPrefix
 _0814EB44:
 	mov r3, r8
 	adds r0, r3, r6
@@ -1323,8 +1323,8 @@ _0814EC90:
 	.align 2, 0
 _0814ECA8: .4byte 0x02023EAF
 _0814ECAC: .4byte 0x02022C90
-_0814ECB0: .4byte 0x085AB009
-_0814ECB4: .4byte 0x085AB00F
+_0814ECB0: .4byte sText_WildPkmnPrefix
+_0814ECB4: .4byte sText_FoePkmnPrefix
 _0814ECB8: .4byte 0x02023D12
 _0814ECBC: .4byte 0x020243E8
 _0814ECC0:
@@ -1396,8 +1396,8 @@ _0814ED2C:
 	.align 2, 0
 _0814ED44: .4byte 0x02023EB0
 _0814ED48: .4byte 0x02022C90
-_0814ED4C: .4byte 0x085AB009
-_0814ED50: .4byte 0x085AB00F
+_0814ED4C: .4byte sText_WildPkmnPrefix
+_0814ED50: .4byte sText_FoePkmnPrefix
 _0814ED54: .4byte 0x02023D12
 _0814ED58: .4byte 0x020243E8
 _0814ED5C:
@@ -1469,8 +1469,8 @@ _0814EDC8:
 	.align 2, 0
 _0814EDE0: .4byte 0x02023EB2
 _0814EDE4: .4byte 0x02022C90
-_0814EDE8: .4byte 0x085AB009
-_0814EDEC: .4byte 0x085AB00F
+_0814EDE8: .4byte sText_WildPkmnPrefix
+_0814EDEC: .4byte sText_FoePkmnPrefix
 _0814EDF0: .4byte 0x02023D12
 _0814EDF4: .4byte 0x020243E8
 _0814EDF8:
@@ -1542,8 +1542,8 @@ _0814EE64:
 	.align 2, 0
 _0814EE7C: .4byte 0x02023D08
 _0814EE80: .4byte 0x02022C90
-_0814EE84: .4byte 0x085AB009
-_0814EE88: .4byte 0x085AB00F
+_0814EE84: .4byte sText_WildPkmnPrefix
+_0814EE88: .4byte sText_FoePkmnPrefix
 _0814EE8C: .4byte 0x02023D12
 _0814EE90: .4byte 0x020243E8
 _0814EE94:
@@ -1615,8 +1615,8 @@ _0814EF00:
 	.align 2, 0
 _0814EF18: .4byte 0x02024118
 _0814EF1C: .4byte 0x02022C90
-_0814EF20: .4byte 0x085AB009
-_0814EF24: .4byte 0x085AB00F
+_0814EF20: .4byte sText_WildPkmnPrefix
+_0814EF24: .4byte sText_FoePkmnPrefix
 _0814EF28: .4byte 0x02023D12
 _0814EF2C: .4byte 0x020243E8
 _0814EF30:
@@ -1774,7 +1774,7 @@ _0814F074:
 	ldr r4, _0814F078
 	b _0814F5DC
 	.align 2, 0
-_0814F078: .4byte 0x085AB288
+_0814F078: .4byte sText_EnigmaBerry
 _0814F07C:
 	ldrh r0, [r2]
 	mov r1, sp
@@ -1831,7 +1831,7 @@ _0814F0D8:
 	.align 2, 0
 _0814F0E4: .4byte 0x0203A870
 _0814F0E8: .4byte 0x02023EB2
-_0814F0EC: .4byte 0x082EBDC4
+_0814F0EC: .4byte gAbilityNames
 .LBattleStringExpandPlaceholders_Case28:
 	ldr r0, _0814F104
 	ldr r1, [r0]
@@ -1900,7 +1900,7 @@ _0814F166:
 	movs r0, #0xb
 	b _0814F5BE
 	.align 2, 0
-_0814F174: .4byte 0x082E383C
+_0814F174: .4byte gTrainers
 .LBattleStringExpandPlaceholders_Case29:
 	ldr r0, _0814F1AC
 	ldr r1, [r0]
@@ -2189,8 +2189,8 @@ _0814F392:
 	.align 2, 0
 _0814F3A8: .4byte 0x02024118
 _0814F3AC: .4byte 0x02022C90
-_0814F3B0: .4byte 0x085AB009
-_0814F3B4: .4byte 0x085AB00F
+_0814F3B0: .4byte sText_WildPkmnPrefix
+_0814F3B4: .4byte sText_FoePkmnPrefix
 _0814F3B8: .4byte 0x020243E8
 _0814F3BC: .4byte 0x02024140
 _0814F3C0:
@@ -2225,8 +2225,8 @@ _0814F3F8:
 	b _0814F5DC
 	.align 2, 0
 _0814F3FC: .4byte 0x000008AB
-_0814F400: .4byte 0x085AB225
-_0814F404: .4byte 0x085AB22A
+_0814F400: .4byte sText_Someones
+_0814F404: .4byte sText_Lanettes
 .LBattleStringExpandPlaceholders_Case42:
 	ldr r0, _0814F40C
 	b _0814F412
@@ -2247,8 +2247,8 @@ _0814F422:
 	b _0814F5DC
 	.align 2, 0
 _0814F428: .4byte 0x02023EB0
-_0814F42C: .4byte 0x085AB020
-_0814F430: .4byte 0x085AB025
+_0814F42C: .4byte sText_FoePkmnPrefix3
+_0814F430: .4byte sText_AllyPkmnPrefix2
 .LBattleStringExpandPlaceholders_Case40:
 	ldr r0, _0814F438
 	b _0814F43E
@@ -2269,8 +2269,8 @@ _0814F44E:
 	b _0814F5DC
 	.align 2, 0
 _0814F454: .4byte 0x02023EB0
-_0814F458: .4byte 0x085AB016
-_0814F45C: .4byte 0x085AB01B
+_0814F458: .4byte sText_FoePkmnPrefix2
+_0814F45C: .4byte sText_AllyPkmnPrefix
 .LBattleStringExpandPlaceholders_Case44:
 	ldr r0, _0814F464
 	b _0814F46A
@@ -2291,8 +2291,8 @@ _0814F47A:
 	b _0814F5DC
 	.align 2, 0
 _0814F480: .4byte 0x02023EB0
-_0814F484: .4byte 0x085AB02A
-_0814F488: .4byte 0x085AB02F
+_0814F484: .4byte sText_FoePkmnPrefix4
+_0814F488: .4byte sText_AllyPkmnPrefix3
 .LBattleStringExpandPlaceholders_Case46:
 	ldr r0, _0814F49C
 	ldr r1, [r0]
@@ -2328,7 +2328,7 @@ _0814F4C0:
 	movs r0, #0xb
 	b _0814F5BE
 	.align 2, 0
-_0814F4D0: .4byte 0x082E383C
+_0814F4D0: .4byte gTrainers
 _0814F4D4: .4byte 0x0203886C
 .LBattleStringExpandPlaceholders_Case47:
 	ldr r0, _0814F4E8
@@ -2453,7 +2453,7 @@ _0814F5BE:
 	b _0814F5DC
 	.align 2, 0
 _0814F5C8: .4byte 0x0203886E
-_0814F5CC: .4byte 0x082E3564
+_0814F5CC: .4byte gTrainerClassNames
 .LBattleStringExpandPlaceholders_Case51:
 	ldr r0, _0814F628
 _0814F5D2:
@@ -2703,7 +2703,7 @@ _0814F784:
 	b _0814F7AC
 	.align 2, 0
 _0814F79C: .4byte 0x02022C90
-_0814F7A0: .4byte 0x085AB00F
+_0814F7A0: .4byte sText_FoePkmnPrefix
 _0814F7A4:
 	ldr r1, _0814F7D0
 	adds r0, r6, #0
@@ -2726,7 +2726,7 @@ _0814F7C0:
 	bl StringAppend
 	b _0814F8F6
 	.align 2, 0
-_0814F7D0: .4byte 0x085AB009
+_0814F7D0: .4byte sText_WildPkmnPrefix
 _0814F7D4: .4byte 0x020243E8
 .LExpandBattleTextBuffPlaceholders_Case5:
 	ldr r1, _0814F7E8
@@ -2803,7 +2803,7 @@ _0814F862:
 	adds r5, #2
 	b _0814F8F8
 	.align 2, 0
-_0814F86C: .4byte 0x082EBDC4
+_0814F86C: .4byte gAbilityNames
 .LExpandBattleTextBuffPlaceholders_Case10:
 	adds r0, r5, r7
 	ldrb r2, [r0, #1]
@@ -2855,7 +2855,7 @@ _0814F8D6:
 	bl StringAppend
 	b _0814F8F6
 	.align 2, 0
-_0814F8E0: .4byte 0x085AB288
+_0814F8E0: .4byte sText_EnigmaBerry
 _0814F8E4:
 	adds r0, r2, #0
 	adds r1, r6, #0
@@ -2982,7 +2982,7 @@ _0814F9B4: @ jump table
 	ldr r1, _0814F9CC
 	b _0814F9E2
 	.align 2, 0
-_0814F9CC: .4byte 0x085AB03C
+_0814F9CC: .4byte sText_ExclamationMark
 .LChooseTypeOfMoveUsedString_Case1:
 	ldr r1, _0814F9D4
 	b _0814F9E2
@@ -2992,7 +2992,7 @@ _0814F9D4: .4byte 0x085AB044
 	ldr r1, _0814F9DC
 	b _0814F9E2
 	.align 2, 0
-_0814F9DC: .4byte 0x085AB048
+_0814F9DC: .4byte sText_ExclamationMark3
 .LChooseTypeOfMoveUsedString_Case3:
 	ldr r1, _0814F9EC
 _0814F9E2:
@@ -3000,7 +3000,7 @@ _0814F9E2:
 	bl StringCopy
 	b _0814F9F8
 	.align 2, 0
-_0814F9EC: .4byte 0x085AB04E
+_0814F9EC: .4byte sText_ExclamationMark4
 .LChooseTypeOfMoveUsedString_Case4:
 	ldr r1, _0814FA00
 	adds r0, r3, #0

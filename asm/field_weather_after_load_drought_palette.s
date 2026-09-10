@@ -181,7 +181,7 @@ _080AB9CC:
 	strh r0, [r4]
 	b _080ABA14
 	.align 2, 0
-_080AB9D4: .4byte 0x082FA8CC
+_080AB9D4: .4byte gSineTable
 _080AB9D8: .4byte 0x0000073C
 _080AB9DC: .4byte 0x0000073E
 _080AB9E0:

@@ -933,7 +933,7 @@ _081AB058: .4byte 0x0000081B
 _081AB05C: .4byte 0x00000829
 _081AB060: .4byte 0x0203CB44
 _081AB064: .4byte 0x0203CB40
-_081AB068: .4byte 0x085C9448
+_081AB068: .4byte gText_CloseBag
 _081AB06C:
 	movs r6, #0
 	ldr r4, _081AB0F0
@@ -1303,7 +1303,7 @@ _081AB36C: .4byte 0xFFFFFEAD
 _081AB370: .4byte 0x085DF99C
 _081AB374: .4byte 0x02021C40
 _081AB378: .4byte 0x02021C7C
-_081AB37C: .4byte 0x085C943C
+_081AB37C: .4byte gText_xVar1
 _081AB380:
 	cmp r0, #4
 	beq _081AB3D0
@@ -1337,7 +1337,7 @@ _081AB380:
 	.align 2, 0
 _081AB3C4: .4byte 0x02021C40
 _081AB3C8: .4byte 0x02021C7C
-_081AB3CC: .4byte 0x085C943C
+_081AB3CC: .4byte gText_xVar1
 _081AB3D0:
 	ldr r0, _081AB408
 	ldr r0, [r0]
@@ -1435,7 +1435,7 @@ _081AB48C: .4byte 0x02021C40
 _081AB490: .4byte 0x085C96F8
 _081AB494: .4byte 0x0203CB24
 _081AB498: .4byte 0x02021C7C
-_081AB49C: .4byte 0x085C9738
+_081AB49C: .4byte gText_ReturnToVar1
 	thumb_func_end BagMenu_PrintDescription
 
 	thumb_func_start BagMenu_PrintPocketName
@@ -2177,7 +2177,7 @@ _081ABA08:
 	.align 2, 0
 _081ABA44: .4byte 0x02021C40
 _081ABA48: .4byte 0x02021C7C
-_081ABA4C: .4byte 0x085C943C
+_081ABA4C: .4byte gText_xVar1
 	thumb_func_end PrintItemDepositAmount
 
 	thumb_func_start BagMenu_PrintItemQuantity
@@ -2227,7 +2227,7 @@ _081ABA74:
 	.align 2, 0
 _081ABAA8: .4byte 0x02021C40
 _081ABAAC: .4byte 0x02021C7C
-_081ABAB0: .4byte 0x085C943C
+_081ABAB0: .4byte gText_xVar1
 	thumb_func_end BagMenu_PrintItemQuantity
 
 	thumb_func_start Task_BagMenu
@@ -3053,7 +3053,7 @@ _081AC16C: .4byte 0x0203CB20
 _081AC170: .4byte 0x0000081A
 _081AC174: .4byte 0x02021C40
 _081AC178: .4byte 0x02021C7C
-_081AC17C: .4byte 0x085C947F
+_081AC17C: .4byte gText_MoveVar1Where
 _081AC180: .4byte 0x081AC185
 	thumb_func_end BagMenu_SwapItems
 
@@ -3852,7 +3852,7 @@ _081AC84A:
 _081AC85C: .4byte 0x0203CB48
 _081AC860: .4byte 0x02021C40
 _081AC864: .4byte 0x02021C7C
-_081AC868: .4byte 0x085C9450
+_081AC868: .4byte gText_Var1IsSelected
 _081AC86C: .4byte 0x0203CB20
 _081AC870: .4byte 0x00000828
 _081AC874:
@@ -4486,7 +4486,7 @@ _081ACD62:
 _081ACD6C: .4byte 0x0203CB48
 _081ACD70: .4byte 0x02021C40
 _081ACD74: .4byte 0x02021C7C
-_081ACD78: .4byte 0x085C9523
+_081ACD78: .4byte gText_TossHowManyVar1s
 _081ACD7C: .4byte 0x081ACE3D
 	thumb_func_end ItemMenu_Toss
 
@@ -4545,7 +4545,7 @@ _081ACDF0: .4byte 0x0203CB48
 _081ACDF4: .4byte 0x02021C40
 _081ACDF8: .4byte 0x02021C54
 _081ACDFC: .4byte 0x02021C7C
-_081ACE00: .4byte 0x085C9540
+_081ACE00: .4byte gText_ConfirmTossItems
 _081ACE04: .4byte 0x085DF8BC
 	thumb_func_end BagMenu_TossItems
 
@@ -4694,7 +4694,7 @@ _081ACF30: .4byte 0x0203CB48
 _081ACF34: .4byte 0x02021C40
 _081ACF38: .4byte 0x02021C54
 _081ACF3C: .4byte 0x02021C7C
-_081ACF40: .4byte 0x085C9532
+_081ACF40: .4byte gText_ThrewAwayVar2Var1s
 _081ACF44: .4byte 0x081ACF49
 	thumb_func_end BagMenu_ConfirmToss
 
@@ -4854,7 +4854,7 @@ ItemMenu_Give: @ 0x081AD070
 	b _081AD0E2
 	.align 2, 0
 _081AD098: .4byte 0x0203CB48
-_081AD09C: .4byte 0x085C945C
+_081AD09C: .4byte gText_CantWriteMail
 _081AD0A0: .4byte 0x081AD149
 _081AD0A4:
 	ldrh r0, [r5]
@@ -4901,7 +4901,7 @@ BagMenu_PrintThereIsNoPokemon: @ 0x081AD0E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AD0FC: .4byte 0x085C9472
+_081AD0FC: .4byte gText_NoPokemon
 _081AD100: .4byte 0x081AD149
 	thumb_func_end BagMenu_PrintThereIsNoPokemon
 
@@ -4931,7 +4931,7 @@ BagMenu_PrintItemCantBeHeld: @ 0x081AD104
 _081AD134: .4byte 0x0203CB48
 _081AD138: .4byte 0x02021C40
 _081AD13C: .4byte 0x02021C7C
-_081AD140: .4byte 0x085C948E
+_081AD140: .4byte gText_Var1CantBeHeld
 _081AD144: .4byte 0x081AD149
 	thumb_func_end BagMenu_PrintItemCantBeHeld
 
@@ -5060,7 +5060,7 @@ item_menu_type_2: @ 0x081AD214
 	b _081AD2A6
 	.align 2, 0
 _081AD238: .4byte 0x0203CB48
-_081AD23C: .4byte 0x085C945C
+_081AD23C: .4byte gText_CantWriteMail
 _081AD240: .4byte 0x081AD149
 _081AD244:
 	ldrh r0, [r4]
@@ -5084,7 +5084,7 @@ _081AD244:
 	.align 2, 0
 _081AD270: .4byte 0x02021C40
 _081AD274: .4byte 0x02021C7C
-_081AD278: .4byte 0x085C94A1
+_081AD278: .4byte sText_Var1CantBeHeldHere
 _081AD27C: .4byte 0x081AD149
 _081AD280:
 	ldr r0, _081AD29C
@@ -5130,7 +5130,7 @@ item_menu_type_b: @ 0x081AD2AC
 	b _081AD312
 	.align 2, 0
 _081AD2D0: .4byte 0x0203CB48
-_081AD2D4: .4byte 0x085C945C
+_081AD2D4: .4byte gText_CantWriteMail
 _081AD2D8: .4byte 0x081AD149
 _081AD2DC:
 	ldr r0, _081AD300
@@ -5246,7 +5246,7 @@ _081AD3CA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AD3D0: .4byte 0x082440DD
+_081AD3D0: .4byte Common_EventScript_SelectWithoutRegisteredItem
 	thumb_func_end UseRegisteredKeyItemOnField
 
 	thumb_func_start DisplaySellItemAskString
@@ -5284,7 +5284,7 @@ _081AD414: .4byte 0x03005B68
 _081AD418: .4byte 0x0203CB48
 _081AD41C: .4byte 0x02021C54
 _081AD420: .4byte 0x02021C7C
-_081AD424: .4byte 0x085C9A47
+_081AD424: .4byte gText_CantBuyKeyItem
 _081AD428: .4byte 0x081AB969
 _081AD42C:
 	movs r0, #1
@@ -5317,7 +5317,7 @@ _081AD462:
 	.align 2, 0
 _081AD468: .4byte 0x02021C54
 _081AD46C: .4byte 0x02021C7C
-_081AD470: .4byte 0x085C9A5D
+_081AD470: .4byte gText_HowManyToSell
 _081AD474: .4byte 0x081AD529
 	thumb_func_end DisplaySellItemAskString
 
@@ -5362,7 +5362,7 @@ _081AD4C4: .4byte 0x03005B68
 _081AD4C8: .4byte 0x02021C40
 _081AD4CC: .4byte 0x0203CB48
 _081AD4D0: .4byte 0x02021C7C
-_081AD4D4: .4byte 0x085C9A6C
+_081AD4D4: .4byte gText_ICanPayVar1
 _081AD4D8: .4byte 0x081AD4DD
 	thumb_func_end DisplaySellItemPriceAndConfirm
 
@@ -5600,7 +5600,7 @@ _081AD6C4: .4byte 0x0203CB48
 _081AD6C8: .4byte 0x02021C54
 _081AD6CC: .4byte 0x02021C40
 _081AD6D0: .4byte 0x02021C7C
-_081AD6D4: .4byte 0x085C9A88
+_081AD6D4: .4byte gText_TurnedOverVar1ForVar2
 _081AD6D8: .4byte 0x081AD6DD
 	thumb_func_end BagMenu_ConfirmSell
 
@@ -5799,7 +5799,7 @@ _081AD872:
 _081AD87C: .4byte 0x0203CB48
 _081AD880: .4byte 0x02021C40
 _081AD884: .4byte 0x02021C7C
-_081AD888: .4byte 0x085C94B9
+_081AD888: .4byte sText_DepositHowManyVar1
 _081AD88C: .4byte 0x081AD891
 	thumb_func_end DisplayDepositItemAskString
 
@@ -5910,7 +5910,7 @@ TryDepositItem: @ 0x081AD928
 	.align 2, 0
 _081AD96C: .4byte 0x03005B68
 _081AD970: .4byte 0x0203CB48
-_081AD974: .4byte 0x085C94EB
+_081AD974: .4byte sText_CantStoreImportantItems
 _081AD978:
 	ldrh r0, [r4]
 	ldrh r1, [r7, #0x10]
@@ -5952,7 +5952,7 @@ _081AD978:
 _081AD9CC: .4byte 0x02021C40
 _081AD9D0: .4byte 0x02021C54
 _081AD9D4: .4byte 0x02021C7C
-_081AD9D8: .4byte 0x085C94CA
+_081AD9D8: .4byte sText_DepositedVar2Var1s
 _081AD9DC: .4byte 0x081ACF49
 _081AD9E0:
 	ldr r2, _081ADA10
@@ -5980,7 +5980,7 @@ _081ADA00:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ADA10: .4byte 0x085C94DA
+_081ADA10: .4byte sText_NoRoomForItems
 _081ADA14: .4byte 0x081ADA19
 	thumb_func_end TryDepositItem
 
@@ -6789,7 +6789,7 @@ _081AE02C:
 	ldr r2, _081AE060
 	b _081AE074
 	.align 2, 0
-_081AE05C: .4byte 0x082ED220
+_081AE05C: .4byte gBattleMoves
 _081AE060: .4byte gText_ThreeDashes
 _081AE064:
 	ldr r4, _081AE0A4
@@ -6825,7 +6825,7 @@ _081AE074:
 	b _081AE0C0
 	.align 2, 0
 _081AE0A4: .4byte 0x02021C40
-_081AE0A8: .4byte 0x082ED220
+_081AE0A8: .4byte gBattleMoves
 _081AE0AC: .4byte gText_ThreeDashes
 _081AE0B0:
 	ldr r4, _081AE128
@@ -6886,6 +6886,6 @@ _081AE118:
 	bx r0
 	.align 2, 0
 _081AE128: .4byte 0x02021C40
-_081AE12C: .4byte 0x082ED220
+_081AE12C: .4byte gBattleMoves
 	thumb_func_end PrintTMHMMoveData
 

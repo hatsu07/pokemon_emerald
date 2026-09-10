@@ -349,8 +349,8 @@ PrintMysteryGiftOrEReaderTopMenu: @ 0x08018180
 	b _08018208
 	.align 2, 0
 _080181C8: .4byte 0x082C2B64
-_080181CC: .4byte 0x082C2B44
-_080181D0: .4byte 0x082C2B50
+_080181CC: .4byte gText_MysteryGift
+_080181D0: .4byte gText_PickOKCancel
 _080181D4:
 	movs r4, #0
 	str r4, [sp]
@@ -388,8 +388,8 @@ _08018208:
 	bx r0
 	.align 2, 0
 _08018220: .4byte 0x082C2B64
-_08018224: .4byte 0x085CCED5
-_08018228: .4byte 0x085CCEDF
+_08018224: .4byte gJPText_MysteryGift
+_08018228: .4byte gJPText_DecideStop
 	thumb_func_end PrintMysteryGiftOrEReaderTopMenu
 
 	thumb_func_start MG_DrawTextBorder
@@ -1026,7 +1026,7 @@ _080186D4:
 	b _080186F4
 	.align 2, 0
 _080186E4: .4byte 0x02021C7C
-_080186E8: .4byte 0x082C2974
+_080186E8: .4byte gText_WhatToDoWithCards
 _080186EC:
 	ldr r0, _08018744
 	ldr r1, _08018748
@@ -1068,7 +1068,7 @@ _080186F4:
 	b _080187F8
 	.align 2, 0
 _08018744: .4byte 0x02021C7C
-_08018748: .4byte 0x082C2984
+_08018748: .4byte gText_WhatToDoWithNews
 _0801874C: .4byte 0x082C24E4
 _08018750: .4byte 0x082C2B6C
 _08018754:
@@ -1281,7 +1281,7 @@ _080188CA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080188D8: .4byte 0x082C2A94
+_080188D8: .4byte gText_IfThrowAwayCardEventWontHappen
 	thumb_func_end mevent_message_prompt_discard
 
 	thumb_func_start mevent_message_was_thrown_away
@@ -1410,14 +1410,14 @@ _08018998: @ jump table
 	ldr r2, _080189DC
 	b _08018A9C
 	.align 2, 0
-_080189DC: .4byte 0x082C2960
+_080189DC: .4byte gText_NothingSentOver
 .Lmevent_message_Case1:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _080189E8
 	b _08018A9C
 	.align 2, 0
-_080189E8: .4byte 0x082C2904
+_080189E8: .4byte gText_RecordUploadedViaWireless
 .Lmevent_message_Case2:
 	movs r0, #1
 	str r0, [r4]
@@ -1427,8 +1427,8 @@ _080189E8: .4byte 0x082C2904
 	ldr r2, _08018A00
 	b _08018A9C
 	.align 2, 0
-_080189FC: .4byte 0x082C2804
-_08018A00: .4byte 0x082C2838
+_080189FC: .4byte gText_WonderCardReceivedFrom
+_08018A00: .4byte gText_WonderCardReceived
 .Lmevent_message_Case3:
 	movs r0, #1
 	str r0, [r4]
@@ -1438,50 +1438,50 @@ _08018A00: .4byte 0x082C2838
 	ldr r2, _08018A18
 	b _08018A9C
 	.align 2, 0
-_08018A14: .4byte 0x082C2820
-_08018A18: .4byte 0x082C2854
+_08018A14: .4byte gText_WonderNewsReceivedFrom
+_08018A18: .4byte gText_WonderNewsReceived
 .Lmevent_message_Case4:
 	movs r0, #1
 	str r0, [r4]
 	ldr r2, _08018A24
 	b _08018A9C
 	.align 2, 0
-_08018A24: .4byte 0x082C286C
+_08018A24: .4byte gText_NewStampReceived
 .Lmevent_message_Case5:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A30
 	b _08018A9C
 	.align 2, 0
-_08018A30: .4byte 0x082C28A0
+_08018A30: .4byte gText_AlreadyHadCard
 .Lmevent_message_Case6:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A3C
 	b _08018A9C
 	.align 2, 0
-_08018A3C: .4byte 0x082C28D0
+_08018A3C: .4byte gText_AlreadyHadStamp
 .Lmevent_message_Case7:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A48
 	b _08018A9C
 	.align 2, 0
-_08018A48: .4byte 0x082C28B8
+_08018A48: .4byte gText_AlreadyHadNews
 .Lmevent_message_Case8:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A54
 	b _08018A9C
 	.align 2, 0
-_08018A54: .4byte 0x082C28E8
+_08018A54: .4byte gText_NoMoreRoomForStamps
 .Lmevent_message_Case9:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A60
 	b _08018A9C
 	.align 2, 0
-_08018A60: .4byte 0x082C27A0
+_08018A60: .4byte gText_CommunicationCanceled
 .Lmevent_message_Case10:
 	movs r0, #0
 	str r0, [r4]
@@ -1491,22 +1491,22 @@ _08018A60: .4byte 0x082C27A0
 	ldr r2, _08018A78
 	b _08018A9C
 	.align 2, 0
-_08018A74: .4byte 0x082C2944
-_08018A78: .4byte 0x082C2924
+_08018A74: .4byte gText_CantAcceptNewsFromTrainer
+_08018A78: .4byte gText_CantAcceptCardFromTrainer
 .Lmevent_message_Case11:
 	movs r0, #0
 	str r0, [r4]
 	ldr r2, _08018A84
 	b _08018A9C
 	.align 2, 0
-_08018A84: .4byte 0x082C2790
+_08018A84: .4byte gText_CommunicationError
 .Lmevent_message_Case12:
 	movs r0, #1
 	str r0, [r4]
 	ldr r2, _08018A90
 	b _08018A9C
 	.align 2, 0
-_08018A90: .4byte 0x082C2884
+_08018A90: .4byte gText_NewTrainerReceived
 .Lmevent_message_Case13:
 	movs r0, #1
 	b _08018A9A
@@ -1597,7 +1597,7 @@ mevent_message_stamp_card_etc_send_status: @ 0x08018B0C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08018B28: .4byte 0x082C2790
+_08018B28: .4byte gText_CommunicationError
 _08018B2C: .4byte 0x08018B30
 _08018B30: @ jump table
 	.4byte .Lmevent_message_stamp_card_etc_send_status_Case0 @ case 0
@@ -1619,17 +1619,17 @@ _08018B30: @ jump table
 	ldr r1, _08018B70
 	b _08018BCE
 	.align 2, 0
-_08018B70: .4byte 0x082C2960
+_08018B70: .4byte gText_NothingSentOver
 .Lmevent_message_stamp_card_etc_send_status_Case1:
 	ldr r1, _08018B78
 	b _08018BCE
 	.align 2, 0
-_08018B78: .4byte 0x082C2904
+_08018B78: .4byte gText_RecordUploadedViaWireless
 .Lmevent_message_stamp_card_etc_send_status_Case2:
 	ldr r1, _08018B80
 	b _08018B86
 	.align 2, 0
-_08018B80: .4byte 0x082C29C0
+_08018B80: .4byte gText_WonderCardSentTo
 .Lmevent_message_stamp_card_etc_send_status_Case3:
 	ldr r1, _08018B8C
 _08018B86:
@@ -1637,12 +1637,12 @@ _08018B86:
 	str r0, [r3]
 	b _08018BCE
 	.align 2, 0
-_08018B8C: .4byte 0x082C29D8
+_08018B8C: .4byte gText_WonderNewsSentTo
 .Lmevent_message_stamp_card_etc_send_status_Case4:
 	ldr r1, _08018B94
 	b _08018BCE
 	.align 2, 0
-_08018B94: .4byte 0x082C29EC
+_08018B94: .4byte gText_StampSentTo
 .Lmevent_message_stamp_card_etc_send_status_Case5:
 	ldr r1, _08018B9C
 	b _08018BCE
@@ -1662,7 +1662,7 @@ _08018BAC: .4byte 0x082C2A30
 	ldr r1, _08018BB4
 	b _08018BCE
 	.align 2, 0
-_08018BB4: .4byte 0x082C28E8
+_08018BB4: .4byte gText_NoMoreRoomForStamps
 .Lmevent_message_stamp_card_etc_send_status_Case9:
 	ldr r1, _08018BBC
 	b _08018BCE
@@ -1675,7 +1675,7 @@ _08018BBC: .4byte 0x082C2A60
 	ldr r1, _08018BC8
 	b _08018BCE
 	.align 2, 0
-_08018BC8: .4byte 0x082C2A00
+_08018BC8: .4byte gText_GiftSentTo
 .Lmevent_message_stamp_card_etc_send_status_Case10_14:
 	ldr r1, _08018BD8
 _08018BCE:
@@ -2009,7 +2009,7 @@ _08018E8C: .4byte 0x02037290
 	movs r0, #8
 	b _08018D22
 	.align 2, 0
-_08018E9C: .4byte 0x082C276C
+_08018E9C: .4byte gText_Communicating
 .Ltask00_mystery_gift_Case8:
 	adds r0, r5, #0
 	bl mevent_client_do_exec
@@ -2110,7 +2110,7 @@ _08018F4A:
 	movs r0, #0xc
 	b _08018D22
 	.align 2, 0
-_08018F74: .4byte 0x082C27B4
+_08018F74: .4byte gText_ThrowAwayWonderCard
 _08018F78:
 	movs r0, #0
 	b _08018FAA
@@ -2134,7 +2134,7 @@ _08018F96:
 	beq _08018FA8
 	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
-_08018FA0: .4byte 0x082C27DC
+_08018FA0: .4byte gText_HaventReceivedCardsGift
 _08018FA4:
 	movs r0, #0
 	b _08018FAA
@@ -2177,7 +2177,7 @@ _08018FEA:
 	movs r0, #0xf
 	b _08018D22
 	.align 2, 0
-_08018FF0: .4byte 0x082C277C
+_08018FF0: .4byte gText_CommunicationCompleted
 _08018FF4: .4byte 0x02021C40
 _08018FF8: .4byte 0x020226A8
 .Ltask00_mystery_gift_Case15:
@@ -2390,7 +2390,7 @@ _08019178:
 	beq _0801918C
 	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
-_08019184: .4byte 0x082C2ACC
+_08019184: .4byte gText_HaventReceivedGiftOkayToDiscard
 _08019188:
 	movs r0, #0x18
 	b _08018D22
@@ -2507,7 +2507,7 @@ _08019234: .4byte 0x02037290
 _08019258: .4byte 0x02021C40
 _0801925C: .4byte 0x02021C54
 _08019260: .4byte 0x02021C68
-_08019264: .4byte 0x082C2994
+_08019264: .4byte gText_SendingWonderCard
 _08019268:
 	ldr r0, _08019278
 	bl AddTextPrinterToWindow1
@@ -2516,7 +2516,7 @@ _08019272:
 	movs r0, #0x20
 	b _08018D22
 	.align 2, 0
-_08019278: .4byte 0x082C29AC
+_08019278: .4byte gText_SendingWonderNews
 .Ltask00_mystery_gift_Case32:
 	adds r0, r5, #0
 	bl mevent_srv_common_do_exec
@@ -2581,7 +2581,7 @@ _080192FA:
 	movs r0, #0
 	b _08018D22
 	.align 2, 0
-_08019300: .4byte 0x082C2790
+_08019300: .4byte gText_CommunicationError
 .Ltask00_mystery_gift_Case37:
 	bl CloseLink
 	ldr r0, [r5, #0x10]

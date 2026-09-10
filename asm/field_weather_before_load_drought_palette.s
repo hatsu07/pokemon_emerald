@@ -159,7 +159,7 @@ _080AA9CE:
 	.align 2, 0
 _080AA9EC: .4byte 0x020380F4
 _080AA9F0: .4byte 0x000006D1
-_080AA9F4: .4byte 0x08526DEC
+_080AA9F4: .4byte sWeatherFuncs
 _080AA9F8: .4byte 0x000006D3
 _080AA9FC: .4byte 0x000006CE
 	thumb_func_end SetNextWeather
@@ -249,7 +249,7 @@ _080AAA94:
 	bx r0
 	.align 2, 0
 _080AAA9C: .4byte 0x020380F4
-_080AAAA0: .4byte 0x08526DEC
+_080AAAA0: .4byte sWeatherFuncs
 _080AAAA4: .4byte 0x03005B60
 _080AAAA8: .4byte 0x080AAAAD
 	thumb_func_end Task_WeatherInit
@@ -309,7 +309,7 @@ Task_WeatherMain: @ 0x080AAAAC
 	.align 2, 0
 _080AAB14: .4byte 0x020380F4
 _080AAB18: .4byte 0x000006D1
-_080AAB1C: .4byte 0x08526DEC
+_080AAB1C: .4byte sWeatherFuncs
 _080AAB20: .4byte 0x000006C6
 _080AAB24: .4byte 0x000006C3
 _080AAB28:
@@ -341,8 +341,8 @@ None_Main: @ 0x080AAB4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AAB58: .4byte 0x08526DEC
-_080AAB5C: .4byte 0x08526EDC
+_080AAB58: .4byte sWeatherFuncs
+_080AAB5C: .4byte gWeatherPalStateFuncs
 _080AAB60: .4byte 0x020380F4
 _080AAB64: .4byte 0x000006C6
 	thumb_func_end None_Main

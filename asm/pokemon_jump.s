@@ -4478,7 +4478,7 @@ _0802C726:
 	strb r1, [r0]
 	b _0802C7F4
 	.align 2, 0
-_0802C7D4: .4byte 0x082D4CA8
+_0802C7D4: .4byte gMonStillFrontPicTable
 _0802C7D8: .4byte 0xFFFF0000
 _0802C7DC: .4byte 0x000081A8
 _0802C7E0: .4byte 0x020205AC
@@ -4618,7 +4618,7 @@ _0802C8DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802C8E0: .4byte 0x08007141
+_0802C8E0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Star
 
 	thumb_func_start Gfx_StartMonHitShake
@@ -4705,7 +4705,7 @@ _0802C970:
 	bx r0
 	.align 2, 0
 _0802C974: .4byte 0x0000FFFE
-_0802C978: .4byte 0x08007141
+_0802C978: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonHitShake
 
 	thumb_func_start Gfx_StartMonHitFlash
@@ -4773,7 +4773,7 @@ _0802C9E8:
 	.align 2, 0
 _0802C9F0: .4byte 0x000081A8
 _0802C9F4: .4byte 0x0802C9FD
-_0802C9F8: .4byte 0x08007141
+_0802C9F8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end Gfx_StopMonHitFlash
 
 	thumb_func_start SpriteCB_MonHitFlash
@@ -4948,7 +4948,7 @@ _0802CAFA:
 	strh r1, [r5, #0x2e]
 	b _0802CB30
 	.align 2, 0
-_0802CB28: .4byte 0x082FA8CC
+_0802CB28: .4byte gSineTable
 _0802CB2C:
 	ldr r0, _0802CB38
 	str r0, [r5, #0x1c]
@@ -4957,7 +4957,7 @@ _0802CB30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802CB38: .4byte 0x08007141
+_0802CB38: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonIntroBounce
 
 	thumb_func_start CreateStarSprite
@@ -5777,7 +5777,7 @@ _0802D15E:
 	bl CopyWindowToVram
 	b _0802D1C6
 	.align 2, 0
-_0802D194: .4byte 0x085CCE71
+_0802D194: .4byte gText_WantToPlayAgain
 _0802D198:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -5863,7 +5863,7 @@ _0802D20A:
 	bl CopyWindowToVram
 	b _0802D268
 	.align 2, 0
-_0802D240: .4byte 0x08277071
+_0802D240: .4byte gText_SavingDontTurnOffPower
 _0802D244:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -5985,7 +5985,7 @@ _0802D2FA:
 	bl CopyWindowToVram
 	b _0802D358
 	.align 2, 0
-_0802D330: .4byte 0x085CCE7F
+_0802D330: .4byte gText_SomeoneDroppedOut2
 _0802D334:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -6068,7 +6068,7 @@ _0802D39E:
 	bl CopyWindowToVram
 	b _0802D3FC
 	.align 2, 0
-_0802D3D4: .4byte 0x085CCE99
+_0802D3D4: .4byte gText_CommunicationStandby4
 _0802D3D8:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -6280,7 +6280,7 @@ PrintPrizeMessage: @ 0x0802D4DC
 	bx r0
 	.align 2, 0
 _0802D568: .4byte 0x020229B4
-_0802D56C: .4byte 0x085CCE36
+_0802D56C: .4byte gText_AwesomeWonF701F700
 _0802D570: .4byte 0x0000016F
 	thumb_func_end PrintPrizeMessage
 
@@ -6790,7 +6790,7 @@ _0802D95A:
 	bx r0
 	.align 2, 0
 _0802D96C: .4byte gPokemonJumpData_082D1AEC
-_0802D970: .4byte 0x082D45C8
+_0802D970: .4byte gMonFrontPicCoords
 _0802D974: .4byte 0x020229B4
 	thumb_func_end CreateJumpMonSprites
 
@@ -8022,7 +8022,7 @@ _0802E1F2:
 	bx r0
 	.align 2, 0
 _0802E274: .4byte 0x0000021D
-_0802E278: .4byte 0x085CCDFE
+_0802E278: .4byte gText_PkmnJumpRecords
 _0802E27C: .4byte 0x02021C40
 _0802E280: .4byte gPokemonJumpData_082D1B04
 	thumb_func_end PrintPokemonJumpRecordsText
@@ -9186,7 +9186,7 @@ _0802EB4A:
 	asrs r0, r0, #4
 	b _0802EB8E
 	.align 2, 0
-_0802EB5C: .4byte 0x082FA8CC
+_0802EB5C: .4byte gSineTable
 .LSpriteCB_MinigameCountdownStart_Case3:
 	ldrh r0, [r4, #2]
 	adds r0, #0x10
@@ -9216,7 +9216,7 @@ _0802EB8E:
 	strh r0, [r5, #0x26]
 	b _0802EBAA
 	.align 2, 0
-_0802EB94: .4byte 0x082FA8CC
+_0802EB94: .4byte gSineTable
 .LSpriteCB_MinigameCountdownStart_Case4:
 	ldrh r0, [r4, #2]
 	adds r0, #1
@@ -9232,7 +9232,7 @@ _0802EBAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802EBB0: .4byte 0x08007141
+_0802EBB0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MinigameCountdownStart
 
 	thumb_func_start Load321StartGfx

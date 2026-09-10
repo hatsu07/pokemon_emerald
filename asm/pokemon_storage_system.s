@@ -2446,7 +2446,7 @@ _080C9B82:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C9B88: .4byte 0x08007141
+_080C9B88: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_DisplayMonMosaic
 
 	thumb_func_start LoadCursorMonSprite
@@ -2658,7 +2658,7 @@ LoadCursorMonGfx: @ 0x080C9CC0
 	b _080C9D66
 	.align 2, 0
 _080C9D3C: .4byte 0x020399A8
-_080C9D40: .4byte 0x082DDA1C
+_080C9D40: .4byte gMonFrontPicTable
 _080C9D44: .4byte 0x000022C4
 _080C9D48: .4byte 0x00000CDC
 _080C9D4C: .4byte 0x00002244
@@ -4382,7 +4382,7 @@ _080CAADA:
 	.align 2, 0
 _080CAAE0: .4byte 0x020399A8
 _080CAAE4: .4byte 0x00000C66
-_080CAAE8: .4byte 0x08007141
+_080CAAE8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BoxMonIconScrollIn
 
 	thumb_func_start SpriteCB_BoxMonIconScrollOut
@@ -4416,7 +4416,7 @@ _080CAB1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CAB20: .4byte 0x08007141
+_080CAB20: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BoxMonIconScrollOut
 
 	thumb_func_start DestroyAllIconsInRow
@@ -5477,7 +5477,7 @@ _080CB326:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB32C: .4byte 0x08007141
+_080CB32C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080CB330: .4byte 0x020399A8
 _080CB334: .4byte 0x00000C5E
 	thumb_func_end SpriteCB_MovePartyMonToNextSlot
@@ -5834,7 +5834,7 @@ _080CB5A8:
 _080CB5C0: .4byte 0x020399A8
 _080CB5C4: .4byte 0x00000A88
 _080CB5C8: .4byte 0x00000A6C
-_080CB5CC: .4byte 0x08007141
+_080CB5CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SetPlacedMonSprite
 
 	thumb_func_start SaveMonSpriteAtPos
@@ -5886,7 +5886,7 @@ _080CB602:
 _080CB624: .4byte 0x020399A8
 _080CB628: .4byte 0x00000A88
 _080CB62C: .4byte 0x00000A6C
-_080CB630: .4byte 0x08007141
+_080CB630: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080CB634: .4byte 0x00000C5D
 	thumb_func_end SaveMonSpriteAtPos
 
@@ -6058,9 +6058,9 @@ _080CB768:
 	.align 2, 0
 _080CB774: .4byte 0x00000C5D
 _080CB778: .4byte 0x00000A6C
-_080CB77C: .4byte 0x082FA8CC
+_080CB77C: .4byte gSineTable
 _080CB780: .4byte 0x080CB975
-_080CB784: .4byte 0x08007141
+_080CB784: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end MoveShiftingMons
 
 	thumb_func_start SetReleaseMon
@@ -6580,7 +6580,7 @@ RemoveSpeciesFromIconList: @ 0x080CBAA4
 	b _080CBB78
 	.align 2, 0
 _080CBB54: .4byte sPokemonStorageSpriteTemplate_MonIcon
-_080CBB58: .4byte 0x08556EE4
+_080CBB58: .4byte gMonIconPaletteIndices
 _080CBB5C: .4byte 0x0000DAC0
 _080CBB60: .4byte 0x0000FFFF
 _080CBB64: .4byte 0x020205AC
@@ -8137,7 +8137,7 @@ _080CC7E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CC7EC: .4byte 0x08007141
+_080CC7EC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_IncomingBoxTitle
 
 	thumb_func_start SpriteCB_OutgoingBoxTitle
@@ -8665,7 +8665,7 @@ CreateChooseBoxArrows: @ 0x080CCB64
 	.align 2, 0
 _080CCBD0: .4byte sSpriteTemplate_Arrow
 _080CCBD4: .4byte 0x020205AC
-_080CCBD8: .4byte 0x08007141
+_080CCBD8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080CCBDC:
 	movs r0, #0
 _080CCBDE:
@@ -12265,7 +12265,7 @@ _080CE824: .4byte 0x00000CEE
 _080CE828: .4byte 0x00000D1D
 _080CE82C: .4byte 0x00000D1E
 _080CE830: .4byte 0x00000CE4
-_080CE834: .4byte 0x082EA31C
+_080CE834: .4byte gSpeciesNames
 _080CE838: .4byte 0x00000D41
 _080CE83C: .4byte 0x00000D42
 _080CE840: .4byte 0x00000D43
@@ -16795,7 +16795,7 @@ _080D0AEE:
 _080D0AF4: .4byte 0x020399A8
 _080D0AF8: .4byte 0x00002204
 _080D0AFC: .4byte 0x00002210
-_080D0B00: .4byte 0x08007141
+_080D0B00: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080D0B04: .4byte 0x080D1379
 _080D0B08:
 	adds r4, #0x10
@@ -17858,7 +17858,7 @@ _080D1308:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1310: .4byte 0x08007141
+_080D1310: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_ItemIcon_WaitAnim
 
 	thumb_func_start SpriteCB_ItemIcon_ToHand
@@ -18016,7 +18016,7 @@ _080D142A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1430: .4byte 0x08007141
+_080D1430: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_ItemIcon_ToMon
 
 	thumb_func_start SpriteCB_ItemIcon_SwapToHand
@@ -18096,7 +18096,7 @@ _080D14C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D14C8: .4byte 0x082FA8CC
+_080D14C8: .4byte gSineTable
 _080D14CC: .4byte 0x080D1379
 	thumb_func_end SpriteCB_ItemIcon_SwapToHand
 
@@ -18178,8 +18178,8 @@ _080D155E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1564: .4byte 0x082FA8CC
-_080D1568: .4byte 0x08007141
+_080D1564: .4byte gSineTable
+_080D1568: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_ItemIcon_SwapToMon
 
 	thumb_func_start SpriteCB_ItemIcon_HideParty
@@ -18210,7 +18210,7 @@ _080D159C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D15A0: .4byte 0x08007141
+_080D15A0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_ItemIcon_HideParty
 
 	thumb_func_start nullsub_98

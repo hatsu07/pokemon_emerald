@@ -894,7 +894,7 @@ _08008DDE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08008DE4: .4byte 0x085C8C24
+_08008DE4: .4byte gText_ExpandedPlaceholder_Empty
 	thumb_func_end GetExpandedPlaceholder
 
 	thumb_func_start StringFill

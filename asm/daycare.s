@@ -783,7 +783,7 @@ _0806FA7C:
 	lsrs r2, r4, #0x10
 	b _0806FAB8
 	.align 2, 0
-_0806FA88: .4byte 0x082F5CA4
+_0806FA88: .4byte gEvolutionTable_None
 _0806FA8C:
 	adds r1, #1
 	cmp r1, #4
@@ -1280,7 +1280,7 @@ GetEggMoves: @ 0x0806FE20
 	movs r4, #1
 	b _0806FE72
 	.align 2, 0
-_0806FE48: .4byte 0x082FB764
+_0806FE48: .4byte gEggMoves
 _0806FE4C: .4byte 0x00004E20
 _0806FE50:
 	adds r0, r2, #1
@@ -1342,7 +1342,7 @@ _0806FEAE:
 	bx r1
 	.align 2, 0
 _0806FEBC: .4byte 0x00000471
-_0806FEC0: .4byte 0x082FB764
+_0806FEC0: .4byte gEggMoves
 _0806FEC4: .4byte 0x00004E20
 	thumb_func_end GetEggMoves
 
@@ -2572,7 +2572,7 @@ _08070824:
 	movs r0, #0
 	b _08070884
 	.align 2, 0
-_08070828: .4byte 0x082F0D54
+_08070828: .4byte gSpeciesInfo
 _0807082C:
 	cmp r0, #0xd
 	bne _0807083C

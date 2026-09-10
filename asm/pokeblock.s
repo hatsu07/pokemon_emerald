@@ -814,7 +814,7 @@ _08135F10: .4byte 0x0203A81C
 _08135F14: .4byte 0x0000080A
 _08135F18: .4byte 0x00000954
 _08135F1C: .4byte 0x0000080C
-_08135F20: .4byte 0x085C985C
+_08135F20: .4byte sText_StowCase
 _08135F24: .4byte 0x03006050
 _08135F28: .4byte gPokeblockSpokeblockData_085921FC
 _08135F2C: .4byte 0x0000080B
@@ -873,7 +873,7 @@ PutPokeblockListMenuString: @ 0x08135F30
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135FA0: .4byte 0x08592078
+_08135FA0: .4byte gPokeblockNames
 _08135FA4: .4byte 0x03005AEC
 _08135FA8: .4byte 0x00000848
 _08135FAC: .4byte 0x02021C40
@@ -1605,7 +1605,7 @@ _08136520:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136528: .4byte 0x08007141
+_08136528: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_ShakePokeblockCase
 
 	thumb_func_start FadePaletteAndSetTaskToClosePokeblockCase
@@ -2387,12 +2387,12 @@ PokeblockAction_Toss: @ 0x08136B24
 	.align 2, 0
 _08136B94: .4byte 0x03005B68
 _08136B98: .4byte 0x02021C40
-_08136B9C: .4byte 0x08592078
+_08136B9C: .4byte gPokeblockNames
 _08136BA0: .4byte 0x03005AEC
 _08136BA4: .4byte 0x0203CB48
 _08136BA8: .4byte 0x00000848
 _08136BAC: .4byte 0x02021C7C
-_08136BB0: .4byte 0x085C9869
+_08136BB0: .4byte sText_ThrowAwayVar1
 _08136BB4: .4byte 0x08136BB9
 	thumb_func_end PokeblockAction_Toss
 
@@ -2453,7 +2453,7 @@ TossedPokeblockMessage: @ 0x08136BE8
 	bx r0
 	.align 2, 0
 _08136C24: .4byte 0x02021C7C
-_08136C28: .4byte 0x085C987B
+_08136C28: .4byte sText_Var1ThrownAway
 _08136C2C: .4byte 0x08136C31
 	thumb_func_end TossedPokeblockMessage
 
@@ -2604,7 +2604,7 @@ _08136D6C: .4byte 0x03005AEC
 _08136D70: .4byte 0x0203CB48
 _08136D74: .4byte 0x00000848
 _08136D78: .4byte 0x02022C0C
-_08136D7C: .4byte 0x08592078
+_08136D7C: .4byte gPokeblockNames
 _08136D80:
 	cmp r4, #0
 	ble _08136D88
@@ -2662,7 +2662,7 @@ PokeblockAction_UseOnPokeblockFeeder: @ 0x08136D9C
 	.align 2, 0
 _08136DE8: .4byte 0x0203CB48
 _08136DEC: .4byte 0x02021C40
-_08136DF0: .4byte 0x08592078
+_08136DF0: .4byte gPokeblockNames
 _08136DF4: .4byte 0x03005AEC
 _08136DF8: .4byte 0x00000848
 _08136DFC: .4byte 0x02037290
@@ -3069,7 +3069,7 @@ PokeblockCopyName: @ 0x081370B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081370D4: .4byte 0x08592078
+_081370D4: .4byte gPokeblockNames
 	thumb_func_end PokeblockCopyName
 
 	thumb_func_start CopyMonFavoritePokeblockName
@@ -3098,7 +3098,7 @@ _081370E4:
 	movs r0, #1
 	b _0813711C
 	.align 2, 0
-_08137108: .4byte 0x08592078
+_08137108: .4byte gPokeblockNames
 _0813710C: .4byte gPokeblockSpokeblockData_0859216C
 _08137110:
 	adds r0, r4, #1

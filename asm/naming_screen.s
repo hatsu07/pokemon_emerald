@@ -2822,7 +2822,7 @@ NamingScreen_CreatePlayerIcon: @ 0x080E3850
 	.align 2, 0
 _080E389C: .4byte 0x02039C34
 _080E38A0: .4byte 0x00001E34
-_080E38A4: .4byte 0x08007141
+_080E38A4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E38A8: .4byte 0x020205AC
 	thumb_func_end NamingScreen_CreatePlayerIcon
 
@@ -2896,7 +2896,7 @@ NamingScreen_CreateMonIcon: @ 0x080E38EC
 	.align 2, 0
 _080E3934: .4byte 0x02039C34
 _080E3938: .4byte 0x00001E34
-_080E393C: .4byte 0x08007141
+_080E393C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E3940: .4byte 0x00001E38
 _080E3944: .4byte 0x020205AC
 	thumb_func_end NamingScreen_CreateMonIcon
@@ -2930,7 +2930,7 @@ NamingScreen_CreateWandaDadIcon: @ 0x080E3948
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3980: .4byte 0x08007141
+_080E3980: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E3984: .4byte 0x020205AC
 	thumb_func_end NamingScreen_CreateWandaDadIcon
 
@@ -3559,7 +3559,7 @@ DrawMonTextEntryBox: @ 0x080E3DA4
 	.align 2, 0
 _080E3E10: .4byte 0x02039C34
 _080E3E14: .4byte 0x00001E34
-_080E3E18: .4byte 0x082EA31C
+_080E3E18: .4byte gSpeciesNames
 _080E3E1C: .4byte 0x00001E28
 _080E3E20: .4byte 0x00001E14
 	thumb_func_end DrawMonTextEntryBox
@@ -4613,7 +4613,7 @@ _080E45A0:
 _080E45C0: .4byte 0x02039C34
 _080E45C4: .4byte 0x00001E28
 _080E45C8: .4byte 0x00001E13
-_080E45CC: .4byte 0x085C8C24
+_080E45CC: .4byte gText_ExpandedPlaceholder_Empty
 	thumb_func_end DrawTextEntry
 
 	thumb_func_start PrintKeyboardKeys

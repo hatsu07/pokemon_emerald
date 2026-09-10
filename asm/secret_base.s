@@ -1066,7 +1066,7 @@ _080E9F40:
 _080E9F74: .4byte 0x00004054
 _080E9F78: .4byte 0x03005AEC
 _080E9F7C: .4byte 0x00001A9C
-_080E9F80: .4byte 0x08580CD0
+_080E9F80: .4byte gDecorations
 _080E9F84: .4byte 0x00000E21
 _080E9F88:
 	mov r2, sb
@@ -1337,7 +1337,7 @@ _080EA0FE:
 	bl OverrideSecretBaseDecorationSpriteScript
 	b _080EA1EC
 	.align 2, 0
-_080EA1B0: .4byte 0x08580CD0
+_080EA1B0: .4byte gDecorations
 _080EA1B4: .4byte 0x02036FB8
 _080EA1B8: .4byte 0x02037280
 _080EA1BC: .4byte 0x02037284
@@ -1522,7 +1522,7 @@ WarpIntoSecretBase: @ 0x080EA308
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA31C: .4byte 0x08245C66
+_080EA31C: .4byte SecretBase_EventScript_LeaveSecretBase
 	thumb_func_end WarpIntoSecretBase
 
 	thumb_func_start TrySetCurSecretBase
@@ -1689,7 +1689,7 @@ GetSecretBaseMapName: @ 0x080EA420
 	.align 2, 0
 _080EA460: .4byte 0x03005AEC
 _080EA464: .4byte 0x00001A9E
-_080EA468: .4byte 0x085CA654
+_080EA468: .4byte gText_ApostropheSBase
 	thumb_func_end GetSecretBaseMapName
 
 	thumb_func_start RegistryMenu_OnCursorMove
@@ -2347,7 +2347,7 @@ _080EA97A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA984: .4byte 0x085CA688
+_080EA984: .4byte gText_NoRegistry
 _080EA988: .4byte 0x080EAE19
 	thumb_func_end Task_ShowSecretBaseRegistryMenu
 
@@ -2420,7 +2420,7 @@ _080EA9DC:
 	.align 2, 0
 _080EAA0C: .4byte 0x03005B68
 _080EAA10: .4byte 0x02039CEC
-_080EAA14: .4byte 0x085C93C4
+_080EAA14: .4byte sInfoText_ChoiceBack
 _080EAA18:
 	movs r0, #8
 	strh r0, [r7, #6]
@@ -2738,7 +2738,7 @@ ShowRegistryMenuDeleteConfirmation: @ 0x080EAC44
 _080EACA0: .4byte 0x03005B68
 _080EACA4: .4byte 0x02021C40
 _080EACA8: .4byte 0x02021C7C
-_080EACAC: .4byte 0x085CA658
+_080EACAC: .4byte gText_OkayToDeleteFromRegistry
 _080EACB0: .4byte 0x080EACB5
 	thumb_func_end ShowRegistryMenuDeleteConfirmation
 
@@ -2840,7 +2840,7 @@ DeleteRegistry_Yes_ShowDeletedMessage: @ 0x080EAD68
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAD7C: .4byte 0x085CA676
+_080EAD7C: .4byte gText_RegisteredDataDeleted
 _080EAD80: .4byte 0x080EACD5
 	thumb_func_end DeleteRegistry_Yes_ShowDeletedMessage
 
@@ -2931,7 +2931,7 @@ GoToSecretBasePCMainMenu: @ 0x080EAE18
 	b _080EAE42
 	.align 2, 0
 _080EAE34: .4byte 0x00004054
-_080EAE38: .4byte 0x0821D3D7
+_080EAE38: .4byte SecretBase_EventScript_OpenPCMainMenu
 _080EAE3C:
 	ldr r0, _080EAE50
 	bl ScriptContext1_SetupScript
@@ -2942,7 +2942,7 @@ _080EAE42:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAE50: .4byte 0x0821D4D8
+_080EAE50: .4byte SecretBase_EventScript_OpenRecordMixingPCMenu
 	thumb_func_end GoToSecretBasePCMainMenu
 
 	thumb_func_start GetSecretBaseOwnerType
@@ -2997,70 +2997,70 @@ GetSecretBaseTrainerLoseText: @ 0x080EAE98
 	b _080EAF22
 	.align 2, 0
 _080EAEB8: .4byte 0x00004054
-_080EAEBC: .4byte 0x0824516F
+_080EAEBC: .4byte SecretBase_Text_Trainer0Defeated
 _080EAEC0:
 	cmp r0, #1
 	bne _080EAECC
 	ldr r0, _080EAEC8
 	b _080EAF22
 	.align 2, 0
-_080EAEC8: .4byte 0x08245374
+_080EAEC8: .4byte SecretBase_Text_Trainer1Defeated
 _080EAECC:
 	cmp r0, #2
 	bne _080EAED8
 	ldr r0, _080EAED4
 	b _080EAF22
 	.align 2, 0
-_080EAED4: .4byte 0x08245550
+_080EAED4: .4byte SecretBase_Text_Trainer2Defeated
 _080EAED8:
 	cmp r0, #3
 	bne _080EAEE4
 	ldr r0, _080EAEE0
 	b _080EAF22
 	.align 2, 0
-_080EAEE0: .4byte 0x0824573E
+_080EAEE0: .4byte SecretBase_Text_Trainer3Defeated
 _080EAEE4:
 	cmp r0, #4
 	bne _080EAEF0
 	ldr r0, _080EAEEC
 	b _080EAF22
 	.align 2, 0
-_080EAEEC: .4byte 0x082458F4
+_080EAEEC: .4byte SecretBase_Text_Trainer4Defeated
 _080EAEF0:
 	cmp r0, #5
 	bne _080EAEFC
 	ldr r0, _080EAEF8
 	b _080EAF22
 	.align 2, 0
-_080EAEF8: .4byte 0x0824526D
+_080EAEF8: .4byte SecretBase_Text_Trainer5Defeated
 _080EAEFC:
 	cmp r0, #6
 	bne _080EAF08
 	ldr r0, _080EAF04
 	b _080EAF22
 	.align 2, 0
-_080EAF04: .4byte 0x08245455
+_080EAF04: .4byte SecretBase_Text_Trainer6Defeated
 _080EAF08:
 	cmp r0, #7
 	bne _080EAF14
 	ldr r0, _080EAF10
 	b _080EAF22
 	.align 2, 0
-_080EAF10: .4byte 0x0824565C
+_080EAF10: .4byte SecretBase_Text_Trainer7Defeated
 _080EAF14:
 	cmp r1, #8
 	beq _080EAF20
 	ldr r0, _080EAF1C
 	b _080EAF22
 	.align 2, 0
-_080EAF1C: .4byte 0x08245A06
+_080EAF1C: .4byte SecretBase_Text_Trainer9Defeated
 _080EAF20:
 	ldr r0, _080EAF28
 _080EAF22:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080EAF28: .4byte 0x08245819
+_080EAF28: .4byte SecretBase_Text_Trainer8Defeated
 	thumb_func_end GetSecretBaseTrainerLoseText
 
 	thumb_func_start PrepSecretBaseBattleFlags

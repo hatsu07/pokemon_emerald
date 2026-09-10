@@ -622,7 +622,7 @@ _081C4BF4: .4byte 0x00000821
 _081C4BF8: .4byte 0x0000087C
 _081C4BFC: .4byte 0x00000824
 _081C4C00: .4byte 0x00000828
-_081C4C04: .4byte 0x085C9448
+_081C4C04: .4byte gText_CloseBag
 _081C4C08: .4byte 0x03006050
 _081C4C0C: .4byte sPyramidBagListMenuTemplate
 _081C4C10: .4byte 0x00000822
@@ -835,7 +835,7 @@ _081C4DC0: .4byte 0x03005AF0
 _081C4DC4: .4byte 0x00000CA9
 _081C4DC8: .4byte 0x00000E54
 _081C4DCC: .4byte 0x02021C7C
-_081C4DD0: .4byte 0x085C943C
+_081C4DD0: .4byte gText_xVar1
 	thumb_func_end PrintItemQuantity
 
 	thumb_func_start PrintItemDescription
@@ -906,7 +906,7 @@ _081C4E5C: .4byte 0x02021C40
 _081C4E60: .4byte 0x085C9728
 _081C4E64: .4byte 0x0203CBFC
 _081C4E68: .4byte 0x02021C7C
-_081C4E6C: .4byte 0x085C9738
+_081C4E6C: .4byte gText_ReturnToVar1
 	thumb_func_end PrintItemDescription
 
 	thumb_func_start AddScrollArrow
@@ -1899,7 +1899,7 @@ _081C5624: .4byte gBattlePyramidBagData_085EF75C
 _081C5628: .4byte 0x0203CB48
 _081C562C: .4byte 0x02021C40
 _081C5630: .4byte 0x02021C7C
-_081C5634: .4byte 0x085C9450
+_081C5634: .4byte gText_Var1IsSelected
 _081C5638:
 	cmp r0, #2
 	bne _081C564C
@@ -2418,7 +2418,7 @@ _081C5A38:
 	b _081C5A7E
 	.align 2, 0
 _081C5A48: .4byte 0x0203CB48
-_081C5A4C: .4byte 0x085C9556
+_081C5A4C: .4byte gText_DadsAdvice
 _081C5A50: .4byte 0x081C5F25
 _081C5A54:
 	ldrh r0, [r4]
@@ -2555,7 +2555,7 @@ _081C5B60:
 _081C5B68: .4byte 0x0203CB48
 _081C5B6C: .4byte 0x02021C40
 _081C5B70: .4byte 0x02021C7C
-_081C5B74: .4byte 0x085C9523
+_081C5B74: .4byte gText_TossHowManyVar1s
 _081C5B78: .4byte 0x081C5CC5
 	thumb_func_end BagAction_Toss
 
@@ -2611,7 +2611,7 @@ _081C5BE4: .4byte 0x0203CB48
 _081C5BE8: .4byte 0x02021C40
 _081C5BEC: .4byte 0x02021C54
 _081C5BF0: .4byte 0x02021C7C
-_081C5BF4: .4byte 0x085C9540
+_081C5BF4: .4byte gText_ConfirmTossItems
 _081C5BF8: .4byte 0x085EF764
 	thumb_func_end AskConfirmToss
 
@@ -2673,7 +2673,7 @@ ShowNumToToss: @ 0x081C5C30
 	.align 2, 0
 _081C5C70: .4byte 0x02021C40
 _081C5C74: .4byte 0x02021C7C
-_081C5C78: .4byte 0x085C943C
+_081C5C78: .4byte gText_xVar1
 	thumb_func_end ShowNumToToss
 
 	thumb_func_start UpdateNumToToss
@@ -2708,7 +2708,7 @@ UpdateNumToToss: @ 0x081C5C7C
 	.align 2, 0
 _081C5CB8: .4byte 0x02021C40
 _081C5CBC: .4byte 0x02021C7C
-_081C5CC0: .4byte 0x085C943C
+_081C5CC0: .4byte gText_xVar1
 	thumb_func_end UpdateNumToToss
 
 	thumb_func_start PyramidBag_Task_ChooseHowManyToToss
@@ -2832,7 +2832,7 @@ _081C5DC4: .4byte 0x0203CB48
 _081C5DC8: .4byte 0x02021C40
 _081C5DCC: .4byte 0x02021C54
 _081C5DD0: .4byte 0x02021C7C
-_081C5DD4: .4byte 0x085C9532
+_081C5DD4: .4byte gText_ThrewAwayVar2Var1s
 _081C5DD8: .4byte 0x081C5DDD
 	thumb_func_end TossItem
 
@@ -2911,7 +2911,7 @@ BagAction_Give: @ 0x081C5E58
 	b _081C5EB6
 	.align 2, 0
 _081C5E80: .4byte 0x0203CB48
-_081C5E84: .4byte 0x085C945C
+_081C5E84: .4byte gText_CantWriteMail
 _081C5E88: .4byte 0x081C5EFD
 _081C5E8C:
 	ldrh r0, [r5]
@@ -2963,7 +2963,7 @@ ShowCantHoldMessage: @ 0x081C5EBC
 _081C5EE8: .4byte 0x0203CB48
 _081C5EEC: .4byte 0x02021C40
 _081C5EF0: .4byte 0x02021C7C
-_081C5EF4: .4byte 0x085C948E
+_081C5EF4: .4byte gText_Var1CantBeHeld
 _081C5EF8: .4byte 0x081C5EFD
 	thumb_func_end ShowCantHoldMessage
 
@@ -3036,7 +3036,7 @@ TryCloseBagToGiveItem: @ 0x081C5F5C
 	b _081C5FA6
 	.align 2, 0
 _081C5F80: .4byte 0x0203CB48
-_081C5F84: .4byte 0x085C945C
+_081C5F84: .4byte gText_CantWriteMail
 _081C5F88: .4byte 0x081C5EFD
 _081C5F8C:
 	ldrh r0, [r5]
@@ -3181,7 +3181,7 @@ _081C60B0: .4byte 0x00000CA9
 _081C60B4: .4byte 0x00000E2C
 _081C60B8: .4byte 0x02021C40
 _081C60BC: .4byte 0x02021C7C
-_081C60C0: .4byte 0x085C947F
+_081C60C0: .4byte gText_MoveVar1Where
 _081C60C4: .4byte 0x081C60C9
 	thumb_func_end Task_BeginItemSwap
 
@@ -3993,7 +3993,7 @@ _081C6744:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C674C: .4byte 0x08007141
+_081C674C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BagWaitForShake
 
 	thumb_func_start ShowItemImage
