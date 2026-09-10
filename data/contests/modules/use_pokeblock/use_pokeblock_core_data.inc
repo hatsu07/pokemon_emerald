@@ -64,13 +64,13 @@ gConditionName_Tough: @ 0x085CBD37
 	.space 0x6 - (. - gConditionName_Tough)
 	.endif
 
-	@ asm/use_pokeblock.s:1658 Pokeblock_BufferEnhancedStatText
+	@ src/use_pokeblock.c: BufferEnhancedText appends gText_WasEnhanced after the condition name
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CBD3D
-gText_Rom_5CBD3D: @ 0x085CBD3D
+	.globl gText_WasEnhanced
+gText_WasEnhanced: @ 0x085CBD3D
 	.string "に　みがきが　かかった！{EOS}"
-	.if (. - gText_Rom_5CBD3D) != 0xd
-	.error "gText_Rom_5CBD3D must retain its original byte length"
+	.if (. - gText_WasEnhanced) != 0xd
+	.error "gText_WasEnhanced must retain its original byte length"
 	.endif
 
 	@ src/use_pokeblock.c:161 sText_NothingChanged

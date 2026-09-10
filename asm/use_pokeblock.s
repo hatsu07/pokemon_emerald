@@ -1661,7 +1661,7 @@ _08166DF0:
 	b _08166E1C
 	.align 2, 0
 _08166E0C: .4byte sConditionNames
-_08166E10: .4byte 0x085CBD3D
+_08166E10: .4byte gText_WasEnhanced
 _08166E14:
 	ldr r1, _08166E24
 	adds r0, r4, #0
