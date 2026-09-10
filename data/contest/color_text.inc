@@ -23,9 +23,16 @@ gText_ColorBlue: @ 0x085CC493
 
 	@ asm/contest.s:6814 Contest_CopyStringWithColor
 	@ Preserve exact byte length: internal label, semantic suffix text pointer, internal terminator.
-	.globl gText_Rom_5CC497
-gText_Rom_5CC497: @ 0x085CC497
-	.string "{HIGHLIGHT}{0x00}{COLOR}{0xFF}C,{EOS}"
-	.if (. - gText_Rom_5CC497) != 0x9
-	.error "gText_Rom_5CC497 must retain its original byte length"
+	.globl gText_HighlightTransparentColorTemplate
+gText_HighlightTransparentColorTemplate: @ 0x085CC497
+	.string "{HIGHLIGHT}{0x00}{COLOR}{0xFF}"
+	.if (. - gText_HighlightTransparentColorTemplate) != 0x6
+	.error "gText_HighlightTransparentColorTemplate must retain its original byte length"
+	.endif
+
+	.globl gText_ContestDebugCComma
+gText_ContestDebugCComma: @ 0x085CC49D
+	.string "C,{EOS}"
+	.if (. - gText_ContestDebugCComma) != 0x3
+	.error "gText_ContestDebugCComma must retain its original byte length"
 	.endif

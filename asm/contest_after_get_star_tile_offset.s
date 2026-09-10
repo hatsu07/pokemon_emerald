@@ -8693,7 +8693,7 @@ _080DEEE2:
 	.align 2, 0
 _080DEF28: .4byte 0x02031F75
 _080DEF2C: .4byte 0x02000000
-_080DEF30: .4byte 0x085CC49D
+_080DEF30: .4byte gText_ContestDebugCComma
 _080DEF34: .4byte 0x02039BC6
 _080DEF38: .4byte 0x02039BD4
 _080DEF3C:
@@ -8782,7 +8782,7 @@ _080DEFD4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DEFE4: .4byte 0x085CC4A0
+_080DEFE4: .4byte gText_ContestDebugBComma
 _080DEFE8: .4byte 0x02039BD4
 _080DEFEC: .4byte 0x02039BC6
 	thumb_func_end ContestDebugPrintBitStrings
