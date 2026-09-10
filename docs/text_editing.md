@@ -22,10 +22,10 @@ rg -n -F 'ポケモンを　つりあげた' data/text/generated
 ## 編集規則
 
 ```asm
-gText_Rom_46F9E8: @ 0x0846F9E8
+gText_PokemonOnHook: @ 0x0846F9E8
 	.string "ポケモンを　つりあげた！{PAUSE_UNTIL_PRESS}$"
-	.if (. - gText_Rom_46F9E8) > 0xf
-	.error "gText_Rom_46F9E8 may not grow beyond its original slot"
+	.if (. - gText_PokemonOnHook) > 0xf
+	.error "gText_PokemonOnHook may not grow beyond its original slot"
 	.endif
 ```
 

@@ -607,4 +607,4 @@ gFishingBiteChanceByRodAndAttempt: @ 0x0846F9DC
 	.2byte 40, 10
 	@ super rod
 	.2byte 70, 30
-	.globl gText_Rom_46F9E8
+	.globl gText_PokemonOnHook

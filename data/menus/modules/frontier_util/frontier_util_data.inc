@@ -96,11 +96,11 @@ gFrontierUtilData_085DD56A: @ 0x085DD56A
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7
 	.2byte 0x0325, 0x0326, 0x0327, 0x0328, 0x0329, 0x032A, 0x032B
-	.globl gText_Rom_5DD578
-gText_Rom_5DD578: @ 0x085DD578
+	.globl gFrontierUtilData_085DD578
+gFrontierUtilData_085DD578: @ 0x085DD578
 	.string "ばヘらくヌヘらくモホらくぁホらくKヘらくちホらくZホらくっヘらくゲヘらくビホらくぱホらくiヘらくにホらく{0xF7}{0x6E}らくクヘらくブヘらく6ホらくケホらくÜヘらくひホらくたマらくソヘらく♂ヘらくMホらくヌホらくけホらくみホらくぉマらくリaスく…aスくデaスくRaスく　あああああああああああああ　あああ　あああああああああ　ああああああああああ　あああ　あ　　　　あ　あああ　あああああああああああああ　ああああ　　ああ　　　あ　ああああ　あああああ　ああ　　　ああ　あ　　　　　　　　　　　　　　　　　　あああああああああああああ　　　あ　あ　ああ　あ　ああ　　あ　　ああああ　ああ　　あああ　あ　ああ　　　ああ　あ　あ　あ　あ{EOS}"
-	.if (. - gText_Rom_5DD578) != 0x137
-	.error "gText_Rom_5DD578 must retain its original byte length"
+	.if (. - gFrontierUtilData_085DD578) != 0x137
+	.error "gFrontierUtilData_085DD578 must retain its original byte length"
 	.endif
 	@ RAW_BYTE_CLASS: UNRESOLVED_U8_BLOCK
 	@ 0x085DD6AF-0x085DD763 (0xB5 bytes): role not yet proven; preserve exactly.

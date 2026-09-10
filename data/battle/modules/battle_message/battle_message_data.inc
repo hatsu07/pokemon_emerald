@@ -1232,58 +1232,58 @@ sText_ExclamationMark4: @ 0x085AB04E
 	.4byte gText_BattleStatName_Evasion
 
 	@ src/battle_message.c:170 battle_message_line_170
-	.globl gText_Rom_5AB0AC
-gText_Rom_5AB0AC: @ 0x085AB0AC
+	.globl sText_PokeblockWasTooSpicy
+sText_PokeblockWasTooSpicy: @ 0x085AB0AC
 	.string "からすぎた！{EOS}"
-	.if (. - gText_Rom_5AB0AC) > 0x7
-	.error "gText_Rom_5AB0AC may not grow beyond its original slot"
+	.if (. - sText_PokeblockWasTooSpicy) > 0x7
+	.error "sText_PokeblockWasTooSpicy may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB0AC) < 0x7
-	.space 0x7 - (. - gText_Rom_5AB0AC)
+	.if (. - sText_PokeblockWasTooSpicy) < 0x7
+	.space 0x7 - (. - sText_PokeblockWasTooSpicy)
 	.endif
 
 	@ src/battle_message.c:171 battle_message_line_171
-	.globl gText_Rom_5AB0B3
-gText_Rom_5AB0B3: @ 0x085AB0B3
+	.globl sText_PokeblockWasTooDry
+sText_PokeblockWasTooDry: @ 0x085AB0B3
 	.string "しぶすぎた！{EOS}"
-	.if (. - gText_Rom_5AB0B3) > 0x7
-	.error "gText_Rom_5AB0B3 may not grow beyond its original slot"
+	.if (. - sText_PokeblockWasTooDry) > 0x7
+	.error "sText_PokeblockWasTooDry may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB0B3) < 0x7
-	.space 0x7 - (. - gText_Rom_5AB0B3)
+	.if (. - sText_PokeblockWasTooDry) < 0x7
+	.space 0x7 - (. - sText_PokeblockWasTooDry)
 	.endif
 
 	@ src/battle_message.c:172 battle_message_line_172
-	.globl gText_Rom_5AB0BA
-gText_Rom_5AB0BA: @ 0x085AB0BA
+	.globl sText_PokeblockWasTooSweet
+sText_PokeblockWasTooSweet: @ 0x085AB0BA
 	.string "あますぎた！{EOS}"
-	.if (. - gText_Rom_5AB0BA) > 0x7
-	.error "gText_Rom_5AB0BA may not grow beyond its original slot"
+	.if (. - sText_PokeblockWasTooSweet) > 0x7
+	.error "sText_PokeblockWasTooSweet may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB0BA) < 0x7
-	.space 0x7 - (. - gText_Rom_5AB0BA)
+	.if (. - sText_PokeblockWasTooSweet) < 0x7
+	.space 0x7 - (. - sText_PokeblockWasTooSweet)
 	.endif
 
 	@ src/battle_message.c:173 battle_message_line_173
-	.globl gText_Rom_5AB0C1
-gText_Rom_5AB0C1: @ 0x085AB0C1
+	.globl sText_PokeblockWasTooBitter
+sText_PokeblockWasTooBitter: @ 0x085AB0C1
 	.string "にがすぎた！{EOS}"
-	.if (. - gText_Rom_5AB0C1) > 0x7
-	.error "gText_Rom_5AB0C1 may not grow beyond its original slot"
+	.if (. - sText_PokeblockWasTooBitter) > 0x7
+	.error "sText_PokeblockWasTooBitter may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB0C1) < 0x7
-	.space 0x7 - (. - gText_Rom_5AB0C1)
+	.if (. - sText_PokeblockWasTooBitter) < 0x7
+	.space 0x7 - (. - sText_PokeblockWasTooBitter)
 	.endif
 
 	@ src/battle_message.c:174 battle_message_line_174
-	.globl gText_Rom_5AB0C8
-gText_Rom_5AB0C8: @ 0x085AB0C8
+	.globl sText_PokeblockWasTooSour
+sText_PokeblockWasTooSour: @ 0x085AB0C8
 	.string "すっぱすぎた！{EOS}"
-	.if (. - gText_Rom_5AB0C8) > 0x8
-	.error "gText_Rom_5AB0C8 may not grow beyond its original slot"
+	.if (. - sText_PokeblockWasTooSour) > 0x8
+	.error "sText_PokeblockWasTooSour may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB0C8) < 0x8
-	.space 0x8 - (. - gText_Rom_5AB0C8)
+	.if (. - sText_PokeblockWasTooSour) < 0x8
+	.space 0x8 - (. - sText_PokeblockWasTooSour)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085AB0D0: battle_message.s: ExpandBattleTextBuffPlaceholders
 	.globl gBattleMessageData_085AB0D0

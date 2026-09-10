@@ -1,13 +1,13 @@
 .if .L__inc_fragment_select_d376327ef753 == 1
 	@ asm/field_player_avatar.s:4692 Fishing10
-	.globl gText_Rom_46F9E8
-gText_Rom_46F9E8: @ 0x0846F9E8
+	.globl gText_PokemonOnHook
+gText_PokemonOnHook: @ 0x0846F9E8
 	.string "ポケモンを　つりあげた！{PAUSE_UNTIL_PRESS}{EOS}"
-	.if (. - gText_Rom_46F9E8) > 0xf
-	.error "gText_Rom_46F9E8 may not grow beyond its original slot"
+	.if (. - gText_PokemonOnHook) > 0xf
+	.error "gText_PokemonOnHook may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_46F9E8) < 0xf
-	.space 0xf - (. - gText_Rom_46F9E8)
+	.if (. - gText_PokemonOnHook) < 0xf
+	.space 0xf - (. - gText_PokemonOnHook)
 	.endif
 
 	@ asm/field_player_avatar.s:4855 Fishing12

@@ -4712,7 +4712,7 @@ Fishing10: @ 0x0808C5D4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C614: .4byte 0x0846F9E8
+_0808C614: .4byte gText_PokemonOnHook
 	thumb_func_end Fishing10
 
 	thumb_func_start Fishing11

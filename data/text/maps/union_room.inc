@@ -1281,14 +1281,14 @@ sText_PokemonTrades:
 	.endif
 	.space 0x3, 0x00
 
-	.globl gText_Rom_Chat
-gText_Rom_Chat: @ 0x082C1DA0
+	.globl sText_Chat
+sText_Chat: @ 0x082C1DA0
 	.string "チャット{EOS}"
-	.if (. - gText_Rom_Chat) > 0x5
-	.error "gText_Rom_Chat may not grow beyond its original slot"
+	.if (. - sText_Chat) > 0x5
+	.error "sText_Chat may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_Chat) < 0x5
-	.space 0x5 - (. - gText_Rom_Chat)
+	.if (. - sText_Chat) < 0x5
+	.space 0x5 - (. - sText_Chat)
 	.endif
 	.space 0x3, 0x00
 	@ src/data/easy_chat/easy_chat_group_hobbies.h:58 easy_chat_group_hobbies_line_58 (+1 aliases)
@@ -1448,7 +1448,7 @@ sLinkGroupActivityNameTexts:
 	.4byte sText_DoubleBattle @ ACTIVITY_BATTLE_DOUBLE
 	.4byte sText_MultiBattle @ ACTIVITY_BATTLE_MULTI
 	.4byte sText_PokemonTrades @ ACTIVITY_TRADE
-	.4byte gText_Rom_Chat @ ACTIVITY_CHAT
+	.4byte sText_Chat @ ACTIVITY_CHAT
 	.4byte sText_WonderCards @ ACTIVITY_WONDER_CARD_DUP
 	.4byte sText_WonderNews @ ACTIVITY_WONDER_NEWS_DUP
 	.4byte sText_Cards @ ACTIVITY_CARD

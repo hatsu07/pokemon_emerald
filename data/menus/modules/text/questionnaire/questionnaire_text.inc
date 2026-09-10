@@ -28,14 +28,14 @@ MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD14B: @ 0x085FD14B
 	.byte 0x0B, 0x1F, 0x00, 0x44, 0x0D, 0x18, 0xFB, 0x01, 0x15, 0x10, 0x0B, 0x1F, 0x00, 0x01, 0x13, 0x16
 	.byte 0xFE, 0x0A, 0x19, 0x00, 0x61, 0x59, 0xA0, 0x64, 0x37, 0xFA, 0x05, 0x08, 0x27, 0x2A, 0x13, 0x00
 	.byte 0x07, 0x1F, 0x0C, 0x10, 0xFF
-	.globl gText_Rom_5FD293
-gText_Rom_5FD293: @ 0x085FD293
+	.globl MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD293
+MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD293: @ 0x085FD293
 	.string "ミナモシティの ふなつきば で\nつかえる ようですね\pぜひ ごりよう してみては\nいかがでしょうか?{EOS}"
-	.if (. - gText_Rom_5FD293) > 0x33
-	.error "gText_Rom_5FD293 may not grow beyond its original slot"
+	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD293) > 0x33
+	.error "MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD293 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FD293) < 0x33
-	.space 0x33 - (. - gText_Rom_5FD293)
+	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD293) < 0x33
+	.space 0x33 - (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD293)
 	.endif
 	@ analyzed canonical ROM range 0x085FD2C6-0x085FD474
 	@ structured u8 payload; no safe higher-level semantic type was provable
@@ -66,14 +66,14 @@ gText_Rom_5FD293: @ 0x085FD293
 	.byte 0x03, 0x00, 0x3B, 0x3C, 0x02, 0x1F, 0x0D, 0xAB, 0xFA, 0xFD, 0x01, 0x0B, 0x1F, 0x00, 0x44, 0x0D
 	.byte 0x18, 0xFB, 0x01, 0x15, 0x10, 0x0B, 0x1F, 0x00, 0x01, 0x13, 0x16, 0xFE, 0x0A, 0x19, 0x00, 0x06
 	.byte 0x02, 0x3E, 0x37, 0xFA, 0x05, 0x08, 0x27, 0x2A, 0x13, 0x00, 0x07, 0x1F, 0x0C, 0x10, 0xFF
-	.globl gText_Rom_5FD475
-gText_Rom_5FD475: @ 0x085FD475
+	.globl MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD475
+MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD475: @ 0x085FD475
 	.string "ミナモシティの ふなつきば で\nつかえる ようですね\pぜひ ごりよう してみては\nいかがでしょうか?{EOS}"
-	.if (. - gText_Rom_5FD475) > 0x33
-	.error "gText_Rom_5FD475 may not grow beyond its original slot"
+	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD475) > 0x33
+	.error "MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD475 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5FD475) < 0x33
-	.space 0x33 - (. - gText_Rom_5FD475)
+	.if (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD475) < 0x33
+	.space 0x33 - (. - MysteryGift_Text_TryUsingItAtLilycovePort_Copy_Rom_5FD475)
 	.endif
 	@ analyzed canonical ROM range 0x085FD4A8-0x085FD4FF
 	@ structured u8 payload; no safe higher-level semantic type was provable

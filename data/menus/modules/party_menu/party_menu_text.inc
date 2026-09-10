@@ -234,39 +234,39 @@ gText_InUseAlready_PM: @ 0x085CA188
 	.space 0x1, 0x00
 	@ asm/party_menu.s:10323 CursorCb_Trade1 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA2FC
-gText_Rom_5CA2FC: @ 0x085CA2FC
+	.globl gText_OtherTrainerCantAcceptPkmn
+gText_OtherTrainerCantAcceptPkmn: @ 0x085CA2FC
 	.string "いまは　そのポケモンを　\nあいては　うけとることが　できません{EOS}"
-	.if (. - gText_Rom_5CA2FC) != 0x20
-	.error "gText_Rom_5CA2FC must retain its original byte length"
+	.if (. - gText_OtherTrainerCantAcceptPkmn) != 0x20
+	.error "gText_OtherTrainerCantAcceptPkmn must retain its original byte length"
 	.endif
 
 	@ asm/party_menu.s:10323 CursorCb_Trade1
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA31C
-gText_Rom_5CA31C: @ 0x085CA31C
+	.globl gText_CantTradeWithTrainer
+gText_CantTradeWithTrainer: @ 0x085CA31C
 	.string "その　あいてとは　いまは　\nこうかん　できません{EOS}"
-	.if (. - gText_Rom_5CA31C) != 0x19
-	.error "gText_Rom_5CA31C must retain its original byte length"
+	.if (. - gText_CantTradeWithTrainer) != 0x19
+	.error "gText_CantTradeWithTrainer must retain its original byte length"
 	.endif
 	.space 0x3, 0x00
 
 	@ asm/party_menu.s:10323 CursorCb_Trade1 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA338
-gText_Rom_5CA338: @ 0x085CA338
+	.globl gText_NotPkmnOtherTrainerWants
+gText_NotPkmnOtherTrainerWants: @ 0x085CA338
 	.string "あいての　ほしがっている　タイプの\nポケモンでは　ありません{EOS}"
-	.if (. - gText_Rom_5CA338) != 0x1f
-	.error "gText_Rom_5CA338 must retain its original byte length"
+	.if (. - gText_NotPkmnOtherTrainerWants) != 0x1f
+	.error "gText_NotPkmnOtherTrainerWants must retain its original byte length"
 	.endif
 	.space 0x1, 0x00
 
 	@ asm/party_menu.s:10323 CursorCb_Trade1 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5CA358
-gText_Rom_5CA358: @ 0x085CA358
+	.globl gText_ThatIsntAnEgg
+gText_ThatIsntAnEgg: @ 0x085CA358
 	.string "それは　タマゴでは　ありません{EOS}"
-	.if (. - gText_Rom_5CA358) != 0x10
-	.error "gText_Rom_5CA358 must retain its original byte length"
+	.if (. - gText_ThatIsntAnEgg) != 0x10
+	.error "gText_ThatIsntAnEgg must retain its original byte length"
 	.endif
 .endif

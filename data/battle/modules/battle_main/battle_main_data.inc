@@ -1,23 +1,23 @@
 	@ src/battle_main.c:333 battle_main_line_333 (+2 aliases)
-	.globl gText_Rom_5F7410
-gText_Rom_5F7410: @ 0x085F7410
+	.globl gText_EliteFourMatchCallDesc
+gText_EliteFourMatchCallDesc: @ 0x085F7410
 	.string "してんのう{EOS}"
-	.if (. - gText_Rom_5F7410) > 0x6
-	.error "gText_Rom_5F7410 may not grow beyond its original slot"
+	.if (. - gText_EliteFourMatchCallDesc) > 0x6
+	.error "gText_EliteFourMatchCallDesc may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5F7410) < 0x6
-	.space 0x6 - (. - gText_Rom_5F7410)
+	.if (. - gText_EliteFourMatchCallDesc) < 0x6
+	.space 0x6 - (. - gText_EliteFourMatchCallDesc)
 	.endif
 
 	@ src/battle_main.c:340 battle_main_line_340 (+2 aliases)
-	.globl gText_Rom_5F7416
-gText_Rom_5F7416: @ 0x085F7416
+	.globl gText_ChampionMatchCallDesc
+gText_ChampionMatchCallDesc: @ 0x085F7416
 	.string "チャンピオン{EOS}"
-	.if (. - gText_Rom_5F7416) > 0x7
-	.error "gText_Rom_5F7416 may not grow beyond its original slot"
+	.if (. - gText_ChampionMatchCallDesc) > 0x7
+	.error "gText_ChampionMatchCallDesc may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5F7416) < 0x7
-	.space 0x7 - (. - gText_Rom_5F7416)
+	.if (. - gText_ChampionMatchCallDesc) < 0x7
+	.space 0x7 - (. - gText_ChampionMatchCallDesc)
 	.endif
 
 	@ src/battle_main.c:409 battle_main_line_409 (+1 aliases)
