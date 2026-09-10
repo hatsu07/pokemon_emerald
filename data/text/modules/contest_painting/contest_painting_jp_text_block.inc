@@ -49,14 +49,14 @@ gText_ContestMoveCategoryUnknown: @ 0x0824C138
 	.space 0x4 - (. - gText_ContestMoveCategoryUnknown)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_hobbies.h:298 easy_chat_group_hobbies_line_298
-	.globl gText_Rom_24C13C
-gText_Rom_24C13C: @ 0x0824C13C
+	.globl gEasyChatWordJP_Hobbies_Yasumi_Copy_Rom_24C13C
+gEasyChatWordJP_Hobbies_Yasumi_Copy_Rom_24C13C: @ 0x0824C13C
 	.string "やすみ{EOS}"
-	.if (. - gText_Rom_24C13C) > 0x4
-	.error "gText_Rom_24C13C may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Hobbies_Yasumi_Copy_Rom_24C13C) > 0x4
+	.error "gEasyChatWordJP_Hobbies_Yasumi_Copy_Rom_24C13C may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_24C13C) < 0x4
-	.space 0x4 - (. - gText_Rom_24C13C)
+	.if (. - gEasyChatWordJP_Hobbies_Yasumi_Copy_Rom_24C13C) < 0x4
+	.space 0x4 - (. - gEasyChatWordJP_Hobbies_Yasumi_Copy_Rom_24C13C)
 	.endif
 	@ analyzed canonical ROM range 0x0824C140-0x0824C1F4
 	@ semantic recovery: script_data; byte-verified against linked ROM

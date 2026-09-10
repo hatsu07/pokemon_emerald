@@ -2737,7 +2737,7 @@ _0801F080: .4byte gEasyChatWord_Pokemon_Copy_Rom_5CC76F
 _0801F084: .4byte 0x00003CB2
 _0801F088: .4byte gEasyChatWord_Trade_Copy_Rom_5CC774
 _0801F08C: .4byte 0x00003CC7
-_0801F090: .4byte 0x085CC779
+_0801F090: .4byte gEasyChatWordJP_Battle_Index28_Copy_Rom_5CC779
 _0801F094: .4byte 0x00003CDC
 _0801F098: .4byte 0x085CC77E
 _0801F09C: .4byte 0x00003CF1
@@ -2747,7 +2747,7 @@ _0801F0A8: .4byte 0x085CC787
 _0801F0AC: .4byte 0x00003D1B
 _0801F0B0: .4byte 0x085CC78C
 _0801F0B4: .4byte 0x00003D30
-_0801F0B8: .4byte 0x085CC792
+_0801F0B8: .4byte gEasyChatWordJP_Greetings_Index17_Copy_Rom_5CC792
 _0801F0BC: .4byte 0x00003D45
 _0801F0C0: .4byte 0x085CC798
 	thumb_func_end copy_strings_to_sav1
