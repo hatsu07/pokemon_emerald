@@ -103,16 +103,8 @@ gBattleStringJP_PKMNSXMADEITINEFFECTIVE: @ 0x085AA811
 
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 3
 	@ src/data/script_menu.h:770 script_menu_line_770
-	.globl gText_Rom_5AABA9
-gText_Rom_5AABA9: @ 0x085AABA9
 	.globl gBattleStringJP_FAILEDTOSWALLOW
 	.string "かった！{EOS}"
-	.if (. - gText_Rom_5AABA9) > 0x5
-	.error "gText_Rom_5AABA9 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AABA9) < 0x5
-	.space 0x5 - (. - gText_Rom_5AABA9)
-	.endif
 gBattleStringJP_FAILEDTOSWALLOW: @ 0x085AABAE
 @ proven battle string span 0x085AABAE-0x085AABBF; EOS-aligned
 	.byte 0x0C, 0x06, 0x0C, 0x00, 0x15, 0x16, 0x23, 0x00, 0x19, 0x20, 0x0A, 0x22, 0x15
