@@ -2977,7 +2977,7 @@ _08174B58:
 _08174B60: .4byte gHallOfFameData_085C6444
 _08174B64: .4byte gHallOfFameData_085C934F
 _08174B68: .4byte 0x02021C40
-_08174B6C: .4byte 0x085C935D
+_08174B6C: .4byte gText_IDNumber
 _08174B70: .4byte gText_Slash
 	thumb_func_end HallOfFame_PrintMonInfo
 
@@ -3247,7 +3247,7 @@ _08174D4C:
 	.align 2, 0
 _08174DB0: .4byte gHallOfFameData_085C6448
 _08174DB4: .4byte 0x03005AF0
-_08174DB8: .4byte 0x085C935D
+_08174DB8: .4byte gText_IDNumber
 _08174DBC: .4byte 0x000186A0
 _08174DC0: .4byte 0x00002710
 _08174DC4: .4byte 0x085C8DEC

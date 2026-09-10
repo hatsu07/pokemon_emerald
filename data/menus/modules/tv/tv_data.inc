@@ -11,14 +11,14 @@ gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5CBFC0: @ 0x085CBFC0
 	.endif
 
 	@ src/data/script_menu.h:294 script_menu_line_294
-	.globl gText_Rom_5CBFC5
-gText_Rom_5CBFC5: @ 0x085CBFC5
+	.globl gText_SoSo
+gText_SoSo: @ 0x085CBFC5
 	.string "いまいち{EOS}"
-	.if (. - gText_Rom_5CBFC5) > 0x5
-	.error "gText_Rom_5CBFC5 may not grow beyond its original slot"
+	.if (. - gText_SoSo) > 0x5
+	.error "gText_SoSo may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CBFC5) < 0x5
-	.space 0x5 - (. - gText_Rom_5CBFC5)
+	.if (. - gText_SoSo) < 0x5
+	.space 0x5 - (. - gText_SoSo)
 	.endif
 
 	@ asm/tv.s:14229 DoTVShow3CheersForPokeblocks

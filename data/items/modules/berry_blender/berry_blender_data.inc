@@ -289,14 +289,14 @@ gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830: @ 0x0830F830
 	.endif
 
 	@ asm/berry_blender.s:7981 Blender_PrintBlendingResults
-	.globl gText_Rom_30F834
-gText_Rom_30F834: @ 0x0830F834
+	.globl sText_Min
+sText_Min: @ 0x0830F834
 	.string "ふん{EOS}"
-	.if (. - gText_Rom_30F834) > 0x3
-	.error "gText_Rom_30F834 may not grow beyond its original slot"
+	.if (. - sText_Min) > 0x3
+	.error "sText_Min may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30F834) < 0x3
-	.space 0x3 - (. - gText_Rom_30F834)
+	.if (. - sText_Min) < 0x3
+	.space 0x3 - (. - sText_Min)
 	.endif
 
 	@ src/berry_blender.c:288 sText_Sec (+1 aliases)

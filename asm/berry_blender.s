@@ -8022,7 +8022,7 @@ _0808316C: .4byte 0x0830F82D
 _08083170: .4byte 0x0830F83B
 _08083174: .4byte 0x0830F843
 _08083178: .4byte gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830
-_0808317C: .4byte 0x0830F834
+_0808317C: .4byte sText_Min
 _08083180: .4byte 0x0830F837
 .LBlender_PrintBlendingResults_Case4:
 	ldr r0, _08083198

@@ -849,7 +849,7 @@ ShowTowerResultsWindow: @ 0x081A1C9C
 _081A1CCC: .4byte 0x0203A840
 _081A1CD0: .4byte gFrontierUtilData_085DD2A0
 _081A1CD4: .4byte 0x02021C7C
-_081A1CD8: .4byte 0x085DD2EC
+_081A1CD8: .4byte gText_SingleBattleRoomResults
 _081A1CDC:
 	cmp r6, #1
 	bne _081A1CF4

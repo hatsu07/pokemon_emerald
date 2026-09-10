@@ -1492,8 +1492,8 @@ gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F: @ 0x085CC31F
 	.if (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F) < 0x4
 	.space 0x4 - (. - gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F)
 	.endif
-	.globl gText_Rom_5CC323
-gText_Rom_5CC323: @ 0x085CC323
+	.globl gText_TrainerCardIDNo
+gText_TrainerCardIDNo: @ 0x085CC323
 	@ Decoded text from ROM range: offset=0x5CC323, size=0x6
 	.string "IDNo,{EOS}"
 

@@ -1974,7 +1974,7 @@ _080C2CB8: .4byte 0x0000052E
 _080C2CBC: .4byte 0x00000516
 _080C2CC0: .4byte sTrainerCardFontIds
 _080C2CC4: .4byte sTrainerCardTextColors
-_080C2CC8: .4byte 0x085CC323
+_080C2CC8: .4byte gText_TrainerCardIDNo
 _080C2CCC:
 	ldr r0, _080C2D08
 	ldrb r6, [r0, #1]
@@ -2007,7 +2007,7 @@ _080C2CFE:
 	.align 2, 0
 _080C2D08: .4byte sTrainerCardFontIds
 _080C2D0C: .4byte sTrainerCardTextColors
-_080C2D10: .4byte 0x085CC323
+_080C2D10: .4byte gText_TrainerCardIDNo
 	thumb_func_end PrintIdOnCard
 
 	thumb_func_start PrintMoneyOnCard

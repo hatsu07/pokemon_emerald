@@ -3886,14 +3886,14 @@ gEasyChatWordJP_Voices_Index08_Copy_Rom_300AA5: @ 0x08300AA5
 	.endif
 
 	@ asm/trade.s:5229 BufferMovesString
-	.globl gText_Rom_300AA9
-gText_Rom_300AA9: @ 0x08300AA9
+	.globl sText_FourQuestionMarks
+sText_FourQuestionMarks: @ 0x08300AA9
 	.string "？？？？{EOS}"
-	.if (. - gText_Rom_300AA9) > 0x5
-	.error "gText_Rom_300AA9 may not grow beyond its original slot"
+	.if (. - sText_FourQuestionMarks) > 0x5
+	.error "sText_FourQuestionMarks may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_300AA9) < 0x5
-	.space 0x5 - (. - gText_Rom_300AA9)
+	.if (. - sText_FourQuestionMarks) < 0x5
+	.space 0x5 - (. - sText_FourQuestionMarks)
 	.endif
 
 	@ asm/trade.s:2612 PrintIsThisTradeOkay

@@ -5239,7 +5239,7 @@ _0807962C:
 	bx r0
 	.align 2, 0
 _0807963C: .4byte gTradeData_08300A8A
-_08079640: .4byte 0x08300AA9
+_08079640: .4byte sText_FourQuestionMarks
 	thumb_func_end BufferMovesString
 
 	thumb_func_start PrintPartyMonNickname
