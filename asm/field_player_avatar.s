@@ -232,7 +232,7 @@ TryDoMetatileBehaviorForcedMovement_Return: @ 0x0808A48C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A498: .4byte 0x0846F864
+_0808A498: .4byte sForcedMovementFuncs
 	thumb_func_end TryDoMetatileBehaviorForcedMovement_Return
 
 	thumb_func_start GetForcedMovementByMetatileBehavior
@@ -269,7 +269,7 @@ _0808A4BC:
 	.align 2, 0
 _0808A4D8: .4byte 0x02037230
 _0808A4DC: .4byte 0x02036FF0
-_0808A4E0: .4byte 0x0846F81C
+_0808A4E0: .4byte sForcedMovementTestFuncs
 _0808A4E4:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -716,7 +716,7 @@ MovePlayerNotOnBike_Return: @ 0x0808A7F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808A7F8: .4byte 0x0846F8B0
+_0808A7F8: .4byte sPlayerNotOnBikeFuncs
 	thumb_func_end MovePlayerNotOnBike_Return
 
 	thumb_func_start CheckMovementInputNotOnBike
@@ -1470,7 +1470,7 @@ _0808AD8C:
 	bx r0
 	.align 2, 0
 _0808AD94: .4byte 0x02037230
-_0808AD98: .4byte 0x0846F8D8
+_0808AD98: .4byte sPlayerAvatarTransitionFuncs
 _0808AD9C: .4byte 0x02036FF0
 	thumb_func_end DoPlayerAvatarTransition
 
@@ -3543,7 +3543,7 @@ _0808BCC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BCF8: .4byte 0x0846F950
+_0808BCF8: .4byte sPushBoulderFuncs
 _0808BCFC: .4byte 0x03005B60
 _0808BD00: .4byte 0x02036FF0
 _0808BD04: .4byte 0x02037230
@@ -3747,7 +3747,7 @@ DoPlayerAvatarSecretBaseMatJump_Return: @ 0x0808BE8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BE98: .4byte 0x0846F95C
+_0808BE98: .4byte sPlayerAvatarSecretBaseMatJump
 _0808BE9C: .4byte 0x03005B60
 _0808BEA0: .4byte 0x02037230
 _0808BEA4: .4byte 0x02036FF0
@@ -3859,7 +3859,7 @@ PlayerAvatar_DoSecretBaseMatSpin_Return: @ 0x0808BF64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BF70: .4byte 0x0846F960
+_0808BF70: .4byte sPlayerAvatarSecretBaseMatSpin
 _0808BF74: .4byte 0x03005B60
 _0808BF78: .4byte 0x02037230
 _0808BF7C: .4byte 0x02036FF0
@@ -4218,7 +4218,7 @@ _0808C236:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808C254: .4byte 0x0846F97C
+_0808C254: .4byte sFishingStateFuncs
 _0808C258: .4byte 0x03005B60
 	thumb_func_end Task_Fishing
 

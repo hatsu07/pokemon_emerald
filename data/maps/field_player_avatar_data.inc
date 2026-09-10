@@ -389,6 +389,8 @@ gDoorAnimGraphicsTable:
 	door_graphics_entry DOOR_METATILE_TrainerHillRoofElevator, DOOR_SOUND_SLIDING, DOOR_SIZE_SINGLE, gDoorAnimTiles_TrainerHillRoofElevator, gDoorAnimPalettes_TrainerHillRoofElevator
 	@ terminator
 	door_graphics_end
+    .globl sForcedMovementTestFuncs
+sForcedMovementTestFuncs: @ 0x0846F81C
 	.4byte MetatileBehavior_IsTrickHouseSlipperyFloor
 	.4byte MetatileBehavior_IsIce
 	.4byte MetatileBehavior_IsWalkSouth
@@ -407,6 +409,8 @@ gDoorAnimGraphicsTable:
 	.4byte MetatileBehavior_IsSecretBaseJumpMat
 	.4byte MetatileBehavior_IsSecretBaseSpinMat
 	.4byte MetatileBehavior_IsMuddySlope
+    .globl sForcedMovementFuncs
+sForcedMovementFuncs: @ 0x0846F864
 	.4byte ForcedMovement_None
 	.4byte ForcedMovement_Slip
 	.4byte ForcedMovement_Slip
@@ -426,6 +430,8 @@ gDoorAnimGraphicsTable:
 	.4byte ForcedMovement_0xBB
 	.4byte ForcedMovement_0xBC
 	.4byte ForcedMovement_MuddySlope
+    .globl sPlayerNotOnBikeFuncs
+sPlayerNotOnBikeFuncs: @ 0x0846F8B0
 	.4byte PlayerNotOnBikeNotMoving
 	.4byte PlayerNotOnBikeTurningInPlace
 	.4byte PlayerNotOnBikeMoving
@@ -447,6 +453,8 @@ gAcroBikeMetatileCollisionTypeIds: @ 0x0846F8D0
 	.byte 0x0C @ vertical rail
 	.byte 0x0D @ horizontal rail
 	.byte 0x00, 0x00, 0x00 @ padding
+    .globl sPlayerAvatarTransitionFuncs
+sPlayerAvatarTransitionFuncs: @ 0x0846F8D8
 	.4byte PlayerAvatarTransition_Normal
 	.4byte PlayerAvatarTransition_MachBike
 	.4byte PlayerAvatarTransition_AcroBike
@@ -527,10 +535,16 @@ gPlayerAvatarGraphicsIdToStateFlagTable: @ 0x0846F92C
 	.4byte MetatileBehavior_IsNorthArrowWarp
 	.4byte MetatileBehavior_IsWestArrowWarp
 	.4byte MetatileBehavior_IsEastArrowWarp
+    .globl sPushBoulderFuncs
+sPushBoulderFuncs: @ 0x0846F950
 	.4byte PushBoulder_Start
 	.4byte do_boulder_dust
 	.4byte PushBoulder_End
+    .globl sPlayerAvatarSecretBaseMatJump
+sPlayerAvatarSecretBaseMatJump: @ 0x0846F95C
 	.4byte PlayerAvatar_DoSecretBaseMatJump
+    .globl sPlayerAvatarSecretBaseMatSpin
+sPlayerAvatarSecretBaseMatSpin: @ 0x0846F960
 	.4byte PlayerAvatar_SecretBaseMatSpinStep0
 	.4byte PlayerAvatar_SecretBaseMatSpinStep1
 	.4byte PlayerAvatar_SecretBaseMatSpinStep2
@@ -547,6 +561,8 @@ gFieldPlayerAvatarData_0846F974: @ 0x0846F974
 gSecretBaseSpinMatMovementActions: @ 0x0846F974
 	.byte 0x10, 0x10, 0x11, 0x12, 0x13
 	.byte 0x00, 0x00, 0x00 @ padding
+    .globl sFishingStateFuncs
+sFishingStateFuncs: @ 0x0846F97C
 	.4byte Fishing1
 	.4byte Fishing2
 	.4byte Fishing3
