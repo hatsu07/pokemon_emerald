@@ -108,15 +108,7 @@ gRegionMapTextJP_Okuribiyama: @ 0x0857C908
 gRegionMapTextJP_AkuadanAjito_Variant2: @ Region Map semantic alias; cross-label cstring base retained
 	@ text fragment: "{AQUA}くだん　"
 	.byte 0xFD, 0x08, 0x41, 0x2E, 0x00
-	.globl gText_Rom_57C914
-gText_Rom_57C914: @ 0x0857C914
 	.string "アジト{EOS}"
-	.if (. - gText_Rom_57C914) > 0x4
-	.error "gText_Rom_57C914 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57C914) < 0x4
-	.space 0x4 - (. - gText_Rom_57C914)
-	.endif
 
 	@ src/data/region_map/region_map_entries.h:483 region_map_entries_line_483
 	.globl gRegionMapTextJP_Asasenohoraana

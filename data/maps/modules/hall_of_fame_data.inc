@@ -39,15 +39,7 @@ gText_PokedexRatingIntro: @ 0x085C92AB
 	.if (. - gText_PokedexRatingIntro) != 0x3F
 	.error "gText_PokedexRatingIntro must retain its original byte length"
 	.endif
-	.globl gText_Rom_5C92EA
-gText_Rom_5C92EA: @ 0x085C92EA
 	.string "ここまでの レポートを かきしるしています!\nでんげんを きらないでください{EOS}"
-	.if (. - gText_Rom_5C92EA) > 0x27
-	.error "gText_Rom_5C92EA may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5C92EA) < 0x27
-	.space 0x27 - (. - gText_Rom_5C92EA)
-	.endif
 
 	@ src/strings.c:118 gText_HOFCorrupted
 	.globl gText_HOFCorrupted

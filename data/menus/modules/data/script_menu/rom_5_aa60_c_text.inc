@@ -5,15 +5,7 @@
 	.byte 0x1A, 0x00, 0x0A, 0x03, 0x06, 0x37, 0x00, 0x15
 
 	@ src/data/script_menu.h:770 script_menu_line_770
-.globl gText_Rom_5AA60C
-gText_Rom_5AA60C: @ 0x085AA60C
 .string "かった！{EOS}"
-.if (. - gText_Rom_5AA60C) > 0x5
-.error "gText_Rom_5AA60C may not grow beyond its original slot"
-.endif
-.if (. - gText_Rom_5AA60C) < 0x5
-.space 0x5 - (. - gText_Rom_5AA60C)
-.endif
 
 @ Proven resegmentation of six contiguous battle strings 0x085AA611-0x085AA683
 .globl gBattleStringJP_PKMNCHANGEDTYPEWITH

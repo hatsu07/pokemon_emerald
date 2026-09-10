@@ -23,15 +23,7 @@ gCableClubData_0852B23F: @ 0x0852B23F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x0B, 0x02, 0x0F, 0x46, 0x01
-	.globl gText_Rom_52B244
-gText_Rom_52B244: @ 0x0852B244
 	.string "ブロンズ{EOS}"
-	.if (. - gText_Rom_52B244) > 0x5
-	.error "gText_Rom_52B244 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_52B244) < 0x5
-	.space 0x5 - (. - gText_Rom_52B244)
-	.endif
 
 	@ src/strings.c:928 gText_CopperCard
 	.globl gText_CopperCard
