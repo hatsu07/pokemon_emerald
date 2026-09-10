@@ -59,15 +59,8 @@ gText_RegionMap_DivingTreasureHuntersHouse: @ 0x0859898C
 	.string "ハンターのこや{EOS}"
 	gText_Rom_598994: @ 0x08598994
 	.byte 0x6F, 0x89, 0x6F, 0x41, 0x2E
-	.globl gText_Rom_598999
-gText_Rom_598999: @ 0x08598999
+	@ Unreferenced interior alias removed; bytes continue gText_Rom_598994.
 	.string "アジト{EOS}"
-	.if (. - gText_Rom_598999) > 0x4
-	.error "gText_Rom_598999 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_598999) < 0x4
-	.space 0x4 - (. - gText_Rom_598999)
-	.endif
 
 	@ src/data/region_map/region_map_entries.h:1379 region_map_entries_line_1379
 	.globl gText_RegionMap_MirageTower

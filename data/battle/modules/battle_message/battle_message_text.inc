@@ -1367,15 +1367,8 @@ sText_PkmnAnchorsItselfWith: @ 0x085AA684
 sText_PkmnCutsAttackWith: @ 0x085AA695
 	.byte 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFE, 0xFD, 0x10, 0x19, 0x00, 0x0A, 0x03, 0x3A, 0x07
 	.byte 0x28, 0x36, 0x08, 0x37, 0x00
-	.globl gText_Rom_5AA6AA
-gText_Rom_5AA6AA: @ 0x085AA6AA
+	@ Unreferenced interior alias removed; bytes continue sText_PkmnCutsAttackWith.
 	.string "さがった！{EOS}"
-	.if (. - gText_Rom_5AA6AA) > 0x6
-	.error "gText_Rom_5AA6AA may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AA6AA) < 0x6
-	.space 0x6 - (. - gText_Rom_5AA6AA)
-	.endif
 
 	@ src/battle_message.c:374 battle_message_line_374
 	.globl gBattleStringJP_PKMNPREVENTSSTATLOSSWITH
