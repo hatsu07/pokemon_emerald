@@ -131,15 +131,7 @@ gBattleStringJP_PLAYERWHITEOUT: @ STRINGID STRINGID_PLAYERWHITEOUT semantic alia
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x23, 0x1A, 0xFE, 0x22, 0x19, 0x1F, 0x04, 0x37, 0x00, 0x1F, 0x50, 0x08, 0x27, 0x16, 0x00
 	.byte 0x15, 0x50, 0x10, 0xAB, 0xFC, 0x09, 0xFF, 0xFD, 0x13, 0x19, 0x00, 0xFD, 0x1A, 0x44, 0xFE
-	.globl gText_Rom_5A9806
-gText_Rom_5A9806: @ 0x085A9806
 	.string "にげられない！\p{EOS}"
-	.if (. - gText_Rom_5A9806) > 0x9
-	.error "gText_Rom_5A9806 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5A9806) < 0x9
-	.space 0x9 - (. - gText_Rom_5A9806)
-	.endif
 
 	@ src/battle_message.c:432 battle_message_line_432
 	.globl gBattleStringJP_CANTESCAPE2
@@ -807,15 +799,7 @@ gBattleStringJP_PKMNHURTBYSPIKES: @ 0x085AA0C9
 	@ analyzed canonical ROM range 0x085AA0DE-0x085AA0E1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFD, 0x0F, 0x1A, 0x00
-	.globl gText_Rom_5AA0E2
-gText_Rom_5AA0E2: @ 0x085AA0E2
 	.string "{B_DEF_NAME_WITH_PREFIX}の\nしょうたいを みやぶった!{EOS}"
-	.if (. - gText_Rom_5AA0E2) > 0x12
-	.error "gText_Rom_5AA0E2 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AA0E2) < 0x12
-	.space 0x12 - (. - gText_Rom_5AA0E2)
-	.endif
 
 	@ src/battle_message.c:324 battle_message_line_324
 	.globl gBattleStringJP_PKMNPERISHCOUNTFELL
@@ -1056,15 +1040,7 @@ gBattleStringJP_PKMNSWITCHEDITEMS: @ STRINGID STRINGID_PKMNSWITCHEDITEMS semanti
 	.byte 0xFD, 0x10, 0x1A, 0x00, 0xFD, 0x01, 0x2D, 0xFE, 0x13, 0x16, 0x00, 0x02, 0x2A, 0x10, 0xAB, 0xFF
 	.byte 0xFD, 0x0F, 0x1A, 0x00, 0xFD, 0x10, 0x19, 0xFE, 0xFD, 0x19, 0x2D, 0x00, 0x5A, 0x9C, 0xAE, 0x0C
 	.byte 0x10, 0xAB, 0xFF, 0xFD, 0x0F, 0x1A, 0xFE, 0x18, 0x37, 0x02, 0x3B, 0x14
-	.globl gText_Rom_5AA31D
-gText_Rom_5AA31D: @ 0x085AA31D
 	.string "を した!{EOS}"
-	.if (. - gText_Rom_5AA31D) > 0x6
-	.error "gText_Rom_5AA31D may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AA31D) < 0x6
-	.space 0x6 - (. - gText_Rom_5AA31D)
-	.endif
 
 	@ src/battle_message.c:350 battle_message_line_350
 	.globl gBattleStringJP_PKMNWISHCAMETRUE
