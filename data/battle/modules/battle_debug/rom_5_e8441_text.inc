@@ -1,13 +1,6 @@
 	@ src/battle_debug.c:337 battle_debug_line_337 (+5 aliases)
-	.globl gText_Rom_5E8441
-gText_Rom_5E8441: @ 0x085E8441
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "こうげき{EOS}"
-	.if (. - gText_Rom_5E8441) > 0x5
-	.error "gText_Rom_5E8441 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5E8441) < 0x5
-	.space 0x5 - (. - gText_Rom_5E8441)
-	.endif
 	@ analyzed canonical ROM range 0x085E8446-0x085E847B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000

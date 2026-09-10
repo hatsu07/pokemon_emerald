@@ -1,13 +1,6 @@
 	@ src/data/abilities.h:214 abilities_line_214 (+1 aliases)
-	.globl gText_Rom_5DDC4D
-gText_Rom_5DDC4D: @ 0x085DDC4D
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "ほうし{EOS}"
-	.if (. - gText_Rom_5DDC4D) > 0x4
-	.error "gText_Rom_5DDC4D may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5DDC4D) < 0x4
-	.space 0x4 - (. - gText_Rom_5DDC4D)
-	.endif
 	@ analyzed canonical ROM range 0x085DDC51-0x085DDE13
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xFF, 0x3E, 0x14, 0x3A, 0x10, 0x03, 0x0C, 0x02, 0x0E, 0x41, 0x10, 0x00, 0x0C, 0x32, 0x16, 0x39

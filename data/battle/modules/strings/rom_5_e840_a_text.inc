@@ -1,13 +1,6 @@
 	@ src/strings.c:1046 gText_Exit3 (+1 aliases)
-	.globl gText_Rom_5E840A
-gText_Rom_5E840A: @ 0x085E840A
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "おわる{EOS}"
-	.if (. - gText_Rom_5E840A) > 0x4
-	.error "gText_Rom_5E840A may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5E840A) < 0x4
-	.space 0x4 - (. - gText_Rom_5E840A)
-	.endif
 	@ analyzed canonical ROM range 0x085E840E-0x085E8440
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

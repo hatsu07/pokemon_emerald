@@ -1,13 +1,6 @@
 	@ src/data/script_menu.h:13 script_menu_line_13
-	.globl gText_Rom_5E816B
-gText_Rom_5E816B: @ 0x085E816B
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "はいる{EOS}"
-	.if (. - gText_Rom_5E816B) > 0x4
-	.error "gText_Rom_5E816B may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5E816B) < 0x4
-	.space 0x4 - (. - gText_Rom_5E816B)
-	.endif
 	@ analyzed canonical ROM range 0x085E816F-0x085E8241
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
