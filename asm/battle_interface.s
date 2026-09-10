@@ -4908,9 +4908,9 @@ _0807439E:
 	bx r0
 	.align 2, 0
 _080743D0: .4byte 0x02022AE0
-_080743D4: .4byte 0x085ABC43
+_080743D4: .4byte gText_SafariBallLeftPrefix
 _080743D8: .4byte 0x02039D18
-_080743DC: .4byte 0x085ABC4B
+_080743DC: .4byte gText_SafariBallCountSuffix
 _080743E0: .4byte 0x020205AC
 _080743E4: .4byte 0x02024178
 _080743E8: .4byte 0x06010000
