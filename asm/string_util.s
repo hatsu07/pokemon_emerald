@@ -794,7 +794,7 @@ _08008D5E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08008D64: .4byte 0x085C8C25
+_08008D64: .4byte gText_ExpandedPlaceholder_Kun
 	thumb_func_end ExpandPlaceholder_KunChan
 
 	thumb_func_start ExpandPlaceholder_RivalName

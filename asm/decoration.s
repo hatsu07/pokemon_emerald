@@ -1362,7 +1362,7 @@ CopyDecorationMenuItemName: @ 0x08127404
 	bx r0
 	.align 2, 0
 _08127428: .4byte 0x02021C40
-_0812742C: .4byte 0x08580CD1
+_0812742C: .4byte gDecorationNameFields
 	thumb_func_end CopyDecorationMenuItemName
 
 	thumb_func_start DecorationItemsMenu_OnCursorMove
@@ -7606,7 +7606,7 @@ DecorationItemsMenuAction_AttemptToss: @ 0x0812A3E0
 _0812A424: .4byte 0x02021C40
 _0812A428: .4byte 0x02039E3E
 _0812A42C: .4byte 0x02039E18
-_0812A430: .4byte 0x08580CD1
+_0812A430: .4byte gDecorationNameFields
 _0812A434: .4byte 0x02021C7C
 _0812A438: .4byte gText_DecorationWillBeDiscarded
 _0812A43C: .4byte TossDecorationPrompt

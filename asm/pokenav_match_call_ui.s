@@ -89,8 +89,8 @@ LoopedTask_sub_81C8254: @ 0x081C79FC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C7A20: .4byte 0x081C7A24
-_081C7A24: @ jump table
+_081C7A20: .4byte .LLoopedTask_sub_81C8254_JumpTable
+.LLoopedTask_sub_81C8254_JumpTable: @ jump table
 	.4byte .LLoopedTask_sub_81C8254_Case0 @ case 0
 	.4byte .LLoopedTask_sub_81C8254_Case1 @ case 1
 	.4byte .LLoopedTask_sub_81C8254_Case2 @ case 2
@@ -937,8 +937,8 @@ LoopedTask_sub_81C8870: @ 0x081C8018
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C8034: .4byte 0x081C8038
-_081C8038: @ jump table
+_081C8034: .4byte .LLoopedTask_sub_81C8870_JumpTable
+.LLoopedTask_sub_81C8870_JumpTable: @ jump table
 	.4byte .LLoopedTask_sub_81C8870_Case0 @ case 0
 	.4byte .LLoopedTask_sub_81C8870_Case1 @ case 1
 	.4byte .LLoopedTask_sub_81C8870_Case2 @ case 2
@@ -1059,8 +1059,8 @@ _081C811A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C8128: .4byte 0x081C812C
-_081C812C: @ jump table
+_081C8128: .4byte .LLoopedTask_sub_81C8958_JumpTable
+.LLoopedTask_sub_81C8958_JumpTable: @ jump table
 	.4byte .LLoopedTask_sub_81C8958_Case0 @ case 0
 	.4byte .LLoopedTask_sub_81C8958_Case1 @ case 1
 	.4byte .LLoopedTask_sub_81C8958_Case2 @ case 2
@@ -1165,8 +1165,8 @@ _081C81F4:
 	mov pc, r0
 	.align 2, 0
 _081C8200: .4byte 0x00000888
-_081C8204: .4byte 0x081C8208
-_081C8208: @ jump table
+_081C8204: .4byte .LLoopedTask_sub_81C8A28_JumpTable
+.LLoopedTask_sub_81C8A28_JumpTable: @ jump table
 	.4byte .LLoopedTask_sub_81C8A28_Case0 @ case 0
 	.4byte .LLoopedTask_sub_81C8A28_Case1 @ case 1
 	.4byte .LLoopedTask_sub_81C8A28_Case2 @ case 2

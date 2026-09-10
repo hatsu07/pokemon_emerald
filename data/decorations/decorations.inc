@@ -2,6 +2,8 @@
 
 	.globl gDecorations
 gDecorations: @ 0x08580CD0
+    .globl gDecorationNameFields
+    .set gDecorationNameFields, gDecorations + 1
 
 	@ ちいさいつくえ
 	decoration_entry DECOR_NONE, 0x020B0211, 0xFF040812, 0x00FFFFFF, DECORPERM_SOLID_FLOOR, DECORSHAPE_1x1, DECORCAT_DESK, 0, gDecorationDescription_SmallDesk, gDecorationTiles_SmallDesk

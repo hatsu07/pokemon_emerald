@@ -1204,8 +1204,8 @@ mevent_081445C0: @ 0x0801B354
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801B364: .4byte 0x0801B368
-_0801B368: @ jump table
+_0801B364: .4byte .Lmevent_081445C0_JumpTable
+.Lmevent_081445C0_JumpTable: @ jump table
 	.4byte .Lmevent_081445C0_Case0 @ case 0
 	.4byte .Lmevent_081445C0_Case1 @ case 1
 	.4byte .Lmevent_081445C0_Case2 @ case 2

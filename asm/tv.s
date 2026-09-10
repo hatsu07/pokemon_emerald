@@ -15860,7 +15860,7 @@ _080F4C68: .4byte 0x02039CFC
 	b _080F4DF4
 	.align 2, 0
 _080F4C8C: .4byte 0x02021C54
-_080F4C90: .4byte 0x08580CD1
+_080F4C90: .4byte gDecorationNameFields
 _080F4C94: .4byte 0x02039CFC
 _080F4C98:
 	ldr r1, _080F4CA0
@@ -15888,7 +15888,7 @@ _080F4CA0: .4byte 0x02039CFC
 	b _080F4DF4
 	.align 2, 0
 _080F4CC8: .4byte 0x02021C54
-_080F4CCC: .4byte 0x08580CD1
+_080F4CCC: .4byte gDecorationNameFields
 _080F4CD0:
 	cmp r1, #4
 	beq _080F4CF0
@@ -15932,7 +15932,7 @@ _080F4CF8: .4byte 0x02039CFC
 	b _080F4D36
 	.align 2, 0
 _080F4D1C: .4byte 0x02021C54
-_080F4D20: .4byte 0x08580CD1
+_080F4D20: .4byte gDecorationNameFields
 _080F4D24: .4byte 0x02021C68
 .LDoTVShowSecretBaseVisit_Case6:
 	ldr r0, _080F4D44
@@ -15950,7 +15950,7 @@ _080F4D36:
 	b _080F4DF4
 	.align 2, 0
 _080F4D44: .4byte 0x02021C54
-_080F4D48: .4byte 0x08580CD1
+_080F4D48: .4byte gDecorationNameFields
 _080F4D4C: .4byte 0x02039CFC
 .LDoTVShowSecretBaseVisit_Case2_4_7:
 	movs r0, #8

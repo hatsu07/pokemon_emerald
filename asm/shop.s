@@ -694,7 +694,7 @@ _080DF584:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF590: .4byte 0x08580CD1
+_080DF590: .4byte gDecorationNameFields
 	thumb_func_end BuyMenuSetListEntry
 
 	thumb_func_start BuyMenuPrintItemDescriptionAndShowItemIcon
@@ -2222,7 +2222,7 @@ _080E0180:
 	b _080E01D0
 	.align 2, 0
 _080E01B4: .4byte 0x02021C40
-_080E01B8: .4byte 0x08580CD1
+_080E01B8: .4byte gDecorationNameFields
 _080E01BC: .4byte 0x02021C54
 _080E01C0: .4byte 0x02021C7C
 _080E01C4: .4byte gText_Var1IsItThatllBeVar2

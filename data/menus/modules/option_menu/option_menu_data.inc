@@ -23,5 +23,7 @@ gOptionMenuData_085C8C20: @ 0x085C8C20
 gText_ExpandedPlaceholder_Empty: @ 0x085C8C24
 	.byte 0xFF @ EOS-only empty expanded-placeholder text
 	@ Decoded text from ROM range: offset=0x5C8C25, size=0x3
+    .globl gText_ExpandedPlaceholder_Kun
+gText_ExpandedPlaceholder_Kun:
 	.string "くん{EOS}"
 	.globl gEasyChatWordJP_People_Index50_Copy_Rom_5C8C28

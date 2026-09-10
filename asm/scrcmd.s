@@ -4041,7 +4041,7 @@ ScrCmd_bufferspeciesname: @ 0x0809AA1C
 	bx r1
 	.align 2, 0
 _0809AA58: .4byte gScrcmdData_084E8918
-_0809AA5C: .4byte 0x08580CD1
+_0809AA5C: .4byte gDecorationNameFields
 	thumb_func_end ScrCmd_bufferspeciesname
 
 	thumb_func_start ScrCmd_bufferdecorationname

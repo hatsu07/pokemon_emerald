@@ -214,7 +214,7 @@ _08133B48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133B94: .4byte 0x08580CD1
+_08133B94: .4byte gDecorationNameFields
 _08133B98: .4byte gText_Exit
 	thumb_func_end DrawTraderDecorationMenu
 
@@ -482,7 +482,7 @@ _08133DA0: .4byte 0x02039E3E
 _08133DA4: .4byte 0x02039E18
 _08133DA8: .4byte 0x02021C68
 _08133DAC: .4byte 0x02037280
-_08133DB0: .4byte 0x08580CD1
+_08133DB0: .4byte gDecorationNameFields
 _08133DB4: .4byte 0x02021C54
 _08133DB8:
 	ldr r1, _08133DD0
