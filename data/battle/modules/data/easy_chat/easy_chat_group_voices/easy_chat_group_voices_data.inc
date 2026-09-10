@@ -11,7 +11,7 @@ gEasyChatWordJP_Voices_Index06: @ 0x08575C03
 	.endif
 
 	@ Priority C: Easy Chat / Voices word 7.
-.Lbatch81_text_start_gText_Rom_575C07:
+.Lbatch81_text_start_slot_575C07:
 	.globl gEasyChatWord_Voices_Dash
 gEasyChatWord_Voices_Dash: @ 0x08575C07
 	.string "ー{EOS}"

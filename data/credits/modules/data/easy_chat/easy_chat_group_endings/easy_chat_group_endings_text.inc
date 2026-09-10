@@ -412,7 +412,7 @@ gEasyChatWordJP_Endings_Nantene: @ 0x0857646D
 	.endif
 
 	@ Priority C: Easy Chat / Endings words 50-53.
-.Lbatch81_text_start_gText_Rom_576472:
+.Lbatch81_text_start_slot_576472:
 	.globl gEasyChatWord_Endings_Ne
 gEasyChatWord_Endings_Ne: @ 0x08576472
 	.string "ね{EOS}"

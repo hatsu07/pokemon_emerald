@@ -298,7 +298,7 @@ Phase 3 で C・JSON・Porymap 連携を目指します。
 ```
 .incbin baserom.gba, 0x1e27f7, 0x1d35  ← 手前
                    .include "data/text/maps/littleroot_town.inc"    ← テキスト3件
-gText_Rom_1E45F1:  .incbin baserom.gba, 0x1e45f1, 0x8cbc  ← 残り
+legacy_text_slot_1E45F1:  .incbin baserom.gba, 0x1e45f1, 0x8cbc  ← 残り
 ```
 
 ### 調査で判明した技術情報
@@ -380,7 +380,7 @@ preproc のバイト出力と ROM のバイト列を比較して一致を確認�
 # 変更後
     .incbin "baserom.gba", 0x1e27f7, 0x1d35   ← テキスト直前まで
     .include "data/text/maps/littleroot_town.inc"       ← テキスト本体
-gText_Rom_1E45F1:
+legacy_text_slot_1E45F1:
     .incbin "baserom.gba", 0x1e45f1, 0x8cbc   ← テキスト直後から
 ```
 

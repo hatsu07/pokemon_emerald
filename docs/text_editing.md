@@ -9,7 +9,7 @@
 | イベント・フィールド文 | `data/text/generated/event_scripts.inc` | 6,741 |
 | メニュー・戦闘・名称など | `data/rodata.inc` | 6,158（`data/text/rodata/` に分割・構造化済み） |
 
-既存の `data/text/birch_lab.inc` と `data/text/birch_speech.inc` も、前者からそのまま include され、同じ固定長ガードを持ちます。各生成文字列は `gText_Rom_<ROMオフセット>` というラベルです。たとえば `gText_Rom_5CC30F` は ROM オフセット `0x5CC30F` にある文言です。
+既存の `data/text/birch_lab.inc` と `data/text/birch_speech.inc` も、前者からそのまま include され、同じ固定長ガードを持ちます。各生成文字列は `legacy_text_slot_<ROMオフセット>` というラベルです。たとえば `legacy_text_slot_5CC30F` は ROM オフセット `0x5CC30F` にある文言です。
 
 文字列を探すには、直接検索するのが簡単です。
 

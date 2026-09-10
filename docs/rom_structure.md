@@ -54,7 +54,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `MauvilleCity_EventScript_RegisterWallyCall` | `0x1dddf3` | `0x4a04` | `0x81DDDF3` | 不明 | 大ブロック |
 | `0x081E27F7` | `0x1e27f7` | `0x1d35` | `0x81E27F7` | 一部 | **テキスト化済み**（ミシロタウンNPC3件） |
 | テキストインクルード | — | — | — | はい | `data/text/maps/littleroot_town.inc` |
-| `gText_Rom_1E45F1` | `0x1e45f1` | `0x8cbc` | `0x81E45F1` | 不明 | 大ブロック |
+| `legacy_text_slot_1E45F1` | `0x1e45f1` | `0x8cbc` | `0x81E45F1` | 不明 | 大ブロック |
 | `gDataBlock_Rom_1ED2AD` | `0x1ed2ad` | `0x2f0f` | `0x81ED2AD` | 不明 | 中ブロック |
 | `LittlerootTown_BrendansHouse_2F_EventScript_PC` | `0x1f01bc` | `0x32` | `0x81F01BC` | 不明 | 小ブロック |
 | `LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC` | `0x1f01ee` | `0xbb1` | `0x81F01EE` | 不明 | 中ブロック |
@@ -76,10 +76,10 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `SecretBase_EventScript_TurnOnPCFieldEffect` | `0x21d573` | `0x8` | `0x821D573` | 不明 | 小ブロック |
 | `SecretBase_EventScript_ShowDecorationDescription` | `0x21d57b` | `0x94c` | `0x821D57B` | 不明 | 中ブロック |
 | `SSTidal_EventScript_CheckArrivalAnnouncement` | `0x21dec7` | `0x45b7` | `0x821DEC7` | 不明 | 大ブロック（17.8KB） |
-| `gText_Rom_22247E` | `0x22247e` | `0x61b` | `0x822247E` | 不明 | 中ブロック |
+| `legacy_text_slot_22247E` | `0x22247e` | `0x61b` | `0x822247E` | 不明 | 中ブロック |
 | `BattleFrontier_OutsideEast_EventScript_WaterSudowoodo` | `0x222a99` | `0x42ba` | `0x8222A99` | 不明 | 大ブロック（17.1KB） |
-| `gText_Rom_226D53` | `0x226d53` | `0xe` | `0x8226D53` | 不明 | 小ブロック |
-| `gText_Rom_226D61` | `0x226d61` | `0x6950` | `0x8226D61` | 不明 | 大ブロック（26.9KB） |
+| `legacy_text_slot_226D53` | `0x226d53` | `0xe` | `0x8226D53` | 不明 | 小ブロック |
+| `legacy_text_slot_226D61` | `0x226d61` | `0x6950` | `0x8226D61` | 不明 | 大ブロック（26.9KB） |
 | `BattlePyramid_WarpToNextFloor` | `0x22d6b1` | `0x67` | `0x822D6B1` | 不明 | 小ブロック |
 | `BattlePyramid_TrainerBattle` | `0x22d718` | `0x1b` | `0x822D718` | 不明 | 小ブロック |
 | `BattlePyramid_FindItemBall` | `0x22d733` | `0x1e` | `0x822D733` | 不明 | 小ブロック |
@@ -91,7 +91,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `Std_EventScript_StartWiredTrainerBattle` ~ | `0x2423ee` | 多数の小ブロック | — | 不明 | 小ブロック群（会話選択肢等） |
 | `PlayersHouse_1F_EventScript_WatchTV` | `0x24c47b` | `0xa197` | `0x824C47B` | 不明 | 大ブロック（41.4KB） |
 | `EventScript_UseCut` ~ | `0x256612` | 中ブロック群 | — | 不明 | 中ブロック群 |
-| `gText_Rom_25941F` | `0x25941f` | `0x8f74` | `0x825941F` | 不明 | 大ブロック（36.7KB） |
+| `legacy_text_slot_25941F` | `0x25941f` | `0x8f74` | `0x825941F` | 不明 | 大ブロック（36.7KB） |
 | `EventScript_PokeBlockFeeder` | `0x26240a` | `0x8e9` | `0x826240A` | 不明 | 中ブロック |
 | `gBirchDexRatingText_OnANationwideBasis` | `0x26316a` | `0x11d5` | `0x826316A` | 不明 | 中ブロック |
 | `LilycoveCity_PokemonCenter_1F_EventScript_FavorLadyWarpOut` | `0x264358` | `0x12957` | `0x8264358` | 不明 | 大ブロック（76.3KB） |
@@ -115,7 +115,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | ROMオフセット範囲 | `0x1e452c` ~ `0x1e45f1` |
 | 分割後の前半 | `0x081E27F7`: `0x1e27f7` 〜 `0x1e452c`（`0x1d35`バイト） |
 | テキスト | `data/text/maps/littleroot_town.inc`（3件、`0x34+0x5c+0x35`バイト） |
-| 分割後の後半 | `gText_Rom_1E45F1`: `0x1e45f1` 〜 `0x1ed2ad`（`0x8cbc`バイト） |
+| 分割後の後半 | `legacy_text_slot_1E45F1`: `0x1e45f1` 〜 `0x1ed2ad`（`0x8cbc`バイト） |
 
 ### 2. オダマキ研究所（25件）
 

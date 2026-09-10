@@ -81,7 +81,7 @@ gText_LilycoveLady_Round: @ 0x085D3C89
 
 	.globl gText_FavorLady_Crackly
 gText_FavorLady_Crackly:
-.Lbatch81_text_start_gText_Rom_5D3C8E: @ 0x085D3C8E
+.Lbatch81_text_start_slot_5D3C8E: @ 0x085D3C8E
 	.string "バキバキ{EOS}"
 	.globl gText_FavorLady_Shiny
 gText_FavorLady_Shiny: @ 0x085D3C93

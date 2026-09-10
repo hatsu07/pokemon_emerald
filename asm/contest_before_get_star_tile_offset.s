@@ -6822,7 +6822,7 @@ Contest_CopyStringWithColor: @ 0x080DA664
 	bx r1
 	.align 2, 0
 _080DA684: .4byte 0x02022AE0
-_080DA688: .4byte 0x085CC497
+_080DA688: .4byte gText_HighlightTransparentColorTemplate
 	thumb_func_end Contest_CopyStringWithColor
 
 	thumb_func_start PrintContestantMonName

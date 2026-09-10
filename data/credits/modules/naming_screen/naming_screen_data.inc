@@ -1,25 +1,25 @@
 	@ src/naming_screen.c:2607 naming_screen_line_2607
 	.globl sText_NamingScreenYourName
 sText_NamingScreenYourName:
-.Lbatch81_text_start_gText_Rom_565868: @ 0x08565868
+.Lbatch81_text_start_slot_565868: @ 0x08565868
 	.string "あなた の なまえは?{EOS}"
-	.if (. - .Lbatch81_text_start_gText_Rom_565868) > 0xc
-	.error ".Lbatch81_text_start_gText_Rom_565868 may not grow beyond its original slot"
+	.if (. - .Lbatch81_text_start_slot_565868) > 0xc
+	.error ".Lbatch81_text_start_slot_565868 may not grow beyond its original slot"
 	.endif
-	.if (. - .Lbatch81_text_start_gText_Rom_565868) < 0xc
-	.space 0xc - (. - .Lbatch81_text_start_gText_Rom_565868)
+	.if (. - .Lbatch81_text_start_slot_565868) < 0xc
+	.space 0xc - (. - .Lbatch81_text_start_slot_565868)
 	.endif
 
 	@ src/naming_screen.c:2618 naming_screen_line_2618
 	.globl sText_NamingScreenBoxName
 sText_NamingScreenBoxName:
-.Lbatch81_text_start_gText_Rom_565874: @ 0x08565874
+.Lbatch81_text_start_slot_565874: @ 0x08565874
 	.string "ボックス の なまえは?{EOS}"
-	.if (. - .Lbatch81_text_start_gText_Rom_565874) > 0xd
-	.error ".Lbatch81_text_start_gText_Rom_565874 may not grow beyond its original slot"
+	.if (. - .Lbatch81_text_start_slot_565874) > 0xd
+	.error ".Lbatch81_text_start_slot_565874 may not grow beyond its original slot"
 	.endif
-	.if (. - .Lbatch81_text_start_gText_Rom_565874) < 0xd
-	.space 0xd - (. - .Lbatch81_text_start_gText_Rom_565874)
+	.if (. - .Lbatch81_text_start_slot_565874) < 0xd
+	.space 0xd - (. - .Lbatch81_text_start_slot_565874)
 	.endif
 	@ Decoded text from ROM range: offset=0x565881, size=0xE
 	.globl sText_NamingScreenPokemonNickname
@@ -29,13 +29,13 @@ sText_NamingScreenPokemonNickname: @ 0x08565881
 	@ src/naming_screen.c:2640 naming_screen_line_2640
 	.globl sText_NamingScreenTellHimTheWords
 sText_NamingScreenTellHimTheWords:
-.Lbatch81_text_start_gText_Rom_56588F: @ 0x0856588F
+.Lbatch81_text_start_slot_56588F: @ 0x0856588F
 	.string "おじさんに ことばを おしえよう{EOS}"
-	.if (. - .Lbatch81_text_start_gText_Rom_56588F) > 0x11
-	.error ".Lbatch81_text_start_gText_Rom_56588F may not grow beyond its original slot"
+	.if (. - .Lbatch81_text_start_slot_56588F) > 0x11
+	.error ".Lbatch81_text_start_slot_56588F may not grow beyond its original slot"
 	.endif
-	.if (. - .Lbatch81_text_start_gText_Rom_56588F) < 0x11
-	.space 0x11 - (. - .Lbatch81_text_start_gText_Rom_56588F)
+	.if (. - .Lbatch81_text_start_slot_56588F) < 0x11
+	.space 0x11 - (. - .Lbatch81_text_start_slot_56588F)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085658A0: naming_screen.s: PrintControls
 	@ Naming-screen controls/banner text with embedded control codes.
@@ -49,13 +49,13 @@ sText_NamingScreenControls: @ 0x085658A0
 	@ src/naming_screen.c:225 sText_AlphabetUpperLower
 	.globl sText_AlphabetUpperLower
 sText_AlphabetUpperLower:
-.Lbatch81_text_start_gText_Rom_5658C1: @ 0x085658C1
+.Lbatch81_text_start_slot_5658C1: @ 0x085658C1
 	.string "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz！{EOS}"
-	.if (. - .Lbatch81_text_start_gText_Rom_5658C1) > 0x36
-	.error ".Lbatch81_text_start_gText_Rom_5658C1 may not grow beyond its original slot"
+	.if (. - .Lbatch81_text_start_slot_5658C1) > 0x36
+	.error ".Lbatch81_text_start_slot_5658C1 may not grow beyond its original slot"
 	.endif
-	.if (. - .Lbatch81_text_start_gText_Rom_5658C1) < 0x36
-	.space 0x36 - (. - .Lbatch81_text_start_gText_Rom_5658C1)
+	.if (. - .Lbatch81_text_start_slot_5658C1) < 0x36
+	.space 0x36 - (. - .Lbatch81_text_start_slot_5658C1)
 	.endif
 	@ JP naming-screen keyboard display text: 3 pages x 4 fixed 0x14-byte row slots.
 	.globl sNamingScreenKeyboardText_Page0Row0

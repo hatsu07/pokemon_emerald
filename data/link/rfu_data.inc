@@ -415,5 +415,3 @@ sASCII_ChildParentSearch: @ char[3][8]
 	.ascii "SEARCH"
 	.space 2, 0
 	.byte 0xFF, 0, 0, 0 @ sentinel and alignment
-
-	.globl gText_Rom_2C0644

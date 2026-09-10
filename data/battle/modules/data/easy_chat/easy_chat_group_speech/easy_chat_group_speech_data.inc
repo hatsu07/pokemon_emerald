@@ -81,7 +81,7 @@ gEasyChatWordJP_Speech_Index09: @ 0x08576002
 	.endif
 
 	@ Priority C: Easy Chat / Speech words 10-14.
-.Lbatch81_text_start_gText_Rom_576006:
+.Lbatch81_text_start_slot_576006:
 	.globl gEasyChatWord_Speech_Kedo
 gEasyChatWord_Speech_Kedo: @ 0x08576006
 	.string "けど{EOS}"

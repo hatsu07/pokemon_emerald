@@ -8,11 +8,11 @@ gAbilityNames: @ 0x082EBDC4
 
 	@ src/battle_records.c:89 sText_DashesNoPlayer (+3 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-.Lbatch81_text_start_gText_Rom_2EBDC4: @ 0x082EBDC4
+.Lbatch81_text_start_slot_2EBDC4: @ 0x082EBDC4
 	.string "-------"
 	.byte EOS
-	.if (. - .Lbatch81_text_start_gText_Rom_2EBDC4) != 0x8
-	.error ".Lbatch81_text_start_gText_Rom_2EBDC4 must retain its original byte length"
+	.if (. - .Lbatch81_text_start_slot_2EBDC4) != 0x8
+	.error ".Lbatch81_text_start_slot_2EBDC4 must retain its original byte length"
 	.endif
 
 @ src/data/abilities.h:14 abilities_line_14 (+1 aliases)
