@@ -3929,16 +3929,23 @@ sJPText_PressBButtonToQuit: @ 0x08300AEE
 	.space 0xd - (. - sJPText_PressBButtonToQuit)
 	.endif
 	.space 0x1, 0x00
-	@ pret/pokeemerald-jp direct xref for 0x08300AFC: trade.s: CB2_CreateTradeMenu, CB2_ReturnToTradeMenu, CB_ProcessMenuInput, RedrawChooseAPokemonWindow, RedrawPartyWindow
-	.globl gTradeData_08300AFC
-gTradeData_08300AFC: @ 0x08300AFC
-	@ confirmed contiguous ROM pointer table: 6 entries from this address
-sPointerTable_08300AFC:
-	@ analyzed canonical ROM range 0x08300AFC-0x08300B27
-	@ structured u16 table (semantic role inferred only to scalar width)
-	.2byte 0x0ABD, 0x0830, 0x0AC1, 0x0830, 0x0AD1, 0x0830, 0x0AD8, 0x0830
-	.2byte 0x0AE0, 0x0830, 0x0AEE, 0x0830, 0x635D, 0x60AE, 0x2D5D, 0x2920
-	.2byte 0x0AFF, 0x0603, 0x162E, 0x0D41, 0x00FF, 0x0000
+	@ src/data/trade.h: sActionTexts; exact 5-entry action text pointer table
+	.globl sActionTexts
+sActionTexts: @ 0x08300AFC
+	.4byte sText_Cancel
+	.4byte gText_ChoosePokemon
+	.4byte sText_Summary
+	.4byte sText_Trade
+	.4byte sText_CancelTrade
+
+	@ Non-sActionTexts data begins immediately after the five-entry table.
+	@ Exact bytes preserved from ROM range 0x08300B10-0x08300B27.
+	.globl gTradeData_08300B10
+gTradeData_08300B10: @ 0x08300B10
+	.4byte sJPText_PressBButtonToQuit
+	.byte 0x5D, 0x63, 0xAE, 0x60, 0x5D, 0x2D, 0x20, 0x29, 0xFF
+	.byte 0x0A, 0x03, 0x06, 0x2E, 0x16, 0x41, 0x0D, 0xFF
+	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08300B28: trade.s: CB_ProcessMenuInput
 	.globl gTradeData_08300B28
 gTradeData_08300B28: @ 0x08300B28
@@ -3946,9 +3953,9 @@ gTradeData_08300B28: @ 0x08300B28
 sPointerTable_08300B28:
 	@ analyzed canonical ROM range 0x08300B28-0x08300B37
 	@ pointer/nullable table
-	.4byte gTradeData_08300AFC + 0x18 @ +0x0
+	.4byte gTradeData_08300B10 + 0x4 @ +0x0
 	.4byte Task_DrawSelectionSummary @ +0x4
-	.4byte gTradeData_08300AFC + 0x21 @ +0x8
+	.4byte gTradeData_08300B10 + 0xD @ +0x8
 	.4byte Task_DrawSelectionTrade @ +0xC
 	.globl sTradeText_CommunicationStandby
 sTradeText_CommunicationStandby: @ 0x08300B38

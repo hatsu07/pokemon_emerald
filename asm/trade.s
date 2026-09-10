@@ -870,7 +870,7 @@ _080772A8: .4byte 0x03005AF0
 _080772AC: .4byte 0x02031E2C
 _080772B0: .4byte 0x0201C000
 _080772B4: .4byte 0x020226A8
-_080772B8: .4byte gTradeData_08300AFC
+_080772B8: .4byte sActionTexts
 _080772BC: .4byte 0x03002360
 _080772C0: .4byte 0x02031F3C
 .LCB2_CreateTradeMenu_Case11:
@@ -1513,7 +1513,7 @@ _08077840: .4byte 0x03005AF0
 _08077844: .4byte 0x02031E2C
 _08077848: .4byte 0x0201C000
 _0807784C: .4byte 0x020226A8
-_08077850: .4byte gTradeData_08300AFC
+_08077850: .4byte sActionTexts
 _08077854: .4byte 0x03002360
 _08077858: .4byte 0x02031F3C
 .LCB2_ReturnToTradeMenu_Case11:
@@ -3563,7 +3563,7 @@ _080788EA:
 	bx r0
 	.align 2, 0
 _080788F4: .4byte sTradeYesNoWindowTemplate
-_080788F8: .4byte gTradeData_08300AFC
+_080788F8: .4byte sActionTexts
 _080788FC: .4byte 0x06010000
 	thumb_func_end CB_ProcessMenuInput
 
@@ -3605,7 +3605,7 @@ RedrawChooseAPokemonWindow: @ 0x08078900
 	.align 2, 0
 _08078948: .4byte 0x02031F3C
 _0807894C: .4byte 0x020205AC
-_08078950: .4byte gTradeData_08300AFC
+_08078950: .4byte sActionTexts
 _08078954: .4byte 0x06010000
 	thumb_func_end RedrawChooseAPokemonWindow
 
@@ -5751,7 +5751,7 @@ RedrawPartyWindow: @ 0x080799C0
 	bx r0
 	.align 2, 0
 _08079A28: .4byte 0x082FEDCA
-_08079A2C: .4byte gTradeData_08300AFC
+_08079A2C: .4byte sActionTexts
 _08079A30: .4byte 0x02031F3C
 _08079A34: .4byte 0x06010000
 	thumb_func_end RedrawPartyWindow
