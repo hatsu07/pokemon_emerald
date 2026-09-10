@@ -848,7 +848,7 @@ ExpandPlaceholder_Archie: @ 0x08008DA4
 	ldr r0, _08008DA8
 	bx lr
 	.align 2, 0
-_08008DA8: .4byte 0x085C8C44
+_08008DA8: .4byte gText_ExpandedPlaceholder_Archie
 	thumb_func_end ExpandPlaceholder_Archie
 
 	thumb_func_start ExpandPlaceholder_Maxie
@@ -856,7 +856,7 @@ ExpandPlaceholder_Maxie: @ 0x08008DAC
 	ldr r0, _08008DB0
 	bx lr
 	.align 2, 0
-_08008DB0: .4byte 0x085C8C49
+_08008DB0: .4byte gText_ExpandedPlaceholder_Maxie
 	thumb_func_end ExpandPlaceholder_Maxie
 
 	thumb_func_start ExpandPlaceholder_Kyogre
@@ -864,7 +864,7 @@ ExpandPlaceholder_Kyogre: @ 0x08008DB4
 	ldr r0, _08008DB8
 	bx lr
 	.align 2, 0
-_08008DB8: .4byte 0x085C8C4E
+_08008DB8: .4byte gText_ExpandedPlaceholder_Kyogre
 	thumb_func_end ExpandPlaceholder_Kyogre
 
 	thumb_func_start ExpandPlaceholder_Groudon
@@ -872,7 +872,7 @@ ExpandPlaceholder_Groudon: @ 0x08008DBC
 	ldr r0, _08008DC0
 	bx lr
 	.align 2, 0
-_08008DC0: .4byte 0x085C8C54
+_08008DC0: .4byte gText_ExpandedPlaceholder_Groudon
 	thumb_func_end ExpandPlaceholder_Groudon
 
 	thumb_func_start GetExpandedPlaceholder

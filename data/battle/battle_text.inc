@@ -4,23 +4,23 @@
 	.string "マグマ{EOS}"
 
 	@ src/data/trainers.h:1453 trainers_line_1453 (+2 aliases)
-	.globl gText_Rom_5C8C44
-gText_Rom_5C8C44: @ 0x085C8C44
+	.globl gText_ExpandedPlaceholder_Archie
+gText_ExpandedPlaceholder_Archie: @ 0x085C8C44
 	.string "アオギリ{EOS}"
-	.if (. - gText_Rom_5C8C44) > 0x5
-	.error "gText_Rom_5C8C44 may not grow beyond its original slot"
+	.if (. - gText_ExpandedPlaceholder_Archie) > 0x5
+	.error "gText_ExpandedPlaceholder_Archie may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C8C44) < 0x5
-	.space 0x5 - (. - gText_Rom_5C8C44)
+	.if (. - gText_ExpandedPlaceholder_Archie) < 0x5
+	.space 0x5 - (. - gText_ExpandedPlaceholder_Archie)
 	.endif
 
 	@ src/data/trainers.h:30102 trainers_line_30102 (+4 aliases)
-	.globl gText_Rom_5C8C49
-gText_Rom_5C8C49: @ 0x085C8C49
+	.globl gText_ExpandedPlaceholder_Maxie
+gText_ExpandedPlaceholder_Maxie: @ 0x085C8C49
 	.string "マツブサ{EOS}"
-	.if (. - gText_Rom_5C8C49) > 0x5
-	.error "gText_Rom_5C8C49 may not grow beyond its original slot"
+	.if (. - gText_ExpandedPlaceholder_Maxie) > 0x5
+	.error "gText_ExpandedPlaceholder_Maxie may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C8C49) < 0x5
-	.space 0x5 - (. - gText_Rom_5C8C49)
+	.if (. - gText_ExpandedPlaceholder_Maxie) < 0x5
+	.space 0x5 - (. - gText_ExpandedPlaceholder_Maxie)
 	.endif
