@@ -1,13 +1,6 @@
 	@ src/data/trainers.h:16146 trainers_line_16146
-	.globl gText_Rom_561CB7
-gText_Rom_561CB7: @ 0x08561CB7
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "タロウ{EOS}"
-	.if (. - gText_Rom_561CB7) > 0x4
-	.error "gText_Rom_561CB7 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_561CB7) < 0x4
-	.space 0x4 - (. - gText_Rom_561CB7)
-	.endif
 	@ analyzed canonical ROM range 0x08561CBB-0x085620AB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x0B, 0x00, 0x00, 0xFF, 0x0F, 0x00, 0x81, 0x72, 0x00, 0x67, 0x00, 0x9A, 0x00, 0x1C

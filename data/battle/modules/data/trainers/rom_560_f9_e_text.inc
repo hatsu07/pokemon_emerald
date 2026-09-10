@@ -1,13 +1,6 @@
 	@ src/data/trainers.h:33929 trainers_line_33929
-	.globl gText_Rom_560F9E
-gText_Rom_560F9E: @ 0x08560F9E
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 	.string "ヨシノリ{EOS}"
-	.if (. - gText_Rom_560F9E) > 0x5
-	.error "gText_Rom_560F9E may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_560F9E) < 0x5
-	.space 0x5 - (. - gText_Rom_560F9E)
-	.endif
 	@ analyzed canonical ROM range 0x08560FA3-0x08561027
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x79, 0x01, 0x03

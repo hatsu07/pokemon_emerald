@@ -1,13 +1,6 @@
 	@ src/data/script_menu.h:770 script_menu_line_770
-.globl gText_Rom_5A9783
-gText_Rom_5A9783: @ 0x085A9783
+	@ Unreferenced standalone raw symbol removed; byte stream preserved.
 .string "かった！{EOS}"
-.if (. - gText_Rom_5A9783) > 0x5
-.error "gText_Rom_5A9783 may not grow beyond its original slot"
-.endif
-.if (. - gText_Rom_5A9783) < 0x5
-.space 0x5 - (. - gText_Rom_5A9783)
-.endif
 
 @ Proven resegmentation of three contiguous battle strings 0x085A9788-0x085A97B1
 .globl gBattleStringJP_ITDOESNTAFFECT
