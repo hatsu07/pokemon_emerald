@@ -1742,7 +1742,7 @@ _080D7D64: .4byte 0x02022AD2
 _080D7D68: .4byte 0x02039BC5
 _080D7D6C: .4byte 0x02039BD4
 _080D7D70: .4byte 0x02039ABE
-_080D7D74: .4byte 0x085CC48C
+_080D7D74: .4byte gText_ColorLightShadowDarkGray
 _080D7D78:
 	lsls r4, r5, #3
 	cmp r5, #0

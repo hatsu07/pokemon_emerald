@@ -1,13 +1,13 @@
 
 	@ src/contest.c:2071 contest_line_2071
-	.globl gText_Rom_5CC48C
-gText_Rom_5CC48C: @ 0x085CC48C
+	.globl gText_ColorLightShadowDarkGray
+gText_ColorLightShadowDarkGray: @ 0x085CC48C
 	.string "{COLOR LIGHT_GRAY}{SHADOW DARK_GRAY}{EOS}"
-	.if (. - gText_Rom_5CC48C) > 0x7
-	.error "gText_Rom_5CC48C may not grow beyond its original slot"
+	.if (. - gText_ColorLightShadowDarkGray) > 0x7
+	.error "gText_ColorLightShadowDarkGray may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC48C) < 0x7
-	.space 0x7 - (. - gText_Rom_5CC48C)
+	.if (. - gText_ColorLightShadowDarkGray) < 0x7
+	.space 0x7 - (. - gText_ColorLightShadowDarkGray)
 	.endif
 
 	@ src/contest.c:2078 contest_line_2078 (+1 aliases)
