@@ -2392,7 +2392,7 @@ _08030750: .4byte 0x02037C74
 _08030754: .4byte 0x03005B60
 _08030758: .4byte 0x0803076D
 _0803075C: .4byte 0x02021C7C
-_08030760: .4byte 0x085C8F88
+_08030760: .4byte gText_ThisIsAPokemon
 _08030764: .4byte 0x08032099
 _08030768: .4byte 0x03000DD0
 	thumb_func_end Task_NewGameBirchSpeech_ThisIsAPokemon
