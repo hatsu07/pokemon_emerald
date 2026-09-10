@@ -9,13 +9,13 @@ gText_SlotMachineReelTimeHelp: @ 0x08588651
 	.byte 0x00, 0x12, 0x43, 0x08, 0x40, 0xAB, 0xFE, 0x97, 0xA0, 0x89, 0x9A, 0xAE, 0x65, 0x5D, 0x37, 0x44
 	.byte 0x29, 0x14, 0x00
 	@ src/data/easy_chat/easy_chat_group_time.h:124 easy_chat_group_time_line_124
-	.globl gText_Rom_5886A4
-gText_Rom_5886A4: @ 0x085886A4
+	.globl gEasyChatWordJP_Time_Shuuryou_Copy_Rom_5886A4
+gEasyChatWordJP_Time_Shuuryou_Copy_Rom_5886A4: @ 0x085886A4
 	.string "しゅうりょう{EOS}"
-	.if (. - gText_Rom_5886A4) > 0x7
-	.error "gText_Rom_5886A4 may not grow beyond its original slot"
+	.if (. - gEasyChatWordJP_Time_Shuuryou_Copy_Rom_5886A4) > 0x7
+	.error "gEasyChatWordJP_Time_Shuuryou_Copy_Rom_5886A4 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5886A4) < 0x7
-	.space 0x7 - (. - gText_Rom_5886A4)
+	.if (. - gEasyChatWordJP_Time_Shuuryou_Copy_Rom_5886A4) < 0x7
+	.space 0x7 - (. - gEasyChatWordJP_Time_Shuuryou_Copy_Rom_5886A4)
 	.endif
 	.space 0x1, 0x00

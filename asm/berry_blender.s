@@ -8021,7 +8021,7 @@ _08083168: .4byte gBerryBlenderData_0830FC29
 _0808316C: .4byte 0x0830F82D
 _08083170: .4byte 0x0830F83B
 _08083174: .4byte 0x0830F843
-_08083178: .4byte 0x0830F830
+_08083178: .4byte gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830
 _0808317C: .4byte 0x0830F834
 _08083180: .4byte 0x0830F837
 .LBlender_PrintBlendingResults_Case4:
