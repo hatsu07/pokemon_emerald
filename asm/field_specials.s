@@ -8535,7 +8535,7 @@ _0813BE8C: @ jump table
 	b _0813BF2A
 	.align 2, 0
 _0813BEB0: .4byte 0x02021C40
-_0813BEB4: .4byte 0x085CA9E8
+_0813BEB4: .4byte gText_Steven
 .LBufferFanClubTrainerName__Case2:
 	ldr r0, _0813BEC4
 	ldr r1, _0813BEC8
@@ -8543,7 +8543,7 @@ _0813BEB4: .4byte 0x085CA9E8
 	b _0813BF2A
 	.align 2, 0
 _0813BEC4: .4byte 0x02021C40
-_0813BEC8: .4byte 0x085CA9EC
+_0813BEC8: .4byte gText_Brawly
 .LBufferFanClubTrainerName__Case3:
 	ldr r0, _0813BED8
 	ldr r1, _0813BEDC
@@ -8551,7 +8551,7 @@ _0813BEC8: .4byte 0x085CA9EC
 	b _0813BF2A
 	.align 2, 0
 _0813BED8: .4byte 0x02021C40
-_0813BEDC: .4byte 0x085CA9F0
+_0813BEDC: .4byte gText_Winona
 .LBufferFanClubTrainerName__Case4:
 	ldr r0, _0813BEEC
 	ldr r1, _0813BEF0
@@ -8559,7 +8559,7 @@ _0813BEDC: .4byte 0x085CA9F0
 	b _0813BF2A
 	.align 2, 0
 _0813BEEC: .4byte 0x02021C40
-_0813BEF0: .4byte 0x085CA9F3
+_0813BEF0: .4byte gText_Phoebe
 .LBufferFanClubTrainerName__Case5:
 	ldr r0, _0813BF00
 	ldr r1, _0813BF04
@@ -8567,7 +8567,7 @@ _0813BEF0: .4byte 0x085CA9F3
 	b _0813BF2A
 	.align 2, 0
 _0813BF00: .4byte 0x02021C40
-_0813BF04: .4byte 0x085CA9F7
+_0813BF04: .4byte gText_Glacia
 .LBufferFanClubTrainerName__Case0:
 	ldr r0, _0813BF14
 	ldr r1, _0813BF18
@@ -8575,7 +8575,7 @@ _0813BF04: .4byte 0x085CA9F7
 	b _0813BF2A
 	.align 2, 0
 _0813BF14: .4byte 0x02021C40
-_0813BF18: .4byte 0x085CA9E4
+_0813BF18: .4byte gText_Wallace
 _0813BF1C:
 	ldr r4, _0813BF30
 	adds r0, r4, #0

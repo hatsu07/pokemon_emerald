@@ -175,69 +175,69 @@ gTrainerNameJP_Yoshio: @ 0x085CA894
 .elseif .L__inc_fragment_select_6974679d7573 == 5
 
 	@ src/data/trainers.h:16880 trainers_line_16880 (+2 aliases)
-	.globl gText_Rom_5CA9E4
-gText_Rom_5CA9E4: @ 0x085CA9E4
+	.globl gText_Wallace
+gText_Wallace: @ 0x085CA9E4
 	.string "ミクリ{EOS}"
-	.if (. - gText_Rom_5CA9E4) > 0x4
-	.error "gText_Rom_5CA9E4 may not grow beyond its original slot"
+	.if (. - gText_Wallace) > 0x4
+	.error "gText_Wallace may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA9E4) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA9E4)
+	.if (. - gText_Wallace) < 0x4
+	.space 0x4 - (. - gText_Wallace)
 	.endif
 
 	@ src/data/trainers.h:43075 trainers_line_43075 (+4 aliases)
-	.globl gText_Rom_5CA9E8
-gText_Rom_5CA9E8: @ 0x085CA9E8
+	.globl gText_Steven
+gText_Steven: @ 0x085CA9E8
 	.string "ダイゴ{EOS}"
-	.if (. - gText_Rom_5CA9E8) > 0x4
-	.error "gText_Rom_5CA9E8 may not grow beyond its original slot"
+	.if (. - gText_Steven) > 0x4
+	.error "gText_Steven may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA9E8) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA9E8)
+	.if (. - gText_Steven) < 0x4
+	.space 0x4 - (. - gText_Steven)
 	.endif
 
 	@ src/data/trainers.h:13049 trainers_line_13049 (+6 aliases)
-	.globl gText_Rom_5CA9EC
-gText_Rom_5CA9EC: @ 0x085CA9EC
+	.globl gText_Brawly
+gText_Brawly: @ 0x085CA9EC
 	.string "トウキ{EOS}"
-	.if (. - gText_Rom_5CA9EC) > 0x4
-	.error "gText_Rom_5CA9EC may not grow beyond its original slot"
+	.if (. - gText_Brawly) > 0x4
+	.error "gText_Brawly may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA9EC) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA9EC)
+	.if (. - gText_Brawly) < 0x4
+	.space 0x4 - (. - gText_Brawly)
 	.endif
 .elseif .L__inc_fragment_select_6974679d7573 == 6
 
 	@ asm/field_specials.s:8549 BufferFanClubTrainerName_
-	.globl gText_Rom_5CA9F0
-gText_Rom_5CA9F0: @ 0x085CA9F0
+	.globl gText_Winona
+gText_Winona: @ 0x085CA9F0
 	.string "ナギ{EOS}"
-	.if (. - gText_Rom_5CA9F0) > 0x3
-	.error "gText_Rom_5CA9F0 may not grow beyond its original slot"
+	.if (. - gText_Winona) > 0x3
+	.error "gText_Winona may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA9F0) < 0x3
-	.space 0x3 - (. - gText_Rom_5CA9F0)
+	.if (. - gText_Winona) < 0x3
+	.space 0x3 - (. - gText_Winona)
 	.endif
 
 	@ src/data/trainers.h:12589 trainers_line_12589 (+1 aliases)
-	.globl gText_Rom_5CA9F3
-gText_Rom_5CA9F3: @ 0x085CA9F3
+	.globl gText_Phoebe
+gText_Phoebe: @ 0x085CA9F3
 	.string "フヨウ{EOS}"
-	.if (. - gText_Rom_5CA9F3) > 0x4
-	.error "gText_Rom_5CA9F3 may not grow beyond its original slot"
+	.if (. - gText_Phoebe) > 0x4
+	.error "gText_Phoebe may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA9F3) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA9F3)
+	.if (. - gText_Phoebe) < 0x4
+	.space 0x4 - (. - gText_Phoebe)
 	.endif
 
 	@ src/data/trainers.h:12714 trainers_line_12714 (+1 aliases)
-	.globl gText_Rom_5CA9F7
-gText_Rom_5CA9F7: @ 0x085CA9F7
+	.globl gText_Glacia
+gText_Glacia: @ 0x085CA9F7
 	.string "プリム{EOS}"
-	.if (. - gText_Rom_5CA9F7) > 0x4
-	.error "gText_Rom_5CA9F7 may not grow beyond its original slot"
+	.if (. - gText_Glacia) > 0x4
+	.error "gText_Glacia may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA9F7) < 0x4
-	.space 0x4 - (. - gText_Rom_5CA9F7)
+	.if (. - gText_Glacia) < 0x4
+	.space 0x4 - (. - gText_Glacia)
 	.endif
 .endif
