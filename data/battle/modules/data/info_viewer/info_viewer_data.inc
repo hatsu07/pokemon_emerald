@@ -135,12 +135,4 @@ gPokenavMainMenuHelpText_5CB79C: @ 0x085CB79C
 	@ analyzed canonical ROM range 0x085CB79C-0x085CB79D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xF8, 0x01
-	.globl gText_Rom_5CB79E
-gText_Rom_5CB79E: @ 0x085CB79E
 	.string "もどる{EOS}"
-	.if (. - gText_Rom_5CB79E) > 0x4
-	.error "gText_Rom_5CB79E may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CB79E) < 0x4
-	.space 0x4 - (. - gText_Rom_5CB79E)
-	.endif

@@ -1723,15 +1723,7 @@ gBattleMessageData_085ABE13: @ 0x085ABE13
 	@ ANALYSIS: U8_DATA size=0x13 bytes=19
 	.byte 0xFD, 0x32, 0x19, 0x00, 0xFD, 0x33, 0x1A, 0xFE, 0xFD, 0x07, 0x2D, 0x00, 0x08, 0x28, 0x41, 0x0C
 	.byte 0x10, 0xAB, 0xFA
-	.globl gText_Rom_5ABE26
-gText_Rom_5ABE26: @ 0x085ABE26
 	.string "ゆけっ！ {B_PLAYER_MON1_NAME}！{EOS}"
-	.if (. - gText_Rom_5ABE26) > 0x9
-	.error "gText_Rom_5ABE26 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5ABE26) < 0x9
-	.space 0x9 - (. - gText_Rom_5ABE26)
-	.endif
 @ STRINGID STRINGID_TWOENEMIESDEFEATED; canonical table index 351
 @ Also referenced directly by battle_message.s: BufferStringBattle.
 .globl gBattleStringJP_TWOENEMIESDEFEATED
@@ -1948,15 +1940,7 @@ gBattleMessageData_085AC0B1: @ 0x085AC0B1
 	.2byte 0x1CFD, 0x0019, 0x1DFD, 0x14FE, 0x0019, 0x360C, 0x4803, 0x0016
 .elseif .L__inc_fragment_select_c3d2d9fd16ac == 13
 	@ src/data/script_menu.h:771 script_menu_line_771
-	.globl gText_Rom_5AC0C1
-gText_Rom_5AC0C1: @ 0x085AC0C1
 	.string "まけた！{EOS}"
-	.if (. - gText_Rom_5AC0C1) > 0x5
-	.error "gText_Rom_5AC0C1 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5AC0C1) < 0x5
-	.space 0x5 - (. - gText_Rom_5AC0C1)
-	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085AC0C6: battle_message.s: BufferStringBattle
 	.globl gBattleMessageData_085AC0C6
 gBattleMessageData_085AC0C6: @ 0x085AC0C6

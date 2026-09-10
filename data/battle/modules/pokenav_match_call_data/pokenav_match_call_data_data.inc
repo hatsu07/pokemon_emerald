@@ -44,15 +44,7 @@ gText_MatchCallSteven_Pokemon: @ 0x085CC7AE
 	.byte 0x22, 0x3E, 0x27, 0x0C, 0x02, 0x00
 
 	@ src/pokenav_match_call_data.c:666 pokenav_match_call_data_line_666
-	.globl gText_Rom_5CC7C3
-gText_Rom_5CC7C3: @ 0x085CC7C3
 	.string "いしの ためなら{EOS}"
-	.if (. - gText_Rom_5CC7C3) > 0x9
-	.error "gText_Rom_5CC7C3 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CC7C3) < 0x9
-	.space 0x9 - (. - gText_Rom_5CC7C3)
-	.endif
 
 	@ src/pokenav_match_call_data.c:667 pokenav_match_call_data_line_667
 	@ Preserve exact byte length: semantic suffix text pointer.

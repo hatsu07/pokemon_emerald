@@ -38,15 +38,7 @@ gMoveRelearnerData_085ADA42: @ 0x085ADA42
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0xFC, 0x08, 0x20
-	.globl gText_Rom_5ADA45
-gText_Rom_5ADA45: @ 0x085ADA45
 	.string "1 {PAUSE 15}2の {PAUSE 15}…{PAUSE 15}…{PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}ポカン!\p{EOS}"
-	.if (. - gText_Rom_5ADA45) > 0x22
-	.error "gText_Rom_5ADA45 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5ADA45) < 0x22
-	.space 0x22 - (. - gText_Rom_5ADA45)
-	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ADA67: move_relearner.s: DoMoveRelearnerMain
 	.globl gMoveRelearnerData_085ADA67
 gMoveRelearnerData_085ADA67: @ 0x085ADA67
@@ -55,15 +47,7 @@ gMoveRelearnerData_085ADA67: @ 0x085ADA67
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x02FD, 0x001A, 0x04FD, 0x0019, 0x0612, 0x0602, 0x2D10, 0x07FE
 	.2byte 0x022A, 0x0016, 0x0D2C, 0x102A, 0xFBAB, 0x0C0F, 0xB013, 0xFBAB
-	.globl gText_Rom_5ADA87
-gText_Rom_5ADA87: @ 0x085ADA87
 	.string "{STR_VAR_1}は あたらしく\n{STR_VAR_2}を おぼえた!{EOS}"
-	.if (. - gText_Rom_5ADA87) > 0x14
-	.error "gText_Rom_5ADA87 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5ADA87) < 0x14
-	.space 0x14 - (. - gText_Rom_5ADA87)
-	.endif
 	@ Decoded text from ROM range: offset=0x5ADA9B, size=0x14
 	.string "{STR_VAR_1}は　{STR_VAR_2}を　おぼえずに　おわった！{EOS}"
 .elseif .L__inc_fragment_select_7d1b860d3ed6 == 2
