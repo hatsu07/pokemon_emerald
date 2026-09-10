@@ -12530,7 +12530,7 @@ _081B5FD4: @ jump table
 	b _081B6164
 	.align 2, 0
 _081B602C: .4byte 0x02021C7C
-_081B6030: .4byte 0x085C9EA6
+_081B6030: .4byte gText_PkmnCuredOfPoison
 .LGetMedicineItemEffectMessage_Case1:
 	ldr r0, _081B6040
 	ldr r1, _081B6044
