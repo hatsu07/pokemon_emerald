@@ -2915,7 +2915,7 @@ _0814F930:
 	.align 2, 0
 _0814F944: .4byte 0x0203A874
 _0814F948: .4byte sGrammarMoveUsedTable
-_0814F94C: .4byte 0x085ABC96
+_0814F94C: .4byte sText_SpaceIs
 _0814F950:
 	cmp r2, #4
 	bgt _0814F95C
@@ -2927,7 +2927,7 @@ _0814F95C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814F964: .4byte 0x085ABC98
+_0814F964: .4byte sText_ApostropheS
 	thumb_func_end ChooseMoveUsedParticle
 
 	thumb_func_start ChooseTypeOfMoveUsedString

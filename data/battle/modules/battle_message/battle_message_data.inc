@@ -1607,25 +1607,25 @@ gBattleBgData_085ABC8E: @ 0x085ABC8E
 	.byte 0xFC, 0x02, 0x00, 0x1B, 0x07, 0x2C, 0x09, 0xFF
 
 	@ asm/battle_message.s:2911 ChooseMoveUsedParticle
-	.globl gText_Rom_5ABC96
-gText_Rom_5ABC96: @ 0x085ABC96
+	.globl sText_SpaceIs
+sText_SpaceIs: @ 0x085ABC96
 	.string "は{EOS}"
-	.if (. - gText_Rom_5ABC96) > 0x2
-	.error "gText_Rom_5ABC96 may not grow beyond its original slot"
+	.if (. - sText_SpaceIs) > 0x2
+	.error "sText_SpaceIs may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC96) < 0x2
-	.space 0x2 - (. - gText_Rom_5ABC96)
+	.if (. - sText_SpaceIs) < 0x2
+	.space 0x2 - (. - sText_SpaceIs)
 	.endif
 
 	@ asm/battle_message.s:2922 ChooseMoveUsedParticle
-	.globl gText_Rom_5ABC98
-gText_Rom_5ABC98: @ 0x085ABC98
+	.globl sText_ApostropheS
+sText_ApostropheS: @ 0x085ABC98
 	.string "の{EOS}"
-	.if (. - gText_Rom_5ABC98) > 0x2
-	.error "gText_Rom_5ABC98 may not grow beyond its original slot"
+	.if (. - sText_ApostropheS) > 0x2
+	.error "sText_ApostropheS may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC98) < 0x2
-	.space 0x2 - (. - gText_Rom_5ABC98)
+	.if (. - sText_ApostropheS) < 0x2
+	.space 0x2 - (. - sText_ApostropheS)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ABC9A: battle_message.s: BattleStringExpandPlaceholders, BufferStringBattle
 	.globl gBattleMessageData_085ABC9A
