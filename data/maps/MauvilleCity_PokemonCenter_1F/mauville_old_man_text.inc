@@ -377,36 +377,14 @@ MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested: @ 0x082552ED
 MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle: @ 0x08255316
 	@ analyzed canonical ROM range 0x08255316-0x08255322
 	@ Decoded text fragment; byte-verified against linked ROM
-	.string "レポートを　かきまくった　"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl MauvilleCity_PokemonCenter_1F_Text_SavedGameTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_SavedGameTrainerHeader: @ 0x08255323
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_SavedGameTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_SavedGameTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_SavedGameTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_SavedGameTrainerHeader)
-	.endif
+	.string "レポートを　かきまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255329-0x08255386
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_SavedGameAction: @ 0x08255329
 	.string "レポートを　かいた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SavedGameStory: @ 0x08255333
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nレポートを　かいた　らしい!\p{STR_VAR_3}ほど　ようじん　ぶかい\nトレーナーは　いない　だろう!{EOS}"
-	.string "りゅうこう　はっしん　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader: @ 0x08255387
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTrainerHeader)
-	.endif
+	.string "りゅうこう　はっしん　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x0825538D-0x082553F4
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction: @ 0x0825538D
@@ -414,151 +392,57 @@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction: @ 0x0825538D
 	.string "りゅうこうを　つくった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory: @ 0x08255399
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nりゅうこうを　うみだした　らしい!\p{STR_VAR_3}こそが　つぎつぎと\nホウエンの　りゅうこうを　うみだしている!{EOS}"
-	.string "きのみを　うえまくった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader: @ 0x082553F5
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTrainerHeader)
-	.endif
+	.string "きのみを　うえまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082553FB-0x0825544D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction: @ 0x082553FB
 	.string "きのみを　うえた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory: @ 0x08255404
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nきのみを　うめた　そうだ!\p{STR_VAR_3}は　でんせつの\nきのみ　ずき　だな!{EOS}"
-	.string "じてんしゃ　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader: @ 0x0825544E
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_BikeTradesTrainerHeader)
-	.endif
+	.string "じてんしゃ　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255454-0x082554C2
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction: @ 0x08255454
 	.string "じてんしゃを　こうかんした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory: @ 0x08255462
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nじてんしゃを　こうかんした　そうだ!\p{STR_VAR_3}は　よほどの\nじてんしゃ　だいすき　トレーナー　だな!{EOS}"
-	.string "インタビューに　こたえまくった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader: @ 0x082554C3
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_InterviewsTrainerHeader)
-	.endif
+	.string "インタビューに　こたえまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082554C9-0x0825552D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_InterviewsAction: @ 0x082554C9
 	.string "インタビューに　こたえた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_InterviewsStory: @ 0x082554D6
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nインタビューを　うけた　そうだ!\p{STR_VAR_3}は　とても\nちゅうもく　される　トレーナー　だろう!{EOS}"
-	.string "しょうぶ　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader: @ 0x0825552E
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTrainerHeader)
-	.endif
+	.string "しょうぶ　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255534-0x0825559C
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction: @ 0x08255534
 	.string "しょうぶ　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory: @ 0x0825553C
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nポケモン　しょうぶを　した　そうだ!\p{STR_VAR_3}は　トレーナーを　みると\nしょうぶ　せずに　おれない　トレーナーだ!{EOS}"
-	.string "つかまえまくった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader: @ 0x0825559D
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTrainerHeader)
-	.endif
+	.string "つかまえまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082555A3-0x082555A8
 	@ Decoded text fragment; byte-verified against linked ROM
-	.string "ポケモンを　"
-
-	@ src/pokedex_plus_hgss.c:202 sText_Dex_OWN
-	.globl sText_Dex_OWN
-sText_Dex_OWN: @ 0x082555A9
-	.string "つかまえた"
-	.byte EOS
-	.if (. - sText_Dex_OWN) > 0x6
-	.error "sText_Dex_OWN may not grow beyond its original slot"
-	.endif
-	.if (. - sText_Dex_OWN) < 0x6
-	.space 0x6 - (. - sText_Dex_OWN)
-	.endif
+	.string "ポケモンを　つかまえた{EOS}"
 	@ analyzed canonical ROM range 0x082555AF-0x08255605
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory: @ 0x082555AF
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}ひき　もの\nポケモンを　つかまえた　そうだ!\p{STR_VAR_3}こそ　でんせつの\nポケモン　つかまえ　じょうず　だ!{EOS}"
-	.string "つりまくった　"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTrainerHeader: @ 0x08255606
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTrainerHeader)
-	.endif
+	.string "つりまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x0825560C-0x0825566B
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction: @ 0x0825560C
 	.string "ポケモンを　つった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory: @ 0x08255616
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}ひき　もの\nポケモンを　つった　そうだ!\p{STR_VAR_3}こそ　でんせつの\nつり　めいじん　だ!{EOS}"
-	.string "タマゴを　あたため　つづけた　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader: @ 0x0825566C
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTrainerHeader)
-	.endif
+	.string "タマゴを　あたため　つづけた　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255672-0x082556CE
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction: @ 0x08255672
 	.string "タマゴを　かえした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory: @ 0x0825567C
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}こ　もの　タマゴを\nかえした　そうだ!\p{STR_VAR_3}こそ　でんせつの\nタマゴ　あたため　トレーナーだ!{EOS}"
-	.string "しんか　させまくった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader: @ 0x082556CF
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTrainerHeader)
-	.endif
+	.string "しんか　させまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082556D5-0x0825573E
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction: @ 0x082556D5
@@ -566,51 +450,21 @@ MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction: @ 0x082556D5
 	.string "ポケモンを　しんか　させた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory: @ 0x082556E3
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}ひきもの\nポケモンを　しんか　させたそうだ!\p{STR_VAR_3}こそ　さいこうの\nポケモン　しんか　マスターだ!{EOS}"
-	.string "ポケモンセンター　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader: @ 0x0825573F
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTrainerHeader)
-	.endif
+	.string "ポケモンセンター　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255745-0x082557B8
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction: @ 0x08255745
 	.string "ポケモンセンターで　かいふくした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory: @ 0x08255756
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nポケモンセンターで　かいふく　したのだ!\p{STR_VAR_3}ほど　ポケモンセンターが\nすきな　トレーナーも　いない　だろう!{EOS}"
-	.string "さとがえり　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader: @ 0x082557B9
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTrainerHeader)
-	.endif
+	.string "さとがえり　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082557BF-0x08255831
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction: @ 0x082557BF
 	.string "じぶんの　いえで　かいふくした{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory: @ 0x082557CF
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nじぶんの　いえで　かいふく　したのだ!\p{STR_VAR_3}ほど　さとがえりが\nすきな　トレーナーも　いないだろう!{EOS}"
-	.string "サファリゾーンに　いりびたった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader: @ 0x08255832
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_SafariGamesTrainerHeader)
-	.endif
+	.string "サファリゾーンに　いりびたった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255838-0x082558A7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction: @ 0x08255838
@@ -618,51 +472,21 @@ MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction: @ 0x08255838
 	.string "サファリゾーンに　はいった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory: @ 0x08255846
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nサファリゾーンに　はいった　そうだ!\p{STR_VAR_3}は　サファリゾーンでは\nやせいの　ちが　さわぐ　トレーナーだ!{EOS}"
-	.string "いあいぎりを　しまくった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader: @ 0x082558A8
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedCutTrainerHeader)
-	.endif
+	.string "いあいぎりを　しまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082558AE-0x08255917
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedCutAction: @ 0x082558AE
 	.string "いあいぎり　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedCutStory: @ 0x082558B7
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nいあいぎりを　つかった　そうだ!\p{STR_VAR_3}は　いあいぎりが\nすきで　しょうがない　トレーナー　なのだ!{EOS}"
-	.string "いわを　くだかずに　おれない　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader: @ 0x08255918
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTrainerHeader)
-	.endif
+	.string "いわを　くだかずに　おれない　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x0825591E-0x08255983
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction: @ 0x0825591E
 	.string "いわくだき　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory: @ 0x08255927
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nいわくだきを　つかった　そうだ!\p{STR_VAR_3}は　いわを　みたら\nくだかずに　おれない　トレーナー　なのだ!{EOS}"
-	.string "ひっこし　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader: @ 0x08255984
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_MovedBasesTrainerHeader)
-	.endif
+	.string "ひっこし　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x0825598A-0x082559E8
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction: @ 0x0825598A
@@ -670,49 +494,15 @@ MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction: @ 0x0825598A
 	.string "ひっこし　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory: @ 0x08255992
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nひみつきちを　ひっこし　したそうだ!\p{STR_VAR_3}は　ひっこしが\nとっても　すきな　トレーナー　なのだ!{EOS}"
-	.string "はねまくり　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader: @ 0x082559E9
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashTrainerHeader)
-	.endif
+	.string "はねまくり　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082559EF-0x082559F4
 	@ Decoded text fragment; byte-verified against linked ROM
-	.string "はねるを　つ"
-
-	@ src/data/easy_chat/easy_chat_group_battle.h:46 easy_chat_group_battle_line_46
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix
-MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix: @ 0x082559F5
-	.string "かった"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix) > 0x4
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix) < 0x4
-	.space 0x4 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedSplashActionSuffix)
-	.endif
+	.string "はねるを　つかった{EOS}"
 	@ analyzed canonical ROM range 0x082559F9-0x08255A4D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory: @ 0x082559F9
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nはねるを　つかった　らしい!\p{STR_VAR_3}は　はねる　のが\nとっても　すきな　トレーナー　なのだ!{EOS}"
-	.string "あきらめない　"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader: @ 0x08255A4E
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTrainerHeader)
-	.endif
+	.string "あきらめない　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255A54-0x08255AB7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction: @ 0x08255A54
@@ -720,19 +510,7 @@ MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction: @ 0x08255A54
 	.string "わるあがき　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory: @ 0x08255A5D
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nわるあがきを　した　らしい!\p{STR_VAR_3}は　どんな　じょうきょう　でも\nけっして　あきらめない　トレーナーだ!{EOS}"
-	.string "スロットの　"
-
-	@ src/berry_blender.c:273 berry_blender_line_273
-	.globl MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin
-MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin: @ 0x08255AB8
-	.string "めいじん"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin) > 0x5
-	.error "MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin) < 0x5
-	.space 0x5 - (. - MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitleSuffixMeijin)
-	.endif
+	.string "スロットの　めいじん{EOS}"
 	@ analyzed canonical ROM range 0x08255ABD-0x08255B25
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction: @ 0x08255ABD
@@ -740,19 +518,7 @@ MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction: @ 0x08255ABD
 	.string "スロットで　おおあたり　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory: @ 0x08255ACC
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nスロットで　おおあたり　した　らしい!\p{STR_VAR_3}は　スロットマシンを\nしりつくして　いる　トレーナーだ!{EOS}"
-	.string "ルーレットの　"
-
-	@ src/berry_blender.c:273 berry_blender_line_273
-	.globl MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitleSuffixMeijin
-MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitleSuffixMeijin: @ 0x08255B26
-	.string "めいじん"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitleSuffixMeijin) > 0x5
-	.error "MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitleSuffixMeijin may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitleSuffixMeijin) < 0x5
-	.space 0x5 - (. - MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitleSuffixMeijin)
-	.endif
+	.string "ルーレットの　めいじん{EOS}"
 	@ analyzed canonical ROM range 0x08255B2B-0x08255C11
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_RouletteWinsAction: @ 0x08255B2B
@@ -765,36 +531,14 @@ MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction: @ 0x08255BA5
 	.string "バトルタワーに　ちょうせん　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory: @ 0x08255BB6
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nバトルタワーに　いどんだ　そうだ!\p{STR_VAR_3}は　バトルタワーに\nこだわりを　もっている　トレーナーだ!{EOS}"
-	.string "ブレンド　だいすき　"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTrainerHeader: @ 0x08255C12
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTrainerHeader)
-	.endif
+	.string "ブレンド　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255C18-0x08255C7D
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction: @ 0x08255C18
 	.string "ポロックを　つくった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory: @ 0x08255C23
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nポロックを　つくった　そうだ!\p{STR_VAR_3}に　きのみブレンダーを\nつかわせたら　みぎに　でるものは　ないな!{EOS}"
-	.string "コンテスト　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader: @ 0x08255C7E
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTrainerHeader)
-	.endif
+	.string "コンテスト　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255C84-0x08255CEC
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction: @ 0x08255C84
@@ -802,38 +546,14 @@ MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction: @ 0x08255C84
 	.string "コンテストに　さんか　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory: @ 0x08255C92
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nコンテストに　さんか　した　そうだ!\p{STR_VAR_3}は　じぶんの　ポケモンを\nひとに　みせるのが　だいすき　なんだろう!{EOS}"
-	.string "コンテストの　"
-
-	@ src/battle_main.c:312 battle_main_line_312
-	.globl MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin
-MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin: @ 0x08255CED
-	.string "たつじん"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin) > 0x5
-	.error "MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin) < 0x5
-	.space 0x5 - (. - MauvilleCity_PokemonCenter_1F_Text_WonContestsTitleSuffixTatsujin)
-	.endif
+	.string "コンテストの　たつじん{EOS}"
 	@ analyzed canonical ROM range 0x08255CF2-0x08255D5C
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_WonContestsAction: @ 0x08255CF2
 	.string "コンテストで　ゆうしょう　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_WonContestsStory: @ 0x08255D02
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nコンテストで　ゆうしょう　した　そうだ!\p{STR_VAR_3}は　とてつも　ない\nコンテスト　マスター　だろう!{EOS}"
-	.string "かいもの　だいすき　"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTrainerHeader: @ 0x08255D5D
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTrainerHeader)
-	.endif
+	.string "かいもの　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255D63-0x08255DCD
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction: @ 0x08255D63
@@ -841,115 +561,37 @@ MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction: @ 0x08255D63
 	.string "かいものを　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory: @ 0x08255D6C
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nおみせで　かいものを　した　らしい!\p{STR_VAR_3}は　おみせに　はいると\nついつい　かいもの　する　トレーナーだな!{EOS}"
-	.string "ダウジング　だいすき　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader: @ 0x08255DCE
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTrainerHeader)
-	.endif
+	.string "ダウジング　だいすき　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255DD4-0x08255DDE
 	@ Decoded text fragment; byte-verified against linked ROM
-	.string "ダウジングマシンを　つ"
-
-	@ src/data/easy_chat/easy_chat_group_battle.h:46 easy_chat_group_battle_line_46
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix
-MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix: @ 0x08255DDF
-	.string "かった"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix) > 0x4
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix) < 0x4
-	.space 0x4 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderActionSuffix)
-	.endif
+	.string "ダウジングマシンを　つかった{EOS}"
 	@ analyzed canonical ROM range 0x08255DE3-0x08255E39
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory: @ 0x08255DE3
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nダウジングマシンを　つかった　らしい!\p{STR_VAR_3}は\nさがしものが　だいすきな　トレーナーだな!{EOS}"
-	.string "あめに　ふられた　"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl MauvilleCity_PokemonCenter_1F_Text_TimesRainedTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_TimesRainedTrainerHeader: @ 0x08255E3A
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TimesRainedTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_TimesRainedTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_TimesRainedTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_TimesRainedTrainerHeader)
-	.endif
+	.string "あめに　ふられた　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255E40-0x08255EAA
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction: @ 0x08255E40
 	.string "あめに　ふられた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory: @ 0x08255E49
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nあめで　ずぶぬれに　なった　らしい!\p{STR_VAR_3}は　みずも　したたる\nいい　トレーナーっていう　かんじ　だな!{EOS}"
-	.string "ずかんで　しらべまくった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader: @ 0x08255EAB
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTrainerHeader)
-	.endif
+	.string "ずかんで　しらべまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255EB1-0x08255F19
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction: @ 0x08255EB1
 	.string "ずかんを　みた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory: @ 0x08255EB9
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nずかんを　みた　そうだ!\p{STR_VAR_3}は　ずかんで　ポケモンを\nしらべるのが　だいすきな　トレーナーだな!{EOS}"
-	.string "リボンを　たくさん　あつめた　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader: @ 0x08255F1A
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTrainerHeader)
-	.endif
+	.string "リボンを　たくさん　あつめた　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255F20-0x08255F24
 	@ Decoded text fragment; byte-verified against linked ROM
-	.string "リボンを　"
-
-	@ src/data/easy_chat/easy_chat_group_battle.h:334 easy_chat_group_battle_line_334
-	.globl MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix
-MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix: @ 0x08255F25
-	.string "もらった"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix) > 0x5
-	.error "MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix) < 0x5
-	.space 0x5 - (. - MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsActionSuffix)
-	.endif
+	.string "リボンを　もらった{EOS}"
 	@ analyzed canonical ROM range 0x08255F2A-0x08255F89
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory: @ 0x08255F2A
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nリボンを　もらった　らしい!\p{STR_VAR_3}は　リボンを　あつめるのが\nとても　だいすきな　トレーナーだな!{EOS}"
-	.string "だんさを　とびおりまくった　"
-
-	@ src/data/easy_chat/easy_chat_group_trainer.h:70 easy_chat_group_trainer_line_70 (+1 aliases)
-	.globl MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTrainerHeader: @ 0x08255F8A
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTrainerHeader)
-	.endif
+	.string "だんさを　とびおりまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x08255F90-0x08256053
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedAction: @ 0x08255F90
@@ -962,51 +604,21 @@ MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction: @ 0x08255FFE
 	.string "テレビを　みた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory: @ 0x08256006
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nテレビを　みた　らしい!\p{STR_VAR_3}は\nテレビ　だいすき　トレーナーだな!{EOS}"
-	.string "じかんを　きに　する　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader: @ 0x08256054
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_CheckedClockTrainerHeader)
-	.endif
+	.string "じかんを　きに　する　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x0825605A-0x082560BE
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction: @ 0x0825605A
 	.string "とけいを　みた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory: @ 0x08256062
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nとけいを　みた　らしい!\p{STR_VAR_3}は　じかんを　きに　する\nきちょうめんな　トレーナーだな!{EOS}"
-	.string "ポケモンくじに　あたりまくった　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader: @ 0x082560BF
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_WonLotteryTrainerHeader)
-	.endif
+	.string "ポケモンくじに　あたりまくった　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x082560C5-0x08256138
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction: @ 0x082560C5
 	.string "ポケモンくじで　あたった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory: @ 0x082560D2
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nポケモンくじで　あたった　らしい!\p{STR_VAR_3}は　ポケモンを　こうかん　する\nともだちが　とても　おおい　トレーナーだ!{EOS}"
-	.string "そだてやを　つかいこなす　"
-	.globl MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader
-MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader: @ 0x08256139
-	.string "トレーナー"
-	.byte EOS
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader) > 0x6
-	.error "MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader may not grow beyond its original slot"
-	.endif
-	.if (. - MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader) < 0x6
-	.space 0x6 - (. - MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTrainerHeader)
-	.endif
+	.string "そだてやを　つかいこなす　トレーナー{EOS}"
 	@ analyzed canonical ROM range 0x0825613F-0x082561AF
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction: @ 0x0825613F
