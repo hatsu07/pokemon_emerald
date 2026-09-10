@@ -2879,7 +2879,7 @@ _080709F4:
 	bx r0
 	.align 2, 0
 _08070A58: .4byte gDaycareData_082FC0F8
-_08070A5C: .4byte 0x082FC0FA
+_08070A5C: .4byte gText_DaycareLevelMenuCancel
 	thumb_func_end GetDaycareLevelMenuText
 
 	thumb_func_start GetDaycareLevelMenuLevelText

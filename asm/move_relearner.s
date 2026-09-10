@@ -1046,7 +1046,7 @@ _08160E58:
 _08160E60: .4byte 0x020205AC
 _08160E64: .4byte 0x0203B900
 _08160E68: .4byte 0x02021C7C
-_08160E6C: .4byte 0x085AD9A0
+_08160E6C: .4byte gText_MoveRelearnerChooseMovePrompt
 	thumb_func_end HideHeartSpritesAndShowTeachMoveText
 
 	thumb_func_start MoveRelearner_HandleInput
@@ -1209,7 +1209,7 @@ _08160FBE:
 	bx r0
 	.align 2, 0
 _08160FC8: .4byte 0x02021C7C
-_08160FCC: .4byte 0x085AD9A0
+_08160FCC: .4byte gText_MoveRelearnerChooseMovePrompt
 	thumb_func_end ShowTeachMoveText
 
 	thumb_func_start CreateUISprites

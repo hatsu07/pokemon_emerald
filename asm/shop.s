@@ -976,7 +976,7 @@ BuyMenuPrintCursor: @ 0x080DF794
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF7C4: .4byte 0x085C9421
+_080DF7C4: .4byte gText_MenuSelectorArrow
 	thumb_func_end BuyMenuPrintCursor
 
 	thumb_func_start BuyMenuAddItemIcon

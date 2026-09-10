@@ -2822,8 +2822,8 @@ Select_PrintMenuOptions: @ 0x0819B7A0
 	.align 2, 0
 _0819B7F4: .4byte 0x03001278
 _0819B7F8: .4byte gBattleFactoryScreenData_085DBC7E
-_0819B7FC: .4byte 0x085DBBE4
-_0819B800: .4byte 0x085DBBF2
+_0819B7FC: .4byte gText_BattleFactorySelectSummaryOption
+_0819B800: .4byte gText_BattleFactorySelectDeselect
 _0819B804:
 	str r4, [sp]
 	str r5, [sp, #4]
@@ -2898,7 +2898,7 @@ Select_PrintYesNoOptions: @ 0x0819B84C
 	.align 2, 0
 _0819B89C: .4byte gBattleFactoryScreenData_085DBC7E
 _0819B8A0: .4byte 0x085DBC0A
-_0819B8A4: .4byte 0x085DBC0D
+_0819B8A4: .4byte gText_BattleFactorySelectNo
 	thumb_func_end Select_PrintYesNoOptions
 
 	thumb_func_start Select_RunMenuOptionFunc
@@ -8880,7 +8880,7 @@ Swap_EraseSpeciesAtFadeWindow: @ 0x0819E7FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E840: .4byte 0x085DC13C
+_0819E840: .4byte gText_BattleFactorySwapEraseSpeciesPadding
 	thumb_func_end Swap_EraseSpeciesAtFadeWindow
 
 	thumb_func_start Swap_EraseActionFadeWindow
@@ -9079,7 +9079,7 @@ Swap_PrintMenuOptions: @ 0x0819E970
 	bx r0
 	.align 2, 0
 _0819E9D4: .4byte gBattleFactoryScreenData_085DC1CE
-_0819E9D8: .4byte 0x085DC0ED
+_0819E9D8: .4byte gText_BattleFactorySwapSummaryOption
 _0819E9DC: .4byte 0x085DC0E8
 _0819E9E0: .4byte 0x085DC0F4
 	thumb_func_end Swap_PrintMenuOptions
@@ -9123,7 +9123,7 @@ Swap_PrintYesNoOptions: @ 0x0819E9E4
 	.align 2, 0
 _0819EA34: .4byte gBattleFactoryScreenData_085DC1CE
 _0819EA38: .4byte 0x085DC10C
-_0819EA3C: .4byte 0x085DC10F
+_0819EA3C: .4byte gText_BattleFactorySwapNo
 	thumb_func_end Swap_PrintYesNoOptions
 
 	thumb_func_start Swap_PrintActionString

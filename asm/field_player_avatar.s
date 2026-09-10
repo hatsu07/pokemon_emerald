@@ -4875,7 +4875,7 @@ Fishing12: @ 0x0808C704
 	.align 2, 0
 _0808C768: .4byte 0x02037230
 _0808C76C: .4byte 0x020205AC
-_0808C770: .4byte 0x0846F9F7
+_0808C770: .4byte gText_FishingNoBitePauseMessage
 	thumb_func_end Fishing12
 
 	thumb_func_start Fishing13
@@ -4927,7 +4927,7 @@ Fishing13: @ 0x0808C774
 	.align 2, 0
 _0808C7D8: .4byte 0x02037230
 _0808C7DC: .4byte 0x020205AC
-_0808C7E0: .4byte 0x0846FA03
+_0808C7E0: .4byte gText_FishingGotAwayPauseMessage
 	thumb_func_end Fishing13
 
 	thumb_func_start Fishing14

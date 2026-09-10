@@ -1285,7 +1285,7 @@ _080726D2:
 _080726E0: .4byte 0x020205AC
 _080726E4: .4byte 0x06010000
 _080726E8: .4byte 0x04000008
-_080726EC: .4byte 0x085CC4EE
+_080726EC: .4byte gText_HealthboxLevelPaddingSpace
 _080726F0: .4byte 0x02024178
 	thumb_func_end UpdateLvlInHealthbox
 

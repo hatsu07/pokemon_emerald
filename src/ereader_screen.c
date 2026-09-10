@@ -491,15 +491,18 @@ struct MainKeysStub
 #define EREADER_DATA ((struct EReaderData *)0x03006110)
 #define DECOMP_BUFFER ((void *)0x0201C000)
 
+extern const u8 gText_EReaderSelectWithGBA[];
+extern const u8 gText_EReaderConnectionComplete[];
+
 // テキスト定義
 #define TXT_RECEIVE ((const u8 *)0x085CCEEC)
 #define TXT_SELECT_CONNECT ((const u8 *)0x085CCF0B)
-#define TXT_SELECT_WITH_GBA ((const u8 *)0x085CCF2A)
+#define TXT_SELECT_WITH_GBA ((const u8 *)gText_EReaderSelectWithGBA)
 #define TXT_LINK_INCORRECT ((const u8 *)0x085CCF72)
 #define TXT_CONNECTING ((const u8 *)0x085CCFAD)
 #define TXT_PLEASE_WAIT ((const u8 *)0x085CD036)
 #define TXT_ALLOW_LOAD_CARD ((const u8 *)0x085CCFF2)
-#define TXT_CONNECTION_COMPLETE ((const u8 *)0x085CD010)
+#define TXT_CONNECTION_COMPLETE ((const u8 *)gText_EReaderConnectionComplete)
 #define TXT_NEW_TRAINER ((const u8 *)0x085CD01D)
 #define TXT_CANCELED ((const u8 *)0x085CCF81)
 #define TXT_LINK_ERROR ((const u8 *)0x085CCFB9)

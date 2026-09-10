@@ -1525,7 +1525,7 @@ _081C5304:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C530C: .4byte 0x085C9421
+_081C530C: .4byte gText_MenuSelectorArrow
 	thumb_func_end PrintSelectorArrowAtPos
 
 	thumb_func_start CloseBattlePyramidBag

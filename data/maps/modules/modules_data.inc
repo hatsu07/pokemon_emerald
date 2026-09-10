@@ -11,25 +11,25 @@ gText_Rom_46F9E8: @ 0x0846F9E8
 	.endif
 
 	@ asm/field_player_avatar.s:4855 Fishing12
-	.globl gText_Rom_46F9F7
-gText_Rom_46F9F7: @ 0x0846F9F7
+	.globl gText_FishingNoBitePauseMessage
+gText_FishingNoBitePauseMessage: @ 0x0846F9F7
 	.string "つれないなあ・・・{PAUSE_UNTIL_PRESS}{EOS}"
-	.if (. - gText_Rom_46F9F7) > 0xc
-	.error "gText_Rom_46F9F7 may not grow beyond its original slot"
+	.if (. - gText_FishingNoBitePauseMessage) > 0xc
+	.error "gText_FishingNoBitePauseMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_46F9F7) < 0xc
-	.space 0xc - (. - gText_Rom_46F9F7)
+	.if (. - gText_FishingNoBitePauseMessage) < 0xc
+	.space 0xc - (. - gText_FishingNoBitePauseMessage)
 	.endif
 
 	@ asm/field_player_avatar.s:4906 Fishing13
-	.globl gText_Rom_46FA03
-gText_Rom_46FA03: @ 0x0846FA03
+	.globl gText_FishingGotAwayPauseMessage
+gText_FishingGotAwayPauseMessage: @ 0x0846FA03
 	.string "にげられて　しまった・・・{PAUSE_UNTIL_PRESS}{EOS}"
-	.if (. - gText_Rom_46FA03) > 0x10
-	.error "gText_Rom_46FA03 may not grow beyond its original slot"
+	.if (. - gText_FishingGotAwayPauseMessage) > 0x10
+	.error "gText_FishingGotAwayPauseMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_46FA03) < 0x10
-	.space 0x10 - (. - gText_Rom_46FA03)
+	.if (. - gText_FishingGotAwayPauseMessage) < 0x10
+	.space 0x10 - (. - gText_FishingGotAwayPauseMessage)
 	.endif
 .elseif .L__inc_fragment_select_d376327ef753 == 2
 	@ src/map_name_popup.c:325 sText_Pyramid

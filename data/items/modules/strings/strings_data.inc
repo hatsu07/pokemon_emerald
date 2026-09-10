@@ -11,25 +11,25 @@ gText_IDNumber2: @ 0x085C941A
 	.endif
 
 	@ asm/contest_painting.s:432 PrintContestPaintingCaption
-	.globl gText_Rom_5C941F
-gText_Rom_5C941F: @ 0x085C941F
+	.globl gText_ContestPaintingCaptionSpace
+gText_ContestPaintingCaptionSpace: @ 0x085C941F
 	.string "　{EOS}"
-	.if (. - gText_Rom_5C941F) > 0x2
-	.error "gText_Rom_5C941F may not grow beyond its original slot"
+	.if (. - gText_ContestPaintingCaptionSpace) > 0x2
+	.error "gText_ContestPaintingCaptionSpace may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C941F) < 0x2
-	.space 0x2 - (. - gText_Rom_5C941F)
+	.if (. - gText_ContestPaintingCaptionSpace) < 0x2
+	.space 0x2 - (. - gText_ContestPaintingCaptionSpace)
 	.endif
 
 	@ asm/dodrio_berry_picking.s:11319 DodrioGame_Msg_WantToPlayAgain
-	.globl gText_Rom_5C9421
-gText_Rom_5C9421: @ 0x085C9421
+	.globl gText_MenuSelectorArrow
+gText_MenuSelectorArrow: @ 0x085C9421
 	.string "▶{EOS}"
-	.if (. - gText_Rom_5C9421) > 0x2
-	.error "gText_Rom_5C9421 may not grow beyond its original slot"
+	.if (. - gText_MenuSelectorArrow) > 0x2
+	.error "gText_MenuSelectorArrow may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9421) < 0x2
-	.space 0x2 - (. - gText_Rom_5C9421)
+	.if (. - gText_MenuSelectorArrow) < 0x2
+	.space 0x2 - (. - gText_MenuSelectorArrow)
 	.endif
 
 	@ asm/decoration.s:326 PrintCurMainMenuDescription (+1 aliases)
@@ -44,14 +44,14 @@ gText_GoBackPrevMenu: @ 0x085C9423
 	.endif
 
 	@ src/pokemon_storage_system.c:8117 pokemon_storage_system_line_8117 (+1 aliases)
-	.globl gText_Rom_5C942E
-gText_Rom_5C942E: @ 0x085C942E
+	.globl gText_PCWhatDoYouWantToDo
+gText_PCWhatDoYouWantToDo: @ 0x085C942E
 	.string "なにを しますか?{EOS}"
-	.if (. - gText_Rom_5C942E) > 0xa
-	.error "gText_Rom_5C942E may not grow beyond its original slot"
+	.if (. - gText_PCWhatDoYouWantToDo) > 0xa
+	.error "gText_PCWhatDoYouWantToDo may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C942E) < 0xa
-	.space 0xa - (. - gText_Rom_5C942E)
+	.if (. - gText_PCWhatDoYouWantToDo) < 0xa
+	.space 0xa - (. - gText_PCWhatDoYouWantToDo)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_actions.h:16 easy_chat_group_actions_line_16 (+1 aliases)
 	.globl gText_ItemActionGive
@@ -76,14 +76,14 @@ gText_xVar1: @ 0x085C943C
 	.endif
 
 	@ asm/item.s:165 CopyItemName
-	.globl gText_Rom_5C9440
-gText_Rom_5C9440: @ 0x085C9440
+	.globl gText_ItemBerryNameSuffix
+gText_ItemBerryNameSuffix: @ 0x085C9440
 	.string "のみ{EOS}"
-	.if (. - gText_Rom_5C9440) > 0x3
-	.error "gText_Rom_5C9440 may not grow beyond its original slot"
+	.if (. - gText_ItemBerryNameSuffix) > 0x3
+	.error "gText_ItemBerryNameSuffix may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9440) < 0x3
-	.space 0x3 - (. - gText_Rom_5C9440)
+	.if (. - gText_ItemBerryNameSuffix) < 0x3
+	.space 0x3 - (. - gText_ItemBerryNameSuffix)
 	.endif
 
 	@ src/strings.c:157 gText_Coins
@@ -252,14 +252,14 @@ gText_ReturnToVar1: @ 0x085C9738
 	.endif
 
 	@ src/strings.c:207 strings_line_207
-	.globl gText_Rom_5C9742
-gText_Rom_5C9742: @ 0x085C9742
+	.globl gText_BagPocketNameTable
+gText_BagPocketNameTable: @ 0x085C9742
 	.string " ど う ぐ  {EOS}"
-	.if (. - gText_Rom_5C9742) > 0x9
-	.error "gText_Rom_5C9742 may not grow beyond its original slot"
+	.if (. - gText_BagPocketNameTable) > 0x9
+	.error "gText_BagPocketNameTable may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5C9742) < 0x9
-	.space 0x9 - (. - gText_Rom_5C9742)
+	.if (. - gText_BagPocketNameTable) < 0x9
+	.space 0x9 - (. - gText_BagPocketNameTable)
 	.endif
 
 	@ src/strings.c:208 strings_line_208
@@ -344,14 +344,14 @@ gText_TimeColon: @ 0x085CC9ED
 	.space 0x1, 0x00
 
 	@ asm/berry_crush.s:2305 PrintCrushingResults
-	.globl gText_Rom_5CCA0C
-gText_Rom_5CCA0C: @ 0x085CCA0C
+	.globl gText_BerryCrushResultValuePair
+gText_BerryCrushResultValuePair: @ 0x085CCA0C
 	.string "{0xFD}{0x02},{0xFD}{0x03}{EOS}"
-	.if (. - gText_Rom_5CCA0C) > 0x6
-	.error "gText_Rom_5CCA0C may not grow beyond its original slot"
+	.if (. - gText_BerryCrushResultValuePair) > 0x6
+	.error "gText_BerryCrushResultValuePair may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCA0C) < 0x6
-	.space 0x6 - (. - gText_Rom_5CCA0C)
+	.if (. - gText_BerryCrushResultValuePair) < 0x6
+	.space 0x6 - (. - gText_BerryCrushResultValuePair)
 	.endif
 	@ src/strings.c:775 gText_SpaceSec
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
@@ -363,14 +363,14 @@ gText_SpaceSec: @ 0x085CCA12
 	.endif
 
 	@ asm/berry_crush.s:2452 PrintCrushingResults
-	.globl gText_Rom_5CCA18
-gText_Rom_5CCA18: @ 0x085CCA18
+	.globl gText_BerryCrushRankingValuePair
+gText_BerryCrushRankingValuePair: @ 0x085CCA18
 	.string "{0xFD}{0x02},{0xFD}{0x03}{EOS}"
-	.if (. - gText_Rom_5CCA18) > 0x6
-	.error "gText_Rom_5CCA18 may not grow beyond its original slot"
+	.if (. - gText_BerryCrushRankingValuePair) > 0x6
+	.error "gText_BerryCrushRankingValuePair may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCA18) < 0x6
-	.space 0x6 - (. - gText_Rom_5CCA18)
+	.if (. - gText_BerryCrushRankingValuePair) < 0x6
+	.space 0x6 - (. - gText_BerryCrushRankingValuePair)
 	.endif
 	@ src/strings.c:777 gText_TimesPerSec
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
@@ -436,14 +436,14 @@ gText_PressingPowerRankings: @ 0x085CCA64
 .elseif .L__inc_fragment_select_c243175f0c05 == 8
 
 	@ asm/dodrio_berry_picking.s:10482 ShowResults
-	.globl gText_Rom_5CCD45
-gText_Rom_5CCD45: @ 0x085CCD45
+	.globl gText_DodrioBerryPickingScoreThresholds
+gText_DodrioBerryPickingScoreThresholds: @ 0x085CCD45
 	.string "10P　　30P　　50P　　{0xF9}{0xDD}50P{EOS}"
-	.if (. - gText_Rom_5CCD45) > 0x15
-	.error "gText_Rom_5CCD45 may not grow beyond its original slot"
+	.if (. - gText_DodrioBerryPickingScoreThresholds) > 0x15
+	.error "gText_DodrioBerryPickingScoreThresholds may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCD45) < 0x15
-	.space 0x15 - (. - gText_Rom_5CCD45)
+	.if (. - gText_DodrioBerryPickingScoreThresholds) < 0x15
+	.space 0x15 - (. - gText_DodrioBerryPickingScoreThresholds)
 	.endif
 
 	@ src/strings.c:827 gText_AnnouncingRankings
@@ -488,14 +488,14 @@ gText_FilledStorageSpace: @ 0x085CCDAB
 	@ JP-encoded text bytes; canonical semantic identity is proven.
 	.byte 0xF7, 0x00, 0x37, 0x00, 0x02, 0x50, 0x4B, 0x02, 0x16, 0x15, 0x50, 0x13, 0x0C, 0x1F, 0x50, 0x10
 	.byte 0xAB, 0xFF
-	.globl gText_Rom_5CCDBD
-gText_Rom_5CCDBD: @ 0x085CCDBD
+	.globl gText_DodrioBerryPickingPlayAgainPrompt
+gText_DodrioBerryPickingPlayAgainPrompt: @ 0x085CCDBD
 	.string "もういちど あそびますか？{EOS}"
-	.if (. - gText_Rom_5CCDBD) > 0xe
-	.error "gText_Rom_5CCDBD may not grow beyond its original slot"
+	.if (. - gText_DodrioBerryPickingPlayAgainPrompt) > 0xe
+	.error "gText_DodrioBerryPickingPlayAgainPrompt may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCDBD) < 0xe
-	.space 0xe - (. - gText_Rom_5CCDBD)
+	.if (. - gText_DodrioBerryPickingPlayAgainPrompt) < 0xe
+	.space 0xe - (. - gText_DodrioBerryPickingPlayAgainPrompt)
 	.endif
 
 	@ src/strings.c:838 gText_SomeoneDroppedOut

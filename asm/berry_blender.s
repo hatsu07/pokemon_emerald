@@ -898,7 +898,7 @@ _0807F8E8: .4byte 0x03005AF8
 _0807F8EC: .4byte 0x02031F44
 _0807F8F0: .4byte 0x020226A8
 _0807F8F4: .4byte 0x03005AF0
-_0807F8F8: .4byte 0x0830F760
+_0807F8F8: .4byte gText_BerryBlenderLocalMasterName
 _0807F8FC:
 	adds r0, r4, #0
 	adds r0, #0x1c
@@ -974,7 +974,7 @@ _0807F998: .4byte 0x03005AF8
 _0807F99C: .4byte 0x02031F44
 _0807F9A0: .4byte 0x020226A8
 _0807F9A4: .4byte 0x03005AF0
-_0807F9A8: .4byte 0x0830F76C
+_0807F9A8: .4byte gText_BerryBlenderLocalWomanName
 	thumb_func_end Blender_SetPlayerNamesLocal
 
 	thumb_func_start StartBlender
@@ -8015,10 +8015,10 @@ _0808302A:
 _08083154: .4byte 0x0830F81F
 _08083158: .4byte 0x02031F44
 _0808315C: .4byte gBerryBlenderData_0830FC2E
-_08083160: .4byte 0x0830F847
+_08083160: .4byte gText_BerryBlenderCommaSeparator
 _08083164: .4byte 0x020226A8
 _08083168: .4byte gBerryBlenderData_0830FC29
-_0808316C: .4byte 0x0830F82D
+_0808316C: .4byte gText_BerryBlenderBerryNameSuffix
 _08083170: .4byte 0x0830F83B
 _08083174: .4byte 0x0830F843
 _08083178: .4byte gEasyChatWordJP_Time_Jikan_Copy_Rom_30F830
@@ -8228,7 +8228,7 @@ _08083338: .4byte 0x0830F6FD
 _0808333C: .4byte gBerryBlenderData_0830F849
 _08083340: .4byte 0x0830F853
 _08083344: .4byte 0x0830F857
-_08083348: .4byte 0x0830F860
+_08083348: .4byte gText_BerryBlenderMadePokeblockCopulaDa
 _0808334C: .4byte gBerryBlenderData_0830F6FB
 	thumb_func_end Blender_PrintMadePokeblockString
 
@@ -8755,7 +8755,7 @@ _08083754: .4byte 0x02031F44
 _08083758: .4byte 0x020205AC
 _0808375C: .4byte 0x08007141
 _08083760: .4byte gBerryBlenderData_0830FC33
-_08083764: .4byte 0x0830F847
+_08083764: .4byte gText_BerryBlenderCommaSeparator
 _08083768: .4byte 0x020226A8
 .LBlender_PrintBlendingRanking_Case4:
 	ldr r2, [r2]
@@ -8914,7 +8914,7 @@ _080838AC: .4byte 0x0830FC38
 _080838B0: .4byte 0x0830FC50
 _080838B4: .4byte 0x03005AEC
 _080838B8: .4byte 0x000009BC
-_080838BC: .4byte 0x0830F847
+_080838BC: .4byte gText_BerryBlenderCommaSeparator
 _080838C0: .4byte 0x0830F843
 	thumb_func_end ShowBerryBlenderRecordWindow
 

@@ -49,7 +49,7 @@ SetIncompatible: @ 0x08153740
 	bx r0
 	.align 2, 0
 _08153754: .4byte 0x02021C7C
-_08153758: .4byte 0x085FCBDE
+_08153758: .4byte gText_MysteryEventIncompatibleVersionMessage
 	thumb_func_end SetIncompatible
 
 	thumb_func_start InitMysteryEventScript
@@ -560,7 +560,7 @@ MEScrCmd_giveribbon: @ 0x08153AEC
 	bx r1
 	.align 2, 0
 _08153B18: .4byte 0x02021C7C
-_08153B1C: .4byte 0x085FCB3D
+_08153B1C: .4byte gText_MysteryEventRibbonReceivedMessage
 	thumb_func_end MEScrCmd_giveribbon
 
 	thumb_func_start MEScrCmd_initramscript
@@ -632,7 +632,7 @@ MEScrCmd_enableresetrtc: @ 0x08153B88
 	bx r1
 	.align 2, 0
 _08153BA4: .4byte 0x02021C7C
-_08153BA8: .4byte 0x085FCB59
+_08153BA8: .4byte gText_MysteryEventNationalDexAddedMessage
 	thumb_func_end MEScrCmd_enableresetrtc
 
 	thumb_func_start MEScrCmd_addrareword
@@ -655,7 +655,7 @@ MEScrCmd_addrareword: @ 0x08153BAC
 	bx r1
 	.align 2, 0
 _08153BD0: .4byte 0x02021C7C
-_08153BD4: .4byte 0x085FCB70
+_08153BD4: .4byte gText_MysteryEventRareWordAddedMessage
 	thumb_func_end MEScrCmd_addrareword
 
 	thumb_func_start MEScrCmd_setrecordmixinggift
@@ -739,7 +739,7 @@ _08153C74: .4byte 0x02021C40
 _08153C78: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 _08153C7C: .4byte 0x0202418D
 _08153C80: .4byte 0x02021C7C
-_08153C84: .4byte 0x085FCB90
+_08153C84: .4byte gText_MysteryEventPartyFullPokemonNotReceived
 _08153C88:
 	ldr r7, _08153D04
 	adds r0, r7, #0
@@ -797,7 +797,7 @@ _08153CF2:
 	.align 2, 0
 _08153D04: .4byte 0x02024384
 _08153D08: .4byte 0x02021C7C
-_08153D0C: .4byte 0x085FCB83
+_08153D0C: .4byte gText_MysteryEventPokemonReceivedMessage
 	thumb_func_end MEScrCmd_givepokemon
 
 	thumb_func_start MEScrCmd_addtrainer
@@ -830,7 +830,7 @@ MEScrCmd_addtrainer: @ 0x08153D10
 _08153D48: .4byte 0x03005AF0
 _08153D4C: .4byte 0x00000BEC
 _08153D50: .4byte 0x02021C7C
-_08153D54: .4byte 0x085FCBAA
+_08153D54: .4byte gText_MysteryEventTrainerArrivedMessage
 	thumb_func_end MEScrCmd_addtrainer
 
 	thumb_func_start MEScrCmd_givenationaldex

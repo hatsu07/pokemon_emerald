@@ -1931,7 +1931,7 @@ _0813EC80:
 _0813EC9C: .4byte 0x0203A84C
 _0813ECA0: .4byte 0x03005B60
 _0813ECA4: .4byte 0x02021C7C
-_0813ECA8: .4byte 0x085ABB3E
+_0813ECA8: .4byte gText_EvolutionQuestionPause
 _0813ECAC:
 	ldr r0, _0813ECCC
 	ldr r1, _0813ECD0
@@ -1950,7 +1950,7 @@ _0813ECB4:
 	b _0813F236
 	.align 2, 0
 _0813ECCC: .4byte 0x02021C7C
-_0813ECD0: .4byte 0x085ABB28
+_0813ECD0: .4byte gText_EvolutionStoppedMessage
 _0813ECD4: .4byte 0x03005B60
 .LTask_EvolutionScene_Case20:
 	movs r0, #0
@@ -3221,7 +3221,7 @@ _0813F7D0:
 	.align 2, 0
 _0813F7F4: .4byte 0x0203A84C
 _0813F7F8: .4byte 0x02021C7C
-_0813F7FC: .4byte 0x085ABB3E
+_0813F7FC: .4byte gText_EvolutionQuestionPause
 _0813F800: .4byte 0x03005B60
 .LTask_TradeEvolutionScene_Case18:
 	movs r0, #0

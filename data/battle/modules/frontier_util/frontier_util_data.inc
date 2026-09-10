@@ -21,133 +21,133 @@ gText_SingleBattleRoomResults: @ 0x085DD2EC
 	.endif
 
 	@ asm/frontier_util.s:859 ShowTowerResultsWindow
-	.globl gText_Rom_5DD303
-gText_Rom_5DD303: @ 0x085DD303
+	.globl gText_FrontierTowerDoubleResultsTitle
+gText_FrontierTowerDoubleResultsTitle: @ 0x085DD303
 	.string "　　{0xFD}{0x01}　の　ダブル　バトルルーム　せいせき{EOS}"
-	.if (. - gText_Rom_5DD303) > 0x17
-	.error "gText_Rom_5DD303 may not grow beyond its original slot"
+	.if (. - gText_FrontierTowerDoubleResultsTitle) > 0x17
+	.error "gText_FrontierTowerDoubleResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD303) < 0x17
-	.space 0x17 - (. - gText_Rom_5DD303)
+	.if (. - gText_FrontierTowerDoubleResultsTitle) < 0x17
+	.space 0x17 - (. - gText_FrontierTowerDoubleResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:869 ShowTowerResultsWindow
-	.globl gText_Rom_5DD31A
-gText_Rom_5DD31A: @ 0x085DD31A
+	.globl gText_FrontierTowerMultiResultsTitle
+gText_FrontierTowerMultiResultsTitle: @ 0x085DD31A
 	.string "　　{0xFD}{0x01}　の　マルチ　バトルルーム　せいせき{EOS}"
-	.if (. - gText_Rom_5DD31A) > 0x17
-	.error "gText_Rom_5DD31A may not grow beyond its original slot"
+	.if (. - gText_FrontierTowerMultiResultsTitle) > 0x17
+	.error "gText_FrontierTowerMultiResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD31A) < 0x17
-	.space 0x17 - (. - gText_Rom_5DD31A)
+	.if (. - gText_FrontierTowerMultiResultsTitle) < 0x17
+	.space 0x17 - (. - gText_FrontierTowerMultiResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:877 ShowTowerResultsWindow
-	.globl gText_Rom_5DD331
-gText_Rom_5DD331: @ 0x085DD331
+	.globl gText_FrontierTowerMultiLinkResultsTitle
+gText_FrontierTowerMultiLinkResultsTitle: @ 0x085DD331
 	.string "{0xFD}{0x01}　の　つうしんマルチ　バトルルーム　せいせき{EOS}"
-	.if (. - gText_Rom_5DD331) > 0x19
-	.error "gText_Rom_5DD331 may not grow beyond its original slot"
+	.if (. - gText_FrontierTowerMultiLinkResultsTitle) > 0x19
+	.error "gText_FrontierTowerMultiLinkResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD331) < 0x19
-	.space 0x19 - (. - gText_Rom_5DD331)
+	.if (. - gText_FrontierTowerMultiLinkResultsTitle) < 0x19
+	.space 0x19 - (. - gText_FrontierTowerMultiLinkResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:1165 ShowDomeResultsWindow
-	.globl gText_Rom_5DD34A
-gText_Rom_5DD34A: @ 0x085DD34A
+	.globl gText_FrontierDomeSingleResultsTitle
+gText_FrontierDomeSingleResultsTitle: @ 0x085DD34A
 	.string "{0xFD}{0x01}　の　シングル　バトルトーナメント　せいせき{EOS}"
-	.if (. - gText_Rom_5DD34A) > 0x19
-	.error "gText_Rom_5DD34A may not grow beyond its original slot"
+	.if (. - gText_FrontierDomeSingleResultsTitle) > 0x19
+	.error "gText_FrontierDomeSingleResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD34A) < 0x19
-	.space 0x19 - (. - gText_Rom_5DD34A)
+	.if (. - gText_FrontierDomeSingleResultsTitle) < 0x19
+	.space 0x19 - (. - gText_FrontierDomeSingleResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:1175 ShowDomeResultsWindow
-	.globl gText_Rom_5DD363
-gText_Rom_5DD363: @ 0x085DD363
+	.globl gText_FrontierDomeDoubleResultsTitle
+gText_FrontierDomeDoubleResultsTitle: @ 0x085DD363
 	.string "{0xFD}{0x01}　の　ダブル　バトルトーナメント　せいせき{EOS}"
-	.if (. - gText_Rom_5DD363) > 0x18
-	.error "gText_Rom_5DD363 may not grow beyond its original slot"
+	.if (. - gText_FrontierDomeDoubleResultsTitle) > 0x18
+	.error "gText_FrontierDomeDoubleResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD363) < 0x18
-	.space 0x18 - (. - gText_Rom_5DD363)
+	.if (. - gText_FrontierDomeDoubleResultsTitle) < 0x18
+	.space 0x18 - (. - gText_FrontierDomeDoubleResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:1539 ShowPalaceResultsWindow
-	.globl gText_Rom_5DD37B
-gText_Rom_5DD37B: @ 0x085DD37B
+	.globl gText_FrontierPalaceSingleResultsTitle
+gText_FrontierPalaceSingleResultsTitle: @ 0x085DD37B
 	.string "{0xFD}{0x01}　の　シングル　バトルホール　せいせき{EOS}"
-	.if (. - gText_Rom_5DD37B) > 0x16
-	.error "gText_Rom_5DD37B may not grow beyond its original slot"
+	.if (. - gText_FrontierPalaceSingleResultsTitle) > 0x16
+	.error "gText_FrontierPalaceSingleResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD37B) < 0x16
-	.space 0x16 - (. - gText_Rom_5DD37B)
+	.if (. - gText_FrontierPalaceSingleResultsTitle) < 0x16
+	.space 0x16 - (. - gText_FrontierPalaceSingleResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:1549 ShowPalaceResultsWindow
-	.globl gText_Rom_5DD391
-gText_Rom_5DD391: @ 0x085DD391
+	.globl gText_FrontierPalaceDoubleResultsTitle
+gText_FrontierPalaceDoubleResultsTitle: @ 0x085DD391
 	.string "{0xFD}{0x01}　の　ダブル　バトルホール　せいせき{EOS}"
-	.if (. - gText_Rom_5DD391) > 0x15
-	.error "gText_Rom_5DD391 may not grow beyond its original slot"
+	.if (. - gText_FrontierPalaceDoubleResultsTitle) > 0x15
+	.error "gText_FrontierPalaceDoubleResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD391) < 0x15
-	.space 0x15 - (. - gText_Rom_5DD391)
+	.if (. - gText_FrontierPalaceDoubleResultsTitle) < 0x15
+	.space 0x15 - (. - gText_FrontierPalaceDoubleResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:1808 ShowPikeResultsWindow
-	.globl gText_Rom_5DD3A6
-gText_Rom_5DD3A6: @ 0x085DD3A6
+	.globl gText_FrontierPikeResultsTitle
+gText_FrontierPikeResultsTitle: @ 0x085DD3A6
 	.string "{0xFD}{0x01}　の　バトルゲーム　せいせき{EOS}"
-	.if (. - gText_Rom_5DD3A6) > 0x11
-	.error "gText_Rom_5DD3A6 may not grow beyond its original slot"
+	.if (. - gText_FrontierPikeResultsTitle) > 0x11
+	.error "gText_FrontierPikeResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD3A6) < 0x11
-	.space 0x11 - (. - gText_Rom_5DD3A6)
+	.if (. - gText_FrontierPikeResultsTitle) < 0x11
+	.space 0x11 - (. - gText_FrontierPikeResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:2156 ShowArenaResultsWindow
-	.globl gText_Rom_5DD3B7
-gText_Rom_5DD3B7: @ 0x085DD3B7
+	.globl gText_FrontierArenaResultsTitle
+gText_FrontierArenaResultsTitle: @ 0x085DD3B7
 	.string "{0xFD}{0x01}　の　かちぬきチームバトル　せいせき{EOS}"
-	.if (. - gText_Rom_5DD3B7) > 0x15
-	.error "gText_Rom_5DD3B7 may not grow beyond its original slot"
+	.if (. - gText_FrontierArenaResultsTitle) > 0x15
+	.error "gText_FrontierArenaResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD3B7) < 0x15
-	.space 0x15 - (. - gText_Rom_5DD3B7)
+	.if (. - gText_FrontierArenaResultsTitle) < 0x15
+	.space 0x15 - (. - gText_FrontierArenaResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:2525 ShowFactoryResultsWindow
-	.globl gText_Rom_5DD3CC
-gText_Rom_5DD3CC: @ 0x085DD3CC
+	.globl gText_FrontierFactorySingleResultsTitle
+gText_FrontierFactorySingleResultsTitle: @ 0x085DD3CC
 	.string "{0xFD}{0x01}　の　バトルトレード　シングル　せいせき{EOS}"
-	.if (. - gText_Rom_5DD3CC) > 0x17
-	.error "gText_Rom_5DD3CC may not grow beyond its original slot"
+	.if (. - gText_FrontierFactorySingleResultsTitle) > 0x17
+	.error "gText_FrontierFactorySingleResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD3CC) < 0x17
-	.space 0x17 - (. - gText_Rom_5DD3CC)
+	.if (. - gText_FrontierFactorySingleResultsTitle) < 0x17
+	.space 0x17 - (. - gText_FrontierFactorySingleResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:2535 ShowFactoryResultsWindow
-	.globl gText_Rom_5DD3E3
-gText_Rom_5DD3E3: @ 0x085DD3E3
+	.globl gText_FrontierFactoryDoubleResultsTitle
+gText_FrontierFactoryDoubleResultsTitle: @ 0x085DD3E3
 	.string "{0xFD}{0x01}　の　バトルトレード　ダブル　せいせき{EOS}"
-	.if (. - gText_Rom_5DD3E3) > 0x16
-	.error "gText_Rom_5DD3E3 may not grow beyond its original slot"
+	.if (. - gText_FrontierFactoryDoubleResultsTitle) > 0x16
+	.error "gText_FrontierFactoryDoubleResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD3E3) < 0x16
-	.space 0x16 - (. - gText_Rom_5DD3E3)
+	.if (. - gText_FrontierFactoryDoubleResultsTitle) < 0x16
+	.space 0x16 - (. - gText_FrontierFactoryDoubleResultsTitle)
 	.endif
 
 	@ asm/frontier_util.s:2826 ShowPyramidResultsWindow
-	.globl gText_Rom_5DD3F9
-gText_Rom_5DD3F9: @ 0x085DD3F9
+	.globl gText_FrontierPyramidResultsTitle
+gText_FrontierPyramidResultsTitle: @ 0x085DD3F9
 	.string "{0xFD}{0x01}　の　バトルアドベンチャー　せいせき{EOS}"
-	.if (. - gText_Rom_5DD3F9) > 0x15
-	.error "gText_Rom_5DD3F9 may not grow beyond its original slot"
+	.if (. - gText_FrontierPyramidResultsTitle) > 0x15
+	.error "gText_FrontierPyramidResultsTitle may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DD3F9) < 0x15
-	.space 0x15 - (. - gText_Rom_5DD3F9)
+	.if (. - gText_FrontierPyramidResultsTitle) < 0x15
+	.space 0x15 - (. - gText_FrontierPyramidResultsTitle)
 	.endif

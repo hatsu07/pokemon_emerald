@@ -505,7 +505,7 @@ _0814E574:
 	b _0814E788
 	.align 2, 0
 _0814E578: .4byte 0x0203886A
-_0814E57C: .4byte 0x085AAF24
+_0814E57C: .4byte gText_LinkOpponentSentOutPokemonMessage
 _0814E580: .4byte sText_Trainer1SentOutPkmn2
 _0814E584:
 	movs r0, #0x80
@@ -1738,7 +1738,7 @@ _0814F004:
 	.align 2, 0
 _0814F020: .4byte 0x02023EB3
 _0814F024: .4byte 0x020240A8
-_0814F028: .4byte 0x085AB28D
+_0814F028: .4byte gText_BattleBerryNameSuffix
 _0814F02C:
 	ldr r2, _0814F060
 	ldr r0, _0814F064
@@ -1769,7 +1769,7 @@ _0814F060: .4byte 0x020226A0
 _0814F064: .4byte 0x02024118
 _0814F068: .4byte 0x02023EB3
 _0814F06C: .4byte 0x020240A8
-_0814F070: .4byte 0x085AB28D
+_0814F070: .4byte gText_BattleBerryNameSuffix
 _0814F074:
 	ldr r4, _0814F078
 	b _0814F5DC
@@ -2847,7 +2847,7 @@ _0814F8C0: .4byte 0x020226A0
 _0814F8C4: .4byte 0x02024118
 _0814F8C8: .4byte 0x02023EB3
 _0814F8CC: .4byte 0x020240A8
-_0814F8D0: .4byte 0x085AB28D
+_0814F8D0: .4byte gText_BattleBerryNameSuffix
 _0814F8D4:
 	ldr r1, _0814F8E0
 _0814F8D6:

@@ -2106,8 +2106,8 @@ _080E8280:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8288: .4byte 0x085CCEC5
-_080E828C: .4byte 0x085CCECD
+_080E8288: .4byte gText_SomeoneNameFallback
+_080E828C: .4byte gText_EmeraldBattleTowerRecordPokemonFallback
 	thumb_func_end SanitizeEmeraldBattleTowerRecord
 
 	thumb_func_start SanitizeRubyBattleTowerRecord

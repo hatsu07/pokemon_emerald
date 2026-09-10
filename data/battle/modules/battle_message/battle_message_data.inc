@@ -936,14 +936,14 @@ sText_TwoLinkTrainersSentOutPkmn: @ 0x085AAF06
 	.byte 0x21, 0x1A, 0x00, 0xFD, 0x0C, 0x2D, 0x00, 0x08, 0x28, 0x41, 0x0C, 0x10, 0xAB, 0xFF
 
 	@ src/battle_message.c:103 sText_LinkTrainerSentOutPkmn
-	.globl gText_Rom_5AAF24
-gText_Rom_5AAF24: @ 0x085AAF24
+	.globl gText_LinkOpponentSentOutPokemonMessage
+gText_LinkOpponentSentOutPokemonMessage: @ 0x085AAF24
 	.string "{B_LINK_OPPONENT1_NAME}は\n{B_BUFF1}を くりだした！{EOS}"
-	.if (. - gText_Rom_5AAF24) > 0xf
-	.error "gText_Rom_5AAF24 may not grow beyond its original slot"
+	.if (. - gText_LinkOpponentSentOutPokemonMessage) > 0xf
+	.error "gText_LinkOpponentSentOutPokemonMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AAF24) < 0xf
-	.space 0xf - (. - gText_Rom_5AAF24)
+	.if (. - gText_LinkOpponentSentOutPokemonMessage) < 0xf
+	.space 0xf - (. - gText_LinkOpponentSentOutPokemonMessage)
 	.endif
 
 	@ src/battle_message.c:108 sText_LinkTrainerMultiSentOutPkmn
@@ -1473,14 +1473,14 @@ sText_EnigmaBerry: @ 0x085AB288
 	.endif
 
 	@ asm/battle_message.s:1734 BattleStringExpandPlaceholders
-	.globl gText_Rom_5AB28D
-gText_Rom_5AB28D: @ 0x085AB28D
+	.globl gText_BattleBerryNameSuffix
+gText_BattleBerryNameSuffix: @ 0x085AB28D
 	.string "のみ{EOS}"
-	.if (. - gText_Rom_5AB28D) > 0x3
-	.error "gText_Rom_5AB28D may not grow beyond its original slot"
+	.if (. - gText_BattleBerryNameSuffix) > 0x3
+	.error "gText_BattleBerryNameSuffix may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5AB28D) < 0x3
-	.space 0x3 - (. - gText_Rom_5AB28D)
+	.if (. - gText_BattleBerryNameSuffix) < 0x3
+	.space 0x3 - (. - gText_BattleBerryNameSuffix)
 	.endif
 
 	@ src/battle_message.c:449 battle_message_line_449

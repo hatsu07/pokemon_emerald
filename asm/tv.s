@@ -8333,7 +8333,7 @@ GetMomOrDadStringForTVMessage: @ 0x080F0B70
 _080F0BA4: .4byte 0x03005AEC
 _080F0BA8: .4byte 0x03005AF0
 _080F0BAC: .4byte 0x02021C40
-_080F0BB0: .4byte 0x085CA9E1
+_080F0BB0: .4byte gText_TVParentMom
 _080F0BB4: .4byte 0x00004003
 _080F0BB8:
 	movs r0, #5
@@ -8381,7 +8381,7 @@ _080F0C0E:
 	b _080F0C74
 	.align 2, 0
 _080F0C18: .4byte 0x02021C40
-_080F0C1C: .4byte 0x085CA9E1
+_080F0C1C: .4byte gText_TVParentMom
 _080F0C20: .4byte 0x00004003
 _080F0C24:
 	ldr r0, _080F0C30
@@ -8390,7 +8390,7 @@ _080F0C24:
 	b _080F0C74
 	.align 2, 0
 _080F0C30: .4byte 0x02021C40
-_080F0C34: .4byte 0x085CA9DE
+_080F0C34: .4byte gText_TVParentDad
 _080F0C38:
 	bl Random
 	lsls r0, r0, #0x10
@@ -8408,7 +8408,7 @@ _080F0C38:
 	b _080F0C74
 	.align 2, 0
 _080F0C5C: .4byte 0x02021C40
-_080F0C60: .4byte 0x085CA9E1
+_080F0C60: .4byte gText_TVParentMom
 _080F0C64:
 	ldr r0, _080F0C7C
 	ldr r1, _080F0C80
@@ -8422,7 +8422,7 @@ _080F0C74:
 	bx r0
 	.align 2, 0
 _080F0C7C: .4byte 0x02021C40
-_080F0C80: .4byte 0x085CA9DE
+_080F0C80: .4byte gText_TVParentDad
 	thumb_func_end GetMomOrDadStringForTVMessage
 
 	thumb_func_start HideBattleTowerReporter

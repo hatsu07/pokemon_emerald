@@ -79,7 +79,7 @@ _0816AC88: .4byte 0x0203B97C
 _0816AC8C: .4byte gPlayerPcData_085C0BB8
 _0816AC90: .4byte 0x0203B980
 _0816AC94: .4byte 0x080A8A41
-_0816AC98: .4byte 0x085C942E
+_0816AC98: .4byte gText_PCWhatDoYouWantToDo
 _0816AC9C: .4byte 0x0816ACE1
 	thumb_func_end BedroomPC
 
@@ -107,7 +107,7 @@ _0816ACC8: .4byte 0x0203B97C
 _0816ACCC: .4byte gPlayerPcData_085C0BBC
 _0816ACD0: .4byte 0x0203B980
 _0816ACD4: .4byte 0x080A8A41
-_0816ACD8: .4byte 0x085C942E
+_0816ACD8: .4byte gText_PCWhatDoYouWantToDo
 _0816ACDC: .4byte 0x0816ACE1
 	thumb_func_end PlayerPC
 
@@ -307,7 +307,7 @@ ReshowPlayerPC: @ 0x0816AE78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816AE8C: .4byte 0x085C942E
+_0816AE8C: .4byte gText_PCWhatDoYouWantToDo
 _0816AE90: .4byte 0x0816ACE1
 	thumb_func_end ReshowPlayerPC
 
@@ -2348,7 +2348,7 @@ _0816BE84:
 	bx r0
 	.align 2, 0
 _0816BE8C: .4byte gPlayerPcData_085C0C70
-_0816BE90: .4byte 0x085C9421
+_0816BE90: .4byte gText_MenuSelectorArrow
 	thumb_func_end ItemStorage_DrawSwapArrow
 
 	thumb_func_start ItemStorage_DrawItemIcon

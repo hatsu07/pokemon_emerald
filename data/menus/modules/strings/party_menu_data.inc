@@ -107,14 +107,14 @@ gJPText_AreYouSureYouWantToSpinTradeMon: @ 0x085CA276
 	.space 0x3, 0x00
 .elseif .L__inc_fragment_select_820fe9dac85f == 2
 	@ src/data/party_menu.h:807 party_menu_line_807 (+1 aliases)
-	.globl gText_Rom_5CA3DF
-gText_Rom_5CA3DF: @ 0x085CA3DF
+	.globl gText_SummarySwitchLabel
+gText_SummarySwitchLabel: @ 0x085CA3DF
 	.string "いれかえ{EOS}"
-	.if (. - gText_Rom_5CA3DF) > 0x5
-	.error "gText_Rom_5CA3DF may not grow beyond its original slot"
+	.if (. - gText_SummarySwitchLabel) > 0x5
+	.error "gText_SummarySwitchLabel may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA3DF) < 0x5
-	.space 0x5 - (. - gText_Rom_5CA3DF)
+	.if (. - gText_SummarySwitchLabel) < 0x5
+	.space 0x5 - (. - gText_SummarySwitchLabel)
 	.endif
 
 .endif

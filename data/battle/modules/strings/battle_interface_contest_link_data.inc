@@ -13,14 +13,14 @@ gBattleInterfaceData_085CC4EA: @ 0x085CC4EA
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xFC, 0x02, 0x02, 0xFF
 	@ asm/battle_interface.s:1227 UpdateLvlInHealthbox
-	.globl gText_Rom_5CC4EE
-gText_Rom_5CC4EE: @ 0x085CC4EE
+	.globl gText_HealthboxLevelPaddingSpace
+gText_HealthboxLevelPaddingSpace: @ 0x085CC4EE
 	.string "　{EOS}"
-	.if (. - gText_Rom_5CC4EE) > 0x2
-	.error "gText_Rom_5CC4EE may not grow beyond its original slot"
+	.if (. - gText_HealthboxLevelPaddingSpace) > 0x2
+	.error "gText_HealthboxLevelPaddingSpace may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CC4EE) < 0x2
-	.space 0x2 - (. - gText_Rom_5CC4EE)
+	.if (. - gText_HealthboxLevelPaddingSpace) < 0x2
+	.space 0x2 - (. - gText_HealthboxLevelPaddingSpace)
 	.endif
 
 	@ src/strings.c:719 gText_HealthboxGender_Male

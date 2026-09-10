@@ -237,7 +237,7 @@ _08012150: @ jump table
 	bx r0
 	.align 2, 0
 _080121CC: .4byte 0x02021C7C
-_080121D0: .4byte 0x082C069C
+_080121D0: .4byte gText_UnionRoomAwaitingFriendCommunication
 	thumb_func_end GetAwaitingCommunicationText
 
 	thumb_func_start IsActivityWithVariableGroupSize
@@ -580,7 +580,7 @@ _08012508: .4byte 0x082C1E58
 _0801250C: .4byte 0x020228E0
 _08012510: .4byte 0x020228E1
 _08012514: .4byte 0x02021C7C
-_08012518: .4byte 0x082C06B8
+_08012518: .4byte gText_UnionRoomWaitForPlayersStartMessage
 _0801251C:
 	ldr r0, _08012528
 	ldr r1, _0801252C
@@ -588,7 +588,7 @@ _0801251C:
 	b _08012538
 	.align 2, 0
 _08012528: .4byte 0x02021C7C
-_0801252C: .4byte 0x082C069C
+_0801252C: .4byte gText_UnionRoomAwaitingFriendCommunication
 _08012530:
 	ldr r0, _0801254C
 	ldrb r1, [r4]
@@ -4789,7 +4789,7 @@ _08014918:
 	strh r0, [r1]
 	b _080149FA
 	.align 2, 0
-_08014974: .4byte 0x082C064C
+_08014974: .4byte gText_UnionRoomRestartProcedureMessage
 _08014978: .4byte 0x02037290
 .LTask_SendMysteryGift_Case15:
 	bl RfuGetStatus
@@ -5247,7 +5247,7 @@ _08014D72:
 	strh r0, [r1]
 	b _08014DA8
 	.align 2, 0
-_08014D84: .4byte 0x082C064C
+_08014D84: .4byte gText_UnionRoomRestartProcedureMessage
 _08014D88: .4byte 0x02037290
 .LTask_CardOrNewsWithFriend_Case11:
 	ldrb r0, [r7, #8]
@@ -9857,7 +9857,7 @@ _08017344:
 	bx r0
 	.align 2, 0
 _08017354: .4byte 0x02021C7C
-_08017358: .4byte 0x082C0644
+_08017358: .4byte gText_UnionRoomGroupMemberColon
 _0801735C: .4byte 0x082C0648
 	thumb_func_end PrintGroupMemberOnWindow
 

@@ -1,11 +1,11 @@
-	.globl gText_Rom_30F76C
-gText_Rom_30F76C: @ 0x0830F76C
+	.globl gText_BerryBlenderLocalWomanName
+gText_BerryBlenderLocalWomanName: @ 0x0830F76C
 	.string "おばさん{EOS}"
-	.if (. - gText_Rom_30F76C) > 0x5
-	.error "gText_Rom_30F76C may not grow beyond its original slot"
+	.if (. - gText_BerryBlenderLocalWomanName) > 0x5
+	.error "gText_BerryBlenderLocalWomanName may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30F76C) < 0x5
-	.space 0x5 - (. - gText_Rom_30F76C)
+	.if (. - gText_BerryBlenderLocalWomanName) < 0x5
+	.space 0x5 - (. - gText_BerryBlenderLocalWomanName)
 	.endif
 	@ analyzed canonical ROM range 0x0830F771-0x0830F77B
 	@ structured u8 payload; no safe higher-level semantic type was provable

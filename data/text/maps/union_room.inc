@@ -1,12 +1,12 @@
 	@ asm/union_room.s:9786 PrintGroupMemberOnWindow
-	.globl gText_Rom_2C0644
-gText_Rom_2C0644: @ 0x082C0644
+	.globl gText_UnionRoomGroupMemberColon
+gText_UnionRoomGroupMemberColon: @ 0x082C0644
 	.string ":{EOS}"
-	.if (. - gText_Rom_2C0644) > 0x2
-	.error "gText_Rom_2C0644 may not grow beyond its original slot"
+	.if (. - gText_UnionRoomGroupMemberColon) > 0x2
+	.error "gText_UnionRoomGroupMemberColon may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2C0644) < 0x2
-	.space 0x2 - (. - gText_Rom_2C0644)
+	.if (. - gText_UnionRoomGroupMemberColon) < 0x2
+	.space 0x2 - (. - gText_UnionRoomGroupMemberColon)
 	.endif
 	.space 0x2, 0x00
 	.globl sText_ID
@@ -16,14 +16,14 @@ sText_ID:
 	.byte 0 @ alignment
 
 	@ asm/union_room.s:5239 Task_CardOrNewsWithFriend
-	.globl gText_Rom_2C064C
-gText_Rom_2C064C: @ 0x082C064C
+	.globl gText_UnionRoomRestartProcedureMessage
+gText_UnionRoomRestartProcedureMessage: @ 0x082C064C
 	.string "もういちど　さいしょから\nてつづきを　やりなおして　ください{EOS}"
-	.if (. - gText_Rom_2C064C) > 0x1f
-	.error "gText_Rom_2C064C may not grow beyond its original slot"
+	.if (. - gText_UnionRoomRestartProcedureMessage) > 0x1f
+	.error "gText_UnionRoomRestartProcedureMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2C064C) < 0x1f
-	.space 0x1f - (. - gText_Rom_2C064C)
+	.if (. - gText_UnionRoomRestartProcedureMessage) < 0x1f
+	.space 0x1f - (. - gText_UnionRoomRestartProcedureMessage)
 	.endif
 	.space 0x1, 0x00
 	.globl sText_WirelessSearchCanceled
@@ -35,26 +35,26 @@ sText_AwaitingCommunication2:
 	.space 3, 0 @ alignment
 
 	@ asm/union_room.s:233 GetAwaitingCommunicationText
-	.globl gText_Rom_2C069C
-gText_Rom_2C069C: @ 0x082C069C
+	.globl gText_UnionRoomAwaitingFriendCommunication
+gText_UnionRoomAwaitingFriendCommunication: @ 0x082C069C
 	.string "{STR_VAR_1}！\nともだちからの　れんらくを　まっています{EOS}"
-	.if (. - gText_Rom_2C069C) > 0x19
-	.error "gText_Rom_2C069C may not grow beyond its original slot"
+	.if (. - gText_UnionRoomAwaitingFriendCommunication) > 0x19
+	.error "gText_UnionRoomAwaitingFriendCommunication may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2C069C) < 0x19
-	.space 0x19 - (. - gText_Rom_2C069C)
+	.if (. - gText_UnionRoomAwaitingFriendCommunication) < 0x19
+	.space 0x19 - (. - gText_UnionRoomAwaitingFriendCommunication)
 	.endif
 	.space 0x3, 0x00
 
 	@ asm/union_room.s:574 Task_TryBecomeLinkLeader
-	.globl gText_Rom_2C06B8
-gText_Rom_2C06B8: @ 0x082C06B8
+	.globl gText_UnionRoomWaitForPlayersStartMessage
+gText_UnionRoomWaitForPlayersStartMessage: @ 0x082C06B8
 	.string "{STR_VAR_1}！　れんらくまち！\nにんずうが　そろったら　STARTボタン{EOS}"
-	.if (. - gText_Rom_2C06B8) > 0x21
-	.error "gText_Rom_2C06B8 may not grow beyond its original slot"
+	.if (. - gText_UnionRoomWaitForPlayersStartMessage) > 0x21
+	.error "gText_UnionRoomWaitForPlayersStartMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_2C06B8) < 0x21
-	.space 0x21 - (. - gText_Rom_2C06B8)
+	.if (. - gText_UnionRoomWaitForPlayersStartMessage) < 0x21
+	.space 0x21 - (. - gText_UnionRoomWaitForPlayersStartMessage)
 	.endif
 	.space 0x3, 0x00
 

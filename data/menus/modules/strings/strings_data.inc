@@ -917,14 +917,14 @@ gText_BerryPickingResults: @ 0x085CCD34
 .elseif .L__inc_fragment_select_b2cc841df96b == 11
 
 	@ src/data/party_menu.h:796 party_menu_line_796 (+2 aliases)
-	.globl gText_Rom_5DC0ED
-gText_Rom_5DC0ED: @ 0x085DC0ED
+	.globl gText_BattleFactorySwapSummaryOption
+gText_BattleFactorySwapSummaryOption: @ 0x085DC0ED
 	.string "つよさをみる{EOS}"
-	.if (. - gText_Rom_5DC0ED) > 0x7
-	.error "gText_Rom_5DC0ED may not grow beyond its original slot"
+	.if (. - gText_BattleFactorySwapSummaryOption) > 0x7
+	.error "gText_BattleFactorySwapSummaryOption may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DC0ED) < 0x7
-	.space 0x7 - (. - gText_Rom_5DC0ED)
+	.if (. - gText_BattleFactorySwapSummaryOption) < 0x7
+	.space 0x7 - (. - gText_BattleFactorySwapSummaryOption)
 	.endif
 
 	@ src/strings.c:998 gText_Others2 (+1 aliases)
@@ -954,14 +954,14 @@ gText_QuitSwapping: @ 0x085DC0FB
 	.string "はい{EOS}"
 
 	@ src/data/script_menu.h:637 script_menu_line_637 (+3 aliases)
-	.globl gText_Rom_5DC10F
-gText_Rom_5DC10F: @ 0x085DC10F
+	.globl gText_BattleFactorySwapNo
+gText_BattleFactorySwapNo: @ 0x085DC10F
 	.string "いいえ{EOS}"
-	.if (. - gText_Rom_5DC10F) > 0x4
-	.error "gText_Rom_5DC10F may not grow beyond its original slot"
+	.if (. - gText_BattleFactorySwapNo) > 0x4
+	.error "gText_BattleFactorySwapNo may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DC10F) < 0x4
-	.space 0x4 - (. - gText_Rom_5DC10F)
+	.if (. - gText_BattleFactorySwapNo) < 0x4
+	.space 0x4 - (. - gText_BattleFactorySwapNo)
 	.endif
 
 	@ src/strings.c:1013 gText_PkmnForSwap
@@ -1031,11 +1031,11 @@ gText_Lv502: @ 0x085DD40E
 
 	@ src/data/script_menu.h:644 script_menu_line_644 (+4 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_Rom_5DD415
-gText_Rom_5DD415: @ 0x085DD415
+	.globl gText_FrontierOpenLevelResultsLabel
+gText_FrontierOpenLevelResultsLabel: @ 0x085DD415
 	.string "オープンレベル{EOS}"
-	.if (. - gText_Rom_5DD415) != 0x8
-	.error "gText_Rom_5DD415 must retain its original byte length"
+	.if (. - gText_FrontierOpenLevelResultsLabel) != 0x8
+	.error "gText_FrontierOpenLevelResultsLabel must retain its original byte length"
 	.endif
 
 	@ src/strings.c:892 gText_WinStreak

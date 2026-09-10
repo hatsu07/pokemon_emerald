@@ -859,7 +859,7 @@ _081A1CDC:
 	b _081A1D14
 	.align 2, 0
 _081A1CEC: .4byte 0x02021C7C
-_081A1CF0: .4byte 0x085DD303
+_081A1CF0: .4byte gText_FrontierTowerDoubleResultsTitle
 _081A1CF4:
 	cmp r6, #2
 	bne _081A1D0C
@@ -869,7 +869,7 @@ _081A1CF4:
 	b _081A1D14
 	.align 2, 0
 _081A1D04: .4byte 0x02021C7C
-_081A1D08: .4byte 0x085DD31A
+_081A1D08: .4byte gText_FrontierTowerMultiResultsTitle
 _081A1D0C:
 	ldr r0, _081A1DC4
 	ldr r1, _081A1DC8
@@ -956,10 +956,10 @@ _081A1D56:
 	bx r0
 	.align 2, 0
 _081A1DC4: .4byte 0x02021C7C
-_081A1DC8: .4byte 0x085DD331
+_081A1DC8: .4byte gText_FrontierTowerMultiLinkResultsTitle
 _081A1DCC: .4byte 0x0203A840
 _081A1DD0: .4byte 0x085DD40E
-_081A1DD4: .4byte 0x085DD415
+_081A1DD4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowTowerResultsWindow
 
@@ -1167,7 +1167,7 @@ ShowDomeResultsWindow: @ 0x081A1F30
 _081A1F68: .4byte 0x0203A840
 _081A1F6C: .4byte gFrontierUtilData_085DD2A8
 _081A1F70: .4byte 0x02021C7C
-_081A1F74: .4byte 0x085DD34A
+_081A1F74: .4byte gText_FrontierDomeSingleResultsTitle
 _081A1F78:
 	ldr r0, _081A2094
 	ldr r1, _081A2098
@@ -1301,10 +1301,10 @@ _081A1FC4:
 	bx r0
 	.align 2, 0
 _081A2094: .4byte 0x02021C7C
-_081A2098: .4byte 0x085DD363
+_081A2098: .4byte gText_FrontierDomeDoubleResultsTitle
 _081A209C: .4byte 0x0203A840
 _081A20A0: .4byte 0x085DD40E
-_081A20A4: .4byte 0x085DD415
+_081A20A4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A20A8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A20AC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 _081A20B0: .4byte 0x03005AF0
@@ -1541,7 +1541,7 @@ ShowPalaceResultsWindow: @ 0x081A2250
 _081A2280: .4byte 0x0203A840
 _081A2284: .4byte gFrontierUtilData_085DD2B0
 _081A2288: .4byte 0x02021C7C
-_081A228C: .4byte 0x085DD37B
+_081A228C: .4byte gText_FrontierPalaceSingleResultsTitle
 _081A2290:
 	ldr r0, _081A2348
 	ldr r1, _081A234C
@@ -1627,10 +1627,10 @@ _081A22DA:
 	bx r0
 	.align 2, 0
 _081A2348: .4byte 0x02021C7C
-_081A234C: .4byte 0x085DD391
+_081A234C: .4byte gText_FrontierPalaceDoubleResultsTitle
 _081A2350: .4byte 0x0203A840
 _081A2354: .4byte 0x085DD40E
-_081A2358: .4byte 0x085DD415
+_081A2358: .4byte gText_FrontierOpenLevelResultsLabel
 _081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowPalaceResultsWindow
 
@@ -1925,9 +1925,9 @@ _081A24FE:
 _081A25BC: .4byte 0x0203A840
 _081A25C0: .4byte gFrontierUtilData_085DD2B8
 _081A25C4: .4byte 0x02021C7C
-_081A25C8: .4byte 0x085DD3A6
+_081A25C8: .4byte gText_FrontierPikeResultsTitle
 _081A25CC: .4byte 0x085DD40E
-_081A25D0: .4byte 0x085DD415
+_081A25D0: .4byte gText_FrontierOpenLevelResultsLabel
 _081A25D4: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A25D8: .4byte gEasyChatWordJP_Conditions_Saikou_Copy_Rom_5DD42A
 _081A25DC: .4byte 0x085DD458
@@ -2212,9 +2212,9 @@ _081A2828: .4byte 0x0203A840
 _081A282C: .4byte gFrontierUtilData_085DD2C0
 _081A2830: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A2834: .4byte 0x02021C7C
-_081A2838: .4byte 0x085DD3B7
+_081A2838: .4byte gText_FrontierArenaResultsTitle
 _081A283C: .4byte 0x085DD40E
-_081A2840: .4byte 0x085DD415
+_081A2840: .4byte gText_FrontierOpenLevelResultsLabel
 	thumb_func_end ShowArenaResultsWindow
 
 	thumb_func_start FactoryPrintStreak
@@ -2527,7 +2527,7 @@ ShowFactoryResultsWindow: @ 0x081A2A78
 _081A2AA8: .4byte 0x0203A840
 _081A2AAC: .4byte gFrontierUtilData_085DD2C8
 _081A2AB0: .4byte 0x02021C7C
-_081A2AB4: .4byte 0x085DD3CC
+_081A2AB4: .4byte gText_FrontierFactorySingleResultsTitle
 _081A2AB8:
 	ldr r0, _081A2B80
 	ldr r1, _081A2B84
@@ -2621,11 +2621,11 @@ _081A2B14:
 	bx r0
 	.align 2, 0
 _081A2B80: .4byte 0x02021C7C
-_081A2B84: .4byte 0x085DD3E3
+_081A2B84: .4byte gText_FrontierFactoryDoubleResultsTitle
 _081A2B88: .4byte 0x0203A840
 _081A2B8C: .4byte 0x085DD40E
 _081A2B90: .4byte 0x085DD438
-_081A2B94: .4byte 0x085DD415
+_081A2B94: .4byte gText_FrontierOpenLevelResultsLabel
 _081A2B98: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowFactoryResultsWindow
 
@@ -2901,9 +2901,9 @@ _081A2D64:
 _081A2DC8: .4byte 0x0203A840
 _081A2DCC: .4byte gFrontierUtilData_085DD2D0
 _081A2DD0: .4byte 0x02021C7C
-_081A2DD4: .4byte 0x085DD3F9
+_081A2DD4: .4byte gText_FrontierPyramidResultsTitle
 _081A2DD8: .4byte 0x085DD40E
-_081A2DDC: .4byte 0x085DD415
+_081A2DDC: .4byte gText_FrontierOpenLevelResultsLabel
 _081A2DE0: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 	thumb_func_end ShowPyramidResultsWindow
 
@@ -3081,7 +3081,7 @@ _081A2F54: .4byte 0x0203A840
 _081A2F58: .4byte gFrontierUtilData_085DD2D8
 _081A2F5C: .4byte 0x02021C7C
 _081A2F60: .4byte 0x085CCEA5
-_081A2F64: .4byte 0x085CCEB9
+_081A2F64: .4byte gText_FrontierRankingFirstPlaceLabel
 _081A2F68: .4byte 0x085CCEBC
 _081A2F6C: .4byte 0x085CCEBF
 _081A2F70: .4byte 0x085CCEC2
@@ -4606,7 +4606,7 @@ _081A3B94:
 	b _081A3BF4
 	.align 2, 0
 _081A3BBC: .4byte 0x02021C40
-_081A3BC0: .4byte 0x085ABC6C
+_081A3BC0: .4byte gText_FrontierBannedSpeciesSeparatorSpace
 _081A3BC4: .4byte 0x082EA31C
 _081A3BC8:
 	cmp r4, #8
@@ -4640,7 +4640,7 @@ _081A3BFC:
 	bx r1
 	.align 2, 0
 _081A3C04: .4byte 0x02021C40
-_081A3C08: .4byte 0x085ABC6C
+_081A3C08: .4byte gText_FrontierBannedSpeciesSeparatorSpace
 	thumb_func_end AppendCaughtBannedMonSpeciesName
 
 	thumb_func_start AppendIfValid

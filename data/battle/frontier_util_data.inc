@@ -1,13 +1,13 @@
 
 	@ asm/frontier_util.s:4588 AppendCaughtBannedMonSpeciesName
-	.globl gText_Rom_5ABC6C
-gText_Rom_5ABC6C: @ 0x085ABC6C
+	.globl gText_FrontierBannedSpeciesSeparatorSpace
+gText_FrontierBannedSpeciesSeparatorSpace: @ 0x085ABC6C
 	.string "　{EOS}"
-	.if (. - gText_Rom_5ABC6C) > 0x2
-	.error "gText_Rom_5ABC6C may not grow beyond its original slot"
+	.if (. - gText_FrontierBannedSpeciesSeparatorSpace) > 0x2
+	.error "gText_FrontierBannedSpeciesSeparatorSpace may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5ABC6C) < 0x2
-	.space 0x2 - (. - gText_Rom_5ABC6C)
+	.if (. - gText_FrontierBannedSpeciesSeparatorSpace) < 0x2
+	.space 0x2 - (. - gText_FrontierBannedSpeciesSeparatorSpace)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ABC6E: frontier_util.s: AppendCaughtBannedMonSpeciesName
 	.globl gFrontierUtilData_085ABC6E

@@ -809,14 +809,14 @@ ExpandPlaceholder_RivalName: @ 0x08008D68
 	b _08008D82
 	.align 2, 0
 _08008D78: .4byte 0x03005AF0
-_08008D7C: .4byte 0x085C8C5A
+_08008D7C: .4byte gText_RivalNameBrendan
 _08008D80:
 	ldr r0, _08008D88
 _08008D82:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08008D88: .4byte 0x085C8C5E
+_08008D88: .4byte gText_RivalNameMay
 	thumb_func_end ExpandPlaceholder_RivalName
 
 	thumb_func_start ExpandPlaceholder_Version

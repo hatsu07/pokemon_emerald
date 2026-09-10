@@ -979,7 +979,7 @@ _081AE848:
 	bl ListMenuPrint
 	b _081AE8E4
 	.align 2, 0
-_081AE858: .4byte 0x085C9421
+_081AE858: .4byte gText_MenuSelectorArrow
 _081AE85C:
 	ldrb r0, [r6, #0x1e]
 	cmp r0, #0xff

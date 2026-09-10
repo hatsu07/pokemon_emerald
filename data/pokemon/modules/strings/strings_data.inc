@@ -41,14 +41,14 @@ sScriptMenuText_BattleTrainers: @ 0x085CAFEF
 .elseif .L__inc_fragment_select_b29255c2087d == 3
 
 	@ asm/frontier_util.s:2944 PrintHallRecords
-	.globl gText_Rom_5CCEB9
-gText_Rom_5CCEB9: @ 0x085CCEB9
+	.globl gText_FrontierRankingFirstPlaceLabel
+gText_FrontierRankingFirstPlaceLabel: @ 0x085CCEB9
 	.string "1い{EOS}"
-	.if (. - gText_Rom_5CCEB9) > 0x3
-	.error "gText_Rom_5CCEB9 may not grow beyond its original slot"
+	.if (. - gText_FrontierRankingFirstPlaceLabel) > 0x3
+	.error "gText_FrontierRankingFirstPlaceLabel may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCEB9) < 0x3
-	.space 0x3 - (. - gText_Rom_5CCEB9)
+	.if (. - gText_FrontierRankingFirstPlaceLabel) < 0x3
+	.space 0x3 - (. - gText_FrontierRankingFirstPlaceLabel)
 	.endif
 
 	@ src/strings.c:855 gText_2nd
@@ -86,25 +86,25 @@ gText_4th: @ 0x085CCEC2
 .elseif .L__inc_fragment_select_b29255c2087d == 4
 
 	@ asm/mauville_old_man.s:1144 StorytellerDisplayStory
-	.globl gText_Rom_5CCEC5
-gText_Rom_5CCEC5: @ 0x085CCEC5
+	.globl gText_SomeoneNameFallback
+gText_SomeoneNameFallback: @ 0x085CCEC5
 	.string "someone{EOS}"
-	.if (. - gText_Rom_5CCEC5) > 0x8
-	.error "gText_Rom_5CCEC5 may not grow beyond its original slot"
+	.if (. - gText_SomeoneNameFallback) > 0x8
+	.error "gText_SomeoneNameFallback may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCEC5) < 0x8
-	.space 0x8 - (. - gText_Rom_5CCEC5)
+	.if (. - gText_SomeoneNameFallback) < 0x8
+	.space 0x8 - (. - gText_SomeoneNameFallback)
 	.endif
 
 	@ asm/record_mixing.s:3855 SanitizeEmeraldBattleTowerRecord
-	.globl gText_Rom_5CCECD
-gText_Rom_5CCECD: @ 0x085CCECD
+	.globl gText_EmeraldBattleTowerRecordPokemonFallback
+gText_EmeraldBattleTowerRecordPokemonFallback: @ 0x085CCECD
 	.string "pokemon{EOS}"
-	.if (. - gText_Rom_5CCECD) > 0x8
-	.error "gText_Rom_5CCECD may not grow beyond its original slot"
+	.if (. - gText_EmeraldBattleTowerRecordPokemonFallback) > 0x8
+	.error "gText_EmeraldBattleTowerRecordPokemonFallback may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CCECD) < 0x8
-	.space 0x8 - (. - gText_Rom_5CCECD)
+	.if (. - gText_EmeraldBattleTowerRecordPokemonFallback) < 0x8
+	.space 0x8 - (. - gText_EmeraldBattleTowerRecordPokemonFallback)
 	.endif
 
 	@ src/strings.c:860 gJPText_MysteryGift
@@ -216,14 +216,14 @@ gJPText_AllowEReaderToLoadCard: @ 0x085CCFF2
 .elseif .L__inc_fragment_select_b29255c2087d == 6
 
 	@ asm/ereader_screen.s:807 Task_EReader
-	.globl gText_Rom_5CD010
-gText_Rom_5CD010: @ 0x085CD010
+	.globl gText_EReaderConnectionComplete
+gText_EReaderConnectionComplete: @ 0x085CD010
 	.string "つうしん　しゅうりょう！{EOS}"
-	.if (. - gText_Rom_5CD010) > 0xd
-	.error "gText_Rom_5CD010 may not grow beyond its original slot"
+	.if (. - gText_EReaderConnectionComplete) > 0xd
+	.error "gText_EReaderConnectionComplete may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CD010) < 0xd
-	.space 0xd - (. - gText_Rom_5CD010)
+	.if (. - gText_EReaderConnectionComplete) < 0xd
+	.space 0xd - (. - gText_EReaderConnectionComplete)
 	.endif
 
 	@ src/strings.c:874 gJPText_NewTrainerHasComeToHoenn

@@ -4647,50 +4647,50 @@ sIngameTradeMail: @ 0x0830D204
 	@ mail 2
 	.2byte 0x013B, 0x0800, 0x0C01, 0x2A34, 0x1034, 0x262D, 0x1421, 0x0418, 0x103E, 0x0000
 
-	.globl gText_Rom_30D240
+	.globl gText_TradeSendPokemonMessage
 .elseif .L__inc_fragment_select_826ea214a185 == 7
 	@ asm/trade.s:9631 DoTradeAnim_Cable
-	.globl gText_Rom_30D240
-gText_Rom_30D240: @ 0x0830D240
+	.globl gText_TradeSendPokemonMessage
+gText_TradeSendPokemonMessage: @ 0x0830D240
 	.string "{0xFD}{0x02}に\n{0xFD}{0x03}を　おくります！{EOS}"
-	.if (. - gText_Rom_30D240) > 0xf
-	.error "gText_Rom_30D240 may not grow beyond its original slot"
+	.if (. - gText_TradeSendPokemonMessage) > 0xf
+	.error "gText_TradeSendPokemonMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30D240) < 0xf
-	.space 0xf - (. - gText_Rom_30D240)
+	.if (. - gText_TradeSendPokemonMessage) < 0xf
+	.space 0xf - (. - gText_TradeSendPokemonMessage)
 	.endif
 
 	@ asm/trade.s:9700 DoTradeAnim_Cable
-	.globl gText_Rom_30D24F
-gText_Rom_30D24F: @ 0x0830D24F
+	.globl gText_TradeByeByePokemonMessage
+gText_TradeByeByePokemonMessage: @ 0x0830D24F
 	.string "ばいばい　{0xFD}{0x03}！{EOS}"
-	.if (. - gText_Rom_30D24F) > 0x9
-	.error "gText_Rom_30D24F may not grow beyond its original slot"
+	.if (. - gText_TradeByeByePokemonMessage) > 0x9
+	.error "gText_TradeByeByePokemonMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30D24F) < 0x9
-	.space 0x9 - (. - gText_Rom_30D24F)
+	.if (. - gText_TradeByeByePokemonMessage) < 0x9
+	.space 0x9 - (. - gText_TradeByeByePokemonMessage)
 	.endif
 
 	@ asm/trade.s:11177 DoTradeAnim_Cable
-	.globl gText_Rom_30D258
-gText_Rom_30D258: @ 0x0830D258
+	.globl gText_TradeReceivePokemonMessage
+gText_TradeReceivePokemonMessage: @ 0x0830D258
 	.string "{0xFD}{0x02}から\n{0xFD}{0x04}が　おくられてきた！{EOS}"
-	.if (. - gText_Rom_30D258) > 0x12
-	.error "gText_Rom_30D258 may not grow beyond its original slot"
+	.if (. - gText_TradeReceivePokemonMessage) > 0x12
+	.error "gText_TradeReceivePokemonMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30D258) < 0x12
-	.space 0x12 - (. - gText_Rom_30D258)
+	.if (. - gText_TradeReceivePokemonMessage) < 0x12
+	.space 0x12 - (. - gText_TradeReceivePokemonMessage)
 	.endif
 
 	@ asm/trade.s:11253 DoTradeAnim_Cable
-	.globl gText_Rom_30D26A
-gText_Rom_30D26A: @ 0x0830D26A
+	.globl gText_TradeTakeGoodCareOfPokemonMessage
+gText_TradeTakeGoodCareOfPokemonMessage: @ 0x0830D26A
 	.string "{0xFD}{0x04}を　かわいがって　あげてね！{EOS}"
-	.if (. - gText_Rom_30D26A) > 0x11
-	.error "gText_Rom_30D26A may not grow beyond its original slot"
+	.if (. - gText_TradeTakeGoodCareOfPokemonMessage) > 0x11
+	.error "gText_TradeTakeGoodCareOfPokemonMessage may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30D26A) < 0x11
-	.space 0x11 - (. - gText_Rom_30D26A)
+	.if (. - gText_TradeTakeGoodCareOfPokemonMessage) < 0x11
+	.space 0x11 - (. - gText_TradeTakeGoodCareOfPokemonMessage)
 	.endif
 	.space 0x1, 0x00
 .elseif .L__inc_fragment_select_826ea214a185 == 8

@@ -1,12 +1,12 @@
 	@ src/data/party_menu.h:796 party_menu_line_796 (+2 aliases)
-	.globl gText_Rom_5DBBE4
-gText_Rom_5DBBE4: @ 0x085DBBE4
+	.globl gText_BattleFactorySelectSummaryOption
+gText_BattleFactorySelectSummaryOption: @ 0x085DBBE4
 	.string "つよさをみる{EOS}"
-	.if (. - gText_Rom_5DBBE4) > 0x7
-	.error "gText_Rom_5DBBE4 may not grow beyond its original slot"
+	.if (. - gText_BattleFactorySelectSummaryOption) > 0x7
+	.error "gText_BattleFactorySelectSummaryOption may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DBBE4) < 0x7
-	.space 0x7 - (. - gText_Rom_5DBBE4)
+	.if (. - gText_BattleFactorySelectSummaryOption) < 0x7
+	.space 0x7 - (. - gText_BattleFactorySelectSummaryOption)
 	.endif
 
 	@ src/strings.c:998 gText_Others2 (+1 aliases)
@@ -21,14 +21,14 @@ gText_Others2: @ 0x085DBBEB
 	.endif
 
 	@ src/data/party_menu.h:810 party_menu_line_810 (+1 aliases)
-	.globl gText_Rom_5DBBF2
-gText_Rom_5DBBF2: @ 0x085DBBF2
+	.globl gText_BattleFactorySelectDeselect
+gText_BattleFactorySelectDeselect: @ 0x085DBBF2
 	.string "はずす{EOS}"
-	.if (. - gText_Rom_5DBBF2) > 0x4
-	.error "gText_Rom_5DBBF2 may not grow beyond its original slot"
+	.if (. - gText_BattleFactorySelectDeselect) > 0x4
+	.error "gText_BattleFactorySelectDeselect may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DBBF2) < 0x4
-	.space 0x4 - (. - gText_Rom_5DBBF2)
+	.if (. - gText_BattleFactorySelectDeselect) < 0x4
+	.space 0x4 - (. - gText_BattleFactorySelectDeselect)
 	.endif
 
 	@ src/strings.c:1000 gText_TheseThreePkmnOkay
@@ -45,14 +45,14 @@ gText_TheseThreePkmnOkay: @ 0x085DBBF6
 	.string "はい{EOS}"
 
 	@ src/data/script_menu.h:637 script_menu_line_637 (+3 aliases)
-	.globl gText_Rom_5DBC0D
-gText_Rom_5DBC0D: @ 0x085DBC0D
+	.globl gText_BattleFactorySelectNo
+gText_BattleFactorySelectNo: @ 0x085DBC0D
 	.string "いいえ{EOS}"
-	.if (. - gText_Rom_5DBC0D) > 0x4
-	.error "gText_Rom_5DBC0D may not grow beyond its original slot"
+	.if (. - gText_BattleFactorySelectNo) > 0x4
+	.error "gText_BattleFactorySelectNo may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DBC0D) < 0x4
-	.space 0x4 - (. - gText_Rom_5DBC0D)
+	.if (. - gText_BattleFactorySelectNo) < 0x4
+	.space 0x4 - (. - gText_BattleFactorySelectNo)
 	.endif
 
 	@ src/strings.c:1003 gText_CantSelectSamePkmn

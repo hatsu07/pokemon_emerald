@@ -2151,7 +2151,7 @@ _08021A28: .4byte sBerryCrushResultsTexts
 _08021A2C: .4byte 0x02021C7C
 _08021A30: .4byte gBerryCrushData_082C5EF0
 _08021A34: .4byte 0x02021C68
-_08021A38: .4byte 0x085CC9C8
+_08021A38: .4byte gText_BerryCrushFirstPlaceHighlightedPrefix
 _08021A3C:
 	ldr r0, _08021AAC
 	ldr r1, _08021AB0
@@ -2208,7 +2208,7 @@ _08021A9A:
 	bx r0
 	.align 2, 0
 _08021AAC: .4byte 0x02021C68
-_08021AB0: .4byte 0x085CC9D4
+_08021AB0: .4byte gText_BerryCrushFirstPlacePrefix
 _08021AB4: .4byte 0x02021C7C
 _08021AB8: .4byte gBerryCrushData_082C5EF0
 	thumb_func_end PrintResultsText
@@ -2485,14 +2485,14 @@ _08021CFC: .4byte 0x085CCA14
 _08021D00: .4byte 0x02021C40
 _08021D04: .4byte 0x02021C54
 _08021D08: .4byte 0x02021C7C
-_08021D0C: .4byte 0x085CCA0C
+_08021D0C: .4byte gText_BerryCrushResultValuePair
 _08021D10: .4byte 0x085CCA08
 _08021D14: .4byte gBerryCrushData_085CCA04
 _08021D18: .4byte 0x085CC9F4
 _08021D1C: .4byte 0x085CCA20
 _08021D20: .4byte sBerryCrushPressingSpeedConversionTable
 _08021D24: .4byte 0x000F4240
-_08021D28: .4byte 0x085CCA18
+_08021D28: .4byte gText_BerryCrushRankingValuePair
 _08021D2C: .4byte gBerryCrushData_082C5EFF
 _08021D30:
 	movs r0, #0xd3
@@ -3060,7 +3060,7 @@ _080221CC: .4byte 0x085CCA20
 _080221D0: .4byte sBerryCrushPressingSpeedConversionTable
 _080221D4: .4byte 0x000F4240
 _080221D8: .4byte 0x02021C54
-_080221DC: .4byte 0x085CCA18
+_080221DC: .4byte gText_BerryCrushRankingValuePair
 _080221E0:
 	ldr r0, _080221F0
 	ldrh r1, [r0, #0x2e]

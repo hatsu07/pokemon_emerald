@@ -125,7 +125,7 @@ CopyItemName: @ 0x080D5EC8
 	bl StringAppend
 	b _080D5EFC
 	.align 2, 0
-_080D5EEC: .4byte 0x085C9440
+_080D5EEC: .4byte gText_ItemBerryNameSuffix
 _080D5EF0:
 	bl ItemId_GetName
 	adds r1, r0, #0

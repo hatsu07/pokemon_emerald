@@ -1,13 +1,13 @@
 
 	@ asm/battle_factory_screen.s:8862 Swap_EraseSpeciesAtFadeWindow
-	.globl gText_Rom_5DC13C
-gText_Rom_5DC13C: @ 0x085DC13C
+	.globl gText_BattleFactorySwapEraseSpeciesPadding
+gText_BattleFactorySwapEraseSpeciesPadding: @ 0x085DC13C
 	.string "　　　　{EOS}"
-	.if (. - gText_Rom_5DC13C) > 0x5
-	.error "gText_Rom_5DC13C may not grow beyond its original slot"
+	.if (. - gText_BattleFactorySwapEraseSpeciesPadding) > 0x5
+	.error "gText_BattleFactorySwapEraseSpeciesPadding may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5DC13C) < 0x5
-	.space 0x5 - (. - gText_Rom_5DC13C)
+	.if (. - gText_BattleFactorySwapEraseSpeciesPadding) < 0x5
+	.space 0x5 - (. - gText_BattleFactorySwapEraseSpeciesPadding)
 	.endif
 
 	@ src/strings.c:1019 gText_SamePkmnInPartyAlready

@@ -10342,7 +10342,7 @@ _08029590: .4byte 0x020229AC
 _08029594: .4byte 0x082CEC68
 _08029598: .4byte sDodrioBerryPickingRankingYCoords
 _0802959C: .4byte sDodrioBerryPickingTextColorTable
-_080295A0: .4byte 0x085CCDE7
+_080295A0: .4byte gText_DodrioBerryPickingPointsSuffix
 	thumb_func_end PrintRankedScores
 
 	thumb_func_start ShowResults
@@ -10596,7 +10596,7 @@ _080297D0: .4byte 0x020229AC
 _080297D4: .4byte 0x00003008
 _080297D8: .4byte 0x00003009
 _080297DC: .4byte 0x085CCD34
-_080297E0: .4byte 0x085CCD45
+_080297E0: .4byte gText_DodrioBerryPickingScoreThresholds
 _080297E4: .4byte sDodrioBerryPickingResultsYCoords
 _080297E8: .4byte sDodrioBerryPickingTextColorTable
 _080297EC: .4byte 0x02021C7C
@@ -11342,10 +11342,10 @@ _08029DDC:
 	.align 2, 0
 _08029E84: .4byte 0x00003008
 _08029E88: .4byte 0x00003009
-_08029E8C: .4byte 0x085CCDBD
+_08029E8C: .4byte gText_DodrioBerryPickingPlayAgainPrompt
 _08029E90: .4byte 0x085CAAD8
 _08029E94: .4byte 0x085CAADB
-_08029E98: .4byte 0x085C9421
+_08029E98: .4byte gText_MenuSelectorArrow
 _08029E9C: .4byte 0x00003014
 _08029EA0:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -11453,7 +11453,7 @@ _08029F7C: .4byte 0x00003020
 _08029F80: .4byte 0x00003009
 _08029F84: .4byte 0x085CAAD8
 _08029F88: .4byte 0x085CAADB
-_08029F8C: .4byte 0x085C9421
+_08029F8C: .4byte gText_MenuSelectorArrow
 _08029F90: .4byte 0x03002360
 _08029F94:
 	movs r0, #0xc0

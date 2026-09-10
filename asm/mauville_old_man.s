@@ -1149,7 +1149,7 @@ _08120E58:
 	ble _08120E3E
 	b _08120E86
 	.align 2, 0
-_08120E60: .4byte 0x085CCEC5
+_08120E60: .4byte gText_SomeoneNameFallback
 _08120E64:
 	adds r4, r0, #0
 	adds r4, #8
@@ -1173,7 +1173,7 @@ _08120E86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120E8C: .4byte 0x085CCEC5
+_08120E8C: .4byte gText_SomeoneNameFallback
 	thumb_func_end StorytellerDisplayStory
 
 	thumb_func_start SetMauvilleOldManLanguage

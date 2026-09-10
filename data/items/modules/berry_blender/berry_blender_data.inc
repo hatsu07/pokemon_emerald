@@ -143,14 +143,14 @@ sText_WasMade: @ 0x0830F6FD
 	.string "おんなのこ{EOS}"
 
 	@ src/berry_blender.c:273 berry_blender_line_273
-	.globl gText_Rom_30F760
-gText_Rom_30F760: @ 0x0830F760
+	.globl gText_BerryBlenderLocalMasterName
+gText_BerryBlenderLocalMasterName: @ 0x0830F760
 	.string "めいじん{EOS}"
-	.if (. - gText_Rom_30F760) > 0x5
-	.error "gText_Rom_30F760 may not grow beyond its original slot"
+	.if (. - gText_BerryBlenderLocalMasterName) > 0x5
+	.error "gText_BerryBlenderLocalMasterName may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30F760) < 0x5
-	.space 0x5 - (. - gText_Rom_30F760)
+	.if (. - gText_BerryBlenderLocalMasterName) < 0x5
+	.space 0x5 - (. - gText_BerryBlenderLocalMasterName)
 	.endif
 
 	@ src/berry_blender.c:274 berry_blender_line_274
@@ -235,14 +235,14 @@ sText_BlendingResults: @ 0x0830F81F
 	.string "いれた　たね{EOS}"
 
 	@ asm/berry_blender.s:7852 Blender_PrintBlendingResults
-	.globl gText_Rom_30F82D
-gText_Rom_30F82D: @ 0x0830F82D
+	.globl gText_BerryBlenderBerryNameSuffix
+gText_BerryBlenderBerryNameSuffix: @ 0x0830F82D
 	.string "のみ{EOS}"
-	.if (. - gText_Rom_30F82D) > 0x3
-	.error "gText_Rom_30F82D may not grow beyond its original slot"
+	.if (. - gText_BerryBlenderBerryNameSuffix) > 0x3
+	.error "gText_BerryBlenderBerryNameSuffix may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30F82D) < 0x3
-	.space 0x3 - (. - gText_Rom_30F82D)
+	.if (. - gText_BerryBlenderBerryNameSuffix) < 0x3
+	.space 0x3 - (. - gText_BerryBlenderBerryNameSuffix)
 	.endif
 .elseif .L__inc_fragment_select_692f753bcdb8 == 5
 
@@ -302,14 +302,14 @@ sText_RPM: @ 0x0830F843
 	.endif
 
 	@ asm/berry_blender.s:7807 Blender_PrintBlendingResults
-	.globl gText_Rom_30F847
-gText_Rom_30F847: @ 0x0830F847
+	.globl gText_BerryBlenderCommaSeparator
+gText_BerryBlenderCommaSeparator: @ 0x0830F847
 	.string ",{EOS}"
-	.if (. - gText_Rom_30F847) > 0x2
-	.error "gText_Rom_30F847 may not grow beyond its original slot"
+	.if (. - gText_BerryBlenderCommaSeparator) > 0x2
+	.error "gText_BerryBlenderCommaSeparator may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30F847) < 0x2
-	.space 0x2 - (. - gText_Rom_30F847)
+	.if (. - gText_BerryBlenderCommaSeparator) < 0x2
+	.space 0x2 - (. - gText_BerryBlenderCommaSeparator)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0830F849: berry_blender.s: Blender_PrintMadePokeblockString
 	.globl gBerryBlenderData_0830F849
@@ -353,14 +353,14 @@ sText_TheFeelIs: @ 0x0830F857
 	.endif
 
 	@ asm/berry_blender.s:8215 Blender_PrintMadePokeblockString
-	.globl gText_Rom_30F860
-gText_Rom_30F860: @ 0x0830F860
+	.globl gText_BerryBlenderMadePokeblockCopulaDa
+gText_BerryBlenderMadePokeblockCopulaDa: @ 0x0830F860
 	.string "だ{EOS}"
-	.if (. - gText_Rom_30F860) > 0x2
-	.error "gText_Rom_30F860 may not grow beyond its original slot"
+	.if (. - gText_BerryBlenderMadePokeblockCopulaDa) > 0x2
+	.error "gText_BerryBlenderMadePokeblockCopulaDa may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_30F860) < 0x2
-	.space 0x2 - (. - gText_Rom_30F860)
+	.if (. - gText_BerryBlenderMadePokeblockCopulaDa) < 0x2
+	.space 0x2 - (. - gText_BerryBlenderMadePokeblockCopulaDa)
 	.endif
 	.space 0x2, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0830F864: berry_blender.s: CB2_LoadBerryBlender, InitBlenderBgs

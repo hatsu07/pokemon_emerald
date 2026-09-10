@@ -487,7 +487,7 @@ _081AAC90: .4byte 0x0203CB24
 	b _081AAD8A
 	.align 2, 0
 _081AACB8: .4byte 0x0203CB24
-_081AACBC: .4byte 0x085C9742
+_081AACBC: .4byte gText_BagPocketNameTable
 _081AACC0: .4byte 0x03002360
 .LSetupBagMenu_Case14:
 	ldr r4, _081AAD04
@@ -1539,7 +1539,7 @@ _081AB55A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AB564: .4byte 0x085C9421
+_081AB564: .4byte gText_MenuSelectorArrow
 	thumb_func_end BagMenu_PrintCursor
 
 	thumb_func_start bag_menu_add_pocket_scroll_arrow_indicators_maybe
@@ -2646,7 +2646,7 @@ _081ABE08: .4byte 0x0203CB20
 _081ABE0C: .4byte 0x0000081B
 _081ABE10: .4byte 0x00000806
 _081ABE14: .4byte 0x02021C7C
-_081ABE18: .4byte 0x085C9742
+_081ABE18: .4byte gText_BagPocketNameTable
 _081ABE1C:
 	ldr r4, _081ABEAC
 	add r0, sp, #8
@@ -2712,7 +2712,7 @@ _081ABE46:
 	bx r0
 	.align 2, 0
 _081ABEAC: .4byte 0x02021C7C
-_081ABEB0: .4byte 0x085C9742
+_081ABEB0: .4byte gText_BagPocketNameTable
 _081ABEB4: .4byte 0x0203CB24
 _081ABEB8: .4byte 0x081ABEC1
 _081ABEBC: .4byte 0x03005B60
