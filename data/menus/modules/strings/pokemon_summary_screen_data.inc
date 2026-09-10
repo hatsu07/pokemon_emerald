@@ -1,14 +1,14 @@
 .if .L__inc_fragment_select_baa2f2d89cbd == 1
 
 	@ asm/pokemon_summary_screen.s:7441 PrintRibbonCount
-	.globl gText_Rom_5CA3CF
-gText_Rom_5CA3CF: @ 0x085CA3CF
+	.globl gText_RibbonsVar1
+gText_RibbonsVar1: @ 0x085CA3CF
 	.string "げんざい　{0xFD}{0x02}こ{EOS}"
-	.if (. - gText_Rom_5CA3CF) > 0x9
-	.error "gText_Rom_5CA3CF may not grow beyond its original slot"
+	.if (. - gText_RibbonsVar1) > 0x9
+	.error "gText_RibbonsVar1 may not grow beyond its original slot"
 	.endif
-	.if (. - gText_Rom_5CA3CF) < 0x9
-	.space 0x9 - (. - gText_Rom_5CA3CF)
+	.if (. - gText_RibbonsVar1) < 0x9
+	.space 0x9 - (. - gText_RibbonsVar1)
 	.endif
 	.space 0x1, 0x15
 	.space 0x1, 0xFF

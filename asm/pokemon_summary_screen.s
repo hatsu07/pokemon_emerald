@@ -7461,7 +7461,7 @@ _081C2F3E:
 	.align 2, 0
 _081C2F64: .4byte 0x02021C40
 _081C2F68: .4byte 0x02021C7C
-_081C2F6C: .4byte 0x085CA3CF
+_081C2F6C: .4byte gText_RibbonsVar1
 _081C2F70: .4byte gPokemonSummaryScreenData_085ED134
 	thumb_func_end PrintRibbonCount
 
