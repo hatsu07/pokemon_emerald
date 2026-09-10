@@ -636,15 +636,7 @@ sScriptMenuText_15BP: @ 0x085CADDE
 	.endif
 .elseif .L__inc_fragment_select_ca4f67f68dc9 == 13
 	@ src/data/script_menu.h:770 script_menu_line_770
-	.globl gText_Rom_5CAE35
-gText_Rom_5CAE35: @ 0x085CAE35
 	.string "かった！{EOS}"
-	.if (. - gText_Rom_5CAE35) > 0x5
-	.error "gText_Rom_5CAE35 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CAE35) < 0x5
-	.space 0x5 - (. - gText_Rom_5CAE35)
-	.endif
 .globl sScriptMenuText_ILost
 sScriptMenuText_ILost: @ 0x085CAE3A
 @ proven script-menu text span 0x085CAE3A-0x085CAE43; EOS-aligned
@@ -742,15 +734,7 @@ sScriptMenuText_Symbols2: @ 0x085CAEC7
 	@ analyzed canonical ROM range 0x085CAECC-0x085CAED0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x10, 0x02, 0x0E, 0x2E, 0x19
-	.globl gText_Rom_5CAED1
-gText_Rom_5CAED1: @ 0x085CAED1
 	.string "きろく{EOS}"
-	.if (. - gText_Rom_5CAED1) > 0x4
-	.error "gText_Rom_5CAED1 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CAED1) < 0x4
-	.space 0x4 - (. - gText_Rom_5CAED1)
-	.endif
 
 	@ src/data/script_menu.h:654 script_menu_line_654 (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
@@ -788,15 +772,7 @@ sScriptMenuText_BattleSalon: @ 0x085CAEEF
 	@ analyzed canonical ROM range 0x085CAEF6-0x085CAEF9
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x12, 0x03, 0x0C, 0x2E
-	.globl gText_Rom_5CAEFA
-gText_Rom_5CAEFA: @ 0x085CAEFA
 	.string "マルチ{EOS}"
-	.if (. - gText_Rom_5CAEFA) > 0x4
-	.error "gText_Rom_5CAEFA may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_5CAEFA) < 0x4
-	.space 0x4 - (. - gText_Rom_5CAEFA)
-	.endif
 @ Proven resegmentation of contiguous script-menu text chain 0x085CAEFE-0x085CAF3F
 .globl sScriptMenuText_BattleRules
 sScriptMenuText_BattleRules: @ 0x085CAEFE

@@ -15,30 +15,14 @@ gObjectEventFrameGfx_JP_084BE095: @ 0x084BE095
 	@ bytes also lie inside the declared 0x084BDCAC ObjectEvent frame range
 	.byte 0xFF, 0xFF, 0xFF, 0xDF, 0x88, 0xFD, 0xFF, 0x68, 0x88, 0x86, 0xFF, 0x87, 0x66, 0x78, 0xFF, 0x7F
 	.byte 0x88, 0xF7, 0xFF, 0xFF, 0xFF, 0xFF, 0xDF, 0x7F, 0x77, 0x77, 0x77, 0x7F
-	.globl gText_Rom_4BE0B1
-gText_Rom_4BE0B1: @ 0x084BE0B1
 	.string "ラララ{EOS}"
-	.if (. - gText_Rom_4BE0B1) > 0x4
-	.error "gText_Rom_4BE0B1 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_4BE0B1) < 0x4
-	.space 0x4 - (. - gText_Rom_4BE0B1)
-	.endif
 	@ analyzed canonical ROM range 0x084BE0B5-0x084BE0D0
 gObjectEventFrameGfx_JP_084BE0B5: @ 0x084BE0B5
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ bytes also lie inside the declared 0x084BDCAC ObjectEvent frame range
 	.byte 0x8F, 0xF8, 0xFF, 0xFF, 0x7F, 0xF7, 0xFF, 0x7F, 0x66, 0x66, 0x66, 0xFF, 0xFF, 0xFF, 0xFF, 0xDD
 	.byte 0xDD, 0xDD, 0xDD, 0xDD, 0xDD, 0xDD, 0xDD, 0x77, 0x77, 0x77, 0x77, 0x77
-	.globl gText_Rom_4BE0D1
-gText_Rom_4BE0D1: @ 0x084BE0D1
 	.string "ラララ{EOS}"
-	.if (. - gText_Rom_4BE0D1) > 0x4
-	.error "gText_Rom_4BE0D1 may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_4BE0D1) < 0x4
-	.space 0x4 - (. - gText_Rom_4BE0D1)
-	.endif
 	@ analyzed canonical ROM range 0x084BE0D5-0x084BE0F0
 gObjectEventFrameGfx_JP_084BE0D5: @ 0x084BE0D5
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GFX
@@ -588,15 +572,7 @@ gRegionMapTextJP_Iwayamatonneru: @ Region Map semantic alias; opaque/raw base re
 	@ text fragments: "イワヤマトンネル$", "ふたごじま$", "ポケモン"
 	.byte 0x52, 0x7C, 0x74, 0x6F, 0x64, 0x7E, 0x68, 0x79, 0xFF, 0x1C, 0x10, 0x3B, 0x3D, 0x1F, 0xFF, 0x9F
 	.byte 0x59, 0x73, 0x7E
-	.globl gText_Rom_57CB4F
-gText_Rom_57CB4F: @ 0x0857CB4F
 	.string "タワー{EOS}"
-	.if (. - gText_Rom_57CB4F) > 0x4
-	.error "gText_Rom_57CB4F may not grow beyond its original slot"
-	.endif
-	.if (. - gText_Rom_57CB4F) < 0x4
-	.space 0x4 - (. - gText_Rom_57CB4F)
-	.endif
 	@ analyzed canonical ROM range 0x0857CB53-0x0857CB56
 	.globl gRegionMapTextJP_Hanadanodoukutsu
 	.globl gRegionMapTextJP_Hanadanodoukutsu
