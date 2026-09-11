@@ -123,6 +123,8 @@ sPartyBoxSelectedForActionPalIds2: @ 0x085E13A6
 sPartyBoxNoMonPalIds: @ 0x085E13A9
 	@ semantic Party Menu palette table; exact match to pret/pokeemerald src/data/party_menu.h
 	.byte 0x11, 0x1B, 0x1C
+    .globl sActionStringTable
+sActionStringTable: @ 0x085E13AC
 	.4byte gText_ChoosePokemon_PartyMenu
 	.4byte gText_ChoosePokemonCancel
 	.4byte gText_ChoosePokemonConfirm

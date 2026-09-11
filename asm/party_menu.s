@@ -6251,7 +6251,7 @@ _081B2DC0:
 	bx r0
 	.align 2, 0
 _081B2DC8: .4byte 0x02021C7C
-_081B2DCC: .4byte 0x085E13AC
+_081B2DCC: .4byte sActionStringTable
 	thumb_func_end DisplayPartyMenuStdMessage
 
 	thumb_func_start ShouldUseChooseMonText
