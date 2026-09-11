@@ -6,6 +6,8 @@ gRtcData_082D254C: @ 0x082D254C
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0100, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000
 	@ Resolved pointer table; original ROM range 0x2D2558..0x2D2587.
+	.global sNumDaysInMonths
+sNumDaysInMonths:
 	.4byte PSR_SYS_MODE
 	.4byte MAP_NUM_ROUTE113
 	.4byte PSR_SYS_MODE

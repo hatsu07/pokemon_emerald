@@ -380,7 +380,7 @@ _080E9A0C:
 	ldrh r3, [r2, #2]
 	b _080E9A50
 	.align 2, 0
-_080E9A24: .4byte 0x08568A78
+_080E9A24: .4byte sSecretBaseEntranceMetatiles
 _080E9A28:
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
@@ -615,7 +615,7 @@ _080E9BCE:
 	.align 2, 0
 _080E9BEC: .4byte 0x03005AEC
 _080E9BF0: .4byte 0x00001A9C
-_080E9BF4: .4byte 0x08568A78
+_080E9BF4: .4byte sSecretBaseEntranceMetatiles
 _080E9BF8:
 	adds r0, r3, #1
 	lsls r0, r0, #0x10
@@ -670,7 +670,7 @@ SetSecretBaseWarpDestination: @ 0x080E9C28
 	bx r0
 	.align 2, 0
 _080E9C54: .4byte 0x02039CE8
-_080E9C58: .4byte 0x08568A94
+_080E9C58: .4byte sSecretBaseEntrancePositions
 	thumb_func_end SetSecretBaseWarpDestination
 
 	thumb_func_start Task_EnterSecretBase
@@ -932,7 +932,7 @@ _080E9E60:
 _080E9E68: .4byte 0x02037C74
 _080E9E6C: .4byte 0x02039CE8
 _080E9E70: .4byte 0x03005AEC
-_080E9E74: .4byte 0x08568A94
+_080E9E74: .4byte sSecretBaseEntrancePositions
 _080E9E78: .4byte 0x03005B0C
 _080E9E7C: .4byte EnterNewlyCreatedSecretBase_StartFadeIn
 _080E9E80: .4byte CB2_LoadMap
@@ -2099,7 +2099,7 @@ _080EA78A:
 	.align 2, 0
 _080EA790: .4byte 0x03005AEC
 _080EA794: .4byte 0x00001A9C
-_080EA798: .4byte 0x08568A78
+_080EA798: .4byte sSecretBaseEntranceMetatiles
 _080EA79C:
 	ldr r0, [r4, #0x10]
 	adds r1, r7, r6

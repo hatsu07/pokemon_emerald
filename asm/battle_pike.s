@@ -652,7 +652,7 @@ BufferNPCMessage: @ 0x081A7288
 	.align 2, 0
 _081A72A8: .4byte 0x03005AF0
 _081A72AC: .4byte 0x00000CB2
-_081A72B0: .4byte 0x085DDB54
+_081A72B0: .4byte sNPCTable
 _081A72B4: .4byte 0x03001290
 _081A72B8:
 	cmp r0, #0xa
@@ -665,7 +665,7 @@ _081A72B8:
 	ldrb r1, [r0, #3]
 	b _081A72E0
 	.align 2, 0
-_081A72CC: .4byte 0x085DDB54
+_081A72CC: .4byte sNPCTable
 _081A72D0: .4byte 0x03001290
 _081A72D4:
 	ldr r1, _081A72F4
@@ -684,7 +684,7 @@ _081A72E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A72F4: .4byte 0x085DDB54
+_081A72F4: .4byte sNPCTable
 _081A72F8: .4byte 0x03001290
 _081A72FC: .4byte 0x085DDC1C
 	thumb_func_end BufferNPCMessage
@@ -1493,7 +1493,7 @@ GetNPCRoomGraphicsId: @ 0x081A78D8
 	bx r1
 	.align 2, 0
 _081A78FC: .4byte 0x03001290
-_081A7900: .4byte 0x085DDB54
+_081A7900: .4byte sNPCTable
 	thumb_func_end GetNPCRoomGraphicsId
 
 	thumb_func_start GetInWildMonRoom

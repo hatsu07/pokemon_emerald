@@ -428,7 +428,7 @@ _080FA106:
 	lsrs r0, r0, #0x18
 	b _080FA128
 	.align 2, 0
-_080FA118: .4byte 0x085694D0
+_080FA118: .4byte sBigMonSizeTable
 _080FA11C:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -493,7 +493,7 @@ GetMonSize: @ 0x080FA12C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080FA19C: .4byte 0x085694D0
+_080FA19C: .4byte sBigMonSizeTable
 	thumb_func_end GetMonSize
 
 	thumb_func_start FormatMonSizeRecord

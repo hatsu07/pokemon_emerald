@@ -161,7 +161,7 @@ _0802EE26:
 	bx r1
 	.align 2, 0
 _0802EE3C: .4byte 0x0000016D
-_0802EE40: .4byte 0x082D2558
+_0802EE40: .4byte sNumDaysInMonths
 	thumb_func_end ConvertDateToDayCount
 
 	thumb_func_start RtcGetDayCount
@@ -386,7 +386,7 @@ _0802EFCE:
 	adds r0, r0, r1
 	b _0802EFF2
 	.align 2, 0
-_0802EFE4: .4byte 0x082D2558
+_0802EFE4: .4byte sNumDaysInMonths
 _0802EFE8:
 	ldr r0, _0802F058
 	subs r1, r6, #1
@@ -446,7 +446,7 @@ _0802F04A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802F058: .4byte 0x082D2558
+_0802F058: .4byte sNumDaysInMonths
 	thumb_func_end RtcCheckInfo
 
 	thumb_func_start RtcReset

@@ -5533,7 +5533,7 @@ ResolveNumberOneShow: @ 0x080EF69C
 	adds r7, r6, #2
 	b _080EF6B2
 	.align 2, 0
-_080EF6A8: .4byte 0x08568B98
+_080EF6A8: .4byte sNumberOneVarsAndThresholds
 _080EF6AC:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -5571,7 +5571,7 @@ _080EF6D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EF6F4: .4byte 0x08568B98
+_080EF6F4: .4byte sNumberOneVarsAndThresholds
 	thumb_func_end ResolveNumberOneShow
 
 	thumb_func_start TryPutNumberOneOnAir
@@ -5634,7 +5634,7 @@ _080EF76C: .4byte 0x03005AEC
 _080EF770: .4byte 0x000027CC
 _080EF774: .4byte 0x03005E20
 _080EF778: .4byte 0x03005AF0
-_080EF77C: .4byte 0x08568B98
+_080EF77C: .4byte sNumberOneVarsAndThresholds
 _080EF780: .4byte gGameLanguage
 	thumb_func_end TryPutNumberOneOnAir
 
