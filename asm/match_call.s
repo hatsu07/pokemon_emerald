@@ -1661,7 +1661,7 @@ _0819668C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196694: .4byte 0x082E3840
+_08196694: .4byte gTrainers + 4
 	thumb_func_end PopulateTrainerName
 
 	thumb_func_start PopulateMapName

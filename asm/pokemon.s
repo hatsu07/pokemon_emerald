@@ -2774,7 +2774,7 @@ _08068C8E:
 	ldrh r0, [r6]
 	b _08068CE4
 	.align 2, 0
-_08068CC8: .4byte 0x082ED224
+_08068CC8: .4byte gBattleMoves + 4
 _08068CCC:
 	ldrh r1, [r6]
 	cmp r0, r1
@@ -2869,7 +2869,7 @@ SetMonMoveSlot: @ 0x08068D34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08068D70: .4byte 0x082ED224
+_08068D70: .4byte gBattleMoves + 4
 	thumb_func_end SetMonMoveSlot
 
 	thumb_func_start SetBattleMonMoveSlot
@@ -7764,7 +7764,7 @@ _0806B2D2:
 	.align 2, 0
 _0806B2EC: .4byte 0x0202414C
 _0806B2F0: .4byte 0x020243E8
-_0806B2F4: .4byte 0x082ED224
+_0806B2F4: .4byte gBattleMoves + 4
 	thumb_func_end CreateSecretBaseEnemyParty
 
 	thumb_func_start GetSecretBaseTrainerClass
@@ -13680,7 +13680,7 @@ _0806E094:
 	b _0806E082
 	.align 2, 0
 _0806E0AC: .4byte 0x0203886A
-_0806E0B0: .4byte 0x082E3840
+_0806E0B0: .4byte gTrainers + 4
 _0806E0B4: .4byte gText_BattleWallyName
 .LGetBattleBGM_Case28:
 	movs r0, #0xf1
@@ -15120,7 +15120,7 @@ _0806EB46:
 	bx r1
 	.align 2, 0
 _0806EB50: .4byte 0x00000356
-_0806EB54: .4byte 0x082E3840
+_0806EB54: .4byte gTrainers + 4
 	thumb_func_end GetTrainerNameFromId
 
 	thumb_func_start HasTwoFramesAnimation

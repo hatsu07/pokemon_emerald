@@ -3794,7 +3794,7 @@ _080384DC:
 	b _08038670
 	.align 2, 0
 _08038508: .4byte gSpeciesNames
-_0803850C: .4byte 0x082ED224
+_0803850C: .4byte gBattleMoves + 4
 _08038510:
 	adds r0, r4, #0
 	adds r0, #0x1c
@@ -4003,7 +4003,7 @@ _08038696:
 	bx r1
 	.align 2, 0
 _080386A8: .4byte gSpeciesNames
-_080386AC: .4byte 0x082ED224
+_080386AC: .4byte gBattleMoves + 4
 _080386B0: .4byte gTrainers
 _080386B4: .4byte 0x02022C90
 	thumb_func_end CreateNPCTrainerParty

@@ -2366,7 +2366,7 @@ _0814F514:
 	b _0814F5DC
 	.align 2, 0
 _0814F51C: .4byte 0x0203886C
-_0814F520: .4byte 0x082E3840
+_0814F520: .4byte gTrainers + 4
 .LBattleStringExpandPlaceholders_Case48:
 	ldr r0, _0814F538
 	ldr r1, [r0]

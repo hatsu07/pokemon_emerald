@@ -630,7 +630,7 @@ _081A90E0: .4byte 0x03005AF0
 _081A90E4: .4byte 0x00000CA9
 _081A90E8: .4byte 0x00000E1A
 _081A90EC: .4byte 0x02037292
-_081A90F0: .4byte 0x085DEE88
+_081A90F0: .4byte sPyramidFloorTemplates
 _081A90F4: .4byte 0x00000E22
 _081A90F8: .4byte 0x085DF372
 _081A90FC: .4byte 0x085DF2F4
@@ -904,7 +904,7 @@ _081A9310:
 	bge _081A9306
 	b _081A9366
 	.align 2, 0
-_081A931C: .4byte 0x085DEE88
+_081A931C: .4byte sPyramidFloorTemplates
 _081A9320: .4byte 0x03005AF0
 _081A9324: .4byte 0x00000E2A
 _081A9328: .4byte gBitTable
@@ -2014,7 +2014,7 @@ GetPyramidRunMultiplier: @ 0x081A9BA0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A9BB4: .4byte 0x085DEE88
+_081A9BB4: .4byte sPyramidFloorTemplates
 	thumb_func_end GetPyramidRunMultiplier
 
 	thumb_func_start InBattlePyramid
@@ -2566,7 +2566,7 @@ _081A9FB8: .4byte 0x00000CB4
 _081A9FBC: .4byte 0x0000FFFF
 _081A9FC0: .4byte 0x03005AEC
 _081A9FC4: .4byte 0x05000180
-_081A9FC8: .4byte 0x085DEE88
+_081A9FC8: .4byte sPyramidFloorTemplates
 _081A9FCC:
 	ldr r1, _081A9FE4
 	lsls r0, r7, #4
@@ -2581,7 +2581,7 @@ _081A9FD4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A9FE4: .4byte 0x085DEE88
+_081A9FE4: .4byte sPyramidFloorTemplates
 _081A9FE8: .4byte .LLoadBattlePyramidEventObjectTemplates_JumpTable
 .LLoadBattlePyramidEventObjectTemplates_JumpTable: @ jump table
 	.4byte .LLoadBattlePyramidEventObjectTemplates_Case0 @ case 0
@@ -2774,7 +2774,7 @@ SetPyramidObjectPositionsUniformly: @ 0x081AA110
 	.align 2, 0
 _081AA15C: .4byte 0x03005AF0
 _081AA160: .4byte 0x00000E26
-_081AA164: .4byte 0x085DEE88
+_081AA164: .4byte sPyramidFloorTemplates
 _081AA168:
 	ldr r1, _081AA188
 	lsls r0, r6, #4
@@ -2794,7 +2794,7 @@ _081AA17E:
 	mov sb, r1
 	b _081AA1A6
 	.align 2, 0
-_081AA188: .4byte 0x085DEE88
+_081AA188: .4byte sPyramidFloorTemplates
 _081AA18C:
 	lsls r2, r4, #0x18
 	lsrs r2, r2, #0x18
@@ -2937,7 +2937,7 @@ SetPyramidObjectPositionsInAndNearSquare: @ 0x081AA250
 	movs r0, #0
 	b _081AA2A8
 	.align 2, 0
-_081AA298: .4byte 0x085DEE88
+_081AA298: .4byte sPyramidFloorTemplates
 _081AA29C:
 	ldr r1, _081AA2DC
 	lsls r0, r4, #4
@@ -2973,7 +2973,7 @@ _081AA2C0:
 	movs r7, #1
 	b _081AA2E6
 	.align 2, 0
-_081AA2DC: .4byte 0x085DEE88
+_081AA2DC: .4byte sPyramidFloorTemplates
 _081AA2E0:
 	ldr r1, [sp, #0xc]
 	adds r1, #1
@@ -3133,7 +3133,7 @@ SetPyramidObjectPositionsNearSquare: @ 0x081AA3C0
 	movs r0, #0
 	b _081AA418
 	.align 2, 0
-_081AA408: .4byte 0x085DEE88
+_081AA408: .4byte sPyramidFloorTemplates
 _081AA40C:
 	ldr r1, _081AA448
 	lsls r0, r5, #4
@@ -3167,7 +3167,7 @@ _081AA42E:
 	adds r7, #1
 	b _081AA466
 	.align 2, 0
-_081AA448: .4byte 0x085DEE88
+_081AA448: .4byte sPyramidFloorTemplates
 _081AA44C: .4byte 0x085DF77E
 _081AA450:
 	adds r0, r4, r5
