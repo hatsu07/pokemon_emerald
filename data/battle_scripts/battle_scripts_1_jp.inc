@@ -3192,6 +3192,8 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_return
+	.global BattleScript_SpikesOnTarget
+BattleScript_SpikesOnTarget: @ 0x082893E1
 	bs_orword 0x02023F24, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
@@ -3204,6 +3206,8 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x00, 0x00
 	bs_goto 0x08288D55
+	.global BattleScript_SpikesOnAttacker
+BattleScript_SpikesOnAttacker: @ 0x08289418
 	bs_orword 0x02023F24, 0x00100100
 	bs_healthbarupdate 0x00
 	bs_datahpupdate 0x00
@@ -3216,6 +3220,8 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x00, 0x00
 	bs_goto 0x08288D55
+	.global BattleScript_SpikesOnFaintedBattler
+BattleScript_SpikesOnFaintedBattler: @ 0x0828944F
 	bs_orword 0x02023F24, 0x00100100
 	bs_healthbarupdate 0x03
 	bs_datahpupdate 0x03

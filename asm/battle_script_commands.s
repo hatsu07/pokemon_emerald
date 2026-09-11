@@ -15493,7 +15493,7 @@ _0804D830: .4byte 0xFDFFFFFF
 _0804D834: .4byte 0x02023F38
 _0804D838: .4byte 0x02023E94
 _0804D83C: .4byte 0x02024118
-_0804D840: .4byte 0x08289418
+_0804D840: .4byte BattleScript_SpikesOnAttacker
 _0804D844:
 	cmp r0, #1
 	bne _0804D854
@@ -15502,14 +15502,14 @@ _0804D844:
 	str r0, [r1]
 	b _0804D9BE
 	.align 2, 0
-_0804D850: .4byte 0x082893E1
+_0804D850: .4byte BattleScript_SpikesOnTarget
 _0804D854:
 	ldr r0, _0804D85C
 	mov r2, sb
 	str r0, [r2]
 	b _0804D9BE
 	.align 2, 0
-_0804D85C: .4byte 0x0828944F
+_0804D85C: .4byte BattleScript_SpikesOnFaintedBattler
 _0804D860:
 	ldr r2, _0804D95C
 	ldr r1, _0804D960
