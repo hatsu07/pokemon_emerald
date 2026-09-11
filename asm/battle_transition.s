@@ -2559,7 +2559,7 @@ _081472D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081472F4: .4byte 0x085A864C
+_081472F4: .4byte sClockwiseWipe_Funcs
 _081472F8: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Groudon
 
@@ -3219,7 +3219,7 @@ _081477EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08147808: .4byte 0x085A8668
+_08147808: .4byte sRipple_Funcs
 _0814780C: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Kyogre
 
@@ -3454,7 +3454,7 @@ _081479BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081479DC: .4byte 0x085A8670
+_081479DC: .4byte sWave_Funcs
 _081479E0: .4byte 0x03005B60
 	thumb_func_end Phase2Task_MugShotTransition
 
@@ -3799,7 +3799,7 @@ _08147C56:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08147C74: .4byte 0x085A867C
+_08147C74: .4byte sMugshot_Funcs
 _08147C78: .4byte 0x03005B60
 	thumb_func_end Phase2Task_PokeballsTrail
 

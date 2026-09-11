@@ -500,6 +500,8 @@ gBattleTransitionData_085A8646: @ 0x085A8646
 gBattleTransitionPokeballFieldEffectDeltas: @ 0x085A8646
 	@ signed movement deltas used by SpriteCB_FldEffPokeballTrail
 	.byte 0x08, 0x00, 0xF8, 0xFF, 0x00, 0x00
+    .globl sClockwiseWipe_Funcs
+sClockwiseWipe_Funcs: @ 0x085A864C
 	.4byte Phase2_Clockwise_BlackFade_Func1
 	.4byte Phase2_Clockwise_BlackFade_Func2
 	.4byte Phase2_Clockwise_BlackFade_Func3
@@ -507,11 +509,17 @@ gBattleTransitionPokeballFieldEffectDeltas: @ 0x085A8646
 	.4byte Phase2_Clockwise_BlackFade_Func5
 	.4byte Phase2_Clockwise_BlackFade_Func6
 	.4byte Phase2_Clockwise_BlackFade_Func7
+    .globl sRipple_Funcs
+sRipple_Funcs: @ 0x085A8668
 	.4byte Phase2_Ripple_Func1
 	.4byte Phase2_Ripple_Func2
+    .globl sWave_Funcs
+sWave_Funcs: @ 0x085A8670
 	.4byte Phase2_Wave_Func1
 	.4byte Phase2_Wave_Func2
 	.4byte Phase2_Wave_Func3
+    .globl sMugshot_Funcs
+sMugshot_Funcs: @ 0x085A867C
 	.4byte Phase2_Mugshot_Func1
 	.4byte Phase2_Mugshot_Func2
 	.4byte Phase2_Mugshot_Func3
