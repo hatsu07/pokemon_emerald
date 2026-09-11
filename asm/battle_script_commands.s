@@ -28283,7 +28283,7 @@ _08053E0C: .4byte 0xFFFF1FFF
 _08053E10: .4byte 0x02024140
 _08053E14: .4byte 0x02022C0C
 _08053E18: .4byte 0x02023EB8
-_08053E1C: .4byte 0x0828954D
+_08053E1C: .4byte BattleScript_WrapFree
 _08053E20:
 	ldr r4, _08053E54
 	lsls r0, r2, #2
@@ -28312,7 +28312,7 @@ _08053E20:
 	.align 2, 0
 _08053E54: .4byte 0x02023F50
 _08053E58: .4byte 0x02023EB8
-_08053E5C: .4byte 0x0828955E
+_08053E5C: .4byte BattleScript_LeechSeedFree
 _08053E60:
 	adds r0, r2, #0
 	bl GetBattlerSide
@@ -28354,7 +28354,7 @@ _08053EB0: .4byte 0x02023F32
 _08053EB4: .4byte 0x0000FFEF
 _08053EB8: .4byte 0x02023F38
 _08053EBC: .4byte 0x02023EB8
-_08053EC0: .4byte 0x08289565
+_08053EC0: .4byte BattleScript_SpikesFree
 _08053EC4:
 	ldr r1, _08053ED4
 	ldr r0, [r1]

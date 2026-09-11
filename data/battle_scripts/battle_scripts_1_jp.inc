@@ -3275,13 +3275,19 @@ BattleScript_PerishSongCountGoesDown: @ 0x082894A8
 	bs_return
 	bs_rapidspinfree
 	bs_return
+	.global BattleScript_WrapFree
+BattleScript_WrapFree: @ 0x0828954D
 	bs_printstring 0x009D
 	bs_waitmessage 0x0040
 	bs_copyarray 0x02023EB0, 0x0202412F, 0x01
 	bs_return
+	.global BattleScript_LeechSeedFree
+BattleScript_LeechSeedFree: @ 0x0828955E
 	bs_printstring 0x009E
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_SpikesFree
+BattleScript_SpikesFree: @ 0x08289565
 	bs_printstring 0x009F
 	bs_waitmessage 0x0040
 	bs_return
