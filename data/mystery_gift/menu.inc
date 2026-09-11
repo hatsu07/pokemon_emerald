@@ -1523,6 +1523,7 @@ sMEventClientMainSeqFuncs:
 sText_CanceledReadingCard: @ 0x082C4B54
 	.string "カードの　よみこみを\nキャンセル　しました{EOS}"
 	.space 2, 0 @ alignment
+	.globl gMysteryGiftClientScript_Init
 gMysteryGiftClientScript_Init: @ 0x082C4B6C
 	.4byte 2 @ CLI_RECV
 	.4byte 0x10

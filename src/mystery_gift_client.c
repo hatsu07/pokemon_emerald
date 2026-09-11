@@ -56,9 +56,11 @@ void mevent_client_send_word(u8 *client, u32 command, u32 value)
 typedef unsigned char u8;
 typedef unsigned int u32;
 
+extern const u32 gMysteryGiftClientScript_Init[];
+
 u32 mainseq_0(u8 *client)
 {
-    memcpy(*(void **)(client + 0x1C), (const void *)0x082C4B6C, 0x400);
+    memcpy(*(void **)(client + 0x1C), gMysteryGiftClientScript_Init, 0x400);
     *(u32 *)(client + 0x10) = 0;
     *(u32 *)(client + 0x08) = 4;
     *(u32 *)(client + 0x0C) = 0;

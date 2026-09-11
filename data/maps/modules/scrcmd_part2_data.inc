@@ -6,6 +6,8 @@ gScriptStringVarPointers: @ 0x084E8918
 	.4byte 0x02021C54 @ gStringVar2
 	.4byte 0x02021C68 @ gStringVar3
 	@ Resolved pointer table; original ROM range 0x4E8924..0x4E898B.
+	.globl gCoordEventWeatherFuncs
+gCoordEventWeatherFuncs: @ 0x084E8924
 	.4byte TYPE_FIGHT
 	.4byte CoordEventWeather_Clouds
 	.4byte TYPE_FLYING

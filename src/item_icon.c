@@ -33,10 +33,10 @@ struct SpriteTemplateJP
 extern u8 *gEwram_JP_0203CB88;
 extern u8 *gEwram_JP_0203CB8C;
 extern const void *const gItemIconTable[][2];
+extern const struct SpriteTemplateJP gItemIconSpriteTemplate_JP;
 
 #define gItemIconDecompressionBuffer_JP gEwram_JP_0203CB88
 #define gItemIcon4x4Buffer_JP gEwram_JP_0203CB8C
-#define gItemIconSpriteTemplate_JP ((const struct SpriteTemplateJP *)0x085E08AC)
 
 void *Alloc(u32 size);
 void *AllocZeroed(u32 size);
@@ -105,7 +105,7 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
         LoadCompressedSpritePalette(&spritePalette);
 
         spriteTemplate = Alloc(0x18);
-        CpuSet(gItemIconSpriteTemplate_JP, spriteTemplate, 0xC);
+        CpuSet(&gItemIconSpriteTemplate_JP, spriteTemplate, 0xC);
         spriteTemplate->tileTag = tilesTag;
         spriteTemplate->paletteTag = paletteTag;
         spriteId = CreateSprite(spriteTemplate, 0, 0, 0);

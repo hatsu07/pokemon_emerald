@@ -493,21 +493,32 @@ struct MainKeysStub
 
 extern const u8 gText_EReaderSelectWithGBA[];
 extern const u8 gText_EReaderConnectionComplete[];
+extern const u8 gJPText_ReceiveMysteryGiftWithEReader[];
+extern const u8 gEreaderScreenData_085CCF0B[];
+extern const u8 gJPText_LinkIsIncorrect[];
+extern const u8 gJPText_Connecting[];
+extern const u8 gJPText_PleaseWaitAMoment[];
+extern const u8 gJPText_AllowEReaderToLoadCard[];
+extern const u8 gJPText_NewTrainerHasComeToHoenn[];
+extern const u8 gJPText_CardReadingHasBeenHalted[];
+extern const u8 gJPText_ConnectionErrorCheckLink[];
+extern const u8 gJPText_ConnectionErrorTryAgain[];
+extern const u8 gJPText_WriteErrorUnableToSaveData[];
 
 // テキスト定義
-#define TXT_RECEIVE ((const u8 *)0x085CCEEC)
-#define TXT_SELECT_CONNECT ((const u8 *)0x085CCF0B)
+#define TXT_RECEIVE ((const u8 *)gJPText_ReceiveMysteryGiftWithEReader)
+#define TXT_SELECT_CONNECT ((const u8 *)gEreaderScreenData_085CCF0B)
 #define TXT_SELECT_WITH_GBA ((const u8 *)gText_EReaderSelectWithGBA)
-#define TXT_LINK_INCORRECT ((const u8 *)0x085CCF72)
-#define TXT_CONNECTING ((const u8 *)0x085CCFAD)
-#define TXT_PLEASE_WAIT ((const u8 *)0x085CD036)
-#define TXT_ALLOW_LOAD_CARD ((const u8 *)0x085CCFF2)
+#define TXT_LINK_INCORRECT ((const u8 *)gJPText_LinkIsIncorrect)
+#define TXT_CONNECTING ((const u8 *)gJPText_Connecting)
+#define TXT_PLEASE_WAIT ((const u8 *)gJPText_PleaseWaitAMoment)
+#define TXT_ALLOW_LOAD_CARD ((const u8 *)gJPText_AllowEReaderToLoadCard)
 #define TXT_CONNECTION_COMPLETE ((const u8 *)gText_EReaderConnectionComplete)
-#define TXT_NEW_TRAINER ((const u8 *)0x085CD01D)
-#define TXT_CANCELED ((const u8 *)0x085CCF81)
-#define TXT_LINK_ERROR ((const u8 *)0x085CCFB9)
-#define TXT_TRY_AGAIN ((const u8 *)0x085CCFD5)
-#define TXT_SAVE_FAILED ((const u8 *)0x085CD043)
+#define TXT_NEW_TRAINER ((const u8 *)gJPText_NewTrainerHasComeToHoenn)
+#define TXT_CANCELED ((const u8 *)gJPText_CardReadingHasBeenHalted)
+#define TXT_LINK_ERROR ((const u8 *)gJPText_ConnectionErrorCheckLink)
+#define TXT_TRY_AGAIN ((const u8 *)gJPText_ConnectionErrorTryAgain)
+#define TXT_SAVE_FAILED ((const u8 *)gJPText_WriteErrorUnableToSaveData)
 
 // ボタン定義
 #define B_BUTTON 2
@@ -814,4 +825,3 @@ void Task_EReader(u8 taskId)
     }
 }
 #endif /* EREADER_SCREEN_TASK_MAIN */
-

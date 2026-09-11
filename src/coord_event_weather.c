@@ -12,10 +12,9 @@ struct CoordEventWeatherJP
     void (*func)(void);        // 関数ポインタ
 };
 
-// 座標イベント天候テーブル
-#define COORD_EVENT_WEATHER_TABLE ((const struct CoordEventWeatherJP *)0x084E8924)
-
 // 外部関数宣言
+extern const struct CoordEventWeatherJP gCoordEventWeatherFuncs[];
+
 void SetWeather(u32 weather);
 
 // 天候を曇りに設定
@@ -101,7 +100,7 @@ void DoCoordEventWeather(u8 coordEventWeather)
 {
     register u8 target asm("r4") = coordEventWeather;
     register u32 i asm("r2") = 0;
-    register const u8 *table asm("r3") = (const u8 *)COORD_EVENT_WEATHER_TABLE;
+    register const u8 *table asm("r3") = (const u8 *)gCoordEventWeatherFuncs;
     register u32 offset asm("r1");
     register const u8 *entry asm("r0");
 
