@@ -7068,7 +7068,7 @@ _080494FC: .4byte 0x02023E8E
 	.align 2, 0
 _08049534: .4byte 0x02023EAE
 _08049538: .4byte 0x02023EB8
-_0804953C: .4byte 0x08289BC7
+_0804953C: .4byte BattleScript_StickyHoldActivates
 _08049540:
 	ldrh r0, [r1, #0x2e]
 	cmp r0, #0
@@ -30046,7 +30046,7 @@ _08054BEC:
 	b _08054D42
 	.align 2, 0
 _08054C14: .4byte 0x02023EB8
-_08054C18: .4byte 0x08289BC7
+_08054C18: .4byte BattleScript_StickyHoldActivates
 _08054C1C: .4byte 0x02023EAE
 _08054C20:
 	ldr r3, _08054D0C

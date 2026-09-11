@@ -3823,6 +3823,8 @@ BattleScript_SoundproofProtected: @ 0x08289BA7
 	bs_waitmessage 0x0040
 	bs_setbyte 0x02023FDB, 0x03
 	bs_return
+	.global BattleScript_StickyHoldActivates
+BattleScript_StickyHoldActivates: @ 0x08289BC7
 	bs_pause 0x0020
 	bs_printstring 0x0137
 	bs_waitmessage 0x0040
