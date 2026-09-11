@@ -52,6 +52,8 @@ sRoomTypeHints:
 	.byte 0x94, 0x0A, 0x95, 0xFE
 	@ ANALYSIS: RAW_RANGE offset=0x5DDEDC, size=0x4
 	.byte 0x94, 0x09, 0x95, 0xFE
+	.global gMossdeepGymTurnEventData
+gMossdeepGymTurnEventData:
 	@ ANALYSIS: RAW_RANGE offset=0x5DDEE0, size=0x2
 	.byte 0x03, 0xFE
 	@ ANALYSIS: RAW_RANGE offset=0x5DDEE2, size=0x2

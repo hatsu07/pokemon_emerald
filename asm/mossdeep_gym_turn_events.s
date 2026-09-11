@@ -166,7 +166,7 @@ _081A8996:
 	movs r1, #7
 	b _081A89F2
 	.align 2, 0
-_081A89AC: .4byte 0x085DDEE6
+_081A89AC: .4byte gMossdeepGymTurnEventData+6
 _081A89B0:
 	ldr r3, _081A89C4
 	ldr r0, [r5]
@@ -179,7 +179,7 @@ _081A89B0:
 	movs r1, #0xa
 	b _081A89F2
 	.align 2, 0
-_081A89C4: .4byte 0x085DDEE0
+_081A89C4: .4byte gMossdeepGymTurnEventData+0
 _081A89C8:
 	ldr r3, _081A89DC
 	ldr r0, [r5]
@@ -192,7 +192,7 @@ _081A89C8:
 	movs r1, #8
 	b _081A89F2
 	.align 2, 0
-_081A89DC: .4byte 0x085DDEE2
+_081A89DC: .4byte gMossdeepGymTurnEventData+2
 _081A89E0:
 	ldr r3, _081A8A14
 	ldr r0, [r5]
@@ -221,7 +221,7 @@ _081A89F2:
 	bl ScriptMovement_StartObjectMovementScript
 	b _081A8AB2
 	.align 2, 0
-_081A8A14: .4byte 0x085DDEE4
+_081A8A14: .4byte gMossdeepGymTurnEventData+4
 _081A8A18: .4byte 0x03005AEC
 _081A8A1C:
 	cmp r6, #1
@@ -249,7 +249,7 @@ _081A8A2E:
 	movs r1, #8
 	b _081A8A92
 	.align 2, 0
-_081A8A4C: .4byte 0x085DDEE2
+_081A8A4C: .4byte gMossdeepGymTurnEventData+2
 _081A8A50:
 	ldr r3, _081A8A64
 	ldr r0, [r5]
@@ -262,7 +262,7 @@ _081A8A50:
 	movs r1, #9
 	b _081A8A92
 	.align 2, 0
-_081A8A64: .4byte 0x085DDEE4
+_081A8A64: .4byte gMossdeepGymTurnEventData+4
 _081A8A68:
 	ldr r3, _081A8A7C
 	ldr r0, [r5]
@@ -275,7 +275,7 @@ _081A8A68:
 	movs r1, #7
 	b _081A8A92
 	.align 2, 0
-_081A8A7C: .4byte 0x085DDEE6
+_081A8A7C: .4byte gMossdeepGymTurnEventData+6
 _081A8A80:
 	ldr r3, _081A8AD8
 	ldr r0, [r5]
@@ -324,7 +324,7 @@ _081A8ACA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8AD8: .4byte 0x085DDEE0
+_081A8AD8: .4byte gMossdeepGymTurnEventData+0
 _081A8ADC: .4byte 0x03005AEC
 	thumb_func_end MossdeepGym_TurnEvents
 
