@@ -330,6 +330,10 @@ sFrontierSquares_Shrink2_Tileset: @ 0x085A8354
 	@ pret/pokeemerald-jp direct xref for 0x085A83D8: battle_transition.s: Phase2_31_Func2, Phase2_32_Func2, Phase2_33_Func2, Phase2_33_Func4
 	.globl gBattleTransitionData_085A83D8
 gBattleTransitionData_085A83D8: @ 0x085A83D8
+	.global gBattleTransitionTasksIntro
+	.set gBattleTransitionTasksIntro, gBattleTransitionData_085A83D8 + 0x20
+	.global gBattleTransitionTasksMain
+	.set gBattleTransitionTasksMain, gBattleTransitionTasksIntro + 0xA8
 	@ analyzed canonical ROM range 0x085A83D8-0x085A83F7
 gBattleTransitionPhase31_32_33TileIds: @ 0x085A83D8
 	@ tile IDs used by the Phase2_31/32/33 animation routines

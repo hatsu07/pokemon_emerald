@@ -210,7 +210,7 @@ Transition_Phase1: @ 0x081460A0
 _081460CC: .4byte 0x020377B4
 _081460D0: .4byte 0x020373B4
 _081460D4: .4byte 0x04000100
-_081460D8: .4byte 0x085A83F8
+_081460D8: .4byte gBattleTransitionTasksIntro
 _081460DC:
 	movs r1, #4
 	bl CreateTask
@@ -242,7 +242,7 @@ Transition_WaitForPhase1: @ 0x081460F0
 	movs r0, #0
 	b _0814611C
 	.align 2, 0
-_08146110: .4byte 0x085A83F8
+_08146110: .4byte gBattleTransitionTasksIntro
 _08146114:
 	ldrh r0, [r4, #8]
 	adds r0, #1
@@ -275,7 +275,7 @@ Transition_Phase2: @ 0x08146124
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146148: .4byte 0x085A84A0
+_08146148: .4byte gBattleTransitionTasksMain
 	thumb_func_end Transition_Phase2
 
 	thumb_func_start Transition_WaitForPhase2
@@ -303,7 +303,7 @@ _08146170:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146178: .4byte 0x085A84A0
+_08146178: .4byte gBattleTransitionTasksMain
 	thumb_func_end Transition_WaitForPhase2
 
 	thumb_func_start Phase1Task_TransitionAll
