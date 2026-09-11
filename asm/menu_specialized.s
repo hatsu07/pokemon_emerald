@@ -3539,7 +3539,7 @@ _081D2D6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2DA8: .4byte 0x085FA9CC
+_081D2DA8: .4byte sLvlUpStatStrings
 _081D2DAC: .4byte gMenuSpecializedData_085FA9C7
 _081D2DB0: .4byte gMenuSpecializedData_085FA9C4
 	thumb_func_end DrawLevelUpWindowPg1
@@ -3672,7 +3672,7 @@ _081D2E38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2EB4: .4byte 0x085FA9CC
+_081D2EB4: .4byte sLvlUpStatStrings
 	thumb_func_end DrawLevelUpWindowPg2
 
 	thumb_func_start GetMonLevelUpWindowStats
