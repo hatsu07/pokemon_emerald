@@ -3005,7 +3005,7 @@ _081AA2E6:
 	adds r4, #1
 	b _081AA33A
 	.align 2, 0
-_081AA31C: .4byte 0x085DF77E
+_081AA31C: .4byte gBattlePyramidPositionTable
 _081AA320:
 	adds r0, r6, r5
 	adds r0, r0, r2
@@ -3041,7 +3041,7 @@ _081AA358:
 	str r4, [sp, #0xc]
 	b _081AA378
 	.align 2, 0
-_081AA35C: .4byte 0x085DF77E
+_081AA35C: .4byte gBattlePyramidPositionTable
 _081AA360:
 	adds r6, #1
 	adds r0, r6, r4
@@ -3168,7 +3168,7 @@ _081AA42E:
 	b _081AA466
 	.align 2, 0
 _081AA448: .4byte sPyramidFloorTemplates
-_081AA44C: .4byte 0x085DF77E
+_081AA44C: .4byte gBattlePyramidPositionTable
 _081AA450:
 	adds r0, r4, r5
 	adds r0, r0, r1
@@ -3200,7 +3200,7 @@ _081AA47A:
 	bne _081AA450
 	b _081AA4A0
 	.align 2, 0
-_081AA488: .4byte 0x085DF77E
+_081AA488: .4byte gBattlePyramidPositionTable
 _081AA48C:
 	adds r4, #1
 	adds r0, r4, r5

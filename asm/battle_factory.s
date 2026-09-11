@@ -146,7 +146,7 @@ _081A5D14: .4byte 0x000040CE
 _081A5D18: .4byte 0x00000CA8
 _081A5D1C: .4byte 0x00000CB2
 _081A5D20: .4byte 0x00000CDC
-_081A5D24: .4byte 0x085DD99C
+_081A5D24: .4byte gBattleFactoryWinStreakFlags
 _081A5D28: .4byte 0x00000DE2
 _081A5D2C: .4byte 0x03001284
 _081A5D30: .4byte 0x03005AEC
@@ -219,7 +219,7 @@ _081A5D98:
 	.align 2, 0
 _081A5DBC: .4byte 0x02037290
 _081A5DC0: .4byte 0x00000CDC
-_081A5DC4: .4byte 0x085DD99C
+_081A5DC4: .4byte gBattleFactoryWinStreakFlags
 _081A5DC8:
 	ldr r3, _081A5DE4
 	ldr r0, [r7]
@@ -309,7 +309,7 @@ _081A5E4C:
 	.align 2, 0
 _081A5E70: .4byte 0x02037284
 _081A5E74: .4byte 0x00000CDC
-_081A5E78: .4byte 0x085DD99C
+_081A5E78: .4byte gBattleFactoryWinStreakFlags
 _081A5E7C:
 	ldr r2, [r6]
 	ldr r1, _081A5E98

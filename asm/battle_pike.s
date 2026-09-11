@@ -2862,7 +2862,7 @@ GetPikeQueenFightType: @ 0x081A8310
 _081A8360: .4byte 0x03005AF0
 _081A8364: .4byte 0x00000CA9
 _081A8368: .4byte 0x00000E04
-_081A836C: .4byte 0x085DDE14
+_081A836C: .4byte gBattlePikeFrontierBrainStreakAppearances
 _081A8370:
 	ldr r5, _081A838C
 	movs r0, #5
@@ -2878,7 +2878,7 @@ _081A8370:
 	movs r6, #3
 	b _081A83B4
 	.align 2, 0
-_081A838C: .4byte 0x085DDE14
+_081A838C: .4byte gBattlePikeFrontierBrainStreakAppearances
 _081A8390:
 	adds r0, r5, #1
 	adds r0, r3, r0
