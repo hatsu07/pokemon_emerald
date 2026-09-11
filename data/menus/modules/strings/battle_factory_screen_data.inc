@@ -64,6 +64,8 @@ gText_CantSelectSamePkmn: @ 0x085DBC11
 	.error "gText_CantSelectSamePkmn must retain its original byte length"
 	.endif
 	.space 0x3, 0x00
+    .globl sSelect_MenuOptionFuncs
+sSelect_MenuOptionFuncs: @ 0x085DBC24
 	.4byte Select_OptionSummary
 	.4byte Select_OptionRentDeselect
 	.4byte Select_OptionOthers

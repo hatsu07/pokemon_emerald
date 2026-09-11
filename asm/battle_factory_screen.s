@@ -2921,7 +2921,7 @@ Select_RunMenuOptionFunc: @ 0x0819B8A8
 	bx r1
 	.align 2, 0
 _0819B8C8: .4byte 0x03006028
-_0819B8CC: .4byte 0x085DBC24
+_0819B8CC: .4byte sSelect_MenuOptionFuncs
 _0819B8D0: .4byte 0x03001278
 	thumb_func_end Select_RunMenuOptionFunc
 
@@ -9797,7 +9797,7 @@ Swap_RunMenuOptionFunc: @ 0x0819EF8C
 	bx r0
 	.align 2, 0
 _0819EFAC: .4byte 0x0300127C
-_0819EFB0: .4byte 0x085DC158
+_0819EFB0: .4byte sSwap_MenuOptionFuncs
 _0819EFB4: .4byte 0x03001280
 	thumb_func_end Swap_RunMenuOptionFunc
 

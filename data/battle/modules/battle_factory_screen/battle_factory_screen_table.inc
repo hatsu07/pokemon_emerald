@@ -19,6 +19,8 @@ gText_SamePkmnInPartyAlready: @ 0x085DC141
 	.error "gText_SamePkmnInPartyAlready must retain its original byte length"
 	.endif
 	.space 0x3, 0x00
+    .globl sSwap_MenuOptionFuncs
+sSwap_MenuOptionFuncs: @ 0x085DC158
 	.4byte Swap_OptionSummary
 	.4byte Swap_OptionSwap
 	.4byte Swap_OptionRechoose
