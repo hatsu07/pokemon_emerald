@@ -11870,7 +11870,7 @@ _080F28E0:
 	bx r0
 	.align 2, 0
 _080F28F4: .4byte 0x02021C40
-_080F28F8: .4byte 0x08568DE4
+_080F28F8: .4byte sTVNameRaterTextGroup
 	thumb_func_end DoTVShowTheNameRaterShow
 
 	thumb_func_start DoTVShowPokemonTodaySuccessfulCapture
@@ -12282,7 +12282,7 @@ _080F2CA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F2CB4: .4byte 0x08568E40
+_080F2CB4: .4byte sTVPokemonTodayFailedTextGroup
 	thumb_func_end DoTVShowPokemonTodayFailedCapture
 
 	thumb_func_start DoTVShowPokemonFanClubLetter
@@ -14501,7 +14501,7 @@ _080F4090: .4byte 0x02021C68
 _080F4094: .4byte 0x00002BA6
 _080F4098: .4byte 0x02037290
 _080F409C: .4byte 0x02039CFC
-_080F40A0: .4byte 0x08569118
+_080F40A0: .4byte sTVInSearchOfTrainersTextGroup
 	thumb_func_end DoTVShowInSearchOfTrainers
 
 	thumb_func_start DoTVShowPokemonAngler
@@ -14599,7 +14599,7 @@ _080F415C:
 _080F4170: .4byte 0x02021C40
 _080F4174: .4byte 0x02021C54
 _080F4178: .4byte gSpeciesNames
-_080F417C: .4byte 0x08568E5C
+_080F417C: .4byte sTVPokemonAnglerTextGroup
 	thumb_func_end DoTVShowPokemonAngler
 
 	thumb_func_start DoTVShowTheWorldOfMasters
@@ -14700,7 +14700,7 @@ _080F424C: .4byte 0x02021C40
 _080F4250: .4byte 0x02021C54
 _080F4254: .4byte 0x02021C68
 _080F4258: .4byte gSpeciesNames
-_080F425C: .4byte 0x08568E64
+_080F425C: .4byte sTVWorldOfMastersTextGroup
 	thumb_func_end DoTVShowTheWorldOfMasters
 
 	thumb_func_start DoTVShowTodaysRivalTrainer
@@ -14948,7 +14948,7 @@ _080F4456:
 	bx r0
 	.align 2, 0
 _080F4468: .4byte 0x02021C40
-_080F446C: .4byte 0x08568E70
+_080F446C: .4byte sTVTodaysRivalTrainerTextGroup
 	thumb_func_end DoTVShowTodaysRivalTrainer
 
 	thumb_func_start DoTVShowDewfordTrendWatcherNetwork
@@ -15103,7 +15103,7 @@ _080F45C0:
 	.align 2, 0
 _080F45D4: .4byte 0x02021C40
 _080F45D8: .4byte 0x02021C54
-_080F45DC: .4byte 0x08568E9C
+_080F45DC: .4byte sTVDewfordTrendWatcherNetworkTextGroup
 	thumb_func_end DoTVShowDewfordTrendWatcherNetwork
 
 	thumb_func_start DoTVShowHoennTreasureInvestigators
@@ -15220,7 +15220,7 @@ _080F46C2:
 	.align 2, 0
 _080F46D4: .4byte 0x02021C40
 _080F46D8: .4byte 0x02021C54
-_080F46DC: .4byte 0x08568EB8
+_080F46DC: .4byte sTVHoennTreasureInvestisatorsTextGroup
 	thumb_func_end DoTVShowHoennTreasureInvestigators
 
 	thumb_func_start DoTVShowFindThatGamer
@@ -15415,7 +15415,7 @@ _080F486C:
 	.align 2, 0
 _080F4880: .4byte 0x02021C54
 _080F4884: .4byte gText_Slots
-_080F4888: .4byte 0x08568EC4
+_080F4888: .4byte sTVFindThatGamerTextGroup
 	thumb_func_end DoTVShowFindThatGamer
 
 	thumb_func_start DoTVShowBreakingNewsTV
@@ -15767,7 +15767,7 @@ _080F4BA2:
 	bx r0
 	.align 2, 0
 _080F4BB4: .4byte 0x02021C40
-_080F4BB8: .4byte 0x08568ED4
+_080F4BB8: .4byte sTVBreakingNewsTextGroup
 	thumb_func_end DoTVShowBreakingNewsTV
 
 	thumb_func_start DoTVShowSecretBaseVisit
@@ -16038,7 +16038,7 @@ _080F4DF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F4E08: .4byte 0x08568F08
+_080F4E08: .4byte sTVSecretBaseVisitTextGroup
 	thumb_func_end DoTVShowSecretBaseVisit
 
 	thumb_func_start DoTVShowPokemonLotteryWinnerFlashReport
@@ -16101,7 +16101,7 @@ _080F4E70:
 	bx r0
 	.align 2, 0
 _080F4E98: .4byte 0x02021C68
-_080F4E9C: .4byte 0x08568F40
+_080F4E9C: .4byte sTVPokemonLotteryWinnerFlashReportTextGroup
 	thumb_func_end DoTVShowPokemonLotteryWinnerFlashReport
 
 	thumb_func_start DoTVShowThePokemonBattleSeminar
@@ -16331,7 +16331,7 @@ _080F508A:
 _080F509C: .4byte 0x02021C40
 _080F50A0: .4byte gMoveNames
 _080F50A4: .4byte 0x02021C54
-_080F50A8: .4byte 0x08568F44
+_080F50A8: .4byte sTVThePokemonBattleSeminarTextGroup
 	thumb_func_end DoTVShowThePokemonBattleSeminar
 
 	thumb_func_start DoTVShowTrainerFanClubSpecial
@@ -16467,7 +16467,7 @@ _080F51BE:
 _080F51D0: .4byte 0x02021C40
 _080F51D4: .4byte 0x02021C54
 _080F51D8: .4byte 0x02021C68
-_080F51DC: .4byte 0x08568DCC
+_080F51DC: .4byte sTVTrainerFanClubSpecialTextGroup
 	thumb_func_end DoTVShowTrainerFanClubSpecial
 
 	thumb_func_start DoTVShowTrainerFanClub
@@ -16655,7 +16655,7 @@ _080F5358:
 _080F536C: .4byte 0x02021C40
 _080F5370: .4byte 0x02021C54
 _080F5374: .4byte 0x02021C68
-_080F5378: .4byte 0x08568F60
+_080F5378: .4byte sTVTrainerFanClubTextGroup
 	thumb_func_end DoTVShowTrainerFanClub
 
 	thumb_func_start DoTVShowSpotTheCuties
@@ -16899,7 +16899,7 @@ _080F5598:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F55AC: .4byte 0x08568F90
+_080F55AC: .4byte sTVCutiesTextGroup
 	thumb_func_end DoTVShowSpotTheCuties
 
 	thumb_func_start DoTVShowPokemonNewsBattleFrontier
@@ -17198,7 +17198,7 @@ _080F583E:
 	bx r0
 	.align 2, 0
 _080F5850: .4byte 0x02021C40
-_080F5854: .4byte 0x08568FD0
+_080F5854: .4byte sTVPokemonNewsBattleFrontierTextGroup
 	thumb_func_end DoTVShowPokemonNewsBattleFrontier
 
 	thumb_func_start DoTVShowWhatsNo1InHoennToday
@@ -17350,7 +17350,7 @@ _080F598A:
 	bx r0
 	.align 2, 0
 _080F599C: .4byte 0x02021C40
-_080F59A0: .4byte 0x0856901C
+_080F59A0: .4byte sTVWhatsNo1InHoennTodayTextGroup
 	thumb_func_end DoTVShowWhatsNo1InHoennToday
 
 	thumb_func_start SecretBaseSecrets_GetNumActionsTaken
@@ -17403,7 +17403,7 @@ _080F59E0:
 	ldrb r0, [r0]
 	b _080F5A0A
 	.align 2, 0
-_080F59F4: .4byte 0x0856913C
+_080F59F4: .4byte sTVSecretBaseSecretsActions
 _080F59F8:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -17780,7 +17780,7 @@ _080F5D36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F5D50: .4byte 0x08569040
+_080F5D50: .4byte sTVSecretBaseSecretsTextGroup
 	thumb_func_end DoTVShowSecretBaseSecrets
 
 	thumb_func_start DoTVShowSafariFanClub
@@ -17961,7 +17961,7 @@ _080F5EB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F5ECC: .4byte 0x085690EC
+_080F5ECC: .4byte sTVSafariFanClubTextGroup
 	thumb_func_end DoTVShowSafariFanClub
 
 	thumb_func_start DoTVShowPokemonContestLiveUpdates2
@@ -18042,7 +18042,7 @@ _080F5F56:
 	.align 2, 0
 _080F5F68: .4byte 0x02021C68
 _080F5F6C: .4byte 0x02021C54
-_080F5F70: .4byte 0x08568E30
+_080F5F70: .4byte sTVLilycoveContestLadyTextGroup
 	thumb_func_end DoTVShowPokemonContestLiveUpdates2
 
 	thumb_func_start TVShowDone
