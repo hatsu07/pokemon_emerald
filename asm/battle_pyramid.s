@@ -636,7 +636,7 @@ _081A90F8: .4byte 0x085DF372
 _081A90FC: .4byte 0x085DF2F4
 _081A9100: .4byte 0x02037278
 _081A9104: .4byte 0x0203727A
-_081A9108: .4byte 0x085DF164
+_081A9108: .4byte sPickupItemsLvlOpen
 _081A910C:
 	ldr r2, _081A913C
 _081A910E:
@@ -663,7 +663,7 @@ _081A910E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A913C: .4byte 0x085DEFD4
+_081A913C: .4byte sPickupItemsLvl50
 	thumb_func_end SetPickupItem
 
 	thumb_func_start HidePyramidItem
@@ -3780,7 +3780,7 @@ _081AA8BC: .4byte 0x03005AF0
 _081AA8C0: .4byte 0x00000CA9
 _081AA8C4: .4byte 0x00000E1A
 _081AA8C8: .4byte sPickupPercentages
-_081AA8CC: .4byte 0x085DEFD4
+_081AA8CC: .4byte sPickupItemsLvl50
 _081AA8D0:
 	ldr r2, _081AA8E4
 _081AA8D2:
@@ -3794,6 +3794,6 @@ _081AA8D2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AA8E4: .4byte 0x085DF164
+_081AA8E4: .4byte sPickupItemsLvlOpen
 	thumb_func_end GetBattlePyramidPickupItemId
 

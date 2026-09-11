@@ -2403,7 +2403,7 @@ _08127C06:
 	b _08127C1C
 	.align 2, 0
 _08127C10: .4byte gDecorations
-_08127C14: .4byte 0x08580CE8
+_08127C14: .4byte gDecorations + 0x18
 _08127C18:
 	movs r3, #0
 	mov sl, r3
@@ -2472,7 +2472,7 @@ _08127C4A:
 	.align 2, 0
 _08127C9C: .4byte gDecorations
 _08127CA0: .4byte 0x0000FFFF
-_08127CA4: .4byte 0x08580CE8
+_08127CA4: .4byte gDecorations + 0x18
 _08127CA8:
 	mov r1, r8
 	asrs r0, r1, #0x10
@@ -2523,7 +2523,7 @@ _08127CF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08127D04: .4byte 0x08580CE8
+_08127D04: .4byte gDecorations + 0x18
 	thumb_func_end ShowDecorationOnMap_
 
 	thumb_func_start ShowDecorationOnMap
