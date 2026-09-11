@@ -1270,7 +1270,7 @@ mevent_message_prompt_discard: @ 0x080188B8
 	ldr r3, _080188C4
 	b _080188CA
 	.align 2, 0
-_080188C4: .4byte 0x082C2AB4
+_080188C4: .4byte gText_OkayToDiscardNews + 0x2
 _080188C8:
 	ldr r3, _080188D8
 _080188CA:
@@ -1292,7 +1292,7 @@ mevent_message_was_thrown_away: @ 0x080188DC
 	ldr r1, _080188E8
 	b _080188EE
 	.align 2, 0
-_080188E8: .4byte 0x082C2B38
+_080188E8: .4byte gText_WonderNewsThrownAway + 0x1
 _080188EC:
 	ldr r1, _080188F8
 _080188EE:
@@ -1300,7 +1300,7 @@ _080188EE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080188F8: .4byte 0x082C2B28
+_080188F8: .4byte gText_WonderCardThrownAway + 0x3
 	thumb_func_end mevent_message_was_thrown_away
 
 	thumb_func_start mevent_save_game
@@ -1328,7 +1328,7 @@ _08018910: .4byte .Lmevent_save_game_JumpTable
 	bl AddTextPrinterToWindow1
 	b _08018954
 	.align 2, 0
-_08018930: .4byte 0x082C2AEC
+_08018930: .4byte gText_DataWillBeSaved + 0x2
 .Lmevent_save_game_Case1:
 	movs r0, #0
 	bl TrySavingData
@@ -1338,7 +1338,7 @@ _08018930: .4byte 0x082C2AEC
 	bl AddTextPrinterToWindow1
 	b _08018954
 	.align 2, 0
-_08018944: .4byte 0x082C2B08
+_08018944: .4byte gText_SaveCompletedPressA + 0x2
 .Lmevent_save_game_Case3:
 	ldr r0, _0801895C
 	ldrh r1, [r0, #0x2e]
@@ -1647,17 +1647,17 @@ _08018B94: .4byte gText_StampSentTo
 	ldr r1, _08018B9C
 	b _08018BCE
 	.align 2, 0
-_08018B9C: .4byte 0x082C2A14
+_08018B9C: .4byte gText_OtherTrainerHasCard + 0x3
 .Lmevent_message_stamp_card_etc_send_status_Case6:
 	ldr r1, _08018BA4
 	b _08018BCE
 	.align 2, 0
-_08018BA4: .4byte 0x082C2A48
+_08018BA4: .4byte gText_OtherTrainerHasStamp + 0x1
 .Lmevent_message_stamp_card_etc_send_status_Case7:
 	ldr r1, _08018BAC
 	b _08018BCE
 	.align 2, 0
-_08018BAC: .4byte 0x082C2A30
+_08018BAC: .4byte gText_OtherTrainerHasNews + 0x2
 .Lmevent_message_stamp_card_etc_send_status_Case8:
 	ldr r1, _08018BB4
 	b _08018BCE
@@ -1667,7 +1667,7 @@ _08018BB4: .4byte gText_NoMoreRoomForStamps
 	ldr r1, _08018BBC
 	b _08018BCE
 	.align 2, 0
-_08018BBC: .4byte 0x082C2A60
+_08018BBC: .4byte gText_OtherTrainerCanceled + 0x1
 .Lmevent_message_stamp_card_etc_send_status_Case11:
 	adds r1, r4, #0
 	b _08018BCE
@@ -1684,7 +1684,7 @@ _08018BCE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08018BD8: .4byte 0x082C2A78
+_08018BD8: .4byte gText_CantSendGiftToTrainer + 0x1
 	thumb_func_end mevent_message_stamp_card_etc_send_status
 
 	thumb_func_start PrintMGSendStatus
