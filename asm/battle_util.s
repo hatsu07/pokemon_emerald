@@ -4479,7 +4479,7 @@ _08041384:
 	movs r1, #2
 	b _080413A4
 	.align 2, 0
-_08041394: .4byte 0x08288D4C
+_08041394: .4byte BattleScript_GiveExp
 _08041398:
 	ldr r0, _080413AC
 	bl BattleScriptExecute
@@ -4492,7 +4492,7 @@ _080413A6:
 	movs r0, #1
 	b _0804164C
 	.align 2, 0
-_080413AC: .4byte 0x08288D55
+_080413AC: .4byte BattleScript_HandleFaintedMon
 _080413B0:
 	ldr r0, _080413CC
 	mov r8, r0

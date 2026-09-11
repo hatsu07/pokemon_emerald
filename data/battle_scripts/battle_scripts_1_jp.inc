@@ -2707,9 +2707,13 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_cleareffectsonfaint 0x00
 	bs_printstring 0x001D
 	bs_return
+	.global BattleScript_GiveExp
+BattleScript_GiveExp: @ 0x08288D4C
 	bs_setbyte 0x02024134, 0x00
 	bs_getexp 0x00
 	bs_end2
+	.global BattleScript_HandleFaintedMon
+BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_atk24 0x08288E7E
 	bs_jumpifbyte 0x01, 0x02023FDE, 0x00, 0x08288E7D
 	bs_jumpifword 0x04, 0x02022C90, 0x00000008, 0x08288D9E
