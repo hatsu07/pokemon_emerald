@@ -3243,7 +3243,7 @@ AnimateBallOpenParticles: @ 0x08171B7C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08171BFC: .4byte 0x085C627C
+_08171BFC: .4byte sBallParticleAnimationFuncs
 _08171C00: .4byte 0x03005B60
 	thumb_func_end AnimateBallOpenParticles
 
@@ -4693,7 +4693,7 @@ _08172754:
 	b _0817277C
 	.align 2, 0
 _08172770: .4byte 0x02024174
-_08172774: .4byte 0x085C627C
+_08172774: .4byte sBallParticleAnimationFuncs
 _08172778:
 	adds r5, #4
 	adds r4, #1
