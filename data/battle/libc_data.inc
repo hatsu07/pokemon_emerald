@@ -112,10 +112,12 @@ gLibcData_0890F224: @ 0x0890F224
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x43, 0x00, 0x00, 0x00
-	@ Resolved pointer table; original ROM range 0x90F228..0x90F233.
-	.4byte TYPE_ROCK
-	.4byte MAP_NUM_ROUTE110
-	.4byte OFFSET_REG_NR44
+	@ newlib _pow5mult p05[3] = {5, 25, 125}.
+	.globl p05
+p05: @ 0x0890F228
+	.4byte 5
+	.4byte 25
+	.4byte 125
 	@ pret/pokeemerald-jp direct xref for 0x0890F234: libc.s: _dtoa_r, _mprec_log10
 	.globl gLibcData_0890F234
 gLibcData_0890F234: @ 0x0890F234
