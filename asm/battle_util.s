@@ -2852,7 +2852,7 @@ _0804069C:
 _080406A8: .4byte 0x02023F50
 _080406AC: .4byte 0x02023D28
 _080406B0: .4byte 0x02023E94
-_080406B4: .4byte 0x08289676
+_080406B4: .4byte BattleScript_IngrainTurnHeal
 .LDoBattlerEndTurnEffects_Case1:
 	ldrb r1, [r6]
 	movs r0, #0
@@ -2947,7 +2947,7 @@ _08040770: .4byte 0x02023D28
 _08040774: .4byte 0x02023EB0
 _08040778: .4byte 0x02023E94
 _0804077C: .4byte 0x02024118
-_08040780: .4byte 0x0828929D
+_08040780: .4byte BattleScript_LeechSeedTurnDrain
 .LDoBattlerEndTurnEffects_Case4:
 	ldr r2, _080407C0
 	ldrb r1, [r6]
@@ -3132,7 +3132,7 @@ _080408DA:
 	.align 2, 0
 _080408E0: .4byte 0x02023D28
 _080408E4: .4byte 0x02023E94
-_080408E8: .4byte 0x082898C7
+_080408E8: .4byte BattleScript_NightmareTurnDmg
 _080408EC:
 	ldr r0, _080408F4
 	ands r2, r0
@@ -3177,7 +3177,7 @@ _08040930:
 	.align 2, 0
 _08040934: .4byte 0x02023D28
 _08040938: .4byte 0x02023E94
-_0804093C: .4byte 0x082898D8
+_0804093C: .4byte BattleScript_CurseTurnDmg
 .LDoBattlerEndTurnEffects_Case9:
 	ldr r3, _080409E0
 	mov r8, r3
@@ -3267,7 +3267,7 @@ _080409E8: .4byte 0x02024118
 _080409EC: .4byte 0x02024140
 _080409F0: .4byte 0x02022C0C
 _080409F4: .4byte 0x02023EB8
-_080409F8: .4byte 0x08289896
+_080409F8: .4byte BattleScript_WrapTurnDmg
 _080409FC: .4byte 0x02023E94
 _08040A00:
 	ldr r2, _08040A30
@@ -3299,7 +3299,7 @@ _08040A2C:
 _08040A30: .4byte 0x02022C0C
 _08040A34: .4byte 0x02024140
 _08040A38: .4byte 0x02023EB8
-_08040A3C: .4byte 0x082898A8
+_08040A3C: .4byte BattleScript_WrapEnds
 _08040A40:
 	movs r0, #8
 	rsbs r0, r0, #0
@@ -3340,7 +3340,7 @@ _08040A40:
 	.align 2, 0
 _08040A90: .4byte 0xF7FFFFFF
 _08040A94: .4byte 0x02023FD6
-_08040A98: .4byte 0x082897BC
+_08040A98: .4byte BattleScript_MonWokeUpInUproar
 _08040A9C: .4byte 0x02023D08
 .LDoBattlerEndTurnEffects_Case10:
 	ldr r2, _08040B1C
@@ -3482,7 +3482,7 @@ _08040BB2:
 	b _08040F1E
 	.align 2, 0
 _08040BB4: .4byte 0x02023FD6
-_08040BB8: .4byte 0x0828982E
+_08040BB8: .4byte BattleScript_PrintUproarOverTurns
 .LDoBattlerEndTurnEffects_Case11:
 	ldr r1, _08040BF4
 	ldrb r0, [r6]
@@ -3566,7 +3566,7 @@ _08040C50:
 	.align 2, 0
 _08040C58: .4byte 0xFFFFEFFF
 _08040C5C: .4byte 0x02023FD6
-_08040C60: .4byte 0x08289837
+_08040C60: .4byte BattleScript_ThrashConfuses
 .LDoBattlerEndTurnEffects_Case12:
 	ldr r0, _08040CE4
 	ldrb r3, [r6]
@@ -3668,7 +3668,7 @@ _08040D14:
 	ldr r0, _08040D24
 	b _08040F10
 	.align 2, 0
-_08040D24: .4byte 0x082893AB
+_08040D24: .4byte BattleScript_DisabledNoMore
 .LDoBattlerEndTurnEffects_Case13:
 	ldr r3, _08040D74
 	ldrb r1, [r6]
@@ -3760,7 +3760,7 @@ _08040DB2:
 	ldr r0, _08040DD8
 	b _08040F10
 	.align 2, 0
-_08040DD8: .4byte 0x082893BF
+_08040DD8: .4byte BattleScript_EncoredNoMore
 .LDoBattlerEndTurnEffects_Case14:
 	ldr r0, _08040DF8
 	ldrb r1, [r6]
@@ -3934,7 +3934,7 @@ _08040F2C: .4byte 0x02023F50
 _08040F30: .4byte 0xFFFFF800
 _08040F34: .4byte 0x02023D28
 _08040F38: .4byte 0x02023EB2
-_08040F3C: .4byte 0x08289900
+_08040F3C: .4byte BattleScript_YawnMakesAsleep
 _08040F40: .4byte 0x02024140
 .LDoBattlerEndTurnEffects_Case19:
 	ldr r1, [r7]

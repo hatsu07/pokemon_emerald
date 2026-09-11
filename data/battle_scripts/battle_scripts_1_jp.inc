@@ -2618,6 +2618,30 @@ BattleScript_EFFECT_DRAGON_DANCE: @ 0x08288CB9
 
 .globl BattleScript_EFFECT_CAMOUFLAGE
 BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
+	.global BattleScript_YawnMakesAsleep
+	.set BattleScript_YawnMakesAsleep, BattleScript_EFFECT_CAMOUFLAGE + 0xBE3
+	.global BattleScript_CurseTurnDmg
+	.set BattleScript_CurseTurnDmg, BattleScript_EFFECT_CAMOUFLAGE + 0xBBB
+	.global BattleScript_NightmareTurnDmg
+	.set BattleScript_NightmareTurnDmg, BattleScript_EFFECT_CAMOUFLAGE + 0xBAA
+	.global BattleScript_WrapEnds
+	.set BattleScript_WrapEnds, BattleScript_EFFECT_CAMOUFLAGE + 0xB8B
+	.global BattleScript_WrapTurnDmg
+	.set BattleScript_WrapTurnDmg, BattleScript_EFFECT_CAMOUFLAGE + 0xB79
+	.global BattleScript_ThrashConfuses
+	.set BattleScript_ThrashConfuses, BattleScript_EFFECT_CAMOUFLAGE + 0xB1A
+	.global BattleScript_PrintUproarOverTurns
+	.set BattleScript_PrintUproarOverTurns, BattleScript_EFFECT_CAMOUFLAGE + 0xB11
+	.global BattleScript_MonWokeUpInUproar
+	.set BattleScript_MonWokeUpInUproar, BattleScript_EFFECT_CAMOUFLAGE + 0xA9F
+	.global BattleScript_IngrainTurnHeal
+	.set BattleScript_IngrainTurnHeal, BattleScript_EFFECT_CAMOUFLAGE + 0x959
+	.global BattleScript_EncoredNoMore
+	.set BattleScript_EncoredNoMore, BattleScript_EFFECT_CAMOUFLAGE + 0x6A2
+	.global BattleScript_DisabledNoMore
+	.set BattleScript_DisabledNoMore, BattleScript_EFFECT_CAMOUFLAGE + 0x68E
+	.global BattleScript_LeechSeedTurnDrain
+	.set BattleScript_LeechSeedTurnDrain, BattleScript_EFFECT_CAMOUFLAGE + 0x580
 	.global BattleScript_BurnTurnDmg
 	.set BattleScript_BurnTurnDmg, BattleScript_EFFECT_CAMOUFLAGE + 0xACA
 	.global BattleScript_PoisonTurnDmg
