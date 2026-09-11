@@ -1055,7 +1055,7 @@ _080A2E92:
 	ldr r1, _080A2EA4
 	b _080A2F1C
 	.align 2, 0
-_080A2EA4: .4byte 0x08626A44
+_080A2EA4: .4byte gCryTable_Reverse
 _080A2EA8:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -1063,7 +1063,7 @@ _080A2EA8:
 	ldr r1, _080A2EB4
 	b _080A2F1C
 	.align 2, 0
-_080A2EB4: .4byte 0x08625814
+_080A2EB4: .4byte gCryTable
 _080A2EB8:
 	mov r3, sb
 	cmp r3, #0
@@ -1074,7 +1074,7 @@ _080A2EB8:
 	ldr r1, _080A2EC8
 	b _080A2F1C
 	.align 2, 0
-_080A2EC8: .4byte 0x08627044
+_080A2EC8: .4byte gCryTable_Reverse + 0x600
 _080A2ECC:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -1082,7 +1082,7 @@ _080A2ECC:
 	ldr r1, _080A2ED8
 	b _080A2F1C
 	.align 2, 0
-_080A2ED8: .4byte 0x08625E14
+_080A2ED8: .4byte gCryTable + 0x600
 _080A2EDC:
 	mov r0, sb
 	cmp r0, #0
@@ -1093,7 +1093,7 @@ _080A2EDC:
 	ldr r1, _080A2EEC
 	b _080A2F1C
 	.align 2, 0
-_080A2EEC: .4byte 0x08627644
+_080A2EEC: .4byte gCryTable_Reverse + 0xC00
 _080A2EF0:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -1101,7 +1101,7 @@ _080A2EF0:
 	ldr r1, _080A2EFC
 	b _080A2F1C
 	.align 2, 0
-_080A2EFC: .4byte 0x08626414
+_080A2EFC: .4byte gCryTable + 0xC00
 _080A2F00:
 	mov r3, sb
 	cmp r3, #0
@@ -1112,7 +1112,7 @@ _080A2F00:
 	ldr r1, _080A2F10
 	b _080A2F1C
 	.align 2, 0
-_080A2F10: .4byte 0x08627C44
+_080A2F10: .4byte gCryTable_Reverse + 0x1200
 _080A2F14:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -1133,7 +1133,7 @@ _080A2F26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2F38: .4byte 0x08626A14
+_080A2F38: .4byte gCryTable + 0x1200
 _080A2F3C: .4byte 0x02038088
 	thumb_func_end PlayCryInternal
 

@@ -1,3 +1,5 @@
+	.global gCryTable
+gCryTable: @ 0x08625814
 	cry DirectSoundWaveData_Cry_000_JP_086CDE28 @ 0x08625814
 	cry DirectSoundWaveData_Cry_001_JP_086CEEB4 @ 0x08625820
 	cry DirectSoundWaveData_Cry_002_JP_086CFF44 @ 0x0862582C
@@ -386,6 +388,8 @@
 	cry DirectSoundWaveData_Cry_385_JP_088594DC @ 0x08626A20
 	cry DirectSoundWaveData_Cry_386_JP_0885A260 @ 0x08626A2C
 	cry DirectSoundWaveData_Cry_387_JP_0885B734 @ 0x08626A38
+	.global gCryTable_Reverse
+gCryTable_Reverse: @ 0x08626A44
 	cry2 DirectSoundWaveData_Cry_000_JP_086CDE28 @ 0x08626A44
 	cry2 DirectSoundWaveData_Cry_001_JP_086CEEB4 @ 0x08626A50
 	cry2 DirectSoundWaveData_Cry_002_JP_086CFF44 @ 0x08626A5C

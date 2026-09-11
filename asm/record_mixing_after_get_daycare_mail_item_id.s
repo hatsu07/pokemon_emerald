@@ -3603,7 +3603,7 @@ _080E8EBA:
 	b _080E8F60
 	.align 2, 0
 _080E8ECC: .4byte 0x02039CE4
-_080E8ED0: .4byte 0x08626A44
+_080E8ED0: .4byte gCryTable_Reverse
 _080E8ED4:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -3611,7 +3611,7 @@ _080E8ED4:
 	ldr r1, _080E8EE0
 	b _080E8F60
 	.align 2, 0
-_080E8EE0: .4byte 0x08625814
+_080E8EE0: .4byte gCryTable
 _080E8EE4:
 	ldr r0, _080E8EF8
 	ldrb r0, [r0]
@@ -3624,7 +3624,7 @@ _080E8EE4:
 	b _080E8F60
 	.align 2, 0
 _080E8EF8: .4byte 0x02039CE4
-_080E8EFC: .4byte 0x08627044
+_080E8EFC: .4byte gCryTable_Reverse + 0x600
 _080E8F00:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -3632,7 +3632,7 @@ _080E8F00:
 	ldr r1, _080E8F0C
 	b _080E8F60
 	.align 2, 0
-_080E8F0C: .4byte 0x08625E14
+_080E8F0C: .4byte gCryTable + 0x600
 _080E8F10:
 	ldr r0, _080E8F24
 	ldrb r0, [r0]
@@ -3645,7 +3645,7 @@ _080E8F10:
 	b _080E8F60
 	.align 2, 0
 _080E8F24: .4byte 0x02039CE4
-_080E8F28: .4byte 0x08627644
+_080E8F28: .4byte gCryTable_Reverse + 0xC00
 _080E8F2C:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -3653,7 +3653,7 @@ _080E8F2C:
 	ldr r1, _080E8F38
 	b _080E8F60
 	.align 2, 0
-_080E8F38: .4byte 0x08626414
+_080E8F38: .4byte gCryTable + 0xC00
 _080E8F3C:
 	ldr r0, _080E8F50
 	ldrb r0, [r0]
@@ -3666,7 +3666,7 @@ _080E8F3C:
 	b _080E8F60
 	.align 2, 0
 _080E8F50: .4byte 0x02039CE4
-_080E8F54: .4byte 0x08627C44
+_080E8F54: .4byte gCryTable_Reverse + 0x1200
 _080E8F58:
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -3700,7 +3700,7 @@ _080E8F8E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8F94: .4byte 0x08626A14
+_080E8F94: .4byte gCryTable + 0x1200
 _080E8F98: .4byte 0x03005E1C
 _080E8F9C: .4byte 0x02039CBD
 _080E8FA0: .4byte 0x02039CBE
