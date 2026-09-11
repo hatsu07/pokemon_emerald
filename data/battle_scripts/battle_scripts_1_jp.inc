@@ -3794,6 +3794,8 @@ BattleScript_FlashFireBoost: @ 0x08289B30
 	bs_printfromtable 0x085ABAD6
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_ObliviousPreventsAttraction
+BattleScript_ObliviousPreventsAttraction: @ 0x08289B7D
 	bs_pause 0x0020
 	bs_printstring 0x00C8
 	bs_waitmessage 0x0040

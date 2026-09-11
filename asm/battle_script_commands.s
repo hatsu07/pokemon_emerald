@@ -23667,7 +23667,7 @@ _0805198C: .4byte 0x020243E8
 _08051990: .4byte 0x02023EB0
 _08051994: .4byte 0x02023D28
 _08051998: .4byte 0x02023EB8
-_0805199C: .4byte 0x08289B7D
+_0805199C: .4byte BattleScript_ObliviousPreventsAttraction
 _080519A0: .4byte 0x02023EAE
 _080519A4:
 	mov r0, sl
