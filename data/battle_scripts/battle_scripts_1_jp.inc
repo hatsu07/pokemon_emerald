@@ -2998,6 +2998,8 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_return
 	bs_pause 0x0020
 	bs_return
+	.global BattleScript_LevelUp
+BattleScript_LevelUp: @ 0x08289145
 	bs_fanfare 0x016F
 	bs_printstring 0x000E
 	bs_setbyte 0x02024136, 0x00
