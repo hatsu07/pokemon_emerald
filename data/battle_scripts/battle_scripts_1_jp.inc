@@ -3157,6 +3157,8 @@ BattleScript_SuccessForceOut: @ 0x08289360
 	bs_printstring 0x0154
 	bs_switchineffects 0x00
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_MistProtected
+BattleScript_MistProtected: @ 0x0828938B
 	bs_pause 0x0020
 	bs_printstring 0x0062
 	bs_waitmessage 0x0040
@@ -3796,6 +3798,8 @@ BattleScript_FlashFireBoost: @ 0x08289B30
 	bs_printstring 0x00CC
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_AbilityNoStatLoss
+BattleScript_AbilityNoStatLoss: @ 0x08289B4F
 	bs_pause 0x0020
 	bs_printstring 0x00CE
 	bs_waitmessage 0x0040
@@ -3834,6 +3838,8 @@ BattleScript_SoundproofProtected: @ 0x08289BA7
 	bs_printstring 0x0132
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_AbilityNoSpecificStatLoss
+BattleScript_AbilityNoSpecificStatLoss: @ 0x08289BB7
 	bs_pause 0x0020
 	bs_printstring 0x0135
 	bs_waitmessage 0x0040
