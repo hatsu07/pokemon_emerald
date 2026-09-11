@@ -87,10 +87,14 @@
 	.4byte WallyHandleResetActionMoveSelection
 	.4byte WallyHandleCmd55
 	.4byte SpriteCB_Null7
+    .globl sItemStorage_OptionDescriptions
+sItemStorage_OptionDescriptions: @ 0x085C0B88
 	.4byte gText_PlayerPCWithdrawItemDescription
 	.4byte gText_PlayerPCDepositItemDescription
 	.4byte gText_PlayerPCTossItemDescription
 	.4byte gText_GoBackPrevMenu
+    .globl sPlayerPCMenuActions
+sPlayerPCMenuActions: @ 0x085C0B98
 	.4byte gText_PlayerPCItemStorage
 	.4byte PlayerPC_ItemStorage
 	.4byte sText_Mailbox

@@ -111,6 +111,8 @@ gBattlePyramidBagData_085EF824: @ 0x085EF824
 	@ analyzed canonical ROM range 0x085EF824-0x085EF83B
 sSpriteTemplate_085EF824: @ 0x085EF824
 	rodata_sprite_template 0x1024, 0x1024, 0x085EF7C8, 0x085EF7D8, 0, 0x085EF814, SpriteCallbackDummy
+    .globl PokenavMenuCallbacks
+PokenavMenuCallbacks: @ 0x085EF83C
 	.4byte PokenavCallback_Init_MainMenuCursorOnMap
 	.4byte GetMenuHandlerCallback
 	.4byte OpenPokenavMenuInitial

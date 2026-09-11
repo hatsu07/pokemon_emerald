@@ -200,7 +200,7 @@ _0816AD12:
 	.align 2, 0
 _0816AD98: .4byte gPlayerPcData_085C0C10
 _0816AD9C: .4byte 0x0203B980
-_0816ADA0: .4byte 0x085C0B98
+_0816ADA0: .4byte sPlayerPCMenuActions
 _0816ADA4: .4byte 0x0203B97C
 _0816ADA8: .4byte 0x03005B60
 _0816ADAC: .4byte PlayerPCProcessMenuInput
@@ -292,7 +292,7 @@ _0816AE64:
 	bx r0
 	.align 2, 0
 _0816AE6C: .4byte 0x03005B60
-_0816AE70: .4byte 0x085C0B98
+_0816AE70: .4byte sPlayerPCMenuActions
 _0816AE74: .4byte 0x0203B97C
 	thumb_func_end PlayerPCProcessMenuInput
 
@@ -515,7 +515,7 @@ InitItemStorageMenu: @ 0x0816AFA8
 _0816B030: .4byte 0x03005B68
 _0816B034: .4byte gPlayerPcData_085C0C18
 _0816B038: .4byte sItemStorage_MenuActions
-_0816B03C: .4byte 0x085C0B88
+_0816B03C: .4byte sItemStorage_OptionDescriptions
 	thumb_func_end InitItemStorageMenu
 
 	thumb_func_start ItemStorageMenuPrint
@@ -591,7 +591,7 @@ _0816B0BC:
 	bl ItemStorageMenuPrint
 	b _0816B0E4
 	.align 2, 0
-_0816B0D4: .4byte 0x085C0B88
+_0816B0D4: .4byte sItemStorage_OptionDescriptions
 _0816B0D8:
 	movs r0, #5
 	bl PlaySE

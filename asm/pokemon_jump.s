@@ -806,7 +806,7 @@ _0802ACE2:
 	bx r0
 	.align 2, 0
 _0802ACF0: .4byte 0x020229B0
-_0802ACF4: .4byte 0x082CEE80
+_0802ACF4: .4byte sPokeJumpLeaderFuncs
 _0802ACF8: .4byte 0x000082FC
 	thumb_func_end Task_PokemonJump_Leader
 
@@ -1058,7 +1058,7 @@ _0802AED4:
 	bx r0
 	.align 2, 0
 _0802AEE4: .4byte 0x020229B0
-_0802AEE8: .4byte 0x082CEEA4
+_0802AEE8: .4byte sPokeJumpMemberFuncs
 _0802AEEC: .4byte 0x000082FC
 	thumb_func_end Task_PokemonJump_Member
 

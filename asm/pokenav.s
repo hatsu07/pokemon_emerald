@@ -576,7 +576,7 @@ _081C6CA8:
 	b _081C6D22
 	.align 2, 0
 _081C6CB0: .4byte 0x0001869F
-_081C6CB4: .4byte 0x085EF83C
+_081C6CB4: .4byte PokenavMenuCallbacks
 _081C6CB8: .4byte 0x0203CC0C
 _081C6CBC:
 	bl ShutdownPokenav
@@ -678,7 +678,7 @@ SetActivePokenavMenu: @ 0x081C6D48
 	b _081C6D8E
 	.align 2, 0
 _081C6D80: .4byte 0xFFFE7960
-_081C6D84: .4byte 0x085EF83C
+_081C6D84: .4byte PokenavMenuCallbacks
 _081C6D88: .4byte 0x0203CC0C
 _081C6D8C:
 	movs r0, #0

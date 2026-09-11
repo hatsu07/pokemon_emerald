@@ -29,6 +29,8 @@ gPokemonJumpData_082CECF0: @ 0x082CECF0
 	.2byte 0x016B, 0x0002, 0x016F, 0x0002, 0x0153, 0x0002, 0x0141, 0x0002
 	.2byte 0x015F, 0x0000, 0x014C, 0x0002, 0x0158, 0x0002, 0x0186, 0x0001
 	.2byte 0x0168, 0x0000, 0x015A, 0x0000, 0x0175, 0x0001, 0x018B, 0x0001
+    .globl sPokeJumpLeaderFuncs
+sPokeJumpLeaderFuncs: @ 0x082CEE80
 	.4byte GameIntro_Leader
 	.4byte WaitRound_Leader
 	.4byte GameRound_Leader
@@ -38,6 +40,8 @@ gPokemonJumpData_082CECF0: @ 0x082CECF0
 	.4byte ExitPokemonJump
 	.4byte GivePrize_Leader
 	.4byte SavePokeJump
+    .globl sPokeJumpMemberFuncs
+sPokeJumpMemberFuncs: @ 0x082CEEA4
 	.4byte GameIntro_Member
 	.4byte WaitRound_Member
 	.4byte GameRound_Member
