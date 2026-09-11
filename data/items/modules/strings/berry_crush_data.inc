@@ -63,6 +63,8 @@ gText_PressingSpeed: @ 0x085CC9F4
 	@ Preserve exact byte length: internal label.
 	.globl gText_Silkiness
 gText_Silkiness: @ 0x085CC9FA
+	.global gText_SilkinessNoLeadingSpaces
+	.set gText_SilkinessNoLeadingSpaces, gText_Silkiness ++2
 	.string "  サラサラぐあい{EOS}"
 	.if (. - gText_Silkiness) != 0xa
 	.error "gText_Silkiness must retain its original byte length"

@@ -2480,8 +2480,8 @@ _08021C80:
 	b _08021D4A
 	.align 2, 0
 _08021CF4: .4byte gBerryCrushData_082C5EF0
-_08021CF8: .4byte 0x085CC9F0
-_08021CFC: .4byte 0x085CCA14
+_08021CF8: .4byte gText_TimeColonNoLeadingSpaces
+_08021CFC: .4byte gText_SpaceSecNoLeadingSpaces
 _08021D00: .4byte 0x02021C40
 _08021D04: .4byte 0x02021C54
 _08021D08: .4byte 0x02021C7C
@@ -2568,10 +2568,10 @@ _08021D4A:
 	bx r0
 	.align 2, 0
 _08021DC8: .4byte gBerryCrushData_082C5EF0
-_08021DCC: .4byte 0x085CC9FC
+_08021DCC: .4byte gText_SilkinessNoLeadingSpaces
 _08021DD0: .4byte 0x02021C40
 _08021DD4: .4byte 0x02021C7C
-_08021DD8: .4byte 0x085CCA28
+_08021DD8: .4byte gText_Var1PercentNoLeadingSpace
 	thumb_func_end PrintCrushingResults
 
 	thumb_func_start OpenResultsWindow
@@ -2761,7 +2761,7 @@ _08021F44:
 	bl PrintResultsText
 	b _08021F88
 	.align 2, 0
-_08021F64: .4byte 0x085CCA40
+_08021F64: .4byte gText_CrushingResultsNoLeadingSpace
 .LOpenResultsWindow_Case4:
 	adds r0, r4, #0
 	bl PrintCrushingResults

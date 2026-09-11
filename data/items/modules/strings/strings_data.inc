@@ -336,6 +336,8 @@ gText_Var1Berry: @ 0x085CC9E6
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
 	.globl gText_TimeColon
 gText_TimeColon: @ 0x085CC9ED
+	.global gText_TimeColonNoLeadingSpaces
+	.set gText_TimeColonNoLeadingSpaces, gText_TimeColon ++3
 	.string "   じかん{EOS}"
 	.if (. - gText_TimeColon) != 0x7
 	.error "gText_TimeColon must retain its original byte length"
@@ -357,6 +359,8 @@ gText_BerryCrushResultValuePair: @ 0x085CCA0C
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
 	.globl gText_SpaceSec
 gText_SpaceSec: @ 0x085CCA12
+	.global gText_SpaceSecNoLeadingSpaces
+	.set gText_SpaceSecNoLeadingSpaces, gText_SpaceSec ++2
 	.string "  びょう{EOS}"
 	.if (. - gText_SpaceSec) != 0x6
 	.error "gText_SpaceSec must retain its original byte length"
@@ -386,6 +390,8 @@ gText_TimesPerSec: @ 0x085CCA1E
 	@ Preserve exact byte length: internal label.
 	.globl gText_Var1Percent
 gText_Var1Percent: @ 0x085CCA27
+	.global gText_Var1PercentNoLeadingSpace
+	.set gText_Var1PercentNoLeadingSpace, gText_Var1Percent ++1
 	.string " {STR_VAR_1}パーセント{EOS}"
 	.if (. - gText_Var1Percent) != 0x9
 	.error "gText_Var1Percent must retain its original byte length"
@@ -404,6 +410,8 @@ gText_PressesRankings: @ 0x085CCA30
 	@ Preserve exact byte length: internal label.
 	.globl gText_CrushingResults
 gText_CrushingResults: @ 0x085CCA3F
+	.global gText_CrushingResultsNoLeadingSpace
+	.set gText_CrushingResultsNoLeadingSpace, gText_CrushingResults ++1
 	.string " つぶした けっか{EOS}"
 	.if (. - gText_CrushingResults) != 0xa
 	.error "gText_CrushingResults must retain its original byte length"
