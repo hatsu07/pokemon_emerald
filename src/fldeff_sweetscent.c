@@ -35,25 +35,18 @@ struct PaletteFadeJP
 };
 
 extern void (*gIwram_JP_03005B10)(void);
-extern void (*gEwram_JP_0203CBB8)(void);
-extern u32 gEwram_JP_020388A8[];
+extern void (*gPostMenuFieldCallback)(void);
+extern u32 gFieldEffectArguments[];
 extern struct TaskJP gIwram_JP_03005B60[];
-extern u16 gEwram_JP_020373B4[];
-extern u16 gEwram_JP_020377B4[];
-extern u16 gEwram_JP_02037C88[];
-extern struct SpriteJP gEwram_JP_020205AC[];
-extern struct PaletteFadeJP gEwram_JP_02037C74;
+extern u16 gPlttBufferUnfaded[];
+extern u16 gPlttBufferFaded[];
+extern u16 gPaletteDecompressionBuffer[];
+extern struct SpriteJP gSprites[];
+extern struct PaletteFadeJP gPaletteFade;
 extern const u8 EventScript_FailSweetScent[];
 
 #define gFieldCallback2_JP gIwram_JP_03005B10
-#define gPostMenuFieldCallback_JP gEwram_JP_0203CBB8
-#define gFieldEffectArguments_JP gEwram_JP_020388A8
 #define gTasks_JP gIwram_JP_03005B60
-#define gPlttBufferUnfaded_JP gEwram_JP_020373B4
-#define gPlttBufferFaded_JP gEwram_JP_020377B4
-#define gPaletteDecompressionBuffer_JP gEwram_JP_02037C88
-#define gSprites_JP gEwram_JP_020205AC
-#define gPaletteFade_JP gEwram_JP_02037C74
 #define EventScript_FailSweetScent_JP EventScript_FailSweetScent
 
 void FieldCallback_PrepareFadeInFromMenu(void);
@@ -83,14 +76,14 @@ void FailSweetScentEncounter(u8 taskId);
 u8 SetUpFieldMove_SweetScent(void)
 {
     gFieldCallback2_JP = FieldCallback_PrepareFadeInFromMenu;
-    gPostMenuFieldCallback_JP = FieldCallback_SweetScent;
+    gPostMenuFieldCallback = FieldCallback_SweetScent;
     return TRUE;
 }
 
 void FieldCallback_SweetScent(void)
 {
     FieldEffectStart(FLDEFF_SWEET_SCENT);
-    gFieldEffectArguments_JP[0] = GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = GetCursorSelectionMonId();
 }
 
 u8 FldEff_SweetScent(void)
@@ -110,10 +103,10 @@ void StartSweetScentFieldEffect(void)
     u32 paletteMask;
 
     PlaySE(SE_M_SWEET_SCENT);
-    CpuFastSet(gPlttBufferUnfaded_JP, gPaletteDecompressionBuffer_JP, PLTT_SIZE / 2);
-    CpuFastSet(gPlttBufferFaded_JP, gPlttBufferUnfaded_JP, PLTT_SIZE / 2);
+    CpuFastSet(gPlttBufferUnfaded, gPaletteDecompressionBuffer, PLTT_SIZE / 2);
+    CpuFastSet(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE / 2);
 
-    paletteMask = ~(1 << ((gSprites_JP[GetPlayerAvatarObjectId()].oamAttr2High >> 4) + 16));
+    paletteMask = ~(1 << ((gSprites[GetPlayerAvatarObjectId()].oamAttr2High >> 4) + 16));
     BeginNormalPaletteFade(paletteMask, 4, 0, 8, RGB_RED);
 
     taskId = CreateTask(TrySweetScentEncounter, 0);
@@ -125,7 +118,7 @@ void TrySweetScentEncounter(u8 taskId)
 {
     u8 zero = 0;
 
-    if (!(gPaletteFade_JP.activeByte & 0x80))
+    if (!(gPaletteFade.activeByte & 0x80))
     {
         ClearMirageTowerPulseBlendEffect();
         BlendPalettes(0x00000040, 8, RGB_RED);
@@ -141,7 +134,7 @@ void TrySweetScentEncounter(u8 taskId)
                 u32 paletteMask;
 
                 gTasks_JP[taskId].func = FailSweetScentEncounter;
-                paletteMask = ~(1 << ((gSprites_JP[GetPlayerAvatarObjectId()].oamAttr2High >> 4) + 16));
+                paletteMask = ~(1 << ((gSprites[GetPlayerAvatarObjectId()].oamAttr2High >> 4) + 16));
                 BeginNormalPaletteFade(paletteMask, 4, 8, 0, RGB_RED);
                 TryStartMirageTowerPulseBlendEffect();
             }
@@ -155,9 +148,9 @@ void TrySweetScentEncounter(u8 taskId)
 
 void FailSweetScentEncounter(u8 taskId)
 {
-    if (!(gPaletteFade_JP.activeByte & 0x80))
+    if (!(gPaletteFade.activeByte & 0x80))
     {
-        CpuFastSet(gPaletteDecompressionBuffer_JP, gPlttBufferUnfaded_JP, PLTT_SIZE / 2);
+        CpuFastSet(gPaletteDecompressionBuffer, gPlttBufferUnfaded, PLTT_SIZE / 2);
         SetWeatherPalStateIdle();
         ScriptContext1_SetupScript(EventScript_FailSweetScent_JP);
         DestroyTask(taskId);

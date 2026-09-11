@@ -139,7 +139,7 @@ struct SpriteNpcMoveStub
     s16 actionFuncId;  // アクション関数ID
 };
 
-extern u32 gEwram_JP_02037258;
+extern u32 sLockedAnimObjectEvents;
 // イベントオブジェクトの方向を設定
 extern void SetEventObjectDirection(struct EventObjectNpcMoveStub *eventObject, u8 direction);
 // 座標を移動
@@ -171,7 +171,7 @@ void npc_apply_direction(
     // NPCミニステップリセット
     oamt_npc_ministep_reset(sprite, direction, duration);
     sprite->animBeginning = 0;
-    if (gEwram_JP_02037258 != 0 && FindLockedObjectEventIndex(eventObject) != 0x10)
+    if (sLockedAnimObjectEvents != 0 && FindLockedObjectEventIndex(eventObject) != 0x10)
         sprite->animBeginning = 1;
     eventFlags = eventObject->flags;
     eventFlags |= 4;
@@ -8915,8 +8915,7 @@ struct ObjectEventGraphicsInfo
     u8 disableReflectionPaletteLoad:1;  // 反射パレット読み込みを無効化
 };
 
-extern struct LockedAnimObjectEvents *gEwram_JP_02037258;
-#define sLockedAnimObjectEvents gEwram_JP_02037258
+extern struct LockedAnimObjectEvents *sLockedAnimObjectEvents;
 
 // ゼロ初期化済みメモリを割り当て
 extern void *AllocZeroed(u32 size);

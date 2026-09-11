@@ -2,9 +2,8 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-extern const u8 *gEwram_JP_0203CB68[8];
+extern const u8 *sStringPointers[8];
 
-#define sStringPointers gEwram_JP_0203CB68
 #define EOS 0xFF          // 文字列終端
 #define CHAR_DYNAMIC 0xF7 // 動的文字
 

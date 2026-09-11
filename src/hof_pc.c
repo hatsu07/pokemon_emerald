@@ -10,10 +10,9 @@ struct PaletteFadeJP
 };
 
 extern void (*gIwram_JP_03005B0C)(void);
-extern struct PaletteFadeJP gEwram_JP_02037C74;
+extern struct PaletteFadeJP gPaletteFade;
 
 #define gFieldCallback_JP gIwram_JP_03005B0C
-#define gPaletteFade_JP gEwram_JP_02037C74
 
 void CB2_DoHallOfFamePC(void);
 void CB2_ReturnToField(void);
@@ -53,6 +52,6 @@ void ReshowPCMenuAfterHallOfFamePC(void)
 
 void Task_WaitForPaletteFade(u8 taskId)
 {
-    if (!(gPaletteFade_JP.flags & 0x80))
+    if (!(gPaletteFade.flags & 0x80))
         DestroyTask(taskId);
 }

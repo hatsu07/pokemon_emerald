@@ -25,16 +25,13 @@ struct TaskJP
     s16 data[16];
 };
 
-extern struct MapHeaderJP gEwram_JP_02036FB8;
+extern struct MapHeaderJP gMapHeader;
 extern void (*gIwram_JP_03005B10)(void);
-extern void (*gEwram_JP_0203CBB8)(void);
-extern u32 gEwram_JP_020388A8[];
+extern void (*gPostMenuFieldCallback)(void);
+extern u32 gFieldEffectArguments[];
 extern struct TaskJP gIwram_JP_03005B60[];
 
-#define gMapHeader_JP gEwram_JP_02036FB8
 #define gFieldCallback2_JP gIwram_JP_03005B10
-#define gPostMenuFieldCallback_JP gEwram_JP_0203CBB8
-#define gFieldEffectArguments_JP gEwram_JP_020388A8
 #define gTasks_JP gIwram_JP_03005B60
 
 u8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType);
@@ -52,10 +49,10 @@ void StartTeleportFieldEffect(void);
 
 u8 SetUpFieldMove_Teleport(void)
 {
-    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader_JP.mapType) == TRUE)
+    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
     {
         gFieldCallback2_JP = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback_JP = FieldCallback_Teleport;
+        gPostMenuFieldCallback = FieldCallback_Teleport;
         return TRUE;
     }
 
@@ -66,7 +63,7 @@ void FieldCallback_Teleport(void)
 {
     Overworld_ResetStateAfterTeleport();
     FieldEffectStart(FLDEFF_USE_TELEPORT);
-    gFieldEffectArguments_JP[0] = (u32)GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = (u32)GetCursorSelectionMonId();
 }
 
 u8 FldEff_UseTeleport(void)

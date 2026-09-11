@@ -303,16 +303,13 @@ struct PaletteFade
 extern struct PaletteFade gPaletteFade;
 
 
-extern struct PokedexView *gEwram_JP_020397EC;
-extern u16 gEwram_JP_020397F0;
-extern u8 gEwram_JP_020397F2;
+extern struct PokedexView *sPokedexView;
+extern u16 sLastSelectedPokemon;
+extern u8 sPokeBallRotation;
 extern u8 gIwram_JP_03005E10;
 extern u8 gIwram_JP_030030BC;
 extern u8 gIwram_JP_030074D0;
 
-#define sPokedexView gEwram_JP_020397EC
-#define sLastSelectedPokemon gEwram_JP_020397F0
-#define sPokeBallRotation gEwram_JP_020397F2
 #define gUnusedPokedexU8 gIwram_JP_03005E10
 #define gReservedSpritePaletteCount gIwram_JP_030030BC
 #define gMPlayInfo_BGM gIwram_JP_030074D0
@@ -4327,7 +4324,7 @@ void Task_WaitAndCompleteSearch(u8 taskId)
 {
     if (!IsSEPlaying())
     {
-        if (*(u16 *)((u8 *)gEwram_JP_020397EC + 0x60C) != 0)
+        if (*(u16 *)((u8 *)sPokedexView + 0x60C) != 0)
         {
             PlaySE(0x1F);
             ClearSearchMenuRect(0, 14, 29, 19);

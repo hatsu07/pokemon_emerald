@@ -197,7 +197,7 @@ void *memset();
 extern const u16 sChooseBoxMenu_Pal[];
 extern const u8 sChooseBoxMenuCenter_Gfx[];
 extern const u8 sChooseBoxMenuSides_Gfx[];
-extern struct StorageChooseBoxMenu *gEwram_JP_020399A4;
+extern struct StorageChooseBoxMenu *sChooseBoxMenu;
 #define TOTAL_BOXES_COUNT 14
 #define IN_BOX_COUNT 30
 #define MAX_DEFAULT_WALLPAPER 3
@@ -206,8 +206,7 @@ u8 GetCurrentBoxOption(void);
 void SetMainCallback2(void (*callback)(void));
 void CB2_ReturnToField(void);
 extern void (*gFieldCallback)(void);
-extern u8 gEwram_JP_020399A0;
-#define STORAGE_PC_PREVIOUS_OPTION gEwram_JP_020399A0
+extern u8 sStoragePcPreviousOption;
 
 
 #define STORAGE_PC_STATE_LOAD 0
@@ -526,13 +525,12 @@ void FieldCb_ReturnToPcMenu(void)
     taskFunc = Task_PokemonStorageSystemPC;
     taskId = CreateTask(taskFunc, 0x50);
     gTasks[taskId].data[0] = 0;
-    gTasks[taskId].data[1] = STORAGE_PC_PREVIOUS_OPTION;
+    gTasks[taskId].data[1] = sStoragePcPreviousOption;
     taskFunc(taskId);
     SetVBlankCallback(savedVBlankCallback);
     pal_fill_black();
 }
 
-#undef STORAGE_PC_PREVIOUS_OPTION
 
 void CreatePokemonStorageMainMenu(u8 whichMenu, s16 *windowIdPtr)
 {
@@ -552,7 +550,7 @@ void CreatePokemonStorageMainMenu(u8 whichMenu, s16 *windowIdPtr)
 
 void Cb2_ExitPSS(void)
 {
-    gEwram_JP_020399A0 = GetCurrentBoxOption();
+    sStoragePcPreviousOption = GetCurrentBoxOption();
     gFieldCallback = FieldCb_ReturnToPcMenu;
     SetMainCallback2(CB2_ReturnToField);
 }
@@ -630,7 +628,7 @@ void LoadChooseBoxMenuGfx(struct StorageChooseBoxMenu *menu, u16 tileTag, u16 pa
         LoadSpritePalette(&palette);
 
     LoadSpriteSheets(sheets);
-    gEwram_JP_020399A4 = menu;
+    sChooseBoxMenu = menu;
     menu->tileTag = tileTag;
     menu->paletteTag = palTag;
     menu->subpriority = subpriority;
@@ -639,11 +637,11 @@ void LoadChooseBoxMenuGfx(struct StorageChooseBoxMenu *menu, u16 tileTag, u16 pa
 
 void FreeChooseBoxMenu(void)
 {
-    if (gEwram_JP_020399A4->loadedPalette)
-        FreeSpritePaletteByTag(gEwram_JP_020399A4->paletteTag);
+    if (sChooseBoxMenu->loadedPalette)
+        FreeSpritePaletteByTag(sChooseBoxMenu->paletteTag);
 
-    FreeSpriteTilesByTag(gEwram_JP_020399A4->tileTag);
-    FreeSpriteTilesByTag(gEwram_JP_020399A4->tileTag + 1);
+    FreeSpriteTilesByTag(sChooseBoxMenu->tileTag);
+    FreeSpriteTilesByTag(sChooseBoxMenu->tileTag + 1);
 }
 
 void CreateChooseBoxMenuSprites(u8 curBox)
@@ -666,7 +664,7 @@ u8 HandleBoxChooseSelectionInput(void)
     if (STORAGE_MAIN_KEY_STATE.newKeys & 1)
     {
         PlaySE(5);
-        return gEwram_JP_020399A4->curBox;
+        return sChooseBoxMenu->curBox;
     }
     if (STORAGE_MAIN_KEY_STATE.newKeys & 0x20)
     {
@@ -775,47 +773,47 @@ void ChooseBoxMenu_CreateSprites(u8 curBox)
         u8 outOf30[4];
         memcpy(outOf30, sText_OutOf30, 4);
 
-        gEwram_JP_020399A4->curBox = curBox;
-        template.tileTag = gEwram_JP_020399A4->tileTag;
-        template.paletteTag = gEwram_JP_020399A4->paletteTag;
+        sChooseBoxMenu->curBox = curBox;
+        template.tileTag = sChooseBoxMenu->tileTag;
+        template.paletteTag = sChooseBoxMenu->paletteTag;
 
         spriteId = CreateSprite(&template, 160, 96, 0);
-        gEwram_JP_020399A4->menuSprite = (struct Sprite *)&gSprites[spriteId];
+        sChooseBoxMenu->menuSprite = (struct Sprite *)&gSprites[spriteId];
 
         oamData.shape = 2;
         oamData.size = 1;
-        template.tileTag = gEwram_JP_020399A4->tileTag + 1;
+        template.tileTag = sChooseBoxMenu->tileTag + 1;
         template.anims = gPokemonStorageAnims_ChooseBoxMenu;
 
         for (i = 0; i < 4; i++)
         {
             u16 anim;
-            spriteId = CreateSprite(&template, 124, 80, gEwram_JP_020399A4->subpriority);
-            gEwram_JP_020399A4->menuSideSprites[i] = (struct Sprite *)&gSprites[spriteId];
+            spriteId = CreateSprite(&template, 124, 80, sChooseBoxMenu->subpriority);
+            sChooseBoxMenu->menuSideSprites[i] = (struct Sprite *)&gSprites[spriteId];
             anim = 0;
             if (i & 2)
             {
-                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->menuSideSprites[i])->x = 196;
+                ((struct StorageChooseBoxSprite *)sChooseBoxMenu->menuSideSprites[i])->x = 196;
                 anim = 2;
             }
             if (i & 1)
             {
-                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->menuSideSprites[i])->y = 112;
-                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->menuSideSprites[i])->oam.size = 0;
+                ((struct StorageChooseBoxSprite *)sChooseBoxMenu->menuSideSprites[i])->y = 112;
+                ((struct StorageChooseBoxSprite *)sChooseBoxMenu->menuSideSprites[i])->oam.size = 0;
                 anim++;
             }
-            StartSpriteAnim(gEwram_JP_020399A4->menuSideSprites[i], anim);
+            StartSpriteAnim(sChooseBoxMenu->menuSideSprites[i], anim);
         }
 
         for (i = 0; i < 2; i++)
         {
-            gEwram_JP_020399A4->arrowSprites[i] =
-                CreateChooseBoxArrows(72 * i + 124, 88, i, 0, gEwram_JP_020399A4->subpriority);
-            if (gEwram_JP_020399A4->arrowSprites[i] != 0)
+            sChooseBoxMenu->arrowSprites[i] =
+                CreateChooseBoxArrows(72 * i + 124, 88, i, 0, sChooseBoxMenu->subpriority);
+            if (sChooseBoxMenu->arrowSprites[i] != 0)
             {
-                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->arrowSprites[i])->data[0] =
+                ((struct StorageChooseBoxSprite *)sChooseBoxMenu->arrowSprites[i])->data[0] =
                     (i == 0 ? -1 : 1);
-                ((struct StorageChooseBoxSprite *)gEwram_JP_020399A4->arrowSprites[i])->callback =
+                ((struct StorageChooseBoxSprite *)sChooseBoxMenu->arrowSprites[i])->callback =
                     SpriteCB_ChooseBoxArrow;
             }
         }
@@ -828,37 +826,37 @@ void ChooseBoxMenu_CreateSprites(u8 curBox)
 void ChooseBoxMenu_DestroySprites(void)
 {
     u16 i;
-    if (gEwram_JP_020399A4->menuSprite != 0)
+    if (sChooseBoxMenu->menuSprite != 0)
     {
-        DestroySprite(gEwram_JP_020399A4->menuSprite);
-        gEwram_JP_020399A4->menuSprite = 0;
+        DestroySprite(sChooseBoxMenu->menuSprite);
+        sChooseBoxMenu->menuSprite = 0;
     }
     for (i = 0; i < 4; i++)
     {
-        if (gEwram_JP_020399A4->menuSideSprites[i] != 0)
+        if (sChooseBoxMenu->menuSideSprites[i] != 0)
         {
-            DestroySprite(gEwram_JP_020399A4->menuSideSprites[i]);
-            gEwram_JP_020399A4->menuSideSprites[i] = 0;
+            DestroySprite(sChooseBoxMenu->menuSideSprites[i]);
+            sChooseBoxMenu->menuSideSprites[i] = 0;
         }
     }
     for (i = 0; i < 2; i++)
     {
-        if (gEwram_JP_020399A4->arrowSprites[i] != 0)
-            DestroySprite(gEwram_JP_020399A4->arrowSprites[i]);
+        if (sChooseBoxMenu->arrowSprites[i] != 0)
+            DestroySprite(sChooseBoxMenu->arrowSprites[i]);
     }
 }
 
 void ChooseBoxMenu_MoveRight(void)
 {
-    if (++gEwram_JP_020399A4->curBox >= 14)
-        gEwram_JP_020399A4->curBox = 0;
+    if (++sChooseBoxMenu->curBox >= 14)
+        sChooseBoxMenu->curBox = 0;
     PrintChooseBoxMenuInfo();
 }
 
 void ChooseBoxMenu_MoveLeft(void)
 {
-    gEwram_JP_020399A4->curBox =
-        (gEwram_JP_020399A4->curBox == 0 ? 13 : gEwram_JP_020399A4->curBox - 1);
+    sChooseBoxMenu->curBox =
+        (sChooseBoxMenu->curBox == 0 ? 13 : sChooseBoxMenu->curBox - 1);
     PrintChooseBoxMenuInfo();
 }
 
@@ -880,21 +878,16 @@ void *Alloc(u32 size);
 u8 StorageGetCurrentBox(void);
 void Cb_InitPSS(u8 taskId);
 
-#define STORAGE_CHOOSE_RAW ((u8 *)gEwram_JP_020399A4)
+#define STORAGE_CHOOSE_RAW ((u8 *)sChooseBoxMenu)
 #define STORAGE_CHOOSE_TEXT (STORAGE_CHOOSE_RAW + 0x228)
-#define STORAGE_PSS_DATA (*(u8 **)0x020399A8)
-#define STORAGE_PSS_MODE (*(u8 *)0x020399AD)
-#define STORAGE_PSS_CURRENT_BOX (*(u8 *)0x020399B0)
-#define STORAGE_PSS_HALFWORD (*(u16 *)0x020399B2)
-
 
 void PrintChooseBoxMenuInfo(void)
 {
     u8 count;
     u8 *dst;
 
-    count = CountMonsInBox(gEwram_JP_020399A4->curBox);
-    dst = StringCopy(STORAGE_CHOOSE_TEXT, GetBoxNamePtr(gEwram_JP_020399A4->curBox));
+    count = CountMonsInBox(sChooseBoxMenu->curBox);
+    dst = StringCopy(STORAGE_CHOOSE_TEXT, GetBoxNamePtr(sChooseBoxMenu->curBox));
     while (dst < STORAGE_CHOOSE_RAW + 0x230)
         *dst++ = 0;
     *dst = 0xFF;
@@ -906,17 +899,10 @@ void PrintChooseBoxMenuInfo(void)
 
 #undef STORAGE_CHOOSE_RAW
 #undef STORAGE_CHOOSE_TEXT
-#undef STORAGE_PSS_DATA
-#undef STORAGE_PSS_MODE
-#undef STORAGE_PSS_CURRENT_BOX
-#undef STORAGE_PSS_HALFWORD
 
 
-extern struct StoragePSSMainData *gEwram_JP_020399A8;
-extern u8 gEwram_JP_020399AD;
-extern u8 gEwram_JP_020399B0;
-extern u16 gEwram_JP_020399B2;
-#define STORAGE_CHOOSE_RAW ((u8 *)gEwram_JP_020399A4)
+extern struct StoragePSSMainData *sPSSData;
+#define STORAGE_CHOOSE_RAW ((u8 *)sChooseBoxMenu)
 
 
 void RenderChooseBoxMenuInfoToTiles(u8 *text, u16 x, u16 y)
@@ -924,7 +910,7 @@ void RenderChooseBoxMenuInfoToTiles(u8 *text, u16 x, u16 y)
     RenderFrontierPassTextToTiles(
         text,
         (void *)(0x06010000
-                 + ((u32)GetSpriteTileStartByTag(gEwram_JP_020399A4->tileTag) << 5)
+                 + ((u32)GetSpriteTileStartByTag(sChooseBoxMenu->tileTag) << 5)
                  + ((u32)y << 8)
                  + ((u32)x << 5)),
         0x100, 4, 15, 14, STORAGE_CHOOSE_RAW + 0x28);
@@ -950,7 +936,7 @@ void VblankCb_PSS(void)
     ProcessSpriteCopyRequests();
     UnkUtil_Run();
     TransferPlttBuffer();
-    SetGpuReg(0x18, *(u16 *)((u8 *)gEwram_JP_020399A8 + 0x2CC));
+    SetGpuReg(0x18, *(u16 *)((u8 *)sPSSData + 0x2CC));
 }
 
 void Cb2_PSS(void)
@@ -1008,11 +994,11 @@ typedef char StoragePSSMainDataSizeCheck[
     sizeof(struct StoragePSSMainData) == 0x62C4 ? 1 : -1
 ];
 
-extern u8 gEwram_JP_020399AC;
-extern u8 gEwram_JP_020399AD;
-extern u8 gEwram_JP_020399AE;
-extern u8 gEwram_JP_020399B0;
-extern u16 gEwram_JP_020399B2;
+extern u8 sInPartyMenu;
+extern u8 sCurrentBoxOption;
+extern u8 sDepositBoxId;
+extern u8 sLastUsedBox;
+extern u16 sMovingItemId;
 extern const u16 sPkmnData_Tilemap[];
 
 #define STORAGE_HW_02021AB6 (*(u16 *)0x02021AB6)
@@ -1029,21 +1015,21 @@ struct StorageTaskFuncOnly
 void Cb2_EnterPSS(u8 boxOption)
 {
     ResetTasks();
-    gEwram_JP_020399AD = boxOption;
-    gEwram_JP_020399A8 = Alloc(sizeof(*gEwram_JP_020399A8));
+    sCurrentBoxOption = boxOption;
+    sPSSData = Alloc(sizeof(*sPSSData));
 
-    if (gEwram_JP_020399A8 == 0)
+    if (sPSSData == 0)
     {
         SetMainCallback2(Cb2_ExitPSS);
     }
     else
     {
-        gEwram_JP_020399A8->boxOption = boxOption;
-        gEwram_JP_020399A8->isReopening = 0;
-        gEwram_JP_020399B2 = 0;
-        gEwram_JP_020399A8->state = 0;
-        gEwram_JP_020399A8->taskId = CreateTask(Cb_InitPSS, 3);
-        gEwram_JP_020399B0 = StorageGetCurrentBox();
+        sPSSData->boxOption = boxOption;
+        sPSSData->isReopening = 0;
+        sMovingItemId = 0;
+        sPSSData->state = 0;
+        sPSSData->taskId = CreateTask(Cb_InitPSS, 3);
+        sLastUsedBox = StorageGetCurrentBox();
         SetMainCallback2(Cb2_PSS);
     }
 }
@@ -1051,18 +1037,18 @@ void Cb2_EnterPSS(u8 boxOption)
 void Cb2_ReturnToPSS(void)
 {
     ResetTasks();
-    gEwram_JP_020399A8 = Alloc(sizeof(*gEwram_JP_020399A8));
+    sPSSData = Alloc(sizeof(*sPSSData));
 
-    if (gEwram_JP_020399A8 == 0)
+    if (sPSSData == 0)
     {
         SetMainCallback2(Cb2_ExitPSS);
     }
     else
     {
-        gEwram_JP_020399A8->boxOption = gEwram_JP_020399AD;
-        gEwram_JP_020399A8->isReopening = 1;
-        gEwram_JP_020399A8->state = 0;
-        gEwram_JP_020399A8->taskId = CreateTask(Cb_InitPSS, 3);
+        sPSSData->boxOption = sCurrentBoxOption;
+        sPSSData->isReopening = 1;
+        sPSSData->state = 0;
+        sPSSData->taskId = CreateTask(Cb_InitPSS, 3);
         SetMainCallback2(Cb2_PSS);
     }
 }
@@ -1095,8 +1081,8 @@ void ResetForPokeStorage(void)
     *(u16 *)0x02021AB6 = 0x280;
 
     PokemonStorageTransferUtil_Init(
-        &gEwram_JP_020399A8->unkUtil,
-        gEwram_JP_020399A8->unkUtilData,
+        &sPSSData->unkUtil,
+        sPSSData->unkUtilData,
         8);
 
     *(u16 *)0x03002350 = 20;
@@ -1106,19 +1092,19 @@ void ResetForPokeStorage(void)
     TilemapUtil_SetMap(0, 1, sPkmnData_Tilemap, 8, 4);
     TilemapUtil_SetPos(0, 1, 0);
 
-    gEwram_JP_020399A8->closeBoxFlashing = 0;
+    sPSSData->closeBoxFlashing = 0;
 }
 
 void InitStartingPosData(void)
 {
     ClearSavedCursorPos();
-    gEwram_JP_020399AC = (gEwram_JP_020399A8->boxOption == 1);
-    gEwram_JP_020399AE = 0;
+    sInPartyMenu = (sPSSData->boxOption == 1);
+    sDepositBoxId = 0;
 }
 
 void SetMonIconTransparency(void)
 {
-    if (gEwram_JP_020399A8->boxOption == 3)
+    if (sPSSData->boxOption == 3)
     {
         SetGpuReg(0x50, 0x3F00);
         SetGpuReg(0x52, 0x0B07);
@@ -1129,8 +1115,8 @@ void SetMonIconTransparency(void)
 
 void SetPSSCallback(void (*callback)(u8))
 {
-    gTasks[gEwram_JP_020399A8->taskId].func = callback;
-    gEwram_JP_020399A8->state = 0;
+    gTasks[sPSSData->taskId].func = callback;
+    sPSSData->state = 0;
 }
 
 u8 InitPSSWindows();
@@ -1168,23 +1154,23 @@ void Cb_ShowPSS(u8 taskId);
 void Cb_ReshowPSS(u8 taskId);
 void Cb_MainPSS(u8 taskId);
 void Cb_ChangeScreen(u8 taskId);
-extern u8 gEwram_JP_020399AF;
+extern u8 sWhichToReshow;
 
 
 void Cb_InitPSS(u8 taskId)
 {
     u32 zero;
 
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         SetVBlankCallback(0);
         SetGpuReg(0, 0);
         ResetForPokeStorage();
 
-        if (gEwram_JP_020399A8->isReopening)
+        if (sPSSData->isReopening)
         {
-            switch (gEwram_JP_020399AF)
+            switch (sWhichToReshow)
             {
             case 1:
                 LoadSavedMovingMon();
@@ -1217,12 +1203,12 @@ void Cb_InitPSS(u8 taskId)
         break;
     case 3:
         ResetAllBgCoords();
-        if (!gEwram_JP_020399A8->isReopening)
+        if (!sPSSData->isReopening)
             InitStartingPosData();
         break;
     case 4:
         InitMonIconFields();
-        if (!gEwram_JP_020399A8->isReopening)
+        if (!sPSSData->isReopening)
             InitCursor();
         else
             InitCursorOnReopen();
@@ -1252,12 +1238,12 @@ void Cb_InitPSS(u8 taskId)
         if (IsInitBoxActive())
             return;
 
-        if (gEwram_JP_020399A8->boxOption != 3)
+        if (sPSSData->boxOption != 3)
         {
 
-        gEwram_JP_020399A8->markMenuBaseTileTag = 0xD;
-        gEwram_JP_020399A8->markMenuBasePaletteTag = 0xDACE;
-        unref_sub_811BBF4(&gEwram_JP_020399A8->markMenuBaseTileTag);
+        sPSSData->markMenuBaseTileTag = 0xD;
+        sPSSData->markMenuBasePaletteTag = 0xDACE;
+        unref_sub_811BBF4(&sPSSData->markMenuBaseTileTag);
 
             BufferMonMarkingsMenuTiles();
         }
@@ -1269,7 +1255,7 @@ void Cb_InitPSS(u8 taskId)
         break;
     case 10:
         SetMonIconTransparency();
-        if (!gEwram_JP_020399A8->isReopening)
+        if (!sPSSData->isReopening)
         {
             BlendPalettes((u32)-1, 0x10, 0);
             SetPSSCallback(Cb_ShowPSS);
@@ -1285,17 +1271,17 @@ void Cb_InitPSS(u8 taskId)
         return;
     }
 
-    gEwram_JP_020399A8->state++;
+    sPSSData->state++;
 }
 
 void Cb_ShowPSS(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         PlaySE(2);
         ComputerScreenOpenEffect(20, 0, 1);
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 1:
         if (!IsComputerScreenOpenEffectActive())
@@ -1315,19 +1301,19 @@ struct StorageMainInputStub
 
 void Cb_ReshowPSS(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         BeginNormalPaletteFade((u32)-1, -1, 0x10, 0, 0);
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 1:
         if (!UpdatePaletteFade())
         {
-            if (gEwram_JP_020399AF == 2 && STORAGE_SPECIAL_ITEM != 0)
+            if (sWhichToReshow == 2 && STORAGE_SPECIAL_ITEM != 0)
             {
                 PrintStorageActionText(0x1C);
-                gEwram_JP_020399A8->state++;
+                sPSSData->state++;
             }
             else
             {
@@ -1340,7 +1326,7 @@ void Cb_ReshowPSS(u8 taskId)
          && (STORAGE_MAIN_INPUT->newKeys & 3))
         {
             ClearBottomWindow();
-            gEwram_JP_020399A8->state++;
+            sPSSData->state++;
         }
         break;
     case 3:
@@ -1405,21 +1391,21 @@ struct StorageMainInputForPSS
 
 void Cb_MainPSS(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         switch (HandlePokemonStorageInput())
         {
         case 1:
             PlaySE(5);
-            gEwram_JP_020399A8->state = 1;
+            sPSSData->state = 1;
             break;
         case 5:
-            if (gEwram_JP_020399A8->boxOption != 2
-             && gEwram_JP_020399A8->boxOption != 3)
+            if (sPSSData->boxOption != 2
+             && sPSSData->boxOption != 3)
             {
                 PrintStorageActionText(0x10);
-                gEwram_JP_020399A8->state = 3;
+                sPSSData->state = 3;
             }
             else
             {
@@ -1428,14 +1414,14 @@ void Cb_MainPSS(u8 taskId)
             }
             break;
         case 6:
-            if (gEwram_JP_020399A8->boxOption == 2)
+            if (sPSSData->boxOption == 2)
             {
-                if (GetBoxCursorPosition() && ItemIsMail(gEwram_JP_020399A8->displayMonItemId))
-                    gEwram_JP_020399A8->state = 5;
+                if (GetBoxCursorPosition() && ItemIsMail(sPSSData->displayMonItemId))
+                    sPSSData->state = 5;
                 else
                     SetPSSCallback(Cb_HidePartyPokemon);
             }
-            else if (gEwram_JP_020399A8->boxOption == 3)
+            else if (sPSSData->boxOption == 3)
             {
                 SetPSSCallback(Cb_HidePartyPokemon);
             }
@@ -1455,42 +1441,42 @@ void Cb_MainPSS(u8 taskId)
             break;
         case 9:
             PlaySE(5);
-            gEwram_JP_020399A8->newCurrBoxId = StorageGetCurrentBox() + 1;
-            if (gEwram_JP_020399A8->newCurrBoxId >= 14)
-                gEwram_JP_020399A8->newCurrBoxId = 0;
-            if (gEwram_JP_020399A8->boxOption != 3)
+            sPSSData->newCurrBoxId = StorageGetCurrentBox() + 1;
+            if (sPSSData->newCurrBoxId >= 14)
+                sPSSData->newCurrBoxId = 0;
+            if (sPSSData->boxOption != 3)
             {
-                SetUpScrollToBox(gEwram_JP_020399A8->newCurrBoxId);
-                gEwram_JP_020399A8->state = 2;
+                SetUpScrollToBox(sPSSData->newCurrBoxId);
+                sPSSData->state = 2;
             }
             else
             {
                 TryHideItemAtCursor();
-                gEwram_JP_020399A8->state = 10;
+                sPSSData->state = 10;
             }
             break;
         case 10:
             PlaySE(5);
-            gEwram_JP_020399A8->newCurrBoxId = StorageGetCurrentBox() - 1;
-            if (gEwram_JP_020399A8->newCurrBoxId < 0)
-                gEwram_JP_020399A8->newCurrBoxId = 13;
-            if (gEwram_JP_020399A8->boxOption != 3)
+            sPSSData->newCurrBoxId = StorageGetCurrentBox() - 1;
+            if (sPSSData->newCurrBoxId < 0)
+                sPSSData->newCurrBoxId = 13;
+            if (sPSSData->boxOption != 3)
             {
-                SetUpScrollToBox(gEwram_JP_020399A8->newCurrBoxId);
-                gEwram_JP_020399A8->state = 2;
+                SetUpScrollToBox(sPSSData->newCurrBoxId);
+                sPSSData->state = 2;
             }
             else
             {
                 TryHideItemAtCursor();
-                gEwram_JP_020399A8->state = 10;
+                sPSSData->state = 10;
             }
             break;
         case 11:
             if (!CanMovePartyMon())
             {
-                if (ItemIsMail(gEwram_JP_020399A8->displayMonItemId))
+                if (ItemIsMail(sPSSData->displayMonItemId))
                 {
-                    gEwram_JP_020399A8->state = 5;
+                    sPSSData->state = 5;
                 }
                 else
                 {
@@ -1500,13 +1486,13 @@ void Cb_MainPSS(u8 taskId)
             }
             else
             {
-                gEwram_JP_020399A8->state = 4;
+                sPSSData->state = 4;
             }
             break;
         case 13:
             if (CanMovePartyMon())
             {
-                gEwram_JP_020399A8->state = 4;
+                sPSSData->state = 4;
             }
             else
             {
@@ -1517,7 +1503,7 @@ void Cb_MainPSS(u8 taskId)
         case 14:
             if (!CanShiftMon())
             {
-                gEwram_JP_020399A8->state = 4;
+                sPSSData->state = 4;
             }
             else
             {
@@ -1548,30 +1534,30 @@ void Cb_MainPSS(u8 taskId)
         case 20:
             PlaySE(5);
             MultiMove_SetFunction(0);
-            gEwram_JP_020399A8->state = 7;
+            sPSSData->state = 7;
             break;
         case 22:
             MultiMove_SetFunction(1);
-            gEwram_JP_020399A8->state = 8;
+            sPSSData->state = 8;
             break;
         case 21:
             PlaySE(5);
             MultiMove_SetFunction(2);
-            gEwram_JP_020399A8->state = 9;
+            sPSSData->state = 9;
             break;
         case 23:
             MultiMove_SetFunction(3);
-            gEwram_JP_020399A8->state = 7;
+            sPSSData->state = 7;
             break;
         case 25:
             PlaySE(5);
             MultiMove_SetFunction(4);
-            gEwram_JP_020399A8->state = 9;
+            sPSSData->state = 9;
             break;
         case 26:
             PlaySE(5);
             MultiMove_SetFunction(5);
-            gEwram_JP_020399A8->state = 7;
+            sPSSData->state = 7;
             break;
         case 24:
             PlaySE(0x20);
@@ -1586,29 +1572,29 @@ void Cb_MainPSS(u8 taskId)
             else
                 StopFlashingCloseBoxButton();
 
-            if (gEwram_JP_020399A8->setMosaic)
+            if (sPSSData->setMosaic)
                 BoxSetMosaic();
-            gEwram_JP_020399A8->state = 0;
+            sPSSData->state = 0;
         }
         break;
     case 2:
         if (!ScrollToBox())
         {
-            SetCurrentBox(gEwram_JP_020399A8->newCurrBoxId);
-            if (!gEwram_JP_020399AC && !GetBoxCursorPosition())
+            SetCurrentBox(sPSSData->newCurrBoxId);
+            if (!sInPartyMenu && !GetBoxCursorPosition())
             {
                 RefreshDisplayMon();
                 BoxSetMosaic();
             }
 
-            if (gEwram_JP_020399A8->boxOption == 3)
+            if (sPSSData->boxOption == 3)
             {
                 TryShowItemAtCursor();
-                gEwram_JP_020399A8->state = 11;
+                sPSSData->state = 11;
             }
             else
             {
-                gEwram_JP_020399A8->state = 0;
+                sPSSData->state = 0;
             }
         }
         break;
@@ -1616,18 +1602,18 @@ void Cb_MainPSS(u8 taskId)
         if (STORAGE_MAIN_INPUT_PSS->newKeys & 0xF3)
         {
             ClearBottomWindow();
-            gEwram_JP_020399A8->state = 0;
+            sPSSData->state = 0;
         }
         break;
     case 4:
         PlaySE(0x20);
         PrintStorageActionText(0xD);
-        gEwram_JP_020399A8->state = 6;
+        sPSSData->state = 6;
         break;
     case 5:
         PlaySE(0x20);
         PrintStorageActionText(0x16);
-        gEwram_JP_020399A8->state = 6;
+        sPSSData->state = 6;
         break;
     case 6:
         if (STORAGE_MAIN_INPUT_PSS->newKeys & 0xF3)
@@ -1638,7 +1624,7 @@ void Cb_MainPSS(u8 taskId)
         break;
     case 7:
         if (!MultiMove_RunFunction())
-            gEwram_JP_020399A8->state = 0;
+            sPSSData->state = 0;
         break;
     case 8:
         if (!MultiMove_RunFunction())
@@ -1647,32 +1633,32 @@ void Cb_MainPSS(u8 taskId)
     case 9:
         if (!MultiMove_RunFunction())
         {
-            if (gEwram_JP_020399A8->setMosaic)
+            if (sPSSData->setMosaic)
                 BoxSetMosaic();
-            gEwram_JP_020399A8->state = 0;
+            sPSSData->state = 0;
         }
         break;
     case 10:
         if (!IsItemIconAnimActive())
         {
-            SetUpScrollToBox(gEwram_JP_020399A8->newCurrBoxId);
-            gEwram_JP_020399A8->state = 2;
+            SetUpScrollToBox(sPSSData->newCurrBoxId);
+            sPSSData->state = 2;
         }
         break;
     case 11:
         if (!IsItemIconAnimActive())
-            gEwram_JP_020399A8->state = 0;
+            sPSSData->state = 0;
         break;
     }
 }
 
 void Cb_ShowPartyPokemon(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         SetUpDoShowPartyMenu();
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 1:
         if (!DoShowPartyMenu())
@@ -1683,24 +1669,24 @@ void Cb_ShowPartyPokemon(u8 taskId)
 
 void Cb_HidePartyPokemon(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         PlaySE(5);
         SetUpHidePartyMenu();
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 1:
         if (!HidePartyMenu())
         {
             SetCursorBoxPosition(GetSavedCursorPos());
-            gEwram_JP_020399A8->state++;
+            sPSSData->state++;
         }
         break;
     case 2:
         if (!UpdateCursorPos())
         {
-            if (gEwram_JP_020399A8->setMosaic)
+            if (sPSSData->setMosaic)
                 BoxSetMosaic();
             SetPSSCallback(Cb_MainPSS);
         }
@@ -1735,31 +1721,31 @@ void Cb_ShowMonSummary(u8 taskId);
 void Task_HandleMovingMonFromParty(u8 taskId);
 
 #define STORAGE_MAIN_INPUT_PSS ((struct StorageMainInputForPSS *)0x03002360)
-#define STORAGE_CHOOSE_BOX_MENU_PTR ((void *)((u8 *)gEwram_JP_020399A8 + 0x1E5C))
+#define STORAGE_CHOOSE_BOX_MENU_PTR ((void *)((u8 *)sPSSData + 0x1E5C))
 
 
 void Cb_OnSelectedMon(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         if (!IsDisplayMosaicActive())
         {
             PlaySE(5);
-            if (gEwram_JP_020399A8->boxOption != 3)
+            if (sPSSData->boxOption != 3)
                 PrintStorageActionText(4);
-            else if (IsActiveItemMoving() || gEwram_JP_020399A8->displayMonItemId != 0)
+            else if (IsActiveItemMoving() || sPSSData->displayMonItemId != 0)
                 PrintStorageActionText(0x17);
             else
                 PrintStorageActionText(0x18);
 
             AddMenu();
-            gEwram_JP_020399A8->state = 1;
+            sPSSData->state = 1;
         }
         break;
     case 1:
         if (!IsMenuLoading())
-            gEwram_JP_020399A8->state = 2;
+            sPSSData->state = 2;
         break;
     case 2:
         switch (HandlePokemonStorageMenuInput())
@@ -1772,7 +1758,7 @@ void Cb_OnSelectedMon(u8 taskId)
         case 3:
             if (CanMovePartyMon())
             {
-                gEwram_JP_020399A8->state = 3;
+                sPSSData->state = 3;
             }
             else
             {
@@ -1789,7 +1775,7 @@ void Cb_OnSelectedMon(u8 taskId)
         case 4:
             if (!CanShiftMon())
             {
-                gEwram_JP_020399A8->state = 3;
+                sPSSData->state = 3;
             }
             else
             {
@@ -1806,11 +1792,11 @@ void Cb_OnSelectedMon(u8 taskId)
         case 1:
             if (CanMovePartyMon())
             {
-                gEwram_JP_020399A8->state = 3;
+                sPSSData->state = 3;
             }
-            else if (ItemIsMail(gEwram_JP_020399A8->displayMonItemId))
+            else if (ItemIsMail(sPSSData->displayMonItemId))
             {
-                gEwram_JP_020399A8->state = 4;
+                sPSSData->state = 4;
             }
             else
             {
@@ -1822,15 +1808,15 @@ void Cb_OnSelectedMon(u8 taskId)
         case 7:
             if (CanMovePartyMon())
             {
-                gEwram_JP_020399A8->state = 3;
+                sPSSData->state = 3;
             }
-            else if (gEwram_JP_020399A8->displayMonIsEgg)
+            else if (sPSSData->displayMonIsEgg)
             {
-                gEwram_JP_020399A8->state = 5;
+                sPSSData->state = 5;
             }
-            else if (ItemIsMail(gEwram_JP_020399A8->displayMonItemId))
+            else if (ItemIsMail(sPSSData->displayMonItemId))
             {
-                gEwram_JP_020399A8->state = 4;
+                sPSSData->state = 4;
             }
             else
             {
@@ -1873,17 +1859,17 @@ void Cb_OnSelectedMon(u8 taskId)
     case 3:
         PlaySE(0x20);
         PrintStorageActionText(0xD);
-        gEwram_JP_020399A8->state = 6;
+        sPSSData->state = 6;
         break;
     case 5:
         PlaySE(0x20);
         PrintStorageActionText(0x11);
-        gEwram_JP_020399A8->state = 6;
+        sPSSData->state = 6;
         break;
     case 4:
         PlaySE(0x20);
         PrintStorageActionText(0x16);
-        gEwram_JP_020399A8->state = 6;
+        sPSSData->state = 6;
         break;
     case 6:
         if (STORAGE_MAIN_INPUT_PSS->newKeys & 0xF3)
@@ -1897,16 +1883,16 @@ void Cb_OnSelectedMon(u8 taskId)
 
 void Cb_MoveMon(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         InitMonPlaceChange(0);
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 1:
         if (!DoMonPlaceChange())
         {
-            if (gEwram_JP_020399AC)
+            if (sInPartyMenu)
                 SetPSSCallback(Task_HandleMovingMonFromParty);
             else
                 SetPSSCallback(Cb_MainPSS);
@@ -1917,16 +1903,16 @@ void Cb_MoveMon(u8 taskId)
 
 void Cb_PlaceMon(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         InitMonPlaceChange(1);
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 1:
         if (!DoMonPlaceChange())
         {
-            if (gEwram_JP_020399AC)
+            if (sInPartyMenu)
                 SetPSSCallback(Task_HandleMovingMonFromParty);
             else
                 SetPSSCallback(Cb_MainPSS);
@@ -1937,11 +1923,11 @@ void Cb_PlaceMon(u8 taskId)
 
 void Cb_ShiftMon(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         InitMonPlaceChange(2);
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 1:
         if (!DoMonPlaceChange())
@@ -1955,19 +1941,19 @@ void Cb_ShiftMon(u8 taskId)
 
 void Cb_WithdrawMon(u8 taskId)
 {
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         if (CalculatePlayerPartyCount() == 6)
         {
             PrintStorageActionText(0xE);
-            gEwram_JP_020399A8->state = 1;
+            sPSSData->state = 1;
         }
         else
         {
             SaveCursorPos();
             InitMonPlaceChange(0);
-            gEwram_JP_020399A8->state = 2;
+            sPSSData->state = 2;
         }
         break;
     case 1:
@@ -1982,21 +1968,21 @@ void Cb_WithdrawMon(u8 taskId)
         {
             SetMovingMonPriority(1);
             SetUpDoShowPartyMenu();
-            gEwram_JP_020399A8->state++;
+            sPSSData->state++;
         }
         break;
     case 3:
         if (!DoShowPartyMenu())
         {
             InitMonPlaceChange(1);
-            gEwram_JP_020399A8->state++;
+            sPSSData->state++;
         }
         break;
     case 4:
         if (!DoMonPlaceChange())
         {
             UpdatePartySlotColors();
-            gEwram_JP_020399A8->state++;
+            sPSSData->state++;
         }
         break;
     case 5:
@@ -2009,15 +1995,15 @@ void Cb_DepositMenu(u8 taskId)
 {
     u8 boxId;
 
-    switch (gEwram_JP_020399A8->state)
+    switch (sPSSData->state)
     {
     case 0:
         PrintStorageActionText(6);
         LoadChooseBoxMenuGfx(
             STORAGE_CHOOSE_BOX_MENU_PTR,
             0xA, 0xDAC7, 3, 0);
-        CreateChooseBoxMenuSprites(gEwram_JP_020399AE);
-        gEwram_JP_020399A8->state++;
+        CreateChooseBoxMenuSprites(sDepositBoxId);
+        sPSSData->state++;
         break;
     case 1:
         boxId = HandleBoxChooseSelectionInput();
@@ -2034,16 +2020,16 @@ void Cb_DepositMenu(u8 taskId)
         default:
             if (TryStorePartyMonInBox(boxId))
             {
-                gEwram_JP_020399AE = boxId;
+                sDepositBoxId = boxId;
                 ClearBottomWindow();
                 DestroyChooseBoxMenuSprites();
                 FreeChooseBoxMenu();
-                gEwram_JP_020399A8->state = 2;
+                sPSSData->state = 2;
             }
             else
             {
                 PrintStorageActionText(8);
-                gEwram_JP_020399A8->state = 4;
+                sPSSData->state = 4;
             }
             break;
         }
@@ -2051,7 +2037,7 @@ void Cb_DepositMenu(u8 taskId)
     case 2:
         CompactPartySlots();
         CompactPartySprites();
-        gEwram_JP_020399A8->state++;
+        sPSSData->state++;
         break;
     case 3:
         if (GetNumPartySpritesCompacting() == 0)
@@ -2066,7 +2052,7 @@ void Cb_DepositMenu(u8 taskId)
         if (STORAGE_MAIN_INPUT_PSS->newKeys & 0xF3)
         {
             PrintStorageActionText(6);
-            gEwram_JP_020399A8->state = 1;
+            sPSSData->state = 1;
         }
         break;
     }

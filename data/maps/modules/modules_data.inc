@@ -330,9 +330,9 @@ sNumberOneVarsAndThresholds:
 	@ ANALYSIS: RAW_RANGE offset=0x568BF0, size=0xC
 	.globl gTVStringVarPtrs
 gTVStringVarPtrs: @ 0x08568BF0
-	.4byte gEwram_JP_02021C40
-	.4byte gEwram_JP_02021C54
-	.4byte gEwram_JP_02021C68
+	.4byte gStringVar1
+	.4byte gStringVar2
+	.4byte gStringVar3
 	.global gTVTextPointerTable
 gTVTextPointerTable:
 	.globl sTVFanClubTextGroup

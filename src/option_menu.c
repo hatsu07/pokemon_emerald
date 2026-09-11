@@ -35,10 +35,10 @@ struct MainJP
     u16 newKeys;
 };
 
-extern struct PaletteFadeJP gEwram_JP_02037C74;
+extern struct PaletteFadeJP gPaletteFade;
 extern struct TaskJP gIwram_JP_03005B60[];
 extern struct MainJP gMain;
-extern u8 *gEwram_JP_0203B9BC;
+extern u8 *sDiplomaTilemapPtr;
 extern u8 *gSaveBlock2Ptr;
 
 extern const u8 gJPText_Player[];
@@ -53,10 +53,8 @@ extern const u8 gOptionMenuData_085C8C10[];
 extern const u8 gOptionMenuData_085C8C20[];
 extern const u16 gStandardMenuPalette[];
 
-#define gPaletteFade_JP gEwram_JP_02037C74
 #define gTasks_JP gIwram_JP_03005B60
 #define gMain_JP gMain
-#define sDiplomaTilemapPtr_JP gEwram_JP_0203B9BC
 #define gSaveBlock2Ptr_JP gSaveBlock2Ptr
 
 void RunTasks(void);
@@ -102,7 +100,7 @@ void MainCB2(void)
 
 void Task_DiplomaFadeIn(u8 taskId)
 {
-    if (!(gPaletteFade_JP.activeByte & 0x80))
+    if (!(gPaletteFade.activeByte & 0x80))
         gTasks_JP[taskId].func = Task_DiplomaWaitForKeyPress;
 }
 
@@ -117,9 +115,9 @@ void Task_DiplomaWaitForKeyPress(u8 taskId)
 
 void Task_DiplomaFadeOut(u8 taskId)
 {
-    if (!(gPaletteFade_JP.activeByte & 0x80))
+    if (!(gPaletteFade.activeByte & 0x80))
     {
-        Free(sDiplomaTilemapPtr_JP);
+        Free(sDiplomaTilemapPtr);
         FreeAllWindowBuffers();
         DestroyTask(taskId);
         SetMainCallback2(CB2_ReturnToFieldFadeFromBlack);
@@ -162,7 +160,7 @@ void InitDiplomaBg(void)
 {
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, gOptionMenuData_085C8C08, 2);
-    SetBgTilemapBuffer(1, sDiplomaTilemapPtr_JP);
+    SetBgTilemapBuffer(1, sDiplomaTilemapPtr);
     SetGpuReg(0, 0x1040);
     ShowBg(0);
     ShowBg(1);
@@ -387,8 +385,7 @@ extern const u8 gText_ButtonTypeLEqualsA[];
 extern const struct WindowTemplate sOptionMenuWinTemplates[3];
 extern const struct BgTemplate sOptionMenuBgTemplates[2];
 extern const u16 sOptionMenuBg_Pal[1];
-extern u8 gEwram_JP_020397E8;
-#define sArrowPressed gEwram_JP_020397E8
+extern u8 sArrowPressed;
 
 
 extern const u8 gText_MainMenuOption_Copy_MainMenu[];

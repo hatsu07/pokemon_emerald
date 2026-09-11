@@ -27,11 +27,10 @@ struct LocalTimeJP
     s8 seconds;
 };
 
-extern struct PokemonJP gEwram_JP_02024190[PARTY_SIZE];
+extern struct PokemonJP gPlayerParty[PARTY_SIZE];
 extern struct LocalTimeJP gIwram_JP_03005A50;
 extern const u8 gTimeEventsData_08592590[];
 
-#define gPlayerParty_JP gEwram_JP_02024190
 #define gLocalTime_JP gIwram_JP_03005A50
 
 u16 VarGet(u16 id);
@@ -87,7 +86,7 @@ u8 IsMirageIslandPresent(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        struct PokemonJP *mon = &gPlayerParty_JP[i];
+        struct PokemonJP *mon = &gPlayerParty[i];
         if (GetMonData(mon, 11) != 0
          && (GetMonData(mon, 0) & 0xFFFF) == rnd)
             return TRUE;

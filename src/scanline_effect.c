@@ -61,34 +61,23 @@ struct ScanlineEffectParams
     u16 padA;
 };
 
-extern u16 gEwram_JP_020388C8[2][0x3C0];
-extern struct ScanlineEffect gEwram_JP_020397C8;
-extern bool8 gEwram_JP_020397E4;
+extern u16 gScanlineEffectRegBuffers[2][0x3C0];
+extern struct ScanlineEffect gScanlineEffect;
+extern bool8 sShouldStopWaveTask;
 extern struct Task gTasks[16];
 
-extern u16 gEwram_JP_02022AC8;
-extern u16 gEwram_JP_02022ACA;
-extern u16 gEwram_JP_02022ACC;
-extern u16 gEwram_JP_02022ACE;
-extern u16 gEwram_JP_02022AD0;
-extern u16 gEwram_JP_02022AD2;
-extern u16 gEwram_JP_02022AD4;
-extern u16 gEwram_JP_02022AD6;
+extern u16 gBattle_BG0_X;
+extern u16 gBattle_BG0_Y;
+extern u16 gBattle_BG1_X;
+extern u16 gBattle_BG1_Y;
+extern u16 gBattle_BG2_X;
+extern u16 gBattle_BG2_Y;
+extern u16 gBattle_BG3_X;
+extern u16 gBattle_BG3_Y;
 
 extern const s16 gSineTable[256];
 
-#define gScanlineEffectRegBuffers gEwram_JP_020388C8
-#define gScanlineEffect gEwram_JP_020397C8
-#define sShouldStopWaveTask gEwram_JP_020397E4
 
-#define gBattle_BG0_X gEwram_JP_02022AC8
-#define gBattle_BG0_Y gEwram_JP_02022ACA
-#define gBattle_BG1_X gEwram_JP_02022ACC
-#define gBattle_BG1_Y gEwram_JP_02022ACE
-#define gBattle_BG2_X gEwram_JP_02022AD0
-#define gBattle_BG2_Y gEwram_JP_02022AD2
-#define gBattle_BG3_X gEwram_JP_02022AD4
-#define gBattle_BG3_Y gEwram_JP_02022AD6
 
 extern void DestroyTask(u8 taskId);
 extern u8 CreateTask(void (*func)(u8), u8 priority);

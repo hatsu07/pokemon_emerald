@@ -30,13 +30,11 @@ struct SpriteTemplateJP
     u8 rest[20];
 };
 
-extern u8 *gEwram_JP_0203CB88;
-extern u8 *gEwram_JP_0203CB8C;
+extern u8 *gItemIconDecompressionBuffer;
+extern u8 *gItemIcon4x4Buffer;
 extern const void *const gItemIconTable[][2];
 extern const struct SpriteTemplateJP gItemIconSpriteTemplate_JP;
 
-#define gItemIconDecompressionBuffer_JP gEwram_JP_0203CB88
-#define gItemIcon4x4Buffer_JP gEwram_JP_0203CB8C
 
 void *Alloc(u32 size);
 void *AllocZeroed(u32 size);
@@ -51,14 +49,14 @@ const void *GetItemIconPicOrPalette(u16 itemId, u8 which);
 
 u8 AllocItemIconTemporaryBuffers(void)
 {
-    gItemIconDecompressionBuffer_JP = Alloc(0x120);
-    if (gItemIconDecompressionBuffer_JP == 0)
+    gItemIconDecompressionBuffer = Alloc(0x120);
+    if (gItemIconDecompressionBuffer == 0)
         return FALSE;
 
-    gItemIcon4x4Buffer_JP = AllocZeroed(0x200);
-    if (gItemIcon4x4Buffer_JP == 0)
+    gItemIcon4x4Buffer = AllocZeroed(0x200);
+    if (gItemIcon4x4Buffer == 0)
     {
-        Free(gItemIconDecompressionBuffer_JP);
+        Free(gItemIconDecompressionBuffer);
         return FALSE;
     }
 
@@ -67,8 +65,8 @@ u8 AllocItemIconTemporaryBuffers(void)
 
 void FreeItemIconTemporaryBuffers(void)
 {
-    Free(gItemIconDecompressionBuffer_JP);
-    Free(gItemIcon4x4Buffer_JP);
+    Free(gItemIconDecompressionBuffer);
+    Free(gItemIcon4x4Buffer);
 }
 
 void CopyItemIconPicTo4x4Buffer(const void *src, void *dest)
@@ -92,10 +90,10 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
         struct CompressedSpritePaletteJP spritePalette;
         struct SpriteTemplateJP *spriteTemplate;
 
-        LZDecompressVram(GetItemIconPicOrPalette(itemId, 0), gItemIconDecompressionBuffer_JP);
-        CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer_JP, gItemIcon4x4Buffer_JP);
+        LZDecompressVram(GetItemIconPicOrPalette(itemId, 0), gItemIconDecompressionBuffer);
+        CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer, gItemIcon4x4Buffer);
 
-        spriteSheet.data = gItemIcon4x4Buffer_JP;
+        spriteSheet.data = gItemIcon4x4Buffer;
         spriteSheet.size = 0x200;
         spriteSheet.tag = tilesTag;
         LoadSpriteSheet(&spriteSheet);
@@ -130,10 +128,10 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplateJP *customSpriteTemplate, 
         struct CompressedSpritePaletteJP spritePalette;
         struct SpriteTemplateJP *spriteTemplate;
 
-        LZDecompressVram(GetItemIconPicOrPalette(itemId, 0), gItemIconDecompressionBuffer_JP);
-        CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer_JP, gItemIcon4x4Buffer_JP);
+        LZDecompressVram(GetItemIconPicOrPalette(itemId, 0), gItemIconDecompressionBuffer);
+        CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer, gItemIcon4x4Buffer);
 
-        spriteSheet.data = gItemIcon4x4Buffer_JP;
+        spriteSheet.data = gItemIcon4x4Buffer;
         spriteSheet.size = 0x200;
         spriteSheet.tag = tilesTag;
         LoadSpriteSheet(&spriteSheet);

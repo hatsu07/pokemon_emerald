@@ -31,11 +31,11 @@ gMatchCallData_085D7A1C: @ 0x085D7A1C
 	@ analyzed canonical ROM range 0x085D7A1C-0x085D7A27
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085D7A1C size=0x4 source=v54_multi_pointer
-	.4byte gEwram_JP_02021C40
+	.4byte gStringVar1
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085D7A20 size=0x4 source=v54_multi_pointer
-	.4byte gEwram_JP_02021C54
+	.4byte gStringVar2
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085D7A24 size=0x4 source=v54_multi_pointer
-	.4byte gEwram_JP_02021C68
+	.4byte gStringVar3
 	@ pret/pokeemerald-jp direct xref for 0x085D7A28: match_call.s: PopulateMatchCallStringVar
 	.globl gMatchCallData_085D7A28
 gMatchCallData_085D7A28: @ 0x085D7A28

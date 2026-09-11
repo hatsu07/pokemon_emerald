@@ -2,9 +2,9 @@
 	.globl gScrcmdData_084E8918
 gScrcmdData_084E8918: @ 0x084E8918
 gScriptStringVarPointers: @ 0x084E8918
-	.4byte 0x02021C40 @ gStringVar1
-	.4byte 0x02021C54 @ gStringVar2
-	.4byte 0x02021C68 @ gStringVar3
+	.4byte gStringVar1
+	.4byte gStringVar2
+	.4byte gStringVar3
 	@ Resolved pointer table; original ROM range 0x4E8924..0x4E898B.
 	.globl gCoordEventWeatherFuncs
 gCoordEventWeatherFuncs: @ 0x084E8924

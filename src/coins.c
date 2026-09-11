@@ -32,16 +32,13 @@ struct SaveBlock2KeyJP
     u32 encryptionKey;   // 暗号化キー
 };
 
-extern u8 gEwram_JP_02021C40[];
-extern u8 gEwram_JP_02021C7C[];
+extern u8 gStringVar1[];
+extern u8 gStringVar4[];
 extern const u8 gText_Coins[];
-extern u8 gEwram_JP_0203A868;
+extern u8 sCoinsWindowId;
 extern struct SaveBlock1CoinsJP *gIwram_JP_03005AEC;
 extern struct SaveBlock2KeyJP *gSaveBlock2Ptr;
 
-#define gStringVar1 gEwram_JP_02021C40
-#define gStringVar4 gEwram_JP_02021C7C
-#define sCoinsWindowId gEwram_JP_0203A868
 #define gSaveBlock1Ptr_JP gIwram_JP_03005AEC
 
 // 外部関数宣言
