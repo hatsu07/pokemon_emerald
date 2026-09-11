@@ -119,9 +119,9 @@ _080F5FD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F60D0: .4byte 0x0856944C
+_080F60D0: .4byte sContestResultsBgTemplates
 _080F60D4: .4byte 0x02039D00
-_080F60D8: .4byte 0x0856945C
+_080F60D8: .4byte sContestResultsWindowTemplates
 _080F60DC: .4byte 0x00003F3F
 _080F60E0: .4byte 0x00003F2E
 _080F60E4: .4byte 0x02022AC8
@@ -233,7 +233,7 @@ _080F61D0: .4byte gContestResults_Bg_Tilemap
 _080F61D4: .4byte gContestResults_Interface_Tilemap
 _080F61D8: .4byte gContestResults_WinnerBanner_Tilemap
 _080F61DC: .4byte gContestResults_Pal
-_080F61E0: .4byte 0x0856915C
+_080F61E0: .4byte sContestResultsTextWindowPal
 _080F61E4: .4byte 0x000060B2
 _080F61E8: .4byte 0x000060A4
 _080F61EC:
@@ -1620,8 +1620,8 @@ _080F6D90: .4byte 0x02024640
 _080F6D94: .4byte 0x020205AC
 _080F6D98: .4byte SpriteCB_WinnerMonSlideIn
 _080F6D9C: .4byte 0x02039D00
-_080F6DA0: .4byte 0x08569324
-_080F6DA4: .4byte 0x0856932C
+_080F6DA0: .4byte sContestResultsConfettiSpriteSheet
+_080F6DA4: .4byte sContestResultsConfettiSpritePalette
 _080F6DA8: .4byte Task_CreateConfetti
 _080F6DAC: .4byte 0x03005B60
 .LTask_ShowWinnerMonBanner_Case1:
@@ -2385,9 +2385,9 @@ _080F737C:
 _080F7384: .4byte 0x02039BCA
 _080F7388: .4byte 0x020205AC
 _080F738C: .4byte 0x020227C8
-_080F7390: .4byte 0x085694C4
+_080F7390: .4byte sContestResultsWirelessIndicatorWindowSpriteSheet
 _080F7394: .4byte 0x06010000
-_080F7398: .4byte 0x085694AC
+_080F7398: .4byte sContestResultsWirelessIndicatorWindowSpriteTemplate
 	thumb_func_end TryCreateWirelessSprites
 
 	thumb_func_start DrawResultsTextWindow
@@ -2531,7 +2531,7 @@ _080F74BC: .4byte 0x02039D00
 _080F74C0: .4byte 0x05000400
 _080F74C4: .4byte 0x02022AE0
 _080F74C8: .4byte gContestLink80F57C4Data_085CC4E4
-_080F74CC: .4byte 0x0856917C
+_080F74CC: .4byte sContestResultsTextWindowGfx
 _080F74D0: .4byte 0x04000008
 _080F74D4:
 	cmp r6, #0xe
@@ -2683,9 +2683,9 @@ _080F75CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F75F8: .4byte 0x0856923C
+_080F75F8: .4byte sContestResultsTextWindowGfx + 0xC0
 _080F75FC: .4byte 0x00000107
-_080F7600: .4byte 0x0856919C
+_080F7600: .4byte sContestResultsTextWindowGfx + 0x20
 _080F7604: .4byte 0x04000008
 _080F7608: .4byte 0x02039D00
 	thumb_func_end DrawResultsTextWindow
@@ -2791,9 +2791,9 @@ _080F763A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F76D4: .4byte 0x085692A4
-_080F76D8: .4byte 0x085692BC
-_080F76DC: .4byte 0x085692FC
+_080F76D4: .4byte sContestResultsTextWindowSpriteTemplate
+_080F76D8: .4byte sContestResultsTextWindowSpriteSheets
+_080F76DC: .4byte sContestResultsTextWindowSpritePalette
 _080F76E0: .4byte 0x020205AC
 _080F76E4: .4byte 0x02039D00
 	thumb_func_end CreateResultsTextWindowSprites
@@ -3262,7 +3262,7 @@ LoadContestResultsTitleBarTilemaps: @ 0x080F7A3C
 	b _080F7AA6
 	.align 2, 0
 _080F7A60: .4byte 0x02039BCA
-_080F7A64: .4byte 0x085693B4
+_080F7A64: .4byte gContestResultsTitle_Link_Tilemap
 _080F7A68:
 	ldr r0, _080F7A7C
 	ldrh r2, [r0]
@@ -3276,7 +3276,7 @@ _080F7A68:
 	b _080F7AA6
 	.align 2, 0
 _080F7A7C: .4byte 0x02039BCE
-_080F7A80: .4byte 0x08569334
+_080F7A80: .4byte gContestResultsTitle_Normal_Tilemap
 _080F7A84:
 	cmp r2, #1
 	bne _080F7A98
@@ -3287,7 +3287,7 @@ _080F7A84:
 	str r0, [sp, #4]
 	b _080F7AA6
 	.align 2, 0
-_080F7A94: .4byte 0x08569354
+_080F7A94: .4byte gContestResultsTitle_Super_Tilemap
 _080F7A98:
 	cmp r2, #2
 	bne _080F7AB4
@@ -3302,7 +3302,7 @@ _080F7AA6:
 	bl CopyToBgTilemapBufferRect
 	b _080F7AC6
 	.align 2, 0
-_080F7AB0: .4byte 0x08569374
+_080F7AB0: .4byte gContestResultsTitle_Hyper_Tilemap
 _080F7AB4:
 	ldr r1, _080F7ADC
 	movs r0, #8
@@ -3324,9 +3324,9 @@ _080F7AC6:
 	ldr r1, _080F7AE4
 	b _080F7B26
 	.align 2, 0
-_080F7ADC: .4byte 0x08569394
+_080F7ADC: .4byte gContestResultsTitle_Master_Tilemap
 _080F7AE0: .4byte 0x02039BCC
-_080F7AE4: .4byte 0x085693D4
+_080F7AE4: .4byte gContestResultsTitle_Cool_Tilemap
 _080F7AE8:
 	cmp r0, #1
 	bne _080F7AF8
@@ -3334,7 +3334,7 @@ _080F7AE8:
 	ldr r1, _080F7AF4
 	b _080F7B26
 	.align 2, 0
-_080F7AF4: .4byte 0x085693E8
+_080F7AF4: .4byte gContestResultsTitle_Beauty_Tilemap
 _080F7AF8:
 	cmp r0, #2
 	bne _080F7B1C
@@ -3352,7 +3352,7 @@ _080F7AF8:
 	bl CopyToBgTilemapBufferRect
 	b _080F7B58
 	.align 2, 0
-_080F7B18: .4byte 0x085693FC
+_080F7B18: .4byte gContestResultsTitle_Cute_Tilemap
 _080F7B1C:
 	cmp r0, #3
 	bne _080F7B40
@@ -3371,7 +3371,7 @@ _080F7B26:
 	bl CopyToBgTilemapBufferRect
 	b _080F7B58
 	.align 2, 0
-_080F7B3C: .4byte 0x08569410
+_080F7B3C: .4byte gContestResultsTitle_Smart_Tilemap
 _080F7B40:
 	movs r6, #4
 	ldr r1, _080F7B94
@@ -3413,8 +3413,8 @@ _080F7B58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7B94: .4byte 0x08569424
-_080F7B98: .4byte 0x08569438
+_080F7B94: .4byte gContestResultsTitle_Tough_Tilemap
+_080F7B98: .4byte gContestResultsTitle_Tilemap
 _080F7B9C: .4byte 0x02039D00
 	thumb_func_end LoadContestResultsTitleBarTilemaps
 
@@ -3983,7 +3983,7 @@ _080F7FD4:
 	.align 2, 0
 _080F7FE0: .4byte 0x03005B60
 _080F7FE4: .4byte 0x02039D00
-_080F7FE8: .4byte 0x0856930C
+_080F7FE8: .4byte sContestResultsConfettiSpriteTemplate
 _080F7FEC: .4byte 0x020205AC
 _080F7FF0: .4byte 0x000003FF
 _080F7FF4: .4byte 0xFFFFFC00
