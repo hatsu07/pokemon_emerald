@@ -3635,7 +3635,7 @@ _080EE760:
 	bx r0
 	.align 2, 0
 _080EE768: .4byte 0x02036FB8
-_080EE76C: .4byte 0x08568B8A
+_080EE76C: .4byte gTVSilverSymbolFlags
 _080EE770: .4byte sGoldSymbolFlags
 _080EE774: .4byte 0x03005AF0
 _080EE778: .4byte 0x00000EB8
@@ -6076,7 +6076,7 @@ _080EFAB8: .4byte 0x03005AEC
 _080EFABC: .4byte 0x00002B52
 _080EFAC0: .4byte 0x00002B51
 _080EFAC4: .4byte 0x03005A50
-_080EFAC8: .4byte 0x08568BC8
+_080EFAC8: .4byte gTVPokeNewsTextGroupOngoing
 _080EFACC:
 	ldr r1, _080EFAE4
 	ldr r0, [r5]
@@ -6091,7 +6091,7 @@ _080EFAD4:
 	bl ShowFieldMessage
 	b _080EFB1A
 	.align 2, 0
-_080EFAE4: .4byte 0x08568BDC
+_080EFAE4: .4byte gTVPokeNewsTextGroupEnding
 _080EFAE8: .4byte 0x00002B50
 _080EFAEC:
 	ldrh r1, [r2]
@@ -6126,7 +6126,7 @@ _080EFB1E:
 	.align 2, 0
 _080EFB28: .4byte 0x02021C40
 _080EFB2C: .4byte 0x00002B51
-_080EFB30: .4byte 0x08568BB4
+_080EFB30: .4byte gTVPokeNewsTextGroupUpcoming
 _080EFB34: .4byte 0x00002B50
 _080EFB38: .4byte 0x02037290
 	thumb_func_end DoPokeNews

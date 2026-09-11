@@ -300,6 +300,14 @@ gMassOutbreakTemplates:: @ 0x08568B40
 	.globl sGoldSymbolFlags
 	@ confirmed contiguous ROM pointer table: 7 entries from this address
 sGoldSymbolFlags:
+	.global gTVSilverSymbolFlags
+	.set gTVSilverSymbolFlags, sGoldSymbolFlags + 0xE
+	.global gTVPokeNewsTextGroupUpcoming
+	.set gTVPokeNewsTextGroupUpcoming, sGoldSymbolFlags + 0x38
+	.global gTVPokeNewsTextGroupOngoing
+	.set gTVPokeNewsTextGroupOngoing, sGoldSymbolFlags + 0x4C
+	.global gTVPokeNewsTextGroupEnding
+	.set gTVPokeNewsTextGroupEnding, sGoldSymbolFlags + 0x60
 	@ ANALYSIS: RAW_RANGE offset=0x568B7C, size=0xE
 	.byte 0xC5, 0x08, 0xC7, 0x08, 0xC9, 0x08, 0xCB, 0x08, 0xCD, 0x08, 0xCF, 0x08, 0xD1, 0x08
 	@ ANALYSIS: RAW_RANGE offset=0x568B8A, size=0xE
