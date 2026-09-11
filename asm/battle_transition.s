@@ -4802,7 +4802,7 @@ _08148446:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08148464: .4byte 0x085A86D4
+_08148464: .4byte sMugshotTrainerPicFuncs
 	thumb_func_end SpriteCB_MugshotTrainerPic
 
 	thumb_func_start MugshotTrainerPic_Pause
@@ -5011,7 +5011,7 @@ _081485A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081485C0: .4byte 0x085A86F8
+_081485C0: .4byte sSlice_Funcs
 _081485C4: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Rayquaza
 
@@ -5337,7 +5337,7 @@ _08148832:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08148850: .4byte 0x085A8704
+_08148850: .4byte sShredSplit_Funcs
 _08148854: .4byte 0x03005B60
 	thumb_func_end Phase2Task_RectangularSpiral
 
@@ -5854,7 +5854,7 @@ _08148C26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08148C44: .4byte 0x085A871C
+_08148C44: .4byte sBlackhole_Funcs
 _08148C48: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Regice
 
@@ -5884,7 +5884,7 @@ _08148C5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08148C7C: .4byte 0x085A8728
+_08148C7C: .4byte sBlackholePulsate_Funcs
 _08148C80: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Regirock
 

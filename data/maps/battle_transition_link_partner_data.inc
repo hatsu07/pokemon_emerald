@@ -553,6 +553,8 @@ gBattleTransitionMugshotSpriteOffsetValues: @ 0x085A86BE
 	@ sprite position offsets used while creating the mugshot opponent/player sprites
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0xFFFC, 0x0004, 0x0000, 0x0005
 	.2byte 0xFFF8, 0x0007, 0x0000
+    .globl sMugshotTrainerPicFuncs
+sMugshotTrainerPicFuncs: @ 0x085A86D4
 	.4byte MugshotTrainerPic_Pause
 	.4byte MugshotTrainerPic_Init
 	.4byte MugshotTrainerPic_Slide
@@ -569,9 +571,13 @@ gBattleTransitionData_085A86F4: @ 0x085A86F4
 gBattleTransitionMugshotSpriteVelocityPairs: @ 0x085A86F4
 	@ signed velocity pair table used by MugshotTrainerPic_Init
 	.byte 0xFF, 0xFF, 0x01, 0x00
+    .globl sSlice_Funcs
+sSlice_Funcs: @ 0x085A86F8
 	.4byte Phase2_Slice_Func1
 	.4byte Phase2_Slice_Func2
 	.4byte Phase2_Slice_Func3
+    .globl sShredSplit_Funcs
+sShredSplit_Funcs: @ 0x085A8704
 	.4byte Phase2_ShredSplit_Func1
 	.4byte Phase2_ShredSplit_Func2
 	.4byte Phase2_ShredSplit_Func3
@@ -590,9 +596,13 @@ gBattleTransitionData_085A8716: @ 0x085A8716
 gBattleTransitionShredSplitScanlineDeltas: @ 0x085A8716
 	@ signed scanline deltas used by Phase2_ShredSplit_Func2
 	.byte 0x01, 0x00, 0xFF, 0xFF, 0x00, 0x00
+    .globl sBlackhole_Funcs
+sBlackhole_Funcs: @ 0x085A871C
 	.4byte Phase2_Blackhole_Func1
 	.4byte Phase2_Blackhole1_Func2
 	.4byte Phase2_Blackhole1_Func3
+    .globl sBlackholePulsate_Funcs
+sBlackholePulsate_Funcs: @ 0x085A8728
 	.4byte Phase2_Blackhole_Func1
 	.4byte Phase2_Blackhole2_Func2
 	@ pret/pokeemerald-jp direct xref for 0x085A8730: battle_transition.s: Phase2_Blackhole1_Func2
