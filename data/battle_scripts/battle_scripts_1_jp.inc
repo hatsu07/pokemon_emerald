@@ -2695,12 +2695,16 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_printstring 0x0049
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_FaintAttacker
+BattleScript_FaintAttacker: @ 0x08288D32
 	bs_playfaintcry 0x01
 	bs_pause 0x0040
 	bs_dofaintanimation 0x01
 	bs_cleareffectsonfaint 0x01
 	bs_printstring 0x001C
 	bs_return
+	.global BattleScript_FaintTarget
+BattleScript_FaintTarget: @ 0x08288D3F
 	bs_playfaintcry 0x00
 	bs_pause 0x0040
 	bs_dofaintanimation 0x00
@@ -3189,6 +3193,8 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_printstring 0x0088
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_DestinyBondTakesLife
+BattleScript_DestinyBondTakesLife: @ 0x082893C6
 	bs_printstring 0x008C
 	bs_waitmessage 0x0040
 	bs_orword 0x02023F24, 0x00100100
@@ -3434,6 +3440,8 @@ BattleScript_SelectingImprisonedMove: @ 0x08289709
 BattleScript_SelectingImprisonedMoveInPalace: @ 0x0828970D
 	bs_printstring 0x00BA
 	bs_goto 0x082893B5
+	.global BattleScript_GrudgeTakesPP
+BattleScript_GrudgeTakesPP: @ 0x08289715
 	bs_printstring 0x00BC
 	bs_waitmessage 0x0040
 	bs_return
