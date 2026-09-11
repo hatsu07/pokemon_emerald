@@ -113,6 +113,8 @@ gPlayerPcData_085C0BBC: @ 0x085C0BBC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x01, 0x03, 0x00
+    .globl sItemStorage_MenuActions
+sItemStorage_MenuActions: @ 0x085C0BC0
 	.4byte sText_WithdrawItem
 	.4byte ItemStorage_Withdraw
 	.4byte sText_DepositItem
@@ -128,6 +130,8 @@ gPlayerPcData_085C0BE0: @ 0x085C0BE0
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x000D, 0x0001, 0x0000, 0x0000
+    .globl gMailboxMailOptions
+gMailboxMailOptions: @ 0x085C0BE8
 	.4byte gText_PlayerPCRead
 	.4byte Mailbox_DoMailRead
 	.4byte gText_PlayerPCMoveToBag
@@ -157,6 +161,8 @@ gPlayerPcData_085C0C18: @ 0x085C0C18
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0A01, 0x0F08, 0x0001
+    .globl ItemTossYesNoFuncs
+ItemTossYesNoFuncs: @ 0x085C0C20
 	.4byte ItemStorage_ResumeInputFromYesToss
 	.4byte ItemStorage_ResumeInputFromNoToss
 	@ pret/pokeemerald-jp direct xref for 0x085C0C28: player_pc.s: ItemStorage_RefreshListMenu

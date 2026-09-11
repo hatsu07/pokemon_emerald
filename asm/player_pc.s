@@ -514,7 +514,7 @@ InitItemStorageMenu: @ 0x0816AFA8
 	.align 2, 0
 _0816B030: .4byte 0x03005B68
 _0816B034: .4byte gPlayerPcData_085C0C18
-_0816B038: .4byte 0x085C0BC0
+_0816B038: .4byte sItemStorage_MenuActions
 _0816B03C: .4byte 0x085C0B88
 	thumb_func_end InitItemStorageMenu
 
@@ -577,7 +577,7 @@ ItemStorageMenuProcessInput: @ 0x0816B06C
 	bl _call_via_r1
 	b _0816B0E4
 	.align 2, 0
-_0816B0B8: .4byte 0x085C0BC0
+_0816B0B8: .4byte sItemStorage_MenuActions
 _0816B0BC:
 	lsls r1, r5, #0x18
 	lsls r0, r2, #0x18
@@ -1293,7 +1293,7 @@ Mailbox_PrintMailOptions: @ 0x0816B5E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B660: .4byte 0x085C0BE8
+_0816B660: .4byte gMailboxMailOptions
 _0816B664: .4byte 0x03005B60
 _0816B668: .4byte Mailbox_MailOptionsProcessInput
 	thumb_func_end Mailbox_PrintMailOptions
@@ -1334,7 +1334,7 @@ _0816B6AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B6B4: .4byte 0x085C0BE8
+_0816B6B4: .4byte gMailboxMailOptions
 	thumb_func_end Mailbox_MailOptionsProcessInput
 
 	thumb_func_start Mailbox_DoMailRead
@@ -3538,7 +3538,7 @@ _0816C860: .4byte 0x02021C40
 _0816C864: .4byte 0x02021C54
 _0816C868: .4byte 0x0000FFF8
 _0816C86C: .4byte gPlayerPcData_085C0C68
-_0816C870: .4byte 0x085C0C20
+_0816C870: .4byte ItemTossYesNoFuncs
 _0816C874:
 	movs r0, #0
 	strh r0, [r7, #4]
