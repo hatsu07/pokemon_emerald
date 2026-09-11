@@ -53,6 +53,8 @@ gPokeblockSpokeblockData_0859206C: @ 0x0859206C
 	.4byte gText_BlackPokeblock
 	.4byte gText_WhitePokeblock
 	.4byte gText_GoldPokeblock
+    .globl sPokeblockMenuActions
+sPokeblockMenuActions: @ 0x085920B4
 	.4byte gText_ItemActionUse
 	.4byte PokeblockAction_UseOnField
 	.4byte gPartyMenuActionText_Toss

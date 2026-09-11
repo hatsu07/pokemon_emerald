@@ -2218,7 +2218,7 @@ _081369B2:
 	.align 2, 0
 _08136A38: .4byte 0x0203A81C
 _08136A3C: .4byte 0x00000808
-_08136A40: .4byte 0x085920B4
+_08136A40: .4byte sPokeblockMenuActions
 _08136A44: .4byte 0x00000804
 _08136A48: .4byte 0x03005B60
 _08136A4C: .4byte Task_HandlePokeblockActionsInput
@@ -2272,7 +2272,7 @@ _08136AAC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136AB4: .4byte 0x085920B4
+_08136AB4: .4byte sPokeblockMenuActions
 _08136AB8: .4byte 0x0203A81C
 _08136ABC: .4byte 0x00000804
 	thumb_func_end Task_HandlePokeblockActionsInput
