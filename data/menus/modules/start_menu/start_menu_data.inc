@@ -1,3 +1,5 @@
+    .globl sPyramidFloorNames
+sPyramidFloorNames: @ 0x084E8BFC
 	.4byte gText_BattlePyramidCurrentFloor1
 	.4byte gText_BattlePyramidCurrentFloor2
 	.4byte gText_BattlePyramidCurrentFloor3

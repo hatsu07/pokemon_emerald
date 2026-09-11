@@ -1,3 +1,5 @@
+    .globl sMovementTypeCallbacks
+sMovementTypeCallbacks: @ 0x084DD88C
 	.4byte MovementType_None
 	.4byte MovementType_LookAround
 	.4byte MovementType_WanderAround

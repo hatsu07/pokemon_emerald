@@ -32,6 +32,8 @@ gScriptStringVarPointers: @ 0x084E8918
 	.4byte CoordEventWeather_Route119Cycle
 	.4byte MAP_NUM_ROUTE106
 	.4byte CoordEventWeather_Route123Cycle
+    .globl sPerStepCallbacks
+sPerStepCallbacks: @ 0x084E898C
 	.4byte DummyPerStepCallback
 	.4byte AshGrassPerStepCallback
 	.4byte FortreeBridgePerStepCallback

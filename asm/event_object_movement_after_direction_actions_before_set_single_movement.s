@@ -178,7 +178,7 @@ SetTrainerMovementType: @ 0x0809249C
 	bx r0
 	.align 2, 0
 _080924E0: .4byte 0x020205AC
-_080924E4: .4byte 0x084DD88C
+_080924E4: .4byte sMovementTypeCallbacks
 	thumb_func_end SetTrainerMovementType
 
 	thumb_func_start GroundEffect_DeepSandTracks

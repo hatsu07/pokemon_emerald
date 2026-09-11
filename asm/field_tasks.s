@@ -24,7 +24,7 @@ Task_RunPerStepCallback: @ 0x0809D164
 	bx r0
 	.align 2, 0
 _0809D188: .4byte 0x03005B60
-_0809D18C: .4byte 0x084E898C
+_0809D18C: .4byte sPerStepCallbacks
 	thumb_func_end Task_RunPerStepCallback
 
 	thumb_func_start RunTimeBasedEvents
