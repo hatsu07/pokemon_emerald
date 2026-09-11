@@ -3138,6 +3138,8 @@ BattleScript_BideNoEnergyToAttack: @ 0x0828934C
 	bs_printstring 0x0079
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_ButItFailed
+	.global BattleScript_SuccessForceOut
+BattleScript_SuccessForceOut: @ 0x08289360
 	bs_attackanimation
 	bs_waitanimation
 	bs_switchoutabilities 0x00

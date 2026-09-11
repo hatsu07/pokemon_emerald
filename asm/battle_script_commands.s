@@ -22112,7 +22112,7 @@ _08050D26:
 _08050D2C: .4byte 0x02024140
 _08050D30: .4byte 0x02023D12
 _08050D34: .4byte 0x02023EB8
-_08050D38: .4byte 0x08289360
+_08050D38: .4byte BattleScript_SuccessForceOut
 	thumb_func_end TryDoForceSwitchOut
 
 	thumb_func_start atk8F_forcerandomswitch
