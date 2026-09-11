@@ -430,7 +430,7 @@ _08195D1E:
 	bx r0
 	.align 2, 0
 _08195D24: .4byte 0x03005B68
-_08195D28: .4byte 0x085D79F4
+_08195D28: .4byte sMatchCallTaskFuncs
 	thumb_func_end ExecuteMatchCall
 
 	thumb_func_start LoadMatchCallWindowGfx
@@ -2003,7 +2003,7 @@ PopulateBattleFrontierFacilityName: @ 0x081968E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196900: .4byte 0x085D7A84
+_08196900: .4byte sBattleFrontierFacilityNames
 _08196904: .4byte 0x0203CA54
 	thumb_func_end PopulateBattleFrontierFacilityName
 
