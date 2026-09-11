@@ -11004,7 +11004,7 @@ _080F2140:
 _080F2154: .4byte 0x02021C40
 _080F2158: .4byte gSpeciesNames
 _080F215C: .4byte 0x02039CFC
-_080F2160: .4byte 0x08568CB0
+_080F2160: .4byte sTVBravoTrainerTextGroup
 	thumb_func_end DoTVShowBravoTrainerPokemonProfile
 
 	thumb_func_start DoTVShowBravoTrainerBattleTower
@@ -11290,7 +11290,7 @@ _080F23CA:
 _080F23DC: .4byte 0x02021C40
 _080F23E0: .4byte 0x02021C54
 _080F23E4: .4byte gSpeciesNames
-_080F23E8: .4byte 0x08568CEC
+_080F23E8: .4byte sTVBravoTrainerBattleTowerTextGroup
 	thumb_func_end DoTVShowBravoTrainerBattleTower
 
 	thumb_func_start DoTVShowTodaysSmartShopper
@@ -11542,7 +11542,7 @@ _080F2606:
 	bx r0
 	.align 2, 0
 _080F2618: .4byte 0x02021C40
-_080F261C: .4byte 0x08568C7C
+_080F261C: .4byte sTVTodaysSmartShopperTextGroup
 	thumb_func_end DoTVShowTodaysSmartShopper
 
 	thumb_func_start DoTVShowTheNameRaterShow
@@ -12124,7 +12124,7 @@ _080F2B38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F2B4C: .4byte 0x08568C4C
+_080F2B4C: .4byte sTVPokemonTodaySuccessfulTextGroup
 	thumb_func_end DoTVShowPokemonTodaySuccessfulCapture
 
 	thumb_func_start DoTVShowPokemonTodayFailedCapture
@@ -12647,7 +12647,7 @@ _080F3074:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F307C: .4byte 0x08568C1C
+_080F307C: .4byte sTVRecentHappeninssTextGroup
 	thumb_func_end DoTVShowRecentHappenings
 
 	thumb_func_start DoTVShowPokemonFanClubOpinions
@@ -12754,7 +12754,7 @@ _080F3154:
 	.align 2, 0
 _080F3168: .4byte 0x02021C40
 _080F316C: .4byte 0x02021C68
-_080F3170: .4byte 0x08568C34
+_080F3170: .4byte sTVFanClubOpinionsTextGroup
 	thumb_func_end DoTVShowPokemonFanClubOpinions
 
 	thumb_func_start DoTVShowDummiedOut
@@ -12807,7 +12807,7 @@ _080F31D0: .4byte 0x000027CC
 _080F31D4: .4byte 0x02021C40
 _080F31D8: .4byte 0x02021C54
 _080F31DC: .4byte gSpeciesNames
-_080F31E0: .4byte 0x08568C48
+_080F31E0: .4byte sTVMassOutbreakTextGroup
 _080F31E4: .4byte 0x02039CFC
 	thumb_func_end DoTVShowPokemonNewsMassOutbreak
 
@@ -13747,7 +13747,7 @@ _080F39A8:
 _080F39BC: .4byte 0x02021C40
 _080F39C0: .4byte 0x02021C54
 _080F39C4: .4byte gSpeciesNames
-_080F39C8: .4byte 0x08568D28
+_080F39C8: .4byte sTVContestLiveUpdatesTextGroup
 	thumb_func_end DoTVShowPokemonContestLiveUpdates
 
 	thumb_func_start DoTVShowPokemonBattleUpdate
@@ -13986,7 +13986,7 @@ _080F3BEC: .4byte 0x02021C40
 _080F3BF0: .4byte 0x02021C54
 _080F3BF4: .4byte 0x02021C68
 _080F3BF8: .4byte gSpeciesNames
-_080F3BFC: .4byte 0x08568DAC
+_080F3BFC: .4byte sTVPokemonBattleUpdateTextGroup
 	thumb_func_end DoTVShowPokemonBattleUpdate
 
 	thumb_func_start DoTVShow3CheersForPokeblocks
@@ -14279,7 +14279,7 @@ _080F3E94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F3EA8: .4byte 0x08568CD4
+_080F3EA8: .4byte sTV3CheersForPokeblocksTextGroup
 	thumb_func_end DoTVShow3CheersForPokeblocks
 
 	thumb_func_start DoTVShowInSearchOfTrainers

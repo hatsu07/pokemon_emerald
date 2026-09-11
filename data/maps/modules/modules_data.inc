@@ -333,18 +333,26 @@ gTVTextPointerTable:
 	.4byte gTVTextPointerTable_Entry005
 	.4byte gTVTextPointerTable_Entry006
 	.4byte gTVTextPointerTable_Entry007
+	.globl sTVRecentHappeninssTextGroup
+sTVRecentHappeninssTextGroup: @ 0x08568C1C
 	.4byte gTVTextPointerTable_Entry008
 	.4byte gTVTextPointerTable_Entry009
 	.4byte gTVTextPointerTable_Entry010
 	.4byte gTVTextPointerTable_Entry011
 	.4byte gTVTextPointerTable_Entry012
 	.4byte gTVTextPointerTable_Entry013
+	.globl sTVFanClubOpinionsTextGroup
+sTVFanClubOpinionsTextGroup: @ 0x08568C34
 	.4byte gTVTextPointerTable_Entry014
 	.4byte gTVTextPointerTable_Entry015
 	.4byte gTVTextPointerTable_Entry016
 	.4byte gTVTextPointerTable_Entry017
 	.4byte gTVTextPointerTable_Entry018
+	.globl sTVMassOutbreakTextGroup
+sTVMassOutbreakTextGroup: @ 0x08568C48
 	.4byte gTVTextPointerTable_Entry019
+	.globl sTVPokemonTodaySuccessfulTextGroup
+sTVPokemonTodaySuccessfulTextGroup: @ 0x08568C4C
 	.4byte gTVTextPointerTable_Entry020
 	.4byte gTVTextPointerTable_Entry021
 	.4byte gTVTextPointerTable_Entry022
@@ -357,6 +365,8 @@ gTVTextPointerTable:
 	.4byte gTVTextPointerTable_Entry029
 	.4byte gTVTextPointerTable_Entry030
 	.4byte gTVTextPointerTable_Entry031
+	.globl sTVTodaysSmartShopperTextGroup
+sTVTodaysSmartShopperTextGroup: @ 0x08568C7C
 	.4byte gTVTextPointerTable_Entry032
 	.4byte gTVTextPointerTable_Entry033
 	.4byte gTVTextPointerTable_Entry034
@@ -370,6 +380,8 @@ gTVTextPointerTable:
 	.4byte gTVTextPointerTable_Entry042
 	.4byte gTVTextPointerTable_Entry043
 	.4byte gTVTextPointerTable_Entry044
+	.globl sTVBravoTrainerTextGroup
+sTVBravoTrainerTextGroup: @ 0x08568CB0
 	.4byte gTVTextPointerTable_Entry045
 	.4byte gTVTextPointerTable_Entry046
 	.4byte gTVTextPointerTable_Entry047
@@ -379,12 +391,16 @@ gTVTextPointerTable:
 	.4byte gTVTextPointerTable_Entry051
 	.4byte gTVTextPointerTable_Entry052
 	.4byte gTVTextPointerTable_Entry053
+	.globl sTV3CheersForPokeblocksTextGroup
+sTV3CheersForPokeblocksTextGroup: @ 0x08568CD4
 	.4byte gTVTextPointerTable_Entry054
 	.4byte gTVTextPointerTable_Entry055
 	.4byte gTVTextPointerTable_Entry056
 	.4byte gTVTextPointerTable_Entry057
 	.4byte gTVTextPointerTable_Entry058
 	.4byte gTVTextPointerTable_Entry059
+	.globl sTVBravoTrainerBattleTowerTextGroup
+sTVBravoTrainerBattleTowerTextGroup: @ 0x08568CEC
 	.4byte gTVTextPointerTable_Entry060
 	.4byte gTVTextPointerTable_Entry061
 	.4byte gTVTextPointerTable_Entry062
@@ -400,6 +416,8 @@ gTVTextPointerTable:
 	.4byte gTVTextPointerTable_Entry072
 	.4byte gTVTextPointerTable_Entry073
 	.4byte gTVTextPointerTable_Entry074
+	.globl sTVContestLiveUpdatesTextGroup
+sTVContestLiveUpdatesTextGroup: @ 0x08568D28
 	.4byte gTVTextPointerTable_Entry075
 	.4byte gTVTextPointerTable_Entry076
 	.4byte gTVTextPointerTable_Entry077
@@ -433,6 +451,8 @@ gTVTextPointerTable:
 	.4byte gTVTextPointerTable_Entry105
 	.4byte gTVTextPointerTable_Entry106
 	.4byte gTVTextPointerTable_Entry107
+	.globl sTVPokemonBattleUpdateTextGroup
+sTVPokemonBattleUpdateTextGroup: @ 0x08568DAC
 	.4byte gTVTextPointerTable_Entry108
 	.4byte gTVTextPointerTable_Entry109
 	.4byte gTVTextPointerTable_Entry110
