@@ -3344,6 +3344,8 @@ BattleScript_NoMovesLeft: @ 0x082895FA
 BattleScript_SelectingMoveWithNoPP: @ 0x082895FE
 	bs_printselectionstring 0x00FF
 	bs_endselectionscript
+	.global BattleScript_NoPPForMove
+BattleScript_NoPPForMove: @ 0x08289602
 	bs_attackstring
 	bs_pause 0x0020
 	bs_printstring 0x0100
@@ -3435,6 +3437,8 @@ BattleScript_SelectingImprisonedMoveInPalace: @ 0x0828970D
 	bs_printstring 0x00BC
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_MagicCoatBounce
+BattleScript_MagicCoatBounce: @ 0x0828971C
 	bs_attackstring
 	bs_ppreduce
 	bs_pause 0x0020
@@ -3443,6 +3447,8 @@ BattleScript_SelectingImprisonedMoveInPalace: @ 0x0828970D
 	bs_orword 0x02023F24, 0x00800C00
 	bs_various 0x01, 0x01
 	bs_return
+	.global BattleScript_SnatchedMove
+BattleScript_SnatchedMove: @ 0x08289734
 	bs_attackstring
 	bs_ppreduce
 	bs_snatchsetbattlers
@@ -3745,6 +3751,8 @@ BattleScript_DroughtActivates: @ 0x08289AB2
 	bs_playanimation 0x07, 0x0B, 0x00000000
 	bs_call 0x08289A15
 	bs_end3
+	.global BattleScript_TookAttack
+BattleScript_TookAttack: @ 0x08289AC6
 	bs_attackstring
 	bs_pause 0x0020
 	bs_printstring 0x014E
