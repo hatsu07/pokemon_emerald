@@ -761,7 +761,7 @@ PrintBerryFirmness: @ 0x08178108
 	.align 2, 0
 _0817815C: .4byte 0x0203B9C0
 _08178160: .4byte sText_FirmSlash
-_08178164: .4byte 0x085CD0C8
+_08178164: .4byte sBerryFirmnessStrings
 _08178168:
 	ldr r2, _08178184
 	str r5, [sp]
