@@ -4130,7 +4130,7 @@ ShowDeptStoreElevatorFloorSelect: @ 0x08139BD4
 _08139C38: .4byte 0x0203A82A
 _08139C3C: .4byte gFieldSpecialsData_08592608
 _08139C40: .4byte gText_ElevatorNowOn
-_08139C44: .4byte 0x08592610
+_08139C44: .4byte sDeptStoreFloorNames
 _08139C48: .4byte 0x02037282
 	thumb_func_end ShowDeptStoreElevatorFloorSelect
 
@@ -6364,7 +6364,7 @@ ShowBattleFrontierTutorMoveDescription: @ 0x0813AD6C
 	b _0813ADE4
 	.align 2, 0
 _0813ADC0: .4byte 0x0203A82A
-_0813ADC4: .4byte 0x08592CB0
+_0813ADC4: .4byte sBattleFrontier_TutorMoveDescriptions2
 _0813ADC8:
 	ldrb r0, [r4]
 	ldr r2, _0813ADEC
@@ -6385,7 +6385,7 @@ _0813ADE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813ADEC: .4byte 0x08592C84
+_0813ADEC: .4byte sBattleFrontier_TutorMoveDescriptions1
 	thumb_func_end ShowBattleFrontierTutorMoveDescription
 
 	thumb_func_start CloseBattleFrontierTutorWindow

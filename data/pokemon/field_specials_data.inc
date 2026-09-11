@@ -75,6 +75,8 @@ gFieldSpecialsData_08592608: @ 0x08592608
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1500, 0x0801, 0x0F04, 0x0008
+    .globl sDeptStoreFloorNames
+sDeptStoreFloorNames: @ 0x08592610
 	.4byte gText_DeptStoreBasement4
 	.4byte gText_DeptStoreBasement3
 	.4byte gText_DeptStoreBasement2
@@ -502,6 +504,8 @@ gFieldSpecialsData_08592C7C: @ 0x08592C7C
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0A07, 0x0F06, 0x0020
+    .globl sBattleFrontier_TutorMoveDescriptions1
+sBattleFrontier_TutorMoveDescriptions1: @ 0x08592C84
 	.4byte gText_BattleFrontierTutorMoveDesc_SoftBoiled
 	.4byte gText_BattleFrontierTutorMoveDesc_SeismicToss
 	.4byte gText_BattleFrontierTutorMoveDesc_DreamEater
@@ -513,6 +517,8 @@ gFieldSpecialsData_08592C7C: @ 0x08592C7C
 	.4byte gText_BattleFrontierTutorMoveDesc_ThunderWave
 	.4byte gText_BattleFrontierTutorMoveDesc_SwordsDance
 	.4byte gText_Exit
+    .globl sBattleFrontier_TutorMoveDescriptions2
+sBattleFrontier_TutorMoveDescriptions2: @ 0x08592CB0
 	.4byte gText_BattleFrontierTutorMoveDesc_DefenseCurl
 	.4byte gText_BattleFrontierTutorMoveDesc_Snore
 	.4byte gText_BattleFrontierTutorMoveDesc_MudSlap
