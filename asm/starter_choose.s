@@ -444,7 +444,7 @@ _08134294: .4byte 0x03002360
 _08134298: .4byte gStarterChooseCircleSpriteTemplate
 _0813429C: .4byte gStarterPokemonSpritePositions
 _081342A0: .4byte 0x020205AC
-_081342A4: .4byte 0x08590CE0
+_081342A4: .4byte gStarterChoosePokemonAffineAnims
 _081342A8: .4byte StarterPokemonSpriteCallback
 _081342AC: .4byte Task_StarterChoose3
 _081342B0:
@@ -574,7 +574,7 @@ Task_StarterChoose4: @ 0x08134348
 	.align 2, 0
 _081343A8: .4byte 0x03005B60
 _081343AC: .4byte gText_ConfirmStarterChoice
-_081343B0: .4byte 0x08590BEC
+_081343B0: .4byte gStarterChooseConfirmWindowTemplate
 _081343B4: .4byte Task_StarterChoose5
 	thumb_func_end Task_StarterChoose4
 
@@ -888,13 +888,13 @@ _08134558:
 	bx r0
 	.align 2, 0
 _0813462C: .4byte gSpeciesNames
-_08134630: .4byte 0x08590BF4
+_08134630: .4byte gStarterChooseLabelWindowTemplate
 _08134634: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C9393
-_08134638: .4byte 0x08590C02
+_08134638: .4byte gStarterChooseLabelCoords
 _0813463C: .4byte 0xFFFF00FF
 _08134640: .4byte 0xFF00FFFF
 _08134644: .4byte 0x030011F8
-_08134648: .4byte 0x08590C1C
+_08134648: .4byte gStarterChooseTextColors
 	thumb_func_end CreateStarterPokemonLabel
 
 	thumb_func_start ClearStarterLabel
@@ -1054,7 +1054,7 @@ SpriteCB_SelectionHand: @ 0x08134724
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813477C: .4byte 0x08590C38
+_0813477C: .4byte gStarterChooseCursorCoords
 _08134780: .4byte 0x03005B60
 	thumb_func_end SpriteCB_SelectionHand
 

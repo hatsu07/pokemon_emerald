@@ -177,6 +177,18 @@ sDefaultTraderNames:
 	.globl gBirchBagTilemap
 	@ confirmed GBA LZ77 stream: compressed=0x189, decompressed=0x500
 gBirchBagTilemap: @ 0x0858F890
+	.global gStarterChoosePokemonAffineAnims
+	.set gStarterChoosePokemonAffineAnims, gBirchBagTilemap + 0x1450
+	.global gStarterChooseCursorCoords
+	.set gStarterChooseCursorCoords, gBirchBagTilemap + 0x13A8
+	.global gStarterChooseTextColors
+	.set gStarterChooseTextColors, gBirchBagTilemap + 0x138C
+	.global gStarterChooseLabelCoords
+	.set gStarterChooseLabelCoords, gBirchBagTilemap + 0x1372
+	.global gStarterChooseLabelWindowTemplate
+	.set gStarterChooseLabelWindowTemplate, gBirchBagTilemap + 0x1364
+	.global gStarterChooseConfirmWindowTemplate
+	.set gStarterChooseConfirmWindowTemplate, gBirchBagTilemap + 0x135C
 	.global gStarterChooseCircleSpriteTemplate
 	.set gStarterChooseCircleSpriteTemplate, gBirchBagTilemap + 0x14C0
 	.global gStarterChoosePokeballSpriteTemplate
