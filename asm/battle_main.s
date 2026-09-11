@@ -15463,7 +15463,7 @@ _0803E42C:
 	.align 2, 0
 _0803E43C: .4byte 0x02023FD6
 _0803E440: .4byte 0x02023EB8
-_0803E444: .4byte 0x08289C35
+_0803E444: .4byte BattleScript_MoveUsedLoafingAround
 _0803E448:
 	ldr r4, _0803E490
 	ldr r3, _0803E494

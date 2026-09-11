@@ -631,7 +631,7 @@ _08120A5E:
 	.align 2, 0
 _08120A8C: .4byte 0x03005AEC
 _08120A90: .4byte 0x00002E28
-_08120A94: .4byte 0x0857AC54
+_08120A94: .4byte gGiddyWordGroupsAndCountInit
 _08120A98: .4byte 0x0000FFFF
 _08120A9C:
 	bl Random

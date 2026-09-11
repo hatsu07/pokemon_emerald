@@ -2618,6 +2618,26 @@ BattleScript_EFFECT_DRAGON_DANCE: @ 0x08288CB9
 
 .globl BattleScript_EFFECT_CAMOUFLAGE
 BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
+	.global BattleScript_BerryStatRaiseEnd2
+	.set BattleScript_BerryStatRaiseEnd2, BattleScript_EFFECT_CAMOUFLAGE + 0x10B9
+	.global BattleScript_BerryConfuseHealEnd2
+	.set BattleScript_BerryConfuseHealEnd2, BattleScript_EFFECT_CAMOUFLAGE + 0x108F
+	.global BattleScript_ItemHealHP_RemoveItem
+	.set BattleScript_ItemHealHP_RemoveItem, BattleScript_EFFECT_CAMOUFLAGE + 0x102F
+	.global BattleScript_MoveUsedLoafingAround
+	.set BattleScript_MoveUsedLoafingAround, BattleScript_EFFECT_CAMOUFLAGE + 0xF18
+	.global BattleScript_ApplySecondaryEffect
+	.set BattleScript_ApplySecondaryEffect, BattleScript_EFFECT_CAMOUFLAGE + 0xEE7
+	.global BattleScript_CastformChange
+	.set BattleScript_CastformChange, BattleScript_EFFECT_CAMOUFLAGE + 0xD14
+	.global BattleScript_MoveUsedUnfroze
+	.set BattleScript_MoveUsedUnfroze, BattleScript_EFFECT_CAMOUFLAGE + 0xAE2
+	.global BattleScript_MoveUsedIsFrozen
+	.set BattleScript_MoveUsedIsFrozen, BattleScript_EFFECT_CAMOUFLAGE + 0xAD5
+	.global BattleScript_MoveUsedWokeUp
+	.set BattleScript_MoveUsedWokeUp, BattleScript_EFFECT_CAMOUFLAGE + 0xA8B
+	.global BattleScript_MoveUsedIsAsleep
+	.set BattleScript_MoveUsedIsAsleep, BattleScript_EFFECT_CAMOUFLAGE + 0xA7E
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce

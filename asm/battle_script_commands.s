@@ -31909,7 +31909,7 @@ _08055A9E:
 	.align 2, 0
 _08055AA4: .4byte 0x02023EB8
 _08055AA8: .4byte 0x02024118
-_08055AAC: .4byte 0x08289A31
+_08055AAC: .4byte BattleScript_CastformChange
 _08055AB0: .4byte 0x02024140
 	thumb_func_end atkE7_trycastformdatachange
 

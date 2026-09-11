@@ -5024,7 +5024,7 @@ _080417F4: .4byte 0x02023EAF
 _080417F8: .4byte 0xF7FFFFFF
 _080417FC: .4byte 0x02023FD6
 _08041800: .4byte 0x02023EB8
-_08041804: .4byte 0x082897A8
+_08041804: .4byte BattleScript_MoveUsedWokeUp
 _08041808:
 	ldrb r0, [r4]
 	adds r1, r0, #0
@@ -5089,7 +5089,7 @@ _08041878: .4byte 0x02023D28
 _0804187C: .4byte 0x02023EAF
 _08041880: .4byte 0x02023E8E
 _08041884: .4byte 0x02023EB8
-_08041888: .4byte 0x0828979B
+_08041888: .4byte BattleScript_MoveUsedIsAsleep
 _0804188C: .4byte 0x02023F24
 _08041890:
 	adds r2, #0x50
@@ -5116,7 +5116,7 @@ _080418AE:
 _080418B8: .4byte 0xF7FFFFFF
 _080418BC: .4byte 0x02023FD6
 _080418C0: .4byte 0x02023EB8
-_080418C4: .4byte 0x082897A8
+_080418C4: .4byte BattleScript_MoveUsedWokeUp
 _080418C8: .4byte 0x02024140
 _080418CC: .4byte 0x000001A3
 .LAtkCanceller_UnableToUseMove_Case2:
@@ -5170,7 +5170,7 @@ _08041930: .4byte 0x02023EAF
 _08041934: .4byte gBattleMoves
 _08041938: .4byte 0x02023E8E
 _0804193C: .4byte 0x02023EB8
-_08041940: .4byte 0x082897F2
+_08041940: .4byte BattleScript_MoveUsedIsFrozen
 _08041944: .4byte 0x02023F24
 _08041948:
 	ldrb r0, [r7]
@@ -5201,7 +5201,7 @@ _08041970:
 	b _08041FB0
 	.align 2, 0
 _0804197C: .4byte 0x02023EB8
-_08041980: .4byte 0x082897FF
+_08041980: .4byte BattleScript_MoveUsedUnfroze
 _08041984: .4byte 0x02023FD6
 _08041988: .4byte 0x02024140
 _0804198C: .4byte 0x000001A3
@@ -5256,7 +5256,7 @@ _080419EC: .4byte 0x02023F60
 _080419F0: .4byte 0x02023F24
 _080419F4: .4byte 0x02023FD6
 _080419F8: .4byte 0x02023EB8
-_080419FC: .4byte 0x08289C35
+_080419FC: .4byte BattleScript_MoveUsedLoafingAround
 _08041A00: .4byte 0x02023F20
 .LAtkCanceller_UnableToUseMove_Case4:
 	ldr r1, _08041A5C
@@ -5964,7 +5964,7 @@ _0804200C: .4byte 0x02023EAF
 _08042010: .4byte gBattleMoves
 _08042014: .4byte 0x02023E8E
 _08042018: .4byte 0x02023EB8
-_0804201C: .4byte 0x082897FF
+_0804201C: .4byte BattleScript_MoveUsedUnfroze
 _08042020: .4byte 0x02023FD6
 _08042024: .4byte 0x02024140
 _08042028: .4byte 0x000001A3
@@ -7012,7 +7012,7 @@ _08042890:
 	strb r1, [r0, #0x17]
 	bl _08043F22
 	.align 2, 0
-_080428A0: .4byte 0x08289A31
+_080428A0: .4byte BattleScript_CastformChange
 _080428A4: .4byte 0x02024118
 _080428A8:
 	ldr r0, _080428DC
@@ -8000,7 +8000,7 @@ _08043130: .4byte 0x02023EB0
 _08043134: .4byte gBattleMoves
 _08043138: .4byte 0x02023FD6
 _0804313C: .4byte 0x02023EB8
-_08043140: .4byte 0x08289C04
+_08043140: .4byte BattleScript_ApplySecondaryEffect
 _08043144: .4byte 0x02023F24
 .LAbilityBattleEffects_Case29:
 	ldr r0, _080431F8
@@ -8097,7 +8097,7 @@ _0804320C: .4byte 0x02023EB0
 _08043210: .4byte gBattleMoves
 _08043214: .4byte 0x02023FD6
 _08043218: .4byte 0x02023EB8
-_0804321C: .4byte 0x08289C04
+_0804321C: .4byte BattleScript_ApplySecondaryEffect
 _08043220: .4byte 0x02023F24
 _08043224:
 	ldr r0, _080432D4
@@ -8194,7 +8194,7 @@ _080432E8: .4byte 0x02023EB0
 _080432EC: .4byte gBattleMoves
 _080432F0: .4byte 0x02023FD6
 _080432F4: .4byte 0x02023EB8
-_080432F8: .4byte 0x08289C04
+_080432F8: .4byte BattleScript_ApplySecondaryEffect
 _080432FC: .4byte 0x02023F24
 .LAbilityBattleEffects_Case40:
 	ldr r0, _080433B0
@@ -8291,7 +8291,7 @@ _080433C4: .4byte 0x02024020
 _080433C8: .4byte 0x02023EB0
 _080433CC: .4byte 0x02023FD6
 _080433D0: .4byte 0x02023EB8
-_080433D4: .4byte 0x08289C04
+_080433D4: .4byte BattleScript_ApplySecondaryEffect
 _080433D8: .4byte 0x02023F24
 .LAbilityBattleEffects_Case47:
 	ldr r0, _08043520
@@ -9665,7 +9665,7 @@ _08043F22:
 	strb r1, [r0]
 	b _0804405E
 	.align 2, 0
-_08043F30: .4byte 0x08289A31
+_08043F30: .4byte BattleScript_CastformChange
 _08043F34: .4byte 0x02024118
 _08043F38: .4byte 0x02024140
 _08043F3C:
@@ -9682,7 +9682,7 @@ _08043F3C:
 	strb r1, [r0]
 	b _0804407A
 	.align 2, 0
-_08043F58: .4byte 0x08289A31
+_08043F58: .4byte BattleScript_CastformChange
 _08043F5C: .4byte 0x02024118
 _08043F60: .4byte 0x02024140
 _08043F64:
@@ -10198,7 +10198,7 @@ _080443D8:
 	b _08044742
 	.align 2, 0
 _080443E8: .4byte 0x02023E94
-_080443EC: .4byte 0x08289D4C
+_080443EC: .4byte BattleScript_ItemHealHP_RemoveItem
 _080443F0:
 	cmp r6, #0
 	beq _080443F8
@@ -10610,7 +10610,7 @@ _0804470C:
 	.align 2, 0
 _08044730: .4byte 0x02022C0C
 _08044734: .4byte 0x02023E94
-_08044738: .4byte 0x08289DAC
+_08044738: .4byte BattleScript_BerryConfuseHealEnd2
 _0804473C:
 	ldr r0, _08044748
 	bl BattleScriptExecute
@@ -10619,7 +10619,7 @@ _08044742:
 	str r0, [sp, #0xc]
 	b _08044E1E
 	.align 2, 0
-_08044748: .4byte 0x08289D4C
+_08044748: .4byte BattleScript_ItemHealHP_RemoveItem
 .LItemBattleEffects_Case12:
 	movs r0, #0x58
 	adds r1, r7, #0
@@ -10686,7 +10686,7 @@ _080447BC:
 	.align 2, 0
 _080447C4: .4byte 0x02022C0C
 _080447C8: .4byte 0x02023E94
-_080447CC: .4byte 0x08289DAC
+_080447CC: .4byte BattleScript_BerryConfuseHealEnd2
 _080447D0:
 	ldr r0, _080447DC
 	bl BattleScriptExecute
@@ -10695,7 +10695,7 @@ _080447D6:
 	str r3, [sp, #0xc]
 	b _08044E1E
 	.align 2, 0
-_080447DC: .4byte 0x08289D4C
+_080447DC: .4byte BattleScript_ItemHealHP_RemoveItem
 .LItemBattleEffects_Case13:
 	movs r0, #0x58
 	adds r5, r7, #0
@@ -10761,7 +10761,7 @@ _0804484E:
 	.align 2, 0
 _08044858: .4byte 0x02022C0C
 _0804485C: .4byte 0x02023E94
-_08044860: .4byte 0x08289DAC
+_08044860: .4byte BattleScript_BerryConfuseHealEnd2
 _08044864:
 	ldr r0, _08044870
 	bl BattleScriptExecute
@@ -10770,7 +10770,7 @@ _0804486A:
 	str r2, [sp, #0xc]
 	b _08044E1E
 	.align 2, 0
-_08044870: .4byte 0x08289D4C
+_08044870: .4byte BattleScript_ItemHealHP_RemoveItem
 .LItemBattleEffects_Case14:
 	movs r0, #0x58
 	muls r0, r7, r0
@@ -10959,7 +10959,7 @@ _080449CA:
 _080449DC: .4byte 0x02022C0C
 _080449E0: .4byte 0x02023EB2
 _080449E4: .4byte 0x02024118
-_080449E8: .4byte 0x08289DD6
+_080449E8: .4byte BattleScript_BerryStatRaiseEnd2
 .LItemBattleEffects_Case18:
 	movs r0, #0x58
 	muls r0, r7, r0
@@ -11009,7 +11009,7 @@ _08044A30:
 _08044A40: .4byte 0x02022C0C
 _08044A44: .4byte 0x02023EB2
 _08044A48: .4byte 0x02024118
-_08044A4C: .4byte 0x08289DD6
+_08044A4C: .4byte BattleScript_BerryStatRaiseEnd2
 .LItemBattleEffects_Case19:
 	movs r0, #0x58
 	adds r5, r7, #0
@@ -11161,7 +11161,7 @@ _08044B70: .4byte 0x02022C0C
 _08044B74: .4byte 0x02022C1C
 _08044B78: .4byte 0x02023EB2
 _08044B7C: .4byte 0x02024118
-_08044B80: .4byte 0x08289DD6
+_08044B80: .4byte BattleScript_BerryStatRaiseEnd2
 _08044B84:
 	movs r0, #0x58
 	adds r1, r7, #0
@@ -13071,7 +13071,7 @@ _08045BBA:
 	.align 2, 0
 _08045BC0: .4byte 0x02023FD6
 _08045BC4: .4byte 0x02023EB8
-_08045BC8: .4byte 0x08289C35
+_08045BC8: .4byte BattleScript_MoveUsedLoafingAround
 _08045BCC:
 	ldr r4, _08045C20
 	ldrb r1, [r4]

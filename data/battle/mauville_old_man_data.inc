@@ -25,14 +25,16 @@ sGiddyQuestions: @ 0x0857AC34
 	.4byte gText_MauvilleOldManGiddy_Sunset
 	.4byte gText_MauvilleOldManGiddy_GreenGrass
 	.4byte gText_MauvilleOldManGiddy_SecretBase
-	@ Resolved pointer table; original ROM range 0x57AC54..0x57AC6B.
-	@ ANALYSIS: ZERO_PADDING size=0x4
-	.space 0x4, 0
-	.4byte TYPE_GRASS
-	.4byte TYPE_ELECTRIC
-	.4byte PSR_IRQ_MODE
-	.4byte PSR_SVC_MODE
-	.4byte MAP_NUM_ROUTE106
+	@ Compiler-emitted initializer for InitGiddyTaleList's local
+	@ u16 wordGroupsAndCount[][2]. Each row is {easy-chat group, initial count 0}.
+	.global gGiddyWordGroupsAndCountInit
+gGiddyWordGroupsAndCountInit:
+	.2byte 0x0000, 0 @ EC_GROUP_POKEMON
+	.2byte 0x000C, 0 @ EC_GROUP_LIFESTYLE
+	.2byte 0x000D, 0 @ EC_GROUP_HOBBIES
+	.2byte 0x0012, 0 @ EC_GROUP_MOVE_1
+	.2byte 0x0013, 0 @ EC_GROUP_MOVE_2
+	.2byte 0x0015, 0 @ EC_GROUP_POKEMON_NATIONAL
 	@ pret/pokeemerald-jp direct xref for 0x0857AC6C: mauville_old_man.s: GetStoryByStat, StorytellerInitializeRandomStat
 	@ Mauville Old Man Storyteller story definitions
 	.globl sStorytellerStories
