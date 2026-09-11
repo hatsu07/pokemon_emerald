@@ -3847,63 +3847,95 @@ BattleScript_IgnoresAndHitsItself: @ 0x08289C78
 	bs_playanimation 0x00, 0x02, 0x00000000
 	bs_printstring 0x0081
 	bs_return
+	.global BattleScript_BerryCurePrlzEnd2
+BattleScript_BerryCurePrlzEnd2: @ 0x08289C8E
 	bs_call 0x08289C94
 	bs_end2
+	.global BattleScript_BerryCureParRet
+BattleScript_BerryCureParRet: @ 0x08289C94
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printstring 0x0123
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
 	bs_removeitem 0x0A
 	bs_return
+	.global BattleScript_BerryCurePsnEnd2
+BattleScript_BerryCurePsnEnd2: @ 0x08289CA6
 	bs_call 0x08289CAC
 	bs_end2
+	.global BattleScript_BerryCurePsnRet
+BattleScript_BerryCurePsnRet: @ 0x08289CAC
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printstring 0x0124
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
 	bs_removeitem 0x0A
 	bs_return
+	.global BattleScript_BerryCureBrnEnd2
+BattleScript_BerryCureBrnEnd2: @ 0x08289CBE
 	bs_call 0x08289CC4
 	bs_end2
+	.global BattleScript_BerryCureBrnRet
+BattleScript_BerryCureBrnRet: @ 0x08289CC4
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printstring 0x0125
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
 	bs_removeitem 0x0A
 	bs_return
+	.global BattleScript_BerryCureFrzEnd2
+BattleScript_BerryCureFrzEnd2: @ 0x08289CD6
 	bs_call 0x08289CDC
 	bs_end2
+	.global BattleScript_BerryCureFrzRet
+BattleScript_BerryCureFrzRet: @ 0x08289CDC
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printstring 0x0126
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
 	bs_removeitem 0x0A
 	bs_return
+	.global BattleScript_BerryCureSlpEnd2
+BattleScript_BerryCureSlpEnd2: @ 0x08289CEE
 	bs_call 0x08289CF4
 	bs_end2
+	.global BattleScript_BerryCureSlpRet
+BattleScript_BerryCureSlpRet: @ 0x08289CF4
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printstring 0x0127
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
 	bs_removeitem 0x0A
 	bs_return
+	.global BattleScript_BerryCureConfusionEnd2
+BattleScript_BerryCureConfusionEnd2: @ 0x08289D06
 	bs_call 0x08289D0C
 	bs_end2
+	.global BattleScript_BerryCureConfusionRet
+BattleScript_BerryCureConfusionRet: @ 0x08289D0C
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printstring 0x0128
 	bs_waitmessage 0x0040
 	bs_removeitem 0x0A
 	bs_return
+	.global BattleScript_BerryCureChosenStatusEnd2
+BattleScript_BerryCureChosenStatusEnd2: @ 0x08289D1C
 	bs_call 0x08289D22
 	bs_end2
+	.global BattleScript_BerryCureChosenStatusRet
+BattleScript_BerryCureChosenStatusRet: @ 0x08289D22
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printfromtable 0x085ABAC6
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
 	bs_removeitem 0x0A
 	bs_return
+	.global BattleScript_WhiteHerbEnd2
+BattleScript_WhiteHerbEnd2: @ 0x08289D36
 	bs_call 0x08289D3C
 	bs_end2
+	.global BattleScript_WhiteHerbRet
+BattleScript_WhiteHerbRet: @ 0x08289D3C
 	bs_playanimation 0x0A, 0x07, 0x00000000
 	bs_printstring 0x012C
 	bs_waitmessage 0x0040
@@ -3917,13 +3949,19 @@ BattleScript_IgnoresAndHitsItself: @ 0x08289C78
 	bs_datahpupdate 0x01
 	bs_removeitem 0x01
 	bs_end2
+	.global BattleScript_BerryPPHealEnd2
+BattleScript_BerryPPHealEnd2: @ 0x08289D69
 	bs_playanimation 0x01, 0x07, 0x00000000
 	bs_printstring 0x012B
 	bs_waitmessage 0x0040
 	bs_removeitem 0x01
 	bs_end2
+	.global BattleScript_ItemHealHP_End2
+BattleScript_ItemHealHP_End2: @ 0x08289D79
 	bs_call 0x08289D7F
 	bs_end2
+	.global BattleScript_ItemHealHP_Ret
+BattleScript_ItemHealHP_Ret: @ 0x08289D7F
 	bs_playanimation 0x01, 0x07, 0x00000000
 	bs_printstring 0x012D
 	bs_waitmessage 0x0040
@@ -3957,6 +3995,8 @@ BattleScript_SelectingNotAllowedMoveChoiceItem: @ 0x08289D9A
 	bs_call BattleScript_StatUp
 	bs_removeitem 0x01
 	bs_end2
+	.global BattleScript_BerryFocusEnergyEnd2
+BattleScript_BerryFocusEnergyEnd2: @ 0x08289DF1
 	bs_playanimation 0x01, 0x07, 0x00000000
 	bs_printstring 0x0146
 	bs_waitmessage 0x0040
