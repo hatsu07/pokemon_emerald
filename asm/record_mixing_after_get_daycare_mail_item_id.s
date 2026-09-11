@@ -2494,9 +2494,9 @@ _080E85C2:
 	.align 2, 0
 _080E85D4: .4byte gRecordMixingData_08566D2C
 _080E85D8: .4byte gRecordMixingData_08566D42
-_080E85DC: .4byte 0x08566D46
-_080E85E0: .4byte 0x08566D4A
-_080E85E4: .4byte 0x08566D56
+_080E85DC: .4byte gRecordMixingData_08566D42 + 0x4
+_080E85E0: .4byte gRecordMixingData_08566D42 + 0x8
+_080E85E4: .4byte gRecordMixingData_08566D42 + 0x14
 _080E85E8: .4byte 0x02037C74
 _080E85EC: .4byte 0x03005B60
 _080E85F0: .4byte Task_HandleDrawingSoundCheckMenuText
@@ -3403,17 +3403,17 @@ Task_DrawDriverTestMenu: @ 0x080E8AA0
 	bx r0
 	.align 2, 0
 _080E8D10: .4byte gRecordMixingData_08566D74
-_080E8D14: .4byte 0x08566D7E
+_080E8D14: .4byte sInfoText_ChoiceBack_Copy_Credits + 0x4
 _080E8D18: .4byte gRecordMixingData_08566D89
 _080E8D1C: .4byte gRecordMixingData_08566D93
 _080E8D20: .4byte gRecordMixingData_08566D9D
 _080E8D24: .4byte gRecordMixingData_08566DA7
 _080E8D28: .4byte gRecordMixingData_08566DB1
-_080E8D2C: .4byte 0x08566DBB
-_080E8D30: .4byte 0x08566DC5
+_080E8D2C: .4byte gRecordMixingData_08566DB1 + 0xA
+_080E8D30: .4byte gRecordMixingData_08566DB1 + 0x14
 _080E8D34: .4byte gRecordMixingData_08566DCF
-_080E8D38: .4byte 0x08566DD9
-_080E8D3C: .4byte 0x08566DE3
+_080E8D38: .4byte gRecordMixingData_08566DCF + 0xA
+_080E8D3C: .4byte gRecordMixingData_08566DCF + 0x14
 _080E8D40: .4byte gRecordMixingData_08566DEC
 _080E8D44: .4byte gRecordMixingData_08566DF5
 _080E8D48: .4byte 0x02039CBD
