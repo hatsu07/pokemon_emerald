@@ -5,6 +5,8 @@ gMauvilleOldManData_0857AC08: @ 0x0857AC08
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x201E, 0x1A1A, 0x0A0F, 0x201A, 0x2696, 0x26A5
+    .globl sGiddyAdjectives
+sGiddyAdjectives: @ 0x0857AC14
 	.4byte gText_MauvilleOldManGiddy_ThatIsBeautiful
 	.4byte gText_MauvilleOldManGiddy_ThatIsCute
 	.4byte gText_MauvilleOldManGiddy_ThatIsRelaxing
@@ -13,6 +15,8 @@ gMauvilleOldManData_0857AC08: @ 0x0857AC08
 	.4byte gText_MauvilleOldManGiddy_ThatIsExciting
 	.4byte gText_MauvilleOldManGiddy_ThatIsFunny
 	.4byte gText_MauvilleOldManGiddy_ThatIsMysterious
+    .globl sGiddyQuestions
+sGiddyQuestions: @ 0x0857AC34
 	.4byte gText_MauvilleOldManGiddy_WantToTravel
 	.4byte gText_MauvilleOldManGiddy_BoughtCrayons
 	.4byte gText_MauvilleOldManGiddy_RideBubbles

@@ -477,7 +477,7 @@ _08120948: .4byte 0x00002E2C
 _0812094C: .4byte 0x0000FFFF
 _08120950: .4byte 0x02021C7C
 _08120954: .4byte gText_MauvilleOldManGiddy_QuoteSuffix
-_08120958: .4byte 0x0857AC14
+_08120958: .4byte sGiddyAdjectives
 _0812095C: .4byte gText_MauvilleOldManGiddy_DontYouThinkSo
 _08120960:
 	ldr r0, _0812099C
@@ -509,7 +509,7 @@ _08120982:
 	b _081209A8
 	.align 2, 0
 _0812099C: .4byte 0x02021C7C
-_081209A0: .4byte 0x0857AC34
+_081209A0: .4byte sGiddyQuestions
 _081209A4:
 	ldrb r0, [r5, #1]
 	adds r0, #1
