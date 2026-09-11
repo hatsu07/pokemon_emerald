@@ -3725,6 +3725,8 @@ BattleScript_DroughtActivates: @ 0x08289AB2
 	bs_waitmessage 0x0040
 	bs_orword 0x02023F24, 0x00000400
 	bs_return
+	.global BattleScript_SturdyPreventsOHKO
+BattleScript_SturdyPreventsOHKO: @ 0x08289ADA
 	bs_pause 0x0020
 	bs_printstring 0x00C3
 	bs_pause 0x0040
