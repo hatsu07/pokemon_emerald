@@ -11288,7 +11288,7 @@ _081B568A:
 	.align 2, 0
 _081B56C0: .4byte 0x03002360
 _081B56C4: .4byte 0x00000439
-_081B56C8: .4byte 0x085E18D8
+_081B56C8: .4byte gPartyMenuMultiBattlePartnersPartyMask
 	thumb_func_end party_menu_icon_anim
 
 	thumb_func_start party_menu_link_mon_icon_anim
