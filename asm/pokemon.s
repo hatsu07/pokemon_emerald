@@ -14488,7 +14488,7 @@ GetTrainerPartnerName: @ 0x0806E684
 _0806E6A4: .4byte 0x02022C90
 _0806E6A8: .4byte 0x0203886E
 _0806E6AC: .4byte 0x00000C03
-_0806E6B0: .4byte 0x082E9CC0
+_0806E6B0: .4byte gStevenTrainerName
 _0806E6B4:
 	ldr r4, _0806E6C4
 	ldrh r1, [r2]

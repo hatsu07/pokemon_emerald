@@ -10,6 +10,8 @@
   .align 2
   .globl gTrainers
 gTrainers: @ 0x082E383C
+	.global gStevenTrainerName
+	.set gStevenTrainerName, gTrainers + 0x6484
 
 @ TRAINER_NONE (id 0)
   trainer_entry_by_id TRAINER_NONE, TRAINER_PARTY_FLAGS_NONE, TRAINER_CLASS_PKMN_TRAINER_1, TRAINER_ENCOUNTER_MUSIC_MALE, TRAINER_PIC_HIKER, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE, FALSE, AI_SCRIPT_NONE, 0, NULL

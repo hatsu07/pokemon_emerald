@@ -1918,7 +1918,7 @@ _08162D74:
 	b _08162E76
 	.align 2, 0
 _08162D84: .4byte 0x00000C03
-_08162D88: .4byte 0x082E9CC0
+_08162D88: .4byte gStevenTrainerName
 _08162D8C:
 	ldr r0, _08162DB0
 	cmp r5, r0
@@ -6682,7 +6682,7 @@ _081653B4: .4byte 0x0000EF2A
 _081653B8: .4byte 0x020242BC
 _081653BC: .4byte sStevenMons + 5
 _081653C0: .4byte sStevenMons + 12
-_081653C4: .4byte 0x082E9CC0
+_081653C4: .4byte gStevenTrainerName
 _081653C8:
 	movs r0, #0xfa
 	lsls r0, r0, #1

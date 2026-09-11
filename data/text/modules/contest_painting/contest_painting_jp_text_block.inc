@@ -1,52 +1,52 @@
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_ContestMoveCategoryCool
-gText_ContestMoveCategoryCool: @ 0x0824C10D
+	.globl gText_CoolMove
+gText_CoolMove: @ 0x0824C10D
 	.string "かっこいい　わざ{EOS}"
-	.if (. - gText_ContestMoveCategoryCool) != 0x9
-	.error "gText_ContestMoveCategoryCool must retain its original byte length"
+	.if (. - gText_CoolMove) != 0x9
+	.error "gText_CoolMove must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_ContestMoveCategoryBeauty
-gText_ContestMoveCategoryBeauty: @ 0x0824C116
+	.globl gText_BeautyMove
+gText_BeautyMove: @ 0x0824C116
 	.string "うつくしい　わざ{EOS}"
-	.if (. - gText_ContestMoveCategoryBeauty) != 0x9
-	.error "gText_ContestMoveCategoryBeauty must retain its original byte length"
+	.if (. - gText_BeautyMove) != 0x9
+	.error "gText_BeautyMove must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_ContestMoveCategoryCute
-gText_ContestMoveCategoryCute: @ 0x0824C11F
+	.globl gText_CuteMove
+gText_CuteMove: @ 0x0824C11F
 	.string "かわいい　わざ{EOS}"
-	.if (. - gText_ContestMoveCategoryCute) != 0x8
-	.error "gText_ContestMoveCategoryCute must retain its original byte length"
+	.if (. - gText_CuteMove) != 0x8
+	.error "gText_CuteMove must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_ContestMoveCategorySmart
-gText_ContestMoveCategorySmart: @ 0x0824C127
+	.globl gText_SmartMove
+gText_SmartMove: @ 0x0824C127
 	.string "かしこい　わざ{EOS}"
-	.if (. - gText_ContestMoveCategorySmart) != 0x8
-	.error "gText_ContestMoveCategorySmart must retain its original byte length"
+	.if (. - gText_SmartMove) != 0x8
+	.error "gText_SmartMove must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
 	@ Preserve exact byte length: semantic suffix text pointer.
-	.globl gText_ContestMoveCategoryTough
-gText_ContestMoveCategoryTough: @ 0x0824C12F
+	.globl gText_ToughMove
+gText_ToughMove: @ 0x0824C12F
 	.string "たくましい　わざ{EOS}"
-	.if (. - gText_ContestMoveCategoryTough) != 0x9
-	.error "gText_ContestMoveCategoryTough must retain its original byte length"
+	.if (. - gText_ToughMove) != 0x9
+	.error "gText_ToughMove must retain its original byte length"
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+1 aliases)
-	.globl gText_ContestMoveCategoryUnknown
-gText_ContestMoveCategoryUnknown: @ 0x0824C138
+	.globl gText_3QuestionMarks
+gText_3QuestionMarks: @ 0x0824C138
 	.string "？？？{EOS}"
-	.if (. - gText_ContestMoveCategoryUnknown) > 0x4
-	.error "gText_ContestMoveCategoryUnknown may not grow beyond its original slot"
+	.if (. - gText_3QuestionMarks) > 0x4
+	.error "gText_3QuestionMarks may not grow beyond its original slot"
 	.endif
-	.if (. - gText_ContestMoveCategoryUnknown) < 0x4
-	.space 0x4 - (. - gText_ContestMoveCategoryUnknown)
+	.if (. - gText_3QuestionMarks) < 0x4
+	.space 0x4 - (. - gText_3QuestionMarks)
 	.endif
 	@ src/data/easy_chat/easy_chat_group_hobbies.h:298 easy_chat_group_hobbies_line_298
 	.globl gEasyChatWordJP_Hobbies_Yasumi_Copy_Rom_24C13C

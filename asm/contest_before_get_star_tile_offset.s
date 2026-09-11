@@ -2892,7 +2892,7 @@ _080D8740:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8768: .4byte 0x02021C54
-_080D876C: .4byte gContestMoveCategoryTextPointers
+_080D876C: .4byte gInvalidContestMoveNames
 _080D8770: .4byte 0x02021C7C
 _080D8774: .4byte gText_Contest_MonAppealedWithMove
 _080D8778: .4byte 0x03005B60
@@ -4325,7 +4325,7 @@ _080D92FE:
 	b _080D9748
 	.align 2, 0
 _080D930C: .4byte 0x02021C68
-_080D9310: .4byte 0x08560E6C
+_080D9310: .4byte gContestConditions
 _080D9314: .4byte gContestMoves
 _080D9318: .4byte 0x02039BD4
 _080D931C: .4byte 0x02021C40

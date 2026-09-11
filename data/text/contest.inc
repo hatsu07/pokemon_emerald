@@ -749,54 +749,54 @@ gText_Contest_AppealMood_BikuBiku: @ 0x0824C0E6
 	.space 0x5 - (. - gText_Contest_AppealMood_BikuBiku)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+3 aliases)
-	.globl gContestTextPointerTable_Entry62
-gContestTextPointerTable_Entry62: @ 0x0824C0EB
+	.globl gText_Contest_Coolness
+gText_Contest_Coolness: @ 0x0824C0EB
 	.string "かっこよさ{EOS}"
-	.if (. - gContestTextPointerTable_Entry62) > 0x6
-	.error "gContestTextPointerTable_Entry62 may not grow beyond its original slot"
+	.if (. - gText_Contest_Coolness) > 0x6
+	.error "gText_Contest_Coolness may not grow beyond its original slot"
 	.endif
-	.if (. - gContestTextPointerTable_Entry62) < 0x6
-	.space 0x6 - (. - gContestTextPointerTable_Entry62)
+	.if (. - gText_Contest_Coolness) < 0x6
+	.space 0x6 - (. - gText_Contest_Coolness)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+3 aliases)
-	.globl gContestTextPointerTable_Entry63
-gContestTextPointerTable_Entry63: @ 0x0824C0F1
+	.globl gText_Contest_Beauty
+gText_Contest_Beauty: @ 0x0824C0F1
 	.string "うつくしさ{EOS}"
-	.if (. - gContestTextPointerTable_Entry63) > 0x6
-	.error "gContestTextPointerTable_Entry63 may not grow beyond its original slot"
+	.if (. - gText_Contest_Beauty) > 0x6
+	.error "gText_Contest_Beauty may not grow beyond its original slot"
 	.endif
-	.if (. - gContestTextPointerTable_Entry63) < 0x6
-	.space 0x6 - (. - gContestTextPointerTable_Entry63)
+	.if (. - gText_Contest_Beauty) < 0x6
+	.space 0x6 - (. - gText_Contest_Beauty)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+3 aliases)
-	.globl gContestTextPointerTable_Entry64
-gContestTextPointerTable_Entry64: @ 0x0824C0F7
+	.globl gText_Contest_Cuteness
+gText_Contest_Cuteness: @ 0x0824C0F7
 	.string "かわいさ{EOS}"
-	.if (. - gContestTextPointerTable_Entry64) > 0x5
-	.error "gContestTextPointerTable_Entry64 may not grow beyond its original slot"
+	.if (. - gText_Contest_Cuteness) > 0x5
+	.error "gText_Contest_Cuteness may not grow beyond its original slot"
 	.endif
-	.if (. - gContestTextPointerTable_Entry64) < 0x5
-	.space 0x5 - (. - gContestTextPointerTable_Entry64)
+	.if (. - gText_Contest_Cuteness) < 0x5
+	.space 0x5 - (. - gText_Contest_Cuteness)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+3 aliases)
-	.globl gContestTextPointerTable_Entry65
-gContestTextPointerTable_Entry65: @ 0x0824C0FC
+	.globl gText_Contest_Smartness
+gText_Contest_Smartness: @ 0x0824C0FC
 	.string "かしこさ{EOS}"
-	.if (. - gContestTextPointerTable_Entry65) > 0x5
-	.error "gContestTextPointerTable_Entry65 may not grow beyond its original slot"
+	.if (. - gText_Contest_Smartness) > 0x5
+	.error "gText_Contest_Smartness may not grow beyond its original slot"
 	.endif
-	.if (. - gContestTextPointerTable_Entry65) < 0x5
-	.space 0x5 - (. - gContestTextPointerTable_Entry65)
+	.if (. - gText_Contest_Smartness) < 0x5
+	.space 0x5 - (. - gText_Contest_Smartness)
 	.endif
 	@ asm/contest.s:11866 PrintAppealMoveResultText (+3 aliases)
-	.globl gContestTextPointerTable_Entry66
-gContestTextPointerTable_Entry66: @ 0x0824C101
+	.globl gText_Contest_Toughness
+gText_Contest_Toughness: @ 0x0824C101
 	.string "たくましさ{EOS}"
-	.if (. - gContestTextPointerTable_Entry66) > 0x6
-	.error "gContestTextPointerTable_Entry66 may not grow beyond its original slot"
+	.if (. - gText_Contest_Toughness) > 0x6
+	.error "gText_Contest_Toughness may not grow beyond its original slot"
 	.endif
-	.if (. - gContestTextPointerTable_Entry66) < 0x6
-	.space 0x6 - (. - gContestTextPointerTable_Entry66)
+	.if (. - gText_Contest_Toughness) < 0x6
+	.space 0x6 - (. - gText_Contest_Toughness)
 	.endif
 	@ Decoded text from ROM range: offset=0x24C107, size=0x6
 	.string "テンション{EOS}"
