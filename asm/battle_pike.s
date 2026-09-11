@@ -1469,7 +1469,7 @@ _081A78C8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A78D0: .4byte 0x085DDEA4
+_081A78D0: .4byte sRoomTypeHints
 _081A78D4: .4byte 0x03005AF0
 	thumb_func_end GetNextRoomType
 
@@ -2439,7 +2439,7 @@ GetRoomTypeHint: @ 0x081A7FFC
 	bx lr
 	.align 2, 0
 _081A8018: .4byte 0x02037290
-_081A801C: .4byte 0x085DDEA4
+_081A801C: .4byte sRoomTypeHints
 _081A8020: .4byte 0x03005AF0
 	thumb_func_end GetRoomTypeHint
 

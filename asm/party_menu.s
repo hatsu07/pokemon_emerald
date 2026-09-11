@@ -10611,7 +10611,7 @@ _081B5166:
 	b _081B52F6
 	.align 2, 0
 _081B517C: .4byte 0x0203CB90
-_081B5180: .4byte 0x085E1654
+_081B5180: .4byte sFieldMoveCursorCallbacks
 _081B5184:
 	ldrb r0, [r7, #4]
 	b _081B52F2
@@ -10662,7 +10662,7 @@ _081B51DA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081B51EC: .4byte 0x085E1654
+_081B51EC: .4byte sFieldMoveCursorCallbacks
 _081B51F0: .4byte .LCursorCb_FieldMove_JumpTable
 .LCursorCb_FieldMove_JumpTable: @ jump table
 	.4byte .LCursorCb_FieldMove_Case0 @ case 0

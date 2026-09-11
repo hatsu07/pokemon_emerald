@@ -289,6 +289,8 @@ gPartyMenuData_085E1636: @ 0x085E1636
 	.2byte 0x000F, 0x0094, 0x00F9, 0x0046, 0x0039, 0x0013, 0x0123, 0x007F
 	.2byte 0x0064, 0x005B, 0x0122, 0x00D0, 0x0087, 0x00E6, 0x000E
 	@ Resolved pointer table; original ROM range 0x5E1654..0x5E16C3.
+	.global sFieldMoveCursorCallbacks
+sFieldMoveCursorCallbacks:
 	.4byte SetUpFieldMove_Cut
 	.4byte TYPE_GHOST
 	.4byte SetUpFieldMove_Flash

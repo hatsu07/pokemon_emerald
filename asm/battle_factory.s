@@ -2165,13 +2165,13 @@ GetMonSetId: @ 0x081A6C88
 	adds r1, #1
 	b _081A6CD0
 	.align 2, 0
-_081A6CB4: .4byte 0x085DD9CC
+_081A6CB4: .4byte sInitialRentalMonRanges
 _081A6CB8:
 	ldr r2, _081A6CC0
 	adds r1, r1, r3
 	b _081A6CD0
 	.align 2, 0
-_081A6CC0: .4byte 0x085DD9CC
+_081A6CC0: .4byte sInitialRentalMonRanges
 _081A6CC4:
 	adds r1, r3, #0
 	cmp r1, #7
@@ -2205,7 +2205,7 @@ _081A6CD0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A6D04: .4byte 0x085DD9CC
+_081A6D04: .4byte sInitialRentalMonRanges
 	thumb_func_end GetMonSetId
 
 	thumb_func_start GetNumPastRentalsRank
