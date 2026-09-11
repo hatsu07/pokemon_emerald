@@ -184,8 +184,12 @@ gRouletteData_08595F9C: @ 0x08595F9C
 	.byte 0x7F, 0x7F, 0x0B, 0x01, 0x05, 0x1E, 0xFF, 0x4E
 	.string "{STR_VAR_1}まい{EOS}"
 	.space 0x3, 0x00
+    .globl sYesNoTable_AcceptMinBet
+sYesNoTable_AcceptMinBet: @ 0x08595FBC
 	.4byte Task_AcceptMinBet
 	.4byte Task_DeclineMinBet
+    .globl sYesNoTable_KeepPlaying
+sYesNoTable_KeepPlaying: @ 0x08595FC4
 	.4byte Task_ContinuePlaying
 	.4byte Task_StopPlaying
 	@ pret/pokeemerald-jp direct xref for 0x08595FCC: roulette.s: InitRouletteTableData

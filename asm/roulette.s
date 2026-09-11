@@ -823,7 +823,7 @@ Task_AskKeepPlaying: @ 0x081409DC
 	.align 2, 0
 _08140A24: .4byte 0x0203A858
 _08140A28: .4byte Roulette_Text_KeepPlaying
-_08140A2C: .4byte 0x08595FC4
+_08140A2C: .4byte sYesNoTable_KeepPlaying
 	thumb_func_end Task_AskKeepPlaying
 
 	thumb_func_start Task_ContinuePlaying
@@ -4775,7 +4775,7 @@ Task_ShowMinBetYesNo: @ 0x0814298C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081429A8: .4byte 0x08595FBC
+_081429A8: .4byte sYesNoTable_AcceptMinBet
 	thumb_func_end Task_ShowMinBetYesNo
 
 	thumb_func_start Task_FadeToRouletteGame
