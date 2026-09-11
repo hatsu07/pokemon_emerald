@@ -72,6 +72,8 @@ gText_FrontierFloorsCleared: @ 0x085DD530
 	.space 0x9 - (. - gText_FrontierFloorsCleared)
 	.endif
 	.space 0x3, 0x00
+    .globl sHallFacilityToRecordsText
+sHallFacilityToRecordsText: @ 0x085DD53C
 	.4byte gText_FrontierWinStreak
 	.4byte gText_FrontierWinStreak
 	.4byte gText_FrontierWinStreak

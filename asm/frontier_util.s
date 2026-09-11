@@ -5526,7 +5526,7 @@ _081A42E0: .4byte gFrontierUtilData_085DD564
 _081A42E4: .4byte 0x0000270F
 _081A42E8: .4byte 0x02021C54
 _081A42EC: .4byte 0x02021C7C
-_081A42F0: .4byte 0x085DD53C
+_081A42F0: .4byte sHallFacilityToRecordsText
 	thumb_func_end Print1PRecord
 
 	thumb_func_start FactoryPrintPrevOrCurrentStreak
@@ -5651,7 +5651,7 @@ _081A43E4: .4byte gFrontierUtilData_085DD564
 _081A43E8: .4byte 0x0000270F
 _081A43EC: .4byte 0x02021C54
 _081A43F0: .4byte 0x02021C7C
-_081A43F4: .4byte 0x085DD53C
+_081A43F4: .4byte sHallFacilityToRecordsText
 	thumb_func_end FactoryPrintPrevOrCurrentStreak
 
 	thumb_func_start Fill1PRecords
