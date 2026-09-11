@@ -2618,6 +2618,30 @@ BattleScript_EFFECT_DRAGON_DANCE: @ 0x08288CB9
 
 .globl BattleScript_EFFECT_CAMOUFLAGE
 BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
+	.global BattleScript_BurnTurnDmg
+	.set BattleScript_BurnTurnDmg, BattleScript_EFFECT_CAMOUFLAGE + 0xACA
+	.global BattleScript_PoisonTurnDmg
+	.set BattleScript_PoisonTurnDmg, BattleScript_EFFECT_CAMOUFLAGE + 0xAA8
+	.global BattleScript_WishComesTrue
+	.set BattleScript_WishComesTrue, BattleScript_EFFECT_CAMOUFLAGE + 0x922
+	.global BattleScript_SideStatusWoreOff
+	.set BattleScript_SideStatusWoreOff, BattleScript_EFFECT_CAMOUFLAGE + 0x565
+	.global BattleScript_SunlightFaded
+	.set BattleScript_SunlightFaded, BattleScript_EFFECT_CAMOUFLAGE + 0x54B
+	.global BattleScript_SunlightContinues
+	.set BattleScript_SunlightContinues, BattleScript_EFFECT_CAMOUFLAGE + 0x53D
+	.global BattleScript_SandStormHailEnds
+	.set BattleScript_SandStormHailEnds, BattleScript_EFFECT_CAMOUFLAGE + 0x534
+	.global BattleScript_DamagingWeatherContinues
+	.set BattleScript_DamagingWeatherContinues, BattleScript_EFFECT_CAMOUFLAGE + 0x4B2
+	.global BattleScript_RainContinuesOrEnds
+	.set BattleScript_RainContinuesOrEnds, BattleScript_EFFECT_CAMOUFLAGE + 0x497
+	.global BattleScript_Pausex20
+	.set BattleScript_Pausex20, BattleScript_EFFECT_CAMOUFLAGE + 0x424
+	.global BattleScript_PrintFailedToRunString
+	.set BattleScript_PrintFailedToRunString, BattleScript_EFFECT_CAMOUFLAGE + 0x36D
+	.global BattleScript_LinkBattleWonOrLost
+	.set BattleScript_LinkBattleWonOrLost, BattleScript_EFFECT_CAMOUFLAGE + 0x2A0
 	.global BattleScript_BerryStatRaiseEnd2
 	.set BattleScript_BerryStatRaiseEnd2, BattleScript_EFFECT_CAMOUFLAGE + 0x10B9
 	.global BattleScript_BerryConfuseHealEnd2

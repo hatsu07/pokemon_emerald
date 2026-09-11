@@ -3591,7 +3591,7 @@ _080478B4: .4byte 0x02023D0C
 _080478B8: .4byte 0x02023F24
 _080478BC: .4byte 0x02023E8E
 _080478C0: .4byte 0x02023EB8
-_080478C4: .4byte 0x08289141
+_080478C4: .4byte BattleScript_Pausex20
 _080478C8: .4byte 0x02024118
 _080478CC:
 	ldr r2, _08047938
@@ -3740,7 +3740,7 @@ _080479F6:
 	bx r0
 	.align 2, 0
 _08047A00: .4byte 0x02023EB8
-_08047A04: .4byte 0x08289141
+_08047A04: .4byte BattleScript_Pausex20
 	thumb_func_end atk09_attackanimation
 
 	thumb_func_start atk3A_waitstate
@@ -11086,7 +11086,7 @@ _0804B478:
 	b _0804B4D8
 	.align 2, 0
 _0804B490: .4byte 0x02023F24
-_0804B494: .4byte 0x08289141
+_0804B494: .4byte BattleScript_Pausex20
 _0804B498:
 	adds r0, r4, #0
 	subs r0, #0xa

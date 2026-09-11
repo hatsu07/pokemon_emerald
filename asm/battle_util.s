@@ -2073,7 +2073,7 @@ _08040034: .4byte 0x02022C0C
 _08040038: .4byte 0x02023F38
 _0804003C: .4byte 0x02023F32
 _08040040: .4byte 0x0000FFFE
-_08040044: .4byte 0x08289282
+_08040044: .4byte BattleScript_SideStatusWoreOff
 .LDoFieldEndTurnEffects_Case2:
 	mov r1, ip
 	ldr r0, [r1]
@@ -2168,7 +2168,7 @@ _080400F8: .4byte 0x02023F38
 _080400FC: .4byte 0x02023D08
 _08040100: .4byte 0x02023F32
 _08040104: .4byte 0x0000FFFD
-_08040108: .4byte 0x08289282
+_08040108: .4byte BattleScript_SideStatusWoreOff
 _0804010C: .4byte 0x02023FD6
 _08040110: .4byte 0x02024140
 .LDoFieldEndTurnEffects_Case3:
@@ -2274,7 +2274,7 @@ _080401D4: .4byte 0x02022C0C
 _080401D8: .4byte 0x02023F38
 _080401DC: .4byte 0x02023F32
 _080401E0: .4byte 0x0000FEFF
-_080401E4: .4byte 0x08289282
+_080401E4: .4byte BattleScript_SideStatusWoreOff
 _080401E8: .4byte 0x02023FD6
 _080401EC: .4byte 0x02024140
 .LDoFieldEndTurnEffects_Case4:
@@ -2453,7 +2453,7 @@ _08040344: .4byte 0x02023D22
 _08040348: .4byte 0x02024074
 _0804034C: .4byte 0x02023D28
 _08040350: .4byte 0x02023EB0
-_08040354: .4byte 0x0828963F
+_08040354: .4byte BattleScript_WishComesTrue
 _08040358: .4byte 0x02024140
 .LDoFieldEndTurnEffects_Case6:
 	ldr r3, _08040394
@@ -2521,7 +2521,7 @@ _080403D4:
 	b _080404FA
 	.align 2, 0
 _080403D8: .4byte 0x02023FD6
-_080403DC: .4byte 0x082891B4
+_080403DC: .4byte BattleScript_RainContinuesOrEnds
 .LDoFieldEndTurnEffects_Case7:
 	ldr r3, _08040414
 	ldrh r2, [r3]
@@ -2554,7 +2554,7 @@ _08040414: .4byte 0x02024070
 _08040418: .4byte 0x02024074
 _0804041C: .4byte 0x0000FFF7
 _08040420: .4byte 0x02023EB8
-_08040424: .4byte 0x08289251
+_08040424: .4byte BattleScript_SandStormHailEnds
 _08040428:
 	ldr r1, _08040440
 	ldr r0, _08040444
@@ -2570,7 +2570,7 @@ _0804042C:
 	b _080404F8
 	.align 2, 0
 _08040440: .4byte 0x02023EB8
-_08040444: .4byte 0x082891CF
+_08040444: .4byte BattleScript_DamagingWeatherContinues
 _08040448: .4byte 0x02024118
 _0804044C: .4byte 0x02023FD6
 .LDoFieldEndTurnEffects_Case8:
@@ -2603,7 +2603,7 @@ _08040480: .4byte 0x02024070
 _08040484: .4byte 0x02024074
 _08040488: .4byte 0x0000FFDF
 _0804048C: .4byte 0x02023EB8
-_08040490: .4byte 0x08289268
+_08040490: .4byte BattleScript_SunlightFaded
 _08040494:
 	ldr r1, _080404A0
 	ldr r0, _080404A4
@@ -2613,7 +2613,7 @@ _08040498:
 	b _080404F8
 	.align 2, 0
 _080404A0: .4byte 0x02023EB8
-_080404A4: .4byte 0x0828925A
+_080404A4: .4byte BattleScript_SunlightContinues
 .LDoFieldEndTurnEffects_Case9:
 	ldr r3, _080404D0
 	ldrh r2, [r3]
@@ -2640,7 +2640,7 @@ _080404D0: .4byte 0x02024070
 _080404D4: .4byte 0x02024074
 _080404D8: .4byte 0x0000FF7F
 _080404DC: .4byte 0x02023EB8
-_080404E0: .4byte 0x08289251
+_080404E0: .4byte BattleScript_SandStormHailEnds
 _080404E4:
 	ldr r1, _08040518
 	ldr r0, _0804051C
@@ -2672,7 +2672,7 @@ _08040508:
 	b _08040536
 	.align 2, 0
 _08040518: .4byte 0x02023EB8
-_0804051C: .4byte 0x082891CF
+_0804051C: .4byte BattleScript_DamagingWeatherContinues
 _08040520: .4byte 0x02024118
 _08040524: .4byte 0x02023FD6
 _08040528: .4byte 0x02024140
@@ -2984,7 +2984,7 @@ _080407BA:
 	.align 2, 0
 _080407C0: .4byte 0x02023D28
 _080407C4: .4byte 0x02023E94
-_080407C8: .4byte 0x082897C5
+_080407C8: .4byte BattleScript_PoisonTurnDmg
 .LDoBattlerEndTurnEffects_Case5:
 	ldr r4, _08040840
 	ldrb r0, [r6]
@@ -3050,7 +3050,7 @@ _08040824:
 	.align 2, 0
 _08040840: .4byte 0x02023D28
 _08040844: .4byte 0x02023E94
-_08040848: .4byte 0x082897C5
+_08040848: .4byte BattleScript_PoisonTurnDmg
 .LDoBattlerEndTurnEffects_Case6:
 	ldr r2, _08040888
 	ldrb r1, [r6]
@@ -3087,7 +3087,7 @@ _08040882:
 	.align 2, 0
 _08040888: .4byte 0x02023D28
 _0804088C: .4byte 0x02023E94
-_08040890: .4byte 0x082897E7
+_08040890: .4byte BattleScript_BurnTurnDmg
 .LDoBattlerEndTurnEffects_Case7:
 	ldr r4, _080408E0
 	ldrb r1, [r6]
