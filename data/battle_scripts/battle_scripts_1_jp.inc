@@ -3093,9 +3093,13 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
 	bs_end2
+	.global BattleScript_BideStoringEnergy
+BattleScript_BideStoringEnergy: @ 0x082892F9
 	bs_printstring 0x0078
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_BideAttack
+BattleScript_BideAttack: @ 0x08289304
 	bs_attackcanceler
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_clearstatusfromeffect 0x01
@@ -3118,6 +3122,8 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_BideNoEnergyToAttack
+BattleScript_BideNoEnergyToAttack: @ 0x0828934C
 	bs_attackcanceler
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_clearstatusfromeffect 0x01
@@ -3146,6 +3152,8 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_printstring 0x0083
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_MoveUsedIsDisabled
+BattleScript_MoveUsedIsDisabled: @ 0x0828939C
 	bs_printstring 0x0085
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -3320,6 +3328,8 @@ BattleScript_SelectingTormentedMoveInPalace: @ 0x08289620
 BattleScript_SelectingNotAllowedMoveTaunt: @ 0x08289628
 	bs_printselectionstring 0x00AD
 	bs_endselectionscript
+	.global BattleScript_MoveUsedIsTaunted
+BattleScript_MoveUsedIsTaunted: @ 0x0828962C
 	bs_printstring 0x00AD
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -3373,6 +3383,8 @@ BattleScript_SelectingNotAllowedMoveTauntInPalace: @ 0x08289637
 	bs_printstring 0x00B7
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_MoveUsedIsImprisoned
+BattleScript_MoveUsedIsImprisoned: @ 0x082896FE
 	bs_printstring 0x00BA
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -3463,11 +3475,15 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x00
 	bs_return
+	.global BattleScript_MoveUsedIsParalyzed
+BattleScript_MoveUsedIsParalyzed: @ 0x08289813
 	bs_printstring 0x0039
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
 	bs_various 0x01, 0x00
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_MoveUsedFlinched
+BattleScript_MoveUsedFlinched: @ 0x08289823
 	bs_printstring 0x004A
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -3478,6 +3494,8 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_printstring 0x007A
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_MoveUsedIsConfused
+BattleScript_MoveUsedIsConfused: @ 0x08289845
 	bs_printstring 0x0041
 	bs_waitmessage 0x0040
 	bs_status2animation 0x01, 0x00000007
@@ -3497,6 +3515,8 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_goto BattleScript_MoveEnd
 	bs_return
+	.global BattleScript_MoveUsedIsConfusedNoMore
+BattleScript_MoveUsedIsConfusedNoMore: @ 0x08289888
 	bs_printstring 0x0042
 	bs_waitmessage 0x0040
 	bs_return
@@ -3510,10 +3530,14 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_printstring 0x005F
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_MoveUsedIsInLove
+BattleScript_MoveUsedIsInLove: @ 0x082898AF
 	bs_printstring 0x0046
 	bs_waitmessage 0x0040
 	bs_status2animation 0x01, 0x000F0000
 	bs_return
+	.global BattleScript_MoveUsedIsInLoveCantAttack
+BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x0047
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
