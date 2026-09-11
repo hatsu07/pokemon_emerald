@@ -3729,6 +3729,8 @@ BattleScript_DroughtActivates: @ 0x08289AB2
 	bs_printstring 0x00C3
 	bs_pause 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_DampStopsExplosion
+BattleScript_DampStopsExplosion: @ 0x08289AE8
 	bs_pause 0x0020
 	bs_printstring 0x00C4
 	bs_pause 0x0040

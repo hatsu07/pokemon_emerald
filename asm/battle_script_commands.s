@@ -19890,7 +19890,7 @@ _0804FBD8:
 	.align 2, 0
 _0804FBE4: .4byte 0x02023EAE
 _0804FBE8: .4byte 0x02023EB8
-_0804FBEC: .4byte 0x08289AE8
+_0804FBEC: .4byte BattleScript_DampStopsExplosion
 	thumb_func_end atk78_faintifabilitynotdamp
 
 	thumb_func_start atk79_setatkhptozero
