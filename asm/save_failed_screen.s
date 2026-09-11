@@ -323,7 +323,7 @@ _081790EC: .4byte gSaveFailedWindowTemplates
 _081790F0: .4byte gSaveFailedMainWindowTemplate
 _081790F4: .4byte 0x0203B9DA
 _081790F8: .4byte gSaveFailedClockWindowTemplate
-_081790FC: .4byte 0x0858F810
+_081790FC: .4byte gBirchBagGrass_Pal
 _08179100: .4byte gSaveFailedClockPalette
 _08179104: .4byte gSaveFailedScreenData_084E8360
 _08179108: .4byte gStandardMenuPalette

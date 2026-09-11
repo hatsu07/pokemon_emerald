@@ -2057,7 +2057,7 @@ _08070428:
 	bx r0
 	.align 2, 0
 _08070444: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
-_08070448: .4byte 0x082F0D65
+_08070448: .4byte gSpeciesInfoEggCyclesFieldBase
 	thumb_func_end CreateEgg
 
 	thumb_func_start SetInitialEggData
@@ -2120,7 +2120,7 @@ SetInitialEggData: @ 0x0807044C
 	bx r0
 	.align 2, 0
 _080704C8: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
-_080704CC: .4byte 0x082F0D65
+_080704CC: .4byte gSpeciesInfoEggCyclesFieldBase
 	thumb_func_end SetInitialEggData
 
 	thumb_func_start GiveEggFromDaycare

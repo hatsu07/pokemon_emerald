@@ -2,6 +2,8 @@
 
 	.globl gSpindaSpotGraphics
 gSpindaSpotGraphics: @ 0x082EEC78
+	.global gSpindaSpotGraphicsImageField
+	.set gSpindaSpotGraphicsImageField, gSpindaSpotGraphics + 0x2
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 16, 7 @ spot 0: x, y
 	.incbin "build/graphics/pokemon/spinda/spots/spot_0.1bpp"

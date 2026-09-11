@@ -5,6 +5,10 @@
 @ Species, HP, Atk, Def, Speed, SpAtk, SpDef, Type1, Type2, CatchRate, BaseExp, EV HP, EV Atk, EV Def, EV Speed, EV SpAtk, EV SpDef, Item1, Item2, Gender, EggCycles, Friendship, GrowthRate, EggGroup1, EggGroup2, Ability1, Ability2, SafariFleeRate, BodyColorAndFlip
 .globl gSpeciesInfo
 gSpeciesInfo: @ 0x082F0D54
+	.global gSpeciesInfoEggCyclesFieldBase
+	.set gSpeciesInfoEggCyclesFieldBase, gSpeciesInfo + 0x11
+	.global gSpeciesInfoItemRareFieldBase
+	.set gSpeciesInfoItemRareFieldBase, gSpeciesInfo + 0xE
 	base_stats NONE, 0, 0, 0, 0, 0, 0, TYPE_NORMAL, TYPE_NORMAL, 0, 0, 0, 0, 0, 0, 0, 0, ITEM_NONE, ITEM_NONE, GENDER_MALE_ONLY, 0, 0, GROWTH_MEDIUM_FAST, EGG_GROUP_NONE, EGG_GROUP_NONE, ABILITY_NONE, ABILITY_NONE, 0, BODY_COLOR_RED
 	base_stats BULBASAUR, 45, 49, 49, 45, 65, 65, TYPE_GRASS, TYPE_POISON, 45, 64, 0, 0, 0, 0, 1, 0, ITEM_NONE, ITEM_NONE, GENDER_FEMALE_12_5, 20, 70, GROWTH_MEDIUM_SLOW, EGG_GROUP_MONSTER, EGG_GROUP_GRASS, ABILITY_OVERGROW, ABILITY_NONE, 0, BODY_COLOR_GREEN
 	base_stats IVYSAUR, 60, 62, 63, 60, 80, 80, TYPE_GRASS, TYPE_POISON, 45, 141, 0, 0, 0, 0, 1, 1, ITEM_NONE, ITEM_NONE, GENDER_FEMALE_12_5, 20, 70, GROWTH_MEDIUM_SLOW, EGG_GROUP_MONSTER, EGG_GROUP_GRASS, ABILITY_OVERGROW, ABILITY_NONE, 0, BODY_COLOR_GREEN

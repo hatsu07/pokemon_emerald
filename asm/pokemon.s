@@ -11585,7 +11585,7 @@ _0806D098:
 	.align 2, 0
 _0806D0D8: .4byte 0x02024178
 _0806D0DC: .4byte gSpindaSpotGraphics
-_0806D0E0: .4byte 0x082EEC7A
+_0806D0E0: .4byte gSpindaSpotGraphicsImageField
 _0806D0E4:
 	ldrb r1, [r2]
 	movs r0, #0xf
@@ -11735,7 +11735,7 @@ _0806D1B0:
 	b _0806D20A
 	.align 2, 0
 _0806D1F0: .4byte gSpindaSpotGraphics
-_0806D1F4: .4byte 0x082EEC7A
+_0806D1F4: .4byte gSpindaSpotGraphicsImageField
 _0806D1F8:
 	ldrb r1, [r2]
 	movs r0, #0xf
@@ -14358,7 +14358,7 @@ _0806E5A4:
 	b _0806E5F8
 	.align 2, 0
 _0806E5B0: .4byte 0x020243E8
-_0806E5B4: .4byte 0x082F0D62
+_0806E5B4: .4byte gSpeciesInfoItemRareFieldBase
 _0806E5B8:
 	ldr r0, _0806E5E0
 	mov ip, r0
@@ -14417,7 +14417,7 @@ _0806E61C:
 	bx r0
 	.align 2, 0
 _0806E628: .4byte 0x020243E8
-_0806E62C: .4byte 0x082F0D62
+_0806E62C: .4byte gSpeciesInfoItemRareFieldBase
 	thumb_func_end SetWildMonHeldItem
 
 	thumb_func_start IsMonShiny

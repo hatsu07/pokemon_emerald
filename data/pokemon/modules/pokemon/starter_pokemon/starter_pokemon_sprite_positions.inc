@@ -177,6 +177,8 @@ sDefaultTraderNames:
 	.globl gBirchBagTilemap
 	@ confirmed GBA LZ77 stream: compressed=0x189, decompressed=0x500
 gBirchBagTilemap: @ 0x0858F890
+	.global gBirchBagGrass_Pal
+	.set gBirchBagGrass_Pal, gBirchBagTilemap - 0x80
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILEMAP_ASSET
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
 	.incbin "build/graphics/starter_choose/birch_bag_rom_exact.tilemap.lz"

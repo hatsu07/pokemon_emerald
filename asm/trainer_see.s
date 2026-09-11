@@ -1391,7 +1391,7 @@ _080B3DA0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3DA8: .4byte 0x0852B460
+_080B3DA8: .4byte gTrainerSeeExclamationQuestionMarkSpriteTemplate
 _080B3DAC: .4byte 0x020205AC
 	thumb_func_end FldEff_ExclamationMarkIcon
 
@@ -1420,7 +1420,7 @@ _080B3DD8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3DE0: .4byte 0x0852B460
+_080B3DE0: .4byte gTrainerSeeExclamationQuestionMarkSpriteTemplate
 _080B3DE4: .4byte 0x020205AC
 	thumb_func_end FldEff_QuestionMarkIcon
 

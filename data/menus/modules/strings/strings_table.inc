@@ -21,6 +21,8 @@ sTrainerSeeFuncList: @ 0x0852B3E8
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
 .globl sTrainerSeeFuncList2
 sTrainerSeeFuncList2:
+	.global gTrainerSeeExclamationQuestionMarkSpriteTemplate
+	.set gTrainerSeeExclamationQuestionMarkSpriteTemplate, sTrainerSeeFuncList2 + 0x48
 	@ ANALYSIS: SOURCE_RANGE offset=0x52B418, size=0x48
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
