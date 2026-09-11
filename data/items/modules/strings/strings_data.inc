@@ -376,6 +376,8 @@ gText_BerryCrushRankingValuePair: @ 0x085CCA18
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
 	.globl gText_TimesPerSec
 gText_TimesPerSec: @ 0x085CCA1E
+	.global gText_TimesPerSecBody
+	.set gText_TimesPerSecBody, gText_TimesPerSec + 2
 	.string "  かい/びょう{EOS}"
 	.if (. - gText_TimesPerSec) != 0x9
 	.error "gText_TimesPerSec must retain its original byte length"
