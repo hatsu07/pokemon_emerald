@@ -277,7 +277,7 @@ _0813CC2A:
 	b _0813CC78
 	.align 2, 0
 _0813CC50: .4byte sFeebasData
-_0813CC54: .4byte 0x0852D9F4
+_0813CC54: .4byte gWildMonHeaders
 _0813CC58:
 	cmp r0, #0x1a
 	beq _0813CC68
@@ -309,7 +309,7 @@ _0813CC78:
 	bne _0813CC2A
 	b _0813CCD4
 	.align 2, 0
-_0813CC90: .4byte 0x0852D9F4
+_0813CC90: .4byte gWildMonHeaders
 _0813CC94:
 	ldr r2, [r5]
 	movs r3, #0x89

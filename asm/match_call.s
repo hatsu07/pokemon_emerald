@@ -1908,7 +1908,7 @@ _08196822:
 	bl StringCopy
 	b _0819685E
 	.align 2, 0
-_0819684C: .4byte 0x0852D9F4
+_0819684C: .4byte gWildMonHeaders
 _08196850: .4byte gRematchTable
 _08196854: .4byte gSpeciesNames
 _08196858:

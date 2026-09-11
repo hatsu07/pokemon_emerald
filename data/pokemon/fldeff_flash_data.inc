@@ -94,6 +94,8 @@ gFldeffFlashData_0859229C: @ 0x0859229C
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF
 	.2byte 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF
+	.global sCaveTransitionPalette_Black
+sCaveTransitionPalette_Black:
 	.space 0x20, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085922DC: fldeff_flash.s: Task_EnterCaveTransition3
 	.globl gFldeffFlashData_085922DC

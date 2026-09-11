@@ -680,7 +680,7 @@ _081376CC: .4byte sCaveTransitionTilemap
 _081376D0: .4byte 0x0600F800
 _081376D4: .4byte 0x00001F0C
 _081376D8: .4byte gFldeffFlashData_0859229C
-_081376DC: .4byte 0x085922BC
+_081376DC: .4byte sCaveTransitionPalette_Black
 _081376E0: .4byte 0x03005B60
 _081376E4: .4byte Task_EnterCaveTransition3 + 1
 	thumb_func_end Task_EnterCaveTransition2
@@ -775,6 +775,6 @@ _08137796:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813779C: .4byte 0x085922BC
+_0813779C: .4byte sCaveTransitionPalette_Black
 _081377A0: .4byte 0x03002360
 	thumb_func_end Task_EnterCaveTransition4

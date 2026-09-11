@@ -647,7 +647,7 @@ _080B449C:
 	adds r0, r4, #0
 	b _080B44C6
 	.align 2, 0
-_080B44A0: .4byte 0x0852D9F4
+_080B44A0: .4byte gWildMonHeaders
 _080B44A4: .4byte 0x00006A18
 _080B44A8: .4byte 0x03005AEC
 _080B44AC: .4byte 0x0000403E
@@ -1547,7 +1547,7 @@ _080B4B70:
 	beq _080B4C4E
 	b _080B4C56
 	.align 2, 0
-_080B4B90: .4byte 0x0852D9F4
+_080B4B90: .4byte gWildMonHeaders
 _080B4B94:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsWaterWildEncounter
@@ -1621,7 +1621,7 @@ _080B4C12:
 	movs r0, #1
 	b _080B4C58
 	.align 2, 0
-_080B4C30: .4byte 0x0852D9F4
+_080B4C30: .4byte gWildMonHeaders
 _080B4C34: .4byte 0x03005AEC
 _080B4C38: .4byte 0x000031DC
 _080B4C3C:
@@ -1688,7 +1688,7 @@ _080B4CAC:
 	b _080B4CC6
 	.align 2, 0
 _080B4CB4: .4byte 0x0000FFFF
-_080B4CB8: .4byte 0x0852D9F4
+_080B4CB8: .4byte gWildMonHeaders
 _080B4CBC: .4byte 0x02037290
 _080B4CC0:
 	ldr r1, _080B4CCC
@@ -1820,7 +1820,7 @@ _080B4D84:
 	bl SetUpMassOutbreakEncounter
 	b _080B4E42
 	.align 2, 0
-_080B4DD4: .4byte 0x0852D9F4
+_080B4DD4: .4byte gWildMonHeaders
 _080B4DD8:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1865,7 +1865,7 @@ _080B4E2C:
 	movs r0, #1
 	b _080B4E4C
 	.align 2, 0
-_080B4E34: .4byte 0x0852D9F4
+_080B4E34: .4byte gWildMonHeaders
 _080B4E38:
 	adds r0, r4, #0
 	movs r1, #1
@@ -1906,7 +1906,7 @@ DoesCurrentMapHaveFishingMons: @ 0x080B4E54
 	b _080B4E86
 	.align 2, 0
 _080B4E7C: .4byte 0x0000FFFF
-_080B4E80: .4byte 0x0852D9F4
+_080B4E80: .4byte gWildMonHeaders
 _080B4E84:
 	movs r0, #0
 _080B4E86:
@@ -1962,7 +1962,7 @@ _080B4EDC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B4EF4: .4byte 0x0852D9F4
+_080B4EF4: .4byte gWildMonHeaders
 	thumb_func_end FishingWildEncounter
 
 	thumb_func_start GetLocalWildMon
@@ -1996,7 +1996,7 @@ _080B4F2A:
 	b _080B4F7E
 	.align 2, 0
 _080B4F30: .4byte 0x0000FFFF
-_080B4F34: .4byte 0x0852D9F4
+_080B4F34: .4byte gWildMonHeaders
 _080B4F38:
 	cmp r4, #0
 	bne _080B4F4C
@@ -2065,7 +2065,7 @@ GetLocalWaterMon: @ 0x080B4F84
 	b _080B4FC2
 	.align 2, 0
 _080B4FB8: .4byte 0x0000FFFF
-_080B4FBC: .4byte 0x0852D9F4
+_080B4FBC: .4byte gWildMonHeaders
 _080B4FC0:
 	movs r0, #0
 _080B4FC2:
