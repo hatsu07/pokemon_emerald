@@ -3149,11 +3149,15 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_printstring 0x0085
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_SelectingDisabledMove
+BattleScript_SelectingDisabledMove: @ 0x082893A7
 	bs_printselectionstring 0x0085
 	bs_endselectionscript
 	bs_printstring 0x0086
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_SelectingDisabledMoveInPalace
+BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_printstring 0x0085
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x02, 0x10
@@ -3292,6 +3296,8 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_end2
 	bs_printselectionstring 0x00A8
 	bs_endselectionscript
+	.global BattleScript_SelectingMoveWithNoPP
+BattleScript_SelectingMoveWithNoPP: @ 0x082895FE
 	bs_printselectionstring 0x00FF
 	bs_endselectionscript
 	bs_attackstring
@@ -3299,18 +3305,26 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_printstring 0x0100
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_SelectingTormentedMove
+BattleScript_SelectingTormentedMove: @ 0x08289611
 	bs_printselectionstring 0x00AA
 	bs_endselectionscript
 	bs_printstring 0x00AA
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_SelectingTormentedMoveInPalace
+BattleScript_SelectingTormentedMoveInPalace: @ 0x08289620
 	bs_printstring 0x00AA
 	bs_goto 0x082893B5
+	.global BattleScript_SelectingNotAllowedMoveTaunt
+BattleScript_SelectingNotAllowedMoveTaunt: @ 0x08289628
 	bs_printselectionstring 0x00AD
 	bs_endselectionscript
 	bs_printstring 0x00AD
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_SelectingNotAllowedMoveTauntInPalace
+BattleScript_SelectingNotAllowedMoveTauntInPalace: @ 0x08289637
 	bs_printstring 0x00AD
 	bs_goto 0x082893B5
 	bs_trywish 0x01, 0x08289666
@@ -3362,8 +3376,12 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_printstring 0x00BA
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_SelectingImprisonedMove
+BattleScript_SelectingImprisonedMove: @ 0x08289709
 	bs_printselectionstring 0x00BA
 	bs_endselectionscript
+	.global BattleScript_SelectingImprisonedMoveInPalace
+BattleScript_SelectingImprisonedMoveInPalace: @ 0x0828970D
 	bs_printstring 0x00BA
 	bs_goto 0x082893B5
 	bs_printstring 0x00BC
@@ -3867,6 +3885,8 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_return
+	.global BattleScript_SelectingNotAllowedMoveChoiceItem
+BattleScript_SelectingNotAllowedMoveChoiceItem: @ 0x08289D9A
 	bs_printselectionstring 0x012E
 	bs_endselectionscript
 	bs_playanimation 0x00, 0x09, 0x00000000

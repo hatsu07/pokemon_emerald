@@ -1068,7 +1068,7 @@ _0803F820: .4byte 0x02024118
 _0803F824: .4byte 0x02023E8E
 _0803F828: .4byte 0x02022C90
 _0803F82C: .4byte 0x02023ED4
-_0803F830: .4byte 0x082893B2
+_0803F830: .4byte BattleScript_SelectingDisabledMoveInPalace
 _0803F834: .4byte 0x02023FE0
 _0803F838:
 	ldr r0, _0803F89C
@@ -1122,12 +1122,12 @@ _0803F846:
 	b _0803F8CE
 	.align 2, 0
 _0803F89C: .4byte 0x02023EC4
-_0803F8A0: .4byte 0x082893A7
+_0803F8A0: .4byte BattleScript_SelectingDisabledMove
 _0803F8A4: .4byte 0x02023EEC
 _0803F8A8: .4byte 0x02023D28
 _0803F8AC: .4byte 0x02022C90
 _0803F8B0: .4byte 0x02023ED4
-_0803F8B4: .4byte 0x08289620
+_0803F8B4: .4byte BattleScript_SelectingTormentedMoveInPalace
 _0803F8B8: .4byte 0x02023FE0
 _0803F8BC:
 	ldr r1, _0803F924
@@ -1185,13 +1185,13 @@ _0803F8D0:
 	b _0803F95A
 	.align 2, 0
 _0803F924: .4byte 0x02023EC4
-_0803F928: .4byte 0x08289611
+_0803F928: .4byte BattleScript_SelectingTormentedMove
 _0803F92C: .4byte 0x02023F60
 _0803F930: .4byte gBattleMoves
 _0803F934: .4byte 0x02023E8E
 _0803F938: .4byte 0x02022C90
 _0803F93C: .4byte 0x02023ED4
-_0803F940: .4byte 0x08289637
+_0803F940: .4byte BattleScript_SelectingNotAllowedMoveTauntInPalace
 _0803F944: .4byte 0x02023FE0
 _0803F948:
 	ldr r1, _0803F99C
@@ -1237,12 +1237,12 @@ _0803F95A:
 	b _0803F9CE
 	.align 2, 0
 _0803F99C: .4byte 0x02023EC4
-_0803F9A0: .4byte 0x08289628
+_0803F9A0: .4byte BattleScript_SelectingNotAllowedMoveTaunt
 _0803F9A4: .4byte 0x02023D08
 _0803F9A8: .4byte 0x02023E8E
 _0803F9AC: .4byte 0x02022C90
 _0803F9B0: .4byte 0x02023ED4
-_0803F9B4: .4byte 0x0828970D
+_0803F9B4: .4byte BattleScript_SelectingImprisonedMoveInPalace
 _0803F9B8: .4byte 0x02023FE0
 _0803F9BC:
 	ldr r1, _0803F9F0
@@ -1273,7 +1273,7 @@ _0803F9CE:
 	b _0803FA0E
 	.align 2, 0
 _0803F9F0: .4byte 0x02023EC4
-_0803F9F4: .4byte 0x08289709
+_0803F9F4: .4byte BattleScript_SelectingImprisonedMove
 _0803F9F8: .4byte 0x02023D28
 _0803F9FC: .4byte 0x02023D08
 _0803FA00: .4byte 0x020240A8
@@ -1378,7 +1378,7 @@ _0803FA98:
 	b _0803FAF8
 	.align 2, 0
 _0803FAD4: .4byte 0x02023EC4
-_0803FAD8: .4byte 0x08289D9A
+_0803FAD8: .4byte BattleScript_SelectingNotAllowedMoveChoiceItem
 _0803FADC: .4byte 0x02023508
 _0803FAE0: .4byte 0x02022C90
 _0803FAE4: .4byte 0x02023FE0
@@ -1400,7 +1400,7 @@ _0803FAF8:
 	bx r1
 	.align 2, 0
 _0803FB04: .4byte 0x02023EC4
-_0803FB08: .4byte 0x082895FE
+_0803FB08: .4byte BattleScript_SelectingMoveWithNoPP
 	thumb_func_end TrySetCantSelectMoveBattleScript
 
 	thumb_func_start CheckMoveLimitations
