@@ -3261,6 +3261,8 @@ BattleScript_PerishSongCountGoesDown: @ 0x082894A8
 	bs_printstring 0x0097
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_AllStatsUp
+BattleScript_AllStatsUp: @ 0x082894AF
 	bs_jumpifstat 0x01, 0x03, 0x01, 0x0C, 0x082894DC
 	bs_jumpifstat 0x01, 0x03, 0x02, 0x0C, 0x082894DC
 	bs_jumpifstat 0x01, 0x03, 0x03, 0x0C, 0x082894DC
@@ -3289,6 +3291,8 @@ BattleScript_PerishSongCountGoesDown: @ 0x082894A8
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_RapidSpinAway
+BattleScript_RapidSpinAway: @ 0x0828954B
 	bs_rapidspinfree
 	bs_return
 	.global BattleScript_WrapFree
@@ -3408,6 +3412,8 @@ BattleScript_SelectingNotAllowedMoveTauntInPalace: @ 0x08289637
 	bs_printstring 0x00B5
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_AtkDefDown
+BattleScript_AtkDefDown: @ 0x0828969F
 	bs_setbyte 0x02024133, 0x00
 	bs_playstatchangeanimation 0x01, 0x06, 0x0D
 	bs_playstatchangeanimation 0x01, 0x02, 0x09
@@ -3423,6 +3429,8 @@ BattleScript_SelectingNotAllowedMoveTauntInPalace: @ 0x08289637
 	bs_printfromtable 0x085ABA14
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_KnockedOff
+BattleScript_KnockedOff: @ 0x082896F0
 	bs_playanimation 0x00, 0x05, 0x00000000
 	bs_printstring 0x00B7
 	bs_waitmessage 0x0040
@@ -3476,6 +3484,8 @@ BattleScript_OneHitKOMsg: @ 0x08289756
 	bs_printstring 0x00DA
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_SAtkDown2
+BattleScript_SAtkDown2: @ 0x0828975D
 	bs_setbyte 0x02024133, 0x00
 	bs_playstatchangeanimation 0x01, 0x10, 0x0B
 	bs_setbyte 0x02024132, 0xA4
@@ -3607,6 +3617,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_waitmessage 0x0040
 	bs_status2animation 0x01, 0x10000000
 	bs_goto 0x082897CD
+	.global BattleScript_TargetPRLZHeal
+BattleScript_TargetPRLZHeal: @ 0x082898E9
 	bs_printstring 0x003B
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x00
@@ -3666,6 +3678,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_return
+	.global BattleScript_ItemSteal
+BattleScript_ItemSteal: @ 0x082899AA
 	bs_playanimation 0x00, 0x10, 0x00000000
 	bs_printstring 0x008E
 	bs_waitmessage 0x0040
@@ -3824,14 +3838,20 @@ BattleScript_AbilityNoStatLoss: @ 0x08289B4F
 	bs_printstring 0x00CE
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_BRNPrevention
+BattleScript_BRNPrevention: @ 0x08289B59
 	bs_pause 0x0020
 	bs_printfromtable 0x085ABACA
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_PRLZPrevention
+BattleScript_PRLZPrevention: @ 0x08289B65
 	bs_pause 0x0020
 	bs_printfromtable 0x085ABAD0
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_PSNPrevention
+BattleScript_PSNPrevention: @ 0x08289B71
 	bs_pause 0x0020
 	bs_printfromtable 0x085ABAD6
 	bs_waitmessage 0x0040
@@ -3842,6 +3862,8 @@ BattleScript_ObliviousPreventsAttraction: @ 0x08289B7D
 	bs_printstring 0x00C8
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_FlinchPrevention
+BattleScript_FlinchPrevention: @ 0x08289B8B
 	bs_pause 0x0020
 	bs_printstring 0x015B
 	bs_waitmessage 0x0040
@@ -3899,6 +3921,8 @@ BattleScript_SynchronizeActivates: @ 0x08289C07
 	bs_waitstate
 	bs_seteffectprimary
 	bs_return
+	.global BattleScript_NoItemSteal
+BattleScript_NoItemSteal: @ 0x08289C0A
 	bs_pause 0x0020
 	bs_printstring 0x0137
 	bs_waitmessage 0x0040

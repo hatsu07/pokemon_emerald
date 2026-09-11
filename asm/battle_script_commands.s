@@ -5341,7 +5341,7 @@ _0804868C:
 	.align 2, 0
 _08048698: .4byte 0x02023EAE
 _0804869C: .4byte 0x02023EB8
-_080486A0: .4byte 0x08289B71
+_080486A0: .4byte BattleScript_PSNPrevention
 _080486A4: .4byte 0x02023F24
 _080486A8: .4byte 0x02023FD6
 _080486AC: .4byte 0xFFFFDFFF
@@ -5465,7 +5465,7 @@ _08048782:
 	.align 2, 0
 _08048784: .4byte 0x02023EAE
 _08048788: .4byte 0x02023EB8
-_0804878C: .4byte 0x08289B59
+_0804878C: .4byte BattleScript_BRNPrevention
 _08048790: .4byte 0x02023F24
 _08048794:
 	mov r2, sb
@@ -5506,7 +5506,7 @@ _080487CA:
 	.align 2, 0
 _080487D8: .4byte 0x02023F24
 _080487DC: .4byte 0x02023EB8
-_080487E0: .4byte 0x08289B59
+_080487E0: .4byte BattleScript_BRNPrevention
 _080487E4:
 	mov r4, sb
 	ldrb r0, [r4]
@@ -5668,7 +5668,7 @@ _080488E2:
 	.align 2, 0
 _08048914: .4byte 0x02023EAE
 _08048918: .4byte 0x02023EB8
-_0804891C: .4byte 0x08289B65
+_0804891C: .4byte BattleScript_PRLZPrevention
 _08048920: .4byte 0x02023F24
 _08048924: .4byte 0x02023FD6
 _08048928:
@@ -5756,7 +5756,7 @@ _080489B2:
 	.align 2, 0
 _080489C4: .4byte 0x02023F24
 _080489C8: .4byte 0x02023EB8
-_080489CC: .4byte 0x08289B71
+_080489CC: .4byte BattleScript_PSNPrevention
 _080489D0: .4byte 0x02023FD6
 _080489D4:
 	mov r3, sb
@@ -6129,7 +6129,7 @@ _08048D30:
 	.align 2, 0
 _08048D48: .4byte 0x02023EAE
 _08048D4C: .4byte 0x02023EB8
-_08048D50: .4byte 0x08289B8B
+_08048D50: .4byte BattleScript_FlinchPrevention
 _08048D54:
 	adds r0, r2, #0
 	bl GetBattlerTurnOrderNum
@@ -6739,7 +6739,7 @@ _08049264: .4byte 0x02023D12
 _08049268: .4byte 0x02023D28
 _0804926C: .4byte 0x02023EB0
 _08049270: .4byte 0x02023EB8
-_08049274: .4byte 0x08289C0A
+_08049274: .4byte BattleScript_NoItemSteal
 _08049278: .4byte 0x02023EAE
 _0804927C:
 	ldr r4, _08049348
@@ -6848,7 +6848,7 @@ _0804934C: .4byte 0x02024140
 _08049350: .4byte 0x02023EAC
 _08049354: .4byte 0x02023D08
 _08049358: .4byte 0x02023EB8
-_0804935C: .4byte 0x082899AA
+_0804935C: .4byte BattleScript_ItemSteal
 .LSetMoveEffect_Case25:
 	ldr r3, _08049390
 	ldrb r1, [r3]
@@ -6901,7 +6901,7 @@ _080493B4: .4byte 0x02023EB0
 	b _080495F0
 	.align 2, 0
 _080493C8: .4byte 0x02023EB8
-_080493CC: .4byte 0x082894AF
+_080493CC: .4byte BattleScript_AllStatsUp
 .LSetMoveEffect_Case28:
 	ldr r4, _080493E0
 	ldr r0, [r4]
@@ -6911,7 +6911,7 @@ _080493CC: .4byte 0x082894AF
 	b _080495F0
 	.align 2, 0
 _080493E0: .4byte 0x02023EB8
-_080493E4: .4byte 0x0828954B
+_080493E4: .4byte BattleScript_RapidSpinAway
 .LSetMoveEffect_Case29:
 	ldr r6, _08049438
 	ldrb r0, [r6]
@@ -6955,7 +6955,7 @@ _08049402:
 _08049438: .4byte 0x02023EB0
 _0804943C: .4byte 0x02023D08
 _08049440: .4byte 0x02023EB8
-_08049444: .4byte 0x082898E9
+_08049444: .4byte BattleScript_TargetPRLZHeal
 .LSetMoveEffect_Case30:
 	ldr r4, _08049458
 	ldr r0, [r4]
@@ -6965,7 +6965,7 @@ _08049444: .4byte 0x082898E9
 	b _080495F0
 	.align 2, 0
 _08049458: .4byte 0x02023EB8
-_0804945C: .4byte 0x0828969F
+_0804945C: .4byte BattleScript_AtkDefDown
 .LSetMoveEffect_Case31:
 	ldr r4, _08049490
 	ldr r0, _08049494
@@ -7134,7 +7134,7 @@ _080495BC: .4byte 0x02024074
 _080495C0: .4byte gBitTable
 _080495C4: .4byte 0x02023D12
 _080495C8: .4byte 0x02023EB8
-_080495CC: .4byte 0x082896F0
+_080495CC: .4byte BattleScript_KnockedOff
 _080495D0: .4byte 0x02024140
 _080495D4:
 	ldr r1, _080495E0
@@ -7167,7 +7167,7 @@ _080495F8:
 	bx r0
 	.align 2, 0
 _08049608: .4byte 0x02023EB8
-_0804960C: .4byte 0x0828975D
+_0804960C: .4byte BattleScript_SAtkDown2
 _08049610: .4byte 0x02023FD6
 	thumb_func_end SetMoveEffect
 
