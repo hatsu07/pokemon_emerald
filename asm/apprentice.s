@@ -1958,7 +1958,7 @@ CallApprenticeFunction: @ 0x081A0724
 
 	bx r0
 	.align 2, 0
-_081A073C: .4byte 0x085DCB0C
+_081A073C: .4byte sApprenticeFunctions
 _081A0740: .4byte 0x02037280
 	thumb_func_end CallApprenticeFunction
 

@@ -322,6 +322,8 @@ gApprenticeData_085DCAFF: @ 0x085DCAFF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
 	.byte 0x01, 0x01, 0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x00, 0x00, 0x00, 0x00
+    .globl sApprenticeFunctions
+sApprenticeFunctions: @ 0x085DCB0C
 	.4byte Script_IsPlayersApprenticeActive
 	.4byte Script_CreateApprenticeMenu
 	.4byte ApprenticeScriptSetId
@@ -495,6 +497,8 @@ gFrontierUtilData_085DD228: @ 0x085DD228
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
 	.2byte 0x0001, 0x0002, 0x0004, 0x0008, 0x0010, 0x0020, 0x0040, 0x0080
 	.2byte 0x0100, 0x0200, 0x0400, 0x0800, 0x1000, 0x2000
+    .globl sFrontierUtilFuncs
+sFrontierUtilFuncs: @ 0x085DD244
 	.4byte GetChallengeStatus
 	.4byte GetFrontierData
 	.4byte SetFrontierData

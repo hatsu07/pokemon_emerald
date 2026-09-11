@@ -18,7 +18,7 @@ CallFrontierUtilFunc: @ 0x081A1628
 
 	bx r0
 	.align 2, 0
-_081A1640: .4byte 0x085DD244
+_081A1640: .4byte sFrontierUtilFuncs
 _081A1644: .4byte 0x02037280
 	thumb_func_end CallFrontierUtilFunc
 
