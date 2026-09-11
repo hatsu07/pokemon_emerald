@@ -4702,8 +4702,8 @@ _0813A09E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A0B4: .4byte gFieldSpecialsData_08592724
-_0813A0B8: .4byte 0x085926AC
+_0813A0B4: .4byte gFrontierManiacStreakThresholds
+_0813A0B8: .4byte gFrontierManiacMessages
 	thumb_func_end ShowFrontierManiacMessage
 
 	thumb_func_start BufferBattleTowerElevatorFloors

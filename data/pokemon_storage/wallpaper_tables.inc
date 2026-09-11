@@ -839,6 +839,8 @@ sHandCursorShadow_Gfx: @ 0x08556414
 	.if (. - sSpriteTemplate_Arrow) != 0x8B8
 	.error "storage arrow template + cursor assets size mismatch"
 	.endif
+	.global gPokemonStoragePlaceChangeFuncs
+gPokemonStoragePlaceChangeFuncs:
 	.4byte MonPlaceChange_Move
 	.4byte MonPlaceChange_Place
 	.4byte MonPlaceChange_Shift

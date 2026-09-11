@@ -3757,7 +3757,7 @@ ErrorMsg_MoveCloserToPartner: @ 0x0800AB5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800ABF8: .4byte 0x082BFEB8
+_0800ABF8: .4byte gLinkCommErrorBgGfx
 _0800ABFC: .4byte sWirelessLinkDisplayGfx
 _0800AC00: .4byte sWirelessLinkDisplayTilemap
 _0800AC04: .4byte sWirelessLinkDisplayPal
@@ -3806,7 +3806,7 @@ ErrorMsg_CheckConnections: @ 0x0800AC14
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800AC70: .4byte 0x082BFEB8
+_0800AC70: .4byte gLinkCommErrorBgGfx
 _0800AC74: .4byte sLinkTextColors
 _0800AC78: .4byte 0x082BFE00
 	thumb_func_end ErrorMsg_CheckConnections

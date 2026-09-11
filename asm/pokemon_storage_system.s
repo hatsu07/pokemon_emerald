@@ -9816,7 +9816,7 @@ InitMonPlaceChange: @ 0x080CD4B4
 	.align 2, 0
 _080CD4D4: .4byte 0x020399A8
 _080CD4D8: .4byte 0x00000D8C
-_080CD4DC: .4byte 0x08556494
+_080CD4DC: .4byte gPokemonStoragePlaceChangeFuncs
 	thumb_func_end InitMonPlaceChange
 
 	thumb_func_start InitMultiMonPlaceChange

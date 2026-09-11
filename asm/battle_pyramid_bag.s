@@ -903,7 +903,7 @@ _081C4E34:
 	bx r0
 	.align 2, 0
 _081C4E5C: .4byte 0x02021C40
-_081C4E60: .4byte 0x085C9728
+_081C4E60: .4byte gItemUseContextTextPointers+48
 _081C4E64: .4byte 0x0203CBFC
 _081C4E68: .4byte 0x02021C7C
 _081C4E6C: .4byte gText_ReturnToVar1

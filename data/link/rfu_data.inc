@@ -10,6 +10,8 @@ sTextNatureNeutral: @ 0x082BFEB4
 	.endif
 
 	@ Unidentified 0x40-byte zero-filled link/RFU data; retained verbatim.
+	.global gLinkCommErrorBgGfx
+gLinkCommErrorBgGfx:
 	.space 0x40, 0x00
 
 	.globl sLinkBlockRequests

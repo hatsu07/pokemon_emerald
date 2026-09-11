@@ -1,3 +1,5 @@
+	.global gItemUseContextTextPointers
+gItemUseContextTextPointers:
 	.4byte gText_ItemUseContextField
 	.4byte gText_ItemUseContextBattle
 	.4byte gText_ItemUseContextPokemonList

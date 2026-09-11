@@ -132,6 +132,8 @@ gFieldSpecialsData_08592686: @ 0x08592686
 	.2byte 0x0202, 0x0301, 0x0405, 0x0504, 0x0604, 0x0700, 0x0804, 0x090B
 	.2byte 0x0A05, 0x0B05, 0x0C02, 0x0D06, 0x0E03, 0x0F02, 0x100C, 0x100A
 	.2byte 0x1A35, 0x193C, 0xFFFF
+	.global gFrontierManiacMessages
+gFrontierManiacMessages:
 	.4byte BattleFrontier_Lounge2_Text_SalonMaidenIsThere
 	.4byte BattleFrontier_Lounge2_Text_SalonMaidenSilverMons
 	.4byte BattleFrontier_Lounge2_Text_SalonMaidenGoldMons
@@ -163,8 +165,8 @@ gFieldSpecialsData_08592686: @ 0x08592686
 	.4byte BattleFrontier_Lounge2_Text_PyramidKingSilverMons
 	.4byte BattleFrontier_Lounge2_Text_PyramidKingGoldMons
 	@ pret/pokeemerald-jp direct xref for 0x08592724: field_specials.s: ShowFrontierManiacMessage
-	.globl gFieldSpecialsData_08592724
-gFieldSpecialsData_08592724: @ 0x08592724
+	.globl gFrontierManiacStreakThresholds
+gFrontierManiacStreakThresholds: @ 0x08592724
 	@ analyzed canonical ROM range 0x08592724-0x08592737
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
