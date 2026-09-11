@@ -6905,7 +6905,7 @@ _08042796:
 _080427A8: .4byte 0x02024070
 _080427AC: .4byte 0x02024118
 _080427B0: .4byte 0x02023FD6
-_080427B4: .4byte 0x0828926F
+_080427B4: .4byte BattleScript_OverworldWeatherStarts
 _080427B8:
 	ldr r2, _080427DC
 	ldrh r1, [r2]
@@ -6925,7 +6925,7 @@ _080427C8:
 	bl _08044010
 	.align 2, 0
 _080427DC: .4byte 0x02024070
-_080427E0: .4byte 0x082899B8
+_080427E0: .4byte BattleScript_DrizzleActivates
 _080427E4: .4byte 0x02024118
 _080427E8:
 	ldr r2, _0804280C
@@ -6946,7 +6946,7 @@ _080427F8:
 	bl _08044010
 	.align 2, 0
 _0804280C: .4byte 0x02024070
-_08042810: .4byte 0x082899F8
+_08042810: .4byte BattleScript_SandstreamActivates
 _08042814: .4byte 0x02024118
 _08042818:
 	ldr r2, _0804283C
@@ -6967,7 +6967,7 @@ _08042828:
 	bl _08044010
 	.align 2, 0
 _0804283C: .4byte 0x02024070
-_08042840: .4byte 0x08289AB2
+_08042840: .4byte BattleScript_DroughtActivates
 _08042844: .4byte 0x02024118
 _08042848:
 	ldr r0, _08042874
@@ -7162,7 +7162,7 @@ _080429CA:
 	bl _08044010
 	.align 2, 0
 _080429D4: .4byte 0x02024070
-_080429D8: .4byte 0x082899E4
+_080429D8: .4byte BattleScript_RainDishActivates
 _080429DC: .4byte 0x02023E94
 _080429E0:
 	mov r0, r8
@@ -7263,7 +7263,7 @@ _08042AB0: .4byte gBattleDebugStatusTextJP_Freeze_5ABC5E
 _08042AB4: .4byte 0xF7FFFFFF
 _08042AB8: .4byte 0x02024118
 _08042ABC: .4byte 0x02023D08
-_08042AC0: .4byte 0x08289A0C
+_08042AC0: .4byte BattleScript_ShedSkinActivates
 _08042AC4:
 	ldrb r2, [r4, #0x1b]
 	movs r0, #0x1b
@@ -7297,7 +7297,7 @@ _08042AE8:
 	.align 2, 0
 _08042B04: .4byte 0x02023F60
 _08042B08: .4byte 0x02024118
-_08042B0C: .4byte 0x082899CC
+_08042B0C: .4byte BattleScript_SpeedBoostActivates
 _08042B10:
 	ldr r2, _08042B34
 	ldrb r0, [r0]
@@ -7388,7 +7388,7 @@ _08042BB8: .4byte 0x02023D28
 _08042BBC: .4byte 0x02023EAF
 _08042BC0: .4byte 0x02023F24
 _08042BC4: .4byte 0x02023EB8
-_08042BC8: .4byte 0x08289BA7
+_08042BC8: .4byte BattleScript_SoundproofProtected
 .LAbilityBattleEffects_Case3:
 	cmp r5, #0
 	bne _08042BD4
@@ -7438,7 +7438,7 @@ _08042C1C: .4byte gBattleMoves
 _08042C20: .4byte 0x02023FE0
 _08042C24: .4byte 0x02023EAF
 _08042C28: .4byte 0x02023EB8
-_08042C2C: .4byte 0x08289AF7
+_08042C2C: .4byte BattleScript_MoveHPDrain
 _08042C30:
 	ldr r1, _08042C3C
 	ldr r0, _08042C40
@@ -7448,7 +7448,7 @@ _08042C34:
 	b _08042D64
 	.align 2, 0
 _08042C3C: .4byte 0x02023EB8
-_08042C40: .4byte 0x08289AF6
+_08042C40: .4byte BattleScript_MoveHPDrain_PPLoss
 _08042C44:
 	cmp r3, #0xb
 	beq _08042C4A
@@ -7481,7 +7481,7 @@ _08042C74: .4byte gBattleMoves
 _08042C78: .4byte 0x02023FE0
 _08042C7C: .4byte 0x02023EAF
 _08042C80: .4byte 0x02023EB8
-_08042C84: .4byte 0x08289AF7
+_08042C84: .4byte BattleScript_MoveHPDrain
 _08042C88:
 	ldr r1, _08042C94
 	ldr r0, _08042C98
@@ -7492,7 +7492,7 @@ _08042C8C:
 	b _08042D66
 	.align 2, 0
 _08042C94: .4byte 0x02023EB8
-_08042C98: .4byte 0x08289AF6
+_08042C98: .4byte BattleScript_MoveHPDrain_PPLoss
 _08042C9C:
 	cmp r3, #0xa
 	bne _08042D66
@@ -7541,7 +7541,7 @@ _08042CF4: .4byte 0x02023FD6
 _08042CF8: .4byte 0x02023FE0
 _08042CFC: .4byte 0x02023EAF
 _08042D00: .4byte 0x02023EB8
-_08042D04: .4byte 0x08289B30
+_08042D04: .4byte BattleScript_FlashFireBoost
 _08042D08:
 	ldr r1, _08042D24
 	ldr r0, _08042D28
@@ -7559,7 +7559,7 @@ _08042D0C:
 	b _08042D66
 	.align 2, 0
 _08042D24: .4byte 0x02023EB8
-_08042D28: .4byte 0x08289B2F
+_08042D28: .4byte BattleScript_FlashFireBoost_PPLoss
 _08042D2C:
 	ldr r0, _08042D48
 	strb r4, [r0, #5]
@@ -7580,7 +7580,7 @@ _08042D48: .4byte 0x02023FD6
 _08042D4C: .4byte 0x02023FE0
 _08042D50: .4byte 0x02023EAF
 _08042D54: .4byte 0x02023EB8
-_08042D58: .4byte 0x08289B30
+_08042D58: .4byte BattleScript_FlashFireBoost
 _08042D5C:
 	ldr r1, _08042DA0
 	ldr r0, _08042DA4
@@ -7620,11 +7620,11 @@ _08042D70:
 	bl _0804405E
 	.align 2, 0
 _08042DA0: .4byte 0x02023EB8
-_08042DA4: .4byte 0x08289B2F
+_08042DA4: .4byte BattleScript_FlashFireBoost_PPLoss
 _08042DA8: .4byte 0x02023D28
 _08042DAC: .4byte 0x02023FE0
 _08042DB0: .4byte 0x02023EAF
-_08042DB4: .4byte 0x08289B1A
+_08042DB4: .4byte BattleScript_MonMadeMoveUseless
 _08042DB8:
 	ldr r1, _08042DC4
 	ldr r0, _08042DC8
@@ -7632,7 +7632,7 @@ _08042DB8:
 	bl _0804405E
 	.align 2, 0
 _08042DC4: .4byte 0x02023EB8
-_08042DC8: .4byte 0x08289B19
+_08042DC8: .4byte BattleScript_MonMadeMoveUseless_PPLoss
 _08042DCC:
 	ldr r2, _08042DE8
 	ldrh r0, [r1, #0x2c]
@@ -7803,7 +7803,7 @@ _08042F7C: .4byte 0x02023EB0
 _08042F80: .4byte 0x02023D28
 _08042F84: .4byte 0x02022C0C
 _08042F88: .4byte 0x02023EB8
-_08042F8C: .4byte 0x08289BD5
+_08042F8C: .4byte BattleScript_ColorChangeActivates
 _08042F90:
 	ldr r0, _08043028
 	ldrb r1, [r0]
@@ -7889,7 +7889,7 @@ _0804303C: .4byte 0x02023EB0
 _08043040: .4byte gBattleMoves
 _08043044: .4byte 0x02023E94
 _08043048: .4byte 0x02023EB8
-_0804304C: .4byte 0x08289BDC
+_0804304C: .4byte BattleScript_RoughSkinActivates
 .LAbilityBattleEffects_Case18:
 	ldr r0, _0804311C
 	ldrb r1, [r0]
@@ -8458,7 +8458,7 @@ _08043534: .4byte 0x02024020
 _08043538: .4byte 0x02023EB0
 _0804353C: .4byte gBitTable
 _08043540: .4byte 0x02023EB8
-_08043544: .4byte 0x08289BF7
+_08043544: .4byte BattleScript_CuteCharmActivates
 _08043548:
 	movs r5, #0
 	mov sl, r5
@@ -8801,7 +8801,7 @@ _0804383C:
 _08043874: .4byte 0x02023D28
 _08043878: .4byte 0xFFF0FFFF
 _0804387C: .4byte 0x02023EB8
-_08043880: .4byte 0x08289C14
+_08043880: .4byte BattleScript_AbilityCuredStatus
 _08043884: .4byte 0x02024118
 _08043888: .4byte 0x02023D08
 _0804388C: .4byte 0x02023D74
@@ -8924,7 +8924,7 @@ _0804396C: .4byte 0x02023FD6
 _08043970: .4byte 0x02024118
 _08043974: .4byte 0x02023EB0
 _08043978: .4byte 0x02023EB8
-_0804397C: .4byte 0x08289C07
+_0804397C: .4byte BattleScript_SynchronizeActivates
 .LAbilityBattleEffects_Case8:
 	ldrb r0, [r7]
 	cmp r0, #0x1c
@@ -8986,7 +8986,7 @@ _080439F0: .4byte 0x02023FD6
 _080439F4: .4byte 0x02024118
 _080439F8: .4byte 0x02023EAF
 _080439FC: .4byte 0x02023EB8
-_08043A00: .4byte 0x08289C07
+_08043A00: .4byte BattleScript_SynchronizeActivates
 _08043A04:
 	movs r4, #0
 	ldr r0, _08043A3C
@@ -9696,7 +9696,7 @@ _08043F64:
 	b _08044008
 	.align 2, 0
 _08043F78: .4byte 0xFFF7FFFF
-_08043F7C: .4byte 0x08289A40
+_08043F7C: .4byte BattleScript_IntimidateActivatesEnd3
 _08043F80:
 	ldr r0, _08043FD0
 	bl BattleScriptPushCursorAndCallback
@@ -9737,7 +9737,7 @@ _08043F80:
 	strb r0, [r1, #3]
 	b _0804405E
 	.align 2, 0
-_08043FD0: .4byte 0x082899DA
+_08043FD0: .4byte BattleScript_TraceActivates
 _08043FD4: .4byte 0x02023F50
 _08043FD8: .4byte 0xFFEFFFFF
 _08043FDC: .4byte 0x02024118
@@ -9771,7 +9771,7 @@ _08044010:
 	.align 2, 0
 _0804401C: .4byte 0xFFF7FFFF
 _08044020: .4byte 0x02023EB8
-_08044024: .4byte 0x08289A49
+_08044024: .4byte BattleScript_IntimidateActivates
 _08044028: .4byte 0x02024140
 _0804402C:
 	movs r4, #0

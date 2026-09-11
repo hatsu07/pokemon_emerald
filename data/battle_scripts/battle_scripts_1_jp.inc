@@ -3064,6 +3064,8 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_printstring 0x00F2
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_OverworldWeatherStarts
+BattleScript_OverworldWeatherStarts: @ 0x0828926F
 	bs_printfromtable 0x085ABA86
 	bs_waitmessage 0x0040
 	bs_playanimation2 0x01, 0x02024128, 0x00000000
@@ -3626,32 +3628,44 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x008E
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_DrizzleActivates
+BattleScript_DrizzleActivates: @ 0x082899B8
 	bs_pause 0x0020
 	bs_printstring 0x00C1
 	bs_waitstate
 	bs_playanimation 0x07, 0x0A, 0x00000000
 	bs_call 0x08289A15
 	bs_end3
+	.global BattleScript_SpeedBoostActivates
+BattleScript_SpeedBoostActivates: @ 0x082899CC
 	bs_playanimation 0x01, 0x01, 0x02024128
 	bs_printstring 0x00C2
 	bs_waitmessage 0x0040
 	bs_end3
+	.global BattleScript_TraceActivates
+BattleScript_TraceActivates: @ 0x082899DA
 	bs_pause 0x0020
 	bs_printstring 0x00D0
 	bs_waitmessage 0x0040
 	bs_end3
+	.global BattleScript_RainDishActivates
+BattleScript_RainDishActivates: @ 0x082899E4
 	bs_printstring 0x0133
 	bs_waitmessage 0x0040
 	bs_orword 0x02023F24, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_end3
+	.global BattleScript_SandstreamActivates
+BattleScript_SandstreamActivates: @ 0x082899F8
 	bs_pause 0x0020
 	bs_printstring 0x0134
 	bs_waitstate
 	bs_playanimation 0x07, 0x0C, 0x00000000
 	bs_call 0x08289A15
 	bs_end3
+	.global BattleScript_ShedSkinActivates
+BattleScript_ShedSkinActivates: @ 0x08289A0C
 	bs_printstring 0x0138
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
@@ -3668,9 +3682,13 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x013A
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_IntimidateActivatesEnd3
+BattleScript_IntimidateActivatesEnd3: @ 0x08289A40
 	bs_call 0x08289A46
 	bs_end3
 	bs_pause 0x0020
+	.global BattleScript_IntimidateActivates
+BattleScript_IntimidateActivates: @ 0x08289A49
 	bs_setbyte 0x02023EB0, 0x00
 	bs_setbyte 0x02024132, 0x91
 	bs_trygetintimidatetarget 0x08289AA3
@@ -3691,6 +3709,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x0155
 	bs_waitmessage 0x0040
 	bs_goto 0x08289A98
+	.global BattleScript_DroughtActivates
+BattleScript_DroughtActivates: @ 0x08289AB2
 	bs_pause 0x0020
 	bs_printstring 0x014B
 	bs_waitstate
@@ -3711,7 +3731,11 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x00C4
 	bs_pause 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_MoveHPDrain_PPLoss
+BattleScript_MoveHPDrain_PPLoss: @ 0x08289AF6
 	bs_ppreduce
+	.global BattleScript_MoveHPDrain
+BattleScript_MoveHPDrain: @ 0x08289AF7
 	bs_attackstring
 	bs_pause 0x0020
 	bs_orword 0x02023F24, 0x00000100
@@ -3721,14 +3745,22 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_waitmessage 0x0040
 	bs_orbyte 0x02023F20, 0x08
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_MonMadeMoveUseless_PPLoss
+BattleScript_MonMadeMoveUseless_PPLoss: @ 0x08289B19
 	bs_ppreduce
+	.global BattleScript_MonMadeMoveUseless
+BattleScript_MonMadeMoveUseless: @ 0x08289B1A
 	bs_attackstring
 	bs_pause 0x0020
 	bs_printstring 0x0147
 	bs_waitmessage 0x0040
 	bs_orbyte 0x02023F20, 0x08
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_FlashFireBoost_PPLoss
+BattleScript_FlashFireBoost_PPLoss: @ 0x08289B2F
 	bs_ppreduce
+	.global BattleScript_FlashFireBoost
+BattleScript_FlashFireBoost: @ 0x08289B30
 	bs_attackstring
 	bs_pause 0x0020
 	bs_printfromtable 0x085ABAE2
@@ -3766,6 +3798,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x00CA
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_SoundproofProtected
+BattleScript_SoundproofProtected: @ 0x08289BA7
 	bs_attackstring
 	bs_ppreduce
 	bs_pause 0x0020
@@ -3781,9 +3815,13 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x0137
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
+	.global BattleScript_ColorChangeActivates
+BattleScript_ColorChangeActivates: @ 0x08289BD5
 	bs_printstring 0x00C6
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_RoughSkinActivates
+BattleScript_RoughSkinActivates: @ 0x08289BDC
 	bs_orword 0x02023F24, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
@@ -3791,6 +3829,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_return
+	.global BattleScript_CuteCharmActivates
+BattleScript_CuteCharmActivates: @ 0x08289BF7
 	bs_status2animation 0x01, 0x000F0000
 	bs_printstring 0x0136
 	bs_waitmessage 0x0040
@@ -3798,6 +3838,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_waitstate
 	bs_seteffectsecondary
 	bs_return
+	.global BattleScript_SynchronizeActivates
+BattleScript_SynchronizeActivates: @ 0x08289C07
 	bs_waitstate
 	bs_seteffectprimary
 	bs_return
@@ -3805,6 +3847,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_printstring 0x0137
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_AbilityCuredStatus
+BattleScript_AbilityCuredStatus: @ 0x08289C14
 	bs_printstring 0x0164
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
