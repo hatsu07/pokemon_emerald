@@ -4199,7 +4199,7 @@ _08041144: .4byte 0x02023EAF
 _08041148: .4byte 0x02023E94
 _0804114C: .4byte 0x02024020
 _08041150: .4byte 0x0000FFFF
-_08041154: .4byte 0x0828956C
+_08041154: .4byte BattleScript_MonTookFutureAttack
 _08041158: .4byte 0x02023F32
 _0804115C: .4byte 0x0000FFBF
 _08041160:
@@ -4340,7 +4340,7 @@ _08041270: .4byte 0x02023F50
 _08041274: .4byte 0x02023E94
 _08041278: .4byte 0x02023D28
 _0804127C: .4byte 0x02023EB8
-_08041280: .4byte 0x0828948D
+_08041280: .4byte BattleScript_PerishSongTakesLife
 _08041284:
 	lsrs r1, r1, #0x1c
 	subs r1, #1
@@ -4363,7 +4363,7 @@ _080412A4:
 	b _08041354
 	.align 2, 0
 _080412A8: .4byte 0x02023EB8
-_080412AC: .4byte 0x082894A8
+_080412AC: .4byte BattleScript_PerishSongCountGoesDown
 _080412B0:
 	adds r3, r6, #0
 	ldr r0, [r6]
@@ -4435,7 +4435,7 @@ _08041330: .4byte 0x000001A1
 _08041334: .4byte 0x02022C90
 _08041338: .4byte 0x02023D28
 _0804133C: .4byte 0x02023EB8
-_08041340: .4byte 0x08289E7B
+_08041340: .4byte BattleScript_ArenaDoJudgment
 _08041344: .4byte 0x02024140
 _08041348:
 	mov r7, sl

@@ -3219,6 +3219,8 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_printstring 0x0095
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_PerishSongTakesLife
+BattleScript_PerishSongTakesLife: @ 0x0828948D
 	bs_printstring 0x0097
 	bs_waitmessage 0x0040
 	bs_orword 0x02023F24, 0x00100100
@@ -3226,6 +3228,8 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_end2
+	.global BattleScript_PerishSongCountGoesDown
+BattleScript_PerishSongCountGoesDown: @ 0x082894A8
 	bs_printstring 0x0097
 	bs_waitmessage 0x0040
 	bs_end2
@@ -3269,6 +3273,8 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 	bs_printstring 0x009F
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_MonTookFutureAttack
+BattleScript_MonTookFutureAttack: @ 0x0828956C
 	bs_printstring 0x00A2
 	bs_waitmessage 0x0040
 	bs_jumpifbyte 0x01, 0x02023FDB, 0x00, 0x08289589
@@ -3979,6 +3985,8 @@ BattleScript_ArenaTurnBeginning: @ 0x08289E46
 	bs_pause 0x0040
 	bs_various 0x01, 0x0F
 	bs_end2
+	.global BattleScript_ArenaDoJudgment
+BattleScript_ArenaDoJudgment: @ 0x08289E7B
 	bs_makevisible 0x0B
 	bs_waitstate
 	bs_makevisible 0x0C
