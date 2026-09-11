@@ -145,3 +145,5 @@ gSpriteAnimTable_JP_085DD784: @ 0x085DD784
 	.4byte gSpriteAnimCmds_JP_085DD76C
 	.4byte gSpriteAnimCmds_JP_085DD774
 	.4byte gSpriteAnimCmds_JP_085DD77C
+	.global gBattleArenaJudgmentIconSpriteTemplate
+gBattleArenaJudgmentIconSpriteTemplate:

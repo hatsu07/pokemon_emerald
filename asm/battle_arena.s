@@ -199,7 +199,7 @@ _081A4FBE:
 	b _081A512C
 	.align 2, 0
 _081A4FF0: .4byte 0x00003F3F
-_081A4FF4: .4byte 0x085DD794
+_081A4FF4: .4byte gBattleArenaJudgmentIconSpriteTemplate
 _081A4FF8: .4byte 0x020205AC
 .LBattleArena_ShowJudgmentWindow_Case4:
 	ldr r0, _081A5018
@@ -511,7 +511,7 @@ _081A524E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A5280: .4byte 0x085DD794
+_081A5280: .4byte gBattleArenaJudgmentIconSpriteTemplate
 _081A5284: .4byte 0x020205AC
 	thumb_func_end ShowJudgmentSprite
 

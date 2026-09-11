@@ -373,6 +373,8 @@ gContestTextPointerTable:
 	.4byte gContestTextPointerTable_Entry64
 	.4byte gContestTextPointerTable_Entry65
 	.4byte gContestTextPointerTable_Entry66
+	.global gContestMoveCategoryTextPointers
+gContestMoveCategoryTextPointers:
 	.4byte gText_ContestMoveCategoryCool
 	.4byte gText_ContestMoveCategoryBeauty
 	.4byte gText_ContestMoveCategoryCute

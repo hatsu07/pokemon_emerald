@@ -2892,7 +2892,7 @@ _080D8740:
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
 _080D8768: .4byte 0x02021C54
-_080D876C: .4byte 0x08560E80
+_080D876C: .4byte gContestMoveCategoryTextPointers
 _080D8770: .4byte 0x02021C7C
 _080D8774: .4byte gText_Contest_MonAppealedWithMove
 _080D8778: .4byte 0x03005B60

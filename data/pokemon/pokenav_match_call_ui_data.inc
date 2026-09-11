@@ -5,6 +5,8 @@ gPokenavMatchCallUiData_085F15A8: @ 0x085F15A8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x02, 0x05, 0x00
+	.global gPokenavMatchCallInfoLabelTexts
+gPokenavMatchCallInfoLabelTexts:
 	.4byte gText_PokenavMatchCallStrategy
 	.4byte gText_PokenavMatchCall_TrainerPokemon
 	.4byte gText_PokenavMatchCall_SelfIntroduction

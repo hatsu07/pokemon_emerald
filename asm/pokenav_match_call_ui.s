@@ -1673,7 +1673,7 @@ PrintMatchCallFieldNames: @ 0x081C8564
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C85F4: .4byte 0x085F15AC
+_081C85F4: .4byte gPokenavMatchCallInfoLabelTexts
 _081C85F8: .4byte gPokenavMatchCallUiData_085F15B8
 	thumb_func_end PrintMatchCallFieldNames
 

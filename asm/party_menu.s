@@ -4719,7 +4719,7 @@ InitPartyMenuBoxes: @ 0x081B20F8
 	.align 2, 0
 _081B2160: .4byte 0x0203CB94
 _081B2164: .4byte 0x085E11D0
-_081B2168: .4byte 0x085E10B4
+_081B2168: .4byte gPartyMenuFontColorTable
 _081B216C: .4byte gText_PartyMenuConfirm
 _081B2170: .4byte 0x085E11C8
 _081B2174:
@@ -4754,7 +4754,7 @@ _081B2180:
 	.align 2, 0
 _081B21B0: .4byte 0x085E11C0
 _081B21B4: .4byte 0x0203CB94
-_081B21B8: .4byte 0x085E10B4
+_081B21B8: .4byte gPartyMenuFontColorTable
 _081B21BC: .4byte sInfoText_ChoiceBack
 _081B21C0:
 	ldr r0, _081B21F8
@@ -4783,7 +4783,7 @@ _081B21EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B21F8: .4byte 0x085E10B4
+_081B21F8: .4byte gPartyMenuFontColorTable
 _081B21FC: .4byte gText_Exit
 	thumb_func_end InitPartyMenuBoxes
 
@@ -5395,7 +5395,7 @@ DisplayPartyPokemonBarDetail: @ 0x081B26D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B2708: .4byte 0x085E10B4
+_081B2708: .4byte gPartyMenuFontColorTable
 	thumb_func_end DisplayPartyPokemonBarDetail
 
 	thumb_func_start DisplayPartyPokemonNickname
@@ -6105,7 +6105,7 @@ _081B2C9C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B2CA8: .4byte 0x085E10B4
+_081B2CA8: .4byte gPartyMenuFontColorTable
 _081B2CAC: .4byte gPartyMenuData_085E1418
 	thumb_func_end DisplayPartyPokemonOtherText
 
@@ -6481,7 +6481,7 @@ _081B2F74:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B2F84: .4byte 0x085E10B4
+_081B2F84: .4byte gPartyMenuFontColorTable
 _081B2F88: .4byte gPartyMenuData_085E14C0
 _081B2F8C: .4byte 0x0203CB90
 	thumb_func_end DisplaySelectionWindow
