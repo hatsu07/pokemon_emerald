@@ -114,6 +114,8 @@ sText_UsedVar2WildRepelled: @ 0x085C9699
 	@ src/item_use.c:93 sText_PowderQty
 	.globl sText_PowderQty
 sText_PowderQty: @ 0x085C96CE
+	.global gText_BoxFull
+	.set gText_BoxFull, sText_PowderQty - 0x11
 	.string "こなの りょう {STR_VAR_1}{PAUSE_UNTIL_PRESS}{EOS}"
 	.if (. - sText_PowderQty) > 0xd
 	.error "sText_PowderQty may not grow beyond its original slot"

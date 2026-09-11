@@ -2554,7 +2554,7 @@ _080FEC20:
 	bl DisplayItemMessage
 	b _080FEC4A
 	.align 2, 0
-_080FEC38: .4byte 0x085C96BD
+_080FEC38: .4byte gText_BoxFull
 _080FEC3C: .4byte BagMenu_InitListsMenu
 _080FEC40:
 	ldr r1, _080FEC50
@@ -2566,7 +2566,7 @@ _080FEC4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEC50: .4byte 0x085C96BD
+_080FEC50: .4byte gText_BoxFull
 _080FEC54: .4byte Task_CloseBattlePyramidBagMessage
 	thumb_func_end ItemUseInBattle_PokeBall
 
