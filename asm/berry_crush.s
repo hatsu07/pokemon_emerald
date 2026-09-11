@@ -3051,10 +3051,10 @@ _08022136:
 	.align 2, 0
 _080221B0: .4byte gText_BerryCrush2
 _080221B4: .4byte gBerryCrushData_082C5EF9
-_080221B8: .4byte 0x085CCA7C
+_080221B8: .4byte gText_PressingSpeedRankingsNoLeadingSpaces
 _080221BC: .4byte 0x02021C40
 _080221C0: .4byte 0x02021C7C
-_080221C4: .4byte 0x085CCA8C
+_080221C4: .4byte gText_Var1PlayersNoLeadingSpaces
 _080221C8: .4byte gBerryCrushData_082C5EF0
 _080221CC: .4byte gText_TimesPerSecBody
 _080221D0: .4byte sBerryCrushPressingSpeedConversionTable

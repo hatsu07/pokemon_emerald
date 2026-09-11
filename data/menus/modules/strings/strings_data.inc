@@ -818,6 +818,8 @@ gText_BerryCrush2: @ 0x085CCA70
 	@ Preserve exact byte length: internal label.
 	.globl gText_PressingSpeedRankings
 gText_PressingSpeedRankings: @ 0x085CCA79
+	.global gText_PressingSpeedRankingsNoLeadingSpaces
+	.set gText_PressingSpeedRankingsNoLeadingSpaces, gText_PressingSpeedRankings + 0x3
 	.string "   おすはやさ ランキング!{EOS}"
 	.if (. - gText_PressingSpeedRankings) != 0x10
 	.error "gText_PressingSpeedRankings must retain its original byte length"
@@ -827,6 +829,8 @@ gText_PressingSpeedRankings: @ 0x085CCA79
 	@ Preserve exact byte length: internal label.
 	.globl gText_Var1Players
 gText_Var1Players: @ 0x085CCA89
+	.global gText_Var1PlayersNoLeadingSpaces
+	.set gText_Var1PlayersNoLeadingSpaces, gText_Var1Players + 0x3
 	.string "   {STR_VAR_1}にんよう{EOS}"
 	.if (. - gText_Var1Players) != 0xa
 	.error "gText_Var1Players must retain its original byte length"
