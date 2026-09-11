@@ -359,6 +359,8 @@ gText_BerryCrushResultValuePair: @ 0x085CCA0C
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
 	.globl gText_SpaceSec
 gText_SpaceSec: @ 0x085CCA12
+	.global gText_SpaceMinNoLeadingSpace
+	.set gText_SpaceMinNoLeadingSpace, gText_SpaceSec - 0xA
 	.global gText_SpaceSecNoLeadingSpaces
 	.set gText_SpaceSecNoLeadingSpaces, gText_SpaceSec ++2
 	.string "  びょう{EOS}"

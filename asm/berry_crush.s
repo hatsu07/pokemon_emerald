@@ -2486,7 +2486,7 @@ _08021D00: .4byte 0x02021C40
 _08021D04: .4byte 0x02021C54
 _08021D08: .4byte 0x02021C7C
 _08021D0C: .4byte gText_BerryCrushResultValuePair
-_08021D10: .4byte 0x085CCA08
+_08021D10: .4byte gText_SpaceMinNoLeadingSpace
 _08021D14: .4byte gBerryCrushData_085CCA04
 _08021D18: .4byte gText_PressingSpeed
 _08021D1C: .4byte gText_TimesPerSecBody
