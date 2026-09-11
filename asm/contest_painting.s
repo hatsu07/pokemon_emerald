@@ -243,7 +243,7 @@ _0812FFD8:
 	.align 2, 0
 _0812FFE0: .4byte 0x02039BFD
 _0812FFE4: .4byte 0x02039BFC
-_0812FFE8: .4byte 0x0858F648
+_0812FFE8: .4byte sContestPaintingBgPalette
 _0812FFEC: .4byte 0x040000D4
 _0812FFF0: .4byte 0x85000100
 _0812FFF4: .4byte VBlankCB_ContestPainting
@@ -399,9 +399,9 @@ InitContestPaintingWindow: @ 0x081300D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08130138: .4byte 0x0858F5F8
+_08130138: .4byte sContestPaintingBgTemplates
 _0813013C: .4byte 0x030011F7
-_08130140: .4byte 0x0858F5FC
+_08130140: .4byte sContestPaintingWindowTemplate
 	thumb_func_end InitContestPaintingWindow
 
 	thumb_func_start PrintContestPaintingCaption
@@ -467,10 +467,10 @@ PrintContestPaintingCaption: @ 0x08130144
 	.align 2, 0
 _081301C8: .4byte 0x03005F00
 _081301CC: .4byte 0x02021C40
-_081301D0: .4byte 0x0858F5D0
+_081301D0: .4byte sContestPaintingCategoryNamesUnused
 _081301D4: .4byte gEasyChatWord_Contest_Copy_EasyChat
 _081301D8: .4byte gText_ContestPaintingCaptionSpace
-_081301DC: .4byte 0x0858F5E4
+_081301DC: .4byte sContestPaintingRankNames
 _081301E0: .4byte 0x02021C54
 _081301E4: .4byte 0x02021C68
 _081301E8: .4byte 0x02021C7C
@@ -509,7 +509,7 @@ _0813022A:
 	.align 2, 0
 _08130234: .4byte 0x02021C40
 _08130238: .4byte 0x02021C7C
-_0813023C: .4byte 0x0858F604
+_0813023C: .4byte sContestPaintingMuseumCaptions
 _08130240: .4byte 0x030011F7
 	thumb_func_end PrintContestPaintingCaption
 
@@ -1104,7 +1104,7 @@ InitPaintingMonOamData: @ 0x081306E0
 	bx r0
 	.align 2, 0
 _08130714: .4byte 0x03002360
-_08130718: .4byte 0x0858F640
+_08130718: .4byte sContestPaintingMonOamData
 _0813071C: .4byte 0xFFFFFC00
 _08130720: .4byte 0xFFFFFE00
 	thumb_func_end InitPaintingMonOamData

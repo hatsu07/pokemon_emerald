@@ -16,20 +16,30 @@ sPictureFrameTilemap_HallLobby:
 	@ ANALYSIS: RAW_RANGE offset=0x58F0C0, size=0x510
 	@ Contest picture-frame lobby_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/lobby_map.bin.rl"
+	.globl sContestPaintingCategoryNamesUnused
+sContestPaintingCategoryNamesUnused: @ 0x0858F5D0
 	.4byte gText_ContestPainting_CategoryCoolness
 	.4byte gText_ContestPainting_CategoryBeauty
 	.4byte gText_ContestPainting_CategoryCuteness
 	.4byte gText_ContestPainting_CategorySmartness
 	.4byte gText_ContestPainting_CategoryToughness
+	.globl sContestPaintingRankNames
+sContestPaintingRankNames: @ 0x0858F5E4
 	.4byte gText_ContestPainting_RankNormal
 	.4byte gText_ContestPainting_RankSuper
 	.4byte gText_ContestPainting_RankHyper
 	.4byte gText_ContestPainting_RankMaster
 	.4byte gText_ContestPainting_RankLink
+	.globl sContestPaintingBgTemplates
+sContestPaintingBgTemplates: @ 0x0858F5F8
 	@ ANALYSIS: RAW_RANGE offset=0x58F5F8, size=0x4
 	.byte 0xA5, 0x10, 0x00, 0x00
+	.globl sContestPaintingWindowTemplate
+sContestPaintingWindowTemplate: @ 0x0858F5FC
 	@ ANALYSIS: RAW_RANGE offset=0x58F5FC, size=0x8
 	.byte 0x01, 0x05, 0x0E, 0x14, 0x04, 0x0F, 0x01, 0x00
+	.globl sContestPaintingMuseumCaptions
+sContestPaintingMuseumCaptions: @ 0x0858F604
 	.4byte gText_ContestPainting_TitleSuperCoolNonstop
 	.4byte gText_ContestPainting_TitleGoodLookingPokemon
 	.4byte gText_ContestPainting_TitleMarvelousWonderfulGreat
@@ -45,8 +55,12 @@ sPictureFrameTilemap_HallLobby:
 	.4byte gText_ContestPainting_TitlePowerfulMuscleHustle
 	.4byte gText_ContestPainting_TitleStrongStrongerStrongest
 	.4byte gText_ContestPainting_TitleToughnessMightyHyperPokemon
+	.globl sContestPaintingMonOamData
+sContestPaintingMonOamData: @ 0x0858F640
 	@ ANALYSIS: RAW_RANGE offset=0x58F640, size=0x8
 	.byte 0x00, 0x30, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x00
+	.globl sContestPaintingBgPalette
+sContestPaintingBgPalette: @ 0x0858F648
 	.space 0x4, 0x00
 	.4byte BattleAICmd_if_random_less_than
 	.4byte BattleAICmd_if_random_greater_than
