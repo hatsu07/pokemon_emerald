@@ -2785,6 +2785,8 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_switchineffects 0x05
 	bs_jumpifarraynotequal 0x02023EB1, 0x02023D10, 0x01, 0x08288E90
 	bs_end2
+	.global BattleScript_LocalTrainerBattleWon
+BattleScript_LocalTrainerBattleWon: @ 0x08288EB5
 	bs_jumpifword 0x04, 0x02022C90, 0x00008000, 0x08288ECB
 	bs_printstring 0x0141
 	bs_goto 0x08288ECE
@@ -2801,9 +2803,13 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_getmoneyreward
 	bs_printstring 0x001E
 	bs_waitmessage 0x0040
+	.global BattleScript_PayDayMoneyAndPickUpItems
+BattleScript_PayDayMoneyAndPickUpItems: @ 0x08288EF2
 	bs_givepaydaymoney
 	bs_pickup
 	bs_end2
+	.global BattleScript_LocalBattleLost
+BattleScript_LocalBattleLost: @ 0x08288EF5
 	bs_jumpifword 0x04, 0x02022C90, 0x00010000, 0x08288F46
 	bs_jumpifword 0x04, 0x02022C90, 0x003F0100, 0x08288F51
 	bs_jumpifword 0x04, 0x02022C90, 0x04000000, 0x08288F51
@@ -2831,6 +2837,8 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_waitstate
 	bs_printstring 0x017C
 	bs_end2
+	.global BattleScript_FrontierLinkBattleLost
+BattleScript_FrontierLinkBattleLost: @ 0x08288F93
 	bs_various 0x01, 0x13
 	bs_waitstate
 	bs_various 0x01, 0x14
@@ -2869,6 +2877,8 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_atk57
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_FrontierTrainerBattleWon
+BattleScript_FrontierTrainerBattleWon: @ 0x0828900F
 	bs_jumpifword 0x05, 0x02022C90, 0x00000008, 0x08288EF2
 	bs_jumpifword 0x04, 0x02022C90, 0x00008000, 0x08289033
 	bs_printstring 0x0141
@@ -2886,28 +2896,44 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_jumpifword 0x05, 0x02022C90, 0x00200000, 0x08289062
 	bs_pickup
 	bs_end2
+	.global BattleScript_SmokeBallEscape
+BattleScript_SmokeBallEscape: @ 0x08289063
 	bs_playanimation 0x01, 0x08, 0x00000000
 	bs_printstring 0x0152
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_RanAwayUsingMonAbility
+BattleScript_RanAwayUsingMonAbility: @ 0x08289071
 	bs_printstring 0x0153
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_GotAwaySafely
+BattleScript_GotAwaySafely: @ 0x08289078
 	bs_printstring 0x00DF
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_WildMonFled
+BattleScript_WildMonFled: @ 0x0828907F
 	bs_printstring 0x00E0
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_PrintCantRunFromTrainer
+BattleScript_PrintCantRunFromTrainer: @ 0x08289086
 	bs_printstring 0x00E1
 	bs_end2
 	bs_printfromtable 0x085AB9AA
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_PrintCantEscapeFromBattle
+BattleScript_PrintCantEscapeFromBattle: @ 0x08289093
 	bs_printselectionstringfromtable 0x085AB9AA
 	bs_endselectionscript
+	.global BattleScript_PrintFullBox
+BattleScript_PrintFullBox: @ 0x08289099
 	bs_printselectionstring 0x0158
 	bs_endselectionscript
+	.global BattleScript_ActionSwitch
+BattleScript_ActionSwitch: @ 0x0828909D
 	bs_hpthresholds2 0x01
 	bs_printstring 0x0002
 	bs_setbyte 0x02024126, 0x02
@@ -3374,6 +3400,8 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_printfromtable 0x085ABA14
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_FocusPunchSetUp
+BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_printstring 0x0130
 	bs_waitmessage 0x0001
 	bs_playanimation 0x01, 0x14, 0x00000000
@@ -3868,10 +3896,14 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_waitmessage 0x0040
 	bs_removeitem 0x01
 	bs_end2
+	.global BattleScript_ActionSelectionItemsCantBeUsed
+BattleScript_ActionSelectionItemsCantBeUsed: @ 0x08289E01
 	bs_printselectionstring 0x0143
 	bs_endselectionscript
 	bs_printstring 0x0130
 	bs_return
+	.global BattleScript_PalacePrintFlavorText
+BattleScript_PalacePrintFlavorText: @ 0x08289E09
 	bs_setbyte 0x02023FD7, 0x00
 	bs_various 0x01, 0x08
 	bs_jumpifbyte 0x01, 0x02023FD6, 0x01, 0x08289E25
@@ -3882,6 +3914,8 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_setbyte 0x02023FD6, 0x00
 	bs_setbyte 0x02023FD7, 0x00
 	bs_end2
+	.global BattleScript_ArenaTurnBeginning
+BattleScript_ArenaTurnBeginning: @ 0x08289E46
 	bs_various 0x01, 0x12
 	bs_various 0x01, 0x15
 	bs_playse 0x0109
@@ -3969,12 +4003,18 @@ BattleScript_EFFECT_CAMOUFLAGE: @ 0x08288D1D
 	bs_cleareffectsonfaint 0x0C
 	bs_various 0x01, 0x0C
 	bs_end2
+	.global BattleScript_AskIfWantsToForfeitMatch
+BattleScript_AskIfWantsToForfeitMatch: @ 0x08289F42
 	bs_printselectionstring 0x0175
 	bs_various 0x01, 0x0D
 	bs_endselectionscript
+	.global BattleScript_PrintPlayerForfeited
+BattleScript_PrintPlayerForfeited: @ 0x08289F49
 	bs_printstring 0x0176
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_PrintPlayerForfeitedLinkBattle
+BattleScript_PrintPlayerForfeitedLinkBattle: @ 0x08289F50
 	bs_printstring 0x0176
 	bs_waitmessage 0x0040
 	bs_atk57

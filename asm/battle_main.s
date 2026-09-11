@@ -9811,7 +9811,7 @@ _0803B534: .4byte 0x02023F20
 _0803B538: .4byte 0x02023D28
 _0803B53C: .4byte 0x02023FD4
 _0803B540: .4byte 0x02022C90
-_0803B544: .4byte 0x08289E46
+_0803B544: .4byte BattleScript_ArenaTurnBeginning
 	thumb_func_end TryDoEventsBeforeFirstTurn
 
 	thumb_func_start HandleEndTurn_ContinueBattle
@@ -10091,7 +10091,7 @@ _0803B78C: .4byte 0x03005A64
 _0803B790: .4byte HandleTurnActionSelectionState
 _0803B794: .4byte 0x02023FD4
 _0803B798: .4byte 0x02022C90
-_0803B79C: .4byte 0x08289E09
+_0803B79C: .4byte BattleScript_PalacePrintFlavorText
 _0803B7A0:
 	movs r0, #0x80
 	lsls r0, r0, #0xb
@@ -10114,7 +10114,7 @@ _0803B7BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803B7C8: .4byte 0x08289E46
+_0803B7C8: .4byte BattleScript_ArenaTurnBeginning
 	thumb_func_end BattleTurnPassed
 
 	thumb_func_start IsRunningFromBattleImpossible
@@ -10944,7 +10944,7 @@ _0803BE98: .4byte 0x02022C90
 _0803BE9C: .4byte 0x021F0902
 _0803BEA0: .4byte 0x02023D08
 _0803BEA4: .4byte 0x02023EC4
-_0803BEA8: .4byte 0x08289E01
+_0803BEA8: .4byte BattleScript_ActionSelectionItemsCantBeUsed
 _0803BEAC:
 	ldr r5, _0803BF14
 	ldrb r0, [r5]
@@ -11203,7 +11203,7 @@ _0803C090:
 	.align 2, 0
 _0803C0BC: .4byte 0x02023EC4
 _0803C0C0: .4byte 0x02023D08
-_0803C0C4: .4byte 0x08289099
+_0803C0C4: .4byte BattleScript_PrintFullBox
 _0803C0C8: .4byte 0x02023FD6
 _0803C0CC: .4byte 0x02024140
 .LHandleTurnActionSelectionState_Case6:
@@ -11491,7 +11491,7 @@ _0803C34C: .4byte 0x043F0100
 _0803C350: .4byte 0x02023508
 _0803C354: .4byte 0x02023D08
 _0803C358: .4byte 0x02023EC4
-_0803C35C: .4byte 0x08289F42
+_0803C35C: .4byte BattleScript_AskIfWantsToForfeitMatch
 _0803C360: .4byte 0x02023FD6
 _0803C364:
 	ldr r0, [r3]
@@ -11518,7 +11518,7 @@ _0803C364:
 _0803C390: .4byte 0x0200000A
 _0803C394: .4byte 0x02023508
 _0803C398: .4byte 0x02023D08
-_0803C39C: .4byte 0x08289086
+_0803C39C: .4byte BattleScript_PrintCantRunFromTrainer
 _0803C3A0: .4byte 0x02023FD6
 _0803C3A4:
 	bl IsRunningFromBattleImpossible
@@ -11565,7 +11565,7 @@ _0803C3E4:
 _0803C3F0: .4byte 0x02023508
 _0803C3F4: .4byte 0x02023D08
 _0803C3F8: .4byte 0x02023EC4
-_0803C3FC: .4byte 0x08289093
+_0803C3FC: .4byte BattleScript_PrintCantEscapeFromBattle
 _0803C400: .4byte 0x02023FD6
 _0803C404: .4byte 0x02024140
 _0803C408:
@@ -13560,7 +13560,7 @@ _0803D3D0: .4byte 0x02023F18
 _0803D3D4: .4byte 0x02023D28
 _0803D3D8: .4byte 0x02023F60
 _0803D3DC: .4byte 0x02023FE0
-_0803D3E0: .4byte 0x08289787
+_0803D3E0: .4byte BattleScript_FocusPunchSetUp
 _0803D3E4:
 	mov r2, ip
 	ldr r0, [r2]
@@ -13758,7 +13758,7 @@ _0803D58A:
 	.align 2, 0
 _0803D58C: .4byte 0x043F0900
 _0803D590: .4byte 0x02023EB8
-_0803D594: .4byte 0x0828900F
+_0803D594: .4byte BattleScript_FrontierTrainerBattleWon
 _0803D598: .4byte 0x0203886A
 _0803D59C: .4byte 0x000003FE
 _0803D5A0:
@@ -13791,7 +13791,7 @@ _0803D5CA:
 	mov pc, r0
 	.align 2, 0
 _0803D5D4: .4byte 0x02023EB8
-_0803D5D8: .4byte 0x08288EB5
+_0803D5D8: .4byte BattleScript_LocalTrainerBattleWon
 _0803D5DC: .4byte gTrainers
 _0803D5E0: .4byte 0x0203886A
 _0803D5E4: .4byte .LHandleEndTurn_BattleWon_JumpTable
@@ -13881,7 +13881,7 @@ _0803D6E4:
 	bx r0
 	.align 2, 0
 _0803D6F0: .4byte 0x02023EB8
-_0803D6F4: .4byte 0x08288EF2
+_0803D6F4: .4byte BattleScript_PayDayMoneyAndPickUpItems
 _0803D6F8: .4byte 0x03005A64
 _0803D6FC: .4byte HandleEndTurn_FinishBattle
 	thumb_func_end HandleEndTurn_BattleWon
@@ -13930,7 +13930,7 @@ _0803D750: .4byte 0x02000002
 _0803D754: .4byte 0x003F0100
 _0803D758: .4byte 0x02023FDE
 _0803D75C: .4byte 0x02023EB8
-_0803D760: .4byte 0x08289F50
+_0803D760: .4byte BattleScript_PrintPlayerForfeitedLinkBattle
 _0803D764: .4byte 0x03005AF0
 _0803D768: .4byte 0x00000CA9
 _0803D76C:
@@ -13943,7 +13943,7 @@ _0803D76C:
 	b _0803D7C2
 	.align 2, 0
 _0803D77C: .4byte 0x02023EB8
-_0803D780: .4byte 0x08288F93
+_0803D780: .4byte BattleScript_FrontierLinkBattleLost
 _0803D784:
 	ldr r1, _0803D7A8
 	ldr r4, _0803D7AC
@@ -13980,7 +13980,7 @@ _0803D7C2:
 	bx r0
 	.align 2, 0
 _0803D7D0: .4byte 0x02023EB8
-_0803D7D4: .4byte 0x08288EF5
+_0803D7D4: .4byte BattleScript_LocalBattleLost
 _0803D7D8: .4byte 0x03005A64
 _0803D7DC: .4byte HandleEndTurn_FinishBattle
 	thumb_func_end HandleEndTurn_BattleLost
@@ -14021,7 +14021,7 @@ _0803D81C: .4byte 0x02023D27
 _0803D820: .4byte 0x02022C90
 _0803D824: .4byte 0x003F0100
 _0803D828: .4byte 0x02023EB8
-_0803D82C: .4byte 0x08289F49
+_0803D82C: .4byte BattleScript_PrintPlayerForfeited
 _0803D830: .4byte 0x02023FDE
 _0803D834: .4byte 0x03005AF0
 _0803D838: .4byte 0x00000CA9
@@ -14041,7 +14041,7 @@ _0803D83C:
 	b _0803D8AA
 	.align 2, 0
 _0803D858: .4byte 0x02023EB8
-_0803D85C: .4byte 0x08289F49
+_0803D85C: .4byte BattleScript_PrintPlayerForfeited
 _0803D860: .4byte 0x02023FDE
 _0803D864:
 	ldr r1, _0803D884
@@ -14063,14 +14063,14 @@ _0803D864:
 _0803D884: .4byte 0x02023FE0
 _0803D888: .4byte 0x02023EAF
 _0803D88C: .4byte 0x02023EB8
-_0803D890: .4byte 0x08289078
+_0803D890: .4byte BattleScript_GotAwaySafely
 _0803D894:
 	ldr r1, _0803D89C
 	ldr r0, _0803D8A0
 	b _0803D8A8
 	.align 2, 0
 _0803D89C: .4byte 0x02023EB8
-_0803D8A0: .4byte 0x08289063
+_0803D8A0: .4byte BattleScript_SmokeBallEscape
 _0803D8A4:
 	ldr r1, _0803D8B4
 	ldr r0, _0803D8B8
@@ -14084,7 +14084,7 @@ _0803D8AA:
 	bx r0
 	.align 2, 0
 _0803D8B4: .4byte 0x02023EB8
-_0803D8B8: .4byte 0x08289071
+_0803D8B8: .4byte BattleScript_RanAwayUsingMonAbility
 _0803D8BC: .4byte 0x03005A64
 _0803D8C0: .4byte HandleEndTurn_FinishBattle
 	thumb_func_end HandleEndTurn_RanFromBattle
@@ -14123,7 +14123,7 @@ _0803D8FC: .4byte 0x02022C0C
 _0803D900: .4byte 0x02023EAF
 _0803D904: .4byte 0x02023D12
 _0803D908: .4byte 0x02023EB8
-_0803D90C: .4byte 0x0828907F
+_0803D90C: .4byte BattleScript_WildMonFled
 _0803D910: .4byte 0x03005A64
 _0803D914: .4byte HandleEndTurn_FinishBattle
 	thumb_func_end HandleEndTurn_MonFled
@@ -15580,7 +15580,7 @@ _0803E530: .4byte 0x02022C0C
 _0803E534: .4byte 0x02024140
 _0803E538: .4byte 0x02024118
 _0803E53C: .4byte 0x02023EB8
-_0803E540: .4byte 0x0828909D
+_0803E540: .4byte BattleScript_ActionSwitch
 _0803E544: .4byte 0x02023D27
 _0803E548: .4byte 0x03005A70
 	thumb_func_end HandleAction_Switch
