@@ -3538,6 +3538,8 @@ BattleScript_MoveUsedIsConfusedNoMore: @ 0x08289888
 	bs_printstring 0x0042
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_PrintPayDayMoneyString
+BattleScript_PrintPayDayMoneyString: @ 0x0828988F
 	bs_printstring 0x007B
 	bs_waitmessage 0x0040
 	bs_return

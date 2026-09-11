@@ -22774,7 +22774,7 @@ _0805124C: .4byte 0x02024140
 _08051250: .4byte 0x03005AEC
 _08051254: .4byte 0x02022C0C
 _08051258: .4byte 0x02023EB8
-_0805125C: .4byte 0x0828988F
+_0805125C: .4byte BattleScript_PrintPayDayMoneyString
 _08051260:
 	ldr r1, _08051270
 	ldr r0, [r1]
