@@ -1,3 +1,5 @@
+    .globl gRoundsStringTable
+gRoundsStringTable: @ 0x085ABD3C
 	.4byte gText_BattleDomeRound1
 	.4byte gText_BattleDomeRound2
 	.4byte gText_BattleDomeSemifinal

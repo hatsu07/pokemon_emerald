@@ -1962,7 +1962,7 @@ BufferDomeRoundText: @ 0x0818F60C
 	bx r0
 	.align 2, 0
 _0818F62C: .4byte 0x02021C40
-_0818F630: .4byte 0x085ABD3C
+_0818F630: .4byte gRoundsStringTable
 _0818F634: .4byte 0x03005AF0
 _0818F638: .4byte 0x00000CB2
 	thumb_func_end BufferDomeRoundText
@@ -1989,7 +1989,7 @@ BufferDomeOpponentName: @ 0x0818F63C
 	bx r0
 	.align 2, 0
 _0818F664: .4byte 0x02021C40
-_0818F668: .4byte 0x085ABD3C
+_0818F668: .4byte gRoundsStringTable
 _0818F66C: .4byte 0x03005AF0
 _0818F670: .4byte 0x00000CB2
 _0818F674: .4byte 0x02021C54
