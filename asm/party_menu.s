@@ -675,7 +675,7 @@ AllocPartyMenuBg: @ 0x081B0228
 	b _081B029A
 	.align 2, 0
 _081B0290: .4byte 0x0203CBB0
-_081B0294: .4byte 0x085E0F70
+_081B0294: .4byte gPartyMenuBgTemplates
 _081B0298:
 	movs r0, #0
 _081B029A:
@@ -936,8 +936,8 @@ _081B043C:
 	b _081B04AA
 	.align 2, 0
 _081B0498: .4byte 0x0203CBA8
-_081B049C: .4byte 0x085E0F9C
-_081B04A0: .4byte 0x085E0FBC
+_081B049C: .4byte gPartyMenuRightColumnInfoRects
+_081B04A0: .4byte gPartyMenuSpriteCoords
 _081B04A4:
 	cmp r7, #0
 	beq _081B04AA
@@ -2292,8 +2292,8 @@ DrawCancelConfirmButtons: @ 0x081B0EDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B0F18: .4byte 0x085E107C
-_081B0F1C: .4byte 0x085E1098
+_081B0F18: .4byte gPartyMenuConfirmButtonTilemap
+_081B0F1C: .4byte gPartyMenuCancelButtonTilemap
 	thumb_func_end DrawCancelConfirmButtons
 
 	thumb_func_start IsMultiBattle
@@ -4620,19 +4620,19 @@ _081B2088:
 	bl InitWindows
 	b _081B20B2
 	.align 2, 0
-_081B2090: .4byte 0x085E10C8
+_081B2090: .4byte gPartyMenuSingleWindowTemplates
 _081B2094:
 	ldr r0, _081B209C
 	bl InitWindows
 	b _081B20B2
 	.align 2, 0
-_081B209C: .4byte 0x085E1108
+_081B209C: .4byte gPartyMenuDoubleWindowTemplates
 _081B20A0:
 	ldr r0, _081B20A8
 	bl InitWindows
 	b _081B20B2
 	.align 2, 0
-_081B20A8: .4byte 0x085E1148
+_081B20A8: .4byte gPartyMenuMultiWindowTemplates
 _081B20AC:
 	ldr r0, _081B20F0
 	bl InitWindows
@@ -4664,7 +4664,7 @@ _081B20B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B20F0: .4byte 0x085E1188
+_081B20F0: .4byte gPartyMenuShowcaseMultiWindowTemplates
 _081B20F4: .4byte gStandardMenuPalette
 	thumb_func_end InitPartyMenuWindows
 
@@ -4718,10 +4718,10 @@ InitPartyMenuBoxes: @ 0x081B20F8
 	b _081B2180
 	.align 2, 0
 _081B2160: .4byte 0x0203CB94
-_081B2164: .4byte 0x085E11D0
+_081B2164: .4byte gPartyMenuConfirmButtonWindowTemplate
 _081B2168: .4byte gPartyMenuFontColorTable
 _081B216C: .4byte gText_PartyMenuConfirm
-_081B2170: .4byte 0x085E11C8
+_081B2170: .4byte gPartyMenuMultiCancelButtonWindowTemplate
 _081B2174:
 	ldr r0, _081B21B0
 	bl AddWindow
@@ -4752,7 +4752,7 @@ _081B2180:
 	bl AddTextPrinterParameterized3
 	b _081B21DA
 	.align 2, 0
-_081B21B0: .4byte 0x085E11C0
+_081B21B0: .4byte gPartyMenuCancelButtonWindowTemplate
 _081B21B4: .4byte 0x0203CB94
 _081B21B8: .4byte gPartyMenuFontColorTable
 _081B21BC: .4byte sInfoText_ChoiceBack
@@ -4953,7 +4953,7 @@ _081B2320:
 	bl BlitBitmapToPartyWindow
 	b _081B234C
 	.align 2, 0
-_081B2338: .4byte 0x085E1240
+_081B2338: .4byte gPartyMenuSlotTilemapMain
 _081B233C:
 	ldr r1, _081B2354
 	str r2, [sp]
@@ -4968,7 +4968,7 @@ _081B234C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B2354: .4byte 0x085E1286
+_081B2354: .4byte gPartyMenuSlotTilemapMainNoHP
 	thumb_func_end BlitBitmapToPartyWindow_Default1
 
 	thumb_func_start BlitBitmapToPartyWindow_Default2
@@ -5007,7 +5007,7 @@ _081B2384:
 	bl BlitBitmapToPartyWindow
 	b _081B23B0
 	.align 2, 0
-_081B239C: .4byte 0x085E12CC
+_081B239C: .4byte gPartyMenuSlotTilemapWide
 _081B23A0:
 	ldr r1, _081B23B8
 	str r2, [sp]
@@ -5022,7 +5022,7 @@ _081B23B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B23B8: .4byte 0x085E1302
+_081B23B8: .4byte gPartyMenuSlotTilemapWideNoHP
 	thumb_func_end BlitBitmapToPartyWindow_Default2
 
 	thumb_func_start DrawEmptySlot
@@ -6171,22 +6171,22 @@ _081B2D0C: .4byte .LDisplayPartyMenuStdMessage_JumpTable
 	ldr r0, _081B2D2C
 	b _081B2D4A
 	.align 2, 0
-_081B2D2C: .4byte 0x085E11E0
+_081B2D2C: .4byte gPartyMenuDoWhatWithMonMsgWindowTemplate
 .LDisplayPartyMenuStdMessage_Case3:
 	ldr r0, _081B2D34
 	b _081B2D4A
 	.align 2, 0
-_081B2D34: .4byte 0x085E11E8
+_081B2D34: .4byte gPartyMenuDoWhatWithItemMsgWindowTemplate
 .LDisplayPartyMenuStdMessage_Case4:
 	ldr r0, _081B2D3C
 	b _081B2D4A
 	.align 2, 0
-_081B2D3C: .4byte 0x085E11F0
+_081B2D3C: .4byte gPartyMenuDoWhatWithMailMsgWindowTemplate
 .LDisplayPartyMenuStdMessage_Case1_2:
 	ldr r0, _081B2D44
 	b _081B2D4A
 	.align 2, 0
-_081B2D44: .4byte 0x085E11F8
+_081B2D44: .4byte gPartyMenuWhichMoveMsgWindowTemplate
 .LDisplayPartyMenuStdMessage_Case5:
 	ldr r0, _081B2D54
 _081B2D4A:
@@ -6194,7 +6194,7 @@ _081B2D4A:
 	strb r0, [r5]
 	b _081B2D60
 	.align 2, 0
-_081B2D54: .4byte 0x085E1200
+_081B2D54: .4byte gPartyMenuAlreadyHoldingOneMsgWindowTemplate
 _081B2D58:
 	ldr r0, _081B2D74
 	bl AddWindow
@@ -6211,7 +6211,7 @@ _081B2D60:
 	movs r6, #2
 	b _081B2D88
 	.align 2, 0
-_081B2D74: .4byte 0x085E11D8
+_081B2D74: .4byte gPartyMenuDefaultMsgWindowTemplate
 _081B2D78: .4byte 0x0203CB90
 _081B2D7C:
 	bl ShouldUseChooseMonText
@@ -6360,12 +6360,12 @@ _081B2E90:
 	ldr r0, _081B2E94
 	b _081B2EA2
 	.align 2, 0
-_081B2E94: .4byte 0x085E1208
+_081B2E94: .4byte gPartyMenuItemGiveTakeWindowTemplate
 _081B2E98:
 	ldr r0, _081B2E9C
 	b _081B2EA2
 	.align 2, 0
-_081B2E9C: .4byte 0x085E1210
+_081B2E9C: .4byte gPartyMenuMailReadTakeWindowTemplate
 _081B2EA0:
 	ldr r0, _081B2ECC
 _081B2EA2:
@@ -6390,7 +6390,7 @@ _081B2EAA:
 	ldr r0, [r6]
 	b _081B2F74
 	.align 2, 0
-_081B2ECC: .4byte 0x085E1218
+_081B2ECC: .4byte gPartyMenuMoveSelectWindowTemplate
 _081B2ED0: .4byte 0x0203CB90
 _081B2ED4:
 	movs r0, #1
@@ -6544,7 +6544,7 @@ PartyMenuDisplayYesNoMenu: @ 0x081B2FDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B3000: .4byte 0x085E1220
+_081B3000: .4byte gPartyMenuYesNoWindowTemplate
 	thumb_func_end PartyMenuDisplayYesNoMenu
 
 	thumb_func_start CreateLevelUpStatsWindow
@@ -6567,7 +6567,7 @@ CreateLevelUpStatsWindow: @ 0x081B3004
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B302C: .4byte 0x085E1228
+_081B302C: .4byte gPartyMenuLevelUpStatsWindowTemplate
 _081B3030: .4byte 0x0203CB90
 	thumb_func_end CreateLevelUpStatsWindow
 

@@ -1196,6 +1196,60 @@ gItemIconSpriteTemplate_JP: @ 0x085E08AC
 	@ ANALYSIS: RAW_RANGE offset=0x5E10B4, size=0x14
 	.global gPartyMenuFontColorTable
 gPartyMenuFontColorTable:
+	.global gPartyMenuBgTemplates
+	.set gPartyMenuBgTemplates, gPartyMenuFontColorTable - 0x144
+	.global gPartyMenuRightColumnInfoRects
+	.set gPartyMenuRightColumnInfoRects, gPartyMenuFontColorTable - 0x118
+	.global gPartyMenuSpriteCoords
+	.set gPartyMenuSpriteCoords, gPartyMenuFontColorTable - 0xF8
+	.global gPartyMenuConfirmButtonTilemap
+	.set gPartyMenuConfirmButtonTilemap, gPartyMenuFontColorTable - 0x38
+	.global gPartyMenuCancelButtonTilemap
+	.set gPartyMenuCancelButtonTilemap, gPartyMenuFontColorTable - 0x1C
+	.global gPartyMenuSingleWindowTemplates
+	.set gPartyMenuSingleWindowTemplates, gPartyMenuFontColorTable + 0x14
+	.global gPartyMenuDoubleWindowTemplates
+	.set gPartyMenuDoubleWindowTemplates, gPartyMenuFontColorTable + 0x54
+	.global gPartyMenuMultiWindowTemplates
+	.set gPartyMenuMultiWindowTemplates, gPartyMenuFontColorTable + 0x94
+	.global gPartyMenuShowcaseMultiWindowTemplates
+	.set gPartyMenuShowcaseMultiWindowTemplates, gPartyMenuFontColorTable + 0xD4
+	.global gPartyMenuCancelButtonWindowTemplate
+	.set gPartyMenuCancelButtonWindowTemplate, gPartyMenuFontColorTable + 0x10C
+	.global gPartyMenuMultiCancelButtonWindowTemplate
+	.set gPartyMenuMultiCancelButtonWindowTemplate, gPartyMenuFontColorTable + 0x114
+	.global gPartyMenuConfirmButtonWindowTemplate
+	.set gPartyMenuConfirmButtonWindowTemplate, gPartyMenuFontColorTable + 0x11C
+	.global gPartyMenuDefaultMsgWindowTemplate
+	.set gPartyMenuDefaultMsgWindowTemplate, gPartyMenuFontColorTable + 0x124
+	.global gPartyMenuDoWhatWithMonMsgWindowTemplate
+	.set gPartyMenuDoWhatWithMonMsgWindowTemplate, gPartyMenuFontColorTable + 0x12C
+	.global gPartyMenuDoWhatWithItemMsgWindowTemplate
+	.set gPartyMenuDoWhatWithItemMsgWindowTemplate, gPartyMenuFontColorTable + 0x134
+	.global gPartyMenuDoWhatWithMailMsgWindowTemplate
+	.set gPartyMenuDoWhatWithMailMsgWindowTemplate, gPartyMenuFontColorTable + 0x13C
+	.global gPartyMenuWhichMoveMsgWindowTemplate
+	.set gPartyMenuWhichMoveMsgWindowTemplate, gPartyMenuFontColorTable + 0x144
+	.global gPartyMenuAlreadyHoldingOneMsgWindowTemplate
+	.set gPartyMenuAlreadyHoldingOneMsgWindowTemplate, gPartyMenuFontColorTable + 0x14C
+	.global gPartyMenuItemGiveTakeWindowTemplate
+	.set gPartyMenuItemGiveTakeWindowTemplate, gPartyMenuFontColorTable + 0x154
+	.global gPartyMenuMailReadTakeWindowTemplate
+	.set gPartyMenuMailReadTakeWindowTemplate, gPartyMenuFontColorTable + 0x15C
+	.global gPartyMenuMoveSelectWindowTemplate
+	.set gPartyMenuMoveSelectWindowTemplate, gPartyMenuFontColorTable + 0x164
+	.global gPartyMenuYesNoWindowTemplate
+	.set gPartyMenuYesNoWindowTemplate, gPartyMenuFontColorTable + 0x16C
+	.global gPartyMenuLevelUpStatsWindowTemplate
+	.set gPartyMenuLevelUpStatsWindowTemplate, gPartyMenuFontColorTable + 0x174
+	.global gPartyMenuSlotTilemapMain
+	.set gPartyMenuSlotTilemapMain, gPartyMenuFontColorTable + 0x18C
+	.global gPartyMenuSlotTilemapMainNoHP
+	.set gPartyMenuSlotTilemapMainNoHP, gPartyMenuFontColorTable + 0x1D2
+	.global gPartyMenuSlotTilemapWide
+	.set gPartyMenuSlotTilemapWide, gPartyMenuFontColorTable + 0x218
+	.global gPartyMenuSlotTilemapWideNoHP
+	.set gPartyMenuSlotTilemapWideNoHP, gPartyMenuFontColorTable + 0x24E
 	.byte 0x00, 0x03, 0x02, 0x00, 0x01, 0x06, 0x00, 0x0B, 0x0C, 0x01, 0x02, 0x03, 0x01, 0x08, 0x09, 0x00
 	.byte 0x01, 0x02, 0x00, 0x00
 	@ ANALYSIS: RAW_RANGE offset=0x5E10C8, size=0x40
