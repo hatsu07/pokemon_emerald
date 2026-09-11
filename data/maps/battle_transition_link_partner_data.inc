@@ -334,6 +334,32 @@ gBattleTransitionData_085A83D8: @ 0x085A83D8
 	.set gBattleTransitionTasksIntro, gBattleTransitionData_085A83D8 + 0x20
 	.global gBattleTransitionTasksMain
 	.set gBattleTransitionTasksMain, gBattleTransitionTasksIntro + 0xA8
+	.global gBattleTransitionTaskHandlers
+	.set gBattleTransitionTaskHandlers, gBattleTransitionTasksIntro + 0x150
+	.global gBattleTransitionBlurFuncs
+	.set gBattleTransitionBlurFuncs, gBattleTransitionTasksIntro + 0x160
+	.global gBattleTransitionSwirlFuncs
+	.set gBattleTransitionSwirlFuncs, gBattleTransitionTasksIntro + 0x16C
+	.global gBattleTransitionShuffleFuncs
+	.set gBattleTransitionShuffleFuncs, gBattleTransitionTasksIntro + 0x174
+	.global gBattleTransitionAquaFuncs
+	.set gBattleTransitionAquaFuncs, gBattleTransitionTasksIntro + 0x17C
+	.global gBattleTransitionMagmaFuncs
+	.set gBattleTransitionMagmaFuncs, gBattleTransitionTasksIntro + 0x198
+	.global gBattleTransitionBigPokeballFuncs
+	.set gBattleTransitionBigPokeballFuncs, gBattleTransitionTasksIntro + 0x1B4
+	.global gBattleTransitionRegiceFuncs
+	.set gBattleTransitionRegiceFuncs, gBattleTransitionTasksIntro + 0x1CC
+	.global gBattleTransitionRegisteelFuncs
+	.set gBattleTransitionRegisteelFuncs, gBattleTransitionTasksIntro + 0x1E4
+	.global gBattleTransitionRegirockFuncs
+	.set gBattleTransitionRegirockFuncs, gBattleTransitionTasksIntro + 0x1FC
+	.global gBattleTransitionKyogreFuncs
+	.set gBattleTransitionKyogreFuncs, gBattleTransitionTasksIntro + 0x214
+	.global gBattleTransitionPokeballsTrailFuncs
+	.set gBattleTransitionPokeballsTrailFuncs, gBattleTransitionTasksIntro + 0x234
+	.global gBattleTransitionTrainerPicSlideSpeeds
+	.set gBattleTransitionTrainerPicSlideSpeeds, gBattleTransitionTasksIntro + 0x2F8
 	@ analyzed canonical ROM range 0x085A83D8-0x085A83F7
 gBattleTransitionPhase31_32_33TileIds: @ 0x085A83D8
 	@ tile IDs used by the Phase2_31/32/33 animation routines

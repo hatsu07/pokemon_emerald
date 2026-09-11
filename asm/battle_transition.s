@@ -181,7 +181,7 @@ _0814607A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08146098: .4byte 0x085A8548
+_08146098: .4byte gBattleTransitionTaskHandlers
 _0814609C: .4byte 0x03005B60
 	thumb_func_end Phase2Task_29
 
@@ -375,7 +375,7 @@ _081461DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081461FC: .4byte 0x085A8558
+_081461FC: .4byte gBattleTransitionBlurFuncs
 _08146200: .4byte 0x03005B60
 	thumb_func_end Phase2Task_30
 
@@ -507,7 +507,7 @@ _081462D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081462F4: .4byte 0x085A8564
+_081462F4: .4byte gBattleTransitionSwirlFuncs
 _081462F8: .4byte 0x03005B60
 	thumb_func_end Phase2Task_31
 
@@ -695,7 +695,7 @@ _08146456:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08146474: .4byte 0x085A856C
+_08146474: .4byte gBattleTransitionShuffleFuncs
 _08146478: .4byte 0x03005B60
 	thumb_func_end Phase2Task_32
 
@@ -894,7 +894,7 @@ _081465E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08146604: .4byte 0x085A85AC
+_08146604: .4byte gBattleTransitionBigPokeballFuncs
 _08146608: .4byte 0x03005B60
 	thumb_func_end Phase2Task_33
 
@@ -924,7 +924,7 @@ _0814661E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814663C: .4byte 0x085A8574
+_0814663C: .4byte gBattleTransitionAquaFuncs
 _08146640: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Aqua
 
@@ -954,7 +954,7 @@ _08146656:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08146674: .4byte 0x085A8590
+_08146674: .4byte gBattleTransitionMagmaFuncs
 _08146678: .4byte 0x03005B60
 	thumb_func_end Phase2Task_BigPokeball
 
@@ -984,7 +984,7 @@ _0814668E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081466AC: .4byte 0x085A85C4
+_081466AC: .4byte gBattleTransitionRegiceFuncs
 _081466B0: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Blackhole1
 
@@ -1014,7 +1014,7 @@ _081466C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081466E4: .4byte 0x085A85DC
+_081466E4: .4byte gBattleTransitionRegisteelFuncs
 _081466E8: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Blackhole2
 
@@ -1044,7 +1044,7 @@ _081466FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814671C: .4byte 0x085A85F4
+_0814671C: .4byte gBattleTransitionRegirockFuncs
 _08146720: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Blur
 
@@ -1074,7 +1074,7 @@ _08146736:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08146754: .4byte 0x085A860C
+_08146754: .4byte gBattleTransitionKyogreFuncs
 _08146758: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Clockwise_BlackFade
 
@@ -2247,7 +2247,7 @@ _08147066:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08147084: .4byte 0x085A862C
+_08147084: .4byte gBattleTransitionPokeballsTrailFuncs
 _08147088: .4byte 0x03005B60
 	thumb_func_end Phase2Task_GridSquares
 
@@ -4846,7 +4846,7 @@ MugshotTrainerPic_Init: @ 0x0814846C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081484B0: .4byte 0x085A86F0
+_081484B0: .4byte gBattleTransitionTrainerPicSlideSpeeds
 _081484B4: .4byte gBattleTransitionData_085A86F4
 	thumb_func_end MugshotTrainerPic_Init
 
