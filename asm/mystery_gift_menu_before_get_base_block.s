@@ -1884,7 +1884,7 @@ _08018D8C:
 	bl AddTextPrinterToWindow1
 	b _08018DA6
 	.align 2, 0
-_08018D9C: .4byte 0x082C2710
+_08018D9C: .4byte gText_WhereShouldCardBeAccessed + 0x2
 _08018DA0:
 	ldr r0, _08018DAC
 	bl AddTextPrinterToWindow1
@@ -1892,7 +1892,7 @@ _08018DA6:
 	movs r0, #4
 	b _08018D22
 	.align 2, 0
-_08018DAC: .4byte 0x082C272C
+_08018DAC: .4byte gText_WhereShouldNewsBeAccessed + 0x3
 _08018DB0:
 	adds r0, r5, #0
 	adds r0, #9

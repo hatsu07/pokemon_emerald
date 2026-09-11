@@ -397,6 +397,7 @@ gText_DontHaveNewsNewOneInput:
 	@ src/strings.c:1056 gText_WhereShouldCardBeAccessed
 	@ Preserve exact byte length: internal label.
 .Lbatch81_text_start_slot_2C270E: @ 0x082C270E
+	.global gText_WhereShouldCardBeAccessed
 gText_WhereShouldCardBeAccessed:
 	.string "  どちらから ふしぎなカードを\nよみこみ ますか?{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C270E) != 0x1b
@@ -406,6 +407,7 @@ gText_WhereShouldCardBeAccessed:
 	@ src/strings.c:1057 gText_WhereShouldNewsBeAccessed
 	@ Preserve exact byte length: internal label.
 .Lbatch81_text_start_slot_2C2729: @ 0x082C2729
+	.global gText_WhereShouldNewsBeAccessed
 gText_WhereShouldNewsBeAccessed:
 	.string "   どちらから ふしぎなニュースを\nよみこみ ますか?{EOS}"
 	.if (. - .Lbatch81_text_start_slot_2C2729) != 0x1d
