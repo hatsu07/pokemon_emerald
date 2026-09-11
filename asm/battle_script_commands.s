@@ -4034,7 +4034,7 @@ _08047C54: .4byte 0x02024020
 _08047C58: .4byte 0x02023E98
 _08047C5C: .4byte 0x02023D08
 _08047C60: .4byte 0x02023EB8
-_08047C64: .4byte 0x08289C83
+_08047C64: .4byte BattleScript_FocusBandActivates
 _08047C68:
 	ldr r0, _08047CA8
 	ldr r2, [r0]

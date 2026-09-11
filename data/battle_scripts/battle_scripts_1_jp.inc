@@ -3900,6 +3900,8 @@ BattleScript_IgnoresAndHitsItself: @ 0x08289C78
 	bs_printstring 0x0117
 	bs_waitmessage 0x0040
 	bs_goto 0x0828985C
+	.global BattleScript_FocusBandActivates
+BattleScript_FocusBandActivates: @ 0x08289C83
 	bs_playanimation 0x00, 0x02, 0x00000000
 	bs_printstring 0x0081
 	bs_return
