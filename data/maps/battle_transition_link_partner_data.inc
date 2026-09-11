@@ -642,6 +642,8 @@ gBattleTransitionRectangularSpiralDataLists: @ 0x085A87E8
 	@ pointer/nullable table
 	.4byte gBattleTransitionRegisteelPhaseData + 0x74 @ +0x0
 	.4byte gBattleTransitionRegisteelPhaseData + 0x94 @ +0x4
+    .globl sGroudon_Funcs
+sGroudon_Funcs: @ 0x085A87F0
 	.4byte Phase2_WeatherTrio_Func1
 	.4byte Phase2_WaitPaletteFade
 	.4byte Phase2_Groudon_Func3
@@ -650,6 +652,8 @@ gBattleTransitionRectangularSpiralDataLists: @ 0x085A87E8
 	.4byte Phase2_FramesCountdown
 	.4byte Phase2_WeatherDuo_Func6
 	.4byte Phase2_WeatherDuo_Func7
+    .globl sRayquaza_Funcs
+sRayquaza_Funcs: @ 0x085A8810
 	.4byte Phase2_WeatherTrio_Func1
 	.4byte Phase2_WaitPaletteFade
 	.4byte Phase2_Rayquaza_Func3
@@ -661,6 +665,8 @@ gBattleTransitionRectangularSpiralDataLists: @ 0x085A87E8
 	.4byte Phase2_Rayquaza_Func9
 	.4byte Phase2_Blackhole1_Func2
 	.4byte Phase2_Blackhole1_Func3
+    .globl sWhiteBarsFade_Funcs
+sWhiteBarsFade_Funcs: @ 0x085A883C
 	.4byte Phase2_WhiteFade_Func1
 	.4byte Phase2_WhiteFade_Func2
 	.4byte Phase2_WhiteFade_Func3
@@ -673,9 +679,13 @@ gBattleTransitionData_085A8850: @ 0x085A8850
 gBattleTransitionWhiteFadeBlendSteps: @ 0x085A8850
 	@ blend step table used by Phase2_WhiteFade_Func2
 	.2byte 0x0000, 0x0014, 0x000F, 0x0028, 0x000A, 0x0019, 0x0023, 0x0005
+    .globl sGridSquares_Funcs
+sGridSquares_Funcs: @ 0x085A8860
 	.4byte Phase2_GridSquares_Func1
 	.4byte Phase2_GridSquares_Func2
 	.4byte Phase2_GridSquares_Func3
+    .globl sAngledWipes_Funcs
+sAngledWipes_Funcs: @ 0x085A886C
 	.4byte Phase2_Shards_Func1
 	.4byte Phase2_Shards_Func2
 	.4byte Phase2_Shards_Func3

@@ -6631,7 +6631,7 @@ _08149212:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08149230: .4byte 0x085A87F0
+_08149230: .4byte sGroudon_Funcs
 _08149234: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Ripple
 
@@ -6792,7 +6792,7 @@ _0814934E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814936C: .4byte 0x085A8810
+_0814936C: .4byte sRayquaza_Funcs
 _08149370: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Shards
 
@@ -7175,7 +7175,7 @@ _0814964A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08149668: .4byte 0x085A883C
+_08149668: .4byte sWhiteBarsFade_Funcs
 _0814966C: .4byte 0x03005B60
 	thumb_func_end Phase2Task_ShredSplit
 
@@ -7675,7 +7675,7 @@ _08149A2E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08149A4C: .4byte 0x085A8860
+_08149A4C: .4byte sGridSquares_Funcs
 _08149A50: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Shuffle
 
@@ -7813,7 +7813,7 @@ _08149B3E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08149B5C: .4byte 0x085A886C
+_08149B5C: .4byte sAngledWipes_Funcs
 _08149B60: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Slice
 
