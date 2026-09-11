@@ -1,3 +1,5 @@
+    .globl sApprenticeFirstMeetingTexts
+sApprenticeFirstMeetingTexts: @ 0x085DC51C
 	.4byte gText_ApprenticePleaseTeach0
 	.4byte gText_ApprenticeRejectTeaching0
 	.4byte gText_ApprenticeWhichLevelMode0
@@ -62,6 +64,8 @@
 	.4byte gText_ApprenticeRejectTeaching15
 	.4byte gText_ApprenticeWhichLevelMode15
 	.4byte gText_ApprenticeLevelModeThanks15
+    .globl sApprenticeWhichMonTexts
+sApprenticeWhichMonTexts: @ 0x085DC61C
 	.4byte gText_ApprenticeWhichMon0
 	.4byte gText_ApprenticeMonThanks0
 	.4byte gText_ApprenticeWhichMon1
@@ -94,6 +98,8 @@
 	.4byte gText_ApprenticeMonThanks14
 	.4byte gText_ApprenticeWhichMon15
 	.4byte gText_ApprenticeMonThanks15
+    .globl sApprenticeHeldItemTexts
+sApprenticeHeldItemTexts: @ 0x085DC69C
 	.4byte gText_ApprenticeWhatHeldItem0
 	.4byte gText_ApprenticeHoldNothing0
 	.4byte gText_ApprenticeThanksNoHeldItem0
@@ -174,6 +180,8 @@
 	.4byte gText_ApprenticeThanksNoHeldItem15
 	.4byte gText_ApprenticeThanksHeldItem15
 	.4byte gText_ApprenticeItemAlreadyRecommended15
+    .globl sApprenticeWhichMoveTexts
+sApprenticeWhichMoveTexts: @ 0x085DC7DC
 	.4byte gText_ApprenticeWhichMove0
 	.4byte gText_ApprenticeMoveThanks0
 	.4byte gText_ApprenticeWhichMove1
@@ -206,6 +214,8 @@
 	.4byte gText_ApprenticeMoveThanks14
 	.4byte gText_ApprenticeWhichMove15
 	.4byte gText_ApprenticeMoveThanks15
+    .globl sApprenticeWhichMonFirstTexts
+sApprenticeWhichMonFirstTexts: @ 0x085DC85C
 	.4byte gText_ApprenticeWhichMonFirst0
 	.4byte gText_ApprenticeMonFirstThanks0
 	.4byte gText_ApprenticeWhichMonFirst1
@@ -238,6 +248,8 @@
 	.4byte gText_ApprenticeMonFirstThanks14
 	.4byte gText_ApprenticeWhichMonFirst15
 	.4byte gText_ApprenticeMonFirstThanks15
+    .globl sApprenticePickWinSpeechTexts
+sApprenticePickWinSpeechTexts: @ 0x085DC8DC
 	.4byte gText_ApprenticePickWinSpeech0
 	.4byte gText_ApprenticeWinSpeechThanks0
 	.4byte gText_ApprenticePickWinSpeech1
@@ -270,6 +282,8 @@
 	.4byte gText_ApprenticeWinSpeechThanks14
 	.4byte gText_ApprenticePickWinSpeech15
 	.4byte gText_ApprenticeWinSpeechThanks15
+    .globl sApprenticeChallengeTexts
+sApprenticeChallengeTexts: @ 0x085DC95C
 	.4byte gText_ApprenticeChallenge0
 	.4byte gText_ApprenticeChallenge1
 	.4byte gText_ApprenticeChallenge2

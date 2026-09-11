@@ -76,7 +76,7 @@ _0819F8C8:
 _0819F914: .4byte 0x03005AF0
 _0819F918: .4byte 0x02021C40
 _0819F91C: .4byte 0x02021C54
-_0819F920: .4byte 0x085DC95C
+_0819F920: .4byte sApprenticeChallengeTexts
 _0819F924: .4byte 0x02021C7C
 	thumb_func_end CopyFriendsApprenticeChallengeText
 
@@ -2259,7 +2259,7 @@ PrintMessage: @ 0x081A0938
 	b _081A0B2E
 	.align 2, 0
 _081A0950: .4byte 0x02037284
-_081A0954: .4byte 0x085DC61C
+_081A0954: .4byte sApprenticeWhichMonTexts
 _081A0958: .4byte 0x03005AF0
 _081A095C:
 	cmp r0, #7
@@ -2273,7 +2273,7 @@ _081A095C:
 	adds r1, #4
 	b _081A0B2E
 	.align 2, 0
-_081A0970: .4byte 0x085DC61C
+_081A0970: .4byte sApprenticeWhichMonTexts
 _081A0974: .4byte 0x03005AF0
 _081A0978:
 	cmp r0, #8
@@ -2286,7 +2286,7 @@ _081A0978:
 	lsls r0, r0, #3
 	b _081A0B2E
 	.align 2, 0
-_081A098C: .4byte 0x085DC7DC
+_081A098C: .4byte sApprenticeWhichMoveTexts
 _081A0990: .4byte 0x03005AF0
 _081A0994:
 	cmp r0, #9
@@ -2300,7 +2300,7 @@ _081A0994:
 	adds r1, #4
 	b _081A0B2E
 	.align 2, 0
-_081A09A8: .4byte 0x085DC7DC
+_081A09A8: .4byte sApprenticeWhichMoveTexts
 _081A09AC: .4byte 0x03005AF0
 _081A09B0:
 	cmp r0, #4
@@ -2313,7 +2313,7 @@ _081A09B0:
 	lsls r0, r0, #3
 	b _081A0B2E
 	.align 2, 0
-_081A09C4: .4byte 0x085DC85C
+_081A09C4: .4byte sApprenticeWhichMonFirstTexts
 _081A09C8: .4byte 0x03005AF0
 _081A09CC:
 	cmp r0, #5
@@ -2327,7 +2327,7 @@ _081A09CC:
 	adds r1, #4
 	b _081A0B2E
 	.align 2, 0
-_081A09E0: .4byte 0x085DC85C
+_081A09E0: .4byte sApprenticeWhichMonFirstTexts
 _081A09E4: .4byte 0x03005AF0
 _081A09E8:
 	cmp r0, #0xa
@@ -2342,7 +2342,7 @@ _081A09E8:
 	lsls r0, r0, #2
 	b _081A0A9E
 	.align 2, 0
-_081A0A00: .4byte 0x085DC69C
+_081A0A00: .4byte sApprenticeHeldItemTexts
 _081A0A04: .4byte 0x03005AF0
 _081A0A08:
 	cmp r0, #0xb
@@ -2355,7 +2355,7 @@ _081A0A08:
 	lsls r0, r0, #3
 	b _081A0B2E
 	.align 2, 0
-_081A0A1C: .4byte 0x085DC8DC
+_081A0A1C: .4byte sApprenticePickWinSpeechTexts
 _081A0A20: .4byte 0x03005AF0
 _081A0A24:
 	cmp r0, #0xc
@@ -2371,7 +2371,7 @@ _081A0A24:
 	adds r2, #0xc
 	b _081A0A9E
 	.align 2, 0
-_081A0A3C: .4byte 0x085DC69C
+_081A0A3C: .4byte sApprenticeHeldItemTexts
 _081A0A40: .4byte 0x03005AF0
 _081A0A44:
 	cmp r0, #0xd
@@ -2387,7 +2387,7 @@ _081A0A44:
 	adds r2, #4
 	b _081A0A9E
 	.align 2, 0
-_081A0A5C: .4byte 0x085DC69C
+_081A0A5C: .4byte sApprenticeHeldItemTexts
 _081A0A60: .4byte 0x03005AF0
 _081A0A64:
 	ldrh r0, [r1]
@@ -2404,7 +2404,7 @@ _081A0A64:
 	adds r2, #0x10
 	b _081A0A9E
 	.align 2, 0
-_081A0A80: .4byte 0x085DC69C
+_081A0A80: .4byte sApprenticeHeldItemTexts
 _081A0A84: .4byte 0x03005AF0
 _081A0A88:
 	cmp r0, #0xe
@@ -2423,7 +2423,7 @@ _081A0A9E:
 	ldr r1, [r0]
 	b _081A0B42
 	.align 2, 0
-_081A0AA4: .4byte 0x085DC69C
+_081A0AA4: .4byte sApprenticeHeldItemTexts
 _081A0AA8: .4byte 0x03005AF0
 _081A0AAC:
 	cmp r0, #0xf
@@ -2437,7 +2437,7 @@ _081A0AAC:
 	adds r1, #4
 	b _081A0B2E
 	.align 2, 0
-_081A0AC0: .4byte 0x085DC8DC
+_081A0AC0: .4byte sApprenticePickWinSpeechTexts
 _081A0AC4: .4byte 0x03005AF0
 _081A0AC8:
 	cmp r0, #0
@@ -2450,7 +2450,7 @@ _081A0AC8:
 	lsls r0, r0, #4
 	b _081A0B2E
 	.align 2, 0
-_081A0ADC: .4byte 0x085DC51C
+_081A0ADC: .4byte sApprenticeFirstMeetingTexts
 _081A0AE0: .4byte 0x03005AF0
 _081A0AE4:
 	cmp r0, #1
@@ -2464,7 +2464,7 @@ _081A0AE4:
 	adds r1, #4
 	b _081A0B2E
 	.align 2, 0
-_081A0AF8: .4byte 0x085DC51C
+_081A0AF8: .4byte sApprenticeFirstMeetingTexts
 _081A0AFC: .4byte 0x03005AF0
 _081A0B00:
 	cmp r0, #2
@@ -2478,7 +2478,7 @@ _081A0B00:
 	adds r1, #8
 	b _081A0B2E
 	.align 2, 0
-_081A0B14: .4byte 0x085DC51C
+_081A0B14: .4byte sApprenticeFirstMeetingTexts
 _081A0B18: .4byte 0x03005AF0
 _081A0B1C:
 	cmp r0, #3
@@ -2495,7 +2495,7 @@ _081A0B2E:
 	ldr r1, [r0]
 	b _081A0B42
 	.align 2, 0
-_081A0B34: .4byte 0x085DC51C
+_081A0B34: .4byte sApprenticeFirstMeetingTexts
 _081A0B38: .4byte 0x03005AF0
 _081A0B3C:
 	bl EnableBothScriptContexts
