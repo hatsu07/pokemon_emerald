@@ -25,7 +25,7 @@ CB2_BuyMenu: @ 0x080DEFF0
 	.align 2, 0
 _080DF018: .4byte 0x02039C00
 _080DF01C: .4byte gShopData_085629BC
-_080DF020: .4byte 0x08562994
+_080DF020: .4byte sShopMenuActions_BuySellQuit
 _080DF024:
 	ldr r0, _080DF088
 	bl AddWindow
@@ -73,7 +73,7 @@ _080DF032:
 	bx r1
 	.align 2, 0
 _080DF088: .4byte gShopData_085629C4
-_080DF08C: .4byte 0x085629AC
+_080DF08C: .4byte sShopMenuActions_BuyQuit
 _080DF090: .4byte 0x02039C00
 _080DF094: .4byte Task_ShopMenu
 	thumb_func_end CB2_BuyMenu
@@ -2495,7 +2495,7 @@ BuyMenuConfirmPurchase: @ 0x080E03F8
 	bx r0
 	.align 2, 0
 _080E0420: .4byte gShopData_08562A2C
-_080E0424: .4byte 0x0856298C
+_080E0424: .4byte sShopPurchaseYesNoFuncs
 	thumb_func_end BuyMenuConfirmPurchase
 
 	thumb_func_start BuyMenuTryMakePurchase

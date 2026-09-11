@@ -303,7 +303,7 @@ GetTrainerApproachDistance: @ 0x080B3548
 	lsrs r0, r0, #0x18
 	b _080B35E8
 	.align 2, 0
-_080B35A0: .4byte 0x0852B3D8
+_080B35A0: .4byte sDirectionalApproachDistanceFuncs
 _080B35A4:
 	adds r0, r6, #0
 	b _080B35E8
@@ -347,7 +347,7 @@ _080B35E8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B35F4: .4byte 0x0852B3D8
+_080B35F4: .4byte sDirectionalApproachDistanceFuncs
 	thumb_func_end GetTrainerApproachDistance
 
 	thumb_func_start GetTrainerApproachDistanceSouth
@@ -742,7 +742,7 @@ _080B38C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B38CC: .4byte 0x0852B3E8
+_080B38CC: .4byte sTrainerSeeFuncList
 	thumb_func_end Task_RunTrainerSeeFuncList
 
 	thumb_func_start TrainerSeeIdle

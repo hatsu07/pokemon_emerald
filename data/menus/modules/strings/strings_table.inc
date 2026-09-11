@@ -1,7 +1,11 @@
+    .globl sDirectionalApproachDistanceFuncs
+sDirectionalApproachDistanceFuncs: @ 0x0852B3D8
 	.4byte GetTrainerApproachDistanceSouth
 	.4byte GetTrainerApproachDistanceNorth
 	.4byte GetTrainerApproachDistanceWest
 	.4byte GetTrainerApproachDistanceEast
+    .globl sTrainerSeeFuncList
+sTrainerSeeFuncList: @ 0x0852B3E8
 	.4byte TrainerSeeIdle
 	.4byte TrainerExclamationMark
 	.4byte WaitTrainerExclamationMark

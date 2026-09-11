@@ -2654,7 +2654,7 @@ ShowRegistryMenuActions: @ 0x080EAB80
 	.align 2, 0
 _080EABE8: .4byte 0x03005B68
 _080EABEC: .4byte 0x08568B20
-_080EABF0: .4byte 0x08568AF4
+_080EABF0: .4byte sRegistryMenuActions
 _080EABF4: .4byte HandleRegistryMenuActionsInput
 	thumb_func_end ShowRegistryMenuActions
 
@@ -2694,7 +2694,7 @@ _080EAC3A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAC40: .4byte 0x08568AF4
+_080EAC40: .4byte sRegistryMenuActions
 	thumb_func_end HandleRegistryMenuActionsInput
 
 	thumb_func_start ShowRegistryMenuDeleteConfirmation
@@ -2758,7 +2758,7 @@ ShowRegistryMenuDeleteYesNo: @ 0x080EACB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EACD0: .4byte 0x08568B04
+_080EACD0: .4byte sDeleteRegistryYesNoFuncs
 	thumb_func_end ShowRegistryMenuDeleteYesNo
 
 	thumb_func_start DeleteRegistry_Yes_Callback

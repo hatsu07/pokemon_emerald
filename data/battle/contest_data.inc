@@ -114,14 +114,20 @@ gContestData_08562970: @ 0x08562970
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
 	.2byte 0x0001, 0xFFFF, 0x0000, 0x0001, 0xFFFF, 0x00FF, 0x0001, 0xFFFF
 	.2byte 0x00FF, 0x0001, 0xFF00, 0x00FF, 0x0001, 0x0000
+    .globl sShopPurchaseYesNoFuncs
+sShopPurchaseYesNoFuncs: @ 0x0856298C
 	.4byte BuyMenuTryMakePurchase
 	.4byte BuyMenuReturnToItemList
+    .globl sShopMenuActions_BuySellQuit
+sShopMenuActions_BuySellQuit: @ 0x08562994
 	.4byte gText_ShopBuy
 	.4byte Task_HandleShopMenuBuy
 	.4byte gText_ShopSell
 	.4byte Task_HandleShopMenuSell
 	.4byte gText_ShopQuit
 	.4byte Task_HandleShopMenuQuit
+    .globl sShopMenuActions_BuyQuit
+sShopMenuActions_BuyQuit: @ 0x085629AC
 	.4byte gText_ShopBuy
 	.4byte Task_HandleShopMenuBuy
 	.4byte gText_ShopQuit

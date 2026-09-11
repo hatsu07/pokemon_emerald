@@ -6785,7 +6785,7 @@ _0808732C:
 	bx r0
 	.align 2, 0
 _08087334: .4byte gOverworldData_0830FD4C
-_08087338: .4byte 0x0830FD14
+_08087338: .4byte sLinkPlayerMovementModes
 	thumb_func_end SetPlayerFacingDirection
 
 	thumb_func_start MovementEventModeCB_Normal
@@ -6804,7 +6804,7 @@ MovementEventModeCB_Normal: @ 0x0808733C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08087358: .4byte 0x0830FD20
+_08087358: .4byte sLinkPlayerFacingHandlers
 	thumb_func_end MovementEventModeCB_Normal
 
 	thumb_func_start MovementEventModeCB_Ignored
@@ -6829,7 +6829,7 @@ MovementEventModeCB_Normal_2: @ 0x08087360
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808737C: .4byte 0x0830FD20
+_0808737C: .4byte sLinkPlayerFacingHandlers
 	thumb_func_end MovementEventModeCB_Normal_2
 
 	thumb_func_start FacingHandler_DoNothing
