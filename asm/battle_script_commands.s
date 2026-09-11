@@ -11676,7 +11676,7 @@ _0804B8D8: .4byte 0xFFFBFF3F
 _0804B910: .4byte 0x02024118
 _0804B914: .4byte gBattleScriptsForMoveEffects
 _0804B918: .4byte 0x02023EB8
-_0804B91C: .4byte 0x08289E05
+_0804B91C: .4byte BattleScript_FlushMessageBox
 _0804B920:
 	ldr r2, _0804B938
 	ldr r0, _0804B93C
@@ -11840,7 +11840,7 @@ _0804BA78: .4byte 0x02024020
 _0804BA7C: .4byte gBattleMoves
 _0804BA80: .4byte 0x02023E8E
 _0804BA84: .4byte 0x02023EB8
-_0804BA88: .4byte 0x08289395
+_0804BA88: .4byte BattleScript_RageIsBuilding
 .Latk49_moveend_Case1:
 	ldr r4, _0804BB28
 	ldr r6, _0804BB2C
@@ -11930,7 +11930,7 @@ _0804BB34: .4byte 0x02024020
 _0804BB38: .4byte 0x02023F20
 _0804BB3C: .4byte 0x02023D08
 _0804BB40: .4byte 0x02023EB8
-_0804BB44: .4byte 0x0828980A
+_0804BB44: .4byte BattleScript_DefrostedViaFireMove
 .Latk49_moveend_Case2:
 	ldr r0, _0804BB68
 	ldrb r1, [r0]

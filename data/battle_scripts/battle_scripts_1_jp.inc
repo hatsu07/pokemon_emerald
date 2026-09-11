@@ -3161,6 +3161,8 @@ BattleScript_SuccessForceOut: @ 0x08289360
 	bs_printstring 0x0062
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_RageIsBuilding
+BattleScript_RageIsBuilding: @ 0x08289395
 	bs_printstring 0x0083
 	bs_waitmessage 0x0040
 	bs_return
@@ -3503,6 +3505,8 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
 	bs_return
+	.global BattleScript_DefrostedViaFireMove
+BattleScript_DefrostedViaFireMove: @ 0x0828980A
 	bs_printstring 0x0034
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x00
@@ -4078,6 +4082,8 @@ BattleScript_BerryFocusEnergyEnd2: @ 0x08289DF1
 BattleScript_ActionSelectionItemsCantBeUsed: @ 0x08289E01
 	bs_printselectionstring 0x0143
 	bs_endselectionscript
+	.global BattleScript_FlushMessageBox
+BattleScript_FlushMessageBox: @ 0x08289E05
 	bs_printstring 0x0130
 	bs_return
 	.global BattleScript_PalacePrintFlavorText
