@@ -418,7 +418,7 @@ SetBattlePyramidRewardItem: @ 0x081A8EFC
 _081A8F38: .4byte 0x03005AF0
 _081A8F3C: .4byte 0x00000CA9
 _081A8F40: .4byte 0x00000E1A
-_081A8F44: .4byte 0x085DF76C
+_081A8F44: .4byte sLongStreakRewardItems
 _081A8F48: .4byte 0x00000E18
 _081A8F4C:
 	bl Random
@@ -440,7 +440,7 @@ _081A8F6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8F74: .4byte 0x085DF760
+_081A8F74: .4byte sShortStreakRewardItems
 _081A8F78: .4byte 0x00000E18
 	thumb_func_end SetBattlePyramidRewardItem
 
@@ -632,8 +632,8 @@ _081A90E8: .4byte 0x00000E1A
 _081A90EC: .4byte 0x02037292
 _081A90F0: .4byte sPyramidFloorTemplates
 _081A90F4: .4byte 0x00000E22
-_081A90F8: .4byte 0x085DF372
-_081A90FC: .4byte 0x085DF2F4
+_081A90F8: .4byte sPickupItemOffsets
+_081A90FC: .4byte sPickupItemSlots
 _081A9100: .4byte 0x02037278
 _081A9104: .4byte 0x0203727A
 _081A9108: .4byte sPickupItemsLvlOpen
@@ -765,7 +765,7 @@ ShowPostBattleHintText: @ 0x081A919C
 _081A91EC: .4byte 0x03005AEC
 _081A91F0: .4byte 0x02036FF0
 _081A91F4: .4byte 0x03005B50
-_081A91F8: .4byte sTrainerClassEncounterMusic
+_081A91F8: .4byte sTrainerTextGroups
 _081A91FC: .4byte 0x0203B954
 _081A9200:
 	adds r6, #1
@@ -817,9 +817,9 @@ _081A9250:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A925C: .4byte sTrainerClassEncounterMusic
+_081A925C: .4byte sTrainerTextGroups
 _081A9260: .4byte 0x0203B954
-_081A9264: .4byte 0x085DF710
+_081A9264: .4byte sHintTextTypes
 _081A9268: .4byte 0x02036FF0
 _081A926C: .4byte 0x03005B50
 _081A9270: .4byte .LShowPostBattleHintText_JumpTable
@@ -2187,7 +2187,7 @@ _081A9CD0:
 	.align 2, 0
 _081A9CDC: .4byte gFacilityClassToTrainerClass
 _081A9CE0: .4byte 0x0203B954
-_081A9CE4: .4byte 0x085DF37C
+_081A9CE4: .4byte sTrainerClassEncounterMusic
 _081A9CE8:
 	adds r1, #4
 	adds r4, #1
@@ -3581,7 +3581,7 @@ _081AA738:
 _081AA744: .4byte 0x03005AF0
 _081AA748: .4byte 0x00000E22
 _081AA74C: .4byte 0x00000E24
-_081AA750: .4byte 0x085DEE8D
+_081AA750: .4byte sPyramidFloorTemplates + 0x5
 _081AA754: .4byte 0x00000E26
 _081AA758: .4byte 0x00000E28
 	thumb_func_end GetPyramidFloorLayoutOffsets
@@ -3619,8 +3619,8 @@ _081AA788:
 _081AA794: .4byte 0x03005AF0
 _081AA798: .4byte 0x00000E28
 _081AA79C: .4byte 0x00000CB2
-_081AA7A0: .4byte 0x085DEFCC
-_081AA7A4: .4byte 0x085DEF88
+_081AA7A0: .4byte sFloorTemplateOffsets
+_081AA7A4: .4byte sPyramidFloorTemplateOptions
 _081AA7A8:
 	adds r0, #2
 	adds r2, #1
