@@ -304,19 +304,19 @@ _0813414C: .4byte gBirchBagTilemap
 _08134150: .4byte 0x06003000
 _08134154: .4byte gBirchGrassTilemap
 _08134158: .4byte 0x06003800
-_0813415C: .4byte 0x08590C10
-_08134160: .4byte 0x08590BDC
+_0813415C: .4byte gStarterChooseBgTemplates
+_08134160: .4byte gStarterChooseWindowTemplates
 _08134164: .4byte gBirchBagGrass_Pal
-_08134168: .4byte 0x08590CE8
-_0813416C: .4byte 0x08590CF8
-_08134170: .4byte 0x08590D08
+_08134168: .4byte gStarterChoosePokeballSpriteSheet
+_0813416C: .4byte gStarterChooseCircleSpriteSheet
+_08134170: .4byte gStarterChooseSpritePalettes
 _08134174: .4byte VblankCB_StarterChoose
 _08134178: .4byte MainCallback2_StarterChoose
 _0813417C: .4byte Task_StarterChoose1
 _08134180: .4byte 0x03005B60
-_08134184: .4byte 0x08590D20
+_08134184: .4byte gStarterChooseHandSpriteTemplate
 _08134188: .4byte 0x020205AC
-_0813418C: .4byte 0x08590D38
+_0813418C: .4byte gStarterChoosePokeballSpriteTemplate
 _08134190: .4byte gStarterPokemonSpritePositions
 _08134194: .4byte 0x030011F8
 	thumb_func_end CB2_ChooseStarter
@@ -441,7 +441,7 @@ Task_StarterChoose2: @ 0x08134214
 	.align 2, 0
 _08134290: .4byte 0x03005B60
 _08134294: .4byte 0x03002360
-_08134298: .4byte 0x08590D50
+_08134298: .4byte gStarterChooseCircleSpriteTemplate
 _0813429C: .4byte gStarterPokemonSpritePositions
 _081342A0: .4byte 0x020205AC
 _081342A4: .4byte 0x08590CE0
