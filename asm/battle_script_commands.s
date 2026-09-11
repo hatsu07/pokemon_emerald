@@ -4034,7 +4034,7 @@ _08047C54: .4byte 0x02024020
 _08047C58: .4byte 0x02023E98
 _08047C5C: .4byte 0x02023D08
 _08047C60: .4byte 0x02023EB8
-_08047C64: .4byte BattleScript_FocusBandActivates
+_08047C64: .4byte BattleScript_SubstituteFade
 _08047C68:
 	ldr r0, _08047CA8
 	ldr r2, [r0]
@@ -4616,7 +4616,7 @@ _080480E4: .4byte 0x02023D28
 _080480E8: .4byte 0x02023EB0
 _080480EC: .4byte 0x02023EB3
 _080480F0: .4byte 0x02023EB8
-_080480F4: .4byte 0x08289D9E
+_080480F4: .4byte BattleScript_FocusBandActivates
 _080480F8:
 	adds r2, r6, #0
 	ldrb r5, [r2]
@@ -4645,7 +4645,7 @@ _08048108:
 	b _080481BE
 	.align 2, 0
 _08048128: .4byte 0x02023EB8
-_0804812C: .4byte 0x08289756
+_0804812C: .4byte BattleScript_OneHitKOMsg
 _08048130:
 	movs r0, #0x40
 	ands r0, r5
@@ -4660,7 +4660,7 @@ _08048130:
 	b _080481BE
 	.align 2, 0
 _08048148: .4byte 0x02023EB8
-_0804814C: .4byte 0x0828974F
+_0804814C: .4byte BattleScript_EnduredMsg
 _08048150:
 	movs r0, #0x80
 	ands r0, r5
@@ -4691,7 +4691,7 @@ _08048184: .4byte 0x02023D28
 _08048188: .4byte 0x02023EB0
 _0804818C: .4byte 0x02023EB3
 _08048190: .4byte 0x02023EB8
-_08048194: .4byte 0x08289D9E
+_08048194: .4byte BattleScript_FocusBandActivates
 _08048198:
 	movs r0, #0x20
 	ands r0, r5

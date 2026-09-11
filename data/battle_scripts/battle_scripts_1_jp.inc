@@ -3452,9 +3452,13 @@ BattleScript_SelectingImprisonedMoveInPalace: @ 0x0828970D
 	bs_orword 0x02023F24, 0x00800C00
 	bs_swapattackerwithtarget
 	bs_return
+	.global BattleScript_EnduredMsg
+BattleScript_EnduredMsg: @ 0x0828974F
 	bs_printstring 0x0099
 	bs_waitmessage 0x0040
 	bs_return
+	.global BattleScript_OneHitKOMsg
+BattleScript_OneHitKOMsg: @ 0x08289756
 	bs_printstring 0x00DA
 	bs_waitmessage 0x0040
 	bs_return
@@ -3924,8 +3928,8 @@ BattleScript_IgnoresAndHitsItself: @ 0x08289C78
 	bs_printstring 0x0117
 	bs_waitmessage 0x0040
 	bs_goto 0x0828985C
-	.global BattleScript_FocusBandActivates
-BattleScript_FocusBandActivates: @ 0x08289C83
+	.global BattleScript_SubstituteFade
+BattleScript_SubstituteFade: @ 0x08289C83
 	bs_playanimation 0x00, 0x02, 0x00000000
 	bs_printstring 0x0081
 	bs_return
@@ -4055,6 +4059,8 @@ BattleScript_ItemHealHP_Ret: @ 0x08289D7F
 BattleScript_SelectingNotAllowedMoveChoiceItem: @ 0x08289D9A
 	bs_printselectionstring 0x012E
 	bs_endselectionscript
+	.global BattleScript_FocusBandActivates
+BattleScript_FocusBandActivates: @ 0x08289D9E
 	bs_playanimation 0x00, 0x09, 0x00000000
 	bs_printstring 0x012F
 	bs_waitmessage 0x0040
