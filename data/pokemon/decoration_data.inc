@@ -334,10 +334,16 @@ gDecorationData_085821A0: @ 0x085821A0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xE0, 0xA6, 0x03, 0x02, 0xE5, 0x0B, 0x00, 0x00
+    .globl sPlaceDecorationYesNoFunctions
+sPlaceDecorationYesNoFunctions: @ 0x085821A8
 	.4byte PlaceDecoration
 	.4byte ContinueDecorating
+    .globl sCancelDecoratingYesNoFunctions
+sCancelDecoratingYesNoFunctions: @ 0x085821B0
 	.4byte CancelDecorating
 	.4byte ContinueDecorating
+    .globl sPlacePutAwayYesNoFunctions
+sPlacePutAwayYesNoFunctions: @ 0x085821B8
 	.4byte AttemptPlaceDecoration
 	.4byte AttemptCancelPlaceDecoration
 	.4byte AttemptPutAwayDecoration
@@ -368,6 +374,8 @@ gDecorationData_085821D8: @ 0x085821D8
 	.2byte 0x7FFF, 0x0000, 0x530E, 0x677F, 0x4A9B, 0x3A19, 0x296F, 0x398C
 	.2byte 0x20E5, 0x29B4, 0x1CC9, 0x6F39, 0x2F1F, 0x2E77, 0x2D9F, 0x2118
 	.2byte 0x7FFF, 0x0000
+    .globl sReturnDecorationYesNoFunctions
+sReturnDecorationYesNoFunctions: @ 0x0858222C
 	.4byte PutAwayDecoration
 	.4byte ContinuePuttingAwayDecorations
 	@ pret/pokeemerald-jp direct xref for 0x08582234: decoration.s: StopPuttingAwayDecorationsPrompt

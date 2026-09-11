@@ -4147,7 +4147,7 @@ PlaceDecorationPrompt: @ 0x081289AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081289C8: .4byte 0x085821A8
+_081289C8: .4byte sPlaceDecorationYesNoFunctions
 	thumb_func_end PlaceDecorationPrompt
 
 	thumb_func_start PlaceDecoration
@@ -4364,7 +4364,7 @@ CancelDecoratingPrompt: @ 0x08128B60
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128B7C: .4byte 0x085821B0
+_08128B7C: .4byte sCancelDecoratingYesNoFunctions
 	thumb_func_end CancelDecoratingPrompt
 
 	thumb_func_start CancelDecorating
@@ -4743,7 +4743,7 @@ _08128E26:
 _08128E38: .4byte 0x03005B68
 _08128E3C: .4byte 0x020205AC
 _08128E40: .4byte 0x0203A704
-_08128E44: .4byte 0x085821B8
+_08128E44: .4byte sPlacePutAwayYesNoFunctions
 _08128E48:
 	cmp r0, #2
 	bne _08128E68
@@ -4759,7 +4759,7 @@ _08128E56:
 	bl _call_via_r1
 	b _08128F9A
 	.align 2, 0
-_08128E64: .4byte 0x085821B8
+_08128E64: .4byte sPlacePutAwayYesNoFunctions
 _08128E68:
 	ldr r2, _08128FA4
 	ldrh r1, [r2, #0x2c]
@@ -7278,7 +7278,7 @@ ReturnDecorationPrompt: @ 0x0812A1AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A1C8: .4byte 0x0858222C
+_0812A1C8: .4byte sReturnDecorationYesNoFunctions
 	thumb_func_end ReturnDecorationPrompt
 
 	thumb_func_start PutAwayDecoration
