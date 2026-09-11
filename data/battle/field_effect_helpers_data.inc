@@ -19,8 +19,12 @@ gFieldEffectHelpersData_085ACA4A: @ 0x085ACA4A
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0004, 0x0004, 0x0004, 0x0010, 0x0000
+    .globl gFadeFootprintsTireTracksFuncs
+gFadeFootprintsTireTracksFuncs: @ 0x085ACA54
 	.4byte FadeFootprintsTireTracks_Step0
 	.4byte FadeFootprintsTireTracks_Step1
+    .globl gAshFieldEffectFuncs
+gAshFieldEffectFuncs: @ 0x085ACA5C
 	.4byte UpdateAshFieldEffect_Step0
 	.4byte UpdateAshFieldEffect_Step1
 	.4byte UpdateAshFieldEffect_Step2

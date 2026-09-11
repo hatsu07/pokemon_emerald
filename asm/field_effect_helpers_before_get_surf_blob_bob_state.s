@@ -1770,7 +1770,7 @@ UpdateFootprintsTireTracksFieldEffect: @ 0x08154B9C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08154BB4: .4byte 0x085ACA54
+_08154BB4: .4byte gFadeFootprintsTireTracksFuncs
 	thumb_func_end UpdateFootprintsTireTracksFieldEffect
 
 	thumb_func_start FadeFootprintsTireTracks_Step0
@@ -2814,7 +2814,7 @@ UpdateAshFieldEffect: @ 0x0815539C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081553B4: .4byte 0x085ACA5C
+_081553B4: .4byte gAshFieldEffectFuncs
 	thumb_func_end UpdateAshFieldEffect
 
 	thumb_func_start UpdateAshFieldEffect_Step0
