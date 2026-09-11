@@ -1664,6 +1664,8 @@ gText_Mind: @ 0x085ABDA3
 	.space 0x4 - (. - gText_Mind)
 	.endif
 	@ Decoded text from ROM range: offset=0x5ABDA7, size=0x3
+	.globl gText_Skill
+gText_Skill: @ 0x085ABDA7
 	.string "わざ{EOS}"
 
 	@ src/battle_message.c:1518 gText_Body

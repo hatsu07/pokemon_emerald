@@ -104,6 +104,9 @@ gFrontierUtilData_085DD578: @ 0x085DD578
 	.if (. - gFrontierUtilData_085DD578) != 0x137
 	.error "gFrontierUtilData_085DD578 must retain its original byte length"
 	.endif
+	.globl sMindRatings
+	.set sMindRatings, gFrontierUtilData_085DD578 + 0x80
+	@ Battle Arena move mind-rating table; alias into preserved data.
 	@ RAW_BYTE_CLASS: UNRESOLVED_U8_BLOCK
 	@ 0x085DD6AF-0x085DD763 (0xB5 bytes): role not yet proven; preserve exactly.
 	.byte 0x01, 0x00, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0xFF, 0x01

@@ -18,7 +18,7 @@ CallBattleArenaFunction: @ 0x081A4E28
 
 	bx r0
 	.align 2, 0
-_081A4E40: .4byte 0x085DD7BC
+_081A4E40: .4byte sArenaFunctions
 _081A4E44: .4byte 0x02037280
 	thumb_func_end CallBattleArenaFunction
 
@@ -80,7 +80,7 @@ _081A4E64: .4byte .LBattleArena_ShowJudgmentWindow_JumpTable
 	.align 2, 0
 _081A4ECC: .4byte 0x7FFFFF1C
 _081A4ED0: .4byte 0x00003F3E
-_081A4ED4: .4byte 0x085DD7AC
+_081A4ED4: .4byte sBattleArenaJudgmentSymbolsSpriteSheet
 _081A4ED8: .4byte gBattleArenaJudgmentSymbolsPalette
 _081A4EDC: .4byte 0x02022AD8
 _081A4EE0: .4byte 0x02022ADA
@@ -158,7 +158,7 @@ _081A4F88: .4byte 0x02022AE0
 _081A4F8C: .4byte gBattleArenaData_085ABD9D
 _081A4F90: .4byte gBattleArenaData_085ABDA0
 _081A4F94: .4byte gText_Mind
-_081A4F98: .4byte 0x085ABDA7
+_081A4F98: .4byte gText_Skill
 _081A4F9C: .4byte gText_Body
 _081A4FA0: .4byte gBattleArenaData_085ABDAE
 .LBattleArena_ShowJudgmentWindow_Case3:
@@ -581,7 +581,7 @@ BattleArena_AddMindPoints: @ 0x081A52D8
 	bx lr
 	.align 2, 0
 _081A52FC: .4byte 0x02024140
-_081A5300: .4byte 0x085DD5F8
+_081A5300: .4byte sMindRatings
 _081A5304: .4byte 0x02023E8E
 	thumb_func_end BattleArena_AddMindPoints
 
@@ -1144,7 +1144,7 @@ SetArenaRewardItem: @ 0x081A56F8
 _081A5734: .4byte 0x03005AF0
 _081A5738: .4byte 0x00000CA9
 _081A573C: .4byte 0x00000DDA
-_081A5740: .4byte 0x085DD7E4
+_081A5740: .4byte sLongStreakPrizeItems
 _081A5744: .4byte 0x00000DD8
 _081A5748:
 	bl Random
@@ -1166,7 +1166,7 @@ _081A5766:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A5770: .4byte 0x085DD7D8
+_081A5770: .4byte sShortStreakPrizeItems
 _081A5774: .4byte 0x00000DD8
 	thumb_func_end SetArenaRewardItem
 
