@@ -1031,6 +1031,16 @@ gBattleTransitionMugshotTilemap: @ 0x085A8F80
 gBattleTransitionData_085A94E0: @ 0x085A94E0
 	@ analyzed canonical ROM range 0x085A94E0-0x085A9502
 gBattleTransitionPhase33RevealOrder: @ 0x085A94E0
+	.global gBattleTransitionFrontierLogoWiggleFuncs
+	.set gBattleTransitionFrontierLogoWiggleFuncs, gBattleTransitionPhase33RevealOrder - 0x60
+	.global gBattleTransitionFrontierLogoWaveFuncs
+	.set gBattleTransitionFrontierLogoWaveFuncs, gBattleTransitionPhase33RevealOrder - 0x48
+	.global gBattleTransitionFrontierSquaresFuncs
+	.set gBattleTransitionFrontierSquaresFuncs, gBattleTransitionPhase33RevealOrder - 0x38
+	.global gBattleTransitionFrontierSquaresSpiralFuncs
+	.set gBattleTransitionFrontierSquaresSpiralFuncs, gBattleTransitionPhase33RevealOrder - 0x28
+	.global gBattleTransitionFrontierSquaresScrollFuncs
+	.set gBattleTransitionFrontierSquaresScrollFuncs, gBattleTransitionPhase33RevealOrder - 0x14
 	@ tile reveal order used by Phase2_33_Func2 and Phase2_33_Func4
 	.byte 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x1B, 0x14, 0x0D, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01
 	.byte 0x00, 0x07, 0x0E, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x13, 0x0C, 0x0B, 0x0A, 0x09, 0x08, 0x0F

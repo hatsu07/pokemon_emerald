@@ -9083,7 +9083,7 @@ _0814A48E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814A4AC: .4byte 0x085A9480
+_0814A4AC: .4byte gBattleTransitionFrontierLogoWiggleFuncs
 _0814A4B0: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Swirl
 
@@ -9113,7 +9113,7 @@ _0814A4C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814A4E4: .4byte 0x085A9498
+_0814A4E4: .4byte gBattleTransitionFrontierLogoWaveFuncs
 _0814A4E8: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Wave
 
@@ -9491,7 +9491,7 @@ _0814A7C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814A7E0: .4byte 0x085A94A8
+_0814A7E0: .4byte gBattleTransitionFrontierSquaresFuncs
 _0814A7E4: .4byte 0x03005B60
 	thumb_func_end Phase2Task_WhiteFade
 
@@ -9521,7 +9521,7 @@ _0814A7FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814A818: .4byte 0x085A94B8
+_0814A818: .4byte gBattleTransitionFrontierSquaresSpiralFuncs
 _0814A81C: .4byte 0x03005B60
 	thumb_func_end Task_BattleTransitionMain
 
@@ -9551,7 +9551,7 @@ _0814A832:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814A850: .4byte 0x085A94CC
+_0814A850: .4byte gBattleTransitionFrontierSquaresScrollFuncs
 _0814A854: .4byte 0x03005B60
 	thumb_func_end TransitionPhase1_Task_RunFuncs
 
