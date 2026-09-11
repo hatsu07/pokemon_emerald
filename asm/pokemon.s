@@ -10681,7 +10681,7 @@ BufferStatRoseMessage: @ 0x0806C9E8
 _0806CA1C: .4byte 0x02023EB0
 _0806CA20: .4byte 0x0202415C
 _0806CA24: .4byte 0x02022C0C
-_0806CA28: .4byte 0x085AB08C
+_0806CA28: .4byte gStatNamesTable
 _0806CA2C: .4byte sStatsToRaise
 _0806CA30: .4byte 0x02022C1C
 _0806CA34: .4byte gText_StatRose

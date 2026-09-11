@@ -1222,6 +1222,8 @@ sText_ExclamationMark4: @ 0x085AB04E
 	.space 0x7 - (. - sText_ExclamationMark4)
 	.endif
 .elseif .L__inc_fragment_select_c3d2d9fd16ac == 8
+    .globl gStatNamesTable
+gStatNamesTable: @ 0x085AB08C
 	.4byte gText_BattleStatName_HP
 	.4byte gText_BattleStatName_Attack
 	.4byte gText_BattleStatName_Defense

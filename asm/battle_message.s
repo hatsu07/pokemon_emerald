@@ -2737,7 +2737,7 @@ _0814F7D4: .4byte 0x020243E8
 	ldr r1, [r0]
 	b _0814F862
 	.align 2, 0
-_0814F7E8: .4byte 0x085AB08C
+_0814F7E8: .4byte gStatNamesTable
 .LExpandBattleTextBuffPlaceholders_Case6:
 	adds r0, r5, r7
 	ldrb r1, [r0, #1]
