@@ -259,7 +259,7 @@ CallFallarborTentFunction: @ 0x081B9820
 CallFallarborTentFunction_ReturnTail: @ 0x081B9834
 	bx r0
 	.align 2, 0
-_081B9838: .4byte 0x085E1990
+_081B9838: .4byte sFallarborTentFuncs
 _081B983C: .4byte 0x02037280
 	thumb_func_end CallFallarborTentFunction_ReturnTail
 
@@ -463,7 +463,7 @@ CallSlateportTentFunction: @ 0x081B99A8
 CallSlateportTentFunction_ReturnTail: @ 0x081B99BC
 	bx r0
 	.align 2, 0
-_081B99C0: .4byte 0x085E19B0
+_081B99C0: .4byte sSlateportTentFuncs
 _081B99C4: .4byte 0x02037280
 	thumb_func_end CallSlateportTentFunction_ReturnTail
 

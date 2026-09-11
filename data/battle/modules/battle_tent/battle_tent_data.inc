@@ -13,6 +13,8 @@ gBattleTentData_085E198C: @ 0x085E198C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x08, 0x00, 0x00, 0x00
+    .globl sFallarborTentFuncs
+sFallarborTentFuncs: @ 0x085E1990
 	.4byte InitFallarborTentChallenge
 	.4byte GetFallarborTentPrize
 	.4byte SetFallarborTentPrize
@@ -27,6 +29,8 @@ gBattleTentData_085E19AC: @ 0x085E19AC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x15, 0x00, 0x00, 0x00
+    .globl sSlateportTentFuncs
+sSlateportTentFuncs: @ 0x085E19B0
 	.4byte InitSlateportTentChallenge
 	.4byte GetSlateportTentPrize
 	.4byte SetSlateportTentPrize
