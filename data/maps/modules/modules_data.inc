@@ -322,9 +322,15 @@ sGoldSymbolFlags:
 	.4byte gPokeNewsTextLilycove_Ending
 	.4byte gPokeNewsTextBlendMaster_Ending
 	@ ANALYSIS: RAW_RANGE offset=0x568BF0, size=0xC
-	.byte 0x40, 0x1C, 0x02, 0x02, 0x54, 0x1C, 0x02, 0x02, 0x68, 0x1C, 0x02, 0x02
+	.globl gTVStringVarPtrs
+gTVStringVarPtrs: @ 0x08568BF0
+	.4byte gEwram_JP_02021C40
+	.4byte gEwram_JP_02021C54
+	.4byte gEwram_JP_02021C68
 	.global gTVTextPointerTable
 gTVTextPointerTable:
+	.globl sTVFanClubTextGroup
+sTVFanClubTextGroup: @ 0x08568BFC
 	.4byte gTVTextPointerTable_Entry000
 	.4byte gTVTextPointerTable_Entry001
 	.4byte gTVTextPointerTable_Entry002

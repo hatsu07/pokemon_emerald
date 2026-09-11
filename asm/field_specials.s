@@ -792,7 +792,7 @@ _081382FA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08138308: .4byte 0x08568BF0
+_08138308: .4byte gTVStringVarPtrs
 _0813830C: .4byte 0x020226A8
 	thumb_func_end GetLinkPartnerNames
 

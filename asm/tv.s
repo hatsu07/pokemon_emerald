@@ -6374,7 +6374,7 @@ _080EFCE4:
 	bl StringCopy
 	b _080EFD48
 	.align 2, 0
-_080EFCF8: .4byte 0x08568BF0
+_080EFCF8: .4byte gTVStringVarPtrs
 _080EFCFC: .4byte gStdStrings
 _080EFD00:
 	ldr r1, _080EFD14
@@ -6386,7 +6386,7 @@ _080EFD00:
 	bl StringCopy
 	b _080EFD48
 	.align 2, 0
-_080EFD14: .4byte 0x08568BF0
+_080EFD14: .4byte gTVStringVarPtrs
 _080EFD18: .4byte gStdStrings
 _080EFD1C:
 	ldr r1, _080EFD30
@@ -6398,7 +6398,7 @@ _080EFD1C:
 	bl StringCopy
 	b _080EFD48
 	.align 2, 0
-_080EFD30: .4byte 0x08568BF0
+_080EFD30: .4byte gTVStringVarPtrs
 _080EFD34: .4byte gStdStrings
 _080EFD38:
 	ldr r1, _080EFD4C
@@ -6412,7 +6412,7 @@ _080EFD48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EFD4C: .4byte 0x08568BF0
+_080EFD4C: .4byte gTVStringVarPtrs
 _080EFD50: .4byte gStdStrings
 	thumb_func_end CopyContestRankToStringVar
 
@@ -6448,7 +6448,7 @@ _080EFD6C: .4byte .LCopyContestCategoryToStringVar_JumpTable
 	bl StringCopy
 	b _080EFE04
 	.align 2, 0
-_080EFD98: .4byte 0x08568BF0
+_080EFD98: .4byte gTVStringVarPtrs
 _080EFD9C: .4byte gStdStrings
 .LCopyContestCategoryToStringVar_Case1:
 	ldr r1, _080EFDB4
@@ -6460,7 +6460,7 @@ _080EFD9C: .4byte gStdStrings
 	bl StringCopy
 	b _080EFE04
 	.align 2, 0
-_080EFDB4: .4byte 0x08568BF0
+_080EFDB4: .4byte gTVStringVarPtrs
 _080EFDB8: .4byte gStdStrings
 .LCopyContestCategoryToStringVar_Case2:
 	ldr r1, _080EFDD0
@@ -6472,7 +6472,7 @@ _080EFDB8: .4byte gStdStrings
 	bl StringCopy
 	b _080EFE04
 	.align 2, 0
-_080EFDD0: .4byte 0x08568BF0
+_080EFDD0: .4byte gTVStringVarPtrs
 _080EFDD4: .4byte gStdStrings
 .LCopyContestCategoryToStringVar_Case3:
 	ldr r1, _080EFDEC
@@ -6484,7 +6484,7 @@ _080EFDD4: .4byte gStdStrings
 	bl StringCopy
 	b _080EFE04
 	.align 2, 0
-_080EFDEC: .4byte 0x08568BF0
+_080EFDEC: .4byte gTVStringVarPtrs
 _080EFDF0: .4byte gStdStrings
 .LCopyContestCategoryToStringVar_Case4:
 	ldr r1, _080EFE08
@@ -6498,7 +6498,7 @@ _080EFE04:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EFE08: .4byte 0x08568BF0
+_080EFE08: .4byte gTVStringVarPtrs
 _080EFE0C: .4byte gStdStrings
 	thumb_func_end CopyContestCategoryToStringVar
 
@@ -6551,7 +6551,7 @@ TV_PrintIntToStringVar: @ 0x080EFE44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EFE70: .4byte 0x08568BF0
+_080EFE70: .4byte gTVStringVarPtrs
 	thumb_func_end TV_PrintIntToStringVar
 
 	thumb_func_start CountDigits
@@ -7429,7 +7429,7 @@ TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName: @ 0x080F04D4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080F050C: .4byte 0x08568BF0
+_080F050C: .4byte gTVStringVarPtrs
 _080F0510: .4byte gSpeciesNames
 	thumb_func_end TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName
 
@@ -7869,7 +7869,7 @@ _080F0800:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F081C: .4byte 0x08568BF0
+_080F081C: .4byte gTVStringVarPtrs
 	thumb_func_end TV_GetNicknameSubstring
 
 	thumb_func_start TV_IsScriptShowKindAlreadyInQueue
