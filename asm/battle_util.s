@@ -12899,7 +12899,7 @@ _08045A4A:
 _08045A50: .4byte 0x02023E8E
 _08045A54: .4byte 0xFF7FFFFF
 _08045A58: .4byte 0x02023EB8
-_08045A5C: .4byte 0x08289C1D
+_08045A5C: .4byte BattleScript_IgnoresWhileAsleep
 _08045A60:
 	bl Random
 	movs r5, #0xff
@@ -12987,7 +12987,7 @@ _08045B0C: .4byte 0x02023E8C
 _08045B10: .4byte 0x02023E8D
 _08045B14: .4byte 0x02023E92
 _08045B18: .4byte 0x02023EB8
-_08045B1C: .4byte 0x08289C2D
+_08045B1C: .4byte BattleScript_IgnoresAndUsesRandomMove
 _08045B20: .4byte 0x02023EB0
 _08045B24: .4byte 0x02023F24
 _08045B28:
@@ -13051,7 +13051,7 @@ _08045B8A:
 	.align 2, 0
 _08045B98: .4byte 0x02023D10
 _08045B9C: .4byte 0x02023EB8
-_08045BA0: .4byte 0x08289C61
+_08045BA0: .4byte BattleScript_IgnoresAndFallsAsleep
 _08045BA4:
 	subs r4, r4, r6
 	cmp r4, r6
@@ -13121,7 +13121,7 @@ _08045C24: .4byte 0x02023D28
 _08045C28: .4byte 0x02023E94
 _08045C2C: .4byte 0x02023EB0
 _08045C30: .4byte 0x02023EB8
-_08045C34: .4byte 0x08289C78
+_08045C34: .4byte BattleScript_IgnoresAndHitsItself
 _08045C38: .4byte 0x02023F24
 	thumb_func_end IsMonDisobedient
 

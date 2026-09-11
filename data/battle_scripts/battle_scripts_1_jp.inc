@@ -3809,11 +3809,15 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x0A
 	bs_return
+	.global BattleScript_IgnoresWhileAsleep
+BattleScript_IgnoresWhileAsleep: @ 0x08289C1D
 	bs_printstring 0x0113
 	bs_waitmessage 0x0040
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x02, 0x10
 	bs_end
+	.global BattleScript_IgnoresAndUsesRandomMove
+BattleScript_IgnoresAndUsesRandomMove: @ 0x08289C2D
 	bs_printstring 0x0114
 	bs_waitmessage 0x0040
 	bs_jumptocalledmove 0x00
@@ -3826,6 +3830,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x02, 0x10
 	bs_end
+	.global BattleScript_IgnoresAndFallsAsleep
+BattleScript_IgnoresAndFallsAsleep: @ 0x08289C61
 	bs_printstring 0x0115
 	bs_waitmessage 0x0040
 	bs_setbyte 0x02023FD9, 0x41
@@ -3833,6 +3839,8 @@ BattleScript_MoveUsedIsInLoveCantAttack: @ 0x082898BC
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x02, 0x10
 	bs_end
+	.global BattleScript_IgnoresAndHitsItself
+BattleScript_IgnoresAndHitsItself: @ 0x08289C78
 	bs_printstring 0x0117
 	bs_waitmessage 0x0040
 	bs_goto 0x0828985C
