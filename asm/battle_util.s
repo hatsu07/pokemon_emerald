@@ -1692,7 +1692,7 @@ AreAllMovesUnusable: @ 0x0803FD08
 _0803FD3C: .4byte 0x02023D08
 _0803FD40: .4byte 0x02023FE0
 _0803FD44: .4byte 0x02023EC4
-_0803FD48: .4byte 0x082895FA
+_0803FD48: .4byte BattleScript_NoMovesLeft
 _0803FD4C:
 	ldr r0, _0803FD6C
 	ldrb r1, [r4]

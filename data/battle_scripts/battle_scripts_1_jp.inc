@@ -3312,6 +3312,8 @@ BattleScript_MonTookFutureAttack: @ 0x0828956C
 	bs_waitmessage 0x0040
 	bs_setbyte 0x02023F20, 0x00
 	bs_end2
+	.global BattleScript_NoMovesLeft
+BattleScript_NoMovesLeft: @ 0x082895FA
 	bs_printselectionstring 0x00A8
 	bs_endselectionscript
 	.global BattleScript_SelectingMoveWithNoPP
