@@ -2365,7 +2365,7 @@ _08040290: .4byte 0x02023EAF
 _08040294: .4byte 0x02023F38
 _08040298: .4byte 0x02023F32
 _0804029C: .4byte 0x0000FFDF
-_080402A0: .4byte 0x08289293
+_080402A0: .4byte BattleScript_SafeguardEnds
 _080402A4: .4byte 0x02024140
 .LDoFieldEndTurnEffects_Case5:
 	mov r2, ip

@@ -3075,6 +3075,8 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_printstring 0x0050
 	bs_waitmessage 0x0040
 	bs_end2
+	.global BattleScript_SafeguardEnds
+BattleScript_SafeguardEnds: @ 0x08289293
 	bs_pause 0x0020
 	bs_printstring 0x0051
 	bs_waitmessage 0x0040
