@@ -1,12 +1,11 @@
 	@ src/match_call.c:1204 sText_PokenavCallEllipsis
+	@ Rejoined with the two leading ellipsis bytes formerly emitted as padding
+	@ at the end of data/battle/match_call_data.inc.
 	.globl sText_PokenavCallEllipsis
-sText_PokenavCallEllipsis: @ 0x085D79EE
-	.string "…………\p{EOS}"
-	.if (. - sText_PokenavCallEllipsis) > 0x6
-	.error "sText_PokenavCallEllipsis may not grow beyond its original slot"
-	.endif
-	.if (. - sText_PokenavCallEllipsis) < 0x6
-	.space 0x6 - (. - sText_PokenavCallEllipsis)
+sText_PokenavCallEllipsis: @ 0x085D79EC
+	.string "………………\p{EOS}"
+	.if (. - sText_PokenavCallEllipsis) != 0x8
+	.error "sText_PokenavCallEllipsis must retain its original 8-byte length"
 	.endif
     .globl sMatchCallTaskFuncs
 sMatchCallTaskFuncs: @ 0x085D79F4

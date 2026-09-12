@@ -614,7 +614,7 @@ _08195EA4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08195EAC: .4byte 0x085D79EC
+_08195EAC: .4byte sText_PokenavCallEllipsis
 	thumb_func_end PrintMatchCallIntroEllipsis
 
 	thumb_func_start MatchCall_SlideWindowIn

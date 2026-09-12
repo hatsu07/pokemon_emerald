@@ -787,4 +787,3 @@ sPokenavIcon_Gfx: @ 0x085D7608
 	.if (. - sPokenavIcon_Gfx) != 0x3E4
 	.error "sPokenavIcon_Gfx compressed size mismatch"
 	.endif
-	.space 0x2, 0xB0
