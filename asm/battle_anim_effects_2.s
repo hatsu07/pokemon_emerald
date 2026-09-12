@@ -5334,7 +5334,7 @@ _08106550:
 	.align 2, 0
 _081065A0: .4byte 0x000027DE
 _081065A4: .4byte 0x00002710
-_081065A8: .4byte 0x02024178
+_081065A8: .4byte gMonSpritesGfxPtr
 _081065AC: .4byte gBattleAnimSpritePal_MusicNotes2
 	thumb_func_end AnimTask_LoadMusicNotesPals
 

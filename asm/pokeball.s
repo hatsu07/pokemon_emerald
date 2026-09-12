@@ -48,7 +48,7 @@ DoPokeballSendOutAnimation: @ 0x08074DF0
 	bx r1
 	.align 2, 0
 _08074E44: .4byte gDoingBattleAnim
-_08074E48: .4byte 0x02024174
+_08074E48: .4byte gBattleSpritesDataPtr
 _08074E4C: .4byte gActiveBattler
 _08074E50: .4byte Task_DoPokeballSendOutAnim
 _08074E54: .4byte 0x03005B60
@@ -1050,7 +1050,7 @@ _08075636:
 	bl DestroyTask
 	b _0807570C
 	.align 2, 0
-_08075658: .4byte 0x02024174
+_08075658: .4byte gBattleSpritesDataPtr
 .LTask_PlayCryWhenReleasedFromBall_Case3:
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -1147,7 +1147,7 @@ _0807570C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08075718: .4byte 0x02024174
+_08075718: .4byte gBattleSpritesDataPtr
 	thumb_func_end Task_PlayCryWhenReleasedFromBall
 
 	thumb_func_start SpriteCB_ReleaseMonFromBall
@@ -1288,7 +1288,7 @@ _08075808:
 	.align 2, 0
 _08075840: .4byte gBattlerPartyIndexes
 _08075844: .4byte 0x02024190
-_08075848: .4byte 0x02024174
+_08075848: .4byte gBattleSpritesDataPtr
 _0807584C: .4byte 0x02022C90
 _08075850: .4byte 0x030074D0
 _08075854:
@@ -1315,7 +1315,7 @@ _08075878:
 	.align 2, 0
 _0807587C: .4byte 0x030074D0
 _08075880: .4byte 0x0000FFFF
-_08075884: .4byte 0x02024174
+_08075884: .4byte gBattleSpritesDataPtr
 _08075888:
 	movs r0, #0
 	bl GetBattlerAtPosition
@@ -1409,7 +1409,7 @@ _080758FC:
 	ldr r1, _08075954
 	b _0807596E
 	.align 2, 0
-_08075940: .4byte 0x02024174
+_08075940: .4byte gBattleSpritesDataPtr
 _08075944: .4byte Task_PlayCryWhenReleasedFromBall
 _08075948: .4byte 0x03005B60
 _0807594C: .4byte gBattlerSpriteIds
@@ -1629,7 +1629,7 @@ _08075AEC: .4byte 0xFFFFFEE0
 _08075AF0: .4byte 0x020205AC
 _08075AF4: .4byte gBattlerSpriteIds
 _08075AF8: .4byte gDoingBattleAnim
-_08075AFC: .4byte 0x02024174
+_08075AFC: .4byte gBattleSpritesDataPtr
 	thumb_func_end HandleBallAnimEnd
 
 	thumb_func_start SpriteCB_BallThrow_CaptureMon
@@ -1717,7 +1717,7 @@ _08075BA8: .4byte 0x020205AC
 _08075BAC: .4byte gBattlerSpriteIds
 _08075BB0: .4byte 0x03002360
 _08075BB4: .4byte 0x00000439
-_08075BB8: .4byte 0x02024174
+_08075BB8: .4byte gBattleSpritesDataPtr
 	thumb_func_end SpriteCB_BallThrow_CaptureMon
 
 	thumb_func_start SpriteCB_PlayerMonSendOut_1
@@ -1922,7 +1922,7 @@ _08075D00:
 	ldr r0, _08075D5C
 	b _08075D62
 	.align 2, 0
-_08075D58: .4byte 0x02024174
+_08075D58: .4byte gBattleSpritesDataPtr
 _08075D5C: .4byte SpriteCB_ReleaseMon2FromBall
 _08075D60:
 	ldr r0, _08075D78
@@ -1999,7 +1999,7 @@ SpriteCB_OpponentMonSendOut: @ 0x08075DA0
 	ldr r0, _08075DEC
 	b _08075DF2
 	.align 2, 0
-_08075DE8: .4byte 0x02024174
+_08075DE8: .4byte gBattleSpritesDataPtr
 _08075DEC: .4byte SpriteCB_ReleaseMon2FromBall
 _08075DF0:
 	ldr r0, _08075DFC

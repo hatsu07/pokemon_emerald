@@ -2052,8 +2052,8 @@ _081198B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081198DC: .4byte 0x02024178
-_081198E0: .4byte 0x02024188
+_081198DC: .4byte gMonSpritesGfxPtr
+_081198E0: .4byte gBattleMonForms
 	thumb_func_end DrawBattlerOnBg
 
 	thumb_func_start unref_sub_8119094
@@ -2162,7 +2162,7 @@ _08119998:
 	bx r0
 	.align 2, 0
 _081199A8: .4byte 0x040000D4
-_081199AC: .4byte 0x02024178
+_081199AC: .4byte gMonSpritesGfxPtr
 _081199B0: .4byte 0x80000400
 	thumb_func_end unref_sub_8119094
 

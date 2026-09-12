@@ -570,8 +570,8 @@ _080A7D26:
 	.align 2, 0
 _080A7D3C: .4byte sSpriteSheets_MoveEffectMons
 _080A7D40: .4byte sSpriteTemplates_MoveEffectMons
-_080A7D44: .4byte 0x02024178
-_080A7D48: .4byte 0x02024174
+_080A7D44: .4byte gMonSpritesGfxPtr
+_080A7D48: .4byte gBattleSpritesDataPtr
 _080A7D4C: .4byte gMonFrontPicTable
 _080A7D50:
 	lsls r0, r6, #3
@@ -591,7 +591,7 @@ _080A7D50:
 	b _080A7E08
 	.align 2, 0
 _080A7D70: .4byte gMonFrontPicTable
-_080A7D74: .4byte 0x02024178
+_080A7D74: .4byte gMonSpritesGfxPtr
 _080A7D78:
 	adds r0, r6, #0
 	ldr r1, [sp, #0x3c]
@@ -643,9 +643,9 @@ _080A7DD2:
 	bl LoadSpecialPokePic_DontHandleDeoxys
 	b _080A7E08
 	.align 2, 0
-_080A7DE0: .4byte 0x02024174
+_080A7DE0: .4byte gBattleSpritesDataPtr
 _080A7DE4: .4byte gMonBackPicTable
-_080A7DE8: .4byte 0x02024178
+_080A7DE8: .4byte gMonSpritesGfxPtr
 _080A7DEC:
 	lsls r0, r6, #3
 	ldr r1, _080A7E54
@@ -698,7 +698,7 @@ _080A7E08:
 	b _080A7E7A
 	.align 2, 0
 _080A7E54: .4byte gMonBackPicTable
-_080A7E58: .4byte 0x02024178
+_080A7E58: .4byte gMonSpritesGfxPtr
 _080A7E5C: .4byte 0x06010000
 _080A7E60: .4byte sSpriteTemplates_MoveEffectMons
 _080A7E64: .4byte gMonFrontPicCoords
@@ -890,7 +890,7 @@ _080A7F8C:
 	adds r2, r0, #0
 	b _080A7FEC
 	.align 2, 0
-_080A7FD8: .4byte 0x02024174
+_080A7FD8: .4byte gBattleSpritesDataPtr
 _080A7FDC: .4byte gBattlerPartyIndexes
 _080A7FE0: .4byte 0x02024190
 _080A7FE4:
@@ -987,7 +987,7 @@ _080A8058:
 	adds r2, r0, #0
 	b _080A80AC
 	.align 2, 0
-_080A8098: .4byte 0x02024174
+_080A8098: .4byte gBattleSpritesDataPtr
 _080A809C: .4byte gBattlerPartyIndexes
 _080A80A0: .4byte 0x020243E8
 _080A80A4:
@@ -1048,7 +1048,7 @@ _080A80FC:
 	b _080A812E
 	.align 2, 0
 _080A810C: .4byte 0x00000181
-_080A8110: .4byte 0x02024188
+_080A8110: .4byte gBattleMonForms
 _080A8114: .4byte gCastformFrontSpriteCoords
 _080A8118:
 	movs r0, #0xce

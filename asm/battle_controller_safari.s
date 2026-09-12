@@ -387,7 +387,7 @@ _0815958A:
 	bx r0
 	.align 2, 0
 _08159590: .4byte gDoingBattleAnim
-_08159594: .4byte 0x02024174
+_08159594: .4byte gBattleSpritesDataPtr
 _08159598: .4byte gActiveBattler
 	thumb_func_end CompleteOnSpecialAnimDone
 
@@ -470,7 +470,7 @@ _08159632:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159638: .4byte 0x02024174
+_08159638: .4byte gBattleSpritesDataPtr
 _0815963C: .4byte gActiveBattler
 	thumb_func_end SafariHandleSuccessBallThrowAnim
 
@@ -553,7 +553,7 @@ _081596DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081596E0: .4byte 0x02024174
+_081596E0: .4byte gBattleSpritesDataPtr
 _081596E4: .4byte gActiveBattler
 	thumb_func_end SafariHandleBallThrowAnim
 
@@ -791,7 +791,7 @@ BattleControllerSafari_SafariHandleSuccessBallThrowAnim: @ 0x0815984C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815988C: .4byte 0x02024174
+_0815988C: .4byte gBattleSpritesDataPtr
 _08159890: .4byte gDoingBattleAnim
 _08159894: .4byte gActiveBattler
 _08159898: .4byte 0x03005AC0
@@ -837,7 +837,7 @@ BattleControllerSafari_SafariHandleBallThrowAnim: @ 0x081598A0
 	.align 2, 0
 _081598E8: .4byte gBattleBufferA
 _081598EC: .4byte gActiveBattler
-_081598F0: .4byte 0x02024174
+_081598F0: .4byte gBattleSpritesDataPtr
 _081598F4: .4byte gDoingBattleAnim
 _081598F8: .4byte 0x03005AC0
 _081598FC: .4byte CompleteOnSpecialAnimDone

@@ -1262,7 +1262,7 @@ _0811275C:
 	b _08112818
 	.align 2, 0
 _08112808: .4byte 0x020205AC
-_0811280C: .4byte 0x02024174
+_0811280C: .4byte gBattleSpritesDataPtr
 _08112810: .4byte 0x020380D7
 _08112814:
 	movs r1, #0x80

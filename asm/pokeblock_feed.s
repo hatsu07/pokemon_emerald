@@ -361,7 +361,7 @@ _08179CD8: .4byte .LLoadMonAndSceneGfx_JumpTable
 	b _08179E16
 	.align 2, 0
 _08179D30: .4byte gMonFrontPicTable
-_08179D34: .4byte 0x02024178
+_08179D34: .4byte gMonSpritesGfxPtr
 _08179D38: .4byte 0x0203B9E4
 .LLoadMonAndSceneGfx_Case1:
 	adds r0, r6, #0

@@ -338,7 +338,7 @@ _0813DE44: .4byte 0x02021C40
 _0813DE48: .4byte 0x02021C54
 _0813DE4C: .4byte gSpeciesNames
 _0813DE50: .4byte gMonFrontPicTable
-_0813DE54: .4byte 0x02024178
+_0813DE54: .4byte gMonSpritesGfxPtr
 _0813DE58: .4byte 0x02024640
 _0813DE5C: .4byte gDummySpriteAffineAnimTable
 _0813DE60: .4byte 0x020205AC
@@ -541,7 +541,7 @@ _0813E044: .4byte gBattle_BG3_Y
 _0813E048: .4byte gBattleEnvironment
 _0813E04C: .4byte 0x030030BC
 _0813E050: .4byte gMonFrontPicTable
-_0813E054: .4byte 0x02024178
+_0813E054: .4byte gMonSpritesGfxPtr
 _0813E058: .4byte 0x02024640
 _0813E05C: .4byte gDummySpriteAffineAnimTable
 _0813E060: .4byte 0x020205AC
@@ -710,7 +710,7 @@ _0813E1A8: .4byte 0x03002360
 	b _0813E284
 	.align 2, 0
 _0813E1EC: .4byte gMonFrontPicTable
-_0813E1F0: .4byte 0x02024178
+_0813E1F0: .4byte gMonSpritesGfxPtr
 .LCB2_TradeEvolutionSceneLoadGraphics_Case5:
 	adds r0, r6, #0
 	movs r1, #1
@@ -992,7 +992,7 @@ _0813E450: .4byte gSpeciesNames
 _0813E454: .4byte 0x02021C3C
 _0813E458: .4byte 0x0203A84C
 _0813E45C: .4byte gMonFrontPicTable
-_0813E460: .4byte 0x02024178
+_0813E460: .4byte gMonSpritesGfxPtr
 _0813E464: .4byte 0x02024640
 _0813E468: .4byte gDummySpriteAffineAnimTable
 _0813E46C: .4byte 0x020205AC
@@ -2346,7 +2346,7 @@ _0813F03C: .4byte 0x02024190
 _0813F040: .4byte 0x03005B60
 _0813F044: .4byte 0x0202418D
 _0813F048: .4byte CB2_EvolutionSceneLoadGraphics
-_0813F04C: .4byte 0x02024186
+_0813F04C: .4byte gMoveToLearn
 _0813F050:
 	ldr r0, _0813F084
 	ldrb r1, [r0, #7]
@@ -2441,7 +2441,7 @@ _0813F0DC:
 	b _0813F26A
 	.align 2, 0
 _0813F118: .4byte gBattleTextBuff2
-_0813F11C: .4byte 0x02024186
+_0813F11C: .4byte gMoveToLearn
 _0813F120: .4byte 0x03005B60
 _0813F124:
 	ldr r0, _0813F14C
@@ -3610,7 +3610,7 @@ _0813FB5C: .4byte 0x02024190
 _0813FB60: .4byte 0x03005B60
 _0813FB64: .4byte 0x0202418D
 _0813FB68: .4byte CB2_TradeEvolutionSceneLoadGraphics
-_0813FB6C: .4byte 0x02024186
+_0813FB6C: .4byte gMoveToLearn
 _0813FB70:
 	ldr r0, _0813FBA4
 	ldrb r1, [r0, #7]
@@ -3718,7 +3718,7 @@ _0813FC04:
 	b _0813FD8A
 	.align 2, 0
 _0813FC58: .4byte gBattleTextBuff2
-_0813FC5C: .4byte 0x02024186
+_0813FC5C: .4byte gMoveToLearn
 _0813FC60: .4byte gBattleStringsTable
 _0813FC64: .4byte gDisplayedStringBattle
 _0813FC68: .4byte 0x03005B60

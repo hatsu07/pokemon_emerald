@@ -2302,7 +2302,7 @@ _080A6BDA:
 	bx r0
 	.align 2, 0
 _080A6C04: .4byte 0x020205AC
-_080A6C08: .4byte 0x02024174
+_080A6C08: .4byte gBattleSpritesDataPtr
 	thumb_func_end PrepareBattlerSpriteForRotScale
 
 	thumb_func_start ResetSpriteRotScale
@@ -3921,7 +3921,7 @@ _080A780A:
 _080A7828: .4byte 0x020205AC
 _080A782C: .4byte gBattlerSpriteIds
 _080A7830: .4byte 0x00000181
-_080A7834: .4byte 0x02024188
+_080A7834: .4byte gBattleMonForms
 _080A7838: .4byte 0x02039BD4
 _080A783C: .4byte gMonBackPicCoords
 _080A7840:
@@ -3953,7 +3953,7 @@ _080A7840:
 	lsrs r2, r0, #0x10
 	b _080A788A
 	.align 2, 0
-_080A787C: .4byte 0x02024174
+_080A787C: .4byte gBattleSpritesDataPtr
 _080A7880: .4byte gBattlerPartyIndexes
 _080A7884: .4byte 0x02024190
 _080A7888:
@@ -3993,7 +3993,7 @@ _080A78A0:
 	lsrs r2, r0, #0x10
 	b _080A78DA
 	.align 2, 0
-_080A78CC: .4byte 0x02024174
+_080A78CC: .4byte gBattleSpritesDataPtr
 _080A78D0: .4byte gBattlerPartyIndexes
 _080A78D4: .4byte 0x020243E8
 _080A78D8:

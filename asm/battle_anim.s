@@ -1313,7 +1313,7 @@ _080A3C3C:
 	movs r0, #1
 	b _080A3C4E
 	.align 2, 0
-_080A3C40: .4byte 0x02024174
+_080A3C40: .4byte gBattleSpritesDataPtr
 _080A3C44: .4byte 0x020205AC
 _080A3C48: .4byte gBattlerSpriteIds
 _080A3C4C:
@@ -3150,7 +3150,7 @@ BattleAnimAdjustPanning: @ 0x080A4A40
 	movs r4, #0x3f
 	b _080A4B1A
 	.align 2, 0
-_080A4A80: .4byte 0x02024174
+_080A4A80: .4byte gBattleSpritesDataPtr
 _080A4A84: .4byte 0x020380D6
 _080A4A88:
 	bl IsContest
@@ -3280,7 +3280,7 @@ BattleAnimAdjustPanning2: @ 0x080A4B40
 	movs r4, #0x3f
 	b _080A4BA6
 	.align 2, 0
-_080A4B80: .4byte 0x02024174
+_080A4B80: .4byte gBattleSpritesDataPtr
 _080A4B84: .4byte 0x020380D6
 _080A4B88:
 	ldr r0, _080A4BB0

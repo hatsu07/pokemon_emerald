@@ -625,7 +625,7 @@ _080D737A:
 	b _080D7422
 	.align 2, 0
 _080D73EC: .4byte 0x02039BD8
-_080D73F0: .4byte 0x02024178
+_080D73F0: .4byte gMonSpritesGfxPtr
 _080D73F4: .4byte 0x02037C74
 _080D73F8: .4byte 0x030030BC
 _080D73FC: .4byte 0x02000000
@@ -2773,7 +2773,7 @@ _080D85CC:
 	strh r7, [r4, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D865C: .4byte 0x02024188
+_080D865C: .4byte gBattleMonForms
 _080D8660: .4byte 0x02039AA0
 _080D8664: .4byte 0x020205AC
 _080D8668: .4byte SpriteCB_MonSlideIn
@@ -7158,7 +7158,7 @@ CreateContestantSprite: @ 0x080DA8D8
 	.align 2, 0
 _080DA910: .4byte 0x02039BC5
 _080DA914: .4byte gMonBackPicTable
-_080DA918: .4byte 0x02024178
+_080DA918: .4byte gMonSpritesGfxPtr
 _080DA91C:
 	lsls r0, r5, #3
 	ldr r1, _080DA9C4
@@ -7239,7 +7239,7 @@ _080DA930:
 	b _080DA9E4
 	.align 2, 0
 _080DA9C4: .4byte gMonBackPicTable
-_080DA9C8: .4byte 0x02024178
+_080DA9C8: .4byte gMonSpritesGfxPtr
 _080DA9CC: .4byte 0x02024640
 _080DA9D0: .4byte 0x020205AC
 _080DA9D4: .4byte gPriorityABattleAnimSpriteCallbackDummy

@@ -1103,7 +1103,7 @@ AnimTask_IsBallBlockedByTrainer: @ 0x08170B30
 	ldr r0, _08170B50
 	b _08170B58
 	.align 2, 0
-_08170B48: .4byte 0x02024174
+_08170B48: .4byte gBattleSpritesDataPtr
 _08170B4C: .4byte 0x020380BE
 _08170B50: .4byte 0x0000FFFF
 _08170B54:
@@ -1291,7 +1291,7 @@ _08170CB4: .4byte gBallSpriteTemplates
 _08170CB8: .4byte 0x020205AC
 _08170CBC: .4byte 0x020380D7
 _08170CC0: .4byte SpriteCB_Ball_Throw
-_08170CC4: .4byte 0x02024174
+_08170CC4: .4byte gBattleSpritesDataPtr
 _08170CC8: .4byte gBattlerSpriteIds
 _08170CCC: .4byte 0x03005B60
 _08170CD0: .4byte AnimTask_ThrowBall_Step
@@ -1596,7 +1596,7 @@ SpriteCB_Ball_Arc: @ 0x08170F18
 	str r0, [r4, #0x1c]
 	b _08170FB6
 	.align 2, 0
-_08170F3C: .4byte 0x02024174
+_08170F3C: .4byte gBattleSpritesDataPtr
 _08170F40: .4byte SpriteCB_Ball_Block
 _08170F44:
 	adds r0, r4, #0
@@ -2025,7 +2025,7 @@ _0817126A:
 	b _081712AE
 	.align 2, 0
 _08171298: .4byte 0xFFFFFF00
-_0817129C: .4byte 0x02024174
+_0817129C: .4byte gBattleSpritesDataPtr
 _081712A0: .4byte SpriteCB_Ball_Release
 _081712A4:
 	ldr r0, _081712B4
@@ -2076,7 +2076,7 @@ _081712F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081712FC: .4byte 0x02024174
+_081712FC: .4byte gBattleSpritesDataPtr
 _08171300: .4byte SpriteCB_Ball_Wobble_Step
 	thumb_func_end SpriteCB_Ball_Wobble
 
@@ -2125,7 +2125,7 @@ _08171320: .4byte .LSpriteCB_Ball_Wobble_Step_JumpTable
 	strh r0, [r1, #0xc]
 	b _0817136E
 	.align 2, 0
-_08171364: .4byte 0x02024174
+_08171364: .4byte gBattleSpritesDataPtr
 _08171368:
 	adds r0, r3, #0
 	adds r0, #0xb0
@@ -2204,7 +2204,7 @@ _081713CE:
 	strh r0, [r1, #0xc]
 	b _08171406
 	.align 2, 0
-_081713FC: .4byte 0x02024174
+_081713FC: .4byte gBattleSpritesDataPtr
 _08171400:
 	adds r0, r3, #0
 	adds r0, #0xb0
@@ -2297,7 +2297,7 @@ _08171480:
 	strh r0, [r1, #0xc]
 	b _081714B6
 	.align 2, 0
-_081714AC: .4byte 0x02024174
+_081714AC: .4byte gBattleSpritesDataPtr
 _081714B0:
 	adds r0, r3, #0
 	adds r0, #0xb0
@@ -2355,7 +2355,7 @@ _081714B6:
 	str r0, [r4, #0x1c]
 	b _08171592
 	.align 2, 0
-_0817151C: .4byte 0x02024174
+_0817151C: .4byte gBattleSpritesDataPtr
 _08171520: .4byte SpriteCB_Ball_Release
 _08171524:
 	cmp r0, #4
@@ -3049,7 +3049,7 @@ _08171A74: .4byte 0xFFFFFEE0
 _08171A78: .4byte 0x020205AC
 _08171A7C: .4byte gBattlerSpriteIds
 _08171A80: .4byte 0x020380D7
-_08171A84: .4byte 0x02024174
+_08171A84: .4byte gBattleSpritesDataPtr
 _08171A88: .4byte DestroySpriteAfterOneFrame
 _08171A8C: .4byte gDoingBattleAnim
 	thumb_func_end SpriteCB_Ball_Release_Wait
@@ -3270,7 +3270,7 @@ _08171C22:
 	.align 2, 0
 _08171C28: .4byte 0x03002360
 _08171C2C: .4byte 0x00000439
-_08171C30: .4byte 0x02024174
+_08171C30: .4byte gBattleSpritesDataPtr
 	thumb_func_end IncrBallParticleCount
 
 	thumb_func_start PokeBallOpenParticleAnimation
@@ -4692,7 +4692,7 @@ _08172754:
 	ldr r5, _08172774
 	b _0817277C
 	.align 2, 0
-_08172770: .4byte 0x02024174
+_08172770: .4byte gBattleSpritesDataPtr
 _08172774: .4byte sBallParticleAnimationFuncs
 _08172778:
 	adds r5, #4
@@ -5362,7 +5362,7 @@ AnimTask_IsAttackerBehindSubstitute: @ 0x08172C80
 	bx r0
 	.align 2, 0
 _08172CA8: .4byte 0x020380BE
-_08172CAC: .4byte 0x02024174
+_08172CAC: .4byte gBattleSpritesDataPtr
 _08172CB0: .4byte 0x020380D6
 	thumb_func_end AnimTask_IsAttackerBehindSubstitute
 
@@ -5473,7 +5473,7 @@ _08172D52:
 	strh r0, [r1, #0xa]
 	b _08172DC2
 	.align 2, 0
-_08172D90: .4byte 0x02024174
+_08172D90: .4byte gBattleSpritesDataPtr
 _08172D94: .4byte 0x0000FFFF
 _08172D98: .4byte 0x000027F9
 _08172D9C: .4byte gBattleAnimSpecialData_084FD998
@@ -5499,7 +5499,7 @@ _08172DC2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172DCC: .4byte 0x02024174
+_08172DCC: .4byte gBattleSpritesDataPtr
 	thumb_func_end TryShinyAnimation
 
 	thumb_func_start Task_ShinyStars
@@ -5568,7 +5568,7 @@ _08172E1E:
 	lsrs r5, r0, #0x18
 	b _08172EBA
 	.align 2, 0
-_08172E50: .4byte 0x02024174
+_08172E50: .4byte gBattleSpritesDataPtr
 _08172E54: .4byte gBattleAnimSpecialData_085AD190
 _08172E58:
 	cmp r0, #0
@@ -5762,7 +5762,7 @@ _08172FD4:
 	bx r0
 	.align 2, 0
 _08172FD8: .4byte 0x03005B60
-_08172FDC: .4byte 0x02024174
+_08172FDC: .4byte gBattleSpritesDataPtr
 	thumb_func_end Task_ShinyStars_Wait
 
 	thumb_func_start SpriteCB_ShinyStars_Encircle
@@ -6128,7 +6128,7 @@ AnimTask_GetTrappedMoveAnimId: @ 0x08173298
 	movs r0, #1
 	b _081732F0
 	.align 2, 0
-_081732B0: .4byte 0x02024174
+_081732B0: .4byte gBattleSpritesDataPtr
 _081732B4: .4byte 0x020380BE
 _081732B8:
 	cmp r1, #0xfa
@@ -6190,7 +6190,7 @@ AnimTask_GetBattlersFromArg: @ 0x08173300
 	bx r0
 	.align 2, 0
 _08173324: .4byte 0x020380D6
-_08173328: .4byte 0x02024174
+_08173328: .4byte gBattleSpritesDataPtr
 _0817332C: .4byte 0x020380D7
 	thumb_func_end AnimTask_GetBattlersFromArg
 

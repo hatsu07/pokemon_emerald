@@ -678,7 +678,7 @@ _080A9A6C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080A9A78: .4byte 0x02024174
+_080A9A78: .4byte gBattleSpritesDataPtr
 _080A9A7C: .4byte .LAnimTask_StatsChange_JumpTable
 .LAnimTask_StatsChange_JumpTable: @ jump table
 	.4byte .LAnimTask_StatsChange_Case0 @ case 0
@@ -974,6 +974,6 @@ _080A9CBE:
 	.align 2, 0
 _080A9CC4: .4byte 0x02038098
 _080A9CC8: .4byte 0x0203809D
-_080A9CCC: .4byte 0x02024174
+_080A9CCC: .4byte gBattleSpritesDataPtr
 _080A9CD0: .4byte 0x03005B60
 	thumb_func_end Task_DoStatusAnimation_CheckDone

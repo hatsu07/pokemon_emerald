@@ -5783,7 +5783,7 @@ SpriteCB_FaintOpponentMon: @ 0x08039578
 	adds r4, r0, #0
 	b _080395A4
 	.align 2, 0
-_0803959C: .4byte 0x02024174
+_0803959C: .4byte gBattleSpritesDataPtr
 _080395A0:
 	mov r0, sb
 	ldrh r4, [r0, #0x32]
@@ -5866,7 +5866,7 @@ _08039628:
 	.align 2, 0
 _08039640: .4byte 0x00000181
 _08039644: .4byte gCastformFrontSpriteCoords
-_08039648: .4byte 0x02024188
+_08039648: .4byte gBattleMonForms
 _0803964C:
 	movs r0, #0xce
 	lsls r0, r0, #1
@@ -5973,8 +5973,8 @@ _0803970C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08039714: .4byte 0x02024178
-_08039718: .4byte 0x02024188
+_08039714: .4byte gMonSpritesGfxPtr
+_08039718: .4byte gBattleMonForms
 	thumb_func_end SpriteCB_AnimFaintOpponent
 
 	thumb_func_start SpriteCB_ShowAsMoveTarget
@@ -6208,7 +6208,7 @@ DoBounceEffect: @ 0x0803986C
 	movs r0, #2
 	b _080398BA
 	.align 2, 0
-_080398A4: .4byte 0x02024174
+_080398A4: .4byte gBattleSpritesDataPtr
 _080398A8:
 	ldr r0, _08039904
 	ldr r0, [r0]
@@ -6256,7 +6256,7 @@ _080398BA:
 	movs r1, #0x80
 	b _08039942
 	.align 2, 0
-_08039904: .4byte 0x02024174
+_08039904: .4byte gBattleSpritesDataPtr
 _08039908: .4byte SpriteCB_BounceEffect
 _0803990C: .4byte 0x03005AD0
 _08039910: .4byte 0x020205AC
@@ -6318,7 +6318,7 @@ _08039970:
 	bx r0
 	.align 2, 0
 _08039980: .4byte gBattlerSpriteIds
-_08039984: .4byte 0x02024174
+_08039984: .4byte gBattleSpritesDataPtr
 _08039988: .4byte 0x020205AC
 	thumb_func_end DoBounceEffect
 
@@ -6361,7 +6361,7 @@ EndBounceEffect: @ 0x0803998C
 	rsbs r0, r0, #0
 	b _08039A1A
 	.align 2, 0
-_080399D8: .4byte 0x02024174
+_080399D8: .4byte gBattleSpritesDataPtr
 _080399DC: .4byte 0x020205AC
 _080399E0:
 	ldr r6, _08039A34
@@ -6408,7 +6408,7 @@ _08039A2E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08039A34: .4byte 0x02024174
+_08039A34: .4byte gBattleSpritesDataPtr
 _08039A38: .4byte 0x020205AC
 	thumb_func_end EndBounceEffect
 

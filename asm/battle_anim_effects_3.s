@@ -3280,8 +3280,8 @@ _0815B8D8:
 	ldr r1, _0815B924
 	b _0815B942
 	.align 2, 0
-_0815B908: .4byte 0x02024178
-_0815B90C: .4byte 0x02024188
+_0815B908: .4byte gMonSpritesGfxPtr
+_0815B90C: .4byte gBattleMonForms
 _0815B910: .4byte 0x020380D6
 _0815B914: .4byte 0x04000200
 _0815B918: .4byte 0x02039BD4
@@ -3429,7 +3429,7 @@ _0815BA38:
 	.align 2, 0
 _0815BA48: .4byte 0x020380D6
 _0815BA4C: .4byte 0x03005B60
-_0815BA50: .4byte 0x02024174
+_0815BA50: .4byte gBattleSpritesDataPtr
 	thumb_func_end AnimTask_TransformMon
 
 	thumb_func_start AnimTask_IsMonInvisible
@@ -6028,7 +6028,7 @@ _0815CEC4: .4byte 0x020380D6
 _0815CEC8: .4byte gBattlerPartyIndexes
 _0815CECC: .4byte 0x020380D7
 _0815CED0: .4byte 0x02024190
-_0815CED4: .4byte 0x02024174
+_0815CED4: .4byte gBattleSpritesDataPtr
 _0815CED8:
 	ldrb r0, [r4]
 	lsls r0, r0, #1
@@ -6102,7 +6102,7 @@ _0815CF00:
 _0815CF64: .4byte gBattlerPartyIndexes
 _0815CF68: .4byte 0x020380D7
 _0815CF6C: .4byte 0x020243E8
-_0815CF70: .4byte 0x02024174
+_0815CF70: .4byte gBattleSpritesDataPtr
 _0815CF74: .4byte 0x02024190
 _0815CF78:
 	ldrb r0, [r4]
@@ -11163,7 +11163,7 @@ _0815F5B4:
 _0815F644: .4byte 0x020205AC
 _0815F648: .4byte 0x0000FFF0
 _0815F64C: .4byte 0x03005B60
-_0815F650: .4byte 0x02024174
+_0815F650: .4byte gBattleSpritesDataPtr
 _0815F654: .4byte 0x020380D7
 _0815F658:
 	adds r1, r5, #0
@@ -11313,7 +11313,7 @@ _0815F746:
 	beq _0815F790
 	b _0815F7CE
 	.align 2, 0
-_0815F770: .4byte 0x02024174
+_0815F770: .4byte gBattleSpritesDataPtr
 _0815F774: .4byte 0x020380D7
 _0815F778:
 	ldrh r0, [r4, #0x32]
@@ -11611,7 +11611,7 @@ _0815F960:
 _0815F9C4: .4byte 0x020380D6
 _0815F9C8: .4byte gBattlerPartyIndexes
 _0815F9CC: .4byte 0x02024190
-_0815F9D0: .4byte 0x02024174
+_0815F9D0: .4byte gBattleSpritesDataPtr
 _0815F9D4:
 	ldrh r6, [r1, #2]
 _0815F9D6:
@@ -11679,7 +11679,7 @@ _0815FA00:
 	.align 2, 0
 _0815FA58: .4byte gBattlerPartyIndexes
 _0815FA5C: .4byte 0x020243E8
-_0815FA60: .4byte 0x02024174
+_0815FA60: .4byte gBattleSpritesDataPtr
 _0815FA64:
 	ldrh r6, [r1, #2]
 _0815FA66:
@@ -11765,7 +11765,7 @@ _0815FB04: .4byte 0x020205AC
 _0815FB08: .4byte 0x0000FFE0
 _0815FB0C: .4byte 0x020380D7
 _0815FB10: .4byte 0x020380D6
-_0815FB14: .4byte 0x02024174
+_0815FB14: .4byte gBattleSpritesDataPtr
 _0815FB18: .4byte 0x00007FFF
 _0815FB1C: .4byte 0x03005B60
 .LAnimTask_SnatchOpposingMonMove_Case2:

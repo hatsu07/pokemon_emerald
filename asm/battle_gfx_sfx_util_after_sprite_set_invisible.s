@@ -45,7 +45,7 @@ _0805EA9A:
 	ldr r1, _0805EACC
 	b _0805EAEA
 	.align 2, 0
-_0805EAC0: .4byte 0x02024174
+_0805EAC0: .4byte gBattleSpritesDataPtr
 _0805EAC4: .4byte gEnemyMonElevation
 _0805EAC8: .4byte 0x020205AC
 _0805EACC: .4byte SpriteCB_EnemyShadow
@@ -97,7 +97,7 @@ HideBattlerShadowSprite: @ 0x0805EAFC
 	bx lr
 	.align 2, 0
 _0805EB24: .4byte 0x020205AC
-_0805EB28: .4byte 0x02024174
+_0805EB28: .4byte gBattleSpritesDataPtr
 _0805EB2C: .4byte SpriteCB_SetInvisible
 	thumb_func_end HideBattlerShadowSprite
 
@@ -192,8 +192,8 @@ _0805EBC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805EBD0: .4byte 0x02024174
-_0805EBD4: .4byte 0x02024188
+_0805EBD0: .4byte gBattleSpritesDataPtr
+_0805EBD4: .4byte gBattleMonForms
 	thumb_func_end ClearTemporarySpeciesSpriteData
 
 	thumb_func_start AllocateMonSpritesGfx
@@ -302,7 +302,7 @@ _0805EC36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805ECA8: .4byte 0x02024178
+_0805ECA8: .4byte gMonSpritesGfxPtr
 _0805ECAC: .4byte gBattlerSpriteTemplates
 	thumb_func_end AllocateMonSpritesGfx
 
@@ -367,7 +367,7 @@ _0805ED22:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805ED28: .4byte 0x02024178
+_0805ED28: .4byte gMonSpritesGfxPtr
 	thumb_func_end FreeMonSpritesGfx
 
 	thumb_func_start ShouldPlayNormalMonCry

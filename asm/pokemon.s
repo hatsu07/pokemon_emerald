@@ -3126,7 +3126,7 @@ _08068F44:
 	.align 2, 0
 _08068F54: .4byte gLevelUpLearnsets
 _08068F58: .4byte 0x0202418C
-_08068F5C: .4byte 0x02024186
+_08068F5C: .4byte gMoveToLearn
 _08068F60: .4byte 0x000001FF
 	thumb_func_end MonTryLearningNewMove
 
@@ -3344,7 +3344,7 @@ CalculateBaseDamage: @ 0x080690BC
 	strh r0, [r2]
 	b _08069118
 	.align 2, 0
-_0806910C: .4byte 0x02024184
+_0806910C: .4byte gBattleMovePower
 _08069110: .4byte gBattleMoves
 _08069114:
 	ldr r0, _08069130
@@ -3362,7 +3362,7 @@ _08069118:
 	mov sl, r0
 	b _08069142
 	.align 2, 0
-_08069130: .4byte 0x02024184
+_08069130: .4byte gBattleMovePower
 _08069134: .4byte gBattleMoves
 _08069138:
 	movs r0, #0x3f
@@ -3944,7 +3944,7 @@ _080695B8: .4byte 0x02022C90
 _080695BC: .4byte 0x003F0100
 _080695C0: .4byte 0xFFFFFE69
 _080695C4: .4byte 0x00000175
-_080695C8: .4byte 0x02024184
+_080695C8: .4byte gBattleMovePower
 _080695CC: .4byte gBattleMoves
 _080695D0: .4byte gCurrentMove
 _080695D4: .4byte gCritMultiplier
@@ -3995,7 +3995,7 @@ _080695FE:
 	b _08069644
 	.align 2, 0
 _08069630: .4byte gStatStageRatios
-_08069634: .4byte 0x02024184
+_08069634: .4byte gBattleMovePower
 _08069638:
 	ldr r3, [sp, #0x18]
 	b _0806965E
@@ -4168,7 +4168,7 @@ _0806975A:
 	b _0806979C
 	.align 2, 0
 _08069788: .4byte gStatStageRatios
-_0806978C: .4byte 0x02024184
+_0806978C: .4byte gBattleMovePower
 _08069790:
 	ldr r3, [sp, #0x1c]
 	b _080697B6
@@ -4742,7 +4742,7 @@ SetMultiuseSpriteTemplateToPokemon: @ 0x08069BA8
 	adds r3, r0, #0
 	b _08069C1A
 	.align 2, 0
-_08069BD4: .4byte 0x02024178
+_08069BD4: .4byte gMonSpritesGfxPtr
 _08069BD8: .4byte 0x02024640
 _08069BDC:
 	ldr r1, _08069BEC
@@ -4873,7 +4873,7 @@ _08069CB0:
 	stm r1!, {r2, r3, r6}
 	b _08069CE8
 	.align 2, 0
-_08069CD0: .4byte 0x02024178
+_08069CD0: .4byte gMonSpritesGfxPtr
 _08069CD4:
 	ldr r0, _08069CF8
 	lsls r1, r3, #1
@@ -4925,7 +4925,7 @@ SetMultiuseSpriteTemplateToTrainerFront: @ 0x08069D00
 	adds r3, r0, #0
 	b _08069D4A
 	.align 2, 0
-_08069D2C: .4byte 0x02024178
+_08069D2C: .4byte gMonSpritesGfxPtr
 _08069D30: .4byte 0x02024640
 _08069D34:
 	ldr r3, _08069D5C
@@ -11583,7 +11583,7 @@ _0806D098:
 	adds r0, #0x40
 	b _0806D0F6
 	.align 2, 0
-_0806D0D8: .4byte 0x02024178
+_0806D0D8: .4byte gMonSpritesGfxPtr
 _0806D0DC: .4byte gSpindaSpotGraphics
 _0806D0E0: .4byte gSpindaSpotGraphicsImageField
 _0806D0E4:
@@ -13486,7 +13486,7 @@ _0806DEB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806DEBC: .4byte 0x02024188
+_0806DEBC: .4byte gBattleMonForms
 	thumb_func_end ClearBattleMonForms
 
 	thumb_func_start GetBattleBGM

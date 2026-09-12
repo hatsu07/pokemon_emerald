@@ -158,7 +158,7 @@ _081BF3A6:
 _081BF3B8: .4byte 0x0203CBE8
 _081BF3BC: .4byte 0x000040C1
 _081BF3C0: .4byte 0x000040C2
-_081BF3C4: .4byte 0x02024178
+_081BF3C4: .4byte gMonSpritesGfxPtr
 _081BF3C8: .4byte SummaryScreen_LoadingCB2
 	thumb_func_end ShowPokemonSummaryScreen
 
@@ -1377,7 +1377,7 @@ _081BFE30: .4byte 0x0203CBEC
 _081BFE34: .4byte 0x000040BE
 _081BFE38: .4byte 0x030074D0
 _081BFE3C: .4byte 0x0000FFFF
-_081BFE40: .4byte 0x02024178
+_081BFE40: .4byte gMonSpritesGfxPtr
 	thumb_func_end CloseSummaryScreen
 
 	thumb_func_start HandleInput
@@ -9322,7 +9322,7 @@ _081C3E78: .4byte 0x03002360
 _081C3E7C: .4byte 0x00000439
 _081C3E80: .4byte 0x000040BE
 _081C3E84: .4byte gMonFrontPicTable
-_081C3E88: .4byte 0x02024178
+_081C3E88: .4byte gMonSpritesGfxPtr
 _081C3E8C:
 	ldrh r2, [r5, #2]
 	lsls r0, r2, #3
@@ -9334,7 +9334,7 @@ _081C3E8C:
 	b _081C3EC8
 	.align 2, 0
 _081C3E9C: .4byte gMonFrontPicTable
-_081C3EA0: .4byte 0x02024178
+_081C3EA0: .4byte gMonSpritesGfxPtr
 _081C3EA4:
 	ldr r0, _081C3ED0
 	ldr r3, [r0]
@@ -9360,7 +9360,7 @@ _081C3EC8:
 	bl HandleLoadSpecialPokePic_2
 	b _081C3F70
 	.align 2, 0
-_081C3ED0: .4byte 0x02024178
+_081C3ED0: .4byte gMonSpritesGfxPtr
 _081C3ED4: .4byte 0x02024190
 _081C3ED8: .4byte 0x000040BC
 _081C3EDC: .4byte gMonFrontPicTable

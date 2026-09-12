@@ -783,7 +783,7 @@ _080F9640: .4byte 0x02037284
 _080F9644: .4byte 0x03005B60
 _080F9648: .4byte 0x02039BC5
 _080F964C: .4byte gMonFrontPicTable
-_080F9650: .4byte 0x02024178
+_080F9650: .4byte gMonSpritesGfxPtr
 _080F9654:
 	lsls r0, r6, #3
 	ldr r1, _080F96D4
@@ -846,7 +846,7 @@ _080F9668:
 	b _080F96FC
 	.align 2, 0
 _080F96D4: .4byte gMonFrontPicTable
-_080F96D8: .4byte 0x02024178
+_080F96D8: .4byte gMonSpritesGfxPtr
 _080F96DC: .4byte 0x02024640
 _080F96E0: .4byte 0x02039BCA
 _080F96E4: .4byte 0x020205AC

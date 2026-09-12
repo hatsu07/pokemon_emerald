@@ -834,7 +834,7 @@ SetBattleBarStruct: @ 0x0807235C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807238C: .4byte 0x02024174
+_0807238C: .4byte gBattleSpritesDataPtr
 _08072390: .4byte 0xFFFF8000
 	thumb_func_end SetBattleBarStruct
 
@@ -1286,7 +1286,7 @@ _080726E0: .4byte 0x020205AC
 _080726E4: .4byte 0x06010000
 _080726E8: .4byte 0x04000008
 _080726EC: .4byte gText_HealthboxLevelPaddingSpace
-_080726F0: .4byte 0x02024178
+_080726F0: .4byte gMonSpritesGfxPtr
 	thumb_func_end UpdateLvlInHealthbox
 
 	thumb_func_start UpdateHpTextInHealthbox
@@ -1411,7 +1411,7 @@ _080727DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080727EC: .4byte 0x02024178
+_080727EC: .4byte gMonSpritesGfxPtr
 _080727F0: .4byte 0x020205AC
 _080727F4: .4byte 0x06010000
 _080727F8: .4byte 0x04000008
@@ -1526,9 +1526,9 @@ _080728A0:
 	.align 2, 0
 _080728D0: .4byte sEmptyWhiteText_TransparentHighlight
 _080728D4: .4byte 0x020205AC
-_080728D8: .4byte 0x02024174
+_080728D8: .4byte gBattleSpritesDataPtr
 _080728DC: .4byte gText_Slash
-_080728E0: .4byte 0x02024178
+_080728E0: .4byte gMonSpritesGfxPtr
 _080728E4: .4byte 0x06010000
 _080728E8: .4byte 0x04000008
 _080728EC:
@@ -1593,7 +1593,7 @@ _08072920:
 	bl CpuSet
 	b _080729B4
 	.align 2, 0
-_08072968: .4byte 0x02024178
+_08072968: .4byte gMonSpritesGfxPtr
 _0807296C: .4byte 0x06010020
 _08072970: .4byte 0x04000008
 _08072974: .4byte 0x020205AC
@@ -1723,7 +1723,7 @@ _08072A72:
 	.align 2, 0
 _08072A78: .4byte sEmptyWhiteText_GrayHighlight
 _08072A7C: .4byte 0x020205AC
-_08072A80: .4byte 0x02024178
+_08072A80: .4byte gMonSpritesGfxPtr
 _08072A84: .4byte gNatureNamePointers
 _08072A88:
 	adds r0, r1, #0
@@ -1883,7 +1883,7 @@ _08072BBC: .4byte 0x04000008
 _08072BC0: .4byte 0x020205AC
 _08072BC4: .4byte 0x06010000
 _08072BC8: .4byte gBattleStruct
-_08072BCC: .4byte 0x02024178
+_08072BCC: .4byte gMonSpritesGfxPtr
 _08072BD0:
 	ldr r0, [r5]
 	movs r3, #0xba
@@ -2074,7 +2074,7 @@ _08072D40: .4byte 0x020205AC
 _08072D44: .4byte gBattlerPartyIndexes
 _08072D48: .4byte 0x03005AD0
 _08072D4C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08072D50: .4byte 0x02024174
+_08072D50: .4byte gBattleSpritesDataPtr
 _08072D54: .4byte 0x02022C90
 _08072D58: .4byte 0x06010000
 _08072D5C: .4byte 0x05000040
@@ -3056,7 +3056,7 @@ _08073506:
 	.align 2, 0
 _08073520: .4byte TaskDummy
 _08073524: .4byte 0x03005B60
-_08073528: .4byte 0x02024174
+_08073528: .4byte gBattleSpritesDataPtr
 	thumb_func_end CreatePartyStatusSummarySprites
 
 	thumb_func_start Task_HidePartyStatusSummary
@@ -3414,7 +3414,7 @@ _08073792:
 	b _0807382E
 	.align 2, 0
 _080737EC: .4byte 0x03005B60
-_080737F0: .4byte 0x02024174
+_080737F0: .4byte gBattleSpritesDataPtr
 _080737F4: .4byte 0x020205AC
 _080737F8:
 	lsls r4, r5, #4
@@ -3489,7 +3489,7 @@ _08073886:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08073890: .4byte 0x02024174
+_08073890: .4byte gBattleSpritesDataPtr
 	thumb_func_end Task_HidePartyStatusSummary_BattleStart_2
 
 	thumb_func_start Task_HidePartyStatusSummary_DuringBattle
@@ -3602,7 +3602,7 @@ _08073966:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08073970: .4byte 0x02024174
+_08073970: .4byte gBattleSpritesDataPtr
 	thumb_func_end Task_HidePartyStatusSummary_DuringBattle
 
 	thumb_func_start SpriteCB_StatusSummaryBar
@@ -3971,7 +3971,7 @@ _08073C1C:
 	.align 2, 0
 _08073C20: .4byte gText_HealthboxGender_Female
 _08073C24: .4byte 0x020205AC
-_08073C28: .4byte 0x02024178
+_08073C28: .4byte gMonSpritesGfxPtr
 _08073C2C: .4byte gDisplayedStringBattle
 _08073C30: .4byte 0xFFFA0000
 _08073C34:
@@ -4451,7 +4451,7 @@ _08074008:
 _08074014: .4byte 0x020205AC
 _08074018: .4byte 0x06010000
 _0807401C: .4byte 0x04000008
-_08074020: .4byte 0x02024174
+_08074020: .4byte gBattleSpritesDataPtr
 _08074024: .4byte 0x04000010
 _08074028:
 	mov r1, sb
@@ -4558,7 +4558,7 @@ _08074100: .4byte 0x020375B4
 _08074104: .4byte 0x05000200
 _08074108: .4byte 0x06010000
 _0807410C: .4byte 0x04000018
-_08074110: .4byte 0x02024174
+_08074110: .4byte gBattleSpritesDataPtr
 _08074114: .4byte 0x04000008
 	thumb_func_end UpdateStatusIconInHealthbox
 
@@ -4721,7 +4721,7 @@ _0807424E:
 	b _0807427E
 	.align 2, 0
 _08074254: .4byte 0x020205AC
-_08074258: .4byte 0x02024178
+_08074258: .4byte gMonSpritesGfxPtr
 _0807425C: .4byte gBattleInterfaceData_085ABC38
 _08074260:
 	adds r0, r1, #0
@@ -4912,7 +4912,7 @@ _080743D4: .4byte gText_SafariBallLeftPrefix
 _080743D8: .4byte 0x02039D18
 _080743DC: .4byte gText_SafariBallCountSuffix
 _080743E0: .4byte 0x020205AC
-_080743E4: .4byte 0x02024178
+_080743E4: .4byte gMonSpritesGfxPtr
 _080743E8: .4byte 0x06010000
 _080743EC: .4byte 0x04000008
 	thumb_func_end UpdateLeftNoOfBallsTextOnHealthbox
@@ -5234,7 +5234,7 @@ MoveBattleBar: @ 0x08074630
 	adds r7, r5, #0
 	b _080746D8
 	.align 2, 0
-_08074678: .4byte 0x02024174
+_08074678: .4byte gBattleSpritesDataPtr
 _0807467C:
 	ldr r2, _08074728
 	mov sl, r2
@@ -5325,7 +5325,7 @@ _08074716:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08074728: .4byte 0x02024174
+_08074728: .4byte gBattleSpritesDataPtr
 	thumb_func_end MoveBattleBar
 
 	thumb_func_start MoveBattleBarGraphically
@@ -5419,7 +5419,7 @@ _0807478A:
 	bl CpuSet
 	b _0807481A
 	.align 2, 0
-_080747DC: .4byte 0x02024174
+_080747DC: .4byte gBattleSpritesDataPtr
 _080747E0: .4byte 0x020205AC
 _080747E4: .4byte 0x06010000
 _080747E8: .4byte 0x04000008
@@ -5538,7 +5538,7 @@ _08074892:
 	bl CpuSet
 	b _08074924
 	.align 2, 0
-_080748D4: .4byte 0x02024174
+_080748D4: .4byte gBattleSpritesDataPtr
 _080748D8: .4byte gBattlerPartyIndexes
 _080748DC: .4byte 0x02024190
 _080748E0: .4byte 0x020205AC
@@ -5586,7 +5586,7 @@ _0807492E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807493C: .4byte 0x02024174
+_0807493C: .4byte gBattleSpritesDataPtr
 _08074940: .4byte 0x06010B80
 _08074944: .4byte 0x04000008
 	thumb_func_end MoveBattleBarGraphically

@@ -544,7 +544,7 @@ _081685E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081685F0: .4byte 0x02024174
+_081685F0: .4byte gBattleSpritesDataPtr
 _081685F4: .4byte gActiveBattler
 _081685F8: .4byte gBattlerPartyIndexes
 _081685FC: .4byte 0x02024190
@@ -685,7 +685,7 @@ _08168718: .4byte 0x020205AC
 _0816871C: .4byte 0x03005AD0
 _08168720: .4byte gActiveBattler
 _08168724: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08168728: .4byte 0x02024174
+_08168728: .4byte gBattleSpritesDataPtr
 _0816872C: .4byte 0x000027F9
 _08168730: .4byte Task_PlayerController_RestoreBgmAfterCry
 _08168734: .4byte gBattlerPartyIndexes
@@ -855,7 +855,7 @@ _0816887C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08168884: .4byte 0x02024174
+_08168884: .4byte gBattleSpritesDataPtr
 _08168888: .4byte gActiveBattler
 _0816888C: .4byte gBattlerSpriteIds
 _08168890: .4byte 0x020205AC
@@ -913,7 +913,7 @@ _081688F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081688F8: .4byte 0x02024174
+_081688F8: .4byte gBattleSpritesDataPtr
 _081688FC: .4byte gActiveBattler
 	thumb_func_end WallyCompleteOnFinishedBattleAnimation
 
@@ -996,7 +996,7 @@ _0816899A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081689A0: .4byte 0x02024174
+_081689A0: .4byte gBattleSpritesDataPtr
 _081689A4: .4byte gActiveBattler
 	thumb_func_end WallyCompleteOnFinishedStatusAnimation
 
@@ -3519,7 +3519,7 @@ WallyHandleSuccessBallThrowAnim: @ 0x08169E8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08169ECC: .4byte 0x02024174
+_08169ECC: .4byte gBattleSpritesDataPtr
 _08169ED0: .4byte gDoingBattleAnim
 _08169ED4: .4byte gActiveBattler
 _08169ED8: .4byte 0x03005AC0
@@ -3565,7 +3565,7 @@ WallyHandleBallThrowAnim: @ 0x08169EE0
 	.align 2, 0
 _08169F28: .4byte gBattleBufferA
 _08169F2C: .4byte gActiveBattler
-_08169F30: .4byte 0x02024174
+_08169F30: .4byte gBattleSpritesDataPtr
 _08169F34: .4byte gDoingBattleAnim
 _08169F38: .4byte 0x03005AC0
 _08169F3C: .4byte CompleteOnFinishedAnimation
@@ -3717,7 +3717,7 @@ _0816A062:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A068: .4byte 0x02024174
+_0816A068: .4byte gBattleSpritesDataPtr
 _0816A06C: .4byte 0x03005AC0
 _0816A070: .4byte WallyDoMoveAnimation
 	thumb_func_end WallyHandleMoveAnimation
@@ -3760,7 +3760,7 @@ WallyDoMoveAnimation: @ 0x0816A074
 	.align 2, 0
 _0816A0B8: .4byte gBattleBufferA
 _0816A0BC: .4byte gActiveBattler
-_0816A0C0: .4byte 0x02024174
+_0816A0C0: .4byte gBattleSpritesDataPtr
 _0816A0C4:
 	cmp r2, #2
 	beq _0816A128
@@ -4766,7 +4766,7 @@ _0816A864: .4byte 0x0000D6F8
 _0816A868: .4byte gTrainerBackPicPaletteTable
 _0816A86C: .4byte WallyTask_StartSendOutAnim
 _0816A870: .4byte 0x03005B60
-_0816A874: .4byte 0x02024174
+_0816A874: .4byte gBattleSpritesDataPtr
 _0816A878: .4byte gBattlerStatusSummaryTaskId
 _0816A87C: .4byte Task_HidePartyStatusSummary
 _0816A880: .4byte 0x03005AC0
@@ -4937,7 +4937,7 @@ WallyStartSendOutAnim: @ 0x0816A888
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A9E0: .4byte 0x02024174
+_0816A9E0: .4byte gBattleSpritesDataPtr
 _0816A9E4: .4byte gBattlerPartyIndexes
 _0816A9E8: .4byte gBattleBufferA
 _0816A9EC: .4byte 0x02024190
@@ -4946,7 +4946,7 @@ _0816A9F4: .4byte 0x03005ADC
 _0816A9F8: .4byte 0x02024640
 _0816A9FC: .4byte gBattlerSpriteIds
 _0816AA00: .4byte 0x020205AC
-_0816AA04: .4byte 0x02024188
+_0816AA04: .4byte gBattleMonForms
 _0816AA08: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WallyStartSendOutAnim
 
@@ -5065,7 +5065,7 @@ _0816AAEE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816AAF4: .4byte 0x02024174
+_0816AAF4: .4byte gBattleSpritesDataPtr
 _0816AAF8: .4byte gActiveBattler
 _0816AAFC: .4byte gBattleBufferA + 4
 _0816AB00: .4byte gBattlerStatusSummaryTaskId

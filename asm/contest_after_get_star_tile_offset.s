@@ -6735,7 +6735,7 @@ _080DE00C:
 	.align 2, 0
 _080DE02C: .4byte 0x02039BD4
 _080DE030: .4byte 0x02039AA0
-_080DE034: .4byte 0x02024188
+_080DE034: .4byte gBattleMonForms
 _080DE038:
 	cmp r5, #0x82
 	beq _080DE0DC

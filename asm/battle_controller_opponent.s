@@ -207,7 +207,7 @@ _0805EEFC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805EF04: .4byte 0x02024174
+_0805EF04: .4byte gBattleSpritesDataPtr
 _0805EF08: .4byte gActiveBattler
 	thumb_func_end OpponentIntro_DelayAndEnd
 
@@ -413,9 +413,9 @@ _0805F090: .4byte 0x020205AC
 _0805F094: .4byte 0x03005AD0
 _0805F098: .4byte gActiveBattler
 _0805F09C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0805F0A0: .4byte 0x0202417C
-_0805F0A4: .4byte 0x02024174
-_0805F0A8: .4byte 0x02024180
+_0805F0A0: .4byte gBattleControllerOpponentHealthboxData
+_0805F0A4: .4byte gBattleSpritesDataPtr
+_0805F0A8: .4byte gBattleControllerOpponentFlankHealthboxData
 _0805F0AC: .4byte 0x000027F9
 _0805F0B0:
 	mov r0, sl
@@ -487,7 +487,7 @@ _0805F12A:
 	bx r0
 	.align 2, 0
 _0805F138: .4byte 0x000027F9
-_0805F13C: .4byte 0x02024174
+_0805F13C: .4byte gBattleSpritesDataPtr
 _0805F140: .4byte gActiveBattler
 _0805F144: .4byte 0x03005AC0
 _0805F148: .4byte OpponentIntro_DelayAndEnd
@@ -732,7 +732,7 @@ _0805F2BC:
 	bl m4aMPlayContinue
 	b _0805F360
 	.align 2, 0
-_0805F334: .4byte 0x02024174
+_0805F334: .4byte gBattleSpritesDataPtr
 _0805F338: .4byte gActiveBattler
 _0805F33C: .4byte gBattlerPartyIndexes
 _0805F340: .4byte 0x020243E8
@@ -809,7 +809,7 @@ _0805F39E:
 	.align 2, 0
 _0805F3D8: .4byte 0x030074D0
 _0805F3DC: .4byte 0x0000FFFF
-_0805F3E0: .4byte 0x02024174
+_0805F3E0: .4byte gBattleSpritesDataPtr
 _0805F3E4: .4byte gActiveBattler
 _0805F3E8: .4byte 0x02022C90
 _0805F3EC: .4byte 0x020205AC
@@ -994,7 +994,7 @@ _0805F564: .4byte gBattlerSpriteIds
 _0805F568: .4byte 0x02022C90
 _0805F56C: .4byte gBattlerPartyIndexes
 _0805F570: .4byte 0x020243E8
-_0805F574: .4byte 0x02024174
+_0805F574: .4byte gBattleSpritesDataPtr
 _0805F578: .4byte 0x03005AC0
 _0805F57C: .4byte OpponentIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end OpponentIntro_TryShinyAnimShowHealthbox
@@ -1096,7 +1096,7 @@ _0805F634:
 _0805F63C: .4byte 0x020205AC
 _0805F640: .4byte gBattlerSpriteIds
 _0805F644: .4byte gActiveBattler
-_0805F648: .4byte 0x02024174
+_0805F648: .4byte gBattleSpritesDataPtr
 _0805F64C: .4byte gBattlerPartyIndexes
 _0805F650: .4byte 0x020243E8
 _0805F654: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -1225,7 +1225,7 @@ _0805F74E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805F754: .4byte 0x02024174
+_0805F754: .4byte gBattleSpritesDataPtr
 _0805F758: .4byte gActiveBattler
 _0805F75C: .4byte gBattlerSpriteIds
 _0805F760: .4byte 0x020205AC
@@ -1360,7 +1360,7 @@ _0805F850: .4byte 0x020205AC
 _0805F854: .4byte 0x03005AD0
 _0805F858: .4byte gActiveBattler
 _0805F85C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0805F860: .4byte 0x02024174
+_0805F860: .4byte gBattleSpritesDataPtr
 _0805F864: .4byte 0x03005AC0
 _0805F868: .4byte OpponentSwitchIn_HandleSoundAndEnd
 	thumb_func_end OpponentSwitchIn_ShowSubstitute
@@ -1415,7 +1415,7 @@ _0805F8C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805F8CC: .4byte 0x02024174
+_0805F8CC: .4byte gBattleSpritesDataPtr
 _0805F8D0: .4byte gActiveBattler
 _0805F8D4: .4byte 0x020205AC
 _0805F8D8: .4byte gBattlerSpriteIds
@@ -1519,7 +1519,7 @@ _0805F9A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805F9B0: .4byte 0x02024174
+_0805F9B0: .4byte gBattleSpritesDataPtr
 _0805F9B4: .4byte gActiveBattler
 _0805F9B8: .4byte 0x020205AC
 _0805F9BC: .4byte gBattlerSpriteIds
@@ -1614,7 +1614,7 @@ _0805FA78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805FA80: .4byte 0x02024174
+_0805FA80: .4byte gBattleSpritesDataPtr
 _0805FA84: .4byte gActiveBattler
 _0805FA88: .4byte gBattlerPartyIndexes
 _0805FA8C: .4byte 0x020243E8
@@ -1647,7 +1647,7 @@ _0805FAC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805FACC: .4byte 0x02024174
+_0805FACC: .4byte gBattleSpritesDataPtr
 _0805FAD0: .4byte gActiveBattler
 	thumb_func_end OpponentHandleCmd37
 
@@ -1673,7 +1673,7 @@ _0805FAF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805FAFC: .4byte 0x02024174
+_0805FAFC: .4byte gBattleSpritesDataPtr
 _0805FB00: .4byte gActiveBattler
 	thumb_func_end OpponentHandleCmd39
 
@@ -4089,7 +4089,7 @@ _08060F4C: .4byte 0x02024640
 _08060F50: .4byte gBattlerSpriteIds
 _08060F54: .4byte 0x020205AC
 _08060F58: .4byte 0x0000FF10
-_08060F5C: .4byte 0x02024188
+_08060F5C: .4byte gBattleMonForms
 _08060F60: .4byte 0x03005AC0
 _08060F64: .4byte OpponentTryShinyAnimAfterMonAnim
 	thumb_func_end OpponentHandleLoadMonSprite
@@ -4318,7 +4318,7 @@ _08061140: .4byte 0x03005ADC
 _08061144: .4byte 0x02024640
 _08061148: .4byte gBattlerSpriteIds
 _0806114C: .4byte 0x020205AC
-_08061150: .4byte 0x02024188
+_08061150: .4byte gBattleMonForms
 _08061154: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end OpponentStartSendOutAnim
 
@@ -4352,7 +4352,7 @@ OpponentHandleReturnMonToBall: @ 0x08061158
 	.align 2, 0
 _0806118C: .4byte gBattleBufferA
 _08061190: .4byte gActiveBattler
-_08061194: .4byte 0x02024174
+_08061194: .4byte gBattleSpritesDataPtr
 _08061198: .4byte 0x03005AC0
 _0806119C: .4byte OpponentDoSwitchOutAnimation
 _080611A0:
@@ -4410,7 +4410,7 @@ OpponentDoSwitchOutAnimation: @ 0x080611F0
 	beq _08061246
 	b _0806126E
 	.align 2, 0
-_08061210: .4byte 0x02024174
+_08061210: .4byte gBattleSpritesDataPtr
 _08061214: .4byte gActiveBattler
 _08061218:
 	ldr r1, [r4]
@@ -5107,7 +5107,7 @@ _080617B4:
 	strb r1, [r0, #4]
 	b _08061810
 	.align 2, 0
-_080617CC: .4byte 0x02024174
+_080617CC: .4byte gBattleSpritesDataPtr
 _080617D0: .4byte gActiveBattler
 _080617D4:
 	ldrb r1, [r3]
@@ -5331,7 +5331,7 @@ _08061982:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08061988: .4byte 0x02024174
+_08061988: .4byte gBattleSpritesDataPtr
 _0806198C: .4byte 0x03005AC0
 _08061990: .4byte OpponentDoMoveAnimation
 	thumb_func_end OpponentHandleMoveAnimation
@@ -5379,7 +5379,7 @@ OpponentDoMoveAnimation: @ 0x08061994
 	.align 2, 0
 _080619E0: .4byte gBattleBufferA
 _080619E4: .4byte gActiveBattler
-_080619E8: .4byte 0x02024174
+_080619E8: .4byte gBattleSpritesDataPtr
 _080619EC:
 	cmp r2, #2
 	beq _08061A56
@@ -5487,7 +5487,7 @@ _08061AA4:
 	.align 2, 0
 _08061ABC: .4byte 0x02038098
 _08061AC0: .4byte 0x0203809D
-_08061AC4: .4byte 0x02024174
+_08061AC4: .4byte gBattleSpritesDataPtr
 _08061AC8: .4byte gActiveBattler
 _08061ACC:
 	ldrb r1, [r0]
@@ -6129,7 +6129,7 @@ _08061FD0: .4byte gActiveBattler
 _08061FD4: .4byte 0x03005AD0
 _08061FD8: .4byte gBattlerPartyIndexes
 _08061FDC: .4byte 0x020243E8
-_08061FE0: .4byte 0x02024174
+_08061FE0: .4byte gBattleSpritesDataPtr
 _08061FE4: .4byte 0x03005AC0
 _08061FE8: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusIconUpdate
@@ -6666,7 +6666,7 @@ _080623CC: .4byte InitAndRunAnimFastLinearTranslation
 _080623D0: .4byte OpponentSpriteCB_FreeOpponentSprite
 _080623D4: .4byte OpponentTask_StartSendOutAnim
 _080623D8: .4byte 0x03005B60
-_080623DC: .4byte 0x02024174
+_080623DC: .4byte gBattleSpritesDataPtr
 _080623E0: .4byte gBattlerStatusSummaryTaskId
 _080623E4: .4byte Task_HidePartyStatusSummary
 _080623E8: .4byte 0x03005AC0
@@ -6868,7 +6868,7 @@ _0806252C:
 	strb r1, [r3, #1]
 	b _080625F6
 	.align 2, 0
-_08062584: .4byte 0x02024174
+_08062584: .4byte gBattleSpritesDataPtr
 _08062588: .4byte gActiveBattler
 _0806258C: .4byte gBattleBufferA
 _08062590:
@@ -6931,7 +6931,7 @@ _080625F6:
 	.align 2, 0
 _080625FC: .4byte gBattleBufferA + 4
 _08062600: .4byte gBattlerStatusSummaryTaskId
-_08062604: .4byte 0x02024174
+_08062604: .4byte gBattleSpritesDataPtr
 _08062608: .4byte 0x03005AC0
 _0806260C: .4byte OpponentEndDrawPartyStatusSummary
 	thumb_func_end OpponentHandleDrawPartyStatusSummary
@@ -6970,7 +6970,7 @@ _08062648:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08062650: .4byte 0x02024174
+_08062650: .4byte gBattleSpritesDataPtr
 _08062654: .4byte gActiveBattler
 	thumb_func_end OpponentEndDrawPartyStatusSummary
 
@@ -7006,7 +7006,7 @@ _0806268A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08062694: .4byte 0x02024174
+_08062694: .4byte gBattleSpritesDataPtr
 _08062698: .4byte gActiveBattler
 _0806269C: .4byte 0x03005B60
 _080626A0: .4byte gBattlerStatusSummaryTaskId

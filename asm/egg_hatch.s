@@ -419,7 +419,7 @@ _08071090:
 	b _0807111A
 	.align 2, 0
 _080710D8: .4byte gMonFrontPicTable
-_080710DC: .4byte 0x02024178
+_080710DC: .4byte gMonSpritesGfxPtr
 _080710E0:
 	adds r0, r5, #0
 	bl GetMonSpritePalStruct

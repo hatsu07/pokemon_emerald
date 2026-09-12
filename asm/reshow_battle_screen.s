@@ -398,7 +398,7 @@ LoadBattlerSpriteGfx: @ 0x080A8EDC
 	b _080A8FBC
 	.align 2, 0
 _080A8F24: .4byte gBattlersCount
-_080A8F28: .4byte 0x02024174
+_080A8F28: .4byte gBattleSpritesDataPtr
 _080A8F2C: .4byte gBattlerPartyIndexes
 _080A8F30: .4byte 0x020243E8
 _080A8F34:
@@ -459,7 +459,7 @@ _080A8F7A:
 	bl BattleLoadPlayerMonSpriteGfx
 	b _080A8FBC
 	.align 2, 0
-_080A8FA8: .4byte 0x02024174
+_080A8FA8: .4byte gBattleSpritesDataPtr
 _080A8FAC: .4byte gBattlerPartyIndexes
 _080A8FB0: .4byte 0x02024190
 _080A8FB4:
@@ -512,7 +512,7 @@ _080A8FEA:
 	b _080A9016
 	.align 2, 0
 _080A9008: .4byte gBattlersCount
-_080A900C: .4byte 0x02024174
+_080A900C: .4byte gBattleSpritesDataPtr
 _080A9010:
 	adds r0, r7, #0
 	bl GetBattlerSpriteDefault_Y
@@ -643,8 +643,8 @@ _080A911C: .4byte 0x02024640
 _080A9120: .4byte gBattlerSpriteIds
 _080A9124: .4byte 0x020205AC
 _080A9128: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080A912C: .4byte 0x02024188
-_080A9130: .4byte 0x02024174
+_080A912C: .4byte gBattleMonForms
+_080A9130: .4byte gBattleSpritesDataPtr
 _080A9134:
 	ldr r0, _080A9188
 	ldr r1, [r0]
@@ -927,8 +927,8 @@ _080A9380: .4byte 0x02024640
 _080A9384: .4byte gBattlerSpriteIds
 _080A9388: .4byte 0x020205AC
 _080A938C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080A9390: .4byte 0x02024188
-_080A9394: .4byte 0x02024174
+_080A9390: .4byte gBattleMonForms
+_080A9394: .4byte gBattleSpritesDataPtr
 _080A9398: .4byte 0x00000181
 _080A939C: .4byte gMonFrontPicAnimTable
 _080A93A0: .4byte 0x00000604

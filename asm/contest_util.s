@@ -1550,7 +1550,7 @@ _080F6CF0: .4byte 0x02039BC0
 _080F6CF4: .4byte 0x02039AA0
 _080F6CF8: .4byte 0x02039BC5
 _080F6CFC: .4byte gMonFrontPicTable
-_080F6D00: .4byte 0x02024178
+_080F6D00: .4byte gMonSpritesGfxPtr
 _080F6D04:
 	lsls r0, r6, #3
 	add r0, ip

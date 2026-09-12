@@ -7612,7 +7612,7 @@ _0807A7B4:
 	b _0807A80E
 	.align 2, 0
 _0807A7E8: .4byte gMonFrontPicTable
-_0807A7EC: .4byte 0x02024178
+_0807A7EC: .4byte gMonSpritesGfxPtr
 _0807A7F0:
 	lsls r0, r5, #3
 	ldr r1, _0807A830
@@ -7645,7 +7645,7 @@ _0807A80E:
 	b _0807A892
 	.align 2, 0
 _0807A830: .4byte gMonFrontPicTable
-_0807A834: .4byte 0x02024178
+_0807A834: .4byte gMonSpritesGfxPtr
 _0807A838: .4byte 0x02031F40
 _0807A83C:
 	mov r0, r8
@@ -11076,7 +11076,7 @@ _0807C726:
 _0807C744: .4byte 0x020205AC
 _0807C748: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0807C74C: .4byte gMonFrontPicTable
-_0807C750: .4byte 0x02024178
+_0807C750: .4byte gMonSpritesGfxPtr
 .LDoTradeAnim_Cable_Case66:
 	ldr r4, _0807C808
 	ldr r2, [r7]
@@ -13293,7 +13293,7 @@ _0807DB72:
 _0807DB90: .4byte 0x020205AC
 _0807DB94: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0807DB98: .4byte gMonFrontPicTable
-_0807DB9C: .4byte 0x02024178
+_0807DB9C: .4byte gMonSpritesGfxPtr
 .LDoTradeAnim_Wireless_Case66:
 	ldr r4, _0807DC54
 	ldr r2, [r7]

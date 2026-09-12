@@ -3723,7 +3723,7 @@ _080479C8:
 	.align 2, 0
 _080479D4: .4byte gBattleMoveDamage
 _080479D8: .4byte gBattleScripting
-_080479DC: .4byte 0x02024184
+_080479DC: .4byte gBattleMovePower
 _080479E0: .4byte gDisableStructs
 _080479E4: .4byte gBattlescriptCurrInstr
 _080479E8:
@@ -16182,7 +16182,7 @@ _0804DDD0: .4byte 0x02024190
 _0804DDD4: .4byte gBattleStruct
 _0804DDD8: .4byte 0x0202418D
 _0804DDDC: .4byte ReshowBattleScreenAfterMenu
-_0804DDE0: .4byte 0x02024186
+_0804DDE0: .4byte gMoveToLearn
 _0804DDE4: .4byte gBattleScripting
 .Latk5A_yesnoboxlearnmove_Case3:
 	ldr r0, _0804DE08
@@ -16392,7 +16392,7 @@ _0804DF3A:
 	.align 2, 0
 _0804DF98: .4byte gBattlescriptCurrInstr
 _0804DF9C: .4byte gBattleTextBuff2
-_0804DFA0: .4byte 0x02024186
+_0804DFA0: .4byte gMoveToLearn
 _0804DFA4: .4byte gBattlerPartyIndexes
 _0804DFA8: .4byte gBattleMons
 _0804DFAC: .4byte gDisableStructs
@@ -18636,7 +18636,7 @@ BufferMoveToLearnIntoBattleTextBuff2: @ 0x0804F180
 	bx lr
 	.align 2, 0
 _0804F1A0: .4byte gBattleTextBuff2
-_0804F1A4: .4byte 0x02024186
+_0804F1A4: .4byte gMoveToLearn
 	thumb_func_end BufferMoveToLearnIntoBattleTextBuff2
 
 	thumb_func_start atk71_buffermovetolearn

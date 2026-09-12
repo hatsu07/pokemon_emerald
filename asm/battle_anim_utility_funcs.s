@@ -2783,7 +2783,7 @@ AnimTask_AllocBackupPalBuffer: @ 0x08118494
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081184BC: .4byte 0x02024178
+_081184BC: .4byte gMonSpritesGfxPtr
 	thumb_func_end AnimTask_AllocBackupPalBuffer
 
 	thumb_func_start AnimTask_FreeBackupPalBuffer
@@ -2809,7 +2809,7 @@ AnimTask_FreeBackupPalBuffer: @ 0x081184C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081184EC: .4byte 0x02024178
+_081184EC: .4byte gMonSpritesGfxPtr
 	thumb_func_end AnimTask_FreeBackupPalBuffer
 
 	thumb_func_start AnimTask_CopyPalUnfadedToBackup
@@ -2888,7 +2888,7 @@ _0811854C:
 	bx r0
 	.align 2, 0
 _0811857C: .4byte 0x020380D7
-_08118580: .4byte 0x02024178
+_08118580: .4byte gMonSpritesGfxPtr
 _08118584: .4byte 0x020380BE
 _08118588: .4byte 0x020373B4
 	thumb_func_end AnimTask_CopyPalUnfadedToBackup
@@ -2970,7 +2970,7 @@ _081185E8:
 	.align 2, 0
 _08118618: .4byte 0x020380D7
 _0811861C: .4byte 0x020373B4
-_08118620: .4byte 0x02024178
+_08118620: .4byte gMonSpritesGfxPtr
 _08118624: .4byte 0x020380BE
 	thumb_func_end AnimTask_CopyPalUnfadedFromBackup
 
@@ -3223,7 +3223,7 @@ _08118804:
 	bx r0
 	.align 2, 0
 _0811880C: .4byte 0x03005B60
-_08118810: .4byte 0x02024174
+_08118810: .4byte gBattleSpritesDataPtr
 _08118814: .4byte 0x020380D6
 _08118818: .4byte AnimTask_WaitAndRestoreVisibility + 1
 _0811881C: .4byte 0x0203809E
@@ -3270,7 +3270,7 @@ _08118864:
 	bx r0
 	.align 2, 0
 _0811886C: .4byte 0x020380BE
-_08118870: .4byte 0x02024174
+_08118870: .4byte gBattleSpritesDataPtr
 _08118874: .4byte 0x020380D6
 _08118878: .4byte 0x03005B60
 	thumb_func_end AnimTask_WaitAndRestoreVisibility

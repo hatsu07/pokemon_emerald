@@ -677,7 +677,7 @@ InitContestMonPixels: @ 0x08130340
 _0813038C: .4byte 0x03005F00
 _08130390: .4byte 0x03005F04
 _08130394: .4byte gMonFrontPicTable
-_08130398: .4byte 0x02024178
+_08130398: .4byte gMonSpritesGfxPtr
 _0813039C: .4byte 0x03005ED0
 _081303A0:
 	lsls r0, r5, #3
@@ -702,7 +702,7 @@ _081303C4:
 	bx r0
 	.align 2, 0
 _081303CC: .4byte gMonBackPicTable
-_081303D0: .4byte 0x02024178
+_081303D0: .4byte gMonSpritesGfxPtr
 _081303D4: .4byte 0x03005ED0
 	thumb_func_end InitContestMonPixels
 

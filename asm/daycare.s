@@ -352,7 +352,7 @@ _0806F740:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806F74C: .4byte 0x02024186
+_0806F74C: .4byte gMoveToLearn
 	thumb_func_end ApplyDaycareExperience
 
 	thumb_func_start TakeSelectedPokemonFromDaycare
