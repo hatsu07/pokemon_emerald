@@ -9,7 +9,7 @@ GetBerryCrushGame: @ 0x08020918
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_08020920: .4byte 0x02022944
+_08020920: .4byte sGame
 	thumb_func_end GetBerryCrushGame
 
 	thumb_func_start QuitBerryCrush
@@ -23,7 +23,7 @@ QuitBerryCrush: @ 0x08020924
 	movs r0, #2
 	b _08020974
 	.align 2, 0
-_08020934: .4byte 0x02022944
+_08020934: .4byte sGame
 _08020938:
 	cmp r4, #0
 	bne _0802093E
@@ -134,7 +134,7 @@ _08020A10:
 	strb r1, [r0]
 	b _08020A8C
 	.align 2, 0
-_08020A1C: .4byte 0x02022944
+_08020A1C: .4byte sGame
 _08020A20: .4byte 0x000041AC
 _08020A24: .4byte 0x030050A0
 _08020A28:
@@ -262,7 +262,7 @@ _08020AC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020B28: .4byte 0x02022944
+_08020B28: .4byte sGame
 _08020B2C: .4byte 0x0203CB48
 _08020B30: .4byte MainTask
 _08020B34: .4byte BerryCrushMainCB
@@ -280,7 +280,7 @@ ChooseBerry: @ 0x08020B38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020B50: .4byte 0x02022944
+_08020B50: .4byte sGame
 _08020B54: .4byte GetBerryFromBag
 	thumb_func_end ChooseBerry
 
@@ -338,7 +338,7 @@ SaveResults: @ 0x08020B74
 	beq _08020BCA
 	b _08020C64
 	.align 2, 0
-_08020BB8: .4byte 0x02022944
+_08020BB8: .4byte sGame
 _08020BBC: .4byte 0x0000FFFF
 _08020BC0:
 	cmp r0, #4
@@ -448,7 +448,7 @@ _08020C82:
 	bx r0
 	.align 2, 0
 _08020C88: .4byte 0x03005AF0
-_08020C8C: .4byte 0x02022944
+_08020C8C: .4byte sGame
 	thumb_func_end SaveResults
 
 	thumb_func_start BerryCrushVBlankCB
@@ -492,7 +492,7 @@ _08020CD0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020CDC: .4byte 0x02022944
+_08020CDC: .4byte sGame
 	thumb_func_end MainTask
 
 	thumb_func_start SetNamesAndTextSpeed
