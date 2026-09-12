@@ -1310,7 +1310,7 @@ TryChangeDisplayedBerry: @ 0x08178564
 	b _081785AE
 	.align 2, 0
 _081785A4: .4byte 0x03005B68
-_081785A8: .4byte 0x0203CB24
+_081785A8: .4byte gBagPosition
 _081785AC:
 	movs r0, #1
 _081785AE:
@@ -1366,7 +1366,7 @@ _0817860A:
 	strh r0, [r6]
 	b _08178632
 	.align 2, 0
-_08178614: .4byte 0x0203CB3C
+_08178614: .4byte gBagPosition + 0x18
 _08178618:
 	ldrh r0, [r5]
 	b _0817862E

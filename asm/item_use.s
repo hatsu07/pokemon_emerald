@@ -44,7 +44,7 @@ _080FD8DE:
 	bl Task_FadeAndCloseBagMenu
 	b _080FD920
 	.align 2, 0
-_080FD904: .4byte 0x0203CB20
+_080FD904: .4byte gBagMenu
 _080FD908: .4byte gItemUsePocketCallbacks
 _080FD90C:
 	ldr r0, _080FD928
@@ -298,7 +298,7 @@ ItemUseOutOfBattle_Mail: @ 0x080FDACC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDAE4: .4byte 0x0203CB20
+_080FDAE4: .4byte gBagMenu
 _080FDAE8: .4byte CB2_CheckMail
 	thumb_func_end ItemUseOutOfBattle_Mail
 
@@ -1527,7 +1527,7 @@ _080FE3EC:
 	b _080FE42E
 	.align 2, 0
 _080FE410: .4byte 0x03005B60
-_080FE414: .4byte 0x0203CB20
+_080FE414: .4byte gBagMenu
 _080FE418: .4byte CB2_OpenPokeblockFromBag
 _080FE41C:
 	ldr r0, _080FE434
@@ -1716,7 +1716,7 @@ _080FE594: .4byte 0x02039DC0
 _080FE598: .4byte ItemUseOnFieldCB_Berry
 _080FE59C: .4byte 0x03005B0C
 _080FE5A0: .4byte MapPostLoadHook_UseItem
-_080FE5A4: .4byte 0x0203CB20
+_080FE5A4: .4byte gBagMenu
 _080FE5A8: .4byte CB2_ReturnToField
 _080FE5AC:
 	ldr r0, _080FE5C4
@@ -2741,7 +2741,7 @@ ItemUseInBattle_ShowPartyMenu: @ 0x080FED9C
 	bl Task_FadeAndCloseBagMenu
 	b _080FEDD2
 	.align 2, 0
-_080FEDBC: .4byte 0x0203CB20
+_080FEDBC: .4byte gBagMenu
 _080FEDC0: .4byte ChooseMonForInBattleItem
 _080FEDC4:
 	ldr r0, _080FEDD8
