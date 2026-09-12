@@ -1742,7 +1742,7 @@ _0808DA42:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808DA50: .4byte 0x02031FA8
+_0808DA50: .4byte gLinkPlayerObjectEvents
 _0808DA54: .4byte 0x02036FF0
 _0808DA58: .4byte 0x00010001
 	thumb_func_end RemoveEventObjectsOutsideView
@@ -1931,7 +1931,7 @@ _0808DB5C:
 	bl LoadPlayerObjectReflectionPalette
 	b _0808DBEE
 	.align 2, 0
-_0808DBB8: .4byte 0x02031FA8
+_0808DBB8: .4byte gLinkPlayerObjectEvents
 _0808DBBC: .4byte 0x02036FF0
 _0808DBC0: .4byte 0xFFFF0000
 _0808DBC4: .4byte 0x0000FFFF

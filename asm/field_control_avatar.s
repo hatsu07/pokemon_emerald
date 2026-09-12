@@ -610,7 +610,7 @@ _0809BC46:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809BC4C: .4byte 0x02031FA8
+_0809BC4C: .4byte gLinkPlayerObjectEvents
 _0809BC50: .4byte 0x03005B50
 _0809BC54: .4byte 0x02037292
 _0809BC58: .4byte 0x02037294

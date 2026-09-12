@@ -504,7 +504,7 @@ _08084388: .4byte 0x03005AEC
 _0808438C: .4byte sWarpDestination
 _08084390: .4byte sFixedDiveWarp
 _08084394: .4byte gOverworldData_0830FC88
-_08084398: .4byte 0x02031F94
+_08084398: .4byte sFixedHoleWarp
 	thumb_func_end ApplyCurrentWarp
 
 	thumb_func_start SetWarpData
@@ -634,7 +634,7 @@ LoadCurrentMapData: @ 0x08084434
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084478: .4byte 0x02031F9C
+_08084478: .4byte sLastMapSectionId
 _0808447C: .4byte 0x02036FB8
 _08084480: .4byte 0x03005AEC
 	thumb_func_end LoadCurrentMapData
@@ -1143,7 +1143,7 @@ SetFixedHoleWarp: @ 0x080847E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084820: .4byte 0x02031F94
+_08084820: .4byte sFixedHoleWarp
 	thumb_func_end SetFixedHoleWarp
 
 	thumb_func_start SetWarpDestinationToFixedHoleWarp
@@ -1167,7 +1167,7 @@ SetWarpDestinationToFixedHoleWarp: @ 0x08084824
 	str r1, [r2, #4]
 	b _08084872
 	.align 2, 0
-_0808484C: .4byte 0x02031F94
+_0808484C: .4byte sFixedHoleWarp
 _08084850: .4byte sWarpDestination
 _08084854: .4byte gLastUsedWarp
 _08084858:
@@ -1491,7 +1491,7 @@ _08084AB8:
 	bx r0
 	.align 2, 0
 _08084AC0: .4byte 0x02036FB8
-_08084AC4: .4byte 0x02031F9C
+_08084AC4: .4byte sLastMapSectionId
 	thumb_func_end LoadMapFromCameraTransition
 
 	thumb_func_start mli0_load_map
@@ -1614,7 +1614,7 @@ ResetInitialPlayerAvatarState: @ 0x08084BD0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_08084BDC: .4byte 0x02031FA0
+_08084BDC: .4byte sInitialPlayerAvatarState
 	thumb_func_end ResetInitialPlayerAvatarState
 
 	thumb_func_start StoreInitialPlayerAvatarState
@@ -1631,7 +1631,7 @@ StoreInitialPlayerAvatarState: @ 0x08084BE0
 	movs r0, #2
 	b _08084C32
 	.align 2, 0
-_08084BFC: .4byte 0x02031FA0
+_08084BFC: .4byte sInitialPlayerAvatarState
 _08084C00:
 	movs r0, #4
 	bl TestPlayerAvatarFlags
@@ -1703,7 +1703,7 @@ GetInitialPlayerAvatarState: @ 0x08084C3C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08084C88: .4byte 0x02031FA0
+_08084C88: .4byte sInitialPlayerAvatarState
 _08084C8C: .4byte 0xFFFFFF00
 _08084C90: .4byte 0xFFFF00FF
 	thumb_func_end GetInitialPlayerAvatarState
@@ -2681,8 +2681,8 @@ _08085394:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808539C: .4byte 0x02031FA6
-_080853A0: .4byte 0x02031FA4
+_0808539C: .4byte sIsAmbientCryWaterMon
+_080853A0: .4byte sAmbientCrySpecies
 	thumb_func_end PlayAmbientCry
 
 	thumb_func_start UpdateAmbientCry
@@ -2718,7 +2718,7 @@ _080853C4: .4byte .LUpdateAmbientCry_JumpTable
 	movs r0, #4
 	b _08085486
 	.align 2, 0
-_080853E8: .4byte 0x02031FA4
+_080853E8: .4byte sAmbientCrySpecies
 _080853EC:
 	movs r0, #1
 	b _08085486
@@ -2826,7 +2826,7 @@ ChooseAmbientCrySpecies: @ 0x08085494
 	b _080854CA
 	.align 2, 0
 _080854BC: .4byte 0x03005AEC
-_080854C0: .4byte 0x02031FA6
+_080854C0: .4byte sIsAmbientCryWaterMon
 _080854C4:
 	ldr r0, _080854D4
 	bl GetLocalWildMon
@@ -2836,8 +2836,8 @@ _080854CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080854D4: .4byte 0x02031FA6
-_080854D8: .4byte 0x02031FA4
+_080854D4: .4byte sIsAmbientCryWaterMon
+_080854D8: .4byte sAmbientCrySpecies
 	thumb_func_end ChooseAmbientCrySpecies
 
 	thumb_func_start GetMapTypeByGroupAndId
@@ -5857,7 +5857,7 @@ _08086C4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086CA0: .4byte 0x02031FA8
+_08086CA0: .4byte gLinkPlayerObjectEvents
 	thumb_func_end LoadTradeRoomPlayer
 
 	thumb_func_start IsCableClubPlayerUnfrozen
@@ -6376,7 +6376,7 @@ ClearLinkPlayerEventObjects: @ 0x08087030
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087040: .4byte 0x02031FA8
+_08087040: .4byte gLinkPlayerObjectEvents
 	thumb_func_end ClearLinkPlayerEventObjects
 
 	thumb_func_start ZeroEventObject
@@ -6471,7 +6471,7 @@ SpawnLinkPlayerEventObject: @ 0x08087054
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080870F8: .4byte 0x02031FA8
+_080870F8: .4byte gLinkPlayerObjectEvents
 _080870FC: .4byte 0x02036FF0
 	thumb_func_end SpawnLinkPlayerEventObject
 
@@ -6532,7 +6532,7 @@ _08087162:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087168: .4byte 0x02031FA8
+_08087168: .4byte gLinkPlayerObjectEvents
 _0808716C: .4byte 0x02036FF0
 	thumb_func_end SetLinkPlayerObjectRange
 
@@ -6570,7 +6570,7 @@ _0808719C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080871B0: .4byte 0x02031FA8
+_080871B0: .4byte gLinkPlayerObjectEvents
 _080871B4: .4byte 0x02036FF0
 _080871B8: .4byte 0x020205AC
 	thumb_func_end DestroyLinkPlayerObject
@@ -6590,7 +6590,7 @@ GetSpriteForLinkedPlayer: @ 0x080871BC
 	ldrb r0, [r0, #4]
 	bx lr
 	.align 2, 0
-_080871D4: .4byte 0x02031FA8
+_080871D4: .4byte gLinkPlayerObjectEvents
 _080871D8: .4byte 0x02036FF0
 	thumb_func_end GetSpriteForLinkedPlayer
 
@@ -6612,7 +6612,7 @@ GetLinkPlayerCoords: @ 0x080871DC
 	strh r0, [r2]
 	bx lr
 	.align 2, 0
-_080871FC: .4byte 0x02031FA8
+_080871FC: .4byte gLinkPlayerObjectEvents
 _08087200: .4byte 0x02036FF0
 	thumb_func_end GetLinkPlayerCoords
 
@@ -6631,7 +6631,7 @@ GetLinkPlayerFacingDirection: @ 0x08087204
 	ldrb r0, [r0, #0x19]
 	bx lr
 	.align 2, 0
-_0808721C: .4byte 0x02031FA8
+_0808721C: .4byte gLinkPlayerObjectEvents
 _08087220: .4byte 0x02036FF0
 	thumb_func_end GetLinkPlayerFacingDirection
 
@@ -6652,7 +6652,7 @@ GetLinkPlayerElevation: @ 0x08087224
 	lsrs r0, r0, #0x1c
 	bx lr
 	.align 2, 0
-_08087240: .4byte 0x02031FA8
+_08087240: .4byte gLinkPlayerObjectEvents
 _08087244: .4byte 0x02036FF0
 	thumb_func_end GetLinkPlayerElevation
 
@@ -6675,7 +6675,7 @@ GetLinkPlayerObjectStepTimer: @ 0x08087248
 	subs r0, r0, r1
 	bx lr
 	.align 2, 0
-_08087268: .4byte 0x02031FA8
+_08087268: .4byte gLinkPlayerObjectEvents
 _0808726C: .4byte 0x02036FF0
 	thumb_func_end GetLinkPlayerObjectStepTimer
 
@@ -6717,7 +6717,7 @@ _08087292:
 	adds r0, r2, #0
 	b _080872C8
 	.align 2, 0
-_080872B4: .4byte 0x02031FA8
+_080872B4: .4byte gLinkPlayerObjectEvents
 _080872B8: .4byte 0x02036FF0
 _080872BC:
 	adds r0, r2, #1
@@ -6760,7 +6760,7 @@ SetPlayerFacingDirection: @ 0x080872D0
 	strb r0, [r6]
 	b _0808732C
 	.align 2, 0
-_08087300: .4byte 0x02031FA8
+_08087300: .4byte gLinkPlayerObjectEvents
 _08087304: .4byte 0x02036FF0
 _08087308:
 	ldr r4, _08087334
@@ -7099,7 +7099,7 @@ CreateLinkPlayerSprite: @ 0x08087530
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08087564: .4byte 0x02031FA8
+_08087564: .4byte gLinkPlayerObjectEvents
 _08087568: .4byte 0x02036FF0
 _0808756C: .4byte .LCreateLinkPlayerSprite_JumpTable
 .LCreateLinkPlayerSprite_JumpTable: @ jump table
@@ -7212,7 +7212,7 @@ SpriteCB_LinkPlayer: @ 0x080875F0
 	bl StartSpriteAnim
 	b _0808766E
 	.align 2, 0
-_08087654: .4byte 0x02031FA8
+_08087654: .4byte gLinkPlayerObjectEvents
 _08087658: .4byte 0x02036FF0
 _0808765C:
 	ldrb r0, [r6, #0x19]
