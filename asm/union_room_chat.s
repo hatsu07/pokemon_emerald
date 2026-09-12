@@ -262,7 +262,7 @@ Task_HandlePlayerInput_Return: @ 0x0801DDC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801DDC8: .4byte 0x082C5064
+_0801DDC8: .4byte sChatMainFunctions
 _0801DDCC: .4byte 0x02022938
 	thumb_func_end Task_HandlePlayerInput_Return
 
@@ -2411,7 +2411,7 @@ _0801EE30:
 	b _0801EE96
 	.align 2, 0
 _0801EE4C: .4byte 0x02022938
-_0801EE50: .4byte 0x085CC663
+_0801EE50: .4byte gText_F700JoinedChat
 _0801EE54:
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -3210,7 +3210,7 @@ _0801F41E:
 	.align 2, 0
 _0801F438: .4byte 0x0202293C
 _0801F43C: .4byte DisplaySubtask_Done
-_0801F440: .4byte 0x082C572C
+_0801F440: .4byte sDisplaySubtasks
 _0801F444:
 	adds r1, #8
 	adds r2, #8
@@ -5246,7 +5246,7 @@ LoadChatUnkPalette: @ 0x0802039C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080203B8: .4byte 0x082C56B4
+_080203B8: .4byte sUnusedPalette
 _080203BC: .4byte 0x06004020
 	thumb_func_end LoadChatUnkPalette
 

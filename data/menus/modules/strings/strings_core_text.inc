@@ -33,6 +33,9 @@ gText_InputText: @ 0x085CC654
 	.space 0xf - (. - gText_InputText)
 	.endif
 	@ Decoded text from ROM range: offset=0x5CC663, size=0xF
+	.globl gText_F700JoinedChat
+gText_F700JoinedChat: @ 0x085CC663
+	@ Upstream strings.c join-chat message used by ProcessReceivedChatMessage.
 	.string "{SE_M_HYPER_BEAM2}さんが　さんかしました！{EOS}"
 
 	@ src/strings.c:733 gText_F700LeftChat

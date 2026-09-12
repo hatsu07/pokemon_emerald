@@ -1,3 +1,6 @@
+	.globl sChatMainFunctions
+sChatMainFunctions: @ 0x082C5064
+	@ Upstream union_room_chat.c CHAT_FUNC_* dispatch table.
 	.4byte Chat_Join
 	.4byte Chat_HandleInput
 	.4byte Chat_Switch
@@ -136,6 +139,9 @@ gUnionRoomChat_Background_Tilemap:
 	.if (. - gUnionRoomChat_Background_Tilemap) != 0xF8
 	.error "gUnionRoomChat_Background_Tilemap compressed size mismatch"
 	.endif
+	@ Upstream union_room_chat.c palette loaded by LoadChatUnkPalette.
+	.globl sUnusedPalette
+sUnusedPalette: @ 0x082C56B4
 	@ Resolved pointer table; original ROM range 0x2C56B4..0x2C56D3.
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
@@ -166,49 +172,51 @@ gUnionRoomChatData_082C5704: @ 0x082C5704
 	.2byte 0x0803, 0x1501, 0x0F12, 0x0001, 0x0901, 0x0F12, 0x0C02, 0x0074
 	.2byte 0x0001, 0x0602, 0x070E, 0x0020, 0x0100, 0x0702, 0x0E0A, 0x0013
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
-	@ Resolved pointer table; original ROM range 0x2C572C..0x2C57D3.
-	@ ANALYSIS: ZERO_PADDING size=0x4
-	.space 0x4, 0
+	@ Upstream union_room_chat.c SubtaskInfo[21] dispatch table.
+	.globl sDisplaySubtasks
+sDisplaySubtasks: @ 0x082C572C
+	@ Each 8-byte entry is {u16 CHATDISPLAY_FUNC_*, u16 padding, callback}.
+	.4byte 0  @ CHATDISPLAY_FUNC_LOAD_GFX
 	.4byte Display_LoadGfx
-	.4byte TYPE_POISON
+	.4byte 3  @ CHATDISPLAY_FUNC_SHOW_KB_SWAP_MENU
 	.4byte Display_ShowKeyboardSwapMenu
-	.4byte GROWTH_FAST
+	.4byte 4  @ CHATDISPLAY_FUNC_HIDE_KB_SWAP_MENU
 	.4byte Display_HideKeyboardSwapMenu
-	.4byte TYPE_ROCK
+	.4byte 5  @ CHATDISPLAY_FUNC_SWITCH_PAGES
 	.4byte Display_SwitchPages
-	.4byte TYPE_FIGHT
+	.4byte 1  @ CHATDISPLAY_FUNC_MOVE_KB_CURSOR
 	.4byte Display_MoveKeyboardCursor
-	.4byte TYPE_BUG
+	.4byte 6  @ CHATDISPLAY_FUNC_ASK_QUIT_CHATTING
 	.4byte Display_AskQuitChatting
-	.4byte TYPE_GHOST
+	.4byte 7  @ CHATDISPLAY_FUNC_DESTROY_YESNO
 	.4byte Display_DestroyYesNoDialog
-	.4byte TYPE_STEEL
+	.4byte 8  @ CHATDISPLAY_FUNC_UPDATE_MSG
 	.4byte Display_UpdateMessageBuffer
-	.4byte ABILITY_STATIC
+	.4byte 9  @ CHATDISPLAY_FUNC_ASK_REGISTER_TEXT
 	.4byte Display_AskRegisterText
-	.4byte TYPE_FIRE
+	.4byte 10 @ CHATDISPLAY_FUNC_CANCEL_REGISTER
 	.4byte Display_CancelRegister
-	.4byte TYPE_WATER
+	.4byte 11 @ CHATDISPLAY_FUNC_RETURN_TO_KB
 	.4byte Display_ReturnToKeyboard
-	.4byte TYPE_GRASS
+	.4byte 12 @ CHATDISPLAY_FUNC_SCROLL_CHAT
 	.4byte Display_ScrollChat
-	.4byte TYPE_FLYING
+	.4byte 2  @ CHATDISPLAY_FUNC_CURSOR_BLINK
 	.4byte Display_AnimateKeyboardCursor
-	.4byte TYPE_ELECTRIC
+	.4byte 13 @ CHATDISPLAY_FUNC_PRINT_INPUT_TEXT
 	.4byte Display_PrintInputText
-	.4byte PSR_IRQ_MODE
+	.4byte 18 @ CHATDISPLAY_FUNC_PRINT_EXITING_CHAT
 	.4byte Display_PrintExitingChat
-	.4byte PSR_SVC_MODE
+	.4byte 19 @ CHATDISPLAY_FUNC_PRINT_LEADER_LEFT
 	.4byte Display_PrintLeaderLeft
-	.4byte TYPE_PSYCHIC
+	.4byte 14 @ CHATDISPLAY_FUNC_ASK_SAVE
 	.4byte Display_AskSaveChat
-	.4byte TYPE_ICE
+	.4byte 15 @ CHATDISPLAY_FUNC_ASK_OVERWRITE_SAVE
 	.4byte Display_AskOverwriteSave
-	.4byte TYPE_DRAGON
+	.4byte 16 @ CHATDISPLAY_FUNC_PRINT_SAVING
 	.4byte Display_PrintSavingDontTurnOff
-	.4byte TYPE_DARK
+	.4byte 17 @ CHATDISPLAY_FUNC_PRINT_SAVED_GAME
 	.4byte Display_PrintSavedTheGame
-	.4byte MAP_NUM_ROUTE105
+	.4byte 20 @ CHATDISPLAY_FUNC_ASK_CONFIRM_LEADER_LEAVE
 	.4byte Display_AskConfirmLeaderLeave
 	@ pret/pokeemerald-jp direct xref for 0x082C57D4: union_room_chat.s: AddStdMessageWindow
 	.globl gUnionRoomChatData_082C57D4
