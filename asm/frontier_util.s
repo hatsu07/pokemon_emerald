@@ -359,7 +359,7 @@ _081A1900:
 	.align 2, 0
 _081A1918: .4byte 0x03005AF0
 _081A191C: .4byte 0x00000CAA
-_081A1920: .4byte 0x0203CBC4
+_081A1920: .4byte gSelectedOrderFromParty
 .LSetFrontierData_Case6:
 	ldr r0, _081A1944
 	ldr r3, [r0]
@@ -437,7 +437,7 @@ _081A19A8:
 	bx r0
 	.align 2, 0
 _081A19B4: .4byte gSpecialVar_0x8005
-_081A19B8: .4byte 0x0203CBC4
+_081A19B8: .4byte gSelectedOrderFromParty
 _081A19BC: .4byte 0x03005AF0
 _081A19C0: .4byte 0x00000CAA
 	thumb_func_end SetSelectedPartyOrder

@@ -28,7 +28,7 @@ SetUpFieldMove_Cut: @ 0x080D2FB8
 	.align 2, 0
 _080D2FE4: .4byte 0x03005B10
 _080D2FE8: .4byte FieldCallback_PrepareFadeInFromMenu
-_080D2FEC: .4byte 0x0203CBB8
+_080D2FEC: .4byte gPostMenuFieldCallback
 _080D2FF0: .4byte FieldCallback_CutTree
 _080D2FF4:
 	ldr r0, _080D3028
@@ -352,7 +352,7 @@ _080D3278: .4byte 0x08557164
 _080D327C: .4byte sHyperCutStruct
 _080D3280: .4byte 0x03005B10
 _080D3284: .4byte FieldCallback_PrepareFadeInFromMenu
-_080D3288: .4byte 0x0203CBB8
+_080D3288: .4byte gPostMenuFieldCallback
 _080D328C: .4byte FieldCallback_CutGrass
 _080D3290: .4byte 0x03001108
 _080D3294:
@@ -401,7 +401,7 @@ _080D32CC:
 _080D32DC: .4byte 0x03001108
 _080D32E0: .4byte 0x03005B10
 _080D32E4: .4byte FieldCallback_PrepareFadeInFromMenu
-_080D32E8: .4byte 0x0203CBB8
+_080D32E8: .4byte gPostMenuFieldCallback
 _080D32EC: .4byte FieldCallback_CutGrass
 	thumb_func_end SetUpFieldMove_Cut
 

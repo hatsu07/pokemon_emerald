@@ -10466,7 +10466,7 @@ _0803BA5E:
 	b _0803BAAA
 	.align 2, 0
 _0803BA80: .4byte gBattlerPartyIndexes
-_0803BA84: .4byte 0x0203CBCC
+_0803BA84: .4byte gBattlePartyCurrentOrder
 _0803BA88: .4byte gBattleStruct
 _0803BA8C: .4byte 0x02022C90
 _0803BA90:
@@ -10491,7 +10491,7 @@ _0803BAAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803BAB4: .4byte 0x0203CBCC
+_0803BAB4: .4byte gBattlePartyCurrentOrder
 	thumb_func_end SwitchPartyOrder
 
 	thumb_func_start HandleTurnActionSelectionState

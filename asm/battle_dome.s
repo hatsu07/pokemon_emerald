@@ -368,7 +368,7 @@ _0818E928: .4byte 0x00000D08
 	strb r0, [r2, #1]
 	b _0818E96C
 	.align 2, 0
-_0818E948: .4byte 0x0203CBC4
+_0818E948: .4byte gSelectedOrderFromParty
 _0818E94C: .4byte 0x03005AF0
 .LGetDomeData_Case9:
 	ldr r2, _0818E974
@@ -748,7 +748,7 @@ _0818EC7A:
 	bx r0
 	.align 2, 0
 _0818EC80: .4byte 0x03005AF0
-_0818EC84: .4byte 0x0203CBC4
+_0818EC84: .4byte gSelectedOrderFromParty
 	thumb_func_end SetDomeData
 
 	thumb_func_start InitDomeTrainers
@@ -12387,7 +12387,7 @@ _081949A8:
 	b _081949BE
 	.align 2, 0
 _081949B0: .4byte 0x03005AF0
-_081949B4: .4byte 0x0203CBC4
+_081949B4: .4byte gSelectedOrderFromParty
 _081949B8: .4byte 0x00000CAA
 _081949BC:
 	adds r5, #1
@@ -12507,7 +12507,7 @@ _08194A50:
 	.align 2, 0
 _08194AA0: .4byte 0x03005AEC
 _08194AA4: .4byte 0x03005AF0
-_08194AA8: .4byte 0x0203CBC4
+_08194AA8: .4byte gSelectedOrderFromParty
 _08194AAC: .4byte 0x00000CAA
 _08194AB0: .4byte gPlayerParty
 	thumb_func_end RestoreDomePlayerPartyHeldItems

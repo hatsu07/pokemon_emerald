@@ -1376,7 +1376,7 @@ _081A9678:
 	.align 2, 0
 _081A96A8: .4byte 0x03005AEC
 _081A96AC: .4byte gPlayerParty
-_081A96B0: .4byte 0x0203CBC4
+_081A96B0: .4byte gSelectedOrderFromParty
 _081A96B4:
 	ldr r2, [sp, #0x10]
 	adds r2, #0x64
@@ -1423,7 +1423,7 @@ _081A96DA:
 	.align 2, 0
 _081A9704: .4byte 0x03005AF0
 _081A9708: .4byte 0x00000CAA
-_081A970C: .4byte 0x0203CBC4
+_081A970C: .4byte gSelectedOrderFromParty
 	thumb_func_end RestorePyramidPlayerParty
 
 	thumb_func_start GetPostBattleDirectionHintTextIndex

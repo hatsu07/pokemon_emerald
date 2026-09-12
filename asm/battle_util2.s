@@ -370,7 +370,7 @@ _08056E58:
 	bx r0
 	.align 2, 0
 _08056E60: .4byte gBattlerPartyIndexes
-_08056E64: .4byte 0x0203CBCC
+_08056E64: .4byte gBattlePartyCurrentOrder
 _08056E68: .4byte gBattleStruct
 	thumb_func_end SwitchPartyOrderInGameMulti
 

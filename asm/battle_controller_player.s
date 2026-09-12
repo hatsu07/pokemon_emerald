@@ -4414,9 +4414,9 @@ WaitForMonSelection: @ 0x08059438
 _08059468: .4byte 0x03002360
 _0805946C: .4byte BattleMainCB2
 _08059470: .4byte gPaletteFade
-_08059474: .4byte 0x0203CBB4
-_08059478: .4byte 0x0203CBB5
-_0805947C: .4byte 0x0203CBCC
+_08059474: .4byte gPartyMenuUseExitCallback
+_08059478: .4byte gSelectedMonPartyId
+_0805947C: .4byte gBattlePartyCurrentOrder
 _08059480:
 	movs r0, #1
 	movs r1, #6
@@ -9530,7 +9530,7 @@ _0805BEB0: .4byte 0x03005AC0
 _0805BEB4: .4byte gActiveBattler
 _0805BEB8: .4byte OpenBagAndChooseItem
 _0805BEBC: .4byte gBattlerInMenuId
-_0805BEC0: .4byte 0x0203CBCC
+_0805BEC0: .4byte gBattlePartyCurrentOrder
 _0805BEC4: .4byte gBattleBufferA
 	thumb_func_end PlayerHandleChooseItem
 
@@ -9591,7 +9591,7 @@ _0805BEE4:
 	bl PlayerBufferExecCompleted
 	b _0805BFD8
 	.align 2, 0
-_0805BF38: .4byte 0x0203CBCC
+_0805BF38: .4byte gBattlePartyCurrentOrder
 _0805BF3C: .4byte gBattleBufferA
 _0805BF40: .4byte gActiveBattler
 _0805BF44: .4byte 0x02022C90

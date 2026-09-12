@@ -25,7 +25,7 @@ SetUpFieldMove_Flash: @ 0x0813716C
 _08137190: .4byte gSpecialVar_Result
 _08137194: .4byte 0x03005B10
 _08137198: .4byte FieldCallback_PrepareFadeInFromMenu
-_0813719C: .4byte 0x0203CBB8
+_0813719C: .4byte gPostMenuFieldCallback
 _081371A0: .4byte SetUpPuzzleEffectRegisteel
 _081371A4:
 	ldr r0, _081371C8
@@ -51,7 +51,7 @@ _081371C8: .4byte gMapHeader
 _081371CC: .4byte 0x00000888
 _081371D0: .4byte 0x03005B10
 _081371D4: .4byte FieldCallback_PrepareFadeInFromMenu
-_081371D8: .4byte 0x0203CBB8
+_081371D8: .4byte gPostMenuFieldCallback
 _081371DC: .4byte hm2_flash
 _081371E0:
 	movs r0, #0

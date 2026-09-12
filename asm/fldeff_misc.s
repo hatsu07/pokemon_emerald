@@ -617,7 +617,7 @@ _080FA8C8: .4byte gSpecialVar_Result
 _080FA8CC: .4byte 0x0203A80C
 _080FA8D0: .4byte 0x03005B10
 _080FA8D4: .4byte FieldCallback_PrepareFadeInFromMenu
-_080FA8D8: .4byte 0x0203CBB8
+_080FA8D8: .4byte gPostMenuFieldCallback
 _080FA8DC: .4byte FieldCallback_SecretBaseCave
 _080FA8E0:
 	adds r0, r4, #0
@@ -636,7 +636,7 @@ _080FA8E0:
 	.align 2, 0
 _080FA900: .4byte 0x03005B10
 _080FA904: .4byte FieldCallback_PrepareFadeInFromMenu
-_080FA908: .4byte 0x0203CBB8
+_080FA908: .4byte gPostMenuFieldCallback
 _080FA90C: .4byte FieldCallback_SecretBaseShrub
 _080FA910:
 	adds r0, r4, #0
@@ -665,7 +665,7 @@ _080FA934:
 	.align 2, 0
 _080FA93C: .4byte 0x03005B10
 _080FA940: .4byte FieldCallback_PrepareFadeInFromMenu
-_080FA944: .4byte 0x0203CBB8
+_080FA944: .4byte gPostMenuFieldCallback
 _080FA948: .4byte FieldCallback_SecretBaseTree
 	thumb_func_end SetUpFieldMove_SecretPower
 

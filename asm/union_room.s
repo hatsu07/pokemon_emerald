@@ -4121,7 +4121,7 @@ _0801431C: .4byte .LTask_RunScriptAndFadeToActivity_JumpTable2
 	.align 2, 0
 _080143AC: .4byte 0x020226A0
 _080143B0: .4byte 0x00002211
-_080143B4: .4byte 0x0203CBC4
+_080143B4: .4byte gSelectedOrderFromParty
 _080143B8: .4byte gBattleScripting + 20
 _080143BC: .4byte 0x03002360
 .LTask_RunScriptAndFadeToActivity_Case2_9_10_11_12_13:

@@ -299,7 +299,7 @@ SetUpFieldMove_RockSmash: @ 0x081356A8
 _081356CC: .4byte gSpecialVar_Result
 _081356D0: .4byte 0x03005B10
 _081356D4: .4byte FieldCallback_PrepareFadeInFromMenu
-_081356D8: .4byte 0x0203CBB8
+_081356D8: .4byte gPostMenuFieldCallback
 _081356DC: .4byte SetUpPuzzleEffectRegirock
 _081356E0:
 	movs r0, #0x56
@@ -326,7 +326,7 @@ _08135700:
 	.align 2, 0
 _08135708: .4byte 0x03005B10
 _0813570C: .4byte FieldCallback_PrepareFadeInFromMenu
-_08135710: .4byte 0x0203CBB8
+_08135710: .4byte gPostMenuFieldCallback
 _08135714: .4byte FieldCallback_RockSmash + 1
 	thumb_func_end SetUpFieldMove_RockSmash
 
@@ -409,7 +409,7 @@ _081357A0:
 	.align 2, 0
 _081357A4: .4byte 0x03005B10
 _081357A8: .4byte FieldCallback_PrepareFadeInFromMenu
-_081357AC: .4byte 0x0203CBB8
+_081357AC: .4byte gPostMenuFieldCallback
 _081357B0: .4byte FieldCallback_Dig + 1
 	thumb_func_end SetUpFieldMove_Dig
 

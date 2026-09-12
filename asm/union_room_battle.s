@@ -2175,7 +2175,7 @@ _0801A5F2:
 	.align 2, 0
 _0801A628: .4byte gPlayerParty
 _0801A62C: .4byte gEnemyParty
-_0801A630: .4byte 0x0203CBC4
+_0801A630: .4byte gSelectedOrderFromParty
 _0801A634: .4byte gTrainerBattleOpponent_A
 _0801A638: .4byte CB2_InitBattle
 	thumb_func_end CB2_SetUpPartiesAndStartBattle
@@ -2502,7 +2502,7 @@ _0801A928:
 	b _0801A94E
 	.align 2, 0
 _0801A944: .4byte gBlockSendBuffer
-_0801A948: .4byte 0x0203CBC4
+_0801A948: .4byte gSelectedOrderFromParty
 _0801A94C:
 	movs r0, #0x51
 _0801A94E:

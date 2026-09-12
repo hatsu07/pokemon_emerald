@@ -822,7 +822,7 @@ _080B22C2:
 _080B22CC: .4byte 0x03005B18
 _080B22D0: .4byte 0x03005B14
 _080B22D4: .4byte gBlockSendBuffer
-_080B22D8: .4byte 0x0203CBC4
+_080B22D8: .4byte gSelectedOrderFromParty
 _080B22DC: .4byte gBattleScripting + 20
 _080B22E0: .4byte Task_LinkupAwaitTrainerCardData
 	thumb_func_end Task_LinkupExchangeDataWithLeader
@@ -927,7 +927,7 @@ _080B23AA:
 _080B23B4: .4byte 0x03005B18
 _080B23B8: .4byte 0x03005B14
 _080B23BC: .4byte gBlockSendBuffer
-_080B23C0: .4byte 0x0203CBC4
+_080B23C0: .4byte gSelectedOrderFromParty
 _080B23C4: .4byte gBattleScripting + 20
 _080B23C8: .4byte 0x03005B60
 _080B23CC: .4byte Task_LinkupAwaitTrainerCardData

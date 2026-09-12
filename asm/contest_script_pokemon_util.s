@@ -1671,7 +1671,7 @@ CB2_ReturnFromChooseHalfParty: @ 0x080F9CF0
 	strh r1, [r0]
 	b _080F9D0E
 	.align 2, 0
-_080F9D00: .4byte 0x0203CBC4
+_080F9D00: .4byte gSelectedOrderFromParty
 _080F9D04: .4byte gSpecialVar_Result
 _080F9D08:
 	ldr r1, _080F9D18
@@ -1718,7 +1718,7 @@ CB2_ReturnFromChooseBattleFrontierParty: @ 0x080F9D48
 	strh r1, [r0]
 	b _080F9D66
 	.align 2, 0
-_080F9D58: .4byte 0x0203CBC4
+_080F9D58: .4byte gSelectedOrderFromParty
 _080F9D5C: .4byte gSpecialVar_Result
 _080F9D60:
 	ldr r1, _080F9D70
@@ -1792,7 +1792,7 @@ _080F9DC8:
 	.align 2, 0
 _080F9DE8: .4byte 0x05000064
 _080F9DEC: .4byte gPlayerParty
-_080F9DF0: .4byte 0x0203CBC4
+_080F9DF0: .4byte gSelectedOrderFromParty
 _080F9DF4: .4byte 0x05000096
 	thumb_func_end ReducePlayerPartyToSelectedMons
 
