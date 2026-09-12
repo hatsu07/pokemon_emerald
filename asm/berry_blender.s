@@ -4060,7 +4060,7 @@ _0808129A:
 	.align 2, 0
 _080812A0: .4byte 0x030031B0
 _080812A4: .4byte 0x00002345
-_080812A8: .4byte 0x02031F75
+_080812A8: .4byte gEnableContestDebugging
 _080812AC: .4byte 0x03002360
 _080812B0: .4byte 0x00000123
 	thumb_func_end HandlePlayerInput

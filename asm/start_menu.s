@@ -1682,7 +1682,7 @@ _0809FA16:
 	b _0809FA4C
 	.align 2, 0
 _0809FA20: .4byte 0x03005F50
-_0809FA24: .4byte 0x02031F74
+_0809FA24: .4byte gDifferentSaveFile
 _0809FA28: .4byte 0x020372BC
 _0809FA2C: .4byte SaveFileExistsCallback
 _0809FA30:
@@ -1718,7 +1718,7 @@ SaveFileExistsCallback: @ 0x0809FA54
 	bl ShowSaveMessage
 	b _0809FA7C
 	.align 2, 0
-_0809FA68: .4byte 0x02031F74
+_0809FA68: .4byte gDifferentSaveFile
 _0809FA6C: .4byte gText_DifferentSaveFile
 _0809FA70: .4byte BattlePyramidRetireYesNoCallback
 _0809FA74:
@@ -1837,7 +1837,7 @@ SaveDoSaveCallback: @ 0x0809FB24
 	strb r0, [r4]
 	b _0809FB56
 	.align 2, 0
-_0809FB48: .4byte 0x02031F74
+_0809FB48: .4byte gDifferentSaveFile
 _0809FB4C:
 	movs r0, #0
 	bl TrySavingData

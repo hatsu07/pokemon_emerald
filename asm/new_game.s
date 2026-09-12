@@ -254,7 +254,7 @@ ResetMenuAndMonGlobals: @ 0x08083E04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083E24: .4byte 0x02031F74
+_08083E24: .4byte gDifferentSaveFile
 	thumb_func_end ResetMenuAndMonGlobals
 
 	thumb_func_start NewGameInitData
@@ -348,7 +348,7 @@ _08083E3A:
 	bx r0
 	.align 2, 0
 _08083F34: .4byte 0x03005F50
-_08083F38: .4byte 0x02031F74
+_08083F38: .4byte gDifferentSaveFile
 _08083F3C: .4byte 0x03005AF0
 _08083F40: .4byte 0x03005AEC
 _08083F44: .4byte 0x00000BB8

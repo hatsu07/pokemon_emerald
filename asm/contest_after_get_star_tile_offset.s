@@ -3182,7 +3182,7 @@ ContestDebugDoPrint: @ 0x080DC4AC
 	bl ContestDebugPrintBitStrings
 	b _080DC5A6
 	.align 2, 0
-_080DC4D8: .4byte 0x02031F75
+_080DC4D8: .4byte gEnableContestDebugging
 _080DC4DC: .4byte 0x02000000
 _080DC4E0:
 	movs r4, #0
@@ -8691,7 +8691,7 @@ _080DEEE2:
 	bls _080DEE8E
 	b _080DEFD0
 	.align 2, 0
-_080DEF28: .4byte 0x02031F75
+_080DEF28: .4byte gEnableContestDebugging
 _080DEF2C: .4byte 0x02000000
 _080DEF30: .4byte gText_ContestDebugCComma
 _080DEF34: .4byte 0x02039BC6

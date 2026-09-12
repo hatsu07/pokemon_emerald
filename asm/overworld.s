@@ -499,10 +499,10 @@ ApplyCurrentWarp: @ 0x08084358
 	str r1, [r2, #4]
 	bx lr
 	.align 2, 0
-_08084384: .4byte 0x02031F7C
+_08084384: .4byte gLastUsedWarp
 _08084388: .4byte 0x03005AEC
-_0808438C: .4byte 0x02031F84
-_08084390: .4byte 0x02031F8C
+_0808438C: .4byte sWarpDestination
+_08084390: .4byte sFixedDiveWarp
 _08084394: .4byte gOverworldData_0830FC88
 _08084398: .4byte 0x02031F94
 	thumb_func_end ApplyCurrentWarp
@@ -596,7 +596,7 @@ GetDestinationWarpMapHeader: @ 0x08084410
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08084430: .4byte 0x02031F84
+_08084430: .4byte sWarpDestination
 	thumb_func_end GetDestinationWarpMapHeader
 
 	thumb_func_start LoadCurrentMapData
@@ -780,7 +780,7 @@ SetWarpDestination: @ 0x08084554
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808458C: .4byte 0x02031F84
+_0808458C: .4byte sWarpDestination
 	thumb_func_end SetWarpDestination
 
 	thumb_func_start SetWarpDestinationToMapWarp
@@ -872,7 +872,7 @@ SetWarpDestinationToDynamicWarp: @ 0x0808461C
 	str r1, [r2, #4]
 	bx lr
 	.align 2, 0
-_0808462C: .4byte 0x02031F84
+_0808462C: .4byte sWarpDestination
 _08084630: .4byte 0x03005AEC
 	thumb_func_end SetWarpDestinationToDynamicWarp
 
@@ -918,7 +918,7 @@ SetWarpDestinationToLastHealLocation: @ 0x0808466C
 	str r1, [r2, #4]
 	bx lr
 	.align 2, 0
-_0808467C: .4byte 0x02031F84
+_0808467C: .4byte sWarpDestination
 _08084680: .4byte 0x03005AEC
 	thumb_func_end SetWarpDestinationToLastHealLocation
 
@@ -1012,7 +1012,7 @@ _0808472C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084734: .4byte 0x02031F84
+_08084734: .4byte sWarpDestination
 _08084738: .4byte 0x03005AEC
 	thumb_func_end UpdateEscapeWarp
 
@@ -1062,7 +1062,7 @@ SetWarpDestinationToEscapeWarp: @ 0x0808477C
 	str r1, [r2, #4]
 	bx lr
 	.align 2, 0
-_0808478C: .4byte 0x02031F84
+_0808478C: .4byte sWarpDestination
 _08084790: .4byte 0x03005AEC
 	thumb_func_end SetWarpDestinationToEscapeWarp
 
@@ -1096,7 +1096,7 @@ SetFixedDiveWarp: @ 0x08084794
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080847CC: .4byte 0x02031F8C
+_080847CC: .4byte sFixedDiveWarp
 	thumb_func_end SetFixedDiveWarp
 
 	thumb_func_start SetWarpDestinationToDiveWarp
@@ -1109,8 +1109,8 @@ SetWarpDestinationToDiveWarp: @ 0x080847D0
 	str r1, [r2, #4]
 	bx lr
 	.align 2, 0
-_080847E0: .4byte 0x02031F84
-_080847E4: .4byte 0x02031F8C
+_080847E0: .4byte sWarpDestination
+_080847E4: .4byte sFixedDiveWarp
 	thumb_func_end SetWarpDestinationToDiveWarp
 
 	thumb_func_start SetFixedHoleWarp
@@ -1168,8 +1168,8 @@ SetWarpDestinationToFixedHoleWarp: @ 0x08084824
 	b _08084872
 	.align 2, 0
 _0808484C: .4byte 0x02031F94
-_08084850: .4byte 0x02031F84
-_08084854: .4byte 0x02031F7C
+_08084850: .4byte sWarpDestination
+_08084854: .4byte gLastUsedWarp
 _08084858:
 	movs r0, #0
 	ldrsb r0, [r4, r0]
@@ -1202,7 +1202,7 @@ SetWarpDestinationToContinueGameWarp: @ 0x0808487C
 	str r1, [r2, #4]
 	bx lr
 	.align 2, 0
-_0808488C: .4byte 0x02031F84
+_0808488C: .4byte sWarpDestination
 _08084890: .4byte 0x03005AEC
 	thumb_func_end SetWarpDestinationToContinueGameWarp
 
@@ -1363,7 +1363,7 @@ _08084998:
 	movs r0, #0
 	b _080849B6
 	.align 2, 0
-_080849AC: .4byte 0x02031F8C
+_080849AC: .4byte sFixedDiveWarp
 _080849B0:
 	bl SetWarpDestinationToDiveWarp
 _080849B4:
@@ -1513,7 +1513,7 @@ mli0_load_map: @ 0x08084AC8
 	bl LoadBattlePyramidEventObjectTemplates
 	b _08084B0A
 	.align 2, 0
-_08084AEC: .4byte 0x02031F78
+_08084AEC: .4byte sObjectEventLoadFlag
 _08084AF0: .4byte 0x02036FB8
 _08084AF4: .4byte 0x00000169
 _08084AF8:
@@ -2011,7 +2011,7 @@ SetObjectEventLoadFlag: @ 0x08084EA8
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_08084EB0: .4byte 0x02031F78
+_08084EB0: .4byte sObjectEventLoadFlag
 	thumb_func_end SetObjectEventLoadFlag
 
 	thumb_func_start GetObjectEventLoadFlag
@@ -2020,7 +2020,7 @@ GetObjectEventLoadFlag: @ 0x08084EB4
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_08084EBC: .4byte 0x02031F78
+_08084EBC: .4byte sObjectEventLoadFlag
 	thumb_func_end GetObjectEventLoadFlag
 
 	thumb_func_start ShouldLegendaryMusicPlayAtLocation
@@ -2301,7 +2301,7 @@ GetWarpDestinationMusic: @ 0x080850A0
 	adds r0, r1, #0
 	b _080850DC
 	.align 2, 0
-_080850B8: .4byte 0x02031F84
+_080850B8: .4byte sWarpDestination
 _080850BC: .4byte 0x00007FFF
 _080850C0:
 	ldr r0, _080850D4
@@ -2600,7 +2600,7 @@ _080852F0: .4byte 0x0000016D
 _080852F4: .4byte 0x000040CA
 _080852F8: .4byte 0x03005AEC
 _080852FC: .4byte 0x0000FFFF
-_08085300: .4byte 0x02031F84
+_08085300: .4byte sWarpDestination
 _08085304: .4byte 0x0035001D
 	thumb_func_end TryFadeOutOldMapMusic
 
@@ -2895,7 +2895,7 @@ GetLastUsedWarpMapType: @ 0x08085524
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08085534: .4byte 0x02031F7C
+_08085534: .4byte gLastUsedWarp
 	thumb_func_end GetLastUsedWarpMapType
 
 	thumb_func_start IsMapTypeOutdoors

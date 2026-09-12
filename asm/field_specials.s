@@ -367,7 +367,7 @@ _08137FEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137FF4: .4byte 0x02031F7C
+_08137FF4: .4byte gLastUsedWarp
 _08137FF8: .4byte 0x00000C1D
 _08137FFC: .4byte 0x000040A9
 	thumb_func_end UpdateCyclingRoadState
@@ -4476,7 +4476,7 @@ _08139EE0:
 	movs r0, #1
 	b _08139F04
 	.align 2, 0
-_08139EEC: .4byte 0x02031F7C
+_08139EEC: .4byte gLastUsedWarp
 _08139EF0: .4byte gFieldSpecialsData_08592686
 _08139EF4: .4byte 0x0000FFFF
 _08139EF8:
