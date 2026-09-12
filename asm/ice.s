@@ -137,9 +137,9 @@ _0810BFEE:
 	.align 2, 0
 _0810C01C: .4byte 0x000003FF
 _0810C020: .4byte 0xFFFFFC00
-_0810C024: .4byte 0x020380D7
-_0810C028: .4byte 0x020380D6
-_0810C02C: .4byte 0x020380BE
+_0810C024: .4byte gBattleAnimTarget
+_0810C028: .4byte gBattleAnimAttacker
+_0810C02C: .4byte gBattleAnimArgs
 _0810C030:
 	lsls r1, r3, #0x10
 	asrs r1, r1, #0x10
@@ -276,7 +276,7 @@ AnimIcePunchSwirlingParticle: @ 0x0810C0FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C130: .4byte 0x020380BE
+_0810C130: .4byte gBattleAnimArgs
 _0810C134: .4byte DestroyAnimSprite
 _0810C138: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimIcePunchSwirlingParticle
@@ -307,9 +307,9 @@ AnimIceBeamParticle: @ 0x0810C13C
 	strh r1, [r4, #0x32]
 	b _0810C186
 	.align 2, 0
-_0810C170: .4byte 0x020380D7
-_0810C174: .4byte 0x020380D6
-_0810C178: .4byte 0x020380BE
+_0810C170: .4byte gBattleAnimTarget
+_0810C174: .4byte gBattleAnimAttacker
+_0810C178: .4byte gBattleAnimArgs
 _0810C17C:
 	ldr r0, _0810C1B4
 	ldrh r0, [r0, #4]
@@ -338,8 +338,8 @@ _0810C186:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C1B4: .4byte 0x020380BE
-_0810C1B8: .4byte 0x020380D7
+_0810C1B4: .4byte gBattleAnimArgs
+_0810C1B8: .4byte gBattleAnimTarget
 _0810C1BC: .4byte DestroyAnimSprite
 _0810C1C0: .4byte InitAndRunAnimFastLinearTranslation
 	thumb_func_end AnimIceBeamParticle
@@ -358,7 +358,7 @@ AnimIceEffectParticle: @ 0x0810C1C4
 	bl InitSpritePosToAnimTarget
 	b _0810C216
 	.align 2, 0
-_0810C1DC: .4byte 0x020380BE
+_0810C1DC: .4byte gBattleAnimArgs
 _0810C1E0:
 	ldr r0, _0810C228
 	ldrb r0, [r0]
@@ -396,8 +396,8 @@ _0810C216:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C228: .4byte 0x020380D7
-_0810C22C: .4byte 0x020380D6
+_0810C228: .4byte gBattleAnimTarget
+_0810C22C: .4byte gBattleAnimAttacker
 _0810C230: .4byte AnimFlickerIceEffectParticle
 _0810C234: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimIceEffectParticle
@@ -471,8 +471,8 @@ AnimSwirlingSnowball_Step1: @ 0x0810C274
 	strh r0, [r5, #0x36]
 	b _0810C2D6
 	.align 2, 0
-_0810C2BC: .4byte 0x020380BE
-_0810C2C0: .4byte 0x020380D7
+_0810C2BC: .4byte gBattleAnimArgs
+_0810C2C0: .4byte gBattleAnimTarget
 _0810C2C4:
 	ldr r0, _0810C2F0
 	ldrb r0, [r0]
@@ -496,9 +496,9 @@ _0810C2D6:
 	strh r1, [r5, #0x32]
 	b _0810C306
 	.align 2, 0
-_0810C2F0: .4byte 0x020380D7
-_0810C2F4: .4byte 0x020380D6
-_0810C2F8: .4byte 0x020380BE
+_0810C2F0: .4byte gBattleAnimTarget
+_0810C2F4: .4byte gBattleAnimAttacker
+_0810C2F8: .4byte gBattleAnimArgs
 _0810C2FC:
 	ldr r0, _0810C3A4
 	ldrh r0, [r0, #4]
@@ -587,7 +587,7 @@ _0810C386:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C3A4: .4byte 0x020380BE
+_0810C3A4: .4byte gBattleAnimArgs
 _0810C3A8: .4byte InitAnimFastLinearTranslationWithSpeedAndPos
 _0810C3AC: .4byte AnimSwirlingSnowball_Step2
 	thumb_func_end AnimSwirlingSnowball_Step1
@@ -638,7 +638,7 @@ _0810C3E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C40C: .4byte 0x020380D6
+_0810C40C: .4byte gBattleAnimAttacker
 _0810C410: .4byte 0x0000FFEC
 _0810C414: .4byte AnimSwirlingSnowball_Step3
 	thumb_func_end AnimSwirlingSnowball_Step2
@@ -685,7 +685,7 @@ _0810C42E:
 	strh r0, [r4, #0x38]
 	b _0810C492
 	.align 2, 0
-_0810C46C: .4byte 0x020380D6
+_0810C46C: .4byte gBattleAnimAttacker
 _0810C470: .4byte 0x0000FFEC
 _0810C474:
 	ldrh r0, [r4, #0x24]
@@ -784,8 +784,8 @@ AnimMoveParticleBeyondTarget: @ 0x0810C4E4
 	strh r0, [r5, #0x36]
 	b _0810C542
 	.align 2, 0
-_0810C528: .4byte 0x020380BE
-_0810C52C: .4byte 0x020380D7
+_0810C528: .4byte gBattleAnimArgs
+_0810C52C: .4byte gBattleAnimTarget
 _0810C530:
 	ldr r0, _0810C560
 	ldrb r0, [r0]
@@ -810,9 +810,9 @@ _0810C542:
 	adds r1, r0, #0
 	b _0810C576
 	.align 2, 0
-_0810C560: .4byte 0x020380D7
-_0810C564: .4byte 0x020380D6
-_0810C568: .4byte 0x020380BE
+_0810C560: .4byte gBattleAnimTarget
+_0810C564: .4byte gBattleAnimAttacker
+_0810C568: .4byte gBattleAnimArgs
 _0810C56C:
 	ldr r1, _0810C620
 	ldrh r0, [r1, #4]
@@ -907,7 +907,7 @@ _0810C5FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C620: .4byte 0x020380BE
+_0810C620: .4byte gBattleAnimArgs
 _0810C624: .4byte AnimWiggleParticleTowardsTarget
 	thumb_func_end AnimMoveParticleBeyondTarget
 
@@ -989,7 +989,7 @@ AnimWaveFromCenterOfTarget: @ 0x0810C698
 	bl InitSpritePosToAnimTarget
 	b _0810C6F2
 	.align 2, 0
-_0810C6B8: .4byte 0x020380BE
+_0810C6B8: .4byte gBattleAnimArgs
 _0810C6BC:
 	ldr r0, _0810C6FC
 	ldrb r0, [r0]
@@ -1023,8 +1023,8 @@ _0810C6F2:
 	strh r0, [r4, #0x2e]
 	b _0810C718
 	.align 2, 0
-_0810C6FC: .4byte 0x020380D7
-_0810C700: .4byte 0x020380D6
+_0810C6FC: .4byte gBattleAnimTarget
+_0810C700: .4byte gBattleAnimAttacker
 _0810C704:
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -1060,7 +1060,7 @@ InitSwirlingFogAnim: @ 0x0810C720
 	bl InitSpritePosToAnimAttacker
 	b _0810C782
 	.align 2, 0
-_0810C740: .4byte 0x020380BE
+_0810C740: .4byte gBattleAnimArgs
 _0810C744:
 	ldr r4, _0810C76C
 	ldrb r0, [r4]
@@ -1080,7 +1080,7 @@ _0810C744:
 	subs r0, r0, r1
 	b _0810C776
 	.align 2, 0
-_0810C76C: .4byte 0x020380D6
+_0810C76C: .4byte gBattleAnimAttacker
 _0810C770:
 	ldrh r0, [r6]
 	ldrh r1, [r5, #0x20]
@@ -1096,8 +1096,8 @@ _0810C782:
 	ldr r0, _0810C78C
 	b _0810C7E0
 	.align 2, 0
-_0810C788: .4byte 0x020380BE
-_0810C78C: .4byte 0x020380D6
+_0810C788: .4byte gBattleAnimArgs
+_0810C78C: .4byte gBattleAnimAttacker
 _0810C790:
 	movs r1, #0xa
 	ldrsh r0, [r6, r1]
@@ -1126,7 +1126,7 @@ _0810C7A2:
 	subs r0, r0, r1
 	b _0810C7D2
 	.align 2, 0
-_0810C7C8: .4byte 0x020380D7
+_0810C7C8: .4byte gBattleAnimTarget
 _0810C7CC:
 	ldrh r0, [r6]
 	ldrh r1, [r5, #0x20]
@@ -1156,8 +1156,8 @@ _0810C7F8:
 	movs r0, #0x20
 	b _0810C806
 	.align 2, 0
-_0810C7FC: .4byte 0x020380BE
-_0810C800: .4byte 0x020380D7
+_0810C7FC: .4byte gBattleAnimArgs
+_0810C800: .4byte gBattleAnimTarget
 _0810C804:
 	movs r0, #0x40
 _0810C806:
@@ -1195,8 +1195,8 @@ _0810C81C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810C84C: .4byte 0x020380D7
-_0810C850: .4byte 0x020380BE
+_0810C84C: .4byte gBattleAnimTarget
+_0810C850: .4byte gBattleAnimArgs
 _0810C854: .4byte AnimSwirlingFogAnim
 	thumb_func_end InitSwirlingFogAnim
 
@@ -1573,7 +1573,7 @@ AnimThrowMistBall: @ 0x0810CB40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810CB6C: .4byte 0x020380D6
+_0810CB6C: .4byte gBattleAnimAttacker
 _0810CB70: .4byte TranslateAnimSpriteToTargetMonLocation
 	thumb_func_end AnimThrowMistBall
 
@@ -1954,9 +1954,9 @@ _0810CE44:
 	movs r1, #3
 	b _0810CED4
 	.align 2, 0
-_0810CE98: .4byte 0x020380BE
-_0810CE9C: .4byte 0x020380D6
-_0810CEA0: .4byte 0x020380D7
+_0810CE98: .4byte gBattleAnimArgs
+_0810CE9C: .4byte gBattleAnimAttacker
+_0810CEA0: .4byte gBattleAnimTarget
 _0810CEA4: .4byte gBattlerPositions
 _0810CEA8: .4byte 0x020205AC
 _0810CEAC:
@@ -2014,7 +2014,7 @@ _0810CF08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810CF1C: .4byte 0x020380D7
+_0810CF1C: .4byte gBattleAnimTarget
 _0810CF20: .4byte MovePoisonGasCloud
 	thumb_func_end InitPoisonGasCloudAnim
 
@@ -2111,7 +2111,7 @@ _0810CF86:
 	strh r0, [r4, #0x38]
 	b _0810CFDE
 	.align 2, 0
-_0810CFD4: .4byte 0x020380D7
+_0810CFD4: .4byte gBattleAnimTarget
 _0810CFD8: .4byte gBattlerPositions
 _0810CFDC:
 	strh r5, [r4, #0x38]
@@ -2261,7 +2261,7 @@ _0810D0AA:
 	b _0810D106
 	.align 2, 0
 _0810D0FC: .4byte gBattlerPositions
-_0810D100: .4byte 0x020380D7
+_0810D100: .4byte gBattleAnimTarget
 _0810D104:
 	ldr r0, _0810D11C
 _0810D106:
@@ -2311,7 +2311,7 @@ _0810D15C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D164: .4byte 0x0203809E
+_0810D164: .4byte gAnimVisualTaskCount
 	thumb_func_end MovePoisonGasCloud
 
 	thumb_func_start AnimTask_Hail1
@@ -2829,10 +2829,10 @@ _0810D51E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D558: .4byte 0x020380A0
-_0810D55C: .4byte 0x020380BE
-_0810D560: .4byte 0x020380D6
-_0810D564: .4byte 0x020380D7
+_0810D558: .4byte gAnimDisableStructPtr
+_0810D55C: .4byte gBattleAnimArgs
+_0810D560: .4byte gBattleAnimAttacker
+_0810D564: .4byte gBattleAnimTarget
 _0810D568: .4byte AnimThrowIceBall
 	thumb_func_end InitIceBallAnim
 
@@ -2976,7 +2976,7 @@ AnimTask_GetRolloutCounter: @ 0x0810D64C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D674: .4byte 0x020380BE
-_0810D678: .4byte 0x020380A0
+_0810D674: .4byte gBattleAnimArgs
+_0810D678: .4byte gAnimDisableStructPtr
 	thumb_func_end AnimTask_GetRolloutCounter
 

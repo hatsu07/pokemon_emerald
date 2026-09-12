@@ -480,7 +480,7 @@ TranslateSpriteToBattleTargetPos: @ 0x080A5EB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A5EF0: .4byte 0x020380D7
+_080A5EF0: .4byte gBattleAnimTarget
 _080A5EF4: .4byte AnimPosToTranslateLinear
 	thumb_func_end TranslateSpriteToBattleTargetPos
 
@@ -682,7 +682,7 @@ TranslateSpriteToBattleAttackerPos: @ 0x080A6028
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6064: .4byte 0x020380D6
+_080A6064: .4byte gBattleAnimAttacker
 _080A6068: .4byte AnimPosToTranslateLinear
 	thumb_func_end TranslateSpriteToBattleAttackerPos
 
@@ -793,7 +793,7 @@ SetSpriteCoordsToAnimAttackerCoords: @ 0x080A6100
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6128: .4byte 0x020380D6
+_080A6128: .4byte gBattleAnimAttacker
 	thumb_func_end SetSpriteCoordsToAnimAttackerCoords
 
 	thumb_func_start SetAnimSpriteInitialXOffset
@@ -824,8 +824,8 @@ SetAnimSpriteInitialXOffset: @ 0x080A612C
 	lsls r0, r5, #0x10
 	b _080A6188
 	.align 2, 0
-_080A6164: .4byte 0x020380D6
-_080A6168: .4byte 0x020380D7
+_080A6164: .4byte gBattleAnimAttacker
+_080A6168: .4byte gBattleAnimTarget
 _080A616C:
 	ldrb r0, [r7]
 	bl GetBattlerSide
@@ -990,8 +990,8 @@ _080A6270:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A628C: .4byte 0x020380D7
-_080A6290: .4byte 0x020380BE
+_080A628C: .4byte gBattleAnimTarget
+_080A6290: .4byte gBattleAnimArgs
 	thumb_func_end InitSpritePosToAnimTarget
 
 	thumb_func_start InitSpritePosToAnimAttacker
@@ -1012,7 +1012,7 @@ InitSpritePosToAnimAttacker: @ 0x080A6294
 	movs r1, #1
 	b _080A62CC
 	.align 2, 0
-_080A62B4: .4byte 0x020380D6
+_080A62B4: .4byte gBattleAnimAttacker
 _080A62B8:
 	ldr r4, _080A62F0
 	ldrb r0, [r4]
@@ -1041,8 +1041,8 @@ _080A62CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A62F0: .4byte 0x020380D6
-_080A62F4: .4byte 0x020380BE
+_080A62F0: .4byte gBattleAnimAttacker
+_080A62F4: .4byte gBattleAnimArgs
 	thumb_func_end InitSpritePosToAnimAttacker
 
 	thumb_func_start GetBattlerSide
@@ -1125,8 +1125,8 @@ IsBattlerSpritePresent: @ 0x080A6358
 	beq _080A63D2
 	b _080A63E0
 	.align 2, 0
-_080A637C: .4byte 0x020380D6
-_080A6380: .4byte 0x020380D7
+_080A637C: .4byte gBattleAnimAttacker
+_080A6380: .4byte gBattleAnimTarget
 _080A6384:
 	ldr r0, _080A63AC
 	adds r0, r4, r0
@@ -1336,7 +1336,7 @@ _080A64F8:
 	lsls r0, r0, #2
 	b _080A6524
 	.align 2, 0
-_080A6514: .4byte 0x020380D6
+_080A6514: .4byte gBattleAnimAttacker
 _080A6518:
 	movs r0, #9
 	strb r0, [r4, #8]
@@ -2742,8 +2742,8 @@ _080A6F3C:
 	lsls r0, r0, #1
 	b _080A6F60
 	.align 2, 0
-_080A6F54: .4byte 0x020380D6
-_080A6F58: .4byte 0x020380D7
+_080A6F54: .4byte gBattleAnimAttacker
+_080A6F58: .4byte gBattleAnimTarget
 _080A6F5C:
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -2930,7 +2930,7 @@ _080A70AA:
 	bl InitSpritePosToAnimAttacker
 	b _080A70C6
 	.align 2, 0
-_080A70BC: .4byte 0x020380BE
+_080A70BC: .4byte gBattleAnimArgs
 _080A70C0:
 	adds r0, r4, #0
 	bl InitSpritePosToAnimTarget
@@ -3016,9 +3016,9 @@ _080A7124:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A7160: .4byte 0x020380BE
-_080A7164: .4byte 0x020380D6
-_080A7168: .4byte 0x020380D7
+_080A7160: .4byte gBattleAnimArgs
+_080A7164: .4byte gBattleAnimAttacker
+_080A7168: .4byte gBattleAnimTarget
 _080A716C: .4byte InitAndRunAnimFastLinearTranslation
 _080A7170: .4byte DestroyAnimSprite
 	thumb_func_end TranslateAnimSpriteToTargetMonLocation
@@ -3070,9 +3070,9 @@ _080A7194:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A71D4: .4byte 0x020380D6
-_080A71D8: .4byte 0x020380BE
-_080A71DC: .4byte 0x020380D7
+_080A71D4: .4byte gBattleAnimAttacker
+_080A71D8: .4byte gBattleAnimArgs
+_080A71DC: .4byte gBattleAnimTarget
 _080A71E0: .4byte AnimThrowProjectile_Step
 	thumb_func_end AnimThrowProjectile
 
@@ -3106,7 +3106,7 @@ AnimTravelDiagonally: @ 0x080A7200
 	movs r7, #3
 	b _080A721C
 	.align 2, 0
-_080A7214: .4byte 0x020380BE
+_080A7214: .4byte gBattleAnimArgs
 _080A7218:
 	movs r4, #0
 	movs r7, #1
@@ -3121,7 +3121,7 @@ _080A721C:
 	ldr r0, _080A7230
 	b _080A723E
 	.align 2, 0
-_080A7230: .4byte 0x020380D6
+_080A7230: .4byte gBattleAnimAttacker
 _080A7234:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -3171,9 +3171,9 @@ _080A7256:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A729C: .4byte 0x020380D7
-_080A72A0: .4byte 0x020380D6
-_080A72A4: .4byte 0x020380BE
+_080A729C: .4byte gBattleAnimTarget
+_080A72A0: .4byte gBattleAnimAttacker
+_080A72A4: .4byte gBattleAnimArgs
 _080A72A8: .4byte InitAndRunAnimFastLinearTranslation
 _080A72AC: .4byte DestroyAnimSprite
 	thumb_func_end AnimTravelDiagonally
@@ -3322,7 +3322,7 @@ _080A7370:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A73B4: .4byte 0x020380BE
+_080A73B4: .4byte gBattleAnimArgs
 _080A73B8: .4byte 0x0000FFFF
 _080A73BC: .4byte 0x03005B60
 _080A73C0: .4byte AnimTask_AlphaFadeIn_Step
@@ -3426,7 +3426,7 @@ AnimTask_BlendMonInAndOut: @ 0x080A7460
 	bl DestroyAnimVisualTask
 	b _080A74AA
 	.align 2, 0
-_080A7480: .4byte 0x020380BE
+_080A7480: .4byte gBattleAnimArgs
 _080A7484:
 	ldr r1, _080A74B0
 	lsls r0, r4, #2
@@ -3475,7 +3475,7 @@ AnimTask_BlendMonInAndOutSetup: @ 0x080A74BC
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_080A74DC: .4byte 0x020380BE
+_080A74DC: .4byte gBattleAnimArgs
 _080A74E0: .4byte AnimTask_BlendMonInAndOutStep
 	thumb_func_end AnimTask_BlendMonInAndOutSetup
 
@@ -3574,7 +3574,7 @@ AnimTask_BlendPalInAndOutByTag: @ 0x080A757C
 	bl DestroyAnimVisualTask
 	b _080A75B6
 	.align 2, 0
-_080A759C: .4byte 0x020380BE
+_080A759C: .4byte gBattleAnimArgs
 _080A75A0:
 	ldr r1, _080A75BC
 	lsls r0, r4, #2

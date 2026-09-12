@@ -32,8 +32,8 @@ AnimConfusionDuck: @ 0x08115F7C
 	strh r0, [r4, #0x36]
 	b _08115FCA
 	.align 2, 0
-_08115FB4: .4byte 0x020380BE
-_08115FB8: .4byte 0x020380D6
+_08115FB4: .4byte gBattleAnimArgs
+_08115FB8: .4byte gBattleAnimAttacker
 _08115FBC:
 	ldrh r0, [r5, #6]
 	strh r0, [r4, #0x30]
@@ -53,7 +53,7 @@ _08115FCA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115FE0: .4byte 0x020380BE
+_08115FE0: .4byte gBattleAnimArgs
 _08115FE4: .4byte AnimConfusionDuckStep
 	thumb_func_end AnimConfusionDuck
 
@@ -140,7 +140,7 @@ AnimSimplePaletteBlend: @ 0x0811604C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116084: .4byte 0x020380BE
+_08116084: .4byte gBattleAnimArgs
 _08116088: .4byte AnimSimplePaletteBlendStep
 	thumb_func_end AnimSimplePaletteBlend
 
@@ -240,7 +240,7 @@ AnimComplexPaletteBlend: @ 0x081160F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116140: .4byte 0x020380BE
+_08116140: .4byte gBattleAnimArgs
 _08116144: .4byte AnimComplexPaletteBlend_Step1
 	thumb_func_end AnimComplexPaletteBlend
 
@@ -379,7 +379,7 @@ AnimCirclingSparkle: @ 0x08116204
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116248: .4byte 0x020380BE
+_08116248: .4byte gBattleAnimArgs
 _0811624C: .4byte DestroySpriteAndMatrix
 _08116250: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimCirclingSparkle
@@ -420,7 +420,7 @@ AnimTask_BlendColorCycle: @ 0x08116254
 	bx r0
 	.align 2, 0
 _08116298: .4byte 0x03005B60
-_0811629C: .4byte 0x020380BE
+_0811629C: .4byte gBattleAnimArgs
 _081162A0: .4byte AnimTask_BlendColorCycleLoop
 	thumb_func_end AnimTask_BlendColorCycle
 
@@ -612,10 +612,10 @@ _081163D2:
 	bx r0
 	.align 2, 0
 _08116400: .4byte 0x03005B60
-_08116404: .4byte 0x020380BE
+_08116404: .4byte gBattleAnimArgs
 _08116408: .4byte gBattlersCount
-_0811640C: .4byte 0x020380D6
-_08116410: .4byte 0x020380D7
+_0811640C: .4byte gBattleAnimAttacker
+_08116410: .4byte gBattleAnimTarget
 _08116414: .4byte AnimTask_BlendColorCycleExcludeLoop
 	thumb_func_end AnimTask_BlendColorCycleExclude
 
@@ -755,7 +755,7 @@ AnimTask_BlendColorCycleByTag: @ 0x081164D0
 	bx r0
 	.align 2, 0
 _08116514: .4byte 0x03005B60
-_08116518: .4byte 0x020380BE
+_08116518: .4byte gBattleAnimArgs
 _0811651C: .4byte AnimTask_BlendColorCycleByTagLoop
 	thumb_func_end AnimTask_BlendColorCycleByTag
 
@@ -914,7 +914,7 @@ AnimTask_FlashAnimTagWithColor: @ 0x081165E4
 	bx r0
 	.align 2, 0
 _08116644: .4byte 0x03005B60
-_08116648: .4byte 0x020380BE
+_08116648: .4byte gBattleAnimArgs
 _0811664C: .4byte AnimTask_FlashAnimTagWithColor_Step1
 	thumb_func_end AnimTask_FlashAnimTagWithColor
 
@@ -1119,9 +1119,9 @@ _081167BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081167D8: .4byte 0x020380D6
-_081167DC: .4byte 0x020380D7
-_081167E0: .4byte 0x020380BE
+_081167D8: .4byte gBattleAnimAttacker
+_081167DC: .4byte gBattleAnimTarget
+_081167E0: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_InvertScreenColor
 
 	thumb_func_start AnimTask_TintPalettes
@@ -1252,9 +1252,9 @@ _081168CA:
 	bx r0
 	.align 2, 0
 _081168D8: .4byte 0x03005B60
-_081168DC: .4byte 0x020380BE
-_081168E0: .4byte 0x020380D6
-_081168E4: .4byte 0x020380D7
+_081168DC: .4byte gBattleAnimArgs
+_081168E0: .4byte gBattleAnimAttacker
+_081168E4: .4byte gBattleAnimTarget
 _081168E8: .4byte 0x0000FFFF
 _081168EC: .4byte 0x020205AC
 _081168F0: .4byte 0x03005AD0
@@ -1289,7 +1289,7 @@ AnimShakeMonOrBattlePlatforms: @ 0x081168F4
 	beq _08116932
 	b _08116954
 	.align 2, 0
-_08116928: .4byte 0x020380BE
+_08116928: .4byte gBattleAnimArgs
 _0811692C:
 	cmp r0, #2
 	beq _08116944
@@ -1342,7 +1342,7 @@ _08116980:
 	bx r0
 	.align 2, 0
 _0811698C: .4byte 0x02021B3A
-_08116990: .4byte 0x020380BE
+_08116990: .4byte gBattleAnimArgs
 _08116994: .4byte AnimShakeMonOrBattlePlatforms_Step
 	thumb_func_end AnimShakeMonOrBattlePlatforms
 
@@ -1500,9 +1500,9 @@ AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled: @ 0x08116A44
 	.align 2, 0
 _08116AB8: .4byte 0x020205AC
 _08116ABC: .4byte gBattlerSpriteIds
-_08116AC0: .4byte 0x020380D6
-_08116AC4: .4byte 0x020380D7
-_08116AC8: .4byte 0x020380BE
+_08116AC0: .4byte gBattleAnimAttacker
+_08116AC4: .4byte gBattleAnimTarget
+_08116AC8: .4byte gBattleAnimArgs
 _08116ACC:
 	cmp r0, #0
 	bne _08116AD4
@@ -1564,7 +1564,7 @@ AnimTask_ShakeBattlePlatforms: @ 0x08116AF4
 	bx r0
 	.align 2, 0
 _08116B34: .4byte 0x03005B60
-_08116B38: .4byte 0x020380BE
+_08116B38: .4byte gBattleAnimArgs
 _08116B3C: .4byte gBattle_BG3_X
 _08116B40: .4byte gBattle_BG3_Y
 _08116B44: .4byte AnimTask_ShakeBattlePlatforms_Step + 1
@@ -1665,7 +1665,7 @@ AnimHitSplatBasic: @ 0x08116BD8
 	bl InitSpritePosToAnimAttacker
 	b _08116C04
 	.align 2, 0
-_08116BF8: .4byte 0x020380BE
+_08116BF8: .4byte gBattleAnimArgs
 _08116BFC:
 	adds r0, r5, #0
 	movs r1, #1
@@ -1700,7 +1700,7 @@ AnimHitSplatPersistent: @ 0x08116C20
 	bl InitSpritePosToAnimAttacker
 	b _08116C4C
 	.align 2, 0
-_08116C40: .4byte 0x020380BE
+_08116C40: .4byte gBattleAnimArgs
 _08116C44:
 	adds r0, r5, #0
 	movs r1, #1
@@ -1718,7 +1718,7 @@ _08116C4C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116C64: .4byte 0x020380BE
+_08116C64: .4byte gBattleAnimArgs
 _08116C68: .4byte RunStoredCallbackWhenAffineAnimEnds
 _08116C6C: .4byte DestroyAnimSpriteAfterTimer
 	thumb_func_end AnimHitSplatPersistent
@@ -1748,8 +1748,8 @@ _08116C94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116CA0: .4byte 0x020380D6
-_08116CA4: .4byte 0x020380BE
+_08116CA0: .4byte gBattleAnimAttacker
+_08116CA4: .4byte gBattleAnimArgs
 	thumb_func_end AnimHitSplatHandleInvert
 
 	thumb_func_start AnimHitSplatRandom
@@ -1780,7 +1780,7 @@ _08116CC4:
 	bl InitSpritePosToAnimAttacker
 	b _08116CEC
 	.align 2, 0
-_08116CE0: .4byte 0x020380BE
+_08116CE0: .4byte gBattleAnimArgs
 _08116CE4:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1868,7 +1868,7 @@ AnimHitSplatOnMonEdge: @ 0x08116D40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116DA0: .4byte 0x020380BE
+_08116DA0: .4byte gBattleAnimArgs
 _08116DA4: .4byte 0x020205AC
 _08116DA8: .4byte DestroySpriteAndMatrix
 _08116DAC: .4byte RunStoredCallbackWhenAffineAnimEnds
@@ -1888,7 +1888,7 @@ AnimCrossImpact: @ 0x08116DB0
 	bl InitSpritePosToAnimAttacker
 	b _08116DD4
 	.align 2, 0
-_08116DC8: .4byte 0x020380BE
+_08116DC8: .4byte gBattleAnimArgs
 _08116DCC:
 	adds r0, r4, #0
 	movs r1, #1
@@ -1906,7 +1906,7 @@ _08116DD4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116DEC: .4byte 0x020380BE
+_08116DEC: .4byte gBattleAnimArgs
 _08116DF0: .4byte DestroyAnimSprite
 _08116DF4: .4byte WaitAnimForDuration
 	thumb_func_end AnimCrossImpact
@@ -1927,7 +1927,7 @@ AnimFlashingHitSplat: @ 0x08116DF8
 	bl InitSpritePosToAnimAttacker
 	b _08116E24
 	.align 2, 0
-_08116E18: .4byte 0x020380BE
+_08116E18: .4byte gBattleAnimArgs
 _08116E1C:
 	adds r0, r5, #0
 	movs r1, #1

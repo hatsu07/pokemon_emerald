@@ -95,7 +95,7 @@ _0810FAD4:
 	movs r0, #0x50
 	b _0810FB42
 	.align 2, 0
-_0810FAFC: .4byte 0x020380D6
+_0810FAFC: .4byte gBattleAnimAttacker
 _0810FB00:
 	movs r0, #0xb0
 	strh r0, [r5, #0x20]
@@ -152,8 +152,8 @@ _0810FB42:
 	bl _call_via_r1
 	b _0810FB80
 	.align 2, 0
-_0810FB70: .4byte 0x020380D6
-_0810FB74: .4byte 0x020380BE
+_0810FB70: .4byte gBattleAnimAttacker
+_0810FB74: .4byte gBattleAnimArgs
 _0810FB78: .4byte AnimDefensiveWall_Step2
 _0810FB7C:
 	ldr r0, _0810FB8C
@@ -511,8 +511,8 @@ _0810FDF6:
 	strh r0, [r4, #0x22]
 	b _0810FE60
 	.align 2, 0
-_0810FE28: .4byte 0x020380BE
-_0810FE2C: .4byte 0x020380D6
+_0810FE28: .4byte gBattleAnimArgs
+_0810FE2C: .4byte gBattleAnimAttacker
 _0810FE30:
 	ldrh r0, [r5]
 	adds r0, #0xb0
@@ -532,7 +532,7 @@ _0810FE3E:
 	bl InitSpritePosToAnimAttacker
 	b _0810FE60
 	.align 2, 0
-_0810FE54: .4byte 0x020380BE
+_0810FE54: .4byte gBattleAnimArgs
 _0810FE58:
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -593,7 +593,7 @@ AnimBentSpoon: @ 0x0810FE84
 	ldr r0, _0810FED0
 	b _0810FEE2
 	.align 2, 0
-_0810FECC: .4byte 0x020380D6
+_0810FECC: .4byte gBattleAnimAttacker
 _0810FED0: .4byte 0x0000FFFF
 _0810FED4:
 	ldrh r0, [r5, #0x20]
@@ -683,7 +683,7 @@ _0810FF72:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FF84: .4byte 0x020380D6
+_0810FF84: .4byte gBattleAnimAttacker
 _0810FF88: .4byte AnimQuestionMark_Step1
 _0810FF8C: .4byte RunStoredCallbackWhenAnimEnds
 	thumb_func_end AnimQuestionMark
@@ -861,7 +861,7 @@ _081100C0:
 	bx r0
 	.align 2, 0
 _081100D8: .4byte 0x03005B60
-_081100DC: .4byte 0x020380D6
+_081100DC: .4byte gBattleAnimAttacker
 _081100E0: .4byte sAffineAnim_Teleport
 _081100E4: .4byte AnimTask_Teleport_Step
 	thumb_func_end AnimTask_Teleport
@@ -1019,7 +1019,7 @@ _081101FA:
 	bx r0
 	.align 2, 0
 _08110218: .4byte 0x03005B60
-_0811021C: .4byte 0x020380D6
+_0811021C: .4byte gBattleAnimAttacker
 _08110220: .4byte AnimTask_ImprisonOrbs_Step
 	thumb_func_end AnimTask_ImprisonOrbs
 
@@ -1308,8 +1308,8 @@ _08110424:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110434: .4byte 0x020380BE
-_08110438: .4byte 0x020380D6
+_08110434: .4byte gBattleAnimArgs
+_08110438: .4byte gBattleAnimAttacker
 _0811043C: .4byte AnimRedX_Step
 	thumb_func_end AnimRedX
 
@@ -1358,10 +1358,10 @@ AnimTask_SkillSwap: @ 0x08110440
 	b _0811056E
 	.align 2, 0
 _0811049C: .4byte 0x03005B60
-_081104A0: .4byte 0x020380BE
+_081104A0: .4byte gBattleAnimArgs
 _081104A4: .4byte 0x0000FFF6
-_081104A8: .4byte 0x020380D7
-_081104AC: .4byte 0x020380D6
+_081104A8: .4byte gBattleAnimTarget
+_081104AC: .4byte gBattleAnimAttacker
 _081104B0:
 	movs r0, #0xa
 	strh r0, [r5, #0x1c]
@@ -1383,8 +1383,8 @@ _081104B0:
 	adds r0, #8
 	b _08110562
 	.align 2, 0
-_081104DC: .4byte 0x020380D6
-_081104E0: .4byte 0x020380D7
+_081104DC: .4byte gBattleAnimAttacker
+_081104E0: .4byte gBattleAnimTarget
 _081104E4:
 	ldr r0, _08110528
 	movs r1, #0
@@ -1416,10 +1416,10 @@ _081104E4:
 	adds r0, #8
 	b _0811056E
 	.align 2, 0
-_08110528: .4byte 0x020380BE
+_08110528: .4byte gBattleAnimArgs
 _0811052C: .4byte 0x0000FFF6
-_08110530: .4byte 0x020380D7
-_08110534: .4byte 0x020380D6
+_08110530: .4byte gBattleAnimTarget
+_08110534: .4byte gBattleAnimAttacker
 _08110538:
 	movs r0, #0xa
 	strh r0, [r5, #0x1c]
@@ -1455,8 +1455,8 @@ _0811056E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110580: .4byte 0x020380D6
-_08110584: .4byte 0x020380D7
+_08110580: .4byte gBattleAnimAttacker
+_08110584: .4byte gBattleAnimTarget
 _08110588: .4byte AnimTask_SkillSwap_Step
 	thumb_func_end AnimTask_SkillSwap
 
@@ -1602,8 +1602,8 @@ AnimTask_ExtrasensoryDistortion: @ 0x08110664
 	b _081106D6
 	.align 2, 0
 _0811069C: .4byte 0x03005B60
-_081106A0: .4byte 0x020380D7
-_081106A4: .4byte 0x020380BE
+_081106A0: .4byte gBattleAnimTarget
+_081106A4: .4byte gBattleAnimArgs
 _081106A8:
 	cmp r0, #2
 	beq _081106C6
@@ -1653,7 +1653,7 @@ _081106E2:
 	ldr r0, _08110704
 	b _08110710
 	.align 2, 0
-_081106FC: .4byte 0x020380D7
+_081106FC: .4byte gBattleAnimTarget
 _08110700: .4byte gBattle_BG1_X
 _08110704: .4byte 0x04000014
 _08110708:
@@ -1902,7 +1902,7 @@ _081108BC:
 	bl DestroyAnimVisualTask
 	b _08110966
 	.align 2, 0
-_081108E0: .4byte 0x020380BE
+_081108E0: .4byte gBattleAnimArgs
 _081108E4:
 	ldr r2, _08110974
 	lsls r4, r0, #4
@@ -1977,7 +1977,7 @@ _08110966:
 	.align 2, 0
 _08110974: .4byte 0x020205AC
 _08110978: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0811097C: .4byte 0x020380BE
+_0811097C: .4byte gBattleAnimArgs
 _08110980: .4byte AnimTask_TransparentCloneGrowAndShrink_Step
 	thumb_func_end AnimTask_TransparentCloneGrowAndShrink
 
@@ -2174,7 +2174,7 @@ _08110ADE:
 	bl SetGpuReg
 	b _08110B32
 	.align 2, 0
-_08110B04: .4byte 0x020380D6
+_08110B04: .4byte gBattleAnimAttacker
 _08110B08:
 	adds r0, r5, #0
 	adds r0, #0x3f

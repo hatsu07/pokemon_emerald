@@ -23,7 +23,7 @@ AnimMegahornHorn: @ 0x08110BB8
 	strh r1, [r0]
 	b _08110C14
 	.align 2, 0
-_08110BE0: .4byte 0x020380BE
+_08110BE0: .4byte gBattleAnimArgs
 _08110BE4:
 	ldr r0, _08110C78
 	ldrb r0, [r0]
@@ -93,8 +93,8 @@ _08110C14:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110C78: .4byte 0x020380D7
-_08110C7C: .4byte 0x020380BE
+_08110C78: .4byte gBattleAnimTarget
+_08110C7C: .4byte gBattleAnimArgs
 _08110C80: .4byte InitAndRunAnimFastLinearTranslation
 _08110C84: .4byte DestroyAnimSprite
 	thumb_func_end AnimMegahornHorn
@@ -116,7 +116,7 @@ AnimLeechLifeNeedle: @ 0x08110C88
 	bl StartSpriteAffineAnim
 	b _08110CC8
 	.align 2, 0
-_08110CA8: .4byte 0x020380BE
+_08110CA8: .4byte gBattleAnimArgs
 _08110CAC:
 	ldr r0, _08110D24
 	ldrb r0, [r0]
@@ -173,8 +173,8 @@ _08110CC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110D24: .4byte 0x020380D7
-_08110D28: .4byte 0x020380BE
+_08110D24: .4byte gBattleAnimTarget
+_08110D28: .4byte gBattleAnimArgs
 _08110D2C: .4byte InitAndRunAnimFastLinearTranslation
 _08110D30: .4byte DestroyAnimSprite
 	thumb_func_end AnimLeechLifeNeedle
@@ -224,8 +224,8 @@ _08110D50:
 	strh r0, [r5, #0x36]
 	b _08110DAA
 	.align 2, 0
-_08110D90: .4byte 0x020380BE
-_08110D94: .4byte 0x020380D7
+_08110D90: .4byte gBattleAnimArgs
+_08110D94: .4byte gBattleAnimTarget
 _08110D98:
 	ldr r0, _08110DC0
 	ldrb r0, [r0]
@@ -247,8 +247,8 @@ _08110DAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110DC0: .4byte 0x020380D7
-_08110DC4: .4byte 0x020380BE
+_08110DC0: .4byte gBattleAnimTarget
+_08110DC4: .4byte gBattleAnimArgs
 _08110DC8: .4byte AnimTranslateWebThread_Step
 	thumb_func_end AnimTranslateWebThread
 
@@ -308,9 +308,9 @@ AnimStringWrap: @ 0x08110E04
 	strh r1, [r4, #0x20]
 	b _08110E4C
 	.align 2, 0
-_08110E34: .4byte 0x020380D7
-_08110E38: .4byte 0x020380D6
-_08110E3C: .4byte 0x020380BE
+_08110E34: .4byte gBattleAnimTarget
+_08110E38: .4byte gBattleAnimAttacker
+_08110E3C: .4byte gBattleAnimArgs
 _08110E40:
 	ldr r1, _08110E74
 	ldrh r0, [r1]
@@ -339,8 +339,8 @@ _08110E68:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110E74: .4byte 0x020380BE
-_08110E78: .4byte 0x020380D7
+_08110E74: .4byte gBattleAnimArgs
+_08110E78: .4byte gBattleAnimTarget
 _08110E7C: .4byte AnimStringWrap_Step
 	thumb_func_end AnimStringWrap
 
@@ -492,7 +492,7 @@ AnimTranslateStinger: @ 0x08110F70
 	strh r0, [r1, #4]
 	b _08110FB2
 	.align 2, 0
-_08110F8C: .4byte 0x020380BE
+_08110F8C: .4byte gBattleAnimArgs
 _08110F90:
 	ldr r0, _0811108C
 	ldrb r0, [r0]
@@ -611,9 +611,9 @@ _08111002:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811108C: .4byte 0x020380D6
-_08111090: .4byte 0x020380BE
-_08111094: .4byte 0x020380D7
+_0811108C: .4byte gBattleAnimAttacker
+_08111090: .4byte gBattleAnimArgs
+_08111094: .4byte gBattleAnimTarget
 _08111098: .4byte InitAndRunAnimFastLinearTranslation
 _0811109C: .4byte DestroyAnimSprite
 	thumb_func_end AnimTranslateStinger
@@ -671,9 +671,9 @@ _081110C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811110C: .4byte 0x020380D6
-_08111110: .4byte 0x020380BE
-_08111114: .4byte 0x020380D7
+_0811110C: .4byte gBattleAnimAttacker
+_08111110: .4byte gBattleAnimArgs
+_08111114: .4byte gBattleAnimTarget
 _08111118: .4byte AnimMissileArcStep
 	thumb_func_end AnimMissileArc
 
@@ -792,8 +792,8 @@ AnimTailGlowOrb: @ 0x081111E4
 	ldr r4, _081111FC
 	b _08111202
 	.align 2, 0
-_081111F8: .4byte 0x020380BE
-_081111FC: .4byte 0x020380D6
+_081111F8: .4byte gBattleAnimArgs
+_081111FC: .4byte gBattleAnimAttacker
 _08111200:
 	ldr r4, _08111234
 _08111202:
@@ -819,7 +819,7 @@ _08111202:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08111234: .4byte 0x020380D7
+_08111234: .4byte gBattleAnimTarget
 _08111238: .4byte DestroySpriteAndMatrix
 _0811123C: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimTailGlowOrb

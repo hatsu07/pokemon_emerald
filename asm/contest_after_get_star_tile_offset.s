@@ -6776,7 +6776,7 @@ _080DE074:
 	b _080DE104
 	.align 2, 0
 _080DE07C: .4byte gSpeciesInfo
-_080DE080: .4byte 0x020380D2
+_080DE080: .4byte gAnimMoveTurn
 _080DE084:
 	ldr r6, _080DE0BC
 	ldr r0, [r6]
@@ -6812,13 +6812,13 @@ _080DE0C4:
 	movs r0, #0xff
 	b _080DE104
 	.align 2, 0
-_080DE0CC: .4byte 0x020380BA
+_080DE0CC: .4byte gAnimFriendship
 _080DE0D0:
 	ldr r1, _080DE0D8
 	movs r0, #0
 	b _080DE104
 	.align 2, 0
-_080DE0D8: .4byte 0x020380BA
+_080DE0D8: .4byte gAnimFriendship
 _080DE0DC:
 	ldr r0, _080DE0F8
 	ldr r0, [r0]
@@ -6835,7 +6835,7 @@ _080DE0DC:
 	b _080DE106
 	.align 2, 0
 _080DE0F8: .4byte 0x02039BD4
-_080DE0FC: .4byte 0x020380D2
+_080DE0FC: .4byte gAnimMoveTurn
 _080DE100:
 	ldr r1, _080DE110
 	movs r0, #1
@@ -6847,7 +6847,7 @@ _080DE106:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DE110: .4byte 0x020380D2
+_080DE110: .4byte gAnimMoveTurn
 	thumb_func_end SetMoveSpecificAnimData
 
 	thumb_func_start ClearMoveAnimData

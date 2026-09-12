@@ -5145,12 +5145,12 @@ _081BD43E:
 	.align 2, 0
 _081BD510: .4byte gActiveBattler
 _081BD514: .4byte gBattleBufferA
-_081BD518: .4byte 0x020380D2
-_081BD51C: .4byte 0x020380A8
-_081BD520: .4byte 0x020380A4
-_081BD524: .4byte 0x020380BA
-_081BD528: .4byte 0x020380BC
-_081BD52C: .4byte 0x020380A0
+_081BD518: .4byte gAnimMoveTurn
+_081BD51C: .4byte gAnimMovePower
+_081BD520: .4byte gAnimMoveDmg
+_081BD524: .4byte gAnimFriendship
+_081BD528: .4byte gWeatherMoveAnim
+_081BD52C: .4byte gAnimDisableStructPtr
 _081BD530: .4byte gTransformedPersonalities
 _081BD534:
 	ldr r0, _081BD558
@@ -5327,8 +5327,8 @@ _081BD674:
 	strb r1, [r0, #4]
 	b _081BD6D8
 	.align 2, 0
-_081BD68C: .4byte 0x02038098
-_081BD690: .4byte 0x0203809D
+_081BD68C: .4byte gAnimScriptCallback
+_081BD690: .4byte gAnimScriptActive
 _081BD694: .4byte gBattleSpritesDataPtr
 _081BD698: .4byte gActiveBattler
 _081BD69C:

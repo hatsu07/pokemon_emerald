@@ -161,8 +161,8 @@ _080A7A26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A7A34: .4byte 0x020380BA
-_080A7A38: .4byte 0x020380BE
+_080A7A34: .4byte gAnimFriendship
+_080A7A38: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_GetFrustrationPowerLevel
 
 	thumb_func_start SetPriorityForVisibleBattlers
@@ -289,10 +289,10 @@ _080A7B24:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A7B30: .4byte 0x020380D7
+_080A7B30: .4byte gBattleAnimTarget
 _080A7B34: .4byte 0x020205AC
 _080A7B38: .4byte gBattlerSpriteIds
-_080A7B3C: .4byte 0x020380D6
+_080A7B3C: .4byte gBattleAnimAttacker
 	thumb_func_end SetPriorityForVisibleBattlers
 
 	thumb_func_start InitPrioritiesForVisibleBattlers
@@ -1354,8 +1354,8 @@ AnimTranslateLinearAndFlicker_Flipped: @ 0x080A8334
 	adds r1, r2, #0
 	b _080A837E
 	.align 2, 0
-_080A836C: .4byte 0x020380D6
-_080A8370: .4byte 0x020380BE
+_080A836C: .4byte gBattleAnimAttacker
+_080A8370: .4byte gBattleAnimArgs
 _080A8374:
 	ldr r1, _080A83A8
 	ldrh r0, [r1]
@@ -1384,7 +1384,7 @@ _080A837E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A83A8: .4byte 0x020380BE
+_080A83A8: .4byte gBattleAnimArgs
 _080A83AC: .4byte DestroySpriteAndMatrix
 _080A83B0: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimTranslateLinearAndFlicker_Flipped
@@ -1411,8 +1411,8 @@ AnimTranslateLinearAndFlicker: @ 0x080A83B4
 	adds r1, r2, #0
 	b _080A83EE
 	.align 2, 0
-_080A83DC: .4byte 0x020380D6
-_080A83E0: .4byte 0x020380BE
+_080A83DC: .4byte gBattleAnimAttacker
+_080A83E0: .4byte gBattleAnimArgs
 _080A83E4:
 	ldr r1, _080A8420
 	ldrh r0, [r1]
@@ -1444,7 +1444,7 @@ _080A83EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A8420: .4byte 0x020380BE
+_080A8420: .4byte gBattleAnimArgs
 _080A8424: .4byte DestroySpriteAndMatrix
 _080A8428: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimTranslateLinearAndFlicker
@@ -1467,8 +1467,8 @@ AnimSpinningSparkle: @ 0x080A842C
 	strh r1, [r4, #0x20]
 	b _080A8464
 	.align 2, 0
-_080A8450: .4byte 0x020380D6
-_080A8454: .4byte 0x020380BE
+_080A8450: .4byte gBattleAnimAttacker
+_080A8454: .4byte gBattleAnimArgs
 _080A8458:
 	ldr r1, _080A8480
 	ldrh r0, [r1]
@@ -1490,7 +1490,7 @@ _080A8464:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A8480: .4byte 0x020380BE
+_080A8480: .4byte gBattleAnimArgs
 _080A8484: .4byte RunStoredCallbackWhenAnimEnds
 _080A8488: .4byte DestroyAnimSprite
 	thumb_func_end AnimSpinningSparkle
@@ -1571,7 +1571,7 @@ _080A851C:
 	b _080A8532
 	.align 2, 0
 _080A8520: .4byte 0x03005B60
-_080A8524: .4byte 0x020380D6
+_080A8524: .4byte gBattleAnimAttacker
 _080A8528: .4byte 0x020205AC
 _080A852C: .4byte 0x00002771
 _080A8530:
@@ -1601,7 +1601,7 @@ _080A8532:
 _080A8560: .4byte gPlttBufferUnfaded
 _080A8564: .4byte gPlttBufferFaded
 _080A8568: .4byte 0x04000008
-_080A856C: .4byte 0x020380BE
+_080A856C: .4byte gBattleAnimArgs
 _080A8570: .4byte AnimTask_AttackerPunchWithTrace_Step
 	thumb_func_end AnimTask_AttackerPunchWithTrace
 
@@ -1831,7 +1831,7 @@ AnimWeatherBallUp: @ 0x080A86F8
 	movs r0, #5
 	b _080A8732
 	.align 2, 0
-_080A872C: .4byte 0x020380D6
+_080A872C: .4byte gBattleAnimAttacker
 _080A8730:
 	ldr r0, _080A8744
 _080A8732:
@@ -1928,8 +1928,8 @@ AnimWeatherBallDown: @ 0x080A87AC
 	subs r0, #0x14
 	b _080A87FA
 	.align 2, 0
-_080A87E4: .4byte 0x020380BE
-_080A87E8: .4byte 0x020380D7
+_080A87E4: .4byte gBattleAnimArgs
+_080A87E8: .4byte gBattleAnimTarget
 _080A87EC:
 	ldrh r0, [r5, #8]
 	subs r0, #0x1e

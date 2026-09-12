@@ -2988,8 +2988,8 @@ _080D881C:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8848: .4byte 0x02038098
-_080D884C: .4byte 0x0203809D
+_080D8848: .4byte gAnimScriptCallback
+_080D884C: .4byte gAnimScriptActive
 _080D8850: .4byte 0x02039BD4
 _080D8854: .4byte 0x03005B60
 _080D8858:

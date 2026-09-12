@@ -45,8 +45,8 @@ AnimBonemerangProjectile: @ 0x081151E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811523C: .4byte 0x020380D6
-_08115240: .4byte 0x020380D7
+_0811523C: .4byte gBattleAnimAttacker
+_08115240: .4byte gBattleAnimTarget
 _08115244: .4byte 0x0000FFD8
 _08115248: .4byte AnimBonemerangProjectileStep
 	thumb_func_end AnimBonemerangProjectile
@@ -96,7 +96,7 @@ _081152A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081152A8: .4byte 0x020380D6
+_081152A8: .4byte gBattleAnimAttacker
 _081152AC: .4byte AnimFissureDirtPlumeParticleStep
 	thumb_func_end AnimBonemerangProjectileStep
 
@@ -163,9 +163,9 @@ _081152EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811532C: .4byte 0x020380D6
-_08115330: .4byte 0x020380BE
-_08115334: .4byte 0x020380D7
+_0811532C: .4byte gBattleAnimAttacker
+_08115330: .4byte gBattleAnimArgs
+_08115334: .4byte gBattleAnimTarget
 _08115338: .4byte InitAndRunAnimFastLinearTranslation
 _0811533C: .4byte DestroyAnimSprite
 	thumb_func_end AnimBoneHitProjectile
@@ -232,8 +232,8 @@ _08115398:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081153C0: .4byte 0x020380D7
-_081153C4: .4byte 0x020380BE
+_081153C0: .4byte gBattleAnimTarget
+_081153C4: .4byte gBattleAnimArgs
 _081153C8: .4byte InitAndRunAnimFastLinearTranslation
 _081153CC: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimDirtScatter
@@ -290,8 +290,8 @@ _0811542A:
 	.align 2, 0
 _08115430: .4byte 0x000003FF
 _08115434: .4byte 0xFFFFFC00
-_08115438: .4byte 0x020380BE
-_0811543C: .4byte 0x020380D6
+_08115438: .4byte gBattleAnimArgs
+_0811543C: .4byte gBattleAnimAttacker
 _08115440: .4byte AnimMudSportDirtRising
 _08115444:
 	ldrh r0, [r6, #2]
@@ -426,7 +426,7 @@ AnimTask_DigDownMovement: @ 0x0811550C
 	b _0811553A
 	.align 2, 0
 _0811552C: .4byte 0x03005B60
-_08115530: .4byte 0x020380BE
+_08115530: .4byte gBattleAnimArgs
 _08115534: .4byte AnimTask_DigBounceMovement
 _08115538:
 	ldr r0, _08115548
@@ -491,7 +491,7 @@ _08115574: .4byte .LAnimTask_DigBounceMovement_JumpTable
 	ldr r0, _081155BC
 	b _081155C8
 	.align 2, 0
-_081155B4: .4byte 0x020380D6
+_081155B4: .4byte gBattleAnimAttacker
 _081155B8: .4byte gBattle_BG1_X
 _081155BC: .4byte gBattle_BG1_Y
 _081155C0:
@@ -533,7 +533,7 @@ _081155EA:
 	.align 2, 0
 _08115604: .4byte gBattle_BG2_X
 _08115608: .4byte gBattle_BG2_Y
-_0811560C: .4byte 0x020380D6
+_0811560C: .4byte gBattleAnimAttacker
 _08115610: .4byte 0x020205AC
 .LAnimTask_DigBounceMovement_Case1:
 	ldrb r0, [r4, #0x1e]
@@ -696,7 +696,7 @@ AnimTask_DigEndBounceMovementSetInvisible: @ 0x08115704
 	b _08115752
 	.align 2, 0
 _08115744: .4byte 0x020205AC
-_08115748: .4byte 0x020380D6
+_08115748: .4byte gBattleAnimAttacker
 _0811574C: .4byte gBattle_BG1_Y
 _08115750:
 	ldr r0, _08115760
@@ -730,7 +730,7 @@ AnimTask_DigUpMovement: @ 0x08115764
 	b _08115792
 	.align 2, 0
 _08115784: .4byte 0x03005B60
-_08115788: .4byte 0x020380BE
+_08115788: .4byte gBattleAnimArgs
 _0811578C: .4byte AnimTask_DigSetVisibleUnderground
 _08115790:
 	ldr r0, _081157A0
@@ -860,7 +860,7 @@ _08115850: .4byte .LAnimTask_DigRiseUpFromHole_JumpTable
 	ldr r0, _08115890
 	b _08115896
 	.align 2, 0
-_0811588C: .4byte 0x020380D6
+_0811588C: .4byte gBattleAnimAttacker
 _08115890: .4byte gBattle_BG1_X
 _08115894:
 	ldr r0, _081158B4
@@ -880,7 +880,7 @@ _08115896:
 	b _08115912
 	.align 2, 0
 _081158B4: .4byte gBattle_BG2_X
-_081158B8: .4byte 0x020380D6
+_081158B8: .4byte gBattleAnimAttacker
 .LAnimTask_DigRiseUpFromHole_Case1:
 	ldrb r0, [r4, #0x1e]
 	movs r1, #0x26
@@ -1057,8 +1057,8 @@ AnimFissureDirtPlumeParticle: @ 0x081159F0
 	ldr r0, _08115A08
 	b _08115A0E
 	.align 2, 0
-_08115A04: .4byte 0x020380BE
-_08115A08: .4byte 0x020380D6
+_08115A04: .4byte gBattleAnimArgs
+_08115A08: .4byte gBattleAnimAttacker
 _08115A0C:
 	ldr r0, _08115A70
 _08115A0E:
@@ -1109,7 +1109,7 @@ _08115A2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115A70: .4byte 0x020380D7
+_08115A70: .4byte gBattleAnimTarget
 _08115A74: .4byte AnimBonemerangProjectileEnd
 	thumb_func_end AnimFissureDirtPlumeParticle
 
@@ -1142,8 +1142,8 @@ AnimDigDirtMound: @ 0x08115A94
 	ldr r0, _08115AAC
 	b _08115AB2
 	.align 2, 0
-_08115AA8: .4byte 0x020380BE
-_08115AAC: .4byte 0x020380D6
+_08115AA8: .4byte gBattleAnimArgs
+_08115AAC: .4byte gBattleAnimAttacker
 _08115AB0:
 	ldr r0, _08115B10
 _08115AB2:
@@ -1192,9 +1192,9 @@ _08115AB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115B10: .4byte 0x020380D7
+_08115B10: .4byte gBattleAnimTarget
 _08115B14: .4byte 0x0000FFF0
-_08115B18: .4byte 0x020380BE
+_08115B18: .4byte gBattleAnimArgs
 _08115B1C: .4byte 0x000003FF
 _08115B20: .4byte 0xFFFFFC00
 _08115B24: .4byte DestroyAnimSprite
@@ -1222,7 +1222,7 @@ AnimTask_HorizontalShake: @ 0x08115B2C
 	b _08115B64
 	.align 2, 0
 _08115B50: .4byte 0x03005B60
-_08115B54: .4byte 0x020380BE
+_08115B54: .4byte gBattleAnimArgs
 _08115B58:
 	ldr r0, _08115B84
 	ldrh r0, [r0]
@@ -1247,7 +1247,7 @@ _08115B64:
 	ldr r0, _08115B8C
 	b _08115BEE
 	.align 2, 0
-_08115B84: .4byte 0x020380A8
+_08115B84: .4byte gAnimMovePower
 _08115B88: .4byte gBattle_BG3_X
 _08115B8C: .4byte AnimTask_ShakePlatforms
 _08115B90:
@@ -1653,8 +1653,8 @@ _08115E64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115E70: .4byte 0x020380BE
-_08115E74: .4byte 0x020380A8
+_08115E70: .4byte gBattleAnimArgs
+_08115E74: .4byte gAnimMovePower
 	thumb_func_end AnimTask_IsPowerOver99
 
 	thumb_func_start AnimTask_PositionFissureBgOnBattler
@@ -1672,8 +1672,8 @@ AnimTask_PositionFissureBgOnBattler: @ 0x08115E78
 	ldr r0, _08115E94
 	b _08115E9A
 	.align 2, 0
-_08115E90: .4byte 0x020380BE
-_08115E94: .4byte 0x020380D7
+_08115E90: .4byte gBattleAnimArgs
+_08115E94: .4byte gBattleAnimTarget
 _08115E98:
 	ldr r0, _08115F08
 _08115E9A:
@@ -1730,7 +1730,7 @@ _08115EAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115F08: .4byte 0x020380D6
+_08115F08: .4byte gBattleAnimAttacker
 _08115F0C: .4byte WaitForFissureCompletion
 _08115F10: .4byte 0x03005B60
 _08115F14: .4byte 0x000001FF
@@ -1765,7 +1765,7 @@ WaitForFissureCompletion: @ 0x08115F20
 	b _08115F6C
 	.align 2, 0
 _08115F50: .4byte 0x03005B60
-_08115F54: .4byte 0x020380BE
+_08115F54: .4byte gBattleAnimArgs
 _08115F58: .4byte gBattle_BG3_X
 _08115F5C: .4byte gBattle_BG3_Y
 _08115F60:

@@ -71,7 +71,7 @@ _08107A5A:
 	bx r0
 	.align 2, 0
 _08107A60: .4byte 0x03005B60
-_08107A64: .4byte 0x020380BE
+_08107A64: .4byte gBattleAnimArgs
 _08107A68: .4byte gRainDropSpriteTemplate
 	thumb_func_end AnimTask_CreateRaindrops
 
@@ -137,8 +137,8 @@ AnimWaterBubbleProjectile: @ 0x08107AB0
 	subs r0, r0, r1
 	b _08107AF2
 	.align 2, 0
-_08107AD8: .4byte 0x020380D6
-_08107ADC: .4byte 0x020380BE
+_08107AD8: .4byte gBattleAnimAttacker
+_08107ADC: .4byte gBattleAnimArgs
 _08107AE0:
 	ldrb r0, [r5]
 	movs r1, #2
@@ -241,9 +241,9 @@ _08107B28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08107BB8: .4byte 0x020380BE
-_08107BBC: .4byte 0x020380D6
-_08107BC0: .4byte 0x020380D7
+_08107BB8: .4byte gBattleAnimArgs
+_08107BBC: .4byte gBattleAnimAttacker
+_08107BC0: .4byte gBattleAnimTarget
 _08107BC4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08107BC8: .4byte 0x020205AC
 _08107BCC: .4byte AnimWaterBubbleProjectile_Step1
@@ -375,8 +375,8 @@ AnimAuroraBeamRings: @ 0x08107C9C
 	adds r7, r1, #0
 	b _08107CD2
 	.align 2, 0
-_08107CC4: .4byte 0x020380D6
-_08107CC8: .4byte 0x020380BE
+_08107CC4: .4byte gBattleAnimAttacker
+_08107CC8: .4byte gBattleAnimArgs
 _08107CCC:
 	ldr r0, _08107D28
 	ldrh r6, [r0, #4]
@@ -421,8 +421,8 @@ _08107CD2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08107D28: .4byte 0x020380BE
-_08107D2C: .4byte 0x020380D7
+_08107D28: .4byte gBattleAnimArgs
+_08107D2C: .4byte gBattleAnimTarget
 _08107D30: .4byte AnimAuroraBeamRings_Step
 	thumb_func_end AnimAuroraBeamRings
 
@@ -457,7 +457,7 @@ _08107D68:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08107D70: .4byte 0x020380BE
+_08107D70: .4byte gBattleAnimArgs
 _08107D74: .4byte 0x0000FFFF
 	thumb_func_end AnimAuroraBeamRings_Step
 
@@ -489,7 +489,7 @@ AnimTask_RotateAuroraRingColors: @ 0x08107D78
 	bx r0
 	.align 2, 0
 _08107DAC: .4byte 0x03005B60
-_08107DB0: .4byte 0x020380BE
+_08107DB0: .4byte gBattleAnimArgs
 _08107DB4: .4byte 0x0000279C
 _08107DB8: .4byte AnimTask_RotateAuroraRingColors_Step
 	thumb_func_end AnimTask_RotateAuroraRingColors
@@ -612,8 +612,8 @@ AnimToTargetInSinWave: @ 0x08107E3C
 	strh r0, [r5, #0x3c]
 	b _08107EB0
 	.align 2, 0
-_08107EA4: .4byte 0x020380D7
-_08107EA8: .4byte 0x020380BE
+_08107EA4: .4byte gBattleAnimTarget
+_08107EA8: .4byte gBattleAnimArgs
 _08107EAC:
 	lsls r0, r1, #8
 	strh r0, [r5, #0x3a]
@@ -694,7 +694,7 @@ AnimTask_StartSinAnimTimer: @ 0x08107F18
 	bx lr
 	.align 2, 0
 _08107F38: .4byte 0x03005B60
-_08107F3C: .4byte 0x020380BE
+_08107F3C: .4byte gBattleAnimArgs
 _08107F40: .4byte AnimTask_RunSinAnimTimer
 	thumb_func_end AnimTask_StartSinAnimTimer
 
@@ -726,7 +726,7 @@ _08107F72:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08107F78: .4byte 0x020380BE
+_08107F78: .4byte gBattleAnimArgs
 _08107F7C: .4byte 0x03005B60
 	thumb_func_end AnimTask_RunSinAnimTimer
 
@@ -766,7 +766,7 @@ AnimHydroCannonCharge: @ 0x08107F80
 	strh r0, [r4, #0x24]
 	b _08107FDC
 	.align 2, 0
-_08107FCC: .4byte 0x020380D6
+_08107FCC: .4byte gBattleAnimAttacker
 _08107FD0: .4byte 0x0000FFF6
 _08107FD4:
 	strh r6, [r4, #0x24]
@@ -901,9 +901,9 @@ _08108092:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081080D0: .4byte 0x020380D6
-_081080D4: .4byte 0x020380D7
-_081080D8: .4byte 0x020380BE
+_081080D0: .4byte gBattleAnimAttacker
+_081080D4: .4byte gBattleAnimTarget
+_081080D8: .4byte gBattleAnimArgs
 _081080DC: .4byte InitAndRunAnimFastLinearTranslation
 _081080E0: .4byte DestroyAnimSprite
 	thumb_func_end AnimHydroCannonBeam
@@ -933,7 +933,7 @@ AnimWaterGunDroplet: @ 0x081080E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08108114: .4byte 0x020380BE
+_08108114: .4byte gBattleAnimArgs
 _08108118: .4byte InitAndRunAnimFastLinearTranslation
 _0810811C: .4byte DestroyAnimSprite
 	thumb_func_end AnimWaterGunDroplet
@@ -952,7 +952,7 @@ AnimSmallBubblePair: @ 0x08108120
 	bl InitSpritePosToAnimTarget
 	b _08108144
 	.align 2, 0
-_08108138: .4byte 0x020380BE
+_08108138: .4byte gBattleAnimArgs
 _0810813C:
 	adds r0, r4, #0
 	movs r1, #1
@@ -967,7 +967,7 @@ _08108144:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08108154: .4byte 0x020380BE
+_08108154: .4byte gBattleAnimArgs
 _08108158: .4byte AnimSmallBubblePair_Step
 	thumb_func_end AnimSmallBubblePair
 
@@ -1060,7 +1060,7 @@ AnimTask_CreateSurfWave: @ 0x081081A4
 	b _0810823A
 	.align 2, 0
 _08108214: .4byte 0x00003F42
-_08108218: .4byte 0x020380D6
+_08108218: .4byte gBattleAnimAttacker
 _0810821C: .4byte gBattleAnimBgTilemap_SurfOpponent
 _08108220:
 	mov r0, sp
@@ -1097,7 +1097,7 @@ _0810823A:
 	.align 2, 0
 _08108264: .4byte gBattleAnimBgTilemap_SurfContest
 _08108268: .4byte gBattleAnimBgImage_Surf
-_0810826C: .4byte 0x020380BE
+_0810826C: .4byte gBattleAnimArgs
 _08108270: .4byte gBattleAnimBgPalette_Surf
 _08108274:
 	ldr r0, _081082EC
@@ -1188,7 +1188,7 @@ _08108304:
 	strh r1, [r7, #0xe]
 	b _0810835E
 	.align 2, 0
-_08108334: .4byte 0x020380D6
+_08108334: .4byte gBattleAnimAttacker
 _08108338: .4byte 0x0000FF20
 _0810833C: .4byte gBattle_BG1_X
 _08108340: .4byte gBattle_BG1_Y
@@ -2330,7 +2330,7 @@ GetWaterSpoutPowerForAnim: @ 0x08108BD4
 	ldr r0, _08108C00
 	b _08108C18
 	.align 2, 0
-_08108BF8: .4byte 0x020380D6
+_08108BF8: .4byte gBattleAnimAttacker
 _08108BFC: .4byte gBattlerPartyIndexes
 _08108C00: .4byte gPlayerParty
 _08108C04:
@@ -2511,7 +2511,7 @@ _08108D2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08108D60: .4byte 0x020380D6
+_08108D60: .4byte gBattleAnimAttacker
 _08108D64: .4byte gSmallWaterOrbSpriteTemplate
 _08108D68: .4byte 0x020205AC
 	thumb_func_end CreateWaterSpoutLaunchDroplets
@@ -2633,7 +2633,7 @@ AnimTask_WaterSpoutRain: @ 0x08108E18
 	b _08108E56
 	.align 2, 0
 _08108E48: .4byte 0x03005B60
-_08108E4C: .4byte 0x020380D6
+_08108E4C: .4byte gBattleAnimAttacker
 _08108E50:
 	movs r0, #0x10
 	strh r0, [r4, #0x10]
@@ -2764,9 +2764,9 @@ _08108F34:
 	strh r0, [r4, #8]
 	b _08108F62
 	.align 2, 0
-_08108F48: .4byte 0x020380BE
+_08108F48: .4byte gBattleAnimArgs
 _08108F4C: .4byte AnimTask_HorizontalShake
-_08108F50: .4byte 0x0203809E
+_08108F50: .4byte gAnimVisualTaskCount
 _08108F54:
 	movs r2, #0x1a
 	ldrsh r0, [r4, r2]
@@ -3076,7 +3076,7 @@ _0810918C:
 	bx r0
 	.align 2, 0
 _081091B8: .4byte 0x03005B60
-_081091BC: .4byte 0x020380D6
+_081091BC: .4byte gBattleAnimAttacker
 _081091C0: .4byte 0x0000FFE0
 _081091C4: .4byte AnimTask_WaterSport_Step
 	thumb_func_end AnimTask_WaterSport
@@ -3413,7 +3413,7 @@ AnimWaterPulseBubble: @ 0x08109430
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
-_08109450: .4byte 0x020380BE
+_08109450: .4byte gBattleAnimArgs
 _08109454: .4byte AnimWaterPulseBubble_Step
 	thumb_func_end AnimWaterPulseBubble
 
@@ -3522,8 +3522,8 @@ AnimWaterPulseRing: @ 0x081094E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08109520: .4byte 0x020380D7
-_08109524: .4byte 0x020380BE
+_08109520: .4byte gBattleAnimTarget
+_08109524: .4byte gBattleAnimArgs
 _08109528: .4byte AnimWaterPulseRing_Step
 	thumb_func_end AnimWaterPulseRing
 
@@ -3693,7 +3693,7 @@ _08109632:
 	.align 2, 0
 _08109674: .4byte gWaterPulseRingBubbleSpriteTemplate
 _08109678: .4byte 0x020205AC
-_0810967C: .4byte 0x020380D6
+_0810967C: .4byte gBattleAnimAttacker
 _08109680:
 	strh r7, [r4, #0x32]
 _08109682:
@@ -3751,7 +3751,7 @@ _081096A8:
 	.align 2, 0
 _081096EC: .4byte gWaterPulseRingBubbleSpriteTemplate
 _081096F0: .4byte 0x020205AC
-_081096F4: .4byte 0x020380D6
+_081096F4: .4byte gBattleAnimAttacker
 _081096F8:
 	strh r7, [r4, #0x32]
 _081096FA:

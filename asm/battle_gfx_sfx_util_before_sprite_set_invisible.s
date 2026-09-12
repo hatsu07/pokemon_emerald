@@ -1142,8 +1142,8 @@ _0805D63A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0805D64C: .4byte 0x020380D6
-_0805D650: .4byte 0x020380D7
+_0805D64C: .4byte gBattleAnimAttacker
+_0805D650: .4byte gBattleAnimTarget
 _0805D654: .4byte gBattleSpritesDataPtr
 _0805D658: .4byte gBattleAnims_General
 _0805D65C: .4byte nullsub_23
@@ -1192,8 +1192,8 @@ _0805D6A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805D6AC: .4byte 0x02038098
-_0805D6B0: .4byte 0x0203809D
+_0805D6AC: .4byte gAnimScriptCallback
+_0805D6B0: .4byte gAnimScriptActive
 _0805D6B4: .4byte gBattleSpritesDataPtr
 _0805D6B8: .4byte 0x03005B60
 	thumb_func_end Task_ClearBitWhenBattleTableAnimDone
@@ -1268,8 +1268,8 @@ InitAndLaunchSpecialAnimation: @ 0x0805D6E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805D738: .4byte 0x020380D6
-_0805D73C: .4byte 0x020380D7
+_0805D738: .4byte gBattleAnimAttacker
+_0805D73C: .4byte gBattleAnimTarget
 _0805D740: .4byte gBattleAnims_Special
 _0805D744: .4byte nullsub_24
 _0805D748: .4byte 0x03005B60
@@ -1318,8 +1318,8 @@ _0805D792:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805D798: .4byte 0x02038098
-_0805D79C: .4byte 0x0203809D
+_0805D798: .4byte gAnimScriptCallback
+_0805D79C: .4byte gAnimScriptActive
 _0805D7A0: .4byte gBattleSpritesDataPtr
 _0805D7A4: .4byte 0x03005B60
 	thumb_func_end Task_ClearBitWhenSpecialAnimDone
@@ -3591,7 +3591,7 @@ _0805E9EE:
 	lsls r4, r4, #2
 	b _0805EA22
 	.align 2, 0
-_0805E9F8: .4byte 0x0203809D
+_0805E9F8: .4byte gAnimScriptActive
 _0805E9FC: .4byte gBattleSpritesDataPtr
 _0805EA00:
 	ldr r2, _0805EA5C

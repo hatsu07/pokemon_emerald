@@ -600,7 +600,7 @@ _080A59B0:
 	b _080A59D6
 	.align 2, 0
 _080A59CC: .4byte gBattleSpritesDataPtr
-_080A59D0: .4byte 0x020380D8
+_080A59D0: .4byte gAnimBattlerSpecies
 _080A59D4:
 	ldrh r1, [r1, #2]
 _080A59D6:
@@ -782,7 +782,7 @@ GetAnimBattlerSpriteId: @ 0x080A5B08
 	ldrb r0, [r4]
 	b _080A5B8E
 	.align 2, 0
-_080A5B28: .4byte 0x020380D6
+_080A5B28: .4byte gBattleAnimAttacker
 _080A5B2C: .4byte gBattlerSpriteIds
 _080A5B30:
 	cmp r0, #1
@@ -797,7 +797,7 @@ _080A5B30:
 	ldrb r0, [r4]
 	b _080A5B8E
 	.align 2, 0
-_080A5B48: .4byte 0x020380D7
+_080A5B48: .4byte gBattleAnimTarget
 _080A5B4C: .4byte gBattlerSpriteIds
 _080A5B50:
 	cmp r1, #2
@@ -812,7 +812,7 @@ _080A5B50:
 	beq _080A5B7E
 	b _080A5B88
 	.align 2, 0
-_080A5B68: .4byte 0x020380D6
+_080A5B68: .4byte gBattleAnimAttacker
 _080A5B6C:
 	ldr r5, _080A5B84
 	ldrb r0, [r5]
@@ -826,7 +826,7 @@ _080A5B7E:
 	movs r0, #0xff
 	b _080A5B92
 	.align 2, 0
-_080A5B84: .4byte 0x020380D7
+_080A5B84: .4byte gBattleAnimTarget
 _080A5B88:
 	ldr r1, _080A5B98
 	ldrb r0, [r5]

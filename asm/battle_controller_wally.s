@@ -3689,12 +3689,12 @@ WallyHandleMoveAnimation: @ 0x08169F4C
 	.align 2, 0
 _0816A020: .4byte gBattleBufferA
 _0816A024: .4byte gActiveBattler
-_0816A028: .4byte 0x020380D2
-_0816A02C: .4byte 0x020380A8
-_0816A030: .4byte 0x020380A4
-_0816A034: .4byte 0x020380BA
-_0816A038: .4byte 0x020380BC
-_0816A03C: .4byte 0x020380A0
+_0816A028: .4byte gAnimMoveTurn
+_0816A02C: .4byte gAnimMovePower
+_0816A030: .4byte gAnimMoveDmg
+_0816A034: .4byte gAnimFriendship
+_0816A038: .4byte gWeatherMoveAnim
+_0816A03C: .4byte gAnimDisableStructPtr
 _0816A040: .4byte gTransformedPersonalities
 _0816A044:
 	ldr r0, _0816A068
@@ -3848,8 +3848,8 @@ _0816A15C:
 	strb r1, [r0, #4]
 	b _0816A1B4
 	.align 2, 0
-_0816A170: .4byte 0x02038098
-_0816A174: .4byte 0x0203809D
+_0816A170: .4byte gAnimScriptCallback
+_0816A174: .4byte gAnimScriptActive
 _0816A178:
 	ldrb r1, [r0]
 	movs r0, #0x40

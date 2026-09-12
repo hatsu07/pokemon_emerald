@@ -126,8 +126,8 @@ AnimOutrageFlame: @ 0x081138B4
 	adds r1, r2, #0
 	b _0811390E
 	.align 2, 0
-_081138FC: .4byte 0x020380D6
-_08113900: .4byte 0x020380BE
+_081138FC: .4byte gBattleAnimAttacker
+_08113900: .4byte gBattleAnimArgs
 _08113904:
 	ldr r1, _08113944
 	ldrh r0, [r1]
@@ -162,7 +162,7 @@ _0811390E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113944: .4byte 0x020380BE
+_08113944: .4byte gBattleAnimArgs
 _08113948: .4byte DestroySpriteAndMatrix
 _0811394C: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimOutrageFlame
@@ -209,9 +209,9 @@ StartDragonFireTranslation: @ 0x08113950
 	strh r0, [r5, #0x36]
 	b _081139DE
 	.align 2, 0
-_081139A8: .4byte 0x020380D7
-_081139AC: .4byte 0x020380D6
-_081139B0: .4byte 0x020380BE
+_081139A8: .4byte gBattleAnimTarget
+_081139AC: .4byte gBattleAnimAttacker
+_081139B0: .4byte gBattleAnimArgs
 _081139B4:
 	ldr r1, _081139F8
 	ldrh r0, [r1]
@@ -246,7 +246,7 @@ _081139DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081139F8: .4byte 0x020380BE
+_081139F8: .4byte gBattleAnimArgs
 _081139FC: .4byte InitAndRunAnimFastLinearTranslation
 _08113A00: .4byte DestroySpriteAndMatrix
 	thumb_func_end StartDragonFireTranslation
@@ -263,8 +263,8 @@ AnimDragonRageFirePlume: @ 0x08113A04
 	ldr r4, _08113A1C
 	b _08113A22
 	.align 2, 0
-_08113A18: .4byte 0x020380BE
-_08113A1C: .4byte 0x020380D6
+_08113A18: .4byte gBattleAnimArgs
+_08113A1C: .4byte gBattleAnimAttacker
 _08113A20:
 	ldr r4, _08113A64
 _08113A22:
@@ -298,8 +298,8 @@ _08113A22:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113A64: .4byte 0x020380D7
-_08113A68: .4byte 0x020380BE
+_08113A64: .4byte gBattleAnimTarget
+_08113A68: .4byte gBattleAnimArgs
 _08113A6C: .4byte RunStoredCallbackWhenAnimEnds
 _08113A70: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimDragonRageFirePlume
@@ -324,7 +324,7 @@ _08113A8E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113A9C: .4byte 0x020380D6
+_08113A9C: .4byte gBattleAnimAttacker
 	thumb_func_end AnimDragonFireToTarget
 
 	thumb_func_start AnimDragonDanceOrb
@@ -367,8 +367,8 @@ AnimDragonDanceOrb: @ 0x08113AA0
 	lsrs r0, r7, #0x11
 	b _08113B02
 	.align 2, 0
-_08113AF4: .4byte 0x020380D6
-_08113AF8: .4byte 0x020380BE
+_08113AF4: .4byte gBattleAnimAttacker
+_08113AF8: .4byte gBattleAnimArgs
 _08113AFC: .4byte gBattlerAttacker
 _08113B00:
 	lsrs r0, r1, #0x11
@@ -556,7 +556,7 @@ AnimTask_DragonDanceWaver: @ 0x08113C38
 	b _08113C7A
 	.align 2, 0
 _08113C64: .4byte 0x03005B60
-_08113C68: .4byte 0x020380D6
+_08113C68: .4byte gBattleAnimAttacker
 _08113C6C: .4byte 0x04000014
 _08113C70: .4byte gBattle_BG1_X
 _08113C74:
@@ -627,7 +627,7 @@ _08113CD8:
 _08113CF0: .4byte 0x04000018
 _08113CF4: .4byte gBattle_BG2_X
 _08113CF8: .4byte 0xA2600001
-_08113CFC: .4byte 0x020380D6
+_08113CFC: .4byte gBattleAnimAttacker
 _08113D00: .4byte 0x020388C8
 _08113D04: .4byte AnimTask_DragonDanceWaver_Step
 	thumb_func_end AnimTask_DragonDanceWaver
@@ -872,8 +872,8 @@ _08113EC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113EDC: .4byte 0x020380BE
-_08113EE0: .4byte 0x020380D6
+_08113EDC: .4byte gBattleAnimArgs
+_08113EE0: .4byte gBattleAnimAttacker
 _08113EE4: .4byte AnimOverheatFlame_Step + 1
 _08113EE8: .4byte 0x02039DCC
 	thumb_func_end AnimOverheatFlame

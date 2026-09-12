@@ -419,7 +419,7 @@ _080A9844:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A986C: .4byte 0x020380D7
+_080A986C: .4byte gBattleAnimTarget
 _080A9870: .4byte 0xFFE00000
 _080A9874: .4byte 0xFFDC0000
 _080A9878: .4byte 0xFFFA0000
@@ -888,7 +888,7 @@ _080A9C1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A9C20: .4byte 0x020380BE
+_080A9C20: .4byte gBattleAnimArgs
 _080A9C24: .4byte 0x03005B60
 _080A9C28: .4byte InitStatsChangeAnimation
 	thumb_func_end AnimTask_StatsChange
@@ -923,8 +923,8 @@ LaunchStatusAnimation: @ 0x080A9C2C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A9C68: .4byte 0x020380D6
-_080A9C6C: .4byte 0x020380D7
+_080A9C68: .4byte gBattleAnimAttacker
+_080A9C6C: .4byte gBattleAnimTarget
 _080A9C70: .4byte gBattleAnims_StatusConditions
 _080A9C74: .4byte Task_DoStatusAnimation
 _080A9C78: .4byte 0x03005B60
@@ -972,8 +972,8 @@ _080A9CBE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A9CC4: .4byte 0x02038098
-_080A9CC8: .4byte 0x0203809D
+_080A9CC4: .4byte gAnimScriptCallback
+_080A9CC8: .4byte gAnimScriptActive
 _080A9CCC: .4byte gBattleSpritesDataPtr
 _080A9CD0: .4byte 0x03005B60
 	thumb_func_end Task_DoStatusAnimation_CheckDone

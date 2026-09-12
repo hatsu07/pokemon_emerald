@@ -201,7 +201,7 @@ AnimTask_UnusedLevelUpHealthBox: @ 0x0817025C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170404: .4byte 0x020380D6
+_08170404: .4byte gBattleAnimAttacker
 _08170408: .4byte gBattle_WIN0H
 _0817040C: .4byte gBattle_WIN0V
 _08170410: .4byte 0x00003F3F
@@ -258,7 +258,7 @@ AnimTask_UnusedLevelUpHealthBox_Step: @ 0x08170444
 	beq _0817049E
 	b _081705F8
 	.align 2, 0
-_0817048C: .4byte 0x020380D6
+_0817048C: .4byte gBattleAnimAttacker
 _08170490: .4byte 0x03005B60
 _08170494: .4byte gBattle_BG1_Y
 _08170498:
@@ -578,7 +578,7 @@ AnimTask_LoadHealthboxPalsForLevelUp: @ 0x08170704
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817072C: .4byte 0x020380D6
+_0817072C: .4byte gBattleAnimAttacker
 	thumb_func_end AnimTask_LoadHealthboxPalsForLevelUp
 
 	thumb_func_start FreeHealthboxPalsForLevelUp
@@ -671,7 +671,7 @@ AnimTask_FreeHealthboxPalsForLevelUp: @ 0x081707D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081707EC: .4byte 0x020380D6
+_081707EC: .4byte gBattleAnimAttacker
 	thumb_func_end AnimTask_FreeHealthboxPalsForLevelUp
 
 	thumb_func_start AnimTask_FlashHealthboxOnLevelUp
@@ -693,7 +693,7 @@ AnimTask_FlashHealthboxOnLevelUp: @ 0x081707F0
 	bx lr
 	.align 2, 0
 _08170810: .4byte 0x03005B60
-_08170814: .4byte 0x020380BE
+_08170814: .4byte gBattleAnimArgs
 _08170818: .4byte AnimTask_FlashHealthboxOnLevelUp_Step
 	thumb_func_end AnimTask_FlashHealthboxOnLevelUp
 
@@ -828,7 +828,7 @@ AnimTask_SwitchOutShrinkMon: @ 0x081708E8
 	b _08170988
 	.align 2, 0
 _08170914: .4byte gBattlerSpriteIds
-_08170918: .4byte 0x020380D6
+_08170918: .4byte gBattleAnimAttacker
 _0817091C: .4byte 0x03005B60
 _08170920:
 	cmp r0, #2
@@ -919,7 +919,7 @@ AnimTask_SwitchOutBallEffect: @ 0x08170994
 	b _081709EC
 	.align 2, 0
 _081709CC: .4byte gBattlerSpriteIds
-_081709D0: .4byte 0x020380D6
+_081709D0: .4byte gBattleAnimAttacker
 _081709D4: .4byte gBattlerPartyIndexes
 _081709D8: .4byte gPlayerParty
 _081709DC:
@@ -1013,7 +1013,7 @@ _08170A28:
 	strh r0, [r6, #8]
 	b _08170AD2
 	.align 2, 0
-_08170AA0: .4byte 0x020380D6
+_08170AA0: .4byte gBattleAnimAttacker
 _08170AA4: .4byte 0x020205AC
 _08170AA8:
 	movs r1, #0x1c
@@ -1104,7 +1104,7 @@ AnimTask_IsBallBlockedByTrainer: @ 0x08170B30
 	b _08170B58
 	.align 2, 0
 _08170B48: .4byte gBattleSpritesDataPtr
-_08170B4C: .4byte 0x020380BE
+_08170B4C: .4byte gBattleAnimArgs
 _08170B50: .4byte 0x0000FFFF
 _08170B54:
 	ldr r1, _08170B64
@@ -1116,7 +1116,7 @@ _08170B58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170B64: .4byte 0x020380BE
+_08170B64: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_IsBallBlockedByTrainer
 
 	thumb_func_start ItemIdToBallId
@@ -1289,7 +1289,7 @@ AnimTask_ThrowBall: @ 0x08170BE8
 _08170CB0: .4byte gLastUsedItem
 _08170CB4: .4byte gBallSpriteTemplates
 _08170CB8: .4byte 0x020205AC
-_08170CBC: .4byte 0x020380D7
+_08170CBC: .4byte gBattleAnimTarget
 _08170CC0: .4byte SpriteCB_Ball_Throw
 _08170CC4: .4byte gBattleSpritesDataPtr
 _08170CC8: .4byte gBattlerSpriteIds
@@ -1441,7 +1441,7 @@ _08170D38:
 _08170DF0: .4byte gLastUsedItem
 _08170DF4: .4byte gBallSpriteTemplates
 _08170DF8: .4byte 0x020205AC
-_08170DFC: .4byte 0x020380D7
+_08170DFC: .4byte gBattleAnimTarget
 _08170E00: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08170E04: .4byte gBattlerSpriteIds
 _08170E08: .4byte SpriteCB_TrainerThrowObject
@@ -1661,7 +1661,7 @@ _08170FB6:
 	.align 2, 0
 _08170FC0: .4byte SpriteCB_Ball_MonShrink
 _08170FC4: .4byte gLastUsedItem
-_08170FC8: .4byte 0x020380D7
+_08170FC8: .4byte gBattleAnimTarget
 	thumb_func_end SpriteCB_Ball_Arc
 
 	thumb_func_start SpriteCB_Ball_MonShrink
@@ -1704,7 +1704,7 @@ _08171010: .4byte TaskDummy
 _08171014: .4byte SpriteCB_Ball_MonShrink_Step
 _08171018: .4byte 0x020205AC
 _0817101C: .4byte gBattlerSpriteIds
-_08171020: .4byte 0x020380D7
+_08171020: .4byte gBattleAnimTarget
 	thumb_func_end SpriteCB_Ball_MonShrink
 
 	thumb_func_start SpriteCB_Ball_MonShrink_Step
@@ -1745,7 +1745,7 @@ _08171056:
 	b _08171138
 	.align 2, 0
 _08171068: .4byte gBattlerSpriteIds
-_0817106C: .4byte 0x020380D7
+_0817106C: .4byte gBattleAnimTarget
 _08171070: .4byte 0x03005B60
 _08171074:
 	cmp r0, #2
@@ -2491,7 +2491,7 @@ SpriteCB_Ball_Capture_Step: @ 0x081715DC
 	bl MakeCaptureStars
 	b _081716A0
 	.align 2, 0
-_0817161C: .4byte 0x020380D7
+_0817161C: .4byte gBattleAnimTarget
 _08171620:
 	cmp r1, #0x3c
 	bne _0817163E
@@ -2924,7 +2924,7 @@ _0817191A:
 	.align 2, 0
 _0817197C: .4byte SpriteCB_Ball_Release_Wait
 _08171980: .4byte gLastUsedItem
-_08171984: .4byte 0x020380D7
+_08171984: .4byte gBattleAnimTarget
 _08171988: .4byte 0x020205AC
 _0817198C: .4byte gBattlerSpriteIds
 	thumb_func_end SpriteCB_Ball_Release_Step
@@ -2971,7 +2971,7 @@ _081719AE:
 	.align 2, 0
 _081719DC: .4byte 0x020205AC
 _081719E0: .4byte gBattlerSpriteIds
-_081719E4: .4byte 0x020380D7
+_081719E4: .4byte gBattleAnimTarget
 _081719E8:
 	ldr r6, _08171A74
 	adds r0, r6, #0
@@ -3048,7 +3048,7 @@ _08171A6E:
 _08171A74: .4byte 0xFFFFFEE0
 _08171A78: .4byte 0x020205AC
 _08171A7C: .4byte gBattlerSpriteIds
-_08171A80: .4byte 0x020380D7
+_08171A80: .4byte gBattleAnimTarget
 _08171A84: .4byte gBattleSpritesDataPtr
 _08171A88: .4byte DestroySpriteAfterOneFrame
 _08171A8C: .4byte gDoingBattleAnim
@@ -5029,7 +5029,7 @@ AnimTask_SwapMonSpriteToFromSubstitute: @ 0x081729D4
 	b _08172B6E
 	.align 2, 0
 _08172A08: .4byte gBattlerSpriteIds
-_08172A0C: .4byte 0x020380D6
+_08172A0C: .4byte gBattleAnimAttacker
 _08172A10: .4byte 0x03005B60
 _08172A14:
 	cmp r0, #2
@@ -5064,7 +5064,7 @@ _08172A1A:
 	adds r4, r3, #0
 	b _08172A74
 	.align 2, 0
-_08172A54: .4byte 0x020380BE
+_08172A54: .4byte gBattleAnimArgs
 _08172A58: .4byte 0x020205AC
 _08172A5C:
 	ldr r3, _08172AA4
@@ -5185,7 +5185,7 @@ _08172B0C:
 	.align 2, 0
 _08172B40: .4byte 0x020205AC
 _08172B44: .4byte 0x03005B60
-_08172B48: .4byte 0x020380D6
+_08172B48: .4byte gBattleAnimAttacker
 _08172B4C:
 	ldr r0, _08172B78
 	adds r1, r4, r6
@@ -5253,7 +5253,7 @@ _08172BAA:
 	bl SetGpuReg
 	b _08172BD4
 	.align 2, 0
-_08172BC4: .4byte 0x020380D6
+_08172BC4: .4byte gBattleAnimAttacker
 _08172BC8: .4byte 0x00003F42
 _08172BCC:
 	ldr r1, _08172BF0
@@ -5335,7 +5335,7 @@ _08172C68:
 	bx r0
 	.align 2, 0
 _08172C70: .4byte gBattlerSpriteIds
-_08172C74: .4byte 0x020380D6
+_08172C74: .4byte gBattleAnimAttacker
 _08172C78: .4byte 0x020205AC
 _08172C7C: .4byte 0x06010000
 	thumb_func_end AnimTask_SubstituteFadeToInvisible
@@ -5361,9 +5361,9 @@ AnimTask_IsAttackerBehindSubstitute: @ 0x08172C80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172CA8: .4byte 0x020380BE
+_08172CA8: .4byte gBattleAnimArgs
 _08172CAC: .4byte gBattleSpritesDataPtr
-_08172CB0: .4byte 0x020380D6
+_08172CB0: .4byte gBattleAnimAttacker
 	thumb_func_end AnimTask_IsAttackerBehindSubstitute
 
 	thumb_func_start AnimTask_TargetToEffectBattler
@@ -5379,7 +5379,7 @@ AnimTask_TargetToEffectBattler: @ 0x08172CB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172CCC: .4byte 0x020380D7
+_08172CCC: .4byte gBattleAnimTarget
 _08172CD0: .4byte gEffectBattler
 	thumb_func_end AnimTask_TargetToEffectBattler
 
@@ -5957,11 +5957,11 @@ SpriteCB_PokeBlock_Throw: @ 0x081730F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173164: .4byte 0x020380BE
+_08173164: .4byte gBattleAnimArgs
 _08173168: .4byte 0x0000FFE0
 _0817316C: .4byte 0x020205AC
 _08173170: .4byte gBattlerSpriteIds
-_08173174: .4byte 0x020380D6
+_08173174: .4byte gBattleAnimAttacker
 _08173178: .4byte SpriteCB_TrainerThrowObject
 _0817317C: .4byte SpriteCB_PokeBlock_LiftArm
 	thumb_func_end SpriteCB_PokeBlock_Throw
@@ -5992,7 +5992,7 @@ _081731A4:
 	.align 2, 0
 _081731A8: .4byte 0x020205AC
 _081731AC: .4byte gBattlerSpriteIds
-_081731B0: .4byte 0x020380D6
+_081731B0: .4byte gBattleAnimAttacker
 _081731B4: .4byte SpriteCB_PokeBlock_Arc
 	thumb_func_end SpriteCB_PokeBlock_LiftArm
 
@@ -6065,7 +6065,7 @@ _0817322C:
 	.align 2, 0
 _08173234: .4byte 0x020205AC
 _08173238: .4byte gBattlerSpriteIds
-_0817323C: .4byte 0x020380D6
+_0817323C: .4byte gBattleAnimAttacker
 	thumb_func_end SpriteCB_ThrowPokeBlock_Free
 
 	thumb_func_start AnimTask_SetAttackerTargetLeftPos
@@ -6082,7 +6082,7 @@ AnimTask_SetAttackerTargetLeftPos: @ 0x08173240
 	beq _08173270
 	b _08173284
 	.align 2, 0
-_08173258: .4byte 0x020380BE
+_08173258: .4byte gBattleAnimArgs
 _0817325C:
 	movs r0, #0
 	bl GetBattlerAtPosition
@@ -6091,7 +6091,7 @@ _0817325C:
 	movs r0, #1
 	b _0817327C
 	.align 2, 0
-_0817326C: .4byte 0x020380D6
+_0817326C: .4byte gBattleAnimAttacker
 _08173270:
 	movs r0, #1
 	bl GetBattlerAtPosition
@@ -6109,8 +6109,8 @@ _08173284:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173290: .4byte 0x020380D6
-_08173294: .4byte 0x020380D7
+_08173290: .4byte gBattleAnimAttacker
+_08173294: .4byte gBattleAnimTarget
 	thumb_func_end AnimTask_SetAttackerTargetLeftPos
 
 	thumb_func_start AnimTask_GetTrappedMoveAnimId
@@ -6129,7 +6129,7 @@ AnimTask_GetTrappedMoveAnimId: @ 0x08173298
 	b _081732F0
 	.align 2, 0
 _081732B0: .4byte gBattleSpritesDataPtr
-_081732B4: .4byte 0x020380BE
+_081732B4: .4byte gBattleAnimArgs
 _081732B8:
 	cmp r1, #0xfa
 	bne _081732C8
@@ -6137,7 +6137,7 @@ _081732B8:
 	movs r0, #2
 	b _081732F0
 	.align 2, 0
-_081732C4: .4byte 0x020380BE
+_081732C4: .4byte gBattleAnimArgs
 _081732C8:
 	cmp r1, #0x80
 	bne _081732D8
@@ -6145,7 +6145,7 @@ _081732C8:
 	movs r0, #3
 	b _081732F0
 	.align 2, 0
-_081732D4: .4byte 0x020380BE
+_081732D4: .4byte gBattleAnimArgs
 _081732D8:
 	movs r0, #0xa4
 	lsls r0, r0, #1
@@ -6155,7 +6155,7 @@ _081732D8:
 	movs r0, #4
 	b _081732F0
 	.align 2, 0
-_081732E8: .4byte 0x020380BE
+_081732E8: .4byte gBattleAnimArgs
 _081732EC:
 	ldr r1, _081732FC
 	movs r0, #0
@@ -6166,7 +6166,7 @@ _081732F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081732FC: .4byte 0x020380BE
+_081732FC: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_GetTrappedMoveAnimId
 
 	thumb_func_start AnimTask_GetBattlersFromArg
@@ -6189,8 +6189,8 @@ AnimTask_GetBattlersFromArg: @ 0x08173300
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173324: .4byte 0x020380D6
+_08173324: .4byte gBattleAnimAttacker
 _08173328: .4byte gBattleSpritesDataPtr
-_0817332C: .4byte 0x020380D7
+_0817332C: .4byte gBattleAnimTarget
 	thumb_func_end AnimTask_GetBattlersFromArg
 

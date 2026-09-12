@@ -55,8 +55,8 @@ _08111260:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081112AC: .4byte 0x020380BE
-_081112B0: .4byte 0x020380D7
+_081112AC: .4byte gBattleAnimArgs
+_081112B0: .4byte gBattleAnimTarget
 _081112B4: .4byte 0x0000FFBA
 _081112B8: .4byte AnimFallingRock_Step
 _081112BC: .4byte TranslateSpriteInEllipseOverDuration
@@ -115,8 +115,8 @@ AnimRockFragment: @ 0x08111304
 	subs r0, r0, r1
 	b _0811133A
 	.align 2, 0
-_0811132C: .4byte 0x020380BE
-_08111330: .4byte 0x020380D6
+_0811132C: .4byte gBattleAnimArgs
+_08111330: .4byte gBattleAnimAttacker
 _08111334:
 	ldrh r0, [r4]
 	ldrh r1, [r5, #0x20]
@@ -153,7 +153,7 @@ _0811133A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811137C: .4byte 0x020380BE
+_0811137C: .4byte gBattleAnimArgs
 _08111380: .4byte TranslateSpriteLinearFixedPoint
 _08111384: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimRockFragment
@@ -172,7 +172,7 @@ AnimParticleInVortex: @ 0x08111388
 	bl InitSpritePosToAnimAttacker
 	b _081113AC
 	.align 2, 0
-_081113A0: .4byte 0x020380BE
+_081113A0: .4byte gBattleAnimArgs
 _081113A4:
 	adds r0, r4, #0
 	movs r1, #0
@@ -193,7 +193,7 @@ _081113AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081113C8: .4byte 0x020380BE
+_081113C8: .4byte gBattleAnimArgs
 _081113CC: .4byte AnimParticleInVortex_Step
 	thumb_func_end AnimParticleInVortex
 
@@ -329,8 +329,8 @@ _081114E0: .4byte gBattle_BG1_Y
 _081114E4: .4byte gBattleAnimBgImage_Sandstorm
 _081114E8: .4byte gBattleAnimBgTilemap_Sandstorm
 _081114EC: .4byte gBattleAnimSpritePal_FlyingDirt
-_081114F0: .4byte 0x020380BE
-_081114F4: .4byte 0x020380D6
+_081114F0: .4byte gBattleAnimArgs
+_081114F4: .4byte gBattleAnimAttacker
 _081114F8: .4byte 0x03005B60
 _081114FC: .4byte AnimTask_LoadSandstormBackground_Step
 	thumb_func_end AnimTask_LoadSandstormBackground
@@ -569,8 +569,8 @@ AnimDirtParticleAcrossScreen: @ 0x0811169C
 	strb r0, [r5, #3]
 	b _081116EC
 	.align 2, 0
-_081116E0: .4byte 0x020380BE
-_081116E4: .4byte 0x020380D6
+_081116E0: .4byte gBattleAnimArgs
+_081116E4: .4byte gBattleAnimAttacker
 _081116E8:
 	ldr r0, _0811170C
 	strh r0, [r5, #0x20]
@@ -591,7 +591,7 @@ _081116EC:
 	b _08111774
 	.align 2, 0
 _0811170C: .4byte 0x0000FFC0
-_08111710: .4byte 0x020380BE
+_08111710: .4byte gBattleAnimArgs
 _08111714: .4byte sFlyingSandSubspriteTable
 _08111718:
 	ldrh r1, [r5, #0x30]
@@ -677,7 +677,7 @@ AnimRaiseSprite: @ 0x08111780
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081117B8: .4byte 0x020380BE
+_081117B8: .4byte gBattleAnimArgs
 _081117BC: .4byte InitAndRunAnimFastLinearTranslation
 _081117C0: .4byte DestroyAnimSprite
 	thumb_func_end AnimRaiseSprite
@@ -746,8 +746,8 @@ _08111834:
 	b _08111856
 	.align 2, 0
 _08111844: .4byte 0x03005B60
-_08111848: .4byte 0x020380D6
-_0811184C: .4byte 0x020380D7
+_08111848: .4byte gBattleAnimAttacker
+_0811184C: .4byte gBattleAnimTarget
 _08111850:
 	lsls r1, r5, #3
 	movs r0, #0x30
@@ -1204,7 +1204,7 @@ _08111BCE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08111BD4: .4byte 0x020380A0
+_08111BD4: .4byte gAnimDisableStructPtr
 	thumb_func_end GetRolloutCounter
 
 	thumb_func_start AnimRockTomb
@@ -1237,7 +1237,7 @@ AnimRockTomb: @ 0x08111BD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08111C10: .4byte 0x020380BE
+_08111C10: .4byte gBattleAnimArgs
 _08111C14: .4byte AnimRockTomb_Step
 	thumb_func_end AnimRockTomb
 
@@ -1307,7 +1307,7 @@ _08111C84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08111C90: .4byte 0x020380D6
+_08111C90: .4byte gBattleAnimAttacker
 	thumb_func_end AnimRockBlastRock
 
 	thumb_func_start AnimRockScatter
@@ -1347,8 +1347,8 @@ AnimRockScatter: @ 0x08111C94
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08111CE0: .4byte 0x020380D7
-_08111CE4: .4byte 0x020380BE
+_08111CE0: .4byte gBattleAnimTarget
+_08111CE4: .4byte gBattleAnimArgs
 _08111CE8: .4byte AnimRockScatter_Step
 	thumb_func_end AnimRockScatter
 
@@ -1427,8 +1427,8 @@ _08111D6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08111D74: .4byte 0x020380A4
-_08111D78: .4byte 0x020380BE
+_08111D74: .4byte gAnimMoveDmg
+_08111D78: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_GetSeismicTossDamageLevel
 
 	thumb_func_start AnimTask_MoveSeismicTossBg
@@ -1537,6 +1537,6 @@ _08111E44:
 	.align 2, 0
 _08111E4C: .4byte 0x03005B60
 _08111E50: .4byte gBattle_BG3_Y
-_08111E54: .4byte 0x020380BE
+_08111E54: .4byte gBattleAnimArgs
 _08111E58: .4byte 0x00000FFF
 	thumb_func_end AnimTask_ShakeSeismicTossBg

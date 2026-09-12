@@ -86,7 +86,7 @@ AnimTask_AnimateGustTornadoPalette: @ 0x0810E728
 	bx r0
 	.align 2, 0
 _0810E758: .4byte 0x03005B60
-_0810E75C: .4byte 0x020380BE
+_0810E75C: .4byte gBattleAnimArgs
 _0810E760: .4byte 0x00002719
 _0810E764: .4byte AnimTask_AnimateGustTornadoPalette_Step
 	thumb_func_end AnimTask_AnimateGustTornadoPalette
@@ -217,9 +217,9 @@ _0810E818:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E864: .4byte 0x020380D6
-_0810E868: .4byte 0x020380BE
-_0810E86C: .4byte 0x020380D7
+_0810E864: .4byte gBattleAnimAttacker
+_0810E868: .4byte gBattleAnimArgs
+_0810E86C: .4byte gBattleAnimTarget
 _0810E870: .4byte RunStoredCallbackWhenAffineAnimEnds
 _0810E874: .4byte AnimGustToTarget_Step
 	thumb_func_end AnimGustToTarget
@@ -317,9 +317,9 @@ _0810E8D8:
 	strh r0, [r5, #0x36]
 	b _0810E94E
 	.align 2, 0
-_0810E930: .4byte 0x020380D6
-_0810E934: .4byte 0x020380BE
-_0810E938: .4byte 0x020380D7
+_0810E930: .4byte gBattleAnimAttacker
+_0810E934: .4byte gBattleAnimArgs
+_0810E938: .4byte gBattleAnimTarget
 _0810E93C:
 	ldr r0, _0810E97C
 	ldrb r0, [r0]
@@ -351,8 +351,8 @@ _0810E94E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E97C: .4byte 0x020380D7
-_0810E980: .4byte 0x020380BE
+_0810E97C: .4byte gBattleAnimTarget
+_0810E980: .4byte gBattleAnimArgs
 _0810E984: .4byte InitAndRunAnimFastLinearTranslation
 _0810E988: .4byte DestroyAnimSprite
 	thumb_func_end AnimAirWaveCrescent
@@ -388,7 +388,7 @@ AnimFlyBallUp: @ 0x0810E98C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E9C8: .4byte 0x020380BE
+_0810E9C8: .4byte gBattleAnimArgs
 _0810E9CC: .4byte AnimFlyBallUp_Step
 _0810E9D0: .4byte 0x020205AC
 	thumb_func_end AnimFlyBallUp
@@ -453,7 +453,7 @@ AnimFlyBallAttack: @ 0x0810EA18
 	bl StartSpriteAffineAnim
 	b _0810EA4E
 	.align 2, 0
-_0810EA40: .4byte 0x020380D6
+_0810EA40: .4byte gBattleAnimAttacker
 _0810EA44: .4byte 0x0000FFE0
 _0810EA48:
 	ldr r0, _0810EA8C
@@ -489,8 +489,8 @@ _0810EA4E:
 	bx r0
 	.align 2, 0
 _0810EA8C: .4byte 0x0000FFE0
-_0810EA90: .4byte 0x020380BE
-_0810EA94: .4byte 0x020380D7
+_0810EA90: .4byte gBattleAnimArgs
+_0810EA94: .4byte gBattleAnimTarget
 _0810EA98: .4byte AnimFlyBallAttack_Step
 	thumb_func_end AnimFlyBallAttack
 
@@ -597,7 +597,7 @@ _0810EB58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810EB60: .4byte 0x0203809E
+_0810EB60: .4byte gAnimVisualTaskCount
 	thumb_func_end DestroyAnimSpriteAfterTimer
 
 	thumb_func_start AnimFallingFeather
@@ -618,8 +618,8 @@ AnimFallingFeather: @ 0x0810EB64
 	ldr r0, _0810EB88
 	b _0810EB8E
 	.align 2, 0
-_0810EB84: .4byte 0x020380BE
-_0810EB88: .4byte 0x020380D6
+_0810EB84: .4byte gBattleAnimArgs
+_0810EB88: .4byte gBattleAnimAttacker
 _0810EB8C:
 	ldr r0, _0810EC38
 _0810EB8E:
@@ -704,8 +704,8 @@ _0810EBA4:
 	strb r1, [r7, #5]
 	b _0810EC58
 	.align 2, 0
-_0810EC38: .4byte 0x020380D7
-_0810EC3C: .4byte 0x020380BE
+_0810EC38: .4byte gBattleAnimTarget
+_0810EC3C: .4byte gBattleAnimArgs
 _0810EC40:
 	adds r0, r6, #0
 	bl GetBattlerSpriteBGPriority
@@ -1607,8 +1607,8 @@ AnimUnusedBubbleThrow: @ 0x0810F29C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F2E4: .4byte 0x020380D7
-_0810F2E8: .4byte 0x020380D6
+_0810F2E4: .4byte gBattleAnimTarget
+_0810F2E8: .4byte gBattleAnimAttacker
 _0810F2EC: .4byte TranslateAnimSpriteToTargetMonLocation
 	thumb_func_end AnimUnusedBubbleThrow
 
@@ -1626,7 +1626,7 @@ AnimWhirlwindLine: @ 0x0810F2F0
 	bl InitSpritePosToAnimAttacker
 	b _0810F314
 	.align 2, 0
-_0810F308: .4byte 0x020380BE
+_0810F308: .4byte gBattleAnimArgs
 _0810F30C:
 	adds r0, r5, #0
 	movs r1, #0
@@ -1685,9 +1685,9 @@ _0810F348:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F37C: .4byte 0x020380BE
-_0810F380: .4byte 0x020380D6
-_0810F384: .4byte 0x020380D7
+_0810F37C: .4byte gBattleAnimArgs
+_0810F380: .4byte gBattleAnimAttacker
+_0810F384: .4byte gBattleAnimTarget
 _0810F388: .4byte 0x00000CCC
 _0810F38C: .4byte AnimWhirlwindLine_Step
 	thumb_func_end AnimWhirlwindLine
@@ -1808,10 +1808,10 @@ _0810F466:
 	bx r0
 	.align 2, 0
 _0810F470: .4byte 0x03005B60
-_0810F474: .4byte 0x0203809E
-_0810F478: .4byte 0x020380BE
+_0810F474: .4byte gAnimVisualTaskCount
+_0810F478: .4byte gBattleAnimArgs
 _0810F47C: .4byte gBattleAnimSpriteTemplate_PiercingHit
-_0810F480: .4byte 0x020380D7
+_0810F480: .4byte gBattleAnimTarget
 	thumb_func_end AnimTask_DrillPeckHitSplats
 
 	thumb_func_start AnimBounceBallShrink
@@ -1896,7 +1896,7 @@ _0810F500:
 	strh r0, [r4, #0x26]
 	b _0810F528
 	.align 2, 0
-_0810F518: .4byte 0x020380D7
+_0810F518: .4byte gBattleAnimTarget
 _0810F51C:
 	ldrh r0, [r4, #0x26]
 	adds r0, #0xa
@@ -1978,7 +1978,7 @@ AnimDiveBall: @ 0x0810F578
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F5B4: .4byte 0x020380BE
+_0810F5B4: .4byte gBattleAnimArgs
 _0810F5B8: .4byte AnimDiveBall_Step1
 _0810F5BC: .4byte 0x020205AC
 	thumb_func_end AnimDiveBall
@@ -2098,8 +2098,8 @@ _0810F678:
 	ldr r4, _0810F68C
 	b _0810F692
 	.align 2, 0
-_0810F688: .4byte 0x020380BE
-_0810F68C: .4byte 0x020380D6
+_0810F688: .4byte gBattleAnimArgs
+_0810F68C: .4byte gBattleAnimAttacker
 _0810F690:
 	ldr r4, _0810F6CC
 _0810F692:
@@ -2130,7 +2130,7 @@ _0810F692:
 	strh r0, [r5, #0x2e]
 	b _0810F73C
 	.align 2, 0
-_0810F6CC: .4byte 0x020380D7
+_0810F6CC: .4byte gBattleAnimTarget
 _0810F6D0:
 	movs r1, #0x32
 	ldrsh r0, [r5, r1]
@@ -2258,8 +2258,8 @@ _0810F7B0:
 	ldr r4, _0810F7C0
 	b _0810F7C6
 	.align 2, 0
-_0810F7BC: .4byte 0x020380BE
-_0810F7C0: .4byte 0x020380D6
+_0810F7BC: .4byte gBattleAnimArgs
+_0810F7C0: .4byte gBattleAnimAttacker
 _0810F7C4:
 	ldr r4, _0810F7F0
 _0810F7C6:
@@ -2282,7 +2282,7 @@ _0810F7C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F7F0: .4byte 0x020380D7
+_0810F7F0: .4byte gBattleAnimTarget
 _0810F7F4: .4byte AnimSprayWaterDroplet_Step
 	thumb_func_end AnimSprayWaterDroplet
 
@@ -2498,7 +2498,7 @@ AnimSkyAttackBird: @ 0x0810F8D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F988: .4byte 0x020380D6
+_0810F988: .4byte gBattleAnimAttacker
 _0810F98C: .4byte AnimSkyAttackBird_Step
 	thumb_func_end AnimSkyAttackBird
 
@@ -2566,7 +2566,7 @@ unref_sub_810F184: @ 0x0810F9D4
 	orrs r0, r2
 	b _0810FA2A
 	.align 2, 0
-_0810FA04: .4byte 0x020380BE
+_0810FA04: .4byte gBattleAnimArgs
 _0810FA08: .4byte 0x020205AC
 _0810FA0C:
 	movs r0, #0

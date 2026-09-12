@@ -27,7 +27,7 @@ AnimUnusedHumanoidFoot: @ 0x0810D67C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D6AC: .4byte 0x020380BE
+_0810D6AC: .4byte gBattleAnimArgs
 _0810D6B0: .4byte WaitAnimForDuration
 _0810D6B4: .4byte DestroyAnimSprite
 	thumb_func_end AnimUnusedHumanoidFoot
@@ -66,8 +66,8 @@ _0810D6E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D6FC: .4byte 0x020380BE
-_0810D700: .4byte 0x020380D6
+_0810D6FC: .4byte gBattleAnimArgs
+_0810D700: .4byte gBattleAnimAttacker
 	thumb_func_end AnimSlideHandOrFootToTarget
 
 	thumb_func_start AnimJumpKick
@@ -92,7 +92,7 @@ _0810D720:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D72C: .4byte 0x020380BE
+_0810D72C: .4byte gBattleAnimArgs
 	thumb_func_end AnimJumpKick
 
 	thumb_func_start AnimBasicFistOrFoot
@@ -111,7 +111,7 @@ AnimBasicFistOrFoot: @ 0x0810D730
 	bl InitSpritePosToAnimAttacker
 	b _0810D75C
 	.align 2, 0
-_0810D750: .4byte 0x020380BE
+_0810D750: .4byte gBattleAnimArgs
 _0810D754:
 	adds r0, r5, #0
 	movs r1, #1
@@ -129,7 +129,7 @@ _0810D75C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D774: .4byte 0x020380BE
+_0810D774: .4byte gBattleAnimArgs
 _0810D778: .4byte WaitAnimForDuration
 _0810D77C: .4byte DestroyAnimSprite
 	thumb_func_end AnimBasicFistOrFoot
@@ -150,8 +150,8 @@ AnimFistOrFootRandomPos: @ 0x0810D780
 	ldr r0, _0810D7A0
 	b _0810D7A6
 	.align 2, 0
-_0810D79C: .4byte 0x020380BE
-_0810D7A0: .4byte 0x020380D6
+_0810D79C: .4byte gBattleAnimArgs
+_0810D7A0: .4byte gBattleAnimAttacker
 _0810D7A4:
 	ldr r0, _0810D8EC
 _0810D7A6:
@@ -310,7 +310,7 @@ _0810D8DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810D8EC: .4byte 0x020380D7
+_0810D8EC: .4byte gBattleAnimTarget
 _0810D8F0: .4byte gBattlerPositions
 _0810D8F4: .4byte 0xFFF00000
 _0810D8F8: .4byte gBasicHitSplatSpriteTemplateSpriteTemplate
@@ -383,7 +383,7 @@ AnimCrossChopHand: @ 0x0810D95C
 	strh r0, [r4, #0x32]
 	b _0810D992
 	.align 2, 0
-_0810D97C: .4byte 0x020380BE
+_0810D97C: .4byte gBattleAnimArgs
 _0810D980:
 	ldrh r0, [r4, #0x20]
 	adds r0, #0x14
@@ -516,9 +516,9 @@ _0810DA4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810DA80: .4byte 0x020380D6
-_0810DA84: .4byte 0x020380D7
-_0810DA88: .4byte 0x020380BE
+_0810DA80: .4byte gBattleAnimAttacker
+_0810DA84: .4byte gBattleAnimTarget
+_0810DA88: .4byte gBattleAnimArgs
 _0810DA8C: .4byte AnimSlidingKick_Step
 	thumb_func_end AnimSlidingKick
 
@@ -574,7 +574,7 @@ AnimSpinningKickOrPunch: @ 0x0810DAC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810DAF4: .4byte 0x020380BE
+_0810DAF4: .4byte gBattleAnimArgs
 _0810DAF8: .4byte WaitAnimForDuration
 _0810DAFC: .4byte AnimSpinningKickOrPunchFinish
 	thumb_func_end AnimSpinningKickOrPunch
@@ -621,7 +621,7 @@ AnimStompFoot: @ 0x0810DB34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810DB50: .4byte 0x020380BE
+_0810DB50: .4byte gBattleAnimArgs
 _0810DB54: .4byte AnimStompFootStep
 	thumb_func_end AnimStompFoot
 
@@ -663,7 +663,7 @@ _0810DB9C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810DBA4: .4byte 0x020380D7
+_0810DBA4: .4byte gBattleAnimTarget
 _0810DBA8: .4byte InitAndRunAnimFastLinearTranslation
 _0810DBAC: .4byte AnimStompFootEnd
 	thumb_func_end AnimStompFootStep
@@ -705,7 +705,7 @@ AnimDizzyPunchDuck: @ 0x0810DBCC
 	strh r0, [r4, #0x2e]
 	b _0810DC54
 	.align 2, 0
-_0810DBF4: .4byte 0x020380BE
+_0810DBF4: .4byte gBattleAnimArgs
 _0810DBF8:
 	ldrh r0, [r4, #0x30]
 	ldrh r2, [r4, #0x36]
@@ -771,8 +771,8 @@ AnimBrickBreakWall: @ 0x0810DC5C
 	ldr r4, _0810DC74
 	b _0810DC7A
 	.align 2, 0
-_0810DC70: .4byte 0x020380BE
-_0810DC74: .4byte 0x020380D6
+_0810DC70: .4byte gBattleAnimArgs
+_0810DC74: .4byte gBattleAnimAttacker
 _0810DC78:
 	ldr r4, _0810DCC0
 _0810DC7A:
@@ -810,8 +810,8 @@ _0810DC7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810DCC0: .4byte 0x020380D7
-_0810DCC4: .4byte 0x020380BE
+_0810DCC0: .4byte gBattleAnimTarget
+_0810DCC4: .4byte gBattleAnimArgs
 _0810DCC8: .4byte AnimBrickBreakWall_Step
 	thumb_func_end AnimBrickBreakWall
 
@@ -903,8 +903,8 @@ AnimBrickBreakWallShard: @ 0x0810DD44
 	adds r0, r0, r2
 	b _0810DD82
 	.align 2, 0
-_0810DD68: .4byte 0x020380BE
-_0810DD6C: .4byte 0x020380D6
+_0810DD68: .4byte gBattleAnimArgs
+_0810DD6C: .4byte gBattleAnimAttacker
 _0810DD70:
 	ldr r4, _0810DDCC
 	ldrb r0, [r4]
@@ -952,8 +952,8 @@ _0810DD82:
 	beq _0810DDE6
 	b _0810DE16
 	.align 2, 0
-_0810DDCC: .4byte 0x020380D7
-_0810DDD0: .4byte 0x020380BE
+_0810DDCC: .4byte gBattleAnimTarget
+_0810DDD0: .4byte gBattleAnimArgs
 _0810DDD4: .4byte 0x000003FF
 _0810DDD8: .4byte 0xFFFFFC00
 _0810DDDC:
@@ -1065,10 +1065,10 @@ AnimSuperpowerOrb: @ 0x0810DE58
 	ldr r0, _0810DEB0
 	b _0810DED0
 	.align 2, 0
-_0810DEA4: .4byte 0x020380BE
+_0810DEA4: .4byte gBattleAnimArgs
 _0810DEA8: .4byte gBattlerAttacker
-_0810DEAC: .4byte 0x020380D6
-_0810DEB0: .4byte 0x020380D7
+_0810DEAC: .4byte gBattleAnimAttacker
+_0810DEB0: .4byte gBattleAnimTarget
 _0810DEB4:
 	ldr r0, _0810DEEC
 	ldrb r0, [r0]
@@ -1098,8 +1098,8 @@ _0810DED0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810DEEC: .4byte 0x020380D7
-_0810DEF0: .4byte 0x020380D6
+_0810DEEC: .4byte gBattleAnimTarget
+_0810DEF0: .4byte gBattleAnimAttacker
 _0810DEF4: .4byte AnimSuperpowerOrb_Step
 	thumb_func_end AnimSuperpowerOrb
 
@@ -1194,7 +1194,7 @@ AnimSuperpowerRock: @ 0x0810DF64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810DFB0: .4byte 0x020380BE
+_0810DFB0: .4byte gBattleAnimArgs
 _0810DFB4: .4byte 0x000003FF
 _0810DFB8: .4byte 0xFFFFFC00
 _0810DFBC: .4byte AnimSuperpowerRock_Step1
@@ -1288,8 +1288,8 @@ _0810E068:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E074: .4byte 0x020380D6
-_0810E078: .4byte 0x020380D7
+_0810E074: .4byte gBattleAnimAttacker
+_0810E078: .4byte gBattleAnimTarget
 _0810E07C: .4byte AnimSuperpowerRock_Step2
 	thumb_func_end AnimSuperpowerRock_Step1
 
@@ -1359,10 +1359,10 @@ AnimSuperpowerFireball: @ 0x0810E0C4
 	ldr r0, _0810E104
 	b _0810E10E
 	.align 2, 0
-_0810E0F8: .4byte 0x020380BE
+_0810E0F8: .4byte gBattleAnimArgs
 _0810E0FC: .4byte gBattlerAttacker
-_0810E100: .4byte 0x020380D7
-_0810E104: .4byte 0x020380D6
+_0810E100: .4byte gBattleAnimTarget
+_0810E104: .4byte gBattleAnimAttacker
 _0810E108:
 	ldr r0, _0810E140
 	ldrb r4, [r0]
@@ -1392,8 +1392,8 @@ _0810E10E:
 	subs r0, #0x47
 	b _0810E162
 	.align 2, 0
-_0810E140: .4byte 0x020380D6
-_0810E144: .4byte 0x020380D7
+_0810E140: .4byte gBattleAnimAttacker
+_0810E144: .4byte gBattleAnimTarget
 _0810E148:
 	adds r0, r4, #0
 	bl GetBattlerSide
@@ -1530,9 +1530,9 @@ _0810E232:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E250: .4byte 0x020380D7
-_0810E254: .4byte 0x020380BE
-_0810E258: .4byte 0x020380D2
+_0810E250: .4byte gBattleAnimTarget
+_0810E254: .4byte gBattleAnimArgs
+_0810E258: .4byte gAnimMoveTurn
 _0810E25C: .4byte AnimArmThrustHit_Step
 	thumb_func_end AnimArmThrustHit
 
@@ -1550,7 +1550,7 @@ AnimRevengeScratch: @ 0x0810E260
 	bl InitSpritePosToAnimAttacker
 	b _0810E284
 	.align 2, 0
-_0810E278: .4byte 0x020380BE
+_0810E278: .4byte gBattleAnimArgs
 _0810E27C:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1584,7 +1584,7 @@ _0810E2AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E2C0: .4byte 0x020380D6
+_0810E2C0: .4byte gBattleAnimAttacker
 _0810E2C4: .4byte RunStoredCallbackWhenAnimEnds
 _0810E2C8: .4byte DestroyAnimSprite
 	thumb_func_end AnimRevengeScratch
@@ -1650,7 +1650,7 @@ AnimTask_MoveSkyUppercutBg: @ 0x0810E30C
 	b _0810E356
 	.align 2, 0
 _0810E33C: .4byte 0x03005B60
-_0810E340: .4byte 0x020380BE
+_0810E340: .4byte gBattleAnimArgs
 _0810E344:
 	ldrh r0, [r4, #0x18]
 	subs r0, #1
@@ -1696,7 +1696,7 @@ _0810E36A:
 	adds r7, r1, #0
 	b _0810E3B0
 	.align 2, 0
-_0810E398: .4byte 0x020380D7
+_0810E398: .4byte gBattleAnimTarget
 _0810E39C: .4byte gBattle_BG3_X
 _0810E3A0:
 	ldr r2, _0810E3F0
@@ -1741,6 +1741,6 @@ _0810E3E8:
 	.align 2, 0
 _0810E3F0: .4byte gBattle_BG3_X
 _0810E3F4: .4byte gBattle_BG3_Y
-_0810E3F8: .4byte 0x020380BE
+_0810E3F8: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_MoveSkyUppercutBg
 
