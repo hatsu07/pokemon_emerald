@@ -117,10 +117,10 @@ CB2_InitLearnMove: @ 0x081605D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160658: .4byte 0x0203B900
+_08160658: .4byte sMoveRelearnerStruct
 _0816065C: .4byte gSpecialVar_0x8004
 _08160660: .4byte VBlankCB_MoveRelearner
-_08160664: .4byte 0x0203B904
+_08160664: .4byte sMoveRelearnerMenuState
 _08160668: .4byte sMoveRelearnerSpriteSheet
 _0816066C: .4byte sMoveRelearnerPalette
 _08160670: .4byte 0x03006050
@@ -182,11 +182,11 @@ CB2_InitLearnMoveReturnFromSelectMove: @ 0x08160678
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160700: .4byte 0x0203B900
+_08160700: .4byte sMoveRelearnerStruct
 _08160704: .4byte gSpecialVar_0x8004
 _08160708: .4byte gSpecialVar_0x8005
 _0816070C: .4byte VBlankCB_MoveRelearner
-_08160710: .4byte 0x0203B904
+_08160710: .4byte sMoveRelearnerMenuState
 _08160714: .4byte sMoveRelearnerSpriteSheet
 _08160718: .4byte sMoveRelearnerPalette
 _0816071C: .4byte 0x03006050
@@ -269,7 +269,7 @@ _081607B2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081607BC: .4byte 0x0203B900
+_081607BC: .4byte sMoveRelearnerStruct
 _081607C0: .4byte .LDoMoveRelearnerMain_JumpTable
 .LDoMoveRelearnerMain_JumpTable: @ jump table
 	.4byte .LDoMoveRelearnerMain_Case0 @ case 0
@@ -358,7 +358,7 @@ _0816089E:
 	bl AddScrollArrows
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
-_081608B0: .4byte 0x0203B900
+_081608B0: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case6:
 	movs r0, #1
 	bl MoveRelearner_HandleInput
@@ -377,7 +377,7 @@ _081608C8:
 	adds r0, #1
 	b _08160DB4
 	.align 2, 0
-_081608D8: .4byte 0x0203B900
+_081608D8: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case9:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -412,7 +412,7 @@ _081608D8: .4byte 0x0203B900
 	movs r0, #0x1f
 	b _08160DB4
 	.align 2, 0
-_08160924: .4byte 0x0203B900
+_08160924: .4byte sMoveRelearnerStruct
 _08160928: .4byte gPlayerParty
 _0816092C: .4byte 0xFFFF0000
 _08160930: .4byte gText_PkmnLearnedMove3_Copy_Moves
@@ -439,8 +439,8 @@ _0816094C:
 	movs r0, #3
 	b _08160DB4
 	.align 2, 0
-_0816095C: .4byte 0x0203B904
-_08160960: .4byte 0x0203B900
+_0816095C: .4byte sMoveRelearnerMenuState
+_08160960: .4byte sMoveRelearnerStruct
 _08160964:
 	cmp r0, #1
 	beq _0816096A
@@ -451,7 +451,7 @@ _0816096A:
 	movs r0, #5
 	b _08160DB4
 	.align 2, 0
-_08160974: .4byte 0x0203B900
+_08160974: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case12:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
@@ -466,7 +466,7 @@ _08160984:
 	adds r0, #1
 	b _08160DB4
 	.align 2, 0
-_08160994: .4byte 0x0203B900
+_08160994: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case13:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -496,8 +496,8 @@ _081609BE:
 	movs r0, #3
 	b _08160DB4
 	.align 2, 0
-_081609D0: .4byte 0x0203B904
-_081609D4: .4byte 0x0203B900
+_081609D0: .4byte sMoveRelearnerMenuState
+_081609D4: .4byte sMoveRelearnerStruct
 _081609D8:
 	cmp r0, #1
 	beq _081609DE
@@ -508,7 +508,7 @@ _081609DE:
 	movs r0, #5
 	b _08160DB4
 	.align 2, 0
-_081609E8: .4byte 0x0203B900
+_081609E8: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case16:
 	ldr r0, _081609FC
 	bl FormatAndPrintText
@@ -519,7 +519,7 @@ _081609E8: .4byte 0x0203B900
 	b _08160DB4
 	.align 2, 0
 _081609FC: .4byte gMoveRelearnerData_085AD9D4
-_08160A00: .4byte 0x0203B900
+_08160A00: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case17:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
@@ -533,7 +533,7 @@ _08160A10:
 	movs r0, #0x12
 	b _08160DB4
 	.align 2, 0
-_08160A1C: .4byte 0x0203B900
+_08160A1C: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case18:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -548,7 +548,7 @@ _08160A1C: .4byte 0x0203B900
 	b _08160DB4
 	.align 2, 0
 _08160A3C: .4byte gText_MoveRelearnerWhichMoveToForget
-_08160A40: .4byte 0x0203B900
+_08160A40: .4byte sMoveRelearnerStruct
 _08160A44:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -563,7 +563,7 @@ _08160A52:
 	movs r0, #0x18
 	b _08160DB4
 	.align 2, 0
-_08160A5C: .4byte 0x0203B900
+_08160A5C: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case24:
 	ldr r4, _08160A84
 	bl GetCurrentSelectedMove
@@ -584,7 +584,7 @@ _08160A5C: .4byte 0x0203B900
 _08160A84: .4byte 0x02021C54
 _08160A88: .4byte gMoveNames
 _08160A8C: .4byte gText_StopLearningMove2_Copy_Moves
-_08160A90: .4byte 0x0203B900
+_08160A90: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case25:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
@@ -599,7 +599,7 @@ _08160AA0:
 	adds r0, #1
 	b _08160DB4
 	.align 2, 0
-_08160AB0: .4byte 0x0203B900
+_08160AB0: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case26:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -611,7 +611,7 @@ _08160AB0: .4byte 0x0203B900
 	movs r0, #0x1b
 	b _08160DB4
 	.align 2, 0
-_08160AC8: .4byte 0x0203B900
+_08160AC8: .4byte sMoveRelearnerStruct
 _08160ACC:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -632,8 +632,8 @@ _08160ADA:
 	adds r7, r2, #0
 	b _08160B04
 	.align 2, 0
-_08160AF0: .4byte 0x0203B904
-_08160AF4: .4byte 0x0203B900
+_08160AF0: .4byte sMoveRelearnerMenuState
+_08160AF4: .4byte sMoveRelearnerStruct
 _08160AF8:
 	ldr r7, _08160B0C
 	cmp r0, #1
@@ -646,7 +646,7 @@ _08160B04:
 	movs r0, #0x10
 	b _08160DB4
 	.align 2, 0
-_08160B0C: .4byte 0x0203B900
+_08160B0C: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case27:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
@@ -666,8 +666,8 @@ _08160B1C:
 	movs r0, #3
 	b _08160DB4
 	.align 2, 0
-_08160B34: .4byte 0x0203B904
-_08160B38: .4byte 0x0203B900
+_08160B34: .4byte sMoveRelearnerMenuState
+_08160B38: .4byte sMoveRelearnerStruct
 _08160B3C:
 	cmp r0, #1
 	beq _08160B42
@@ -678,7 +678,7 @@ _08160B42:
 	movs r0, #5
 	b _08160DB4
 	.align 2, 0
-_08160B4C: .4byte 0x0203B900
+_08160B4C: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case19:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10
@@ -699,7 +699,7 @@ _08160B5E:
 	bl BeginNormalPaletteFade
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
-_08160B78: .4byte 0x0203B900
+_08160B78: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case20:
 	ldr r0, _08160BB8
 	ldrb r1, [r0, #7]
@@ -731,7 +731,7 @@ _08160B8A:
 	.align 2, 0
 _08160BB8: .4byte gPaletteFade
 _08160BBC: .4byte gPlayerParty
-_08160BC0: .4byte 0x0203B900
+_08160BC0: .4byte sMoveRelearnerStruct
 _08160BC4: .4byte gPlayerPartyCount
 _08160BC8: .4byte CB2_InitLearnMoveReturnFromSelectMove
 .LDoMoveRelearnerMain_Case21:
@@ -766,7 +766,7 @@ _08160BE2:
 	adds r0, #1
 	b _08160DB4
 	.align 2, 0
-_08160C08: .4byte 0x0203B900
+_08160C08: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case15:
 	ldr r0, _08160C28
 	ldrb r1, [r0, #7]
@@ -804,8 +804,8 @@ _08160C2C: .4byte CB2_ReturnToField
 	bl HideHeartSpritesAndShowTeachMoveText
 	b _08160C6E
 	.align 2, 0
-_08160C5C: .4byte 0x0203B900
-_08160C60: .4byte 0x0203B904
+_08160C5C: .4byte sMoveRelearnerStruct
+_08160C60: .4byte sMoveRelearnerMenuState
 _08160C64:
 	cmp r0, #1
 	bne _08160C6E
@@ -916,7 +916,7 @@ _08160D34: .4byte gSpecialVar_0x8004
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
 _08160D58: .4byte gMoveRelearnerData_085ADA67
-_08160D5C: .4byte 0x0203B900
+_08160D5C: .4byte sMoveRelearnerStruct
 _08160D60: .4byte 0x0000016F
 .LDoMoveRelearnerMain_Case31:
 	bl MoveRelearnerRunTextPrinters
@@ -931,7 +931,7 @@ _08160D60: .4byte 0x0000016F
 	b _08160DB4
 	.align 2, 0
 _08160D7C: .4byte 0x0000016F
-_08160D80: .4byte 0x0203B900
+_08160D80: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case32:
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18
@@ -942,7 +942,7 @@ _08160D80: .4byte 0x0203B900
 	movs r0, #0x21
 	b _08160DB4
 	.align 2, 0
-_08160D98: .4byte 0x0203B900
+_08160D98: .4byte sMoveRelearnerStruct
 .LDoMoveRelearnerMain_Case33:
 	ldr r0, _08160DC0
 	ldrh r1, [r0, #0x2e]
@@ -965,7 +965,7 @@ _08160DB4:
 	bx r0
 	.align 2, 0
 _08160DC0: .4byte 0x03002360
-_08160DC4: .4byte 0x0203B900
+_08160DC4: .4byte sMoveRelearnerStruct
 	thumb_func_end DoMoveRelearnerMain
 
 	thumb_func_start FreeMoveRelearnerResources
@@ -992,8 +992,8 @@ FreeMoveRelearnerResources: @ 0x08160DC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160E00: .4byte 0x0203B900
-_08160E04: .4byte 0x0203B904
+_08160E00: .4byte sMoveRelearnerStruct
+_08160E04: .4byte sMoveRelearnerMenuState
 	thumb_func_end FreeMoveRelearnerResources
 
 	thumb_func_start HideHeartSpritesAndShowTeachMoveText
@@ -1044,7 +1044,7 @@ _08160E58:
 	bx r0
 	.align 2, 0
 _08160E60: .4byte 0x020205AC
-_08160E64: .4byte 0x0203B900
+_08160E64: .4byte sMoveRelearnerStruct
 _08160E68: .4byte 0x02021C7C
 _08160E6C: .4byte gText_MoveRelearnerChooseMovePrompt
 	thumb_func_end HideHeartSpritesAndShowTeachMoveText
@@ -1100,8 +1100,8 @@ _08160EBC:
 	strb r0, [r4, #4]
 	b _08160EF4
 	.align 2, 0
-_08160ED8: .4byte 0x0203B900
-_08160EDC: .4byte 0x0203B904
+_08160ED8: .4byte sMoveRelearnerStruct
+_08160EDC: .4byte sMoveRelearnerMenuState
 _08160EE0: .4byte 0x03002360
 _08160EE4:
 	movs r0, #0
@@ -1177,8 +1177,8 @@ GetCurrentSelectedMove: @ 0x08160F74
 	ldr r0, [r2]
 	bx lr
 	.align 2, 0
-_08160F8C: .4byte 0x0203B900
-_08160F90: .4byte 0x0203B904
+_08160F8C: .4byte sMoveRelearnerStruct
+_08160F90: .4byte sMoveRelearnerMenuState
 	thumb_func_end GetCurrentSelectedMove
 
 	thumb_func_start ShowTeachMoveText
@@ -1329,7 +1329,7 @@ _0816108E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081610B4: .4byte 0x0203B900
+_081610B4: .4byte sMoveRelearnerStruct
 _081610B8: .4byte 0x00000113
 _081610BC: .4byte sContestMoveHeartSprite
 _081610C0: .4byte 0x020205AC
@@ -1391,13 +1391,13 @@ _08161128:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08161130: .4byte 0x0203B900
+_08161130: .4byte sMoveRelearnerStruct
 _08161134: .4byte sDisplayModeArrowsTemplate
 _08161138: .4byte 0x00000113
 _0816113C: .4byte 0x0203CB58
 _08161140: .4byte sMoveListScrollArrowsTemplate
 _08161144: .4byte 0x00000111
-_08161148: .4byte 0x0203B904
+_08161148: .4byte sMoveRelearnerMenuState
 	thumb_func_end AddScrollArrows
 
 	thumb_func_start RemoveScrollArrows
@@ -1436,7 +1436,7 @@ _08161188:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08161190: .4byte 0x0203B900
+_08161190: .4byte sMoveRelearnerStruct
 _08161194: .4byte 0x00000113
 	thumb_func_end RemoveScrollArrows
 
@@ -1544,7 +1544,7 @@ _081611FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08161268: .4byte 0x0203B900
+_08161268: .4byte sMoveRelearnerStruct
 _0816126C: .4byte gPlayerParty
 _08161270: .4byte gMoveNames
 _08161274: .4byte 0x02021C40
@@ -1591,9 +1591,9 @@ _081612A0:
 	bls _081612A0
 	b _08161402
 	.align 2, 0
-_081612C4: .4byte 0x0203B904
+_081612C4: .4byte sMoveRelearnerMenuState
 _081612C8: .4byte 0x020205AC
-_081612CC: .4byte 0x0203B900
+_081612CC: .4byte sMoveRelearnerStruct
 _081612D0:
 	ldr r1, _08161314
 	ldr r0, _08161318
@@ -1632,7 +1632,7 @@ _081612F8:
 	.align 2, 0
 _08161314: .4byte gContestEffects
 _08161318: .4byte gContestMoves
-_0816131C: .4byte 0x0203B900
+_0816131C: .4byte sMoveRelearnerStruct
 _08161320: .4byte 0x020205AC
 _08161324:
 	ldr r0, [r7]
@@ -1705,7 +1705,7 @@ _08161388:
 	.align 2, 0
 _081613AC: .4byte gContestEffects
 _081613B0: .4byte gContestMoves
-_081613B4: .4byte 0x0203B900
+_081613B4: .4byte sMoveRelearnerStruct
 _081613B8: .4byte 0x020205AC
 _081613BC:
 	mov r3, r8

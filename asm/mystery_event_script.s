@@ -106,7 +106,7 @@ InitMysteryEventScriptContext: @ 0x081537AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081537BC: .4byte 0x0203B88C
+_081537BC: .4byte sMysteryEventScriptContext
 	thumb_func_end InitMysteryEventScriptContext
 
 	thumb_func_start RunMysteryEventScriptContextCommand
@@ -122,7 +122,7 @@ RunMysteryEventScriptContextCommand: @ 0x081537C0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081537D8: .4byte 0x0203B88C
+_081537D8: .4byte sMysteryEventScriptContext
 	thumb_func_end RunMysteryEventScriptContextCommand
 
 	thumb_func_start RunMysteryEventScript
@@ -142,7 +142,7 @@ _081537E8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081537FC: .4byte 0x0203B88C
+_081537FC: .4byte sMysteryEventScriptContext
 	thumb_func_end RunMysteryEventScript
 
 	thumb_func_start SetMysteryEventScriptStatus
@@ -151,7 +151,7 @@ SetMysteryEventScriptStatus: @ 0x08153800
 	str r0, [r1, #0x6c]
 	bx lr
 	.align 2, 0
-_08153808: .4byte 0x0203B88C
+_08153808: .4byte sMysteryEventScriptContext
 	thumb_func_end SetMysteryEventScriptStatus
 
 	thumb_func_start CalcRecordMixingGiftChecksum
