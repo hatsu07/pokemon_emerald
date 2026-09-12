@@ -3055,7 +3055,7 @@ TryAllocDisplay: @ 0x0801F2E0
 	movs r0, #1
 	b _0801F33E
 	.align 2, 0
-_0801F32C: .4byte 0x0202293C
+_0801F32C: .4byte sDisplayWork
 _0801F330: .4byte 0x00002168
 _0801F334: .4byte gUnionRoomChatData_082C56F4
 _0801F338: .4byte gUnionRoomChatData_082C5704
@@ -3098,7 +3098,7 @@ _0801F36A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801F37C: .4byte 0x0202293C
+_0801F37C: .4byte sDisplayWork
 _0801F380: .4byte 0x020397C8
 	thumb_func_end FreeDisplay
 
@@ -3140,7 +3140,7 @@ _0801F3B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801F3C0: .4byte 0x0202293C
+_0801F3C0: .4byte sDisplayWork
 _0801F3C4: .4byte DisplaySubtask_Done
 	thumb_func_end ResetDisplaySubtasks
 
@@ -3171,7 +3171,7 @@ _0801F3F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801F3F8: .4byte 0x0202293C
+_0801F3F8: .4byte sDisplayWork
 	thumb_func_end RunDisplaySubtasks
 
 	thumb_func_start StartDisplaySubtask
@@ -3208,7 +3208,7 @@ _0801F41E:
 	strb r1, [r0, #5]
 	b _0801F44E
 	.align 2, 0
-_0801F438: .4byte 0x0202293C
+_0801F438: .4byte sDisplayWork
 _0801F43C: .4byte DisplaySubtask_Done
 _0801F440: .4byte sDisplaySubtasks
 _0801F444:
@@ -3233,7 +3233,7 @@ GetDisplaySubtaskStatus: @ 0x0801F454
 	ldrb r0, [r1, #4]
 	bx lr
 	.align 2, 0
-_0801F464: .4byte 0x0202293C
+_0801F464: .4byte sDisplayWork
 	thumb_func_end GetDisplaySubtaskStatus
 
 	thumb_func_start Display_LoadGfx
@@ -3466,7 +3466,7 @@ _0801F600:
 	bl CopyWindowToVram
 	b _0801F62E
 	.align 2, 0
-_0801F620: .4byte 0x0202293C
+_0801F620: .4byte sDisplayWork
 _0801F624:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3635,7 +3635,7 @@ _0801F748:
 	bl CopyWindowToVram
 	b _0801F782
 	.align 2, 0
-_0801F768: .4byte 0x0202293C
+_0801F768: .4byte sDisplayWork
 _0801F76C:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3718,7 +3718,7 @@ _0801F7F0:
 	bl CopyWindowToVram
 	b _0801F82A
 	.align 2, 0
-_0801F80C: .4byte 0x0202293C
+_0801F80C: .4byte sDisplayWork
 _0801F810:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3818,7 +3818,7 @@ _0801F88C: .4byte .LDisplay_ScrollChat_JumpTable
 	bl CopyWindowToVram
 	b _0801F944
 	.align 2, 0
-_0801F8CC: .4byte 0x0202293C
+_0801F8CC: .4byte sDisplayWork
 .LDisplay_ScrollChat_Case1:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3838,7 +3838,7 @@ _0801F8CC: .4byte 0x0202293C
 	movs r0, #0
 	b _0801F94C
 	.align 2, 0
-_0801F8F4: .4byte 0x0202293C
+_0801F8F4: .4byte sDisplayWork
 _0801F8F8:
 	strh r2, [r1, #0x1c]
 	ldrb r0, [r6]
@@ -3875,7 +3875,7 @@ _0801F8F8:
 	subs r0, #1
 	b _0801F948
 	.align 2, 0
-_0801F940: .4byte 0x0202293C
+_0801F940: .4byte sDisplayWork
 _0801F944:
 	ldrb r0, [r6]
 	adds r0, #1
@@ -3942,7 +3942,7 @@ _0801F990:
 	strb r0, [r4]
 	b _0801F9BA
 	.align 2, 0
-_0801F9AC: .4byte 0x0202293C
+_0801F9AC: .4byte sDisplayWork
 _0801F9B0:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -3981,7 +3981,7 @@ _0801F9D4:
 	strb r0, [r4]
 	b _0801F9FE
 	.align 2, 0
-_0801F9F0: .4byte 0x0202293C
+_0801F9F0: .4byte sDisplayWork
 _0801F9F4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -4025,7 +4025,7 @@ _0801FA18:
 	strb r0, [r4]
 	b _0801FA52
 	.align 2, 0
-_0801FA44: .4byte 0x0202293C
+_0801FA44: .4byte sDisplayWork
 _0801FA48:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -4068,7 +4068,7 @@ _0801FA6C:
 	strb r0, [r4]
 	b _0801FAA2
 	.align 2, 0
-_0801FA94: .4byte 0x0202293C
+_0801FA94: .4byte sDisplayWork
 _0801FA98:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -4111,7 +4111,7 @@ _0801FABC:
 	strb r0, [r4]
 	b _0801FAF2
 	.align 2, 0
-_0801FAE4: .4byte 0x0202293C
+_0801FAE4: .4byte sDisplayWork
 _0801FAE8:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -4150,7 +4150,7 @@ _0801FB0C:
 	strb r0, [r4]
 	b _0801FB36
 	.align 2, 0
-_0801FB28: .4byte 0x0202293C
+_0801FB28: .4byte sDisplayWork
 _0801FB2C:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -4195,7 +4195,7 @@ _0801FB50:
 	b _0801FB8E
 	.align 2, 0
 _0801FB7C: .4byte 0x03005AF0
-_0801FB80: .4byte 0x0202293C
+_0801FB80: .4byte sDisplayWork
 _0801FB84:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -4238,7 +4238,7 @@ _0801FBA8:
 	strb r0, [r4]
 	b _0801FBDE
 	.align 2, 0
-_0801FBD0: .4byte 0x0202293C
+_0801FBD0: .4byte sDisplayWork
 _0801FBD4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -4369,7 +4369,7 @@ _0801FCC8: .4byte 0xFFFF00FF
 _0801FCCC: .4byte 0xFF00FFFF
 _0801FCD0: .4byte 0x00FFFFFF
 _0801FCD4: .4byte 0x0000FFFF
-_0801FCD8: .4byte 0x0202293C
+_0801FCD8: .4byte sDisplayWork
 _0801FCDC: .4byte sScriptMenuText_Yes
 _0801FCE0: .4byte sScriptMenuText_No
 	thumb_func_end AddYesNoMenuAt
@@ -4394,7 +4394,7 @@ _0801FD02:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801FD08: .4byte 0x0202293C
+_0801FD08: .4byte sDisplayWork
 	thumb_func_end HideYesNoMenuWindow
 
 	thumb_func_start DestroyYesNoMenuWindow
@@ -4416,7 +4416,7 @@ _0801FD26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801FD2C: .4byte 0x0202293C
+_0801FD2C: .4byte sDisplayWork
 	thumb_func_end DestroyYesNoMenuWindow
 
 	thumb_func_start ProcessMenuInput
@@ -4524,7 +4524,7 @@ _0801FDF4: .4byte 0xFF00FFFF
 _0801FDF8: .4byte 0x00FFFFFF
 _0801FDFC: .4byte 0x0000FFFF
 _0801FE00: .4byte gUnionRoomChatData_082C57D4
-_0801FE04: .4byte 0x0202293C
+_0801FE04: .4byte sDisplayWork
 _0801FE08:
 	ldr r6, [r4]
 _0801FE0A:
@@ -4611,7 +4611,7 @@ _0801FEAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801FEB8: .4byte 0x0202293C
+_0801FEB8: .4byte sDisplayWork
 	thumb_func_end AddStdMessageWindow
 
 	thumb_func_start HideStdMessageWindow
@@ -4638,7 +4638,7 @@ _0801FEDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801FEEC: .4byte 0x0202293C
+_0801FEEC: .4byte sDisplayWork
 	thumb_func_end HideStdMessageWindow
 
 	thumb_func_start DestroyStdMessageWindow
@@ -4660,7 +4660,7 @@ _0801FF0A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801FF10: .4byte 0x0202293C
+_0801FF10: .4byte sDisplayWork
 	thumb_func_end DestroyStdMessageWindow
 
 	thumb_func_start FillTextEntryWindow
@@ -4819,7 +4819,7 @@ _0802003A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020044: .4byte 0x0202293C
+_08020044: .4byte sDisplayWork
 	thumb_func_end PrintCurrentKeyboardPage
 
 	thumb_func_start SlideKeyboardPageOut
@@ -4843,7 +4843,7 @@ SlideKeyboardPageOut: @ 0x08020048
 	strh r0, [r2, #0x20]
 	b _0802007C
 	.align 2, 0
-_0802006C: .4byte 0x0202293C
+_0802006C: .4byte sDisplayWork
 _08020070:
 	movs r1, #0x20
 	ldrsh r0, [r2, r1]
@@ -4883,7 +4883,7 @@ SlideKeyboardPageIn: @ 0x08020090
 	strh r0, [r2, #0x20]
 	b _080200C4
 	.align 2, 0
-_080200B4: .4byte 0x0202293C
+_080200B4: .4byte sDisplayWork
 _080200B8:
 	movs r1, #0x20
 	ldrsh r0, [r2, r1]
@@ -5108,7 +5108,7 @@ SetBgTilemapBuffers: @ 0x08020254
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020290: .4byte 0x0202293C
+_08020290: .4byte sDisplayWork
 _08020294: .4byte 0x00000928
 _08020298: .4byte 0x00001128
 _0802029C: .4byte 0x00001928
@@ -5225,7 +5225,7 @@ _0802036A:
 	.align 2, 0
 _08020384: .4byte gUnionRoomChatData_082C5368
 _08020388: .4byte gUnionRoomChat_Background_Gfx
-_0802038C: .4byte 0x0202293C
+_0802038C: .4byte sDisplayWork
 _08020390: .4byte 0x00002128
 _08020394: .4byte 0x00002148
 _08020398: .4byte gUnionRoomChat_Background_Tilemap
@@ -5324,7 +5324,7 @@ _08020414:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020454: .4byte 0x0202293C
+_08020454: .4byte sDisplayWork
 _08020458: .4byte 0x00002128
 	thumb_func_end LoadTextEntryWindow
 
@@ -5384,7 +5384,7 @@ InitScanlineEffect: @ 0x0802048C
 	.align 2, 0
 _080204C8: .4byte 0xA2600001
 _080204CC: .4byte 0x04000014
-_080204D0: .4byte 0x0202293C
+_080204D0: .4byte sDisplayWork
 _080204D4: .4byte 0x020388C8
 _080204D8: .4byte 0x010003C0
 	thumb_func_end InitScanlineEffect
@@ -5515,7 +5515,7 @@ _080205B2:
 	.align 2, 0
 _080205D8: .4byte gUnionRoomChatData_082C5D4C
 _080205DC: .4byte gUnionRoomChatData_082C5D74
-_080205E0: .4byte 0x02022940
+_080205E0: .4byte sSpriteWork
 _080205E4:
 	movs r0, #0
 _080205E6:
@@ -5536,7 +5536,7 @@ _080205FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020600: .4byte 0x02022940
+_08020600: .4byte sSpriteWork
 	thumb_func_end FreeSprites
 
 	thumb_func_start CreateKeyboardCursorSprite
@@ -5561,7 +5561,7 @@ CreateKeyboardCursorSprite: @ 0x08020604
 	bx r0
 	.align 2, 0
 _0802062C: .4byte gUnionRoomChatData_082C5DB4
-_08020630: .4byte 0x02022940
+_08020630: .4byte sSpriteWork
 _08020634: .4byte 0x020205AC
 	thumb_func_end CreateKeyboardCursorSprite
 
@@ -5582,7 +5582,7 @@ SetKeyboardCursorInvisibility: @ 0x08020638
 	strb r1, [r2]
 	bx lr
 	.align 2, 0
-_08020654: .4byte 0x02022940
+_08020654: .4byte sSpriteWork
 	thumb_func_end SetKeyboardCursorInvisibility
 
 	thumb_func_start MoveUnionRoomChatKeyboardCursor
@@ -5615,7 +5615,7 @@ MoveUnionRoomChatKeyboardCursor: @ 0x08020658
 	ldr r2, [r1]
 	b _080206AE
 	.align 2, 0
-_08020694: .4byte 0x02022940
+_08020694: .4byte sSpriteWork
 _08020698:
 	ldr r4, _080206C0
 	ldr r0, [r4]
@@ -5638,7 +5638,7 @@ _080206AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080206C0: .4byte 0x02022940
+_080206C0: .4byte sSpriteWork
 	thumb_func_end MoveUnionRoomChatKeyboardCursor
 
 	thumb_func_start SetRegisteredTextPalette
@@ -5682,7 +5682,7 @@ StartKeyboardCursorAnim: @ 0x080206F8
 	bl StartSpriteAnim
 	b _08020724
 	.align 2, 0
-_08020714: .4byte 0x02022940
+_08020714: .4byte sSpriteWork
 _08020718:
 	ldr r0, _08020730
 	ldr r0, [r0]
@@ -5697,7 +5697,7 @@ _08020724:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020730: .4byte 0x02022940
+_08020730: .4byte sSpriteWork
 	thumb_func_end StartKeyboardCursorAnim
 
 	thumb_func_start TryKeyboardCursorReopen
@@ -5712,7 +5712,7 @@ _08020740:
 	movs r0, #0
 	b _0802077A
 	.align 2, 0
-_08020744: .4byte 0x02022940
+_08020744: .4byte sSpriteWork
 _08020748:
 	adds r0, #1
 	strh r0, [r1, #0x14]
@@ -5780,7 +5780,7 @@ CreateTextEntrySprites: @ 0x08020780
 	bx r0
 	.align 2, 0
 _080207C4: .4byte gUnionRoomChatData_082C5DD4
-_080207C8: .4byte 0x02022940
+_080207C8: .4byte sSpriteWork
 _080207CC: .4byte 0x020205AC
 _080207D0: .4byte gUnionRoomChatData_082C5DEC
 	thumb_func_end CreateTextEntrySprites
@@ -5886,7 +5886,7 @@ CreateRButtonSprites: @ 0x08020838
 	bx r0
 	.align 2, 0
 _08020888: .4byte gUnionRoomChatData_082C5E44
-_0802088C: .4byte 0x02022940
+_0802088C: .4byte sSpriteWork
 _08020890: .4byte 0x020205AC
 _08020894: .4byte gUnionRoomChatData_082C5E5C
 	thumb_func_end CreateRButtonSprites
@@ -5917,7 +5917,7 @@ UpdateRButtonLabel: @ 0x08020898
 	bl StartSpriteAnim
 	b _0802090E
 	.align 2, 0
-_080208CC: .4byte 0x02022940
+_080208CC: .4byte sSpriteWork
 _080208D0:
 	bl GetLastCharKeyboardPage
 	adds r4, r0, #0
@@ -5934,7 +5934,7 @@ _080208DA:
 	strb r0, [r1]
 	b _0802090E
 	.align 2, 0
-_080208EC: .4byte 0x02022940
+_080208EC: .4byte sSpriteWork
 _080208F0:
 	ldr r3, _08020914
 	ldr r0, [r3]
@@ -5955,5 +5955,5 @@ _0802090E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020914: .4byte 0x02022940
+_08020914: .4byte sSpriteWork
 	thumb_func_end UpdateRButtonLabel
