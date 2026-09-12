@@ -3291,9 +3291,9 @@ _08013BC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08013BD0: .4byte 0x02031E60
+_08013BD0: .4byte gTradeMail
 _08013BD4: .4byte 0x0202207C
-_08013BD8: .4byte 0x02031F38
+_08013BD8: .4byte gSelectedTradeMonPositions
 _08013BDC: .4byte 0x03002360
 _08013BE0: .4byte CB2_ReturnToField
 _08013BE4: .4byte CB2_LinkTrade

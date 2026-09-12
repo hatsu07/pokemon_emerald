@@ -2435,7 +2435,7 @@ _080B2FC0:
 	strh r0, [r4, #8]
 	b _080B2FE0
 	.align 2, 0
-_080B2FC8: .4byte 0x02031F38
+_080B2FC8: .4byte gSelectedTradeMonPositions
 _080B2FCC:
 	ldr r0, _080B2FE8
 	ldrb r0, [r0]
@@ -2511,7 +2511,7 @@ _080B3058:
 	strh r0, [r4]
 	b _080B3078
 	.align 2, 0
-_080B3060: .4byte 0x02031F38
+_080B3060: .4byte gSelectedTradeMonPositions
 _080B3064:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
