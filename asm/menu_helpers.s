@@ -176,7 +176,7 @@ _08121EB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121EF8: .4byte 0x02039E0C
+_08121EF8: .4byte sMenuHelpersMessageWindowId
 _08121EFC: .4byte 0x02021C7C
 _08121F00: .4byte 0x030030B4
 _08121F04: .4byte 0x0300117C
@@ -220,7 +220,7 @@ _08121F4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121F50: .4byte 0x02039E0C
+_08121F50: .4byte sMenuHelpersMessageWindowId
 _08121F54: .4byte 0x0300117C
 	thumb_func_end Task_ContinueTaskAfterMessagePrints
 
@@ -242,7 +242,7 @@ DoYesNoFuncWithChoice: @ 0x08121F58
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08121F78: .4byte 0x02039E04
+_08121F78: .4byte sMenuHelpersYesNo
 _08121F7C: .4byte 0x03005B60
 _08121F80: .4byte Task_CallYesOrNoCallback
 	thumb_func_end DoYesNoFuncWithChoice
@@ -293,7 +293,7 @@ CreateYesNoMenuWithCallbacks: @ 0x08121F84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121FDC: .4byte 0x02039E04
+_08121FDC: .4byte sMenuHelpersYesNo
 _08121FE0: .4byte 0x03005B60
 _08121FE4: .4byte Task_CallYesOrNoCallback
 	thumb_func_end CreateYesNoMenuWithCallbacks
@@ -328,7 +328,7 @@ _0812200E:
 	bl _call_via_r1
 	b _08122034
 	.align 2, 0
-_08122020: .4byte 0x02039E04
+_08122020: .4byte sMenuHelpersYesNo
 _08122024:
 	movs r0, #5
 	bl PlaySE
@@ -341,7 +341,7 @@ _08122034:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812203C: .4byte 0x02039E04
+_0812203C: .4byte sMenuHelpersYesNo
 	thumb_func_end Task_CallYesOrNoCallback
 
 	thumb_func_start AdjustQuantityAccordingToDPadInput

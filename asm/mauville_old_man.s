@@ -930,7 +930,7 @@ _08120CA0:
 _08120CC4: .4byte 0x03005AEC
 _08120CC8: .4byte 0x00002E28
 _08120CCC: .4byte 0x02021C7C
-_08120CD0: .4byte 0x02039DF4
+_08120CD0: .4byte sUnusedPitchTableIndex
 _08120CD4:
 	adds r1, #1
 	adds r0, r3, #1
@@ -1323,7 +1323,7 @@ _08120F70:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120F90: .4byte 0x02039DF8
+_08120F90: .4byte sStorytellerPtr
 _08120F94: .4byte 0x03005AEC
 _08120F98: .4byte 0x00002E28
 	thumb_func_end StorytellerSetup
@@ -1343,7 +1343,7 @@ Storyteller_ResetFlag: @ 0x08120F9C
 	strb r2, [r0, #1]
 	bx lr
 	.align 2, 0
-_08120FB4: .4byte 0x02039DF8
+_08120FB4: .4byte sStorytellerPtr
 _08120FB8: .4byte 0x03005AEC
 _08120FBC: .4byte 0x00002E28
 	thumb_func_end Storyteller_ResetFlag
@@ -1442,7 +1442,7 @@ _08121048:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08121050: .4byte 0x02039DF8
+_08121050: .4byte sStorytellerPtr
 	thumb_func_end GetFreeStorySlot
 
 	thumb_func_start StorytellerGetRecordedTrainerStat
@@ -1464,7 +1464,7 @@ StorytellerGetRecordedTrainerStat: @ 0x08121054
 	orrs r0, r1
 	bx lr
 	.align 2, 0
-_08121074: .4byte 0x02039DF8
+_08121074: .4byte sStorytellerPtr
 	thumb_func_end StorytellerGetRecordedTrainerStat
 
 	thumb_func_start StorytellerSetRecordedTrainerStat
@@ -1483,7 +1483,7 @@ StorytellerSetRecordedTrainerStat: @ 0x08121078
 	strb r1, [r2, #3]
 	bx lr
 	.align 2, 0
-_08121094: .4byte 0x02039DF8
+_08121094: .4byte sStorytellerPtr
 	thumb_func_end StorytellerSetRecordedTrainerStat
 
 	thumb_func_start HasTrainerStatIncreased
@@ -1504,7 +1504,7 @@ HasTrainerStatIncreased: @ 0x08121098
 	movs r0, #0
 	b _081210C2
 	.align 2, 0
-_081210BC: .4byte 0x02039DF8
+_081210BC: .4byte sStorytellerPtr
 _081210C0:
 	movs r0, #1
 _081210C2:
@@ -1535,7 +1535,7 @@ GetStoryByStattellerPlayerName: @ 0x081210C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081210F4: .4byte 0x02039DF8
+_081210F4: .4byte sStorytellerPtr
 	thumb_func_end GetStoryByStattellerPlayerName
 
 	thumb_func_start StorytellerSetPlayerName
@@ -1560,7 +1560,7 @@ StorytellerSetPlayerName: @ 0x081210F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121124: .4byte 0x02039DF8
+_08121124: .4byte sStorytellerPtr
 	thumb_func_end StorytellerSetPlayerName
 
 	thumb_func_start StorytellerRecordNewStat
@@ -1616,7 +1616,7 @@ StorytellerRecordNewStat: @ 0x08121128
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812119C: .4byte 0x02039DF8
+_0812119C: .4byte sStorytellerPtr
 _081211A0: .4byte 0x03005AF0
 _081211A4: .4byte 0x02021C40
 _081211A8: .4byte 0x02021C54
@@ -1741,7 +1741,7 @@ _0812125E:
 	.align 2, 0
 _0812128C: .4byte 0x0857AEAC
 _08121290: .4byte sStorytellerStories
-_08121294: .4byte 0x02039DF8
+_08121294: .4byte sStorytellerPtr
 _08121298: .4byte 0x03001178
 _0812129C:
 	bl GetFreeStorySlot
@@ -1800,7 +1800,7 @@ ScrSpecial_StorytellerGetFreeStorySlot: @ 0x081212C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121310: .4byte 0x02039DF8
+_08121310: .4byte sStorytellerPtr
 _08121314: .4byte 0x02021C40
 _08121318: .4byte 0x02021C54
 _0812131C: .4byte 0x02021C68
@@ -1897,8 +1897,8 @@ _08121392:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081213E0: .4byte 0x02039DFC
-_081213E4: .4byte 0x02039DF8
+_081213E0: .4byte sStorytellerWindowId
+_081213E4: .4byte sStorytellerPtr
 _081213E8: .4byte gText_PokemonStorageCancel
 	thumb_func_end PrintStoryList
 
@@ -1969,7 +1969,7 @@ _08121466:
 	.align 2, 0
 _0812146C: .4byte gSpecialVar_Result
 _08121470: .4byte 0x03001178
-_08121474: .4byte 0x02039DFC
+_08121474: .4byte sStorytellerWindowId
 	thumb_func_end Task_StoryListMenu
 
 	thumb_func_start ScrSpecial_StorytellerStoryListMenu
@@ -2011,7 +2011,7 @@ ScrSpecial_StorytellerInitializeRandomStat: @ 0x081214A0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081214BC: .4byte 0x02039DF8
+_081214BC: .4byte sStorytellerPtr
 _081214C0: .4byte 0x03005AEC
 _081214C4: .4byte 0x00002E28
 	thumb_func_end ScrSpecial_StorytellerInitializeRandomStat
@@ -2037,7 +2037,7 @@ ScrSpecial_StorytellerUpdateStat: @ 0x081214C8
 	movs r0, #0
 	b _0812150E
 	.align 2, 0
-_081214F0: .4byte 0x02039DF8
+_081214F0: .4byte sStorytellerPtr
 _081214F4: .4byte 0x03005AEC
 _081214F8: .4byte 0x00002E28
 _081214FC: .4byte 0x03001178
@@ -2068,7 +2068,7 @@ ScrSpecial_HasStorytellerAlreadyRecorded: @ 0x08121514
 	movs r0, #1
 	b _0812153A
 	.align 2, 0
-_0812152C: .4byte 0x02039DF8
+_0812152C: .4byte sStorytellerPtr
 _08121530: .4byte 0x03005AEC
 _08121534: .4byte 0x00002E28
 _08121538:
@@ -2094,7 +2094,7 @@ SanitizeReceivedEmeraldOldMan: @ 0x08121540
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812155C: .4byte 0x02039DF8
+_0812155C: .4byte sStorytellerPtr
 _08121560: .4byte 0x03005AEC
 _08121564: .4byte 0x00002E28
 	thumb_func_end SanitizeReceivedEmeraldOldMan

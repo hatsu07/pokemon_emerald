@@ -43,7 +43,7 @@ ReadMail: @ 0x08121568
 	strb r1, [r0]
 	b _081215CC
 	.align 2, 0
-_081215B4: .4byte 0x02039E00
+_081215B4: .4byte sMailRead
 _081215B8: .4byte 0x000020EC
 _081215BC: .4byte CopyEasyChatWord
 _081215C0: .4byte ConvertEasyChatWordsToString
@@ -71,7 +71,7 @@ _081215DE:
 	ldr r1, _081215F0
 	b _08121600
 	.align 2, 0
-_081215EC: .4byte 0x02039E00
+_081215EC: .4byte sMailRead
 _081215F0: .4byte gMailData_0857AFE0
 _081215F4:
 	adds r2, r0, #0
@@ -110,7 +110,7 @@ _08121600:
 	.align 2, 0
 _08121638: .4byte gMailData_0857B054
 _0812163C: .4byte 0xFFFF0000
-_08121640: .4byte 0x02039E00
+_08121640: .4byte sMailRead
 _08121644:
 	adds r1, #0xdb
 	movs r0, #1
@@ -144,7 +144,7 @@ _08121660:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121680: .4byte 0x02039E00
+_08121680: .4byte sMailRead
 _08121684: .4byte CB2_InitMailRead
 	thumb_func_end ReadMail
 
@@ -271,7 +271,7 @@ _08121788:
 	b _08121A44
 	.align 2, 0
 _081217BC: .4byte gMailData_0857AEB4
-_081217C0: .4byte 0x02039E00
+_081217C0: .4byte sMailRead
 _081217C4: .4byte 0x000010EC
 .LMailReadBuildGraphics_Case7:
 	ldr r0, _081217D4
@@ -301,7 +301,7 @@ _081217D4: .4byte gMailData_0857AEC0
 	b _08121A44
 	.align 2, 0
 _08121800: .4byte gMailData_0857AEE4
-_08121804: .4byte 0x02039E00
+_08121804: .4byte sMailRead
 .LMailReadBuildGraphics_Case9:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -345,7 +345,7 @@ _08121814:
 	b _08121A44
 	.align 2, 0
 _0812185C: .4byte gMailData_0857AEE4
-_08121860: .4byte 0x02039E00
+_08121860: .4byte sMailRead
 .LMailReadBuildGraphics_Case11:
 	movs r0, #0
 	bl CopyBgTilemapBufferToVram
@@ -438,7 +438,7 @@ _08121860: .4byte 0x02039E00
 	.align 2, 0
 _08121920: .4byte gPlttBufferUnfaded
 _08121924: .4byte gMailData_0857AEE4
-_08121928: .4byte 0x02039E00
+_08121928: .4byte sMailRead
 _0812192C: .4byte gPlttBufferFaded
 _08121930: .4byte gMailData_0857AEDC
 _08121934: .4byte 0x03005AF0
@@ -454,7 +454,7 @@ _08121946:
 	bl BufferMailText
 	b _08121A44
 	.align 2, 0
-_0812194C: .4byte 0x02039E00
+_0812194C: .4byte sMailRead
 .LMailReadBuildGraphics_Case14:
 	ldr r0, _08121968
 	ldr r0, [r0]
@@ -466,7 +466,7 @@ _0812194C: .4byte 0x02039E00
 	bl RunTextPrinters
 	b _08121A44
 	.align 2, 0
-_08121968: .4byte 0x02039E00
+_08121968: .4byte sMailRead
 .LMailReadBuildGraphics_Case15:
 	bl Overworld_IsRecvQueueAtMax
 	cmp r0, #1
@@ -502,7 +502,7 @@ _0812198C: .4byte gPaletteFade
 	beq _081219D0
 	b _08121A44
 	.align 2, 0
-_081219B4: .4byte 0x02039E00
+_081219B4: .4byte sMailRead
 _081219B8:
 	adds r0, r4, #0
 	bl LoadMonIconPalette
@@ -565,7 +565,7 @@ _081219F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	b _08121A54
 	.align 2, 0
 _08121A38: .4byte gPaletteFade
-_08121A3C: .4byte 0x02039E00
+_08121A3C: .4byte sMailRead
 _08121A40: .4byte CB2_WaitForPaletteExitOnKeyPress
 _08121A44:
 	ldr r1, _08121A5C
@@ -704,7 +704,7 @@ _08121AFA:
 	b _08121B5A
 	.align 2, 0
 _08121B44: .4byte gMailData_0857B0B4
-_08121B48: .4byte 0x02039E00
+_08121B48: .4byte sMailRead
 _08121B4C:
 	adds r0, r1, #0
 	adds r0, #0xe8
@@ -841,7 +841,7 @@ _08121C10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121C58: .4byte 0x02039E00
+_08121C58: .4byte sMailRead
 _08121C5C: .4byte gMailData_0857AED8
 	thumb_func_end PrintMailText
 
@@ -877,7 +877,7 @@ _08121C8A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121C9C: .4byte 0x02039E00
+_08121C9C: .4byte sMailRead
 	thumb_func_end CB2_MailRead
 
 	thumb_func_start CB2_WaitForPaletteExitOnKeyPress
@@ -896,7 +896,7 @@ _08121CB6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121CBC: .4byte 0x02039E00
+_08121CBC: .4byte sMailRead
 _08121CC0: .4byte CB2_ExitOnKeyPress
 	thumb_func_end CB2_WaitForPaletteExitOnKeyPress
 
@@ -928,7 +928,7 @@ _08121CEE:
 	bx r0
 	.align 2, 0
 _08121CF4: .4byte 0x03002360
-_08121CF8: .4byte 0x02039E00
+_08121CF8: .4byte sMailRead
 _08121CFC: .4byte CB2_ExitMailReadFreeVars
 	thumb_func_end CB2_ExitOnKeyPress
 
@@ -991,7 +991,7 @@ _08121D7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121D84: .4byte 0x02039E00
+_08121D84: .4byte sMailRead
 _08121D88: .4byte 0x020205AC
 _08121D8C: .4byte 0x000020EC
 	thumb_func_end CB2_ExitMailReadFreeVars
