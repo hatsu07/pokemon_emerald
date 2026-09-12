@@ -339,7 +339,7 @@ _0816843E:
 _08168444: .4byte 0x03002360
 _08168448: .4byte BattleMainCB2
 _0816844C: .4byte gPaletteFade
-_08168450: .4byte 0x0203CB48
+_08168450: .4byte gSpecialVar_ItemId
 	thumb_func_end WallyHandleCmd39
 
 	thumb_func_start WallyIntro_TryShinyAnimShowHealthbox

@@ -1712,7 +1712,7 @@ _081C5484:
 	bl CloseBattlePyramidBag
 	b _081C5512
 	.align 2, 0
-_081C5498: .4byte 0x0203CB48
+_081C5498: .4byte gSpecialVar_ItemId
 _081C549C:
 	movs r0, #5
 	bl PlaySE
@@ -1758,7 +1758,7 @@ _081C549C:
 	bl TryCloseBagToGiveItem
 	b _081C5512
 	.align 2, 0
-_081C54F8: .4byte 0x0203CB48
+_081C54F8: .4byte gSpecialVar_ItemId
 _081C54FC: .4byte 0x03005AF0
 _081C5500: .4byte 0x00000CA9
 _081C5504: .4byte 0x00000E2C
@@ -1826,7 +1826,7 @@ _081C5570:
 	ldr r0, _081C5598
 	b _081C55CA
 	.align 2, 0
-_081C558C: .4byte 0x0203CB48
+_081C558C: .4byte gSpecialVar_ItemId
 _081C5590: .4byte 0x0203CBF8
 _081C5594: .4byte 0x00000818
 _081C5598: .4byte gBattlePyramidBagData_085EF75E
@@ -1896,7 +1896,7 @@ _081C55D6:
 _081C561C: .4byte 0x0203CBF8
 _081C5620: .4byte 0x00000818
 _081C5624: .4byte gBattlePyramidBagData_085EF75C
-_081C5628: .4byte 0x0203CB48
+_081C5628: .4byte gSpecialVar_ItemId
 _081C562C: .4byte 0x02021C40
 _081C5630: .4byte 0x02021C7C
 _081C5634: .4byte gText_Var1IsSelected
@@ -2417,7 +2417,7 @@ _081C5A38:
 	bl DisplayItemMessageInBattlePyramid
 	b _081C5A7E
 	.align 2, 0
-_081C5A48: .4byte 0x0203CB48
+_081C5A48: .4byte gSpecialVar_ItemId
 _081C5A4C: .4byte gText_DadsAdvice
 _081C5A50: .4byte Task_CloseBattlePyramidBagMessage
 _081C5A54:
@@ -2552,7 +2552,7 @@ _081C5B60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5B68: .4byte 0x0203CB48
+_081C5B68: .4byte gSpecialVar_ItemId
 _081C5B6C: .4byte 0x02021C40
 _081C5B70: .4byte 0x02021C7C
 _081C5B74: .4byte gText_TossHowManyVar1s
@@ -2607,7 +2607,7 @@ AskConfirmToss: @ 0x081C5B7C
 	bx r0
 	.align 2, 0
 _081C5BE0: .4byte 0x03005B68
-_081C5BE4: .4byte 0x0203CB48
+_081C5BE4: .4byte gSpecialVar_ItemId
 _081C5BE8: .4byte 0x02021C40
 _081C5BEC: .4byte 0x02021C54
 _081C5BF0: .4byte 0x02021C7C
@@ -2828,7 +2828,7 @@ TossItem: @ 0x081C5D5C
 	bx r0
 	.align 2, 0
 _081C5DC0: .4byte 0x03005B68
-_081C5DC4: .4byte 0x0203CB48
+_081C5DC4: .4byte gSpecialVar_ItemId
 _081C5DC8: .4byte 0x02021C40
 _081C5DCC: .4byte 0x02021C54
 _081C5DD0: .4byte 0x02021C7C
@@ -2886,7 +2886,7 @@ _081C5E3E:
 _081C5E44: .4byte 0x03005B68
 _081C5E48: .4byte 0x0203CC04
 _081C5E4C: .4byte 0x03002360
-_081C5E50: .4byte 0x0203CB48
+_081C5E50: .4byte gSpecialVar_ItemId
 _081C5E54: .4byte 0x03006050
 	thumb_func_end Task_TossItem
 
@@ -2910,7 +2910,7 @@ BagAction_Give: @ 0x081C5E58
 	bl DisplayItemMessageInBattlePyramid
 	b _081C5EB6
 	.align 2, 0
-_081C5E80: .4byte 0x0203CB48
+_081C5E80: .4byte gSpecialVar_ItemId
 _081C5E84: .4byte gText_CantWriteMail
 _081C5E88: .4byte Task_WaitCloseErrorMessage
 _081C5E8C:
@@ -2960,7 +2960,7 @@ ShowCantHoldMessage: @ 0x081C5EBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5EE8: .4byte 0x0203CB48
+_081C5EE8: .4byte gSpecialVar_ItemId
 _081C5EEC: .4byte 0x02021C40
 _081C5EF0: .4byte 0x02021C7C
 _081C5EF4: .4byte gText_Var1CantBeHeld
@@ -3035,7 +3035,7 @@ TryCloseBagToGiveItem: @ 0x081C5F5C
 	bl DisplayItemMessageInBattlePyramid
 	b _081C5FA6
 	.align 2, 0
-_081C5F80: .4byte 0x0203CB48
+_081C5F80: .4byte gSpecialVar_ItemId
 _081C5F84: .4byte gText_CantWriteMail
 _081C5F88: .4byte Task_WaitCloseErrorMessage
 _081C5F8C:
@@ -3077,7 +3077,7 @@ _081C5FD0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5FD8: .4byte 0x0203CB48
+_081C5FD8: .4byte gSpecialVar_ItemId
 	thumb_func_end BagAction_UseInBattle
 
 	thumb_func_start Task_BeginItemSwap

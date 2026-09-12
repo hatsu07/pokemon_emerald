@@ -2011,7 +2011,7 @@ GiveChosenBagItem: @ 0x080C97E0
 	bl SetMonData
 	b _080C982A
 	.align 2, 0
-_080C9814: .4byte 0x0203CB48
+_080C9814: .4byte gSpecialVar_ItemId
 _080C9818: .4byte sInPartyMenu
 _080C981C: .4byte gPlayerParty
 _080C9820:

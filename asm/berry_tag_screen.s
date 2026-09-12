@@ -28,7 +28,7 @@ DoBerryTagScreen: @ 0x08177AFC
 	.align 2, 0
 _08177B2C: .4byte sBerryTag
 _08177B30: .4byte 0x0000180C
-_08177B34: .4byte 0x0203CB48
+_08177B34: .4byte gSpecialVar_ItemId
 _08177B38: .4byte CB2_InitBerryTagScreen
 	thumb_func_end DoBerryTagScreen
 

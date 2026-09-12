@@ -20,7 +20,7 @@ SetUpItemUseCallback: @ 0x080FD8B4
 	ldrb r0, [r1, #0x10]
 	b _080FD8DE
 	.align 2, 0
-_080FD8D0: .4byte 0x0203CB48
+_080FD8D0: .4byte gSpecialVar_ItemId
 _080FD8D4: .4byte 0x03005B60
 _080FD8D8:
 	ldrh r0, [r1]
@@ -281,7 +281,7 @@ CB2_CheckMail: @ 0x080FDAA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDAC4: .4byte 0x0203CB48
+_080FDAC4: .4byte gSpecialVar_ItemId
 _080FDAC8: .4byte bag_menu_mail_related
 	thumb_func_end CB2_CheckMail
 
@@ -407,7 +407,7 @@ ItemUseOnFieldCB_Bike: @ 0x080FDBAC
 	bl GetOnOffBike
 	b _080FDBD2
 	.align 2, 0
-_080FDBC8: .4byte 0x0203CB48
+_080FDBC8: .4byte gSpecialVar_ItemId
 _080FDBCC:
 	movs r0, #4
 	bl GetOnOffBike
@@ -548,7 +548,7 @@ ItemUseOnFieldCB_Rod: @ 0x080FDCBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDCE0: .4byte 0x0203CB48
+_080FDCE0: .4byte gSpecialVar_ItemId
 	thumb_func_end ItemUseOnFieldCB_Rod
 
 	thumb_func_start ItemUseOutOfBattle_Itemfinder
@@ -1730,7 +1730,7 @@ _080FE5BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE5C4: .4byte 0x0203CB48
+_080FE5C4: .4byte gSpecialVar_ItemId
 	thumb_func_end ItemUseOutOfBattle_Berry
 
 	thumb_func_start ItemUseOnFieldCB_Berry
@@ -1752,7 +1752,7 @@ ItemUseOnFieldCB_Berry: @ 0x080FE5C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE5F0: .4byte 0x0203CB48
+_080FE5F0: .4byte gSpecialVar_ItemId
 _080FE5F4: .4byte BerryTree_EventScript_CheckWatering
 	thumb_func_end ItemUseOnFieldCB_Berry
 
@@ -2000,7 +2000,7 @@ ItemUseOutOfBattle_TMHM: @ 0x080FE79C
 	bl DisplayItemMessage
 	b _080FE7D4
 	.align 2, 0
-_080FE7BC: .4byte 0x0203CB48
+_080FE7BC: .4byte gSpecialVar_ItemId
 _080FE7C0: .4byte sText_BootedUpHM
 _080FE7C4: .4byte BootUpSoundTMHM
 _080FE7C8:
@@ -2079,7 +2079,7 @@ _080FE852:
 	.align 2, 0
 _080FE858: .4byte 0x03002360
 _080FE85C: .4byte 0x02021C40
-_080FE860: .4byte 0x0203CB48
+_080FE860: .4byte gSpecialVar_ItemId
 _080FE864: .4byte gMoveNames
 _080FE868: .4byte 0x02021C7C
 _080FE86C: .4byte sText_TMHMContainedVar1
@@ -2145,7 +2145,7 @@ RemoveUsedItem: @ 0x080FE8A8
 	bl SetInitialScrollAndCursorPositions
 	b _080FE904
 	.align 2, 0
-_080FE8EC: .4byte 0x0203CB48
+_080FE8EC: .4byte gSpecialVar_ItemId
 _080FE8F0: .4byte 0x02021C54
 _080FE8F4: .4byte 0x02021C7C
 _080FE8F8: .4byte gText_PlayerUsedVar2
@@ -2277,7 +2277,7 @@ Task_UseRepel: @ 0x080FE9B4
 	b _080FEA12
 	.align 2, 0
 _080FE9F8: .4byte 0x00004021
-_080FE9FC: .4byte 0x0203CB48
+_080FE9FC: .4byte gSpecialVar_ItemId
 _080FEA00: .4byte 0x02021C7C
 _080FEA04: .4byte BagMenu_InitListsMenu
 _080FEA08:
@@ -2363,7 +2363,7 @@ ItemUseOutOfBattle_BlackWhiteFlute: @ 0x080FEA84
 	bl StringExpandPlaceholders
 	b _080FEADC
 	.align 2, 0
-_080FEAB0: .4byte 0x0203CB48
+_080FEAB0: .4byte gSpecialVar_ItemId
 _080FEAB4: .4byte 0x02021C54
 _080FEAB8: .4byte 0x000008AD
 _080FEABC: .4byte 0x000008AE
@@ -2537,7 +2537,7 @@ ItemUseInBattle_PokeBall: @ 0x080FEBE4
 	bl Task_FadeAndCloseBagMenu
 	b _080FEC4A
 	.align 2, 0
-_080FEC14: .4byte 0x0203CB48
+_080FEC14: .4byte gSpecialVar_ItemId
 _080FEC18:
 	adds r0, r4, #0
 	bl CloseBattlePyramidBag
@@ -2638,7 +2638,7 @@ Task_UseStatIncreaseItem: @ 0x080FEC90
 	b _080FECFC
 	.align 2, 0
 _080FECE0: .4byte 0x03005B60
-_080FECE4: .4byte 0x0203CB48
+_080FECE4: .4byte gSpecialVar_ItemId
 _080FECE8: .4byte Task_CloseStatIncreaseMessage
 _080FECEC:
 	ldrh r0, [r4]
@@ -2694,7 +2694,7 @@ ItemUseInBattle_StatIncrease: @ 0x080FED08
 _080FED50: .4byte gBattlerPartyIndexes
 _080FED54: .4byte gBattlerInMenuId
 _080FED58: .4byte gPlayerParty
-_080FED5C: .4byte 0x0203CB48
+_080FED5C: .4byte gSpecialVar_ItemId
 _080FED60: .4byte gText_WontHaveEffect
 _080FED64: .4byte BagMenu_InitListsMenu
 _080FED68:
@@ -2880,7 +2880,7 @@ _080FEEBA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080FEEC4: .4byte 0x0203CB48
+_080FEEC4: .4byte gSpecialVar_ItemId
 _080FEEC8: .4byte .LItemUseOutOfBattle_EnigmaBerry_JumpTable
 .LItemUseOutOfBattle_EnigmaBerry_JumpTable: @ jump table
 	.4byte .LItemUseOutOfBattle_EnigmaBerry_Case0 @ case 0
@@ -3005,7 +3005,7 @@ ItemUseInBattle_EnigmaBerry: @ 0x080FEFCC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080FEFEC: .4byte 0x0203CB48
+_080FEFEC: .4byte gSpecialVar_ItemId
 _080FEFF0: .4byte .LItemUseInBattle_EnigmaBerry_JumpTable
 .LItemUseInBattle_EnigmaBerry_JumpTable: @ jump table
 	.4byte .LItemUseInBattle_EnigmaBerry_Case0 @ case 0

@@ -1848,7 +1848,7 @@ _08136710:
 	.align 2, 0
 _0813672C: .4byte gSpecialVar_Result
 _08136730: .4byte 0x0000FFFF
-_08136734: .4byte 0x0203CB48
+_08136734: .4byte gSpecialVar_ItemId
 _08136738:
 	movs r0, #5
 	bl PlaySE
@@ -1865,7 +1865,7 @@ _08136748:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136758: .4byte 0x0203CB48
+_08136758: .4byte gSpecialVar_ItemId
 	thumb_func_end Task_HandlePokeblockMenuInput
 
 	thumb_func_start Task_HandlePokeblocksSwapInput
@@ -2314,7 +2314,7 @@ UsePokeblockOnField: @ 0x08136AE4
 	bx r0
 	.align 2, 0
 _08136B00: .4byte 0x03005AEC
-_08136B04: .4byte 0x0203CB48
+_08136B04: .4byte gSpecialVar_ItemId
 _08136B08: .4byte 0x00000848
 _08136B0C: .4byte ReturnToPokeblockCaseOnField
 	thumb_func_end UsePokeblockOnField
@@ -2389,7 +2389,7 @@ _08136B94: .4byte 0x03005B68
 _08136B98: .4byte 0x02021C40
 _08136B9C: .4byte gPokeblockNames
 _08136BA0: .4byte 0x03005AEC
-_08136BA4: .4byte 0x0203CB48
+_08136BA4: .4byte gSpecialVar_ItemId
 _08136BA8: .4byte 0x00000848
 _08136BAC: .4byte 0x02021C7C
 _08136BB0: .4byte sText_ThrowAwayVar1
@@ -2512,7 +2512,7 @@ _08136CA6:
 	bx r0
 	.align 2, 0
 _08136CAC: .4byte 0x03002360
-_08136CB0: .4byte 0x0203CB48
+_08136CB0: .4byte gSpecialVar_ItemId
 _08136CB4: .4byte sSavedPokeblockData + 6
 _08136CB8: .4byte 0x03005B68
 _08136CBC: .4byte 0x03006050
@@ -2601,7 +2601,7 @@ PokeblockAction_UseInBattle: @ 0x08136CFC
 	.align 2, 0
 _08136D68: .4byte gEnemyParty
 _08136D6C: .4byte 0x03005AEC
-_08136D70: .4byte 0x0203CB48
+_08136D70: .4byte gSpecialVar_ItemId
 _08136D74: .4byte 0x00000848
 _08136D78: .4byte gBattleTextBuff1
 _08136D7C: .4byte gPokeblockNames
@@ -2660,7 +2660,7 @@ PokeblockAction_UseOnPokeblockFeeder: @ 0x08136D9C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136DE8: .4byte 0x0203CB48
+_08136DE8: .4byte gSpecialVar_ItemId
 _08136DEC: .4byte 0x02021C40
 _08136DF0: .4byte gPokeblockNames
 _08136DF4: .4byte 0x03005AEC
@@ -2703,7 +2703,7 @@ PokeblockAction_GiveToContestLady: @ 0x08136E00
 	.align 2, 0
 _08136E44: .4byte gSpecialVar_0x8004
 _08136E48: .4byte 0x03005AEC
-_08136E4C: .4byte 0x0203CB48
+_08136E4C: .4byte gSpecialVar_ItemId
 _08136E50: .4byte 0x00000848
 _08136E54: .4byte gSpecialVar_Result
 	thumb_func_end PokeblockAction_GiveToContestLady

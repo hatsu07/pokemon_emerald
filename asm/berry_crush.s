@@ -211,7 +211,7 @@ GetBerryFromBag: @ 0x08020AA4
 	strh r0, [r1]
 	b _08020AC8
 	.align 2, 0
-_08020ABC: .4byte 0x0203CB48
+_08020ABC: .4byte gSpecialVar_ItemId
 _08020AC0:
 	ldrh r0, [r1]
 	movs r1, #1
@@ -263,7 +263,7 @@ _08020AC8:
 	bx r0
 	.align 2, 0
 _08020B28: .4byte sGame
-_08020B2C: .4byte 0x0203CB48
+_08020B2C: .4byte gSpecialVar_ItemId
 _08020B30: .4byte MainTask
 _08020B34: .4byte BerryCrushMainCB
 	thumb_func_end GetBerryFromBag

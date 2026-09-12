@@ -1280,7 +1280,7 @@ _0807FBFC: .4byte sText_CommunicationStandby
 	b .LCB2_StartBlenderLink_Case6_7_17
 	.align 2, 0
 _0807FC44: .4byte sBerryBlender
-_0807FC48: .4byte 0x0203CB48
+_0807FC48: .4byte gSpecialVar_ItemId
 _0807FC4C: .4byte gBlockSendBuffer
 .LCB2_StartBlenderLink_Case9:
 	bl IsLinkTaskFinished
@@ -2227,7 +2227,7 @@ _080803BC:
 	ldr r1, [r4]
 	b _080806CE
 	.align 2, 0
-_080803F0: .4byte 0x0203CB48
+_080803F0: .4byte gSpecialVar_ItemId
 _080803F4: .4byte sBerryBlender
 _080803F8: .4byte 0x0202267E
 _080803FC: .4byte 0x00004422
@@ -8124,7 +8124,7 @@ _08083248:
 	.align 2, 0
 _08083250: .4byte sBerryBlender
 _08083254: .4byte Task_PlayPokeblockFanfare
-_08083258: .4byte 0x0203CB48
+_08083258: .4byte gSpecialVar_ItemId
 _0808325C: .4byte 0x000011B4
 .LBlender_PrintBlendingResults_Case6:
 	ldr r4, [r4]

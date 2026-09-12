@@ -620,7 +620,7 @@ Script_DoesFavorLadyLikeItem: @ 0x0818DB50
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818DB64: .4byte 0x0203CB48
+_0818DB64: .4byte gSpecialVar_ItemId
 	thumb_func_end Script_DoesFavorLadyLikeItem
 
 	thumb_func_start IsFavorLadyThresholdMet
@@ -1382,7 +1382,7 @@ QuizLadyTakePrizeForCustomQuiz: @ 0x0818E0EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E0FC: .4byte 0x0203CB48
+_0818E0FC: .4byte gSpecialVar_ItemId
 	thumb_func_end QuizLadyTakePrizeForCustomQuiz
 
 	thumb_func_start QuizLadyRecordCustomQuizData
@@ -1433,7 +1433,7 @@ _0818E11E:
 _0818E154: .4byte sQuizLadyPtr
 _0818E158: .4byte 0x03005AEC
 _0818E15C: .4byte 0x00003B58
-_0818E160: .4byte 0x0203CB48
+_0818E160: .4byte gSpecialVar_ItemId
 _0818E164: .4byte 0x03005AF0
 _0818E168: .4byte gGameLanguage
 	thumb_func_end QuizLadyRecordCustomQuizData

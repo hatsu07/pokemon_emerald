@@ -1499,7 +1499,7 @@ DisplayPartyPokemonDataForMoveTutorOrEvolutionItem: @ 0x081B08D4
 	b _081B0962
 	.align 2, 0
 _081B0904: .4byte gPlayerParty
-_081B0908: .4byte 0x0203CB48
+_081B0908: .4byte gSpecialVar_ItemId
 _081B090C: .4byte 0x0203CB94
 _081B0910: .4byte gSpecialVar_Result
 _081B0914: .4byte gSpecialVar_0x8005
@@ -8372,7 +8372,7 @@ CB2_GiveHoldItem: @ 0x081B3E90
 	ldr r1, [r3]
 	b _081B3EFA
 	.align 2, 0
-_081B3EB8: .4byte 0x0203CB48
+_081B3EB8: .4byte gSpecialVar_ItemId
 _081B3EBC: .4byte 0x0203CB94
 _081B3EC0: .4byte Task_TryCreateSelectionWindow
 _081B3EC4:
@@ -8510,7 +8510,7 @@ _081B3FCC:
 	bx r0
 	.align 2, 0
 _081B3FD8: .4byte gPaletteFade
-_081B3FDC: .4byte 0x0203CB48
+_081B3FDC: .4byte gSpecialVar_ItemId
 _081B3FE0: .4byte 0x0203CB94
 _081B3FE4: .4byte gPlayerParty
 _081B3FE8: .4byte 0x03005B60
@@ -8636,7 +8636,7 @@ _081B40A2:
 	str r1, [r0]
 	b _081B418C
 	.align 2, 0
-_081B40E4: .4byte 0x0203CB48
+_081B40E4: .4byte gSpecialVar_ItemId
 _081B40E8: .4byte 0x0203CBC8
 _081B40EC: .4byte 0x02021C7C
 _081B40F0: .4byte 0x03005B60
@@ -8890,7 +8890,7 @@ _081B42FC: .4byte gPaletteFade
 _081B4300: .4byte 0x0203CBC8
 _081B4304: .4byte 0x0203CB94
 _081B4308: .4byte gPlayerParty
-_081B430C: .4byte 0x0203CB48
+_081B430C: .4byte gSpecialVar_ItemId
 _081B4310:
 	ldr r0, _081B4330
 	ldrh r0, [r0]
@@ -8910,7 +8910,7 @@ _081B432A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B4330: .4byte 0x0203CB48
+_081B4330: .4byte gSpecialVar_ItemId
 _081B4334: .4byte 0x03005B60
 _081B4338: .4byte Task_UpdateHeldItemSprite
 	thumb_func_end Task_DisplayGaveMailFromPartyMessage
@@ -12346,7 +12346,7 @@ _081B5EA4:
 	movs r1, #0x7f
 	b _081B5ED0
 	.align 2, 0
-_081B5EAC: .4byte 0x0203CB48
+_081B5EAC: .4byte gSpecialVar_ItemId
 _081B5EB0: .4byte 0x0203CB94
 _081B5EB4: .4byte gPlayerParty
 _081B5EB8: .4byte Task_SetSacredAshCB
@@ -12836,7 +12836,7 @@ _081B62A0:
 	.align 2, 0
 _081B62B0: .4byte 0x0203CB94
 _081B62B4: .4byte gPlayerParty
-_081B62B8: .4byte 0x0203CB48
+_081B62B8: .4byte gSpecialVar_ItemId
 _081B62BC: .4byte 0x0203CBB4
 _081B62C0: .4byte gText_WontHaveEffect
 _081B62C4:
@@ -13111,7 +13111,7 @@ _081B64F0:
 	.align 2, 0
 _081B6500: .4byte 0x0203CB94
 _081B6504: .4byte gPlayerParty
-_081B6508: .4byte 0x0203CB48
+_081B6508: .4byte gSpecialVar_ItemId
 _081B650C: .4byte 0x0203CBB4
 _081B6510: .4byte gText_WontHaveEffect
 _081B6514:
@@ -13467,7 +13467,7 @@ dp05_ether: @ 0x081B67C4
 	adds r0, r0, r1
 	b _081B67F2
 	.align 2, 0
-_081B67DC: .4byte 0x0203CB48
+_081B67DC: .4byte gSpecialVar_ItemId
 _081B67E0: .4byte 0x03005AEC
 _081B67E4: .4byte 0x00003214
 _081B67E8:
@@ -13596,7 +13596,7 @@ ether_effect_related: @ 0x081B68B4
 	b _081B693A
 	.align 2, 0
 _081B68E4: .4byte 0x0203CBA2
-_081B68E8: .4byte 0x0203CB48
+_081B68E8: .4byte gSpecialVar_ItemId
 _081B68EC: .4byte 0x0203CBB4
 _081B68F0: .4byte gText_WontHaveEffect
 _081B68F4:
@@ -13867,7 +13867,7 @@ ItemUseCB_TMHM: @ 0x081B6A7C
 	.align 2, 0
 _081B6B00: .4byte 0x0203CB94
 _081B6B04: .4byte gPlayerParty
-_081B6B08: .4byte 0x0203CB48
+_081B6B08: .4byte gSpecialVar_ItemId
 _081B6B0C: .4byte 0x02021C40
 _081B6B10: .4byte 0x02021C54
 _081B6B14: .4byte gMoveNames
@@ -13972,7 +13972,7 @@ _081B6BA4:
 	.align 2, 0
 _081B6BE8: .4byte 0x0203CB94
 _081B6BEC: .4byte gPlayerParty
-_081B6BF0: .4byte 0x0203CB48
+_081B6BF0: .4byte gSpecialVar_ItemId
 _081B6BF4: .4byte 0x02021C40
 _081B6BF8: .4byte 0x02021C54
 _081B6BFC: .4byte gMoveNames
@@ -14608,7 +14608,7 @@ dp05_rare_candy: @ 0x081B70B0
 _081B7114: .4byte 0x0203CB94
 _081B7118: .4byte gPlayerParty
 _081B711C: .4byte 0x0203CB90
-_081B7120: .4byte 0x0203CB48
+_081B7120: .4byte gSpecialVar_ItemId
 _081B7124:
 	movs r4, #1
 _081B7126:
@@ -14688,7 +14688,7 @@ _081B71C2:
 	.align 2, 0
 _081B71D4: .4byte 0x0203CBB4
 _081B71D8: .4byte 0x0203CB94
-_081B71DC: .4byte 0x0203CB48
+_081B71DC: .4byte gSpecialVar_ItemId
 _081B71E0: .4byte 0x02021C40
 _081B71E4: .4byte 0x02021C54
 _081B71E8: .4byte 0x02021C7C
@@ -15337,7 +15337,7 @@ _081B7712:
 	.align 2, 0
 _081B7724: .4byte 0x0203CB94
 _081B7728: .4byte gPlayerParty
-_081B772C: .4byte 0x0203CB48
+_081B772C: .4byte gSpecialVar_ItemId
 _081B7730: .4byte 0x03005B60
 _081B7734: .4byte task_sacred_ash_party_loop
 _081B7738:
@@ -15503,7 +15503,7 @@ _081B787C:
 	b _081B78AE
 	.align 2, 0
 _081B7894: .4byte 0x0203CBB4
-_081B7898: .4byte 0x0203CB48
+_081B7898: .4byte gSpecialVar_ItemId
 _081B789C: .4byte 0x03005B60
 _081B78A0: .4byte Task_ClosePartyMenuAfterText
 _081B78A4: .4byte 0x0203CB94
@@ -15598,7 +15598,7 @@ ItemUseCB_EvolutionStone: @ 0x081B7918
 	.align 2, 0
 _081B7964: .4byte 0x03005F28
 _081B7968: .4byte 0x0203CB94
-_081B796C: .4byte 0x0203CB48
+_081B796C: .4byte gSpecialVar_ItemId
 _081B7970: .4byte 0x0203CBB4
 _081B7974: .4byte gText_WontHaveEffect
 _081B7978: .4byte 0x03005B60
@@ -15980,7 +15980,7 @@ _081B7C38: .4byte CB2_ReturnToPyramidBagMenu
 _081B7C3C: .4byte CB2_ReturnToBagMenu
 _081B7C40: .4byte Task_HandleChooseMonInput
 _081B7C44: .4byte 0x0203CB94
-_081B7C48: .4byte 0x0203CB48
+_081B7C48: .4byte gSpecialVar_ItemId
 	thumb_func_end CB2_ChooseMonToGiveItem
 
 	thumb_func_start TryGiveItemOrMailToSelectedMon

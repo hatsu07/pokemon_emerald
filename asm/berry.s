@@ -924,7 +924,7 @@ EventObjectInteractionPlantBerryTree: @ 0x080E1164
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1194: .4byte 0x0203CB48
+_080E1194: .4byte gSpecialVar_ItemId
 _080E1198: .4byte 0x03005B50
 	thumb_func_end EventObjectInteractionPlantBerryTree
 

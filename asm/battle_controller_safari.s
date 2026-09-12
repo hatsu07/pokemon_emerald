@@ -445,7 +445,7 @@ _081595FA:
 _08159600: .4byte 0x03002360
 _08159604: .4byte BattleMainCB2
 _08159608: .4byte gPaletteFade
-_0815960C: .4byte 0x0203CB48
+_0815960C: .4byte gSpecialVar_ItemId
 	thumb_func_end SafariCompleteWhenChosePokeblock
 
 	thumb_func_start SafariHandleSuccessBallThrowAnim

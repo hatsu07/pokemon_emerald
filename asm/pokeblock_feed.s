@@ -427,7 +427,7 @@ _08179DB4: .4byte sPokeblockFeed
 	ldr r1, [r0]
 	b _08179E16
 	.align 2, 0
-_08179DCC: .4byte 0x0203CB48
+_08179DCC: .4byte gSpecialVar_ItemId
 _08179DD0: .4byte sPokeblockSpritePal
 _08179DD4: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case6:
@@ -805,7 +805,7 @@ Task_HandleMonAtePokeblock: @ 0x0817A07C
 _0817A0D8: .4byte gPokeblockMonId
 _0817A0DC: .4byte gPlayerParty
 _0817A0E0: .4byte 0x03005AEC
-_0817A0E4: .4byte 0x0203CB48
+_0817A0E4: .4byte gSpecialVar_ItemId
 _0817A0E8: .4byte 0x00000848
 _0817A0EC: .4byte gPokeblockGain
 _0817A0F0: .4byte 0x02021C40

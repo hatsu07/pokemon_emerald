@@ -1364,7 +1364,7 @@ _08009A40:
 	b _08009A9C
 	.align 2, 0
 _08009A4C: .4byte 0x030031B0
-_08009A50: .4byte 0x0203CB48
+_08009A50: .4byte gSpecialVar_ItemId
 _08009A54:
 	ldr r0, _08009A60
 	strh r2, [r0]

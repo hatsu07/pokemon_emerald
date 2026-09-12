@@ -4500,7 +4500,7 @@ _08059516:
 _0805951C: .4byte 0x03002360
 _08059520: .4byte BattleMainCB2
 _08059524: .4byte gPaletteFade
-_08059528: .4byte 0x0203CB48
+_08059528: .4byte gSpecialVar_ItemId
 	thumb_func_end CompleteWhenChoseItem
 
 	thumb_func_start PlayerCompleteOnSpecialAnimDone

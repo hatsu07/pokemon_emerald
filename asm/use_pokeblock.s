@@ -1151,7 +1151,7 @@ _081669E6:
 	bx r0
 	.align 2, 0
 _081669EC: .4byte 0x03002360
-_081669F0: .4byte 0x0203CB48
+_081669F0: .4byte gSpecialVar_ItemId
 _081669F4: .4byte CloseUsePokeblockMenu
 	thumb_func_end ShowPokeblockResults
 
