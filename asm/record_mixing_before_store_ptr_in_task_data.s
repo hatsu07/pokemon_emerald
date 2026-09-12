@@ -73,7 +73,7 @@ _080E644C: .4byte 0x00002E28
 _080E6450: .4byte 0x03001144
 _080E6454: .4byte 0x00002E68
 _080E6458: .4byte 0x03001148
-_080E645C: .4byte 0x02039C3C
+_080E645C: .4byte sRecordMixMail
 _080E6460: .4byte 0x0300114C
 _080E6464: .4byte 0x03005AF0
 _080E6468: .4byte 0x0000064C
@@ -258,14 +258,14 @@ PrepareExchangePacket: @ 0x080E6604
 	bl PrepareUnknownExchangePacket
 	b _080E66EA
 	.align 2, 0
-_080E662C: .4byte 0x02039CB8
+_080E662C: .4byte sSentRecord
 _080E6630:
 	ldr r0, _080E663C
 	ldr r0, [r0]
 	bl PrepareExchangePacketForRubySapphire
 	b _080E66EA
 	.align 2, 0
-_080E663C: .4byte 0x02039CB8
+_080E663C: .4byte sSentRecord
 _080E6640:
 	ldr r5, _080E66F0
 	ldr r0, [r5]
@@ -346,7 +346,7 @@ _080E66EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E66F0: .4byte 0x02039CB8
+_080E66F0: .4byte sSentRecord
 _080E66F4: .4byte 0x03001134
 _080E66F8: .4byte 0x03001138
 _080E66FC: .4byte 0x00001004
@@ -432,7 +432,7 @@ ReceiveExchangePacket: @ 0x080E6738
 	bl ReceiveGiftItem
 	b _080E6896
 	.align 2, 0
-_080E67CC: .4byte 0x02039CB4
+_080E67CC: .4byte sReceivedRecords
 _080E67D0: .4byte 0x00001230
 _080E67D4: .4byte 0x000010AC
 _080E67D8: .4byte 0x00001124
@@ -521,7 +521,7 @@ _080E6896:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E68A0: .4byte 0x02039CB4
+_080E68A0: .4byte sReceivedRecords
 _080E68A4: .4byte 0x00001444
 _080E68A8: .4byte 0x00001004
 _080E68AC: .4byte 0x00001044
@@ -658,9 +658,9 @@ _080E695C: .4byte .LTask_RecordMixing_Main_JumpTable
 	strh r0, [r5, #0x1e]
 	b _080E6AE2
 	.align 2, 0
-_080E69D0: .4byte 0x02039CB8
+_080E69D0: .4byte sSentRecord
 _080E69D4: .4byte 0x00001444
-_080E69D8: .4byte 0x02039CB4
+_080E69D8: .4byte sReceivedRecords
 _080E69DC: .4byte 0x00005110
 _080E69E0: .4byte gSpecialVar_0x8005
 _080E69E4: .4byte 0x03001130
@@ -781,8 +781,8 @@ _080E6AE2:
 	bx r0
 	.align 2, 0
 _080E6AE8: .4byte 0x03005B60
-_080E6AEC: .4byte 0x02039CB4
-_080E6AF0: .4byte 0x02039CB8
+_080E6AEC: .4byte sReceivedRecords
+_080E6AF0: .4byte sSentRecord
 _080E6AF4: .4byte 0x0300319C
 _080E6AF8: .4byte Task_ReturnToFieldRecordMixing
 	thumb_func_end Task_RecordMixing_Main
@@ -1018,9 +1018,9 @@ _080E6C68:
 	b _080E6D3E
 	.align 2, 0
 _080E6CC4: .4byte Task_SendPacket
-_080E6CC8: .4byte 0x02039CB8
+_080E6CC8: .4byte sSentRecord
 _080E6CCC: .4byte Task_CopyReceiveBuffer
-_080E6CD0: .4byte 0x02039CB4
+_080E6CD0: .4byte sReceivedRecords
 _080E6CD4: .4byte 0x0300115C
 _080E6CD8: .4byte 0x00001230
 _080E6CDC:
@@ -1050,9 +1050,9 @@ _080E6CDC:
 	str r0, [r1]
 	b _080E6D3E
 	.align 2, 0
-_080E6D14: .4byte 0x02039CB8
+_080E6D14: .4byte sSentRecord
 _080E6D18: .4byte Task_CopyReceiveBuffer
-_080E6D1C: .4byte 0x02039CB4
+_080E6D1C: .4byte sReceivedRecords
 _080E6D20: .4byte 0x0300115C
 _080E6D24: .4byte 0x00001444
 _080E6D28:

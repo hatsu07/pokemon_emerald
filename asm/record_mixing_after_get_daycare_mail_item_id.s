@@ -2059,7 +2059,7 @@ GetRecordMixingDaycareMail: @ 0x080E81E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8228: .4byte 0x02039C3C
+_080E8228: .4byte sRecordMixMail
 _080E822C: .4byte 0x03005AEC
 _080E8230: .4byte 0x0000310C
 _080E8234: .4byte 0x00003030
