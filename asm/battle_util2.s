@@ -391,7 +391,7 @@ BattlePalace_TryEscapeStatus: @ 0x08056E6C
 	mov sl, r1
 	b _08056E94
 	.align 2, 0
-_08056E88: .4byte 0x02023FD6
+_08056E88: .4byte gBattleCommunication
 _08056E8C:
 	mov r2, r8
 	cmp r2, #0
@@ -525,7 +525,7 @@ _08056F82:
 	b _0805700C
 	.align 2, 0
 _08056F90: .4byte 0xF7FFFFFF
-_08056F94: .4byte 0x02023FD6
+_08056F94: .4byte gBattleCommunication
 _08056F98: .4byte gBattlescriptCurrInstr
 _08056F9C: .4byte BattleScript_MoveUsedWokeUp
 _08056FA0:
@@ -619,7 +619,7 @@ _08057040:
 	.align 2, 0
 _08057054: .4byte gBattlescriptCurrInstr
 _08057058: .4byte BattleScript_MoveUsedUnfroze
-_0805705C: .4byte 0x02023FD6
+_0805705C: .4byte gBattleCommunication
 _08057060: .4byte gActiveBattler
 _08057064: .4byte gBattleMons + 0x4C
 	thumb_func_end BattlePalace_TryEscapeStatus

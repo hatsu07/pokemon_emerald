@@ -5274,7 +5274,7 @@ _0818C1F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C1F8: .4byte 0x02023FD6
+_0818C1F8: .4byte gBattleCommunication
 _0818C1FC: .4byte gBattlersCount
 _0818C200: .4byte gActiveBattler
 	thumb_func_end ChooseActionInBattlePalace

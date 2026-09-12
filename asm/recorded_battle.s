@@ -2699,7 +2699,7 @@ _08186164: .4byte 0x0203BA00
 _08186168: .4byte 0x0203C460
 _0818616C: .4byte gBattleMons
 _08186170: .4byte gBattleMons + 0x24
-_08186174: .4byte 0x02023F60
+_08186174: .4byte gDisableStructs
 _08186178: .4byte gBitTable
 _0818617C: .4byte gBattlerPartyIndexes
 _08186180: .4byte 0x02024190

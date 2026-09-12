@@ -2052,7 +2052,7 @@ _080580E4: .4byte 0x02024154
 _080580E8: .4byte gActiveBattler
 _080580EC: .4byte 0x03005AD4
 _080580F0: .4byte gBattleBufferA + 4
-_080580F4: .4byte 0x02023F60
+_080580F4: .4byte gDisableStructs
 _080580F8: .4byte gBitTable
 _080580FC: .4byte gBattleMons
 _08058100: .4byte gBattlerPartyIndexes

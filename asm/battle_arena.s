@@ -529,7 +529,7 @@ _081A529A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A52A0: .4byte 0x02023FD6
+_081A52A0: .4byte gBattleCommunication
 	thumb_func_end SpriteCb_JudgmentIcon
 
 	thumb_func_start BattleArena_InitPoints
@@ -647,7 +647,7 @@ _081A5378:
 	b _081A53C8
 	.align 2, 0
 _081A5380: .4byte gMoveResultFlags
-_081A5384: .4byte 0x02023FD6
+_081A5384: .4byte gBattleCommunication
 _081A5388:
 	movs r0, #6
 	ands r0, r1

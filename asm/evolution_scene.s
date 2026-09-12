@@ -1258,7 +1258,7 @@ Task_EvolutionScene: @ 0x0813E638
 _0813E6A8: .4byte 0x03005B60
 _0813E6AC: .4byte 0x02024190
 _0813E6B0: .4byte 0x03002360
-_0813E6B4: .4byte 0x02023FD6
+_0813E6B4: .4byte gBattleCommunication
 _0813E6B8:
 	lsls r1, r7, #2
 	adds r0, r1, r7
@@ -1464,7 +1464,7 @@ _0813E888:
 	b _0813ED1A
 	.align 2, 0
 _0813E8A4: .4byte 0x02037C74
-_0813E8A8: .4byte 0x02023FD6
+_0813E8A8: .4byte gBattleCommunication
 _0813E8AC: .4byte 0x03005B60
 _0813E8B0:
 	ldr r4, _0813E8E8
@@ -1493,7 +1493,7 @@ _0813E8C6:
 	strb r0, [r4, #2]
 	bl _0813F26C
 	.align 2, 0
-_0813E8E8: .4byte 0x02023FD6
+_0813E8E8: .4byte gBattleCommunication
 _0813E8EC: .4byte 0x0203A84C
 _0813E8F0:
 	ldr r4, _0813E920
@@ -1519,7 +1519,7 @@ _0813E906:
 	adds r1, r1, r5
 	b _0813ED1A
 	.align 2, 0
-_0813E920: .4byte 0x02023FD6
+_0813E920: .4byte gBattleCommunication
 _0813E924: .4byte 0x0203A84C
 _0813E928:
 	ldr r2, _0813E964
@@ -1553,7 +1553,7 @@ _0813E958:
 	b _0813ED1A
 	.align 2, 0
 _0813E964: .4byte 0x0203A84C
-_0813E968: .4byte 0x02023FD6
+_0813E968: .4byte gBattleCommunication
 _0813E96C:
 	bl LaunchTask_PreEvoSparklesSet2
 	ldr r1, _0813E980
@@ -1565,7 +1565,7 @@ _0813E96C:
 	adds r1, r1, r0
 	b _0813ED1A
 	.align 2, 0
-_0813E980: .4byte 0x02023FD6
+_0813E980: .4byte gBattleCommunication
 _0813E984: .4byte 0x03005B60
 _0813E988:
 	ldr r6, _0813E9B0
@@ -1588,7 +1588,7 @@ _0813E99E:
 	strb r0, [r6, #2]
 	b _0813EC5E
 	.align 2, 0
-_0813E9B0: .4byte 0x02023FD6
+_0813E9B0: .4byte gBattleCommunication
 _0813E9B4:
 	ldr r0, _0813E9DC
 	ldrb r1, [r0, #2]
@@ -1609,7 +1609,7 @@ _0813E9CA:
 	adds r1, r1, r5
 	b _0813ED1A
 	.align 2, 0
-_0813E9DC: .4byte 0x02023FD6
+_0813E9DC: .4byte gBattleCommunication
 _0813E9E0:
 	bl IsSEPlaying
 	lsls r0, r0, #0x18
@@ -1874,7 +1874,7 @@ _0813EC10:
 	adds r1, r1, r5
 	b _0813ED1A
 	.align 2, 0
-_0813EC30: .4byte 0x02023FD6
+_0813EC30: .4byte gBattleCommunication
 _0813EC34: .4byte 0x0006001C
 _0813EC38: .4byte 0x00007FFF
 .LTask_EvolutionScene_Case18:
@@ -2192,7 +2192,7 @@ _0813EEE8: .4byte gBattleStringsTable
 _0813EEEC: .4byte gDisplayedStringBattle
 _0813EEF0: .4byte 0x03005B60
 _0813EEF4: .4byte gText_BattleYesNoChoice
-_0813EEF8: .4byte 0x02023FD6
+_0813EEF8: .4byte gBattleCommunication
 _0813EEFC:
 	ldr r0, _0813EF88
 	ldrh r1, [r0, #0x2e]
@@ -2259,7 +2259,7 @@ _0813EF4C:
 	b _0813EFBA
 	.align 2, 0
 _0813EF88: .4byte 0x03002360
-_0813EF8C: .4byte 0x02023FD6
+_0813EF8C: .4byte gBattleCommunication
 _0813EF90: .4byte 0x03005B60
 _0813EF94:
 	ldr r0, _0813EFF0
@@ -2787,7 +2787,7 @@ _0813F3EC:
 _0813F430: .4byte 0x02037C74
 _0813F434: .4byte 0x020205AC
 _0813F438: .4byte 0x0203A84C
-_0813F43C: .4byte 0x02023FD6
+_0813F43C: .4byte gBattleCommunication
 _0813F440: .4byte 0x03005B60
 _0813F444: .4byte 0x00000603
 _0813F448:
@@ -2817,7 +2817,7 @@ _0813F45E:
 	strb r0, [r4, #2]
 	bl _0813FD8C
 	.align 2, 0
-_0813F480: .4byte 0x02023FD6
+_0813F480: .4byte gBattleCommunication
 _0813F484: .4byte 0x0203A84C
 _0813F488:
 	ldr r4, _0813F4B0
@@ -2839,7 +2839,7 @@ _0813F49E:
 	strb r0, [r4, #2]
 	b _0813F768
 	.align 2, 0
-_0813F4B0: .4byte 0x02023FD6
+_0813F4B0: .4byte gBattleCommunication
 _0813F4B4: .4byte 0x0203A84C
 _0813F4B8:
 	ldr r2, _0813F4EC
@@ -2869,7 +2869,7 @@ _0813F4E8:
 	b _0813F768
 	.align 2, 0
 _0813F4EC: .4byte 0x0203A84C
-_0813F4F0: .4byte 0x02023FD6
+_0813F4F0: .4byte gBattleCommunication
 _0813F4F4:
 	bl LaunchTask_PreEvoSparklesSet2
 	ldr r1, _0813F508
@@ -2881,7 +2881,7 @@ _0813F4F4:
 	adds r0, r0, r1
 	b _0813F770
 	.align 2, 0
-_0813F508: .4byte 0x02023FD6
+_0813F508: .4byte gBattleCommunication
 _0813F50C: .4byte 0x03005B60
 _0813F510:
 	ldr r6, _0813F538
@@ -2904,7 +2904,7 @@ _0813F526:
 	strb r0, [r6, #2]
 	b _0813F7AE
 	.align 2, 0
-_0813F538: .4byte 0x02023FD6
+_0813F538: .4byte gBattleCommunication
 _0813F53C:
 	ldr r0, _0813F55C
 	ldrb r1, [r0, #2]
@@ -2921,7 +2921,7 @@ _0813F552:
 	bl PlaySE
 	b _0813F768
 	.align 2, 0
-_0813F55C: .4byte 0x02023FD6
+_0813F55C: .4byte gBattleCommunication
 _0813F560:
 	bl IsSEPlaying
 	lsls r0, r0, #0x18
@@ -3162,7 +3162,7 @@ _0813F770:
 	strh r1, [r0, #8]
 	b _0813FD8C
 	.align 2, 0
-_0813F778: .4byte 0x02023FD6
+_0813F778: .4byte gBattleCommunication
 _0813F77C: .4byte 0x020205AC
 _0813F780: .4byte 0x0203A84C
 _0813F784: .4byte 0x0004001C
@@ -3472,7 +3472,7 @@ _0813FA20: .4byte gBattleStringsTable
 _0813FA24: .4byte gDisplayedStringBattle
 _0813FA28: .4byte 0x03005B60
 _0813FA2C: .4byte gEvolutionSceneWindowTemplate
-_0813FA30: .4byte 0x02023FD6
+_0813FA30: .4byte gBattleCommunication
 _0813FA34:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -3526,7 +3526,7 @@ _0813FA90:
 	bl BeginNormalPaletteFade
 	b _0813FD8C
 	.align 2, 0
-_0813FA9C: .4byte 0x02023FD6
+_0813FA9C: .4byte gBattleCommunication
 _0813FAA0: .4byte gBattleStringsTable
 _0813FAA4: .4byte gDisplayedStringBattle
 _0813FAA8: .4byte 0x03005B60
@@ -3553,7 +3553,7 @@ _0813FAAC:
 	strh r1, [r0, #0x14]
 	b _0813FD8C
 	.align 2, 0
-_0813FADC: .4byte 0x02023FD6
+_0813FADC: .4byte gBattleCommunication
 _0813FAE0: .4byte gBattleStringsTable
 _0813FAE4: .4byte gDisplayedStringBattle
 _0813FAE8: .4byte 0x03005B60

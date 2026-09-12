@@ -5601,7 +5601,7 @@ _0813324E:
 	b _0813328E
 	.align 2, 0
 _0813326C: .4byte gBattlerTarget
-_08133270: .4byte 0x02023F60
+_08133270: .4byte gDisableStructs
 _08133274:
 	cmp r0, #1
 	beq _0813327E
@@ -5632,7 +5632,7 @@ _0813328E:
 	str r1, [r4]
 	b _081332B0
 	.align 2, 0
-_081332A8: .4byte 0x02023F60
+_081332A8: .4byte gDisableStructs
 _081332AC:
 	adds r0, r2, #7
 	str r0, [r5]
@@ -5673,7 +5673,7 @@ _081332D0:
 	beq _08133318
 	b _0813333C
 	.align 2, 0
-_081332F0: .4byte 0x02023F60
+_081332F0: .4byte gDisableStructs
 _081332F4: .4byte gActiveBattler
 _081332F8: .4byte 0x0202414C
 _081332FC:
@@ -5705,7 +5705,7 @@ _08133318:
 	str r1, [r4]
 	b _08133340
 	.align 2, 0
-_08133330: .4byte 0x02023F60
+_08133330: .4byte gDisableStructs
 _08133334: .4byte gActiveBattler
 _08133338: .4byte 0x0202414C
 _0813333C:
@@ -6006,7 +6006,7 @@ _0813353E:
 	.align 2, 0
 _08133560: .4byte gBattlerTarget
 _08133564: .4byte 0x0202414C
-_08133568: .4byte 0x02023F60
+_08133568: .4byte gDisableStructs
 	thumb_func_end BattleAICmd_is_first_turn_for
 
 	thumb_func_start BattleAICmd_get_stockpile_count
@@ -6046,7 +6046,7 @@ _0813358A:
 	.align 2, 0
 _081335AC: .4byte gBattlerTarget
 _081335B0: .4byte 0x0202414C
-_081335B4: .4byte 0x02023F60
+_081335B4: .4byte gDisableStructs
 	thumb_func_end BattleAICmd_get_stockpile_count
 
 	thumb_func_start BattleAICmd_is_double_battle
@@ -6219,7 +6219,7 @@ _081336CE:
 	.align 2, 0
 _081336F0: .4byte gBattlerTarget
 _081336F4: .4byte 0x0202414C
-_081336F8: .4byte 0x02023F60
+_081336F8: .4byte gDisableStructs
 	thumb_func_end BattleAICmd_get_protect_count
 
 	thumb_func_start BattleAICmd_nullsub_53
@@ -6464,7 +6464,7 @@ BattleAICmd_if_target_taunted: @ 0x08133860
 	str r1, [r3]
 	b _081338A8
 	.align 2, 0
-_08133894: .4byte 0x02023F60
+_08133894: .4byte gDisableStructs
 _08133898: .4byte gBattlerTarget
 _0813389C: .4byte 0x0203A804
 _081338A0:
@@ -6508,7 +6508,7 @@ BattleAICmd_if_target_not_taunted: @ 0x081338B0
 	str r1, [r3]
 	b _081338F8
 	.align 2, 0
-_081338E4: .4byte 0x02023F60
+_081338E4: .4byte gDisableStructs
 _081338E8: .4byte gBattlerTarget
 _081338EC: .4byte 0x0203A804
 _081338F0:

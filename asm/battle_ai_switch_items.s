@@ -42,7 +42,7 @@ ShouldSwitchIfPerishSong: @ 0x080627DC
 	.align 2, 0
 _08062824: .4byte gStatuses3
 _08062828: .4byte gActiveBattler
-_0806282C: .4byte 0x02023F60
+_0806282C: .4byte gDisableStructs
 _08062830: .4byte 0x02024140
 _08062834:
 	movs r0, #0
@@ -2928,7 +2928,7 @@ _08063EB6:
 	.align 2, 0
 _08063ECC: .4byte gActiveBattler
 _08063ED0: .4byte 0x02024140
-_08063ED4: .4byte 0x02023F60
+_08063ED4: .4byte gDisableStructs
 .LShouldUseItem_Case4:
 	ldr r4, _08063F40
 	ldrb r0, [r4]
@@ -2983,7 +2983,7 @@ _08063F0C:
 	b _08063F62
 	.align 2, 0
 _08063F40: .4byte gActiveBattler
-_08063F44: .4byte 0x02023F60
+_08063F44: .4byte gDisableStructs
 _08063F48: .4byte gSideTimers
 _08063F4C: .4byte 0x02024140
 _08063F50: .4byte 0x0202414C

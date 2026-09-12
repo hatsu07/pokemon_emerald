@@ -56,11 +56,11 @@ BattleScript_SuccessBallThrow:
 	bs_trysetcaughtmondexflags 0x0828A32D
 	bs_printstring 0x010F
 	bs_waitstate
-	bs_setbyte 0x02023FD6, 0x00
+	bs_setbyte gBattleCommunication, 0x00
 	bs_displaydexinfo
 	bs_printstring 0x010D
 	bs_waitstate
-	bs_setbyte 0x02023FD6, 0x00
+	bs_setbyte gBattleCommunication, 0x00
 	bs_trygivecaughtmonnick 0x0828A34A
 	bs_givecaughtmon
 	bs_printfromtable 0x085ABAE6

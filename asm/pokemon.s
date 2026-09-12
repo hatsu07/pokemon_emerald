@@ -9772,7 +9772,7 @@ _0806C302:
 _0806C308: .4byte 0x03002360
 _0806C30C: .4byte 0x00000439
 _0806C310: .4byte gBattleMons
-_0806C314: .4byte 0x02023F60
+_0806C314: .4byte gDisableStructs
 _0806C318: .4byte gBitTable
 _0806C31C:
 	ldr r6, [sp, #0x14]
@@ -9918,7 +9918,7 @@ _0806C43C:
 _0806C444: .4byte 0x03002360
 _0806C448: .4byte 0x00000439
 _0806C44C: .4byte gBattleMons
-_0806C450: .4byte 0x02023F60
+_0806C450: .4byte gDisableStructs
 _0806C454: .4byte gBitTable
 _0806C458:
 	mov r0, r8
