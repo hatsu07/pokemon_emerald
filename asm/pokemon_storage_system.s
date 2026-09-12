@@ -9771,7 +9771,7 @@ ClearSavedCursorPos: @ 0x080CD488
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080CD490: .4byte 0x02039A1E
+_080CD490: .4byte sSavedCursorPosition
 	thumb_func_end ClearSavedCursorPos
 
 	thumb_func_start SaveCursorPos
@@ -9782,7 +9782,7 @@ SaveCursorPos: @ 0x080CD494
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_080CD4A0: .4byte 0x02039A1E
+_080CD4A0: .4byte sSavedCursorPosition
 _080CD4A4: .4byte sCursorPosition
 	thumb_func_end SaveCursorPos
 
@@ -9792,7 +9792,7 @@ GetSavedCursorPos: @ 0x080CD4A8
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080CD4B0: .4byte 0x02039A1E
+_080CD4B0: .4byte sSavedCursorPosition
 	thumb_func_end GetSavedCursorPos
 
 	thumb_func_start InitMonPlaceChange
@@ -14598,7 +14598,7 @@ MultiMove_Init: @ 0x080CFA04
 	movs r0, #1
 	b _080CFA52
 	.align 2, 0
-_080CFA40: .4byte 0x02039A20
+_080CFA40: .4byte sMultiMove
 _080CFA44: .4byte 0x00000974
 _080CFA48: .4byte sPokemonStorageWindowTemplate_MultiMove
 _080CFA4C: .4byte sPSSData
@@ -14622,7 +14622,7 @@ _080CFA66:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CFA6C: .4byte 0x02039A20
+_080CFA6C: .4byte sMultiMove
 	thumb_func_end MultiMove_Free
 
 	thumb_func_start MultiMove_SetFunction
@@ -14635,7 +14635,7 @@ MultiMove_SetFunction: @ 0x080CFA70
 	strb r3, [r0, #1]
 	bx lr
 	.align 2, 0
-_080CFA80: .4byte 0x02039A20
+_080CFA80: .4byte sMultiMove
 	thumb_func_end MultiMove_SetFunction
 
 	thumb_func_start MultiMove_RunFunction
@@ -14652,7 +14652,7 @@ MultiMove_RunFunction: @ 0x080CFA84
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080CFA9C: .4byte 0x02039A20
+_080CFA9C: .4byte sMultiMove
 _080CFAA0: .4byte .LMultiMove_RunFunction_JumpTable
 .LMultiMove_RunFunction_JumpTable: @ jump table
 	.4byte .LMultiMove_RunFunction_Case0 @ case 0
@@ -14705,7 +14705,7 @@ MultiMove_Start: @ 0x080CFAEC
 	beq _080CFB0E
 	b _080CFBD8
 	.align 2, 0
-_080CFB04: .4byte 0x02039A20
+_080CFB04: .4byte sMultiMove
 _080CFB08:
 	cmp r0, #2
 	beq _080CFBC4
@@ -14821,7 +14821,7 @@ MultiMove_Cancel: @ 0x080CFBE4
 	beq _080CFC06
 	b _080CFC48
 	.align 2, 0
-_080CFBFC: .4byte 0x02039A20
+_080CFBFC: .4byte sMultiMove
 _080CFC00:
 	cmp r0, #2
 	beq _080CFC22
@@ -14875,7 +14875,7 @@ MultiMove_ChangeSelection: @ 0x080CFC50
 	beq _080CFCAC
 	b _080CFCB6
 	.align 2, 0
-_080CFC64: .4byte 0x02039A20
+_080CFC64: .4byte sMultiMove
 _080CFC68:
 	bl UpdateCursorPos
 	lsls r0, r0, #0x18
@@ -14935,7 +14935,7 @@ MultiMove_GrabSelection: @ 0x080CFCC0
 	beq _080CFCE2
 	b _080CFD38
 	.align 2, 0
-_080CFCD8: .4byte 0x02039A20
+_080CFCD8: .4byte sMultiMove
 _080CFCDC:
 	cmp r0, #2
 	beq _080CFD1A
@@ -15025,7 +15025,7 @@ MultiMove_PlaceMons: @ 0x080CFD68
 	beq _080CFD8E
 	b _080CFE16
 	.align 2, 0
-_080CFD80: .4byte 0x02039A20
+_080CFD80: .4byte sMultiMove
 _080CFD84:
 	cmp r0, #2
 	beq _080CFDD2
@@ -15129,7 +15129,7 @@ _080CFE40:
 	movs r0, #0
 	b _080CFE90
 	.align 2, 0
-_080CFE58: .4byte 0x02039A20
+_080CFE58: .4byte sMultiMove
 _080CFE5C:
 	ldr r0, _080CFE78
 	ldr r1, [r0]
@@ -15145,7 +15145,7 @@ _080CFE5C:
 	movs r0, #0
 	b _080CFE90
 	.align 2, 0
-_080CFE78: .4byte 0x02039A20
+_080CFE78: .4byte sMultiMove
 _080CFE7C:
 	ldr r0, _080CFE98
 	ldr r1, [r0]
@@ -15162,7 +15162,7 @@ _080CFE90:
 	bl MultiMove_InitMove
 	b _080CFEC4
 	.align 2, 0
-_080CFE98: .4byte 0x02039A20
+_080CFE98: .4byte sMultiMove
 _080CFE9C:
 	ldr r0, _080CFEB0
 	ldr r1, [r0]
@@ -15175,7 +15175,7 @@ _080CFEAA:
 	movs r0, #0
 	b _080CFEC6
 	.align 2, 0
-_080CFEB0: .4byte 0x02039A20
+_080CFEB0: .4byte sMultiMove
 _080CFEB4:
 	adds r0, r2, #1
 	strb r0, [r1, #8]
@@ -15276,7 +15276,7 @@ _080CFF64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CFF6C: .4byte 0x02039A20
+_080CFF6C: .4byte sMultiMove
 	thumb_func_end MultiMove_UpdateSelectedIcons
 
 	thumb_func_start MultiMove_SelectColumn
@@ -15529,7 +15529,7 @@ MultiMove_InitMove: @ 0x080D0124
 	strh r2, [r3, #0x10]
 	bx lr
 	.align 2, 0
-_080D0130: .4byte 0x02039A20
+_080D0130: .4byte sMultiMove
 	thumb_func_end MultiMove_InitMove
 
 	thumb_func_start MultiMove_UpdateMove
@@ -15560,7 +15560,7 @@ _080D015E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D0168: .4byte 0x02039A20
+_080D0168: .4byte sMultiMove
 	thumb_func_end MultiMove_UpdateMove
 
 	thumb_func_start MultiMove_GetMonsFromSelection
@@ -15676,7 +15676,7 @@ _080D0230:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0240: .4byte 0x02039A20
+_080D0240: .4byte sMultiMove
 	thumb_func_end MultiMove_GetMonsFromSelection
 
 	thumb_func_start MultiMove_RemoveMonsFromBox
@@ -15741,7 +15741,7 @@ _080D02AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D02B8: .4byte 0x02039A20
+_080D02B8: .4byte sMultiMove
 	thumb_func_end MultiMove_RemoveMonsFromBox
 
 	thumb_func_start MultiMove_CreatePlacedMonIcons
@@ -15819,7 +15819,7 @@ _080D0338:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0348: .4byte 0x02039A20
+_080D0348: .4byte sMultiMove
 	thumb_func_end MultiMove_CreatePlacedMonIcons
 
 	thumb_func_start MultiMove_SetPlacedMonData
@@ -15912,7 +15912,7 @@ _080D03E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D03F8: .4byte 0x02039A20
+_080D03F8: .4byte sMultiMove
 	thumb_func_end MultiMove_SetPlacedMonData
 
 	thumb_func_start MultiMove_ResetBg
@@ -15963,7 +15963,7 @@ MultiMove_GetOrigin: @ 0x080D0444
 	lsrs r0, r0, #0x18
 	bx lr
 	.align 2, 0
-_080D045C: .4byte 0x02039A20
+_080D045C: .4byte sMultiMove
 	thumb_func_end MultiMove_GetOrigin
 
 	thumb_func_start MultiMove_CanPlaceSelection
@@ -16023,7 +16023,7 @@ _080D04A4:
 	movs r0, #0
 	b _080D04F0
 	.align 2, 0
-_080D04CC: .4byte 0x02039A20
+_080D04CC: .4byte sMultiMove
 _080D04D0:
 	adds r0, r7, #1
 	lsls r0, r0, #0x18
@@ -19497,8 +19497,8 @@ _080D1E82:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1E88: .4byte 0x02039A24
-_080D1E8C: .4byte 0x02039A28
+_080D1E88: .4byte sTilemapUtil
+_080D1E8C: .4byte sNumTilemapUtilIds
 	thumb_func_end TilemapUtil_Init
 
 	thumb_func_start TilemapUtil_Free
@@ -19510,7 +19510,7 @@ TilemapUtil_Free: @ 0x080D1E90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1EA0: .4byte 0x02039A24
+_080D1EA0: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_Free
 
 	thumb_func_start TilemapUtil_UpdateAll
@@ -19545,8 +19545,8 @@ _080D1ED4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1EDC: .4byte 0x02039A28
-_080D1EE0: .4byte 0x02039A24
+_080D1EDC: .4byte sNumTilemapUtilIds
+_080D1EE0: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_UpdateAll
 
 	thumb_func_start TilemapUtil_SetMap
@@ -19625,8 +19625,8 @@ TilemapUtil_SetMap: @ 0x080D1EE4
 	movs r0, #1
 	b _080D1F8E
 	.align 2, 0
-_080D1F7C: .4byte 0x02039A28
-_080D1F80: .4byte 0x02039A24
+_080D1F7C: .4byte sNumTilemapUtilIds
+_080D1F80: .4byte sTilemapUtil
 _080D1F84: .4byte sPokemonStorageTilemapDimensions
 _080D1F88:
 	adds r1, r5, #0
@@ -19674,7 +19674,7 @@ _080D1FCC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1FDC: .4byte 0x02039A24
+_080D1FDC: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_SetMap
 
 	thumb_func_start TilemapUtil_SetSavedMap
@@ -19701,8 +19701,8 @@ _080D2004:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2008: .4byte 0x02039A28
-_080D200C: .4byte 0x02039A24
+_080D2008: .4byte sNumTilemapUtilIds
+_080D200C: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_SetSavedMap
 
 	thumb_func_start TilemapUtil_SetPos
@@ -19734,8 +19734,8 @@ _080D203C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2044: .4byte 0x02039A28
-_080D2048: .4byte 0x02039A24
+_080D2044: .4byte sNumTilemapUtilIds
+_080D2048: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_SetPos
 
 	thumb_func_start TilemapUtil_SetRect
@@ -19774,8 +19774,8 @@ _080D2086:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D208C: .4byte 0x02039A28
-_080D2090: .4byte 0x02039A24
+_080D208C: .4byte sNumTilemapUtilIds
+_080D2090: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_SetRect
 
 	thumb_func_start TilemapUtil_Move
@@ -19805,8 +19805,8 @@ _080D20B6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080D20C0: .4byte 0x02039A28
-_080D20C4: .4byte 0x02039A24
+_080D20C0: .4byte sNumTilemapUtilIds
+_080D20C4: .4byte sTilemapUtil
 _080D20C8: .4byte .LTilemapUtil_Move_JumpTable
 .LTilemapUtil_Move_JumpTable: @ jump table
 	.4byte .LTilemapUtil_Move_Case0 @ case 0
@@ -19831,7 +19831,7 @@ _080D20C8: .4byte .LTilemapUtil_Move_JumpTable
 	subs r0, r0, r2
 	b _080D211E
 	.align 2, 0
-_080D2100: .4byte 0x02039A24
+_080D2100: .4byte sTilemapUtil
 .LTilemapUtil_Move_Case1:
 	ldr r4, _080D2124
 	ldr r0, [r4]
@@ -19851,7 +19851,7 @@ _080D211E:
 	adds r2, r3, #0
 	b _080D21A0
 	.align 2, 0
-_080D2124: .4byte 0x02039A24
+_080D2124: .4byte sTilemapUtil
 .LTilemapUtil_Move_Case2:
 	ldr r4, _080D2144
 	ldr r0, [r4]
@@ -19868,7 +19868,7 @@ _080D2124: .4byte 0x02039A24
 	subs r0, r0, r2
 	b _080D2162
 	.align 2, 0
-_080D2144: .4byte 0x02039A24
+_080D2144: .4byte sTilemapUtil
 .LTilemapUtil_Move_Case3:
 	ldr r4, _080D2168
 	ldr r0, [r4]
@@ -19888,7 +19888,7 @@ _080D2162:
 	adds r2, r3, #0
 	b _080D21A0
 	.align 2, 0
-_080D2168: .4byte 0x02039A24
+_080D2168: .4byte sTilemapUtil
 .LTilemapUtil_Move_Case4:
 	ldr r3, _080D2184
 	ldr r0, [r3]
@@ -19903,7 +19903,7 @@ _080D2168: .4byte 0x02039A24
 	strh r0, [r1, #0x14]
 	b _080D219E
 	.align 2, 0
-_080D2184: .4byte 0x02039A24
+_080D2184: .4byte sTilemapUtil
 .LTilemapUtil_Move_Case5:
 	ldr r3, _080D21B4
 	ldr r0, [r3]
@@ -19931,7 +19931,7 @@ _080D21AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D21B4: .4byte 0x02039A24
+_080D21B4: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_Move
 
 	thumb_func_start TilemapUtil_Update
@@ -19969,8 +19969,8 @@ _080D21F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D21F8: .4byte 0x02039A28
-_080D21FC: .4byte 0x02039A24
+_080D21F8: .4byte sNumTilemapUtilIds
+_080D21FC: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_Update
 
 	thumb_func_start TilemapUtil_DrawPrev
@@ -20051,7 +20051,7 @@ _080D2284:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2294: .4byte 0x02039A24
+_080D2294: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_DrawPrev
 
 	thumb_func_start TilemapUtil_Draw
@@ -20132,7 +20132,7 @@ _080D231C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D232C: .4byte 0x02039A24
+_080D232C: .4byte sTilemapUtil
 	thumb_func_end TilemapUtil_Draw
 
 	thumb_func_start PokemonStorageTransferUtil_Init
@@ -20145,7 +20145,7 @@ PokemonStorageTransferUtil_Init: @ 0x080D2330
 	strb r1, [r0, #4]
 	bx lr
 	.align 2, 0
-_080D2340: .4byte 0x02039A2C
+_080D2340: .4byte sUnkUtil
 	thumb_func_end PokemonStorageTransferUtil_Init
 
 	thumb_func_start UnkUtil_Run
@@ -20187,7 +20187,7 @@ _080D2382:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D2388: .4byte 0x02039A2C
+_080D2388: .4byte sUnkUtil
 	thumb_func_end UnkUtil_Run
 
 	thumb_func_start UnkUtil_CpuAdd
@@ -20257,7 +20257,7 @@ UnkUtil_CpuAdd: @ 0x080D238C
 	movs r0, #1
 	b _080D2416
 	.align 2, 0
-_080D240C: .4byte 0x02039A2C
+_080D240C: .4byte sUnkUtil
 _080D2410: .4byte UnkUtil_CpuRun
 _080D2414:
 	movs r0, #0
@@ -20346,7 +20346,7 @@ UnkUtil_DmaAdd: @ 0x080D2460
 	movs r0, #1
 	b _080D24B6
 	.align 2, 0
-_080D24AC: .4byte 0x02039A2C
+_080D24AC: .4byte sUnkUtil
 _080D24B0: .4byte PokemonStorageTransferUtil_DmaFillRows
 _080D24B4:
 	movs r0, #0

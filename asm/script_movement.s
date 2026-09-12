@@ -415,7 +415,7 @@ npc_obj_offscreen_culling_and_flag_update: @ 0x080D2E5C
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_080D2E68: .4byte 0x02039A30
+_080D2E68: .4byte sMovementScripts
 	thumb_func_end npc_obj_offscreen_culling_and_flag_update
 
 	thumb_func_start GetMovementScript
@@ -427,7 +427,7 @@ GetMovementScript: @ 0x080D2E6C
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_080D2E78: .4byte 0x02039A30
+_080D2E78: .4byte sMovementScripts
 	thumb_func_end GetMovementScript
 
 	thumb_func_start ScriptMovement_AddNewMovement
