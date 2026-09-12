@@ -2805,9 +2805,9 @@ _08151344:
 	bx r0
 	.align 2, 0
 _08151354: .4byte 0x0203A878
-_08151358: .4byte 0x0203A87E
-_0815135C: .4byte 0x0203A87C
-_08151360: .4byte 0x0203A87D
+_08151358: .4byte sGroundSegmentY_Up
+_0815135C: .4byte sGroundX_Up
+_08151360: .4byte sGroundY_Up
 	thumb_func_end DrawNextGroundSegmentGoingUp
 
 	thumb_func_start DrawNextGroundSegmentGoingDown
@@ -2963,7 +2963,7 @@ _08151482:
 	bx r0
 	.align 2, 0
 _08151494: .4byte 0x0203A878
-_08151498: .4byte 0x0203A881
-_0815149C: .4byte 0x0203A87F
-_081514A0: .4byte 0x0203A880
+_08151498: .4byte sGroundSegmentY_Down
+_0815149C: .4byte sGroundX_Down
+_081514A0: .4byte sGroundY_Down
 	thumb_func_end DrawNextGroundSegmentGoingDown

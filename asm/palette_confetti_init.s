@@ -39,7 +39,7 @@ _081521DA:
 	movs r0, #0
 	b _08152220
 	.align 2, 0
-_081521E0: .4byte 0x0203A884
+_081521E0: .4byte sConfettiWork
 _081521E4:
 	strb r4, [r1]
 	cmp r5, r4

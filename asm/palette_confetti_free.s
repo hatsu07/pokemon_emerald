@@ -16,7 +16,7 @@ ConfettiUtil_Free: @ 0x08152230
 	movs r0, #0
 	b _081522A0
 	.align 2, 0
-_08152244: .4byte 0x0203A884
+_08152244: .4byte sConfettiWork
 _08152248:
 	ldrb r2, [r2]
 	cmp r3, r2

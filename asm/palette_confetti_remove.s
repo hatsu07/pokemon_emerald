@@ -27,7 +27,7 @@ _081525CE:
 	movs r0, #0xff
 	b _08152618
 	.align 2, 0
-_081525D4: .4byte 0x0203A884
+_081525D4: .4byte sConfettiWork
 _081525D8:
 	adds r0, r2, #0
 	movs r1, #0

@@ -22,7 +22,7 @@ _081522C8:
 	movs r0, #0
 	b _081523AE
 	.align 2, 0
-_081522CC: .4byte 0x0203A884
+_081522CC: .4byte sConfettiWork
 _081522D0:
 	ldrb r1, [r1]
 	cmp r6, r1
@@ -151,5 +151,5 @@ _081523BC: .4byte 0xFFFFFE00
 _081523C0: .4byte 0x000003FF
 _081523C4: .4byte 0xFFFFFC00
 _081523C8: .4byte 0x03002598
-_081523CC: .4byte 0x0203A884
+_081523CC: .4byte sConfettiWork
 	thumb_func_end ConfettiUtil_Update

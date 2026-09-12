@@ -44,7 +44,7 @@ ConfettiUtil_AddNew: @ 0x081524A0
 	bne _0815250C
 	b _0815253A
 	.align 2, 0
-_081524EC: .4byte 0x0203A884
+_081524EC: .4byte sConfettiWork
 _081524F0:
 	adds r5, r2, #0
 	adds r0, r5, #0

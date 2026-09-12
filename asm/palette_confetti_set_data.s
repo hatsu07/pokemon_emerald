@@ -36,7 +36,7 @@ _08152484:
 	movs r0, #0xff
 	b _08152498
 	.align 2, 0
-_08152488: .4byte 0x0203A884
+_08152488: .4byte sConfettiWork
 _0815248C:
 	lsls r1, r4, #1
 	adds r0, r2, #0

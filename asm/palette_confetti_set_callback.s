@@ -31,7 +31,7 @@ ConfettiUtil_SetCallback: @ 0x08152414
 	adds r0, r2, #0
 	b _0815244A
 	.align 2, 0
-_08152444: .4byte 0x0203A884
+_08152444: .4byte sConfettiWork
 _08152448:
 	movs r0, #0xff
 _0815244A:
