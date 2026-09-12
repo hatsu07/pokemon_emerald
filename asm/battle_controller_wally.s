@@ -3919,7 +3919,7 @@ _0816A1F8: .4byte gBattle_BG0_X
 _0816A1FC: .4byte gBattle_BG0_Y
 _0816A200: .4byte 0x02023D08
 _0816A204: .4byte 0x02022D0A
-_0816A208: .4byte 0x02022AE0
+_0816A208: .4byte gDisplayedStringBattle
 _0816A20C: .4byte 0x03005AC0
 _0816A210: .4byte WallyHandleChosenMonReturnValue
 	thumb_func_end WallyHandlePrintString
@@ -4018,7 +4018,7 @@ _0816A2CC: .4byte HandleChooseActionAfterDma3
 _0816A2D0: .4byte gText_BattleMenu
 _0816A2D4: .4byte 0x02024150
 _0816A2D8: .4byte gText_WhatWillWallyDo
-_0816A2DC: .4byte 0x02022AE0
+_0816A2DC: .4byte gDisplayedStringBattle
 	thumb_func_end WallyHandleChooseAction
 
 	thumb_func_start WallyHandleUnknownYesNoBox

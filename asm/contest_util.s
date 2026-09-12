@@ -309,7 +309,7 @@ LoadContestMonName: @ 0x080F626C
 	b _080F6296
 	.align 2, 0
 _080F6288: .4byte 0x02039BC5
-_080F628C: .4byte 0x02022AE0
+_080F628C: .4byte gDisplayedStringBattle
 _080F6290: .4byte gText_ColorDarkGray
 _080F6294:
 	ldr r5, _080F62E0
@@ -346,7 +346,7 @@ _080F62BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F62E0: .4byte 0x02022AE0
+_080F62E0: .4byte gDisplayedStringBattle
 _080F62E4: .4byte 0x02039AA2
 _080F62E8: .4byte 0x02039BC5
 _080F62EC: .4byte gText_ColorDarkGray
@@ -2529,7 +2529,7 @@ _080F74B4: .4byte 0x020205AC
 _080F74B8: .4byte 0x06010000
 _080F74BC: .4byte 0x02039D00
 _080F74C0: .4byte 0x05000400
-_080F74C4: .4byte 0x02022AE0
+_080F74C4: .4byte gDisplayedStringBattle
 _080F74C8: .4byte gContestLink80F57C4Data_085CC4E4
 _080F74CC: .4byte sContestResultsTextWindowGfx
 _080F74D0: .4byte 0x04000008

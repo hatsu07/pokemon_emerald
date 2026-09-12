@@ -11370,7 +11370,7 @@ _0819410C:
 _0819414C: .4byte gText_BattleTourney
 _08194150: .4byte 0x03005AF0
 _08194154: .4byte 0x00000D24
-_08194158: .4byte 0x02022AE0
+_08194158: .4byte gDisplayedStringBattle
 _0819415C: .4byte 0x00000D25
 _08194160: .4byte 0x00000CB2
 _08194164:
@@ -11587,7 +11587,7 @@ _081942E0:
 	b _0819430E
 	.align 2, 0
 _08194304: .4byte gBattleDomeTrainerNamePositions
-_08194308: .4byte 0x02022AE0
+_08194308: .4byte gDisplayedStringBattle
 _0819430C:
 	movs r0, #4
 _0819430E:
@@ -11631,7 +11631,7 @@ _0819434A:
 	strh r0, [r1, #8]
 	b _08194466
 	.align 2, 0
-_0819435C: .4byte 0x02022AE0
+_0819435C: .4byte gDisplayedStringBattle
 _08194360: .4byte gBattleDomeTrainerNamePositions
 _08194364: .4byte gBattleDomeTrainerNameYCoords
 _08194368: .4byte 0x03005B60
@@ -11964,7 +11964,7 @@ _0819460C: .4byte 0x02037C74
 _08194610: .4byte 0x02021C40
 _08194614: .4byte 0x03005AF0
 _08194618: .4byte 0x00000D24
-_0819461C: .4byte 0x02022AE0
+_0819461C: .4byte gDisplayedStringBattle
 _08194620: .4byte 0x00000D25
 _08194624: .4byte 0x00000CB2
 _08194628: .4byte gBattleDomeTrainerNamePositions
@@ -11993,7 +11993,7 @@ _08194636:
 	movs r0, #2
 	b _0819466A
 	.align 2, 0
-_0819465C: .4byte 0x02022AE0
+_0819465C: .4byte gDisplayedStringBattle
 _08194660:
 	ldr r0, _081946BC
 	ldr r1, _081946C0
@@ -12044,7 +12044,7 @@ _081946BA:
 	b _0819473C
 	.align 2, 0
 _081946BC: .4byte 0x02021C40
-_081946C0: .4byte 0x02022AE0
+_081946C0: .4byte gDisplayedStringBattle
 _081946C4: .4byte gBattleDomeTrainerNamePositions
 _081946C8: .4byte gBattleDomeTrainerNameYCoords
 _081946CC: .4byte 0x03005AF0

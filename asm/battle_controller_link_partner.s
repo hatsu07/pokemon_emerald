@@ -4741,7 +4741,7 @@ _0814D68C: .4byte gBattle_BG0_X
 _0814D690: .4byte gBattle_BG0_Y
 _0814D694: .4byte 0x02023D08
 _0814D698: .4byte 0x02022D0A
-_0814D69C: .4byte 0x02022AE0
+_0814D69C: .4byte gDisplayedStringBattle
 _0814D6A0: .4byte 0x03005AC0
 _0814D6A4: .4byte LinkPartnerHandlePlaySE
 	thumb_func_end LinkPartnerHandlePrintString

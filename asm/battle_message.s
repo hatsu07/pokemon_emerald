@@ -762,7 +762,7 @@ _0814E768:
 	strb r0, [r1]
 	b _0814E78E
 	.align 2, 0
-_0814E778: .4byte 0x02022AE0
+_0814E778: .4byte gDisplayedStringBattle
 _0814E77C:
 	ldr r1, _0814E79C
 	adds r0, r6, #0
@@ -792,7 +792,7 @@ TryGetStatusString: @ 0x0814E7A0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814E7AC: .4byte 0x02022AE0
+_0814E7AC: .4byte gDisplayedStringBattle
 	thumb_func_end TryGetStatusString
 
 	thumb_func_start BattleStringExpandPlaceholdersToDisplayedString

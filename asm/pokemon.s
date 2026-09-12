@@ -10803,7 +10803,7 @@ _0806CB20: .4byte 0x0202415C
 _0806CB24: .4byte gPokemonData_085A9D39
 _0806CB28: .4byte 0x02023EAF
 _0806CB2C: .4byte gPokemonData_085A9D15
-_0806CB30: .4byte 0x02022AE0
+_0806CB30: .4byte gDisplayedStringBattle
 	thumb_func_end UseStatIncreaseItem
 
 	thumb_func_start GetNature

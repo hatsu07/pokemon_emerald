@@ -893,7 +893,7 @@ _08159950: .4byte gBattle_BG0_X
 _08159954: .4byte gBattle_BG0_Y
 _08159958: .4byte 0x02023D08
 _0815995C: .4byte 0x02022D0A
-_08159960: .4byte 0x02022AE0
+_08159960: .4byte gDisplayedStringBattle
 _08159964: .4byte 0x03005AC0
 _08159968: .4byte SafariCompleteOnInactiveTextPrinter
 	thumb_func_end SafariHandlePrintString
@@ -992,7 +992,7 @@ _08159A24: .4byte SafariHandleChooseActionAfterDma3
 _08159A28: .4byte gBattleControllerSafariData_085ABB86
 _08159A2C: .4byte 0x02024150
 _08159A30: .4byte gText_WhatWillPkmnDo2
-_08159A34: .4byte 0x02022AE0
+_08159A34: .4byte gDisplayedStringBattle
 	thumb_func_end SafariHandleChooseAction
 
 	thumb_func_start SafariHandleUnknownYesNoBox

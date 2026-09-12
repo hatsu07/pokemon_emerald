@@ -3879,7 +3879,7 @@ _08073B56:
 	ldr r1, _08073B70
 	b _08073B7E
 	.align 2, 0
-_08073B64: .4byte 0x02022AE0
+_08073B64: .4byte gDisplayedStringBattle
 _08073B68: .4byte gBattleInterfaceData_085CC4EA
 _08073B6C: .4byte gSpeciesNames
 _08073B70: .4byte gText_HealthboxGender_None
@@ -3972,7 +3972,7 @@ _08073C1C:
 _08073C20: .4byte gText_HealthboxGender_Female
 _08073C24: .4byte 0x020205AC
 _08073C28: .4byte 0x02024178
-_08073C2C: .4byte 0x02022AE0
+_08073C2C: .4byte gDisplayedStringBattle
 _08073C30: .4byte 0xFFFA0000
 _08073C34:
 	adds r0, r1, #0
@@ -4907,7 +4907,7 @@ _0807439E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080743D0: .4byte 0x02022AE0
+_080743D0: .4byte gDisplayedStringBattle
 _080743D4: .4byte gText_SafariBallLeftPrefix
 _080743D8: .4byte 0x02039D18
 _080743DC: .4byte gText_SafariBallCountSuffix

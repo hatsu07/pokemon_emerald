@@ -3505,7 +3505,7 @@ _08188BF4: .4byte gBattle_BG0_X
 _08188BF8: .4byte gBattle_BG0_Y
 _08188BFC: .4byte 0x02023D08
 _08188C00: .4byte 0x02022D0A
-_08188C04: .4byte 0x02022AE0
+_08188C04: .4byte gDisplayedStringBattle
 _08188C08: .4byte 0x03005AC0
 _08188C0C: .4byte RecordedOpponentCompleteOnInactiveTextPrinter
 	thumb_func_end RecordedOpponentHandlePrintString

@@ -5474,7 +5474,7 @@ _0803933A:
 	b _0803939E
 	.align 2, 0
 _0803934C: .4byte gText_BattleRecordedOnPass
-_08039350: .4byte 0x02022AE0
+_08039350: .4byte gDisplayedStringBattle
 _08039354:
 	ldr r0, _08039358
 	b _0803933A

@@ -19459,7 +19459,7 @@ _0804F834: .4byte 0x02023D08
 	.align 2, 0
 _0804F860: .4byte gStatusConditionStringsTable
 _0804F864: .4byte 0x02023EB8
-_0804F868: .4byte 0x02022AE0
+_0804F868: .4byte gDisplayedStringBattle
 .Latk76_various_Case17:
 	movs r0, #0x16
 	bl IsTextPrinterActive

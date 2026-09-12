@@ -5419,7 +5419,7 @@ _08066C14: .4byte gBattle_BG0_X
 _08066C18: .4byte gBattle_BG0_Y
 _08066C1C: .4byte 0x02023D08
 _08066C20: .4byte 0x02022D0A
-_08066C24: .4byte 0x02022AE0
+_08066C24: .4byte gDisplayedStringBattle
 _08066C28: .4byte 0x03005AC0
 _08066C2C: .4byte LinkOpponentCompleteOnInactiveTextPrinter
 	thumb_func_end LinkOpponentHandlePrintString

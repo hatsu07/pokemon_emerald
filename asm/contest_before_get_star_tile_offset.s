@@ -1554,7 +1554,7 @@ _080D7BD8: .4byte 0x020373B4
 _080D7BDC: .4byte 0x0201A204
 _080D7BE0: .4byte 0x040000D4
 _080D7BE4: .4byte 0x84000100
-_080D7BE8: .4byte 0x02022AE0
+_080D7BE8: .4byte gDisplayedStringBattle
 _080D7BEC: .4byte 0x02039BD4
 _080D7BF0: .4byte 0x02039BC5
 _080D7BF4: .4byte gText_Contest_AppealTurnPrompt
@@ -1583,7 +1583,7 @@ _080D7C00:
 	.align 2, 0
 _080D7C28: .4byte gText_Contest_AppealTurnCannotParticipate
 _080D7C2C: .4byte 0x02021C7C
-_080D7C30: .4byte 0x02022AE0
+_080D7C30: .4byte gDisplayedStringBattle
 _080D7C34: .4byte 0x03005B60
 _080D7C38:
 	bl Contest_RunTextPrinters
@@ -1926,7 +1926,7 @@ _080D7EBE:
 	bl StringCopy
 	b _080D7F10
 	.align 2, 0
-_080D7EF8: .4byte 0x02022AE0
+_080D7EF8: .4byte gDisplayedStringBattle
 _080D7EFC: .4byte 0x02039BD4
 _080D7F00: .4byte 0x02039BC5
 _080D7F04: .4byte gText_Contest_AppealTurnPrompt
@@ -1959,7 +1959,7 @@ _080D7F10:
 	.align 2, 0
 _080D7F40: .4byte gText_Contest_AppealTurnCannotParticipate
 _080D7F44: .4byte 0x02021C7C
-_080D7F48: .4byte 0x02022AE0
+_080D7F48: .4byte gDisplayedStringBattle
 _080D7F4C: .4byte gBattle_BG0_Y
 _080D7F50: .4byte gBattle_BG2_Y
 _080D7F54: .4byte 0x03005B60
@@ -6821,7 +6821,7 @@ Contest_CopyStringWithColor: @ 0x080DA664
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DA684: .4byte 0x02022AE0
+_080DA684: .4byte gDisplayedStringBattle
 _080DA688: .4byte gText_HighlightTransparentColorTemplate
 	thumb_func_end Contest_CopyStringWithColor
 
@@ -6875,7 +6875,7 @@ PrintContestantMonNameWithColor: @ 0x080DA6A4
 _080DA6E8: .4byte gText_Slash
 _080DA6EC: .4byte 0x02039AAD
 _080DA6F0: .4byte 0x02039BC6
-_080DA6F4: .4byte 0x02022AE0
+_080DA6F4: .4byte gDisplayedStringBattle
 	thumb_func_end PrintContestantMonNameWithColor
 
 	thumb_func_start PrintContestantTrainerName
@@ -6916,7 +6916,7 @@ PrintContestantTrainerNameWithColor: @ 0x080DA710
 	.align 2, 0
 _080DA738: .4byte 0x02039AA2
 _080DA73C: .4byte 0x02039BC6
-_080DA740: .4byte 0x02022AE0
+_080DA740: .4byte gDisplayedStringBattle
 	thumb_func_end PrintContestantTrainerNameWithColor
 
 	thumb_func_start CalculateContestantRound1Points

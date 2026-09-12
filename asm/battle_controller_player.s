@@ -4756,7 +4756,7 @@ _08059708:
 _08059720: .4byte 0x02023D08
 _08059724: .4byte 0x02022D0C
 _08059728: .4byte 0x03005AD8
-_0805972C: .4byte 0x02022AE0
+_0805972C: .4byte gDisplayedStringBattle
 _08059730: .4byte gMoveNames
 	thumb_func_end MoveSelectionDisplayMoveNames
 
@@ -4780,7 +4780,7 @@ MoveSelectionDisplayPPString: @ 0x08059734
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08059760: .4byte 0x02022AE0
+_08059760: .4byte gDisplayedStringBattle
 _08059764: .4byte gText_MoveInterfacePP
 _08059768: .4byte gText_BattleMoveInterfaceType
 	thumb_func_end MoveSelectionDisplayPPString
@@ -4836,7 +4836,7 @@ _080597C8:
 	.align 2, 0
 _080597D0: .4byte 0x02022D08
 _080597D4: .4byte 0x02023D08
-_080597D8: .4byte 0x02022AE0
+_080597D8: .4byte gDisplayedStringBattle
 _080597DC: .4byte 0x02024154
 	thumb_func_end MoveSelectionDisplayPpNumber
 
@@ -4876,7 +4876,7 @@ ActionSelectionCreateCursorAt: @ 0x080597E0
 	.align 2, 0
 _08059824: .4byte 0x02023D08
 _08059828: .4byte 0x02022D0C
-_0805982C: .4byte 0x02022AE0
+_0805982C: .4byte gDisplayedStringBattle
 _08059830: .4byte gBattleMoves
 _08059834: .4byte 0x02024154
 _08059838: .4byte gTypeNames
@@ -9188,7 +9188,7 @@ _0805BBE0: .4byte gBattle_BG0_X
 _0805BBE4: .4byte gBattle_BG0_Y
 _0805BBE8: .4byte 0x02023D08
 _0805BBEC: .4byte 0x02022D0A
-_0805BBF0: .4byte 0x02022AE0
+_0805BBF0: .4byte gDisplayedStringBattle
 _0805BBF4: .4byte 0x03005AC0
 _0805BBF8: .4byte PlayerCompleteOnInactiveTextPrinter
 	thumb_func_end PlayerHandlePrintString
@@ -9288,7 +9288,7 @@ _0805BCB8: .4byte PlayerHandleChooseActionAfterDma3
 _0805BCBC: .4byte gText_BattleMenu
 _0805BCC0: .4byte 0x02024150
 _0805BCC4: .4byte gBattleControllerPlayerData_085ABB43
-_0805BCC8: .4byte 0x02022AE0
+_0805BCC8: .4byte gDisplayedStringBattle
 	thumb_func_end PlayerHandleChooseAction
 
 	thumb_func_start PlayerHandleYesNoBox

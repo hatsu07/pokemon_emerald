@@ -154,7 +154,7 @@ _081A4F18:
 _081A4F7C: .4byte 0x02022C0C
 _081A4F80: .4byte 0x02022C1C
 _081A4F84: .4byte gBattleArenaData_085ABD9A
-_081A4F88: .4byte 0x02022AE0
+_081A4F88: .4byte gDisplayedStringBattle
 _081A4F8C: .4byte gBattleArenaData_085ABD9D
 _081A4F90: .4byte gBattleArenaData_085ABDA0
 _081A4F94: .4byte gText_Mind
@@ -256,7 +256,7 @@ _081A5054:
 	.align 2, 0
 _081A5074: .4byte 0x00000109
 _081A5078: .4byte gBattleArenaData_085ABDAE
-_081A507C: .4byte 0x02022AE0
+_081A507C: .4byte gDisplayedStringBattle
 .LBattleArena_ShowJudgmentWindow_Case7:
 	movs r0, #0x85
 	lsls r0, r0, #1

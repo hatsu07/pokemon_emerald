@@ -5236,7 +5236,7 @@ _0818C1A0: .4byte gBattle_BG0_X
 _0818C1A4: .4byte gBattle_BG0_Y
 _0818C1A8: .4byte 0x02023D08
 _0818C1AC: .4byte 0x02022D0A
-_0818C1B0: .4byte 0x02022AE0
+_0818C1B0: .4byte gDisplayedStringBattle
 _0818C1B4: .4byte 0x03005AC0
 _0818C1B8: .4byte RecordedPlayerCompleteOnInactiveTextPrinter
 	thumb_func_end RecordedPlayerHandlePrintString

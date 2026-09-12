@@ -5402,7 +5402,7 @@ _081BD720: .4byte gBattle_BG0_X
 _081BD724: .4byte gBattle_BG0_Y
 _081BD728: .4byte 0x02023D08
 _081BD72C: .4byte 0x02022D0A
-_081BD730: .4byte 0x02022AE0
+_081BD730: .4byte gDisplayedStringBattle
 _081BD734: .4byte 0x03005AC0
 _081BD738: .4byte CompleteOnInactiveTextPrinter2
 	thumb_func_end PlayerPartnerHandlePrintString
