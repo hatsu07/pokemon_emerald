@@ -40,7 +40,7 @@ SaveFailedScreenTextPrint: @ 0x08178DFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178E44: .4byte 0x0203B9DA
+_08178E44: .4byte sSaveFailedWindowIds
 	thumb_func_end SaveFailedScreenTextPrint
 
 	thumb_func_start DoSaveFailedScreen
@@ -66,9 +66,9 @@ DoSaveFailedScreen: @ 0x08178E48
 	bx r0
 	.align 2, 0
 _08178E70: .4byte CB2_SaveFailedScreen
-_08178E74: .4byte 0x0203B9C8
-_08178E78: .4byte 0x0203B9CA
-_08178E7C: .4byte 0x0203B9DA
+_08178E74: .4byte sSaveFailedType
+_08178E78: .4byte sSaveFailedClockInfo
+_08178E7C: .4byte sSaveFailedWindowIds
 	thumb_func_end DoSaveFailedScreen
 
 	thumb_func_start VBlankCB_SaveFailedScreen
@@ -321,7 +321,7 @@ _081790E4: .4byte 0x05000200
 _081790E8: .4byte gSaveFailedScreenData_084E6CE0
 _081790EC: .4byte gSaveFailedWindowTemplates
 _081790F0: .4byte gSaveFailedMainWindowTemplate
-_081790F4: .4byte 0x0203B9DA
+_081790F4: .4byte sSaveFailedWindowIds
 _081790F8: .4byte gSaveFailedClockWindowTemplate
 _081790FC: .4byte gBirchBagGrass_Pal
 _08179100: .4byte gSaveFailedClockPalette
@@ -408,11 +408,11 @@ _081791A4:
 	ldr r0, _081791D0
 	b _081791E8
 	.align 2, 0
-_081791B8: .4byte 0x0203B9CA
+_081791B8: .4byte sSaveFailedClockInfo
 _081791BC: .4byte 0x03005F3C
-_081791C0: .4byte 0x0203B9DA
+_081791C0: .4byte sSaveFailedWindowIds
 _081791C4: .4byte gText_CheckCompleted
-_081791C8: .4byte 0x0203B9C8
+_081791C8: .4byte sSaveFailedType
 _081791CC: .4byte gSaveFailedScreenData_085CBD6B
 _081791D0: .4byte gSaveFailedScreenData_085CBDB2
 _081791D4:
@@ -431,7 +431,7 @@ _081791E8:
 	bl SaveFailedScreenTextPrint
 	b _08179232
 	.align 2, 0
-_081791F4: .4byte 0x0203B9DA
+_081791F4: .4byte sSaveFailedWindowIds
 _081791F8: .4byte 0x03005F54
 _081791FC: .4byte gSaveFailedScreenData_085CBE50
 _08179200:
@@ -447,7 +447,7 @@ _08179200:
 	bl SetMainCallback2
 	b _08179238
 	.align 2, 0
-_0817921C: .4byte 0x0203B9DA
+_0817921C: .4byte sSaveFailedWindowIds
 _08179220: .4byte gSaveFailedScreenData_085CBDB2
 _08179224: .4byte CB2_GameplayCannotBeContinued
 _08179228:
@@ -495,9 +495,9 @@ _0817927C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08179280: .4byte 0x0203B9CA
+_08179280: .4byte sSaveFailedClockInfo
 _08179284: .4byte 0x03002360
-_08179288: .4byte 0x0203B9DA
+_08179288: .4byte sSaveFailedWindowIds
 _0817928C: .4byte gSaveFailedScreenData_085CBDF7
 _08179290: .4byte VBlankCB_SaveFailedScreen + 1
 _08179294: .4byte CB2_FadeAndReturnToTitleScreen
@@ -531,7 +531,7 @@ _081792C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081792D0: .4byte 0x0203B9CA
+_081792D0: .4byte sSaveFailedClockInfo
 _081792D4: .4byte 0x03002360
 _081792D8: .4byte VBlankCB_SaveFailedScreen + 1
 _081792DC: .4byte CB2_ReturnToTitleScreen
@@ -624,7 +624,7 @@ VBlankCB_UpdateClockGraphics: @ 0x0817930C
 _0817937C: .4byte 0x03002360
 _08179380: .4byte gSaveFailedClockOamData
 _08179384: .4byte 0xFFFFFE00
-_08179388: .4byte 0x0203B9CA
+_08179388: .4byte sSaveFailedClockInfo
 _0817938C: .4byte gSaveFailedClockFrameData
 _08179390: .4byte 0xFFFFFC00
 _08179394:
@@ -653,7 +653,7 @@ _081793B8:
 	.align 2, 0
 _081793C0: .4byte 0xFFFFFC00
 _081793C4: .4byte 0x03002398
-_081793C8: .4byte 0x0203B9CA
+_081793C8: .4byte sSaveFailedClockInfo
 	thumb_func_end VBlankCB_UpdateClockGraphics
 
 	thumb_func_start VerifySectorWipe
