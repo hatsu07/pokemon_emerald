@@ -23,7 +23,7 @@ EnterUnionRoomChat: @ 0x0801DBBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801DBE8: .4byte 0x02022938
+_0801DBE8: .4byte sWork
 _0801DBEC: .4byte 0x03002350
 _0801DBF0: .4byte CB2_LoadInterface
 	thumb_func_end EnterUnionRoomChat
@@ -92,7 +92,7 @@ FreeUnionRoomChat: @ 0x0801DC54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801DC74: .4byte 0x02022938
+_0801DC74: .4byte sWork
 	thumb_func_end FreeUnionRoomChat
 
 	thumb_func_start CB2_LoadInterface
@@ -184,7 +184,7 @@ _0801DD28:
 _0801DD30: .4byte 0x02037C74
 _0801DD34: .4byte CB2_UnionRoomChatMain
 _0801DD38: .4byte Task_HandlePlayerInput
-_0801DD3C: .4byte 0x02022938
+_0801DD3C: .4byte sWork
 _0801DD40: .4byte Task_ReceiveChatMessage
 	thumb_func_end CB2_LoadInterface
 
@@ -227,7 +227,7 @@ Task_HandlePlayerInput: @ 0x0801DD78
 	beq _0801DD9A
 	b _0801DDAE
 	.align 2, 0
-_0801DD90: .4byte 0x02022938
+_0801DD90: .4byte sWork
 _0801DD94:
 	cmp r0, #3
 	beq _0801DDA2
@@ -263,7 +263,7 @@ Task_HandlePlayerInput_Return: @ 0x0801DDC0
 	bx r0
 	.align 2, 0
 _0801DDC8: .4byte sChatMainFunctions
-_0801DDCC: .4byte 0x02022938
+_0801DDCC: .4byte sWork
 	thumb_func_end Task_HandlePlayerInput_Return
 
 	thumb_func_start Chat_Join
@@ -280,7 +280,7 @@ Chat_Join: @ 0x0801DDD0
 	beq _0801DDF2
 	b _0801DE4C
 	.align 2, 0
-_0801DDE8: .4byte 0x02022938
+_0801DDE8: .4byte sWork
 _0801DDEC:
 	cmp r1, #2
 	beq _0801DE3C
@@ -319,7 +319,7 @@ _0801DE04:
 	strh r0, [r1, #6]
 	b _0801DE4C
 	.align 2, 0
-_0801DE38: .4byte 0x02022938
+_0801DE38: .4byte sWork
 _0801DE3C:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -346,7 +346,7 @@ Chat_HandleInput: @ 0x0801DE54
 	beq _0801DF1A
 	b _0801DF3C
 	.align 2, 0
-_0801DE68: .4byte 0x02022938
+_0801DE68: .4byte sWork
 _0801DE6C:
 	ldr r1, _0801DE88
 	ldrh r2, [r1, #0x2e]
@@ -471,7 +471,7 @@ _0801DF52:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801DF5C: .4byte 0x02022938
+_0801DF5C: .4byte sWork
 _0801DF60: .4byte .LChat_Switch_JumpTable
 .LChat_Switch_JumpTable: @ jump table
 	.4byte .LChat_Switch_Case0 @ case 0
@@ -498,7 +498,7 @@ _0801DF8E:
 	strh r0, [r1, #6]
 	b _0801E05E
 	.align 2, 0
-_0801DF9C: .4byte 0x02022938
+_0801DF9C: .4byte sWork
 .LChat_Switch_Case2:
 	bl Menu_ProcessInput
 	lsls r0, r0, #0x18
@@ -524,7 +524,7 @@ _0801DF9C: .4byte 0x02022938
 	bne _0801E010
 	b _0801E000
 	.align 2, 0
-_0801DFD4: .4byte 0x02022938
+_0801DFD4: .4byte sWork
 _0801DFD8:
 	ldr r0, _0801DFF4
 	ldrh r1, [r0, #0x2e]
@@ -550,7 +550,7 @@ _0801E000:
 	strh r0, [r1, #6]
 	b _0801E05E
 	.align 2, 0
-_0801E00C: .4byte 0x02022938
+_0801E00C: .4byte sWork
 _0801E010:
 	movs r1, #0
 	strb r1, [r2, #0x11]
@@ -610,7 +610,7 @@ _0801E074:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801E080: .4byte 0x02022938
+_0801E080: .4byte sWork
 _0801E084: .4byte .LChat_AskQuitChatting_JumpTable
 .LChat_AskQuitChatting_JumpTable: @ jump table
 	.4byte .LChat_AskQuitChatting_Case0 @ case 0
@@ -634,7 +634,7 @@ _0801E084: .4byte .LChat_AskQuitChatting_JumpTable
 	strh r0, [r1, #6]
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E0C8: .4byte 0x02022938
+_0801E0C8: .4byte sWork
 .LChat_AskQuitChatting_Case1:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -649,7 +649,7 @@ _0801E0DA:
 	strh r0, [r1, #6]
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E0E4: .4byte 0x02022938
+_0801E0E4: .4byte sWork
 .LChat_AskQuitChatting_Case2:
 	bl ProcessMenuInput
 	lsls r0, r0, #0x18
@@ -687,7 +687,7 @@ _0801E10A:
 	strh r0, [r1, #6]
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E130: .4byte 0x02022938
+_0801E130: .4byte sWork
 _0801E134:
 	movs r2, #0xc8
 	lsls r2, r2, #1
@@ -725,7 +725,7 @@ _0801E16A:
 	strh r0, [r1, #6]
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E17C: .4byte 0x02022938
+_0801E17C: .4byte sWork
 .LChat_AskQuitChatting_Case10:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -740,7 +740,7 @@ _0801E18E:
 	strh r0, [r1, #6]
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E198: .4byte 0x02022938
+_0801E198: .4byte sWork
 .LChat_AskQuitChatting_Case8:
 	bl ProcessMenuInput
 	lsls r0, r0, #0x18
@@ -767,7 +767,7 @@ _0801E1BA:
 	strh r0, [r1, #6]
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E1CC: .4byte 0x02022938
+_0801E1CC: .4byte sWork
 _0801E1D0:
 	bl Rfu_StopPartnerSearch
 	ldr r4, _0801E1F4
@@ -785,7 +785,7 @@ _0801E1D0:
 	strh r5, [r0]
 	b .LChat_AskQuitChatting_Case6_7
 	.align 2, 0
-_0801E1F4: .4byte 0x02022938
+_0801E1F4: .4byte sWork
 .LChat_AskQuitChatting_Case4:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -812,7 +812,7 @@ _0801E1F4: .4byte 0x02022938
 	movs r0, #6
 	b _0801E236
 	.align 2, 0
-_0801E230: .4byte 0x02022938
+_0801E230: .4byte sWork
 _0801E234:
 	movs r0, #5
 _0801E236:
@@ -877,7 +877,7 @@ _0801E294:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801E2A0: .4byte 0x02022938
+_0801E2A0: .4byte sWork
 _0801E2A4: .4byte .LChat_Exit_JumpTable
 .LChat_Exit_JumpTable: @ jump table
 	.4byte .LChat_Exit_Case0 @ case 0
@@ -904,7 +904,7 @@ _0801E2D6:
 	b _0801E3BE
 	.align 2, 0
 _0801E2E4: .4byte Task_ReceiveChatMessage
-_0801E2E8: .4byte 0x02022938
+_0801E2E8: .4byte sWork
 .LChat_Exit_Case1:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -918,7 +918,7 @@ _0801E2E8: .4byte 0x02022938
 	ldr r1, [r0]
 	b _0801E3BE
 	.align 2, 0
-_0801E308: .4byte 0x02022938
+_0801E308: .4byte sWork
 .LChat_Exit_Case2:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -934,7 +934,7 @@ _0801E308: .4byte 0x02022938
 	ldr r1, [r4]
 	b _0801E3BE
 	.align 2, 0
-_0801E32C: .4byte 0x02022938
+_0801E32C: .4byte sWork
 .LChat_Exit_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -957,7 +957,7 @@ _0801E32C: .4byte 0x02022938
 	ldr r1, [r4]
 	b _0801E3BE
 	.align 2, 0
-_0801E360: .4byte 0x02022938
+_0801E360: .4byte sWork
 .LChat_Exit_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #1
@@ -971,7 +971,7 @@ _0801E360: .4byte 0x02022938
 	ldr r1, [r0]
 	b _0801E3BE
 	.align 2, 0
-_0801E380: .4byte 0x02022938
+_0801E380: .4byte sWork
 .LChat_Exit_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -987,7 +987,7 @@ _0801E380: .4byte 0x02022938
 	strh r4, [r1, #0xa]
 	b _0801E3BE
 	.align 2, 0
-_0801E3A4: .4byte 0x02022938
+_0801E3A4: .4byte sWork
 .LChat_Exit_Case6:
 	ldr r1, [r2]
 	ldrh r0, [r1, #0xa]
@@ -1040,7 +1040,7 @@ Chat_Drop: @ 0x0801E3E8
 	beq _0801E40E
 	b _0801E486
 	.align 2, 0
-_0801E400: .4byte 0x02022938
+_0801E400: .4byte sWork
 _0801E404:
 	cmp r0, #2
 	beq _0801E452
@@ -1128,7 +1128,7 @@ Chat_Disbanded: @ 0x0801E48C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801E4A4: .4byte 0x02022938
+_0801E4A4: .4byte sWork
 _0801E4A8: .4byte .LChat_Disbanded_JumpTable
 .LChat_Disbanded_JumpTable: @ jump table
 	.4byte .LChat_Disbanded_Case0 @ case 0
@@ -1155,7 +1155,7 @@ _0801E4DE:
 	b _0801E55E
 	.align 2, 0
 _0801E4E4: .4byte Task_ReceiveChatMessage
-_0801E4E8: .4byte 0x02022938
+_0801E4E8: .4byte sWork
 .LChat_Disbanded_Case1:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1174,7 +1174,7 @@ _0801E50A:
 	ldr r1, [r4]
 	b _0801E55E
 	.align 2, 0
-_0801E510: .4byte 0x02022938
+_0801E510: .4byte sWork
 .LChat_Disbanded_Case2:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1196,7 +1196,7 @@ _0801E510: .4byte 0x02022938
 	strh r4, [r1, #0xa]
 	b _0801E55E
 	.align 2, 0
-_0801E544: .4byte 0x02022938
+_0801E544: .4byte sWork
 .LChat_Disbanded_Case3:
 	ldr r1, [r2]
 	ldrh r0, [r1, #0xa]
@@ -1250,7 +1250,7 @@ Chat_SendMessage: @ 0x0801E588
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801E5A0: .4byte 0x02022938
+_0801E5A0: .4byte sWork
 _0801E5A4: .4byte .LChat_SendMessage_JumpTable
 .LChat_SendMessage_JumpTable: @ jump table
 	.4byte .LChat_SendMessage_Case0 @ case 0
@@ -1301,7 +1301,7 @@ _0801E5D0:
 	ldr r1, [r4]
 	b _0801E636
 	.align 2, 0
-_0801E614: .4byte 0x02022938
+_0801E614: .4byte sWork
 .LChat_SendMessage_Case2:
 	bl ResetMessageEntryBuffer
 	movs r0, #8
@@ -1323,7 +1323,7 @@ _0801E636:
 	strh r0, [r1, #6]
 	b _0801E654
 	.align 2, 0
-_0801E640: .4byte 0x02022938
+_0801E640: .4byte sWork
 .LChat_SendMessage_Case4:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -1354,7 +1354,7 @@ _0801E66A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801E674: .4byte 0x02022938
+_0801E674: .4byte sWork
 _0801E678: .4byte .LChat_Register_JumpTable
 .LChat_Register_JumpTable: @ jump table
 	.4byte .LChat_Register_Case0 @ case 0
@@ -1376,7 +1376,7 @@ _0801E678: .4byte .LChat_Register_JumpTable
 	movs r0, #2
 	b _0801E78A
 	.align 2, 0
-_0801E6B0: .4byte 0x02022938
+_0801E6B0: .4byte sWork
 _0801E6B4:
 	movs r0, #0xd
 	movs r1, #0
@@ -1386,7 +1386,7 @@ _0801E6B4:
 	movs r0, #5
 	b _0801E78A
 	.align 2, 0
-_0801E6C4: .4byte 0x02022938
+_0801E6C4: .4byte sWork
 .LChat_Register_Case1:
 	ldr r0, _0801E6E8
 	ldrh r1, [r0, #0x2e]
@@ -1404,7 +1404,7 @@ _0801E6C4: .4byte 0x02022938
 	b _0801E78A
 	.align 2, 0
 _0801E6E8: .4byte 0x03002360
-_0801E6EC: .4byte 0x02022938
+_0801E6EC: .4byte sWork
 _0801E6F0:
 	movs r4, #2
 	adds r0, r4, #0
@@ -1425,7 +1425,7 @@ _0801E6FE:
 	strh r4, [r0, #6]
 	b _0801E78C
 	.align 2, 0
-_0801E718: .4byte 0x02022938
+_0801E718: .4byte sWork
 .LChat_Register_Case2:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1437,7 +1437,7 @@ _0801E718: .4byte 0x02022938
 	movs r0, #1
 	b _0801E78A
 	.align 2, 0
-_0801E730: .4byte 0x02022938
+_0801E730: .4byte sWork
 .LChat_Register_Case3:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1466,7 +1466,7 @@ _0801E730: .4byte 0x02022938
 	movs r0, #6
 	b _0801E78A
 	.align 2, 0
-_0801E76C: .4byte 0x02022938
+_0801E76C: .4byte sWork
 .LChat_Register_Case6:
 	ldr r0, _0801E794
 	ldrh r1, [r0, #0x2e]
@@ -1489,7 +1489,7 @@ _0801E78C:
 	bx r0
 	.align 2, 0
 _0801E794: .4byte 0x03002360
-_0801E798: .4byte 0x02022938
+_0801E798: .4byte sWork
 	thumb_func_end Chat_Register
 
 	thumb_func_start Chat_SaveAndExit
@@ -1510,7 +1510,7 @@ _0801E7AE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801E7B8: .4byte 0x02022938
+_0801E7B8: .4byte sWork
 _0801E7BC: .4byte .LChat_SaveAndExit_JumpTable
 .LChat_SaveAndExit_JumpTable: @ jump table
 	.4byte .LChat_SaveAndExit_Case0 @ case 0
@@ -1558,7 +1558,7 @@ _0801E820:
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E834: .4byte 0x02022938
+_0801E834: .4byte sWork
 .LChat_SaveAndExit_Case2:
 	bl ProcessMenuInput
 	lsls r0, r0, #0x18
@@ -1581,7 +1581,7 @@ _0801E858:
 	ldr r1, [r0]
 	b _0801E9A6
 	.align 2, 0
-_0801E860: .4byte 0x02022938
+_0801E860: .4byte sWork
 _0801E864:
 	movs r0, #7
 	movs r1, #0
@@ -1592,7 +1592,7 @@ _0801E864:
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E878: .4byte 0x02022938
+_0801E878: .4byte sWork
 .LChat_SaveAndExit_Case3:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1610,7 +1610,7 @@ _0801E88A:
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E89C: .4byte 0x02022938
+_0801E89C: .4byte sWork
 .LChat_SaveAndExit_Case4:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1625,7 +1625,7 @@ _0801E8AE:
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E8B8: .4byte 0x02022938
+_0801E8B8: .4byte sWork
 .LChat_SaveAndExit_Case5:
 	bl ProcessMenuInput
 	lsls r0, r0, #0x18
@@ -1648,7 +1648,7 @@ _0801E8DC:
 	ldr r1, [r0]
 	b _0801E9A6
 	.align 2, 0
-_0801E8E4: .4byte 0x02022938
+_0801E8E4: .4byte sWork
 _0801E8E8:
 	movs r0, #7
 	movs r1, #0
@@ -1659,7 +1659,7 @@ _0801E8E8:
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E8FC: .4byte 0x02022938
+_0801E8FC: .4byte sWork
 .LChat_SaveAndExit_Case6:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1676,7 +1676,7 @@ _0801E8FC: .4byte 0x02022938
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E924: .4byte 0x02022938
+_0801E924: .4byte sWork
 .LChat_SaveAndExit_Case7:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1692,7 +1692,7 @@ _0801E924: .4byte 0x02022938
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E948: .4byte 0x02022938
+_0801E948: .4byte sWork
 .LChat_SaveAndExit_Case8:
 	movs r0, #0x11
 	movs r1, #0
@@ -1703,7 +1703,7 @@ _0801E948: .4byte 0x02022938
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E960: .4byte 0x02022938
+_0801E960: .4byte sWork
 .LChat_SaveAndExit_Case9:
 	movs r0, #0
 	bl GetDisplaySubtaskStatus
@@ -1719,7 +1719,7 @@ _0801E960: .4byte 0x02022938
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E984: .4byte 0x02022938
+_0801E984: .4byte sWork
 .LChat_SaveAndExit_Case10:
 	ldr r1, [r4]
 	movs r0, #0
@@ -1756,7 +1756,7 @@ _0801E9A6:
 	strh r0, [r1, #6]
 	b _0801E9E6
 	.align 2, 0
-_0801E9C8: .4byte 0x02022938
+_0801E9C8: .4byte sWork
 .LChat_SaveAndExit_Case13:
 	ldr r0, _0801E9F0
 	ldrb r1, [r0, #7]
@@ -1787,7 +1787,7 @@ SetChatFunction: @ 0x0801E9F8
 	strh r2, [r1, #6]
 	bx lr
 	.align 2, 0
-_0801EA04: .4byte 0x02022938
+_0801EA04: .4byte sWork
 	thumb_func_end SetChatFunction
 
 	thumb_func_start HandleDPadInput
@@ -1818,7 +1818,7 @@ HandleDPadInput: @ 0x0801EA08
 	b _0801EAAC
 	.align 2, 0
 _0801EA38: .4byte 0x03002360
-_0801EA3C: .4byte 0x02022938
+_0801EA3C: .4byte sWork
 _0801EA40: .4byte gUnionRoomChatData_082C508C
 _0801EA44:
 	strb r3, [r2, #0x12]
@@ -1842,7 +1842,7 @@ _0801EA48:
 	strb r0, [r1, #0x11]
 	b _0801EAAE
 	.align 2, 0
-_0801EA6C: .4byte 0x02022938
+_0801EA6C: .4byte sWork
 _0801EA70:
 	movs r0, #4
 	strb r0, [r1, #0x11]
@@ -1873,7 +1873,7 @@ _0801EA92:
 	subs r0, #1
 	b _0801EAAC
 	.align 2, 0
-_0801EAA0: .4byte 0x02022938
+_0801EAA0: .4byte sWork
 _0801EAA4:
 	ldr r0, _0801EAB4
 	ldrb r1, [r2, #0x10]
@@ -1926,7 +1926,7 @@ _0801EAF0:
 	movs r5, #1
 	b _0801EB12
 	.align 2, 0
-_0801EAF4: .4byte 0x02022938
+_0801EAF4: .4byte sWork
 _0801EAF8: .4byte gUnionRoomChatData_082C5180
 _0801EAFC:
 	ldrb r1, [r5, #0x12]
@@ -1991,7 +1991,7 @@ _0801EB6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EB70: .4byte 0x02022938
+_0801EB70: .4byte sWork
 	thumb_func_end AppendTextToMessage
 
 	thumb_func_start DeleteLastMessageCharacter
@@ -2017,7 +2017,7 @@ _0801EB96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EB9C: .4byte 0x02022938
+_0801EB9C: .4byte sWork
 	thumb_func_end DeleteLastMessageCharacter
 
 	thumb_func_start SwitchCaseOfLastMessageCharacter
@@ -2045,7 +2045,7 @@ _0801EBC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EBCC: .4byte 0x02022938
+_0801EBCC: .4byte sWork
 _0801EBD0: .4byte gUnionRoomChatData_082C5091
 	thumb_func_end SwitchCaseOfLastMessageCharacter
 
@@ -2060,7 +2060,7 @@ ChatMessageIsNotEmpty: @ 0x0801EBD4
 	movs r0, #0
 	b _0801EBEA
 	.align 2, 0
-_0801EBE4: .4byte 0x02022938
+_0801EBE4: .4byte sWork
 _0801EBE8:
 	movs r0, #1
 _0801EBEA:
@@ -2091,7 +2091,7 @@ RegisterTextAtRow: @ 0x0801EBF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801EC1C: .4byte 0x02022938
+_0801EC1C: .4byte sWork
 	thumb_func_end RegisterTextAtRow
 
 	thumb_func_start ResetMessageEntryBuffer
@@ -2108,7 +2108,7 @@ ResetMessageEntryBuffer: @ 0x0801EC20
 	strb r3, [r0, #0x15]
 	bx lr
 	.align 2, 0
-_0801EC38: .4byte 0x02022938
+_0801EC38: .4byte sWork
 	thumb_func_end ResetMessageEntryBuffer
 
 	thumb_func_start SaveRegisteredTexts
@@ -2141,7 +2141,7 @@ _0801EC4E:
 	bx r0
 	.align 2, 0
 _0801EC70: .4byte 0x03005AEC
-_0801EC74: .4byte 0x02022938
+_0801EC74: .4byte sWork
 _0801EC78: .4byte 0x00003C88
 	thumb_func_end SaveRegisteredTexts
 
@@ -2157,7 +2157,7 @@ GetRegisteredTextByRow: @ 0x0801EC7C
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_0801EC90: .4byte 0x02022938
+_0801EC90: .4byte sWork
 	thumb_func_end GetRegisteredTextByRow
 
 	thumb_func_start GetEndOfMessagePtr
@@ -2180,7 +2180,7 @@ _0801ECAC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801ECB4: .4byte 0x02022938
+_0801ECB4: .4byte sWork
 	thumb_func_end GetEndOfMessagePtr
 
 	thumb_func_start GetLastCharOfMessagePtr
@@ -2210,7 +2210,7 @@ _0801ECDC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801ECE4: .4byte 0x02022938
+_0801ECE4: .4byte sWork
 	thumb_func_end GetLastCharOfMessagePtr
 
 	thumb_func_start GetNumOverflowCharsInMessage
@@ -2249,7 +2249,7 @@ _0801ED1C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801ED28: .4byte 0x02022938
+_0801ED28: .4byte sWork
 	thumb_func_end GetNumOverflowCharsInMessage
 
 	thumb_func_start PrepareSendBuffer_Null
@@ -2279,7 +2279,7 @@ PrepareSendBuffer_Join: @ 0x0801ED34
 	bx r0
 	.align 2, 0
 _0801ED54: .4byte 0x03005AF0
-_0801ED58: .4byte 0x02022938
+_0801ED58: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Join
 
 	thumb_func_start PrepareSendBuffer_Chat
@@ -2303,7 +2303,7 @@ PrepareSendBuffer_Chat: @ 0x0801ED5C
 	bx r0
 	.align 2, 0
 _0801ED84: .4byte 0x03005AF0
-_0801ED88: .4byte 0x02022938
+_0801ED88: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Chat
 
 	thumb_func_start PrepareSendBuffer_Leave
@@ -2326,7 +2326,7 @@ PrepareSendBuffer_Leave: @ 0x0801ED8C
 	bx r0
 	.align 2, 0
 _0801EDB0: .4byte 0x03005AF0
-_0801EDB4: .4byte 0x02022938
+_0801EDB4: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Leave
 
 	thumb_func_start PrepareSendBuffer_Drop
@@ -2348,7 +2348,7 @@ PrepareSendBuffer_Drop: @ 0x0801EDB8
 	bx r0
 	.align 2, 0
 _0801EDD8: .4byte 0x03005AF0
-_0801EDDC: .4byte 0x02022938
+_0801EDDC: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Drop
 
 	thumb_func_start PrepareSendBuffer_Disband
@@ -2370,7 +2370,7 @@ PrepareSendBuffer_Disband: @ 0x0801EDE0
 	bx r0
 	.align 2, 0
 _0801EE00: .4byte 0x03005AF0
-_0801EE04: .4byte 0x02022938
+_0801EE04: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Disband
 
 	thumb_func_start ProcessReceivedChatMessage
@@ -2410,7 +2410,7 @@ _0801EE30:
 	ldr r1, _0801EE50
 	b _0801EE96
 	.align 2, 0
-_0801EE4C: .4byte 0x02022938
+_0801EE4C: .4byte sWork
 _0801EE50: .4byte gText_F700JoinedChat
 _0801EE54:
 	adds r0, r6, #0
@@ -2449,7 +2449,7 @@ _0801EE96:
 	movs r0, #1
 	b _0801EEAA
 	.align 2, 0
-_0801EEA0: .4byte 0x02022938
+_0801EEA0: .4byte sWork
 _0801EEA4: .4byte gText_F700LeftChat
 _0801EEA8:
 	movs r0, #0
@@ -2466,7 +2466,7 @@ GetCurrentKeyboardPage: @ 0x0801EEB0
 	ldrb r0, [r0, #0x10]
 	bx lr
 	.align 2, 0
-_0801EEB8: .4byte 0x02022938
+_0801EEB8: .4byte sWork
 	thumb_func_end GetCurrentKeyboardPage
 
 	thumb_func_start GetCurrentKeyboardColAndRow
@@ -2479,7 +2479,7 @@ GetCurrentKeyboardColAndRow: @ 0x0801EEBC
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0801EECC: .4byte 0x02022938
+_0801EECC: .4byte sWork
 	thumb_func_end GetCurrentKeyboardColAndRow
 
 	thumb_func_start GetMessageEntryBuffer
@@ -2489,7 +2489,7 @@ GetMessageEntryBuffer: @ 0x0801EED0
 	adds r0, #0x1a
 	bx lr
 	.align 2, 0
-_0801EED8: .4byte 0x02022938
+_0801EED8: .4byte sWork
 	thumb_func_end GetMessageEntryBuffer
 
 	thumb_func_start GetLengthOfMessageEntry
@@ -2517,7 +2517,7 @@ GetBufferSelectionRegion: @ 0x0801EEEC
 	str r3, [r4]
 	b _0801EF0A
 	.align 2, 0
-_0801EF04: .4byte 0x02022938
+_0801EF04: .4byte sWork
 _0801EF08:
 	str r2, [r4]
 _0801EF0A:
@@ -2555,7 +2555,7 @@ _0801EF3A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801EF40: .4byte 0x02022938
+_0801EF40: .4byte sWork
 	thumb_func_end GetLimitedMessageStartPtr
 
 	thumb_func_start GetLimitedMessageStartPos
@@ -2591,7 +2591,7 @@ _0801EF74:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801EF7C: .4byte 0x02022938
+_0801EF7C: .4byte sWork
 	thumb_func_end GetLimitedMessageStartPos
 
 	thumb_func_start GetLastReceivedMessage
@@ -2601,7 +2601,7 @@ GetLastReceivedMessage: @ 0x0801EF80
 	adds r0, #0x39
 	bx lr
 	.align 2, 0
-_0801EF88: .4byte 0x02022938
+_0801EF88: .4byte sWork
 	thumb_func_end GetLastReceivedMessage
 
 	thumb_func_start GetReceivedPlayerIndex
@@ -2611,7 +2611,7 @@ GetReceivedPlayerIndex: @ 0x0801EF8C
 	ldrb r0, [r0, #0x16]
 	bx lr
 	.align 2, 0
-_0801EF94: .4byte 0x02022938
+_0801EF94: .4byte sWork
 	thumb_func_end GetReceivedPlayerIndex
 
 	thumb_func_start GetTextEntryCursorPosition
@@ -2621,7 +2621,7 @@ GetTextEntryCursorPosition: @ 0x0801EF98
 	ldrb r0, [r0, #0x15]
 	bx lr
 	.align 2, 0
-_0801EFA0: .4byte 0x02022938
+_0801EFA0: .4byte sWork
 	thumb_func_end GetTextEntryCursorPosition
 
 	thumb_func_start GetLastCharKeyboardPage
@@ -2668,7 +2668,7 @@ GetReceivedPlayerName: @ 0x0801EFE0
 	adds r0, #0x79
 	bx lr
 	.align 2, 0
-_0801EFE8: .4byte 0x02022938
+_0801EFE8: .4byte sWork
 	thumb_func_end GetReceivedPlayerName
 
 	thumb_func_start copy_strings_to_sav1
@@ -2814,7 +2814,7 @@ _0801F11E:
 	b _0801F2D4
 	.align 2, 0
 _0801F144: .4byte 0x030031C4
-_0801F148: .4byte 0x02022938
+_0801F148: .4byte sWork
 _0801F14C:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
@@ -2933,7 +2933,7 @@ _0801F206:
 	movs r0, #7
 	b _0801F23E
 	.align 2, 0
-_0801F234: .4byte 0x02022938
+_0801F234: .4byte sWork
 _0801F238: .4byte 0x0202207C
 _0801F23C:
 	ldrh r0, [r4, #0xa]
@@ -2971,7 +2971,7 @@ _0801F258:
 	movs r0, #1
 	b _0801F2AA
 	.align 2, 0
-_0801F280: .4byte 0x02022938
+_0801F280: .4byte sWork
 _0801F284:
 	movs r5, #4
 	ldrsh r0, [r4, r5]
@@ -2988,7 +2988,7 @@ _0801F28C:
 	movs r0, #2
 	b _0801F2AA
 	.align 2, 0
-_0801F2A0: .4byte 0x02022938
+_0801F2A0: .4byte sWork
 .LTask_ReceiveChatMessage_Case6:
 	ldr r0, _0801F2B4
 	ldr r1, [r0]
@@ -3000,7 +3000,7 @@ _0801F2AC:
 	bl DestroyTask
 	b _0801F2D4
 	.align 2, 0
-_0801F2B4: .4byte 0x02022938
+_0801F2B4: .4byte sWork
 _0801F2B8:
 	bl Rfu_IsPlayerExchangeActive
 	cmp r0, #0
@@ -3021,7 +3021,7 @@ _0801F2D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801F2DC: .4byte 0x02022938
+_0801F2DC: .4byte sWork
 	thumb_func_end Task_ReceiveChatMessage
 
 	thumb_func_start TryAllocDisplay
