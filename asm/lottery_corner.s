@@ -344,8 +344,8 @@ _08177686:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08177698: .4byte 0x0203B9B8
-_0817769C: .4byte 0x0203B9BA
+_08177698: .4byte sWinNumberDigit
+_0817769C: .4byte sOtIdDigit
 	thumb_func_end GetMatchingDigits
 
 	thumb_func_start SetLotteryNumber
@@ -553,7 +553,7 @@ _0817786C: .4byte 0x8100C000
 _08177870: .4byte 0x85000100
 _08177874: .4byte 0x81000200
 _08177878: .4byte gLotteryCornerData_085C7A34
-_0817787C: .4byte 0x0203B9BC
+_0817787C: .4byte sDiplomaTilemapPtr
 _08177880: .4byte gLotteryCornerData_085C81B0
 _08177884: .4byte gLotteryCornerData_085C7A74
 _08177888: .4byte VBlankCB_Diploma + 1
