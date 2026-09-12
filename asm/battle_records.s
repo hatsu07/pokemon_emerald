@@ -405,7 +405,7 @@ UpdateTrainerCardWinsLosses: @ 0x0813C270
 	beq _0813C296
 	b _0813C2A4
 	.align 2, 0
-_0813C284: .4byte 0x02023FDE
+_0813C284: .4byte gBattleOutcome
 _0813C288:
 	eors r0, r4
 	bl IncTrainerCardWins
@@ -462,7 +462,7 @@ _0813C2E6:
 _0813C2F0: .4byte 0x03005AEC
 _0813C2F4: .4byte 0x00003150
 _0813C2F8: .4byte 0x02039828
-_0813C2FC: .4byte 0x02023FDE
+_0813C2FC: .4byte gBattleOutcome
 	thumb_func_end UpdatePlayerLinkBattleRecords
 
 	thumb_func_start PrintLinkBattleWinsLossesDraws

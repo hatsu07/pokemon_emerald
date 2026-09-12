@@ -682,7 +682,7 @@ PrintLinkBattleVsScreenText: @ 0x08035AA0
 	bl BattleMessage_BattlePutTextOnWindow
 	b _08035BBC
 	.align 2, 0
-_08035AB4: .4byte 0x02023FDE
+_08035AB4: .4byte gBattleOutcome
 _08035AB8: .4byte gBattleBgData_085ABC8E
 _08035ABC:
 	ldr r0, _08035AEC

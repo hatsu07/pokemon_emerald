@@ -5198,7 +5198,7 @@ _0816ABD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816ABE0: .4byte 0x02023FDE
+_0816ABE0: .4byte gBattleOutcome
 _0816ABE4: .4byte gBattleBufferA
 _0816ABE8: .4byte gActiveBattler
 _0816ABEC: .4byte 0x02022C90

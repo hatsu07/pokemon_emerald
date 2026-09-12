@@ -3218,7 +3218,7 @@ _081A861C: .4byte 0x00000CDC
 _081A8620: .4byte sBattlePikeWinStreakFlags
 _081A8624: .4byte 0x00000E04
 _081A8628: .4byte 0x0203886A
-_081A862C: .4byte 0x02023FDE
+_081A862C: .4byte gBattleOutcome
 	thumb_func_end InitPikeChallenge
 
 	thumb_func_start CanEncounterWildMon

@@ -2719,7 +2719,7 @@ BattleScript_GiveExp: @ 0x08288D4C
 	.global BattleScript_HandleFaintedMon
 BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_atk24 0x08288E7E
-	bs_jumpifbyte 0x01, 0x02023FDE, 0x00, 0x08288E7D
+	bs_jumpifbyte 0x01, gBattleOutcome, 0x00, 0x08288E7D
 	bs_jumpifword 0x04, 0x02022C90, 0x00000008, 0x08288D9E
 	bs_jumpifword 0x05, gHitMarker, 0x00400000, 0x08288D9E
 	bs_printstring 0x0151
@@ -2828,7 +2828,7 @@ BattleScript_LocalBattleLost: @ 0x08288EF5
 	bs_printstring 0x0020
 	bs_waitmessage 0x0040
 	bs_end2
-	bs_jumpifbyte 0x00, 0x02023FDE, 0x03, 0x08288F92
+	bs_jumpifbyte 0x00, gBattleOutcome, 0x03, 0x08288F92
 	bs_jumpifword 0x05, 0x02022C90, 0x00000008, 0x08288F39
 	bs_various 0x01, 0x13
 	bs_waitstate
@@ -3055,7 +3055,7 @@ BattleScript_LevelUp: @ 0x08289145
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_atk24 0x08289228
-	bs_jumpifbyte 0x01, 0x02023FDE, 0x00, 0x08289247
+	bs_jumpifbyte 0x01, gBattleOutcome, 0x00, 0x08289247
 	bs_addbyte gBattleCommunication, 0x01
 	bs_jumpifarraynotequal gBattleCommunication, gBattlersCount, 0x01, 0x082891E7
 	bs_bicword gHitMarker, 0x01100120

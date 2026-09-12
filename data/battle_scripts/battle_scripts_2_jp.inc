@@ -67,12 +67,12 @@ BattleScript_SuccessBallThrow:
 	bs_waitmessage 0x0040
 	bs_goto 0x0828A34B
 	bs_givecaughtmon
-	bs_setbyte 0x02023FDE, 0x07
+	bs_setbyte gBattleOutcome, 0x07
 	bs_finishturn
     .globl BattleScript_WallyBallThrow
 BattleScript_WallyBallThrow:
 	bs_printstring 0x010C
-	bs_setbyte 0x02023FDE, 0x07
+	bs_setbyte gBattleOutcome, 0x07
 	bs_finishturn
     .globl BattleScript_ShakeBallThrow
 BattleScript_ShakeBallThrow:
@@ -82,7 +82,7 @@ BattleScript_ShakeBallThrow:
 	bs_jumpifbyte 0x01, 0x02039D18, 0x00, 0x0828A389
 	bs_printstring 0x0122
 	bs_waitmessage 0x0040
-	bs_setbyte 0x02023FDE, 0x08
+	bs_setbyte gBattleOutcome, 0x08
 	bs_finishaction
     .globl BattleScript_TrainerBallBlock
 BattleScript_TrainerBallBlock:
@@ -157,7 +157,7 @@ BattleScript_OpponentUsesGuardSpec: @ 0x0828A419
 
 BattleScript_RunByUsingItem: @ 0x0828A43B
 	bs_playse 0x0011
-	bs_setbyte 0x02023FDE, 0x04
+	bs_setbyte gBattleOutcome, 0x04
 	bs_finishturn
 
 BattleScript_ActionWatchesCarefully: @ 0x0828A445

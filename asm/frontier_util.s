@@ -193,7 +193,7 @@ _081A17A4: .4byte 0x00000CA9
 	b .LGetFrontierData_Case4
 	.align 2, 0
 _081A17B8: .4byte 0x02037290
-_081A17BC: .4byte 0x02023FDE
+_081A17BC: .4byte gBattleOutcome
 .LGetFrontierData_Case6:
 	ldr r1, _081A17D4
 	ldr r0, _081A17D8

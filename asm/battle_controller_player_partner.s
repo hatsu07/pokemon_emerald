@@ -6901,7 +6901,7 @@ PlayerPartnerHandleCmd55: @ 0x081BE2B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE2F0: .4byte 0x02023FDE
+_081BE2F0: .4byte gBattleOutcome
 _081BE2F4: .4byte gBattleBufferA
 _081BE2F8: .4byte gActiveBattler
 _081BE2FC: .4byte 0x03005AC0

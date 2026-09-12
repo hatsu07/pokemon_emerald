@@ -3319,7 +3319,7 @@ _0803815E:
 _08038164: .4byte 0x03002360
 _08038168: .4byte 0x02022C90
 _0803816C: .4byte 0x02037290
-_08038170: .4byte 0x02023FDE
+_08038170: .4byte gBattleOutcome
 _08038174: .4byte CB2_QuitRecordedBattle
 	thumb_func_end BattleMainCB2
 
@@ -6968,7 +6968,7 @@ _08039E74: .4byte gHitMarker
 _08039E78: .4byte 0x02024118
 _08039E7C: .4byte 0x03005AF0
 _08039E80: .4byte gMultiHitCounter
-_08039E84: .4byte 0x02023FDE
+_08039E84: .4byte gBattleOutcome
 _08039E88: .4byte gBattleControllerExecFlags
 _08039E8C: .4byte gPaydayMoney
 _08039E90: .4byte 0x0202414C
@@ -9989,7 +9989,7 @@ _0803B684:
 	str r0, [r1]
 	b _0803B7BC
 	.align 2, 0
-_0803B6A4: .4byte 0x02023FDE
+_0803B6A4: .4byte gBattleOutcome
 _0803B6A8: .4byte 0x02024140
 _0803B6AC: .4byte gHitMarker
 _0803B6B0: .4byte 0xFFFFFDFF
@@ -13660,7 +13660,7 @@ _0803D46C:
 	str r0, [r3]
 	b _0803D4F0
 	.align 2, 0
-_0803D4B0: .4byte 0x02023FDE
+_0803D4B0: .4byte gBattleOutcome
 _0803D4B4: .4byte gCurrentActionFuncId
 _0803D4B8: .4byte 0x02024140
 _0803D4BC: .4byte gCurrentTurnActionNumber
@@ -13729,7 +13729,7 @@ _0803D540: .4byte gCurrentActionFuncId
 _0803D544: .4byte 0x02022C90
 _0803D548: .4byte 0x02000002
 _0803D54C: .4byte 0x02037290
-_0803D550: .4byte 0x02023FDE
+_0803D550: .4byte gBattleOutcome
 _0803D554: .4byte gBattleTextBuff1
 _0803D558: .4byte gBattlerAttacker
 _0803D55C: .4byte gBattlescriptCurrInstr
@@ -13928,7 +13928,7 @@ _0803D748: .4byte gCurrentActionFuncId
 _0803D74C: .4byte 0x02022C90
 _0803D750: .4byte 0x02000002
 _0803D754: .4byte 0x003F0100
-_0803D758: .4byte 0x02023FDE
+_0803D758: .4byte gBattleOutcome
 _0803D75C: .4byte gBattlescriptCurrInstr
 _0803D760: .4byte BattleScript_PrintPlayerForfeitedLinkBattle
 _0803D764: .4byte 0x03005AF0
@@ -13963,7 +13963,7 @@ _0803D784:
 	b _0803D7C2
 	.align 2, 0
 _0803D7A8: .4byte gBattleTextBuff1
-_0803D7AC: .4byte 0x02023FDE
+_0803D7AC: .4byte gBattleOutcome
 _0803D7B0: .4byte gBattlerAttacker
 _0803D7B4: .4byte gBattlescriptCurrInstr
 _0803D7B8: .4byte BattleScript_LinkBattleWonOrLost
@@ -14022,7 +14022,7 @@ _0803D820: .4byte 0x02022C90
 _0803D824: .4byte 0x003F0100
 _0803D828: .4byte gBattlescriptCurrInstr
 _0803D82C: .4byte BattleScript_PrintPlayerForfeited
-_0803D830: .4byte 0x02023FDE
+_0803D830: .4byte gBattleOutcome
 _0803D834: .4byte 0x03005AF0
 _0803D838: .4byte 0x00000CA9
 _0803D83C:
@@ -14042,7 +14042,7 @@ _0803D83C:
 	.align 2, 0
 _0803D858: .4byte gBattlescriptCurrInstr
 _0803D85C: .4byte BattleScript_PrintPlayerForfeited
-_0803D860: .4byte 0x02023FDE
+_0803D860: .4byte gBattleOutcome
 _0803D864:
 	ldr r1, _0803D884
 	ldr r0, _0803D888
@@ -14319,7 +14319,7 @@ _0803DAA2:
 	.align 2, 0
 _0803DAAC: .4byte 0x02037C74
 _0803DAB0: .4byte 0x03005AB4
-_0803DAB4: .4byte 0x02023FDE
+_0803DAB4: .4byte gBattleOutcome
 _0803DAB8: .4byte 0x03005A64
 _0803DABC: .4byte ReturnFromBattleToOverworld
 _0803DAC0:
@@ -14511,7 +14511,7 @@ _0803DC34: .4byte 0x02022C90
 _0803DC38: .4byte 0x02024190
 _0803DC3C: .4byte 0x030031C4
 _0803DC40: .4byte 0x02037290
-_0803DC44: .4byte 0x02023FDE
+_0803DC44: .4byte gBattleOutcome
 _0803DC48: .4byte 0x03002360
 _0803DC4C: .4byte 0x00000439
 _0803DC50: .4byte 0x03005A60
@@ -16215,7 +16215,7 @@ _0803EA74: .4byte gBattleMons
 _0803EA78: .4byte 0x02024140
 _0803EA7C: .4byte gCurrentTurnActionNumber
 _0803EA80: .4byte gBattlersCount
-_0803EA84: .4byte 0x02023FDE
+_0803EA84: .4byte gBattleOutcome
 	thumb_func_end TryRunFromBattle
 
 	thumb_func_start HandleAction_Run
@@ -16269,7 +16269,7 @@ _0803EAE8: .4byte 0x02000002
 _0803EAEC: .4byte gBattlersCount
 _0803EAF0: .4byte gActiveBattler
 _0803EAF4: .4byte gChosenActionByBattler
-_0803EAF8: .4byte 0x02023FDE
+_0803EAF8: .4byte gBattleOutcome
 _0803EAFC:
 	ldrb r0, [r4]
 	adds r0, r0, r6
@@ -16307,7 +16307,7 @@ _0803EB20:
 	b _0803EBD6
 	.align 2, 0
 _0803EB3C: .4byte gBattlersCount
-_0803EB40: .4byte 0x02023FDE
+_0803EB40: .4byte gBattleOutcome
 _0803EB44: .4byte 0x03005AF0
 _0803EB48: .4byte 0x00000CA9
 _0803EB4C:
@@ -16379,7 +16379,7 @@ _0803EBD8:
 	bx r0
 	.align 2, 0
 _0803EBE0: .4byte gBattlersCount
-_0803EBE4: .4byte 0x02023FDE
+_0803EBE4: .4byte gBattleOutcome
 	thumb_func_end HandleAction_Run
 
 	thumb_func_start HandleAction_WatchesCarefully
@@ -16683,7 +16683,7 @@ _0803EE58: .4byte gBattlerAttacker
 _0803EE5C: .4byte gBattlerByTurnOrder
 _0803EE60: .4byte gCurrentTurnActionNumber
 _0803EE64: .4byte gBattlersCount
-_0803EE68: .4byte 0x02023FDE
+_0803EE68: .4byte gBattleOutcome
 	thumb_func_end HandleAction_SafariZoneRun
 
 	thumb_func_start HandleAction_WallyBallThrow

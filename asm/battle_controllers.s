@@ -2881,7 +2881,7 @@ _08033B16:
 	bx r0
 	.align 2, 0
 _08033B40: .4byte sBattleBuffersTransferData
-_08033B44: .4byte 0x02023FDE
+_08033B44: .4byte gBattleOutcome
 _08033B48: .4byte gCurrentMove
 _08033B4C: .4byte gChosenMove
 _08033B50: .4byte gLastUsedItem

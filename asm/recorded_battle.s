@@ -351,7 +351,7 @@ _08184F04: .4byte 0x0203C460
 _08184F08: .4byte 0x00000297
 _08184F0C: .4byte 0x0203BA00
 _08184F10: .4byte 0x02037290
-_08184F14: .4byte 0x02023FDE
+_08184F14: .4byte gBattleOutcome
 _08184F18: .4byte CB2_QuitRecordedBattle
 _08184F1C:
 	adds r0, r1, #1
@@ -1579,7 +1579,7 @@ CB2_RecordedBattleEnd: @ 0x0818586C
 _081858B4: .4byte 0x03005AF0
 _081858B8: .4byte 0x0203C479
 _081858BC: .4byte 0x00000CA9
-_081858C0: .4byte 0x02023FDE
+_081858C0: .4byte gBattleOutcome
 _081858C4: .4byte 0x02022C90
 _081858C8: .4byte 0x0203886A
 _081858CC: .4byte 0x0203886C
@@ -2792,7 +2792,7 @@ RecordedBattle_SaveBattleOutcome: @ 0x081861F8
 	bx lr
 	.align 2, 0
 _08186204: .4byte 0x0203C9B4
-_08186208: .4byte 0x02023FDE
+_08186208: .4byte gBattleOutcome
 	thumb_func_end RecordedBattle_SaveBattleOutcome
 
 	thumb_func_start GetRecordedBattleEasyChatSpeech

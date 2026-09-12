@@ -1906,7 +1906,7 @@ GetBattleOutcome: @ 0x08138BF0
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_08138BF8: .4byte 0x02023FDE
+_08138BF8: .4byte gBattleOutcome
 	thumb_func_end GetBattleOutcome
 
 	thumb_func_start CableCarWarp
@@ -8609,7 +8609,7 @@ UpdateTrainerFansAfterLinkBattle: @ 0x0813BF34
 	b _0813BF64
 	.align 2, 0
 _0813BF58: .4byte 0x00004095
-_0813BF5C: .4byte 0x02023FDE
+_0813BF5C: .4byte gBattleOutcome
 _0813BF60:
 	bl PlayerLoseRandomTrainerFan
 _0813BF64:

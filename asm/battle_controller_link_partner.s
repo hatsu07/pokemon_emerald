@@ -6137,7 +6137,7 @@ LinkPartnerHandleCmd55: @ 0x0814E100
 	.align 2, 0
 _0814E164: .4byte gActiveBattler
 _0814E168: .4byte gBattleBufferA + 4
-_0814E16C: .4byte 0x02023FDE
+_0814E16C: .4byte gBattleOutcome
 _0814E170: .4byte 0x03005AF0
 _0814E174: .4byte 0x00000CA9
 _0814E178: .4byte 0x03005AC0

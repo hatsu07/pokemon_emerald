@@ -1422,7 +1422,7 @@ _080ED548:
 	.align 2, 0
 _080ED554: .4byte 0x0000FFFF
 _080ED558: .4byte 0x03005AA6
-_080ED55C: .4byte 0x02023FDE
+_080ED55C: .4byte gBattleOutcome
 _080ED560: .4byte 0x03005AEC
 _080ED564: .4byte 0x000027CC
 _080ED568: .4byte 0x03005E20
@@ -4386,7 +4386,7 @@ _080EED4C: .4byte 0x03005E20
 _080EED50: .4byte 0x03005A70
 _080EED54: .4byte 0x02036FB8
 _080EED58: .4byte 0x03005AF0
-_080EED5C: .4byte 0x02023FDE
+_080EED5C: .4byte gBattleOutcome
 _080EED60: .4byte .LTryPutBreakingNewsOnAir_JumpTable
 .LTryPutBreakingNewsOnAir_JumpTable: @ jump table
 	.4byte .LTryPutBreakingNewsOnAir_Case0 @ case 0

@@ -628,7 +628,7 @@ CB2_EndWildBattle: @ 0x080B03F4
 	b _080B0454
 	.align 2, 0
 _080B043C: .4byte 0x01000100
-_080B0440: .4byte 0x02023FDE
+_080B0440: .4byte gBattleOutcome
 _080B0444: .4byte CB2_WhiteOut
 _080B0448:
 	ldr r0, _080B045C
@@ -675,7 +675,7 @@ CB2_EndScriptedWildBattle: @ 0x080B0468
 	b _080B04C2
 	.align 2, 0
 _080B04A4: .4byte 0x01000100
-_080B04A8: .4byte 0x02023FDE
+_080B04A8: .4byte gBattleOutcome
 _080B04AC: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _080B04B0:
 	ldr r0, _080B04B8
@@ -2417,7 +2417,7 @@ _080B1232:
 	b _080B1276
 	.align 2, 0
 _080B123C: .4byte 0x0203886A
-_080B1240: .4byte 0x02023FDE
+_080B1240: .4byte gBattleOutcome
 _080B1244: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _080B1248:
 	ldr r0, _080B1250
@@ -2470,7 +2470,7 @@ _080B12A0:
 	bl SetMainCallback2
 	b _080B12CE
 	.align 2, 0
-_080B12B4: .4byte 0x02023FDE
+_080B12B4: .4byte gBattleOutcome
 _080B12B8: .4byte CB2_WhiteOut
 _080B12BC:
 	ldr r0, _080B12D4

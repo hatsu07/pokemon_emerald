@@ -6670,7 +6670,7 @@ RecordedPlayerHandleEndLinkBattle: @ 0x0818CCA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818CCDC: .4byte 0x02023FDE
+_0818CCDC: .4byte gBattleOutcome
 _0818CCE0: .4byte gBattleBufferA
 _0818CCE4: .4byte gActiveBattler
 _0818CCE8: .4byte 0x03005AC0

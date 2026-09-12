@@ -536,7 +536,7 @@ _081D4F18: .4byte 0x00003D6E
 _081D4F1C: .4byte 0x00003D6C
 _081D4F20: .4byte 0x00003D64
 _081D4F24: .4byte 0x03005AF0
-_081D4F28: .4byte 0x02023FDE
+_081D4F28: .4byte gBattleOutcome
 	thumb_func_end TrainerHillStartChallenge
 
 	thumb_func_start GetOwnerState

@@ -4831,7 +4831,7 @@ RecordedOpponentHandleCmd55: @ 0x0818960C
 	.align 2, 0
 _08189628: .4byte gBattleBufferA
 _0818962C: .4byte gActiveBattler
-_08189630: .4byte 0x02023FDE
+_08189630: .4byte gBattleOutcome
 _08189634:
 	ldr r0, _08189660
 	movs r1, #3
@@ -4853,7 +4853,7 @@ _0818963C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08189660: .4byte 0x02023FDE
+_08189660: .4byte gBattleOutcome
 _08189664: .4byte 0x03005AC0
 _08189668: .4byte gActiveBattler
 _0818966C: .4byte SetBattleEndCallbacks

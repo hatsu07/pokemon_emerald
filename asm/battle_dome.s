@@ -10564,7 +10564,7 @@ _08193A9C: .4byte 0x03005AF0
 _08193AA0: .4byte 0x00000D25
 _08193AA4: .4byte 0x00000CB2
 _08193AA8: .4byte 0x03005A70
-_08193AAC: .4byte 0x02023FDE
+_08193AAC: .4byte gBattleOutcome
 	thumb_func_end ResolveDomeRoundWinners
 
 	thumb_func_start GetWinningMove

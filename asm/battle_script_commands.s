@@ -19,7 +19,7 @@ atk00_attackcanceler: @ 0x08045C3C
 	strb r0, [r1]
 	b _08045FD8
 	.align 2, 0
-_08045C58: .4byte 0x02023FDE
+_08045C58: .4byte gBattleOutcome
 _08045C5C: .4byte gCurrentActionFuncId
 _08045C60:
 	ldr r2, _08045C90
@@ -9750,7 +9750,7 @@ _0804AAF0: .4byte 0x02024190
 _0804AAF4: .4byte 0x02022C90
 _0804AAF8: .4byte 0x02024140
 _0804AAFC: .4byte gBitTable
-_0804AB00: .4byte 0x02023FDE
+_0804AB00: .4byte gBattleOutcome
 _0804AB04: .4byte 0x020243E8
 _0804AB08: .4byte 0x000002A1
 _0804AB0C: .4byte 0x02000002
@@ -15822,7 +15822,7 @@ atk57: @ 0x0804DAB0
 	bx r0
 	.align 2, 0
 _0804DADC: .4byte gActiveBattler
-_0804DAE0: .4byte 0x02023FDE
+_0804DAE0: .4byte gBattleOutcome
 _0804DAE4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk57
 
@@ -19571,14 +19571,14 @@ _0804F938: .4byte gActiveBattler
 	b _0804F97C
 	.align 2, 0
 _0804F954: .4byte gActiveBattler
-_0804F958: .4byte 0x02023FDE
+_0804F958: .4byte gBattleOutcome
 _0804F95C:
 	ldr r1, _0804F964
 	movs r0, #0xa
 	strb r0, [r1]
 	b _0804F97C
 	.align 2, 0
-_0804F964: .4byte 0x02023FDE
+_0804F964: .4byte gBattleOutcome
 .Latk76_various_Case26:
 	movs r1, #0xce
 	lsls r1, r1, #1

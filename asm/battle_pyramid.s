@@ -94,7 +94,7 @@ _081A8C94:
 _081A8CA8: .4byte 0x00000CDC
 _081A8CAC: .4byte 0x00000E1A
 _081A8CB0: .4byte 0x0203886A
-_081A8CB4: .4byte 0x02023FDE
+_081A8CB4: .4byte gBattleOutcome
 	thumb_func_end InitPyramidChallenge
 
 	thumb_func_start GetBattlePyramidData

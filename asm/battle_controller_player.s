@@ -2337,7 +2337,7 @@ _08058358: .4byte 0x03002360
 _0805835C: .4byte 0x00000439
 _08058360: .4byte 0x03005A60
 _08058364: .4byte CB2_InitEndLinkBattle
-_08058368: .4byte 0x02023FDE
+_08058368: .4byte gBattleOutcome
 _0805836C:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -2373,7 +2373,7 @@ _080583AC: .4byte 0x03002360
 _080583B0: .4byte 0x00000439
 _080583B4: .4byte 0x03005A60
 _080583B8: .4byte CB2_InitEndLinkBattle
-_080583BC: .4byte 0x02023FDE
+_080583BC: .4byte gBattleOutcome
 	thumb_func_end SetLinkBattleEndCallbacks
 
 	thumb_func_start SetBattleEndCallbacks
@@ -11322,7 +11322,7 @@ PlayerHandleEndLinkBattle: @ 0x0805CCB0
 	.align 2, 0
 _0805CD14: .4byte gActiveBattler
 _0805CD18: .4byte gBattleBufferA + 4
-_0805CD1C: .4byte 0x02023FDE
+_0805CD1C: .4byte gBattleOutcome
 _0805CD20: .4byte 0x03005AF0
 _0805CD24: .4byte 0x00000CA9
 _0805CD28: .4byte 0x03005AC0

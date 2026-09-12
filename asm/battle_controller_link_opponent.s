@@ -6695,7 +6695,7 @@ LinkOpponentHandleEndLinkBattle: @ 0x080675B4
 	.align 2, 0
 _080675D8: .4byte gActiveBattler
 _080675DC: .4byte gBattleBufferA + 4
-_080675E0: .4byte 0x02023FDE
+_080675E0: .4byte gBattleOutcome
 _080675E4:
 	ldr r0, _08067638
 	movs r1, #3
@@ -6737,7 +6737,7 @@ _080675EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08067638: .4byte 0x02023FDE
+_08067638: .4byte gBattleOutcome
 _0806763C: .4byte 0x03005AF0
 _08067640: .4byte gBattleBufferA
 _08067644: .4byte gActiveBattler
