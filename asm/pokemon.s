@@ -2007,7 +2007,7 @@ GetUnionRoomTrainerPic: @ 0x08068688
 	b _080686B8
 	.align 2, 0
 _080686A4: .4byte 0x02022C90
-_080686A8: .4byte 0x0203C480
+_080686A8: .4byte gRecordedBattleMultiplayerId
 _080686AC:
 	bl GetMultiplayerId
 	movs r1, #1
@@ -2059,7 +2059,7 @@ GetUnionRoomTrainerClass: @ 0x080686F0
 	b _08068720
 	.align 2, 0
 _0806870C: .4byte 0x02022C90
-_08068710: .4byte 0x0203C480
+_08068710: .4byte gRecordedBattleMultiplayerId
 _08068714:
 	bl GetMultiplayerId
 	movs r1, #1

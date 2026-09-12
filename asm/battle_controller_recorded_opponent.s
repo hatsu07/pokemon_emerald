@@ -2909,7 +2909,7 @@ _08188658:
 	bx r0
 	.align 2, 0
 _0818873C: .4byte 0x020226A0
-_08188740: .4byte 0x0203C480
+_08188740: .4byte gRecordedBattleMultiplayerId
 _08188744: .4byte gActiveBattler
 _08188748: .4byte gMultiuseSpriteTemplate
 _0818874C: .4byte gTrainerFrontPicCoords

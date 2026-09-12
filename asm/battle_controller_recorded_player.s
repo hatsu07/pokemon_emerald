@@ -4336,7 +4336,7 @@ _0818BA5C:
 	b _0818BA76
 	.align 2, 0
 _0818BA6C: .4byte 0x020226A0
-_0818BA70: .4byte 0x0203C480
+_0818BA70: .4byte gRecordedBattleMultiplayerId
 _0818BA74:
 	ldr r0, _0818BAB4
 _0818BA76:

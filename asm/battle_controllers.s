@@ -547,7 +547,7 @@ _0803295A:
 	beq _08032980
 	b _0803299E
 	.align 2, 0
-_08032970: .4byte 0x0203C480
+_08032970: .4byte gRecordedBattleMultiplayerId
 _08032974: .4byte 0x020226A0
 _08032978: .4byte gBattlerPartyIndexes
 _0803297C:

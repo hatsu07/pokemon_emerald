@@ -818,7 +818,7 @@ BattleStringExpandPlaceholdersToDisplayedString: @ 0x0814E7B0
 	b _0814E7E8
 	.align 2, 0
 _0814E7D8: .4byte 0x02022C90
-_0814E7DC: .4byte 0x0203C480
+_0814E7DC: .4byte gRecordedBattleMultiplayerId
 _0814E7E0:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
