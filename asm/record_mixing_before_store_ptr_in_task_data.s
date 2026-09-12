@@ -1118,7 +1118,7 @@ _080E6D6C: .4byte .LTask_SendPacket_JumpTable
 	bl memcpy
 	b _080E6DD4
 	.align 2, 0
-_080E6DA4: .4byte 0x0202257C
+_080E6DA4: .4byte gBlockSendBuffer
 .LTask_SendPacket_Case1:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18

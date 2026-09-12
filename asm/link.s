@@ -2046,7 +2046,7 @@ _08009F0E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08009F14: .4byte 0x0202257C
+_08009F14: .4byte gBlockSendBuffer
 _08009F18: .4byte 0x0000BBBB
 _08009F1C: .4byte 0x030031E0
 _08009F20: .4byte LinkCB_BlockSendBegin
@@ -4079,7 +4079,7 @@ LocalLinkPlayerToBlock: @ 0x0800AE24
 _0800AE70: .4byte 0x030030D0
 _0800AE74: .4byte 0x02022684
 _0800AE78: .4byte sASCIIGameFreakInc
-_0800AE7C: .4byte 0x0202257C
+_0800AE7C: .4byte gBlockSendBuffer
 	thumb_func_end LocalLinkPlayerToBlock
 
 	thumb_func_start LinkPlayerFromBlock

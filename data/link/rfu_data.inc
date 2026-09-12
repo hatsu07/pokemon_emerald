@@ -17,11 +17,11 @@ gLinkCommErrorBgGfx:
 	.globl sLinkBlockRequests
 sLinkBlockRequests:
 	@ struct BlockRequest { const void *address; u32 size; }
-	.4byte 0x0202257C, 200 @ BLOCK_REQ_SIZE_NONE, gBlockSendBuffer
-	.4byte 0x0202257C, 200 @ BLOCK_REQ_SIZE_200
-	.4byte 0x0202257C, 100 @ BLOCK_REQ_SIZE_100
-	.4byte 0x0202257C, 220 @ BLOCK_REQ_SIZE_220
-	.4byte 0x0202257C,  40 @ BLOCK_REQ_SIZE_40
+	.4byte gBlockSendBuffer, 200 @ BLOCK_REQ_SIZE_NONE, gBlockSendBuffer
+	.4byte gBlockSendBuffer, 200 @ BLOCK_REQ_SIZE_200
+	.4byte gBlockSendBuffer, 100 @ BLOCK_REQ_SIZE_100
+	.4byte gBlockSendBuffer, 220 @ BLOCK_REQ_SIZE_220
+	.4byte gBlockSendBuffer,  40 @ BLOCK_REQ_SIZE_40
 
 	.globl sLinkBGControlRegs
 sLinkBGControlRegs:
@@ -219,8 +219,8 @@ sRfuReqConfigTemplate:
 	.byte 0    @ mboot_flag
 	.2byte 0   @ reserved
 	.2byte 0x0002 @ RFU_SERIAL_GAME
-	.4byte 0x020227CC @ gHostRfuGameData
-	.4byte 0x020227DA @ gHostRfuUsername
+	.4byte gHostRfuGameData @ gHostRfuGameData
+	.4byte gHostRfuUsername @ gHostRfuUsername
 	.byte 1 @ fastSearchParent_flag
 	.byte 0 @ linkRecovery_enable
 	.2byte 600 @ linkRecovery_period
@@ -293,11 +293,11 @@ sPlayerBitsToNewChildIdx:
 
 	.globl sRfuBlockRequests
 sRfuBlockRequests:
-	.4byte 0x0202257C, 200 @ BLOCK_REQ_SIZE_NONE
-	.4byte 0x0202257C, 200 @ BLOCK_REQ_SIZE_200
-	.4byte 0x0202257C, 100 @ BLOCK_REQ_SIZE_100
-	.4byte 0x0202257C, 220 @ BLOCK_REQ_SIZE_220
-	.4byte 0x0202257C,  40 @ BLOCK_REQ_SIZE_40
+	.4byte gBlockSendBuffer, 200 @ BLOCK_REQ_SIZE_NONE
+	.4byte gBlockSendBuffer, 200 @ BLOCK_REQ_SIZE_200
+	.4byte gBlockSendBuffer, 100 @ BLOCK_REQ_SIZE_100
+	.4byte gBlockSendBuffer, 220 @ BLOCK_REQ_SIZE_220
+	.4byte gBlockSendBuffer,  40 @ BLOCK_REQ_SIZE_40
 
 	.globl sAcceptedSerialNos
 sAcceptedSerialNos:

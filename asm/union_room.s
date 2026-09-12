@@ -3249,7 +3249,7 @@ _08013B62:
 	strh r0, [r5, #8]
 	b _08013BC4
 	.align 2, 0
-_08013B6C: .4byte 0x0202257C
+_08013B6C: .4byte gBlockSendBuffer
 _08013B70: .4byte 0x03005AEC
 _08013B74: .4byte 0x00002BE0
 _08013B78:
@@ -3850,7 +3850,7 @@ _080140F8: .4byte CB2_UnionRoomBattle
 	movs r3, #8
 	b _080141B8
 	.align 2, 0
-_08014124: .4byte 0x0202257C
+_08014124: .4byte gBlockSendBuffer
 .LTask_StartActivity_Case1:
 	bl CleanupOverworldWindowsAndTilemaps
 	bl HealPlayerParty
@@ -3867,7 +3867,7 @@ _08014124: .4byte 0x0202257C
 	movs r3, #8
 	b _080141B8
 	.align 2, 0
-_08014150: .4byte 0x0202257C
+_08014150: .4byte gBlockSendBuffer
 .LTask_StartActivity_Case2:
 	bl CleanupOverworldWindowsAndTilemaps
 	bl HealPlayerParty
@@ -3884,7 +3884,7 @@ _08014150: .4byte 0x0202257C
 	movs r3, #8
 	b _080141B8
 	.align 2, 0
-_0801417C: .4byte 0x0202257C
+_0801417C: .4byte gBlockSendBuffer
 .LTask_StartActivity_Case3:
 	ldr r0, _0801419C
 	movs r1, #1
@@ -3898,7 +3898,7 @@ _0801417C: .4byte 0x0202257C
 	movs r3, #8
 	b _080141B8
 	.align 2, 0
-_0801419C: .4byte 0x0202257C
+_0801419C: .4byte gBlockSendBuffer
 .LTask_StartActivity_Case14:
 	ldr r0, _080141C4
 	movs r1, #1
@@ -3916,7 +3916,7 @@ _080141B8:
 	bl SetMainCallback2
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
-_080141C4: .4byte 0x0202257C
+_080141C4: .4byte gBlockSendBuffer
 _080141C8: .4byte CB2_TransitionToCableClub
 .LTask_StartActivity_Case67:
 	bl CleanupOverworldWindowsAndTilemaps
@@ -3950,7 +3950,7 @@ _080141FE:
 	bl SetMainCallback2
 	b .LTask_StartActivity_Case5_6_11_12_13_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_65_66_69_70_72_73_74_75_76_77_78_79
 	.align 2, 0
-_08014214: .4byte 0x0202257C
+_08014214: .4byte gBlockSendBuffer
 _08014218: .4byte CB2_ShowCard
 .LTask_StartActivity_Case8:
 	movs r0, #8
@@ -4036,7 +4036,7 @@ _080142BE:
 	mov pc, r0
 	.align 2, 0
 _080142C8: .4byte 0x03005B68
-_080142CC: .4byte 0x0202257C
+_080142CC: .4byte gBlockSendBuffer
 _080142D0: .4byte .LTask_RunScriptAndFadeToActivity_JumpTable1
 .LTask_RunScriptAndFadeToActivity_JumpTable1: @ jump table
 	.4byte .LTask_RunScriptAndFadeToActivity_Case0 @ case 0
@@ -6305,7 +6305,7 @@ _080156D2:
 _080156E8: .4byte sText_TrainerAppearsBusy
 _080156EC: .4byte 0x020228E0
 _080156F0: .4byte 0x030031C4
-_080156F4: .4byte 0x0202257C
+_080156F4: .4byte gBlockSendBuffer
 _080156F8: .4byte Task_ExchangeCards
 .LTask_RunUnionRoom_Case38:
 	ldr r0, _08015720
@@ -6874,7 +6874,7 @@ _08015BEE:
 	b _0801638A
 	.align 2, 0
 _08015C04: .4byte 0x030031C4
-_08015C08: .4byte 0x0202257C
+_08015C08: .4byte gBlockSendBuffer
 _08015C0C: .4byte Task_ExchangeCards
 .LTask_RunUnionRoom_Case39:
 	adds r0, r6, #0

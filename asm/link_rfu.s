@@ -4415,8 +4415,8 @@ CopyHostRfuGameDataAndUsername: @ 0x0800DA5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800DA78: .4byte 0x020227CC
-_0800DA7C: .4byte 0x020227DA
+_0800DA78: .4byte gHostRfuGameData
+_0800DA7C: .4byte gHostRfuUsername
 	thumb_func_end CopyHostRfuGameDataAndUsername
 
 	thumb_func_start CreateWirelessStatusIndicatorSprite
@@ -7487,7 +7487,7 @@ GetHostRfuGameData: @ 0x0800F29C
 	ldr r0, _0800F2A0
 	bx lr
 	.align 2, 0
-_0800F2A0: .4byte 0x020227CC
+_0800F2A0: .4byte gHostRfuGameData
 	thumb_func_end GetHostRfuGameData
 
 	thumb_func_start IsSendingKeysToRfu
@@ -8502,7 +8502,7 @@ _0800FA32:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800FA40: .4byte 0x0202257C
+_0800FA40: .4byte gBlockSendBuffer
 _0800FA44: .4byte 0x030050A0
 _0800FA48: .4byte HandleBlockSend
 	thumb_func_end Rfu_InitBlockSend
@@ -10251,7 +10251,7 @@ _08010742:
 	strh r0, [r1, #8]
 	b _080107E2
 	.align 2, 0
-_0801074C: .4byte 0x0202257C
+_0801074C: .4byte gBlockSendBuffer
 _08010750: .4byte sASCII_PokemonSioInfo
 _08010754: .4byte 0x030050A0
 _08010758: .4byte 0x00000996
@@ -10379,7 +10379,7 @@ _08010846:
 	bl SendBlock
 	b _0801086A
 	.align 2, 0
-_0801085C: .4byte 0x0202257C
+_0801085C: .4byte gBlockSendBuffer
 _08010860:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -10628,7 +10628,7 @@ SetHostRfuUsername: @ 0x08010A38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08010A48: .4byte 0x020227DA
+_08010A48: .4byte gHostRfuUsername
 _08010A4C: .4byte 0x03005AF0
 	thumb_func_end SetHostRfuUsername
 
@@ -10649,7 +10649,7 @@ ResetHostRfuGameData: @ 0x08010A50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08010A70: .4byte 0x020227CC
+_08010A70: .4byte gHostRfuGameData
 	thumb_func_end ResetHostRfuGameData
 
 	thumb_func_start SetHostRfuGameData
@@ -10666,7 +10666,7 @@ SetHostRfuGameData: @ 0x08010A74
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08010A8C: .4byte 0x020227CC
+_08010A8C: .4byte gHostRfuGameData
 	thumb_func_end SetHostRfuGameData
 
 	thumb_func_start SetHostRfuWonderFlags
@@ -10692,7 +10692,7 @@ SetHostRfuWonderFlags: @ 0x08010A90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08010AB8: .4byte 0x020227CC
+_08010AB8: .4byte gHostRfuGameData
 	thumb_func_end SetHostRfuWonderFlags
 
 	thumb_func_start SetTradeBoardRegisteredMonInfo
@@ -10723,7 +10723,7 @@ SetTradeBoardRegisteredMonInfo: @ 0x08010ABC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08010AF0: .4byte 0x020227CC
+_08010AF0: .4byte gHostRfuGameData
 _08010AF4: .4byte 0x000003FF
 _08010AF8: .4byte 0xFFFFFC00
 	thumb_func_end SetTradeBoardRegisteredMonInfo
@@ -10762,7 +10762,7 @@ GetOtherPlayersInfoFlags: @ 0x08010B2C
 	movs r4, #1
 	b _08010B44
 	.align 2, 0
-_08010B34: .4byte 0x020227CC
+_08010B34: .4byte gHostRfuGameData
 _08010B38:
 	adds r0, r4, #0
 	bl GetLinkPlayerInfoFlags
@@ -10799,8 +10799,8 @@ UpdateGameData_GroupLockedIn: @ 0x08010B58
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08010B78: .4byte 0x020227CC
-_08010B7C: .4byte 0x020227DA
+_08010B78: .4byte gHostRfuGameData
+_08010B7C: .4byte gHostRfuUsername
 	thumb_func_end UpdateGameData_GroupLockedIn
 
 	thumb_func_start UpdateGameData_SetActivity
@@ -10820,8 +10820,8 @@ _08010B8E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08010BA0: .4byte 0x020227CC
-_08010BA4: .4byte 0x020227DA
+_08010BA0: .4byte gHostRfuGameData
+_08010BA4: .4byte gHostRfuUsername
 	thumb_func_end UpdateGameData_SetActivity
 
 	thumb_func_start SetUnionRoomChatPlayerData

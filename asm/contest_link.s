@@ -307,7 +307,7 @@ _080FCF6A:
 	strh r0, [r4, #8]
 	b _080FD04C
 	.align 2, 0
-_080FCF98: .4byte 0x0202257C
+_080FCF98: .4byte gBlockSendBuffer
 _080FCF9C: .4byte 0x02039BC5
 _080FCFA0: .4byte 0x02039AA0
 _080FCFA4:
@@ -321,7 +321,7 @@ _080FCFA4:
 	bl memcpy
 	b _080FD02E
 	.align 2, 0
-_080FCFB8: .4byte 0x0202257C
+_080FCFB8: .4byte gBlockSendBuffer
 _080FCFBC: .4byte 0x02039BC5
 _080FCFC0: .4byte 0x02039AA0
 _080FCFC4:
@@ -521,7 +521,7 @@ _080FD132:
 	strh r0, [r4, #8]
 	b _080FD1DA
 	.align 2, 0
-_080FD154: .4byte 0x0202257C
+_080FD154: .4byte gBlockSendBuffer
 _080FD158:
 	ldrh r0, [r4, #8]
 	adds r0, #1
@@ -1226,7 +1226,7 @@ _080FD6E6:
 	strh r0, [r4, #8]
 	b _080FD782
 	.align 2, 0
-_080FD708: .4byte 0x0202257C
+_080FD708: .4byte gBlockSendBuffer
 _080FD70C:
 	ldrh r0, [r4, #8]
 	adds r0, #1

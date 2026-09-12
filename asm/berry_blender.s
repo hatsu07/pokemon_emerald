@@ -1281,7 +1281,7 @@ _0807FBFC: .4byte sText_CommunicationStandby
 	.align 2, 0
 _0807FC44: .4byte 0x02031F44
 _0807FC48: .4byte 0x0203CB48
-_0807FC4C: .4byte 0x0202257C
+_0807FC4C: .4byte gBlockSendBuffer
 .LCB2_StartBlenderLink_Case9:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18

@@ -2501,7 +2501,7 @@ _0801A928:
 	movs r0, #0x52
 	b _0801A94E
 	.align 2, 0
-_0801A944: .4byte 0x0202257C
+_0801A944: .4byte gBlockSendBuffer
 _0801A948: .4byte 0x0203CBC4
 _0801A94C:
 	movs r0, #0x51
@@ -2517,7 +2517,7 @@ _0801A94E:
 	adds r1, r1, r2
 	b _0801AA5E
 	.align 2, 0
-_0801A964: .4byte 0x0202257C
+_0801A964: .4byte gBlockSendBuffer
 _0801A968: .4byte 0x03002360
 .LCB2_UnionRoomBattle_Case4:
 	bl GetBlockReceivedStatus

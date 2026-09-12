@@ -2290,7 +2290,7 @@ _08077E48: .4byte .Lshedinja_maker_maybe_JumpTable
 	strb r2, [r0]
 	b _08078112
 	.align 2, 0
-_08077EC4: .4byte 0x0202257C
+_08077EC4: .4byte gBlockSendBuffer
 _08077EC8: .4byte 0x02024190
 _08077ECC: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case1:
@@ -2357,7 +2357,7 @@ _08077F40: .4byte 0x02031F3C
 	ldr r1, [r0]
 	b _0807810A
 	.align 2, 0
-_08077F54: .4byte 0x0202257C
+_08077F54: .4byte gBlockSendBuffer
 _08077F58: .4byte 0x02024258
 _08077F5C: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case7:
@@ -2403,7 +2403,7 @@ _08077FA4: .4byte 0x02031F3C
 	ldr r1, [r0]
 	b _0807810A
 	.align 2, 0
-_08077FB8: .4byte 0x0202257C
+_08077FB8: .4byte gBlockSendBuffer
 _08077FBC: .4byte 0x02024320
 _08077FC0: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case11:
@@ -2452,7 +2452,7 @@ _08078008: .4byte 0x02031F3C
 	ldr r1, [r0]
 	b _0807810A
 	.align 2, 0
-_08078024: .4byte 0x0202257C
+_08078024: .4byte gBlockSendBuffer
 _08078028: .4byte 0x03005AEC
 _0807802C: .4byte 0x00002BE0
 _08078030: .4byte 0x02031F3C
@@ -2500,7 +2500,7 @@ _08078078: .4byte 0x02031F3C
 	ldr r1, [r0]
 	b _0807810A
 	.align 2, 0
-_08078094: .4byte 0x0202257C
+_08078094: .4byte gBlockSendBuffer
 _08078098: .4byte 0x03005AEC
 _0807809C: .4byte 0x000031A8
 _080780A0: .4byte 0x02031F3C
