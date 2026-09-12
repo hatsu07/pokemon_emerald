@@ -54,7 +54,7 @@ CreateMatchCallLoopedTask: @ 0x081CAA40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CAA68: .4byte 0x085F4138
+_081CAA68: .4byte sMatchCallLoopTaskFuncs
 _081CAA6C: .4byte GetCurrentLoopedTaskActive
 	thumb_func_end CreateMatchCallLoopedTask
 

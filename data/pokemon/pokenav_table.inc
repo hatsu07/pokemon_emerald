@@ -406,6 +406,10 @@ sMatchCallBgTemplates: @ 0x085F412C
 	.if (. - sMatchCallBgTemplates) != 0x0C
 	.error "sMatchCallBgTemplates must retain its original byte length"
 	.endif
+	@ src/pokenav_match_call_gfx.c sMatchCallLoopTaskFuncs
+	@ 16 LoopedTask entries; exact JP pointer order verified against ROM.
+	.globl sMatchCallLoopTaskFuncs
+sMatchCallLoopTaskFuncs: @ 0x085F4138
 	.4byte NULL
 	.4byte MatchCallListCursorDown
 	.4byte MatchCallListCursorUp
