@@ -21,7 +21,7 @@ _08034ABC:
 	movs r0, #0
 	b _08034B18
 	.align 2, 0
-_08034ACC: .4byte 0x02022AC4
+_08034ACC: .4byte sOamWork
 _08034AD0:
 	lsls r0, r4, #3
 	subs r0, r0, r4
@@ -106,7 +106,7 @@ _08034B60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08034B68: .4byte 0x02022AC4
+_08034B68: .4byte sOamWork
 	thumb_func_end DigitObjUtil_Free
 
 	thumb_func_start DigitObjUtil_CreatePrinter
@@ -169,7 +169,7 @@ DigitObjUtil_CreatePrinter: @ 0x08034B6C
 	bl LoadSpriteSheet
 	b _08034C0C
 	.align 2, 0
-_08034BE4: .4byte 0x02022AC4
+_08034BE4: .4byte sOamWork
 _08034BE8: .4byte 0xFFFF0000
 _08034BEC:
 	ldr r0, [r2]
@@ -207,7 +207,7 @@ _08034C2C:
 	movs r0, #0
 	b _08034D40
 	.align 2, 0
-_08034C30: .4byte 0x02022AC4
+_08034C30: .4byte sOamWork
 _08034C34: .4byte 0x0000FFFF
 _08034C38:
 	ldr r0, [r5, #0xc]
@@ -350,7 +350,7 @@ _08034D40:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08034D50: .4byte 0x02022AC4
+_08034D50: .4byte sOamWork
 	thumb_func_end DigitObjUtil_CreatePrinter
 
 	thumb_func_start CopyWorkToOam
@@ -543,7 +543,7 @@ DigitObjUtil_PrintNumOn: @ 0x08034E9C
 	rsbs r4, r4, #0
 	b _08034ED2
 	.align 2, 0
-_08034ECC: .4byte 0x02022AC4
+_08034ECC: .4byte sOamWork
 _08034ED0:
 	movs r2, #0
 _08034ED2:
@@ -1074,7 +1074,7 @@ _080352C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080352CC: .4byte 0x02022AC4
+_080352CC: .4byte sOamWork
 _080352D0: .4byte 0x03002360
 	thumb_func_end DigitObjUtil_DeletePrinter
 
@@ -1124,7 +1124,7 @@ _08035314:
 	bne _08035314
 	b _08035364
 	.align 2, 0
-_08035328: .4byte 0x02022AC4
+_08035328: .4byte sOamWork
 _0803532C: .4byte 0x03002360
 _08035330:
 	cmp r1, #0
@@ -1188,7 +1188,7 @@ _08035386:
 	ldrb r0, [r1, #1]
 	b _080353C2
 	.align 2, 0
-_0803539C: .4byte 0x02022AC4
+_0803539C: .4byte sOamWork
 _080353A0:
 	adds r0, r5, #1
 	ldrb r5, [r1, #3]
@@ -1244,7 +1244,7 @@ _080353E2:
 	movs r0, #1
 	b _08035406
 	.align 2, 0
-_080353F8: .4byte 0x02022AC4
+_080353F8: .4byte sOamWork
 _080353FC:
 	adds r1, #0x1c
 	adds r2, #1
@@ -1286,7 +1286,7 @@ _08035426:
 	movs r0, #1
 	b _0803544A
 	.align 2, 0
-_0803543C: .4byte 0x02022AC4
+_0803543C: .4byte sOamWork
 _08035440:
 	adds r1, #0x1c
 	adds r2, #1
