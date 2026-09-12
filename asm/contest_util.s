@@ -120,7 +120,7 @@ _080F5FD8:
 	bx r0
 	.align 2, 0
 _080F60D0: .4byte sContestResultsBgTemplates
-_080F60D4: .4byte 0x02039D00
+_080F60D4: .4byte sContestResults
 _080F60D8: .4byte sContestResultsWindowTemplates
 _080F60DC: .4byte 0x00003F3F
 _080F60E0: .4byte 0x00003F2E
@@ -452,7 +452,7 @@ CB2_StartShowContestResults: @ 0x080F6318
 	b _080F6404
 	.align 2, 0
 _080F63D8: .4byte gPaletteFade
-_080F63DC: .4byte 0x02039D00
+_080F63DC: .4byte sContestResults
 _080F63E0: .4byte Task_ShowContestResults
 _080F63E4: .4byte CB2_ShowContestResults
 _080F63E8: .4byte gBattle_WIN1H
@@ -858,7 +858,7 @@ _080F6778:
 	bx r0
 	.align 2, 0
 _080F6780: .4byte 0x03005B60
-_080F6784: .4byte 0x02039D00
+_080F6784: .4byte sContestResults
 _080F6788: .4byte Task_AnnouncePreliminaryResults
 	thumb_func_end Task_WaitForLinkPartnerMonIdxs
 
@@ -900,7 +900,7 @@ Task_AnnouncePreliminaryResults: @ 0x080F678C
 _080F67D4: .4byte 0x03005B60
 _080F67D8: .4byte Task_FlashStarsAndHearts
 _080F67DC: .4byte gText_AnnouncingResults
-_080F67E0: .4byte 0x02039D00
+_080F67E0: .4byte sContestResults
 _080F67E4:
 	cmp r0, #1
 	bne _080F67FC
@@ -912,7 +912,7 @@ _080F67E4:
 	bne _080F6870
 	b _080F6810
 	.align 2, 0
-_080F67F8: .4byte 0x02039D00
+_080F67F8: .4byte sContestResults
 _080F67FC:
 	cmp r0, #2
 	bne _080F6818
@@ -955,7 +955,7 @@ _080F683E:
 	b _080F6870
 	.align 2, 0
 _080F684C: .4byte gText_PreliminaryResults
-_080F6850: .4byte 0x02039D00
+_080F6850: .4byte sContestResults
 _080F6854: .4byte 0x0000FFFF
 _080F6858:
 	cmp r0, #4
@@ -975,7 +975,7 @@ _080F6870:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6878: .4byte 0x02039D00
+_080F6878: .4byte sContestResults
 _080F687C: .4byte Task_ShowPreliminaryResults
 	thumb_func_end Task_AnnouncePreliminaryResults
 
@@ -1027,7 +1027,7 @@ _080F68AE:
 	strh r0, [r4, #8]
 	b _080F690E
 	.align 2, 0
-_080F68DC: .4byte 0x02039D00
+_080F68DC: .4byte sContestResults
 _080F68E0:
 	ldrh r0, [r4, #8]
 	adds r0, #1
@@ -1043,7 +1043,7 @@ _080F68E8:
 	strh r0, [r4, #8]
 	b _080F690E
 	.align 2, 0
-_080F68F8: .4byte 0x02039D00
+_080F68F8: .4byte sContestResults
 _080F68FC:
 	movs r0, #0x88
 	lsls r0, r0, #3
@@ -1102,7 +1102,7 @@ Task_AnnounceRound2Results: @ 0x080F6918
 	bl StartTextBoxSlideIn
 	b _080F698E
 	.align 2, 0
-_080F696C: .4byte 0x02039D00
+_080F696C: .4byte sContestResults
 _080F6970: .4byte 0x03005B60
 _080F6974: .4byte gText_Round2Results
 _080F6978: .4byte 0x0000FFFF
@@ -1173,7 +1173,7 @@ _080F69CA:
 	strh r0, [r4, #8]
 	b _080F6A28
 	.align 2, 0
-_080F69F8: .4byte 0x02039D00
+_080F69F8: .4byte sContestResults
 _080F69FC:
 	ldrh r0, [r4, #8]
 	adds r0, #1
@@ -1189,7 +1189,7 @@ _080F6A04:
 	strh r0, [r4, #8]
 	b _080F6A28
 	.align 2, 0
-_080F6A14: .4byte 0x02039D00
+_080F6A14: .4byte sContestResults
 _080F6A18:
 	movs r0, #0x88
 	lsls r0, r0, #3
@@ -1257,7 +1257,7 @@ _080F6A8A:
 	strh r1, [r0, #8]
 	b _080F6C1C
 	.align 2, 0
-_080F6A9C: .4byte 0x02039D00
+_080F6A9C: .4byte sContestResults
 .LTask_AnnounceWinner_Case1:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -1352,7 +1352,7 @@ _080F6B48:
 	bl BounceMonIconInBox
 	b _080F6C1C
 	.align 2, 0
-_080F6B54: .4byte 0x02039D00
+_080F6B54: .4byte sContestResults
 _080F6B58: .4byte Task_StartHighlightWinnersBox
 _080F6B5C: .4byte gContestFinalStandings
 .LTask_AnnounceWinner_Case4:
@@ -1430,7 +1430,7 @@ _080F6BF0: .4byte 0x02021C40
 _080F6BF4: .4byte gContestMons + 0xD
 _080F6BF8: .4byte 0x02021C54
 _080F6BFC: .4byte gText_ContestantsMonWon
-_080F6C00: .4byte 0x02039D00
+_080F6C00: .4byte sContestResults
 _080F6C04: .4byte 0x0000FFFF
 _080F6C08: .4byte 0x03005B60
 .LTask_AnnounceWinner_Case5:
@@ -1619,7 +1619,7 @@ _080F6D16:
 _080F6D90: .4byte gMultiuseSpriteTemplate
 _080F6D94: .4byte 0x020205AC
 _080F6D98: .4byte SpriteCB_WinnerMonSlideIn
-_080F6D9C: .4byte 0x02039D00
+_080F6D9C: .4byte sContestResults
 _080F6DA0: .4byte sContestResultsConfettiSpriteSheet
 _080F6DA4: .4byte sContestResultsConfettiSpritePalette
 _080F6DA8: .4byte Task_CreateConfetti
@@ -1676,7 +1676,7 @@ _080F6DFC: .4byte gBattle_WIN0V
 	bne _080F6EC0
 	b _080F6E88
 	.align 2, 0
-_080F6E10: .4byte 0x02039D00
+_080F6E10: .4byte sContestResults
 .LTask_ShowWinnerMonBanner_Case3:
 	lsls r0, r7, #2
 	adds r0, r0, r7
@@ -1709,7 +1709,7 @@ _080F6E10: .4byte 0x02039D00
 	b _080F6EC0
 	.align 2, 0
 _080F6E50: .4byte 0x020205AC
-_080F6E54: .4byte 0x02039D00
+_080F6E54: .4byte sContestResults
 _080F6E58: .4byte SpriteCB_WinnerMonSlideOut
 .LTask_ShowWinnerMonBanner_Case4:
 	ldr r0, _080F6E98
@@ -1745,7 +1745,7 @@ _080F6E88:
 	strh r1, [r0, #8]
 	b _080F6EC0
 	.align 2, 0
-_080F6E98: .4byte 0x02039D00
+_080F6E98: .4byte sContestResults
 _080F6E9C: .4byte gBattle_WIN0V
 .LTask_ShowWinnerMonBanner_Case5:
 	ldr r0, _080F6ED0
@@ -1773,7 +1773,7 @@ _080F6EC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6ED0: .4byte 0x02039D00
+_080F6ED0: .4byte sContestResults
 _080F6ED4: .4byte Task_SetSeenWinnerMon
 	thumb_func_end Task_ShowWinnerMonBanner
 
@@ -1990,7 +1990,7 @@ Task_EndShowContestResults: @ 0x080F7044
 	.align 2, 0
 _080F707C: .4byte gPaletteFade
 _080F7080: .4byte 0x03005B60
-_080F7084: .4byte 0x02039D00
+_080F7084: .4byte sContestResults
 _080F7088: .4byte 0x0000FFFF
 _080F708C:
 	cmp r0, #1
@@ -2151,7 +2151,7 @@ _080F71B4: .4byte 0x03005B60
 _080F71B8: .4byte 0x00002EDE
 _080F71BC: .4byte 0x00007FFF
 _080F71C0: .4byte 0x000077BE
-_080F71C4: .4byte 0x02039D00
+_080F71C4: .4byte sContestResults
 _080F71C8:
 	ldr r0, _080F71D8
 	ldr r0, [r0]
@@ -2163,7 +2163,7 @@ _080F71D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F71D8: .4byte 0x02039D00
+_080F71D8: .4byte sContestResults
 	thumb_func_end Task_FlashStarsAndHearts
 
 	thumb_func_start LoadContestMonIcon
@@ -2527,7 +2527,7 @@ _080F74A6:
 	.align 2, 0
 _080F74B4: .4byte 0x020205AC
 _080F74B8: .4byte 0x06010000
-_080F74BC: .4byte 0x02039D00
+_080F74BC: .4byte sContestResults
 _080F74C0: .4byte 0x05000400
 _080F74C4: .4byte gDisplayedStringBattle
 _080F74C8: .4byte gContestLink80F57C4Data_085CC4E4
@@ -2687,7 +2687,7 @@ _080F75F8: .4byte sContestResultsTextWindowGfx + 0xC0
 _080F75FC: .4byte 0x00000107
 _080F7600: .4byte sContestResultsTextWindowGfx + 0x20
 _080F7604: .4byte 0x04000008
-_080F7608: .4byte 0x02039D00
+_080F7608: .4byte sContestResults
 	thumb_func_end DrawResultsTextWindow
 
 	thumb_func_start CreateResultsTextWindowSprites
@@ -2795,7 +2795,7 @@ _080F76D4: .4byte sContestResultsTextWindowSpriteTemplate
 _080F76D8: .4byte sContestResultsTextWindowSpriteSheets
 _080F76DC: .4byte sContestResultsTextWindowSpritePalette
 _080F76E0: .4byte 0x020205AC
-_080F76E4: .4byte 0x02039D00
+_080F76E4: .4byte sContestResults
 	thumb_func_end CreateResultsTextWindowSprites
 
 	thumb_func_start GetResultsTextWindowX
@@ -2858,7 +2858,7 @@ StartTextBoxSlideIn: @ 0x080F7708
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7754: .4byte 0x02039D00
+_080F7754: .4byte sContestResults
 _080F7758: .4byte 0x020205AC
 _080F775C: .4byte SpriteCB_TextBoxSlideIn
 	thumb_func_end StartTextBoxSlideIn
@@ -2897,7 +2897,7 @@ StartTextBoxSlideOut: @ 0x080F7760
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F77A0: .4byte 0x02039D00
+_080F77A0: .4byte sContestResults
 _080F77A4: .4byte 0x020205AC
 _080F77A8: .4byte SpriteCB_TextBoxSlideOut
 	thumb_func_end StartTextBoxSlideOut
@@ -2922,7 +2922,7 @@ EndTextBoxSlideOut: @ 0x080F77AC
 	bx lr
 	.align 2, 0
 _080F77CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080F77D0: .4byte 0x02039D00
+_080F77D0: .4byte sContestResults
 	thumb_func_end EndTextBoxSlideOut
 
 	thumb_func_start SpriteCB_TextBoxSlideIn
@@ -3015,7 +3015,7 @@ _080F7874:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7878: .4byte 0x02039D00
+_080F7878: .4byte sContestResults
 _080F787C: .4byte 0xFFFF0000
 	thumb_func_end SpriteCB_EndTextBoxSlideIn
 
@@ -3170,7 +3170,7 @@ _080F7934:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F79A4: .4byte 0x02039D00
+_080F79A4: .4byte sContestResults
 _080F79A8: .4byte 0x020205AC
 _080F79AC: .4byte gBattle_WIN0H
 _080F79B0: .4byte gBattle_WIN0V
@@ -3234,7 +3234,7 @@ _080F79E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7A28: .4byte 0x02039D00
+_080F7A28: .4byte sContestResults
 _080F7A2C: .4byte 0x020205AC
 _080F7A30: .4byte gBattle_WIN0H
 _080F7A34: .4byte gBattle_WIN0V
@@ -3415,7 +3415,7 @@ _080F7B58:
 	.align 2, 0
 _080F7B94: .4byte gContestResultsTitle_Tough_Tilemap
 _080F7B98: .4byte gContestResultsTitle_Tilemap
-_080F7B9C: .4byte 0x02039D00
+_080F7B9C: .4byte sContestResults
 	thumb_func_end LoadContestResultsTitleBarTilemaps
 
 	thumb_func_start GetNumPreliminaryPoints
@@ -3640,7 +3640,7 @@ _080F7D34:
 	bx r0
 	.align 2, 0
 _080F7D44: .4byte 0x50430000
-_080F7D48: .4byte 0x02039D00
+_080F7D48: .4byte sContestResults
 	thumb_func_end Task_DrawFinalStandingNumber
 
 	thumb_func_start Task_StartHighlightWinnersBox
@@ -3704,7 +3704,7 @@ _080F7D6E:
 	bx r0
 	.align 2, 0
 _080F7DBC: .4byte gContestFinalStandings
-_080F7DC0: .4byte 0x02039D00
+_080F7DC0: .4byte sContestResults
 _080F7DC4: .4byte 0x03005B60
 _080F7DC8: .4byte Task_HighlightWinnersBox
 	thumb_func_end Task_StartHighlightWinnersBox
@@ -3828,7 +3828,7 @@ _080F7EA0:
 	bx r0
 	.align 2, 0
 _080F7EA8: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080F7EAC: .4byte 0x02039D00
+_080F7EAC: .4byte sContestResults
 	thumb_func_end SpriteCB_WinnerMonSlideIn
 
 	thumb_func_start SpriteCB_WinnerMonSlideOut
@@ -3872,7 +3872,7 @@ _080F7EF4:
 	bx r0
 	.align 2, 0
 _080F7EF8: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080F7EFC: .4byte 0x02039D00
+_080F7EFC: .4byte sContestResults
 	thumb_func_end SpriteCB_WinnerMonSlideOut
 
 	thumb_func_start Task_CreateConfetti
@@ -3982,7 +3982,7 @@ _080F7FD4:
 	bx r0
 	.align 2, 0
 _080F7FE0: .4byte 0x03005B60
-_080F7FE4: .4byte 0x02039D00
+_080F7FE4: .4byte sContestResults
 _080F7FE8: .4byte sContestResultsConfettiSpriteTemplate
 _080F7FEC: .4byte 0x020205AC
 _080F7FF0: .4byte 0x000003FF
@@ -4051,7 +4051,7 @@ _080F8066:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F806C: .4byte 0x02039D00
+_080F806C: .4byte sContestResults
 	thumb_func_end SpriteCB_Confetti
 
 	thumb_func_start BounceMonIconInBox
@@ -4374,7 +4374,7 @@ _080F82BC:
 	.align 2, 0
 _080F82D4: .4byte gContestMonTotalPoints
 _080F82D8: .4byte gContestMonRound1Points
-_080F82DC: .4byte 0x02039D00
+_080F82DC: .4byte sContestResults
 _080F82E0: .4byte gContestMonRound2Points
 _080F82E4: .4byte gContestFinalStandings
 _080F82E8:
@@ -4502,7 +4502,7 @@ _080F83BE:
 	ble _080F833C
 	b _080F850E
 	.align 2, 0
-_080F83D4: .4byte 0x02039D00
+_080F83D4: .4byte sContestResults
 _080F83D8: .4byte 0x000060B3
 _080F83DC: .4byte Task_UpdateContestResultBar
 _080F83E0: .4byte 0x0000FFFF
@@ -4593,7 +4593,7 @@ _080F846A:
 	str r0, [sp, #0xc]
 	b _080F84B6
 	.align 2, 0
-_080F8494: .4byte 0x02039D00
+_080F8494: .4byte sContestResults
 _080F8498: .4byte 0x000060A3
 _080F849C: .4byte Task_UpdateContestResultBar
 _080F84A0: .4byte 0x0000FFFF
@@ -4623,7 +4623,7 @@ _080F84B6:
 	subs r1, r1, r2
 	b _080F84E8
 	.align 2, 0
-_080F84D8: .4byte 0x02039D00
+_080F84D8: .4byte sContestResults
 _080F84DC:
 	adds r0, r2, r5
 	lsls r0, r0, #3
@@ -4715,7 +4715,7 @@ Task_UpdateContestResultBar: @ 0x080F8538
 	b _080F859E
 	.align 2, 0
 _080F8580: .4byte 0x03005B60
-_080F8584: .4byte 0x02039D00
+_080F8584: .4byte sContestResults
 _080F8588:
 	ldr r2, _080F85C8
 	ldr r0, [r2]
@@ -4753,7 +4753,7 @@ _080F85BA:
 	strh r7, [r2]
 	b _080F85DA
 	.align 2, 0
-_080F85C8: .4byte 0x02039D00
+_080F85C8: .4byte sContestResults
 _080F85CC:
 	mov r1, ip
 	cmp r1, #0
@@ -4787,7 +4787,7 @@ _080F85E6:
 	movs r0, #8
 	b _080F8624
 	.align 2, 0
-_080F8604: .4byte 0x02039D00
+_080F8604: .4byte sContestResults
 _080F8608:
 	lsls r0, r2, #3
 	cmp r3, r0
@@ -4854,7 +4854,7 @@ _080F866C:
 	bx r0
 	.align 2, 0
 _080F867C: .4byte 0x00005057
-_080F8680: .4byte 0x02039D00
+_080F8680: .4byte sContestResults
 	thumb_func_end Task_UpdateContestResultBar
 
 	thumb_func_start AllocContestResults
@@ -4904,7 +4904,7 @@ AllocContestResults: @ 0x080F8684
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F86F0: .4byte 0x02039D00
+_080F86F0: .4byte sContestResults
 	thumb_func_end AllocContestResults
 
 	thumb_func_start FreeContestResults
@@ -4952,7 +4952,7 @@ FreeContestResults: @ 0x080F86F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F875C: .4byte 0x02039D00
+_080F875C: .4byte sContestResults
 	thumb_func_end FreeContestResults
 
 	thumb_func_start AddContestTextPrinter

@@ -313,7 +313,7 @@ ShowSafariBallsWindow: @ 0x0809EF2C
 _0809EF88: .4byte sSafariBallsWindowId
 _0809EF8C: .4byte gStartMenuData_084E8B94
 _0809EF90: .4byte 0x02021C40
-_0809EF94: .4byte 0x02039D18
+_0809EF94: .4byte gNumSafariBalls
 _0809EF98: .4byte 0x02021C7C
 _0809EF9C: .4byte gText_SafariBallStock
 	thumb_func_end ShowSafariBallsWindow

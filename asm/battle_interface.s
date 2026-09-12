@@ -4909,7 +4909,7 @@ _0807439E:
 	.align 2, 0
 _080743D0: .4byte gDisplayedStringBattle
 _080743D4: .4byte gText_SafariBallLeftPrefix
-_080743D8: .4byte 0x02039D18
+_080743D8: .4byte gNumSafariBalls
 _080743DC: .4byte gText_SafariBallCountSuffix
 _080743E0: .4byte 0x020205AC
 _080743E4: .4byte gMonSpritesGfxPtr

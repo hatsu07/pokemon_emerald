@@ -16450,7 +16450,7 @@ _0803EC6C: .4byte gBattlerByTurnOrder
 _0803EC70: .4byte gCurrentTurnActionNumber
 _0803EC74: .4byte gBattle_BG0_X
 _0803EC78: .4byte gBattle_BG0_Y
-_0803EC7C: .4byte 0x02039D18
+_0803EC7C: .4byte gNumSafariBalls
 _0803EC80: .4byte gLastUsedItem
 _0803EC84: .4byte gBattlescriptCurrInstr
 _0803EC88: .4byte gBattlescriptsForBallThrow
