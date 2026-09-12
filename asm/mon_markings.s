@@ -33,7 +33,7 @@ BufferMenuWindowTiles: @ 0x0811FE38
 	bx r0
 	.align 2, 0
 _0811FE70: .4byte 0x03005AF0
-_0811FE74: .4byte 0x02039DF0
+_0811FE74: .4byte sMonMarkingsMenu
 _0811FE78: .4byte 0x000010B4
 _0811FE7C: .4byte 0x01000800
 	thumb_func_end BufferMenuWindowTiles
@@ -57,7 +57,7 @@ BufferMenuFrameTiles: @ 0x0811FE80
 	beq _0811FEAE
 	b _0811FEF8
 	.align 2, 0
-_0811FEA0: .4byte 0x02039DF0
+_0811FEA0: .4byte sMonMarkingsMenu
 _0811FEA4: .4byte 0x000010B4
 _0811FEA8:
 	cmp r2, #0xe
@@ -96,7 +96,7 @@ _0811FEBE:
 	adds r1, r1, r0
 	b _0811FF3E
 	.align 2, 0
-_0811FEF0: .4byte 0x02039DF0
+_0811FEF0: .4byte sMonMarkingsMenu
 _0811FEF4: .4byte 0x000010B4
 _0811FEF8:
 	ldr r0, _0811FF48
@@ -138,7 +138,7 @@ _0811FF3E:
 	strb r0, [r1]
 	b _0811FFA8
 	.align 2, 0
-_0811FF48: .4byte 0x02039DF0
+_0811FF48: .4byte sMonMarkingsMenu
 _0811FF4C: .4byte 0x000010B4
 _0811FF50:
 	ldr r0, [r1, #0x2c]
@@ -181,7 +181,7 @@ _0811FF9C:
 	movs r0, #0
 	b _0811FFAA
 	.align 2, 0
-_0811FFA0: .4byte 0x02039DF0
+_0811FFA0: .4byte sMonMarkingsMenu
 _0811FFA4: .4byte 0x000010B4
 _0811FFA8:
 	movs r0, #1
@@ -246,7 +246,7 @@ _0811FFE2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120014: .4byte 0x02039DF0
+_08120014: .4byte sMonMarkingsMenu
 	thumb_func_end OpenMonMarkingsMenu
 
 	thumb_func_start FreeMonMarkingsMenu
@@ -335,7 +335,7 @@ _081200BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081200C0: .4byte 0x02039DF0
+_081200C0: .4byte sMonMarkingsMenu
 	thumb_func_end FreeMonMarkingsMenu
 
 	thumb_func_start HandleMonMarkingsMenuInput
@@ -365,7 +365,7 @@ HandleMonMarkingsMenuInput: @ 0x081200C4
 	b _08120184
 	.align 2, 0
 _081200F4: .4byte 0x03002360
-_081200F8: .4byte 0x02039DF0
+_081200F8: .4byte sMonMarkingsMenu
 _081200FC:
 	movs r0, #0x80
 	ands r0, r1
@@ -388,7 +388,7 @@ _081200FC:
 	strb r5, [r0, #5]
 	b _08120184
 	.align 2, 0
-_08120128: .4byte 0x02039DF0
+_08120128: .4byte sMonMarkingsMenu
 _0812012C:
 	movs r0, #1
 	ands r0, r1
@@ -413,7 +413,7 @@ _0812012C:
 	movs r2, #1
 	b _08120182
 	.align 2, 0
-_0812015C: .4byte 0x02039DF0
+_0812015C: .4byte sMonMarkingsMenu
 _08120160:
 	strb r4, [r0, #4]
 	movs r3, #0
@@ -701,7 +701,7 @@ _0812030E:
 	bl CalcCenterToCornerVec
 	b _081203CE
 	.align 2, 0
-_08120398: .4byte 0x02039DF0
+_08120398: .4byte sMonMarkingsMenu
 _0812039C: .4byte gMonMarkingsMenu_Gfx
 _081203A0: .4byte gMonMarkingsMenu_Pal
 _081203A4: .4byte sOamData_MenuWindow
@@ -751,7 +751,7 @@ _081203CE:
 	b _08120448
 	.align 2, 0
 _08120410: .4byte SpriteCB_MonMarkingAllCombos + 1
-_08120414: .4byte 0x02039DF0
+_08120414: .4byte sMonMarkingsMenu
 _08120418: .4byte 0x020205AC
 _0812041C:
 	ldr r0, _08120428
@@ -760,7 +760,7 @@ _0812041C:
 	adds r0, #0xc
 	b _08120434
 	.align 2, 0
-_08120428: .4byte 0x02039DF0
+_08120428: .4byte sMonMarkingsMenu
 _0812042C:
 	ldr r0, _0812043C
 	ldr r0, [r0]
@@ -772,7 +772,7 @@ _08120434:
 	str r1, [r0]
 	b _08120448
 	.align 2, 0
-_0812043C: .4byte 0x02039DF0
+_0812043C: .4byte sMonMarkingsMenu
 _08120440:
 	ldr r0, _08120458
 	ldr r1, [r0]
@@ -788,7 +788,7 @@ _08120448:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120458: .4byte 0x02039DF0
+_08120458: .4byte sMonMarkingsMenu
 	thumb_func_end CreateMonMarkingsMenuSprites
 
 	thumb_func_start TaskDummy7
@@ -818,7 +818,7 @@ SpriteCB_Marking: @ 0x08120460
 	bl StartSpriteAnim
 	b _08120496
 	.align 2, 0
-_08120488: .4byte 0x02039DF0
+_08120488: .4byte sMonMarkingsMenu
 _0812048C:
 	lsls r1, r1, #0x19
 	lsrs r1, r1, #0x18
@@ -843,7 +843,7 @@ SpriteCB_MonMarkingAllCombos: @ 0x0812049C
 	strh r1, [r0, #0x22]
 	bx lr
 	.align 2, 0
-_081204B0: .4byte 0x02039DF0
+_081204B0: .4byte sMonMarkingsMenu
 	thumb_func_end SpriteCB_MonMarkingAllCombos
 
 	thumb_func_start CreateMonMarkingAllCombosSprite
