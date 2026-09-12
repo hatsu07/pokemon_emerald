@@ -350,7 +350,7 @@ _08184EDA:
 _08184F04: .4byte 0x0203C460
 _08184F08: .4byte 0x00000297
 _08184F0C: .4byte 0x0203BA00
-_08184F10: .4byte 0x02037290
+_08184F10: .4byte gSpecialVar_Result
 _08184F14: .4byte gBattleOutcome
 _08184F18: .4byte CB2_QuitRecordedBattle
 _08184F1C:

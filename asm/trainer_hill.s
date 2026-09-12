@@ -23,7 +23,7 @@ CallTrainerHillFunction: @ 0x081D4B14
 	bx r0
 	.align 2, 0
 _081D4B34: .4byte sHillFunctions
-_081D4B38: .4byte 0x02037280
+_081D4B38: .4byte gSpecialVar_0x8004
 	thumb_func_end CallTrainerHillFunction
 
 	thumb_func_start ResetTrainerHillResults
@@ -574,7 +574,7 @@ _081D4F5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4F6C: .4byte 0x02037290
+_081D4F6C: .4byte gSpecialVar_Result
 _081D4F70: .4byte 0x03005AEC
 _081D4F74: .4byte 0x00003D6E
 	thumb_func_end GetOwnerState
@@ -612,7 +612,7 @@ _081D4FA6:
 _081D4FB0: .4byte 0x0203CC20
 _081D4FB4: .4byte 0x03005AEC
 _081D4FB8: .4byte 0x00003D6E
-_081D4FBC: .4byte 0x02037290
+_081D4FBC: .4byte gSpecialVar_Result
 _081D4FC0:
 	adds r0, r5, #0
 	movs r1, #1
@@ -647,7 +647,7 @@ _081D4FC0:
 _081D5000: .4byte 0x02021C54
 _081D5004: .4byte 0x03005AF0
 _081D5008: .4byte 0x00000EF9
-_081D500C: .4byte 0x02037290
+_081D500C: .4byte gSpecialVar_Result
 _081D5010:
 	ldr r0, _081D5020
 	strh r6, [r0]
@@ -658,7 +658,7 @@ _081D5014:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5020: .4byte 0x02037290
+_081D5020: .4byte gSpecialVar_Result
 	thumb_func_end GiveChallengePrize
 
 	thumb_func_start CheckFinalTime
@@ -682,7 +682,7 @@ CheckFinalTime: @ 0x081D5024
 	.align 2, 0
 _081D5044: .4byte 0x03005AEC
 _081D5048: .4byte 0x00003D6E
-_081D504C: .4byte 0x02037290
+_081D504C: .4byte gSpecialVar_Result
 _081D5050:
 	ldr r3, _081D5074
 	adds r0, r2, r3
@@ -702,7 +702,7 @@ _081D5050:
 	.align 2, 0
 _081D5074: .4byte 0x00003D68
 _081D5078: .4byte 0x00003D64
-_081D507C: .4byte 0x02037290
+_081D507C: .4byte gSpecialVar_Result
 _081D5080:
 	ldr r1, _081D509C
 	movs r0, #1
@@ -720,7 +720,7 @@ _081D5086:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D509C: .4byte 0x02037290
+_081D509C: .4byte gSpecialVar_Result
 _081D50A0: .4byte 0x03005AEC
 _081D50A4: .4byte 0x00003D6E
 	thumb_func_end CheckFinalTime
@@ -798,7 +798,7 @@ TrainerHillGetChallengeStatus: @ 0x081D5108
 	.align 2, 0
 _081D512C: .4byte 0x03005AEC
 _081D5130: .4byte 0x00003D6E
-_081D5134: .4byte 0x02037290
+_081D5134: .4byte gSpecialVar_Result
 _081D5138:
 	movs r0, #0x10
 	ands r0, r1
@@ -812,7 +812,7 @@ _081D5138:
 	movs r0, #1
 	b _081D5158
 	.align 2, 0
-_081D5150: .4byte 0x02037290
+_081D5150: .4byte gSpecialVar_Result
 _081D5154:
 	ldr r1, _081D5160
 	movs r0, #2
@@ -821,7 +821,7 @@ _081D5158:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5160: .4byte 0x02037290
+_081D5160: .4byte gSpecialVar_Result
 	thumb_func_end TrainerHillGetChallengeStatus
 
 	thumb_func_start BufferChallengeTime
@@ -907,7 +907,7 @@ GetAllFloorsUsed: @ 0x081D51F4
 	.align 2, 0
 _081D5218: .4byte 0x0203CC20
 _081D521C: .4byte 0x02021C40
-_081D5220: .4byte 0x02037290
+_081D5220: .4byte gSpecialVar_Result
 _081D5224:
 	ldr r1, _081D5234
 	movs r0, #1
@@ -917,7 +917,7 @@ _081D5228:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5234: .4byte 0x02037290
+_081D5234: .4byte gSpecialVar_Result
 	thumb_func_end GetAllFloorsUsed
 
 	thumb_func_start GetInEReaderMode
@@ -942,7 +942,7 @@ GetInEReaderMode: @ 0x081D5238
 	.align 2, 0
 _081D5260: .4byte gMapHeader
 _081D5264: .4byte 0x000040D6
-_081D5268: .4byte 0x02037290
+_081D5268: .4byte gSpecialVar_Result
 _081D526C:
 	ldr r4, _081D52C4
 	ldr r3, [r4]
@@ -992,7 +992,7 @@ _081D52C4: .4byte 0x03005AEC
 _081D52C8: .4byte 0x00003D6D
 _081D52CC: .4byte 0x0203CC20
 _081D52D0: .4byte 0x00003D6E
-_081D52D4: .4byte 0x02037290
+_081D52D4: .4byte gSpecialVar_Result
 _081D52D8: .4byte gMapHeader
 _081D52DC:
 	ldr r1, _081D52EC
@@ -1004,7 +1004,7 @@ _081D52E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D52EC: .4byte 0x02037290
+_081D52EC: .4byte gSpecialVar_Result
 	thumb_func_end GetInEReaderMode
 
 	thumb_func_start InTrainerHillChallenge
@@ -1055,7 +1055,7 @@ IsTrainerHillChallengeActive: @ 0x081D5334
 	strh r1, [r0]
 	b _081D5352
 	.align 2, 0
-_081D5348: .4byte 0x02037290
+_081D5348: .4byte gSpecialVar_Result
 _081D534C:
 	ldr r1, _081D5358
 	movs r0, #1
@@ -1064,7 +1064,7 @@ _081D5352:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5358: .4byte 0x02037290
+_081D5358: .4byte gSpecialVar_Result
 	thumb_func_end IsTrainerHillChallengeActive
 
 	thumb_func_start nullsub_129
@@ -2215,7 +2215,7 @@ ShowTrainerHillPostBattleText: @ 0x081D5C50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5C64: .4byte 0x02037292
+_081D5C64: .4byte gSpecialVar_LastTalked
 	thumb_func_end ShowTrainerHillPostBattleText
 
 	thumb_func_start CreateNPCTrainerHillParty
@@ -2510,7 +2510,7 @@ GetGameSaved: @ 0x081D5E7C
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081D5E90: .4byte 0x02037290
+_081D5E90: .4byte gSpecialVar_Result
 _081D5E94: .4byte 0x03005AF0
 _081D5E98: .4byte 0x00000EF9
 	thumb_func_end GetGameSaved
@@ -2567,7 +2567,7 @@ OnTrainerHillEReaderChallengeFloor: @ 0x081D5ED4
 	movs r0, #1
 	b _081D5F02
 	.align 2, 0
-_081D5EFC: .4byte 0x02037290
+_081D5EFC: .4byte gSpecialVar_Result
 _081D5F00:
 	movs r0, #0
 _081D5F02:
@@ -2594,7 +2594,7 @@ GetChallengeWon: @ 0x081D5F08
 	.align 2, 0
 _081D5F24: .4byte 0x03005AEC
 _081D5F28: .4byte 0x00003D6E
-_081D5F2C: .4byte 0x02037290
+_081D5F2C: .4byte gSpecialVar_Result
 _081D5F30:
 	ldr r1, _081D5F3C
 	movs r0, #1
@@ -2603,7 +2603,7 @@ _081D5F34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5F3C: .4byte 0x02037290
+_081D5F3C: .4byte gSpecialVar_Result
 	thumb_func_end GetChallengeWon
 
 	thumb_func_start GetPrizeListId

@@ -1061,6 +1061,6 @@ _081D1338:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D133C: .4byte 0x02037280
+_081D133C: .4byte gSpecialVar_0x8004
 	thumb_func_end SetMatchCallRegisteredFlag
 

@@ -239,7 +239,7 @@ ScrSpecial_IsDecorationFull: @ 0x08133B9C
 	b _08133BD0
 	.align 2, 0
 _08133BC0: .4byte 0x03005B68
-_08133BC4: .4byte 0x02037280
+_08133BC4: .4byte gSpecialVar_0x8004
 _08133BC8: .4byte 0x0000FFFF
 _08133BCC:
 	ldr r0, _08133BFC
@@ -261,7 +261,7 @@ _08133BD0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133BFC: .4byte 0x02037280
+_08133BFC: .4byte gSpecialVar_0x8004
 	thumb_func_end ScrSpecial_IsDecorationFull
 
 	thumb_func_start Task_HandleGetDecorationMenuInput
@@ -323,7 +323,7 @@ _08133C70:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133C78: .4byte 0x02037282
+_08133C78: .4byte gSpecialVar_0x8005
 _08133C7C: .4byte 0x02021C40
 	thumb_func_end Task_HandleGetDecorationMenuInput
 
@@ -339,7 +339,7 @@ ScrSpecial_GetTraderTradedFlag: @ 0x08133C80
 	bx lr
 	.align 2, 0
 _08133C90: .4byte 0x03005AEC
-_08133C94: .4byte 0x02037290
+_08133C94: .4byte gSpecialVar_Result
 _08133C98: .4byte 0x00002E59
 	thumb_func_end ScrSpecial_GetTraderTradedFlag
 
@@ -358,7 +358,7 @@ _08133CA2:
 	strh r0, [r5]
 	b _08133CC8
 	.align 2, 0
-_08133CB4: .4byte 0x02037290
+_08133CB4: .4byte gSpecialVar_Result
 _08133CB8:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -373,7 +373,7 @@ _08133CC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133CD0: .4byte 0x02037290
+_08133CD0: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_DoesPlayerHaveNoDecorations
 
 	thumb_func_start IsDecorationCategoryFull
@@ -422,10 +422,10 @@ _08133D26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133D2C: .4byte 0x02037290
+_08133D2C: .4byte gSpecialVar_Result
 _08133D30: .4byte gDecorations
-_08133D34: .4byte 0x02037280
-_08133D38: .4byte 0x02037284
+_08133D34: .4byte gSpecialVar_0x8004
+_08133D38: .4byte gSpecialVar_0x8006
 _08133D3C: .4byte 0x02021C54
 	thumb_func_end IsDecorationCategoryFull
 
@@ -477,11 +477,11 @@ DecorationItemsMenuAction_Trade: @ 0x08133D54
 	bl StringCopy
 	b _08133DC0
 	.align 2, 0
-_08133D9C: .4byte 0x02037284
+_08133D9C: .4byte gSpecialVar_0x8006
 _08133DA0: .4byte 0x02039E3E
 _08133DA4: .4byte 0x02039E18
 _08133DA8: .4byte 0x02021C68
-_08133DAC: .4byte 0x02037280
+_08133DAC: .4byte gSpecialVar_0x8004
 _08133DB0: .4byte gDecorationNameFields
 _08133DB4: .4byte 0x02021C54
 _08133DB8:
@@ -497,7 +497,7 @@ _08133DC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133DD0: .4byte 0x02037284
+_08133DD0: .4byte gSpecialVar_0x8006
 _08133DD4: .4byte 0x0000FFFF
 	thumb_func_end DecorationItemsMenuAction_Trade
 
@@ -514,7 +514,7 @@ ExitTraderMenu: @ 0x08133DD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133DF0: .4byte 0x02037284
+_08133DF0: .4byte gSpecialVar_0x8006
 	thumb_func_end ExitTraderMenu
 
 	thumb_func_start ScrSpecial_TraderDoDecorationTrade
@@ -567,9 +567,9 @@ ScrSpecial_TraderDoDecorationTrade: @ 0x08133DF4
 	.align 2, 0
 _08133E54: .4byte 0x03005AEC
 _08133E58: .4byte 0x00002E28
-_08133E5C: .4byte 0x02037284
-_08133E60: .4byte 0x02037280
-_08133E64: .4byte 0x02037282
+_08133E5C: .4byte gSpecialVar_0x8006
+_08133E60: .4byte gSpecialVar_0x8004
+_08133E64: .4byte gSpecialVar_0x8005
 _08133E68: .4byte 0x03005AF0
 _08133E6C: .4byte 0x00002E29
 _08133E70: .4byte 0x00002E5A

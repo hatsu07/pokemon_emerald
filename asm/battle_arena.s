@@ -19,7 +19,7 @@ CallBattleArenaFunction: @ 0x081A4E28
 	bx r0
 	.align 2, 0
 _081A4E40: .4byte sArenaFunctions
-_081A4E44: .4byte 0x02037280
+_081A4E44: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattleArenaFunction
 
 	thumb_func_start BattleArena_ShowJudgmentWindow
@@ -916,7 +916,7 @@ GetArenaData: @ 0x081A5554
 	.align 2, 0
 _081A5578: .4byte 0x03005AF0
 _081A557C: .4byte 0x00000CA9
-_081A5580: .4byte 0x02037282
+_081A5580: .4byte gSpecialVar_0x8005
 _081A5584:
 	cmp r0, #2
 	beq _081A55B8
@@ -929,7 +929,7 @@ _081A558A:
 	strh r1, [r0]
 	b _081A55DE
 	.align 2, 0
-_081A5598: .4byte 0x02037290
+_081A5598: .4byte gSpecialVar_Result
 _081A559C: .4byte 0x00000DD8
 _081A55A0:
 	ldr r2, _081A55B0
@@ -940,7 +940,7 @@ _081A55A0:
 	ldrh r0, [r0]
 	b _081A55DC
 	.align 2, 0
-_081A55B0: .4byte 0x02037290
+_081A55B0: .4byte gSpecialVar_Result
 _081A55B4: .4byte 0x00000DDA
 _081A55B8:
 	cmp r1, #0
@@ -952,7 +952,7 @@ _081A55B8:
 	movs r1, #0x80
 	b _081A55DA
 	.align 2, 0
-_081A55C8: .4byte 0x02037290
+_081A55C8: .4byte gSpecialVar_Result
 _081A55CC: .4byte 0x00000CDC
 _081A55D0:
 	ldr r2, _081A55E4
@@ -969,7 +969,7 @@ _081A55DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A55E4: .4byte 0x02037290
+_081A55E4: .4byte gSpecialVar_Result
 _081A55E8: .4byte 0x00000CDC
 	thumb_func_end GetArenaData
 
@@ -995,7 +995,7 @@ SetArenaData: @ 0x081A55EC
 	.align 2, 0
 _081A5610: .4byte 0x03005AF0
 _081A5614: .4byte 0x00000CA9
-_081A5618: .4byte 0x02037282
+_081A5618: .4byte gSpecialVar_0x8005
 _081A561C:
 	cmp r0, #2
 	beq _081A5650
@@ -1008,7 +1008,7 @@ _081A5622:
 	strh r1, [r0]
 	b _081A56AA
 	.align 2, 0
-_081A5630: .4byte 0x02037284
+_081A5630: .4byte gSpecialVar_0x8006
 _081A5634: .4byte 0x00000DD8
 _081A5638:
 	lsls r1, r1, #1
@@ -1021,7 +1021,7 @@ _081A5638:
 	b _081A56AA
 	.align 2, 0
 _081A5648: .4byte 0x00000DDA
-_081A564C: .4byte 0x02037284
+_081A564C: .4byte gSpecialVar_0x8006
 _081A5650:
 	cmp r1, #0
 	beq _081A5680
@@ -1036,7 +1036,7 @@ _081A5650:
 	orrs r1, r2
 	b _081A56A8
 	.align 2, 0
-_081A5668: .4byte 0x02037284
+_081A5668: .4byte gSpecialVar_0x8006
 _081A566C: .4byte 0x00000CDC
 _081A5670:
 	ldr r3, _081A567C
@@ -1059,7 +1059,7 @@ _081A5680:
 	orrs r1, r2
 	b _081A56A8
 	.align 2, 0
-_081A5694: .4byte 0x02037284
+_081A5694: .4byte gSpecialVar_0x8006
 _081A5698: .4byte 0x00000CDC
 _081A569C:
 	ldr r3, _081A56B0
@@ -1105,7 +1105,7 @@ SaveArenaChallenge: @ 0x081A56B4
 	bx r0
 	.align 2, 0
 _081A56E8: .4byte 0x03005AF0
-_081A56EC: .4byte 0x02037282
+_081A56EC: .4byte gSpecialVar_0x8005
 _081A56F0: .4byte 0x00000CA8
 _081A56F4: .4byte 0x00000CA9
 	thumb_func_end SaveArenaChallenge
@@ -1202,7 +1202,7 @@ GiveArenaRewardItem: @ 0x081A5778
 _081A57B0: .4byte 0x03005AF0
 _081A57B4: .4byte 0x00000DD8
 _081A57B8: .4byte 0x02021C40
-_081A57BC: .4byte 0x02037290
+_081A57BC: .4byte gSpecialVar_Result
 _081A57C0:
 	ldr r1, _081A57CC
 	movs r0, #0
@@ -1212,7 +1212,7 @@ _081A57C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A57CC: .4byte 0x02037290
+_081A57CC: .4byte gSpecialVar_Result
 	thumb_func_end GiveArenaRewardItem
 
 	thumb_func_start BufferArenaOpponentName

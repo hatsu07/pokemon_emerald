@@ -275,7 +275,7 @@ _080D5FE0:
 	movs r0, #1
 	b _080D600E
 	.align 2, 0
-_080D5FF8: .4byte 0x02037290
+_080D5FF8: .4byte gSpecialVar_Result
 _080D5FFC:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -291,7 +291,7 @@ _080D600E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6014: .4byte 0x02037290
+_080D6014: .4byte gSpecialVar_Result
 	thumb_func_end HasAtLeastOneBerry
 
 	thumb_func_start CheckBagHasSpace

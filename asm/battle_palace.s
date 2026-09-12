@@ -19,7 +19,7 @@ CallBattlePalaceFunction: @ 0x08195560
 	bx r0
 	.align 2, 0
 _08195578: .4byte gBattlePalaceFunctions
-_0819557C: .4byte 0x02037280
+_0819557C: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattlePalaceFunction
 
 	thumb_func_start InitPalaceChallenge
@@ -135,7 +135,7 @@ GetPalaceData: @ 0x08195638
 _08195664: .4byte 0x03005AF0
 _08195668: .4byte 0x00000CA9
 _0819566C: .4byte 0x000040CE
-_08195670: .4byte 0x02037282
+_08195670: .4byte gSpecialVar_0x8005
 _08195674:
 	cmp r0, #2
 	beq _081956B0
@@ -149,7 +149,7 @@ _0819567A:
 	strh r1, [r0]
 	b _081956D0
 	.align 2, 0
-_08195688: .4byte 0x02037290
+_08195688: .4byte gSpecialVar_Result
 _0819568C: .4byte 0x00000DC6
 _08195690:
 	ldr r3, _081956A8
@@ -164,7 +164,7 @@ _08195690:
 	strh r0, [r3]
 	b _081956D0
 	.align 2, 0
-_081956A8: .4byte 0x02037290
+_081956A8: .4byte gSpecialVar_Result
 _081956AC: .4byte 0x00000DC8
 _081956B0:
 	ldr r4, _081956D8
@@ -188,7 +188,7 @@ _081956D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081956D8: .4byte 0x02037290
+_081956D8: .4byte gSpecialVar_Result
 _081956DC: .4byte 0x00000CDC
 _081956E0: .4byte gBattlePalaceWinStreakFlags
 	thumb_func_end GetPalaceData
@@ -220,7 +220,7 @@ SetPalaceData: @ 0x081956E4
 _08195710: .4byte 0x03005AF0
 _08195714: .4byte 0x00000CA9
 _08195718: .4byte 0x000040CE
-_0819571C: .4byte 0x02037282
+_0819571C: .4byte gSpecialVar_0x8005
 _08195720:
 	cmp r0, #2
 	beq _0819575C
@@ -234,7 +234,7 @@ _08195726:
 	strh r1, [r0]
 	b _081957A0
 	.align 2, 0
-_08195734: .4byte 0x02037284
+_08195734: .4byte gSpecialVar_0x8006
 _08195738: .4byte 0x00000DC6
 _0819573C:
 	ldr r2, [r6]
@@ -250,7 +250,7 @@ _0819573C:
 	b _081957A0
 	.align 2, 0
 _08195754: .4byte 0x00000DC8
-_08195758: .4byte 0x02037284
+_08195758: .4byte gSpecialVar_0x8006
 _0819575C:
 	ldr r0, _0819577C
 	ldrh r0, [r0]
@@ -269,7 +269,7 @@ _0819575C:
 	orrs r0, r1
 	b _0819579E
 	.align 2, 0
-_0819577C: .4byte 0x02037284
+_0819577C: .4byte gSpecialVar_0x8006
 _08195780: .4byte 0x00000CDC
 _08195784: .4byte gBattlePalaceWinStreakFlags
 _08195788:
@@ -329,7 +329,7 @@ _081957EC: .4byte 0x000040CE
 _081957F0: .4byte 0x03005AF0
 _081957F4: .4byte 0x00000CA9
 _081957F8: .4byte 0x00000DC8
-_081957FC: .4byte 0x02037290
+_081957FC: .4byte gSpecialVar_Result
 _08195800:
 	cmp r0, #0x62
 	bhi _08195810
@@ -337,7 +337,7 @@ _08195800:
 	movs r0, #3
 	b _08195814
 	.align 2, 0
-_0819580C: .4byte 0x02037290
+_0819580C: .4byte gSpecialVar_Result
 _08195810:
 	ldr r1, _0819581C
 	movs r0, #4
@@ -348,7 +348,7 @@ _08195816:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819581C: .4byte 0x02037290
+_0819581C: .4byte gSpecialVar_Result
 	thumb_func_end GetPalaceCommentId
 
 	thumb_func_start SetPalaceOpponent
@@ -480,7 +480,7 @@ SavePalaceChallenge: @ 0x081958E4
 	bx r0
 	.align 2, 0
 _08195918: .4byte 0x03005AF0
-_0819591C: .4byte 0x02037282
+_0819591C: .4byte gSpecialVar_0x8005
 _08195920: .4byte 0x00000CA8
 _08195924: .4byte 0x00000CA9
 	thumb_func_end SavePalaceChallenge
@@ -583,7 +583,7 @@ GivePalacePrize: @ 0x081959B8
 _081959F0: .4byte 0x03005AF0
 _081959F4: .4byte 0x00000DC6
 _081959F8: .4byte 0x02021C40
-_081959FC: .4byte 0x02037290
+_081959FC: .4byte gSpecialVar_Result
 _08195A00:
 	ldr r1, _08195A0C
 	movs r0, #0
@@ -593,5 +593,5 @@ _08195A06:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195A0C: .4byte 0x02037290
+_08195A0C: .4byte gSpecialVar_Result
 	thumb_func_end GivePalacePrize

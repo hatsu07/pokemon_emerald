@@ -22,7 +22,7 @@ SetUpFieldMove_Flash: @ 0x0813716C
 	ldr r0, _081371A0
 	b _081371C2
 	.align 2, 0
-_08137190: .4byte 0x02037290
+_08137190: .4byte gSpecialVar_Result
 _08137194: .4byte 0x03005B10
 _08137198: .4byte FieldCallback_PrepareFadeInFromMenu
 _0813719C: .4byte 0x0203CBB8

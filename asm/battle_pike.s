@@ -21,7 +21,7 @@ nullsub_76: @ 0x081A6DE8
 	bx r0
 	.align 2, 0
 _081A6DEC: .4byte sBattlePikeFunctions
-_081A6DF0: .4byte 0x02037280
+_081A6DF0: .4byte gSpecialVar_0x8004
 	thumb_func_end nullsub_76
 
 	thumb_func_start SetRoomType
@@ -152,7 +152,7 @@ GetBattlePikeData: @ 0x081A6EC0
 	.align 2, 0
 _081A6EE4: .4byte 0x03005AF0
 _081A6EE8: .4byte 0x00000CA9
-_081A6EEC: .4byte 0x02037282
+_081A6EEC: .4byte gSpecialVar_0x8005
 _081A6EF0: .4byte .LGetBattlePikeData_JumpTable
 .LGetBattlePikeData_JumpTable: @ jump table
 	.4byte .LGetBattlePikeData_Case0 @ case 0
@@ -169,7 +169,7 @@ _081A6EF0: .4byte .LGetBattlePikeData_JumpTable
 	strh r1, [r0]
 	b _081A6FBA
 	.align 2, 0
-_081A6F18: .4byte 0x02037290
+_081A6F18: .4byte gSpecialVar_Result
 _081A6F1C: .4byte 0x00000E02
 .LGetBattlePikeData_Case1:
 	ldr r2, _081A6F38
@@ -185,7 +185,7 @@ _081A6F1C: .4byte 0x00000E02
 	ldrh r0, [r1]
 	b _081A6FB8
 	.align 2, 0
-_081A6F38: .4byte 0x02037290
+_081A6F38: .4byte gSpecialVar_Result
 _081A6F3C: .4byte 0x00000CA9
 _081A6F40: .4byte 0x00000E04
 .LGetBattlePikeData_Case2:
@@ -202,7 +202,7 @@ _081A6F40: .4byte 0x00000E04
 	ldrh r0, [r1]
 	b _081A6FB8
 	.align 2, 0
-_081A6F5C: .4byte 0x02037290
+_081A6F5C: .4byte gSpecialVar_Result
 _081A6F60: .4byte 0x00000CA9
 _081A6F64: .4byte 0x00000E08
 .LGetBattlePikeData_Case3:
@@ -219,7 +219,7 @@ _081A6F64: .4byte 0x00000E08
 	ldrh r0, [r1]
 	b _081A6FB8
 	.align 2, 0
-_081A6F80: .4byte 0x02037290
+_081A6F80: .4byte gSpecialVar_Result
 _081A6F84: .4byte 0x00000CA9
 _081A6F88: .4byte 0x00000E0C
 .LGetBattlePikeData_Case4:
@@ -234,7 +234,7 @@ _081A6F88: .4byte 0x00000E0C
 	lsls r1, r1, #4
 	b _081A6FB6
 	.align 2, 0
-_081A6FA0: .4byte 0x02037290
+_081A6FA0: .4byte gSpecialVar_Result
 _081A6FA4: .4byte 0x00000CDC
 _081A6FA8:
 	ldr r2, _081A6FC0
@@ -252,7 +252,7 @@ _081A6FBA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A6FC0: .4byte 0x02037290
+_081A6FC0: .4byte gSpecialVar_Result
 _081A6FC4: .4byte 0x00000CDC
 	thumb_func_end GetBattlePikeData
 
@@ -281,7 +281,7 @@ _081A6FE4:
 	.align 2, 0
 _081A6FF0: .4byte 0x03005AF0
 _081A6FF4: .4byte 0x00000CA9
-_081A6FF8: .4byte 0x02037282
+_081A6FF8: .4byte gSpecialVar_0x8005
 _081A6FFC: .4byte .LSetBattlePikeData_JumpTable
 .LSetBattlePikeData_JumpTable: @ jump table
 	.4byte .LSetBattlePikeData_Case0 @ case 0
@@ -298,7 +298,7 @@ _081A6FFC: .4byte .LSetBattlePikeData_JumpTable
 	strh r1, [r0]
 	b _081A712A
 	.align 2, 0
-_081A7024: .4byte 0x02037284
+_081A7024: .4byte gSpecialVar_0x8006
 _081A7028: .4byte 0x00000E02
 .LSetBattlePikeData_Case1:
 	ldr r0, _081A7048
@@ -317,7 +317,7 @@ _081A7038:
 	ldr r5, _081A7054
 	b _081A70AC
 	.align 2, 0
-_081A7048: .4byte 0x02037284
+_081A7048: .4byte gSpecialVar_0x8006
 _081A704C: .4byte 0x0000270F
 _081A7050: .4byte 0x00000CA9
 _081A7054: .4byte 0x00000E04
@@ -345,7 +345,7 @@ _081A7054: .4byte 0x00000E04
 	strh r4, [r0]
 	b _081A712A
 	.align 2, 0
-_081A7084: .4byte 0x02037284
+_081A7084: .4byte gSpecialVar_0x8006
 _081A7088: .4byte 0x0000270F
 _081A708C: .4byte 0x00000CA9
 _081A7090: .4byte 0x00000E08
@@ -368,7 +368,7 @@ _081A70AC:
 	strh r3, [r0]
 	b _081A712A
 	.align 2, 0
-_081A70B4: .4byte 0x02037284
+_081A70B4: .4byte gSpecialVar_0x8006
 _081A70B8: .4byte 0x0000270F
 _081A70BC: .4byte 0x00000CA9
 _081A70C0: .4byte 0x00000E0C
@@ -388,7 +388,7 @@ _081A70C0: .4byte 0x00000E0C
 	orrs r1, r2
 	b _081A7128
 	.align 2, 0
-_081A70E0: .4byte 0x02037284
+_081A70E0: .4byte gSpecialVar_0x8006
 _081A70E4: .4byte 0x00000CDC
 _081A70E8:
 	ldr r0, [r2]
@@ -414,7 +414,7 @@ _081A70FC:
 	orrs r1, r2
 	b _081A7128
 	.align 2, 0
-_081A7114: .4byte 0x02037284
+_081A7114: .4byte gSpecialVar_0x8006
 _081A7118: .4byte 0x00000CDC
 _081A711C:
 	ldr r0, [r2]
@@ -451,7 +451,7 @@ GetInFinalRoom: @ 0x081A7138
 	.align 2, 0
 _081A7150: .4byte 0x03005AF0
 _081A7154: .4byte 0x00000CB2
-_081A7158: .4byte 0x02037290
+_081A7158: .4byte gSpecialVar_Result
 _081A715C:
 	ldr r1, _081A7168
 	movs r0, #0
@@ -460,7 +460,7 @@ _081A7160:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7168: .4byte 0x02037290
+_081A7168: .4byte gSpecialVar_Result
 	thumb_func_end GetInFinalRoom
 
 	thumb_func_start GetRoomType
@@ -471,7 +471,7 @@ GetRoomType: @ 0x081A716C
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_081A7178: .4byte 0x02037290
+_081A7178: .4byte gSpecialVar_Result
 _081A717C: .4byte 0x03001288
 	thumb_func_end GetRoomType
 
@@ -524,7 +524,7 @@ SavePikeChallenge: @ 0x081A7198
 	bx r0
 	.align 2, 0
 _081A71D0: .4byte 0x03005AF0
-_081A71D4: .4byte 0x02037282
+_081A71D4: .4byte gSpecialVar_0x8005
 _081A71D8: .4byte 0x00000CA8
 _081A71DC: .4byte 0x00000CA9
 	thumb_func_end SavePikeChallenge
@@ -568,25 +568,25 @@ _081A720E:
 	movs r0, #0
 	b _081A7240
 	.align 2, 0
-_081A7214: .4byte 0x02037290
+_081A7214: .4byte gSpecialVar_Result
 _081A7218:
 	ldr r1, _081A7220
 	movs r0, #1
 	b _081A7240
 	.align 2, 0
-_081A7220: .4byte 0x02037290
+_081A7220: .4byte gSpecialVar_Result
 _081A7224:
 	ldr r1, _081A722C
 	movs r0, #2
 	b _081A7240
 	.align 2, 0
-_081A722C: .4byte 0x02037290
+_081A722C: .4byte gSpecialVar_Result
 _081A7230:
 	ldr r1, _081A7238
 	movs r0, #3
 	b _081A7240
 	.align 2, 0
-_081A7238: .4byte 0x02037290
+_081A7238: .4byte gSpecialVar_Result
 _081A723C:
 	ldr r1, _081A7248
 	movs r0, #4
@@ -596,7 +596,7 @@ _081A7242:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7248: .4byte 0x02037290
+_081A7248: .4byte gSpecialVar_Result
 	thumb_func_end GetRoomInflictedStatus
 
 	thumb_func_start GetRoomInflictedStatusMon
@@ -607,7 +607,7 @@ GetRoomInflictedStatusMon: @ 0x081A724C
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_081A7258: .4byte 0x02037290
+_081A7258: .4byte gSpecialVar_Result
 _081A725C: .4byte 0x03001289
 	thumb_func_end GetRoomInflictedStatusMon
 
@@ -629,7 +629,7 @@ HealOneOrTwoMons: @ 0x081A7260
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7284: .4byte 0x02037290
+_081A7284: .4byte gSpecialVar_Result
 	thumb_func_end HealOneOrTwoMons
 
 	thumb_func_start BufferNPCMessage
@@ -1320,7 +1320,7 @@ _081A77A4:
 	lsrs r0, r0, #0x1c
 	b _081A78C8
 	.align 2, 0
-_081A77B0: .4byte 0x02037286
+_081A77B0: .4byte gSpecialVar_0x8007
 _081A77B4:
 	movs r2, #0
 	ldr r3, _081A78D0
@@ -2178,7 +2178,7 @@ GetInBattlePike: @ 0x081A7E10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7E24: .4byte 0x02037290
+_081A7E24: .4byte gSpecialVar_Result
 	thumb_func_end GetInBattlePike
 
 	thumb_func_start InBattlePike
@@ -2253,7 +2253,7 @@ SetHintedRoom: @ 0x081A7E5C
 	movs r1, #0x40
 	b _081A7FC8
 	.align 2, 0
-_081A7EB0: .4byte 0x02037290
+_081A7EB0: .4byte gSpecialVar_Result
 _081A7EB4: .4byte 0x03005AF0
 _081A7EB8:
 	bl Random
@@ -2417,7 +2417,7 @@ GetHintedRoomIndex: @ 0x081A7FDC
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081A7FF4: .4byte 0x02037290
+_081A7FF4: .4byte gSpecialVar_Result
 _081A7FF8: .4byte 0x03005AF0
 	thumb_func_end GetHintedRoomIndex
 
@@ -2438,7 +2438,7 @@ GetRoomTypeHint: @ 0x081A7FFC
 	strh r0, [r2]
 	bx lr
 	.align 2, 0
-_081A8018: .4byte 0x02037290
+_081A8018: .4byte gSpecialVar_Result
 _081A801C: .4byte sRoomTypeHints
 _081A8020: .4byte 0x03005AF0
 	thumb_func_end GetRoomTypeHint
@@ -2753,7 +2753,7 @@ BufferRecordMixingTrainerMessage: @ 0x081A826C
 	bl FrontierSpeechToString
 	b _081A82C2
 	.align 2, 0
-_081A8294: .4byte 0x02037282
+_081A8294: .4byte gSpecialVar_0x8005
 _081A8298: .4byte 0x0203886A
 _081A829C: .4byte 0x0000012B
 _081A82A0: .4byte 0x0203B954
@@ -2918,7 +2918,7 @@ GetCurrentRoomPikeQueenFightType: @ 0x081A83BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A83D4: .4byte 0x02037290
+_081A83D4: .4byte gSpecialVar_Result
 	thumb_func_end GetCurrentRoomPikeQueenFightType
 
 	thumb_func_start HealSomeMonsBeforePikeQueen
@@ -2949,9 +2949,9 @@ HealSomeMonsBeforePikeQueen: @ 0x081A83D8
 	bx r0
 	.align 2, 0
 _081A840C: .4byte sNumMonsToHealBeforePikeQueen
-_081A8410: .4byte 0x02037286
+_081A8410: .4byte gSpecialVar_0x8007
 _081A8414: .4byte 0x03005AF0
-_081A8418: .4byte 0x02037290
+_081A8418: .4byte gSpecialVar_Result
 	thumb_func_end HealSomeMonsBeforePikeQueen
 
 	thumb_func_start SetHealingRoomsDisabled
@@ -2972,7 +2972,7 @@ SetHealingRoomsDisabled: @ 0x081A841C
 	bx lr
 	.align 2, 0
 _081A8438: .4byte 0x03005AF0
-_081A843C: .4byte 0x02037282
+_081A843C: .4byte gSpecialVar_0x8005
 	thumb_func_end SetHealingRoomsDisabled
 
 	thumb_func_start CanAnyPartyMonsBeHealed
@@ -3023,7 +3023,7 @@ _081A8454:
 	movs r6, #0
 	b _081A84B2
 	.align 2, 0
-_081A84A4: .4byte 0x02037290
+_081A84A4: .4byte gSpecialVar_Result
 _081A84A8: .4byte gPlayerParty
 _081A84AC:
 	adds r0, r6, #1
@@ -3063,7 +3063,7 @@ _081A84E6:
 	strh r0, [r1]
 	b _081A8506
 	.align 2, 0
-_081A84F4: .4byte 0x02037290
+_081A84F4: .4byte gSpecialVar_Result
 _081A84F8:
 	mov r0, sl
 	adds r0, #1

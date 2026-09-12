@@ -4746,7 +4746,7 @@ _0819C736:
 	strh r1, [r0]
 	b _0819C7E6
 	.align 2, 0
-_0819C74C: .4byte 0x02037290
+_0819C74C: .4byte gSpecialVar_Result
 _0819C750:
 	movs r0, #2
 	strh r0, [r4, #8]
@@ -4755,7 +4755,7 @@ _0819C750:
 	strh r0, [r1]
 	b _0819C7E6
 	.align 2, 0
-_0819C75C: .4byte 0x02037290
+_0819C75C: .4byte gSpecialVar_Result
 _0819C760:
 	adds r0, r2, #0
 	adds r0, #0x20

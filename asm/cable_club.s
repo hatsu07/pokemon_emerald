@@ -714,7 +714,7 @@ _080B21E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B21EC: .4byte 0x02037290
+_080B21EC: .4byte gSpecialVar_Result
 _080B21F0: .4byte Task_LinkupCheckStatusAfterConfirm
 	thumb_func_end Task_LinkupConfirm
 
@@ -761,7 +761,7 @@ Task_LinkupExchangeDataWithLeader: @ 0x080B21F4
 	b _080B22C0
 	.align 2, 0
 _080B224C: .4byte 0x03005B60
-_080B2250: .4byte 0x02037290
+_080B2250: .4byte gSpecialVar_Result
 _080B2254: .4byte Task_StopLinkup
 _080B2258:
 	cmp r2, #7
@@ -848,7 +848,7 @@ Task_LinkupCheckStatusAfterConfirm: @ 0x080B22E4
 	bl SetCloseLinkCallback
 	b _080B232A
 	.align 2, 0
-_080B2310: .4byte 0x02037290
+_080B2310: .4byte gSpecialVar_Result
 _080B2314:
 	cmp r0, #3
 	bne _080B231E
@@ -1013,7 +1013,7 @@ _080B243A:
 _080B2460: .4byte 0x02021C40
 _080B2464: .4byte 0x02021C54
 _080B2468: .4byte gSpeciesNames
-_080B246C: .4byte 0x02037282
+_080B246C: .4byte gSpecialVar_0x8005
 	thumb_func_end AreBattleTowerLinkSpeciesSame
 
 	thumb_func_start task_map_chg_seq_0807EC34
@@ -1147,7 +1147,7 @@ _080B2578:
 	.align 2, 0
 _080B2580: .4byte gTrainerCards
 _080B2584: .4byte 0x0202207C
-_080B2588: .4byte 0x02037290
+_080B2588: .4byte gSpecialVar_Result
 	thumb_func_end Task_LinkupAwaitTrainerCardData
 
 	thumb_func_start Task_StopLinkup
@@ -1206,7 +1206,7 @@ Task_LinkupFailed: @ 0x080B25C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2600: .4byte 0x02037290
+_080B2600: .4byte gSpecialVar_Result
 _080B2604: .4byte 0x03005B60
 	thumb_func_end Task_LinkupFailed
 
@@ -1236,7 +1236,7 @@ Task_LinkupConnectionError: @ 0x080B2608
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2640: .4byte 0x02037290
+_080B2640: .4byte gSpecialVar_Result
 _080B2644: .4byte 0x03005B60
 	thumb_func_end Task_LinkupConnectionError
 
@@ -1288,7 +1288,7 @@ TryBattleLinkup: @ 0x080B2680
 	beq _080B26A6
 	b _080B2710
 	.align 2, 0
-_080B2698: .4byte 0x02037280
+_080B2698: .4byte gSpecialVar_0x8004
 _080B269C:
 	cmp r0, #5
 	beq _080B26C8
@@ -1397,7 +1397,7 @@ TryRecordMixLinkup: @ 0x080B2750
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2774: .4byte 0x02037290
+_080B2774: .4byte gSpecialVar_Result
 _080B2778: .4byte 0x0202267E
 _080B277C: .4byte 0x00003311
 _080B2780: .4byte 0x02022C90
@@ -1490,7 +1490,7 @@ _080B2814:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080B2828: .4byte 0x02037280
+_080B2828: .4byte gSpecialVar_0x8004
 _080B282C: .4byte .LCreateTask_ReestablishCableClubLink_JumpTable
 .LCreateTask_ReestablishCableClubLink_JumpTable: @ jump table
 	.4byte .LCreateTask_ReestablishCableClubLink_Case0 @ case 0
@@ -1887,7 +1887,7 @@ _080B2B4C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2B54: .4byte 0x02037280
+_080B2B54: .4byte gSpecialVar_0x8004
 _080B2B58: .4byte 0x0203886A
 _080B2B5C: .4byte CB2_InitBattle
 _080B2B60: .4byte 0x03002360
@@ -2074,7 +2074,7 @@ _080B2CDA:
 	.align 2, 0
 _080B2CE0: .4byte 0x020226A0
 _080B2CE4: .4byte 0x00002211
-_080B2CE8: .4byte 0x02037280
+_080B2CE8: .4byte gSpecialVar_0x8004
 _080B2CEC: .4byte 0x0203886A
 _080B2CF0: .4byte CB2_InitBattle
 _080B2CF4: .4byte 0x03002360
@@ -2175,7 +2175,7 @@ CB2_ReturnFromCableClubBattle: @ 0x080B2D68
 	b _080B2E0E
 	.align 2, 0
 _080B2DB8: .4byte 0x02022C90
-_080B2DBC: .4byte 0x02037280
+_080B2DBC: .4byte gSpecialVar_0x8004
 _080B2DC0: .4byte 0x03005B14
 _080B2DC4: .4byte 0x0300319C
 _080B2DC8: .4byte gBattleOutcome
@@ -2261,7 +2261,7 @@ _080B2E6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2E74: .4byte 0x02037280
+_080B2E74: .4byte gSpecialVar_0x8004
 	thumb_func_end CleanupLinkRoomState
 
 	thumb_func_start ExitLinkRoom
@@ -2321,7 +2321,7 @@ _080B2EC8:
 	strh r0, [r5, #8]
 	b _080B2F28
 	.align 2, 0
-_080B2EE4: .4byte 0x02037282
+_080B2EE4: .4byte gSpecialVar_0x8005
 _080B2EE8:
 	bl GetCableClubPartnersReady
 	cmp r0, #1
@@ -2620,7 +2620,7 @@ sp02A_crash_sound: @ 0x080B3118
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B3128: .4byte 0x02037284
+_080B3128: .4byte gSpecialVar_0x8006
 _080B312C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end sp02A_crash_sound
 
@@ -2654,7 +2654,7 @@ GetLinkTrainerCardColor: @ 0x080B3130
 	movs r0, #1
 	b _080B3182
 	.align 2, 0
-_080B316C: .4byte 0x02037284
+_080B316C: .4byte gSpecialVar_0x8006
 _080B3170: .4byte 0x02021C40
 _080B3174: .4byte 0x020226A8
 _080B3178: .4byte 0x02021C54

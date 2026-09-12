@@ -211,14 +211,14 @@ _080F9F76:
 	strh r5, [r0]
 	b _080F9FA8
 	.align 2, 0
-_080F9F7C: .4byte 0x02037290
+_080F9F7C: .4byte gSpecialVar_Result
 _080F9F80:
 	ldr r1, _080F9F88
 	movs r0, #1
 	strh r0, [r1]
 	b _080F9FA8
 	.align 2, 0
-_080F9F88: .4byte 0x02037290
+_080F9F88: .4byte gSpecialVar_Result
 _080F9F8C:
 	ldrb r0, [r4, #2]
 	bl FaintFromFieldPoison
@@ -242,7 +242,7 @@ _080F9FB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9FB8: .4byte 0x02037290
+_080F9FB8: .4byte gSpecialVar_Result
 	thumb_func_end Task_WhiteOut
 
 	thumb_func_start ExecuteWhiteOut
@@ -547,7 +547,7 @@ CompareMonSize: @ 0x080FA1F0
 	movs r0, #0
 	b _080FA276
 	.align 2, 0
-_080FA208: .4byte 0x02037290
+_080FA208: .4byte gSpecialVar_Result
 _080FA20C:
 	ldrh r1, [r1]
 	movs r0, #0x64
@@ -700,7 +700,7 @@ CompareSeedotSize: @ 0x080FA31C
 	bx r0
 	.align 2, 0
 _080FA33C: .4byte 0x00004047
-_080FA340: .4byte 0x02037290
+_080FA340: .4byte gSpecialVar_Result
 	thumb_func_end CompareSeedotSize
 
 	thumb_func_start InitLotadSizeRecord
@@ -748,7 +748,7 @@ CompareLotadSize: @ 0x080FA374
 	bx r0
 	.align 2, 0
 _080FA394: .4byte 0x0000404F
-_080FA398: .4byte 0x02037290
+_080FA398: .4byte gSpecialVar_Result
 _080FA39C: .4byte 0x00000127
 	thumb_func_end CompareLotadSize
 

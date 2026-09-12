@@ -663,8 +663,8 @@ _080F6570:
 	.align 2, 0
 _080F65D4: .4byte 0x02039BC0
 _080F65D8: .4byte 0x02039BC5
-_080F65DC: .4byte 0x02037282
-_080F65E0: .4byte 0x02037290
+_080F65DC: .4byte gSpecialVar_0x8005
+_080F65E0: .4byte gSpecialVar_Result
 _080F65E4: .4byte 0x02039BCE
 _080F65E8: .4byte 0x02039BFC
 _080F65EC: .4byte 0x02039BFD
@@ -5038,7 +5038,7 @@ _080F87F8: .4byte 0x02039BC4
 _080F87FC: .4byte gPlayerParty
 _080F8800: .4byte 0x02039BCC
 _080F8804: .4byte 0x02039BCE
-_080F8808: .4byte 0x02037290
+_080F8808: .4byte gSpecialVar_Result
 	thumb_func_end TryEnterContestMon
 
 	thumb_func_start HasMonWonThisContestBefore
@@ -5408,7 +5408,7 @@ BufferContestantTrainerName: @ 0x080F8AF4
 	bx r0
 	.align 2, 0
 _080F8B0C: .4byte 0x02021C40
-_080F8B10: .4byte 0x02037284
+_080F8B10: .4byte gSpecialVar_0x8006
 _080F8B14: .4byte 0x02039AAD
 	thumb_func_end BufferContestantTrainerName
 
@@ -5426,7 +5426,7 @@ BufferContestantMonNickname: @ 0x080F8B18
 	bx r0
 	.align 2, 0
 _080F8B30: .4byte 0x02021C68
-_080F8B34: .4byte 0x02037284
+_080F8B34: .4byte gSpecialVar_0x8006
 _080F8B38: .4byte 0x02039AA2
 	thumb_func_end BufferContestantMonNickname
 
@@ -5464,9 +5464,9 @@ _080F8B64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8B78: .4byte 0x02037280
+_080F8B78: .4byte gSpecialVar_0x8004
 _080F8B7C: .4byte 0x02039BA0
-_080F8B80: .4byte 0x02037284
+_080F8B80: .4byte gSpecialVar_0x8006
 	thumb_func_end GetContestMonConditionRanking
 
 	thumb_func_start GetContestMonCondition
@@ -5481,9 +5481,9 @@ GetContestMonCondition: @ 0x080F8B84
 	strh r0, [r2]
 	bx lr
 	.align 2, 0
-_080F8B98: .4byte 0x02037280
+_080F8B98: .4byte gSpecialVar_0x8004
 _080F8B9C: .4byte 0x02039BA0
-_080F8BA0: .4byte 0x02037284
+_080F8BA0: .4byte gSpecialVar_0x8006
 	thumb_func_end GetContestMonCondition
 
 	thumb_func_start GetContestWinnerId
@@ -5511,7 +5511,7 @@ _080F8BC4:
 	bx r0
 	.align 2, 0
 _080F8BCC: .4byte 0x02039BC0
-_080F8BD0: .4byte 0x02037282
+_080F8BD0: .4byte gSpecialVar_0x8005
 	thumb_func_end GetContestWinnerId
 
 	thumb_func_start BufferContestWinnerTrainerName
@@ -5650,9 +5650,9 @@ BufferContestantMonSpecies: @ 0x080F8CBC
 	strh r0, [r2]
 	bx lr
 	.align 2, 0
-_080F8CD0: .4byte 0x02037280
+_080F8CD0: .4byte gSpecialVar_0x8004
 _080F8CD4: .4byte 0x02039AA0
-_080F8CD8: .4byte 0x02037284
+_080F8CD8: .4byte gSpecialVar_0x8006
 	thumb_func_end BufferContestantMonSpecies
 
 	thumb_func_start Task_StartShowContestResults
@@ -5708,7 +5708,7 @@ GetContestPlayerId: @ 0x080F8D34
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_080F8D40: .4byte 0x02037280
+_080F8D40: .4byte gSpecialVar_0x8004
 _080F8D44: .4byte 0x02039BC5
 	thumb_func_end GetContestPlayerId
 
@@ -5904,7 +5904,7 @@ _080F8EAE:
 	b _080F8ECA
 	.align 2, 0
 _080F8EBC: .4byte 0x02039BD0
-_080F8EC0: .4byte 0x02037280
+_080F8EC0: .4byte gSpecialVar_0x8004
 _080F8EC4: .4byte 0x03005B68
 _080F8EC8:
 	movs r0, #1
@@ -6037,7 +6037,7 @@ Task_LinkContest_FinalizeConnection: @ 0x080F8F98
 	str r0, [r1]
 	b _080F900C
 	.align 2, 0
-_080F8FC0: .4byte 0x02037280
+_080F8FC0: .4byte gSpecialVar_0x8004
 _080F8FC4: .4byte 0x03005B60
 _080F8FC8: .4byte Task_LinkContest_Disconnect
 _080F8FCC:

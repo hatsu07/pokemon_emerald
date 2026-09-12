@@ -662,7 +662,7 @@ _080E69D0: .4byte 0x02039CB8
 _080E69D4: .4byte 0x00001444
 _080E69D8: .4byte 0x02039CB4
 _080E69DC: .4byte 0x00005110
-_080E69E0: .4byte 0x02037282
+_080E69E0: .4byte gSpecialVar_0x8005
 _080E69E4: .4byte 0x03001130
 _080E69E8: .4byte Task_MixingRecordsRecv
 _080E69EC: .4byte Task_RecordMixing_SoundEffect

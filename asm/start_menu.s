@@ -1489,7 +1489,7 @@ _0809F8C4:
 	strh r0, [r1]
 	b _0809F8D8
 	.align 2, 0
-_0809F8D0: .4byte 0x02037290
+_0809F8D0: .4byte gSpecialVar_Result
 _0809F8D4:
 	ldr r0, _0809F8E8
 	strh r1, [r0]
@@ -1502,7 +1502,7 @@ _0809F8E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F8E8: .4byte 0x02037290
+_0809F8E8: .4byte gSpecialVar_Result
 	thumb_func_end SaveGameTask
 
 	thumb_func_start HideSaveMessageWindow

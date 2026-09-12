@@ -118,7 +118,7 @@ CB2_InitLearnMove: @ 0x081605D8
 	bx r0
 	.align 2, 0
 _08160658: .4byte 0x0203B900
-_0816065C: .4byte 0x02037280
+_0816065C: .4byte gSpecialVar_0x8004
 _08160660: .4byte VBlankCB_MoveRelearner
 _08160664: .4byte 0x0203B904
 _08160668: .4byte sMoveRelearnerSpriteSheet
@@ -183,8 +183,8 @@ CB2_InitLearnMoveReturnFromSelectMove: @ 0x08160678
 	bx r0
 	.align 2, 0
 _08160700: .4byte 0x0203B900
-_08160704: .4byte 0x02037280
-_08160708: .4byte 0x02037282
+_08160704: .4byte gSpecialVar_0x8004
+_08160708: .4byte gSpecialVar_0x8005
 _0816070C: .4byte VBlankCB_MoveRelearner
 _08160710: .4byte 0x0203B904
 _08160714: .4byte sMoveRelearnerSpriteSheet
@@ -416,7 +416,7 @@ _08160924: .4byte 0x0203B900
 _08160928: .4byte gPlayerParty
 _0816092C: .4byte 0xFFFF0000
 _08160930: .4byte gText_PkmnLearnedMove3_Copy_Moves
-_08160934: .4byte 0x02037280
+_08160934: .4byte gSpecialVar_0x8004
 _08160938:
 	ldr r1, [r5]
 	movs r0, #0x10
@@ -477,7 +477,7 @@ _08160994: .4byte 0x0203B900
 	strh r1, [r0]
 	b _08160DAE
 	.align 2, 0
-_081609AC: .4byte 0x02037280
+_081609AC: .4byte gSpecialVar_0x8004
 _081609B0:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -899,7 +899,7 @@ _08160D24: .4byte 0x02021C68
 _08160D28: .4byte gMoveNames
 _08160D2C: .4byte 0x02021C54
 _08160D30: .4byte gMoveRelearnerData_085ADA42
-_08160D34: .4byte 0x02037280
+_08160D34: .4byte gSpecialVar_0x8004
 .LDoMoveRelearnerMain_Case30:
 	bl MoveRelearnerRunTextPrinters
 	lsls r0, r0, #0x10

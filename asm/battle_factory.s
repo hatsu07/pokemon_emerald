@@ -21,7 +21,7 @@ nullsub_75: @ 0x081A5C20
 	bx r0
 	.align 2, 0
 _081A5C24: .4byte sBattleFactoryFunctions
-_081A5C28: .4byte 0x02037280
+_081A5C28: .4byte gSpecialVar_0x8004
 	thumb_func_end nullsub_75
 
 	thumb_func_start InitFactoryChallenge
@@ -182,7 +182,7 @@ GetBattleFactoryData: @ 0x081A5D40
 _081A5D6C: .4byte 0x03005AF0
 _081A5D70: .4byte 0x00000CA9
 _081A5D74: .4byte 0x000040CE
-_081A5D78: .4byte 0x02037282
+_081A5D78: .4byte gSpecialVar_0x8005
 _081A5D7C:
 	cmp r0, #3
 	beq _081A5DC8
@@ -196,7 +196,7 @@ _081A5D82:
 	ldr r2, _081A5D94
 	b _081A5DD4
 	.align 2, 0
-_081A5D90: .4byte 0x02037290
+_081A5D90: .4byte gSpecialVar_Result
 _081A5D94: .4byte 0x00000DE2
 _081A5D98:
 	ldr r4, _081A5DBC
@@ -217,7 +217,7 @@ _081A5D98:
 	strh r0, [r4]
 	b _081A5DDC
 	.align 2, 0
-_081A5DBC: .4byte 0x02037290
+_081A5DBC: .4byte gSpecialVar_Result
 _081A5DC0: .4byte 0x00000CDC
 _081A5DC4: .4byte gBattleFactoryWinStreakFlags
 _081A5DC8:
@@ -237,7 +237,7 @@ _081A5DDC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A5DE4: .4byte 0x02037290
+_081A5DE4: .4byte gSpecialVar_Result
 _081A5DE8: .4byte 0x00000DF2
 	thumb_func_end GetBattleFactoryData
 
@@ -268,7 +268,7 @@ SetBattleFactoryData: @ 0x081A5DEC
 _081A5E18: .4byte 0x03005AF0
 _081A5E1C: .4byte 0x00000CA9
 _081A5E20: .4byte 0x000040CE
-_081A5E24: .4byte 0x02037282
+_081A5E24: .4byte gSpecialVar_0x8005
 _081A5E28:
 	cmp r0, #3
 	beq _081A5EA0
@@ -287,7 +287,7 @@ _081A5E2E:
 	b _081A5EC0
 	.align 2, 0
 _081A5E44: .4byte 0x00000DE2
-_081A5E48: .4byte 0x02037284
+_081A5E48: .4byte gSpecialVar_0x8006
 _081A5E4C:
 	ldr r0, _081A5E70
 	ldrh r0, [r0]
@@ -307,7 +307,7 @@ _081A5E4C:
 	str r0, [r2]
 	b _081A5EC0
 	.align 2, 0
-_081A5E70: .4byte 0x02037284
+_081A5E70: .4byte gSpecialVar_0x8006
 _081A5E74: .4byte 0x00000CDC
 _081A5E78: .4byte gBattleFactoryWinStreakFlags
 _081A5E7C:
@@ -351,7 +351,7 @@ _081A5EC0:
 	.align 2, 0
 _081A5EC8: .4byte 0x03001284
 _081A5ECC: .4byte 0x00000DF2
-_081A5ED0: .4byte 0x02037284
+_081A5ED0: .4byte gSpecialVar_0x8006
 	thumb_func_end SetBattleFactoryData
 
 	thumb_func_start SaveFactoryChallenge
@@ -381,7 +381,7 @@ SaveFactoryChallenge: @ 0x081A5ED4
 	bx r0
 	.align 2, 0
 _081A5F08: .4byte 0x03005AF0
-_081A5F0C: .4byte 0x02037282
+_081A5F0C: .4byte gSpecialVar_0x8005
 _081A5F10: .4byte 0x00000CA8
 _081A5F14: .4byte 0x00000CA9
 	thumb_func_end SaveFactoryChallenge
@@ -1201,7 +1201,7 @@ _081A6546:
 	.align 2, 0
 _081A6558: .4byte 0x0203B958
 _081A655C: .4byte gBattleFrontierMons
-_081A6560: .4byte 0x02037282
+_081A6560: .4byte gSpecialVar_0x8005
 _081A6564: .4byte 0x03005AF0
 _081A6568: .4byte 0x00000E78
 _081A656C: .4byte gPlayerParty
@@ -1565,7 +1565,7 @@ _081A681C:
 	.align 2, 0
 _081A6830: .4byte 0x0203B958
 _081A6834: .4byte gBattleFrontierMons
-_081A6838: .4byte 0x02037290
+_081A6838: .4byte gSpecialVar_Result
 _081A683C: .4byte 0x03005FD8
 _081A6840: .4byte gSpeciesInfo
 _081A6844:
@@ -1699,7 +1699,7 @@ _081A691E:
 _081A6928: .4byte 0x0203B958
 _081A692C: .4byte gBattleFrontierMons
 _081A6930: .4byte 0x03005FD8
-_081A6934: .4byte 0x02037290
+_081A6934: .4byte gSpecialVar_Result
 _081A6938: .4byte sRequiredMoveCounts
 	thumb_func_end GetOpponentBattleStyle
 

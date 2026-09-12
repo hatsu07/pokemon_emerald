@@ -1350,7 +1350,7 @@ TryPrepareSecondApproachingTrainer: @ 0x080B3D28
 	.align 2, 0
 _080B3D54: .4byte 0x03005E08
 _080B3D58: .4byte 0x0203889C
-_080B3D5C: .4byte 0x02037290
+_080B3D5C: .4byte gSpecialVar_Result
 _080B3D60: .4byte 0x03005DF0
 _080B3D64:
 	movs r0, #0
@@ -1363,7 +1363,7 @@ _080B3D6E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B3D74: .4byte 0x02037290
+_080B3D74: .4byte gSpecialVar_Result
 	thumb_func_end TryPrepareSecondApproachingTrainer
 
 	thumb_func_start FldEff_ExclamationMarkIcon

@@ -468,7 +468,7 @@ TakePokemonFromDaycare: @ 0x0806F81C
 	.align 2, 0
 _0806F838: .4byte 0x03005AEC
 _0806F83C: .4byte 0x00003030
-_0806F840: .4byte 0x02037280
+_0806F840: .4byte gSpecialVar_0x8004
 	thumb_func_end TakePokemonFromDaycare
 
 	thumb_func_start GetLevelAfterDaycareSteps
@@ -610,8 +610,8 @@ GetDaycareCost: @ 0x0806F930
 	.align 2, 0
 _0806F94C: .4byte 0x03005AEC
 _0806F950: .4byte 0x00003030
-_0806F954: .4byte 0x02037280
-_0806F958: .4byte 0x02037282
+_0806F954: .4byte gSpecialVar_0x8004
+_0806F958: .4byte gSpecialVar_0x8005
 	thumb_func_end GetDaycareCost
 
 	thumb_func_start Debug_AddDaycareSteps
@@ -658,7 +658,7 @@ GetNumLevelsGainedFromDaycare: @ 0x0806F988
 	b _0806F9CE
 	.align 2, 0
 _0806F9AC: .4byte 0x03005AEC
-_0806F9B0: .4byte 0x02037280
+_0806F9B0: .4byte gSpecialVar_0x8004
 _0806F9B4: .4byte 0x00003030
 _0806F9B8:
 	ldrh r0, [r5]
@@ -2254,7 +2254,7 @@ _080705D0:
 	movs r0, #1
 	b _080705EA
 	.align 2, 0
-_080705D8: .4byte 0x02037280
+_080705D8: .4byte gSpecialVar_0x8004
 _080705DC:
 	adds r4, #0x64
 	adds r5, #1
@@ -3144,7 +3144,7 @@ _08070C5C:
 	strh r1, [r0]
 	b _08070C6E
 	.align 2, 0
-_08070C64: .4byte 0x02037290
+_08070C64: .4byte gSpecialVar_Result
 _08070C68:
 	ldr r1, _08070C9C
 	movs r0, #2
@@ -3169,7 +3169,7 @@ _08070C6E:
 	bl EnableBothScriptContexts
 	b _08070CD4
 	.align 2, 0
-_08070C9C: .4byte 0x02037290
+_08070C9C: .4byte gSpecialVar_Result
 _08070CA0: .4byte 0x03005B60
 _08070CA4:
 	movs r1, #2
@@ -3196,7 +3196,7 @@ _08070CD4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070CDC: .4byte 0x02037290
+_08070CDC: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleDaycareLevelMenuInput
 
 	thumb_func_start ShowDaycareLevelMenu

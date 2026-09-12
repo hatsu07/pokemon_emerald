@@ -2002,7 +2002,7 @@ _08018E82:
 	bl ClearScreenInBg0
 	b _080191D8
 	.align 2, 0
-_08018E8C: .4byte 0x02037290
+_08018E8C: .4byte gSpecialVar_Result
 .Ltask00_mystery_gift_Case7:
 	ldr r0, _08018E9C
 	bl AddTextPrinterToWindow1
@@ -2487,7 +2487,7 @@ _08019230:
 	movs r0, #0x12
 	b _08018D22
 	.align 2, 0
-_08019234: .4byte 0x02037290
+_08019234: .4byte gSpecialVar_Result
 .Ltask00_mystery_gift_Case31:
 	ldr r0, _08019258
 	movs r1, #0xff

@@ -19,7 +19,7 @@ CallBattlePyramidFunction: @ 0x081A8BFC
 	bx r0
 	.align 2, 0
 _081A8C14: .4byte sBattlePyramidFunctions
-_081A8C18: .4byte 0x02037280
+_081A8C18: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattlePyramidFunction
 
 	thumb_func_start InitPyramidChallenge
@@ -122,7 +122,7 @@ _081A8CD4:
 	.align 2, 0
 _081A8CE0: .4byte 0x03005AF0
 _081A8CE4: .4byte 0x00000CA9
-_081A8CE8: .4byte 0x02037282
+_081A8CE8: .4byte gSpecialVar_0x8005
 _081A8CEC: .4byte .LGetBattlePyramidData_JumpTable
 .LGetBattlePyramidData_JumpTable: @ jump table
 	.4byte .LGetBattlePyramidData_Case0 @ case 0
@@ -138,7 +138,7 @@ _081A8CEC: .4byte .LGetBattlePyramidData_JumpTable
 	ldr r3, _081A8D18
 	b _081A8D7E
 	.align 2, 0
-_081A8D14: .4byte 0x02037290
+_081A8D14: .4byte gSpecialVar_Result
 _081A8D18: .4byte 0x00000E18
 .LGetBattlePyramidData_Case1:
 	ldr r2, _081A8D2C
@@ -150,7 +150,7 @@ _081A8D18: .4byte 0x00000E18
 	ldrh r0, [r0]
 	b _081A8DB8
 	.align 2, 0
-_081A8D2C: .4byte 0x02037290
+_081A8D2C: .4byte gSpecialVar_Result
 _081A8D30: .4byte 0x00000E1A
 .LGetBattlePyramidData_Case2:
 	cmp r4, #0
@@ -161,7 +161,7 @@ _081A8D30: .4byte 0x00000E1A
 	adds r0, r0, r1
 	b _081A8DB0
 	.align 2, 0
-_081A8D44: .4byte 0x02037290
+_081A8D44: .4byte gSpecialVar_Result
 _081A8D48: .4byte 0x00000CDC
 _081A8D4C:
 	ldr r2, _081A8D5C
@@ -173,7 +173,7 @@ _081A8D4C:
 	lsls r1, r1, #5
 	b _081A8DB6
 	.align 2, 0
-_081A8D5C: .4byte 0x02037290
+_081A8D5C: .4byte gSpecialVar_Result
 _081A8D60: .4byte 0x00000CDC
 .LGetBattlePyramidData_Case3:
 	ldr r0, _081A8D70
@@ -182,7 +182,7 @@ _081A8D60: .4byte 0x00000CDC
 	adds r1, r1, r2
 	b _081A8D80
 	.align 2, 0
-_081A8D70: .4byte 0x02037290
+_081A8D70: .4byte gSpecialVar_Result
 _081A8D74: .4byte 0x00000E1A
 .LGetBattlePyramidData_Case4:
 	ldr r0, _081A8D88
@@ -195,7 +195,7 @@ _081A8D80:
 	strh r1, [r0]
 	b _081A8DBA
 	.align 2, 0
-_081A8D88: .4byte 0x02037290
+_081A8D88: .4byte gSpecialVar_Result
 _081A8D8C: .4byte 0x00000E1C
 .LGetBattlePyramidData_Case5:
 	ldr r2, _081A8DA0
@@ -207,7 +207,7 @@ _081A8D8C: .4byte 0x00000E1C
 	lsls r1, r1, #5
 	b _081A8DB6
 	.align 2, 0
-_081A8DA0: .4byte 0x02037290
+_081A8DA0: .4byte gSpecialVar_Result
 _081A8DA4: .4byte 0x00000CDC
 .LGetBattlePyramidData_Case6:
 	ldr r2, _081A8DC0
@@ -227,7 +227,7 @@ _081A8DBA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8DC0: .4byte 0x02037290
+_081A8DC0: .4byte gSpecialVar_Result
 _081A8DC4: .4byte 0x00000CDC
 	thumb_func_end GetBattlePyramidData
 
@@ -253,7 +253,7 @@ SetBattlePyramidData: @ 0x081A8DC8
 	.align 2, 0
 _081A8DEC: .4byte 0x03005AF0
 _081A8DF0: .4byte 0x00000CA9
-_081A8DF4: .4byte 0x02037282
+_081A8DF4: .4byte gSpecialVar_0x8005
 _081A8DF8:
 	cmp r0, #2
 	beq _081A8E30
@@ -268,7 +268,7 @@ _081A8E02:
 	strh r1, [r0]
 	b _081A8EA6
 	.align 2, 0
-_081A8E10: .4byte 0x02037284
+_081A8E10: .4byte gSpecialVar_0x8006
 _081A8E14: .4byte 0x00000E18
 _081A8E18:
 	lsls r1, r1, #1
@@ -281,7 +281,7 @@ _081A8E18:
 	b _081A8EA6
 	.align 2, 0
 _081A8E28: .4byte 0x00000E1A
-_081A8E2C: .4byte 0x02037284
+_081A8E2C: .4byte gSpecialVar_0x8006
 _081A8E30:
 	cmp r1, #0
 	beq _081A8E64
@@ -296,7 +296,7 @@ _081A8E30:
 	lsls r2, r2, #6
 	b _081A8E76
 	.align 2, 0
-_081A8E48: .4byte 0x02037284
+_081A8E48: .4byte gSpecialVar_0x8006
 _081A8E4C: .4byte 0x00000CDC
 _081A8E50:
 	ldr r3, _081A8E5C
@@ -322,7 +322,7 @@ _081A8E76:
 	str r1, [r0]
 	b _081A8EA6
 	.align 2, 0
-_081A8E7C: .4byte 0x02037284
+_081A8E7C: .4byte gSpecialVar_0x8006
 _081A8E80: .4byte 0x00000CDC
 _081A8E84:
 	ldr r3, _081A8E94
@@ -346,7 +346,7 @@ _081A8EA6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8EAC: .4byte 0x02037284
+_081A8EAC: .4byte gSpecialVar_0x8006
 _081A8EB0: .4byte 0x00000E2A
 	thumb_func_end SetBattlePyramidData
 
@@ -379,7 +379,7 @@ SavePyramidChallenge: @ 0x081A8EB4
 	bx r0
 	.align 2, 0
 _081A8EEC: .4byte 0x03005AF0
-_081A8EF0: .4byte 0x02037282
+_081A8EF0: .4byte gSpecialVar_0x8005
 _081A8EF4: .4byte 0x00000CA8
 _081A8EF8: .4byte 0x00000CA9
 	thumb_func_end SavePyramidChallenge
@@ -476,7 +476,7 @@ GiveBattlePyramidRewardItem: @ 0x081A8F7C
 _081A8FB4: .4byte 0x03005AF0
 _081A8FB8: .4byte 0x00000E18
 _081A8FBC: .4byte 0x02021C40
-_081A8FC0: .4byte 0x02037290
+_081A8FC0: .4byte gSpecialVar_Result
 _081A8FC4:
 	ldr r1, _081A8FD0
 	movs r0, #0
@@ -486,7 +486,7 @@ _081A8FCA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A8FD0: .4byte 0x02037290
+_081A8FD0: .4byte gSpecialVar_Result
 	thumb_func_end GiveBattlePyramidRewardItem
 
 	thumb_func_start SeedPyramidFloor
@@ -629,13 +629,13 @@ _081A90D4:
 _081A90E0: .4byte 0x03005AF0
 _081A90E4: .4byte 0x00000CA9
 _081A90E8: .4byte 0x00000E1A
-_081A90EC: .4byte 0x02037292
+_081A90EC: .4byte gSpecialVar_LastTalked
 _081A90F0: .4byte sPyramidFloorTemplates
 _081A90F4: .4byte 0x00000E22
 _081A90F8: .4byte sPickupItemOffsets
 _081A90FC: .4byte sPickupItemSlots
-_081A9100: .4byte 0x02037278
-_081A9104: .4byte 0x0203727A
+_081A9100: .4byte gSpecialVar_0x8000
+_081A9104: .4byte gSpecialVar_0x8001
 _081A9108: .4byte sPickupItemsLvlOpen
 _081A910C:
 	ldr r2, _081A913C
@@ -679,7 +679,7 @@ HidePyramidItem: @ 0x081A9140
 	b _081A916C
 	.align 2, 0
 _081A9154: .4byte 0x03005AEC
-_081A9158: .4byte 0x02037292
+_081A9158: .4byte gSpecialVar_LastTalked
 _081A915C:
 	adds r2, #1
 	lsls r0, r2, #1
@@ -1021,7 +1021,7 @@ GetInBattlePyramid: @ 0x081A93E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A93F8: .4byte 0x02037290
+_081A93F8: .4byte gSpecialVar_Result
 	thumb_func_end GetInBattlePyramid
 
 	thumb_func_start UpdatePyramidLightRadius
@@ -1035,7 +1035,7 @@ UpdatePyramidLightRadius: @ 0x081A93FC
 	beq _081A942C
 	b _081A94CC
 	.align 2, 0
-_081A940C: .4byte 0x02037284
+_081A940C: .4byte gSpecialVar_0x8006
 _081A9410:
 	ldr r0, _081A9420
 	ldr r0, [r0]
@@ -1047,7 +1047,7 @@ _081A9410:
 	b _081A94CC
 	.align 2, 0
 _081A9420: .4byte 0x03005AF0
-_081A9424: .4byte 0x02037282
+_081A9424: .4byte gSpecialVar_0x8005
 _081A9428: .4byte 0x00000E68
 _081A942C:
 	ldr r4, _081A945C
@@ -1075,7 +1075,7 @@ _081A942C:
 	strb r0, [r1]
 	b _081A9474
 	.align 2, 0
-_081A945C: .4byte 0x02037290
+_081A945C: .4byte gSpecialVar_Result
 _081A9460: .4byte 0x02037C74
 _081A9464: .4byte 0x03005AF0
 _081A9468: .4byte 0x00000E68
@@ -1090,8 +1090,8 @@ _081A9474:
 	strh r0, [r1]
 	b _081A94CC
 	.align 2, 0
-_081A9480: .4byte 0x02037286
-_081A9484: .4byte 0x02037290
+_081A9480: .4byte gSpecialVar_0x8007
+_081A9484: .4byte gSpecialVar_Result
 _081A9488:
 	ldr r1, _081A94BC
 	ldrh r0, [r1]
@@ -1120,7 +1120,7 @@ _081A94B6:
 	bl WriteBattlePyramidViewScanlineEffectBuffer
 	b _081A94CC
 	.align 2, 0
-_081A94BC: .4byte 0x02037282
+_081A94BC: .4byte gSpecialVar_0x8005
 _081A94C0: .4byte 0x03005AF0
 _081A94C4: .4byte 0x00000E68
 _081A94C8:
@@ -1741,7 +1741,7 @@ _081A9964: .4byte 0x03005AF0
 _081A9968: .4byte 0x00000CB4
 _081A996C: .4byte gBitTable
 _081A9970: .4byte 0x00000E2A
-_081A9974: .4byte 0x02037292
+_081A9974: .4byte gSpecialVar_LastTalked
 _081A9978: .4byte 0x00000C79
 	thumb_func_end MarkPyramidTrainerAsBattled
 

@@ -71,7 +71,7 @@ RetrieveLotteryNumber: @ 0x08177458
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08177468: .4byte 0x02037290
+_08177468: .4byte gSpecialVar_Result
 	thumb_func_end RetrieveLotteryNumber
 
 	thumb_func_start PickLotteryCornerTicket
@@ -232,13 +232,13 @@ _0817755E:
 	bl GetMonData
 	b _081775F4
 	.align 2, 0
-_081775A8: .4byte 0x02037280
+_081775A8: .4byte gSpecialVar_0x8004
 _081775AC: .4byte gPlayerParty
-_081775B0: .4byte 0x02037290
+_081775B0: .4byte gSpecialVar_Result
 _081775B4: .4byte 0x03005AF4
-_081775B8: .4byte 0x02037282
+_081775B8: .4byte gSpecialVar_0x8005
 _081775BC: .4byte gLotteryCornerData_085C7A2C
-_081775C0: .4byte 0x02037284
+_081775C0: .4byte gSpecialVar_0x8006
 _081775C4: .4byte 0x02021C40
 _081775C8:
 	ldr r1, _0817760C
@@ -275,7 +275,7 @@ _081775FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817760C: .4byte 0x02037284
+_0817760C: .4byte gSpecialVar_0x8006
 _08177610: .4byte 0x03005AF4
 _08177614: .4byte 0x02021C40
 	thumb_func_end PickLotteryCornerTicket

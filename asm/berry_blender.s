@@ -411,7 +411,7 @@ _0807F4CA:
 	.align 2, 0
 _0807F4F0: .4byte sBerryBlender
 _0807F4F4: .4byte 0x000011DC
-_0807F4F8: .4byte 0x02037280
+_0807F4F8: .4byte gSpecialVar_0x8004
 _0807F4FC: .4byte CB2_LoadBerryBlender
 	thumb_func_end DoBerryBlending
 
@@ -1022,7 +1022,7 @@ _0807F9DC:
 	.align 2, 0
 _0807FA00: .4byte sBerryBlender
 _0807FA04: .4byte 0x000011DC
-_0807FA08: .4byte 0x02037280
+_0807FA08: .4byte gSpecialVar_0x8004
 _0807FA0C: .4byte CB2_StartBlenderLink
 _0807FA10:
 	ldr r0, _0807FA1C
@@ -1905,7 +1905,7 @@ _0808013C:
 	bx r0
 	.align 2, 0
 _08080148: .4byte gBerryBlenderData_0830FB90
-_0808014C: .4byte 0x02037280
+_0808014C: .4byte gSpecialVar_0x8004
 _08080150: .4byte gBerryBlenderData_0830FBAE
 	thumb_func_end Blender_SetOpponentsBerryData
 
@@ -2632,7 +2632,7 @@ _080806DC: .4byte sBerryBlender
 _08080738: .4byte sBerryBlender
 _0808073C: .4byte 0x00000123
 _08080740: .4byte CB2_PlayBlender
-_08080744: .4byte 0x02037280
+_08080744: .4byte gSpecialVar_0x8004
 _08080748: .4byte Task_HandleBerryMaster
 _0808074C:
 	ldr r0, _08080804
@@ -2721,7 +2721,7 @@ _080807BA:
 	bx r0
 	.align 2, 0
 _08080804: .4byte gBerryBlenderData_0830F8DC
-_08080808: .4byte 0x02037280
+_08080808: .4byte gSpecialVar_0x8004
 _0808080C: .4byte sBerryBlender
 _08080810: .4byte 0x00000193
 	thumb_func_end CB2_StartBlenderLocal
@@ -3727,7 +3727,7 @@ _08080FD6:
 	adds r0, #1
 	b _0808107A
 	.align 2, 0
-_08080FF0: .4byte 0x02037280
+_08080FF0: .4byte gSpecialVar_0x8004
 _08080FF4: .4byte 0x030031B0
 _08080FF8: .4byte 0x03003130
 _08080FFC: .4byte 0x00004444
@@ -3893,7 +3893,7 @@ _0808113E:
 	.align 2, 0
 _08081150: .4byte 0x030074D0
 _08081154: .4byte sBerryBlender
-_08081158: .4byte 0x02037280
+_08081158: .4byte gSpecialVar_0x8004
 _0808115C: .4byte 0x03003130
 	thumb_func_end UpdateOpponentScores
 
@@ -5130,7 +5130,7 @@ _08081A80:
 	b .LCB2_HandleBlenderEndGame_Case7
 	.align 2, 0
 _08081A8C: .4byte sBerryBlender
-_08081A90: .4byte 0x02037280
+_08081A90: .4byte gSpecialVar_0x8004
 .LCB2_HandleBlenderEndGame_Case1:
 	ldr r4, _08081AC4
 	ldr r1, [r4]

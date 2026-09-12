@@ -1111,7 +1111,7 @@ SetMewAboveGrass: @ 0x081D4110
 	b _081D4244
 	.align 2, 0
 _081D416C: .4byte gObjectEvents
-_081D4170: .4byte 0x02037280
+_081D4170: .4byte gSpecialVar_0x8004
 _081D4174: .4byte 0x020205AC
 _081D4178:
 	ldr r0, _081D424C
@@ -1220,7 +1220,7 @@ _081D4244:
 _081D424C: .4byte 0x0000403A
 _081D4250: .4byte 0x0000FFFF
 _081D4254: .4byte 0x020205AC
-_081D4258: .4byte 0x02037294
+_081D4258: .4byte gSpecialVar_Facing
 _081D425C: .4byte gFarawayIslandData_084E4E1C
 _081D4260: .4byte gFieldEffectObjectTemplatePointers
 _081D4264: .4byte 0x0203CC1C

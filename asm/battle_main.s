@@ -3318,7 +3318,7 @@ _0803815E:
 	.align 2, 0
 _08038164: .4byte 0x03002360
 _08038168: .4byte 0x02022C90
-_0803816C: .4byte 0x02037290
+_0803816C: .4byte gSpecialVar_Result
 _08038170: .4byte gBattleOutcome
 _08038174: .4byte CB2_QuitRecordedBattle
 	thumb_func_end BattleMainCB2
@@ -13728,7 +13728,7 @@ HandleEndTurn_BattleWon: @ 0x0803D504
 _0803D540: .4byte gCurrentActionFuncId
 _0803D544: .4byte 0x02022C90
 _0803D548: .4byte 0x02000002
-_0803D54C: .4byte 0x02037290
+_0803D54C: .4byte gSpecialVar_Result
 _0803D550: .4byte gBattleOutcome
 _0803D554: .4byte gBattleTextBuff1
 _0803D558: .4byte gBattlerAttacker
@@ -14510,7 +14510,7 @@ _0803DC2C:
 _0803DC34: .4byte 0x02022C90
 _0803DC38: .4byte gPlayerParty
 _0803DC3C: .4byte 0x030031C4
-_0803DC40: .4byte 0x02037290
+_0803DC40: .4byte gSpecialVar_Result
 _0803DC44: .4byte gBattleOutcome
 _0803DC48: .4byte 0x03002360
 _0803DC4C: .4byte 0x00000439

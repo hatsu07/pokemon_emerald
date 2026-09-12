@@ -2754,14 +2754,14 @@ _08127E56:
 	b _08127EFA
 	.align 2, 0
 _08127ECC: .4byte gMapHeader
-_08127ED0: .4byte 0x02037282
-_08127ED4: .4byte 0x02037284
+_08127ED0: .4byte gSpecialVar_0x8005
+_08127ED4: .4byte gSpecialVar_0x8006
 _08127ED8: .4byte 0x03005AEC
 _08127EDC: .4byte 0x00003F20
 _08127EE0: .4byte 0x02039E5C
 _08127EE4: .4byte 0x0203A700
 _08127EE8: .4byte 0x0203A702
-_08127EEC: .4byte 0x02037286
+_08127EEC: .4byte gSpecialVar_0x8007
 _08127EF0:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -5904,9 +5904,9 @@ PutAwayDecorationIteration: @ 0x081296F0
 	strh r0, [r2]
 	b _08129782
 	.align 2, 0
-_08129710: .4byte 0x02037282
-_08129714: .4byte 0x02037290
-_08129718: .4byte 0x02037280
+_08129710: .4byte gSpecialVar_0x8005
+_08129714: .4byte gSpecialVar_Result
+_08129718: .4byte gSpecialVar_0x8004
 _0812971C: .4byte 0x0203A790
 _08129720:
 	ldr r1, _08129728
@@ -5914,7 +5914,7 @@ _08129720:
 	strh r0, [r1]
 	b _08129782
 	.align 2, 0
-_08129728: .4byte 0x02037284
+_08129728: .4byte gSpecialVar_0x8006
 _0812972C:
 	ldr r3, _08129788
 	ldr r2, _0812978C
@@ -5997,8 +5997,8 @@ _081297B0:
 	b _081297DC
 	.align 2, 0
 _081297C4: .4byte gMapHeader
-_081297C8: .4byte 0x02037280
-_081297CC: .4byte 0x02037282
+_081297C8: .4byte gSpecialVar_0x8004
+_081297CC: .4byte gSpecialVar_0x8005
 _081297D0:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18

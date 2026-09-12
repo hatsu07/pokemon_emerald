@@ -3745,10 +3745,10 @@ _081751AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081751B4: .4byte 0x02037280
+_081751B4: .4byte gSpecialVar_0x8004
 _081751B8: .4byte Task_DoDomeConfetti
 _081751BC: .4byte 0x03005B60
-_081751C0: .4byte 0x02037282
+_081751C0: .4byte gSpecialVar_0x8005
 	thumb_func_end DoDomeConfetti
 
 	thumb_func_start StopDomeConfetti
@@ -3889,8 +3889,8 @@ _081752BC:
 	strh r0, [r6]
 	b _081753B4
 	.align 2, 0
-_081752D0: .4byte 0x02037280
-_081752D4: .4byte 0x02037282
+_081752D0: .4byte gSpecialVar_0x8004
+_081752D4: .4byte gSpecialVar_0x8005
 _081752D8: .4byte 0x0000FFFF
 _081752DC: .4byte gHallOfFameData_085C6450
 _081752E0: .4byte gHallOfFameData_085C6460
@@ -3996,8 +3996,8 @@ _081753B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081753C0: .4byte 0x02037280
-_081753C4: .4byte 0x02037282
+_081753C0: .4byte gSpecialVar_0x8004
+_081753C4: .4byte gSpecialVar_0x8005
 _081753C8: .4byte 0x0000FFFF
 	thumb_func_end Task_DoDomeConfetti
 

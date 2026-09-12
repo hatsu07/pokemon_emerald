@@ -21,7 +21,7 @@ CallVerdanturfTentFunction_ReturnTail: @ 0x081B9668
 	bx r0
 	.align 2, 0
 _081B966C: .4byte 0x085E196C
-_081B9670: .4byte 0x02037280
+_081B9670: .4byte gSpecialVar_0x8004
 	thumb_func_end CallVerdanturfTentFunction_ReturnTail
 
 	thumb_func_start InitVerdanturfTentChallenge
@@ -75,7 +75,7 @@ GetVerdanturfTentPrize: @ 0x081B96C8
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081B96D8: .4byte 0x02037290
+_081B96D8: .4byte gSpecialVar_Result
 _081B96DC: .4byte 0x03005AF0
 _081B96E0: .4byte 0x00000E6A
 	thumb_func_end GetVerdanturfTentPrize
@@ -92,7 +92,7 @@ SetVerdanturfTentPrize: @ 0x081B96E4
 	bx lr
 	.align 2, 0
 _081B96F4: .4byte 0x03005AF0
-_081B96F8: .4byte 0x02037284
+_081B96F8: .4byte gSpecialVar_0x8006
 _081B96FC: .4byte 0x00000E6A
 	thumb_func_end SetVerdanturfTentPrize
 
@@ -172,7 +172,7 @@ SaveVerdanturfTentChallenge: @ 0x081B975C
 	bx r0
 	.align 2, 0
 _081B9790: .4byte 0x03005AF0
-_081B9794: .4byte 0x02037282
+_081B9794: .4byte gSpecialVar_0x8005
 _081B9798: .4byte 0x00000CA8
 _081B979C: .4byte 0x00000CA9
 	thumb_func_end SaveVerdanturfTentChallenge
@@ -229,7 +229,7 @@ GiveVerdanturfTentPrize: @ 0x081B97C8
 _081B9800: .4byte 0x03005AF0
 _081B9804: .4byte 0x00000E6A
 _081B9808: .4byte 0x02021C40
-_081B980C: .4byte 0x02037290
+_081B980C: .4byte gSpecialVar_Result
 _081B9810:
 	ldr r1, _081B981C
 	movs r0, #0
@@ -239,7 +239,7 @@ _081B9816:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B981C: .4byte 0x02037290
+_081B981C: .4byte gSpecialVar_Result
 	thumb_func_end GiveVerdanturfTentPrize
 
 	thumb_func_start CallFallarborTentFunction
@@ -260,7 +260,7 @@ CallFallarborTentFunction_ReturnTail: @ 0x081B9834
 	bx r0
 	.align 2, 0
 _081B9838: .4byte sFallarborTentFuncs
-_081B983C: .4byte 0x02037280
+_081B983C: .4byte gSpecialVar_0x8004
 	thumb_func_end CallFallarborTentFunction_ReturnTail
 
 	thumb_func_start InitFallarborTentChallenge
@@ -314,7 +314,7 @@ GetFallarborTentPrize: @ 0x081B9894
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081B98A4: .4byte 0x02037290
+_081B98A4: .4byte gSpecialVar_Result
 _081B98A8: .4byte 0x03005AF0
 _081B98AC: .4byte 0x00000E6C
 	thumb_func_end GetFallarborTentPrize
@@ -331,7 +331,7 @@ SetFallarborTentPrize: @ 0x081B98B0
 	bx lr
 	.align 2, 0
 _081B98C0: .4byte 0x03005AF0
-_081B98C4: .4byte 0x02037284
+_081B98C4: .4byte gSpecialVar_0x8006
 _081B98C8: .4byte 0x00000E6C
 	thumb_func_end SetFallarborTentPrize
 
@@ -362,7 +362,7 @@ SaveFallarborTentChallenge: @ 0x081B98CC
 	bx r0
 	.align 2, 0
 _081B9900: .4byte 0x03005AF0
-_081B9904: .4byte 0x02037282
+_081B9904: .4byte gSpecialVar_0x8005
 _081B9908: .4byte 0x00000CA8
 _081B990C: .4byte 0x00000CA9
 	thumb_func_end SaveFallarborTentChallenge
@@ -419,7 +419,7 @@ GiveFallarborTentPrize: @ 0x081B9938
 _081B9970: .4byte 0x03005AF0
 _081B9974: .4byte 0x00000E6C
 _081B9978: .4byte 0x02021C40
-_081B997C: .4byte 0x02037290
+_081B997C: .4byte gSpecialVar_Result
 _081B9980:
 	ldr r1, _081B998C
 	movs r0, #0
@@ -429,7 +429,7 @@ _081B9986:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B998C: .4byte 0x02037290
+_081B998C: .4byte gSpecialVar_Result
 	thumb_func_end GiveFallarborTentPrize
 
 	thumb_func_start BufferFallarborTentTrainerName
@@ -464,7 +464,7 @@ CallSlateportTentFunction_ReturnTail: @ 0x081B99BC
 	bx r0
 	.align 2, 0
 _081B99C0: .4byte sSlateportTentFuncs
-_081B99C4: .4byte 0x02037280
+_081B99C4: .4byte gSpecialVar_0x8004
 	thumb_func_end CallSlateportTentFunction_ReturnTail
 
 	thumb_func_start InitSlateportTentChallenge
@@ -518,7 +518,7 @@ GetSlateportTentPrize: @ 0x081B9A1C
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081B9A2C: .4byte 0x02037290
+_081B9A2C: .4byte gSpecialVar_Result
 _081B9A30: .4byte 0x03005AF0
 _081B9A34: .4byte 0x00000E6E
 	thumb_func_end GetSlateportTentPrize
@@ -535,7 +535,7 @@ SetSlateportTentPrize: @ 0x081B9A38
 	bx lr
 	.align 2, 0
 _081B9A48: .4byte 0x03005AF0
-_081B9A4C: .4byte 0x02037284
+_081B9A4C: .4byte gSpecialVar_0x8006
 _081B9A50: .4byte 0x00000E6E
 	thumb_func_end SetSlateportTentPrize
 
@@ -566,7 +566,7 @@ SaveSlateportTentChallenge: @ 0x081B9A54
 	bx r0
 	.align 2, 0
 _081B9A88: .4byte 0x03005AF0
-_081B9A8C: .4byte 0x02037282
+_081B9A8C: .4byte gSpecialVar_0x8005
 _081B9A90: .4byte 0x00000CA8
 _081B9A94: .4byte 0x00000CA9
 	thumb_func_end SaveSlateportTentChallenge
@@ -623,7 +623,7 @@ GiveSlateportTentPrize: @ 0x081B9AC0
 _081B9AF8: .4byte 0x03005AF0
 _081B9AFC: .4byte 0x00000E6E
 _081B9B00: .4byte 0x02021C40
-_081B9B04: .4byte 0x02037290
+_081B9B04: .4byte gSpecialVar_Result
 _081B9B08:
 	ldr r1, _081B9B14
 	movs r0, #0
@@ -633,7 +633,7 @@ _081B9B0E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B9B14: .4byte 0x02037290
+_081B9B14: .4byte gSpecialVar_Result
 	thumb_func_end GiveSlateportTentPrize
 
 	thumb_func_start SlateportTent_SelectInitialRentalMons

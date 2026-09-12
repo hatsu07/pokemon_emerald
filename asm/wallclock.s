@@ -149,7 +149,7 @@ _081348B4:
 _08134930: .4byte 0x040000D4
 _08134934: .4byte 0x81000800
 _08134938: .4byte gWallClock_Gfx
-_0813493C: .4byte 0x02037280
+_0813493C: .4byte gSpecialVar_0x8004
 _08134940: .4byte gWallClockMale_Pal
 _08134944:
 	ldr r0, _081349BC

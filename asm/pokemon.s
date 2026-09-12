@@ -2136,9 +2136,9 @@ _080687A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080687A8: .4byte 0x02037280
-_080687AC: .4byte 0x02037282
-_080687B0: .4byte 0x02037284
+_080687A8: .4byte gSpecialVar_0x8004
+_080687AC: .4byte gSpecialVar_0x8005
+_080687B0: .4byte gSpecialVar_0x8006
 _080687B4: .4byte gEnemyParty
 	thumb_func_end CreateObedientEnemyMon
 
@@ -7345,8 +7345,8 @@ _0806AFBC:
 	b _0806AFF8
 	.align 2, 0
 _0806AFCC: .4byte 0x00004036
-_0806AFD0: .4byte 0x02037296
-_0806AFD4: .4byte 0x02037298
+_0806AFD0: .4byte gSpecialVar_MonBoxId
+_0806AFD4: .4byte gSpecialVar_MonBoxPos
 _0806AFD8: .4byte 0x000008D7
 _0806AFDC:
 	adds r6, #1

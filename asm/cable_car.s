@@ -587,7 +587,7 @@ _08150068: .4byte 0x03002360
 	adds r0, #1
 	b _08150200
 	.align 2, 0
-_0815015C: .4byte 0x02037280
+_0815015C: .4byte gSpecialVar_0x8004
 _08150160: .4byte 0x0203A878
 _08150164: .4byte 0x000040FC
 _08150168: .4byte 0x03002360
@@ -645,7 +645,7 @@ _081501DC: .4byte 0x04000200
 _081501E0: .4byte CableCarVblankCallback
 _081501E4: .4byte CableCarMainCallback_Run
 _081501E8: .4byte Task_CableCar
-_081501EC: .4byte 0x02037280
+_081501EC: .4byte gSpecialVar_0x8004
 _081501F0: .4byte Task_AnimateBgGoingUp
 _081501F4:
 	ldr r0, _08150210
@@ -1490,7 +1490,7 @@ _08150896:
 	b _08150910
 	.align 2, 0
 _081508AC: .4byte 0x0203A878
-_081508B0: .4byte 0x02037280
+_081508B0: .4byte gSpecialVar_0x8004
 _081508B4: .4byte 0x47800000
 _081508B8: .4byte 0x3E0F5C29
 _081508BC: .4byte 0x3D89374C
@@ -1591,7 +1591,7 @@ _08150978:
 	b _081509F4
 	.align 2, 0
 _08150990: .4byte 0x0203A878
-_08150994: .4byte 0x02037280
+_08150994: .4byte gSpecialVar_0x8004
 _08150998: .4byte 0x47800000
 _0815099C: .4byte 0x3E0F5C29
 _081509A0: .4byte 0x3D89374C
@@ -1928,7 +1928,7 @@ _08150BF8:
 	movs r0, #0x50
 	b _08150C68
 	.align 2, 0
-_08150C48: .4byte 0x02037280
+_08150C48: .4byte gSpecialVar_0x8004
 _08150C4C: .4byte 0x0203A878
 _08150C50:
 	ldr r1, _08150D00
@@ -2147,7 +2147,7 @@ _08150E1C: .4byte gCableCarData_085AC9EE
 _08150E20: .4byte gCableCarData_085AC9F2
 _08150E24: .4byte gCableCarData_085AC9FA
 _08150E28: .4byte 0x085ACA00
-_08150E2C: .4byte 0x02037280
+_08150E2C: .4byte gSpecialVar_0x8004
 _08150E30: .4byte 0x03005AF0
 _08150E34: .4byte SpriteCB_Player
 _08150E38: .4byte 0x020205AC
@@ -2367,7 +2367,7 @@ _08150FF8: .4byte gCableCarData_085AC9A4
 _08150FFC: .4byte 0x00000109
 _08151000: .4byte 0xFFF80000
 _08151004: .4byte gCableCarData_085AC9D4
-_08151008: .4byte 0x02037280
+_08151008: .4byte gSpecialVar_0x8004
 _0815100C:
 	adds r0, r4, #0
 	movs r1, #7

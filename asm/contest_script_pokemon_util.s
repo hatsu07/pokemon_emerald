@@ -48,7 +48,7 @@ GetNpcContestantLocalId: @ 0x080F90A4
 	beq _080F90C6
 	b _080F90D2
 	.align 2, 0
-_080F90BC: .4byte 0x02037282
+_080F90BC: .4byte gSpecialVar_0x8005
 _080F90C0:
 	cmp r1, #2
 	beq _080F90CE
@@ -70,7 +70,7 @@ _080F90D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F90DC: .4byte 0x02037280
+_080F90DC: .4byte gSpecialVar_0x8004
 	thumb_func_end GetNpcContestantLocalId
 
 	thumb_func_start BufferContestTrainerAndMonNames
@@ -135,7 +135,7 @@ _080F9136:
 	.align 2, 0
 _080F9150: .4byte 0x03005AEC
 _080F9154: .4byte 0x00002E98
-_080F9158: .4byte 0x02037280
+_080F9158: .4byte gSpecialVar_0x8004
 _080F915C:
 	ldr r1, _080F9168
 	movs r0, #1
@@ -144,7 +144,7 @@ _080F9162:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9168: .4byte 0x02037280
+_080F9168: .4byte gSpecialVar_0x8004
 	thumb_func_end DoesContestCategoryHaveMuseumPainting
 
 	thumb_func_start SaveMuseumContestPainting
@@ -187,7 +187,7 @@ _080F91AC: .4byte 0x02039BC5
 _080F91B0: .4byte 0x02039BCE
 _080F91B4: .4byte 0x02039BA8
 _080F91B8: .4byte 0x0000031F
-_080F91BC: .4byte 0x02037280
+_080F91BC: .4byte gSpecialVar_0x8004
 _080F91C0:
 	ldr r1, _080F91CC
 	movs r0, #0
@@ -196,7 +196,7 @@ _080F91C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F91CC: .4byte 0x02037280
+_080F91CC: .4byte gSpecialVar_0x8004
 	thumb_func_end ShouldReadyContestArtist
 
 	thumb_func_start CountPlayerContestPaintings
@@ -392,7 +392,7 @@ _080F9324:
 	b _080F9346
 	.align 2, 0
 _080F932C: .4byte 0x02039BA0
-_080F9330: .4byte 0x02037284
+_080F9330: .4byte gSpecialVar_0x8006
 _080F9334: .4byte 0x02021C40
 _080F9338: .4byte 0x02039AA2
 _080F933C: .4byte 0x02021C54
@@ -410,7 +410,7 @@ _080F9346:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9358: .4byte 0x02037284
+_080F9358: .4byte gSpecialVar_0x8006
 	thumb_func_end GetContestantNamesAtRank
 
 	thumb_func_start ShowContestWinnerCleanup
@@ -779,7 +779,7 @@ _080F95D4:
 	.align 2, 0
 _080F9638: .4byte Task_ShowContestEntryMonPic
 _080F963C: .4byte 0x02039AA0
-_080F9640: .4byte 0x02037284
+_080F9640: .4byte gSpecialVar_0x8006
 _080F9644: .4byte 0x03005B60
 _080F9648: .4byte 0x02039BC5
 _080F964C: .4byte gMonFrontPicTable
@@ -1040,7 +1040,7 @@ ScriptGetMultiplayerId: @ 0x080F9830
 	.align 2, 0
 _080F985C: .4byte 0x02039BCA
 _080F9860: .4byte 0x02039BD0
-_080F9864: .4byte 0x02037290
+_080F9864: .4byte gSpecialVar_Result
 _080F9868:
 	ldr r1, _080F9874
 	movs r0, #4
@@ -1050,7 +1050,7 @@ _080F986E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9874: .4byte 0x02037290
+_080F9874: .4byte gSpecialVar_Result
 	thumb_func_end ScriptGetMultiplayerId
 
 	thumb_func_start ScriptRandom
@@ -1077,7 +1077,7 @@ _080F989C: .4byte 0x02039BCA
 _080F98A0: .4byte 0x03005E18
 _080F98A4: .4byte 0x41C64E6D
 _080F98A8: .4byte 0x00006073
-_080F98AC: .4byte 0x02037290
+_080F98AC: .4byte gSpecialVar_Result
 _080F98B0:
 	ldr r4, _080F98C8
 	bl Random
@@ -1091,7 +1091,7 @@ _080F98BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F98C8: .4byte 0x02037290
+_080F98C8: .4byte gSpecialVar_Result
 	thumb_func_end ScriptRandom
 
 	thumb_func_start GetContestRand
@@ -1489,7 +1489,7 @@ _080F9BA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9BAC: .4byte 0x02037290
+_080F9BAC: .4byte gSpecialVar_Result
 	thumb_func_end HasEnoughMonsForDoubleBattle
 
 	thumb_func_start CheckPartyMonHasHeldItem
@@ -1672,7 +1672,7 @@ CB2_ReturnFromChooseHalfParty: @ 0x080F9CF0
 	b _080F9D0E
 	.align 2, 0
 _080F9D00: .4byte 0x0203CBC4
-_080F9D04: .4byte 0x02037290
+_080F9D04: .4byte gSpecialVar_Result
 _080F9D08:
 	ldr r1, _080F9D18
 	movs r0, #1
@@ -1683,7 +1683,7 @@ _080F9D0E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9D18: .4byte 0x02037290
+_080F9D18: .4byte gSpecialVar_Result
 _080F9D1C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_ReturnFromChooseHalfParty
 
@@ -1704,7 +1704,7 @@ ChoosePartyForBattleFrontier: @ 0x080F9D20
 	.align 2, 0
 _080F9D3C: .4byte 0x03002360
 _080F9D40: .4byte CB2_ReturnFromChooseBattleFrontierParty
-_080F9D44: .4byte 0x02037280
+_080F9D44: .4byte gSpecialVar_0x8004
 	thumb_func_end ChoosePartyForBattleFrontier
 
 	thumb_func_start CB2_ReturnFromChooseBattleFrontierParty
@@ -1719,7 +1719,7 @@ CB2_ReturnFromChooseBattleFrontierParty: @ 0x080F9D48
 	b _080F9D66
 	.align 2, 0
 _080F9D58: .4byte 0x0203CBC4
-_080F9D5C: .4byte 0x02037290
+_080F9D5C: .4byte gSpecialVar_Result
 _080F9D60:
 	ldr r1, _080F9D70
 	movs r0, #1
@@ -1730,7 +1730,7 @@ _080F9D66:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9D70: .4byte 0x02037290
+_080F9D70: .4byte gSpecialVar_Result
 _080F9D74: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end CB2_ReturnFromChooseBattleFrontierParty
 

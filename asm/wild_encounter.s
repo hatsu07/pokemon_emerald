@@ -1689,7 +1689,7 @@ _080B4CAC:
 	.align 2, 0
 _080B4CB4: .4byte 0x0000FFFF
 _080B4CB8: .4byte gWildMonHeaders
-_080B4CBC: .4byte 0x02037290
+_080B4CBC: .4byte gSpecialVar_Result
 _080B4CC0:
 	ldr r1, _080B4CCC
 	movs r0, #0
@@ -1699,7 +1699,7 @@ _080B4CC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B4CCC: .4byte 0x02037290
+_080B4CCC: .4byte gSpecialVar_Result
 	thumb_func_end RockSmashWildEncounter
 
 	thumb_func_start SweetScentWildEncounter

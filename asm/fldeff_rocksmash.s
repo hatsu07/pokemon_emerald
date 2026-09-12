@@ -37,7 +37,7 @@ CheckObjectGraphicsInFrontOfPlayer: @ 0x08135478
 	.align 2, 0
 _081354B8: .4byte 0x0203A80C
 _081354BC: .4byte gObjectEvents
-_081354C0: .4byte 0x02037292
+_081354C0: .4byte gSpecialVar_LastTalked
 _081354C4:
 	movs r0, #0
 _081354C6:
@@ -296,7 +296,7 @@ SetUpFieldMove_RockSmash: @ 0x081356A8
 	ldr r0, _081356DC
 	b _081356FC
 	.align 2, 0
-_081356CC: .4byte 0x02037290
+_081356CC: .4byte gSpecialVar_Result
 _081356D0: .4byte 0x03005B10
 _081356D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _081356D8: .4byte 0x0203CBB8

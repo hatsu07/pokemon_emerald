@@ -1450,7 +1450,7 @@ CB2_GiveStarter: @ 0x080B0A44
 	bx r0
 	.align 2, 0
 _080B0A88: .4byte 0x00004023
-_080B0A8C: .4byte 0x02037290
+_080B0A8C: .4byte gSpecialVar_Result
 _080B0A90: .4byte CB2_StartFirstBattle
 	thumb_func_end CB2_GiveStarter
 
@@ -1789,7 +1789,7 @@ _080B0D06:
 	bx r0
 	.align 2, 0
 _080B0D0C: .4byte 0x02038870
-_080B0D10: .4byte 0x02037292
+_080B0D10: .4byte gSpecialVar_LastTalked
 _080B0D14: .4byte 0x03005AEC
 _080B0D18: .4byte 0x03005B50
 	thumb_func_end SetMapVarsToTrainer
@@ -1924,7 +1924,7 @@ _080B0E24: .4byte Std_EventScript_StartDoubleTrainerApproachBattle
 	.align 2, 0
 _080B0E48: .4byte 0x0203889C
 _080B0E4C: .4byte gBattleSetupData_0852AB48
-_080B0E50: .4byte 0x02037292
+_080B0E50: .4byte gSpecialVar_LastTalked
 _080B0E54: .4byte 0x0203886A
 _080B0E58:
 	ldr r0, _080B0E70
@@ -1940,7 +1940,7 @@ _080B0E6A:
 	b _080B0F08
 	.align 2, 0
 _080B0E70: .4byte gBattleSetupData_0852ACB0
-_080B0E74: .4byte 0x02037292
+_080B0E74: .4byte gSpecialVar_LastTalked
 _080B0E78: .4byte 0x0203886C
 .LBattleSetup_ConfigureTrainerBattle_Case9:
 	ldr r0, _080B0E80
@@ -1973,7 +1973,7 @@ _080B0E90: .4byte gBattleSetupData_0852ACB0
 	.align 2, 0
 _080B0EB4: .4byte 0x0203889C
 _080B0EB8: .4byte gBattleSetupData_0852AB48
-_080B0EBC: .4byte 0x02037292
+_080B0EBC: .4byte gSpecialVar_LastTalked
 _080B0EC0: .4byte 0x0203886A
 _080B0EC4:
 	ldr r0, _080B0ED8
@@ -1985,7 +1985,7 @@ _080B0EC4:
 	b _080B0E68
 	.align 2, 0
 _080B0ED8: .4byte gBattleSetupData_0852ACB0
-_080B0EDC: .4byte 0x02037292
+_080B0EDC: .4byte gSpecialVar_LastTalked
 _080B0EE0:
 	ldr r0, _080B0EF8
 	ldrb r0, [r0]
@@ -2042,7 +2042,7 @@ ConfigureAndSetUpOneTrainerBattle: @ 0x080B0F18
 	bx r0
 	.align 2, 0
 _080B0F4C: .4byte 0x03005B50
-_080B0F50: .4byte 0x02037292
+_080B0F50: .4byte gSpecialVar_LastTalked
 _080B0F54: .4byte gObjectEvents
 _080B0F58: .4byte Std_EventScript_StartWiredTrainerBattle
 	thumb_func_end ConfigureAndSetUpOneTrainerBattle
@@ -2070,7 +2070,7 @@ ConfigureTwoTrainersBattle: @ 0x080B0F5C
 	bx r0
 	.align 2, 0
 _080B0F84: .4byte 0x03005B50
-_080B0F88: .4byte 0x02037292
+_080B0F88: .4byte gSpecialVar_LastTalked
 _080B0F8C: .4byte gObjectEvents
 	thumb_func_end ConfigureTwoTrainersBattle
 
@@ -2524,7 +2524,7 @@ ShowTrainerIntroSpeech: @ 0x080B1300
 	b _080B13C4
 	.align 2, 0
 _080B1328: .4byte 0x03005E08
-_080B132C: .4byte 0x02037292
+_080B132C: .4byte gSpecialVar_LastTalked
 _080B1330:
 	ldr r3, _080B135C
 	ldr r2, _080B1360
@@ -2569,7 +2569,7 @@ _080B1368:
 	b _080B13C4
 	.align 2, 0
 _080B1390: .4byte 0x03005E08
-_080B1394: .4byte 0x02037292
+_080B1394: .4byte gSpecialVar_LastTalked
 _080B1398:
 	ldr r3, _080B13CC
 	ldr r2, _080B13D0
@@ -3758,7 +3758,7 @@ ShouldTryGetTrainerScript: @ 0x080B1BC4
 	.align 2, 0
 _080B1BE0: .4byte 0x02038899
 _080B1BE4: .4byte 0x02038898
-_080B1BE8: .4byte 0x02037290
+_080B1BE8: .4byte gSpecialVar_Result
 _080B1BEC:
 	ldr r1, _080B1BFC
 	movs r0, #0
@@ -3771,7 +3771,7 @@ _080B1BF6:
 	bx r0
 	.align 2, 0
 _080B1BFC: .4byte 0x02038898
-_080B1C00: .4byte 0x02037290
+_080B1C00: .4byte gSpecialVar_Result
 	thumb_func_end ShouldTryGetTrainerScript
 
 	thumb_func_start CountBattledRematchTeams

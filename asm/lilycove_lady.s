@@ -54,7 +54,7 @@ _0818D738: .4byte 0x03005AEC
 _0818D73C: .4byte 0x00003B58
 _0818D740: .4byte 0x00004011
 _0818D744: .4byte gContestLadyMonGfxIds
-_0818D748: .4byte 0x02037290
+_0818D748: .4byte gSpecialVar_Result
 _0818D74C:
 	ldr r1, _0818D758
 	movs r0, #0
@@ -64,7 +64,7 @@ _0818D750:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818D758: .4byte 0x02037290
+_0818D758: .4byte gSpecialVar_Result
 	thumb_func_end SetLilycoveLadyGfx
 
 	thumb_func_start SetLilycoveLady
@@ -187,7 +187,7 @@ Script_GetLilycoveLadyId: @ 0x0818D818
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818D82C: .4byte 0x02037290
+_0818D82C: .4byte gSpecialVar_Result
 	thumb_func_end Script_GetLilycoveLadyId
 
 	thumb_func_start GetNumAcceptedItems
@@ -1219,7 +1219,7 @@ BufferQuizPrizeItem: @ 0x0818DFB4
 _0818DFC8: .4byte 0x0203CA34
 _0818DFCC: .4byte 0x03005AEC
 _0818DFD0: .4byte 0x00003B58
-_0818DFD4: .4byte 0x02037282
+_0818DFD4: .4byte gSpecialVar_0x8005
 	thumb_func_end BufferQuizPrizeItem
 
 	thumb_func_start SetQuizLadyState_Complete
@@ -1369,7 +1369,7 @@ QuizLadySetCustomQuestion: @ 0x0818E0D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E0E8: .4byte 0x02037280
+_0818E0E8: .4byte gSpecialVar_0x8004
 	thumb_func_end QuizLadySetCustomQuestion
 
 	thumb_func_start QuizLadyTakePrizeForCustomQuiz
@@ -2038,7 +2038,7 @@ LilycoveLadyGetContestLadyMonSpecies: @ 0x0818E5BC
 _0818E5D8: .4byte 0x0203CA38
 _0818E5DC: .4byte 0x03005AEC
 _0818E5E0: .4byte 0x00003B58
-_0818E5E4: .4byte 0x02037282
+_0818E5E4: .4byte gSpecialVar_0x8005
 _0818E5E8: .4byte gContestLadyMonSpecies
 	thumb_func_end LilycoveLadyGetContestLadyMonSpecies
 
@@ -2074,5 +2074,5 @@ CallLilycoveLadyFunction: @ 0x0818E608
 	bx r0
 	.align 2, 0
 _0818E620: .4byte gBattleDomeFunctions
-_0818E624: .4byte 0x02037280
+_0818E624: .4byte gSpecialVar_0x8004
 	thumb_func_end CallLilycoveLadyFunction

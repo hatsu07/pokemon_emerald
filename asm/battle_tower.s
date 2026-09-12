@@ -17,7 +17,7 @@ CallBattleTowerFunc: @ 0x08161E88
 	bx r0
 	.align 2, 0
 _08161EA0: .4byte sBattleTowerFuncs
-_08161EA4: .4byte 0x02037280
+_08161EA4: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattleTowerFunc
 
 	thumb_func_start InitTowerChallenge
@@ -138,7 +138,7 @@ GetTowerData: @ 0x08161F68
 _08161F98: .4byte 0x03005AF0
 _08161F9C: .4byte 0x00000CA9
 _08161FA0: .4byte 0x000040CE
-_08161FA4: .4byte 0x02037282
+_08161FA4: .4byte gSpecialVar_0x8005
 _08161FA8:
 	adds r0, r6, #0
 	lsls r1, r1, #0x18
@@ -148,7 +148,7 @@ _08161FA8:
 	strh r0, [r1]
 	b _08161FFC
 	.align 2, 0
-_08161FB8: .4byte 0x02037290
+_08161FB8: .4byte gSpecialVar_Result
 _08161FBC:
 	ldr r4, _08161FE0
 	ldr r2, [r5]
@@ -168,7 +168,7 @@ _08161FBC:
 	strh r0, [r4]
 	b _08161FFC
 	.align 2, 0
-_08161FE0: .4byte 0x02037290
+_08161FE0: .4byte gSpecialVar_Result
 _08161FE4: .4byte 0x00000CDC
 _08161FE8: .4byte sWinStreakFlags
 _08161FEC:
@@ -217,7 +217,7 @@ SetTowerData: @ 0x08162008
 _08162038: .4byte 0x03005AF0
 _0816203C: .4byte 0x00000CA9
 _08162040: .4byte 0x000040CE
-_08162044: .4byte 0x02037282
+_08162044: .4byte gSpecialVar_0x8005
 _08162048:
 	ldr r2, [r6]
 	lsls r0, r5, #1
@@ -232,7 +232,7 @@ _08162048:
 	strh r0, [r2]
 	b _081620C8
 	.align 2, 0
-_08162060: .4byte 0x02037284
+_08162060: .4byte gSpecialVar_0x8006
 _08162064:
 	ldr r0, _08162088
 	ldrh r0, [r0]
@@ -252,7 +252,7 @@ _08162064:
 	str r0, [r2]
 	b _081620C8
 	.align 2, 0
-_08162088: .4byte 0x02037284
+_08162088: .4byte gSpecialVar_0x8006
 _0816208C: .4byte 0x00000CDC
 _08162090: .4byte sWinStreakFlags
 _08162094:
@@ -337,7 +337,7 @@ _0816212C: .4byte 0x00000BEC
 _08162130: .4byte 0x00000D04
 _08162134: .4byte 0x0000270E
 _08162138: .4byte 0x00000CB2
-_0816213C: .4byte 0x02037290
+_0816213C: .4byte gSpecialVar_Result
 	thumb_func_end SetTowerBattleWon
 
 	thumb_func_start ChooseSpecialBattleTowerTrainer
@@ -3309,7 +3309,7 @@ GetOpponentIntroSpeech: @ 0x0816383C
 	ldr r0, _08163854
 	b _0816385A
 	.align 2, 0
-_08163850: .4byte 0x02037282
+_08163850: .4byte gSpecialVar_0x8005
 _08163854: .4byte 0x0203886C
 _08163858:
 	ldr r0, _0816386C
@@ -3519,7 +3519,7 @@ _08163A02:
 	mov pc, r0
 	.align 2, 0
 _08163A0C: .4byte gBattleScripting
-_08163A10: .4byte 0x02037280
+_08163A10: .4byte gSpecialVar_0x8004
 _08163A14: .4byte .LDoSpecialTrainerBattle_JumpTable
 .LDoSpecialTrainerBattle_JumpTable: @ jump table
 	.4byte .LDoSpecialTrainerBattle_Case0 @ case 0
@@ -4188,7 +4188,7 @@ _08163FB6:
 _08163FE8: .4byte 0x03005AF0
 _08163FEC: .4byte 0x00000CA9
 _08163FF0: .4byte 0x000040CE
-_08163FF4: .4byte 0x02037282
+_08163FF4: .4byte gSpecialVar_0x8005
 _08163FF8: .4byte 0x00000CB2
 _08163FFC: .4byte 0x00000CA8
 	thumb_func_end SaveBattleTowerProgress
@@ -5002,7 +5002,7 @@ _0816461C:
 _08164654: .4byte 0x0000018F
 _08164658: .4byte 0x03005AF0
 _0816465C: .4byte 0x03005FD8
-_08164660: .4byte 0x02037282
+_08164660: .4byte gSpecialVar_0x8005
 _08164664: .4byte 0xFFFFFED4
 _08164668: .4byte 0x0000076C
 _0816466C:
@@ -5077,7 +5077,7 @@ _081646CC:
 	.align 2, 0
 _081646F4: .4byte 0x03005AF0
 _081646F8: .4byte 0x03005FD8
-_081646FC: .4byte 0x02037282
+_081646FC: .4byte gSpecialVar_0x8005
 _08164700: .4byte 0xFFFFFE70
 _08164704: .4byte 0x02021C68
 _08164708: .4byte 0x02021C40
@@ -5119,7 +5119,7 @@ ShowPartnerCandidateMessage: @ 0x08164718
 	lsls r6, r7, #0x10
 	b _08164774
 	.align 2, 0
-_0816475C: .4byte 0x02037292
+_0816475C: .4byte gSpecialVar_LastTalked
 _08164760: .4byte 0x03005AF0
 _08164764: .4byte 0x00000CB4
 _08164768: .4byte sPartnerTrainerTextTables
@@ -5152,7 +5152,7 @@ _08164794:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081647A0: .4byte 0x02037282
+_081647A0: .4byte gSpecialVar_0x8005
 _081647A4: .4byte .LShowPartnerCandidateMessage_JumpTable
 .LShowPartnerCandidateMessage_JumpTable: @ jump table
 	.4byte .LShowPartnerCandidateMessage_Case0 @ case 0
@@ -5439,7 +5439,7 @@ _081649E4:
 	.align 2, 0
 _081649FC: .4byte 0x0000018F
 _08164A00: .4byte sPartnerTrainerTextTables
-_08164A04: .4byte 0x02037282
+_08164A04: .4byte gSpecialVar_0x8005
 _08164A08:
 	ldr r0, _08164A44
 	ldr r1, [r0]
@@ -5475,7 +5475,7 @@ _08164A34:
 _08164A44: .4byte 0x03005AF0
 _08164A48: .4byte 0xFFFFFE70
 _08164A4C: .4byte sPartnerApprenticeTextTables
-_08164A50: .4byte 0x02037282
+_08164A50: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowPartnerCandidateMessage
 
 	thumb_func_start LoadLinkMultiOpponentsData
@@ -5517,7 +5517,7 @@ _08164A98: .4byte 0x03005AF0
 _08164A9C: .4byte 0x00000CA9
 _08164AA0: .4byte 0x000040CE
 _08164AA4: .4byte 0x00000CB2
-_08164AA8: .4byte 0x02037290
+_08164AA8: .4byte gSpecialVar_Result
 _08164AAC: .4byte .LLoadLinkMultiOpponentsData_JumpTable
 .LLoadLinkMultiOpponentsData_JumpTable: @ jump table
 	.4byte .LLoadLinkMultiOpponentsData_Case0 @ case 0
@@ -5562,7 +5562,7 @@ _08164AF8:
 	.align 2, 0
 _08164B10: .4byte 0x03005AF0
 _08164B14: .4byte 0x00000CEC
-_08164B18: .4byte 0x02037290
+_08164B18: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case1:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -5644,7 +5644,7 @@ _08164B90:
 _08164BB0: .4byte 0x0202207C
 _08164BB4: .4byte 0x03005AF0
 _08164BB8: .4byte 0x00000CB4
-_08164BBC: .4byte 0x02037290
+_08164BBC: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case2:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -5665,7 +5665,7 @@ _08164BBC: .4byte 0x02037290
 	.align 2, 0
 _08164BE8: .4byte 0x03005AF0
 _08164BEC: .4byte 0x00000CB4
-_08164BF0: .4byte 0x02037290
+_08164BF0: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case3:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -5719,14 +5719,14 @@ _08164C64: .4byte 0x0203886A
 _08164C68: .4byte 0x0203886C
 _08164C6C: .4byte 0x030031C4
 _08164C70: .4byte 0x0300319C
-_08164C74: .4byte 0x02037290
+_08164C74: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case4:
 	bl SetCloseLinkCallback
 	ldr r1, _08164C84
 	movs r0, #5
 	b _08164C94
 	.align 2, 0
-_08164C84: .4byte 0x02037290
+_08164C84: .4byte gSpecialVar_Result
 .LLoadLinkMultiOpponentsData_Case5:
 	ldr r0, _08164CA4
 	ldrb r0, [r0]
@@ -5747,7 +5747,7 @@ _08164C94:
 	bx r0
 	.align 2, 0
 _08164CA4: .4byte 0x030031C4
-_08164CA8: .4byte 0x02037290
+_08164CA8: .4byte gSpecialVar_Result
 	thumb_func_end LoadLinkMultiOpponentsData
 
 	thumb_func_start TowerTryCloseLink
@@ -6165,7 +6165,7 @@ _08164FB2:
 _08164FC0: .4byte 0x03005AF0
 _08164FC4: .4byte 0x00000CA9
 _08164FC8: .4byte 0x000040CE
-_08164FCC: .4byte 0x02037290
+_08164FCC: .4byte gSpecialVar_Result
 _08164FD0: .4byte 0x03005AEC
 _08164FD4: .4byte 0x00000CAA
 	thumb_func_end AwardBattleTowerRibbons
@@ -6371,7 +6371,7 @@ _08165148:
 	strh r0, [r2]
 	b _08165192
 	.align 2, 0
-_0816515C: .4byte 0x02037290
+_0816515C: .4byte gSpecialVar_Result
 _08165160: .4byte 0x03005AF0
 _08165164: .4byte 0x00000BEC
 _08165168:
@@ -6403,7 +6403,7 @@ _08165192:
 	.align 2, 0
 _08165198: .4byte 0x00000CA4
 _0816519C: .4byte 0x00000BEC
-_081651A0: .4byte 0x02037290
+_081651A0: .4byte gSpecialVar_Result
 	thumb_func_end ValidateEReaderTrainer
 
 	thumb_func_start SetEReaderTrainerChecksum

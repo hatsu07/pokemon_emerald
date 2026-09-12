@@ -329,7 +329,7 @@ _0809BA26:
 	movs r0, #1
 	b _0809BA4A
 	.align 2, 0
-_0809BA2C: .4byte 0x02037292
+_0809BA2C: .4byte gSpecialVar_LastTalked
 _0809BA30: .4byte 0x03005B50
 _0809BA34:
 	movs r0, #8
@@ -612,8 +612,8 @@ _0809BC46:
 	.align 2, 0
 _0809BC4C: .4byte gLinkPlayerObjectEvents
 _0809BC50: .4byte 0x03005B50
-_0809BC54: .4byte 0x02037292
-_0809BC58: .4byte 0x02037294
+_0809BC54: .4byte gSpecialVar_LastTalked
+_0809BC58: .4byte gSpecialVar_Facing
 	thumb_func_end GetInteractedLinkPlayerScript
 
 	thumb_func_start GetInteractedEventObjectScript
@@ -702,8 +702,8 @@ _0809BCE4:
 	b _0809BD1A
 	.align 2, 0
 _0809BD08: .4byte 0x03005B50
-_0809BD0C: .4byte 0x02037292
-_0809BD10: .4byte 0x02037294
+_0809BD0C: .4byte gSpecialVar_LastTalked
+_0809BD10: .4byte gSpecialVar_Facing
 _0809BD14:
 	adds r0, r4, #0
 	bl GetEventObjectScriptPointerByEventObjectId
@@ -718,7 +718,7 @@ _0809BD26:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809BD2C: .4byte 0x02037292
+_0809BD2C: .4byte gSpecialVar_LastTalked
 	thumb_func_end GetInteractedEventObjectScript
 
 	thumb_func_start GetInteractedBackgroundEventScript
@@ -805,8 +805,8 @@ _0809BDA4:
 	ldr r0, _0809BDE4
 	b _0809BE0A
 	.align 2, 0
-_0809BDDC: .4byte 0x02037280
-_0809BDE0: .4byte 0x02037282
+_0809BDDC: .4byte gSpecialVar_0x8004
+_0809BDE0: .4byte gSpecialVar_0x8005
 _0809BDE4: .4byte Common_EventScript_FindItem
 .LGetInteractedBackgroundEventScript_Case8:
 	cmp r5, #2
@@ -820,7 +820,7 @@ _0809BDE4: .4byte Common_EventScript_FindItem
 	ldr r0, _0809BE04
 	b _0809BE0A
 	.align 2, 0
-_0809BE00: .4byte 0x02037280
+_0809BE00: .4byte gSpecialVar_0x8004
 _0809BE04: .4byte SecretBase_EventScript_TryUseSecretPower
 .LGetInteractedBackgroundEventScript_Case0:
 	adds r0, r2, #0

@@ -104,7 +104,7 @@ _081D9882:
 	b _081D98A6
 	.align 2, 0
 _081D9894: .4byte 0x02039BD0
-_081D9898: .4byte 0x02037280
+_081D9898: .4byte gSpecialVar_0x8004
 _081D989C: .4byte 0x03005B68
 _081D98A0:
 	movs r0, #1

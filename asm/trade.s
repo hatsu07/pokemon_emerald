@@ -8280,7 +8280,7 @@ _0807ACEC: .4byte .LCB2_InitInGameTrade_JumpTable
 	b .LCB2_InitInGameTrade_Case1_2_3_4
 	.align 2, 0
 _0807ADC8: .4byte gSelectedTradeMonPositions
-_0807ADCC: .4byte 0x02037282
+_0807ADCC: .4byte gSpecialVar_0x8005
 _0807ADD0: .4byte 0x020226A8
 _0807ADD4: .4byte 0x03005AF0
 _0807ADD8: .4byte gEnemyParty
@@ -9204,11 +9204,11 @@ _0807B5DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807B5E4: .4byte 0x02037280
+_0807B5E4: .4byte gSpecialVar_0x8004
 _0807B5E8: .4byte sIngameTrades
 _0807B5EC: .4byte 0x02021C40
 _0807B5F0: .4byte 0x02021C68
-_0807B5F4: .4byte 0x02037282
+_0807B5F4: .4byte gSpecialVar_0x8005
 _0807B5F8: .4byte gPlayerParty
 _0807B5FC: .4byte 0x02021C54
 	thumb_func_end SetTradeSceneStrings
@@ -11330,7 +11330,7 @@ _0807C910: .4byte 0x03002360
 	bl TradeEvolutionScene
 	b _0807C980
 	.align 2, 0
-_0807C958: .4byte 0x02037282
+_0807C958: .4byte gSpecialVar_0x8005
 _0807C95C: .4byte 0x03005F28
 _0807C960: .4byte CB2_InGameTrade
 _0807C964: .4byte gSelectedTradeMonPositions
@@ -13547,7 +13547,7 @@ _0807DD5C: .4byte 0x03002360
 	bl TradeEvolutionScene
 	b _0807DDCC
 	.align 2, 0
-_0807DDA4: .4byte 0x02037282
+_0807DDA4: .4byte gSpecialVar_0x8005
 _0807DDA8: .4byte 0x03005F28
 _0807DDAC: .4byte CB2_InGameTrade
 _0807DDB0: .4byte gSelectedTradeMonPositions
@@ -14059,7 +14059,7 @@ GetInGameTradeSpeciesInfo: @ 0x0807E174
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0807E1B0: .4byte 0x02037280
+_0807E1B0: .4byte gSpecialVar_0x8004
 _0807E1B4: .4byte sIngameTrades
 _0807E1B8: .4byte 0x02021C40
 _0807E1BC: .4byte gSpeciesNames
@@ -14102,9 +14102,9 @@ BufferInGameTradeMonName: @ 0x0807E1C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807E20C: .4byte 0x02037280
+_0807E20C: .4byte gSpecialVar_0x8004
 _0807E210: .4byte sIngameTrades
-_0807E214: .4byte 0x02037282
+_0807E214: .4byte gSpecialVar_0x8005
 _0807E218: .4byte gPlayerParty
 _0807E21C: .4byte 0x02021C40
 _0807E220: .4byte 0x02021C54
@@ -14354,7 +14354,7 @@ GetTradeSpecies: @ 0x0807E40C
 	lsrs r0, r0, #0x10
 	b _0807E442
 	.align 2, 0
-_0807E438: .4byte 0x02037282
+_0807E438: .4byte gSpecialVar_0x8005
 _0807E43C: .4byte gPlayerParty
 _0807E440:
 	movs r0, #0
@@ -14375,8 +14375,8 @@ CreateInGameTradePokemon: @ 0x0807E448
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807E45C: .4byte 0x02037282
-_0807E460: .4byte 0x02037280
+_0807E45C: .4byte gSpecialVar_0x8005
+_0807E460: .4byte gSpecialVar_0x8004
 	thumb_func_end CreateInGameTradePokemon
 
 	thumb_func_start CB2_UpdateLinkTrade

@@ -19,7 +19,7 @@ CallFrontierUtilFunc: @ 0x081A1628
 	bx r0
 	.align 2, 0
 _081A1640: .4byte sFrontierUtilFuncs
-_081A1644: .4byte 0x02037280
+_081A1644: .4byte gSpecialVar_0x8004
 	thumb_func_end CallFrontierUtilFunc
 
 	thumb_func_start GetChallengeStatus
@@ -118,7 +118,7 @@ _081A16FE:
 	mov pc, r0
 	.align 2, 0
 _081A1708: .4byte 0x000040CF
-_081A170C: .4byte 0x02037282
+_081A170C: .4byte gSpecialVar_0x8005
 _081A1710: .4byte .LGetFrontierData_JumpTable
 .LGetFrontierData_JumpTable: @ jump table
 	.4byte .LGetFrontierData_Case0 @ case 0
@@ -139,7 +139,7 @@ _081A1710: .4byte .LGetFrontierData_JumpTable
 	strh r0, [r1]
 	b .LGetFrontierData_Case4
 	.align 2, 0
-_081A1744: .4byte 0x02037290
+_081A1744: .4byte gSpecialVar_Result
 _081A1748: .4byte 0x03005AF0
 _081A174C: .4byte 0x00000CA8
 .LGetFrontierData_Case1:
@@ -154,7 +154,7 @@ _081A174C: .4byte 0x00000CA8
 	strh r0, [r1]
 	b .LGetFrontierData_Case4
 	.align 2, 0
-_081A1764: .4byte 0x02037290
+_081A1764: .4byte gSpecialVar_Result
 _081A1768: .4byte 0x03005AF0
 _081A176C: .4byte 0x00000CA9
 .LGetFrontierData_Case2:
@@ -167,7 +167,7 @@ _081A176C: .4byte 0x00000CA9
 	strh r0, [r1]
 	b .LGetFrontierData_Case4
 	.align 2, 0
-_081A1780: .4byte 0x02037290
+_081A1780: .4byte gSpecialVar_Result
 _081A1784: .4byte 0x03005AF0
 _081A1788: .4byte 0x00000CB2
 .LGetFrontierData_Case3:
@@ -180,7 +180,7 @@ _081A1788: .4byte 0x00000CB2
 	lsls r0, r0, #0x1d
 	b _081A17CE
 	.align 2, 0
-_081A179C: .4byte 0x02037290
+_081A179C: .4byte gSpecialVar_Result
 _081A17A0: .4byte 0x03005AF0
 _081A17A4: .4byte 0x00000CA9
 .LGetFrontierData_Case5:
@@ -192,7 +192,7 @@ _081A17A4: .4byte 0x00000CA9
 	strb r0, [r1]
 	b .LGetFrontierData_Case4
 	.align 2, 0
-_081A17B8: .4byte 0x02037290
+_081A17B8: .4byte gSpecialVar_Result
 _081A17BC: .4byte gBattleOutcome
 .LGetFrontierData_Case6:
 	ldr r1, _081A17D4
@@ -207,7 +207,7 @@ _081A17CE:
 	strh r0, [r1]
 	b .LGetFrontierData_Case4
 	.align 2, 0
-_081A17D4: .4byte 0x02037290
+_081A17D4: .4byte gSpecialVar_Result
 _081A17D8: .4byte 0x03005AF0
 _081A17DC: .4byte 0x00000CA9
 .LGetFrontierData_Case7:
@@ -231,7 +231,7 @@ _081A17DC: .4byte 0x00000CA9
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1804: .4byte 0x02037290
+_081A1804: .4byte gSpecialVar_Result
 _081A1808: .4byte 0x03005AF0
 _081A180C: .4byte gFrontierUtilData_085DD228
 	thumb_func_end GetFrontierData
@@ -264,7 +264,7 @@ _081A1836:
 	mov pc, r0
 	.align 2, 0
 _081A1840: .4byte 0x000040CF
-_081A1844: .4byte 0x02037282
+_081A1844: .4byte gSpecialVar_0x8005
 _081A1848: .4byte .LSetFrontierData_JumpTable
 .LSetFrontierData_JumpTable: @ jump table
 	.4byte .LSetFrontierData_Case0 @ case 0
@@ -286,7 +286,7 @@ _081A1848: .4byte .LSetFrontierData_JumpTable
 	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A187C: .4byte 0x03005AF0
-_081A1880: .4byte 0x02037284
+_081A1880: .4byte gSpecialVar_0x8006
 _081A1884: .4byte 0x00000CA8
 .LSetFrontierData_Case1:
 	ldr r0, _081A18A8
@@ -306,7 +306,7 @@ _081A1884: .4byte 0x00000CA8
 	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A18A8: .4byte 0x03005AF0
-_081A18AC: .4byte 0x02037284
+_081A18AC: .4byte gSpecialVar_0x8006
 _081A18B0: .4byte 0x00000CA9
 .LSetFrontierData_Case2:
 	ldr r0, _081A18C4
@@ -319,7 +319,7 @@ _081A18B0: .4byte 0x00000CA9
 	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A18C4: .4byte 0x03005AF0
-_081A18C8: .4byte 0x02037284
+_081A18C8: .4byte gSpecialVar_0x8006
 _081A18CC: .4byte 0x00000CB2
 .LSetFrontierData_Case3:
 	ldr r0, _081A18EC
@@ -337,7 +337,7 @@ _081A18CC: .4byte 0x00000CB2
 	b _081A193C
 	.align 2, 0
 _081A18EC: .4byte 0x03005AF0
-_081A18F0: .4byte 0x02037284
+_081A18F0: .4byte gSpecialVar_0x8006
 _081A18F4: .4byte 0x00000CA9
 .LSetFrontierData_Case4:
 	movs r2, #0
@@ -380,7 +380,7 @@ _081A193C:
 	b .LSetFrontierData_Case5
 	.align 2, 0
 _081A1944: .4byte 0x03005AF0
-_081A1948: .4byte 0x02037284
+_081A1948: .4byte gSpecialVar_0x8006
 _081A194C: .4byte 0x00000CA9
 .LSetFrontierData_Case7:
 	ldr r0, _081A1974
@@ -436,7 +436,7 @@ _081A19A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A19B4: .4byte 0x02037282
+_081A19B4: .4byte gSpecialVar_0x8005
 _081A19B8: .4byte 0x0203CBC4
 _081A19BC: .4byte 0x03005AF0
 _081A19C0: .4byte 0x00000CAA
@@ -532,8 +532,8 @@ _081A1A50:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A1A64: .4byte 0x02037284
-_081A1A68: .4byte 0x02037282
+_081A1A64: .4byte gSpecialVar_0x8006
+_081A1A68: .4byte gSpecialVar_0x8005
 _081A1A6C: .4byte .LShowFacilityResultsWindow_JumpTable
 .LShowFacilityResultsWindow_JumpTable: @ jump table
 	.4byte .LShowFacilityResultsWindow_Case0 @ case 0
@@ -3590,7 +3590,7 @@ Script_GetFrontierBrainStatus: @ 0x081A337C
 	bx r0
 	.align 2, 0
 _081A3398: .4byte 0x000040CF
-_081A339C: .4byte 0x02037290
+_081A339C: .4byte gSpecialVar_Result
 	thumb_func_end Script_GetFrontierBrainStatus
 
 	thumb_func_start GetFrontierBrainStatus
@@ -4227,7 +4227,7 @@ IsTrainerFrontierBrain: @ 0x081A3898
 	.align 2, 0
 _081A38AC: .4byte 0x0203886A
 _081A38B0: .4byte 0x000003FE
-_081A38B4: .4byte 0x02037290
+_081A38B4: .4byte gSpecialVar_Result
 _081A38B8:
 	ldr r1, _081A38C4
 	movs r0, #0
@@ -4236,7 +4236,7 @@ _081A38BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A38C4: .4byte 0x02037290
+_081A38C4: .4byte gSpecialVar_Result
 	thumb_func_end IsTrainerFrontierBrain
 
 	thumb_func_start GetPlayerSymbolCountForFacility
@@ -4497,7 +4497,7 @@ GetFacilitySymbolCount: @ 0x081A3AC8
 	bx r0
 	.align 2, 0
 _081A3AE8: .4byte 0x000040CF
-_081A3AEC: .4byte 0x02037290
+_081A3AEC: .4byte gSpecialVar_Result
 	thumb_func_end GetFacilitySymbolCount
 
 	thumb_func_start GiveFacilitySymbol
@@ -4552,8 +4552,8 @@ CheckBattleTypeFlag: @ 0x081A3B38
 	b _081A3B60
 	.align 2, 0
 _081A3B50: .4byte 0x02022C90
-_081A3B54: .4byte 0x02037282
-_081A3B58: .4byte 0x02037290
+_081A3B54: .4byte gSpecialVar_0x8005
+_081A3B58: .4byte gSpecialVar_Result
 _081A3B5C:
 	ldr r0, _081A3B64
 	strh r2, [r0]
@@ -4561,7 +4561,7 @@ _081A3B60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A3B64: .4byte 0x02037290
+_081A3B64: .4byte gSpecialVar_Result
 	thumb_func_end CheckBattleTypeFlag
 
 	thumb_func_start AppendCaughtBannedMonSpeciesName
@@ -4871,7 +4871,7 @@ _081A3D4A:
 	.align 2, 0
 _081A3DB4: .4byte 0x000040CF
 _081A3DB8: .4byte gPlayerParty
-_081A3DBC: .4byte 0x02037290
+_081A3DBC: .4byte gSpecialVar_Result
 _081A3DC0:
 	ldr r0, _081A3E44
 	ldrb r3, [r0]
@@ -4940,9 +4940,9 @@ _081A3E22:
 	ldr r1, _081A3E58
 	b _081A3E5E
 	.align 2, 0
-_081A3E44: .4byte 0x02037290
+_081A3E44: .4byte gSpecialVar_Result
 _081A3E48: .4byte 0x02021C40
-_081A3E4C: .4byte 0x02037280
+_081A3E4C: .4byte gSpecialVar_0x8004
 _081A3E50: .4byte gFrontierBannedSpecies
 _081A3E54: .4byte 0x0000FFFF
 _081A3E58: .4byte gFrontierUtilData_085ABC72
@@ -4982,9 +4982,9 @@ _081A3E8E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A3EA0: .4byte 0x02037280
+_081A3EA0: .4byte gSpecialVar_0x8004
 _081A3EA4: .4byte 0x03005AF0
-_081A3EA8: .4byte 0x02037290
+_081A3EA8: .4byte gSpecialVar_Result
 _081A3EAC: .4byte 0x00000CA9
 	thumb_func_end CheckPartyIneligibility
 
@@ -5244,7 +5244,7 @@ PrintAligned: @ 0x081A409C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A40BC: .4byte 0x02037290
+_081A40BC: .4byte gSpecialVar_Result
 _081A40C0: .4byte 0x03005AF0
 _081A40C4: .4byte 0x00000CA9
 	thumb_func_end PrintAligned
@@ -5260,7 +5260,7 @@ GetFrontierBrainTrainerClass: @ 0x081A40C8
 	beq _081A40F0
 	b _081A40FA
 	.align 2, 0
-_081A40D8: .4byte 0x02037282
+_081A40D8: .4byte gSpecialVar_0x8005
 _081A40DC:
 	ldr r0, _081A40E8
 	ldr r1, _081A40EC
@@ -6024,7 +6024,7 @@ ShowRankingHallRecordsWindow: @ 0x081A469C
 	.align 2, 0
 _081A46D8: .4byte 0x0203A840
 _081A46DC: .4byte gFrontierUtilData_085DD2E0
-_081A46E0: .4byte 0x02037282
+_081A46E0: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowRankingHallRecordsWindow
 
 	thumb_func_start ScrollRankingHallRecordsWindow
@@ -6046,7 +6046,7 @@ ScrollRankingHallRecordsWindow: @ 0x081A46E4
 	bx r0
 	.align 2, 0
 _081A4708: .4byte 0x0203A840
-_081A470C: .4byte 0x02037282
+_081A470C: .4byte gSpecialVar_0x8005
 	thumb_func_end ScrollRankingHallRecordsWindow
 
 	thumb_func_start ClearRankingHallRecords

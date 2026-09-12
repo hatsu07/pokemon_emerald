@@ -226,7 +226,7 @@ _08137ECC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137ED8: .4byte 0x02037290
+_08137ED8: .4byte gSpecialVar_Result
 	thumb_func_end DetermineCyclingRoadResults
 
 	thumb_func_start FinishCyclingRoadChallenge
@@ -1003,7 +1003,7 @@ _08138480:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138498: .4byte 0x02037280
+_08138498: .4byte gSpecialVar_0x8004
 	thumb_func_end SpawnLinkPartnerEventObject
 
 	thumb_func_start LoadLinkPartnerEventObjectSpritePalette
@@ -1128,7 +1128,7 @@ _08138566:
 	b _0813859A
 	.align 2, 0
 _08138580: .4byte gFieldSpecialsData_085925B4
-_08138584: .4byte 0x02037280
+_08138584: .4byte gSpecialVar_0x8004
 _08138588: .4byte 0x00000206
 _0813858C:
 	lsls r1, r4, #2
@@ -1613,7 +1613,7 @@ Task_PetalburgGym: @ 0x08138980
 _081389C8: .4byte gFieldSpecialsData_085925C4
 _081389CC: .4byte 0x0203A829
 _081389D0: .4byte 0x0203A828
-_081389D4: .4byte 0x02037280
+_081389D4: .4byte gSpecialVar_0x8004
 _081389D8: .4byte gFieldSpecialsData_085925CA
 _081389DC:
 	adds r0, r2, #1
@@ -1793,7 +1793,7 @@ PetalburgGymSpecial2: @ 0x08138B14
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138B28: .4byte 0x02037280
+_08138B28: .4byte gSpecialVar_0x8004
 _08138B2C: .4byte gFieldSpecialsData_085925CA
 	thumb_func_end PetalburgGymSpecial2
 
@@ -1820,9 +1820,9 @@ StorePlayerCoordsInVars: @ 0x08138B40
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_08138B54: .4byte 0x02037280
+_08138B54: .4byte gSpecialVar_0x8004
 _08138B58: .4byte 0x03005AEC
-_08138B5C: .4byte 0x02037282
+_08138B5C: .4byte gSpecialVar_0x8005
 	thumb_func_end StorePlayerCoordsInVars
 
 	thumb_func_start GetPlayerTrainerIdOnesDigit
@@ -1927,7 +1927,7 @@ CableCarWarp: @ 0x08138BFC
 	bl SetWarpDestination
 	b _08138C32
 	.align 2, 0
-_08138C1C: .4byte 0x02037280
+_08138C1C: .4byte gSpecialVar_0x8004
 _08138C20:
 	movs r2, #1
 	rsbs r2, r2, #0
@@ -1952,7 +1952,7 @@ SetFlagInVar: @ 0x08138C38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138C48: .4byte 0x02037280
+_08138C48: .4byte gSpecialVar_0x8004
 	thumb_func_end SetFlagInVar
 
 	thumb_func_start GetWeekCount
@@ -2209,7 +2209,7 @@ PCTurnOnEffect_1: @ 0x08138DF8
 	movs r3, #4
 	b _08138E56
 	.align 2, 0
-_08138E18: .4byte 0x02037280
+_08138E18: .4byte gSpecialVar_0x8004
 _08138E1C:
 	cmp r0, #1
 	bne _08138E28
@@ -2232,7 +2232,7 @@ _08138E34:
 	movs r3, #5
 	b _08138E56
 	.align 2, 0
-_08138E40: .4byte 0x02037280
+_08138E40: .4byte gSpecialVar_0x8004
 _08138E44:
 	cmp r0, #1
 	bne _08138E50
@@ -2321,7 +2321,7 @@ _08138ECE:
 	movs r4, #4
 	b _08138EF2
 	.align 2, 0
-_08138EDC: .4byte 0x02037280
+_08138EDC: .4byte gSpecialVar_0x8004
 _08138EE0:
 	cmp r0, #1
 	bne _08138EEC
@@ -2512,7 +2512,7 @@ ResetTrickHouseEndRoomFlag: @ 0x08139044
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139054: .4byte 0x02037280
+_08139054: .4byte gSpecialVar_0x8004
 _08139058: .4byte 0x000001F5
 	thumb_func_end ResetTrickHouseEndRoomFlag
 
@@ -2526,7 +2526,7 @@ SetTrickHouseEndRoomFlag: @ 0x0813905C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813906C: .4byte 0x02037280
+_0813906C: .4byte gSpecialVar_0x8004
 _08139070: .4byte 0x000001F5
 	thumb_func_end SetTrickHouseEndRoomFlag
 
@@ -2703,7 +2703,7 @@ _08139198:
 	.align 2, 0
 _081391A0: .4byte gSpeciesInfo
 _081391A4: .4byte gPlayerParty
-_081391A8: .4byte 0x02037290
+_081391A8: .4byte gSpecialVar_Result
 _081391AC:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -2718,7 +2718,7 @@ _081391BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081391C4: .4byte 0x02037290
+_081391C4: .4byte gSpecialVar_Result
 	thumb_func_end IsGrassTypeInParty
 
 	thumb_func_start SpawnCameraObject
@@ -2880,7 +2880,7 @@ _081392EC: .4byte 0x03005AEC
 _081392F0: .4byte 0x00002E68
 _081392F4: .4byte 0x00002E6A
 _081392F8: .4byte gFieldSpecialsData_085925D4
-_081392FC: .4byte 0x02037280
+_081392FC: .4byte gSpecialVar_0x8004
 _08139300: .4byte gFieldSpecialsData_085925E0
 _08139304:
 	ldr r4, _08139318
@@ -2910,7 +2910,7 @@ FoundAbandonedShipRoom1Key: @ 0x0813931C
 	movs r0, #1
 	b _0813933E
 	.align 2, 0
-_08139334: .4byte 0x02037280
+_08139334: .4byte gSpecialVar_0x8004
 _08139338: .4byte 0x00000213
 _0813933C:
 	movs r0, #0
@@ -2934,7 +2934,7 @@ FoundAbandonedShipRoom2Key: @ 0x08139344
 	movs r0, #1
 	b _08139362
 	.align 2, 0
-_0813935C: .4byte 0x02037280
+_0813935C: .4byte gSpecialVar_0x8004
 _08139360:
 	movs r0, #0
 _08139362:
@@ -2956,7 +2956,7 @@ FoundAbandonedShipRoom4Key: @ 0x08139368
 	movs r0, #1
 	b _0813938A
 	.align 2, 0
-_08139380: .4byte 0x02037280
+_08139380: .4byte gSpecialVar_0x8004
 _08139384: .4byte 0x00000215
 _08139388:
 	movs r0, #0
@@ -2979,7 +2979,7 @@ FoundAbandonedShipRoom6Key: @ 0x08139390
 	movs r0, #1
 	b _081393B2
 	.align 2, 0
-_081393A8: .4byte 0x02037280
+_081393A8: .4byte gSpecialVar_0x8004
 _081393AC: .4byte 0x00000216
 _081393B0:
 	movs r0, #0
@@ -3305,10 +3305,10 @@ ShakeCamera: @ 0x081395D0
 	.align 2, 0
 _08139614: .4byte Task_ShakeCamera
 _08139618: .4byte 0x03005B60
-_0813961C: .4byte 0x02037282
-_08139620: .4byte 0x02037284
-_08139624: .4byte 0x02037286
-_08139628: .4byte 0x02037280
+_0813961C: .4byte gSpecialVar_0x8005
+_08139620: .4byte gSpecialVar_0x8006
+_08139624: .4byte gSpecialVar_0x8007
+_08139628: .4byte gSpecialVar_0x8004
 	thumb_func_end ShakeCamera
 
 	thumb_func_start Task_ShakeCamera
@@ -3487,7 +3487,7 @@ ScriptGetPartyMonSpecies: @ 0x08139750
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08139770: .4byte 0x02037280
+_08139770: .4byte gSpecialVar_0x8004
 _08139774: .4byte gPlayerParty
 	thumb_func_end ScriptGetPartyMonSpecies
 
@@ -3575,7 +3575,7 @@ MonOTNameMatchesPlayer: @ 0x081397E0
 	movs r0, #1
 	b _0813981E
 	.align 2, 0
-_0813980C: .4byte 0x02037280
+_0813980C: .4byte gSpecialVar_0x8004
 _08139810: .4byte gPlayerParty
 _08139814: .4byte 0x02021C40
 _08139818: .4byte 0x03005AF0
@@ -3599,7 +3599,7 @@ BufferLottoTicketNumber: @ 0x08139824
 	bl TV_PrintIntToStringVar
 	b _081398C2
 	.align 2, 0
-_08139838: .4byte 0x02037290
+_08139838: .4byte gSpecialVar_Result
 _0813983C: .4byte 0x0000270F
 _08139840:
 	ldr r0, _08139850
@@ -3686,7 +3686,7 @@ GetMysteryGiftCardStat: @ 0x081398CC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081398E0: .4byte 0x02037290
+_081398E0: .4byte gSpecialVar_Result
 _081398E4: .4byte .LGetMysteryGiftCardStat_JumpTable
 .LGetMysteryGiftCardStat_JumpTable: @ jump table
 	.4byte _081398FC @ case 0
@@ -3744,7 +3744,7 @@ BufferTMHMMoveName: @ 0x08139938
 	movs r0, #0
 	b _08139972
 	.align 2, 0
-_08139950: .4byte 0x02037280
+_08139950: .4byte gSpecialVar_0x8004
 _08139954: .4byte 0xFFFFFEDF
 _08139958:
 	ldr r4, _08139978
@@ -3999,8 +3999,8 @@ ShakeScreenInElevator: @ 0x08139AEC
 	.align 2, 0
 _08139B24: .4byte Task_MoveElevator
 _08139B28: .4byte 0x03005B68
-_08139B2C: .4byte 0x02037282
-_08139B30: .4byte 0x02037284
+_08139B2C: .4byte gSpecialVar_0x8005
+_08139B30: .4byte gSpecialVar_0x8006
 _08139B34:
 	subs r0, r0, r2
 	lsls r0, r0, #0x10
@@ -4131,7 +4131,7 @@ _08139C38: .4byte 0x0203A82A
 _08139C3C: .4byte gFieldSpecialsData_08592608
 _08139C40: .4byte gText_ElevatorNowOn
 _08139C44: .4byte sDeptStoreFloorNames
-_08139C48: .4byte 0x02037282
+_08139C48: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowDeptStoreElevatorFloorSelect
 
 	thumb_func_start CloseDeptStoreElevatorWindow
@@ -4418,11 +4418,11 @@ _08139E64:
 	strh r4, [r6]
 	b _08139EA8
 	.align 2, 0
-_08139E7C: .4byte 0x02037280
+_08139E7C: .4byte gSpecialVar_0x8004
 _08139E80: .4byte gPlayerParty
-_08139E84: .4byte 0x02037282
-_08139E88: .4byte 0x02037284
-_08139E8C: .4byte 0x02037286
+_08139E84: .4byte gSpecialVar_0x8005
+_08139E88: .4byte gSpecialVar_0x8006
+_08139E8C: .4byte gSpecialVar_0x8007
 _08139E90:
 	cmp r1, r0
 	bne _08139EAA
@@ -4739,8 +4739,8 @@ BufferBattleTowerElevatorFloors: @ 0x0813A0BC
 _0813A0F8: .4byte 0x000040CE
 _0813A0FC: .4byte 0x03005AF0
 _0813A100: .4byte 0x00000CA9
-_0813A104: .4byte 0x02037282
-_0813A108: .4byte 0x02037284
+_0813A104: .4byte gSpecialVar_0x8005
+_0813A108: .4byte gSpecialVar_0x8006
 _0813A10C:
 	movs r0, #4
 	strh r0, [r6]
@@ -4782,8 +4782,8 @@ _0813A14C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A154: .4byte 0x02037282
-_0813A158: .4byte 0x02037284
+_0813A154: .4byte gSpecialVar_0x8005
+_0813A158: .4byte gSpecialVar_0x8006
 _0813A15C: .4byte gFieldSpecialsData_08592738
 _0813A160: .4byte 0x03005AF0
 	thumb_func_end BufferBattleTowerElevatorFloors
@@ -4817,7 +4817,7 @@ _0813A18A:
 	.align 2, 0
 _0813A194: .4byte Task_ShowScrollableMultichoice
 _0813A198: .4byte 0x03005B60
-_0813A19C: .4byte 0x02037280
+_0813A19C: .4byte gSpecialVar_0x8004
 _0813A1A0: .4byte .LShowScrollableMultichoice_JumpTable
 .LShowScrollableMultichoice_JumpTable: @ jump table
 	.4byte .LShowScrollableMultichoice_Case0 @ case 0
@@ -5008,7 +5008,7 @@ _0813A30E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A314: .4byte 0x02037290
+_0813A314: .4byte gSpecialVar_Result
 	thumb_func_end ShowScrollableMultichoice
 
 	thumb_func_start Task_ShowScrollableMultichoice
@@ -5134,7 +5134,7 @@ _0813A418: .4byte 0x0203A838
 _0813A41C: .4byte 0x0203A830
 _0813A420: .4byte 0x0203A836
 _0813A424: .4byte gFieldSpecialsData_0859274C
-_0813A428: .4byte 0x02037280
+_0813A428: .4byte gSpecialVar_0x8004
 _0813A42C: .4byte 0x03005F10
 _0813A430: .4byte ScrollableMultichoice_ProcessInput
 	thumb_func_end Task_ShowScrollableMultichoice
@@ -5265,7 +5265,7 @@ _0813A524:
 	bl PlaySE
 	b _0813A554
 	.align 2, 0
-_0813A534: .4byte 0x02037290
+_0813A534: .4byte gSpecialVar_Result
 _0813A538:
 	ldr r0, _0813A55C
 	strh r4, [r0]
@@ -5285,7 +5285,7 @@ _0813A554:
 	bl CloseScrollableMultichoice
 	b _0813A56E
 	.align 2, 0
-_0813A55C: .4byte 0x02037290
+_0813A55C: .4byte gSpecialVar_Result
 _0813A560:
 	adds r0, r5, #0
 	bl ScrollableMultichoice_RemoveScrollArrows
@@ -5627,7 +5627,7 @@ _0813A7CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A7F0: .4byte 0x02037280
+_0813A7F0: .4byte gSpecialVar_0x8004
 _0813A7F4: .4byte gPlayerParty
 _0813A7F8: .4byte gFieldSpecialsData_08592A9C
 	thumb_func_end ShowNatureGirlMessage
@@ -5889,7 +5889,7 @@ TakeFrontierBattlePoints: @ 0x0813A9F0
 	.align 2, 0
 _0813AA08: .4byte 0x03005AF0
 _0813AA0C: .4byte 0x00000EB8
-_0813AA10: .4byte 0x02037280
+_0813AA10: .4byte gSpecialVar_0x8004
 _0813AA14:
 	subs r0, r2, r0
 _0813AA16:
@@ -5917,7 +5917,7 @@ GiveFrontierBattlePoints: @ 0x0813AA1C
 	.align 2, 0
 _0813AA38: .4byte 0x03005AF0
 _0813AA3C: .4byte 0x00000EB8
-_0813AA40: .4byte 0x02037280
+_0813AA40: .4byte gSpecialVar_0x8004
 _0813AA44: .4byte 0x0000270F
 _0813AA48:
 	strh r1, [r2]
@@ -6262,10 +6262,10 @@ BufferBattleFrontierTutorMoveName: @ 0x0813ACC8
 	bl StringCopy
 	b _0813AD18
 	.align 2, 0
-_0813ACEC: .4byte 0x02037282
+_0813ACEC: .4byte gSpecialVar_0x8005
 _0813ACF0: .4byte 0x02021C40
 _0813ACF4: .4byte gFieldSpecialsData_08592C68
-_0813ACF8: .4byte 0x02037280
+_0813ACF8: .4byte gSpecialVar_0x8004
 _0813ACFC: .4byte gMoveNames
 _0813AD00:
 	ldr r0, _0813AD1C
@@ -6285,7 +6285,7 @@ _0813AD18:
 	.align 2, 0
 _0813AD1C: .4byte 0x02021C40
 _0813AD20: .4byte gFieldSpecialsData_08592C54
-_0813AD24: .4byte 0x02037280
+_0813AD24: .4byte gSpecialVar_0x8004
 _0813AD28: .4byte gMoveNames
 	thumb_func_end BufferBattleFrontierTutorMoveName
 
@@ -6506,7 +6506,7 @@ _0813AEC8:
 _0813AED8: .4byte Task_ScrollableMultichoice_WaitReturnToList
 _0813AEDC: .4byte 0x03005B60
 _0813AEE0: .4byte gFieldSpecialsData_0859274C
-_0813AEE4: .4byte 0x02037280
+_0813AEE4: .4byte gSpecialVar_0x8004
 _0813AEE8: .4byte gText_SelectorArrow
 	thumb_func_end ScrollableMultichoice_RedrawPersistentMenu
 
@@ -6546,7 +6546,7 @@ _0813AF1A:
 	bls _0813AF1A
 	b _0813AF70
 	.align 2, 0
-_0813AF30: .4byte 0x02037282
+_0813AF30: .4byte gSpecialVar_0x8005
 _0813AF34: .4byte 0x0000400E
 _0813AF38: .4byte 0x0000400D
 _0813AF3C: .4byte gTutorMoves
@@ -6556,7 +6556,7 @@ _0813AF44:
 	strh r2, [r0]
 	b _0813AF70
 	.align 2, 0
-_0813AF4C: .4byte 0x02037282
+_0813AF4C: .4byte gSpecialVar_0x8005
 _0813AF50:
 	movs r2, #0
 	lsls r1, r1, #1
@@ -6672,7 +6672,7 @@ Task_DeoxysRockInteraction: @ 0x0813B014
 	b _0813B0A2
 	.align 2, 0
 _0813B034: .4byte 0x000008D4
-_0813B038: .4byte 0x02037290
+_0813B038: .4byte gSpecialVar_Result
 _0813B03C:
 	ldr r0, _0813B084
 	mov r8, r0
@@ -6708,7 +6708,7 @@ _0813B03C:
 _0813B084: .4byte 0x00004035
 _0813B088: .4byte 0x00004034
 _0813B08C: .4byte gFieldSpecialsData_08592E52
-_0813B090: .4byte 0x02037290
+_0813B090: .4byte gSpecialVar_Result
 _0813B094:
 	cmp r5, #0xa
 	bne _0813B0B8
@@ -6725,7 +6725,7 @@ _0813B0A8:
 	b _0813B0DA
 	.align 2, 0
 _0813B0B0: .4byte 0x000008D4
-_0813B0B4: .4byte 0x02037290
+_0813B0B4: .4byte gSpecialVar_Result
 _0813B0B8:
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
@@ -6749,7 +6749,7 @@ _0813B0DA:
 	bx r0
 	.align 2, 0
 _0813B0E4: .4byte 0x00004035
-_0813B0E8: .4byte 0x02037290
+_0813B0E8: .4byte gSpecialVar_Result
 	thumb_func_end Task_DeoxysRockInteraction
 
 	thumb_func_start ChangeDeoxysRockLevel
@@ -7316,7 +7316,7 @@ IsTrainerRegistered: @ 0x0813B518
 	movs r0, #1
 	b _0813B546
 	.align 2, 0
-_0813B540: .4byte 0x02037280
+_0813B540: .4byte gSpecialVar_0x8004
 _0813B544:
 	movs r0, #0
 _0813B546:
@@ -7451,7 +7451,7 @@ _0813B636:
 	bl SendBlock
 	b _0813B740
 	.align 2, 0
-_0813B648: .4byte 0x02037280
+_0813B648: .4byte gSpecialVar_0x8004
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case2:
 	bl GetBlockReceivedStatus
 	movs r1, #2
@@ -7486,10 +7486,10 @@ _0813B666:
 	strh r1, [r0]
 	b _0813B7C8
 	.align 2, 0
-_0813B690: .4byte 0x02037282
+_0813B690: .4byte gSpecialVar_0x8005
 _0813B694: .4byte 0x0202207C
-_0813B698: .4byte 0x02037280
-_0813B69C: .4byte 0x02037290
+_0813B698: .4byte gSpecialVar_0x8004
+_0813B69C: .4byte gSpecialVar_Result
 _0813B6A0:
 	ldr r0, _0813B6B8
 	ldrh r1, [r0]
@@ -7504,9 +7504,9 @@ _0813B6A0:
 	movs r0, #2
 	b _0813B6E4
 	.align 2, 0
-_0813B6B8: .4byte 0x02037280
-_0813B6BC: .4byte 0x02037282
-_0813B6C0: .4byte 0x02037290
+_0813B6B8: .4byte gSpecialVar_0x8004
+_0813B6BC: .4byte gSpecialVar_0x8005
+_0813B6C0: .4byte gSpecialVar_Result
 _0813B6C4:
 	ldrh r0, [r2]
 	cmp r0, #1
@@ -7519,8 +7519,8 @@ _0813B6C4:
 	movs r0, #3
 	b _0813B6E4
 	.align 2, 0
-_0813B6D8: .4byte 0x02037282
-_0813B6DC: .4byte 0x02037290
+_0813B6D8: .4byte gSpecialVar_0x8005
+_0813B6DC: .4byte gSpecialVar_Result
 _0813B6E0:
 	ldr r1, _0813B6E8
 	movs r0, #0
@@ -7528,7 +7528,7 @@ _0813B6E4:
 	strh r0, [r1]
 	b _0813B7C8
 	.align 2, 0
-_0813B6E8: .4byte 0x02037290
+_0813B6E8: .4byte gSpecialVar_Result
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case3:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -7549,7 +7549,7 @@ _0813B6FA:
 	bl SendBlock
 	b _0813B740
 	.align 2, 0
-_0813B718: .4byte 0x02037290
+_0813B718: .4byte gSpecialVar_Result
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #1
@@ -7577,7 +7577,7 @@ _0813B740:
 	strh r1, [r0, #8]
 	b _0813B7FE
 	.align 2, 0
-_0813B754: .4byte 0x02037290
+_0813B754: .4byte gSpecialVar_Result
 _0813B758: .4byte 0x0202207C
 _0813B75C: .4byte 0x03005B60
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case5:
@@ -7593,7 +7593,7 @@ _0813B75C: .4byte 0x03005B60
 	bl ShowFieldAutoScrollMessage
 	b _0813B7C8
 	.align 2, 0
-_0813B77C: .4byte 0x02037290
+_0813B77C: .4byte gSpecialVar_Result
 _0813B780: .4byte gText_BattleDome_PartnerRetiredChallengeCanceled
 _0813B784:
 	ldr r0, _0813B794
@@ -7604,7 +7604,7 @@ _0813B784:
 	bl ShowFieldAutoScrollMessage
 	b _0813B7C8
 	.align 2, 0
-_0813B794: .4byte 0x02037290
+_0813B794: .4byte gSpecialVar_Result
 _0813B798: .4byte gText_BattleDome_PartnerRetiredChallengeCanceled
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case6:
 	movs r0, #0
@@ -7676,7 +7676,7 @@ Script_DoRayquazaScene: @ 0x0813B810
 	bl DoRayquazaScene
 	b _0813B83A
 	.align 2, 0
-_0813B828: .4byte 0x02037280
+_0813B828: .4byte gSpecialVar_0x8004
 _0813B82C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _0813B830:
 	ldr r2, _0813B840
@@ -7747,8 +7747,8 @@ _0813B8A4:
 	bx r0
 	.align 2, 0
 _0813B8AC: .4byte 0x03005B68
-_0813B8B0: .4byte 0x02037282
-_0813B8B4: .4byte 0x02037280
+_0813B8B0: .4byte gSpecialVar_0x8005
+_0813B8B4: .4byte gSpecialVar_0x8004
 	thumb_func_end Task_LoopWingFlapSE
 
 	thumb_func_start CloseBattlePikeCurtain
@@ -7894,8 +7894,8 @@ GetBattlePyramidHint: @ 0x0813B9A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B9D0: .4byte 0x02037290
-_0813B9D4: .4byte 0x02037280
+_0813B9D0: .4byte gSpecialVar_Result
+_0813B9D4: .4byte gSpecialVar_0x8004
 	thumb_func_end GetBattlePyramidHint
 
 	thumb_func_start ResetHealLocationFromDewford
@@ -8412,7 +8412,7 @@ ShouldMoveLilycoveFanClubMember: @ 0x0813BD98
 	.align 2, 0
 _0813BDB0: .4byte 0x03005AEC
 _0813BDB4: .4byte 0x0000141E
-_0813BDB8: .4byte 0x02037280
+_0813BDB8: .4byte gSpecialVar_0x8004
 	thumb_func_end ShouldMoveLilycoveFanClubMember
 
 	thumb_func_start SetInitialFansOfPlayer
@@ -8457,7 +8457,7 @@ BufferStreakTrainerText: @ 0x0813BDEC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813BE08: .4byte 0x02037280
+_0813BE08: .4byte gSpecialVar_0x8004
 _0813BE0C: .4byte .LBufferStreakTrainerText_JumpTable
 .LBufferStreakTrainerText_JumpTable: @ jump table
 	.4byte .LBufferStreakTrainerText_Case0_1_7 @ case 0
@@ -8660,6 +8660,6 @@ Script_TryGainNewFanFromCounter: @ 0x0813BFA0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0813BFB4: .4byte 0x02037280
+_0813BFB4: .4byte gSpecialVar_0x8004
 	thumb_func_end Script_TryGainNewFanFromCounter
 

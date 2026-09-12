@@ -6513,7 +6513,7 @@ _08027822:
 	strh r0, [r6]
 	b _08027860
 	.align 2, 0
-_0802784C: .4byte 0x02037290
+_0802784C: .4byte gSpecialVar_Result
 _08027850: .4byte gPlayerParty
 _08027854:
 	adds r5, #1
@@ -6527,7 +6527,7 @@ _08027860:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08027868: .4byte 0x02037290
+_08027868: .4byte gSpecialVar_Result
 	thumb_func_end IsDodrioInParty
 
 	thumb_func_start ShowDodrioBerryPickingRecords

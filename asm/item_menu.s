@@ -130,8 +130,8 @@ ApprenticeOpenBagMenu: @ 0x081AA9A0
 	bx r0
 	.align 2, 0
 _081AA9BC: .4byte bag_menu_leave_maybe_3
-_081AA9C0: .4byte 0x02037282
-_081AA9C4: .4byte 0x02037290
+_081AA9C0: .4byte gSpecialVar_0x8005
+_081AA9C4: .4byte gSpecialVar_Result
 	thumb_func_end ApprenticeOpenBagMenu
 
 	thumb_func_start FavorLadyOpenBagMenu
@@ -148,7 +148,7 @@ FavorLadyOpenBagMenu: @ 0x081AA9C8
 	bx r0
 	.align 2, 0
 _081AA9E0: .4byte CB2_FavorLadyExitBagMenu
-_081AA9E4: .4byte 0x02037290
+_081AA9E4: .4byte gSpecialVar_Result
 	thumb_func_end FavorLadyOpenBagMenu
 
 	thumb_func_start QuizLadyOpenBagMenu
@@ -165,7 +165,7 @@ QuizLadyOpenBagMenu: @ 0x081AA9E8
 	bx r0
 	.align 2, 0
 _081AAA00: .4byte CB2_QuizLadyExitBagMenu
-_081AAA04: .4byte 0x02037290
+_081AAA04: .4byte gSpecialVar_Result
 	thumb_func_end QuizLadyOpenBagMenu
 
 	thumb_func_start GoToBagMenu
@@ -6281,9 +6281,9 @@ ItemMenu_Show: @ 0x081ADC44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ADC6C: .4byte 0x02037282
+_081ADC6C: .4byte gSpecialVar_0x8005
 _081ADC70: .4byte 0x0203CB48
-_081ADC74: .4byte 0x02037290
+_081ADC74: .4byte gSpecialVar_Result
 	thumb_func_end ItemMenu_Show
 
 	thumb_func_start bag_menu_leave_maybe_3
@@ -6323,7 +6323,7 @@ ItemMenu_GiveFavorLady: @ 0x081ADC98
 	bx r0
 	.align 2, 0
 _081ADCC0: .4byte 0x0203CB48
-_081ADCC4: .4byte 0x02037290
+_081ADCC4: .4byte gSpecialVar_Result
 	thumb_func_end ItemMenu_GiveFavorLady
 
 	thumb_func_start CB2_FavorLadyExitBagMenu
@@ -6358,7 +6358,7 @@ ItemMenu_ConfirmQuizLady: @ 0x081ADCE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081ADD08: .4byte 0x02037290
+_081ADD08: .4byte gSpecialVar_Result
 	thumb_func_end ItemMenu_ConfirmQuizLady
 
 	thumb_func_start CB2_QuizLadyExitBagMenu

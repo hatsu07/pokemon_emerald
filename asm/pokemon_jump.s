@@ -4282,7 +4282,7 @@ _0802C618:
 	b _0802C65A
 	.align 2, 0
 _0802C648: .4byte gPlayerParty
-_0802C64C: .4byte 0x02037290
+_0802C64C: .4byte gSpecialVar_Result
 _0802C650:
 	adds r5, #1
 	cmp r5, #5
@@ -4295,7 +4295,7 @@ _0802C65A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802C664: .4byte 0x02037290
+_0802C664: .4byte gSpecialVar_Result
 	thumb_func_end IsPokemonJumpSpeciesInParty
 
 	thumb_func_start LoadSpriteSheetsAndPalettes

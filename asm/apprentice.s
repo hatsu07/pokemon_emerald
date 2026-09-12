@@ -1813,7 +1813,7 @@ _081A05FC:
 	strh r0, [r1]
 	b _081A0630
 	.align 2, 0
-_081A0628: .4byte 0x02037290
+_081A0628: .4byte gSpecialVar_Result
 _081A062C:
 	ldr r0, _081A0648
 	strh r1, [r0]
@@ -1828,7 +1828,7 @@ _081A0640:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0648: .4byte 0x02037290
+_081A0648: .4byte gSpecialVar_Result
 	thumb_func_end Task_ChooseAnswer
 
 	thumb_func_start CreateAndShowWindow
@@ -1959,7 +1959,7 @@ CallApprenticeFunction: @ 0x081A0724
 	bx r0
 	.align 2, 0
 _081A073C: .4byte sApprenticeFunctions
-_081A0740: .4byte 0x02037280
+_081A0740: .4byte gSpecialVar_0x8004
 	thumb_func_end CallApprenticeFunction
 
 	thumb_func_start Script_ResetPlayerApprentice
@@ -2074,7 +2074,7 @@ Script_IsPlayersApprenticeActive: @ 0x081A0804
 	strh r1, [r0]
 	b _081A0822
 	.align 2, 0
-_081A0818: .4byte 0x02037290
+_081A0818: .4byte gSpecialVar_Result
 _081A081C:
 	ldr r1, _081A0828
 	movs r0, #1
@@ -2083,7 +2083,7 @@ _081A0822:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0828: .4byte 0x02037290
+_081A0828: .4byte gSpecialVar_Result
 	thumb_func_end Script_IsPlayersApprenticeActive
 
 	thumb_func_start Script_CreateApprenticeMenu
@@ -2095,7 +2095,7 @@ Script_CreateApprenticeMenu: @ 0x081A082C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A083C: .4byte 0x02037282
+_081A083C: .4byte gSpecialVar_0x8005
 	thumb_func_end Script_CreateApprenticeMenu
 
 	thumb_func_start ApprenticeScriptSetId
@@ -2150,7 +2150,7 @@ ApprenticeGetNumPartyMonsAssigned: @ 0x081A087C
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081A0890: .4byte 0x02037290
+_081A0890: .4byte gSpecialVar_Result
 _081A0894: .4byte 0x03005AF0
 	thumb_func_end ApprenticeGetNumPartyMonsAssigned
 
@@ -2172,7 +2172,7 @@ ApprenticeIsFinalQuestion: @ 0x081A0898
 	b _081A08E4
 	.align 2, 0
 _081A08B4: .4byte 0x03005AF0
-_081A08B8: .4byte 0x02037290
+_081A08B8: .4byte gSpecialVar_Result
 _081A08BC:
 	ldr r2, _081A08DC
 	cmp r1, #8
@@ -2191,7 +2191,7 @@ _081A08C6:
 	movs r0, #1
 	b _081A08E2
 	.align 2, 0
-_081A08DC: .4byte 0x02037290
+_081A08DC: .4byte gSpecialVar_Result
 _081A08E0:
 	movs r0, #0
 _081A08E2:
@@ -2210,7 +2210,7 @@ Script_SetPlayersApprenticeLvlMode: @ 0x081A08E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A08F8: .4byte 0x02037282
+_081A08F8: .4byte gSpecialVar_0x8005
 	thumb_func_end Script_SetPlayersApprenticeLvlMode
 
 	thumb_func_start Task_WaitForPrintingMessage
@@ -2232,7 +2232,7 @@ Task_WaitForPrintingMessage: @ 0x081A08FC
 	bl ExecuteFuncAfterButtonPress
 	b _081A0930
 	.align 2, 0
-_081A0924: .4byte 0x02037282
+_081A0924: .4byte gSpecialVar_0x8005
 _081A0928: .4byte EnableBothScriptContexts
 _081A092C:
 	bl EnableBothScriptContexts
@@ -2258,7 +2258,7 @@ PrintMessage: @ 0x081A0938
 	lsls r0, r0, #3
 	b _081A0B2E
 	.align 2, 0
-_081A0950: .4byte 0x02037284
+_081A0950: .4byte gSpecialVar_0x8006
 _081A0954: .4byte sApprenticeWhichMonTexts
 _081A0958: .4byte 0x03005AF0
 _081A095C:
@@ -2549,7 +2549,7 @@ ApprenticeGetQuestion: @ 0x081A0B88
 	b _081A0BFC
 	.align 2, 0
 _081A0BA4: .4byte 0x03005AF0
-_081A0BA8: .4byte 0x02037290
+_081A0BA8: .4byte gSpecialVar_Result
 _081A0BAC:
 	lsrs r0, r1, #0x1c
 	cmp r0, #0xb
@@ -2578,19 +2578,19 @@ _081A0BD6:
 	movs r0, #4
 	b _081A0BFC
 	.align 2, 0
-_081A0BDC: .4byte 0x02037290
+_081A0BDC: .4byte gSpecialVar_Result
 _081A0BE0:
 	ldr r1, _081A0BE8
 	movs r0, #3
 	b _081A0BFC
 	.align 2, 0
-_081A0BE8: .4byte 0x02037290
+_081A0BE8: .4byte gSpecialVar_Result
 _081A0BEC:
 	ldr r1, _081A0BF4
 	movs r0, #1
 	b _081A0BFC
 	.align 2, 0
-_081A0BF4: .4byte 0x02037290
+_081A0BF4: .4byte gSpecialVar_Result
 _081A0BF8:
 	ldr r1, _081A0C04
 	movs r0, #5
@@ -2599,7 +2599,7 @@ _081A0BFC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0C04: .4byte 0x02037290
+_081A0C04: .4byte gSpecialVar_Result
 	thumb_func_end ApprenticeGetQuestion
 
 	thumb_func_start SetApprenticePartyMon
@@ -2632,8 +2632,8 @@ _081A0C36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0C3C: .4byte 0x02037282
-_081A0C40: .4byte 0x02037284
+_081A0C3C: .4byte gSpecialVar_0x8005
+_081A0C40: .4byte gSpecialVar_0x8006
 _081A0C44: .4byte 0x03005AF0
 	thumb_func_end SetApprenticePartyMon
 
@@ -2668,7 +2668,7 @@ SetApprenticeMonMove: @ 0x081A0C48
 	b _081A0C96
 	.align 2, 0
 _081A0C80: .4byte 0x03005AF0
-_081A0C84: .4byte 0x02037282
+_081A0C84: .4byte gSpecialVar_0x8005
 _081A0C88:
 	lsls r0, r2, #2
 	adds r0, r3, r0
@@ -2777,7 +2777,7 @@ _081A0D06:
 	.align 2, 0
 _081A0D4C: .4byte 0x03005AF0
 _081A0D50: .4byte 0x03006030
-_081A0D54: .4byte 0x02037282
+_081A0D54: .4byte gSpecialVar_0x8005
 _081A0D58: .4byte gApprentices
 _081A0D5C:
 	cmp r0, #3
@@ -2989,7 +2989,7 @@ ApprenticeBufferString: @ 0x081A0ED4
 	beq _081A0EF6
 	b _081A10F2
 	.align 2, 0
-_081A0EEC: .4byte 0x02037282
+_081A0EEC: .4byte gSpecialVar_0x8005
 _081A0EF0:
 	cmp r0, #2
 	beq _081A0F08
@@ -3020,7 +3020,7 @@ _081A0F14:
 	mov pc, r0
 	.align 2, 0
 _081A0F20: .4byte 0x02021C68
-_081A0F24: .4byte 0x02037284
+_081A0F24: .4byte gSpecialVar_0x8006
 _081A0F28: .4byte .LApprenticeBufferString_JumpTable
 .LApprenticeBufferString_JumpTable: @ jump table
 	.4byte .LApprenticeBufferString_Case0 @ case 0
@@ -3263,7 +3263,7 @@ SetLeadApprenticeMon: @ 0x081A1104
 	bx lr
 	.align 2, 0
 _081A111C: .4byte 0x03005AF0
-_081A1120: .4byte 0x02037282
+_081A1120: .4byte gSpecialVar_0x8005
 	thumb_func_end SetLeadApprenticeMon
 
 	thumb_func_start Script_ApprenticeOpenBagMenu
@@ -3390,8 +3390,8 @@ _081A11A2:
 	b _081A126E
 	.align 2, 0
 _081A1208: .4byte 0x03005AF0
-_081A120C: .4byte 0x02037282
-_081A1210: .4byte 0x02037290
+_081A120C: .4byte gSpecialVar_0x8005
+_081A1210: .4byte gSpecialVar_Result
 _081A1214:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -3823,7 +3823,7 @@ ApprenticeGetShouldCheckGone: @ 0x081A1544
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081A154C: .4byte 0x02037280
+_081A154C: .4byte gSpecialVar_0x8004
 	thumb_func_end ApprenticeGetShouldCheckGone
 
 	thumb_func_start ApprenticeGetShouldLeave
@@ -3833,7 +3833,7 @@ ApprenticeGetShouldLeave: @ 0x081A1550
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081A1558: .4byte 0x02037280
+_081A1558: .4byte gSpecialVar_0x8004
 	thumb_func_end ApprenticeGetShouldLeave
 
 	thumb_func_start Task_SwitchToFollowupFuncAfterButtonPress

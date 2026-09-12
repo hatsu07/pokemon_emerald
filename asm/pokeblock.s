@@ -1846,7 +1846,7 @@ _08136710:
 	bl FadePaletteAndSetTaskToClosePokeblockCase
 	b _08136748
 	.align 2, 0
-_0813672C: .4byte 0x02037290
+_0813672C: .4byte gSpecialVar_Result
 _08136730: .4byte 0x0000FFFF
 _08136734: .4byte 0x0203CB48
 _08136738:
@@ -2665,7 +2665,7 @@ _08136DEC: .4byte 0x02021C40
 _08136DF0: .4byte gPokeblockNames
 _08136DF4: .4byte 0x03005AEC
 _08136DF8: .4byte 0x00000848
-_08136DFC: .4byte 0x02037290
+_08136DFC: .4byte gSpecialVar_Result
 	thumb_func_end PokeblockAction_UseOnPokeblockFeeder
 
 	thumb_func_start PokeblockAction_GiveToContestLady
@@ -2701,11 +2701,11 @@ PokeblockAction_GiveToContestLady: @ 0x08136E00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136E44: .4byte 0x02037280
+_08136E44: .4byte gSpecialVar_0x8004
 _08136E48: .4byte 0x03005AEC
 _08136E4C: .4byte 0x0203CB48
 _08136E50: .4byte 0x00000848
-_08136E54: .4byte 0x02037290
+_08136E54: .4byte gSpecialVar_Result
 	thumb_func_end PokeblockAction_GiveToContestLady
 
 	thumb_func_start PokeblockAction_Cancel

@@ -182,7 +182,7 @@ ScrSpecial_GetCurrentMauvilleMan: @ 0x081206FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120710: .4byte 0x02037290
+_08120710: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_GetCurrentMauvilleMan
 
 	thumb_func_start ScrSpecial_HasBardSongBeenChanged
@@ -196,7 +196,7 @@ ScrSpecial_HasBardSongBeenChanged: @ 0x08120714
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_08120724: .4byte 0x02037290
+_08120724: .4byte gSpecialVar_Result
 _08120728: .4byte 0x03005AEC
 _0812072C: .4byte 0x00002E51
 	thumb_func_end ScrSpecial_HasBardSongBeenChanged
@@ -315,7 +315,7 @@ _081207FA:
 	bx r0
 	.align 2, 0
 _0812080C: .4byte 0x03005AEC
-_08120810: .4byte 0x02037280
+_08120810: .4byte gSpecialVar_0x8004
 _08120814: .4byte 0x00002E36
 _08120818: .4byte 0x00002E2A
 _0812081C: .4byte 0x02021C7C
@@ -331,7 +331,7 @@ ScrSpecial_PlayBardSong: @ 0x08120820
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120834: .4byte 0x02037280
+_08120834: .4byte gSpecialVar_0x8004
 	thumb_func_end ScrSpecial_PlayBardSong
 
 	thumb_func_start ScrSpecial_GetHipsterSpokenFlag
@@ -345,7 +345,7 @@ ScrSpecial_GetHipsterSpokenFlag: @ 0x08120838
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_08120848: .4byte 0x02037290
+_08120848: .4byte gSpecialVar_Result
 _0812084C: .4byte 0x03005AEC
 _08120850: .4byte 0x00002E28
 	thumb_func_end ScrSpecial_GetHipsterSpokenFlag
@@ -378,7 +378,7 @@ ScrSpecial_HipsterTeachWord: @ 0x0812086C
 	b _08120896
 	.align 2, 0
 _08120884: .4byte 0x0000FFFF
-_08120888: .4byte 0x02037290
+_08120888: .4byte gSpecialVar_Result
 _0812088C:
 	ldr r0, _0812089C
 	bl CopyEasyChatWord
@@ -390,7 +390,7 @@ _08120896:
 	bx r0
 	.align 2, 0
 _0812089C: .4byte 0x02021C40
-_081208A0: .4byte 0x02037290
+_081208A0: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_HipsterTeachWord
 
 	thumb_func_start ScrSpecial_GiddyShouldTellAnotherTale
@@ -411,7 +411,7 @@ ScrSpecial_GiddyShouldTellAnotherTale: @ 0x081208A4
 	.align 2, 0
 _081208C0: .4byte 0x03005AEC
 _081208C4: .4byte 0x00002E28
-_081208C8: .4byte 0x02037290
+_081208C8: .4byte gSpecialVar_Result
 _081208CC:
 	ldr r1, _081208D8
 	movs r0, #1
@@ -420,7 +420,7 @@ _081208D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081208D8: .4byte 0x02037290
+_081208D8: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_GiddyShouldTellAnotherTale
 
 	thumb_func_start ScrSpecial_GenerateGiddyLine
@@ -522,7 +522,7 @@ _081209A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081209B8: .4byte 0x02037290
+_081209B8: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_GenerateGiddyLine
 
 	thumb_func_start InitGiddyTaleList
@@ -1949,7 +1949,7 @@ _0812143E:
 	strh r0, [r1]
 	b _08121454
 	.align 2, 0
-_08121448: .4byte 0x02037290
+_08121448: .4byte gSpecialVar_Result
 _0812144C:
 	ldr r0, _0812146C
 	strh r5, [r0]
@@ -1967,7 +1967,7 @@ _08121466:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812146C: .4byte 0x02037290
+_0812146C: .4byte gSpecialVar_Result
 _08121470: .4byte 0x03001178
 _08121474: .4byte 0x02039DFC
 	thumb_func_end Task_StoryListMenu

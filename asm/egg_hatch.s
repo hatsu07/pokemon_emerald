@@ -263,7 +263,7 @@ ScriptHatchMon: @ 0x08070F90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070FA0: .4byte 0x02037280
+_08070FA0: .4byte gSpecialVar_0x8004
 	thumb_func_end ScriptHatchMon
 
 	thumb_func_start TryBufferDaycareMonReceivedMailInfo
@@ -341,7 +341,7 @@ CheckDaycareMonReceivedMail: @ 0x0807101C
 	.align 2, 0
 _08071038: .4byte 0x03005AEC
 _0807103C: .4byte 0x00003030
-_08071040: .4byte 0x02037280
+_08071040: .4byte gSpecialVar_0x8004
 	thumb_func_end CheckDaycareMonReceivedMail
 
 	thumb_func_start EggHatchCreateMonSprite
@@ -619,9 +619,9 @@ _080711CC: .4byte .LCB2_EggHatch_0_JumpTable
 	b _080713AA
 	.align 2, 0
 _080712AC: .4byte 0x03000DE0
-_080712B0: .4byte 0x02037280
+_080712B0: .4byte gSpecialVar_0x8004
 _080712B4: .4byte VBlankCB_EggHatch
-_080712B8: .4byte 0x02037282
+_080712B8: .4byte gSpecialVar_0x8005
 _080712BC: .4byte sBgTemplates_EggHatch
 .LCB2_EggHatch_0_Case1:
 	ldr r0, _080712D0
@@ -781,7 +781,7 @@ EggHatchSetMonNickname: @ 0x08071400
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807142C: .4byte 0x02037280
+_0807142C: .4byte gSpecialVar_0x8004
 _08071430: .4byte gPlayerParty
 _08071434: .4byte 0x02021C68
 _08071438: .4byte 0x03000DE0

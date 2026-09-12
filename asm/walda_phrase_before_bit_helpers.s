@@ -70,7 +70,7 @@ CB2_HandleGivenWaldaPhrase: @ 0x081D9358
 	beq _081D939E
 	b _081D93A4
 	.align 2, 0
-_081D9378: .4byte 0x02037280
+_081D9378: .4byte gSpecialVar_0x8004
 _081D937C: .4byte 0x02021C54
 _081D9380:
 	cmp r0, #2
@@ -193,7 +193,7 @@ _081D945A:
 	bx r1
 	.align 2, 0
 _081D9474: .4byte 0x03005AF0
-_081D9478: .4byte 0x02037290
+_081D9478: .4byte gSpecialVar_Result
 	thumb_func_end TryGetWallpaperWithWaldaPhrase
 
 	thumb_func_start TryCalculateWallpaper

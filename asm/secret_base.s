@@ -73,7 +73,7 @@ SetCurSecretBaseId: @ 0x080E97E4
 	bx lr
 	.align 2, 0
 _080E97F0: .4byte 0x02039CE8
-_080E97F4: .4byte 0x02037280
+_080E97F4: .4byte gSpecialVar_0x8004
 	thumb_func_end SetCurSecretBaseId
 
 	thumb_func_start TrySetCurSecretBaseIndex
@@ -86,7 +86,7 @@ TrySetCurSecretBaseIndex: @ 0x080E97F8
 	adds r4, r0, #0
 	b _080E9812
 	.align 2, 0
-_080E9808: .4byte 0x02037290
+_080E9808: .4byte gSpecialVar_Result
 _080E980C:
 	adds r0, r3, #1
 	lsls r0, r0, #0x10
@@ -140,7 +140,7 @@ CheckPlayerHasSecretBase: @ 0x080E9854
 	.align 2, 0
 _080E986C: .4byte 0x03005AEC
 _080E9870: .4byte 0x00001A9C
-_080E9874: .4byte 0x02037290
+_080E9874: .4byte gSpecialVar_Result
 _080E9878:
 	ldr r0, _080E9880
 	strh r1, [r0]
@@ -148,7 +148,7 @@ _080E987C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9880: .4byte 0x02037290
+_080E9880: .4byte gSpecialVar_Result
 	thumb_func_end CheckPlayerHasSecretBase
 
 	thumb_func_start GetSecretBaseTypeInFrontOfPlayer_
@@ -252,7 +252,7 @@ GetSecretBaseTypeInFrontOfPlayer: @ 0x080E9924
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9938: .4byte 0x02037286
+_080E9938: .4byte gSpecialVar_0x8007
 	thumb_func_end GetSecretBaseTypeInFrontOfPlayer
 
 	thumb_func_start FindMetatileIdMapCoords
@@ -1341,10 +1341,10 @@ _080EA0FE:
 	.align 2, 0
 _080EA1B0: .4byte gDecorations
 _080EA1B4: .4byte gMapHeader
-_080EA1B8: .4byte 0x02037280
-_080EA1BC: .4byte 0x02037284
-_080EA1C0: .4byte 0x02037286
-_080EA1C4: .4byte 0x02037290
+_080EA1B8: .4byte gSpecialVar_0x8004
+_080EA1BC: .4byte gSpecialVar_0x8006
+_080EA1C0: .4byte gSpecialVar_0x8007
+_080EA1C4: .4byte gSpecialVar_Result
 _080EA1C8: .4byte 0x00003F20
 _080EA1CC: .4byte gDecorations + 0x18
 _080EA1D0: .4byte 0x03005AEC
@@ -1383,7 +1383,7 @@ _080EA202:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA214: .4byte 0x02037280
+_080EA214: .4byte gSpecialVar_0x8004
 	thumb_func_end InitSecretBaseDecorationSprites
 
 	thumb_func_start HideSecretBaseDecorationSprites
@@ -1539,7 +1539,7 @@ TrySetCurSecretBase: @ 0x080EA320
 	movs r0, #1
 	b _080EA33E
 	.align 2, 0
-_080EA338: .4byte 0x02037290
+_080EA338: .4byte gSpecialVar_Result
 _080EA33C:
 	movs r0, #0
 _080EA33E:
@@ -1646,7 +1646,7 @@ IsCurSecretBaseOwnedByAnotherPlayer: @ 0x080EA3E4
 _080EA400: .4byte 0x03005AEC
 _080EA404: .4byte 0x00001A9C
 _080EA408: .4byte 0x02039CE8
-_080EA40C: .4byte 0x02037290
+_080EA40C: .4byte gSpecialVar_Result
 _080EA410:
 	ldr r1, _080EA41C
 	movs r0, #0
@@ -1655,7 +1655,7 @@ _080EA414:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA41C: .4byte 0x02037290
+_080EA41C: .4byte gSpecialVar_Result
 	thumb_func_end IsCurSecretBaseOwnedByAnotherPlayer
 
 	thumb_func_start GetSecretBaseMapName
@@ -2205,7 +2205,7 @@ GetCurSecretBaseRegistrationValidity: @ 0x080EA83C
 	b _080EA882
 	.align 2, 0
 _080EA85C: .4byte 0x00004054
-_080EA860: .4byte 0x02037290
+_080EA860: .4byte gSpecialVar_Result
 _080EA864:
 	bl GetNumRegisteredSecretBases
 	lsls r0, r0, #0x18
@@ -2216,7 +2216,7 @@ _080EA864:
 	movs r0, #2
 	b _080EA880
 	.align 2, 0
-_080EA878: .4byte 0x02037290
+_080EA878: .4byte gSpecialVar_Result
 _080EA87C:
 	ldr r1, _080EA888
 	movs r0, #0
@@ -2226,7 +2226,7 @@ _080EA882:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA888: .4byte 0x02037290
+_080EA888: .4byte gSpecialVar_Result
 	thumb_func_end GetCurSecretBaseRegistrationValidity
 
 	thumb_func_start ToggleCurSecretBaseRegistry
@@ -3117,7 +3117,7 @@ SetBattledOwnerFromResult: @ 0x080EAF54
 	.align 2, 0
 _080EAF8C: .4byte 0x00004054
 _080EAF90: .4byte 0x03005AEC
-_080EAF94: .4byte 0x02037290
+_080EAF94: .4byte gSpecialVar_Result
 _080EAF98: .4byte 0x00001A9D
 	thumb_func_end SetBattledOwnerFromResult
 
@@ -3185,8 +3185,8 @@ _080EB014: .4byte 0x00004054
 _080EB018: .4byte 0x00000922
 _080EB01C: .4byte 0x03005AEC
 _080EB020: .4byte 0x00001A9D
-_080EB024: .4byte 0x02037280
-_080EB028: .4byte 0x02037290
+_080EB024: .4byte gSpecialVar_0x8004
+_080EB028: .4byte gSpecialVar_Result
 	thumb_func_end GetSecretBaseOwnerInteractionState
 
 	thumb_func_start SecretBasePerStepCallback

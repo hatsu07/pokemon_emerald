@@ -35,7 +35,7 @@ ScriptMenu_Multichoice: @ 0x080E12C8
 	b _080E130E
 	.align 2, 0
 _080E1304: .4byte Task_HandleMultichoiceInput
-_080E1308: .4byte 0x02037290
+_080E1308: .4byte gSpecialVar_Result
 _080E130C:
 	movs r0, #0
 _080E130E:
@@ -83,7 +83,7 @@ ScriptMenu_MultichoiceWithDefault: @ 0x080E1318
 	b _080E136A
 	.align 2, 0
 _080E1360: .4byte Task_HandleMultichoiceInput
-_080E1364: .4byte 0x02037290
+_080E1364: .4byte gSpecialVar_Result
 _080E1368:
 	movs r0, #0
 _080E136A:
@@ -421,7 +421,7 @@ _080E15C8:
 	b _080E15FC
 	.align 2, 0
 _080E15F0: .4byte 0x03002360
-_080E15F4: .4byte 0x02037290
+_080E15F4: .4byte gSpecialVar_Result
 _080E15F8:
 	ldr r0, _080E1614
 	strh r1, [r0]
@@ -436,7 +436,7 @@ _080E160C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1614: .4byte 0x02037290
+_080E1614: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleMultichoiceInput
 
 	thumb_func_start ScriptMenu_YesNo
@@ -460,7 +460,7 @@ ScriptMenu_YesNo: @ 0x080E1618
 	b _080E164A
 	.align 2, 0
 _080E1640: .4byte Task_HandleYesNoInput
-_080E1644: .4byte 0x02037290
+_080E1644: .4byte gSpecialVar_Result
 _080E1648:
 	movs r0, #0
 _080E164A:
@@ -479,7 +479,7 @@ IsScriptActive: @ 0x080E1650
 	movs r0, #1
 	b _080E1666
 	.align 2, 0
-_080E1660: .4byte 0x02037290
+_080E1660: .4byte gSpecialVar_Result
 _080E1664:
 	movs r0, #0
 _080E1666:
@@ -534,7 +534,7 @@ _080E16B4:
 	movs r0, #0
 	b _080E16C8
 	.align 2, 0
-_080E16C0: .4byte 0x02037290
+_080E16C0: .4byte gSpecialVar_Result
 _080E16C4:
 	ldr r1, _080E16DC
 	movs r0, #1
@@ -549,7 +549,7 @@ _080E16D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E16DC: .4byte 0x02037290
+_080E16DC: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleYesNoInput
 
 	thumb_func_start sp106_CreateStartMenu
@@ -662,7 +662,7 @@ sp106_CreateStartMenu: @ 0x080E16E0
 	b _080E17DA
 	.align 2, 0
 _080E17C8: .4byte Task_HandleMultichoiceGridInput
-_080E17CC: .4byte 0x02037290
+_080E17CC: .4byte gSpecialVar_Result
 _080E17D0: .4byte sMultichoiceLists
 _080E17D4: .4byte 0x03005B60
 _080E17D8:
@@ -711,7 +711,7 @@ Task_HandleMultichoiceGridInput: @ 0x080E17EC
 	b _080E1834
 	.align 2, 0
 _080E1828: .4byte 0x03005B68
-_080E182C: .4byte 0x02037290
+_080E182C: .4byte gSpecialVar_Result
 _080E1830:
 	ldr r0, _080E184C
 	strh r1, [r0]
@@ -726,7 +726,7 @@ _080E1844:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E184C: .4byte 0x02037290
+_080E184C: .4byte gSpecialVar_Result
 	thumb_func_end Task_HandleMultichoiceGridInput
 
 	thumb_func_start ScriptMenu_CreatePCMultichoice
@@ -746,7 +746,7 @@ ScriptMenu_CreatePCMultichoice: @ 0x080E1850
 	b _080E187A
 	.align 2, 0
 _080E1870: .4byte Task_HandleMultichoiceInput
-_080E1874: .4byte 0x02037290
+_080E1874: .4byte gSpecialVar_Result
 _080E1878:
 	movs r0, #0
 _080E187A:
@@ -978,7 +978,7 @@ display_text_and_get_width_internal: @ 0x080E1A40
 	b _080E1A6A
 	.align 2, 0
 _080E1A60: .4byte Task_HandleMultichoiceInput
-_080E1A64: .4byte 0x02037290
+_080E1A64: .4byte gSpecialVar_Result
 _080E1A68:
 	movs r0, #0
 _080E1A6A:
@@ -1256,7 +1256,7 @@ _080E1C7C:
 	b _080E1D54
 	.align 2, 0
 _080E1C94: .4byte 0x03001124
-_080E1C98: .4byte 0x02037280
+_080E1C98: .4byte gSpecialVar_0x8004
 _080E1C9C: .4byte 0x00000113
 _080E1CA0: .4byte 0x000008B3
 _080E1CA4: .4byte 0x000001DB
@@ -1368,7 +1368,7 @@ _080E1D80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1D84: .4byte 0x02037290
+_080E1D84: .4byte gSpecialVar_Result
 _080E1D88: .4byte 0x03001124
 	thumb_func_end GetLilycoveSSTidalSelection
 
@@ -1766,7 +1766,7 @@ convert_pixel_width_to_tile_width: @ 0x080E2070
 	b _080E209A
 	.align 2, 0
 _080E2090: .4byte Task_HandleMultichoiceInput
-_080E2094: .4byte 0x02037290
+_080E2094: .4byte gSpecialVar_Result
 _080E2098:
 	movs r0, #0
 _080E209A:

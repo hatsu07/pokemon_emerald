@@ -336,7 +336,7 @@ _08140572:
 	.align 2, 0
 _081405CC: .4byte gRouletteData_08595FCC
 _081405D0: .4byte 0x0203A854
-_081405D4: .4byte 0x02037280
+_081405D4: .4byte gSpecialVar_0x8004
 _081405D8: .4byte sRouletteTables
 _081405DC: .4byte sTableMinBets
 _081405E0: .4byte 0x020373B4
@@ -3415,7 +3415,7 @@ ExitRoulette: @ 0x08141EAC
 _08141EF0: .4byte 0x0203A854
 _08141EF4: .4byte 0x0000FFFF
 _08141EF8: .4byte 0x03005B60
-_08141EFC: .4byte 0x02037280
+_08141EFC: .4byte gSpecialVar_0x8004
 _08141F00:
 	ldr r1, _08141F38
 	movs r0, #0
@@ -3444,7 +3444,7 @@ _08141F04:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08141F38: .4byte 0x02037280
+_08141F38: .4byte gSpecialVar_0x8004
 _08141F3C: .4byte 0x03005B60
 _08141F40: .4byte Task_ExitRoulette
 	thumb_func_end ExitRoulette
@@ -4905,7 +4905,7 @@ _08142AA6:
 	.align 2, 0
 _08142AAC: .4byte 0x03005B60
 _08142AB0: .4byte 0x03002360
-_08142AB4: .4byte 0x02037280
+_08142AB4: .4byte gSpecialVar_0x8004
 	thumb_func_end Task_NotEnoughForMinBet
 
 	thumb_func_start Task_PrintMinBet
@@ -4969,7 +4969,7 @@ _08142B28:
 	.align 2, 0
 _08142B30: .4byte 0x03002360
 _08142B34: .4byte sTableMinBets
-_08142B38: .4byte 0x02037280
+_08142B38: .4byte gSpecialVar_0x8004
 _08142B3C: .4byte 0x02021C40
 _08142B40: .4byte 0x02021C7C
 _08142B44: .4byte Roulette_Text_PlayMinimumWagerIsX
@@ -5044,7 +5044,7 @@ Task_Roulette_0: @ 0x08142B50
 	.align 2, 0
 _08142BD8: .4byte 0x03005B60
 _08142BDC: .4byte sTableMinBets
-_08142BE0: .4byte 0x02037280
+_08142BE0: .4byte gSpecialVar_0x8004
 _08142BE4: .4byte 0x02021C40
 _08142BE8: .4byte Roulette_Text_SpecialRateTable
 _08142BEC: .4byte Task_PrintMinBet

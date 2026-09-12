@@ -854,9 +854,9 @@ EventObjectInteractionGetBerryTreeData: @ 0x080E10C0
 	b _080E111A
 	.align 2, 0
 _080E10FC: .4byte 0x03005B50
-_080E1100: .4byte 0x02037292
+_080E1100: .4byte gSpecialVar_LastTalked
 _080E1104: .4byte 0x03005AEC
-_080E1108: .4byte 0x02037280
+_080E1108: .4byte gSpecialVar_0x8004
 _080E110C:
 	ldr r4, _080E1144
 	adds r0, r5, #0
@@ -884,9 +884,9 @@ _080E111A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E1144: .4byte 0x02037280
-_080E1148: .4byte 0x02037282
-_080E114C: .4byte 0x02037284
+_080E1144: .4byte gSpecialVar_0x8004
+_080E1148: .4byte gSpecialVar_0x8005
+_080E114C: .4byte gSpecialVar_0x8006
 _080E1150: .4byte 0x02021C40
 	thumb_func_end EventObjectInteractionGetBerryTreeData
 
@@ -961,7 +961,7 @@ EventObjectInteractionPickBerryTree: @ 0x080E119C
 	bx r0
 	.align 2, 0
 _080E11E0: .4byte 0x03005B50
-_080E11E4: .4byte 0x02037280
+_080E11E4: .4byte gSpecialVar_0x8004
 	thumb_func_end EventObjectInteractionPickBerryTree
 
 	thumb_func_start EventObjectInteractionRemoveBerryTree
@@ -984,7 +984,7 @@ EventObjectInteractionRemoveBerryTree: @ 0x080E11E8
 	bx r0
 	.align 2, 0
 _080E1210: .4byte 0x03005B50
-_080E1214: .4byte 0x02037292
+_080E1214: .4byte gSpecialVar_LastTalked
 _080E1218: .4byte 0x03005AEC
 	thumb_func_end EventObjectInteractionRemoveBerryTree
 

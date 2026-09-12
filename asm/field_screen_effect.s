@@ -2748,7 +2748,7 @@ DoOrbEffect: @ 0x080AFE30
 	.align 2, 0
 _080AFE58: .4byte Task_OrbEffect
 _080AFE5C: .4byte 0x03005B68
-_080AFE60: .4byte 0x02037290
+_080AFE60: .4byte gSpecialVar_Result
 _080AFE64:
 	cmp r0, #1
 	bne _080AFE6E

@@ -3521,7 +3521,7 @@ _081C638C: .4byte 0x03005AF0
 _081C6390: .4byte 0x00000CA9
 _081C6394: .4byte 0x00000E2C
 _081C6398: .4byte 0x00000E54
-_081C639C: .4byte 0x02037290
+_081C639C: .4byte gSpecialVar_Result
 _081C63A0:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -3561,7 +3561,7 @@ _081C63DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C63EC: .4byte 0x02037290
+_081C63EC: .4byte gSpecialVar_Result
 	thumb_func_end TryStoreHeldItemsInPyramidBag
 
 	thumb_func_start InitPyramidBagWindows

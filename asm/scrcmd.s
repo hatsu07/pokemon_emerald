@@ -977,7 +977,7 @@ ScrCmd_random: @ 0x080992F4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099324: .4byte 0x02037290
+_08099324: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_random
 
 	thumb_func_start ScrCmd_giveitem
@@ -1010,7 +1010,7 @@ ScrCmd_giveitem: @ 0x08099328
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099368: .4byte 0x02037290
+_08099368: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_giveitem
 
 	thumb_func_start ScrCmd_takeitem
@@ -1043,7 +1043,7 @@ ScrCmd_takeitem: @ 0x0809936C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080993AC: .4byte 0x02037290
+_080993AC: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_takeitem
 
 	thumb_func_start ScrCmd_checkitemspace
@@ -1076,7 +1076,7 @@ ScrCmd_checkitemspace: @ 0x080993B0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080993F0: .4byte 0x02037290
+_080993F0: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkitemspace
 
 	thumb_func_start ScrCmd_checkitem
@@ -1109,7 +1109,7 @@ ScrCmd_checkitem: @ 0x080993F4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099434: .4byte 0x02037290
+_08099434: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkitem
 
 	thumb_func_start ScrCmd_checkitemtype
@@ -1131,7 +1131,7 @@ ScrCmd_checkitemtype: @ 0x08099438
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099460: .4byte 0x02037290
+_08099460: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkitemtype
 
 	thumb_func_start ScrCmd_givepcitem
@@ -1164,7 +1164,7 @@ ScrCmd_givepcitem: @ 0x08099464
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080994A4: .4byte 0x02037290
+_080994A4: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givepcitem
 
 	thumb_func_start ScrCmd_checkpcitem
@@ -1197,7 +1197,7 @@ ScrCmd_checkpcitem: @ 0x080994A8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080994E8: .4byte 0x02037290
+_080994E8: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkpcitem
 
 	thumb_func_start ScrCmd_givedecoration
@@ -1219,7 +1219,7 @@ ScrCmd_givedecoration: @ 0x080994EC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099514: .4byte 0x02037290
+_08099514: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givedecoration
 
 	thumb_func_start ScrCmd_takedecoration
@@ -1241,7 +1241,7 @@ ScrCmd_takedecoration: @ 0x08099518
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099540: .4byte 0x02037290
+_08099540: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_takedecoration
 
 	thumb_func_start ScrCmd_checkdecorspace
@@ -1263,7 +1263,7 @@ ScrCmd_checkdecorspace: @ 0x08099544
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809956C: .4byte 0x02037290
+_0809956C: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkdecorspace
 
 	thumb_func_start ScrCmd_checkdecor
@@ -1285,7 +1285,7 @@ ScrCmd_checkdecor: @ 0x08099570
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099598: .4byte 0x02037290
+_08099598: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_checkdecor
 
 	thumb_func_start ScrCmd_setflag
@@ -1593,10 +1593,10 @@ ScrCmd_gettime: @ 0x080997A4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080997CC: .4byte 0x02037278
+_080997CC: .4byte gSpecialVar_0x8000
 _080997D0: .4byte 0x03005A50
-_080997D4: .4byte 0x0203727A
-_080997D8: .4byte 0x0203727C
+_080997D4: .4byte gSpecialVar_0x8001
+_080997D8: .4byte gSpecialVar_0x8002
 	thumb_func_end ScrCmd_gettime
 
 	thumb_func_start ScrCmd_setweather
@@ -2405,7 +2405,7 @@ ScrCmd_getpartysize: @ 0x08099E20
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099E38: .4byte 0x02037290
+_08099E38: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_getpartysize
 
 	thumb_func_start ScrCmd_playse
@@ -4291,7 +4291,7 @@ ScrCmd_givemon: @ 0x0809ABDC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AC58: .4byte 0x02037290
+_0809AC58: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givemon
 
 	thumb_func_start ScrCmd_giveegg
@@ -4313,7 +4313,7 @@ ScrCmd_giveegg: @ 0x0809AC5C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AC84: .4byte 0x02037290
+_0809AC84: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_giveegg
 
 	thumb_func_start ScrCmd_setmonmove
@@ -4352,7 +4352,7 @@ ScrCmd_checkpartymove: @ 0x0809ACB4
 	movs r6, #0
 	b _0809AD02
 	.align 2, 0
-_0809ACC8: .4byte 0x02037290
+_0809ACC8: .4byte gSpecialVar_Result
 _0809ACCC:
 	adds r0, r4, #0
 	movs r1, #0x2d
@@ -4372,8 +4372,8 @@ _0809ACCC:
 	strh r5, [r0]
 	b _0809AD22
 	.align 2, 0
-_0809ACF4: .4byte 0x02037290
-_0809ACF8: .4byte 0x02037280
+_0809ACF4: .4byte gSpecialVar_Result
+_0809ACF8: .4byte gSpecialVar_0x8004
 _0809ACFC:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -4488,7 +4488,7 @@ _0809ADC6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809ADD0: .4byte 0x02037290
+_0809ADD0: .4byte gSpecialVar_Result
 _0809ADD4: .4byte 0x03005AEC
 	thumb_func_end ScrCmd_checkmoney
 
@@ -4851,7 +4851,7 @@ ScrCmd_getpricereduction: @ 0x0809B030
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B058: .4byte 0x02037290
+_0809B058: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_getpricereduction
 
 	thumb_func_start ScrCmd_showcontestresults
@@ -5012,7 +5012,7 @@ ScrCmd_checkplayergender: @ 0x0809B164
 	movs r0, #0
 	bx lr
 	.align 2, 0
-_0809B174: .4byte 0x02037290
+_0809B174: .4byte gSpecialVar_Result
 _0809B178: .4byte 0x03005AF0
 	thumb_func_end ScrCmd_checkplayergender
 
@@ -5353,7 +5353,7 @@ ScrCmd_givecoins: @ 0x0809B3F8
 	movs r0, #0
 	b _0809B424
 	.align 2, 0
-_0809B41C: .4byte 0x02037290
+_0809B41C: .4byte gSpecialVar_Result
 _0809B420:
 	ldr r1, _0809B42C
 	movs r0, #1
@@ -5363,7 +5363,7 @@ _0809B424:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B42C: .4byte 0x02037290
+_0809B42C: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_givecoins
 
 	thumb_func_start ScrCmd_takecoins
@@ -5384,7 +5384,7 @@ ScrCmd_takecoins: @ 0x0809B430
 	movs r0, #0
 	b _0809B45C
 	.align 2, 0
-_0809B454: .4byte 0x02037290
+_0809B454: .4byte gSpecialVar_Result
 _0809B458:
 	ldr r1, _0809B464
 	movs r0, #1
@@ -5394,7 +5394,7 @@ _0809B45C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B464: .4byte 0x02037290
+_0809B464: .4byte gSpecialVar_Result
 	thumb_func_end ScrCmd_takecoins
 
 	thumb_func_start ScrCmd_mossdeepgym1
@@ -5550,7 +5550,7 @@ ScrCmd_checkmonobedience: @ 0x0809B554
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B584: .4byte 0x02037290
+_0809B584: .4byte gSpecialVar_Result
 _0809B588: .4byte gPlayerParty
 	thumb_func_end ScrCmd_checkmonobedience
 

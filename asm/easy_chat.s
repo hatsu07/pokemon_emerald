@@ -384,7 +384,7 @@ _0811AD4E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0811AD58: .4byte 0x02037280
+_0811AD58: .4byte gSpecialVar_0x8004
 _0811AD5C: .4byte .LShowEasyChatScreen_JumpTable
 .LShowEasyChatScreen_JumpTable: @ jump table
 	.4byte .LShowEasyChatScreen_Case0 @ case 0
@@ -458,7 +458,7 @@ _0811AE00: .4byte 0x00002BD4
 	b _0811B012
 	.align 2, 0
 _0811AE1C: .4byte 0x03005AEC
-_0811AE20: .4byte 0x02037282
+_0811AE20: .4byte gSpecialVar_0x8005
 _0811AE24: .4byte 0x00002BE0
 .LShowEasyChatScreen_Case6:
 	ldr r0, _0811AE48
@@ -497,9 +497,9 @@ _0811AE50: .4byte 0x00002E2A
 	b _0811B012
 	.align 2, 0
 _0811AE70: .4byte 0x03005AEC
-_0811AE74: .4byte 0x02037282
+_0811AE74: .4byte gSpecialVar_0x8005
 _0811AE78: .4byte 0x000027D0
-_0811AE7C: .4byte 0x02037284
+_0811AE7C: .4byte gSpecialVar_0x8006
 .LShowEasyChatScreen_Case7:
 	ldr r2, _0811AEA4
 	ldr r0, _0811AEA8
@@ -520,9 +520,9 @@ _0811AE7C: .4byte 0x02037284
 	b _0811B012
 	.align 2, 0
 _0811AEA4: .4byte 0x03005AEC
-_0811AEA8: .4byte 0x02037282
+_0811AEA8: .4byte gSpecialVar_0x8005
 _0811AEAC: .4byte 0x000027CC
-_0811AEB0: .4byte 0x02037284
+_0811AEB0: .4byte gSpecialVar_0x8006
 .LShowEasyChatScreen_Case8:
 	ldr r2, _0811AECC
 	ldr r0, _0811AED0
@@ -538,7 +538,7 @@ _0811AEB0: .4byte 0x02037284
 	b _0811B012
 	.align 2, 0
 _0811AECC: .4byte 0x03005AEC
-_0811AED0: .4byte 0x02037282
+_0811AED0: .4byte gSpecialVar_0x8005
 _0811AED4: .4byte 0x000027CE
 .LShowEasyChatScreen_Case9:
 	ldr r4, _0811AEF4
@@ -593,9 +593,9 @@ _0811AF20: .4byte 0x0000FFFF
 	b _0811B012
 	.align 2, 0
 _0811AF48: .4byte 0x03005AEC
-_0811AF4C: .4byte 0x02037282
+_0811AF4C: .4byte gSpecialVar_0x8005
 _0811AF50: .4byte 0x000027CC
-_0811AF54: .4byte 0x02037284
+_0811AF54: .4byte gSpecialVar_0x8006
 .LShowEasyChatScreen_Case12:
 	ldr r2, _0811AF70
 	ldr r0, _0811AF74
@@ -611,7 +611,7 @@ _0811AF54: .4byte 0x02037284
 	b _0811B012
 	.align 2, 0
 _0811AF70: .4byte 0x03005AEC
-_0811AF74: .4byte 0x02037282
+_0811AF74: .4byte gSpecialVar_0x8005
 _0811AF78: .4byte 0x000027E4
 .LShowEasyChatScreen_Case13:
 	ldr r4, _0811AF88
@@ -641,7 +641,7 @@ _0811AF88: .4byte 0x02021C68
 	b _0811B012
 	.align 2, 0
 _0811AFB0: .4byte 0x03005AEC
-_0811AFB4: .4byte 0x02037282
+_0811AFB4: .4byte gSpecialVar_0x8005
 _0811AFB8: .4byte 0x000027CC
 _0811AFBC: .4byte 0x0000FFFF
 .LShowEasyChatScreen_Case15:
@@ -696,7 +696,7 @@ _0811B012:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811B02C: .4byte 0x02037280
+_0811B02C: .4byte gSpecialVar_0x8004
 _0811B030: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end ShowEasyChatScreen
 
@@ -1727,7 +1727,7 @@ _0811B7A8:
 	movs r0, #0x18
 	b _0811B7B6
 	.align 2, 0
-_0811B7AC: .4byte 0x02037290
+_0811B7AC: .4byte gSpecialVar_Result
 _0811B7B0: .4byte 0x02039DE4
 _0811B7B4:
 	movs r0, #0
@@ -1773,7 +1773,7 @@ _0811B7F0:
 	movs r0, #0x18
 	b _0811B80A
 	.align 2, 0
-_0811B804: .4byte 0x02037290
+_0811B804: .4byte gSpecialVar_Result
 _0811B808:
 	movs r0, #0
 _0811B80A:
@@ -1933,7 +1933,7 @@ _0811B904:
 	movs r0, #0x18
 	b _0811B91A
 	.align 2, 0
-_0811B914: .4byte 0x02037290
+_0811B914: .4byte gSpecialVar_Result
 _0811B918:
 	movs r0, #0
 _0811B91A:
@@ -4001,7 +4001,7 @@ _0811C6C0:
 	movs r0, #1
 	b _0811C716
 	.align 2, 0
-_0811C6D0: .4byte 0x02037280
+_0811C6D0: .4byte gSpecialVar_0x8004
 _0811C6D4:
 	bl DidPlayerInputQuestionnairePhrase2
 	adds r1, r0, #0
@@ -4011,13 +4011,13 @@ _0811C6D4:
 	movs r0, #2
 	b _0811C716
 	.align 2, 0
-_0811C6E4: .4byte 0x02037280
+_0811C6E4: .4byte gSpecialVar_0x8004
 _0811C6E8:
 	ldr r0, _0811C6F0
 	strh r1, [r0]
 	b _0811C718
 	.align 2, 0
-_0811C6F0: .4byte 0x02037280
+_0811C6F0: .4byte gSpecialVar_0x8004
 _0811C6F4:
 	bl BufferCurrentPhraseToStringVar2
 	ldr r4, _0811C70C
@@ -4029,7 +4029,7 @@ _0811C6F4:
 	strh r0, [r4]
 	b _0811C718
 	.align 2, 0
-_0811C70C: .4byte 0x02037280
+_0811C70C: .4byte gSpecialVar_0x8004
 _0811C710:
 	bl DidPlayerInputABerryMasterWifePhrase
 	ldr r1, _0811C720
@@ -4040,7 +4040,7 @@ _0811C718:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811C720: .4byte 0x02037280
+_0811C720: .4byte gSpecialVar_0x8004
 	thumb_func_end SetSpecialEasyChatResult
 
 	thumb_func_start DidPlayerInputQuestionnairePhrase1
@@ -9916,7 +9916,7 @@ ShowEasyChatProfile: @ 0x0811F3AC
 	beq _0811F3CE
 	b _0811F438
 	.align 2, 0
-_0811F3C0: .4byte 0x02037280
+_0811F3C0: .4byte gSpecialVar_0x8004
 _0811F3C4:
 	cmp r0, #2
 	beq _0811F40C

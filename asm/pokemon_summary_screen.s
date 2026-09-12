@@ -3735,7 +3735,7 @@ _081C1150:
 _081C118C: .4byte 0x0203CBED
 _081C1190: .4byte 0x0203CBE8
 _081C1194: .4byte 0x000040C6
-_081C1198: .4byte 0x02037282
+_081C1198: .4byte gSpecialVar_0x8005
 _081C119C:
 	movs r0, #0x20
 	bl PlaySE
@@ -3764,7 +3764,7 @@ _081C11CE:
 	bx r0
 	.align 2, 0
 _081C11D4: .4byte 0x0203CBED
-_081C11D8: .4byte 0x02037282
+_081C11D8: .4byte gSpecialVar_0x8005
 	thumb_func_end HandleReplaceMoveInput
 
 	thumb_func_start CanReplaceMove

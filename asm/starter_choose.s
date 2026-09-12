@@ -614,7 +614,7 @@ _081343DE:
 	bl SetMainCallback2
 	b _08134452
 	.align 2, 0
-_081343FC: .4byte 0x02037290
+_081343FC: .4byte gSpecialVar_Result
 _08134400: .4byte 0x03005B60
 _08134404: .4byte 0x03002360
 _08134408:

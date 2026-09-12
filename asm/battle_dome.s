@@ -118,7 +118,7 @@ _0818E704:
 _0818E710: .4byte 0x03005AF0
 _0818E714: .4byte 0x00000CA9
 _0818E718: .4byte 0x000040CE
-_0818E71C: .4byte 0x02037282
+_0818E71C: .4byte gSpecialVar_0x8005
 _0818E720: .4byte .LGetDomeData_JumpTable
 .LGetDomeData_JumpTable: @ jump table
 	.4byte .LGetDomeData_Case0 @ case 0
@@ -145,7 +145,7 @@ _0818E720: .4byte .LGetDomeData_JumpTable
 	strh r0, [r3]
 	b _0818E96C
 	.align 2, 0
-_0818E764: .4byte 0x02037290
+_0818E764: .4byte gSpecialVar_Result
 _0818E768: .4byte 0x03005AF0
 _0818E76C: .4byte 0x00000D0C
 .LGetDomeData_Case1:
@@ -168,7 +168,7 @@ _0818E76C: .4byte 0x00000D0C
 	strh r0, [r4]
 	b _0818E96C
 	.align 2, 0
-_0818E794: .4byte 0x02037290
+_0818E794: .4byte gSpecialVar_Result
 _0818E798: .4byte 0x03005AF0
 _0818E79C: .4byte 0x00000CDC
 _0818E7A0: .4byte gBattleDomeWinStreakFlags
@@ -182,7 +182,7 @@ _0818E7A0: .4byte gBattleDomeWinStreakFlags
 	lsls r0, r0, #0x1f
 	b _0818E91A
 	.align 2, 0
-_0818E7B4: .4byte 0x02037290
+_0818E7B4: .4byte gSpecialVar_Result
 _0818E7B8: .4byte 0x03005AF0
 _0818E7BC: .4byte 0x00000D08
 .LGetDomeData_Case3:
@@ -195,7 +195,7 @@ _0818E7BC: .4byte 0x00000D08
 	lsls r0, r0, #0x1e
 	b _0818E91A
 	.align 2, 0
-_0818E7D0: .4byte 0x02037290
+_0818E7D0: .4byte gSpecialVar_Result
 _0818E7D4: .4byte 0x03005AF0
 _0818E7D8: .4byte 0x00000D08
 .LGetDomeData_Case4:
@@ -206,7 +206,7 @@ _0818E7D8: .4byte 0x00000D08
 	adds r0, r0, r2
 	b _0818E916
 	.align 2, 0
-_0818E7E8: .4byte 0x02037290
+_0818E7E8: .4byte gSpecialVar_Result
 _0818E7EC: .4byte 0x03005AF0
 _0818E7F0: .4byte 0x00000D08
 .LGetDomeData_Case5:
@@ -219,7 +219,7 @@ _0818E7F0: .4byte 0x00000D08
 	lsls r0, r0, #0x1c
 	b _0818E91A
 	.align 2, 0
-_0818E804: .4byte 0x02037290
+_0818E804: .4byte gSpecialVar_Result
 _0818E808: .4byte 0x03005AF0
 _0818E80C: .4byte 0x00000D08
 .LGetDomeData_Case6:
@@ -241,7 +241,7 @@ _0818E80C: .4byte 0x00000D08
 	b _0818E91A
 	.align 2, 0
 _0818E834: .4byte 0x000040CE
-_0818E838: .4byte 0x02037290
+_0818E838: .4byte gSpecialVar_Result
 _0818E83C: .4byte 0x03005AF0
 _0818E840: .4byte 0x00000D08
 _0818E844:
@@ -254,7 +254,7 @@ _0818E844:
 	lsls r0, r0, #0x1b
 	b _0818E91A
 	.align 2, 0
-_0818E854: .4byte 0x02037290
+_0818E854: .4byte gSpecialVar_Result
 _0818E858: .4byte 0x03005AF0
 _0818E85C: .4byte 0x00000D08
 _0818E860:
@@ -269,7 +269,7 @@ _0818E860:
 	lsls r0, r0, #0x1e
 	b _0818E91A
 	.align 2, 0
-_0818E874: .4byte 0x02037290
+_0818E874: .4byte gSpecialVar_Result
 _0818E878: .4byte 0x03005AF0
 _0818E87C: .4byte 0x00000D08
 _0818E880:
@@ -282,7 +282,7 @@ _0818E880:
 	lsls r0, r0, #0x1f
 	b _0818E91A
 	.align 2, 0
-_0818E890: .4byte 0x02037290
+_0818E890: .4byte gSpecialVar_Result
 _0818E894: .4byte 0x03005AF0
 _0818E898: .4byte 0x00000D08
 .LGetDomeData_Case7:
@@ -305,7 +305,7 @@ _0818E898: .4byte 0x00000D08
 	b _0818E96C
 	.align 2, 0
 _0818E8C0: .4byte 0x000040CE
-_0818E8C4: .4byte 0x02037290
+_0818E8C4: .4byte gSpecialVar_Result
 _0818E8C8: .4byte 0x03005AF0
 _0818E8CC: .4byte 0x00000D08
 _0818E8D0:
@@ -318,7 +318,7 @@ _0818E8D0:
 	lsls r0, r0, #0x19
 	b _0818E91A
 	.align 2, 0
-_0818E8E0: .4byte 0x02037290
+_0818E8E0: .4byte gSpecialVar_Result
 _0818E8E4: .4byte 0x03005AF0
 _0818E8E8: .4byte 0x00000D08
 _0818E8EC:
@@ -333,7 +333,7 @@ _0818E8EC:
 	lsls r0, r0, #0x1c
 	b _0818E91A
 	.align 2, 0
-_0818E900: .4byte 0x02037290
+_0818E900: .4byte gSpecialVar_Result
 _0818E904: .4byte 0x03005AF0
 _0818E908: .4byte 0x00000D08
 _0818E90C:
@@ -350,7 +350,7 @@ _0818E91A:
 	strh r0, [r1]
 	b _0818E96C
 	.align 2, 0
-_0818E920: .4byte 0x02037290
+_0818E920: .4byte gSpecialVar_Result
 _0818E924: .4byte 0x03005AF0
 _0818E928: .4byte 0x00000D08
 .LGetDomeData_Case8:
@@ -390,7 +390,7 @@ _0818E96C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E974: .4byte 0x02037290
+_0818E974: .4byte gSpecialVar_Result
 _0818E978: .4byte 0x03005AF0
 _0818E97C: .4byte 0x00000D0A
 _0818E980: .4byte 0x0000FFFD
@@ -425,7 +425,7 @@ _0818E9A8:
 _0818E9B4: .4byte 0x03005AF0
 _0818E9B8: .4byte 0x00000CA9
 _0818E9BC: .4byte 0x000040CE
-_0818E9C0: .4byte 0x02037282
+_0818E9C0: .4byte gSpecialVar_0x8005
 _0818E9C4: .4byte .LSetDomeData_JumpTable
 .LSetDomeData_JumpTable: @ jump table
 	.4byte .LSetDomeData_Case0 @ case 0
@@ -453,7 +453,7 @@ _0818E9C4: .4byte .LSetDomeData_JumpTable
 	.align 2, 0
 _0818EA04: .4byte 0x03005AF0
 _0818EA08: .4byte 0x00000D0C
-_0818EA0C: .4byte 0x02037284
+_0818EA0C: .4byte gSpecialVar_0x8006
 .LSetDomeData_Case1:
 	ldr r0, _0818EA34
 	ldrh r0, [r0]
@@ -474,7 +474,7 @@ _0818EA0C: .4byte 0x02037284
 	str r0, [r2]
 	b _0818EC7A
 	.align 2, 0
-_0818EA34: .4byte 0x02037284
+_0818EA34: .4byte gSpecialVar_0x8006
 _0818EA38: .4byte 0x03005AF0
 _0818EA3C: .4byte 0x00000CDC
 _0818EA40: .4byte gBattleDomeWinStreakFlags
@@ -512,7 +512,7 @@ _0818EA68: .4byte gBattleDomeWinStreakMasks
 	b _0818EBD0
 	.align 2, 0
 _0818EA84: .4byte 0x03005AF0
-_0818EA88: .4byte 0x02037284
+_0818EA88: .4byte gSpecialVar_0x8006
 _0818EA8C: .4byte 0x00000D08
 .LSetDomeData_Case3:
 	ldr r0, _0818EAAC
@@ -530,7 +530,7 @@ _0818EA8C: .4byte 0x00000D08
 	b _0818EC50
 	.align 2, 0
 _0818EAAC: .4byte 0x03005AF0
-_0818EAB0: .4byte 0x02037284
+_0818EAB0: .4byte gSpecialVar_0x8006
 _0818EAB4: .4byte 0x00000D08
 .LSetDomeData_Case4:
 	ldr r0, _0818EAC8
@@ -542,7 +542,7 @@ _0818EAB4: .4byte 0x00000D08
 	b _0818EC44
 	.align 2, 0
 _0818EAC8: .4byte 0x03005AF0
-_0818EACC: .4byte 0x02037284
+_0818EACC: .4byte gSpecialVar_0x8006
 _0818EAD0: .4byte 0x00000D08
 .LSetDomeData_Case5:
 	ldr r0, _0818EAF0
@@ -560,7 +560,7 @@ _0818EAD0: .4byte 0x00000D08
 	b _0818EC50
 	.align 2, 0
 _0818EAF0: .4byte 0x03005AF0
-_0818EAF4: .4byte 0x02037284
+_0818EAF4: .4byte gSpecialVar_0x8006
 _0818EAF8: .4byte 0x00000D08
 .LSetDomeData_Case6:
 	ldr r0, _0818EB28
@@ -586,7 +586,7 @@ _0818EAF8: .4byte 0x00000D08
 	.align 2, 0
 _0818EB28: .4byte 0x000040CE
 _0818EB2C: .4byte 0x03005AF0
-_0818EB30: .4byte 0x02037284
+_0818EB30: .4byte gSpecialVar_0x8006
 _0818EB34: .4byte 0x00000D08
 _0818EB38:
 	ldr r0, _0818EB50
@@ -603,7 +603,7 @@ _0818EB38:
 	b _0818EC50
 	.align 2, 0
 _0818EB50: .4byte 0x03005AF0
-_0818EB54: .4byte 0x02037284
+_0818EB54: .4byte gSpecialVar_0x8006
 _0818EB58: .4byte 0x00000D08
 _0818EB5C:
 	cmp r4, #0
@@ -623,7 +623,7 @@ _0818EB5C:
 	b _0818EC50
 	.align 2, 0
 _0818EB7C: .4byte 0x03005AF0
-_0818EB80: .4byte 0x02037284
+_0818EB80: .4byte gSpecialVar_0x8006
 _0818EB84: .4byte 0x00000D08
 _0818EB88:
 	ldr r0, _0818EBA0
@@ -640,7 +640,7 @@ _0818EB88:
 	b _0818EBD0
 	.align 2, 0
 _0818EBA0: .4byte 0x03005AF0
-_0818EBA4: .4byte 0x02037284
+_0818EBA4: .4byte gSpecialVar_0x8006
 _0818EBA8: .4byte 0x00000D08
 .LSetDomeData_Case7:
 	ldr r0, _0818EBD8
@@ -668,7 +668,7 @@ _0818EBD0:
 	.align 2, 0
 _0818EBD8: .4byte 0x000040CE
 _0818EBDC: .4byte 0x03005AF0
-_0818EBE0: .4byte 0x02037284
+_0818EBE0: .4byte gSpecialVar_0x8006
 _0818EBE4: .4byte 0x00000D08
 _0818EBE8:
 	ldr r0, _0818EC00
@@ -685,7 +685,7 @@ _0818EBE8:
 	b _0818EC50
 	.align 2, 0
 _0818EC00: .4byte 0x03005AF0
-_0818EC04: .4byte 0x02037284
+_0818EC04: .4byte gSpecialVar_0x8006
 _0818EC08: .4byte 0x00000D08
 _0818EC0C:
 	cmp r4, #0
@@ -705,7 +705,7 @@ _0818EC0C:
 	b _0818EC50
 	.align 2, 0
 _0818EC2C: .4byte 0x03005AF0
-_0818EC30: .4byte 0x02037284
+_0818EC30: .4byte gSpecialVar_0x8006
 _0818EC34: .4byte 0x00000D08
 _0818EC38:
 	ldr r0, _0818EC58
@@ -728,7 +728,7 @@ _0818EC50:
 	b _0818EC7A
 	.align 2, 0
 _0818EC58: .4byte 0x03005AF0
-_0818EC5C: .4byte 0x02037284
+_0818EC5C: .4byte gSpecialVar_0x8006
 _0818EC60: .4byte 0x00000D08
 .LSetDomeData_Case8:
 	ldr r0, _0818EC80
@@ -3209,7 +3209,7 @@ SaveDomeChallenge: @ 0x0818FF54
 	bx r0
 	.align 2, 0
 _0818FF88: .4byte 0x03005AF0
-_0818FF8C: .4byte 0x02037282
+_0818FF8C: .4byte gSpecialVar_0x8005
 _0818FF90: .4byte 0x00000CA8
 _0818FF94: .4byte 0x00000CA9
 	thumb_func_end SaveDomeChallenge
@@ -10468,7 +10468,7 @@ ResolveDomeRoundWinners: @ 0x0819395C
 	bl DecideRoundWinners
 	b _08193A8E
 	.align 2, 0
-_081939D8: .4byte 0x02037282
+_081939D8: .4byte gSpecialVar_0x8005
 _081939DC: .4byte 0x0203886A
 _081939E0: .4byte 0x03005AF0
 _081939E4: .4byte 0x00000D25
@@ -12538,7 +12538,7 @@ GetPlayerSeededBeforeOpponent: @ 0x08194AC0
 	.align 2, 0
 _08194ADC: .4byte 0x0203886A
 _08194AE0: .4byte 0x000003FF
-_08194AE4: .4byte 0x02037290
+_08194AE4: .4byte gSpecialVar_Result
 _08194AE8:
 	ldr r1, _08194AF4
 	movs r0, #2
@@ -12548,7 +12548,7 @@ _08194AEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08194AF4: .4byte 0x02037290
+_08194AF4: .4byte gSpecialVar_Result
 	thumb_func_end GetPlayerSeededBeforeOpponent
 
 	thumb_func_start BufferLastDomeWinnerName

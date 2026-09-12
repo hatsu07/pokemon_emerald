@@ -613,7 +613,7 @@ SetUpFieldMove_SecretPower: @ 0x080FA874
 	ldr r0, _080FA8DC
 	b _080FA930
 	.align 2, 0
-_080FA8C8: .4byte 0x02037290
+_080FA8C8: .4byte gSpecialVar_Result
 _080FA8CC: .4byte 0x0203A80C
 _080FA8D0: .4byte 0x03005B10
 _080FA8D4: .4byte FieldCallback_PrepareFadeInFromMenu
@@ -2199,7 +2199,7 @@ _080FB568: .4byte 0x000002F6
 _080FB56C: .4byte 0x02021C40
 _080FB570: .4byte 0x02021C54
 _080FB574: .4byte gText_Gold
-_080FB578: .4byte 0x02037290
+_080FB578: .4byte gSpecialVar_Result
 _080FB57C: .4byte 0x00004054
 _080FB580: .4byte 0x000040EE
 _080FB584:
@@ -2229,7 +2229,7 @@ _080FB584:
 _080FB5B8: .4byte 0x02021C40
 _080FB5BC: .4byte 0x02021C54
 _080FB5C0: .4byte gText_Silver
-_080FB5C4: .4byte 0x02037290
+_080FB5C4: .4byte gSpecialVar_Result
 _080FB5C8: .4byte 0x00004054
 _080FB5CC: .4byte 0x000040EE
 _080FB5D0:
@@ -2237,7 +2237,7 @@ _080FB5D0:
 	movs r0, #1
 	b _080FB5E0
 	.align 2, 0
-_080FB5D8: .4byte 0x02037290
+_080FB5D8: .4byte gSpecialVar_Result
 _080FB5DC:
 	ldr r1, _080FB608
 	movs r0, #2
@@ -2261,7 +2261,7 @@ _080FB5FA:
 	bl VarSet
 	b _080FB63E
 	.align 2, 0
-_080FB608: .4byte 0x02037290
+_080FB608: .4byte gSpecialVar_Result
 _080FB60C: .4byte 0x00004054
 _080FB610: .4byte 0x000040EE
 _080FB614:
@@ -2289,7 +2289,7 @@ _080FB63E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB648: .4byte 0x02037290
+_080FB648: .4byte gSpecialVar_Result
 _080FB64C: .4byte 0x00004054
 _080FB650: .4byte 0x000040EE
 	thumb_func_end GetShieldToyTVDecorationInfo

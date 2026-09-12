@@ -648,7 +648,7 @@ BufferTrendyPhraseString: @ 0x081229A4
 	bx r0
 	.align 2, 0
 _081229C4: .4byte 0x03005AEC
-_081229C8: .4byte 0x02037280
+_081229C8: .4byte gSpecialVar_0x8004
 _081229CC: .4byte 0x02021C40
 _081229D0: .4byte 0x00002E6C
 	thumb_func_end BufferTrendyPhraseString
@@ -701,7 +701,7 @@ _08122A28: .4byte 0x00002E68
 _08122A2C: .4byte 0x00002E70
 _08122A30: .4byte 0x00002E69
 _08122A34: .4byte 0x00002E71
-_08122A38: .4byte 0x02037290
+_08122A38: .4byte gSpecialVar_Result
 	thumb_func_end TrendyPhraseIsOld
 
 	thumb_func_start GetDewfordHallPaintingNameIndex
@@ -721,7 +721,7 @@ GetDewfordHallPaintingNameIndex: @ 0x08122A3C
 	strh r0, [r2]
 	bx lr
 	.align 2, 0
-_08122A58: .4byte 0x02037290
+_08122A58: .4byte gSpecialVar_Result
 _08122A5C: .4byte 0x03005AEC
 _08122A60: .4byte 0x00002E6C
 	thumb_func_end GetDewfordHallPaintingNameIndex

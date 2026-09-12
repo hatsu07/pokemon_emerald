@@ -279,7 +279,7 @@ Special_FaceSelectedObjectToPlayer: @ 0x08097EFC
 	.align 2, 0
 _08097F18: .4byte 0x03005B50
 _08097F1C: .4byte gObjectEvents
-_08097F20: .4byte 0x02037294
+_08097F20: .4byte gSpecialVar_Facing
 	thumb_func_end Special_FaceSelectedObjectToPlayer
 
 	thumb_func_start Special_ClearSelectedObjectHeldMovement
