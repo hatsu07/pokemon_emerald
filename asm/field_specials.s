@@ -44,9 +44,9 @@ ResetCyclingRoadChallengeData: @ 0x08137D5C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08137D70: .4byte 0x0203A820
-_08137D74: .4byte 0x0203A821
-_08137D78: .4byte 0x0203A824
+_08137D70: .4byte gBikeCyclingChallenge
+_08137D74: .4byte gBikeCollisions
+_08137D78: .4byte sBikeCyclingTimer
 	thumb_func_end ResetCyclingRoadChallengeData
 
 	thumb_func_start Special_BeginCyclingRoadChallenge
@@ -63,9 +63,9 @@ Special_BeginCyclingRoadChallenge: @ 0x08137D7C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08137D94: .4byte 0x0203A820
-_08137D98: .4byte 0x0203A821
-_08137D9C: .4byte 0x0203A824
+_08137D94: .4byte gBikeCyclingChallenge
+_08137D98: .4byte gBikeCollisions
+_08137D9C: .4byte sBikeCyclingTimer
 _08137DA0: .4byte 0x03002360
 	thumb_func_end Special_BeginCyclingRoadChallenge
 
@@ -249,8 +249,8 @@ FinishCyclingRoadChallenge: @ 0x08137EDC
 	bx r0
 	.align 2, 0
 _08137F00: .4byte 0x03002360
-_08137F04: .4byte 0x0203A824
-_08137F08: .4byte 0x0203A821
+_08137F04: .4byte sBikeCyclingTimer
+_08137F08: .4byte gBikeCollisions
 	thumb_func_end FinishCyclingRoadChallenge
 
 	thumb_func_start RecordCyclingRoadResults
@@ -1570,8 +1570,8 @@ PetalburgGymSpecial1: @ 0x08138954
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138974: .4byte 0x0203A828
-_08138978: .4byte 0x0203A829
+_08138974: .4byte sSlidingDoorNextFrameCounter
+_08138978: .4byte sSlidingDoorFrame
 _0813897C: .4byte Task_PetalburgGym
 	thumb_func_end PetalburgGymSpecial1
 
@@ -1611,8 +1611,8 @@ Task_PetalburgGym: @ 0x08138980
 	b _081389E0
 	.align 2, 0
 _081389C8: .4byte gFieldSpecialsData_085925C4
-_081389CC: .4byte 0x0203A829
-_081389D0: .4byte 0x0203A828
+_081389CC: .4byte sSlidingDoorFrame
+_081389D0: .4byte sSlidingDoorNextFrameCounter
 _081389D4: .4byte gSpecialVar_0x8004
 _081389D8: .4byte gFieldSpecialsData_085925CA
 _081389DC:
@@ -3924,8 +3924,8 @@ GetDeptStoreDefaultFloorChoice: @ 0x08139A68
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08139A98: .4byte 0x0203A82C
-_08139A9C: .4byte 0x0203A82E
+_08139A98: .4byte sLilycoveDeptStore_NeverRead
+_08139A9C: .4byte sLilycoveDeptStore_DefaultFloorChoice
 _08139AA0: .4byte 0x03005AEC
 _08139AA4: .4byte .LGetDeptStoreDefaultFloorChoice_JumpTable
 .LGetDeptStoreDefaultFloorChoice_JumpTable: @ jump table
@@ -4127,7 +4127,7 @@ ShowDeptStoreElevatorFloorSelect: @ 0x08139BD4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139C38: .4byte 0x0203A82A
+_08139C38: .4byte sTutorMoveAndElevatorWindowId
 _08139C3C: .4byte gFieldSpecialsData_08592608
 _08139C40: .4byte gText_ElevatorNowOn
 _08139C44: .4byte sDeptStoreFloorNames
@@ -4147,7 +4147,7 @@ CloseDeptStoreElevatorWindow: @ 0x08139C4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139C64: .4byte 0x0203A82A
+_08139C64: .4byte sTutorMoveAndElevatorWindowId
 	thumb_func_end CloseDeptStoreElevatorWindow
 
 	thumb_func_start FieldSpecial_MoveElevatorWindowLights
@@ -5129,10 +5129,10 @@ _0813A3CE:
 	bx r0
 	.align 2, 0
 _0813A410: .4byte 0x03005B60
-_0813A414: .4byte 0x0203A834
-_0813A418: .4byte 0x0203A838
-_0813A41C: .4byte 0x0203A830
-_0813A420: .4byte 0x0203A836
+_0813A414: .4byte sScrollableMultichoice_ScrollOffset
+_0813A418: .4byte sScrollableMultichoice_ItemSpriteId
+_0813A41C: .4byte sScrollableMultichoice_ListMenuItem
+_0813A420: .4byte sFrontierExchangeCorner_NeverRead
 _0813A424: .4byte gFieldSpecialsData_0859274C
 _0813A428: .4byte gSpecialVar_0x8004
 _0813A42C: .4byte 0x03005F10
@@ -5169,7 +5169,7 @@ InitScrollableMultichoice: @ 0x0813A434
 	bx lr
 	.align 2, 0
 _0813A468: .4byte 0x03005F10
-_0813A46C: .4byte 0x0203A830
+_0813A46C: .4byte sScrollableMultichoice_ListMenuItem
 _0813A470: .4byte ScrollableMultichoice_MoveCursor
 	thumb_func_end InitScrollableMultichoice
 
@@ -5228,8 +5228,8 @@ _0813A4DC:
 	.align 2, 0
 _0813A4E4: .4byte ScrollableMultichoice_ProcessInput
 _0813A4E8: .4byte 0x03005B60
-_0813A4EC: .4byte 0x0203A834
-_0813A4F0: .4byte 0x0203A836
+_0813A4EC: .4byte sScrollableMultichoice_ScrollOffset
+_0813A4F0: .4byte sFrontierExchangeCorner_NeverRead
 	thumb_func_end ScrollableMultichoice_MoveCursor
 
 	thumb_func_start ScrollableMultichoice_ProcessInput
@@ -5360,7 +5360,7 @@ CloseScrollableMultichoice: @ 0x0813A578
 	bx r0
 	.align 2, 0
 _0813A600: .4byte 0x03005B60
-_0813A604: .4byte 0x0203A830
+_0813A604: .4byte sScrollableMultichoice_ListMenuItem
 	thumb_func_end CloseScrollableMultichoice
 
 	thumb_func_start Task_ScrollableMultichoice_WaitReturnToList
@@ -5525,7 +5525,7 @@ _0813A72C:
 	.align 2, 0
 _0813A734: .4byte 0x03005B60
 _0813A738: .4byte gFieldSpecialsData_08592A8C
-_0813A73C: .4byte 0x0203A834
+_0813A73C: .4byte sScrollableMultichoice_ScrollOffset
 	thumb_func_end ScrollableMultichoice_UpdateScrollArrows
 
 	thumb_func_start ScrollableMultichoice_RemoveScrollArrows
@@ -5813,7 +5813,7 @@ ShowBattlePointsWindow: @ 0x0813A904
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A974: .4byte 0x0203A839
+_0813A974: .4byte sBattlePointsWindowId
 _0813A978: .4byte gFieldSpecialsData_08592B78
 _0813A97C: .4byte gText_BP
 _0813A980: .4byte 0x02021C40
@@ -5853,7 +5853,7 @@ UpdateBattlePointsWindow: @ 0x0813A98C
 _0813A9C4: .4byte 0x02021C40
 _0813A9C8: .4byte 0x03005AF0
 _0813A9CC: .4byte 0x00000EB8
-_0813A9D0: .4byte 0x0203A839
+_0813A9D0: .4byte sBattlePointsWindowId
 	thumb_func_end UpdateBattlePointsWindow
 
 	thumb_func_start CloseBattlePointsWindow
@@ -5869,7 +5869,7 @@ CloseBattlePointsWindow: @ 0x0813A9D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A9EC: .4byte 0x0203A839
+_0813A9EC: .4byte sBattlePointsWindowId
 	thumb_func_end CloseBattlePointsWindow
 
 	thumb_func_start TakeFrontierBattlePoints
@@ -5957,7 +5957,7 @@ ShowFrontierExchangeCornerItemIconWindow: @ 0x0813AA64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AA88: .4byte 0x0203A83A
+_0813AA88: .4byte sFrontierExchangeCorner_ItemIconWindowId
 _0813AA8C: .4byte gFieldSpecialsData_08592B80
 	thumb_func_end ShowFrontierExchangeCornerItemIconWindow
 
@@ -5974,7 +5974,7 @@ CloseFrontierExchangeCornerItemIconWindow: @ 0x0813AA90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AAA8: .4byte 0x0203A83A
+_0813AAA8: .4byte sFrontierExchangeCorner_ItemIconWindowId
 	thumb_func_end CloseFrontierExchangeCornerItemIconWindow
 
 	thumb_func_start FillFrontierExchangeCornerWindowAndItemIcon
@@ -6095,7 +6095,7 @@ _0813AB78:
 	b _0813AC0E
 	.align 2, 0
 _0813ABA0: .4byte 0x0000157C
-_0813ABA4: .4byte 0x0203A838
+_0813ABA4: .4byte sScrollableMultichoice_ItemSpriteId
 _0813ABA8:
 	ldr r1, _0813ABD8
 	lsls r0, r5, #2
@@ -6206,7 +6206,7 @@ _0813AC7E:
 	bx r0
 	.align 2, 0
 _0813AC84: .4byte 0x0000157C
-_0813AC88: .4byte 0x0203A838
+_0813AC88: .4byte sScrollableMultichoice_ItemSpriteId
 _0813AC8C: .4byte 0x020205AC
 	thumb_func_end ShowFrontierExchangeCornerItemIcon
 
@@ -6238,7 +6238,7 @@ _0813ACBC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813ACC0: .4byte 0x0203A838
+_0813ACC0: .4byte sScrollableMultichoice_ItemSpriteId
 _0813ACC4: .4byte 0x020205AC
 	thumb_func_end HideFrontierExchangeCornerItemIcon
 
@@ -6317,7 +6317,7 @@ _0813AD5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AD64: .4byte 0x0203A82A
+_0813AD64: .4byte sTutorMoveAndElevatorWindowId
 _0813AD68: .4byte gFieldSpecialsData_08592C7C
 	thumb_func_end ShowBattleFrontierTutorWindow
 
@@ -6363,7 +6363,7 @@ ShowBattleFrontierTutorMoveDescription: @ 0x0813AD6C
 	bl AddTextPrinterParameterized
 	b _0813ADE4
 	.align 2, 0
-_0813ADC0: .4byte 0x0203A82A
+_0813ADC0: .4byte sTutorMoveAndElevatorWindowId
 _0813ADC4: .4byte sBattleFrontier_TutorMoveDescriptions2
 _0813ADC8:
 	ldrb r0, [r4]
@@ -6401,7 +6401,7 @@ CloseBattleFrontierTutorWindow: @ 0x0813ADF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AE08: .4byte 0x0203A82A
+_0813AE08: .4byte sTutorMoveAndElevatorWindowId
 	thumb_func_end CloseBattleFrontierTutorWindow
 
 	thumb_func_start ScrollableMultichoice_RedrawPersistentMenu
@@ -6639,7 +6639,7 @@ _0813AFEE:
 	.align 2, 0
 _0813AFF4: .4byte Task_ScrollableMultichoice_WaitReturnToList
 _0813AFF8: .4byte 0x03005B60
-_0813AFFC: .4byte 0x0203A830
+_0813AFFC: .4byte sScrollableMultichoice_ListMenuItem
 	thumb_func_end ScrollableMultichoice_ClosePersistentMenu
 
 	thumb_func_start DoDeoxysRockInteraction
@@ -6924,7 +6924,7 @@ set_unknown_box_id: @ 0x0813B23C
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0813B244: .4byte 0x0203A83B
+_0813B244: .4byte sPCBoxToSendMon
 	thumb_func_end set_unknown_box_id
 
 	thumb_func_start get_unknown_box_id
@@ -6933,7 +6933,7 @@ get_unknown_box_id: @ 0x0813B248
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0813B250: .4byte 0x0203A83B
+_0813B250: .4byte sPCBoxToSendMon
 	thumb_func_end get_unknown_box_id
 
 	thumb_func_start ShouldShowBoxWasFullMessage
@@ -7365,7 +7365,7 @@ _0813B58A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B590: .4byte 0x0203A83C
+_0813B590: .4byte sBattleTowerMultiBattleTypeFlags
 _0813B594: .4byte 0x02022C90
 _0813B598: .4byte 0x030031C4
 _0813B59C: .4byte Task_ReconnectWithLinkPlayers
@@ -7660,7 +7660,7 @@ _0813B7FE:
 	.align 2, 0
 _0813B804: .4byte 0x0300319C
 _0813B808: .4byte 0x02022C90
-_0813B80C: .4byte 0x0203A83C
+_0813B80C: .4byte sBattleTowerMultiBattleTypeFlags
 	thumb_func_end Task_LinkRetireStatusWithBattleTowerPartner
 
 	thumb_func_start Script_DoRayquazaScene

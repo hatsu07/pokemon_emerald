@@ -1918,8 +1918,8 @@ _0811A7B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A7BC: .4byte 0x0203A820
-_0811A7C0: .4byte 0x0203A821
+_0811A7BC: .4byte gBikeCyclingChallenge
+_0811A7C0: .4byte gBikeCollisions
 	thumb_func_end Bike_TryAdvanceCyclingRoadCollisions
 
 	thumb_func_start CanBikeFaceDirOnMetatile
