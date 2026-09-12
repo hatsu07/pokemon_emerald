@@ -223,7 +223,7 @@ ScrCmd_setvaddress: @ 0x08098DA4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08098DBC: .4byte 0x02037264
+_08098DBC: .4byte sAddressOffset
 	thumb_func_end ScrCmd_setvaddress
 
 	thumb_func_start ScrCmd_vgoto
@@ -242,7 +242,7 @@ ScrCmd_vgoto: @ 0x08098DC0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08098DE0: .4byte 0x02037264
+_08098DE0: .4byte sAddressOffset
 	thumb_func_end ScrCmd_vgoto
 
 	thumb_func_start ScrCmd_vcall
@@ -261,7 +261,7 @@ ScrCmd_vcall: @ 0x08098DE4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08098E04: .4byte 0x02037264
+_08098E04: .4byte sAddressOffset
 	thumb_func_end ScrCmd_vcall
 
 	thumb_func_start ScrCmd_vgoto_if
@@ -295,7 +295,7 @@ _08098E3A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08098E44: .4byte 0x02037264
+_08098E44: .4byte sAddressOffset
 _08098E48: .4byte gScrcmdData_084E8904
 	thumb_func_end ScrCmd_vgoto_if
 
@@ -330,7 +330,7 @@ _08098E7E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08098E88: .4byte 0x02037264
+_08098E88: .4byte sAddressOffset
 _08098E8C: .4byte gScrcmdData_084E8904
 	thumb_func_end ScrCmd_vcall_if
 
@@ -476,7 +476,7 @@ ScrCmd_returnram: @ 0x08098F88
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08098F98: .4byte 0x02037260
+_08098F98: .4byte gRamScriptRetAddr
 	thumb_func_end ScrCmd_returnram
 
 	thumb_func_start ScrCmd_killscript
@@ -1508,7 +1508,7 @@ RunPauseTimer: @ 0x0809971C
 	movs r0, #0
 	b _08099736
 	.align 2, 0
-_08099730: .4byte 0x02037268
+_08099730: .4byte sPauseCounter
 _08099734:
 	movs r0, #1
 _08099736:
@@ -1532,7 +1532,7 @@ ScrCmd_delay: @ 0x0809973C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099758: .4byte 0x02037268
+_08099758: .4byte sPauseCounter
 _0809975C: .4byte RunPauseTimer
 	thumb_func_end ScrCmd_delay
 
@@ -2623,7 +2623,7 @@ ScrCmd_applymovement: @ 0x08099F70
 	bx r1
 	.align 2, 0
 _08099FAC: .4byte 0x03005AEC
-_08099FB0: .4byte 0x0203726A
+_08099FB0: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_applymovement
 
 	thumb_func_start ScrCmd_applymovement_at
@@ -2657,7 +2657,7 @@ ScrCmd_applymovement_at: @ 0x08099FB4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08099FF4: .4byte 0x0203726A
+_08099FF4: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_applymovement_at
 
 	thumb_func_start WaitForMovementFinish
@@ -2675,9 +2675,9 @@ WaitForMovementFinish: @ 0x08099FF8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A014: .4byte 0x0203726A
-_0809A018: .4byte 0x0203726E
-_0809A01C: .4byte 0x0203726C
+_0809A014: .4byte sMovingNpcId
+_0809A018: .4byte sMovingNpcMapNum
+_0809A01C: .4byte sMovingNpcMapGroup
 	thumb_func_end WaitForMovementFinish
 
 	thumb_func_start ScrCmd_waitmovement
@@ -2713,10 +2713,10 @@ _0809A03C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A060: .4byte 0x0203726A
-_0809A064: .4byte 0x0203726C
+_0809A060: .4byte sMovingNpcId
+_0809A064: .4byte sMovingNpcMapGroup
 _0809A068: .4byte 0x03005AEC
-_0809A06C: .4byte 0x0203726E
+_0809A06C: .4byte sMovingNpcMapNum
 _0809A070: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement
 
@@ -2754,9 +2754,9 @@ _0809A090:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A0B8: .4byte 0x0203726A
-_0809A0BC: .4byte 0x0203726C
-_0809A0C0: .4byte 0x0203726E
+_0809A0B8: .4byte sMovingNpcId
+_0809A0BC: .4byte sMovingNpcMapGroup
+_0809A0C0: .4byte sMovingNpcMapNum
 _0809A0C4: .4byte WaitForMovementFinish
 	thumb_func_end ScrCmd_waitmovement_at
 
@@ -3876,7 +3876,7 @@ ScrCmd_vmessage: @ 0x0809A8F0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A908: .4byte 0x02037264
+_0809A908: .4byte sAddressOffset
 	thumb_func_end ScrCmd_vmessage
 
 	thumb_func_start ScrCmd_buffermovename
@@ -4175,7 +4175,7 @@ ScrCmd_vloadword: @ 0x0809AB48
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AB64: .4byte 0x02037264
+_0809AB64: .4byte sAddressOffset
 _0809AB68: .4byte 0x02021C7C
 	thumb_func_end ScrCmd_vloadword
 
@@ -4201,7 +4201,7 @@ ScrCmd_vbufferstring: @ 0x0809AB6C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AB98: .4byte 0x02037264
+_0809AB98: .4byte sAddressOffset
 _0809AB9C: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_vbufferstring
 
@@ -4916,7 +4916,7 @@ ScrCmd_dofieldeffect: @ 0x0809B0A4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B0C8: .4byte 0x02037270
+_0809B0C8: .4byte sFieldEffectScriptId
 	thumb_func_end ScrCmd_dofieldeffect
 
 	thumb_func_start ScrCmd_setfieldeffectarg
@@ -4956,7 +4956,7 @@ WaitForFieldEffectFinish: @ 0x0809B0FC
 	movs r0, #0
 	b _0809B116
 	.align 2, 0
-_0809B110: .4byte 0x02037270
+_0809B110: .4byte sFieldEffectScriptId
 _0809B114:
 	movs r0, #1
 _0809B116:
@@ -4983,7 +4983,7 @@ ScrCmd_waitfieldeffect: @ 0x0809B11C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B140: .4byte 0x02037270
+_0809B140: .4byte sFieldEffectScriptId
 _0809B144: .4byte WaitForFieldEffectFinish
 	thumb_func_end ScrCmd_waitfieldeffect
 
@@ -5413,7 +5413,7 @@ ScrCmd_mossdeepgym1: @ 0x0809B468
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B488: .4byte 0x0203726A
+_0809B488: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_mossdeepgym1
 
 	thumb_func_start ScrCmd_turnrotatingtileobjects
@@ -5574,7 +5574,7 @@ _0809B5A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B5B0: .4byte 0x02037260
+_0809B5B0: .4byte gRamScriptRetAddr
 	thumb_func_end ScrCmd_gotoram
 
 	thumb_func_start ScrCmd_warpD1
@@ -5762,7 +5762,7 @@ SetMovingNpcId: @ 0x0809B720
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_0809B728: .4byte 0x0203726A
+_0809B728: .4byte sMovingNpcId
 	thumb_func_end SetMovingNpcId
 
 	thumb_func_start ScrCmd_warpE0

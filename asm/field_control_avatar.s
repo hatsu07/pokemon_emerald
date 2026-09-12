@@ -1672,7 +1672,7 @@ RestartWildEncounterImmunitySteps: @ 0x0809C4B4
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0809C4BC: .4byte 0x02037274
+_0809C4BC: .4byte sWildEncounterImmunitySteps
 	thumb_func_end RestartWildEncounterImmunitySteps
 
 	thumb_func_start CheckStandardWildEncounter
@@ -1692,8 +1692,8 @@ CheckStandardWildEncounter: @ 0x0809C4C0
 	movs r0, #0
 	b _0809C508
 	.align 2, 0
-_0809C4DC: .4byte 0x02037274
-_0809C4E0: .4byte 0x02037276
+_0809C4DC: .4byte sWildEncounterImmunitySteps
+_0809C4E0: .4byte sPrevMetatileBehavior
 _0809C4E4:
 	ldr r5, _0809C4FC
 	ldrh r1, [r5]
@@ -1707,7 +1707,7 @@ _0809C4E4:
 	movs r0, #0
 	b _0809C508
 	.align 2, 0
-_0809C4FC: .4byte 0x02037276
+_0809C4FC: .4byte sPrevMetatileBehavior
 _0809C500:
 	movs r0, #0
 	strb r0, [r6]
