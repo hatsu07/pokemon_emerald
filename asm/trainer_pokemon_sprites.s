@@ -30,7 +30,7 @@ _0818CD00:
 	bx r1
 	.align 2, 0
 _0818CD18: .4byte gDummyPicData
-_0818CD1C: .4byte 0x0203C9D0
+_0818CD1C: .4byte sSpritePics
 	thumb_func_end ResetAllPicSprites
 
 	thumb_func_start DecompressPic
@@ -184,7 +184,7 @@ LoadPicPaletteByTagOrSlot: @ 0x0818CDF0
 	b _0818CE70
 	.align 2, 0
 _0818CE34: .4byte 0x0000FFFF
-_0818CE38: .4byte 0x0203C9B8
+_0818CE38: .4byte sCreatingSpriteTemplate
 _0818CE3C:
 	ldr r0, _0818CE50
 	strh r3, [r0, #2]
@@ -195,7 +195,7 @@ _0818CE3C:
 	bl LoadCompressedSpritePalette
 	b _0818CE9A
 	.align 2, 0
-_0818CE50: .4byte 0x0203C9B8
+_0818CE50: .4byte sCreatingSpriteTemplate
 _0818CE54:
 	ldr r0, _0818CE80
 	cmp r3, r0
@@ -221,7 +221,7 @@ _0818CE70:
 	b _0818CE9A
 	.align 2, 0
 _0818CE80: .4byte 0x0000FFFF
-_0818CE84: .4byte 0x0203C9B8
+_0818CE84: .4byte sCreatingSpriteTemplate
 _0818CE88: .4byte gTrainerFrontPicPaletteTable
 _0818CE8C:
 	ldr r0, _0818CEA4
@@ -237,7 +237,7 @@ _0818CE9A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818CEA4: .4byte 0x0203C9B8
+_0818CEA4: .4byte sCreatingSpriteTemplate
 _0818CEA8: .4byte gTrainerFrontPicPaletteTable
 	thumb_func_end LoadPicPaletteByTagOrSlot
 
@@ -286,7 +286,7 @@ AssignSpriteAnimsTable: @ 0x0818CEEC
 	str r0, [r1, #8]
 	b _0818CF0C
 	.align 2, 0
-_0818CEFC: .4byte 0x0203C9B8
+_0818CEFC: .4byte sCreatingSpriteTemplate
 _0818CF00: .4byte gAnims_MonPic
 _0818CF04:
 	ldr r0, _0818CF10
@@ -297,7 +297,7 @@ _0818CF0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818CF10: .4byte 0x0203C9B8
+_0818CF10: .4byte sCreatingSpriteTemplate
 _0818CF14: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end AssignSpriteAnimsTable
 
@@ -380,7 +380,7 @@ _0818CFAC:
 	ldr r0, _0818CFB4
 	b _0818D082
 	.align 2, 0
-_0818CFB0: .4byte 0x0203C9D0
+_0818CFB0: .4byte sSpritePics
 _0818CFB4: .4byte 0x0000FFFF
 _0818CFB8:
 	mov r1, sb
@@ -492,13 +492,13 @@ _0818D082:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818D094: .4byte 0x0203C9B8
+_0818D094: .4byte sCreatingSpriteTemplate
 _0818D098: .4byte gPicSpriteOamDataNormal
 _0818D09C: .4byte 0x0000FFFF
 _0818D0A0: .4byte gDummySpriteAffineAnimTable
 _0818D0A4: .4byte DummyPicSpriteCallback
 _0818D0A8: .4byte 0x020205AC
-_0818D0AC: .4byte 0x0203C9D0
+_0818D0AC: .4byte sSpritePics
 	thumb_func_end CreatePicSprite
 
 	thumb_func_start CreatePicSprite_HandleDeoxys
@@ -620,7 +620,7 @@ _0818D16C:
 	mov sb, r0
 	b _0818D196
 	.align 2, 0
-_0818D190: .4byte 0x0203C9D0
+_0818D190: .4byte sSpritePics
 _0818D194:
 	mov sb, r6
 _0818D196:
@@ -688,7 +688,7 @@ _0818D1EC:
 	ldr r0, _0818D220
 	b _0818D22C
 	.align 2, 0
-_0818D214: .4byte 0x0203C9B8
+_0818D214: .4byte sCreatingSpriteTemplate
 _0818D218: .4byte 0x0000FFFF
 _0818D21C: .4byte gMonFrontPicAnimTable
 _0818D220: .4byte gAffineAnims_BattleSpriteOpponentSide
@@ -781,7 +781,7 @@ _0818D2C8: .4byte gDummySpriteAffineAnimTable
 _0818D2CC: .4byte DummyPicSpriteCallback
 _0818D2D0: .4byte 0x0000FFFF
 _0818D2D4: .4byte 0x020205AC
-_0818D2D8: .4byte 0x0203C9D0
+_0818D2D8: .4byte sSpritePics
 	thumb_func_end CreatePicSprite2
 
 	thumb_func_start FreeAndDestroyPicSpriteInternal
@@ -817,7 +817,7 @@ _0818D30C:
 	ldr r0, _0818D318
 	b _0818D372
 	.align 2, 0
-_0818D314: .4byte 0x0203C9D0
+_0818D314: .4byte sSpritePics
 _0818D318: .4byte 0x0000FFFF
 _0818D31C:
 	lsls r0, r2, #1
