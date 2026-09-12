@@ -54,12 +54,24 @@ sBattlePikeWinStreakFlags: @ 0x085DDEC8
 	.4byte 0x00000400 @ STREAK_PIKE_50
 	.4byte 0x00000800 @ STREAK_PIKE_OPEN
 	@ ANALYSIS: RAW_RANGE offset=0x5DDED0, size=0x4
+	.globl sMovement_ShiftRight
+sMovement_ShiftRight: @ 0x085DDED0
+	@ Upstream rotating_tile_puzzle.c static movement: ShiftRight.
 	.byte 0x94, 0x0B, 0x95, 0xFE
 	@ ANALYSIS: RAW_RANGE offset=0x5DDED4, size=0x4
+	.globl sMovement_ShiftDown
+sMovement_ShiftDown: @ 0x085DDED4
+	@ Upstream rotating_tile_puzzle.c static movement: ShiftDown.
 	.byte 0x94, 0x08, 0x95, 0xFE
 	@ ANALYSIS: RAW_RANGE offset=0x5DDED8, size=0x4
+	.globl sMovement_ShiftLeft
+sMovement_ShiftLeft: @ 0x085DDED8
+	@ Upstream rotating_tile_puzzle.c static movement: ShiftLeft.
 	.byte 0x94, 0x0A, 0x95, 0xFE
 	@ ANALYSIS: RAW_RANGE offset=0x5DDEDC, size=0x4
+	.globl sMovement_ShiftUp
+sMovement_ShiftUp: @ 0x085DDEDC
+	@ Upstream rotating_tile_puzzle.c static movement: ShiftUp.
 	.byte 0x94, 0x09, 0x95, 0xFE
 	.global gMossdeepGymTurnEventData
 gMossdeepGymTurnEventData:

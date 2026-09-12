@@ -98,19 +98,19 @@ _081A87CE:
 	movs r1, #1
 	b _081A87F4
 	.align 2, 0
-_081A87D4: .4byte 0x085DDED0
+_081A87D4: .4byte sMovement_ShiftRight
 _081A87D8:
 	ldr r7, _081A87E0
 	movs r2, #1
 	b _081A87F4
 	.align 2, 0
-_081A87E0: .4byte 0x085DDED4
+_081A87E0: .4byte sMovement_ShiftDown
 _081A87E4:
 	ldr r7, _081A87EC
 	movs r1, #0xff
 	b _081A87F4
 	.align 2, 0
-_081A87EC: .4byte 0x085DDED8
+_081A87EC: .4byte sMovement_ShiftLeft
 _081A87F0:
 	ldr r7, _081A8844
 	movs r2, #0xff
@@ -153,7 +153,7 @@ _081A87F4:
 	bl ScriptMovement_StartObjectMovementScript
 	b _081A8854
 	.align 2, 0
-_081A8844: .4byte 0x085DDEDC
+_081A8844: .4byte sMovement_ShiftUp
 _081A8848: .4byte 0x03005AEC
 _081A884C:
 	mov r0, r8
