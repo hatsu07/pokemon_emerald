@@ -9406,7 +9406,7 @@ _0805BDB0:
 	.align 2, 0
 _0805BDB4: .4byte gActiveBattler
 _0805BDB8: .4byte gBattleStruct
-_0805BDBC: .4byte 0x0203B9FC
+_0805BDBC: .4byte gBattlePalaceMoveSelectionRngValue
 _0805BDC0: .4byte 0x03005AE0
 	thumb_func_end PlayerChooseMoveInBattlePalace
 

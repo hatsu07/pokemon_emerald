@@ -1451,7 +1451,7 @@ _0803718E:
 	ldr r1, _080371B8
 	b _08037262
 	.align 2, 0
-_080371B4: .4byte 0x0203B9F8
+_080371B4: .4byte gRecordedBattleRngSeed
 _080371B8: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case17:
 	bl GetBlockReceivedStatus
@@ -1477,7 +1477,7 @@ _080371E6:
 	b _08037262
 	.align 2, 0
 _080371EC: .4byte 0x02022C90
-_080371F0: .4byte 0x0203B9F8
+_080371F0: .4byte gRecordedBattleRngSeed
 _080371F4: .4byte 0x0202207C
 _080371F8: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case18:
@@ -2031,7 +2031,7 @@ _080376B0:
 	bl SendBlock
 	b _08037702
 	.align 2, 0
-_080376D4: .4byte 0x0203B9F8
+_080376D4: .4byte gRecordedBattleRngSeed
 .LCB2_HandleStartMultiPartnerBattle_Case15:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -2060,7 +2060,7 @@ _08037702:
 	b _08037752
 	.align 2, 0
 _0803770C: .4byte 0x02022C90
-_08037710: .4byte 0x0203B9F8
+_08037710: .4byte gRecordedBattleRngSeed
 _08037714: .4byte 0x0202207C
 _08037718: .4byte gBattleCommunication
 .LCB2_HandleStartMultiPartnerBattle_Case16:
@@ -3183,7 +3183,7 @@ _08038002:
 	.align 2, 0
 _0803803C: .4byte gBattleStruct
 _08038040: .4byte 0x02022C90
-_08038044: .4byte 0x0203B9F8
+_08038044: .4byte gRecordedBattleRngSeed
 .LCB2_HandleStartMultiBattle_Case9:
 	bl GetBlockReceivedStatus
 	movs r1, #0xf
@@ -3221,7 +3221,7 @@ _08038082:
 	b _080380D4
 	.align 2, 0
 _0803808C: .4byte 0x0202207C
-_08038090: .4byte 0x0203B9F8
+_08038090: .4byte gRecordedBattleRngSeed
 _08038094: .4byte gBattleCommunication
 .LCB2_HandleStartMultiBattle_Case10:
 	ldr r0, _080380E0
@@ -11429,7 +11429,7 @@ _0803C2C0: .4byte 0x02022C90
 _0803C2C4: .4byte gChosenActionByBattler
 _0803C2C8: .4byte gActiveBattler
 _0803C2CC: .4byte 0x03005AE0
-_0803C2D0: .4byte 0x0203B9FC
+_0803C2D0: .4byte gBattlePalaceMoveSelectionRngValue
 _0803C2D4:
 	ldr r0, _0803C304
 	ldrb r0, [r0]
