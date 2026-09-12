@@ -10,8 +10,12 @@ gText_RibbonsVar1: @ 0x085CA3CF
 	.if (. - gText_RibbonsVar1) < 0x9
 	.space 0x9 - (. - gText_RibbonsVar1)
 	.endif
-	.space 0x1, 0x15
-	.space 0x1, 0xFF
+	.globl gText_NatureSuffixNa
+gText_NatureSuffixNa: @ 0x085CA3D8
+	.byte 0x15 @ Japanese "な"; followed by EOS at gText_EmptyString5
+	.globl gText_EmptyString5
+gText_EmptyString5: @ 0x085CA3D9
+	.byte 0xFF @ EOS; empty string when addressed directly
 
 .elseif .L__inc_fragment_select_baa2f2d89cbd == 2
 	@ pret/pokeemerald-jp direct xref for 0x085CA4F2: pokemon_summary_screen.s: BufferMonTrainerMemo

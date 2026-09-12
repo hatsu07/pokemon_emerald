@@ -5998,8 +5998,8 @@ _081C23B4: .4byte gBattleDebugStatTextJP_Speed_5CA383
 _081C23B8: .4byte gText_ExpPoints
 _081C23BC: .4byte gText_NextLv
 _081C23C0: .4byte gText_SummaryStatusLabel
-_081C23C4: .4byte 0x085CA3A0
-_081C23C8: .4byte 0x085CA3A5
+_081C23C4: .4byte gText_Power
+_081C23C8: .4byte gText_Accuracy2
 _081C23CC: .4byte gText_Appeal
 _081C23D0: .4byte gText_Jam
 	thumb_func_end PrintPageNamesAndStatsPageToWindows
@@ -6374,7 +6374,7 @@ SummaryScreen_MainCB2: @ 0x081C26C4
 	.align 2, 0
 _081C26CC: .4byte 0x0203CBE8
 _081C26D0: .4byte 0x000040CB
-_081C26D4: .4byte 0x085ED2A4
+_081C26D4: .4byte sTextPrinterFunctions
 	thumb_func_end SummaryScreen_MainCB2
 
 	thumb_func_start CreateTextPrinterTask
@@ -6390,7 +6390,7 @@ CreateTextPrinterTask: @ 0x081C26D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C26F0: .4byte 0x085ED2B4
+_081C26F0: .4byte sTextPrinterTasks
 	thumb_func_end CreateTextPrinterTask
 
 	thumb_func_start PrintInfoPageText
@@ -6844,7 +6844,7 @@ _081C2A9A:
 	.align 2, 0
 _081C2AA4: .4byte 0x0203CBE8
 _081C2AA8: .4byte gNatureNamePointers
-_081C2AAC: .4byte 0x085CA3D9
+_081C2AAC: .4byte gText_EmptyString5
 _081C2AB0:
 	ldr r1, _081C2AC0
 	movs r0, #5
@@ -6854,7 +6854,7 @@ _081C2AB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2AC0: .4byte 0x085CA3D8
+_081C2AC0: .4byte gText_NatureSuffixNa
 	thumb_func_end BufferNatureString
 
 	thumb_func_start GetMetLevelString
