@@ -1477,11 +1477,11 @@ _0806FF9E:
 	bl DeleteFirstMoveAndGiveMoveToMon
 	b _0806FFEE
 	.align 2, 0
-_0806FFCC: .4byte 0x020246F0
-_0806FFD0: .4byte 0x020246CC
-_0806FFD4: .4byte 0x020246D4
-_0806FFD8: .4byte 0x020246DC
-_0806FFDC: .4byte 0x02024668
+_0806FFCC: .4byte sHatchedEggMotherMoves
+_0806FFD0: .4byte sHatchedEggFatherMoves
+_0806FFD4: .4byte sHatchedEggFinalMoves
+_0806FFD8: .4byte sHatchedEggEggMoves
+_0806FFDC: .4byte sHatchedEggLevelUpMoves
 _0806FFE0: .4byte 0x0000FFFF
 _0806FFE4:
 	adds r0, r5, #1
@@ -1645,12 +1645,12 @@ _080700E2:
 	bl DeleteFirstMoveAndGiveMoveToMon
 	b _0807013C
 	.align 2, 0
-_08070118: .4byte 0x020246CC
+_08070118: .4byte sHatchedEggFatherMoves
 _0807011C: .4byte 0x0000FFFF
 _08070120: .4byte 0x00000121
-_08070124: .4byte 0x020246D4
-_08070128: .4byte 0x020246F0
-_0807012C: .4byte 0x02024668
+_08070124: .4byte sHatchedEggFinalMoves
+_08070128: .4byte sHatchedEggMotherMoves
+_0807012C: .4byte sHatchedEggLevelUpMoves
 _08070130:
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
@@ -1681,7 +1681,7 @@ _08070154:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070164: .4byte 0x020246D4
+_08070164: .4byte sHatchedEggFinalMoves
 	thumb_func_end BuildEggMoveset
 
 	thumb_func_start RemoveEggFromDayCare
