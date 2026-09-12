@@ -122,7 +122,7 @@ _08146020:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146028: .4byte 0x0203A86C
+_08146028: .4byte sTransitionData
 	thumb_func_end IsBattleTransitionDone
 
 	thumb_func_start LaunchBattleTransitionTask
@@ -152,7 +152,7 @@ LaunchBattleTransitionTask: @ 0x0814602C
 	.align 2, 0
 _0814605C: .4byte Phase2Task_29
 _08146060: .4byte 0x03005B60
-_08146064: .4byte 0x0203A86C
+_08146064: .4byte sTransitionData
 	thumb_func_end LaunchBattleTransitionTask
 
 	thumb_func_start Phase2Task_29
@@ -553,7 +553,7 @@ Phase2_Swirl_Func1: @ 0x081462FC
 	bx r1
 	.align 2, 0
 _08146358: .4byte gScanlineEffectRegBuffers + 0x780
-_0814635C: .4byte 0x0203A86C
+_0814635C: .4byte sTransitionData
 _08146360: .4byte VBlankCB_Phase2_Swirl
 _08146364: .4byte HBlankCB_Phase2_Shuffle
 	thumb_func_end Phase2_Swirl_Func1
@@ -610,7 +610,7 @@ _081463BA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081463D0: .4byte 0x0203A86C
+_081463D0: .4byte sTransitionData
 _081463D4: .4byte gScanlineEffectRegBuffers
 _081463D8: .4byte gPaletteFade
 _081463DC: .4byte Phase2Task_31
@@ -639,7 +639,7 @@ _08146404:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08146408: .4byte 0x0203A86C
+_08146408: .4byte sTransitionData
 _0814640C: .4byte 0x040000D4
 _08146410: .4byte gScanlineEffectRegBuffers
 _08146414: .4byte 0x800000A0
@@ -737,7 +737,7 @@ Phase2_Shuffle_Func1: @ 0x0814647C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081464D0: .4byte 0x0203A86C
+_081464D0: .4byte sTransitionData
 _081464D4: .4byte gScanlineEffectRegBuffers + 0x780
 _081464D8: .4byte VBlankCB_Phase2_Shuffle
 _081464DC: .4byte HBlankCB_Phase2_Swirl
@@ -809,7 +809,7 @@ _0814654E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146560: .4byte 0x0203A86C
+_08146560: .4byte sTransitionData
 _08146564: .4byte gScanlineEffectRegBuffers
 _08146568: .4byte gPaletteFade
 _0814656C: .4byte Phase2Task_32
@@ -838,7 +838,7 @@ _08146594:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08146598: .4byte 0x0203A86C
+_08146598: .4byte sTransitionData
 _0814659C: .4byte 0x040000D4
 _081465A0: .4byte gScanlineEffectRegBuffers
 _081465A4: .4byte 0x800000A0
@@ -1125,7 +1125,7 @@ _081467A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081467B8: .4byte 0x0203A86C
+_081467B8: .4byte sTransitionData
 _081467BC: .4byte 0x00003F41
 _081467C0: .4byte gScanlineEffectRegBuffers
 _081467C4: .4byte 0x000008BE
@@ -1819,7 +1819,7 @@ _08146D02:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146D40: .4byte 0x0203A86C
+_08146D40: .4byte sTransitionData
 _08146D44: .4byte 0xFFFFFF00
 _08146D48: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_BigPokeball_Func3
@@ -1896,7 +1896,7 @@ _08146D96:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146DD4: .4byte 0x0203A86C
+_08146DD4: .4byte sTransitionData
 _08146DD8: .4byte 0xFFFFFF00
 _08146DDC: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_BigPokeball_Func4
@@ -1954,7 +1954,7 @@ _08146E30:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146E44: .4byte 0x0203A86C
+_08146E44: .4byte sTransitionData
 _08146E48: .4byte 0xFFFFFF00
 _08146E4C: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_BigPokeball_Func5
@@ -2087,7 +2087,7 @@ _08146EF4:
 	bl DestroyTask
 	b _08146F70
 	.align 2, 0
-_08146F38: .4byte 0x0203A86C
+_08146F38: .4byte sTransitionData
 _08146F3C: .4byte 0x000003FF
 _08146F40: .4byte gScanlineEffectRegBuffers
 _08146F44: .4byte 0x040000B0
@@ -2117,7 +2117,7 @@ _08146F70:
 	bx r1
 	.align 2, 0
 _08146F78: .4byte VBlankCB1_Phase2_BigPokeball
-_08146F7C: .4byte 0x0203A86C
+_08146F7C: .4byte sTransitionData
 	thumb_func_end Phase2_BigPokeball_Func6
 
 	thumb_func_start Transition_BigPokeball_Vblank
@@ -2172,7 +2172,7 @@ _08146FB8:
 _08146FDC: .4byte 0x040000B0
 _08146FE0: .4byte 0x0000C5FF
 _08146FE4: .4byte 0x00007FFF
-_08146FE8: .4byte 0x0203A86C
+_08146FE8: .4byte sTransitionData
 _08146FEC: .4byte 0x040000D4
 _08146FF0: .4byte gScanlineEffectRegBuffers
 _08146FF4: .4byte 0x800000A0
@@ -2605,7 +2605,7 @@ _08147322:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147350: .4byte 0x0203A86C
+_08147350: .4byte sTransitionData
 _08147354: .4byte 0x0000F0F1
 _08147358: .4byte gScanlineEffectRegBuffers + 0x780
 _0814735C: .4byte 0x0000F3F4
@@ -2683,7 +2683,7 @@ _081473D8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081473EC: .4byte 0x0203A86C
+_081473EC: .4byte sTransitionData
 _081473F0: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Clockwise_BlackFade_Func2
 
@@ -2755,7 +2755,7 @@ _0814744A:
 	strb r0, [r5]
 	b _08147432
 	.align 2, 0
-_08147478: .4byte 0x0203A86C
+_08147478: .4byte sTransitionData
 _0814747C: .4byte gScanlineEffectRegBuffers
 _08147480:
 	ldr r1, [r7]
@@ -2811,7 +2811,7 @@ _081474C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081474E4: .4byte 0x0203A86C
+_081474E4: .4byte sTransitionData
 	thumb_func_end Phase2_Clockwise_BlackFade_Func3
 
 	thumb_func_start Phase2_Clockwise_BlackFade_Func4
@@ -2881,7 +2881,7 @@ _08147554:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147568: .4byte 0x0203A86C
+_08147568: .4byte sTransitionData
 _0814756C: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Clockwise_BlackFade_Func4
 
@@ -2956,7 +2956,7 @@ _081475D4:
 	strb r0, [r6]
 	b _081475B4
 	.align 2, 0
-_081475F8: .4byte 0x0203A86C
+_081475F8: .4byte sTransitionData
 _081475FC: .4byte gScanlineEffectRegBuffers
 _08147600:
 	mov r0, r8
@@ -3015,7 +3015,7 @@ _08147648:
 	bx r1
 	.align 2, 0
 _08147668: .4byte gScanlineEffectRegBuffers
-_0814766C: .4byte 0x0203A86C
+_0814766C: .4byte sTransitionData
 	thumb_func_end Phase2_Clockwise_BlackFade_Func5
 
 	thumb_func_start Phase2_Clockwise_BlackFade_Func6
@@ -3093,7 +3093,7 @@ _081476EA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147700: .4byte 0x0203A86C
+_08147700: .4byte sTransitionData
 _08147704: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Clockwise_BlackFade_Func6
 
@@ -3185,7 +3185,7 @@ _08147780:
 _081477B4: .4byte 0x040000B0
 _081477B8: .4byte 0x0000C5FF
 _081477BC: .4byte 0x00007FFF
-_081477C0: .4byte 0x0203A86C
+_081477C0: .4byte sTransitionData
 _081477C4: .4byte 0x040000D4
 _081477C8: .4byte gScanlineEffectRegBuffers
 _081477CC: .4byte 0x800000A0
@@ -3258,7 +3258,7 @@ _08147822:
 	bx r1
 	.align 2, 0
 _08147858: .4byte gScanlineEffectRegBuffers + 0x780
-_0814785C: .4byte 0x0203A86C
+_0814785C: .4byte sTransitionData
 _08147860: .4byte VBlankCB_Phase2_Ripple
 _08147864: .4byte HBlankCB_Phase2_Ripple
 	thumb_func_end Phase2_Ripple_Func1
@@ -3368,7 +3368,7 @@ _0814791A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147934: .4byte 0x0203A86C
+_08147934: .4byte sTransitionData
 _08147938: .4byte 0x1FFF0000
 _0814793C: .4byte gScanlineEffectRegBuffers
 _08147940: .4byte gPaletteFade
@@ -3398,7 +3398,7 @@ _0814796C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08147970: .4byte 0x0203A86C
+_08147970: .4byte sTransitionData
 _08147974: .4byte 0x040000D4
 _08147978: .4byte gScanlineEffectRegBuffers
 _0814797C: .4byte 0x800000A0
@@ -3496,7 +3496,7 @@ _08147A0A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147A30: .4byte 0x0203A86C
+_08147A30: .4byte sTransitionData
 _08147A34: .4byte gScanlineEffectRegBuffers + 0x780
 _08147A38: .4byte VBlankCB_Phase2_Wave
 	thumb_func_end Phase2_Wave_Func1
@@ -3581,7 +3581,7 @@ _08147AB6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147AD0: .4byte 0x0203A86C
+_08147AD0: .4byte sTransitionData
 _08147AD4: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Wave_Func2
 
@@ -3668,7 +3668,7 @@ _08147B50:
 _08147B78: .4byte 0x040000B0
 _08147B7C: .4byte 0x0000C5FF
 _08147B80: .4byte 0x00007FFF
-_08147B84: .4byte 0x0203A86C
+_08147B84: .4byte sTransitionData
 _08147B88: .4byte 0x040000D4
 _08147B8C: .4byte gScanlineEffectRegBuffers
 _08147B90: .4byte 0x800000A0
@@ -3847,7 +3847,7 @@ _08147CB0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147CD4: .4byte 0x0203A86C
+_08147CD4: .4byte sTransitionData
 _08147CD8: .4byte gScanlineEffectRegBuffers + 0x780
 _08147CDC: .4byte 0x0000F0F1
 _08147CE0: .4byte VBlankCB0_Phase2_Mugshots
@@ -4068,7 +4068,7 @@ _08147E66:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147E88: .4byte 0x0203A86C
+_08147E88: .4byte sTransitionData
 _08147E8C: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Mugshot_Func3
 
@@ -4129,7 +4129,7 @@ _08147EA4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147F04: .4byte 0x0203A86C
+_08147F04: .4byte sTransitionData
 _08147F08: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Mugshot_Func4
 
@@ -4163,7 +4163,7 @@ _08147F3C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147F44: .4byte 0x0203A86C
+_08147F44: .4byte sTransitionData
 	thumb_func_end Phase2_Mugshot_Func5
 
 	thumb_func_start Phase2_Mugshot_Func6
@@ -4243,7 +4243,7 @@ _08147FDC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08147FE8: .4byte 0x0203A86C
+_08147FE8: .4byte sTransitionData
 _08147FEC: .4byte 0x040000B0
 _08147FF0: .4byte 0x0000C5FF
 _08147FF4: .4byte 0x00007FFF
@@ -4356,7 +4356,7 @@ _081480AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081480C0: .4byte 0x0203A86C
+_081480C0: .4byte sTransitionData
 _081480C4: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Mugshot_Func7
 
@@ -4386,7 +4386,7 @@ Phase2_Mugshot_Func8: @ 0x081480C8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081480F8: .4byte 0x0203A86C
+_081480F8: .4byte sTransitionData
 _081480FC: .4byte 0x00007FFF
 	thumb_func_end Phase2_Mugshot_Func8
 
@@ -4426,7 +4426,7 @@ _08148130:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08148144: .4byte 0x0203A86C
+_08148144: .4byte sTransitionData
 _08148148: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Mugshot_Func9
 
@@ -4517,7 +4517,7 @@ _081481C4:
 _081481F4: .4byte 0x040000B0
 _081481F8: .4byte 0x0000C5FF
 _081481FC: .4byte 0x00007FFF
-_08148200: .4byte 0x0203A86C
+_08148200: .4byte sTransitionData
 _08148204: .4byte 0x040000D4
 _08148208: .4byte gScanlineEffectRegBuffers
 _0814820C: .4byte 0x800000A0
@@ -4575,7 +4575,7 @@ _08148258:
 _08148274: .4byte 0x040000B0
 _08148278: .4byte 0x0000C5FF
 _0814827C: .4byte 0x00007FFF
-_08148280: .4byte 0x0203A86C
+_08148280: .4byte sTransitionData
 _08148284: .4byte 0x040000D4
 _08148288: .4byte gScanlineEffectRegBuffers
 _0814828C: .4byte 0x800000A0
@@ -4600,7 +4600,7 @@ HBlankCB_Phase2_Mugshots: @ 0x081482A0
 	.align 2, 0
 _081482B4: .4byte 0x04000006
 _081482B8: .4byte 0x04000010
-_081482BC: .4byte 0x0203A86C
+_081482BC: .4byte sTransitionData
 _081482C0:
 	ldr r1, _081482D0
 	ldr r0, _081482D4
@@ -4612,7 +4612,7 @@ _081482C8:
 	bx r0
 	.align 2, 0
 _081482D0: .4byte 0x04000010
-_081482D4: .4byte 0x0203A86C
+_081482D4: .4byte sTransitionData
 	thumb_func_end HBlankCB_Phase2_Mugshots
 
 	thumb_func_start Mugshots_CreateOpponentPlayerSprites
@@ -5073,7 +5073,7 @@ _081485FA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08148640: .4byte 0x0203A86C
+_08148640: .4byte sTransitionData
 _08148644: .4byte gScanlineEffectRegBuffers + 0x780
 _08148648: .4byte VBlankCB_Phase2_Slice
 _0814864C: .4byte HBlankCB_Phase2_Slice
@@ -5147,7 +5147,7 @@ _081486A8:
 	subs r0, r0, r1
 	b _081486EA
 	.align 2, 0
-_081486CC: .4byte 0x0203A86C
+_081486CC: .4byte sTransitionData
 _081486D0: .4byte 0x00000FFF
 _081486D4: .4byte gScanlineEffectRegBuffers
 _081486D8:
@@ -5272,7 +5272,7 @@ _081487BC: .4byte 0x040000B0
 _081487C0: .4byte 0x0000C5FF
 _081487C4: .4byte 0x00007FFF
 _081487C8: .4byte 0x04000048
-_081487CC: .4byte 0x0203A86C
+_081487CC: .4byte sTransitionData
 _081487D0: .4byte 0x040000D4
 _081487D4: .4byte gScanlineEffectRegBuffers
 _081487D8: .4byte 0x80000140
@@ -5434,7 +5434,7 @@ _0814888C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08148914: .4byte 0x0203A86C
+_08148914: .4byte sTransitionData
 _08148918: .4byte gScanlineEffectRegBuffers
 _0814891C: .4byte VBlankCB_Phase2_Slice
 _08148920: .4byte HBlankCB_Phase2_Slice
@@ -5530,7 +5530,7 @@ _081489A2:
 	.align 2, 0
 _081489CC: .4byte gBattleTransitionData_085A8714
 _081489D0: .4byte gBattleTransitionData_085A8716
-_081489D4: .4byte 0x0203A86C
+_081489D4: .4byte sTransitionData
 _081489D8: .4byte gScanlineEffectRegBuffers + 0x280
 _081489DC: .4byte gScanlineEffectRegBuffers + 0x500
 _081489E0:
@@ -5640,7 +5640,7 @@ _08148A76:
 _08148AA0: .4byte 0x00000FFF
 _08148AA4: .4byte gScanlineEffectRegBuffers
 _08148AA8: .4byte gScanlineEffectRegBuffers + 0x140
-_08148AAC: .4byte 0x0203A86C
+_08148AAC: .4byte sTransitionData
 _08148AB0: .4byte gScanlineEffectRegBuffers + 0x280
 _08148AB4: .4byte gScanlineEffectRegBuffers + 0x500
 _08148AB8:
@@ -5758,7 +5758,7 @@ _08148B66:
 _08148B84: .4byte 0x00000FFF
 _08148B88: .4byte gScanlineEffectRegBuffers
 _08148B8C: .4byte gScanlineEffectRegBuffers + 0x140
-_08148B90: .4byte 0x0203A86C
+_08148B90: .4byte sTransitionData
 	thumb_func_end Phase2_ShredSplit_Func2
 
 	thumb_func_start Phase2_ShredSplit_Func3
@@ -5931,7 +5931,7 @@ _08148CAE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08148CD8: .4byte 0x0203A86C
+_08148CD8: .4byte sTransitionData
 _08148CDC: .4byte gScanlineEffectRegBuffers
 _08148CE0: .4byte 0x000008BE
 _08148CE4: .4byte VBlankCB1_Phase2_BigPokeball
@@ -6016,7 +6016,7 @@ _08148D68:
 	bl FadeScreenBlack
 	b _08148D9E
 	.align 2, 0
-_08148D88: .4byte 0x0203A86C
+_08148D88: .4byte sTransitionData
 _08148D8C: .4byte 0x000003FF
 _08148D90: .4byte gScanlineEffectRegBuffers
 _08148D94:
@@ -6096,7 +6096,7 @@ _08148E0C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08148E20: .4byte 0x0203A86C
+_08148E20: .4byte sTransitionData
 _08148E24: .4byte gBattleTransitionData_085A8730
 _08148E28: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Blackhole1_Func2
@@ -6164,7 +6164,7 @@ _08148E96:
 	adds r0, #8
 	b _08148EC8
 	.align 2, 0
-_08148EA8: .4byte 0x0203A86C
+_08148EA8: .4byte sTransitionData
 _08148EAC: .4byte gScanlineEffectRegBuffers
 _08148EB0: .4byte 0x040000B0
 _08148EB4: .4byte 0x0000C5FF
@@ -6215,7 +6215,7 @@ _08148EFC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08148F10: .4byte 0x0203A86C
+_08148F10: .4byte sTransitionData
 	thumb_func_end Phase2_Blackhole2_Func2
 
 	thumb_func_start Phase2Task_Registeel
@@ -6862,7 +6862,7 @@ _081493D6:
 _081493FC: .4byte 0x00009A08
 _08149400: .4byte 0x01000400
 _08149404: .4byte gBattleTransitionData_0859F150
-_08149408: .4byte 0x0203A86C
+_08149408: .4byte sTransitionData
 _0814940C: .4byte gBattleTransitionData_0859EFF0
 _08149410: .4byte gScanlineEffectRegBuffers
 _08149414: .4byte VBlankCB_Phase2_Rayquaza
@@ -6993,7 +6993,7 @@ _081494EE:
 	bx r1
 	.align 2, 0
 _081494F4: .4byte gPaletteFade
-_081494F8: .4byte 0x0203A86C
+_081494F8: .4byte sTransitionData
 	thumb_func_end Phase2_Rayquaza_Func7
 
 	thumb_func_start Phase2_Rayquaza_Func8
@@ -7092,7 +7092,7 @@ _081495B0:
 	bx r1
 	.align 2, 0
 _081495B8: .4byte gBattleTransitionData_0859EF50
-_081495BC: .4byte 0x0203A86C
+_081495BC: .4byte sTransitionData
 _081495C0: .4byte VBlankCB1_Phase2_BigPokeball
 _081495C4: .4byte gScanlineEffectRegBuffers + 0x780
 	thumb_func_end Phase2_Rayquaza_Func9
@@ -7123,7 +7123,7 @@ VBlankCB_Phase2_Rayquaza: @ 0x081495C8
 _081495F4: .4byte 0x040000B0
 _081495F8: .4byte 0x0000C5FF
 _081495FC: .4byte 0x00007FFF
-_08149600: .4byte 0x0203A86C
+_08149600: .4byte sTransitionData
 _08149604: .4byte gScanlineEffectRegBuffers
 _08149608:
 	ldr r2, _08149628
@@ -7229,7 +7229,7 @@ _0814969C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081496D8: .4byte 0x0203A86C
+_081496D8: .4byte sTransitionData
 _081496DC: .4byte gScanlineEffectRegBuffers + 0x780
 _081496E0: .4byte HBlankCB_Phase2_WhiteFade
 _081496E4: .4byte VBlankCB0_Phase2_WhiteFade
@@ -7321,7 +7321,7 @@ _08149786:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149790: .4byte 0x0203A86C
+_08149790: .4byte sTransitionData
 _08149794: .4byte 0x00007FFF
 	thumb_func_end Phase2_WhiteFade_Func3
 
@@ -7366,7 +7366,7 @@ Phase2_WhiteFade_Func4: @ 0x08149798
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081497EC: .4byte 0x0203A86C
+_081497EC: .4byte sTransitionData
 _081497F0: .4byte 0x040000B0
 _081497F4: .4byte 0x0000C5FF
 _081497F8: .4byte 0x00007FFF
@@ -7396,7 +7396,7 @@ _08149826:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814982C: .4byte 0x0203A86C
+_0814982C: .4byte sTransitionData
 _08149830: .4byte Phase2Task_ShredSplit
 	thumb_func_end Phase2_WhiteFade_Func5
 
@@ -7457,7 +7457,7 @@ _08149898: .4byte 0x040000B0
 _0814989C: .4byte 0x0000C5FF
 _081498A0: .4byte 0x00007FFF
 _081498A4: .4byte 0x04000050
-_081498A8: .4byte 0x0203A86C
+_081498A8: .4byte sTransitionData
 _081498AC: .4byte 0x040000D4
 _081498B0: .4byte gScanlineEffectRegBuffers
 _081498B4: .4byte 0x80000140
@@ -7494,7 +7494,7 @@ VBlankCB1_Phase2_WhiteFade: @ 0x081498C4
 	bx r0
 	.align 2, 0
 _081498F8: .4byte 0x04000054
-_081498FC: .4byte 0x0203A86C
+_081498FC: .4byte sTransitionData
 	thumb_func_end VBlankCB1_Phase2_WhiteFade
 
 	thumb_func_start HBlankCB_Phase2_WhiteFade
@@ -7539,7 +7539,7 @@ SpriteCB_WhiteBarFade: @ 0x08149924
 	strb r0, [r1]
 	b _08149A0C
 	.align 2, 0
-_0814994C: .4byte 0x0203A86C
+_0814994C: .4byte sTransitionData
 _08149950:
 	movs r2, #0x22
 	ldrsh r1, [r3, r2]
@@ -7646,7 +7646,7 @@ _08149A0C:
 	bx r0
 	.align 2, 0
 _08149A14: .4byte gScanlineEffectRegBuffers
-_08149A18: .4byte 0x0203A86C
+_08149A18: .4byte sTransitionData
 	thumb_func_end SpriteCB_WhiteBarFade
 
 	thumb_func_start Phase2Task_Shuffle
@@ -7860,7 +7860,7 @@ _08149B88:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149BBC: .4byte 0x0203A86C
+_08149BBC: .4byte sTransitionData
 _08149BC0: .4byte gScanlineEffectRegBuffers
 _08149BC4: .4byte VBlankCB_Phase2_Shards
 	thumb_func_end Phase2_Shards_Func1
@@ -7924,7 +7924,7 @@ Phase2_Shards_Func2: @ 0x08149BC8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149C3C: .4byte 0x0203A86C
+_08149C3C: .4byte sTransitionData
 _08149C40: .4byte gBattleTransitionData_085A8880
 	thumb_func_end Phase2_Shards_Func2
 
@@ -7973,7 +7973,7 @@ _08149C88:
 	lsrs r3, r1, #0x10
 	b _08149CB4
 	.align 2, 0
-_08149C94: .4byte 0x0203A86C
+_08149C94: .4byte sTransitionData
 _08149C98: .4byte gScanlineEffectRegBuffers
 _08149C9C:
 	lsls r0, r5, #0x10
@@ -8009,7 +8009,7 @@ _08149CB4:
 	strh r0, [r6, #8]
 	b _08149D00
 	.align 2, 0
-_08149CD8: .4byte 0x0203A86C
+_08149CD8: .4byte sTransitionData
 _08149CDC:
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -8043,7 +8043,7 @@ _08149D00:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149D1C: .4byte 0x0203A86C
+_08149D1C: .4byte sTransitionData
 	thumb_func_end Phase2_Shards_Func3
 
 	thumb_func_start Phase2_Shards_Func4
@@ -8179,7 +8179,7 @@ _08149DE0:
 _08149E14: .4byte 0x040000B0
 _08149E18: .4byte 0x0000C5FF
 _08149E1C: .4byte 0x00007FFF
-_08149E20: .4byte 0x0203A86C
+_08149E20: .4byte sTransitionData
 _08149E24: .4byte 0x040000D4
 _08149E28: .4byte gScanlineEffectRegBuffers
 _08149E2C: .4byte 0x800000A0
@@ -8423,7 +8423,7 @@ InitTransitionData: @ 0x08149FC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08149FE8: .4byte 0x0203A86C
+_08149FE8: .4byte sTransitionData
 	thumb_func_end InitTransitionData
 
 	thumb_func_start VBlankCB_BattleTransition
@@ -9181,7 +9181,7 @@ Phase2_30_Func1: @ 0x0814A4EC
 	bx r1
 	.align 2, 0
 _0814A574: .4byte 0x00007FFF
-_0814A578: .4byte 0x0203A86C
+_0814A578: .4byte sTransitionData
 _0814A57C: .4byte 0x00003F41
 _0814A580: .4byte 0x04000050
 _0814A584: .4byte 0x04000052
@@ -9248,7 +9248,7 @@ _0814A5CC:
 	.align 2, 0
 _0814A600: .4byte VBlankCB_Phase2_30
 _0814A604: .4byte gScanlineEffectRegBuffers + 0x780
-_0814A608: .4byte 0x0203A86C
+_0814A608: .4byte sTransitionData
 _0814A60C: .4byte HBlankCB_Phase2_30
 	thumb_func_end Phase2_30_Func3
 
@@ -9291,7 +9291,7 @@ Phase2_30_Func4: @ 0x0814A610
 	strh r0, [r4, #0xc]
 	b _0814A662
 	.align 2, 0
-_0814A658: .4byte 0x0203A86C
+_0814A658: .4byte sTransitionData
 _0814A65C: .4byte 0xFFFFFE80
 _0814A660:
 	strh r3, [r4, #0xc]
@@ -9404,7 +9404,7 @@ _0814A714:
 	bx r1
 	.align 2, 0
 _0814A734: .4byte gScanlineEffectRegBuffers
-_0814A738: .4byte 0x0203A86C
+_0814A738: .4byte sTransitionData
 _0814A73C: .4byte gPaletteFade
 _0814A740: .4byte Phase2Task_Wave
 	thumb_func_end Phase2_30_Func4
@@ -9439,7 +9439,7 @@ _0814A774:
 	bx r0
 	.align 2, 0
 _0814A778: .4byte 0x04000050
-_0814A77C: .4byte 0x0203A86C
+_0814A77C: .4byte sTransitionData
 _0814A780: .4byte 0x040000D4
 _0814A784: .4byte gScanlineEffectRegBuffers
 _0814A788: .4byte 0x800000A0

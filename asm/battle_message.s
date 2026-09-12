@@ -92,7 +92,7 @@ _0814E220:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0814E22C: .4byte 0x0203A874
+_0814E22C: .4byte gBattleMsgDataPtr
 _0814E230: .4byte gActiveBattler
 _0814E234: .4byte gBattleBufferA + 4
 _0814E238: .4byte gLastUsedItem
@@ -101,7 +101,7 @@ _0814E240: .4byte gBattleScripting
 _0814E244: .4byte gBattleStruct
 _0814E248: .4byte gPotentialItemEffectBattler
 _0814E24C: .4byte gBattleTextBuff1
-_0814E250: .4byte 0x0203A870
+_0814E250: .4byte sBattlerAbilities
 _0814E254: .4byte gBattleTextBuff2
 _0814E258: .4byte .LBufferStringBattle_JumpTable
 .LBufferStringBattle_JumpTable: @ jump table
@@ -546,7 +546,7 @@ _0814E59C: .4byte gBattleMessageData_085ABDE1
 	bl StringCopy
 	b _0814E5EA
 	.align 2, 0
-_0814E5CC: .4byte 0x0203A874
+_0814E5CC: .4byte gBattleMsgDataPtr
 _0814E5D0: .4byte gBattleTextBuff2
 _0814E5D4: .4byte gBattleStruct
 _0814E5D8: .4byte gBattleMessageData_085ABC9A
@@ -1650,7 +1650,7 @@ _0814EF58: .4byte gPlayerParty
 	ldrh r0, [r2]
 	b _0814EFA2
 	.align 2, 0
-_0814EF70: .4byte 0x0203A874
+_0814EF70: .4byte gBattleMsgDataPtr
 .LBattleStringExpandPlaceholders_Case21:
 	ldr r0, _0814EF94
 	ldr r2, [r0]
@@ -1670,7 +1670,7 @@ _0814EF82:
 	adds r4, r0, r1
 	b _0814F5DC
 	.align 2, 0
-_0814EF94: .4byte 0x0203A874
+_0814EF94: .4byte gBattleMsgDataPtr
 _0814EF98: .4byte gBattleStruct
 _0814EF9C: .4byte gBattleMessageData_085ABC9A
 _0814EFA0:
@@ -1798,14 +1798,14 @@ _0814F09C: .4byte gLastUsedAbility
 	ldr r0, _0814F0AC
 	b _0814F0D4
 	.align 2, 0
-_0814F0A8: .4byte 0x0203A870
+_0814F0A8: .4byte sBattlerAbilities
 _0814F0AC: .4byte gBattlerAttacker
 .LBattleStringExpandPlaceholders_Case25:
 	ldr r1, _0814F0B8
 	ldr r0, _0814F0BC
 	b _0814F0D4
 	.align 2, 0
-_0814F0B8: .4byte 0x0203A870
+_0814F0B8: .4byte sBattlerAbilities
 _0814F0BC: .4byte gBattlerTarget
 .LBattleStringExpandPlaceholders_Case26:
 	ldr r1, _0814F0C8
@@ -1813,7 +1813,7 @@ _0814F0BC: .4byte gBattlerTarget
 	ldrb r0, [r0, #0x17]
 	b _0814F0D6
 	.align 2, 0
-_0814F0C8: .4byte 0x0203A870
+_0814F0C8: .4byte sBattlerAbilities
 _0814F0CC: .4byte gBattleScripting
 .LBattleStringExpandPlaceholders_Case27:
 	ldr r1, _0814F0E4
@@ -1829,7 +1829,7 @@ _0814F0D8:
 	adds r4, r0, r1
 	b _0814F5DC
 	.align 2, 0
-_0814F0E4: .4byte 0x0203A870
+_0814F0E4: .4byte sBattlerAbilities
 _0814F0E8: .4byte gEffectBattler
 _0814F0EC: .4byte gAbilityNames
 .LBattleStringExpandPlaceholders_Case28:
@@ -2913,7 +2913,7 @@ _0814F930:
 	bl StringCopy
 	b _0814F95C
 	.align 2, 0
-_0814F944: .4byte 0x0203A874
+_0814F944: .4byte gBattleMsgDataPtr
 _0814F948: .4byte sGrammarMoveUsedTable
 _0814F94C: .4byte sText_SpaceIs
 _0814F950:
@@ -2970,7 +2970,7 @@ _0814F99C:
 	mov pc, r0
 	.align 2, 0
 _0814F9A8: .4byte sGrammarMoveUsedTable
-_0814F9AC: .4byte 0x0203A874
+_0814F9AC: .4byte gBattleMsgDataPtr
 _0814F9B0: .4byte .LChooseTypeOfMoveUsedString_JumpTable
 .LChooseTypeOfMoveUsedString_JumpTable: @ jump table
 	.4byte .LChooseTypeOfMoveUsedString_Case0 @ case 0

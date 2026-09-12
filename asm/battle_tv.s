@@ -72,7 +72,7 @@ _0817C890: .4byte gBattleStruct
 _0817C894: .4byte gBattlerAttacker
 _0817C898: .4byte gBattlerTarget
 _0817C89C: .4byte gEffectBattler
-_0817C8A0: .4byte 0x0203A874
+_0817C8A0: .4byte gBattleMsgDataPtr
 _0817C8A4: .4byte gBattlerPartyIndexes
 _0817C8A8: .4byte gPlayerParty
 _0817C8AC:
@@ -146,7 +146,7 @@ _0817C8F8:
 _0817C938: .4byte gBattlerTarget
 _0817C93C: .4byte gEnemyParty
 _0817C940: .4byte gBattlerAttacker
-_0817C944: .4byte 0x0203A874
+_0817C944: .4byte gBattleMsgDataPtr
 _0817C948:
 	ldr r0, _0817C988
 	ldrb r0, [r0]
@@ -1868,7 +1868,7 @@ _0817D9AE:
 	.align 2, 0
 _0817D9C4: .4byte gBattlerPartyIndexes
 _0817D9C8: .4byte gBattlerAttacker
-_0817D9CC: .4byte 0x0203A874
+_0817D9CC: .4byte gBattleMsgDataPtr
 _0817D9D0:
 	ldr r5, _0817DA2C
 	ldr r6, _0817DA30
