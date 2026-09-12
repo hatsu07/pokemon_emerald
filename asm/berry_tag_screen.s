@@ -26,7 +26,7 @@ DoBerryTagScreen: @ 0x08177AFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08177B2C: .4byte 0x0203B9C0
+_08177B2C: .4byte sBerryTag
 _08177B30: .4byte 0x0000180C
 _08177B34: .4byte 0x0203CB48
 _08177B38: .4byte CB2_InitBerryTagScreen
@@ -159,7 +159,7 @@ _08177C24: .4byte gPaletteFade
 	strh r1, [r0]
 	b _08177CC4
 	.align 2, 0
-_08177C58: .4byte 0x0203B9C0
+_08177C58: .4byte sBerryTag
 _08177C5C: .4byte 0x00001808
 .LInitBerryTagScreen_Case7:
 	bl LoadBerryTagGfx
@@ -285,7 +285,7 @@ AddBerryTagTextToBg0: @ 0x08177CFC
 	bx r0
 	.align 2, 0
 _08177D68: .4byte gBerryTagScreenData_085CD068
-_08177D6C: .4byte 0x0203B9C0
+_08177D6C: .4byte sBerryTag
 	thumb_func_end AddBerryTagTextToBg0
 
 	thumb_func_start LoadBerryTagGfx
@@ -308,7 +308,7 @@ _08177D86:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08177D90: .4byte 0x0203B9C0
+_08177D90: .4byte sBerryTag
 _08177D94: .4byte 0x00001808
 _08177D98: .4byte .LLoadBerryTagGfx_JumpTable
 .LLoadBerryTagGfx_JumpTable: @ jump table
@@ -334,7 +334,7 @@ _08177D98: .4byte .LLoadBerryTagGfx_JumpTable
 	b _08177EBE
 	.align 2, 0
 _08177DD4: .4byte gBerryCheck_Gfx
-_08177DD8: .4byte 0x0203B9C0
+_08177DD8: .4byte sBerryTag
 _08177DDC: .4byte 0x00001808
 .LLoadBerryTagGfx_Case1:
 	bl free_temp_tile_data_buffers_if_possible
@@ -352,7 +352,7 @@ _08177DEE:
 	b _08177EBA
 	.align 2, 0
 _08177DFC: .4byte gBerryTag_Gfx
-_08177E00: .4byte 0x0203B9C0
+_08177E00: .4byte sBerryTag
 .LLoadBerryTagGfx_Case2:
 	ldr r0, _08177E1C
 	ldr r1, [r7]
@@ -393,7 +393,7 @@ _08177E3A:
 	b _08177E80
 	.align 2, 0
 _08177E50: .4byte 0x03005AF0
-_08177E54: .4byte 0x0203B9C0
+_08177E54: .4byte sBerryTag
 _08177E58: .4byte 0x00004042
 _08177E5C: .4byte 0x000003FF
 _08177E60:
@@ -418,7 +418,7 @@ _08177E80:
 	ldr r1, [r7]
 	b _08177EBA
 	.align 2, 0
-_08177E84: .4byte 0x0203B9C0
+_08177E84: .4byte sBerryTag
 _08177E88: .4byte 0x00005042
 _08177E8C: .4byte 0x000003FF
 .LLoadBerryTagGfx_Case4:
@@ -433,7 +433,7 @@ _08177E8C: .4byte 0x000003FF
 	b _08177EBE
 	.align 2, 0
 _08177EA4: .4byte gBerryCheck_Pal
-_08177EA8: .4byte 0x0203B9C0
+_08177EA8: .4byte sBerryTag
 _08177EAC: .4byte 0x00001808
 .LLoadBerryTagGfx_Case5:
 	ldr r0, _08177EC8
@@ -450,7 +450,7 @@ _08177EBE:
 	b _08177EE4
 	.align 2, 0
 _08177EC8: .4byte gBerryCheckCircleSpriteSheet
-_08177ECC: .4byte 0x0203B9C0
+_08177ECC: .4byte sBerryTag
 _08177ED0: .4byte 0x00001808
 _08177ED4:
 	ldr r0, _08177EE0
@@ -571,7 +571,7 @@ PrintBerrySize: @ 0x08177F78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08177FC4: .4byte 0x0203B9C0
+_08177FC4: .4byte sBerryTag
 _08177FC8: .4byte sText_BerryTag
 	thumb_func_end PrintBerrySize
 
@@ -626,7 +626,7 @@ PrintBerryNumberAndName: @ 0x08177FE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178038: .4byte 0x0203B9C0
+_08178038: .4byte sBerryTag
 _0817803C: .4byte 0x02021C40
 _08178040: .4byte 0x02021C54
 _08178044: .4byte 0x02021C7C
@@ -694,7 +694,7 @@ BerryTagScreen_PrintBerrySize: @ 0x0817804C
 	bl AddTextPrinterParameterized
 	b _081780FA
 	.align 2, 0
-_081780D0: .4byte 0x0203B9C0
+_081780D0: .4byte sBerryTag
 _081780D4: .4byte sText_SizeSlash
 _081780D8: .4byte 0x02021C40
 _081780DC: .4byte 0x02021C54
@@ -759,7 +759,7 @@ PrintBerryFirmness: @ 0x08178108
 	bl AddTextPrinterParameterized
 	b _0817817A
 	.align 2, 0
-_0817815C: .4byte 0x0203B9C0
+_0817815C: .4byte sBerryTag
 _08178160: .4byte sText_FirmSlash
 _08178164: .4byte sBerryFirmnessStrings
 _08178168:
@@ -805,7 +805,7 @@ PrintBerryDescription1: @ 0x08178188
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081781B8: .4byte 0x0203B9C0
+_081781B8: .4byte sBerryTag
 	thumb_func_end PrintBerryDescription1
 
 	thumb_func_start PrintBerryDescription2
@@ -833,7 +833,7 @@ PrintBerryDescription2: @ 0x081781BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081781EC: .4byte 0x0203B9C0
+_081781EC: .4byte sBerryTag
 	thumb_func_end PrintBerryDescription2
 
 	thumb_func_start CreateBerrySprite
@@ -859,7 +859,7 @@ CreateBerrySprite: @ 0x081781F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817821C: .4byte 0x0203B9C0
+_0817821C: .4byte sBerryTag
 _08178220: .4byte 0x00001802
 	thumb_func_end CreateBerrySprite
 
@@ -881,7 +881,7 @@ DestroyBerrySprite: @ 0x08178224
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178248: .4byte 0x0203B9C0
+_08178248: .4byte sBerryTag
 _0817824C: .4byte 0x00001802
 _08178250: .4byte 0x020205AC
 	thumb_func_end DestroyBerrySprite
@@ -924,7 +924,7 @@ CreateFlavorCircleSprites: @ 0x08178254
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081782A4: .4byte 0x0203B9C0
+_081782A4: .4byte sBerryTag
 _081782A8: .4byte 0x00001803
 _081782AC: .4byte 0x00001804
 _081782B0: .4byte 0x00001805
@@ -962,7 +962,7 @@ SetFlavorCirclesVisiblity: @ 0x081782BC
 	ands r1, r2
 	b _0817831A
 	.align 2, 0
-_081782F4: .4byte 0x0203B9C0
+_081782F4: .4byte sBerryTag
 _081782F8: .4byte 0x020205AC
 _081782FC: .4byte 0x00001803
 _08178300:
@@ -1003,7 +1003,7 @@ _0817831A:
 	.align 2, 0
 _08178344: .4byte 0x020205AC
 _08178348: .4byte 0x00001803
-_0817834C: .4byte 0x0203B9C0
+_0817834C: .4byte sBerryTag
 _08178350: .4byte 0x00001804
 _08178354:
 	ldr r3, _08178394
@@ -1039,7 +1039,7 @@ _0817836E:
 	ands r1, r2
 	b _081783B8
 	.align 2, 0
-_08178394: .4byte 0x0203B9C0
+_08178394: .4byte sBerryTag
 _08178398: .4byte 0x00001804
 _0817839C: .4byte 0x00001805
 _081783A0:
@@ -1160,7 +1160,7 @@ _08178450:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817847C: .4byte 0x0203B9C0
+_0817847C: .4byte sBerryTag
 _08178480: .4byte 0x00001803
 _08178484: .4byte 0x020205AC
 	thumb_func_end DestroyFlavorCircleSprites
@@ -1224,7 +1224,7 @@ _081784FA:
 	bx r0
 	.align 2, 0
 _08178500: .4byte gPaletteFade
-_08178504: .4byte 0x0203B9C0
+_08178504: .4byte sBerryTag
 _08178508: .4byte bag_menu_mail_related
 	thumb_func_end Task_CloseBerryTagScreen
 
@@ -1407,7 +1407,7 @@ _08178632:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178660: .4byte 0x0203B9C0
+_08178660: .4byte sBerryTag
 	thumb_func_end HandleBagCursorPositionChange
 
 	thumb_func_start Task_DisplayAnotherBerry
@@ -1619,7 +1619,7 @@ _081787DA:
 	bx r0
 	.align 2, 0
 _081787E4: .4byte 0x020205AC
-_081787E8: .4byte 0x0203B9C0
+_081787E8: .4byte sBerryTag
 _081787EC: .4byte 0x00001802
 _081787F0: .4byte 0x00001803
 _081787F4: .4byte 0x03005B60
@@ -2177,7 +2177,7 @@ _08178C94: .4byte 0x03002360
 	b _08178D10
 	.align 2, 0
 _08178CBC: .4byte 0x03002360
-_08178CC0: .4byte 0x0203B9C4
+_08178CC0: .4byte sMysteryEventMenuUnused
 .LCB2_MysteryEventMenu_Case14:
 	ldrh r1, [r4, #0x2e]
 	movs r0, #1
