@@ -454,7 +454,7 @@ _08056EAA:
 	.align 2, 0
 _08056EFC: .4byte gBattleMons
 _08056F00: .4byte 0xF7FFFFFF
-_08056F04: .4byte 0x02023EB8
+_08056F04: .4byte gBattlescriptCurrInstr
 _08056F08: .4byte BattleScript_MoveUsedWokeUp
 _08056F0C:
 	adds r0, r5, r6
@@ -499,7 +499,7 @@ _08056F32:
 	b _08056F82
 	.align 2, 0
 _08056F58: .4byte gBattleMons
-_08056F5C: .4byte 0x02023EB8
+_08056F5C: .4byte gBattlescriptCurrInstr
 _08056F60: .4byte BattleScript_MoveUsedIsAsleep
 _08056F64:
 	adds r2, #0x50
@@ -526,7 +526,7 @@ _08056F82:
 	.align 2, 0
 _08056F90: .4byte 0xF7FFFFFF
 _08056F94: .4byte 0x02023FD6
-_08056F98: .4byte 0x02023EB8
+_08056F98: .4byte gBattlescriptCurrInstr
 _08056F9C: .4byte BattleScript_MoveUsedWokeUp
 _08056FA0:
 	ldr r1, _08056FD8
@@ -556,7 +556,7 @@ _08056FA0:
 	b _08056FFC
 	.align 2, 0
 _08056FD8: .4byte gBattleMons
-_08056FDC: .4byte 0x02023EB8
+_08056FDC: .4byte gBattlescriptCurrInstr
 _08056FE0: .4byte BattleScript_MoveUsedIsFrozen
 _08056FE4:
 	ldr r0, [r4]
@@ -617,7 +617,7 @@ _08057040:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08057054: .4byte 0x02023EB8
+_08057054: .4byte gBattlescriptCurrInstr
 _08057058: .4byte BattleScript_MoveUsedUnfroze
 _0805705C: .4byte 0x02023FD6
 _08057060: .4byte gActiveBattler

@@ -49,7 +49,7 @@ _08045C60:
 _08045C90: .4byte gBattleMons
 _08045C94: .4byte gBattlerAttacker
 _08045C98: .4byte 0x02023F24
-_08045C9C: .4byte 0x02023EB8
+_08045C9C: .4byte gBattlescriptCurrInstr
 _08045CA0: .4byte BattleScript_MoveEnd
 _08045CA4:
 	bl AtkCanceller_UnableToUseMove
@@ -121,7 +121,7 @@ _08045D2C: .4byte gBattlerAttacker
 _08045D30: .4byte 0x02023F24
 _08045D34: .4byte gCurrentMove
 _08045D38: .4byte 0x00800200
-_08045D3C: .4byte 0x02023EB8
+_08045D3C: .4byte gBattlescriptCurrInstr
 _08045D40: .4byte BattleScript_NoPPForMove
 _08045D44: .4byte 0x02023F20
 _08045D48:
@@ -224,7 +224,7 @@ _08045E10: .4byte gBattleMoves
 _08045E14: .4byte gCurrentMove
 _08045E18: .4byte gBattlerAttacker
 _08045E1C: .4byte 0x00000115
-_08045E20: .4byte 0x02023EB8
+_08045E20: .4byte gBattlescriptCurrInstr
 _08045E24: .4byte BattleScript_MagicCoatBounce
 _08045E28:
 	movs r2, #0
@@ -298,7 +298,7 @@ _08045EB0: .4byte gBattlerByTurnOrder
 _08045EB4: .4byte gCurrentMove
 _08045EB8: .4byte 0x02024020
 _08045EBC: .4byte gLastUsedAbility
-_08045EC0: .4byte 0x02023EB8
+_08045EC0: .4byte gBattlescriptCurrInstr
 _08045EC4: .4byte BattleScript_TookAttack
 _08045EC8:
 	lsls r0, r2, #4
@@ -419,7 +419,7 @@ _08045F90:
 _08045FBC: .4byte gBattlerAttacker
 _08045FC0: .4byte 0x00000121
 _08045FC4: .4byte 0x02024118
-_08045FC8: .4byte 0x02023EB8
+_08045FC8: .4byte gBattlescriptCurrInstr
 _08045FCC: .4byte BattleScript_SnatchedMove
 _08045FD0:
 	ldr r1, _08045FE8
@@ -436,7 +436,7 @@ _08045FD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08045FE8: .4byte 0x02023EB8
+_08045FE8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk00_attackcanceler
 
 	thumb_func_start JumpIfMoveFailed
@@ -480,7 +480,7 @@ JumpIfMoveFailed: @ 0x08045FEC
 	orrs r4, r0
 	b _08046066
 	.align 2, 0
-_08046038: .4byte 0x02023EB8
+_08046038: .4byte gBattlescriptCurrInstr
 _0804603C: .4byte 0x02023F20
 _08046040: .4byte 0x02023EF4
 _08046044: .4byte gBattlerTarget
@@ -507,7 +507,7 @@ _0804606A:
 	bx r0
 	.align 2, 0
 _08046074: .4byte gBattlerTarget
-_08046078: .4byte 0x02023EB8
+_08046078: .4byte gBattlescriptCurrInstr
 	thumb_func_end JumpIfMoveFailed
 
 	thumb_func_start atk40_jumpifaffectedbyprotect
@@ -562,7 +562,7 @@ _080460E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080460E8: .4byte 0x02023EB8
+_080460E8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk40_jumpifaffectedbyprotect
 
 	thumb_func_start JumpIfMoveAffectedByProtect
@@ -829,7 +829,7 @@ atk01_accuracycheck: @ 0x080462A0
 	str r0, [r7]
 	b _08046612
 	.align 2, 0
-_080462F8: .4byte 0x02023EB8
+_080462F8: .4byte gBattlescriptCurrInstr
 _080462FC: .4byte 0x02023F50
 _08046300: .4byte gBattlerTarget
 _08046304: .4byte 0x0000FFFF
@@ -873,7 +873,7 @@ _0804634E:
 	str r0, [r1]
 	b _08046612
 	.align 2, 0
-_08046358: .4byte 0x02023EB8
+_08046358: .4byte gBattlescriptCurrInstr
 _0804635C:
 	cmp r6, #0
 	bne _08046364
@@ -1259,7 +1259,7 @@ _08046660:
 _08046668: .4byte gBattleControllerExecFlags
 _0804666C: .4byte 0x02023F24
 _08046670: .4byte gBattlerAttacker
-_08046674: .4byte 0x02023EB8
+_08046674: .4byte gBattlescriptCurrInstr
 _08046678: .4byte 0x02023FD6
 	thumb_func_end atk02_attackstring
 
@@ -1493,7 +1493,7 @@ _08046844: .4byte gBitTable
 _08046848: .4byte gActiveBattler
 _0804684C: .4byte 0x02023F24
 _08046850: .4byte 0xFFFFF7FF
-_08046854: .4byte 0x02023EB8
+_08046854: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk03_ppreduce
 
 	thumb_func_start atk04_critcalc
@@ -1680,7 +1680,7 @@ _080469B4:
 	bx r0
 	.align 2, 0
 _080469C4: .4byte gCritMultiplier
-_080469C8: .4byte 0x02023EB8
+_080469C8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk04_critcalc
 
 	thumb_func_start atk05_damagecalc
@@ -1789,7 +1789,7 @@ _08046AA8: .4byte 0x02024118
 _08046AAC: .4byte 0x02023F50
 _08046AB0: .4byte gBattleMoves
 _08046AB4: .4byte 0x02023FE0
-_08046AB8: .4byte 0x02023EB8
+_08046AB8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk05_damagecalc
 
 	thumb_func_start AI_CalcDmg
@@ -2312,7 +2312,7 @@ _08046ED4: .4byte 0x02023EF4
 _08046ED8: .4byte 0x02023EFC
 _08046EDC: .4byte 0x02023FD6
 _08046EE0: .4byte 0x02023FE0
-_08046EE4: .4byte 0x02023EB8
+_08046EE4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk06_typecalc
 
 	thumb_func_start CheckWonderGuardAndLevitate
@@ -3359,7 +3359,7 @@ _080476C4:
 _080476D4: .4byte 0x02024020
 _080476D8: .4byte 0x02023F20
 _080476DC: .4byte gLastUsedItem
-_080476E0: .4byte 0x02023EB8
+_080476E0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk07_adjustnormaldamage
 
 	thumb_func_start atk08_adjustnormaldamage2
@@ -3547,7 +3547,7 @@ _08047850:
 _08047860: .4byte 0x02024020
 _08047864: .4byte 0x02023F20
 _08047868: .4byte gLastUsedItem
-_0804786C: .4byte 0x02023EB8
+_0804786C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk08_adjustnormaldamage2
 
 	thumb_func_start atk09_attackanimation
@@ -3590,7 +3590,7 @@ _0804787E:
 _080478B4: .4byte gBattleControllerExecFlags
 _080478B8: .4byte 0x02023F24
 _080478BC: .4byte gCurrentMove
-_080478C0: .4byte 0x02023EB8
+_080478C0: .4byte gBattlescriptCurrInstr
 _080478C4: .4byte BattleScript_Pausex20
 _080478C8: .4byte 0x02024118
 _080478CC:
@@ -3725,7 +3725,7 @@ _080479D4: .4byte gBattleMoveDamage
 _080479D8: .4byte 0x02024118
 _080479DC: .4byte 0x02024184
 _080479E0: .4byte 0x02023F60
-_080479E4: .4byte 0x02023EB8
+_080479E4: .4byte gBattlescriptCurrInstr
 _080479E8:
 	ldr r4, _08047A00
 	ldr r0, [r4]
@@ -3739,7 +3739,7 @@ _080479F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08047A00: .4byte 0x02023EB8
+_08047A00: .4byte gBattlescriptCurrInstr
 _08047A04: .4byte BattleScript_Pausex20
 	thumb_func_end atk09_attackanimation
 
@@ -3759,7 +3759,7 @@ _08047A1A:
 	bx r0
 	.align 2, 0
 _08047A20: .4byte gBattleControllerExecFlags
-_08047A24: .4byte 0x02023EB8
+_08047A24: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk3A_waitstate
 
 	thumb_func_start atk0B_healthbarupdate
@@ -3815,7 +3815,7 @@ atk0B_healthbarupdate: @ 0x08047A28
 	.align 2, 0
 _08047A8C: .4byte gBattleControllerExecFlags
 _08047A90: .4byte 0x02023F20
-_08047A94: .4byte 0x02023EB8
+_08047A94: .4byte gBattlescriptCurrInstr
 _08047A98: .4byte gActiveBattler
 _08047A9C: .4byte gBattleMons
 _08047AA0: .4byte 0x02023F60
@@ -3862,7 +3862,7 @@ _08047AF0: .4byte gBattleMoveDamage
 _08047AF4: .4byte 0x00002710
 _08047AF8: .4byte gActiveBattler
 _08047AFC: .4byte 0x03005A70
-_08047B00: .4byte 0x02023EB8
+_08047B00: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk0B_healthbarupdate
 
 	thumb_func_start atk0C_datahpupdate
@@ -3975,7 +3975,7 @@ _08047BB6:
 _08047BD0: .4byte gBattleMoves
 _08047BD4: .4byte gCurrentMove
 _08047BD8: .4byte 0x02023F20
-_08047BDC: .4byte 0x02023EB8
+_08047BDC: .4byte gBattlescriptCurrInstr
 _08047BE0: .4byte gActiveBattler
 _08047BE4: .4byte gBattleMons
 _08047BE8: .4byte 0x02023F60
@@ -4033,7 +4033,7 @@ _08047C40:
 _08047C54: .4byte 0x02024020
 _08047C58: .4byte gHpDealt
 _08047C5C: .4byte gActiveBattler
-_08047C60: .4byte 0x02023EB8
+_08047C60: .4byte gBattlescriptCurrInstr
 _08047C64: .4byte BattleScript_SubstituteFade
 _08047C68:
 	ldr r0, _08047CA8
@@ -4112,7 +4112,7 @@ _08047CD8:
 	.align 2, 0
 _08047D00: .4byte gBideDmg
 _08047D04: .4byte gActiveBattler
-_08047D08: .4byte 0x02023EB8
+_08047D08: .4byte gBattlescriptCurrInstr
 _08047D0C: .4byte 0x02023F2C
 _08047D10: .4byte gBattlerAttacker
 _08047D14:
@@ -4218,7 +4218,7 @@ _08047DD4: .4byte gHpDealt
 _08047DD8: .4byte 0x02024020
 _08047DDC: .4byte gCurrentMove
 _08047DE0: .4byte 0x02023FE0
-_08047DE4: .4byte 0x02023EB8
+_08047DE4: .4byte gBattlescriptCurrInstr
 _08047DE8: .4byte gBattlerAttacker
 _08047DEC:
 	ldrb r0, [r5]
@@ -4277,7 +4277,7 @@ _08047E10:
 	b _08047E68
 	.align 2, 0
 _08047E54: .4byte 0x02023FE0
-_08047E58: .4byte 0x02023EB8
+_08047E58: .4byte gBattlescriptCurrInstr
 _08047E5C: .4byte gBattlerAttacker
 _08047E60:
 	ldrb r0, [r5]
@@ -4349,7 +4349,7 @@ _08047EE2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08047EEC: .4byte 0x02023EB8
+_08047EEC: .4byte gBattlescriptCurrInstr
 _08047EF0: .4byte gActiveBattler
 _08047EF4: .4byte 0x02024020
 _08047EF8: .4byte 0x0000FFFF
@@ -4393,7 +4393,7 @@ _08047F3C: .4byte gCritMultiplier
 _08047F40: .4byte 0x02023F20
 _08047F44: .4byte gBattlerAttacker
 _08047F48: .4byte 0x02023FD6
-_08047F4C: .4byte 0x02023EB8
+_08047F4C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk0D_critmessage
 
 	thumb_func_start atk0E_effectivenesssound
@@ -4501,7 +4501,7 @@ _08048010:
 	bx r0
 	.align 2, 0
 _08048018: .4byte gActiveBattler
-_0804801C: .4byte 0x02023EB8
+_0804801C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk0E_effectivenesssound
 
 	thumb_func_start atk0F_resultmessage
@@ -4615,7 +4615,7 @@ _080480E0: .4byte gLastUsedItem
 _080480E4: .4byte gBattleMons
 _080480E8: .4byte gBattlerTarget
 _080480EC: .4byte gPotentialItemEffectBattler
-_080480F0: .4byte 0x02023EB8
+_080480F0: .4byte gBattlescriptCurrInstr
 _080480F4: .4byte BattleScript_FocusBandActivates
 _080480F8:
 	adds r2, r6, #0
@@ -4644,7 +4644,7 @@ _08048108:
 	ldr r0, _0804812C
 	b _080481BE
 	.align 2, 0
-_08048128: .4byte 0x02023EB8
+_08048128: .4byte gBattlescriptCurrInstr
 _0804812C: .4byte BattleScript_OneHitKOMsg
 _08048130:
 	movs r0, #0x40
@@ -4659,7 +4659,7 @@ _08048130:
 	ldr r0, _0804814C
 	b _080481BE
 	.align 2, 0
-_08048148: .4byte 0x02023EB8
+_08048148: .4byte gBattlescriptCurrInstr
 _0804814C: .4byte BattleScript_EnduredMsg
 _08048150:
 	movs r0, #0x80
@@ -4690,7 +4690,7 @@ _08048180: .4byte gLastUsedItem
 _08048184: .4byte gBattleMons
 _08048188: .4byte gBattlerTarget
 _0804818C: .4byte gPotentialItemEffectBattler
-_08048190: .4byte 0x02023EB8
+_08048190: .4byte gBattlescriptCurrInstr
 _08048194: .4byte BattleScript_FocusBandActivates
 _08048198:
 	movs r0, #0x20
@@ -4724,7 +4724,7 @@ _080481C0:
 	bx r0
 	.align 2, 0
 _080481C8: .4byte gBattlerAttacker
-_080481CC: .4byte 0x02023EB8
+_080481CC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk0F_resultmessage
 
 	thumb_func_start atk10_printstring
@@ -4755,7 +4755,7 @@ _080481FA:
 	bx r0
 	.align 2, 0
 _08048200: .4byte gBattleControllerExecFlags
-_08048204: .4byte 0x02023EB8
+_08048204: .4byte gBattlescriptCurrInstr
 _08048208: .4byte gBattlerAttacker
 _0804820C: .4byte 0x02023FD6
 	thumb_func_end atk10_printstring
@@ -4789,7 +4789,7 @@ atk11_printselectionstring: @ 0x08048210
 	.align 2, 0
 _08048244: .4byte gActiveBattler
 _08048248: .4byte gBattlerAttacker
-_0804824C: .4byte 0x02023EB8
+_0804824C: .4byte gBattlescriptCurrInstr
 _08048250: .4byte 0x02023FD6
 	thumb_func_end atk11_printselectionstring
 
@@ -4812,7 +4812,7 @@ atk12_waitmessage: @ 0x08048254
 	.align 2, 0
 _08048270: .4byte gBattleControllerExecFlags
 _08048274: .4byte 0x02023FD6
-_08048278: .4byte 0x02023EB8
+_08048278: .4byte gBattlescriptCurrInstr
 _0804827C:
 	ldr r5, _080482A8
 	ldr r2, [r5]
@@ -4838,7 +4838,7 @@ _080482A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080482A8: .4byte 0x02023EB8
+_080482A8: .4byte gBattlescriptCurrInstr
 _080482AC: .4byte 0x02023FD0
 	thumb_func_end atk12_waitmessage
 
@@ -4880,7 +4880,7 @@ _080482EE:
 	bx r0
 	.align 2, 0
 _080482F4: .4byte gBattleControllerExecFlags
-_080482F8: .4byte 0x02023EB8
+_080482F8: .4byte gBattlescriptCurrInstr
 _080482FC: .4byte 0x02023FD6
 _08048300: .4byte gBattlerAttacker
 	thumb_func_end atk13_printfromtable
@@ -4928,7 +4928,7 @@ _0804834E:
 	bx r0
 	.align 2, 0
 _08048354: .4byte gBattleControllerExecFlags
-_08048358: .4byte 0x02023EB8
+_08048358: .4byte gBattlescriptCurrInstr
 _0804835C: .4byte 0x02023FD6
 _08048360: .4byte gActiveBattler
 _08048364: .4byte gBattlerAttacker
@@ -5057,7 +5057,7 @@ _08048454: .4byte gBattlerAttacker
 _08048458: .4byte gBattleMons
 _0804845C: .4byte 0x02023F24
 _08048460: .4byte 0x02023FD6
-_08048464: .4byte 0x02023EB8
+_08048464: .4byte gBattlescriptCurrInstr
 _08048468:
 	mov r3, sb
 	ldrb r0, [r3]
@@ -5096,7 +5096,7 @@ _08048468:
 _080484B0: .4byte 0x02023F32
 _080484B4: .4byte 0x02023F24
 _080484B8: .4byte 0x02023FD6
-_080484BC: .4byte 0x02023EB8
+_080484BC: .4byte gBattlescriptCurrInstr
 _080484C0:
 	ldr r3, _080484F4
 	ldr r2, _080484F8
@@ -5126,7 +5126,7 @@ _080484C0:
 _080484F4: .4byte gBattleMons
 _080484F8: .4byte gEffectBattler
 _080484FC: .4byte 0x02023FD6
-_08048500: .4byte 0x02023EB8
+_08048500: .4byte gBattlescriptCurrInstr
 _08048504:
 	mov r3, sb
 	ldrb r1, [r3]
@@ -5152,7 +5152,7 @@ _08048504:
 	strb r0, [r4, #3]
 	bl _080495F8
 	.align 2, 0
-_08048534: .4byte 0x02023EB8
+_08048534: .4byte gBattlescriptCurrInstr
 _08048538: .4byte 0x02023FD6
 _0804853C:
 	ldr r1, _08048568
@@ -5340,7 +5340,7 @@ _0804868C:
 	bl .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048698: .4byte gLastUsedAbility
-_0804869C: .4byte 0x02023EB8
+_0804869C: .4byte gBattlescriptCurrInstr
 _080486A0: .4byte BattleScript_PSNPrevention
 _080486A4: .4byte 0x02023F24
 _080486A8: .4byte 0x02023FD6
@@ -5464,7 +5464,7 @@ _08048782:
 	b _08048960
 	.align 2, 0
 _08048784: .4byte gLastUsedAbility
-_08048788: .4byte 0x02023EB8
+_08048788: .4byte gBattlescriptCurrInstr
 _0804878C: .4byte BattleScript_BRNPrevention
 _08048790: .4byte 0x02023F24
 _08048794:
@@ -5505,7 +5505,7 @@ _080487CA:
 	b _080489B2
 	.align 2, 0
 _080487D8: .4byte 0x02023F24
-_080487DC: .4byte 0x02023EB8
+_080487DC: .4byte gBattlescriptCurrInstr
 _080487E0: .4byte BattleScript_BRNPrevention
 _080487E4:
 	mov r4, sb
@@ -5667,7 +5667,7 @@ _080488E2:
 	b _0804868C
 	.align 2, 0
 _08048914: .4byte gLastUsedAbility
-_08048918: .4byte 0x02023EB8
+_08048918: .4byte gBattlescriptCurrInstr
 _0804891C: .4byte BattleScript_PRLZPrevention
 _08048920: .4byte 0x02023F24
 _08048924: .4byte 0x02023FD6
@@ -5755,7 +5755,7 @@ _080489B2:
 	bl _080495F8
 	.align 2, 0
 _080489C4: .4byte 0x02023F24
-_080489C8: .4byte 0x02023EB8
+_080489C8: .4byte gBattlescriptCurrInstr
 _080489CC: .4byte BattleScript_PSNPrevention
 _080489D0: .4byte 0x02023FD6
 _080489D4:
@@ -5844,7 +5844,7 @@ _08048A3C:
 	b _08048AA4
 	.align 2, 0
 _08048A78: .4byte 0x02023F20
-_08048A7C: .4byte 0x02023EB8
+_08048A7C: .4byte gBattlescriptCurrInstr
 _08048A80: .4byte gBattleScriptCommandsData_082ECAB8
 _08048A84: .4byte 0x02023FD6
 _08048A88: .4byte gBattleMons
@@ -5902,7 +5902,7 @@ _08048AA4:
 	.align 2, 0
 _08048AF4: .4byte gBattleMons
 _08048AF8: .4byte gEffectBattler
-_08048AFC: .4byte 0x02023EB8
+_08048AFC: .4byte gBattlescriptCurrInstr
 _08048B00: .4byte gBattleScriptCommandsData_082ECBA8
 _08048B04: .4byte 0x02023FD6
 _08048B08: .4byte gActiveBattler
@@ -5956,7 +5956,7 @@ _08048B66:
 	bl _080495F8
 	.align 2, 0
 _08048B78: .4byte 0x02023FD6
-_08048B7C: .4byte 0x02023EB8
+_08048B7C: .4byte gBattlescriptCurrInstr
 _08048B80:
 	mov r4, sb
 	ldrb r1, [r4]
@@ -6096,7 +6096,7 @@ _08048CCA:
 	ldr r0, [r0]
 	bl _080495F0
 	.align 2, 0
-_08048D04: .4byte 0x02023EB8
+_08048D04: .4byte gBattlescriptCurrInstr
 _08048D08: .4byte gBattleScriptCommandsData_082ECBA8
 _08048D0C: .4byte 0x02023FD6
 .LSetMoveEffect_Case1:
@@ -6128,7 +6128,7 @@ _08048D30:
 	bl .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08048D48: .4byte gLastUsedAbility
-_08048D4C: .4byte 0x02023EB8
+_08048D4C: .4byte gBattlescriptCurrInstr
 _08048D50: .4byte BattleScript_FlinchPrevention
 _08048D54:
 	adds r0, r2, #0
@@ -6215,7 +6215,7 @@ _08048DB8:
 	.align 2, 0
 _08048E04: .4byte 0x02023F0C
 _08048E08: .4byte gCurrentMove
-_08048E0C: .4byte 0x02023EB8
+_08048E0C: .4byte gBattlescriptCurrInstr
 _08048E10: .4byte gBattleScriptCommandsData_082ECBA8
 _08048E14: .4byte 0x02023FD6
 .LSetMoveEffect_Case4:
@@ -6263,7 +6263,7 @@ _08048E68: .4byte gBattlerAttacker
 _08048E6C: .4byte 0x02023FD2
 _08048E70: .4byte gBattleMons
 _08048E74: .4byte 0x0000FFFF
-_08048E78: .4byte 0x02023EB8
+_08048E78: .4byte gBattlescriptCurrInstr
 _08048E7C: .4byte gBattleScriptCommandsData_082ECBA8
 _08048E80: .4byte 0x02023FD6
 .LSetMoveEffect_Case2:
@@ -6422,7 +6422,7 @@ _08048FA2:
 _08048FB4: .4byte 0x02024140
 _08048FB8: .4byte gCurrentMove
 _08048FBC: .4byte gBattlerAttacker
-_08048FC0: .4byte 0x02023EB8
+_08048FC0: .4byte gBattlescriptCurrInstr
 _08048FC4: .4byte gBattleScriptCommandsData_082ECBA8
 _08048FC8: .4byte 0x02023FD6
 _08048FCC: .4byte gBattleScriptCommandsData_085ABAEE
@@ -6455,7 +6455,7 @@ _08048FE8:
 	.align 2, 0
 _08049000: .4byte gBattleMoveDamage
 _08049004: .4byte gHpDealt
-_08049008: .4byte 0x02023EB8
+_08049008: .4byte gBattlescriptCurrInstr
 _0804900C: .4byte gBattleScriptCommandsData_082ECBA8
 _08049010: .4byte 0x02023FD6
 .LSetMoveEffect_Case8_9_10_11_12_13_14:
@@ -6489,7 +6489,7 @@ _08049032:
 	.align 2, 0
 _0804904C: .4byte 0x02023FD6
 _08049050: .4byte 0x02024118
-_08049054: .4byte 0x02023EB8
+_08049054: .4byte gBattlescriptCurrInstr
 _08049058: .4byte BattleScript_StatUp
 .LSetMoveEffect_Case15_16_17_18_19_20_21:
 	movs r0, #0x70
@@ -6523,7 +6523,7 @@ _0804907C:
 	.align 2, 0
 _08049098: .4byte 0x02023FD6
 _0804909C: .4byte 0x02024118
-_080490A0: .4byte 0x02023EB8
+_080490A0: .4byte gBattlescriptCurrInstr
 _080490A4: .4byte BattleScript_StatDown
 .LSetMoveEffect_Case32_33_34_35_36_37_38:
 	ldr r4, _080490E0
@@ -6556,7 +6556,7 @@ _080490C6:
 	.align 2, 0
 _080490E0: .4byte 0x02023FD6
 _080490E4: .4byte 0x02024118
-_080490E8: .4byte 0x02023EB8
+_080490E8: .4byte gBattlescriptCurrInstr
 _080490EC: .4byte BattleScript_StatUp
 .LSetMoveEffect_Case39_40_41_42_43_44_45:
 	movs r0, #0x60
@@ -6590,7 +6590,7 @@ _08049110:
 	.align 2, 0
 _0804912C: .4byte 0x02023FD6
 _08049130: .4byte 0x02024118
-_08049134: .4byte 0x02023EB8
+_08049134: .4byte gBattlescriptCurrInstr
 _08049138: .4byte BattleScript_StatDown
 .LSetMoveEffect_Case22:
 	mov r0, sb
@@ -6738,7 +6738,7 @@ _08049260: .4byte gBitTable
 _08049264: .4byte gBattlerPartyIndexes
 _08049268: .4byte gBattleMons
 _0804926C: .4byte gBattlerTarget
-_08049270: .4byte 0x02023EB8
+_08049270: .4byte gBattlescriptCurrInstr
 _08049274: .4byte BattleScript_NoItemSteal
 _08049278: .4byte gLastUsedAbility
 _0804927C:
@@ -6847,7 +6847,7 @@ _08049348: .4byte gBattlerAttacker
 _0804934C: .4byte 0x02024140
 _08049350: .4byte gLastUsedItem
 _08049354: .4byte gActiveBattler
-_08049358: .4byte 0x02023EB8
+_08049358: .4byte gBattlescriptCurrInstr
 _0804935C: .4byte BattleScript_ItemSteal
 .LSetMoveEffect_Case25:
 	ldr r3, _08049390
@@ -6900,7 +6900,7 @@ _080493B4: .4byte gBattlerTarget
 	ldr r0, _080493CC
 	b _080495F0
 	.align 2, 0
-_080493C8: .4byte 0x02023EB8
+_080493C8: .4byte gBattlescriptCurrInstr
 _080493CC: .4byte BattleScript_AllStatsUp
 .LSetMoveEffect_Case28:
 	ldr r4, _080493E0
@@ -6910,7 +6910,7 @@ _080493CC: .4byte BattleScript_AllStatsUp
 	ldr r0, _080493E4
 	b _080495F0
 	.align 2, 0
-_080493E0: .4byte 0x02023EB8
+_080493E0: .4byte gBattlescriptCurrInstr
 _080493E4: .4byte BattleScript_RapidSpinAway
 .LSetMoveEffect_Case29:
 	ldr r6, _08049438
@@ -6954,7 +6954,7 @@ _08049402:
 	.align 2, 0
 _08049438: .4byte gBattlerTarget
 _0804943C: .4byte gActiveBattler
-_08049440: .4byte 0x02023EB8
+_08049440: .4byte gBattlescriptCurrInstr
 _08049444: .4byte BattleScript_TargetPRLZHeal
 .LSetMoveEffect_Case30:
 	ldr r4, _08049458
@@ -6964,7 +6964,7 @@ _08049444: .4byte BattleScript_TargetPRLZHeal
 	ldr r0, _0804945C
 	b _080495F0
 	.align 2, 0
-_08049458: .4byte 0x02023EB8
+_08049458: .4byte gBattlescriptCurrInstr
 _0804945C: .4byte BattleScript_AtkDefDown
 .LSetMoveEffect_Case31:
 	ldr r4, _08049490
@@ -6992,7 +6992,7 @@ _08049476:
 	.align 2, 0
 _08049490: .4byte gBattleMoveDamage
 _08049494: .4byte gHpDealt
-_08049498: .4byte 0x02023EB8
+_08049498: .4byte gBattlescriptCurrInstr
 _0804949C: .4byte gBattleScriptCommandsData_082ECBA8
 _080494A0: .4byte 0x02023FD6
 .LSetMoveEffect_Case46:
@@ -7067,7 +7067,7 @@ _080494FC: .4byte gCurrentMove
 	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
 _08049534: .4byte gLastUsedAbility
-_08049538: .4byte 0x02023EB8
+_08049538: .4byte gBattlescriptCurrInstr
 _0804953C: .4byte BattleScript_StickyHoldActivates
 _08049540:
 	ldrh r0, [r1, #0x2e]
@@ -7133,7 +7133,7 @@ _080495B8: .4byte gLastUsedItem
 _080495BC: .4byte 0x02024074
 _080495C0: .4byte gBitTable
 _080495C4: .4byte gBattlerPartyIndexes
-_080495C8: .4byte 0x02023EB8
+_080495C8: .4byte gBattlescriptCurrInstr
 _080495CC: .4byte BattleScript_KnockedOff
 _080495D0: .4byte 0x02024140
 _080495D4:
@@ -7143,7 +7143,7 @@ _080495D4:
 	str r0, [r1]
 	b .LSetMoveEffect_Case48_49_50_51
 	.align 2, 0
-_080495E0: .4byte 0x02023EB8
+_080495E0: .4byte gBattlescriptCurrInstr
 .LSetMoveEffect_Case52:
 	ldr r4, _08049608
 	ldr r0, [r4]
@@ -7166,7 +7166,7 @@ _080495F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08049608: .4byte 0x02023EB8
+_08049608: .4byte gBattlescriptCurrInstr
 _0804960C: .4byte BattleScript_SAtkDown2
 _08049610: .4byte 0x02023FD6
 	thumb_func_end SetMoveEffect
@@ -7280,7 +7280,7 @@ _080496E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080496F4: .4byte 0x02023EB8
+_080496F4: .4byte gBattlescriptCurrInstr
 _080496F8: .4byte 0x02023FD6
 _080496FC: .4byte 0x02024118
 	thumb_func_end atk15_seteffectwithchance
@@ -7327,7 +7327,7 @@ atk18_clearstatusfromeffect: @ 0x08049720
 	adds r1, #0x4c
 	b _0804975E
 	.align 2, 0
-_08049744: .4byte 0x02023EB8
+_08049744: .4byte gBattlescriptCurrInstr
 _08049748: .4byte gActiveBattler
 _0804974C: .4byte 0x02023FD6
 _08049750: .4byte gBattleMons
@@ -7362,7 +7362,7 @@ _0804975E:
 _08049788: .4byte gBattleMons
 _0804978C: .4byte gBattleScriptCommandsData_082ECAB8
 _08049790: .4byte 0x02023FD6
-_08049794: .4byte 0x02023EB8
+_08049794: .4byte gBattlescriptCurrInstr
 _08049798: .4byte 0x02024118
 	thumb_func_end atk18_clearstatusfromeffect
 
@@ -7421,7 +7421,7 @@ _080497D4:
 	strh r1, [r0]
 	b _08049A72
 	.align 2, 0
-_08049808: .4byte 0x02023EB8
+_08049808: .4byte gBattlescriptCurrInstr
 _0804980C: .4byte gActiveBattler
 _08049810: .4byte 0x02023F24
 _08049814: .4byte gBitTable
@@ -7686,7 +7686,7 @@ _08049A34: .4byte 0x020243E8
 _08049A38: .4byte 0x02023F24
 _08049A3C: .4byte gBattleMons
 _08049A40: .4byte gBattlerAttacker
-_08049A44: .4byte 0x02023EB8
+_08049A44: .4byte gBattlescriptCurrInstr
 _08049A48: .4byte gBattleMoveDamage
 _08049A4C: .4byte BattleScript_DestinyBondTakesLife
 _08049A50: .4byte 0x02023F50
@@ -7736,7 +7736,7 @@ _08049AAA:
 	bx r0
 	.align 2, 0
 _08049AB0: .4byte gBattleControllerExecFlags
-_08049AB4: .4byte 0x02023EB8
+_08049AB4: .4byte gBattlescriptCurrInstr
 _08049AB8: .4byte gActiveBattler
 	thumb_func_end atk1A_dofaintanimation
 
@@ -7801,7 +7801,7 @@ _08049B28:
 	bx r0
 	.align 2, 0
 _08049B30: .4byte gBattleControllerExecFlags
-_08049B34: .4byte 0x02023EB8
+_08049B34: .4byte gBattlescriptCurrInstr
 _08049B38: .4byte gActiveBattler
 _08049B3C: .4byte 0x02022C90
 _08049B40: .4byte gBattleMons
@@ -7854,7 +7854,7 @@ atk1C_jumpifstatus: @ 0x08049B44
 	str r3, [r5]
 	b _08049BB0
 	.align 2, 0
-_08049BA0: .4byte 0x02023EB8
+_08049BA0: .4byte gBattlescriptCurrInstr
 _08049BA4: .4byte gBattleMons
 _08049BA8:
 	ldr r1, _08049BB8
@@ -7866,7 +7866,7 @@ _08049BB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08049BB8: .4byte 0x02023EB8
+_08049BB8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk1C_jumpifstatus
 
 	thumb_func_start atk1D_jumpifstatus2
@@ -7916,7 +7916,7 @@ atk1D_jumpifstatus2: @ 0x08049BBC
 	str r3, [r5]
 	b _08049C28
 	.align 2, 0
-_08049C18: .4byte 0x02023EB8
+_08049C18: .4byte gBattlescriptCurrInstr
 _08049C1C: .4byte gBattleMons
 _08049C20:
 	ldr r1, _08049C30
@@ -7928,7 +7928,7 @@ _08049C28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08049C30: .4byte 0x02023EB8
+_08049C30: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk1D_jumpifstatus2
 
 	thumb_func_start atk1E_jumpifability
@@ -7975,7 +7975,7 @@ atk1E_jumpifability: @ 0x08049C34
 	ldrb r1, [r1]
 	b _08049CF0
 	.align 2, 0
-_08049C88: .4byte 0x02023EB8
+_08049C88: .4byte gBattlescriptCurrInstr
 _08049C8C: .4byte gBattlerAttacker
 _08049C90: .4byte gLastUsedAbility
 _08049C94:
@@ -8058,7 +8058,7 @@ atk1F_jumpifsideaffecting: @ 0x08049D1C
 	bl GetBattlerPosition
 	b _08049D46
 	.align 2, 0
-_08049D34: .4byte 0x02023EB8
+_08049D34: .4byte gBattlescriptCurrInstr
 _08049D38: .4byte gBattlerAttacker
 _08049D3C:
 	ldr r0, _08049D7C
@@ -8094,7 +8094,7 @@ _08049D46:
 	b _08049D8E
 	.align 2, 0
 _08049D7C: .4byte gBattlerTarget
-_08049D80: .4byte 0x02023EB8
+_08049D80: .4byte gBattlescriptCurrInstr
 _08049D84: .4byte 0x02023F32
 _08049D88:
 	adds r0, r3, #0
@@ -8134,7 +8134,7 @@ atk20_jumpifstat: @ 0x08049D94
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08049DC8: .4byte 0x02023EB8
+_08049DC8: .4byte gBattlescriptCurrInstr
 _08049DCC: .4byte gBattleMons
 _08049DD0: .4byte .Latk20_jumpifstat_JumpTable
 .Latk20_jumpifstat_JumpTable: @ jump table
@@ -8152,7 +8152,7 @@ _08049DD0: .4byte .Latk20_jumpifstat_JumpTable
 	bne _08049E52
 	b _08049E4C
 	.align 2, 0
-_08049DF8: .4byte 0x02023EB8
+_08049DF8: .4byte gBattlescriptCurrInstr
 .Latk20_jumpifstat_Case1:
 	ldr r0, _08049E08
 	ldr r0, [r0]
@@ -8161,7 +8161,7 @@ _08049DF8: .4byte 0x02023EB8
 	beq _08049E52
 	b _08049E4C
 	.align 2, 0
-_08049E08: .4byte 0x02023EB8
+_08049E08: .4byte gBattlescriptCurrInstr
 .Latk20_jumpifstat_Case2:
 	ldr r0, _08049E18
 	ldr r0, [r0]
@@ -8170,7 +8170,7 @@ _08049E08: .4byte 0x02023EB8
 	bls _08049E52
 	b _08049E4C
 	.align 2, 0
-_08049E18: .4byte 0x02023EB8
+_08049E18: .4byte gBattlescriptCurrInstr
 .Latk20_jumpifstat_Case3:
 	ldr r0, _08049E28
 	ldr r0, [r0]
@@ -8179,7 +8179,7 @@ _08049E18: .4byte 0x02023EB8
 	bhs _08049E52
 	b _08049E4C
 	.align 2, 0
-_08049E28: .4byte 0x02023EB8
+_08049E28: .4byte gBattlescriptCurrInstr
 .Latk20_jumpifstat_Case4:
 	ldr r0, _08049E3C
 	ldr r0, [r0]
@@ -8189,7 +8189,7 @@ _08049E28: .4byte 0x02023EB8
 	beq _08049E52
 	b _08049E4C
 	.align 2, 0
-_08049E3C: .4byte 0x02023EB8
+_08049E3C: .4byte gBattlescriptCurrInstr
 .Latk20_jumpifstat_Case5:
 	ldr r0, _08049E74
 	ldr r0, [r0]
@@ -8219,7 +8219,7 @@ _08049E52:
 	str r1, [r3]
 	b _08049E80
 	.align 2, 0
-_08049E74: .4byte 0x02023EB8
+_08049E74: .4byte gBattlescriptCurrInstr
 _08049E78:
 	ldr r1, _08049E88
 	ldr r0, [r1]
@@ -8230,7 +8230,7 @@ _08049E80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08049E88: .4byte 0x02023EB8
+_08049E88: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk20_jumpifstat
 
 	thumb_func_start atk21_jumpifstatus3condition
@@ -8276,7 +8276,7 @@ atk21_jumpifstatus3condition: @ 0x08049E8C
 	bne _08049F04
 	b _08049EFC
 	.align 2, 0
-_08049EE0: .4byte 0x02023EB8
+_08049EE0: .4byte gBattlescriptCurrInstr
 _08049EE4: .4byte gActiveBattler
 _08049EE8: .4byte 0x02023F50
 _08049EEC:
@@ -8342,7 +8342,7 @@ _08049F54:
 	str r6, [r4]
 	b _08049F64
 	.align 2, 0
-_08049F58: .4byte 0x02023EB8
+_08049F58: .4byte gBattlescriptCurrInstr
 _08049F5C: .4byte gBattleMons
 _08049F60:
 	adds r0, r3, #7
@@ -8392,7 +8392,7 @@ _08049FA8:
 	mov pc, r0
 	.align 2, 0
 _08049FB4: .4byte 0x02024140
-_08049FB8: .4byte 0x02023EB8
+_08049FB8: .4byte gBattlescriptCurrInstr
 _08049FBC: .4byte gBattlerFainted
 _08049FC0: .4byte 0x020240A2
 _08049FC4: .4byte 0x02024118
@@ -9402,7 +9402,7 @@ _0804A838: .4byte gBattleTextBuff1
 _0804A83C: .4byte gBattleTextBuff2
 _0804A840: .4byte 0x03005AB4
 _0804A844: .4byte gBitTable
-_0804A848: .4byte 0x02023EB8
+_0804A848: .4byte gBattlescriptCurrInstr
 _0804A84C: .4byte BattleScript_LevelUp
 _0804A850: .4byte gBattleMoveDamage
 _0804A854: .4byte gBattleMons
@@ -9487,7 +9487,7 @@ _0804A8E2:
 _0804A8F0: .4byte gBattleControllerExecFlags
 _0804A8F4: .4byte gBattleMons
 _0804A8F8: .4byte gBattlerFainted
-_0804A8FC: .4byte 0x02023EB8
+_0804A8FC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk23_getexp
 
 	thumb_func_start atk24
@@ -9755,7 +9755,7 @@ _0804AB04: .4byte 0x020243E8
 _0804AB08: .4byte 0x000002A1
 _0804AB0C: .4byte 0x02000002
 _0804AB10: .4byte gBattlersCount
-_0804AB14: .4byte 0x02023EB8
+_0804AB14: .4byte gBattlescriptCurrInstr
 _0804AB18: .4byte 0x02023F24
 _0804AB1C: .4byte 0x02024020
 _0804AB20:
@@ -9794,7 +9794,7 @@ _0804AB52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804AB5C: .4byte 0x02023EB8
+_0804AB5C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk24
 
 	thumb_func_start MoveValuesCleanUp
@@ -9839,7 +9839,7 @@ atk25_movevaluescleanup: @ 0x0804ABA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804ABB4: .4byte 0x02023EB8
+_0804ABB4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk25_movevaluescleanup
 
 	thumb_func_start atk26_setmultihit
@@ -9854,7 +9854,7 @@ atk26_setmultihit: @ 0x0804ABB8
 	bx lr
 	.align 2, 0
 _0804ABC8: .4byte gMultiHitCounter
-_0804ABCC: .4byte 0x02023EB8
+_0804ABCC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk26_setmultihit
 
 	thumb_func_start atk27_decrementmultihit
@@ -9874,7 +9874,7 @@ atk27_decrementmultihit: @ 0x0804ABD0
 	b _0804AC0E
 	.align 2, 0
 _0804ABEC: .4byte gMultiHitCounter
-_0804ABF0: .4byte 0x02023EB8
+_0804ABF0: .4byte gBattlescriptCurrInstr
 _0804ABF4:
 	ldr r3, _0804AC14
 	ldr r2, [r3]
@@ -9893,7 +9893,7 @@ _0804AC0E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804AC14: .4byte 0x02023EB8
+_0804AC14: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk27_decrementmultihit
 
 	thumb_func_start atk28_goto
@@ -9913,7 +9913,7 @@ atk28_goto: @ 0x0804AC18
 	str r1, [r3]
 	bx lr
 	.align 2, 0
-_0804AC34: .4byte 0x02023EB8
+_0804AC34: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk28_goto
 
 	thumb_func_start atk29_jumpifbyte
@@ -9953,7 +9953,7 @@ atk29_jumpifbyte: @ 0x0804AC38
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0804AC7C: .4byte 0x02023EB8
+_0804AC7C: .4byte gBattlescriptCurrInstr
 _0804AC80: .4byte .Latk29_jumpifbyte_JumpTable
 .Latk29_jumpifbyte_JumpTable: @ jump table
 	.4byte .Latk29_jumpifbyte_Case0 @ case 0
@@ -10042,7 +10042,7 @@ atk2A_jumpifhalfword: @ 0x0804ACD8
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0804AD24: .4byte 0x02023EB8
+_0804AD24: .4byte gBattlescriptCurrInstr
 _0804AD28: .4byte .Latk2A_jumpifhalfword_JumpTable
 .Latk2A_jumpifhalfword_JumpTable: @ jump table
 	.4byte .Latk2A_jumpifhalfword_Case0 @ case 0
@@ -10137,7 +10137,7 @@ atk2B_jumpifword: @ 0x0804AD80
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0804ADD8: .4byte 0x02023EB8
+_0804ADD8: .4byte gBattlescriptCurrInstr
 _0804ADDC: .4byte .Latk2B_jumpifword_JumpTable
 .Latk2B_jumpifword_JumpTable: @ jump table
 	.4byte .Latk2B_jumpifword_Case0 @ case 0
@@ -10233,7 +10233,7 @@ atk2C_jumpifarrayequal: @ 0x0804AE34
 	adds r0, r3, #0
 	b _0804AEA8
 	.align 2, 0
-_0804AE8C: .4byte 0x02023EB8
+_0804AE8C: .4byte gBattlescriptCurrInstr
 _0804AE90:
 	adds r5, #1
 	adds r4, #1
@@ -10325,7 +10325,7 @@ _0804AF26:
 	mov r0, ip
 	b _0804AF38
 	.align 2, 0
-_0804AF30: .4byte 0x02023EB8
+_0804AF30: .4byte gBattlescriptCurrInstr
 _0804AF34:
 	ldr r0, [r3]
 	adds r0, #0xe
@@ -10357,7 +10357,7 @@ atk2E_setbyte: @ 0x0804AF40
 	str r0, [r3]
 	bx lr
 	.align 2, 0
-_0804AF64: .4byte 0x02023EB8
+_0804AF64: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk2E_setbyte
 
 	thumb_func_start atk2F_addbyte
@@ -10383,7 +10383,7 @@ atk2F_addbyte: @ 0x0804AF68
 	str r0, [r3]
 	bx lr
 	.align 2, 0
-_0804AF90: .4byte 0x02023EB8
+_0804AF90: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk2F_addbyte
 
 	thumb_func_start atk30_subbyte
@@ -10409,7 +10409,7 @@ atk30_subbyte: @ 0x0804AF94
 	str r0, [r3]
 	bx lr
 	.align 2, 0
-_0804AFBC: .4byte 0x02023EB8
+_0804AFBC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk30_subbyte
 
 	thumb_func_start atk31_copyarray
@@ -10457,7 +10457,7 @@ _0804B004:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B010: .4byte 0x02023EB8
+_0804B010: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk31_copyarray
 
 	thumb_func_start atk32_copyarraywithindex
@@ -10517,7 +10517,7 @@ _0804B070:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B07C: .4byte 0x02023EB8
+_0804B07C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk32_copyarraywithindex
 
 	thumb_func_start atk33_orbyte
@@ -10543,7 +10543,7 @@ atk33_orbyte: @ 0x0804B080
 	str r0, [r3]
 	bx lr
 	.align 2, 0
-_0804B0A8: .4byte 0x02023EB8
+_0804B0A8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk33_orbyte
 
 	thumb_func_start atk34_orhalfword
@@ -10575,7 +10575,7 @@ atk34_orhalfword: @ 0x0804B0AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B0E0: .4byte 0x02023EB8
+_0804B0E0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk34_orhalfword
 
 	thumb_func_start atk35_orword
@@ -10613,7 +10613,7 @@ atk35_orword: @ 0x0804B0E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B124: .4byte 0x02023EB8
+_0804B124: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk35_orword
 
 	thumb_func_start atk36_bicbyte
@@ -10639,7 +10639,7 @@ atk36_bicbyte: @ 0x0804B128
 	str r0, [r3]
 	bx lr
 	.align 2, 0
-_0804B150: .4byte 0x02023EB8
+_0804B150: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk36_bicbyte
 
 	thumb_func_start atk37_bichalfword
@@ -10671,7 +10671,7 @@ atk37_bichalfword: @ 0x0804B154
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B188: .4byte 0x02023EB8
+_0804B188: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk37_bichalfword
 
 	thumb_func_start atk38_bicword
@@ -10709,7 +10709,7 @@ atk38_bicword: @ 0x0804B18C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B1CC: .4byte 0x02023EB8
+_0804B1CC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk38_bicword
 
 	thumb_func_start atk39_pause
@@ -10742,7 +10742,7 @@ _0804B1FC:
 	bx r0
 	.align 2, 0
 _0804B204: .4byte gBattleControllerExecFlags
-_0804B208: .4byte 0x02023EB8
+_0804B208: .4byte gBattlescriptCurrInstr
 _0804B20C: .4byte 0x02023FD0
 	thumb_func_end atk39_pause
 
@@ -10762,7 +10762,7 @@ _0804B222:
 	bx r0
 	.align 2, 0
 _0804B228: .4byte gBattleControllerExecFlags
-_0804B22C: .4byte 0x02023EB8
+_0804B22C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk0A_waitanimation
 
 	thumb_func_start atk3B_healthbar_update
@@ -10777,7 +10777,7 @@ atk3B_healthbar_update: @ 0x0804B230
 	ldr r1, _0804B24C
 	b _0804B254
 	.align 2, 0
-_0804B244: .4byte 0x02023EB8
+_0804B244: .4byte gBattlescriptCurrInstr
 _0804B248: .4byte gActiveBattler
 _0804B24C: .4byte gBattlerTarget
 _0804B250:
@@ -10803,7 +10803,7 @@ _0804B254:
 _0804B278: .4byte gActiveBattler
 _0804B27C: .4byte gBattlerAttacker
 _0804B280: .4byte gBattleMoveDamage
-_0804B284: .4byte 0x02023EB8
+_0804B284: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk3B_healthbar_update
 
 	thumb_func_start atk3C_return
@@ -10916,7 +10916,7 @@ atk41_call: @ 0x0804B328
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B354: .4byte 0x02023EB8
+_0804B354: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk41_call
 
 	thumb_func_start atk42_jumpiftype2
@@ -10957,7 +10957,7 @@ _0804B386:
 	str r1, [r4]
 	b _0804B3AC
 	.align 2, 0
-_0804B3A0: .4byte 0x02023EB8
+_0804B3A0: .4byte gBattlescriptCurrInstr
 _0804B3A4: .4byte gBattleMons
 _0804B3A8:
 	adds r0, r3, #7
@@ -10999,7 +10999,7 @@ atk43_jumpifabilitypresent: @ 0x0804B3B4
 	str r1, [r4]
 	b _0804B3F6
 	.align 2, 0
-_0804B3EC: .4byte 0x02023EB8
+_0804B3EC: .4byte gBattlescriptCurrInstr
 _0804B3F0:
 	ldr r0, [r4]
 	adds r0, #6
@@ -11071,7 +11071,7 @@ _0804B452:
 	str r0, [r4]
 	b _0804B4DA
 	.align 2, 0
-_0804B470: .4byte 0x02023EB8
+_0804B470: .4byte gBattlescriptCurrInstr
 _0804B474: .4byte gActiveBattler
 _0804B478:
 	ldr r0, _0804B490
@@ -11177,7 +11177,7 @@ _0804B52A:
 	str r0, [r1]
 	b _0804B5A6
 	.align 2, 0
-_0804B548: .4byte 0x02023EB8
+_0804B548: .4byte gBattlescriptCurrInstr
 _0804B54C: .4byte gActiveBattler
 _0804B550:
 	ldr r0, _0804B560
@@ -11280,7 +11280,7 @@ _0804B5E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804B604: .4byte 0x02023EB8
+_0804B604: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk47_setgraphicalstatchangevalues
 
 	thumb_func_start atk48_playstatchangeanimation
@@ -11344,7 +11344,7 @@ _0804B656:
 	adds r0, r7, r0
 	b _0804B6D0
 	.align 2, 0
-_0804B67C: .4byte 0x02023EB8
+_0804B67C: .4byte gBattlescriptCurrInstr
 _0804B680: .4byte gActiveBattler
 _0804B684: .4byte gBattleMons + 0x18
 _0804B688:
@@ -11422,7 +11422,7 @@ _0804B6F0:
 _0804B70C: .4byte gActiveBattler
 _0804B710: .4byte 0x02023F38
 _0804B714: .4byte gBattleMons
-_0804B718: .4byte 0x02023EB8
+_0804B718: .4byte gBattlescriptCurrInstr
 _0804B71C:
 	movs r0, #2
 	ands r0, r1
@@ -11526,7 +11526,7 @@ _0804B7D4:
 	.align 2, 0
 _0804B7D8: .4byte 0x02024118
 _0804B7DC: .4byte gActiveBattler
-_0804B7E0: .4byte 0x02023EB8
+_0804B7E0: .4byte gBattlescriptCurrInstr
 _0804B7E4:
 	mov r1, sb
 _0804B7E6:
@@ -11589,7 +11589,7 @@ _0804B81E:
 	.align 2, 0
 _0804B84C: .4byte gChosenMove
 _0804B850: .4byte 0x0000FFFF
-_0804B854: .4byte 0x02023EB8
+_0804B854: .4byte gBattlescriptCurrInstr
 _0804B858: .4byte gBattleMons
 _0804B85C: .4byte gBattlerAttacker
 _0804B860: .4byte 0x020240A8
@@ -11675,7 +11675,7 @@ _0804B8D8: .4byte 0xFFFBFF3F
 	.align 2, 0
 _0804B910: .4byte 0x02024118
 _0804B914: .4byte gBattleScriptsForMoveEffects
-_0804B918: .4byte 0x02023EB8
+_0804B918: .4byte gBattlescriptCurrInstr
 _0804B91C: .4byte BattleScript_FlushMessageBox
 _0804B920:
 	ldr r2, _0804B938
@@ -11839,7 +11839,7 @@ _0804BA74: .4byte 0x02023F20
 _0804BA78: .4byte 0x02024020
 _0804BA7C: .4byte gBattleMoves
 _0804BA80: .4byte gCurrentMove
-_0804BA84: .4byte 0x02023EB8
+_0804BA84: .4byte gBattlescriptCurrInstr
 _0804BA88: .4byte BattleScript_RageIsBuilding
 .Latk49_moveend_Case1:
 	ldr r4, _0804BB28
@@ -11929,7 +11929,7 @@ _0804BB30: .4byte gBattlerAttacker
 _0804BB34: .4byte 0x02024020
 _0804BB38: .4byte 0x02023F20
 _0804BB3C: .4byte gActiveBattler
-_0804BB40: .4byte 0x02023EB8
+_0804BB40: .4byte gBattlescriptCurrInstr
 _0804BB44: .4byte BattleScript_DefrostedViaFireMove
 .Latk49_moveend_Case2:
 	ldr r0, _0804BB68
@@ -12784,7 +12784,7 @@ _0804C210: .4byte gCurrentMove
 _0804C214: .4byte gBattlerTarget
 _0804C218: .4byte gBattleMons
 _0804C21C: .4byte 0x02024118
-_0804C220: .4byte 0x02023EB8
+_0804C220: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk49_moveend
 
 	thumb_func_start atk4A_typecalc2
@@ -13074,7 +13074,7 @@ _0804C460: .4byte 0x02023F20
 _0804C464: .4byte 0x02023EF4
 _0804C468: .4byte 0x02023FD6
 _0804C46C: .4byte 0x02023FE0
-_0804C470: .4byte 0x02023EB8
+_0804C470: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk4A_typecalc2
 
 	thumb_func_start atk4B_returnatktoball
@@ -13113,7 +13113,7 @@ _0804C4B0: .4byte gActiveBattler
 _0804C4B4: .4byte gBattlerAttacker
 _0804C4B8: .4byte 0x02023F24
 _0804C4BC: .4byte gBitTable
-_0804C4C0: .4byte 0x02023EB8
+_0804C4C0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk4B_returnatktoball
 
 	thumb_func_start atk4C_getswitchedmondata
@@ -13161,7 +13161,7 @@ _0804C514:
 	bx r0
 	.align 2, 0
 _0804C51C: .4byte gBattleControllerExecFlags
-_0804C520: .4byte 0x02023EB8
+_0804C520: .4byte gBattlescriptCurrInstr
 _0804C524: .4byte gActiveBattler
 _0804C528: .4byte gBattlerPartyIndexes
 _0804C52C: .4byte 0x02024140
@@ -13386,7 +13386,7 @@ _0804C6D4:
 	bx r0
 	.align 2, 0
 _0804C6DC: .4byte gBattleControllerExecFlags
-_0804C6E0: .4byte 0x02023EB8
+_0804C6E0: .4byte gBattlescriptCurrInstr
 _0804C6E4: .4byte gActiveBattler
 _0804C6E8: .4byte gBattleMons
 _0804C6EC: .4byte gBattleBufferB
@@ -13483,7 +13483,7 @@ _0804C7B6:
 	bx r0
 	.align 2, 0
 _0804C7BC: .4byte gBattleControllerExecFlags
-_0804C7C0: .4byte 0x02023EB8
+_0804C7C0: .4byte gBattlescriptCurrInstr
 _0804C7C4: .4byte gActiveBattler
 _0804C7C8: .4byte 0x02022C90
 _0804C7CC: .4byte 0x063F0902
@@ -13546,7 +13546,7 @@ _0804C82C:
 	str r1, [r4]
 	b _0804CB30
 	.align 2, 0
-_0804C844: .4byte 0x02023EB8
+_0804C844: .4byte gBattlescriptCurrInstr
 _0804C848: .4byte gActiveBattler
 _0804C84C: .4byte gBattleMons
 _0804C850: .4byte 0x0400E000
@@ -13903,7 +13903,7 @@ _0804CB00:
 	.align 2, 0
 _0804CB1C: .4byte 0x02024190
 _0804CB20: .4byte gBattlerPartyIndexes
-_0804CB24: .4byte 0x02023EB8
+_0804CB24: .4byte gBattlescriptCurrInstr
 _0804CB28:
 	ldr r1, _0804CB3C
 	ldr r0, [r1]
@@ -13916,7 +13916,7 @@ _0804CB30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804CB3C: .4byte 0x02023EB8
+_0804CB3C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk4F_jumpifcantswitch
 
 	thumb_func_start ChooseMonToSendOut
@@ -14067,7 +14067,7 @@ _0804CC12:
 	bl MarkBattlerForControllerExec
 	b _0804CCC8
 	.align 2, 0
-_0804CC68: .4byte 0x02023EB8
+_0804CC68: .4byte gBattlescriptCurrInstr
 _0804CC6C: .4byte 0x02022C90
 _0804CC70: .4byte gActiveBattler
 _0804CC74: .4byte gBattlersCount
@@ -14557,7 +14557,7 @@ _0804D080:
 	b _0804D434
 	.align 2, 0
 _0804D08C: .4byte gActiveBattler
-_0804D090: .4byte 0x02023EB8
+_0804D090: .4byte gBattlescriptCurrInstr
 _0804D094:
 	cmp r0, #6
 	beq _0804D09A
@@ -14742,7 +14742,7 @@ _0804D20A:
 	.align 2, 0
 _0804D218: .4byte 0x02024020
 _0804D21C: .4byte 0x02024140
-_0804D220: .4byte 0x02023EB8
+_0804D220: .4byte gBattlescriptCurrInstr
 _0804D224:
 	adds r0, r2, #6
 	str r0, [r6]
@@ -15034,7 +15034,7 @@ _0804D45C:
 	b _0804D6B2
 	.align 2, 0
 _0804D47C: .4byte gBattleControllerExecFlags
-_0804D480: .4byte 0x02023EB8
+_0804D480: .4byte gBattlescriptCurrInstr
 _0804D484: .4byte gActiveBattler
 _0804D488:
 	cmp r0, #2
@@ -15326,7 +15326,7 @@ _0804D6C8: .4byte gBattlerAttacker
 _0804D6CC: .4byte gBattleTextBuff2
 _0804D6D0: .4byte gActiveBattler
 _0804D6D4: .4byte gBattleBufferB
-_0804D6D8: .4byte 0x02023EB8
+_0804D6D8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk51_switchhandleorder
 
 	thumb_func_start atk52_switchineffects
@@ -15482,7 +15482,7 @@ _0804D7F8:
 	str r0, [r7]
 	b _0804D9BE
 	.align 2, 0
-_0804D814: .4byte 0x02023EB8
+_0804D814: .4byte gBattlescriptCurrInstr
 _0804D818: .4byte gActiveBattler
 _0804D81C: .4byte 0x02023F24
 _0804D820: .4byte gBitTable
@@ -15649,7 +15649,7 @@ _0804D970: .4byte gBattlersCount
 _0804D974: .4byte gBattlerByTurnOrder
 _0804D978: .4byte gActionsByTurnOrder
 _0804D97C: .4byte 0x02024140
-_0804D980: .4byte 0x02023EB8
+_0804D980: .4byte gBattlescriptCurrInstr
 _0804D984: .4byte 0x02023F24
 _0804D988: .4byte gBattlerFainted
 _0804D98C: .4byte gBitTable
@@ -15713,7 +15713,7 @@ atk53_trainerslidein: @ 0x0804D9D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804DA00: .4byte 0x02023EB8
+_0804DA00: .4byte gBattlescriptCurrInstr
 _0804DA04: .4byte gActiveBattler
 	thumb_func_end atk53_trainerslidein
 
@@ -15743,7 +15743,7 @@ atk54_playse: @ 0x0804DA08
 	.align 2, 0
 _0804DA38: .4byte gActiveBattler
 _0804DA3C: .4byte gBattlerAttacker
-_0804DA40: .4byte 0x02023EB8
+_0804DA40: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk54_playse
 
 	thumb_func_start atk55_fanfare
@@ -15773,7 +15773,7 @@ atk55_fanfare: @ 0x0804DA44
 	.align 2, 0
 _0804DA74: .4byte gActiveBattler
 _0804DA78: .4byte gBattlerAttacker
-_0804DA7C: .4byte 0x02023EB8
+_0804DA7C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk55_fanfare
 
 	thumb_func_start atk56_playfaintcry
@@ -15796,7 +15796,7 @@ atk56_playfaintcry: @ 0x0804DA80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804DAA8: .4byte 0x02023EB8
+_0804DAA8: .4byte gBattlescriptCurrInstr
 _0804DAAC: .4byte gActiveBattler
 	thumb_func_end atk56_playfaintcry
 
@@ -15823,7 +15823,7 @@ atk57: @ 0x0804DAB0
 	.align 2, 0
 _0804DADC: .4byte gActiveBattler
 _0804DAE0: .4byte 0x02023FDE
-_0804DAE4: .4byte 0x02023EB8
+_0804DAE4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk57
 
 	thumb_func_start atk58_returntoball
@@ -15847,7 +15847,7 @@ atk58_returntoball: @ 0x0804DAE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804DB14: .4byte 0x02023EB8
+_0804DB14: .4byte gBattlescriptCurrInstr
 _0804DB18: .4byte gActiveBattler
 	thumb_func_end atk58_returntoball
 
@@ -15912,7 +15912,7 @@ _0804DB86:
 	str r4, [r0]
 	b _0804DC48
 	.align 2, 0
-_0804DB90: .4byte 0x02023EB8
+_0804DB90: .4byte gBattlescriptCurrInstr
 _0804DB94: .4byte 0x02024140
 _0804DB98: .4byte 0x02024190
 _0804DB9C: .4byte 0x0000FFFE
@@ -15927,7 +15927,7 @@ _0804DBA0:
 	b _0804DC48
 	.align 2, 0
 _0804DBB0: .4byte 0x0000FFFF
-_0804DBB4: .4byte 0x02023EB8
+_0804DBB4: .4byte gBattlescriptCurrInstr
 _0804DBB8:
 	movs r0, #0
 	bl GetBattlerAtPosition
@@ -16009,7 +16009,7 @@ _0804DC54: .4byte gBattlerPartyIndexes
 _0804DC58: .4byte 0x02024140
 _0804DC5C: .4byte gBattleMons
 _0804DC60: .4byte 0x02022C90
-_0804DC64: .4byte 0x02023EB8
+_0804DC64: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk59_handlelearnnewmove
 
 	thumb_func_start atk5A_yesnoboxlearnmove
@@ -16390,7 +16390,7 @@ _0804DF3A:
 	bl SetBattleMonMoveSlot
 	b _0804DFE8
 	.align 2, 0
-_0804DF98: .4byte 0x02023EB8
+_0804DF98: .4byte gBattlescriptCurrInstr
 _0804DF9C: .4byte gBattleTextBuff2
 _0804DFA0: .4byte 0x02024186
 _0804DFA4: .4byte gBattlerPartyIndexes
@@ -16413,7 +16413,7 @@ _0804DFB8: .4byte 0x02024140
 	str r0, [r1]
 	b _0804DFE8
 	.align 2, 0
-_0804DFD8: .4byte 0x02023EB8
+_0804DFD8: .4byte gBattlescriptCurrInstr
 .Latk5A_yesnoboxlearnmove_Case6:
 	ldr r0, _0804DFF4
 	ldr r0, [r0]
@@ -16534,7 +16534,7 @@ _0804E090:
 	.align 2, 0
 _0804E0C8: .4byte 0x03002360
 _0804E0CC: .4byte 0x02023FD6
-_0804E0D0: .4byte 0x02023EB8
+_0804E0D0: .4byte gBattlescriptCurrInstr
 _0804E0D4:
 	ldr r1, _0804E0F0
 	ldr r0, [r1]
@@ -16550,7 +16550,7 @@ _0804E0DC:
 	bl HandleBattleWindow
 	b _0804E12A
 	.align 2, 0
-_0804E0F0: .4byte 0x02023EB8
+_0804E0F0: .4byte gBattlescriptCurrInstr
 _0804E0F4:
 	movs r0, #2
 	ands r0, r1
@@ -16583,7 +16583,7 @@ _0804E12A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804E134: .4byte 0x02023EB8
+_0804E134: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk5B_yesnoboxstoplearningmove
 
 	thumb_func_start atk5C_hitanimation
@@ -16640,7 +16640,7 @@ _0804E18A:
 	str r0, [r1]
 	b _0804E1C2
 	.align 2, 0
-_0804E1A4: .4byte 0x02023EB8
+_0804E1A4: .4byte gBattlescriptCurrInstr
 _0804E1A8: .4byte gActiveBattler
 _0804E1AC: .4byte 0x02023F20
 _0804E1B0: .4byte 0x02023F24
@@ -16878,7 +16878,7 @@ _0804E368: .4byte 0x02022C90
 _0804E36C: .4byte 0x0203886C
 _0804E370: .4byte 0x03005AEC
 _0804E374: .4byte gBattleTextBuff1
-_0804E378: .4byte 0x02023EB8
+_0804E378: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk5D_getmoneyreward
 
 	thumb_func_start atk5E
@@ -16901,7 +16901,7 @@ atk5E: @ 0x0804E37C
 	beq _0804E3C4
 	b _0804E418
 	.align 2, 0
-_0804E3A0: .4byte 0x02023EB8
+_0804E3A0: .4byte gBattlescriptCurrInstr
 _0804E3A4: .4byte gActiveBattler
 _0804E3A8: .4byte 0x02023FD6
 _0804E3AC:
@@ -17010,7 +17010,7 @@ _0804E46E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804E47C: .4byte 0x02023EB8
+_0804E47C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk5F_swapattackerwithtarget
 
 	thumb_func_start atk60_incrementgamestat
@@ -17035,7 +17035,7 @@ _0804E49A:
 	bx r0
 	.align 2, 0
 _0804E4A8: .4byte gBattlerAttacker
-_0804E4AC: .4byte 0x02023EB8
+_0804E4AC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk60_incrementgamestat
 
 	thumb_func_start atk61_drawpartystatussummary
@@ -17091,7 +17091,7 @@ _0804E50C:
 	b _0804E53E
 	.align 2, 0
 _0804E514: .4byte gBattleControllerExecFlags
-_0804E518: .4byte 0x02023EB8
+_0804E518: .4byte gBattlescriptCurrInstr
 _0804E51C: .4byte gActiveBattler
 _0804E520: .4byte 0x020243E8
 _0804E524: .4byte 0x02024190
@@ -17131,7 +17131,7 @@ _0804E564:
 	bx r0
 	.align 2, 0
 _0804E570: .4byte gActiveBattler
-_0804E574: .4byte 0x02023EB8
+_0804E574: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk61_drawpartystatussummary
 
 	thumb_func_start atk62_hidepartystatussummary
@@ -17154,7 +17154,7 @@ atk62_hidepartystatussummary: @ 0x0804E578
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804E5A0: .4byte 0x02023EB8
+_0804E5A0: .4byte gBattlescriptCurrInstr
 _0804E5A4: .4byte gActiveBattler
 	thumb_func_end atk62_hidepartystatussummary
 
@@ -17173,7 +17173,7 @@ atk63_jumptocalledmove: @ 0x0804E5A8
 	strh r1, [r0]
 	b _0804E5DA
 	.align 2, 0
-_0804E5C0: .4byte 0x02023EB8
+_0804E5C0: .4byte gBattlescriptCurrInstr
 _0804E5C4: .4byte gCurrentMove
 _0804E5C8: .4byte gCalledMove
 _0804E5CC:
@@ -17266,7 +17266,7 @@ _0804E674:
 	bx r0
 	.align 2, 0
 _0804E67C: .4byte gBattleControllerExecFlags
-_0804E680: .4byte 0x02023EB8
+_0804E680: .4byte gBattlescriptCurrInstr
 _0804E684: .4byte gActiveBattler
 _0804E688: .4byte 0x02023F50
 _0804E68C: .4byte 0x000400C0
@@ -17345,7 +17345,7 @@ _0804E71C:
 	bx r0
 	.align 2, 0
 _0804E724: .4byte gBattleControllerExecFlags
-_0804E728: .4byte 0x02023EB8
+_0804E728: .4byte gBattlescriptCurrInstr
 _0804E72C: .4byte gActiveBattler
 _0804E730: .4byte 0x02023F50
 _0804E734: .4byte 0x000400C0
@@ -17417,7 +17417,7 @@ _0804E7B6:
 	bx r0
 	.align 2, 0
 _0804E7BC: .4byte gBattleControllerExecFlags
-_0804E7C0: .4byte 0x02023EB8
+_0804E7C0: .4byte gBattlescriptCurrInstr
 _0804E7C4: .4byte gActiveBattler
 _0804E7C8: .4byte 0x02023F50
 _0804E7CC: .4byte 0x000400C0
@@ -17531,7 +17531,7 @@ _0804E8AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804E8B8: .4byte 0x02023EB8
+_0804E8B8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk67_yesnobox
 
 	thumb_func_start atk68_cancelallactions
@@ -17561,7 +17561,7 @@ _0804E8DA:
 	bx r0
 	.align 2, 0
 _0804E8E8: .4byte gBattlersCount
-_0804E8EC: .4byte 0x02023EB8
+_0804E8EC: .4byte gBattlescriptCurrInstr
 _0804E8F0: .4byte gActionsByTurnOrder
 	thumb_func_end atk68_cancelallactions
 
@@ -17742,7 +17742,7 @@ _0804EA50:
 _0804EA60: .4byte 0x02024020
 _0804EA64: .4byte 0x02023F20
 _0804EA68: .4byte gLastUsedItem
-_0804EA6C: .4byte 0x02023EB8
+_0804EA6C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk69_adjustsetdamage
 
 	thumb_func_start atk6A_removeitem
@@ -17793,7 +17793,7 @@ atk6A_removeitem: @ 0x0804EA70
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804EAD0: .4byte 0x02023EB8
+_0804EAD0: .4byte gBattlescriptCurrInstr
 _0804EAD4: .4byte gActiveBattler
 _0804EAD8: .4byte 0x02024140
 _0804EADC: .4byte gBattleMons
@@ -17826,7 +17826,7 @@ atk6B_atknameinbuff1: @ 0x0804EAE0
 _0804EB0C: .4byte gBattleTextBuff1
 _0804EB10: .4byte gBattlerAttacker
 _0804EB14: .4byte gBattlerPartyIndexes
-_0804EB18: .4byte 0x02023EB8
+_0804EB18: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk6B_atknameinbuff1
 
 	thumb_func_start atk6C_drawlvlupbox
@@ -18051,7 +18051,7 @@ _0804ED0A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804ED14: .4byte 0x02023EB8
+_0804ED14: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk6C_drawlvlupbox
 
 	thumb_func_start DrawLevelUpWindow1
@@ -18545,7 +18545,7 @@ atk6D_resetsentmonsvalue: @ 0x0804F0E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804F0F4: .4byte 0x02023EB8
+_0804F0F4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk6D_resetsentmonsvalue
 
 	thumb_func_start atk6E_setatktoplayer0
@@ -18563,7 +18563,7 @@ atk6E_setatktoplayer0: @ 0x0804F0F8
 	bx r0
 	.align 2, 0
 _0804F110: .4byte gBattlerAttacker
-_0804F114: .4byte 0x02023EB8
+_0804F114: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk6E_setatktoplayer0
 
 	thumb_func_start atk6F_makevisible
@@ -18587,7 +18587,7 @@ atk6F_makevisible: @ 0x0804F118
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804F144: .4byte 0x02023EB8
+_0804F144: .4byte gBattlescriptCurrInstr
 _0804F148: .4byte gActiveBattler
 	thumb_func_end atk6F_makevisible
 
@@ -18611,7 +18611,7 @@ atk70_recordlastability: @ 0x0804F14C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804F174: .4byte 0x02023EB8
+_0804F174: .4byte gBattlescriptCurrInstr
 _0804F178: .4byte gActiveBattler
 _0804F17C: .4byte gLastUsedAbility
 	thumb_func_end atk70_recordlastability
@@ -18650,7 +18650,7 @@ atk71_buffermovetolearn: @ 0x0804F1A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804F1BC: .4byte 0x02023EB8
+_0804F1BC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk71_buffermovetolearn
 
 	thumb_func_start atk72_jumpifplayerran
@@ -18678,7 +18678,7 @@ atk72_jumpifplayerran: @ 0x0804F1C0
 	b _0804F1FC
 	.align 2, 0
 _0804F1EC: .4byte gBattlerFainted
-_0804F1F0: .4byte 0x02023EB8
+_0804F1F0: .4byte gBattlescriptCurrInstr
 _0804F1F4:
 	ldr r1, _0804F200
 	ldr r0, [r1]
@@ -18688,7 +18688,7 @@ _0804F1FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804F200: .4byte 0x02023EB8
+_0804F200: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk72_jumpifplayerran
 
 	thumb_func_start atk73_hpthresholds
@@ -18735,7 +18735,7 @@ _0804F24A:
 	b _0804F29A
 	.align 2, 0
 _0804F254: .4byte 0x02022C90
-_0804F258: .4byte 0x02023EB8
+_0804F258: .4byte gBattlescriptCurrInstr
 _0804F25C: .4byte gActiveBattler
 _0804F260: .4byte gBattleMons
 _0804F264: .4byte 0x02024140
@@ -18776,7 +18776,7 @@ _0804F29A:
 	bx r0
 	.align 2, 0
 _0804F2A8: .4byte 0x02024140
-_0804F2AC: .4byte 0x02023EB8
+_0804F2AC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk73_hpthresholds
 
 	thumb_func_start atk74_hpthresholds2
@@ -18830,7 +18830,7 @@ atk74_hpthresholds2: @ 0x0804F2B0
 	b _0804F34A
 	.align 2, 0
 _0804F314: .4byte 0x02022C90
-_0804F318: .4byte 0x02023EB8
+_0804F318: .4byte gBattlescriptCurrInstr
 _0804F31C: .4byte gActiveBattler
 _0804F320: .4byte 0x02024140
 _0804F324: .4byte gBattleMons
@@ -18866,7 +18866,7 @@ _0804F34A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804F35C: .4byte 0x02023EB8
+_0804F35C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk74_hpthresholds2
 
 	thumb_func_start atk75_useitemonopponent
@@ -18907,7 +18907,7 @@ _0804F3A4: .4byte gBattlerAttacker
 _0804F3A8: .4byte gBattlerPartyIndexes
 _0804F3AC: .4byte 0x020243E8
 _0804F3B0: .4byte gLastUsedItem
-_0804F3B4: .4byte 0x02023EB8
+_0804F3B4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk75_useitemonopponent
 
 	thumb_func_start atk76_various
@@ -18933,7 +18933,7 @@ _0804F3D6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0804F3E0: .4byte 0x02023EB8
+_0804F3E0: .4byte gBattlescriptCurrInstr
 _0804F3E4: .4byte gActiveBattler
 _0804F3E8: .4byte .Latk76_various_JumpTable
 .Latk76_various_JumpTable: @ jump table
@@ -19458,7 +19458,7 @@ _0804F834: .4byte gActiveBattler
 	b _0804F97C
 	.align 2, 0
 _0804F860: .4byte gStatusConditionStringsTable
-_0804F864: .4byte 0x02023EB8
+_0804F864: .4byte gBattlescriptCurrInstr
 _0804F868: .4byte gDisplayedStringBattle
 .Latk76_various_Case17:
 	movs r0, #0x16
@@ -19601,7 +19601,7 @@ _0804F984:
 	bx r0
 	.align 2, 0
 _0804F990: .4byte gActiveBattler
-_0804F994: .4byte 0x02023EB8
+_0804F994: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk76_various
 
 	thumb_func_start atk77_setprotectlike
@@ -19754,7 +19754,7 @@ _0804FAC0: .4byte 0x02023F60
 _0804FAC4: .4byte gBattlerAttacker
 _0804FAC8: .4byte 0x02023FD6
 _0804FACC: .4byte 0x02023F20
-_0804FAD0: .4byte 0x02023EB8
+_0804FAD0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk77_setprotectlike
 
 	thumb_func_start atk78_faintifabilitynotdamp
@@ -19864,7 +19864,7 @@ _0804FBA0: .4byte gActiveBattler
 _0804FBA4: .4byte gBattlerAttacker
 _0804FBA8: .4byte gBattleMoveDamage
 _0804FBAC: .4byte 0x00007FFF
-_0804FBB0: .4byte 0x02023EB8
+_0804FBB0: .4byte gBattlescriptCurrInstr
 _0804FBB4: .4byte gBitTable
 _0804FBB8: .4byte gAbsentBattlerFlags
 _0804FBBC:
@@ -19889,7 +19889,7 @@ _0804FBD8:
 	bx r0
 	.align 2, 0
 _0804FBE4: .4byte gLastUsedAbility
-_0804FBE8: .4byte 0x02023EB8
+_0804FBE8: .4byte gBattlescriptCurrInstr
 _0804FBEC: .4byte BattleScript_DampStopsExplosion
 	thumb_func_end atk78_faintifabilitynotdamp
 
@@ -19937,7 +19937,7 @@ _0804FC3C: .4byte gBattleControllerExecFlags
 _0804FC40: .4byte gActiveBattler
 _0804FC44: .4byte gBattlerAttacker
 _0804FC48: .4byte gBattleMons
-_0804FC4C: .4byte 0x02023EB8
+_0804FC4C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk79_setatkhptozero
 
 	thumb_func_start atk7A_jumpifnexttargetvalid
@@ -20005,7 +20005,7 @@ _0804FCA6:
 	str r0, [r7]
 	b _0804FCEC
 	.align 2, 0
-_0804FCC8: .4byte 0x02023EB8
+_0804FCC8: .4byte gBattlescriptCurrInstr
 _0804FCCC: .4byte 0x02022C90
 _0804FCD0: .4byte gBattlerTarget
 _0804FCD4: .4byte gBattlerAttacker
@@ -20075,7 +20075,7 @@ _0804FD36:
 	str r2, [r4]
 	b _0804FD6A
 	.align 2, 0
-_0804FD50: .4byte 0x02023EB8
+_0804FD50: .4byte gBattlescriptCurrInstr
 _0804FD54: .4byte gBattlerTarget
 _0804FD58: .4byte gBattlerAttacker
 _0804FD5C: .4byte gBattleMoveDamage
@@ -20229,7 +20229,7 @@ _0804FE80: .4byte 0x02023F24
 _0804FE84: .4byte 0xFFFFFBFF
 _0804FE88: .4byte gCurrentMove
 _0804FE8C: .4byte gBattlerTarget
-_0804FE90: .4byte 0x02023EB8
+_0804FE90: .4byte gBattlescriptCurrInstr
 _0804FE94: .4byte gBattleScriptsForMoveEffects
 _0804FE98: .4byte gBattleMoves
 _0804FE9C:
@@ -20260,7 +20260,7 @@ _0804FEBA:
 	.align 2, 0
 _0804FECC: .4byte 0x02024020
 _0804FED0: .4byte gBattlerAttacker
-_0804FED4: .4byte 0x02023EB8
+_0804FED4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk7C_trymirrormove
 
 	thumb_func_start atk7D_setrain
@@ -20304,7 +20304,7 @@ _0804FF14:
 	.align 2, 0
 _0804FF20: .4byte 0x02023FD6
 _0804FF24: .4byte 0x02024074
-_0804FF28: .4byte 0x02023EB8
+_0804FF28: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk7D_setrain
 
 	thumb_func_start atk7E_setreflect
@@ -20402,7 +20402,7 @@ _0804FFE2:
 	bx r0
 	.align 2, 0
 _0804FFF0: .4byte 0x02023FD6
-_0804FFF4: .4byte 0x02023EB8
+_0804FFF4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk7E_setreflect
 
 	thumb_func_start atk7F_setseeded
@@ -20500,7 +20500,7 @@ _08050098:
 	.align 2, 0
 _080500AC: .4byte gBattlerAttacker
 _080500B0: .4byte 0x02023FD6
-_080500B4: .4byte 0x02023EB8
+_080500B4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk7F_setseeded
 
 	thumb_func_start atk80_manipulatedamage
@@ -20518,7 +20518,7 @@ atk80_manipulatedamage: @ 0x080500B8
 	beq _080500DA
 	b _08050128
 	.align 2, 0
-_080500D0: .4byte 0x02023EB8
+_080500D0: .4byte gBattlescriptCurrInstr
 _080500D4:
 	cmp r2, #2
 	beq _08050120
@@ -20622,7 +20622,7 @@ atk81_trysetrest: @ 0x08050138
 	str r6, [r0]
 	b _080501F8
 	.align 2, 0
-_08050190: .4byte 0x02023EB8
+_08050190: .4byte gBattlescriptCurrInstr
 _08050194: .4byte gActiveBattler
 _08050198: .4byte gBattlerTarget
 _0805019C: .4byte gBattlerAttacker
@@ -20676,7 +20676,7 @@ _080501F8:
 	bx r0
 	.align 2, 0
 _08050200: .4byte 0x02023FD6
-_08050204: .4byte 0x02023EB8
+_08050204: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk81_trysetrest
 
 	thumb_func_start atk82_jumpifnotfirstturn
@@ -20708,7 +20708,7 @@ atk82_jumpifnotfirstturn: @ 0x08050208
 	str r0, [r5]
 	b _0805024A
 	.align 2, 0
-_0805023C: .4byte 0x02023EB8
+_0805023C: .4byte gBattlescriptCurrInstr
 _08050240: .4byte 0x02023F60
 _08050244: .4byte gBattlerAttacker
 _08050248:
@@ -20727,7 +20727,7 @@ atk83_nop: @ 0x08050250
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0805025C: .4byte 0x02023EB8
+_0805025C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk83_nop
 
 	thumb_func_start UproarWakeUpCheck
@@ -20838,7 +20838,7 @@ atk84_jumpifcantmakeasleep: @ 0x080502FC
 	str r4, [r5]
 	b _08050372
 	.align 2, 0
-_08050328: .4byte 0x02023EB8
+_08050328: .4byte gBattlescriptCurrInstr
 _0805032C: .4byte gBattlerTarget
 _08050330:
 	ldr r1, _08050360
@@ -20938,7 +20938,7 @@ _080503DA:
 	.align 2, 0
 _080503E8: .4byte gBattleTextBuff1
 _080503EC: .4byte 0x02023FD6
-_080503F0: .4byte 0x02023EB8
+_080503F0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk85_stockpile
 
 	thumb_func_start atk86_stockpiletobasedamage
@@ -20972,7 +20972,7 @@ atk86_stockpiletobasedamage: @ 0x080503F4
 	str r2, [r3]
 	b _080504DA
 	.align 2, 0
-_0805042C: .4byte 0x02023EB8
+_0805042C: .4byte gBattlescriptCurrInstr
 _08050430: .4byte 0x02023F60
 _08050434: .4byte gBattlerAttacker
 _08050438:
@@ -21073,7 +21073,7 @@ _08050500: .4byte 0x02024118
 _08050504: .4byte 0x02023FE0
 _08050508: .4byte 0x02023F60
 _0805050C: .4byte gBattlerAttacker
-_08050510: .4byte 0x02023EB8
+_08050510: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk86_stockpiletobasedamage
 
 	thumb_func_start atk87_stockpiletohpheal
@@ -21110,7 +21110,7 @@ atk87_stockpiletohpheal: @ 0x08050514
 	strb r1, [r0, #5]
 	b _080505E0
 	.align 2, 0
-_08050554: .4byte 0x02023EB8
+_08050554: .4byte gBattlescriptCurrInstr
 _08050558: .4byte 0x02023F60
 _0805055C: .4byte gBattlerAttacker
 _08050560: .4byte 0x02023FD6
@@ -21214,7 +21214,7 @@ _08050614:
 	.align 2, 0
 _08050620: .4byte gBattleMoveDamage
 _08050624: .4byte gHpDealt
-_08050628: .4byte 0x02023EB8
+_08050628: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk88_negativedamage
 
 	thumb_func_start ChangeStatBuffs
@@ -21337,7 +21337,7 @@ _0805070C: .4byte gBattleTextBuff1
 _08050710: .4byte 0x02023F38
 _08050714: .4byte gCurrentMove
 _08050718: .4byte 0x02024020
-_0805071C: .4byte 0x02023EB8
+_0805071C: .4byte gBattlescriptCurrInstr
 _08050720:
 	mov r0, r8
 	bl BattleScriptPush
@@ -21361,7 +21361,7 @@ _08050720:
 	.align 2, 0
 _08050748: .4byte 0x02024118
 _0805074C: .4byte gActiveBattler
-_08050750: .4byte 0x02023EB8
+_08050750: .4byte gBattlescriptCurrInstr
 _08050754: .4byte BattleScript_MistProtected
 _08050758:
 	ldr r0, _0805077C
@@ -21384,7 +21384,7 @@ _08050778:
 	b _08050A90
 	.align 2, 0
 _0805077C: .4byte gCurrentMove
-_08050780: .4byte 0x02023EB8
+_08050780: .4byte gBattlescriptCurrInstr
 _08050784: .4byte BattleScript_ButItFailed
 _08050788:
 	ldr r2, _080507D0
@@ -21429,7 +21429,7 @@ _080507D0: .4byte gBattleMons
 _080507D4: .4byte gActiveBattler
 _080507D8: .4byte gCurrentMove
 _080507DC: .4byte 0x02024020
-_080507E0: .4byte 0x02023EB8
+_080507E0: .4byte gBattlescriptCurrInstr
 _080507E4:
 	mov r0, r8
 	bl BattleScriptPush
@@ -21465,7 +21465,7 @@ _080507E4:
 	.align 2, 0
 _08050828: .4byte 0x02024118
 _0805082C: .4byte gActiveBattler
-_08050830: .4byte 0x02023EB8
+_08050830: .4byte gBattlescriptCurrInstr
 _08050834: .4byte BattleScript_AbilityNoStatLoss
 _08050838: .4byte gLastUsedAbility
 _0805083C:
@@ -21508,7 +21508,7 @@ _0805083C:
 	.align 2, 0
 _08050888: .4byte gActiveBattler
 _0805088C: .4byte 0x02024118
-_08050890: .4byte 0x02023EB8
+_08050890: .4byte gBattlescriptCurrInstr
 _08050894: .4byte BattleScript_AbilityNoSpecificStatLoss
 _08050898: .4byte gLastUsedAbility
 _0805089C:
@@ -21553,7 +21553,7 @@ _080508BE:
 	.align 2, 0
 _080508EC: .4byte gActiveBattler
 _080508F0: .4byte 0x02024118
-_080508F4: .4byte 0x02023EB8
+_080508F4: .4byte gBattlescriptCurrInstr
 _080508F8: .4byte BattleScript_AbilityNoSpecificStatLoss
 _080508FC: .4byte gLastUsedAbility
 _08050900:
@@ -21815,7 +21815,7 @@ _08050AEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08050AF4: .4byte 0x02023EB8
+_08050AF4: .4byte gBattlescriptCurrInstr
 _08050AF8: .4byte 0x02024118
 	thumb_func_end atk89_statbuffchange
 
@@ -21861,7 +21861,7 @@ _08050B34:
 	bx r0
 	.align 2, 0
 _08050B44: .4byte gBattlersCount
-_08050B48: .4byte 0x02023EB8
+_08050B48: .4byte gBattlescriptCurrInstr
 _08050B4C: .4byte gBattleMons
 	thumb_func_end atk8A_normalisebuffs
 
@@ -21916,7 +21916,7 @@ _08050BAC: .4byte gBattlerAttacker
 _08050BB0: .4byte 0x02023F0C
 _08050BB4: .4byte gCurrentMove
 _08050BB8: .4byte gBideDmg
-_08050BBC: .4byte 0x02023EB8
+_08050BBC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk8B_setbide
 
 	thumb_func_start atk8C_confuseifrepeatingattackends
@@ -21949,7 +21949,7 @@ _08050BE2:
 _08050BF0: .4byte gBattleMons
 _08050BF4: .4byte gBattlerAttacker
 _08050BF8: .4byte 0x02023FD6
-_08050BFC: .4byte 0x02023EB8
+_08050BFC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk8C_confuseifrepeatingattackends
 
 	thumb_func_start atk8D_setmultihitcounter
@@ -21964,7 +21964,7 @@ atk8D_setmultihitcounter: @ 0x08050C00
 	strb r1, [r0]
 	b _08050C36
 	.align 2, 0
-_08050C14: .4byte 0x02023EB8
+_08050C14: .4byte gBattlescriptCurrInstr
 _08050C18: .4byte gMultiHitCounter
 _08050C1C:
 	ldr r4, _08050C44
@@ -21989,7 +21989,7 @@ _08050C36:
 	bx r0
 	.align 2, 0
 _08050C44: .4byte gMultiHitCounter
-_08050C48: .4byte 0x02023EB8
+_08050C48: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk8D_setmultihitcounter
 
 	thumb_func_start atk8E_initmultihitstring
@@ -22012,7 +22012,7 @@ atk8E_initmultihitstring: @ 0x08050C4C
 	bx lr
 	.align 2, 0
 _08050C6C: .4byte 0x02024118
-_08050C70: .4byte 0x02023EB8
+_08050C70: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk8E_initmultihitstring
 
 	thumb_func_start TryDoForceSwitchOut
@@ -22088,7 +22088,7 @@ _08050CBC:
 	movs r0, #0
 	b _08050D26
 	.align 2, 0
-_08050D08: .4byte 0x02023EB8
+_08050D08: .4byte gBattlescriptCurrInstr
 _08050D0C:
 	ldr r0, _08050D2C
 	ldr r1, [r0]
@@ -22111,7 +22111,7 @@ _08050D26:
 	.align 2, 0
 _08050D2C: .4byte 0x02024140
 _08050D30: .4byte gBattlerPartyIndexes
-_08050D34: .4byte 0x02023EB8
+_08050D34: .4byte gBattlescriptCurrInstr
 _08050D38: .4byte BattleScript_SuccessForceOut
 	thumb_func_end TryDoForceSwitchOut
 
@@ -22375,7 +22375,7 @@ _08050F0C:
 	b _08051024
 	.align 2, 0
 _08050F30: .4byte gBattlerPartyIndexes
-_08050F34: .4byte 0x02023EB8
+_08050F34: .4byte gBattlescriptCurrInstr
 _08050F38:
 	bl TryDoForceSwitchOut
 	lsls r0, r0, #0x18
@@ -22617,7 +22617,7 @@ _080510F8:
 	str r1, [r3]
 	b _080511C0
 	.align 2, 0
-_08051118: .4byte 0x02023EB8
+_08051118: .4byte gBattlescriptCurrInstr
 _0805111C:
 	movs r7, #3
 	ldr r5, _08051174
@@ -22712,7 +22712,7 @@ _080511C0:
 	bx r0
 	.align 2, 0
 _080511D0: .4byte gBattleTextBuff1
-_080511D4: .4byte 0x02023EB8
+_080511D4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk90_tryconversiontypechange
 
 	thumb_func_start atk91_givepaydaymoney
@@ -22773,7 +22773,7 @@ _08051248: .4byte 0x02023FD2
 _0805124C: .4byte 0x02024140
 _08051250: .4byte 0x03005AEC
 _08051254: .4byte gBattleTextBuff1
-_08051258: .4byte 0x02023EB8
+_08051258: .4byte gBattlescriptCurrInstr
 _0805125C: .4byte BattleScript_PrintPayDayMoneyString
 _08051260:
 	ldr r1, _08051270
@@ -22785,7 +22785,7 @@ _08051268:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08051270: .4byte 0x02023EB8
+_08051270: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk91_givepaydaymoney
 
 	thumb_func_start atk92_setlightscreen
@@ -22882,7 +22882,7 @@ _08051328:
 	bx r0
 	.align 2, 0
 _08051338: .4byte 0x02023FD6
-_0805133C: .4byte 0x02023EB8
+_0805133C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk92_setlightscreen
 
 	thumb_func_start atk93_tryKO
@@ -22991,7 +22991,7 @@ _08051414: .4byte 0x02024020
 _08051418: .4byte gBattleMons
 _0805141C: .4byte 0x02023F20
 _08051420: .4byte gLastUsedAbility
-_08051424: .4byte 0x02023EB8
+_08051424: .4byte gBattlescriptCurrInstr
 _08051428: .4byte BattleScript_SturdyPreventsOHKO
 _0805142C:
 	ldr r1, _080514A0
@@ -23228,7 +23228,7 @@ _08051602:
 	.align 2, 0
 _0805160C: .4byte gBattleMoveDamage
 _08051610: .4byte 0x02023F20
-_08051614: .4byte 0x02023EB8
+_08051614: .4byte gBattlescriptCurrInstr
 _08051618:
 	ldr r2, _0805164C
 	ldrb r0, [r2]
@@ -23288,7 +23288,7 @@ _08051680:
 	bx r0
 	.align 2, 0
 _0805168C: .4byte 0x02023FD6
-_08051690: .4byte 0x02023EB8
+_08051690: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk93_tryKO
 
 	thumb_func_start atk94_damagetohalftargethp
@@ -23319,7 +23319,7 @@ _080516B2:
 _080516C0: .4byte gBattleMoveDamage
 _080516C4: .4byte gBattleMons
 _080516C8: .4byte gBattlerTarget
-_080516CC: .4byte 0x02023EB8
+_080516CC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk94_damagetohalftargethp
 
 	thumb_func_start atk95_setsandstorm
@@ -23364,7 +23364,7 @@ _0805170E:
 	.align 2, 0
 _0805171C: .4byte 0x02023FD6
 _08051720: .4byte 0x02024074
-_08051724: .4byte 0x02023EB8
+_08051724: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk95_setsandstorm
 
 	thumb_func_start atk96_weatherdamage
@@ -23551,7 +23551,7 @@ _0805188C: .4byte gBattleMoveDamage
 _08051890: .4byte gBattlerAttacker
 _08051894: .4byte gAbsentBattlerFlags
 _08051898: .4byte gBitTable
-_0805189C: .4byte 0x02023EB8
+_0805189C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk96_weatherdamage
 
 	thumb_func_start atk97_tryinfatuating
@@ -23666,7 +23666,7 @@ _08051988: .4byte gBattlerPartyIndexes
 _0805198C: .4byte 0x020243E8
 _08051990: .4byte gBattlerTarget
 _08051994: .4byte gBattleMons
-_08051998: .4byte 0x02023EB8
+_08051998: .4byte gBattlescriptCurrInstr
 _0805199C: .4byte BattleScript_ObliviousPreventsAttraction
 _080519A0: .4byte gLastUsedAbility
 _080519A4:
@@ -23723,7 +23723,7 @@ _080519F4:
 	b _08051A3C
 	.align 2, 0
 _08051A10: .4byte gBattleMons
-_08051A14: .4byte 0x02023EB8
+_08051A14: .4byte gBattlescriptCurrInstr
 _08051A18:
 	ldrb r0, [r5]
 	adds r2, r0, #0
@@ -23754,7 +23754,7 @@ _08051A3C:
 	.align 2, 0
 _08051A4C: .4byte gBitTable
 _08051A50: .4byte gBattlerAttacker
-_08051A54: .4byte 0x02023EB8
+_08051A54: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk97_tryinfatuating
 
 	thumb_func_start atk98_updatestatusicon
@@ -23794,7 +23794,7 @@ atk98_updatestatusicon: @ 0x08051A58
 	b _08051B44
 	.align 2, 0
 _08051AA0: .4byte gBattleControllerExecFlags
-_08051AA4: .4byte 0x02023EB8
+_08051AA4: .4byte gBattlescriptCurrInstr
 _08051AA8: .4byte gActiveBattler
 _08051AAC: .4byte gBattleMons
 _08051AB0:
@@ -23879,7 +23879,7 @@ _08051B54: .4byte gAbsentBattlerFlags
 _08051B58: .4byte gBitTable
 _08051B5C: .4byte gBattleMons
 _08051B60: .4byte 0x02022C90
-_08051B64: .4byte 0x02023EB8
+_08051B64: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk98_updatestatusicon
 
 	thumb_func_start atk99_setmist
@@ -23960,7 +23960,7 @@ _08051BF6:
 	.align 2, 0
 _08051C04: .4byte 0x02023F32
 _08051C08: .4byte 0x02023FD6
-_08051C0C: .4byte 0x02023EB8
+_08051C0C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk99_setmist
 
 	thumb_func_start atk9A_setfocusenergy
@@ -24008,7 +24008,7 @@ _08051C58:
 	bx r0
 	.align 2, 0
 _08051C64: .4byte 0x02023FD6
-_08051C68: .4byte 0x02023EB8
+_08051C68: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk9A_setfocusenergy
 
 	thumb_func_start atk9B_transformdataexecution
@@ -24060,7 +24060,7 @@ _08051CB2:
 	.align 2, 0
 _08051CC4: .4byte gChosenMove
 _08051CC8: .4byte 0x0000FFFF
-_08051CCC: .4byte 0x02023EB8
+_08051CCC: .4byte gBattlescriptCurrInstr
 _08051CD0: .4byte gBattleMons
 _08051CD4: .4byte gBattlerTarget
 _08051CD8: .4byte 0x02023F50
@@ -24302,7 +24302,7 @@ _08051EB4: .4byte 0xFFFF1FFF
 _08051EB8: .4byte 0x02023F60
 _08051EBC: .4byte 0x02023FD6
 _08051EC0: .4byte 0x02023F24
-_08051EC4: .4byte 0x02023EB8
+_08051EC4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk9C_setsubstitute
 
 	thumb_func_start IsMoveUncopyableByMimic
@@ -24413,7 +24413,7 @@ _08051F90: .4byte 0x02023EEC
 _08051F94: .4byte gBattlerTarget
 _08051F98: .4byte gBattleMons
 _08051F9C: .4byte gBattlerAttacker
-_08051FA0: .4byte 0x02023EB8
+_08051FA0: .4byte gBattlescriptCurrInstr
 _08051FA4:
 	movs r2, #0
 	mov r3, ip
@@ -24489,7 +24489,7 @@ _08051FDE:
 	strb r4, [r0]
 	b _0805205C
 	.align 2, 0
-_08052034: .4byte 0x02023EB8
+_08052034: .4byte gBattlescriptCurrInstr
 _08052038: .4byte gCurrMovePos
 _0805203C: .4byte 0x02023EEC
 _08052040: .4byte gBattlerTarget
@@ -24650,7 +24650,7 @@ _0805212C:
 	.align 2, 0
 _0805216C: .4byte gCurrentMove
 _08052170: .4byte gBattleScriptCommandsData_082ECD64
-_08052174: .4byte 0x02023EB8
+_08052174: .4byte gBattlescriptCurrInstr
 _08052178: .4byte 0x000001FF
 _0805217C: .4byte 0x0000FFFF
 _08052180: .4byte 0x02023F24
@@ -24681,7 +24681,7 @@ atk9F_dmgtolevel: @ 0x08052194
 _080521B4: .4byte gBattleMoveDamage
 _080521B8: .4byte gBattleMons
 _080521BC: .4byte gBattlerAttacker
-_080521C0: .4byte 0x02023EB8
+_080521C0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk9F_dmgtolevel
 
 	thumb_func_start atkA0_psywavedamageeffect
@@ -24723,7 +24723,7 @@ _080521C8:
 _08052208: .4byte gBattleMoveDamage
 _0805220C: .4byte gBattleMons
 _08052210: .4byte gBattlerAttacker
-_08052214: .4byte 0x02023EB8
+_08052214: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA0_psywavedamageeffect
 
 	thumb_func_start atkA1_counterdamagecalculator
@@ -24807,7 +24807,7 @@ _080522B0:
 _080522BC: .4byte gBattlerTarget
 _080522C0: .4byte 0x02023FE0
 _080522C4: .4byte gBattlerAttacker
-_080522C8: .4byte 0x02023EB8
+_080522C8: .4byte gBattlescriptCurrInstr
 _080522CC:
 	ldr r2, _08052304
 	ldr r0, _08052308
@@ -24840,7 +24840,7 @@ _080522FC:
 	.align 2, 0
 _08052304: .4byte 0x02024020
 _08052308: .4byte gBattlerAttacker
-_0805230C: .4byte 0x02023EB8
+_0805230C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA1_counterdamagecalculator
 
 	thumb_func_start atkA2_mirrorcoatdamagecalculator
@@ -24925,7 +24925,7 @@ _080523A8:
 _080523B4: .4byte gBattlerTarget
 _080523B8: .4byte 0x02023FE0
 _080523BC: .4byte gBattlerAttacker
-_080523C0: .4byte 0x02023EB8
+_080523C0: .4byte gBattlescriptCurrInstr
 _080523C4:
 	ldr r2, _080523FC
 	ldr r0, _08052400
@@ -24958,7 +24958,7 @@ _080523F4:
 	.align 2, 0
 _080523FC: .4byte 0x02024020
 _08052400: .4byte gBattlerAttacker
-_08052404: .4byte 0x02023EB8
+_08052404: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA2_mirrorcoatdamagecalculator
 
 	thumb_func_start atkA3_disablelastusedattack
@@ -25098,7 +25098,7 @@ _0805250C: .4byte gBattlerTarget
 _08052510: .4byte 0x02023EEC
 _08052514: .4byte 0x02023F60
 _08052518: .4byte gBattleTextBuff1
-_0805251C: .4byte 0x02023EB8
+_0805251C: .4byte gBattlescriptCurrInstr
 _08052520:
 	ldr r3, _08052548
 	ldr r2, [r3]
@@ -25121,7 +25121,7 @@ _0805253A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08052548: .4byte 0x02023EB8
+_08052548: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA3_disablelastusedattack
 
 	thumb_func_start atkA4_trysetencore
@@ -25256,7 +25256,7 @@ _08052640: .4byte gBattleMons
 _08052644: .4byte gBattlerTarget
 _08052648: .4byte 0x02023EEC
 _0805264C: .4byte 0x02023F60
-_08052650: .4byte 0x02023EB8
+_08052650: .4byte gBattlescriptCurrInstr
 _08052654:
 	ldr r3, _0805267C
 	ldr r2, [r3]
@@ -25280,7 +25280,7 @@ _0805266E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805267C: .4byte 0x02023EB8
+_0805267C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA4_trysetencore
 
 	thumb_func_start atkA5_painsplitdmgcalc
@@ -25357,7 +25357,7 @@ _0805270C: .4byte gBattleMoveDamage
 _08052710: .4byte 0x02024118
 _08052714: .4byte 0x02024020
 _08052718: .4byte 0x0000FFFF
-_0805271C: .4byte 0x02023EB8
+_0805271C: .4byte gBattlescriptCurrInstr
 _08052720:
 	ldr r3, _08052740
 	ldr r2, [r3]
@@ -25377,7 +25377,7 @@ _0805273A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08052740: .4byte 0x02023EB8
+_08052740: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA5_painsplitdmgcalc
 
 	thumb_func_start atkA6_settypetorandomresistance
@@ -25439,7 +25439,7 @@ _080527B0: .4byte gBattlerAttacker
 _080527B4: .4byte 0x0000FFFF
 _080527B8: .4byte gBattleMons
 _080527BC: .4byte 0x02023F14
-_080527C0: .4byte 0x02023EB8
+_080527C0: .4byte gBattlescriptCurrInstr
 _080527C4:
 	mov r0, ip
 	strb r5, [r0]
@@ -25461,7 +25461,7 @@ _080527C4:
 	b _0805281A
 	.align 2, 0
 _080527E8: .4byte gBattleTextBuff1
-_080527EC: .4byte 0x02023EB8
+_080527EC: .4byte gBattlescriptCurrInstr
 _080527F0:
 	mov r0, r8
 	adds r0, #1
@@ -25629,7 +25629,7 @@ _0805292C: .4byte 0x02023EFC
 _08052930: .4byte gBattlerAttacker
 _08052934: .4byte gBattleMons
 _08052938: .4byte 0x000003E7
-_0805293C: .4byte 0x02023EB8
+_0805293C: .4byte gBattlescriptCurrInstr
 _08052940: .4byte 0x0000014F
 	thumb_func_end atkA6_settypetorandomresistance
 
@@ -25674,7 +25674,7 @@ _08052988: .4byte 0x02023F50
 _0805298C: .4byte gBattlerTarget
 _08052990: .4byte 0x02023F60
 _08052994: .4byte gBattlerAttacker
-_08052998: .4byte 0x02023EB8
+_08052998: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA7_setalwayshitflag
 
 	thumb_func_start atkA8_copymovepermanently
@@ -25874,7 +25874,7 @@ _08052B14: .4byte gCurrMovePos
 _08052B18: .4byte gBattleMoves
 _08052B1C: .4byte gActiveBattler
 _08052B20: .4byte gBattleTextBuff1
-_08052B24: .4byte 0x02023EB8
+_08052B24: .4byte gBattlescriptCurrInstr
 _08052B28:
 	ldr r3, _08052B54
 	ldr r2, [r3]
@@ -25899,7 +25899,7 @@ _08052B42:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08052B54: .4byte 0x02023EB8
+_08052B54: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA8_copymovepermanently
 
 	thumb_func_start IsTwoTurnsMove
@@ -26103,7 +26103,7 @@ _08052C94:
 _08052CB8: .4byte gBattlerAttacker
 _08052CBC: .4byte gBattleMons + 0xC
 _08052CC0: .4byte gBitTable
-_08052CC4: .4byte 0x02023EB8
+_08052CC4: .4byte gBattlescriptCurrInstr
 _08052CC8:
 	movs r7, #3
 	ldr r4, _08052D3C
@@ -26171,7 +26171,7 @@ _08052D4C: .4byte gCurrMovePos
 _08052D50: .4byte 0x02023F24
 _08052D54: .4byte 0xFFFFFBFF
 _08052D58: .4byte gBattlerTarget
-_08052D5C: .4byte 0x02023EB8
+_08052D5C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA9_trychoosesleeptalkmove
 
 	thumb_func_start atkAA_setdestinybond
@@ -26196,7 +26196,7 @@ atkAA_setdestinybond: @ 0x08052D60
 	.align 2, 0
 _08052D84: .4byte gBattleMons
 _08052D88: .4byte gBattlerAttacker
-_08052D8C: .4byte 0x02023EB8
+_08052D8C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAA_setdestinybond
 
 	thumb_func_start TrySetDestinyBondToHappen
@@ -26258,7 +26258,7 @@ atkAB_trysetdestinybondtohappen: @ 0x08052DF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08052E04: .4byte 0x02023EB8
+_08052E04: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAB_trysetdestinybondtohappen
 
 	thumb_func_start atkAC_remaininghptopower
@@ -26310,7 +26310,7 @@ _08052E5C: .4byte gBattleMons
 _08052E60: .4byte gBattlerAttacker
 _08052E64: .4byte gBattleScriptCommandsData_082ECD8C
 _08052E68: .4byte 0x020240A4
-_08052E6C: .4byte 0x02023EB8
+_08052E6C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAC_remaininghptopower
 
 	thumb_func_start atkAD_tryspiteppreduce
@@ -26519,7 +26519,7 @@ _08053004: .4byte gBattleTextBuff2
 _08053008: .4byte gActiveBattler
 _0805300C: .4byte 0x02023F60
 _08053010: .4byte gBitTable
-_08053014: .4byte 0x02023EB8
+_08053014: .4byte gBattlescriptCurrInstr
 _08053018:
 	ldr r3, _08053044
 	ldr r2, [r3]
@@ -26544,7 +26544,7 @@ _08053032:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08053044: .4byte 0x02023EB8
+_08053044: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAD_tryspiteppreduce
 
 	thumb_func_start atkAE_healpartystatus
@@ -26891,7 +26891,7 @@ _08053318: .4byte gActiveBattler
 _0805331C: .4byte 0x02022C90
 _08053320: .4byte gAbsentBattlerFlags
 _08053324: .4byte gBitTable
-_08053328: .4byte 0x02023EB8
+_08053328: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAE_healpartystatus
 
 	thumb_func_start atkAF_cursetarget
@@ -26930,7 +26930,7 @@ atkAF_cursetarget: @ 0x0805332C
 	.align 2, 0
 _0805336C: .4byte gBattleMons
 _08053370: .4byte gBattlerTarget
-_08053374: .4byte 0x02023EB8
+_08053374: .4byte gBattlescriptCurrInstr
 _08053378:
 	orrs r2, r3
 	str r2, [r1]
@@ -26958,7 +26958,7 @@ _0805339C:
 	.align 2, 0
 _080533A4: .4byte gBattleMoveDamage
 _080533A8: .4byte gBattlerAttacker
-_080533AC: .4byte 0x02023EB8
+_080533AC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAF_cursetarget
 
 	thumb_func_start atkB0_trysetspikes
@@ -27007,7 +27007,7 @@ atkB0_trysetspikes: @ 0x080533B0
 _08053404: .4byte gBattlerAttacker
 _08053408: .4byte 0x02023F38
 _0805340C: .4byte 0x02024020
-_08053410: .4byte 0x02023EB8
+_08053410: .4byte gBattlescriptCurrInstr
 _08053414:
 	ldr r1, _08053434
 	adds r1, r2, r1
@@ -27028,7 +27028,7 @@ _0805342E:
 	bx r0
 	.align 2, 0
 _08053434: .4byte 0x02023F32
-_08053438: .4byte 0x02023EB8
+_08053438: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB0_trysetspikes
 
 	thumb_func_start atkB1_setforesight
@@ -27053,7 +27053,7 @@ atkB1_setforesight: @ 0x0805343C
 	.align 2, 0
 _08053460: .4byte gBattleMons
 _08053464: .4byte gBattlerTarget
-_08053468: .4byte 0x02023EB8
+_08053468: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB1_setforesight
 
 	thumb_func_start atkB2_trysetperishsong
@@ -27136,7 +27136,7 @@ _080534D8:
 	b _08053514
 	.align 2, 0
 _08053504: .4byte gBattlersCount
-_08053508: .4byte 0x02023EB8
+_08053508: .4byte gBattlescriptCurrInstr
 _0805350C:
 	ldr r1, _08053520
 	ldr r0, [r1]
@@ -27150,7 +27150,7 @@ _08053514:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08053520: .4byte 0x02023EB8
+_08053520: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB2_trysetperishsong
 
 	thumb_func_start atkB3_rolloutdamagecalculation
@@ -27175,7 +27175,7 @@ atkB3_rolloutdamagecalculation: @ 0x08053524
 	.align 2, 0
 _08053548: .4byte 0x02023F20
 _0805354C: .4byte gBattlerAttacker
-_08053550: .4byte 0x02023EB8
+_08053550: .4byte gBattlescriptCurrInstr
 _08053554: .4byte BattleScript_MoveMissedPause
 _08053558:
 	ldr r2, _0805367C
@@ -27339,7 +27339,7 @@ _0805368C: .4byte 0x02023F0C
 _08053690: .4byte 0xFFFFEFFF
 _08053694: .4byte 0x020240A4
 _08053698: .4byte gBattleMoves
-_0805369C: .4byte 0x02023EB8
+_0805369C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB3_rolloutdamagecalculation
 
 	thumb_func_start atkB4_jumpifconfusedandstatmaxed
@@ -27386,7 +27386,7 @@ atkB4_jumpifconfusedandstatmaxed: @ 0x080536A0
 	.align 2, 0
 _080536F0: .4byte gBattleMons
 _080536F4: .4byte gBattlerTarget
-_080536F8: .4byte 0x02023EB8
+_080536F8: .4byte gBattlescriptCurrInstr
 _080536FC:
 	ldr r0, [r4]
 	adds r0, #6
@@ -27423,7 +27423,7 @@ atkB5_furycuttercalc: @ 0x08053708
 _08053730: .4byte 0x02023F20
 _08053734: .4byte 0x02023F60
 _08053738: .4byte gBattlerAttacker
-_0805373C: .4byte 0x02023EB8
+_0805373C: .4byte gBattlescriptCurrInstr
 _08053740: .4byte BattleScript_MoveMissedPause
 _08053744:
 	ldr r5, _080537A4
@@ -27483,7 +27483,7 @@ _080537A8: .4byte gBattlerAttacker
 _080537AC: .4byte 0x020240A4
 _080537B0: .4byte gBattleMoves
 _080537B4: .4byte gCurrentMove
-_080537B8: .4byte 0x02023EB8
+_080537B8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB5_furycuttercalc
 
 	thumb_func_start atkB6_happinesstodamagecalculation
@@ -27545,7 +27545,7 @@ _08053812:
 _08053830: .4byte 0x020240A4
 _08053834: .4byte gBattleMons
 _08053838: .4byte gBattlerAttacker
-_0805383C: .4byte 0x02023EB8
+_0805383C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB6_happinesstodamagecalculation
 
 	thumb_func_start atkB7_presentdamagecalculation
@@ -27609,7 +27609,7 @@ _0805389E:
 _080538A8: .4byte gBattleMoveDamage
 _080538AC: .4byte gBattleMons
 _080538B0: .4byte gBattlerTarget
-_080538B4: .4byte 0x02023EB8
+_080538B4: .4byte gBattlescriptCurrInstr
 _080538B8: .4byte BattleScript_HitFromCritCalc
 _080538BC:
 	ldr r2, _080538D8
@@ -27628,7 +27628,7 @@ _080538BC:
 	.align 2, 0
 _080538D8: .4byte gBattleMons
 _080538DC: .4byte gBattlerTarget
-_080538E0: .4byte 0x02023EB8
+_080538E0: .4byte gBattlescriptCurrInstr
 _080538E4: .4byte BattleScript_AlreadyAtFullHp
 _080538E8:
 	ldr r2, _08053900
@@ -27645,7 +27645,7 @@ _080538F6:
 	bx r0
 	.align 2, 0
 _08053900: .4byte 0x02023F20
-_08053904: .4byte 0x02023EB8
+_08053904: .4byte gBattlescriptCurrInstr
 _08053908: .4byte BattleScript_PresentHealTarget
 	thumb_func_end atkB7_presentdamagecalculation
 
@@ -27725,7 +27725,7 @@ _08053998:
 	.align 2, 0
 _080539A8: .4byte 0x02023F38
 _080539AC: .4byte 0x02023FD6
-_080539B0: .4byte 0x02023EB8
+_080539B0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB8_setsafeguard
 
 	thumb_func_start atkB9_magnitudedamagecalculation
@@ -27866,7 +27866,7 @@ _08053AB8: .4byte 0x020240A4
 _08053ABC: .4byte gBattleTextBuff1
 _08053AC0: .4byte gBattlerTarget
 _08053AC4: .4byte gBattlersCount
-_08053AC8: .4byte 0x02023EB8
+_08053AC8: .4byte gBattlescriptCurrInstr
 _08053ACC: .4byte gBattlerAttacker
 _08053AD0: .4byte gBitTable
 _08053AD4: .4byte gAbsentBattlerFlags
@@ -28038,7 +28038,7 @@ _08053C24: .4byte gChosenMovePos
 _08053C28: .4byte 0x02023F24
 _08053C2C: .4byte gBattlerByTurnOrder
 _08053C30: .4byte gActionsByTurnOrder
-_08053C34: .4byte 0x02023EB8
+_08053C34: .4byte gBattlescriptCurrInstr
 _08053C38: .4byte 0x02024118
 _08053C3C: .4byte 0xFFFFFBFF
 _08053C40:
@@ -28064,7 +28064,7 @@ _08053C5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08053C68: .4byte 0x02023EB8
+_08053C68: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkBA_jumpifnopursuitswitchdmg
 
 	thumb_func_start atkBB_setsunny
@@ -28109,7 +28109,7 @@ _08053CAA:
 	.align 2, 0
 _08053CB8: .4byte 0x02023FD6
 _08053CBC: .4byte 0x02024074
-_08053CC0: .4byte 0x02023EB8
+_08053CC0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkBB_setsunny
 
 	thumb_func_start atkBC_maxattackhalvehp
@@ -28157,7 +28157,7 @@ _08053D04:
 _08053D10: .4byte gBattleMons
 _08053D14: .4byte gBattlerAttacker
 _08053D18: .4byte gBattleMoveDamage
-_08053D1C: .4byte 0x02023EB8
+_08053D1C: .4byte gBattlescriptCurrInstr
 _08053D20:
 	ldr r3, _08053D40
 	ldr r2, [r3]
@@ -28177,7 +28177,7 @@ _08053D3A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08053D40: .4byte 0x02023EB8
+_08053D40: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkBC_maxattackhalvehp
 
 	thumb_func_start atkBD_copyfoestats
@@ -28211,7 +28211,7 @@ _08053D52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08053D7C: .4byte 0x02023EB8
+_08053D7C: .4byte gBattlescriptCurrInstr
 _08053D80: .4byte gBattlerAttacker
 _08053D84: .4byte gBattleMons + 0x18
 _08053D88: .4byte gBattlerTarget
@@ -28282,7 +28282,7 @@ _08053E08: .4byte gBattlerTarget
 _08053E0C: .4byte 0xFFFF1FFF
 _08053E10: .4byte 0x02024140
 _08053E14: .4byte gBattleTextBuff1
-_08053E18: .4byte 0x02023EB8
+_08053E18: .4byte gBattlescriptCurrInstr
 _08053E1C: .4byte BattleScript_WrapFree
 _08053E20:
 	ldr r4, _08053E54
@@ -28311,7 +28311,7 @@ _08053E20:
 	b _08053ECA
 	.align 2, 0
 _08053E54: .4byte 0x02023F50
-_08053E58: .4byte 0x02023EB8
+_08053E58: .4byte gBattlescriptCurrInstr
 _08053E5C: .4byte BattleScript_LeechSeedFree
 _08053E60:
 	adds r0, r2, #0
@@ -28353,7 +28353,7 @@ _08053E60:
 _08053EB0: .4byte 0x02023F32
 _08053EB4: .4byte 0x0000FFEF
 _08053EB8: .4byte 0x02023F38
-_08053EBC: .4byte 0x02023EB8
+_08053EBC: .4byte gBattlescriptCurrInstr
 _08053EC0: .4byte BattleScript_SpikesFree
 _08053EC4:
 	ldr r1, _08053ED4
@@ -28365,7 +28365,7 @@ _08053ECA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08053ED4: .4byte 0x02023EB8
+_08053ED4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkBE_rapidspinfree
 
 	thumb_func_start atkBF_setdefensecurlbit
@@ -28390,7 +28390,7 @@ atkBF_setdefensecurlbit: @ 0x08053ED8
 	.align 2, 0
 _08053EFC: .4byte gBattleMons
 _08053F00: .4byte gBattlerAttacker
-_08053F04: .4byte 0x02023EB8
+_08053F04: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkBF_setdefensecurlbit
 
 	thumb_func_start atkC0_recoverbasedonsunlight
@@ -28500,7 +28500,7 @@ _08053FCE:
 	b _08054002
 	.align 2, 0
 _08053FE0: .4byte gBattleMoveDamage
-_08053FE4: .4byte 0x02023EB8
+_08053FE4: .4byte gBattlescriptCurrInstr
 _08053FE8:
 	ldr r3, _0805400C
 	ldr r2, [r3]
@@ -28521,7 +28521,7 @@ _08054002:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805400C: .4byte 0x02023EB8
+_0805400C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC0_recoverbasedonsunlight
 
 	thumb_func_start atkC1_hiddenpowercalc
@@ -28666,7 +28666,7 @@ _08054120: .4byte gBattleMons
 _08054124: .4byte gBattlerAttacker
 _08054128: .4byte 0x020240A4
 _0805412C: .4byte 0x02024140
-_08054130: .4byte 0x02023EB8
+_08054130: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC1_hiddenpowercalc
 
 	thumb_func_start atkC2_selectfirstvalidtarget
@@ -28723,7 +28723,7 @@ _0805417E:
 	.align 2, 0
 _08054190: .4byte gBattlerTarget
 _08054194: .4byte gBattlersCount
-_08054198: .4byte 0x02023EB8
+_08054198: .4byte gBattlescriptCurrInstr
 _0805419C: .4byte gBattlerAttacker
 _080541A0: .4byte gBitTable
 _080541A4: .4byte gAbsentBattlerFlags
@@ -28762,7 +28762,7 @@ atkC3_trysetfutureattack: @ 0x080541A8
 	.align 2, 0
 _080541E0: .4byte 0x02024074
 _080541E4: .4byte gBattlerTarget
-_080541E8: .4byte 0x02023EB8
+_080541E8: .4byte gBattlescriptCurrInstr
 _080541EC:
 	adds r0, r1, #0
 	bl GetBattlerPosition
@@ -28887,7 +28887,7 @@ _080542DC:
 	bx r0
 	.align 2, 0
 _080542EC: .4byte 0x02023FD6
-_080542F0: .4byte 0x02023EB8
+_080542F0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC3_trysetfutureattack
 
 	thumb_func_start atkC4_trydobeatup
@@ -28931,7 +28931,7 @@ _0805433C: .4byte 0x020243E8
 _08054340: .4byte 0x02024190
 _08054344: .4byte gBattleMons
 _08054348: .4byte gBattlerTarget
-_0805434C: .4byte 0x02023EB8
+_0805434C: .4byte gBattlescriptCurrInstr
 _08054350:
 	ldr r6, _0805448C
 	ldrb r0, [r6]
@@ -29089,7 +29089,7 @@ _08054480:
 _0805448C: .4byte 0x02023FD6
 _08054490: .4byte gBattleTextBuff1
 _08054494: .4byte gBattlerAttacker
-_08054498: .4byte 0x02023EB8
+_08054498: .4byte gBattlescriptCurrInstr
 _0805449C: .4byte gBattleMoveDamage
 _080544A0: .4byte gSpeciesInfo
 _080544A4: .4byte gBattleMoves
@@ -29113,7 +29113,7 @@ _080544B8:
 	ldrb r0, [r2, #4]
 	b _080544EC
 	.align 2, 0
-_080544D4: .4byte 0x02023EB8
+_080544D4: .4byte gBattlescriptCurrInstr
 _080544D8:
 	ldr r3, _08054500
 	ldr r2, [r3]
@@ -29137,7 +29137,7 @@ _080544F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08054500: .4byte 0x02023EB8
+_08054500: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC4_trydobeatup
 
 	thumb_func_start atkC5_setsemiinvulnerablebit
@@ -29208,7 +29208,7 @@ _08054570:
 	.align 2, 0
 _0805457C: .4byte 0x02023F50
 _08054580: .4byte gBattlerAttacker
-_08054584: .4byte 0x02023EB8
+_08054584: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC5_setsemiinvulnerablebit
 
 	thumb_func_start Cmd_clearsemiinvulnerablebit
@@ -29281,7 +29281,7 @@ _080545FA:
 _08054608: .4byte 0x02023F50
 _0805460C: .4byte gBattlerAttacker
 _08054610: .4byte 0xFFFBFFFF
-_08054614: .4byte 0x02023EB8
+_08054614: .4byte gBattlescriptCurrInstr
 	thumb_func_end Cmd_clearsemiinvulnerablebit
 
 	thumb_func_start atkC7_setminimize
@@ -29315,7 +29315,7 @@ _0805463C:
 _08054648: .4byte 0x02023F24
 _0805464C: .4byte 0x02023F50
 _08054650: .4byte gBattlerAttacker
-_08054654: .4byte 0x02023EB8
+_08054654: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC7_setminimize
 
 	thumb_func_start atkC8_sethail
@@ -29359,7 +29359,7 @@ _08054696:
 	.align 2, 0
 _080546A4: .4byte 0x02023FD6
 _080546A8: .4byte 0x02024074
-_080546AC: .4byte 0x02023EB8
+_080546AC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC8_sethail
 
 	thumb_func_start atkC9_jumpifattackandspecialattackcannotfall
@@ -29402,7 +29402,7 @@ atkC9_jumpifattackandspecialattackcannotfall: @ 0x080546B0
 _080546F4: .4byte gBattleMons
 _080546F8: .4byte gBattlerTarget
 _080546FC: .4byte 0x02023FD6
-_08054700: .4byte 0x02023EB8
+_08054700: .4byte gBattlescriptCurrInstr
 _08054704:
 	ldr r4, _08054738
 	ldr r0, _0805473C
@@ -29433,7 +29433,7 @@ _08054738: .4byte gActiveBattler
 _0805473C: .4byte gBattlerAttacker
 _08054740: .4byte gBattleMoveDamage
 _08054744: .4byte 0x00007FFF
-_08054748: .4byte 0x02023EB8
+_08054748: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC9_jumpifattackandspecialattackcannotfall
 
 	thumb_func_start atkCA_setforcedtarget
@@ -29471,7 +29471,7 @@ atkCA_setforcedtarget: @ 0x0805474C
 	.align 2, 0
 _0805478C: .4byte gBattlerAttacker
 _08054790: .4byte 0x02023F38
-_08054794: .4byte 0x02023EB8
+_08054794: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCA_setforcedtarget
 
 	thumb_func_start atkCB_setcharge
@@ -29522,7 +29522,7 @@ atkCB_setcharge: @ 0x08054798
 _080547EC: .4byte 0x02023F50
 _080547F0: .4byte gBattlerAttacker
 _080547F4: .4byte 0x02023F60
-_080547F8: .4byte 0x02023EB8
+_080547F8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCB_setcharge
 
 	thumb_func_start atkCC_callterrainattack
@@ -29574,7 +29574,7 @@ _0805485C: .4byte gBattleEnvironment
 _08054860: .4byte gBattlerTarget
 _08054864: .4byte gBattleScriptsForMoveEffects
 _08054868: .4byte gBattleMoves
-_0805486C: .4byte 0x02023EB8
+_0805486C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCC_callterrainattack
 
 	thumb_func_start atkCD_cureifburnedparalysedorpoisoned
@@ -29618,7 +29618,7 @@ atkCD_cureifburnedparalysedorpoisoned: @ 0x08054870
 	.align 2, 0
 _080548BC: .4byte gBattleMons
 _080548C0: .4byte gBattlerAttacker
-_080548C4: .4byte 0x02023EB8
+_080548C4: .4byte gBattlescriptCurrInstr
 _080548C8: .4byte gActiveBattler
 _080548CC:
 	ldr r3, _080548F0
@@ -29640,7 +29640,7 @@ _080548E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080548F0: .4byte 0x02023EB8
+_080548F0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCD_cureifburnedparalysedorpoisoned
 
 	thumb_func_start atkCE_settorment
@@ -29675,7 +29675,7 @@ atkCE_settorment: @ 0x080548F4
 	.align 2, 0
 _0805492C: .4byte gBattleMons
 _08054930: .4byte gBattlerTarget
-_08054934: .4byte 0x02023EB8
+_08054934: .4byte gBattlescriptCurrInstr
 _08054938:
 	orrs r1, r2
 	str r1, [r0]
@@ -29687,7 +29687,7 @@ _08054944:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08054948: .4byte 0x02023EB8
+_08054948: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCE_settorment
 
 	thumb_func_start atkCF_jumpifnodamage
@@ -29717,7 +29717,7 @@ _0805496C:
 	.align 2, 0
 _08054978: .4byte 0x02023FE0
 _0805497C: .4byte gBattlerAttacker
-_08054980: .4byte 0x02023EB8
+_08054980: .4byte gBattlescriptCurrInstr
 _08054984:
 	ldr r3, _080549A4
 	ldr r2, [r3]
@@ -29736,7 +29736,7 @@ _0805499E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080549A4: .4byte 0x02023EB8
+_080549A4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCF_jumpifnodamage
 
 	thumb_func_start atkD0_settaunt
@@ -29778,7 +29778,7 @@ atkD0_settaunt: @ 0x080549A8
 	.align 2, 0
 _080549EC: .4byte 0x02023F60
 _080549F0: .4byte gBattlerTarget
-_080549F4: .4byte 0x02023EB8
+_080549F4: .4byte gBattlescriptCurrInstr
 _080549F8:
 	ldr r3, _08054A18
 	ldr r2, [r3]
@@ -29798,7 +29798,7 @@ _08054A12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08054A18: .4byte 0x02023EB8
+_08054A18: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD0_settaunt
 
 	thumb_func_start atkD1_trysethelpinghand
@@ -29859,7 +29859,7 @@ _08054A8C: .4byte 0x02022C90
 _08054A90: .4byte gAbsentBattlerFlags
 _08054A94: .4byte gBitTable
 _08054A98: .4byte 0x02023FE0
-_08054A9C: .4byte 0x02023EB8
+_08054A9C: .4byte gBattlescriptCurrInstr
 _08054AA0:
 	ldr r3, _08054AC0
 	ldr r2, [r3]
@@ -29879,7 +29879,7 @@ _08054ABA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08054AC0: .4byte 0x02023EB8
+_08054AC0: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD1_trysethelpinghand
 
 	thumb_func_start atkD2_tryswapitems
@@ -30023,7 +30023,7 @@ _08054BD8: .4byte 0x02024074
 _08054BDC: .4byte gBitTable
 _08054BE0: .4byte gBattlerPartyIndexes
 _08054BE4: .4byte gBattleMons
-_08054BE8: .4byte 0x02023EB8
+_08054BE8: .4byte gBattlescriptCurrInstr
 _08054BEC:
 	adds r0, r1, #0
 	adds r0, #0x20
@@ -30045,7 +30045,7 @@ _08054BEC:
 	bl RecordAbilityBattle
 	b _08054D42
 	.align 2, 0
-_08054C14: .4byte 0x02023EB8
+_08054C14: .4byte gBattlescriptCurrInstr
 _08054C18: .4byte BattleScript_StickyHoldActivates
 _08054C1C: .4byte gLastUsedAbility
 _08054C20:
@@ -30167,7 +30167,7 @@ _08054C20:
 _08054D0C: .4byte 0x02024140
 _08054D10: .4byte gBattlerAttacker
 _08054D14: .4byte gActiveBattler
-_08054D18: .4byte 0x02023EB8
+_08054D18: .4byte gBattlescriptCurrInstr
 _08054D1C: .4byte gBattleTextBuff1
 _08054D20: .4byte gBattleTextBuff2
 _08054D24: .4byte 0x02023FD6
@@ -30238,7 +30238,7 @@ _08054D98: .4byte gBattleMons
 _08054D9C: .4byte gBattlerTarget
 _08054DA0: .4byte gBattlerAttacker
 _08054DA4: .4byte gLastUsedAbility
-_08054DA8: .4byte 0x02023EB8
+_08054DA8: .4byte gBattlescriptCurrInstr
 _08054DAC:
 	ldr r3, _08054DCC
 	ldr r2, [r3]
@@ -30258,7 +30258,7 @@ _08054DC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08054DCC: .4byte 0x02023EB8
+_08054DCC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD3_trycopyability
 
 	thumb_func_start atkD4_trywish
@@ -30273,7 +30273,7 @@ atkD4_trywish: @ 0x08054DD0
 	beq _08054E20
 	b _08054E9C
 	.align 2, 0
-_08054DE4: .4byte 0x02023EB8
+_08054DE4: .4byte gBattlescriptCurrInstr
 _08054DE8:
 	ldr r1, _08054E14
 	ldr r4, _08054E18
@@ -30403,7 +30403,7 @@ atkD5_trysetroots: @ 0x08054EA4
 	.align 2, 0
 _08054EDC: .4byte 0x02023F50
 _08054EE0: .4byte gBattlerAttacker
-_08054EE4: .4byte 0x02023EB8
+_08054EE4: .4byte gBattlescriptCurrInstr
 _08054EE8:
 	orrs r1, r3
 	str r1, [r2]
@@ -30415,7 +30415,7 @@ _08054EF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08054EF8: .4byte 0x02023EB8
+_08054EF8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD5_trysetroots
 
 	thumb_func_start atkD6_doubledamagedealtifdamaged
@@ -30465,7 +30465,7 @@ _08054F48: .4byte 0x02023FE0
 _08054F4C: .4byte gBattlerAttacker
 _08054F50: .4byte gBattlerTarget
 _08054F54: .4byte 0x02024118
-_08054F58: .4byte 0x02023EB8
+_08054F58: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD6_doubledamagedealtifdamaged
 
 	thumb_func_start atkD7_setyawn
@@ -30509,7 +30509,7 @@ _08054F84:
 _08054FA0: .4byte 0x02023F50
 _08054FA4: .4byte gBattlerTarget
 _08054FA8: .4byte gBattleMons
-_08054FAC: .4byte 0x02023EB8
+_08054FAC: .4byte gBattlescriptCurrInstr
 _08054FB0:
 	movs r0, #0x80
 	lsls r0, r0, #5
@@ -30524,7 +30524,7 @@ _08054FC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08054FC8: .4byte 0x02023EB8
+_08054FC8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD7_setyawn
 
 	thumb_func_start atkD8_setdamagetohealthdifference
@@ -30562,7 +30562,7 @@ atkD8_setdamagetohealthdifference: @ 0x08054FCC
 _08055008: .4byte gBattleMons
 _0805500C: .4byte gBattlerTarget
 _08055010: .4byte gBattlerAttacker
-_08055014: .4byte 0x02023EB8
+_08055014: .4byte gBattlescriptCurrInstr
 _08055018:
 	ldr r2, _08055030
 	ldrh r0, [r3, #0x28]
@@ -30578,7 +30578,7 @@ _0805502A:
 	bx r0
 	.align 2, 0
 _08055030: .4byte gBattleMoveDamage
-_08055034: .4byte 0x02023EB8
+_08055034: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD8_setdamagetohealthdifference
 
 	thumb_func_start atkD9_scaledamagebyhealthratio
@@ -30626,7 +30626,7 @@ _08055088: .4byte gBattleMoves
 _0805508C: .4byte gCurrentMove
 _08055090: .4byte gBattleMons
 _08055094: .4byte gBattlerAttacker
-_08055098: .4byte 0x02023EB8
+_08055098: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD9_scaledamagebyhealthratio
 
 	thumb_func_start atkDA_tryswapabilities
@@ -30688,7 +30688,7 @@ _08055100: .4byte gBattleMons
 _08055104: .4byte gBattlerAttacker
 _08055108: .4byte gBattlerTarget
 _0805510C: .4byte 0x02023F20
-_08055110: .4byte 0x02023EB8
+_08055110: .4byte gBattlescriptCurrInstr
 _08055114:
 	ldrb r1, [r2]
 	strb r3, [r2]
@@ -30706,7 +30706,7 @@ _0805512A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055130: .4byte 0x02023EB8
+_08055130: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDA_tryswapabilities
 
 	thumb_func_start atkDB_tryimprison
@@ -30748,7 +30748,7 @@ _0805515C:
 	b _080551FE
 	.align 2, 0
 _0805517C: .4byte 0x02023F50
-_08055180: .4byte 0x02023EB8
+_08055180: .4byte gBattlescriptCurrInstr
 _08055184:
 	adds r0, r2, #0
 	bl GetBattlerSide
@@ -30846,7 +30846,7 @@ _08055220:
 _0805522C: .4byte gBattlerAttacker
 _08055230: .4byte gBattleMons
 _08055234: .4byte gBattlersCount
-_08055238: .4byte 0x02023EB8
+_08055238: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDB_tryimprison
 
 	thumb_func_start atkDC_trysetgrudge
@@ -30881,7 +30881,7 @@ atkDC_trysetgrudge: @ 0x0805523C
 	.align 2, 0
 _08055274: .4byte 0x02023F50
 _08055278: .4byte gBattlerAttacker
-_0805527C: .4byte 0x02023EB8
+_0805527C: .4byte gBattlescriptCurrInstr
 _08055280:
 	orrs r1, r3
 	str r1, [r2]
@@ -30893,7 +30893,7 @@ _0805528C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055290: .4byte 0x02023EB8
+_08055290: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDC_trysetgrudge
 
 	thumb_func_start atkDD_weightdamagecalculation
@@ -30970,7 +30970,7 @@ _08055312:
 	bx r0
 	.align 2, 0
 _08055324: .4byte 0x020240A4
-_08055328: .4byte 0x02023EB8
+_08055328: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDD_weightdamagecalculation
 
 	thumb_func_start atkDE_assistattackselect
@@ -31131,7 +31131,7 @@ _08055468: .4byte 0x02023F24
 _0805546C: .4byte 0xFFFFFBFF
 _08055470: .4byte gCalledMove
 _08055474: .4byte gBattlerTarget
-_08055478: .4byte 0x02023EB8
+_08055478: .4byte gBattlescriptCurrInstr
 _0805547C:
 	ldr r3, _080554A8
 	ldr r2, [r3]
@@ -31156,7 +31156,7 @@ _08055496:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080554A8: .4byte 0x02023EB8
+_080554A8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDE_assistattackselect
 
 	thumb_func_start atkDF_trysetmagiccoat
@@ -31203,7 +31203,7 @@ _080554F8: .4byte gBattlerAttacker
 _080554FC: .4byte 0x02024020
 _08055500: .4byte gCurrentTurnActionNumber
 _08055504: .4byte gBattlersCount
-_08055508: .4byte 0x02023EB8
+_08055508: .4byte gBattlescriptCurrInstr
 _0805550C:
 	ldr r0, _08055528
 	ldrb r1, [r3]
@@ -31222,7 +31222,7 @@ _08055524:
 	bx r0
 	.align 2, 0
 _08055528: .4byte 0x02023FE0
-_0805552C: .4byte 0x02023EB8
+_0805552C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDF_trysetmagiccoat
 
 	thumb_func_start atkE0_trysetsnatch
@@ -31265,7 +31265,7 @@ _08055574: .4byte 0x02024020
 _08055578: .4byte gBattlerAttacker
 _0805557C: .4byte gCurrentTurnActionNumber
 _08055580: .4byte gBattlersCount
-_08055584: .4byte 0x02023EB8
+_08055584: .4byte gBattlescriptCurrInstr
 _08055588:
 	ldr r0, _080555A4
 	ldrb r1, [r3]
@@ -31283,7 +31283,7 @@ _0805559E:
 	bx r0
 	.align 2, 0
 _080555A4: .4byte 0x02023FE0
-_080555A8: .4byte 0x02023EB8
+_080555A8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE0_trysetsnatch
 
 	thumb_func_start atkE1_trygetintimidatetarget
@@ -31380,7 +31380,7 @@ _08055660: .4byte gBattlerTarget
 _08055664: .4byte gBattlersCount
 _08055668: .4byte gBitTable
 _0805566C: .4byte gAbsentBattlerFlags
-_08055670: .4byte 0x02023EB8
+_08055670: .4byte gBattlescriptCurrInstr
 _08055674:
 	ldr r1, _08055684
 	ldr r0, [r1]
@@ -31391,7 +31391,7 @@ _0805567C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055684: .4byte 0x02023EB8
+_08055684: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE1_trygetintimidatetarget
 
 	thumb_func_start atkE2_switchoutabilities
@@ -31447,7 +31447,7 @@ _080556E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080556F0: .4byte 0x02023EB8
+_080556F0: .4byte gBattlescriptCurrInstr
 _080556F4: .4byte gActiveBattler
 _080556F8: .4byte gBattleMons
 _080556FC: .4byte gBitTable
@@ -31485,7 +31485,7 @@ atkE3_jumpifhasnohp: @ 0x08055704
 	str r1, [r4]
 	b _08055752
 	.align 2, 0
-_08055740: .4byte 0x02023EB8
+_08055740: .4byte gBattlescriptCurrInstr
 _08055744: .4byte gActiveBattler
 _08055748: .4byte gBattleMons
 _0805574C:
@@ -31583,7 +31583,7 @@ _080557F8:
 	bx r0
 	.align 2, 0
 _08055808: .4byte 0x02023FD6
-_0805580C: .4byte 0x02023EB8
+_0805580C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE4_getsecretpowereffect
 
 	thumb_func_start atkE5_pickup
@@ -31828,7 +31828,7 @@ _080559E8:
 	.align 2, 0
 _08055A00: .4byte gBattleScriptCommandsData_082ECDFE
 _08055A04: .4byte gBattleScriptCommandsData_082ECDC4
-_08055A08: .4byte 0x02023EB8
+_08055A08: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE5_pickup
 
 	thumb_func_start atkE6_docastformchangeanimation
@@ -31878,7 +31878,7 @@ _08055A60: .4byte gActiveBattler
 _08055A64: .4byte 0x02024118
 _08055A68: .4byte gBattleMons
 _08055A6C: .4byte 0x02024140
-_08055A70: .4byte 0x02023EB8
+_08055A70: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE6_docastformchangeanimation
 
 	thumb_func_start atkE7_trycastformdatachange
@@ -31907,7 +31907,7 @@ _08055A9E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055AA4: .4byte 0x02023EB8
+_08055AA4: .4byte gBattlescriptCurrInstr
 _08055AA8: .4byte 0x02024118
 _08055AAC: .4byte BattleScript_CastformChange
 _08055AB0: .4byte 0x02024140
@@ -31982,7 +31982,7 @@ _08055B2C:
 _08055B38: .4byte 0x02023F50
 _08055B3C: .4byte gBattlerAttacker
 _08055B40: .4byte 0x02023FD6
-_08055B44: .4byte 0x02023EB8
+_08055B44: .4byte gBattlescriptCurrInstr
 _08055B48:
 	ldr r3, _08055B68
 	ldr r2, [r3]
@@ -32002,7 +32002,7 @@ _08055B62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055B68: .4byte 0x02023EB8
+_08055B68: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE8_settypebasedhalvers
 
 	thumb_func_start atkE9_setweatherballtype
@@ -32099,7 +32099,7 @@ _08055C0C:
 	bx r0
 	.align 2, 0
 _08055C1C: .4byte 0x02024140
-_08055C20: .4byte 0x02023EB8
+_08055C20: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE9_setweatherballtype
 
 	thumb_func_start atkEA_tryrecycleitem
@@ -32159,7 +32159,7 @@ _08055C90: .4byte gBattlerAttacker
 _08055C94: .4byte 0x02024140
 _08055C98: .4byte gBattleMons
 _08055C9C: .4byte gLastUsedItem
-_08055CA0: .4byte 0x02023EB8
+_08055CA0: .4byte gBattlescriptCurrInstr
 _08055CA4:
 	ldr r3, _08055CC8
 	ldr r2, [r3]
@@ -32180,7 +32180,7 @@ _08055CBE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055CC8: .4byte 0x02023EB8
+_08055CC8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkEA_tryrecycleitem
 
 	thumb_func_start atkEB_settypetoterrain
@@ -32247,7 +32247,7 @@ _08055D40: .4byte gBattlerAttacker
 _08055D44: .4byte gBattleScriptCommandsData_082ECE07
 _08055D48: .4byte gBattleEnvironment
 _08055D4C: .4byte gBattleTextBuff1
-_08055D50: .4byte 0x02023EB8
+_08055D50: .4byte gBattlescriptCurrInstr
 _08055D54:
 	ldr r3, _08055D78
 	ldr r2, [r3]
@@ -32269,7 +32269,7 @@ _08055D6E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055D78: .4byte 0x02023EB8
+_08055D78: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkEB_settypetoterrain
 
 	thumb_func_start atkEC_pursuitrelated
@@ -32340,7 +32340,7 @@ _08055E04: .4byte gChosenActionByBattler
 _08055E08: .4byte 0x02023F18
 _08055E0C: .4byte gActionsByTurnOrder
 _08055E10: .4byte gCurrentMove
-_08055E14: .4byte 0x02023EB8
+_08055E14: .4byte gBattlescriptCurrInstr
 _08055E18: .4byte 0x02024118
 _08055E1C:
 	ldr r3, _08055E3C
@@ -32361,7 +32361,7 @@ _08055E36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08055E3C: .4byte 0x02023EB8
+_08055E3C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkEC_pursuitrelated
 
 	thumb_func_start atkEF_snatchsetbattlers
@@ -32404,7 +32404,7 @@ _08055E7A:
 	bx r0
 	.align 2, 0
 _08055E8C: .4byte 0x02024118
-_08055E90: .4byte 0x02023EB8
+_08055E90: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkEF_snatchsetbattlers
 
 	thumb_func_start atkEE_removelightscreenreflect
@@ -32466,7 +32466,7 @@ _08055EFA:
 	bx r0
 	.align 2, 0
 _08055F08: .4byte 0x02024118
-_08055F0C: .4byte 0x02023EB8
+_08055F0C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkEE_removelightscreenreflect
 
 	thumb_func_start atkEF_handleballthrow
@@ -32507,7 +32507,7 @@ _08055F54: .4byte gActiveBattler
 _08055F58: .4byte gBattlerAttacker
 _08055F5C: .4byte gBattlerTarget
 _08055F60: .4byte 0x02022C90
-_08055F64: .4byte 0x02023EB8
+_08055F64: .4byte gBattlescriptCurrInstr
 _08055F68: .4byte BattleScript_TrainerBallBlock
 _08055F6C:
 	movs r0, #0x80
@@ -32524,7 +32524,7 @@ _08055F6C:
 	ldr r0, _08055F90
 	b _080562A4
 	.align 2, 0
-_08055F8C: .4byte 0x02023EB8
+_08055F8C: .4byte gBattlescriptCurrInstr
 _08055F90: .4byte BattleScript_WallyBallThrow
 _08055F94:
 	ldr r0, _08055FB8
@@ -32790,7 +32790,7 @@ _08056174:
 	.align 2, 0
 _080561B8: .4byte 0x03005A70
 _080561BC: .4byte gActiveBattler
-_080561C0: .4byte 0x02023EB8
+_080561C0: .4byte gBattlescriptCurrInstr
 _080561C4: .4byte BattleScript_SuccessBallThrow
 _080561C8: .4byte gBattlerPartyIndexes
 _080561CC: .4byte gBattlerTarget
@@ -32871,7 +32871,7 @@ _08056266:
 	.align 2, 0
 _08056270: .4byte gLastUsedItem
 _08056274: .4byte gActiveBattler
-_08056278: .4byte 0x02023EB8
+_08056278: .4byte gBattlescriptCurrInstr
 _0805627C: .4byte BattleScript_SuccessBallThrow
 _08056280: .4byte gBattlerPartyIndexes
 _08056284: .4byte gBattlerTarget
@@ -32897,7 +32897,7 @@ _080562A6:
 	bx r0
 	.align 2, 0
 _080562AC: .4byte 0x02023FD6
-_080562B0: .4byte 0x02023EB8
+_080562B0: .4byte gBattlescriptCurrInstr
 _080562B4: .4byte BattleScript_ShakeBallThrow
 	thumb_func_end atkEF_handleballthrow
 
@@ -33083,7 +33083,7 @@ _0805644C: .4byte gBattlerPartyIndexes
 _08056450: .4byte gBattlerAttacker
 _08056454: .4byte 0x020243E8
 _08056458: .4byte 0x03005A70
-_0805645C: .4byte 0x02023EB8
+_0805645C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF0_givecaughtmon
 
 	thumb_func_start atkF1_trysetcaughtmondexflags
@@ -33126,7 +33126,7 @@ atkF1_trysetcaughtmondexflags: @ 0x08056460
 	b _080564D2
 	.align 2, 0
 _080564B0: .4byte 0x020243E8
-_080564B4: .4byte 0x02023EB8
+_080564B4: .4byte gBattlescriptCurrInstr
 _080564B8:
 	adds r0, r5, #0
 	bl HoennToNationalOrder
@@ -33144,7 +33144,7 @@ _080564D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080564D8: .4byte 0x02023EB8
+_080564D8: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF1_trysetcaughtmondexflags
 
 	thumb_func_start atkF2_displaydexinfo
@@ -33313,7 +33313,7 @@ _0805663C:
 	bx r0
 	.align 2, 0
 _08056644: .4byte 0x02037C74
-_08056648: .4byte 0x02023EB8
+_08056648: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF2_displaydexinfo
 
 	thumb_func_start HandleBattleWindow
@@ -33818,7 +33818,7 @@ _08056A38: .4byte 0x02024140
 	str r0, [r1]
 	b _08056A72
 	.align 2, 0
-_08056A54: .4byte 0x02023EB8
+_08056A54: .4byte gBattlescriptCurrInstr
 _08056A58:
 	ldr r3, _08056A84
 	ldr r2, [r3]
@@ -33843,7 +33843,7 @@ _08056A72:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08056A84: .4byte 0x02023EB8
+_08056A84: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF3_trygivecaughtmonnick
 
 	thumb_func_start atkF4_subattackerhpbydmg
@@ -33868,7 +33868,7 @@ atkF4_subattackerhpbydmg: @ 0x08056A88
 _08056AA8: .4byte gBattleMons
 _08056AAC: .4byte gBattlerAttacker
 _08056AB0: .4byte gBattleMoveDamage
-_08056AB4: .4byte 0x02023EB8
+_08056AB4: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF4_subattackerhpbydmg
 
 	thumb_func_start atkF5_removeattackerstatus1
@@ -33890,7 +33890,7 @@ atkF5_removeattackerstatus1: @ 0x08056AB8
 	.align 2, 0
 _08056AD4: .4byte gBattleMons
 _08056AD8: .4byte gBattlerAttacker
-_08056ADC: .4byte 0x02023EB8
+_08056ADC: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF5_removeattackerstatus1
 
 	thumb_func_start atkF6_finishaction
@@ -33939,7 +33939,7 @@ atkF8_trainerslideout: @ 0x08056B08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08056B30: .4byte 0x02023EB8
+_08056B30: .4byte gBattlescriptCurrInstr
 _08056B34: .4byte gActiveBattler
 	thumb_func_end atkF8_trainerslideout
 
