@@ -42,6 +42,10 @@ sTrainerSeeFuncList2:
 	.4byte gDummySpriteAffineAnimTable @ ROM pointer 0x082BF310
 	.4byte SpriteCB_TrainerIcons @ ROM pointer 0x080B3E7D
 
+	@ src/trainer_see.c sSpriteTemplate_HeartIcon
+	@ Preserve exact JP struct SpriteTemplate payload (0x18 bytes).
+	.globl sSpriteTemplate_HeartIcon
+sSpriteTemplate_HeartIcon: @ 0x0852B478
 	@ ANALYSIS: SOURCE_RANGE offset=0x52B478, size=0x18
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16

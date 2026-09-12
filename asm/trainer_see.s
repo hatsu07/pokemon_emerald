@@ -1457,7 +1457,7 @@ _080B3E1E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3E28: .4byte 0x0852B478
+_080B3E28: .4byte sSpriteTemplate_HeartIcon
 _080B3E2C: .4byte 0x020205AC
 	thumb_func_end FldEff_HeartIcon
 
