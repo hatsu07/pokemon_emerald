@@ -3705,7 +3705,7 @@ _080A764A:
 	strh r0, [r4, #0x18]
 	b _080A76FC
 	.align 2, 0
-_080A769C: .4byte 0x020380E4
+_080A769C: .4byte sAnimTaskAffineAnim
 _080A76A0: .4byte 0x00007FFE
 _080A76A4:
 	ldrh r0, [r1, #2]
@@ -3753,7 +3753,7 @@ _080A76D8:
 	bne _080A76D8
 	b _080A772A
 	.align 2, 0
-_080A76F4: .4byte 0x020380E4
+_080A76F4: .4byte sAnimTaskAffineAnim
 _080A76F8: .4byte 0x00007FFD
 _080A76FC:
 	ldrh r0, [r4, #0x16]

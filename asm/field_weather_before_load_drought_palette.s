@@ -101,7 +101,7 @@ _080AA964: .4byte Task_WeatherMain
 _080AA968: .4byte gFogPalette
 _080AA96C: .4byte gPlttBufferUnfaded + 0x200
 _080AA970: .4byte 0x04000008
-_080AA974: .4byte 0x020380F4
+_080AA974: .4byte gWeather
 _080AA978: .4byte 0x000006D5
 _080AA97C: .4byte 0x00001201
 _080AA980: .4byte 0x000006D4
@@ -157,7 +157,7 @@ _080AA9CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA9EC: .4byte 0x020380F4
+_080AA9EC: .4byte gWeather
 _080AA9F0: .4byte 0x000006D1
 _080AA9F4: .4byte sWeatherFuncs
 _080AA9F8: .4byte 0x000006D3
@@ -183,7 +183,7 @@ SetCurrentAndNextWeather: @ 0x080AAA00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AAA24: .4byte 0x020380F4
+_080AAA24: .4byte gWeather
 _080AAA28: .4byte 0x000006D1
 	thumb_func_end SetCurrentAndNextWeather
 
@@ -211,7 +211,7 @@ SetCurrentAndNextWeatherNoDelay: @ 0x080AAA2C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AAA58: .4byte 0x020380F4
+_080AAA58: .4byte gWeather
 	thumb_func_end SetCurrentAndNextWeatherNoDelay
 
 	thumb_func_start Task_WeatherInit
@@ -248,7 +248,7 @@ _080AAA94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AAA9C: .4byte 0x020380F4
+_080AAA9C: .4byte gWeather
 _080AAAA0: .4byte sWeatherFuncs
 _080AAAA4: .4byte 0x03005B60
 _080AAAA8: .4byte Task_WeatherMain
@@ -307,7 +307,7 @@ Task_WeatherMain: @ 0x080AAAAC
 	strb r0, [r1]
 	b _080AAB38
 	.align 2, 0
-_080AAB14: .4byte 0x020380F4
+_080AAB14: .4byte gWeather
 _080AAB18: .4byte 0x000006D1
 _080AAB1C: .4byte sWeatherFuncs
 _080AAB20: .4byte 0x000006C6
@@ -343,7 +343,7 @@ None_Main: @ 0x080AAB4C
 	.align 2, 0
 _080AAB58: .4byte sWeatherFuncs
 _080AAB5C: .4byte gWeatherPalStateFuncs
-_080AAB60: .4byte 0x020380F4
+_080AAB60: .4byte gWeather
 _080AAB64: .4byte 0x000006C6
 	thumb_func_end None_Main
 
@@ -359,7 +359,7 @@ None_Init: @ 0x080AAB68
 	strb r2, [r0]
 	bx lr
 	.align 2, 0
-_080AAB7C: .4byte 0x020380F4
+_080AAB7C: .4byte gWeather
 _080AAB80: .4byte 0x000006C1
 _080AAB84: .4byte 0x000006C2
 	thumb_func_end None_Init
@@ -416,7 +416,7 @@ _080AABBC:
 	.align 2, 0
 _080AABD0: .4byte 0x03000F50
 _080AABD4: .4byte gFieldWeatherData_08526EEC
-_080AABD8: .4byte 0x02038554
+_080AABD8: .4byte gWeather + 0x460
 _080AABDC: .4byte 0xFFFFFDA0
 _080AABE0:
 	movs r4, #0
@@ -556,7 +556,7 @@ UpdateWeatherGammaShift: @ 0x080AACA4
 	strb r0, [r2]
 	b _080AAD28
 	.align 2, 0
-_080AACD4: .4byte 0x020380F4
+_080AACD4: .4byte gWeather
 _080AACD8: .4byte 0x000006C6
 _080AACDC: .4byte 0x000006C1
 _080AACE0:
@@ -633,7 +633,7 @@ _080AAD4E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080AAD68: .4byte 0x020380F4
+_080AAD68: .4byte gWeather
 _080AAD6C: .4byte 0x000006CB
 _080AAD70: .4byte 0x000006CA
 _080AAD74: .4byte .LFadeInScreenWithWeather_JumpTable
@@ -665,7 +665,7 @@ _080AAD74: .4byte .LFadeInScreenWithWeather_JumpTable
 	strb r2, [r0]
 	b _080AAE38
 	.align 2, 0
-_080AADC4: .4byte 0x020380F4
+_080AADC4: .4byte gWeather
 _080AADC8: .4byte 0x000006C6
 .LFadeInScreenWithWeather_Case9:
 	bl FadeInScreen_Drought
@@ -682,7 +682,7 @@ _080AADC8: .4byte 0x000006C6
 	adds r1, r1, r2
 	b _080AAE34
 	.align 2, 0
-_080AADE8: .4byte 0x020380F4
+_080AADE8: .4byte gWeather
 _080AADEC: .4byte 0x000006C6
 .LFadeInScreenWithWeather_Case3:
 	bl FadeInScreen_Fog1
@@ -701,7 +701,7 @@ _080AADEC: .4byte 0x000006C6
 	strb r1, [r0]
 	b _080AAE38
 	.align 2, 0
-_080AAE10: .4byte 0x020380F4
+_080AAE10: .4byte gWeather
 _080AAE14: .4byte 0x000006C6
 .LFadeInScreenWithWeather_Case4_5_6_7:
 	ldr r0, _080AAE3C
@@ -761,7 +761,7 @@ FadeInScreen_RainShowShade: @ 0x080AAE48
 	movs r0, #1
 	b _080AAEA0
 	.align 2, 0
-_080AAE84: .4byte 0x020380F4
+_080AAE84: .4byte gWeather
 _080AAE88: .4byte 0x000006C7
 _080AAE8C: .4byte 0x000006C4
 _080AAE90:
@@ -808,7 +808,7 @@ FadeInScreen_Drought: @ 0x080AAEA8
 	movs r0, #1
 	b _080AAEFA
 	.align 2, 0
-_080AAEDC: .4byte 0x020380F4
+_080AAEDC: .4byte gWeather
 _080AAEE0: .4byte 0x000006C7
 _080AAEE4: .4byte 0x000006C4
 _080AAEE8:
@@ -849,7 +849,7 @@ FadeInScreen_Fog1: @ 0x080AAF00
 	movs r0, #1
 	b _080AAF36
 	.align 2, 0
-_080AAF28: .4byte 0x020380F4
+_080AAF28: .4byte gWeather
 _080AAF2C: .4byte 0x000006C7
 _080AAF30: .4byte 0x000006C4
 _080AAF34:
@@ -944,9 +944,9 @@ _080AAFD0:
 	ldr r0, _080AAFDC
 	b _080AAFE6
 	.align 2, 0
-_080AAFD4: .4byte 0x020380F4
+_080AAFD4: .4byte gWeather
 _080AAFD8: .4byte 0x000006D5
-_080AAFDC: .4byte 0x02038554
+_080AAFDC: .4byte gWeather + 0x460
 _080AAFE0:
 	movs r3, #0x80
 	lsls r3, r3, #2
@@ -1207,7 +1207,7 @@ _080AB1D0:
 	adds r5, r1, r0
 	b _080AB1E6
 	.align 2, 0
-_080AB1DC: .4byte 0x020382F4
+_080AB1DC: .4byte gWeather + 0x200
 _080AB1E0:
 	ldr r0, _080AB280
 	ldr r3, [sp, #0x10]
@@ -1294,7 +1294,7 @@ _080AB270:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB280: .4byte 0x02038554
+_080AB280: .4byte gWeather + 0x460
 _080AB284: .4byte gPlttBufferUnfaded
 _080AB288: .4byte gPlttBufferFaded
 	thumb_func_end ApplyGammaShiftWithBlend
@@ -1618,7 +1618,7 @@ _080AB4EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB4F0: .4byte 0x020380F4
+_080AB4F0: .4byte gWeather
 _080AB4F4: .4byte 0x000006FA
 _080AB4F8: .4byte 0x000006F4
 	thumb_func_end MarkFogSpritePalToLighten
@@ -1646,7 +1646,7 @@ _080AB516:
 	movs r0, #1
 	b _080AB53C
 	.align 2, 0
-_080AB524: .4byte 0x020380F4
+_080AB524: .4byte gWeather
 _080AB528: .4byte 0x000006FA
 _080AB52C: .4byte 0x000006F4
 _080AB530:
@@ -1689,7 +1689,7 @@ _080AB56A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB570: .4byte 0x020380F4
+_080AB570: .4byte gWeather
 _080AB574: .4byte 0x000006C6
 	thumb_func_end ApplyWeatherColorMapIfIdle
 
@@ -1731,7 +1731,7 @@ _080AB5B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB5C0: .4byte 0x020380F4
+_080AB5C0: .4byte gWeather
 _080AB5C4: .4byte 0x000006C6
 _080AB5C8: .4byte 0x000006C2
 	thumb_func_end ApplyWeatherColorMapIfIdle_Gradual
@@ -1794,7 +1794,7 @@ _080AB626:
 	b _080AB636
 	.align 2, 0
 _080AB62C: .4byte 0x0000FFFF
-_080AB630: .4byte 0x020380F4
+_080AB630: .4byte gWeather
 _080AB634:
 	movs r2, #0
 _080AB636:
@@ -1825,7 +1825,7 @@ _080AB64A:
 	.align 2, 0
 _080AB668: .4byte gPlttBufferFaded
 _080AB66C: .4byte gPlttBufferUnfaded
-_080AB670: .4byte 0x020380F4
+_080AB670: .4byte gWeather
 _080AB674: .4byte 0x000006C6
 _080AB678:
 	ldr r1, _080AB690
@@ -1840,7 +1840,7 @@ _080AB678:
 	strb r0, [r1]
 	b _080AB6AE
 	.align 2, 0
-_080AB690: .4byte 0x020380F4
+_080AB690: .4byte gWeather
 _080AB694: .4byte 0x000006C4
 _080AB698: .4byte 0x000006C7
 _080AB69C:
@@ -1883,7 +1883,7 @@ _080AB6E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB6E8: .4byte 0x020380F4
+_080AB6E8: .4byte gWeather
 _080AB6EC: .4byte 0x000006C6
 _080AB6F0: .4byte 0x000006CA
 _080AB6F4: .4byte 0x000006CB
@@ -1902,7 +1902,7 @@ IsWeatherNotFadingIn: @ 0x080AB6F8
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_080AB70C: .4byte 0x020380F4
+_080AB70C: .4byte gWeather
 _080AB710: .4byte 0x000006C6
 	thumb_func_end IsWeatherNotFadingIn
 
@@ -1939,7 +1939,7 @@ UpdateSpritePaletteWithWeather: @ 0x080AB714
 	bl ApplyGammaShift
 	b _080AB7F0
 	.align 2, 0
-_080AB754: .4byte 0x020380F4
+_080AB754: .4byte gWeather
 _080AB758: .4byte 0x000006C6
 _080AB75C:
 	ldr r2, _080AB79C
@@ -2035,7 +2035,7 @@ ApplyWeatherGammaShiftToPal: @ 0x080AB7FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB818: .4byte 0x020380F4
+_080AB818: .4byte gWeather
 	thumb_func_end ApplyWeatherGammaShiftToPal
 
 	thumb_func_start IsFirstFrameOfWeatherFadeIn
@@ -2050,7 +2050,7 @@ IsFirstFrameOfWeatherFadeIn: @ 0x080AB81C
 	movs r0, #0
 	b _080AB83E
 	.align 2, 0
-_080AB830: .4byte 0x020380F4
+_080AB830: .4byte gWeather
 _080AB834: .4byte 0x000006C6
 _080AB838:
 	ldr r2, _080AB844
@@ -2083,6 +2083,6 @@ LoadCustomWeatherSpritePalette: @ 0x080AB848
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB870: .4byte 0x020380F4
+_080AB870: .4byte gWeather
 _080AB874: .4byte 0x000006D4
 	thumb_func_end LoadCustomWeatherSpritePalette

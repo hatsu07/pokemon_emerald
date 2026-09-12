@@ -14,7 +14,7 @@ ResetDroughtWeatherPaletteLoading: @ 0x080AB880
 	strb r2, [r0]
 	bx lr
 	.align 2, 0
-_080AB894: .4byte 0x020380F4
+_080AB894: .4byte gWeather
 _080AB898: .4byte 0x0000074D
 _080AB89C: .4byte 0x0000074E
 	thumb_func_end ResetDroughtWeatherPaletteLoading
@@ -40,7 +40,7 @@ LoadDroughtWeatherPalettes: @ 0x080AB8A0
 	movs r0, #1
 	b _080AB8D6
 	.align 2, 0
-_080AB8C8: .4byte 0x020380F4
+_080AB8C8: .4byte gWeather
 _080AB8CC: .4byte 0x0000074D
 _080AB8D0: .4byte 0x0000074E
 _080AB8D4:
@@ -81,7 +81,7 @@ DroughtStateInit: @ 0x080AB8EC
 	strh r2, [r1]
 	bx lr
 	.align 2, 0
-_080AB90C: .4byte 0x020380F4
+_080AB90C: .4byte gWeather
 _080AB910: .4byte 0x0000073C
 _080AB914: .4byte 0x0000073E
 	thumb_func_end DroughtStateInit
@@ -102,7 +102,7 @@ DroughtStateRun: @ 0x080AB918
 	beq _080AB942
 	b _080ABA14
 	.align 2, 0
-_080AB934: .4byte 0x020380F4
+_080AB934: .4byte gWeather
 _080AB938: .4byte 0x00000742
 _080AB93C:
 	cmp r1, #2
@@ -247,7 +247,7 @@ Weather_SetBlendCoeffs: @ 0x080ABA20
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ABA58: .4byte 0x020380F4
+_080ABA58: .4byte gWeather
 _080ABA5C: .4byte 0x00000736
 	thumb_func_end Weather_SetBlendCoeffs
 
@@ -280,7 +280,7 @@ Weather_SetTargetBlendCoeffs: @ 0x080ABA60
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ABA94: .4byte 0x020380F4
+_080ABA94: .4byte gWeather
 _080ABA98: .4byte 0x00000734
 _080ABA9C: .4byte 0x00000736
 _080ABAA0: .4byte 0x0000073A
@@ -332,7 +332,7 @@ Weather_UpdateBlend: @ 0x080ABAA4
 	adds r0, r1, #1
 	b _080ABB32
 	.align 2, 0
-_080ABAFC: .4byte 0x020380F4
+_080ABAFC: .4byte gWeather
 _080ABB00: .4byte 0x00000734
 _080ABB04: .4byte 0x00000739
 _080ABB08: .4byte 0x0000073A
@@ -470,7 +470,7 @@ GetCurrentWeather: @ 0x080ABC08
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080ABC14: .4byte 0x020380F4
+_080ABC14: .4byte gWeather
 	thumb_func_end GetCurrentWeather
 
 	thumb_func_start SetRainStrengthFromSoundEffect
@@ -492,7 +492,7 @@ SetRainStrengthFromSoundEffect: @ 0x080ABC18
 	beq _080ABC5C
 	b _080ABC6A
 	.align 2, 0
-_080ABC38: .4byte 0x020380F4
+_080ABC38: .4byte gWeather
 _080ABC3C: .4byte 0x000006C6
 _080ABC40:
 	cmp r2, #0x55
@@ -546,7 +546,7 @@ PlayRainStoppingSoundEffect: @ 0x080ABC74
 	bl PlaySE
 	b _080ABCB2
 	.align 2, 0
-_080ABC9C: .4byte 0x020380F4
+_080ABC9C: .4byte gWeather
 _080ABCA0: .4byte 0x000006DD
 _080ABCA4:
 	movs r0, #0x54
@@ -569,7 +569,7 @@ IsWeatherChangeComplete: @ 0x080ABCB8
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080ABCC4: .4byte 0x020380F4
+_080ABCC4: .4byte gWeather
 _080ABCC8: .4byte 0x000006D3
 	thumb_func_end IsWeatherChangeComplete
 
@@ -582,7 +582,7 @@ SetWeatherPalStateScreenFadingOut: @ 0x080ABCCC
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_080ABCD8: .4byte 0x020380F4
+_080ABCD8: .4byte gWeather
 _080ABCDC: .4byte 0x000006C6
 	thumb_func_end SetWeatherPalStateScreenFadingOut
 
@@ -595,7 +595,7 @@ SetWeatherPalStateIdle: @ 0x080ABCE0
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_080ABCEC: .4byte 0x020380F4
+_080ABCEC: .4byte gWeather
 _080ABCF0: .4byte 0x000006C6
 	thumb_func_end SetWeatherPalStateIdle
 
@@ -620,7 +620,7 @@ PreservePaletteInWeather: @ 0x080ABCF4
 	bx r0
 	.align 2, 0
 _080ABD18: .4byte gFieldWeatherData_08526EEC
-_080ABD1C: .4byte 0x02038844
+_080ABD1C: .4byte sFieldEffectPaletteColorMapTypes
 _080ABD20: .4byte 0x03000F50
 	thumb_func_end PreservePaletteInWeather
 
