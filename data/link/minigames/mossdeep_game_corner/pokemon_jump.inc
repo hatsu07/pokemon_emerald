@@ -345,6 +345,9 @@ gPokemonJumpData_082D1A00: @ 0x082D1A00
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ Resolved pointer table; original ROM range 0x2D1A18..0x2D1A67.
 	@ ANALYSIS: ZERO_PADDING size=0x4
+	.globl sPokeJumpGfxFuncs
+sPokeJumpGfxFuncs: @ 0x082D1A18
+	@ Upstream pokemon_jump.c: 10-entry {gfxFuncId, callback} dispatch table.
 	.space 0x4, 0
 	.4byte LoadPokeJumpGfx
 	.4byte TYPE_FIGHT

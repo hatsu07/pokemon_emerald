@@ -5315,7 +5315,7 @@ _0802CDD0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802CDE0: .4byte 0x082D1A18
+_0802CDE0: .4byte sPokeJumpGfxFuncs
 	thumb_func_end SetUpPokeJumpGfxFuncById
 
 	thumb_func_start IsPokeJumpGfxFuncFinished
@@ -6723,7 +6723,7 @@ PrintScoreSuffixes: @ 0x0802D884
 	bx r0
 	.align 2, 0
 _0802D8E4: .4byte gPokemonJumpData_082D1A68
-_0802D8E8: .4byte 0x085CCDF8
+_0802D8E8: .4byte gText_SpacePoints2
 _0802D8EC: .4byte gPokemonJumpData_085CCDFB
 	thumb_func_end PrintScoreSuffixes
 

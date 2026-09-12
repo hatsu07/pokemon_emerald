@@ -9,4 +9,7 @@ gText_CommunicationStandby3: @ 0x085CCDEA
 	.space 0xe - (. - gText_CommunicationStandby3)
 	.endif
 	@ Decoded text from ROM range: offset=0x5CCDF8, size=0x3
+	.globl gText_SpacePoints2
+gText_SpacePoints2: @ 0x085CCDF8
+	@ Upstream score suffix used for the Pokemon Jump points window.
 	.string "てん{EOS}"
