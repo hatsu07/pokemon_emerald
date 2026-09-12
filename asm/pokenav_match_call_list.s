@@ -752,7 +752,7 @@ _081CA7B6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CA7BC: .4byte 0x085F39B4
+_081CA7BC: .4byte gMatchCallFlavorTexts
 	thumb_func_end GetMatchCallFlavorText
 
 	thumb_func_start GetMatchCallOptionCursorPos

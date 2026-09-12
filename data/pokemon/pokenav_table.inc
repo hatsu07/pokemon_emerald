@@ -1,3 +1,7 @@
+	@ src/data/text/match_call_messages.h gMatchCallFlavorTexts
+	@ 78 rematch entries x 4 check-page strings; exact JP pointer order preserved.
+	.globl gMatchCallFlavorTexts
+gMatchCallFlavorTexts: @ 0x085F39B4
 	.4byte gText_MatchCallAromaLady_Rose_Strategy
 	.4byte gText_MatchCallAromaLady_Rose_Pokemon
 	.4byte gText_MatchCallAromaLady_Rose_Intro1
