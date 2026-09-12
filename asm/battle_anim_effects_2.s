@@ -5556,8 +5556,8 @@ _08106714:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08106768: .4byte 0x02022AD8
-_0810676C: .4byte 0x02022ADA
+_08106768: .4byte gBattle_WIN0H
+_0810676C: .4byte gBattle_WIN0V
 _08106770: .4byte 0x00003F1F
 _08106774: .4byte 0x00003F3F
 _08106778: .4byte 0x03005B60
@@ -5594,7 +5594,7 @@ AnimTask_FakeOut_Step1: @ 0x08106780
 	b _081067C8
 	.align 2, 0
 _081067B4: .4byte 0x03005B60
-_081067B8: .4byte 0x02022AD8
+_081067B8: .4byte gBattle_WIN0H
 _081067BC: .4byte AnimTask_FakeOut_Step2
 _081067C0:
 	ldr r1, _081067D0
@@ -5606,7 +5606,7 @@ _081067C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081067D0: .4byte 0x02022AD8
+_081067D0: .4byte gBattle_WIN0H
 	thumb_func_end AnimTask_FakeOut_Step1
 
 	thumb_func_start AnimTask_FakeOut_Step2
@@ -5677,8 +5677,8 @@ _0810685C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08106864: .4byte 0x02022AD8
-_08106868: .4byte 0x02022ADA
+_08106864: .4byte gBattle_WIN0H
+_08106868: .4byte gBattle_WIN0V
 _0810686C: .4byte 0x00003F3F
 	thumb_func_end AnimTask_FakeOut_Step2
 

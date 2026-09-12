@@ -1161,8 +1161,8 @@ AnimSpotlight: @ 0x0815A870
 	bx r0
 	.align 2, 0
 _0815A8CC: .4byte 0x00001F3F
-_0815A8D0: .4byte 0x02022AD8
-_0815A8D4: .4byte 0x02022ADA
+_0815A8D0: .4byte gBattle_WIN0H
+_0815A8D4: .4byte gBattle_WIN0V
 _0815A8D8: .4byte AnimSpotlight_Step1
 	thumb_func_end AnimSpotlight
 
@@ -1499,11 +1499,11 @@ AnimTask_CreateSpotlight: @ 0x0815AB28
 	b _0815ABAC
 	.align 2, 0
 _0815AB64: .4byte 0x00001F3F
-_0815AB68: .4byte 0x02022ADC
+_0815AB68: .4byte gBattle_WIN1H
 _0815AB6C: .4byte 0x000098F0
-_0815AB70: .4byte 0x02022ADE
-_0815AB74: .4byte 0x02022AD8
-_0815AB78: .4byte 0x02022ADA
+_0815AB70: .4byte gBattle_WIN1V
+_0815AB74: .4byte gBattle_WIN0H
+_0815AB78: .4byte gBattle_WIN0V
 _0815AB7C:
 	ldr r1, _0815ABB8
 	movs r0, #0x48
@@ -1533,8 +1533,8 @@ _0815ABAC:
 	bx r0
 	.align 2, 0
 _0815ABB8: .4byte 0x00001F3F
-_0815ABBC: .4byte 0x02022ADC
-_0815ABC0: .4byte 0x02022ADE
+_0815ABBC: .4byte gBattle_WIN1H
+_0815ABC0: .4byte gBattle_WIN1V
 _0815ABC4: .4byte 0x000078A0
 	thumb_func_end AnimTask_CreateSpotlight
 
@@ -1567,8 +1567,8 @@ _0815ABF4:
 	bx r0
 	.align 2, 0
 _0815AC00: .4byte 0x00003F3F
-_0815AC04: .4byte 0x02022ADC
-_0815AC08: .4byte 0x02022ADE
+_0815AC04: .4byte gBattle_WIN1H
+_0815AC08: .4byte gBattle_WIN1V
 	thumb_func_end AnimTask_RemoveSpotlight
 
 	thumb_func_start AnimRapidSpin
@@ -5699,8 +5699,8 @@ AnimFlatterSpotlight: @ 0x0815CBD0
 	bx r0
 	.align 2, 0
 _0815CC34: .4byte 0x00001F3F
-_0815CC38: .4byte 0x02022AD8
-_0815CC3C: .4byte 0x02022ADA
+_0815CC38: .4byte gBattle_WIN0H
+_0815CC3C: .4byte gBattle_WIN0V
 _0815CC40: .4byte 0x020380BE
 _0815CC44: .4byte AnimFlatterSpotlightStep
 	thumb_func_end AnimFlatterSpotlight

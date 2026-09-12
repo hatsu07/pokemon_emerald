@@ -83,10 +83,10 @@ _080D6F30: .4byte 0x02022AD0
 _080D6F34: .4byte 0x02022AD2
 _080D6F38: .4byte 0x02022AD4
 _080D6F3C: .4byte 0x02022AD6
-_080D6F40: .4byte 0x02022AD8
-_080D6F44: .4byte 0x02022ADA
-_080D6F48: .4byte 0x02022ADC
-_080D6F4C: .4byte 0x02022ADE
+_080D6F40: .4byte gBattle_WIN0H
+_080D6F44: .4byte gBattle_WIN0V
+_080D6F48: .4byte gBattle_WIN1H
+_080D6F4C: .4byte gBattle_WIN1V
 	thumb_func_end SetupContestGpuRegs
 
 	thumb_func_start LoadContestBgAfterMoveAnim
@@ -1493,10 +1493,10 @@ _080D7B48: .4byte 0x02022AD0
 _080D7B4C: .4byte 0x02022AD2
 _080D7B50: .4byte 0x02022AD4
 _080D7B54: .4byte 0x02022AD6
-_080D7B58: .4byte 0x02022AD8
-_080D7B5C: .4byte 0x02022ADA
-_080D7B60: .4byte 0x02022ADC
-_080D7B64: .4byte 0x02022ADE
+_080D7B58: .4byte gBattle_WIN0H
+_080D7B5C: .4byte gBattle_WIN0V
+_080D7B60: .4byte gBattle_WIN1H
+_080D7B64: .4byte gBattle_WIN1V
 	thumb_func_end vblank_cb_battle
 
 	thumb_func_start Task_DisplayAppealNumberText

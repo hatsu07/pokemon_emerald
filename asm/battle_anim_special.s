@@ -202,8 +202,8 @@ AnimTask_UnusedLevelUpHealthBox: @ 0x0817025C
 	bx r0
 	.align 2, 0
 _08170404: .4byte 0x020380D6
-_08170408: .4byte 0x02022AD8
-_0817040C: .4byte 0x02022ADA
+_08170408: .4byte gBattle_WIN0H
+_0817040C: .4byte gBattle_WIN0V
 _08170410: .4byte 0x00003F3F
 _08170414: .4byte 0x00003F3D
 _08170418: .4byte 0x00003F42
@@ -437,8 +437,8 @@ _081705F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170604: .4byte 0x02022AD8
-_08170608: .4byte 0x02022ADA
+_08170604: .4byte gBattle_WIN0H
+_08170608: .4byte gBattle_WIN0V
 _0817060C: .4byte 0x00003F3F
 _08170610: .4byte 0x020205AC
 _08170614: .4byte 0x03005AD0

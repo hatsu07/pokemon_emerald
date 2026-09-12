@@ -474,7 +474,7 @@ _08118C04:
 	strh r0, [r2]
 	b _08118D7A
 	.align 2, 0
-_08118C28: .4byte 0x02022ADA
+_08118C28: .4byte gBattle_WIN0V
 _08118C2C: .4byte 0x020240A0
 _08118C30: .4byte 0x0000FFFE
 .LBattleIntroSlide1_Case3:
@@ -624,7 +624,7 @@ _08118CFA:
 	.align 2, 0
 _08118D50: .4byte 0x02022ACE
 _08118D54: .4byte 0x0000FFC8
-_08118D58: .4byte 0x02022ADA
+_08118D58: .4byte gBattle_WIN0V
 _08118D5C: .4byte 0xFFFFFC04
 _08118D60: .4byte 0x020397C8
 _08118D64: .4byte 0x020388C8
@@ -841,7 +841,7 @@ _08118EE0:
 	strh r0, [r2]
 	b _0811906A
 	.align 2, 0
-_08118F08: .4byte 0x02022ADA
+_08118F08: .4byte gBattle_WIN0V
 _08118F0C: .4byte 0x03005B60
 _08118F10: .4byte 0x020240A0
 _08118F14: .4byte 0x0000FFFE
@@ -995,7 +995,7 @@ _08118FF4:
 	bl SetGpuReg
 	b _0811906A
 	.align 2, 0
-_08119048: .4byte 0x02022ADA
+_08119048: .4byte gBattle_WIN0V
 _0811904C: .4byte 0xFFFFFC04
 _08119050: .4byte 0x03005B60
 _08119054: .4byte 0x020397C8
@@ -1164,7 +1164,7 @@ _08119184:
 	strh r0, [r2]
 	b _081192E6
 	.align 2, 0
-_081191AC: .4byte 0x02022ADA
+_081191AC: .4byte gBattle_WIN0V
 _081191B0: .4byte 0x03005B60
 _081191B4: .4byte 0x020240A0
 _081191B8: .4byte 0x0000FFFE
@@ -1303,7 +1303,7 @@ _0811926E:
 	bl SetGpuReg
 	b _081192E6
 	.align 2, 0
-_081192C4: .4byte 0x02022ADA
+_081192C4: .4byte gBattle_WIN0V
 _081192C8: .4byte 0xFFFFFC04
 _081192CC: .4byte 0x020397C8
 _081192D0: .4byte 0x020388C8
@@ -1547,7 +1547,7 @@ _081194A0:
 	strh r0, [r2]
 	b _081195AA
 	.align 2, 0
-_081194C0: .4byte 0x02022ADA
+_081194C0: .4byte gBattle_WIN0V
 _081194C4: .4byte 0x020240A0
 _081194C8: .4byte 0x0000FFFE
 .LBattleIntroSlideLink_Case3:
@@ -1650,7 +1650,7 @@ _08119548:
 	bl SetGpuReg
 	b _081195AA
 	.align 2, 0
-_08119590: .4byte 0x02022ADA
+_08119590: .4byte gBattle_WIN0V
 _08119594: .4byte 0xFFFFFC04
 _08119598: .4byte 0x020397C8
 _0811959C: .4byte 0x020388C8
@@ -1813,7 +1813,7 @@ _081196CE:
 	strh r0, [r2]
 	b _08119802
 	.align 2, 0
-_081196EC: .4byte 0x02022ADA
+_081196EC: .4byte gBattle_WIN0V
 _081196F0: .4byte 0x020240A0
 _081196F4: .4byte 0x0000FFFE
 .LBattleIntroSlidePartner_Case3:
@@ -1857,7 +1857,7 @@ _08119728:
 	strh r0, [r3, #8]
 	b _08119802
 	.align 2, 0
-_08119744: .4byte 0x02022ADA
+_08119744: .4byte gBattle_WIN0V
 _08119748: .4byte 0x02022ACC
 _0811974C: .4byte 0x02022AD0
 .LBattleIntroSlidePartner_Case4:
@@ -1929,7 +1929,7 @@ _081197D4:
 	.align 2, 0
 _081197DC: .4byte 0x02022ACA
 _081197E0: .4byte 0x02022AD2
-_081197E4: .4byte 0x02022ADA
+_081197E4: .4byte gBattle_WIN0V
 _081197E8: .4byte 0x0600E000
 _081197EC: .4byte 0x05000800
 _081197F0: .4byte 0x0000BFFF

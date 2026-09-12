@@ -327,10 +327,10 @@ _080A348A:
 	.align 2, 0
 _080A34AC: .4byte 0x0000FFFF
 _080A34B0: .4byte 0x030074D0
-_080A34B4: .4byte 0x02022AD8
-_080A34B8: .4byte 0x02022ADA
-_080A34BC: .4byte 0x02022ADC
-_080A34C0: .4byte 0x02022ADE
+_080A34B4: .4byte gBattle_WIN0H
+_080A34B8: .4byte gBattle_WIN0V
+_080A34BC: .4byte gBattle_WIN1H
+_080A34C0: .4byte gBattle_WIN1V
 	thumb_func_end LaunchBattleAnimation
 
 	thumb_func_start DestroyAnimSprite

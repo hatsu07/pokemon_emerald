@@ -852,8 +852,8 @@ _08114594: .4byte 0x02022ACC
 _08114598: .4byte 0xA2600001
 _0811459C: .4byte 0x020388C8
 _081145A0: .4byte 0x00003F3F
-_081145A4: .4byte 0x02022AD8
-_081145A8: .4byte 0x02022ADA
+_081145A4: .4byte gBattle_WIN0H
+_081145A8: .4byte gBattle_WIN0V
 _081145AC: .4byte AnimTask_MoveAttackerMementoShadow_Step
 	thumb_func_end AnimTask_MoveAttackerMementoShadow
 
@@ -981,7 +981,7 @@ _0811468E:
 	bne _081146C2
 	b _081146AE
 	.align 2, 0
-_081146A4: .4byte 0x02022AD8
+_081146A4: .4byte gBattle_WIN0H
 .LAnimTask_MoveAttackerMementoShadow_Step_Case3:
 	ldr r1, _081146B8
 	movs r0, #3
@@ -1055,8 +1055,8 @@ _081146F4: .4byte .LAnimTask_MoveTargetMementoShadow_JumpTable
 	bl DestroyAnimVisualTask
 	b _081148F6
 	.align 2, 0
-_0811473C: .4byte 0x02022AD8
-_08114740: .4byte 0x02022ADA
+_0811473C: .4byte gBattle_WIN0H
+_08114740: .4byte gBattle_WIN0V
 _08114744: .4byte 0x00003F3F
 _08114748:
 	ldr r0, _08114768
@@ -1273,8 +1273,8 @@ _081148F6:
 	.align 2, 0
 _08114900: .4byte 0x00003F3B
 _08114904: .4byte 0x00003F3F
-_08114908: .4byte 0x02022AD8
-_0811490C: .4byte 0x02022ADA
+_08114908: .4byte gBattle_WIN0H
+_0811490C: .4byte gBattle_WIN0V
 _08114910: .4byte 0x0000080C
 _08114914: .4byte AnimTask_MoveTargetMementoShadow_Step
 	thumb_func_end AnimTask_MoveTargetMementoShadow
@@ -1386,7 +1386,7 @@ _081149C6:
 	strh r0, [r4, #0xa]
 	b _08114A54
 	.align 2, 0
-_081149E8: .4byte 0x02022AD8
+_081149E8: .4byte gBattle_WIN0H
 .LAnimTask_MoveTargetMementoShadow_Step_Case2:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
@@ -1469,8 +1469,8 @@ _08114A82:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08114A88: .4byte 0x02022AD8
-_08114A8C: .4byte 0x02022ADA
+_08114A88: .4byte gBattle_WIN0H
+_08114A8C: .4byte gBattle_WIN0V
 _08114A90: .4byte 0x00003F3F
 	thumb_func_end AnimTask_MoveTargetMementoShadow_Step
 
@@ -1943,8 +1943,8 @@ _08114E26:
 	ldrh r5, [r0]
 	b _08114EAC
 	.align 2, 0
-_08114E3C: .4byte 0x02022AD8
-_08114E40: .4byte 0x02022ADA
+_08114E3C: .4byte gBattle_WIN0H
+_08114E40: .4byte gBattle_WIN0V
 _08114E44: .4byte 0x00003F3F
 _08114E48: .4byte 0x00003F3D
 _08114E4C: .4byte 0x00003F42
@@ -2243,8 +2243,8 @@ _081150D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081150E0: .4byte 0x02022AD8
-_081150E4: .4byte 0x02022ADA
+_081150E0: .4byte gBattle_WIN0H
+_081150E4: .4byte gBattle_WIN0V
 _081150E8: .4byte 0x00003F3F
 	thumb_func_end AnimTask_MetallicShine_Step
 

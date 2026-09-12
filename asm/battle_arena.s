@@ -82,8 +82,8 @@ _081A4ECC: .4byte 0x7FFFFF1C
 _081A4ED0: .4byte 0x00003F3E
 _081A4ED4: .4byte sBattleArenaJudgmentSymbolsSpriteSheet
 _081A4ED8: .4byte gBattleArenaJudgmentSymbolsPalette
-_081A4EDC: .4byte 0x02022AD8
-_081A4EE0: .4byte 0x02022ADA
+_081A4EDC: .4byte gBattle_WIN0H
+_081A4EE0: .4byte gBattle_WIN0V
 .LBattleArena_ShowJudgmentWindow_Case1:
 	ldr r0, _081A4F08
 	ldrb r1, [r0, #7]

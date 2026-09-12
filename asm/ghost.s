@@ -2264,8 +2264,8 @@ _08112FF0:
 	movs r6, #0x28
 	b _0811300A
 	.align 2, 0
-_08112FF4: .4byte 0x02022AD8
-_08112FF8: .4byte 0x02022ADA
+_08112FF4: .4byte gBattle_WIN0H
+_08112FF8: .4byte gBattle_WIN0V
 _08112FFC: .4byte 0x00003F3F
 _08113000: .4byte 0x00003F1F
 _08113004: .4byte 0x020380D6
@@ -2303,8 +2303,8 @@ _0811300A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113048: .4byte 0x02022AD8
-_0811304C: .4byte 0x02022ADA
+_08113048: .4byte gBattle_WIN0H
+_0811304C: .4byte gBattle_WIN0V
 _08113050: .4byte 0x00002828
 _08113054: .4byte 0x03005B60
 _08113058: .4byte AnimTask_CurseStretchingBlackBg_Step1
@@ -2480,8 +2480,8 @@ _081131B6:
 	bx r0
 	.align 2, 0
 _081131D8: .4byte AnimTask_CurseStretchingBlackBg_Step2
-_081131DC: .4byte 0x02022AD8
-_081131E0: .4byte 0x02022ADA
+_081131DC: .4byte gBattle_WIN0H
+_081131E0: .4byte gBattle_WIN0V
 	thumb_func_end AnimTask_CurseStretchingBlackBg_Step1
 
 	thumb_func_start AnimTask_CurseStretchingBlackBg_Step2
@@ -2522,8 +2522,8 @@ _0811322A:
 	bx r0
 	.align 2, 0
 _08113230: .4byte 0x02037C74
-_08113234: .4byte 0x02022AD8
-_08113238: .4byte 0x02022ADA
+_08113234: .4byte gBattle_WIN0H
+_08113238: .4byte gBattle_WIN0V
 _0811323C: .4byte 0x00003F3F
 	thumb_func_end AnimTask_CurseStretchingBlackBg_Step2
 
@@ -2727,8 +2727,8 @@ AnimCurseNail_End: @ 0x08113394
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081133C0: .4byte 0x02022AD8
-_081133C4: .4byte 0x02022ADA
+_081133C0: .4byte gBattle_WIN0H
+_081133C4: .4byte gBattle_WIN0V
 	thumb_func_end AnimCurseNail_End
 
 	thumb_func_start AnimGhostStatusSprite

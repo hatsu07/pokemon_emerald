@@ -132,10 +132,10 @@ _080F60F4: .4byte 0x02022AD0
 _080F60F8: .4byte 0x02022AD2
 _080F60FC: .4byte 0x02022AD4
 _080F6100: .4byte 0x02022AD6
-_080F6104: .4byte 0x02022AD8
-_080F6108: .4byte 0x02022ADA
-_080F610C: .4byte 0x02022ADC
-_080F6110: .4byte 0x02022ADE
+_080F6104: .4byte gBattle_WIN0H
+_080F6108: .4byte gBattle_WIN0V
+_080F610C: .4byte gBattle_WIN1H
+_080F6110: .4byte gBattle_WIN1V
 	thumb_func_end InitContestResultsDisplay
 
 	thumb_func_start LoadContestResultsBgGfx
@@ -455,8 +455,8 @@ _080F63D8: .4byte 0x02037C74
 _080F63DC: .4byte 0x02039D00
 _080F63E0: .4byte Task_ShowContestResults
 _080F63E4: .4byte CB2_ShowContestResults
-_080F63E8: .4byte 0x02022ADC
-_080F63EC: .4byte 0x02022ADE
+_080F63E8: .4byte gBattle_WIN1H
+_080F63EC: .4byte gBattle_WIN1V
 _080F63F0: .4byte 0x000080A0
 _080F63F4: .4byte Task_SlideContestResultsBg
 _080F63F8: .4byte 0x02039BCA
@@ -557,10 +557,10 @@ _080F64DC: .4byte 0x02022AD0
 _080F64E0: .4byte 0x02022AD2
 _080F64E4: .4byte 0x02022AD4
 _080F64E8: .4byte 0x02022AD6
-_080F64EC: .4byte 0x02022AD8
-_080F64F0: .4byte 0x02022ADA
-_080F64F4: .4byte 0x02022ADC
-_080F64F8: .4byte 0x02022ADE
+_080F64EC: .4byte gBattle_WIN0H
+_080F64F0: .4byte gBattle_WIN0V
+_080F64F4: .4byte gBattle_WIN1H
+_080F64F8: .4byte gBattle_WIN1V
 	thumb_func_end VBlankCB_ShowContestResults
 
 	thumb_func_start Task_ShowContestResults
@@ -1543,8 +1543,8 @@ _080F6CB0:
 	bl HandleLoadSpecialPokePic_2
 	b _080F6D16
 	.align 2, 0
-_080F6CE4: .4byte 0x02022AD8
-_080F6CE8: .4byte 0x02022ADA
+_080F6CE4: .4byte gBattle_WIN0H
+_080F6CE8: .4byte gBattle_WIN0V
 _080F6CEC: .4byte 0x00005050
 _080F6CF0: .4byte 0x02039BC0
 _080F6CF4: .4byte 0x02039AA0
@@ -1666,7 +1666,7 @@ _080F6DDE:
 	strh r0, [r4, #8]
 	b _080F6EC0
 	.align 2, 0
-_080F6DFC: .4byte 0x02022ADA
+_080F6DFC: .4byte gBattle_WIN0V
 .LTask_ShowWinnerMonBanner_Case2:
 	ldr r0, _080F6E10
 	ldr r0, [r0]
@@ -1746,7 +1746,7 @@ _080F6E88:
 	b _080F6EC0
 	.align 2, 0
 _080F6E98: .4byte 0x02039D00
-_080F6E9C: .4byte 0x02022ADA
+_080F6E9C: .4byte gBattle_WIN0V
 .LTask_ShowWinnerMonBanner_Case5:
 	ldr r0, _080F6ED0
 	ldr r0, [r0]
@@ -3172,8 +3172,8 @@ _080F7934:
 	.align 2, 0
 _080F79A4: .4byte 0x02039D00
 _080F79A8: .4byte 0x020205AC
-_080F79AC: .4byte 0x02022AD8
-_080F79B0: .4byte 0x02022ADA
+_080F79AC: .4byte gBattle_WIN0H
+_080F79B0: .4byte gBattle_WIN0V
 _080F79B4: .4byte 0x00003F3E
 	thumb_func_end ShowLinkResultsTextBox
 
@@ -3236,8 +3236,8 @@ _080F79E8:
 	.align 2, 0
 _080F7A28: .4byte 0x02039D00
 _080F7A2C: .4byte 0x020205AC
-_080F7A30: .4byte 0x02022AD8
-_080F7A34: .4byte 0x02022ADA
+_080F7A30: .4byte gBattle_WIN0H
+_080F7A34: .4byte gBattle_WIN0V
 _080F7A38: .4byte 0x00003F3F
 	thumb_func_end HideLinkResultsTextBox
 
