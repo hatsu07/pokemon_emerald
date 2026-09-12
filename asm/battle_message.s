@@ -2987,7 +2987,7 @@ _0814F9CC: .4byte sText_ExclamationMark
 	ldr r1, _0814F9D4
 	b _0814F9E2
 	.align 2, 0
-_0814F9D4: .4byte 0x085AB044
+_0814F9D4: .4byte sText_ExclamationMark2
 .LChooseTypeOfMoveUsedString_Case2:
 	ldr r1, _0814F9DC
 	b _0814F9E2

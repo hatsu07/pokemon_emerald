@@ -1197,8 +1197,14 @@ sText_ExclamationMark: @ 0x085AB03C
 	.if (. - sText_ExclamationMark) != 0x8
 	.error "sText_ExclamationMark must retain its original byte length"
 	.endif
-	@ Decoded text from ROM range: offset=0x5AB044, size=0x4
+	@ src/battle_message.c:144 sText_ExclamationMark2
+	@ Preserve exact JP suffix text bytes and original 4-byte slot.
+	.globl sText_ExclamationMark2
+sText_ExclamationMark2: @ 0x085AB044
 	.string "した！{EOS}"
+	.if (. - sText_ExclamationMark2) != 0x4
+	.error "sText_ExclamationMark2 must retain its original byte length"
+	.endif
 
 	@ src/battle_message.c:145 sText_ExclamationMark3
 	.globl sText_ExclamationMark3
