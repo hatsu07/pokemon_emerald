@@ -127,7 +127,7 @@ LeaveFrontierPass: @ 0x080C4AD4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C4AE8: .4byte 0x0203998C
+_080C4AE8: .4byte sPassData
 	thumb_func_end LeaveFrontierPass
 
 	thumb_func_start AllocateFrontierPassData
@@ -141,7 +141,7 @@ AllocateFrontierPassData: @ 0x080C4AEC
 	movs r0, #1
 	b _080C4BC4
 	.align 2, 0
-_080C4AFC: .4byte 0x0203998C
+_080C4AFC: .4byte sPassData
 _080C4B00:
 	movs r0, #0x18
 	bl AllocZeroed
@@ -246,7 +246,7 @@ _080C4BC4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C4BCC: .4byte 0x0203998C
+_080C4BCC: .4byte sPassData
 _080C4BD0: .4byte 0x03005AF0
 _080C4BD4: .4byte 0x00000EB8
 _080C4BD8: .4byte 0x000008C4
@@ -269,7 +269,7 @@ FreeFrontierPassData: @ 0x080C4BE0
 	str r0, [r4]
 	b _080C4C06
 	.align 2, 0
-_080C4C00: .4byte 0x0203998C
+_080C4C00: .4byte sPassData
 _080C4C04:
 	movs r0, #1
 _080C4C06:
@@ -288,7 +288,7 @@ AllocateFrontierPassGfx: @ 0x080C4C0C
 	movs r0, #1
 	b _080C4C36
 	.align 2, 0
-_080C4C1C: .4byte 0x02039990
+_080C4C1C: .4byte sPassGfx
 _080C4C20:
 	ldr r0, _080C4C30
 	bl AllocZeroed
@@ -318,7 +318,7 @@ FreeFrontierPassGfx: @ 0x080C4C3C
 	movs r0, #1
 	b _080C4C9C
 	.align 2, 0
-_080C4C50: .4byte 0x02039990
+_080C4C50: .4byte sPassGfx
 _080C4C54:
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
@@ -425,9 +425,9 @@ _080C4D12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C4D28: .4byte 0x02039990
+_080C4D28: .4byte sPassGfx
 _080C4D2C: .4byte gFrontierPassBgAffineCoords
-_080C4D30: .4byte 0x0203998C
+_080C4D30: .4byte sPassData
 	thumb_func_end VblankCb_FrontierPass
 
 	thumb_func_start CB2_FrontierPass
@@ -492,7 +492,7 @@ _080C4D94:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C4DA0: .4byte 0x0203998C
+_080C4DA0: .4byte sPassData
 _080C4DA4: .4byte .LInitFrontierPass_JumpTable
 .LInitFrontierPass_JumpTable: @ jump table
 	.4byte .LInitFrontierPass_Case0 @ case 0
@@ -556,7 +556,7 @@ _080C4DA4: .4byte .LInitFrontierPass_JumpTable
 	b _080C4FF0
 	.align 2, 0
 _080C4E4C: .4byte gFrontierPassBgTemplates
-_080C4E50: .4byte 0x02039990
+_080C4E50: .4byte sPassGfx
 _080C4E54: .4byte 0x00001032
 _080C4E58: .4byte 0x00002032
 .LInitFrontierPass_Case5:
@@ -599,7 +599,7 @@ _080C4E68: .4byte gFrontierPassWindowTemplates
 	b _080C4FF0
 	.align 2, 0
 _080C4EB4: .4byte gFrontierPassMapAndCardZooming_Tilemap
-_080C4EB8: .4byte 0x02039990
+_080C4EB8: .4byte sPassGfx
 _080C4EBC: .4byte gFrontierPassMapAndCardZoomedOut_Tilemap
 _080C4EC0: .4byte gFrontierPassBattleRecord_Tilemap
 _080C4EC4: .4byte gFrontierPassBg_Gfx
@@ -683,7 +683,7 @@ _080C4F70:
 	b _080C4FFC
 	.align 2, 0
 _080C4F78: .4byte gFrontierPassBg_Pal
-_080C4F7C: .4byte 0x0203998C
+_080C4F7C: .4byte sPassData
 .LInitFrontierPass_Case9:
 	movs r1, #0x82
 	lsls r1, r1, #5
@@ -728,7 +728,7 @@ _080C4FC8: .4byte VblankCb_FrontierPass
 	movs r0, #1
 	b _080C4FFC
 	.align 2, 0
-_080C4FEC: .4byte 0x0203998C
+_080C4FEC: .4byte sPassData
 _080C4FF0:
 	ldr r0, _080C5004
 	ldr r1, [r0]
@@ -743,7 +743,7 @@ _080C4FFC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C5004: .4byte 0x0203998C
+_080C5004: .4byte sPassData
 	thumb_func_end InitFrontierPass
 
 	thumb_func_start HideFrontierPass
@@ -762,7 +762,7 @@ HideFrontierPass: @ 0x080C5008
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C5024: .4byte 0x0203998C
+_080C5024: .4byte sPassData
 _080C5028: .4byte .LHideFrontierPass_JumpTable
 .LHideFrontierPass_JumpTable: @ jump table
 	.4byte .LHideFrontierPass_Case0 @ case 0
@@ -837,7 +837,7 @@ _080C5066:
 	movs r0, #1
 	b _080C50EC
 	.align 2, 0
-_080C50DC: .4byte 0x0203998C
+_080C50DC: .4byte sPassData
 _080C50E0:
 	ldr r0, _080C50F4
 	ldr r1, [r0]
@@ -852,7 +852,7 @@ _080C50EC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C50F4: .4byte 0x0203998C
+_080C50F4: .4byte sPassData
 	thumb_func_end HideFrontierPass
 
 	thumb_func_start GetCursorAreaFromCoords
@@ -900,7 +900,7 @@ _080C513E:
 	b _080C515C
 	.align 2, 0
 _080C5148: .4byte gFrontierPassAreasLayout
-_080C514C: .4byte 0x0203998C
+_080C514C: .4byte sPassData
 _080C5150:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -945,7 +945,7 @@ CB2_ReshowFrontierPass: @ 0x080C5164
 	strh r0, [r1, #8]
 	b _080C51BC
 	.align 2, 0
-_080C519C: .4byte 0x0203998C
+_080C519C: .4byte sPassData
 _080C51A0: .4byte Task_DoFadeEffect
 _080C51A4: .4byte 0x03005B60
 _080C51A8:
@@ -995,8 +995,8 @@ CB2_ReturnFromRecord: @ 0x080C51D0
 	bl Overworld_PlaySpecialMapMusic
 	b _080C5220
 	.align 2, 0
-_080C5208: .4byte 0x02039998
-_080C520C: .4byte 0x0203998C
+_080C5208: .4byte sSavedPassData
+_080C520C: .4byte sPassData
 _080C5210:
 	ldr r0, _080C5214
 	b _080C521C
@@ -1036,7 +1036,7 @@ CB2_ShowFrontierPassFeature: @ 0x080C5230
 	beq _080C525E
 	b _080C5296
 	.align 2, 0
-_080C5254: .4byte 0x0203998C
+_080C5254: .4byte sPassData
 _080C5258:
 	cmp r0, #3
 	beq _080C526C
@@ -1060,7 +1060,7 @@ _080C526C:
 	bl PlayRecordedBattle
 	b _080C5296
 	.align 2, 0
-_080C5288: .4byte 0x02039998
+_080C5288: .4byte sSavedPassData
 _080C528C: .4byte CB2_ReturnFromRecord
 _080C5290:
 	ldr r0, _080C529C
@@ -1098,7 +1098,7 @@ _080C52C8:
 	movs r0, #0
 	b _080C532C
 	.align 2, 0
-_080C52CC: .4byte 0x0203998C
+_080C52CC: .4byte sPassData
 _080C52D0:
 	movs r0, #0xf
 	rsbs r0, r0, #0
@@ -1150,10 +1150,10 @@ _080C532C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C5334: .4byte 0x0203998C
+_080C5334: .4byte sPassData
 _080C5338: .4byte 0x03005B60
 _080C533C: .4byte Task_DoFadeEffect
-_080C5340: .4byte 0x02039990
+_080C5340: .4byte sPassGfx
 	thumb_func_end TryCallPassAreaFunction
 
 	thumb_func_start Task_HandleFrontierPassInput
@@ -1288,8 +1288,8 @@ _080C5406:
 	b _080C545A
 	.align 2, 0
 _080C5438: .4byte 0x03002360
-_080C543C: .4byte 0x02039990
-_080C5440: .4byte 0x0203998C
+_080C543C: .4byte sPassGfx
+_080C5440: .4byte sPassData
 _080C5444:
 	cmp r3, #4
 	bne _080C545A
@@ -1352,8 +1352,8 @@ _080C54C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C54CC: .4byte 0x02039990
-_080C54D0: .4byte 0x0203998C
+_080C54CC: .4byte sPassGfx
+_080C54D0: .4byte sPassData
 	thumb_func_end Task_HandleFrontierPassInput
 
 	thumb_func_start Task_DoFadeEffect
@@ -1382,7 +1382,7 @@ Task_DoFadeEffect: @ 0x080C54D4
 	b _080C5698
 	.align 2, 0
 _080C5500: .4byte 0x03005B68
-_080C5504: .4byte 0x0203998C
+_080C5504: .4byte sPassData
 _080C5508:
 	cmp r0, #2
 	bne _080C550E
@@ -1473,7 +1473,7 @@ _080C55A0:
 	.align 2, 0
 _080C55C4: .4byte VblankCb_FrontierPass
 _080C55C8: .4byte 0x00007FFF
-_080C55CC: .4byte 0x02039990
+_080C55CC: .4byte sPassGfx
 _080C55D0:
 	bl UpdatePaletteFade
 	ldrh r0, [r6, #6]
@@ -1507,7 +1507,7 @@ _080C55D0:
 	ble _080C56A2
 	b _080C5698
 	.align 2, 0
-_080C5614: .4byte 0x02039990
+_080C5614: .4byte sPassGfx
 _080C5618:
 	movs r0, #2
 	ldrsh r1, [r6, r0]
@@ -1541,7 +1541,7 @@ _080C5638:
 	bl SetMainCallback2
 	b _080C567E
 	.align 2, 0
-_080C5658: .4byte 0x02039990
+_080C5658: .4byte sPassGfx
 _080C565C: .4byte CB2_ShowFrontierPassFeature
 _080C5660:
 	movs r0, #0
@@ -1569,7 +1569,7 @@ _080C567E:
 	b _080C56A0
 	.align 2, 0
 _080C5690: .4byte Task_HandleFrontierPassInput
-_080C5694: .4byte 0x0203998C
+_080C5694: .4byte sPassData
 _080C5698:
 	ldr r0, _080C56B0
 	ldr r1, [r0]
@@ -1585,7 +1585,7 @@ _080C56A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C56B0: .4byte 0x0203998C
+_080C56B0: .4byte sPassData
 	thumb_func_end Task_DoFadeEffect
 
 	thumb_func_start ShowAndPrintWindows
@@ -1705,7 +1705,7 @@ _080C57A8: .4byte gText_SymbolsEarned
 _080C57AC: .4byte gText_BattleRecord
 _080C57B0: .4byte gText_FrontierPassBattlePointsLabel
 _080C57B4: .4byte 0x02021C7C
-_080C57B8: .4byte 0x0203998C
+_080C57B8: .4byte sPassData
 	thumb_func_end ShowAndPrintWindows
 
 	thumb_func_start PrintAreaDescription
@@ -1739,7 +1739,7 @@ PrintAreaDescription: @ 0x080C57BC
 	bl AddTextPrinterParameterized3
 	b _080C5826
 	.align 2, 0
-_080C57F8: .4byte 0x0203998C
+_080C57F8: .4byte sPassData
 _080C57FC: .4byte gFrontierPassTextColors_Map
 _080C5800: .4byte gFrontierPassAreaDescriptions
 _080C5804:
@@ -1795,7 +1795,7 @@ ShowHideZoomingArea: @ 0x080C5844
 	beq _080C58AE
 	b _080C59DA
 	.align 2, 0
-_080C5868: .4byte 0x0203998C
+_080C5868: .4byte sPassData
 _080C586C:
 	cmp r2, #0
 	beq _080C5894
@@ -1814,7 +1814,7 @@ _080C586C:
 	bl CopyToBgTilemapBufferRect_ChangePalette
 	b _080C58F0
 	.align 2, 0
-_080C5890: .4byte 0x02039990
+_080C5890: .4byte sPassGfx
 _080C5894:
 	movs r0, #0xc
 	str r0, [sp]
@@ -1847,7 +1847,7 @@ _080C58AE:
 	bl CopyToBgTilemapBufferRect_ChangePalette
 	b _080C58F0
 	.align 2, 0
-_080C58D4: .4byte 0x02039990
+_080C58D4: .4byte sPassGfx
 _080C58D8:
 	movs r0, #0xc
 	str r0, [sp]
@@ -1919,7 +1919,7 @@ _080C58F0:
 	b _080C59DA
 	.align 2, 0
 _080C5968: .4byte gFrontierPassBgAffineCoords
-_080C596C: .4byte 0x0203998C
+_080C596C: .4byte sPassData
 _080C5970:
 	movs r4, #0x80
 	lsls r4, r4, #1
@@ -1980,7 +1980,7 @@ _080C59DA:
 	bx r0
 	.align 2, 0
 _080C59E8: .4byte gFrontierPassBgAffineCoords
-_080C59EC: .4byte 0x0203998C
+_080C59EC: .4byte sPassData
 	thumb_func_end ShowHideZoomingArea
 
 	thumb_func_start UpdateAreaHighlight
@@ -2020,7 +2020,7 @@ _080C5A14:
 	bl CopyToBgTilemapBufferRect_ChangePalette
 	b _080C5ABA
 	.align 2, 0
-_080C5A34: .4byte 0x02039990
+_080C5A34: .4byte sPassGfx
 _080C5A38:
 	ldr r0, _080C5A58
 	ldr r0, [r0]
@@ -2038,7 +2038,7 @@ _080C5A38:
 	movs r2, #0x10
 	b _080C5A7E
 	.align 2, 0
-_080C5A58: .4byte 0x02039990
+_080C5A58: .4byte sPassGfx
 _080C5A5C:
 	ldr r0, _080C5A88
 	ldr r0, [r0]
@@ -2062,8 +2062,8 @@ _080C5A7E:
 	bl CopyToBgTilemapBufferRect_ChangePalette
 	b _080C5ABA
 	.align 2, 0
-_080C5A88: .4byte 0x0203998C
-_080C5A8C: .4byte 0x02039990
+_080C5A88: .4byte sPassData
+_080C5A8C: .4byte sPassGfx
 _080C5A90:
 	ldr r1, _080C5AAC
 	movs r0, #6
@@ -2116,7 +2116,7 @@ _080C5AD2:
 	bl CopyToBgTilemapBufferRect_ChangePalette
 	b _080C5B7A
 	.align 2, 0
-_080C5AF4: .4byte 0x02039990
+_080C5AF4: .4byte sPassGfx
 _080C5AF8:
 	ldr r0, _080C5B18
 	ldr r0, [r0]
@@ -2134,7 +2134,7 @@ _080C5AF8:
 	movs r2, #0x10
 	b _080C5B40
 	.align 2, 0
-_080C5B18: .4byte 0x02039990
+_080C5B18: .4byte sPassGfx
 _080C5B1C:
 	ldr r0, _080C5B48
 	ldr r0, [r0]
@@ -2159,8 +2159,8 @@ _080C5B40:
 	bl CopyToBgTilemapBufferRect_ChangePalette
 	b _080C5B7A
 	.align 2, 0
-_080C5B48: .4byte 0x0203998C
-_080C5B4C: .4byte 0x02039990
+_080C5B48: .4byte sPassData
+_080C5B4C: .4byte sPassGfx
 _080C5B50:
 	ldr r1, _080C5B6C
 	movs r0, #6
@@ -2219,7 +2219,7 @@ DrawFrontierPassBg: @ 0x080C5B88
 	bx r0
 	.align 2, 0
 _080C5BC0: .4byte gFrontierPassBg_Tilemap
-_080C5BC4: .4byte 0x0203998C
+_080C5BC4: .4byte sPassData
 	thumb_func_end DrawFrontierPassBg
 
 	thumb_func_start LoadCursorAndSymbolSprites
@@ -2348,8 +2348,8 @@ _080C5CAE:
 _080C5CC4: .4byte gFrontierPassSpritePalettes
 _080C5CC8: .4byte gFrontierPassCursorSpriteSheets
 _080C5CCC: .4byte gFrontierPassCursorSpriteTemplate
-_080C5CD0: .4byte 0x0203998C
-_080C5CD4: .4byte 0x02039990
+_080C5CD0: .4byte sPassData
+_080C5CD4: .4byte sPassGfx
 _080C5CD8: .4byte 0x020205AC
 _080C5CDC: .4byte gFrontierPassMedalSpriteTemplate
 _080C5CE0: .4byte 0x0000FFFF
@@ -2396,7 +2396,7 @@ _080C5D18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C5D38: .4byte 0x02039990
+_080C5D38: .4byte sPassGfx
 	thumb_func_end FreeCursorAndSymbolSprites
 
 	thumb_func_start SpriteCb_Dummy
@@ -2430,7 +2430,7 @@ _080C5D52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C5D74: .4byte 0x02039994
+_080C5D74: .4byte sMapData
 _080C5D78: .4byte 0x00003014
 _080C5D7C: .4byte Task_HandleFrontierMap
 _080C5D80: .4byte CB2_FrontierPass
@@ -2456,7 +2456,7 @@ FreeFrontierMap: @ 0x080C5D84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C5DB0: .4byte 0x02039994
+_080C5DB0: .4byte sMapData
 _080C5DB4: .4byte 0x00003014
 	thumb_func_end FreeFrontierMap
 
@@ -2477,7 +2477,7 @@ _080C5DC8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C5DD4: .4byte 0x0203998C
+_080C5DD4: .4byte sPassData
 _080C5DD8: .4byte .LInitFrontierMap_JumpTable
 .LInitFrontierMap_JumpTable: @ jump table
 	.4byte .LInitFrontierMap_Case0 @ case 0
@@ -2555,7 +2555,7 @@ _080C5DD8: .4byte .LInitFrontierMap_JumpTable
 	b _080C5F04
 	.align 2, 0
 _080C5E9C: .4byte gFrontierPassMapBgTemplates
-_080C5EA0: .4byte 0x02039994
+_080C5EA0: .4byte sMapData
 _080C5EA4: .4byte 0x00001012
 _080C5EA8: .4byte 0x00002012
 .LInitFrontierMap_Case4:
@@ -2644,7 +2644,7 @@ _080C5F60: .4byte 0x00007FFF
 	movs r0, #1
 	b _080C5F8C
 	.align 2, 0
-_080C5F7C: .4byte 0x0203998C
+_080C5F7C: .4byte sPassData
 _080C5F80:
 	ldr r0, _080C5F94
 	ldr r1, [r0]
@@ -2659,7 +2659,7 @@ _080C5F8C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C5F94: .4byte 0x0203998C
+_080C5F94: .4byte sPassData
 	thumb_func_end InitFrontierMap
 
 	thumb_func_start ExitFrontierMap
@@ -2677,7 +2677,7 @@ ExitFrontierMap: @ 0x080C5F98
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C5FB0: .4byte 0x0203998C
+_080C5FB0: .4byte sPassData
 _080C5FB4: .4byte .LExitFrontierMap_JumpTable
 .LExitFrontierMap_JumpTable: @ jump table
 	.4byte .LExitFrontierMap_Case0 @ case 0
@@ -2748,7 +2748,7 @@ _080C6056:
 	bl FreeAllWindowBuffers
 	b _080C6090
 	.align 2, 0
-_080C605C: .4byte 0x02039994
+_080C605C: .4byte sMapData
 .LExitFrontierMap_Case4:
 	bl ResetGpuRegsAndBgs
 	bl ResetSpriteData
@@ -2768,7 +2768,7 @@ _080C605C: .4byte 0x02039994
 	movs r0, #1
 	b _080C609C
 	.align 2, 0
-_080C608C: .4byte 0x0203998C
+_080C608C: .4byte sPassData
 _080C6090:
 	ldr r0, _080C60A4
 	ldr r1, [r0]
@@ -2783,7 +2783,7 @@ _080C609C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C60A4: .4byte 0x0203998C
+_080C60A4: .4byte sPassData
 	thumb_func_end ExitFrontierMap
 
 	thumb_func_start Task_HandleFrontierMap
@@ -2848,7 +2848,7 @@ _080C6110:
 	bl HandleFrontierMapCursorMove
 	b _080C61CC
 	.align 2, 0
-_080C612C: .4byte 0x02039994
+_080C612C: .4byte sMapData
 _080C6130:
 	strh r2, [r4]
 	b _080C61CC
@@ -2866,7 +2866,7 @@ _080C6134:
 	bl HandleFrontierMapCursorMove
 	b _080C61CC
 	.align 2, 0
-_080C6150: .4byte 0x02039994
+_080C6150: .4byte sMapData
 _080C6154:
 	movs r0, #3
 	b _080C61CA
@@ -2889,7 +2889,7 @@ _080C616E:
 	adds r0, #4
 	b _080C61A0
 	.align 2, 0
-_080C617C: .4byte 0x02039994
+_080C617C: .4byte sMapData
 .LTask_HandleFrontierMap_Case3:
 	movs r1, #2
 	ldrsh r0, [r4, r1]
@@ -2914,7 +2914,7 @@ _080C61A0:
 	strh r0, [r4, #2]
 	b _080C61CC
 	.align 2, 0
-_080C61AC: .4byte 0x02039994
+_080C61AC: .4byte sMapData
 .LTask_HandleFrontierMap_Case4:
 	bl ExitFrontierMap
 _080C61B4:
@@ -3154,7 +3154,7 @@ _080C6360:
 _080C6368: .4byte gFrontierPassSpritePalettes
 _080C636C: .4byte gFrontierPassCursorSpriteSheets
 _080C6370: .4byte gFrontierPassCursorSpriteTemplate
-_080C6374: .4byte 0x02039994
+_080C6374: .4byte sMapData
 _080C6378: .4byte 0x020205AC
 _080C637C: .4byte gFrontierPassMapLandmarks
 _080C6380: .4byte 0x03005AEC
@@ -3282,7 +3282,7 @@ _080C6466:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C6474: .4byte 0x02039994
+_080C6474: .4byte sMapData
 _080C6478: .4byte 0x020205AC
 _080C647C: .4byte 0x03005AF0
 	thumb_func_end InitFrontierMapSprites
@@ -3329,7 +3329,7 @@ _080C64A4:
 	b _080C64FA
 	.align 2, 0
 _080C64D0: .4byte gFrontierPassMapLandmarks
-_080C64D4: .4byte 0x02039994
+_080C64D4: .4byte sMapData
 _080C64D8: .4byte gFrontierPassTextColors_Red
 _080C64DC:
 	lsls r1, r4, #4
@@ -3390,7 +3390,7 @@ _080C652C:
 _080C654C: .4byte gFrontierPassTextColors_Map
 _080C6550: .4byte gFrontierPassTextColors
 _080C6554: .4byte gFrontierPassMapLandmarks
-_080C6558: .4byte 0x02039994
+_080C6558: .4byte sMapData
 	thumb_func_end PrintOnFrontierMap
 
 	thumb_func_start HandleFrontierMapCursorMove
@@ -3408,7 +3408,7 @@ HandleFrontierMapCursorMove: @ 0x080C655C
 	adds r0, r5, #6
 	b _080C6580
 	.align 2, 0
-_080C6574: .4byte 0x02039994
+_080C6574: .4byte sMapData
 _080C6578:
 	ldr r0, _080C6660
 	ldr r4, [r0]
@@ -3520,7 +3520,7 @@ _080C6636:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C6660: .4byte 0x02039994
+_080C6660: .4byte sMapData
 _080C6664: .4byte gFrontierPassTextColors_Map
 _080C6668: .4byte gFrontierPassMapLandmarks
 	thumb_func_end HandleFrontierMapCursorMove
