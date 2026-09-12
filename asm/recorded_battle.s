@@ -80,7 +80,7 @@ _08184CC8:
 	bx r0
 	.align 2, 0
 _08184CDC: .4byte sRecordedBattleRecordMode
-_08184CE0: .4byte 0x0203C99C
+_08184CE0: .4byte sRecordedBattleIsPlaybackFinished
 _08184CE4: .4byte sRecordedBattleAIScripts
 _08184CE8: .4byte sBattlerRecordSizes
 _08184CEC: .4byte sBattleRecords
@@ -180,7 +180,7 @@ _08184DB4: .4byte 0x03005AE0
 _08184DB8: .4byte gRecordedBattleRngSeed
 _08184DBC: .4byte 0x02022C90
 _08184DC0: .4byte gRecordedBattleMultiplayerId
-_08184DC4: .4byte 0x0203C94C
+_08184DC4: .4byte sRecordedBattlePlayers
 _08184DC8: .4byte 0x020226A0
 _08184DCC:
 	ldr r3, _08184E10
@@ -219,7 +219,7 @@ _08184E08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08184E10: .4byte 0x0203C94C
+_08184E10: .4byte sRecordedBattlePlayers
 _08184E14: .4byte 0x03005AF0
 _08184E18: .4byte gGameLanguage
 	thumb_func_end RecordedBattle_SetTrainerInfo
@@ -822,10 +822,10 @@ _0818521A:
 	str r1, [r3]
 	b _0818533E
 	.align 2, 0
-_08185290: .4byte 0x0203C48C
-_08185294: .4byte 0x0203C6E4
+_08185290: .4byte sRecordedBattleSavedPlayerParty
+_08185294: .4byte sRecordedBattleSavedOpponentParty
 _08185298: .4byte 0x03005AF0
-_0818529C: .4byte 0x0203C94C
+_0818529C: .4byte sRecordedBattlePlayers
 _081852A0: .4byte 0x000004E4
 _081852A4: .4byte 0x000004D4
 _081852A8: .4byte gRecordedBattleRngSeed
@@ -845,7 +845,7 @@ _081852B0:
 	beq _081852DA
 	b _0818533E
 	.align 2, 0
-_081852CC: .4byte 0x0203C94C
+_081852CC: .4byte sRecordedBattlePlayers
 _081852D0:
 	cmp r0, #2
 	beq _081852DA
@@ -870,7 +870,7 @@ _081852DA:
 	b _08185320
 	.align 2, 0
 _081852F8: .4byte gRecordedBattleMultiplayerId
-_081852FC: .4byte 0x0203C94C
+_081852FC: .4byte sRecordedBattlePlayers
 _08185300: .4byte 0x000004EC
 _08185304:
 	ldr r0, _0818532C
@@ -896,7 +896,7 @@ _08185320:
 	b _0818533E
 	.align 2, 0
 _0818532C: .4byte gRecordedBattleMultiplayerId
-_08185330: .4byte 0x0203C94C
+_08185330: .4byte sRecordedBattlePlayers
 _08185334: .4byte 0x000004EC
 _08185338:
 	ldr r3, _0818546C
@@ -1076,7 +1076,7 @@ _081854A8: .4byte 0x00000504
 _081854AC: .4byte 0x0000073C
 _081854B0: .4byte 0x00000739
 _081854B4: .4byte 0x0000050C
-_081854B8: .4byte 0x0203C9B4
+_081854B8: .4byte sRecordedBattleBattleOutcome
 _081854BC: .4byte 0x0000050E
 _081854C0:
 	movs r6, #0
@@ -1198,7 +1198,7 @@ _081855A4: .4byte 0xFFFFFED4
 _081855A8: .4byte 0x0000073C
 _081855AC: .4byte 0x00000739
 _081855B0: .4byte 0x0000050C
-_081855B4: .4byte 0x0203C9B4
+_081855B4: .4byte sRecordedBattleBattleOutcome
 _081855B8: .4byte 0x0000050E
 _081855BC:
 	movs r6, #0
@@ -1890,13 +1890,13 @@ _08185B40: .4byte sRecordedBattleFrontierBrainSymbol
 _08185B44: .4byte sRecordedBattleBattleScene
 _08185B48: .4byte sRecordedBattleTextSpeed
 _08185B4C: .4byte sRecordedBattleAIScripts
-_08185B50: .4byte 0x0203C99D
+_08185B50: .4byte sRecordedBattleRecordMixFriendName
 _08185B54: .4byte 0x00000504
 _08185B58: .4byte 0x0000050C
-_08185B5C: .4byte 0x0203C9A5
-_08185B60: .4byte 0x0203C9A6
+_08185B5C: .4byte sRecordedBattleRecordMixFriendClass
+_08185B60: .4byte sRecordedBattleApprenticeId
 _08185B64: .4byte 0x0000050E
-_08185B68: .4byte 0x0203C9A8
+_08185B68: .4byte sRecordedBattleEasyChatSpeech
 _08185B6C: .4byte 0x000004FC
 _08185B70: .4byte 0x00000297
 _08185B74: .4byte sBattleRecords
@@ -2005,9 +2005,9 @@ _08185C16:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08185C44: .4byte 0x0203C48C
+_08185C44: .4byte sRecordedBattleSavedPlayerParty
 _08185C48: .4byte gPlayerParty
-_08185C4C: .4byte 0x0203C6E4
+_08185C4C: .4byte sRecordedBattleSavedOpponentParty
 _08185C50: .4byte gEnemyParty
 	thumb_func_end RecordedBattle_SaveParties
 
@@ -2040,9 +2040,9 @@ _08185C5A:
 	bx r0
 	.align 2, 0
 _08185C88: .4byte gPlayerParty
-_08185C8C: .4byte 0x0203C48C
+_08185C8C: .4byte sRecordedBattleSavedPlayerParty
 _08185C90: .4byte gEnemyParty
-_08185C94: .4byte 0x0203C6E4
+_08185C94: .4byte sRecordedBattleSavedOpponentParty
 	thumb_func_end RecordedBattle_RestoreSavedParties
 
 	thumb_func_start GetActiveBattlerLinkPlayerGender
@@ -2190,7 +2190,7 @@ _08185D7C: .4byte gActiveBattler
 _08185D80: .4byte 0x02022C90
 _08185D84: .4byte 0x02000002
 _08185D88: .4byte sRecordedBattleRecordMode
-_08185D8C: .4byte 0x0203C93C
+_08185D8C: .4byte sRecordedBattlePlayerMonMoves
 _08185D90: .4byte gBattleMons + 0xC
 	thumb_func_end RecordedBattle_CopyBattlerMoves
 
@@ -2301,7 +2301,7 @@ _08185E48:
 	bl RecordedBattle_SetBattlerAction
 	b _08185E70
 	.align 2, 0
-_08185E60: .4byte 0x0203C93C
+_08185E60: .4byte sRecordedBattlePlayerMonMoves
 _08185E64: .4byte gBattleMons + 0xC
 _08185E68:
 	adds r1, #2
@@ -2724,7 +2724,7 @@ RecordedBattle_SetPlaybackFinished: @ 0x0818619C
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081861A4: .4byte 0x0203C99C
+_081861A4: .4byte sRecordedBattleIsPlaybackFinished
 	thumb_func_end RecordedBattle_SetPlaybackFinished
 
 	thumb_func_start RecordedBattle_CanStopPlayback
@@ -2741,7 +2741,7 @@ _081861B6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081861BC: .4byte 0x0203C99C
+_081861BC: .4byte sRecordedBattleIsPlaybackFinished
 	thumb_func_end RecordedBattle_CanStopPlayback
 
 	thumb_func_start GetRecordedBattleRecordMixFriendName
@@ -2762,7 +2762,7 @@ _081861C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081861DC: .4byte 0x0203C99D
+_081861DC: .4byte sRecordedBattleRecordMixFriendName
 	thumb_func_end GetRecordedBattleRecordMixFriendName
 
 	thumb_func_start GetRecordedBattleRecordMixFriendClass
@@ -2771,7 +2771,7 @@ GetRecordedBattleRecordMixFriendClass: @ 0x081861E0
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_081861E8: .4byte 0x0203C9A5
+_081861E8: .4byte sRecordedBattleRecordMixFriendClass
 	thumb_func_end GetRecordedBattleRecordMixFriendClass
 
 	thumb_func_start GetRecordedBattleApprenticeId
@@ -2780,7 +2780,7 @@ GetRecordedBattleApprenticeId: @ 0x081861EC
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_081861F4: .4byte 0x0203C9A6
+_081861F4: .4byte sRecordedBattleApprenticeId
 	thumb_func_end GetRecordedBattleApprenticeId
 
 	thumb_func_start RecordedBattle_SaveBattleOutcome
@@ -2791,7 +2791,7 @@ RecordedBattle_SaveBattleOutcome: @ 0x081861F8
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_08186204: .4byte 0x0203C9B4
+_08186204: .4byte sRecordedBattleBattleOutcome
 _08186208: .4byte gBattleOutcome
 	thumb_func_end RecordedBattle_SaveBattleOutcome
 
@@ -2800,7 +2800,7 @@ GetRecordedBattleEasyChatSpeech: @ 0x0818620C
 	ldr r0, _08186210
 	bx lr
 	.align 2, 0
-_08186210: .4byte 0x0203C9A8
+_08186210: .4byte sRecordedBattleEasyChatSpeech
 	thumb_func_end GetRecordedBattleEasyChatSpeech
 
 	thumb_func_start RecordedOpponentDummy
