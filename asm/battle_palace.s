@@ -397,7 +397,7 @@ _0819586C:
 	.align 2, 0
 _08195870: .4byte gTrainerBattleOpponent_A
 _08195874: .4byte 0x0000012B
-_08195878: .4byte 0x0203B954
+_08195878: .4byte gFacilityTrainers
 	thumb_func_end BufferOpponentIntroSpeech
 
 	thumb_func_start IncrementPalaceStreak

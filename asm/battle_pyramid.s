@@ -716,7 +716,7 @@ InitPyramidFacilityTrainers: @ 0x081A918C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_081A9194: .4byte 0x0203B954
+_081A9194: .4byte gFacilityTrainers
 _081A9198: .4byte gBattleFrontierTrainers
 	thumb_func_end InitPyramidFacilityTrainers
 
@@ -766,7 +766,7 @@ _081A91EC: .4byte 0x03005AEC
 _081A91F0: .4byte gObjectEvents
 _081A91F4: .4byte 0x03005B50
 _081A91F8: .4byte sTrainerTextGroups
-_081A91FC: .4byte 0x0203B954
+_081A91FC: .4byte gFacilityTrainers
 _081A9200:
 	adds r6, #1
 	cmp r6, #0x31
@@ -818,7 +818,7 @@ _081A9250:
 	mov pc, r0
 	.align 2, 0
 _081A925C: .4byte sTrainerTextGroups
-_081A9260: .4byte 0x0203B954
+_081A9260: .4byte gFacilityTrainers
 _081A9264: .4byte sHintTextTypes
 _081A9268: .4byte gObjectEvents
 _081A926C: .4byte 0x03005B50
@@ -2123,7 +2123,7 @@ CopyPyramidTrainerSpeechBefore: @ 0x081A9C54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9C70: .4byte 0x0203B954
+_081A9C70: .4byte gFacilityTrainers
 	thumb_func_end CopyPyramidTrainerSpeechBefore
 
 	thumb_func_start CopyPyramidTrainerWinSpeech
@@ -2141,7 +2141,7 @@ CopyPyramidTrainerWinSpeech: @ 0x081A9C74
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9C90: .4byte 0x0203B954
+_081A9C90: .4byte gFacilityTrainers
 	thumb_func_end CopyPyramidTrainerWinSpeech
 
 	thumb_func_start CopyPyramidTrainerLoseSpeech
@@ -2159,7 +2159,7 @@ CopyPyramidTrainerLoseSpeech: @ 0x081A9C94
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9CB0: .4byte 0x0203B954
+_081A9CB0: .4byte gFacilityTrainers
 	thumb_func_end CopyPyramidTrainerLoseSpeech
 
 	thumb_func_start GetBattlePyramindTrainerEncounterMusicId
@@ -2186,7 +2186,7 @@ _081A9CD0:
 	b _081A9CF2
 	.align 2, 0
 _081A9CDC: .4byte gFacilityClassToTrainerClass
-_081A9CE0: .4byte 0x0203B954
+_081A9CE0: .4byte gFacilityTrainers
 _081A9CE4: .4byte sTrainerClassEncounterMusic
 _081A9CE8:
 	adds r1, #4

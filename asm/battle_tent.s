@@ -142,7 +142,7 @@ _081B974C:
 	.align 2, 0
 _081B9750: .4byte gTrainerBattleOpponent_A
 _081B9754: .4byte 0x0000012B
-_081B9758: .4byte 0x0203B954
+_081B9758: .4byte gFacilityTrainers
 	thumb_func_end BufferVerdanturfTentTrainerIntro
 
 	thumb_func_start SaveVerdanturfTentChallenge
@@ -811,9 +811,9 @@ _081B9C32:
 	mov sl, r1
 	b _081B9C74
 	.align 2, 0
-_081B9C58: .4byte 0x0203B954
+_081B9C58: .4byte gFacilityTrainers
 _081B9C5C: .4byte gSlateportBattleTentTrainers
-_081B9C60: .4byte 0x0203B958
+_081B9C60: .4byte gFacilityTrainerMons
 _081B9C64: .4byte gSlateportBattleTentMons
 _081B9C68: .4byte gBattleFrontierHeldItems
 _081B9C6C:
@@ -874,7 +874,7 @@ _081B9CC4:
 	bx r0
 	.align 2, 0
 _081B9CD4: .4byte 0x03005AF0
-_081B9CD8: .4byte 0x0203B958
+_081B9CD8: .4byte gFacilityTrainerMons
 _081B9CDC: .4byte gBattleFrontierHeldItems
 	thumb_func_end SlateportTent_GenerateInitialRentalMons
 
@@ -970,9 +970,9 @@ _081B9D7E:
 	mov sl, r1
 	b _081B9D02
 	.align 2, 0
-_081B9D8C: .4byte 0x0203B954
+_081B9D8C: .4byte gFacilityTrainers
 _081B9D90: .4byte gSlateportBattleTentTrainers
-_081B9D94: .4byte 0x0203B958
+_081B9D94: .4byte gFacilityTrainerMons
 _081B9D98: .4byte gSlateportBattleTentMons
 _081B9D9C: .4byte 0x03005AF0
 _081B9DA0: .4byte 0x0000FFFF
@@ -1139,7 +1139,7 @@ _081B9ED4: .4byte 0x03005AF0
 _081B9ED8: .4byte 0x00000CB2
 _081B9EDC: .4byte 0x00000CB4
 _081B9EE0: .4byte 0x03001294
-_081B9EE4: .4byte 0x0203B958
+_081B9EE4: .4byte gFacilityTrainerMons
 _081B9EE8: .4byte gBattleFrontierHeldItems
 _081B9EEC: .4byte 0x03005FD8
 	thumb_func_end SlateportTent_GenerateOpponentMons

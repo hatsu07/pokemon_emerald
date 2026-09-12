@@ -2538,7 +2538,7 @@ _081A80D6:
 	.align 2, 0
 _081A80DC: .4byte 0x00000CB2
 _081A80E0: .4byte gTrainerBattleOpponent_A
-_081A80E4: .4byte 0x0203B954
+_081A80E4: .4byte gFacilityTrainers
 _081A80E8: .4byte gBattleFrontierTrainers
 _081A80EC: .4byte 0x03005AF0
 _081A80F0: .4byte 0x00000CB4
@@ -2589,7 +2589,7 @@ _081A8120:
 _081A8144: .4byte 0x03005AF0
 _081A8148: .4byte 0x00000CA9
 _081A814C: .4byte 0x00000E04
-_081A8150: .4byte 0x0203B954
+_081A8150: .4byte gFacilityTrainers
 _081A8154: .4byte gBattleFrontierTrainers
 _081A8158: .4byte 0x00000CB2
 _081A815C: .4byte 0x00000CB4
@@ -2756,7 +2756,7 @@ BufferRecordMixingTrainerMessage: @ 0x081A826C
 _081A8294: .4byte gSpecialVar_0x8005
 _081A8298: .4byte gTrainerBattleOpponent_A
 _081A829C: .4byte 0x0000012B
-_081A82A0: .4byte 0x0203B954
+_081A82A0: .4byte gFacilityTrainers
 _081A82A4:
 	cmp r0, #1
 	bne _081A82C2
@@ -2778,7 +2778,7 @@ _081A82C2:
 	.align 2, 0
 _081A82C8: .4byte gTrainerBattleOpponent_B
 _081A82CC: .4byte 0x0000012B
-_081A82D0: .4byte 0x0203B954
+_081A82D0: .4byte gFacilityTrainers
 	thumb_func_end BufferRecordMixingTrainerMessage
 
 	thumb_func_start AtLeastTwoAliveMons

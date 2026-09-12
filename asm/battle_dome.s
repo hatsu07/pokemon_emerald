@@ -1465,7 +1465,7 @@ _0818F234: .4byte 0x00000D24
 _0818F238: .4byte 0x000003FF
 _0818F23C: .4byte 0xFFFFFC00
 _0818F240: .4byte 0x00000D64
-_0818F244: .4byte 0x0203B958
+_0818F244: .4byte gFacilityTrainerMons
 _0818F248: .4byte 0x00000D25
 _0818F24C: .4byte gBitTable
 _0818F250: .4byte gSpeciesInfo
@@ -2206,7 +2206,7 @@ _0818F7D0:
 _0818F824: .4byte gEnemyParty
 _0818F828: .4byte 0x03005AF0
 _0818F82C: .4byte 0x00000D64
-_0818F830: .4byte 0x0203B958
+_0818F830: .4byte gFacilityTrainerMons
 _0818F834: .4byte gBattleFrontierHeldItems
 	thumb_func_end CreateDomeOpponentMon
 
@@ -2447,7 +2447,7 @@ _0818F9BC:
 	bx r1
 	.align 2, 0
 _0818FA08: .4byte 0x00000D64
-_0818FA0C: .4byte 0x0203B958
+_0818FA0C: .4byte gFacilityTrainerMons
 _0818FA10: .4byte gPlayerParty
 	thumb_func_end SelectOpponentMons_Good
 
@@ -2573,7 +2573,7 @@ _0818FAB8:
 	bx r1
 	.align 2, 0
 _0818FB04: .4byte 0x00000D64
-_0818FB08: .4byte 0x0203B958
+_0818FB08: .4byte gFacilityTrainerMons
 _0818FB0C: .4byte gPlayerParty
 	thumb_func_end SelectOpponentMons_Bad
 
@@ -7713,7 +7713,7 @@ _08192366:
 	.align 2, 0
 _081923C0: .4byte 0x03005AF0
 _081923C4: .4byte 0x00000D64
-_081923C8: .4byte 0x0203B958
+_081923C8: .4byte gFacilityTrainerMons
 _081923CC: .4byte gBattleDomeInfoTrainerMonX
 _081923D0: .4byte gBattleDomeInfoTrainerMonY
 _081923D4: .4byte SpriteCb_MonIcon
@@ -7928,7 +7928,7 @@ _0819254A:
 	.align 2, 0
 _081925A4: .4byte 0x03005AF0
 _081925A8: .4byte 0x00000D64
-_081925AC: .4byte 0x0203B958
+_081925AC: .4byte gFacilityTrainerMons
 _081925B0: .4byte 0x000003FE
 _081925B4: .4byte gBattleDomePotentialTexts
 _081925B8:
@@ -8137,7 +8137,7 @@ _08192724:
 	.align 2, 0
 _0819273C: .4byte 0x03005AF0
 _08192740: .4byte 0x00000D64
-_08192744: .4byte 0x0203B958
+_08192744: .4byte gFacilityTrainerMons
 _08192748: .4byte gBattleDomeOpponentStyleTexts
 _0819274C: .4byte gBattleDomeStyleThresholds
 _08192750: .4byte 0xFFFFFC02
@@ -8382,7 +8382,7 @@ _081928E8:
 	strh r1, [r4, #0xe]
 	b _08192960
 	.align 2, 0
-_08192928: .4byte 0x0203B958
+_08192928: .4byte gFacilityTrainerMons
 _0819292C: .4byte 0x03005AF0
 _08192930: .4byte 0x00000D64
 _08192934: .4byte gNatureStatTable
@@ -9492,7 +9492,7 @@ _08193194:
 	.align 2, 0
 _081931B8: .4byte 0x03005AF0
 _081931BC: .4byte 0x00000D64
-_081931C0: .4byte 0x0203B958
+_081931C0: .4byte gFacilityTrainerMons
 _081931C4: .4byte gBattleDomeLeftTrainerMonX
 _081931C8: .4byte gBattleDomeLeftTrainerMonY
 _081931CC: .4byte SpriteCb_MonIcon
@@ -9692,7 +9692,7 @@ _081932D0:
 	.align 2, 0
 _0819335C: .4byte 0x03005AF0
 _08193360: .4byte 0x00000D64
-_08193364: .4byte 0x0203B958
+_08193364: .4byte gFacilityTrainerMons
 _08193368: .4byte gBattleDomeRightTrainerMonX
 _0819336C: .4byte gBattleDomeRightTrainerMonY
 _08193370: .4byte SpriteCb_MonIcon
@@ -10680,7 +10680,7 @@ _08193B6C:
 	b _08193BB0
 	.align 2, 0
 _08193B8C: .4byte 0x00000D64
-_08193B90: .4byte 0x0203B958
+_08193B90: .4byte gFacilityTrainerMons
 _08193B94: .4byte gBattleMoves
 _08193B98:
 	cmp r6, #1
@@ -10768,7 +10768,7 @@ _08193BCE:
 	.align 2, 0
 _08193C38: .4byte 0x03005AF0
 _08193C3C: .4byte 0x00000D64
-_08193C40: .4byte 0x0203B958
+_08193C40: .4byte gFacilityTrainerMons
 _08193C44: .4byte gSpeciesInfo
 _08193C48:
 	lsls r0, r1, #3
@@ -12339,9 +12339,9 @@ InitDomeFacilityTrainersAndMons: @ 0x08194948
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_08194958: .4byte 0x0203B958
+_08194958: .4byte gFacilityTrainerMons
 _0819495C: .4byte gBattleFrontierMons
-_08194960: .4byte 0x0203B954
+_08194960: .4byte gFacilityTrainers
 _08194964: .4byte gBattleFrontierTrainers
 	thumb_func_end InitDomeFacilityTrainersAndMons
 
@@ -13026,7 +13026,7 @@ _08194EA0: .4byte 0x03005AF0
 _08194EA4: .4byte 0x00000D24
 _08194EA8: .4byte 0x000003FF
 _08194EAC: .4byte 0xFFFFFC00
-_08194EB0: .4byte 0x0203B958
+_08194EB0: .4byte gFacilityTrainerMons
 _08194EB4: .4byte 0x00000D64
 _08194EB8: .4byte 0x00000D25
 _08194EBC: .4byte gSpeciesInfo
@@ -13640,7 +13640,7 @@ _08195282:
 	.align 2, 0
 _08195370: .4byte 0x03005AF0
 _08195374: .4byte 0x00000D64
-_08195378: .4byte 0x0203B958
+_08195378: .4byte gFacilityTrainerMons
 _0819537C: .4byte gSpeciesInfo
 _08195380: .4byte 0x00000D25
 _08195384:
@@ -13843,7 +13843,7 @@ _08195502:
 	bx r0
 	.align 2, 0
 _08195508: .4byte 0x0000012B
-_0819550C: .4byte 0x0203B954
+_0819550C: .4byte gFacilityTrainers
 	thumb_func_end CopyDomeTrainerName
 
 	thumb_func_start CallBattleDomeFunction

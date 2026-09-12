@@ -2072,7 +2072,7 @@ _0819B1F4: .4byte 0x000040CE
 _0819B1F8: .4byte 0x03005AF0
 _0819B1FC: .4byte 0x00000CA9
 _0819B200: .4byte 0x00000DE2
-_0819B204: .4byte 0x0203B958
+_0819B204: .4byte gFacilityTrainerMons
 _0819B208: .4byte gBattleFrontierMons
 _0819B20C: .4byte 0x03001278
 _0819B210:
@@ -2172,7 +2172,7 @@ _0819B2C0:
 	bx r0
 	.align 2, 0
 _0819B2D0: .4byte 0x03001278
-_0819B2D4: .4byte 0x0203B958
+_0819B2D4: .4byte gFacilityTrainerMons
 _0819B2D8: .4byte gBattleFrontierHeldItems
 	thumb_func_end CreateFrontierFactorySelectableMons
 
@@ -2314,7 +2314,7 @@ _0819B374:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B3F0: .4byte 0x0203B958
+_0819B3F0: .4byte gFacilityTrainerMons
 _0819B3F4: .4byte gSlateportBattleTentMons
 _0819B3F8: .4byte 0x03005AF0
 _0819B3FC: .4byte 0x03001278
@@ -4249,7 +4249,7 @@ _0819C340:
 	movs r0, #0
 	b _0819C37E
 	.align 2, 0
-_0819C360: .4byte 0x0203B958
+_0819C360: .4byte gFacilityTrainerMons
 _0819C364: .4byte 0x03001278
 _0819C368:
 	adds r0, r2, #1

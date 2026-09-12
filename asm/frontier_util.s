@@ -458,7 +458,7 @@ SetFrontierTrainers: @ 0x081A19D0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_081A19D8: .4byte 0x0203B954
+_081A19D8: .4byte gFacilityTrainers
 _081A19DC: .4byte gBattleFrontierTrainers
 	thumb_func_end SetFrontierTrainers
 
@@ -3745,7 +3745,7 @@ _081A349C:
 	.align 2, 0
 _081A34BC: .4byte 0x000003FE
 _081A34C0: .4byte 0x0000012B
-_081A34C4: .4byte 0x0203B954
+_081A34C4: .4byte gFacilityTrainers
 _081A34C8:
 	ldr r0, _081A34DC
 	cmp r3, r0
@@ -3805,7 +3805,7 @@ _081A3524:
 	b _081A368E
 	.align 2, 0
 _081A3540: .4byte 0x0000012B
-_081A3544: .4byte 0x0203B954
+_081A3544: .4byte gFacilityTrainers
 _081A3548:
 	ldr r0, _081A356C
 	cmp r3, r0
@@ -3885,7 +3885,7 @@ _081A35D4:
 	b _081A368E
 	.align 2, 0
 _081A35F0: .4byte 0x0000012B
-_081A35F4: .4byte 0x0203B954
+_081A35F4: .4byte gFacilityTrainers
 _081A35F8:
 	ldr r0, _081A3618
 	cmp r3, r0

@@ -878,7 +878,7 @@ _08162560:
 	b _0816258E
 	.align 2, 0
 _08162570: .4byte 0x0000012B
-_08162574: .4byte 0x0203B954
+_08162574: .4byte gFacilityTrainers
 _08162578:
 	ldr r0, _08162594
 	cmp r4, r0
@@ -1070,7 +1070,7 @@ _081626D4:
 	b _08162702
 	.align 2, 0
 _081626E4: .4byte 0x0000012B
-_081626E8: .4byte 0x0203B954
+_081626E8: .4byte gFacilityTrainers
 _081626EC:
 	ldr r0, _08162708
 	cmp r4, r0
@@ -1487,7 +1487,7 @@ _081629E8:
 	.align 2, 0
 _08162A00: .4byte 0x0000012B
 _08162A04: .4byte gFacilityClassToPicIndex
-_08162A08: .4byte 0x0203B954
+_08162A08: .4byte gFacilityTrainers
 _08162A0C:
 	ldr r0, _08162A30
 	cmp r4, r0
@@ -1649,7 +1649,7 @@ _08162B3C:
 	.align 2, 0
 _08162B58: .4byte 0x0000012B
 _08162B5C: .4byte gFacilityClassToTrainerClass
-_08162B60: .4byte 0x0203B954
+_08162B60: .4byte gFacilityTrainers
 _08162B64:
 	ldr r0, _08162B88
 	cmp r4, r0
@@ -1779,7 +1779,7 @@ _08162C5C:
 	b _08162CAC
 	.align 2, 0
 _08162C6C: .4byte 0x0000012B
-_08162C70: .4byte 0x0203B954
+_08162C70: .4byte gFacilityTrainers
 _08162C74:
 	ldr r0, _08162C94
 	cmp r4, r0
@@ -1940,7 +1940,7 @@ _08162D9E:
 	b _08162E76
 	.align 2, 0
 _08162DB0: .4byte 0x0000012B
-_08162DB4: .4byte 0x0203B954
+_08162DB4: .4byte gFacilityTrainers
 _08162DB8:
 	ldr r0, _08162DD4
 	cmp r5, r0
@@ -2089,7 +2089,7 @@ _08162EC8:
 	b _08162EF6
 	.align 2, 0
 _08162ED8: .4byte 0x0000012B
-_08162EDC: .4byte 0x0203B954
+_08162EDC: .4byte gFacilityTrainers
 _08162EE0:
 	ldr r0, _08162EFC
 	cmp r4, r0
@@ -2278,7 +2278,7 @@ _08163044:
 	.align 2, 0
 _08163048: .4byte 0x0000012B
 _0816304C: .4byte gTrainerBattleOpponent_A
-_08163050: .4byte 0x0203B954
+_08163050: .4byte gFacilityTrainers
 _08163054: .4byte 0x0000FFFF
 _08163058:
 	movs r0, #0xfa
@@ -2669,7 +2669,7 @@ _08163346:
 	bx r0
 	.align 2, 0
 _08163358: .4byte gEnemyParty
-_0816335C: .4byte 0x0203B958
+_0816335C: .4byte gFacilityTrainerMons
 _08163360: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillTrainerParty
 
@@ -2807,7 +2807,7 @@ RandomizeFacilityTrainerMonSet: @ 0x08163444
 	ldrh r1, [r5]
 	b _08163478
 	.align 2, 0
-_08163468: .4byte 0x0203B954
+_08163468: .4byte gFacilityTrainers
 _0816346C:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -3098,7 +3098,7 @@ _08163696:
 _081636A8: .4byte 0x03005AF0
 _081636AC: .4byte 0x03005FD8
 _081636B0: .4byte gEnemyParty
-_081636B4: .4byte 0x0203B958
+_081636B4: .4byte gFacilityTrainerMons
 _081636B8: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillFactoryFrontierTrainerParty
 
@@ -3232,7 +3232,7 @@ _08163766:
 _081637B8: .4byte 0x03005AF0
 _081637BC: .4byte 0x03005FD8
 _081637C0: .4byte gEnemyParty
-_081637C4: .4byte 0x0203B958
+_081637C4: .4byte gFacilityTrainerMons
 _081637C8: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillFactoryTentTrainerParty
 
@@ -3342,7 +3342,7 @@ _08163878:
 	b _081638D0
 	.align 2, 0
 _08163894: .4byte 0x0000012B
-_08163898: .4byte 0x0203B954
+_08163898: .4byte gFacilityTrainers
 _0816389C:
 	ldr r0, _081638B8
 	cmp r3, r0
@@ -4868,8 +4868,8 @@ _08164538: .4byte 0x00000CA9
 _0816453C: .4byte 0x000040CE
 _08164540: .4byte gPlayerParty
 _08164544: .4byte 0x00000CB4
-_08164548: .4byte 0x0203B954
-_0816454C: .4byte 0x0203B958
+_08164548: .4byte gFacilityTrainers
+_0816454C: .4byte gFacilityTrainerMons
 _08164550: .4byte 0x00000CC4
 _08164554: .4byte sApprenticeChallengeThreshold
 _08164558: .4byte 0x0000073A
@@ -4968,7 +4968,7 @@ GetPotentialPartnerMoveAndSpecies: @ 0x081645E4
 	ldrh r6, [r0]
 	b _081646CC
 	.align 2, 0
-_08164618: .4byte 0x0203B958
+_08164618: .4byte gFacilityTrainerMons
 _0816461C:
 	ldr r0, _08164654
 	cmp r5, r0
@@ -6876,9 +6876,9 @@ _08165548: .4byte 0x0000012B
 _0816554C: .4byte 0x03005AF0
 _08165550: .4byte 0x00000CB4
 _08165554: .4byte gPlayerParty + 300
-_08165558: .4byte 0x0203B958
+_08165558: .4byte gFacilityTrainerMons
 _0816555C: .4byte gBattleFrontierHeldItems
-_08165560: .4byte 0x0203B954
+_08165560: .4byte gFacilityTrainers
 _08165564:
 	ldr r0, _08165624
 	cmp r7, r0
@@ -7562,9 +7562,9 @@ SetFacilityPtrsGetLevel: @ 0x08165A4C
 	.align 2, 0
 _08165A78: .4byte 0x03005AF0
 _08165A7C: .4byte 0x00000CA9
-_08165A80: .4byte 0x0203B954
+_08165A80: .4byte gFacilityTrainers
 _08165A84: .4byte gBattleFrontierTrainers
-_08165A88: .4byte 0x0203B958
+_08165A88: .4byte gFacilityTrainerMons
 _08165A8C: .4byte gBattleFrontierMons
 _08165A90:
 	bl SetTentPtrsGetLevel
@@ -7725,9 +7725,9 @@ SetTentPtrsGetLevel: @ 0x08165B84
 	b _08165BFE
 	.align 2, 0
 _08165BA0: .4byte 0x000040CF
-_08165BA4: .4byte 0x0203B954
+_08165BA4: .4byte gFacilityTrainers
 _08165BA8: .4byte gSlateportBattleTentTrainers
-_08165BAC: .4byte 0x0203B958
+_08165BAC: .4byte gFacilityTrainerMons
 _08165BB0: .4byte gSlateportBattleTentMons
 _08165BB4:
 	cmp r0, #2
@@ -7739,9 +7739,9 @@ _08165BB4:
 	ldr r0, _08165BD0
 	b _08165BFE
 	.align 2, 0
-_08165BC4: .4byte 0x0203B954
+_08165BC4: .4byte gFacilityTrainers
 _08165BC8: .4byte gVerdanturfBattleTentTrainers
-_08165BCC: .4byte 0x0203B958
+_08165BCC: .4byte gFacilityTrainerMons
 _08165BD0: .4byte gVerdanturfBattleTentMons
 _08165BD4:
 	cmp r0, #3
@@ -7753,9 +7753,9 @@ _08165BD4:
 	ldr r0, _08165BF0
 	b _08165BFE
 	.align 2, 0
-_08165BE4: .4byte 0x0203B954
+_08165BE4: .4byte gFacilityTrainers
 _08165BE8: .4byte gFallarborBattleTentTrainers
-_08165BEC: .4byte 0x0203B958
+_08165BEC: .4byte gFacilityTrainerMons
 _08165BF0: .4byte gFallarborBattleTentMons
 _08165BF4:
 	ldr r1, _08165C14
@@ -7775,9 +7775,9 @@ _08165C0E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08165C14: .4byte 0x0203B954
+_08165C14: .4byte gFacilityTrainers
 _08165C18: .4byte gBattleFrontierTrainers
-_08165C1C: .4byte 0x0203B958
+_08165C1C: .4byte gFacilityTrainerMons
 _08165C20: .4byte gBattleFrontierMons
 	thumb_func_end SetTentPtrsGetLevel
 
@@ -7887,7 +7887,7 @@ FillTentTrainerParty_: @ 0x08165CB0
 	b _08165D0A
 	.align 2, 0
 _08165CF0: .4byte gTrainerBattleOpponent_A
-_08165CF4: .4byte 0x0203B954
+_08165CF4: .4byte gFacilityTrainers
 _08165CF8:
 	ldr r0, [sp, #0x24]
 	adds r0, #1
@@ -8117,7 +8117,7 @@ _08165EA6:
 	bx r0
 	.align 2, 0
 _08165EB8: .4byte gEnemyParty
-_08165EBC: .4byte 0x0203B958
+_08165EBC: .4byte gFacilityTrainerMons
 _08165EC0: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillTentTrainerParty_
 
