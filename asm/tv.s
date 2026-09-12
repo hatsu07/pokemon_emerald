@@ -3284,7 +3284,7 @@ _080EE486:
 	adds r0, #1
 	b _080EE4BA
 	.align 2, 0
-_080EE494: .4byte 0x02039CF2
+_080EE494: .4byte sPokemonAnglerAttemptCounters
 _080EE498:
 	ldr r4, _080EE4C4
 	ldrb r0, [r4]
@@ -3310,7 +3310,7 @@ _080EE4BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE4C4: .4byte 0x02039CF2
+_080EE4C4: .4byte sPokemonAnglerAttemptCounters
 	thumb_func_end RecordFishingAttemptForTV
 
 	thumb_func_start PutFishingAdviceShowOnTheAir
@@ -3375,8 +3375,8 @@ _080EE538:
 _080EE540: .4byte 0x03005AEC
 _080EE544: .4byte 0x000027CC
 _080EE548: .4byte 0x03005E20
-_080EE54C: .4byte 0x02039CF2
-_080EE550: .4byte 0x02039CF0
+_080EE54C: .4byte sPokemonAnglerAttemptCounters
+_080EE550: .4byte sPokemonAnglerSpecies
 _080EE554: .4byte 0x03005AF0
 _080EE558: .4byte gGameLanguage
 	thumb_func_end PutFishingAdviceShowOnTheAir
@@ -3387,7 +3387,7 @@ SetPokemonAnglerSpecies: @ 0x080EE55C
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_080EE564: .4byte 0x02039CF0
+_080EE564: .4byte sPokemonAnglerSpecies
 	thumb_func_end SetPokemonAnglerSpecies
 
 	thumb_func_start ResolveWorldOfMastersShow
@@ -3812,7 +3812,7 @@ AlertTVOfNewCoinTotal: @ 0x080EE898
 _080EE8DC: .4byte 0x03005AEC
 _080EE8E0: .4byte 0x000027CC
 _080EE8E4: .4byte 0x03005E20
-_080EE8E8: .4byte 0x02039CF6
+_080EE8E8: .4byte sFindThatGamerWhichGame
 _080EE8EC:
 	ldr r0, _080EE900
 	ldrh r1, [r0]
@@ -3824,7 +3824,7 @@ _080EE8EC:
 	subs r0, r4, r1
 	b _080EE932
 	.align 2, 0
-_080EE900: .4byte 0x02039CF4
+_080EE900: .4byte sFindThatGamerCoinsSpent
 _080EE904:
 	cmp r1, #0x63
 	bls _080EE974
@@ -3842,7 +3842,7 @@ _080EE90E:
 	subs r0, r4, r1
 	b _080EE932
 	.align 2, 0
-_080EE920: .4byte 0x02039CF4
+_080EE920: .4byte sFindThatGamerCoinsSpent
 _080EE924:
 	cmp r1, #0x31
 	bls _080EE974
@@ -3905,8 +3905,8 @@ AlertTVThatPlayerPlayedSlotMachine: @ 0x080EE990
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_080EE99C: .4byte 0x02039CF6
-_080EE9A0: .4byte 0x02039CF4
+_080EE99C: .4byte sFindThatGamerWhichGame
+_080EE9A0: .4byte sFindThatGamerCoinsSpent
 	thumb_func_end AlertTVThatPlayerPlayedSlotMachine
 
 	thumb_func_start AlertTVThatPlayerPlayedRoulette
@@ -3918,8 +3918,8 @@ AlertTVThatPlayerPlayedRoulette: @ 0x080EE9A4
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_080EE9B0: .4byte 0x02039CF6
-_080EE9B4: .4byte 0x02039CF4
+_080EE9B0: .4byte sFindThatGamerWhichGame
+_080EE9B4: .4byte sFindThatGamerCoinsSpent
 	thumb_func_end AlertTVThatPlayerPlayedRoulette
 
 	thumb_func_start SecretBaseVisit_CalculateDecorationData
@@ -8700,7 +8700,7 @@ _080F0E74:
 	b _080F0F4C
 	.align 2, 0
 _080F0EB0: .4byte 0x03001174
-_080F0EB4: .4byte 0x02039CF8
+_080F0EB4: .4byte sRecordMixingPartnersWithoutShowsToShare
 _080F0EB8: .4byte 0x03001176
 _080F0EBC:
 	movs r5, #0
@@ -10763,7 +10763,7 @@ _080F1F08: .4byte 0x03005AEC
 _080F1F0C: .4byte gSpecialVar_0x8004
 _080F1F10: .4byte 0x000027CC
 _080F1F14: .4byte gSpecialVar_Result
-_080F1F18: .4byte 0x02039CFC
+_080F1F18: .4byte sTVShowState
 _080F1F1C: .4byte .LDoTVShowBravoTrainerPokemonProfile_JumpTable
 .LDoTVShowBravoTrainerPokemonProfile_JumpTable: @ jump table
 	.4byte .LDoTVShowBravoTrainerPokemonProfile_Case0 @ case 0
@@ -10807,13 +10807,13 @@ _080F1F1C: .4byte .LDoTVShowBravoTrainerPokemonProfile_JumpTable
 	.align 2, 0
 _080F1F84: .4byte 0x02021C40
 _080F1F88: .4byte gSpeciesNames
-_080F1F8C: .4byte 0x02039CFC
+_080F1F8C: .4byte sTVShowState
 _080F1F90:
 	ldr r1, _080F1F98
 	movs r0, #1
 	b _080F213E
 	.align 2, 0
-_080F1F98: .4byte 0x02039CFC
+_080F1F98: .4byte sTVShowState
 .LDoTVShowBravoTrainerPokemonProfile_Case1:
 	ldr r0, _080F1FC8
 	ldrh r2, [r4, #2]
@@ -10852,13 +10852,13 @@ _080F1FD0: .4byte 0x02021C54
 	b _080F213E
 	.align 2, 0
 _080F1FF0: .4byte 0x02021C40
-_080F1FF4: .4byte 0x02039CFC
+_080F1FF4: .4byte sTVShowState
 _080F1FF8:
 	ldr r1, _080F2000
 	movs r0, #4
 	b _080F213E
 	.align 2, 0
-_080F2000: .4byte 0x02039CFC
+_080F2000: .4byte sTVShowState
 .LDoTVShowBravoTrainerPokemonProfile_Case3:
 	ldr r0, _080F202C
 	adds r1, r4, #0
@@ -10879,7 +10879,7 @@ _080F2000: .4byte 0x02039CFC
 	.align 2, 0
 _080F202C: .4byte 0x02021C40
 _080F2030: .4byte 0x02021C54
-_080F2034: .4byte 0x02039CFC
+_080F2034: .4byte sTVShowState
 .LDoTVShowBravoTrainerPokemonProfile_Case4:
 	ldr r0, _080F2060
 	adds r1, r4, #0
@@ -10900,7 +10900,7 @@ _080F2034: .4byte 0x02039CFC
 	.align 2, 0
 _080F2060: .4byte 0x02021C40
 _080F2064: .4byte 0x02021C54
-_080F2068: .4byte 0x02039CFC
+_080F2068: .4byte sTVShowState
 .LDoTVShowBravoTrainerPokemonProfile_Case5:
 	ldr r0, _080F2098
 	adds r1, r4, #0
@@ -10923,13 +10923,13 @@ _080F2068: .4byte 0x02039CFC
 	.align 2, 0
 _080F2098: .4byte 0x02021C40
 _080F209C: .4byte 0x02021C68
-_080F20A0: .4byte 0x02039CFC
+_080F20A0: .4byte sTVShowState
 _080F20A4:
 	ldr r1, _080F20AC
 	movs r0, #7
 	b _080F213E
 	.align 2, 0
-_080F20AC: .4byte 0x02039CFC
+_080F20AC: .4byte sTVShowState
 .LDoTVShowBravoTrainerPokemonProfile_Case6:
 	ldr r0, _080F20E0
 	ldrh r2, [r4, #2]
@@ -10957,7 +10957,7 @@ _080F20E4: .4byte gSpeciesNames
 _080F20E8: .4byte 0x02021C54
 _080F20EC: .4byte gMoveNames
 _080F20F0: .4byte 0x02021C68
-_080F20F4: .4byte 0x02039CFC
+_080F20F4: .4byte sTVShowState
 .LDoTVShowBravoTrainerPokemonProfile_Case7:
 	ldr r0, _080F211C
 	adds r1, r4, #0
@@ -11003,7 +11003,7 @@ _080F2140:
 	.align 2, 0
 _080F2154: .4byte 0x02021C40
 _080F2158: .4byte gSpeciesNames
-_080F215C: .4byte 0x02039CFC
+_080F215C: .4byte sTVShowState
 _080F2160: .4byte sTVBravoTrainerTextGroup
 	thumb_func_end DoTVShowBravoTrainerPokemonProfile
 
@@ -11040,7 +11040,7 @@ _080F2198: .4byte 0x03005AEC
 _080F219C: .4byte gSpecialVar_0x8004
 _080F21A0: .4byte 0x000027CC
 _080F21A4: .4byte gSpecialVar_Result
-_080F21A8: .4byte 0x02039CFC
+_080F21A8: .4byte sTVShowState
 _080F21AC: .4byte .LDoTVShowBravoTrainerBattleTower_JumpTable
 .LDoTVShowBravoTrainerBattleTower_JumpTable: @ jump table
 	.4byte .LDoTVShowBravoTrainerBattleTower_Case0 @ case 0
@@ -11081,14 +11081,14 @@ _080F21AC: .4byte .LDoTVShowBravoTrainerBattleTower_JumpTable
 _080F2214: .4byte 0x02021C40
 _080F2218: .4byte 0x02021C54
 _080F221C: .4byte gSpeciesNames
-_080F2220: .4byte 0x02039CFC
+_080F2220: .4byte sTVShowState
 _080F2224:
 	ldr r1, _080F222C
 	movs r0, #2
 	strb r0, [r1]
 	b _080F23CA
 	.align 2, 0
-_080F222C: .4byte 0x02039CFC
+_080F222C: .4byte sTVShowState
 .LDoTVShowBravoTrainerBattleTower_Case1:
 	ldrb r0, [r4, #0x1a]
 	cmp r0, #0x32
@@ -11118,14 +11118,14 @@ _080F2250:
 	.align 2, 0
 _080F2268: .4byte 0x02021C40
 _080F226C: .4byte sScriptMenuText_OpenLevel
-_080F2270: .4byte 0x02039CFC
+_080F2270: .4byte sTVShowState
 _080F2274:
 	ldr r1, _080F227C
 	movs r0, #4
 	strb r0, [r1]
 	b _080F23CA
 	.align 2, 0
-_080F227C: .4byte 0x02039CFC
+_080F227C: .4byte sTVShowState
 .LDoTVShowBravoTrainerBattleTower_Case2:
 	ldr r0, _080F229C
 	adds r1, r4, #0
@@ -11185,14 +11185,14 @@ _080F22EE:
 _080F22F8: .4byte 0x02021C40
 _080F22FC: .4byte 0x02021C54
 _080F2300: .4byte gSpeciesNames
-_080F2304: .4byte 0x02039CFC
+_080F2304: .4byte sTVShowState
 _080F2308:
 	ldr r1, _080F2310
 	movs r0, #6
 	strb r0, [r1]
 	b _080F23CA
 	.align 2, 0
-_080F2310: .4byte 0x02039CFC
+_080F2310: .4byte sTVShowState
 .LDoTVShowBravoTrainerBattleTower_Case5:
 	ldr r0, _080F231C
 	adds r1, r4, #0
@@ -11222,7 +11222,7 @@ _080F2336:
 	b _080F23CA
 	.align 2, 0
 _080F2344: .4byte 0x02021C40
-_080F2348: .4byte 0x02039CFC
+_080F2348: .4byte sTVShowState
 .LDoTVShowBravoTrainerBattleTower_Case11:
 	ldr r0, _080F2364
 	ldrh r1, [r4, #0x18]
@@ -11236,14 +11236,14 @@ _080F2348: .4byte 0x02039CFC
 	b _080F23CA
 	.align 2, 0
 _080F2364: .4byte 0x02021C40
-_080F2368: .4byte 0x02039CFC
+_080F2368: .4byte sTVShowState
 _080F236C:
 	ldr r1, _080F2374
 	movs r0, #0xd
 	strb r0, [r1]
 	b _080F23CA
 	.align 2, 0
-_080F2374: .4byte 0x02039CFC
+_080F2374: .4byte sTVShowState
 .LDoTVShowBravoTrainerBattleTower_Case12_13:
 	ldr r0, _080F239C
 	ldrh r1, [r4, #0x18]
@@ -11263,7 +11263,7 @@ _080F2374: .4byte 0x02039CFC
 _080F239C: .4byte 0x02021C40
 _080F23A0: .4byte 0x02021C54
 _080F23A4: .4byte 0x02021C68
-_080F23A8: .4byte 0x02039CFC
+_080F23A8: .4byte sTVShowState
 .LDoTVShowBravoTrainerBattleTower_Case14:
 	ldr r0, _080F23DC
 	adds r1, r4, #2
@@ -11326,7 +11326,7 @@ _080F2420: .4byte 0x03005AEC
 _080F2424: .4byte gSpecialVar_0x8004
 _080F2428: .4byte 0x000027CC
 _080F242C: .4byte gSpecialVar_Result
-_080F2430: .4byte 0x02039CFC
+_080F2430: .4byte sTVShowState
 _080F2434: .4byte .LDoTVShowTodaysSmartShopper_JumpTable
 .LDoTVShowTodaysSmartShopper_JumpTable: @ jump table
 	.4byte .LDoTVShowTodaysSmartShopper_Case0 @ case 0
@@ -11361,14 +11361,14 @@ _080F2434: .4byte .LDoTVShowTodaysSmartShopper_JumpTable
 	.align 2, 0
 _080F2490: .4byte 0x02021C40
 _080F2494: .4byte 0x02021C54
-_080F2498: .4byte 0x02039CFC
+_080F2498: .4byte sTVShowState
 _080F249C:
 	ldr r1, _080F24A4
 	movs r0, #1
 	strb r0, [r1]
 	b _080F2606
 	.align 2, 0
-_080F24A4: .4byte 0x02039CFC
+_080F24A4: .4byte sTVShowState
 .LDoTVShowTodaysSmartShopper_Case1:
 	ldr r0, _080F24E4
 	adds r1, r5, #0
@@ -11397,7 +11397,7 @@ _080F24A4: .4byte 0x02039CFC
 	.align 2, 0
 _080F24E4: .4byte 0x02021C40
 _080F24E8: .4byte 0x02021C54
-_080F24EC: .4byte 0x02039CFC
+_080F24EC: .4byte sTVShowState
 .LDoTVShowTodaysSmartShopper_Case2_4_5:
 	ldrh r0, [r5, #8]
 	cmp r0, #0
@@ -11422,14 +11422,14 @@ _080F24FC:
 	strb r0, [r1]
 	b _080F2606
 	.align 2, 0
-_080F251C: .4byte 0x02039CFC
+_080F251C: .4byte sTVShowState
 _080F2520:
 	ldr r1, _080F2528
 	movs r0, #0xa
 	strb r0, [r1]
 	b _080F2606
 	.align 2, 0
-_080F2528: .4byte 0x02039CFC
+_080F2528: .4byte sTVShowState
 .LDoTVShowTodaysSmartShopper_Case6:
 	ldr r4, _080F2554
 	ldrh r0, [r5, #8]
@@ -11449,7 +11449,7 @@ _080F2528: .4byte 0x02039CFC
 	b _080F2606
 	.align 2, 0
 _080F2554: .4byte 0x02021C54
-_080F2558: .4byte 0x02039CFC
+_080F2558: .4byte sTVShowState
 .LDoTVShowTodaysSmartShopper_Case7:
 	ldr r4, _080F2584
 	ldrh r0, [r5, #0xa]
@@ -11470,7 +11470,7 @@ _080F2574:
 	b _080F2606
 	.align 2, 0
 _080F2584: .4byte 0x02021C54
-_080F2588: .4byte 0x02039CFC
+_080F2588: .4byte sTVShowState
 .LDoTVShowTodaysSmartShopper_Case8:
 	ldrh r0, [r5, #0xc]
 	cmp r0, #0xfe
@@ -11517,14 +11517,14 @@ _080F25D8:
 	.align 2, 0
 _080F25E0: .4byte 0x02021C40
 _080F25E4: .4byte 0x02021C54
-_080F25E8: .4byte 0x02039CFC
+_080F25E8: .4byte sTVShowState
 _080F25EC:
 	ldr r1, _080F25F4
 	movs r0, #0xc
 	strb r0, [r1]
 	b _080F2606
 	.align 2, 0
-_080F25F4: .4byte 0x02039CFC
+_080F25F4: .4byte sTVShowState
 .LDoTVShowTodaysSmartShopper_Case12:
 	ldr r0, _080F2618
 	adds r1, r5, #0
@@ -11579,7 +11579,7 @@ _080F2654: .4byte 0x03005AEC
 _080F2658: .4byte gSpecialVar_0x8004
 _080F265C: .4byte 0x000027CC
 _080F2660: .4byte gSpecialVar_Result
-_080F2664: .4byte 0x02039CFC
+_080F2664: .4byte sTVShowState
 _080F2668: .4byte .LDoTVShowTheNameRaterShow_JumpTable
 .LDoTVShowTheNameRaterShow_JumpTable: @ jump table
 	.4byte .LDoTVShowTheNameRaterShow_Case0 @ case 0
@@ -11628,7 +11628,7 @@ _080F26EC: .4byte 0x02021C40
 _080F26F0: .4byte 0x02021C54
 _080F26F4: .4byte gSpeciesNames
 _080F26F8: .4byte 0x02021C68
-_080F26FC: .4byte 0x02039CFC
+_080F26FC: .4byte sTVShowState
 .LDoTVShowTheNameRaterShow_Case1_3_4_5_6_7_8:
 	ldrb r0, [r5, #0x1a]
 	cmp r0, #0
@@ -11664,7 +11664,7 @@ _080F271C:
 	b _080F28E0
 	.align 2, 0
 _080F273C: .4byte 0x02021C40
-_080F2740: .4byte 0x02039CFC
+_080F2740: .4byte sTVShowState
 _080F2744:
 	cmp r0, #1
 	bne _080F2754
@@ -11673,7 +11673,7 @@ _080F2744:
 	strb r0, [r1]
 	b _080F28E0
 	.align 2, 0
-_080F2750: .4byte 0x02039CFC
+_080F2750: .4byte sTVShowState
 _080F2754:
 	cmp r0, #2
 	beq _080F275A
@@ -11684,7 +11684,7 @@ _080F275A:
 	strb r0, [r1]
 	b _080F28E0
 	.align 2, 0
-_080F2764: .4byte 0x02039CFC
+_080F2764: .4byte sTVShowState
 .LDoTVShowTheNameRaterShow_Case9_10_11:
 	ldr r0, _080F279C
 	adds r1, r5, #4
@@ -11710,7 +11710,7 @@ _080F2764: .4byte 0x02039CFC
 	b _080F28E0
 	.align 2, 0
 _080F279C: .4byte 0x02021C40
-_080F27A0: .4byte 0x02039CFC
+_080F27A0: .4byte sTVShowState
 .LDoTVShowTheNameRaterShow_Case12:
 	ldrb r0, [r5, #0x1b]
 	cmp r0, #0
@@ -11748,7 +11748,7 @@ _080F27B0:
 	b _080F28E0
 	.align 2, 0
 _080F27EC: .4byte 0x02021C40
-_080F27F0: .4byte 0x02039CFC
+_080F27F0: .4byte sTVShowState
 .LDoTVShowTheNameRaterShow_Case14:
 	movs r4, #0
 	str r4, [sp]
@@ -11796,7 +11796,7 @@ _080F27F0: .4byte 0x02039CFC
 	.align 2, 0
 _080F2850: .4byte 0x02021C54
 _080F2854: .4byte gSpeciesNames
-_080F2858: .4byte 0x02039CFC
+_080F2858: .4byte sTVShowState
 .LDoTVShowTheNameRaterShow_Case16:
 	ldrh r0, [r5, #2]
 	str r0, [sp]
@@ -11819,7 +11819,7 @@ _080F2858: .4byte 0x02039CFC
 	strb r0, [r1]
 	b _080F28E0
 	.align 2, 0
-_080F2888: .4byte 0x02039CFC
+_080F2888: .4byte sTVShowState
 .LDoTVShowTheNameRaterShow_Case17:
 	movs r0, #0
 	str r0, [sp]
@@ -11852,7 +11852,7 @@ _080F28BC:
 	.align 2, 0
 _080F28C8: .4byte 0x02021C54
 _080F28CC: .4byte gSpeciesNames
-_080F28D0: .4byte 0x02039CFC
+_080F28D0: .4byte sTVShowState
 .LDoTVShowTheNameRaterShow_Case18:
 	ldr r0, _080F28F4
 	adds r1, r5, #4
@@ -11906,7 +11906,7 @@ _080F2930: .4byte 0x03005AEC
 _080F2934: .4byte gSpecialVar_0x8004
 _080F2938: .4byte 0x000027CC
 _080F293C: .4byte gSpecialVar_Result
-_080F2940: .4byte 0x02039CFC
+_080F2940: .4byte sTVShowState
 _080F2944: .4byte .LDoTVShowPokemonTodaySuccessfulCapture_JumpTable
 .LDoTVShowPokemonTodaySuccessfulCapture_JumpTable: @ jump table
 	.4byte .LDoTVShowPokemonTodaySuccessfulCapture_Case0 @ case 0
@@ -11949,14 +11949,14 @@ _080F29AC: .4byte 0x02021C40
 _080F29B0: .4byte 0x02021C54
 _080F29B4: .4byte gSpeciesNames
 _080F29B8: .4byte 0x02021C68
-_080F29BC: .4byte 0x02039CFC
+_080F29BC: .4byte sTVShowState
 _080F29C0:
 	ldr r1, _080F29C8
 	movs r0, #1
 	strb r0, [r1]
 	b _080F2B38
 	.align 2, 0
-_080F29C8: .4byte 0x02039CFC
+_080F29C8: .4byte sTVShowState
 .LDoTVShowPokemonTodaySuccessfulCapture_Case1:
 	movs r0, #2
 	strb r0, [r2]
@@ -11980,14 +11980,14 @@ _080F29C8: .4byte 0x02039CFC
 	b _080F2B38
 	.align 2, 0
 _080F29F8: .4byte 0x02021C54
-_080F29FC: .4byte 0x02039CFC
+_080F29FC: .4byte sTVShowState
 _080F2A00:
 	ldr r1, _080F2A08
 	movs r0, #4
 	strb r0, [r1]
 	b _080F2B38
 	.align 2, 0
-_080F2A08: .4byte 0x02039CFC
+_080F2A08: .4byte sTVShowState
 .LDoTVShowPokemonTodaySuccessfulCapture_Case3:
 	ldr r0, _080F2A34
 	adds r1, r5, #0
@@ -12036,7 +12036,7 @@ _080F2A66:
 _080F2A70: .4byte 0x02021C40
 _080F2A74: .4byte 0x02021C54
 _080F2A78: .4byte gSpeciesNames
-_080F2A7C: .4byte 0x02039CFC
+_080F2A7C: .4byte sTVShowState
 .LDoTVShowPokemonTodaySuccessfulCapture_Case6:
 	ldr r0, _080F2ABC
 	adds r1, r5, #0
@@ -12069,7 +12069,7 @@ _080F2ABC: .4byte 0x02021C40
 _080F2AC0: .4byte 0x02021C54
 _080F2AC4: .4byte gSpeciesNames
 _080F2AC8: .4byte 0x02021C68
-_080F2ACC: .4byte 0x02039CFC
+_080F2ACC: .4byte sTVShowState
 .LDoTVShowPokemonTodaySuccessfulCapture_Case7_8:
 	ldr r0, _080F2AF4
 	ldrh r2, [r5, #0x10]
@@ -12111,7 +12111,7 @@ _080F2B1A:
 _080F2B24: .4byte 0x02021C40
 _080F2B28: .4byte gSpeciesNames
 _080F2B2C: .4byte 0x02021C54
-_080F2B30: .4byte 0x02039CFC
+_080F2B30: .4byte sTVShowState
 .LDoTVShowPokemonTodaySuccessfulCapture_Case11:
 	bl TVShowDone
 _080F2B38:
@@ -12159,7 +12159,7 @@ _080F2B80: .4byte 0x03005AEC
 _080F2B84: .4byte gSpecialVar_0x8004
 _080F2B88: .4byte 0x000027CC
 _080F2B8C: .4byte gSpecialVar_Result
-_080F2B90: .4byte 0x02039CFC
+_080F2B90: .4byte sTVShowState
 _080F2B94: .4byte .LDoTVShowPokemonTodayFailedCapture_JumpTable
 .LDoTVShowPokemonTodayFailedCapture_JumpTable: @ jump table
 	.4byte .LDoTVShowPokemonTodayFailedCapture_Case0 @ case 0
@@ -12190,7 +12190,7 @@ _080F2B94: .4byte .LDoTVShowPokemonTodayFailedCapture_JumpTable
 _080F2BD8: .4byte 0x02021C40
 _080F2BDC: .4byte 0x02021C54
 _080F2BE0: .4byte gSpeciesNames
-_080F2BE4: .4byte 0x02039CFC
+_080F2BE4: .4byte sTVShowState
 .LDoTVShowPokemonTodayFailedCapture_Case1:
 	ldr r0, _080F2C1C
 	adds r1, r4, #0
@@ -12220,14 +12220,14 @@ _080F2C1C: .4byte 0x02021C40
 _080F2C20: .4byte 0x02021C54
 _080F2C24: .4byte 0x02021C68
 _080F2C28: .4byte gSpeciesNames
-_080F2C2C: .4byte 0x02039CFC
+_080F2C2C: .4byte sTVShowState
 _080F2C30:
 	ldr r1, _080F2C38
 	movs r0, #2
 	strb r0, [r1]
 	b _080F2CA0
 	.align 2, 0
-_080F2C38: .4byte 0x02039CFC
+_080F2C38: .4byte sTVShowState
 .LDoTVShowPokemonTodayFailedCapture_Case2_3:
 	ldr r0, _080F2C6C
 	adds r1, r4, #0
@@ -12250,14 +12250,14 @@ _080F2C38: .4byte 0x02039CFC
 	b _080F2CA0
 	.align 2, 0
 _080F2C6C: .4byte 0x02021C40
-_080F2C70: .4byte 0x02039CFC
+_080F2C70: .4byte sTVShowState
 _080F2C74:
 	ldr r1, _080F2C7C
 	movs r0, #4
 	strb r0, [r1]
 	b _080F2CA0
 	.align 2, 0
-_080F2C7C: .4byte 0x02039CFC
+_080F2C7C: .4byte sTVShowState
 .LDoTVShowPokemonTodayFailedCapture_Case4_5:
 	ldr r0, _080F2C94
 	adds r1, r4, #0
@@ -12269,7 +12269,7 @@ _080F2C7C: .4byte 0x02039CFC
 	b _080F2CA0
 	.align 2, 0
 _080F2C94: .4byte 0x02021C40
-_080F2C98: .4byte 0x02039CFC
+_080F2C98: .4byte sTVShowState
 .LDoTVShowPokemonTodayFailedCapture_Case6:
 	bl TVShowDone
 _080F2CA0:
@@ -12318,7 +12318,7 @@ _080F2CEC: .4byte 0x03005AEC
 _080F2CF0: .4byte gSpecialVar_0x8004
 _080F2CF4: .4byte 0x000027CC
 _080F2CF8: .4byte gSpecialVar_Result
-_080F2CFC: .4byte 0x02039CFC
+_080F2CFC: .4byte sTVShowState
 _080F2D00: .4byte .LDoTVShowPokemonFanClubLetter_JumpTable
 .LDoTVShowPokemonFanClubLetter_JumpTable: @ jump table
 	.4byte .LDoTVShowPokemonFanClubLetter_Case0 @ case 0
@@ -12394,7 +12394,7 @@ _080F2D00: .4byte .LDoTVShowPokemonFanClubLetter_JumpTable
 _080F2DF8: .4byte 0x02021C40
 _080F2DFC: .4byte 0x02021C54
 _080F2E00: .4byte gSpeciesNames
-_080F2E04: .4byte 0x02039CFC
+_080F2E04: .4byte sTVShowState
 .LDoTVShowPokemonFanClubLetter_Case1:
 	bl Random
 	lsls r0, r0, #0x10
@@ -12409,14 +12409,14 @@ _080F2E04: .4byte 0x02039CFC
 	strb r0, [r1]
 	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_080F2E24: .4byte 0x02039CFC
+_080F2E24: .4byte sTVShowState
 _080F2E28:
 	ldr r1, _080F2E30
 	adds r0, r2, #2
 	strb r0, [r1]
 	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_080F2E30: .4byte 0x02039CFC
+_080F2E30: .4byte sTVShowState
 .LDoTVShowPokemonFanClubLetter_Case2:
 	movs r0, #0x33
 	strb r0, [r6]
@@ -12440,7 +12440,7 @@ _080F2E30: .4byte 0x02039CFC
 	strb r0, [r1]
 	b .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_080F2E60: .4byte 0x02039CFC
+_080F2E60: .4byte sTVShowState
 .LDoTVShowPokemonFanClubLetter_Case7:
 	bl Random
 	lsls r0, r0, #0x10
@@ -12470,7 +12470,7 @@ _080F2E60: .4byte 0x02039CFC
 	b _080F2EDC
 	.align 2, 0
 _080F2EA4: .4byte 0x02021C7C
-_080F2EA8: .4byte 0x02039CFC
+_080F2EA8: .4byte sTVShowState
 .LDoTVShowPokemonFanClubLetter_Case51:
 	ldr r4, _080F2EC8
 	adds r1, r5, #4
@@ -12486,7 +12486,7 @@ _080F2EA8: .4byte 0x02039CFC
 	b _080F2EDC
 	.align 2, 0
 _080F2EC8: .4byte 0x02021C7C
-_080F2ECC: .4byte 0x02039CFC
+_080F2ECC: .4byte sTVShowState
 .LDoTVShowPokemonFanClubLetter_Case8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49:
 	ldr r0, _080F2EE4
 	lsls r1, r7, #2
@@ -12534,7 +12534,7 @@ _080F2F1C: .4byte 0x03005AEC
 _080F2F20: .4byte gSpecialVar_0x8004
 _080F2F24: .4byte 0x000027CC
 _080F2F28: .4byte gSpecialVar_Result
-_080F2F2C: .4byte 0x02039CFC
+_080F2F2C: .4byte sTVShowState
 _080F2F30: .4byte .LDoTVShowRecentHappenings_JumpTable
 .LDoTVShowRecentHappenings_JumpTable: @ jump table
 	.4byte .LDoTVShowRecentHappenings_Case0 @ case 0
@@ -12601,7 +12601,7 @@ _080F2F30: .4byte .LDoTVShowRecentHappenings_JumpTable
 	b .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
 _080F3018: .4byte 0x02021C40
-_080F301C: .4byte 0x02039CFC
+_080F301C: .4byte sTVShowState
 .LDoTVShowRecentHappenings_Case1:
 	bl Random
 	ldrb r4, [r7]
@@ -12635,7 +12635,7 @@ _080F301C: .4byte 0x02039CFC
 	b _080F3074
 	.align 2, 0
 _080F3060: .4byte 0x02021C7C
-_080F3064: .4byte 0x02039CFC
+_080F3064: .4byte sTVShowState
 .LDoTVShowRecentHappenings_Case6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49:
 	ldr r0, _080F307C
 	lsls r1, r6, #2
@@ -12680,7 +12680,7 @@ _080F30B0: .4byte 0x03005AEC
 _080F30B4: .4byte gSpecialVar_0x8004
 _080F30B8: .4byte 0x000027CC
 _080F30BC: .4byte gSpecialVar_Result
-_080F30C0: .4byte 0x02039CFC
+_080F30C0: .4byte sTVShowState
 _080F30C4:
 	cmp r5, #4
 	beq _080F3140
@@ -12808,7 +12808,7 @@ _080F31D4: .4byte 0x02021C40
 _080F31D8: .4byte 0x02021C54
 _080F31DC: .4byte gSpeciesNames
 _080F31E0: .4byte sTVMassOutbreakTextGroup
-_080F31E4: .4byte 0x02039CFC
+_080F31E4: .4byte sTVShowState
 	thumb_func_end DoTVShowPokemonNewsMassOutbreak
 
 	thumb_func_start DoTVShowPokemonContestLiveUpdates
@@ -12844,7 +12844,7 @@ _080F321C: .4byte 0x03005AEC
 _080F3220: .4byte gSpecialVar_0x8004
 _080F3224: .4byte 0x000027CC
 _080F3228: .4byte gSpecialVar_Result
-_080F322C: .4byte 0x02039CFC
+_080F322C: .4byte sTVShowState
 _080F3230: .4byte .LDoTVShowPokemonContestLiveUpdates_JumpTable1
 .LDoTVShowPokemonContestLiveUpdates_JumpTable1: @ jump table
 	.4byte _080F32B8 @ case 0
@@ -12962,14 +12962,14 @@ _080F336C: .4byte gStdString_Tough
 _080F3370: .4byte 0x02021C54
 _080F3374: .4byte gSpeciesNames
 _080F3378: .4byte 0x02021C68
-_080F337C: .4byte 0x02039CFC
+_080F337C: .4byte sTVShowState
 _080F3380:
 	ldr r1, _080F3388
 	movs r0, #3
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3388: .4byte 0x02039CFC
+_080F3388: .4byte sTVShowState
 _080F338C:
 	cmp r0, r1
 	bls _080F339C
@@ -12978,14 +12978,14 @@ _080F338C:
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3398: .4byte 0x02039CFC
+_080F3398: .4byte sTVShowState
 _080F339C:
 	ldr r1, _080F33A4
 	movs r0, #4
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F33A4: .4byte 0x02039CFC
+_080F33A4: .4byte sTVShowState
 _080F33A8:
 	ldr r0, _080F33D4
 	ldrh r2, [r5, #0x12]
@@ -13176,56 +13176,56 @@ _080F3522:
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F352C: .4byte 0x02039CFC
+_080F352C: .4byte sTVShowState
 _080F3530:
 	ldr r1, _080F3538
 	movs r0, #5
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3538: .4byte 0x02039CFC
+_080F3538: .4byte sTVShowState
 _080F353C:
 	ldr r1, _080F3544
 	movs r0, #0xe
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3544: .4byte 0x02039CFC
+_080F3544: .4byte sTVShowState
 _080F3548:
 	ldr r1, _080F3550
 	movs r0, #7
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3550: .4byte 0x02039CFC
+_080F3550: .4byte sTVShowState
 _080F3554:
 	ldr r1, _080F355C
 	movs r0, #6
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F355C: .4byte 0x02039CFC
+_080F355C: .4byte sTVShowState
 _080F3560:
 	ldr r1, _080F3568
 	movs r0, #0x14
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3568: .4byte 0x02039CFC
+_080F3568: .4byte sTVShowState
 _080F356C:
 	ldr r1, _080F3574
 	movs r0, #0x15
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3574: .4byte 0x02039CFC
+_080F3574: .4byte sTVShowState
 _080F3578:
 	ldr r1, _080F3580
 	movs r0, #0x16
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3580: .4byte 0x02039CFC
+_080F3580: .4byte sTVShowState
 .LDoTVShowPokemonContestLiveUpdates_Case5:
 	ldr r0, _080F3594
 	ldrh r2, [r5, #0x12]
@@ -13294,35 +13294,35 @@ _080F3610:
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3618: .4byte 0x02039CFC
+_080F3618: .4byte sTVShowState
 _080F361C:
 	ldr r1, _080F3624
 	movs r0, #0xa
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3624: .4byte 0x02039CFC
+_080F3624: .4byte sTVShowState
 _080F3628:
 	ldr r1, _080F3630
 	movs r0, #0xb
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3630: .4byte 0x02039CFC
+_080F3630: .4byte sTVShowState
 _080F3634:
 	ldr r1, _080F363C
 	movs r0, #0xc
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F363C: .4byte 0x02039CFC
+_080F363C: .4byte sTVShowState
 _080F3640:
 	ldr r1, _080F3648
 	movs r0, #0xd
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3648: .4byte 0x02039CFC
+_080F3648: .4byte sTVShowState
 .LDoTVShowPokemonContestLiveUpdates_Case9:
 	ldr r0, _080F365C
 	ldrh r2, [r5, #0x12]
@@ -13413,35 +13413,35 @@ _080F3708:
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3710: .4byte 0x02039CFC
+_080F3710: .4byte sTVShowState
 _080F3714:
 	ldr r1, _080F371C
 	movs r0, #0x10
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F371C: .4byte 0x02039CFC
+_080F371C: .4byte sTVShowState
 _080F3720:
 	ldr r1, _080F3728
 	movs r0, #0x11
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3728: .4byte 0x02039CFC
+_080F3728: .4byte sTVShowState
 _080F372C:
 	ldr r1, _080F3734
 	movs r0, #0x12
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3734: .4byte 0x02039CFC
+_080F3734: .4byte sTVShowState
 _080F3738:
 	ldr r1, _080F3740
 	movs r0, #0x13
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F3740: .4byte 0x02039CFC
+_080F3740: .4byte sTVShowState
 .LDoTVShowPokemonContestLiveUpdates_Case15:
 	ldr r0, _080F3754
 	ldrh r2, [r5, #0x12]
@@ -13544,7 +13544,7 @@ _080F3814: .4byte 0x02021C54
 _080F3818: .4byte gSpeciesNames
 _080F381C: .4byte 0x02021C68
 _080F3820: .4byte gMoveNames
-_080F3824: .4byte 0x02039CFC
+_080F3824: .4byte sTVShowState
 .LDoTVShowPokemonContestLiveUpdates_Case23:
 	ldr r0, _080F386C
 	ldrh r2, [r5, #0x12]
@@ -13605,56 +13605,56 @@ _080F389A:
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38A4: .4byte 0x02039CFC
+_080F38A4: .4byte sTVShowState
 _080F38A8:
 	ldr r1, _080F38B0
 	movs r0, #0x1e
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38B0: .4byte 0x02039CFC
+_080F38B0: .4byte sTVShowState
 _080F38B4:
 	ldr r1, _080F38BC
 	movs r0, #0x1d
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38BC: .4byte 0x02039CFC
+_080F38BC: .4byte sTVShowState
 _080F38C0:
 	ldr r1, _080F38C8
 	movs r0, #0x1c
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38C8: .4byte 0x02039CFC
+_080F38C8: .4byte sTVShowState
 _080F38CC:
 	ldr r1, _080F38D4
 	movs r0, #0x1b
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38D4: .4byte 0x02039CFC
+_080F38D4: .4byte sTVShowState
 _080F38D8:
 	ldr r1, _080F38E0
 	movs r0, #0x1a
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38E0: .4byte 0x02039CFC
+_080F38E0: .4byte sTVShowState
 _080F38E4:
 	ldr r1, _080F38EC
 	movs r0, #0x19
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38EC: .4byte 0x02039CFC
+_080F38EC: .4byte sTVShowState
 _080F38F0:
 	ldr r1, _080F38F8
 	movs r0, #0x18
 	strb r0, [r1]
 	b _080F39A8
 	.align 2, 0
-_080F38F8: .4byte 0x02039CFC
+_080F38F8: .4byte sTVShowState
 .LDoTVShowPokemonContestLiveUpdates_Case24:
 	ldr r0, _080F390C
 	ldrh r2, [r5, #2]
@@ -13719,7 +13719,7 @@ _080F3974:
 	b _080F39A8
 	.align 2, 0
 _080F3980: .4byte 0x02021C40
-_080F3984: .4byte 0x02039CFC
+_080F3984: .4byte sTVShowState
 .LDoTVShowPokemonContestLiveUpdates_Case32:
 	ldr r0, _080F39BC
 	adds r1, r5, #0
@@ -13783,7 +13783,7 @@ _080F3A00: .4byte 0x03005AEC
 _080F3A04: .4byte gSpecialVar_0x8004
 _080F3A08: .4byte 0x000027CC
 _080F3A0C: .4byte gSpecialVar_Result
-_080F3A10: .4byte 0x02039CFC
+_080F3A10: .4byte sTVShowState
 _080F3A14: .4byte .LDoTVShowPokemonBattleUpdate_JumpTable
 .LDoTVShowPokemonBattleUpdate_JumpTable: @ jump table
 	.4byte .LDoTVShowPokemonBattleUpdate_Case0 @ case 0
@@ -13845,7 +13845,7 @@ _080F3A90:
 	.align 2, 0
 _080F3A98: .4byte 0x02021C68
 _080F3A9C: .4byte gText_Double
-_080F3AA0: .4byte 0x02039CFC
+_080F3AA0: .4byte sTVShowState
 .LDoTVShowPokemonBattleUpdate_Case2:
 	ldr r0, _080F3AD4
 	adds r1, r4, #4
@@ -13874,7 +13874,7 @@ _080F3AD8: .4byte 0x02021C54
 _080F3ADC: .4byte gSpeciesNames
 _080F3AE0: .4byte 0x02021C68
 _080F3AE4: .4byte gMoveNames
-_080F3AE8: .4byte 0x02039CFC
+_080F3AE8: .4byte sTVShowState
 .LDoTVShowPokemonBattleUpdate_Case3:
 	ldr r0, _080F3B10
 	adds r1, r4, #0
@@ -13896,7 +13896,7 @@ _080F3AE8: .4byte 0x02039CFC
 _080F3B10: .4byte 0x02021C40
 _080F3B14: .4byte 0x02021C54
 _080F3B18: .4byte gSpeciesNames
-_080F3B1C: .4byte 0x02039CFC
+_080F3B1C: .4byte sTVShowState
 .LDoTVShowPokemonBattleUpdate_Case4:
 	ldr r0, _080F3B38
 	adds r1, r4, #4
@@ -13925,7 +13925,7 @@ _080F3B3C: .4byte 0x02021C54
 	.align 2, 0
 _080F3B5C: .4byte 0x02021C40
 _080F3B60: .4byte 0x02021C54
-_080F3B64: .4byte 0x02039CFC
+_080F3B64: .4byte sTVShowState
 .LDoTVShowPokemonBattleUpdate_Case6:
 	ldr r0, _080F3B98
 	adds r1, r4, #4
@@ -13954,7 +13954,7 @@ _080F3B9C: .4byte 0x02021C54
 _080F3BA0: .4byte gSpeciesNames
 _080F3BA4: .4byte 0x02021C68
 _080F3BA8: .4byte gMoveNames
-_080F3BAC: .4byte 0x02039CFC
+_080F3BAC: .4byte sTVShowState
 .LDoTVShowPokemonBattleUpdate_Case7:
 	ldr r0, _080F3BEC
 	adds r1, r4, #4
@@ -14021,7 +14021,7 @@ _080F3C30: .4byte 0x03005AEC
 _080F3C34: .4byte gSpecialVar_0x8004
 _080F3C38: .4byte 0x000027CC
 _080F3C3C: .4byte gSpecialVar_Result
-_080F3C40: .4byte 0x02039CFC
+_080F3C40: .4byte sTVShowState
 _080F3C44: .4byte .LDoTVShow3CheersForPokeblocks_JumpTable1
 .LDoTVShow3CheersForPokeblocks_JumpTable1: @ jump table
 	.4byte _080F3C60 @ case 0
@@ -14044,14 +14044,14 @@ _080F3C60:
 	b _080F3E94
 	.align 2, 0
 _080F3C78: .4byte 0x02021C40
-_080F3C7C: .4byte 0x02039CFC
+_080F3C7C: .4byte sTVShowState
 _080F3C80:
 	ldr r1, _080F3C88
 	movs r0, #3
 	strb r0, [r1]
 	b _080F3E94
 	.align 2, 0
-_080F3C88: .4byte 0x02039CFC
+_080F3C88: .4byte sTVShowState
 _080F3C8C:
 	ldrb r0, [r4, #3]
 	lsls r0, r0, #0x1d
@@ -14147,7 +14147,7 @@ _080F3D50:
 _080F3D64: .4byte 0x02021C54
 _080F3D68: .4byte gText_Good
 _080F3D6C: .4byte 0x02021C68
-_080F3D70: .4byte 0x02039CFC
+_080F3D70: .4byte sTVShowState
 _080F3D74:
 	ldr r0, _080F3D7C
 	adds r1, r4, #4
@@ -14249,7 +14249,7 @@ _080F3E44:
 _080F3E58: .4byte 0x02021C54
 _080F3E5C: .4byte gText_TheWorst
 _080F3E60: .4byte 0x02021C68
-_080F3E64: .4byte 0x02039CFC
+_080F3E64: .4byte sTVShowState
 _080F3E68:
 	ldr r0, _080F3E84
 	adds r1, r4, #4
@@ -14266,7 +14266,7 @@ _080F3E76:
 	.align 2, 0
 _080F3E84: .4byte 0x02021C40
 _080F3E88: .4byte 0x02021C54
-_080F3E8C: .4byte 0x02039CFC
+_080F3E8C: .4byte sTVShowState
 .LDoTVShow3CheersForPokeblocks_Case5:
 	bl TVShowDone
 _080F3E94:
@@ -14302,7 +14302,7 @@ _080F3EC0:
 	mov pc, r0
 	.align 2, 0
 _080F3ECC: .4byte gSpecialVar_Result
-_080F3ED0: .4byte 0x02039CFC
+_080F3ED0: .4byte sTVShowState
 _080F3ED4: .4byte .LDoTVShowInSearchOfTrainers_JumpTable
 .LDoTVShowInSearchOfTrainers_JumpTable: @ jump table
 	.4byte .LDoTVShowInSearchOfTrainers_Case0 @ case 0
@@ -14338,14 +14338,14 @@ _080F3F24: .4byte 0x02021C40
 _080F3F28: .4byte 0x03005AEC
 _080F3F2C: .4byte 0x00002BAC
 _080F3F30: .4byte 0x00002BAD
-_080F3F34: .4byte 0x02039CFC
+_080F3F34: .4byte sTVShowState
 _080F3F38:
 	ldr r1, _080F3F40
 	movs r0, #2
 	strb r0, [r1]
 	b _080F4064
 	.align 2, 0
-_080F3F40: .4byte 0x02039CFC
+_080F3F40: .4byte sTVShowState
 .LDoTVShowInSearchOfTrainers_Case1:
 	movs r0, #2
 	strb r0, [r2]
@@ -14440,7 +14440,7 @@ _080F3FFC: .4byte 0x00002BA8
 _080F4000: .4byte gMoveNames
 _080F4004: .4byte 0x02021C68
 _080F4008: .4byte 0x00002BA6
-_080F400C: .4byte 0x02039CFC
+_080F400C: .4byte sTVShowState
 .LDoTVShowInSearchOfTrainers_Case4_5_6_7:
 	movs r0, #8
 	strb r0, [r2]
@@ -14500,7 +14500,7 @@ _080F408C: .4byte gSpeciesNames
 _080F4090: .4byte 0x02021C68
 _080F4094: .4byte 0x00002BA6
 _080F4098: .4byte gSpecialVar_Result
-_080F409C: .4byte 0x02039CFC
+_080F409C: .4byte sTVShowState
 _080F40A0: .4byte sTVInSearchOfTrainersTextGroup
 	thumb_func_end DoTVShowInSearchOfTrainers
 
@@ -14532,7 +14532,7 @@ _080F40D0: .4byte 0x03005AEC
 _080F40D4: .4byte gSpecialVar_0x8004
 _080F40D8: .4byte 0x000027CC
 _080F40DC: .4byte gSpecialVar_Result
-_080F40E0: .4byte 0x02039CFC
+_080F40E0: .4byte sTVShowState
 _080F40E4:
 	ldr r1, _080F40F8
 	movs r0, #1
@@ -14546,7 +14546,7 @@ _080F40EC:
 	beq _080F4134
 	b _080F415C
 	.align 2, 0
-_080F40F8: .4byte 0x02039CFC
+_080F40F8: .4byte sTVShowState
 _080F40FC:
 	ldr r0, _080F4128
 	adds r1, r4, #0
@@ -14632,7 +14632,7 @@ _080F41B0: .4byte 0x03005AEC
 _080F41B4: .4byte gSpecialVar_0x8004
 _080F41B8: .4byte 0x000027CC
 _080F41BC: .4byte gSpecialVar_Result
-_080F41C0: .4byte 0x02039CFC
+_080F41C0: .4byte sTVShowState
 _080F41C4:
 	cmp r5, #2
 	beq _080F4210
@@ -14736,7 +14736,7 @@ _080F4294: .4byte 0x03005AEC
 _080F4298: .4byte gSpecialVar_0x8004
 _080F429C: .4byte 0x000027CC
 _080F42A0: .4byte gSpecialVar_Result
-_080F42A4: .4byte 0x02039CFC
+_080F42A4: .4byte sTVShowState
 _080F42A8: .4byte .LDoTVShowTodaysRivalTrainer_JumpTable
 .LDoTVShowTodaysRivalTrainer_JumpTable: @ jump table
 	.4byte .LDoTVShowTodaysRivalTrainer_Case0 @ case 0
@@ -14840,14 +14840,14 @@ _080F4384:
 	b _080F4456
 	.align 2, 0
 _080F438C: .4byte 0x02021C40
-_080F4390: .4byte 0x02039CFC
+_080F4390: .4byte sTVShowState
 _080F4394:
 	ldr r1, _080F439C
 	movs r0, #2
 	strb r0, [r1]
 	b _080F4456
 	.align 2, 0
-_080F439C: .4byte 0x02039CFC
+_080F439C: .4byte sTVShowState
 .LDoTVShowTodaysRivalTrainer_Case1:
 	ldrb r1, [r4, #4]
 	movs r0, #0
@@ -14885,14 +14885,14 @@ _080F43DE:
 	.align 2, 0
 _080F43E8: .4byte 0x000008A8
 _080F43EC: .4byte 0x00FFFF00
-_080F43F0: .4byte 0x02039CFC
+_080F43F0: .4byte sTVShowState
 _080F43F4:
 	ldr r1, _080F43FC
 	movs r0, #3
 	strb r0, [r1]
 	b _080F4456
 	.align 2, 0
-_080F43FC: .4byte 0x02039CFC
+_080F43FC: .4byte sTVShowState
 .LDoTVShowTodaysRivalTrainer_Case3:
 	ldrh r0, [r4, #8]
 	cmp r0, #0
@@ -14919,7 +14919,7 @@ _080F440C:
 	strb r0, [r1]
 	b _080F4456
 	.align 2, 0
-_080F4430: .4byte 0x02039CFC
+_080F4430: .4byte sTVShowState
 .LDoTVShowTodaysRivalTrainer_Case5:
 	ldrh r1, [r4, #8]
 	movs r0, #0
@@ -14930,7 +14930,7 @@ _080F443C:
 	strb r0, [r1]
 	b _080F4456
 	.align 2, 0
-_080F4444: .4byte 0x02039CFC
+_080F4444: .4byte sTVShowState
 .LDoTVShowTodaysRivalTrainer_Case6:
 	ldr r0, _080F4468
 	adds r1, r4, #0
@@ -14983,7 +14983,7 @@ _080F44A0: .4byte 0x03005AEC
 _080F44A4: .4byte gSpecialVar_0x8004
 _080F44A8: .4byte 0x000027CC
 _080F44AC: .4byte gSpecialVar_Result
-_080F44B0: .4byte 0x02039CFC
+_080F44B0: .4byte sTVShowState
 _080F44B4: .4byte .LDoTVShowDewfordTrendWatcherNetwork_JumpTable
 .LDoTVShowDewfordTrendWatcherNetwork_JumpTable: @ jump table
 	.4byte .LDoTVShowDewfordTrendWatcherNetwork_Case0 @ case 0
@@ -15010,14 +15010,14 @@ _080F44B4: .4byte .LDoTVShowDewfordTrendWatcherNetwork_JumpTable
 	.align 2, 0
 _080F44F4: .4byte 0x02021C40
 _080F44F8: .4byte 0x02021C54
-_080F44FC: .4byte 0x02039CFC
+_080F44FC: .4byte sTVShowState
 _080F4500:
 	ldr r1, _080F4508
 	movs r0, #2
 	strb r0, [r1]
 	b _080F45C0
 	.align 2, 0
-_080F4508: .4byte 0x02039CFC
+_080F4508: .4byte sTVShowState
 .LDoTVShowDewfordTrendWatcherNetwork_Case1_2:
 	ldr r0, _080F4530
 	ldrh r1, [r4, #4]
@@ -15037,7 +15037,7 @@ _080F4508: .4byte 0x02039CFC
 _080F4530: .4byte 0x02021C40
 _080F4534: .4byte 0x02021C54
 _080F4538: .4byte 0x02021C68
-_080F453C: .4byte 0x02039CFC
+_080F453C: .4byte sTVShowState
 .LDoTVShowDewfordTrendWatcherNetwork_Case3:
 	ldr r0, _080F4560
 	ldrh r1, [r4, #4]
@@ -15055,14 +15055,14 @@ _080F453C: .4byte 0x02039CFC
 	.align 2, 0
 _080F4560: .4byte 0x02021C40
 _080F4564: .4byte 0x02021C54
-_080F4568: .4byte 0x02039CFC
+_080F4568: .4byte sTVShowState
 _080F456C:
 	ldr r1, _080F4574
 	movs r0, #5
 	strb r0, [r1]
 	b _080F45C0
 	.align 2, 0
-_080F4574: .4byte 0x02039CFC
+_080F4574: .4byte sTVShowState
 .LDoTVShowDewfordTrendWatcherNetwork_Case4_5:
 	ldr r0, _080F459C
 	ldrh r1, [r4, #4]
@@ -15082,7 +15082,7 @@ _080F4574: .4byte 0x02039CFC
 _080F459C: .4byte 0x02021C40
 _080F45A0: .4byte 0x02021C54
 _080F45A4: .4byte 0x02021C68
-_080F45A8: .4byte 0x02039CFC
+_080F45A8: .4byte sTVShowState
 .LDoTVShowDewfordTrendWatcherNetwork_Case6:
 	ldr r0, _080F45D4
 	ldrh r1, [r4, #4]
@@ -15136,7 +15136,7 @@ _080F4610: .4byte 0x03005AEC
 _080F4614: .4byte gSpecialVar_0x8004
 _080F4618: .4byte 0x000027CC
 _080F461C: .4byte gSpecialVar_Result
-_080F4620: .4byte 0x02039CFC
+_080F4620: .4byte sTVShowState
 _080F4624:
 	cmp r6, #2
 	beq _080F46A4
@@ -15170,7 +15170,7 @@ _080F465C:
 	strb r0, [r1]
 	b _080F46C2
 	.align 2, 0
-_080F4664: .4byte 0x02039CFC
+_080F4664: .4byte sTVShowState
 _080F4668:
 	movs r0, #1
 	strb r0, [r7]
@@ -15253,7 +15253,7 @@ _080F4710: .4byte 0x03005AEC
 _080F4714: .4byte gSpecialVar_0x8004
 _080F4718: .4byte 0x000027CC
 _080F471C: .4byte gSpecialVar_Result
-_080F4720: .4byte 0x02039CFC
+_080F4720: .4byte sTVShowState
 _080F4724:
 	cmp r5, #2
 	beq _080F47DC
@@ -15297,14 +15297,14 @@ _080F4768:
 	.align 2, 0
 _080F4774: .4byte 0x02021C54
 _080F4778: .4byte gText_Roulette
-_080F477C: .4byte 0x02039CFC
+_080F477C: .4byte sTVShowState
 _080F4780:
 	ldr r1, _080F4788
 	movs r0, #2
 	strb r0, [r1]
 	b _080F486C
 	.align 2, 0
-_080F4788: .4byte 0x02039CFC
+_080F4788: .4byte sTVShowState
 _080F478C:
 	ldr r0, _080F47A4
 	adds r1, r4, #0
@@ -15375,7 +15375,7 @@ _080F4814:
 	.align 2, 0
 _080F4824: .4byte 0x02021C54
 _080F4828: .4byte gText_Roulette
-_080F482C: .4byte 0x02039CFC
+_080F482C: .4byte sTVShowState
 _080F4830:
 	ldr r0, _080F4848
 	adds r1, r4, #0
@@ -15451,7 +15451,7 @@ _080F48C0: .4byte 0x03005AEC
 _080F48C4: .4byte gSpecialVar_0x8004
 _080F48C8: .4byte 0x000027CC
 _080F48CC: .4byte gSpecialVar_Result
-_080F48D0: .4byte 0x02039CFC
+_080F48D0: .4byte sTVShowState
 _080F48D4: .4byte .LDoTVShowBreakingNewsTV_JumpTable
 .LDoTVShowBreakingNewsTV_JumpTable: @ jump table
 	.4byte .LDoTVShowBreakingNewsTV_Case0 @ case 0
@@ -15504,7 +15504,7 @@ _080F494C: .4byte 0x02021C40
 _080F4950: .4byte 0x02021C54
 _080F4954: .4byte gSpeciesNames
 _080F4958: .4byte 0x02021C68
-_080F495C: .4byte 0x02039CFC
+_080F495C: .4byte sTVShowState
 .LDoTVShowBreakingNewsTV_Case2:
 	ldr r0, _080F4994
 	adds r1, r5, #0
@@ -15534,7 +15534,7 @@ _080F4994: .4byte 0x02021C40
 _080F4998: .4byte 0x02021C54
 _080F499C: .4byte gSpeciesNames
 _080F49A0: .4byte 0x02021C68
-_080F49A4: .4byte 0x02039CFC
+_080F49A4: .4byte sTVShowState
 .LDoTVShowBreakingNewsTV_Case3:
 	ldrh r1, [r5, #8]
 	movs r0, #0
@@ -15551,7 +15551,7 @@ _080F49A4: .4byte 0x02039CFC
 	b _080F4BA2
 	.align 2, 0
 _080F49C8: .4byte 0x02021C54
-_080F49CC: .4byte 0x02039CFC
+_080F49CC: .4byte sTVShowState
 .LDoTVShowBreakingNewsTV_Case4:
 	ldr r0, _080F49EC
 	adds r1, r5, #0
@@ -15592,7 +15592,7 @@ _080F4A24: .4byte 0x02021C40
 _080F4A28: .4byte 0x02021C54
 _080F4A2C: .4byte gSpeciesNames
 _080F4A30: .4byte 0x02021C68
-_080F4A34: .4byte 0x02039CFC
+_080F4A34: .4byte sTVShowState
 .LDoTVShowBreakingNewsTV_Case6:
 	ldr r0, _080F4A74
 	adds r1, r5, #0
@@ -15639,28 +15639,28 @@ _080F4A8A:
 	strb r0, [r1]
 	b _080F4BA2
 	.align 2, 0
-_080F4A98: .4byte 0x02039CFC
+_080F4A98: .4byte sTVShowState
 _080F4A9C:
 	ldr r1, _080F4AA4
 	movs r0, #7
 	strb r0, [r1]
 	b _080F4BA2
 	.align 2, 0
-_080F4AA4: .4byte 0x02039CFC
+_080F4AA4: .4byte sTVShowState
 _080F4AA8:
 	ldr r1, _080F4AB0
 	movs r0, #9
 	strb r0, [r1]
 	b _080F4BA2
 	.align 2, 0
-_080F4AB0: .4byte 0x02039CFC
+_080F4AB0: .4byte sTVShowState
 _080F4AB4:
 	ldr r1, _080F4ABC
 	movs r0, #0xa
 	strb r0, [r1]
 	b _080F4BA2
 	.align 2, 0
-_080F4ABC: .4byte 0x02039CFC
+_080F4ABC: .4byte sTVShowState
 .LDoTVShowBreakingNewsTV_Case7:
 	ldr r0, _080F4AE0
 	ldrh r1, [r5, #0xc]
@@ -15711,7 +15711,7 @@ _080F4B24: .4byte 0x02021C40
 _080F4B28: .4byte 0x02021C54
 _080F4B2C: .4byte gSpeciesNames
 _080F4B30: .4byte 0x02021C68
-_080F4B34: .4byte 0x02039CFC
+_080F4B34: .4byte sTVShowState
 .LDoTVShowBreakingNewsTV_Case8:
 	ldr r0, _080F4B48
 	adds r1, r5, #0
@@ -15749,7 +15749,7 @@ _080F4B80: .4byte 0x02021C40
 _080F4B84: .4byte 0x02021C54
 _080F4B88: .4byte gSpeciesNames
 _080F4B8C: .4byte 0x02021C68
-_080F4B90: .4byte 0x02039CFC
+_080F4B90: .4byte sTVShowState
 .LDoTVShowBreakingNewsTV_Case11:
 	ldr r0, _080F4BB4
 	adds r1, r5, #0
@@ -15803,7 +15803,7 @@ _080F4BF0: .4byte 0x03005AEC
 _080F4BF4: .4byte gSpecialVar_0x8004
 _080F4BF8: .4byte 0x000027CC
 _080F4BFC: .4byte gSpecialVar_Result
-_080F4C00: .4byte 0x02039CFC
+_080F4C00: .4byte sTVShowState
 _080F4C04: .4byte .LDoTVShowSecretBaseVisit_JumpTable
 .LDoTVShowSecretBaseVisit_JumpTable: @ jump table
 	.4byte .LDoTVShowSecretBaseVisit_Case0 @ case 0
@@ -15834,14 +15834,14 @@ _080F4C04: .4byte .LDoTVShowSecretBaseVisit_JumpTable
 	b _080F4DF4
 	.align 2, 0
 _080F4C58: .4byte 0x02021C40
-_080F4C5C: .4byte 0x02039CFC
+_080F4C5C: .4byte sTVShowState
 _080F4C60:
 	ldr r1, _080F4C68
 	movs r0, #1
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4C68: .4byte 0x02039CFC
+_080F4C68: .4byte sTVShowState
 .LDoTVShowSecretBaseVisit_Case1:
 	ldr r0, _080F4C8C
 	ldrb r2, [r5, #4]
@@ -15861,14 +15861,14 @@ _080F4C68: .4byte 0x02039CFC
 	.align 2, 0
 _080F4C8C: .4byte 0x02021C54
 _080F4C90: .4byte gDecorationNameFields
-_080F4C94: .4byte 0x02039CFC
+_080F4C94: .4byte sTVShowState
 _080F4C98:
 	ldr r1, _080F4CA0
 	movs r0, #3
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4CA0: .4byte 0x02039CFC
+_080F4CA0: .4byte sTVShowState
 .LDoTVShowSecretBaseVisit_Case3:
 	ldr r0, _080F4CC8
 	ldrb r2, [r5, #5]
@@ -15899,21 +15899,21 @@ _080F4CD6:
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4CE0: .4byte 0x02039CFC
+_080F4CE0: .4byte sTVShowState
 _080F4CE4:
 	ldr r1, _080F4CEC
 	movs r0, #6
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4CEC: .4byte 0x02039CFC
+_080F4CEC: .4byte sTVShowState
 _080F4CF0:
 	ldr r1, _080F4CF8
 	movs r0, #5
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4CF8: .4byte 0x02039CFC
+_080F4CF8: .4byte sTVShowState
 .LDoTVShowSecretBaseVisit_Case5:
 	ldr r0, _080F4D1C
 	ldrb r2, [r5, #6]
@@ -15951,7 +15951,7 @@ _080F4D36:
 	.align 2, 0
 _080F4D44: .4byte 0x02021C54
 _080F4D48: .4byte gDecorationNameFields
-_080F4D4C: .4byte 0x02039CFC
+_080F4D4C: .4byte sTVShowState
 .LDoTVShowSecretBaseVisit_Case2_4_7:
 	movs r0, #8
 	strb r0, [r2]
@@ -15970,7 +15970,7 @@ _080F4D4C: .4byte 0x02039CFC
 	b _080F4DF4
 	.align 2, 0
 _080F4D70: .4byte 0x02021C40
-_080F4D74: .4byte 0x02039CFC
+_080F4D74: .4byte sTVShowState
 _080F4D78:
 	cmp r1, #0x31
 	bhi _080F4D88
@@ -15979,7 +15979,7 @@ _080F4D78:
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4D84: .4byte 0x02039CFC
+_080F4D84: .4byte sTVShowState
 _080F4D88:
 	cmp r1, #0x45
 	bhi _080F4D98
@@ -15988,14 +15988,14 @@ _080F4D88:
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4D94: .4byte 0x02039CFC
+_080F4D94: .4byte sTVShowState
 _080F4D98:
 	ldr r1, _080F4DA0
 	movs r0, #9
 	strb r0, [r1]
 	b _080F4DF4
 	.align 2, 0
-_080F4DA0: .4byte 0x02039CFC
+_080F4DA0: .4byte sTVShowState
 .LDoTVShowSecretBaseVisit_Case9_10_11_12:
 	ldr r0, _080F4DD8
 	adds r1, r5, #0
@@ -16025,7 +16025,7 @@ _080F4DDC: .4byte 0x02021C54
 _080F4DE0: .4byte gSpeciesNames
 _080F4DE4: .4byte 0x02021C68
 _080F4DE8: .4byte gMoveNames
-_080F4DEC: .4byte 0x02039CFC
+_080F4DEC: .4byte sTVShowState
 .LDoTVShowSecretBaseVisit_Case13:
 	bl TVShowDone
 _080F4DF4:
@@ -16075,7 +16075,7 @@ _080F4E48: .4byte 0x03005AEC
 _080F4E4C: .4byte gSpecialVar_0x8004
 _080F4E50: .4byte 0x000027CC
 _080F4E54: .4byte gSpecialVar_Result
-_080F4E58: .4byte 0x02039CFC
+_080F4E58: .4byte sTVShowState
 _080F4E5C: .4byte 0x02021C40
 _080F4E60: .4byte 0x02021C54
 _080F4E64: .4byte gText_Jackpot
@@ -16136,7 +16136,7 @@ _080F4ED0: .4byte 0x03005AEC
 _080F4ED4: .4byte gSpecialVar_0x8004
 _080F4ED8: .4byte 0x000027CC
 _080F4EDC: .4byte gSpecialVar_Result
-_080F4EE0: .4byte 0x02039CFC
+_080F4EE0: .4byte sTVShowState
 _080F4EE4: .4byte .LDoTVShowThePokemonBattleSeminar_JumpTable
 .LDoTVShowThePokemonBattleSeminar_JumpTable: @ jump table
 	.4byte .LDoTVShowThePokemonBattleSeminar_Case0 @ case 0
@@ -16175,7 +16175,7 @@ _080F4F38: .4byte 0x02021C40
 _080F4F3C: .4byte 0x02021C54
 _080F4F40: .4byte gSpeciesNames
 _080F4F44: .4byte 0x02021C68
-_080F4F48: .4byte 0x02039CFC
+_080F4F48: .4byte sTVShowState
 .LDoTVShowThePokemonBattleSeminar_Case1:
 	ldr r0, _080F4F80
 	adds r1, r5, #0
@@ -16205,7 +16205,7 @@ _080F4F84: .4byte 0x02021C54
 _080F4F88: .4byte gSpeciesNames
 _080F4F8C: .4byte 0x02021C68
 _080F4F90: .4byte gMoveNames
-_080F4F94: .4byte 0x02039CFC
+_080F4F94: .4byte sTVShowState
 .LDoTVShowThePokemonBattleSeminar_Case2:
 	ldr r0, _080F4FBC
 	ldrh r2, [r5, #6]
@@ -16236,20 +16236,20 @@ _080F4FCA:
 	strb r0, [r1]
 	b _080F508A
 	.align 2, 0
-_080F4FD4: .4byte 0x02039CFC
+_080F4FD4: .4byte sTVShowState
 _080F4FD8:
 	ldr r1, _080F4FE0
 	movs r0, #4
 	strb r0, [r1]
 	b _080F508A
 	.align 2, 0
-_080F4FE0: .4byte 0x02039CFC
+_080F4FE0: .4byte sTVShowState
 _080F4FE4:
 	ldr r0, _080F4FEC
 	strb r1, [r0]
 	b _080F508A
 	.align 2, 0
-_080F4FEC: .4byte 0x02039CFC
+_080F4FEC: .4byte sTVShowState
 .LDoTVShowThePokemonBattleSeminar_Case3:
 	ldr r0, _080F5014
 	ldrh r1, [r5, #8]
@@ -16304,7 +16304,7 @@ _080F5056:
 	.align 2, 0
 _080F5060: .4byte 0x02021C54
 _080F5064: .4byte gMoveNames
-_080F5068: .4byte 0x02039CFC
+_080F5068: .4byte sTVShowState
 .LDoTVShowThePokemonBattleSeminar_Case6:
 	ldr r0, _080F509C
 	ldrh r1, [r5, #0xe]
@@ -16366,7 +16366,7 @@ _080F50DC: .4byte 0x03005AEC
 _080F50E0: .4byte gSpecialVar_0x8004
 _080F50E4: .4byte 0x000027CC
 _080F50E8: .4byte gSpecialVar_Result
-_080F50EC: .4byte 0x02039CFC
+_080F50EC: .4byte sTVShowState
 _080F50F0: .4byte .LDoTVShowTrainerFanClubSpecial_JumpTable
 .LDoTVShowTrainerFanClubSpecial_JumpTable: @ jump table
 	.4byte .LDoTVShowTrainerFanClubSpecial_Case0 @ case 0
@@ -16397,7 +16397,7 @@ _080F50F0: .4byte .LDoTVShowTrainerFanClubSpecial_JumpTable
 _080F5134: .4byte 0x02021C40
 _080F5138: .4byte 0x02021C54
 _080F513C: .4byte 0x02021C68
-_080F5140: .4byte 0x02039CFC
+_080F5140: .4byte sTVShowState
 _080F5144:
 	cmp r1, #0x45
 	bls _080F5154
@@ -16406,7 +16406,7 @@ _080F5144:
 	strb r0, [r1]
 	b _080F51BE
 	.align 2, 0
-_080F5150: .4byte 0x02039CFC
+_080F5150: .4byte sTVShowState
 _080F5154:
 	cmp r1, #0x1d
 	bls _080F5164
@@ -16415,14 +16415,14 @@ _080F5154:
 	strb r0, [r1]
 	b _080F51BE
 	.align 2, 0
-_080F5160: .4byte 0x02039CFC
+_080F5160: .4byte sTVShowState
 _080F5164:
 	ldr r1, _080F516C
 	movs r0, #4
 	strb r0, [r1]
 	b _080F51BE
 	.align 2, 0
-_080F516C: .4byte 0x02039CFC
+_080F516C: .4byte sTVShowState
 .LDoTVShowTrainerFanClubSpecial_Case1_2_3_4:
 	ldr r0, _080F5194
 	adds r1, r4, #0
@@ -16441,7 +16441,7 @@ _080F516C: .4byte 0x02039CFC
 	.align 2, 0
 _080F5194: .4byte 0x02021C40
 _080F5198: .4byte 0x02021C54
-_080F519C: .4byte 0x02039CFC
+_080F519C: .4byte sTVShowState
 .LDoTVShowTrainerFanClubSpecial_Case5:
 	ldr r0, _080F51D0
 	adds r1, r4, #0
@@ -16503,7 +16503,7 @@ _080F5214: .4byte 0x03005AEC
 _080F5218: .4byte gSpecialVar_0x8004
 _080F521C: .4byte 0x000027CC
 _080F5220: .4byte gSpecialVar_Result
-_080F5224: .4byte 0x02039CFC
+_080F5224: .4byte sTVShowState
 _080F5228: .4byte .LDoTVShowTrainerFanClub_JumpTable1
 .LDoTVShowTrainerFanClub_JumpTable1: @ jump table
 	.4byte _080F525C @ case 0
@@ -16562,70 +16562,70 @@ _080F52BC:
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F52C4: .4byte 0x02039CFC
+_080F52C4: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case1:
 	ldr r1, _080F52D0
 	movs r0, #2
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F52D0: .4byte 0x02039CFC
+_080F52D0: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case2:
 	ldr r1, _080F52DC
 	movs r0, #3
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F52DC: .4byte 0x02039CFC
+_080F52DC: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case3:
 	ldr r1, _080F52E8
 	movs r0, #4
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F52E8: .4byte 0x02039CFC
+_080F52E8: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case4:
 	ldr r1, _080F52F4
 	movs r0, #5
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F52F4: .4byte 0x02039CFC
+_080F52F4: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case5:
 	ldr r1, _080F5300
 	movs r0, #6
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F5300: .4byte 0x02039CFC
+_080F5300: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case6:
 	ldr r1, _080F530C
 	movs r0, #7
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F530C: .4byte 0x02039CFC
+_080F530C: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case7:
 	ldr r1, _080F5318
 	movs r0, #8
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F5318: .4byte 0x02039CFC
+_080F5318: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case8:
 	ldr r1, _080F5324
 	movs r0, #9
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F5324: .4byte 0x02039CFC
+_080F5324: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case9:
 	ldr r1, _080F5330
 	movs r0, #0xa
 	strb r0, [r1]
 	b _080F5358
 	.align 2, 0
-_080F5330: .4byte 0x02039CFC
+_080F5330: .4byte sTVShowState
 .LDoTVShowTrainerFanClub_Case1_2_3_4_5_6_7_8_9_10:
 	movs r0, #0xb
 	strb r0, [r2]
@@ -16690,7 +16690,7 @@ _080F53AC: .4byte 0x03005AEC
 _080F53B0: .4byte gSpecialVar_0x8004
 _080F53B4: .4byte 0x000027CC
 _080F53B8: .4byte gSpecialVar_Result
-_080F53BC: .4byte 0x02039CFC
+_080F53BC: .4byte sTVShowState
 _080F53C0: .4byte .LDoTVShowSpotTheCuties_JumpTable1
 .LDoTVShowSpotTheCuties_JumpTable1: @ jump table
 	.4byte _080F5404 @ case 0
@@ -16727,7 +16727,7 @@ _080F5404:
 	.align 2, 0
 _080F5424: .4byte 0x02021C40
 _080F5428: .4byte 0x02021C54
-_080F542C: .4byte 0x02039CFC
+_080F542C: .4byte sTVShowState
 _080F5430:
 	cmp r1, #0x13
 	bhi _080F5440
@@ -16736,14 +16736,14 @@ _080F5430:
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F543C: .4byte 0x02039CFC
+_080F543C: .4byte sTVShowState
 _080F5440:
 	ldr r1, _080F5448
 	movs r0, #3
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5448: .4byte 0x02039CFC
+_080F5448: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case1_2_3:
 	ldr r0, _080F5470
 	adds r1, r4, #0
@@ -16762,7 +16762,7 @@ _080F5448: .4byte 0x02039CFC
 	.align 2, 0
 _080F5470: .4byte 0x02021C40
 _080F5474: .4byte 0x02021C54
-_080F5478: .4byte 0x02039CFC
+_080F5478: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case4:
 	ldr r0, _080F5498
 	adds r1, r4, #4
@@ -16812,70 +16812,70 @@ _080F5504:
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F550C: .4byte 0x02039CFC
+_080F550C: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case1_2_3_4:
 	ldr r1, _080F5518
 	movs r0, #6
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5518: .4byte 0x02039CFC
+_080F5518: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case5_6_7_8:
 	ldr r1, _080F5524
 	movs r0, #7
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5524: .4byte 0x02039CFC
+_080F5524: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case9_10_11_12:
 	ldr r1, _080F5530
 	movs r0, #8
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5530: .4byte 0x02039CFC
+_080F5530: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case13_14_15_16:
 	ldr r1, _080F553C
 	movs r0, #9
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F553C: .4byte 0x02039CFC
+_080F553C: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case17_18_19_20:
 	ldr r1, _080F5548
 	movs r0, #0xa
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5548: .4byte 0x02039CFC
+_080F5548: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case21:
 	ldr r1, _080F5554
 	movs r0, #0xb
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5554: .4byte 0x02039CFC
+_080F5554: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case22:
 	ldr r1, _080F5560
 	movs r0, #0xc
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5560: .4byte 0x02039CFC
+_080F5560: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case23:
 	ldr r1, _080F556C
 	movs r0, #0xd
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F556C: .4byte 0x02039CFC
+_080F556C: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case24:
 	ldr r1, _080F5578
 	movs r0, #0xe
 	strb r0, [r1]
 	b _080F5598
 	.align 2, 0
-_080F5578: .4byte 0x02039CFC
+_080F5578: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case5_6_7_8_9_10_11_12_13_14:
 	ldr r0, _080F558C
 	adds r1, r4, #4
@@ -16886,7 +16886,7 @@ _080F5578: .4byte 0x02039CFC
 	b _080F5598
 	.align 2, 0
 _080F558C: .4byte 0x02021C54
-_080F5590: .4byte 0x02039CFC
+_080F5590: .4byte sTVShowState
 .LDoTVShowSpotTheCuties_Case15:
 	bl TVShowDone
 _080F5598:
@@ -16935,7 +16935,7 @@ _080F55E4: .4byte 0x03005AEC
 _080F55E8: .4byte gSpecialVar_0x8004
 _080F55EC: .4byte 0x000027CC
 _080F55F0: .4byte gSpecialVar_Result
-_080F55F4: .4byte 0x02039CFC
+_080F55F4: .4byte sTVShowState
 _080F55F8: .4byte .LDoTVShowPokemonNewsBattleFrontier_JumpTable1
 .LDoTVShowPokemonNewsBattleFrontier_JumpTable1: @ jump table
 	.4byte _080F5648 @ case 0
@@ -17051,7 +17051,7 @@ _080F56E2:
 	b _080F583E
 	.align 2, 0
 _080F56FC: .4byte 0x02021C40
-_080F5700: .4byte 0x02039CFC
+_080F5700: .4byte sTVShowState
 .LDoTVShowPokemonNewsBattleFrontier_Case3_4:
 	ldr r0, _080F5720
 	adds r1, r5, #0
@@ -17066,7 +17066,7 @@ _080F5700: .4byte 0x02039CFC
 	b _080F583E
 	.align 2, 0
 _080F5720: .4byte 0x02021C40
-_080F5724: .4byte 0x02039CFC
+_080F5724: .4byte sTVShowState
 .LDoTVShowPokemonNewsBattleFrontier_Case1_5_6_7_8_9_10_11_12_13:
 	ldr r0, _080F5744
 	adds r1, r5, #0
@@ -17081,7 +17081,7 @@ _080F5724: .4byte 0x02039CFC
 	b _080F583E
 	.align 2, 0
 _080F5744: .4byte 0x02021C40
-_080F5748: .4byte 0x02039CFC
+_080F5748: .4byte sTVShowState
 .LDoTVShowPokemonNewsBattleFrontier_Case14:
 	ldr r0, _080F577C
 	ldrh r2, [r5, #4]
@@ -17162,7 +17162,7 @@ _080F57F4: .4byte 0x02021C40
 _080F57F8: .4byte gSpeciesNames
 _080F57FC: .4byte 0x02021C54
 _080F5800: .4byte 0x02021C68
-_080F5804: .4byte 0x02039CFC
+_080F5804: .4byte sTVShowState
 .LDoTVShowPokemonNewsBattleFrontier_Case17:
 	ldr r0, _080F5824
 	ldrh r2, [r5, #0xa]
@@ -17180,7 +17180,7 @@ _080F5816:
 	.align 2, 0
 _080F5824: .4byte 0x02021C40
 _080F5828: .4byte gSpeciesNames
-_080F582C: .4byte 0x02039CFC
+_080F582C: .4byte sTVShowState
 .LDoTVShowPokemonNewsBattleFrontier_Case18:
 	ldr r0, _080F5850
 	adds r1, r5, #0
@@ -17233,7 +17233,7 @@ _080F5888: .4byte 0x03005AEC
 _080F588C: .4byte gSpecialVar_0x8004
 _080F5890: .4byte 0x000027CC
 _080F5894: .4byte gSpecialVar_Result
-_080F5898: .4byte 0x02039CFC
+_080F5898: .4byte sTVShowState
 _080F589C: .4byte .LDoTVShowWhatsNo1InHoennToday_JumpTable1
 .LDoTVShowWhatsNo1InHoennToday_JumpTable1: @ jump table
 	.4byte _080F58C4 @ case 0
@@ -17275,49 +17275,49 @@ _080F5904:
 	strb r0, [r1]
 	b _080F598A
 	.align 2, 0
-_080F590C: .4byte 0x02039CFC
+_080F590C: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case1:
 	ldr r1, _080F5918
 	movs r0, #2
 	strb r0, [r1]
 	b _080F598A
 	.align 2, 0
-_080F5918: .4byte 0x02039CFC
+_080F5918: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case2:
 	ldr r1, _080F5924
 	movs r0, #3
 	strb r0, [r1]
 	b _080F598A
 	.align 2, 0
-_080F5924: .4byte 0x02039CFC
+_080F5924: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case3:
 	ldr r1, _080F5930
 	movs r0, #4
 	strb r0, [r1]
 	b _080F598A
 	.align 2, 0
-_080F5930: .4byte 0x02039CFC
+_080F5930: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case4:
 	ldr r1, _080F593C
 	movs r0, #5
 	strb r0, [r1]
 	b _080F598A
 	.align 2, 0
-_080F593C: .4byte 0x02039CFC
+_080F593C: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case5:
 	ldr r1, _080F5948
 	movs r0, #6
 	strb r0, [r1]
 	b _080F598A
 	.align 2, 0
-_080F5948: .4byte 0x02039CFC
+_080F5948: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case6:
 	ldr r1, _080F5954
 	movs r0, #7
 	strb r0, [r1]
 	b _080F598A
 	.align 2, 0
-_080F5954: .4byte 0x02039CFC
+_080F5954: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case1_2_3_4_5_6_7:
 	ldr r0, _080F5974
 	adds r1, r4, #0
@@ -17332,7 +17332,7 @@ _080F5954: .4byte 0x02039CFC
 	b _080F598A
 	.align 2, 0
 _080F5974: .4byte 0x02021C40
-_080F5978: .4byte 0x02039CFC
+_080F5978: .4byte sTVShowState
 .LDoTVShowWhatsNo1InHoennToday_Case8:
 	ldr r0, _080F599C
 	adds r1, r4, #0
@@ -17459,7 +17459,7 @@ _080F5A4C: .4byte 0x03005AEC
 _080F5A50: .4byte gSpecialVar_0x8004
 _080F5A54: .4byte 0x000027CC
 _080F5A58: .4byte gSpecialVar_Result
-_080F5A5C: .4byte 0x02039CFC
+_080F5A5C: .4byte sTVShowState
 _080F5A60: .4byte .LDoTVShowSecretBaseSecrets_JumpTable
 .LDoTVShowSecretBaseSecrets_JumpTable: @ jump table
 	.4byte .LDoTVShowSecretBaseSecrets_Case0 @ case 0
@@ -17527,7 +17527,7 @@ _080F5A60: .4byte .LDoTVShowSecretBaseSecrets_JumpTable
 	.align 2, 0
 _080F5B3C: .4byte 0x02021C40
 _080F5B40: .4byte 0x02021C54
-_080F5B44: .4byte 0x02039CFC
+_080F5B44: .4byte sTVShowState
 _080F5B48:
 	movs r0, #1
 	strb r0, [r5, #0x12]
@@ -17541,7 +17541,7 @@ _080F5B48:
 	ldrb r1, [r4]
 	b _080F5C42
 	.align 2, 0
-_080F5B64: .4byte 0x02039CFD
+_080F5B64: .4byte sTVSecretBaseSecretsRandomValues
 .LDoTVShowSecretBaseSecrets_Case1:
 	ldr r0, _080F5B88
 	adds r1, r5, #0
@@ -17569,7 +17569,7 @@ _080F5B8C:
 	movs r1, #1
 	b _080F5C44
 	.align 2, 0
-_080F5B9C: .4byte 0x02039CFD
+_080F5B9C: .4byte sTVSecretBaseSecretsRandomValues
 _080F5BA0:
 	adds r0, r5, #0
 	movs r1, #0
@@ -17599,7 +17599,7 @@ _080F5BCE:
 	ldrb r1, [r7, #1]
 	b _080F5C42
 	.align 2, 0
-_080F5BD8: .4byte 0x02039CFD
+_080F5BD8: .4byte sTVSecretBaseSecretsRandomValues
 _080F5BDC: .4byte 0x0000FFFE
 .LDoTVShowSecretBaseSecrets_Case2:
 	ldr r0, _080F5C00
@@ -17619,7 +17619,7 @@ _080F5BF8:
 	b _080F5D36
 	.align 2, 0
 _080F5C00: .4byte 0x02021C54
-_080F5C04: .4byte 0x02039CFC
+_080F5C04: .4byte sTVShowState
 _080F5C08:
 	movs r4, #0
 	ldr r7, _080F5C50
@@ -17659,9 +17659,9 @@ _080F5C44:
 	strb r0, [r1]
 	b _080F5D36
 	.align 2, 0
-_080F5C50: .4byte 0x02039CFD
+_080F5C50: .4byte sTVSecretBaseSecretsRandomValues
 _080F5C54: .4byte 0x0000FFFE
-_080F5C58: .4byte 0x02039CFC
+_080F5C58: .4byte sTVShowState
 .LDoTVShowSecretBaseSecrets_Case3:
 	ldr r0, _080F5C84
 	adds r1, r5, #4
@@ -17683,7 +17683,7 @@ _080F5C58: .4byte 0x02039CFC
 	.align 2, 0
 _080F5C84: .4byte 0x02021C40
 _080F5C88: .4byte 0x02021C54
-_080F5C8C: .4byte 0x02039CFC
+_080F5C8C: .4byte sTVShowState
 _080F5C90:
 	cmp r0, #0x64
 	bhi _080F5CA0
@@ -17692,14 +17692,14 @@ _080F5C90:
 	strb r0, [r1]
 	b _080F5D36
 	.align 2, 0
-_080F5C9C: .4byte 0x02039CFC
+_080F5C9C: .4byte sTVShowState
 _080F5CA0:
 	ldr r1, _080F5CA8
 	movs r0, #6
 	strb r0, [r1]
 	b _080F5D36
 	.align 2, 0
-_080F5CA8: .4byte 0x02039CFC
+_080F5CA8: .4byte sTVShowState
 .LDoTVShowSecretBaseSecrets_Case4_5_6:
 	ldr r0, _080F5CC8
 	adds r1, r5, #4
@@ -17715,7 +17715,7 @@ _080F5CA8: .4byte 0x02039CFC
 	.align 2, 0
 _080F5CC8: .4byte 0x02021C40
 _080F5CCC: .4byte 0x02021C54
-_080F5CD0: .4byte 0x02039CFC
+_080F5CD0: .4byte sTVShowState
 .LDoTVShowSecretBaseSecrets_Case7:
 	ldr r0, _080F5CEC
 	adds r1, r5, #4
@@ -17748,7 +17748,7 @@ _080F5CF0: .4byte 0x02021C54
 	b _080F5D36
 	.align 2, 0
 _080F5D14: .4byte 0x02021C54
-_080F5D18: .4byte 0x02039CFC
+_080F5D18: .4byte sTVShowState
 .LDoTVShowSecretBaseSecrets_Case20:
 	adds r0, r5, #0
 	adds r0, #0x22
@@ -17816,7 +17816,7 @@ _080F5D88: .4byte 0x03005AEC
 _080F5D8C: .4byte gSpecialVar_0x8004
 _080F5D90: .4byte 0x000027CC
 _080F5D94: .4byte gSpecialVar_Result
-_080F5D98: .4byte 0x02039CFC
+_080F5D98: .4byte sTVShowState
 _080F5D9C: .4byte .LDoTVShowSafariFanClub_JumpTable
 .LDoTVShowSafariFanClub_JumpTable: @ jump table
 	.4byte .LDoTVShowSafariFanClub_Case0 @ case 0
@@ -17864,14 +17864,14 @@ _080F5DE2:
 	b _080F5EB8
 	.align 2, 0
 _080F5E08: .4byte 0x02021C40
-_080F5E0C: .4byte 0x02039CFC
+_080F5E0C: .4byte sTVShowState
 _080F5E10:
 	ldr r1, _080F5E18
 	movs r0, #2
 	strb r0, [r1]
 	b _080F5EB8
 	.align 2, 0
-_080F5E18: .4byte 0x02039CFC
+_080F5E18: .4byte sTVShowState
 .LDoTVShowSafariFanClub_Case2:
 	ldrb r1, [r4, #3]
 	movs r0, #1
@@ -17881,7 +17881,7 @@ _080F5E18: .4byte 0x02039CFC
 	strb r0, [r1]
 	b _080F5EB8
 	.align 2, 0
-_080F5E2C: .4byte 0x02039CFC
+_080F5E2C: .4byte sTVShowState
 .LDoTVShowSafariFanClub_Case3:
 	movs r0, #4
 	strb r0, [r2]
@@ -17915,14 +17915,14 @@ _080F5E64:
 	b _080F5EB8
 	.align 2, 0
 _080F5E6C: .4byte 0x02021C40
-_080F5E70: .4byte 0x02039CFC
+_080F5E70: .4byte sTVShowState
 _080F5E74:
 	ldr r1, _080F5E7C
 	movs r0, #7
 	strb r0, [r1]
 	b _080F5EB8
 	.align 2, 0
-_080F5E7C: .4byte 0x02039CFC
+_080F5E7C: .4byte sTVShowState
 .LDoTVShowSafariFanClub_Case7:
 	ldrb r1, [r4, #3]
 	movs r0, #1
@@ -17932,7 +17932,7 @@ _080F5E7C: .4byte 0x02039CFC
 	strb r0, [r1]
 	b _080F5EB8
 	.align 2, 0
-_080F5E90: .4byte 0x02039CFC
+_080F5E90: .4byte sTVShowState
 .LDoTVShowSafariFanClub_Case8:
 	movs r0, #9
 	strb r0, [r2]
@@ -17948,7 +17948,7 @@ _080F5E90: .4byte 0x02039CFC
 	b _080F5EB8
 	.align 2, 0
 _080F5EAC: .4byte 0x02021C40
-_080F5EB0: .4byte 0x02039CFC
+_080F5EB0: .4byte sTVShowState
 .LDoTVShowSafariFanClub_Case10:
 	bl TVShowDone
 _080F5EB8:
@@ -17994,7 +17994,7 @@ _080F5F00: .4byte 0x03005AEC
 _080F5F04: .4byte gSpecialVar_0x8004
 _080F5F08: .4byte 0x000027CC
 _080F5F0C: .4byte gSpecialVar_Result
-_080F5F10: .4byte 0x02039CFC
+_080F5F10: .4byte sTVShowState
 _080F5F14:
 	cmp r5, #3
 	beq _080F5F48
@@ -18068,7 +18068,7 @@ TVShowDone: @ 0x080F5F74
 	bx lr
 	.align 2, 0
 _080F5F9C: .4byte gSpecialVar_Result
-_080F5FA0: .4byte 0x02039CFC
+_080F5FA0: .4byte sTVShowState
 _080F5FA4: .4byte 0x03005AEC
 _080F5FA8: .4byte gSpecialVar_0x8004
 _080F5FAC: .4byte 0x000027CD
@@ -18081,6 +18081,6 @@ ResetTVShowState: @ 0x080F5FB0
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080F5FB8: .4byte 0x02039CFC
+_080F5FB8: .4byte sTVShowState
 	thumb_func_end ResetTVShowState
 
