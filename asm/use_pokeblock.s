@@ -26,9 +26,9 @@ ChooseMonToGivePokeblock: @ 0x08166010
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166040: .4byte 0x0203B978
+_08166040: .4byte sMenu
 _08166044: .4byte 0x00008058
-_08166048: .4byte 0x0203B95C
+_08166048: .4byte sInfo
 _0816604C: .4byte 0x00007FD0
 _08166050: .4byte LoadUsePokeblockMenu
 _08166054: .4byte CB2_UsePokeblockMenu + 1
@@ -74,13 +74,13 @@ _08166090:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081660A8: .4byte 0x0203B978
+_081660A8: .4byte sMenu
 _081660AC: .4byte 0x00008058
-_081660B0: .4byte 0x0203B95C
+_081660B0: .4byte sInfo
 _081660B4: .4byte 0x00007FD0
-_081660B8: .4byte 0x0203B964
-_081660BC: .4byte 0x0203B960
-_081660C0: .4byte 0x0203B968
+_081660B8: .4byte sPokeblock
+_081660BC: .4byte sExitCallback
+_081660C0: .4byte gPokeblockMonId
 _081660C4: .4byte LoadUsePokeblockMenu
 _081660C8: .4byte CB2_ReturnToUsePokeblockMenu + 1
 	thumb_func_end CB2_ReturnAndChooseMonToGivePokeblock
@@ -115,7 +115,7 @@ _081660FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166104: .4byte 0x0203B95C
+_08166104: .4byte sInfo
 _08166108: .4byte ShowUsePokeblockMenu
 _0816610C: .4byte CB2_ShowUsePokeblockMenuForResults
 	thumb_func_end CB2_ReturnToUsePokeblockMenu_Return
@@ -150,7 +150,7 @@ CB2_UsePokeblockMenu_Return: @ 0x08166138
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166148: .4byte 0x0203B95C
+_08166148: .4byte sInfo
 	thumb_func_end CB2_UsePokeblockMenu_Return
 
 	thumb_func_start VBlankCB_UsePokeblockMenu
@@ -168,7 +168,7 @@ VBlankCB_UsePokeblockMenu: @ 0x0816614C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166170: .4byte 0x0203B978
+_08166170: .4byte sMenu
 _08166174: .4byte 0x00007C58
 	thumb_func_end VBlankCB_UsePokeblockMenu
 
@@ -182,7 +182,7 @@ SetUsePokeblockCallback: @ 0x08166178
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_08166188: .4byte 0x0203B95C
+_08166188: .4byte sInfo
 	thumb_func_end SetUsePokeblockCallback
 
 	thumb_func_start LoadUsePokeblockMenu
@@ -204,7 +204,7 @@ _081661A0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081661AC: .4byte 0x0203B95C
+_081661AC: .4byte sInfo
 _081661B0: .4byte .LLoadUsePokeblockMenu_JumpTable
 .LLoadUsePokeblockMenu_JumpTable: @ jump table
 	.4byte .LLoadUsePokeblockMenu_Case0 @ case 0
@@ -236,7 +236,7 @@ _081661B0: .4byte .LLoadUsePokeblockMenu_JumpTable
 	bl ConditionGraph_Init
 	b _08166348
 	.align 2, 0
-_0816620C: .4byte 0x0203B978
+_0816620C: .4byte sMenu
 _08166210: .4byte 0x00007B10
 _08166214: .4byte 0x00007C58
 .LLoadUsePokeblockMenu_Case1:
@@ -313,7 +313,7 @@ _0816628C: .4byte 0x03002350
 	bne _08166362
 	b _08166348
 	.align 2, 0
-_081662BC: .4byte 0x0203B978
+_081662BC: .4byte sMenu
 _081662C0: .4byte 0x00007B0E
 .LLoadUsePokeblockMenu_Case10:
 	ldr r1, [r2]
@@ -331,7 +331,7 @@ _081662C0: .4byte 0x00007B0E
 	bl ConditionGraph_InitResetScanline
 	b _08166348
 	.align 2, 0
-_081662E4: .4byte 0x0203B978
+_081662E4: .4byte sMenu
 _081662E8: .4byte 0x00007C58
 _081662EC: .4byte 0x00007C6C
 .LLoadUsePokeblockMenu_Case12:
@@ -352,7 +352,7 @@ _081662EC: .4byte 0x00007C6C
 	bl ConditionGraph_SetNewPositions
 	b _08166348
 	.align 2, 0
-_08166314: .4byte 0x0203B978
+_08166314: .4byte sMenu
 _08166318: .4byte 0x00007C58
 .LLoadUsePokeblockMenu_Case13:
 	ldr r0, _0816632C
@@ -362,7 +362,7 @@ _08166318: .4byte 0x00007C58
 	bl ConditionGraph_Update
 	b _08166348
 	.align 2, 0
-_0816632C: .4byte 0x0203B978
+_0816632C: .4byte sMenu
 _08166330: .4byte 0x00007C58
 .LLoadUsePokeblockMenu_Case14:
 	movs r0, #0
@@ -382,7 +382,7 @@ _0816634C:
 	strb r0, [r1]
 	b _08166362
 	.align 2, 0
-_08166358: .4byte 0x0203B95C
+_08166358: .4byte sInfo
 .LLoadUsePokeblockMenu_Case15:
 	ldr r0, _0816636C
 	bl SetUsePokeblockCallback
@@ -409,7 +409,7 @@ ShowUsePokeblockMenu: @ 0x08166370
 	beq _081663CC
 	b _0816641C
 	.align 2, 0
-_08166388: .4byte 0x0203B95C
+_08166388: .4byte sInfo
 _0816638C:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -482,7 +482,7 @@ _0816641C:
 	bx r0
 	.align 2, 0
 _08166424: .4byte gPaletteFade
-_08166428: .4byte 0x0203B978
+_08166428: .4byte sMenu
 _0816642C: .4byte 0x00007B1C
 _08166430: .4byte 0x00008041
 _08166434: .4byte 0x00008040
@@ -507,7 +507,7 @@ _08166450:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816645C: .4byte 0x0203B95C
+_0816645C: .4byte sInfo
 _08166460: .4byte .LUsePokeblockMenu_JumpTable
 .LUsePokeblockMenu_JumpTable: @ jump table
 	.4byte .LUsePokeblockMenu_Case0 @ case 0
@@ -541,9 +541,9 @@ _08166460: .4byte .LUsePokeblockMenu_JumpTable
 	b _08166618
 	.align 2, 0
 _081664B4: .4byte 0x03002360
-_081664B8: .4byte 0x0203B978
+_081664B8: .4byte sMenu
 _081664BC: .4byte 0x00007B1C
-_081664C0: .4byte 0x0203B95C
+_081664C0: .4byte sInfo
 _081664C4:
 	movs r0, #0x80
 	ands r0, r1
@@ -564,9 +564,9 @@ _081664C4:
 	movs r1, #1
 	b _08166618
 	.align 2, 0
-_081664F0: .4byte 0x0203B978
+_081664F0: .4byte sMenu
 _081664F4: .4byte 0x00007B1C
-_081664F8: .4byte 0x0203B95C
+_081664F8: .4byte sInfo
 _081664FC:
 	ldrh r1, [r2, #0x2e]
 	movs r0, #2
@@ -581,7 +581,7 @@ _081664FC:
 	movs r1, #3
 	b _08166618
 	.align 2, 0
-_08166518: .4byte 0x0203B95C
+_08166518: .4byte sInfo
 _0816651C:
 	movs r0, #1
 	ands r0, r1
@@ -608,9 +608,9 @@ _08166526:
 	movs r1, #3
 	b _08166618
 	.align 2, 0
-_0816654C: .4byte 0x0203B978
+_0816654C: .4byte sMenu
 _08166550: .4byte 0x00008041
-_08166554: .4byte 0x0203B95C
+_08166554: .4byte sInfo
 _08166558:
 	ldr r0, _08166564
 	ldr r0, [r0]
@@ -618,7 +618,7 @@ _08166558:
 	movs r1, #5
 	b _08166618
 	.align 2, 0
-_08166564: .4byte 0x0203B95C
+_08166564: .4byte sInfo
 .LUsePokeblockMenu_Case1:
 	ldr r0, _08166588
 	ldr r0, [r0]
@@ -635,9 +635,9 @@ _08166564: .4byte 0x0203B95C
 	adds r0, #0x50
 	b _08166618
 	.align 2, 0
-_08166588: .4byte 0x0203B978
+_08166588: .4byte sMenu
 _0816658C: .4byte 0x00008044
-_08166590: .4byte 0x0203B95C
+_08166590: .4byte sInfo
 .LUsePokeblockMenu_Case3:
 	ldr r0, _0816659C
 	bl SetUsePokeblockCallback
@@ -654,7 +654,7 @@ _0816659C: .4byte CloseUsePokeblockMenu
 	strb r0, [r1]
 	b .LUsePokeblockMenu_Case2_4
 	.align 2, 0
-_081665B4: .4byte 0x0203B95C
+_081665B4: .4byte sInfo
 .LUsePokeblockMenu_Case6:
 	bl HandleAskUsePokeblockInput
 	lsls r0, r0, #0x18
@@ -684,7 +684,7 @@ _081665D8:
 	movs r1, #7
 	b _08166618
 	.align 2, 0
-_081665F0: .4byte 0x0203B95C
+_081665F0: .4byte sInfo
 _081665F4:
 	ldr r0, _081665FC
 	bl SetUsePokeblockCallback
@@ -711,7 +711,7 @@ _08166618:
 	bx r0
 	.align 2, 0
 _08166620: .4byte 0x03002360
-_08166624: .4byte 0x0203B95C
+_08166624: .4byte sInfo
 	thumb_func_end UsePokeblockMenu
 
 	thumb_func_start FeedPokeblockToMon
@@ -728,7 +728,7 @@ FeedPokeblockToMon: @ 0x08166628
 	beq _08166694
 	b _081666E0
 	.align 2, 0
-_08166640: .4byte 0x0203B95C
+_08166640: .4byte sInfo
 _08166644:
 	ldr r0, _08166680
 	ldr r0, [r0]
@@ -759,11 +759,11 @@ _08166644:
 	strb r0, [r1]
 	b _081666E0
 	.align 2, 0
-_08166680: .4byte 0x0203B978
+_08166680: .4byte sMenu
 _08166684: .4byte 0x00008041
-_08166688: .4byte 0x0203B968
-_0816668C: .4byte 0x0203B960
-_08166690: .4byte 0x0203B964
+_08166688: .4byte gPokeblockMonId
+_0816668C: .4byte sExitCallback
+_08166690: .4byte sPokeblock
 _08166694:
 	ldr r0, _081666E8
 	ldrb r1, [r0, #7]
@@ -803,10 +803,10 @@ _081666E0:
 	bx r0
 	.align 2, 0
 _081666E8: .4byte gPaletteFade
-_081666EC: .4byte 0x0203B96C
-_081666F0: .4byte 0x0203B970
-_081666F4: .4byte 0x0203B974
-_081666F8: .4byte 0x0203B978
+_081666EC: .4byte sGraph_Tilemap
+_081666F0: .4byte sGraph_Gfx
+_081666F4: .4byte sMonFrame_TilemapPtr
+_081666F8: .4byte sMenu
 _081666FC: .4byte 0x03002360
 _08166700: .4byte CB2_ReturnAndChooseMonToGivePokeblock
 	thumb_func_end FeedPokeblockToMon
@@ -830,7 +830,7 @@ _08166718:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08166724: .4byte 0x0203B95C
+_08166724: .4byte sInfo
 _08166728: .4byte .LShowUsePokeblockMenuForResults_JumpTable
 .LShowUsePokeblockMenuForResults_JumpTable: @ jump table
 	.4byte .LShowUsePokeblockMenuForResults_Case0 @ case 0
@@ -857,9 +857,9 @@ _08166728: .4byte .LShowUsePokeblockMenuForResults_JumpTable
 	ldr r1, [r4]
 	b _081667EE
 	.align 2, 0
-_08166768: .4byte 0x0203B978
+_08166768: .4byte sMenu
 _0816676C: .4byte 0x00008041
-_08166770: .4byte 0x0203B968
+_08166770: .4byte gPokeblockMonId
 _08166774:
 	ldr r0, [r4]
 	adds r0, #0x50
@@ -883,9 +883,9 @@ _08166774:
 	strb r1, [r0]
 	b .LShowUsePokeblockMenuForResults_Case2
 	.align 2, 0
-_081667A0: .4byte 0x0203B978
+_081667A0: .4byte sMenu
 _081667A4: .4byte 0x00008044
-_081667A8: .4byte 0x0203B95C
+_081667A8: .4byte sInfo
 .LShowUsePokeblockMenuForResults_Case3:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -924,7 +924,7 @@ _081667EE:
 	b .LShowUsePokeblockMenuForResults_Case2
 	.align 2, 0
 _081667F8: .4byte VBlankCB_UsePokeblockMenu
-_081667FC: .4byte 0x0203B95C
+_081667FC: .4byte sInfo
 .LShowUsePokeblockMenuForResults_Case6:
 	ldr r0, _0816682C
 	ldrb r1, [r0, #7]
@@ -948,7 +948,7 @@ _081667FC: .4byte 0x0203B95C
 	bx r0
 	.align 2, 0
 _0816682C: .4byte gPaletteFade
-_08166830: .4byte 0x0203B978
+_08166830: .4byte sMenu
 _08166834: .4byte 0x00007B1C
 _08166838: .4byte ShowPokeblockResults
 _0816683C: .4byte CB2_UsePokeblockMenu + 1
@@ -972,7 +972,7 @@ _08166852:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0816685C: .4byte 0x0203B95C
+_0816685C: .4byte sInfo
 _08166860: .4byte .LShowPokeblockResults_JumpTable
 .LShowPokeblockResults_JumpTable: @ jump table
 	.4byte .LShowPokeblockResults_Case0 @ case 0
@@ -1005,7 +1005,7 @@ _08166860: .4byte .LShowPokeblockResults_JumpTable
 	b _081669B6
 	.align 2, 0
 _081668A8: .4byte gPlayerParty
-_081668AC: .4byte 0x0203B978
+_081668AC: .4byte sMenu
 _081668B0: .4byte 0x00008041
 _081668B4: .4byte 0x00007B1C
 .LShowPokeblockResults_Case1:
@@ -1049,8 +1049,8 @@ _081668C8: .4byte 0x03002360
 	ldr r1, [r6]
 	b _081669B8
 	.align 2, 0
-_0816690C: .4byte 0x0203B95C
-_08166910: .4byte 0x0203B978
+_0816690C: .4byte sInfo
+_08166910: .4byte sMenu
 _08166914: .4byte 0x00007CA8
 _08166918: .4byte 0x00007C58
 _0816691C: .4byte 0x00007FB3
@@ -1103,13 +1103,13 @@ _08166978:
 	ldr r1, [r1]
 	b _081669B8
 	.align 2, 0
-_08166984: .4byte 0x0203B978
+_08166984: .4byte sMenu
 _08166988: .4byte 0x00007C58
 _0816698C: .4byte 0x00008041
 _08166990: .4byte 0x00008040
 _08166994: .4byte 0x00007FB3
 _08166998: .4byte 0x00007B1C
-_0816699C: .4byte 0x0203B95C
+_0816699C: .4byte sInfo
 .LShowPokeblockResults_Case4:
 	ldr r1, [r5]
 	adds r1, #0x52
@@ -1172,7 +1172,7 @@ CloseUsePokeblockMenu: @ 0x081669F8
 	beq _08166A22
 	b _08166B24
 	.align 2, 0
-_08166A14: .4byte 0x0203B95C
+_08166A14: .4byte sInfo
 _08166A18:
 	cmp r1, #2
 	beq _08166A4C
@@ -1303,15 +1303,15 @@ _08166B24:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166B2C: .4byte 0x0203B978
+_08166B2C: .4byte sMenu
 _08166B30: .4byte 0x00007B1C
 _08166B34: .4byte 0x00007B06
 _08166B38: .4byte 0x020205AC
 _08166B3C: .4byte 0x00007B44
 _08166B40: .4byte 0x00007B10
-_08166B44: .4byte 0x0203B96C
-_08166B48: .4byte 0x0203B970
-_08166B4C: .4byte 0x0203B974
+_08166B44: .4byte sGraph_Tilemap
+_08166B48: .4byte sGraph_Gfx
+_08166B4C: .4byte sMonFrame_TilemapPtr
 	thumb_func_end CloseUsePokeblockMenu
 
 	thumb_func_start AskUsePokeblock
@@ -1374,7 +1374,7 @@ AskUsePokeblock: @ 0x08166B50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166BD8: .4byte 0x0203B978
+_08166BD8: .4byte sMenu
 _08166BDC: .4byte 0x00008041
 _08166BE0: .4byte gPlayerParty
 _08166BE4: .4byte sText_GetsAPokeBlockQuestion
@@ -1481,7 +1481,7 @@ _08166C90:
 	bl Pokeblock_BufferEnhancedStatText
 	b _08166CC4
 	.align 2, 0
-_08166CAC: .4byte 0x0203B95C
+_08166CAC: .4byte sInfo
 _08166CB0: .4byte 0x02021C7C
 _08166CB4:
 	ldr r0, _08166CE0
@@ -1504,7 +1504,7 @@ _08166CC4:
 	bx r0
 	.align 2, 0
 _08166CE0: .4byte 0x02021C7C
-_08166CE4: .4byte 0x0203B95C
+_08166CE4: .4byte sInfo
 	thumb_func_end PrintFirstEnhancement
 
 	thumb_func_start TryPrintNextEnhancement
@@ -1537,7 +1537,7 @@ _08166CF8:
 	bne _08166D2A
 	b _08166CF8
 	.align 2, 0
-_08166D20: .4byte 0x0203B95C
+_08166D20: .4byte sInfo
 _08166D24:
 	strb r4, [r1]
 	movs r0, #0
@@ -1788,7 +1788,7 @@ _08166EF4:
 	bx r0
 	.align 2, 0
 _08166F00: .4byte sConditionToMonData
-_08166F04: .4byte 0x0203B95C
+_08166F04: .4byte sInfo
 	thumb_func_end AddPokeblockToConditions
 
 	thumb_func_start CalculateConditionEnhancements
@@ -1846,10 +1846,10 @@ _08166F48:
 	bx r0
 	.align 2, 0
 _08166F74: .4byte gPlayerParty
-_08166F78: .4byte 0x0203B978
+_08166F78: .4byte sMenu
 _08166F7C: .4byte 0x00008041
 _08166F80: .4byte 0x00007FB9
-_08166F84: .4byte 0x0203B95C
+_08166F84: .4byte sInfo
 	thumb_func_end CalculateConditionEnhancements
 
 	thumb_func_start CalculatePokeblockEffectiveness
@@ -1890,8 +1890,8 @@ CalculatePokeblockEffectiveness: @ 0x08166F88
 	movs r0, #1
 	b _08166FDE
 	.align 2, 0
-_08166FD0: .4byte 0x0203B95C
-_08166FD4: .4byte 0x0203B96A
+_08166FD0: .4byte sInfo
+_08166FD4: .4byte gPokeblockGain
 _08166FD8:
 	cmp r0, #0
 	bge _08167054
@@ -1965,7 +1965,7 @@ _08167054:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08167064: .4byte 0x0203B95C
+_08167064: .4byte sInfo
 _08167068: .4byte sConditionToFlavor
 	thumb_func_end CalculatePokeblockEffectiveness
 
@@ -1993,7 +1993,7 @@ IsSheenMaxed: @ 0x0816706C
 	movs r0, #0
 	b _081670A2
 	.align 2, 0
-_08167098: .4byte 0x0203B978
+_08167098: .4byte sMenu
 _0816709C: .4byte 0x00008041
 _081670A0:
 	movs r0, #1
@@ -2165,7 +2165,7 @@ _081671B0:
 	.align 2, 0
 _081671C4: .4byte sSpriteSheet_UpDown
 _081671C8: .4byte sSpritePalette_UpDown
-_081671CC: .4byte 0x0203B95C
+_081671CC: .4byte sInfo
 _081671D0: .4byte sUpDownCoordsOnGraph
 _081671D4: .4byte 0x020205C8
 _081671D8: .4byte sSpriteTemplate_UpDown
@@ -2210,7 +2210,7 @@ _0816721C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08167220: .4byte 0x0203B95C
+_08167220: .4byte sInfo
 	thumb_func_end SpriteCB_UpDown
 
 	thumb_func_start LoadPartyInfo
@@ -2221,7 +2221,7 @@ LoadPartyInfo: @ 0x08167224
 	ldr r6, _08167230
 	b _08167276
 	.align 2, 0
-_08167230: .4byte 0x0203B978
+_08167230: .4byte sMenu
 _08167234:
 	movs r0, #0x64
 	muls r0, r4, r0
@@ -2282,7 +2282,7 @@ _081672A4: .4byte gPlayerParty
 _081672A8: .4byte 0x00007FB8
 _081672AC: .4byte 0x00007FB9
 _081672B0: .4byte 0x00007FBA
-_081672B4: .4byte 0x0203B978
+_081672B4: .4byte sMenu
 _081672B8: .4byte 0x00008041
 _081672BC: .4byte 0x00008040
 	thumb_func_end LoadPartyInfo
@@ -2343,7 +2343,7 @@ _08167314:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816732C: .4byte 0x0203B978
+_0816732C: .4byte sMenu
 _08167330: .4byte 0x00008041
 _08167334: .4byte 0x00007FB3
 _08167338: .4byte 0x00007FB4
@@ -2438,7 +2438,7 @@ LoadMonInfo: @ 0x08167340
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081673F0: .4byte 0x0203B978
+_081673F0: .4byte sMenu
 _081673F4: .4byte 0x00007FB8
 _081673F8: .4byte 0x00007FB9
 _081673FC: .4byte 0x00007B4D
@@ -2518,7 +2518,7 @@ UpdateMonPic: @ 0x0816740C
 	strb r1, [r0]
 	b _08167546
 	.align 2, 0
-_081674A0: .4byte 0x0203B978
+_081674A0: .4byte sMenu
 _081674A4: .4byte 0x00007B10
 _081674A8: .4byte 0x00007B12
 _081674AC: .4byte 0x00007B14
@@ -2676,7 +2676,7 @@ _081675B0:
 	str r1, [r0]
 	b _0816760C
 	.align 2, 0
-_081675EC: .4byte 0x0203B978
+_081675EC: .4byte sMenu
 _081675F0: .4byte 0x00008040
 _081675F4: .4byte 0x020205AC
 _081675F8: .4byte 0x00007B06
@@ -2739,7 +2739,7 @@ _0816762C:
 	.align 2, 0
 _08167668: .4byte 0x00007B06
 _0816766C: .4byte 0x00008040
-_08167670: .4byte 0x0203B978
+_08167670: .4byte sMenu
 _08167674: .4byte 0x020205AC
 _08167678:
 	ldr r0, [r5]
@@ -2801,7 +2801,7 @@ _0816768E:
 	.align 2, 0
 _081676E8: .4byte 0x00007B06
 _081676EC: .4byte SpriteCB_SelectionIconCancel
-_081676F0: .4byte 0x0203B978
+_081676F0: .4byte sMenu
 _081676F4: .4byte 0x020205AC
 _081676F8:
 	ldr r0, _0816772C
@@ -2828,7 +2828,7 @@ _08167706:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816772C: .4byte 0x0203B978
+_0816772C: .4byte sMenu
 _08167730: .4byte 0x00007B06
 	thumb_func_end LoadAndCreateSelectionIcons
 
@@ -2851,7 +2851,7 @@ _08167748:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08167754: .4byte 0x0203B978
+_08167754: .4byte sMenu
 _08167758: .4byte 0x00008048
 _0816775C: .4byte .LLoadUsePokeblockMenuGfx_JumpTable
 .LLoadUsePokeblockMenuGfx_JumpTable: @ jump table
@@ -2933,16 +2933,16 @@ _08167804: .4byte 0x0000040B
 	str r0, [r5]
 	b _08167982
 	.align 2, 0
-_08167830: .4byte 0x0203B970
-_08167834: .4byte 0x0203B96C
-_08167838: .4byte 0x0203B974
+_08167830: .4byte sGraph_Gfx
+_08167834: .4byte sGraph_Tilemap
+_08167838: .4byte sMonFrame_TilemapPtr
 .LLoadUsePokeblockMenuGfx_Case2:
 	ldr r0, _08167844
 	ldr r1, _08167848
 	b _081678A4
 	.align 2, 0
 _08167844: .4byte sMonFrame_Tilemap
-_08167848: .4byte 0x0203B974
+_08167848: .4byte sMonFrame_TilemapPtr
 .LLoadUsePokeblockMenuGfx_Case3:
 	ldr r1, _0816785C
 	movs r0, #3
@@ -2962,7 +2962,7 @@ _0816785C: .4byte sMonFrame_Gfx
 	bl LoadBgTilemap
 	b _08167982
 	.align 2, 0
-_08167874: .4byte 0x0203B974
+_08167874: .4byte sMonFrame_TilemapPtr
 .LLoadUsePokeblockMenuGfx_Case5:
 	ldr r0, _08167890
 	movs r1, #0xd0
@@ -2977,7 +2977,7 @@ _08167874: .4byte 0x0203B974
 	b _08167982
 	.align 2, 0
 _08167890: .4byte sMonFrame_Pal
-_08167894: .4byte 0x0203B978
+_08167894: .4byte sMenu
 _08167898: .4byte 0x00007B0E
 _0816789C: .4byte 0x0000FFB0
 .LLoadUsePokeblockMenuGfx_Case6:
@@ -2989,7 +2989,7 @@ _081678A4:
 	b _08167982
 	.align 2, 0
 _081678AC: .4byte gUsePokeblockGraph_Gfx
-_081678B0: .4byte 0x0203B970
+_081678B0: .4byte sGraph_Gfx
 .LLoadUsePokeblockMenuGfx_Case7:
 	ldr r0, _081678CC
 	ldr r1, _081678D0
@@ -3002,7 +3002,7 @@ _081678B0: .4byte 0x0203B970
 	b _08167982
 	.align 2, 0
 _081678CC: .4byte gUsePokeblockGraph_Tilemap
-_081678D0: .4byte 0x0203B96C
+_081678D0: .4byte sGraph_Tilemap
 _081678D4: .4byte gUsePokeblockGraph_Pal
 .LLoadUsePokeblockMenuGfx_Case8:
 	ldr r0, _081678EC
@@ -3015,7 +3015,7 @@ _081678D4: .4byte gUsePokeblockGraph_Pal
 	bl LoadBgTiles
 	b _08167982
 	.align 2, 0
-_081678EC: .4byte 0x0203B970
+_081678EC: .4byte sGraph_Gfx
 .LLoadUsePokeblockMenuGfx_Case9:
 	ldr r0, _08167918
 	ldr r1, [r0]
@@ -3034,7 +3034,7 @@ _081678EC: .4byte 0x0203B970
 	bl CopyBgTilemapBufferToVram
 	b _08167982
 	.align 2, 0
-_08167918: .4byte 0x0203B96C
+_08167918: .4byte sGraph_Tilemap
 _0816791C: .4byte sNatureWindowTilemap
 .LLoadUsePokeblockMenuGfx_Case10:
 	ldr r0, _08167930
@@ -3046,7 +3046,7 @@ _0816791C: .4byte sNatureWindowTilemap
 	b _08167982
 	.align 2, 0
 _08167930: .4byte sGraphData_Tilemap
-_08167934: .4byte 0x0203B978
+_08167934: .4byte sMenu
 _08167938: .4byte 0x00007304
 .LLoadUsePokeblockMenuGfx_Case11:
 	ldr r0, _0816796C
@@ -3070,7 +3070,7 @@ _08167938: .4byte 0x00007304
 	bl ConditionGraph_InitWindow
 	b _08167982
 	.align 2, 0
-_0816796C: .4byte 0x0203B978
+_0816796C: .4byte sMenu
 _08167970: .4byte 0x00007304
 _08167974: .4byte gConditionGraphData_Pal
 _08167978: .4byte gConditionText_Pal
@@ -3093,7 +3093,7 @@ _08167992:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0816799C: .4byte 0x0203B978
+_0816799C: .4byte sMenu
 _081679A0: .4byte 0x00008048
 	thumb_func_end LoadUsePokeblockMenuGfx
 
@@ -3188,7 +3188,7 @@ _08167A4E:
 	bl CopyWindowToVram
 	b _08167A9C
 	.align 2, 0
-_08167A68: .4byte 0x0203B978
+_08167A68: .4byte sMenu
 _08167A6C: .4byte 0x00008041
 _08167A70: .4byte 0x00008040
 _08167A74: .4byte 0x00007B95
@@ -3228,7 +3228,7 @@ UpdateSelection: @ 0x08167AA8
 	adds r0, r0, r1
 	b _08167AD0
 	.align 2, 0
-_08167AC0: .4byte 0x0203B978
+_08167AC0: .4byte sMenu
 _08167AC4: .4byte 0x00007FB5
 _08167AC8:
 	ldr r0, _08167B80
@@ -3326,7 +3326,7 @@ _08167B7C:
 	subs r1, r0, #1
 	b _08167C26
 	.align 2, 0
-_08167B80: .4byte 0x0203B978
+_08167B80: .4byte sMenu
 _08167B84: .4byte 0x00007FB4
 _08167B88: .4byte 0x00007C58
 _08167B8C: .4byte 0x00007FB3
@@ -3394,7 +3394,7 @@ _08167BF6:
 	b _08167C26
 	.align 2, 0
 _08167C18: .4byte 0x00008041
-_08167C1C: .4byte 0x0203B978
+_08167C1C: .4byte sMenu
 _08167C20: .4byte 0x00008040
 _08167C24:
 	movs r1, #0
@@ -3477,7 +3477,7 @@ LoadNewSelection_CancelToMon: @ 0x08167CAC
 	beq _08167CDA
 	b _08167DA4
 	.align 2, 0
-_08167CC8: .4byte 0x0203B978
+_08167CC8: .4byte sMenu
 _08167CCC: .4byte 0x00008048
 _08167CD0:
 	cmp r0, #2
@@ -3603,7 +3603,7 @@ LoadNewSelection_MonToCancel: @ 0x08167DAC
 	beq _08167DDA
 	b _08167E46
 	.align 2, 0
-_08167DC8: .4byte 0x0203B978
+_08167DC8: .4byte sMenu
 _08167DCC: .4byte 0x00008048
 _08167DD0:
 	cmp r0, #2
@@ -3689,7 +3689,7 @@ LoadNewSelection_MonToMon: @ 0x08167E50
 	beq _08167E7E
 	b _08167F68
 	.align 2, 0
-_08167E6C: .4byte 0x0203B978
+_08167E6C: .4byte sMenu
 _08167E70: .4byte 0x00008048
 _08167E74:
 	cmp r0, #2
@@ -3823,7 +3823,7 @@ SpriteCB_MonPic: @ 0x08167F70
 	strh r1, [r0, #0x20]
 	bx lr
 	.align 2, 0
-_08167F80: .4byte 0x0203B978
+_08167F80: .4byte sMenu
 _08167F84: .4byte 0x00007B0E
 	thumb_func_end SpriteCB_MonPic
 
@@ -3845,7 +3845,7 @@ SpriteCB_SelectionIconPokeball: @ 0x08167F88
 	bl StartSpriteAnim
 	b _08167FB8
 	.align 2, 0
-_08167FA8: .4byte 0x0203B978
+_08167FA8: .4byte sMenu
 _08167FAC: .4byte 0x00008041
 _08167FB0:
 	adds r0, r2, #0
@@ -3874,7 +3874,7 @@ SpriteCB_SelectionIconCancel: @ 0x08167FBC
 	movs r0, #0x65
 	b _08167FE6
 	.align 2, 0
-_08167FDC: .4byte 0x0203B978
+_08167FDC: .4byte sMenu
 _08167FE0: .4byte 0x00008041
 _08167FE4:
 	movs r0, #0x66
@@ -3922,7 +3922,7 @@ CalculateNumAdditionalSparkles: @ 0x08167FFC
 	b _08168046
 	.align 2, 0
 _08168038: .4byte gPlayerParty
-_0816803C: .4byte 0x0203B978
+_0816803C: .4byte sMenu
 _08168040: .4byte 0x00007FB3
 _08168044:
 	movs r0, #9
@@ -4038,7 +4038,7 @@ _08168106:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08168120: .4byte 0x0203B978
+_08168120: .4byte sMenu
 _08168124: .4byte 0x00007B44
 _08168128: .4byte sSpriteTemplate_Condition
 _0816812C: .4byte 0x020205AC
@@ -4058,7 +4058,7 @@ LoadConditionTitle: @ 0x08168130
 	beq _08168168
 	b _08168174
 	.align 2, 0
-_08168148: .4byte 0x0203B978
+_08168148: .4byte sMenu
 _0816814C: .4byte 0x00008048
 _08168150:
 	bl LoadConditionGfx

@@ -134,7 +134,7 @@ _08179B2C: .4byte 0x03002360
 	beq _08179C1C
 	b _08179BEA
 	.align 2, 0
-_08179B48: .4byte 0x0203B968
+_08179B48: .4byte gPokeblockMonId
 _08179B4C: .4byte gPlayerParty
 .LTransitionToPokeblockFeedScene_Case8:
 	bl CreatePokeblockCaseSpriteForFeeding
@@ -162,7 +162,7 @@ _08179B64: .4byte 0x0000105E
 	strb r0, [r1]
 	b _08179BEA
 	.align 2, 0
-_08179B84: .4byte 0x0203B968
+_08179B84: .4byte gPokeblockMonId
 _08179B88: .4byte gPlayerParty
 _08179B8C: .4byte 0x0203B9E4
 _08179B90: .4byte 0x0000105D
@@ -802,12 +802,12 @@ Task_HandleMonAtePokeblock: @ 0x0817A07C
 	bl StringExpandPlaceholders
 	b _0817A120
 	.align 2, 0
-_0817A0D8: .4byte 0x0203B968
+_0817A0D8: .4byte gPokeblockMonId
 _0817A0DC: .4byte gPlayerParty
 _0817A0E0: .4byte 0x03005AEC
 _0817A0E4: .4byte 0x0203CB48
 _0817A0E8: .4byte 0x00000848
-_0817A0EC: .4byte 0x0203B96A
+_0817A0EC: .4byte gPokeblockGain
 _0817A0F0: .4byte 0x02021C40
 _0817A0F4: .4byte 0x02021C54
 _0817A0F8: .4byte 0x02021C7C
