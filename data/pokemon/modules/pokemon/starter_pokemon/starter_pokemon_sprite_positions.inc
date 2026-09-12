@@ -181,8 +181,14 @@ sDefaultTraderNames:
 	.4byte gTrainerNameJP_Yoshio @ ROM pointer 0x085CA894
 	.byte 0x98, 0xA8, 0x5C, 0x08
 	@ ANALYSIS: RAW_RANGE offset=0x58F804, size=0x4
+	.globl sDefaultTraderDecorations
+sDefaultTraderDecorations: @ 0x0858F804
+	@ Upstream trader.c default decoration IDs for the four Trader slots.
 	.byte 0x5B, 0x6B, 0x25, 0x15
 	@ ANALYSIS: RAW_RANGE offset=0x58F808, size=0x8
+	.globl sTraderDecorationMenuWindowTemplate
+sTraderDecorationMenuWindowTemplate: @ 0x0858F808
+	@ JP-local label for upstream CreateAvailableDecorationsMenu local windowTemplate initializer.
 	.byte 0x00, 0x01, 0x01, 0x0A, 0x0A, 0x0F, 0x01, 0x00
 	@ ANALYSIS: RAW_RANGE offset=0x58F810, size=0x2
 	.byte 0x0E, 0x53

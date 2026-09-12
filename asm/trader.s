@@ -87,7 +87,7 @@ _08133A80: .4byte 0x03005AEC
 _08133A84: .4byte 0x00002E28
 _08133A88: .4byte 0x00002E59
 _08133A8C: .4byte sDefaultTraderNames
-_08133A90: .4byte 0x0858F804
+_08133A90: .4byte sDefaultTraderDecorations
 	thumb_func_end TraderSetup
 
 	thumb_func_start Trader_ResetFlag
@@ -155,7 +155,7 @@ _08133AE0:
 _08133B0C: .4byte 0x03005B68
 _08133B10: .4byte 0x03005AEC
 _08133B14: .4byte 0x00002E28
-_08133B18: .4byte 0x0858F808
+_08133B18: .4byte sTraderDecorationMenuWindowTemplate
 _08133B1C: .4byte gText_FiveMarks
 _08133B20:
 	ldrb r0, [r5, #6]
