@@ -6244,7 +6244,7 @@ PlayerPartnerHandleIntroSlide: @ 0x081BDD74
 	.align 2, 0
 _081BDD9C: .4byte gBattleBufferA
 _081BDDA0: .4byte gActiveBattler
-_081BDDA4: .4byte 0x020240A0
+_081BDDA4: .4byte gIntroSlideFlags
 	thumb_func_end PlayerPartnerHandleIntroSlide
 
 	thumb_func_start PlayerPartnerHandleIntroTrainerBallThrow

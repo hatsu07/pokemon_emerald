@@ -6543,7 +6543,7 @@ OpponentHandleIntroSlide: @ 0x080622AC
 	.align 2, 0
 _080622D4: .4byte gBattleBufferA
 _080622D8: .4byte gActiveBattler
-_080622DC: .4byte 0x020240A0
+_080622DC: .4byte gIntroSlideFlags
 	thumb_func_end OpponentHandleIntroSlide
 
 	thumb_func_start OpponentHandleIntroTrainerBallThrow

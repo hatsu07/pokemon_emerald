@@ -4291,7 +4291,7 @@ _0806983C:
 	.align 2, 0
 _08069884: .4byte 0x02022C90
 _08069888: .4byte gBattleMoves
-_0806988C: .4byte 0x02024070
+_0806988C: .4byte gBattleWeather
 _08069890:
 	lsrs r0, r5, #0x1f
 	adds r0, r5, r0

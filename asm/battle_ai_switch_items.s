@@ -2334,7 +2334,7 @@ _08063A34:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08063A44: .4byte 0x020240A4
+_08063A44: .4byte gDynamicBasePower
 _08063A48: .4byte 0x02024140
 _08063A4C: .4byte 0x02024118
 _08063A50: .4byte gMoveResultFlags

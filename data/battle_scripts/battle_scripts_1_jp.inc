@@ -1319,7 +1319,7 @@ BattleScript_EFFECT_TRIPLE_KICK: @ 0x08287C8E
 	bs_movevaluescleanup
 	bs_addbyte 0x0202412A, 0x0A
 	bs_addbyte 0x02024124, 0x01
-	bs_copyarray 0x020240A4, 0x0202412A, 0x02
+	bs_copyarray gDynamicBasePower, 0x0202412A, 0x02
 	bs_critcalc
 	bs_damagecalc
 	bs_typecalc
@@ -1802,7 +1802,7 @@ BattleScript_EFFECT_FLINCH_MINIMIZE_HIT: @ 0x08288282
 BattleScript_EFFECT_SOLAR_BEAM: @ 0x08288298
 	bs_jumpifabilitypresent 0x0D, 0x082882B0
 	bs_jumpifabilitypresent 0x4D, 0x082882B0
-	bs_jumpifhalfword 0x04, 0x02024070, 0x0060, 0x082882D8
+	bs_jumpifhalfword 0x04, gBattleWeather, 0x0060, 0x082882D8
 	bs_jumpifstatus2 0x01, 0x00001000, 0x082875C8
 	bs_jumpifword 0x04, gHitMarker, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x01

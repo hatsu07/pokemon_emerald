@@ -2747,7 +2747,7 @@ BtlController_EmitMoveAnimation: @ 0x080339A4
 	b _08033A4E
 	.align 2, 0
 _08033A3C: .4byte sBattleBuffersTransferData
-_08033A40: .4byte 0x02024070
+_08033A40: .4byte gBattleWeather
 _08033A44:
 	ldr r0, _08033A78
 	movs r1, #0

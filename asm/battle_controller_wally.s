@@ -4600,7 +4600,7 @@ WallyHandleIntroSlide: @ 0x0816A6E0
 	.align 2, 0
 _0816A708: .4byte gBattleBufferA
 _0816A70C: .4byte gActiveBattler
-_0816A710: .4byte 0x020240A0
+_0816A710: .4byte gIntroSlideFlags
 	thumb_func_end WallyHandleIntroSlide
 
 	thumb_func_start WallyHandleIntroTrainerBallThrow

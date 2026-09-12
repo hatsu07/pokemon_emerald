@@ -5392,7 +5392,7 @@ LinkPartnerHandleIntroSlide: @ 0x0814DB34
 	.align 2, 0
 _0814DB5C: .4byte gBattleBufferA
 _0814DB60: .4byte gActiveBattler
-_0814DB64: .4byte 0x020240A0
+_0814DB64: .4byte gIntroSlideFlags
 	thumb_func_end LinkPartnerHandleIntroSlide
 
 	thumb_func_start LinkPartnerHandleIntroTrainerBallThrow

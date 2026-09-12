@@ -475,7 +475,7 @@ _08118C04:
 	b _08118D7A
 	.align 2, 0
 _08118C28: .4byte gBattle_WIN0V
-_08118C2C: .4byte 0x020240A0
+_08118C2C: .4byte gIntroSlideFlags
 _08118C30: .4byte 0x0000FFFE
 .LBattleIntroSlide1_Case3:
 	lsls r0, r4, #2
@@ -843,7 +843,7 @@ _08118EE0:
 	.align 2, 0
 _08118F08: .4byte gBattle_WIN0V
 _08118F0C: .4byte 0x03005B60
-_08118F10: .4byte 0x020240A0
+_08118F10: .4byte gIntroSlideFlags
 _08118F14: .4byte 0x0000FFFE
 .LBattleIntroSlide2_Case3:
 	ldr r0, _08118F50
@@ -1166,7 +1166,7 @@ _08119184:
 	.align 2, 0
 _081191AC: .4byte gBattle_WIN0V
 _081191B0: .4byte 0x03005B60
-_081191B4: .4byte 0x020240A0
+_081191B4: .4byte gIntroSlideFlags
 _081191B8: .4byte 0x0000FFFE
 .LBattleIntroSlide3_Case3:
 	lsls r0, r5, #2
@@ -1548,7 +1548,7 @@ _081194A0:
 	b _081195AA
 	.align 2, 0
 _081194C0: .4byte gBattle_WIN0V
-_081194C4: .4byte 0x020240A0
+_081194C4: .4byte gIntroSlideFlags
 _081194C8: .4byte 0x0000FFFE
 .LBattleIntroSlideLink_Case3:
 	ldr r2, _08119590
@@ -1814,7 +1814,7 @@ _081196CE:
 	b _08119802
 	.align 2, 0
 _081196EC: .4byte gBattle_WIN0V
-_081196F0: .4byte 0x020240A0
+_081196F0: .4byte gIntroSlideFlags
 _081196F4: .4byte 0x0000FFFE
 .LBattleIntroSlidePartner_Case3:
 	ldr r3, _08119744

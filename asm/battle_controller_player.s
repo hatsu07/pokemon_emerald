@@ -10518,7 +10518,7 @@ PlayerHandleIntroSlide: @ 0x0805C668
 	.align 2, 0
 _0805C690: .4byte gBattleBufferA
 _0805C694: .4byte gActiveBattler
-_0805C698: .4byte 0x020240A0
+_0805C698: .4byte gIntroSlideFlags
 	thumb_func_end PlayerHandleIntroSlide
 
 	thumb_func_start PlayerHandleIntroTrainerBallThrow

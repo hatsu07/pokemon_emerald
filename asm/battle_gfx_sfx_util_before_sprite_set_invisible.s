@@ -381,7 +381,7 @@ _0805D006:
 	b _0805D0B2
 	.align 2, 0
 _0805D01C: .4byte gBitTable
-_0805D020: .4byte 0x02023FE0
+_0805D020: .4byte gProtectStructs
 _0805D024: .4byte gActiveBattler
 _0805D028:
 	mov r1, sb
@@ -833,7 +833,7 @@ SpriteCB_TrainerSlideIn: @ 0x0805D3C8
 	ldr r0, _0805D3F8
 	b _0805D3FE
 	.align 2, 0
-_0805D3F4: .4byte 0x020240A0
+_0805D3F4: .4byte gIntroSlideFlags
 _0805D3F8: .4byte SpriteCB_TrainerSlideVertical
 _0805D3FC:
 	ldr r0, _0805D404

@@ -3242,7 +3242,7 @@ _081320BC: .4byte sIgnoredPowerfulMoveEffects
 _081320C0: .4byte 0x0000FFFF
 _081320C4: .4byte gBattleMoves
 _081320C8: .4byte 0x0202414C
-_081320CC: .4byte 0x020240A4
+_081320CC: .4byte gDynamicBasePower
 _081320D0: .4byte 0x02024140
 _081320D4: .4byte 0x02024118
 _081320D8: .4byte gMoveResultFlags
@@ -4082,7 +4082,7 @@ _081326EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08132704: .4byte 0x020240A4
+_08132704: .4byte gDynamicBasePower
 _08132708: .4byte 0x02024140
 _0813270C: .4byte 0x02024118
 _08132710: .4byte gMoveResultFlags
@@ -4178,7 +4178,7 @@ _081327A6:
 	str r1, [r3]
 	b _081327FC
 	.align 2, 0
-_081327CC: .4byte 0x020240A4
+_081327CC: .4byte gDynamicBasePower
 _081327D0: .4byte 0x02024140
 _081327D4: .4byte 0x02024118
 _081327D8: .4byte gMoveResultFlags
@@ -4491,7 +4491,7 @@ _08132A1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08132A28: .4byte 0x02024070
+_08132A28: .4byte gBattleWeather
 _08132A2C: .4byte 0x0202414C
 _08132A30: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_weather
@@ -4898,7 +4898,7 @@ _08132CEC:
 	.align 2, 0
 _08132D1C: .4byte gBattleMoves
 _08132D20: .4byte 0x0202414C
-_08132D24: .4byte 0x020240A4
+_08132D24: .4byte gDynamicBasePower
 _08132D28: .4byte 0x02024140
 _08132D2C: .4byte 0x02024118
 _08132D30: .4byte gMoveResultFlags
@@ -5004,7 +5004,7 @@ BattleAICmd_if_cant_faint: @ 0x08132D68
 	.align 2, 0
 _08132E04: .4byte gBattleMoves
 _08132E08: .4byte 0x0202414C
-_08132E0C: .4byte 0x020240A4
+_08132E0C: .4byte gDynamicBasePower
 _08132E10: .4byte 0x02024140
 _08132E14: .4byte 0x02024118
 _08132E18: .4byte gMoveResultFlags

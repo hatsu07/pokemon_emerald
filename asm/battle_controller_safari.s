@@ -1383,7 +1383,7 @@ SafariHandleIntroSlide: @ 0x08159C98
 	.align 2, 0
 _08159CC0: .4byte gBattleBufferA
 _08159CC4: .4byte gActiveBattler
-_08159CC8: .4byte 0x020240A0
+_08159CC8: .4byte gIntroSlideFlags
 	thumb_func_end SafariHandleIntroSlide
 
 	thumb_func_start SafariHandleIntroTrainerBallThrow

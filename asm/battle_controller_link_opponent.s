@@ -6069,7 +6069,7 @@ LinkOpponentHandleIntroSlide: @ 0x080670B8
 	.align 2, 0
 _080670E0: .4byte gBattleBufferA
 _080670E4: .4byte gActiveBattler
-_080670E8: .4byte 0x020240A0
+_080670E8: .4byte gIntroSlideFlags
 	thumb_func_end LinkOpponentHandleIntroSlide
 
 	thumb_func_start LinkOpponentHandleIntroTrainerBallThrow

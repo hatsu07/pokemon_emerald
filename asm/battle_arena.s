@@ -692,7 +692,7 @@ _081A53CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A53D0: .4byte 0x02023FE0
+_081A53D0: .4byte gProtectStructs
 	thumb_func_end BattleArena_AddSkillPoints
 
 	thumb_func_start BattleArena_DeductMindPoints
