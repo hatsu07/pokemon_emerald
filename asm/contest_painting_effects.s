@@ -16,7 +16,7 @@ CB_FadeOutFlyMap: @ 0x08124DF4
 	beq _08124E26
 	b _08124F02
 	.align 2, 0
-_08124E08: .4byte 0x02039E14
+_08124E08: .4byte sFlyMap
 _08124E0C:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -109,7 +109,7 @@ _08124EA4:
 	b _08124EE2
 	.align 2, 0
 _08124EC0: .4byte sMapHealLocations
-_08124EC4: .4byte 0x02039E14
+_08124EC4: .4byte sFlyMap
 _08124EC8:
 	adds r0, r2, r3
 	ldrb r0, [r0]
@@ -146,7 +146,7 @@ _08124F02:
 	bx r0
 	.align 2, 0
 _08124F0C: .4byte CB2_ReturnToPartyMenuFromFlyMap
-_08124F10: .4byte 0x02039E14
+_08124F10: .4byte sFlyMap
 	thumb_func_end CB_FadeOutFlyMap
 
 	thumb_func_start ApplyImageProcessingEffects
