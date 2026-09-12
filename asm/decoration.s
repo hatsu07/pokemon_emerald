@@ -5555,8 +5555,8 @@ AddDecorationIconObjectFromIconTable: @ 0x081293BC
 	adds r0, r4, #0
 	b _08129476
 	.align 2, 0
-_08129460: .4byte 0x0203CB88
-_08129464: .4byte 0x0203CB8C
+_08129460: .4byte gItemIconDecompressionBuffer
+_08129464: .4byte gItemIcon4x4Buffer
 _08129468: .4byte 0xFFFF0000
 _0812946C: .4byte 0x0000FFFF
 _08129470: .4byte gItemIconSpriteTemplate_JP
