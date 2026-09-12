@@ -14338,7 +14338,7 @@ _0806E57C: .4byte 0x00302008
 _0806E580: .4byte 0x020243E8
 _0806E584: .4byte 0x02024190
 _0806E588: .4byte 0x02036FB8
-_0806E58C: .4byte 0x082FA88A
+_0806E58C: .4byte sAlteringCaveWildMonHeldItems + 2
 _0806E590:
 	cmp r6, r8
 	blo _0806E61C
@@ -14400,7 +14400,7 @@ _0806E5FA:
 	b _0806E61C
 	.align 2, 0
 _0806E604: .4byte 0x020243E8
-_0806E608: .4byte 0x082F0D60
+_0806E608: .4byte gSpeciesInfoItemCommonFieldBase
 _0806E60C:
 	ldr r0, _0806E628
 	subs r2, r2, r4

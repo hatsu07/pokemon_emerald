@@ -7,6 +7,8 @@
 gSpeciesInfo: @ 0x082F0D54
 	.global gSpeciesInfoEggCyclesFieldBase
 	.set gSpeciesInfoEggCyclesFieldBase, gSpeciesInfo + 0x11
+	.global gSpeciesInfoItemCommonFieldBase
+	.set gSpeciesInfoItemCommonFieldBase, gSpeciesInfo + 0xC
 	.global gSpeciesInfoItemRareFieldBase
 	.set gSpeciesInfoItemRareFieldBase, gSpeciesInfo + 0xE
 	base_stats NONE, 0, 0, 0, 0, 0, 0, TYPE_NORMAL, TYPE_NORMAL, 0, 0, 0, 0, 0, 0, 0, 0, ITEM_NONE, ITEM_NONE, GENDER_MALE_ONLY, 0, 0, GROWTH_MEDIUM_FAST, EGG_GROUP_NONE, EGG_GROUP_NONE, ABILITY_NONE, ABILITY_NONE, 0, BODY_COLOR_RED
