@@ -1574,8 +1574,8 @@ _0811A55C:
 	movs r0, #0
 	b _0811A578
 	.align 2, 0
-_0811A560: .4byte 0x02037244
-_0811A564: .4byte 0x0203724C
+_0811A560: .4byte gPlayerAvatar + 0x14
+_0811A564: .4byte gPlayerAvatar + 0x1C
 _0811A568:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -2149,7 +2149,7 @@ _0811A94A:
 	bx r0
 	.align 2, 0
 _0811A95C: .4byte gPlayerAvatar
-_0811A960: .4byte 0x0203724C
+_0811A960: .4byte gPlayerAvatar + 0x1C
 	thumb_func_end BikeClearState
 
 	thumb_func_start Bike_UpdateBikeCounterSpeed
