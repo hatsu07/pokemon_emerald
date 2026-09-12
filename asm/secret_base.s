@@ -1456,7 +1456,7 @@ SetSecretBaseOwnerGfxId: @ 0x080EA274
 	bx r0
 	.align 2, 0
 _080EA29C: .4byte 0x0000401F
-_080EA2A0: .4byte 0x08568B0C
+_080EA2A0: .4byte sSecretBaseOwnerGfxIds
 _080EA2A4: .4byte 0x00004054
 	thumb_func_end SetSecretBaseOwnerGfxId
 
@@ -2335,7 +2335,7 @@ Task_ShowSecretBaseRegistryMenu: @ 0x080EA8FC
 	.align 2, 0
 _080EA960: .4byte 0x03005B68
 _080EA964: .4byte 0x02039CEC
-_080EA968: .4byte 0x08568B18
+_080EA968: .4byte sRegistryWindowTemplates
 _080EA96C: .4byte HandleRegistryMenuInput
 _080EA970:
 	ldr r1, _080EA984
@@ -2449,7 +2449,7 @@ _080EAA1C:
 	bx r0
 	.align 2, 0
 _080EAA44: .4byte 0x03006050
-_080EAA48: .4byte 0x08568B28
+_080EAA48: .4byte sRegistryListMenuTemplate
 	thumb_func_end BuildRegistryMenuItems
 
 	thumb_func_start RegistryMenu_OnCursorMove_JP
@@ -2653,7 +2653,7 @@ ShowRegistryMenuActions: @ 0x080EAB80
 	bx r0
 	.align 2, 0
 _080EABE8: .4byte 0x03005B68
-_080EABEC: .4byte 0x08568B20
+_080EABEC: .4byte sRegistryWindowTemplates + 0x8
 _080EABF0: .4byte sRegistryMenuActions
 _080EABF4: .4byte HandleRegistryMenuActionsInput
 	thumb_func_end ShowRegistryMenuActions
