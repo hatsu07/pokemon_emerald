@@ -2347,7 +2347,7 @@ RecordedOpponentHandleLoadMonSprite: @ 0x08188168
 _08188290: .4byte gBattlerPartyIndexes
 _08188294: .4byte gActiveBattler
 _08188298: .4byte gEnemyParty
-_0818829C: .4byte 0x02024640
+_0818829C: .4byte gMultiuseSpriteTemplate
 _081882A0: .4byte gBattlerSpriteIds
 _081882A4: .4byte 0x020205AC
 _081882A8: .4byte 0x0000FF10
@@ -2569,7 +2569,7 @@ _08188470: .4byte gBattleBufferA
 _08188474: .4byte gEnemyParty
 _08188478: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0818847C: .4byte 0x03005ADC
-_08188480: .4byte 0x02024640
+_08188480: .4byte gMultiuseSpriteTemplate
 _08188484: .4byte gBattlerSpriteIds
 _08188488: .4byte 0x020205AC
 _0818848C: .4byte gBattleMonForms
@@ -2911,7 +2911,7 @@ _08188658:
 _0818873C: .4byte 0x020226A0
 _08188740: .4byte 0x0203C480
 _08188744: .4byte gActiveBattler
-_08188748: .4byte 0x02024640
+_08188748: .4byte gMultiuseSpriteTemplate
 _0818874C: .4byte gTrainerFrontPicCoords
 _08188750: .4byte gBattlerSpriteIds
 _08188754: .4byte 0x020205AC

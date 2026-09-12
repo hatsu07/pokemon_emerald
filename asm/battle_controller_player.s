@@ -7712,7 +7712,7 @@ _0805AFCC: .4byte gBattleBufferA
 _0805AFD0: .4byte gPlayerParty
 _0805AFD4: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0805AFD8: .4byte 0x03005ADC
-_0805AFDC: .4byte 0x02024640
+_0805AFDC: .4byte gMultiuseSpriteTemplate
 _0805AFE0: .4byte gBattlerSpriteIds
 _0805AFE4: .4byte 0x020205AC
 _0805AFE8: .4byte gBattleMonForms
@@ -8172,7 +8172,7 @@ _0805B388: .4byte 0x0203886E
 _0805B38C: .4byte 0x00000C03
 _0805B390: .4byte 0x03005AF0
 _0805B394: .4byte gActiveBattler
-_0805B398: .4byte 0x02024640
+_0805B398: .4byte gMultiuseSpriteTemplate
 _0805B39C: .4byte gBattlerSpriteIds
 _0805B3A0: .4byte gTrainerFrontPicPaletteTable
 _0805B3A4: .4byte 0x020205AC
@@ -8265,7 +8265,7 @@ _0805B446:
 	bx r0
 	.align 2, 0
 _0805B460: .4byte gActiveBattler
-_0805B464: .4byte 0x02024640
+_0805B464: .4byte gMultiuseSpriteTemplate
 _0805B468: .4byte gBattlerSpriteIds
 _0805B46C: .4byte 0x020205AC
 _0805B470: .4byte 0x0000FFFE
@@ -8455,7 +8455,7 @@ _0805B542:
 	.align 2, 0
 _0805B5EC: .4byte 0x03005AF0
 _0805B5F0: .4byte gActiveBattler
-_0805B5F4: .4byte 0x02024640
+_0805B5F4: .4byte gMultiuseSpriteTemplate
 _0805B5F8: .4byte gTrainerBackPicCoords
 _0805B5FC: .4byte gBattlerSpriteIds
 _0805B600: .4byte 0x020205AC

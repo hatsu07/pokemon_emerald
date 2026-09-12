@@ -1616,7 +1616,7 @@ _080F6D16:
 	strh r0, [r1, #8]
 	b _080F6EC0
 	.align 2, 0
-_080F6D90: .4byte 0x02024640
+_080F6D90: .4byte gMultiuseSpriteTemplate
 _080F6D94: .4byte 0x020205AC
 _080F6D98: .4byte SpriteCB_WinnerMonSlideIn
 _080F6D9C: .4byte 0x02039D00

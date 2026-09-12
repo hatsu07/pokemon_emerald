@@ -339,7 +339,7 @@ _0813DE48: .4byte 0x02021C54
 _0813DE4C: .4byte gSpeciesNames
 _0813DE50: .4byte gMonFrontPicTable
 _0813DE54: .4byte gMonSpritesGfxPtr
-_0813DE58: .4byte 0x02024640
+_0813DE58: .4byte gMultiuseSpriteTemplate
 _0813DE5C: .4byte gDummySpriteAffineAnimTable
 _0813DE60: .4byte 0x020205AC
 _0813DE64: .4byte SpriteCallbackDummy_2
@@ -542,7 +542,7 @@ _0813E048: .4byte gBattleEnvironment
 _0813E04C: .4byte 0x030030BC
 _0813E050: .4byte gMonFrontPicTable
 _0813E054: .4byte gMonSpritesGfxPtr
-_0813E058: .4byte 0x02024640
+_0813E058: .4byte gMultiuseSpriteTemplate
 _0813E05C: .4byte gDummySpriteAffineAnimTable
 _0813E060: .4byte 0x020205AC
 _0813E064: .4byte SpriteCallbackDummy_2
@@ -753,7 +753,7 @@ _0813E1F0: .4byte gMonSpritesGfxPtr
 	bl LinkTradeDrawWindow
 	b _0813E2CC
 	.align 2, 0
-_0813E24C: .4byte 0x02024640
+_0813E24C: .4byte gMultiuseSpriteTemplate
 _0813E250: .4byte gDummySpriteAffineAnimTable
 _0813E254: .4byte 0x0203A84C
 _0813E258: .4byte 0x020205AC
@@ -993,7 +993,7 @@ _0813E454: .4byte 0x02021C3C
 _0813E458: .4byte 0x0203A84C
 _0813E45C: .4byte gMonFrontPicTable
 _0813E460: .4byte gMonSpritesGfxPtr
-_0813E464: .4byte 0x02024640
+_0813E464: .4byte gMultiuseSpriteTemplate
 _0813E468: .4byte gDummySpriteAffineAnimTable
 _0813E46C: .4byte 0x020205AC
 _0813E470: .4byte SpriteCallbackDummy_2

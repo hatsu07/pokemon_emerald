@@ -639,7 +639,7 @@ _080A904E:
 	.align 2, 0
 _080A9114: .4byte gBattlerPartyIndexes
 _080A9118: .4byte gEnemyParty
-_080A911C: .4byte 0x02024640
+_080A911C: .4byte gMultiuseSpriteTemplate
 _080A9120: .4byte gBattlerSpriteIds
 _080A9124: .4byte 0x020205AC
 _080A9128: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -688,7 +688,7 @@ _080A9134:
 	.align 2, 0
 _080A9188: .4byte 0x02022C90
 _080A918C: .4byte 0x03005AF0
-_080A9190: .4byte 0x02024640
+_080A9190: .4byte gMultiuseSpriteTemplate
 _080A9194: .4byte gTrainerBackPicCoords
 _080A9198:
 	ldr r0, [r0]
@@ -755,7 +755,7 @@ _080A91DC:
 	strh r7, [r0, #0x2e]
 	b _080A9338
 	.align 2, 0
-_080A921C: .4byte 0x02024640
+_080A921C: .4byte gMultiuseSpriteTemplate
 _080A9220: .4byte gTrainerBackPicCoords
 _080A9224: .4byte gBattlerSpriteIds
 _080A9228: .4byte 0x020205AC
@@ -923,7 +923,7 @@ _080A9368:
 	.align 2, 0
 _080A9378: .4byte gBattlerPartyIndexes
 _080A937C: .4byte gPlayerParty
-_080A9380: .4byte 0x02024640
+_080A9380: .4byte gMultiuseSpriteTemplate
 _080A9384: .4byte gBattlerSpriteIds
 _080A9388: .4byte 0x020205AC
 _080A938C: .4byte gPriorityABattleAnimSpriteCallbackDummy

@@ -7695,7 +7695,7 @@ _0807A892:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807A89C: .4byte 0x02024640
+_0807A89C: .4byte gMultiuseSpriteTemplate
 _0807A8A0: .4byte 0x02031F40
 _0807A8A4: .4byte 0x020205AC
 _0807A8A8: .4byte gPriorityABattleAnimSpriteCallbackDummy

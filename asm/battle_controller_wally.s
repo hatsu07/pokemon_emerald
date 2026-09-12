@@ -3356,7 +3356,7 @@ WallyHandleDrawTrainerPic: @ 0x08169CD0
 	bx r0
 	.align 2, 0
 _08169D78: .4byte gActiveBattler
-_08169D7C: .4byte 0x02024640
+_08169D7C: .4byte gMultiuseSpriteTemplate
 _08169D80: .4byte gTrainerBackPicCoords
 _08169D84: .4byte gBattlerSpriteIds
 _08169D88: .4byte 0x020205AC
@@ -3450,7 +3450,7 @@ WallyHandleTrainerSlide: @ 0x08169D9C
 	bx r0
 	.align 2, 0
 _08169E44: .4byte gActiveBattler
-_08169E48: .4byte 0x02024640
+_08169E48: .4byte gMultiuseSpriteTemplate
 _08169E4C: .4byte gTrainerBackPicCoords
 _08169E50: .4byte gBattlerSpriteIds
 _08169E54: .4byte 0x020205AC
@@ -4943,7 +4943,7 @@ _0816A9E8: .4byte gBattleBufferA
 _0816A9EC: .4byte gPlayerParty
 _0816A9F0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0816A9F4: .4byte 0x03005ADC
-_0816A9F8: .4byte 0x02024640
+_0816A9F8: .4byte gMultiuseSpriteTemplate
 _0816A9FC: .4byte gBattlerSpriteIds
 _0816AA00: .4byte 0x020205AC
 _0816AA04: .4byte gBattleMonForms

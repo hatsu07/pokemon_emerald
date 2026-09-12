@@ -7240,7 +7240,7 @@ _080DA930:
 	.align 2, 0
 _080DA9C4: .4byte gMonBackPicTable
 _080DA9C8: .4byte gMonSpritesGfxPtr
-_080DA9CC: .4byte 0x02024640
+_080DA9CC: .4byte gMultiuseSpriteTemplate
 _080DA9D0: .4byte 0x020205AC
 _080DA9D4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DA9D8: .4byte gAffineAnims_BattleSpriteContest

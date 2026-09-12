@@ -4743,7 +4743,7 @@ SetMultiuseSpriteTemplateToPokemon: @ 0x08069BA8
 	b _08069C1A
 	.align 2, 0
 _08069BD4: .4byte gMonSpritesGfxPtr
-_08069BD8: .4byte 0x02024640
+_08069BD8: .4byte gMultiuseSpriteTemplate
 _08069BDC:
 	ldr r1, _08069BEC
 	ldr r0, [r1]
@@ -4753,8 +4753,8 @@ _08069BDC:
 	ldr r2, [r0, #0xc]
 	b _08069C08
 	.align 2, 0
-_08069BEC: .4byte 0x02024658
-_08069BF0: .4byte 0x02024640
+_08069BEC: .4byte sMonSpritesGfxManagers
+_08069BF0: .4byte gMultiuseSpriteTemplate
 _08069BF4:
 	ldr r0, [r1, #4]
 	cmp r0, #0
@@ -4763,7 +4763,7 @@ _08069BF4:
 	ldr r2, [r0, #0xc]
 	b _08069C08
 	.align 2, 0
-_08069C00: .4byte 0x02024640
+_08069C00: .4byte gMultiuseSpriteTemplate
 _08069C04:
 	ldr r3, _08069C2C
 	ldr r2, _08069C30
@@ -4789,7 +4789,7 @@ _08069C26:
 	str r0, [r2, #8]
 	b _08069C62
 	.align 2, 0
-_08069C2C: .4byte 0x02024640
+_08069C2C: .4byte gMultiuseSpriteTemplate
 _08069C30: .4byte gBattlerSpriteTemplates
 _08069C34: .4byte gAnims_MonPic
 _08069C38:
@@ -4853,7 +4853,7 @@ _08069C84:
 	ldr r0, [r0]
 	b _08069CF0
 	.align 2, 0
-_08069CA4: .4byte 0x02024640
+_08069CA4: .4byte gMultiuseSpriteTemplate
 _08069CA8: .4byte sTrainerBackSpriteTemplates
 _08069CAC: .4byte gTrainerBackAnimsPtrTable
 _08069CB0:
@@ -4926,7 +4926,7 @@ SetMultiuseSpriteTemplateToTrainerFront: @ 0x08069D00
 	b _08069D4A
 	.align 2, 0
 _08069D2C: .4byte gMonSpritesGfxPtr
-_08069D30: .4byte 0x02024640
+_08069D30: .4byte gMultiuseSpriteTemplate
 _08069D34:
 	ldr r3, _08069D5C
 	ldr r2, _08069D60
@@ -4950,7 +4950,7 @@ _08069D4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08069D5C: .4byte 0x02024640
+_08069D5C: .4byte gMultiuseSpriteTemplate
 _08069D60: .4byte gBattlerSpriteTemplates
 _08069D64: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end SetMultiuseSpriteTemplateToTrainerFront
@@ -15621,7 +15621,7 @@ _0806EEF2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806EEFC: .4byte 0x02024658
+_0806EEFC: .4byte sMonSpritesGfxManagers
 	thumb_func_end CreateMonSpritesGfxManager
 
 	thumb_func_start DestroyMonSpritesGfxManager
@@ -15646,7 +15646,7 @@ DestroyMonSpritesGfxManager: @ 0x0806EF00
 	bl memset
 	b _0806EF74
 	.align 2, 0
-_0806EF28: .4byte 0x02024658
+_0806EF28: .4byte sMonSpritesGfxManagers
 _0806EF2C:
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -15708,7 +15708,7 @@ MonSpritesGfxManager_GetSpritePtr: @ 0x0806EF7C
 	movs r0, #0
 	b _0806EFB4
 	.align 2, 0
-_0806EF9C: .4byte 0x02024658
+_0806EF9C: .4byte sMonSpritesGfxManagers
 _0806EFA0:
 	ldrb r0, [r1]
 	lsls r0, r0, #0x1c

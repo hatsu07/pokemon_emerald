@@ -456,7 +456,7 @@ _0807111A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08071128: .4byte 0x02024640
+_08071128: .4byte gMultiuseSpriteTemplate
 _0807112C: .4byte 0x020205AC
 _08071130: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end EggHatchCreateMonSprite

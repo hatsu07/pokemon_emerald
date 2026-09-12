@@ -713,7 +713,7 @@ SafariHandleDrawTrainerPic: @ 0x0815973C
 	.align 2, 0
 _081597F4: .4byte 0x03005AF0
 _081597F8: .4byte gActiveBattler
-_081597FC: .4byte 0x02024640
+_081597FC: .4byte gMultiuseSpriteTemplate
 _08159800: .4byte gTrainerBackPicCoords
 _08159804: .4byte gBattlerSpriteIds
 _08159808: .4byte 0x020205AC

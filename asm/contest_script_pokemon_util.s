@@ -847,7 +847,7 @@ _080F9668:
 	.align 2, 0
 _080F96D4: .4byte gMonFrontPicTable
 _080F96D8: .4byte gMonSpritesGfxPtr
-_080F96DC: .4byte 0x02024640
+_080F96DC: .4byte gMultiuseSpriteTemplate
 _080F96E0: .4byte 0x02039BCA
 _080F96E4: .4byte 0x020205AC
 _080F96E8:

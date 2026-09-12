@@ -1028,7 +1028,7 @@ _0817A2BA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817A2C8: .4byte 0x02024640
+_0817A2C8: .4byte gMultiuseSpriteTemplate
 _0817A2CC: .4byte 0x0203B9E4
 _0817A2D0: .4byte 0x00001054
 _0817A2D4: .4byte 0x0000105B

@@ -9525,7 +9525,7 @@ SummaryScreen_CreateMonSprite: @ 0x081C3FBC
 	b _081C403E
 	.align 2, 0
 _081C4020: .4byte 0x0203CBE8
-_081C4024: .4byte 0x02024640
+_081C4024: .4byte gMultiuseSpriteTemplate
 _081C4028: .4byte 0x020205AC
 _081C402C: .4byte SpriteCB_Pokemon
 _081C4030:
