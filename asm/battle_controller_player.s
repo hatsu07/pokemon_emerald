@@ -9772,7 +9772,7 @@ _0805C066:
 	.align 2, 0
 _0805C0B4: .4byte gBattleBufferA
 _0805C0B8: .4byte gActiveBattler
-_0805C0BC: .4byte 0x0203CA3C
+_0805C0BC: .4byte gPlayerPartyLostHP
 _0805C0C0: .4byte 0x00007FFF
 _0805C0C4: .4byte gBattlerPartyIndexes
 _0805C0C8: .4byte gPlayerParty
