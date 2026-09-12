@@ -16623,7 +16623,7 @@ _081B8160: .4byte 0x0203CB94
 _081B8164: .4byte gPlayerParty
 _081B8168: .4byte 0x0203CBB4
 _081B816C: .4byte 0x03005AEC
-_081B8170: .4byte 0x0203B984
+_081B8170: .4byte gPlayerPCItemPageInfo
 _081B8174: .4byte 0x00002BE0
 _081B8178: .4byte gText_PkmnHoldingItemCantHoldMail
 _081B817C:
