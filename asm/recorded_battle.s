@@ -88,7 +88,7 @@ _08184CF0: .4byte 0x0203C468
 _08184CF4: .4byte 0x0203C470
 _08184CF8: .4byte 0x02022C90
 _08184CFC: .4byte 0x0203C484
-_08184D00: .4byte 0x0202414C
+_08184D00: .4byte gBattleResources
 	thumb_func_end RecordedBattle_Init
 
 	thumb_func_start RecordedBattle_SetTrainerInfo
@@ -2704,7 +2704,7 @@ _08186178: .4byte gBitTable
 _0818617C: .4byte gBattlerPartyIndexes
 _08186180: .4byte 0x02024190
 _08186184: .4byte gChosenMoveByBattler
-_08186188: .4byte 0x02024140
+_08186188: .4byte gBattleStruct
 _0818618C: .4byte gBattlersCount
 	thumb_func_end RecordedBattle_CheckMovesetChanges
 
@@ -3986,7 +3986,7 @@ RecordedOpponentDoHitAnimBlinkSpriteEffect: @ 0x08186B54
 _08186B90: .4byte gBattlerSpriteIds
 _08186B94: .4byte gActiveBattler
 _08186B98: .4byte 0x020205AC
-_08186B9C: .4byte 0x0202415D
+_08186B9C: .4byte gDoingBattleAnim
 _08186BA0:
 	ldrh r0, [r4, #0x30]
 	movs r1, #3

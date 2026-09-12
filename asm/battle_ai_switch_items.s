@@ -43,7 +43,7 @@ ShouldSwitchIfPerishSong: @ 0x080627DC
 _08062824: .4byte gStatuses3
 _08062828: .4byte gActiveBattler
 _0806282C: .4byte gDisableStructs
-_08062830: .4byte 0x02024140
+_08062830: .4byte gBattleStruct
 _08062834:
 	movs r0, #0
 _08062836:
@@ -173,7 +173,7 @@ _0806290C:
 	b _08062A12
 	.align 2, 0
 _0806292C: .4byte gActiveBattler
-_08062930: .4byte 0x02024140
+_08062930: .4byte gBattleStruct
 _08062934:
 	movs r4, #0
 	movs r3, #6
@@ -483,7 +483,7 @@ _08062B88:
 	b _08062C92
 	.align 2, 0
 _08062BA8: .4byte gActiveBattler
-_08062BAC: .4byte 0x02024140
+_08062BAC: .4byte gBattleStruct
 _08062BB0:
 	movs r4, #0
 	movs r0, #6
@@ -572,7 +572,7 @@ _08062C58: .4byte 0x020243E8
 _08062C5C: .4byte 0x02024190
 _08062C60: .4byte gSpeciesInfo
 _08062C64: .4byte gBattlerPartyIndexes
-_08062C68: .4byte 0x02024140
+_08062C68: .4byte gBattleStruct
 _08062C6C:
 	lsls r0, r4, #3
 	subs r0, r0, r4
@@ -728,7 +728,7 @@ _08062D90:
 	bx r1
 	.align 2, 0
 _08062D98: .4byte gActiveBattler
-_08062D9C: .4byte 0x02024140
+_08062D9C: .4byte gBattleStruct
 	thumb_func_end ShouldSwitchIfNaturalCure
 
 	thumb_func_start HasSuperEffectiveMoveAgainstOpponents
@@ -1088,7 +1088,7 @@ _0806304C:
 	b _080631D4
 	.align 2, 0
 _0806306C: .4byte gActiveBattler
-_08063070: .4byte 0x02024140
+_08063070: .4byte gBattleStruct
 _08063074:
 	movs r4, #0
 	movs r0, #6
@@ -1183,7 +1183,7 @@ _080630C4:
 	b _08063148
 	.align 2, 0
 _08063130: .4byte gBattlerPartyIndexes
-_08063134: .4byte 0x02024140
+_08063134: .4byte gBattleStruct
 _08063138: .4byte gSpeciesInfo
 _0806313C:
 	lsls r0, r4, #3
@@ -1566,7 +1566,7 @@ _0806343C: .4byte gActiveBattler
 _08063440: .4byte 0x020243E8
 _08063444: .4byte 0x02024190
 _08063448: .4byte gBattlerPartyIndexes
-_0806344C: .4byte 0x02024140
+_0806344C: .4byte gBattleStruct
 _08063450:
 	movs r0, #0
 _08063452:
@@ -1647,7 +1647,7 @@ _080634E0: .4byte gActiveBattler
 _080634E4: .4byte 0x020243E8
 _080634E8: .4byte 0x02024190
 _080634EC: .4byte 0x02022C90
-_080634F0: .4byte 0x02024140
+_080634F0: .4byte gBattleStruct
 _080634F4:
 	adds r0, r5, #0
 	bl GetBattlerAtPosition
@@ -1750,7 +1750,7 @@ _0806359C:
 	b _080635DC
 	.align 2, 0
 _080635B4: .4byte gBattlerPartyIndexes
-_080635B8: .4byte 0x02024140
+_080635B8: .4byte gBattleStruct
 _080635BC: .4byte gActiveBattler
 _080635C0:
 	bl ShouldUseItem
@@ -1886,7 +1886,7 @@ _08063696:
 	b _08063A34
 	.align 2, 0
 _080636B4: .4byte gActiveBattler
-_080636B8: .4byte 0x02024140
+_080636B8: .4byte gBattleStruct
 _080636BC: .4byte 0x02022C90
 _080636C0: .4byte gBattlerPartyIndexes
 _080636C4:
@@ -2125,7 +2125,7 @@ _080638A0: .4byte 0x020243E8
 _080638A4: .4byte 0x02024190
 _080638A8: .4byte gBitTable
 _080638AC: .4byte gBattlerPartyIndexes
-_080638B0: .4byte 0x02024140
+_080638B0: .4byte gBattleStruct
 _080638B4: .4byte gSpeciesInfo
 _080638B8: .4byte gBattleMons
 _080638BC:
@@ -2335,8 +2335,8 @@ _08063A34:
 	bx r1
 	.align 2, 0
 _08063A44: .4byte gDynamicBasePower
-_08063A48: .4byte 0x02024140
-_08063A4C: .4byte 0x02024118
+_08063A48: .4byte gBattleStruct
+_08063A4C: .4byte gBattleScripting
 _08063A50: .4byte gMoveResultFlags
 _08063A54: .4byte gCritMultiplier
 _08063A58: .4byte gBattlerPartyIndexes
@@ -2527,7 +2527,7 @@ _08063BAC: .4byte 0x02022C90
 _08063BB0: .4byte gActiveBattler
 _08063BB4: .4byte 0x020243E8
 _08063BB8: .4byte 0x02024190
-_08063BBC: .4byte 0x0202414C
+_08063BBC: .4byte gBattleResources
 _08063BC0: .4byte gItemEffectTable
 _08063BC4: .4byte 0x03005AEC
 _08063BC8: .4byte 0x00003214
@@ -2565,7 +2565,7 @@ _08063BFE:
 	mov pc, r0
 	.align 2, 0
 _08063C08: .4byte gActiveBattler
-_08063C0C: .4byte 0x02024140
+_08063C0C: .4byte gBattleStruct
 _08063C10: .4byte .LShouldUseItem_JumpTable
 .LShouldUseItem_JumpTable: @ jump table
 	.4byte .LShouldUseItem_Case0 @ case 0
@@ -2811,7 +2811,7 @@ _08063DDA:
 	b _08063C4A
 	.align 2, 0
 _08063DEC: .4byte gActiveBattler
-_08063DF0: .4byte 0x02024140
+_08063DF0: .4byte gBattleStruct
 _08063DF4: .4byte gBattleMons
 .LShouldUseItem_Case3:
 	ldr r4, _08063ECC
@@ -2927,7 +2927,7 @@ _08063EB6:
 	b _08063C4A
 	.align 2, 0
 _08063ECC: .4byte gActiveBattler
-_08063ED0: .4byte 0x02024140
+_08063ED0: .4byte gBattleStruct
 _08063ED4: .4byte gDisableStructs
 .LShouldUseItem_Case4:
 	ldr r4, _08063F40
@@ -2985,8 +2985,8 @@ _08063F0C:
 _08063F40: .4byte gActiveBattler
 _08063F44: .4byte gDisableStructs
 _08063F48: .4byte gSideTimers
-_08063F4C: .4byte 0x02024140
-_08063F50: .4byte 0x0202414C
+_08063F4C: .4byte gBattleStruct
+_08063F50: .4byte gBattleResources
 _08063F54:
 	movs r0, #1
 	add r8, r0

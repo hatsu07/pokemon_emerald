@@ -91,7 +91,7 @@ HandleInputChooseAction: @ 0x08159314
 	b _0815937C
 	.align 2, 0
 _08159344: .4byte 0x03002360
-_08159348: .4byte 0x02024150
+_08159348: .4byte gActionSelectionCursor
 _0815934C: .4byte gActiveBattler
 _08159350:
 	cmp r0, #2
@@ -148,7 +148,7 @@ _08159382:
 	movs r2, #1
 	b _0815942E
 	.align 2, 0
-_081593B8: .4byte 0x02024150
+_081593B8: .4byte gActionSelectionCursor
 _081593BC: .4byte gActiveBattler
 _081593C0:
 	movs r0, #0x10
@@ -176,7 +176,7 @@ _081593C0:
 	movs r2, #1
 	b _0815942E
 	.align 2, 0
-_081593F4: .4byte 0x02024150
+_081593F4: .4byte gActionSelectionCursor
 _081593F8: .4byte gActiveBattler
 _081593FC:
 	movs r0, #0x40
@@ -212,7 +212,7 @@ _0815942E:
 	bl SetCB2ToReshowScreenAfterMenu
 	b _0815948A
 	.align 2, 0
-_08159440: .4byte 0x02024150
+_08159440: .4byte gActionSelectionCursor
 _08159444: .4byte gActiveBattler
 _08159448:
 	movs r0, #0x80
@@ -250,7 +250,7 @@ _0815948A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159490: .4byte 0x02024150
+_08159490: .4byte gActionSelectionCursor
 _08159494: .4byte gActiveBattler
 	thumb_func_end HandleInputChooseAction
 
@@ -386,7 +386,7 @@ _0815958A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159590: .4byte 0x0202415D
+_08159590: .4byte gDoingBattleAnim
 _08159594: .4byte 0x02024174
 _08159598: .4byte gActiveBattler
 	thumb_func_end CompleteOnSpecialAnimDone
@@ -792,7 +792,7 @@ BattleControllerSafari_SafariHandleSuccessBallThrowAnim: @ 0x0815984C
 	bx r0
 	.align 2, 0
 _0815988C: .4byte 0x02024174
-_08159890: .4byte 0x0202415D
+_08159890: .4byte gDoingBattleAnim
 _08159894: .4byte gActiveBattler
 _08159898: .4byte 0x03005AC0
 _0815989C: .4byte CompleteOnSpecialAnimDone
@@ -838,7 +838,7 @@ BattleControllerSafari_SafariHandleBallThrowAnim: @ 0x081598A0
 _081598E8: .4byte gBattleBufferA
 _081598EC: .4byte gActiveBattler
 _081598F0: .4byte 0x02024174
-_081598F4: .4byte 0x0202415D
+_081598F4: .4byte gDoingBattleAnim
 _081598F8: .4byte 0x03005AC0
 _081598FC: .4byte CompleteOnSpecialAnimDone
 	thumb_func_end BattleControllerSafari_SafariHandleBallThrowAnim
@@ -990,7 +990,7 @@ _08159A1C: .4byte 0x03005AC0
 _08159A20: .4byte gActiveBattler
 _08159A24: .4byte SafariHandleChooseActionAfterDma3
 _08159A28: .4byte gBattleControllerSafariData_085ABB86
-_08159A2C: .4byte 0x02024150
+_08159A2C: .4byte gActionSelectionCursor
 _08159A30: .4byte gText_WhatWillPkmnDo2
 _08159A34: .4byte gDisplayedStringBattle
 	thumb_func_end SafariHandleChooseAction
@@ -1041,7 +1041,7 @@ SafariHandleChooseItem: @ 0x08159A50
 _08159A80: .4byte 0x03005AC0
 _08159A84: .4byte gActiveBattler
 _08159A88: .4byte SafariOpenPokeblockCase
-_08159A8C: .4byte 0x0202415C
+_08159A8C: .4byte gBattlerInMenuId
 	thumb_func_end SafariHandleChooseItem
 
 	thumb_func_start SafariHandleChoosePokemon

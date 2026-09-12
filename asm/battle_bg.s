@@ -34,7 +34,7 @@ BattleInitBgsAndWindows: @ 0x080354B0
 	.align 2, 0
 _080354EC: .4byte gBattleBgTemplates
 _080354F0: .4byte 0x02022C90
-_080354F4: .4byte 0x02024118
+_080354F4: .4byte gBattleScripting
 _080354F8: .4byte gBattleAnimBgTilemapBuffer
 _080354FC:
 	ldr r0, _08035520
@@ -54,7 +54,7 @@ _08035502:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08035520: .4byte 0x02024118
+_08035520: .4byte gBattleScripting
 _08035524: .4byte gBattleWindowTemplates
 	thumb_func_end BattleInitBgsAndWindows
 
@@ -617,7 +617,7 @@ _08035A20:
 	ldrh r4, [r0, #0xe]
 	b _08035A4C
 	.align 2, 0
-_08035A38: .4byte 0x02024118
+_08035A38: .4byte gBattleScripting
 _08035A3C: .4byte 0x03005B60
 _08035A40:
 	ldr r1, _08035A98
@@ -712,7 +712,7 @@ _08035ABC:
 	.align 2, 0
 _08035AEC: .4byte 0x02022C90
 _08035AF0: .4byte 0x020226A0
-_08035AF4: .4byte 0x02024118
+_08035AF4: .4byte gBattleScripting
 _08035AF8:
 	cmp r0, #2
 	beq _08035B8A
@@ -738,7 +738,7 @@ _08035B02:
 	b _08035BBC
 	.align 2, 0
 _08035B24: .4byte 0x020226A0
-_08035B28: .4byte 0x02024118
+_08035B28: .4byte gBattleScripting
 _08035B2C:
 	cmp r0, #2
 	beq _08035B50
@@ -769,7 +769,7 @@ _08035B50:
 	b _08035BBC
 	.align 2, 0
 _08035B64: .4byte 0x020226A0
-_08035B68: .4byte 0x02024118
+_08035B68: .4byte gBattleScripting
 _08035B6C: .4byte gBattleBgData_085ABC82
 _08035B70: .4byte gBattleBgData_085ABC88
 _08035B74:
@@ -794,7 +794,7 @@ _08035B8A:
 	b _08035BBC
 	.align 2, 0
 _08035B9C: .4byte 0x020226A0
-_08035BA0: .4byte 0x02024118
+_08035BA0: .4byte gBattleScripting
 _08035BA4: .4byte gBattleBgData_085ABC82
 _08035BA8: .4byte gBattleBgData_085ABC88
 _08035BAC:
@@ -986,7 +986,7 @@ _08035D0C:
 	strh r0, [r1, #8]
 	b _08035F9C
 	.align 2, 0
-_08035D1C: .4byte 0x02024118
+_08035D1C: .4byte gBattleScripting
 _08035D20: .4byte 0x020226A0
 _08035D24: .4byte 0x03005B60
 _08035D28:
@@ -1055,7 +1055,7 @@ _08035DAC: .4byte 0x0000021E
 _08035DB0: .4byte 0x020377B4
 _08035DB4: .4byte 0x00007FFF
 _08035DB8: .4byte sVsLetter_V_SpriteTemplate
-_08035DBC: .4byte 0x02024140
+_08035DBC: .4byte gBattleStruct
 _08035DC0: .4byte sVsLetter_S_SpriteTemplate
 _08035DC4: .4byte 0x020205AC
 _08035DC8:
@@ -1293,7 +1293,7 @@ _08035F9C:
 	bx r0
 	.align 2, 0
 _08035FA8: .4byte 0x020205AC
-_08035FAC: .4byte 0x02024140
+_08035FAC: .4byte gBattleStruct
 _08035FB0: .4byte 0x000003FF
 _08035FB4: .4byte 0xFFFFFC00
 	thumb_func_end InitLinkBattleVsScreen

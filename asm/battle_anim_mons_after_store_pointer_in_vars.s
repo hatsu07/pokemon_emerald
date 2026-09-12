@@ -927,7 +927,7 @@ _080A7FEC:
 	movs r0, #0xc9
 	b _080A8032
 	.align 2, 0
-_080A8024: .4byte 0x02024160
+_080A8024: .4byte gTransformedPersonalities
 _080A8028:
 	movs r1, #0xce
 	lsls r1, r1, #1
@@ -1024,7 +1024,7 @@ _080A80AC:
 	movs r0, #0xc9
 	b _080A80F2
 	.align 2, 0
-_080A80E4: .4byte 0x02024160
+_080A80E4: .4byte gTransformedPersonalities
 _080A80E8:
 	movs r1, #0xce
 	lsls r1, r1, #1

@@ -1199,7 +1199,7 @@ LinkOpponentDoHitAnimBlinkSpriteEffect: @ 0x080648C8
 _08064904: .4byte gBattlerSpriteIds
 _08064908: .4byte gActiveBattler
 _0806490C: .4byte 0x020205AC
-_08064910: .4byte 0x0202415D
+_08064910: .4byte gDoingBattleAnim
 _08064914:
 	ldrh r0, [r4, #0x30]
 	movs r1, #3
@@ -5160,7 +5160,7 @@ _08066A00: .4byte 0x020380A4
 _08066A04: .4byte 0x020380BA
 _08066A08: .4byte 0x020380BC
 _08066A0C: .4byte 0x020380A0
-_08066A10: .4byte 0x02024160
+_08066A10: .4byte gTransformedPersonalities
 _08066A14:
 	ldr r0, _08066A48
 	ldr r0, [r0]
@@ -5923,7 +5923,7 @@ _08066FBE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08066FC4: .4byte 0x0202415D
+_08066FC4: .4byte gDoingBattleAnim
 _08066FC8: .4byte 0x03005AC0
 _08066FCC: .4byte LinkOpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end LinkOpponentHandleHitAnimation
@@ -6193,7 +6193,7 @@ _080671DC: .4byte SpriteCB_FreeOpponentSprite
 _080671E0: .4byte Task_StartSendOutAnim
 _080671E4: .4byte 0x03005B60
 _080671E8: .4byte 0x02024174
-_080671EC: .4byte 0x02024158
+_080671EC: .4byte gBattlerStatusSummaryTaskId
 _080671F0: .4byte Task_HidePartyStatusSummary
 _080671F4: .4byte 0x03005AC0
 _080671F8: .4byte nullsub_28
@@ -6451,7 +6451,7 @@ _080673F6:
 	bx r0
 	.align 2, 0
 _080673FC: .4byte gBattleBufferA + 4
-_08067400: .4byte 0x02024158
+_08067400: .4byte gBattlerStatusSummaryTaskId
 _08067404: .4byte 0x02024174
 _08067408: .4byte 0x03005AC0
 _0806740C: .4byte LinkOpponentEndDrawPartyStatusSummary
@@ -6530,7 +6530,7 @@ _0806748A:
 _08067494: .4byte 0x02024174
 _08067498: .4byte gActiveBattler
 _0806749C: .4byte 0x03005B60
-_080674A0: .4byte 0x02024158
+_080674A0: .4byte gBattlerStatusSummaryTaskId
 _080674A4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end LinkOpponentHandleHidePartyStatusSummary
 

@@ -117,7 +117,7 @@ ChooseMoveAndTargetInBattlePalace: @ 0x0805CDB8
 	.align 2, 0
 _0805CE18: .4byte gActiveBattler
 _0805CE1C: .4byte gBattleBufferA + 4
-_0805CE20: .4byte 0x02024140
+_0805CE20: .4byte gBattleStruct
 _0805CE24: .4byte gBitTable
 _0805CE28:
 	adds r4, #1
@@ -314,7 +314,7 @@ _0805CF8C: .4byte gActiveBattler
 _0805CF90: .4byte gBattleMons + 0x48
 _0805CF94: .4byte gBattleGfxSfxUtilData_082ECE18
 _0805CF98: .4byte gBitTable
-_0805CF9C: .4byte 0x02024140
+_0805CF9C: .4byte gBattleStruct
 _0805CFA0: .4byte 0x000001FF
 _0805CFA4:
 	cmp r1, #1
@@ -1472,7 +1472,7 @@ _0805D874:
 	bl GetMonFrontSpritePal
 	b _0805D8E2
 	.align 2, 0
-_0805D8C8: .4byte 0x02024160
+_0805D8C8: .4byte gTransformedPersonalities
 _0805D8CC: .4byte gMonFrontPicTable
 _0805D8D0: .4byte 0x02024178
 _0805D8D4: .4byte 0x02024174
@@ -1552,7 +1552,7 @@ _0805D962:
 	.align 2, 0
 _0805D974: .4byte gDecompressionBuffer
 _0805D978: .4byte 0x00000181
-_0805D97C: .4byte 0x02024140
+_0805D97C: .4byte gBattleStruct
 _0805D980: .4byte 0x02024188
 _0805D984: .4byte 0x02024174
 _0805D988: .4byte 0x00007FFF
@@ -1640,7 +1640,7 @@ _0805DA1C:
 	bl HandleLoadSpecialPokePic_DontHandleDeoxys
 	b _0805DA62
 	.align 2, 0
-_0805DA38: .4byte 0x02024160
+_0805DA38: .4byte gTransformedPersonalities
 _0805DA3C: .4byte 0x02024174
 _0805DA40: .4byte gMonBackPicTable
 _0805DA44: .4byte 0x02024178
@@ -1753,7 +1753,7 @@ _0805DB18:
 	.align 2, 0
 _0805DB28: .4byte gDecompressionBuffer
 _0805DB2C: .4byte 0x00000181
-_0805DB30: .4byte 0x02024140
+_0805DB30: .4byte gBattleStruct
 _0805DB34: .4byte 0x02024188
 _0805DB38: .4byte 0x02024174
 _0805DB3C: .4byte 0x00007FFF
@@ -2510,7 +2510,7 @@ _0805E0FA:
 _0805E114: .4byte gBattlerSpriteIds
 _0805E118: .4byte 0x020205AC
 _0805E11C: .4byte 0x02024174
-_0805E120: .4byte 0x02024140
+_0805E120: .4byte gBattleStruct
 _0805E124: .4byte 0x02024188
 _0805E128: .4byte 0x00007FFF
 _0805E12C: .4byte 0x020377B4
@@ -2629,7 +2629,7 @@ _0805E220: .4byte gBattlerPartyIndexes
 _0805E224: .4byte 0x02024190
 _0805E228: .4byte gMonBackPicTable
 _0805E22C: .4byte 0x02024178
-_0805E230: .4byte 0x02024160
+_0805E230: .4byte gTransformedPersonalities
 _0805E234:
 	ldr r0, _0805E3A8
 	lsls r4, r7, #1
@@ -2812,7 +2812,7 @@ _0805E3A8: .4byte gBattlerPartyIndexes
 _0805E3AC: .4byte 0x020243E8
 _0805E3B0: .4byte gMonFrontPicTable
 _0805E3B4: .4byte 0x02024178
-_0805E3B8: .4byte 0x02024160
+_0805E3B8: .4byte gTransformedPersonalities
 _0805E3BC: .4byte gBattlerSpriteIds
 _0805E3C0: .4byte 0x020205AC
 _0805E3C4: .4byte 0x06010000
@@ -2821,7 +2821,7 @@ _0805E3CC: .4byte 0x84000200
 _0805E3D0: .4byte gDecompressionBuffer
 _0805E3D4: .4byte 0x00000181
 _0805E3D8: .4byte gMonFrontPicAnimTable
-_0805E3DC: .4byte 0x02024140
+_0805E3DC: .4byte gBattleStruct
 _0805E3E0: .4byte 0x02024188
 _0805E3E4: .4byte 0x00007FFF
 _0805E3E8: .4byte 0x020377B4

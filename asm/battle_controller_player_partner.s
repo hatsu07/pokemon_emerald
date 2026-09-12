@@ -1369,7 +1369,7 @@ DoHitAnimBlinkSpriteEffect: @ 0x081BB54C
 _081BB588: .4byte gBattlerSpriteIds
 _081BB58C: .4byte gActiveBattler
 _081BB590: .4byte 0x020205AC
-_081BB594: .4byte 0x0202415D
+_081BB594: .4byte gDoingBattleAnim
 _081BB598:
 	ldrh r0, [r4, #0x30]
 	movs r1, #3
@@ -5151,7 +5151,7 @@ _081BD520: .4byte 0x020380A4
 _081BD524: .4byte 0x020380BA
 _081BD528: .4byte 0x020380BC
 _081BD52C: .4byte 0x020380A0
-_081BD530: .4byte 0x02024160
+_081BD530: .4byte gTransformedPersonalities
 _081BD534:
 	ldr r0, _081BD558
 	ldr r0, [r0]
@@ -5585,7 +5585,7 @@ _081BD86C:
 _081BD890: .4byte 0x02024190
 _081BD894: .4byte gBattlerPartyIndexes
 _081BD898: .4byte gActiveBattler
-_081BD89C: .4byte 0x02024140
+_081BD89C: .4byte gBattleStruct
 	thumb_func_end PlayerPartnerHandleChoosePokemon
 
 	thumb_func_start PlayerPartnerHandleCmd23
@@ -6097,7 +6097,7 @@ _081BDC76:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BDC7C: .4byte 0x0202415D
+_081BDC7C: .4byte gDoingBattleAnim
 _081BDC80: .4byte 0x03005AC0
 _081BDC84: .4byte DoHitAnimBlinkSpriteEffect
 	thumb_func_end PlayerPartnerHandleHitAnimation
@@ -6442,7 +6442,7 @@ _081BDF44: .4byte gActiveBattler
 _081BDF48: .4byte PlayerPartnerTask_StartSendOutAnim
 _081BDF4C: .4byte 0x03005B60
 _081BDF50: .4byte 0x02024174
-_081BDF54: .4byte 0x02024158
+_081BDF54: .4byte gBattlerStatusSummaryTaskId
 _081BDF58: .4byte Task_HidePartyStatusSummary
 _081BDF5C: .4byte 0x03005AC0
 _081BDF60: .4byte PlayerPartnerCmdEnd
@@ -6665,7 +6665,7 @@ _081BE114:
 _081BE11C: .4byte 0x02024174
 _081BE120: .4byte gActiveBattler
 _081BE124: .4byte gBattleBufferA + 4
-_081BE128: .4byte 0x02024158
+_081BE128: .4byte gBattlerStatusSummaryTaskId
 _081BE12C: .4byte 0x03005AC0
 _081BE130: .4byte PlayerPartnerEndDrawPartyStatusSummary
 	thumb_func_end PlayerPartnerHandleDrawPartyStatusSummary
@@ -6743,7 +6743,7 @@ _081BE1AE:
 _081BE1B8: .4byte 0x02024174
 _081BE1BC: .4byte gActiveBattler
 _081BE1C0: .4byte 0x03005B60
-_081BE1C4: .4byte 0x02024158
+_081BE1C4: .4byte gBattlerStatusSummaryTaskId
 _081BE1C8: .4byte Task_HidePartyStatusSummary
 	thumb_func_end PlayerPartnerHandleHidePartyStatusSummary
 

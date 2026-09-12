@@ -443,7 +443,7 @@ _08036942:
 	bx r0
 	.align 2, 0
 _08036988: .4byte 0x02024190
-_0803698C: .4byte 0x02024140
+_0803698C: .4byte gBattleStruct
 _08036990: .4byte 0x00000183
 _08036994: .4byte 0x000008D2
 	thumb_func_end BufferPartyVsScreenHealth_AtStart
@@ -504,7 +504,7 @@ _080369DA:
 	ldrb r0, [r0]
 	b _08036A54
 	.align 2, 0
-_08036A00: .4byte 0x02024140
+_08036A00: .4byte gBattleStruct
 _08036A04: .4byte 0x03005AEC
 _08036A08: .4byte 0x000031F8
 _08036A0C: .4byte 0x00003214
@@ -647,7 +647,7 @@ _08036ACC:
 	b _08036CF4
 	.align 2, 0
 _08036B14: .4byte 0x02022C90
-_08036B18: .4byte 0x020240A8
+_08036B18: .4byte gEnigmaBerries
 _08036B1C: .4byte 0x03005AEC
 _08036B20: .4byte 0x000031F8
 _08036B24: .4byte 0x00003214
@@ -709,7 +709,7 @@ _08036B7C:
 	strb r1, [r0]
 	b _08036CF4
 	.align 2, 0
-_08036B9C: .4byte 0x020240A8
+_08036B9C: .4byte gEnigmaBerries
 _08036BA0:
 	movs r0, #0x40
 	ands r0, r1
@@ -794,7 +794,7 @@ _08036C14:
 	b _08036CF4
 	.align 2, 0
 _08036C38: .4byte 0x020226A0
-_08036C3C: .4byte 0x020240A8
+_08036C3C: .4byte gEnigmaBerries
 _08036C40: .4byte 0x02022080
 _08036C44:
 	movs r5, #0
@@ -897,7 +897,7 @@ _08036CF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08036D04: .4byte 0x020240A8
+_08036D04: .4byte gEnigmaBerries
 _08036D08: .4byte 0x02022080
 	thumb_func_end SetAllPlayersBerryData
 
@@ -1066,7 +1066,7 @@ _08036E2C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08036E38: .4byte 0x02024118
+_08036E38: .4byte gBattleScripting
 _08036E3C: .4byte gBattleCommunication
 _08036E40: .4byte .LCB2_HandleStartBattle_JumpTable
 .LCB2_HandleStartBattle_JumpTable: @ jump table
@@ -1185,7 +1185,7 @@ _08036F4C:
 	.align 2, 0
 _08036F58: .4byte 0x02022C90
 _08036F5C: .4byte 0x030031C4
-_08036F60: .4byte 0x02024140
+_08036F60: .4byte gBattleStruct
 _08036F64: .4byte 0x00000181
 _08036F68: .4byte 0x0203886A
 _08036F6C: .4byte 0x020226A0
@@ -1268,7 +1268,7 @@ _08036FA6:
 	.align 2, 0
 _08037018: .4byte InitLinkBattleVsScreen
 _0803701C: .4byte 0x03005B60
-_08037020: .4byte 0x02024140
+_08037020: .4byte gBattleStruct
 _08037024: .4byte 0x0202207C
 _08037028: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case3:
@@ -1566,7 +1566,7 @@ _080372A0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080372AC: .4byte 0x02024118
+_080372AC: .4byte gBattleScripting
 _080372B0: .4byte gBattleCommunication
 _080372B4: .4byte .LCB2_HandleStartMultiPartnerBattle_JumpTable
 .LCB2_HandleStartMultiPartnerBattle_JumpTable: @ jump table
@@ -1692,7 +1692,7 @@ _080373DC: .4byte 0x030031C4
 _080373E0: .4byte 0x020226A0
 _080373E4: .4byte 0x0203886A
 _080373E8: .4byte 0x0203886C
-_080373EC: .4byte 0x02024140
+_080373EC: .4byte gBattleStruct
 _080373F0: .4byte 0x00000181
 _080373F4:
 	movs r0, #0x80
@@ -2238,8 +2238,8 @@ _08037852:
 	b _08037A5A
 	.align 2, 0
 _08037890: .4byte 0x02022C90
-_08037894: .4byte 0x02024118
-_08037898: .4byte 0x02024140
+_08037894: .4byte gBattleScripting
+_08037898: .4byte gBattleStruct
 _0803789C: .4byte gBattleCommunication
 _080378A0:
 	cmp r0, #2
@@ -2489,7 +2489,7 @@ CB2_PreInitIngamePlayerPartnerBattle: @ 0x08037A7C
 	beq _08037AF4
 	b _08037B26
 	.align 2, 0
-_08037AAC: .4byte 0x02024140
+_08037AAC: .4byte gBattleStruct
 _08037AB0: .4byte gBattleCommunication
 _08037AB4:
 	ldr r4, _08037AE4
@@ -2582,7 +2582,7 @@ _08037B70:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08037B7C: .4byte 0x02024118
+_08037B7C: .4byte gBattleScripting
 _08037B80: .4byte gBattleCommunication
 _08037B84: .4byte .LCB2_HandleStartMultiBattle_JumpTable
 .LCB2_HandleStartMultiBattle_JumpTable: @ jump table
@@ -2682,7 +2682,7 @@ _08037C5C:
 	.align 2, 0
 _08037C68: .4byte 0x02022C90
 _08037C6C: .4byte 0x030031C4
-_08037C70: .4byte 0x02024140
+_08037C70: .4byte gBattleStruct
 _08037C74: .4byte 0x00000181
 _08037C78: .4byte gBattleCommunication
 _08037C7C: .4byte 0x0300319C
@@ -3181,7 +3181,7 @@ _08038002:
 	bl SendBlock
 	b _08038082
 	.align 2, 0
-_0803803C: .4byte 0x02024140
+_0803803C: .4byte gBattleStruct
 _08038040: .4byte 0x02022C90
 _08038044: .4byte 0x0203B9F8
 .LCB2_HandleStartMultiBattle_Case9:
@@ -4231,7 +4231,7 @@ BufferPartyVsScreenHealth_AtEnd: @ 0x08038848
 	beq _080388B8
 	b _080388C0
 	.align 2, 0
-_08038890: .4byte 0x02024118
+_08038890: .4byte gBattleScripting
 _08038894: .4byte 0x02022C90
 _08038898: .4byte 0x020226A0
 _0803889C:
@@ -6743,7 +6743,7 @@ _08039C98: .4byte gLockedMoves
 _08039C9C: .4byte gStatuses3
 _08039CA0: .4byte sUnusedBattlersArray
 _08039CA4: .4byte gLastHitBy
-_08039CA8: .4byte 0x0202414C
+_08039CA8: .4byte gBattleResources
 _08039CAC: .4byte gPalaceSelectionBattleScripts
 _08039CB0: .4byte gSideTimers
 _08039CB4: .4byte gSideStatuses
@@ -6965,13 +6965,13 @@ _08039E28:
 	.align 2, 0
 _08039E70: .4byte 0x02000002
 _08039E74: .4byte gHitMarker
-_08039E78: .4byte 0x02024118
+_08039E78: .4byte gBattleScripting
 _08039E7C: .4byte 0x03005AF0
 _08039E80: .4byte gMultiHitCounter
 _08039E84: .4byte gBattleOutcome
 _08039E88: .4byte gBattleControllerExecFlags
 _08039E8C: .4byte gPaydayMoney
-_08039E90: .4byte 0x0202414C
+_08039E90: .4byte gBattleResources
 _08039E94: .4byte gPauseCounterBattle
 _08039E98: .4byte gBattleMoveDamage
 _08039E9C: .4byte gIntroSlideFlags
@@ -6979,7 +6979,7 @@ _08039EA0: .4byte 0x03005AB4
 _08039EA4: .4byte gAbsentBattlerFlags
 _08039EA8: .4byte 0x020243E8
 _08039EAC: .4byte gBattleCommunication
-_08039EB0: .4byte 0x02024140
+_08039EB0: .4byte gBattleStruct
 _08039EB4: .4byte gSpeciesInfo
 _08039EB8: .4byte 0x000004FB
 _08039EBC: .4byte gRandomTurnNumber
@@ -7575,14 +7575,14 @@ _0803A2F8:
 	bx r0
 	.align 2, 0
 _0803A354: .4byte gBattleMons
-_0803A358: .4byte 0x02024140
-_0803A35C: .4byte 0x02024150
+_0803A358: .4byte gBattleStruct
+_0803A35C: .4byte gActionSelectionCursor
 _0803A360: .4byte gBattlersCount
 _0803A364: .4byte gBattleMons + 0x50
 _0803A368: .4byte gBitTable
 _0803A36C: .4byte gActiveBattler
 _0803A370: .4byte 0xFFFF1FFF
-_0803A374: .4byte 0x02024154
+_0803A374: .4byte gMoveSelectionCursor
 _0803A378: .4byte gCurrentMove
 _0803A37C: .4byte gBattleMoves
 _0803A380: .4byte gMoveResultFlags
@@ -7592,7 +7592,7 @@ _0803A38C: .4byte gLastHitByType
 _0803A390: .4byte gLastResultingMoves
 _0803A394: .4byte gLastPrintedMoves
 _0803A398: .4byte gLastHitBy
-_0803A39C: .4byte 0x0202414C
+_0803A39C: .4byte gBattleResources
 	thumb_func_end SwitchInClearSetData
 
 	thumb_func_start FaintClearSetData
@@ -8090,9 +8090,9 @@ _0803A746:
 	.align 2, 0
 _0803A764: .4byte gBattleMons
 _0803A768: .4byte gStatuses3
-_0803A76C: .4byte 0x02024140
-_0803A770: .4byte 0x02024150
-_0803A774: .4byte 0x02024154
+_0803A76C: .4byte gBattleStruct
+_0803A770: .4byte gActionSelectionCursor
+_0803A774: .4byte gMoveSelectionCursor
 _0803A778: .4byte gProtectStructs
 _0803A77C: .4byte gActiveBattler
 _0803A780: .4byte gBattlersCount
@@ -8106,7 +8106,7 @@ _0803A79C: .4byte gLastHitByType
 _0803A7A0: .4byte gLastResultingMoves
 _0803A7A4: .4byte gLastPrintedMoves
 _0803A7A8: .4byte gLastHitBy
-_0803A7AC: .4byte 0x0202414C
+_0803A7AC: .4byte gBattleResources
 _0803A7B0:
 	adds r2, r2, r4
 	ldr r5, _0803A7FC
@@ -8465,7 +8465,7 @@ _0803AA4E:
 _0803AA88: .4byte gSpeciesInfo
 _0803AA8C: .4byte gBattleBufferB
 _0803AA90: .4byte gActiveBattler
-_0803AA94: .4byte 0x02024140
+_0803AA94: .4byte gBattleStruct
 _0803AA98: .4byte gBattleMons + 0x18
 _0803AA9C: .4byte 0x02022C90
 _0803AAA0: .4byte 0x063F0902
@@ -9276,7 +9276,7 @@ _0803B0CE:
 _0803B0F4: .4byte 0x02022C90
 _0803B0F8: .4byte gActiveBattler
 _0803B0FC: .4byte gBattlersCount
-_0803B100: .4byte 0x02024140
+_0803B100: .4byte gBattleStruct
 _0803B104: .4byte 0x03005A64
 _0803B108: .4byte TryDoEventsBeforeFirstTurn
 	thumb_func_end BattleIntroPlayer2SendsOutMonAnimation
@@ -9379,7 +9379,7 @@ _0803B1C0: .4byte gBattleControllerExecFlags
 _0803B1C4: .4byte gActiveBattler
 _0803B1C8: .4byte gBattlersCount
 _0803B1CC: .4byte 0x02022C90
-_0803B1D0: .4byte 0x02024140
+_0803B1D0: .4byte gBattleStruct
 _0803B1D4: .4byte 0x03005A64
 _0803B1D8: .4byte TryDoEventsBeforeFirstTurn
 	thumb_func_end BattleIntroPlayer1SendsOutMonAnimation
@@ -9450,7 +9450,7 @@ _0803B250: .4byte gBattleControllerExecFlags
 _0803B254: .4byte gActiveBattler
 _0803B258: .4byte gBattlersCount
 _0803B25C: .4byte gBattlerPartyIndexes
-_0803B260: .4byte 0x02024140
+_0803B260: .4byte gBattleStruct
 _0803B264: .4byte 0x03005A64
 _0803B268: .4byte TryDoEventsBeforeFirstTurn
 	thumb_func_end BattleIntroSwitchInPlayerMons
@@ -9496,7 +9496,7 @@ _0803B2AC:
 	b _0803B2FC
 	.align 2, 0
 _0803B2B0: .4byte gBattleControllerExecFlags
-_0803B2B4: .4byte 0x02024140
+_0803B2B4: .4byte gBattleStruct
 _0803B2B8: .4byte gBattlersCount
 _0803B2BC: .4byte gBattlerByTurnOrder
 _0803B2C0:
@@ -9563,7 +9563,7 @@ _0803B306:
 	.align 2, 0
 _0803B334: .4byte gBattlerByTurnOrder
 _0803B338: .4byte gBattlersCount
-_0803B33C: .4byte 0x02024140
+_0803B33C: .4byte gBattleStruct
 _0803B340:
 	ldr r2, _0803B508
 	ldr r0, [r2]
@@ -9796,7 +9796,7 @@ _0803B4F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803B508: .4byte 0x02024140
+_0803B508: .4byte gBattleStruct
 _0803B50C: .4byte gBattlersCount
 _0803B510: .4byte gBattlerByTurnOrder
 _0803B514: .4byte gChosenActionByBattler
@@ -9806,7 +9806,7 @@ _0803B520: .4byte gBattleMainData_085AB3BD
 _0803B524: .4byte 0x03005A64
 _0803B528: .4byte HandleTurnActionSelectionState
 _0803B52C: .4byte gBattleCommunication
-_0803B530: .4byte 0x02024118
+_0803B530: .4byte gBattleScripting
 _0803B534: .4byte gMoveResultFlags
 _0803B538: .4byte gBattleMons
 _0803B53C: .4byte gRandomTurnNumber
@@ -9902,7 +9902,7 @@ _0803B5E8: .4byte BattleTurnPassed
 _0803B5EC: .4byte gBattlersCount
 _0803B5F0: .4byte gBattleCommunication
 _0803B5F4: .4byte gBattleMons
-_0803B5F8: .4byte 0x02024140
+_0803B5F8: .4byte gBattleStruct
 _0803B5FC: .4byte gMoveResultFlags
 	thumb_func_end HandleEndTurn_ContinueBattle
 
@@ -9990,13 +9990,13 @@ _0803B684:
 	b _0803B7BC
 	.align 2, 0
 _0803B6A4: .4byte gBattleOutcome
-_0803B6A8: .4byte 0x02024140
+_0803B6A8: .4byte gBattleStruct
 _0803B6AC: .4byte gHitMarker
 _0803B6B0: .4byte 0xFFFFFDFF
 _0803B6B4: .4byte 0xFFF7FFFF
 _0803B6B8: .4byte 0xFFBFFFFF
 _0803B6BC: .4byte 0xFFEFFFFF
-_0803B6C0: .4byte 0x02024118
+_0803B6C0: .4byte gBattleScripting
 _0803B6C4: .4byte gBattleMoveDamage
 _0803B6C8: .4byte gMoveResultFlags
 _0803B6CC: .4byte gBattleCommunication
@@ -10081,7 +10081,7 @@ _0803B72A:
 	b _0803B7BC
 	.align 2, 0
 _0803B770: .4byte 0x03005A70
-_0803B774: .4byte 0x02024140
+_0803B774: .4byte gBattleStruct
 _0803B778: .4byte gBattlersCount
 _0803B77C: .4byte gAbsentBattlerFlags
 _0803B780: .4byte gBattleMainData_085AB3BD
@@ -10140,7 +10140,7 @@ IsRunningFromBattleImpossible: @ 0x0803B7CC
 	.align 2, 0
 _0803B7F0: .4byte gBattleMons
 _0803B7F4: .4byte gActiveBattler
-_0803B7F8: .4byte 0x020240A8
+_0803B7F8: .4byte gEnigmaBerries
 _0803B7FC:
 	ldrh r0, [r1, #0x2e]
 	bl ItemId_GetHoldEffect
@@ -10296,7 +10296,7 @@ _0803B920: .4byte gActiveBattler
 _0803B924: .4byte 0x02022C90
 _0803B928: .4byte gBattleMons
 _0803B92C: .4byte gBattlersCount
-_0803B930: .4byte 0x02024118
+_0803B930: .4byte gBattleScripting
 _0803B934: .4byte gLastUsedAbility
 _0803B938: .4byte gBattleCommunication
 _0803B93C:
@@ -10355,7 +10355,7 @@ _0803B998:
 	movs r0, #2
 	b _0803B9D4
 	.align 2, 0
-_0803B9A8: .4byte 0x02024118
+_0803B9A8: .4byte gBattleScripting
 _0803B9AC: .4byte gLastUsedAbility
 _0803B9B0: .4byte gBattleCommunication
 _0803B9B4:
@@ -10368,7 +10368,7 @@ _0803B9B4:
 	movs r0, #2
 	b _0803B9D4
 	.align 2, 0
-_0803B9C4: .4byte 0x02024118
+_0803B9C4: .4byte gBattleScripting
 _0803B9C8: .4byte gLastUsedAbility
 _0803B9CC: .4byte gBattleCommunication
 _0803B9D0:
@@ -10467,7 +10467,7 @@ _0803BA5E:
 	.align 2, 0
 _0803BA80: .4byte gBattlerPartyIndexes
 _0803BA84: .4byte 0x0203CBCC
-_0803BA88: .4byte 0x02024140
+_0803BA88: .4byte gBattleStruct
 _0803BA8C: .4byte 0x02022C90
 _0803BA90:
 	movs r3, #0
@@ -10633,7 +10633,7 @@ _0803BBAC:
 	bl _0803C948
 	.align 2, 0
 _0803BBE8: .4byte gActiveBattler
-_0803BBEC: .4byte 0x02024140
+_0803BBEC: .4byte gBattleStruct
 _0803BBF0: .4byte 0x02022C90
 _0803BBF4: .4byte gBitTable
 _0803BBF8: .4byte gBattleCommunication
@@ -10797,7 +10797,7 @@ _0803BD20:
 	.align 2, 0
 _0803BD68: .4byte gBattleCommunication
 _0803BD6C: .4byte gActiveBattler
-_0803BD70: .4byte 0x02024140
+_0803BD70: .4byte gBattleStruct
 _0803BD74: .4byte gBattleBufferB
 _0803BD78:
 	ldr r3, _0803BDB8
@@ -10835,7 +10835,7 @@ _0803BD78:
 _0803BDB8: .4byte gDisableStructs
 _0803BDBC: .4byte gActiveBattler
 _0803BDC0: .4byte gChosenMoveByBattler
-_0803BDC4: .4byte 0x02024140
+_0803BDC4: .4byte gBattleStruct
 _0803BDC8: .4byte gBattleCommunication
 _0803BDCC:
 	add r2, sp, #4
@@ -11001,7 +11001,7 @@ _0803BEFC:
 	b _0803C044
 	.align 2, 0
 _0803BF14: .4byte gActiveBattler
-_0803BF18: .4byte 0x02024140
+_0803BF18: .4byte gBattleStruct
 _0803BF1C: .4byte gBattlerPartyIndexes
 _0803BF20: .4byte gBattleMons
 _0803BF24: .4byte 0x0400E000
@@ -11100,7 +11100,7 @@ _0803BFB8:
 _0803BFE4: .4byte gActiveBattler
 _0803BFE8: .4byte gBattleMons
 _0803BFEC: .4byte gLastUsedAbility
-_0803BFF0: .4byte 0x02024140
+_0803BFF0: .4byte gBattleStruct
 _0803BFF4:
 	ldr r0, _0803C010
 	ldrb r1, [r0]
@@ -11119,7 +11119,7 @@ _0803BFF4:
 	.align 2, 0
 _0803C010: .4byte gActiveBattler
 _0803C014: .4byte gChosenActionByBattler
-_0803C018: .4byte 0x02024140
+_0803C018: .4byte gBattleStruct
 _0803C01C:
 	ldrb r0, [r4]
 	cmp r0, #3
@@ -11148,7 +11148,7 @@ _0803C044:
 	b _0803C072
 	.align 2, 0
 _0803C04C: .4byte gChosenActionByBattler
-_0803C050: .4byte 0x02024140
+_0803C050: .4byte gBattleStruct
 _0803C054:
 	ldr r2, _0803C07C
 	ldr r0, _0803C080
@@ -11170,7 +11170,7 @@ _0803C072:
 	bl MarkBattlerForControllerExec
 	b .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11
 	.align 2, 0
-_0803C07C: .4byte 0x02024140
+_0803C07C: .4byte gBattleStruct
 _0803C080: .4byte gActiveBattler
 _0803C084:
 	bl IsPlayerPartyAndPokemonStorageFull
@@ -11205,7 +11205,7 @@ _0803C0BC: .4byte gSelectionBattleScripts
 _0803C0C0: .4byte gActiveBattler
 _0803C0C4: .4byte BattleScript_PrintFullBox
 _0803C0C8: .4byte gBattleCommunication
-_0803C0CC: .4byte 0x02024140
+_0803C0CC: .4byte gBattleStruct
 .LHandleTurnActionSelectionState_Case6:
 	ldr r2, _0803C0F0
 	ldr r4, _0803C0F4
@@ -11221,7 +11221,7 @@ _0803C0CC: .4byte 0x02024140
 	bl MarkBattlerForControllerExec
 	b .LHandleTurnActionSelectionState_Case3_4_7_8_9_10_11
 	.align 2, 0
-_0803C0F0: .4byte 0x02024140
+_0803C0F0: .4byte gBattleStruct
 _0803C0F4: .4byte gActiveBattler
 .LHandleTurnActionSelectionState_Case12:
 	ldr r4, _0803C188
@@ -11567,7 +11567,7 @@ _0803C3F4: .4byte gActiveBattler
 _0803C3F8: .4byte gSelectionBattleScripts
 _0803C3FC: .4byte BattleScript_PrintCantEscapeFromBattle
 _0803C400: .4byte gBattleCommunication
-_0803C404: .4byte 0x02024140
+_0803C404: .4byte gBattleStruct
 _0803C408:
 	ldr r2, _0803C414
 	ldr r0, _0803C418
@@ -11721,7 +11721,7 @@ _0803C514:
 	b _0803C9B4
 	.align 2, 0
 _0803C558: .4byte gBattleCommunication
-_0803C55C: .4byte 0x02024140
+_0803C55C: .4byte gBattleStruct
 _0803C560:
 	ldr r0, _0803C5CC
 	ldr r0, [r0]
@@ -11778,7 +11778,7 @@ _0803C586:
 	b _0803C7B6
 	.align 2, 0
 _0803C5CC: .4byte 0x02022C90
-_0803C5D0: .4byte 0x02024140
+_0803C5D0: .4byte gBattleStruct
 _0803C5D4: .4byte gChosenMoveByBattler
 _0803C5D8: .4byte gBattleMons
 _0803C5DC: .4byte gBattleCommunication
@@ -11990,7 +11990,7 @@ _0803C78C: .4byte gBattleControllerExecFlags
 _0803C790: .4byte gBitTable
 _0803C794: .4byte gActiveBattler
 _0803C798: .4byte 0x02022C90
-_0803C79C: .4byte 0x02024140
+_0803C79C: .4byte gBattleStruct
 _0803C7A0:
 	movs r0, #0
 	movs r1, #1
@@ -12066,7 +12066,7 @@ _0803C80C:
 	b _0803C948
 	.align 2, 0
 _0803C82C: .4byte gActiveBattler
-_0803C830: .4byte 0x02024140
+_0803C830: .4byte gBattleStruct
 _0803C834: .4byte gBattleCommunication
 _0803C838:
 	ldr r3, _0803C86C
@@ -12138,7 +12138,7 @@ _0803C8B6:
 	b _0803C948
 	.align 2, 0
 _0803C8C0: .4byte gActiveBattler
-_0803C8C4: .4byte 0x02024140
+_0803C8C4: .4byte gBattleStruct
 _0803C8C8: .4byte gBattleBufferB
 _0803C8CC: .4byte gHitMarker
 _0803C8D0: .4byte gChosenActionByBattler
@@ -12278,7 +12278,7 @@ _0803C9E8: .4byte 0x03005A64
 _0803C9EC: .4byte SetActionsAndBattlersTurnOrder
 _0803C9F0: .4byte 0x02022C90
 _0803C9F4: .4byte gChosenActionByBattler
-_0803C9F8: .4byte 0x02024140
+_0803C9F8: .4byte gBattleStruct
 	thumb_func_end HandleTurnActionSelectionState
 
 	thumb_func_start AllAtActionConfirmed
@@ -12430,7 +12430,7 @@ _0803CB0A:
 	bx r0
 	.align 2, 0
 _0803CB10: .4byte gActiveBattler
-_0803CB14: .4byte 0x02024140
+_0803CB14: .4byte gBattleStruct
 _0803CB18: .4byte gBattleBufferB
 _0803CB1C: .4byte 0x02022C90
 	thumb_func_end UpdateBattlerPartyOrdersOnSwitch
@@ -12607,7 +12607,7 @@ _0803CC20:
 	.align 2, 0
 _0803CC64: .4byte gBattleMons
 _0803CC68: .4byte gStatStageRatios
-_0803CC6C: .4byte 0x020240A8
+_0803CC6C: .4byte gEnigmaBerries
 _0803CC70:
 	ldrh r0, [r4, #0x2e]
 	bl ItemId_GetHoldEffect
@@ -12718,7 +12718,7 @@ _0803CD48: .4byte 0x00000869
 _0803CD4C: .4byte gBattleMons
 _0803CD50: .4byte gRandomTurnNumber
 _0803CD54: .4byte gStatStageRatios
-_0803CD58: .4byte 0x020240A8
+_0803CD58: .4byte gEnigmaBerries
 _0803CD5C:
 	ldrh r0, [r4, #0x2e]
 	bl ItemId_GetHoldEffect
@@ -12832,7 +12832,7 @@ _0803CE24:
 	ldrh r3, [r0]
 	b _0803CE4E
 	.align 2, 0
-_0803CE44: .4byte 0x02024140
+_0803CE44: .4byte gBattleStruct
 _0803CE48: .4byte gBattleMons
 _0803CE4C:
 	movs r3, #0
@@ -12871,7 +12871,7 @@ _0803CE70:
 	ldrh r2, [r0]
 	b _0803CE9A
 	.align 2, 0
-_0803CE90: .4byte 0x02024140
+_0803CE90: .4byte gBattleStruct
 _0803CE94: .4byte gBattleMons
 _0803CE98:
 	movs r2, #0
@@ -13126,7 +13126,7 @@ _0803D074: .4byte gActionsByTurnOrder
 _0803D078: .4byte gBattlerByTurnOrder
 _0803D07C: .4byte 0x03005A64
 _0803D080: .4byte CheckFocusPunch_ClearVarsBeforeTurnStarts
-_0803D084: .4byte 0x02024140
+_0803D084: .4byte gBattleStruct
 _0803D088: .4byte gBattlersCount
 _0803D08C:
 	movs r0, #0
@@ -13286,7 +13286,7 @@ _0803D1B0: .4byte gBattlerByTurnOrder
 _0803D1B4: .4byte gBattlersCount
 _0803D1B8: .4byte 0x03005A64
 _0803D1BC: .4byte CheckFocusPunch_ClearVarsBeforeTurnStarts
-_0803D1C0: .4byte 0x02024140
+_0803D1C0: .4byte gBattleStruct
 	thumb_func_end SetActionsAndBattlersTurnOrder
 
 	thumb_func_start TurnValuesCleanUp
@@ -13552,7 +13552,7 @@ _0803D360:
 	b _0803D42C
 	.align 2, 0
 _0803D3BC: .4byte gHitMarker
-_0803D3C0: .4byte 0x02024140
+_0803D3C0: .4byte gBattleStruct
 _0803D3C4: .4byte gBattlersCount
 _0803D3C8: .4byte gActiveBattler
 _0803D3CC: .4byte gBattlerAttacker
@@ -13607,12 +13607,12 @@ _0803D434: .4byte gCurrentTurnActionNumber
 _0803D438: .4byte gCurrentActionFuncId
 _0803D43C: .4byte gActionsByTurnOrder
 _0803D440: .4byte gDynamicBasePower
-_0803D444: .4byte 0x02024140
+_0803D444: .4byte gBattleStruct
 _0803D448: .4byte 0x03005A64
 _0803D44C: .4byte RunTurnActionsFunctions
 _0803D450: .4byte gBattleCommunication
-_0803D454: .4byte 0x02024118
-_0803D458: .4byte 0x0202414C
+_0803D454: .4byte gBattleScripting
+_0803D458: .4byte gBattleResources
 	thumb_func_end CheckFocusPunch_ClearVarsBeforeTurnStarts
 
 	thumb_func_start RunTurnActionsFunctions
@@ -13662,7 +13662,7 @@ _0803D46C:
 	.align 2, 0
 _0803D4B0: .4byte gBattleOutcome
 _0803D4B4: .4byte gCurrentActionFuncId
-_0803D4B8: .4byte 0x02024140
+_0803D4B8: .4byte gBattleStruct
 _0803D4BC: .4byte gCurrentTurnActionNumber
 _0803D4C0: .4byte sTurnActionsFuncsTable
 _0803D4C4: .4byte gBattlersCount
@@ -14552,7 +14552,7 @@ _0803DC7C:
 	b _0803DCBA
 	.align 2, 0
 _0803DC94: .4byte gCurrentActionFuncId
-_0803DC98: .4byte 0x0202414C
+_0803DC98: .4byte gBattleResources
 _0803DC9C: .4byte 0x03005A64
 _0803DCA0:
 	ldr r0, _0803DCC0
@@ -14637,7 +14637,7 @@ HandleAction_UseMove: @ 0x0803DCF8
 _0803DD38: .4byte gBattlerAttacker
 _0803DD3C: .4byte gBattlerByTurnOrder
 _0803DD40: .4byte gCurrentTurnActionNumber
-_0803DD44: .4byte 0x02024140
+_0803DD44: .4byte gBattleStruct
 _0803DD48: .4byte gBitTable
 _0803DD4C: .4byte gCurrentActionFuncId
 _0803DD50:
@@ -14701,14 +14701,14 @@ _0803DD50:
 	b _0803DF56
 	.align 2, 0
 _0803DDC8: .4byte gCritMultiplier
-_0803DDCC: .4byte 0x02024118
+_0803DDCC: .4byte gBattleScripting
 _0803DDD0: .4byte 0x000001A3
 _0803DDD4: .4byte gMoveResultFlags
 _0803DDD8: .4byte gMultiHitCounter
 _0803DDDC: .4byte gBattleCommunication
 _0803DDE0: .4byte gCurrMovePos
 _0803DDE4: .4byte gChosenMovePos
-_0803DDE8: .4byte 0x02024140
+_0803DDE8: .4byte gBattleStruct
 _0803DDEC: .4byte gProtectStructs
 _0803DDF0: .4byte gCurrentMove
 _0803DDF4: .4byte gChosenMove
@@ -14793,7 +14793,7 @@ _0803DE44:
 _0803DE98: .4byte gDisableStructs
 _0803DE9C: .4byte gCurrentMove
 _0803DEA0: .4byte gChosenMove
-_0803DEA4: .4byte 0x02024140
+_0803DEA4: .4byte gBattleStruct
 _0803DEA8:
 	cmp r1, #0
 	beq _0803DF1C
@@ -14848,7 +14848,7 @@ _0803DEA8:
 	.align 2, 0
 _0803DF10: .4byte gCurrentMove
 _0803DF14: .4byte gChosenMove
-_0803DF18: .4byte 0x02024140
+_0803DF18: .4byte gBattleStruct
 _0803DF1C:
 	ldr r3, _0803DF5C
 	mov r5, r8
@@ -14888,7 +14888,7 @@ _0803DF60: .4byte gBattlerAttacker
 _0803DF64: .4byte gChosenMoveByBattler
 _0803DF68: .4byte gCurrentMove
 _0803DF6C: .4byte gChosenMove
-_0803DF70: .4byte 0x02024140
+_0803DF70: .4byte gBattleStruct
 _0803DF74:
 	ldr r1, _0803DFA8
 	ldr r0, _0803DFAC
@@ -15133,7 +15133,7 @@ _0803E164: .4byte gSideTimers
 _0803E168: .4byte gBattleMoves
 _0803E16C: .4byte gCurrentMove
 _0803E170: .4byte gBattleMons
-_0803E174: .4byte 0x02024140
+_0803E174: .4byte gBattleStruct
 _0803E178: .4byte gActiveBattler
 _0803E17C: .4byte gBattlersCount
 _0803E180: .4byte gChosenMove
@@ -15196,7 +15196,7 @@ _0803E1D2:
 	.align 2, 0
 _0803E1F0: .4byte gBattlerTarget
 _0803E1F4: .4byte gBattlerAttacker
-_0803E1F8: .4byte 0x02024140
+_0803E1F8: .4byte gBattleStruct
 _0803E1FC: .4byte gAbsentBattlerFlags
 _0803E200: .4byte gBitTable
 _0803E204:
@@ -15361,7 +15361,7 @@ _0803E320:
 	b _0803E398
 	.align 2, 0
 _0803E360: .4byte gBattlerTarget
-_0803E364: .4byte 0x02024140
+_0803E364: .4byte gBattleStruct
 _0803E368: .4byte gAbsentBattlerFlags
 _0803E36C: .4byte gBitTable
 _0803E370:
@@ -15574,11 +15574,11 @@ _0803E518: .4byte gBattlerByTurnOrder
 _0803E51C: .4byte gCurrentTurnActionNumber
 _0803E520: .4byte gBattle_BG0_X
 _0803E524: .4byte gBattle_BG0_Y
-_0803E528: .4byte 0x02024150
-_0803E52C: .4byte 0x02024154
+_0803E528: .4byte gActionSelectionCursor
+_0803E52C: .4byte gMoveSelectionCursor
 _0803E530: .4byte gBattleTextBuff1
-_0803E534: .4byte 0x02024140
-_0803E538: .4byte 0x02024118
+_0803E534: .4byte gBattleStruct
+_0803E538: .4byte gBattleScripting
 _0803E53C: .4byte gBattlescriptCurrInstr
 _0803E540: .4byte BattleScript_ActionSwitch
 _0803E544: .4byte gCurrentActionFuncId
@@ -15710,8 +15710,8 @@ _0803E654:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0803E660: .4byte 0x02024118
-_0803E664: .4byte 0x02024140
+_0803E660: .4byte gBattleScripting
+_0803E664: .4byte gBattleStruct
 _0803E668: .4byte gBattlescriptCurrInstr
 _0803E66C: .4byte gBattlescriptsForUsingItem
 _0803E670: .4byte gCurrentActionFuncId
@@ -15976,7 +15976,7 @@ TryRunFromBattle: @ 0x0803E860
 	b _0803E89E
 	.align 2, 0
 _0803E88C: .4byte gBattleMons
-_0803E890: .4byte 0x020240A8
+_0803E890: .4byte gEnigmaBerries
 _0803E894:
 	ldrh r0, [r1, #0x2e]
 	bl ItemId_GetHoldEffect
@@ -16079,7 +16079,7 @@ _0803E94C:
 	b _0803E9B0
 	.align 2, 0
 _0803E968: .4byte gBattleMons
-_0803E96C: .4byte 0x02024140
+_0803E96C: .4byte gBattleStruct
 _0803E970: .4byte gLastUsedAbility
 _0803E974: .4byte gProtectStructs
 _0803E978:
@@ -16212,7 +16212,7 @@ _0803EA64:
 	bx r1
 	.align 2, 0
 _0803EA74: .4byte gBattleMons
-_0803EA78: .4byte 0x02024140
+_0803EA78: .4byte gBattleStruct
 _0803EA7C: .4byte gCurrentTurnActionNumber
 _0803EA80: .4byte gBattlersCount
 _0803EA84: .4byte gBattleOutcome
@@ -16535,7 +16535,7 @@ _0803ED24: .4byte gBattleCommunication
 _0803ED28: .4byte gBattleBufferB
 _0803ED2C: .4byte gLastUsedItem
 _0803ED30: .4byte 0x03005A70
-_0803ED34: .4byte 0x02024140
+_0803ED34: .4byte gBattleStruct
 _0803ED38: .4byte sPkblToEscapeFactor
 _0803ED3C:
 	subs r0, r5, r0
@@ -16631,7 +16631,7 @@ _0803EDE4: .4byte gBattlerByTurnOrder
 _0803EDE8: .4byte gCurrentTurnActionNumber
 _0803EDEC: .4byte gBattle_BG0_X
 _0803EDF0: .4byte gBattle_BG0_Y
-_0803EDF4: .4byte 0x02024140
+_0803EDF4: .4byte gBattleStruct
 _0803EDF8: .4byte sGoNearCounterToCatchFactor
 _0803EDFC: .4byte sGoNearCounterToEscapeFactor
 _0803EE00: .4byte gBattleCommunication
@@ -16758,7 +16758,7 @@ _0803EF00:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803EF04: .4byte 0x02024140
+_0803EF04: .4byte gBattleStruct
 _0803EF08: .4byte gCurrentActionFuncId
 	thumb_func_end HandleAction_TryFinish
 
@@ -16859,7 +16859,7 @@ HandleAction_ActionFinished: @ 0x0803EF40
 	.align 2, 0
 _0803EFC8: .4byte gBattlerByTurnOrder
 _0803EFCC: .4byte gCurrentTurnActionNumber
-_0803EFD0: .4byte 0x02024140
+_0803EFD0: .4byte gBattleStruct
 _0803EFD4: .4byte gCurrentActionFuncId
 _0803EFD8: .4byte gActionsByTurnOrder
 _0803EFDC: .4byte gHitMarker
@@ -16867,12 +16867,12 @@ _0803EFE0: .4byte 0xF1E892AF
 _0803EFE4: .4byte gCurrentMove
 _0803EFE8: .4byte gBattleMoveDamage
 _0803EFEC: .4byte gMoveResultFlags
-_0803EFF0: .4byte 0x02024118
+_0803EFF0: .4byte gBattleScripting
 _0803EFF4: .4byte gLastLandedMoves
 _0803EFF8: .4byte gBattlerAttacker
 _0803EFFC: .4byte gLastHitByType
 _0803F000: .4byte gDynamicBasePower
 _0803F004: .4byte gBattleCommunication
-_0803F008: .4byte 0x0202414C
+_0803F008: .4byte gBattleResources
 	thumb_func_end HandleAction_ActionFinished
 

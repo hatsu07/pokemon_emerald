@@ -2541,7 +2541,7 @@ _08068AFE:
 	b _08068B28
 	.align 2, 0
 _08068B04: .4byte gSpeciesInfo
-_08068B08: .4byte 0x02024118
+_08068B08: .4byte gBattleScripting
 _08068B0C: .4byte 0x0000012F
 _08068B10:
 	ldr r1, [sp, #0x1c]
@@ -3394,7 +3394,7 @@ _08069142:
 	ldrb r0, [r0, #0x1a]
 	b _0806918A
 	.align 2, 0
-_08069170: .4byte 0x020240A8
+_08069170: .4byte gEnigmaBerries
 _08069174:
 	ldrh r0, [r6, #0x2e]
 	bl ItemId_GetHoldEffect
@@ -3421,7 +3421,7 @@ _0806918A:
 	str r0, [sp, #0x20]
 	b _080691D4
 	.align 2, 0
-_080691A8: .4byte 0x020240A8
+_080691A8: .4byte gEnigmaBerries
 _080691AC:
 	ldr r0, [sp, #0x24]
 	adds r0, #0x64
@@ -4372,7 +4372,7 @@ _08069914:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08069928: .4byte 0x0202414C
+_08069928: .4byte gBattleResources
 	thumb_func_end CalculateBaseDamage
 
 	thumb_func_start CountAliveMonsInBattle
@@ -7762,7 +7762,7 @@ _0806B2D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806B2EC: .4byte 0x0202414C
+_0806B2EC: .4byte gBattleResources
 _0806B2F0: .4byte 0x020243E8
 _0806B2F4: .4byte gBattleMoves + 4
 	thumb_func_end CreateSecretBaseEnemyParty
@@ -7795,7 +7795,7 @@ GetSecretBaseTrainerClass: @ 0x0806B2F8
 	bx r1
 	.align 2, 0
 _0806B32C: .4byte sSecretBaseFacilityClasses
-_0806B330: .4byte 0x0202414C
+_0806B330: .4byte gBattleResources
 _0806B334: .4byte gFacilityClassToPicIndex
 	thumb_func_end GetSecretBaseTrainerClass
 
@@ -7827,7 +7827,7 @@ GetSecretBaseTrainerPicIndex: @ 0x0806B338
 	bx r1
 	.align 2, 0
 _0806B36C: .4byte sSecretBaseFacilityClasses
-_0806B370: .4byte 0x0202414C
+_0806B370: .4byte gBattleResources
 _0806B374: .4byte gFacilityClassToTrainerClass
 	thumb_func_end GetSecretBaseTrainerPicIndex
 
@@ -8374,7 +8374,7 @@ _0806B7B4: .4byte 0xFFFFFC1F
 _0806B7B8: .4byte 0xFFF07FFF
 _0806B7BC: .4byte 0xFFFFFE0F
 _0806B7C0: .4byte gSpeciesInfo
-_0806B7C4: .4byte 0x02024140
+_0806B7C4: .4byte gBattleStruct
 	thumb_func_end CopyPlayerPartyMonToBattleData
 
 	thumb_func_start ExecuteTableBasedItemEffect
@@ -8457,8 +8457,8 @@ PokemonUseItemEffects: @ 0x0806B7EC
 	.align 2, 0
 _0806B85C: .4byte 0x03002360
 _0806B860: .4byte 0x00000439
-_0806B864: .4byte 0x020240A8
-_0806B868: .4byte 0x0202415C
+_0806B864: .4byte gEnigmaBerries
+_0806B868: .4byte gBattlerInMenuId
 _0806B86C:
 	ldr r0, _0806B878
 	ldr r0, [r0]
@@ -8520,7 +8520,7 @@ _0806B888:
 	b _0806B934
 	.align 2, 0
 _0806B8E4: .4byte gPotentialItemEffectBattler
-_0806B8E8: .4byte 0x0202415C
+_0806B8E8: .4byte gBattlerInMenuId
 _0806B8EC: .4byte 0x03002360
 _0806B8F0: .4byte 0x00000439
 _0806B8F4: .4byte gActiveBattler
@@ -8597,7 +8597,7 @@ _0806B95E:
 _0806B980: .4byte 0x03002360
 _0806B984: .4byte 0x00000439
 _0806B988: .4byte gActiveBattler
-_0806B98C: .4byte 0x020240B0
+_0806B98C: .4byte gEnigmaBerries + 8
 _0806B990:
 	ldr r0, _0806B99C
 	ldr r0, [r0]
@@ -9587,7 +9587,7 @@ _0806C172:
 	strb r5, [r4]
 	b _0806C1B0
 	.align 2, 0
-_0806C190: .4byte 0x02024118
+_0806C190: .4byte gBattleScripting
 _0806C194: .4byte 0x03002360
 _0806C198: .4byte 0x00000439
 _0806C19C: .4byte gBattleMons
@@ -10519,7 +10519,7 @@ _0806C8E2:
 	b _0806C9D6
 	.align 2, 0
 _0806C8F0: .4byte gActiveBattler
-_0806C8F4: .4byte 0x020240B0
+_0806C8F4: .4byte gEnigmaBerries + 8
 _0806C8F8:
 	cmp r2, #0
 	blt _0806C9D6
@@ -10679,7 +10679,7 @@ BufferStatRoseMessage: @ 0x0806C9E8
 	bx r0
 	.align 2, 0
 _0806CA1C: .4byte gBattlerTarget
-_0806CA20: .4byte 0x0202415C
+_0806CA20: .4byte gBattlerInMenuId
 _0806CA24: .4byte gBattleTextBuff1
 _0806CA28: .4byte gStatNamesTable
 _0806CA2C: .4byte sStatsToRaise
@@ -10716,8 +10716,8 @@ UseStatIncreaseItem: @ 0x0806CA3C
 	.align 2, 0
 _0806CA6C: .4byte 0x03002360
 _0806CA70: .4byte 0x00000439
-_0806CA74: .4byte 0x0202415C
-_0806CA78: .4byte 0x020240B0
+_0806CA74: .4byte gBattlerInMenuId
+_0806CA78: .4byte gEnigmaBerries + 8
 _0806CA7C:
 	ldr r0, _0806CA88
 	ldr r0, [r0]
@@ -10765,7 +10765,7 @@ _0806CABC:
 	b _0806CAF2
 	.align 2, 0
 _0806CAD4: .4byte gItemEffectTable
-_0806CAD8: .4byte 0x0202415C
+_0806CAD8: .4byte gBattlerInMenuId
 _0806CADC: .4byte gPotentialItemEffectBattler
 _0806CAE0: .4byte gBattlerAttacker
 _0806CAE4:
@@ -10799,7 +10799,7 @@ _0806CB12:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806CB20: .4byte 0x0202415C
+_0806CB20: .4byte gBattlerInMenuId
 _0806CB24: .4byte gPokemonData_085A9D39
 _0806CB28: .4byte gBattlerAttacker
 _0806CB2C: .4byte gPokemonData_085A9D15
@@ -12049,7 +12049,7 @@ _0806D3E2:
 	.align 2, 0
 _0806D418: .4byte 0x03002360
 _0806D41C: .4byte 0x00000439
-_0806D420: .4byte 0x020240A8
+_0806D420: .4byte gEnigmaBerries
 _0806D424:
 	ldr r0, _0806D430
 	ldr r0, [r0]
@@ -12368,7 +12368,7 @@ _0806D65C:
 _0806D684: .4byte gSpeciesInfo
 _0806D688: .4byte 0x03002360
 _0806D68C: .4byte 0x00000439
-_0806D690: .4byte 0x020240A8
+_0806D690: .4byte gEnigmaBerries
 _0806D694:
 	ldr r0, _0806D6A0
 	ldr r0, [r0]
@@ -14198,7 +14198,7 @@ SetMonPreventsSwitchingString: @ 0x0806E420
 	b _0806E482
 	.align 2, 0
 _0806E464: .4byte gLastUsedAbility
-_0806E468: .4byte 0x02024140
+_0806E468: .4byte gBattleStruct
 _0806E46C: .4byte gBattleTextBuff1
 _0806E470: .4byte gBattlerPartyIndexes
 _0806E474:
@@ -14237,7 +14237,7 @@ _0806E482:
 	.align 2, 0
 _0806E4B8: .4byte gBattlerPartyIndexes
 _0806E4BC: .4byte gBattleTextBuff2
-_0806E4C0: .4byte 0x0202415C
+_0806E4C0: .4byte gBattlerInMenuId
 _0806E4C4: .4byte gText_PkmnsXPreventsSwitching
 _0806E4C8: .4byte 0x02021C7C
 	thumb_func_end SetMonPreventsSwitchingString

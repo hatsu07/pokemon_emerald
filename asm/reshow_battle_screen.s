@@ -37,7 +37,7 @@ ReshowBattleScreenAfterMenu: @ 0x080A8BC0
 	bx r0
 	.align 2, 0
 _080A8BF8: .4byte 0x02037C74
-_080A8BFC: .4byte 0x02024118
+_080A8BFC: .4byte gBattleScripting
 _080A8C00: .4byte CB2_ReshowBattleScreenAfterMenu
 	thumb_func_end ReshowBattleScreenAfterMenu
 
@@ -58,7 +58,7 @@ _080A8C14:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080A8C20: .4byte 0x02024118
+_080A8C20: .4byte gBattleScripting
 _080A8C24: .4byte .LCB2_ReshowBattleScreenAfterMenu_JumpTable
 .LCB2_ReshowBattleScreenAfterMenu_JumpTable: @ jump table
 	.4byte .LCB2_ReshowBattleScreenAfterMenu_Case0 @ case 0
@@ -169,7 +169,7 @@ _080A8D24: .4byte 0x030030BC
 	strb r0, [r4]
 	b _080A8E9A
 	.align 2, 0
-_080A8D48: .4byte 0x02024118
+_080A8D48: .4byte gBattleScripting
 _080A8D4C:
 	ldrb r0, [r4]
 	adds r0, #1
@@ -202,7 +202,7 @@ _080A8D72:
 	strb r0, [r1]
 	b _080A8E9A
 	.align 2, 0
-_080A8D7C: .4byte 0x02024118
+_080A8D7C: .4byte gBattleScripting
 .LCB2_ReshowBattleScreenAfterMenu_Case11:
 	movs r0, #0
 	bl CreateBattlerSprite
@@ -302,8 +302,8 @@ _080A8E24:
 	.align 2, 0
 _080A8E54: .4byte gBattlerPartyIndexes
 _080A8E58: .4byte 0x020243E8
-_080A8E5C: .4byte 0x02024150
-_080A8E60: .4byte 0x0202415C
+_080A8E5C: .4byte gActionSelectionCursor
+_080A8E60: .4byte gBattlerInMenuId
 _080A8E64: .4byte 0x0300319C
 _080A8E68: .4byte 0x030031C4
 _080A8E6C:
@@ -339,7 +339,7 @@ _080A8E9A:
 _080A8EAC: .4byte VBlankCB_Battle
 _080A8EB0: .4byte 0x02037C74
 _080A8EB4: .4byte BattleMainCB2
-_080A8EB8: .4byte 0x02024118
+_080A8EB8: .4byte gBattleScripting
 	thumb_func_end CB2_ReshowBattleScreenAfterMenu
 
 	thumb_func_start ClearBattleBgCntBaseBlocks
@@ -477,7 +477,7 @@ _080A8FC4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A8FCC: .4byte 0x02024118
+_080A8FCC: .4byte gBattleScripting
 	thumb_func_end LoadBattlerSpriteGfx
 
 	thumb_func_start CreateBattlerSprite

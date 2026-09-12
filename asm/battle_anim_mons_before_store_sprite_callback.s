@@ -261,7 +261,7 @@ _080A570A:
 	adds r0, r5, #0
 	b _080A574E
 	.align 2, 0
-_080A5740: .4byte 0x02024160
+_080A5740: .4byte gTransformedPersonalities
 _080A5744:
 	movs r1, #0xce
 	lsls r1, r1, #1
@@ -361,7 +361,7 @@ _080A57D2:
 	adds r0, r5, #0
 	b _080A5816
 	.align 2, 0
-_080A5808: .4byte 0x02024160
+_080A5808: .4byte gTransformedPersonalities
 _080A580C:
 	movs r1, #0xce
 	lsls r1, r1, #1

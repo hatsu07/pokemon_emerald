@@ -1281,7 +1281,7 @@ OpponentDoHitAnimBlinkSpriteEffect: @ 0x0805F780
 _0805F7BC: .4byte gBattlerSpriteIds
 _0805F7C0: .4byte gActiveBattler
 _0805F7C4: .4byte 0x020205AC
-_0805F7C8: .4byte 0x0202415D
+_0805F7C8: .4byte gDoingBattleAnim
 _0805F7CC:
 	ldrh r0, [r4, #0x30]
 	movs r1, #3
@@ -4132,7 +4132,7 @@ OpponentHandleSwitchInAnim: @ 0x08060F68
 	bx r0
 	.align 2, 0
 _08060FB0: .4byte gActiveBattler
-_08060FB4: .4byte 0x02024140
+_08060FB4: .4byte gBattleStruct
 _08060FB8: .4byte gBattlerPartyIndexes
 _08060FBC: .4byte gBattleBufferA
 _08060FC0: .4byte 0x03005AC0
@@ -5309,7 +5309,7 @@ _08061950: .4byte 0x020380A4
 _08061954: .4byte 0x020380BA
 _08061958: .4byte 0x020380BC
 _0806195C: .4byte 0x020380A0
-_08061960: .4byte 0x02024160
+_08061960: .4byte gTransformedPersonalities
 _08061964:
 	ldr r0, _08061988
 	ldr r0, [r0]
@@ -5823,7 +5823,7 @@ OpponentHandleChooseItem: @ 0x08061D40
 	bx r0
 	.align 2, 0
 _08061D64: .4byte gActiveBattler
-_08061D68: .4byte 0x02024140
+_08061D68: .4byte gBattleStruct
 	thumb_func_end OpponentHandleChooseItem
 
 	thumb_func_start OpponentHandleChoosePokemon
@@ -5859,7 +5859,7 @@ OpponentHandleChoosePokemon: @ 0x08061D6C
 	b _08061DCC
 	.align 2, 0
 _08061DAC: .4byte gActiveBattler
-_08061DB0: .4byte 0x02024140
+_08061DB0: .4byte gBattleStruct
 _08061DB4: .4byte 0x02022C90
 _08061DB8:
 	movs r0, #1
@@ -5949,7 +5949,7 @@ _08061E3E:
 	bx r0
 	.align 2, 0
 _08061E64: .4byte gActiveBattler
-_08061E68: .4byte 0x02024140
+_08061E68: .4byte gBattleStruct
 	thumb_func_end OpponentHandleChoosePokemon
 
 	thumb_func_start OpponentHandleCmd23
@@ -6397,7 +6397,7 @@ _080621B2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080621B8: .4byte 0x0202415D
+_080621B8: .4byte gDoingBattleAnim
 _080621BC: .4byte 0x03005AC0
 _080621C0: .4byte OpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end OpponentHandleHitAnimation
@@ -6667,7 +6667,7 @@ _080623D0: .4byte OpponentSpriteCB_FreeOpponentSprite
 _080623D4: .4byte OpponentTask_StartSendOutAnim
 _080623D8: .4byte 0x03005B60
 _080623DC: .4byte 0x02024174
-_080623E0: .4byte 0x02024158
+_080623E0: .4byte gBattlerStatusSummaryTaskId
 _080623E4: .4byte Task_HidePartyStatusSummary
 _080623E8: .4byte 0x03005AC0
 _080623EC: .4byte OpponentDummy
@@ -6930,7 +6930,7 @@ _080625F6:
 	bx r0
 	.align 2, 0
 _080625FC: .4byte gBattleBufferA + 4
-_08062600: .4byte 0x02024158
+_08062600: .4byte gBattlerStatusSummaryTaskId
 _08062604: .4byte 0x02024174
 _08062608: .4byte 0x03005AC0
 _0806260C: .4byte OpponentEndDrawPartyStatusSummary
@@ -7009,7 +7009,7 @@ _0806268A:
 _08062694: .4byte 0x02024174
 _08062698: .4byte gActiveBattler
 _0806269C: .4byte 0x03005B60
-_080626A0: .4byte 0x02024158
+_080626A0: .4byte gBattlerStatusSummaryTaskId
 _080626A4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end OpponentHandleHidePartyStatusSummary
 

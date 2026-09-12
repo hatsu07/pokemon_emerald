@@ -3388,7 +3388,7 @@ HandleSpecialTrainerBattleEnd: @ 0x081638D4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081638F0: .4byte 0x02024118
+_081638F0: .4byte gBattleScripting
 _081638F4: .4byte .LHandleSpecialTrainerBattleEnd_JumpTable
 .LHandleSpecialTrainerBattleEnd_JumpTable: @ jump table
 	.4byte .LHandleSpecialTrainerBattleEnd_Case0_3_4_5_6_7_9_10 @ case 0
@@ -3518,7 +3518,7 @@ _08163A02:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08163A0C: .4byte 0x02024118
+_08163A0C: .4byte gBattleScripting
 _08163A10: .4byte 0x02037280
 _08163A14: .4byte .LDoSpecialTrainerBattle_JumpTable
 .LDoSpecialTrainerBattle_JumpTable: @ jump table
@@ -4117,7 +4117,7 @@ _08163F4C: .4byte 0x03005AEC
 _08163F50: .4byte 0x00002BBC
 _08163F54: .4byte 0x00002BD4
 _08163F58: .4byte 0x00000CAA
-_08163F5C: .4byte 0x0202412C
+_08163F5C: .4byte gBattleScripting + 20
 _08163F60: .4byte gGameLanguage
 _08163F64: .4byte 0x0000064C
 	thumb_func_end SaveBattleTowerRecord

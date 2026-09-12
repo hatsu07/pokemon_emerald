@@ -2520,7 +2520,7 @@ _0817163E:
 	bl PlaySE
 	b _081716A0
 	.align 2, 0
-_0817165C: .4byte 0x0202415D
+_0817165C: .4byte gDoingBattleAnim
 _08171660: .4byte 0x00000213
 _08171664:
 	ldr r0, _081716AC
@@ -3051,7 +3051,7 @@ _08171A7C: .4byte gBattlerSpriteIds
 _08171A80: .4byte 0x020380D7
 _08171A84: .4byte 0x02024174
 _08171A88: .4byte DestroySpriteAfterOneFrame
-_08171A8C: .4byte 0x0202415D
+_08171A8C: .4byte gDoingBattleAnim
 	thumb_func_end SpriteCB_Ball_Release_Wait
 
 	thumb_func_start SpriteCB_Ball_Block
@@ -3149,7 +3149,7 @@ _08171B36:
 	bx r0
 	.align 2, 0
 _08171B3C: .4byte DestroySpriteAfterOneFrame
-_08171B40: .4byte 0x0202415D
+_08171B40: .4byte gDoingBattleAnim
 	thumb_func_end SpriteCB_Ball_Block_Step
 
 	thumb_func_start LoadBallParticleGfx

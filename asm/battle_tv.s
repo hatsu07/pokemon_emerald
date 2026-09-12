@@ -68,7 +68,7 @@ _0817C834:
 	b _0817C8BC
 	.align 2, 0
 _0817C88C: .4byte 0x02022C90
-_0817C890: .4byte 0x02024140
+_0817C890: .4byte gBattleStruct
 _0817C894: .4byte gBattlerAttacker
 _0817C898: .4byte gBattlerTarget
 _0817C89C: .4byte gEffectBattler
@@ -939,7 +939,7 @@ _0817D238:
 	movs r1, #1
 	bl _0817DF50
 	.align 2, 0
-_0817D260: .4byte 0x02024140
+_0817D260: .4byte gBattleStruct
 .LBattleTv_SetDataBasedOnString_Case215:
 	movs r0, #0x12
 	mov r1, sl
@@ -2703,7 +2703,7 @@ _0817DFCE:
 	b _0817E1BC
 	.align 2, 0
 _0817E020: .4byte 0x02022C90
-_0817E024: .4byte 0x02024140
+_0817E024: .4byte gBattleStruct
 _0817E028: .4byte gBattlerAttacker
 _0817E02C: .4byte gBattlerTarget
 _0817E030:
@@ -2943,7 +2943,7 @@ BattleTv_SetDataBasedOnAnimation: @ 0x0817E1D8
 	b _0817E29A
 	.align 2, 0
 _0817E20C: .4byte 0x02022C90
-_0817E210: .4byte 0x02024140
+_0817E210: .4byte gBattleStruct
 _0817E214: .4byte gBattlerAttacker
 _0817E218:
 	lsls r0, r2, #1
@@ -3219,7 +3219,7 @@ _0817E3E0:
 	b _0817E440
 	.align 2, 0
 _0817E428: .4byte 0x00007FFF
-_0817E42C: .4byte 0x02024140
+_0817E42C: .4byte gBattleStruct
 _0817E430: .4byte 0x02024190
 _0817E434: .4byte 0x020243E8
 _0817E438: .4byte 0x02022C90
@@ -3296,7 +3296,7 @@ _0817E474:
 	.align 2, 0
 _0817E4C0: .4byte 0x02024190
 _0817E4C4: .4byte 0x02022C90
-_0817E4C8: .4byte 0x02024118
+_0817E4C8: .4byte gBattleScripting
 _0817E4CC:
 	ldr r0, _0817E504
 	adds r0, #0x25
@@ -3326,7 +3326,7 @@ _0817E4E6:
 	bl PutBattleUpdateOnTheAir
 	b _0817E51C
 	.align 2, 0
-_0817E504: .4byte 0x02024118
+_0817E504: .4byte gBattleScripting
 _0817E508:
 	ldr r0, _0817E52C
 	adds r0, #0x25
@@ -3347,7 +3347,7 @@ _0817E51C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817E52C: .4byte 0x02024118
+_0817E52C: .4byte gBattleScripting
 	thumb_func_end TryPutLinkBattleTvShowOnAir
 
 	thumb_func_start AddMovePoints
@@ -3398,7 +3398,7 @@ _0817E580:
 	mov ip, r0
 	mov pc, r1
 	.align 2, 0
-_0817E58C: .4byte 0x02024140
+_0817E58C: .4byte gBattleStruct
 _0817E590: .4byte gBattlerAttacker
 _0817E594: .4byte gBattlerTarget
 _0817E598: .4byte .LAddMovePoints_JumpTable
@@ -3895,7 +3895,7 @@ _0817E97C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0817E988: .4byte 0x02024140
+_0817E988: .4byte gBattleStruct
 _0817E98C: .4byte gBattlerAttacker
 _0817E990: .4byte gBattlerTarget
 _0817E994: .4byte .LAddPointsOnFainting_JumpTable
@@ -4784,7 +4784,7 @@ _0817F044: .4byte gBattlerTarget
 _0817F048: .4byte gCurrentMove
 _0817F04C: .4byte 0x00000137
 _0817F050: .4byte gBattleMoves
-_0817F054: .4byte 0x02024154
+_0817F054: .4byte gMoveSelectionCursor
 _0817F058: .4byte gBattleTvMovesExcludedFromDamageCalculation
 _0817F05C: .4byte 0x0000FFFF
 _0817F060: .4byte gBattleMoveDamage
@@ -4827,7 +4827,7 @@ _0817F0A6:
 	bx r0
 	.align 2, 0
 _0817F0B8: .4byte gBattleMoveDamage
-_0817F0BC: .4byte 0x02024154
+_0817F0BC: .4byte gMoveSelectionCursor
 _0817F0C0: .4byte gBattlerAttacker
 _0817F0C4: .4byte gCurrentMove
 	thumb_func_end TrySetBattleSeminarShow
@@ -4980,7 +4980,7 @@ _0817F1D0:
 	bx r0
 	.align 2, 0
 _0817F1D8: .4byte 0x02022C90
-_0817F1DC: .4byte 0x02024140
+_0817F1DC: .4byte gBattleStruct
 _0817F1E0: .4byte 0x0000025B
 _0817F1E4: .4byte 0x00000267
 	thumb_func_end BattleTv_ClearExplosionFaintCause

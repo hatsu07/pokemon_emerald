@@ -751,7 +751,7 @@ LinkPartnerHandleHitAnimation: @ 0x0814B524
 _0814B560: .4byte gBattlerSpriteIds
 _0814B564: .4byte gActiveBattler
 _0814B568: .4byte 0x020205AC
-_0814B56C: .4byte 0x0202415D
+_0814B56C: .4byte gDoingBattleAnim
 _0814B570:
 	ldrh r0, [r4, #0x30]
 	movs r1, #3
@@ -4482,7 +4482,7 @@ _0814D478: .4byte 0x020380A4
 _0814D47C: .4byte 0x020380BA
 _0814D480: .4byte 0x020380BC
 _0814D484: .4byte 0x020380A0
-_0814D488: .4byte 0x02024160
+_0814D488: .4byte gTransformedPersonalities
 _0814D48C:
 	ldr r0, _0814D4C0
 	ldr r0, [r0]
@@ -5245,7 +5245,7 @@ _0814DA36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814DA3C: .4byte 0x0202415D
+_0814DA3C: .4byte gDoingBattleAnim
 _0814DA40: .4byte 0x03005AC0
 _0814DA44: .4byte LinkPartnerHandleHitAnimation
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandleHitAnimation
@@ -5642,7 +5642,7 @@ _0814DD6C: .4byte gActiveBattler
 _0814DD70: .4byte LinkPartnerTask_StartSendOutAnim
 _0814DD74: .4byte 0x03005B60
 _0814DD78: .4byte 0x02024174
-_0814DD7C: .4byte 0x02024158
+_0814DD7C: .4byte gBattlerStatusSummaryTaskId
 _0814DD80: .4byte Task_HidePartyStatusSummary
 _0814DD84: .4byte 0x03005AC0
 _0814DD88: .4byte SpriteCB_Null2
@@ -5865,7 +5865,7 @@ _0814DF3C:
 _0814DF44: .4byte 0x02024174
 _0814DF48: .4byte gActiveBattler
 _0814DF4C: .4byte gBattleBufferA + 4
-_0814DF50: .4byte 0x02024158
+_0814DF50: .4byte gBattlerStatusSummaryTaskId
 _0814DF54: .4byte 0x03005AC0
 _0814DF58: .4byte LinkPartnerEndDrawPartyStatusSummary
 	thumb_func_end LinkPartnerHandleDrawPartyStatusSummary
@@ -5943,7 +5943,7 @@ _0814DFD6:
 _0814DFE0: .4byte 0x02024174
 _0814DFE4: .4byte gActiveBattler
 _0814DFE8: .4byte 0x03005B60
-_0814DFEC: .4byte 0x02024158
+_0814DFEC: .4byte gBattlerStatusSummaryTaskId
 _0814DFF0: .4byte Task_HidePartyStatusSummary
 	thumb_func_end LinkPartnerHandleHidePartyStatusSummary
 

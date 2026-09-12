@@ -3156,7 +3156,7 @@ _081A856C:
 	.align 2, 0
 _081A85A0: .4byte 0x03005AF0
 _081A85A4: .4byte 0x00000CAA
-_081A85A8: .4byte 0x0202412C
+_081A85A8: .4byte gBattleScripting + 20
 _081A85AC: .4byte 0x00000E12
 	thumb_func_end RestoreMonHeldItems
 

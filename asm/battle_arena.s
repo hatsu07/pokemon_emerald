@@ -275,7 +275,7 @@ _081A507C: .4byte gDisplayedStringBattle
 	.align 2, 0
 _081A50A0: .4byte gBattleTextBuff1
 _081A50A4: .4byte gBattleTextBuff2
-_081A50A8: .4byte 0x02024118
+_081A50A8: .4byte gBattleScripting
 _081A50AC:
 	cmp r2, r0
 	bhs _081A50C0
@@ -285,7 +285,7 @@ _081A50AC:
 	strb r0, [r1, #0x17]
 	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
-_081A50BC: .4byte 0x02024118
+_081A50BC: .4byte gBattleScripting
 _081A50C0:
 	movs r6, #4
 	b .LBattleArena_ShowJudgmentWindow_Case8
@@ -389,7 +389,7 @@ ShowJudgmentSprite: @ 0x081A5148
 	beq _081A51A0
 	b _081A5202
 	.align 2, 0
-_081A5190: .4byte 0x02024140
+_081A5190: .4byte gBattleStruct
 _081A5194: .4byte 0x0000029A
 _081A5198:
 	mov r0, sb
@@ -556,7 +556,7 @@ BattleArena_InitPoints: @ 0x081A52A4
 	strh r0, [r2, #2]
 	bx lr
 	.align 2, 0
-_081A52D0: .4byte 0x02024140
+_081A52D0: .4byte gBattleStruct
 _081A52D4: .4byte gBattleMons
 	thumb_func_end BattleArena_InitPoints
 
@@ -580,7 +580,7 @@ BattleArena_AddMindPoints: @ 0x081A52D8
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081A52FC: .4byte 0x02024140
+_081A52FC: .4byte gBattleStruct
 _081A5300: .4byte sMindRatings
 _081A5304: .4byte gCurrentMove
 	thumb_func_end BattleArena_AddMindPoints
@@ -620,7 +620,7 @@ BattleArena_AddSkillPoints: @ 0x081A5308
 	subs r0, #2
 	b _081A53C8
 	.align 2, 0
-_081A5348: .4byte 0x02024140
+_081A5348: .4byte gBattleStruct
 _081A534C: .4byte 0x0000029A
 _081A5350: .4byte gHitMarker
 _081A5354: .4byte 0x000002A2
@@ -722,7 +722,7 @@ BattleArena_DeductMindPoints: @ 0x081A53D4
 	beq _081A544C
 	b _081A5454
 	.align 2, 0
-_081A5404: .4byte 0x02024140
+_081A5404: .4byte gBattleStruct
 _081A5408: .4byte 0x0000029A
 _081A540C:
 	cmp r1, #0xc7
@@ -805,7 +805,7 @@ _081A5494:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A549C: .4byte 0x02024140
+_081A549C: .4byte gBattleStruct
 _081A54A0: .4byte gBattleMons
 	thumb_func_end UpdateHPAtStart
 

@@ -117,8 +117,8 @@ _080325C0:
 _080325D0: .4byte 0x03005A64
 _080325D4: .4byte BeginBattleIntroDummy
 _080325D8: .4byte 0x03005AC0
-_080325DC: .4byte 0x02024150
-_080325E0: .4byte 0x02024154
+_080325DC: .4byte gActionSelectionCursor
+_080325E0: .4byte gMoveSelectionCursor
 _080325E4: .4byte nullsub_21
 _080325E8: .4byte gBattlerPositions
 _080325EC: .4byte gBattleControllerExecFlags
@@ -223,7 +223,7 @@ _0803269C:
 	.align 2, 0
 _080326B0: .4byte 0x02022C90
 _080326B4: .4byte gBattlersCount
-_080326B8: .4byte 0x02024140
+_080326B8: .4byte gBattleStruct
 	thumb_func_end InitBattleControllers
 
 	thumb_func_start InitSinglePlayerBtlControllers
@@ -1769,7 +1769,7 @@ _080332CC:
 	.align 2, 0
 _080332EC: .4byte 0x03005B60
 _080332F0: .4byte sLinkSendTaskId
-_080332F4: .4byte 0x02024144
+_080332F4: .4byte gLinkBattleSendBuffer
 _080332F8: .4byte gActiveBattler
 _080332FC: .4byte gBattlerAttacker
 _08033300: .4byte gBattlerTarget
@@ -1959,7 +1959,7 @@ _08033438:
 	strh r0, [r4, #0x1e]
 	b _080334D8
 	.align 2, 0
-_08033474: .4byte 0x02024144
+_08033474: .4byte gLinkBattleSendBuffer
 _08033478:
 	subs r0, #1
 	strh r0, [r2, #0x22]
@@ -1992,7 +1992,7 @@ _08033478:
 	b _080334D4
 	.align 2, 0
 _080334B4: .4byte 0x03005B60
-_080334B8: .4byte 0x02024144
+_080334B8: .4byte gLinkBattleSendBuffer
 .LTask_HandleSendLinkBuffersData_Case5:
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -2152,7 +2152,7 @@ _080335E0: .4byte gBitTable
 _080335E4: .4byte 0x02022080
 _080335E8: .4byte 0x03005B60
 _080335EC: .4byte sLinkReceiveTaskId
-_080335F0: .4byte 0x02024148
+_080335F0: .4byte gLinkBattleRecvBuffer
 	thumb_func_end TryReceiveLinkBattleData
 
 	thumb_func_start Task_HandleCopyReceivedLinkBuffersData
@@ -2212,7 +2212,7 @@ _0803362A:
 	b _08033722
 	.align 2, 0
 _0803365C: .4byte 0x03005B60
-_08033660: .4byte 0x02024148
+_08033660: .4byte gLinkBattleRecvBuffer
 _08033664:
 	cmp r0, #2
 	beq _0803370C
@@ -2886,8 +2886,8 @@ _08033B48: .4byte gCurrentMove
 _08033B4C: .4byte gChosenMove
 _08033B50: .4byte gLastUsedItem
 _08033B54: .4byte gLastUsedAbility
-_08033B58: .4byte 0x02024118
-_08033B5C: .4byte 0x02024140
+_08033B58: .4byte gBattleScripting
+_08033B5C: .4byte gBattleStruct
 _08033B60: .4byte gPotentialItemEffectBattler
 _08033B64: .4byte gBattleMoves
 _08033B68: .4byte gBattleMons
@@ -2984,8 +2984,8 @@ _08033C18: .4byte gCurrentMove
 _08033C1C: .4byte gChosenMove
 _08033C20: .4byte gLastUsedItem
 _08033C24: .4byte gLastUsedAbility
-_08033C28: .4byte 0x02024118
-_08033C2C: .4byte 0x02024140
+_08033C28: .4byte gBattleScripting
+_08033C2C: .4byte gBattleStruct
 _08033C30: .4byte gBattleMons
 _08033C34: .4byte gBattleTextBuff1
 _08033C38: .4byte gBattleTextBuff2

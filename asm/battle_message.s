@@ -97,8 +97,8 @@ _0814E230: .4byte gActiveBattler
 _0814E234: .4byte gBattleBufferA + 4
 _0814E238: .4byte gLastUsedItem
 _0814E23C: .4byte gLastUsedAbility
-_0814E240: .4byte 0x02024118
-_0814E244: .4byte 0x02024140
+_0814E240: .4byte gBattleScripting
+_0814E244: .4byte gBattleStruct
 _0814E248: .4byte gPotentialItemEffectBattler
 _0814E24C: .4byte gBattleTextBuff1
 _0814E250: .4byte 0x0203A870
@@ -358,7 +358,7 @@ _0814E438: .4byte sText_Trainer1SentOutPkmn
 	ldr r7, _0814E460
 	b _0814E788
 	.align 2, 0
-_0814E45C: .4byte 0x02024140
+_0814E45C: .4byte gBattleStruct
 _0814E460: .4byte sText_PkmnThatsEnough
 _0814E464:
 	cmp r2, #1
@@ -444,7 +444,7 @@ _0814E4FE:
 	ldr r7, _0814E50C
 	b _0814E788
 	.align 2, 0
-_0814E504: .4byte 0x02024140
+_0814E504: .4byte gBattleStruct
 _0814E508: .4byte 0x02022C90
 _0814E50C: .4byte sText_GoPkmn2
 _0814E510:
@@ -548,7 +548,7 @@ _0814E59C: .4byte gBattleMessageData_085ABDE1
 	.align 2, 0
 _0814E5CC: .4byte 0x0203A874
 _0814E5D0: .4byte gBattleTextBuff2
-_0814E5D4: .4byte 0x02024140
+_0814E5D4: .4byte gBattleStruct
 _0814E5D8: .4byte gBattleMessageData_085ABC9A
 _0814E5DC:
 	ldr r0, _0814E5F4
@@ -1613,7 +1613,7 @@ _0814EF00:
 	bl GetMonData
 	b _0814EF4A
 	.align 2, 0
-_0814EF18: .4byte 0x02024118
+_0814EF18: .4byte gBattleScripting
 _0814EF1C: .4byte 0x02022C90
 _0814EF20: .4byte sText_WildPkmnPrefix
 _0814EF24: .4byte sText_FoePkmnPrefix
@@ -1671,7 +1671,7 @@ _0814EF82:
 	b _0814F5DC
 	.align 2, 0
 _0814EF94: .4byte 0x0203A874
-_0814EF98: .4byte 0x02024140
+_0814EF98: .4byte gBattleStruct
 _0814EF9C: .4byte gBattleMessageData_085ABC9A
 _0814EFA0:
 	ldrh r0, [r2, #2]
@@ -1713,7 +1713,7 @@ _0814EFAC: .4byte gMoveNames
 _0814EFE4: .4byte 0x02022C90
 _0814EFE8: .4byte 0x02000002
 _0814EFEC: .4byte gLastUsedItem
-_0814EFF0: .4byte 0x02024118
+_0814EFF0: .4byte gBattleScripting
 _0814EFF4: .4byte gPotentialItemEffectBattler
 _0814EFF8:
 	ldr r2, _0814F020
@@ -1737,7 +1737,7 @@ _0814F004:
 	b _0814F5DA
 	.align 2, 0
 _0814F020: .4byte gPotentialItemEffectBattler
-_0814F024: .4byte 0x020240A8
+_0814F024: .4byte gEnigmaBerries
 _0814F028: .4byte gText_BattleBerryNameSuffix
 _0814F02C:
 	ldr r2, _0814F060
@@ -1766,9 +1766,9 @@ _0814F02C:
 	b _0814F5DA
 	.align 2, 0
 _0814F060: .4byte 0x020226A0
-_0814F064: .4byte 0x02024118
+_0814F064: .4byte gBattleScripting
 _0814F068: .4byte gPotentialItemEffectBattler
-_0814F06C: .4byte 0x020240A8
+_0814F06C: .4byte gEnigmaBerries
 _0814F070: .4byte gText_BattleBerryNameSuffix
 _0814F074:
 	ldr r4, _0814F078
@@ -1814,7 +1814,7 @@ _0814F0BC: .4byte gBattlerTarget
 	b _0814F0D6
 	.align 2, 0
 _0814F0C8: .4byte 0x0203A870
-_0814F0CC: .4byte 0x02024118
+_0814F0CC: .4byte gBattleScripting
 .LBattleStringExpandPlaceholders_Case27:
 	ldr r1, _0814F0E4
 	ldr r0, _0814F0E8
@@ -1930,7 +1930,7 @@ _0814F18C:
 	b _0814F5DA
 	.align 2, 0
 _0814F1AC: .4byte 0x02022C90
-_0814F1B0: .4byte 0x0202414C
+_0814F1B0: .4byte gBattleResources
 _0814F1B4:
 	ldr r3, _0814F1EC
 	ldrh r2, [r3]
@@ -2065,7 +2065,7 @@ _0814F29C: .4byte 0x020226A0
 	adds r4, r1, r0
 	b _0814F5DC
 	.align 2, 0
-_0814F2B4: .4byte 0x02024118
+_0814F2B4: .4byte gBattleScripting
 _0814F2B8: .4byte 0x020226A8
 .LBattleStringExpandPlaceholders_Case35:
 	ldr r0, _0814F2D0
@@ -2187,12 +2187,12 @@ _0814F392:
 	bl GetMonData
 	b _0814F3D8
 	.align 2, 0
-_0814F3A8: .4byte 0x02024118
+_0814F3A8: .4byte gBattleScripting
 _0814F3AC: .4byte 0x02022C90
 _0814F3B0: .4byte sText_WildPkmnPrefix
 _0814F3B4: .4byte sText_FoePkmnPrefix
 _0814F3B8: .4byte 0x020243E8
-_0814F3BC: .4byte 0x02024140
+_0814F3BC: .4byte gBattleStruct
 _0814F3C0:
 	ldr r0, _0814F3E0
 	ldr r0, [r0]
@@ -2210,7 +2210,7 @@ _0814F3D8:
 	bl StringGetEnd10
 	b _0814F5DA
 	.align 2, 0
-_0814F3E0: .4byte 0x02024140
+_0814F3E0: .4byte gBattleStruct
 _0814F3E4: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case39:
 	ldr r0, _0814F3FC
@@ -2844,9 +2844,9 @@ _0814F86C: .4byte gAbilityNames
 _0814F8B8: .4byte 0x02022C90
 _0814F8BC: .4byte 0x02000002
 _0814F8C0: .4byte 0x020226A0
-_0814F8C4: .4byte 0x02024118
+_0814F8C4: .4byte gBattleScripting
 _0814F8C8: .4byte gPotentialItemEffectBattler
-_0814F8CC: .4byte 0x020240A8
+_0814F8CC: .4byte gEnigmaBerries
 _0814F8D0: .4byte gText_BattleBerryNameSuffix
 _0814F8D4:
 	ldr r1, _0814F8E0
@@ -3039,7 +3039,7 @@ BattleMessage_BattlePutTextOnWindow: @ 0x0814FA04
 	b _0814FA56
 	.align 2, 0
 _0814FA30: .4byte gBattleMessageData_085AC468
-_0814FA34: .4byte 0x02024118
+_0814FA34: .4byte gBattleScripting
 _0814FA38:
 	lsls r0, r7, #1
 	adds r0, r0, r7
@@ -3257,7 +3257,7 @@ SetPpNumbersPaletteInMoveSelection: @ 0x0814FB80
 	.align 2, 0
 _0814FBE0: .4byte gActiveBattler
 _0814FBE4: .4byte gBattleBufferA + 4
-_0814FBE8: .4byte 0x02024154
+_0814FBE8: .4byte gMoveSelectionCursor
 _0814FBEC: .4byte 0x020373B4
 _0814FBF0: .4byte gMoveSelectionPpPalette
 _0814FBF4: .4byte gBattleMessageData_08D85606

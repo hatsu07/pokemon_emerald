@@ -1145,7 +1145,7 @@ RecordedPlayerDoHitAnimBlinkSpriteEffect: @ 0x08189F64
 _08189FA0: .4byte gBattlerSpriteIds
 _08189FA4: .4byte gActiveBattler
 _08189FA8: .4byte 0x020205AC
-_08189FAC: .4byte 0x0202415D
+_08189FAC: .4byte gDoingBattleAnim
 _08189FB0:
 	ldrh r0, [r4, #0x30]
 	movs r1, #3
@@ -4985,7 +4985,7 @@ _0818BFA0: .4byte 0x020380A4
 _0818BFA4: .4byte 0x020380BA
 _0818BFA8: .4byte 0x020380BC
 _0818BFAC: .4byte 0x020380A0
-_0818BFB0: .4byte 0x02024160
+_0818BFB0: .4byte gTransformedPersonalities
 _0818BFB4:
 	ldr r0, _0818BFD8
 	ldr r0, [r0]
@@ -5409,7 +5409,7 @@ RecordedPlayerHandleChoosePokemon: @ 0x0818C2CC
 	bx r0
 	.align 2, 0
 _0818C300: .4byte gActiveBattler
-_0818C304: .4byte 0x02024140
+_0818C304: .4byte gBattleStruct
 	thumb_func_end RecordedPlayerHandleChoosePokemon
 
 	thumb_func_start RecordedPlayerHandleCmd23
@@ -5864,7 +5864,7 @@ _0818C65E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C664: .4byte 0x0202415D
+_0818C664: .4byte gDoingBattleAnim
 _0818C668: .4byte 0x03005AC0
 _0818C66C: .4byte RecordedPlayerDoHitAnimBlinkSpriteEffect
 	thumb_func_end RecordedPlayerHandleHitAnimation
@@ -6211,7 +6211,7 @@ _0818C930: .4byte gActiveBattler
 _0818C934: .4byte RecordedPlayerTask_StartSendOutAnim
 _0818C938: .4byte 0x03005B60
 _0818C93C: .4byte 0x02024174
-_0818C940: .4byte 0x02024158
+_0818C940: .4byte gBattlerStatusSummaryTaskId
 _0818C944: .4byte Task_HidePartyStatusSummary
 _0818C948: .4byte 0x03005AC0
 _0818C94C: .4byte nullsub_120
@@ -6434,7 +6434,7 @@ _0818CB00:
 _0818CB08: .4byte 0x02024174
 _0818CB0C: .4byte gActiveBattler
 _0818CB10: .4byte gBattleBufferA + 4
-_0818CB14: .4byte 0x02024158
+_0818CB14: .4byte gBattlerStatusSummaryTaskId
 _0818CB18: .4byte 0x03005AC0
 _0818CB1C: .4byte RecordedPlayerEndDrawPartyStatusSummary
 	thumb_func_end RecordedPlayerHandleDrawPartyStatusSummary
@@ -6512,7 +6512,7 @@ _0818CB9A:
 _0818CBA4: .4byte 0x02024174
 _0818CBA8: .4byte gActiveBattler
 _0818CBAC: .4byte 0x03005B60
-_0818CBB0: .4byte 0x02024158
+_0818CBB0: .4byte gBattlerStatusSummaryTaskId
 _0818CBB4: .4byte Task_HidePartyStatusSummary
 	thumb_func_end RecordedPlayerHandleHidePartyStatusSummary
 

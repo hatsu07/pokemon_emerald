@@ -17,7 +17,7 @@ ScrSpecial_TraderMenuGiveDecoration: @ 0x081339EC
 	movs r0, #0
 	b _08133A22
 	.align 2, 0
-_08133A04: .4byte 0x0202414C
+_08133A04: .4byte gBattleResources
 _08133A08:
 	subs r0, #1
 	strb r0, [r1]

@@ -37,7 +37,7 @@ SetControllerToWally: @ 0x081681C0
 _081681EC: .4byte 0x03005AC0
 _081681F0: .4byte gActiveBattler
 _081681F4: .4byte WallyBufferRunCommand
-_081681F8: .4byte 0x02024140
+_081681F8: .4byte gBattleStruct
 	thumb_func_end SetControllerToWally
 
 	thumb_func_start WallyBufferRunCommand
@@ -98,7 +98,7 @@ _0816825E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08168268: .4byte 0x02024140
+_08168268: .4byte gBattleStruct
 _0816826C: .4byte .LWallyHandleActions_JumpTable
 .LWallyHandleActions_JumpTable: @ jump table
 	.4byte .LWallyHandleActions_Case0 @ case 0
@@ -281,7 +281,7 @@ _081683D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081683D8: .4byte 0x0202415D
+_081683D8: .4byte gDoingBattleAnim
 	thumb_func_end CompleteOnFinishedAnimation
 
 	thumb_func_start OpenBagAfterPaletteFade
@@ -780,7 +780,7 @@ WallyHandleGetRawMonData: @ 0x081687AC
 _081687E8: .4byte gBattlerSpriteIds
 _081687EC: .4byte gActiveBattler
 _081687F0: .4byte 0x020205AC
-_081687F4: .4byte 0x0202415D
+_081687F4: .4byte gDoingBattleAnim
 _081687F8:
 	ldrh r0, [r4, #0x30]
 	movs r1, #3
@@ -3520,7 +3520,7 @@ WallyHandleSuccessBallThrowAnim: @ 0x08169E8C
 	bx r0
 	.align 2, 0
 _08169ECC: .4byte 0x02024174
-_08169ED0: .4byte 0x0202415D
+_08169ED0: .4byte gDoingBattleAnim
 _08169ED4: .4byte gActiveBattler
 _08169ED8: .4byte 0x03005AC0
 _08169EDC: .4byte CompleteOnFinishedAnimation
@@ -3566,7 +3566,7 @@ WallyHandleBallThrowAnim: @ 0x08169EE0
 _08169F28: .4byte gBattleBufferA
 _08169F2C: .4byte gActiveBattler
 _08169F30: .4byte 0x02024174
-_08169F34: .4byte 0x0202415D
+_08169F34: .4byte gDoingBattleAnim
 _08169F38: .4byte 0x03005AC0
 _08169F3C: .4byte CompleteOnFinishedAnimation
 	thumb_func_end WallyHandleBallThrowAnim
@@ -3695,7 +3695,7 @@ _0816A030: .4byte 0x020380A4
 _0816A034: .4byte 0x020380BA
 _0816A038: .4byte 0x020380BC
 _0816A03C: .4byte 0x020380A0
-_0816A040: .4byte 0x02024160
+_0816A040: .4byte gTransformedPersonalities
 _0816A044:
 	ldr r0, _0816A068
 	ldr r0, [r0]
@@ -4016,7 +4016,7 @@ _0816A2C4: .4byte 0x03005AC0
 _0816A2C8: .4byte gActiveBattler
 _0816A2CC: .4byte HandleChooseActionAfterDma3
 _0816A2D0: .4byte gText_BattleMenu
-_0816A2D4: .4byte 0x02024150
+_0816A2D4: .4byte gActionSelectionCursor
 _0816A2D8: .4byte gText_WhatWillWallyDo
 _0816A2DC: .4byte gDisplayedStringBattle
 	thumb_func_end WallyHandleChooseAction
@@ -4046,7 +4046,7 @@ WallyHandleChooseMove: @ 0x0816A2EC
 	beq _0816A312
 	b _0816A37C
 	.align 2, 0
-_0816A308: .4byte 0x02024140
+_0816A308: .4byte gBattleStruct
 _0816A30C:
 	cmp r0, #2
 	beq _0816A358
@@ -4136,7 +4136,7 @@ WallyHandleChooseItem: @ 0x0816A384
 _0816A3B4: .4byte 0x03005AC0
 _0816A3B8: .4byte gActiveBattler
 _0816A3BC: .4byte OpenBagAfterPaletteFade
-_0816A3C0: .4byte 0x0202415C
+_0816A3C0: .4byte gBattlerInMenuId
 	thumb_func_end WallyHandleChooseItem
 
 	thumb_func_start WallyHandleChoosePokemon
@@ -4466,7 +4466,7 @@ _0816A5FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A600: .4byte 0x0202415D
+_0816A600: .4byte gDoingBattleAnim
 _0816A604: .4byte 0x03005AC0
 _0816A608: .4byte WallyHandleGetRawMonData
 	thumb_func_end WallyHandleHitAnimation
@@ -4767,7 +4767,7 @@ _0816A868: .4byte gTrainerBackPicPaletteTable
 _0816A86C: .4byte WallyTask_StartSendOutAnim
 _0816A870: .4byte 0x03005B60
 _0816A874: .4byte 0x02024174
-_0816A878: .4byte 0x02024158
+_0816A878: .4byte gBattlerStatusSummaryTaskId
 _0816A87C: .4byte Task_HidePartyStatusSummary
 _0816A880: .4byte 0x03005AC0
 _0816A884: .4byte nullsub_21
@@ -5068,7 +5068,7 @@ _0816AAEE:
 _0816AAF4: .4byte 0x02024174
 _0816AAF8: .4byte gActiveBattler
 _0816AAFC: .4byte gBattleBufferA + 4
-_0816AB00: .4byte 0x02024158
+_0816AB00: .4byte gBattlerStatusSummaryTaskId
 	thumb_func_end WallyHandleDrawPartyStatusSummary
 
 	thumb_func_start WallyHandleHidePartyStatusSummary

@@ -1513,7 +1513,7 @@ _081193F8:
 	b _081195AA
 	.align 2, 0
 _08119478: .4byte 0x020205AC
-_0811947C: .4byte 0x02024140
+_0811947C: .4byte gBattleStruct
 _08119480: .4byte SpriteCB_VsLetterInit
 _08119484: .4byte 0x00003F06
 .LBattleIntroSlideLink_Case2:

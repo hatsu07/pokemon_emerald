@@ -1882,7 +1882,7 @@ _08072B92:
 _08072BBC: .4byte 0x04000008
 _08072BC0: .4byte 0x020205AC
 _08072BC4: .4byte 0x06010000
-_08072BC8: .4byte 0x02024140
+_08072BC8: .4byte gBattleStruct
 _08072BCC: .4byte 0x02024178
 _08072BD0:
 	ldr r0, [r5]
@@ -2735,7 +2735,7 @@ _0807326C:
 	b _080732CC
 	.align 2, 0
 _080732A8: .4byte 0x02022C90
-_080732AC: .4byte 0x02024140
+_080732AC: .4byte gBattleStruct
 _080732B0: .4byte gBitTable
 _080732B4:
 	ldr r0, [r6, #4]
@@ -2953,7 +2953,7 @@ _0807341C:
 	b _08073480
 	.align 2, 0
 _08073458: .4byte 0x02022C90
-_0807345C: .4byte 0x02024140
+_0807345C: .4byte gBattleStruct
 _08073460: .4byte 0x000002A1
 _08073464: .4byte gBitTable
 _08073468:

@@ -94,7 +94,7 @@ BattleScript_TrainerBallBlock:
 	bs_finishaction
 
 BattleScript_PlayerUsesItem: @ 0x0828A39A
-	bs_setbyte 0x0202412C, 0x0F
+	bs_setbyte gBattleScripting + 20, 0x0F
 	bs_moveend 0x01, 0x00
 	bs_end
 
@@ -111,7 +111,7 @@ BattleScript_OpponentUsesHealItem: @ 0x0828A3A4
 	bs_printstring 0x012A
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
-	bs_setbyte 0x0202412C, 0x0F
+	bs_setbyte gBattleScripting + 20, 0x0F
 	bs_moveend 0x01, 0x00
 	bs_finishaction
 
@@ -125,7 +125,7 @@ BattleScript_OpponentUsesStatusCureItem: @ 0x0828A3D3
 	bs_printfromtable 0x085ABABA
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
-	bs_setbyte 0x0202412C, 0x0F
+	bs_setbyte gBattleScripting + 20, 0x0F
 	bs_moveend 0x01, 0x00
 	bs_finishaction
 
@@ -138,7 +138,7 @@ BattleScript_OpponentUsesXItem: @ 0x0828A3F7
 	bs_useitemonopponent
 	bs_printfromtable 0x085ABA08
 	bs_waitmessage 0x0040
-	bs_setbyte 0x0202412C, 0x0F
+	bs_setbyte gBattleScripting + 20, 0x0F
 	bs_moveend 0x01, 0x00
 	bs_finishaction
 
@@ -151,7 +151,7 @@ BattleScript_OpponentUsesGuardSpec: @ 0x0828A419
 	bs_useitemonopponent
 	bs_printfromtable 0x085ABA38
 	bs_waitmessage 0x0040
-	bs_setbyte 0x0202412C, 0x0F
+	bs_setbyte gBattleScripting + 20, 0x0F
 	bs_moveend 0x01, 0x00
 	bs_finishaction
 

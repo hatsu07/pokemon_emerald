@@ -99,11 +99,11 @@ _08056C0A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08056C10: .4byte 0x0202414C
+_08056C10: .4byte gBattleResources
 _08056C14: .4byte 0x02022C90
-_08056C18: .4byte 0x02024140
-_08056C1C: .4byte 0x02024144
-_08056C20: .4byte 0x02024148
+_08056C18: .4byte gBattleStruct
+_08056C1C: .4byte gLinkBattleSendBuffer
+_08056C20: .4byte gLinkBattleRecvBuffer
 _08056C24: .4byte gBattleAnimBgTileBuffer
 _08056C28: .4byte gBattleAnimBgTilemapBuffer
 _08056C2C: .4byte 0x00004054
@@ -189,10 +189,10 @@ _08056CE0:
 	bx r0
 	.align 2, 0
 _08056CE8: .4byte 0x02022C90
-_08056CEC: .4byte 0x0202414C
-_08056CF0: .4byte 0x02024140
-_08056CF4: .4byte 0x02024144
-_08056CF8: .4byte 0x02024148
+_08056CEC: .4byte gBattleResources
+_08056CF0: .4byte gBattleStruct
+_08056CF4: .4byte gLinkBattleSendBuffer
+_08056CF8: .4byte gLinkBattleRecvBuffer
 _08056CFC: .4byte gBattleAnimBgTileBuffer
 _08056D00: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end FreeBattleResources
@@ -371,7 +371,7 @@ _08056E58:
 	.align 2, 0
 _08056E60: .4byte gBattlerPartyIndexes
 _08056E64: .4byte 0x0203CBCC
-_08056E68: .4byte 0x02024140
+_08056E68: .4byte gBattleStruct
 	thumb_func_end SwitchPartyOrderInGameMulti
 
 	thumb_func_start BattlePalace_TryEscapeStatus

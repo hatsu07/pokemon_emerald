@@ -47,7 +47,7 @@ DoPokeballSendOutAnimation: @ 0x08074DF0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08074E44: .4byte 0x0202415D
+_08074E44: .4byte gDoingBattleAnim
 _08074E48: .4byte 0x02024174
 _08074E4C: .4byte gActiveBattler
 _08074E50: .4byte Task_DoPokeballSendOutAnim
@@ -1628,7 +1628,7 @@ _08075AE6:
 _08075AEC: .4byte 0xFFFFFEE0
 _08075AF0: .4byte 0x020205AC
 _08075AF4: .4byte gBattlerSpriteIds
-_08075AF8: .4byte 0x0202415D
+_08075AF8: .4byte gDoingBattleAnim
 _08075AFC: .4byte 0x02024174
 	thumb_func_end HandleBallAnimEnd
 
@@ -1656,7 +1656,7 @@ SpriteCB_BallThrow_CaptureMon: @ 0x08075B00
 	bl PlaySE
 	b _08075B9E
 	.align 2, 0
-_08075B30: .4byte 0x0202415D
+_08075B30: .4byte gDoingBattleAnim
 _08075B34: .4byte 0x00000173
 _08075B38:
 	ldr r0, _08075BA4

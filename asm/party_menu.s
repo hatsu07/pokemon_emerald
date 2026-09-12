@@ -2259,7 +2259,7 @@ _081B0EC8:
 _081B0ECC: .4byte 0x02022C90
 _081B0ED0: .4byte 0x03002360
 _081B0ED4: .4byte 0x00000439
-_081B0ED8: .4byte 0x02024140
+_081B0ED8: .4byte gBattleStruct
 	thumb_func_end PartyBoxPal_ParnterOrDisqualifiedInArena
 
 	thumb_func_start DrawCancelConfirmButtons
@@ -17508,7 +17508,7 @@ _081B8800:
 	ldr r1, _081B8830
 	b _081B88E2
 	.align 2, 0
-_081B8824: .4byte 0x02024140
+_081B8824: .4byte gBattleStruct
 _081B8828: .4byte 0x02021C40
 _081B882C: .4byte 0x02021C7C
 _081B8830: .4byte gText_PkmnAlreadySelected
@@ -17555,7 +17555,7 @@ _081B8848:
 _081B888C: .4byte 0x0203CBB5
 _081B8890: .4byte 0x0203CBB4
 _081B8894: .4byte gBattlerPartyIndexes
-_081B8898: .4byte 0x0202415C
+_081B8898: .4byte gBattlerInMenuId
 _081B889C:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -17598,7 +17598,7 @@ _081B88E8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B88F4: .4byte 0x0202415C
+_081B88F4: .4byte gBattlerInMenuId
 _081B88F8: .4byte gBattlerPartyIndexes
 _081B88FC: .4byte 0x02021C40
 _081B8900: .4byte 0x02021C7C
@@ -17759,7 +17759,7 @@ BufferBattlePartyCurrentOrderBySide: @ 0x081B8A04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8A24: .4byte 0x02024140
+_081B8A24: .4byte gBattleStruct
 	thumb_func_end BufferBattlePartyCurrentOrderBySide
 
 	thumb_func_start BufferBattlePartyOrderBySide
@@ -17946,7 +17946,7 @@ _081B8B52:
 	strb r3, [r0]
 	b _081B8B9C
 	.align 2, 0
-_081B8B84: .4byte 0x02024140
+_081B8B84: .4byte gBattleStruct
 _081B8B88:
 	adds r2, #1
 	cmp r2, #5
