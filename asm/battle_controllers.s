@@ -125,7 +125,7 @@ _080325EC: .4byte gBattleControllerExecFlags
 _080325F0: .4byte 0x02022C90
 _080325F4: .4byte 0x020243E8
 _080325F8: .4byte gUnusedFirstBattleVar1
-_080325FC: .4byte 0x02023F30
+_080325FC: .4byte gUnusedFirstBattleVar2
 	thumb_func_end SetUpBattleVarsAndBirchZigzagoon
 
 	thumb_func_start InitBattleControllers

@@ -622,7 +622,7 @@ BattleArena_AddSkillPoints: @ 0x081A5308
 	.align 2, 0
 _081A5348: .4byte 0x02024140
 _081A534C: .4byte 0x0000029A
-_081A5350: .4byte 0x02023F24
+_081A5350: .4byte gHitMarker
 _081A5354: .4byte 0x000002A2
 _081A5358: .4byte gBitTable
 _081A535C:
@@ -646,7 +646,7 @@ _081A5378:
 	subs r0, #2
 	b _081A53C8
 	.align 2, 0
-_081A5380: .4byte 0x02023F20
+_081A5380: .4byte gMoveResultFlags
 _081A5384: .4byte 0x02023FD6
 _081A5388:
 	movs r0, #6

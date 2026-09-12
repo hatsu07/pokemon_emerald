@@ -375,7 +375,7 @@ _08062A94:
 	ldrb r7, [r5]
 	b _08062B02
 	.align 2, 0
-_08062ACC: .4byte 0x02023EF4
+_08062ACC: .4byte gLastLandedMoves
 _08062AD0: .4byte gActiveBattler
 _08062AD4: .4byte 0x0000FFFF
 _08062AD8: .4byte gBattleMoves
@@ -414,7 +414,7 @@ _08062B02:
 	b _08062B42
 	.align 2, 0
 _08062B24: .4byte gBattleMoves
-_08062B28: .4byte 0x02023EF4
+_08062B28: .4byte gLastLandedMoves
 _08062B2C: .4byte gActiveBattler
 _08062B30:
 	cmp r0, #0xb
@@ -655,7 +655,7 @@ _08062CEA:
 	.align 2, 0
 _08062CFC: .4byte gBattleMons
 _08062D00: .4byte gActiveBattler
-_08062D04: .4byte 0x02023EF4
+_08062D04: .4byte gLastLandedMoves
 _08062D08: .4byte 0x0000FFFF
 _08062D0C:
 	ldr r2, _08062D38
@@ -681,7 +681,7 @@ _08062D0C:
 	b _08062D74
 	.align 2, 0
 _08062D38: .4byte gBattleMoves
-_08062D3C: .4byte 0x02023EF4
+_08062D3C: .4byte gLastLandedMoves
 _08062D40: .4byte gActiveBattler
 _08062D44:
 	movs r0, #8
@@ -1021,10 +1021,10 @@ _08062F9C:
 	mov sl, r5
 	b _08063014
 	.align 2, 0
-_08062FD8: .4byte 0x02023EF4
+_08062FD8: .4byte gLastLandedMoves
 _08062FDC: .4byte gActiveBattler
 _08062FE0: .4byte 0x0000FFFF
-_08062FE4: .4byte 0x02023F14
+_08062FE4: .4byte gLastHitBy
 _08062FE8: .4byte gBattleMoves
 _08062FEC: .4byte 0x02022C90
 _08062FF0: .4byte gAbsentBattlerFlags
@@ -1274,9 +1274,9 @@ _080631D4:
 	bx r1
 	.align 2, 0
 _080631E4: .4byte gSpeciesInfo
-_080631E8: .4byte 0x02023EF4
+_080631E8: .4byte gLastLandedMoves
 _080631EC: .4byte gActiveBattler
-_080631F0: .4byte 0x02023F14
+_080631F0: .4byte gLastHitBy
 _080631F4: .4byte gBattleMons
 	thumb_func_end FindMonWithFlagsAndSuperEffective
 
@@ -2337,7 +2337,7 @@ _08063A34:
 _08063A44: .4byte 0x020240A4
 _08063A48: .4byte 0x02024140
 _08063A4C: .4byte 0x02024118
-_08063A50: .4byte 0x02023F20
+_08063A50: .4byte gMoveResultFlags
 _08063A54: .4byte gCritMultiplier
 _08063A58: .4byte gBattlerPartyIndexes
 _08063A5C: .4byte gBattleMoveDamage

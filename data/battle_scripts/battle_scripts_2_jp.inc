@@ -105,7 +105,7 @@ BattleScript_OpponentUsesHealItem: @ 0x0828A3A4
 	bs_printstring 0x0157
 	bs_waitmessage 0x0040
 	bs_useitemonopponent
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_printstring 0x012A

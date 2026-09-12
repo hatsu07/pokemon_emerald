@@ -221,7 +221,7 @@ gBattleScriptsForMoveEffects: @ 0x08286C30
 BattleScript_EFFECT_HIT: @ 0x08286F88
 	bs_jumpifhalfword 0x01, gCurrentMove, 0x0039, 0x08286FAE
 	bs_jumpifstatus3condition 0x00, 0x00040000, 0x01, 0x08286FAE
-	bs_orword 0x02023F24, 0x00040000
+	bs_orword gHitMarker, 0x00040000
 	bs_setbyte 0x02024126, 0x02
 	bs_attackcanceler
 	bs_accuracycheck 0x08286FE6, 0x0000
@@ -251,7 +251,7 @@ BattleScript_MoveEnd:
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x00, 0x00
 	bs_end
-	bs_orbyte 0x02023F20, 0x01
+	bs_orbyte gMoveResultFlags, 0x01
 	bs_attackstring
 	bs_ppreduce
     .globl BattleScript_MoveMissedPause
@@ -316,7 +316,7 @@ BattleScript_EFFECT_ABSORB: @ 0x08287072
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_negativedamage
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_jumpifability 0x00, 0x40, 0x082870AE
 	bs_setbyte 0x02023FDB, 0x00
 	bs_goto 0x082870B6
@@ -324,7 +324,7 @@ BattleScript_EFFECT_ABSORB: @ 0x08287072
 	bs_setbyte 0x02023FDB, 0x01
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x082870CD
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x082870CD
 	bs_printfromtable 0x085ABA68
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
@@ -350,7 +350,7 @@ BattleScript_EFFECT_EXPLOSION: @ 0x08287101
 	bs_faintifabilitynotdamp
 	bs_setatkhptozero
 	bs_waitstate
-	bs_jumpifbyte 0x05, 0x02023F20, 0x01, 0x0828711C
+	bs_jumpifbyte 0x05, gMoveResultFlags, 0x01, 0x0828711C
 	bs_call 0x08287172
 	bs_goto 0x0828711E
 	bs_attackanimation
@@ -384,10 +384,10 @@ BattleScript_EFFECT_EXPLOSION: @ 0x08287101
 	bs_jumpifnexttargetvalid 0x0828711E
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_end
-	bs_bicbyte 0x02023F20, 0x01
+	bs_bicbyte gMoveResultFlags, 0x01
 	bs_attackanimation
 	bs_waitanimation
-	bs_orbyte 0x02023F20, 0x01
+	bs_orbyte gMoveResultFlags, 0x01
 	bs_return
 
 BattleScript_EFFECT_DREAM_EATER: @ 0x08287181
@@ -417,10 +417,10 @@ BattleScript_EFFECT_DREAM_EATER: @ 0x08287181
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_negativedamage
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x082871DE
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x082871DE
 	bs_printstring 0x003C
 	bs_waitmessage 0x0040
 	bs_tryfaintmon 0x00, 0x00, 0x00000000
@@ -432,7 +432,7 @@ BattleScript_EFFECT_MIRROR_MOVE: @ 0x082871EA
 	bs_pause 0x0040
 	bs_trymirrormove
 	bs_ppreduce
-	bs_orbyte 0x02023F20, 0x20
+	bs_orbyte gMoveResultFlags, 0x20
 	bs_printstring 0x00E7
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -531,7 +531,7 @@ BattleScript_EFFECT_BIDE: @ 0x0828730E
 	bs_ppreduce
 	bs_attackanimation
 	bs_waitanimation
-	bs_orword 0x02023F24, 0x08000000
+	bs_orword gHitMarker, 0x08000000
 	bs_setbide
 	bs_goto BattleScript_MoveEnd
 
@@ -572,7 +572,7 @@ BattleScript_EFFECT_MULTI_HIT: @ 0x08287372
 	bs_critcalc
 	bs_damagecalc
 	bs_typecalc
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x082873F9
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x082873F9
 	bs_adjustnormaldamage
 	bs_attackanimation
 	bs_waitanimation
@@ -588,13 +588,13 @@ BattleScript_EFFECT_MULTI_HIT: @ 0x08287372
 	bs_addbyte 0x02024124, 0x01
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x02, 0x10
-	bs_jumpifbyte 0x04, 0x02023F20, 0x40, 0x082873FC
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x40, 0x082873FC
 	bs_decrementmultihit 0x08287385
 	bs_goto 0x082873FC
 	bs_pause 0x0020
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x0828741B
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x0828741B
 	bs_copyarray gBattleTextBuff1, 0x02024120, 0x06
 	bs_printstring 0x0022
 	bs_waitmessage 0x0040
@@ -628,7 +628,7 @@ BattleScript_EFFECT_RESTORE_HP: @ 0x08287456
 	bs_tryhealhalfhealth BattleScript_AlreadyAtFullHp, 0x01
 	bs_attackanimation
 	bs_waitanimation
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_printstring 0x004B
@@ -709,7 +709,7 @@ BattleScript_EFFECT_OHKO: @ 0x0828756F
 	bs_ppreduce
 	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
 	bs_typecalc
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x08286FBC
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x08286FBC
 	bs_tryKO 0x08287590
 	bs_trysetdestinybondtohappen
 	bs_goto 0x08286FBC
@@ -720,7 +720,7 @@ BattleScript_EFFECT_OHKO: @ 0x0828756F
 
 BattleScript_EFFECT_RAZOR_WIND: @ 0x082875A0
 	bs_jumpifstatus2 0x01, 0x00001000, 0x082875C8
-	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x082875C8
+	bs_jumpifword 0x04, gHitMarker, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x00
 	bs_call 0x082875F7
 	bs_goto BattleScript_MoveEnd
@@ -728,7 +728,7 @@ BattleScript_EFFECT_RAZOR_WIND: @ 0x082875A0
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_setbyte 0x02024130, 0x01
 	bs_clearstatusfromeffect 0x01
-	bs_orword 0x02023F24, 0x00000800
+	bs_orword gHitMarker, 0x00000800
 	bs_jumpifhalfword 0x01, gCurrentMove, 0x008F, 0x08286FAF
 	bs_setbyte 0x02023FD9, 0x08
 	bs_goto 0x08286FAF
@@ -737,7 +737,7 @@ BattleScript_EFFECT_RAZOR_WIND: @ 0x082875A0
 	bs_ppreduce
 	bs_attackanimation
 	bs_waitanimation
-	bs_orword 0x02023F24, 0x08000000
+	bs_orword gHitMarker, 0x08000000
 	bs_setbyte 0x02023FD9, 0x4C
 	bs_seteffectprimary
 	bs_copyarray 0x02023FDB, 0x02024127, 0x01
@@ -751,7 +751,7 @@ BattleScript_EFFECT_SUPER_FANG: @ 0x08287621
 	bs_attackstring
 	bs_ppreduce
 	bs_typecalc
-	bs_bicbyte 0x02023F20, 0x06
+	bs_bicbyte gMoveResultFlags, 0x06
 	bs_damagetohalftargethp
 	bs_goto 0x08286FBC
 
@@ -761,7 +761,7 @@ BattleScript_EFFECT_DRAGON_RAGE: @ 0x08287638
 	bs_attackstring
 	bs_ppreduce
 	bs_typecalc
-	bs_bicbyte 0x02023F20, 0x06
+	bs_bicbyte gMoveResultFlags, 0x06
 	bs_setbyte gBattleMoveDamage, 0x28
 	bs_setbyte gBattleMoveDamage + 1, 0x00
 	bs_setbyte gBattleMoveDamage + 2, 0x00
@@ -772,7 +772,7 @@ BattleScript_EFFECT_DRAGON_RAGE: @ 0x08287638
 BattleScript_EFFECT_TRAP: @ 0x08287667
 	bs_jumpifhalfword 0x01, gCurrentMove, 0x00FA, 0x0828768D
 	bs_jumpifstatus3condition 0x00, 0x00040000, 0x01, 0x0828768D
-	bs_orword 0x02023F24, 0x00040000
+	bs_orword gHitMarker, 0x00040000
 	bs_setbyte 0x02024126, 0x02
 	bs_setbyte 0x02023FD9, 0x0D
 	bs_goto BattleScript_EFFECT_HIT
@@ -796,19 +796,19 @@ BattleScript_EFFECT_RECOIL_IF_MISS: @ 0x082876B0
 	bs_pause 0x0040
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_jumpifbyte 0x04, 0x02023F20, 0x08, BattleScript_MoveEnd
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x08, BattleScript_MoveEnd
 	bs_printstring 0x0060
 	bs_waitmessage 0x0040
 	bs_damagecalc
 	bs_typecalc
 	bs_adjustnormaldamage
 	bs_manipulatedamage 0x01
-	bs_bicbyte 0x02023F20, 0x01
-	bs_orword 0x02023F24, 0x00000100
+	bs_bicbyte gMoveResultFlags, 0x01
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
-	bs_orbyte 0x02023F20, 0x01
+	bs_orbyte gMoveResultFlags, 0x01
 	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_MIST: @ 0x08287701
@@ -948,7 +948,7 @@ BattleScript_EFFECT_PARALYZE: @ 0x08287884
 	bs_jumpifability 0x00, 0x07, 0x082878EA
 	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_typecalc
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, BattleScript_ButItFailed
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, BattleScript_ButItFailed
 	bs_jumpifstatus 0x00, 0x00000040, 0x082878D9
 	bs_jumpifstatus 0x00, 0x000000FF, BattleScript_ButItFailed
 	bs_accuracycheck BattleScript_ButItFailed, 0x0000
@@ -996,7 +996,7 @@ BattleScript_EFFECT_ACCURACY_DOWN_HIT: @ 0x0828793B
 
 BattleScript_EFFECT_SKY_ATTACK: @ 0x08287946
 	bs_jumpifstatus2 0x01, 0x00001000, 0x082875C8
-	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x082875C8
+	bs_jumpifword 0x04, gHitMarker, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x03
 	bs_call 0x082875F7
 	bs_goto BattleScript_MoveEnd
@@ -1126,7 +1126,7 @@ BattleScript_EFFECT_LEVEL_DAMAGE: @ 0x08287AAB
 	bs_attackstring
 	bs_ppreduce
 	bs_typecalc
-	bs_bicbyte 0x02023F20, 0x06
+	bs_bicbyte gMoveResultFlags, 0x06
 	bs_dmgtolevel
 	bs_adjustsetdamage
 	bs_goto 0x08286FBC
@@ -1137,7 +1137,7 @@ BattleScript_EFFECT_PSYWAVE: @ 0x08287AC3
 	bs_attackstring
 	bs_ppreduce
 	bs_typecalc
-	bs_bicbyte 0x02023F20, 0x06
+	bs_bicbyte gMoveResultFlags, 0x06
 	bs_psywavedamageeffect
 	bs_adjustsetdamage
 	bs_goto 0x08286FBC
@@ -1172,7 +1172,7 @@ BattleScript_EFFECT_PAIN_SPLIT: @ 0x08287B0D
 	bs_painsplitdmgcalc BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_copyarray gBattleMoveDamage, 0x02024118, 0x04
@@ -1245,7 +1245,7 @@ BattleScript_EFFECT_SLEEP_TALK: @ 0x08287BD4
 	bs_statusanimation 0x01
 	bs_attackstring
 	bs_ppreduce
-	bs_orword 0x02023F24, 0x00000800
+	bs_orword gHitMarker, 0x00000800
 	bs_trychoosesleeptalkmove 0x08287C06
 	bs_pause 0x0040
 	bs_goto BattleScript_ButItFailed
@@ -1324,7 +1324,7 @@ BattleScript_EFFECT_TRIPLE_KICK: @ 0x08287C8E
 	bs_damagecalc
 	bs_typecalc
 	bs_adjustnormaldamage
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x08287D21
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x08287D21
 	bs_attackanimation
 	bs_waitanimation
 	bs_effectivenesssound
@@ -1338,16 +1338,16 @@ BattleScript_EFFECT_TRIPLE_KICK: @ 0x08287C8E
 	bs_waitmessage 0x0001
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x02, 0x10
-	bs_jumpifbyte 0x04, 0x02023F20, 0x40, 0x08287D35
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x40, 0x08287D35
 	bs_decrementmultihit 0x08287CA0
 	bs_goto 0x08287D35
 	bs_pause 0x0020
 	bs_jumpifbyte 0x00, 0x02024124, 0x00, 0x08287D35
-	bs_bicbyte 0x02023F20, 0x01
+	bs_bicbyte gMoveResultFlags, 0x01
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_jumpifbyte 0x00, 0x02024124, 0x00, 0x08287D5F
-	bs_jumpifbyte 0x04, 0x02023F20, 0x08, 0x08287D5F
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x08, 0x08287D5F
 	bs_copyarray gBattleTextBuff1, 0x02024120, 0x06
 	bs_printstring 0x0022
 	bs_waitmessage 0x0040
@@ -1431,7 +1431,7 @@ BattleScript_EFFECT_CURSE: @ 0x08287DF5
 	bs_jumpifstatus2 0x00, 0x01000000, BattleScript_ButItFailed
 	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
 	bs_cursetarget BattleScript_ButItFailed
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_setbyte 0x02024130, 0x00
 	bs_attackanimation
 	bs_waitanimation
@@ -1542,7 +1542,7 @@ BattleScript_EFFECT_FURY_CUTTER: @ 0x08287FC1
 	bs_critcalc
 	bs_damagecalc
 	bs_typecalc
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x08287FCB
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x08287FCB
 	bs_adjustnormaldamage
 	bs_goto 0x08286FBC
 
@@ -1626,7 +1626,7 @@ BattleScript_EFFECT_SONICBOOM: @ 0x08288083
 	bs_attackstring
 	bs_ppreduce
 	bs_typecalc
-	bs_bicbyte 0x02023F20, 0x06
+	bs_bicbyte gMoveResultFlags, 0x06
 	bs_setbyte gBattleMoveDamage, 0x14
 	bs_setbyte gBattleMoveDamage + 1, 0x00
 	bs_setbyte gBattleMoveDamage + 2, 0x00
@@ -1681,7 +1681,7 @@ BattleScript_EFFECT_BELLY_DRUM: @ 0x08288107
 	bs_attackstring
 	bs_ppreduce
 	bs_maxattackhalvehp BattleScript_ButItFailed
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_attackanimation
 	bs_waitanimation
 	bs_healthbarupdate 0x01
@@ -1713,7 +1713,7 @@ BattleScript_EFFECT_MIRROR_COAT: @ 0x0828813E
 
 BattleScript_EFFECT_SKULL_BASH: @ 0x08288154
 	bs_jumpifstatus2 0x01, 0x00001000, 0x082875C8
-	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x082875C8
+	bs_jumpifword 0x04, gHitMarker, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x02
 	bs_call 0x082875F7
 	bs_setbyte 0x02024132, 0x12
@@ -1727,7 +1727,7 @@ BattleScript_EFFECT_SKULL_BASH: @ 0x08288154
 
 BattleScript_EFFECT_TWISTER: @ 0x082881A3
 	bs_jumpifstatus3condition 0x00, 0x00000040, 0x01, 0x082881BD
-	bs_orword 0x02023F24, 0x00010000
+	bs_orword gHitMarker, 0x00010000
 	bs_setbyte 0x02024126, 0x02
 	bs_setbyte 0x02023FD9, 0x08
 	bs_goto BattleScript_EFFECT_HIT
@@ -1739,10 +1739,10 @@ BattleScript_EFFECT_EARTHQUAKE: @ 0x082881C8
 	bs_selectfirstvalidtarget
 	bs_movevaluescleanup
 	bs_jumpifstatus3condition 0x00, 0x00000080, 0x01, 0x082881EC
-	bs_orword 0x02023F24, 0x00020000
+	bs_orword gHitMarker, 0x00020000
 	bs_setbyte 0x02024126, 0x02
 	bs_goto 0x082881FB
-	bs_bicword 0x02023F24, 0x00020000
+	bs_bicword gHitMarker, 0x00020000
 	bs_setbyte 0x02024126, 0x01
 	bs_accuracycheck 0x08288234, 0x0000
 	bs_critcalc
@@ -1790,7 +1790,7 @@ BattleScript_EFFECT_FUTURE_SIGHT: @ 0x0828824C
 
 BattleScript_EFFECT_GUST: @ 0x08288263
 	bs_jumpifstatus3condition 0x00, 0x00000040, 0x01, BattleScript_EFFECT_HIT
-	bs_orword 0x02023F24, 0x00010000
+	bs_orword gHitMarker, 0x00010000
 	bs_setbyte 0x02024126, 0x02
 	bs_goto BattleScript_EFFECT_HIT
 
@@ -1804,11 +1804,11 @@ BattleScript_EFFECT_SOLAR_BEAM: @ 0x08288298
 	bs_jumpifabilitypresent 0x4D, 0x082882B0
 	bs_jumpifhalfword 0x04, 0x02024070, 0x0060, 0x082882D8
 	bs_jumpifstatus2 0x01, 0x00001000, 0x082875C8
-	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x082875C8
+	bs_jumpifword 0x04, gHitMarker, 0x00000200, 0x082875C8
 	bs_setbyte 0x02024127, 0x01
 	bs_call 0x082875F7
 	bs_goto BattleScript_MoveEnd
-	bs_orword 0x02023F24, 0x08000000
+	bs_orword gHitMarker, 0x08000000
 	bs_setbyte 0x02023FD9, 0x4C
 	bs_seteffectprimary
 	bs_ppreduce
@@ -1816,7 +1816,7 @@ BattleScript_EFFECT_SOLAR_BEAM: @ 0x08288298
 
 BattleScript_EFFECT_THUNDER: @ 0x082882EE
 	bs_setbyte 0x02023FD9, 0x05
-	bs_orword 0x02023F24, 0x00010000
+	bs_orword gHitMarker, 0x00010000
 	bs_goto BattleScript_EFFECT_HIT
 
 BattleScript_EFFECT_TELEPORT: @ 0x08288302
@@ -1867,7 +1867,7 @@ BattleScript_EFFECT_BEAT_UP: @ 0x0828833C
 
 BattleScript_EFFECT_SEMI_INVULNERABLE: @ 0x08288393
 	bs_jumpifstatus2 0x01, 0x00001000, 0x08288401
-	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x08288401
+	bs_jumpifword 0x04, gHitMarker, 0x00000200, 0x08288401
 	bs_jumpifhalfword 0x00, gCurrentMove, 0x0013, 0x082883F0
 	bs_jumpifhalfword 0x00, gCurrentMove, 0x0123, 0x082883E5
 	bs_jumpifhalfword 0x00, gCurrentMove, 0x0154, 0x082883DA
@@ -1885,7 +1885,7 @@ BattleScript_EFFECT_SEMI_INVULNERABLE: @ 0x08288393
 	bs_setbyte 0x02023FD9, 0x0C
 	bs_setbyte 0x02024130, 0x01
 	bs_clearstatusfromeffect 0x01
-	bs_orword 0x02023F24, 0x00000800
+	bs_orword gHitMarker, 0x00000800
 	bs_jumpifhalfword 0x01, gCurrentMove, 0x0154, 0x0828842B
 	bs_setbyte 0x02023FD9, 0x05
 	bs_accuracycheck 0x08288438, 0x0000
@@ -1915,7 +1915,7 @@ BattleScript_EFFECT_SOFTBOILED: @ 0x08288460
 BattleScript_PresentHealTarget:
 	bs_attackanimation
 	bs_waitanimation
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x00
 	bs_datahpupdate 0x00
 	bs_printstring 0x004B
@@ -1938,12 +1938,12 @@ BattleScript_EFFECT_FAKE_OUT: @ 0x08288491
     .globl BattleScript_ButItFailed
 BattleScript_ButItFailed:
 	bs_pause 0x0020
-	bs_orbyte 0x02023F20, 0x20
+	bs_orbyte gMoveResultFlags, 0x20
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
-	bs_orbyte 0x02023F20, 0x08
+	bs_orbyte gMoveResultFlags, 0x08
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -2283,7 +2283,7 @@ BattleScript_EFFECT_BRICK_BREAK: @ 0x0828886E
 	bs_typecalc
 	bs_adjustnormaldamage
 	bs_jumpifbyte 0x00, 0x02024130, 0x00, 0x0828888E
-	bs_bicbyte 0x02023F20, 0x09
+	bs_bicbyte gMoveResultFlags, 0x09
 	bs_attackanimation
 	bs_waitanimation
 	bs_jumpifbyte 0x03, 0x02024130, 0x02, 0x082888A1
@@ -2337,8 +2337,8 @@ BattleScript_EFFECT_ENDEAVOR: @ 0x08288923
 	bs_copyarray gHpDealt, gBattleMoveDamage, 0x04
 	bs_accuracycheck BattleScript_MoveMissedPause, 0x0000
 	bs_typecalc
-	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x08286FBC
-	bs_bicbyte 0x02023F20, 0x06
+	bs_jumpifbyte 0x04, gMoveResultFlags, 0x29, 0x08286FBC
+	bs_bicbyte gMoveResultFlags, 0x06
 	bs_copyarray gBattleMoveDamage, gHpDealt, 0x04
 	bs_adjustsetdamage
 	bs_goto 0x08286FBC
@@ -2514,7 +2514,7 @@ BattleScript_EFFECT_TICKLE: @ 0x08288AE4
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
-	bs_orbyte 0x02023F20, 0x20
+	bs_orbyte gMoveResultFlags, 0x20
 	bs_printstring 0x015D
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -2542,7 +2542,7 @@ BattleScript_EFFECT_COSMIC_POWER: @ 0x08288B6B
 	bs_goto BattleScript_MoveEnd
 
 BattleScript_EFFECT_SKY_UPPERCUT: @ 0x08288BCF
-	bs_orword 0x02023F24, 0x00010000
+	bs_orword gHitMarker, 0x00010000
 	bs_goto BattleScript_EFFECT_HIT
 
 BattleScript_EFFECT_BULK_UP: @ 0x08288BDD
@@ -2589,7 +2589,7 @@ BattleScript_EFFECT_CALM_MIND: @ 0x08288C41
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
 	bs_pause 0x0020
-	bs_orbyte 0x02023F20, 0x20
+	bs_orbyte gMoveResultFlags, 0x20
 	bs_printstring 0x0019
 	bs_waitmessage 0x0040
 	bs_goto BattleScript_MoveEnd
@@ -2721,7 +2721,7 @@ BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_atk24 0x08288E7E
 	bs_jumpifbyte 0x01, 0x02023FDE, 0x00, 0x08288E7D
 	bs_jumpifword 0x04, 0x02022C90, 0x00000008, 0x08288D9E
-	bs_jumpifword 0x05, 0x02023F24, 0x00400000, 0x08288D9E
+	bs_jumpifword 0x05, gHitMarker, 0x00400000, 0x08288D9E
 	bs_printstring 0x0151
 	bs_setbyte 0x02023FD6, 0x00
 	bs_yesnobox
@@ -2735,7 +2735,7 @@ BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_jumpifword 0x04, 0x02022C90, 0x02000000, 0x08288E58
 	bs_jumpifword 0x04, 0x02022C90, 0x003F0100, 0x08288E58
 	bs_jumpifword 0x04, 0x02022C90, 0x00000001, 0x08288E58
-	bs_jumpifword 0x04, 0x02023F24, 0x00400000, 0x08288E58
+	bs_jumpifword 0x04, gHitMarker, 0x00400000, 0x08288E58
 	bs_jumpifbyte 0x00, 0x02024135, 0x01, 0x08288E58
 	bs_jumpifcantswitch 0x0B, 0x08288E58
 	bs_printstring 0x011A
@@ -3048,7 +3048,7 @@ BattleScript_LevelUp: @ 0x08289145
 	bs_jumpifword 0x00, gBattleMoveDamage, 0x00000000, 0x08289228
 	bs_printfromtable 0x085AB9C4
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x01100120
+	bs_orword gHitMarker, 0x01100120
 	bs_effectivenesssound
 	bs_hitanimation 0x01
 	bs_healthbarupdate 0x01
@@ -3058,7 +3058,7 @@ BattleScript_LevelUp: @ 0x08289145
 	bs_jumpifbyte 0x01, 0x02023FDE, 0x00, 0x08289247
 	bs_addbyte 0x02023FD6, 0x01
 	bs_jumpifarraynotequal 0x02023FD6, gBattlersCount, 0x01, 0x082891E7
-	bs_bicword 0x02023F24, 0x01100120
+	bs_bicword gHitMarker, 0x01100120
 	bs_end2
 	bs_printfromtable 0x085AB9C8
 	bs_waitmessage 0x0040
@@ -3090,7 +3090,7 @@ BattleScript_SafeguardEnds: @ 0x08289293
 	bs_waitmessage 0x0040
 	bs_end2
 	bs_playanimation 0x01, 0x0E, 0x02024128
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_copyarray gBattleMoveDamage, gHpDealt, 0x04
@@ -3099,7 +3099,7 @@ BattleScript_SafeguardEnds: @ 0x08289293
 	bs_setbyte 0x02023FDB, 0x03
 	bs_goto 0x082892D5
 	bs_setbyte 0x02023FDB, 0x04
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x00
 	bs_datahpupdate 0x00
 	bs_printfromtable 0x085AB9E4
@@ -3121,7 +3121,7 @@ BattleScript_BideAttack: @ 0x08289304
 	bs_waitmessage 0x0040
 	bs_accuracycheck 0x08286FEB, 0x0000
 	bs_typecalc
-	bs_bicbyte 0x02023F20, 0x06
+	bs_bicbyte gMoveResultFlags, 0x06
 	bs_copyarray gBattleMoveDamage, 0x0202411C, 0x04
 	bs_adjustsetdamage
 	bs_setbyte 0x02024130, 0x01
@@ -3197,14 +3197,14 @@ BattleScript_SelectingDisabledMoveInPalace: @ 0x082893B2
 BattleScript_DestinyBondTakesLife: @ 0x082893C6
 	bs_printstring 0x008C
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
 	bs_return
 	.global BattleScript_SpikesOnTarget
 BattleScript_SpikesOnTarget: @ 0x082893E1
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_call 0x08289486
@@ -3218,7 +3218,7 @@ BattleScript_SpikesOnTarget: @ 0x082893E1
 	bs_goto 0x08288D55
 	.global BattleScript_SpikesOnAttacker
 BattleScript_SpikesOnAttacker: @ 0x08289418
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x00
 	bs_datahpupdate 0x00
 	bs_call 0x08289486
@@ -3232,7 +3232,7 @@ BattleScript_SpikesOnAttacker: @ 0x08289418
 	bs_goto 0x08288D55
 	.global BattleScript_SpikesOnFaintedBattler
 BattleScript_SpikesOnFaintedBattler: @ 0x0828944F
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x03
 	bs_datahpupdate 0x03
 	bs_call 0x08289486
@@ -3251,7 +3251,7 @@ BattleScript_SpikesOnFaintedBattler: @ 0x0828944F
 BattleScript_PerishSongTakesLife: @ 0x0828948D
 	bs_printstring 0x0097
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
@@ -3337,14 +3337,14 @@ BattleScript_MonTookFutureAttack: @ 0x0828956C
 	bs_moveend 0x01, 0x00
 	bs_setbyte 0x0202412C, 0x0B
 	bs_moveend 0x02, 0x0E
-	bs_setbyte 0x02023F20, 0x00
+	bs_setbyte gMoveResultFlags, 0x00
 	bs_end2
 	bs_pause 0x0020
-	bs_setbyte 0x02023F20, 0x00
-	bs_orbyte 0x02023F20, 0x20
+	bs_setbyte gMoveResultFlags, 0x00
+	bs_orbyte gMoveResultFlags, 0x20
 	bs_resultmessage
 	bs_waitmessage 0x0040
-	bs_setbyte 0x02023F20, 0x00
+	bs_setbyte gMoveResultFlags, 0x00
 	bs_end2
 	.global BattleScript_NoMovesLeft
 BattleScript_NoMovesLeft: @ 0x082895FA
@@ -3389,7 +3389,7 @@ BattleScript_SelectingNotAllowedMoveTauntInPalace: @ 0x08289637
 	bs_playanimation 0x00, 0x16, 0x00000000
 	bs_printstring 0x00B2
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x00
 	bs_datahpupdate 0x00
 	bs_printstring 0x004B
@@ -3404,7 +3404,7 @@ BattleScript_SelectingNotAllowedMoveTauntInPalace: @ 0x08289637
 	bs_playanimation 0x01, 0x15, 0x00000000
 	bs_printstring 0x00B4
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_end2
@@ -3460,7 +3460,7 @@ BattleScript_MagicCoatBounce: @ 0x0828971C
 	bs_pause 0x0020
 	bs_printstring 0x00BE
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00800C00
+	bs_orword gHitMarker, 0x00800C00
 	bs_various 0x01, 0x01
 	bs_return
 	.global BattleScript_SnatchedMove
@@ -3471,7 +3471,7 @@ BattleScript_SnatchedMove: @ 0x08289734
 	bs_playanimation 0x00, 0x11, 0x00000000
 	bs_printstring 0x00C0
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00800C00
+	bs_orword gHitMarker, 0x00800C00
 	bs_swapattackerwithtarget
 	bs_return
 	.global BattleScript_EnduredMsg
@@ -3506,7 +3506,7 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
 	bs_goto BattleScript_MoveEnd
-	bs_bicword 0x02023F24, 0x00000010
+	bs_bicword gHitMarker, 0x00000010
 	bs_printfromtable 0x085AB9FA
 	bs_waitmessage 0x0040
 	bs_updatestatusicon 0x01
@@ -3518,7 +3518,7 @@ BattleScript_FocusPunchSetUp: @ 0x08289787
 	bs_printstring 0x002A
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_tryfaintmon 0x01, 0x00, 0x00000000
@@ -3573,7 +3573,7 @@ BattleScript_MoveUsedIsConfused: @ 0x08289845
 	bs_effectivenesssound
 	bs_hitanimation 0x01
 	bs_waitstate
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_resultmessage
@@ -3671,7 +3671,7 @@ BattleScript_TargetPRLZHeal: @ 0x082898E9
 	bs_return
 	bs_jumpifhalfword 0x00, gCurrentMove, 0x00A5, 0x0828998F
 	bs_jumpifability 0x01, 0x45, 0x082899A9
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_printstring 0x0064
@@ -3708,7 +3708,7 @@ BattleScript_TraceActivates: @ 0x082899DA
 BattleScript_RainDishActivates: @ 0x082899E4
 	bs_printstring 0x0133
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_end3
@@ -3779,7 +3779,7 @@ BattleScript_TookAttack: @ 0x08289AC6
 	bs_pause 0x0020
 	bs_printstring 0x014E
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00000400
+	bs_orword gHitMarker, 0x00000400
 	bs_return
 	.global BattleScript_SturdyPreventsOHKO
 BattleScript_SturdyPreventsOHKO: @ 0x08289ADA
@@ -3800,12 +3800,12 @@ BattleScript_MoveHPDrain_PPLoss: @ 0x08289AF6
 BattleScript_MoveHPDrain: @ 0x08289AF7
 	bs_attackstring
 	bs_pause 0x0020
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x00
 	bs_datahpupdate 0x00
 	bs_printstring 0x00C5
 	bs_waitmessage 0x0040
-	bs_orbyte 0x02023F20, 0x08
+	bs_orbyte gMoveResultFlags, 0x08
 	bs_goto BattleScript_MoveEnd
 	.global BattleScript_MonMadeMoveUseless_PPLoss
 BattleScript_MonMadeMoveUseless_PPLoss: @ 0x08289B19
@@ -3816,7 +3816,7 @@ BattleScript_MonMadeMoveUseless: @ 0x08289B1A
 	bs_pause 0x0020
 	bs_printstring 0x0147
 	bs_waitmessage 0x0040
-	bs_orbyte 0x02023F20, 0x08
+	bs_orbyte gMoveResultFlags, 0x08
 	bs_goto BattleScript_MoveEnd
 	.global BattleScript_FlashFireBoost_PPLoss
 BattleScript_FlashFireBoost_PPLoss: @ 0x08289B2F
@@ -3900,7 +3900,7 @@ BattleScript_ColorChangeActivates: @ 0x08289BD5
 	bs_return
 	.global BattleScript_RoughSkinActivates
 BattleScript_RoughSkinActivates: @ 0x08289BDC
-	bs_orword 0x02023F24, 0x00100100
+	bs_orword gHitMarker, 0x00100100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_printstring 0x00CF
@@ -4070,7 +4070,7 @@ BattleScript_WhiteHerbRet: @ 0x08289D3C
 	bs_playanimation 0x01, 0x07, 0x00000000
 	bs_printstring 0x012A
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_removeitem 0x01
@@ -4091,7 +4091,7 @@ BattleScript_ItemHealHP_Ret: @ 0x08289D7F
 	bs_playanimation 0x01, 0x07, 0x00000000
 	bs_printstring 0x012D
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_return
@@ -4108,7 +4108,7 @@ BattleScript_FocusBandActivates: @ 0x08289D9E
 	bs_playanimation 0x01, 0x07, 0x00000000
 	bs_printstring 0x012A
 	bs_waitmessage 0x0040
-	bs_orword 0x02023F24, 0x00000100
+	bs_orword gHitMarker, 0x00000100
 	bs_healthbarupdate 0x01
 	bs_datahpupdate 0x01
 	bs_printstring 0x0144

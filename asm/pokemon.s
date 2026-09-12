@@ -14620,7 +14620,7 @@ BattleAnimateFrontSprite: @ 0x0806E778
 	bl DoMonFrontSpriteAnimation
 	b _0806E7C4
 	.align 2, 0
-_0806E7B0: .4byte 0x02023F24
+_0806E7B0: .4byte gHitMarker
 _0806E7B4: .4byte 0x02022C90
 _0806E7B8: .4byte 0x02000002
 _0806E7BC:
@@ -14842,7 +14842,7 @@ BattleAnimateBackSprite: @ 0x0806E940
 	ldr r0, _0806E970
 	b _0806E988
 	.align 2, 0
-_0806E964: .4byte 0x02023F24
+_0806E964: .4byte gHitMarker
 _0806E968: .4byte 0x02022C90
 _0806E96C: .4byte 0x02000002
 _0806E970: .4byte gPriorityABattleAnimSpriteCallbackDummy

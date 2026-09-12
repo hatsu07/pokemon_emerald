@@ -1031,7 +1031,7 @@ _081310D4:
 	.align 2, 0
 _081310F4: .4byte 0x0202414C
 _081310F8: .4byte gBattlerTarget
-_081310FC: .4byte 0x02023EEC
+_081310FC: .4byte gLastMoves
 _08131100:
 	adds r5, #2
 	adds r7, #1
@@ -3245,7 +3245,7 @@ _081320C8: .4byte 0x0202414C
 _081320CC: .4byte 0x020240A4
 _081320D0: .4byte 0x02024140
 _081320D4: .4byte 0x02024118
-_081320D8: .4byte 0x02023F20
+_081320D8: .4byte gMoveResultFlags
 _081320DC: .4byte gCritMultiplier
 _081320E0: .4byte gBattleMons
 _081320E4: .4byte 0x0203A808
@@ -3348,7 +3348,7 @@ BattleAICmd_get_last_used_battler_move: @ 0x08132180
 	.align 2, 0
 _0813219C: .4byte 0x0203A804
 _081321A0: .4byte 0x0202414C
-_081321A4: .4byte 0x02023EEC
+_081321A4: .4byte gLastMoves
 _081321A8: .4byte 0x0203A808
 _081321AC:
 	ldr r0, _081321CC
@@ -3369,7 +3369,7 @@ _081321B6:
 	bx r0
 	.align 2, 0
 _081321CC: .4byte 0x0202414C
-_081321D0: .4byte 0x02023EEC
+_081321D0: .4byte gLastMoves
 _081321D4: .4byte gBattlerTarget
 	thumb_func_end BattleAICmd_get_last_used_battler_move
 
@@ -4085,7 +4085,7 @@ _081326EC:
 _08132704: .4byte 0x020240A4
 _08132708: .4byte 0x02024140
 _0813270C: .4byte 0x02024118
-_08132710: .4byte 0x02023F20
+_08132710: .4byte gMoveResultFlags
 _08132714: .4byte gCritMultiplier
 _08132718: .4byte 0x0202414C
 _0813271C: .4byte gBattleMoveDamage
@@ -4181,7 +4181,7 @@ _081327A6:
 _081327CC: .4byte 0x020240A4
 _081327D0: .4byte 0x02024140
 _081327D4: .4byte 0x02024118
-_081327D8: .4byte 0x02023F20
+_081327D8: .4byte gMoveResultFlags
 _081327DC: .4byte gCritMultiplier
 _081327E0: .4byte gBattleMoveDamage
 _081327E4: .4byte gCurrentMove
@@ -4901,7 +4901,7 @@ _08132D20: .4byte 0x0202414C
 _08132D24: .4byte 0x020240A4
 _08132D28: .4byte 0x02024140
 _08132D2C: .4byte 0x02024118
-_08132D30: .4byte 0x02023F20
+_08132D30: .4byte gMoveResultFlags
 _08132D34: .4byte gCritMultiplier
 _08132D38: .4byte gCurrentMove
 _08132D3C: .4byte 0x0203A808
@@ -5007,7 +5007,7 @@ _08132E08: .4byte 0x0202414C
 _08132E0C: .4byte 0x020240A4
 _08132E10: .4byte 0x02024140
 _08132E14: .4byte 0x02024118
-_08132E18: .4byte 0x02023F20
+_08132E18: .4byte gMoveResultFlags
 _08132E1C: .4byte gCritMultiplier
 _08132E20: .4byte gCurrentMove
 _08132E24: .4byte 0x0203A808

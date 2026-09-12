@@ -2703,7 +2703,7 @@ _08186174: .4byte 0x02023F60
 _08186178: .4byte gBitTable
 _0818617C: .4byte gBattlerPartyIndexes
 _08186180: .4byte 0x02024190
-_08186184: .4byte 0x02023F18
+_08186184: .4byte gChosenMoveByBattler
 _08186188: .4byte 0x02024140
 _0818618C: .4byte gBattlersCount
 	thumb_func_end RecordedBattle_CheckMovesetChanges
