@@ -250,7 +250,7 @@ FavorLadyPickFavorAndBestItem: @ 0x0818D84C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818D8A0: .4byte 0x0203CA30
+_0818D8A0: .4byte sFavorLadyPtr
 _0818D8A4: .4byte gFavorLadyAcceptedItemListPointers
 	thumb_func_end FavorLadyPickFavorAndBestItem
 
@@ -284,7 +284,7 @@ SetLilycoveFavourLady: @ 0x0818D8A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818D8E0: .4byte 0x0203CA30
+_0818D8E0: .4byte sFavorLadyPtr
 _0818D8E4: .4byte 0x03005AEC
 _0818D8E8: .4byte 0x00003B58
 _0818D8EC: .4byte gGameLanguage
@@ -305,7 +305,7 @@ ResetFavorLadyForRecordMix: @ 0x0818D8F0
 	strb r2, [r0, #1]
 	bx lr
 	.align 2, 0
-_0818D908: .4byte 0x0203CA30
+_0818D908: .4byte sFavorLadyPtr
 _0818D90C: .4byte 0x03005AEC
 _0818D910: .4byte 0x00003B58
 	thumb_func_end ResetFavorLadyForRecordMix
@@ -325,7 +325,7 @@ GetFavorLadyState: @ 0x0818D914
 	movs r0, #2
 	b _0818D942
 	.align 2, 0
-_0818D92C: .4byte 0x0203CA30
+_0818D92C: .4byte sFavorLadyPtr
 _0818D930: .4byte 0x03005AEC
 _0818D934: .4byte 0x00003B58
 _0818D938:
@@ -372,7 +372,7 @@ BufferFavorLadyRequest: @ 0x0818D958
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818D97C: .4byte 0x0203CA30
+_0818D97C: .4byte sFavorLadyPtr
 _0818D980: .4byte 0x03005AEC
 _0818D984: .4byte 0x00003B58
 _0818D988: .4byte 0x02021C40
@@ -393,7 +393,7 @@ LilycoveLadyHasAnotherPlayerGivenFavorLadyItem: @ 0x0818D98C
 	movs r0, #0
 	b _0818D9BC
 	.align 2, 0
-_0818D9A4: .4byte 0x0203CA30
+_0818D9A4: .4byte sFavorLadyPtr
 _0818D9A8: .4byte 0x03005AEC
 _0818D9AC: .4byte 0x00003B58
 _0818D9B0:
@@ -441,7 +441,7 @@ BufferFavorLadyItemName: @ 0x0818D9E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818DA00: .4byte 0x0203CA30
+_0818DA00: .4byte sFavorLadyPtr
 _0818DA04: .4byte 0x03005AEC
 _0818DA08: .4byte 0x00003B58
 _0818DA0C: .4byte 0x02021C54
@@ -481,7 +481,7 @@ LilycoveLadyBufferFavorLadyPlayerName: @ 0x0818DA30
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818DA4C: .4byte 0x0203CA30
+_0818DA4C: .4byte sFavorLadyPtr
 _0818DA50: .4byte 0x03005AEC
 _0818DA54: .4byte 0x00003B58
 _0818DA58: .4byte 0x00003B5C
@@ -502,7 +502,7 @@ DidFavorLadyLikeItem: @ 0x0818DA60
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_0818DA78: .4byte 0x0203CA30
+_0818DA78: .4byte sFavorLadyPtr
 _0818DA7C: .4byte 0x03005AEC
 _0818DA80: .4byte 0x00003B58
 	thumb_func_end DidFavorLadyLikeItem
@@ -584,7 +584,7 @@ _0818DAE8:
 	strb r0, [r1, #3]
 	b _0818DB42
 	.align 2, 0
-_0818DB18: .4byte 0x0203CA30
+_0818DB18: .4byte sFavorLadyPtr
 _0818DB1C: .4byte 0x03005AEC
 _0818DB20: .4byte 0x00003B58
 _0818DB24: .4byte gFavorLadyAcceptedItemListPointers
@@ -642,7 +642,7 @@ _0818DB80:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818DB88: .4byte 0x0203CA30
+_0818DB88: .4byte sFavorLadyPtr
 _0818DB8C: .4byte 0x03005AEC
 _0818DB90: .4byte 0x00003B58
 	thumb_func_end IsFavorLadyThresholdMet
@@ -685,7 +685,7 @@ FavorLadyGetPrize: @ 0x0818DBAC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818DBD8: .4byte 0x0203CA30
+_0818DBD8: .4byte sFavorLadyPtr
 _0818DBDC: .4byte 0x03005AEC
 _0818DBE0: .4byte 0x00003B58
 _0818DBE4: .4byte gFavorLadyPrizes
@@ -702,7 +702,7 @@ SetFavorLadyState_Complete: @ 0x0818DBE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818DBFC: .4byte 0x0203CA30
+_0818DBFC: .4byte sFavorLadyPtr
 	thumb_func_end SetFavorLadyState_Complete
 
 	thumb_func_start FieldCallback_FavorLadyEnableScriptContexts
@@ -761,7 +761,7 @@ _0818DC26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818DC64: .4byte 0x0203CA34
+_0818DC64: .4byte sQuizLadyPtr
 _0818DC68: .4byte gQuizLadyQuestionPointers
 _0818DC6C: .4byte gQuizLadyAnswers
 _0818DC70: .4byte gQuizLadyPrizes
@@ -838,7 +838,7 @@ _0818DCC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818DCFC: .4byte 0x0203CA34
+_0818DCFC: .4byte sQuizLadyPtr
 _0818DD00: .4byte 0x03005AEC
 _0818DD04: .4byte 0x00003B58
 _0818DD08: .4byte gGameLanguage
@@ -865,7 +865,7 @@ ResetQuizLadyForRecordMix: @ 0x0818DD10
 	strh r0, [r1, #0x16]
 	bx lr
 	.align 2, 0
-_0818DD34: .4byte 0x0203CA34
+_0818DD34: .4byte sQuizLadyPtr
 _0818DD38: .4byte 0x03005AEC
 _0818DD3C: .4byte 0x00003B58
 _0818DD40: .4byte 0x0000FFFF
@@ -886,7 +886,7 @@ GetQuizLadyState: @ 0x0818DD44
 	movs r0, #2
 	b _0818DD72
 	.align 2, 0
-_0818DD5C: .4byte 0x0203CA34
+_0818DD5C: .4byte sQuizLadyPtr
 _0818DD60: .4byte 0x03005AEC
 _0818DD64: .4byte 0x00003B58
 _0818DD68:
@@ -949,7 +949,7 @@ LilycoveLadyBufferQuizAuthorName: @ 0x0818DDA4
 	movs r7, #0
 	b _0818DE36
 	.align 2, 0
-_0818DDC8: .4byte 0x0203CA34
+_0818DDC8: .4byte sQuizLadyPtr
 _0818DDCC: .4byte 0x03005AEC
 _0818DDD0: .4byte 0x00003B58
 _0818DDD4: .4byte 0x02021C40
@@ -1008,7 +1008,7 @@ _0818DE36:
 _0818DE40: .4byte 0x02021C40
 _0818DE44: .4byte 0x00003B70
 _0818DE48: .4byte 0x03005AF0
-_0818DE4C: .4byte 0x0203CA34
+_0818DE4C: .4byte sQuizLadyPtr
 	thumb_func_end LilycoveLadyBufferQuizAuthorName
 
 	thumb_func_start IsQuizTrainerIdNotPlayer
@@ -1057,7 +1057,7 @@ _0818DE98:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818DEA0: .4byte 0x0203CA34
+_0818DEA0: .4byte sQuizLadyPtr
 _0818DEA4: .4byte 0x03005AEC
 _0818DEA8: .4byte 0x00003B58
 _0818DEAC: .4byte 0x00003B78
@@ -1100,7 +1100,7 @@ BufferQuizPrizeName: @ 0x0818DED0
 	bx r0
 	.align 2, 0
 _0818DEEC: .4byte 0x02021C40
-_0818DEF0: .4byte 0x0203CA34
+_0818DEF0: .4byte sQuizLadyPtr
 	thumb_func_end BufferQuizPrizeName
 
 	thumb_func_start BufferQuizAuthorNameAndCheckIfLady
@@ -1119,7 +1119,7 @@ BufferQuizAuthorNameAndCheckIfLady: @ 0x0818DEF4
 	movs r0, #0
 	b _0818DF28
 	.align 2, 0
-_0818DF10: .4byte 0x0203CA34
+_0818DF10: .4byte sQuizLadyPtr
 _0818DF14: .4byte 0x03005AEC
 _0818DF18: .4byte 0x00003B58
 _0818DF1C:
@@ -1150,7 +1150,7 @@ IsQuizLadyWaitingForChallenger: @ 0x0818DF34
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0818DF48: .4byte 0x0203CA34
+_0818DF48: .4byte sQuizLadyPtr
 _0818DF4C: .4byte 0x03005AEC
 _0818DF50: .4byte 0x00003B58
 _0818DF54: .4byte 0x00003B82
@@ -1196,7 +1196,7 @@ _0818DF98:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818DFA0: .4byte 0x0203CA34
+_0818DFA0: .4byte sQuizLadyPtr
 _0818DFA4: .4byte 0x03005AEC
 _0818DFA8: .4byte 0x00003B58
 _0818DFAC: .4byte 0x02021C40
@@ -1216,7 +1216,7 @@ BufferQuizPrizeItem: @ 0x0818DFB4
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_0818DFC8: .4byte 0x0203CA34
+_0818DFC8: .4byte sQuizLadyPtr
 _0818DFCC: .4byte 0x03005AEC
 _0818DFD0: .4byte 0x00003B58
 _0818DFD4: .4byte gSpecialVar_0x8005
@@ -1234,7 +1234,7 @@ SetQuizLadyState_Complete: @ 0x0818DFD8
 	strb r1, [r0, #1]
 	bx lr
 	.align 2, 0
-_0818DFEC: .4byte 0x0203CA34
+_0818DFEC: .4byte sQuizLadyPtr
 _0818DFF0: .4byte 0x03005AEC
 _0818DFF4: .4byte 0x00003B58
 	thumb_func_end SetQuizLadyState_Complete
@@ -1251,7 +1251,7 @@ SetQuizLadyState_GivePrize: @ 0x0818DFF8
 	strb r1, [r0, #1]
 	bx lr
 	.align 2, 0
-_0818E00C: .4byte 0x0203CA34
+_0818E00C: .4byte sQuizLadyPtr
 _0818E010: .4byte 0x03005AEC
 _0818E014: .4byte 0x00003B58
 	thumb_func_end SetQuizLadyState_GivePrize
@@ -1268,7 +1268,7 @@ ClearQuizLadyPlayerAnswer: @ 0x0818E018
 	strh r1, [r0, #0x16]
 	bx lr
 	.align 2, 0
-_0818E02C: .4byte 0x0203CA34
+_0818E02C: .4byte sQuizLadyPtr
 _0818E030: .4byte 0x03005AEC
 _0818E034: .4byte 0x00003B58
 _0818E038: .4byte 0x0000FFFF
@@ -1303,7 +1303,7 @@ QuizLadyPickNewQuestion: @ 0x0818E048
 	adds r0, #0x2c
 	b _0818E07E
 	.align 2, 0
-_0818E06C: .4byte 0x0203CA34
+_0818E06C: .4byte sQuizLadyPtr
 _0818E070: .4byte 0x03005AEC
 _0818E074: .4byte 0x00003B58
 _0818E078:
@@ -1353,7 +1353,7 @@ _0818E0A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E0C8: .4byte 0x0203CA34
+_0818E0C8: .4byte sQuizLadyPtr
 _0818E0CC: .4byte 0x03005AEC
 _0818E0D0: .4byte 0x00003B58
 _0818E0D4: .4byte 0x0000FFFF
@@ -1430,7 +1430,7 @@ _0818E11E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E154: .4byte 0x0203CA34
+_0818E154: .4byte sQuizLadyPtr
 _0818E158: .4byte 0x03005AEC
 _0818E15C: .4byte 0x00003B58
 _0818E160: .4byte 0x0203CB48
@@ -1452,7 +1452,7 @@ QuizLadySetWaitingForChallenger: @ 0x0818E16C
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_0818E184: .4byte 0x0203CA34
+_0818E184: .4byte sQuizLadyPtr
 _0818E188: .4byte 0x03005AEC
 _0818E18C: .4byte 0x00003B58
 _0818E190: .4byte 0x00003B82
@@ -1473,7 +1473,7 @@ BufferQuizCorrectAnswer: @ 0x0818E194
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E1B0: .4byte 0x0203CA34
+_0818E1B0: .4byte sQuizLadyPtr
 _0818E1B4: .4byte 0x03005AEC
 _0818E1B8: .4byte 0x00003B58
 _0818E1BC: .4byte 0x02021C68
@@ -1559,7 +1559,7 @@ _0818E248:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E250: .4byte 0x0203CA34
+_0818E250: .4byte sQuizLadyPtr
 _0818E254: .4byte 0x03005AEC
 _0818E258: .4byte 0x00003B58
 _0818E25C: .4byte 0x00003B83
@@ -1590,7 +1590,7 @@ ResetContestLadyContestData: @ 0x0818E260
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E290: .4byte 0x0203CA38
+_0818E290: .4byte sContestLadyPtr
 	thumb_func_end ResetContestLadyContestData
 
 	thumb_func_start SetLilycoveContestLady
@@ -1616,7 +1616,7 @@ SetLilycoveContestLady: @ 0x0818E294
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E2C0: .4byte 0x0203CA38
+_0818E2C0: .4byte sContestLadyPtr
 _0818E2C4: .4byte 0x03005AEC
 _0818E2C8: .4byte 0x00003B58
 _0818E2CC: .4byte gGameLanguage
@@ -1649,7 +1649,7 @@ _0818E2FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E300: .4byte 0x0203CA38
+_0818E300: .4byte sContestLadyPtr
 _0818E304: .4byte 0x03005AEC
 _0818E308: .4byte 0x00003B58
 	thumb_func_end ResetContestLadyForRecordMix
@@ -1689,7 +1689,7 @@ _0818E346:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E34C: .4byte 0x0203CA38
+_0818E34C: .4byte sContestLadyPtr
 _0818E350: .4byte 0x03005AEC
 _0818E354: .4byte 0x00003B58
 _0818E358: .4byte 0x03005AF0
@@ -1718,7 +1718,7 @@ GivePokeblockToContestLady: @ 0x0818E360
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0818E388: .4byte 0x0203CA38
+_0818E388: .4byte sContestLadyPtr
 _0818E38C: .4byte 0x03005AEC
 _0818E390: .4byte 0x00003B58
 _0818E394: .4byte .LGivePokeblockToContestLady_JumpTable
@@ -1759,7 +1759,7 @@ _0818E3C6:
 	strb r0, [r1, #2]
 	b _0818E3E8
 	.align 2, 0
-_0818E3DC: .4byte 0x0203CA38
+_0818E3DC: .4byte sContestLadyPtr
 _0818E3E0:
 	ldr r1, [r5]
 	ldrb r0, [r1, #3]
@@ -1800,7 +1800,7 @@ BufferContestLadyCategoryAndMonName: @ 0x0818E3F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E428: .4byte 0x0203CA38
+_0818E428: .4byte sContestLadyPtr
 _0818E42C: .4byte 0x03005AEC
 _0818E430: .4byte 0x00003B58
 _0818E434: .4byte gContestLadyCategoryTextPointers
@@ -1830,7 +1830,7 @@ BufferContestLadyMonName: @ 0x0818E43C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E468: .4byte 0x0203CA38
+_0818E468: .4byte sContestLadyPtr
 _0818E46C: .4byte 0x03005AEC
 _0818E470: .4byte 0x00003B58
 _0818E474: .4byte gContestLadyMonNamePointers
@@ -1852,7 +1852,7 @@ BufferContestLadyPlayerName: @ 0x0818E478
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818E494: .4byte 0x0203CA38
+_0818E494: .4byte sContestLadyPtr
 _0818E498: .4byte 0x03005AEC
 _0818E49C: .4byte 0x00003B58
 _0818E4A0: .4byte 0x00003B5C
@@ -1870,7 +1870,7 @@ LilycoveLadyBufferContestLadyLanguage: @ 0x0818E4A4
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_0818E4B8: .4byte 0x0203CA38
+_0818E4B8: .4byte sContestLadyPtr
 _0818E4BC: .4byte 0x03005AEC
 _0818E4C0: .4byte 0x00003B58
 	thumb_func_end LilycoveLadyBufferContestLadyLanguage
@@ -1905,7 +1905,7 @@ GetContestLadyPokeblockState: @ 0x0818E4DC
 	movs r0, #1
 	b _0818E50A
 	.align 2, 0
-_0818E4F4: .4byte 0x0203CA38
+_0818E4F4: .4byte sContestLadyPtr
 _0818E4F8: .4byte 0x03005AEC
 _0818E4FC: .4byte 0x00003B58
 _0818E500:
@@ -1936,7 +1936,7 @@ HasPlayerGivenContestLadyPokeblock: @ 0x0818E510
 	movs r0, #0
 	b _0818E536
 	.align 2, 0
-_0818E528: .4byte 0x0203CA38
+_0818E528: .4byte sContestLadyPtr
 _0818E52C: .4byte 0x03005AEC
 _0818E530: .4byte 0x00003B58
 _0818E534:
@@ -1971,7 +1971,7 @@ _0818E55A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818E564: .4byte 0x0203CA38
+_0818E564: .4byte sContestLadyPtr
 _0818E568: .4byte 0x03005AEC
 _0818E56C: .4byte 0x00003B58
 	thumb_func_end ShouldContestLadyShowGoOnAir
@@ -2013,7 +2013,7 @@ LilycoveLadySetContestLadyGivenPokeblock: @ 0x0818E59C
 	strb r1, [r0, #1]
 	bx lr
 	.align 2, 0
-_0818E5B0: .4byte 0x0203CA38
+_0818E5B0: .4byte sContestLadyPtr
 _0818E5B4: .4byte 0x03005AEC
 _0818E5B8: .4byte 0x00003B58
 	thumb_func_end LilycoveLadySetContestLadyGivenPokeblock
@@ -2035,7 +2035,7 @@ LilycoveLadyGetContestLadyMonSpecies: @ 0x0818E5BC
 	strh r0, [r2]
 	bx lr
 	.align 2, 0
-_0818E5D8: .4byte 0x0203CA38
+_0818E5D8: .4byte sContestLadyPtr
 _0818E5DC: .4byte 0x03005AEC
 _0818E5E0: .4byte 0x00003B58
 _0818E5E4: .4byte gSpecialVar_0x8005
@@ -2053,7 +2053,7 @@ LilycoveLadyGetContestLadyCategory: @ 0x0818E5EC
 	ldrb r0, [r0, #0xd]
 	bx lr
 	.align 2, 0
-_0818E5FC: .4byte 0x0203CA38
+_0818E5FC: .4byte sContestLadyPtr
 _0818E600: .4byte 0x03005AEC
 _0818E604: .4byte 0x00003B58
 	thumb_func_end LilycoveLadyGetContestLadyCategory
