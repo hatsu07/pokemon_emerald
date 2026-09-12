@@ -3278,7 +3278,7 @@ AnimMonMoveCircular: @ 0x081137B0
 	strh r1, [r0, #0x22]
 	bx lr
 	.align 2, 0
-_081137F4: .4byte 0x02023E88
+_081137F4: .4byte gBattlerSpriteIds
 _081137F8: .4byte 0x020380D6
 _081137FC: .4byte 0x020380BE
 _08113800: .4byte AnimMonMoveCircular_Step + 1

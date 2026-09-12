@@ -418,7 +418,7 @@ _08075142:
 	bx r0
 	.align 2, 0
 _08075148: .4byte SpriteCB_BallThrow_ShrinkMon
-_0807514C: .4byte 0x02023E88
+_0807514C: .4byte gBattlerSpriteIds
 _08075150: .4byte 0x020205AC
 	thumb_func_end SpriteCB_BallThrow_StartShrinkMon
 
@@ -475,7 +475,7 @@ _0807516C:
 	b _080751E4
 	.align 2, 0
 _080751B8: .4byte 0x020205AC
-_080751BC: .4byte 0x02023E88
+_080751BC: .4byte gBattlerSpriteIds
 _080751C0: .4byte SpriteCB_BallThrow_Close
 _080751C4:
 	ldrh r0, [r1, #0x30]
@@ -1412,7 +1412,7 @@ _080758FC:
 _08075940: .4byte 0x02024174
 _08075944: .4byte Task_PlayCryWhenReleasedFromBall
 _08075948: .4byte 0x03005B60
-_0807594C: .4byte 0x02023E88
+_0807594C: .4byte gBattlerSpriteIds
 _08075950: .4byte 0x020205AC
 _08075954: .4byte SpriteCB_OpponentMonFromBall
 _08075958:
@@ -1461,7 +1461,7 @@ _0807596E:
 	bx r0
 	.align 2, 0
 _080759B0: .4byte SpriteCB_PlayerMonFromBall
-_080759B4: .4byte 0x02023E88
+_080759B4: .4byte gBattlerSpriteIds
 _080759B8: .4byte 0x020205AC
 	thumb_func_end SpriteCB_ReleaseMonFromBall
 
@@ -1538,7 +1538,7 @@ _08075A1E:
 	b _08075A64
 	.align 2, 0
 _08075A40: .4byte 0x020205AC
-_08075A44: .4byte 0x02023E88
+_08075A44: .4byte gBattlerSpriteIds
 _08075A48:
 	ldr r2, _08075AEC
 	adds r0, r2, #0
@@ -1627,7 +1627,7 @@ _08075AE6:
 	.align 2, 0
 _08075AEC: .4byte 0xFFFFFEE0
 _08075AF0: .4byte 0x020205AC
-_08075AF4: .4byte 0x02023E88
+_08075AF4: .4byte gBattlerSpriteIds
 _08075AF8: .4byte 0x0202415D
 _08075AFC: .4byte 0x02024174
 	thumb_func_end HandleBallAnimEnd
@@ -1714,7 +1714,7 @@ _08075B9E:
 	.align 2, 0
 _08075BA4: .4byte 0x0000013B
 _08075BA8: .4byte 0x020205AC
-_08075BAC: .4byte 0x02023E88
+_08075BAC: .4byte gBattlerSpriteIds
 _08075BB0: .4byte 0x03002360
 _08075BB4: .4byte 0x00000439
 _08075BB8: .4byte 0x02024174

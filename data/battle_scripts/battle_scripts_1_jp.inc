@@ -219,7 +219,7 @@ gBattleScriptsForMoveEffects: @ 0x08286C30
 	.4byte BattleScript_EFFECT_CAMOUFLAGE @ EFFECT_CAMOUFLAGE
 
 BattleScript_EFFECT_HIT: @ 0x08286F88
-	bs_jumpifhalfword 0x01, 0x02023E8E, 0x0039, 0x08286FAE
+	bs_jumpifhalfword 0x01, gCurrentMove, 0x0039, 0x08286FAE
 	bs_jumpifstatus3condition 0x00, 0x00040000, 0x01, 0x08286FAE
 	bs_orword 0x02023F24, 0x00040000
 	bs_setbyte 0x02024126, 0x02
@@ -565,7 +565,7 @@ BattleScript_EFFECT_MULTI_HIT: @ 0x08287372
 	bs_setbyte 0x0202412E, 0x00
 	bs_jumpifhasnohp 0x01, 0x0828741B
 	bs_jumpifhasnohp 0x00, 0x082873FC
-	bs_jumpifhalfword 0x00, 0x02023E90, 0x00D6, 0x082873A7
+	bs_jumpifhalfword 0x00, gChosenMove, 0x00D6, 0x082873A7
 	bs_jumpifstatus 0x01, 0x00000007, 0x082873FC
 	bs_movevaluescleanup
 	bs_copyarray 0x02023FD9, 0x0202412E, 0x01
@@ -729,7 +729,7 @@ BattleScript_EFFECT_RAZOR_WIND: @ 0x082875A0
 	bs_setbyte 0x02024130, 0x01
 	bs_clearstatusfromeffect 0x01
 	bs_orword 0x02023F24, 0x00000800
-	bs_jumpifhalfword 0x01, 0x02023E8E, 0x008F, 0x08286FAF
+	bs_jumpifhalfword 0x01, gCurrentMove, 0x008F, 0x08286FAF
 	bs_setbyte 0x02023FD9, 0x08
 	bs_goto 0x08286FAF
 	bs_attackcanceler
@@ -770,7 +770,7 @@ BattleScript_EFFECT_DRAGON_RAGE: @ 0x08287638
 	bs_goto 0x08286FBC
 
 BattleScript_EFFECT_TRAP: @ 0x08287667
-	bs_jumpifhalfword 0x01, 0x02023E8E, 0x00FA, 0x0828768D
+	bs_jumpifhalfword 0x01, gCurrentMove, 0x00FA, 0x0828768D
 	bs_jumpifstatus3condition 0x00, 0x00040000, 0x01, 0x0828768D
 	bs_orword 0x02023F24, 0x00040000
 	bs_setbyte 0x02024126, 0x02
@@ -836,7 +836,7 @@ BattleScript_EFFECT_FOCUS_ENERGY: @ 0x08287714
 
 BattleScript_EFFECT_RECOIL: @ 0x08287731
 	bs_setbyte 0x02023FD9, 0xCE
-	bs_jumpifhalfword 0x01, 0x02023E8E, 0x00A5, BattleScript_EFFECT_HIT
+	bs_jumpifhalfword 0x01, gCurrentMove, 0x00A5, BattleScript_EFFECT_HIT
 	bs_incrementgamestat 0x1B
 	bs_goto BattleScript_EFFECT_HIT
 
@@ -1188,7 +1188,7 @@ BattleScript_EFFECT_SNORE: @ 0x08287B44
 	bs_attackstring
 	bs_ppreduce
 	bs_goto BattleScript_ButItFailed
-	bs_jumpifhalfword 0x00, 0x02023E90, 0x00D6, 0x08287B6A
+	bs_jumpifhalfword 0x00, gChosenMove, 0x00D6, 0x08287B6A
 	bs_printstring 0x006B
 	bs_waitmessage 0x0040
 	bs_statusanimation 0x01
@@ -1292,7 +1292,7 @@ BattleScript_EFFECT_HEAL_BELL: @ 0x08287C49
 	bs_waitanimation
 	bs_printfromtable 0x085ABA70
 	bs_waitmessage 0x0040
-	bs_jumpifhalfword 0x01, 0x02023E8E, 0x00D7, 0x08287C86
+	bs_jumpifhalfword 0x01, gCurrentMove, 0x00D7, 0x08287C86
 	bs_jumpifbyte 0x05, 0x02023FDB, 0x01, 0x08287C75
 	bs_printstring 0x0132
 	bs_waitmessage 0x0040
@@ -1313,7 +1313,7 @@ BattleScript_EFFECT_TRIPLE_KICK: @ 0x08287C8E
 	bs_setmultihit 0x03
 	bs_jumpifhasnohp 0x01, 0x08287D5F
 	bs_jumpifhasnohp 0x00, 0x08287D21
-	bs_jumpifhalfword 0x00, 0x02023E90, 0x00D6, 0x08287CC2
+	bs_jumpifhalfword 0x00, gChosenMove, 0x00D6, 0x08287CC2
 	bs_jumpifstatus 0x01, 0x00000007, 0x08287D21
 	bs_accuracycheck 0x08287D21, 0x0000
 	bs_movevaluescleanup
@@ -1868,9 +1868,9 @@ BattleScript_EFFECT_BEAT_UP: @ 0x0828833C
 BattleScript_EFFECT_SEMI_INVULNERABLE: @ 0x08288393
 	bs_jumpifstatus2 0x01, 0x00001000, 0x08288401
 	bs_jumpifword 0x04, 0x02023F24, 0x00000200, 0x08288401
-	bs_jumpifhalfword 0x00, 0x02023E8E, 0x0013, 0x082883F0
-	bs_jumpifhalfword 0x00, 0x02023E8E, 0x0123, 0x082883E5
-	bs_jumpifhalfword 0x00, 0x02023E8E, 0x0154, 0x082883DA
+	bs_jumpifhalfword 0x00, gCurrentMove, 0x0013, 0x082883F0
+	bs_jumpifhalfword 0x00, gCurrentMove, 0x0123, 0x082883E5
+	bs_jumpifhalfword 0x00, gCurrentMove, 0x0154, 0x082883DA
 	bs_setbyte 0x02024127, 0x05
 	bs_goto 0x082883F6
 	bs_setbyte 0x02024127, 0x07
@@ -1886,7 +1886,7 @@ BattleScript_EFFECT_SEMI_INVULNERABLE: @ 0x08288393
 	bs_setbyte 0x02024130, 0x01
 	bs_clearstatusfromeffect 0x01
 	bs_orword 0x02023F24, 0x00000800
-	bs_jumpifhalfword 0x01, 0x02023E8E, 0x0154, 0x0828842B
+	bs_jumpifhalfword 0x01, gCurrentMove, 0x0154, 0x0828842B
 	bs_setbyte 0x02023FD9, 0x05
 	bs_accuracycheck 0x08288438, 0x0000
 	bs_clearsemiinvulnerablebit
@@ -3669,7 +3669,7 @@ BattleScript_TargetPRLZHeal: @ 0x082898E9
 	bs_printstring 0x0043
 	bs_waitmessage 0x0040
 	bs_return
-	bs_jumpifhalfword 0x00, 0x02023E8E, 0x00A5, 0x0828998F
+	bs_jumpifhalfword 0x00, gCurrentMove, 0x00A5, 0x0828998F
 	bs_jumpifability 0x01, 0x45, 0x082899A9
 	bs_orword 0x02023F24, 0x00100100
 	bs_healthbarupdate 0x01

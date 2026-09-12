@@ -1283,7 +1283,7 @@ _08115BC0:
 	bls _08115B96
 	b _08115BEC
 	.align 2, 0
-_08115BCC: .4byte 0x02023E88
+_08115BCC: .4byte gBattlerSpriteIds
 _08115BD0:
 	ldrb r0, [r6]
 	bl GetAnimBattlerSpriteId

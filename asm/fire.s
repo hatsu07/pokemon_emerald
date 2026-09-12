@@ -2409,7 +2409,7 @@ _0810A91A:
 	.align 2, 0
 _0810A93C: .4byte 0x03005B60
 _0810A940: .4byte 0x020380BE
-_0810A944: .4byte 0x02023E88
+_0810A944: .4byte gBattlerSpriteIds
 _0810A948: .4byte 0x020380D7
 _0810A94C: .4byte sShakeDirsPattern0
 _0810A950:

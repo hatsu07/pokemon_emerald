@@ -249,7 +249,7 @@ _08168398:
 	bx r0
 	.align 2, 0
 _0816839C: .4byte 0x020205AC
-_081683A0: .4byte 0x02023E88
+_081683A0: .4byte gBattlerSpriteIds
 _081683A4: .4byte gActiveBattler
 _081683A8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteOnChosenItem
@@ -551,7 +551,7 @@ _081685FC: .4byte 0x02024190
 _08168600: .4byte 0x020205AC
 _08168604: .4byte 0x03005ADC
 _08168608: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0816860C: .4byte 0x02023E88
+_0816860C: .4byte gBattlerSpriteIds
 _08168610: .4byte 0x02022C90
 _08168614: .4byte 0x03005AD0
 _08168618: .4byte 0x03005AC0
@@ -777,7 +777,7 @@ WallyHandleGetRawMonData: @ 0x081687AC
 	bl WallyBufferExecCompleted
 	b _08168822
 	.align 2, 0
-_081687E8: .4byte 0x02023E88
+_081687E8: .4byte gBattlerSpriteIds
 _081687EC: .4byte gActiveBattler
 _081687F0: .4byte 0x020205AC
 _081687F4: .4byte 0x0202415D
@@ -857,7 +857,7 @@ _0816887C:
 	.align 2, 0
 _08168884: .4byte 0x02024174
 _08168888: .4byte gActiveBattler
-_0816888C: .4byte 0x02023E88
+_0816888C: .4byte gBattlerSpriteIds
 _08168890: .4byte 0x020205AC
 _08168894: .4byte 0x03005AD0
 	thumb_func_end WallyFreeMonSpriteAfterSwitchOutAnim
@@ -886,7 +886,7 @@ _081688BC:
 	bx r0
 	.align 2, 0
 _081688C0: .4byte 0x020205AC
-_081688C4: .4byte 0x02023E88
+_081688C4: .4byte gBattlerSpriteIds
 _081688C8: .4byte gActiveBattler
 _081688CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WallyHandleOneReturnValue
@@ -3267,7 +3267,7 @@ _08169CBE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08169CC4: .4byte 0x02023E88
+_08169CC4: .4byte gBattlerSpriteIds
 _08169CC8: .4byte 0x020205AC
 _08169CCC: .4byte 0x03005AD0
 	thumb_func_end WallyHandleReturnMonToBall
@@ -3358,7 +3358,7 @@ WallyHandleDrawTrainerPic: @ 0x08169CD0
 _08169D78: .4byte gActiveBattler
 _08169D7C: .4byte 0x02024640
 _08169D80: .4byte gTrainerBackPicCoords
-_08169D84: .4byte 0x02023E88
+_08169D84: .4byte gBattlerSpriteIds
 _08169D88: .4byte 0x020205AC
 _08169D8C: .4byte 0x0000FFFE
 _08169D90: .4byte SpriteCB_TrainerSlideIn
@@ -3452,7 +3452,7 @@ WallyHandleTrainerSlide: @ 0x08169D9C
 _08169E44: .4byte gActiveBattler
 _08169E48: .4byte 0x02024640
 _08169E4C: .4byte gTrainerBackPicCoords
-_08169E50: .4byte 0x02023E88
+_08169E50: .4byte gBattlerSpriteIds
 _08169E54: .4byte 0x020205AC
 _08169E58: .4byte 0x0000FFA0
 _08169E5C: .4byte SpriteCB_TrainerSlideIn
@@ -4438,7 +4438,7 @@ WallyHandleHitAnimation: @ 0x0816A59C
 	b _0816A5FA
 	.align 2, 0
 _0816A5C4: .4byte 0x020205AC
-_0816A5C8: .4byte 0x02023E88
+_0816A5C8: .4byte gBattlerSpriteIds
 _0816A5CC: .4byte gActiveBattler
 _0816A5D0:
 	ldr r1, _0816A600
@@ -4756,7 +4756,7 @@ _0816A82C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A84C: .4byte 0x02023E88
+_0816A84C: .4byte gBattlerSpriteIds
 _0816A850: .4byte gActiveBattler
 _0816A854: .4byte 0x020205AC
 _0816A858: .4byte 0x0000FFD8
@@ -4944,7 +4944,7 @@ _0816A9EC: .4byte 0x02024190
 _0816A9F0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0816A9F4: .4byte 0x03005ADC
 _0816A9F8: .4byte 0x02024640
-_0816A9FC: .4byte 0x02023E88
+_0816A9FC: .4byte gBattlerSpriteIds
 _0816AA00: .4byte 0x020205AC
 _0816AA04: .4byte 0x02024188
 _0816AA08: .4byte gPriorityABattleAnimSpriteCallbackDummy

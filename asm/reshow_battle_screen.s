@@ -640,7 +640,7 @@ _080A904E:
 _080A9114: .4byte gBattlerPartyIndexes
 _080A9118: .4byte 0x020243E8
 _080A911C: .4byte 0x02024640
-_080A9120: .4byte 0x02023E88
+_080A9120: .4byte gBattlerSpriteIds
 _080A9124: .4byte 0x020205AC
 _080A9128: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A912C: .4byte 0x02024188
@@ -757,7 +757,7 @@ _080A91DC:
 	.align 2, 0
 _080A921C: .4byte 0x02024640
 _080A9220: .4byte gTrainerBackPicCoords
-_080A9224: .4byte 0x02023E88
+_080A9224: .4byte gBattlerSpriteIds
 _080A9228: .4byte 0x020205AC
 _080A922C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A9230:
@@ -924,7 +924,7 @@ _080A9368:
 _080A9378: .4byte gBattlerPartyIndexes
 _080A937C: .4byte 0x02024190
 _080A9380: .4byte 0x02024640
-_080A9384: .4byte 0x02023E88
+_080A9384: .4byte gBattlerSpriteIds
 _080A9388: .4byte 0x020205AC
 _080A938C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A9390: .4byte 0x02024188

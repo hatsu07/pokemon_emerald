@@ -234,7 +234,7 @@ _0810FC06:
 	bx r0
 	.align 2, 0
 _0810FC0C: .4byte 0x020205AC
-_0810FC10: .4byte 0x02023E88
+_0810FC10: .4byte gBattlerSpriteIds
 _0810FC14: .4byte AnimDefensiveWall_Step2
 	thumb_func_end AnimDefensiveWall_Step1
 
@@ -418,7 +418,7 @@ _0810FD62:
 	bx r0
 	.align 2, 0
 _0810FD68: .4byte 0x020205AC
-_0810FD6C: .4byte 0x02023E88
+_0810FD6C: .4byte gBattlerSpriteIds
 _0810FD70: .4byte AnimDefensiveWall_Step5
 	thumb_func_end AnimDefensiveWall_Step4
 

@@ -6934,7 +6934,7 @@ CreateInvisibleBattleTargetSprite: @ 0x080DE184
 	bx r0
 	.align 2, 0
 _080DE1B0: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080DE1B4: .4byte 0x02023E88
+_080DE1B4: .4byte gBattlerSpriteIds
 _080DE1B8: .4byte 0x02023EB0
 _080DE1BC: .4byte 0x020205AC
 	thumb_func_end CreateInvisibleBattleTargetSprite
@@ -6973,7 +6973,7 @@ SetBattleTargetSpritePosition: @ 0x080DE1C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DE204: .4byte 0x02023E88
+_080DE204: .4byte gBattlerSpriteIds
 _080DE208: .4byte 0x020205AC
 	thumb_func_end SetBattleTargetSpritePosition
 

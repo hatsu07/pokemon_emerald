@@ -1091,7 +1091,7 @@ _0805D59C:
 	b _0805D63A
 	.align 2, 0
 _0805D5E0: .4byte 0x020205AC
-_0805D5E4: .4byte 0x02023E88
+_0805D5E4: .4byte gBattlerSpriteIds
 _0805D5E8:
 	ldr r0, _0805D64C
 	mov r2, sl
@@ -2384,7 +2384,7 @@ _0805E006:
 _0805E014: .4byte gBattlersCount
 _0805E018: .4byte 0x020205AC
 _0805E01C: .4byte 0x02024174
-_0805E020: .4byte 0x02023E88
+_0805E020: .4byte gBattlerSpriteIds
 	thumb_func_end CopyAllBattleSpritesInvisibilities
 
 	thumb_func_start CopyBattleSpriteInvisibility
@@ -2418,7 +2418,7 @@ CopyBattleSpriteInvisibility: @ 0x0805E024
 	.align 2, 0
 _0805E058: .4byte 0x02024174
 _0805E05C: .4byte 0x020205AC
-_0805E060: .4byte 0x02023E88
+_0805E060: .4byte gBattlerSpriteIds
 	thumb_func_end CopyBattleSpriteInvisibility
 
 	thumb_func_start HandleSpeciesGfxDataChange
@@ -2507,7 +2507,7 @@ _0805E0FA:
 	strh r0, [r1, #0x22]
 	b _0805E396
 	.align 2, 0
-_0805E114: .4byte 0x02023E88
+_0805E114: .4byte gBattlerSpriteIds
 _0805E118: .4byte 0x020205AC
 _0805E11C: .4byte 0x02024174
 _0805E120: .4byte 0x02024140
@@ -2813,7 +2813,7 @@ _0805E3AC: .4byte 0x020243E8
 _0805E3B0: .4byte gMonFrontPicTable
 _0805E3B4: .4byte 0x02024178
 _0805E3B8: .4byte 0x02024160
-_0805E3BC: .4byte 0x02023E88
+_0805E3BC: .4byte gBattlerSpriteIds
 _0805E3C0: .4byte 0x020205AC
 _0805E3C4: .4byte 0x06010000
 _0805E3C8: .4byte 0x040000D4
@@ -3384,7 +3384,7 @@ _0805E7E4:
 	.align 2, 0
 _0805E848: .4byte gBattlersCount
 _0805E84C: .4byte 0x020205AC
-_0805E850: .4byte 0x02023E88
+_0805E850: .4byte gBattlerSpriteIds
 _0805E854: .4byte 0x02024174
 _0805E858:
 	ldrb r0, [r3]
@@ -3571,7 +3571,7 @@ _0805E9C8:
 	str r0, [r5, #0x1c]
 	b _0805EA52
 	.align 2, 0
-_0805E9D0: .4byte 0x02023E88
+_0805E9D0: .4byte gBattlerSpriteIds
 _0805E9D4: .4byte 0x020205AC
 _0805E9D8: .4byte SpriteCB_SetInvisible
 _0805E9DC:

@@ -827,7 +827,7 @@ AnimTask_SwitchOutShrinkMon: @ 0x081708E8
 	beq _08170926
 	b _08170988
 	.align 2, 0
-_08170914: .4byte 0x02023E88
+_08170914: .4byte gBattlerSpriteIds
 _08170918: .4byte 0x020380D6
 _0817091C: .4byte 0x03005B60
 _08170920:
@@ -918,7 +918,7 @@ AnimTask_SwitchOutBallEffect: @ 0x08170994
 	ldr r1, _081709D8
 	b _081709EC
 	.align 2, 0
-_081709CC: .4byte 0x02023E88
+_081709CC: .4byte gBattlerSpriteIds
 _081709D0: .4byte 0x020380D6
 _081709D4: .4byte gBattlerPartyIndexes
 _081709D8: .4byte 0x02024190
@@ -1292,7 +1292,7 @@ _08170CB8: .4byte 0x020205AC
 _08170CBC: .4byte 0x020380D7
 _08170CC0: .4byte SpriteCB_Ball_Throw
 _08170CC4: .4byte 0x02024174
-_08170CC8: .4byte 0x02023E88
+_08170CC8: .4byte gBattlerSpriteIds
 _08170CCC: .4byte 0x03005B60
 _08170CD0: .4byte AnimTask_ThrowBall_Step
 	thumb_func_end AnimTask_ThrowBall
@@ -1443,7 +1443,7 @@ _08170DF4: .4byte gBallSpriteTemplates
 _08170DF8: .4byte 0x020205AC
 _08170DFC: .4byte 0x020380D7
 _08170E00: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08170E04: .4byte 0x02023E88
+_08170E04: .4byte gBattlerSpriteIds
 _08170E08: .4byte SpriteCB_TrainerThrowObject
 _08170E0C: .4byte 0x03005B60
 _08170E10: .4byte AnimTask_ThrowBall_StandingTrainer_Step
@@ -1499,7 +1499,7 @@ _08170E6E:
 	bx r0
 	.align 2, 0
 _08170E74: .4byte 0x020205AC
-_08170E78: .4byte 0x02023E88
+_08170E78: .4byte gBattlerSpriteIds
 _08170E7C: .4byte 0x03005B60
 _08170E80: .4byte SpriteCB_Ball_Throw
 _08170E84: .4byte Task_PlayerThrow_Wait
@@ -1548,7 +1548,7 @@ _08170ED8:
 	bx r0
 	.align 2, 0
 _08170EE0: .4byte 0x020205AC
-_08170EE4: .4byte 0x02023E88
+_08170EE4: .4byte gBattlerSpriteIds
 	thumb_func_end Task_PlayerThrow_Wait
 
 	thumb_func_start SpriteCB_Ball_Throw
@@ -1703,7 +1703,7 @@ _08171008:
 _08171010: .4byte TaskDummy
 _08171014: .4byte SpriteCB_Ball_MonShrink_Step
 _08171018: .4byte 0x020205AC
-_0817101C: .4byte 0x02023E88
+_0817101C: .4byte gBattlerSpriteIds
 _08171020: .4byte 0x020380D7
 	thumb_func_end SpriteCB_Ball_MonShrink
 
@@ -1744,7 +1744,7 @@ _08171056:
 	beq _0817107A
 	b _08171138
 	.align 2, 0
-_08171068: .4byte 0x02023E88
+_08171068: .4byte gBattlerSpriteIds
 _0817106C: .4byte 0x020380D7
 _08171070: .4byte 0x03005B60
 _08171074:
@@ -2561,7 +2561,7 @@ _081716A0:
 	.align 2, 0
 _081716AC: .4byte 0x0000013B
 _081716B0: .4byte 0x020205AC
-_081716B4: .4byte 0x02023E88
+_081716B4: .4byte gBattlerSpriteIds
 _081716B8: .4byte SpriteCB_Ball_FadeOut
 	thumb_func_end SpriteCB_Ball_Capture_Step
 
@@ -2926,7 +2926,7 @@ _0817197C: .4byte SpriteCB_Ball_Release_Wait
 _08171980: .4byte 0x02023EAC
 _08171984: .4byte 0x020380D7
 _08171988: .4byte 0x020205AC
-_0817198C: .4byte 0x02023E88
+_0817198C: .4byte gBattlerSpriteIds
 	thumb_func_end SpriteCB_Ball_Release_Step
 
 	thumb_func_start SpriteCB_Ball_Release_Wait
@@ -2970,7 +2970,7 @@ _081719AE:
 	b _08171A08
 	.align 2, 0
 _081719DC: .4byte 0x020205AC
-_081719E0: .4byte 0x02023E88
+_081719E0: .4byte gBattlerSpriteIds
 _081719E4: .4byte 0x020380D7
 _081719E8:
 	ldr r6, _08171A74
@@ -3047,7 +3047,7 @@ _08171A6E:
 	.align 2, 0
 _08171A74: .4byte 0xFFFFFEE0
 _08171A78: .4byte 0x020205AC
-_08171A7C: .4byte 0x02023E88
+_08171A7C: .4byte gBattlerSpriteIds
 _08171A80: .4byte 0x020380D7
 _08171A84: .4byte 0x02024174
 _08171A88: .4byte DestroySpriteAfterOneFrame
@@ -5028,7 +5028,7 @@ AnimTask_SwapMonSpriteToFromSubstitute: @ 0x081729D4
 	beq _08172A1A
 	b _08172B6E
 	.align 2, 0
-_08172A08: .4byte 0x02023E88
+_08172A08: .4byte gBattlerSpriteIds
 _08172A0C: .4byte 0x020380D6
 _08172A10: .4byte 0x03005B60
 _08172A14:
@@ -5334,7 +5334,7 @@ _08172C68:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172C70: .4byte 0x02023E88
+_08172C70: .4byte gBattlerSpriteIds
 _08172C74: .4byte 0x020380D6
 _08172C78: .4byte 0x020205AC
 _08172C7C: .4byte 0x06010000
@@ -5960,7 +5960,7 @@ SpriteCB_PokeBlock_Throw: @ 0x081730F0
 _08173164: .4byte 0x020380BE
 _08173168: .4byte 0x0000FFE0
 _0817316C: .4byte 0x020205AC
-_08173170: .4byte 0x02023E88
+_08173170: .4byte gBattlerSpriteIds
 _08173174: .4byte 0x020380D6
 _08173178: .4byte SpriteCB_TrainerThrowObject
 _0817317C: .4byte SpriteCB_PokeBlock_LiftArm
@@ -5991,7 +5991,7 @@ _081731A4:
 	bx r0
 	.align 2, 0
 _081731A8: .4byte 0x020205AC
-_081731AC: .4byte 0x02023E88
+_081731AC: .4byte gBattlerSpriteIds
 _081731B0: .4byte 0x020380D6
 _081731B4: .4byte SpriteCB_PokeBlock_Arc
 	thumb_func_end SpriteCB_PokeBlock_LiftArm
@@ -6064,7 +6064,7 @@ _0817322C:
 	bx r0
 	.align 2, 0
 _08173234: .4byte 0x020205AC
-_08173238: .4byte 0x02023E88
+_08173238: .4byte gBattlerSpriteIds
 _0817323C: .4byte 0x020380D6
 	thumb_func_end SpriteCB_ThrowPokeBlock_Free
 

@@ -2348,7 +2348,7 @@ _08188290: .4byte gBattlerPartyIndexes
 _08188294: .4byte gActiveBattler
 _08188298: .4byte 0x020243E8
 _0818829C: .4byte 0x02024640
-_081882A0: .4byte 0x02023E88
+_081882A0: .4byte gBattlerSpriteIds
 _081882A4: .4byte 0x020205AC
 _081882A8: .4byte 0x0000FF10
 _081882AC: .4byte 0x02024188
@@ -2570,7 +2570,7 @@ _08188474: .4byte 0x020243E8
 _08188478: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0818847C: .4byte 0x03005ADC
 _08188480: .4byte 0x02024640
-_08188484: .4byte 0x02023E88
+_08188484: .4byte gBattlerSpriteIds
 _08188488: .4byte 0x020205AC
 _0818848C: .4byte 0x02024188
 _08188490: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -2640,7 +2640,7 @@ _08188518:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08188520: .4byte 0x02023E88
+_08188520: .4byte gBattlerSpriteIds
 _08188524: .4byte 0x020205AC
 _08188528: .4byte 0x03005AD0
 	thumb_func_end RecordedOpponentHandleReturnMonToBall
@@ -2913,7 +2913,7 @@ _08188740: .4byte 0x0203C480
 _08188744: .4byte gActiveBattler
 _08188748: .4byte 0x02024640
 _0818874C: .4byte gTrainerFrontPicCoords
-_08188750: .4byte 0x02023E88
+_08188750: .4byte gBattlerSpriteIds
 _08188754: .4byte 0x020205AC
 _08188758: .4byte 0x0000FF10
 _0818875C: .4byte gTrainerFrontPicPaletteTable
@@ -3003,7 +3003,7 @@ RecordedOpponentHandleTrainerSlideBack: @ 0x08188778
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08188808: .4byte 0x02023E88
+_08188808: .4byte gBattlerSpriteIds
 _0818880C: .4byte gActiveBattler
 _08188810: .4byte 0x020205AC
 _08188814: .4byte InitAndRunAnimFastLinearTranslation
@@ -3090,7 +3090,7 @@ _081888B4:
 	bx r0
 	.align 2, 0
 _081888BC: .4byte 0x020205AC
-_081888C0: .4byte 0x02023E88
+_081888C0: .4byte gBattlerSpriteIds
 _081888C4: .4byte SpriteCB_FaintOpponentMon
 _081888C8: .4byte 0x03005AC0
 _081888CC: .4byte RecordedOpponentHideHealthboxAfterMonFaint
@@ -4047,7 +4047,7 @@ RecordedOpponentHandleHitAnimation: @ 0x08188FD8
 	b _08189036
 	.align 2, 0
 _08189000: .4byte 0x020205AC
-_08189004: .4byte 0x02023E88
+_08189004: .4byte gBattlerSpriteIds
 _08189008: .4byte gActiveBattler
 _0818900C:
 	ldr r1, _0818903C
@@ -4337,7 +4337,7 @@ _08189226:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08189244: .4byte 0x02023E88
+_08189244: .4byte gBattlerSpriteIds
 _08189248: .4byte gActiveBattler
 _0818924C: .4byte 0x020205AC
 _08189250: .4byte InitAndRunAnimFastLinearTranslation
@@ -4738,7 +4738,7 @@ _08189572:
 	.align 2, 0
 _0818957C: .4byte gActiveBattler
 _08189580: .4byte 0x020205AC
-_08189584: .4byte 0x02023E88
+_08189584: .4byte gBattlerSpriteIds
 _08189588: .4byte gBattleBufferA
 	thumb_func_end RecordedOpponentHandleSpriteInvisibility
 

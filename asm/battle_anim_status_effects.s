@@ -86,7 +86,7 @@ _080A95D0:
 	bls _080A958C
 	b _080A9658
 	.align 2, 0
-_080A95DC: .4byte 0x02023E88
+_080A95DC: .4byte gBattlerSpriteIds
 _080A95E0: .4byte Task_UpdateFlashingCircleImpacts
 _080A95E4: .4byte gBattleAnimStatusEffectsData_084FD690
 _080A95E8: .4byte gBattleAnimStatusEffectsData_084FDF98

@@ -798,7 +798,7 @@ _0811749C: .4byte 0x00003F42
 _081174A0: .4byte 0x00000C08
 _081174A4: .4byte 0x020380D6
 _081174A8: .4byte 0x020205AC
-_081174AC: .4byte 0x02023E88
+_081174AC: .4byte gBattlerSpriteIds
 _081174B0: .4byte 0x02039BD4
 _081174B4:
 	ldr r4, _081174D4
@@ -1062,7 +1062,7 @@ _081176EC: .4byte gBattle_WIN0H
 _081176F0: .4byte gBattle_WIN0V
 _081176F4: .4byte 0x00003F3F
 _081176F8: .4byte 0x020205AC
-_081176FC: .4byte 0x02023E88
+_081176FC: .4byte gBattlerSpriteIds
 _08117700: .4byte 0x020380D6
 	thumb_func_end AnimTask_DrawFallingWhiteLinesOnAttacker_Step
 
@@ -1271,7 +1271,7 @@ _081178B0: .4byte 0x00003F3F
 _081178B4: .4byte 0x00003F3D
 _081178B8: .4byte 0x00003F42
 _081178BC: .4byte 0x020205AC
-_081178C0: .4byte 0x02023E88
+_081178C0: .4byte gBattlerSpriteIds
 _081178C4: .4byte 0x02039BD4
 _081178C8:
 	ldr r4, _081178EC
@@ -1376,7 +1376,7 @@ _0811797E:
 	bl AnimLoadCompressedBgTilemapHandleContest
 	b _081179B2
 	.align 2, 0
-_0811799C: .4byte 0x02023E88
+_0811799C: .4byte gBattlerSpriteIds
 _081179A0: .4byte 0x02039DDC
 _081179A4: .4byte gStatAnim_Increase_Tilemap
 _081179A8:
@@ -1556,7 +1556,7 @@ _08117AD0:
 	bl PlaySE12WithPanning
 	b _08117B30
 	.align 2, 0
-_08117B14: .4byte 0x02023E88
+_08117B14: .4byte gBattlerSpriteIds
 _08117B18: .4byte StatsChangeAnimation_Step3
 _08117B1C:
 	movs r0, #0x40
@@ -2276,7 +2276,7 @@ _0811807C:
 	.align 2, 0
 _08118094: .4byte 0x020205AC
 _08118098: .4byte 0x020380D6
-_0811809C: .4byte 0x02023E88
+_0811809C: .4byte gBattlerSpriteIds
 _081180A0: .4byte 0x020380BE
 	thumb_func_end AnimTask_SetAllNonAttackersInvisiblity
 
@@ -2516,7 +2516,7 @@ _0811821C:
 	.align 2, 0
 _08118294: .4byte gBattlerPartyIndexes
 _08118298: .4byte 0x02024190
-_0811829C: .4byte 0x02023E88
+_0811829C: .4byte gBattlerSpriteIds
 _081182A0: .4byte gBattle_BG1_X
 _081182A4: .4byte gBattle_BG1_Y
 _081182A8: .4byte 0x03005B60

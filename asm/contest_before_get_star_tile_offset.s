@@ -1187,7 +1187,7 @@ _080D78BC: .4byte gBattlerPositions
 _080D78C0: .4byte 0x02022C90
 _080D78C4: .4byte 0x02023EAF
 _080D78C8: .4byte 0x02023EB0
-_080D78CC: .4byte 0x02023E88
+_080D78CC: .4byte gBattlerSpriteIds
 _080D78D0:
 	movs r0, #0
 	mov r1, sl
@@ -2778,7 +2778,7 @@ _080D8660: .4byte 0x02039AA0
 _080D8664: .4byte 0x020205AC
 _080D8668: .4byte SpriteCB_MonSlideIn
 _080D866C: .4byte 0x03005B60
-_080D8670: .4byte 0x02023E88
+_080D8670: .4byte gBattlerSpriteIds
 _080D8674: .4byte 0x02023EAF
 _080D8678:
 	mov r2, r8

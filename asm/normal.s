@@ -1435,7 +1435,7 @@ _08116A32:
 	.align 2, 0
 _08116A38: .4byte gBattlersCount
 _08116A3C: .4byte 0x020205AC
-_08116A40: .4byte 0x02023E88
+_08116A40: .4byte gBattlerSpriteIds
 	thumb_func_end AnimShakeMonOrBattlePlatforms_Step
 
 	thumb_func_start AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled
@@ -1499,7 +1499,7 @@ AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled: @ 0x08116A44
 	b _08116AE8
 	.align 2, 0
 _08116AB8: .4byte 0x020205AC
-_08116ABC: .4byte 0x02023E88
+_08116ABC: .4byte gBattlerSpriteIds
 _08116AC0: .4byte 0x020380D6
 _08116AC4: .4byte 0x020380D7
 _08116AC8: .4byte 0x020380BE

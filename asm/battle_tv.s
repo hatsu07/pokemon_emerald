@@ -4781,7 +4781,7 @@ _0817F038: .4byte 0x02000003
 _0817F03C: .4byte 0x02023EAF
 _0817F040: .4byte gBattleMons
 _0817F044: .4byte 0x02023EB0
-_0817F048: .4byte 0x02023E8E
+_0817F048: .4byte gCurrentMove
 _0817F04C: .4byte 0x00000137
 _0817F050: .4byte gBattleMoves
 _0817F054: .4byte 0x02024154
@@ -4829,7 +4829,7 @@ _0817F0A6:
 _0817F0B8: .4byte 0x02023E94
 _0817F0BC: .4byte 0x02024154
 _0817F0C0: .4byte 0x02023EAF
-_0817F0C4: .4byte 0x02023E8E
+_0817F0C4: .4byte gCurrentMove
 	thumb_func_end TrySetBattleSeminarShow
 
 	thumb_func_start ShouldCalculateDamage

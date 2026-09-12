@@ -219,7 +219,7 @@ _080D4BC0:
 	adds r0, r4, r0
 	b _080D4BD4
 	.align 2, 0
-_080D4BC8: .4byte 0x02023E88
+_080D4BC8: .4byte gBattlerSpriteIds
 _080D4BCC:
 	ldr r1, _080D4BE4
 	ldr r0, _080D4BE8
@@ -235,7 +235,7 @@ _080D4BDA:
 	bl DestroyAnimVisualTask
 	b _080D4C2A
 	.align 2, 0
-_080D4BE4: .4byte 0x02023E88
+_080D4BE4: .4byte gBattlerSpriteIds
 _080D4BE8: .4byte 0x020380D6
 _080D4BEC:
 	ldr r1, _080D4C30
@@ -950,7 +950,7 @@ _080D5118:
 	bx r0
 	.align 2, 0
 _080D5144: .4byte 0x020380BE
-_080D5148: .4byte 0x02023E88
+_080D5148: .4byte gBattlerSpriteIds
 _080D514C: .4byte 0x020380D6
 _080D5150: .4byte ReverseHorizontalLungeDirection
 _080D5154: .4byte TranslateMonSpriteLinear
@@ -1046,7 +1046,7 @@ SlideMonToOriginalPos: @ 0x080D51EC
 	b _080D5214
 	.align 2, 0
 _080D5204: .4byte 0x020380BE
-_080D5208: .4byte 0x02023E88
+_080D5208: .4byte gBattlerSpriteIds
 _080D520C: .4byte 0x020380D6
 _080D5210:
 	ldr r1, _080D5274
@@ -1099,7 +1099,7 @@ _080D5214:
 	strh r3, [r6, #0x32]
 	b _080D528A
 	.align 2, 0
-_080D5274: .4byte 0x02023E88
+_080D5274: .4byte gBattlerSpriteIds
 _080D5278: .4byte 0x020380D7
 _080D527C: .4byte 0x020380BE
 _080D5280: .4byte 0x020205AC
@@ -1268,7 +1268,7 @@ _080D5360:
 	bx r0
 	.align 2, 0
 _080D53B4: .4byte 0x020380D7
-_080D53B8: .4byte 0x02023E88
+_080D53B8: .4byte gBattlerSpriteIds
 _080D53BC: .4byte 0x020380BE
 _080D53C0: .4byte 0x020205AC
 _080D53C4: .4byte DestroyAnimSprite
@@ -1361,7 +1361,7 @@ _080D5420:
 	b _080D5490
 	.align 2, 0
 _080D5474: .4byte 0x020380D7
-_080D5478: .4byte 0x02023E88
+_080D5478: .4byte gBattlerSpriteIds
 _080D547C: .4byte 0x020380BE
 _080D5480: .4byte 0x020205AC
 _080D5484: .4byte DestroyAnimSprite
@@ -1632,7 +1632,7 @@ _080D566E:
 	b _080D569C
 	.align 2, 0
 _080D568C: .4byte 0x020380D7
-_080D5690: .4byte 0x02023E88
+_080D5690: .4byte gBattlerSpriteIds
 _080D5694:
 	adds r0, r6, #0
 	bl DestroyAnimVisualTask

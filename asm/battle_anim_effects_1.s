@@ -6489,7 +6489,7 @@ _08102206:
 	bx r0
 	.align 2, 0
 _08102228: .4byte 0x020380D6
-_0810222C: .4byte 0x02023E88
+_0810222C: .4byte gBattlerSpriteIds
 _08102230: .4byte AnimBowMon_Step1_Callback
 _08102234: .4byte TranslateMonSpriteLinear
 	thumb_func_end AnimBowMon_Step1
@@ -6558,7 +6558,7 @@ _081022AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081022B4: .4byte 0x02023E88
+_081022B4: .4byte gBattlerSpriteIds
 _081022B8: .4byte 0x020380D6
 _081022BC: .4byte 0xFFFFFD00
 _081022C0: .4byte AnimBowMon_Step4
@@ -6599,7 +6599,7 @@ _081022E2:
 	bx r0
 	.align 2, 0
 _08102304: .4byte 0x020380D6
-_08102308: .4byte 0x02023E88
+_08102308: .4byte gBattlerSpriteIds
 _0810230C: .4byte AnimBowMon_Step4
 _08102310: .4byte TranslateMonSpriteLinear
 	thumb_func_end AnimBowMon_Step2
@@ -6657,7 +6657,7 @@ AnimBowMon_Step3_Callback: @ 0x08102338
 	lsls r0, r0, #4
 	b _08102386
 	.align 2, 0
-_08102374: .4byte 0x02023E88
+_08102374: .4byte gBattlerSpriteIds
 _08102378: .4byte 0x020380D6
 _0810237C:
 	movs r0, #0x80
@@ -6808,7 +6808,7 @@ _0810244A:
 	strh r0, [r4, #0x2e]
 	b _081024DE
 	.align 2, 0
-_08102490: .4byte 0x02023E88
+_08102490: .4byte gBattlerSpriteIds
 _08102494: .4byte 0x020380D6
 _08102498: .4byte 0xFFFFFE00
 _0810249C:
@@ -6882,7 +6882,7 @@ AnimTask_SkullBashPosition: @ 0x081024E4
 	b _08102572
 	.align 2, 0
 _08102528: .4byte 0x03005B60
-_0810252C: .4byte 0x02023E88
+_0810252C: .4byte gBattlerSpriteIds
 _08102530: .4byte 0x020380D6
 _08102534: .4byte 0x020380BE
 _08102538:

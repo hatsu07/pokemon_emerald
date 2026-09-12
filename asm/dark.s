@@ -154,7 +154,7 @@ AnimTask_AttackerFadeToInvisible_Step: @ 0x08113FAC
 	.align 2, 0
 _08114018: .4byte 0x03005B60
 _0811401C: .4byte 0x020205AC
-_08114020: .4byte 0x02023E88
+_08114020: .4byte gBattlerSpriteIds
 _08114024: .4byte 0x020380D6
 _08114028:
 	ldrh r0, [r6, #0xc]
@@ -1761,7 +1761,7 @@ _08114C9E:
 	.align 2, 0
 _08114CB4: .4byte 0x020380D6
 _08114CB8: .4byte 0x020205AC
-_08114CBC: .4byte 0x02023E88
+_08114CBC: .4byte gBattlerSpriteIds
 	thumb_func_end AnimTask_InitMementoShadow
 
 	thumb_func_start AnimTask_MementoHandleBg
@@ -1951,7 +1951,7 @@ _08114E4C: .4byte 0x00003F42
 _08114E50: .4byte 0x00000C08
 _08114E54: .4byte 0x020380D6
 _08114E58: .4byte 0x020205AC
-_08114E5C: .4byte 0x02023E88
+_08114E5C: .4byte gBattlerSpriteIds
 _08114E60: .4byte 0x02039BD4
 _08114E64:
 	ldr r4, _08114E84
@@ -2193,7 +2193,7 @@ _08115008:
 _08115060: .4byte 0x03005B60
 _08115064: .4byte gBattle_BG1_X
 _08115068: .4byte 0x020205AC
-_0811506C: .4byte 0x02023E88
+_0811506C: .4byte gBattlerSpriteIds
 _08115070: .4byte 0x020380D6
 _08115074:
 	cmp r0, #3
@@ -2316,7 +2316,7 @@ _08115158:
 	ldrb r2, [r0]
 	b _0811517E
 	.align 2, 0
-_08115178: .4byte 0x02023E88
+_08115178: .4byte gBattlerSpriteIds
 _0811517C:
 	movs r2, #0xff
 _0811517E:

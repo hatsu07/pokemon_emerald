@@ -3286,7 +3286,7 @@ _0815B910: .4byte 0x020380D6
 _0815B914: .4byte 0x04000200
 _0815B918: .4byte 0x02039BD4
 _0815B91C: .4byte 0x020205AC
-_0815B920: .4byte 0x02023E88
+_0815B920: .4byte gBattlerSpriteIds
 _0815B924: .4byte gAffineAnims_BattleSpriteContest
 _0815B928:
 	ldr r3, _0815B96C
@@ -3326,7 +3326,7 @@ _0815B962:
 	b _0815BA38
 	.align 2, 0
 _0815B96C: .4byte 0x020205AC
-_0815B970: .4byte 0x02023E88
+_0815B970: .4byte gBattlerSpriteIds
 _0815B974: .4byte 0x020380D6
 _0815B978: .4byte gAffineAnims_BattleSpriteOpponentSide
 _0815B97C: .4byte 0x03005B60
@@ -3460,7 +3460,7 @@ AnimTask_IsMonInvisible: @ 0x0815BA54
 	.align 2, 0
 _0815BA84: .4byte 0x020380BE
 _0815BA88: .4byte 0x020205AC
-_0815BA8C: .4byte 0x02023E88
+_0815BA8C: .4byte gBattlerSpriteIds
 _0815BA90: .4byte 0x020380D6
 	thumb_func_end AnimTask_IsMonInvisible
 
@@ -7626,7 +7626,7 @@ _0815DB10:
 	b _0815DBB0
 	.align 2, 0
 _0815DB2C: .4byte 0x03005B60
-_0815DB30: .4byte 0x02023E88
+_0815DB30: .4byte gBattlerSpriteIds
 _0815DB34: .4byte 0x020380D6
 _0815DB38: .4byte 0x020380BE
 _0815DB3C: .4byte 0xFFFF8000
@@ -10659,7 +10659,7 @@ _0815F248:
 	.align 2, 0
 _0815F254: .4byte 0x020380D6
 _0815F258: .4byte 0x020205AC
-_0815F25C: .4byte 0x02023E88
+_0815F25C: .4byte gBattlerSpriteIds
 _0815F260: .4byte gAffineAnims_BattleSpriteContest
 _0815F264: .4byte AnimTask_MonToSubstituteDoll
 	thumb_func_end AnimTask_MonToSubstitute
@@ -12348,7 +12348,7 @@ _0815FF8C: .4byte 0x03005B60
 	ldrsh r1, [r2, r3]
 	b _0816005E
 	.align 2, 0
-_0815FFCC: .4byte 0x02023E88
+_0815FFCC: .4byte gBattlerSpriteIds
 _0815FFD0: .4byte 0x020380D6
 _0815FFD4: .4byte 0x020205AC
 _0815FFD8:
@@ -12409,7 +12409,7 @@ _0815FFD8:
 	bgt _08160088
 	b _08160062
 	.align 2, 0
-_08160044: .4byte 0x02023E88
+_08160044: .4byte gBattlerSpriteIds
 _08160048: .4byte 0x020380D6
 _0816004C: .4byte 0x020205AC
 _08160050:
@@ -12448,7 +12448,7 @@ _08160088:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160090: .4byte 0x02023E88
+_08160090: .4byte gBattlerSpriteIds
 _08160094: .4byte 0x020380D6
 _08160098: .4byte 0x020205AC
 	thumb_func_end AnimTask_SnatchPartnerMove

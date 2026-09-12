@@ -1065,7 +1065,7 @@ _0803F814: .4byte gActiveBattler
 _0803F818: .4byte 0x02024140
 _0803F81C: .4byte 0x02023F60
 _0803F820: .4byte 0x02024118
-_0803F824: .4byte 0x02023E8E
+_0803F824: .4byte gCurrentMove
 _0803F828: .4byte 0x02022C90
 _0803F82C: .4byte 0x02023ED4
 _0803F830: .4byte BattleScript_SelectingDisabledMoveInPalace
@@ -1188,7 +1188,7 @@ _0803F924: .4byte 0x02023EC4
 _0803F928: .4byte BattleScript_SelectingTormentedMove
 _0803F92C: .4byte 0x02023F60
 _0803F930: .4byte gBattleMoves
-_0803F934: .4byte 0x02023E8E
+_0803F934: .4byte gCurrentMove
 _0803F938: .4byte 0x02022C90
 _0803F93C: .4byte 0x02023ED4
 _0803F940: .4byte BattleScript_SelectingNotAllowedMoveTauntInPalace
@@ -1239,7 +1239,7 @@ _0803F95A:
 _0803F99C: .4byte 0x02023EC4
 _0803F9A0: .4byte BattleScript_SelectingNotAllowedMoveTaunt
 _0803F9A4: .4byte gActiveBattler
-_0803F9A8: .4byte 0x02023E8E
+_0803F9A8: .4byte gCurrentMove
 _0803F9AC: .4byte 0x02022C90
 _0803F9B0: .4byte 0x02023ED4
 _0803F9B4: .4byte BattleScript_SelectingImprisonedMoveInPalace
@@ -1332,7 +1332,7 @@ _0803FA68: .4byte 0x02023EB3
 _0803FA6C: .4byte gActiveBattler
 _0803FA70: .4byte gBattleMons
 _0803FA74: .4byte 0x0000FFFF
-_0803FA78: .4byte 0x02023E8E
+_0803FA78: .4byte gCurrentMove
 _0803FA7C: .4byte 0x02023EAC
 _0803FA80: .4byte 0x02022C90
 _0803FA84: .4byte 0x02023FE0
@@ -5087,7 +5087,7 @@ _08041838:
 	.align 2, 0
 _08041878: .4byte gBattleMons
 _0804187C: .4byte 0x02023EAF
-_08041880: .4byte 0x02023E8E
+_08041880: .4byte gCurrentMove
 _08041884: .4byte 0x02023EB8
 _08041888: .4byte BattleScript_MoveUsedIsAsleep
 _0804188C: .4byte 0x02023F24
@@ -5168,7 +5168,7 @@ _08041916:
 _0804192C: .4byte gBattleMons
 _08041930: .4byte 0x02023EAF
 _08041934: .4byte gBattleMoves
-_08041938: .4byte 0x02023E8E
+_08041938: .4byte gCurrentMove
 _0804193C: .4byte 0x02023EB8
 _08041940: .4byte BattleScript_MoveUsedIsFrozen
 _08041944: .4byte 0x02023F24
@@ -5412,7 +5412,7 @@ _08041B44:
 	.align 2, 0
 _08041B50: .4byte 0x02023F60
 _08041B54: .4byte 0x02023EAF
-_08041B58: .4byte 0x02023E8E
+_08041B58: .4byte gCurrentMove
 _08041B5C: .4byte 0x02023FE0
 _08041B60: .4byte 0x02024118
 _08041B64: .4byte 0x02023EB8
@@ -5472,7 +5472,7 @@ _08041BCC:
 _08041BD8: .4byte 0x02023F60
 _08041BDC: .4byte 0x02023EAF
 _08041BE0: .4byte gBattleMoves
-_08041BE4: .4byte 0x02023E8E
+_08041BE4: .4byte gCurrentMove
 _08041BE8: .4byte 0x02023FE0
 _08041BEC: .4byte 0x02023EB8
 _08041BF0: .4byte BattleScript_MoveUsedIsTaunted
@@ -5517,7 +5517,7 @@ _08041C3E:
 	b _08041DAA
 	.align 2, 0
 _08041C48: .4byte 0x02023EAF
-_08041C4C: .4byte 0x02023E8E
+_08041C4C: .4byte gCurrentMove
 _08041C50: .4byte 0x02023FE0
 _08041C54: .4byte 0x02023EB8
 _08041C58: .4byte BattleScript_MoveUsedIsImprisoned
@@ -5844,7 +5844,7 @@ _08041F0A:
 	b _08041F42
 	.align 2, 0
 _08041F18: .4byte 0x02023E9C
-_08041F1C: .4byte 0x02023E8E
+_08041F1C: .4byte gCurrentMove
 _08041F20: .4byte 0x02023EB0
 _08041F24: .4byte 0x02023F2C
 _08041F28: .4byte 0x02023EB4
@@ -5962,7 +5962,7 @@ _08041FF4:
 _08042008: .4byte gBattleMons
 _0804200C: .4byte 0x02023EAF
 _08042010: .4byte gBattleMoves
-_08042014: .4byte 0x02023E8E
+_08042014: .4byte gCurrentMove
 _08042018: .4byte 0x02023EB8
 _0804201C: .4byte BattleScript_MoveUsedUnfroze
 _08042020: .4byte 0x02023FD6
@@ -6693,7 +6693,7 @@ _080425C4:
 	ands r3, r0
 	b _080425EC
 	.align 2, 0
-_080425D8: .4byte 0x02023E8E
+_080425D8: .4byte gCurrentMove
 _080425DC: .4byte 0x02024140
 _080425E0:
 	ldr r1, _08042600
@@ -12147,7 +12147,7 @@ _080453B8: .4byte 0x02023F20
 _080453BC: .4byte 0x02024020
 _080453C0: .4byte 0x02023EB0
 _080453C4: .4byte gBattleMoves
-_080453C8: .4byte 0x02023E8E
+_080453C8: .4byte gCurrentMove
 _080453CC: .4byte gBattleMons
 _080453D0: .4byte 0x02023FD6
 _080453D4:
@@ -12896,7 +12896,7 @@ _08045A4A:
 	ldr r0, _08045A5C
 	b _08045BBA
 	.align 2, 0
-_08045A50: .4byte 0x02023E8E
+_08045A50: .4byte gCurrentMove
 _08045A54: .4byte 0xFF7FFFFF
 _08045A58: .4byte 0x02023EB8
 _08045A5C: .4byte BattleScript_IgnoresWhileAsleep
@@ -12983,9 +12983,9 @@ _08045AAE:
 _08045B00: .4byte gBattleMons
 _08045B04: .4byte 0x02023EAF
 _08045B08: .4byte gBitTable
-_08045B0C: .4byte 0x02023E8C
-_08045B10: .4byte 0x02023E8D
-_08045B14: .4byte 0x02023E92
+_08045B0C: .4byte gCurrMovePos
+_08045B10: .4byte gChosenMovePos
+_08045B14: .4byte gCalledMove
 _08045B18: .4byte 0x02023EB8
 _08045B1C: .4byte BattleScript_IgnoresAndUsesRandomMove
 _08045B20: .4byte 0x02023EB0

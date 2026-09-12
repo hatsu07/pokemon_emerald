@@ -212,7 +212,7 @@ AnimVibrateBattlerBack: @ 0x08103DDC
 	b _08103E3E
 	.align 2, 0
 _08103E24: .4byte 0x020380D6
-_08103E28: .4byte 0x02023E88
+_08103E28: .4byte gBattlerSpriteIds
 _08103E2C: .4byte 0x020380D7
 _08103E30: .4byte 0x020380BE
 _08103E34:
@@ -340,7 +340,7 @@ AnimTask_Withdraw: @ 0x08103EF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08103F1C: .4byte 0x02023E88
+_08103F1C: .4byte gBattlerSpriteIds
 _08103F20: .4byte 0x020380D6
 _08103F24: .4byte 0x03005B60
 _08103F28: .4byte AnimTask_WithdrawStep
@@ -372,7 +372,7 @@ AnimTask_WithdrawStep: @ 0x08103F2C
 	adds r6, r2, #0
 	b _08103F76
 	.align 2, 0
-_08103F5C: .4byte 0x02023E88
+_08103F5C: .4byte gBattlerSpriteIds
 _08103F60: .4byte 0x020380D6
 _08103F64: .4byte 0x03005B60
 _08103F68:
@@ -4022,7 +4022,7 @@ _08105B60:
 	.align 2, 0
 _08105BA0: .4byte 0x020380BE
 _08105BA4: .4byte 0x020205AC
-_08105BA8: .4byte 0x02023E88
+_08105BA8: .4byte gBattlerSpriteIds
 _08105BAC:
 	ldr r2, _08105BB4
 	ldr r0, _08105BB8
@@ -4030,7 +4030,7 @@ _08105BAC:
 	b _08105C3A
 	.align 2, 0
 _08105BB4: .4byte 0x020205AC
-_08105BB8: .4byte 0x02023E88
+_08105BB8: .4byte gBattlerSpriteIds
 _08105BBC:
 	adds r0, r7, #0
 	mov r1, sl
@@ -4083,7 +4083,7 @@ _08105BBC:
 	.align 2, 0
 _08105C24: .4byte 0x020380BE
 _08105C28: .4byte 0x020205AC
-_08105C2C: .4byte 0x02023E88
+_08105C2C: .4byte gBattlerSpriteIds
 _08105C30:
 	adds r0, r6, #0
 	b _08105C44
@@ -4135,7 +4135,7 @@ _08105C4A:
 	b _08105CBC
 	.align 2, 0
 _08105C90: .4byte 0x020205AC
-_08105C94: .4byte 0x02023E88
+_08105C94: .4byte gBattlerSpriteIds
 _08105C98: .4byte 0x020380BE
 _08105C9C:
 	mov r4, sp

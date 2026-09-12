@@ -2882,8 +2882,8 @@ _08033B16:
 	.align 2, 0
 _08033B40: .4byte sBattleBuffersTransferData
 _08033B44: .4byte 0x02023FDE
-_08033B48: .4byte 0x02023E8E
-_08033B4C: .4byte 0x02023E90
+_08033B48: .4byte gCurrentMove
+_08033B4C: .4byte gChosenMove
 _08033B50: .4byte 0x02023EAC
 _08033B54: .4byte 0x02023EAE
 _08033B58: .4byte 0x02024118
@@ -2980,8 +2980,8 @@ _08033BEA:
 	bx r0
 	.align 2, 0
 _08033C14: .4byte sBattleBuffersTransferData
-_08033C18: .4byte 0x02023E8E
-_08033C1C: .4byte 0x02023E90
+_08033C18: .4byte gCurrentMove
+_08033C1C: .4byte gChosenMove
 _08033C20: .4byte 0x02023EAC
 _08033C24: .4byte 0x02023EAE
 _08033C28: .4byte 0x02024118

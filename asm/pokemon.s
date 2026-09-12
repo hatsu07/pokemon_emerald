@@ -3946,7 +3946,7 @@ _080695C0: .4byte 0xFFFFFE69
 _080695C4: .4byte 0x00000175
 _080695C8: .4byte 0x02024184
 _080695CC: .4byte gBattleMoves
-_080695D0: .4byte 0x02023E8E
+_080695D0: .4byte gCurrentMove
 _080695D4: .4byte 0x02023EB5
 _080695D8: .4byte gStatStageRatios
 _080695DC:
@@ -4329,7 +4329,7 @@ _080698BC:
 	beq _080698E6
 	b _080698EC
 	.align 2, 0
-_080698D4: .4byte 0x02023E8E
+_080698D4: .4byte gCurrentMove
 _080698D8:
 	lsls r0, r5, #4
 	subs r0, r0, r5

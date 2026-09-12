@@ -278,7 +278,7 @@ _081594BC:
 	bx r0
 	.align 2, 0
 _081594C0: .4byte 0x020205AC
-_081594C4: .4byte 0x02023E88
+_081594C4: .4byte gBattlerSpriteIds
 _081594C8: .4byte gActiveBattler
 _081594CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteOnHealthboxSpriteCallbackDummy
@@ -715,7 +715,7 @@ _081597F4: .4byte 0x03005AF0
 _081597F8: .4byte gActiveBattler
 _081597FC: .4byte 0x02024640
 _08159800: .4byte gTrainerBackPicCoords
-_08159804: .4byte 0x02023E88
+_08159804: .4byte gBattlerSpriteIds
 _08159808: .4byte 0x020205AC
 _0815980C: .4byte 0x0000FFFE
 _08159810: .4byte SpriteCB_TrainerSlideIn

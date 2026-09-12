@@ -582,7 +582,7 @@ BattleArena_AddMindPoints: @ 0x081A52D8
 	.align 2, 0
 _081A52FC: .4byte 0x02024140
 _081A5300: .4byte sMindRatings
-_081A5304: .4byte 0x02023E8E
+_081A5304: .4byte gCurrentMove
 	thumb_func_end BattleArena_AddMindPoints
 
 	thumb_func_start BattleArena_AddSkillPoints

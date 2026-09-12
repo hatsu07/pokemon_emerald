@@ -783,7 +783,7 @@ GetAnimBattlerSpriteId: @ 0x080A5B08
 	b _080A5B8E
 	.align 2, 0
 _080A5B28: .4byte 0x020380D6
-_080A5B2C: .4byte 0x02023E88
+_080A5B2C: .4byte gBattlerSpriteIds
 _080A5B30:
 	cmp r0, #1
 	bne _080A5B50
@@ -798,7 +798,7 @@ _080A5B30:
 	b _080A5B8E
 	.align 2, 0
 _080A5B48: .4byte 0x020380D7
-_080A5B4C: .4byte 0x02023E88
+_080A5B4C: .4byte gBattlerSpriteIds
 _080A5B50:
 	cmp r1, #2
 	bne _080A5B6C
@@ -839,5 +839,5 @@ _080A5B92:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A5B98: .4byte 0x02023E88
+_080A5B98: .4byte gBattlerSpriteIds
 	thumb_func_end GetAnimBattlerSpriteId

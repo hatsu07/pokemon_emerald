@@ -89,7 +89,7 @@ _081BAB20:
 	bx r0
 	.align 2, 0
 _081BAB24: .4byte 0x020205AC
-_081BAB28: .4byte 0x02023E88
+_081BAB28: .4byte gBattlerSpriteIds
 _081BAB2C: .4byte gActiveBattler
 _081BAB30: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteOnBattlerSpriteCallbackDummy
@@ -138,7 +138,7 @@ _081BAB84:
 	bx r0
 	.align 2, 0
 _081BAB8C: .4byte 0x020205AC
-_081BAB90: .4byte 0x02023E88
+_081BAB90: .4byte gBattlerSpriteIds
 _081BAB94: .4byte gActiveBattler
 _081BAB98: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end FreeTrainerSpriteAfterSlide
@@ -483,7 +483,7 @@ _081BAE44: .4byte gActiveBattler
 _081BAE48: .4byte 0x020205AC
 _081BAE4C: .4byte 0x03005ADC
 _081BAE50: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_081BAE54: .4byte 0x02023E88
+_081BAE54: .4byte gBattlerSpriteIds
 _081BAE58: .4byte 0x02022C90
 _081BAE5C: .4byte 0x03005AD0
 _081BAE60: .4byte gBattlerPartyIndexes
@@ -521,7 +521,7 @@ _081BAE9E:
 	bx r0
 	.align 2, 0
 _081BAEA4: .4byte 0x020205AC
-_081BAEA8: .4byte 0x02023E88
+_081BAEA8: .4byte gBattlerSpriteIds
 _081BAEAC: .4byte gActiveBattler
 	thumb_func_end WaitForMonAnimAfterLoad
 
@@ -1261,7 +1261,7 @@ _081BB4A4:
 	bx r0
 	.align 2, 0
 _081BB4AC: .4byte 0x020205AC
-_081BB4B0: .4byte 0x02023E88
+_081BB4B0: .4byte gBattlerSpriteIds
 _081BB4B4: .4byte gActiveBattler
 _081BB4B8: .4byte gBattlerPartyIndexes
 _081BB4BC: .4byte 0x02024190
@@ -1315,7 +1315,7 @@ _081BB518:
 	.align 2, 0
 _081BB520: .4byte 0x02024174
 _081BB524: .4byte gActiveBattler
-_081BB528: .4byte 0x02023E88
+_081BB528: .4byte gBattlerSpriteIds
 _081BB52C: .4byte 0x020205AC
 _081BB530: .4byte 0x03005AD0
 	thumb_func_end FreeMonSpriteAfterSwitchOutAnim
@@ -1366,7 +1366,7 @@ DoHitAnimBlinkSpriteEffect: @ 0x081BB54C
 	bl PlayerPartnerBufferExecCompleted
 	b _081BB5C2
 	.align 2, 0
-_081BB588: .4byte 0x02023E88
+_081BB588: .4byte gBattlerSpriteIds
 _081BB58C: .4byte gActiveBattler
 _081BB590: .4byte 0x020205AC
 _081BB594: .4byte 0x0202415D
@@ -1493,7 +1493,7 @@ _081BB678:
 _081BB67C: .4byte 0x02024174
 _081BB680: .4byte gActiveBattler
 _081BB684: .4byte 0x020205AC
-_081BB688: .4byte 0x02023E88
+_081BB688: .4byte gBattlerSpriteIds
 _081BB68C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SwitchIn_WaitAndEnd
 
@@ -1598,7 +1598,7 @@ _081BB760: .4byte 0x000027F9
 _081BB764: .4byte Task_PlayerController_RestoreBgmAfterCry
 _081BB768: .4byte gBattlerPartyIndexes
 _081BB76C: .4byte 0x02024190
-_081BB770: .4byte 0x02023E88
+_081BB770: .4byte gBattlerSpriteIds
 _081BB774: .4byte 0x020205AC
 _081BB778: .4byte 0x03005AD0
 _081BB77C: .4byte 0x03005AC0
@@ -4152,7 +4152,7 @@ _081BCCE8: .4byte gBattlerPartyIndexes
 _081BCCEC: .4byte gActiveBattler
 _081BCCF0: .4byte 0x02024190
 _081BCCF4: .4byte 0x02024640
-_081BCCF8: .4byte 0x02023E88
+_081BCCF8: .4byte gBattlerSpriteIds
 _081BCCFC: .4byte 0x020205AC
 _081BCD00: .4byte 0x0000FF10
 _081BCD04: .4byte 0x02024188
@@ -4379,7 +4379,7 @@ _081BCEDC: .4byte 0x02024190
 _081BCEE0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _081BCEE4: .4byte 0x03005ADC
 _081BCEE8: .4byte 0x02024640
-_081BCEEC: .4byte 0x02023E88
+_081BCEEC: .4byte gBattlerSpriteIds
 _081BCEF0: .4byte 0x020205AC
 _081BCEF4: .4byte 0x02024188
 _081BCEF8: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -4447,7 +4447,7 @@ _081BCF7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BCF80: .4byte 0x02023E88
+_081BCF80: .4byte gBattlerSpriteIds
 _081BCF84: .4byte 0x020205AC
 _081BCF88: .4byte 0x03005AD0
 	thumb_func_end PlayerPartnerHandleReturnMonToBall
@@ -4648,7 +4648,7 @@ _081BD110: .4byte 0x0203886E
 _081BD114: .4byte 0x00000C03
 _081BD118: .4byte gActiveBattler
 _081BD11C: .4byte 0x02024640
-_081BD120: .4byte 0x02023E88
+_081BD120: .4byte gBattlerSpriteIds
 _081BD124: .4byte 0x020205AC
 _081BD128: .4byte 0x0000FFFE
 _081BD12C: .4byte SpriteCB_TrainerSlideIn
@@ -4780,7 +4780,7 @@ _081BD218:
 	.align 2, 0
 _081BD234: .4byte gActiveBattler
 _081BD238: .4byte 0x02024640
-_081BD23C: .4byte 0x02023E88
+_081BD23C: .4byte gBattlerSpriteIds
 _081BD240: .4byte gTrainerFrontPicPaletteTable
 _081BD244: .4byte 0x020205AC
 _081BD248: .4byte 0x0000FFFE
@@ -4869,7 +4869,7 @@ PlayerPartnerHandleTrainerSlideBack: @ 0x081BD264
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BD2F0: .4byte 0x02023E88
+_081BD2F0: .4byte gBattlerSpriteIds
 _081BD2F4: .4byte gActiveBattler
 _081BD2F8: .4byte 0x020205AC
 _081BD2FC: .4byte 0x0000FFD8
@@ -4987,7 +4987,7 @@ _081BD3DA:
 _081BD3E0: .4byte gBattlerPartyIndexes
 _081BD3E4: .4byte 0x02024190
 _081BD3E8: .4byte 0x020205AC
-_081BD3EC: .4byte 0x02023E88
+_081BD3EC: .4byte gBattlerSpriteIds
 _081BD3F0: .4byte SpriteCB_FaintSlideAnim
 _081BD3F4: .4byte 0x03005AC0
 _081BD3F8: .4byte FreeMonSpriteAfterFaintAnim
@@ -6069,7 +6069,7 @@ PlayerPartnerHandleHitAnimation: @ 0x081BDC18
 	b _081BDC76
 	.align 2, 0
 _081BDC40: .4byte 0x020205AC
-_081BDC44: .4byte 0x02023E88
+_081BDC44: .4byte gBattlerSpriteIds
 _081BDC48: .4byte gActiveBattler
 _081BDC4C:
 	ldr r1, _081BDC7C
@@ -6344,7 +6344,7 @@ PlayerPartnerHandleIntroTrainerBallThrow: @ 0x081BDDA8
 	bl LoadCompressedPalette
 	b _081BDEB6
 	.align 2, 0
-_081BDE70: .4byte 0x02023E88
+_081BDE70: .4byte gBattlerSpriteIds
 _081BDE74: .4byte gActiveBattler
 _081BDE78: .4byte 0x020205AC
 _081BDE7C: .4byte 0x0000FFD8
@@ -6437,7 +6437,7 @@ _081BDF1A:
 	.align 2, 0
 _081BDF38: .4byte gTrainerFrontPicPaletteTable
 _081BDF3C: .4byte 0x020205AC
-_081BDF40: .4byte 0x02023E88
+_081BDF40: .4byte gBattlerSpriteIds
 _081BDF44: .4byte gActiveBattler
 _081BDF48: .4byte PlayerPartnerTask_StartSendOutAnim
 _081BDF4C: .4byte 0x03005B60
@@ -6799,7 +6799,7 @@ _081BE21E:
 	.align 2, 0
 _081BE228: .4byte gActiveBattler
 _081BE22C: .4byte 0x020205AC
-_081BE230: .4byte 0x02023E88
+_081BE230: .4byte gBattlerSpriteIds
 _081BE234: .4byte gBattleBufferA
 	thumb_func_end PlayerPartnerHandleSpriteInvisibility
 

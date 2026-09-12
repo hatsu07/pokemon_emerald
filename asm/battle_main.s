@@ -6317,7 +6317,7 @@ _08039970:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08039980: .4byte 0x02023E88
+_08039980: .4byte gBattlerSpriteIds
 _08039984: .4byte 0x02024174
 _08039988: .4byte 0x020205AC
 	thumb_func_end DoBounceEffect
@@ -7176,7 +7176,7 @@ _0803A014:
 _0803A02C: .4byte 0x02023F60
 _0803A030: .4byte gActiveBattler
 _0803A034: .4byte gBattleMoves
-_0803A038: .4byte 0x02023E8E
+_0803A038: .4byte gCurrentMove
 _0803A03C: .4byte 0x02023F50
 _0803A040: .4byte gBattleMons
 _0803A044: .4byte gBattlersCount
@@ -7583,7 +7583,7 @@ _0803A368: .4byte gBitTable
 _0803A36C: .4byte gActiveBattler
 _0803A370: .4byte 0xFFFF1FFF
 _0803A374: .4byte 0x02024154
-_0803A378: .4byte 0x02023E8E
+_0803A378: .4byte gCurrentMove
 _0803A37C: .4byte gBattleMoves
 _0803A380: .4byte 0x02023F20
 _0803A384: .4byte 0x02023EEC
@@ -14706,12 +14706,12 @@ _0803DDD0: .4byte 0x000001A3
 _0803DDD4: .4byte 0x02023F20
 _0803DDD8: .4byte 0x02023EB6
 _0803DDDC: .4byte 0x02023FD6
-_0803DDE0: .4byte 0x02023E8C
-_0803DDE4: .4byte 0x02023E8D
+_0803DDE0: .4byte gCurrMovePos
+_0803DDE4: .4byte gChosenMovePos
 _0803DDE8: .4byte 0x02024140
 _0803DDEC: .4byte 0x02023FE0
-_0803DDF0: .4byte 0x02023E8E
-_0803DDF4: .4byte 0x02023E90
+_0803DDF0: .4byte gCurrentMove
+_0803DDF4: .4byte gChosenMove
 _0803DDF8: .4byte 0x02023F24
 _0803DDFC:
 	ldr r5, _0803DE34
@@ -14745,8 +14745,8 @@ _0803DE22:
 	b _0803DF7C
 	.align 2, 0
 _0803DE34: .4byte gBattleMons
-_0803DE38: .4byte 0x02023E8E
-_0803DE3C: .4byte 0x02023E90
+_0803DE38: .4byte gCurrentMove
+_0803DE3C: .4byte gChosenMove
 _0803DE40: .4byte 0x02023F0C
 _0803DE44:
 	ldr r1, _0803DE98
@@ -14791,8 +14791,8 @@ _0803DE44:
 	b _0803DF56
 	.align 2, 0
 _0803DE98: .4byte 0x02023F60
-_0803DE9C: .4byte 0x02023E8E
-_0803DEA0: .4byte 0x02023E90
+_0803DE9C: .4byte gCurrentMove
+_0803DEA0: .4byte gChosenMove
 _0803DEA4: .4byte 0x02024140
 _0803DEA8:
 	cmp r1, #0
@@ -14846,8 +14846,8 @@ _0803DEA8:
 	ldr r2, [r3]
 	b _0803DF56
 	.align 2, 0
-_0803DF10: .4byte 0x02023E8E
-_0803DF14: .4byte 0x02023E90
+_0803DF10: .4byte gCurrentMove
+_0803DF14: .4byte gChosenMove
 _0803DF18: .4byte 0x02024140
 _0803DF1C:
 	ldr r3, _0803DF5C
@@ -14886,8 +14886,8 @@ _0803DF56:
 _0803DF5C: .4byte gBattleMons
 _0803DF60: .4byte 0x02023EAF
 _0803DF64: .4byte 0x02023F18
-_0803DF68: .4byte 0x02023E8E
-_0803DF6C: .4byte 0x02023E90
+_0803DF68: .4byte gCurrentMove
+_0803DF6C: .4byte gChosenMove
 _0803DF70: .4byte 0x02024140
 _0803DF74:
 	ldr r1, _0803DFA8
@@ -14916,8 +14916,8 @@ _0803DF7C:
 	strh r1, [r0, #0x22]
 	b _0803DFC4
 	.align 2, 0
-_0803DFA8: .4byte 0x02023E8E
-_0803DFAC: .4byte 0x02023E90
+_0803DFA8: .4byte gCurrentMove
+_0803DFAC: .4byte gChosenMove
 _0803DFB0: .4byte gBattleMons
 _0803DFB4: .4byte 0x02023EAF
 _0803DFB8: .4byte 0x03005A70
@@ -14975,7 +14975,7 @@ _0803DFC4:
 	b _0803E3AA
 	.align 2, 0
 _0803E028: .4byte 0x03005A70
-_0803E02C: .4byte 0x02023E8E
+_0803E02C: .4byte gCurrentMove
 _0803E030: .4byte 0x02023F38
 _0803E034: .4byte gBattleMoves
 _0803E038: .4byte gBattleMons
@@ -15131,12 +15131,12 @@ _0803E15C: .4byte 0x02022C90
 _0803E160: .4byte 0x02023EAF
 _0803E164: .4byte 0x02023F38
 _0803E168: .4byte gBattleMoves
-_0803E16C: .4byte 0x02023E8E
+_0803E16C: .4byte gCurrentMove
 _0803E170: .4byte gBattleMons
 _0803E174: .4byte 0x02024140
 _0803E178: .4byte gActiveBattler
 _0803E17C: .4byte gBattlersCount
-_0803E180: .4byte 0x02023E90
+_0803E180: .4byte gChosenMove
 _0803E184:
 	movs r0, #3
 	b _0803E19A
@@ -15283,7 +15283,7 @@ _0803E270:
 	.align 2, 0
 _0803E2B4: .4byte 0x02022C90
 _0803E2B8: .4byte gBattleMoves
-_0803E2BC: .4byte 0x02023E90
+_0803E2BC: .4byte gChosenMove
 _0803E2C0:
 	movs r0, #3
 	b _0803E2D6
@@ -15506,7 +15506,7 @@ _0803E47C:
 _0803E490: .4byte 0x02023EB8
 _0803E494: .4byte gBattleScriptsForMoveEffects
 _0803E498: .4byte gBattleMoves
-_0803E49C: .4byte 0x02023E8E
+_0803E49C: .4byte gCurrentMove
 _0803E4A0: .4byte 0x02023EAF
 _0803E4A4: .4byte gCurrentActionFuncId
 	thumb_func_end HandleAction_UseMove
@@ -16864,7 +16864,7 @@ _0803EFD4: .4byte gCurrentActionFuncId
 _0803EFD8: .4byte gActionsByTurnOrder
 _0803EFDC: .4byte 0x02023F24
 _0803EFE0: .4byte 0xF1E892AF
-_0803EFE4: .4byte 0x02023E8E
+_0803EFE4: .4byte gCurrentMove
 _0803EFE8: .4byte 0x02023E94
 _0803EFEC: .4byte 0x02023F20
 _0803EFF0: .4byte 0x02024118

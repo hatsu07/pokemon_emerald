@@ -291,7 +291,7 @@ _080A7B24:
 	.align 2, 0
 _080A7B30: .4byte 0x020380D7
 _080A7B34: .4byte 0x020205AC
-_080A7B38: .4byte 0x02023E88
+_080A7B38: .4byte gBattlerSpriteIds
 _080A7B3C: .4byte 0x020380D6
 	thumb_func_end SetPriorityForVisibleBattlers
 
@@ -349,7 +349,7 @@ _080A7B9A:
 	.align 2, 0
 _080A7BA0: .4byte gBattlersCount
 _080A7BA4: .4byte 0x020205AC
-_080A7BA8: .4byte 0x02023E88
+_080A7BA8: .4byte gBattlerSpriteIds
 	thumb_func_end InitPrioritiesForVisibleBattlers
 
 	thumb_func_start GetBattlerSpriteSubpriority
