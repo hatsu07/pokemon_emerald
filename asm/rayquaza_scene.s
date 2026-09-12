@@ -225,8 +225,8 @@ SetWindowsHideVertBorders: @ 0x081D6204
 	bx r0
 	.align 2, 0
 _081D6234: .4byte 0x00001888
-_081D6238: .4byte 0x020373B4
-_081D623C: .4byte 0x020377B4
+_081D6238: .4byte gPlttBufferUnfaded
+_081D623C: .4byte gPlttBufferFaded
 	thumb_func_end SetWindowsHideVertBorders
 
 	thumb_func_start ResetWindowDimensions
@@ -3596,9 +3596,9 @@ _081D7D60: .4byte 0x00000804
 _081D7D64: .4byte 0x00000904
 _081D7D68: .4byte 0x010000D0
 _081D7D6C: .4byte gRayquazaSceneData_08DA79EC
-_081D7D70: .4byte 0x020373B4
+_081D7D70: .4byte gPlttBufferUnfaded
 _081D7D74: .4byte 0x00007FFF
-_081D7D78: .4byte 0x020377B4
+_081D7D78: .4byte gPlttBufferFaded
 _081D7D7C: .4byte gRayquazaSceneSpriteSheet_Descends_Rayquaza
 _081D7D80: .4byte gRayquazaSceneSpriteSheet_Descends_RayquazaTail
 _081D7D84: .4byte gRayquazaSceneSpritePal_Descends_Rayquaza

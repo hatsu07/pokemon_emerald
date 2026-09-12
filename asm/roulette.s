@@ -339,8 +339,8 @@ _081405D0: .4byte 0x0203A854
 _081405D4: .4byte gSpecialVar_0x8004
 _081405D8: .4byte sRouletteTables
 _081405DC: .4byte sTableMinBets
-_081405E0: .4byte 0x020373B4
-_081405E4: .4byte 0x020377B4
+_081405E0: .4byte gPlttBufferUnfaded
+_081405E4: .4byte gPlttBufferFaded
 _081405E8:
 	ldr r4, _0814065C
 	ldr r3, _08140660
@@ -400,8 +400,8 @@ _08140634:
 	movs r2, #1
 	b _0814067A
 	.align 2, 0
-_0814065C: .4byte 0x020373B4
-_08140660: .4byte 0x020377B4
+_0814065C: .4byte gPlttBufferUnfaded
+_08140660: .4byte gPlttBufferFaded
 _08140664: .4byte 0x0000FFFF
 _08140668: .4byte 0x0203A854
 _0814066C: .4byte gRouletteData_08595F34

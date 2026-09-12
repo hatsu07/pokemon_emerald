@@ -555,7 +555,7 @@ _080A9978:
 	.align 2, 0
 _080A9980: .4byte 0x0000271A
 _080A9984: .4byte 0x03005B60
-_080A9988: .4byte 0x020377B4
+_080A9988: .4byte gPlttBufferFaded
 _080A998C: .4byte 0x0000010D
 _080A9990: .4byte 0x0000010F
 _080A9994: .4byte AnimTask_FrozenIceCube_Step3

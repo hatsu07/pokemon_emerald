@@ -561,7 +561,7 @@ ExecuteTruckSequence: @ 0x080FBD50
 _080FBD98: .4byte 0x0000020D
 _080FBD9C: .4byte 0x00000215
 _080FBDA0: .4byte 0x0000021D
-_080FBDA4: .4byte 0x020377B4
+_080FBDA4: .4byte gPlttBufferFaded
 _080FBDA8: .4byte 0x01000100
 _080FBDAC: .4byte Task_HandleTruckSequence
 	thumb_func_end ExecuteTruckSequence

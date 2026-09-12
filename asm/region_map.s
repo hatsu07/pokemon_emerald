@@ -438,8 +438,8 @@ BlendRegionMap: @ 0x0812303C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08123060: .4byte 0x02037894
-_08123064: .4byte 0x02037494
+_08123060: .4byte gPlttBufferFaded + 0xE0
+_08123064: .4byte sPokedexAreaMapPaletteBuffer
 	thumb_func_end BlendRegionMap
 
 	thumb_func_start FreeRegionMapIconResources

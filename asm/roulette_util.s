@@ -178,8 +178,8 @@ _08151748:
 	b _081518BE
 	.align 2, 0
 _08151768: .4byte 0xFFFFFC1F
-_0815176C: .4byte 0x020377B4
-_08151770: .4byte 0x020373B4
+_0815176C: .4byte gPlttBufferFaded
+_08151770: .4byte gPlttBufferUnfaded
 _08151774:
 	ldr r0, [r3]
 	lsls r2, r0, #0x1b
@@ -456,7 +456,7 @@ _0815195E:
 	adds r1, #1
 	b _08151998
 	.align 2, 0
-_08151968: .4byte 0x020377B4
+_08151968: .4byte gPlttBufferFaded
 _0815196C:
 	ldrb r0, [r3, #8]
 	cmp r2, r0
@@ -496,8 +496,8 @@ _081519A6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081519B0: .4byte 0x020377B4
-_081519B4: .4byte 0x020373B4
+_081519B0: .4byte gPlttBufferFaded
+_081519B4: .4byte gPlttBufferUnfaded
 	thumb_func_end RouletteFlash_FlashPalette
 
 	thumb_func_start task_tutorial_controls_fadein
@@ -665,8 +665,8 @@ _08151A86:
 	strb r0, [r4, #7]
 	b _08151AEE
 	.align 2, 0
-_08151AE4: .4byte 0x020377B4
-_08151AE8: .4byte 0x020373B4
+_08151AE4: .4byte gPlttBufferFaded
+_08151AE8: .4byte gPlttBufferUnfaded
 _08151AEC:
 	strb r3, [r4, #7]
 _08151AEE:
@@ -845,8 +845,8 @@ _08151BF2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08151C24: .4byte 0x020377B4
-_08151C28: .4byte 0x020373B4
+_08151C24: .4byte gPlttBufferFaded
+_08151C28: .4byte gPlttBufferUnfaded
 	thumb_func_end ClearPulseBlendPalettesSettings
 
 	thumb_func_start UnloadUsedPulseBlendPalettes
@@ -1040,8 +1040,8 @@ _08151D6A:
 	strh r0, [r2]
 	b _08151E16
 	.align 2, 0
-_08151D84: .4byte 0x020377B4
-_08151D88: .4byte 0x020373B4
+_08151D84: .4byte gPlttBufferFaded
+_08151D88: .4byte gPlttBufferUnfaded
 _08151D8C:
 	movs r0, #1
 	mov sb, r0
@@ -1127,8 +1127,8 @@ _08151E16:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08151E24: .4byte 0x020377B4
-_08151E28: .4byte 0x020373B4
+_08151E24: .4byte gPlttBufferFaded
+_08151E28: .4byte gPlttBufferUnfaded
 	thumb_func_end UnmarkUsedPulseBlendPalettes
 
 	thumb_func_start UpdatePulseBlend

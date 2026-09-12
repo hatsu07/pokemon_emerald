@@ -560,7 +560,7 @@ _08107E2E:
 	bx r0
 	.align 2, 0
 _08107E34: .4byte 0x03005B60
-_08107E38: .4byte 0x020377B4
+_08107E38: .4byte gPlttBufferFaded
 	thumb_func_end AnimTask_RotateAuroraRingColors_Step
 
 	thumb_func_start AnimToTargetInSinWave
@@ -1421,7 +1421,7 @@ _081084F8:
 _08108500: .4byte gBattle_BG1_X
 _08108504: .4byte gBattle_BG1_Y
 _08108508: .4byte 0x03005B60
-_0810850C: .4byte 0x020377B4
+_0810850C: .4byte gPlttBufferFaded
 _08108510: .4byte AnimTask_CreateSurfWave_Step2
 	thumb_func_end AnimTask_CreateSurfWave_Step1
 

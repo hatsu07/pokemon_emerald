@@ -568,7 +568,7 @@ _0817B414:
 	.align 2, 0
 _0817B440: .4byte 0x03002360
 _0817B444: .4byte 0x02037C74
-_0817B448: .4byte 0x020373B4
+_0817B448: .4byte gPlttBufferUnfaded
 _0817B44C:
 	ldr r2, _0817B474
 	ldrh r1, [r2, #0x14]
@@ -589,7 +589,7 @@ _0817B456:
 	bl LoadPalette
 	b _0817B4E0
 	.align 2, 0
-_0817B474: .4byte 0x020373B4
+_0817B474: .4byte gPlttBufferUnfaded
 _0817B478:
 	ldr r0, _0817B4A8
 	ldr r2, [r0, #0x20]

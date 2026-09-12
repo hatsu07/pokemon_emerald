@@ -9711,8 +9711,8 @@ _081C4174: .4byte 0x020205AC
 _081C4178: .4byte 0x0203CBE8
 _081C417C: .4byte 0x000040D3
 _081C4180: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_081C4184: .4byte 0x020373B4
-_081C4188: .4byte 0x020377B4
+_081C4184: .4byte gPlttBufferUnfaded
+_081C4188: .4byte gPlttBufferFaded
 	thumb_func_end StopPokemonAnimations
 
 	thumb_func_start CreateMonMarkingsSprite

@@ -99,7 +99,7 @@ _080AA95C:
 	.align 2, 0
 _080AA964: .4byte Task_WeatherMain
 _080AA968: .4byte gFogPalette
-_080AA96C: .4byte 0x020375B4
+_080AA96C: .4byte gPlttBufferUnfaded + 0x200
 _080AA970: .4byte 0x04000008
 _080AA974: .4byte 0x020380F4
 _080AA978: .4byte 0x000006D5
@@ -927,8 +927,8 @@ _080AAF80:
 	b _080AB03A
 	.align 2, 0
 _080AAFB0: .4byte 0x03000F50
-_080AAFB4: .4byte 0x020373B4
-_080AAFB8: .4byte 0x020377B4
+_080AAFB4: .4byte gPlttBufferUnfaded
+_080AAFB8: .4byte gPlttBufferFaded
 _080AAFBC:
 	cmp r0, #2
 	beq _080AAFD0
@@ -1003,8 +1003,8 @@ _080AB03A:
 	blo _080AAF80
 	b _080AB12A
 	.align 2, 0
-_080AB048: .4byte 0x020377B4
-_080AB04C: .4byte 0x020373B4
+_080AB048: .4byte gPlttBufferFaded
+_080AB04C: .4byte gPlttBufferUnfaded
 _080AB050:
 	cmp r0, #0
 	bge _080AB118
@@ -1046,8 +1046,8 @@ _080AB06C:
 	b _080AB100
 	.align 2, 0
 _080AB09C: .4byte 0x03000F50
-_080AB0A0: .4byte 0x020373B4
-_080AB0A4: .4byte 0x020377B4
+_080AB0A0: .4byte gPlttBufferUnfaded
+_080AB0A4: .4byte gPlttBufferFaded
 _080AB0A8:
 	movs r7, #0
 	mov r0, sb
@@ -1103,8 +1103,8 @@ _080AB100:
 	b _080AB12A
 	.align 2, 0
 _080AB10C: .4byte gWeatherGammaShiftTable
-_080AB110: .4byte 0x020377B4
-_080AB114: .4byte 0x020373B4
+_080AB110: .4byte gPlttBufferFaded
+_080AB114: .4byte gPlttBufferUnfaded
 _080AB118:
 	lsls r1, r4, #5
 	ldr r0, _080AB13C
@@ -1124,8 +1124,8 @@ _080AB12A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB13C: .4byte 0x020373B4
-_080AB140: .4byte 0x020377B4
+_080AB13C: .4byte gPlttBufferUnfaded
+_080AB140: .4byte gPlttBufferFaded
 	thumb_func_end ApplyGammaShift
 
 	thumb_func_start ApplyGammaShiftWithBlend
@@ -1295,8 +1295,8 @@ _080AB270:
 	bx r0
 	.align 2, 0
 _080AB280: .4byte 0x02038554
-_080AB284: .4byte 0x020373B4
-_080AB288: .4byte 0x020377B4
+_080AB284: .4byte gPlttBufferUnfaded
+_080AB288: .4byte gPlttBufferFaded
 	thumb_func_end ApplyGammaShiftWithBlend
 
 	thumb_func_start ApplyDroughtGammaShiftWithBlend
@@ -1443,9 +1443,9 @@ _080AB386:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AB3A0: .4byte 0x020373B4
+_080AB3A0: .4byte gPlttBufferUnfaded
 _080AB3A4: .4byte gWeatherGammaShiftTable
-_080AB3A8: .4byte 0x020377B4
+_080AB3A8: .4byte gPlttBufferFaded
 	thumb_func_end ApplyDroughtGammaShiftWithBlend
 
 	thumb_func_start ApplyFogBlend
@@ -1565,8 +1565,8 @@ _080AB40C:
 	blo _080AB40C
 	b _080AB4AC
 	.align 2, 0
-_080AB490: .4byte 0x020373B4
-_080AB494: .4byte 0x020377B4
+_080AB490: .4byte gPlttBufferUnfaded
+_080AB494: .4byte gPlttBufferFaded
 _080AB498:
 	lsls r0, r4, #0x14
 	lsrs r0, r0, #0x10
@@ -1823,8 +1823,8 @@ _080AB64A:
 	strb r1, [r0]
 	b _080AB6E0
 	.align 2, 0
-_080AB668: .4byte 0x020377B4
-_080AB66C: .4byte 0x020373B4
+_080AB668: .4byte gPlttBufferFaded
+_080AB66C: .4byte gPlttBufferUnfaded
 _080AB670: .4byte 0x020380F4
 _080AB674: .4byte 0x000006C6
 _080AB678:
@@ -1976,7 +1976,7 @@ _080AB784:
 	b _080AB7F0
 	.align 2, 0
 _080AB79C: .4byte 0x000006CA
-_080AB7A0: .4byte 0x020377B4
+_080AB7A0: .4byte gPlttBufferFaded
 _080AB7A4: .4byte 0x000006C4
 _080AB7A8:
 	lsls r0, r4, #0x14
@@ -2000,8 +2000,8 @@ _080AB7A8:
 	bl BlendPalette
 	b _080AB7F0
 	.align 2, 0
-_080AB7D4: .4byte 0x020377B4
-_080AB7D8: .4byte 0x020373B4
+_080AB7D4: .4byte gPlttBufferFaded
+_080AB7D8: .4byte gPlttBufferUnfaded
 _080AB7DC: .4byte 0x02037C74
 _080AB7E0:
 	lsls r0, r4, #0x14

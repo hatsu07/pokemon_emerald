@@ -1598,8 +1598,8 @@ _080A8532:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A8560: .4byte 0x020373B4
-_080A8564: .4byte 0x020377B4
+_080A8560: .4byte gPlttBufferUnfaded
+_080A8564: .4byte gPlttBufferFaded
 _080A8568: .4byte 0x04000008
 _080A856C: .4byte 0x020380BE
 _080A8570: .4byte AnimTask_AttackerPunchWithTrace_Step

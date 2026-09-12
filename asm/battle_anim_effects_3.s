@@ -656,7 +656,7 @@ _0815A4E8:
 	bx r0
 	.align 2, 0
 _0815A4F4: .4byte 0x03005B60
-_0815A4F8: .4byte 0x020377B4
+_0815A4F8: .4byte gPlttBufferFaded
 _0815A4FC: .4byte 0x020380BE
 _0815A500: .4byte 0x0000FFFF
 	thumb_func_end SetPsychicBackground_Step
@@ -785,8 +785,8 @@ _0815A5DE:
 	bx r0
 	.align 2, 0
 _0815A5EC: .4byte 0x03005B60
-_0815A5F0: .4byte 0x020377B4
-_0815A5F4: .4byte 0x020373B4
+_0815A5F0: .4byte gPlttBufferFaded
+_0815A5F4: .4byte gPlttBufferUnfaded
 _0815A5F8: .4byte 0x020380BE
 _0815A5FC: .4byte 0x0000FFFF
 	thumb_func_end FadeScreenToWhite_Step

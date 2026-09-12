@@ -296,7 +296,7 @@ _080A9EE4:
 	strh r0, [r1]
 	b _080A9EF8
 	.align 2, 0
-_080A9EEC: .4byte 0x020377B4
+_080A9EEC: .4byte gPlttBufferFaded
 _080A9EF0: .4byte 0x000033F8
 _080A9EF4:
 	ldr r0, _080A9F00
@@ -306,7 +306,7 @@ _080A9EF8:
 	strh r0, [r3, #0x20]
 	b _080A9F10
 	.align 2, 0
-_080A9F00: .4byte 0x020377B4
+_080A9F00: .4byte gPlttBufferFaded
 _080A9F04:
 	ldr r1, _080A9F18
 	movs r0, #0
@@ -318,7 +318,7 @@ _080A9F10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A9F18: .4byte 0x020377B4
+_080A9F18: .4byte gPlttBufferFaded
 	thumb_func_end SpriteCB_PokemonLogoShine
 
 	thumb_func_start SpriteCB_PokemonLogoShine2

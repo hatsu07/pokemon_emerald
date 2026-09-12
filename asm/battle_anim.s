@@ -1504,7 +1504,7 @@ _080A3DD4: .4byte gBattle_BG1_X
 _080A3DD8: .4byte 0x020205AC
 _080A3DDC: .4byte 0x02039BD4
 _080A3DE0: .4byte gBattle_BG1_Y
-_080A3DE4: .4byte 0x020375B4
+_080A3DE4: .4byte gPlttBufferUnfaded + 0x200
 _080A3DE8: .4byte 0x04000008
 _080A3DEC:
 	adds r0, r6, #0
@@ -1671,7 +1671,7 @@ _080A3F4C: .4byte gBattlerSpriteIds
 _080A3F50: .4byte gBattle_BG2_X
 _080A3F54: .4byte 0x020205AC
 _080A3F58: .4byte gBattle_BG2_Y
-_080A3F5C: .4byte 0x020375B4
+_080A3F5C: .4byte gPlttBufferUnfaded + 0x200
 _080A3F60: .4byte 0x05000120
 _080A3F64: .4byte 0x04000008
 	thumb_func_end MoveBattlerSpriteToBG
@@ -1911,7 +1911,7 @@ _080A411C: .4byte 0x03005B60
 _080A4120: .4byte 0x020205AC
 _080A4124: .4byte gBattle_BG1_X
 _080A4128: .4byte gBattle_BG1_Y
-_080A412C: .4byte 0x020379B4
+_080A412C: .4byte gPlttBufferFaded + 0x200
 _080A4130: .4byte 0xFFFFFE00
 _080A4134: .4byte 0x04000008
 _080A4138:
@@ -1941,7 +1941,7 @@ _080A415E:
 	.align 2, 0
 _080A4168: .4byte gBattle_BG2_X
 _080A416C: .4byte gBattle_BG2_Y
-_080A4170: .4byte 0x020379B4
+_080A4170: .4byte gPlttBufferFaded + 0x200
 _080A4174: .4byte 0x04000008
 	thumb_func_end task_pA_ma0A_obj_to_bg_pal
 

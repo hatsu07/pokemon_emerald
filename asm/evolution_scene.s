@@ -345,7 +345,7 @@ _0813DE60: .4byte 0x020205AC
 _0813DE64: .4byte SpriteCallbackDummy_2
 _0813DE68: .4byte Task_EvolutionScene
 _0813DE6C: .4byte 0x03005B60
-_0813DE70: .4byte 0x020373F4
+_0813DE70: .4byte gPlttBufferUnfaded + 0x40
 _0813DE74: .4byte EvoDummyFunc
 _0813DE78: .4byte VBlankCB_EvolutionScene
 _0813DE7C: .4byte CB2_EvolutionSceneUpdate
@@ -1639,7 +1639,7 @@ _0813E9EE:
 	adds r1, r1, r0
 	b _0813ED1A
 	.align 2, 0
-_0813EA20: .4byte 0x020373F4
+_0813EA20: .4byte gPlttBufferUnfaded + 0x40
 _0813EA24: .4byte 0x0203A84C
 _0813EA28: .4byte 0x03005B60
 .LTask_EvolutionScene_Case13:
@@ -2948,7 +2948,7 @@ _0813F56E:
 	.align 2, 0
 _0813F594: .4byte 0x0203A84C
 _0813F598: .4byte 0x03005B60
-_0813F59C: .4byte 0x020373F4
+_0813F59C: .4byte gPlttBufferUnfaded + 0x40
 .LTask_TradeEvolutionScene_Case12:
 	bl IsCryFinished
 	lsls r0, r0, #0x18

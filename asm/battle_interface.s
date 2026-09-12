@@ -4554,7 +4554,7 @@ _080740EA:
 	.align 2, 0
 _080740F8: .4byte 0x020205AC
 _080740FC: .4byte sStatusIconColors
-_08074100: .4byte 0x020375B4
+_08074100: .4byte gPlttBufferUnfaded + 0x200
 _08074104: .4byte 0x05000200
 _08074108: .4byte 0x06010000
 _0807410C: .4byte 0x04000018

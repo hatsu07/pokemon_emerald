@@ -1469,7 +1469,7 @@ _080996C6:
 	bl FadeScreen
 	b _080996FA
 	.align 2, 0
-_080996DC: .4byte 0x020373B4
+_080996DC: .4byte gPlttBufferUnfaded
 _080996E0: .4byte 0x02037C88
 _080996E4: .4byte 0x04000100
 _080996E8:
@@ -1490,7 +1490,7 @@ _080996FA:
 	bx r1
 	.align 2, 0
 _0809970C: .4byte 0x02037C88
-_08099710: .4byte 0x020373B4
+_08099710: .4byte gPlttBufferUnfaded
 _08099714: .4byte 0x04000100
 _08099718: .4byte IsPaletteNotActive
 	thumb_func_end ScrCmd_fadescreenswapbuffers

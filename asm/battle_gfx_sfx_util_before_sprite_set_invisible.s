@@ -1556,8 +1556,8 @@ _0805D97C: .4byte gBattleStruct
 _0805D980: .4byte gBattleMonForms
 _0805D984: .4byte gBattleSpritesDataPtr
 _0805D988: .4byte 0x00007FFF
-_0805D98C: .4byte 0x020377B4
-_0805D990: .4byte 0x020373B4
+_0805D98C: .4byte gPlttBufferFaded
+_0805D990: .4byte gPlttBufferUnfaded
 _0805D994: .4byte 0x04000008
 	thumb_func_end BattleLoadOpponentMonSpriteGfx
 
@@ -1757,8 +1757,8 @@ _0805DB30: .4byte gBattleStruct
 _0805DB34: .4byte gBattleMonForms
 _0805DB38: .4byte gBattleSpritesDataPtr
 _0805DB3C: .4byte 0x00007FFF
-_0805DB40: .4byte 0x020377B4
-_0805DB44: .4byte 0x020373B4
+_0805DB40: .4byte gPlttBufferFaded
+_0805DB44: .4byte gPlttBufferUnfaded
 _0805DB48: .4byte 0x04000008
 	thumb_func_end BattleLoadPlayerMonSpriteGfx
 
@@ -2513,8 +2513,8 @@ _0805E11C: .4byte gBattleSpritesDataPtr
 _0805E120: .4byte gBattleStruct
 _0805E124: .4byte gBattleMonForms
 _0805E128: .4byte 0x00007FFF
-_0805E12C: .4byte 0x020377B4
-_0805E130: .4byte 0x020373B4
+_0805E12C: .4byte gPlttBufferFaded
+_0805E130: .4byte gPlttBufferUnfaded
 _0805E134: .4byte 0x04000008
 _0805E138:
 	bl IsContest
@@ -2824,8 +2824,8 @@ _0805E3D8: .4byte gMonFrontPicAnimTable
 _0805E3DC: .4byte gBattleStruct
 _0805E3E0: .4byte gBattleMonForms
 _0805E3E4: .4byte 0x00007FFF
-_0805E3E8: .4byte 0x020377B4
-_0805E3EC: .4byte 0x020373B4
+_0805E3E8: .4byte gPlttBufferFaded
+_0805E3EC: .4byte gPlttBufferUnfaded
 _0805E3F0: .4byte 0x04000008
 _0805E3F4: .4byte gBattleSpritesDataPtr
 	thumb_func_end HandleSpeciesGfxDataChange

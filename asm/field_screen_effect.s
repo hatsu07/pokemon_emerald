@@ -18,7 +18,7 @@ palette_bg_faded_fill_white: @ 0x080AE8F8
 	bx r0
 	.align 2, 0
 _080AE910: .4byte 0x7FFF7FFF
-_080AE914: .4byte 0x020377B4
+_080AE914: .4byte gPlttBufferFaded
 _080AE918: .4byte 0x01000100
 	thumb_func_end palette_bg_faded_fill_white
 
@@ -36,7 +36,7 @@ palette_bg_faded_fill_black: @ 0x080AE91C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE934: .4byte 0x020377B4
+_080AE934: .4byte gPlttBufferFaded
 _080AE938: .4byte 0x01000100
 	thumb_func_end palette_bg_faded_fill_black
 

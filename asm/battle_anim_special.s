@@ -555,7 +555,7 @@ _081706F0: .4byte 0x03005AD0
 _081706F4: .4byte 0x020205AC
 _081706F8: .4byte 0x0000D709
 _081706FC: .4byte 0x0000D70A
-_08170700: .4byte 0x020373B4
+_08170700: .4byte gPlttBufferUnfaded
 	thumb_func_end LoadHealthboxPalsForLevelUp
 
 	thumb_func_start AnimTask_LoadHealthboxPalsForLevelUp

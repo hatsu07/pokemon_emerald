@@ -5243,7 +5243,7 @@ _081018BC:
 	strh r0, [r4, #0x2e]
 	b _08101912
 	.align 2, 0
-_081018CC: .4byte 0x020377B4
+_081018CC: .4byte gPlttBufferFaded
 _081018D0:
 	ldrh r0, [r4, #0x3a]
 	adds r0, #1
@@ -6228,7 +6228,7 @@ _08101FF4:
 	b _08102064
 	.align 2, 0
 _08102050: .4byte 0x00007FFF
-_08102054: .4byte 0x020375C4
+_08102054: .4byte gPlttBufferUnfaded + 0x210
 _08102058: .4byte 0x00000101
 _0810205C:
 	cmp r0, #0
@@ -8313,7 +8313,7 @@ _08102FC8:
 	b _08103082
 	.align 2, 0
 _08102FDC: .4byte 0x00007FBB
-_08102FE0: .4byte 0x020377B4
+_08102FE0: .4byte gPlttBufferFaded
 _08102FE4:
 	ldr r0, _0810302C
 	ldrb r1, [r0, #7]
@@ -8663,7 +8663,7 @@ _0810325C:
 _08103294: .4byte 0x03005B60
 _08103298: .4byte 0x00002771
 _0810329C: .4byte 0x020205AC
-_081032A0: .4byte 0x020373B4
+_081032A0: .4byte gPlttBufferUnfaded
 _081032A4:
 	lsls r2, r0, #4
 	adds r2, r2, r0
@@ -8965,7 +8965,7 @@ _081034CA:
 	bx r0
 	.align 2, 0
 _081034E8: .4byte gMusicNotePaletteVariants
-_081034EC: .4byte 0x020377B4
+_081034EC: .4byte gPlttBufferFaded
 	thumb_func_end AnimTask_MusicNotesRainbowBlend
 
 	thumb_func_start AnimTask_MusicNotesClearRainbowBlend

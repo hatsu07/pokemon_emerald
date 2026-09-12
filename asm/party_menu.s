@@ -760,7 +760,7 @@ _081B032C: .4byte 0x0203CBB0
 	b _081B0376
 	.align 2, 0
 _081B0350: .4byte gPartyMenuBg_Pal
-_081B0354: .4byte 0x020373B4
+_081B0354: .4byte gPlttBufferUnfaded
 _081B0358: .4byte 0x0203CB90
 .LAllocPartyMiscGfx_Case3:
 	movs r0, #4
@@ -827,8 +827,8 @@ PartyPaletteBufferCopy: @ 0x081B0398
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B03C4: .4byte 0x02037414
-_081B03C8: .4byte 0x020377B4
+_081B03C4: .4byte gPlttBufferUnfaded + 0x60
+_081B03C8: .4byte gPlttBufferFaded
 	thumb_func_end PartyPaletteBufferCopy
 
 	thumb_func_start FreePartyPointers

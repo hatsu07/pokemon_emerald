@@ -359,7 +359,7 @@ CopyPaletteIntoBufferUnfaded: @ 0x081C7104
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7118: .4byte 0x020373B4
+_081C7118: .4byte gPlttBufferUnfaded
 	thumb_func_end CopyPaletteIntoBufferUnfaded
 
 	thumb_func_start Pokenav_AllocAndLoadPalettes
@@ -413,7 +413,7 @@ PokenavFillPalette: @ 0x081C7150
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7174: .4byte 0x020379B4
+_081C7174: .4byte gPlttBufferFaded + 0x200
 _081C7178: .4byte 0x01000010
 	thumb_func_end PokenavFillPalette
 

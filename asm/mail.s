@@ -436,10 +436,10 @@ _08121860: .4byte 0x02039E00
 	strh r0, [r5, #0x16]
 	b _08121A44
 	.align 2, 0
-_08121920: .4byte 0x020373B4
+_08121920: .4byte gPlttBufferUnfaded
 _08121924: .4byte gMailData_0857AEE4
 _08121928: .4byte 0x02039E00
-_0812192C: .4byte 0x020377B4
+_0812192C: .4byte gPlttBufferFaded
 _08121930: .4byte gMailData_0857AEDC
 _08121934: .4byte 0x03005AF0
 .LMailReadBuildGraphics_Case13:

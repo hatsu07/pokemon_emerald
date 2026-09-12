@@ -1709,8 +1709,8 @@ RestoreButtonColor: @ 0x080E3018
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3038: .4byte 0x020377B4
-_080E303C: .4byte 0x020373B4
+_080E3038: .4byte gPlttBufferFaded
+_080E303C: .4byte gPlttBufferUnfaded
 	thumb_func_end RestoreButtonColor
 
 	thumb_func_start StartButtonFlash

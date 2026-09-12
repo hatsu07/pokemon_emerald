@@ -1658,8 +1658,8 @@ _08030150:
 	str r1, [r0]
 	b _08030250
 	.align 2, 0
-_0803016C: .4byte 0x020373B4
-_08030170: .4byte 0x020377B4
+_0803016C: .4byte gPlttBufferUnfaded
+_08030170: .4byte gPlttBufferFaded
 _08030174: .4byte 0x03005B60
 _08030178: .4byte Task_NewGameBirchSpeech_Init
 .LTask_HandleMainMenuAPressed_Case1:
@@ -1671,8 +1671,8 @@ _08030178: .4byte Task_NewGameBirchSpeech_Init
 	ldr r0, _08030194
 	b _080301C2
 	.align 2, 0
-_0803018C: .4byte 0x020373B4
-_08030190: .4byte 0x020377B4
+_0803018C: .4byte gPlttBufferUnfaded
+_08030190: .4byte gPlttBufferFaded
 _08030194: .4byte CB2_ContinueSavedGame
 _08030198:
 	ldr r0, _080301A4
@@ -1751,9 +1751,9 @@ _080301D0: .4byte c2_ereader
 	.align 2, 0
 _0803023C: .4byte 0x03005B60
 _08030240: .4byte Task_DisplayMainMenuInvalidActionError
-_08030244: .4byte 0x020373B4
+_08030244: .4byte gPlttBufferUnfaded
 _08030248: .4byte 0x00007FFF
-_0803024C: .4byte 0x020377B4
+_0803024C: .4byte gPlttBufferFaded
 _08030250:
 	bl FreeAllWindowBuffers
 	cmp r7, #2

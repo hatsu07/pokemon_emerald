@@ -2606,8 +2606,8 @@ _080A6DEC:
 	bge _080A6DEC
 	b _080A6E60
 	.align 2, 0
-_080A6E44: .4byte 0x020373B4
-_080A6E48: .4byte 0x020377B4
+_080A6E44: .4byte gPlttBufferUnfaded
+_080A6E48: .4byte gPlttBufferFaded
 _080A6E4C: .4byte 0xFFFFFC1F
 _080A6E50:
 	lsls r1, r0, #1
@@ -2622,8 +2622,8 @@ _080A6E60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6E68: .4byte 0x020373B4
-_080A6E6C: .4byte 0x020377B4
+_080A6E68: .4byte gPlttBufferUnfaded
+_080A6E6C: .4byte gPlttBufferFaded
 _080A6E70: .4byte 0x04000008
 	thumb_func_end SetGreyscaleOrOriginalPalette
 

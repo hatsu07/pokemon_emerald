@@ -3544,7 +3544,7 @@ _08190278: .4byte gDomeTourneyTree_Pal
 _0819027C: .4byte gDomeTourneyTreeButtons_Pal
 _08190280: .4byte gBattleWindowTextPalette
 _08190284: .4byte gDomeTourneyMatchCardBg_Pal
-_08190288: .4byte 0x020377B4
+_08190288: .4byte gPlttBufferFaded
 _0819028C: .4byte 0x05000100
 _08190290:
 	ldr r0, _081902F4
@@ -11248,7 +11248,7 @@ _08194040: .4byte gDomeTourneyLineUp_Tilemap
 _08194044: .4byte gDomeTourneyTree_Pal
 _08194048: .4byte gDomeTourneyTreeButtons_Pal
 _0819404C: .4byte gBattleWindowTextPalette
-_08194050: .4byte 0x020377B4
+_08194050: .4byte gPlttBufferFaded
 _08194054: .4byte 0x05000100
 _08194058: .4byte 0x03005B60
 .LTask_ShowTourneyTree_Case3:

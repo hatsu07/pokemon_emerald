@@ -1323,9 +1323,9 @@ _081CB438:
 _081CB440: .4byte 0x03005B68
 _081CB444: .4byte gSineTable
 _081CB448: .4byte sMatchCallPokeball_Pal
-_081CB44C: .4byte 0x02037454
+_081CB44C: .4byte gPlttBufferUnfaded + 0xA0
 _081CB450: .4byte 0x02037C74
-_081CB454: .4byte 0x02037854
+_081CB454: .4byte gPlttBufferFaded + 0xA0
 _081CB458: .4byte 0x04000008
 	thumb_func_end Task_FlashPokeballIcons
 

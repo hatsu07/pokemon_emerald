@@ -1983,7 +1983,7 @@ _08117E4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08117E5C: .4byte 0x020377B4
+_08117E5C: .4byte gPlttBufferFaded
 	thumb_func_end SetPalettesToColor
 
 	thumb_func_start AnimTask_BlendNonAttackerPalettes
@@ -2890,7 +2890,7 @@ _0811854C:
 _0811857C: .4byte 0x020380D7
 _08118580: .4byte gMonSpritesGfxPtr
 _08118584: .4byte 0x020380BE
-_08118588: .4byte 0x020373B4
+_08118588: .4byte gPlttBufferUnfaded
 	thumb_func_end AnimTask_CopyPalUnfadedToBackup
 
 	thumb_func_start AnimTask_CopyPalUnfadedFromBackup
@@ -2969,7 +2969,7 @@ _081185E8:
 	bx r0
 	.align 2, 0
 _08118618: .4byte 0x020380D7
-_0811861C: .4byte 0x020373B4
+_0811861C: .4byte gPlttBufferUnfaded
 _08118620: .4byte gMonSpritesGfxPtr
 _08118624: .4byte 0x020380BE
 	thumb_func_end AnimTask_CopyPalUnfadedFromBackup
@@ -3041,8 +3041,8 @@ _08118684:
 	bx r0
 	.align 2, 0
 _081186A4: .4byte 0x020380D7
-_081186A8: .4byte 0x020373B4
-_081186AC: .4byte 0x020377B4
+_081186A8: .4byte gPlttBufferUnfaded
+_081186AC: .4byte gPlttBufferFaded
 	thumb_func_end AnimTask_CopyPalFadedToUnfaded
 
 	thumb_func_start AnimTask_IsContest

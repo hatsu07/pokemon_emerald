@@ -1415,8 +1415,8 @@ Task_Hof_HandlePaletteOnExit: @ 0x08173E44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173E84: .4byte 0x020377B4
-_08173E88: .4byte 0x020373B4
+_08173E84: .4byte gPlttBufferFaded
+_08173E88: .4byte gPlttBufferUnfaded
 _08173E8C: .4byte 0x03005B60
 _08173E90: .4byte Task_Hof_HandleExit
 	thumb_func_end Task_Hof_HandlePaletteOnExit
@@ -2410,8 +2410,8 @@ Task_HofPC_HandlePaletteOnExit: @ 0x0817467C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081746BC: .4byte 0x020377B4
-_081746C0: .4byte 0x020373B4
+_081746BC: .4byte gPlttBufferFaded
+_081746C0: .4byte gPlttBufferUnfaded
 _081746C4: .4byte gDecompressionBuffer
 _081746C8: .4byte gHallOfFameData_085C6790
 _081746CC: .4byte 0x03005B60

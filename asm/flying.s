@@ -160,7 +160,7 @@ _0810E7E0:
 	bx r0
 	.align 2, 0
 _0810E7E8: .4byte 0x03005B60
-_0810E7EC: .4byte 0x020377B4
+_0810E7EC: .4byte gPlttBufferFaded
 _0810E7F0: .4byte 0x00000107
 _0810E7F4: .4byte 0x00000101
 	thumb_func_end AnimTask_AnimateGustTornadoPalette_Step

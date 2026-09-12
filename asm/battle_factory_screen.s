@@ -346,7 +346,7 @@ _0819A400: .4byte 0x0203CB00
 _0819A404: .4byte gBattleFactoryScreenData_085DBAD8
 _0819A408: .4byte gBattleFactoryScreenData_085DBC74
 _0819A40C: .4byte 0x03001278
-_0819A410: .4byte 0x020373B4
+_0819A410: .4byte gPlttBufferUnfaded
 _0819A414: .4byte gBattleFactoryScreenData_085DBB18
 _0819A418: .4byte 0x03002360
 .LCB2_InitSelectScreen_Case3:
@@ -1226,8 +1226,8 @@ _0819AAD6:
 	strh r0, [r6, #8]
 	b _0819ABF0
 	.align 2, 0
-_0819AAFC: .4byte 0x020373B4
-_0819AB00: .4byte 0x020377B4
+_0819AAFC: .4byte gPlttBufferUnfaded
+_0819AB00: .4byte gPlttBufferFaded
 _0819AB04:
 	ldr r0, _0819AB6C
 	ldrb r1, [r0, #7]
@@ -1338,7 +1338,7 @@ _0819ABF0:
 	bx r0
 	.align 2, 0
 _0819ABF8: .4byte 0x03001278
-_0819ABFC: .4byte 0x020373B4
+_0819ABFC: .4byte gPlttBufferUnfaded
 _0819AC00: .4byte 0x0203CB08
 _0819AC04: .4byte CB2_InitSelectScreen
 	thumb_func_end Task_FromSelectScreenToSummaryScreen
@@ -1812,8 +1812,8 @@ _0819AFE4:
 	.align 2, 0
 _0819AFEC: .4byte 0x02037C74
 _0819AFF0: .4byte 0x03001278
-_0819AFF4: .4byte 0x020377B4
-_0819AFF8: .4byte 0x020373B4
+_0819AFF4: .4byte gPlttBufferFaded
+_0819AFF8: .4byte gPlttBufferUnfaded
 .LTask_HandleSelectionScreenMenu_Case11:
 	bl Select_ShowMenuOptions
 	ldr r0, _0819B014
@@ -4692,7 +4692,7 @@ _0819C6D8:
 	bx r0
 	.align 2, 0
 _0819C6E0: .4byte 0x03001280
-_0819C6E4: .4byte 0x020373B4
+_0819C6E4: .4byte gPlttBufferUnfaded
 _0819C6E8: .4byte gPlayerParty
 _0819C6EC: .4byte CB2_InitSwapScreen
 	thumb_func_end Task_FromSwapScreenToSummaryScreen
@@ -5557,7 +5557,7 @@ _0819CD96:
 	strh r0, [r4, #8]
 	b _0819CE00
 	.align 2, 0
-_0819CDA0: .4byte 0x02037594
+_0819CDA0: .4byte gPlttBufferUnfaded + 0x1E0
 _0819CDA4:
 	ldr r2, _0819CE08
 	ldr r0, [r2]
@@ -5612,8 +5612,8 @@ _0819CE00:
 	bx r0
 	.align 2, 0
 _0819CE08: .4byte 0x03001280
-_0819CE0C: .4byte 0x020373B4
-_0819CE10: .4byte 0x020377B4
+_0819CE0C: .4byte gPlttBufferUnfaded
+_0819CE10: .4byte gPlttBufferFaded
 	thumb_func_end Task_SwapFadeSpeciesName2
 
 	thumb_func_start Swap_Task_SlideCycleBalls
@@ -6613,7 +6613,7 @@ _0819D5B2:
 	strh r0, [r4, #8]
 	b _0819D6C0
 	.align 2, 0
-_0819D5D4: .4byte 0x020377B4
+_0819D5D4: .4byte gPlttBufferFaded
 _0819D5D8: .4byte gBattleFactoryScreenData_085D9C38
 .LSwap_Task_ScreenInfoTransitionIn_Case3:
 	movs r0, #0x80
@@ -9361,7 +9361,7 @@ Swap_PrintMonSpecies2: @ 0x0819EBF0
 	.align 2, 0
 _0819EC18: .4byte gBattleFactoryScreenData_085DC1C4
 _0819EC1C: .4byte 0x03001280
-_0819EC20: .4byte 0x020377B4
+_0819EC20: .4byte gPlttBufferFaded
 _0819EC24:
 	add r1, sp, #0xc
 	ldrh r0, [r2, #0x24]
@@ -9521,8 +9521,8 @@ Swap_PrintMonSpecies3: @ 0x0819ED38
 	b _0819EDA8
 	.align 2, 0
 _0819ED78: .4byte gBattleFactoryScreenData_085DC1C4
-_0819ED7C: .4byte 0x02037594
-_0819ED80: .4byte 0x02037974
+_0819ED7C: .4byte gPlttBufferUnfaded + 0x1E0
+_0819ED80: .4byte gPlttBufferFaded + 0x1C0
 _0819ED84: .4byte 0x03001280
 _0819ED88: .4byte gBattleFactoryScreenData_085DC1D1
 _0819ED8C: .4byte gText_SwapAction

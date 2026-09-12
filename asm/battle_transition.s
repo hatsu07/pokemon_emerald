@@ -207,8 +207,8 @@ Transition_Phase1: @ 0x081460A0
 	movs r0, #1
 	b _081460EA
 	.align 2, 0
-_081460CC: .4byte 0x020377B4
-_081460D0: .4byte 0x020373B4
+_081460CC: .4byte gPlttBufferFaded
+_081460D0: .4byte gPlttBufferUnfaded
 _081460D4: .4byte 0x04000100
 _081460D8: .4byte gBattleTransitionTasksIntro
 _081460DC:
@@ -9731,8 +9731,8 @@ _0814A99C:
 	bls _0814A99C
 	b _0814AA0C
 	.align 2, 0
-_0814A9B4: .4byte 0x020373B4
-_0814A9B8: .4byte 0x020377B4
+_0814A9B4: .4byte gPlttBufferUnfaded
+_0814A9B8: .4byte gPlttBufferFaded
 _0814A9BC:
 	ldr r0, _0814A9CC
 	movs r1, #0x10

@@ -32,8 +32,8 @@ LoadCompressedPalette: @ 0x080A11BC
 	bx r0
 	.align 2, 0
 _080A11F4: .4byte 0x02037C88
-_080A11F8: .4byte 0x020373B4
-_080A11FC: .4byte 0x020377B4
+_080A11F8: .4byte gPlttBufferUnfaded
+_080A11FC: .4byte gPlttBufferFaded
 	thumb_func_end LoadCompressedPalette
 
 	thumb_func_start LoadPalette
@@ -60,8 +60,8 @@ LoadPalette: @ 0x080A1200
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1230: .4byte 0x020373B4
-_080A1234: .4byte 0x020377B4
+_080A1230: .4byte gPlttBufferUnfaded
+_080A1234: .4byte gPlttBufferFaded
 	thumb_func_end LoadPalette
 
 	thumb_func_start FillPalette
@@ -100,8 +100,8 @@ FillPalette: @ 0x080A1238
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1280: .4byte 0x020373B4
-_080A1284: .4byte 0x020377B4
+_080A1280: .4byte gPlttBufferUnfaded
+_080A1284: .4byte gPlttBufferFaded
 	thumb_func_end FillPalette
 
 	thumb_func_start TransferPlttBuffer
@@ -144,7 +144,7 @@ _080A12CA:
 	bx r0
 	.align 2, 0
 _080A12D0: .4byte 0x02037C74
-_080A12D4: .4byte 0x020377B4
+_080A12D4: .4byte gPlttBufferFaded
 _080A12D8: .4byte 0x040000D4
 _080A12DC: .4byte 0x80000200
 _080A12E0: .4byte 0x02037C84
@@ -245,8 +245,8 @@ _080A136C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1390: .4byte 0x020373B4
-_080A1394: .4byte 0x020377B4
+_080A1390: .4byte gPlttBufferUnfaded
+_080A1394: .4byte gPlttBufferFaded
 _080A1398: .4byte 0x000001FF
 	thumb_func_end ReadPlttIntoBuffers
 
@@ -408,7 +408,7 @@ _080A14C8:
 	bx r1
 	.align 2, 0
 _080A14D4: .4byte 0x02037C74
-_080A14D8: .4byte 0x020377B4
+_080A14D8: .4byte gPlttBufferFaded
 _080A14DC: .4byte 0x04000100
 _080A14E0: .4byte 0x02037C84
 	thumb_func_end BeginNormalPaletteFade
@@ -497,7 +497,7 @@ _080A1572:
 	bl unused_sub_80A1CDC
 	b _080A158C
 	.align 2, 0
-_080A1584: .4byte 0x02037BB4
+_080A1584: .4byte sPaletteStructs
 _080A1588:
 	subs r0, #1
 	strb r0, [r4, #8]
@@ -590,8 +590,8 @@ _080A15D8:
 	blo _080A15D8
 	b _080A168C
 	.align 2, 0
-_080A1630: .4byte 0x020373B4
-_080A1634: .4byte 0x020377B4
+_080A1630: .4byte gPlttBufferUnfaded
+_080A1634: .4byte gPlttBufferFaded
 _080A1638: .4byte 0x000003FF
 _080A163C: .4byte 0xFFE007FF
 _080A1640:
@@ -692,7 +692,7 @@ _080A16DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A16F8: .4byte 0x020377B4
+_080A16F8: .4byte gPlttBufferFaded
 _080A16FC: .4byte 0x000003FF
 _080A1700: .4byte 0xFFE007FF
 _080A1704: .4byte 0xFFFFF01F
@@ -796,7 +796,7 @@ _080A17BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A17C4: .4byte 0x020377B4
+_080A17C4: .4byte gPlttBufferFaded
 	thumb_func_end unused_sub_80A1E40
 
 	thumb_func_start unused_sub_80A1F00
@@ -903,7 +903,7 @@ ResetPaletteStruct: @ 0x080A183C
 	strb r0, [r1, #9]
 	bx lr
 	.align 2, 0
-_080A1884: .4byte 0x02037BB4
+_080A1884: .4byte sPaletteStructs
 _080A1888: .4byte sDummyPaletteStructTemplate
 _080A188C: .4byte 0xFFFFF803
 _080A1890: .4byte 0xFFE007FF
@@ -994,7 +994,7 @@ _080A1934:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1938: .4byte 0x02037BB4
+_080A1938: .4byte sPaletteStructs
 	thumb_func_end PaletteStruct_SetUnusedFlag
 
 	thumb_func_start PaletteStruct_ClearUnusedFlag
@@ -1021,7 +1021,7 @@ _080A1962:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1968: .4byte 0x02037BB4
+_080A1968: .4byte sPaletteStructs
 	thumb_func_end PaletteStruct_ClearUnusedFlag
 
 	thumb_func_start GetPaletteNumByUid
@@ -1043,7 +1043,7 @@ _080A1976:
 	adds r0, r1, #0
 	b _080A199C
 	.align 2, 0
-_080A198C: .4byte 0x02037BB4
+_080A198C: .4byte sPaletteStructs
 _080A1990:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -1271,7 +1271,7 @@ _080A1B1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1B24: .4byte 0x020377B4
+_080A1B24: .4byte gPlttBufferFaded
 	thumb_func_end InvertPlttBuffer
 
 	thumb_func_start TintPlttBuffer
@@ -1383,7 +1383,7 @@ _080A1BE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1BF4: .4byte 0x020377B4
+_080A1BF4: .4byte gPlttBufferFaded
 _080A1BF8: .4byte 0xFFFFFC1F
 	thumb_func_end TintPlttBuffer
 
@@ -1436,8 +1436,8 @@ _080A1C46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1C50: .4byte 0x020377B4
-_080A1C54: .4byte 0x020373B4
+_080A1C50: .4byte gPlttBufferFaded
+_080A1C54: .4byte gPlttBufferUnfaded
 	thumb_func_end UnfadePlttBuffer
 
 	thumb_func_start BeginFastPaletteFade
@@ -1521,7 +1521,7 @@ _080A1CE4:
 	bx r0
 	.align 2, 0
 _080A1CF0: .4byte 0x02037C74
-_080A1CF4: .4byte 0x020377B4
+_080A1CF4: .4byte gPlttBufferFaded
 _080A1CF8: .4byte 0x01000200
 _080A1CFC: .4byte 0x00007FFF
 	thumb_func_end BeginFastPaletteFadeInternal
@@ -1669,8 +1669,8 @@ _080A1DE4:
 	blo _080A1D7E
 	b _080A1F5C
 	.align 2, 0
-_080A1E04: .4byte 0x020373B4
-_080A1E08: .4byte 0x020377B4
+_080A1E04: .4byte gPlttBufferUnfaded
+_080A1E08: .4byte gPlttBufferFaded
 _080A1E0C:
 	adds r7, r2, #0
 	cmp r7, sl
@@ -1725,7 +1725,7 @@ _080A1E4E:
 	blo _080A1E14
 	b _080A1F5C
 	.align 2, 0
-_080A1E6C: .4byte 0x020377B4
+_080A1E6C: .4byte gPlttBufferFaded
 _080A1E70:
 	adds r7, r2, #0
 	cmp r7, sl
@@ -1795,8 +1795,8 @@ _080A1ED0:
 	blo _080A1E76
 	b _080A1F5C
 	.align 2, 0
-_080A1EF0: .4byte 0x020373B4
-_080A1EF4: .4byte 0x020377B4
+_080A1EF0: .4byte gPlttBufferUnfaded
+_080A1EF4: .4byte gPlttBufferFaded
 _080A1EF8:
 	adds r7, r2, #0
 	cmp r7, sl
@@ -1873,7 +1873,7 @@ _080A1F5C:
 	ldrb r0, [r1, #7]
 	b _080A2058
 	.align 2, 0
-_080A1F84: .4byte 0x020377B4
+_080A1F84: .4byte gPlttBufferFaded
 _080A1F88: .4byte 0x02037C74
 _080A1F8C:
 	ldr r2, _080A1FA8
@@ -1940,8 +1940,8 @@ _080A1FFE:
 	bl CpuSet
 	b _080A2040
 	.align 2, 0
-_080A200C: .4byte 0x020373B4
-_080A2010: .4byte 0x020377B4
+_080A200C: .4byte gPlttBufferUnfaded
+_080A2010: .4byte gPlttBufferFaded
 _080A2014: .4byte 0x04000100
 _080A2018:
 	movs r0, #1
@@ -1953,7 +1953,7 @@ _080A2018:
 	bl CpuSet
 	b _080A2040
 	.align 2, 0
-_080A202C: .4byte 0x020377B4
+_080A202C: .4byte gPlttBufferFaded
 _080A2030: .4byte 0x05000100
 _080A2034:
 	str r1, [sp, #4]
@@ -1987,7 +1987,7 @@ _080A205A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A206C: .4byte 0x020377B4
+_080A206C: .4byte gPlttBufferFaded
 _080A2070: .4byte 0x05000100
 _080A2074: .4byte 0x02037C74
 	thumb_func_end UpdateFastPaletteFade
@@ -2382,8 +2382,8 @@ BlendPalettesUnfaded: @ 0x080A2324
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2348: .4byte 0x020373B4
-_080A234C: .4byte 0x020377B4
+_080A2348: .4byte gPlttBufferUnfaded
+_080A234C: .4byte gPlttBufferFaded
 _080A2350: .4byte 0x040000D4
 _080A2354: .4byte 0x84000100
 	thumb_func_end BlendPalettesUnfaded

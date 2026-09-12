@@ -125,8 +125,8 @@ _080355B2:
 	.align 2, 0
 _080355B8: .4byte gBattleWindowTextPalette
 _080355BC: .4byte 0x02022C90
-_080355C0: .4byte 0x020373B4
-_080355C4: .4byte 0x020378A0
+_080355C0: .4byte gPlttBufferUnfaded
+_080355C4: .4byte gPlttBufferFaded + 0xEC
 	thumb_func_end LoadBattleMenuWindowGfx
 
 	thumb_func_start DrawMainBattleBackground
@@ -1050,9 +1050,9 @@ _08035D28:
 	b _08035F9C
 	.align 2, 0
 _08035DA4: .4byte 0x00002710
-_08035DA8: .4byte 0x020373B4
+_08035DA8: .4byte gPlttBufferUnfaded
 _08035DAC: .4byte 0x0000021E
-_08035DB0: .4byte 0x020377B4
+_08035DB0: .4byte gPlttBufferFaded
 _08035DB4: .4byte 0x00007FFF
 _08035DB8: .4byte sVsLetter_V_SpriteTemplate
 _08035DBC: .4byte gBattleStruct

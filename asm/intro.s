@@ -563,7 +563,7 @@ _0816CEF4: .4byte sSpriteSheet_FlygonSilhouette
 _0816CEF8: .4byte sSpritePalettes_Intro1
 _0816CEFC: .4byte sSpriteSheet_Sparkle
 _0816CF00: .4byte sSpritePalette_Sparkle
-_0816CF04: .4byte 0x020375B4
+_0816CF04: .4byte gPlttBufferUnfaded + 0x200
 _0816CF08: .4byte 0x03005B60
 _0816CF0C: .4byte Task_IntroFadeIn
 	thumb_func_end Task_IntroLoadPart1Graphics
@@ -2129,7 +2129,7 @@ _0816DBA0: .4byte 0x0600E000
 _0816DBA4: .4byte gIntroData_084FD420
 _0816DBA8: .4byte gIntroData_084FDD28
 _0816DBAC: .4byte gIntroData_08D85CB4
-_0816DBB0: .4byte 0x020373B4
+_0816DBB0: .4byte gPlttBufferUnfaded
 _0816DBB4: .4byte 0x03005B60
 _0816DBB8: .4byte Task_IntroLoadPart3Graphics1
 	thumb_func_end Task_IntroLoadGroudonScene
@@ -2415,7 +2415,7 @@ _0816DDFE:
 	b _0816DF32
 	.align 2, 0
 _0816DE00: .4byte gIntroData_08D85CB4
-_0816DE04: .4byte 0x020377F2
+_0816DE04: .4byte gPlttBufferFaded + 0x3E
 .LTask_IntroGroudonScene_Case2:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
@@ -2461,7 +2461,7 @@ _0816DE50:
 	b _0816DF32
 	.align 2, 0
 _0816DE58: .4byte gIntroData_08D85CB4
-_0816DE5C: .4byte 0x020377F2
+_0816DE5C: .4byte gPlttBufferFaded + 0x3E
 .LTask_IntroGroudonScene_Case4:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
@@ -3109,7 +3109,7 @@ _0816E378:
 	b _0816E474
 	.align 2, 0
 _0816E37C: .4byte gIntroData_08D85CB4
-_0816E380: .4byte 0x02037812
+_0816E380: .4byte gPlttBufferFaded + 0x5E
 .LTask_IntroKyogreScene_Case8:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
@@ -3155,7 +3155,7 @@ _0816E392:
 	b _0816E474
 	.align 2, 0
 _0816E3D8: .4byte gIntroData_08D85CB4
-_0816E3DC: .4byte 0x02037812
+_0816E3DC: .4byte gPlttBufferFaded + 0x5E
 .LTask_IntroKyogreScene_Case10:
 	ldrh r0, [r5, #0xc]
 	subs r0, #1
@@ -4040,7 +4040,7 @@ _0816EAF6:
 	bx r0
 	.align 2, 0
 _0816EAFC: .4byte gIntroData_08D85CB4
-_0816EB00: .4byte 0x0203786E
+_0816EB00: .4byte gPlttBufferFaded + 0xBA
 	thumb_func_end SpriteCB_IntroRayquazaLightning
 
 	thumb_func_start Task_IntroLoadRayquazaGlowScene
@@ -4308,7 +4308,7 @@ _0816ED04:
 	b _0816ED54
 	.align 2, 0
 _0816ED10: .4byte gIntroData_08D85E56
-_0816ED14: .4byte 0x02037870
+_0816ED14: .4byte gPlttBufferFaded + 0xBC
 .LTask_IntroRayquazaGlowScene_1_Case1:
 	ldrh r1, [r5, #6]
 	movs r2, #6
@@ -4347,7 +4347,7 @@ _0816ED54:
 	b _0816EE96
 	.align 2, 0
 _0816ED5C: .4byte gIntroData_08D85E56
-_0816ED60: .4byte 0x02037864
+_0816ED60: .4byte gPlttBufferFaded + 0xB0
 .LTask_IntroRayquazaGlowScene_1_Case2:
 	ldrh r1, [r5, #6]
 	movs r2, #6
@@ -4408,7 +4408,7 @@ _0816ED9A:
 	b _0816EE96
 	.align 2, 0
 _0816EDD8: .4byte gIntroData_08D85E36
-_0816EDDC: .4byte 0x0203786C
+_0816EDDC: .4byte gPlttBufferFaded + 0xB8
 _0816EDE0: .4byte sSpriteTemplate_RayquazaOrb
 _0816EDE4: .4byte 0x020205AC
 _0816EDE8:
@@ -4454,7 +4454,7 @@ _0816EDE8:
 	.align 2, 0
 _0816EE3C: .4byte 0x00002949
 _0816EE40: .4byte gIntroData_08D85E60
-_0816EE44: .4byte 0x02037870
+_0816EE44: .4byte gPlttBufferFaded + 0xBC
 _0816EE48: .4byte gIntroData_08D85E40
 _0816EE4C:
 	ldrh r0, [r5]
@@ -5975,7 +5975,7 @@ _0816F994: .4byte 0x03005FE0
 	b _0816FB30
 	.align 2, 0
 _0816F9F0: .4byte gIntroData_08D85C34
-_0816F9F4: .4byte 0x020379F2
+_0816F9F4: .4byte gPlttBufferFaded + 0x23E
 _0816F9F8: .4byte gIntroData_08D85C54
 _0816F9FC: .4byte gIntroData_08D85C74
 _0816FA00:
@@ -6009,7 +6009,7 @@ _0816FA00:
 	b _0816FADE
 	.align 2, 0
 _0816FA40: .4byte gIntroData_08D85C34
-_0816FA44: .4byte 0x020379F2
+_0816FA44: .4byte gPlttBufferFaded + 0x23E
 _0816FA48: .4byte gIntroData_08D85C54
 _0816FA4C: .4byte gIntroData_08D85C74
 .LSpriteCB_LogoLetter_Case3:
@@ -6060,7 +6060,7 @@ _0816FA60:
 	b _0816FB30
 	.align 2, 0
 _0816FAAC: .4byte gIntroData_08D85C34
-_0816FAB0: .4byte 0x020379F2
+_0816FAB0: .4byte gPlttBufferFaded + 0x23E
 _0816FAB4: .4byte gIntroData_08D85C54
 _0816FAB8: .4byte gIntroData_08D85C74
 .LSpriteCB_LogoLetter_Case4:

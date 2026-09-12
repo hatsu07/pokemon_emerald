@@ -88,7 +88,7 @@ _0813CAC4: .4byte 0x0203A848
 	b _0813CB00
 	.align 2, 0
 _0813CAE0: .4byte sAreaGlow_Pal
-_0813CAE4: .4byte 0x020374F4
+_0813CAE4: .4byte gPlttBufferUnfaded + 0x140
 _0813CAE8: .4byte 0x04000008
 .LDrawAreaGlow_Case4:
 	ldr r1, _0813CAF8

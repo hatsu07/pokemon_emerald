@@ -1025,8 +1025,8 @@ EvoTask_BeginPostSparklesSet2_AndFlash: @ 0x0817C034
 	bx r0
 	.align 2, 0
 _0817C07C: .4byte 0x03005B60
-_0817C080: .4byte 0x020377F4
-_0817C084: .4byte 0x020373F4
+_0817C080: .4byte gPlttBufferFaded + 0x40
+_0817C084: .4byte gPlttBufferUnfaded + 0x40
 _0817C088: .4byte 0xFFF9041C
 _0817C08C: .4byte 0x00007FFF
 _0817C090: .4byte EvoTask_CreatePostEvoSparklesSet2_AndFlash
@@ -1186,8 +1186,8 @@ EvoTask_BeginPostSparklesSet2_AndFlash_Trade: @ 0x0817C170
 	bx r0
 	.align 2, 0
 _0817C1B8: .4byte 0x03005B60
-_0817C1BC: .4byte 0x020377F4
-_0817C1C0: .4byte 0x020373F4
+_0817C1BC: .4byte gPlttBufferFaded + 0x40
+_0817C1C0: .4byte gPlttBufferUnfaded + 0x40
 _0817C1C4: .4byte 0xFFF90400
 _0817C1C8: .4byte 0x00007FFF
 _0817C1CC: .4byte EvoTask_CreatePostEvoSparklesSet2_AndFlash_Trade
@@ -1429,7 +1429,7 @@ _0817C398: .4byte 0x00007FFF
 _0817C39C: .4byte 0x03005B60
 _0817C3A0: .4byte 0x020205AC
 _0817C3A4: .4byte EvoSparkle_DummySpriteCb
-_0817C3A8: .4byte 0x020379B4
+_0817C3A8: .4byte gPlttBufferFaded + 0x200
 	thumb_func_end CycleEvolutionMonSprite
 
 	thumb_func_start Task_CycleEvolutionMonSprite_Init

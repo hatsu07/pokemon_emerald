@@ -7308,7 +7308,7 @@ _080CC0FC:
 	b _080CC24E
 	.align 2, 0
 _080CC128: .4byte 0x000002D2
-_080CC12C: .4byte 0x02037434
+_080CC12C: .4byte gPlttBufferUnfaded + 0x80
 _080CC130: .4byte 0x020399A8
 _080CC134: .4byte 0x00000A68
 _080CC138:
@@ -7442,7 +7442,7 @@ _080CC24E:
 	.align 2, 0
 _080CC25C: .4byte 0x00000792
 _080CC260: .4byte 0x000002D2
-_080CC264: .4byte 0x02037434
+_080CC264: .4byte gPlttBufferUnfaded + 0x80
 _080CC268: .4byte 0x020399A8
 _080CC26C: .4byte 0x00000A68
 _080CC270: .4byte sWaldaWallpaperIcons
@@ -8205,7 +8205,7 @@ CycleBoxTitleColor: @ 0x080CC828
 	.align 2, 0
 _080CC864: .4byte 0x020399A8
 _080CC868: .4byte sBoxTitleColors
-_080CC86C: .4byte 0x020373B4
+_080CC86C: .4byte gPlttBufferUnfaded
 _080CC870:
 	lsls r0, r1, #2
 	ldr r1, _080CC88C
@@ -8224,7 +8224,7 @@ _080CC888:
 	.align 2, 0
 _080CC88C: .4byte sBoxTitleColors
 _080CC890: .4byte 0x0000071E
-_080CC894: .4byte 0x020373B4
+_080CC894: .4byte gPlttBufferUnfaded
 	thumb_func_end CycleBoxTitleColor
 
 	thumb_func_start GetBoxTitleBaseX

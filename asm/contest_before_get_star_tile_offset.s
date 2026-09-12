@@ -246,7 +246,7 @@ _080D7074:
 	bx r0
 	.align 2, 0
 _080D709C: .4byte gContestData_08560B94
-_080D70A0: .4byte 0x02037596
+_080D70A0: .4byte gPlttBufferUnfaded + 0x1E2
 _080D70A4: .4byte 0x00007E3F
 	thumb_func_end LoadContestPalettes
 
@@ -1124,7 +1124,7 @@ _080D77A4: .4byte 0x84000200
 	b _080D78DA
 	.align 2, 0
 _080D7810: .4byte gContestInterfaceAudiencePalette
-_080D7814: .4byte 0x020374B4
+_080D7814: .4byte gPlttBufferUnfaded + 0x100
 _080D7818: .4byte 0x04000008
 _080D781C: .4byte 0x02039BC5
 _080D7820: .4byte 0xFFFFFF00
@@ -1550,7 +1550,7 @@ Task_DisplayAppealNumberText: @ 0x080D7B68
 _080D7BCC: .4byte 0x03005B60
 _080D7BD0: .4byte gBattle_BG0_Y
 _080D7BD4: .4byte gBattle_BG2_Y
-_080D7BD8: .4byte 0x020373B4
+_080D7BD8: .4byte gPlttBufferUnfaded
 _080D7BDC: .4byte 0x0201A204
 _080D7BE0: .4byte 0x040000D4
 _080D7BE4: .4byte 0x84000100
@@ -2281,7 +2281,7 @@ _080D8178:
 	.align 2, 0
 _080D81E0: .4byte gBattle_BG0_Y
 _080D81E4: .4byte gBattle_BG2_Y
-_080D81E8: .4byte 0x020377B4
+_080D81E8: .4byte gPlttBufferFaded
 _080D81EC: .4byte 0x0201A604
 _080D81F0: .4byte 0x040000D4
 _080D81F4: .4byte 0xFFFFFC00
@@ -5386,7 +5386,7 @@ Task_RestorePlttBufferUnfaded: @ 0x080D9B38
 	bx lr
 	.align 2, 0
 _080D9B64: .4byte 0x0201A204
-_080D9B68: .4byte 0x020373B4
+_080D9B68: .4byte gPlttBufferUnfaded
 _080D9B6C: .4byte 0x040000D4
 _080D9B70: .4byte 0x84000100
 _080D9B74: .4byte 0x03005B60

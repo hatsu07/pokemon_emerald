@@ -239,7 +239,7 @@ _080FA5E6:
 	ldrsh r0, [r4, r1]
 	b _080FA648
 	.align 2, 0
-_080FA600: .4byte 0x020377B4
+_080FA600: .4byte gPlttBufferFaded
 _080FA604:
 	ldrh r0, [r4, #0x12]
 	ldrh r1, [r4, #0xc]
@@ -329,7 +329,7 @@ _080FA69E:
 	strh r1, [r0]
 	b _080FA7BE
 	.align 2, 0
-_080FA6A4: .4byte 0x020377B4
+_080FA6A4: .4byte gPlttBufferFaded
 _080FA6A8:
 	movs r1, #0
 	strh r1, [r4, #0xe]
@@ -448,7 +448,7 @@ _080FA77C:
 	bne _080FA7C4
 	b _080FA7BE
 	.align 2, 0
-_080FA798: .4byte 0x020377B4
+_080FA798: .4byte gPlttBufferFaded
 _080FA79C:
 	movs r1, #0x80
 	lsls r1, r1, #6

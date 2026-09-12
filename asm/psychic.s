@@ -326,7 +326,7 @@ _0810FCAE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FCB4: .4byte 0x020377B4
+_0810FCB4: .4byte gPlttBufferFaded
 _0810FCB8: .4byte AnimDefensiveWall_Step4
 	thumb_func_end AnimDefensiveWall_Step3
 

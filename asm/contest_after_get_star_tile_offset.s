@@ -2578,8 +2578,8 @@ UpdateBlendTaskContestantData: @ 0x080DBFE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DC024: .4byte 0x020373C8
-_080DC028: .4byte 0x020377C8
+_080DC024: .4byte gPlttBufferUnfaded + 0x14
+_080DC028: .4byte gPlttBufferFaded + 0x14
 _080DC02C: .4byte 0x040000D4
 _080DC030: .4byte 0x80000001
 	thumb_func_end UpdateBlendTaskContestantData

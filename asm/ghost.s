@@ -1296,8 +1296,8 @@ _08112818:
 	bl BlendPalette
 	b _08112916
 	.align 2, 0
-_08112854: .4byte 0x020373B4
-_08112858: .4byte 0x020377B4
+_08112854: .4byte gPlttBufferUnfaded
+_08112858: .4byte gPlttBufferFaded
 _0811285C: .4byte 0x04000008
 _08112860: .4byte 0x00003C0D
 .LAnimTask_SpiteTargetShadow_Step1_Case2:

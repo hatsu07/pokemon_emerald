@@ -1583,7 +1583,7 @@ _081048CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081048D4: .4byte 0x020377B4
+_081048D4: .4byte gPlttBufferFaded
 	thumb_func_end AnimVoidLines_Step
 
 	thumb_func_start AnimCoinThrow

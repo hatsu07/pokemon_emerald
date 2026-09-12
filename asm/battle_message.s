@@ -3258,10 +3258,10 @@ SetPpNumbersPaletteInMoveSelection: @ 0x0814FB80
 _0814FBE0: .4byte gActiveBattler
 _0814FBE4: .4byte gBattleBufferA + 4
 _0814FBE8: .4byte gMoveSelectionCursor
-_0814FBEC: .4byte 0x020373B4
+_0814FBEC: .4byte gPlttBufferUnfaded
 _0814FBF0: .4byte gMoveSelectionPpPalette
 _0814FBF4: .4byte gBattleMessageData_08D85606
-_0814FBF8: .4byte 0x0203786C
+_0814FBF8: .4byte gPlttBufferFaded + 0xB8
 	thumb_func_end SetPpNumbersPaletteInMoveSelection
 
 	thumb_func_start GetCurrentPpToMaxPpState
