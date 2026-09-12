@@ -1052,7 +1052,7 @@ _080B248E:
 	str r1, [r0]
 	b _080B24FE
 	.align 2, 0
-_080B24B4: .4byte 0x020397F8
+_080B24B4: .4byte gTrainerCards
 _080B24B8: .4byte 0x0202267E
 _080B24BC: .4byte 0x00002266
 _080B24C0: .4byte 0x03005B60
@@ -1145,7 +1145,7 @@ _080B2578:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2580: .4byte 0x020397F8
+_080B2580: .4byte gTrainerCards
 _080B2584: .4byte 0x0202207C
 _080B2588: .4byte 0x02037290
 	thumb_func_end Task_LinkupAwaitTrainerCardData

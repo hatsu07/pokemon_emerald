@@ -4587,7 +4587,7 @@ GetTrainerCardStars: @ 0x080C4238
 	ldrb r0, [r0, #1]
 	bx lr
 	.align 2, 0
-_080C4248: .4byte 0x020397F8
+_080C4248: .4byte gTrainerCards
 	thumb_func_end GetTrainerCardStars
 
 	thumb_func_start FlipTrainerCard
@@ -5312,7 +5312,7 @@ ShowTrainerCardInLink: @ 0x080C4798
 _080C47D8: .4byte 0x02039988
 _080C47DC: .4byte 0x00007C98
 _080C47E0: .4byte 0x0000051C
-_080C47E4: .4byte 0x020397F8
+_080C47E4: .4byte gTrainerCards
 _080C47E8: .4byte CB2_InitTrainerCard
 	thumb_func_end ShowTrainerCardInLink
 

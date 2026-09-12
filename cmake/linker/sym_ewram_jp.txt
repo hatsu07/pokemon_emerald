@@ -885,7 +885,6 @@ sPokeBallRotation = .;
 . += 0x2;
 sPokedexListItem = .;
 . += 0x4;
-gEwram_JP_020397F8 = .;
 . += 0x14;
 gEwram_JP_0203980C = .;
 . += 0x2;

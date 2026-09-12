@@ -3381,7 +3381,7 @@ _08013C5A:
 	b _08013C9C
 	.align 2, 0
 _08013C90: .4byte 0x0202207C
-_08013C94: .4byte 0x020397F8
+_08013C94: .4byte gTrainerCards
 _08013C98:
 	bl MysteryGift_DisableStats
 _08013C9C:
