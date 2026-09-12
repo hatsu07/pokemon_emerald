@@ -5759,7 +5759,7 @@ _08039568:
 	bx r0
 	.align 2, 0
 _08039570: .4byte SpriteCallbackDummy_2
-_08039574: .4byte 0x02022C2C
+_08039574: .4byte sFlickerArray
 	thumb_func_end SpriteCB_Flicker
 
 	thumb_func_start SpriteCB_FaintOpponentMon
