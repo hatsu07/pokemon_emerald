@@ -2759,8 +2759,8 @@ _08127ED4: .4byte gSpecialVar_0x8006
 _08127ED8: .4byte 0x03005AEC
 _08127EDC: .4byte 0x00003F20
 _08127EE0: .4byte sPlaceDecorationGraphicsDataBuffer
-_08127EE4: .4byte 0x0203A700
-_08127EE8: .4byte 0x0203A702
+_08127EE4: .4byte sCurDecorMapX
+_08127EE8: .4byte sCurDecorMapY
 _08127EEC: .4byte gSpecialVar_0x8007
 _08127EF0:
 	adds r0, r6, #1
@@ -3072,7 +3072,7 @@ ConfigureCameraObjectForPlacingDecoration: @ 0x081280EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128168: .4byte 0x0203A704
+_08128168: .4byte sDecor_CameraSpriteObjectIdx1
 _0812816C: .4byte 0x020205AC
 _08128170: .4byte 0x03005B30
 _08128174: .4byte InitializePuttingAwayCursorSprite
@@ -3170,9 +3170,9 @@ _081281E8:
 	bx r0
 	.align 2, 0
 _0812822C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08128230: .4byte 0x0203A705
+_08128230: .4byte sDecor_CameraSpriteObjectIdx2
 _08128234: .4byte 0x020205AC
-_08128238: .4byte 0x0203A704
+_08128238: .4byte sDecor_CameraSpriteObjectIdx1
 _0812823C: .4byte 0x03005B30
 	thumb_func_end SetUpPlacingDecorationPlayerAvatar
 
@@ -3380,8 +3380,8 @@ AttemptPlaceDecoration: @ 0x08128394
 	.align 2, 0
 _081283DC: .4byte 0x03005B60
 _081283E0: .4byte 0x020205AC
-_081283E4: .4byte 0x0203A704
-_081283E8: .4byte 0x0203A705
+_081283E4: .4byte sDecor_CameraSpriteObjectIdx1
+_081283E8: .4byte sDecor_CameraSpriteObjectIdx2
 	thumb_func_end AttemptPlaceDecoration
 
 	thumb_func_start AttemptCancelPlaceDecoration
@@ -3428,8 +3428,8 @@ AttemptCancelPlaceDecoration: @ 0x081283EC
 	.align 2, 0
 _08128440: .4byte 0x03005B60
 _08128444: .4byte 0x020205AC
-_08128448: .4byte 0x0203A704
-_0812844C: .4byte 0x0203A705
+_08128448: .4byte sDecor_CameraSpriteObjectIdx1
+_0812844C: .4byte sDecor_CameraSpriteObjectIdx2
 _08128450: .4byte 0x02021C7C
 _08128454: .4byte gText_CancelDecorating
 _08128458: .4byte CancelDecoratingPrompt
@@ -4228,12 +4228,12 @@ _08128A64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128A70: .4byte 0x0203A700
+_08128A70: .4byte sCurDecorMapX
 _08128A74: .4byte 0x03005B60
-_08128A78: .4byte 0x0203A702
+_08128A78: .4byte sCurDecorMapY
 _08128A7C: .4byte SecretBase_EventScript_InitDecorationPlacement
 _08128A80: .4byte 0x020205AC
-_08128A84: .4byte 0x0203A704
+_08128A84: .4byte sDecor_CameraSpriteObjectIdx1
 _08128A88: .4byte gMapHeader
 	thumb_func_end PlaceDecoration
 
@@ -4583,7 +4583,7 @@ ApplyCursorMovement_IsInvalid: @ 0x08128CF0
 	b _08128D42
 	.align 2, 0
 _08128D20: .4byte 0x03005B68
-_08128D24: .4byte 0x0203A706
+_08128D24: .4byte sDecorationLastDirectionMoved
 _08128D28:
 	ldrb r0, [r3]
 	cmp r0, #2
@@ -4699,9 +4699,9 @@ ResetCursorMovement: @ 0x08128DC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128DEC: .4byte 0x0203A706
+_08128DEC: .4byte sDecorationLastDirectionMoved
 _08128DF0: .4byte 0x020205AC
-_08128DF4: .4byte 0x0203A704
+_08128DF4: .4byte sDecor_CameraSpriteObjectIdx1
 	thumb_func_end ResetCursorMovement
 
 	thumb_func_start Task_SelectLocation
@@ -4742,7 +4742,7 @@ _08128E26:
 	.align 2, 0
 _08128E38: .4byte 0x03005B68
 _08128E3C: .4byte 0x020205AC
-_08128E40: .4byte 0x0203A704
+_08128E40: .4byte sDecor_CameraSpriteObjectIdx1
 _08128E44: .4byte sPlacePutAwayYesNoFunctions
 _08128E48:
 	cmp r0, #2
@@ -4927,10 +4927,10 @@ _08128F9A:
 	bx r0
 	.align 2, 0
 _08128FA4: .4byte 0x03002360
-_08128FA8: .4byte 0x0203A706
+_08128FA8: .4byte sDecorationLastDirectionMoved
 _08128FAC: .4byte 0x0000FFFE
 _08128FB0: .4byte 0x020205AC
-_08128FB4: .4byte 0x0203A704
+_08128FB4: .4byte sDecor_CameraSpriteObjectIdx1
 	thumb_func_end Task_SelectLocation
 
 	thumb_func_start ContinueDecorating
@@ -4964,7 +4964,7 @@ ContinueDecorating: @ 0x08128FB8
 	bx r0
 	.align 2, 0
 _08128FF0: .4byte 0x020205AC
-_08128FF4: .4byte 0x0203A704
+_08128FF4: .4byte sDecor_CameraSpriteObjectIdx1
 _08128FF8: .4byte 0x03005B60
 _08128FFC: .4byte Task_SelectLocation
 	thumb_func_end ContinueDecorating
@@ -5339,7 +5339,7 @@ SetDecorSelectionBoxOamAttributes: @ 0x0812923C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081292A0: .4byte 0x0203A708
+_081292A0: .4byte sDecorSelectorOam
 _081292A4: .4byte gDecorationData_08582134
 _081292A8: .4byte 0xFFFFFE00
 _081292AC: .4byte 0xFFFFFC00
@@ -5907,7 +5907,7 @@ PutAwayDecorationIteration: @ 0x081296F0
 _08129710: .4byte gSpecialVar_0x8005
 _08129714: .4byte gSpecialVar_Result
 _08129718: .4byte gSpecialVar_0x8004
-_0812971C: .4byte 0x0203A790
+_0812971C: .4byte sCurDecorSelectedInRearrangement
 _08129720:
 	ldr r1, _08129728
 	ldrb r0, [r2]
@@ -5966,7 +5966,7 @@ _08129782:
 	.align 2, 0
 _08129788: .4byte gDecorations
 _0812978C: .4byte sDecorationContext
-_08129790: .4byte 0x0203A710
+_08129790: .4byte sDecorRearrangementDataBuffer
 _08129794: .4byte gMapHeader
 	thumb_func_end PutAwayDecorationIteration
 
@@ -6134,11 +6134,11 @@ _081298AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081298C8: .4byte 0x0203A710
+_081298C8: .4byte sDecorRearrangementDataBuffer
 _081298CC: .4byte sDecorationContext
 _081298D0: .4byte gDecorations
 _081298D4: .4byte gMapHeader
-_081298D8: .4byte 0x0203A790
+_081298D8: .4byte sCurDecorSelectedInRearrangement
 	thumb_func_end ClearRearrangementNonSprites
 
 	thumb_func_start Task_PutAwayDecoration
@@ -6297,7 +6297,7 @@ SetUpPuttingAwayDecorationPlayerAvatar: @ 0x081299CC
 	movs r0, #0xc1
 	b _08129A34
 	.align 2, 0
-_08129A14: .4byte 0x0203A704
+_08129A14: .4byte sDecor_CameraSpriteObjectIdx1
 _08129A18: .4byte 0x020205AC
 _08129A1C: .4byte 0x03005B30
 _08129A20: .4byte gDecorationData_085822E8
@@ -6359,9 +6359,9 @@ _08129A34:
 	bx r0
 	.align 2, 0
 _08129A98: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08129A9C: .4byte 0x0203A705
+_08129A9C: .4byte sDecor_CameraSpriteObjectIdx2
 _08129AA0: .4byte 0x020205AC
-_08129AA4: .4byte 0x0203A704
+_08129AA4: .4byte sDecor_CameraSpriteObjectIdx1
 _08129AA8: .4byte 0x03005B30
 	thumb_func_end SetUpPuttingAwayDecorationPlayerAvatar
 
@@ -6493,9 +6493,9 @@ ContinuePuttingAwayDecorations: @ 0x08129B24
 	bx r0
 	.align 2, 0
 _08129BA4: .4byte 0x020205AC
-_08129BA8: .4byte 0x0203A704
+_08129BA8: .4byte sDecor_CameraSpriteObjectIdx1
 _08129BAC: .4byte InitializeCameraSprite1
-_08129BB0: .4byte 0x0203A705
+_08129BB0: .4byte sDecor_CameraSpriteObjectIdx2
 _08129BB4: .4byte 0x03005B60
 _08129BB8: .4byte Task_SelectLocation
 	thumb_func_end ContinuePuttingAwayDecorations
@@ -6572,7 +6572,7 @@ AttemptCancelPutAwayDecoration: @ 0x08129BE8
 	.align 2, 0
 _08129C48: .4byte 0x03005B60
 _08129C4C: .4byte 0x020205AC
-_08129C50: .4byte 0x0203A704
+_08129C50: .4byte sDecor_CameraSpriteObjectIdx1
 _08129C54: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129C58: .4byte 0x02021C7C
 _08129C5C: .4byte gText_StopPuttingAwayDecorations
@@ -6597,7 +6597,7 @@ AttemptPutAwayDecoration_: @ 0x08129C64
 	ldr r2, _08129C94
 	b _08129D04
 	.align 2, 0
-_08129C88: .4byte 0x0203A790
+_08129C88: .4byte sCurDecorSelectedInRearrangement
 _08129C8C: .4byte 0x02021C7C
 _08129C90: .4byte gText_ReturnDecorationToPC
 _08129C94: .4byte ReturnDecorationPrompt
@@ -6661,7 +6661,7 @@ _08129D04:
 	.align 2, 0
 _08129D10: .4byte 0x03005B68
 _08129D14: .4byte 0x020205AC
-_08129D18: .4byte 0x0203A704
+_08129D18: .4byte sDecor_CameraSpriteObjectIdx1
 _08129D1C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129D20: .4byte 0x02021C7C
 _08129D24: .4byte gText_StopPuttingAwayDecorations
@@ -6841,9 +6841,9 @@ SetCameraSpritePosition: @ 0x08129E04
 	bx r0
 	.align 2, 0
 _08129E5C: .4byte 0x020205AC
-_08129E60: .4byte 0x0203A704
+_08129E60: .4byte sDecor_CameraSpriteObjectIdx1
 _08129E64: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08129E68: .4byte 0x0203A705
+_08129E68: .4byte sDecor_CameraSpriteObjectIdx2
 	thumb_func_end SetCameraSpritePosition
 
 	thumb_func_start DecorationIsUnderCursor
@@ -6996,8 +6996,8 @@ _08129F42:
 	b _08129FB2
 	.align 2, 0
 _08129F8C: .4byte sDecorationContext
-_08129F90: .4byte 0x0203A710
-_08129F94: .4byte 0x0203A790
+_08129F90: .4byte sDecorRearrangementDataBuffer
+_08129F94: .4byte sCurDecorSelectedInRearrangement
 _08129F98: .4byte 0x03005AEC
 _08129F9C: .4byte 0x00000C74
 _08129FA0: .4byte 0x00000C76
@@ -7068,8 +7068,8 @@ _08129FD8:
 	.align 2, 0
 _0812A020: .4byte sDecorationContext
 _0812A024: .4byte gDecorations
-_0812A028: .4byte 0x0203A710
-_0812A02C: .4byte 0x0203A790
+_0812A028: .4byte sDecorRearrangementDataBuffer
+_0812A02C: .4byte sCurDecorSelectedInRearrangement
 _0812A030:
 	adds r0, r6, #1
 	lsls r0, r0, #0x10
@@ -7169,9 +7169,9 @@ _0812A0D4:
 	bx r0
 	.align 2, 0
 _0812A0E4: .4byte sDecorationContext
-_0812A0E8: .4byte 0x0203A790
+_0812A0E8: .4byte sCurDecorSelectedInRearrangement
 _0812A0EC: .4byte gDecorations
-_0812A0F0: .4byte 0x0203A710
+_0812A0F0: .4byte sDecorRearrangementDataBuffer
 	thumb_func_end MarkSpriteDecorsInBoundsForRemoval
 
 	thumb_func_start AttemptMarkDecorUnderCursorForRemoval
@@ -7218,9 +7218,9 @@ _0812A11A:
 	strb r0, [r7]
 	b _0812A166
 	.align 2, 0
-_0812A14C: .4byte 0x0203A790
+_0812A14C: .4byte sCurDecorSelectedInRearrangement
 _0812A150: .4byte sDecorationContext
-_0812A154: .4byte 0x0203A710
+_0812A154: .4byte sDecorRearrangementDataBuffer
 _0812A158:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -7260,8 +7260,8 @@ _0812A198:
 	bx r0
 	.align 2, 0
 _0812A1A0: .4byte sDecorationContext
-_0812A1A4: .4byte 0x0203A790
-_0812A1A8: .4byte 0x0203A710
+_0812A1A4: .4byte sCurDecorSelectedInRearrangement
+_0812A1A8: .4byte sDecorRearrangementDataBuffer
 	thumb_func_end AttemptMarkDecorUnderCursorForRemoval
 
 	thumb_func_start ReturnDecorationPrompt

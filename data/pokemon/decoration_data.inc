@@ -320,13 +320,13 @@ gDecorationData_08582134: @ 0x08582134
 gDecorationData_08582170: @ 0x08582170
 	@ analyzed canonical ROM range 0x08582170-0x08582187
 sSpriteTemplate_08582170: @ 0x08582170
-	rodata_sprite_template 0xFFFF, 0x0BE5, 0x0203A708, 0x08582164, 0x08582168, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0xFFFF, 0x0BE5, sDecorSelectorOam, 0x08582164, 0x08582168, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08582188: decoration.s: AddDecorationIconObjectFromEventObject
 	.globl gDecorationData_08582188
 gDecorationData_08582188: @ 0x08582188
 	@ analyzed canonical ROM range 0x08582188-0x0858219F
 sSpriteTemplate_08582188: @ 0x08582188
-	rodata_sprite_template 0x0000, 0x0000, 0x0203A708, 0x08582164, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0x0000, 0x0000, sDecorSelectorOam, 0x08582164, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085821A0: decoration.s: gpu_pal_decompress_alloc_tag_and_upload
 	.globl gDecorationData_085821A0
 gDecorationData_085821A0: @ 0x085821A0
