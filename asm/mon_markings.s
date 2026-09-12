@@ -704,7 +704,7 @@ _0812030E:
 _08120398: .4byte 0x02039DF0
 _0812039C: .4byte gMonMarkingsMenu_Gfx
 _081203A0: .4byte gMonMarkingsMenu_Pal
-_081203A4: .4byte 0x0857AAA0
+_081203A4: .4byte sOamData_MenuWindow
 _081203A8: .4byte gMonMarkingsData_0857AB38
 _081203AC: .4byte gDummySpriteAffineAnimTable
 _081203B0: .4byte TaskDummy7

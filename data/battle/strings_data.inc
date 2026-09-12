@@ -10,9 +10,11 @@ gMenuText_Confirm_Copy_Rom_57AA98: @ 0x0857AA98
 	.space 0x5 - (. - gMenuText_Confirm_Copy_Rom_57AA98)
 	.endif
 	.space 0x3, 0x00
-	@ Resolved pointer table; original ROM range 0x57AAA0..0x57AAA7.
+	@ src/mon_markings.c sOamData_MenuWindow; 64x64 menu window OAM.
+	.globl sOamData_MenuWindow
+sOamData_MenuWindow: @ 0x0857AAA0
 	.4byte OAM_SIZE_3
-	@ ANALYSIS: ZERO_PADDING size=0x4
+	@ Remaining OamData fields are zero.
 	.space 0x4, 0
 .elseif .L__inc_fragment_select_2e8c2cc88ffd == 2
 	@ src/strings.c:974 gText_Hoenn
