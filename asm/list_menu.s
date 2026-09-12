@@ -82,7 +82,7 @@ _081AE198:
 	strb r0, [r4, #4]
 	b _081AE248
 	.align 2, 0
-_081AE1C4: .4byte 0x0203CB50
+_081AE1C4: .4byte sMysteryGiftLinkMenu
 _081AE1C8: .4byte 0x03006050
 _081AE1CC:
 	ldrb r0, [r5, #6]
@@ -133,7 +133,7 @@ _081AE21E:
 	bl CopyWindowToVram
 	b _081AE248
 	.align 2, 0
-_081AE22C: .4byte 0x0203CB50
+_081AE22C: .4byte sMysteryGiftLinkMenu
 _081AE230:
 	ldrb r0, [r5, #6]
 	movs r1, #0
@@ -2210,7 +2210,7 @@ AddScrollIndicatorArrowPairParameterized: @ 0x081AF178
 	strb r3, [r0, #5]
 	b _081AF1AE
 	.align 2, 0
-_081AF198: .4byte 0x0203CB58
+_081AF198: .4byte gTempScrollArrowTemplate
 _081AF19C:
 	ldr r0, _081AF1D8
 	movs r1, #0
@@ -2242,7 +2242,7 @@ _081AF1AE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081AF1D8: .4byte 0x0203CB58
+_081AF1D8: .4byte gTempScrollArrowTemplate
 	thumb_func_end AddScrollIndicatorArrowPairParameterized
 
 	thumb_func_start Task_ScrollIndicatorArrowPair

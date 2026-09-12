@@ -1394,7 +1394,7 @@ _08161128:
 _08161130: .4byte sMoveRelearnerStruct
 _08161134: .4byte sDisplayModeArrowsTemplate
 _08161138: .4byte 0x00000113
-_0816113C: .4byte 0x0203CB58
+_0816113C: .4byte gTempScrollArrowTemplate
 _08161140: .4byte sMoveListScrollArrowsTemplate
 _08161144: .4byte 0x00000111
 _08161148: .4byte sMoveRelearnerMenuState
