@@ -124,14 +124,14 @@ _080F60D4: .4byte 0x02039D00
 _080F60D8: .4byte sContestResultsWindowTemplates
 _080F60DC: .4byte 0x00003F3F
 _080F60E0: .4byte 0x00003F2E
-_080F60E4: .4byte 0x02022AC8
-_080F60E8: .4byte 0x02022ACA
-_080F60EC: .4byte 0x02022ACC
-_080F60F0: .4byte 0x02022ACE
-_080F60F4: .4byte 0x02022AD0
-_080F60F8: .4byte 0x02022AD2
-_080F60FC: .4byte 0x02022AD4
-_080F6100: .4byte 0x02022AD6
+_080F60E4: .4byte gBattle_BG0_X
+_080F60E8: .4byte gBattle_BG0_Y
+_080F60EC: .4byte gBattle_BG1_X
+_080F60F0: .4byte gBattle_BG1_Y
+_080F60F4: .4byte gBattle_BG2_X
+_080F60F8: .4byte gBattle_BG2_Y
+_080F60FC: .4byte gBattle_BG3_X
+_080F6100: .4byte gBattle_BG3_Y
 _080F6104: .4byte gBattle_WIN0H
 _080F6108: .4byte gBattle_WIN0V
 _080F610C: .4byte gBattle_WIN1H
@@ -549,14 +549,14 @@ VBlankCB_ShowContestResults: @ 0x080F643C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F64CC: .4byte 0x02022AC8
-_080F64D0: .4byte 0x02022ACA
-_080F64D4: .4byte 0x02022ACC
-_080F64D8: .4byte 0x02022ACE
-_080F64DC: .4byte 0x02022AD0
-_080F64E0: .4byte 0x02022AD2
-_080F64E4: .4byte 0x02022AD4
-_080F64E8: .4byte 0x02022AD6
+_080F64CC: .4byte gBattle_BG0_X
+_080F64D0: .4byte gBattle_BG0_Y
+_080F64D4: .4byte gBattle_BG1_X
+_080F64D8: .4byte gBattle_BG1_Y
+_080F64DC: .4byte gBattle_BG2_X
+_080F64E0: .4byte gBattle_BG2_Y
+_080F64E4: .4byte gBattle_BG3_X
+_080F64E8: .4byte gBattle_BG3_Y
 _080F64EC: .4byte gBattle_WIN0H
 _080F64F0: .4byte gBattle_WIN0V
 _080F64F4: .4byte gBattle_WIN1H
@@ -2058,8 +2058,8 @@ _080F7106:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F710C: .4byte 0x02022AD4
-_080F7110: .4byte 0x02022AD6
+_080F710C: .4byte gBattle_BG3_X
+_080F7110: .4byte gBattle_BG3_Y
 	thumb_func_end Task_SlideContestResultsBg
 
 	thumb_func_start Task_FlashStarsAndHearts

@@ -1748,7 +1748,7 @@ _0815AD44:
 	.align 2, 0
 _0815AD60: .4byte 0x020380D7
 _0815AD64: .4byte 0x020380BE
-_0815AD68: .4byte 0x02022ACC
+_0815AD68: .4byte gBattle_BG1_X
 _0815AD6C:
 	ldr r0, _0815AD8C
 _0815AD6E:
@@ -1767,7 +1767,7 @@ _0815AD6E:
 	ldrh r3, [r5, #0x18]
 	b _0815AD94
 	.align 2, 0
-_0815AD8C: .4byte 0x02022AD0
+_0815AD8C: .4byte gBattle_BG2_X
 _0815AD90:
 	strh r2, [r5, #0x1e]
 	ldrh r3, [r5, #0x1a]
@@ -3559,7 +3559,7 @@ _0815BB3E:
 	.align 2, 0
 _0815BB60: .4byte 0x00003F42
 _0815BB64: .4byte gBattleAnimMaskTilemap_LightBeam
-_0815BB68: .4byte 0x02022ACC
+_0815BB68: .4byte gBattle_BG1_X
 _0815BB6C: .4byte 0x0000FFC8
 _0815BB70:
 	ldr r0, _0815BB88
@@ -3574,7 +3574,7 @@ _0815BB70:
 	b _0815BB9A
 	.align 2, 0
 _0815BB88: .4byte 0x020380D6
-_0815BB8C: .4byte 0x02022ACC
+_0815BB8C: .4byte gBattle_BG1_X
 _0815BB90: .4byte 0x0000FF79
 _0815BB94:
 	ldr r1, _0815BBDC
@@ -3613,9 +3613,9 @@ _0815BB9A:
 	adds r0, #1
 	b _0815BCCA
 	.align 2, 0
-_0815BBDC: .4byte 0x02022ACC
+_0815BBDC: .4byte gBattle_BG1_X
 _0815BBE0: .4byte 0x0000FFF6
-_0815BBE4: .4byte 0x02022ACE
+_0815BBE4: .4byte gBattle_BG1_Y
 _0815BBE8: .4byte gBattleAnimMaskImage_LightBeam
 _0815BBEC: .4byte gBattleAnimMaskPalette_LightBeam
 _0815BBF0: .4byte 0x03005B60
@@ -3709,7 +3709,7 @@ _0815BC5C:
 	strh r0, [r4, #8]
 	b _0815BD2E
 	.align 2, 0
-_0815BCA0: .4byte 0x02022ACC
+_0815BCA0: .4byte gBattle_BG1_X
 _0815BCA4: .4byte gBattleAnimEffects3Data_085AD268
 _0815BCA8:
 	movs r0, #3
@@ -3779,8 +3779,8 @@ _0815BD2E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815BD38: .4byte 0x02022ACC
-_0815BD3C: .4byte 0x02022ACE
+_0815BD38: .4byte gBattle_BG1_X
+_0815BD3C: .4byte gBattle_BG1_Y
 	thumb_func_end AnimTask_MorningSunLightBeam
 
 	thumb_func_start AnimGreenStar
@@ -4196,7 +4196,7 @@ _0815C060:
 _0815C084: .4byte 0x00003F42
 _0815C088: .4byte 0x00000D03
 _0815C08C: .4byte gBattleAnimMaskTilemap_LightBeam
-_0815C090: .4byte 0x02022ACC
+_0815C090: .4byte gBattle_BG1_X
 _0815C094: .4byte 0x0000FFC8
 _0815C098:
 	ldr r0, _0815C0DC
@@ -4236,7 +4236,7 @@ _0815C0D2:
 	b _0815C104
 	.align 2, 0
 _0815C0DC: .4byte 0x020380D7
-_0815C0E0: .4byte 0x02022ACC
+_0815C0E0: .4byte gBattle_BG1_X
 _0815C0E4: .4byte 0x0000FF65
 _0815C0E8: .4byte 0x0000FF8D
 _0815C0EC: .4byte 0x0000FFEC
@@ -4285,10 +4285,10 @@ _0815C108:
 	strh r0, [r1, #0x1e]
 	b _0815C1E0
 	.align 2, 0
-_0815C144: .4byte 0x02022ACC
+_0815C144: .4byte gBattle_BG1_X
 _0815C148: .4byte 0x0000FF79
 _0815C14C: .4byte 0x0000FFF6
-_0815C150: .4byte 0x02022ACE
+_0815C150: .4byte gBattle_BG1_Y
 _0815C154: .4byte gBattleAnimMaskImage_LightBeam
 _0815C158: .4byte gBattleAnimMaskPalette_LightBeam
 _0815C15C: .4byte 0x03005B60
@@ -4321,7 +4321,7 @@ _0815C15C: .4byte 0x03005B60
 	.align 2, 0
 _0815C194: .4byte 0x03005B60
 _0815C198: .4byte 0x020380D7
-_0815C19C: .4byte 0x02022ACC
+_0815C19C: .4byte gBattle_BG1_X
 _0815C1A0: .4byte gBattleAnimEffects3Data_085AD2AC
 _0815C1A4:
 	ldr r2, _0815C1D4
@@ -4349,7 +4349,7 @@ _0815C1B6:
 	strh r0, [r1, #8]
 	b _0815C2D2
 	.align 2, 0
-_0815C1D4: .4byte 0x02022ACC
+_0815C1D4: .4byte gBattle_BG1_X
 _0815C1D8: .4byte gBattleAnimEffects3Data_085AD2AC
 _0815C1DC: .4byte 0x03005B60
 _0815C1E0:
@@ -4477,8 +4477,8 @@ _0815C2D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815C2DC: .4byte 0x02022ACC
-_0815C2E0: .4byte 0x02022ACE
+_0815C2DC: .4byte gBattle_BG1_X
+_0815C2E0: .4byte gBattle_BG1_Y
 	thumb_func_end AnimTask_DoomDesireLightBeam
 
 	thumb_func_start AnimTask_StrongFrustrationGrowAndShrink_JP
@@ -6447,8 +6447,8 @@ _0815D228: .4byte 0x020380D7
 _0815D22C: .4byte 0x020380BE
 _0815D230: .4byte 0x04000014
 _0815D234: .4byte 0x00003F42
-_0815D238: .4byte 0x02022ACC
-_0815D23C: .4byte 0x02022ACE
+_0815D238: .4byte gBattle_BG1_X
+_0815D23C: .4byte gBattle_BG1_Y
 _0815D240:
 	ldr r0, _0815D2B8
 	str r0, [sp]
@@ -6513,8 +6513,8 @@ _0815D262:
 	.align 2, 0
 _0815D2B8: .4byte 0x04000018
 _0815D2BC: .4byte 0x00003F44
-_0815D2C0: .4byte 0x02022AD0
-_0815D2C4: .4byte 0x02022AD2
+_0815D2C0: .4byte gBattle_BG2_X
+_0815D2C4: .4byte gBattle_BG2_Y
 _0815D2C8: .4byte 0x020388C8
 _0815D2CC: .4byte 0xA6600001
 _0815D2D0: .4byte AnimTask_AcidArmorStep
@@ -6548,8 +6548,8 @@ AnimTask_AcidArmorStep: @ 0x0815D2D4
 	b _0815D31C
 	.align 2, 0
 _0815D308: .4byte 0x03005B60
-_0815D30C: .4byte 0x02022ACC
-_0815D310: .4byte 0x02022ACE
+_0815D30C: .4byte gBattle_BG1_X
+_0815D310: .4byte gBattle_BG1_Y
 _0815D314:
 	ldr r0, _0815D334
 	ldrh r0, [r0]
@@ -6570,8 +6570,8 @@ _0815D32A:
 	beq _0815D34A
 	b _0815D578
 	.align 2, 0
-_0815D334: .4byte 0x02022AD0
-_0815D338: .4byte 0x02022AD2
+_0815D334: .4byte gBattle_BG2_X
+_0815D338: .4byte gBattle_BG2_Y
 _0815D33C:
 	cmp r0, #2
 	bne _0815D342

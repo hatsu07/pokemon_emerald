@@ -1071,8 +1071,8 @@ _080A3A10:
 	b _080A3A60
 	.align 2, 0
 _080A3A4C: .4byte task_pA_ma0A_obj_to_bg_pal
-_080A3A50: .4byte 0x02022ACC
-_080A3A54: .4byte 0x02022ACE
+_080A3A50: .4byte gBattle_BG1_X
+_080A3A54: .4byte gBattle_BG1_Y
 _080A3A58:
 	ldr r0, _080A3A90
 	ldrh r0, [r0]
@@ -1104,8 +1104,8 @@ _080A3A86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3A90: .4byte 0x02022AD0
-_080A3A94: .4byte 0x02022AD2
+_080A3A90: .4byte gBattle_BG2_X
+_080A3A94: .4byte gBattle_BG2_Y
 _080A3A98: .4byte 0x03005B60
 _080A3A9C: .4byte 0x020380D0
 	thumb_func_end Task_InitUpdateMonBg
@@ -1500,10 +1500,10 @@ _080A3DC4: .4byte 0x0600E000
 _080A3DC8: .4byte 0x01000800
 _080A3DCC: .4byte 0x01000400
 _080A3DD0: .4byte 0x02023E88
-_080A3DD4: .4byte 0x02022ACC
+_080A3DD4: .4byte gBattle_BG1_X
 _080A3DD8: .4byte 0x020205AC
 _080A3DDC: .4byte 0x02039BD4
-_080A3DE0: .4byte 0x02022ACE
+_080A3DE0: .4byte gBattle_BG1_Y
 _080A3DE4: .4byte 0x020375B4
 _080A3DE8: .4byte 0x04000008
 _080A3DEC:
@@ -1668,9 +1668,9 @@ _080A3F40: .4byte 0x0600F000
 _080A3F44: .4byte 0x01000800
 _080A3F48: .4byte 0x01000400
 _080A3F4C: .4byte 0x02023E88
-_080A3F50: .4byte 0x02022AD0
+_080A3F50: .4byte gBattle_BG2_X
 _080A3F54: .4byte 0x020205AC
-_080A3F58: .4byte 0x02022AD2
+_080A3F58: .4byte gBattle_BG2_Y
 _080A3F5C: .4byte 0x020375B4
 _080A3F60: .4byte 0x05000120
 _080A3F64: .4byte 0x04000008
@@ -1825,8 +1825,8 @@ _080A4064:
 	strh r1, [r0]
 	b _080A408E
 	.align 2, 0
-_080A4078: .4byte 0x02022ACC
-_080A407C: .4byte 0x02022ACE
+_080A4078: .4byte gBattle_BG1_X
+_080A407C: .4byte gBattle_BG1_Y
 _080A4080:
 	movs r0, #2
 	bl ClearBattleAnimBg
@@ -1840,8 +1840,8 @@ _080A408E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A4098: .4byte 0x02022AD0
-_080A409C: .4byte 0x02022AD2
+_080A4098: .4byte gBattle_BG2_X
+_080A409C: .4byte gBattle_BG2_Y
 	thumb_func_end ResetBattleAnimBg
 
 	thumb_func_start task_pA_ma0A_obj_to_bg_pal
@@ -1909,8 +1909,8 @@ task_pA_ma0A_obj_to_bg_pal: @ 0x080A40A0
 	.align 2, 0
 _080A411C: .4byte 0x03005B60
 _080A4120: .4byte 0x020205AC
-_080A4124: .4byte 0x02022ACC
-_080A4128: .4byte 0x02022ACE
+_080A4124: .4byte gBattle_BG1_X
+_080A4128: .4byte gBattle_BG1_Y
 _080A412C: .4byte 0x020379B4
 _080A4130: .4byte 0xFFFFFE00
 _080A4134: .4byte 0x04000008
@@ -1939,8 +1939,8 @@ _080A415E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A4168: .4byte 0x02022AD0
-_080A416C: .4byte 0x02022AD2
+_080A4168: .4byte gBattle_BG2_X
+_080A416C: .4byte gBattle_BG2_Y
 _080A4170: .4byte 0x020379B4
 _080A4174: .4byte 0x04000008
 	thumb_func_end task_pA_ma0A_obj_to_bg_pal

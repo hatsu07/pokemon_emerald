@@ -120,14 +120,14 @@ _080A8C24: .4byte .LCB2_ReshowBattleScreenAfterMenu_JumpTable
 	strh r1, [r0]
 	b _080A8E9A
 	.align 2, 0
-_080A8CD4: .4byte 0x02022AC8
-_080A8CD8: .4byte 0x02022ACA
-_080A8CDC: .4byte 0x02022ACC
-_080A8CE0: .4byte 0x02022ACE
-_080A8CE4: .4byte 0x02022AD0
-_080A8CE8: .4byte 0x02022AD2
-_080A8CEC: .4byte 0x02022AD4
-_080A8CF0: .4byte 0x02022AD6
+_080A8CD4: .4byte gBattle_BG0_X
+_080A8CD8: .4byte gBattle_BG0_Y
+_080A8CDC: .4byte gBattle_BG1_X
+_080A8CE0: .4byte gBattle_BG1_Y
+_080A8CE4: .4byte gBattle_BG2_X
+_080A8CE8: .4byte gBattle_BG2_Y
+_080A8CEC: .4byte gBattle_BG3_X
+_080A8CF0: .4byte gBattle_BG3_Y
 .LCB2_ReshowBattleScreenAfterMenu_Case1:
 	movs r0, #0
 	str r0, [sp, #4]

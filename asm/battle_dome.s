@@ -3399,14 +3399,14 @@ _081900AA:
 _0819010C: .4byte 0x05006000
 _08190110: .4byte gBattleDomeInfoCardBgTemplates
 _08190114: .4byte gBattleDomeInfoCardWindowTemplates
-_08190118: .4byte 0x02022AC8
-_0819011C: .4byte 0x02022ACA
-_08190120: .4byte 0x02022ACC
-_08190124: .4byte 0x02022ACE
-_08190128: .4byte 0x02022AD4
-_0819012C: .4byte 0x02022AD6
-_08190130: .4byte 0x02022AD0
-_08190134: .4byte 0x02022AD2
+_08190118: .4byte gBattle_BG0_X
+_0819011C: .4byte gBattle_BG0_Y
+_08190120: .4byte gBattle_BG1_X
+_08190124: .4byte gBattle_BG1_Y
+_08190128: .4byte gBattle_BG3_X
+_0819012C: .4byte gBattle_BG3_Y
+_08190130: .4byte gBattle_BG2_X
+_08190134: .4byte gBattle_BG2_Y
 _08190138:
 	ldr r0, _08190158
 	strh r4, [r0]
@@ -3425,8 +3425,8 @@ _08190142:
 	strh r0, [r1, #8]
 	b _081903CE
 	.align 2, 0
-_08190158: .4byte 0x02022AD0
-_0819015C: .4byte 0x02022AD2
+_08190158: .4byte gBattle_BG2_X
+_0819015C: .4byte gBattle_BG2_Y
 _08190160: .4byte 0x03005B60
 _08190164:
 	movs r0, #0x50
@@ -4665,10 +4665,10 @@ _08190AD0: .4byte .LTask_HandleInfoCardInput_JumpTable2
 	b _08190B42
 	.align 2, 0
 _08190B1C: .4byte 0x03005B60
-_08190B20: .4byte 0x02022AC8
-_08190B24: .4byte 0x02022ACA
-_08190B28: .4byte 0x02022ACC
-_08190B2C: .4byte 0x02022ACE
+_08190B20: .4byte gBattle_BG0_X
+_08190B24: .4byte gBattle_BG0_Y
+_08190B28: .4byte gBattle_BG1_X
+_08190B2C: .4byte gBattle_BG1_Y
 _08190B30:
 	ldr r0, _08190B88
 	strh r2, [r0]
@@ -4714,13 +4714,13 @@ _08190B42:
 	bl DisplayTrainerInfoOnCard
 	b _08190CE0
 	.align 2, 0
-_08190B88: .4byte 0x02022AC8
-_08190B8C: .4byte 0x02022ACA
-_08190B90: .4byte 0x02022ACC
-_08190B94: .4byte 0x02022ACE
+_08190B88: .4byte gBattle_BG0_X
+_08190B8C: .4byte gBattle_BG0_Y
+_08190B90: .4byte gBattle_BG1_X
+_08190B94: .4byte gBattle_BG1_Y
 _08190B98: .4byte 0x0203CA44
-_08190B9C: .4byte 0x02022AD0
-_08190BA0: .4byte 0x02022AD2
+_08190B9C: .4byte gBattle_BG2_X
+_08190BA0: .4byte gBattle_BG2_Y
 _08190BA4: .4byte gBattleDomeTourneyTreeTrainerIds
 _08190BA8: .4byte 0x03005B60
 _08190BAC:
@@ -4754,8 +4754,8 @@ _08190BAC:
 	strb r4, [r0, #0x10]
 	b _08190CE0
 	.align 2, 0
-_08190BE8: .4byte 0x02022AD0
-_08190BEC: .4byte 0x02022AD2
+_08190BE8: .4byte gBattle_BG2_X
+_08190BEC: .4byte gBattle_BG2_Y
 _08190BF0: .4byte gBattleDomeTourneyTreeTrainerIds
 _08190BF4: .4byte 0x03005B60
 _08190BF8:
@@ -4798,8 +4798,8 @@ _08190BF8:
 	.align 2, 0
 _08190C44: .4byte 0x0203CA44
 _08190C48: .4byte 0x03005B60
-_08190C4C: .4byte 0x02022AD0
-_08190C50: .4byte 0x02022AD2
+_08190C4C: .4byte gBattle_BG2_X
+_08190C50: .4byte gBattle_BG2_Y
 _08190C54:
 	cmp r5, #2
 	bne _08190CA8
@@ -4837,8 +4837,8 @@ _08190C54:
 	b _08190CE0
 	.align 2, 0
 _08190C9C: .4byte 0x03005B60
-_08190CA0: .4byte 0x02022AD0
-_08190CA4: .4byte 0x02022AD2
+_08190CA0: .4byte gBattle_BG2_X
+_08190CA4: .4byte gBattle_BG2_Y
 _08190CA8:
 	ldr r1, _08190D50
 	movs r3, #0x80
@@ -4926,8 +4926,8 @@ _08190CFA:
 	strh r1, [r0, #0x34]
 	b _08190DAC
 	.align 2, 0
-_08190D50: .4byte 0x02022AD0
-_08190D54: .4byte 0x02022AD2
+_08190D50: .4byte gBattle_BG2_X
+_08190D54: .4byte gBattle_BG2_Y
 _08190D58: .4byte 0x03005B60
 _08190D5C: .4byte 0x0203CA44
 _08190D60: .4byte 0x020205AC
@@ -5103,10 +5103,10 @@ _08190E8C: .4byte 0x03005B60
 	b _08190EE8
 	.align 2, 0
 _08190EBC: .4byte 0x03005B60
-_08190EC0: .4byte 0x02022AC8
-_08190EC4: .4byte 0x02022ACA
-_08190EC8: .4byte 0x02022ACC
-_08190ECC: .4byte 0x02022ACE
+_08190EC0: .4byte gBattle_BG0_X
+_08190EC4: .4byte gBattle_BG0_Y
+_08190EC8: .4byte gBattle_BG1_X
+_08190ECC: .4byte gBattle_BG1_Y
 _08190ED0: .4byte 0x0000FF60
 _08190ED4:
 	ldr r0, _08190F28
@@ -5152,14 +5152,14 @@ _08190EE8:
 	bl DisplayTrainerInfoOnCard
 	b _08191078
 	.align 2, 0
-_08190F28: .4byte 0x02022AC8
-_08190F2C: .4byte 0x02022ACA
+_08190F28: .4byte gBattle_BG0_X
+_08190F2C: .4byte gBattle_BG0_Y
 _08190F30: .4byte 0x0000FF60
-_08190F34: .4byte 0x02022ACC
-_08190F38: .4byte 0x02022ACE
+_08190F34: .4byte gBattle_BG1_X
+_08190F38: .4byte gBattle_BG1_Y
 _08190F3C: .4byte 0x0203CA44
-_08190F40: .4byte 0x02022AD0
-_08190F44: .4byte 0x02022AD2
+_08190F40: .4byte gBattle_BG2_X
+_08190F44: .4byte gBattle_BG2_Y
 _08190F48: .4byte gBattleDomeTourneyTreeTrainerIds
 _08190F4C: .4byte 0x03005B60
 _08190F50:
@@ -5190,8 +5190,8 @@ _08190F50:
 	strb r4, [r0, #0x10]
 	b _08191078
 	.align 2, 0
-_08190F88: .4byte 0x02022AD0
-_08190F8C: .4byte 0x02022AD2
+_08190F88: .4byte gBattle_BG2_X
+_08190F8C: .4byte gBattle_BG2_Y
 _08190F90: .4byte gBattleDomeTourneyTreeTrainerIds
 _08190F94: .4byte 0x03005B60
 _08190F98:
@@ -5232,8 +5232,8 @@ _08190F98:
 	.align 2, 0
 _08190FE0: .4byte 0x0203CA44
 _08190FE4: .4byte 0x03005B60
-_08190FE8: .4byte 0x02022AD0
-_08190FEC: .4byte 0x02022AD2
+_08190FE8: .4byte gBattle_BG2_X
+_08190FEC: .4byte gBattle_BG2_Y
 _08190FF0:
 	cmp r5, #2
 	bne _08191040
@@ -5269,8 +5269,8 @@ _08190FF0:
 	b _08191078
 	.align 2, 0
 _08191034: .4byte 0x03005B60
-_08191038: .4byte 0x02022AD0
-_0819103C: .4byte 0x02022AD2
+_08191038: .4byte gBattle_BG2_X
+_0819103C: .4byte gBattle_BG2_Y
 _08191040:
 	ldr r1, _081910E8
 	movs r4, #0x80
@@ -5358,8 +5358,8 @@ _08191092:
 	strh r1, [r0, #0x34]
 	b _08191144
 	.align 2, 0
-_081910E8: .4byte 0x02022AD0
-_081910EC: .4byte 0x02022AD2
+_081910E8: .4byte gBattle_BG2_X
+_081910EC: .4byte gBattle_BG2_Y
 _081910F0: .4byte 0x03005B60
 _081910F4: .4byte 0x0203CA44
 _081910F8: .4byte 0x020205AC
@@ -5536,10 +5536,10 @@ _08191228:
 	b _0819127E
 	.align 2, 0
 _08191254: .4byte 0x03005B60
-_08191258: .4byte 0x02022AC8
-_0819125C: .4byte 0x02022ACA
-_08191260: .4byte 0x02022ACC
-_08191264: .4byte 0x02022ACE
+_08191258: .4byte gBattle_BG0_X
+_0819125C: .4byte gBattle_BG0_Y
+_08191260: .4byte gBattle_BG1_X
+_08191264: .4byte gBattle_BG1_Y
 _08191268:
 	ldr r1, _081912C0
 	movs r3, #0x80
@@ -5586,13 +5586,13 @@ _0819127E:
 	bl DisplayTrainerInfoOnCard
 	b _08191322
 	.align 2, 0
-_081912C0: .4byte 0x02022AC8
-_081912C4: .4byte 0x02022ACA
-_081912C8: .4byte 0x02022ACC
-_081912CC: .4byte 0x02022ACE
+_081912C0: .4byte gBattle_BG0_X
+_081912C4: .4byte gBattle_BG0_Y
+_081912C8: .4byte gBattle_BG1_X
+_081912CC: .4byte gBattle_BG1_Y
 _081912D0: .4byte 0x0203CA44
-_081912D4: .4byte 0x02022AD0
-_081912D8: .4byte 0x02022AD2
+_081912D4: .4byte gBattle_BG2_X
+_081912D8: .4byte gBattle_BG2_Y
 _081912DC: .4byte gBattleDomeTourneyTreeTrainerIds
 _081912E0: .4byte 0x03005B60
 _081912E4:
@@ -5685,8 +5685,8 @@ _0819133C:
 	strh r1, [r0, #0x34]
 	b _081913F4
 	.align 2, 0
-_08191394: .4byte 0x02022AD0
-_08191398: .4byte 0x02022AD2
+_08191394: .4byte gBattle_BG2_X
+_08191398: .4byte gBattle_BG2_Y
 _0819139C: .4byte gBattleDomeIdToMatchNumber
 _081913A0: .4byte 0x03005B60
 _081913A4: .4byte 0x0203CA44
@@ -5864,10 +5864,10 @@ _081914D8:
 	b _0819152E
 	.align 2, 0
 _08191504: .4byte 0x03005B60
-_08191508: .4byte 0x02022AC8
-_0819150C: .4byte 0x02022ACA
-_08191510: .4byte 0x02022ACC
-_08191514: .4byte 0x02022ACE
+_08191508: .4byte gBattle_BG0_X
+_0819150C: .4byte gBattle_BG0_Y
+_08191510: .4byte gBattle_BG1_X
+_08191514: .4byte gBattle_BG1_Y
 _08191518:
 	ldr r1, _08191560
 	movs r3, #0x80
@@ -5906,13 +5906,13 @@ _0819152E:
 	bl DisplayTrainerInfoOnCard
 	b _081915B4
 	.align 2, 0
-_08191560: .4byte 0x02022AC8
-_08191564: .4byte 0x02022ACA
-_08191568: .4byte 0x02022ACC
-_0819156C: .4byte 0x02022ACE
+_08191560: .4byte gBattle_BG0_X
+_08191564: .4byte gBattle_BG0_Y
+_08191568: .4byte gBattle_BG1_X
+_0819156C: .4byte gBattle_BG1_Y
 _08191570: .4byte 0x0203CA44
-_08191574: .4byte 0x02022AD0
-_08191578: .4byte 0x02022AD2
+_08191574: .4byte gBattle_BG2_X
+_08191578: .4byte gBattle_BG2_Y
 _0819157C: .4byte 0x03005B60
 _08191580:
 	ldr r1, _08191624
@@ -5999,8 +5999,8 @@ _081915CE:
 	strh r1, [r0, #0x34]
 	b _08191680
 	.align 2, 0
-_08191624: .4byte 0x02022AD0
-_08191628: .4byte 0x02022AD2
+_08191624: .4byte gBattle_BG2_X
+_08191628: .4byte gBattle_BG2_Y
 _0819162C: .4byte 0x03005B60
 _08191630: .4byte 0x0203CA44
 _08191634: .4byte 0x020205AC
@@ -6177,10 +6177,10 @@ _08191764:
 	b _081917BA
 	.align 2, 0
 _08191790: .4byte 0x03005B60
-_08191794: .4byte 0x02022AC8
-_08191798: .4byte 0x02022ACA
-_0819179C: .4byte 0x02022ACC
-_081917A0: .4byte 0x02022ACE
+_08191794: .4byte gBattle_BG0_X
+_08191798: .4byte gBattle_BG0_Y
+_0819179C: .4byte gBattle_BG1_X
+_081917A0: .4byte gBattle_BG1_Y
 _081917A4:
 	ldr r1, _081917D4
 	movs r3, #0xff
@@ -6207,13 +6207,13 @@ _081917BA:
 	strh r0, [r1]
 	b _081917FA
 	.align 2, 0
-_081917D4: .4byte 0x02022AC8
-_081917D8: .4byte 0x02022ACA
-_081917DC: .4byte 0x02022ACC
-_081917E0: .4byte 0x02022ACE
+_081917D4: .4byte gBattle_BG0_X
+_081917D8: .4byte gBattle_BG0_Y
+_081917DC: .4byte gBattle_BG1_X
+_081917E0: .4byte gBattle_BG1_Y
 _081917E4: .4byte 0x0203CA44
-_081917E8: .4byte 0x02022AD0
-_081917EC: .4byte 0x02022AD2
+_081917E8: .4byte gBattle_BG2_X
+_081917EC: .4byte gBattle_BG2_Y
 _081917F0:
 	ldr r0, _08191890
 	movs r1, #0
@@ -6297,8 +6297,8 @@ _08191838:
 	strh r1, [r0, #0x34]
 	b _081918F2
 	.align 2, 0
-_08191890: .4byte 0x02022AD0
-_08191894: .4byte 0x02022AD2
+_08191890: .4byte gBattle_BG2_X
+_08191894: .4byte gBattle_BG2_Y
 _08191898: .4byte gBattleDomeIdToMatchNumber
 _0819189C: .4byte 0x0203CA44
 _081918A0: .4byte 0x03005B60
@@ -6469,10 +6469,10 @@ _081919C4:
 	b _08191A1A
 	.align 2, 0
 _081919F0: .4byte 0x03005B60
-_081919F4: .4byte 0x02022AC8
-_081919F8: .4byte 0x02022ACA
-_081919FC: .4byte 0x02022ACC
-_08191A00: .4byte 0x02022ACE
+_081919F4: .4byte gBattle_BG0_X
+_081919F8: .4byte gBattle_BG0_Y
+_081919FC: .4byte gBattle_BG1_X
+_08191A00: .4byte gBattle_BG1_Y
 _08191A04:
 	ldr r1, _08191A4C
 	movs r3, #0xff
@@ -6511,13 +6511,13 @@ _08191A1A:
 	bl DisplayTrainerInfoOnCard
 	b _08191AA0
 	.align 2, 0
-_08191A4C: .4byte 0x02022AC8
-_08191A50: .4byte 0x02022ACA
-_08191A54: .4byte 0x02022ACC
-_08191A58: .4byte 0x02022ACE
+_08191A4C: .4byte gBattle_BG0_X
+_08191A50: .4byte gBattle_BG0_Y
+_08191A54: .4byte gBattle_BG1_X
+_08191A58: .4byte gBattle_BG1_Y
 _08191A5C: .4byte 0x0203CA44
-_08191A60: .4byte 0x02022AD0
-_08191A64: .4byte 0x02022AD2
+_08191A60: .4byte gBattle_BG2_X
+_08191A64: .4byte gBattle_BG2_Y
 _08191A68: .4byte 0x03005B60
 _08191A6C:
 	ldr r1, _08191B10
@@ -6604,8 +6604,8 @@ _08191ABA:
 	strh r1, [r0, #0x34]
 	b _08191B6C
 	.align 2, 0
-_08191B10: .4byte 0x02022AD0
-_08191B14: .4byte 0x02022AD2
+_08191B10: .4byte gBattle_BG2_X
+_08191B14: .4byte gBattle_BG2_Y
 _08191B18: .4byte 0x03005B60
 _08191B1C: .4byte 0x0203CA44
 _08191B20: .4byte 0x020205AC
@@ -6787,9 +6787,9 @@ _08191C50: .4byte 0x03005B60
 	b _08191D00
 	.align 2, 0
 _08191C84: .4byte 0x03005B60
-_08191C88: .4byte 0x02022ACA
-_08191C8C: .4byte 0x02022ACE
-_08191C90: .4byte 0x02022AD2
+_08191C88: .4byte gBattle_BG0_Y
+_08191C8C: .4byte gBattle_BG1_Y
+_08191C90: .4byte gBattle_BG2_Y
 .LTask_HandleInfoCardInput_Case5:
 	mov r6, r8
 	lsls r0, r6, #2
@@ -6816,9 +6816,9 @@ _08191C90: .4byte 0x02022AD2
 	b _08191D44
 	.align 2, 0
 _08191CC4: .4byte 0x03005B60
-_08191CC8: .4byte 0x02022ACA
-_08191CCC: .4byte 0x02022ACE
-_08191CD0: .4byte 0x02022AD2
+_08191CC8: .4byte gBattle_BG0_Y
+_08191CCC: .4byte gBattle_BG1_Y
+_08191CD0: .4byte gBattle_BG2_Y
 _08191CD4:
 	mov r3, r8
 	lsls r0, r3, #2
@@ -6849,9 +6849,9 @@ _08191D00:
 	b _08191E5E
 	.align 2, 0
 _08191D08: .4byte 0x03005B60
-_08191D0C: .4byte 0x02022AC8
-_08191D10: .4byte 0x02022ACC
-_08191D14: .4byte 0x02022AD0
+_08191D0C: .4byte gBattle_BG0_X
+_08191D10: .4byte gBattle_BG1_X
+_08191D14: .4byte gBattle_BG2_X
 _08191D18:
 	mov r5, r8
 	lsls r0, r5, #2
@@ -6882,9 +6882,9 @@ _08191D44:
 	b _08191E5E
 	.align 2, 0
 _08191D4C: .4byte 0x03005B60
-_08191D50: .4byte 0x02022AC8
-_08191D54: .4byte 0x02022ACC
-_08191D58: .4byte 0x02022AD0
+_08191D50: .4byte gBattle_BG0_X
+_08191D54: .4byte gBattle_BG1_X
+_08191D58: .4byte gBattle_BG2_X
 _08191D5C:
 	movs r0, #2
 	strh r0, [r1, #8]
@@ -11110,10 +11110,10 @@ _08193E40: .4byte .LTask_ShowTourneyTree_JumpTable
 _08193EDC: .4byte 0x05006000
 _08193EE0: .4byte gBattleDomeTourneyTreeBgTemplates
 _08193EE4: .4byte gBattleDomeTourneyTreeWindowTemplates
-_08193EE8: .4byte 0x02022AC8
-_08193EEC: .4byte 0x02022ACA
-_08193EF0: .4byte 0x02022ACC
-_08193EF4: .4byte 0x02022ACE
+_08193EE8: .4byte gBattle_BG0_X
+_08193EEC: .4byte gBattle_BG0_Y
+_08193EF0: .4byte gBattle_BG1_X
+_08193EF4: .4byte gBattle_BG1_Y
 _08193EF8: .4byte 0x03005B60
 .LTask_ShowTourneyTree_Case1:
 	movs r0, #0x50
@@ -12167,12 +12167,12 @@ VblankCb0_BattleDome: @ 0x08194770
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081947D4: .4byte 0x02022AC8
-_081947D8: .4byte 0x02022ACA
-_081947DC: .4byte 0x02022ACC
-_081947E0: .4byte 0x02022ACE
-_081947E4: .4byte 0x02022AD0
-_081947E8: .4byte 0x02022AD2
+_081947D4: .4byte gBattle_BG0_X
+_081947D8: .4byte gBattle_BG0_Y
+_081947DC: .4byte gBattle_BG1_X
+_081947E0: .4byte gBattle_BG1_Y
+_081947E4: .4byte gBattle_BG2_X
+_081947E8: .4byte gBattle_BG2_Y
 	thumb_func_end VblankCb0_BattleDome
 
 	thumb_func_start HblankCb_BattleDome
@@ -12323,10 +12323,10 @@ VblankCb1_BattleDome: @ 0x081948E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08194938: .4byte 0x02022AC8
-_0819493C: .4byte 0x02022ACA
-_08194940: .4byte 0x02022ACC
-_08194944: .4byte 0x02022ACE
+_08194938: .4byte gBattle_BG0_X
+_0819493C: .4byte gBattle_BG0_Y
+_08194940: .4byte gBattle_BG1_X
+_08194944: .4byte gBattle_BG1_Y
 	thumb_func_end VblankCb1_BattleDome
 
 	thumb_func_start InitDomeFacilityTrainersAndMons

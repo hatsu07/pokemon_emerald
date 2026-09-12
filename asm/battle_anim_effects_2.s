@@ -3420,7 +3420,7 @@ AnimTask_SketchDrawMon: @ 0x081056C4
 	.align 2, 0
 _08105714: .4byte 0x03005B60
 _08105718: .4byte 0x020380D7
-_0810571C: .4byte 0x02022ACC
+_0810571C: .4byte gBattle_BG1_X
 _08105720: .4byte 0x04000014
 _08105724:
 	ldr r0, _08105790
@@ -3481,7 +3481,7 @@ _0810576A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08105790: .4byte 0x02022AD0
+_08105790: .4byte gBattle_BG2_X
 _08105794: .4byte 0x04000018
 _08105798: .4byte 0x020388C8
 _0810579C: .4byte 0xA2600001
@@ -6113,8 +6113,8 @@ _08106B7A:
 	bx r0
 	.align 2, 0
 _08106BD8: .4byte 0x00003F42
-_08106BDC: .4byte 0x02022ACC
-_08106BE0: .4byte 0x02022ACE
+_08106BDC: .4byte gBattle_BG1_X
+_08106BE0: .4byte gBattle_BG1_Y
 _08106BE4: .4byte gBattleAnimBgImage_Attract
 _08106BE8: .4byte gBattleAnimBgTilemap_Attract
 _08106BEC: .4byte gBattleAnimBgPalette_Attract
@@ -6337,8 +6337,8 @@ _08106D8A:
 	b _08106DDA
 	.align 2, 0
 _08106DB8: .4byte 0x00003F42
-_08106DBC: .4byte 0x02022ACC
-_08106DC0: .4byte 0x02022ACE
+_08106DBC: .4byte gBattle_BG1_X
+_08106DC0: .4byte gBattle_BG1_Y
 _08106DC4: .4byte gBattleAnimBgTilemap_ScaryFaceContest
 _08106DC8:
 	ldr r0, _08106DE4

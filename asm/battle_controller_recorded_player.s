@@ -5232,8 +5232,8 @@ RecordedPlayerHandlePrintString: @ 0x0818C168
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C1A0: .4byte 0x02022AC8
-_0818C1A4: .4byte 0x02022ACA
+_0818C1A0: .4byte gBattle_BG0_X
+_0818C1A4: .4byte gBattle_BG0_Y
 _0818C1A8: .4byte 0x02023D08
 _0818C1AC: .4byte 0x02022D0A
 _0818C1B0: .4byte 0x02022AE0

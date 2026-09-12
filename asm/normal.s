@@ -1298,12 +1298,12 @@ _08116932:
 	ldr r1, _08116938
 	b _08116946
 	.align 2, 0
-_08116938: .4byte 0x02022AD4
+_08116938: .4byte gBattle_BG3_X
 _0811693C:
 	ldr r1, _08116940
 	b _08116946
 	.align 2, 0
-_08116940: .4byte 0x02022AD6
+_08116940: .4byte gBattle_BG3_Y
 _08116944:
 	ldr r1, _08116950
 _08116946:
@@ -1565,8 +1565,8 @@ AnimTask_ShakeBattlePlatforms: @ 0x08116AF4
 	.align 2, 0
 _08116B34: .4byte 0x03005B60
 _08116B38: .4byte 0x020380BE
-_08116B3C: .4byte 0x02022AD4
-_08116B40: .4byte 0x02022AD6
+_08116B3C: .4byte gBattle_BG3_X
+_08116B40: .4byte gBattle_BG3_Y
 _08116B44: .4byte AnimTask_ShakeBattlePlatforms_Step + 1
 	thumb_func_end AnimTask_ShakeBattlePlatforms
 
@@ -1598,7 +1598,7 @@ AnimTask_ShakeBattlePlatforms_Step: @ 0x08116B48
 	b _08116B82
 	.align 2, 0
 _08116B78: .4byte 0x03005B60
-_08116B7C: .4byte 0x02022AD4
+_08116B7C: .4byte gBattle_BG3_X
 _08116B80:
 	ldrh r0, [r3, #8]
 _08116B82:
@@ -1617,7 +1617,7 @@ _08116B82:
 	movs r0, #0
 	b _08116BA8
 	.align 2, 0
-_08116BA0: .4byte 0x02022AD6
+_08116BA0: .4byte gBattle_BG3_Y
 _08116BA4:
 	ldrh r0, [r4, #0xa]
 	rsbs r0, r0, #0

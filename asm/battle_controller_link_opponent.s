@@ -5415,8 +5415,8 @@ LinkOpponentHandlePrintString: @ 0x08066BD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08066C14: .4byte 0x02022AC8
-_08066C18: .4byte 0x02022ACA
+_08066C14: .4byte gBattle_BG0_X
+_08066C18: .4byte gBattle_BG0_Y
 _08066C1C: .4byte 0x02023D08
 _08066C20: .4byte 0x02022D0A
 _08066C24: .4byte 0x02022AE0

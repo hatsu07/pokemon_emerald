@@ -5398,8 +5398,8 @@ PlayerPartnerHandlePrintString: @ 0x081BD6E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BD720: .4byte 0x02022AC8
-_081BD724: .4byte 0x02022ACA
+_081BD720: .4byte gBattle_BG0_X
+_081BD724: .4byte gBattle_BG0_Y
 _081BD728: .4byte 0x02023D08
 _081BD72C: .4byte 0x02022D0A
 _081BD730: .4byte 0x02022AE0

@@ -17890,7 +17890,7 @@ _0804EB54: .4byte .Latk6C_drawlvlupbox_JumpTable
 	strb r0, [r1, #0x1e]
 	b _0804ED0A
 	.align 2, 0
-_0804EBA4: .4byte 0x02022AD2
+_0804EBA4: .4byte gBattle_BG2_Y
 _0804EBA8: .4byte 0x02024118
 .Latk6C_drawlvlupbox_Case1:
 	bl SlideInLevelUpBanner
@@ -17938,8 +17938,8 @@ _0804EBC0: .4byte 0x02024118
 	strb r0, [r1, #0x1e]
 	b _0804ED0A
 	.align 2, 0
-_0804EC0C: .4byte 0x02022ACC
-_0804EC10: .4byte 0x02022ACE
+_0804EC0C: .4byte gBattle_BG1_X
+_0804EC10: .4byte gBattle_BG1_Y
 _0804EC14: .4byte 0x02024118
 .Latk6C_drawlvlupbox_Case3:
 	bl DrawLevelUpWindow1
@@ -17959,7 +17959,7 @@ _0804EC14: .4byte 0x02024118
 	strh r1, [r0]
 	b _0804EC82
 	.align 2, 0
-_0804EC40: .4byte 0x02022ACE
+_0804EC40: .4byte gBattle_BG1_Y
 .Latk6C_drawlvlupbox_Case5:
 	ldr r0, _0804EC60
 	ldrh r0, [r0, #0x2e]
@@ -18144,8 +18144,8 @@ InitLevelUpBanner: @ 0x0804ED94
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804EDD4: .4byte 0x02022AD2
-_0804EDD8: .4byte 0x02022AD0
+_0804EDD4: .4byte gBattle_BG2_Y
+_0804EDD8: .4byte gBattle_BG2_X
 _0804EDDC: .4byte gBattleScriptCommandsData_082ECC4C
 _0804EDE0: .4byte gBattleScriptCommandsData_082ECC6C
 	thumb_func_end InitLevelUpBanner
@@ -18169,7 +18169,7 @@ _0804EDF4:
 	movs r0, #0
 	b _0804EE2E
 	.align 2, 0
-_0804EE04: .4byte 0x02022AD0
+_0804EE04: .4byte gBattle_BG2_X
 _0804EE08:
 	movs r0, #0xd0
 	lsls r0, r0, #1
@@ -18345,7 +18345,7 @@ SlideOutLevelUpBanner: @ 0x0804EF50
 	movs r0, #0
 	b _0804EF8C
 	.align 2, 0
-_0804EF64: .4byte 0x02022AD0
+_0804EF64: .4byte gBattle_BG2_X
 _0804EF68:
 	ldrh r0, [r2]
 	adds r1, r0, #0
@@ -18460,7 +18460,7 @@ _0804F048: .4byte 0xD75A0000
 _0804F04C: .4byte 0x0000D75A
 _0804F050: .4byte gBattleScriptCommandsData_082ECD44
 _0804F054: .4byte 0x020205AC
-_0804F058: .4byte 0x02022AD0
+_0804F058: .4byte gBattle_BG2_X
 	thumb_func_end PutMonIconOnLvlUpBox
 
 	thumb_func_start SpriteCB_MonIconOnLvlUpBox
@@ -18479,7 +18479,7 @@ SpriteCB_MonIconOnLvlUpBox: @ 0x0804F05C
 	strh r0, [r2, #0x2e]
 	b _0804F098
 	.align 2, 0
-_0804F078: .4byte 0x02022AD0
+_0804F078: .4byte gBattle_BG2_X
 _0804F07C:
 	movs r1, #0x2e
 	ldrsh r0, [r2, r1]
@@ -33268,7 +33268,7 @@ _080565D4: .4byte VBlankCB_Battle
 	strh r0, [r1]
 	b _08056616
 	.align 2, 0
-_080565EC: .4byte 0x02022AD4
+_080565EC: .4byte gBattle_BG3_X
 .LatkF2_displaydexinfo_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18

@@ -3915,8 +3915,8 @@ WallyHandlePrintString: @ 0x0816A1C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A1F8: .4byte 0x02022AC8
-_0816A1FC: .4byte 0x02022ACA
+_0816A1F8: .4byte gBattle_BG0_X
+_0816A1FC: .4byte gBattle_BG0_Y
 _0816A200: .4byte 0x02023D08
 _0816A204: .4byte 0x02022D0A
 _0816A208: .4byte 0x02022AE0
@@ -3968,8 +3968,8 @@ _0816A25E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A264: .4byte 0x02022AC8
-_0816A268: .4byte 0x02022ACA
+_0816A264: .4byte gBattle_BG0_X
+_0816A268: .4byte gBattle_BG0_Y
 _0816A26C: .4byte 0x03005AC0
 _0816A270: .4byte 0x02023D08
 _0816A274: .4byte WallyHandleActions
@@ -4083,8 +4083,8 @@ _0816A32A:
 	strb r0, [r1]
 	b _0816A37C
 	.align 2, 0
-_0816A350: .4byte 0x02022AC8
-_0816A354: .4byte 0x02022ACA
+_0816A350: .4byte gBattle_BG0_X
+_0816A354: .4byte gBattle_BG0_Y
 _0816A358:
 	adds r1, #0x97
 	ldrb r0, [r1]

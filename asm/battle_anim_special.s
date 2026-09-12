@@ -213,8 +213,8 @@ _08170424: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08170428: .4byte UnusedLevelupAnimationTilemap
 _0817042C: .4byte UnusedLevelupAnimationGfx
 _08170430: .4byte gCureBubblesPal
-_08170434: .4byte 0x02022ACC
-_08170438: .4byte 0x02022ACE
+_08170434: .4byte gBattle_BG1_X
+_08170438: .4byte gBattle_BG1_Y
 _0817043C: .4byte 0x03005B60
 _08170440: .4byte AnimTask_UnusedLevelUpHealthBox_Step
 	thumb_func_end AnimTask_UnusedLevelUpHealthBox
@@ -260,7 +260,7 @@ AnimTask_UnusedLevelUpHealthBox_Step: @ 0x08170444
 	.align 2, 0
 _0817048C: .4byte 0x020380D6
 _08170490: .4byte 0x03005B60
-_08170494: .4byte 0x02022ACE
+_08170494: .4byte gBattle_BG1_Y
 _08170498:
 	cmp r0, #2
 	beq _081704EC

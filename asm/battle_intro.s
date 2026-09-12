@@ -347,10 +347,10 @@ BattleIntroSlideEnd: @ 0x08118ADC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08118B28: .4byte 0x02022ACC
-_08118B2C: .4byte 0x02022ACE
-_08118B30: .4byte 0x02022AD0
-_08118B34: .4byte 0x02022AD2
+_08118B28: .4byte gBattle_BG1_X
+_08118B2C: .4byte gBattle_BG1_Y
+_08118B30: .4byte gBattle_BG2_X
+_08118B34: .4byte gBattle_BG2_Y
 _08118B38: .4byte 0x00003F3F
 	thumb_func_end BattleIntroSlideEnd
 
@@ -385,7 +385,7 @@ _08118B68:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08118B74: .4byte 0x02022ACC
+_08118B74: .4byte gBattle_BG1_X
 _08118B78: .4byte 0x03005B60
 _08118B7C: .4byte .LBattleIntroSlide1_JumpTable
 .LBattleIntroSlide1_JumpTable: @ jump table
@@ -505,7 +505,7 @@ _08118C50:
 	subs r0, r1, #2
 	b _08118C7C
 	.align 2, 0
-_08118C68: .4byte 0x02022ACE
+_08118C68: .4byte gBattle_BG1_Y
 _08118C6C: .4byte 0x0000FFB0
 _08118C70:
 	ldr r2, _08118D50
@@ -622,7 +622,7 @@ _08118CFA:
 	bl SetGpuReg
 	b _08118D7A
 	.align 2, 0
-_08118D50: .4byte 0x02022ACE
+_08118D50: .4byte gBattle_BG1_Y
 _08118D54: .4byte 0x0000FFC8
 _08118D58: .4byte gBattle_WIN0V
 _08118D5C: .4byte 0xFFFFFC04
@@ -678,7 +678,7 @@ _08118DBC:
 	adds r0, #8
 	b _08118DCE
 	.align 2, 0
-_08118DC4: .4byte 0x02022ACC
+_08118DC4: .4byte gBattle_BG1_X
 _08118DC8:
 	ldr r1, _08118E0C
 	ldrh r0, [r1]
@@ -716,8 +716,8 @@ _08118DF6:
 	adds r0, r1, #4
 	b _08118E1A
 	.align 2, 0
-_08118E0C: .4byte 0x02022ACC
-_08118E10: .4byte 0x02022ACE
+_08118E0C: .4byte gBattle_BG1_X
+_08118E10: .4byte gBattle_BG1_Y
 _08118E14: .4byte 0x000001FF
 _08118E18:
 	adds r0, r1, #6
@@ -1058,7 +1058,7 @@ _081190BE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081190C8: .4byte 0x02022ACC
+_081190C8: .4byte gBattle_BG1_X
 _081190CC: .4byte 0x03005B60
 _081190D0: .4byte .LBattleIntroSlide3_JumpTable
 .LBattleIntroSlide3_JumpTable: @ jump table
@@ -1380,8 +1380,8 @@ _0811934E:
 	b _08119386
 	.align 2, 0
 _0811935C: .4byte 0x03005B60
-_08119360: .4byte 0x02022ACC
-_08119364: .4byte 0x02022AD0
+_08119360: .4byte gBattle_BG1_X
+_08119364: .4byte gBattle_BG2_X
 _08119368:
 	str r5, [sp]
 	ldr r1, _081193A8
@@ -1765,10 +1765,10 @@ _0811967C: .4byte 0x00005C0A
 _08119680: .4byte 0x00005E0A
 _08119684: .4byte 0x0000F040
 _08119688: .4byte 0x00003F3F
-_0811968C: .4byte 0x02022ACA
+_0811968C: .4byte gBattle_BG0_Y
 _08119690: .4byte 0x0000FFD0
-_08119694: .4byte 0x02022ACC
-_08119698: .4byte 0x02022AD0
+_08119694: .4byte gBattle_BG1_X
+_08119698: .4byte gBattle_BG2_X
 .LBattleIntroSlidePartner_Case2:
 	ldr r2, _081196EC
 	ldrh r3, [r2]
@@ -1858,8 +1858,8 @@ _08119728:
 	b _08119802
 	.align 2, 0
 _08119744: .4byte gBattle_WIN0V
-_08119748: .4byte 0x02022ACC
-_0811974C: .4byte 0x02022AD0
+_08119748: .4byte gBattle_BG1_X
+_0811974C: .4byte gBattle_BG2_X
 .LBattleIntroSlidePartner_Case4:
 	ldr r1, _081197DC
 	ldrh r0, [r1]
@@ -1927,8 +1927,8 @@ _081197D4:
 	strh r1, [r0, #8]
 	b _08119802
 	.align 2, 0
-_081197DC: .4byte 0x02022ACA
-_081197E0: .4byte 0x02022AD2
+_081197DC: .4byte gBattle_BG0_Y
+_081197E0: .4byte gBattle_BG2_Y
 _081197E4: .4byte gBattle_WIN0V
 _081197E8: .4byte 0x0600E000
 _081197EC: .4byte 0x05000800

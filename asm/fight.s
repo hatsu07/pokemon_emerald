@@ -1697,7 +1697,7 @@ _0810E36A:
 	b _0810E3B0
 	.align 2, 0
 _0810E398: .4byte 0x020380D7
-_0810E39C: .4byte 0x02022AD4
+_0810E39C: .4byte gBattle_BG3_X
 _0810E3A0:
 	ldr r2, _0810E3F0
 	ldrh r1, [r4, #0x1a]
@@ -1739,8 +1739,8 @@ _0810E3E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810E3F0: .4byte 0x02022AD4
-_0810E3F4: .4byte 0x02022AD6
+_0810E3F0: .4byte gBattle_BG3_X
+_0810E3F4: .4byte gBattle_BG3_Y
 _0810E3F8: .4byte 0x020380BE
 	thumb_func_end AnimTask_MoveSkyUppercutBg
 

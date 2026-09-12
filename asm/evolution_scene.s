@@ -323,14 +323,14 @@ EvolutionScene: @ 0x0813DB90
 	bx r0
 	.align 2, 0
 _0813DE14: .4byte 0x05006000
-_0813DE18: .4byte 0x02022AC8
-_0813DE1C: .4byte 0x02022ACA
-_0813DE20: .4byte 0x02022ACC
-_0813DE24: .4byte 0x02022ACE
-_0813DE28: .4byte 0x02022AD0
-_0813DE2C: .4byte 0x02022AD2
-_0813DE30: .4byte 0x02022AD4
-_0813DE34: .4byte 0x02022AD6
+_0813DE18: .4byte gBattle_BG0_X
+_0813DE1C: .4byte gBattle_BG0_Y
+_0813DE20: .4byte gBattle_BG1_X
+_0813DE24: .4byte gBattle_BG1_Y
+_0813DE28: .4byte gBattle_BG2_X
+_0813DE2C: .4byte gBattle_BG2_Y
+_0813DE30: .4byte gBattle_BG3_X
+_0813DE34: .4byte gBattle_BG3_Y
 _0813DE38: .4byte 0x02022C94
 _0813DE3C: .4byte 0x030030BC
 _0813DE40: .4byte 0x0203A84C
@@ -530,14 +530,14 @@ _0813E018: .4byte 0x03005B60
 _0813E01C: .4byte 0x0203A84C
 _0813E020: .4byte 0x02024190
 _0813E024: .4byte 0x05006000
-_0813E028: .4byte 0x02022AC8
-_0813E02C: .4byte 0x02022ACA
-_0813E030: .4byte 0x02022ACC
-_0813E034: .4byte 0x02022ACE
-_0813E038: .4byte 0x02022AD0
-_0813E03C: .4byte 0x02022AD2
-_0813E040: .4byte 0x02022AD4
-_0813E044: .4byte 0x02022AD6
+_0813E028: .4byte gBattle_BG0_X
+_0813E02C: .4byte gBattle_BG0_Y
+_0813E030: .4byte gBattle_BG1_X
+_0813E034: .4byte gBattle_BG1_Y
+_0813E038: .4byte gBattle_BG2_X
+_0813E03C: .4byte gBattle_BG2_Y
+_0813E040: .4byte gBattle_BG3_X
+_0813E044: .4byte gBattle_BG3_Y
 _0813E048: .4byte 0x02022C94
 _0813E04C: .4byte 0x030030BC
 _0813E050: .4byte gMonFrontPicTable
@@ -635,14 +635,14 @@ _0813E0C0: .4byte .LCB2_TradeEvolutionSceneLoadGraphics_JumpTable
 	b _0813E284
 	.align 2, 0
 _0813E130: .4byte 0x030030BC
-_0813E134: .4byte 0x02022AC8
-_0813E138: .4byte 0x02022ACA
-_0813E13C: .4byte 0x02022ACC
-_0813E140: .4byte 0x02022ACE
-_0813E144: .4byte 0x02022AD0
-_0813E148: .4byte 0x02022AD2
-_0813E14C: .4byte 0x02022AD4
-_0813E150: .4byte 0x02022AD6
+_0813E134: .4byte gBattle_BG0_X
+_0813E138: .4byte gBattle_BG0_Y
+_0813E13C: .4byte gBattle_BG1_X
+_0813E140: .4byte gBattle_BG1_Y
+_0813E144: .4byte gBattle_BG2_X
+_0813E148: .4byte gBattle_BG2_Y
+_0813E14C: .4byte gBattle_BG3_X
+_0813E150: .4byte gBattle_BG3_Y
 .LCB2_TradeEvolutionSceneLoadGraphics_Case1:
 	bl ResetPaletteFade
 	ldr r0, _0813E170
@@ -999,14 +999,14 @@ _0813E46C: .4byte 0x020205AC
 _0813E470: .4byte SpriteCallbackDummy_2
 _0813E474: .4byte Task_TradeEvolutionScene
 _0813E478: .4byte 0x03005B60
-_0813E47C: .4byte 0x02022AC8
-_0813E480: .4byte 0x02022ACA
-_0813E484: .4byte 0x02022ACC
-_0813E488: .4byte 0x02022ACE
-_0813E48C: .4byte 0x02022AD0
-_0813E490: .4byte 0x02022AD2
-_0813E494: .4byte 0x02022AD4
-_0813E498: .4byte 0x02022AD6
+_0813E47C: .4byte gBattle_BG0_X
+_0813E480: .4byte gBattle_BG0_Y
+_0813E484: .4byte gBattle_BG1_X
+_0813E488: .4byte gBattle_BG1_Y
+_0813E48C: .4byte gBattle_BG2_X
+_0813E490: .4byte gBattle_BG2_Y
+_0813E494: .4byte gBattle_BG3_X
+_0813E498: .4byte gBattle_BG3_Y
 _0813E49C: .4byte 0x030030B4
 _0813E4A0: .4byte VBlankCB_TradeEvolutionScene
 _0813E4A4: .4byte CB2_TradeEvolutionSceneUpdate
@@ -3910,14 +3910,14 @@ VBlankCB_EvolutionScene: @ 0x0813FDA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813FE0C: .4byte 0x02022AC8
-_0813FE10: .4byte 0x02022ACA
-_0813FE14: .4byte 0x02022ACC
-_0813FE18: .4byte 0x02022ACE
-_0813FE1C: .4byte 0x02022AD0
-_0813FE20: .4byte 0x02022AD2
-_0813FE24: .4byte 0x02022AD4
-_0813FE28: .4byte 0x02022AD6
+_0813FE0C: .4byte gBattle_BG0_X
+_0813FE10: .4byte gBattle_BG0_Y
+_0813FE14: .4byte gBattle_BG1_X
+_0813FE18: .4byte gBattle_BG1_Y
+_0813FE1C: .4byte gBattle_BG2_X
+_0813FE20: .4byte gBattle_BG2_Y
+_0813FE24: .4byte gBattle_BG3_X
+_0813FE28: .4byte gBattle_BG3_Y
 	thumb_func_end VBlankCB_EvolutionScene
 
 	thumb_func_start VBlankCB_TradeEvolutionScene
@@ -3962,14 +3962,14 @@ VBlankCB_TradeEvolutionScene: @ 0x0813FE2C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813FE94: .4byte 0x02022AC8
-_0813FE98: .4byte 0x02022ACA
-_0813FE9C: .4byte 0x02022ACC
-_0813FEA0: .4byte 0x02022ACE
-_0813FEA4: .4byte 0x02022AD0
-_0813FEA8: .4byte 0x02022AD2
-_0813FEAC: .4byte 0x02022AD4
-_0813FEB0: .4byte 0x02022AD6
+_0813FE94: .4byte gBattle_BG0_X
+_0813FE98: .4byte gBattle_BG0_Y
+_0813FE9C: .4byte gBattle_BG1_X
+_0813FEA0: .4byte gBattle_BG1_Y
+_0813FEA4: .4byte gBattle_BG2_X
+_0813FEA8: .4byte gBattle_BG2_Y
+_0813FEAC: .4byte gBattle_BG3_X
+_0813FEB0: .4byte gBattle_BG3_Y
 	thumb_func_end VBlankCB_TradeEvolutionScene
 
 	thumb_func_start Task_UpdateBgPalette
@@ -4132,11 +4132,11 @@ Task_AnimateBg: @ 0x0813FFB0
 	ldr r6, _0813FFEC
 	b _0813FFF4
 	.align 2, 0
-_0813FFDC: .4byte 0x02022ACC
-_0813FFE0: .4byte 0x02022ACE
+_0813FFDC: .4byte gBattle_BG1_X
+_0813FFE0: .4byte gBattle_BG1_Y
 _0813FFE4: .4byte 0x03005B60
-_0813FFE8: .4byte 0x02022AD0
-_0813FFEC: .4byte 0x02022AD2
+_0813FFE8: .4byte gBattle_BG2_X
+_0813FFEC: .4byte gBattle_BG2_Y
 _0813FFF0:
 	ldr r7, _0814007C
 	ldr r6, _08140080
@@ -4204,8 +4204,8 @@ _0814006E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814007C: .4byte 0x02022AD4
-_08140080: .4byte 0x02022AD6
+_0814007C: .4byte gBattle_BG3_X
+_08140080: .4byte gBattle_BG3_Y
 _08140084: .4byte Task_UpdateBgPalette
 	thumb_func_end Task_AnimateBg
 
@@ -4452,9 +4452,9 @@ RestoreBgAfterAnim: @ 0x0814023C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08140298: .4byte 0x02022ACC
-_0814029C: .4byte 0x02022ACE
-_081402A0: .4byte 0x02022AD0
+_08140298: .4byte gBattle_BG1_X
+_0814029C: .4byte gBattle_BG1_Y
+_081402A0: .4byte gBattle_BG2_X
 _081402A4: .4byte 0x0203A850
 	thumb_func_end RestoreBgAfterAnim
 

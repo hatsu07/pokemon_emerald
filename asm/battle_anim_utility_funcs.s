@@ -907,9 +907,9 @@ _08117590: .4byte 0x020380D6
 _08117594: .4byte gBattleAnimMaskTilemap_Curse
 _08117598: .4byte gBattleAnimMaskImage_Curse
 _0811759C: .4byte sCurseLinesPalette
-_081175A0: .4byte 0x02022ACC
+_081175A0: .4byte gBattle_BG1_X
 _081175A4: .4byte 0x020205AC
-_081175A8: .4byte 0x02022ACE
+_081175A8: .4byte gBattle_BG1_Y
 _081175AC: .4byte 0x03005B60
 _081175B0: .4byte AnimTask_DrawFallingWhiteLinesOnAttacker_Step
 	thumb_func_end AnimTask_DrawFallingWhiteLinesOnAttacker
@@ -1057,7 +1057,7 @@ _081176D6:
 	bx r0
 	.align 2, 0
 _081176E4: .4byte 0x03005B60
-_081176E8: .4byte 0x02022ACE
+_081176E8: .4byte gBattle_BG1_Y
 _081176EC: .4byte gBattle_WIN0H
 _081176F0: .4byte gBattle_WIN0V
 _081176F4: .4byte 0x00003F3F
@@ -1487,8 +1487,8 @@ _08117A56:
 	b _08117AA4
 	.align 2, 0
 _08117A80: .4byte gStatAnim_Multiple_Pal
-_08117A84: .4byte 0x02022ACC
-_08117A88: .4byte 0x02022ACE
+_08117A84: .4byte gBattle_BG1_X
+_08117A88: .4byte gBattle_BG1_Y
 _08117A8C: .4byte 0x02039DDC
 _08117A90: .4byte 0x03005B60
 _08117A94: .4byte 0x0000FFFD
@@ -1601,7 +1601,7 @@ StatsChangeAnimation_Step3: @ 0x08117B3C
 	beq _08117B7A
 	b _08117CC8
 	.align 2, 0
-_08117B68: .4byte 0x02022ACE
+_08117B68: .4byte gBattle_BG1_Y
 _08117B6C: .4byte 0x03005B60
 _08117B70:
 	cmp r2, #2
@@ -2144,8 +2144,8 @@ _08117F8E:
 	bx r0
 	.align 2, 0
 _08117F94: .4byte 0x03005B60
-_08117F98: .4byte 0x02022AD4
-_08117F9C: .4byte 0x02022AD6
+_08117F98: .4byte gBattle_BG3_X
+_08117F9C: .4byte gBattle_BG3_Y
 _08117FA0: .4byte 0x020380BE
 	thumb_func_end AnimTask_UpdateSlidingBg
 
@@ -2517,8 +2517,8 @@ _0811821C:
 _08118294: .4byte 0x02023D12
 _08118298: .4byte 0x02024190
 _0811829C: .4byte 0x02023E88
-_081182A0: .4byte 0x02022ACC
-_081182A4: .4byte 0x02022ACE
+_081182A0: .4byte gBattle_BG1_X
+_081182A4: .4byte gBattle_BG1_Y
 _081182A8: .4byte 0x03005B60
 _081182AC: .4byte UpdateMonScrollingBgMask
 	thumb_func_end StartMonScrollingBgMask
@@ -2557,7 +2557,7 @@ _081182CE:
 	b _08118300
 	.align 2, 0
 _081182EC: .4byte 0x03005B60
-_081182F0: .4byte 0x02022ACE
+_081182F0: .4byte gBattle_BG1_Y
 _081182F4:
 	ldr r1, _08118324
 	lsls r0, r4, #0x10
@@ -2585,7 +2585,7 @@ _08118300:
 	beq _0811832E
 	b _0811845C
 	.align 2, 0
-_08118324: .4byte 0x02022ACE
+_08118324: .4byte gBattle_BG1_Y
 _08118328:
 	cmp r0, #2
 	beq _08118384

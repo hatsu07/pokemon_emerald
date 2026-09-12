@@ -1162,8 +1162,8 @@ _081082EC: .4byte gBattleAnimBackgroundImageMuddyWater_Pal
 _081082F0: .4byte AnimTask_SurfWaveScanlineEffect
 _081082F4: .4byte 0x03005B60
 _081082F8: .4byte 0x0000FFB0
-_081082FC: .4byte 0x02022ACC
-_08108300: .4byte 0x02022ACE
+_081082FC: .4byte gBattle_BG1_X
+_08108300: .4byte gBattle_BG1_Y
 _08108304:
 	ldr r0, _08108334
 	ldrb r0, [r0]
@@ -1190,8 +1190,8 @@ _08108304:
 	.align 2, 0
 _08108334: .4byte 0x020380D6
 _08108338: .4byte 0x0000FF20
-_0810833C: .4byte 0x02022ACC
-_08108340: .4byte 0x02022ACE
+_0810833C: .4byte gBattle_BG1_X
+_08108340: .4byte gBattle_BG1_Y
 _08108344: .4byte 0x0000FFFF
 _08108348:
 	ldr r0, _08108390
@@ -1229,9 +1229,9 @@ _0810835E:
 	movs r0, #0x70
 	b _081083A8
 	.align 2, 0
-_08108390: .4byte 0x02022ACC
+_08108390: .4byte gBattle_BG1_X
 _08108394: .4byte 0x0000FFD0
-_08108398: .4byte 0x02022ACE
+_08108398: .4byte gBattle_BG1_Y
 _0810839C: .4byte 0x0000FFFE
 _081083A0: .4byte 0x03005B60
 _081083A4:
@@ -1418,8 +1418,8 @@ _081084F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08108500: .4byte 0x02022ACC
-_08108504: .4byte 0x02022ACE
+_08108500: .4byte gBattle_BG1_X
+_08108504: .4byte gBattle_BG1_Y
 _08108508: .4byte 0x03005B60
 _0810850C: .4byte 0x020377B4
 _08108510: .4byte AnimTask_CreateSurfWave_Step2
@@ -1454,8 +1454,8 @@ AnimTask_CreateSurfWave_Step2: @ 0x08108514
 	strh r0, [r4, #8]
 	b _0810859A
 	.align 2, 0
-_0810854C: .4byte 0x02022ACC
-_08108550: .4byte 0x02022ACE
+_0810854C: .4byte gBattle_BG1_X
+_08108550: .4byte gBattle_BG1_Y
 _08108554: .4byte 0x03005B60
 _08108558:
 	bl IsContest

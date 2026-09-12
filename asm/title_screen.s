@@ -491,7 +491,7 @@ CB2_GoToClearSaveDataScreen: @ 0x080AA048
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA068: .4byte 0x02022ACE
+_080AA068: .4byte gBattle_BG1_Y
 	thumb_func_end CB2_GoToClearSaveDataScreen
 
 	thumb_func_start CB2_InitTitleScreen
@@ -1293,8 +1293,8 @@ _080AA794:
 	bx r0
 	.align 2, 0
 _080AA79C: .4byte 0x03005B60
-_080AA7A0: .4byte 0x02022ACE
-_080AA7A4: .4byte 0x02022ACC
+_080AA7A0: .4byte gBattle_BG1_Y
+_080AA7A4: .4byte gBattle_BG1_X
 _080AA7A8: .4byte 0x030074D0
 _080AA7AC: .4byte 0x0000FFFF
 _080AA7B0: .4byte CB2_GoToResetRtcScreen

@@ -1574,8 +1574,8 @@ _08057D26:
 	bx r1
 	.align 2, 0
 _08057D30: .4byte 0x03002360
-_08057D34: .4byte 0x02022AC8
-_08057D38: .4byte 0x02022ACA
+_08057D34: .4byte gBattle_BG0_X
+_08057D38: .4byte gBattle_BG0_Y
 _08057D3C: .4byte 0x02024154
 _08057D40: .4byte 0x02023D08
 _08057D44: .4byte 0x03005AD8
@@ -5129,8 +5129,8 @@ _080599FC:
 	bx r0
 	.align 2, 0
 _08059A00: .4byte 0x02022C90
-_08059A04: .4byte 0x02022AC8
-_08059A08: .4byte 0x02022ACA
+_08059A04: .4byte gBattle_BG0_X
+_08059A08: .4byte gBattle_BG0_Y
 _08059A0C: .4byte gText_LinkStandby
 	thumb_func_end PrintLinkStandbyMsg
 
@@ -9184,8 +9184,8 @@ PlayerHandlePrintString: @ 0x0805BB9C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805BBE0: .4byte 0x02022AC8
-_0805BBE4: .4byte 0x02022ACA
+_0805BBE0: .4byte gBattle_BG0_X
+_0805BBE4: .4byte gBattle_BG0_Y
 _0805BBE8: .4byte 0x02023D08
 _0805BBEC: .4byte 0x02022D0A
 _0805BBF0: .4byte 0x02022AE0
@@ -9237,8 +9237,8 @@ _0805BC46:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805BC4C: .4byte 0x02022AC8
-_0805BC50: .4byte 0x02022ACA
+_0805BC4C: .4byte gBattle_BG0_X
+_0805BC50: .4byte gBattle_BG0_Y
 _0805BC54: .4byte 0x03005AC0
 _0805BC58: .4byte 0x02023D08
 _0805BC5C: .4byte PlayerHandleInputChooseAction
@@ -9364,8 +9364,8 @@ _0805BD5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805BD60: .4byte 0x02022AC8
-_0805BD64: .4byte 0x02022ACA
+_0805BD60: .4byte gBattle_BG0_X
+_0805BD64: .4byte gBattle_BG0_Y
 _0805BD68: .4byte 0x03005AC0
 _0805BD6C: .4byte 0x02023D08
 _0805BD70: .4byte HandleInputChooseMove

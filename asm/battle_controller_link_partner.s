@@ -4737,8 +4737,8 @@ LinkPartnerHandlePrintString: @ 0x0814D650
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D68C: .4byte 0x02022AC8
-_0814D690: .4byte 0x02022ACA
+_0814D68C: .4byte gBattle_BG0_X
+_0814D690: .4byte gBattle_BG0_Y
 _0814D694: .4byte 0x02023D08
 _0814D698: .4byte 0x02022D0A
 _0814D69C: .4byte 0x02022AE0

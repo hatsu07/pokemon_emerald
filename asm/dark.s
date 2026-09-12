@@ -751,10 +751,10 @@ _0811446E:
 	.align 2, 0
 _081144B8: .4byte 0x0000FFC0
 _081144BC: .4byte 0x020380D6
-_081144C0: .4byte 0x02022ACE
+_081144C0: .4byte gBattle_BG1_Y
 _081144C4: .4byte 0x00003F42
 _081144C8: .4byte 0x04000016
-_081144CC: .4byte 0x02022AD0
+_081144CC: .4byte gBattle_BG2_X
 _081144D0:
 	ldr r0, _08114588
 	ldrh r0, [r0]
@@ -845,10 +845,10 @@ _0811452C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08114588: .4byte 0x02022AD2
+_08114588: .4byte gBattle_BG2_Y
 _0811458C: .4byte 0x00003F44
 _08114590: .4byte 0x0400001A
-_08114594: .4byte 0x02022ACC
+_08114594: .4byte gBattle_BG1_X
 _08114598: .4byte 0xA2600001
 _0811459C: .4byte 0x020388C8
 _081145A0: .4byte 0x00003F3F
@@ -1075,7 +1075,7 @@ _08114748:
 	.align 2, 0
 _08114768: .4byte 0x020380D7
 _0811476C: .4byte 0x00003F42
-_08114770: .4byte 0x02022AD0
+_08114770: .4byte gBattle_BG2_X
 _08114774:
 	ldr r1, _08114788
 	movs r0, #0x50
@@ -1088,7 +1088,7 @@ _0811477E:
 	b _08114894
 	.align 2, 0
 _08114788: .4byte 0x00003F44
-_0811478C: .4byte 0x02022ACC
+_0811478C: .4byte gBattle_BG1_X
 .LAnimTask_MoveTargetMementoShadow_Case1:
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
@@ -1107,7 +1107,7 @@ _0811478C: .4byte 0x02022ACC
 	bl FillPalette
 	b _081147C8
 	.align 2, 0
-_081147B4: .4byte 0x02022ACE
+_081147B4: .4byte gBattle_BG1_Y
 _081147B8:
 	ldr r0, _081147D0
 	ldrh r0, [r0]
@@ -1121,7 +1121,7 @@ _081147C8:
 	bl SetAllBattlersSpritePriority
 	b _08114894
 	.align 2, 0
-_081147D0: .4byte 0x02022AD2
+_081147D0: .4byte gBattle_BG2_Y
 .LAnimTask_MoveTargetMementoShadow_Case2:
 	ldr r4, _08114820
 	ldrb r0, [r4]
@@ -2054,9 +2054,9 @@ _08114F38: .4byte 0x020380D6
 _08114F3C: .4byte gMetalShineTilemap
 _08114F40: .4byte gMetalShineGfx
 _08114F44: .4byte gMetalShinePalette
-_08114F48: .4byte 0x02022ACC
+_08114F48: .4byte gBattle_BG1_X
 _08114F4C: .4byte 0x020205AC
-_08114F50: .4byte 0x02022ACE
+_08114F50: .4byte gBattle_BG1_Y
 _08114F54: .4byte 0x020380BE
 _08114F58:
 	lsls r0, r1, #4
@@ -2191,7 +2191,7 @@ _08115008:
 	b _081150D6
 	.align 2, 0
 _08115060: .4byte 0x03005B60
-_08115064: .4byte 0x02022ACC
+_08115064: .4byte gBattle_BG1_X
 _08115068: .4byte 0x020205AC
 _0811506C: .4byte 0x02023E88
 _08115070: .4byte 0x020380D6

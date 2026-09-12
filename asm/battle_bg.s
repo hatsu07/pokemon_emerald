@@ -1101,11 +1101,11 @@ _08035E00:
 	strh r1, [r0]
 	b _08035E9C
 	.align 2, 0
-_08035E1C: .4byte 0x02022ACC
-_08035E20: .4byte 0x02022AD0
-_08035E24: .4byte 0x02022ACE
+_08035E1C: .4byte gBattle_BG1_X
+_08035E20: .4byte gBattle_BG2_X
+_08035E24: .4byte gBattle_BG1_Y
 _08035E28: .4byte 0x0000FFDC
-_08035E2C: .4byte 0x02022AD2
+_08035E2C: .4byte gBattle_BG2_Y
 _08035E30:
 	ldr r4, _08035EC0
 	ldrh r0, [r5, #0xa]
@@ -1180,10 +1180,10 @@ _08035E9C:
 	strh r0, [r1, #0xa]
 	b _08035F9C
 	.align 2, 0
-_08035EC0: .4byte 0x02022ACC
-_08035EC4: .4byte 0x02022ACE
-_08035EC8: .4byte 0x02022AD0
-_08035ECC: .4byte 0x02022AD2
+_08035EC0: .4byte gBattle_BG1_X
+_08035EC4: .4byte gBattle_BG1_Y
+_08035EC8: .4byte gBattle_BG2_X
+_08035ECC: .4byte gBattle_BG2_Y
 _08035ED0: .4byte 0x03005B60
 _08035ED4:
 	movs r3, #0x12
@@ -1363,9 +1363,9 @@ _0803604C: .4byte 0x06010000
 _08036050: .4byte gBattleVSFrame_Pal
 _08036054: .4byte 0x00005C04
 _08036058: .4byte gBattleVSFrame_Tilemap
-_0803605C: .4byte 0x02022ACE
+_0803605C: .4byte gBattle_BG1_Y
 _08036060: .4byte 0x0000FF5C
-_08036064: .4byte 0x02022AD2
+_08036064: .4byte gBattle_BG2_Y
 _08036068: .4byte sVsLettersSpriteSheet
 _0803606C:
 	ldr r0, _08036094

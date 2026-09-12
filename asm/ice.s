@@ -1352,8 +1352,8 @@ _0810C932:
 	bx r0
 	.align 2, 0
 _0810C994: .4byte 0x00003F42
-_0810C998: .4byte 0x02022ACC
-_0810C99C: .4byte 0x02022ACE
+_0810C998: .4byte gBattle_BG1_X
+_0810C99C: .4byte gBattle_BG1_Y
 _0810C9A0: .4byte gWeatherFogHorizontalTiles
 _0810C9A4: .4byte gBattleAnimFogTilemap
 _0810C9A8: .4byte gFogPalette
@@ -1391,7 +1391,7 @@ _0810C9DE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0810C9E8: .4byte 0x02022ACC
+_0810C9E8: .4byte gBattle_BG1_X
 _0810C9EC: .4byte 0x0000FFFF
 _0810C9F0: .4byte 0x03005B60
 _0810C9F4: .4byte .LAnimTask_Haze2_JumpTable
@@ -1546,8 +1546,8 @@ _0810CB2A:
 	bx r0
 	.align 2, 0
 _0810CB34: .4byte 0x03005B60
-_0810CB38: .4byte 0x02022ACC
-_0810CB3C: .4byte 0x02022ACE
+_0810CB38: .4byte gBattle_BG1_X
+_0810CB3C: .4byte gBattle_BG1_Y
 	thumb_func_end AnimTask_Haze2
 
 	thumb_func_start AnimThrowMistBall
@@ -1653,8 +1653,8 @@ _0810CBB6:
 	bx r0
 	.align 2, 0
 _0810CC1C: .4byte 0x00003F42
-_0810CC20: .4byte 0x02022ACC
-_0810CC24: .4byte 0x02022ACE
+_0810CC20: .4byte gBattle_BG1_X
+_0810CC24: .4byte gBattle_BG1_Y
 _0810CC28: .4byte gWeatherFogHorizontalTiles
 _0810CC2C: .4byte gBattleAnimFogTilemap
 _0810CC30: .4byte gFogPalette
@@ -1691,7 +1691,7 @@ _0810CC66:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0810CC70: .4byte 0x02022ACC
+_0810CC70: .4byte gBattle_BG1_X
 _0810CC74: .4byte 0x03005B60
 _0810CC78: .4byte .LAnimTask_OverlayFogTiles_JumpTable
 .LAnimTask_OverlayFogTiles_JumpTable: @ jump table
@@ -1835,8 +1835,8 @@ _0810CD9A:
 	bx r0
 	.align 2, 0
 _0810CDA4: .4byte 0x03005B60
-_0810CDA8: .4byte 0x02022ACC
-_0810CDAC: .4byte 0x02022ACE
+_0810CDA8: .4byte gBattle_BG1_X
+_0810CDAC: .4byte gBattle_BG1_Y
 	thumb_func_end AnimTask_OverlayFogTiles
 
 	thumb_func_start InitPoisonGasCloudAnim

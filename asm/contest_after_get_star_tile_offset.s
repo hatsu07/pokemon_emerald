@@ -1341,8 +1341,8 @@ ContestPrintLinkStandby: @ 0x080DB6CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DB6E8: .4byte 0x02022ACA
-_080DB6EC: .4byte 0x02022AD2
+_080DB6E8: .4byte gBattle_BG0_Y
+_080DB6EC: .4byte gBattle_BG2_Y
 _080DB6F0: .4byte gContestPaintingJpTextData
 	thumb_func_end ContestPrintLinkStandby
 
@@ -6009,8 +6009,8 @@ _080DDA54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDA9C: .4byte 0x02022ACC
-_080DDAA0: .4byte 0x02022ACE
+_080DDA9C: .4byte gBattle_BG1_X
+_080DDAA0: .4byte gBattle_BG1_Y
 _080DDAA4: .4byte 0x02039BD4
 _080DDAA8: .4byte 0x05000400
 _080DDAAC: .4byte gContestCurtainTilemap
@@ -6112,8 +6112,8 @@ _080DDB2E:
 _080DDB70: .4byte 0x06008000
 _080DDB74: .4byte 0x02039BD4
 _080DDB78: .4byte 0x05000400
-_080DDB7C: .4byte 0x02022ACC
-_080DDB80: .4byte 0x02022ACE
+_080DDB7C: .4byte gBattle_BG1_X
+_080DDB80: .4byte gBattle_BG1_Y
 _080DDB84: .4byte 0x020205AC
 	thumb_func_end UpdateContestantBoxOrder
 
@@ -6143,8 +6143,8 @@ Task_StartDropCurtainAtRoundEnd: @ 0x080DDB88
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDBB8: .4byte 0x02022ACC
-_080DDBBC: .4byte 0x02022ACE
+_080DDBB8: .4byte gBattle_BG1_X
+_080DDBBC: .4byte gBattle_BG1_Y
 _080DDBC0: .4byte 0x03005B60
 _080DDBC4: .4byte Task_UpdateCurtainDropAtRoundEnd
 	thumb_func_end Task_StartDropCurtainAtRoundEnd
@@ -6181,7 +6181,7 @@ _080DDBFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDC00: .4byte 0x02022ACE
+_080DDC00: .4byte gBattle_BG1_Y
 _080DDC04: .4byte 0x03005B60
 _080DDC08: .4byte Task_ResetForNextRound
 	thumb_func_end Task_UpdateCurtainDropAtRoundEnd
@@ -6341,7 +6341,7 @@ _080DDD48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDD4C: .4byte 0x02022ACE
+_080DDD4C: .4byte gBattle_BG1_Y
 _080DDD50: .4byte 0x03005B60
 _080DDD54: .4byte Task_UpdateContestantBoxOrder
 	thumb_func_end Task_UpdateRaiseCurtainAtRoundEnd

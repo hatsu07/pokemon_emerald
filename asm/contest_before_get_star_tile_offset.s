@@ -75,14 +75,14 @@ SetupContestGpuRegs: @ 0x080D6EA4
 	bx r0
 	.align 2, 0
 _080D6F1C: .4byte 0x00003F3F
-_080D6F20: .4byte 0x02022AC8
-_080D6F24: .4byte 0x02022ACA
-_080D6F28: .4byte 0x02022ACC
-_080D6F2C: .4byte 0x02022ACE
-_080D6F30: .4byte 0x02022AD0
-_080D6F34: .4byte 0x02022AD2
-_080D6F38: .4byte 0x02022AD4
-_080D6F3C: .4byte 0x02022AD6
+_080D6F20: .4byte gBattle_BG0_X
+_080D6F24: .4byte gBattle_BG0_Y
+_080D6F28: .4byte gBattle_BG1_X
+_080D6F2C: .4byte gBattle_BG1_Y
+_080D6F30: .4byte gBattle_BG2_X
+_080D6F34: .4byte gBattle_BG2_Y
+_080D6F38: .4byte gBattle_BG3_X
+_080D6F3C: .4byte gBattle_BG3_Y
 _080D6F40: .4byte gBattle_WIN0H
 _080D6F44: .4byte gBattle_WIN0V
 _080D6F48: .4byte gBattle_WIN1H
@@ -694,8 +694,8 @@ _080D7482:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D7488: .4byte 0x02022ACC
-_080D748C: .4byte 0x02022ACE
+_080D7488: .4byte gBattle_BG1_X
+_080D748C: .4byte gBattle_BG1_Y
 _080D7490: .4byte 0x02037C74
 _080D7494: .4byte vblank_cb_battle
 _080D7498: .4byte Task_StartContestWaitFade
@@ -1312,7 +1312,7 @@ _080D7960: .4byte .LTask_RaiseCurtainAtStart_JumpTable
 	adds r0, r0, r2
 	b _080D7A26
 	.align 2, 0
-_080D79BC: .4byte 0x02022ACE
+_080D79BC: .4byte gBattle_BG1_Y
 .LTask_RaiseCurtainAtStart_Case2:
 	bl UpdateContestantBoxOrder
 	ldr r0, _080D79D8
@@ -1485,14 +1485,14 @@ vblank_cb_battle: @ 0x080D7AA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D7B38: .4byte 0x02022AC8
-_080D7B3C: .4byte 0x02022ACA
-_080D7B40: .4byte 0x02022ACC
-_080D7B44: .4byte 0x02022ACE
-_080D7B48: .4byte 0x02022AD0
-_080D7B4C: .4byte 0x02022AD2
-_080D7B50: .4byte 0x02022AD4
-_080D7B54: .4byte 0x02022AD6
+_080D7B38: .4byte gBattle_BG0_X
+_080D7B3C: .4byte gBattle_BG0_Y
+_080D7B40: .4byte gBattle_BG1_X
+_080D7B44: .4byte gBattle_BG1_Y
+_080D7B48: .4byte gBattle_BG2_X
+_080D7B4C: .4byte gBattle_BG2_Y
+_080D7B50: .4byte gBattle_BG3_X
+_080D7B54: .4byte gBattle_BG3_Y
 _080D7B58: .4byte gBattle_WIN0H
 _080D7B5C: .4byte gBattle_WIN0V
 _080D7B60: .4byte gBattle_WIN1H
@@ -1548,8 +1548,8 @@ Task_DisplayAppealNumberText: @ 0x080D7B68
 	b _080D7C00
 	.align 2, 0
 _080D7BCC: .4byte 0x03005B60
-_080D7BD0: .4byte 0x02022ACA
-_080D7BD4: .4byte 0x02022AD2
+_080D7BD0: .4byte gBattle_BG0_Y
+_080D7BD4: .4byte gBattle_BG2_Y
 _080D7BD8: .4byte 0x020373B4
 _080D7BDC: .4byte 0x0201A204
 _080D7BE0: .4byte 0x040000D4
@@ -1737,8 +1737,8 @@ _080D7CE2:
 	lsls r4, r5, #3
 	b _080D7DAA
 	.align 2, 0
-_080D7D60: .4byte 0x02022ACA
-_080D7D64: .4byte 0x02022AD2
+_080D7D60: .4byte gBattle_BG0_Y
+_080D7D64: .4byte gBattle_BG2_Y
 _080D7D68: .4byte 0x02039BC5
 _080D7D6C: .4byte 0x02039BD4
 _080D7D70: .4byte 0x02039ABE
@@ -1960,8 +1960,8 @@ _080D7F10:
 _080D7F40: .4byte gText_Contest_AppealTurnCannotParticipate
 _080D7F44: .4byte 0x02021C7C
 _080D7F48: .4byte 0x02022AE0
-_080D7F4C: .4byte 0x02022ACA
-_080D7F50: .4byte 0x02022AD2
+_080D7F4C: .4byte gBattle_BG0_Y
+_080D7F50: .4byte gBattle_BG2_Y
 _080D7F54: .4byte 0x03005B60
 _080D7F58: .4byte Task_TryShowMoveSelectScreen
 _080D7F5C:
@@ -2279,8 +2279,8 @@ _080D8178:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D81E0: .4byte 0x02022ACA
-_080D81E4: .4byte 0x02022AD2
+_080D81E0: .4byte gBattle_BG0_Y
+_080D81E4: .4byte gBattle_BG2_Y
 _080D81E8: .4byte 0x020377B4
 _080D81EC: .4byte 0x0201A604
 _080D81F0: .4byte 0x040000D4
@@ -5747,8 +5747,8 @@ _080D9DF0:
 	bl BravoTrainerPokemonProfile_BeforeInterview1
 	b _080D9E58
 	.align 2, 0
-_080D9E34: .4byte 0x02022ACA
-_080D9E38: .4byte 0x02022AD2
+_080D9E34: .4byte gBattle_BG0_Y
+_080D9E38: .4byte gBattle_BG2_Y
 _080D9E3C: .4byte 0x02039BD4
 _080D9E40: .4byte 0x02039BB0
 _080D9E44: .4byte 0x02039BCA
@@ -5821,8 +5821,8 @@ _080D9EDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9EE0: .4byte 0x02022ACC
-_080D9EE4: .4byte 0x02022ACE
+_080D9EE0: .4byte gBattle_BG1_X
+_080D9EE4: .4byte gBattle_BG1_Y
 _080D9EE8: .4byte 0x03005B60
 _080D9EEC: .4byte Task_DropCurtainAtAppealsEnd
 	thumb_func_end Task_WaitForOutOfTimeMsg
@@ -5857,7 +5857,7 @@ _080D9F1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D9F24: .4byte 0x02022ACE
+_080D9F24: .4byte gBattle_BG1_Y
 _080D9F28: .4byte 0x03005B60
 _080D9F2C: .4byte Task_TryCommunicateFinalStandings
 	thumb_func_end Task_DropCurtainAtAppealsEnd

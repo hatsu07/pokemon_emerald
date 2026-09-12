@@ -492,8 +492,8 @@ _08115574: .4byte .LAnimTask_DigBounceMovement_JumpTable
 	b _081155C8
 	.align 2, 0
 _081155B4: .4byte 0x020380D6
-_081155B8: .4byte 0x02022ACC
-_081155BC: .4byte 0x02022ACE
+_081155B8: .4byte gBattle_BG1_X
+_081155BC: .4byte gBattle_BG1_Y
 _081155C0:
 	ldr r0, _08115604
 	ldrh r0, [r0]
@@ -531,8 +531,8 @@ _081155EA:
 	strb r1, [r0]
 	b _081156CE
 	.align 2, 0
-_08115604: .4byte 0x02022AD0
-_08115608: .4byte 0x02022AD2
+_08115604: .4byte gBattle_BG2_X
+_08115608: .4byte gBattle_BG2_Y
 _0811560C: .4byte 0x020380D6
 _08115610: .4byte 0x020205AC
 .LAnimTask_DigBounceMovement_Case1:
@@ -581,7 +581,7 @@ _08115646:
 	b _08115672
 	.align 2, 0
 _08115668: .4byte gSineTable
-_0811566C: .4byte 0x02022ACE
+_0811566C: .4byte gBattle_BG1_Y
 _08115670:
 	ldr r1, _08115694
 _08115672:
@@ -603,8 +603,8 @@ _08115672:
 	ldr r1, _08115698
 	b _0811569E
 	.align 2, 0
-_08115694: .4byte 0x02022AD2
-_08115698: .4byte 0x02022ACE
+_08115694: .4byte gBattle_BG2_Y
+_08115698: .4byte gBattle_BG1_Y
 _0811569C:
 	ldr r1, _081156C0
 _0811569E:
@@ -626,7 +626,7 @@ _0811569E:
 	strh r0, [r1, #0x24]
 	b _081156CE
 	.align 2, 0
-_081156C0: .4byte 0x02022AD2
+_081156C0: .4byte gBattle_BG2_Y
 _081156C4: .4byte 0x020205AC
 .LAnimTask_DigBounceMovement_Case3:
 	ldr r1, _081156D8
@@ -697,7 +697,7 @@ AnimTask_DigEndBounceMovementSetInvisible: @ 0x08115704
 	.align 2, 0
 _08115744: .4byte 0x020205AC
 _08115748: .4byte 0x020380D6
-_0811574C: .4byte 0x02022ACE
+_0811574C: .4byte gBattle_BG1_Y
 _08115750:
 	ldr r0, _08115760
 _08115752:
@@ -708,7 +708,7 @@ _08115752:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115760: .4byte 0x02022AD2
+_08115760: .4byte gBattle_BG2_Y
 	thumb_func_end AnimTask_DigEndBounceMovementSetInvisible
 
 	thumb_func_start AnimTask_DigUpMovement
@@ -861,7 +861,7 @@ _08115850: .4byte .LAnimTask_DigRiseUpFromHole_JumpTable
 	b _08115896
 	.align 2, 0
 _0811588C: .4byte 0x020380D6
-_08115890: .4byte 0x02022ACC
+_08115890: .4byte gBattle_BG1_X
 _08115894:
 	ldr r0, _081158B4
 _08115896:
@@ -879,7 +879,7 @@ _08115896:
 	strh r0, [r4, #0x26]
 	b _08115912
 	.align 2, 0
-_081158B4: .4byte 0x02022AD0
+_081158B4: .4byte gBattle_BG2_X
 _081158B8: .4byte 0x020380D6
 .LAnimTask_DigRiseUpFromHole_Case1:
 	ldrb r0, [r4, #0x1e]
@@ -959,7 +959,7 @@ SetDigScanlineEffect: @ 0x08115930
 	ldr r0, _08115950
 	b _0811595A
 	.align 2, 0
-_0811594C: .4byte 0x02022ACC
+_0811594C: .4byte gBattle_BG1_X
 _08115950: .4byte 0x04000014
 _08115954:
 	ldr r0, _081159E0
@@ -1038,7 +1038,7 @@ _081159BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081159E0: .4byte 0x02022AD0
+_081159E0: .4byte gBattle_BG2_X
 _081159E4: .4byte 0x04000018
 _081159E8: .4byte 0x020388C8
 _081159EC: .4byte 0xA2600001
@@ -1248,7 +1248,7 @@ _08115B64:
 	b _08115BEE
 	.align 2, 0
 _08115B84: .4byte 0x020380A8
-_08115B88: .4byte 0x02022AD4
+_08115B88: .4byte gBattle_BG3_X
 _08115B8C: .4byte AnimTask_ShakePlatforms
 _08115B90:
 	movs r0, #0
@@ -1356,7 +1356,7 @@ _08115C2A:
 	strh r0, [r1]
 	b _08115C5E
 	.align 2, 0
-_08115C50: .4byte 0x02022AD4
+_08115C50: .4byte gBattle_BG3_X
 _08115C54:
 	ldr r0, _08115C7C
 	ldrh r1, [r3, #0x22]
@@ -1380,7 +1380,7 @@ _08115C5E:
 	strh r0, [r3, #0x24]
 	b _08115CD4
 	.align 2, 0
-_08115C7C: .4byte 0x02022AD4
+_08115C7C: .4byte gBattle_BG3_X
 _08115C80:
 	ldrh r0, [r3, #0xa]
 	adds r0, #1
@@ -1402,7 +1402,7 @@ _08115C80:
 	strh r0, [r1]
 	b _08115CB6
 	.align 2, 0
-_08115CA8: .4byte 0x02022AD4
+_08115CA8: .4byte gBattle_BG3_X
 _08115CAC:
 	ldr r0, _08115CDC
 	ldrh r1, [r3, #0x22]
@@ -1431,7 +1431,7 @@ _08115CD4:
 	strh r0, [r3, #8]
 	b _08115CEC
 	.align 2, 0
-_08115CDC: .4byte 0x02022AD4
+_08115CDC: .4byte gBattle_BG3_X
 _08115CE0:
 	ldr r1, _08115CF0
 	ldrh r0, [r3, #0x22]
@@ -1442,7 +1442,7 @@ _08115CEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115CF0: .4byte 0x02022AD4
+_08115CF0: .4byte gBattle_BG3_X
 	thumb_func_end AnimTask_ShakePlatforms
 
 	thumb_func_start AnimTask_ShakeBattlers
@@ -1734,8 +1734,8 @@ _08115F08: .4byte 0x020380D6
 _08115F0C: .4byte WaitForFissureCompletion
 _08115F10: .4byte 0x03005B60
 _08115F14: .4byte 0x000001FF
-_08115F18: .4byte 0x02022AD4
-_08115F1C: .4byte 0x02022AD6
+_08115F18: .4byte gBattle_BG3_X
+_08115F1C: .4byte gBattle_BG3_Y
 	thumb_func_end AnimTask_PositionFissureBgOnBattler
 
 	thumb_func_start WaitForFissureCompletion
@@ -1766,8 +1766,8 @@ WaitForFissureCompletion: @ 0x08115F20
 	.align 2, 0
 _08115F50: .4byte 0x03005B60
 _08115F54: .4byte 0x020380BE
-_08115F58: .4byte 0x02022AD4
-_08115F5C: .4byte 0x02022AD6
+_08115F58: .4byte gBattle_BG3_X
+_08115F5C: .4byte gBattle_BG3_Y
 _08115F60:
 	ldr r1, _08115F74
 	ldrh r0, [r2, #0xa]
@@ -1780,7 +1780,7 @@ _08115F6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115F74: .4byte 0x02022AD4
-_08115F78: .4byte 0x02022AD6
+_08115F74: .4byte gBattle_BG3_X
+_08115F78: .4byte gBattle_BG3_Y
 	thumb_func_end WaitForFissureCompletion
 

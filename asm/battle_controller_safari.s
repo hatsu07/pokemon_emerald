@@ -889,8 +889,8 @@ SafariHandlePrintString: @ 0x08159918
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159950: .4byte 0x02022AC8
-_08159954: .4byte 0x02022ACA
+_08159950: .4byte gBattle_BG0_X
+_08159954: .4byte gBattle_BG0_Y
 _08159958: .4byte 0x02023D08
 _0815995C: .4byte 0x02022D0A
 _08159960: .4byte 0x02022AE0
@@ -942,8 +942,8 @@ _081599B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081599BC: .4byte 0x02022AC8
-_081599C0: .4byte 0x02022ACA
+_081599BC: .4byte gBattle_BG0_X
+_081599C0: .4byte gBattle_BG0_Y
 _081599C4: .4byte 0x03005AC0
 _081599C8: .4byte 0x02023D08
 _081599CC: .4byte HandleInputChooseAction

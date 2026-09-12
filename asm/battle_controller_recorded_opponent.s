@@ -3501,8 +3501,8 @@ RecordedOpponentHandlePrintString: @ 0x08188BBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08188BF4: .4byte 0x02022AC8
-_08188BF8: .4byte 0x02022ACA
+_08188BF4: .4byte gBattle_BG0_X
+_08188BF8: .4byte gBattle_BG0_Y
 _08188BFC: .4byte 0x02023D08
 _08188C00: .4byte 0x02022D0A
 _08188C04: .4byte 0x02022AE0

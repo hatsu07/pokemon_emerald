@@ -5559,8 +5559,8 @@ OpponentHandlePrintString: @ 0x08061B18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08061B58: .4byte 0x02022AC8
-_08061B5C: .4byte 0x02022ACA
+_08061B58: .4byte gBattle_BG0_X
+_08061B5C: .4byte gBattle_BG0_Y
 _08061B60: .4byte 0x02023D08
 _08061B64: .4byte 0x02022D0A
 _08061B68: .4byte 0x02022AE0

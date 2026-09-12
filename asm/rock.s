@@ -324,8 +324,8 @@ _081114BE:
 	bx r0
 	.align 2, 0
 _081114D8: .4byte 0x00003F42
-_081114DC: .4byte 0x02022ACC
-_081114E0: .4byte 0x02022ACE
+_081114DC: .4byte gBattle_BG1_X
+_081114E0: .4byte gBattle_BG1_Y
 _081114E4: .4byte gBattleAnimBgImage_Sandstorm
 _081114E8: .4byte gBattleAnimBgTilemap_Sandstorm
 _081114EC: .4byte gBattleAnimSpritePal_FlyingDirt
@@ -359,7 +359,7 @@ AnimTask_LoadSandstormBackground_Step: @ 0x08111500
 	b _0811153A
 	.align 2, 0
 _08111528: .4byte 0x03005B60
-_0811152C: .4byte 0x02022ACC
+_0811152C: .4byte gBattle_BG1_X
 _08111530: .4byte 0x0000FFFA
 _08111534:
 	ldr r1, _08111568
@@ -390,8 +390,8 @@ _0811155C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08111568: .4byte 0x02022ACC
-_0811156C: .4byte 0x02022ACE
+_08111568: .4byte gBattle_BG1_X
+_0811156C: .4byte gBattle_BG1_Y
 _08111570: .4byte 0x0000FFFF
 _08111574: .4byte .LAnimTask_LoadSandstormBackground_Step_JumpTable
 .LAnimTask_LoadSandstormBackground_Step_JumpTable: @ jump table
@@ -530,8 +530,8 @@ _0811168A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08111694: .4byte 0x02022ACC
-_08111698: .4byte 0x02022ACE
+_08111694: .4byte gBattle_BG1_X
+_08111698: .4byte gBattle_BG1_Y
 	thumb_func_end AnimTask_LoadSandstormBackground_Step
 
 	thumb_func_start AnimDirtParticleAcrossScreen
@@ -1478,7 +1478,7 @@ _08111DCA:
 	bx r0
 	.align 2, 0
 _08111DD8: .4byte 0x03005B60
-_08111DDC: .4byte 0x02022AD6
+_08111DDC: .4byte gBattle_BG3_Y
 	thumb_func_end AnimTask_MoveSeismicTossBg
 
 	thumb_func_start AnimTask_ShakeSeismicTossBg
@@ -1536,7 +1536,7 @@ _08111E44:
 	bx r0
 	.align 2, 0
 _08111E4C: .4byte 0x03005B60
-_08111E50: .4byte 0x02022AD6
+_08111E50: .4byte gBattle_BG3_Y
 _08111E54: .4byte 0x020380BE
 _08111E58: .4byte 0x00000FFF
 	thumb_func_end AnimTask_ShakeSeismicTossBg

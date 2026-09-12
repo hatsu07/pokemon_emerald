@@ -10136,8 +10136,8 @@ _0814ACE4:
 	bx r0
 	.align 2, 0
 _0814ACEC: .4byte 0x03005B60
-_0814ACF0: .4byte 0x02022AC8
-_0814ACF4: .4byte 0x02022ACA
+_0814ACF0: .4byte gBattle_BG0_X
+_0814ACF4: .4byte gBattle_BG0_Y
 	thumb_func_end Task_ScrollBg
 
 	thumb_func_start Phase2_32_Func1
@@ -10198,8 +10198,8 @@ Phase2_32_Func1: @ 0x0814ACF8
 	.align 2, 0
 _0814AD74: .4byte sFrontierSquares_FilledBg_Tileset
 _0814AD78: .4byte gBattleTransitionData_085A8028
-_0814AD7C: .4byte 0x02022AC8
-_0814AD80: .4byte 0x02022ACA
+_0814AD7C: .4byte gBattle_BG0_X
+_0814AD80: .4byte gBattle_BG0_Y
 _0814AD84: .4byte Task_ScrollBg
 _0814AD88:
 	cmp r1, #2
@@ -10442,7 +10442,7 @@ Phase2_32_Func5: @ 0x0814AF00
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814AF64: .4byte 0x02022AC8
-_0814AF68: .4byte 0x02022ACA
+_0814AF64: .4byte gBattle_BG0_X
+_0814AF68: .4byte gBattle_BG0_Y
 	thumb_func_end Phase2_32_Func5
 
