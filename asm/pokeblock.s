@@ -45,11 +45,11 @@ OpenPokeblockCase: @ 0x08135850
 	beq _081358BA
 	b _08135910
 	.align 2, 0
-_081358A0: .4byte 0x0203A81C
+_081358A0: .4byte sPokeblockMenu
 _081358A4: .4byte 0x00000809
 _081358A8: .4byte 0x00000D34
 _081358AC: .4byte 0x00000D35
-_081358B0: .4byte 0x0203A814
+_081358B0: .4byte sSavedPokeblockData
 _081358B4:
 	cmp r2, #3
 	beq _081358F4
@@ -112,7 +112,7 @@ _08135924:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135930: .4byte 0x0203A81C
+_08135930: .4byte sPokeblockMenu
 _08135934: .4byte 0x00000804
 _08135938: .4byte gPokeblockSpokeblockData_085920E4
 _0813593C: .4byte 0x00000808
@@ -280,7 +280,7 @@ _08135A96:
 	bl ResetTasks
 	b _08135BEE
 	.align 2, 0
-_08135A9C: .4byte 0x0203A81C
+_08135A9C: .4byte sPokeblockMenu
 _08135AA0: .4byte 0x00000809
 .LInitPokeblockMenu_Case6:
 	bl HandlePokeblockCaseInitBackgrounds
@@ -292,7 +292,7 @@ _08135AA0: .4byte 0x00000809
 	strh r1, [r0]
 	b _08135BEE
 	.align 2, 0
-_08135AB8: .4byte 0x0203A81C
+_08135AB8: .4byte sPokeblockMenu
 _08135ABC: .4byte 0x00000D36
 .LInitPokeblockMenu_Case7:
 	bl LoadPokeblockMenuGfx
@@ -329,7 +329,7 @@ _08135AD8: .4byte 0x03002360
 	adds r1, r1, r0
 	b _08135BF6
 	.align 2, 0
-_08135B08: .4byte 0x0203A81C
+_08135B08: .4byte sPokeblockMenu
 _08135B0C: .4byte 0x00000D2C
 _08135B10: .4byte 0x03002360
 .LInitPokeblockMenu_Case10:
@@ -341,7 +341,7 @@ _08135B10: .4byte 0x03002360
 	bl CreateSwapLineSprites
 	b _08135BEE
 	.align 2, 0
-_08135B24: .4byte 0x0203A81C
+_08135B24: .4byte sPokeblockMenu
 _08135B28: .4byte 0x00000D2D
 .LInitPokeblockMenu_Case11:
 	ldr r0, _08135B40
@@ -354,7 +354,7 @@ _08135B28: .4byte 0x00000D2D
 	adds r1, r1, r0
 	b _08135BF6
 	.align 2, 0
-_08135B40: .4byte 0x0203A814
+_08135B40: .4byte sSavedPokeblockData
 _08135B44: .4byte 0x00001005
 _08135B48: .4byte 0x03002360
 .LInitPokeblockMenu_Case12:
@@ -400,7 +400,7 @@ _08135B60: .4byte 0x03002360
 	.align 2, 0
 _08135BA0: .4byte Task_HandlePokeblockMenuInput
 _08135BA4: .4byte 0x03006050
-_08135BA8: .4byte 0x0203A814
+_08135BA8: .4byte sSavedPokeblockData
 _08135BAC: .4byte 0x03005B60
 _08135BB0: .4byte 0x03002360
 .LInitPokeblockMenu_Case16:
@@ -499,7 +499,7 @@ HandlePokeblockCaseInitBackgrounds: @ 0x08135C2C
 	bx r0
 	.align 2, 0
 _08135C80: .4byte gPokeblockSpokeblockData_0859206C
-_08135C84: .4byte 0x0203A81C
+_08135C84: .4byte sPokeblockMenu
 	thumb_func_end HandlePokeblockCaseInitBackgrounds
 
 	thumb_func_start LoadPokeblockMenuGfx
@@ -520,7 +520,7 @@ LoadPokeblockMenuGfx: @ 0x08135C88
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08135CA8: .4byte 0x0203A81C
+_08135CA8: .4byte sPokeblockMenu
 _08135CAC: .4byte 0x00000D36
 _08135CB0: .4byte .LLoadPokeblockMenuGfx_JumpTable
 .LLoadPokeblockMenuGfx_JumpTable: @ jump table
@@ -556,7 +556,7 @@ _08135CE4: .4byte gMenuPokeblock_Gfx
 	b _08135D32
 	.align 2, 0
 _08135D04: .4byte gMenuPokeblock_Tilemap
-_08135D08: .4byte 0x0203A81C
+_08135D08: .4byte sPokeblockMenu
 .LLoadPokeblockMenuGfx_Case2:
 	ldr r0, _08135D18
 	movs r1, #0
@@ -586,7 +586,7 @@ _08135D32:
 	b _08135D68
 	.align 2, 0
 _08135D40: .4byte gPokeblockCase_SpritePal
-_08135D44: .4byte 0x0203A81C
+_08135D44: .4byte sPokeblockMenu
 _08135D48: .4byte 0x00000D36
 .LLoadPokeblockMenuGfx_Case5:
 	bl LoadListMenuArrowsGfx
@@ -599,7 +599,7 @@ _08135D48: .4byte 0x00000D36
 	movs r0, #1
 	b _08135D6A
 	.align 2, 0
-_08135D60: .4byte 0x0203A81C
+_08135D60: .4byte sPokeblockMenu
 _08135D64: .4byte 0x00000D36
 _08135D68:
 	movs r0, #0
@@ -810,7 +810,7 @@ _08135EB4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135F10: .4byte 0x0203A81C
+_08135F10: .4byte sPokeblockMenu
 _08135F14: .4byte 0x0000080A
 _08135F18: .4byte 0x00000954
 _08135F1C: .4byte 0x0000080C
@@ -919,7 +919,7 @@ _08135FF4:
 	bx r0
 	.align 2, 0
 _08135FFC: .4byte 0x020205AC
-_08136000: .4byte 0x0203A81C
+_08136000: .4byte sPokeblockMenu
 _08136004: .4byte 0x00000D2C
 _08136008: .4byte SpriteCB_ShakePokeblockCase
 _0813600C: .4byte 0x00000D35
@@ -1260,7 +1260,7 @@ ResetPokeblockScrollPositions: @ 0x0813628C
 	strh r0, [r1, #6]
 	bx lr
 	.align 2, 0
-_08136298: .4byte 0x0203A814
+_08136298: .4byte sSavedPokeblockData
 	thumb_func_end ResetPokeblockScrollPositions
 
 	thumb_func_start SetMenuItemsCountAndMaxShowed
@@ -1314,7 +1314,7 @@ _081362D0:
 	strb r0, [r1]
 	b _08136316
 	.align 2, 0
-_081362FC: .4byte 0x0203A81C
+_081362FC: .4byte sPokeblockMenu
 _08136300: .4byte 0x0000080A
 _08136304: .4byte 0x03005AEC
 _08136308: .4byte 0x00000848
@@ -1370,8 +1370,8 @@ _08136348:
 	strh r1, [r2, #4]
 	b _0813637C
 	.align 2, 0
-_08136368: .4byte 0x0203A814
-_0813636C: .4byte 0x0203A81C
+_08136368: .4byte sSavedPokeblockData
+_0813636C: .4byte sPokeblockMenu
 _08136370: .4byte 0x0000080B
 _08136374: .4byte 0x0000080A
 _08136378:
@@ -1440,8 +1440,8 @@ _081363E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081363EC: .4byte 0x0203A814
-_081363F0: .4byte 0x0203A81C
+_081363EC: .4byte sSavedPokeblockData
+_081363F0: .4byte sPokeblockMenu
 _081363F4: .4byte 0x0000080B
 _081363F8: .4byte 0x0000080A
 	thumb_func_end SetInitialScroll
@@ -1485,11 +1485,11 @@ _0813643C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136444: .4byte 0x0203A81C
+_08136444: .4byte sPokeblockMenu
 _08136448: .4byte 0x00000D34
 _0813644C: .4byte 0x0000080A
 _08136450: .4byte 0x00000456
-_08136454: .4byte 0x0203A81A
+_08136454: .4byte sSavedPokeblockData + 6
 	thumb_func_end CreateScrollArrows
 
 	thumb_func_start DestroyScrollArrows
@@ -1513,7 +1513,7 @@ _08136476:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813647C: .4byte 0x0203A81C
+_0813647C: .4byte sPokeblockMenu
 _08136480: .4byte 0x00000D34
 	thumb_func_end DestroyScrollArrows
 
@@ -1688,11 +1688,11 @@ _0813659A:
 	.align 2, 0
 _081365C8: .4byte 0x03005B68
 _081365CC: .4byte gPaletteFade
-_081365D0: .4byte 0x0203A81C
+_081365D0: .4byte sPokeblockMenu
 _081365D4: .4byte 0x00000809
 _081365D8: .4byte 0x03005B0C
 _081365DC: .4byte FieldCallback_ReturnToEventScript2
-_081365E0: .4byte 0x0203A81A
+_081365E0: .4byte sSavedPokeblockData + 6
 _081365E4:
 	subs r0, r4, #6
 	ldr r0, [r0]
@@ -1709,7 +1709,7 @@ _081365FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136604: .4byte 0x0203A81C
+_08136604: .4byte sPokeblockMenu
 	thumb_func_end Task_FreeDataAndExitPokeblockCase
 
 	thumb_func_start Task_HandlePokeblockMenuInput
@@ -1794,8 +1794,8 @@ _08136642:
 _081366A4: .4byte 0x03005B68
 _081366A8: .4byte gPaletteFade
 _081366AC: .4byte 0x03002360
-_081366B0: .4byte 0x0203A81A
-_081366B4: .4byte 0x0203A81C
+_081366B0: .4byte sSavedPokeblockData + 6
+_081366B4: .4byte sPokeblockMenu
 _081366B8: .4byte 0x0000080A
 _081366BC: .4byte 0x00002005
 _081366C0: .4byte 0x00000D35
@@ -1830,7 +1830,7 @@ _081366F6:
 	bne _08136738
 	b _08136748
 	.align 2, 0
-_08136708: .4byte 0x0203A814
+_08136708: .4byte sSavedPokeblockData
 _0813670C: .4byte 0x00001005
 _08136710:
 	movs r0, #5
@@ -1905,7 +1905,7 @@ _08136782:
 	.align 2, 0
 _081367A0: .4byte 0x03005B68
 _081367A4: .4byte 0x03002360
-_081367A8: .4byte 0x0203A81A
+_081367A8: .4byte sSavedPokeblockData + 6
 _081367AC:
 	ldr r6, _081367F0
 	ldrh r4, [r6, #6]
@@ -1940,7 +1940,7 @@ _081367D2:
 	bl DrawPokeblockMenuHighlight
 	b _08136800
 	.align 2, 0
-_081367F0: .4byte 0x0203A814
+_081367F0: .4byte sSavedPokeblockData
 _081367F4: .4byte 0x00002005
 _081367F8:
 	adds r0, r4, #0
@@ -1980,9 +1980,9 @@ _0813680A:
 	bne _0813687A
 	b _08136888
 	.align 2, 0
-_08136844: .4byte 0x0203A81C
+_08136844: .4byte sPokeblockMenu
 _08136848: .4byte 0x00000D2D
-_0813684C: .4byte 0x0203A814
+_0813684C: .4byte sSavedPokeblockData
 _08136850:
 	movs r0, #5
 	bl PlaySE
@@ -2114,8 +2114,8 @@ _08136926:
 	bx r0
 	.align 2, 0
 _08136954: .4byte 0x03005B68
-_08136958: .4byte 0x0203A814
-_0813695C: .4byte 0x0203A81C
+_08136958: .4byte sSavedPokeblockData
+_0813695C: .4byte sPokeblockMenu
 _08136960: .4byte 0x00000D35
 _08136964: .4byte 0x03006050
 _08136968: .4byte 0x00000D2D
@@ -2150,7 +2150,7 @@ ShowPokeblockActionsWindow: @ 0x08136978
 	b _081369B2
 	.align 2, 0
 _081369A4: .4byte 0x03005B68
-_081369A8: .4byte 0x0203A81C
+_081369A8: .4byte sPokeblockMenu
 _081369AC: .4byte 0x00000808
 _081369B0:
 	movs r0, #9
@@ -2216,7 +2216,7 @@ _081369B2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136A38: .4byte 0x0203A81C
+_08136A38: .4byte sPokeblockMenu
 _08136A3C: .4byte 0x00000808
 _08136A40: .4byte sPokeblockMenuActions
 _08136A44: .4byte 0x00000804
@@ -2273,7 +2273,7 @@ _08136AAC:
 	bx r0
 	.align 2, 0
 _08136AB4: .4byte sPokeblockMenuActions
-_08136AB8: .4byte 0x0203A81C
+_08136AB8: .4byte sPokeblockMenu
 _08136ABC: .4byte 0x00000804
 	thumb_func_end Task_HandlePokeblockActionsInput
 
@@ -2293,7 +2293,7 @@ PokeblockAction_UseOnField: @ 0x08136AC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136ADC: .4byte 0x0203A81C
+_08136ADC: .4byte sPokeblockMenu
 _08136AE0: .4byte UsePokeblockOnField
 	thumb_func_end PokeblockAction_UseOnField
 
@@ -2329,7 +2329,7 @@ ReturnToPokeblockCaseOnField: @ 0x08136B10
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136B20: .4byte 0x0203A814
+_08136B20: .4byte sSavedPokeblockData
 	thumb_func_end ReturnToPokeblockCaseOnField
 
 	thumb_func_start PokeblockAction_Toss
@@ -2513,7 +2513,7 @@ _08136CA6:
 	.align 2, 0
 _08136CAC: .4byte 0x03002360
 _08136CB0: .4byte 0x0203CB48
-_08136CB4: .4byte 0x0203A81A
+_08136CB4: .4byte sSavedPokeblockData + 6
 _08136CB8: .4byte 0x03005B68
 _08136CBC: .4byte 0x03006050
 _08136CC0: .4byte 0x00001005
