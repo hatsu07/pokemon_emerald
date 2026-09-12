@@ -295,25 +295,25 @@ tileset_anims_space_1: @ 0x084EDA30
 
 	.globl gTilesetAnims_Mauville_Flower1_VDests
 gTilesetAnims_Mauville_Flower1_VDests: @ 0x084EDA50
-	.4byte 0x06004C00
-	.4byte 0x06004C80
-	.4byte 0x06004D00
-	.4byte 0x06004D80
-	.4byte 0x06004E00
-	.4byte 0x06004E80
-	.4byte 0x06004F00
-	.4byte 0x06004F80
+	.4byte VRAM + 0x4C00
+	.4byte VRAM + 0x4C80
+	.4byte VRAM + 0x4D00
+	.4byte VRAM + 0x4D80
+	.4byte VRAM + 0x4E00
+	.4byte VRAM + 0x4E80
+	.4byte VRAM + 0x4F00
+	.4byte VRAM + 0x4F80
 
 	.globl gTilesetAnims_Mauville_Flower2_VDests
 gTilesetAnims_Mauville_Flower2_VDests: @ 0x084EDA70
-	.4byte 0x06005000
-	.4byte 0x06005080
-	.4byte 0x06005100
-	.4byte 0x06005180
-	.4byte 0x06005200
-	.4byte 0x06005280
-	.4byte 0x06005300
-	.4byte 0x06005380
+	.4byte VRAM + 0x5000
+	.4byte VRAM + 0x5080
+	.4byte VRAM + 0x5100
+	.4byte VRAM + 0x5180
+	.4byte VRAM + 0x5200
+	.4byte VRAM + 0x5280
+	.4byte VRAM + 0x5300
+	.4byte VRAM + 0x5380
 
 	.globl gTilesetAnims_Mauville_Flower1
 gTilesetAnims_Mauville_Flower1: @ 0x084EDA90
@@ -393,14 +393,14 @@ gTilesetAnims_Rustboro_WindyWater_Frame7: @ 0x084EDE90
 
 	.globl gTilesetAnims_Rustboro_WindyWater_VDests
 gTilesetAnims_Rustboro_WindyWater_VDests: @ 0x084EDF10
-	.4byte 0x06005000
-	.4byte 0x06005080
-	.4byte 0x06005100
-	.4byte 0x06005180
-	.4byte 0x06005200
-	.4byte 0x06005280
-	.4byte 0x06005300
-	.4byte 0x06005380
+	.4byte VRAM + 0x5000
+	.4byte VRAM + 0x5080
+	.4byte VRAM + 0x5100
+	.4byte VRAM + 0x5180
+	.4byte VRAM + 0x5200
+	.4byte VRAM + 0x5280
+	.4byte VRAM + 0x5300
+	.4byte VRAM + 0x5380
 
 	.globl gTilesetAnims_Rustboro_WindyWater
 gTilesetAnims_Rustboro_WindyWater: @ 0x084EDF30
@@ -511,14 +511,14 @@ tileset_anims_space_4: @ 0x084EE8A8
 
 	.globl gTilesetAnims_EverGrande_VDests
 gTilesetAnims_EverGrande_VDests: @ 0x084EE8C8
-	.4byte 0x06005C00
-	.4byte 0x06005C80
-	.4byte 0x06005D00
-	.4byte 0x06005D80
-	.4byte 0x06005E00
-	.4byte 0x06005E80
-	.4byte 0x06005F00
-	.4byte 0x06005F80
+	.4byte VRAM + 0x5C00
+	.4byte VRAM + 0x5C80
+	.4byte VRAM + 0x5D00
+	.4byte VRAM + 0x5D80
+	.4byte VRAM + 0x5E00
+	.4byte VRAM + 0x5E80
+	.4byte VRAM + 0x5F00
+	.4byte VRAM + 0x5F80
 
 	.globl gTilesetAnims_EverGrande_Flowers
 gTilesetAnims_EverGrande_Flowers: @ 0x084EE8E8
