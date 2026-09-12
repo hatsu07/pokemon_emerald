@@ -76,7 +76,7 @@ _08179A74: .4byte .LTransitionToPokeblockFeedScene_JumpTable
 	adds r1, r1, r2
 	b _08179BF2
 	.align 2, 0
-_08179ACC: .4byte 0x0203B9E4
+_08179ACC: .4byte sPokeblockFeed
 _08179AD0: .4byte 0x00001084
 _08179AD4: .4byte 0x03002360
 .LTransitionToPokeblockFeedScene_Case1:
@@ -145,7 +145,7 @@ _08179B4C: .4byte gPlayerParty
 	strb r0, [r1]
 	b _08179BEA
 	.align 2, 0
-_08179B60: .4byte 0x0203B9E4
+_08179B60: .4byte sPokeblockFeed
 _08179B64: .4byte 0x0000105E
 .LTransitionToPokeblockFeedScene_Case9:
 	ldr r0, _08179B84
@@ -164,7 +164,7 @@ _08179B64: .4byte 0x0000105E
 	.align 2, 0
 _08179B84: .4byte gPokeblockMonId
 _08179B88: .4byte gPlayerParty
-_08179B8C: .4byte 0x0203B9E4
+_08179B8C: .4byte sPokeblockFeed
 _08179B90: .4byte 0x0000105D
 .LTransitionToPokeblockFeedScene_Case10:
 	movs r0, #0
@@ -300,7 +300,7 @@ HandleInitBackgrounds: @ 0x08179C54
 	bx r0
 	.align 2, 0
 _08179CA4: .4byte gPokeblockFeedBgTemplates
-_08179CA8: .4byte 0x0203B9E4
+_08179CA8: .4byte sPokeblockFeed
 	thumb_func_end HandleInitBackgrounds
 
 	thumb_func_start LoadMonAndSceneGfx
@@ -324,7 +324,7 @@ _08179CC4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08179CD0: .4byte 0x0203B9E4
+_08179CD0: .4byte sPokeblockFeed
 _08179CD4: .4byte 0x0000107E
 _08179CD8: .4byte .LLoadMonAndSceneGfx_JumpTable
 .LLoadMonAndSceneGfx_JumpTable: @ jump table
@@ -362,7 +362,7 @@ _08179CD8: .4byte .LLoadMonAndSceneGfx_JumpTable
 	.align 2, 0
 _08179D30: .4byte gMonFrontPicTable
 _08179D34: .4byte gMonSpritesGfxPtr
-_08179D38: .4byte 0x0203B9E4
+_08179D38: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case1:
 	adds r0, r6, #0
 	movs r1, #0x41
@@ -389,7 +389,7 @@ _08179D38: .4byte 0x0203B9E4
 	ldr r1, [r0]
 	b _08179E16
 	.align 2, 0
-_08179D78: .4byte 0x0203B9E4
+_08179D78: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case2:
 	ldr r0, _08179D88
 	bl LoadCompressedSpriteSheet
@@ -398,7 +398,7 @@ _08179D78: .4byte 0x0203B9E4
 	b _08179E16
 	.align 2, 0
 _08179D88: .4byte gPokeblockCase_SpriteSheet
-_08179D8C: .4byte 0x0203B9E4
+_08179D8C: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case3:
 	ldr r0, _08179D9C
 	bl LoadCompressedSpritePalette
@@ -407,7 +407,7 @@ _08179D8C: .4byte 0x0203B9E4
 	b _08179E16
 	.align 2, 0
 _08179D9C: .4byte gPokeblockCase_SpritePal
-_08179DA0: .4byte 0x0203B9E4
+_08179DA0: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case4:
 	ldr r0, _08179DB0
 	bl LoadCompressedSpriteSheet
@@ -416,7 +416,7 @@ _08179DA0: .4byte 0x0203B9E4
 	b _08179E16
 	.align 2, 0
 _08179DB0: .4byte gThrownPokeblockSpriteSheet
-_08179DB4: .4byte 0x0203B9E4
+_08179DB4: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case5:
 	ldr r0, _08179DCC
 	ldrb r0, [r0]
@@ -428,8 +428,8 @@ _08179DB4: .4byte 0x0203B9E4
 	b _08179E16
 	.align 2, 0
 _08179DCC: .4byte 0x0203CB48
-_08179DD0: .4byte 0x0203B9E8
-_08179DD4: .4byte 0x0203B9E4
+_08179DD0: .4byte sPokeblockSpritePal
+_08179DD4: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case6:
 	bl reset_temp_tile_data_buffers
 	ldr r1, _08179DF4
@@ -444,7 +444,7 @@ _08179DD4: .4byte 0x0203B9E4
 	b _08179E16
 	.align 2, 0
 _08179DF4: .4byte gBattleEnvironmentTiles_Building
-_08179DF8: .4byte 0x0203B9E4
+_08179DF8: .4byte sPokeblockFeed
 .LLoadMonAndSceneGfx_Case7:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -466,7 +466,7 @@ _08179E16:
 	b _08179E58
 	.align 2, 0
 _08179E24: .4byte gPokeblockFeedBg_Tilemap
-_08179E28: .4byte 0x0203B9E4
+_08179E28: .4byte sPokeblockFeed
 _08179E2C: .4byte 0x0000107E
 .LLoadMonAndSceneGfx_Case8:
 	ldr r0, _08179E4C
@@ -483,7 +483,7 @@ _08179E2C: .4byte 0x0000107E
 	b _08179E5A
 	.align 2, 0
 _08179E4C: .4byte gBattleEnvironmentPalette_Frontier
-_08179E50: .4byte 0x0203B9E4
+_08179E50: .4byte sPokeblockFeed
 _08179E54: .4byte 0x0000107E
 _08179E58:
 	movs r0, #0
@@ -551,7 +551,7 @@ SetPokeblockSpritePal: @ 0x08179EA4
 	.align 2, 0
 _08179ED4: .4byte 0x03005AEC
 _08179ED8: .4byte 0x00000848
-_08179EDC: .4byte 0x0203B9E8
+_08179EDC: .4byte sPokeblockSpritePal
 _08179EE0: .4byte gPokeblockFeedPaletteTable
 _08179EE4: .4byte 0x000039E2
 	thumb_func_end SetPokeblockSpritePal
@@ -614,7 +614,7 @@ _08179F40:
 	bl CalculateMonAnimLength
 	b _08179FBC
 	.align 2, 0
-_08179F58: .4byte 0x0203B9E4
+_08179F58: .4byte sPokeblockFeed
 _08179F5C: .4byte 0x00001050
 _08179F60: .4byte 0x00001058
 _08179F64:
@@ -627,7 +627,7 @@ _08179F64:
 	bl DoPokeblockCaseThrowEffect
 	b _08179FBC
 	.align 2, 0
-_08179F78: .4byte 0x0203B9E4
+_08179F78: .4byte sPokeblockFeed
 _08179F7C: .4byte 0x0000105E
 _08179F80:
 	bl CreatePokeblockSprite
@@ -638,7 +638,7 @@ _08179F80:
 	strb r0, [r1]
 	b _08179FBC
 	.align 2, 0
-_08179F90: .4byte 0x0203B9E4
+_08179F90: .4byte sPokeblockFeed
 _08179F94: .4byte 0x0000105F
 _08179F98:
 	ldr r0, _08179FA8
@@ -649,7 +649,7 @@ _08179F98:
 	bl PrepareMonToMoveToPokeblock
 	b _08179FBC
 	.align 2, 0
-_08179FA8: .4byte 0x0203B9E4
+_08179FA8: .4byte sPokeblockFeed
 _08179FAC: .4byte 0x0000105D
 _08179FB0:
 	ldr r0, _08179FB8
@@ -671,7 +671,7 @@ _08179FBC:
 	bl UpdateMonAnim
 	b _08179FF0
 	.align 2, 0
-_08179FD8: .4byte 0x0203B9E4
+_08179FD8: .4byte sPokeblockFeed
 _08179FDC: .4byte 0x00001058
 _08179FE0:
 	cmp r1, r0
@@ -703,7 +703,7 @@ _0817A00C:
 	bx r0
 	.align 2, 0
 _0817A014: .4byte 0x03005B60
-_0817A018: .4byte 0x0203B9E4
+_0817A018: .4byte sPokeblockFeed
 _0817A01C: .4byte 0x00001058
 	thumb_func_end Task_HandlePokeblockFeed
 
@@ -904,7 +904,7 @@ _0817A1C4: .4byte gPaletteFade
 _0817A1C8: .4byte 0x030074D0
 _0817A1CC: .4byte 0x0000FFFF
 _0817A1D0: .4byte 0x03002360
-_0817A1D4: .4byte 0x0203B9E4
+_0817A1D4: .4byte sPokeblockFeed
 	thumb_func_end Task_ReturnAfterPaletteFade
 
 	thumb_func_start Task_PaletteFadeToReturn
@@ -1029,7 +1029,7 @@ _0817A2BA:
 	bx r1
 	.align 2, 0
 _0817A2C8: .4byte gMultiuseSpriteTemplate
-_0817A2CC: .4byte 0x0203B9E4
+_0817A2CC: .4byte sPokeblockFeed
 _0817A2D0: .4byte 0x00001054
 _0817A2D4: .4byte 0x0000105B
 _0817A2D8: .4byte 0x0000105A
@@ -1302,7 +1302,7 @@ _0817A4D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A4D8: .4byte 0x0203B9E4
+_0817A4D8: .4byte sPokeblockFeed
 _0817A4DC: .4byte 0x00001056
 _0817A4E0: .4byte gPokeblockFeedNatureAnimationInfo
 _0817A4E4: .4byte 0x0000105A
@@ -1327,7 +1327,7 @@ _0817A4FE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0817A508: .4byte 0x0203B9E4
+_0817A508: .4byte sPokeblockFeed
 _0817A50C: .4byte 0x00001050
 _0817A510: .4byte .LUpdateMonAnim_JumpTable
 .LUpdateMonAnim_JumpTable: @ jump table
@@ -1662,7 +1662,7 @@ _0817A7EA:
 	movs r0, #0
 	b _0817A896
 	.align 2, 0
-_0817A878: .4byte 0x0203B9E4
+_0817A878: .4byte sPokeblockFeed
 _0817A87C: .4byte gPokeblockFeedMotionSteps
 _0817A880: .4byte 0x00001051
 _0817A884: .4byte 0x00001068
@@ -1714,7 +1714,7 @@ DoMonAnimStep: @ 0x0817A89C
 	movs r0, #0
 	b _0817A8EE
 	.align 2, 0
-_0817A8E0: .4byte 0x0203B9E4
+_0817A8E0: .4byte sPokeblockFeed
 _0817A8E4: .4byte 0x00001078
 _0817A8E8: .4byte 0x00001068
 _0817A8EC:
@@ -1736,7 +1736,7 @@ FreeMonSpriteOamMatrix: @ 0x0817A8F4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817A908: .4byte 0x0203B9E4
+_0817A908: .4byte sPokeblockFeed
 	thumb_func_end FreeMonSpriteOamMatrix
 
 	thumb_func_start CalculateMonAnimMovementEnd
@@ -1870,7 +1870,7 @@ _0817A9D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817AA0C: .4byte 0x0203B9E4
+_0817AA0C: .4byte sPokeblockFeed
 _0817AA10: .4byte 0x00001070
 _0817AA14: .4byte 0x00001078
 _0817AA18: .4byte 0x0000107A
@@ -1979,7 +1979,7 @@ _0817AA9A:
 	adds r1, r1, r4
 	b _0817AB38
 	.align 2, 0
-_0817AAE4: .4byte 0x0203B9E4
+_0817AAE4: .4byte sPokeblockFeed
 _0817AAE8: .4byte 0x0000107A
 _0817AAEC: .4byte 0x00001074
 _0817AAF0: .4byte 0x0000107C

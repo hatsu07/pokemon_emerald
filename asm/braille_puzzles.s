@@ -284,7 +284,7 @@ _081796D0: .4byte 0x03005AEC
 _081796D4: .4byte 0x00170006
 _081796D8: .4byte 0x00170005
 _081796DC: .4byte 0x00170007
-_081796E0: .4byte 0x0203B9E0
+_081796E0: .4byte sIsRegisteelPuzzle
 _081796E4:
 	movs r0, #0
 _081796E6:
@@ -392,7 +392,7 @@ _081797B4: .4byte 0x000008B2
 _081797B8: .4byte 0x03005AEC
 _081797BC: .4byte 0x00004418
 _081797C0: .4byte 0x00190008
-_081797C4: .4byte 0x0203B9E0
+_081797C4: .4byte sIsRegisteelPuzzle
 _081797C8:
 	movs r0, #0
 _081797CA:
@@ -496,7 +496,7 @@ FldEff_UsePuzzleEffect: @ 0x08179870
 	ldr r2, _08179898
 	b _081798A8
 	.align 2, 0
-_08179890: .4byte 0x0203B9E0
+_08179890: .4byte sIsRegisteelPuzzle
 _08179894: .4byte 0x03005B60
 _08179898: .4byte UseRegisteelHm_Callback
 _0817989C:
