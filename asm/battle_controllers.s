@@ -1473,7 +1473,7 @@ _08033090:
 	blt _08033090
 	b _080330CE
 	.align 2, 0
-_080330A8: .4byte 0x02022D08
+_080330A8: .4byte gBattleBufferA
 _080330AC: .4byte 0x02023D08
 _080330B0:
 	movs r3, #0
@@ -1497,7 +1497,7 @@ _080330CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080330D4: .4byte 0x02023508
+_080330D4: .4byte gBattleBufferB
 _080330D8: .4byte 0x02023D08
 	thumb_func_end PrepareBufferDataTransfer
 
@@ -2272,7 +2272,7 @@ _0803366A:
 	.align 2, 0
 _080336D4: .4byte 0x02023D0C
 _080336D8: .4byte gBitTable
-_080336DC: .4byte 0x02022D08
+_080336DC: .4byte gBattleBufferA
 _080336E0: .4byte 0x02022C90
 _080336E4: .4byte 0x02023EAF
 _080336E8: .4byte 0x02023EB0
@@ -2288,7 +2288,7 @@ _080336F4:
 	bl memcpy
 	b _08033722
 	.align 2, 0
-_08033708: .4byte 0x02023508
+_08033708: .4byte gBattleBufferB
 _0803370C:
 	ldrb r2, [r3, #8]
 	ldr r3, _08033740

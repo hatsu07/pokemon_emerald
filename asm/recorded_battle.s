@@ -2856,7 +2856,7 @@ RecordedOpponentBufferRunCommand: @ 0x08186234
 _08186268: .4byte 0x02023D0C
 _0818626C: .4byte gBitTable
 _08186270: .4byte 0x02023D08
-_08186274: .4byte 0x02022D08
+_08186274: .4byte gBattleBufferA
 _08186278: .4byte gRecordedOpponentBufferCommands
 _0818627C:
 	bl RecordedOpponentBufferExecCompleted

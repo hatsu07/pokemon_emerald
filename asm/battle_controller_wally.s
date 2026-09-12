@@ -71,7 +71,7 @@ WallyBufferRunCommand: @ 0x081681FC
 _08168230: .4byte 0x02023D0C
 _08168234: .4byte gBitTable
 _08168238: .4byte 0x02023D08
-_0816823C: .4byte 0x02022D08
+_0816823C: .4byte gBattleBufferA
 _08168240: .4byte sWallyBufferCommands
 _08168244:
 	bl WallyBufferExecCompleted
@@ -953,7 +953,7 @@ _08168940: .4byte 0x03005AC0
 _08168944: .4byte 0x02023D08
 _08168948: .4byte WallyBufferRunCommand
 _0816894C: .4byte 0x02022C90
-_08168950: .4byte 0x02022D08
+_08168950: .4byte gBattleBufferA
 _08168954:
 	ldr r2, _08168970
 	ldr r1, _08168974
@@ -1023,7 +1023,7 @@ WallyHandleGetMonData: @ 0x081689A8
 	adds r6, r0, #0
 	b _08168A02
 	.align 2, 0
-_081689D4: .4byte 0x02022D08
+_081689D4: .4byte gBattleBufferA
 _081689D8: .4byte 0x02023D08
 _081689DC: .4byte 0x02023D12
 _081689E0:
@@ -1088,7 +1088,7 @@ _08168A46:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08168A50: .4byte 0x02022D08
+_08168A50: .4byte gBattleBufferA
 _08168A54: .4byte 0x02023D08
 _08168A58: .4byte .LCopyWallyMonData_JumpTable
 .LCopyWallyMonData_JumpTable: @ jump table
@@ -2020,7 +2020,7 @@ WallyHandleSetMonData: @ 0x081691D4
 	bl SetWallyMonData
 	b _08169222
 	.align 2, 0
-_081691F8: .4byte 0x02022D08
+_081691F8: .4byte gBattleBufferA
 _081691FC: .4byte 0x02023D08
 _08169200: .4byte 0x02023D12
 _08169204:
@@ -2078,7 +2078,7 @@ _08169258:
 	mov pc, r0
 	.align 2, 0
 _08169264: .4byte 0x02023D08
-_08169268: .4byte 0x02022D0B
+_08169268: .4byte gBattleBufferA + 3
 _0816926C: .4byte .LSetWallyMonData_JumpTable
 .LSetWallyMonData_JumpTable: @ jump table
 	.4byte .LSetWallyMonData_Case0 @ case 0
@@ -2411,7 +2411,7 @@ _0816958C: .4byte 0x02024190
 	b _08169634
 	.align 2, 0
 _081695AC: .4byte 0x02024190
-_081695B0: .4byte 0x02022D08
+_081695B0: .4byte gBattleBufferA
 _081695B4: .4byte 0x02023D08
 .LSetWallyMonData_Case8:
 	movs r0, #0x64
@@ -2478,7 +2478,7 @@ _08169634:
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
 _08169640: .4byte 0x02024190
-_08169644: .4byte 0x02022D08
+_08169644: .4byte gBattleBufferA
 _08169648: .4byte 0x02023D08
 .LSetWallyMonData_Case17:
 	movs r0, #0x64
@@ -3234,7 +3234,7 @@ WallyHandleReturnMonToBall: @ 0x08169C4C
 	str r0, [r1]
 	b _08169CBE
 	.align 2, 0
-_08169C78: .4byte 0x02022D08
+_08169C78: .4byte gBattleBufferA
 _08169C7C: .4byte 0x02023D08
 _08169C80: .4byte 0x03005AC0
 _08169C84: .4byte WallyFreeMonSpriteAfterSwitchOutAnim
@@ -3563,7 +3563,7 @@ WallyHandleBallThrowAnim: @ 0x08169EE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08169F28: .4byte 0x02022D08
+_08169F28: .4byte gBattleBufferA
 _08169F2C: .4byte 0x02023D08
 _08169F30: .4byte 0x02024174
 _08169F34: .4byte 0x0202415D
@@ -3687,7 +3687,7 @@ WallyHandleMoveAnimation: @ 0x08169F4C
 	bl WallyBufferExecCompleted
 	b _0816A062
 	.align 2, 0
-_0816A020: .4byte 0x02022D08
+_0816A020: .4byte gBattleBufferA
 _0816A024: .4byte 0x02023D08
 _0816A028: .4byte 0x020380D2
 _0816A02C: .4byte 0x020380A8
@@ -3758,7 +3758,7 @@ WallyDoMoveAnimation: @ 0x0816A074
 	beq _0816A0CE
 	b _0816A1B4
 	.align 2, 0
-_0816A0B8: .4byte 0x02022D08
+_0816A0B8: .4byte gBattleBufferA
 _0816A0BC: .4byte 0x02023D08
 _0816A0C0: .4byte 0x02024174
 _0816A0C4:
@@ -3918,7 +3918,7 @@ WallyHandlePrintString: @ 0x0816A1C0
 _0816A1F8: .4byte gBattle_BG0_X
 _0816A1FC: .4byte gBattle_BG0_Y
 _0816A200: .4byte 0x02023D08
-_0816A204: .4byte 0x02022D0A
+_0816A204: .4byte gBattleBufferA + 2
 _0816A208: .4byte gDisplayedStringBattle
 _0816A20C: .4byte 0x03005AC0
 _0816A210: .4byte WallyHandleChosenMonReturnValue
@@ -4215,7 +4215,7 @@ WallyHandleHealthBarUpdate: @ 0x0816A3DC
 	bl SetBattleBarStruct
 	b _0816A4A6
 	.align 2, 0
-_0816A454: .4byte 0x02022D08
+_0816A454: .4byte gBattleBufferA
 _0816A458: .4byte 0x02023D08
 _0816A45C: .4byte 0x00007FFF
 _0816A460: .4byte 0x02023D12
@@ -4500,7 +4500,7 @@ WallyHandlePlaySE: @ 0x0816A618
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A640: .4byte 0x02022D08
+_0816A640: .4byte gBattleBufferA
 _0816A644: .4byte 0x02023D08
 	thumb_func_end WallyHandlePlaySE
 
@@ -4530,7 +4530,7 @@ WallyHandlePlayFanfareOrBGM: @ 0x0816A648
 	bl PlayBGM
 	b _0816A698
 	.align 2, 0
-_0816A67C: .4byte 0x02022D08
+_0816A67C: .4byte gBattleBufferA
 _0816A680: .4byte 0x02023D08
 _0816A684:
 	adds r0, r4, #1
@@ -4598,7 +4598,7 @@ WallyHandleIntroSlide: @ 0x0816A6E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816A708: .4byte 0x02022D08
+_0816A708: .4byte gBattleBufferA
 _0816A70C: .4byte 0x02023D08
 _0816A710: .4byte 0x020240A0
 	thumb_func_end WallyHandleIntroSlide
@@ -4939,7 +4939,7 @@ WallyStartSendOutAnim: @ 0x0816A888
 	.align 2, 0
 _0816A9E0: .4byte 0x02024174
 _0816A9E4: .4byte 0x02023D12
-_0816A9E8: .4byte 0x02022D08
+_0816A9E8: .4byte gBattleBufferA
 _0816A9EC: .4byte 0x02024190
 _0816A9F0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0816A9F4: .4byte 0x03005ADC
@@ -5002,7 +5002,7 @@ _0816AA66:
 	bx r0
 	.align 2, 0
 _0816AA6C: .4byte 0x02023D08
-_0816AA70: .4byte 0x02022D08
+_0816AA70: .4byte gBattleBufferA
 _0816AA74: .4byte 0x02023D12
 _0816AA78: .4byte 0x03005AC0
 _0816AA7C: .4byte WallyIntro_TryShinyAnimShowHealthbox
@@ -5028,7 +5028,7 @@ WallyHandleDrawPartyStatusSummary: @ 0x0816AA80
 	bl WallyBufferExecCompleted
 	b _0816AAEE
 	.align 2, 0
-_0816AAA8: .4byte 0x02022D08
+_0816AAA8: .4byte gBattleBufferA
 _0816AAAC: .4byte 0x02023D08
 _0816AAB0:
 	ldr r0, _0816AAF4
@@ -5067,7 +5067,7 @@ _0816AAEE:
 	.align 2, 0
 _0816AAF4: .4byte 0x02024174
 _0816AAF8: .4byte 0x02023D08
-_0816AAFC: .4byte 0x02022D0C
+_0816AAFC: .4byte gBattleBufferA + 4
 _0816AB00: .4byte 0x02024158
 	thumb_func_end WallyHandleDrawPartyStatusSummary
 
@@ -5127,7 +5127,7 @@ WallyHandleBattleAnimation: @ 0x0816AB28
 	bl WallyBufferExecCompleted
 	b _0816AB74
 	.align 2, 0
-_0816AB60: .4byte 0x02022D08
+_0816AB60: .4byte gBattleBufferA
 _0816AB64: .4byte 0x02023D08
 _0816AB68:
 	ldr r0, _0816AB7C
@@ -5199,7 +5199,7 @@ _0816ABD8:
 	bx r0
 	.align 2, 0
 _0816ABE0: .4byte 0x02023FDE
-_0816ABE4: .4byte 0x02022D08
+_0816ABE4: .4byte gBattleBufferA
 _0816ABE8: .4byte 0x02023D08
 _0816ABEC: .4byte 0x02022C90
 _0816ABF0: .4byte 0x03005AC0

@@ -56,7 +56,7 @@ RecordedPlayerBufferRunCommand: @ 0x08189694
 _081896C8: .4byte 0x02023D0C
 _081896CC: .4byte gBitTable
 _081896D0: .4byte 0x02023D08
-_081896D4: .4byte 0x02022D08
+_081896D4: .4byte gBattleBufferA
 _081896D8: .4byte gRecordedPlayerBufferCommands
 _081896DC:
 	bl RecordedPlayerBufferExecCompleted
@@ -1494,7 +1494,7 @@ _0818A280: .4byte 0x03005AC0
 _0818A284: .4byte 0x02023D08
 _0818A288: .4byte RecordedPlayerBufferRunCommand
 _0818A28C: .4byte 0x02022C90
-_0818A290: .4byte 0x02022D08
+_0818A290: .4byte gBattleBufferA
 _0818A294:
 	ldr r2, _0818A2B0
 	ldr r1, _0818A2B4
@@ -1590,7 +1590,7 @@ RecordedPlayerHandleGetMonData: @ 0x0818A318
 	adds r6, r0, #0
 	b _0818A372
 	.align 2, 0
-_0818A344: .4byte 0x02022D08
+_0818A344: .4byte gBattleBufferA
 _0818A348: .4byte 0x02023D08
 _0818A34C: .4byte 0x02023D12
 _0818A350:
@@ -1655,7 +1655,7 @@ _0818A3B6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0818A3C0: .4byte 0x02022D08
+_0818A3C0: .4byte gBattleBufferA
 _0818A3C4: .4byte 0x02023D08
 _0818A3C8: .4byte .LCopyRecordedPlayerMonData_JumpTable
 .LCopyRecordedPlayerMonData_JumpTable: @ jump table
@@ -2587,7 +2587,7 @@ RecordedPlayerHandleSetMonData: @ 0x0818AB44
 	bl SetRecordedPlayerMonData
 	b _0818AB92
 	.align 2, 0
-_0818AB68: .4byte 0x02022D08
+_0818AB68: .4byte gBattleBufferA
 _0818AB6C: .4byte 0x02023D08
 _0818AB70: .4byte 0x02023D12
 _0818AB74:
@@ -2645,7 +2645,7 @@ _0818ABC8:
 	mov pc, r0
 	.align 2, 0
 _0818ABD4: .4byte 0x02023D08
-_0818ABD8: .4byte 0x02022D0B
+_0818ABD8: .4byte gBattleBufferA + 3
 _0818ABDC: .4byte .LSetRecordedPlayerMonData_JumpTable
 .LSetRecordedPlayerMonData_JumpTable: @ jump table
 	.4byte .LSetRecordedPlayerMonData_Case0 @ case 0
@@ -2978,7 +2978,7 @@ _0818AEFC: .4byte 0x02024190
 	b _0818AFA4
 	.align 2, 0
 _0818AF1C: .4byte 0x02024190
-_0818AF20: .4byte 0x02022D08
+_0818AF20: .4byte gBattleBufferA
 _0818AF24: .4byte 0x02023D08
 .LSetRecordedPlayerMonData_Case8:
 	movs r0, #0x64
@@ -3045,7 +3045,7 @@ _0818AFA4:
 	b .LSetRecordedPlayerMonData_Case13_14_15_16
 	.align 2, 0
 _0818AFB0: .4byte 0x02024190
-_0818AFB4: .4byte 0x02022D08
+_0818AFB4: .4byte gBattleBufferA
 _0818AFB8: .4byte 0x02023D08
 .LSetRecordedPlayerMonData_Case17:
 	movs r0, #0x64
@@ -3805,7 +3805,7 @@ _0818B5F0:
 	.align 2, 0
 _0818B5FC: .4byte 0x02023D12
 _0818B600: .4byte 0x02023D08
-_0818B604: .4byte 0x02022D08
+_0818B604: .4byte gBattleBufferA
 _0818B608: .4byte 0x02024190
 	thumb_func_end RecordedPlayerHandleSetRawMonData
 
@@ -3981,7 +3981,7 @@ RecordedPlayerHandleSwitchInAnim: @ 0x0818B728
 	bx r0
 	.align 2, 0
 _0818B780: .4byte 0x02023D08
-_0818B784: .4byte 0x02022D08
+_0818B784: .4byte gBattleBufferA
 _0818B788: .4byte 0x02023D12
 _0818B78C: .4byte 0x02024190
 _0818B790: .4byte 0x03005AC0
@@ -4150,7 +4150,7 @@ RecordedPlayerStartSendOutAnim: @ 0x0818B798
 	bx r0
 	.align 2, 0
 _0818B8EC: .4byte 0x02023D12
-_0818B8F0: .4byte 0x02022D08
+_0818B8F0: .4byte gBattleBufferA
 _0818B8F4: .4byte 0x02024190
 _0818B8F8: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0818B8FC: .4byte 0x03005ADC
@@ -4189,7 +4189,7 @@ RecordedPlayerHandleReturnMonToBall: @ 0x0818B914
 	str r1, [r0]
 	b _0818B992
 	.align 2, 0
-_0818B948: .4byte 0x02022D08
+_0818B948: .4byte gBattleBufferA
 _0818B94C: .4byte 0x02023D08
 _0818B950: .4byte 0x02024174
 _0818B954: .4byte 0x03005AC0
@@ -4978,7 +4978,7 @@ _0818BEBE:
 	b _0818BFD2
 	.align 2, 0
 _0818BF90: .4byte 0x02023D08
-_0818BF94: .4byte 0x02022D08
+_0818BF94: .4byte gBattleBufferA
 _0818BF98: .4byte 0x020380D2
 _0818BF9C: .4byte 0x020380A8
 _0818BFA0: .4byte 0x020380A4
@@ -5053,7 +5053,7 @@ RecordedPlayerDoMoveAnimation: @ 0x0818BFE4
 	beq _0818C046
 	b _0818C158
 	.align 2, 0
-_0818C030: .4byte 0x02022D08
+_0818C030: .4byte gBattleBufferA
 _0818C034: .4byte 0x02023D08
 _0818C038: .4byte 0x02024174
 _0818C03C:
@@ -5235,7 +5235,7 @@ RecordedPlayerHandlePrintString: @ 0x0818C168
 _0818C1A0: .4byte gBattle_BG0_X
 _0818C1A4: .4byte gBattle_BG0_Y
 _0818C1A8: .4byte 0x02023D08
-_0818C1AC: .4byte 0x02022D0A
+_0818C1AC: .4byte gBattleBufferA + 2
 _0818C1B0: .4byte gDisplayedStringBattle
 _0818C1B4: .4byte 0x03005AC0
 _0818C1B8: .4byte RecordedPlayerCompleteOnInactiveTextPrinter
@@ -5479,7 +5479,7 @@ RecordedPlayerHandleHealthBarUpdate: @ 0x0818C314
 	bl SetBattleBarStruct
 	b _0818C3DE
 	.align 2, 0
-_0818C38C: .4byte 0x02022D08
+_0818C38C: .4byte gBattleBufferA
 _0818C390: .4byte 0x02023D08
 _0818C394: .4byte 0x00007FFF
 _0818C398: .4byte 0x02023D12
@@ -5647,7 +5647,7 @@ _0818C4E8:
 	bx r0
 	.align 2, 0
 _0818C4F0: .4byte 0x02023D08
-_0818C4F4: .4byte 0x02022D08
+_0818C4F4: .4byte gBattleBufferA
 _0818C4F8: .4byte 0x03005AC0
 _0818C4FC: .4byte RecordedPlayerCompleteOnFinishedStatusAnimation
 	thumb_func_end RecordedPlayerHandleStatusAnimation
@@ -5773,7 +5773,7 @@ RecordedPlayerHandleSetUnkVar: @ 0x0818C588
 	bx r0
 	.align 2, 0
 _0818C5B4: .4byte gUnusedControllerStruct
-_0818C5B8: .4byte 0x02022D08
+_0818C5B8: .4byte gBattleBufferA
 _0818C5BC: .4byte 0x02023D08
 	thumb_func_end RecordedPlayerHandleSetUnkVar
 
@@ -5910,7 +5910,7 @@ _0818C690:
 	bx r0
 	.align 2, 0
 _0818C6B8: .4byte 0x02023D08
-_0818C6BC: .4byte 0x02022D08
+_0818C6BC: .4byte gBattleBufferA
 	thumb_func_end RecordedPlayerHandlePlaySE
 
 	thumb_func_start RecordedPlayerHandlePlayFanfareOrBGM
@@ -5939,7 +5939,7 @@ RecordedPlayerHandlePlayFanfareOrBGM: @ 0x0818C6C0
 	bl PlayBGM
 	b _0818C710
 	.align 2, 0
-_0818C6F4: .4byte 0x02022D08
+_0818C6F4: .4byte gBattleBufferA
 _0818C6F8: .4byte 0x02023D08
 _0818C6FC:
 	adds r0, r4, #1
@@ -6009,7 +6009,7 @@ RecordedPlayerHandleIntroSlide: @ 0x0818C75C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C784: .4byte 0x02022D08
+_0818C784: .4byte gBattleBufferA
 _0818C788: .4byte 0x02023D08
 _0818C78C: .4byte 0x020240A0
 	thumb_func_end RecordedPlayerHandleIntroSlide
@@ -6275,7 +6275,7 @@ _0818C99C:
 	.align 2, 0
 _0818C9BC: .4byte 0x02023D08
 _0818C9C0: .4byte 0x02022C90
-_0818C9C4: .4byte 0x02022D08
+_0818C9C4: .4byte gBattleBufferA
 _0818C9C8: .4byte 0x02023D12
 _0818C9CC:
 	ldr r4, _0818CA44
@@ -6337,7 +6337,7 @@ _0818CA38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818CA44: .4byte 0x02022D08
+_0818CA44: .4byte gBattleBufferA
 _0818CA48: .4byte 0x02023D12
 _0818CA4C: .4byte 0x02024190
 _0818CA50: .4byte 0x03005AC0
@@ -6365,7 +6365,7 @@ RecordedPlayerHandleDrawPartyStatusSummary: @ 0x0818CA5C
 	bl RecordedPlayerBufferExecCompleted
 	b _0818CB00
 	.align 2, 0
-_0818CA84: .4byte 0x02022D08
+_0818CA84: .4byte gBattleBufferA
 _0818CA88: .4byte 0x02023D08
 _0818CA8C:
 	ldr r6, _0818CB08
@@ -6433,7 +6433,7 @@ _0818CB00:
 	.align 2, 0
 _0818CB08: .4byte 0x02024174
 _0818CB0C: .4byte 0x02023D08
-_0818CB10: .4byte 0x02022D0C
+_0818CB10: .4byte gBattleBufferA + 4
 _0818CB14: .4byte 0x02024158
 _0818CB18: .4byte 0x03005AC0
 _0818CB1C: .4byte RecordedPlayerEndDrawPartyStatusSummary
@@ -6569,7 +6569,7 @@ _0818CC0A:
 _0818CC14: .4byte 0x02023D08
 _0818CC18: .4byte 0x020205AC
 _0818CC1C: .4byte 0x02023E88
-_0818CC20: .4byte 0x02022D08
+_0818CC20: .4byte gBattleBufferA
 	thumb_func_end RecordedPlayerHandleSpriteInvisibility
 
 	thumb_func_start RecordedPlayerHandleBattleAnimation
@@ -6607,7 +6607,7 @@ RecordedPlayerHandleBattleAnimation: @ 0x0818CC24
 	b _0818CC7C
 	.align 2, 0
 _0818CC68: .4byte 0x02023D08
-_0818CC6C: .4byte 0x02022D08
+_0818CC6C: .4byte gBattleBufferA
 _0818CC70:
 	ldr r0, _0818CC84
 	ldrb r1, [r6]
@@ -6671,7 +6671,7 @@ RecordedPlayerHandleEndLinkBattle: @ 0x0818CCA4
 	bx r0
 	.align 2, 0
 _0818CCDC: .4byte 0x02023FDE
-_0818CCE0: .4byte 0x02022D08
+_0818CCE0: .4byte gBattleBufferA
 _0818CCE4: .4byte 0x02023D08
 _0818CCE8: .4byte 0x03005AC0
 _0818CCEC: .4byte SetBattleEndCallbacks

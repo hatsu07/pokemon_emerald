@@ -56,7 +56,7 @@ OpponentBufferRunCommand: @ 0x0805ED9C
 _0805EDD0: .4byte 0x02023D0C
 _0805EDD4: .4byte gBitTable
 _0805EDD8: .4byte 0x02023D08
-_0805EDDC: .4byte 0x02022D08
+_0805EDDC: .4byte gBattleBufferA
 _0805EDE0: .4byte gBattleControllerOpponentData_082ED050
 _0805EDE4:
 	bl OpponentBufferExecCompleted
@@ -1713,7 +1713,7 @@ _0805FB44: .4byte 0x03005AC0
 _0805FB48: .4byte 0x02023D08
 _0805FB4C: .4byte OpponentBufferRunCommand
 _0805FB50: .4byte 0x02022C90
-_0805FB54: .4byte 0x02022D08
+_0805FB54: .4byte gBattleBufferA
 _0805FB58:
 	ldr r2, _0805FB74
 	ldr r1, _0805FB78
@@ -1757,7 +1757,7 @@ OpponentHandleGetMonData: @ 0x0805FB7C
 	adds r6, r0, #0
 	b _0805FBD6
 	.align 2, 0
-_0805FBA8: .4byte 0x02022D08
+_0805FBA8: .4byte gBattleBufferA
 _0805FBAC: .4byte 0x02023D08
 _0805FBB0: .4byte 0x02023D12
 _0805FBB4:
@@ -1822,7 +1822,7 @@ _0805FC1A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0805FC24: .4byte 0x02022D08
+_0805FC24: .4byte gBattleBufferA
 _0805FC28: .4byte 0x02023D08
 _0805FC2C: .4byte .LGetOpponentMonData_JumpTable
 .LGetOpponentMonData_JumpTable: @ jump table
@@ -2790,7 +2790,7 @@ _080603F2:
 	.align 2, 0
 _08060414: .4byte 0x02023D12
 _08060418: .4byte 0x02023D08
-_0806041C: .4byte 0x02022D08
+_0806041C: .4byte gBattleBufferA
 _08060420: .4byte 0x020243E8
 	thumb_func_end OpponentHandleGetRawMonData
 
@@ -2813,7 +2813,7 @@ OpponentHandleSetMonData: @ 0x08060424
 	bl SetOpponentMonData
 	b _08060472
 	.align 2, 0
-_08060448: .4byte 0x02022D08
+_08060448: .4byte gBattleBufferA
 _0806044C: .4byte 0x02023D08
 _08060450: .4byte 0x02023D12
 _08060454:
@@ -2872,7 +2872,7 @@ _080604AA:
 	mov pc, r0
 	.align 2, 0
 _080604B4: .4byte 0x02023D08
-_080604B8: .4byte 0x02022D0B
+_080604B8: .4byte gBattleBufferA + 3
 _080604BC: .4byte .LSetOpponentMonData_JumpTable
 .LSetOpponentMonData_JumpTable: @ jump table
 	.4byte .LSetOpponentMonData_Case0 @ case 0
@@ -3199,7 +3199,7 @@ _080607D0: .4byte 0x020243E8
 	b _08060872
 	.align 2, 0
 _080607EC: .4byte 0x020243E8
-_080607F0: .4byte 0x02022D08
+_080607F0: .4byte gBattleBufferA
 .LSetOpponentMonData_Case8:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -3267,7 +3267,7 @@ _08060872:
 	b .LSetOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _0806087C: .4byte 0x020243E8
-_08060880: .4byte 0x02022D08
+_08060880: .4byte gBattleBufferA
 .LSetOpponentMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3934,7 +3934,7 @@ _08060DF4:
 	.align 2, 0
 _08060E00: .4byte 0x02023D12
 _08060E04: .4byte 0x02023D08
-_08060E08: .4byte 0x02022D08
+_08060E08: .4byte gBattleBufferA
 _08060E0C: .4byte 0x020243E8
 	thumb_func_end OpponentHandleSetRawMonData
 
@@ -4134,7 +4134,7 @@ OpponentHandleSwitchInAnim: @ 0x08060F68
 _08060FB0: .4byte 0x02023D08
 _08060FB4: .4byte 0x02024140
 _08060FB8: .4byte 0x02023D12
-_08060FBC: .4byte 0x02022D08
+_08060FBC: .4byte gBattleBufferA
 _08060FC0: .4byte 0x03005AC0
 _08060FC4: .4byte OpponentSwitchIn_TryShinyAnim
 	thumb_func_end OpponentHandleSwitchInAnim
@@ -4311,7 +4311,7 @@ OpponentStartSendOutAnim: @ 0x08060FC8
 	bx r0
 	.align 2, 0
 _08061130: .4byte 0x02023D12
-_08061134: .4byte 0x02022D08
+_08061134: .4byte gBattleBufferA
 _08061138: .4byte 0x020243E8
 _0806113C: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _08061140: .4byte 0x03005ADC
@@ -4350,7 +4350,7 @@ OpponentHandleReturnMonToBall: @ 0x08061158
 	str r1, [r0]
 	b _080611DC
 	.align 2, 0
-_0806118C: .4byte 0x02022D08
+_0806118C: .4byte gBattleBufferA
 _08061190: .4byte 0x02023D08
 _08061194: .4byte 0x02024174
 _08061198: .4byte 0x03005AC0
@@ -5302,7 +5302,7 @@ _0806186E:
 	b _08061982
 	.align 2, 0
 _08061940: .4byte 0x02023D08
-_08061944: .4byte 0x02022D08
+_08061944: .4byte gBattleBufferA
 _08061948: .4byte 0x020380D2
 _0806194C: .4byte 0x020380A8
 _08061950: .4byte 0x020380A4
@@ -5377,7 +5377,7 @@ OpponentDoMoveAnimation: @ 0x08061994
 	beq _080619F6
 	b _08061B08
 	.align 2, 0
-_080619E0: .4byte 0x02022D08
+_080619E0: .4byte gBattleBufferA
 _080619E4: .4byte 0x02023D08
 _080619E8: .4byte 0x02024174
 _080619EC:
@@ -5562,7 +5562,7 @@ OpponentHandlePrintString: @ 0x08061B18
 _08061B58: .4byte gBattle_BG0_X
 _08061B5C: .4byte gBattle_BG0_Y
 _08061B60: .4byte 0x02023D08
-_08061B64: .4byte 0x02022D0A
+_08061B64: .4byte gBattleBufferA + 2
 _08061B68: .4byte gDisplayedStringBattle
 _08061B6C: .4byte 0x03005AC0
 _08061B70: .4byte OpponentCompleteOnInactiveTextPrinter
@@ -5644,7 +5644,7 @@ _08061BC8:
 	b _08061C24
 	.align 2, 0
 _08061BF8: .4byte 0x02023D08
-_08061BFC: .4byte 0x02022D0C
+_08061BFC: .4byte gBattleBufferA + 4
 _08061C00:
 	cmp r4, #6
 	beq _08061C14
@@ -6019,7 +6019,7 @@ OpponentHandleHealthBarUpdate: @ 0x08061E78
 	bl SetBattleBarStruct
 	b _08061F32
 	.align 2, 0
-_08061EF0: .4byte 0x02022D08
+_08061EF0: .4byte gBattleBufferA
 _08061EF4: .4byte 0x02023D08
 _08061EF8: .4byte 0x00007FFF
 _08061EFC: .4byte 0x02023D12
@@ -6180,7 +6180,7 @@ _0806203C:
 	bx r0
 	.align 2, 0
 _08062044: .4byte 0x02023D08
-_08062048: .4byte 0x02022D08
+_08062048: .4byte gBattleBufferA
 _0806204C: .4byte 0x03005AC0
 _08062050: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusAnimation
@@ -6306,7 +6306,7 @@ OpponentHandleSetUnkVar: @ 0x080620DC
 	bx r0
 	.align 2, 0
 _08062108: .4byte gUnusedControllerStruct
-_0806210C: .4byte 0x02022D08
+_0806210C: .4byte gBattleBufferA
 _08062110: .4byte 0x02023D08
 	thumb_func_end OpponentHandleSetUnkVar
 
@@ -6443,7 +6443,7 @@ _080621E4:
 	bx r0
 	.align 2, 0
 _0806220C: .4byte 0x02023D08
-_08062210: .4byte 0x02022D08
+_08062210: .4byte gBattleBufferA
 	thumb_func_end OpponentHandlePlaySE
 
 	thumb_func_start OpponentHandlePlayFanfareOrBGM
@@ -6472,7 +6472,7 @@ OpponentHandlePlayFanfareOrBGM: @ 0x08062214
 	bl PlayBGM
 	b _08062264
 	.align 2, 0
-_08062248: .4byte 0x02022D08
+_08062248: .4byte gBattleBufferA
 _0806224C: .4byte 0x02023D08
 _08062250:
 	adds r0, r4, #1
@@ -6541,7 +6541,7 @@ OpponentHandleIntroSlide: @ 0x080622AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080622D4: .4byte 0x02022D08
+_080622D4: .4byte gBattleBufferA
 _080622D8: .4byte 0x02023D08
 _080622DC: .4byte 0x020240A0
 	thumb_func_end OpponentHandleIntroSlide
@@ -6742,7 +6742,7 @@ _08062450:
 _08062470: .4byte 0x02023D08
 _08062474: .4byte 0x03005B60
 _08062478: .4byte 0x02022C90
-_0806247C: .4byte 0x02022D08
+_0806247C: .4byte gBattleBufferA
 _08062480: .4byte 0x02023D12
 _08062484:
 	ldr r4, _080624E8
@@ -6794,7 +6794,7 @@ _080624C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080624E8: .4byte 0x02022D08
+_080624E8: .4byte gBattleBufferA
 _080624EC: .4byte 0x02023D12
 _080624F0: .4byte 0x03005AC0
 _080624F4: .4byte 0x02023D08
@@ -6821,7 +6821,7 @@ OpponentHandleDrawPartyStatusSummary: @ 0x080624FC
 	bl OpponentBufferExecCompleted
 	b _080625F6
 	.align 2, 0
-_08062524: .4byte 0x02022D08
+_08062524: .4byte gBattleBufferA
 _08062528: .4byte 0x02023D08
 _0806252C:
 	ldr r4, _08062584
@@ -6870,7 +6870,7 @@ _0806252C:
 	.align 2, 0
 _08062584: .4byte 0x02024174
 _08062588: .4byte 0x02023D08
-_0806258C: .4byte 0x02022D08
+_0806258C: .4byte gBattleBufferA
 _08062590:
 	movs r0, #0x1f
 	rsbs r0, r0, #0
@@ -6929,7 +6929,7 @@ _080625F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080625FC: .4byte 0x02022D0C
+_080625FC: .4byte gBattleBufferA + 4
 _08062600: .4byte 0x02024158
 _08062604: .4byte 0x02024174
 _08062608: .4byte 0x03005AC0
@@ -7066,7 +7066,7 @@ _080626FA:
 _08062704: .4byte 0x02023D08
 _08062708: .4byte 0x020205AC
 _0806270C: .4byte 0x02023E88
-_08062710: .4byte 0x02022D08
+_08062710: .4byte gBattleBufferA
 	thumb_func_end OpponentHandleSpriteInvisibility
 
 	thumb_func_start OpponentHandleBattleAnimation
@@ -7104,7 +7104,7 @@ OpponentHandleBattleAnimation: @ 0x08062714
 	b _0806276C
 	.align 2, 0
 _08062758: .4byte 0x02023D08
-_0806275C: .4byte 0x02022D08
+_0806275C: .4byte gBattleBufferA
 _08062760:
 	ldr r0, _08062774
 	ldrb r1, [r6]

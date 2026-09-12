@@ -8463,7 +8463,7 @@ _0803AA4E:
 	b _0803AB04
 	.align 2, 0
 _0803AA88: .4byte gSpeciesInfo
-_0803AA8C: .4byte 0x02023508
+_0803AA8C: .4byte gBattleBufferB
 _0803AA90: .4byte 0x02023D08
 _0803AA94: .4byte 0x02024140
 _0803AA98: .4byte 0x02023D40
@@ -10688,7 +10688,7 @@ _0803BC50:
 	bl _0803C7AC
 	.align 2, 0
 _0803BC68: .4byte 0x02023EC0
-_0803BC6C: .4byte 0x02023508
+_0803BC6C: .4byte gBattleBufferB
 _0803BC70:
 	ldr r3, _0803BCD4
 	ldr r1, _0803BCD8
@@ -10743,7 +10743,7 @@ _0803BCC8:
 _0803BCD4: .4byte 0x02023D0C
 _0803BCD8: .4byte gBitTable
 _0803BCDC: .4byte 0x02023D08
-_0803BCE0: .4byte 0x02023508
+_0803BCE0: .4byte gBattleBufferB
 _0803BCE4: .4byte 0x02023EC0
 _0803BCE8: .4byte .LHandleTurnActionSelectionState_JumpTable2
 .LHandleTurnActionSelectionState_JumpTable2: @ jump table
@@ -10798,7 +10798,7 @@ _0803BD20:
 _0803BD68: .4byte 0x02023FD6
 _0803BD6C: .4byte 0x02023D08
 _0803BD70: .4byte 0x02024140
-_0803BD74: .4byte 0x02023508
+_0803BD74: .4byte gBattleBufferB
 _0803BD78:
 	ldr r3, _0803BDB8
 	ldr r5, _0803BDBC
@@ -11488,7 +11488,7 @@ _0803C304: .4byte 0x02023D08
 	.align 2, 0
 _0803C348: .4byte 0x02022C90
 _0803C34C: .4byte 0x043F0100
-_0803C350: .4byte 0x02023508
+_0803C350: .4byte gBattleBufferB
 _0803C354: .4byte 0x02023D08
 _0803C358: .4byte 0x02023EC4
 _0803C35C: .4byte BattleScript_AskIfWantsToForfeitMatch
@@ -11516,7 +11516,7 @@ _0803C364:
 	b _0803C864
 	.align 2, 0
 _0803C390: .4byte 0x0200000A
-_0803C394: .4byte 0x02023508
+_0803C394: .4byte gBattleBufferB
 _0803C398: .4byte 0x02023D08
 _0803C39C: .4byte BattleScript_PrintCantRunFromTrainer
 _0803C3A0: .4byte 0x02023FD6
@@ -11562,7 +11562,7 @@ _0803C3E4:
 	strb r0, [r1]
 	b _0803C9B4
 	.align 2, 0
-_0803C3F0: .4byte 0x02023508
+_0803C3F0: .4byte gBattleBufferB
 _0803C3F4: .4byte 0x02023D08
 _0803C3F8: .4byte 0x02023EC4
 _0803C3FC: .4byte BattleScript_PrintCantEscapeFromBattle
@@ -11646,7 +11646,7 @@ _0803C49C:
 	beq _0803C4C2
 	b _0803C4CE
 	.align 2, 0
-_0803C4B8: .4byte 0x02023508
+_0803C4B8: .4byte gBattleBufferB
 _0803C4BC:
 	adds r0, r3, r2
 	strb r1, [r0]
@@ -11683,7 +11683,7 @@ _0803C4CE:
 	bl RecordedBattle_ClearBattlerAction
 	b _0803C948
 	.align 2, 0
-_0803C504: .4byte 0x02023508
+_0803C504: .4byte gBattleBufferB
 _0803C508: .4byte 0x02023D08
 _0803C50C: .4byte 0x0000FFFF
 _0803C510: .4byte 0x02023FD6
@@ -11805,7 +11805,7 @@ _0803C5FE:
 	ldrb r1, [r5]
 	b _0803C7B6
 	.align 2, 0
-_0803C608: .4byte 0x02023508
+_0803C608: .4byte gBattleBufferB
 _0803C60C: .4byte 0x02023D08
 _0803C610: .4byte 0x02023EAC
 _0803C614: .4byte 0x02023FD6
@@ -11827,7 +11827,7 @@ _0803C618:
 	bl RecordedBattle_ClearBattlerAction
 	b _0803C948
 	.align 2, 0
-_0803C63C: .4byte 0x02023508
+_0803C63C: .4byte gBattleBufferB
 _0803C640: .4byte 0x02023D08
 _0803C644: .4byte 0x02023FD6
 _0803C648:
@@ -11888,7 +11888,7 @@ _0803C6B6:
 	adds r1, r4, r1
 	b _0803C7B8
 	.align 2, 0
-_0803C6BC: .4byte 0x02023508
+_0803C6BC: .4byte gBattleBufferB
 _0803C6C0: .4byte 0x02023D08
 _0803C6C4: .4byte 0x02023FD6
 _0803C6C8:
@@ -12139,7 +12139,7 @@ _0803C8B6:
 	.align 2, 0
 _0803C8C0: .4byte 0x02023D08
 _0803C8C4: .4byte 0x02024140
-_0803C8C8: .4byte 0x02023508
+_0803C8C8: .4byte gBattleBufferB
 _0803C8CC: .4byte 0x02023F24
 _0803C8D0: .4byte 0x02023EC0
 _0803C8D4: .4byte 0x02023FD6
@@ -12431,7 +12431,7 @@ _0803CB0A:
 	.align 2, 0
 _0803CB10: .4byte 0x02023D08
 _0803CB14: .4byte 0x02024140
-_0803CB18: .4byte 0x02023508
+_0803CB18: .4byte gBattleBufferB
 _0803CB1C: .4byte 0x02022C90
 	thumb_func_end UpdateBattlerPartyOrdersOnSwitch
 
@@ -15641,7 +15641,7 @@ _0803E5B8: .4byte 0x02023D26
 _0803E5BC: .4byte gBattle_BG0_X
 _0803E5C0: .4byte gBattle_BG0_Y
 _0803E5C4: .4byte 0x02023EAC
-_0803E5C8: .4byte 0x02023508
+_0803E5C8: .4byte gBattleBufferB
 _0803E5CC: .4byte 0x02023EB8
 _0803E5D0: .4byte gBattlescriptsForBallThrow
 _0803E5D4: .4byte 0x02023D27
@@ -16532,7 +16532,7 @@ _0803ED18: .4byte 0x02023D26
 _0803ED1C: .4byte gBattle_BG0_X
 _0803ED20: .4byte gBattle_BG0_Y
 _0803ED24: .4byte 0x02023FD6
-_0803ED28: .4byte 0x02023508
+_0803ED28: .4byte gBattleBufferB
 _0803ED2C: .4byte 0x02023EAC
 _0803ED30: .4byte 0x03005A70
 _0803ED34: .4byte 0x02024140

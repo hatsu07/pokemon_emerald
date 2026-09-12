@@ -1060,7 +1060,7 @@ TrySetCantSelectMoveBattleScript: @ 0x0803F78C
 	b _0803F846
 	.align 2, 0
 _0803F80C: .4byte 0x02023D28
-_0803F810: .4byte 0x02023508
+_0803F810: .4byte gBattleBufferB
 _0803F814: .4byte 0x02023D08
 _0803F818: .4byte 0x02024140
 _0803F81C: .4byte 0x02023F60
@@ -1379,7 +1379,7 @@ _0803FA98:
 	.align 2, 0
 _0803FAD4: .4byte 0x02023EC4
 _0803FAD8: .4byte BattleScript_SelectingNotAllowedMoveChoiceItem
-_0803FADC: .4byte 0x02023508
+_0803FADC: .4byte gBattleBufferB
 _0803FAE0: .4byte 0x02022C90
 _0803FAE4: .4byte 0x02023FE0
 _0803FAE8:

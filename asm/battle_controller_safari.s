@@ -56,7 +56,7 @@ SafariBufferRunCommand: @ 0x081592C4
 _081592F8: .4byte 0x02023D0C
 _081592FC: .4byte gBitTable
 _08159300: .4byte 0x02023D08
-_08159304: .4byte 0x02022D08
+_08159304: .4byte gBattleBufferA
 _08159308: .4byte gBattleControllerSafariData_085ACD28
 _0815930C:
 	bl SafariBufferExecCompleted
@@ -510,7 +510,7 @@ _08159680: .4byte 0x03005AC0
 _08159684: .4byte 0x02023D08
 _08159688: .4byte SafariBufferRunCommand
 _0815968C: .4byte 0x02022C90
-_08159690: .4byte 0x02022D08
+_08159690: .4byte gBattleBufferA
 _08159694:
 	ldr r2, _081596B0
 	ldr r1, _081596B4
@@ -835,7 +835,7 @@ BattleControllerSafari_SafariHandleBallThrowAnim: @ 0x081598A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081598E8: .4byte 0x02022D08
+_081598E8: .4byte gBattleBufferA
 _081598EC: .4byte 0x02023D08
 _081598F0: .4byte 0x02024174
 _081598F4: .4byte 0x0202415D
@@ -892,7 +892,7 @@ SafariHandlePrintString: @ 0x08159918
 _08159950: .4byte gBattle_BG0_X
 _08159954: .4byte gBattle_BG0_Y
 _08159958: .4byte 0x02023D08
-_0815995C: .4byte 0x02022D0A
+_0815995C: .4byte gBattleBufferA + 2
 _08159960: .4byte gDisplayedStringBattle
 _08159964: .4byte 0x03005AC0
 _08159968: .4byte SafariCompleteOnInactiveTextPrinter
@@ -1284,7 +1284,7 @@ _08159BD0:
 	bx r0
 	.align 2, 0
 _08159BF8: .4byte 0x02023D08
-_08159BFC: .4byte 0x02022D08
+_08159BFC: .4byte gBattleBufferA
 	thumb_func_end SafariHandlePlaySE
 
 	thumb_func_start SafariHandlePlayFanfareOrBGM
@@ -1313,7 +1313,7 @@ SafariHandlePlayFanfareOrBGM: @ 0x08159C00
 	bl PlayBGM
 	b _08159C50
 	.align 2, 0
-_08159C34: .4byte 0x02022D08
+_08159C34: .4byte gBattleBufferA
 _08159C38: .4byte 0x02023D08
 _08159C3C:
 	adds r0, r4, #1
@@ -1381,7 +1381,7 @@ SafariHandleIntroSlide: @ 0x08159C98
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159CC0: .4byte 0x02022D08
+_08159CC0: .4byte gBattleBufferA
 _08159CC4: .4byte 0x02023D08
 _08159CC8: .4byte 0x020240A0
 	thumb_func_end SafariHandleIntroSlide
@@ -1493,7 +1493,7 @@ SafariHandleBattleAnimation: @ 0x08159D58
 	bl SafariBufferExecCompleted
 	b _08159DA4
 	.align 2, 0
-_08159D90: .4byte 0x02022D08
+_08159D90: .4byte gBattleBufferA
 _08159D94: .4byte 0x02023D08
 _08159D98:
 	ldr r0, _08159DAC
@@ -1565,7 +1565,7 @@ _08159E08:
 	bx r0
 	.align 2, 0
 _08159E10: .4byte 0x02023FDE
-_08159E14: .4byte 0x02022D08
+_08159E14: .4byte gBattleBufferA
 _08159E18: .4byte 0x02023D08
 _08159E1C: .4byte 0x02022C90
 _08159E20: .4byte 0x03005AC0

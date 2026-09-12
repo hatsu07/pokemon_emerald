@@ -56,7 +56,7 @@ LinkOpponentBufferRunCommand: @ 0x08063F94
 _08063FC8: .4byte 0x02023D0C
 _08063FCC: .4byte gBitTable
 _08063FD0: .4byte 0x02023D08
-_08063FD4: .4byte 0x02022D08
+_08063FD4: .4byte gBattleBufferA
 _08063FD8: .4byte sLinkOpponentBufferCommands
 _08063FDC:
 	bl LinkOpponentBufferExecCompleted
@@ -1631,7 +1631,7 @@ _08064C8C: .4byte 0x03005AC0
 _08064C90: .4byte 0x02023D08
 _08064C94: .4byte LinkOpponentBufferRunCommand
 _08064C98: .4byte 0x02022C90
-_08064C9C: .4byte 0x02022D08
+_08064C9C: .4byte gBattleBufferA
 _08064CA0:
 	ldr r2, _08064CBC
 	ldr r1, _08064CC0
@@ -1675,7 +1675,7 @@ LinkOpponentHandleGetMonData: @ 0x08064CC4
 	adds r6, r0, #0
 	b _08064D1E
 	.align 2, 0
-_08064CF0: .4byte 0x02022D08
+_08064CF0: .4byte gBattleBufferA
 _08064CF4: .4byte 0x02023D08
 _08064CF8: .4byte 0x02023D12
 _08064CFC:
@@ -1740,7 +1740,7 @@ _08064D62:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08064D6C: .4byte 0x02022D08
+_08064D6C: .4byte gBattleBufferA
 _08064D70: .4byte 0x02023D08
 _08064D74: .4byte .LCopyLinkOpponentMonData_JumpTable
 .LCopyLinkOpponentMonData_JumpTable: @ jump table
@@ -2672,7 +2672,7 @@ LinkOpponentHandleSetMonData: @ 0x080654F0
 	bl SetLinkOpponentMonData
 	b _0806553E
 	.align 2, 0
-_08065514: .4byte 0x02022D08
+_08065514: .4byte gBattleBufferA
 _08065518: .4byte 0x02023D08
 _0806551C: .4byte 0x02023D12
 _08065520:
@@ -2731,7 +2731,7 @@ _08065576:
 	mov pc, r0
 	.align 2, 0
 _08065580: .4byte 0x02023D08
-_08065584: .4byte 0x02022D0B
+_08065584: .4byte gBattleBufferA + 3
 _08065588: .4byte .LSetLinkOpponentMonData_JumpTable
 .LSetLinkOpponentMonData_JumpTable: @ jump table
 	.4byte .LSetLinkOpponentMonData_Case0 @ case 0
@@ -3058,7 +3058,7 @@ _0806589C: .4byte 0x020243E8
 	b _0806593E
 	.align 2, 0
 _080658B8: .4byte 0x020243E8
-_080658BC: .4byte 0x02022D08
+_080658BC: .4byte gBattleBufferA
 .LSetLinkOpponentMonData_Case8:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -3126,7 +3126,7 @@ _0806593E:
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
 _08065948: .4byte 0x020243E8
-_0806594C: .4byte 0x02022D08
+_0806594C: .4byte gBattleBufferA
 .LSetLinkOpponentMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3793,7 +3793,7 @@ _08065EC0:
 	.align 2, 0
 _08065ECC: .4byte 0x02023D12
 _08065ED0: .4byte 0x02023D08
-_08065ED4: .4byte 0x02022D08
+_08065ED4: .4byte gBattleBufferA
 _08065ED8: .4byte 0x020243E8
 	thumb_func_end LinkOpponentHandleSetRawMonData
 
@@ -3980,7 +3980,7 @@ LinkOpponentHandleSwitchInAnim: @ 0x0806602C
 	.align 2, 0
 _08066064: .4byte 0x02023D12
 _08066068: .4byte 0x02023D08
-_0806606C: .4byte 0x02022D08
+_0806606C: .4byte gBattleBufferA
 _08066070: .4byte 0x03005AC0
 _08066074: .4byte LinkOpponentSwitchIn_TryShinyAnim
 	thumb_func_end LinkOpponentHandleSwitchInAnim
@@ -4157,7 +4157,7 @@ LinkOpponentStartSendOutAnim: @ 0x08066078
 	bx r0
 	.align 2, 0
 _080661E0: .4byte 0x02023D12
-_080661E4: .4byte 0x02022D08
+_080661E4: .4byte gBattleBufferA
 _080661E8: .4byte 0x020243E8
 _080661EC: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _080661F0: .4byte 0x03005ADC
@@ -4196,7 +4196,7 @@ LinkOpponentHandleReturnMonToBall: @ 0x08066208
 	str r1, [r0]
 	b _0806628C
 	.align 2, 0
-_0806623C: .4byte 0x02022D08
+_0806623C: .4byte gBattleBufferA
 _08066240: .4byte 0x02023D08
 _08066244: .4byte 0x02024174
 _08066248: .4byte 0x03005AC0
@@ -5153,7 +5153,7 @@ _08066916:
 	b _08066A3C
 	.align 2, 0
 _080669F0: .4byte 0x02023D08
-_080669F4: .4byte 0x02022D08
+_080669F4: .4byte gBattleBufferA
 _080669F8: .4byte 0x020380D2
 _080669FC: .4byte 0x020380A8
 _08066A00: .4byte 0x020380A4
@@ -5234,7 +5234,7 @@ LinkOpponentDoMoveAnimation: @ 0x08066A54
 	beq _08066AB6
 	b _08066BC8
 	.align 2, 0
-_08066AA0: .4byte 0x02022D08
+_08066AA0: .4byte gBattleBufferA
 _08066AA4: .4byte 0x02023D08
 _08066AA8: .4byte 0x02024174
 _08066AAC:
@@ -5418,7 +5418,7 @@ LinkOpponentHandlePrintString: @ 0x08066BD8
 _08066C14: .4byte gBattle_BG0_X
 _08066C18: .4byte gBattle_BG0_Y
 _08066C1C: .4byte 0x02023D08
-_08066C20: .4byte 0x02022D0A
+_08066C20: .4byte gBattleBufferA + 2
 _08066C24: .4byte gDisplayedStringBattle
 _08066C28: .4byte 0x03005AC0
 _08066C2C: .4byte LinkOpponentCompleteOnInactiveTextPrinter
@@ -5545,7 +5545,7 @@ LinkOpponentHandleHealthBarUpdate: @ 0x08066C84
 	bl SetBattleBarStruct
 	b _08066D3E
 	.align 2, 0
-_08066CFC: .4byte 0x02022D08
+_08066CFC: .4byte gBattleBufferA
 _08066D00: .4byte 0x02023D08
 _08066D04: .4byte 0x00007FFF
 _08066D08: .4byte 0x02023D12
@@ -5706,7 +5706,7 @@ _08066E48:
 	bx r0
 	.align 2, 0
 _08066E50: .4byte 0x02023D08
-_08066E54: .4byte 0x02022D08
+_08066E54: .4byte gBattleBufferA
 _08066E58: .4byte 0x03005AC0
 _08066E5C: .4byte LinkOpponentCompleteOnFinishedStatusAnimation
 	thumb_func_end LinkOpponentHandleStatusAnimation
@@ -5832,7 +5832,7 @@ LinkOpponentHandleSetUnkVar: @ 0x08066EE8
 	bx r0
 	.align 2, 0
 _08066F14: .4byte gUnusedControllerStruct
-_08066F18: .4byte 0x02022D08
+_08066F18: .4byte gBattleBufferA
 _08066F1C: .4byte 0x02023D08
 	thumb_func_end LinkOpponentHandleSetUnkVar
 
@@ -5969,7 +5969,7 @@ _08066FF0:
 	bx r0
 	.align 2, 0
 _08067018: .4byte 0x02023D08
-_0806701C: .4byte 0x02022D08
+_0806701C: .4byte gBattleBufferA
 	thumb_func_end LinkOpponentHandlePlaySE
 
 	thumb_func_start LinkOpponentHandlePlayFanfareOrBGM
@@ -5998,7 +5998,7 @@ LinkOpponentHandlePlayFanfareOrBGM: @ 0x08067020
 	bl PlayBGM
 	b _08067070
 	.align 2, 0
-_08067054: .4byte 0x02022D08
+_08067054: .4byte gBattleBufferA
 _08067058: .4byte 0x02023D08
 _0806705C:
 	adds r0, r4, #1
@@ -6067,7 +6067,7 @@ LinkOpponentHandleIntroSlide: @ 0x080670B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080670E0: .4byte 0x02022D08
+_080670E0: .4byte gBattleBufferA
 _080670E4: .4byte 0x02023D08
 _080670E8: .4byte 0x020240A0
 	thumb_func_end LinkOpponentHandleIntroSlide
@@ -6248,7 +6248,7 @@ _08067236:
 _08067254: .4byte 0x02023D08
 _08067258: .4byte 0x03005B60
 _0806725C: .4byte 0x02022C90
-_08067260: .4byte 0x02022D08
+_08067260: .4byte gBattleBufferA
 _08067264: .4byte 0x02023D12
 _08067268:
 	ldr r4, _080672CC
@@ -6300,7 +6300,7 @@ _080672A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080672CC: .4byte 0x02022D08
+_080672CC: .4byte gBattleBufferA
 _080672D0: .4byte 0x02023D12
 _080672D4: .4byte 0x03005AC0
 _080672D8: .4byte 0x02023D08
@@ -6342,7 +6342,7 @@ LinkOpponentHandleDrawPartyStatusSummary: @ 0x080672FC
 	bl LinkOpponentBufferExecCompleted
 	b _080673F6
 	.align 2, 0
-_08067324: .4byte 0x02022D08
+_08067324: .4byte gBattleBufferA
 _08067328: .4byte 0x02023D08
 _0806732C:
 	ldr r4, _08067384
@@ -6391,7 +6391,7 @@ _0806732C:
 	.align 2, 0
 _08067384: .4byte 0x02024174
 _08067388: .4byte 0x02023D08
-_0806738C: .4byte 0x02022D08
+_0806738C: .4byte gBattleBufferA
 _08067390:
 	movs r0, #0x1f
 	rsbs r0, r0, #0
@@ -6450,7 +6450,7 @@ _080673F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080673FC: .4byte 0x02022D0C
+_080673FC: .4byte gBattleBufferA + 4
 _08067400: .4byte 0x02024158
 _08067404: .4byte 0x02024174
 _08067408: .4byte 0x03005AC0
@@ -6587,7 +6587,7 @@ _080674FA:
 _08067504: .4byte 0x02023D08
 _08067508: .4byte 0x020205AC
 _0806750C: .4byte 0x02023E88
-_08067510: .4byte 0x02022D08
+_08067510: .4byte gBattleBufferA
 	thumb_func_end LinkOpponentHandleSpriteInvisibility
 
 	thumb_func_start LinkOpponentHandleBattleAnimation
@@ -6626,7 +6626,7 @@ LinkOpponentHandleBattleAnimation: @ 0x08067514
 	b _08067570
 	.align 2, 0
 _0806755C: .4byte 0x02023D08
-_08067560: .4byte 0x02022D08
+_08067560: .4byte gBattleBufferA
 _08067564:
 	ldr r0, _08067580
 	ldrb r1, [r5]
@@ -6661,7 +6661,7 @@ LinkOpponentHandleLinkStandbyMsg: @ 0x08067588
 	bx r0
 	.align 2, 0
 _080675A0: .4byte 0x02023D08
-_080675A4: .4byte 0x02022D0A
+_080675A4: .4byte gBattleBufferA + 2
 	thumb_func_end LinkOpponentHandleLinkStandbyMsg
 
 	thumb_func_start LinkOpponentHandleResetActionMoveSelection
@@ -6694,7 +6694,7 @@ LinkOpponentHandleEndLinkBattle: @ 0x080675B4
 	b _080675EC
 	.align 2, 0
 _080675D8: .4byte 0x02023D08
-_080675DC: .4byte 0x02022D0C
+_080675DC: .4byte gBattleBufferA + 4
 _080675E0: .4byte 0x02023FDE
 _080675E4:
 	ldr r0, _08067638
@@ -6739,7 +6739,7 @@ _080675EC:
 	.align 2, 0
 _08067638: .4byte 0x02023FDE
 _0806763C: .4byte 0x03005AF0
-_08067640: .4byte 0x02022D08
+_08067640: .4byte gBattleBufferA
 _08067644: .4byte 0x02023D08
 _08067648: .4byte 0x00000CA9
 _0806764C: .4byte 0x03005AC0

@@ -116,7 +116,7 @@ ChooseMoveAndTargetInBattlePalace: @ 0x0805CDB8
 	b _0805CE2A
 	.align 2, 0
 _0805CE18: .4byte 0x02023D08
-_0805CE1C: .4byte 0x02022D0C
+_0805CE1C: .4byte gBattleBufferA + 4
 _0805CE20: .4byte 0x02024140
 _0805CE24: .4byte gBitTable
 _0805CE28:

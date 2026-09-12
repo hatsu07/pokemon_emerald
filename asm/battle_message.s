@@ -94,7 +94,7 @@ _0814E220:
 	.align 2, 0
 _0814E22C: .4byte 0x0203A874
 _0814E230: .4byte 0x02023D08
-_0814E234: .4byte 0x02022D0C
+_0814E234: .4byte gBattleBufferA + 4
 _0814E238: .4byte 0x02023EAC
 _0814E23C: .4byte 0x02023EAE
 _0814E240: .4byte 0x02024118
@@ -3256,7 +3256,7 @@ SetPpNumbersPaletteInMoveSelection: @ 0x0814FB80
 	bx r0
 	.align 2, 0
 _0814FBE0: .4byte 0x02023D08
-_0814FBE4: .4byte 0x02022D0C
+_0814FBE4: .4byte gBattleBufferA + 4
 _0814FBE8: .4byte 0x02024154
 _0814FBEC: .4byte 0x020373B4
 _0814FBF0: .4byte gMoveSelectionPpPalette

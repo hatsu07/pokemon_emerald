@@ -56,7 +56,7 @@ PlayerPartnerBufferRunCommand: @ 0x081BAAAC
 _081BAAE0: .4byte 0x02023D0C
 _081BAAE4: .4byte gBitTable
 _081BAAE8: .4byte 0x02023D08
-_081BAAEC: .4byte 0x02022D08
+_081BAAEC: .4byte gBattleBufferA
 _081BAAF0: .4byte gBattleControllerPlayerPartnerData_085E732C
 _081BAAF4:
 	bl PlayerPartnerBufferExecCompleted
@@ -1718,7 +1718,7 @@ _081BB868: .4byte 0x03005AC0
 _081BB86C: .4byte 0x02023D08
 _081BB870: .4byte PlayerPartnerBufferRunCommand
 _081BB874: .4byte 0x02022C90
-_081BB878: .4byte 0x02022D08
+_081BB878: .4byte gBattleBufferA
 _081BB87C:
 	ldr r2, _081BB898
 	ldr r1, _081BB89C
@@ -1814,7 +1814,7 @@ PlayerPartnerHandleGetMonData: @ 0x081BB900
 	adds r6, r0, #0
 	b _081BB95A
 	.align 2, 0
-_081BB92C: .4byte 0x02022D08
+_081BB92C: .4byte gBattleBufferA
 _081BB930: .4byte 0x02023D08
 _081BB934: .4byte 0x02023D12
 _081BB938:
@@ -1879,7 +1879,7 @@ _081BB99E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BB9A8: .4byte 0x02022D08
+_081BB9A8: .4byte gBattleBufferA
 _081BB9AC: .4byte 0x02023D08
 _081BB9B0: .4byte .LCopyPlayerPartnerMonData_JumpTable
 .LCopyPlayerPartnerMonData_JumpTable: @ jump table
@@ -2811,7 +2811,7 @@ PlayerPartnerHandleSetMonData: @ 0x081BC12C
 	bl SetPlayerPartnerMonData
 	b _081BC17A
 	.align 2, 0
-_081BC150: .4byte 0x02022D08
+_081BC150: .4byte gBattleBufferA
 _081BC154: .4byte 0x02023D08
 _081BC158: .4byte 0x02023D12
 _081BC15C:
@@ -2869,7 +2869,7 @@ _081BC1B0:
 	mov pc, r0
 	.align 2, 0
 _081BC1BC: .4byte 0x02023D08
-_081BC1C0: .4byte 0x02022D0B
+_081BC1C0: .4byte gBattleBufferA + 3
 _081BC1C4: .4byte .LSetPlayerPartnerMonData_JumpTable
 .LSetPlayerPartnerMonData_JumpTable: @ jump table
 	.4byte .LSetPlayerPartnerMonData_Case0 @ case 0
@@ -3202,7 +3202,7 @@ _081BC4E4: .4byte 0x02024190
 	b _081BC58C
 	.align 2, 0
 _081BC504: .4byte 0x02024190
-_081BC508: .4byte 0x02022D08
+_081BC508: .4byte gBattleBufferA
 _081BC50C: .4byte 0x02023D08
 .LSetPlayerPartnerMonData_Case8:
 	movs r0, #0x64
@@ -3269,7 +3269,7 @@ _081BC58C:
 	b .LSetPlayerPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _081BC598: .4byte 0x02024190
-_081BC59C: .4byte 0x02022D08
+_081BC59C: .4byte gBattleBufferA
 _081BC5A0: .4byte 0x02023D08
 .LSetPlayerPartnerMonData_Case17:
 	movs r0, #0x64
@@ -4029,7 +4029,7 @@ _081BCBD8:
 	.align 2, 0
 _081BCBE4: .4byte 0x02023D12
 _081BCBE8: .4byte 0x02023D08
-_081BCBEC: .4byte 0x02022D08
+_081BCBEC: .4byte gBattleBufferA
 _081BCBF0: .4byte 0x02024190
 	thumb_func_end PlayerPartnerHandleSetRawMonData
 
@@ -4205,7 +4205,7 @@ PlayerPartnerHandleSwitchInAnim: @ 0x081BCD10
 	bx r0
 	.align 2, 0
 _081BCD68: .4byte 0x02023D08
-_081BCD6C: .4byte 0x02022D08
+_081BCD6C: .4byte gBattleBufferA
 _081BCD70: .4byte 0x02023D12
 _081BCD74: .4byte 0x02024190
 _081BCD78: .4byte 0x03005AC0
@@ -4374,7 +4374,7 @@ PlayerPartnerStartSendOutAnim: @ 0x081BCD80
 	bx r0
 	.align 2, 0
 _081BCED4: .4byte 0x02023D12
-_081BCED8: .4byte 0x02022D08
+_081BCED8: .4byte gBattleBufferA
 _081BCEDC: .4byte 0x02024190
 _081BCEE0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _081BCEE4: .4byte 0x03005ADC
@@ -4413,7 +4413,7 @@ PlayerPartnerHandleReturnMonToBall: @ 0x081BCEFC
 	str r1, [r0]
 	b _081BCF7A
 	.align 2, 0
-_081BCF30: .4byte 0x02022D08
+_081BCF30: .4byte gBattleBufferA
 _081BCF34: .4byte 0x02023D08
 _081BCF38: .4byte 0x02024174
 _081BCF3C: .4byte 0x03005AC0
@@ -5144,7 +5144,7 @@ _081BD43E:
 	b _081BD552
 	.align 2, 0
 _081BD510: .4byte 0x02023D08
-_081BD514: .4byte 0x02022D08
+_081BD514: .4byte gBattleBufferA
 _081BD518: .4byte 0x020380D2
 _081BD51C: .4byte 0x020380A8
 _081BD520: .4byte 0x020380A4
@@ -5219,7 +5219,7 @@ PlayerPartnerDoMoveAnimation: @ 0x081BD564
 	beq _081BD5C6
 	b _081BD6D8
 	.align 2, 0
-_081BD5B0: .4byte 0x02022D08
+_081BD5B0: .4byte gBattleBufferA
 _081BD5B4: .4byte 0x02023D08
 _081BD5B8: .4byte 0x02024174
 _081BD5BC:
@@ -5401,7 +5401,7 @@ PlayerPartnerHandlePrintString: @ 0x081BD6E8
 _081BD720: .4byte gBattle_BG0_X
 _081BD724: .4byte gBattle_BG0_Y
 _081BD728: .4byte 0x02023D08
-_081BD72C: .4byte 0x02022D0A
+_081BD72C: .4byte gBattleBufferA + 2
 _081BD730: .4byte gDisplayedStringBattle
 _081BD734: .4byte 0x03005AC0
 _081BD738: .4byte CompleteOnInactiveTextPrinter2
@@ -5506,7 +5506,7 @@ _081BD7D8:
 	bx r0
 	.align 2, 0
 _081BD7F4: .4byte 0x02023D08
-_081BD7F8: .4byte 0x02022D0C
+_081BD7F8: .4byte gBattleBufferA + 4
 _081BD7FC: .4byte gBattleMoves
 _081BD800: .4byte 0x02023EB0
 _081BD804: .4byte 0x02023EB4
@@ -5655,7 +5655,7 @@ PlayerPartnerHandleHealthBarUpdate: @ 0x081BD8AC
 	bl SetBattleBarStruct
 	b _081BD966
 	.align 2, 0
-_081BD924: .4byte 0x02022D08
+_081BD924: .4byte gBattleBufferA
 _081BD928: .4byte 0x02023D08
 _081BD92C: .4byte 0x00007FFF
 _081BD930: .4byte 0x02023D12
@@ -5728,7 +5728,7 @@ PlayerPartnerHandleExpUpdate: @ 0x081BD99C
 	bl PlayerPartnerBufferExecCompleted
 	b _081BDA20
 	.align 2, 0
-_081BD9C8: .4byte 0x02022D08
+_081BD9C8: .4byte gBattleBufferA
 _081BD9CC: .4byte 0x02023D08
 _081BD9D0: .4byte 0x02024190
 _081BD9D4:
@@ -5880,7 +5880,7 @@ _081BDB00:
 	bx r0
 	.align 2, 0
 _081BDB08: .4byte 0x02023D08
-_081BDB0C: .4byte 0x02022D08
+_081BDB0C: .4byte gBattleBufferA
 _081BDB10: .4byte 0x03005AC0
 _081BDB14: .4byte CompleteOnFinishedStatusAnimation
 	thumb_func_end PlayerPartnerHandleStatusAnimation
@@ -6006,7 +6006,7 @@ PlayerPartnerHandleCmd38: @ 0x081BDBA0
 	bx r0
 	.align 2, 0
 _081BDBCC: .4byte gUnusedControllerStruct
-_081BDBD0: .4byte 0x02022D08
+_081BDBD0: .4byte gBattleBufferA
 _081BDBD4: .4byte 0x02023D08
 	thumb_func_end PlayerPartnerHandleCmd38
 
@@ -6143,7 +6143,7 @@ _081BDCA8:
 	bx r0
 	.align 2, 0
 _081BDCD0: .4byte 0x02023D08
-_081BDCD4: .4byte 0x02022D08
+_081BDCD4: .4byte gBattleBufferA
 	thumb_func_end PlayerPartnerHandlePlaySE
 
 	thumb_func_start PlayerPartnerHandlePlayFanfareOrBGM
@@ -6172,7 +6172,7 @@ PlayerPartnerHandlePlayFanfareOrBGM: @ 0x081BDCD8
 	bl PlayBGM
 	b _081BDD28
 	.align 2, 0
-_081BDD0C: .4byte 0x02022D08
+_081BDD0C: .4byte gBattleBufferA
 _081BDD10: .4byte 0x02023D08
 _081BDD14:
 	adds r0, r4, #1
@@ -6242,7 +6242,7 @@ PlayerPartnerHandleIntroSlide: @ 0x081BDD74
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BDD9C: .4byte 0x02022D08
+_081BDD9C: .4byte gBattleBufferA
 _081BDDA0: .4byte 0x02023D08
 _081BDDA4: .4byte 0x020240A0
 	thumb_func_end PlayerPartnerHandleIntroSlide
@@ -6506,7 +6506,7 @@ _081BDFB0:
 	.align 2, 0
 _081BDFD0: .4byte 0x02023D08
 _081BDFD4: .4byte 0x02022C90
-_081BDFD8: .4byte 0x02022D08
+_081BDFD8: .4byte gBattleBufferA
 _081BDFDC: .4byte 0x02023D12
 _081BDFE0:
 	ldr r4, _081BE058
@@ -6568,7 +6568,7 @@ _081BE04C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE058: .4byte 0x02022D08
+_081BE058: .4byte gBattleBufferA
 _081BE05C: .4byte 0x02023D12
 _081BE060: .4byte 0x02024190
 _081BE064: .4byte 0x03005AC0
@@ -6596,7 +6596,7 @@ PlayerPartnerHandleDrawPartyStatusSummary: @ 0x081BE070
 	bl PlayerPartnerBufferExecCompleted
 	b _081BE114
 	.align 2, 0
-_081BE098: .4byte 0x02022D08
+_081BE098: .4byte gBattleBufferA
 _081BE09C: .4byte 0x02023D08
 _081BE0A0:
 	ldr r6, _081BE11C
@@ -6664,7 +6664,7 @@ _081BE114:
 	.align 2, 0
 _081BE11C: .4byte 0x02024174
 _081BE120: .4byte 0x02023D08
-_081BE124: .4byte 0x02022D0C
+_081BE124: .4byte gBattleBufferA + 4
 _081BE128: .4byte 0x02024158
 _081BE12C: .4byte 0x03005AC0
 _081BE130: .4byte PlayerPartnerEndDrawPartyStatusSummary
@@ -6800,7 +6800,7 @@ _081BE21E:
 _081BE228: .4byte 0x02023D08
 _081BE22C: .4byte 0x020205AC
 _081BE230: .4byte 0x02023E88
-_081BE234: .4byte 0x02022D08
+_081BE234: .4byte gBattleBufferA
 	thumb_func_end PlayerPartnerHandleSpriteInvisibility
 
 	thumb_func_start PlayerPartnerHandleBattleAnimation
@@ -6838,7 +6838,7 @@ PlayerPartnerHandleBattleAnimation: @ 0x081BE238
 	b _081BE290
 	.align 2, 0
 _081BE27C: .4byte 0x02023D08
-_081BE280: .4byte 0x02022D08
+_081BE280: .4byte gBattleBufferA
 _081BE284:
 	ldr r0, _081BE298
 	ldrb r1, [r6]
@@ -6902,7 +6902,7 @@ PlayerPartnerHandleCmd55: @ 0x081BE2B8
 	bx r0
 	.align 2, 0
 _081BE2F0: .4byte 0x02023FDE
-_081BE2F4: .4byte 0x02022D08
+_081BE2F4: .4byte gBattleBufferA
 _081BE2F8: .4byte 0x02023D08
 _081BE2FC: .4byte 0x03005AC0
 _081BE300: .4byte SetBattleEndCallbacks
