@@ -2796,7 +2796,7 @@ LoadConditionMonPicTemplate: @ 0x081D2800
 	.align 2, 0
 _081D2840: .4byte gMenuSpecializedData_085FA898
 _081D2844: .4byte gMenuSpecializedData_085FA8A0
-_081D2848: .4byte 0x085FA8B8
+_081D2848: .4byte sConditionMonPicPalette
 	thumb_func_end LoadConditionMonPicTemplate
 
 	thumb_func_start LoadConditionSelectionIcons

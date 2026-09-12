@@ -225,10 +225,12 @@ gMenuSpecializedData_085FA8A0: @ 0x085FA8A0
 	@ analyzed canonical ROM range 0x085FA8A0-0x085FA8B7
 sSpriteTemplate_085FA8A0: @ 0x085FA8A0
 	rodata_sprite_template 0x0064, 0x0064, 0x085FA870, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
-	@ Resolved pointer table; original ROM range 0x5FA8B8..0x5FA8BF.
-	@ ANALYSIS: ZERO_PADDING size=0x4
-	.space 0x4, 0
-	.4byte OFFSET_REG_NR13
+	@ src/menu_specialized.c LoadConditionMonPicTemplate: dataPal
+	@ struct SpritePalette { NULL, TAG_CONDITION_MON }; exact JP 8-byte initializer.
+	.globl sConditionMonPicPalette
+sConditionMonPicPalette: @ 0x085FA8B8
+	.space 0x4, 0 @ data = NULL
+	.4byte OFFSET_REG_NR13 @ tag 0x0064 + alignment padding
 	@ pret/pokeemerald-jp direct xref for 0x085FA8C0: menu_specialized.s: LoadConditionSelectionIcons
 	.globl gMenuSpecializedData_085FA8C0
 gMenuSpecializedData_085FA8C0: @ 0x085FA8C0
