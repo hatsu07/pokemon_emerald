@@ -51,7 +51,7 @@ _080D5E50:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D5E64: .4byte 0x02039A78
+_080D5E64: .4byte gBagPockets
 	thumb_func_end ApplyNewEncryptionKeyToBagItems
 
 	thumb_func_start ApplyNewEncryptionKeyToBagItems_
@@ -103,7 +103,7 @@ SetBagItemsPointers: @ 0x080D5E74
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D5EC0: .4byte 0x02039A78
+_080D5EC0: .4byte gBagPockets
 _080D5EC4: .4byte 0x03005AEC
 	thumb_func_end SetBagItemsPointers
 
@@ -160,7 +160,7 @@ _080D5F1A:
 	movs r0, #1
 	b _080D5F38
 	.align 2, 0
-_080D5F28: .4byte 0x02039A78
+_080D5F28: .4byte gBagPockets
 _080D5F2C:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -218,7 +218,7 @@ _080D5F80:
 	lsrs r4, r0, #0x15
 	b _080D5FC6
 	.align 2, 0
-_080D5F94: .4byte 0x02039A78
+_080D5F94: .4byte gBagPockets
 _080D5F98:
 	adds r0, r4, r1
 	ldr r1, [r0]
@@ -255,7 +255,7 @@ _080D5FD0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D5FD8: .4byte 0x02039A78
+_080D5FD8: .4byte gBagPockets
 	thumb_func_end CheckBagHasItem
 
 	thumb_func_start HasAtLeastOneBerry
@@ -434,7 +434,7 @@ _080D611E:
 	b _080D612E
 	.align 2, 0
 _080D6124: .4byte 0x000003E7
-_080D6128: .4byte 0x02039A78
+_080D6128: .4byte gBagPockets
 _080D612C:
 	movs r0, #1
 _080D612E:
@@ -584,7 +584,7 @@ _080D6230:
 	bl SetBagItemQuantity
 	b _080D6296
 	.align 2, 0
-_080D6250: .4byte 0x02039A78
+_080D6250: .4byte gBagPockets
 _080D6254: .4byte 0x000003E7
 _080D6258:
 	cmp r4, #1
@@ -718,7 +718,7 @@ _080D6350:
 	movs r0, #0
 	b _080D6472
 	.align 2, 0
-_080D6354: .4byte 0x02039A78
+_080D6354: .4byte gBagPockets
 _080D6358:
 	bl CurMapIsSecretBase
 	lsls r0, r0, #0x18
@@ -1261,7 +1261,7 @@ BagGetItemIdByPocketPosition: @ 0x080D672C
 	ldrh r0, [r1]
 	bx lr
 	.align 2, 0
-_080D6744: .4byte 0x02039A78
+_080D6744: .4byte gBagPockets
 	thumb_func_end BagGetItemIdByPocketPosition
 
 	thumb_func_start BagGetQuantityByPocketPosition
@@ -1283,7 +1283,7 @@ BagGetQuantityByPocketPosition: @ 0x080D6748
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D676C: .4byte 0x02039A78
+_080D676C: .4byte gBagPockets
 	thumb_func_end BagGetQuantityByPocketPosition
 
 	thumb_func_start SwapItemSlots
@@ -1491,7 +1491,7 @@ _080D68B2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D68D0: .4byte 0x02039A78
+_080D68D0: .4byte gBagPockets
 	thumb_func_end ClearBag
 
 	thumb_func_start CountTotalItemQuantityInBag
@@ -1535,7 +1535,7 @@ _080D6916:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D6920: .4byte 0x02039A70
+_080D6920: .4byte gBagPockets - 0x8
 	thumb_func_end CountTotalItemQuantityInBag
 
 	thumb_func_start CheckPyramidBagHasItem

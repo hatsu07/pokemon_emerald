@@ -620,7 +620,7 @@ _080D3490: .4byte 0x0203A80C
 _080D3494: .4byte 0x03001108
 _080D3498: .4byte 0x03001101
 _080D349C: .4byte 0x03001102
-_080D34A0: .4byte 0x02039A70
+_080D34A0: .4byte sCutGrassSpriteArrayPtr
 _080D34A4: .4byte 0x020205AC
 _080D34A8: .4byte gPlayerAvatar
 _080D34AC: .4byte gFldeffCutData_085571C8
@@ -1417,7 +1417,7 @@ _080D3ACA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D3AD0: .4byte 0x02039A70
+_080D3AD0: .4byte sCutGrassSpriteArrayPtr
 _080D3AD4: .4byte 0x020205AC
 _080D3AD8: .4byte FarawayIsland_Interior_EventScript_HideMewAfterGrassCut
 	thumb_func_end CutGrassSpriteCallbackEnd

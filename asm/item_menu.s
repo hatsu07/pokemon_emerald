@@ -927,7 +927,7 @@ _081AB026:
 	str r0, [r1, #4]
 	b _081AB0BA
 	.align 2, 0
-_081AB050: .4byte 0x02039A78
+_081AB050: .4byte gBagPockets
 _081AB054: .4byte 0x0203CB20
 _081AB058: .4byte 0x0000081B
 _081AB05C: .4byte 0x00000829
@@ -1804,7 +1804,7 @@ UpdatePocketItemList: @ 0x081AB754
 	bl SortBerriesOrTMHMs
 	b _081AB77A
 	.align 2, 0
-_081AB770: .4byte 0x02039A78
+_081AB770: .4byte gBagPockets
 _081AB774:
 	adds r0, r4, #0
 	bl CompactItemsInBagPocket
@@ -3267,7 +3267,7 @@ _081AC32A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AC338: .4byte 0x02039A78
+_081AC338: .4byte gBagPockets
 _081AC33C: .4byte 0x0203CB20
 _081AC340: .4byte 0x0000081A
 _081AC344: .4byte 0x0203CB2C

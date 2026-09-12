@@ -55,7 +55,7 @@ ShowMapNamePopup: @ 0x080D4068
 	b _080D40F0
 	.align 2, 0
 _080D40BC: .4byte Task_MapNamePopUpWindow
-_080D40C0: .4byte 0x02039A74
+_080D40C0: .4byte sPopupTaskId
 _080D40C4: .4byte 0x03005B60
 _080D40C8:
 	ldr r3, _080D40F8
@@ -85,7 +85,7 @@ _080D40F0:
 	bx r0
 	.align 2, 0
 _080D40F8: .4byte 0x03005B60
-_080D40FC: .4byte 0x02039A74
+_080D40FC: .4byte sPopupTaskId
 	thumb_func_end ShowMapNamePopup
 
 	thumb_func_start Task_MapNamePopUpWindow
@@ -152,7 +152,7 @@ _080D4128: .4byte .LTask_MapNamePopUpWindow_JumpTable
 	strh r2, [r0, #0xa]
 	b .LTask_MapNamePopUpWindow_Case3
 	.align 2, 0
-_080D4188: .4byte 0x02039A74
+_080D4188: .4byte sPopupTaskId
 .LTask_MapNamePopUpWindow_Case1:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
@@ -237,7 +237,7 @@ _080D4228:
 	bx r0
 	.align 2, 0
 _080D422C: .4byte Task_MapNamePopUpWindow
-_080D4230: .4byte 0x02039A74
+_080D4230: .4byte sPopupTaskId
 	thumb_func_end HideMapNamePopUpWindow
 
 	thumb_func_start ShowMapNamePopUpWindow
