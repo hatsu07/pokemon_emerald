@@ -62,6 +62,8 @@ gText_RoomsCleared: @ 0x085DD458
 	.space 0x9 - (. - gText_RoomsCleared)
 	.endif
 	@ Decoded text from ROM range: offset=0x5DD461, size=0x9
+	.globl gText_TimesCleared
+gText_TimesCleared: @ 0x085DD461
 	.string "{B_COPY_VAR_1}かい　クリア{EOS}"
 
 	@ src/strings.c:902 gText_KOsInARow

@@ -1934,7 +1934,7 @@ _081A25DC: .4byte gText_RoomsCleared
 _081A25E0: .4byte 0x03005AF0
 _081A25E4: .4byte 0x00000E08
 _081A25E8: .4byte gText_Total
-_081A25EC: .4byte 0x085DD461
+_081A25EC: .4byte gText_TimesCleared
 _081A25F0: .4byte 0x00000E0C
 _081A25F4: .4byte 0x00000E0A
 _081A25F8: .4byte 0x00000E0E
@@ -4521,7 +4521,7 @@ GiveFacilitySymbol: @ 0x081A3AF0
 	b _081A3B2C
 	.align 2, 0
 _081A3B18: .4byte 0x000040CF
-_081A3B1C: .4byte 0x08C40000
+_081A3B1C: .4byte (0x08C4 << 16) @ FLAG_SYS_TOWER_SILVER base; high-half form used by original Thumb code
 _081A3B20:
 	lsls r0, r4, #0x11
 	ldr r1, _081A3B34
@@ -4533,7 +4533,7 @@ _081A3B2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A3B34: .4byte 0x08C50000
+_081A3B34: .4byte (0x08C5 << 16) @ FLAG_SYS_TOWER_GOLD base; high-half form used by original Thumb code
 	thumb_func_end GiveFacilitySymbol
 
 	thumb_func_start CheckBattleTypeFlag
@@ -6932,7 +6932,7 @@ _081A4DE4:
 	b _081A4E18
 	.align 2, 0
 _081A4DFC: .4byte 0x02021C7C
-_081A4E00: .4byte 0x085DD5E8
+_081A4E00: .4byte sFrontierBrainPlayerLostTexts
 _081A4E04:
 	ldr r0, _081A4E20
 	ldr r2, _081A4E24
@@ -6949,6 +6949,6 @@ _081A4E18:
 	bx r0
 	.align 2, 0
 _081A4E20: .4byte 0x02021C7C
-_081A4E24: .4byte 0x085DD5F0
+_081A4E24: .4byte sFrontierBrainPlayerWonTexts
 	thumb_func_end CopyFrontierBrainText
 

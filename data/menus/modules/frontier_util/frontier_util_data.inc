@@ -104,6 +104,12 @@ gFrontierUtilData_085DD578: @ 0x085DD578
 	.if (. - gFrontierUtilData_085DD578) != 0x137
 	.error "gFrontierUtilData_085DD578 must retain its original byte length"
 	.endif
+	.globl sFrontierBrainPlayerLostTexts
+	.set sFrontierBrainPlayerLostTexts, gFrontierUtilData_085DD578 + 0x70
+	@ Upstream frontier_util.c static table used when playerWonText == FALSE.
+	.globl sFrontierBrainPlayerWonTexts
+	.set sFrontierBrainPlayerWonTexts, gFrontierUtilData_085DD578 + 0x78
+	@ Upstream frontier_util.c static table used when playerWonText == TRUE.
 	.globl sMindRatings
 	.set sMindRatings, gFrontierUtilData_085DD578 + 0x80
 	@ Battle Arena move mind-rating table; alias into preserved data.
