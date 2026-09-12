@@ -595,7 +595,7 @@ _080927D8:
 	movs r0, #1
 	b _08092804
 	.align 2, 0
-_080927F4: .4byte 0x02036FF0
+_080927F4: .4byte gObjectEvents
 _080927F8:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -647,7 +647,7 @@ IsBerryTreeSparkling: @ 0x0809280C
 	b _0809285A
 	.align 2, 0
 _08092850: .4byte 0x020205AC
-_08092854: .4byte 0x02036FF0
+_08092854: .4byte gObjectEvents
 _08092858:
 	movs r0, #0
 _0809285A:
@@ -694,7 +694,7 @@ _0809289E:
 	bx r0
 	.align 2, 0
 _080928A4: .4byte 0x020205AC
-_080928A8: .4byte 0x02036FF0
+_080928A8: .4byte gObjectEvents
 	thumb_func_end SetBerryTreeJustPicked
 
 	thumb_func_start MoveCoords

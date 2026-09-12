@@ -42,7 +42,7 @@ _0808CD86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808CDA4: .4byte 0x02036FF0
+_0808CDA4: .4byte gObjectEvents
 	thumb_func_end ClearAllEventObjects
 
 	thumb_func_start ResetEventObjects
@@ -144,7 +144,7 @@ GetFirstInactiveEventObjectId: @ 0x0808CE64
 	ldrb r0, [r2]
 	b _0808CE88
 	.align 2, 0
-_0808CE70: .4byte 0x02036FF0
+_0808CE70: .4byte gObjectEvents
 _0808CE74:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -253,7 +253,7 @@ _0808CF1C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808CF24: .4byte 0x02036FF0
+_0808CF24: .4byte gObjectEvents
 	thumb_func_end GetEventObjectIdByXY
 
 	thumb_func_start GetEventObjectIdByLocalIdAndMapInternal
@@ -288,7 +288,7 @@ _0808CF3A:
 	adds r0, r1, #0
 	b _0808CF70
 	.align 2, 0
-_0808CF60: .4byte 0x02036FF0
+_0808CF60: .4byte gObjectEvents
 _0808CF64:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -325,7 +325,7 @@ _0808CF82:
 	adds r0, r2, #0
 	b _0808CFAC
 	.align 2, 0
-_0808CF9C: .4byte 0x02036FF0
+_0808CF9C: .4byte gObjectEvents
 _0808CFA0:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -493,7 +493,7 @@ _0808D0D2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808D0E0: .4byte 0x02036FF0
+_0808D0E0: .4byte gObjectEvents
 _0808D0E4: .4byte gEventObjectMovementData_084DDA21
 _0808D0E8: .4byte gEventObjectMovementData_084DD9D0
 	thumb_func_end InitEventObjectStateFromTemplate
@@ -631,7 +631,7 @@ _0808D1D8:
 	movs r0, #1
 	b _0808D214
 	.align 2, 0
-_0808D1DC: .4byte 0x02036FF0
+_0808D1DC: .4byte gObjectEvents
 _0808D1E0:
 	mov r0, ip
 	strb r2, [r0]
@@ -666,7 +666,7 @@ _0808D214:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808D21C: .4byte 0x02036FF0
+_0808D21C: .4byte gObjectEvents
 	thumb_func_end GetAvailableEventObjectId
 
 	thumb_func_start RemoveEventObject
@@ -716,7 +716,7 @@ _0808D272:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808D278: .4byte 0x02036FF0
+_0808D278: .4byte gObjectEvents
 	thumb_func_end RemoveEventObjectByLocalIdAndMap
 
 	thumb_func_start RemoveEventObjectInternal
@@ -783,7 +783,7 @@ _0808D2E2:
 	bx r0
 	.align 2, 0
 _0808D2F4: .4byte 0x02037230
-_0808D2F8: .4byte 0x02036FF0
+_0808D2F8: .4byte gObjectEvents
 	thumb_func_end RemoveAllEventObjectsExceptPlayer
 
 	thumb_func_start TrySetupEventObjectSprite
@@ -837,7 +837,7 @@ _0808D338:
 	bl LoadPlayerObjectReflectionPalette
 	b _0808D386
 	.align 2, 0
-_0808D360: .4byte 0x02036FF0
+_0808D360: .4byte gObjectEvents
 _0808D364:
 	cmp r5, #0xa
 	bne _0808D372
@@ -892,7 +892,7 @@ _0808D394:
 	b _0808D49C
 	.align 2, 0
 _0808D3CC: .4byte 0x0000FFFF
-_0808D3D0: .4byte 0x02036FF0
+_0808D3D0: .4byte gObjectEvents
 _0808D3D4:
 	mov r1, r8
 	lsls r0, r1, #4
@@ -1101,7 +1101,7 @@ _0808D562:
 	bx r1
 	.align 2, 0
 _0808D570: .4byte 0x020205AC
-_0808D574: .4byte 0x02036FF0
+_0808D574: .4byte gObjectEvents
 	thumb_func_end TrySpawnEventObjectTemplate
 
 	thumb_func_start SpawnSpecialEventObject
@@ -1743,7 +1743,7 @@ _0808DA42:
 	bx r0
 	.align 2, 0
 _0808DA50: .4byte gLinkPlayerObjectEvents
-_0808DA54: .4byte 0x02036FF0
+_0808DA54: .4byte gObjectEvents
 _0808DA58: .4byte 0x00010001
 	thumb_func_end RemoveEventObjectsOutsideView
 
@@ -1854,7 +1854,7 @@ _0808DB10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808DB24: .4byte 0x02036FF0
+_0808DB24: .4byte gObjectEvents
 	thumb_func_end SpawnObjectEventsOnReturnToField
 
 	thumb_func_start SpawnObjectEventOnReturnToField
@@ -1932,7 +1932,7 @@ _0808DB5C:
 	b _0808DBEE
 	.align 2, 0
 _0808DBB8: .4byte gLinkPlayerObjectEvents
-_0808DBBC: .4byte 0x02036FF0
+_0808DBBC: .4byte gObjectEvents
 _0808DBC0: .4byte 0xFFFF0000
 _0808DBC4: .4byte 0x0000FFFF
 _0808DBC8:
@@ -2141,7 +2141,7 @@ SetPlayerAvatarEventObjectIdAndObjectId: @ 0x0808DD34
 	bx r0
 	.align 2, 0
 _0808DD60: .4byte 0x02037230
-_0808DD64: .4byte 0x02036FF0
+_0808DD64: .4byte gObjectEvents
 	thumb_func_end SetPlayerAvatarEventObjectIdAndObjectId
 
 	thumb_func_start EventObjectSetGraphicsId
@@ -2311,7 +2311,7 @@ _0808DEA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808DEB0: .4byte 0x02036FF0
+_0808DEB0: .4byte gObjectEvents
 	thumb_func_end EventObjectSetGraphicsIdByLocalIdAndMap
 
 	thumb_func_start EventObjectTurn
@@ -2387,7 +2387,7 @@ _0808DF38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808DF40: .4byte 0x02036FF0
+_0808DF40: .4byte gObjectEvents
 	thumb_func_end EventObjectTurnByLocalIdAndMap
 
 	thumb_func_start PlayerObjectTurn
@@ -2405,7 +2405,7 @@ PlayerObjectTurn: @ 0x0808DF44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808DF60: .4byte 0x02036FF0
+_0808DF60: .4byte gObjectEvents
 	thumb_func_end PlayerObjectTurn
 
 	thumb_func_start get_berry_tree_graphics
@@ -2586,7 +2586,7 @@ _0808E0AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E0B4: .4byte 0x02036FF0
+_0808E0B4: .4byte gObjectEvents
 	thumb_func_end npc_by_local_id_and_map_set_field_1_bit_x20
 
 	thumb_func_start EventObjectGetLocalIdAndMap
@@ -2628,7 +2628,7 @@ _0808E0F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E0F8: .4byte 0x02036FF0
+_0808E0F8: .4byte gObjectEvents
 	thumb_func_end AllowObjectAtPosTriggerGroundEffects
 
 	thumb_func_start SetObjectSubpriority
@@ -2673,7 +2673,7 @@ _0808E142:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E14C: .4byte 0x02036FF0
+_0808E14C: .4byte gObjectEvents
 _0808E150: .4byte 0x020205AC
 	thumb_func_end SetObjectSubpriority
 
@@ -2713,7 +2713,7 @@ _0808E190:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E198: .4byte 0x02036FF0
+_0808E198: .4byte gObjectEvents
 	thumb_func_end ResetObjectSubpriority
 
 	thumb_func_start SetObjectEventSpritePosByLocalIdAndMap
@@ -2757,7 +2757,7 @@ _0808E1E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E1E8: .4byte 0x02036FF0
+_0808E1E8: .4byte gObjectEvents
 _0808E1EC: .4byte 0x020205AC
 	thumb_func_end SetObjectEventSpritePosByLocalIdAndMap
 
@@ -3248,7 +3248,7 @@ _0808E560:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E568: .4byte 0x02036FF0
+_0808E568: .4byte gObjectEvents
 	thumb_func_end TryMoveEventObjectToMapCoords
 
 	thumb_func_start ShiftStillEventObjectCoords
@@ -3318,7 +3318,7 @@ _0808E5D8:
 	bx r0
 	.align 2, 0
 _0808E5E0: .4byte gCamera
-_0808E5E4: .4byte 0x02036FF0
+_0808E5E4: .4byte gObjectEvents
 	thumb_func_end UpdateEventObjectCoordsForCameraUpdate
 
 	thumb_func_start GetEventObjectIdByXYZ
@@ -3362,7 +3362,7 @@ _0808E600:
 	adds r0, r4, #0
 	b _0808E644
 	.align 2, 0
-_0808E634: .4byte 0x02036FF0
+_0808E634: .4byte gObjectEvents
 _0808E638:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -3868,7 +3868,7 @@ GetEventObjectScriptPointerByEventObjectId: @ 0x0808E98C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808E9AC: .4byte 0x02036FF0
+_0808E9AC: .4byte gObjectEvents
 	thumb_func_end GetEventObjectScriptPointerByEventObjectId
 
 	thumb_func_start GetEventObjectFlagIdByLocalIdAndMap
@@ -3905,7 +3905,7 @@ GetEventObjectFlagIdByEventObjectId: @ 0x0808E9C8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808E9EC: .4byte 0x02036FF0
+_0808E9EC: .4byte gObjectEvents
 	thumb_func_end GetEventObjectFlagIdByEventObjectId
 
 	thumb_func_start GetObjectTrainerTypeByLocalIdAndMap
@@ -3933,7 +3933,7 @@ GetObjectTrainerTypeByLocalIdAndMap: @ 0x0808E9F0
 	ldrb r0, [r0, #7]
 	b _0808EA26
 	.align 2, 0
-_0808EA20: .4byte 0x02036FF0
+_0808EA20: .4byte gObjectEvents
 _0808EA24:
 	movs r0, #0xff
 _0808EA26:
@@ -3954,7 +3954,7 @@ GetObjectTrainerTypeByObjectEventId: @ 0x0808EA2C
 	ldrb r0, [r1, #7]
 	bx lr
 	.align 2, 0
-_0808EA40: .4byte 0x02036FF0
+_0808EA40: .4byte gObjectEvents
 	thumb_func_end GetObjectTrainerTypeByObjectEventId
 
 	thumb_func_start GetObjectEventBerryTreeIdByLocalIdAndMap
@@ -3982,7 +3982,7 @@ GetObjectEventBerryTreeIdByLocalIdAndMap: @ 0x0808EA44
 	ldrb r0, [r0, #0x1d]
 	b _0808EA7A
 	.align 2, 0
-_0808EA74: .4byte 0x02036FF0
+_0808EA74: .4byte gObjectEvents
 _0808EA78:
 	movs r0, #0xff
 _0808EA7A:
@@ -4003,7 +4003,7 @@ EventObjectGetBerryTreeId: @ 0x0808EA80
 	ldrb r0, [r1, #0x1d]
 	bx lr
 	.align 2, 0
-_0808EA94: .4byte 0x02036FF0
+_0808EA94: .4byte gObjectEvents
 	thumb_func_end EventObjectGetBerryTreeId
 
 	thumb_func_start GetEventObjectTemplateByLocalIdAndMap
@@ -4214,7 +4214,7 @@ _0808EBF2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808EBF8: .4byte 0x02036FF0
+_0808EBF8: .4byte gObjectEvents
 	thumb_func_end TryOverrideEventObjectTemplateCoords
 
 	thumb_func_start OverrideSecretBaseDecorationSpriteScript
@@ -4251,7 +4251,7 @@ _0808EC26:
 	bl OverrideEventObjectTemplateScript
 	b _0808EC58
 	.align 2, 0
-_0808EC3C: .4byte 0x02036FF0
+_0808EC3C: .4byte gObjectEvents
 _0808EC40: .4byte SecretBase_EventScript_SetBattleWonResult
 _0808EC44:
 	mov r0, sp
@@ -4269,7 +4269,7 @@ _0808EC58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808EC60: .4byte 0x02036FF0
+_0808EC60: .4byte gObjectEvents
 _0808EC64: .4byte SecretBase_EventScript_SetBattleLostResult
 	thumb_func_end OverrideSecretBaseDecorationSpriteScript
 
@@ -4408,7 +4408,7 @@ MovementType_None: @ 0x0808ED50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808ED6C: .4byte 0x02036FF0
+_0808ED6C: .4byte gObjectEvents
 _0808ED70: .4byte MovementType_None_callback
 	thumb_func_end MovementType_None
 
@@ -4434,7 +4434,7 @@ MovementType_WanderAround: @ 0x0808ED78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808ED94: .4byte 0x02036FF0
+_0808ED94: .4byte gObjectEvents
 _0808ED98: .4byte MovementType_CopyPlayerInGrass_callback
 	thumb_func_end MovementType_WanderAround
 
@@ -5187,7 +5187,7 @@ MovementType_LookAround: @ 0x0808F2B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808F2D0: .4byte 0x02036FF0
+_0808F2D0: .4byte gObjectEvents
 _0808F2D4: .4byte MovementType_CopyPlayer_callback
 	thumb_func_end MovementType_LookAround
 
@@ -5367,7 +5367,7 @@ MovementType_WanderUpAndDown: @ 0x0808F3F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808F410: .4byte 0x02036FF0
+_0808F410: .4byte gObjectEvents
 _0808F414: .4byte MovementType_FaceDirection_callback
 	thumb_func_end MovementType_WanderUpAndDown
 
@@ -5589,7 +5589,7 @@ MovementType_WanderLeftAndRight: @ 0x0808F578
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808F594: .4byte 0x02036FF0
+_0808F594: .4byte gObjectEvents
 _0808F598: .4byte MovementType_FaceDownAndLeft_callback
 	thumb_func_end MovementType_WanderLeftAndRight
 
@@ -5811,7 +5811,7 @@ MovementType_FaceDirection: @ 0x0808F6FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808F718: .4byte 0x02036FF0
+_0808F718: .4byte gObjectEvents
 _0808F71C: .4byte MovementType_FaceDownAndRight_callback
 	thumb_func_end MovementType_FaceDirection
 
@@ -5926,7 +5926,7 @@ _0808F7C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808F7D8: .4byte 0x02036FF0
+_0808F7D8: .4byte gObjectEvents
 _0808F7DC: .4byte MovementType_FaceDownAndUp_callback
 	thumb_func_end MovementType_BerryTreeGrowth
 
@@ -6214,7 +6214,7 @@ MovementType_FaceDownAndUp: @ 0x0808F9C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808F9DC: .4byte 0x02036FF0
+_0808F9DC: .4byte gObjectEvents
 _0808F9E0: .4byte MovementType_FaceDownRightAndLeft_callback
 	thumb_func_end MovementType_FaceDownAndUp
 
@@ -6394,7 +6394,7 @@ MovementType_FaceLeftAndRight: @ 0x0808FB00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808FB1C: .4byte 0x02036FF0
+_0808FB1C: .4byte gObjectEvents
 _0808FB20: .4byte MovementType_FaceDownUpAndLeft_callback
 	thumb_func_end MovementType_FaceLeftAndRight
 
@@ -6574,7 +6574,7 @@ MovementType_FaceUpAndLeft: @ 0x0808FC40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808FC5C: .4byte 0x02036FF0
+_0808FC5C: .4byte gObjectEvents
 _0808FC60: .4byte MovementType_FaceDownUpAndRight_callback
 	thumb_func_end MovementType_FaceUpAndLeft
 
@@ -6754,7 +6754,7 @@ MovementType_FaceUpAndRight: @ 0x0808FD80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808FD9C: .4byte 0x02036FF0
+_0808FD9C: .4byte gObjectEvents
 _0808FDA0: .4byte MovementType_FaceLeftAndRight_callback
 	thumb_func_end MovementType_FaceUpAndRight
 
@@ -6934,7 +6934,7 @@ MovementType_FaceDownAndLeft: @ 0x0808FEC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808FEDC: .4byte 0x02036FF0
+_0808FEDC: .4byte gObjectEvents
 _0808FEE0: .4byte MovementType_FaceUpAndLeft_callback
 	thumb_func_end MovementType_FaceDownAndLeft
 
@@ -7114,7 +7114,7 @@ MovementType_FaceDownAndRight: @ 0x08090000
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809001C: .4byte 0x02036FF0
+_0809001C: .4byte gObjectEvents
 _08090020: .4byte MovementType_FaceUpAndRight_callback
 	thumb_func_end MovementType_FaceDownAndRight
 
@@ -7294,7 +7294,7 @@ MovementType_FaceDownUpAndLeft: @ 0x08090140
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809015C: .4byte 0x02036FF0
+_0809015C: .4byte gObjectEvents
 _08090160: .4byte MovementType_FaceUpRightAndLeft_callback
 	thumb_func_end MovementType_FaceDownUpAndLeft
 
@@ -7474,7 +7474,7 @@ MovementType_FaceDownUpAndRight: @ 0x08090280
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809029C: .4byte 0x02036FF0
+_0809029C: .4byte gObjectEvents
 _080902A0: .4byte MovementType_Hidden_Callback
 	thumb_func_end MovementType_FaceDownUpAndRight
 
@@ -7654,7 +7654,7 @@ MovementType_FaceUpRightAndLeft: @ 0x080903C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080903DC: .4byte 0x02036FF0
+_080903DC: .4byte gObjectEvents
 _080903E0: .4byte MovementType_Invisible_callback
 	thumb_func_end MovementType_FaceUpRightAndLeft
 
@@ -7836,7 +7836,7 @@ MovementType_FaceDownRightAndLeft_CodeAddress:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809051C: .4byte 0x02036FF0
+_0809051C: .4byte gObjectEvents
 _08090520: .4byte MovementType_JogInPlace_callback
 	thumb_func_end MovementType_FaceDownRightAndLeft
 
@@ -8016,7 +8016,7 @@ MovementType_RotateCounterclockwise: @ 0x08090640
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809065C: .4byte 0x02036FF0
+_0809065C: .4byte gObjectEvents
 _08090660: .4byte MovementType_LookAround_callback
 	thumb_func_end MovementType_RotateCounterclockwise
 
@@ -8165,7 +8165,7 @@ MovementType_RotateClockwise: @ 0x08090744
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090760: .4byte 0x02036FF0
+_08090760: .4byte gObjectEvents
 _08090764: .4byte MovementType_RotateClockwise_callback
 	thumb_func_end MovementType_RotateClockwise
 
@@ -8314,7 +8314,7 @@ MovementType_WalkBackAndForth: @ 0x08090848
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090864: .4byte 0x02036FF0
+_08090864: .4byte gObjectEvents
 _08090868: .4byte MovementType_RotateCounterclockwise_callback
 	thumb_func_end MovementType_WalkBackAndForth
 
@@ -8640,7 +8640,7 @@ MovementType_WalkSequenceUpRightLeftDown: @ 0x08090AA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090AC4: .4byte 0x02036FF0
+_08090AC4: .4byte gObjectEvents
 _08090AC8: .4byte EventObjectCB2_BerryTree
 	thumb_func_end MovementType_WalkSequenceUpRightLeftDown
 
@@ -8721,7 +8721,7 @@ MovementType_WalkSequenceRightLeftDownUp: @ 0x08090B34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090B50: .4byte 0x02036FF0
+_08090B50: .4byte gObjectEvents
 _08090B54: .4byte MovementType_RunInPlace_callback
 	thumb_func_end MovementType_WalkSequenceRightLeftDownUp
 
@@ -8802,7 +8802,7 @@ MovementType_WalkSequenceDownUpRightLeft: @ 0x08090BC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090BDC: .4byte 0x02036FF0
+_08090BDC: .4byte gObjectEvents
 _08090BE0: .4byte MovementType_WalkBackAndForth_callback
 	thumb_func_end MovementType_WalkSequenceDownUpRightLeft
 
@@ -8883,7 +8883,7 @@ MovementType_WalkSequenceLeftDownUpRight: @ 0x08090C4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090C68: .4byte 0x02036FF0
+_08090C68: .4byte gObjectEvents
 _08090C6C: .4byte MovementType_WalkInPlace_callback
 	thumb_func_end MovementType_WalkSequenceLeftDownUpRight
 
@@ -8964,7 +8964,7 @@ MovementType_WalkSequenceUpLeftRightDown: @ 0x08090CD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090CF4: .4byte 0x02036FF0
+_08090CF4: .4byte gObjectEvents
 _08090CF8: .4byte MovementType_WalkSequenceDownLeftRightUp_callback
 	thumb_func_end MovementType_WalkSequenceUpLeftRightDown
 
@@ -9045,7 +9045,7 @@ MovementType_WalkSequenceLeftRightDownUp: @ 0x08090D64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090D80: .4byte 0x02036FF0
+_08090D80: .4byte gObjectEvents
 _08090D84: .4byte MovementType_WalkSequenceDownLeftUpRight_callback
 	thumb_func_end MovementType_WalkSequenceLeftRightDownUp
 
@@ -9126,7 +9126,7 @@ MovementType_WalkSequenceDownUpLeftRight: @ 0x08090DF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090E0C: .4byte 0x02036FF0
+_08090E0C: .4byte gObjectEvents
 _08090E10: .4byte MovementType_WalkSequenceDownRightLeftUp_callback
 	thumb_func_end MovementType_WalkSequenceDownUpLeftRight
 
@@ -9207,7 +9207,7 @@ MovementType_WalkSequenceRightDownUpLeft: @ 0x08090E7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090E98: .4byte 0x02036FF0
+_08090E98: .4byte gObjectEvents
 _08090E9C: .4byte MovementType_WalkSequenceDownRightUpLeft_callback
 	thumb_func_end MovementType_WalkSequenceRightDownUpLeft
 
@@ -9288,7 +9288,7 @@ MovementType_WalkSequenceLeftUpDownRight: @ 0x08090F08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090F24: .4byte 0x02036FF0
+_08090F24: .4byte gObjectEvents
 _08090F28: .4byte MovementType_WalkSequenceDownUpLeftRight_callback
 	thumb_func_end MovementType_WalkSequenceLeftUpDownRight
 
@@ -9369,7 +9369,7 @@ MovementType_WalkSequenceUpDownRightLeft: @ 0x08090F94
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08090FB0: .4byte 0x02036FF0
+_08090FB0: .4byte gObjectEvents
 _08090FB4: .4byte MovementType_WalkSequenceLeftDownRightUp_callback
 	thumb_func_end MovementType_WalkSequenceUpDownRightLeft
 
@@ -9450,7 +9450,7 @@ MovementType_WalkSequenceRightLeftUpDown: @ 0x08091020
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809103C: .4byte 0x02036FF0
+_0809103C: .4byte gObjectEvents
 _08091040: .4byte MovementType_WalkSequenceLeftRightDownUp_callback
 	thumb_func_end MovementType_WalkSequenceRightLeftUpDown
 
@@ -9531,7 +9531,7 @@ MovementType_WalkSequenceDownRightLeftUp: @ 0x080910AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080910C8: .4byte 0x02036FF0
+_080910C8: .4byte gObjectEvents
 _080910CC: .4byte MovementType_WalkSequenceLeftUpDownRight_callback
 	thumb_func_end MovementType_WalkSequenceDownRightLeftUp
 
@@ -9612,7 +9612,7 @@ MovementType_WalkSequenceRightUpDownLeft: @ 0x08091138
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091154: .4byte 0x02036FF0
+_08091154: .4byte gObjectEvents
 _08091158: .4byte MovementType_WalkSequenceRightDownLeftUp_callback
 	thumb_func_end MovementType_WalkSequenceRightUpDownLeft
 
@@ -9693,7 +9693,7 @@ MovementType_WalkSequenceUpDownLeftRight: @ 0x080911C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080911E0: .4byte 0x02036FF0
+_080911E0: .4byte gObjectEvents
 _080911E4: .4byte MovementType_WalkSequenceRightLeftDownUp_callback
 	thumb_func_end MovementType_WalkSequenceUpDownLeftRight
 
@@ -9774,7 +9774,7 @@ MovementType_WalkSequenceLeftRightUpDown: @ 0x08091250
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809126C: .4byte 0x02036FF0
+_0809126C: .4byte gObjectEvents
 _08091270: .4byte MovementType_WalkSequenceRightUpDownLeft_callback
 	thumb_func_end MovementType_WalkSequenceLeftRightUpDown
 
@@ -9855,7 +9855,7 @@ MovementType_WalkSequenceDownLeftRightUp: @ 0x080912DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080912F8: .4byte 0x02036FF0
+_080912F8: .4byte gObjectEvents
 _080912FC: .4byte MovementType_WalkSequenceUpDownLeftRight_callback
 	thumb_func_end MovementType_WalkSequenceDownLeftRightUp
 
@@ -9936,7 +9936,7 @@ MovementType_WalkSequenceUpLeftDownRight: @ 0x08091368
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091384: .4byte 0x02036FF0
+_08091384: .4byte gObjectEvents
 _08091388: .4byte MovementType_WalkSequenceUpLeftDownRight_callback
 	thumb_func_end MovementType_WalkSequenceUpLeftDownRight
 
@@ -10017,7 +10017,7 @@ MovementType_WalkSequenceDownRightUpLeft: @ 0x080913F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091410: .4byte 0x02036FF0
+_08091410: .4byte gObjectEvents
 _08091414: .4byte MovementType_WalkSequenceUpRightDownLeft_callback
 	thumb_func_end MovementType_WalkSequenceDownRightUpLeft
 
@@ -10098,7 +10098,7 @@ MovementType_WalkSequenceLeftDownRightUp: @ 0x08091480
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809149C: .4byte 0x02036FF0
+_0809149C: .4byte gObjectEvents
 _080914A0: .4byte MovementType_WalkSlowlyInPlace_callback
 	thumb_func_end MovementType_WalkSequenceLeftDownRightUp
 
@@ -10179,7 +10179,7 @@ MovementType_WalkSequenceRightUpLeftDown: @ 0x0809150C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091528: .4byte 0x02036FF0
+_08091528: .4byte gObjectEvents
 _0809152C: .4byte MovementType_WanderLeftAndRight_callback
 	thumb_func_end MovementType_WalkSequenceRightUpLeftDown
 
@@ -10260,7 +10260,7 @@ MovementType_WalkSequenceUpRightDownLeft: @ 0x08091598
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080915B4: .4byte 0x02036FF0
+_080915B4: .4byte gObjectEvents
 _080915B8: .4byte MovementType_WalkSequenceUpRightDownLeft_Dispatch
 	thumb_func_end MovementType_WalkSequenceUpRightDownLeft
 
@@ -10341,7 +10341,7 @@ MovementType_WalkSequenceDownLeftUpRight: @ 0x08091624
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091640: .4byte 0x02036FF0
+_08091640: .4byte gObjectEvents
 _08091644: .4byte MovementType_WalkSequenceDownLeftUpRight_Dispatch
 	thumb_func_end MovementType_WalkSequenceDownLeftUpRight
 
@@ -10418,7 +10418,7 @@ MovementType_WalkSequenceLeftUpRightDown: @ 0x080916B0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080916CC: .4byte 0x02036FF0
+_080916CC: .4byte gObjectEvents
 _080916D0: .4byte MovementType_WalkSequenceLeftUpRightDown_Dispatch
 	thumb_func_end MovementType_WalkSequenceLeftUpRightDown
 
@@ -10499,7 +10499,7 @@ MovementType_WalkSequenceRightDownLeftUp: @ 0x0809173C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091758: .4byte 0x02036FF0
+_08091758: .4byte gObjectEvents
 _0809175C: .4byte MovementType_WalkSequenceRightDownLeftUp_Dispatch
 	thumb_func_end MovementType_WalkSequenceRightDownLeftUp
 
@@ -10580,7 +10580,7 @@ MovementType_CopyPlayer: @ 0x080917C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080917E4: .4byte 0x02036FF0
+_080917E4: .4byte gObjectEvents
 _080917E8: .4byte MovementType_CopyPlayerDispatch
 	thumb_func_end MovementType_CopyPlayer
 
@@ -10650,7 +10650,7 @@ _08091850:
 	movs r0, #0
 	b _08091884
 	.align 2, 0
-_08091854: .4byte 0x02036FF0
+_08091854: .4byte gObjectEvents
 _08091858: .4byte 0x02037230
 _0809185C:
 	ldr r5, _0809188C
@@ -11376,7 +11376,7 @@ MovementType_CopyPlayerInGrass: @ 0x08091E04
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091E20: .4byte 0x02036FF0
+_08091E20: .4byte gObjectEvents
 _08091E24: .4byte StartFieldEffectForEventObject
 	thumb_func_end MovementType_CopyPlayerInGrass
 
@@ -11425,7 +11425,7 @@ _08091E68:
 	movs r0, #0
 	b _08091E9C
 	.align 2, 0
-_08091E6C: .4byte 0x02036FF0
+_08091E6C: .4byte gObjectEvents
 _08091E70: .4byte 0x02037230
 _08091E74:
 	ldr r5, _08091EA4
@@ -11506,7 +11506,7 @@ _08091EF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091F10: .4byte 0x02036FF0
+_08091F10: .4byte gObjectEvents
 _08091F14: .4byte 0x020388A8
 _08091F18: .4byte MovementType_Disguise_Callback
 	thumb_func_end MovementType_TreeDisguise
@@ -11572,7 +11572,7 @@ _08091F70:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091F8C: .4byte 0x02036FF0
+_08091F8C: .4byte gObjectEvents
 _08091F90: .4byte 0x020388A8
 _08091F94: .4byte MovementType_Disguise_Callback
 	thumb_func_end MovementType_MountainDisguise
@@ -11625,7 +11625,7 @@ _08091FD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08091FF4: .4byte 0x02036FF0
+_08091FF4: .4byte gObjectEvents
 _08091FF8: .4byte MovementType_Hidden_Dispatch
 	thumb_func_end MovementType_Hidden
 
@@ -11695,7 +11695,7 @@ MovementType_WalkInPlace: @ 0x08092044
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08092060: .4byte 0x02036FF0
+_08092060: .4byte gObjectEvents
 _08092064: .4byte MovementType_WalkInPlace_Dispatch
 	thumb_func_end MovementType_WalkInPlace
 
@@ -11761,7 +11761,7 @@ MovementType_WalkSlowlyInPlace: @ 0x080920B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080920D0: .4byte 0x02036FF0
+_080920D0: .4byte gObjectEvents
 _080920D4: .4byte MovementType_WalkSlowlyInPlace_Dispatch
 	thumb_func_end MovementType_WalkSlowlyInPlace
 
@@ -11827,7 +11827,7 @@ MovementType_JogInPlace: @ 0x08092124
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08092140: .4byte 0x02036FF0
+_08092140: .4byte gObjectEvents
 _08092144: .4byte MovementType_JogInPlace_Dispatch
 	thumb_func_end MovementType_JogInPlace
 
@@ -11893,7 +11893,7 @@ MovementType_RunInPlace: @ 0x08092194
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080921B0: .4byte 0x02036FF0
+_080921B0: .4byte gObjectEvents
 _080921B4: .4byte MovementType_RunInPlace_Dispatch
 	thumb_func_end MovementType_RunInPlace
 
@@ -11959,7 +11959,7 @@ MovementType_Invisible: @ 0x08092204
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08092220: .4byte 0x02036FF0
+_08092220: .4byte gObjectEvents
 _08092224: .4byte MovementType_Invisible_Dispatch
 	thumb_func_end MovementType_Invisible
 

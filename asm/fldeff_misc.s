@@ -1883,7 +1883,7 @@ _080FB2CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB2D8: .4byte 0x02036FF0
+_080FB2D8: .4byte gObjectEvents
 _080FB2DC: .4byte 0x02037230
 _080FB2E0: .4byte gFieldEffectObjectTemplatePointers
 _080FB2E4: .4byte 0x020205AC
@@ -2498,7 +2498,7 @@ _080FB7BE:
 	bx r0
 	.align 2, 0
 _080FB7C4: .4byte 0x02037230
-_080FB7C8: .4byte 0x02036FF0
+_080FB7C8: .4byte gObjectEvents
 _080FB7CC: .4byte 0x03005B60
 _080FB7D0: .4byte Task_WateringBerryTreeAnim_2
 	thumb_func_end Task_WateringBerryTreeAnim_1
@@ -2544,7 +2544,7 @@ Task_WateringBerryTreeAnim_2: @ 0x080FB7D4
 	b _080FB838
 	.align 2, 0
 _080FB828: .4byte 0x02037230
-_080FB82C: .4byte 0x02036FF0
+_080FB82C: .4byte gObjectEvents
 _080FB830: .4byte 0x03005B60
 _080FB834:
 	ldr r0, _080FB840

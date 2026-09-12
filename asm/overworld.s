@@ -4679,7 +4679,7 @@ SetCameraToTrackPlayer: @ 0x080863E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08086408: .4byte 0x02036FF0
+_08086408: .4byte gObjectEvents
 _0808640C: .4byte 0x02037230
 	thumb_func_end SetCameraToTrackPlayer
 
@@ -6472,7 +6472,7 @@ SpawnLinkPlayerEventObject: @ 0x08087054
 	bx r0
 	.align 2, 0
 _080870F8: .4byte gLinkPlayerObjectEvents
-_080870FC: .4byte 0x02036FF0
+_080870FC: .4byte gObjectEvents
 	thumb_func_end SpawnLinkPlayerEventObject
 
 	thumb_func_start InitLinkPlayerEventObjectPos
@@ -6533,7 +6533,7 @@ _08087162:
 	bx r0
 	.align 2, 0
 _08087168: .4byte gLinkPlayerObjectEvents
-_0808716C: .4byte 0x02036FF0
+_0808716C: .4byte gObjectEvents
 	thumb_func_end SetLinkPlayerObjectRange
 
 	thumb_func_start DestroyLinkPlayerObject
@@ -6571,7 +6571,7 @@ _0808719C:
 	bx r0
 	.align 2, 0
 _080871B0: .4byte gLinkPlayerObjectEvents
-_080871B4: .4byte 0x02036FF0
+_080871B4: .4byte gObjectEvents
 _080871B8: .4byte 0x020205AC
 	thumb_func_end DestroyLinkPlayerObject
 
@@ -6591,7 +6591,7 @@ GetSpriteForLinkedPlayer: @ 0x080871BC
 	bx lr
 	.align 2, 0
 _080871D4: .4byte gLinkPlayerObjectEvents
-_080871D8: .4byte 0x02036FF0
+_080871D8: .4byte gObjectEvents
 	thumb_func_end GetSpriteForLinkedPlayer
 
 	thumb_func_start GetLinkPlayerCoords
@@ -6613,7 +6613,7 @@ GetLinkPlayerCoords: @ 0x080871DC
 	bx lr
 	.align 2, 0
 _080871FC: .4byte gLinkPlayerObjectEvents
-_08087200: .4byte 0x02036FF0
+_08087200: .4byte gObjectEvents
 	thumb_func_end GetLinkPlayerCoords
 
 	thumb_func_start GetLinkPlayerFacingDirection
@@ -6632,7 +6632,7 @@ GetLinkPlayerFacingDirection: @ 0x08087204
 	bx lr
 	.align 2, 0
 _0808721C: .4byte gLinkPlayerObjectEvents
-_08087220: .4byte 0x02036FF0
+_08087220: .4byte gObjectEvents
 	thumb_func_end GetLinkPlayerFacingDirection
 
 	thumb_func_start GetLinkPlayerElevation
@@ -6653,7 +6653,7 @@ GetLinkPlayerElevation: @ 0x08087224
 	bx lr
 	.align 2, 0
 _08087240: .4byte gLinkPlayerObjectEvents
-_08087244: .4byte 0x02036FF0
+_08087244: .4byte gObjectEvents
 	thumb_func_end GetLinkPlayerElevation
 
 	thumb_func_start GetLinkPlayerObjectStepTimer
@@ -6676,7 +6676,7 @@ GetLinkPlayerObjectStepTimer: @ 0x08087248
 	bx lr
 	.align 2, 0
 _08087268: .4byte gLinkPlayerObjectEvents
-_0808726C: .4byte 0x02036FF0
+_0808726C: .4byte gObjectEvents
 	thumb_func_end GetLinkPlayerObjectStepTimer
 
 	thumb_func_start GetLinkPlayerIdAt
@@ -6718,7 +6718,7 @@ _08087292:
 	b _080872C8
 	.align 2, 0
 _080872B4: .4byte gLinkPlayerObjectEvents
-_080872B8: .4byte 0x02036FF0
+_080872B8: .4byte gObjectEvents
 _080872BC:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -6761,7 +6761,7 @@ SetPlayerFacingDirection: @ 0x080872D0
 	b _0808732C
 	.align 2, 0
 _08087300: .4byte gLinkPlayerObjectEvents
-_08087304: .4byte 0x02036FF0
+_08087304: .4byte gObjectEvents
 _08087308:
 	ldr r4, _08087334
 	ldr r1, _08087338
@@ -7048,7 +7048,7 @@ _08087502:
 	movs r0, #1
 	b _08087522
 	.align 2, 0
-_08087508: .4byte 0x02036FF0
+_08087508: .4byte gObjectEvents
 _0808750C:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -7100,7 +7100,7 @@ CreateLinkPlayerSprite: @ 0x08087530
 	mov pc, r0
 	.align 2, 0
 _08087564: .4byte gLinkPlayerObjectEvents
-_08087568: .4byte 0x02036FF0
+_08087568: .4byte gObjectEvents
 _0808756C: .4byte .LCreateLinkPlayerSprite_JumpTable
 .LCreateLinkPlayerSprite_JumpTable: @ jump table
 	.4byte .LCreateLinkPlayerSprite_Case0_1 @ case 0
@@ -7213,7 +7213,7 @@ SpriteCB_LinkPlayer: @ 0x080875F0
 	b _0808766E
 	.align 2, 0
 _08087654: .4byte gLinkPlayerObjectEvents
-_08087658: .4byte 0x02036FF0
+_08087658: .4byte gObjectEvents
 _0808765C:
 	ldrb r0, [r6, #0x19]
 	bl GetMoveDirectionAnimNum

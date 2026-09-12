@@ -77,7 +77,7 @@ _080B339A:
 	.align 2, 0
 _080B33CC: .4byte 0x03005E08
 _080B33D0: .4byte 0x0203889C
-_080B33D4: .4byte 0x02036FF0
+_080B33D4: .4byte gObjectEvents
 _080B33D8: .4byte 0x03005DF0
 _080B33DC: .4byte 0x03005E0C
 _080B33E0:
@@ -245,7 +245,7 @@ _080B34E2:
 	mov r0, sb
 	b _080B353A
 	.align 2, 0
-_080B352C: .4byte 0x02036FF0
+_080B352C: .4byte gObjectEvents
 _080B3530: .4byte 0x03005DF0
 _080B3534: .4byte 0x03005E08
 _080B3538:
@@ -721,7 +721,7 @@ Task_RunTrainerSeeFuncList: @ 0x080B3870
 	b _080B38C4
 	.align 2, 0
 _080B38A0: .4byte 0x03005B60
-_080B38A4: .4byte 0x02036FF0
+_080B38A4: .4byte gObjectEvents
 _080B38A8:
 	ldr r7, _080B38CC
 _080B38AA:
@@ -955,7 +955,7 @@ _080B3A60:
 	bx r1
 	.align 2, 0
 _080B3A68: .4byte 0x02037230
-_080B3A6C: .4byte 0x02036FF0
+_080B3A6C: .4byte gObjectEvents
 	thumb_func_end PlayerFaceApproachingTrainer
 
 	thumb_func_start WaitPlayerFaceApproachingTrainer
@@ -990,7 +990,7 @@ _080B3AA2:
 	bx r1
 	.align 2, 0
 _080B3AAC: .4byte 0x02037230
-_080B3AB0: .4byte 0x02036FF0
+_080B3AB0: .4byte gObjectEvents
 	thumb_func_end WaitPlayerFaceApproachingTrainer
 
 	thumb_func_start RevealDisguisedTrainer
@@ -1570,7 +1570,7 @@ _080B3EBC:
 	strh r0, [r4, #0x34]
 	b _080B3F0A
 	.align 2, 0
-_080B3F00: .4byte 0x02036FF0
+_080B3F00: .4byte gObjectEvents
 _080B3F04: .4byte 0x020205AC
 _080B3F08:
 	strh r2, [r4, #0x34]
@@ -1674,7 +1674,7 @@ StartTrainerFacePlayerScript: @ 0x080B3F60
 _080B3FB0: .4byte 0x03005E0C
 _080B3FB4: .4byte 0x03005DF0
 _080B3FB8: .4byte 0x03005DE0
-_080B3FBC: .4byte 0x02036FF0
+_080B3FBC: .4byte gObjectEvents
 _080B3FC0: .4byte 0x03005DE4
 _080B3FC4: .4byte 0x03005AEC
 _080B3FC8:
@@ -1706,7 +1706,7 @@ _080B3FF6:
 	bx r0
 	.align 2, 0
 _080B4000: .4byte 0x02037230
-_080B4004: .4byte 0x02036FF0
+_080B4004: .4byte gObjectEvents
 _080B4008: .4byte 0x03005DE4
 _080B400C: .4byte 0x03005AEC
 	thumb_func_end StartTrainerFacePlayerScript

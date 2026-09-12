@@ -108,7 +108,7 @@ _081D3984:
 	ands r0, r1
 	b _081D39BE
 	.align 2, 0
-_081D39A0: .4byte 0x02036FF0
+_081D39A0: .4byte gObjectEvents
 _081D39A4: .4byte 0x030012F0
 _081D39A8: .4byte 0x02037230
 _081D39AC: .4byte 0x030012F2
@@ -178,7 +178,7 @@ _081D3A14:
 	bgt _081D3A4A
 	b _081D3B1E
 	.align 2, 0
-_081D3A30: .4byte 0x02036FF0
+_081D3A30: .4byte gObjectEvents
 _081D3A34: .4byte 0x02037230
 _081D3A38: .4byte gFarawayIslandData_085FAF28
 _081D3A3C: .4byte gFarawayIslandData_085FAF2A
@@ -334,7 +334,7 @@ _081D3B46:
 _081D3B60: .4byte 0x02037230
 _081D3B64: .4byte gFarawayIslandData_085FAF28
 _081D3B68: .4byte gFarawayIslandData_085FAF2A
-_081D3B6C: .4byte 0x02036FF0
+_081D3B6C: .4byte gObjectEvents
 _081D3B70:
 	movs r1, #0x10
 	ldrsh r0, [r5, r1]
@@ -743,7 +743,7 @@ _081D3E96:
 	bx r1
 	.align 2, 0
 _081D3EA4: .4byte 0x030012F2
-_081D3EA8: .4byte 0x02036FF0
+_081D3EA8: .4byte gObjectEvents
 _081D3EAC: .4byte 0x02037230
 _081D3EB0: .4byte 0x030012F0
 	thumb_func_end GetMewMoveDirection
@@ -776,7 +776,7 @@ CanMewWalkToCoords: @ 0x081D3EB4
 	movs r0, #0
 	b _081D3F08
 	.align 2, 0
-_081D3EE8: .4byte 0x02036FF0
+_081D3EE8: .4byte gObjectEvents
 _081D3EEC: .4byte 0x02037230
 _081D3EF0:
 	lsls r0, r3, #0x10
@@ -909,7 +909,7 @@ _081D3FE4:
 	ldr r0, _081D3FF0
 	b _081D4008
 	.align 2, 0
-_081D3FEC: .4byte 0x02036FF0
+_081D3FEC: .4byte gObjectEvents
 _081D3FF0: .4byte 0x030012F4
 _081D3FF4:
 	ldr r4, _081D4010
@@ -1110,7 +1110,7 @@ SetMewAboveGrass: @ 0x081D4110
 	strb r4, [r0]
 	b _081D4244
 	.align 2, 0
-_081D416C: .4byte 0x02036FF0
+_081D416C: .4byte gObjectEvents
 _081D4170: .4byte 0x02037280
 _081D4174: .4byte 0x020205AC
 _081D4178:

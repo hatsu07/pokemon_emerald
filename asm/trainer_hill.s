@@ -2091,7 +2091,7 @@ GetHillTrainerFlag: @ 0x081D5B38
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D5B78: .4byte 0x02036FF0
+_081D5B78: .4byte gObjectEvents
 _081D5B7C: .4byte 0x03005AF0
 _081D5B80: .4byte gBitTable
 	thumb_func_end GetHillTrainerFlag

@@ -284,7 +284,7 @@ _081BE51E:
 	bx r0
 	.align 2, 0
 _081BE528: .4byte 0x03005AEC
-_081BE52C: .4byte 0x02036FF0
+_081BE52C: .4byte gObjectEvents
 _081BE530: .4byte 0x020205AC
 _081BE534: .4byte 0x02037230
 	thumb_func_end PlayerDescendMirageTower

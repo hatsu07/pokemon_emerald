@@ -2043,7 +2043,7 @@ ConfigureAndSetUpOneTrainerBattle: @ 0x080B0F18
 	.align 2, 0
 _080B0F4C: .4byte 0x03005B50
 _080B0F50: .4byte 0x02037292
-_080B0F54: .4byte 0x02036FF0
+_080B0F54: .4byte gObjectEvents
 _080B0F58: .4byte Std_EventScript_StartWiredTrainerBattle
 	thumb_func_end ConfigureAndSetUpOneTrainerBattle
 
@@ -2071,7 +2071,7 @@ ConfigureTwoTrainersBattle: @ 0x080B0F5C
 	.align 2, 0
 _080B0F84: .4byte 0x03005B50
 _080B0F88: .4byte 0x02037292
-_080B0F8C: .4byte 0x02036FF0
+_080B0F8C: .4byte gObjectEvents
 	thumb_func_end ConfigureTwoTrainersBattle
 
 	thumb_func_start SetUpTwoTrainersBattle
@@ -2128,7 +2128,7 @@ SetUpTrainerMovement: @ 0x080B0FC4
 	bx r0
 	.align 2, 0
 _080B0FF0: .4byte 0x03005B50
-_080B0FF4: .4byte 0x02036FF0
+_080B0FF4: .4byte gObjectEvents
 	thumb_func_end SetUpTrainerMovement
 
 	thumb_func_start GetTrainerBattleMode
@@ -2546,7 +2546,7 @@ _080B1330:
 	bl CopyPyramidTrainerSpeechBefore
 	b _080B13C4
 	.align 2, 0
-_080B135C: .4byte 0x02036FF0
+_080B135C: .4byte gObjectEvents
 _080B1360: .4byte 0x03005DF0
 _080B1364: .4byte 0x0203889C
 _080B1368:
@@ -2595,7 +2595,7 @@ _080B13C4:
 	bl ShowFieldMessageFromBuffer
 	b _080B13E0
 	.align 2, 0
-_080B13CC: .4byte 0x02036FF0
+_080B13CC: .4byte gObjectEvents
 _080B13D0: .4byte 0x03005DF0
 _080B13D4: .4byte 0x0203889C
 _080B13D8:

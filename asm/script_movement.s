@@ -498,7 +498,7 @@ _080D2EE6:
 	bx r0
 	.align 2, 0
 _080D2EF8: .4byte 0x03005B68
-_080D2EFC: .4byte 0x02036FF0
+_080D2EFC: .4byte gObjectEvents
 	thumb_func_end UnfreezeObjects
 
 	thumb_func_start ScriptMovement_MoveObjects
@@ -577,7 +577,7 @@ _080D2F7C:
 	bl FreezeEventObject
 	b _080D2FAE
 	.align 2, 0
-_080D2F94: .4byte 0x02036FF0
+_080D2F94: .4byte gObjectEvents
 _080D2F98:
 	adds r0, r4, #0
 	bl EventObjectSetHeldMovement

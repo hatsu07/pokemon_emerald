@@ -542,7 +542,7 @@ _081561C8:
 	strb r0, [r2]
 	b _081561FA
 	.align 2, 0
-_081561E8: .4byte 0x02036FF0
+_081561E8: .4byte gObjectEvents
 _081561EC: .4byte 0x020205AC
 _081561F0:
 	adds r0, r7, #1

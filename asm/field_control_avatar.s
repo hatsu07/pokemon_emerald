@@ -577,7 +577,7 @@ _0809BC06:
 	b _0809BC46
 	.align 2, 0
 _0809BC0C: .4byte gDirectionToVectors
-_0809BC10: .4byte 0x02036FF0
+_0809BC10: .4byte gObjectEvents
 _0809BC14:
 	movs r4, #0
 	ldr r1, _0809BC4C
@@ -682,7 +682,7 @@ _0809BCD8:
 	movs r0, #0
 	b _0809BD26
 	.align 2, 0
-_0809BCDC: .4byte 0x02036FF0
+_0809BCDC: .4byte gObjectEvents
 _0809BCE0: .4byte gDirectionToVectors
 _0809BCE4:
 	ldr r0, _0809BD08

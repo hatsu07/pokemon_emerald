@@ -3094,7 +3094,7 @@ _0809A354:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A35C: .4byte 0x02036FF0
+_0809A35C: .4byte gObjectEvents
 _0809A360: .4byte 0x03005B50
 	thumb_func_end ScrCmd_faceplayer
 
@@ -3268,7 +3268,7 @@ _0809A484:
 	bl SetupNativeScript
 	b _0809A4C0
 	.align 2, 0
-_0809A4A8: .4byte 0x02036FF0
+_0809A4A8: .4byte gObjectEvents
 _0809A4AC: .4byte 0x03005B50
 _0809A4B0: .4byte IsFreezeSelectedObjectAndPlayerFinished
 _0809A4B4:
@@ -3309,7 +3309,7 @@ ScrCmd_releaseall: @ 0x0809A4CC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A500: .4byte 0x02036FF0
+_0809A500: .4byte gObjectEvents
 	thumb_func_end ScrCmd_releaseall
 
 	thumb_func_start ScrCmd_release
@@ -3349,7 +3349,7 @@ _0809A526:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A554: .4byte 0x02036FF0
+_0809A554: .4byte gObjectEvents
 _0809A558: .4byte 0x03005B50
 	thumb_func_end ScrCmd_release
 
@@ -5494,7 +5494,7 @@ _0809B508:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B510: .4byte 0x02036FF0
+_0809B510: .4byte gObjectEvents
 _0809B514: .4byte 0x03005B50
 _0809B518: .4byte IsFreezeForApproachingTrainersFinished + 1
 	thumb_func_end ScrCmd_cmdD9

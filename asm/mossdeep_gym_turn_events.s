@@ -147,7 +147,7 @@ _081A895C:
 	.align 2, 0
 _081A8980: .4byte 0x0203CB1C
 _081A8984: .4byte 0x03005AEC
-_081A8988: .4byte 0x02036FF0
+_081A8988: .4byte gObjectEvents
 _081A898C:
 	cmp r0, #3
 	beq _081A89C8

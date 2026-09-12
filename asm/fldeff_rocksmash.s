@@ -36,7 +36,7 @@ CheckObjectGraphicsInFrontOfPlayer: @ 0x08135478
 	b _081354C6
 	.align 2, 0
 _081354B8: .4byte 0x0203A80C
-_081354BC: .4byte 0x02036FF0
+_081354BC: .4byte gObjectEvents
 _081354C0: .4byte 0x02037292
 _081354C4:
 	movs r0, #0
@@ -106,7 +106,7 @@ _08135526:
 	b _08135570
 	.align 2, 0
 _08135544: .4byte 0x02037230
-_08135548: .4byte 0x02036FF0
+_08135548: .4byte gObjectEvents
 _0813554C: .4byte gMapHeader
 _08135550: .4byte 0x03005B60
 _08135554: .4byte Task_DoFieldMove_WaitForMon
@@ -164,7 +164,7 @@ _081355B4:
 	bx r0
 	.align 2, 0
 _081355BC: .4byte 0x02037230
-_081355C0: .4byte 0x02036FF0
+_081355C0: .4byte gObjectEvents
 _081355C4: .4byte 0x03005B60
 _081355C8: .4byte Task_DoFieldMove_WaitForMon
 	thumb_func_end Task_DoFieldMove_ShowMonAfterPose
@@ -242,7 +242,7 @@ _08135650:
 	.align 2, 0
 _08135658: .4byte 0x020388A8
 _0813565C: .4byte 0x02037230
-_08135660: .4byte 0x02036FF0
+_08135660: .4byte gObjectEvents
 _08135664: .4byte 0x020205AC
 _08135668: .4byte 0x03005B60
 _0813566C: .4byte Task_DoFieldMove_RunFunc

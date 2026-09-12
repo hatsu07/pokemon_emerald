@@ -1379,7 +1379,7 @@ PlayerFaceHiddenItem: @ 0x080FE278
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE2E4: .4byte 0x02036FF0
+_080FE2E4: .4byte gObjectEvents
 	thumb_func_end PlayerFaceHiddenItem
 
 	thumb_func_start Task_HiddenItemNearby
@@ -1413,7 +1413,7 @@ _080FE31E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE324: .4byte 0x02036FF0
+_080FE324: .4byte gObjectEvents
 _080FE328: .4byte gItemUseData_085C958E
 _080FE32C: .4byte Task_CloseItemfinderMessage
 	thumb_func_end Task_HiddenItemNearby
@@ -1481,7 +1481,7 @@ _080FE3A4:
 	bx r0
 	.align 2, 0
 _080FE3AC: .4byte 0x03005B68
-_080FE3B0: .4byte 0x02036FF0
+_080FE3B0: .4byte gObjectEvents
 _080FE3B4: .4byte gItemUseFacingDirectionOrder
 _080FE3B8: .4byte sText_ItemFinderOnTop
 _080FE3BC: .4byte Task_CloseItemfinderMessage
@@ -1857,7 +1857,7 @@ _080FE6BC:
 	movs r0, #0
 	b _080FE6C6
 	.align 2, 0
-_080FE6C0: .4byte 0x02036FF0
+_080FE6C0: .4byte gObjectEvents
 _080FE6C4:
 	movs r0, #1
 _080FE6C6:

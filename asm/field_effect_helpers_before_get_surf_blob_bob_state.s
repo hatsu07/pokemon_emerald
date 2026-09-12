@@ -281,7 +281,7 @@ _0815401C:
 	strb r0, [r2]
 	b _08154150
 	.align 2, 0
-_0815402C: .4byte 0x02036FF0
+_0815402C: .4byte gObjectEvents
 _08154030: .4byte 0x020205AC
 _08154034: .4byte 0x00020001
 _08154038:
@@ -657,7 +657,7 @@ _08154300:
 	bx r1
 	.align 2, 0
 _08154308: .4byte 0x020388A8
-_0815430C: .4byte 0x02036FF0
+_0815430C: .4byte gObjectEvents
 _08154310: .4byte gFieldEffectObjectTemplatePointers
 _08154314: .4byte gFieldEffectHelpersData_085ACA46
 _08154318: .4byte 0x020205AC
@@ -756,7 +756,7 @@ _081543D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081543DC: .4byte 0x02036FF0
+_081543DC: .4byte gObjectEvents
 _081543E0: .4byte 0x020205AC
 _081543E4: .4byte 0x00400001
 	thumb_func_end UpdateShadowFieldEffect
@@ -974,7 +974,7 @@ _08154584:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08154590: .4byte 0x02036FF0
+_08154590: .4byte gObjectEvents
 	thumb_func_end UpdateTallGrassFieldEffect
 
 	thumb_func_start FldEff_JumpTallGrass
@@ -1317,7 +1317,7 @@ _08154826:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08154834: .4byte 0x02036FF0
+_08154834: .4byte gObjectEvents
 	thumb_func_end UpdateLongGrassFieldEffect
 
 	thumb_func_start FldEff_JumpLongGrass
@@ -1454,7 +1454,7 @@ _08154934:
 	bx r1
 	.align 2, 0
 _0815493C: .4byte 0x020388A8
-_08154940: .4byte 0x02036FF0
+_08154940: .4byte gObjectEvents
 _08154944: .4byte gFieldEffectObjectTemplatePointers
 _08154948: .4byte 0x020205AC
 	thumb_func_end FldEff_ShortGrass
@@ -1497,7 +1497,7 @@ _0815498A:
 	bl FieldEffectStop
 	b _08154A2E
 	.align 2, 0
-_08154994: .4byte 0x02036FF0
+_08154994: .4byte gObjectEvents
 _08154998:
 	ldrb r0, [r1, #5]
 	bl GetEventObjectGraphicsInfo
@@ -1910,7 +1910,7 @@ _08154CB2:
 	bx r1
 	.align 2, 0
 _08154CBC: .4byte 0x020388A8
-_08154CC0: .4byte 0x02036FF0
+_08154CC0: .4byte gObjectEvents
 _08154CC4: .4byte gFieldEffectObjectTemplatePointers
 _08154CC8: .4byte 0x020205AC
 	thumb_func_end FldEff_Splash
@@ -1984,7 +1984,7 @@ _08154D46:
 	bx r0
 	.align 2, 0
 _08154D50: .4byte 0x020205AC
-_08154D54: .4byte 0x02036FF0
+_08154D54: .4byte gObjectEvents
 	thumb_func_end UpdateSplashFieldEffect
 
 	thumb_func_start FldEff_JumpSmallSplash
@@ -2181,7 +2181,7 @@ _08154ECE:
 	bx r1
 	.align 2, 0
 _08154ED8: .4byte 0x020388A8
-_08154EDC: .4byte 0x02036FF0
+_08154EDC: .4byte gObjectEvents
 _08154EE0: .4byte gFieldEffectObjectTemplatePointers
 _08154EE4: .4byte 0x020205AC
 _08154EE8: .4byte UpdateFeetInFlowingWaterFieldEffect
@@ -2224,7 +2224,7 @@ _08154F2A:
 	bl FieldEffectStop
 	b _08154F82
 	.align 2, 0
-_08154F34: .4byte 0x02036FF0
+_08154F34: .4byte gObjectEvents
 _08154F38:
 	ldrb r1, [r5, #4]
 	lsls r0, r1, #4
@@ -2397,7 +2397,7 @@ _0815507C:
 	bx r1
 	.align 2, 0
 _08155084: .4byte 0x020388A8
-_08155088: .4byte 0x02036FF0
+_08155088: .4byte gObjectEvents
 _0815508C: .4byte gFieldEffectObjectTemplatePointers
 _08155090: .4byte 0x020205AC
 	thumb_func_end FldEff_HotSpringsWater
@@ -2438,7 +2438,7 @@ _081550CE:
 	bl FieldEffectStop
 	b _08155120
 	.align 2, 0
-_081550D8: .4byte 0x02036FF0
+_081550D8: .4byte gObjectEvents
 _081550DC:
 	ldrb r0, [r1, #5]
 	bl GetEventObjectGraphicsInfo
@@ -2891,7 +2891,7 @@ UpdateAshFieldEffect_Step1: @ 0x081553E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08155440: .4byte 0x02036FF0
+_08155440: .4byte gObjectEvents
 _08155444: .4byte 0x02037230
 	thumb_func_end UpdateAshFieldEffect_Step1
 

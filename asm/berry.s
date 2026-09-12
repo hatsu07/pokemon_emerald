@@ -1078,6 +1078,6 @@ _080E12AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E12C4: .4byte 0x02036FF0
+_080E12C4: .4byte gObjectEvents
 	thumb_func_end ResetBerryTreeSparkleFlags
 

@@ -36,7 +36,7 @@ WaitUnionRoomPlayerEnterExitMovement: @ 0x08019548
 	.align 2, 0
 _08019584: .4byte sUnionRoomLocalIds
 _08019588: .4byte 0x03005AEC
-_0801958C: .4byte 0x02036FF0
+_0801958C: .4byte gObjectEvents
 _08019590:
 	bl ScriptContext2_IsEnabled
 	lsls r0, r0, #0x18

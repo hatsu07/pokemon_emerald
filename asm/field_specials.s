@@ -1065,7 +1065,7 @@ _081384C4:
 	b _08138556
 	.align 2, 0
 _0813850C: .4byte 0x03005AEC
-_08138510: .4byte 0x02036FF0
+_08138510: .4byte gObjectEvents
 _08138514: .4byte 0x020205AC
 _08138518:
 	cmp r4, #0xeb
@@ -2760,7 +2760,7 @@ SpawnCameraObject: @ 0x081391C8
 	bx r0
 	.align 2, 0
 _08139214: .4byte 0x03005AEC
-_08139218: .4byte 0x02036FF0
+_08139218: .4byte gObjectEvents
 	thumb_func_end SpawnCameraObject
 
 	thumb_func_start RemoveCameraObject

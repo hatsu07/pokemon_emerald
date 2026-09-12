@@ -580,7 +580,7 @@ _080F949C: .4byte 0x02039BCA
 _080F94A0: .4byte 0x02039BD0
 _080F94A4: .4byte sContestantLocalIds
 _080F94A8: .4byte 0x03005AEC
-_080F94AC: .4byte 0x02036FF0
+_080F94AC: .4byte gObjectEvents
 _080F94B0: .4byte 0x020205AC
 _080F94B4: .4byte 0x020226A0
 _080F94B8: .4byte gObjectEventPal_RubySapphireMay

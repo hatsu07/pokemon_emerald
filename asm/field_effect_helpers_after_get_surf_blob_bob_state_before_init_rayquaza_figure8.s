@@ -62,7 +62,7 @@ UpdateSurfBlobFieldEffect: @ 0x08155594
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081555E4: .4byte 0x02036FF0
+_081555E4: .4byte gObjectEvents
 _081555E8: .4byte 0x020205AC
 	thumb_func_end UpdateSurfBlobFieldEffect
 
@@ -470,7 +470,7 @@ _081558E0:
 	bx r1
 	.align 2, 0
 _081558E8: .4byte 0x020388A8
-_081558EC: .4byte 0x02036FF0
+_081558EC: .4byte gObjectEvents
 _081558F0: .4byte gFieldEffectObjectTemplatePointers
 _081558F4: .4byte 0x020205AC
 	thumb_func_end FldEff_SandPile
@@ -511,7 +511,7 @@ _08155932:
 	bl FieldEffectStop
 	b _081559B2
 	.align 2, 0
-_0815593C: .4byte 0x02036FF0
+_0815593C: .4byte gObjectEvents
 _08155940:
 	ldr r2, _081559BC
 	ldrb r1, [r1, #4]
@@ -577,7 +577,7 @@ _081559B2:
 	bx r0
 	.align 2, 0
 _081559BC: .4byte 0x020205AC
-_081559C0: .4byte 0x02036FF0
+_081559C0: .4byte gObjectEvents
 	thumb_func_end UpdateSandPileFieldEffect
 
 	thumb_func_start FldEff_Bubbles
@@ -970,7 +970,7 @@ _08155CA4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08155CAC: .4byte 0x02036FF0
+_08155CAC: .4byte gObjectEvents
 _08155CB0: .4byte 0x020205AC
 	thumb_func_end UpdateDisguiseFieldEffect
 

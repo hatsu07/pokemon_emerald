@@ -635,7 +635,7 @@ _080AED64: .4byte .LTask_ExitDoor_JumpTable
 	strh r0, [r5, #8]
 	b _080AEE46
 	.align 2, 0
-_080AEDD4: .4byte 0x02036FF0
+_080AEDD4: .4byte gObjectEvents
 .LTask_ExitDoor_Case2:
 	bl walkrun_is_standing_still
 	lsls r0, r0, #0x18
@@ -666,7 +666,7 @@ _080AEDD4: .4byte 0x02036FF0
 	strh r0, [r5, #8]
 	b _080AEE46
 	.align 2, 0
-_080AEE18: .4byte 0x02036FF0
+_080AEE18: .4byte gObjectEvents
 .LTask_ExitDoor_Case3:
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]
@@ -765,7 +765,7 @@ _080AEE9E:
 	strh r0, [r5, #8]
 	b _080AEF06
 	.align 2, 0
-_080AEEE4: .4byte 0x02036FF0
+_080AEEE4: .4byte gObjectEvents
 _080AEEE8:
 	bl walkrun_is_standing_still
 	lsls r0, r0, #0x18
@@ -1463,7 +1463,7 @@ _080AF422:
 	strh r0, [r5, #8]
 	b _080AF4E4
 	.align 2, 0
-_080AF464: .4byte 0x02036FF0
+_080AF464: .4byte gObjectEvents
 .LTask_DoDoorWarp_Case2:
 	bl walkrun_is_standing_still
 	lsls r0, r0, #0x18
@@ -1497,7 +1497,7 @@ _080AF464: .4byte 0x02036FF0
 	strh r0, [r5, #8]
 	b _080AF4E4
 	.align 2, 0
-_080AF4B0: .4byte 0x02036FF0
+_080AF4B0: .4byte gObjectEvents
 .LTask_DoDoorWarp_Case3:
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]

@@ -763,7 +763,7 @@ ShowPostBattleHintText: @ 0x081A919C
 	b _081A9226
 	.align 2, 0
 _081A91EC: .4byte 0x03005AEC
-_081A91F0: .4byte 0x02036FF0
+_081A91F0: .4byte gObjectEvents
 _081A91F4: .4byte 0x03005B50
 _081A91F8: .4byte sTrainerTextGroups
 _081A91FC: .4byte 0x0203B954
@@ -820,7 +820,7 @@ _081A9250:
 _081A925C: .4byte sTrainerTextGroups
 _081A9260: .4byte 0x0203B954
 _081A9264: .4byte sHintTextTypes
-_081A9268: .4byte 0x02036FF0
+_081A9268: .4byte gObjectEvents
 _081A926C: .4byte 0x03005B50
 _081A9270: .4byte .LShowPostBattleHintText_JumpTable
 .LShowPostBattleHintText_JumpTable: @ jump table
@@ -1503,7 +1503,7 @@ _081A9786:
 _081A9798: .4byte 0x03005B20
 _081A979C: .4byte 0x000003FF
 _081A97A0: .4byte 0x0000028E
-_081A97A4: .4byte 0x02036FF0
+_081A97A4: .4byte gObjectEvents
 _081A97A8: .4byte 0x03005B50
 _081A97AC:
 	cmp r2, #0
@@ -1619,7 +1619,7 @@ GetBattlePyramidTrainerFlag: @ 0x081A983C
 _081A986C: .4byte 0x03005AF0
 _081A9870: .4byte 0x00000E2A
 _081A9874: .4byte gBitTable
-_081A9878: .4byte 0x02036FF0
+_081A9878: .4byte gObjectEvents
 	thumb_func_end GetBattlePyramidTrainerFlag
 
 	thumb_func_start MarkApproachingPyramidTrainersAsBattled
@@ -1734,7 +1734,7 @@ _081A98FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9958: .4byte 0x02036FF0
+_081A9958: .4byte gObjectEvents
 _081A995C: .4byte 0x03005B50
 _081A9960: .4byte 0x03005AEC
 _081A9964: .4byte 0x03005AF0

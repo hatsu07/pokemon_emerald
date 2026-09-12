@@ -1080,7 +1080,7 @@ CameraPanningCB_PanAhead: @ 0x08089CC4
 	bl InstallCameraPanAheadCallback
 	b _08089D60
 	.align 2, 0
-_08089CD4: .4byte 0x02036FE8
+_08089CD4: .4byte gUnusedBikeCameraAheadPanback
 _08089CD8:
 	ldr r0, _08089CF0
 	ldrb r0, [r0, #3]

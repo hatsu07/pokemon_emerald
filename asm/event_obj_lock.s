@@ -132,7 +132,7 @@ _08097DF0:
 	bx r0
 	.align 2, 0
 _08097DF8: .4byte 0x03005B60
-_08097DFC: .4byte 0x02036FF0
+_08097DFC: .4byte gObjectEvents
 _08097E00: .4byte 0x03005B50
 	thumb_func_end Task_FreezeSelectedObjectAndPlayer
 
@@ -194,7 +194,7 @@ _08097E66:
 	.align 2, 0
 _08097E6C: .4byte 0x03005B50
 _08097E70: .4byte Task_FreezeSelectedObjectAndPlayer
-_08097E74: .4byte 0x02036FF0
+_08097E74: .4byte gObjectEvents
 _08097E78: .4byte 0x03005B60
 	thumb_func_end LockSelectedEventObject
 
@@ -219,7 +219,7 @@ ScriptUnfreezeEventObjects: @ 0x08097E7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097EA8: .4byte 0x02036FF0
+_08097EA8: .4byte gObjectEvents
 	thumb_func_end ScriptUnfreezeEventObjects
 
 	thumb_func_start ReleaseSelectedObjectAndPlayer
@@ -257,7 +257,7 @@ _08097ECA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08097EF4: .4byte 0x02036FF0
+_08097EF4: .4byte gObjectEvents
 _08097EF8: .4byte 0x03005B50
 	thumb_func_end ReleaseSelectedObjectAndPlayer
 
@@ -278,7 +278,7 @@ Special_FaceSelectedObjectToPlayer: @ 0x08097EFC
 	bx r0
 	.align 2, 0
 _08097F18: .4byte 0x03005B50
-_08097F1C: .4byte 0x02036FF0
+_08097F1C: .4byte gObjectEvents
 _08097F20: .4byte 0x02037294
 	thumb_func_end Special_FaceSelectedObjectToPlayer
 
@@ -297,7 +297,7 @@ Special_ClearSelectedObjectHeldMovement: @ 0x08097F24
 	bx r0
 	.align 2, 0
 _08097F3C: .4byte 0x03005B50
-_08097F40: .4byte 0x02036FF0
+_08097F40: .4byte gObjectEvents
 	thumb_func_end Special_ClearSelectedObjectHeldMovement
 
 	thumb_func_start Task_FreezeObjectAndPlayer
@@ -357,7 +357,7 @@ _08097FAA:
 	bx r0
 	.align 2, 0
 _08097FB0: .4byte 0x03005B60
-_08097FB4: .4byte 0x02036FF0
+_08097FB4: .4byte gObjectEvents
 	thumb_func_end Task_FreezeObjectAndPlayer
 
 	thumb_func_start FreezeForApproachingTrainers
@@ -440,7 +440,7 @@ _08098022:
 _08098058: .4byte 0x03005E08
 _0809805C: .4byte Task_FreezeObjectAndPlayer
 _08098060: .4byte 0x03005B60
-_08098064: .4byte 0x02036FF0
+_08098064: .4byte gObjectEvents
 _08098068:
 	adds r0, r4, #0
 	bl FreezeEventObjectsExceptOne
@@ -478,7 +478,7 @@ _080980A2:
 	.align 2, 0
 _080980B0: .4byte Task_FreezeObjectAndPlayer
 _080980B4: .4byte 0x03005B60
-_080980B8: .4byte 0x02036FF0
+_080980B8: .4byte gObjectEvents
 	thumb_func_end FreezeForApproachingTrainers
 
 	thumb_func_start IsFreezeForApproachingTrainersFinished
