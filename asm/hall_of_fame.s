@@ -444,7 +444,7 @@ Task_Hof_InitTeamSaveData: @ 0x081736A0
 	b _081736EA
 	.align 2, 0
 _081736C8: .4byte gDecompressionBuffer
-_081736CC: .4byte 0x0203B9B0
+_081736CC: .4byte gHasHallOfFameRecords
 _081736D0:
 	movs r0, #3
 	bl Save_LoadGameData

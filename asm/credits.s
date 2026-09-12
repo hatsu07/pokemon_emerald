@@ -53,11 +53,11 @@ _08175426:
 	bx r0
 	.align 2, 0
 _08175434: .4byte 0x03002360
-_08175438: .4byte 0x0203B9B0
+_08175438: .4byte gHasHallOfFameRecords
 _0817543C: .4byte 0x03005B60
-_08175440: .4byte 0x0203B9AE
+_08175440: .4byte sCreditsSavedTaskId
 _08175444: .4byte Task_CreditsMain
-_08175448: .4byte 0x0203B9B1
+_08175448: .4byte sCreditsUsedSpeedUp
 	thumb_func_end CB2_Credits
 
 	thumb_func_start InitCreditsBgsAndWindows
@@ -289,9 +289,9 @@ _08175630: .4byte Task_UpdatePage
 _08175634: .4byte VBlankCB_Credits
 _08175638: .4byte 0x000001C7
 _0817563C: .4byte CB2_Credits
-_08175640: .4byte 0x0203B9B1
-_08175644: .4byte 0x0203B9B4
-_08175648: .4byte 0x0203B9AE
+_08175640: .4byte sCreditsUsedSpeedUp
+_08175644: .4byte sCreditsData
+_08175648: .4byte sCreditsSavedTaskId
 	thumb_func_end CB2_StartCreditsSequence
 
 	thumb_func_start Task_WaitPaletteFade
@@ -372,7 +372,7 @@ _081756B8:
 	ldr r0, _081756E4
 	b _08175702
 	.align 2, 0
-_081756E0: .4byte 0x0203B9AC
+_081756E0: .4byte sCreditsUnkVar
 _081756E4: .4byte Task_ReadyBikeScene
 _081756E8:
 	cmp r0, #2
@@ -1148,7 +1148,7 @@ _08175D1E:
 	b _08175F0A
 	.align 2, 0
 _08175D34: .4byte gPaletteFade
-_08175D38: .4byte 0x0203B9AC
+_08175D38: .4byte sCreditsUnkVar
 .LTask_UpdatePage_Case1:
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -1389,7 +1389,7 @@ _08175F0A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175F18: .4byte 0x0203B9B4
+_08175F18: .4byte sCreditsData
 	thumb_func_end Task_UpdatePage
 
 	thumb_func_start CheckChangeScene
@@ -1642,7 +1642,7 @@ _0817606C:
 	movs r1, #0x40
 	b _0817610A
 	.align 2, 0
-_081760E8: .4byte 0x0203B9B4
+_081760E8: .4byte sCreditsData
 _081760EC: .4byte Task_CreditsMain
 _081760F0: .4byte gCreditsData_085C7928
 _081760F4: .4byte 0x020205AC
@@ -1677,7 +1677,7 @@ _0817610A:
 	b _08176150
 	.align 2, 0
 _08176130: .4byte 0x020205AC
-_08176134: .4byte 0x0203B9B4
+_08176134: .4byte sCreditsData
 _08176138: .4byte 0x03005B60
 _0817613C:
 	ldrh r1, [r2, #0xe]
@@ -3866,7 +3866,7 @@ _08177292:
 	.align 2, 0
 _081772AC: .4byte 0x00004023
 _081772B0: .4byte 0x00000181
-_081772B4: .4byte 0x0203B9B4
+_081772B4: .4byte sCreditsData
 _081772B8: .4byte 0x00000382
 _081772BC:
 	adds r1, #0x7c
@@ -3881,7 +3881,7 @@ _081772C2:
 	movs r7, #0
 	b _081772DC
 	.align 2, 0
-_081772D0: .4byte 0x0203B9B4
+_081772D0: .4byte sCreditsData
 _081772D4: .4byte 0x00000382
 _081772D8:
 	cmp r6, #0x37
@@ -3973,7 +3973,7 @@ _0817737A:
 	ldr r0, [r1]
 	b _081773C4
 	.align 2, 0
-_08177380: .4byte 0x0203B9B4
+_08177380: .4byte sCreditsData
 _08177384:
 	movs r4, #0
 	ldrh r0, [r2]
