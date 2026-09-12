@@ -46,6 +46,9 @@ gTrainerHillData_085FB8B8: @ 0x085FB8B8
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
 	.4byte gTrainerHillData_085FB6A0 + 0x1C8
 	.4byte gTrainerHillData_085FB6A0 + 0x1F0
+	.globl sEReader_Pal
+sEReader_Pal: @ 0x085FB8C0
+	@ Upstream trainer_hill.c e-Reader 16-color palette (32 bytes).
 	.space 0x20, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085FB8E0: trainer_hill.s: PrintOnTrainerHillRecordsWindow
 	.globl gTrainerHillData_085FB8E0

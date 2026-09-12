@@ -3,6 +3,10 @@
 .text
 .syntax unified
 
+	@ JP-only no-record placeholder is nine dash glyphs plus EOS at 0x085FB960.
+	@ Its final 9 bytes overlap the existing sText_DexNav_NoInfo symbol at 0x085FB961.
+	.set sTrainerHillNoRecordText, sText_DexNav_NoInfo - 1
+
 	thumb_func_start CallTrainerHillFunction
 CallTrainerHillFunction: @ 0x081D4B14
 	push {lr}
@@ -18,7 +22,7 @@ CallTrainerHillFunction: @ 0x081D4B14
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4B34: .4byte 0x085FB91C
+_081D4B34: .4byte sHillFunctions
 _081D4B38: .4byte 0x02037280
 	thumb_func_end CallTrainerHillFunction
 
@@ -1306,10 +1310,10 @@ _081D551E:
 	ble _081D551E
 	b _081D562C
 	.align 2, 0
-_081D5560: .4byte 0x085FB960
+_081D5560: .4byte sTrainerHillNoRecordText
 _081D5564: .4byte gTrainerHillData_085FB8E0
 _081D5568: .4byte gText_TimeBoard
-_081D556C: .4byte 0x085FB8EA
+_081D556C: .4byte gText_TimeCleared
 _081D5570: .4byte 0x0203CC20
 _081D5574: .4byte 0x03005AEC
 _081D5578: .4byte 0x00003D68
@@ -2491,7 +2495,7 @@ _081D5E74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5E78: .4byte 0x085FB8C0
+_081D5E78: .4byte sEReader_Pal
 	thumb_func_end TryLoadTrainerHillEReaderPalette
 
 	thumb_func_start GetGameSaved

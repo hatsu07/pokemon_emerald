@@ -7,6 +7,9 @@ gText_TimeBoard: @ 0x085FB8E3
 	.error "gText_TimeBoard must retain its original byte length"
 	.endif
 	@ Decoded text from ROM range: offset=0x5FB8EA, size=0x7
+	.globl gText_TimeCleared
+gText_TimeCleared: @ 0x085FB8EA
+	@ Upstream strings.c gText_TimeCleared; JP text is クリアタイム.
 	.string "クリアタイム{EOS}"
 
 	@ data/maps/TrainerHill_Entrance/scripts.inc:358 TrainerHill_Entrance_Text_ChallengeTime

@@ -9,6 +9,9 @@ sPointerTable_085FB90C:
 	.4byte gText_TrainerHillFloor2 @ +0x4
 	.4byte gText_TrainerHillFloor3 @ +0x8
 	.4byte gText_TrainerHillFloor4 @ +0xC
+	.globl sHillFunctions
+sHillFunctions: @ 0x085FB91C
+	@ Trainer Hill special-function dispatch table; JP has 17 entries.
 	.4byte TrainerHillStartChallenge
 	.4byte GetOwnerState
 	.4byte GiveChallengePrize
