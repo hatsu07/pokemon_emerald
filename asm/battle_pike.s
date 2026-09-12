@@ -2207,7 +2207,7 @@ _081A7E4C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A7E54: .4byte 0x02036FB8
+_081A7E54: .4byte gMapHeader
 _081A7E58: .4byte 0xFFFFFEA1
 	thumb_func_end InBattlePike
 

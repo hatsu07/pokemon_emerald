@@ -799,7 +799,7 @@ GabbyAndTyAfterInterview: @ 0x080ECFE8
 _080ED074: .4byte 0x03005AEC
 _080ED078: .4byte 0x00002BAE
 _080ED07C: .4byte 0x00002BAF
-_080ED080: .4byte 0x02036FB8
+_080ED080: .4byte gMapHeader
 _080ED084: .4byte 0x00002BAC
 	thumb_func_end GabbyAndTyAfterInterview
 
@@ -1318,7 +1318,7 @@ _080ED47C: .4byte 0x03005AEC
 _080ED480: .4byte 0x00002B2C
 _080ED484: .4byte 0x000027CC
 _080ED488: .4byte 0x03005A70
-_080ED48C: .4byte 0x02036FB8
+_080ED48C: .4byte gMapHeader
 	thumb_func_end UpdateWorldOfMastersAndPutItOnTheAir
 
 	thumb_func_start PutPokemonTodayFailedOnTheAir
@@ -1427,7 +1427,7 @@ _080ED560: .4byte 0x03005AEC
 _080ED564: .4byte 0x000027CC
 _080ED568: .4byte 0x03005E20
 _080ED56C: .4byte 0x03005A70
-_080ED570: .4byte 0x02036FB8
+_080ED570: .4byte gMapHeader
 _080ED574: .4byte 0x03005AF0
 _080ED578: .4byte gGameLanguage
 	thumb_func_end PutPokemonTodayFailedOnTheAir
@@ -2526,7 +2526,7 @@ _080EDE4C: .4byte 0x00005555
 _080EDE50: .4byte 0x000027CC
 _080EDE54: .4byte 0x03005E20
 _080EDE58: .4byte 0x02039C20
-_080EDE5C: .4byte 0x02036FB8
+_080EDE5C: .4byte gMapHeader
 _080EDE60: .4byte 0x03005AF0
 _080EDE64: .4byte gGameLanguage
 	thumb_func_end SaveRecordedItemPurchasesForTVShow
@@ -3634,7 +3634,7 @@ _080EE760:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE768: .4byte 0x02036FB8
+_080EE768: .4byte gMapHeader
 _080EE76C: .4byte gTVSilverSymbolFlags
 _080EE770: .4byte sGoldSymbolFlags
 _080EE774: .4byte 0x03005AF0
@@ -3769,7 +3769,7 @@ _080EE87C: .4byte 0x03005AEC
 _080EE880: .4byte 0x000027CC
 _080EE884: .4byte 0x03005E20
 _080EE888: .4byte 0x02037282
-_080EE88C: .4byte 0x02036FB8
+_080EE88C: .4byte gMapHeader
 _080EE890: .4byte 0x03005AF0
 _080EE894: .4byte gGameLanguage
 	thumb_func_end TryPutTreasureInvestigatorsOnAir
@@ -4384,7 +4384,7 @@ _080EED44: .4byte 0x03005AEC
 _080EED48: .4byte 0x000027CC
 _080EED4C: .4byte 0x03005E20
 _080EED50: .4byte 0x03005A70
-_080EED54: .4byte 0x02036FB8
+_080EED54: .4byte gMapHeader
 _080EED58: .4byte 0x03005AF0
 _080EED5C: .4byte gBattleOutcome
 _080EED60: .4byte .LTryPutBreakingNewsOnAir_JumpTable

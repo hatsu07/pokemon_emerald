@@ -11088,7 +11088,7 @@ SetUpFieldMove_Fly: @ 0x081B5524
 	movs r0, #0
 	b _081B5542
 	.align 2, 0
-_081B553C: .4byte 0x02036FB8
+_081B553C: .4byte gMapHeader
 _081B5540:
 	movs r0, #1
 _081B5542:

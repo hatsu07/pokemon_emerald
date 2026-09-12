@@ -746,7 +746,7 @@ GetInteractedBackgroundEventScript: @ 0x0809BD30
 	ldr r0, _0809BD64
 	b _0809BE0A
 	.align 2, 0
-_0809BD60: .4byte 0x02036FB8
+_0809BD60: .4byte gMapHeader
 _0809BD64: .4byte FrontierUtil_Text_UnusedMysteryLines
 _0809BD68:
 	ldrb r0, [r0, #5]
@@ -1270,7 +1270,7 @@ TrySetupDiveEmergeScript: @ 0x0809C174
 	b _0809C1AE
 	.align 2, 0
 _0809C1A0: .4byte 0x0000086D
-_0809C1A4: .4byte 0x02036FB8
+_0809C1A4: .4byte gMapHeader
 _0809C1A8: .4byte EventScript_UseDiveUnderwater
 _0809C1AC:
 	movs r0, #0
@@ -1348,7 +1348,7 @@ TryStartCoordEventScript: @ 0x0809C210
 	movs r0, #1
 	b _0809C23E
 	.align 2, 0
-_0809C238: .4byte 0x02036FB8
+_0809C238: .4byte gMapHeader
 _0809C23C:
 	movs r0, #0
 _0809C23E:
@@ -1655,7 +1655,7 @@ UpdatePoisonStepCounter: @ 0x0809C46C
 	movs r0, #1
 	b _0809C4AE
 	.align 2, 0
-_0809C4A4: .4byte 0x02036FB8
+_0809C4A4: .4byte gMapHeader
 _0809C4A8: .4byte 0x0000402B
 _0809C4AC:
 	movs r0, #0
@@ -1760,7 +1760,7 @@ TryArrowWarp: @ 0x0809C510
 	movs r0, #1
 	b _0809C56A
 	.align 2, 0
-_0809C564: .4byte 0x02036FB8
+_0809C564: .4byte gMapHeader
 _0809C568:
 	movs r0, #0
 _0809C56A:
@@ -1811,7 +1811,7 @@ TryStartWarpEventScript: @ 0x0809C574
 	movs r0, #1
 	b _0809C664
 	.align 2, 0
-_0809C5CC: .4byte 0x02036FB8
+_0809C5CC: .4byte gMapHeader
 _0809C5D0:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsLavaridgeB1FWarp
@@ -2063,7 +2063,7 @@ SetupWarp: @ 0x0809C788
 	ldr r5, [r0, #8]
 	b _0809C7E6
 	.align 2, 0
-_0809C7BC: .4byte 0x02036FB8
+_0809C7BC: .4byte gMapHeader
 _0809C7C0:
 	bl SetWarpDestinationTrainerHill4F
 	adds r5, r0, #0
@@ -2092,7 +2092,7 @@ _0809C7E6:
 	bl SetWarpDestinationToDynamicWarp
 	b _0809C846
 	.align 2, 0
-_0809C7F4: .4byte 0x02036FB8
+_0809C7F4: .4byte gMapHeader
 _0809C7F8:
 	movs r0, #7
 	ldrsb r0, [r5, r0]
@@ -2163,7 +2163,7 @@ TryDoorWarp: @ 0x0809C850
 	movs r0, #1
 	b _0809C8D6
 	.align 2, 0
-_0809C884: .4byte 0x02036FB8
+_0809C884: .4byte gMapHeader
 _0809C888:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsWarpDoor
@@ -2196,7 +2196,7 @@ _0809C888:
 	movs r0, #1
 	b _0809C8D6
 	.align 2, 0
-_0809C8D0: .4byte 0x02036FB8
+_0809C8D0: .4byte gMapHeader
 _0809C8D4:
 	movs r0, #0
 _0809C8D6:
@@ -2366,7 +2366,7 @@ GetCoordEventScriptAtMapPosition: @ 0x0809C9CC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809C9F0: .4byte 0x02036FB8
+_0809C9F0: .4byte gMapHeader
 	thumb_func_end GetCoordEventScriptAtMapPosition
 
 	thumb_func_start GetBackgroundEventAtPosition
@@ -2445,7 +2445,7 @@ dive_warp: @ 0x0809CA44
 	bl SetDiveWarpEmerge
 	b _0809CAA0
 	.align 2, 0
-_0809CA78: .4byte 0x02036FB8
+_0809CA78: .4byte gMapHeader
 _0809CA7C:
 	lsls r0, r5, #0x18
 	lsrs r0, r0, #0x18
@@ -2524,7 +2524,7 @@ TrySetDiveWarp: @ 0x0809CAC0
 	movs r0, #1
 	b _0809CB4E
 	.align 2, 0
-_0809CB18: .4byte 0x02036FB8
+_0809CB18: .4byte gMapHeader
 _0809CB1C:
 	adds r0, r5, #0
 	bl MetatileBehavior_IsDiveable
@@ -2618,6 +2618,6 @@ SetCableClubWarp: @ 0x0809CB94
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809CBD4: .4byte 0x02036FB8
+_0809CBD4: .4byte gMapHeader
 	thumb_func_end SetCableClubWarp
 

@@ -14337,7 +14337,7 @@ _0806E578: .4byte 0x02022C90
 _0806E57C: .4byte 0x00302008
 _0806E580: .4byte gEnemyParty
 _0806E584: .4byte gPlayerParty
-_0806E588: .4byte 0x02036FB8
+_0806E588: .4byte gMapHeader
 _0806E58C: .4byte sAlteringCaveWildMonHeldItems + 2
 _0806E590:
 	cmp r6, r8

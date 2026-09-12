@@ -2028,7 +2028,7 @@ InBattlePyramid: @ 0x081A9BB8
 	movs r0, #1
 	b _081A9BDE
 	.align 2, 0
-_081A9BC8: .4byte 0x02036FB8
+_081A9BC8: .4byte gMapHeader
 _081A9BCC: .4byte 0x00000169
 _081A9BD0:
 	movs r0, #0xbd
@@ -2064,7 +2064,7 @@ _081A9BFA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A9C00: .4byte 0x02036FB8
+_081A9C00: .4byte gMapHeader
 _081A9C04: .4byte 0x00000169
 	thumb_func_end InBattlePyramid_
 

@@ -1860,7 +1860,7 @@ _0811A758:
 	movs r0, #1
 	b _0811A762
 	.align 2, 0
-_0811A75C: .4byte 0x02036FB8
+_0811A75C: .4byte gMapHeader
 _0811A760:
 	movs r0, #0
 _0811A762:
@@ -2285,7 +2285,7 @@ _0811AA4C:
 	movs r0, #1
 	b _0811AA56
 	.align 2, 0
-_0811AA50: .4byte 0x02036FB8
+_0811AA50: .4byte gMapHeader
 _0811AA54:
 	movs r0, #0
 _0811AA56:

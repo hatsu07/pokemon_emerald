@@ -260,7 +260,7 @@ ShowMapNamePopUpWindow: @ 0x080D4234
 	ldr r1, [r0, #0x1c]
 	b _080D4276
 	.align 2, 0
-_080D4258: .4byte 0x02036FB8
+_080D4258: .4byte gMapHeader
 _080D425C: .4byte sBattlePyramid_MapHeaderStrings
 _080D4260:
 	mov r4, sp
@@ -331,7 +331,7 @@ _080D429C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D42F8: .4byte 0x02036FB8
+_080D42F8: .4byte gMapHeader
 	thumb_func_end ShowMapNamePopUpWindow
 
 	thumb_func_start DrawMapNamePopUpFrame
@@ -525,7 +525,7 @@ LoadMapNamePopUpWindowBg: @ 0x080D4464
 	lsrs r1, r0, #0x10
 	b _080D448E
 	.align 2, 0
-_080D4488: .4byte 0x02036FB8
+_080D4488: .4byte gMapHeader
 _080D448C:
 	movs r1, #0
 _080D448E:
@@ -565,7 +565,7 @@ _080D44D8: .4byte sMapSectionToThemeId_JP
 _080D44DC: .4byte sMapPopUp_OutlineTable
 _080D44E0: .4byte 0x0000021D
 _080D44E4: .4byte DrawMapNamePopUpFrame
-_080D44E8: .4byte 0x02036FB8
+_080D44E8: .4byte gMapHeader
 _080D44EC: .4byte sMapPopUp_Palette_Underwater
 _080D44F0:
 	lsls r0, r4, #5

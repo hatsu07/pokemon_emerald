@@ -1771,7 +1771,7 @@ _081A69A4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A69AC: .4byte 0x02036FB8
+_081A69AC: .4byte gMapHeader
 _081A69B0: .4byte 0xFFFFFEA5
 	thumb_func_end InBattleFactory
 

@@ -69,7 +69,7 @@ GetFloorId: @ 0x081D4B80
 	lsrs r0, r0, #0x18
 	bx lr
 	.align 2, 0
-_081D4B8C: .4byte 0x02036FB8
+_081D4B8C: .4byte gMapHeader
 	thumb_func_end GetFloorId
 
 	thumb_func_start GetTrainerHillOpponentClass
@@ -295,7 +295,7 @@ SetUpDataStruct: @ 0x081D4D0C
 	.align 2, 0
 _081D4D38: .4byte 0x0203CC20
 _081D4D3C: .4byte 0x00000ECC
-_081D4D40: .4byte 0x02036FB8
+_081D4D40: .4byte gMapHeader
 _081D4D44:
 	ldr r0, _081D4D5C
 	ldr r1, [r4]
@@ -940,7 +940,7 @@ GetInEReaderMode: @ 0x081D5238
 	strh r1, [r0]
 	b _081D52E2
 	.align 2, 0
-_081D5260: .4byte 0x02036FB8
+_081D5260: .4byte gMapHeader
 _081D5264: .4byte 0x000040D6
 _081D5268: .4byte 0x02037290
 _081D526C:
@@ -993,7 +993,7 @@ _081D52C8: .4byte 0x00003D6D
 _081D52CC: .4byte 0x0203CC20
 _081D52D0: .4byte 0x00003D6E
 _081D52D4: .4byte 0x02037290
-_081D52D8: .4byte 0x02036FB8
+_081D52D8: .4byte gMapHeader
 _081D52DC:
 	ldr r1, _081D52EC
 	movs r0, #0
@@ -1884,7 +1884,7 @@ _081D59FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5A08: .4byte 0x02036FB8
+_081D5A08: .4byte gMapHeader
 _081D5A0C: .4byte 0x03005B20
 	thumb_func_end GenerateTrainerHillFloorLayout
 
@@ -1907,7 +1907,7 @@ _081D5A28:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D5A30: .4byte 0x02036FB8
+_081D5A30: .4byte gMapHeader
 _081D5A34: .4byte 0xFFFFFE61
 	thumb_func_end InTrainerHill
 
@@ -1922,7 +1922,7 @@ GetCurrentTrainerHillMapId: @ 0x081D5A38
 	movs r1, #1
 	b _081D5A94
 	.align 2, 0
-_081D5A48: .4byte 0x02036FB8
+_081D5A48: .4byte gMapHeader
 _081D5A4C: .4byte 0x0000019F
 _081D5A50:
 	movs r0, #0xd0
@@ -1983,7 +1983,7 @@ _081D5AAC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D5AB4: .4byte 0x02036FB8
+_081D5AB4: .4byte gMapHeader
 _081D5AB8: .4byte 0x000001A3
 	thumb_func_end OnTrainerHillRoof
 
@@ -2013,7 +2013,7 @@ SetWarpDestinationTrainerHillFinalFloor: @ 0x081D5AD0
 	adds r0, #8
 	b _081D5B12
 	.align 2, 0
-_081D5AE4: .4byte 0x02036FB8
+_081D5AE4: .4byte gMapHeader
 _081D5AE8:
 	bl GetNumFloorsInTrainerHillChallenge
 	lsls r0, r0, #0x18

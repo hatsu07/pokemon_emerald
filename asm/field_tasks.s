@@ -1278,7 +1278,7 @@ _0809DAE8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809DAF4: .4byte 0x02036FB8
+_0809DAF4: .4byte gMapHeader
 _0809DAF8: .4byte 0x0000020E
 	thumb_func_end SetSootopolisGymCrackedIceMetatiles
 
@@ -1928,7 +1928,7 @@ _0809DFE0:
 	ldrh r1, [r2, #8]
 	b _0809E004
 	.align 2, 0
-_0809DFFC: .4byte 0x02036FD4
+_0809DFFC: .4byte gCamera
 _0809E000:
 	movs r0, #0
 	movs r1, #0

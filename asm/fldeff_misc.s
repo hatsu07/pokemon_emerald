@@ -486,7 +486,7 @@ SetCurrentSecretBase: @ 0x080FA7CC
 	bx r0
 	.align 2, 0
 _080FA7E0: .4byte 0x0203A80C
-_080FA7E4: .4byte 0x02036FB8
+_080FA7E4: .4byte gMapHeader
 	thumb_func_end SetCurrentSecretBase
 
 	thumb_func_start AdjustSecretPowerSpritePixelOffsets

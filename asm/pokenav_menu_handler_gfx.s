@@ -31,7 +31,7 @@ _081C9084:
 	movs r0, #1
 	b _081C90C8
 	.align 2, 0
-_081C90B4: .4byte 0x02036FB8
+_081C90B4: .4byte gMapHeader
 _081C90B8: .4byte 0x03005AEC
 _081C90BC: .4byte 0x000009CA
 _081C90C0:

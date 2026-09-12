@@ -332,7 +332,7 @@ LoadEventObjTemplatesFromHeader: @ 0x0808421C
 	.align 2, 0
 _0808425C: .4byte 0x03005AEC
 _08084260: .4byte 0x05000180
-_08084264: .4byte 0x02036FB8
+_08084264: .4byte gMapHeader
 	thumb_func_end LoadEventObjTemplatesFromHeader
 
 	thumb_func_start LoadSaveblockEventObjScripts
@@ -358,7 +358,7 @@ _0808427C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084290: .4byte 0x02036FB8
+_08084290: .4byte gMapHeader
 _08084294: .4byte 0x03005AEC
 	thumb_func_end LoadSaveblockEventObjScripts
 
@@ -446,7 +446,7 @@ mapdata_load_assets_to_gpu_and_full_redraw: @ 0x08084308
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808432C: .4byte 0x02036FB8
+_0808432C: .4byte gMapHeader
 	thumb_func_end mapdata_load_assets_to_gpu_and_full_redraw
 
 	thumb_func_start GetMapLayout
@@ -635,7 +635,7 @@ LoadCurrentMapData: @ 0x08084434
 	bx r0
 	.align 2, 0
 _08084478: .4byte sLastMapSectionId
-_0808447C: .4byte 0x02036FB8
+_0808447C: .4byte gMapHeader
 _08084480: .4byte 0x03005AEC
 	thumb_func_end LoadCurrentMapData
 
@@ -668,7 +668,7 @@ LoadSaveblockMapHeader: @ 0x08084484
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080844BC: .4byte 0x02036FB8
+_080844BC: .4byte gMapHeader
 _080844C0: .4byte 0x03005AEC
 	thumb_func_end LoadSaveblockMapHeader
 
@@ -700,7 +700,7 @@ SetPlayerCoordsFromWarp: @ 0x080844C4
 	b _08084534
 	.align 2, 0
 _080844F4: .4byte 0x03005AEC
-_080844F8: .4byte 0x02036FB8
+_080844F8: .4byte gMapHeader
 _080844FC:
 	ldr r1, [r4]
 	ldrh r3, [r1, #8]
@@ -736,7 +736,7 @@ _08084534:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808453C: .4byte 0x02036FB8
+_0808453C: .4byte gMapHeader
 	thumb_func_end SetPlayerCoordsFromWarp
 
 	thumb_func_start WarpIntoMap
@@ -1302,7 +1302,7 @@ GetMapConnection: @ 0x08084928
 	bne _08084944
 	b _08084958
 	.align 2, 0
-_0808493C: .4byte 0x02036FB8
+_0808493C: .4byte gMapHeader
 _08084940:
 	adds r0, r1, #0
 	b _0808495A
@@ -1490,7 +1490,7 @@ _08084AB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08084AC0: .4byte 0x02036FB8
+_08084AC0: .4byte gMapHeader
 _08084AC4: .4byte sLastMapSectionId
 	thumb_func_end LoadMapFromCameraTransition
 
@@ -1514,7 +1514,7 @@ mli0_load_map: @ 0x08084AC8
 	b _08084B0A
 	.align 2, 0
 _08084AEC: .4byte sObjectEventLoadFlag
-_08084AF0: .4byte 0x02036FB8
+_08084AF0: .4byte gMapHeader
 _08084AF4: .4byte 0x00000169
 _08084AF8:
 	bl InTrainerHill
@@ -1575,7 +1575,7 @@ _08084B68:
 	bl InitBattlePyramidMap
 	b _08084BAE
 	.align 2, 0
-_08084B8C: .4byte 0x02036FB8
+_08084B8C: .4byte gMapHeader
 _08084B90: .4byte 0x03005AEC
 _08084B94: .4byte 0x00000888
 _08084B98: .4byte 0x00000169
@@ -1899,7 +1899,7 @@ Overworld_IsBikingAllowed: @ 0x08084DDC
 	movs r0, #1
 	b _08084DF6
 	.align 2, 0
-_08084DF0: .4byte 0x02036FB8
+_08084DF0: .4byte gMapHeader
 _08084DF4:
 	movs r0, #0
 _08084DF6:
@@ -1921,7 +1921,7 @@ SetDefaultFlashLevel: @ 0x08084DFC
 	strb r1, [r0]
 	b _08084E46
 	.align 2, 0
-_08084E10: .4byte 0x02036FB8
+_08084E10: .4byte gMapHeader
 _08084E14: .4byte 0x03005AEC
 _08084E18:
 	ldr r0, _08084E30
@@ -2002,7 +2002,7 @@ SetCurrentMapLayout: @ 0x08084E8C
 	bx r0
 	.align 2, 0
 _08084EA0: .4byte 0x03005AEC
-_08084EA4: .4byte 0x02036FB8
+_08084EA4: .4byte gMapHeader
 	thumb_func_end SetCurrentMapLayout
 
 	thumb_func_start SetObjectEventLoadFlag
@@ -3708,7 +3708,7 @@ _08085B8A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08085B94: .4byte 0x02036FB8
+_08085B94: .4byte gMapHeader
 	thumb_func_end FieldCB_FadeTryShowMapPopup
 
 	thumb_func_start CB2_ContinueSavedGame
@@ -3736,7 +3736,7 @@ _08085BB2:
 	b _08085BEE
 	.align 2, 0
 _08085BD0: .4byte 0x03005F50
-_08085BD4: .4byte 0x02036FB8
+_08085BD4: .4byte gMapHeader
 _08085BD8: .4byte 0x00000169
 _08085BDC:
 	cmp r4, #0
@@ -3760,7 +3760,7 @@ _08085BEE:
 	bl InitBattlePyramidMap
 	b _08085C22
 	.align 2, 0
-_08085C0C: .4byte 0x02036FB8
+_08085C0C: .4byte gMapHeader
 _08085C10: .4byte 0x00000169
 _08085C14:
 	cmp r4, #0
@@ -3979,14 +3979,14 @@ _08085D74: .4byte .Lmap_loading_iteration_3_JumpTable
 	bl copy_map_tileset1_to_vram
 	b _08085E6A
 	.align 2, 0
-_08085E08: .4byte 0x02036FB8
+_08085E08: .4byte gMapHeader
 .Lmap_loading_iteration_3_Case7:
 	ldr r0, _08085E18
 	ldr r0, [r0]
 	bl copy_map_tileset2_to_vram
 	b _08085E6A
 	.align 2, 0
-_08085E18: .4byte 0x02036FB8
+_08085E18: .4byte gMapHeader
 .Lmap_loading_iteration_3_Case8:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -3998,7 +3998,7 @@ _08085E18: .4byte 0x02036FB8
 	bl apply_map_tileset1_tileset2_palette
 	b _08085E6A
 	.align 2, 0
-_08085E34: .4byte 0x02036FB8
+_08085E34: .4byte gMapHeader
 .Lmap_loading_iteration_3_Case9:
 	bl DrawWholeMapView
 	b _08085E6A
@@ -4102,14 +4102,14 @@ _08085E98: .4byte .Lload_map_stuff_JumpTable
 	bl copy_map_tileset1_to_vram
 	b _08085F86
 	.align 2, 0
-_08085F1C: .4byte 0x02036FB8
+_08085F1C: .4byte gMapHeader
 .Lload_map_stuff_Case7:
 	ldr r0, _08085F2C
 	ldr r0, [r0]
 	bl copy_map_tileset2_to_vram
 	b _08085F86
 	.align 2, 0
-_08085F2C: .4byte 0x02036FB8
+_08085F2C: .4byte gMapHeader
 .Lload_map_stuff_Case8:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -4121,7 +4121,7 @@ _08085F2C: .4byte 0x02036FB8
 	bl apply_map_tileset1_tileset2_palette
 	b _08085F86
 	.align 2, 0
-_08085F48: .4byte 0x02036FB8
+_08085F48: .4byte gMapHeader
 .Lload_map_stuff_Case9:
 	bl DrawWholeMapView
 	b _08085F86
@@ -4143,7 +4143,7 @@ _08085F48: .4byte 0x02036FB8
 	bl ShowMapNamePopup
 	b _08085F86
 	.align 2, 0
-_08085F78: .4byte 0x02036FB8
+_08085F78: .4byte gMapHeader
 .Lload_map_stuff_Case12:
 	bl map_post_load_hook_exec
 	lsls r0, r0, #0x18
@@ -4277,14 +4277,14 @@ _08086014: .4byte .Lmap_loading_iteration_2_link_JumpTable
 	bl copy_map_tileset1_to_vram
 	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
-_08086094: .4byte 0x02036FB8
+_08086094: .4byte gMapHeader
 .Lmap_loading_iteration_2_link_Case6:
 	ldr r0, _080860A4
 	ldr r0, [r0]
 	bl copy_map_tileset2_to_vram
 	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
-_080860A4: .4byte 0x02036FB8
+_080860A4: .4byte gMapHeader
 .Lmap_loading_iteration_2_link_Case7:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -4296,7 +4296,7 @@ _080860A4: .4byte 0x02036FB8
 	bl apply_map_tileset1_tileset2_palette
 	b .Lmap_loading_iteration_2_link_Case10
 	.align 2, 0
-_080860C0: .4byte 0x02036FB8
+_080860C0: .4byte gMapHeader
 .Lmap_loading_iteration_2_link_Case8:
 	bl DrawWholeMapView
 	b .Lmap_loading_iteration_2_link_Case10

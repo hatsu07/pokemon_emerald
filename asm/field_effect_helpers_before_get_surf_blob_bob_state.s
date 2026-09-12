@@ -929,7 +929,7 @@ _0815452C:
 	bl FieldEffectStop
 	b _08154584
 	.align 2, 0
-_08154538: .4byte 0x02036FD4
+_08154538: .4byte gCamera
 _0815453C: .4byte 0x03005AEC
 _08154540:
 	mov r0, sp
@@ -1280,7 +1280,7 @@ _081547DC:
 	bl FieldEffectStop
 	b _08154826
 	.align 2, 0
-_081547E8: .4byte 0x02036FD4
+_081547E8: .4byte gCamera
 _081547EC: .4byte 0x03005AEC
 _081547F0:
 	mov r0, sp

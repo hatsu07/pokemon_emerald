@@ -83,7 +83,7 @@ _080B4078:
 	b _080B40CC
 	.align 2, 0
 _080B40A4: .4byte gRoute119FeebasWaterTileSections
-_080B40A8: .4byte 0x02036FB8
+_080B40A8: .4byte gMapHeader
 _080B40AC:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -999,7 +999,7 @@ _080B4758:
 	movs r0, #0
 	b _080B4774
 	.align 2, 0
-_080B475C: .4byte 0x02036FB8
+_080B475C: .4byte gMapHeader
 _080B4760:
 	mov r0, sp
 	ldrb r0, [r0]
@@ -1239,7 +1239,7 @@ _080B48F2:
 	b _080B496C
 	.align 2, 0
 _080B4934: .4byte gPlayerParty
-_080B4938: .4byte 0x02036FB8
+_080B4938: .4byte gMapHeader
 _080B493C: .4byte 0x00000169
 _080B4940:
 	cmp r0, #0x23
@@ -1417,7 +1417,7 @@ _080B4A70:
 	.align 2, 0
 _080B4A78: .4byte 0x020388A0
 _080B4A7C: .4byte 0x0000FFFF
-_080B4A80: .4byte 0x02036FB8
+_080B4A80: .4byte gMapHeader
 _080B4A84: .4byte gBattlePikeWildMonHeaders
 _080B4A88:
 	ldr r0, _080B4AE4
@@ -1749,7 +1749,7 @@ _080B4D22:
 	b _080B4E4C
 	.align 2, 0
 _080B4D30: .4byte 0x0000FFFF
-_080B4D34: .4byte 0x02036FB8
+_080B4D34: .4byte gMapHeader
 _080B4D38: .4byte gBattlePikeWildMonHeaders
 _080B4D3C:
 	ldr r0, _080B4D74

@@ -687,7 +687,7 @@ GetMatchCallMessageText: @ 0x081CA71C
 	ldr r0, _081CA744
 	b _081CA772
 	.align 2, 0
-_081CA740: .4byte 0x02036FB8
+_081CA740: .4byte gMapHeader
 _081CA744: .4byte gText_MatchCallCantBeMadeHere
 _081CA748:
 	lsls r0, r5, #2
@@ -1033,7 +1033,7 @@ ShouldDoNearbyMessage: @ 0x081CA974
 	ldrb r0, [r0]
 	b _081CA9EA
 	.align 2, 0
-_081CA9B0: .4byte 0x02036FB8
+_081CA9B0: .4byte gMapHeader
 _081CA9B4: .4byte 0x03005AEC
 _081CA9B8: .4byte 0x000009CA
 _081CA9BC:
@@ -1063,7 +1063,7 @@ _081CA9EA:
 	movs r0, #1
 	b _081CA9FE
 	.align 2, 0
-_081CA9F4: .4byte 0x02036FB8
+_081CA9F4: .4byte gMapHeader
 _081CA9F8: .4byte 0x0000086B
 _081CA9FC:
 	movs r0, #0

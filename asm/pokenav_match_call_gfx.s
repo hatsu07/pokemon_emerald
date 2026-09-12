@@ -2402,7 +2402,7 @@ _081CBC4C:
 	ldr r0, _081CBC64
 	b _081CBC6A
 	.align 2, 0
-_081CBC60: .4byte 0x02036FB8
+_081CBC60: .4byte gMapHeader
 _081CBC64: .4byte HandleRegionMapInput
 _081CBC68:
 	ldr r0, _081CBC74

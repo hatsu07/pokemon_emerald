@@ -594,7 +594,7 @@ ItemUseOnFieldCB_Itemfinder: @ 0x080FDD0C
 	str r0, [r1]
 	b _080FDD4A
 	.align 2, 0
-_080FDD34: .4byte 0x02036FB8
+_080FDD34: .4byte gMapHeader
 _080FDD38: .4byte 0x03005B60
 _080FDD3C: .4byte Task_UseItemfinder
 _080FDD40:
@@ -946,7 +946,7 @@ _080FDFC0:
 	ldr r0, [r0, #4]
 	b _080FDFF2
 	.align 2, 0
-_080FDFD4: .4byte 0x02036FB8
+_080FDFD4: .4byte gMapHeader
 _080FDFD8:
 	ldr r0, [r3]
 	ldr r0, [r0]
@@ -971,7 +971,7 @@ _080FDFF6:
 	lsrs r2, r0, #0x10
 	b _080FE004
 	.align 2, 0
-_080FDFFC: .4byte 0x02036FB8
+_080FDFFC: .4byte gMapHeader
 _080FE000:
 	movs r0, #0
 	b _080FE016
@@ -1133,7 +1133,7 @@ _080FE120:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE130: .4byte 0x02036FB8
+_080FE130: .4byte gMapHeader
 	thumb_func_end CheckForHiddenItemsInMapConnection
 
 	thumb_func_start SetDistanceOfClosestHiddenItem
@@ -2454,7 +2454,7 @@ CanUseEscapeRopeOnCurrMap: @ 0x080FEB64
 	movs r0, #0
 	b _080FEB7E
 	.align 2, 0
-_080FEB78: .4byte 0x02036FB8
+_080FEB78: .4byte gMapHeader
 _080FEB7C:
 	movs r0, #1
 _080FEB7E:

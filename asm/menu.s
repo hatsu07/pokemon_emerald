@@ -6703,7 +6703,7 @@ _0819A09C: .4byte 0x03005AF0
 	bl GetMapNameGeneric
 	b _0819A0DE
 	.align 2, 0
-_0819A0AC: .4byte 0x02036FB8
+_0819A0AC: .4byte gMapHeader
 .LBufferSaveMenuText_Case4:
 	ldr r4, _0819A0E4
 	movs r6, #0

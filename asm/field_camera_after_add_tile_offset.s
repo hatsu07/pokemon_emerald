@@ -114,7 +114,7 @@ DrawWholeMapView: @ 0x08089598
 	bx r0
 	.align 2, 0
 _080895B8: .4byte 0x03005AEC
-_080895BC: .4byte 0x02036FB8
+_080895BC: .4byte gMapHeader
 _080895C0: .4byte 0x03000E20
 	thumb_func_end DrawWholeMapView
 
@@ -228,7 +228,7 @@ _08089684:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089690: .4byte 0x02036FB8
+_08089690: .4byte gMapHeader
 	thumb_func_end RedrawMapSlicesForCameraUpdate
 
 	thumb_func_start RedrawMapSliceNorth
@@ -462,7 +462,7 @@ _08089830:
 	bx r0
 	.align 2, 0
 _08089838: .4byte 0x03000E20
-_0808983C: .4byte 0x02036FB8
+_0808983C: .4byte gMapHeader
 	thumb_func_end CurrentMapDrawMetatileAt
 
 	thumb_func_start DrawDoorMetatileAt

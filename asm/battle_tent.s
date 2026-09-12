@@ -677,7 +677,7 @@ _081B9B52:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B9B58: .4byte 0x02036FB8
+_081B9B58: .4byte gMapHeader
 _081B9B5C: .4byte 0xFFFFFE7F
 	thumb_func_end InSlateportBattleTent
 

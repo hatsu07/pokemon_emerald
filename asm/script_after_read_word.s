@@ -195,7 +195,7 @@ _08098924:
 	movs r0, #0
 	b _0809894A
 	.align 2, 0
-_08098928: .4byte 0x02036FB8
+_08098928: .4byte gMapHeader
 _0809892C:
 	cmp r0, r1
 	beq _08098934

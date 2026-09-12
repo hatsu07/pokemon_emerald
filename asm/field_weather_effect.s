@@ -5448,7 +5448,7 @@ SetSav1WeatherFromCurrMapHeader: @ 0x080AE6B8
 	bx r0
 	.align 2, 0
 _080AE6E4: .4byte 0x03005AEC
-_080AE6E8: .4byte 0x02036FB8
+_080AE6E8: .4byte gMapHeader
 	thumb_func_end SetSav1WeatherFromCurrMapHeader
 
 	thumb_func_start SetWeather

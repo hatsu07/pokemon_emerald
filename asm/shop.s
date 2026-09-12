@@ -1401,7 +1401,7 @@ _080DFB02:
 	lsrs r5, r0, #0x18
 	b _080DFB4E
 	.align 2, 0
-_080DFB48: .4byte 0x02036FB8
+_080DFB48: .4byte gMapHeader
 _080DFB4C:
 	movs r5, #1
 _080DFB4E:

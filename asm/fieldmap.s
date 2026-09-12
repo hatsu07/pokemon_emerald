@@ -27,7 +27,7 @@ InitMap: @ 0x080876B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080876D4: .4byte 0x02036FB8
+_080876D4: .4byte gMapHeader
 	thumb_func_end InitMap
 
 	thumb_func_start InitMapFromSavedGame
@@ -50,7 +50,7 @@ InitMapFromSavedGame: @ 0x080876D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087708: .4byte 0x02036FB8
+_08087708: .4byte gMapHeader
 _0808770C: .4byte 0x03005B20
 	thumb_func_end InitMapFromSavedGame
 
@@ -77,7 +77,7 @@ InitBattlePyramidMap: @ 0x08087710
 	bx r0
 	.align 2, 0
 _0808773C: .4byte 0x03FF03FF
-_08087740: .4byte 0x02031FB8
+_08087740: .4byte sBackupMapData
 _08087744: .4byte 0x01001400
 	thumb_func_end InitBattlePyramidMap
 
@@ -100,7 +100,7 @@ InitTrainerHillMap: @ 0x08087748
 	bx r0
 	.align 2, 0
 _0808776C: .4byte 0x03FF03FF
-_08087770: .4byte 0x02031FB8
+_08087770: .4byte sBackupMapData
 _08087774: .4byte 0x01001400
 	thumb_func_end InitTrainerHillMap
 
@@ -143,7 +143,7 @@ _080877BA:
 	bx r0
 	.align 2, 0
 _080877C4: .4byte 0x03FF03FF
-_080877C8: .4byte 0x02031FB8
+_080877C8: .4byte sBackupMapData
 _080877CC: .4byte 0x01001400
 _080877D0: .4byte 0x03005B20
 	thumb_func_end InitMapLayoutData
@@ -228,7 +228,7 @@ _0808784A:
 	beq _08087876
 	b _080878A8
 	.align 2, 0
-_08087864: .4byte 0x02036FE0
+_08087864: .4byte sMapConnectionFlags
 _08087868: .4byte 0x0845F318
 _0808786C:
 	cmp r0, #3
@@ -600,7 +600,7 @@ _08087AFA:
 	lsrs r0, r1, #0xc
 	b _08087B0E
 	.align 2, 0
-_08087B04: .4byte 0x02036FB8
+_08087B04: .4byte gMapHeader
 _08087B08: .4byte 0x000003FF
 _08087B0C:
 	movs r0, #0
@@ -664,7 +664,7 @@ _08087B66:
 	lsrs r0, r1, #0xa
 	b _08087B82
 	.align 2, 0
-_08087B78: .4byte 0x02036FB8
+_08087B78: .4byte gMapHeader
 _08087B7C: .4byte 0x000003FF
 _08087B80:
 	movs r0, #1
@@ -727,7 +727,7 @@ _08087BDC:
 	adds r0, r4, #0
 	b _08087C14
 	.align 2, 0
-_08087BE8: .4byte 0x02036FB8
+_08087BE8: .4byte gMapHeader
 _08087BEC: .4byte 0x000003FF
 _08087BF0:
 	ldr r0, _08087C1C
@@ -753,7 +753,7 @@ _08087C14:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08087C1C: .4byte 0x02036FB8
+_08087C1C: .4byte gMapHeader
 	thumb_func_end MapGridGetMetatileIdAt
 
 	thumb_func_start MapGridGetMetatileBehaviorAt
@@ -874,7 +874,7 @@ GetBehaviorByMetatileId: @ 0x08087CD4
 	b _08087D16
 	.align 2, 0
 _08087CF0: .4byte 0x000001FF
-_08087CF4: .4byte 0x02036FB8
+_08087CF4: .4byte gMapHeader
 _08087CF8:
 	ldr r0, _08087D04
 	cmp r2, r0
@@ -898,7 +898,7 @@ _08087D1A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08087D20: .4byte 0x02036FB8
+_08087D20: .4byte gMapHeader
 _08087D24: .4byte 0xFFFFFC00
 	thumb_func_end GetBehaviorByMetatileId
 
@@ -963,7 +963,7 @@ _08087D84:
 	.align 2, 0
 _08087D90: .4byte 0x03005AEC
 _08087D94: .4byte 0x03005B20
-_08087D98: .4byte 0x02031FB8
+_08087D98: .4byte sBackupMapData
 	thumb_func_end save_serialize_map
 
 	thumb_func_start SavedMapViewIsEmpty
@@ -1175,8 +1175,8 @@ _08087F10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087F20: .4byte 0x02036FB8
-_08087F24: .4byte 0x02031FB8
+_08087F20: .4byte gMapHeader
+_08087F24: .4byte sBackupMapData
 	thumb_func_end LoadSavedMapView
 
 	thumb_func_start MoveMapViewToBackup
@@ -1295,7 +1295,7 @@ _08087FE6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08087FFC: .4byte 0x02031FB8
+_08087FFC: .4byte sBackupMapData
 	thumb_func_end MoveMapViewToBackup
 
 	thumb_func_start GetMapBorderIdAt
@@ -1364,10 +1364,10 @@ _08088064:
 	movs r0, #4
 	b _080880E6
 	.align 2, 0
-_08088080: .4byte 0x02036FB8
+_08088080: .4byte gMapHeader
 _08088084: .4byte 0x000003FF
 _08088088: .4byte 0x03005B20
-_0808808C: .4byte 0x02036FE0
+_0808808C: .4byte sMapConnectionFlags
 _08088090:
 	cmp r4, #6
 	bgt _080880A8
@@ -1380,7 +1380,7 @@ _08088090:
 	movs r0, #3
 	b _080880E6
 	.align 2, 0
-_080880A4: .4byte 0x02036FE0
+_080880A4: .4byte sMapConnectionFlags
 _080880A8:
 	ldr r0, [r1, #4]
 	subs r0, #7
@@ -1395,7 +1395,7 @@ _080880A8:
 	movs r0, #1
 	b _080880E6
 	.align 2, 0
-_080880C0: .4byte 0x02036FE0
+_080880C0: .4byte sMapConnectionFlags
 _080880C4:
 	cmp r5, #6
 	bgt _080880E4
@@ -1410,7 +1410,7 @@ _080880D4:
 	rsbs r0, r0, #0
 	b _080880E6
 	.align 2, 0
-_080880DC: .4byte 0x02036FE0
+_080880DC: .4byte sMapConnectionFlags
 _080880E0:
 	movs r0, #2
 	b _080880E6
@@ -1590,7 +1590,7 @@ CameraMove: @ 0x080881E0
 	strh r0, [r1, #2]
 	b _08088296
 	.align 2, 0
-_08088220: .4byte 0x02036FD4
+_08088220: .4byte gCamera
 _08088224: .4byte 0x03005AEC
 _08088228:
 	bl save_serialize_map
@@ -1656,7 +1656,7 @@ _08088296:
 	bx r1
 	.align 2, 0
 _080882AC: .4byte 0x03005AEC
-_080882B0: .4byte 0x02036FD4
+_080882B0: .4byte gCamera
 	thumb_func_end CameraMove
 
 	thumb_func_start GetIncomingConnection
@@ -1692,7 +1692,7 @@ _080882D2:
 	adds r0, r4, #0
 	b _080882FE
 	.align 2, 0
-_080882F0: .4byte 0x02036FB8
+_080882F0: .4byte gMapHeader
 _080882F4:
 	adds r5, #1
 	adds r4, #0xc
@@ -1737,7 +1737,7 @@ IsPosInIncomingConnectingMap: @ 0x0808830C
 	adds r0, r7, #0
 	b _08088356
 	.align 2, 0
-_08088340: .4byte 0x02036FB8
+_08088340: .4byte gMapHeader
 _08088344:
 	cmp r6, #4
 	bgt _08088364
@@ -1754,7 +1754,7 @@ _08088356:
 	lsrs r0, r0, #0x18
 	b _08088366
 	.align 2, 0
-_08088360: .4byte 0x02036FB8
+_08088360: .4byte gMapHeader
 _08088364:
 	movs r0, #0
 _08088366:
@@ -1865,7 +1865,7 @@ GetMapConnectionAtPos: @ 0x080883F0
 	bne _08088418
 	b _0808848E
 	.align 2, 0
-_08088410: .4byte 0x02036FB8
+_08088410: .4byte gMapHeader
 _08088414:
 	adds r0, r4, #0
 	b _08088490

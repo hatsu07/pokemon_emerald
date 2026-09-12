@@ -107,7 +107,7 @@ _08135526:
 	.align 2, 0
 _08135544: .4byte 0x02037230
 _08135548: .4byte 0x02036FF0
-_0813554C: .4byte 0x02036FB8
+_0813554C: .4byte gMapHeader
 _08135550: .4byte 0x03005B60
 _08135554: .4byte Task_DoFieldMove_WaitForMon
 _08135558:

@@ -47,7 +47,7 @@ _081371C2:
 	movs r0, #1
 	b _081371E2
 	.align 2, 0
-_081371C8: .4byte 0x02036FB8
+_081371C8: .4byte gMapHeader
 _081371CC: .4byte 0x00000888
 _081371D0: .4byte 0x03005B10
 _081371D4: .4byte FieldCallback_PrepareFadeInFromMenu

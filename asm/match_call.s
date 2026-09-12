@@ -159,7 +159,7 @@ _08195B30:
 	movs r0, #0
 	b _08195B3A
 	.align 2, 0
-_08195B34: .4byte 0x02036FB8
+_08195B34: .4byte gMapHeader
 _08195B38:
 	movs r0, #1
 _08195B3A:
@@ -233,7 +233,7 @@ _08195BB8:
 	b _08195BC6
 	.align 2, 0
 _08195BBC: .4byte 0x0203CA4C
-_08195BC0: .4byte 0x02036FB8
+_08195BC0: .4byte gMapHeader
 _08195BC4:
 	movs r0, #1
 _08195BC6:
@@ -1292,7 +1292,7 @@ SelectMatchCallMessage: @ 0x081963AC
 	b _08196430
 	.align 2, 0
 _081963E4: .4byte 0x0203CA54
-_081963E8: .4byte 0x02036FB8
+_081963E8: .4byte gMapHeader
 _081963EC:
 	adds r0, r5, #0
 	bl ShouldTrainerRequestBattle

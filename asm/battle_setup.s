@@ -745,7 +745,7 @@ _080B0512:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080B0534: .4byte 0x02036FB8
+_080B0534: .4byte gMapHeader
 _080B0538: .4byte .LBattleSetup_GetTerrainId_JumpTable
 .LBattleSetup_GetTerrainId_JumpTable: @ jump table
 	.4byte .LBattleSetup_GetTerrainId_Case0_1_2_6 @ case 0
@@ -898,7 +898,7 @@ _080B0650:
 	movs r0, #0
 	b _080B067A
 	.align 2, 0
-_080B0670: .4byte 0x02036FB8
+_080B0670: .4byte gMapHeader
 _080B0674:
 	movs r0, #1
 	b _080B067A

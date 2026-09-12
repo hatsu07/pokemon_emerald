@@ -1657,7 +1657,7 @@ _08123962:
 	b _08123ACA
 	.align 2, 0
 _0812396C: .4byte 0x02039E10
-_08123970: .4byte 0x02036FB8
+_08123970: .4byte gMapHeader
 _08123974: .4byte 0x03005AEC
 .LRegionMap_InitializeStateBasedOnPlayerLocation_Case3_6:
 	ldr r2, _081239C8
@@ -1699,7 +1699,7 @@ _08123974: .4byte 0x03005AEC
 	ldrh r3, [r0, #0x2a]
 	b _08123ACA
 	.align 2, 0
-_081239C8: .4byte 0x02036FB8
+_081239C8: .4byte gMapHeader
 _081239CC: .4byte 0x03005AEC
 _081239D0: .4byte 0x02039E10
 _081239D4:
@@ -1774,7 +1774,7 @@ _08123A30: .4byte 0x02039E10
 	b _08123A96
 	.align 2, 0
 _08123A64: .4byte 0x02039E10
-_08123A68: .4byte 0x02036FB8
+_08123A68: .4byte gMapHeader
 _08123A6C: .4byte 0x03005AEC
 _08123A70:
 	ldr r0, _08123AB0
@@ -2959,7 +2959,7 @@ _081242F8: .4byte sRegionMapPlayerIconOam
 _081242FC: .4byte sRegionMapPlayerIconAnimTable
 _08124300: .4byte gDummySpriteAffineAnimTable
 _08124304: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08124308: .4byte 0x02036FB8
+_08124308: .4byte gMapHeader
 _0812430C: .4byte 0x02039E10
 _08124310:
 	ldr r0, _08124378

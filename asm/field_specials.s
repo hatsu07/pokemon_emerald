@@ -576,7 +576,7 @@ _0813817A:
 	movs r0, #0
 	b _0813818A
 	.align 2, 0
-_08138180: .4byte 0x02036FB8
+_08138180: .4byte gMapHeader
 _08138184: .4byte 0x000040F2
 _08138188:
 	movs r0, #1
@@ -616,7 +616,7 @@ _081381C2:
 	movs r0, #0
 	b _081381D2
 	.align 2, 0
-_081381C8: .4byte 0x02036FB8
+_081381C8: .4byte gMapHeader
 _081381CC: .4byte 0x000040F3
 _081381D0:
 	movs r0, #1
@@ -656,7 +656,7 @@ _0813820A:
 	movs r0, #0
 	b _0813821A
 	.align 2, 0
-_08138210: .4byte 0x02036FB8
+_08138210: .4byte gMapHeader
 _08138214: .4byte 0x000040F5
 _08138218:
 	movs r0, #1
@@ -696,7 +696,7 @@ _08138252:
 	movs r0, #0
 	b _08138262
 	.align 2, 0
-_08138258: .4byte 0x02036FB8
+_08138258: .4byte gMapHeader
 _0813825C: .4byte 0x000040F4
 _08138260:
 	movs r0, #1
@@ -736,7 +736,7 @@ _0813829A:
 	movs r0, #0
 	b _081382AA
 	.align 2, 0
-_081382A0: .4byte 0x02036FB8
+_081382A0: .4byte gMapHeader
 _081382A4: .4byte 0x000040F6
 _081382A8:
 	movs r0, #1

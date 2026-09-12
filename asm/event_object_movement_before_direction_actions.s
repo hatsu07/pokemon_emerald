@@ -519,7 +519,7 @@ Unref_TryInitLocalEventObject: @ 0x0808D0EC
 	lsrs r6, r0, #0x18
 	b _0808D13A
 	.align 2, 0
-_0808D114: .4byte 0x02036FB8
+_0808D114: .4byte gMapHeader
 _0808D118:
 	bl InTrainerHill
 	cmp r0, #0
@@ -1601,7 +1601,7 @@ TrySpawnEventObjects: @ 0x0808D8F0
 	lsrs r6, r0, #0x18
 	b _0808D960
 	.align 2, 0
-_0808D948: .4byte 0x02036FB8
+_0808D948: .4byte gMapHeader
 _0808D94C: .4byte 0x03005AEC
 _0808D950:
 	bl InTrainerHill
@@ -3317,7 +3317,7 @@ _0808E5D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E5E0: .4byte 0x02036FD4
+_0808E5E0: .4byte gCamera
 _0808E5E4: .4byte 0x02036FF0
 	thumb_func_end UpdateEventObjectCoordsForCameraUpdate
 
@@ -4033,7 +4033,7 @@ GetEventObjectTemplateByLocalIdAndMap: @ 0x0808EA98
 	b _0808EADC
 	.align 2, 0
 _0808EAC8: .4byte 0x03005AEC
-_0808EACC: .4byte 0x02036FB8
+_0808EACC: .4byte gMapHeader
 _0808EAD0:
 	adds r0, r2, #0
 	adds r1, r3, #0

@@ -211,7 +211,7 @@ _080A0396:
 _080A039C: .4byte 0x03000F36
 _080A03A0: .4byte 0x03000F38
 _080A03A4: .4byte 0x03000F40
-_080A03A8: .4byte 0x02036FB8
+_080A03A8: .4byte gMapHeader
 	thumb_func_end _InitPrimaryTilesetAnimation
 
 	thumb_func_start _InitSecondaryTilesetAnimation
@@ -241,7 +241,7 @@ _080A03D2:
 _080A03D8: .4byte 0x03000F3A
 _080A03DC: .4byte 0x03000F3C
 _080A03E0: .4byte 0x03000F44
-_080A03E4: .4byte 0x02036FB8
+_080A03E4: .4byte gMapHeader
 	thumb_func_end _InitSecondaryTilesetAnimation
 
 	thumb_func_start InitTilesetAnim_General

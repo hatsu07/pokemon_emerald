@@ -2753,7 +2753,7 @@ _08127E56:
 	bl TryOverrideEventObjectTemplateCoords
 	b _08127EFA
 	.align 2, 0
-_08127ECC: .4byte 0x02036FB8
+_08127ECC: .4byte gMapHeader
 _08127ED0: .4byte 0x02037282
 _08127ED4: .4byte 0x02037284
 _08127ED8: .4byte 0x03005AEC
@@ -4234,7 +4234,7 @@ _08128A78: .4byte 0x0203A702
 _08128A7C: .4byte SecretBase_EventScript_InitDecorationPlacement
 _08128A80: .4byte 0x020205AC
 _08128A84: .4byte 0x0203A704
-_08128A88: .4byte 0x02036FB8
+_08128A88: .4byte gMapHeader
 	thumb_func_end PlaceDecoration
 
 	thumb_func_start PlaceDecoration_
@@ -4603,7 +4603,7 @@ _08128D42:
 	movs r0, #0
 	b _08128D8E
 	.align 2, 0
-_08128D48: .4byte 0x02036FB8
+_08128D48: .4byte gMapHeader
 _08128D4C:
 	ldrb r0, [r3]
 	cmp r0, #3
@@ -4638,7 +4638,7 @@ _08128D82:
 	movs r0, #0
 	b _08128D8E
 	.align 2, 0
-_08128D88: .4byte 0x02036FB8
+_08128D88: .4byte gMapHeader
 _08128D8C:
 	movs r0, #1
 _08128D8E:
@@ -5967,7 +5967,7 @@ _08129782:
 _08129788: .4byte gDecorations
 _0812978C: .4byte 0x02039E48
 _08129790: .4byte 0x0203A710
-_08129794: .4byte 0x02036FB8
+_08129794: .4byte gMapHeader
 	thumb_func_end PutAwayDecorationIteration
 
 	thumb_func_start GetObjectEventLocalIdByFlag
@@ -5996,7 +5996,7 @@ _081297B0:
 	strh r0, [r6]
 	b _081297DC
 	.align 2, 0
-_081297C4: .4byte 0x02036FB8
+_081297C4: .4byte gMapHeader
 _081297C8: .4byte 0x02037280
 _081297CC: .4byte 0x02037282
 _081297D0:
@@ -6137,7 +6137,7 @@ _081298AE:
 _081298C8: .4byte 0x0203A710
 _081298CC: .4byte 0x02039E48
 _081298D0: .4byte gDecorations
-_081298D4: .4byte 0x02036FB8
+_081298D4: .4byte gMapHeader
 _081298D8: .4byte 0x0203A790
 	thumb_func_end ClearRearrangementNonSprites
 
@@ -6227,7 +6227,7 @@ _08129984:
 _0812998C: .4byte 0x02021C7C
 _08129990: .4byte gText_DecorationReturnedToPC
 _08129994: .4byte ContinuePuttingAwayDecorationsPrompt
-_08129998: .4byte 0x02036FB8
+_08129998: .4byte gMapHeader
 	thumb_func_end Task_PutAwayDecoration
 
 	thumb_func_start HasDecorationsInUse

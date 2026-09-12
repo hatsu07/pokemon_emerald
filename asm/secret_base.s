@@ -309,7 +309,7 @@ _080E997E:
 	strh r0, [r2]
 	b _080E99C8
 	.align 2, 0
-_080E99A0: .4byte 0x02036FB8
+_080E99A0: .4byte gMapHeader
 _080E99A4: .4byte 0x000003FF
 _080E99A8:
 	adds r0, r3, #1
@@ -542,7 +542,7 @@ _080E9B58: .4byte 0x00001A9E
 _080E9B5C: .4byte 0x00001A9D
 _080E9B60: .4byte 0x00001AA9
 _080E9B64: .4byte 0x00004026
-_080E9B68: .4byte 0x02036FB8
+_080E9B68: .4byte gMapHeader
 	thumb_func_end SetPlayerSecretBase
 
 	thumb_func_start SetOccupiedSecretBaseEntranceMetatiles
@@ -786,7 +786,7 @@ SecretBaseMapPopupEnabled: @ 0x080E9D28
 	movs r0, #0
 	b _080E9D4E
 	.align 2, 0
-_080E9D44: .4byte 0x02036FB8
+_080E9D44: .4byte gMapHeader
 _080E9D48: .4byte 0x00004097
 _080E9D4C:
 	movs r0, #1
@@ -1340,7 +1340,7 @@ _080EA0FE:
 	b _080EA1EC
 	.align 2, 0
 _080EA1B0: .4byte gDecorations
-_080EA1B4: .4byte 0x02036FB8
+_080EA1B4: .4byte gMapHeader
 _080EA1B8: .4byte 0x02037280
 _080EA1BC: .4byte 0x02037284
 _080EA1C0: .4byte 0x02037286
@@ -1431,7 +1431,7 @@ _080EA264:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA26C: .4byte 0x02036FB8
+_080EA26C: .4byte gMapHeader
 _080EA270: .4byte 0x03005AEC
 	thumb_func_end HideSecretBaseDecorationSprites
 
@@ -2054,7 +2054,7 @@ ClosePlayerSecretBaseEntrance: @ 0x080EA730
 	movs r6, #0
 	b _080EA7C2
 	.align 2, 0
-_080EA73C: .4byte 0x02036FB8
+_080EA73C: .4byte gMapHeader
 _080EA740:
 	ldr r2, [r4, #0x10]
 	lsls r1, r6, #1
