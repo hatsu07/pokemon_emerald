@@ -72,7 +72,7 @@ _08168230: .4byte 0x02023D0C
 _08168234: .4byte gBitTable
 _08168238: .4byte 0x02023D08
 _0816823C: .4byte 0x02022D08
-_08168240: .4byte 0x085C0AA4
+_08168240: .4byte sWallyBufferCommands
 _08168244:
 	bl WallyBufferExecCompleted
 _08168248:

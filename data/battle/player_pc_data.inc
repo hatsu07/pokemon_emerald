@@ -30,6 +30,10 @@
 	.byte 0x00, 0x00, 0x00
 	.include "data/pokeblock/use_screen_tables.inc"
 
+	@ src/battle_controller_wally.c sWallyBufferCommands
+	@ 57 controller command handlers; exact JP pointer order preserved.
+	.globl sWallyBufferCommands
+sWallyBufferCommands: @ 0x085C0AA4
 	.4byte WallyHandleGetMonData
 	.4byte BattleControllerWally_WallyHandleGetRawMonData
 	.4byte WallyHandleSetMonData
