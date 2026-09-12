@@ -3202,7 +3202,7 @@ _08013AE6:
 	bl SendBlock
 	b _08013BC4
 	.align 2, 0
-_08013B00: .4byte 0x02024190
+_08013B00: .4byte gPlayerParty
 _08013B04:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
@@ -3225,7 +3225,7 @@ _08013B04:
 	bl ResetBlockReceivedFlags
 	b _08013B62
 	.align 2, 0
-_08013B38: .4byte 0x020243E8
+_08013B38: .4byte gEnemyParty
 _08013B3C: .4byte 0x0202207C
 _08013B40:
 	ldr r4, _08013B6C
@@ -10478,8 +10478,8 @@ _080177EE:
 	movs r0, #2
 	b _08017850
 	.align 2, 0
-_080177FC: .4byte 0x02024190
-_08017800: .4byte 0x0202418D
+_080177FC: .4byte gPlayerParty
+_08017800: .4byte gPlayerPartyCount
 _08017804:
 	movs r4, #0
 	ldr r0, _08017838
@@ -10509,9 +10509,9 @@ _08017834:
 	movs r0, #0
 	b _08017850
 	.align 2, 0
-_08017838: .4byte 0x0202418D
+_08017838: .4byte gPlayerPartyCount
 _0801783C: .4byte gSpeciesInfo
-_08017840: .4byte 0x02024190
+_08017840: .4byte gPlayerParty
 _08017844:
 	adds r4, #1
 	ldr r0, _08017858
@@ -10525,7 +10525,7 @@ _08017850:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08017858: .4byte 0x0202418D
+_08017858: .4byte gPlayerPartyCount
 	thumb_func_end IsRequestedTradeInPlayerParty
 
 	thumb_func_start GetURoomActivityRejectMsg
@@ -10905,8 +10905,8 @@ _08017B20:
 	movs r0, #0
 	b _08017B32
 	.align 2, 0
-_08017B28: .4byte 0x0202418D
-_08017B2C: .4byte 0x02024190
+_08017B28: .4byte gPlayerPartyCount
+_08017B2C: .4byte gPlayerParty
 _08017B30:
 	movs r0, #1
 _08017B32:
@@ -10969,7 +10969,7 @@ RegisterTradeMonAndGetIsEgg: @ 0x08017B5C
 	movs r0, #0
 	b _08017B9E
 	.align 2, 0
-_08017B98: .4byte 0x02024190
+_08017B98: .4byte gPlayerParty
 _08017B9C:
 	movs r0, #1
 _08017B9E:
@@ -11003,7 +11003,7 @@ RegisterTradeMon: @ 0x08017BA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08017BD8: .4byte 0x02024190
+_08017BD8: .4byte gPlayerParty
 	thumb_func_end RegisterTradeMon
 
 	thumb_func_start GetPartyPositionOfRegisteredMon
@@ -11063,8 +11063,8 @@ _08017C32:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08017C40: .4byte 0x02024190
-_08017C44: .4byte 0x0202418D
+_08017C40: .4byte gPlayerParty
+_08017C44: .4byte gPlayerPartyCount
 	thumb_func_end GetPartyPositionOfRegisteredMon
 
 	thumb_func_start HandleCancelActivity

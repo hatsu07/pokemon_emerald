@@ -2784,7 +2784,7 @@ _0808544C:
 	movs r0, #3
 	b _08085486
 	.align 2, 0
-_08085470: .4byte 0x02024190
+_08085470: .4byte gPlayerParty
 .LUpdateAmbientCry_Case3:
 	ldrh r0, [r7]
 	subs r0, #1

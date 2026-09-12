@@ -2693,7 +2693,7 @@ ItemUseInBattle_StatIncrease: @ 0x080FED08
 	.align 2, 0
 _080FED50: .4byte gBattlerPartyIndexes
 _080FED54: .4byte gBattlerInMenuId
-_080FED58: .4byte 0x02024190
+_080FED58: .4byte gPlayerParty
 _080FED5C: .4byte 0x0203CB48
 _080FED60: .4byte gText_WontHaveEffect
 _080FED64: .4byte BagMenu_InitListsMenu

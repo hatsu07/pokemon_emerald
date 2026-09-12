@@ -2078,7 +2078,7 @@ _08072D50: .4byte gBattleSpritesDataPtr
 _08072D54: .4byte 0x02022C90
 _08072D58: .4byte 0x06010000
 _08072D5C: .4byte 0x05000040
-_08072D60: .4byte 0x02024190
+_08072D60: .4byte gPlayerParty
 _08072D64:
 	ldrb r0, [r6]
 	bl UpdateStatusIconInHealthbox
@@ -2107,7 +2107,7 @@ _08072D64:
 	bl CpuSet
 	b _08072E8E
 	.align 2, 0
-_08072DA0: .4byte 0x02024190
+_08072DA0: .4byte gPlayerParty
 _08072DA4: .4byte 0x06010680
 _08072DA8: .4byte 0x04000008
 _08072DAC:
@@ -2130,7 +2130,7 @@ _08072DAC:
 	b _08072E8E
 	.align 2, 0
 _08072DD0: .4byte 0x02022C90
-_08072DD4: .4byte 0x020243E8
+_08072DD4: .4byte gEnemyParty
 _08072DD8:
 	ldrb r1, [r6]
 	lsls r0, r1, #4
@@ -2188,7 +2188,7 @@ _08072E32:
 	.align 2, 0
 _08072E4C: .4byte 0x06010000
 _08072E50: .4byte 0x05000040
-_08072E54: .4byte 0x020243E8
+_08072E54: .4byte gEnemyParty
 _08072E58:
 	ldrb r0, [r6]
 	bl UpdateStatusIconInHealthbox
@@ -2246,7 +2246,7 @@ _08072EB6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08072EC8: .4byte 0x020243E8
+_08072EC8: .4byte gEnemyParty
 _08072ECC: .4byte 0x02022C90
 _08072ED0: .4byte 0x03005AD0
 _08072ED4: .4byte gBattlersCount
@@ -4217,7 +4217,7 @@ TryAddPokeballIconToHealthbox: @ 0x08073D80
 _08073E1C: .4byte 0x02022C90
 _08073E20: .4byte 0x020205AC
 _08073E24: .4byte gBattlerPartyIndexes
-_08073E28: .4byte 0x020243E8
+_08073E28: .4byte gEnemyParty
 _08073E2C: .4byte 0x06010000
 _08073E30: .4byte 0x04000008
 _08073E34:
@@ -4298,7 +4298,7 @@ UpdateStatusIconInHealthbox: @ 0x08073E68
 	.align 2, 0
 _08073ECC: .4byte 0x020205AC
 _08073ED0: .4byte gBattlerPartyIndexes
-_08073ED4: .4byte 0x02024190
+_08073ED4: .4byte gPlayerParty
 _08073ED8:
 	ldr r1, _08073F14
 	lsls r0, r7, #1
@@ -4329,7 +4329,7 @@ _08073EF4:
 	b _08074028
 	.align 2, 0
 _08073F14: .4byte gBattlerPartyIndexes
-_08073F18: .4byte 0x020243E8
+_08073F18: .4byte gEnemyParty
 _08073F1C:
 	movs r0, #0x88
 	ands r0, r4
@@ -5540,7 +5540,7 @@ _08074892:
 	.align 2, 0
 _080748D4: .4byte gBattleSpritesDataPtr
 _080748D8: .4byte gBattlerPartyIndexes
-_080748DC: .4byte 0x02024190
+_080748DC: .4byte gPlayerParty
 _080748E0: .4byte 0x020205AC
 _080748E4: .4byte 0x06010000
 _080748E8: .4byte 0x04000008

@@ -2034,7 +2034,7 @@ _081D2292:
 	bl GetMonData
 	b _081D22DE
 	.align 2, 0
-_081D22A4: .4byte 0x02024190
+_081D22A4: .4byte gPlayerParty
 _081D22A8:
 	movs r0, #0x64
 	muls r0, r1, r0
@@ -2044,7 +2044,7 @@ _081D22A8:
 	bl GetMonData
 	b _081D22DE
 	.align 2, 0
-_081D22B8: .4byte 0x02024190
+_081D22B8: .4byte gPlayerParty
 _081D22BC:
 	cmp r2, #2
 	beq _081D22C4
@@ -2143,7 +2143,7 @@ _081D2334:
 	lsrs r6, r0, #0x18
 	b _081D23A6
 	.align 2, 0
-_081D2380: .4byte 0x02024190
+_081D2380: .4byte gPlayerParty
 _081D2384:
 	lsls r0, r4, #0x18
 	lsrs r0, r0, #0x18

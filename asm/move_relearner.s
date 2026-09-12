@@ -413,7 +413,7 @@ _081608D8: .4byte 0x0203B900
 	b _08160DB4
 	.align 2, 0
 _08160924: .4byte 0x0203B900
-_08160928: .4byte 0x02024190
+_08160928: .4byte gPlayerParty
 _0816092C: .4byte 0xFFFF0000
 _08160930: .4byte gText_PkmnLearnedMove3_Copy_Moves
 _08160934: .4byte 0x02037280
@@ -730,9 +730,9 @@ _08160B8A:
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
 _08160BB8: .4byte 0x02037C74
-_08160BBC: .4byte 0x02024190
+_08160BBC: .4byte gPlayerParty
 _08160BC0: .4byte 0x0203B900
-_08160BC4: .4byte 0x0202418D
+_08160BC4: .4byte gPlayerPartyCount
 _08160BC8: .4byte CB2_InitLearnMoveReturnFromSelectMove
 .LDoMoveRelearnerMain_Case21:
 	bl MoveRelearnerRunTextPrinters
@@ -894,7 +894,7 @@ _08160CA0:
 	strh r0, [r1]
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
-_08160D20: .4byte 0x02024190
+_08160D20: .4byte gPlayerParty
 _08160D24: .4byte 0x02021C68
 _08160D28: .4byte gMoveNames
 _08160D2C: .4byte 0x02021C54
@@ -1545,7 +1545,7 @@ _081611FE:
 	bx r0
 	.align 2, 0
 _08161268: .4byte 0x0203B900
-_0816126C: .4byte 0x02024190
+_0816126C: .4byte gPlayerParty
 _08161270: .4byte gMoveNames
 _08161274: .4byte 0x02021C40
 _08161278: .4byte sInfoText_ChoiceBack

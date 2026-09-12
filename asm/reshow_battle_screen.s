@@ -301,7 +301,7 @@ _080A8E24:
 	b _080A8E9A
 	.align 2, 0
 _080A8E54: .4byte gBattlerPartyIndexes
-_080A8E58: .4byte 0x020243E8
+_080A8E58: .4byte gEnemyParty
 _080A8E5C: .4byte gActionSelectionCursor
 _080A8E60: .4byte gBattlerInMenuId
 _080A8E64: .4byte 0x0300319C
@@ -400,7 +400,7 @@ LoadBattlerSpriteGfx: @ 0x080A8EDC
 _080A8F24: .4byte gBattlersCount
 _080A8F28: .4byte gBattleSpritesDataPtr
 _080A8F2C: .4byte gBattlerPartyIndexes
-_080A8F30: .4byte 0x020243E8
+_080A8F30: .4byte gEnemyParty
 _080A8F34:
 	adds r0, r4, #0
 	movs r1, #0
@@ -461,7 +461,7 @@ _080A8F7A:
 	.align 2, 0
 _080A8FA8: .4byte gBattleSpritesDataPtr
 _080A8FAC: .4byte gBattlerPartyIndexes
-_080A8FB0: .4byte 0x02024190
+_080A8FB0: .4byte gPlayerParty
 _080A8FB4:
 	adds r0, r4, #0
 	movs r1, #0
@@ -638,7 +638,7 @@ _080A904E:
 	b _080A9318
 	.align 2, 0
 _080A9114: .4byte gBattlerPartyIndexes
-_080A9118: .4byte 0x020243E8
+_080A9118: .4byte gEnemyParty
 _080A911C: .4byte 0x02024640
 _080A9120: .4byte gBattlerSpriteIds
 _080A9124: .4byte 0x020205AC
@@ -922,7 +922,7 @@ _080A9368:
 	bx r0
 	.align 2, 0
 _080A9378: .4byte gBattlerPartyIndexes
-_080A937C: .4byte 0x02024190
+_080A937C: .4byte gPlayerParty
 _080A9380: .4byte 0x02024640
 _080A9384: .4byte gBattlerSpriteIds
 _080A9388: .4byte 0x020205AC
@@ -1001,7 +1001,7 @@ _080A93EC:
 	.align 2, 0
 _080A9428: .4byte 0x03005AD0
 _080A942C: .4byte gBattlerPartyIndexes
-_080A9430: .4byte 0x020243E8
+_080A9430: .4byte gEnemyParty
 _080A9434:
 	ldr r0, _080A945C
 	ldr r0, [r0]
@@ -1024,7 +1024,7 @@ _080A9434:
 	.align 2, 0
 _080A945C: .4byte 0x02022C90
 _080A9460: .4byte gBattlerPartyIndexes
-_080A9464: .4byte 0x02024190
+_080A9464: .4byte gPlayerParty
 _080A9468:
 	ldrb r0, [r4]
 	ldr r1, _080A94AC
@@ -1059,7 +1059,7 @@ _080A949C:
 	b _080A94C4
 	.align 2, 0
 _080A94AC: .4byte gBattlerPartyIndexes
-_080A94B0: .4byte 0x02024190
+_080A94B0: .4byte gPlayerParty
 _080A94B4: .4byte 0x03005AD0
 _080A94B8:
 	ldr r0, _080A94F0
@@ -1090,7 +1090,7 @@ _080A94C4:
 	.align 2, 0
 _080A94F0: .4byte 0x03005AD0
 _080A94F4: .4byte gBattlerPartyIndexes
-_080A94F8: .4byte 0x020243E8
+_080A94F8: .4byte gEnemyParty
 _080A94FC:
 	ldr r0, _080A952C
 	ldr r0, [r0]
@@ -1118,6 +1118,6 @@ _080A9526:
 	.align 2, 0
 _080A952C: .4byte 0x02022C90
 _080A9530: .4byte gBattlerPartyIndexes
-_080A9534: .4byte 0x02024190
+_080A9534: .4byte gPlayerParty
 	thumb_func_end CreateHealthboxSprite
 

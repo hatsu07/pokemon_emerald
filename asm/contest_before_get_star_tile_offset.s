@@ -6264,7 +6264,7 @@ _080DA104:
 	.align 2, 0
 _080DA260: .4byte 0x02039AA0
 _080DA264: .4byte 0x02039BC5
-_080DA268: .4byte 0x02024190
+_080DA268: .4byte gPlayerParty
 _080DA26C:
 	cmp r2, #0xff
 	bne _080DA27C

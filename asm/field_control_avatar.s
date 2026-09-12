@@ -1612,7 +1612,7 @@ _0809C44A:
 	bx r0
 	.align 2, 0
 _0809C450: .4byte 0x0000402A
-_0809C454: .4byte 0x02024190
+_0809C454: .4byte gPlayerParty
 	thumb_func_end UpdateHappinessStepCounter
 
 	thumb_func_start ClearPoisonStepCounter

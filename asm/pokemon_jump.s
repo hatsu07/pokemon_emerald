@@ -62,7 +62,7 @@ _0802A718: .4byte sPokemonJump
 _0802A71C: .4byte 0x0000839C
 _0802A720: .4byte Task_StartPokemonJump
 _0802A724: .4byte 0x000082A8
-_0802A728: .4byte 0x02024190
+_0802A728: .4byte gPlayerParty
 _0802A72C: .4byte CB2_PokemonJump
 _0802A730:
 	adds r0, r6, #0
@@ -4281,7 +4281,7 @@ _0802C618:
 	movs r0, #1
 	b _0802C65A
 	.align 2, 0
-_0802C648: .4byte 0x02024190
+_0802C648: .4byte gPlayerParty
 _0802C64C: .4byte 0x02037290
 _0802C650:
 	adds r5, #1

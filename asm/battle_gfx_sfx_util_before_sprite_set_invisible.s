@@ -2233,7 +2233,7 @@ _0805DEB4: .4byte 0x03005AD0
 _0805DEF0: .4byte 0x02022C90
 _0805DEF4: .4byte 0x03005AD0
 _0805DEF8: .4byte gBattlerPartyIndexes
-_0805DEFC: .4byte 0x02024190
+_0805DEFC: .4byte gPlayerParty
 _0805DF00:
 	ldr r0, _0805DF48
 	ldrb r1, [r4]
@@ -2276,7 +2276,7 @@ _0805DF3C:
 	.align 2, 0
 _0805DF48: .4byte 0x03005AD0
 _0805DF4C: .4byte gBattlerPartyIndexes
-_0805DF50: .4byte 0x020243E8
+_0805DF50: .4byte gEnemyParty
 _0805DF54: .4byte gBattlersCount
 .LBattleInitAllSprites_Case6:
 	bl LoadAndCreateEnemyShadowSprites
@@ -2566,7 +2566,7 @@ _0805E174:
 	b _0805E1B8
 	.align 2, 0
 _0805E1A0: .4byte gBattlerPartyIndexes
-_0805E1A4: .4byte 0x020243E8
+_0805E1A4: .4byte gEnemyParty
 _0805E1A8:
 	ldr r1, _0805E220
 	ldr r3, [sp]
@@ -2626,7 +2626,7 @@ _0805E216:
 	b _0805E27E
 	.align 2, 0
 _0805E220: .4byte gBattlerPartyIndexes
-_0805E224: .4byte 0x02024190
+_0805E224: .4byte gPlayerParty
 _0805E228: .4byte gMonBackPicTable
 _0805E22C: .4byte gMonSpritesGfxPtr
 _0805E230: .4byte gTransformedPersonalities
@@ -2809,7 +2809,7 @@ _0805E396:
 	bx r0
 	.align 2, 0
 _0805E3A8: .4byte gBattlerPartyIndexes
-_0805E3AC: .4byte 0x020243E8
+_0805E3AC: .4byte gEnemyParty
 _0805E3B0: .4byte gMonFrontPicTable
 _0805E3B4: .4byte gMonSpritesGfxPtr
 _0805E3B8: .4byte gTransformedPersonalities
@@ -2943,7 +2943,7 @@ _0805E4B4:
 	b _0805E502
 	.align 2, 0
 _0805E4E4: .4byte gBattlerPartyIndexes
-_0805E4E8: .4byte 0x020243E8
+_0805E4E8: .4byte gEnemyParty
 _0805E4EC:
 	ldr r1, _0805E508
 	lsls r0, r5, #1
@@ -2961,7 +2961,7 @@ _0805E502:
 	bx r0
 	.align 2, 0
 _0805E508: .4byte gBattlerPartyIndexes
-_0805E50C: .4byte 0x02024190
+_0805E50C: .4byte gPlayerParty
 	thumb_func_end BattleLoadSubstituteOrMonSpriteGfx
 
 	thumb_func_start LoadBattleMonGfxAndAnimate
@@ -3305,7 +3305,7 @@ _0805E79A:
 _0805E7A8: .4byte 0x03002360
 _0805E7AC: .4byte 0x00000439
 _0805E7B0: .4byte gBattlerPartyIndexes
-_0805E7B4: .4byte 0x02024190
+_0805E7B4: .4byte gPlayerParty
 	thumb_func_end HandleBattleLowHpMusicChange
 
 	thumb_func_start SetBattlerSpriteAffineMode

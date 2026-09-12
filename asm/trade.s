@@ -315,7 +315,7 @@ CB2_StartCreateTradeMenu: @ 0x08076DB4
 	.align 2, 0
 _08076DCC: .4byte CB2_CreateTradeMenu
 _08076DD0: .4byte 0x03002360
-_08076DD4: .4byte 0x0202418E
+_08076DD4: .4byte gEnemyPartyCount
 	thumb_func_end CB2_StartCreateTradeMenu
 
 	thumb_func_start CB2_CreateTradeMenu
@@ -448,7 +448,7 @@ _08076EBA:
 	b _0807752A
 	.align 2, 0
 _08076F14: .4byte 0x02037C74
-_08076F18: .4byte 0x020243E8
+_08076F18: .4byte gEnemyParty
 _08076F1C: .4byte 0x030031C4
 _08076F20: .4byte 0x0202267E
 _08076F24: .4byte 0x00001122
@@ -774,13 +774,13 @@ _080771C0:
 	b _08077506
 	.align 2, 0
 _080771CC: .4byte 0x02031F3C
-_080771D0: .4byte 0x0202418D
-_080771D4: .4byte 0x0202418E
+_080771D0: .4byte gPlayerPartyCount
+_080771D4: .4byte gEnemyPartyCount
 _080771D8: .4byte gTradeData_08300A1C
-_080771DC: .4byte 0x02024190
+_080771DC: .4byte gPlayerParty
 _080771E0: .4byte 0xFFF40000
 _080771E4: .4byte SpriteCB_MonIcon
-_080771E8: .4byte 0x020243E8
+_080771E8: .4byte gEnemyParty
 _080771EC: .4byte 0x03002360
 .LCB2_CreateTradeMenu_Case8:
 	bl LoadHeldItemIcons
@@ -1417,13 +1417,13 @@ _08077704:
 	b _08077A98
 	.align 2, 0
 _08077768: .4byte 0x02031F3C
-_0807776C: .4byte 0x0202418D
-_08077770: .4byte 0x0202418E
+_0807776C: .4byte gPlayerPartyCount
+_08077770: .4byte gEnemyPartyCount
 _08077774: .4byte gTradeData_08300A1C
-_08077778: .4byte 0x02024190
+_08077778: .4byte gPlayerParty
 _0807777C: .4byte 0xFFF40000
 _08077780: .4byte SpriteCB_MonIcon
-_08077784: .4byte 0x020243E8
+_08077784: .4byte gEnemyParty
 .LCB2_ReturnToTradeMenu_Case8:
 	bl LoadHeldItemIcons
 	ldr r0, _080777A8
@@ -2291,7 +2291,7 @@ _08077E48: .4byte .Lshedinja_maker_maybe_JumpTable
 	b _08078112
 	.align 2, 0
 _08077EC4: .4byte gBlockSendBuffer
-_08077EC8: .4byte 0x02024190
+_08077EC8: .4byte gPlayerParty
 _08077ECC: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case1:
 	bl IsLinkTradeTaskFinished
@@ -2345,7 +2345,7 @@ _08077F1A:
 	ldr r1, [r0]
 	b _0807810A
 	.align 2, 0
-_08077F38: .4byte 0x020243E8
+_08077F38: .4byte gEnemyParty
 _08077F3C: .4byte 0x0202207C
 _08077F40: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case5:
@@ -2358,7 +2358,7 @@ _08077F40: .4byte 0x02031F3C
 	b _0807810A
 	.align 2, 0
 _08077F54: .4byte gBlockSendBuffer
-_08077F58: .4byte 0x02024258
+_08077F58: .4byte gPlayerParty + 200
 _08077F5C: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case7:
 	cmp r5, #0
@@ -2391,7 +2391,7 @@ _08077F7E:
 	ldr r1, [r0]
 	b _0807810A
 	.align 2, 0
-_08077F9C: .4byte 0x020244B0
+_08077F9C: .4byte gEnemyParty + 200
 _08077FA0: .4byte 0x0202207C
 _08077FA4: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case9:
@@ -2404,7 +2404,7 @@ _08077FA4: .4byte 0x02031F3C
 	b _0807810A
 	.align 2, 0
 _08077FB8: .4byte gBlockSendBuffer
-_08077FBC: .4byte 0x02024320
+_08077FBC: .4byte gPlayerParty + 400
 _08077FC0: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case11:
 	cmp r5, #0
@@ -2437,7 +2437,7 @@ _08077FE2:
 	ldr r1, [r0]
 	b _0807810A
 	.align 2, 0
-_08078000: .4byte 0x02024578
+_08078000: .4byte gEnemyParty + 400
 _08078004: .4byte 0x0202207C
 _08078008: .4byte 0x02031F3C
 .Lshedinja_maker_maybe_Case13:
@@ -2633,8 +2633,8 @@ PrintIsThisTradeOkay: @ 0x08078120
 	bx r0
 	.align 2, 0
 _080781AC: .4byte 0x02031F3C
-_080781B0: .4byte 0x02024190
-_080781B4: .4byte 0x020243E8
+_080781B0: .4byte gPlayerParty
+_080781B4: .4byte gEnemyParty
 _080781B8: .4byte sJPText_TradeConfirmBetweenMons
 _080781BC: .4byte sJPText_TradeConfirmSuffix
 _080781C0: .4byte 0x06010000
@@ -3663,8 +3663,8 @@ _080789A4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080789C4: .4byte 0x02024190
-_080789C8: .4byte 0x0202418D
+_080789C4: .4byte gPlayerParty
+_080789C8: .4byte gPlayerPartyCount
 _080789CC: .4byte 0x02031F3C
 _080789D0: .4byte .LCB_ProcessSelectedMonInput_JumpTable
 .LCB_ProcessSelectedMonInput_JumpTable: @ jump table
@@ -3776,7 +3776,7 @@ CB_ShowTradeMonSummaryScreen: @ 0x08078A64
 	.align 2, 0
 _08078A9C: .4byte 0x02037C74
 _08078AA0: .4byte 0x02031F3C
-_08078AA4: .4byte 0x02024190
+_08078AA4: .4byte gPlayerParty
 _08078AA8: .4byte CB2_ReturnToTradeMenu
 _08078AAC:
 	ldr r1, _08078AD4
@@ -3799,7 +3799,7 @@ _08078ACC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08078AD4: .4byte 0x020243E8
+_08078AD4: .4byte gEnemyParty
 _08078AD8: .4byte CB2_ReturnToTradeMenu
 	thumb_func_end CB_ShowTradeMonSummaryScreen
 
@@ -3875,7 +3875,7 @@ _08078B60:
 	movs r0, #2
 	b _08078B74
 	.align 2, 0
-_08078B64: .4byte 0x020243E8
+_08078B64: .4byte gEnemyParty
 _08078B68: .4byte 0x02031F3C
 _08078B6C:
 	cmp r5, #0
@@ -5038,7 +5038,7 @@ GetMonNicknameWidth: @ 0x0807946C
 	ldr r0, _08079490
 	b _0807949C
 	.align 2, 0
-_08079490: .4byte 0x02024190
+_08079490: .4byte gPlayerParty
 _08079494:
 	movs r0, #0x64
 	adds r4, r6, #0
@@ -5108,7 +5108,7 @@ _080794F6:
 	bl StringAppend
 	b _08079544
 	.align 2, 0
-_0807952C: .4byte 0x020243E8
+_0807952C: .4byte gEnemyParty
 _08079530: .4byte 0x02031F3C
 _08079534: .4byte sText_Slash
 _08079538: .4byte sText_Lv
@@ -5173,8 +5173,8 @@ _0807959E:
 	b _080795BE
 	.align 2, 0
 _080795AC: .4byte 0x02031F3C
-_080795B0: .4byte 0x02024190
-_080795B4: .4byte 0x020243E8
+_080795B0: .4byte gPlayerParty
+_080795B4: .4byte gEnemyParty
 _080795B8:
 	adds r1, r4, #0
 	adds r1, #0xd
@@ -5365,8 +5365,8 @@ _08079724:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08079734: .4byte 0x020243E8
-_08079738: .4byte 0x02024190
+_08079734: .4byte gEnemyParty
+_08079738: .4byte gPlayerParty
 _0807973C: .4byte 0x02031F3C
 	thumb_func_end PrintPartyNicknames
 
@@ -5418,7 +5418,7 @@ PrintLevelAndGender: @ 0x08079740
 	b _080797AE
 	.align 2, 0
 _0807979C: .4byte gTradeData_082FFFC8
-_080797A0: .4byte 0x02024190
+_080797A0: .4byte gPlayerParty
 _080797A4:
 	movs r0, #0x64
 	mov r3, r8
@@ -5484,7 +5484,7 @@ _080797FE:
 	strh r0, [r4]
 	b _0807986A
 	.align 2, 0
-_08079824: .4byte 0x020243E8
+_08079824: .4byte gEnemyParty
 _08079828: .4byte 0x02031F3C
 _0807982C:
 	ldr r1, [sp, #0xc]
@@ -6241,7 +6241,7 @@ _08079DC6:
 	b _08079E28
 	.align 2, 0
 _08079DF0: .4byte 0x02031F3C
-_08079DF4: .4byte 0x02024190
+_08079DF4: .4byte gPlayerParty
 _08079DF8:
 	adds r0, r4, #0
 	movs r1, #0x39
@@ -6316,7 +6316,7 @@ _08079E5A:
 	b _08079EBC
 	.align 2, 0
 _08079E84: .4byte 0x02031F3C
-_08079E88: .4byte 0x020243E8
+_08079E88: .4byte gEnemyParty
 _08079E8C:
 	adds r0, r4, #0
 	movs r1, #0x39
@@ -6418,7 +6418,7 @@ _08079F00:
 	b _08079FA4
 	.align 2, 0
 _08079F48: .4byte 0x02031F3C
-_08079F4C: .4byte 0x02024190
+_08079F4C: .4byte gPlayerParty
 _08079F50:
 	movs r6, #0
 	ldr r1, _08079FAC
@@ -6466,7 +6466,7 @@ _08079FA4:
 	bx r0
 	.align 2, 0
 _08079FAC: .4byte 0x02031F3C
-_08079FB0: .4byte 0x020243E8
+_08079FB0: .4byte gEnemyParty
 	thumb_func_end ComputePartyHPBarLevels
 
 	thumb_func_start SetTradePartyHPBarSprites
@@ -7050,7 +7050,7 @@ _0807A3CA:
 	ldr r4, _0807A3D8
 	b _0807A3F0
 	.align 2, 0
-_0807A3D4: .4byte 0x0202418D
+_0807A3D4: .4byte gPlayerPartyCount
 _0807A3D8: .4byte 0x020226A0
 _0807A3DC:
 	ldrb r0, [r4]
@@ -7145,7 +7145,7 @@ _0807A47A:
 	movs r0, #0
 	b _0807A48A
 	.align 2, 0
-_0807A484: .4byte 0x0202418D
+_0807A484: .4byte gPlayerPartyCount
 _0807A488:
 	movs r0, #1
 _0807A48A:
@@ -7585,8 +7585,8 @@ _0807A79C:
 	b _0807A892
 	.align 2, 0
 _0807A7A8: .4byte 0x02031F38
-_0807A7AC: .4byte 0x02024190
-_0807A7B0: .4byte 0x020243E8
+_0807A7AC: .4byte gPlayerParty
+_0807A7B0: .4byte gEnemyParty
 _0807A7B4:
 	mov r0, r8
 	movs r1, #0x41
@@ -8283,7 +8283,7 @@ _0807ADC8: .4byte 0x02031F38
 _0807ADCC: .4byte 0x02037282
 _0807ADD0: .4byte 0x020226A8
 _0807ADD4: .4byte 0x03005AF0
-_0807ADD8: .4byte 0x020243E8
+_0807ADD8: .4byte gEnemyParty
 _0807ADDC: .4byte 0x02031F40
 _0807ADE0: .4byte VBlankCB_TradeAnim
 _0807ADE4: .4byte 0x03002360
@@ -8408,7 +8408,7 @@ _0807AEF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807AEF8: .4byte 0x02024190
+_0807AEF8: .4byte gPlayerParty
 	thumb_func_end UpdatePokedexForReceivedMon
 
 	thumb_func_start TryEnableNationalDexFromLinkPartner
@@ -8518,8 +8518,8 @@ _0807AFC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807AFD4: .4byte 0x02024190
-_0807AFD8: .4byte 0x020243E8
+_0807AFD4: .4byte gPlayerParty
+_0807AFD8: .4byte gEnemyParty
 _0807AFDC: .4byte 0x03005AEC
 _0807AFE0: .4byte 0x00002BE0
 _0807AFE4: .4byte 0x02031F40
@@ -9167,9 +9167,9 @@ _0807B580: .4byte 0x02031F40
 _0807B584: .4byte 0x02021C40
 _0807B588: .4byte 0x020226A8
 _0807B58C: .4byte 0x02031F38
-_0807B590: .4byte 0x020243E8
+_0807B590: .4byte gEnemyParty
 _0807B594: .4byte 0x02021C68
-_0807B598: .4byte 0x02024190
+_0807B598: .4byte gPlayerParty
 _0807B59C: .4byte 0x02021C54
 _0807B5A0:
 	ldr r0, _0807B5E4
@@ -9209,7 +9209,7 @@ _0807B5E8: .4byte sIngameTrades
 _0807B5EC: .4byte 0x02021C40
 _0807B5F0: .4byte 0x02021C68
 _0807B5F4: .4byte 0x02037282
-_0807B5F8: .4byte 0x02024190
+_0807B5F8: .4byte gPlayerParty
 _0807B5FC: .4byte 0x02021C54
 	thumb_func_end SetTradeSceneStrings
 
@@ -11334,7 +11334,7 @@ _0807C958: .4byte 0x02037282
 _0807C95C: .4byte 0x03005F28
 _0807C960: .4byte CB2_InGameTrade
 _0807C964: .4byte 0x02031F38
-_0807C968: .4byte 0x02024190
+_0807C968: .4byte gPlayerParty
 _0807C96C: .4byte 0x02031F40
 .LDoTradeAnim_Cable_Case73:
 	movs r0, #1
@@ -13551,7 +13551,7 @@ _0807DDA4: .4byte 0x02037282
 _0807DDA8: .4byte 0x03005F28
 _0807DDAC: .4byte CB2_InGameTrade
 _0807DDB0: .4byte 0x02031F38
-_0807DDB4: .4byte 0x02024190
+_0807DDB4: .4byte gPlayerParty
 _0807DDB8: .4byte 0x02031F40
 .LDoTradeAnim_Wireless_Case73:
 	movs r0, #1
@@ -13677,7 +13677,7 @@ _0807DE7C:
 _0807DEB8: .4byte 0x03005F28
 _0807DEBC: .4byte CB2_SaveAndEndTrade
 _0807DEC0: .4byte 0x02031F38
-_0807DEC4: .4byte 0x02024190
+_0807DEC4: .4byte gPlayerParty
 _0807DEC8: .4byte 0x02031F40
 _0807DECC:
 	bl IsWirelessTrade
@@ -14105,7 +14105,7 @@ BufferInGameTradeMonName: @ 0x0807E1C4
 _0807E20C: .4byte 0x02037280
 _0807E210: .4byte sIngameTrades
 _0807E214: .4byte 0x02037282
-_0807E218: .4byte 0x02024190
+_0807E218: .4byte gPlayerParty
 _0807E21C: .4byte 0x02021C40
 _0807E220: .4byte 0x02021C54
 _0807E224: .4byte gSpeciesNames
@@ -14265,8 +14265,8 @@ _CreateInGameTradePokemon: @ 0x0807E228
 	b _0807E3A0
 	.align 2, 0
 _0807E384: .4byte sIngameTrades
-_0807E388: .4byte 0x02024190
-_0807E38C: .4byte 0x020243E8
+_0807E388: .4byte gPlayerParty
+_0807E38C: .4byte gEnemyParty
 _0807E390: .4byte 0x02031E60
 _0807E394:
 	adds r2, r5, #0
@@ -14282,7 +14282,7 @@ _0807E3A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807E3B0: .4byte 0x020243E8
+_0807E3B0: .4byte gEnemyParty
 	thumb_func_end _CreateInGameTradePokemon
 
 	thumb_func_start GetInGameTradeMail
@@ -14355,7 +14355,7 @@ GetTradeSpecies: @ 0x0807E40C
 	b _0807E442
 	.align 2, 0
 _0807E438: .4byte 0x02037282
-_0807E43C: .4byte 0x02024190
+_0807E43C: .4byte gPlayerParty
 _0807E440:
 	movs r0, #0
 _0807E442:
@@ -15176,7 +15176,7 @@ _0807EBC2:
 	bx r0
 	.align 2, 0
 _0807EBC8: .4byte 0x02031F38
-_0807EBCC: .4byte 0x020243E8
+_0807EBCC: .4byte gEnemyParty
 _0807EBD0: .4byte 0x0000089B
 	thumb_func_end CheckPartnersMonForRibbons
 

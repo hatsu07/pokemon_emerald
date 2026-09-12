@@ -3946,7 +3946,7 @@ ScrCmd_bufferleadmonspeciesname: @ 0x0809A950
 	bx r1
 	.align 2, 0
 _0809A994: .4byte gScrcmdData_084E8918
-_0809A998: .4byte 0x02024190
+_0809A998: .4byte gPlayerParty
 _0809A99C: .4byte gSpeciesNames
 	thumb_func_end ScrCmd_bufferleadmonspeciesname
 
@@ -3981,7 +3981,7 @@ ScrCmd_bufferpartymonnick: @ 0x0809A9A0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A9E0: .4byte 0x02024190
+_0809A9E0: .4byte gPlayerParty
 _0809A9E4: .4byte gScrcmdData_084E8918
 	thumb_func_end ScrCmd_bufferpartymonnick
 
@@ -4400,7 +4400,7 @@ _0809AD22:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809AD2C: .4byte 0x02024190
+_0809AD2C: .4byte gPlayerParty
 	thumb_func_end ScrCmd_checkpartymove
 
 	thumb_func_start ScrCmd_givemoney
@@ -5524,7 +5524,7 @@ ScrCmd_setmonobedient: @ 0x0809B51C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B550: .4byte 0x02024190
+_0809B550: .4byte gPlayerParty
 	thumb_func_end ScrCmd_setmonobedient
 
 	thumb_func_start ScrCmd_checkmonobedience
@@ -5551,7 +5551,7 @@ ScrCmd_checkmonobedience: @ 0x0809B554
 	bx r1
 	.align 2, 0
 _0809B584: .4byte 0x02037290
-_0809B588: .4byte 0x02024190
+_0809B588: .4byte gPlayerParty
 	thumb_func_end ScrCmd_checkmonobedience
 
 	thumb_func_start ScrCmd_gotoram
@@ -5679,7 +5679,7 @@ _0809B67E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B688: .4byte 0x02024190
+_0809B688: .4byte gPlayerParty
 	thumb_func_end ScrCmd_setmonmetlocation
 
 	thumb_func_start ScrCmd_bufferitemnameplural

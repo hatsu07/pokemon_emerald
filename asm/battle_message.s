@@ -965,7 +965,7 @@ _0814E940: .4byte 0x02021C68
 	bl _0814F5DA
 	.align 2, 0
 _0814E970: .4byte gBattlerPartyIndexes
-_0814E974: .4byte 0x02024190
+_0814E974: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case6:
 	movs r0, #1
 	bl GetBattlerAtPosition
@@ -986,7 +986,7 @@ _0814E974: .4byte 0x02024190
 	bl _0814F5DA
 	.align 2, 0
 _0814E9A4: .4byte gBattlerPartyIndexes
-_0814E9A8: .4byte 0x020243E8
+_0814E9A8: .4byte gEnemyParty
 .LBattleStringExpandPlaceholders_Case7:
 	movs r0, #2
 	bl GetBattlerAtPosition
@@ -1007,7 +1007,7 @@ _0814E9A8: .4byte 0x020243E8
 	bl _0814F5DA
 	.align 2, 0
 _0814E9D8: .4byte gBattlerPartyIndexes
-_0814E9DC: .4byte 0x02024190
+_0814E9DC: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case8:
 	movs r0, #3
 	bl GetBattlerAtPosition
@@ -1028,7 +1028,7 @@ _0814E9DC: .4byte 0x02024190
 	bl _0814F5DA
 	.align 2, 0
 _0814EA0C: .4byte gBattlerPartyIndexes
-_0814EA10: .4byte 0x020243E8
+_0814EA10: .4byte gEnemyParty
 .LBattleStringExpandPlaceholders_Case9:
 	ldr r2, _0814EA44
 	ldr r1, _0814EA48
@@ -1053,7 +1053,7 @@ _0814EA10: .4byte 0x020243E8
 	.align 2, 0
 _0814EA44: .4byte gBattlerPartyIndexes
 _0814EA48: .4byte 0x020226A0
-_0814EA4C: .4byte 0x02024190
+_0814EA4C: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case10:
 	ldr r2, _0814EA84
 	ldr r1, _0814EA88
@@ -1080,7 +1080,7 @@ _0814EA4C: .4byte 0x02024190
 	.align 2, 0
 _0814EA84: .4byte gBattlerPartyIndexes
 _0814EA88: .4byte 0x020226A0
-_0814EA8C: .4byte 0x020243E8
+_0814EA8C: .4byte gEnemyParty
 .LBattleStringExpandPlaceholders_Case11:
 	ldr r2, _0814EAC4
 	ldr r1, _0814EAC8
@@ -1107,7 +1107,7 @@ _0814EA8C: .4byte 0x020243E8
 	.align 2, 0
 _0814EAC4: .4byte gBattlerPartyIndexes
 _0814EAC8: .4byte 0x020226A0
-_0814EACC: .4byte 0x02024190
+_0814EACC: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case12:
 	ldr r2, _0814EB04
 	ldr r1, _0814EB08
@@ -1134,7 +1134,7 @@ _0814EACC: .4byte 0x02024190
 	.align 2, 0
 _0814EB04: .4byte gBattlerPartyIndexes
 _0814EB08: .4byte 0x020226A0
-_0814EB0C: .4byte 0x020243E8
+_0814EB0C: .4byte gEnemyParty
 .LBattleStringExpandPlaceholders_Case13:
 	ldr r4, _0814EB34
 	ldrb r0, [r4]
@@ -1189,7 +1189,7 @@ _0814EB4E:
 	b _0814EBB6
 	.align 2, 0
 _0814EB84: .4byte gBattlerPartyIndexes
-_0814EB88: .4byte 0x020243E8
+_0814EB88: .4byte gEnemyParty
 _0814EB8C:
 	ldrb r0, [r2]
 	bl GetBattlerPosition
@@ -1215,7 +1215,7 @@ _0814EBB6:
 	bl _0814F5DA
 	.align 2, 0
 _0814EBC0: .4byte gBattlerPartyIndexes
-_0814EBC4: .4byte 0x02024190
+_0814EBC4: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case14:
 	ldr r4, _0814EC04
 	ldrb r0, [r4]
@@ -1246,7 +1246,7 @@ _0814EBC4: .4byte 0x02024190
 	.align 2, 0
 _0814EC04: .4byte gBattlerAttacker
 _0814EC08: .4byte gBattlerPartyIndexes
-_0814EC0C: .4byte 0x02024190
+_0814EC0C: .4byte gPlayerParty
 _0814EC10:
 	ldrb r0, [r4]
 	bl GetBattlerPosition
@@ -1273,7 +1273,7 @@ _0814EC3C:
 	bl _0814F5DA
 	.align 2, 0
 _0814EC48: .4byte gBattlerPartyIndexes
-_0814EC4C: .4byte 0x020243E8
+_0814EC4C: .4byte gEnemyParty
 .LBattleStringExpandPlaceholders_Case15:
 	ldr r5, _0814ECA8
 	ldrb r0, [r5]
@@ -1326,7 +1326,7 @@ _0814ECAC: .4byte 0x02022C90
 _0814ECB0: .4byte sText_WildPkmnPrefix
 _0814ECB4: .4byte sText_FoePkmnPrefix
 _0814ECB8: .4byte gBattlerPartyIndexes
-_0814ECBC: .4byte 0x020243E8
+_0814ECBC: .4byte gEnemyParty
 _0814ECC0:
 	ldr r1, _0814ECE4
 	ldrb r0, [r5]
@@ -1346,7 +1346,7 @@ _0814ECDA:
 	bl _0814F5DA
 	.align 2, 0
 _0814ECE4: .4byte gBattlerPartyIndexes
-_0814ECE8: .4byte 0x02024190
+_0814ECE8: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case16:
 	ldr r5, _0814ED44
 	ldrb r0, [r5]
@@ -1399,7 +1399,7 @@ _0814ED48: .4byte 0x02022C90
 _0814ED4C: .4byte sText_WildPkmnPrefix
 _0814ED50: .4byte sText_FoePkmnPrefix
 _0814ED54: .4byte gBattlerPartyIndexes
-_0814ED58: .4byte 0x020243E8
+_0814ED58: .4byte gEnemyParty
 _0814ED5C:
 	ldr r1, _0814ED80
 	ldrb r0, [r5]
@@ -1419,7 +1419,7 @@ _0814ED76:
 	bl _0814F5DA
 	.align 2, 0
 _0814ED80: .4byte gBattlerPartyIndexes
-_0814ED84: .4byte 0x02024190
+_0814ED84: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case17:
 	ldr r5, _0814EDE0
 	ldrb r0, [r5]
@@ -1472,7 +1472,7 @@ _0814EDE4: .4byte 0x02022C90
 _0814EDE8: .4byte sText_WildPkmnPrefix
 _0814EDEC: .4byte sText_FoePkmnPrefix
 _0814EDF0: .4byte gBattlerPartyIndexes
-_0814EDF4: .4byte 0x020243E8
+_0814EDF4: .4byte gEnemyParty
 _0814EDF8:
 	ldr r1, _0814EE1C
 	ldrb r0, [r5]
@@ -1492,7 +1492,7 @@ _0814EE12:
 	bl _0814F5DA
 	.align 2, 0
 _0814EE1C: .4byte gBattlerPartyIndexes
-_0814EE20: .4byte 0x02024190
+_0814EE20: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case18:
 	ldr r5, _0814EE7C
 	ldrb r0, [r5]
@@ -1545,7 +1545,7 @@ _0814EE80: .4byte 0x02022C90
 _0814EE84: .4byte sText_WildPkmnPrefix
 _0814EE88: .4byte sText_FoePkmnPrefix
 _0814EE8C: .4byte gBattlerPartyIndexes
-_0814EE90: .4byte 0x020243E8
+_0814EE90: .4byte gEnemyParty
 _0814EE94:
 	ldr r1, _0814EEB8
 	ldrb r0, [r5]
@@ -1565,7 +1565,7 @@ _0814EEAE:
 	b _0814F5DA
 	.align 2, 0
 _0814EEB8: .4byte gBattlerPartyIndexes
-_0814EEBC: .4byte 0x02024190
+_0814EEBC: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case19:
 	ldr r5, _0814EF18
 	ldrb r0, [r5, #0x17]
@@ -1618,7 +1618,7 @@ _0814EF1C: .4byte 0x02022C90
 _0814EF20: .4byte sText_WildPkmnPrefix
 _0814EF24: .4byte sText_FoePkmnPrefix
 _0814EF28: .4byte gBattlerPartyIndexes
-_0814EF2C: .4byte 0x020243E8
+_0814EF2C: .4byte gEnemyParty
 _0814EF30:
 	ldr r1, _0814EF54
 	ldrb r0, [r5, #0x17]
@@ -1638,7 +1638,7 @@ _0814EF4A:
 	b _0814F5DA
 	.align 2, 0
 _0814EF54: .4byte gBattlerPartyIndexes
-_0814EF58: .4byte 0x02024190
+_0814EF58: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case20:
 	ldr r0, _0814EF70
 	ldr r2, [r0]
@@ -2191,7 +2191,7 @@ _0814F3A8: .4byte gBattleScripting
 _0814F3AC: .4byte 0x02022C90
 _0814F3B0: .4byte sText_WildPkmnPrefix
 _0814F3B4: .4byte sText_FoePkmnPrefix
-_0814F3B8: .4byte 0x020243E8
+_0814F3B8: .4byte gEnemyParty
 _0814F3BC: .4byte gBattleStruct
 _0814F3C0:
 	ldr r0, _0814F3E0
@@ -2211,7 +2211,7 @@ _0814F3D8:
 	b _0814F5DA
 	.align 2, 0
 _0814F3E0: .4byte gBattleStruct
-_0814F3E4: .4byte 0x02024190
+_0814F3E4: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case39:
 	ldr r0, _0814F3FC
 	bl FlagGet
@@ -2689,7 +2689,7 @@ _0814F75C: .4byte gTypeNames
 	bl GetMonData
 	b _0814F7C0
 	.align 2, 0
-_0814F780: .4byte 0x02024190
+_0814F780: .4byte gPlayerParty
 _0814F784:
 	ldr r0, _0814F79C
 	ldr r0, [r0]
@@ -2727,7 +2727,7 @@ _0814F7C0:
 	b _0814F8F6
 	.align 2, 0
 _0814F7D0: .4byte sText_WildPkmnPrefix
-_0814F7D4: .4byte 0x020243E8
+_0814F7D4: .4byte gEnemyParty
 .LExpandBattleTextBuffPlaceholders_Case5:
 	ldr r1, _0814F7E8
 	adds r0, r5, r7
@@ -2764,7 +2764,7 @@ _0814F7E8: .4byte gStatNamesTable
 	bl GetMonData
 	b _0814F836
 	.align 2, 0
-_0814F820: .4byte 0x02024190
+_0814F820: .4byte gPlayerParty
 _0814F824:
 	ldrb r1, [r4, #2]
 	movs r0, #0x64
@@ -2779,7 +2779,7 @@ _0814F836:
 	bl StringGetEnd10
 	b _0814F8F6
 	.align 2, 0
-_0814F840: .4byte 0x020243E8
+_0814F840: .4byte gEnemyParty
 .LExpandBattleTextBuffPlaceholders_Case8:
 	ldr r1, _0814F854
 	adds r0, r5, r7

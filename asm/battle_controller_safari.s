@@ -1105,7 +1105,7 @@ SafariHandleStatusIconUpdate: @ 0x08159AC0
 _08159AEC: .4byte 0x03005AD0
 _08159AF0: .4byte gActiveBattler
 _08159AF4: .4byte gBattlerPartyIndexes
-_08159AF8: .4byte 0x02024190
+_08159AF8: .4byte gPlayerParty
 	thumb_func_end SafariHandleStatusIconUpdate
 
 	thumb_func_start SafariHandleStatusAnimation
@@ -1358,7 +1358,7 @@ SafariHandleFaintingCry: @ 0x08159C5C
 	.align 2, 0
 _08159C8C: .4byte gBattlerPartyIndexes
 _08159C90: .4byte gActiveBattler
-_08159C94: .4byte 0x02024190
+_08159C94: .4byte gPlayerParty
 	thumb_func_end SafariHandleFaintingCry
 
 	thumb_func_start SafariHandleIntroSlide
@@ -1423,7 +1423,7 @@ SafariHandleIntroTrainerBallThrow: @ 0x08159CCC
 _08159D10: .4byte 0x03005AD0
 _08159D14: .4byte gActiveBattler
 _08159D18: .4byte gBattlerPartyIndexes
-_08159D1C: .4byte 0x02024190
+_08159D1C: .4byte gPlayerParty
 _08159D20: .4byte 0x03005AC0
 _08159D24: .4byte CompleteWhenChosePokeblock
 	thumb_func_end SafariHandleIntroTrainerBallThrow

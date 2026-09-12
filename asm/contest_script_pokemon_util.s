@@ -691,7 +691,7 @@ _080F9586:
 	b _080F95AA
 	.align 2, 0
 _080F958C: .4byte 0x02039BC4
-_080F9590: .4byte 0x02024190
+_080F9590: .4byte gPlayerParty
 _080F9594: .4byte 0x02039BC0
 _080F9598: .4byte 0x02039BC5
 _080F959C: .4byte 0x02039BCE
@@ -1372,8 +1372,8 @@ _080F9ABC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9ACC: .4byte 0x0202418D
-_080F9AD0: .4byte 0x02024190
+_080F9ACC: .4byte gPlayerPartyCount
+_080F9AD0: .4byte gPlayerParty
 	thumb_func_end HealPlayerParty
 
 	thumb_func_start ScriptGiveMon
@@ -1523,7 +1523,7 @@ _080F9BBC:
 	movs r0, #1
 	b _080F9BF8
 	.align 2, 0
-_080F9BEC: .4byte 0x02024190
+_080F9BEC: .4byte gPlayerParty
 _080F9BF0:
 	adds r5, #1
 	cmp r5, #5
@@ -1607,7 +1607,7 @@ _080F9C7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9C8C: .4byte 0x020243E8
+_080F9C8C: .4byte gEnemyParty
 	thumb_func_end CreateScriptedWildMon
 
 	thumb_func_start ScriptSetMonMoveSlot
@@ -1637,8 +1637,8 @@ _080F9CAC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9CC0: .4byte 0x0202418D
-_080F9CC4: .4byte 0x02024190
+_080F9CC0: .4byte gPlayerPartyCount
+_080F9CC4: .4byte gPlayerParty
 	thumb_func_end ScriptSetMonMoveSlot
 
 	thumb_func_start ChooseHalfPartyForBattle
@@ -1791,7 +1791,7 @@ _080F9DC8:
 	bx r0
 	.align 2, 0
 _080F9DE8: .4byte 0x05000064
-_080F9DEC: .4byte 0x02024190
+_080F9DEC: .4byte gPlayerParty
 _080F9DF0: .4byte 0x0203CBC4
 _080F9DF4: .4byte 0x05000096
 	thumb_func_end ReducePlayerPartyToSelectedMons

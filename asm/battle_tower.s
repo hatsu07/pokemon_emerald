@@ -2315,7 +2315,7 @@ _0816306C:
 	b _08163346
 	.align 2, 0
 _08163098: .4byte 0x03005AF0
-_0816309C: .4byte 0x020243E8
+_0816309C: .4byte gEnemyParty
 _081630A0:
 	ldr r0, _081630AC
 	cmp r5, r0
@@ -2389,7 +2389,7 @@ _08163124: .4byte 0xFFFFFED4
 _08163128: .4byte 0xFFFEF2A8
 _0816312C: .4byte 0x03005AF0
 _08163130: .4byte 0x0000076C
-_08163134: .4byte 0x020243E8
+_08163134: .4byte gEnemyParty
 _08163138:
 	ldr r7, [sp, #0x18]
 	adds r0, r7, #3
@@ -2425,7 +2425,7 @@ _08163150:
 	.align 2, 0
 _08163174: .4byte 0x03005AF0
 _08163178: .4byte 0xFFFF969C
-_0816317C: .4byte 0x020243E8
+_0816317C: .4byte gEnemyParty
 _08163180:
 	ldr r0, [sp, #0x28]
 	adds r0, #1
@@ -2668,7 +2668,7 @@ _08163346:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08163358: .4byte 0x020243E8
+_08163358: .4byte gEnemyParty
 _0816335C: .4byte 0x0203B958
 _08163360: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillTrainerParty
@@ -2785,7 +2785,7 @@ _081633F4:
 	.align 2, 0
 _08163438: .4byte 0x03005AF0
 _0816343C: .4byte 0x00000CA9
-_08163440: .4byte 0x020243E8
+_08163440: .4byte gEnemyParty
 	thumb_func_end Unused_CreateApprenticeMons
 
 	thumb_func_start RandomizeFacilityTrainerMonSet
@@ -2972,7 +2972,7 @@ _0816357E:
 	b _08163696
 	.align 2, 0
 _081635AC: .4byte 0x03005AF0
-_081635B0: .4byte 0x020243E8
+_081635B0: .4byte gEnemyParty
 _081635B4:
 	ldr r0, _081635C0
 	cmp r3, r0
@@ -3097,7 +3097,7 @@ _08163696:
 	.align 2, 0
 _081636A8: .4byte 0x03005AF0
 _081636AC: .4byte 0x03005FD8
-_081636B0: .4byte 0x020243E8
+_081636B0: .4byte gEnemyParty
 _081636B4: .4byte 0x0203B958
 _081636B8: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillFactoryFrontierTrainerParty
@@ -3231,7 +3231,7 @@ _08163766:
 	.align 2, 0
 _081637B8: .4byte 0x03005AF0
 _081637BC: .4byte 0x03005FD8
-_081637C0: .4byte 0x020243E8
+_081637C0: .4byte gEnemyParty
 _081637C4: .4byte 0x0203B958
 _081637C8: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillFactoryTentTrainerParty
@@ -3457,7 +3457,7 @@ _08163964:
 	b .LHandleSpecialTrainerBattleEnd_Case8
 	.align 2, 0
 _08163994: .4byte 0x03005AEC
-_08163998: .4byte 0x02024190
+_08163998: .4byte gPlayerParty
 .LHandleSpecialTrainerBattleEnd_Case2:
 	bl CopyEReaderTrainerFarewellMessage
 .LHandleSpecialTrainerBattleEnd_Case8:
@@ -3642,7 +3642,7 @@ _08163AEC:
 	b _08163D38
 	.align 2, 0
 _08163B2C: .4byte 0x03005AEC
-_08163B30: .4byte 0x02024190
+_08163B30: .4byte gPlayerParty
 _08163B34: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case2:
 	bl ZeroEnemyPartyMons
@@ -3680,7 +3680,7 @@ _08163B40:
 	b _08163D38
 	.align 2, 0
 _08163B80: .4byte 0x03005AF0
-_08163B84: .4byte 0x020243E8
+_08163B84: .4byte gEnemyParty
 _08163B88: .4byte 0x02022C90
 _08163B8C: .4byte 0x00000808
 _08163B90: .4byte 0x0203886A
@@ -4281,7 +4281,7 @@ _08164078:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081640A0: .4byte 0x02024190
+_081640A0: .4byte gPlayerParty
 _081640A4: .4byte 0x03005AF0
 _081640A8: .4byte 0xFFFFFE70
 _081640AC: .4byte 0x03005FD8
@@ -4416,7 +4416,7 @@ _08164180:
 	.align 2, 0
 _081641B0: .4byte 0x03005AF0
 _081641B4: .4byte 0x00000CA9
-_081641B8: .4byte 0x02024190
+_081641B8: .4byte gPlayerParty
 _081641BC: .4byte 0xFFFFFED4
 _081641C0: .4byte 0x0000076C
 _081641C4: .4byte 0x03005FD8
@@ -4866,7 +4866,7 @@ _08164530: .4byte 0x03005AEC
 _08164534: .4byte 0x03005AF0
 _08164538: .4byte 0x00000CA9
 _0816453C: .4byte 0x000040CE
-_08164540: .4byte 0x02024190
+_08164540: .4byte gPlayerParty
 _08164544: .4byte 0x00000CB4
 _08164548: .4byte 0x0203B954
 _0816454C: .4byte 0x0203B958
@@ -5858,9 +5858,9 @@ _08164D78: .4byte 0x00000BD8
 _08164D7C: .4byte 0x0203886A
 _08164D80: .4byte 0x00000BEB
 _08164D84: .4byte gBattlerPartyIndexes
-_08164D88: .4byte 0x020243E8
+_08164D88: .4byte gEnemyParty
 _08164D8C: .4byte 0x00000BD6
-_08164D90: .4byte 0x02024190
+_08164D90: .4byte gPlayerParty
 _08164D94: .4byte 0x00000BD4
 _08164D98: .4byte gBattleMons + 0x30
 _08164D9C: .4byte gBattleOutcome
@@ -6280,7 +6280,7 @@ _08165082:
 _081650B0: .4byte gTowerMaleFacilityClasses
 _081650B4: .4byte 0x03005AEC
 _081650B8: .4byte 0x00002BBC
-_081650BC: .4byte 0x02024190
+_081650BC: .4byte gPlayerParty
 	thumb_func_end FillEReaderTrainerWithPlayerData
 
 	thumb_func_start GetEreaderTrainerFrontSpriteId
@@ -6679,7 +6679,7 @@ _081653AA:
 _081653AC: .4byte 0x00000C03
 _081653B0: .4byte sStevenMons
 _081653B4: .4byte 0x0000EF2A
-_081653B8: .4byte 0x020242BC
+_081653B8: .4byte gPlayerParty + 300
 _081653BC: .4byte sStevenMons + 5
 _081653C0: .4byte sStevenMons + 12
 _081653C4: .4byte gStevenTrainerName
@@ -6875,7 +6875,7 @@ _08165546:
 _08165548: .4byte 0x0000012B
 _0816554C: .4byte 0x03005AF0
 _08165550: .4byte 0x00000CB4
-_08165554: .4byte 0x020242BC
+_08165554: .4byte gPlayerParty + 300
 _08165558: .4byte 0x0203B958
 _0816555C: .4byte gBattleFrontierHeldItems
 _08165560: .4byte 0x0203B954
@@ -6977,7 +6977,7 @@ _081655CC:
 _08165624: .4byte 0x0000018F
 _08165628: .4byte 0xFFFFFED4
 _0816562C: .4byte 0x03005AF0
-_08165630: .4byte 0x020242BC
+_08165630: .4byte gPlayerParty + 300
 _08165634: .4byte 0x00000CB4
 _08165638: .4byte 0x0000073C
 _0816563C:
@@ -7044,7 +7044,7 @@ _081656A6:
 	.align 2, 0
 _081656B8: .4byte 0xFFFFFE70
 _081656BC: .4byte 0x03005AF0
-_081656C0: .4byte 0x020242BC
+_081656C0: .4byte gPlayerParty + 300
 _081656C4: .4byte 0x00000CB4
 	thumb_func_end FillPartnerParty
 
@@ -7640,7 +7640,7 @@ _08165B00:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08165B10: .4byte 0x02024190
+_08165B10: .4byte gPlayerParty
 	thumb_func_end GetHighestLevelInPlayerParty
 
 	thumb_func_start GetFrontierTrainerFixedIvs
@@ -8116,7 +8116,7 @@ _08165EA6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08165EB8: .4byte 0x020243E8
+_08165EB8: .4byte gEnemyParty
 _08165EBC: .4byte 0x0203B958
 _08165EC0: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillTentTrainerParty_
@@ -8298,6 +8298,6 @@ _08165FFC: .4byte 0x02022C90
 _08166000: .4byte 0x02000002
 _08166004: .4byte gSpeciesInfo
 _08166008: .4byte gExperienceTables
-_0816600C: .4byte 0x020243E8
+_0816600C: .4byte gEnemyParty
 	thumb_func_end TrySetLinkBattleTowerEnemyPartyLevel
 

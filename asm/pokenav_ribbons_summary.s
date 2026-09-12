@@ -428,7 +428,7 @@ GetCurrMonInfo1: @ 0x081CFD94
 	strb r0, [r6]
 	b _081CFE02
 	.align 2, 0
-_081CFDDC: .4byte 0x02024190
+_081CFDDC: .4byte gPlayerParty
 _081CFDE0:
 	ldrb r0, [r1]
 	ldrb r1, [r1, #1]
@@ -487,7 +487,7 @@ GetCurrMonInfo2: @ 0x081CFE10
 	bl GetMonData
 	b _081CFE80
 	.align 2, 0
-_081CFE58: .4byte 0x02024190
+_081CFE58: .4byte gPlayerParty
 _081CFE5C:
 	ldrb r0, [r1]
 	ldrb r1, [r1, #1]
@@ -539,7 +539,7 @@ _081CFEBA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CFEC0: .4byte 0x02024190
+_081CFEC0: .4byte gPlayerParty
 	thumb_func_end GetCurrMonRibbonCount
 
 	thumb_func_start GetMonRibbons
@@ -567,7 +567,7 @@ GetMonRibbons: @ 0x081CFEC4
 	bl GetMonData
 	b _081CFF02
 	.align 2, 0
-_081CFEF4: .4byte 0x02024190
+_081CFEF4: .4byte gPlayerParty
 _081CFEF8:
 	ldrb r0, [r1]
 	ldrb r1, [r1, #1]

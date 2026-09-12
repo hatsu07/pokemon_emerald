@@ -1871,8 +1871,8 @@ _08185AE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08185B04: .4byte 0x02024190
-_08185B08: .4byte 0x020243E8
+_08185B04: .4byte gPlayerParty
+_08185B08: .4byte gEnemyParty
 _08185B0C: .4byte 0x020226A0
 _08185B10: .4byte 0x000004D4
 _08185B14: .4byte 0x0203B9F8
@@ -2006,9 +2006,9 @@ _08185C16:
 	bx r0
 	.align 2, 0
 _08185C44: .4byte 0x0203C48C
-_08185C48: .4byte 0x02024190
+_08185C48: .4byte gPlayerParty
 _08185C4C: .4byte 0x0203C6E4
-_08185C50: .4byte 0x020243E8
+_08185C50: .4byte gEnemyParty
 	thumb_func_end RecordedBattle_SaveParties
 
 	thumb_func_start RecordedBattle_RestoreSavedParties
@@ -2039,9 +2039,9 @@ _08185C5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08185C88: .4byte 0x02024190
+_08185C88: .4byte gPlayerParty
 _08185C8C: .4byte 0x0203C48C
-_08185C90: .4byte 0x020243E8
+_08185C90: .4byte gEnemyParty
 _08185C94: .4byte 0x0203C6E4
 	thumb_func_end RecordedBattle_RestoreSavedParties
 
@@ -2702,7 +2702,7 @@ _08186170: .4byte gBattleMons + 0x24
 _08186174: .4byte gDisableStructs
 _08186178: .4byte gBitTable
 _0818617C: .4byte gBattlerPartyIndexes
-_08186180: .4byte 0x02024190
+_08186180: .4byte gPlayerParty
 _08186184: .4byte gChosenMoveByBattler
 _08186188: .4byte gBattleStruct
 _0818618C: .4byte gBattlersCount
@@ -3471,7 +3471,7 @@ _081866DA:
 _08186750: .4byte gBattleSpritesDataPtr
 _08186754: .4byte gActiveBattler
 _08186758: .4byte gBattlerPartyIndexes
-_0818675C: .4byte 0x020243E8
+_0818675C: .4byte gEnemyParty
 _08186760: .4byte 0x02022C90
 _08186764: .4byte 0x03005AD0
 _08186768: .4byte 0x030074D0
@@ -3713,7 +3713,7 @@ _08186954: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186958: .4byte gBattlerSpriteIds
 _0818695C: .4byte 0x02022C90
 _08186960: .4byte gBattlerPartyIndexes
-_08186964: .4byte 0x020243E8
+_08186964: .4byte gEnemyParty
 _08186968: .4byte gBattleSpritesDataPtr
 _0818696C: .4byte 0x03005AC0
 _08186970: .4byte RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
@@ -3772,7 +3772,7 @@ _081869D8: .4byte gActiveBattler
 _081869DC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081869E0: .4byte gBattleSpritesDataPtr
 _081869E4: .4byte gBattlerPartyIndexes
-_081869E8: .4byte 0x020243E8
+_081869E8: .4byte gEnemyParty
 _081869EC:
 	ldrb r1, [r2, #1]
 	movs r0, #1
@@ -4232,7 +4232,7 @@ _08186D94: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186D98: .4byte 0x000027F9
 _08186D9C: .4byte 0x03005AD0
 _08186DA0: .4byte gBattlerPartyIndexes
-_08186DA4: .4byte 0x020243E8
+_08186DA4: .4byte gEnemyParty
 _08186DA8: .4byte 0x03005AC0
 _08186DAC: .4byte RecordedOpponentSwitchIn_ShowSubstitute
 	thumb_func_end RecordedOpponentSwitchIn_ShowHealthbox
@@ -4322,7 +4322,7 @@ _08186E4C:
 _08186E54: .4byte gBattleSpritesDataPtr
 _08186E58: .4byte gActiveBattler
 _08186E5C: .4byte gBattlerPartyIndexes
-_08186E60: .4byte 0x020243E8
+_08186E60: .4byte gEnemyParty
 _08186E64: .4byte 0x020205AC
 _08186E68: .4byte 0x03005ADC
 _08186E6C: .4byte gPriorityABattleAnimSpriteCallbackDummy

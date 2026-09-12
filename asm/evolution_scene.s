@@ -528,7 +528,7 @@ CB2_EvolutionSceneLoadGraphics: @ 0x0813DE80
 	.align 2, 0
 _0813E018: .4byte 0x03005B60
 _0813E01C: .4byte 0x0203A84C
-_0813E020: .4byte 0x02024190
+_0813E020: .4byte gPlayerParty
 _0813E024: .4byte 0x05006000
 _0813E028: .4byte gBattle_BG0_X
 _0813E02C: .4byte gBattle_BG0_Y
@@ -587,7 +587,7 @@ _0813E0A6:
 	.align 2, 0
 _0813E0B0: .4byte 0x03005B60
 _0813E0B4: .4byte 0x0203A84C
-_0813E0B8: .4byte 0x02024190
+_0813E0B8: .4byte gPlayerParty
 _0813E0BC: .4byte 0x03002360
 _0813E0C0: .4byte .LCB2_TradeEvolutionSceneLoadGraphics_JumpTable
 .LCB2_TradeEvolutionSceneLoadGraphics_JumpTable: @ jump table
@@ -1193,8 +1193,8 @@ _0813E616:
 	bx r0
 	.align 2, 0
 _0813E628: .4byte gEvolutionTable_None
-_0813E62C: .4byte 0x0202418D
-_0813E630: .4byte 0x02024190
+_0813E62C: .4byte gPlayerPartyCount
+_0813E630: .4byte gPlayerParty
 _0813E634: .4byte gSpeciesNames
 	thumb_func_end CreateShedinja
 
@@ -1256,7 +1256,7 @@ Task_EvolutionScene: @ 0x0813E638
 	bl _0813F26C
 	.align 2, 0
 _0813E6A8: .4byte 0x03005B60
-_0813E6AC: .4byte 0x02024190
+_0813E6AC: .4byte gPlayerParty
 _0813E6B0: .4byte 0x03002360
 _0813E6B4: .4byte gBattleCommunication
 _0813E6B8:
@@ -2342,9 +2342,9 @@ _0813F006:
 	b _0813F26C
 	.align 2, 0
 _0813F038: .4byte 0x02037C74
-_0813F03C: .4byte 0x02024190
+_0813F03C: .4byte gPlayerParty
 _0813F040: .4byte 0x03005B60
-_0813F044: .4byte 0x0202418D
+_0813F044: .4byte gPlayerPartyCount
 _0813F048: .4byte CB2_EvolutionSceneLoadGraphics
 _0813F04C: .4byte gMoveToLearn
 _0813F050:
@@ -2636,7 +2636,7 @@ _0813F2B4:
 	mov pc, r0
 	.align 2, 0
 _0813F2C0: .4byte 0x03005B60
-_0813F2C4: .4byte 0x02024190
+_0813F2C4: .4byte gPlayerParty
 _0813F2C8: .4byte .LTask_TradeEvolutionScene_JumpTable1
 .LTask_TradeEvolutionScene_JumpTable1: @ jump table
 	.4byte _0813F320 @ case 0
@@ -3606,9 +3606,9 @@ _0813FB06:
 	.align 2, 0
 _0813FB54: .4byte 0x02037C74
 _0813FB58: .4byte 0x0300319C
-_0813FB5C: .4byte 0x02024190
+_0813FB5C: .4byte gPlayerParty
 _0813FB60: .4byte 0x03005B60
-_0813FB64: .4byte 0x0202418D
+_0813FB64: .4byte gPlayerPartyCount
 _0813FB68: .4byte CB2_TradeEvolutionSceneLoadGraphics
 _0813FB6C: .4byte gMoveToLearn
 _0813FB70:

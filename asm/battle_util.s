@@ -6055,8 +6055,8 @@ _080420CC:
 	adds r0, r0, r6
 	b _08042196
 	.align 2, 0
-_080420D4: .4byte 0x020243E8
-_080420D8: .4byte 0x02024190
+_080420D4: .4byte gEnemyParty
+_080420D8: .4byte gPlayerParty
 _080420DC:
 	movs r0, #0x40
 	ands r0, r1
@@ -6080,7 +6080,7 @@ _080420DC:
 	lsrs r7, r0, #0x18
 	b _08042142
 	.align 2, 0
-_0804210C: .4byte 0x02024190
+_0804210C: .4byte gPlayerParty
 _08042110:
 	ldr r0, _08042120
 	mov r8, r0
@@ -6091,7 +6091,7 @@ _08042110:
 	lsrs r6, r0, #0x1f
 	b _0804214C
 	.align 2, 0
-_08042120: .4byte 0x020243E8
+_08042120: .4byte gEnemyParty
 _08042124:
 	adds r0, r4, #0
 	bl GetBattlerMultiplayerId
@@ -6158,8 +6158,8 @@ _0804219E:
 	adds r0, r1, #0
 	b _080422E0
 	.align 2, 0
-_080421A4: .4byte 0x020243E8
-_080421A8: .4byte 0x02024190
+_080421A4: .4byte gEnemyParty
+_080421A8: .4byte gPlayerParty
 _080421AC:
 	movs r0, #0x80
 	lsls r0, r0, #8
@@ -6183,7 +6183,7 @@ _080421D0:
 	adds r6, r4, #3
 	b _080421DE
 	.align 2, 0
-_080421D8: .4byte 0x020243E8
+_080421D8: .4byte gEnemyParty
 _080421DC:
 	adds r4, #1
 _080421DE:
@@ -6234,7 +6234,7 @@ _0804221A:
 	mov r8, r2
 	b _08042260
 	.align 2, 0
-_08042244: .4byte 0x020243E8
+_08042244: .4byte gEnemyParty
 _08042248:
 	movs r0, #0
 	bl GetBattlerAtPosition
@@ -6323,7 +6323,7 @@ _080422E0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080422F0: .4byte 0x02024190
+_080422F0: .4byte gPlayerParty
 _080422F4: .4byte gBattlerPartyIndexes
 _080422F8: .4byte gBattleStruct
 	thumb_func_end HasNoMonsToSwitch
@@ -6567,7 +6567,7 @@ _080424A4:
 _080424C4: .4byte gBattlerAttacker
 _080424C8: .4byte gBattlersCount
 _080424CC: .4byte gBattlerPartyIndexes
-_080424D0: .4byte 0x02024190
+_080424D0: .4byte gPlayerParty
 _080424D4:
 	ldr r1, _08042514
 	ldrb r0, [r5]
@@ -6604,10 +6604,10 @@ _080424F6:
 	b _08042538
 	.align 2, 0
 _08042514: .4byte gBattlerPartyIndexes
-_08042518: .4byte 0x020243E8
+_08042518: .4byte gEnemyParty
 _0804251C: .4byte gBattlerTarget
 _08042520: .4byte gBattlersCount
-_08042524: .4byte 0x02024190
+_08042524: .4byte gPlayerParty
 _08042528:
 	ldr r1, _08042588
 	ldrb r0, [r5]
@@ -6656,7 +6656,7 @@ _0804257A:
 	b _080425AE
 	.align 2, 0
 _08042588: .4byte gBattlerPartyIndexes
-_0804258C: .4byte 0x020243E8
+_0804258C: .4byte gEnemyParty
 _08042590: .4byte 0x02022C90
 _08042594: .4byte gLastUsedAbility
 _08042598:
@@ -10219,7 +10219,7 @@ _080443F8:
 	b _0804442A
 	.align 2, 0
 _08044414: .4byte gBattlerPartyIndexes
-_08044418: .4byte 0x02024190
+_08044418: .4byte gPlayerParty
 _0804441C:
 	ldr r1, _08044498
 	lsls r0, r7, #1
@@ -10284,7 +10284,7 @@ _08044476:
 	b _080444A4
 	.align 2, 0
 _08044498: .4byte gBattlerPartyIndexes
-_0804449C: .4byte 0x020243E8
+_0804449C: .4byte gEnemyParty
 _080444A0:
 	add r0, sp, #4
 	strb r1, [r0]
@@ -12711,7 +12711,7 @@ _080458CA:
 	b _080458EE
 	.align 2, 0
 _080458D0: .4byte gBattlerPartyIndexes
-_080458D4: .4byte 0x02024190
+_080458D4: .4byte gPlayerParty
 _080458D8:
 	ldr r0, _080458F4
 	adds r0, r4, r0
@@ -12729,7 +12729,7 @@ _080458EE:
 	bx r1
 	.align 2, 0
 _080458F4: .4byte gBattlerPartyIndexes
-_080458F8: .4byte 0x02024190
+_080458F8: .4byte gPlayerParty
 	thumb_func_end HasObedientBitSet
 
 	thumb_func_start IsMonDisobedient

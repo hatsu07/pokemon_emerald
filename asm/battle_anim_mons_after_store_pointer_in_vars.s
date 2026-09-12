@@ -892,7 +892,7 @@ _080A7F8C:
 	.align 2, 0
 _080A7FD8: .4byte gBattleSpritesDataPtr
 _080A7FDC: .4byte gBattlerPartyIndexes
-_080A7FE0: .4byte 0x02024190
+_080A7FE0: .4byte gPlayerParty
 _080A7FE4:
 	ldrh r7, [r1, #2]
 	ldr r0, _080A8024
@@ -989,7 +989,7 @@ _080A8058:
 	.align 2, 0
 _080A8098: .4byte gBattleSpritesDataPtr
 _080A809C: .4byte gBattlerPartyIndexes
-_080A80A0: .4byte 0x020243E8
+_080A80A0: .4byte gEnemyParty
 _080A80A4:
 	ldrh r7, [r1, #2]
 	ldr r0, _080A80E4

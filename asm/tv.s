@@ -1564,7 +1564,7 @@ _080ED678: .4byte 0x000027CC
 _080ED67C: .4byte 0x03005AF0
 _080ED680: .4byte 0x02039BCC
 _080ED684: .4byte 0x02039BC4
-_080ED688: .4byte 0x02024190
+_080ED688: .4byte gPlayerParty
 _080ED68C: .4byte 0x00002B30
 _080ED690: .4byte gGameLanguage
 	thumb_func_end InterviewAfter_ContestLiveUpdates
@@ -2322,7 +2322,7 @@ _080EDC94: .4byte 0x03005E20
 _080EDC98: .4byte 0x02039BCC
 _080EDC9C: .4byte 0x02039BCE
 _080EDCA0: .4byte 0x02039BC4
-_080EDCA4: .4byte 0x02024190
+_080EDCA4: .4byte gPlayerParty
 _080EDCA8: .4byte 0x00002B34
 	thumb_func_end BravoTrainerPokemonProfile_BeforeInterview2
 
@@ -2632,7 +2632,7 @@ _080EDF32:
 	.align 2, 0
 _080EDF40: .4byte 0x02037290
 _080EDF44: .4byte 0x02037280
-_080EDF48: .4byte 0x02024190
+_080EDF48: .4byte gPlayerParty
 _080EDF4C: .4byte 0x02021C40
 _080EDF50: .4byte 0x03005AF0
 _080EDF54: .4byte 0x03005AEC
@@ -2821,7 +2821,7 @@ _080EE0D4: .4byte 0x03005AEC
 _080EE0D8: .4byte 0x03005E20
 _080EE0DC: .4byte 0x000027CC
 _080EE0E0: .4byte 0x03005AF0
-_080EE0E4: .4byte 0x02024190
+_080EE0E4: .4byte gPlayerParty
 _080EE0E8: .4byte gGameLanguage
 	thumb_func_end InterviewAfter_FanClubLetter
 
@@ -2955,7 +2955,7 @@ _080EE1F8:
 _080EE1FC: .4byte 0x03005AEC
 _080EE200: .4byte 0x03005E20
 _080EE204: .4byte 0x000027CC
-_080EE208: .4byte 0x02024190
+_080EE208: .4byte gPlayerParty
 _080EE20C: .4byte 0x02037286
 _080EE210: .4byte 0x03005AF0
 _080EE214: .4byte gGameLanguage
@@ -4234,7 +4234,7 @@ _080EEBDE:
 	bx r0
 	.align 2, 0
 _080EEC18: .4byte 0x03005E30
-_080EEC1C: .4byte 0x02024190
+_080EEC1C: .4byte gPlayerParty
 _080EEC20: .4byte 0x03005E50
 	thumb_func_end SecretBaseVisit_CalculatePartyData
 
@@ -5306,7 +5306,7 @@ _080EF458: .4byte .LTryPutFrontierTVShowOnAir_JumpTable
 	strh r0, [r7, #8]
 	b _080EF55E
 	.align 2, 0
-_080EF4BC: .4byte 0x02024190
+_080EF4BC: .4byte gPlayerParty
 .LTryPutFrontierTVShowOnAir_Case1:
 	ldr r4, _080EF4FC
 	adds r0, r4, #0
@@ -5335,7 +5335,7 @@ _080EF4BC: .4byte 0x02024190
 	strh r0, [r7, #0xa]
 	b _080EF55E
 	.align 2, 0
-_080EF4FC: .4byte 0x02024190
+_080EF4FC: .4byte gPlayerParty
 .LTryPutFrontierTVShowOnAir_Case2:
 	ldr r4, _080EF514
 	adds r0, r4, #0
@@ -5347,7 +5347,7 @@ _080EF4FC: .4byte 0x02024190
 	adds r0, r4, #0
 	b _080EF554
 	.align 2, 0
-_080EF514: .4byte 0x02024190
+_080EF514: .4byte gPlayerParty
 .LTryPutFrontierTVShowOnAir_Case3:
 	ldr r2, _080EF574
 	mov r8, r2
@@ -6981,7 +6981,7 @@ _080F01A6:
 	.align 2, 0
 _080F01AC: .4byte 0x02037290
 _080F01B0: .4byte 0x02021C40
-_080F01B4: .4byte 0x02024190
+_080F01B4: .4byte gPlayerParty
 _080F01B8: .4byte gSpeciesNames
 _080F01BC: .4byte 0x03005AEC
 _080F01C0: .4byte 0x03005E20
@@ -7078,7 +7078,7 @@ _080F027A:
 	.align 2, 0
 _080F0280: .4byte 0x02037290
 _080F0284: .4byte 0x02021C40
-_080F0288: .4byte 0x02024190
+_080F0288: .4byte gPlayerParty
 _080F028C: .4byte gSpeciesNames
 _080F0290: .4byte 0x02021C54
 _080F0294: .4byte 0x03005AEC
@@ -7251,7 +7251,7 @@ IsPartyMonNicknamed: @ 0x080F0390
 	movs r0, #1
 	b _080F03DE
 	.align 2, 0
-_080F03D0: .4byte 0x02024190
+_080F03D0: .4byte gPlayerParty
 _080F03D4: .4byte 0x02021C40
 _080F03D8: .4byte gSpeciesNames
 _080F03DC:
@@ -7933,7 +7933,7 @@ TV_PutNameRaterShowOnTheAirIfNicknameChanged: @ 0x080F0864
 	b _080F08A2
 	.align 2, 0
 _080F0890: .4byte 0x02037280
-_080F0894: .4byte 0x02024190
+_080F0894: .4byte gPlayerParty
 _080F0898: .4byte 0x02021C40
 _080F089C: .4byte 0x02021C68
 _080F08A0:
@@ -8025,7 +8025,7 @@ ChangePokemonNickname: @ 0x080F08A8
 	bx r0
 	.align 2, 0
 _080F0950: .4byte 0x02037280
-_080F0954: .4byte 0x02024190
+_080F0954: .4byte gPlayerParty
 _080F0958: .4byte 0x02021C68
 _080F095C: .4byte 0x02021C54
 _080F0960: .4byte ChangePokemonNickname_CB
@@ -8048,7 +8048,7 @@ ChangePokemonNickname_CB: @ 0x080F0964
 	bx r0
 	.align 2, 0
 _080F0984: .4byte 0x02037280
-_080F0988: .4byte 0x02024190
+_080F0988: .4byte gPlayerParty
 _080F098C: .4byte 0x02021C54
 	thumb_func_end ChangePokemonNickname_CB
 
@@ -8149,7 +8149,7 @@ TV_CopyNicknameToStringVar1AndEnsureTerminated: @ 0x080F0A38
 	bx r0
 	.align 2, 0
 _080F0A5C: .4byte 0x02037280
-_080F0A60: .4byte 0x02024190
+_080F0A60: .4byte gPlayerParty
 _080F0A64: .4byte 0x02021C40
 	thumb_func_end TV_CopyNicknameToStringVar1AndEnsureTerminated
 
@@ -8174,7 +8174,7 @@ TV_CheckMonOTIDEqualsPlayerID: @ 0x080F0A68
 	b _080F0AA0
 	.align 2, 0
 _080F0A90: .4byte 0x02037280
-_080F0A94: .4byte 0x02024190
+_080F0A94: .4byte gPlayerParty
 _080F0A98: .4byte 0x02037290
 _080F0A9C:
 	ldr r1, _080F0AA8

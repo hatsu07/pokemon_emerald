@@ -1972,7 +1972,7 @@ _08114E64:
 	.align 2, 0
 _08114E84: .4byte 0x020380D6
 _08114E88: .4byte gBattlerPartyIndexes
-_08114E8C: .4byte 0x020243E8
+_08114E8C: .4byte gEnemyParty
 _08114E90:
 	ldr r1, _08114F30
 	ldrb r0, [r4]
@@ -2049,7 +2049,7 @@ _08114EAC:
 	b _08114F64
 	.align 2, 0
 _08114F30: .4byte gBattlerPartyIndexes
-_08114F34: .4byte 0x02024190
+_08114F34: .4byte gPlayerParty
 _08114F38: .4byte 0x020380D6
 _08114F3C: .4byte gMetalShineTilemap
 _08114F40: .4byte gMetalShineGfx

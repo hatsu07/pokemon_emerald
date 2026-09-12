@@ -2009,7 +2009,7 @@ _080EA6DC: .4byte 0x00001AE8
 _080EA6E0: .4byte 0x00001B18
 _080EA6E4: .4byte 0x00001B24
 _080EA6E8: .4byte 0x00001B36
-_080EA6EC: .4byte 0x02024190
+_080EA6EC: .4byte gPlayerParty
 	thumb_func_end SetPlayerSecretBaseParty
 
 	thumb_func_start ClearAndLeaveSecretBase

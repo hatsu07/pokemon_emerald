@@ -819,7 +819,7 @@ _081174B4:
 	.align 2, 0
 _081174D4: .4byte 0x020380D6
 _081174D8: .4byte gBattlerPartyIndexes
-_081174DC: .4byte 0x020243E8
+_081174DC: .4byte gEnemyParty
 _081174E0:
 	ldr r1, _08117588
 	ldrb r0, [r4]
@@ -902,7 +902,7 @@ _081174FC:
 	bx r0
 	.align 2, 0
 _08117588: .4byte gBattlerPartyIndexes
-_0811758C: .4byte 0x02024190
+_0811758C: .4byte gPlayerParty
 _08117590: .4byte 0x020380D6
 _08117594: .4byte gBattleAnimMaskTilemap_Curse
 _08117598: .4byte gBattleAnimMaskImage_Curse
@@ -1294,7 +1294,7 @@ _081178C8:
 	.align 2, 0
 _081178EC: .4byte 0x02039DDC
 _081178F0: .4byte gBattlerPartyIndexes
-_081178F4: .4byte 0x020243E8
+_081178F4: .4byte gEnemyParty
 _081178F8:
 	ldr r1, _0811792C
 	ldr r0, [r4]
@@ -1324,7 +1324,7 @@ _08117914:
 	bx r0
 	.align 2, 0
 _0811792C: .4byte gBattlerPartyIndexes
-_08117930: .4byte 0x02024190
+_08117930: .4byte gPlayerParty
 _08117934: .4byte 0x03005B60
 _08117938: .4byte StatsChangeAnimation_Step2
 	thumb_func_end StatsChangeAnimation_Step1
@@ -2421,7 +2421,7 @@ _081181B4:
 	b _081181E6
 	.align 2, 0
 _081181D0: .4byte gBattlerPartyIndexes
-_081181D4: .4byte 0x020243E8
+_081181D4: .4byte gEnemyParty
 _081181D8:
 	ldr r1, _08118294
 	lsls r0, r7, #1
@@ -2515,7 +2515,7 @@ _0811821C:
 	bx r0
 	.align 2, 0
 _08118294: .4byte gBattlerPartyIndexes
-_08118298: .4byte 0x02024190
+_08118298: .4byte gPlayerParty
 _0811829C: .4byte gBattlerSpriteIds
 _081182A0: .4byte gBattle_BG1_X
 _081182A4: .4byte gBattle_BG1_Y

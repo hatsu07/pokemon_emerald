@@ -547,7 +547,7 @@ _081685E4:
 _081685F0: .4byte gBattleSpritesDataPtr
 _081685F4: .4byte gActiveBattler
 _081685F8: .4byte gBattlerPartyIndexes
-_081685FC: .4byte 0x02024190
+_081685FC: .4byte gPlayerParty
 _08168600: .4byte 0x020205AC
 _08168604: .4byte 0x03005ADC
 _08168608: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -689,7 +689,7 @@ _08168728: .4byte gBattleSpritesDataPtr
 _0816872C: .4byte 0x000027F9
 _08168730: .4byte Task_PlayerController_RestoreBgmAfterCry
 _08168734: .4byte gBattlerPartyIndexes
-_08168738: .4byte 0x02024190
+_08168738: .4byte gPlayerParty
 	thumb_func_end WallyIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start WallyCompleteOnHealthbarDone
@@ -743,7 +743,7 @@ _0816879E:
 	bx r0
 	.align 2, 0
 _081687A4: .4byte gBattlerPartyIndexes
-_081687A8: .4byte 0x02024190
+_081687A8: .4byte gPlayerParty
 	thumb_func_end WallyCompleteOnHealthbarDone
 
 	thumb_func_start WallyHandleGetRawMonData
@@ -1393,7 +1393,7 @@ _08168D50:
 	bls _08168D50
 	b .LCopyWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08168D60: .4byte 0x02024190
+_08168D60: .4byte gPlayerParty
 _08168D64: .4byte 0xFFFFFC1F
 _08168D68: .4byte 0xFFF07FFF
 _08168D6C: .4byte 0xFFFFFE0F
@@ -1405,7 +1405,7 @@ _08168D6C: .4byte 0xFFFFFE0F
 	movs r1, #0xb
 	b _081690EA
 	.align 2, 0
-_08168D7C: .4byte 0x02024190
+_08168D7C: .4byte gPlayerParty
 .LCopyWallyMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1414,7 +1414,7 @@ _08168D7C: .4byte 0x02024190
 	movs r1, #0xc
 	b _081690EA
 	.align 2, 0
-_08168D8C: .4byte 0x02024190
+_08168D8C: .4byte gPlayerParty
 .LCopyWallyMonData_Case3:
 	movs r6, #0
 	add r2, sp, #0x58
@@ -1466,7 +1466,7 @@ _08168DE4:
 	bls _08168DE4
 	b .LCopyWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08168DF4: .4byte 0x02024190
+_08168DF4: .4byte gPlayerParty
 .LCopyWallyMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1480,7 +1480,7 @@ _08168DF4: .4byte 0x02024190
 	adds r1, #9
 	b _081690EA
 	.align 2, 0
-_08168E10: .4byte 0x02024190
+_08168E10: .4byte gPlayerParty
 .LCopyWallyMonData_Case8:
 	movs r6, #0
 	movs r0, #0x64
@@ -1510,7 +1510,7 @@ _08168E20:
 	adds r6, #1
 	b .LCopyWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08168E4C: .4byte 0x02024190
+_08168E4C: .4byte gPlayerParty
 .LCopyWallyMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1524,7 +1524,7 @@ _08168E4C: .4byte 0x02024190
 	adds r1, #8
 	b _081691AA
 	.align 2, 0
-_08168E68: .4byte 0x02024190
+_08168E68: .4byte gPlayerParty
 .LCopyWallyMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1533,7 +1533,7 @@ _08168E68: .4byte 0x02024190
 	movs r1, #1
 	b _08168E86
 	.align 2, 0
-_08168E78: .4byte 0x02024190
+_08168E78: .4byte gPlayerParty
 .LCopyWallyMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1557,7 +1557,7 @@ _08168E86:
 	movs r6, #3
 	b .LCopyWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08168EA8: .4byte 0x02024190
+_08168EA8: .4byte gPlayerParty
 .LCopyWallyMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1566,7 +1566,7 @@ _08168EA8: .4byte 0x02024190
 	movs r1, #0x1a
 	b _081691AA
 	.align 2, 0
-_08168EB8: .4byte 0x02024190
+_08168EB8: .4byte gPlayerParty
 .LCopyWallyMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1575,7 +1575,7 @@ _08168EB8: .4byte 0x02024190
 	movs r1, #0x1b
 	b _081691AA
 	.align 2, 0
-_08168EC8: .4byte 0x02024190
+_08168EC8: .4byte gPlayerParty
 .LCopyWallyMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1584,7 +1584,7 @@ _08168EC8: .4byte 0x02024190
 	movs r1, #0x1c
 	b _081691AA
 	.align 2, 0
-_08168ED8: .4byte 0x02024190
+_08168ED8: .4byte gPlayerParty
 .LCopyWallyMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1593,7 +1593,7 @@ _08168ED8: .4byte 0x02024190
 	movs r1, #0x1d
 	b _081691AA
 	.align 2, 0
-_08168EE8: .4byte 0x02024190
+_08168EE8: .4byte gPlayerParty
 .LCopyWallyMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1602,7 +1602,7 @@ _08168EE8: .4byte 0x02024190
 	movs r1, #0x1e
 	b _081691AA
 	.align 2, 0
-_08168EF8: .4byte 0x02024190
+_08168EF8: .4byte gPlayerParty
 .LCopyWallyMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1611,7 +1611,7 @@ _08168EF8: .4byte 0x02024190
 	movs r1, #0x1f
 	b _081691AA
 	.align 2, 0
-_08168F08: .4byte 0x02024190
+_08168F08: .4byte gPlayerParty
 .LCopyWallyMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1620,7 +1620,7 @@ _08168F08: .4byte 0x02024190
 	movs r1, #0x20
 	b _081691AA
 	.align 2, 0
-_08168F18: .4byte 0x02024190
+_08168F18: .4byte gPlayerParty
 .LCopyWallyMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1629,7 +1629,7 @@ _08168F18: .4byte 0x02024190
 	movs r1, #0x22
 	b _081691AA
 	.align 2, 0
-_08168F28: .4byte 0x02024190
+_08168F28: .4byte gPlayerParty
 .LCopyWallyMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1638,7 +1638,7 @@ _08168F28: .4byte 0x02024190
 	movs r1, #0x23
 	b _081691AA
 	.align 2, 0
-_08168F38: .4byte 0x02024190
+_08168F38: .4byte gPlayerParty
 .LCopyWallyMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1647,7 +1647,7 @@ _08168F38: .4byte 0x02024190
 	movs r1, #0x24
 	b _081691AA
 	.align 2, 0
-_08168F48: .4byte 0x02024190
+_08168F48: .4byte gPlayerParty
 .LCopyWallyMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1656,7 +1656,7 @@ _08168F48: .4byte 0x02024190
 	movs r1, #0x25
 	b _081691AA
 	.align 2, 0
-_08168F58: .4byte 0x02024190
+_08168F58: .4byte gPlayerParty
 .LCopyWallyMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1665,7 +1665,7 @@ _08168F58: .4byte 0x02024190
 	movs r1, #0x26
 	b _081691AA
 	.align 2, 0
-_08168F68: .4byte 0x02024190
+_08168F68: .4byte gPlayerParty
 .LCopyWallyMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -1699,7 +1699,7 @@ _08168F68: .4byte 0x02024190
 	movs r6, #6
 	b .LCopyWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08168FB8: .4byte 0x02024190
+_08168FB8: .4byte gPlayerParty
 .LCopyWallyMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1708,7 +1708,7 @@ _08168FB8: .4byte 0x02024190
 	movs r1, #0x27
 	b _081691AA
 	.align 2, 0
-_08168FC8: .4byte 0x02024190
+_08168FC8: .4byte gPlayerParty
 .LCopyWallyMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1717,7 +1717,7 @@ _08168FC8: .4byte 0x02024190
 	movs r1, #0x28
 	b _081691AA
 	.align 2, 0
-_08168FD8: .4byte 0x02024190
+_08168FD8: .4byte gPlayerParty
 .LCopyWallyMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1726,7 +1726,7 @@ _08168FD8: .4byte 0x02024190
 	movs r1, #0x29
 	b _081691AA
 	.align 2, 0
-_08168FE8: .4byte 0x02024190
+_08168FE8: .4byte gPlayerParty
 .LCopyWallyMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1735,7 +1735,7 @@ _08168FE8: .4byte 0x02024190
 	movs r1, #0x2a
 	b _081691AA
 	.align 2, 0
-_08168FF8: .4byte 0x02024190
+_08168FF8: .4byte gPlayerParty
 .LCopyWallyMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1744,7 +1744,7 @@ _08168FF8: .4byte 0x02024190
 	movs r1, #0x2b
 	b _081691AA
 	.align 2, 0
-_08169008: .4byte 0x02024190
+_08169008: .4byte gPlayerParty
 .LCopyWallyMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1753,7 +1753,7 @@ _08169008: .4byte 0x02024190
 	movs r1, #0x2c
 	b _081691AA
 	.align 2, 0
-_08169018: .4byte 0x02024190
+_08169018: .4byte gPlayerParty
 .LCopyWallyMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1762,7 +1762,7 @@ _08169018: .4byte 0x02024190
 	movs r1, #0
 	b _08169046
 	.align 2, 0
-_08169028: .4byte 0x02024190
+_08169028: .4byte gPlayerParty
 .LCopyWallyMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1771,7 +1771,7 @@ _08169028: .4byte 0x02024190
 	movs r1, #9
 	b _081690EA
 	.align 2, 0
-_08169038: .4byte 0x02024190
+_08169038: .4byte gPlayerParty
 .LCopyWallyMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1797,7 +1797,7 @@ _08169046:
 	movs r6, #4
 	b .LCopyWallyMonData_Case13_14_15_16
 	.align 2, 0
-_0816906C: .4byte 0x02024190
+_0816906C: .4byte gPlayerParty
 .LCopyWallyMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1806,7 +1806,7 @@ _0816906C: .4byte 0x02024190
 	movs r1, #0x38
 	b _081691AA
 	.align 2, 0
-_0816907C: .4byte 0x02024190
+_0816907C: .4byte gPlayerParty
 .LCopyWallyMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1815,7 +1815,7 @@ _0816907C: .4byte 0x02024190
 	movs r1, #0x39
 	b _081690EA
 	.align 2, 0
-_0816908C: .4byte 0x02024190
+_0816908C: .4byte gPlayerParty
 .LCopyWallyMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1824,7 +1824,7 @@ _0816908C: .4byte 0x02024190
 	movs r1, #0x3a
 	b _081690EA
 	.align 2, 0
-_0816909C: .4byte 0x02024190
+_0816909C: .4byte gPlayerParty
 .LCopyWallyMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1833,7 +1833,7 @@ _0816909C: .4byte 0x02024190
 	movs r1, #0x3b
 	b _081690EA
 	.align 2, 0
-_081690AC: .4byte 0x02024190
+_081690AC: .4byte gPlayerParty
 .LCopyWallyMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1842,7 +1842,7 @@ _081690AC: .4byte 0x02024190
 	movs r1, #0x3c
 	b _081690EA
 	.align 2, 0
-_081690BC: .4byte 0x02024190
+_081690BC: .4byte gPlayerParty
 .LCopyWallyMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1851,7 +1851,7 @@ _081690BC: .4byte 0x02024190
 	movs r1, #0x3d
 	b _081690EA
 	.align 2, 0
-_081690CC: .4byte 0x02024190
+_081690CC: .4byte gPlayerParty
 .LCopyWallyMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1860,7 +1860,7 @@ _081690CC: .4byte 0x02024190
 	movs r1, #0x3e
 	b _081690EA
 	.align 2, 0
-_081690DC: .4byte 0x02024190
+_081690DC: .4byte gPlayerParty
 .LCopyWallyMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1877,7 +1877,7 @@ _081690EA:
 	movs r6, #2
 	b .LCopyWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081690FC: .4byte 0x02024190
+_081690FC: .4byte gPlayerParty
 .LCopyWallyMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1886,7 +1886,7 @@ _081690FC: .4byte 0x02024190
 	movs r1, #0x16
 	b _081691AA
 	.align 2, 0
-_0816910C: .4byte 0x02024190
+_0816910C: .4byte gPlayerParty
 .LCopyWallyMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1895,7 +1895,7 @@ _0816910C: .4byte 0x02024190
 	movs r1, #0x17
 	b _081691AA
 	.align 2, 0
-_0816911C: .4byte 0x02024190
+_0816911C: .4byte gPlayerParty
 .LCopyWallyMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1904,7 +1904,7 @@ _0816911C: .4byte 0x02024190
 	movs r1, #0x18
 	b _081691AA
 	.align 2, 0
-_0816912C: .4byte 0x02024190
+_0816912C: .4byte gPlayerParty
 .LCopyWallyMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1913,7 +1913,7 @@ _0816912C: .4byte 0x02024190
 	movs r1, #0x21
 	b _081691AA
 	.align 2, 0
-_0816913C: .4byte 0x02024190
+_0816913C: .4byte gPlayerParty
 .LCopyWallyMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1922,7 +1922,7 @@ _0816913C: .4byte 0x02024190
 	movs r1, #0x2f
 	b _081691AA
 	.align 2, 0
-_0816914C: .4byte 0x02024190
+_0816914C: .4byte gPlayerParty
 .LCopyWallyMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1931,7 +1931,7 @@ _0816914C: .4byte 0x02024190
 	movs r1, #0x30
 	b _081691AA
 	.align 2, 0
-_0816915C: .4byte 0x02024190
+_0816915C: .4byte gPlayerParty
 .LCopyWallyMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1940,7 +1940,7 @@ _0816915C: .4byte 0x02024190
 	movs r1, #0x32
 	b _081691AA
 	.align 2, 0
-_0816916C: .4byte 0x02024190
+_0816916C: .4byte gPlayerParty
 .LCopyWallyMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1949,7 +1949,7 @@ _0816916C: .4byte 0x02024190
 	movs r1, #0x33
 	b _081691AA
 	.align 2, 0
-_0816917C: .4byte 0x02024190
+_0816917C: .4byte gPlayerParty
 .LCopyWallyMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1958,7 +1958,7 @@ _0816917C: .4byte 0x02024190
 	movs r1, #0x34
 	b _081691AA
 	.align 2, 0
-_0816918C: .4byte 0x02024190
+_0816918C: .4byte gPlayerParty
 .LCopyWallyMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1967,7 +1967,7 @@ _0816918C: .4byte 0x02024190
 	movs r1, #0x35
 	b _081691AA
 	.align 2, 0
-_0816919C: .4byte 0x02024190
+_0816919C: .4byte gPlayerParty
 .LCopyWallyMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1989,7 +1989,7 @@ _081691AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081691C4: .4byte 0x02024190
+_081691C4: .4byte gPlayerParty
 	thumb_func_end CopyWallyMonData
 
 	thumb_func_start BattleControllerWally_WallyHandleGetRawMonData
@@ -2322,7 +2322,7 @@ _081693C6:
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081694F4: .4byte 0x02024190
+_081694F4: .4byte gPlayerParty
 .LSetWallyMonData_Case1:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2336,7 +2336,7 @@ _081694F4: .4byte 0x02024190
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169510: .4byte 0x02024190
+_08169510: .4byte gPlayerParty
 _08169514: .4byte gActiveBattler
 .LSetWallyMonData_Case2:
 	movs r0, #0x64
@@ -2351,7 +2351,7 @@ _08169514: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169530: .4byte 0x02024190
+_08169530: .4byte gPlayerParty
 _08169534: .4byte gActiveBattler
 .LSetWallyMonData_Case3:
 	movs r0, #0
@@ -2394,7 +2394,7 @@ _08169552:
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_0816958C: .4byte 0x02024190
+_0816958C: .4byte gPlayerParty
 .LSetWallyMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2410,7 +2410,7 @@ _0816958C: .4byte 0x02024190
 	adds r1, #9
 	b _08169634
 	.align 2, 0
-_081695AC: .4byte 0x02024190
+_081695AC: .4byte gPlayerParty
 _081695B0: .4byte gBattleBufferA
 _081695B4: .4byte gActiveBattler
 .LSetWallyMonData_Case8:
@@ -2456,7 +2456,7 @@ _081695B4: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169614: .4byte 0x02024190
+_08169614: .4byte gPlayerParty
 _08169618: .4byte gActiveBattler
 .LSetWallyMonData_Case9_10_11_12:
 	movs r0, #0x64
@@ -2477,7 +2477,7 @@ _08169634:
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169640: .4byte 0x02024190
+_08169640: .4byte gPlayerParty
 _08169644: .4byte gBattleBufferA
 _08169648: .4byte gActiveBattler
 .LSetWallyMonData_Case17:
@@ -2493,7 +2493,7 @@ _08169648: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169664: .4byte 0x02024190
+_08169664: .4byte gPlayerParty
 _08169668: .4byte gActiveBattler
 .LSetWallyMonData_Case18:
 	movs r0, #0x64
@@ -2508,7 +2508,7 @@ _08169668: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169684: .4byte 0x02024190
+_08169684: .4byte gPlayerParty
 _08169688: .4byte gActiveBattler
 .LSetWallyMonData_Case19:
 	movs r0, #0x64
@@ -2523,7 +2523,7 @@ _08169688: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081696A4: .4byte 0x02024190
+_081696A4: .4byte gPlayerParty
 _081696A8: .4byte gActiveBattler
 .LSetWallyMonData_Case20:
 	movs r0, #0x64
@@ -2538,7 +2538,7 @@ _081696A8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081696C4: .4byte 0x02024190
+_081696C4: .4byte gPlayerParty
 _081696C8: .4byte gActiveBattler
 .LSetWallyMonData_Case21:
 	movs r0, #0x64
@@ -2553,7 +2553,7 @@ _081696C8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081696E4: .4byte 0x02024190
+_081696E4: .4byte gPlayerParty
 _081696E8: .4byte gActiveBattler
 .LSetWallyMonData_Case22:
 	movs r0, #0x64
@@ -2568,7 +2568,7 @@ _081696E8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169704: .4byte 0x02024190
+_08169704: .4byte gPlayerParty
 _08169708: .4byte gActiveBattler
 .LSetWallyMonData_Case23:
 	movs r0, #0x64
@@ -2583,7 +2583,7 @@ _08169708: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169724: .4byte 0x02024190
+_08169724: .4byte gPlayerParty
 _08169728: .4byte gActiveBattler
 .LSetWallyMonData_Case24:
 	movs r0, #0x64
@@ -2598,7 +2598,7 @@ _08169728: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169744: .4byte 0x02024190
+_08169744: .4byte gPlayerParty
 _08169748: .4byte gActiveBattler
 .LSetWallyMonData_Case25:
 	movs r0, #0x64
@@ -2613,7 +2613,7 @@ _08169748: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169764: .4byte 0x02024190
+_08169764: .4byte gPlayerParty
 _08169768: .4byte gActiveBattler
 .LSetWallyMonData_Case26:
 	movs r0, #0x64
@@ -2628,7 +2628,7 @@ _08169768: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169784: .4byte 0x02024190
+_08169784: .4byte gPlayerParty
 _08169788: .4byte gActiveBattler
 .LSetWallyMonData_Case27:
 	movs r0, #0x64
@@ -2643,7 +2643,7 @@ _08169788: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081697A4: .4byte 0x02024190
+_081697A4: .4byte gPlayerParty
 _081697A8: .4byte gActiveBattler
 .LSetWallyMonData_Case28:
 	movs r0, #0x64
@@ -2658,7 +2658,7 @@ _081697A8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081697C4: .4byte 0x02024190
+_081697C4: .4byte gPlayerParty
 _081697C8: .4byte gActiveBattler
 .LSetWallyMonData_Case29:
 	movs r0, #0x64
@@ -2673,7 +2673,7 @@ _081697C8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081697E4: .4byte 0x02024190
+_081697E4: .4byte gPlayerParty
 _081697E8: .4byte gActiveBattler
 .LSetWallyMonData_Case30:
 	movs r0, #0x64
@@ -2688,7 +2688,7 @@ _081697E8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169804: .4byte 0x02024190
+_08169804: .4byte gPlayerParty
 _08169808: .4byte gActiveBattler
 .LSetWallyMonData_Case31:
 	movs r0, #0x64
@@ -2738,7 +2738,7 @@ _08169808: .4byte gActiveBattler
 	adds r0, r4, #0
 	b _0816992C
 	.align 2, 0
-_08169874: .4byte 0x02024190
+_08169874: .4byte gPlayerParty
 _08169878: .4byte gActiveBattler
 .LSetWallyMonData_Case32:
 	movs r0, #0x64
@@ -2753,7 +2753,7 @@ _08169878: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169894: .4byte 0x02024190
+_08169894: .4byte gPlayerParty
 _08169898: .4byte gActiveBattler
 .LSetWallyMonData_Case33:
 	movs r0, #0x64
@@ -2768,7 +2768,7 @@ _08169898: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081698B4: .4byte 0x02024190
+_081698B4: .4byte gPlayerParty
 _081698B8: .4byte gActiveBattler
 .LSetWallyMonData_Case34:
 	movs r0, #0x64
@@ -2783,7 +2783,7 @@ _081698B8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081698D4: .4byte 0x02024190
+_081698D4: .4byte gPlayerParty
 _081698D8: .4byte gActiveBattler
 .LSetWallyMonData_Case35:
 	movs r0, #0x64
@@ -2798,7 +2798,7 @@ _081698D8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081698F4: .4byte 0x02024190
+_081698F4: .4byte gPlayerParty
 _081698F8: .4byte gActiveBattler
 .LSetWallyMonData_Case36:
 	movs r0, #0x64
@@ -2813,7 +2813,7 @@ _081698F8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169914: .4byte 0x02024190
+_08169914: .4byte gPlayerParty
 _08169918: .4byte gActiveBattler
 .LSetWallyMonData_Case37:
 	movs r0, #0x64
@@ -2829,7 +2829,7 @@ _0816992C:
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169934: .4byte 0x02024190
+_08169934: .4byte gPlayerParty
 _08169938: .4byte gActiveBattler
 .LSetWallyMonData_Case38:
 	movs r0, #0x64
@@ -2844,7 +2844,7 @@ _08169938: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169954: .4byte 0x02024190
+_08169954: .4byte gPlayerParty
 _08169958: .4byte gActiveBattler
 .LSetWallyMonData_Case39:
 	movs r0, #0x64
@@ -2859,7 +2859,7 @@ _08169958: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169974: .4byte 0x02024190
+_08169974: .4byte gPlayerParty
 _08169978: .4byte gActiveBattler
 .LSetWallyMonData_Case40:
 	movs r0, #0x64
@@ -2874,7 +2874,7 @@ _08169978: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169994: .4byte 0x02024190
+_08169994: .4byte gPlayerParty
 _08169998: .4byte gActiveBattler
 .LSetWallyMonData_Case41:
 	movs r0, #0x64
@@ -2889,7 +2889,7 @@ _08169998: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081699B4: .4byte 0x02024190
+_081699B4: .4byte gPlayerParty
 _081699B8: .4byte gActiveBattler
 .LSetWallyMonData_Case42:
 	movs r0, #0x64
@@ -2904,7 +2904,7 @@ _081699B8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081699D4: .4byte 0x02024190
+_081699D4: .4byte gPlayerParty
 _081699D8: .4byte gActiveBattler
 .LSetWallyMonData_Case43:
 	movs r0, #0x64
@@ -2919,7 +2919,7 @@ _081699D8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_081699F4: .4byte 0x02024190
+_081699F4: .4byte gPlayerParty
 _081699F8: .4byte gActiveBattler
 .LSetWallyMonData_Case44:
 	movs r0, #0x64
@@ -2934,7 +2934,7 @@ _081699F8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169A14: .4byte 0x02024190
+_08169A14: .4byte gPlayerParty
 _08169A18: .4byte gActiveBattler
 .LSetWallyMonData_Case45:
 	movs r0, #0x64
@@ -2949,7 +2949,7 @@ _08169A18: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169A34: .4byte 0x02024190
+_08169A34: .4byte gPlayerParty
 _08169A38: .4byte gActiveBattler
 .LSetWallyMonData_Case46:
 	movs r0, #0x64
@@ -2964,7 +2964,7 @@ _08169A38: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169A54: .4byte 0x02024190
+_08169A54: .4byte gPlayerParty
 _08169A58: .4byte gActiveBattler
 .LSetWallyMonData_Case47:
 	movs r0, #0x64
@@ -2979,7 +2979,7 @@ _08169A58: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169A74: .4byte 0x02024190
+_08169A74: .4byte gPlayerParty
 _08169A78: .4byte gActiveBattler
 .LSetWallyMonData_Case48:
 	movs r0, #0x64
@@ -2994,7 +2994,7 @@ _08169A78: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169A94: .4byte 0x02024190
+_08169A94: .4byte gPlayerParty
 _08169A98: .4byte gActiveBattler
 .LSetWallyMonData_Case49:
 	movs r0, #0x64
@@ -3009,7 +3009,7 @@ _08169A98: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169AB4: .4byte 0x02024190
+_08169AB4: .4byte gPlayerParty
 _08169AB8: .4byte gActiveBattler
 .LSetWallyMonData_Case50:
 	movs r0, #0x64
@@ -3024,7 +3024,7 @@ _08169AB8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169AD4: .4byte 0x02024190
+_08169AD4: .4byte gPlayerParty
 _08169AD8: .4byte gActiveBattler
 .LSetWallyMonData_Case51:
 	movs r0, #0x64
@@ -3039,7 +3039,7 @@ _08169AD8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169AF4: .4byte 0x02024190
+_08169AF4: .4byte gPlayerParty
 _08169AF8: .4byte gActiveBattler
 .LSetWallyMonData_Case52:
 	movs r0, #0x64
@@ -3054,7 +3054,7 @@ _08169AF8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169B14: .4byte 0x02024190
+_08169B14: .4byte gPlayerParty
 _08169B18: .4byte gActiveBattler
 .LSetWallyMonData_Case53:
 	movs r0, #0x64
@@ -3069,7 +3069,7 @@ _08169B18: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169B34: .4byte 0x02024190
+_08169B34: .4byte gPlayerParty
 _08169B38: .4byte gActiveBattler
 .LSetWallyMonData_Case54:
 	movs r0, #0x64
@@ -3084,7 +3084,7 @@ _08169B38: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169B54: .4byte 0x02024190
+_08169B54: .4byte gPlayerParty
 _08169B58: .4byte gActiveBattler
 .LSetWallyMonData_Case55:
 	movs r0, #0x64
@@ -3099,7 +3099,7 @@ _08169B58: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169B74: .4byte 0x02024190
+_08169B74: .4byte gPlayerParty
 _08169B78: .4byte gActiveBattler
 .LSetWallyMonData_Case56:
 	movs r0, #0x64
@@ -3114,7 +3114,7 @@ _08169B78: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169B94: .4byte 0x02024190
+_08169B94: .4byte gPlayerParty
 _08169B98: .4byte gActiveBattler
 .LSetWallyMonData_Case57:
 	movs r0, #0x64
@@ -3129,7 +3129,7 @@ _08169B98: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169BB4: .4byte 0x02024190
+_08169BB4: .4byte gPlayerParty
 _08169BB8: .4byte gActiveBattler
 .LSetWallyMonData_Case58:
 	movs r0, #0x64
@@ -3144,7 +3144,7 @@ _08169BB8: .4byte gActiveBattler
 	bl SetMonData
 	b .LSetWallyMonData_Case13_14_15_16
 	.align 2, 0
-_08169BD4: .4byte 0x02024190
+_08169BD4: .4byte gPlayerParty
 _08169BD8: .4byte gActiveBattler
 .LSetWallyMonData_Case59:
 	movs r0, #0x64
@@ -3178,7 +3178,7 @@ _08169BD8: .4byte gActiveBattler
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08169C1C: .4byte 0x02024190
+_08169C1C: .4byte gPlayerParty
 _08169C20: .4byte gActiveBattler
 _08169C24: .4byte gBattlerPartyIndexes
 	thumb_func_end SetWallyMonData
@@ -4219,7 +4219,7 @@ _0816A454: .4byte gBattleBufferA
 _0816A458: .4byte gActiveBattler
 _0816A45C: .4byte 0x00007FFF
 _0816A460: .4byte gBattlerPartyIndexes
-_0816A464: .4byte 0x02024190
+_0816A464: .4byte gPlayerParty
 _0816A468: .4byte 0x03005AD0
 _0816A46C:
 	ldr r1, _0816A4C4
@@ -4265,7 +4265,7 @@ _0816A4A6:
 	bx r0
 	.align 2, 0
 _0816A4C4: .4byte gBattlerPartyIndexes
-_0816A4C8: .4byte 0x02024190
+_0816A4C8: .4byte gPlayerParty
 _0816A4CC: .4byte 0x03005AD0
 _0816A4D0: .4byte 0x03005AC0
 _0816A4D4: .4byte gActiveBattler
@@ -4575,7 +4575,7 @@ WallyHandleFaintingCry: @ 0x0816A6A4
 	.align 2, 0
 _0816A6D4: .4byte gBattlerPartyIndexes
 _0816A6D8: .4byte gActiveBattler
-_0816A6DC: .4byte 0x02024190
+_0816A6DC: .4byte gPlayerParty
 	thumb_func_end WallyHandleFaintingCry
 
 	thumb_func_start WallyHandleIntroSlide
@@ -4940,7 +4940,7 @@ WallyStartSendOutAnim: @ 0x0816A888
 _0816A9E0: .4byte gBattleSpritesDataPtr
 _0816A9E4: .4byte gBattlerPartyIndexes
 _0816A9E8: .4byte gBattleBufferA
-_0816A9EC: .4byte 0x02024190
+_0816A9EC: .4byte gPlayerParty
 _0816A9F0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0816A9F4: .4byte 0x03005ADC
 _0816A9F8: .4byte 0x02024640

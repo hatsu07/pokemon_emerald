@@ -3594,8 +3594,8 @@ _08132334:
 	b _08132382
 	.align 2, 0
 _08132364: .4byte gBattlerTarget
-_08132368: .4byte 0x020243E8
-_0813236C: .4byte 0x02024190
+_08132368: .4byte gEnemyParty
+_0813236C: .4byte gPlayerParty
 _08132370: .4byte 0x02022C90
 _08132374: .4byte gBattlerPartyIndexes
 _08132378:
@@ -4321,8 +4321,8 @@ _081328CE:
 	bx r0
 	.align 2, 0
 _081328DC: .4byte gBattlerTarget
-_081328E0: .4byte 0x020243E8
-_081328E4: .4byte 0x02024190
+_081328E0: .4byte gEnemyParty
+_081328E4: .4byte gPlayerParty
 _081328E8: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_if_status_in_party
 
@@ -4431,8 +4431,8 @@ _08132984:
 	bx r0
 	.align 2, 0
 _081329B8: .4byte gBattlerTarget
-_081329BC: .4byte 0x020243E8
-_081329C0: .4byte 0x02024190
+_081329BC: .4byte gEnemyParty
+_081329C0: .4byte gPlayerParty
 _081329C4: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_if_status_not_in_party
 

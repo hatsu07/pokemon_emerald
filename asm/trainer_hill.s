@@ -2305,7 +2305,7 @@ _081D5D06:
 	bx r0
 	.align 2, 0
 _081D5D14: .4byte gTrainerHillTrainerPartySlots
-_081D5D18: .4byte 0x020243E8
+_081D5D18: .4byte gEnemyParty
 _081D5D1C: .4byte 0x0203CC20
 	thumb_func_end CreateNPCTrainerHillParty
 

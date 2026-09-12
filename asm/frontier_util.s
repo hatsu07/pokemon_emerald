@@ -508,7 +508,7 @@ _081A1A1E:
 _081A1A30: .4byte 0x03005AF0
 _081A1A34: .4byte 0x00000CAA
 _081A1A38: .4byte 0x03005AEC
-_081A1A3C: .4byte 0x02024190
+_081A1A3C: .4byte gPlayerParty
 	thumb_func_end SaveSelectedParty
 
 	thumb_func_start ShowFacilityResultsWindow
@@ -4870,7 +4870,7 @@ _081A3D4A:
 	b _081A3DDC
 	.align 2, 0
 _081A3DB4: .4byte 0x000040CF
-_081A3DB8: .4byte 0x02024190
+_081A3DB8: .4byte gPlayerParty
 _081A3DBC: .4byte 0x02037290
 _081A3DC0:
 	ldr r0, _081A3E44
@@ -5223,7 +5223,7 @@ _081A407A:
 _081A408C: .4byte 0x03005AEC
 _081A4090: .4byte 0x03005AF0
 _081A4094: .4byte 0x00000CAA
-_081A4098: .4byte 0x02024190
+_081A4098: .4byte gPlayerParty
 	thumb_func_end RestoreHeldItems
 
 	thumb_func_start PrintAligned
@@ -5409,7 +5409,7 @@ _081A41DA:
 	.align 2, 0
 _081A41F8: .4byte 0x03005AF0
 _081A41FC: .4byte 0x00000CAA
-_081A4200: .4byte 0x02024190
+_081A4200: .4byte gPlayerParty
 _081A4204: .4byte 0x03005AEC
 	thumb_func_end ResetSketchedMoves
 
@@ -6248,8 +6248,8 @@ _081A4880:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A48A4: .4byte 0x02024190
-_081A48A8: .4byte 0x0202418D
+_081A48A4: .4byte gPlayerParty
+_081A48A8: .4byte gPlayerPartyCount
 	thumb_func_end SaveGameFrontier
 
 	thumb_func_start PrintHyphens
@@ -6654,7 +6654,7 @@ _081A4BC0:
 	.align 2, 0
 _081A4BD0: .4byte 0x0000EF2A
 _081A4BD4: .4byte gFrontierUtilData_085DCB98
-_081A4BD8: .4byte 0x020243E8
+_081A4BD8: .4byte gEnemyParty
 _081A4BDC: .4byte gFrontierUtilData_085DCBA4
 	thumb_func_end CreateFrontierBrainPokemon
 

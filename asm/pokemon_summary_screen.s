@@ -1072,7 +1072,7 @@ _081BFB48:
 	movs r1, #0x3d
 	b _081BFBEC
 	.align 2, 0
-_081BFB98: .4byte 0x02024190
+_081BFB98: .4byte gPlayerParty
 _081BFB9C: .4byte 0x000040BC
 _081BFBA0:
 	adds r0, r4, #0
@@ -6915,7 +6915,7 @@ DoesMonOTMatchOwner: @ 0x081C2AF4
 	b _081C2B56
 	.align 2, 0
 _081C2B30: .4byte 0x0203CBE8
-_081C2B34: .4byte 0x020243E8
+_081C2B34: .4byte gEnemyParty
 _081C2B38: .4byte 0x020226A0
 _081C2B3C: .4byte 0x02021C40
 _081C2B40:
@@ -9361,7 +9361,7 @@ _081C3EC8:
 	b _081C3F70
 	.align 2, 0
 _081C3ED0: .4byte gMonSpritesGfxPtr
-_081C3ED4: .4byte 0x02024190
+_081C3ED4: .4byte gPlayerParty
 _081C3ED8: .4byte 0x000040BC
 _081C3EDC: .4byte gMonFrontPicTable
 _081C3EE0:
@@ -9401,7 +9401,7 @@ _081C3F0A:
 	bl HandleLoadSpecialPokePic_2
 	b _081C3F70
 	.align 2, 0
-_081C3F28: .4byte 0x02024190
+_081C3F28: .4byte gPlayerParty
 _081C3F2C: .4byte 0x000040BC
 _081C3F30: .4byte gMonFrontPicTable
 _081C3F34:

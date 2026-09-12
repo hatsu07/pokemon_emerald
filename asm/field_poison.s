@@ -45,7 +45,7 @@ _080F9E22:
 	movs r0, #0
 	b _080F9E4A
 	.align 2, 0
-_080F9E3C: .4byte 0x02024190
+_080F9E3C: .4byte gPlayerParty
 _080F9E40:
 	adds r5, #1
 	adds r4, #0x64
@@ -90,7 +90,7 @@ FaintFromFieldPoison: @ 0x080F9E50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9E94: .4byte 0x02024190
+_080F9E94: .4byte gPlayerParty
 _080F9E98: .4byte 0x02021C40
 	thumb_func_end FaintFromFieldPoison
 
@@ -123,7 +123,7 @@ MonFaintedFromPoison: @ 0x080F9E9C
 	movs r0, #1
 	b _080F9EDE
 	.align 2, 0
-_080F9ED8: .4byte 0x02024190
+_080F9ED8: .4byte gPlayerParty
 _080F9EDC:
 	movs r0, #0
 _080F9EDE:
@@ -315,7 +315,7 @@ _080FA038:
 	movs r0, #2
 	b _080FA04E
 	.align 2, 0
-_080FA040: .4byte 0x02024190
+_080FA040: .4byte gPlayerParty
 _080FA044:
 	cmp r7, #0
 	bne _080FA04C
@@ -568,7 +568,7 @@ _080FA22E:
 	movs r0, #1
 	b _080FA276
 	.align 2, 0
-_080FA234: .4byte 0x02024190
+_080FA234: .4byte gPlayerParty
 _080FA238:
 	mov r4, sp
 	adds r0, r5, #0
@@ -824,6 +824,6 @@ _080FA41C:
 _080FA428: .4byte sGiftRibbonsMonDataIds
 _080FA42C: .4byte 0x03005AEC
 _080FA430: .4byte 0x000031A8
-_080FA434: .4byte 0x02024190
+_080FA434: .4byte gPlayerParty
 _080FA438: .4byte 0x0000089B
 	thumb_func_end GiveGiftRibbonToParty

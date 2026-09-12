@@ -190,7 +190,7 @@ _081AFE6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AFE7C: .4byte 0x02024190
+_081AFE7C: .4byte gPlayerParty
 _081AFE80: .4byte 0x030030B4
 _081AFE84: .4byte PartyMenuInitCallback
 	thumb_func_end InitPartyMenu
@@ -1035,7 +1035,7 @@ _081B0534:
 	bl CopyWindowToVram
 	b _081B0604
 	.align 2, 0
-_081B056C: .4byte 0x02024190
+_081B056C: .4byte gPlayerParty
 _081B0570: .4byte 0x0203CBA8
 _081B0574:
 	ldr r0, _081B0588
@@ -1164,7 +1164,7 @@ DisplayPartyPokemonData: @ 0x081B0620
 	bl DisplayPartyPokemonNickname
 	b _081B06DA
 	.align 2, 0
-_081B0670: .4byte 0x02024190
+_081B0670: .4byte gPlayerParty
 _081B0674: .4byte 0x0203CBA8
 _081B0678:
 	ldr r5, _081B06E4
@@ -1282,7 +1282,7 @@ _081B0754:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B076C: .4byte 0x02024190
+_081B076C: .4byte gPlayerParty
 _081B0770: .4byte 0x0203CBA8
 	thumb_func_end DisplayPartyPokemonSelectData
 
@@ -1305,7 +1305,7 @@ DisplayPartyPokemonSelectForBattle: @ 0x081B0774
 	bl DisplayPartyPokemonSelectData
 	b _081B07DA
 	.align 2, 0
-_081B0798: .4byte 0x02024190
+_081B0798: .4byte gPlayerParty
 _081B079C: .4byte 0x0203CBC4
 _081B07A0:
 	adds r1, r4, #2
@@ -1364,7 +1364,7 @@ DisplayPartyPokemonSelectForContest: @ 0x081B07E0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081B0804: .4byte 0x02024190
+_081B0804: .4byte gPlayerParty
 _081B0808: .4byte .LDisplayPartyPokemonSelectForContest_JumpTable
 .LDisplayPartyPokemonSelectForContest_JumpTable: @ jump table
 	.4byte .LDisplayPartyPokemonSelectForContest_Case0_3_4 @ case 0
@@ -1405,7 +1405,7 @@ DisplayPartyPokemonSelectForRelearner: @ 0x081B0838
 	bl DisplayPartyPokemonSelectData
 	b _081B0868
 	.align 2, 0
-_081B085C: .4byte 0x02024190
+_081B085C: .4byte gPlayerParty
 _081B0860:
 	adds r0, r4, #0
 	movs r1, #8
@@ -1460,7 +1460,7 @@ DisplayPartyPokemonSelectHeldItemRelated: @ 0x081B089C
 	bl DisplayPartyPokemonSelectData
 	b _081B08CC
 	.align 2, 0
-_081B08C0: .4byte 0x02024190
+_081B08C0: .4byte gPlayerParty
 _081B08C4:
 	adds r0, r4, #0
 	movs r1, #0xc
@@ -1498,7 +1498,7 @@ DisplayPartyPokemonDataForMoveTutorOrEvolutionItem: @ 0x081B08D4
 	bl DisplayPartyPokemonSelectToTeachMove
 	b _081B0962
 	.align 2, 0
-_081B0904: .4byte 0x02024190
+_081B0904: .4byte gPlayerParty
 _081B0908: .4byte 0x0203CB48
 _081B090C: .4byte 0x0203CB94
 _081B0910: .4byte 0x02037290
@@ -1573,7 +1573,7 @@ DisplayPartyPokemonSelectToTeachMove: @ 0x081B096C
 	beq _081B09A0
 	b _081B09B4
 	.align 2, 0
-_081B0998: .4byte 0x02024190
+_081B0998: .4byte gPlayerParty
 _081B099C:
 	cmp r0, #3
 	bne _081B09B4
@@ -1846,7 +1846,7 @@ _081B0BAC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B0BBC: .4byte 0x02024190
+_081B0BBC: .4byte gPlayerParty
 _081B0BC0: .4byte 0x0203CBA8
 	thumb_func_end party_menu_add_per_mon_objects_internal
 
@@ -2010,7 +2010,7 @@ AnimatePartySlot: @ 0x081B0C9C
 	bl PartyMenuStartSpriteAnim
 	b _081B0DB8
 	.align 2, 0
-_081B0D00: .4byte 0x02024190
+_081B0D00: .4byte gPlayerParty
 _081B0D04: .4byte 0x0203CBA8
 _081B0D08:
 	mov r0, r8
@@ -2191,7 +2191,7 @@ _081B0E4A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B0E54: .4byte 0x02024190
+_081B0E54: .4byte gPlayerParty
 _081B0E58: .4byte 0x0203CB94
 	thumb_func_end GetPartyBoxPalBitfield
 
@@ -2729,7 +2729,7 @@ IsSelectedMonNotEgg: @ 0x081B1274
 	movs r0, #1
 	b _081B129C
 	.align 2, 0
-_081B1290: .4byte 0x02024190
+_081B1290: .4byte gPlayerParty
 _081B1294:
 	movs r0, #0x20
 	bl PlaySE
@@ -3120,7 +3120,7 @@ _081B1558:
 	subs r0, #1
 	b _081B1620
 	.align 2, 0
-_081B1564: .4byte 0x0202418D
+_081B1564: .4byte gPlayerPartyCount
 _081B1568:
 	cmp r1, #7
 	bne _081B158C
@@ -3140,7 +3140,7 @@ _081B1580:
 	subs r0, #1
 	b _081B1620
 	.align 2, 0
-_081B1588: .4byte 0x0202418D
+_081B1588: .4byte gPlayerPartyCount
 _081B158C:
 	subs r0, #1
 	b _081B1620
@@ -3166,7 +3166,7 @@ _081B1590:
 	movs r0, #6
 	b _081B1620
 	.align 2, 0
-_081B15B8: .4byte 0x0202418D
+_081B15B8: .4byte gPlayerPartyCount
 _081B15BC: .4byte 0x0203CB90
 _081B15C0:
 	movs r0, #7
@@ -3193,7 +3193,7 @@ _081B15C8:
 	movs r0, #1
 	b _081B1620
 	.align 2, 0
-_081B15EC: .4byte 0x0202418D
+_081B15EC: .4byte gPlayerPartyCount
 _081B15F0: .4byte 0x0203CB90
 _081B15F4:
 	movs r0, #0
@@ -3271,7 +3271,7 @@ _081B1666:
 	subs r0, #1
 	b _081B17C2
 	.align 2, 0
-_081B1674: .4byte 0x0202418D
+_081B1674: .4byte gPlayerPartyCount
 _081B1678:
 	cmp r0, #7
 	bne _081B1694
@@ -3361,12 +3361,12 @@ _081B16F4:
 	b _081B17C4
 	.align 2, 0
 _081B171C: .4byte 0x0203CB90
-_081B1720: .4byte 0x020242BC
+_081B1720: .4byte gPlayerParty + 300
 _081B1724:
 	ldr r0, _081B1728
 	b _081B1740
 	.align 2, 0
-_081B1728: .4byte 0x02024258
+_081B1728: .4byte gPlayerParty + 200
 _081B172C:
 	cmp r0, #1
 	bne _081B17C4
@@ -3387,7 +3387,7 @@ _081B1740:
 	b _081B17C4
 	.align 2, 0
 _081B1750: .4byte 0x0203CB90
-_081B1754: .4byte 0x02024384
+_081B1754: .4byte gPlayerParty + 500
 _081B1758:
 	ldr r0, _081B1768
 	movs r1, #0xb
@@ -3397,7 +3397,7 @@ _081B1758:
 	movs r0, #4
 	b _081B17C2
 	.align 2, 0
-_081B1768: .4byte 0x02024320
+_081B1768: .4byte gPlayerParty + 400
 _081B176C:
 	ldrb r1, [r4]
 	subs r0, r1, #2
@@ -3481,7 +3481,7 @@ _081B17DA:
 	adds r0, r4, #0
 	b _081B180C
 	.align 2, 0
-_081B1804: .4byte 0x02024190
+_081B1804: .4byte gPlayerParty
 _081B1808:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -3972,7 +3972,7 @@ _081B1BCE:
 	bx r0
 	.align 2, 0
 _081B1BD8: .4byte 0x03005B68
-_081B1BDC: .4byte 0x02024190
+_081B1BDC: .4byte gPlayerParty
 _081B1BE0: .4byte 0x0203CBA8
 _081B1BE4: .4byte 0x02021C54
 	thumb_func_end Task_PartyMenuModifyHP
@@ -4042,7 +4042,7 @@ PartyMenuModifyHP: @ 0x081B1BE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B1C6C: .4byte 0x02024190
+_081B1C6C: .4byte gPlayerParty
 _081B1C70: .4byte 0x03005B68
 _081B1C74: .4byte Task_PartyMenuModifyHP
 	thumb_func_end PartyMenuModifyHP
@@ -4230,8 +4230,8 @@ _081B1D94:
 	.align 2, 0
 _081B1DBC: .4byte 0x0203CB94
 _081B1DC0: .4byte 0x02037282
-_081B1DC4: .4byte 0x0202418D
-_081B1DC8: .4byte 0x02024190
+_081B1DC4: .4byte gPlayerPartyCount
+_081B1DC8: .4byte gPlayerParty
 _081B1DCC:
 	movs r4, #0
 	b _081B1DEE
@@ -4260,8 +4260,8 @@ _081B1DF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B1DFC: .4byte 0x02024190
-_081B1E00: .4byte 0x0202418D
+_081B1DFC: .4byte gPlayerParty
+_081B1E00: .4byte gPlayerPartyCount
 	thumb_func_end SetPartyMonsAllowedInMinigame
 
 	thumb_func_start IsMonAllowedInPokemonJump
@@ -6267,7 +6267,7 @@ _081B2DDE:
 	movs r0, #1
 	b _081B2E2E
 	.align 2, 0
-_081B2DE4: .4byte 0x02024190
+_081B2DE4: .4byte gPlayerParty
 _081B2DE8: .4byte 0x0203CB94
 _081B2DEC:
 	movs r5, #0
@@ -6929,7 +6929,7 @@ CreateSelectionWindow: @ 0x081B32A8
 	b _081B338A
 	.align 2, 0
 _081B3304: .4byte 0x0203CB94
-_081B3308: .4byte 0x02024190
+_081B3308: .4byte gPlayerParty
 _081B330C: .4byte 0x02021C40
 _081B3310: .4byte 0x0203CB90
 _081B3314:
@@ -7164,8 +7164,8 @@ CB2_ShowPokemonSummaryScreen: @ 0x081B34C8
 	b _081B3520
 	.align 2, 0
 _081B34F8: .4byte 0x0203CB94
-_081B34FC: .4byte 0x02024190
-_081B3500: .4byte 0x0202418D
+_081B34FC: .4byte gPlayerParty
+_081B3500: .4byte gPlayerPartyCount
 _081B3504: .4byte CB2_ReturnToPartyMenuFromSummaryScreen
 _081B3508:
 	ldr r1, _081B3528
@@ -7185,8 +7185,8 @@ _081B3520:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B3528: .4byte 0x02024190
-_081B352C: .4byte 0x0202418D
+_081B3528: .4byte gPlayerParty
+_081B352C: .4byte gPlayerPartyCount
 _081B3530: .4byte CB2_ReturnToPartyMenuFromSummaryScreen
 	thumb_func_end CB2_ShowPokemonSummaryScreen
 
@@ -8171,7 +8171,7 @@ swap_pokemon_and_oams: @ 0x081B3C7C
 	.align 2, 0
 _081B3D10: .4byte 0x0203CBA8
 _081B3D14: .4byte 0x0203CB94
-_081B3D18: .4byte 0x02024190
+_081B3D18: .4byte gPlayerParty
 	thumb_func_end swap_pokemon_and_oams
 
 	thumb_func_start FinishTwoMonAction
@@ -8297,7 +8297,7 @@ CursorCb_Item: @ 0x081B3DD4
 	bx r0
 	.align 2, 0
 _081B3E24: .4byte 0x0203CB90
-_081B3E28: .4byte 0x02024190
+_081B3E28: .4byte gPlayerParty
 _081B3E2C: .4byte 0x0203CB94
 _081B3E30: .4byte 0x03005B60
 _081B3E34: .4byte HandleMenuInput
@@ -8411,7 +8411,7 @@ _081B3EFA:
 	.align 2, 0
 _081B3F08: .4byte 0x0203CBC8
 _081B3F0C: .4byte 0x0203CB94
-_081B3F10: .4byte 0x02024190
+_081B3F10: .4byte gPlayerParty
 _081B3F14: .4byte Task_SwitchHoldItemsPrompt
 _081B3F18:
 	ldrh r0, [r6]
@@ -8512,7 +8512,7 @@ _081B3FCC:
 _081B3FD8: .4byte 0x02037C74
 _081B3FDC: .4byte 0x0203CB48
 _081B3FE0: .4byte 0x0203CB94
-_081B3FE4: .4byte 0x02024190
+_081B3FE4: .4byte gPlayerParty
 _081B3FE8: .4byte 0x03005B60
 _081B3FEC: .4byte Task_UpdateHeldItemSprite
 	thumb_func_end Task_GiveHoldItem
@@ -8553,7 +8553,7 @@ _081B4028:
 	.align 2, 0
 _081B4030: .4byte 0x02037C74
 _081B4034: .4byte 0x0203CB94
-_081B4038: .4byte 0x02024190
+_081B4038: .4byte gPlayerParty
 _081B403C: .4byte 0x0203CBC8
 _081B4040: .4byte 0x03005B60
 _081B4044: .4byte Task_SwitchItemsYesNo
@@ -8666,7 +8666,7 @@ _081B40F8:
 	b _081B418C
 	.align 2, 0
 _081B4128: .4byte 0x0203CB94
-_081B412C: .4byte 0x02024190
+_081B412C: .4byte gPlayerParty
 _081B4130: .4byte 0x03005B60
 _081B4134: .4byte Task_WriteMailToGiveMonAfterText
 _081B4138:
@@ -8693,7 +8693,7 @@ _081B4138:
 	b _081B418C
 	.align 2, 0
 _081B4168: .4byte 0x0203CB94
-_081B416C: .4byte 0x02024190
+_081B416C: .4byte gPlayerParty
 _081B4170: .4byte 0x03005B60
 _081B4174: .4byte Task_UpdateHeldItemSprite
 _081B4178:
@@ -8771,7 +8771,7 @@ CB2_WriteMailToGiveMon: @ 0x081B41CC
 	bx r0
 	.align 2, 0
 _081B4204: .4byte 0x0203CB94
-_081B4208: .4byte 0x02024190
+_081B4208: .4byte gPlayerParty
 _081B420C: .4byte 0x03005AEC
 _081B4210: .4byte 0x00002BE0
 _081B4214: .4byte CB2_ReturnToPartyMenuFromWritingMail
@@ -8828,7 +8828,7 @@ CB2_ReturnToPartyMenuFromWritingMail: @ 0x081B4218
 	b _081B42B4
 	.align 2, 0
 _081B4284: .4byte 0x0203CB94
-_081B4288: .4byte 0x02024190
+_081B4288: .4byte gPlayerParty
 _081B428C: .4byte 0x02037290
 _081B4290: .4byte 0x0203CBC8
 _081B4294: .4byte Task_TryCreateSelectionWindow
@@ -8889,7 +8889,7 @@ Task_DisplayGaveMailFromPartyMessage: @ 0x081B42C4
 _081B42FC: .4byte 0x02037C74
 _081B4300: .4byte 0x0203CBC8
 _081B4304: .4byte 0x0203CB94
-_081B4308: .4byte 0x02024190
+_081B4308: .4byte gPlayerParty
 _081B430C: .4byte 0x0203CB48
 _081B4310:
 	ldr r0, _081B4330
@@ -8961,7 +8961,7 @@ Task_UpdateHeldItemSprite: @ 0x081B433C
 	b _081B43B6
 	.align 2, 0
 _081B4398: .4byte 0x0203CB94
-_081B439C: .4byte 0x02024190
+_081B439C: .4byte gPlayerParty
 _081B43A0: .4byte 0x0203CBA8
 _081B43A4:
 	movs r0, #9
@@ -9023,7 +9023,7 @@ CursorCb_TakeItem: @ 0x081B43C4
 	b _081B445A
 	.align 2, 0
 _081B441C: .4byte 0x0203CB94
-_081B4420: .4byte 0x02024190
+_081B4420: .4byte gPlayerParty
 _081B4424: .4byte 0x0203CB90
 _081B4428:
 	ldr r1, _081B4440
@@ -9112,7 +9112,7 @@ CursorCb_Toss: @ 0x081B4480
 	b _081B452A
 	.align 2, 0
 _081B44E4: .4byte 0x0203CB94
-_081B44E8: .4byte 0x02024190
+_081B44E8: .4byte gPlayerParty
 _081B44EC: .4byte 0x0203CB90
 _081B44F0: .4byte 0x02021C40
 _081B44F4: .4byte 0x02021C7C
@@ -9202,7 +9202,7 @@ Task_HandleTossHeldItemYesNoInput: @ 0x081B457C
 	b _081B4618
 	.align 2, 0
 _081B45AC: .4byte 0x0203CB94
-_081B45B0: .4byte 0x02024190
+_081B45B0: .4byte gPlayerParty
 _081B45B4:
 	cmp r1, #1
 	beq _081B460A
@@ -9311,7 +9311,7 @@ _081B468C:
 	bx r0
 	.align 2, 0
 _081B4694: .4byte 0x0203CB94
-_081B4698: .4byte 0x02024190
+_081B4698: .4byte gPlayerParty
 _081B469C: .4byte 0x0203CBA8
 _081B46A0: .4byte 0x03005B60
 _081B46A4: .4byte Task_ReturnToChooseMonAfterText
@@ -9355,7 +9355,7 @@ CursorCb_Mail: @ 0x081B46A8
 	bx r0
 	.align 2, 0
 _081B46F8: .4byte 0x0203CB90
-_081B46FC: .4byte 0x02024190
+_081B46FC: .4byte gPlayerParty
 _081B4700: .4byte 0x0203CB94
 _081B4704: .4byte 0x03005B60
 _081B4708: .4byte HandleMenuInput
@@ -9410,7 +9410,7 @@ CB2_ReadHeldMail: @ 0x081B4738
 	bx r0
 	.align 2, 0
 _081B476C: .4byte 0x0203CB94
-_081B4770: .4byte 0x02024190
+_081B4770: .4byte gPlayerParty
 _081B4774: .4byte 0x03005AEC
 _081B4778: .4byte 0x00002BE0
 _081B477C: .4byte CB2_ReturnToPartyMenuFromReadingMail
@@ -9556,7 +9556,7 @@ _081B4866:
 	b _081B48EA
 	.align 2, 0
 _081B4898: .4byte 0x0203CB94
-_081B489C: .4byte 0x02024190
+_081B489C: .4byte gPlayerParty
 _081B48A0: .4byte gText_MailSentToPC
 _081B48A4: .4byte 0x03005B60
 _081B48A8: .4byte Task_UpdateHeldItemSprite
@@ -9690,7 +9690,7 @@ _081B495E:
 	b _081B4A04
 	.align 2, 0
 _081B49B0: .4byte 0x0203CB94
-_081B49B4: .4byte 0x02024190
+_081B49B4: .4byte gPlayerParty
 _081B49B8: .4byte gText_MailTakenFromPkmn
 _081B49BC: .4byte 0x03005B60
 _081B49C0: .4byte Task_UpdateHeldItemSprite
@@ -9779,7 +9779,7 @@ CursorCb_Cancel2: @ 0x081B4A18
 	b _081B4AA2
 	.align 2, 0
 _081B4A78: .4byte 0x0203CB94
-_081B4A7C: .4byte 0x02024190
+_081B4A7C: .4byte gPlayerParty
 _081B4A80: .4byte 0x0203CB90
 _081B4A84:
 	movs r0, #1
@@ -10202,7 +10202,7 @@ CursorCb_Register: @ 0x081B4D68
 	b _081B4E50
 	.align 2, 0
 _081B4DF4: .4byte 0x0203CB94
-_081B4DF8: .4byte 0x02024190
+_081B4DF8: .4byte gPlayerParty
 _081B4DFC:
 	ldr r0, _081B4E08
 	ldr r1, _081B4E0C
@@ -10348,7 +10348,7 @@ CursorCb_Trade1: @ 0x081B4E74
 	b _081B4F74
 	.align 2, 0
 _081B4F3C: .4byte 0x0203CB94
-_081B4F40: .4byte 0x02024190
+_081B4F40: .4byte gPlayerParty
 _081B4F44: .4byte 0x020228EC
 _081B4F48: .4byte 0x020228F0
 _081B4F4C: .4byte 0x020228F2
@@ -10403,7 +10403,7 @@ CursorCb_Trade2: @ 0x081B4F84
 	b _081B5008
 	.align 2, 0
 _081B4FBC: .4byte 0x0203CB90
-_081B4FC0: .4byte 0x02024190
+_081B4FC0: .4byte gPlayerParty
 _081B4FC4: .4byte 0x0203CB94
 _081B4FC8:
 	cmp r0, #3
@@ -10461,7 +10461,7 @@ _081B5008:
 	b _081B5084
 	.align 2, 0
 _081B5044: .4byte 0x0203CB94
-_081B5048: .4byte 0x02024190
+_081B5048: .4byte gPlayerParty
 _081B504C: .4byte 0x02021C40
 _081B5050: .4byte 0x02021C7C
 _081B5054: .4byte gJPText_AreYouSureYouWantToSpinTradeMon
@@ -10955,7 +10955,7 @@ brm_get_selected_species: @ 0x081B542C
 	bx r1
 	.align 2, 0
 _081B544C: .4byte 0x0203CB94
-_081B5450: .4byte 0x02024190
+_081B5450: .4byte gPlayerParty
 	thumb_func_end brm_get_selected_species
 
 	thumb_func_start task_brm_cancel_1_on_keypad_a_or_b
@@ -11757,7 +11757,7 @@ _081B5A34:
 	blo _081B5A08
 	b _081B5A84
 	.align 2, 0
-_081B5A44: .4byte 0x02024190
+_081B5A44: .4byte gPlayerParty
 _081B5A48:
 	movs r5, #0
 	b _081B5A7E
@@ -11794,7 +11794,7 @@ _081B5A84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5A8C: .4byte 0x020243E8
+_081B5A8C: .4byte gEnemyParty
 	thumb_func_end DrawHeldItemIconsForTrade
 
 	thumb_func_start CreateHeldItemSpriteForTrade
@@ -12348,7 +12348,7 @@ _081B5EA4:
 	.align 2, 0
 _081B5EAC: .4byte 0x0203CB48
 _081B5EB0: .4byte 0x0203CB94
-_081B5EB4: .4byte 0x02024190
+_081B5EB4: .4byte gPlayerParty
 _081B5EB8: .4byte Task_SetSacredAshCB
 _081B5EBC:
 	ldrh r0, [r4]
@@ -12741,7 +12741,7 @@ ExecuteTableBasedItemEffect__: @ 0x081B61C0
 	.align 2, 0
 _081B61EC: .4byte 0x03002360
 _081B61F0: .4byte 0x00000439
-_081B61F4: .4byte 0x02024190
+_081B61F4: .4byte gPlayerParty
 _081B61F8:
 	movs r0, #0x64
 	adds r4, r3, #0
@@ -12764,7 +12764,7 @@ _081B6212:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B6224: .4byte 0x02024190
+_081B6224: .4byte gPlayerParty
 	thumb_func_end ExecuteTableBasedItemEffect__
 
 	thumb_func_start ItemUseCB_Medicine
@@ -12835,7 +12835,7 @@ _081B62A0:
 	b _081B6394
 	.align 2, 0
 _081B62B0: .4byte 0x0203CB94
-_081B62B4: .4byte 0x02024190
+_081B62B4: .4byte gPlayerParty
 _081B62B8: .4byte 0x0203CB48
 _081B62BC: .4byte 0x0203CBB4
 _081B62C0: .4byte gText_WontHaveEffect
@@ -12999,7 +12999,7 @@ Task_DisplayHPRestoredMessage: @ 0x081B63CC
 	bx r0
 	.align 2, 0
 _081B6418: .4byte 0x0203CB94
-_081B641C: .4byte 0x02024190
+_081B641C: .4byte gPlayerParty
 _081B6420: .4byte 0x02021C40
 _081B6424: .4byte 0x02021C7C
 _081B6428: .4byte gText_PkmnHPRestoredByVar2
@@ -13110,7 +13110,7 @@ _081B64F0:
 	b _081B6582
 	.align 2, 0
 _081B6500: .4byte 0x0203CB94
-_081B6504: .4byte 0x02024190
+_081B6504: .4byte gPlayerParty
 _081B6508: .4byte 0x0203CB48
 _081B650C: .4byte 0x0203CBB4
 _081B6510: .4byte gText_WontHaveEffect
@@ -13412,7 +13412,7 @@ _081B673C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B6774: .4byte 0x02024190
+_081B6774: .4byte gPlayerParty
 _081B6778: .4byte gMoveNames
 	thumb_func_end PartyMenuShowMoveSelectWindow
 
@@ -13647,7 +13647,7 @@ _081B693A:
 	bx r0
 	.align 2, 0
 _081B695C: .4byte 0x0203CBB4
-_081B6960: .4byte 0x02024190
+_081B6960: .4byte gPlayerParty
 _081B6964: .4byte 0x02021C40
 _081B6968: .4byte gMoveNames
 _081B696C: .4byte 0x02021C7C
@@ -13866,7 +13866,7 @@ ItemUseCB_TMHM: @ 0x081B6A7C
 	b _081B6B50
 	.align 2, 0
 _081B6B00: .4byte 0x0203CB94
-_081B6B04: .4byte 0x02024190
+_081B6B04: .4byte gPlayerParty
 _081B6B08: .4byte 0x0203CB48
 _081B6B0C: .4byte 0x02021C40
 _081B6B10: .4byte 0x02021C54
@@ -13971,7 +13971,7 @@ _081B6BA4:
 	bx r0
 	.align 2, 0
 _081B6BE8: .4byte 0x0203CB94
-_081B6BEC: .4byte 0x02024190
+_081B6BEC: .4byte gPlayerParty
 _081B6BF0: .4byte 0x0203CB48
 _081B6BF4: .4byte 0x02021C40
 _081B6BF8: .4byte 0x02021C54
@@ -14183,9 +14183,9 @@ CB2_ShowSummaryScreenToForgetMove: @ 0x081B6D68
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B6D90: .4byte 0x02024190
+_081B6D90: .4byte gPlayerParty
 _081B6D94: .4byte 0x0203CB94
-_081B6D98: .4byte 0x0202418D
+_081B6D98: .4byte gPlayerPartyCount
 _081B6D9C: .4byte CB2_ReturnToPartyMenuWhileLearningMove
 	thumb_func_end CB2_ShowSummaryScreenToForgetMove
 
@@ -14291,7 +14291,7 @@ DisplayPartyMenuForgotMoveMessage: @ 0x081B6E04
 	bx r0
 	.align 2, 0
 _081B6E64: .4byte 0x0203CB94
-_081B6E68: .4byte 0x02024190
+_081B6E68: .4byte gPlayerParty
 _081B6E6C: .4byte 0x02021C40
 _081B6E70: .4byte 0x02021C54
 _081B6E74: .4byte gMoveNames
@@ -14340,7 +14340,7 @@ _081B6ED0:
 	bx r0
 	.align 2, 0
 _081B6ED8: .4byte 0x0203CB94
-_081B6EDC: .4byte 0x02024190
+_081B6EDC: .4byte gPlayerParty
 	thumb_func_end Task_PartyMenuReplaceMove
 
 	thumb_func_start StopLearningMovePrompt
@@ -14439,7 +14439,7 @@ Task_HandleStopLearningMoveYesNoInput: @ 0x081B6F78
 	b _081B706C
 	.align 2, 0
 _081B6FA8: .4byte 0x0203CB94
-_081B6FAC: .4byte 0x02024190
+_081B6FAC: .4byte gPlayerParty
 _081B6FB0:
 	cmp r5, #1
 	beq _081B703E
@@ -14606,7 +14606,7 @@ dp05_rare_candy: @ 0x081B70B0
 	b _081B7126
 	.align 2, 0
 _081B7114: .4byte 0x0203CB94
-_081B7118: .4byte 0x02024190
+_081B7118: .4byte gPlayerParty
 _081B711C: .4byte 0x0203CB90
 _081B7120: .4byte 0x0203CB48
 _081B7124:
@@ -14958,7 +14958,7 @@ _081B73D8:
 	.align 2, 0
 _081B7408: .4byte 0x03002360
 _081B740C: .4byte 0x0203CB94
-_081B7410: .4byte 0x02024190
+_081B7410: .4byte gPlayerParty
 _081B7414: .4byte 0x0000FFFE
 _081B7418:
 	ldr r0, _081B7420
@@ -15022,7 +15022,7 @@ Task_TryLearningNextMove: @ 0x081B7458
 	b _081B74B0
 	.align 2, 0
 _081B7488: .4byte 0x0203CB94
-_081B748C: .4byte 0x02024190
+_081B748C: .4byte gPlayerParty
 _081B7490: .4byte 0x0000FFFE
 _081B7494:
 	ldr r0, _081B749C
@@ -15082,7 +15082,7 @@ PartyMenuTryEvolution: @ 0x081B74BC
 	b _081B751A
 	.align 2, 0
 _081B7500: .4byte 0x0203CB94
-_081B7504: .4byte 0x02024190
+_081B7504: .4byte gPlayerParty
 _081B7508: .4byte 0x03005F28
 _081B750C:
 	ldr r0, _081B7520
@@ -15152,7 +15152,7 @@ PartyMenuDisplayMonNeedsToReplaceMove: @ 0x081B7528
 	bx r0
 	.align 2, 0
 _081B7590: .4byte 0x0203CB94
-_081B7594: .4byte 0x02024190
+_081B7594: .4byte gPlayerParty
 _081B7598: .4byte 0x02021C40
 _081B759C: .4byte 0x02021C54
 _081B75A0: .4byte gMoveToLearn
@@ -15214,7 +15214,7 @@ PartyMenuDisplayMonLearnedMove: @ 0x081B75B8
 	bx r0
 	.align 2, 0
 _081B7620: .4byte 0x0203CB94
-_081B7624: .4byte 0x02024190
+_081B7624: .4byte gPlayerParty
 _081B7628: .4byte 0x02021C40
 _081B762C: .4byte 0x02021C54
 _081B7630: .4byte gMoveNames
@@ -15336,7 +15336,7 @@ _081B7712:
 	b _081B77CE
 	.align 2, 0
 _081B7724: .4byte 0x0203CB94
-_081B7728: .4byte 0x02024190
+_081B7728: .4byte gPlayerParty
 _081B772C: .4byte 0x0203CB48
 _081B7730: .4byte 0x03005B60
 _081B7734: .4byte task_sacred_ash_party_loop
@@ -15552,7 +15552,7 @@ Task_SacredAshDisplayHPRestored: @ 0x081B78B4
 	bx r0
 	.align 2, 0
 _081B78FC: .4byte 0x0203CB94
-_081B7900: .4byte 0x02024190
+_081B7900: .4byte gPlayerParty
 _081B7904: .4byte 0x02021C40
 _081B7908: .4byte 0x02021C7C
 _081B790C: .4byte gText_PkmnHPRestoredByVar2
@@ -15883,7 +15883,7 @@ TryTutorSelectedMon: @ 0x081B7AF0
 	.align 2, 0
 _081B7B70: .4byte 0x02037C74
 _081B7B74: .4byte 0x0203CB94
-_081B7B78: .4byte 0x02024190
+_081B7B78: .4byte gPlayerParty
 _081B7B7C: .4byte 0x02021C40
 _081B7B80: .4byte 0x02037282
 _081B7B84: .4byte 0x02021C54
@@ -16017,7 +16017,7 @@ TryGiveItemOrMailToSelectedMon: @ 0x081B7C4C
 	.align 2, 0
 _081B7C8C: .4byte 0x0203CBC8
 _081B7C90: .4byte 0x0203CB94
-_081B7C94: .4byte 0x02024190
+_081B7C94: .4byte gPlayerParty
 _081B7C98:
 	ldrh r0, [r5]
 	bl ItemIsMail
@@ -16144,7 +16144,7 @@ _081B7D84:
 	.align 2, 0
 _081B7D90: .4byte 0x02037C74
 _081B7D94: .4byte 0x0203CB94
-_081B7D98: .4byte 0x02024190
+_081B7D98: .4byte gPlayerParty
 _081B7D9C: .4byte 0x03005B60
 _081B7DA0: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end GiveItemToSelectedMon
@@ -16180,7 +16180,7 @@ _081B7DD8:
 	bx r0
 	.align 2, 0
 _081B7DE0: .4byte 0x0203CB94
-_081B7DE4: .4byte 0x02024190
+_081B7DE4: .4byte gPlayerParty
 _081B7DE8: .4byte 0x0203CBA8
 	thumb_func_end Task_UpdateHeldItemSpriteAndClosePartyMenu
 
@@ -16221,7 +16221,7 @@ CB2_WriteMailToGiveMonFromBag: @ 0x081B7DEC
 	bx r0
 	.align 2, 0
 _081B7E34: .4byte 0x0203CB94
-_081B7E38: .4byte 0x02024190
+_081B7E38: .4byte gPlayerParty
 _081B7E3C: .4byte 0x03005AEC
 _081B7E40: .4byte 0x00002BE0
 _081B7E44: .4byte CB2_ReturnToPartyOrBagMenuFromWritingMail
@@ -16264,7 +16264,7 @@ CB2_ReturnToPartyOrBagMenuFromWritingMail: @ 0x081B7E48
 	b _081B7EC4
 	.align 2, 0
 _081B7E98: .4byte 0x0203CB94
-_081B7E9C: .4byte 0x02024190
+_081B7E9C: .4byte gPlayerParty
 _081B7EA0: .4byte 0x02037290
 _081B7EA4: .4byte 0x0203CBC8
 _081B7EA8:
@@ -16341,7 +16341,7 @@ _081B7F2A:
 	bx r0
 	.align 2, 0
 _081B7F30: .4byte 0x0203CB94
-_081B7F34: .4byte 0x02024190
+_081B7F34: .4byte gPlayerParty
 _081B7F38: .4byte 0x03005B60
 _081B7F3C: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end Task_DisplayGaveMailFromBagMessage
@@ -16457,7 +16457,7 @@ _081B8018:
 	str r1, [r0]
 	b _081B8048
 	.align 2, 0
-_081B8028: .4byte 0x02024190
+_081B8028: .4byte gPlayerParty
 _081B802C: .4byte 0x03005B60
 _081B8030: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 _081B8034:
@@ -16620,7 +16620,7 @@ TryGiveMailToSelectedMon: @ 0x081B8114
 	b _081B8192
 	.align 2, 0
 _081B8160: .4byte 0x0203CB94
-_081B8164: .4byte 0x02024190
+_081B8164: .4byte gPlayerParty
 _081B8168: .4byte 0x0203CBB4
 _081B816C: .4byte 0x03005AEC
 _081B8170: .4byte 0x0203B984
@@ -16713,7 +16713,7 @@ GetPartySlotEntryStatus: @ 0x081B820C
 	movs r0, #2
 	b _081B8244
 	.align 2, 0
-_081B8228: .4byte 0x02024190
+_081B8228: .4byte gPlayerParty
 _081B822C:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -16960,7 +16960,7 @@ _081B83F8:
 	bx r1
 	.align 2, 0
 _081B8408: .4byte 0x0203CBC4
-_081B840C: .4byte 0x02024190
+_081B840C: .4byte gPlayerParty
 	thumb_func_end CheckBattleEntriesAndGetMessage
 
 	thumb_func_start HasPartySlotAlreadyBeenSelected
@@ -17366,7 +17366,7 @@ GetPartyMenuActionsTypeInBattle: @ 0x081B86CC
 	movs r0, #3
 	b _081B8716
 	.align 2, 0
-_081B86F4: .4byte 0x020241F4
+_081B86F4: .4byte gPlayerParty + 100
 _081B86F8: .4byte 0x0203CB94
 _081B86FC:
 	ldr r0, _081B8710
@@ -17438,7 +17438,7 @@ _081B8764:
 	ldr r1, _081B8794
 	b _081B88E2
 	.align 2, 0
-_081B8788: .4byte 0x02024190
+_081B8788: .4byte gPlayerParty
 _081B878C: .4byte 0x02021C40
 _081B8790: .4byte 0x02021C7C
 _081B8794: .4byte gPartyMenuData_085C9B59
@@ -17487,7 +17487,7 @@ _081B87C4:
 	.align 2, 0
 _081B87EC: .4byte gBattlerPartyIndexes
 _081B87F0: .4byte gBattlersCount
-_081B87F4: .4byte 0x02024190
+_081B87F4: .4byte gPlayerParty
 _081B87F8: .4byte 0x02021C7C
 _081B87FC: .4byte gText_EggCantBattle
 _081B8800:
@@ -17567,7 +17567,7 @@ _081B889C:
 	ldr r1, _081B88BC
 	b _081B88E2
 	.align 2, 0
-_081B88B0: .4byte 0x02024190
+_081B88B0: .4byte gPlayerParty
 _081B88B4: .4byte 0x02021C40
 _081B88B8: .4byte 0x02021C7C
 _081B88BC: .4byte gText_PkmnAlreadyInBattle
@@ -18171,7 +18171,7 @@ _081B8CEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8D1C: .4byte 0x02024190
+_081B8D1C: .4byte gPlayerParty
 	thumb_func_end pokemon_change_order
 
 	thumb_func_start UpdatePartyToFieldOrder
@@ -18211,7 +18211,7 @@ _081B8D3A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8D6C: .4byte 0x02024190
+_081B8D6C: .4byte gPlayerParty
 	thumb_func_end UpdatePartyToFieldOrder
 
 	thumb_func_start SwitchAliveMonIntoLeadSlot
@@ -18256,7 +18256,7 @@ _081B8D7E:
 	bl SwapPartyPokemon
 	b _081B8DD6
 	.align 2, 0
-_081B8DC8: .4byte 0x02024190
+_081B8DC8: .4byte gPlayerParty
 _081B8DCC:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -18868,7 +18868,7 @@ _081B925A:
 	bx r0
 	.align 2, 0
 _081B926C: .4byte 0x02037282
-_081B9270: .4byte 0x02024190
+_081B9270: .4byte gPlayerParty
 _081B9274: .4byte 0x03005B10
 _081B9278: .4byte hm_add_c3_without_phase_2
 _081B927C: .4byte CB2_ReturnToField
@@ -18907,7 +18907,7 @@ _081B92B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B92BC: .4byte 0x02024190
+_081B92BC: .4byte gPlayerParty
 	thumb_func_end DoBattlePyramidMonsHaveHeldItem
 
 	thumb_func_start BattlePyramidChooseMonHeldItems
@@ -18987,9 +18987,9 @@ MoveDeleterChooseMoveToForget: @ 0x081B932C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B9358: .4byte 0x02024190
+_081B9358: .4byte gPlayerParty
 _081B935C: .4byte 0x02037280
-_081B9360: .4byte 0x0202418D
+_081B9360: .4byte gPlayerPartyCount
 _081B9364: .4byte CB2_ReturnToField
 _081B9368: .4byte 0x03005B0C
 _081B936C: .4byte FieldCallback_ReturnToEventScript2
@@ -19030,7 +19030,7 @@ _081B939A:
 	.align 2, 0
 _081B93AC: .4byte 0x02037290
 _081B93B0: .4byte 0x02037280
-_081B93B4: .4byte 0x02024190
+_081B93B4: .4byte gPlayerParty
 	thumb_func_end GetNumMovesSelectedMonHas
 
 	thumb_func_start BufferMoveDeleterNicknameAndMove
@@ -19065,7 +19065,7 @@ BufferMoveDeleterNicknameAndMove: @ 0x081B93B8
 	bx r0
 	.align 2, 0
 _081B93F8: .4byte 0x02037280
-_081B93FC: .4byte 0x02024190
+_081B93FC: .4byte gPlayerParty
 _081B9400: .4byte 0x02037282
 _081B9404: .4byte 0x02021C40
 _081B9408: .4byte 0x02021C54
@@ -19122,7 +19122,7 @@ _081B9464:
 	bx r0
 	.align 2, 0
 _081B9470: .4byte 0x02037280
-_081B9474: .4byte 0x02024190
+_081B9474: .4byte gPlayerParty
 _081B9478: .4byte 0x02037282
 	thumb_func_end MoveDeleterForgetMove
 
@@ -19268,7 +19268,7 @@ IsSelectedMonEgg: @ 0x081B957C
 	b _081B95B0
 	.align 2, 0
 _081B95A0: .4byte 0x02037280
-_081B95A4: .4byte 0x02024190
+_081B95A4: .4byte gPlayerParty
 _081B95A8: .4byte 0x02037290
 _081B95AC:
 	ldr r0, _081B95B4
@@ -19308,7 +19308,7 @@ PartyMenuIsLastMonThatKnowsSurf: @ 0x081B95B8
 	.align 2, 0
 _081B95E8: .4byte 0x02037290
 _081B95EC: .4byte 0x02037280
-_081B95F0: .4byte 0x02024190
+_081B95F0: .4byte gPlayerParty
 _081B95F4: .4byte 0x02037282
 _081B95F8:
 	ldr r0, _081B9648
@@ -19353,7 +19353,7 @@ _081B963C:
 	bx r0
 	.align 2, 0
 _081B9648: .4byte 0x02037280
-_081B964C: .4byte 0x02024190
+_081B964C: .4byte gPlayerParty
 _081B9650: .4byte 0x02037290
 	thumb_func_end PartyMenuIsLastMonThatKnowsSurf
 

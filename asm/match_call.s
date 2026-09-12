@@ -104,7 +104,7 @@ _08195AAE:
 	movs r0, #0
 	b _08195AD2
 	.align 2, 0
-_08195ACC: .4byte 0x02024190
+_08195ACC: .4byte gPlayerParty
 _08195AD0:
 	movs r0, #1
 _08195AD2:

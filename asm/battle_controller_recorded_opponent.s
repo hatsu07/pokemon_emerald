@@ -453,7 +453,7 @@ _081872F8:
 	bls _081872F8
 	b .LCopyRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187308: .4byte 0x020243E8
+_08187308: .4byte gEnemyParty
 _0818730C: .4byte 0xFFFFFC1F
 _08187310: .4byte 0xFFF07FFF
 _08187314: .4byte 0xFFFFFE0F
@@ -465,7 +465,7 @@ _08187314: .4byte 0xFFFFFE0F
 	movs r1, #0xb
 	b _08187692
 	.align 2, 0
-_08187324: .4byte 0x020243E8
+_08187324: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -474,7 +474,7 @@ _08187324: .4byte 0x020243E8
 	movs r1, #0xc
 	b _08187692
 	.align 2, 0
-_08187334: .4byte 0x020243E8
+_08187334: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case3:
 	movs r6, #0
 	add r2, sp, #0x58
@@ -526,7 +526,7 @@ _0818738C:
 	bls _0818738C
 	b .LCopyRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_0818739C: .4byte 0x020243E8
+_0818739C: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -540,7 +540,7 @@ _0818739C: .4byte 0x020243E8
 	adds r1, #9
 	b _08187692
 	.align 2, 0
-_081873B8: .4byte 0x020243E8
+_081873B8: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case8:
 	movs r6, #0
 	movs r0, #0x64
@@ -570,7 +570,7 @@ _081873C8:
 	adds r6, #1
 	b .LCopyRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_081873F4: .4byte 0x020243E8
+_081873F4: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -584,7 +584,7 @@ _081873F4: .4byte 0x020243E8
 	adds r1, #8
 	b _08187752
 	.align 2, 0
-_08187410: .4byte 0x020243E8
+_08187410: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -593,7 +593,7 @@ _08187410: .4byte 0x020243E8
 	movs r1, #1
 	b _0818742E
 	.align 2, 0
-_08187420: .4byte 0x020243E8
+_08187420: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -617,7 +617,7 @@ _0818742E:
 	movs r6, #3
 	b .LCopyRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187450: .4byte 0x020243E8
+_08187450: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -626,7 +626,7 @@ _08187450: .4byte 0x020243E8
 	movs r1, #0x1a
 	b _08187752
 	.align 2, 0
-_08187460: .4byte 0x020243E8
+_08187460: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -635,7 +635,7 @@ _08187460: .4byte 0x020243E8
 	movs r1, #0x1b
 	b _08187752
 	.align 2, 0
-_08187470: .4byte 0x020243E8
+_08187470: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -644,7 +644,7 @@ _08187470: .4byte 0x020243E8
 	movs r1, #0x1c
 	b _08187752
 	.align 2, 0
-_08187480: .4byte 0x020243E8
+_08187480: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -653,7 +653,7 @@ _08187480: .4byte 0x020243E8
 	movs r1, #0x1d
 	b _08187752
 	.align 2, 0
-_08187490: .4byte 0x020243E8
+_08187490: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -662,7 +662,7 @@ _08187490: .4byte 0x020243E8
 	movs r1, #0x1e
 	b _08187752
 	.align 2, 0
-_081874A0: .4byte 0x020243E8
+_081874A0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -671,7 +671,7 @@ _081874A0: .4byte 0x020243E8
 	movs r1, #0x1f
 	b _08187752
 	.align 2, 0
-_081874B0: .4byte 0x020243E8
+_081874B0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -680,7 +680,7 @@ _081874B0: .4byte 0x020243E8
 	movs r1, #0x20
 	b _08187752
 	.align 2, 0
-_081874C0: .4byte 0x020243E8
+_081874C0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -689,7 +689,7 @@ _081874C0: .4byte 0x020243E8
 	movs r1, #0x22
 	b _08187752
 	.align 2, 0
-_081874D0: .4byte 0x020243E8
+_081874D0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -698,7 +698,7 @@ _081874D0: .4byte 0x020243E8
 	movs r1, #0x23
 	b _08187752
 	.align 2, 0
-_081874E0: .4byte 0x020243E8
+_081874E0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -707,7 +707,7 @@ _081874E0: .4byte 0x020243E8
 	movs r1, #0x24
 	b _08187752
 	.align 2, 0
-_081874F0: .4byte 0x020243E8
+_081874F0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -716,7 +716,7 @@ _081874F0: .4byte 0x020243E8
 	movs r1, #0x25
 	b _08187752
 	.align 2, 0
-_08187500: .4byte 0x020243E8
+_08187500: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -725,7 +725,7 @@ _08187500: .4byte 0x020243E8
 	movs r1, #0x26
 	b _08187752
 	.align 2, 0
-_08187510: .4byte 0x020243E8
+_08187510: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -759,7 +759,7 @@ _08187510: .4byte 0x020243E8
 	movs r6, #6
 	b .LCopyRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187560: .4byte 0x020243E8
+_08187560: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -768,7 +768,7 @@ _08187560: .4byte 0x020243E8
 	movs r1, #0x27
 	b _08187752
 	.align 2, 0
-_08187570: .4byte 0x020243E8
+_08187570: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -777,7 +777,7 @@ _08187570: .4byte 0x020243E8
 	movs r1, #0x28
 	b _08187752
 	.align 2, 0
-_08187580: .4byte 0x020243E8
+_08187580: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -786,7 +786,7 @@ _08187580: .4byte 0x020243E8
 	movs r1, #0x29
 	b _08187752
 	.align 2, 0
-_08187590: .4byte 0x020243E8
+_08187590: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -795,7 +795,7 @@ _08187590: .4byte 0x020243E8
 	movs r1, #0x2a
 	b _08187752
 	.align 2, 0
-_081875A0: .4byte 0x020243E8
+_081875A0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -804,7 +804,7 @@ _081875A0: .4byte 0x020243E8
 	movs r1, #0x2b
 	b _08187752
 	.align 2, 0
-_081875B0: .4byte 0x020243E8
+_081875B0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -813,7 +813,7 @@ _081875B0: .4byte 0x020243E8
 	movs r1, #0x2c
 	b _08187752
 	.align 2, 0
-_081875C0: .4byte 0x020243E8
+_081875C0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -822,7 +822,7 @@ _081875C0: .4byte 0x020243E8
 	movs r1, #0
 	b _081875EE
 	.align 2, 0
-_081875D0: .4byte 0x020243E8
+_081875D0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -831,7 +831,7 @@ _081875D0: .4byte 0x020243E8
 	movs r1, #9
 	b _08187692
 	.align 2, 0
-_081875E0: .4byte 0x020243E8
+_081875E0: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -857,7 +857,7 @@ _081875EE:
 	movs r6, #4
 	b .LCopyRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187614: .4byte 0x020243E8
+_08187614: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -866,7 +866,7 @@ _08187614: .4byte 0x020243E8
 	movs r1, #0x38
 	b _08187752
 	.align 2, 0
-_08187624: .4byte 0x020243E8
+_08187624: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -875,7 +875,7 @@ _08187624: .4byte 0x020243E8
 	movs r1, #0x39
 	b _08187692
 	.align 2, 0
-_08187634: .4byte 0x020243E8
+_08187634: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -884,7 +884,7 @@ _08187634: .4byte 0x020243E8
 	movs r1, #0x3a
 	b _08187692
 	.align 2, 0
-_08187644: .4byte 0x020243E8
+_08187644: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -893,7 +893,7 @@ _08187644: .4byte 0x020243E8
 	movs r1, #0x3b
 	b _08187692
 	.align 2, 0
-_08187654: .4byte 0x020243E8
+_08187654: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -902,7 +902,7 @@ _08187654: .4byte 0x020243E8
 	movs r1, #0x3c
 	b _08187692
 	.align 2, 0
-_08187664: .4byte 0x020243E8
+_08187664: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -911,7 +911,7 @@ _08187664: .4byte 0x020243E8
 	movs r1, #0x3d
 	b _08187692
 	.align 2, 0
-_08187674: .4byte 0x020243E8
+_08187674: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -920,7 +920,7 @@ _08187674: .4byte 0x020243E8
 	movs r1, #0x3e
 	b _08187692
 	.align 2, 0
-_08187684: .4byte 0x020243E8
+_08187684: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -937,7 +937,7 @@ _08187692:
 	movs r6, #2
 	b .LCopyRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_081876A4: .4byte 0x020243E8
+_081876A4: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -946,7 +946,7 @@ _081876A4: .4byte 0x020243E8
 	movs r1, #0x16
 	b _08187752
 	.align 2, 0
-_081876B4: .4byte 0x020243E8
+_081876B4: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -955,7 +955,7 @@ _081876B4: .4byte 0x020243E8
 	movs r1, #0x17
 	b _08187752
 	.align 2, 0
-_081876C4: .4byte 0x020243E8
+_081876C4: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -964,7 +964,7 @@ _081876C4: .4byte 0x020243E8
 	movs r1, #0x18
 	b _08187752
 	.align 2, 0
-_081876D4: .4byte 0x020243E8
+_081876D4: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -973,7 +973,7 @@ _081876D4: .4byte 0x020243E8
 	movs r1, #0x21
 	b _08187752
 	.align 2, 0
-_081876E4: .4byte 0x020243E8
+_081876E4: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -982,7 +982,7 @@ _081876E4: .4byte 0x020243E8
 	movs r1, #0x2f
 	b _08187752
 	.align 2, 0
-_081876F4: .4byte 0x020243E8
+_081876F4: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -991,7 +991,7 @@ _081876F4: .4byte 0x020243E8
 	movs r1, #0x30
 	b _08187752
 	.align 2, 0
-_08187704: .4byte 0x020243E8
+_08187704: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1000,7 +1000,7 @@ _08187704: .4byte 0x020243E8
 	movs r1, #0x32
 	b _08187752
 	.align 2, 0
-_08187714: .4byte 0x020243E8
+_08187714: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1009,7 +1009,7 @@ _08187714: .4byte 0x020243E8
 	movs r1, #0x33
 	b _08187752
 	.align 2, 0
-_08187724: .4byte 0x020243E8
+_08187724: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1018,7 +1018,7 @@ _08187724: .4byte 0x020243E8
 	movs r1, #0x34
 	b _08187752
 	.align 2, 0
-_08187734: .4byte 0x020243E8
+_08187734: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1027,7 +1027,7 @@ _08187734: .4byte 0x020243E8
 	movs r1, #0x35
 	b _08187752
 	.align 2, 0
-_08187744: .4byte 0x020243E8
+_08187744: .4byte gEnemyParty
 .LCopyRecordedOpponentMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1049,7 +1049,7 @@ _08187752:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0818776C: .4byte 0x020243E8
+_0818776C: .4byte gEnemyParty
 	thumb_func_end CopyRecordedOpponentMonData
 
 	thumb_func_start RecordedOpponentHandleGetRawMonData
@@ -1383,7 +1383,7 @@ _0818796E:
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187A9C: .4byte 0x020243E8
+_08187A9C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case1:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1396,7 +1396,7 @@ _08187A9C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187AB8: .4byte 0x020243E8
+_08187AB8: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1409,7 +1409,7 @@ _08187AB8: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187AD4: .4byte 0x020243E8
+_08187AD4: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case3:
 	movs r0, #0
 	mov r8, r0
@@ -1450,7 +1450,7 @@ _08187AF0:
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187B28: .4byte 0x020243E8
+_08187B28: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1465,7 +1465,7 @@ _08187B28: .4byte 0x020243E8
 	adds r1, #9
 	b _08187BCA
 	.align 2, 0
-_08187B44: .4byte 0x020243E8
+_08187B44: .4byte gEnemyParty
 _08187B48: .4byte gBattleBufferA
 .LSetRecordedOpponentMonData_Case8:
 	movs r0, #0x64
@@ -1514,7 +1514,7 @@ _08187B48: .4byte gBattleBufferA
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187BB0: .4byte 0x020243E8
+_08187BB0: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1533,7 +1533,7 @@ _08187BCA:
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187BD4: .4byte 0x020243E8
+_08187BD4: .4byte gEnemyParty
 _08187BD8: .4byte gBattleBufferA
 .LSetRecordedOpponentMonData_Case17:
 	movs r0, #0x64
@@ -1547,7 +1547,7 @@ _08187BD8: .4byte gBattleBufferA
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187BF4: .4byte 0x020243E8
+_08187BF4: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1560,7 +1560,7 @@ _08187BF4: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187C10: .4byte 0x020243E8
+_08187C10: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1573,7 +1573,7 @@ _08187C10: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187C2C: .4byte 0x020243E8
+_08187C2C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1586,7 +1586,7 @@ _08187C2C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187C48: .4byte 0x020243E8
+_08187C48: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1599,7 +1599,7 @@ _08187C48: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187C64: .4byte 0x020243E8
+_08187C64: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1612,7 +1612,7 @@ _08187C64: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187C80: .4byte 0x020243E8
+_08187C80: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1625,7 +1625,7 @@ _08187C80: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187C9C: .4byte 0x020243E8
+_08187C9C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1638,7 +1638,7 @@ _08187C9C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187CB8: .4byte 0x020243E8
+_08187CB8: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1651,7 +1651,7 @@ _08187CB8: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187CD4: .4byte 0x020243E8
+_08187CD4: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1664,7 +1664,7 @@ _08187CD4: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187CF0: .4byte 0x020243E8
+_08187CF0: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1677,7 +1677,7 @@ _08187CF0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187D0C: .4byte 0x020243E8
+_08187D0C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1690,7 +1690,7 @@ _08187D0C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187D28: .4byte 0x020243E8
+_08187D28: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1703,7 +1703,7 @@ _08187D28: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187D44: .4byte 0x020243E8
+_08187D44: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1716,7 +1716,7 @@ _08187D44: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187D60: .4byte 0x020243E8
+_08187D60: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -1770,7 +1770,7 @@ _08187D60: .4byte 0x020243E8
 	adds r0, r4, #0
 	b _08187E72
 	.align 2, 0
-_08187DD4: .4byte 0x020243E8
+_08187DD4: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1783,7 +1783,7 @@ _08187DD4: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187DF0: .4byte 0x020243E8
+_08187DF0: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1796,7 +1796,7 @@ _08187DF0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187E0C: .4byte 0x020243E8
+_08187E0C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1809,7 +1809,7 @@ _08187E0C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187E28: .4byte 0x020243E8
+_08187E28: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1822,7 +1822,7 @@ _08187E28: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187E44: .4byte 0x020243E8
+_08187E44: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1835,7 +1835,7 @@ _08187E44: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187E60: .4byte 0x020243E8
+_08187E60: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1849,7 +1849,7 @@ _08187E72:
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187E7C: .4byte 0x020243E8
+_08187E7C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1862,7 +1862,7 @@ _08187E7C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187E98: .4byte 0x020243E8
+_08187E98: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1875,7 +1875,7 @@ _08187E98: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187EB4: .4byte 0x020243E8
+_08187EB4: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1888,7 +1888,7 @@ _08187EB4: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187ED0: .4byte 0x020243E8
+_08187ED0: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1901,7 +1901,7 @@ _08187ED0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187EEC: .4byte 0x020243E8
+_08187EEC: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1914,7 +1914,7 @@ _08187EEC: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187F08: .4byte 0x020243E8
+_08187F08: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1927,7 +1927,7 @@ _08187F08: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187F24: .4byte 0x020243E8
+_08187F24: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1940,7 +1940,7 @@ _08187F24: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187F40: .4byte 0x020243E8
+_08187F40: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1953,7 +1953,7 @@ _08187F40: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187F5C: .4byte 0x020243E8
+_08187F5C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1966,7 +1966,7 @@ _08187F5C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187F78: .4byte 0x020243E8
+_08187F78: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1979,7 +1979,7 @@ _08187F78: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187F94: .4byte 0x020243E8
+_08187F94: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -1992,7 +1992,7 @@ _08187F94: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187FB0: .4byte 0x020243E8
+_08187FB0: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2005,7 +2005,7 @@ _08187FB0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187FCC: .4byte 0x020243E8
+_08187FCC: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2018,7 +2018,7 @@ _08187FCC: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08187FE8: .4byte 0x020243E8
+_08187FE8: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2031,7 +2031,7 @@ _08187FE8: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08188004: .4byte 0x020243E8
+_08188004: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2044,7 +2044,7 @@ _08188004: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08188020: .4byte 0x020243E8
+_08188020: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2057,7 +2057,7 @@ _08188020: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_0818803C: .4byte 0x020243E8
+_0818803C: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2070,7 +2070,7 @@ _0818803C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08188058: .4byte 0x020243E8
+_08188058: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2083,7 +2083,7 @@ _08188058: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08188074: .4byte 0x020243E8
+_08188074: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2096,7 +2096,7 @@ _08188074: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08188090: .4byte 0x020243E8
+_08188090: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2109,7 +2109,7 @@ _08188090: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_081880AC: .4byte 0x020243E8
+_081880AC: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2122,7 +2122,7 @@ _081880AC: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetRecordedOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_081880C8: .4byte 0x020243E8
+_081880C8: .4byte gEnemyParty
 .LSetRecordedOpponentMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2143,7 +2143,7 @@ _081880C8: .4byte 0x020243E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081880F0: .4byte 0x020243E8
+_081880F0: .4byte gEnemyParty
 	thumb_func_end SetRecordedOpponentMonData
 
 	thumb_func_start RecordedOpponentHandleSetRawMonData
@@ -2202,7 +2202,7 @@ _0818814C:
 _08188158: .4byte gBattlerPartyIndexes
 _0818815C: .4byte gActiveBattler
 _08188160: .4byte gBattleBufferA
-_08188164: .4byte 0x020243E8
+_08188164: .4byte gEnemyParty
 	thumb_func_end RecordedOpponentHandleSetRawMonData
 
 	thumb_func_start RecordedOpponentHandleLoadMonSprite
@@ -2346,7 +2346,7 @@ RecordedOpponentHandleLoadMonSprite: @ 0x08188168
 	.align 2, 0
 _08188290: .4byte gBattlerPartyIndexes
 _08188294: .4byte gActiveBattler
-_08188298: .4byte 0x020243E8
+_08188298: .4byte gEnemyParty
 _0818829C: .4byte 0x02024640
 _081882A0: .4byte gBattlerSpriteIds
 _081882A4: .4byte 0x020205AC
@@ -2566,7 +2566,7 @@ RecordedOpponentStartSendOutAnim: @ 0x08188304
 	.align 2, 0
 _0818846C: .4byte gBattlerPartyIndexes
 _08188470: .4byte gBattleBufferA
-_08188474: .4byte 0x020243E8
+_08188474: .4byte gEnemyParty
 _08188478: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0818847C: .4byte 0x03005ADC
 _08188480: .4byte 0x02024640
@@ -3701,7 +3701,7 @@ _08188D74: .4byte gBattleBufferA
 _08188D78: .4byte gActiveBattler
 _08188D7C: .4byte 0x00007FFF
 _08188D80: .4byte gBattlerPartyIndexes
-_08188D84: .4byte 0x020243E8
+_08188D84: .4byte gEnemyParty
 _08188D88: .4byte 0x03005AD0
 _08188D8C:
 	ldr r1, _08188DD4
@@ -3740,7 +3740,7 @@ _08188DB6:
 	bx r0
 	.align 2, 0
 _08188DD4: .4byte gBattlerPartyIndexes
-_08188DD8: .4byte 0x020243E8
+_08188DD8: .4byte gEnemyParty
 _08188DDC: .4byte 0x03005AD0
 _08188DE0: .4byte 0x03005AC0
 _08188DE4: .4byte gActiveBattler
@@ -3806,7 +3806,7 @@ _08188E4C:
 _08188E54: .4byte gActiveBattler
 _08188E58: .4byte 0x03005AD0
 _08188E5C: .4byte gBattlerPartyIndexes
-_08188E60: .4byte 0x020243E8
+_08188E60: .4byte gEnemyParty
 _08188E64: .4byte gBattleSpritesDataPtr
 _08188E68: .4byte 0x03005AC0
 _08188E6C: .4byte RecordedOpponentCompleteOnFinishedStatusAnimation
@@ -4196,7 +4196,7 @@ RecordedOpponentHandleFaintingCry: @ 0x081890F4
 	.align 2, 0
 _08189124: .4byte gBattlerPartyIndexes
 _08189128: .4byte gActiveBattler
-_0818912C: .4byte 0x020243E8
+_0818912C: .4byte gEnemyParty
 	thumb_func_end RecordedOpponentHandleFaintingCry
 
 	thumb_func_start RecordedOpponentHandleIntroSlide

@@ -172,7 +172,7 @@ _080A334C:
 	.align 2, 0
 _080A3364: .4byte gBattlerPartyIndexes
 _080A3368: .4byte 0x020380D8
-_080A336C: .4byte 0x020243E8
+_080A336C: .4byte gEnemyParty
 _080A3370:
 	ldrh r0, [r6]
 	muls r0, r7, r0
@@ -195,7 +195,7 @@ _080A3376:
 	ldr r6, _080A33AC
 	b _080A33D8
 	.align 2, 0
-_080A3398: .4byte 0x02024190
+_080A3398: .4byte gPlayerParty
 _080A339C: .4byte 0x020380D4
 _080A33A0: .4byte 0x020380D0
 _080A33A4: .4byte 0x0203809D

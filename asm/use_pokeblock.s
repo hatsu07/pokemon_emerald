@@ -1004,7 +1004,7 @@ _08166860: .4byte .LShowPokeblockResults_JumpTable
 	bl DestroyConditionSparkleSprites
 	b _081669B6
 	.align 2, 0
-_081668A8: .4byte 0x02024190
+_081668A8: .4byte gPlayerParty
 _081668AC: .4byte 0x0203B978
 _081668B0: .4byte 0x00008041
 _081668B4: .4byte 0x00007B1C
@@ -1376,7 +1376,7 @@ AskUsePokeblock: @ 0x08166B50
 	.align 2, 0
 _08166BD8: .4byte 0x0203B978
 _08166BDC: .4byte 0x00008041
-_08166BE0: .4byte 0x02024190
+_08166BE0: .4byte gPlayerParty
 _08166BE4: .4byte sText_GetsAPokeBlockQuestion
 _08166BE8: .4byte 0x02021C7C
 _08166BEC: .4byte sUsePokeblockYesNoWinTemplate
@@ -1845,7 +1845,7 @@ _08166F48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166F74: .4byte 0x02024190
+_08166F74: .4byte gPlayerParty
 _08166F78: .4byte 0x0203B978
 _08166F7C: .4byte 0x00008041
 _08166F80: .4byte 0x00007FB9
@@ -2023,7 +2023,7 @@ _081670B0:
 	adds r0, r4, #0
 	b _081670E2
 	.align 2, 0
-_081670CC: .4byte 0x02024190
+_081670CC: .4byte gPlayerParty
 _081670D0:
 	subs r0, r5, #1
 	lsls r0, r0, #0x18
@@ -2076,7 +2076,7 @@ _08167118:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08167124: .4byte 0x02024190
+_08167124: .4byte gPlayerParty
 	thumb_func_end GetSelectionIdFromPartyId
 
 	thumb_func_start GetPartyIdFromSelectionId_
@@ -2278,7 +2278,7 @@ _08167276:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081672A4: .4byte 0x02024190
+_081672A4: .4byte gPlayerParty
 _081672A8: .4byte 0x00007FB8
 _081672AC: .4byte 0x00007FB9
 _081672B0: .4byte 0x00007FBA
@@ -3192,7 +3192,7 @@ _08167A68: .4byte 0x0203B978
 _08167A6C: .4byte 0x00008041
 _08167A70: .4byte 0x00008040
 _08167A74: .4byte 0x00007B95
-_08167A78: .4byte 0x02024190
+_08167A78: .4byte gPlayerParty
 _08167A7C: .4byte 0x0000804A
 _08167A80: .4byte sText_NatureSlash
 _08167A84: .4byte gNatureNamePointers
@@ -3921,7 +3921,7 @@ CalculateNumAdditionalSparkles: @ 0x08167FFC
 	bl __udivsi3
 	b _08168046
 	.align 2, 0
-_08168038: .4byte 0x02024190
+_08168038: .4byte gPlayerParty
 _0816803C: .4byte 0x0203B978
 _08168040: .4byte 0x00007FB3
 _08168044:

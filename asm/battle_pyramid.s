@@ -1186,7 +1186,7 @@ _081A951A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9534: .4byte 0x02024190
+_081A9534: .4byte gPlayerParty
 _081A9538: .4byte 0x03005AF0
 _081A953C: .4byte 0x00000CAA
 	thumb_func_end ClearPyramidPartyHeldItems
@@ -1319,7 +1319,7 @@ _081A9624:
 _081A962C: .4byte 0x03005AF0
 _081A9630: .4byte 0x00000CAA
 _081A9634: .4byte 0x03005AEC
-_081A9638: .4byte 0x02024190
+_081A9638: .4byte gPlayerParty
 _081A963C:
 	adds r5, #1
 _081A963E:
@@ -1375,7 +1375,7 @@ _081A9678:
 	b _081A96C4
 	.align 2, 0
 _081A96A8: .4byte 0x03005AEC
-_081A96AC: .4byte 0x02024190
+_081A96AC: .4byte gPlayerParty
 _081A96B0: .4byte 0x0203CBC4
 _081A96B4:
 	ldr r2, [sp, #0x10]
@@ -1838,7 +1838,7 @@ _081A99CE:
 	b _081A9A6E
 	.align 2, 0
 _081A9A44: .4byte sLevel50WildMons
-_081A9A48: .4byte 0x020243E8
+_081A9A48: .4byte gEnemyParty
 _081A9A4C:
 	bl Random
 	ldr r2, [sp, #0x10]
@@ -1893,7 +1893,7 @@ _081A9A6E:
 	adds r2, r0, #3
 	b _081A9AF4
 	.align 2, 0
-_081A9AB8: .4byte 0x020243E8
+_081A9AB8: .4byte gEnemyParty
 _081A9ABC: .4byte gSpeciesInfo
 _081A9AC0: .4byte gExperienceTables
 _081A9AC4:
@@ -1927,7 +1927,7 @@ _081A9AF4:
 	b _081A9B14
 	.align 2, 0
 _081A9B00: .4byte gSpeciesInfo
-_081A9B04: .4byte 0x020243E8
+_081A9B04: .4byte gEnemyParty
 _081A9B08:
 	str r0, [sp, #0xc]
 	ldr r0, _081A9B94
@@ -1997,7 +1997,7 @@ _081A9B84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A9B94: .4byte 0x020243E8
+_081A9B94: .4byte gEnemyParty
 _081A9B98: .4byte 0x03005AF0
 _081A9B9C: .4byte 0x00000E1A
 	thumb_func_end GenerateBattlePyramidWildMon

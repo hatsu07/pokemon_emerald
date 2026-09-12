@@ -314,7 +314,7 @@ StartWallyTutorialBattle: @ 0x080B0168
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0194: .4byte 0x020243E8
+_080B0194: .4byte gEnemyParty
 _080B0198: .4byte 0x03002360
 _080B019C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _080B01A0: .4byte 0x02022C90
@@ -415,7 +415,7 @@ BattleSetup_StartLegendaryBattle: @ 0x080B0230
 _080B0270: .4byte 0x03002360
 _080B0274: .4byte CB2_EndScriptedWildBattle
 _080B0278: .4byte 0x02022C90
-_080B027C: .4byte 0x020243E8
+_080B027C: .4byte gEnemyParty
 _080B0280: .4byte 0x00000229
 _080B0284:
 	movs r0, #0xcb
@@ -561,7 +561,7 @@ StartRegiBattle: @ 0x080B0370
 _080B03A8: .4byte 0x03002360
 _080B03AC: .4byte CB2_EndScriptedWildBattle
 _080B03B0: .4byte 0x02022C90
-_080B03B4: .4byte 0x020243E8
+_080B03B4: .4byte gEnemyParty
 _080B03B8:
 	ldr r0, _080B03C0
 	cmp r2, r0
@@ -961,7 +961,7 @@ _080B06D8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B06E0: .4byte 0x02024190
+_080B06E0: .4byte gPlayerParty
 	thumb_func_end GetSumOfPlayerPartyLevel
 
 	thumb_func_start GetSumOfEnemyPartyLevel
@@ -1111,7 +1111,7 @@ GetWildBattleTransition: @ 0x080B07B8
 	movs r0, #0
 	b _080B081E
 	.align 2, 0
-_080B07F0: .4byte 0x020243E8
+_080B07F0: .4byte gEnemyParty
 _080B07F4:
 	ldr r0, _080B07FC
 	lsls r1, r5, #1
@@ -1280,7 +1280,7 @@ GetSpecialBattleTransition: @ 0x080B08F8
 	beq _080B0948
 	b _080B0958
 	.align 2, 0
-_080B0928: .4byte 0x020243E8
+_080B0928: .4byte gEnemyParty
 _080B092C:
 	cmp r5, #0xd
 	bgt _080B0958
@@ -2307,7 +2307,7 @@ _080B10EC:
 _080B1140: .4byte 0x02022C90
 _080B1144: .4byte 0x0000400E
 _080B1148: .4byte 0x03005E08
-_080B114C: .4byte 0x0202444C
+_080B114C: .4byte gEnemyParty + 100
 _080B1150:
 	movs r0, #1
 	bl FillFrontierTrainerParty
@@ -2321,7 +2321,7 @@ _080B1166:
 	bl MarkApproachingPyramidTrainersAsBattled
 	b _080B11A4
 	.align 2, 0
-_080B116C: .4byte 0x0202444C
+_080B116C: .4byte gEnemyParty + 100
 _080B1170:
 	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18

@@ -809,7 +809,7 @@ _081A6238: .4byte 0x0203B958
 _081A623C: .4byte gSlateportBattleTentMons
 _081A6240: .4byte 0x03005AF0
 _081A6244: .4byte 0x03005FD8
-_081A6248: .4byte 0x020243E8
+_081A6248: .4byte gEnemyParty
 _081A624C: .4byte 0x00000E78
 _081A6250: .4byte 0x00000E74
 _081A6254: .4byte 0x00000E79
@@ -1204,11 +1204,11 @@ _081A655C: .4byte gBattleFrontierMons
 _081A6560: .4byte 0x02037282
 _081A6564: .4byte 0x03005AF0
 _081A6568: .4byte 0x00000E78
-_081A656C: .4byte 0x02024190
+_081A656C: .4byte gPlayerParty
 _081A6570: .4byte 0x00000E74
 _081A6574: .4byte gBattleFrontierHeldItems
 _081A6578: .4byte 0x00000E79
-_081A657C: .4byte 0x020243E8
+_081A657C: .4byte gEnemyParty
 _081A6580: .4byte 0x00000E9D
 	thumb_func_end SetPlayerAndOpponentParties
 
@@ -1837,7 +1837,7 @@ _081A69E8:
 	.align 2, 0
 _081A6A2C: .4byte 0x0203B958
 _081A6A30: .4byte gSlateportBattleTentMons
-_081A6A34: .4byte 0x02024190
+_081A6A34: .4byte gPlayerParty
 _081A6A38: .4byte 0x03005AF0
 _081A6A3C: .4byte gBattleFrontierHeldItems
 	thumb_func_end RestorePlayerPartyHeldItems
@@ -2138,7 +2138,7 @@ _081A6C74: .4byte 0x00000DE2
 _081A6C78: .4byte 0x0203B958
 _081A6C7C: .4byte 0x00000351
 _081A6C80: .4byte gBattleFrontierHeldItems
-_081A6C84: .4byte 0x020243E8
+_081A6C84: .4byte gEnemyParty
 	thumb_func_end FillFactoryBrainParty
 
 	thumb_func_start GetMonSetId

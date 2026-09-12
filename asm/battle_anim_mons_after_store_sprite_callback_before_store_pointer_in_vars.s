@@ -1149,7 +1149,7 @@ _080A6384:
 	.align 2, 0
 _080A63AC: .4byte gBattlerPositions
 _080A63B0: .4byte gBattlerPartyIndexes
-_080A63B4: .4byte 0x020243E8
+_080A63B4: .4byte gEnemyParty
 _080A63B8:
 	ldr r1, _080A63D8
 	lsls r0, r5, #1
@@ -1169,7 +1169,7 @@ _080A63D2:
 	b _080A63E2
 	.align 2, 0
 _080A63D8: .4byte gBattlerPartyIndexes
-_080A63DC: .4byte 0x02024190
+_080A63DC: .4byte gPlayerParty
 _080A63E0:
 	movs r0, #0
 _080A63E2:
@@ -3955,7 +3955,7 @@ _080A7840:
 	.align 2, 0
 _080A787C: .4byte gBattleSpritesDataPtr
 _080A7880: .4byte gBattlerPartyIndexes
-_080A7884: .4byte 0x02024190
+_080A7884: .4byte gPlayerParty
 _080A7888:
 	ldrh r2, [r1, #2]
 _080A788A:
@@ -3995,7 +3995,7 @@ _080A78A0:
 	.align 2, 0
 _080A78CC: .4byte gBattleSpritesDataPtr
 _080A78D0: .4byte gBattlerPartyIndexes
-_080A78D4: .4byte 0x020243E8
+_080A78D4: .4byte gEnemyParty
 _080A78D8:
 	ldrh r2, [r1, #2]
 _080A78DA:

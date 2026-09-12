@@ -2847,7 +2847,7 @@ _0808B7AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808B7B0: .4byte 0x02024190
+_0808B7B0: .4byte gPlayerParty
 	thumb_func_end PartyHasMonWithSurf
 
 	thumb_func_start IsPlayerSurfingNorth
@@ -4513,7 +4513,7 @@ _0808C47C:
 	strh r0, [r5, #8]
 	b _0808C49A
 	.align 2, 0
-_0808C494: .4byte 0x02024190
+_0808C494: .4byte gPlayerParty
 _0808C498:
 	movs r6, #1
 _0808C49A:

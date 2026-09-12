@@ -2213,6 +2213,6 @@ _0813DB34:
 	bx r0
 	.align 2, 0
 _0813DB3C: .4byte 0x02037C74
-_0813DB40: .4byte 0x02024190
+_0813DB40: .4byte gPlayerParty
 	thumb_func_end Task_BeginEvolutionScene
 

@@ -405,7 +405,7 @@ _08140660: .4byte 0x020377B4
 _08140664: .4byte 0x0000FFFF
 _08140668: .4byte 0x0203A854
 _0814066C: .4byte gRouletteData_08595F34
-_08140670: .4byte 0x02024190
+_08140670: .4byte gPlayerParty
 _08140674:
 	ldr r0, [r5]
 	ldrb r1, [r0, #2]

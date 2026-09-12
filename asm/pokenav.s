@@ -446,7 +446,7 @@ _081C6BA2:
 	movs r0, #1
 	b _081C6BBA
 	.align 2, 0
-_081C6BA8: .4byte 0x02024190
+_081C6BA8: .4byte gPlayerParty
 _081C6BAC:
 	adds r5, #1
 	cmp r5, #0x1d

@@ -2599,7 +2599,7 @@ PokeblockAction_UseInBattle: @ 0x08136CFC
 	adds r0, #1
 	b _08136D8A
 	.align 2, 0
-_08136D68: .4byte 0x020243E8
+_08136D68: .4byte gEnemyParty
 _08136D6C: .4byte 0x03005AEC
 _08136D70: .4byte 0x0203CB48
 _08136D74: .4byte 0x00000848

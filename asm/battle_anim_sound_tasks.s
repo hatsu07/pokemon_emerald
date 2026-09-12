@@ -413,7 +413,7 @@ _08158D74:
 	b _08158DA6
 	.align 2, 0
 _08158D90: .4byte gBattlerPartyIndexes
-_08158D94: .4byte 0x020243E8
+_08158D94: .4byte gEnemyParty
 _08158D98:
 	ldr r1, _08158DD0
 	lsls r0, r4, #1
@@ -445,7 +445,7 @@ _08158DC8:
 	bx r0
 	.align 2, 0
 _08158DD0: .4byte gBattlerPartyIndexes
-_08158DD4: .4byte 0x02024190
+_08158DD4: .4byte gPlayerParty
 	thumb_func_end SoundTask_PlayCryHighPitch
 
 	thumb_func_start SoundTask_PlayDoubleCry
@@ -549,7 +549,7 @@ _08158E84:
 	b _08158EB6
 	.align 2, 0
 _08158EA0: .4byte gBattlerPartyIndexes
-_08158EA4: .4byte 0x020243E8
+_08158EA4: .4byte gEnemyParty
 _08158EA8:
 	ldr r1, _08158EF4
 	lsls r0, r4, #1
@@ -590,7 +590,7 @@ _08158EC2:
 	b _08158F0C
 	.align 2, 0
 _08158EF4: .4byte gBattlerPartyIndexes
-_08158EF8: .4byte 0x02024190
+_08158EF8: .4byte gPlayerParty
 _08158EFC: .4byte 0x03005B60
 _08158F00: .4byte 0x020380BE
 _08158F04:

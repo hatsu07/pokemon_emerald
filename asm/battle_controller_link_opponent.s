@@ -705,7 +705,7 @@ _0806447C:
 _080644F8: .4byte gBattleSpritesDataPtr
 _080644FC: .4byte gActiveBattler
 _08064500: .4byte gBattlerPartyIndexes
-_08064504: .4byte 0x020243E8
+_08064504: .4byte gEnemyParty
 _08064508: .4byte 0x02022C90
 _0806450C: .4byte 0x03005AD0
 _08064510: .4byte 0x030074D0
@@ -927,7 +927,7 @@ _080646CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080646D0: .4byte gBattlerSpriteIds
 _080646D4: .4byte 0x02022C90
 _080646D8: .4byte gBattlerPartyIndexes
-_080646DC: .4byte 0x020243E8
+_080646DC: .4byte gEnemyParty
 _080646E0: .4byte 0x03005AC0
 _080646E4: .4byte LinkOpponentIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end LinkOpponentIntro_TryShinyAnimShowHealthbox
@@ -985,7 +985,7 @@ _0806474C: .4byte gActiveBattler
 _08064750: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064754: .4byte gBattleSpritesDataPtr
 _08064758: .4byte gBattlerPartyIndexes
-_0806475C: .4byte 0x020243E8
+_0806475C: .4byte gEnemyParty
 _08064760:
 	ldrb r1, [r2, #1]
 	movs r0, #1
@@ -1445,7 +1445,7 @@ _08064B08: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08064B0C: .4byte 0x000027F9
 _08064B10: .4byte 0x03005AD0
 _08064B14: .4byte gBattlerPartyIndexes
-_08064B18: .4byte 0x020243E8
+_08064B18: .4byte gEnemyParty
 _08064B1C: .4byte 0x03005AC0
 _08064B20: .4byte LinkOpponentSwitchIn_ShowSubstitute
 	thumb_func_end LinkOpponentSwitchIn_ShowHealthbox
@@ -1535,7 +1535,7 @@ _08064BC0:
 _08064BC8: .4byte gBattleSpritesDataPtr
 _08064BCC: .4byte gActiveBattler
 _08064BD0: .4byte gBattlerPartyIndexes
-_08064BD4: .4byte 0x020243E8
+_08064BD4: .4byte gEnemyParty
 _08064BD8: .4byte 0x020205AC
 _08064BDC: .4byte 0x03005ADC
 _08064BE0: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -2045,7 +2045,7 @@ _0806506C:
 	bls _0806506C
 	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_0806507C: .4byte 0x020243E8
+_0806507C: .4byte gEnemyParty
 _08065080: .4byte 0xFFFFFC1F
 _08065084: .4byte 0xFFF07FFF
 _08065088: .4byte 0xFFFFFE0F
@@ -2057,7 +2057,7 @@ _08065088: .4byte 0xFFFFFE0F
 	movs r1, #0xb
 	b _08065406
 	.align 2, 0
-_08065098: .4byte 0x020243E8
+_08065098: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2066,7 +2066,7 @@ _08065098: .4byte 0x020243E8
 	movs r1, #0xc
 	b _08065406
 	.align 2, 0
-_080650A8: .4byte 0x020243E8
+_080650A8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case3:
 	movs r6, #0
 	add r2, sp, #0x58
@@ -2118,7 +2118,7 @@ _08065100:
 	bls _08065100
 	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065110: .4byte 0x020243E8
+_08065110: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2132,7 +2132,7 @@ _08065110: .4byte 0x020243E8
 	adds r1, #9
 	b _08065406
 	.align 2, 0
-_0806512C: .4byte 0x020243E8
+_0806512C: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case8:
 	movs r6, #0
 	movs r0, #0x64
@@ -2162,7 +2162,7 @@ _0806513C:
 	adds r6, #1
 	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065168: .4byte 0x020243E8
+_08065168: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2176,7 +2176,7 @@ _08065168: .4byte 0x020243E8
 	adds r1, #8
 	b _080654C6
 	.align 2, 0
-_08065184: .4byte 0x020243E8
+_08065184: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2185,7 +2185,7 @@ _08065184: .4byte 0x020243E8
 	movs r1, #1
 	b _080651A2
 	.align 2, 0
-_08065194: .4byte 0x020243E8
+_08065194: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2209,7 +2209,7 @@ _080651A2:
 	movs r6, #3
 	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_080651C4: .4byte 0x020243E8
+_080651C4: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2218,7 +2218,7 @@ _080651C4: .4byte 0x020243E8
 	movs r1, #0x1a
 	b _080654C6
 	.align 2, 0
-_080651D4: .4byte 0x020243E8
+_080651D4: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2227,7 +2227,7 @@ _080651D4: .4byte 0x020243E8
 	movs r1, #0x1b
 	b _080654C6
 	.align 2, 0
-_080651E4: .4byte 0x020243E8
+_080651E4: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2236,7 +2236,7 @@ _080651E4: .4byte 0x020243E8
 	movs r1, #0x1c
 	b _080654C6
 	.align 2, 0
-_080651F4: .4byte 0x020243E8
+_080651F4: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2245,7 +2245,7 @@ _080651F4: .4byte 0x020243E8
 	movs r1, #0x1d
 	b _080654C6
 	.align 2, 0
-_08065204: .4byte 0x020243E8
+_08065204: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2254,7 +2254,7 @@ _08065204: .4byte 0x020243E8
 	movs r1, #0x1e
 	b _080654C6
 	.align 2, 0
-_08065214: .4byte 0x020243E8
+_08065214: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2263,7 +2263,7 @@ _08065214: .4byte 0x020243E8
 	movs r1, #0x1f
 	b _080654C6
 	.align 2, 0
-_08065224: .4byte 0x020243E8
+_08065224: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2272,7 +2272,7 @@ _08065224: .4byte 0x020243E8
 	movs r1, #0x20
 	b _080654C6
 	.align 2, 0
-_08065234: .4byte 0x020243E8
+_08065234: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2281,7 +2281,7 @@ _08065234: .4byte 0x020243E8
 	movs r1, #0x22
 	b _080654C6
 	.align 2, 0
-_08065244: .4byte 0x020243E8
+_08065244: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2290,7 +2290,7 @@ _08065244: .4byte 0x020243E8
 	movs r1, #0x23
 	b _080654C6
 	.align 2, 0
-_08065254: .4byte 0x020243E8
+_08065254: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2299,7 +2299,7 @@ _08065254: .4byte 0x020243E8
 	movs r1, #0x24
 	b _080654C6
 	.align 2, 0
-_08065264: .4byte 0x020243E8
+_08065264: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2308,7 +2308,7 @@ _08065264: .4byte 0x020243E8
 	movs r1, #0x25
 	b _080654C6
 	.align 2, 0
-_08065274: .4byte 0x020243E8
+_08065274: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2317,7 +2317,7 @@ _08065274: .4byte 0x020243E8
 	movs r1, #0x26
 	b _080654C6
 	.align 2, 0
-_08065284: .4byte 0x020243E8
+_08065284: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -2351,7 +2351,7 @@ _08065284: .4byte 0x020243E8
 	movs r6, #6
 	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_080652D4: .4byte 0x020243E8
+_080652D4: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2360,7 +2360,7 @@ _080652D4: .4byte 0x020243E8
 	movs r1, #0x27
 	b _080654C6
 	.align 2, 0
-_080652E4: .4byte 0x020243E8
+_080652E4: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2369,7 +2369,7 @@ _080652E4: .4byte 0x020243E8
 	movs r1, #0x28
 	b _080654C6
 	.align 2, 0
-_080652F4: .4byte 0x020243E8
+_080652F4: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2378,7 +2378,7 @@ _080652F4: .4byte 0x020243E8
 	movs r1, #0x29
 	b _080654C6
 	.align 2, 0
-_08065304: .4byte 0x020243E8
+_08065304: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2387,7 +2387,7 @@ _08065304: .4byte 0x020243E8
 	movs r1, #0x2a
 	b _080654C6
 	.align 2, 0
-_08065314: .4byte 0x020243E8
+_08065314: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2396,7 +2396,7 @@ _08065314: .4byte 0x020243E8
 	movs r1, #0x2b
 	b _080654C6
 	.align 2, 0
-_08065324: .4byte 0x020243E8
+_08065324: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2405,7 +2405,7 @@ _08065324: .4byte 0x020243E8
 	movs r1, #0x2c
 	b _080654C6
 	.align 2, 0
-_08065334: .4byte 0x020243E8
+_08065334: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2414,7 +2414,7 @@ _08065334: .4byte 0x020243E8
 	movs r1, #0
 	b _08065362
 	.align 2, 0
-_08065344: .4byte 0x020243E8
+_08065344: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2423,7 +2423,7 @@ _08065344: .4byte 0x020243E8
 	movs r1, #9
 	b _08065406
 	.align 2, 0
-_08065354: .4byte 0x020243E8
+_08065354: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2449,7 +2449,7 @@ _08065362:
 	movs r6, #4
 	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065388: .4byte 0x020243E8
+_08065388: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2458,7 +2458,7 @@ _08065388: .4byte 0x020243E8
 	movs r1, #0x38
 	b _080654C6
 	.align 2, 0
-_08065398: .4byte 0x020243E8
+_08065398: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2467,7 +2467,7 @@ _08065398: .4byte 0x020243E8
 	movs r1, #0x39
 	b _08065406
 	.align 2, 0
-_080653A8: .4byte 0x020243E8
+_080653A8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2476,7 +2476,7 @@ _080653A8: .4byte 0x020243E8
 	movs r1, #0x3a
 	b _08065406
 	.align 2, 0
-_080653B8: .4byte 0x020243E8
+_080653B8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2485,7 +2485,7 @@ _080653B8: .4byte 0x020243E8
 	movs r1, #0x3b
 	b _08065406
 	.align 2, 0
-_080653C8: .4byte 0x020243E8
+_080653C8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2494,7 +2494,7 @@ _080653C8: .4byte 0x020243E8
 	movs r1, #0x3c
 	b _08065406
 	.align 2, 0
-_080653D8: .4byte 0x020243E8
+_080653D8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2503,7 +2503,7 @@ _080653D8: .4byte 0x020243E8
 	movs r1, #0x3d
 	b _08065406
 	.align 2, 0
-_080653E8: .4byte 0x020243E8
+_080653E8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2512,7 +2512,7 @@ _080653E8: .4byte 0x020243E8
 	movs r1, #0x3e
 	b _08065406
 	.align 2, 0
-_080653F8: .4byte 0x020243E8
+_080653F8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2529,7 +2529,7 @@ _08065406:
 	movs r6, #2
 	b .LCopyLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065418: .4byte 0x020243E8
+_08065418: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2538,7 +2538,7 @@ _08065418: .4byte 0x020243E8
 	movs r1, #0x16
 	b _080654C6
 	.align 2, 0
-_08065428: .4byte 0x020243E8
+_08065428: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2547,7 +2547,7 @@ _08065428: .4byte 0x020243E8
 	movs r1, #0x17
 	b _080654C6
 	.align 2, 0
-_08065438: .4byte 0x020243E8
+_08065438: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2556,7 +2556,7 @@ _08065438: .4byte 0x020243E8
 	movs r1, #0x18
 	b _080654C6
 	.align 2, 0
-_08065448: .4byte 0x020243E8
+_08065448: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2565,7 +2565,7 @@ _08065448: .4byte 0x020243E8
 	movs r1, #0x21
 	b _080654C6
 	.align 2, 0
-_08065458: .4byte 0x020243E8
+_08065458: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2574,7 +2574,7 @@ _08065458: .4byte 0x020243E8
 	movs r1, #0x2f
 	b _080654C6
 	.align 2, 0
-_08065468: .4byte 0x020243E8
+_08065468: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2583,7 +2583,7 @@ _08065468: .4byte 0x020243E8
 	movs r1, #0x30
 	b _080654C6
 	.align 2, 0
-_08065478: .4byte 0x020243E8
+_08065478: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2592,7 +2592,7 @@ _08065478: .4byte 0x020243E8
 	movs r1, #0x32
 	b _080654C6
 	.align 2, 0
-_08065488: .4byte 0x020243E8
+_08065488: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2601,7 +2601,7 @@ _08065488: .4byte 0x020243E8
 	movs r1, #0x33
 	b _080654C6
 	.align 2, 0
-_08065498: .4byte 0x020243E8
+_08065498: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2610,7 +2610,7 @@ _08065498: .4byte 0x020243E8
 	movs r1, #0x34
 	b _080654C6
 	.align 2, 0
-_080654A8: .4byte 0x020243E8
+_080654A8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2619,7 +2619,7 @@ _080654A8: .4byte 0x020243E8
 	movs r1, #0x35
 	b _080654C6
 	.align 2, 0
-_080654B8: .4byte 0x020243E8
+_080654B8: .4byte gEnemyParty
 .LCopyLinkOpponentMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2641,7 +2641,7 @@ _080654C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080654E0: .4byte 0x020243E8
+_080654E0: .4byte gEnemyParty
 	thumb_func_end CopyLinkOpponentMonData
 
 	thumb_func_start LinkOpponentHandleGetRawMonData
@@ -2975,7 +2975,7 @@ _080656E2:
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065810: .4byte 0x020243E8
+_08065810: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case1:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2988,7 +2988,7 @@ _08065810: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_0806582C: .4byte 0x020243E8
+_0806582C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3001,7 +3001,7 @@ _0806582C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065848: .4byte 0x020243E8
+_08065848: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case3:
 	movs r0, #0
 	mov r8, r0
@@ -3042,7 +3042,7 @@ _08065864:
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_0806589C: .4byte 0x020243E8
+_0806589C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case4_5_6_7:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3057,7 +3057,7 @@ _0806589C: .4byte 0x020243E8
 	adds r1, #9
 	b _0806593E
 	.align 2, 0
-_080658B8: .4byte 0x020243E8
+_080658B8: .4byte gEnemyParty
 _080658BC: .4byte gBattleBufferA
 .LSetLinkOpponentMonData_Case8:
 	movs r0, #0x64
@@ -3106,7 +3106,7 @@ _080658BC: .4byte gBattleBufferA
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065924: .4byte 0x020243E8
+_08065924: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3125,7 +3125,7 @@ _0806593E:
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065948: .4byte 0x020243E8
+_08065948: .4byte gEnemyParty
 _0806594C: .4byte gBattleBufferA
 .LSetLinkOpponentMonData_Case17:
 	movs r0, #0x64
@@ -3139,7 +3139,7 @@ _0806594C: .4byte gBattleBufferA
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065968: .4byte 0x020243E8
+_08065968: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3152,7 +3152,7 @@ _08065968: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065984: .4byte 0x020243E8
+_08065984: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3165,7 +3165,7 @@ _08065984: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_080659A0: .4byte 0x020243E8
+_080659A0: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3178,7 +3178,7 @@ _080659A0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_080659BC: .4byte 0x020243E8
+_080659BC: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3191,7 +3191,7 @@ _080659BC: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_080659D8: .4byte 0x020243E8
+_080659D8: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3204,7 +3204,7 @@ _080659D8: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_080659F4: .4byte 0x020243E8
+_080659F4: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3217,7 +3217,7 @@ _080659F4: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065A10: .4byte 0x020243E8
+_08065A10: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3230,7 +3230,7 @@ _08065A10: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065A2C: .4byte 0x020243E8
+_08065A2C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3243,7 +3243,7 @@ _08065A2C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065A48: .4byte 0x020243E8
+_08065A48: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3256,7 +3256,7 @@ _08065A48: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065A64: .4byte 0x020243E8
+_08065A64: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3269,7 +3269,7 @@ _08065A64: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065A80: .4byte 0x020243E8
+_08065A80: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3282,7 +3282,7 @@ _08065A80: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065A9C: .4byte 0x020243E8
+_08065A9C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3295,7 +3295,7 @@ _08065A9C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065AB8: .4byte 0x020243E8
+_08065AB8: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3308,7 +3308,7 @@ _08065AB8: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065AD4: .4byte 0x020243E8
+_08065AD4: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -3362,7 +3362,7 @@ _08065AD4: .4byte 0x020243E8
 	adds r0, r4, #0
 	b _08065BE6
 	.align 2, 0
-_08065B48: .4byte 0x020243E8
+_08065B48: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3375,7 +3375,7 @@ _08065B48: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065B64: .4byte 0x020243E8
+_08065B64: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3388,7 +3388,7 @@ _08065B64: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065B80: .4byte 0x020243E8
+_08065B80: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3401,7 +3401,7 @@ _08065B80: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065B9C: .4byte 0x020243E8
+_08065B9C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3414,7 +3414,7 @@ _08065B9C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065BB8: .4byte 0x020243E8
+_08065BB8: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3427,7 +3427,7 @@ _08065BB8: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065BD4: .4byte 0x020243E8
+_08065BD4: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3441,7 +3441,7 @@ _08065BE6:
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065BF0: .4byte 0x020243E8
+_08065BF0: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3454,7 +3454,7 @@ _08065BF0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065C0C: .4byte 0x020243E8
+_08065C0C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3467,7 +3467,7 @@ _08065C0C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065C28: .4byte 0x020243E8
+_08065C28: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3480,7 +3480,7 @@ _08065C28: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065C44: .4byte 0x020243E8
+_08065C44: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3493,7 +3493,7 @@ _08065C44: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065C60: .4byte 0x020243E8
+_08065C60: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3506,7 +3506,7 @@ _08065C60: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065C7C: .4byte 0x020243E8
+_08065C7C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3519,7 +3519,7 @@ _08065C7C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065C98: .4byte 0x020243E8
+_08065C98: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3532,7 +3532,7 @@ _08065C98: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065CB4: .4byte 0x020243E8
+_08065CB4: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3545,7 +3545,7 @@ _08065CB4: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065CD0: .4byte 0x020243E8
+_08065CD0: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3558,7 +3558,7 @@ _08065CD0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065CEC: .4byte 0x020243E8
+_08065CEC: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3571,7 +3571,7 @@ _08065CEC: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065D08: .4byte 0x020243E8
+_08065D08: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3584,7 +3584,7 @@ _08065D08: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065D24: .4byte 0x020243E8
+_08065D24: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3597,7 +3597,7 @@ _08065D24: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065D40: .4byte 0x020243E8
+_08065D40: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3610,7 +3610,7 @@ _08065D40: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065D5C: .4byte 0x020243E8
+_08065D5C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3623,7 +3623,7 @@ _08065D5C: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065D78: .4byte 0x020243E8
+_08065D78: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3636,7 +3636,7 @@ _08065D78: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065D94: .4byte 0x020243E8
+_08065D94: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3649,7 +3649,7 @@ _08065D94: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065DB0: .4byte 0x020243E8
+_08065DB0: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3662,7 +3662,7 @@ _08065DB0: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065DCC: .4byte 0x020243E8
+_08065DCC: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3675,7 +3675,7 @@ _08065DCC: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065DE8: .4byte 0x020243E8
+_08065DE8: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3688,7 +3688,7 @@ _08065DE8: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065E04: .4byte 0x020243E8
+_08065E04: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3701,7 +3701,7 @@ _08065E04: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065E20: .4byte 0x020243E8
+_08065E20: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3714,7 +3714,7 @@ _08065E20: .4byte 0x020243E8
 	bl SetMonData
 	b .LSetLinkOpponentMonData_Case13_14_15_16
 	.align 2, 0
-_08065E3C: .4byte 0x020243E8
+_08065E3C: .4byte gEnemyParty
 .LSetLinkOpponentMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3735,7 +3735,7 @@ _08065E3C: .4byte 0x020243E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08065E64: .4byte 0x020243E8
+_08065E64: .4byte gEnemyParty
 	thumb_func_end SetLinkOpponentMonData
 
 	thumb_func_start LinkOpponentHandleSetRawMonData
@@ -3794,7 +3794,7 @@ _08065EC0:
 _08065ECC: .4byte gBattlerPartyIndexes
 _08065ED0: .4byte gActiveBattler
 _08065ED4: .4byte gBattleBufferA
-_08065ED8: .4byte 0x020243E8
+_08065ED8: .4byte gEnemyParty
 	thumb_func_end LinkOpponentHandleSetRawMonData
 
 	thumb_func_start LinkOpponentHandleLoadMonSprite
@@ -3938,7 +3938,7 @@ LinkOpponentHandleLoadMonSprite: @ 0x08065EDC
 	.align 2, 0
 _08066004: .4byte gBattlerPartyIndexes
 _08066008: .4byte gActiveBattler
-_0806600C: .4byte 0x020243E8
+_0806600C: .4byte gEnemyParty
 _08066010: .4byte 0x02024640
 _08066014: .4byte gBattlerSpriteIds
 _08066018: .4byte 0x020205AC
@@ -4158,7 +4158,7 @@ LinkOpponentStartSendOutAnim: @ 0x08066078
 	.align 2, 0
 _080661E0: .4byte gBattlerPartyIndexes
 _080661E4: .4byte gBattleBufferA
-_080661E8: .4byte 0x020243E8
+_080661E8: .4byte gEnemyParty
 _080661EC: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _080661F0: .4byte 0x03005ADC
 _080661F4: .4byte 0x02024640
@@ -5549,7 +5549,7 @@ _08066CFC: .4byte gBattleBufferA
 _08066D00: .4byte gActiveBattler
 _08066D04: .4byte 0x00007FFF
 _08066D08: .4byte gBattlerPartyIndexes
-_08066D0C: .4byte 0x020243E8
+_08066D0C: .4byte gEnemyParty
 _08066D10: .4byte 0x03005AD0
 _08066D14:
 	ldr r1, _08066D5C
@@ -5588,7 +5588,7 @@ _08066D3E:
 	bx r0
 	.align 2, 0
 _08066D5C: .4byte gBattlerPartyIndexes
-_08066D60: .4byte 0x020243E8
+_08066D60: .4byte gEnemyParty
 _08066D64: .4byte 0x03005AD0
 _08066D68: .4byte 0x03005AC0
 _08066D6C: .4byte gActiveBattler
@@ -5654,7 +5654,7 @@ _08066DD4:
 _08066DDC: .4byte gActiveBattler
 _08066DE0: .4byte 0x03005AD0
 _08066DE4: .4byte gBattlerPartyIndexes
-_08066DE8: .4byte 0x020243E8
+_08066DE8: .4byte gEnemyParty
 _08066DEC: .4byte gBattleSpritesDataPtr
 _08066DF0: .4byte 0x03005AC0
 _08066DF4: .4byte LinkOpponentCompleteOnFinishedStatusAnimation
@@ -6044,7 +6044,7 @@ LinkOpponentHandleFaintingCry: @ 0x0806707C
 	.align 2, 0
 _080670AC: .4byte gBattlerPartyIndexes
 _080670B0: .4byte gActiveBattler
-_080670B4: .4byte 0x020243E8
+_080670B4: .4byte gEnemyParty
 	thumb_func_end LinkOpponentHandleFaintingCry
 
 	thumb_func_start LinkOpponentHandleIntroSlide

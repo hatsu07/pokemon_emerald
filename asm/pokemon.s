@@ -94,7 +94,7 @@ _080676FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806770C: .4byte 0x02024190
+_0806770C: .4byte gPlayerParty
 	thumb_func_end ZeroPlayerPartyMons
 
 	thumb_func_start ZeroEnemyPartyMons
@@ -114,7 +114,7 @@ _0806771A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806772C: .4byte 0x020243E8
+_0806772C: .4byte gEnemyParty
 	thumb_func_end ZeroEnemyPartyMons
 
 	thumb_func_start CreateMon
@@ -1987,7 +1987,7 @@ _08068674:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08068684: .4byte 0x02024190
+_08068684: .4byte gPlayerParty
 	thumb_func_end SetDeoxysStats
 
 	thumb_func_start GetUnionRoomTrainerPic
@@ -2139,7 +2139,7 @@ _080687A0:
 _080687A8: .4byte 0x02037280
 _080687AC: .4byte 0x02037282
 _080687B0: .4byte 0x02037284
-_080687B4: .4byte 0x020243E8
+_080687B4: .4byte gEnemyParty
 	thumb_func_end CreateObedientEnemyMon
 
 	thumb_func_start CalculateBoxMonChecksum
@@ -3062,7 +3062,7 @@ _08068EC4:
 	movs r0, #0
 	b _08068F44
 	.align 2, 0
-_08068EDC: .4byte 0x0202418C
+_08068EDC: .4byte sLearningMoveTableID
 _08068EE0: .4byte gLevelUpLearnsets
 _08068EE4: .4byte 0x0000FFFF
 _08068EE8:
@@ -3125,7 +3125,7 @@ _08068F44:
 	bx r1
 	.align 2, 0
 _08068F54: .4byte gLevelUpLearnsets
-_08068F58: .4byte 0x0202418C
+_08068F58: .4byte sLearningMoveTableID
 _08068F5C: .4byte gMoveToLearn
 _08068F60: .4byte 0x000001FF
 	thumb_func_end MonTryLearningNewMove
@@ -7278,8 +7278,8 @@ _0806AF0E:
 	movs r0, #0
 	b _0806AF52
 	.align 2, 0
-_0806AF40: .4byte 0x02024190
-_0806AF44: .4byte 0x0202418D
+_0806AF40: .4byte gPlayerParty
+_0806AF44: .4byte gPlayerPartyCount
 _0806AF48:
 	adds r0, r6, #0
 	bl SendMonToPC
@@ -7380,7 +7380,7 @@ CalculatePlayerPartyCount: @ 0x0806B004
 	strb r1, [r0]
 	b _0806B01C
 	.align 2, 0
-_0806B010: .4byte 0x0202418D
+_0806B010: .4byte gPlayerPartyCount
 _0806B014:
 	ldrb r0, [r4]
 	adds r0, #1
@@ -7407,7 +7407,7 @@ _0806B03A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806B044: .4byte 0x02024190
+_0806B044: .4byte gPlayerParty
 	thumb_func_end CalculatePlayerPartyCount
 
 	thumb_func_start CalculateEnemyPartyCount
@@ -7418,7 +7418,7 @@ CalculateEnemyPartyCount: @ 0x0806B048
 	strb r1, [r0]
 	b _0806B060
 	.align 2, 0
-_0806B054: .4byte 0x0202418E
+_0806B054: .4byte gEnemyPartyCount
 _0806B058:
 	ldrb r0, [r4]
 	adds r0, #1
@@ -7445,7 +7445,7 @@ _0806B07E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806B088: .4byte 0x020243E8
+_0806B088: .4byte gEnemyParty
 	thumb_func_end CalculateEnemyPartyCount
 
 	thumb_func_start GetMonsStateToDoubles
@@ -7504,8 +7504,8 @@ _0806B0F0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806B0F8: .4byte 0x0202418D
-_0806B0FC: .4byte 0x02024190
+_0806B0F8: .4byte gPlayerPartyCount
+_0806B0FC: .4byte gPlayerParty
 	thumb_func_end GetMonsStateToDoubles
 
 	thumb_func_start GetMonsStateToDoubles_2
@@ -7546,7 +7546,7 @@ _0806B138:
 	movs r0, #1
 	b _0806B154
 	.align 2, 0
-_0806B148: .4byte 0x02024190
+_0806B148: .4byte gPlayerParty
 _0806B14C:
 	movs r0, #0
 	cmp r6, #1
@@ -7763,7 +7763,7 @@ _0806B2D2:
 	bx r0
 	.align 2, 0
 _0806B2EC: .4byte gBattleResources
-_0806B2F0: .4byte 0x020243E8
+_0806B2F0: .4byte gEnemyParty
 _0806B2F4: .4byte gBattleMoves + 4
 	thumb_func_end CreateSecretBaseEnemyParty
 
@@ -7848,7 +7848,7 @@ _0806B37C:
 	movs r0, #0
 	b _0806B3A6
 	.align 2, 0
-_0806B394: .4byte 0x02024190
+_0806B394: .4byte gPlayerParty
 _0806B398:
 	adds r4, #1
 	cmp r4, #5
@@ -8368,7 +8368,7 @@ _0806B776:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806B7AC: .4byte 0x02024190
+_0806B7AC: .4byte gPlayerParty
 _0806B7B0: .4byte gBattleMons
 _0806B7B4: .4byte 0xFFFFFC1F
 _0806B7B8: .4byte 0xFFF07FFF
@@ -12722,7 +12722,7 @@ _0806D91E:
 	ands r0, r2
 	b _0806D92A
 	.align 2, 0
-_0806D924: .4byte 0x02024190
+_0806D924: .4byte gPlayerParty
 _0806D928:
 	subs r0, r2, r7
 _0806D92A:
@@ -12749,7 +12749,7 @@ _0806D946:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806D954: .4byte 0x02024190
+_0806D954: .4byte gPlayerParty
 	thumb_func_end UpdatePartyPokerusTime
 
 	thumb_func_start PartySpreadPokerus
@@ -14335,8 +14335,8 @@ _0806E552:
 	.align 2, 0
 _0806E578: .4byte 0x02022C90
 _0806E57C: .4byte 0x00302008
-_0806E580: .4byte 0x020243E8
-_0806E584: .4byte 0x02024190
+_0806E580: .4byte gEnemyParty
+_0806E584: .4byte gPlayerParty
 _0806E588: .4byte 0x02036FB8
 _0806E58C: .4byte sAlteringCaveWildMonHeldItems + 2
 _0806E590:
@@ -14348,7 +14348,7 @@ _0806E590:
 	lsls r2, r4, #3
 	b _0806E5F2
 	.align 2, 0
-_0806E5A0: .4byte 0x020243E8
+_0806E5A0: .4byte gEnemyParty
 _0806E5A4:
 	ldr r0, _0806E5B0
 	lsls r2, r4, #3
@@ -14357,7 +14357,7 @@ _0806E5A4:
 	ldr r1, _0806E5B4
 	b _0806E5F8
 	.align 2, 0
-_0806E5B0: .4byte 0x020243E8
+_0806E5B0: .4byte gEnemyParty
 _0806E5B4: .4byte gSpeciesInfoItemRareFieldBase
 _0806E5B8:
 	ldr r0, _0806E5E0
@@ -14381,7 +14381,7 @@ _0806E5B8:
 	b _0806E5FA
 	.align 2, 0
 _0806E5E0: .4byte gSpeciesInfo
-_0806E5E4: .4byte 0x020243E8
+_0806E5E4: .4byte gEnemyParty
 _0806E5E8:
 	cmp r6, r8
 	blo _0806E61C
@@ -14399,7 +14399,7 @@ _0806E5FA:
 	bl SetMonData
 	b _0806E61C
 	.align 2, 0
-_0806E604: .4byte 0x020243E8
+_0806E604: .4byte gEnemyParty
 _0806E608: .4byte gSpeciesInfoItemCommonFieldBase
 _0806E60C:
 	ldr r0, _0806E628
@@ -14416,7 +14416,7 @@ _0806E61C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E628: .4byte 0x020243E8
+_0806E628: .4byte gEnemyParty
 _0806E62C: .4byte gSpeciesInfoItemRareFieldBase
 	thumb_func_end SetWildMonHeldItem
 

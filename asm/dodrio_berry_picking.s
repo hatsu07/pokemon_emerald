@@ -84,7 +84,7 @@ _080247B8: .4byte 0x00003330
 _080247BC: .4byte 0x000032CC
 _080247C0: .4byte 0x000031A0
 _080247C4: .4byte 0x0000318C
-_080247C8: .4byte 0x02024190
+_080247C8: .4byte gPlayerParty
 _080247CC: .4byte Task_StartDodrioGame
 _080247D0: .4byte CB2_DodrioGame
 _080247D4: .4byte 0x0000021E
@@ -6514,7 +6514,7 @@ _08027822:
 	b _08027860
 	.align 2, 0
 _0802784C: .4byte 0x02037290
-_08027850: .4byte 0x02024190
+_08027850: .4byte gPlayerParty
 _08027854:
 	adds r5, #1
 	cmp r5, #5

@@ -320,14 +320,14 @@ _08036864:
 _08036880: .4byte CB2_HandleStartBattle
 _08036884: .4byte 0x02022C90
 _08036888: .4byte 0x01000002
-_0803688C: .4byte 0x020243E8
+_0803688C: .4byte gEnemyParty
 _08036890: .4byte 0x0203886A
 _08036894: .4byte 0x0203886C
 _08036898: .4byte 0x03002360
 _0803689C: .4byte 0x00000439
 _080368A0: .4byte 0x03005AF0
 _080368A4: .4byte 0x00000CA9
-_080368A8: .4byte 0x02024190
+_080368A8: .4byte gPlayerParty
 _080368AC: .4byte gBattleCommunication
 	thumb_func_end CB2_InitBattleInternal
 
@@ -442,7 +442,7 @@ _08036942:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08036988: .4byte 0x02024190
+_08036988: .4byte gPlayerParty
 _0803698C: .4byte gBattleStruct
 _08036990: .4byte 0x00000183
 _08036994: .4byte 0x000008D2
@@ -1287,7 +1287,7 @@ _08037038:
 	ldr r1, _08037050
 	b _08037262
 	.align 2, 0
-_0803704C: .4byte 0x02024190
+_0803704C: .4byte gPlayerParty
 _08037050: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case4:
 	bl GetBlockReceivedStatus
@@ -1307,7 +1307,7 @@ _08037062:
 	ldr r1, _08037080
 	b _08037262
 	.align 2, 0
-_08037078: .4byte 0x020243E8
+_08037078: .4byte gEnemyParty
 _0803707C: .4byte 0x0202207C
 _08037080: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case7:
@@ -1326,7 +1326,7 @@ _08037090:
 	ldr r1, _080370A8
 	b _08037262
 	.align 2, 0
-_080370A4: .4byte 0x02024258
+_080370A4: .4byte gPlayerParty + 200
 _080370A8: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case8:
 	bl GetBlockReceivedStatus
@@ -1346,7 +1346,7 @@ _080370BA:
 	ldr r1, _080370D8
 	b _08037262
 	.align 2, 0
-_080370D0: .4byte 0x020244B0
+_080370D0: .4byte gEnemyParty + 200
 _080370D4: .4byte 0x0202207C
 _080370D8: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case11:
@@ -1365,7 +1365,7 @@ _080370E8:
 	ldr r1, _08037100
 	b _08037262
 	.align 2, 0
-_080370FC: .4byte 0x02024320
+_080370FC: .4byte gPlayerParty + 400
 _08037100: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case12:
 	bl GetBlockReceivedStatus
@@ -1385,7 +1385,7 @@ _08037112:
 	ldr r1, _08037130
 	b _08037262
 	.align 2, 0
-_08037128: .4byte 0x02024578
+_08037128: .4byte gEnemyParty + 400
 _0803712C: .4byte 0x0202207C
 _08037130: .4byte gBattleCommunication
 .LCB2_HandleStartBattle_Case15:
@@ -1764,7 +1764,7 @@ _0803747E:
 	bl SendBlock
 	b _08037702
 	.align 2, 0
-_08037488: .4byte 0x02024190
+_08037488: .4byte gPlayerParty
 .LCB2_HandleStartMultiPartnerBattle_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -1800,7 +1800,7 @@ _0803749A:
 	b _08037702
 	.align 2, 0
 _080374D4: .4byte 0x020226A0
-_080374D8: .4byte 0x02024190
+_080374D8: .4byte gPlayerParty
 _080374DC: .4byte 0x0202207C
 _080374E0:
 	ldr r4, _08037500
@@ -1819,7 +1819,7 @@ _080374E0:
 	movs r2, #0xc8
 	b _080376FE
 	.align 2, 0
-_08037500: .4byte 0x02024190
+_08037500: .4byte gPlayerParty
 _08037504: .4byte 0x0202207C
 .LCB2_HandleStartMultiPartnerBattle_Case5:
 	bl IsLinkTaskFinished
@@ -1836,7 +1836,7 @@ _08037514:
 	bl SendBlock
 	b _08037702
 	.align 2, 0
-_08037528: .4byte 0x02024258
+_08037528: .4byte gPlayerParty + 200
 .LCB2_HandleStartMultiPartnerBattle_Case6:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -1872,7 +1872,7 @@ _0803753A:
 	b _08037702
 	.align 2, 0
 _08037574: .4byte 0x020226A0
-_08037578: .4byte 0x02024258
+_08037578: .4byte gPlayerParty + 200
 _0803757C: .4byte 0x0202207C
 _08037580:
 	ldr r4, _080375A0
@@ -1891,7 +1891,7 @@ _08037580:
 	movs r2, #0x64
 	b _080376FE
 	.align 2, 0
-_080375A0: .4byte 0x02024258
+_080375A0: .4byte gPlayerParty + 200
 _080375A4: .4byte 0x0202207C
 .LCB2_HandleStartMultiPartnerBattle_Case7:
 	bl IsLinkTaskFinished
@@ -1906,7 +1906,7 @@ _080375B4:
 	ldr r1, _080375C0
 	b _0803747E
 	.align 2, 0
-_080375C0: .4byte 0x020243E8
+_080375C0: .4byte gEnemyParty
 .LCB2_HandleStartMultiPartnerBattle_Case8:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -1927,7 +1927,7 @@ _080375E2:
 	movs r2, #0xc8
 	b _080376FE
 	.align 2, 0
-_080375EC: .4byte 0x020243E8
+_080375EC: .4byte gEnemyParty
 _080375F0: .4byte 0x0202207C
 .LCB2_HandleStartMultiPartnerBattle_Case9:
 	bl IsLinkTaskFinished
@@ -1942,7 +1942,7 @@ _08037600:
 	ldr r1, _0803760C
 	b _0803747E
 	.align 2, 0
-_0803760C: .4byte 0x020244B0
+_0803760C: .4byte gEnemyParty + 200
 .LCB2_HandleStartMultiPartnerBattle_Case10:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -1961,7 +1961,7 @@ _0803761E:
 	movs r2, #0xc8
 	b _080376FE
 	.align 2, 0
-_08037634: .4byte 0x020244B0
+_08037634: .4byte gEnemyParty + 200
 _08037638: .4byte 0x0202207C
 .LCB2_HandleStartMultiPartnerBattle_Case11:
 	bl IsLinkTaskFinished
@@ -1976,7 +1976,7 @@ _08037648:
 	ldr r1, _08037654
 	b _0803747E
 	.align 2, 0
-_08037654: .4byte 0x02024578
+_08037654: .4byte gEnemyParty + 400
 .LCB2_HandleStartMultiPartnerBattle_Case12:
 	bl GetBlockReceivedStatus
 	movs r1, #3
@@ -1993,7 +1993,7 @@ _08037654: .4byte 0x02024578
 	movs r2, #0xc8
 	b _080376FE
 	.align 2, 0
-_0803767C: .4byte 0x02024578
+_0803767C: .4byte gEnemyParty + 400
 _08037680: .4byte 0x0202207C
 .LCB2_HandleStartMultiPartnerBattle_Case13:
 	bl InitBattleControllers
@@ -2183,7 +2183,7 @@ _08037786:
 	bx r0
 	.align 2, 0
 _08037820: .4byte gMultiPartnerParty
-_08037824: .4byte 0x02024190
+_08037824: .4byte gPlayerParty
 _08037828: .4byte sMultiPartnerPartyBuffer
 	thumb_func_end SetMultiPartnerMenuParty
 
@@ -2825,7 +2825,7 @@ _08037D82:
 	b _08038082
 	.align 2, 0
 _08037D94: .4byte gBattleCommunication
-_08037D98: .4byte 0x02024190
+_08037D98: .4byte gPlayerParty
 .LCB2_HandleStartMultiBattle_Case4:
 	bl GetBlockReceivedStatus
 	movs r1, #0xf
@@ -2865,12 +2865,12 @@ _08037DE0:
 	ldr r0, _08037DE4
 	b _08037E60
 	.align 2, 0
-_08037DE4: .4byte 0x02024190
+_08037DE4: .4byte gPlayerParty
 _08037DE8:
 	ldr r0, _08037DEC
 	b _08037E60
 	.align 2, 0
-_08037DEC: .4byte 0x020242BC
+_08037DEC: .4byte gPlayerParty + 300
 _08037DF0:
 	ldr r2, _08037E10
 	adds r0, r5, r2
@@ -2915,12 +2915,12 @@ _08037E38:
 	ldr r0, _08037E3C
 	b _08037E60
 	.align 2, 0
-_08037E3C: .4byte 0x02024190
+_08037E3C: .4byte gPlayerParty
 _08037E40:
 	ldr r0, _08037E44
 	b _08037E60
 	.align 2, 0
-_08037E44: .4byte 0x020242BC
+_08037E44: .4byte gPlayerParty + 300
 _08037E48:
 	adds r0, r5, r2
 	ldrh r0, [r0, #0x18]
@@ -2942,7 +2942,7 @@ _08037E60:
 	bl memcpy
 	b _08037E7A
 	.align 2, 0
-_08037E6C: .4byte 0x020243E8
+_08037E6C: .4byte gEnemyParty
 _08037E70:
 	ldr r0, _08037E8C
 	adds r1, r4, #0
@@ -2958,7 +2958,7 @@ _08037E7A:
 	ble _08037DBC
 	b _08038082
 	.align 2, 0
-_08037E8C: .4byte 0x02024514
+_08037E8C: .4byte gEnemyParty + 300
 .LCB2_HandleStartMultiBattle_Case5:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -2974,7 +2974,7 @@ _08037E9C:
 	bl SendBlock
 	b _08038082
 	.align 2, 0
-_08037EB0: .4byte 0x02024258
+_08037EB0: .4byte gPlayerParty + 200
 .LCB2_HandleStartMultiBattle_Case6:
 	bl GetBlockReceivedStatus
 	movs r1, #0xf
@@ -3014,12 +3014,12 @@ _08037EF8:
 	ldr r0, _08037EFC
 	b _08037F78
 	.align 2, 0
-_08037EFC: .4byte 0x02024258
+_08037EFC: .4byte gPlayerParty + 200
 _08037F00:
 	ldr r0, _08037F04
 	b _08037F78
 	.align 2, 0
-_08037F04: .4byte 0x02024384
+_08037F04: .4byte gPlayerParty + 500
 _08037F08:
 	ldr r2, _08037F28
 	adds r0, r5, r2
@@ -3064,12 +3064,12 @@ _08037F50:
 	ldr r0, _08037F54
 	b _08037F78
 	.align 2, 0
-_08037F54: .4byte 0x02024258
+_08037F54: .4byte gPlayerParty + 200
 _08037F58:
 	ldr r0, _08037F5C
 	b _08037F78
 	.align 2, 0
-_08037F5C: .4byte 0x02024384
+_08037F5C: .4byte gPlayerParty + 500
 _08037F60:
 	adds r0, r5, r2
 	ldrh r0, [r0, #0x18]
@@ -3091,7 +3091,7 @@ _08037F78:
 	bl memcpy
 	b _08037F92
 	.align 2, 0
-_08037F84: .4byte 0x020244B0
+_08037F84: .4byte gEnemyParty + 200
 _08037F88:
 	ldr r0, _08037FA4
 	adds r1, r4, #0
@@ -3107,7 +3107,7 @@ _08037F92:
 	ble _08037ED4
 	b _08038082
 	.align 2, 0
-_08037FA4: .4byte 0x020245DC
+_08037FA4: .4byte gEnemyParty + 500
 .LCB2_HandleStartMultiBattle_Case7:
 	bl InitBattleControllers
 	bl RecordedBattle_SetTrainerInfo
@@ -4246,8 +4246,8 @@ _080388A4:
 	str r1, [sp, #8]
 	b _080388C0
 	.align 2, 0
-_080388B0: .4byte 0x020243E8
-_080388B4: .4byte 0x02024190
+_080388B0: .4byte gEnemyParty
+_080388B4: .4byte gPlayerParty
 _080388B8:
 	ldr r2, _08038A0C
 	str r2, [sp, #4]
@@ -4424,8 +4424,8 @@ _080389DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08038A0C: .4byte 0x02024190
-_08038A10: .4byte 0x020243E8
+_08038A0C: .4byte gPlayerParty
+_08038A10: .4byte gEnemyParty
 _08038A14: .4byte 0x03005B60
 	thumb_func_end BufferPartyVsScreenHealth_AtEnd
 
@@ -5838,7 +5838,7 @@ _080395A4:
 	b _0803961E
 	.align 2, 0
 _0803960C: .4byte gBattlerPartyIndexes
-_08039610: .4byte 0x020243E8
+_08039610: .4byte gEnemyParty
 _08039614:
 	movs r1, #0xce
 	lsls r1, r1, #1
@@ -6977,7 +6977,7 @@ _08039E98: .4byte gBattleMoveDamage
 _08039E9C: .4byte gIntroSlideFlags
 _08039EA0: .4byte 0x03005AB4
 _08039EA4: .4byte gAbsentBattlerFlags
-_08039EA8: .4byte 0x020243E8
+_08039EA8: .4byte gEnemyParty
 _08039EAC: .4byte gBattleCommunication
 _08039EB0: .4byte gBattleStruct
 _08039EB4: .4byte gSpeciesInfo
@@ -8593,7 +8593,7 @@ _0803AB92:
 	.align 2, 0
 _0803ABA0: .4byte 0x063F0902
 _0803ABA4: .4byte gBattlerPartyIndexes
-_0803ABA8: .4byte 0x020243E8
+_0803ABA8: .4byte gEnemyParty
 _0803ABAC: .4byte 0x03005A70
 _0803ABB0: .4byte 0x02022C90
 _0803ABB4: .4byte gActiveBattler
@@ -8653,7 +8653,7 @@ _0803AC14:
 	.align 2, 0
 _0803AC1C: .4byte gBattleControllerExecFlags
 _0803AC20: .4byte 0x02022C90
-_0803AC24: .4byte 0x020243E8
+_0803AC24: .4byte gEnemyParty
 _0803AC28: .4byte 0x0000FFFF
 _0803AC2C:
 	adds r0, r4, #0
@@ -8708,7 +8708,7 @@ _0803AC90:
 	b _0803ACB6
 	.align 2, 0
 _0803AC98: .4byte gActiveBattler
-_0803AC9C: .4byte 0x02024190
+_0803AC9C: .4byte gPlayerParty
 _0803ACA0: .4byte 0x0000FFFF
 _0803ACA4:
 	adds r0, r4, #0
@@ -8770,7 +8770,7 @@ _0803AD1C:
 	movs r0, #0
 	b _0803AD3E
 	.align 2, 0
-_0803AD24: .4byte 0x02024190
+_0803AD24: .4byte gPlayerParty
 _0803AD28: .4byte 0x0000FFFF
 _0803AD2C:
 	adds r0, r4, #0
@@ -14197,7 +14197,7 @@ _0803D99C: .4byte 0x023F0B92
 _0803D9A0: .4byte gActiveBattler
 _0803D9A4: .4byte gBattlersCount
 _0803D9A8: .4byte gBattlerPartyIndexes
-_0803D9AC: .4byte 0x02024190
+_0803D9AC: .4byte gPlayerParty
 _0803D9B0: .4byte 0x03005A70
 _0803D9B4:
 	ldrb r0, [r5]
@@ -14394,7 +14394,7 @@ _0803DB02:
 	.align 2, 0
 _0803DB4C: .4byte 0x03005AB4
 _0803DB50: .4byte gBitTable
-_0803DB54: .4byte 0x02024190
+_0803DB54: .4byte gPlayerParty
 _0803DB58: .4byte 0x03005A64
 _0803DB5C: .4byte WaitForEvoSceneToFinish
 _0803DB60:
@@ -14508,14 +14508,14 @@ _0803DC2C:
 	bx r0
 	.align 2, 0
 _0803DC34: .4byte 0x02022C90
-_0803DC38: .4byte 0x02024190
+_0803DC38: .4byte gPlayerParty
 _0803DC3C: .4byte 0x030031C4
 _0803DC40: .4byte 0x02037290
 _0803DC44: .4byte gBattleOutcome
 _0803DC48: .4byte 0x03002360
 _0803DC4C: .4byte 0x00000439
 _0803DC50: .4byte 0x03005A60
-_0803DC54: .4byte 0x020243E8
+_0803DC54: .4byte gEnemyParty
 	thumb_func_end ReturnFromBattleToOverworld
 
 	thumb_func_start RunBattleScriptCommands_PopCallbacksStack

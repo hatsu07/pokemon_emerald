@@ -1995,7 +1995,7 @@ GetLeadMonFriendshipScore: @ 0x08138C74
 	movs r0, #6
 	b _08138CEE
 	.align 2, 0
-_08138C98: .4byte 0x02024190
+_08138C98: .4byte gPlayerParty
 _08138C9C:
 	adds r0, r4, #0
 	movs r1, #0x20
@@ -2547,7 +2547,7 @@ CheckLeadMonCool: @ 0x08139074
 	movs r0, #1
 	b _0813909A
 	.align 2, 0
-_08139094: .4byte 0x02024190
+_08139094: .4byte gPlayerParty
 _08139098:
 	movs r0, #0
 _0813909A:
@@ -2573,7 +2573,7 @@ CheckLeadMonBeauty: @ 0x081390A0
 	movs r0, #1
 	b _081390C6
 	.align 2, 0
-_081390C0: .4byte 0x02024190
+_081390C0: .4byte gPlayerParty
 _081390C4:
 	movs r0, #0
 _081390C6:
@@ -2599,7 +2599,7 @@ CheckLeadMonCute: @ 0x081390CC
 	movs r0, #1
 	b _081390F2
 	.align 2, 0
-_081390EC: .4byte 0x02024190
+_081390EC: .4byte gPlayerParty
 _081390F0:
 	movs r0, #0
 _081390F2:
@@ -2625,7 +2625,7 @@ CheckLeadMonSmart: @ 0x081390F8
 	movs r0, #1
 	b _0813911E
 	.align 2, 0
-_08139118: .4byte 0x02024190
+_08139118: .4byte gPlayerParty
 _0813911C:
 	movs r0, #0
 _0813911E:
@@ -2651,7 +2651,7 @@ CheckLeadMonTough: @ 0x08139124
 	movs r0, #1
 	b _0813914A
 	.align 2, 0
-_08139144: .4byte 0x02024190
+_08139144: .4byte gPlayerParty
 _08139148:
 	movs r0, #0
 _0813914A:
@@ -2702,7 +2702,7 @@ _08139198:
 	b _081391BA
 	.align 2, 0
 _081391A0: .4byte gSpeciesInfo
-_081391A4: .4byte 0x02024190
+_081391A4: .4byte gPlayerParty
 _081391A8: .4byte 0x02037290
 _081391AC:
 	adds r0, r5, #1
@@ -2802,7 +2802,7 @@ GetPokeblockNameByMonNature: @ 0x08139240
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08139268: .4byte 0x02024190
+_08139268: .4byte gPlayerParty
 _0813926C: .4byte 0x02021C40
 	thumb_func_end GetPokeblockNameByMonNature
 
@@ -3007,7 +3007,7 @@ LeadMonHasEffortRibbon: @ 0x081393B8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081393DC: .4byte 0x02024190
+_081393DC: .4byte gPlayerParty
 	thumb_func_end LeadMonHasEffortRibbon
 
 	thumb_func_start GiveLeadMonEffortRibbon
@@ -3048,7 +3048,7 @@ _08139426:
 	bx r0
 	.align 2, 0
 _08139430: .4byte 0x0000089B
-_08139434: .4byte 0x02024190
+_08139434: .4byte gPlayerParty
 	thumb_func_end GiveLeadMonEffortRibbon
 
 	thumb_func_start Special_AreLeadMonEVsMaxedOut
@@ -3069,7 +3069,7 @@ Special_AreLeadMonEVsMaxedOut: @ 0x08139438
 	movs r0, #0
 	b _08139466
 	.align 2, 0
-_0813945C: .4byte 0x02024190
+_0813945C: .4byte gPlayerParty
 _08139460: .4byte 0x01FD0000
 _08139464:
 	movs r0, #1
@@ -3188,7 +3188,7 @@ PutZigzagoonInPlayerParty: @ 0x081394DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139544: .4byte 0x02024190
+_08139544: .4byte gPlayerParty
 	thumb_func_end PutZigzagoonInPlayerParty
 
 	thumb_func_start IsStarterInParty
@@ -3221,7 +3221,7 @@ _0813956A:
 	b _08139598
 	.align 2, 0
 _08139584: .4byte 0x00004023
-_08139588: .4byte 0x02024190
+_08139588: .4byte gPlayerParty
 _0813958C:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -3260,7 +3260,7 @@ IsPokerusInParty: @ 0x081395B0
 	movs r0, #1
 	b _081395CA
 	.align 2, 0
-_081395C4: .4byte 0x02024190
+_081395C4: .4byte gPlayerParty
 _081395C8:
 	movs r0, #0
 _081395CA:
@@ -3454,7 +3454,7 @@ _08139708:
 	adds r0, r5, #0
 	b _08139748
 	.align 2, 0
-_08139738: .4byte 0x02024190
+_08139738: .4byte gPlayerParty
 _0813973C:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -3488,7 +3488,7 @@ ScriptGetPartyMonSpecies: @ 0x08139750
 	bx r1
 	.align 2, 0
 _08139770: .4byte 0x02037280
-_08139774: .4byte 0x02024190
+_08139774: .4byte gPlayerParty
 	thumb_func_end ScriptGetPartyMonSpecies
 
 	thumb_func_start TryInitBattleTowerAwardManObjectEvent
@@ -3576,7 +3576,7 @@ MonOTNameMatchesPlayer: @ 0x081397E0
 	b _0813981E
 	.align 2, 0
 _0813980C: .4byte 0x02037280
-_08139810: .4byte 0x02024190
+_08139810: .4byte gPlayerParty
 _08139814: .4byte 0x02021C40
 _08139818: .4byte 0x03005AF0
 _0813981C:
@@ -3788,7 +3788,7 @@ _08139990:
 	movs r0, #1
 	b _081399B8
 	.align 2, 0
-_081399A8: .4byte 0x02024190
+_081399A8: .4byte gPlayerParty
 _081399AC:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -4419,7 +4419,7 @@ _08139E64:
 	b _08139EA8
 	.align 2, 0
 _08139E7C: .4byte 0x02037280
-_08139E80: .4byte 0x02024190
+_08139E80: .4byte gPlayerParty
 _08139E84: .4byte 0x02037282
 _08139E88: .4byte 0x02037284
 _08139E8C: .4byte 0x02037286
@@ -5628,7 +5628,7 @@ _0813A7CE:
 	bx r0
 	.align 2, 0
 _0813A7F0: .4byte 0x02037280
-_0813A7F4: .4byte 0x02024190
+_0813A7F4: .4byte gPlayerParty
 _0813A7F8: .4byte gFieldSpecialsData_08592A9C
 	thumb_func_end ShowNatureGirlMessage
 

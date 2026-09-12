@@ -102,7 +102,7 @@ _08074E90:
 	b _08074ECA
 	.align 2, 0
 _08074EB4: .4byte gBattlerPartyIndexes
-_08074EB8: .4byte 0x020243E8
+_08074EB8: .4byte gEnemyParty
 _08074EBC:
 	ldr r1, _08074F38
 	lsls r0, r5, #1
@@ -165,7 +165,7 @@ _08074ECA:
 	b _08074F9A
 	.align 2, 0
 _08074F38: .4byte gBattlerPartyIndexes
-_08074F3C: .4byte 0x02024190
+_08074F3C: .4byte gPlayerParty
 _08074F40: .4byte gBallSpriteTemplates
 _08074F44: .4byte 0x020205AC
 _08074F48: .4byte gBattlerTarget
@@ -1227,7 +1227,7 @@ _080757B4: .4byte HandleBallAnimEnd
 _080757B8: .4byte 0x03002360
 _080757BC: .4byte 0x00000439
 _080757C0: .4byte gBattlerPartyIndexes
-_080757C4: .4byte 0x020243E8
+_080757C4: .4byte gEnemyParty
 _080757C8:
 	ldr r0, _08075840
 	lsls r2, r5, #1
@@ -1287,7 +1287,7 @@ _08075808:
 	b _0807585E
 	.align 2, 0
 _08075840: .4byte gBattlerPartyIndexes
-_08075844: .4byte 0x02024190
+_08075844: .4byte gPlayerParty
 _08075848: .4byte gBattleSpritesDataPtr
 _0807584C: .4byte 0x02022C90
 _08075850: .4byte 0x030074D0
@@ -2972,7 +2972,7 @@ GetBattlerPokeballItemId: @ 0x0807651C
 	b _08076556
 	.align 2, 0
 _08076540: .4byte gBattlerPartyIndexes
-_08076544: .4byte 0x020243E8
+_08076544: .4byte gEnemyParty
 _08076548:
 	ldr r1, _08076568
 	lsls r0, r4, #1
@@ -2992,6 +2992,6 @@ _08076556:
 	bx r1
 	.align 2, 0
 _08076568: .4byte gBattlerPartyIndexes
-_0807656C: .4byte 0x02024190
+_0807656C: .4byte gPlayerParty
 	thumb_func_end GetBattlerPokeballItemId
 

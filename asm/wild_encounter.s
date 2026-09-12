@@ -584,7 +584,7 @@ _080B4420:
 	adds r0, r6, #0
 	b _080B4448
 	.align 2, 0
-_080B4434: .4byte 0x02024190
+_080B4434: .4byte gPlayerParty
 _080B4438:
 	cmp r4, #0
 	beq _080B4442
@@ -774,7 +774,7 @@ _080B4566:
 	bl GetMonData
 	b _080B45AC
 	.align 2, 0
-_080B459C: .4byte 0x02024190
+_080B459C: .4byte gPlayerParty
 _080B45A0:
 	ldrb r0, [r4]
 	b _080B45B6
@@ -864,7 +864,7 @@ _080B45F0:
 	b _080B465A
 	.align 2, 0
 _080B4650: .4byte gSpeciesInfo
-_080B4654: .4byte 0x02024190
+_080B4654: .4byte gPlayerParty
 _080B4658:
 	movs r4, #0xfe
 _080B465A:
@@ -883,7 +883,7 @@ _080B465A:
 	bl CreateMonWithGenderNatureLetter
 	b _080B4698
 	.align 2, 0
-_080B467C: .4byte 0x020243E8
+_080B467C: .4byte gEnemyParty
 _080B4680:
 	bl PickWildMonNature
 	lsls r0, r0, #0x18
@@ -901,7 +901,7 @@ _080B4698:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B46A0: .4byte 0x020243E8
+_080B46A0: .4byte gEnemyParty
 	thumb_func_end CreateWildMon
 
 	thumb_func_start TryGenerateWildMon
@@ -1106,7 +1106,7 @@ _080B481E:
 _080B4824: .4byte 0x03005AEC
 _080B4828: .4byte 0x00002B90
 _080B482C: .4byte 0x00002B98
-_080B4830: .4byte 0x020243E8
+_080B4830: .4byte gEnemyParty
 	thumb_func_end SetUpMassOutbreakEncounter
 
 	thumb_func_start DoMassOutbreakEncounterTest
@@ -1238,7 +1238,7 @@ _080B48F2:
 	lsrs r0, r0, #2
 	b _080B496C
 	.align 2, 0
-_080B4934: .4byte 0x02024190
+_080B4934: .4byte gPlayerParty
 _080B4938: .4byte 0x02036FB8
 _080B493C: .4byte 0x00000169
 _080B4940:
@@ -2157,7 +2157,7 @@ _080B506A:
 	b _080B5084
 	.align 2, 0
 _080B5070: .4byte 0x00004021
-_080B5074: .4byte 0x02024190
+_080B5074: .4byte gPlayerParty
 _080B5078:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -2213,7 +2213,7 @@ _080B50B2:
 	movs r0, #0
 	b _080B50E2
 	.align 2, 0
-_080B50DC: .4byte 0x02024190
+_080B50DC: .4byte gPlayerParty
 _080B50E0:
 	movs r0, #1
 _080B50E2:
@@ -2367,7 +2367,7 @@ TryGetAbilityInfluencedWildMonIndex: @ 0x080B51A8
 	lsrs r0, r0, #0x18
 	b _080B51FE
 	.align 2, 0
-_080B51F8: .4byte 0x02024190
+_080B51F8: .4byte gPlayerParty
 _080B51FC:
 	movs r0, #0
 _080B51FE:
@@ -2432,5 +2432,5 @@ _080B5264:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B526C: .4byte 0x02024190
+_080B526C: .4byte gPlayerParty
 	thumb_func_end ApplyCleanseTagEncounterRateMod

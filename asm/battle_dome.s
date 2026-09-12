@@ -1470,7 +1470,7 @@ _0818F248: .4byte 0x00000D25
 _0818F24C: .4byte gBitTable
 _0818F250: .4byte gSpeciesInfo
 _0818F254: .4byte 0x00000CAA
-_0818F258: .4byte 0x02024190
+_0818F258: .4byte gPlayerParty
 _0818F25C:
 	b _0818F27A
 _0818F25E:
@@ -2029,7 +2029,7 @@ InitDomeOpponentParty: @ 0x0818F67C
 	bx r0
 	.align 2, 0
 _0818F6C0: .4byte 0x0203CA3C
-_0818F6C4: .4byte 0x02024190
+_0818F6C4: .4byte gPlayerParty
 _0818F6C8: .4byte 0x0203CA40
 _0818F6CC: .4byte 0x0203886A
 	thumb_func_end InitDomeOpponentParty
@@ -2203,7 +2203,7 @@ _0818F7D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818F824: .4byte 0x020243E8
+_0818F824: .4byte gEnemyParty
 _0818F828: .4byte 0x03005AF0
 _0818F82C: .4byte 0x00000D64
 _0818F830: .4byte 0x0203B958
@@ -2448,7 +2448,7 @@ _0818F9BC:
 	.align 2, 0
 _0818FA08: .4byte 0x00000D64
 _0818FA0C: .4byte 0x0203B958
-_0818FA10: .4byte 0x02024190
+_0818FA10: .4byte gPlayerParty
 	thumb_func_end SelectOpponentMons_Good
 
 	thumb_func_start SelectOpponentMons_Bad
@@ -2574,7 +2574,7 @@ _0818FAB8:
 	.align 2, 0
 _0818FB04: .4byte 0x00000D64
 _0818FB08: .4byte 0x0203B958
-_0818FB0C: .4byte 0x02024190
+_0818FB0C: .4byte gPlayerParty
 	thumb_func_end SelectOpponentMons_Bad
 
 	thumb_func_start SelectOpponentMonsFromParty
@@ -12455,7 +12455,7 @@ _08194A00:
 	bx r0
 	.align 2, 0
 _08194A3C: .4byte 0x03005AEC
-_08194A40: .4byte 0x02024190
+_08194A40: .4byte gPlayerParty
 	thumb_func_end RestoreDomePlayerParty
 
 	thumb_func_start RestoreDomePlayerPartyHeldItems
@@ -12509,7 +12509,7 @@ _08194AA0: .4byte 0x03005AEC
 _08194AA4: .4byte 0x03005AF0
 _08194AA8: .4byte 0x0203CBC4
 _08194AAC: .4byte 0x00000CAA
-_08194AB0: .4byte 0x02024190
+_08194AB0: .4byte gPlayerParty
 	thumb_func_end RestoreDomePlayerPartyHeldItems
 
 	thumb_func_start GetDomeBrainTrainerPicId

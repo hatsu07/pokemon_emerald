@@ -2404,7 +2404,7 @@ _0819B41E:
 	.align 2, 0
 _0819B4A4: .4byte 0x03001278
 _0819B4A8: .4byte 0x03005AF0
-_0819B4AC: .4byte 0x02024190
+_0819B4AC: .4byte gPlayerParty
 _0819B4B0: .4byte 0x00000E74
 _0819B4B4: .4byte 0x00000E79
 _0819B4B8: .4byte 0x00000E78
@@ -4572,9 +4572,9 @@ CopySwappedMonData: @ 0x0819C4F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819C5D8: .4byte 0x02024190
+_0819C5D8: .4byte gPlayerParty
 _0819C5DC: .4byte 0x03001280
-_0819C5E0: .4byte 0x020243E8
+_0819C5E0: .4byte gEnemyParty
 _0819C5E4: .4byte 0x03005AF0
 _0819C5E8: .4byte 0x00000E78
 _0819C5EC: .4byte 0x00000E74
@@ -4693,7 +4693,7 @@ _0819C6D8:
 	.align 2, 0
 _0819C6E0: .4byte 0x03001280
 _0819C6E4: .4byte 0x020373B4
-_0819C6E8: .4byte 0x02024190
+_0819C6E8: .4byte gPlayerParty
 _0819C6EC: .4byte CB2_InitSwapScreen
 	thumb_func_end Task_FromSwapScreenToSummaryScreen
 
@@ -8953,7 +8953,7 @@ _0819E8BC:
 	ldr r1, _0819E8CC
 	b _0819E8D6
 	.align 2, 0
-_0819E8CC: .4byte 0x02024190
+_0819E8CC: .4byte gPlayerParty
 _0819E8D0:
 	movs r0, #0x64
 	muls r0, r2, r0
@@ -8999,7 +8999,7 @@ _0819E924:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E92C: .4byte 0x020243E8
+_0819E92C: .4byte gEnemyParty
 _0819E930: .4byte 0x02021C7C
 _0819E934: .4byte gSpeciesNames
 _0819E938: .4byte gBattleFactoryScreenData_085DC1D1
@@ -9437,7 +9437,7 @@ _0819ECB8:
 	ldr r1, _0819ECC8
 	b _0819ECD2
 	.align 2, 0
-_0819ECC8: .4byte 0x02024190
+_0819ECC8: .4byte gPlayerParty
 _0819ECCC:
 	movs r0, #0x64
 	muls r0, r2, r0
@@ -9483,7 +9483,7 @@ _0819ED20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819ED28: .4byte 0x020243E8
+_0819ED28: .4byte gEnemyParty
 _0819ED2C: .4byte 0x02021C7C
 _0819ED30: .4byte gSpeciesNames
 _0819ED34: .4byte gBattleFactoryScreenData_085DC1D1
@@ -9565,7 +9565,7 @@ _0819EDD0:
 	ldr r1, _0819EDE0
 	b _0819EDEA
 	.align 2, 0
-_0819EDE0: .4byte 0x02024190
+_0819EDE0: .4byte gPlayerParty
 _0819EDE4:
 	movs r0, #0x64
 	muls r0, r2, r0
@@ -9611,7 +9611,7 @@ _0819EE38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819EE40: .4byte 0x020243E8
+_0819EE40: .4byte gEnemyParty
 _0819EE44: .4byte 0x02021C7C
 _0819EE48: .4byte gSpeciesNames
 _0819EE4C: .4byte gBattleFactoryScreenData_085DC1D1
@@ -9648,7 +9648,7 @@ _0819EE78:
 	ldr r1, _0819EE90
 	b _0819EE9A
 	.align 2, 0
-_0819EE90: .4byte 0x02024190
+_0819EE90: .4byte gPlayerParty
 _0819EE94:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -9724,7 +9724,7 @@ _0819EF20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819EF28: .4byte 0x020243E8
+_0819EF28: .4byte gEnemyParty
 _0819EF2C: .4byte gPokedexEntries
 _0819EF30: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 	thumb_func_end Swap_PrintMonCategory
@@ -10202,7 +10202,7 @@ Swap_ShowSummaryMonSprite: @ 0x0819F1F0
 _0819F2D0: .4byte gBattleFactoryScreenData_085DC09C
 _0819F2D4: .4byte 0x03001280
 _0819F2D8: .4byte 0x020205AC
-_0819F2DC: .4byte 0x02024190
+_0819F2DC: .4byte gPlayerParty
 _0819F2E0: .4byte 0x0000FFFF
 	thumb_func_end Swap_ShowSummaryMonSprite
 
@@ -10439,9 +10439,9 @@ _0819F4A4:
 	movs r0, #1
 	b _0819F4E4
 	.align 2, 0
-_0819F4CC: .4byte 0x020243E8
+_0819F4CC: .4byte gEnemyParty
 _0819F4D0: .4byte 0x03001280
-_0819F4D4: .4byte 0x02024190
+_0819F4D4: .4byte gPlayerParty
 _0819F4D8:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -10839,7 +10839,7 @@ Swap_ShowMonSprite: @ 0x0819F7CC
 	b _0819F7F4
 	.align 2, 0
 _0819F7E4: .4byte 0x03001280
-_0819F7E8: .4byte 0x02024190
+_0819F7E8: .4byte gPlayerParty
 _0819F7EC:
 	ldrb r1, [r1, #3]
 	movs r0, #0x64
@@ -10908,7 +10908,7 @@ _0819F7F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819F878: .4byte 0x020243E8
+_0819F878: .4byte gEnemyParty
 _0819F87C: .4byte 0x0000FFFF
 _0819F880: .4byte 0x03001280
 _0819F884: .4byte 0x020205AC

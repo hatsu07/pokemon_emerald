@@ -283,7 +283,7 @@ LaunchAnimationTaskForBackSprite: @ 0x0817F440
 _0817F4A0: .4byte Task_HandleMonAnimation
 _0817F4A4: .4byte 0x03005B60
 _0817F4A8: .4byte gBattlerPartyIndexes
-_0817F4AC: .4byte 0x02024190
+_0817F4AC: .4byte gPlayerParty
 _0817F4B0: .4byte gBackAnimNatureModTable
 _0817F4B4: .4byte gBackAnimSetToAnimIds
 	thumb_func_end LaunchAnimationTaskForBackSprite

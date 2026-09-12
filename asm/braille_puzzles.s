@@ -119,8 +119,8 @@ CheckRelicanthWailord: @ 0x08179564
 	movs r0, #1
 	b _081795AE
 	.align 2, 0
-_081795A0: .4byte 0x02024190
-_081795A4: .4byte 0x0202418D
+_081795A0: .4byte gPlayerParty
+_081795A4: .4byte gPlayerPartyCount
 _081795A8: .4byte 0x0000017D
 _081795AC:
 	movs r0, #0

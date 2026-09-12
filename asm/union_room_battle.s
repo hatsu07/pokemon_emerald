@@ -2173,8 +2173,8 @@ _0801A5F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801A628: .4byte 0x02024190
-_0801A62C: .4byte 0x020243E8
+_0801A628: .4byte gPlayerParty
+_0801A62C: .4byte gEnemyParty
 _0801A630: .4byte 0x0203CBC4
 _0801A634: .4byte 0x0203886A
 _0801A638: .4byte CB2_InitBattle

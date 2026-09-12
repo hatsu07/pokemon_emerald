@@ -1725,7 +1725,7 @@ _080C95A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C95AC: .4byte 0x0202418D
+_080C95AC: .4byte gPlayerPartyCount
 _080C95B0: .4byte 0x020399A8
 _080C95B4: .4byte Cb_ChangeScreen
 	thumb_func_end Cb_OnCloseBoxPressed
@@ -1867,7 +1867,7 @@ _080C96D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C96E0: .4byte 0x0202418D
+_080C96E0: .4byte gPlayerPartyCount
 _080C96E4: .4byte 0x020399A8
 _080C96E8: .4byte Cb_ChangeScreen
 	thumb_func_end Cb_OnBPressed
@@ -2013,7 +2013,7 @@ GiveChosenBagItem: @ 0x080C97E0
 	.align 2, 0
 _080C9814: .4byte 0x0203CB48
 _080C9818: .4byte 0x020399AC
-_080C981C: .4byte 0x02024190
+_080C981C: .4byte gPlayerParty
 _080C9820:
 	adds r0, r1, #0
 	movs r1, #0xc
@@ -3378,7 +3378,7 @@ _080CA2DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA308: .4byte 0x02024190
+_080CA308: .4byte gPlayerParty
 	thumb_func_end SetPartySlotTilemaps
 
 	thumb_func_start SetPartySlotTilemap
@@ -5173,7 +5173,7 @@ _080CB0A4:
 	lsrs r7, r0, #0x10
 	b _080CB118
 	.align 2, 0
-_080CB100: .4byte 0x02024190
+_080CB100: .4byte gPlayerParty
 _080CB104: .4byte 0x020399A8
 _080CB108:
 	ldr r0, _080CB1BC
@@ -5273,7 +5273,7 @@ _080CB1B0:
 	bx r0
 	.align 2, 0
 _080CB1BC: .4byte 0x020399A8
-_080CB1C0: .4byte 0x02024190
+_080CB1C0: .4byte gPlayerParty
 	thumb_func_end CreatePartyMonsSprites
 
 	thumb_func_start CompactPartySprites
@@ -8900,7 +8900,7 @@ GetSpeciesAtCursorPosition: @ 0x080CCD80
 	.align 2, 0
 _080CCDA8: .4byte 0x02039A18
 _080CCDAC: .4byte 0x02039A19
-_080CCDB0: .4byte 0x02024190
+_080CCDB0: .4byte gPlayerParty
 _080CCDB4:
 	ldr r0, _080CCDC4
 	ldrb r0, [r0]
@@ -10348,7 +10348,7 @@ SetMovedMonData: @ 0x080CD894
 	.align 2, 0
 _080CD8C0: .4byte 0x020399A8
 _080CD8C4: .4byte 0x000020A4
-_080CD8C8: .4byte 0x02024190
+_080CD8C8: .4byte gPlayerParty
 _080CD8CC: .4byte 0x02039A19
 _080CD8D0:
 	ldr r0, _080CD8F8
@@ -10397,7 +10397,7 @@ SetPlacedMonData: @ 0x080CD908
 	bl memcpy
 	b _080CD954
 	.align 2, 0
-_080CD930: .4byte 0x02024190
+_080CD930: .4byte gPlayerParty
 _080CD934: .4byte 0x020399A8
 _080CD938: .4byte 0x000020A4
 _080CD93C:
@@ -10436,7 +10436,7 @@ PurgeMonOrBoxMon: @ 0x080CD964
 	bl ZeroMonData
 	b _080CD988
 	.align 2, 0
-_080CD980: .4byte 0x02024190
+_080CD980: .4byte gPlayerParty
 _080CD984:
 	bl ZeroBoxMonAt
 _080CD988:
@@ -10467,7 +10467,7 @@ SetShiftedMonData: @ 0x080CD98C
 	.align 2, 0
 _080CD9B4: .4byte 0x020399A8
 _080CD9B8: .4byte 0x00002108
-_080CD9BC: .4byte 0x02024190
+_080CD9BC: .4byte gPlayerParty
 _080CD9C0:
 	ldr r0, _080CDA04
 	ldr r2, [r0]
@@ -10853,7 +10853,7 @@ _080CDC94:
 _080CDCC8: .4byte 0x02039A18
 _080CDCCC: .4byte 0x020399A8
 _080CDCD0: .4byte 0x00002108
-_080CDCD4: .4byte 0x02024190
+_080CDCD4: .4byte gPlayerParty
 _080CDCD8: .4byte 0x02039A19
 _080CDCDC: .4byte 0x00002170
 _080CDCE0:
@@ -10970,7 +10970,7 @@ _080CDDC4:
 	b _080CDDF4
 	.align 2, 0
 _080CDDC8: .4byte 0x02039A1A
-_080CDDCC: .4byte 0x02024190
+_080CDDCC: .4byte gPlayerParty
 _080CDDD0:
 	movs r6, #0
 _080CDDD2:
@@ -11093,7 +11093,7 @@ _080CDE82:
 	.align 2, 0
 _080CDEAC: .4byte 0x00002170
 _080CDEB0: .4byte 0x00002171
-_080CDEB4: .4byte 0x02024190
+_080CDEB4: .4byte gPlayerParty
 _080CDEB8: .4byte 0x00002176
 _080CDEBC: .4byte 0x00002174
 _080CDEC0: .4byte 0x020399A8
@@ -11369,7 +11369,7 @@ _080CE0B4:
 _080CE0F0: .4byte 0x02039A18
 _080CE0F4: .4byte 0x020399A8
 _080CE0F8: .4byte 0x0000218C
-_080CE0FC: .4byte 0x02024190
+_080CE0FC: .4byte gPlayerParty
 _080CE100: .4byte 0x02039A19
 _080CE104: .4byte 0x00002187
 _080CE108: .4byte 0x00002186
@@ -11478,7 +11478,7 @@ _080CE1CC:
 	b _080CE1E6
 	.align 2, 0
 _080CE1D4: .4byte 0x0000FFFF
-_080CE1D8: .4byte 0x02024190
+_080CE1D8: .4byte gPlayerParty
 _080CE1DC:
 	lsls r0, r7, #0x10
 	asrs r0, r0, #0x10
@@ -11516,7 +11516,7 @@ _080CE20E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CE220: .4byte 0x02024190
+_080CE220: .4byte gPlayerParty
 	thumb_func_end CompactPartySlots
 
 	thumb_func_start SetMonMarkings
@@ -11582,7 +11582,7 @@ _080CE298:
 	.align 2, 0
 _080CE2A0: .4byte 0x02039A18
 _080CE2A4: .4byte 0x02039A19
-_080CE2A8: .4byte 0x02024190
+_080CE2A8: .4byte gPlayerParty
 	thumb_func_end SetMonMarkings
 
 	thumb_func_start CanMovePartyMon
@@ -11795,7 +11795,7 @@ _080CE406:
 	b _080CE44C
 	.align 2, 0
 _080CE424: .4byte 0x02039A19
-_080CE428: .4byte 0x02024190
+_080CE428: .4byte gPlayerParty
 _080CE42C:
 	movs r0, #0
 	movs r1, #2
@@ -16284,7 +16284,7 @@ _080D06E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D06EC: .4byte 0x02024190
+_080D06EC: .4byte gPlayerParty
 	thumb_func_end TryLoadItemIconAtPos
 
 	thumb_func_start TryHideItemIconAtPos
@@ -16394,7 +16394,7 @@ _080D07C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D07C8: .4byte 0x02024190
+_080D07C8: .4byte gPlayerParty
 _080D07CC: .4byte 0x020399A8
 _080D07D0: .4byte 0x00000CE6
 _080D07D4: .4byte 0x00002234
@@ -16548,7 +16548,7 @@ _080D090A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0918: .4byte 0x02024190
+_080D0918: .4byte gPlayerParty
 _080D091C: .4byte 0x00002234
 	thumb_func_end Item_SwitchMonsWithMoving
 
@@ -16618,7 +16618,7 @@ _080D09A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D09AC: .4byte 0x02024190
+_080D09AC: .4byte gPlayerParty
 _080D09B0: .4byte 0x00002234
 	thumb_func_end Item_GiveMovingToMon
 
@@ -16682,7 +16682,7 @@ _080D0A28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0A30: .4byte 0x02024190
+_080D0A30: .4byte gPlayerParty
 	thumb_func_end Item_TakeMons
 
 	thumb_func_start MoveItemFromCursorToBag

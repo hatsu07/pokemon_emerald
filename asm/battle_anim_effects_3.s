@@ -6027,7 +6027,7 @@ _0815CE54:
 _0815CEC4: .4byte 0x020380D6
 _0815CEC8: .4byte gBattlerPartyIndexes
 _0815CECC: .4byte 0x020380D7
-_0815CED0: .4byte 0x02024190
+_0815CED0: .4byte gPlayerParty
 _0815CED4: .4byte gBattleSpritesDataPtr
 _0815CED8:
 	ldrb r0, [r4]
@@ -6044,7 +6044,7 @@ _0815CEE6:
 	lsrs r6, r0, #0x10
 	b _0815CEFA
 	.align 2, 0
-_0815CEF4: .4byte 0x020243E8
+_0815CEF4: .4byte gEnemyParty
 _0815CEF8:
 	ldrh r6, [r1, #2]
 _0815CEFA:
@@ -6101,9 +6101,9 @@ _0815CF00:
 	.align 2, 0
 _0815CF64: .4byte gBattlerPartyIndexes
 _0815CF68: .4byte 0x020380D7
-_0815CF6C: .4byte 0x020243E8
+_0815CF6C: .4byte gEnemyParty
 _0815CF70: .4byte gBattleSpritesDataPtr
-_0815CF74: .4byte 0x02024190
+_0815CF74: .4byte gPlayerParty
 _0815CF78:
 	ldrb r0, [r4]
 	lsls r0, r0, #1
@@ -11610,7 +11610,7 @@ _0815F960:
 	.align 2, 0
 _0815F9C4: .4byte 0x020380D6
 _0815F9C8: .4byte gBattlerPartyIndexes
-_0815F9CC: .4byte 0x02024190
+_0815F9CC: .4byte gPlayerParty
 _0815F9D0: .4byte gBattleSpritesDataPtr
 _0815F9D4:
 	ldrh r6, [r1, #2]
@@ -11678,7 +11678,7 @@ _0815FA00:
 	b _0815FA66
 	.align 2, 0
 _0815FA58: .4byte gBattlerPartyIndexes
-_0815FA5C: .4byte 0x020243E8
+_0815FA5C: .4byte gEnemyParty
 _0815FA60: .4byte gBattleSpritesDataPtr
 _0815FA64:
 	ldrh r6, [r1, #2]

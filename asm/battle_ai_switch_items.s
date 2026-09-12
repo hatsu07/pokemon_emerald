@@ -292,8 +292,8 @@ _08062A12:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08062A24: .4byte 0x020243E8
-_08062A28: .4byte 0x02024190
+_08062A24: .4byte gEnemyParty
+_08062A28: .4byte gPlayerParty
 _08062A2C: .4byte gBattlerPartyIndexes
 _08062A30: .4byte gActiveBattler
 _08062A34: .4byte gBattleMons
@@ -568,8 +568,8 @@ _08062BD4:
 	ldrb r0, [r0, #0x17]
 	b _08062C76
 	.align 2, 0
-_08062C58: .4byte 0x020243E8
-_08062C5C: .4byte 0x02024190
+_08062C58: .4byte gEnemyParty
+_08062C5C: .4byte gPlayerParty
 _08062C60: .4byte gSpeciesInfo
 _08062C64: .4byte gBattlerPartyIndexes
 _08062C68: .4byte gBattleStruct
@@ -1109,8 +1109,8 @@ _08063090:
 	b _080631CA
 	.align 2, 0
 _08063094: .4byte gActiveBattler
-_08063098: .4byte 0x020243E8
-_0806309C: .4byte 0x02024190
+_08063098: .4byte gEnemyParty
+_0806309C: .4byte gPlayerParty
 _080630A0:
 	movs r0, #0x64
 	muls r0, r6, r0
@@ -1563,8 +1563,8 @@ _08063436:
 	b _08063452
 	.align 2, 0
 _0806343C: .4byte gActiveBattler
-_08063440: .4byte 0x020243E8
-_08063444: .4byte 0x02024190
+_08063440: .4byte gEnemyParty
+_08063444: .4byte gPlayerParty
 _08063448: .4byte gBattlerPartyIndexes
 _0806344C: .4byte gBattleStruct
 _08063450:
@@ -1644,8 +1644,8 @@ _080634A6:
 	b _0806350C
 	.align 2, 0
 _080634E0: .4byte gActiveBattler
-_080634E4: .4byte 0x020243E8
-_080634E8: .4byte 0x02024190
+_080634E4: .4byte gEnemyParty
+_080634E8: .4byte gPlayerParty
 _080634EC: .4byte 0x02022C90
 _080634F0: .4byte gBattleStruct
 _080634F4:
@@ -2121,8 +2121,8 @@ _080637E4:
 	b _080638CA
 	.align 2, 0
 _0806389C: .4byte gActiveBattler
-_080638A0: .4byte 0x020243E8
-_080638A4: .4byte 0x02024190
+_080638A0: .4byte gEnemyParty
+_080638A4: .4byte gPlayerParty
 _080638A8: .4byte gBitTable
 _080638AC: .4byte gBattlerPartyIndexes
 _080638B0: .4byte gBattleStruct
@@ -2525,8 +2525,8 @@ _08063B9A:
 	.align 2, 0
 _08063BAC: .4byte 0x02022C90
 _08063BB0: .4byte gActiveBattler
-_08063BB4: .4byte 0x020243E8
-_08063BB8: .4byte 0x02024190
+_08063BB4: .4byte gEnemyParty
+_08063BB8: .4byte gPlayerParty
 _08063BBC: .4byte gBattleResources
 _08063BC0: .4byte gItemEffectTable
 _08063BC4: .4byte 0x03005AEC

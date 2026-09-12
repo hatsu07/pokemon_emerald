@@ -249,8 +249,8 @@ AddHatchedMonToParty: @ 0x08070ED0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070F84: .4byte 0x02024190
-_08070F88: .4byte 0x020243E8
+_08070F84: .4byte gPlayerParty
+_08070F88: .4byte gEnemyParty
 _08070F8C: .4byte 0x02021C40
 	thumb_func_end AddHatchedMonToParty
 
@@ -385,7 +385,7 @@ _08071082:
 	beq _080710E0
 	b _0807111A
 	.align 2, 0
-_0807108C: .4byte 0x02024190
+_0807108C: .4byte gPlayerParty
 _08071090:
 	adds r0, r5, #0
 	movs r1, #0xb
@@ -782,7 +782,7 @@ EggHatchSetMonNickname: @ 0x08071400
 	bx r0
 	.align 2, 0
 _0807142C: .4byte 0x02037280
-_08071430: .4byte 0x02024190
+_08071430: .4byte gPlayerParty
 _08071434: .4byte 0x02021C68
 _08071438: .4byte 0x03000DE0
 _0807143C: .4byte CB2_ReturnToField
@@ -992,7 +992,7 @@ _080715C0:
 	.align 2, 0
 _080715F0: .4byte 0x020205AC
 _080715F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080715F8: .4byte 0x02024190
+_080715F8: .4byte gPlayerParty
 .LCB2_EggHatch_1_Case4:
 	ldr r2, _08071620
 	ldr r3, [r5]
@@ -1051,7 +1051,7 @@ _08071624: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	bl CopyWindowToVram
 	b _08071816
 	.align 2, 0
-_08071678: .4byte 0x02024190
+_08071678: .4byte gPlayerParty
 _0807167C: .4byte 0x02021C40
 _08071680: .4byte 0x02021C7C
 _08071684: .4byte gText_HatchedFromEgg
@@ -1096,7 +1096,7 @@ _080716A6:
 	ldr r1, [r5]
 	b _080717D8
 	.align 2, 0
-_080716DC: .4byte 0x02024190
+_080716DC: .4byte gPlayerParty
 _080716E0: .4byte 0x02021C40
 _080716E4: .4byte 0x02021C7C
 _080716E8: .4byte gText_NicknameHatchPrompt
@@ -1196,7 +1196,7 @@ _0807174C:
 	b _08071816
 	.align 2, 0
 _080717B4: .4byte 0x03000DE0
-_080717B8: .4byte 0x02024190
+_080717B8: .4byte gPlayerParty
 _080717BC: .4byte 0x02021C68
 _080717C0: .4byte EggHatchSetMonNickname
 .LCB2_EggHatch_1_Case11:
@@ -1404,7 +1404,7 @@ SpriteCB_Egg_2: @ 0x08071900
 	.align 2, 0
 _0807195C: .4byte SpriteCB_Egg_3
 _08071960: .4byte 0x03000DE0
-_08071964: .4byte 0x02024190
+_08071964: .4byte gPlayerParty
 _08071968: .4byte 0x020205AC
 _0807196C:
 	ldrh r0, [r4, #0x30]
@@ -1862,7 +1862,7 @@ _08071CD4:
 	movs r0, #2
 	b _08071CE8
 	.align 2, 0
-_08071CD8: .4byte 0x02024190
+_08071CD8: .4byte gPlayerParty
 _08071CDC:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18

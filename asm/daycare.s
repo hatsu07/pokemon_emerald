@@ -260,7 +260,7 @@ StoreSelectedPokemonInDaycare: @ 0x0806F670
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806F694: .4byte 0x02024190
+_0806F694: .4byte gPlayerParty
 _0806F698: .4byte 0x03005AEC
 _0806F69C: .4byte 0x00003030
 	thumb_func_end StoreSelectedPokemonInDaycare
@@ -426,7 +426,7 @@ _0806F7CC:
 	bx r1
 	.align 2, 0
 _0806F7EC: .4byte 0x02021C40
-_0806F7F0: .4byte 0x02024190
+_0806F7F0: .4byte gPlayerParty
 	thumb_func_end TakeSelectedPokemonFromDaycare
 
 	thumb_func_start TakeSelectedPokemonMonFromDaycareShiftSlots
@@ -1981,7 +1981,7 @@ _08070370:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080703A8: .4byte 0x02024190
+_080703A8: .4byte gPlayerParty
 	thumb_func_end _GiveEggFromDaycare
 
 	thumb_func_start CreateEgg
@@ -2237,8 +2237,8 @@ _08070584:
 	b _080705C2
 	.align 2, 0
 _080705B4: .4byte 0x0000FFFF
-_080705B8: .4byte 0x0202418D
-_080705BC: .4byte 0x02024190
+_080705B8: .4byte gPlayerPartyCount
+_080705BC: .4byte gPlayerParty
 _080705C0:
 	subs r0, r1, #1
 _080705C2:
@@ -2270,7 +2270,7 @@ _080705EA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080705F4: .4byte 0x0202418D
+_080705F4: .4byte gPlayerPartyCount
 	thumb_func_end _DoEggActions_CheckHatch
 
 	thumb_func_start ShouldEggHatch
@@ -2370,7 +2370,7 @@ GetSelectedMonNickAndSpecies: @ 0x08070680
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080706B4: .4byte 0x02024190
+_080706B4: .4byte gPlayerParty
 _080706B8: .4byte 0x02021C40
 	thumb_func_end GetSelectedMonNickAndSpecies
 

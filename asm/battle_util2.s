@@ -274,7 +274,7 @@ _08056D5A:
 	.align 2, 0
 _08056D9C: .4byte gBattleMons
 _08056DA0: .4byte gBattlerPartyIndexes
-_08056DA4: .4byte 0x02024190
+_08056DA4: .4byte gPlayerParty
 _08056DA8:
 	ldr r1, _08056DC0
 	lsls r0, r5, #1
@@ -289,7 +289,7 @@ _08056DA8:
 	b _08056DDE
 	.align 2, 0
 _08056DC0: .4byte gBattlerPartyIndexes
-_08056DC4: .4byte 0x02024190
+_08056DC4: .4byte gPlayerParty
 _08056DC8:
 	ldr r1, _08056DE4
 	lsls r0, r5, #1
@@ -307,7 +307,7 @@ _08056DDE:
 	bx r0
 	.align 2, 0
 _08056DE4: .4byte gBattlerPartyIndexes
-_08056DE8: .4byte 0x02024190
+_08056DE8: .4byte gPlayerParty
 	thumb_func_end AdjustFriendshipOnBattleFaint
 
 	thumb_func_start SwitchPartyOrderInGameMulti

@@ -3516,7 +3516,7 @@ _081C6310:
 	strh r0, [r1]
 	b _081C63DE
 	.align 2, 0
-_081C6388: .4byte 0x02024190
+_081C6388: .4byte gPlayerParty
 _081C638C: .4byte 0x03005AF0
 _081C6390: .4byte 0x00000CA9
 _081C6394: .4byte 0x00000E2C

@@ -123,7 +123,7 @@ _080325E4: .4byte nullsub_21
 _080325E8: .4byte gBattlerPositions
 _080325EC: .4byte gBattleControllerExecFlags
 _080325F0: .4byte 0x02022C90
-_080325F4: .4byte 0x020243E8
+_080325F4: .4byte gEnemyParty
 _080325F8: .4byte gUnusedFirstBattleVar1
 _080325FC: .4byte gUnusedFirstBattleVar2
 	thumb_func_end SetUpBattleVarsAndBirchZigzagoon
@@ -1293,7 +1293,7 @@ _08032F20:
 	b _08032F42
 	.align 2, 0
 _08032F38: .4byte gBattlerPositions
-_08032F3C: .4byte 0x02024190
+_08032F3C: .4byte gPlayerParty
 _08032F40:
 	ldr r0, _08032F80
 _08032F42:
@@ -1325,7 +1325,7 @@ _08032F42:
 	strh r5, [r0]
 	b _08033010
 	.align 2, 0
-_08032F80: .4byte 0x020243E8
+_08032F80: .4byte gEnemyParty
 _08032F84: .4byte gBattlerPartyIndexes
 _08032F88:
 	mov r0, sb
@@ -1345,7 +1345,7 @@ _08032F88:
 	movs r1, #0xb
 	b _08032FC4
 	.align 2, 0
-_08032FAC: .4byte 0x02024190
+_08032FAC: .4byte gPlayerParty
 _08032FB0:
 	ldr r0, _08033000
 	adds r4, r7, r0
@@ -1384,7 +1384,7 @@ _08032FC4:
 	strh r5, [r0]
 	b _08033010
 	.align 2, 0
-_08033000: .4byte 0x020243E8
+_08033000: .4byte gEnemyParty
 _08033004: .4byte gBattlerPartyIndexes
 _08033008:
 	adds r7, #0x64

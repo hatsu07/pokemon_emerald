@@ -2332,7 +2332,7 @@ GetWaterSpoutPowerForAnim: @ 0x08108BD4
 	.align 2, 0
 _08108BF8: .4byte 0x020380D6
 _08108BFC: .4byte gBattlerPartyIndexes
-_08108C00: .4byte 0x02024190
+_08108C00: .4byte gPlayerParty
 _08108C04:
 	adds r0, r2, #0
 	b _08108C4A
@@ -2376,7 +2376,7 @@ _08108C4A:
 	bx r1
 	.align 2, 0
 _08108C50: .4byte gBattlerPartyIndexes
-_08108C54: .4byte 0x020243E8
+_08108C54: .4byte gEnemyParty
 	thumb_func_end GetWaterSpoutPowerForAnim
 
 	thumb_func_start CreateWaterSpoutLaunchDroplets

@@ -1105,7 +1105,7 @@ _081A75F4:
 	b _081A7650
 	.align 2, 0
 _081A7610: .4byte 0x0300128C
-_081A7614: .4byte 0x02024190
+_081A7614: .4byte gPlayerParty
 _081A7618:
 	ldr r1, _081A7620
 	movs r0, #1
@@ -1211,7 +1211,7 @@ _081A76D6:
 	bx r1
 	.align 2, 0
 _081A76E8: .4byte 0x03001289
-_081A76EC: .4byte 0x02024190
+_081A76EC: .4byte gPlayerParty
 _081A76F0: .4byte 0x0300128C
 	thumb_func_end TryInflictRandomStatus
 
@@ -1273,7 +1273,7 @@ _081A7758:
 	movs r0, #1
 	b _081A7766
 	.align 2, 0
-_081A7760: .4byte 0x02024190
+_081A7760: .4byte gPlayerParty
 _081A7764:
 	movs r0, #0
 _081A7766:
@@ -1570,7 +1570,7 @@ _081A7988:
 _081A798C: .4byte 0x03005AF0
 _081A7990: .4byte 0x00000CA9
 _081A7994: .4byte sWildMons
-_081A7998: .4byte 0x020243E8
+_081A7998: .4byte gEnemyParty
 _081A799C:
 	lsls r0, r6, #2
 	ldr r2, [sp, #4]
@@ -1679,7 +1679,7 @@ _081A7A62:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A7A74: .4byte 0x020243E8
+_081A7A74: .4byte gEnemyParty
 _081A7A78: .4byte gSpeciesInfo
 _081A7A7C: .4byte gExperienceTables
 	thumb_func_end TryGenerateBattlePikeWildMon
@@ -2088,7 +2088,7 @@ _081A7D30:
 	mov sl, r0
 	b _081A7DC8
 	.align 2, 0
-_081A7D78: .4byte 0x02024190
+_081A7D78: .4byte gPlayerParty
 _081A7D7C:
 	adds r0, r7, #0
 	movs r1, #0x15
@@ -2163,7 +2163,7 @@ _081A7DFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7E0C: .4byte 0x02024190
+_081A7E0C: .4byte gPlayerParty
 	thumb_func_end TryHealMons
 
 	thumb_func_start GetInBattlePike
@@ -2808,7 +2808,7 @@ _081A82EE:
 	movs r0, #1
 	b _081A830A
 	.align 2, 0
-_081A8304: .4byte 0x02024190
+_081A8304: .4byte gPlayerParty
 _081A8308:
 	movs r0, #0
 _081A830A:
@@ -3024,7 +3024,7 @@ _081A8454:
 	b _081A84B2
 	.align 2, 0
 _081A84A4: .4byte 0x02037290
-_081A84A8: .4byte 0x02024190
+_081A84A8: .4byte gPlayerParty
 _081A84AC:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -3261,7 +3261,7 @@ _081A8656:
 	movs r0, #0
 	b _081A8686
 	.align 2, 0
-_081A8680: .4byte 0x02024190
+_081A8680: .4byte gPlayerParty
 _081A8684:
 	movs r0, #1
 _081A8686:

@@ -4011,7 +4011,7 @@ OpenMarkingsMenu: @ 0x081CC850
 	.align 2, 0
 _081CC8A8: .4byte 0x00006786
 _081CC8AC: .4byte 0x00006783
-_081CC8B0: .4byte 0x02024190
+_081CC8B0: .4byte gPlayerParty
 _081CC8B4:
 	adds r0, r2, #0
 	adds r1, r3, #0
@@ -4724,7 +4724,7 @@ _081CCDD0:
 	lsrs r6, r0, #0x18
 	b _081CCE3E
 	.align 2, 0
-_081CCE1C: .4byte 0x02024190
+_081CCE1C: .4byte gPlayerParty
 _081CCE20:
 	mov r0, r8
 	mov r1, sb
@@ -5139,7 +5139,7 @@ _081CD124:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CD150: .4byte 0x02024190
+_081CD150: .4byte gPlayerParty
 _081CD154: .4byte 0x0000678A
 	thumb_func_end InitPartyConditionListParameters
 
@@ -8111,7 +8111,7 @@ _081CE8DE:
 	bx r1
 	.align 2, 0
 _081CE8E8: .4byte 0xFFFFFF00
-_081CE8EC: .4byte 0x02024190
+_081CE8EC: .4byte gPlayerParty
 _081CE8F0: .4byte 0xFFFF00FF
 _081CE8F4: .4byte 0x0000FFFF
 	thumb_func_end BuildPartyMonSearchResults
@@ -9042,7 +9042,7 @@ BufferSearchMonListItem: @ 0x081CEFA0
 	bl GetMonData
 	b _081CF00E
 	.align 2, 0
-_081CEFE0: .4byte 0x02024190
+_081CEFE0: .4byte gPlayerParty
 _081CEFE4: .4byte 0x02021C68
 _081CEFE8:
 	ldrb r0, [r4]
@@ -9468,7 +9468,7 @@ _081CF2E4:
 	bx r1
 	.align 2, 0
 _081CF2F0: .4byte 0xFFFFFF00
-_081CF2F4: .4byte 0x02024190
+_081CF2F4: .4byte gPlayerParty
 _081CF2F8: .4byte 0xFFFF00FF
 _081CF2FC: .4byte 0x0000FFFF
 	thumb_func_end BuildPartyMonRibbonList
@@ -9689,7 +9689,7 @@ _081CF486:
 	movs r0, #1
 	b _081CF49E
 	.align 2, 0
-_081CF48C: .4byte 0x02024190
+_081CF48C: .4byte gPlayerParty
 _081CF490:
 	adds r4, #1
 	cmp r4, #0x1d
@@ -10434,7 +10434,7 @@ BufferRibbonMonInfoText: @ 0x081CF9F8
 	bl GetMonData
 	b _081CFA6A
 	.align 2, 0
-_081CFA3C: .4byte 0x02024190
+_081CFA3C: .4byte gPlayerParty
 _081CFA40: .4byte 0x02021C68
 _081CFA44:
 	ldrb r0, [r7]

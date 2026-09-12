@@ -5035,7 +5035,7 @@ _080F87EE:
 	bx r0
 	.align 2, 0
 _080F87F8: .4byte 0x02039BC4
-_080F87FC: .4byte 0x02024190
+_080F87FC: .4byte gPlayerParty
 _080F8800: .4byte 0x02039BCC
 _080F8804: .4byte 0x02039BCE
 _080F8808: .4byte 0x02037290
@@ -5062,7 +5062,7 @@ HasMonWonThisContestBefore: @ 0x080F880C
 	mov pc, r0
 	.align 2, 0
 _080F8830: .4byte 0x02039BC4
-_080F8834: .4byte 0x02024190
+_080F8834: .4byte gPlayerParty
 _080F8838: .4byte 0x02039BCC
 _080F883C: .4byte .LHasMonWonThisContestBefore_JumpTable
 .LHasMonWonThisContestBefore_JumpTable: @ jump table
@@ -5192,7 +5192,7 @@ _080F892C:
 	b _080F8AE0
 	.align 2, 0
 _080F893C: .4byte 0x02039BC4
-_080F8940: .4byte 0x02024190
+_080F8940: .4byte gPlayerParty
 _080F8944: .4byte 0x02039BCE
 .LGiveMonContestRibbon_Case1:
 	mov r4, sp
@@ -5244,7 +5244,7 @@ _080F899A:
 	b _080F8AE0
 	.align 2, 0
 _080F89A8: .4byte 0x02039BC4
-_080F89AC: .4byte 0x02024190
+_080F89AC: .4byte gPlayerParty
 _080F89B0: .4byte 0x02039BCE
 .LGiveMonContestRibbon_Case2:
 	mov r4, sp
@@ -5294,7 +5294,7 @@ _080F89DE:
 	b _080F8AE0
 	.align 2, 0
 _080F8A14: .4byte 0x02039BC4
-_080F8A18: .4byte 0x02024190
+_080F8A18: .4byte gPlayerParty
 _080F8A1C: .4byte 0x02039BCE
 .LGiveMonContestRibbon_Case3:
 	mov r4, sp
@@ -5340,7 +5340,7 @@ _080F8A1C: .4byte 0x02039BCE
 	b _080F8AE0
 	.align 2, 0
 _080F8A7C: .4byte 0x02039BC4
-_080F8A80: .4byte 0x02024190
+_080F8A80: .4byte gPlayerParty
 _080F8A84: .4byte 0x02039BCE
 .LGiveMonContestRibbon_Case4:
 	mov r4, sp
@@ -5390,7 +5390,7 @@ _080F8AE0:
 	bx r0
 	.align 2, 0
 _080F8AE8: .4byte 0x02039BC4
-_080F8AEC: .4byte 0x02024190
+_080F8AEC: .4byte gPlayerParty
 _080F8AF0: .4byte 0x02039BCE
 	thumb_func_end GiveMonContestRibbon
 

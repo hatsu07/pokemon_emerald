@@ -737,7 +737,7 @@ _08153C5E:
 	.align 2, 0
 _08153C74: .4byte 0x02021C40
 _08153C78: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
-_08153C7C: .4byte 0x0202418D
+_08153C7C: .4byte gPlayerPartyCount
 _08153C80: .4byte 0x02021C7C
 _08153C84: .4byte gText_MysteryEventPartyFullPokemonNotReceived
 _08153C88:
@@ -795,7 +795,7 @@ _08153CF2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153D04: .4byte 0x02024384
+_08153D04: .4byte gPlayerParty + 500
 _08153D08: .4byte 0x02021C7C
 _08153D0C: .4byte gText_MysteryEventPokemonReceivedMessage
 	thumb_func_end MEScrCmd_givepokemon

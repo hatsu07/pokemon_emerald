@@ -921,7 +921,7 @@ AnimTask_SwitchOutBallEffect: @ 0x08170994
 _081709CC: .4byte gBattlerSpriteIds
 _081709D0: .4byte 0x020380D6
 _081709D4: .4byte gBattlerPartyIndexes
-_081709D8: .4byte 0x02024190
+_081709D8: .4byte gPlayerParty
 _081709DC:
 	ldr r1, _08170A1C
 	ldrb r0, [r4]
@@ -955,7 +955,7 @@ _081709EC:
 	b _08170AD2
 	.align 2, 0
 _08170A1C: .4byte gBattlerPartyIndexes
-_08170A20: .4byte 0x020243E8
+_08170A20: .4byte gEnemyParty
 _08170A24: .4byte 0x03005B60
 _08170A28:
 	ldr r5, _08170AA0
