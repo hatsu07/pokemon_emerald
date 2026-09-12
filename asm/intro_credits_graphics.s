@@ -92,7 +92,7 @@ _0817AFF8: .4byte 0x06003000
 _0817AFFC: .4byte gIntroPart2MountainsPalette
 _0817B000: .4byte gIntroCreditsMountainsSpriteSheet
 _0817B004: .4byte gIntroPart2MountainsObjPalette
-_0817B008: .4byte 0x0203B9F4
+_0817B008: .4byte gIntroCredits_MovingSceneryState
 _0817B00C: .4byte 0x030030BC
 	thumb_func_end load_intro_part2_graphics
 
@@ -327,7 +327,7 @@ _0817B254: .4byte gIntroCreditsCityBgPalette
 _0817B258: .4byte gIntroCreditsCitySpriteSheet
 _0817B25C: .4byte gIntroCreditsCityObjPalette
 _0817B260: .4byte 0x030030BC
-_0817B264: .4byte 0x0203B9F4
+_0817B264: .4byte gIntroCredits_MovingSceneryState
 	thumb_func_end LoadCreditsSceneGraphics
 
 	thumb_func_start SetCreditsSceneBgCnt
@@ -487,8 +487,8 @@ _0817B360:
 	b _0817B3BA
 	.align 2, 0
 _0817B3A4: .4byte 0x03005B60
-_0817B3A8: .4byte 0x0203B9F0
-_0817B3AC: .4byte 0x0203B9F2
+_0817B3A8: .4byte gIntroCredits_MovingSceneryVBase
+_0817B3AC: .4byte gIntroCredits_MovingSceneryVOffset
 _0817B3B0:
 	ldr r0, _0817B3F8
 	ldrh r1, [r0]
@@ -526,7 +526,7 @@ _0817B3F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817B3F8: .4byte 0x0203B9F0
+_0817B3F8: .4byte gIntroCredits_MovingSceneryVBase
 _0817B3FC: .4byte 0x03005B60
 	thumb_func_end Task_BicycleBgAnimation
 
@@ -663,7 +663,7 @@ SpriteCB_MovingScenery: @ 0x0817B4EC
 	bl DestroySprite
 	b _0817B550
 	.align 2, 0
-_0817B508: .4byte 0x0203B9F4
+_0817B508: .4byte gIntroCredits_MovingSceneryState
 _0817B50C:
 	movs r1, #0x20
 	ldrsh r0, [r2, r1]
@@ -692,8 +692,8 @@ _0817B528:
 	b _0817B54C
 	.align 2, 0
 _0817B53C: .4byte 0x0000FFE0
-_0817B540: .4byte 0x0203B9F0
-_0817B544: .4byte 0x0203B9F2
+_0817B540: .4byte gIntroCredits_MovingSceneryVBase
+_0817B544: .4byte gIntroCredits_MovingSceneryVOffset
 _0817B548:
 	ldr r0, _0817B554
 	ldrh r0, [r0]
@@ -704,7 +704,7 @@ _0817B550:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817B554: .4byte 0x0203B9F0
+_0817B554: .4byte gIntroCredits_MovingSceneryVBase
 	thumb_func_end SpriteCB_MovingScenery
 
 	thumb_func_start CreateMovingScenerySprites

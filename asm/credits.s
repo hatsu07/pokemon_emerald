@@ -700,7 +700,7 @@ _08175982:
 _08175990: .4byte Task_ShowMons
 _08175994: .4byte 0x03005B60
 _08175998: .4byte 0x00000703
-_0817599C: .4byte 0x0203B9F4
+_0817599C: .4byte gIntroCredits_MovingSceneryState
 _081759A0: .4byte Task_WaitPaletteFade
 	thumb_func_end Task_LoadShowMons
 
@@ -1794,7 +1794,7 @@ _08176188: .4byte .LTask_BikeScene_JumpTable
 	strh r0, [r1]
 	b _081762A0
 	.align 2, 0
-_08176278: .4byte 0x0203B9F2
+_08176278: .4byte gIntroCredits_MovingSceneryVOffset
 .LTask_BikeScene_Case1:
 	ldr r7, _081762A8
 	movs r3, #0
@@ -1819,7 +1819,7 @@ _081762A0:
 	strh r0, [r4, #0x12]
 	b .LTask_BikeScene_Case7_8_9_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_081762A8: .4byte 0x0203B9F2
+_081762A8: .4byte gIntroCredits_MovingSceneryVOffset
 _081762AC:
 	ldr r3, _081762CC
 	lsls r1, r5, #2
@@ -1923,7 +1923,7 @@ _0817635E:
 	strh r0, [r1]
 	b .LTask_BikeScene_Case7_8_9_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_08176370: .4byte 0x0203B9F2
+_08176370: .4byte gIntroCredits_MovingSceneryVOffset
 _08176374:
 	ldr r2, _08176390
 	movs r3, #0xc
@@ -2671,8 +2671,8 @@ _08176938:
 	strb r0, [r6]
 	b _08176A9E
 	.align 2, 0
-_08176954: .4byte 0x0203B9F0
-_08176958: .4byte 0x0203B9F2
+_08176954: .4byte gIntroCredits_MovingSceneryVBase
+_08176958: .4byte gIntroCredits_MovingSceneryVOffset
 _0817695C:
 	ldr r0, _081769BC
 	ldr r0, [r0]
@@ -2877,7 +2877,7 @@ _08176B10:
 	bx r0
 	.align 2, 0
 _08176B1C: .4byte 0x03005B60
-_08176B20: .4byte 0x0203B9F4
+_08176B20: .4byte gIntroCredits_MovingSceneryState
 	thumb_func_end ResetCreditsTasks
 
 	thumb_func_start LoadTheEndScreen
@@ -3195,7 +3195,7 @@ Credits_SpriteCB_Player: @ 0x08176D74
 	bl DestroySprite
 	b _08176E14
 	.align 2, 0
-_08176D8C: .4byte 0x0203B9F4
+_08176D8C: .4byte gIntroCredits_MovingSceneryState
 _08176D90:
 	movs r2, #0x2e
 	ldrsh r0, [r4, r2]
@@ -3280,7 +3280,7 @@ SpriteCB_Rival: @ 0x08176E1C
 	bl DestroySprite
 	b _08176ED4
 	.align 2, 0
-_08176E34: .4byte 0x0203B9F4
+_08176E34: .4byte gIntroCredits_MovingSceneryState
 _08176E38:
 	movs r1, #0x2e
 	ldrsh r0, [r4, r1]
@@ -3333,7 +3333,7 @@ _08176E8C:
 	strh r0, [r4, #0x26]
 	b _08176ED4
 	.align 2, 0
-_08176E98: .4byte 0x0203B9F2
+_08176E98: .4byte gIntroCredits_MovingSceneryVOffset
 _08176E9C:
 	ldrh r0, [r4, #0x3c]
 	adds r0, #1
@@ -3384,7 +3384,7 @@ SpriteCB_CreditsMon: @ 0x08176EDC
 	bl FreeAndDestroyMonPicSprite
 	b _081770A8
 	.align 2, 0
-_08176EF4: .4byte 0x0203B9F4
+_08176EF4: .4byte gIntroCredits_MovingSceneryState
 _08176EF8:
 	ldrh r0, [r5, #0x3c]
 	adds r0, #1
@@ -3703,7 +3703,7 @@ _08177168:
 	b _0817720C
 	.align 2, 0
 _08177170: .4byte 0x020205AC
-_08177174: .4byte 0x0203B9F4
+_08177174: .4byte gIntroCredits_MovingSceneryState
 _08177178:
 	adds r0, r1, #0
 	adds r0, #0x3e

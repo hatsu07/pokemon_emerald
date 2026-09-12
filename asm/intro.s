@@ -1025,8 +1025,8 @@ Task_IntroLoadPart2Graphics: @ 0x0816D270
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816D2B4: .4byte 0x0203B9F0
-_0816D2B8: .4byte 0x0203B9F2
+_0816D2B4: .4byte gIntroCredits_MovingSceneryVBase
+_0816D2B8: .4byte gIntroCredits_MovingSceneryVOffset
 _0816D2BC: .4byte sFlygonYOffset
 _0816D2C0: .4byte 0x03005B60
 _0816D2C4: .4byte Task_IntroStartBikeRide
@@ -1371,7 +1371,7 @@ _0816D584:
 	bx r0
 	.align 2, 0
 _0816D594: .4byte 0x03005FE0
-_0816D598: .4byte 0x0203B9F4
+_0816D598: .4byte gIntroCredits_MovingSceneryState
 _0816D59C: .4byte 0x03005B60
 _0816D5A0: .4byte 0x0000079A
 _0816D5A4: .4byte 0x0000FFFF
