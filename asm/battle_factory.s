@@ -20,7 +20,7 @@ CallBattleFactoryFunction: @ 0x081A5C0C
 nullsub_75: @ 0x081A5C20
 	bx r0
 	.align 2, 0
-_081A5C24: .4byte 0x085DD958
+_081A5C24: .4byte sBattleFactoryFunctions
 _081A5C28: .4byte 0x02037280
 	thumb_func_end nullsub_75
 
@@ -326,7 +326,7 @@ _081A5E7C:
 	b _081A5EC0
 	.align 2, 0
 _081A5E98: .4byte 0x00000CDC
-_081A5E9C: .4byte 0x085DD9AC
+_081A5E9C: .4byte sBattleFactoryWinStreakMasks
 _081A5EA0:
 	ldr r3, _081A5EC8
 	ldrb r0, [r3]
@@ -1700,7 +1700,7 @@ _081A6928: .4byte 0x0203B958
 _081A692C: .4byte gBattleFrontierMons
 _081A6930: .4byte 0x03005FD8
 _081A6934: .4byte 0x02037290
-_081A6938: .4byte 0x085DD7F8
+_081A6938: .4byte sRequiredMoveCounts
 	thumb_func_end GetOpponentBattleStyle
 
 	thumb_func_start GetMoveBattleStyle
@@ -1864,7 +1864,7 @@ _081A6A56:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A6A64: .4byte 0x085DD9BC
+_081A6A64: .4byte sFixedIVTable
 	thumb_func_end GetFactoryMonFixedIV
 
 	thumb_func_start FillFactoryBrainParty
