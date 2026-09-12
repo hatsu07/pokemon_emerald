@@ -794,7 +794,7 @@ GetBattlerSpriteCoordAttr: @ 0x080A7EE4
 	ldr r2, [r2, #0x10]
 	b _080A7F20
 	.align 2, 0
-_080A7F18: .4byte 0x02039BD4
+_080A7F18: .4byte gContestResources
 _080A7F1C:
 	ldrh r7, [r2]
 	ldr r2, [r2, #8]

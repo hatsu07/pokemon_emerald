@@ -2540,7 +2540,7 @@ _0805E138:
 	ldr r3, [r2, #0x10]
 	b _0805E216
 	.align 2, 0
-_0805E168: .4byte 0x02039BD4
+_0805E168: .4byte gContestResources
 _0805E16C: .4byte gMonBackPicTable
 _0805E170: .4byte gMonSpritesGfxPtr
 _0805E174:

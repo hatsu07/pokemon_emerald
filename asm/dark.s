@@ -1952,7 +1952,7 @@ _08114E50: .4byte 0x00000C08
 _08114E54: .4byte gBattleAnimAttacker
 _08114E58: .4byte 0x020205AC
 _08114E5C: .4byte gBattlerSpriteIds
-_08114E60: .4byte 0x02039BD4
+_08114E60: .4byte gContestResources
 _08114E64:
 	ldr r4, _08114E84
 	ldrb r0, [r4]

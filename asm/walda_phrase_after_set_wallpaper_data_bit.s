@@ -104,8 +104,8 @@ _081D96D0:
 	movs r1, #0x32
 	b _081D9760
 	.align 2, 0
-_081D96E4: .4byte 0x02039BD1
-_081D96E8: .4byte 0x02039BC4
+_081D96E4: .4byte gHighestRibbonRank
+_081D96E8: .4byte gContestMonPartyIndex
 _081D96EC: .4byte gPlayerParty
 _081D96F0:
 	ldr r4, _081D9704
@@ -118,8 +118,8 @@ _081D96F0:
 	movs r1, #0x33
 	b _081D9760
 	.align 2, 0
-_081D9704: .4byte 0x02039BD1
-_081D9708: .4byte 0x02039BC4
+_081D9704: .4byte gHighestRibbonRank
+_081D9708: .4byte gContestMonPartyIndex
 _081D970C: .4byte gPlayerParty
 _081D9710:
 	ldr r4, _081D9724
@@ -132,8 +132,8 @@ _081D9710:
 	movs r1, #0x34
 	b _081D9760
 	.align 2, 0
-_081D9724: .4byte 0x02039BD1
-_081D9728: .4byte 0x02039BC4
+_081D9724: .4byte gHighestRibbonRank
+_081D9728: .4byte gContestMonPartyIndex
 _081D972C: .4byte gPlayerParty
 _081D9730:
 	ldr r4, _081D9744
@@ -146,8 +146,8 @@ _081D9730:
 	movs r1, #0x35
 	b _081D9760
 	.align 2, 0
-_081D9744: .4byte 0x02039BD1
-_081D9748: .4byte 0x02039BC4
+_081D9744: .4byte gHighestRibbonRank
+_081D9748: .4byte gContestMonPartyIndex
 _081D974C: .4byte gPlayerParty
 _081D9750:
 	ldr r4, _081D97A0
@@ -189,11 +189,11 @@ _081D9760:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D97A0: .4byte 0x02039BD1
-_081D97A4: .4byte 0x02039BC4
+_081D97A0: .4byte gHighestRibbonRank
+_081D97A4: .4byte gContestMonPartyIndex
 _081D97A8: .4byte gPlayerParty
-_081D97AC: .4byte 0x02039AA0
-_081D97B0: .4byte 0x02039BC5
+_081D97AC: .4byte gContestMons
+_081D97B0: .4byte gContestPlayerMonIndex
 _081D97B4: .4byte 0x00000864
 _081D97B8: .4byte Task_LinkContest_CommunicateMonsEm
 _081D97BC: .4byte GetLetterTableId

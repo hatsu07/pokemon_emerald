@@ -3284,7 +3284,7 @@ _0815B908: .4byte gMonSpritesGfxPtr
 _0815B90C: .4byte gBattleMonForms
 _0815B910: .4byte gBattleAnimAttacker
 _0815B914: .4byte 0x04000200
-_0815B918: .4byte 0x02039BD4
+_0815B918: .4byte gContestResources
 _0815B91C: .4byte 0x020205AC
 _0815B920: .4byte gBattlerSpriteIds
 _0815B924: .4byte gAffineAnims_BattleSpriteContest
@@ -5970,7 +5970,7 @@ AnimTask_RolePlaySilhouette: @ 0x0815CE14
 	movs r3, #0x14
 	b _0815CF94
 	.align 2, 0
-_0815CE50: .4byte 0x02039BD4
+_0815CE50: .4byte gContestResources
 _0815CE54:
 	ldr r0, _0815CEC4
 	ldrb r0, [r0]
@@ -11558,7 +11558,7 @@ _0815F928: .4byte 0x03005B60
 	movs r7, #0
 	b _0815FA86
 	.align 2, 0
-_0815F958: .4byte 0x02039BD4
+_0815F958: .4byte gContestResources
 _0815F95C: .4byte gBattleAnimAttacker
 _0815F960:
 	ldr r4, _0815F9C4

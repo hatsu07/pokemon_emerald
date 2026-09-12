@@ -308,7 +308,7 @@ LoadContestMonName: @ 0x080F626C
 	adds r5, r0, #0
 	b _080F6296
 	.align 2, 0
-_080F6288: .4byte 0x02039BC5
+_080F6288: .4byte gContestPlayerMonIndex
 _080F628C: .4byte gDisplayedStringBattle
 _080F6290: .4byte gText_ColorDarkGray
 _080F6294:
@@ -347,11 +347,11 @@ _080F62BE:
 	bx r0
 	.align 2, 0
 _080F62E0: .4byte gDisplayedStringBattle
-_080F62E4: .4byte 0x02039AA2
-_080F62E8: .4byte 0x02039BC5
+_080F62E4: .4byte gContestMons + 0x2
+_080F62E8: .4byte gContestPlayerMonIndex
 _080F62EC: .4byte gText_ColorDarkGray
 _080F62F0: .4byte gText_Slash
-_080F62F4: .4byte 0x02039AAD
+_080F62F4: .4byte gContestMons + 0xD
 	thumb_func_end LoadContestMonName
 
 	thumb_func_start LoadAllContestMonNames
@@ -459,7 +459,7 @@ _080F63E8: .4byte gBattle_WIN1H
 _080F63EC: .4byte gBattle_WIN1V
 _080F63F0: .4byte 0x000080A0
 _080F63F4: .4byte Task_SlideContestResultsBg
-_080F63F8: .4byte 0x02039BCA
+_080F63F8: .4byte gLinkContestFlags
 _080F63FC:
 	movs r0, #0xdf
 	lsls r0, r0, #1
@@ -592,7 +592,7 @@ _080F6510:
 	beq _080F6542
 	b _080F6646
 	.align 2, 0
-_080F6530: .4byte 0x02039BCA
+_080F6530: .4byte gLinkContestFlags
 _080F6534: .4byte 0x03005B60
 _080F6538:
 	cmp r0, #2
@@ -661,13 +661,13 @@ _080F6570:
 	strh r0, [r1, #8]
 	b _080F6646
 	.align 2, 0
-_080F65D4: .4byte 0x02039BC0
-_080F65D8: .4byte 0x02039BC5
+_080F65D4: .4byte gContestFinalStandings
+_080F65D8: .4byte gContestPlayerMonIndex
 _080F65DC: .4byte gSpecialVar_0x8005
 _080F65E0: .4byte gSpecialVar_Result
-_080F65E4: .4byte 0x02039BCE
-_080F65E8: .4byte 0x02039BFC
-_080F65EC: .4byte 0x02039BFD
+_080F65E4: .4byte gSpecialVar_ContestRank
+_080F65E8: .4byte gCurContestWinnerIsForArtist
+_080F65EC: .4byte gCurContestWinnerSaveIdx
 _080F65F0: .4byte 0x00004086
 _080F65F4: .4byte 0x03005B60
 _080F65F8:
@@ -738,7 +738,7 @@ _080F6646:
 	.align 2, 0
 _080F667C: .4byte gPaletteFade
 _080F6680: .4byte 0x03005B60
-_080F6684: .4byte 0x02039BCA
+_080F6684: .4byte gLinkContestFlags
 _080F6688: .4byte gText_CommunicationStandby
 _080F668C: .4byte Task_WaitForLinkPartnersBeforeResults
 _080F6690:
@@ -776,11 +776,11 @@ _080F66D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F66D8: .4byte 0x02039BC0
-_080F66DC: .4byte 0x02039BC5
-_080F66E0: .4byte 0x02039BCE
-_080F66E4: .4byte 0x02039BFC
-_080F66E8: .4byte 0x02039BFD
+_080F66D8: .4byte gContestFinalStandings
+_080F66DC: .4byte gContestPlayerMonIndex
+_080F66E0: .4byte gSpecialVar_ContestRank
+_080F66E4: .4byte gCurContestWinnerIsForArtist
+_080F66E8: .4byte gCurContestWinnerSaveIdx
 _080F66EC: .4byte Task_AnnouncePreliminaryResults
 	thumb_func_end Task_ShowContestResults
 
@@ -1301,7 +1301,7 @@ _080F6AC4:
 	.align 2, 0
 _080F6AEC: .4byte 0x03005B60
 _080F6AF0: .4byte Task_DrawFinalStandingNumber
-_080F6AF4: .4byte 0x02039BC0
+_080F6AF4: .4byte gContestFinalStandings
 .LTask_AnnounceWinner_Case3:
 	ldr r0, _080F6B54
 	ldr r0, [r0]
@@ -1354,7 +1354,7 @@ _080F6B48:
 	.align 2, 0
 _080F6B54: .4byte 0x02039D00
 _080F6B58: .4byte Task_StartHighlightWinnersBox
-_080F6B5C: .4byte 0x02039BC0
+_080F6B5C: .4byte gContestFinalStandings
 .LTask_AnnounceWinner_Case4:
 	lsls r1, r5, #2
 	adds r0, r1, r5
@@ -1425,9 +1425,9 @@ _080F6BE4:
 	strh r0, [r1, #8]
 	b _080F6C1C
 	.align 2, 0
-_080F6BEC: .4byte 0x02039BC0
+_080F6BEC: .4byte gContestFinalStandings
 _080F6BF0: .4byte 0x02021C40
-_080F6BF4: .4byte 0x02039AAD
+_080F6BF4: .4byte gContestMons + 0xD
 _080F6BF8: .4byte 0x02021C54
 _080F6BFC: .4byte gText_ContestantsMonWon
 _080F6C00: .4byte 0x02039D00
@@ -1546,9 +1546,9 @@ _080F6CB0:
 _080F6CE4: .4byte gBattle_WIN0H
 _080F6CE8: .4byte gBattle_WIN0V
 _080F6CEC: .4byte 0x00005050
-_080F6CF0: .4byte 0x02039BC0
-_080F6CF4: .4byte 0x02039AA0
-_080F6CF8: .4byte 0x02039BC5
+_080F6CF0: .4byte gContestFinalStandings
+_080F6CF4: .4byte gContestMons
+_080F6CF8: .4byte gContestPlayerMonIndex
 _080F6CFC: .4byte gMonFrontPicTable
 _080F6D00: .4byte gMonSpritesGfxPtr
 _080F6D04:
@@ -1824,8 +1824,8 @@ _080F6F26:
 	bx r0
 	.align 2, 0
 _080F6F2C: .4byte 0x03002360
-_080F6F30: .4byte 0x02039BCA
-_080F6F34: .4byte 0x02039AA0
+_080F6F30: .4byte gLinkContestFlags
+_080F6F34: .4byte gContestMons
 _080F6F38: .4byte 0x03005B60
 _080F6F3C: .4byte Task_TryDisconnectLinkPartners
 	thumb_func_end Task_SetSeenWinnerMon
@@ -1857,7 +1857,7 @@ Task_TryDisconnectLinkPartners: @ 0x080F6F40
 	str r0, [r4]
 	b _080F6F92
 	.align 2, 0
-_080F6F74: .4byte 0x02039BCA
+_080F6F74: .4byte gLinkContestFlags
 _080F6F78: .4byte 0x03005B60
 _080F6F7C: .4byte gText_CommunicationStandby
 _080F6F80: .4byte Task_WaitForLinkPartnersDisconnect
@@ -1909,7 +1909,7 @@ _080F6FD0:
 	bx r0
 	.align 2, 0
 _080F6FD8: .4byte 0x030031C4
-_080F6FDC: .4byte 0x02039BCA
+_080F6FDC: .4byte gLinkContestFlags
 _080F6FE0: .4byte 0x03005B60
 _080F6FE4: .4byte Task_TrySetContestInterviewData
 	thumb_func_end Task_WaitForLinkPartnersDisconnect
@@ -1952,9 +1952,9 @@ _080F700A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7030: .4byte 0x02039BCA
-_080F7034: .4byte 0x02039BC0
-_080F7038: .4byte 0x02039BC5
+_080F7030: .4byte gLinkContestFlags
+_080F7034: .4byte gContestFinalStandings
+_080F7038: .4byte gContestPlayerMonIndex
 _080F703C: .4byte 0x03005B60
 _080F7040: .4byte Task_EndShowContestResults
 	thumb_func_end Task_TrySetContestInterviewData
@@ -2231,7 +2231,7 @@ _080F7202:
 	bl WriteSequenceToBgTilemapBuffer
 	b _080F7278
 	.align 2, 0
-_080F725C: .4byte 0x02039BC5
+_080F725C: .4byte gContestPlayerMonIndex
 _080F7260: .4byte 0x06004000
 _080F7264:
 	mov r0, r8
@@ -2282,7 +2282,7 @@ _080F7298:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F72BC: .4byte 0x02039AA0
+_080F72BC: .4byte gContestMons
 	thumb_func_end LoadAllContestMonIcons
 
 	thumb_func_start LoadAllContestMonIconPalettes
@@ -2320,7 +2320,7 @@ _080F72CA:
 	bx r0
 	.align 2, 0
 _080F7300: .4byte gMonIconPaletteIndices
-_080F7304: .4byte 0x02039AA0
+_080F7304: .4byte gContestMons
 _080F7308: .4byte gMonIconPalette0
 	thumb_func_end LoadAllContestMonIconPalettes
 
@@ -2382,7 +2382,7 @@ _080F737C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7384: .4byte 0x02039BCA
+_080F7384: .4byte gLinkContestFlags
 _080F7388: .4byte 0x020205AC
 _080F738C: .4byte 0x020227C8
 _080F7390: .4byte sContestResultsWirelessIndicatorWindowSpriteSheet
@@ -3261,7 +3261,7 @@ LoadContestResultsTitleBarTilemaps: @ 0x080F7A3C
 	str r0, [sp, #4]
 	b _080F7AA6
 	.align 2, 0
-_080F7A60: .4byte 0x02039BCA
+_080F7A60: .4byte gLinkContestFlags
 _080F7A64: .4byte gContestResultsTitle_Link_Tilemap
 _080F7A68:
 	ldr r0, _080F7A7C
@@ -3275,7 +3275,7 @@ _080F7A68:
 	str r0, [sp, #4]
 	b _080F7AA6
 	.align 2, 0
-_080F7A7C: .4byte 0x02039BCE
+_080F7A7C: .4byte gSpecialVar_ContestRank
 _080F7A80: .4byte gContestResultsTitle_Normal_Tilemap
 _080F7A84:
 	cmp r2, #1
@@ -3325,7 +3325,7 @@ _080F7AC6:
 	b _080F7B26
 	.align 2, 0
 _080F7ADC: .4byte gContestResultsTitle_Master_Tilemap
-_080F7AE0: .4byte 0x02039BCC
+_080F7AE0: .4byte gSpecialVar_ContestCategory
 _080F7AE4: .4byte gContestResultsTitle_Cool_Tilemap
 _080F7AE8:
 	cmp r0, #1
@@ -3461,7 +3461,7 @@ _080F7BE2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080F7BEC: .4byte 0x02039BA0
+_080F7BEC: .4byte gContestMonRound1Points
 _080F7BF0: .4byte 0x0000FFFF
 	thumb_func_end GetNumPreliminaryPoints
 
@@ -3518,7 +3518,7 @@ _080F7C40:
 	lsls r0, r0, #0x18
 	b _080F7C5E
 	.align 2, 0
-_080F7C54: .4byte 0x02039BB8
+_080F7C54: .4byte gContestMonRound2Points
 _080F7C58: .4byte 0x0000FFFF
 _080F7C5C:
 	lsls r0, r2, #0x18
@@ -3703,7 +3703,7 @@ _080F7D6E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7DBC: .4byte 0x02039BC0
+_080F7DBC: .4byte gContestFinalStandings
 _080F7DC0: .4byte 0x02039D00
 _080F7DC4: .4byte 0x03005B60
 _080F7DC8: .4byte Task_HighlightWinnersBox
@@ -4086,7 +4086,7 @@ BounceMonIconInBox: @ 0x080F8070
 	.align 2, 0
 _080F80A8: .4byte Task_BounceMonIconInBox
 _080F80AC: .4byte 0x03005B60
-_080F80B0: .4byte 0x02039AA0
+_080F80B0: .4byte gContestMons
 	thumb_func_end BounceMonIconInBox
 
 	thumb_func_start Task_BounceMonIconInBox
@@ -4134,7 +4134,7 @@ _080F80FE:
 	bx r0
 	.align 2, 0
 _080F8108: .4byte 0x03005B60
-_080F810C: .4byte 0x02039AA0
+_080F810C: .4byte gContestMons
 	thumb_func_end Task_BounceMonIconInBox
 
 	thumb_func_start CalculateContestantsResultData
@@ -4372,11 +4372,11 @@ _080F82BC:
 	str r0, [r1, #0xc]
 	b _080F82F0
 	.align 2, 0
-_080F82D4: .4byte 0x02039BA8
-_080F82D8: .4byte 0x02039BA0
+_080F82D4: .4byte gContestMonTotalPoints
+_080F82D8: .4byte gContestMonRound1Points
 _080F82DC: .4byte 0x02039D00
-_080F82E0: .4byte 0x02039BB8
-_080F82E4: .4byte 0x02039BC0
+_080F82E0: .4byte gContestMonRound2Points
+_080F82E4: .4byte gContestFinalStandings
 _080F82E8:
 	cmp r3, #0
 	ble _080F82F0
@@ -5034,10 +5034,10 @@ _080F87EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F87F8: .4byte 0x02039BC4
+_080F87F8: .4byte gContestMonPartyIndex
 _080F87FC: .4byte gPlayerParty
-_080F8800: .4byte 0x02039BCC
-_080F8804: .4byte 0x02039BCE
+_080F8800: .4byte gSpecialVar_ContestCategory
+_080F8804: .4byte gSpecialVar_ContestRank
 _080F8808: .4byte gSpecialVar_Result
 	thumb_func_end TryEnterContestMon
 
@@ -5061,9 +5061,9 @@ HasMonWonThisContestBefore: @ 0x080F880C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F8830: .4byte 0x02039BC4
+_080F8830: .4byte gContestMonPartyIndex
 _080F8834: .4byte gPlayerParty
-_080F8838: .4byte 0x02039BCC
+_080F8838: .4byte gSpecialVar_ContestCategory
 _080F883C: .4byte .LHasMonWonThisContestBefore_JumpTable
 .LHasMonWonThisContestBefore_JumpTable: @ jump table
 	.4byte .LHasMonWonThisContestBefore_Case0 @ case 0
@@ -5103,7 +5103,7 @@ _080F887E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080F8888: .4byte 0x02039BCE
+_080F8888: .4byte gSpecialVar_ContestRank
 	thumb_func_end HasMonWonThisContestBefore
 
 	thumb_func_start GiveMonContestRibbon
@@ -5131,9 +5131,9 @@ _080F88AA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080F88B4: .4byte 0x02039BC0
-_080F88B8: .4byte 0x02039BC5
-_080F88BC: .4byte 0x02039BCC
+_080F88B4: .4byte gContestFinalStandings
+_080F88B8: .4byte gContestPlayerMonIndex
+_080F88BC: .4byte gSpecialVar_ContestCategory
 _080F88C0: .4byte .LGiveMonContestRibbon_JumpTable
 .LGiveMonContestRibbon_JumpTable: @ jump table
 	.4byte .LGiveMonContestRibbon_Case0 @ case 0
@@ -5191,9 +5191,9 @@ _080F892C:
 	bl TryPutSpotTheCutiesOnAir
 	b _080F8AE0
 	.align 2, 0
-_080F893C: .4byte 0x02039BC4
+_080F893C: .4byte gContestMonPartyIndex
 _080F8940: .4byte gPlayerParty
-_080F8944: .4byte 0x02039BCE
+_080F8944: .4byte gSpecialVar_ContestRank
 .LGiveMonContestRibbon_Case1:
 	mov r4, sp
 	ldr r7, _080F89A8
@@ -5243,9 +5243,9 @@ _080F899A:
 	bl TryPutSpotTheCutiesOnAir
 	b _080F8AE0
 	.align 2, 0
-_080F89A8: .4byte 0x02039BC4
+_080F89A8: .4byte gContestMonPartyIndex
 _080F89AC: .4byte gPlayerParty
-_080F89B0: .4byte 0x02039BCE
+_080F89B0: .4byte gSpecialVar_ContestRank
 .LGiveMonContestRibbon_Case2:
 	mov r4, sp
 	ldr r7, _080F8A14
@@ -5293,9 +5293,9 @@ _080F89DE:
 	bl TryPutSpotTheCutiesOnAir
 	b _080F8AE0
 	.align 2, 0
-_080F8A14: .4byte 0x02039BC4
+_080F8A14: .4byte gContestMonPartyIndex
 _080F8A18: .4byte gPlayerParty
-_080F8A1C: .4byte 0x02039BCE
+_080F8A1C: .4byte gSpecialVar_ContestRank
 .LGiveMonContestRibbon_Case3:
 	mov r4, sp
 	ldr r7, _080F8A7C
@@ -5339,9 +5339,9 @@ _080F8A1C: .4byte 0x02039BCE
 	bl TryPutSpotTheCutiesOnAir
 	b _080F8AE0
 	.align 2, 0
-_080F8A7C: .4byte 0x02039BC4
+_080F8A7C: .4byte gContestMonPartyIndex
 _080F8A80: .4byte gPlayerParty
-_080F8A84: .4byte 0x02039BCE
+_080F8A84: .4byte gSpecialVar_ContestRank
 .LGiveMonContestRibbon_Case4:
 	mov r4, sp
 	ldr r7, _080F8AE8
@@ -5389,9 +5389,9 @@ _080F8AE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8AE8: .4byte 0x02039BC4
+_080F8AE8: .4byte gContestMonPartyIndex
 _080F8AEC: .4byte gPlayerParty
-_080F8AF0: .4byte 0x02039BCE
+_080F8AF0: .4byte gSpecialVar_ContestRank
 	thumb_func_end GiveMonContestRibbon
 
 	thumb_func_start BufferContestantTrainerName
@@ -5409,7 +5409,7 @@ BufferContestantTrainerName: @ 0x080F8AF4
 	.align 2, 0
 _080F8B0C: .4byte 0x02021C40
 _080F8B10: .4byte gSpecialVar_0x8006
-_080F8B14: .4byte 0x02039AAD
+_080F8B14: .4byte gContestMons + 0xD
 	thumb_func_end BufferContestantTrainerName
 
 	thumb_func_start BufferContestantMonNickname
@@ -5427,7 +5427,7 @@ BufferContestantMonNickname: @ 0x080F8B18
 	.align 2, 0
 _080F8B30: .4byte 0x02021C68
 _080F8B34: .4byte gSpecialVar_0x8006
-_080F8B38: .4byte 0x02039AA2
+_080F8B38: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestantMonNickname
 
 	thumb_func_start GetContestMonConditionRanking
@@ -5465,7 +5465,7 @@ _080F8B64:
 	bx r0
 	.align 2, 0
 _080F8B78: .4byte gSpecialVar_0x8004
-_080F8B7C: .4byte 0x02039BA0
+_080F8B7C: .4byte gContestMonRound1Points
 _080F8B80: .4byte gSpecialVar_0x8006
 	thumb_func_end GetContestMonConditionRanking
 
@@ -5482,7 +5482,7 @@ GetContestMonCondition: @ 0x080F8B84
 	bx lr
 	.align 2, 0
 _080F8B98: .4byte gSpecialVar_0x8004
-_080F8B9C: .4byte 0x02039BA0
+_080F8B9C: .4byte gContestMonRound1Points
 _080F8BA0: .4byte gSpecialVar_0x8006
 	thumb_func_end GetContestMonCondition
 
@@ -5510,7 +5510,7 @@ _080F8BC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8BCC: .4byte 0x02039BC0
+_080F8BCC: .4byte gContestFinalStandings
 _080F8BD0: .4byte gSpecialVar_0x8005
 	thumb_func_end GetContestWinnerId
 
@@ -5543,9 +5543,9 @@ _080F8BF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8C08: .4byte 0x02039BC0
+_080F8C08: .4byte gContestFinalStandings
 _080F8C0C: .4byte 0x02021C68
-_080F8C10: .4byte 0x02039AAD
+_080F8C10: .4byte gContestMons + 0xD
 	thumb_func_end BufferContestWinnerTrainerName
 
 	thumb_func_start BufferContestWinnerMonName
@@ -5577,9 +5577,9 @@ _080F8C36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8C48: .4byte 0x02039BC0
+_080F8C48: .4byte gContestFinalStandings
 _080F8C4C: .4byte 0x02021C40
-_080F8C50: .4byte 0x02039AA2
+_080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 
 	thumb_func_start CB2_SetStartContestCallback
@@ -5651,7 +5651,7 @@ BufferContestantMonSpecies: @ 0x080F8CBC
 	bx lr
 	.align 2, 0
 _080F8CD0: .4byte gSpecialVar_0x8004
-_080F8CD4: .4byte 0x02039AA0
+_080F8CD4: .4byte gContestMons
 _080F8CD8: .4byte gSpecialVar_0x8006
 	thumb_func_end BufferContestantMonSpecies
 
@@ -5709,7 +5709,7 @@ GetContestPlayerId: @ 0x080F8D34
 	bx lr
 	.align 2, 0
 _080F8D40: .4byte gSpecialVar_0x8004
-_080F8D44: .4byte 0x02039BC5
+_080F8D44: .4byte gContestPlayerMonIndex
 	thumb_func_end GetContestPlayerId
 
 	thumb_func_start ContestLinkTransfer
@@ -5765,8 +5765,8 @@ Task_StartCommunication: @ 0x080F8D8C
 	bl SetTaskFuncWithFollowupFunc
 	b _080F8DDA
 	.align 2, 0
-_080F8DB4: .4byte 0x02039BCA
-_080F8DB8: .4byte 0x02039BC4
+_080F8DB4: .4byte gLinkContestFlags
+_080F8DB8: .4byte gContestMonPartyIndex
 _080F8DBC: .4byte Task_LinkContest_CommunicateMonsRS
 _080F8DC0: .4byte Task_StartCommunicateRngRS
 _080F8DC4:
@@ -5785,7 +5785,7 @@ _080F8DDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8DE0: .4byte 0x02039BC4
+_080F8DE0: .4byte gContestMonPartyIndex
 _080F8DE4: .4byte 0x03005B60
 _080F8DE8: .4byte Task_LinkContest_StartCommunicationEm
 	thumb_func_end Task_StartCommunication
@@ -5903,7 +5903,7 @@ _080F8EAE:
 	movs r0, #0
 	b _080F8ECA
 	.align 2, 0
-_080F8EBC: .4byte 0x02039BD0
+_080F8EBC: .4byte gNumLinkContestPlayers
 _080F8EC0: .4byte gSpecialVar_0x8004
 _080F8EC4: .4byte 0x03005B68
 _080F8EC8:
@@ -5956,8 +5956,8 @@ _080F8EFC:
 	bx r0
 	.align 2, 0
 _080F8F28: .4byte 0x03005B68
-_080F8F2C: .4byte 0x02039BCB
-_080F8F30: .4byte 0x02039BCC
+_080F8F2C: .4byte gContestLinkLeaderIndex
+_080F8F30: .4byte gSpecialVar_ContestCategory
 _080F8F34: .4byte Task_LinkContest_CommunicateRound1Points
 _080F8F38: .4byte Task_LinkContest_CalculateTurnOrderRS
 	thumb_func_end Task_LinkContest_SetUpContestRS
@@ -6012,7 +6012,7 @@ _080F8F8C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080F8F94: .4byte 0x02039BD0
+_080F8F94: .4byte gNumLinkContestPlayers
 	thumb_func_end LinkContest_GetLeaderIndex
 
 	thumb_func_start Task_LinkContest_FinalizeConnection
@@ -6074,7 +6074,7 @@ _080F900C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9014: .4byte 0x02039AA0
+_080F9014: .4byte gContestMons
 _080F9018: .4byte 0x03005AEC
 	thumb_func_end Task_LinkContest_FinalizeConnection
 

@@ -235,7 +235,7 @@ _080A33E8: .4byte sMonAnimTaskIdArray
 _080A33EC: .4byte gAnimScriptActive
 _080A33F0: .4byte gAnimScriptCallback
 _080A33F4: .4byte ScriptCmd_hang1
-_080A33F8: .4byte 0x02039BD4
+_080A33F8: .4byte gContestResources
 _080A33FC: .4byte gAnimBattlerSpecies
 _080A3400:
 	mov r1, r8
@@ -1502,7 +1502,7 @@ _080A3DCC: .4byte 0x01000400
 _080A3DD0: .4byte gBattlerSpriteIds
 _080A3DD4: .4byte gBattle_BG1_X
 _080A3DD8: .4byte 0x020205AC
-_080A3DDC: .4byte 0x02039BD4
+_080A3DDC: .4byte gContestResources
 _080A3DE0: .4byte gBattle_BG1_Y
 _080A3DE4: .4byte gPlttBufferUnfaded + 0x200
 _080A3DE8: .4byte 0x04000008
@@ -1743,7 +1743,7 @@ _080A3FDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3FE4: .4byte 0x02039BD4
+_080A3FE4: .4byte gContestResources
 	thumb_func_end FlipBattlerBgTiles
 
 	thumb_func_start RelocateBattleBgPal

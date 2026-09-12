@@ -103,7 +103,7 @@ _081D9882:
 	strh r0, [r1]
 	b _081D98A6
 	.align 2, 0
-_081D9894: .4byte 0x02039BD0
+_081D9894: .4byte gNumLinkContestPlayers
 _081D9898: .4byte gSpecialVar_0x8004
 _081D989C: .4byte 0x03005B68
 _081D98A0:
@@ -188,7 +188,7 @@ _081D9922:
 	b _081D994E
 	.align 2, 0
 _081D9934: .4byte 0x03005B68
-_081D9938: .4byte 0x02039AA0
+_081D9938: .4byte gContestMons
 _081D993C:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -226,8 +226,8 @@ _081D9964:
 	bl SetTaskFuncWithFollowupFunc
 	b _081D99A2
 	.align 2, 0
-_081D9984: .4byte 0x02039BCB
-_081D9988: .4byte 0x02039BD0
+_081D9984: .4byte gContestLinkLeaderIndex
+_081D9988: .4byte gNumLinkContestPlayers
 _081D998C: .4byte Task_LinkContest_CommunicateAIMonsEm
 _081D9990: .4byte Task_LinkContest_CalculateRound1Em
 _081D9994:
@@ -268,7 +268,7 @@ Task_LinkContest_CalculateRound1Em: @ 0x081D99B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D99D8: .4byte 0x02039BCC
+_081D99D8: .4byte gSpecialVar_ContestCategory
 _081D99DC: .4byte Task_LinkContest_CommunicateRound1Points
 _081D99E0: .4byte Task_LinkContest_CalculateTurnOrderEm
 	thumb_func_end Task_LinkContest_CalculateRound1Em
@@ -343,8 +343,8 @@ _081D9A4C:
 	strh r0, [r4, #8]
 	b _081D9ABE
 	.align 2, 0
-_081D9A74: .4byte 0x02039BC5
-_081D9A78: .4byte 0x02039AA0
+_081D9A74: .4byte gContestPlayerMonIndex
+_081D9A78: .4byte gContestMons
 _081D9A7C:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -355,7 +355,7 @@ _081D9A7C:
 	adds r6, r7, #0
 	b _081D9AAA
 	.align 2, 0
-_081D9A90: .4byte 0x02039BD0
+_081D9A90: .4byte gNumLinkContestPlayers
 _081D9A94:
 	lsls r0, r4, #6
 	ldr r1, _081D9AC4
@@ -383,9 +383,9 @@ _081D9ABE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D9AC4: .4byte 0x02039AA0
+_081D9AC4: .4byte gContestMons
 _081D9AC8: .4byte 0x0202207C
-_081D9ACC: .4byte 0x02039BD0
+_081D9ACC: .4byte gNumLinkContestPlayers
 _081D9AD0: .4byte 0x03005B60
 	thumb_func_end Task_LinkContest_CommunicateMonsEm
 
@@ -568,7 +568,7 @@ _081D9C2E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D9C40: .4byte 0x02039BD0
+_081D9C40: .4byte gNumLinkContestPlayers
 _081D9C44: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateLeaderIdsEm
 
@@ -674,7 +674,7 @@ _081D9CFE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D9D10: .4byte 0x02039BD0
+_081D9D10: .4byte gNumLinkContestPlayers
 _081D9D14: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateCategoryEm
 
@@ -732,8 +732,8 @@ _081D9D58:
 	bne _081D9DB8
 	b _081D9DB2
 	.align 2, 0
-_081D9D88: .4byte 0x02039BD0
-_081D9D8C: .4byte 0x02039AA0
+_081D9D88: .4byte gNumLinkContestPlayers
+_081D9D8C: .4byte gContestMons
 _081D9D90:
 	movs r0, #0
 	bl LinkContest_GetBlockReceived
@@ -759,7 +759,7 @@ _081D9DB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D9DC0: .4byte 0x02039BD0
-_081D9DC4: .4byte 0x02039AA0
+_081D9DC0: .4byte gNumLinkContestPlayers
+_081D9DC4: .4byte gContestMons
 _081D9DC8: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateAIMonsEm

@@ -18716,7 +18716,7 @@ _081B9126:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B913C: .4byte 0x02039BC4
+_081B913C: .4byte gContestMonPartyIndex
 _081B9140: .4byte gSpecialVar_0x8004
 _081B9144: .4byte 0x03005B10
 _081B9148: .4byte hm_add_c3_without_phase_2

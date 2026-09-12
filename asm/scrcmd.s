@@ -4895,7 +4895,7 @@ ScrCmd_contestlinktransfer: @ 0x0809B08C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B0A0: .4byte 0x02039BCC
+_0809B0A0: .4byte gSpecialVar_ContestCategory
 	thumb_func_end ScrCmd_contestlinktransfer
 
 	thumb_func_start ScrCmd_dofieldeffect

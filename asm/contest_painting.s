@@ -29,10 +29,10 @@ SetContestWinnerForPainting: @ 0x0812FDE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812FE10: .4byte 0x02039BFD
-_0812FE14: .4byte 0x02039BFC
+_0812FE10: .4byte gCurContestWinnerSaveIdx
+_0812FE14: .4byte gCurContestWinnerIsForArtist
 _0812FE18: .4byte 0x03005AEC
-_0812FE1C: .4byte 0x02039BDC
+_0812FE1C: .4byte gCurContestWinner
 _0812FE20: .4byte 0x00002E90
 	thumb_func_end SetContestWinnerForPainting
 
@@ -134,7 +134,7 @@ _0812FEB4: .4byte .LShowContestPainting_JumpTable
 	b _0812FF76
 	.align 2, 0
 _0812FEF4: .4byte 0x03005F00
-_0812FEF8: .4byte 0x02039BDC
+_0812FEF8: .4byte gCurContestWinner
 _0812FEFC: .4byte 0x03002360
 .LShowContestPainting_Case1:
 	bl ResetPaletteFade
@@ -199,8 +199,8 @@ _0812FF76:
 	strb r0, [r1]
 	b _0812FFD8
 	.align 2, 0
-_0812FF80: .4byte 0x02039BFD
-_0812FF84: .4byte 0x02039BFC
+_0812FF80: .4byte gCurContestWinnerSaveIdx
+_0812FF84: .4byte gCurContestWinnerIsForArtist
 _0812FF88: .4byte 0x03002360
 .LShowContestPainting_Case4:
 	ldr r0, _0812FFE0
@@ -241,8 +241,8 @@ _0812FFD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812FFE0: .4byte 0x02039BFD
-_0812FFE4: .4byte 0x02039BFC
+_0812FFE0: .4byte gCurContestWinnerSaveIdx
+_0812FFE4: .4byte gCurContestWinnerIsForArtist
 _0812FFE8: .4byte sContestPaintingBgPalette
 _0812FFEC: .4byte 0x040000D4
 _0812FFF0: .4byte 0x85000100

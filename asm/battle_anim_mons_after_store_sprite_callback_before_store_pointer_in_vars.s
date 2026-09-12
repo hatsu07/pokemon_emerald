@@ -3922,7 +3922,7 @@ _080A7828: .4byte 0x020205AC
 _080A782C: .4byte gBattlerSpriteIds
 _080A7830: .4byte 0x00000181
 _080A7834: .4byte gBattleMonForms
-_080A7838: .4byte 0x02039BD4
+_080A7838: .4byte gContestResources
 _080A783C: .4byte gMonBackPicCoords
 _080A7840:
 	lsls r0, r4, #0x18

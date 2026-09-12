@@ -1562,8 +1562,8 @@ _080ED670: .4byte 0x00002B2C
 _080ED674: .4byte 0x03005E20
 _080ED678: .4byte 0x000027CC
 _080ED67C: .4byte 0x03005AF0
-_080ED680: .4byte 0x02039BCC
-_080ED684: .4byte 0x02039BC4
+_080ED680: .4byte gSpecialVar_ContestCategory
+_080ED684: .4byte gContestMonPartyIndex
 _080ED688: .4byte gPlayerParty
 _080ED68C: .4byte 0x00002B30
 _080ED690: .4byte gGameLanguage
@@ -2056,9 +2056,9 @@ _080EDA64: .4byte 0x03005AEC
 _080EDA68: .4byte 0x00002B2C
 _080EDA6C: .4byte 0x000027CC
 _080EDA70: .4byte 0x03005E20
-_080EDA74: .4byte 0x02039AA0
+_080EDA74: .4byte gContestMons
 _080EDA78: .4byte 0x00002B30
-_080EDA7C: .4byte 0x02039BD0
+_080EDA7C: .4byte gNumLinkContestPlayers
 _080EDA80: .4byte gGameLanguage
 _080EDA84:
 	ldr r0, _080EDAA8
@@ -2319,9 +2319,9 @@ _080EDC88: .4byte 0x03005AEC
 _080EDC8C: .4byte 0x00002B2C
 _080EDC90: .4byte 0x000027CC
 _080EDC94: .4byte 0x03005E20
-_080EDC98: .4byte 0x02039BCC
-_080EDC9C: .4byte 0x02039BCE
-_080EDCA0: .4byte 0x02039BC4
+_080EDC98: .4byte gSpecialVar_ContestCategory
+_080EDC9C: .4byte gSpecialVar_ContestRank
+_080EDCA0: .4byte gContestMonPartyIndex
 _080EDCA4: .4byte gPlayerParty
 _080EDCA8: .4byte 0x00002B34
 	thumb_func_end BravoTrainerPokemonProfile_BeforeInterview2

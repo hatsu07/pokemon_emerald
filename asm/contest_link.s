@@ -201,9 +201,9 @@ _080FCEC0:
 	bx r0
 	.align 2, 0
 _080FCEC8: .4byte 0x030031C4
-_080FCECC: .4byte 0x02039BC5
-_080FCED0: .4byte 0x02039BD0
-_080FCED4: .4byte 0x02039BCA
+_080FCECC: .4byte gContestPlayerMonIndex
+_080FCED0: .4byte gNumLinkContestPlayers
+_080FCED4: .4byte gLinkContestFlags
 _080FCED8: .4byte 0x0300319C
 _080FCEDC: .4byte 0x020226A0
 	thumb_func_end Task_LinkContest_InitFlags
@@ -233,7 +233,7 @@ _080FCF08:
 	movs r0, #1
 	b _080FCF26
 	.align 2, 0
-_080FCF0C: .4byte 0x02039BCA
+_080FCF0C: .4byte gLinkContestFlags
 _080FCF10:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -308,8 +308,8 @@ _080FCF6A:
 	b _080FD04C
 	.align 2, 0
 _080FCF98: .4byte gBlockSendBuffer
-_080FCF9C: .4byte 0x02039BC5
-_080FCFA0: .4byte 0x02039AA0
+_080FCF9C: .4byte gContestPlayerMonIndex
+_080FCFA0: .4byte gContestMons
 _080FCFA4:
 	ldr r0, _080FCFB8
 	ldr r1, _080FCFBC
@@ -322,8 +322,8 @@ _080FCFA4:
 	b _080FD02E
 	.align 2, 0
 _080FCFB8: .4byte gBlockSendBuffer
-_080FCFBC: .4byte 0x02039BC5
-_080FCFC0: .4byte 0x02039AA0
+_080FCFBC: .4byte gContestPlayerMonIndex
+_080FCFC0: .4byte gContestMons
 _080FCFC4:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -334,7 +334,7 @@ _080FCFC4:
 	adds r6, r7, #0
 	b _080FCFF2
 	.align 2, 0
-_080FCFD8: .4byte 0x02039BD0
+_080FCFD8: .4byte gNumLinkContestPlayers
 _080FCFDC:
 	lsls r0, r4, #6
 	ldr r1, _080FD008
@@ -359,9 +359,9 @@ _080FCFF2:
 	strh r0, [r1, #8]
 	b _080FD04C
 	.align 2, 0
-_080FD008: .4byte 0x02039AA0
+_080FD008: .4byte gContestMons
 _080FD00C: .4byte 0x0202207C
-_080FD010: .4byte 0x02039BD0
+_080FD010: .4byte gNumLinkContestPlayers
 _080FD014: .4byte 0x03005B60
 _080FD018:
 	ldrh r0, [r4, #0x1e]
@@ -561,7 +561,7 @@ _080FD18E:
 	strh r0, [r1, #8]
 	b _080FD1DA
 	.align 2, 0
-_080FD1A0: .4byte 0x02039BD0
+_080FD1A0: .4byte gNumLinkContestPlayers
 _080FD1A4: .4byte 0x0202207C
 _080FD1A8:
 	ldrh r0, [r4, #0x1e]
@@ -634,7 +634,7 @@ _080FD218:
 	bne _080FD244
 	b _080FD23E
 	.align 2, 0
-_080FD230: .4byte 0x02039BC5
+_080FD230: .4byte gContestPlayerMonIndex
 _080FD234:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -703,8 +703,8 @@ _080FD284:
 	strh r0, [r4, #8]
 	b _080FD306
 	.align 2, 0
-_080FD2B4: .4byte 0x02039BD4
-_080FD2B8: .4byte 0x02039BC5
+_080FD2B4: .4byte gContestResources
+_080FD2B8: .4byte gContestPlayerMonIndex
 _080FD2BC:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -752,8 +752,8 @@ _080FD306:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD314: .4byte 0x02039BD0
-_080FD318: .4byte 0x02039BD4
+_080FD314: .4byte gNumLinkContestPlayers
+_080FD318: .4byte gContestResources
 _080FD31C: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateMoveSelections
 
@@ -806,7 +806,7 @@ _080FD38C:
 	movs r1, #8
 	b _080FD46A
 	.align 2, 0
-_080FD394: .4byte 0x02039BA8
+_080FD394: .4byte gContestMonTotalPoints
 .LTask_LinkContest_CommunicateFinalStandings_Case1:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -823,8 +823,8 @@ _080FD3A4:
 	movs r2, #8
 	b _080FD4A4
 	.align 2, 0
-_080FD3B4: .4byte 0x02039BA8
-_080FD3B8: .4byte 0x02039BCB
+_080FD3B4: .4byte gContestMonTotalPoints
+_080FD3B8: .4byte gContestLinkLeaderIndex
 _080FD3BC: .4byte 0x0202207C
 .LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11:
 	lsls r0, r4, #2
@@ -855,7 +855,7 @@ _080FD3D8:
 	movs r1, #8
 	b _080FD46A
 	.align 2, 0
-_080FD3F4: .4byte 0x02039BB0
+_080FD3F4: .4byte gContestMonAppealPointTotals
 .LTask_LinkContest_CommunicateFinalStandings_Case4:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -870,8 +870,8 @@ _080FD3F4: .4byte 0x02039BB0
 	movs r2, #8
 	b _080FD4A4
 	.align 2, 0
-_080FD414: .4byte 0x02039BB0
-_080FD418: .4byte 0x02039BCB
+_080FD414: .4byte gContestMonAppealPointTotals
+_080FD418: .4byte gContestLinkLeaderIndex
 _080FD41C: .4byte 0x0202207C
 .LTask_LinkContest_CommunicateFinalStandings_Case6:
 	bl IsLinkTaskFinished
@@ -882,7 +882,7 @@ _080FD41C: .4byte 0x0202207C
 	movs r1, #8
 	b _080FD46A
 	.align 2, 0
-_080FD430: .4byte 0x02039BB8
+_080FD430: .4byte gContestMonRound2Points
 .LTask_LinkContest_CommunicateFinalStandings_Case7:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -897,8 +897,8 @@ _080FD430: .4byte 0x02039BB8
 	movs r2, #8
 	b _080FD4A4
 	.align 2, 0
-_080FD450: .4byte 0x02039BB8
-_080FD454: .4byte 0x02039BCB
+_080FD450: .4byte gContestMonRound2Points
+_080FD454: .4byte gContestLinkLeaderIndex
 _080FD458: .4byte 0x0202207C
 .LTask_LinkContest_CommunicateFinalStandings_Case9:
 	bl IsLinkTaskFinished
@@ -921,7 +921,7 @@ _080FD46A:
 	strh r0, [r1, #8]
 	b _080FD4D6
 	.align 2, 0
-_080FD484: .4byte 0x02039BC0
+_080FD484: .4byte gContestFinalStandings
 _080FD488: .4byte 0x03005B60
 .LTask_LinkContest_CommunicateFinalStandings_Case10:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
@@ -947,8 +947,8 @@ _080FD4A4:
 	strh r1, [r0, #8]
 	b _080FD4D6
 	.align 2, 0
-_080FD4BC: .4byte 0x02039BC0
-_080FD4C0: .4byte 0x02039BCB
+_080FD4BC: .4byte gContestFinalStandings
+_080FD4C0: .4byte gContestLinkLeaderIndex
 _080FD4C4: .4byte 0x0202207C
 _080FD4C8: .4byte 0x03005B60
 _080FD4CC:
@@ -1013,7 +1013,7 @@ _080FD548:
 	movs r1, #0x70
 	b _080FD62A
 	.align 2, 0
-_080FD554: .4byte 0x02039BD4
+_080FD554: .4byte gContestResources
 .LTask_LinkContest_CommunicateAppealsState_Case1:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -1032,8 +1032,8 @@ _080FD564:
 	movs r2, #0x70
 	b _080FD664
 	.align 2, 0
-_080FD578: .4byte 0x02039BD4
-_080FD57C: .4byte 0x02039BCB
+_080FD578: .4byte gContestResources
+_080FD57C: .4byte gContestLinkLeaderIndex
 _080FD580: .4byte 0x0202207C
 .LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11:
 	lsls r0, r4, #2
@@ -1066,7 +1066,7 @@ _080FD59C:
 	movs r1, #0x14
 	b _080FD62A
 	.align 2, 0
-_080FD5BC: .4byte 0x02039BD4
+_080FD5BC: .4byte gContestResources
 .LTask_LinkContest_CommunicateAppealsState_Case4:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -1083,8 +1083,8 @@ _080FD5BC: .4byte 0x02039BD4
 	movs r2, #0x14
 	b _080FD664
 	.align 2, 0
-_080FD5E0: .4byte 0x02039BD4
-_080FD5E4: .4byte 0x02039BCB
+_080FD5E0: .4byte gContestResources
+_080FD5E4: .4byte gContestLinkLeaderIndex
 _080FD5E8: .4byte 0x0202207C
 .LTask_LinkContest_CommunicateAppealsState_Case6:
 	bl IsLinkTaskFinished
@@ -1096,7 +1096,7 @@ _080FD5E8: .4byte 0x0202207C
 	ldr r0, [r0, #0x10]
 	b _080FD628
 	.align 2, 0
-_080FD600: .4byte 0x02039BD4
+_080FD600: .4byte gContestResources
 .LTask_LinkContest_CommunicateAppealsState_Case7:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -1107,7 +1107,7 @@ _080FD600: .4byte 0x02039BD4
 	ldr r0, [r0, #0x10]
 	b _080FD658
 	.align 2, 0
-_080FD618: .4byte 0x02039BD4
+_080FD618: .4byte gContestResources
 .LTask_LinkContest_CommunicateAppealsState_Case9:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -1130,7 +1130,7 @@ _080FD62A:
 	strh r0, [r1, #8]
 	b _080FD696
 	.align 2, 0
-_080FD644: .4byte 0x02039BC6
+_080FD644: .4byte gContestantTurnOrder
 _080FD648: .4byte 0x03005B60
 .LTask_LinkContest_CommunicateAppealsState_Case10:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
@@ -1157,8 +1157,8 @@ _080FD664:
 	strh r1, [r0, #8]
 	b _080FD696
 	.align 2, 0
-_080FD67C: .4byte 0x02039BC6
-_080FD680: .4byte 0x02039BCB
+_080FD67C: .4byte gContestantTurnOrder
+_080FD680: .4byte gContestLinkLeaderIndex
 _080FD684: .4byte 0x0202207C
 _080FD688: .4byte 0x03005B60
 _080FD68C:
@@ -1342,7 +1342,7 @@ _080FD7D4:
 	bne _080FD812
 	b _080FD80C
 	.align 2, 0
-_080FD7EC: .4byte 0x02039BA0
+_080FD7EC: .4byte gContestMonRound1Points
 _080FD7F0:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -1365,8 +1365,8 @@ _080FD812:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD818: .4byte 0x02039BA0
-_080FD81C: .4byte 0x02039BCB
+_080FD818: .4byte gContestMonRound1Points
+_080FD81C: .4byte gContestLinkLeaderIndex
 _080FD820: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateRound1Points
 
@@ -1413,7 +1413,7 @@ _080FD864:
 	bne _080FD8A2
 	b _080FD89C
 	.align 2, 0
-_080FD87C: .4byte 0x02039BC6
+_080FD87C: .4byte gContestantTurnOrder
 _080FD880:
 	bl LinkContest_GetBlockReceivedFromAllPlayers
 	lsls r0, r0, #0x18
@@ -1436,8 +1436,8 @@ _080FD8A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD8A8: .4byte 0x02039BC6
-_080FD8AC: .4byte 0x02039BCB
+_080FD8A8: .4byte gContestantTurnOrder
+_080FD8AC: .4byte gContestLinkLeaderIndex
 _080FD8B0: .4byte 0x0202207C
 	thumb_func_end Task_LinkContest_CommunicateRngJP
 

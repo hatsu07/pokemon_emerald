@@ -799,7 +799,7 @@ _081174A0: .4byte 0x00000C08
 _081174A4: .4byte gBattleAnimAttacker
 _081174A8: .4byte 0x020205AC
 _081174AC: .4byte gBattlerSpriteIds
-_081174B0: .4byte 0x02039BD4
+_081174B0: .4byte gContestResources
 _081174B4:
 	ldr r4, _081174D4
 	ldrb r0, [r4]
@@ -1272,7 +1272,7 @@ _081178B4: .4byte 0x00003F3D
 _081178B8: .4byte 0x00003F42
 _081178BC: .4byte 0x020205AC
 _081178C0: .4byte gBattlerSpriteIds
-_081178C4: .4byte 0x02039BD4
+_081178C4: .4byte gContestResources
 _081178C8:
 	ldr r4, _081178EC
 	ldr r0, [r4]
@@ -2404,7 +2404,7 @@ _081181A0: .4byte gBattle_WIN0V
 _081181A4: .4byte 0x00003F3F
 _081181A8: .4byte 0x00003F3D
 _081181AC: .4byte 0x00003F42
-_081181B0: .4byte 0x02039BD4
+_081181B0: .4byte gContestResources
 _081181B4:
 	adds r0, r7, #0
 	bl GetBattlerSide

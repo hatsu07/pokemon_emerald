@@ -87,7 +87,7 @@ _080A55C4: .4byte 0x02022C90
 	ldrh r1, [r2, #2]
 	b _080A5662
 	.align 2, 0
-_080A55E8: .4byte 0x02039BD4
+_080A55E8: .4byte gContestResources
 _080A55EC:
 	ldrh r1, [r2]
 	b _080A5662
@@ -201,7 +201,7 @@ _080A56A2:
 	ldr r2, [r2, #0x10]
 	b _080A570A
 	.align 2, 0
-_080A56C4: .4byte 0x02039BD4
+_080A56C4: .4byte gContestResources
 _080A56C8:
 	ldr r2, [r2, #8]
 	b _080A570A
@@ -580,7 +580,7 @@ GetBattlerSpriteCoord2: @ 0x080A5974
 	ldrh r1, [r2, #2]
 	b _080A59D6
 	.align 2, 0
-_080A59A8: .4byte 0x02039BD4
+_080A59A8: .4byte gContestResources
 _080A59AC:
 	ldrh r1, [r2]
 	b _080A59D6
