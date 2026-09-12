@@ -3092,9 +3092,9 @@ AnimTask_SetAnimAttackerAndTargetForEffectTgt: @ 0x081186E4
 	bx r0
 	.align 2, 0
 _08118704: .4byte 0x020380D6
-_08118708: .4byte 0x02023EB0
+_08118708: .4byte gBattlerTarget
 _0811870C: .4byte 0x020380D7
-_08118710: .4byte 0x02023EB2
+_08118710: .4byte gEffectBattler
 	thumb_func_end AnimTask_SetAnimAttackerAndTargetForEffectTgt
 
 	thumb_func_start AnimTask_IsTargetSameSide
@@ -3148,7 +3148,7 @@ AnimTask_SetAnimTargetToBattlerTarget: @ 0x08118760
 	bx r0
 	.align 2, 0
 _08118778: .4byte 0x020380D7
-_0811877C: .4byte 0x02023EB0
+_0811877C: .4byte gBattlerTarget
 	thumb_func_end AnimTask_SetAnimTargetToBattlerTarget
 
 	thumb_func_start AnimTask_SetAnimAttackerAndTargetForEffectAtk
@@ -3169,9 +3169,9 @@ AnimTask_SetAnimAttackerAndTargetForEffectAtk: @ 0x08118780
 	bx r0
 	.align 2, 0
 _081187A0: .4byte 0x020380D6
-_081187A4: .4byte 0x02023EAF
+_081187A4: .4byte gBattlerAttacker
 _081187A8: .4byte 0x020380D7
-_081187AC: .4byte 0x02023EB2
+_081187AC: .4byte gEffectBattler
 	thumb_func_end AnimTask_SetAnimAttackerAndTargetForEffectAtk
 
 	thumb_func_start AnimTask_SetAttackerInvisibleWaitForSignal

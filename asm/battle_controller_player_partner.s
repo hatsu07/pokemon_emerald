@@ -5508,8 +5508,8 @@ _081BD7D8:
 _081BD7F4: .4byte gActiveBattler
 _081BD7F8: .4byte gBattleBufferA + 4
 _081BD7FC: .4byte gBattleMoves
-_081BD800: .4byte 0x02023EB0
-_081BD804: .4byte 0x02023EB4
+_081BD800: .4byte gBattlerTarget
+_081BD804: .4byte gAbsentBattlerFlags
 _081BD808: .4byte gBitTable
 	thumb_func_end PlayerPartnerHandleChooseMove
 

@@ -1273,7 +1273,7 @@ _080ED41E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ED428: .4byte 0x02023EAC
+_080ED428: .4byte gLastUsedItem
 _080ED42C: .4byte 0x03005AF0
 _080ED430: .4byte 0x03005A9A
 _080ED434: .4byte gGameLanguage

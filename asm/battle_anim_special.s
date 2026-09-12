@@ -1064,7 +1064,7 @@ AnimTask_LoadBallGfx: @ 0x08170AE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170B04: .4byte 0x02023EAC
+_08170B04: .4byte gLastUsedItem
 	thumb_func_end AnimTask_LoadBallGfx
 
 	thumb_func_start AnimTask_FreeBallGfx
@@ -1085,7 +1085,7 @@ AnimTask_FreeBallGfx: @ 0x08170B08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170B2C: .4byte 0x02023EAC
+_08170B2C: .4byte gLastUsedItem
 	thumb_func_end AnimTask_FreeBallGfx
 
 	thumb_func_start AnimTask_IsBallBlockedByTrainer
@@ -1286,7 +1286,7 @@ AnimTask_ThrowBall: @ 0x08170BE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170CB0: .4byte 0x02023EAC
+_08170CB0: .4byte gLastUsedItem
 _08170CB4: .4byte gBallSpriteTemplates
 _08170CB8: .4byte 0x020205AC
 _08170CBC: .4byte 0x020380D7
@@ -1438,7 +1438,7 @@ _08170D38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08170DF0: .4byte 0x02023EAC
+_08170DF0: .4byte gLastUsedItem
 _08170DF4: .4byte gBallSpriteTemplates
 _08170DF8: .4byte 0x020205AC
 _08170DFC: .4byte 0x020380D7
@@ -1660,7 +1660,7 @@ _08170FB6:
 	bx r0
 	.align 2, 0
 _08170FC0: .4byte SpriteCB_Ball_MonShrink
-_08170FC4: .4byte 0x02023EAC
+_08170FC4: .4byte gLastUsedItem
 _08170FC8: .4byte 0x020380D7
 	thumb_func_end SpriteCB_Ball_Arc
 
@@ -2923,7 +2923,7 @@ _0817191A:
 	bx r0
 	.align 2, 0
 _0817197C: .4byte SpriteCB_Ball_Release_Wait
-_08171980: .4byte 0x02023EAC
+_08171980: .4byte gLastUsedItem
 _08171984: .4byte 0x020380D7
 _08171988: .4byte 0x020205AC
 _0817198C: .4byte gBattlerSpriteIds
@@ -5380,7 +5380,7 @@ AnimTask_TargetToEffectBattler: @ 0x08172CB4
 	bx r0
 	.align 2, 0
 _08172CCC: .4byte 0x020380D7
-_08172CD0: .4byte 0x02023EB2
+_08172CD0: .4byte gEffectBattler
 	thumb_func_end AnimTask_TargetToEffectBattler
 
 	thumb_func_start TryShinyAnimation

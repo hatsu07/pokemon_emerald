@@ -436,7 +436,7 @@ _080573D2:
 	.align 2, 0
 _080573D8: .4byte 0x02022C90
 _080573DC: .4byte gActiveBattler
-_080573E0: .4byte 0x02023EB4
+_080573E0: .4byte gAbsentBattlerFlags
 _080573E4: .4byte gBitTable
 _080573E8: .4byte gBattleBufferA
 _080573EC:
@@ -774,7 +774,7 @@ _080576A4: .4byte gBattlerPartyIndexes
 _080576A8: .4byte 0x02024190
 _080576AC: .4byte 0x02024154
 _080576B0: .4byte gBattleMoves
-_080576B4: .4byte 0x02023EB4
+_080576B4: .4byte gAbsentBattlerFlags
 _080576B8: .4byte gBitTable
 _080576BC: .4byte 0x03005AD4
 _080576C0:
@@ -932,7 +932,7 @@ _080577E4: .4byte gBattlerPartyIndexes
 _080577E8: .4byte 0x02024190
 _080577EC: .4byte 0x02024154
 _080577F0: .4byte gBattleMoves
-_080577F4: .4byte 0x02023EB4
+_080577F4: .4byte gAbsentBattlerFlags
 _080577F8: .4byte gBitTable
 _080577FC: .4byte 0x03005AD4
 _08057800: .4byte 0x020205AC
@@ -1163,7 +1163,7 @@ _080579B8:
 	movs r0, #3
 	b _080579E2
 	.align 2, 0
-_080579D8: .4byte 0x02023EB4
+_080579D8: .4byte gAbsentBattlerFlags
 _080579DC: .4byte gBitTable
 _080579E0:
 	movs r0, #1

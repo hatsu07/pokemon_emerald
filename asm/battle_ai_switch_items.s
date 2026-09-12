@@ -380,7 +380,7 @@ _08062AD0: .4byte gActiveBattler
 _08062AD4: .4byte 0x0000FFFF
 _08062AD8: .4byte gBattleMoves
 _08062ADC: .4byte 0x02022C90
-_08062AE0: .4byte 0x02023EB4
+_08062AE0: .4byte gAbsentBattlerFlags
 _08062AE4: .4byte gBitTable
 _08062AE8:
 	ldrb r0, [r5]
@@ -817,7 +817,7 @@ _08062E3A:
 	b _08062EDE
 	.align 2, 0
 _08062E48: .4byte gActiveBattler
-_08062E4C: .4byte 0x02023EB4
+_08062E4C: .4byte gAbsentBattlerFlags
 _08062E50: .4byte gBitTable
 _08062E54: .4byte gBattleMons
 _08062E58: .4byte 0x02022C90
@@ -897,7 +897,7 @@ _08062EE0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08062EF0: .4byte 0x02023EB4
+_08062EF0: .4byte gAbsentBattlerFlags
 _08062EF4: .4byte gBitTable
 _08062EF8: .4byte gBattleMons
 _08062EFC: .4byte gActiveBattler
@@ -1027,7 +1027,7 @@ _08062FE0: .4byte 0x0000FFFF
 _08062FE4: .4byte 0x02023F14
 _08062FE8: .4byte gBattleMoves
 _08062FEC: .4byte 0x02022C90
-_08062FF0: .4byte 0x02023EB4
+_08062FF0: .4byte gAbsentBattlerFlags
 _08062FF4: .4byte gBitTable
 _08062FF8:
 	ldrb r0, [r5]
@@ -1406,7 +1406,7 @@ _080632E4: .4byte gActiveBattler
 _080632E8: .4byte 0x0400E000
 _080632EC: .4byte 0x02023F50
 _080632F0: .4byte 0x02022C90
-_080632F4: .4byte 0x02023EB4
+_080632F4: .4byte gAbsentBattlerFlags
 _080632F8: .4byte gBitTable
 _080632FC:
 	ldrb r0, [r4]
@@ -1916,7 +1916,7 @@ _080636C4:
 	str r4, [sp, #0x14]
 	b _0806371A
 	.align 2, 0
-_080636FC: .4byte 0x02023EB4
+_080636FC: .4byte gAbsentBattlerFlags
 _08063700: .4byte gBitTable
 _08063704:
 	ldrb r0, [r4]
@@ -1951,7 +1951,7 @@ _0806371A:
 	str r0, [sp, #4]
 	b _0806376E
 	.align 2, 0
-_08063748: .4byte 0x02023EB4
+_08063748: .4byte gAbsentBattlerFlags
 _0806374C: .4byte gBitTable
 _08063750:
 	adds r0, r2, #0
@@ -2338,9 +2338,9 @@ _08063A44: .4byte 0x020240A4
 _08063A48: .4byte 0x02024140
 _08063A4C: .4byte 0x02024118
 _08063A50: .4byte 0x02023F20
-_08063A54: .4byte 0x02023EB5
+_08063A54: .4byte gCritMultiplier
 _08063A58: .4byte gBattlerPartyIndexes
-_08063A5C: .4byte 0x02023E94
+_08063A5C: .4byte gBattleMoveDamage
 _08063A60: .4byte gActiveBattler
 _08063A64: .4byte gBattleMoves
 	thumb_func_end GetMostSuitableMonToSwitchInto

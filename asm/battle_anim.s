@@ -123,9 +123,9 @@ DoMoveAnim: @ 0x080A32D8
 	bx r0
 	.align 2, 0
 _080A32FC: .4byte 0x020380D6
-_080A3300: .4byte 0x02023EAF
+_080A3300: .4byte gBattlerAttacker
 _080A3304: .4byte 0x020380D7
-_080A3308: .4byte 0x02023EB0
+_080A3308: .4byte gBattlerTarget
 _080A330C: .4byte gBattleAnims_Moves
 	thumb_func_end DoMoveAnim
 

@@ -200,8 +200,8 @@ _08130A9C: .4byte gBitTable
 _08130AA0: .4byte 0x0203A808
 _08130AA4: .4byte gActiveBattler
 _08130AA8: .4byte 0x02022C90
-_08130AAC: .4byte 0x02023EB0
-_08130AB0: .4byte 0x02023EB4
+_08130AAC: .4byte gBattlerTarget
+_08130AB0: .4byte gAbsentBattlerFlags
 _08130AB4:
 	ldr r0, _08130AD0
 	movs r1, #1
@@ -218,7 +218,7 @@ _08130ABC:
 	bl GetAiScriptsInRecordedBattle
 	b _08130B3A
 	.align 2, 0
-_08130AD0: .4byte 0x02023EB0
+_08130AD0: .4byte gBattlerTarget
 _08130AD4: .4byte 0x02022C90
 _08130AD8:
 	movs r0, #0x80
@@ -657,7 +657,7 @@ _08130E0C:
 	strb r0, [r7]
 	b _08130EE2
 	.align 2, 0
-_08130E24: .4byte 0x02023EB0
+_08130E24: .4byte gBattlerTarget
 _08130E28: .4byte 0x0203A808
 _08130E2C: .4byte 0x0202414C
 _08130E30:
@@ -828,7 +828,7 @@ _08130F32:
 _08130F6C: .4byte 0x0203A808
 _08130F70: .4byte gBattleMons + 0xC
 _08130F74: .4byte 0x0000FFFF
-_08130F78: .4byte 0x02023EB0
+_08130F78: .4byte gBattlerTarget
 	thumb_func_end ChooseMoveOrAction_Doubles
 
 	thumb_func_start BattleAI_DoAIProcessing
@@ -1030,7 +1030,7 @@ _081310D4:
 	b _08131118
 	.align 2, 0
 _081310F4: .4byte 0x0202414C
-_081310F8: .4byte 0x02023EB0
+_081310F8: .4byte gBattlerTarget
 _081310FC: .4byte 0x02023EEC
 _08131100:
 	adds r5, #2
@@ -1366,7 +1366,7 @@ _0813130E:
 	str r1, [r4]
 	b _08131350
 	.align 2, 0
-_08131344: .4byte 0x02023EB0
+_08131344: .4byte gBattlerTarget
 _08131348: .4byte gBattleMons
 _0813134C:
 	adds r0, r2, #7
@@ -1422,7 +1422,7 @@ _08131376:
 	str r1, [r4]
 	b _081313B8
 	.align 2, 0
-_081313AC: .4byte 0x02023EB0
+_081313AC: .4byte gBattlerTarget
 _081313B0: .4byte gBattleMons
 _081313B4:
 	adds r0, r2, #7
@@ -1478,7 +1478,7 @@ _081313DE:
 	str r1, [r4]
 	b _08131420
 	.align 2, 0
-_08131414: .4byte 0x02023EB0
+_08131414: .4byte gBattlerTarget
 _08131418: .4byte gBattleMons
 _0813141C:
 	adds r0, r2, #7
@@ -1534,7 +1534,7 @@ _08131446:
 	str r1, [r4]
 	b _08131488
 	.align 2, 0
-_0813147C: .4byte 0x02023EB0
+_0813147C: .4byte gBattlerTarget
 _08131480: .4byte gBattleMons
 _08131484:
 	adds r0, r2, #7
@@ -1597,7 +1597,7 @@ _081314AE:
 	str r1, [r5]
 	b _081314FE
 	.align 2, 0
-_081314F0: .4byte 0x02023EB0
+_081314F0: .4byte gBattlerTarget
 _081314F4: .4byte gBattleMons
 _081314F8:
 	adds r0, r3, #0
@@ -1660,7 +1660,7 @@ _08131522:
 	str r1, [r5]
 	b _08131572
 	.align 2, 0
-_08131564: .4byte 0x02023EB0
+_08131564: .4byte gBattlerTarget
 _08131568: .4byte gBattleMons
 _0813156C:
 	adds r0, r3, #0
@@ -1723,7 +1723,7 @@ _08131596:
 	str r1, [r5]
 	b _081315E6
 	.align 2, 0
-_081315D8: .4byte 0x02023EB0
+_081315D8: .4byte gBattlerTarget
 _081315DC: .4byte gBattleMons
 _081315E0:
 	adds r0, r3, #0
@@ -1786,7 +1786,7 @@ _0813160A:
 	str r1, [r5]
 	b _0813165A
 	.align 2, 0
-_0813164C: .4byte 0x02023EB0
+_0813164C: .4byte gBattlerTarget
 _08131650: .4byte gBattleMons
 _08131654:
 	adds r0, r3, #0
@@ -1847,7 +1847,7 @@ _0813167E:
 	str r1, [r5]
 	b _081316CA
 	.align 2, 0
-_081316BC: .4byte 0x02023EB0
+_081316BC: .4byte gBattlerTarget
 _081316C0: .4byte 0x02023F50
 _081316C4:
 	adds r0, r3, #0
@@ -1908,7 +1908,7 @@ _081316EE:
 	str r1, [r5]
 	b _0813173A
 	.align 2, 0
-_0813172C: .4byte 0x02023EB0
+_0813172C: .4byte gBattlerTarget
 _08131730: .4byte 0x02023F50
 _08131734:
 	adds r0, r3, #0
@@ -1972,7 +1972,7 @@ _0813175A:
 	str r1, [r4]
 	b _081317B6
 	.align 2, 0
-_081317A4: .4byte 0x02023EB0
+_081317A4: .4byte gBattlerTarget
 _081317A8: .4byte 0x0203A804
 _081317AC: .4byte 0x02023F32
 _081317B0:
@@ -2037,7 +2037,7 @@ _081317D6:
 	str r1, [r4]
 	b _08131832
 	.align 2, 0
-_08131820: .4byte 0x02023EB0
+_08131820: .4byte gBattlerTarget
 _08131824: .4byte 0x0203A804
 _08131828: .4byte 0x02023F32
 _0813182C:
@@ -2891,7 +2891,7 @@ _08131E08: .4byte 0x0203A808
 	.align 2, 0
 _08131E24: .4byte 0x0202414C
 _08131E28: .4byte gBattleMons
-_08131E2C: .4byte 0x02023EB0
+_08131E2C: .4byte gBattlerTarget
 .LBattleAICmd_get_type_Case3:
 	ldr r0, _08131E48
 	ldr r0, [r0]
@@ -2925,7 +2925,7 @@ _08131E50: .4byte 0x0203A808
 	.align 2, 0
 _08131E6C: .4byte 0x0202414C
 _08131E70: .4byte gBattleMons
-_08131E74: .4byte 0x02023EB0
+_08131E74: .4byte gBattlerTarget
 .LBattleAICmd_get_type_Case4:
 	ldr r0, _08131E9C
 	ldr r0, [r0]
@@ -2975,7 +2975,7 @@ _08131EC4:
 	ldrb r0, [r0]
 	b _08131EE0
 	.align 2, 0
-_08131ECC: .4byte 0x02023EB0
+_08131ECC: .4byte gBattlerTarget
 _08131ED0:
 	ldr r0, _08131ED4
 	b _08131EDA
@@ -2991,7 +2991,7 @@ _08131EE0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08131EE4: .4byte 0x02023EB0
+_08131EE4: .4byte gBattlerTarget
 	thumb_func_end BattleAI_GetWantedBattler
 
 	thumb_func_start BattleAICmd_is_of_type
@@ -3246,12 +3246,12 @@ _081320CC: .4byte 0x020240A4
 _081320D0: .4byte 0x02024140
 _081320D4: .4byte 0x02024118
 _081320D8: .4byte 0x02023F20
-_081320DC: .4byte 0x02023EB5
+_081320DC: .4byte gCritMultiplier
 _081320E0: .4byte gBattleMons
 _081320E4: .4byte 0x0203A808
 _081320E8: .4byte gCurrentMove
-_081320EC: .4byte 0x02023EB0
-_081320F0: .4byte 0x02023E94
+_081320EC: .4byte gBattlerTarget
+_081320F0: .4byte gBattleMoveDamage
 _081320F4:
 	mov r1, sp
 	add r1, r8
@@ -3370,7 +3370,7 @@ _081321B6:
 	.align 2, 0
 _081321CC: .4byte 0x0202414C
 _081321D0: .4byte 0x02023EEC
-_081321D4: .4byte 0x02023EB0
+_081321D4: .4byte gBattlerTarget
 	thumb_func_end BattleAICmd_get_last_used_battler_move
 
 	thumb_func_start BattleAICmd_if_equal_
@@ -3473,7 +3473,7 @@ BattleAICmd_if_user_goes: @ 0x08132250
 	b _08132298
 	.align 2, 0
 _08132288: .4byte 0x0203A808
-_0813228C: .4byte 0x02023EB0
+_0813228C: .4byte gBattlerTarget
 _08132290: .4byte 0x0203A804
 _08132294:
 	adds r0, r2, #6
@@ -3513,7 +3513,7 @@ BattleAICmd_if_user_doesnt_go: @ 0x0813229C
 	b _081322E4
 	.align 2, 0
 _081322D4: .4byte 0x0203A808
-_081322D8: .4byte 0x02023EB0
+_081322D8: .4byte gBattlerTarget
 _081322DC: .4byte 0x0203A804
 _081322E0:
 	adds r0, r2, #6
@@ -3593,7 +3593,7 @@ _08132334:
 	ldrb r6, [r0]
 	b _08132382
 	.align 2, 0
-_08132364: .4byte 0x02023EB0
+_08132364: .4byte gBattlerTarget
 _08132368: .4byte 0x020243E8
 _0813236C: .4byte 0x02024190
 _08132370: .4byte 0x02022C90
@@ -3733,7 +3733,7 @@ _08132452:
 	str r0, [r1, #8]
 	b _08132538
 	.align 2, 0
-_08132474: .4byte 0x02023EB0
+_08132474: .4byte gBattlerTarget
 _08132478: .4byte gActiveBattler
 _0813247C: .4byte 0x0202414C
 _08132480:
@@ -4086,13 +4086,13 @@ _08132704: .4byte 0x020240A4
 _08132708: .4byte 0x02024140
 _0813270C: .4byte 0x02024118
 _08132710: .4byte 0x02023F20
-_08132714: .4byte 0x02023EB5
+_08132714: .4byte gCritMultiplier
 _08132718: .4byte 0x0202414C
-_0813271C: .4byte 0x02023E94
+_0813271C: .4byte gBattleMoveDamage
 _08132720: .4byte gCurrentMove
 _08132724: .4byte gBattleMons + 0xC
 _08132728: .4byte 0x0203A808
-_0813272C: .4byte 0x02023EB0
+_0813272C: .4byte gBattlerTarget
 _08132730: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_highest_type_effectiveness
 
@@ -4182,12 +4182,12 @@ _081327CC: .4byte 0x020240A4
 _081327D0: .4byte 0x02024140
 _081327D4: .4byte 0x02024118
 _081327D8: .4byte 0x02023F20
-_081327DC: .4byte 0x02023EB5
-_081327E0: .4byte 0x02023E94
+_081327DC: .4byte gCritMultiplier
+_081327E0: .4byte gBattleMoveDamage
 _081327E4: .4byte gCurrentMove
 _081327E8: .4byte 0x0202414C
 _081327EC: .4byte 0x0203A808
-_081327F0: .4byte 0x02023EB0
+_081327F0: .4byte gBattlerTarget
 _081327F4: .4byte 0x0203A804
 _081327F8:
 	adds r0, r2, #6
@@ -4320,7 +4320,7 @@ _081328CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081328DC: .4byte 0x02023EB0
+_081328DC: .4byte gBattlerTarget
 _081328E0: .4byte 0x020243E8
 _081328E4: .4byte 0x02024190
 _081328E8: .4byte 0x0203A804
@@ -4430,7 +4430,7 @@ _08132984:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081329B8: .4byte 0x02023EB0
+_081329B8: .4byte gBattlerTarget
 _081329BC: .4byte 0x020243E8
 _081329C0: .4byte 0x02024190
 _081329C4: .4byte 0x0203A804
@@ -4625,7 +4625,7 @@ _08132AEA:
 	str r1, [r4]
 	b _08132B2E
 	.align 2, 0
-_08132B20: .4byte 0x02023EB0
+_08132B20: .4byte gBattlerTarget
 _08132B24: .4byte gBattleMons
 _08132B28:
 	adds r0, r2, #0
@@ -4682,7 +4682,7 @@ _08132B52:
 	str r1, [r4]
 	b _08132B96
 	.align 2, 0
-_08132B88: .4byte 0x02023EB0
+_08132B88: .4byte gBattlerTarget
 _08132B8C: .4byte gBattleMons
 _08132B90:
 	adds r0, r2, #0
@@ -4739,7 +4739,7 @@ _08132BBA:
 	str r1, [r4]
 	b _08132BFE
 	.align 2, 0
-_08132BF0: .4byte 0x02023EB0
+_08132BF0: .4byte gBattlerTarget
 _08132BF4: .4byte gBattleMons
 _08132BF8:
 	adds r0, r2, #0
@@ -4796,7 +4796,7 @@ _08132C22:
 	str r1, [r4]
 	b _08132C66
 	.align 2, 0
-_08132C58: .4byte 0x02023EB0
+_08132C58: .4byte gBattlerTarget
 _08132C5C: .4byte gBattleMons
 _08132C60:
 	adds r0, r2, #0
@@ -4902,11 +4902,11 @@ _08132D24: .4byte 0x020240A4
 _08132D28: .4byte 0x02024140
 _08132D2C: .4byte 0x02024118
 _08132D30: .4byte 0x02023F20
-_08132D34: .4byte 0x02023EB5
+_08132D34: .4byte gCritMultiplier
 _08132D38: .4byte gCurrentMove
 _08132D3C: .4byte 0x0203A808
-_08132D40: .4byte 0x02023EB0
-_08132D44: .4byte 0x02023E94
+_08132D40: .4byte gBattlerTarget
+_08132D44: .4byte gBattleMoveDamage
 _08132D48: .4byte gBattleMons
 _08132D4C: .4byte 0x0203A804
 _08132D50:
@@ -5008,11 +5008,11 @@ _08132E0C: .4byte 0x020240A4
 _08132E10: .4byte 0x02024140
 _08132E14: .4byte 0x02024118
 _08132E18: .4byte 0x02023F20
-_08132E1C: .4byte 0x02023EB5
+_08132E1C: .4byte gCritMultiplier
 _08132E20: .4byte gCurrentMove
 _08132E24: .4byte 0x0203A808
-_08132E28: .4byte 0x02023EB0
-_08132E2C: .4byte 0x02023E94
+_08132E28: .4byte gBattlerTarget
+_08132E2C: .4byte gBattleMoveDamage
 _08132E30: .4byte gBattleMons
 _08132E34: .4byte 0x0203A804
 _08132E38:
@@ -5171,7 +5171,7 @@ _08132F4E:
 	b _08132F74
 	.align 2, 0
 _08132F54: .4byte 0x0202414C
-_08132F58: .4byte 0x02023EB0
+_08132F58: .4byte gBattlerTarget
 _08132F5C:
 	ldr r2, [r6]
 	ldrb r1, [r2, #4]
@@ -5290,7 +5290,7 @@ _08133024:
 	b _0813304C
 	.align 2, 0
 _0813302C: .4byte 0x0202414C
-_08133030: .4byte 0x02023EB0
+_08133030: .4byte gBattlerTarget
 _08133034:
 	ldr r2, [r5]
 	ldrb r1, [r2, #4]
@@ -5423,7 +5423,7 @@ _08133118: .4byte gBattleMons
 _0813311C: .4byte 0x0203A808
 _08133120: .4byte gBattleMoves
 _08133124: .4byte 0x0202414C
-_08133128: .4byte 0x02023EB0
+_08133128: .4byte gBattlerTarget
 _0813312C:
 	ldr r2, [r5]
 	ldrb r1, [r2, #3]
@@ -5544,7 +5544,7 @@ _081331F6:
 	b _08133228
 	.align 2, 0
 _08133200: .4byte 0x0202414C
-_08133204: .4byte 0x02023EB0
+_08133204: .4byte gBattlerTarget
 _08133208: .4byte gBattleMoves
 _0813320C: .4byte 0x0203A804
 _08133210:
@@ -5600,7 +5600,7 @@ _0813324E:
 	beq _08133278
 	b _0813328E
 	.align 2, 0
-_0813326C: .4byte 0x02023EB0
+_0813326C: .4byte gBattlerTarget
 _08133270: .4byte 0x02023F60
 _08133274:
 	cmp r0, #1
@@ -5827,7 +5827,7 @@ _081333EA:
 	ldr r1, [r4]
 	b _08133426
 	.align 2, 0
-_08133408: .4byte 0x02023EB0
+_08133408: .4byte gBattlerTarget
 _0813340C: .4byte gActiveBattler
 _08133410: .4byte 0x0202414C
 _08133414:
@@ -5963,7 +5963,7 @@ _081334E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133510: .4byte 0x02023EB0
+_08133510: .4byte gBattlerTarget
 _08133514: .4byte gBattleMons
 _08133518: .4byte 0x0202414C
 _0813351C: .4byte 0x0203A804
@@ -6004,7 +6004,7 @@ _0813353E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133560: .4byte 0x02023EB0
+_08133560: .4byte gBattlerTarget
 _08133564: .4byte 0x0202414C
 _08133568: .4byte 0x02023F60
 	thumb_func_end BattleAICmd_is_first_turn_for
@@ -6044,7 +6044,7 @@ _0813358A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081335AC: .4byte 0x02023EB0
+_081335AC: .4byte gBattlerTarget
 _081335B0: .4byte 0x0202414C
 _081335B4: .4byte 0x02023F60
 	thumb_func_end BattleAICmd_get_stockpile_count
@@ -6105,7 +6105,7 @@ _081335FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08133620: .4byte 0x02023EB0
+_08133620: .4byte gBattlerTarget
 _08133624: .4byte 0x0202414C
 _08133628: .4byte 0x02024140
 	thumb_func_end BattleAICmd_get_used_held_item
@@ -6217,7 +6217,7 @@ _081336CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081336F0: .4byte 0x02023EB0
+_081336F0: .4byte gBattlerTarget
 _081336F4: .4byte 0x0202414C
 _081336F8: .4byte 0x02023F60
 	thumb_func_end BattleAICmd_get_protect_count
@@ -6366,7 +6366,7 @@ _081337AA:
 	.align 2, 0
 _081337D0: .4byte gBattleMons
 _081337D4: .4byte 0x0203A808
-_081337D8: .4byte 0x02023EB0
+_081337D8: .4byte gBattlerTarget
 _081337DC:
 	ldr r3, _08133800
 	ldr r0, _08133804
@@ -6389,7 +6389,7 @@ _081337DC:
 	.align 2, 0
 _08133800: .4byte gBattleMons
 _08133804: .4byte 0x0203A808
-_08133808: .4byte 0x02023EB0
+_08133808: .4byte gBattlerTarget
 _0813380C:
 	ldr r3, _08133848
 	ldr r0, _0813384C
@@ -6424,7 +6424,7 @@ _0813382E:
 	.align 2, 0
 _08133848: .4byte gBattleMons
 _0813384C: .4byte 0x0203A808
-_08133850: .4byte 0x02023EB0
+_08133850: .4byte gBattlerTarget
 _08133854:
 	adds r0, r4, #6
 	str r0, [r5]
@@ -6465,7 +6465,7 @@ BattleAICmd_if_target_taunted: @ 0x08133860
 	b _081338A8
 	.align 2, 0
 _08133894: .4byte 0x02023F60
-_08133898: .4byte 0x02023EB0
+_08133898: .4byte gBattlerTarget
 _0813389C: .4byte 0x0203A804
 _081338A0:
 	ldr r1, _081338AC
@@ -6509,7 +6509,7 @@ BattleAICmd_if_target_not_taunted: @ 0x081338B0
 	b _081338F8
 	.align 2, 0
 _081338E4: .4byte 0x02023F60
-_081338E8: .4byte 0x02023EB0
+_081338E8: .4byte gBattlerTarget
 _081338EC: .4byte 0x0203A804
 _081338F0:
 	ldr r1, _081338FC
@@ -6552,7 +6552,7 @@ BattleAICmd_if_target_is_ally: @ 0x08133900
 	b _08133948
 	.align 2, 0
 _08133934: .4byte 0x0203A808
-_08133938: .4byte 0x02023EB0
+_08133938: .4byte gBattlerTarget
 _0813393C: .4byte 0x0203A804
 _08133940:
 	ldr r1, _0813394C

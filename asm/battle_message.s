@@ -95,11 +95,11 @@ _0814E220:
 _0814E22C: .4byte 0x0203A874
 _0814E230: .4byte gActiveBattler
 _0814E234: .4byte gBattleBufferA + 4
-_0814E238: .4byte 0x02023EAC
-_0814E23C: .4byte 0x02023EAE
+_0814E238: .4byte gLastUsedItem
+_0814E23C: .4byte gLastUsedAbility
 _0814E240: .4byte 0x02024118
 _0814E244: .4byte 0x02024140
-_0814E248: .4byte 0x02023EB3
+_0814E248: .4byte gPotentialItemEffectBattler
 _0814E24C: .4byte gBattleTextBuff1
 _0814E250: .4byte 0x0203A870
 _0814E254: .4byte gBattleTextBuff2
@@ -1153,7 +1153,7 @@ _0814EB0C: .4byte 0x020243E8
 	ldr r4, _0814EB40
 	b _0814EB4E
 	.align 2, 0
-_0814EB34: .4byte 0x02023EAF
+_0814EB34: .4byte gBattlerAttacker
 _0814EB38: .4byte 0x02022C90
 _0814EB3C: .4byte sText_WildPkmnPrefix
 _0814EB40: .4byte sText_FoePkmnPrefix
@@ -1244,7 +1244,7 @@ _0814EBC4: .4byte 0x02024190
 	bl GetMonData
 	b _0814EC3C
 	.align 2, 0
-_0814EC04: .4byte 0x02023EAF
+_0814EC04: .4byte gBattlerAttacker
 _0814EC08: .4byte gBattlerPartyIndexes
 _0814EC0C: .4byte 0x02024190
 _0814EC10:
@@ -1321,7 +1321,7 @@ _0814EC90:
 	bl GetMonData
 	b _0814ECDA
 	.align 2, 0
-_0814ECA8: .4byte 0x02023EAF
+_0814ECA8: .4byte gBattlerAttacker
 _0814ECAC: .4byte 0x02022C90
 _0814ECB0: .4byte sText_WildPkmnPrefix
 _0814ECB4: .4byte sText_FoePkmnPrefix
@@ -1394,7 +1394,7 @@ _0814ED2C:
 	bl GetMonData
 	b _0814ED76
 	.align 2, 0
-_0814ED44: .4byte 0x02023EB0
+_0814ED44: .4byte gBattlerTarget
 _0814ED48: .4byte 0x02022C90
 _0814ED4C: .4byte sText_WildPkmnPrefix
 _0814ED50: .4byte sText_FoePkmnPrefix
@@ -1467,7 +1467,7 @@ _0814EDC8:
 	bl GetMonData
 	b _0814EE12
 	.align 2, 0
-_0814EDE0: .4byte 0x02023EB2
+_0814EDE0: .4byte gEffectBattler
 _0814EDE4: .4byte 0x02022C90
 _0814EDE8: .4byte sText_WildPkmnPrefix
 _0814EDEC: .4byte sText_FoePkmnPrefix
@@ -1712,9 +1712,9 @@ _0814EFAC: .4byte gMoveNames
 	.align 2, 0
 _0814EFE4: .4byte 0x02022C90
 _0814EFE8: .4byte 0x02000002
-_0814EFEC: .4byte 0x02023EAC
+_0814EFEC: .4byte gLastUsedItem
 _0814EFF0: .4byte 0x02024118
-_0814EFF4: .4byte 0x02023EB3
+_0814EFF4: .4byte gPotentialItemEffectBattler
 _0814EFF8:
 	ldr r2, _0814F020
 	ldrb r1, [r2]
@@ -1736,7 +1736,7 @@ _0814F004:
 	bl StringAppend
 	b _0814F5DA
 	.align 2, 0
-_0814F020: .4byte 0x02023EB3
+_0814F020: .4byte gPotentialItemEffectBattler
 _0814F024: .4byte 0x020240A8
 _0814F028: .4byte gText_BattleBerryNameSuffix
 _0814F02C:
@@ -1767,7 +1767,7 @@ _0814F02C:
 	.align 2, 0
 _0814F060: .4byte 0x020226A0
 _0814F064: .4byte 0x02024118
-_0814F068: .4byte 0x02023EB3
+_0814F068: .4byte gPotentialItemEffectBattler
 _0814F06C: .4byte 0x020240A8
 _0814F070: .4byte gText_BattleBerryNameSuffix
 _0814F074:
@@ -1787,26 +1787,26 @@ _0814F086:
 	bl CopyItemName
 	b _0814F5DA
 	.align 2, 0
-_0814F094: .4byte 0x02023EAC
+_0814F094: .4byte gLastUsedItem
 .LBattleStringExpandPlaceholders_Case23:
 	ldr r0, _0814F09C
 	b _0814F0D8
 	.align 2, 0
-_0814F09C: .4byte 0x02023EAE
+_0814F09C: .4byte gLastUsedAbility
 .LBattleStringExpandPlaceholders_Case24:
 	ldr r1, _0814F0A8
 	ldr r0, _0814F0AC
 	b _0814F0D4
 	.align 2, 0
 _0814F0A8: .4byte 0x0203A870
-_0814F0AC: .4byte 0x02023EAF
+_0814F0AC: .4byte gBattlerAttacker
 .LBattleStringExpandPlaceholders_Case25:
 	ldr r1, _0814F0B8
 	ldr r0, _0814F0BC
 	b _0814F0D4
 	.align 2, 0
 _0814F0B8: .4byte 0x0203A870
-_0814F0BC: .4byte 0x02023EB0
+_0814F0BC: .4byte gBattlerTarget
 .LBattleStringExpandPlaceholders_Case26:
 	ldr r1, _0814F0C8
 	ldr r0, _0814F0CC
@@ -1830,7 +1830,7 @@ _0814F0D8:
 	b _0814F5DC
 	.align 2, 0
 _0814F0E4: .4byte 0x0203A870
-_0814F0E8: .4byte 0x02023EB2
+_0814F0E8: .4byte gEffectBattler
 _0814F0EC: .4byte gAbilityNames
 .LBattleStringExpandPlaceholders_Case28:
 	ldr r0, _0814F104
@@ -2231,7 +2231,7 @@ _0814F404: .4byte sText_Lanettes
 	ldr r0, _0814F40C
 	b _0814F412
 	.align 2, 0
-_0814F40C: .4byte 0x02023EAF
+_0814F40C: .4byte gBattlerAttacker
 .LBattleStringExpandPlaceholders_Case43:
 	ldr r0, _0814F428
 _0814F412:
@@ -2246,14 +2246,14 @@ _0814F422:
 	ldr r4, _0814F430
 	b _0814F5DC
 	.align 2, 0
-_0814F428: .4byte 0x02023EB0
+_0814F428: .4byte gBattlerTarget
 _0814F42C: .4byte sText_FoePkmnPrefix3
 _0814F430: .4byte sText_AllyPkmnPrefix2
 .LBattleStringExpandPlaceholders_Case40:
 	ldr r0, _0814F438
 	b _0814F43E
 	.align 2, 0
-_0814F438: .4byte 0x02023EAF
+_0814F438: .4byte gBattlerAttacker
 .LBattleStringExpandPlaceholders_Case41:
 	ldr r0, _0814F454
 _0814F43E:
@@ -2268,14 +2268,14 @@ _0814F44E:
 	ldr r4, _0814F45C
 	b _0814F5DC
 	.align 2, 0
-_0814F454: .4byte 0x02023EB0
+_0814F454: .4byte gBattlerTarget
 _0814F458: .4byte sText_FoePkmnPrefix2
 _0814F45C: .4byte sText_AllyPkmnPrefix
 .LBattleStringExpandPlaceholders_Case44:
 	ldr r0, _0814F464
 	b _0814F46A
 	.align 2, 0
-_0814F464: .4byte 0x02023EAF
+_0814F464: .4byte gBattlerAttacker
 .LBattleStringExpandPlaceholders_Case45:
 	ldr r0, _0814F480
 _0814F46A:
@@ -2290,7 +2290,7 @@ _0814F47A:
 	ldr r4, _0814F488
 	b _0814F5DC
 	.align 2, 0
-_0814F480: .4byte 0x02023EB0
+_0814F480: .4byte gBattlerTarget
 _0814F484: .4byte sText_FoePkmnPrefix4
 _0814F488: .4byte sText_AllyPkmnPrefix3
 .LBattleStringExpandPlaceholders_Case46:
@@ -2845,7 +2845,7 @@ _0814F8B8: .4byte 0x02022C90
 _0814F8BC: .4byte 0x02000002
 _0814F8C0: .4byte 0x020226A0
 _0814F8C4: .4byte 0x02024118
-_0814F8C8: .4byte 0x02023EB3
+_0814F8C8: .4byte gPotentialItemEffectBattler
 _0814F8CC: .4byte 0x020240A8
 _0814F8D0: .4byte gText_BattleBerryNameSuffix
 _0814F8D4:

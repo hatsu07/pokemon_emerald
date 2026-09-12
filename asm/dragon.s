@@ -369,7 +369,7 @@ AnimDragonDanceOrb: @ 0x08113AA0
 	.align 2, 0
 _08113AF4: .4byte 0x020380D6
 _08113AF8: .4byte 0x020380BE
-_08113AFC: .4byte 0x02023EAF
+_08113AFC: .4byte gBattlerAttacker
 _08113B00:
 	lsrs r0, r1, #0x11
 _08113B02:

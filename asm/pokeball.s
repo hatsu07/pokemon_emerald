@@ -168,7 +168,7 @@ _08074F38: .4byte gBattlerPartyIndexes
 _08074F3C: .4byte 0x02024190
 _08074F40: .4byte gBallSpriteTemplates
 _08074F44: .4byte 0x020205AC
-_08074F48: .4byte 0x02023EB0
+_08074F48: .4byte gBattlerTarget
 _08074F4C: .4byte SpriteCB_PlayerMonSendOut_1
 _08074F50:
 	adds r0, r5, #0
@@ -195,7 +195,7 @@ _08074F50:
 	str r1, [r0]
 	b _08074F9A
 	.align 2, 0
-_08074F84: .4byte 0x02023EB0
+_08074F84: .4byte gBattlerTarget
 _08074F88: .4byte SpriteCB_OpponentMonSendOut
 _08074F8C:
 	movs r0, #1
@@ -220,7 +220,7 @@ _08074F9A:
 	bl DestroyTask
 	b _0807500A
 	.align 2, 0
-_08074FB8: .4byte 0x02023EB0
+_08074FB8: .4byte gBattlerTarget
 _08074FBC: .4byte 0x020205AC
 _08074FC0:
 	movs r0, #0x22

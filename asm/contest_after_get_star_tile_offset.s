@@ -6935,7 +6935,7 @@ CreateInvisibleBattleTargetSprite: @ 0x080DE184
 	.align 2, 0
 _080DE1B0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DE1B4: .4byte gBattlerSpriteIds
-_080DE1B8: .4byte 0x02023EB0
+_080DE1B8: .4byte gBattlerTarget
 _080DE1BC: .4byte 0x020205AC
 	thumb_func_end CreateInvisibleBattleTargetSprite
 
@@ -7037,7 +7037,7 @@ _080DE230: .4byte .LSelectContestMoveBankTarget_JumpTable
 	movs r0, #2
 	b _080DE2C8
 	.align 2, 0
-_080DE2C0: .4byte 0x02023EB0
+_080DE2C0: .4byte gBattlerTarget
 .LSelectContestMoveBankTarget_Case0_1_3_4_5_6_7_8_9_10_11_12_13_14_15_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32:
 	ldr r1, _080DE2D0
 	movs r0, #3
@@ -7046,7 +7046,7 @@ _080DE2C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DE2D0: .4byte 0x02023EB0
+_080DE2D0: .4byte gBattlerTarget
 	thumb_func_end SelectContestMoveBankTarget
 
 	thumb_func_start Contest_PrintTextToBg0WindowStd

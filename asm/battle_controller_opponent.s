@@ -5666,7 +5666,7 @@ _08061C14:
 	movs r1, #0xf
 	b _08061BBA
 	.align 2, 0
-_08061C20: .4byte 0x02023EB0
+_08061C20: .4byte gBattlerTarget
 _08061C24:
 	ldr r3, _08061C94
 	lsls r0, r4, #1
@@ -5725,9 +5725,9 @@ _08061C80:
 	b _08061BBE
 	.align 2, 0
 _08061C94: .4byte gBattleMoves
-_08061C98: .4byte 0x02023EB0
+_08061C98: .4byte gBattlerTarget
 _08061C9C: .4byte gActiveBattler
-_08061CA0: .4byte 0x02023EB4
+_08061CA0: .4byte gAbsentBattlerFlags
 _08061CA4: .4byte gBitTable
 _08061CA8:
 	movs r6, #3

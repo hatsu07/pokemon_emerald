@@ -3947,7 +3947,7 @@ _080695C4: .4byte 0x00000175
 _080695C8: .4byte 0x02024184
 _080695CC: .4byte gBattleMoves
 _080695D0: .4byte gCurrentMove
-_080695D4: .4byte 0x02023EB5
+_080695D4: .4byte gCritMultiplier
 _080695D8: .4byte gStatStageRatios
 _080695DC:
 	adds r5, r7, #0
@@ -4123,7 +4123,7 @@ _08069712:
 	.align 2, 0
 _08069728: .4byte 0x02022C90
 _0806972C: .4byte gBattleMoves
-_08069730: .4byte 0x02023EB5
+_08069730: .4byte gCritMultiplier
 _08069734: .4byte gStatStageRatios
 _08069738:
 	mov r5, r8
@@ -4418,7 +4418,7 @@ _08069968:
 	b _08069A02
 	.align 2, 0
 _08069974: .4byte gActiveBattler
-_08069978: .4byte 0x02023EB4
+_08069978: .4byte gAbsentBattlerFlags
 _0806997C: .4byte gBitTable
 _08069980:
 	movs r5, #0
@@ -4452,8 +4452,8 @@ _080699B4:
 	ble _08069982
 	b _08069A02
 	.align 2, 0
-_080699BC: .4byte 0x02023EAF
-_080699C0: .4byte 0x02023EB4
+_080699BC: .4byte gBattlerAttacker
+_080699C0: .4byte gAbsentBattlerFlags
 _080699C4: .4byte gBitTable
 _080699C8:
 	movs r5, #0
@@ -4491,8 +4491,8 @@ _08069A02:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08069A0C: .4byte 0x02023EB0
-_08069A10: .4byte 0x02023EB4
+_08069A0C: .4byte gBattlerTarget
+_08069A10: .4byte gAbsentBattlerFlags
 _08069A14: .4byte gBitTable
 	thumb_func_end CountAliveMonsInBattle
 
@@ -4598,7 +4598,7 @@ _08069AC0:
 	adds r0, r4, #0
 	b _08069AE6
 	.align 2, 0
-_08069AD8: .4byte 0x02023EB4
+_08069AD8: .4byte gAbsentBattlerFlags
 _08069ADC: .4byte gBitTable
 _08069AE0:
 	movs r0, #2
@@ -7576,7 +7576,7 @@ GetAbilityBySpecies: @ 0x0806B15C
 	ldrb r0, [r0, #0x17]
 	b _0806B18E
 	.align 2, 0
-_0806B178: .4byte 0x02023EAE
+_0806B178: .4byte gLastUsedAbility
 _0806B17C: .4byte gSpeciesInfo
 _0806B180:
 	ldr r2, _0806B198
@@ -7592,7 +7592,7 @@ _0806B18E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806B198: .4byte 0x02023EAE
+_0806B198: .4byte gLastUsedAbility
 _0806B19C: .4byte gSpeciesInfo
 	thumb_func_end GetAbilityBySpecies
 
@@ -8519,7 +8519,7 @@ _0806B888:
 	str r0, [sp, #0x38]
 	b _0806B934
 	.align 2, 0
-_0806B8E4: .4byte 0x02023EB3
+_0806B8E4: .4byte gPotentialItemEffectBattler
 _0806B8E8: .4byte 0x0202415C
 _0806B8EC: .4byte 0x03002360
 _0806B8F0: .4byte 0x00000439
@@ -9405,7 +9405,7 @@ _0806BFC0:
 	.align 2, 0
 _0806C008: .4byte 0x03002360
 _0806C00C: .4byte 0x00000439
-_0806C010: .4byte 0x02023EB4
+_0806C010: .4byte gAbsentBattlerFlags
 _0806C014: .4byte gBitTable
 _0806C018: .4byte gBattlerPartyIndexes
 _0806C01C: .4byte gActiveBattler
@@ -9435,7 +9435,7 @@ _0806C038:
 	strb r0, [r1, #4]
 	b _0806C076
 	.align 2, 0
-_0806C050: .4byte 0x02023EB4
+_0806C050: .4byte gAbsentBattlerFlags
 _0806C054: .4byte gBitTable
 _0806C058: .4byte gActiveBattler
 _0806C05C: .4byte 0x03005A70
@@ -9608,7 +9608,7 @@ _0806C1B4:
 	mov sl, r2
 	b .LPokemonUseItemEffects_Case4_5_6
 	.align 2, 0
-_0806C1C0: .4byte 0x02023E94
+_0806C1C0: .4byte gBattleMoveDamage
 _0806C1C4:
 	movs r7, #2
 	mov r0, sl
@@ -10678,7 +10678,7 @@ BufferStatRoseMessage: @ 0x0806C9E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806CA1C: .4byte 0x02023EB0
+_0806CA1C: .4byte gBattlerTarget
 _0806CA20: .4byte 0x0202415C
 _0806CA24: .4byte gBattleTextBuff1
 _0806CA28: .4byte gStatNamesTable
@@ -10766,8 +10766,8 @@ _0806CABC:
 	.align 2, 0
 _0806CAD4: .4byte gItemEffectTable
 _0806CAD8: .4byte 0x0202415C
-_0806CADC: .4byte 0x02023EB3
-_0806CAE0: .4byte 0x02023EAF
+_0806CADC: .4byte gPotentialItemEffectBattler
+_0806CAE0: .4byte gBattlerAttacker
 _0806CAE4:
 	ldr r0, _0806CB20
 	ldrb r0, [r0]
@@ -10801,7 +10801,7 @@ _0806CB12:
 	.align 2, 0
 _0806CB20: .4byte 0x0202415C
 _0806CB24: .4byte gPokemonData_085A9D39
-_0806CB28: .4byte 0x02023EAF
+_0806CB28: .4byte gBattlerAttacker
 _0806CB2C: .4byte gPokemonData_085A9D15
 _0806CB30: .4byte gDisplayedStringBattle
 	thumb_func_end UseStatIncreaseItem
@@ -14197,7 +14197,7 @@ SetMonPreventsSwitchingString: @ 0x0806E420
 	bl pokemon_order_func
 	b _0806E482
 	.align 2, 0
-_0806E464: .4byte 0x02023EAE
+_0806E464: .4byte gLastUsedAbility
 _0806E468: .4byte 0x02024140
 _0806E46C: .4byte gBattleTextBuff1
 _0806E470: .4byte gBattlerPartyIndexes

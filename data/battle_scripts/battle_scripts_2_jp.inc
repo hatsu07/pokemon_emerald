@@ -50,7 +50,7 @@ BattleScript_SafariBallThrow: @ 0x0828A306
 	bs_handleballthrow
     .globl BattleScript_SuccessBallThrow
 BattleScript_SuccessBallThrow:
-	bs_jumpifhalfword 0x00, 0x02023EAC, 0x0005, 0x0828A31A
+	bs_jumpifhalfword 0x00, gLastUsedItem, 0x0005, 0x0828A31A
 	bs_incrementgamestat 0x0B
 	bs_printstring 0x010B
 	bs_trysetcaughtmondexflags 0x0828A32D

@@ -69,9 +69,9 @@ _0817C834:
 	.align 2, 0
 _0817C88C: .4byte 0x02022C90
 _0817C890: .4byte 0x02024140
-_0817C894: .4byte 0x02023EAF
-_0817C898: .4byte 0x02023EB0
-_0817C89C: .4byte 0x02023EB2
+_0817C894: .4byte gBattlerAttacker
+_0817C898: .4byte gBattlerTarget
+_0817C89C: .4byte gEffectBattler
 _0817C8A0: .4byte 0x0203A874
 _0817C8A4: .4byte gBattlerPartyIndexes
 _0817C8A8: .4byte 0x02024190
@@ -101,7 +101,7 @@ _0817C8BC:
 	.align 2, 0
 _0817C8D8: .4byte gBattlerPartyIndexes
 _0817C8DC: .4byte 0x020243E8
-_0817C8E0: .4byte 0x02023EB0
+_0817C8E0: .4byte gBattlerTarget
 _0817C8E4: .4byte 0x02024190
 _0817C8E8:
 	ldr r0, _0817C938
@@ -143,9 +143,9 @@ _0817C8F8:
 	movs r2, #0x1e
 	bl _0817DF4E
 	.align 2, 0
-_0817C938: .4byte 0x02023EB0
+_0817C938: .4byte gBattlerTarget
 _0817C93C: .4byte 0x020243E8
-_0817C940: .4byte 0x02023EAF
+_0817C940: .4byte gBattlerAttacker
 _0817C944: .4byte 0x0203A874
 _0817C948:
 	ldr r0, _0817C988
@@ -178,9 +178,9 @@ _0817C97E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0817C988: .4byte 0x02023EAF
-_0817C98C: .4byte 0x02023EB0
-_0817C990: .4byte 0x02023EB2
+_0817C988: .4byte gBattlerAttacker
+_0817C98C: .4byte gBattlerTarget
+_0817C990: .4byte gEffectBattler
 _0817C994: .4byte .LBattleTv_SetDataBasedOnString_JumpTable
 .LBattleTv_SetDataBasedOnString_JumpTable: @ jump table
 	.4byte _0817DC26 @ case 0
@@ -616,7 +616,7 @@ _0817CF7C: .4byte 0x02022C90
 	bl _0817DAB8
 	.align 2, 0
 _0817CFC4: .4byte gBattlerPartyIndexes
-_0817CFC8: .4byte 0x02023EAF
+_0817CFC8: .4byte gBattlerAttacker
 _0817CFCC: .4byte 0xFFFC7FFF
 .LBattleTv_SetDataBasedOnString_Case333:
 	lsls r2, r4, #1
@@ -652,7 +652,7 @@ _0817CFCC: .4byte 0xFFFC7FFF
 	bl _0817DE56
 	.align 2, 0
 _0817D010: .4byte gBattlerPartyIndexes
-_0817D014: .4byte 0x02023EAF
+_0817D014: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case252:
 	lsls r0, r4, #1
 	adds r0, r0, r4
@@ -689,7 +689,7 @@ _0817D014: .4byte 0x02023EAF
 	bl _0817DE58
 	.align 2, 0
 _0817D05C: .4byte gBattlerPartyIndexes
-_0817D060: .4byte 0x02023EAF
+_0817D060: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case149:
 	ldr r1, _0817D088
 	ldrb r0, [r1]
@@ -771,7 +771,7 @@ _0817D0A6:
 	bl _0817DE56
 	.align 2, 0
 _0817D104: .4byte gBattlerPartyIndexes
-_0817D108: .4byte 0x02023EAF
+_0817D108: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case186:
 	lsls r0, r6, #1
 	adds r0, r0, r6
@@ -833,7 +833,7 @@ _0817D126:
 	bl _0817DF52
 	.align 2, 0
 _0817D184: .4byte gBattlerPartyIndexes
-_0817D188: .4byte 0x02023EAF
+_0817D188: .4byte gBattlerAttacker
 _0817D18C: .4byte 0xFFFFFE7F
 .LBattleTv_SetDataBasedOnString_Case138:
 	lsls r0, r6, #1
@@ -889,7 +889,7 @@ _0817D1A8:
 	bl _0817DAB8
 	.align 2, 0
 _0817D1F8: .4byte gBattlerPartyIndexes
-_0817D1FC: .4byte 0x02023EAF
+_0817D1FC: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case178:
 	mov r1, r8
 	lsls r0, r1, #3
@@ -994,8 +994,8 @@ _0817D2AA:
 	b _0817D338
 	.align 2, 0
 _0817D2C8: .4byte gBattleTextBuff1
-_0817D2CC: .4byte 0x02023EAF
-_0817D2D0: .4byte 0x02023EB0
+_0817D2CC: .4byte gBattlerAttacker
+_0817D2D0: .4byte gBattlerTarget
 _0817D2D4: .4byte gBattleTextBuff2 + 2
 _0817D2D8:
 	subs r2, #1
@@ -1086,7 +1086,7 @@ _0817D33A:
 	bl _0817DE56
 	.align 2, 0
 _0817D384: .4byte gBattlerPartyIndexes
-_0817D388: .4byte 0x02023EAF
+_0817D388: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case145:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
@@ -1166,7 +1166,7 @@ _0817D3BA:
 	bl _0817DE56
 	.align 2, 0
 _0817D428: .4byte gBattlerPartyIndexes
-_0817D42C: .4byte 0x02023EAF
+_0817D42C: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case104:
 	mov r1, r8
 	lsls r0, r1, #3
@@ -1228,7 +1228,7 @@ _0817D44C:
 	bl _0817DDB6
 	.align 2, 0
 _0817D4A8: .4byte gBattlerPartyIndexes
-_0817D4AC: .4byte 0x02023EAF
+_0817D4AC: .4byte gBattlerAttacker
 _0817D4B0: .4byte 0xFFFFFE3F
 .LBattleTv_SetDataBasedOnString_Case143:
 	ldr r0, [sp, #8]
@@ -1299,7 +1299,7 @@ _0817D4DE:
 	bl _0817DE4A
 	.align 2, 0
 _0817D53C: .4byte gBattlerPartyIndexes
-_0817D540: .4byte 0x02023EAF
+_0817D540: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case92:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
@@ -1398,8 +1398,8 @@ _0817D59E:
 	bl _0817DF52
 	.align 2, 0
 _0817D608: .4byte gBattlerPartyIndexes
-_0817D60C: .4byte 0x02023EB2
-_0817D610: .4byte 0x02023EAF
+_0817D60C: .4byte gEffectBattler
+_0817D610: .4byte gBattlerAttacker
 _0817D614: .4byte 0xFFFFFE3F
 .LBattleTv_SetDataBasedOnString_Case46:
 	ldr r0, [sp, #8]
@@ -1452,7 +1452,7 @@ _0817D65E:
 	b _0817D7E0
 	.align 2, 0
 _0817D67C: .4byte gBattlerPartyIndexes
-_0817D680: .4byte 0x02023EAF
+_0817D680: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case38:
 	ldr r5, _0817D6D8
 	ldr r6, _0817D6DC
@@ -1498,8 +1498,8 @@ _0817D680: .4byte 0x02023EAF
 	b _0817D738
 	.align 2, 0
 _0817D6D8: .4byte gBattlerPartyIndexes
-_0817D6DC: .4byte 0x02023EB2
-_0817D6E0: .4byte 0x02023EAF
+_0817D6DC: .4byte gEffectBattler
+_0817D6E0: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case42:
 	ldr r5, _0817D744
 	ldr r6, _0817D748
@@ -1550,8 +1550,8 @@ _0817D738:
 	bl _0817DF52
 	.align 2, 0
 _0817D744: .4byte gBattlerPartyIndexes
-_0817D748: .4byte 0x02023EB2
-_0817D74C: .4byte 0x02023EAF
+_0817D748: .4byte gEffectBattler
+_0817D74C: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case40:
 	ldr r0, [sp, #8]
 	movs r1, #0x39
@@ -1634,7 +1634,7 @@ _0817D7E0:
 	b _0817DF52
 	.align 2, 0
 _0817D7F0: .4byte gBattlerPartyIndexes
-_0817D7F4: .4byte 0x02023EAF
+_0817D7F4: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case67:
 	lsls r2, r5, #3
 	lsls r0, r6, #4
@@ -1669,7 +1669,7 @@ _0817D7F4: .4byte 0x02023EAF
 	b _0817DE56
 	.align 2, 0
 _0817D838: .4byte gBattlerPartyIndexes
-_0817D83C: .4byte 0x02023EAF
+_0817D83C: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case69:
 	mov r1, r8
 	lsls r0, r1, #3
@@ -1740,8 +1740,8 @@ _0817D85A:
 	b _0817DA22
 	.align 2, 0
 _0817D8C4: .4byte gBattlerPartyIndexes
-_0817D8C8: .4byte 0x02023EB2
-_0817D8CC: .4byte 0x02023EAF
+_0817D8C8: .4byte gEffectBattler
+_0817D8CC: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case55:
 	ldr r1, _0817D90C
 	ldr r0, _0817D910
@@ -1774,7 +1774,7 @@ _0817D8F4:
 	b _0817DF52
 	.align 2, 0
 _0817D90C: .4byte gBattlerPartyIndexes
-_0817D910: .4byte 0x02023EAF
+_0817D910: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case33:
 	ldr r5, _0817D96C
 	ldr r6, _0817D970
@@ -1821,8 +1821,8 @@ _0817D910: .4byte 0x02023EAF
 	b _0817DA22
 	.align 2, 0
 _0817D96C: .4byte gBattlerPartyIndexes
-_0817D970: .4byte 0x02023EB2
-_0817D974: .4byte 0x02023EAF
+_0817D970: .4byte gEffectBattler
+_0817D974: .4byte gBattlerAttacker
 .LBattleTv_SetDataBasedOnString_Case105:
 	ldr r1, _0817D9C4
 	ldr r0, _0817D9C8
@@ -1867,7 +1867,7 @@ _0817D9AE:
 	b _0817DF52
 	.align 2, 0
 _0817D9C4: .4byte gBattlerPartyIndexes
-_0817D9C8: .4byte 0x02023EAF
+_0817D9C8: .4byte gBattlerAttacker
 _0817D9CC: .4byte 0x0203A874
 _0817D9D0:
 	ldr r5, _0817DA2C
@@ -1918,8 +1918,8 @@ _0817DA22:
 	b _0817DF52
 	.align 2, 0
 _0817DA2C: .4byte gBattlerPartyIndexes
-_0817DA30: .4byte 0x02023EB2
-_0817DA34: .4byte 0x02023EAF
+_0817DA30: .4byte gEffectBattler
+_0817DA34: .4byte gBattlerAttacker
 _0817DA38: .4byte 0xFFFC7FFF
 _0817DA3C:
 	ldr r1, _0817DA78
@@ -1954,7 +1954,7 @@ _0817DA60:
 	b _0817DF52
 	.align 2, 0
 _0817DA78: .4byte gBattlerPartyIndexes
-_0817DA7C: .4byte 0x02023EAF
+_0817DA7C: .4byte gBattlerAttacker
 _0817DA80:
 	lsls r3, r3, #3
 	mov r1, sb
@@ -1991,7 +1991,7 @@ _0817DAB8:
 	b _0817DF52
 	.align 2, 0
 _0817DAC0: .4byte gBattlerPartyIndexes
-_0817DAC4: .4byte 0x02023EAF
+_0817DAC4: .4byte gBattlerAttacker
 _0817DAC8: .4byte 0xFFFC7FFF
 _0817DACC:
 	mov r2, r8
@@ -2053,7 +2053,7 @@ _0817DB0E:
 	b _0817DE4A
 	.align 2, 0
 _0817DB3C: .4byte gBattlerPartyIndexes
-_0817DB40: .4byte 0x02023EAF
+_0817DB40: .4byte gBattlerAttacker
 _0817DB44:
 	ldr r1, [sp, #4]
 	lsls r0, r1, #1
@@ -2135,7 +2135,7 @@ _0817DBA8:
 	b _0817DDBA
 	.align 2, 0
 _0817DBDC: .4byte gBattlerPartyIndexes
-_0817DBE0: .4byte 0x02023EAF
+_0817DBE0: .4byte gBattlerAttacker
 _0817DBE4:
 	mov r0, r8
 	lsls r2, r0, #3
@@ -2164,7 +2164,7 @@ _0817DBE4:
 	b _0817DDBE
 	.align 2, 0
 _0817DC18: .4byte gBattlerPartyIndexes
-_0817DC1C: .4byte 0x02023EAF
+_0817DC1C: .4byte gBattlerAttacker
 _0817DC20:
 	movs r0, #0
 	bl AddPointsOnFainting
@@ -2245,7 +2245,7 @@ _0817DC74:
 	b _0817DE56
 	.align 2, 0
 _0817DCB4: .4byte gBattlerPartyIndexes
-_0817DCB8: .4byte 0x02023EAF
+_0817DCB8: .4byte gBattlerAttacker
 _0817DCBC:
 	lsls r2, r4, #1
 	adds r2, r2, r4
@@ -2279,7 +2279,7 @@ _0817DCBC:
 	b _0817DE56
 	.align 2, 0
 _0817DCF8: .4byte gBattlerPartyIndexes
-_0817DCFC: .4byte 0x02023EAF
+_0817DCFC: .4byte gBattlerAttacker
 _0817DD00: .4byte 0xFFFFFE3F
 _0817DD04:
 	ldr r1, _0817DD80
@@ -2387,7 +2387,7 @@ _0817DDBE:
 	b _0817DF52
 	.align 2, 0
 _0817DDC8: .4byte gBattlerPartyIndexes
-_0817DDCC: .4byte 0x02023EAF
+_0817DDCC: .4byte gBattlerAttacker
 _0817DDD0:
 	lsls r0, r6, #1
 	adds r0, r0, r6
@@ -2469,7 +2469,7 @@ _0817DE58:
 	b _0817DF52
 	.align 2, 0
 _0817DE60: .4byte gBattlerPartyIndexes
-_0817DE64: .4byte 0x02023EAF
+_0817DE64: .4byte gBattlerAttacker
 _0817DE68:
 	lsls r0, r6, #1
 	adds r0, r0, r6
@@ -2533,7 +2533,7 @@ _0817DE92:
 	.align 2, 0
 _0817DEE0: .4byte 0xFFFFFE3F
 _0817DEE4: .4byte gBattlerPartyIndexes
-_0817DEE8: .4byte 0x02023EAF
+_0817DEE8: .4byte gBattlerAttacker
 _0817DEEC:
 	lsls r0, r4, #4
 	adds r4, r7, r0
@@ -2704,8 +2704,8 @@ _0817DFCE:
 	.align 2, 0
 _0817E020: .4byte 0x02022C90
 _0817E024: .4byte 0x02024140
-_0817E028: .4byte 0x02023EAF
-_0817E02C: .4byte 0x02023EB0
+_0817E028: .4byte gBattlerAttacker
+_0817E02C: .4byte gBattlerTarget
 _0817E030:
 	mov r2, sl
 	ldrb r0, [r2]
@@ -2944,7 +2944,7 @@ BattleTv_SetDataBasedOnAnimation: @ 0x0817E1D8
 	.align 2, 0
 _0817E20C: .4byte 0x02022C90
 _0817E210: .4byte 0x02024140
-_0817E214: .4byte 0x02023EAF
+_0817E214: .4byte gBattlerAttacker
 _0817E218:
 	lsls r0, r2, #1
 	adds r0, r0, r2
@@ -3399,8 +3399,8 @@ _0817E580:
 	mov pc, r1
 	.align 2, 0
 _0817E58C: .4byte 0x02024140
-_0817E590: .4byte 0x02023EAF
-_0817E594: .4byte 0x02023EB0
+_0817E590: .4byte gBattlerAttacker
+_0817E594: .4byte gBattlerTarget
 _0817E598: .4byte .LAddMovePoints_JumpTable
 .LAddMovePoints_JumpTable: @ jump table
 	.4byte .LAddMovePoints_Case0_1_18_22_23_24_25_26_27 @ case 0
@@ -3457,7 +3457,7 @@ _0817E598: .4byte .LAddMovePoints_JumpTable
 	b _0817E916
 	.align 2, 0
 _0817E63C: .4byte gBattlerPartyIndexes
-_0817E640: .4byte 0x02023EAF
+_0817E640: .4byte gBattlerAttacker
 _0817E644: .4byte gBattleTvMovePoints
 .LAddMovePoints_Case3_4_5_6_7:
 	ldr r1, _0817E67C
@@ -3490,7 +3490,7 @@ _0817E644: .4byte gBattleTvMovePoints
 _0817E67C: .4byte gBattleTvMovePoints
 _0817E680: .4byte gBattlerPartyIndexes
 _0817E684: .4byte 0x0000FFFF
-_0817E688: .4byte 0x02023EAF
+_0817E688: .4byte gBattlerAttacker
 _0817E68C:
 	adds r1, #4
 	ldrh r0, [r1]
@@ -3896,8 +3896,8 @@ _0817E97C:
 	mov pc, r0
 	.align 2, 0
 _0817E988: .4byte 0x02024140
-_0817E98C: .4byte 0x02023EAF
-_0817E990: .4byte 0x02023EB0
+_0817E98C: .4byte gBattlerAttacker
+_0817E990: .4byte gBattlerTarget
 _0817E994: .4byte .LAddPointsOnFainting_JumpTable
 .LAddPointsOnFainting_JumpTable: @ jump table
 	.4byte .LAddPointsOnFainting_Case0 @ case 0
@@ -4210,7 +4210,7 @@ _0817EBDA:
 	b _0817ED34
 	.align 2, 0
 _0817EBF8: .4byte gBattlerPartyIndexes
-_0817EBFC: .4byte 0x02023EAF
+_0817EBFC: .4byte gBattlerAttacker
 .LAddPointsOnFainting_Case10:
 	movs r0, #1
 	eors r0, r4
@@ -4341,7 +4341,7 @@ _0817EC9C:
 	b _0817ED3A
 	.align 2, 0
 _0817ECF4: .4byte gBattlerPartyIndexes
-_0817ECF8: .4byte 0x02023EAF
+_0817ECF8: .4byte gBattlerAttacker
 _0817ECFC:
 	lsls r0, r2, #1
 	adds r0, r0, r2
@@ -4778,16 +4778,16 @@ _0817EFC6:
 	.align 2, 0
 _0817F034: .4byte 0x02022C90
 _0817F038: .4byte 0x02000003
-_0817F03C: .4byte 0x02023EAF
+_0817F03C: .4byte gBattlerAttacker
 _0817F040: .4byte gBattleMons
-_0817F044: .4byte 0x02023EB0
+_0817F044: .4byte gBattlerTarget
 _0817F048: .4byte gCurrentMove
 _0817F04C: .4byte 0x00000137
 _0817F050: .4byte gBattleMoves
 _0817F054: .4byte 0x02024154
 _0817F058: .4byte gBattleTvMovesExcludedFromDamageCalculation
 _0817F05C: .4byte 0x0000FFFF
-_0817F060: .4byte 0x02023E94
+_0817F060: .4byte gBattleMoveDamage
 _0817F064: .4byte 0x02023F32
 _0817F068: .4byte 0x02023F50
 _0817F06C: .4byte 0x02023FE0
@@ -4826,9 +4826,9 @@ _0817F0A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817F0B8: .4byte 0x02023E94
+_0817F0B8: .4byte gBattleMoveDamage
 _0817F0BC: .4byte 0x02024154
-_0817F0C0: .4byte 0x02023EAF
+_0817F0C0: .4byte gBattlerAttacker
 _0817F0C4: .4byte gCurrentMove
 	thumb_func_end TrySetBattleSeminarShow
 
@@ -4894,7 +4894,7 @@ _0817F132:
 	b _0817F14C
 	.align 2, 0
 _0817F138: .4byte gBattleMons
-_0817F13C: .4byte 0x02023EAF
+_0817F13C: .4byte gBattlerAttacker
 _0817F140:
 	cmp r2, #0xde
 	bne _0817F14A

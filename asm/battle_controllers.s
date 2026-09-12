@@ -1771,10 +1771,10 @@ _080332EC: .4byte 0x03005B60
 _080332F0: .4byte sLinkSendTaskId
 _080332F4: .4byte 0x02024144
 _080332F8: .4byte gActiveBattler
-_080332FC: .4byte 0x02023EAF
-_08033300: .4byte 0x02023EB0
-_08033304: .4byte 0x02023EB4
-_08033308: .4byte 0x02023EB2
+_080332FC: .4byte gBattlerAttacker
+_08033300: .4byte gBattlerTarget
+_08033304: .4byte gAbsentBattlerFlags
+_08033308: .4byte gEffectBattler
 	thumb_func_end PrepareBufferDataTransferLink
 
 	thumb_func_start Task_HandleSendLinkBuffersData
@@ -2274,10 +2274,10 @@ _080336D4: .4byte gBattleControllerExecFlags
 _080336D8: .4byte gBitTable
 _080336DC: .4byte gBattleBufferA
 _080336E0: .4byte 0x02022C90
-_080336E4: .4byte 0x02023EAF
-_080336E8: .4byte 0x02023EB0
-_080336EC: .4byte 0x02023EB4
-_080336F0: .4byte 0x02023EB2
+_080336E4: .4byte gBattlerAttacker
+_080336E8: .4byte gBattlerTarget
+_080336EC: .4byte gAbsentBattlerFlags
+_080336F0: .4byte gEffectBattler
 _080336F4:
 	lsls r0, r4, #9
 	ldr r1, _08033708
@@ -2884,11 +2884,11 @@ _08033B40: .4byte sBattleBuffersTransferData
 _08033B44: .4byte 0x02023FDE
 _08033B48: .4byte gCurrentMove
 _08033B4C: .4byte gChosenMove
-_08033B50: .4byte 0x02023EAC
-_08033B54: .4byte 0x02023EAE
+_08033B50: .4byte gLastUsedItem
+_08033B54: .4byte gLastUsedAbility
 _08033B58: .4byte 0x02024118
 _08033B5C: .4byte 0x02024140
-_08033B60: .4byte 0x02023EB3
+_08033B60: .4byte gPotentialItemEffectBattler
 _08033B64: .4byte gBattleMoves
 _08033B68: .4byte gBattleMons
 _08033B6C: .4byte gBattleTextBuff1
@@ -2982,8 +2982,8 @@ _08033BEA:
 _08033C14: .4byte sBattleBuffersTransferData
 _08033C18: .4byte gCurrentMove
 _08033C1C: .4byte gChosenMove
-_08033C20: .4byte 0x02023EAC
-_08033C24: .4byte 0x02023EAE
+_08033C20: .4byte gLastUsedItem
+_08033C24: .4byte gLastUsedAbility
 _08033C28: .4byte 0x02024118
 _08033C2C: .4byte 0x02024140
 _08033C30: .4byte gBattleMons

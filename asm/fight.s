@@ -1066,7 +1066,7 @@ AnimSuperpowerOrb: @ 0x0810DE58
 	b _0810DED0
 	.align 2, 0
 _0810DEA4: .4byte 0x020380BE
-_0810DEA8: .4byte 0x02023EAF
+_0810DEA8: .4byte gBattlerAttacker
 _0810DEAC: .4byte 0x020380D6
 _0810DEB0: .4byte 0x020380D7
 _0810DEB4:
@@ -1360,7 +1360,7 @@ AnimSuperpowerFireball: @ 0x0810E0C4
 	b _0810E10E
 	.align 2, 0
 _0810E0F8: .4byte 0x020380BE
-_0810E0FC: .4byte 0x02023EAF
+_0810E0FC: .4byte gBattlerAttacker
 _0810E100: .4byte 0x020380D7
 _0810E104: .4byte 0x020380D6
 _0810E108:
