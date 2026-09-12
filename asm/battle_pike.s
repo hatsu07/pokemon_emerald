@@ -20,7 +20,7 @@ CallBattlePikeFunction: @ 0x081A6DD4
 nullsub_76: @ 0x081A6DE8
 	bx r0
 	.align 2, 0
-_081A6DEC: .4byte 0x085DDE30
+_081A6DEC: .4byte sBattlePikeFunctions
 _081A6DF0: .4byte 0x02037280
 	thumb_func_end nullsub_76
 
@@ -686,7 +686,7 @@ _081A72E0:
 	.align 2, 0
 _081A72F4: .4byte sNPCTable
 _081A72F8: .4byte 0x03001290
-_081A72FC: .4byte 0x085DDC1C
+_081A72FC: .4byte sNPCSpeeches
 	thumb_func_end BufferNPCMessage
 
 	thumb_func_start StatusInflictionScreenFade
@@ -1569,7 +1569,7 @@ _081A7988:
 	.align 2, 0
 _081A798C: .4byte 0x03005AF0
 _081A7990: .4byte 0x00000CA9
-_081A7994: .4byte 0x085DDB4C
+_081A7994: .4byte sWildMons
 _081A7998: .4byte 0x020243E8
 _081A799C:
 	lsls r0, r6, #2
@@ -1756,7 +1756,7 @@ _081A7AE6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A7B04: .4byte 0x085DDEC0
+_081A7B04: .4byte sStatusInflictionScreenFlashFuncs
 _081A7B08: .4byte 0x03005B60
 	thumb_func_end DoStatusInflictionScreenFade
 
@@ -2948,7 +2948,7 @@ HealSomeMonsBeforePikeQueen: @ 0x081A83D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A840C: .4byte 0x085DDEAD
+_081A840C: .4byte sNumMonsToHealBeforePikeQueen
 _081A8410: .4byte 0x02037286
 _081A8414: .4byte 0x03005AF0
 _081A8418: .4byte 0x02037290
@@ -3215,7 +3215,7 @@ _081A8610: .4byte 0x00000CA9
 _081A8614: .4byte 0x00000CA8
 _081A8618: .4byte 0x00000CB2
 _081A861C: .4byte 0x00000CDC
-_081A8620: .4byte 0x085DDEC8
+_081A8620: .4byte sBattlePikeWinStreakFlags
 _081A8624: .4byte 0x00000E04
 _081A8628: .4byte 0x0203886A
 _081A862C: .4byte 0x02023FDE
