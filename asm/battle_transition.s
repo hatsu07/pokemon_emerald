@@ -4774,7 +4774,7 @@ Mugshots_CreateOpponentPlayerSprites: @ 0x081482D8
 	.align 2, 0
 _08148420: .4byte gBattleTransitionData_085A86A4
 _08148424: .4byte gBattleTransitionData_085A86BE
-_08148428: .4byte 0x0201C000
+_08148428: .4byte gDecompressionBuffer
 _0814842C: .4byte 0x03005AF0
 _08148430: .4byte 0x020205AC
 _08148434: .4byte SpriteCB_MugshotTrainerPic

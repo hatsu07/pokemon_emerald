@@ -221,5 +221,5 @@ _0801D616:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801D61C: .4byte 0x0201C000
+_0801D61C: .4byte gDecompressionBuffer
 	thumb_func_end mainseq_4

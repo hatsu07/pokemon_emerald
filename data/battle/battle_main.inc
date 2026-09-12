@@ -11,12 +11,12 @@
 
 	.globl sIntroScanlineParams16Bit
 sIntroScanlineParams16Bit:
-	.4byte 0x0400001C @ &REG_BG3HOFS
+	.4byte REG_BG3HOFS @ &REG_BG3HOFS
 	.4byte 0xA2600001 @ SCANLINE_EFFECT_DMACNT_16BIT
 	.4byte 1
 
 sIntroScanlineParams32Bit: @ 0x082EBAD4
-	.4byte 0x0400001C @ &REG_BG3HOFS
+	.4byte REG_BG3HOFS @ &REG_BG3HOFS
 	.4byte 0xA6600001 @ SCANLINE_EFFECT_DMACNT_32BIT
 	.4byte 1
 

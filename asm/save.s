@@ -1502,7 +1502,7 @@ _081531E8: .4byte 0x03007600
 _081531EC: .4byte 0x000003E6
 _081531F0: .4byte 0x0000FFFF
 _081531F4: .4byte 0x03005F60
-_081531F8: .4byte 0x0201C000
+_081531F8: .4byte gDecompressionBuffer
 .LHandleSavingData_Case0:
 	bl SaveSerializedGame
 	ldr r0, _0815320C
@@ -1838,7 +1838,7 @@ _0815348C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153494: .4byte 0x0201C000
+_08153494: .4byte gDecompressionBuffer
 	thumb_func_end Save_LoadGameData
 
 	thumb_func_start GetSaveBlocksPointersBaseOffset

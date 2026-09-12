@@ -300,7 +300,7 @@ sBerryPicSpriteAnimTable: @ 0x0855A710
 
 	.globl sBerryPicSpriteImageTable
 sBerryPicSpriteImageTable: @ 0x0855A714
-	.4byte 0x0201C000
+	.4byte gDecompressionBuffer
 	.4byte 0x0800
 
 	.globl sBerryPicSpriteTemplate

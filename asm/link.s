@@ -1046,7 +1046,7 @@ _080097B0:
 	b _0800980C
 	.align 2, 0
 _080097D0: .4byte 0x03000D20
-_080097D4: .4byte 0x0201C000
+_080097D4: .4byte gDecompressionBuffer
 _080097D8: .4byte 0x03003130
 _080097DC:
 	movs r2, #0

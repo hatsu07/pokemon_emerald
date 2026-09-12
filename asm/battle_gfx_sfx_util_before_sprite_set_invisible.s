@@ -1550,7 +1550,7 @@ _0805D962:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805D974: .4byte 0x0201C000
+_0805D974: .4byte gDecompressionBuffer
 _0805D978: .4byte 0x00000181
 _0805D97C: .4byte 0x02024140
 _0805D980: .4byte 0x02024188
@@ -1751,7 +1751,7 @@ _0805DB18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805DB28: .4byte 0x0201C000
+_0805DB28: .4byte gDecompressionBuffer
 _0805DB2C: .4byte 0x00000181
 _0805DB30: .4byte 0x02024140
 _0805DB34: .4byte 0x02024188
@@ -2818,7 +2818,7 @@ _0805E3C0: .4byte 0x020205AC
 _0805E3C4: .4byte 0x06010000
 _0805E3C8: .4byte 0x040000D4
 _0805E3CC: .4byte 0x84000200
-_0805E3D0: .4byte 0x0201C000
+_0805E3D0: .4byte gDecompressionBuffer
 _0805E3D4: .4byte 0x00000181
 _0805E3D8: .4byte gMonFrontPicAnimTable
 _0805E3DC: .4byte 0x02024140

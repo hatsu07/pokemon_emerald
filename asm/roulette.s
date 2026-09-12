@@ -5412,7 +5412,7 @@ _08142E98:
 	bx r0
 	.align 2, 0
 _08142EE8: .4byte gRouletteData_0859703C
-_08142EEC: .4byte 0x0201C000
+_08142EEC: .4byte gDecompressionBuffer
 _08142EF0: .4byte gRouletteData_08597044
 _08142EF4: .4byte 0x020205AC
 _08142EF8: .4byte gRouletteData_08597164
@@ -5976,7 +5976,7 @@ _081432E2:
 	bx r0
 	.align 2, 0
 _08143338: .4byte gRouletteData_08596FD0
-_0814333C: .4byte 0x0201C000
+_0814333C: .4byte gDecompressionBuffer
 _08143340: .4byte 0x020205AC
 _08143344: .4byte gRouletteData_085971C4
 _08143348: .4byte 0x0203A854
@@ -6291,7 +6291,7 @@ _081434E8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081435B4: .4byte 0x0201C000
+_081435B4: .4byte gDecompressionBuffer
 _081435B8: .4byte gRouletteData_08597304
 _081435BC: .4byte 0xFFFF0000
 _081435C0: .4byte 0x0000FFFF
@@ -6883,7 +6883,7 @@ CreateWheelCenterSprite: @ 0x081439E8
 	bx r0
 	.align 2, 0
 _08143A54: .4byte gRouletteData_085974FC
-_08143A58: .4byte 0x0201C000
+_08143A58: .4byte gDecompressionBuffer
 _08143A5C: .4byte gRouletteData_08597504
 _08143A60: .4byte 0x020205AC
 _08143A64: .4byte 0x0203A854

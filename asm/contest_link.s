@@ -26,7 +26,7 @@ LinkContest_SendBlock: @ 0x080FCD64
 	movs r0, #0
 	b _080FCD9A
 	.align 2, 0
-_080FCD94: .4byte 0x0201C000
+_080FCD94: .4byte gDecompressionBuffer
 _080FCD98:
 	movs r0, #1
 _080FCD9A:

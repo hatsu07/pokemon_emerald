@@ -3370,7 +3370,7 @@ CopyPlayerNameWindowGfxToBg: @ 0x08022434
 	b _0802247E
 	.align 2, 0
 _08022448: .4byte gBerryCrush_TextWindows_Tilemap
-_0802244C: .4byte 0x0201C000
+_0802244C: .4byte gDecompressionBuffer
 _08022450:
 	lsls r1, r5, #2
 	movs r2, #0x98

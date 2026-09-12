@@ -2956,7 +2956,7 @@ LoadMoveBg: @ 0x080A4890
 	b _080A4946
 	.align 2, 0
 _080A4900: .4byte gBattleAnimBackgroundTable
-_080A4904: .4byte 0x0201C000
+_080A4904: .4byte gDecompressionBuffer
 _080A4908: .4byte 0x0600D000
 _080A490C: .4byte 0x040000D4
 _080A4910: .4byte 0x84000200

@@ -868,7 +868,7 @@ _08077238: .4byte 0x03002360
 	.align 2, 0
 _080772A8: .4byte 0x03005AF0
 _080772AC: .4byte 0x02031E2C
-_080772B0: .4byte 0x0201C000
+_080772B0: .4byte gDecompressionBuffer
 _080772B4: .4byte 0x020226A8
 _080772B8: .4byte sActionTexts
 _080772BC: .4byte 0x03002360
@@ -1511,7 +1511,7 @@ _0807782E:
 	.align 2, 0
 _08077840: .4byte 0x03005AF0
 _08077844: .4byte 0x02031E2C
-_08077848: .4byte 0x0201C000
+_08077848: .4byte gDecompressionBuffer
 _0807784C: .4byte 0x020226A8
 _08077850: .4byte sActionTexts
 _08077854: .4byte 0x03002360
@@ -6188,7 +6188,7 @@ _08079D7C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08079D94: .4byte 0x0201C000
+_08079D94: .4byte gDecompressionBuffer
 	thumb_func_end DrawBottomRowText
 
 	thumb_func_start ComputePartyTradeableFlags
@@ -8166,7 +8166,7 @@ TradeAnimInit_LoadGfx: @ 0x0807ABCC
 	.align 2, 0
 _0807ACB4: .4byte gTradeBgTemplates
 _0807ACB8: .4byte gBattleInterface_Textbox_Tilemap
-_0807ACBC: .4byte 0x0201C000
+_0807ACBC: .4byte gDecompressionBuffer
 _0807ACC0: .4byte gBattleInterface_Textbox_Pal
 _0807ACC4: .4byte gTradeWindowTemplates
 	thumb_func_end TradeAnimInit_LoadGfx

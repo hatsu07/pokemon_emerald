@@ -4409,7 +4409,7 @@ AddBirchSpeechObjects: @ 0x0803166C
 _0803178C: .4byte 0x020205AC
 _08031790: .4byte SpriteCB_Null
 _08031794: .4byte 0x03005B60
-_08031798: .4byte 0x0201C000
+_08031798: .4byte gDecompressionBuffer
 	thumb_func_end AddBirchSpeechObjects
 
 	thumb_func_start Task_NewGameBirchSpeech_FadeOutTarget1InTarget2

@@ -443,7 +443,7 @@ Task_Hof_InitTeamSaveData: @ 0x081736A0
 	bl memset
 	b _081736EA
 	.align 2, 0
-_081736C8: .4byte 0x0201C000
+_081736C8: .4byte gDecompressionBuffer
 _081736CC: .4byte 0x0203B9B0
 _081736D0:
 	movs r0, #3
@@ -542,7 +542,7 @@ _0817373A:
 	bx r0
 	.align 2, 0
 _08173790: .4byte 0x000001FF
-_08173794: .4byte 0x0201C000
+_08173794: .4byte gDecompressionBuffer
 _08173798: .4byte 0x0203B9A4
 _0817379C: .4byte gText_SavingDontTurnOffPower
 _081737A0: .4byte 0x03005B60
@@ -1623,7 +1623,7 @@ _08174020: .4byte 0x03002360
 	adds r1, r1, r4
 	b _08174086
 	.align 2, 0
-_08174054: .4byte 0x0201C000
+_08174054: .4byte gDecompressionBuffer
 _08174058: .4byte gHallOfFameData_085C6790
 _0817405C: .4byte VBlankCB_HallOfFame
 _08174060: .4byte 0x03002360
@@ -1767,7 +1767,7 @@ _0817417E:
 	subs r0, r2, #1
 	b _081741AA
 	.align 2, 0
-_08174190: .4byte 0x0201C000
+_08174190: .4byte gDecompressionBuffer
 _08174194: .4byte 0x0203B9A4
 _08174198: .4byte 0x000001FF
 _0817419C: .4byte 0x03005B60
@@ -2412,7 +2412,7 @@ Task_HofPC_HandlePaletteOnExit: @ 0x0817467C
 	.align 2, 0
 _081746BC: .4byte 0x020377B4
 _081746C0: .4byte 0x020373B4
-_081746C4: .4byte 0x0201C000
+_081746C4: .4byte gDecompressionBuffer
 _081746C8: .4byte gHallOfFameData_085C6790
 _081746CC: .4byte 0x03005B60
 _081746D0: .4byte Task_HofPC_HandleExit

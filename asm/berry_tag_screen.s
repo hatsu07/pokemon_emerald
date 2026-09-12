@@ -2139,7 +2139,7 @@ _08178C28: .4byte 0x03002360
 	b _08178CEC
 	.align 2, 0
 _08178C64: .4byte 0x030031C4
-_08178C68: .4byte 0x0201C000
+_08178C68: .4byte gDecompressionBuffer
 _08178C6C: .4byte 0x050001F5
 _08178C70: .4byte 0x02021C7C
 .LCB2_MysteryEventMenu_Case12:

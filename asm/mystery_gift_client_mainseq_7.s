@@ -27,7 +27,7 @@ _0801D690:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801D698: .4byte 0x0201C000
+_0801D698: .4byte gDecompressionBuffer
 _0801D69C: .4byte 0x03005AF0
 _0801D6A0: .4byte 0x03005AEC
 	thumb_func_end mainseq_7

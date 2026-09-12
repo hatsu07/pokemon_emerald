@@ -45,7 +45,7 @@ LoadCompressedSpriteSheet: @ 0x08034388
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080343B8: .4byte 0x0201C000
+_080343B8: .4byte gDecompressionBuffer
 	thumb_func_end LoadCompressedSpriteSheet
 
 	thumb_func_start LoadCompressedSpriteSheetOverrideBuffer
@@ -93,7 +93,7 @@ LoadCompressedSpritePalette: @ 0x080343E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08034410: .4byte 0x0201C000
+_08034410: .4byte gDecompressionBuffer
 _08034414: .4byte 0xFFFF0000
 	thumb_func_end LoadCompressedSpritePalette
 

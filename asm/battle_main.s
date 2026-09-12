@@ -3410,7 +3410,7 @@ SpriteCB_UnusedBattleInit_Main: @ 0x08038214
 	beq _08038236
 	b _080382B8
 	.align 2, 0
-_0803822C: .4byte 0x0201C000
+_0803822C: .4byte gDecompressionBuffer
 _08038230:
 	cmp r1, #2
 	beq _080382A4

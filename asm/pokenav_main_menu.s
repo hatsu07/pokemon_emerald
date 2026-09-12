@@ -1115,7 +1115,7 @@ _081C76A8:
 	.align 2, 0
 _081C76B4: .4byte gPokenavMainMenuData_085F1430
 _081C76B8: .4byte gPokenavMainMenuData_085F021C
-_081C76BC: .4byte 0x0201C000
+_081C76BC: .4byte gDecompressionBuffer
 _081C76C0: .4byte 0x06010000
 _081C76C4: .4byte 0x000003FF
 _081C76C8: .4byte 0xFFFFFC00
