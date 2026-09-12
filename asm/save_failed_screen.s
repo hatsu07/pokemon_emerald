@@ -676,7 +676,7 @@ _081793E4:
 	movs r0, #1
 	b _08179406
 	.align 2, 0
-_081793F0: .4byte 0x0203A888
+_081793F0: .4byte gSaveDataBuffer
 _081793F4: .4byte 0x000003FF
 _081793F8:
 	adds r0, r1, #1

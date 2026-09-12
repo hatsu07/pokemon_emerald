@@ -123,7 +123,7 @@ save_write_to_flash: @ 0x081526DC
 	b _0815275E
 	.align 2, 0
 _08152700: .4byte 0x03005F44
-_08152704: .4byte 0x0203A888
+_08152704: .4byte gSaveDataBuffer
 _08152708: .4byte 0x0000FFFF
 _0815270C:
 	ldr r1, _08152768
@@ -347,7 +347,7 @@ _081528AE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081528D0: .4byte 0x0203A888
+_081528D0: .4byte gSaveDataBuffer
 _081528D4: .4byte 0x00000FFF
 _081528D8: .4byte 0x00000FF8
 _081528DC: .4byte PrintNumPlayersWaitingForMsg + 0x4C
@@ -412,7 +412,7 @@ RestoreSaveBackupVarsAndIncrement: @ 0x08152910
 	bx r1
 	.align 2, 0
 _0815294C: .4byte 0x03005F44
-_08152950: .4byte 0x0203A888
+_08152950: .4byte gSaveDataBuffer
 _08152954: .4byte 0x03005F38
 _08152958: .4byte 0x03005F30
 _0815295C: .4byte 0x03005F34
@@ -443,7 +443,7 @@ RestoreSaveBackupVars: @ 0x0815296C
 	bx lr
 	.align 2, 0
 _08152990: .4byte 0x03005F44
-_08152994: .4byte 0x0203A888
+_08152994: .4byte gSaveDataBuffer
 _08152998: .4byte 0x03005F38
 _0815299C: .4byte 0x03005F30
 _081529A0: .4byte 0x03005F34
@@ -892,7 +892,7 @@ TryLoadSaveSlot: @ 0x08152D20
 	b _08152D56
 	.align 2, 0
 _08152D38: .4byte 0x03005F44
-_08152D3C: .4byte 0x0203A888
+_08152D3C: .4byte gSaveDataBuffer
 _08152D40: .4byte 0x0000FFFF
 _08152D44:
 	adds r0, r6, #0
@@ -1315,7 +1315,7 @@ _0815307A:
 	movs r0, #1
 	b _08153096
 	.align 2, 0
-_08153080: .4byte 0x0203A888
+_08153080: .4byte gSaveDataBuffer
 _08153084: .4byte 0x00000FF8
 _08153088: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _0815308C: .4byte 0x00000FF4
@@ -1855,7 +1855,7 @@ GetSaveBlocksPointersBaseOffset: @ 0x08153498
 	b _08153504
 	.align 2, 0
 _081534AC: .4byte 0x03005F44
-_081534B0: .4byte 0x0203A888
+_081534B0: .4byte gSaveDataBuffer
 _081534B4: .4byte 0x03005AE8
 _081534B8:
 	ldrb r1, [r7, #0xa]
@@ -1934,7 +1934,7 @@ _08153544:
 	movs r0, #0xff
 	b _08153566
 	.align 2, 0
-_08153548: .4byte 0x0203A888
+_08153548: .4byte gSaveDataBuffer
 _0815354C: .4byte 0x0000B39D
 _08153550:
 	movs r3, #0
@@ -1991,7 +1991,7 @@ _08153590:
 	movs r0, #1
 	b _081535BE
 	.align 2, 0
-_081535B0: .4byte 0x0203A888
+_081535B0: .4byte gSaveDataBuffer
 _081535B4: .4byte 0x0000B39D
 _081535B8: .4byte 0x00000FFB
 _081535BC:
