@@ -129,7 +129,7 @@ _081D616C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D6174: .4byte 0x02037C74
+_081D6174: .4byte gPaletteFade
 _081D6178: .4byte 0x0203CC2C
 	thumb_func_end Task_EndAfterFadeScreen
 
@@ -162,7 +162,7 @@ Task_SetNextAnim: @ 0x081D617C
 	ldr r0, _081D61C0
 	b _081D61EC
 	.align 2, 0
-_081D61B0: .4byte 0x02037C74
+_081D61B0: .4byte gPaletteFade
 _081D61B4: .4byte 0x0203CC2C
 _081D61B8: .4byte 0x00002007
 _081D61BC: .4byte 0x03005B60
@@ -269,7 +269,7 @@ Task_HandleDuoFightPre: @ 0x081D6258
 	b _081D62B4
 	.align 2, 0
 _081D6288: .4byte 0x03005B68
-_081D628C: .4byte 0x02037C74
+_081D628C: .4byte gPaletteFade
 _081D6290:
 	cmp r1, #0x90
 	bne _081D629A
@@ -1543,7 +1543,7 @@ _081D6CD8:
 	b _081D6D64
 	.align 2, 0
 _081D6CE0: .4byte 0x03005B68
-_081D6CE4: .4byte 0x02037C74
+_081D6CE4: .4byte gPaletteFade
 _081D6CE8:
 	cmp r1, #0xd8
 	bne _081D6CF2
@@ -1886,7 +1886,7 @@ _081D6F8E:
 	bx r0
 	.align 2, 0
 _081D6F94: .4byte 0x03005B68
-_081D6F98: .4byte 0x02037C74
+_081D6F98: .4byte gPaletteFade
 _081D6F9C: .4byte Task_SetNextAnim
 	thumb_func_end Task_DuoFightEnd
 
@@ -3298,7 +3298,7 @@ _081D7ACE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D7AD4: .4byte 0x02037C74
+_081D7AD4: .4byte gPaletteFade
 _081D7AD8: .4byte 0x03005B60
 _081D7ADC: .4byte Task_SetNextAnim
 	thumb_func_end Task_RayTakesFlightEnd
@@ -3819,7 +3819,7 @@ _081D7EE0: .4byte .LTask_HandleRayDescends_JumpTable
 	bl EnableInterrupts
 	b _081D7FB0
 	.align 2, 0
-_081D7F48: .4byte 0x02037C74
+_081D7F48: .4byte gPaletteFade
 _081D7F4C: .4byte HBlankCB_RayDescends
 _081D7F50:
 	adds r0, r2, #1
@@ -3912,7 +3912,7 @@ _081D7FF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D7FFC: .4byte 0x02037C74
+_081D7FFC: .4byte gPaletteFade
 _081D8000: .4byte 0x03005B60
 _081D8004: .4byte Task_SetNextAnim
 	thumb_func_end Task_RayDescendsEnd
@@ -4584,7 +4584,7 @@ _081D8562:
 	bx r0
 	.align 2, 0
 _081D8568: .4byte 0x03005B68
-_081D856C: .4byte 0x02037C74
+_081D856C: .4byte gPaletteFade
 _081D8570: .4byte Task_SetNextAnim
 	thumb_func_end Task_RayChargesEnd
 
@@ -5094,7 +5094,7 @@ _081D89B4:
 	b _081D89DC
 	.align 2, 0
 _081D89CC: .4byte 0x03005B68
-_081D89D0: .4byte 0x02037C74
+_081D89D0: .4byte gPaletteFade
 _081D89D4: .4byte Task_SetNextAnim
 _081D89D8:
 	adds r0, r1, #1

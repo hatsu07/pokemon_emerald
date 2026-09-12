@@ -8354,7 +8354,7 @@ _0810301A:
 	strh r0, [r4, #0xa]
 	b _08103064
 	.align 2, 0
-_0810302C: .4byte 0x02037C74
+_0810302C: .4byte gPaletteFade
 _08103030: .4byte 0x020205AC
 _08103034: .4byte gBattleAnimSpriteTemplate_MoonlightMoon
 _08103038: .4byte gBattleAnimSpriteTemplate_MoonlightSparkle
@@ -8401,7 +8401,7 @@ _08103082:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08103090: .4byte 0x02037C74
+_08103090: .4byte gPaletteFade
 	thumb_func_end AnimTask_MoonlightEndFade_Step
 
 	thumb_func_start AnimHornHit

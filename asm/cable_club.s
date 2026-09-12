@@ -1822,7 +1822,7 @@ _080B2AC0: .4byte 0x00002211
 	ands r0, r1
 	b _080B2AEE
 	.align 2, 0
-_080B2AD0: .4byte 0x02037C74
+_080B2AD0: .4byte gPaletteFade
 .LTask_StartWiredCableClubBattle_Case2:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
@@ -1955,7 +1955,7 @@ _080B2BE6:
 	strh r0, [r5]
 	b _080B2CDA
 	.align 2, 0
-_080B2BEC: .4byte 0x02037C74
+_080B2BEC: .4byte gPaletteFade
 .LTask_StartWirelessCableClubBattle_Case2:
 	ldr r1, _080B2C00
 	movs r0, #0
@@ -2421,7 +2421,7 @@ _080B2F9C:
 	bne _080B2FE0
 	b _080B2FC0
 	.align 2, 0
-_080B2FAC: .4byte 0x02037C74
+_080B2FAC: .4byte gPaletteFade
 _080B2FB0:
 	ldr r1, _080B2FC8
 	movs r0, #0
@@ -2497,7 +2497,7 @@ _080B3034:
 	bne _080B3078
 	b _080B3058
 	.align 2, 0
-_080B3044: .4byte 0x02037C74
+_080B3044: .4byte gPaletteFade
 _080B3048:
 	ldr r1, _080B3060
 	movs r0, #0

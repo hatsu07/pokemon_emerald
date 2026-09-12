@@ -470,7 +470,7 @@ _08117208:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811720C: .4byte 0x02037C74
+_0811720C: .4byte gPaletteFade
 	thumb_func_end AnimTask_HardwarePaletteFade_Step
 
 	thumb_func_start AnimTask_TraceMonBlended

@@ -4161,7 +4161,7 @@ _080143BC: .4byte 0x03002360
 	bl SetMainCallback2
 	b _080144BA
 	.align 2, 0
-_08014410: .4byte 0x02037C74
+_08014410: .4byte gPaletteFade
 _08014414: .4byte 0x020228E0
 _08014418: .4byte CB2_StartCreateTradeMenu
 _0801441C:
@@ -7354,7 +7354,7 @@ _08016012:
 	bl ChooseMonForTradingBoard
 	b _0801638C
 	.align 2, 0
-_08016028: .4byte 0x02037C74
+_08016028: .4byte gPaletteFade
 _0801602C: .4byte 0x020228F4
 _08016030: .4byte 0x03005B0C
 _08016034: .4byte FieldCB_ContinueScriptUnionRoom

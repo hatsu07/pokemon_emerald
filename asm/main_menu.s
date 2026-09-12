@@ -299,7 +299,7 @@ _0802F5AA:
 	b _0802F66C
 	.align 2, 0
 _0802F5C0: .4byte 0x03005B68
-_0802F5C4: .4byte 0x02037C74
+_0802F5C4: .4byte gPaletteFade
 _0802F5C8: .4byte 0x03005F50
 _0802F5CC:
 	cmp r0, #4
@@ -556,7 +556,7 @@ Task_MainMenuCheckBattery: @ 0x0802F76C
 	str r0, [r1]
 	b _0802F7F8
 	.align 2, 0
-_0802F7D8: .4byte 0x02037C74
+_0802F7D8: .4byte gPaletteFade
 _0802F7DC: .4byte 0x03005B60
 _0802F7E0: .4byte Task_DisplayMainMenu
 _0802F7E4:
@@ -709,7 +709,7 @@ _0802F88C:
 	b _0802F952
 	.align 2, 0
 _0802F924: .4byte 0x03005B68
-_0802F928: .4byte 0x02037C74
+_0802F928: .4byte gPaletteFade
 _0802F92C: .4byte 0x00007FFF
 _0802F930: .4byte 0x0000318C
 _0802F934: .4byte 0x0000675A
@@ -1495,7 +1495,7 @@ _08030016:
 	bne _080300B4
 	b _0803010C
 	.align 2, 0
-_08030024: .4byte 0x02037C74
+_08030024: .4byte gPaletteFade
 _08030028: .4byte 0x03005B60
 _0803002C:
 	movs r2, #0xa
@@ -1824,7 +1824,7 @@ _080302CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080302D4: .4byte 0x02037C74
+_080302D4: .4byte gPaletteFade
 _080302D8: .4byte 0x03005B60
 _080302DC: .4byte sCurrItemAndOptionMenuCheck
 _080302E0: .4byte CB2_InitTitleScreen
@@ -1916,7 +1916,7 @@ _0803037C:
 	ands r0, r1
 	b _08030398
 	.align 2, 0
-_08030388: .4byte 0x02037C74
+_08030388: .4byte gPaletteFade
 _0803038C:
 	bl RunTextPrinters
 	movs r0, #7
@@ -2388,7 +2388,7 @@ _0803074A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030750: .4byte 0x02037C74
+_08030750: .4byte gPaletteFade
 _08030754: .4byte 0x03005B60
 _08030758: .4byte Task_NewGameBirchSpeech_MainSpeech
 _0803075C: .4byte 0x02021C7C
@@ -3278,7 +3278,7 @@ _08030E2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030E34: .4byte 0x02037C74
+_08030E34: .4byte gPaletteFade
 _08030E38: .4byte 0x03005B60
 _08030E3C: .4byte 0x03005AF0
 _08030E40: .4byte CB2_NewGameBirchSpeech_ReturnFromNamingScreen
@@ -3927,7 +3927,7 @@ _0803134A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08031354: .4byte 0x02037C74
+_08031354: .4byte gPaletteFade
 _08031358: .4byte 0x03005B60
 _0803135C: .4byte 0x020205AC
 _08031360: .4byte SpriteCB_Null
@@ -3965,7 +3965,7 @@ _080313A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080313AC: .4byte 0x02037C74
+_080313AC: .4byte gPaletteFade
 _080313B0: .4byte 0x03005B60
 _080313B4: .4byte CB2_NewGame
 	thumb_func_end Task_NewGameBirchSpeech_Cleanup

@@ -316,7 +316,7 @@ _0817566C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175670: .4byte 0x02037C74
+_08175670: .4byte gPaletteFade
 _08175674: .4byte 0x03005B60
 _08175678: .4byte Task_CreditsMain
 	thumb_func_end Task_WaitPaletteFade
@@ -426,7 +426,7 @@ _0817573E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175744: .4byte 0x02037C74
+_08175744: .4byte gPaletteFade
 _08175748: .4byte 0x03005B60
 _0817574C: .4byte Task_SetBikeScene
 	thumb_func_end Task_ReadyBikeScene
@@ -503,7 +503,7 @@ _081757DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081757E0: .4byte 0x02037C74
+_081757E0: .4byte gPaletteFade
 _081757E4: .4byte 0x03005B60
 _081757E8: .4byte Task_LoadShowMons
 	thumb_func_end Task_ReadyShowMons
@@ -769,7 +769,7 @@ _08175A12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175A18: .4byte 0x02037C74
+_08175A18: .4byte gPaletteFade
 _08175A1C: .4byte 0x03005B60
 _08175A20: .4byte Task_CreditsTheEnd3
 	thumb_func_end Task_CreditsTheEnd2
@@ -908,7 +908,7 @@ _08175B2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175B34: .4byte 0x02037C74
+_08175B34: .4byte gPaletteFade
 _08175B38: .4byte 0x03005B60
 _08175B3C: .4byte Task_CreditsTheEnd6
 	thumb_func_end Task_CreditsTheEnd5
@@ -953,7 +953,7 @@ _08175B6E:
 	str r0, [r4]
 	b _08175BC4
 	.align 2, 0
-_08175B8C: .4byte 0x02037C74
+_08175B8C: .4byte gPaletteFade
 _08175B90: .4byte 0x03005B60
 _08175B94: .4byte 0x03002360
 _08175B98: .4byte 0x0000FFFF
@@ -1002,7 +1002,7 @@ _08175BE8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175BEC: .4byte 0x02037C74
+_08175BEC: .4byte gPaletteFade
 	thumb_func_end Task_CreditsSoftReset
 
 	thumb_func_start ResetGpuAndVram
@@ -1147,7 +1147,7 @@ _08175D1E:
 	strh r2, [r0]
 	b _08175F0A
 	.align 2, 0
-_08175D34: .4byte 0x02037C74
+_08175D34: .4byte gPaletteFade
 _08175D38: .4byte 0x0203B9AC
 .LTask_UpdatePage_Case1:
 	lsls r0, r6, #2
@@ -1278,7 +1278,7 @@ _08175E10:
 	strh r1, [r0, #8]
 	b _08175F0A
 	.align 2, 0
-_08175E38: .4byte 0x02037C74
+_08175E38: .4byte gPaletteFade
 .LTask_UpdatePage_Case4:
 	lsls r0, r6, #2
 	adds r0, r0, r6
@@ -1358,7 +1358,7 @@ _08175EA4: .4byte 0x00001967
 	strh r0, [r1, #8]
 	b _08175F0A
 	.align 2, 0
-_08175ED4: .4byte 0x02037C74
+_08175ED4: .4byte gPaletteFade
 _08175ED8: .4byte 0x03005B60
 .LTask_UpdatePage_Case10:
 	lsls r0, r6, #2
@@ -1579,7 +1579,7 @@ _08176054:
 	adds r0, #1
 	b _0817614E
 	.align 2, 0
-_08176068: .4byte 0x02037C74
+_08176068: .4byte gPaletteFade
 _0817606C:
 	ldr r3, _081760E8
 	mov r8, r3

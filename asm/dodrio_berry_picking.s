@@ -482,7 +482,7 @@ _08024AEC:
 	strb r0, [r1, #0xc]
 	b _08024B08
 	.align 2, 0
-_08024AF4: .4byte 0x02037C74
+_08024AF4: .4byte gPaletteFade
 _08024AF8: .4byte sDodrioGame
 _08024AFC:
 	adds r0, r1, #0
@@ -1753,7 +1753,7 @@ _080254A8:
 	bne _08025514
 	b _080254E2
 	.align 2, 0
-_080254BC: .4byte 0x02037C74
+_080254BC: .4byte gPaletteFade
 _080254C0:
 	bl FreeBerrySprites
 	bl FreeStatusBar
@@ -1911,7 +1911,7 @@ _08025610:
 	strb r0, [r1, #0x10]
 	b _08025654
 	.align 2, 0
-_0802561C: .4byte 0x02037C74
+_0802561C: .4byte gPaletteFade
 _08025620: .4byte sDodrioGame
 _08025624:
 	ldrb r0, [r1, #4]

@@ -1368,7 +1368,7 @@ _0813E7AC:
 	adds r1, r1, r0
 	b _0813ED1A
 	.align 2, 0
-_0813E7CC: .4byte 0x02037C74
+_0813E7CC: .4byte gPaletteFade
 _0813E7D0: .4byte 0x02021C7C
 _0813E7D4: .4byte gText_PkmnIsEvolving
 _0813E7D8: .4byte 0x03005B60
@@ -1463,7 +1463,7 @@ _0813E888:
 	adds r1, r1, r0
 	b _0813ED1A
 	.align 2, 0
-_0813E8A4: .4byte 0x02037C74
+_0813E8A4: .4byte gPaletteFade
 _0813E8A8: .4byte gBattleCommunication
 _0813E8AC: .4byte 0x03005B60
 _0813E8B0:
@@ -1661,7 +1661,7 @@ _0813EA3C:
 	ldrh r1, [r4, #0xc]
 	b _0813EC5A
 	.align 2, 0
-_0813EA50: .4byte 0x02037C74
+_0813EA50: .4byte gPaletteFade
 _0813EA54: .4byte 0x0203A84C
 .LTask_EvolutionScene_Case14:
 	bl IsCryFinished
@@ -1845,7 +1845,7 @@ _0813EBCE:
 	bl SetMainCallback2
 	b _0813F26C
 	.align 2, 0
-_0813EBF0: .4byte 0x02037C74
+_0813EBF0: .4byte gPaletteFade
 _0813EBF4: .4byte 0x0203A84C
 _0813EBF8: .4byte 0x03005F28
 .LTask_EvolutionScene_Case17:
@@ -1903,7 +1903,7 @@ _0813EC5E:
 	strh r0, [r4, #8]
 	b _0813F26C
 	.align 2, 0
-_0813EC68: .4byte 0x02037C74
+_0813EC68: .4byte gPaletteFade
 _0813EC6C: .4byte 0x0203A84C
 .LTask_EvolutionScene_Case19:
 	ldr r0, _0813EC9C
@@ -2341,7 +2341,7 @@ _0813F006:
 	strh r0, [r5, #0x14]
 	b _0813F26C
 	.align 2, 0
-_0813F038: .4byte 0x02037C74
+_0813F038: .4byte gPaletteFade
 _0813F03C: .4byte gPlayerParty
 _0813F040: .4byte 0x03005B60
 _0813F044: .4byte gPlayerPartyCount
@@ -2375,7 +2375,7 @@ _0813F068:
 	movs r0, #0xa
 	b _0813F26A
 	.align 2, 0
-_0813F084: .4byte 0x02037C74
+_0813F084: .4byte gPaletteFade
 _0813F088: .4byte CB2_EvolutionSceneUpdate
 _0813F08C: .4byte 0x03005B60
 _0813F090:
@@ -2784,7 +2784,7 @@ _0813F3EC:
 	bl SetGpuReg
 	bl _0813FD8C
 	.align 2, 0
-_0813F430: .4byte 0x02037C74
+_0813F430: .4byte gPaletteFade
 _0813F434: .4byte 0x020205AC
 _0813F438: .4byte 0x0203A84C
 _0813F43C: .4byte gBattleCommunication
@@ -3191,7 +3191,7 @@ _0813F7AE:
 	strh r0, [r4, #8]
 	b _0813FD8C
 	.align 2, 0
-_0813F7B8: .4byte 0x02037C74
+_0813F7B8: .4byte gPaletteFade
 _0813F7BC: .4byte 0x0203A84C
 .LTask_TradeEvolutionScene_Case17:
 	ldr r0, _0813F7F4
@@ -3604,7 +3604,7 @@ _0813FB06:
 	strh r0, [r5, #0x14]
 	b _0813FD8C
 	.align 2, 0
-_0813FB54: .4byte 0x02037C74
+_0813FB54: .4byte gPaletteFade
 _0813FB58: .4byte 0x0300319C
 _0813FB5C: .4byte gPlayerParty
 _0813FB60: .4byte 0x03005B60
@@ -3640,7 +3640,7 @@ _0813FB8A:
 	movs r0, #9
 	b _0813FD8A
 	.align 2, 0
-_0813FBA4: .4byte 0x02037C74
+_0813FBA4: .4byte gPaletteFade
 _0813FBA8: .4byte 0x03002360
 _0813FBAC: .4byte CB2_TradeEvolutionSceneUpdate
 _0813FBB0: .4byte 0x03005B60

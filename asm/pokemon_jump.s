@@ -515,7 +515,7 @@ _0802AAB4:
 	strh r0, [r1, #8]
 	b _0802AAFC
 	.align 2, 0
-_0802AABC: .4byte 0x02037C74
+_0802AABC: .4byte gPaletteFade
 _0802AAC0: .4byte sPokemonJump
 .LTask_StartPokemonJump_Case5:
 	ldr r0, [r2]
@@ -2544,7 +2544,7 @@ _0802B9F6:
 	strh r0, [r1, #0xa]
 	b _0802BA18
 	.align 2, 0
-_0802BA00: .4byte 0x02037C74
+_0802BA00: .4byte gPaletteFade
 _0802BA04: .4byte sPokemonJump
 .LClosePokeJumpLink_Case5:
 	ldr r0, _0802BA14

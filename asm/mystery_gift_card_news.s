@@ -280,7 +280,7 @@ _0801B79C: .4byte sCard_WindowTemplates
 	bl CopyBgTilemapBufferToVram
 	b _0801B896
 	.align 2, 0
-_0801B81C: .4byte 0x02037C74
+_0801B81C: .4byte gPaletteFade
 _0801B820: .4byte 0x02022928
 .LFadeToWonderCardMenu_Case4:
 	bl BufferCardText
@@ -319,7 +319,7 @@ _0801B820: .4byte 0x02022928
 	bl UpdatePaletteFade
 	b _0801B896
 	.align 2, 0
-_0801B87C: .4byte 0x02037C74
+_0801B87C: .4byte gPaletteFade
 _0801B880:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1846,7 +1846,7 @@ _0801C426:
 	bl CopyBgTilemapBufferToVram
 	b _0801C55A
 	.align 2, 0
-_0801C4CC: .4byte 0x02037C74
+_0801C4CC: .4byte gPaletteFade
 _0801C4D0: .4byte 0x0202292C
 .LFadeToWonderNewsMenu_Case4:
 	bl BufferNewsText
@@ -1891,7 +1891,7 @@ _0801C4D0: .4byte 0x0202292C
 	bl UpdatePaletteFade
 	b _0801C55A
 	.align 2, 0
-_0801C538: .4byte 0x02037C74
+_0801C538: .4byte gPaletteFade
 _0801C53C: .4byte 0x0202292C
 _0801C540:
 	bl UpdatePaletteFade

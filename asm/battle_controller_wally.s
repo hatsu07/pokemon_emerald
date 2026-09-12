@@ -307,7 +307,7 @@ _08168404:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08168408: .4byte 0x02037C74
+_08168408: .4byte gPaletteFade
 _0816840C: .4byte 0x03005AC0
 _08168410: .4byte gActiveBattler
 _08168414: .4byte WallyHandleCmd39
@@ -338,7 +338,7 @@ _0816843E:
 	.align 2, 0
 _08168444: .4byte 0x03002360
 _08168448: .4byte BattleMainCB2
-_0816844C: .4byte 0x02037C74
+_0816844C: .4byte gPaletteFade
 _08168450: .4byte 0x0203CB48
 	thumb_func_end WallyHandleCmd39
 

@@ -199,7 +199,7 @@ _081160EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081160F0: .4byte 0x02037C74
+_081160F0: .4byte gPaletteFade
 	thumb_func_end AnimSimplePaletteBlendStep
 
 	thumb_func_start AnimComplexPaletteBlend
@@ -271,7 +271,7 @@ _0811615C:
 	str r0, [r4, #0x1c]
 	b _081161CC
 	.align 2, 0
-_08116178: .4byte 0x02037C74
+_08116178: .4byte gPaletteFade
 _0811617C: .4byte AnimComplexPaletteBlend_Step2
 _08116180:
 	movs r2, #0x3c
@@ -341,7 +341,7 @@ _081161FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116200: .4byte 0x02037C74
+_08116200: .4byte gPaletteFade
 	thumb_func_end AnimComplexPaletteBlend_Step2
 
 	thumb_func_start AnimCirclingSparkle
@@ -497,7 +497,7 @@ AnimTask_BlendColorCycleLoop: @ 0x081162F4
 	ldrb r2, [r3, #0x10]
 	b _08116338
 	.align 2, 0
-_0811632C: .4byte 0x02037C74
+_0811632C: .4byte gPaletteFade
 _08116330: .4byte 0x03005B60
 _08116334:
 	ldrb r1, [r3, #0x10]
@@ -692,7 +692,7 @@ AnimTask_BlendColorCycleExcludeLoop: @ 0x08116468
 	ldrb r2, [r3, #0x10]
 	b _081164AC
 	.align 2, 0
-_081164A0: .4byte 0x02037C74
+_081164A0: .4byte gPaletteFade
 _081164A4: .4byte 0x03005B60
 _081164A8:
 	ldrb r1, [r3, #0x10]
@@ -837,7 +837,7 @@ AnimTask_BlendColorCycleByTagLoop: @ 0x0811657C
 	ldrb r2, [r3, #0x10]
 	b _081165C0
 	.align 2, 0
-_081165B4: .4byte 0x02037C74
+_081165B4: .4byte gPaletteFade
 _081165B8: .4byte 0x03005B60
 _081165BC:
 	ldrb r1, [r3, #0x10]
@@ -954,7 +954,7 @@ _08116678:
 	str r0, [r4]
 	b _081166FC
 	.align 2, 0
-_08116694: .4byte 0x02037C74
+_08116694: .4byte gPaletteFade
 _08116698: .4byte AnimTask_FlashAnimTagWithColor_Step2
 _0811669C:
 	ldrh r0, [r4, #0x16]
@@ -1053,7 +1053,7 @@ _0811674E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116758: .4byte 0x02037C74
+_08116758: .4byte gPaletteFade
 _0811675C: .4byte 0x03005B60
 	thumb_func_end AnimTask_FlashAnimTagWithColor_Step2
 

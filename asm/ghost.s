@@ -2521,7 +2521,7 @@ _0811322A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113230: .4byte 0x02037C74
+_08113230: .4byte gPaletteFade
 _08113234: .4byte gBattle_WIN0H
 _08113238: .4byte gBattle_WIN0V
 _0811323C: .4byte 0x00003F3F

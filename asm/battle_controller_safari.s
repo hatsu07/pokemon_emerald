@@ -353,7 +353,7 @@ _0815954A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159550: .4byte 0x02037C74
+_08159550: .4byte gPaletteFade
 _08159554: .4byte 0x03002360
 _08159558: .4byte 0x00000439
 _0815955C: .4byte 0x03005A60
@@ -413,7 +413,7 @@ _081595C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081595C4: .4byte 0x02037C74
+_081595C4: .4byte gPaletteFade
 _081595C8: .4byte 0x03005AC0
 _081595CC: .4byte gActiveBattler
 _081595D0: .4byte SafariCompleteWhenChosePokeblock
@@ -444,7 +444,7 @@ _081595FA:
 	.align 2, 0
 _08159600: .4byte 0x03002360
 _08159604: .4byte BattleMainCB2
-_08159608: .4byte 0x02037C74
+_08159608: .4byte gPaletteFade
 _0815960C: .4byte 0x0203CB48
 	thumb_func_end SafariCompleteWhenChosePokeblock
 

@@ -377,7 +377,7 @@ Task_HandleMultichoiceInput: @ 0x080E1568
 	b _080E160C
 	.align 2, 0
 _080E1594: .4byte 0x03005B68
-_080E1598: .4byte 0x02037C74
+_080E1598: .4byte gPaletteFade
 _080E159C: .4byte 0x02039C30
 _080E15A0:
 	movs r1, #0xa

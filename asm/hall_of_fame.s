@@ -139,7 +139,7 @@ _0817343C: .4byte 0x03002360
 	movs r0, #0
 	b _0817346E
 	.align 2, 0
-_08173464: .4byte 0x02037C74
+_08173464: .4byte gPaletteFade
 _08173468: .4byte CB2_HallOfFame
 _0817346C:
 	movs r0, #1
@@ -1511,7 +1511,7 @@ _08173F48:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173F54: .4byte 0x02037C74
+_08173F54: .4byte gPaletteFade
 _08173F58: .4byte 0x03005B60
 _08173F5C: .4byte 0x020205AC
 _08173F60: .4byte 0x0203B9A8

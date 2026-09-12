@@ -1216,7 +1216,7 @@ _0809EB5A:
 	strh r0, [r5]
 	b _0809ECDC
 	.align 2, 0
-_0809EB68: .4byte 0x02037C74
+_0809EB68: .4byte gPaletteFade
 _0809EB6C: .4byte 0x03005F50
 _0809EB70: .4byte gText_NoSaveFileCantSetTime
 _0809EB74:
@@ -1389,5 +1389,5 @@ _0809ECDC:
 _0809ECE4: .4byte gText_SaveFailed
 _0809ECE8: .4byte 0x03002360
 _0809ECEC: .4byte 0x0000FFFF
-_0809ECF0: .4byte 0x02037C74
+_0809ECF0: .4byte gPaletteFade
 	thumb_func_end Task_ResetRtcScreen

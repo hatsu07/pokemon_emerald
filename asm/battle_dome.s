@@ -4509,7 +4509,7 @@ _081909AC:
 	strh r1, [r0, #8]
 	bl _08191E5E
 	.align 2, 0
-_081909D0: .4byte 0x02037C74
+_081909D0: .4byte gPaletteFade
 _081909D4: .4byte 0x03005B60
 .LTask_HandleInfoCardInput_Case1:
 	ldr r0, _081909FC
@@ -4530,7 +4530,7 @@ _081909E8:
 	strh r1, [r0, #8]
 	bl _08191E5E
 	.align 2, 0
-_081909FC: .4byte 0x02037C74
+_081909FC: .4byte gPaletteFade
 _08190A00: .4byte 0x03005B60
 _08190A04:
 	mov r0, r8
@@ -6909,7 +6909,7 @@ _08191D72:
 	bl FreeAndDestroyTrainerPicSprite
 	b _08191DAA
 	.align 2, 0
-_08191D88: .4byte 0x02037C74
+_08191D88: .4byte gPaletteFade
 _08191D8C: .4byte 0x0203CA44
 _08191D90:
 	ldr r0, [r4]
@@ -9972,7 +9972,7 @@ _081935A2:
 	bl StartSpriteAnim
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
-_081935D4: .4byte 0x02037C74
+_081935D4: .4byte gPaletteFade
 _081935D8: .4byte 0x03005B60
 _081935DC: .4byte 0x020205AC
 .LTask_HandleTourneyTreeInput_Case1:
@@ -9992,7 +9992,7 @@ _081935EE:
 	strh r1, [r0, #8]
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
-_081935FC: .4byte 0x02037C74
+_081935FC: .4byte gPaletteFade
 .LTask_HandleTourneyTreeInput_Case2:
 	adds r0, r5, #0
 	bl UpdateTourneyTreeCursor
@@ -10109,7 +10109,7 @@ _0819369A:
 	strb r3, [r0, #0x10]
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
-_081936E8: .4byte 0x02037C74
+_081936E8: .4byte gPaletteFade
 _081936EC: .4byte 0x0203CA48
 _081936F0: .4byte Task_ShowOpponentInfo
 _081936F4: .4byte 0x03005B60
@@ -10155,7 +10155,7 @@ _081936FC: .4byte 0x0203CA44
 	strh r1, [r0, #8]
 	b .LTask_HandleTourneyTreeInput_Case4_6
 	.align 2, 0
-_08193754: .4byte 0x02037C74
+_08193754: .4byte gPaletteFade
 _08193758: .4byte 0x0203CA48
 _0819375C: .4byte Task_ShowOpponentInfo
 _08193760: .4byte 0x03005B60
@@ -10191,7 +10191,7 @@ _08193760: .4byte 0x03005B60
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081937AC: .4byte 0x02037C74
+_081937AC: .4byte gPaletteFade
 _081937B0: .4byte 0x0203CA48
 _081937B4: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _081937B8: .4byte 0x03005B60
@@ -11960,7 +11960,7 @@ _081945B8:
 	movs r4, #0
 	b _08194636
 	.align 2, 0
-_0819460C: .4byte 0x02037C74
+_0819460C: .4byte gPaletteFade
 _08194610: .4byte 0x02021C40
 _08194614: .4byte 0x03005AF0
 _08194618: .4byte 0x00000D24
@@ -12109,7 +12109,7 @@ _0819473C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819474C: .4byte 0x02037C74
+_0819474C: .4byte gPaletteFade
 _08194750: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end Task_HandleStaticTourneyTreeInput
 

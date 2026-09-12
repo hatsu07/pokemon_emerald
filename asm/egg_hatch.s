@@ -512,7 +512,7 @@ _08071190:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08071198: .4byte 0x02037C74
+_08071198: .4byte gPaletteFade
 _0807119C: .4byte CB2_EggHatch_0
 _080711A0: .4byte 0x03005B0C
 _080711A4: .4byte FieldCallback_ReturnToEventScript2
@@ -922,7 +922,7 @@ _08071556:
 	ldr r1, [r5]
 	b _080717D8
 	.align 2, 0
-_08071568: .4byte 0x02037C74
+_08071568: .4byte gPaletteFade
 .LCB2_EggHatch_1_Case2:
 	ldr r1, [r5]
 	ldrb r0, [r1, #3]
@@ -1251,7 +1251,7 @@ _08071816:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08071838: .4byte 0x02037C74
+_08071838: .4byte gPaletteFade
 _0807183C: .4byte 0x03000DE0
 _08071840: .4byte CB2_ReturnToField
 	thumb_func_end CB2_EggHatch_1
@@ -1525,7 +1525,7 @@ _08071A42:
 	bx r0
 	.align 2, 0
 _08071A4C: .4byte 0x0000FFFF
-_08071A50: .4byte 0x02037C74
+_08071A50: .4byte gPaletteFade
 _08071A54: .4byte SpriteCB_Egg_5
 	thumb_func_end SpriteCB_Egg_4
 

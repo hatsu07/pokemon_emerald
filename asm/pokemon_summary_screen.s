@@ -318,7 +318,7 @@ _081BF518: .4byte 0x03002360
 	orrs r0, r1
 	b _081BF744
 	.align 2, 0
-_081BF52C: .4byte 0x02037C74
+_081BF52C: .4byte gPaletteFade
 .LSummaryScreen_LoadGraphics_Case3:
 	bl ResetSpriteData
 	ldr r1, _081BF540
@@ -579,7 +579,7 @@ _081BF74E:
 	strb r0, [r1]
 	b _081BF778
 	.align 2, 0
-_081BF758: .4byte 0x02037C74
+_081BF758: .4byte gPaletteFade
 _081BF75C: .4byte 0x03002360
 _081BF760:
 	ldr r0, _081BF770
@@ -1371,7 +1371,7 @@ _081BFE20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BFE28: .4byte 0x02037C74
+_081BFE28: .4byte gPaletteFade
 _081BFE2C: .4byte 0x0203CBE8
 _081BFE30: .4byte 0x0203CBEC
 _081BFE34: .4byte 0x000040BE
@@ -1409,7 +1409,7 @@ HandleInput: @ 0x081BFE44
 	bl ChangeSummaryPokemon
 	b _081BFF32
 	.align 2, 0
-_081BFE7C: .4byte 0x02037C74
+_081BFE7C: .4byte gPaletteFade
 _081BFE80: .4byte 0x03002360
 _081BFE84:
 	adds r0, r2, #0
@@ -3650,7 +3650,7 @@ _081C10AE:
 	b _081C11CE
 	.align 2, 0
 _081C10D4: .4byte 0x03005B68
-_081C10D8: .4byte 0x02037C74
+_081C10D8: .4byte gPaletteFade
 _081C10DC: .4byte 0x03002360
 _081C10E0: .4byte 0x0203CBE8
 _081C10E4: .4byte 0x000040C6
@@ -9580,7 +9580,7 @@ _081C4086:
 	bx r0
 	.align 2, 0
 _081C408C: .4byte 0x0203CBE8
-_081C4090: .4byte 0x02037C74
+_081C4090: .4byte gPaletteFade
 	thumb_func_end SpriteCB_Pokemon
 
 	thumb_func_start SummaryScreen_SetUnknownTaskId

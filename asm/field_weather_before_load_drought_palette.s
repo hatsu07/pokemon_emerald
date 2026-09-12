@@ -725,7 +725,7 @@ _080AAE38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AAE3C: .4byte 0x02037C74
+_080AAE3C: .4byte gPaletteFade
 _080AAE40: .4byte 0x000006C1
 _080AAE44: .4byte 0x000006C6
 	thumb_func_end FadeInScreenWithWeather
@@ -2002,7 +2002,7 @@ _080AB7A8:
 	.align 2, 0
 _080AB7D4: .4byte gPlttBufferFaded
 _080AB7D8: .4byte gPlttBufferUnfaded
-_080AB7DC: .4byte 0x02037C74
+_080AB7DC: .4byte gPaletteFade
 _080AB7E0:
 	lsls r0, r4, #0x14
 	lsrs r4, r0, #0x10

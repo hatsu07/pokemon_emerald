@@ -283,7 +283,7 @@ HandleDecorationActionsMenuInput: @ 0x08126B48
 	bl _call_via_r1
 	b _08126BC8
 	.align 2, 0
-_08126B94: .4byte 0x02037C74
+_08126B94: .4byte gPaletteFade
 _08126B98: .4byte sDecorationMainMenuActions
 _08126B9C: .4byte 0x02039E1C
 _08126BA0:
@@ -889,7 +889,7 @@ HandleDecorationCategoriesMenuInput: @ 0x08127040
 	beq _08127096
 	b _08127086
 	.align 2, 0
-_08127070: .4byte 0x02037C74
+_08127070: .4byte gPaletteFade
 _08127074:
 	cmp r1, #8
 	bne _08127086
@@ -1633,7 +1633,7 @@ HandleDecorationItemsMenuInput: @ 0x081275F8
 	b _081276AC
 	.align 2, 0
 _08127640: .4byte 0x03005B68
-_08127644: .4byte 0x02037C74
+_08127644: .4byte gPaletteFade
 _08127648: .4byte 0x02039E3C
 _0812764C: .4byte 0x02039E3A
 _08127650:
@@ -2958,7 +2958,7 @@ _08128062:
 	strh r0, [r7, #0xc]
 	b _081280E6
 	.align 2, 0
-_0812807C: .4byte 0x02037C74
+_0812807C: .4byte gPaletteFade
 _08128080:
 	ldr r4, _081280C0
 	ldrb r0, [r4, #8]
@@ -2988,7 +2988,7 @@ _08128080:
 	strh r0, [r7, #0xc]
 	b _081280E6
 	.align 2, 0
-_081280C0: .4byte 0x02037C74
+_081280C0: .4byte gPaletteFade
 _081280C4: .4byte 0x02039E5C
 _081280C8: .4byte 0x02039E3E
 _081280CC: .4byte 0x02039E18
@@ -4442,7 +4442,7 @@ _08128BF0:
 	strh r0, [r5, #0xc]
 	b _08128C2C
 	.align 2, 0
-_08128C0C: .4byte 0x02037C74
+_08128C0C: .4byte gPaletteFade
 _08128C10:
 	bl FreePlayerSpritePalette
 	ldr r0, _08128C34
@@ -6190,7 +6190,7 @@ _08129918:
 	strh r0, [r4, #0xc]
 	b _08129984
 	.align 2, 0
-_0812993C: .4byte 0x02037C74
+_0812993C: .4byte gPaletteFade
 _08129940: .4byte SecretBase_EventScript_ShowRecordMixTrainer
 _08129944:
 	bl ScriptContext2_Enable
@@ -6405,7 +6405,7 @@ _08129ADA:
 	strh r0, [r4, #0xa]
 	b _08129B1E
 	.align 2, 0
-_08129AF8: .4byte 0x02037C74
+_08129AF8: .4byte gPaletteFade
 _08129AFC:
 	bl SetUpPuttingAwayDecorationPlayerAvatar
 	bl pal_fill_black
@@ -7398,7 +7398,7 @@ _0812A28C:
 	strh r0, [r5, #0xc]
 	b _0812A2BE
 	.align 2, 0
-_0812A2A4: .4byte 0x02037C74
+_0812A2A4: .4byte gPaletteFade
 _0812A2A8:
 	bl FreePlayerSpritePalette
 	ldr r0, _0812A2C4

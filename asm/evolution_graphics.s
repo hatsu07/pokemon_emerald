@@ -1122,7 +1122,7 @@ _0817C138:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817C13C: .4byte 0x02037C74
+_0817C13C: .4byte gPaletteFade
 	thumb_func_end EvoTask_DestroyPostSet2AndFlashTask
 
 	thumb_func_start LaunchTask_PostEvoSparklesSet2AndFlash_Trade

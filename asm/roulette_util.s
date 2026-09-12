@@ -1209,7 +1209,7 @@ _08151E94:
 	beq _08151EC6
 	b _08151FAC
 	.align 2, 0
-_08151EBC: .4byte 0x02037C74
+_08151EBC: .4byte gPaletteFade
 _08151EC0:
 	cmp r0, #2
 	beq _08151F6E

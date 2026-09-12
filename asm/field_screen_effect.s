@@ -924,7 +924,7 @@ PaletteFadeActive: @ 0x080AF00C
 	lsrs r0, r0, #7
 	bx lr
 	.align 2, 0
-_080AF014: .4byte 0x02037C74
+_080AF014: .4byte gPaletteFade
 	thumb_func_end PaletteFadeActive
 
 	thumb_func_start WaitForWeatherFadeIn

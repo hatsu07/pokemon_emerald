@@ -3268,7 +3268,7 @@ _080857E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080857EC: .4byte 0x02037C74
+_080857EC: .4byte gPaletteFade
 	thumb_func_end CB2_Overworld
 
 	thumb_func_start SetMainCallback1
@@ -6266,7 +6266,7 @@ _08086F7C: .4byte 0x03000E14
 _08086F80: .4byte KeyInterCB_DeferToRecvQueue
 _08086F84: .4byte KeyInterCB_DeferToEventScript
 _08086F88: .4byte 0x03000E18
-_08086F8C: .4byte 0x02037C74
+_08086F8C: .4byte gPaletteFade
 _08086F90:
 	movs r0, #0
 _08086F92:

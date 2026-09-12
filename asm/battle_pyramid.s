@@ -1076,7 +1076,7 @@ _081A942C:
 	b _081A9474
 	.align 2, 0
 _081A945C: .4byte gSpecialVar_Result
-_081A9460: .4byte 0x02037C74
+_081A9460: .4byte gPaletteFade
 _081A9464: .4byte 0x03005AF0
 _081A9468: .4byte 0x00000E68
 _081A946C:
@@ -1232,7 +1232,7 @@ _081A9584:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A958C: .4byte 0x02037C74
+_081A958C: .4byte gPaletteFade
 _081A9590: .4byte 0x03005AF0
 _081A9594: .4byte 0x00000CB2
 _081A9598: .4byte gBattlePyramidData_08D856AC

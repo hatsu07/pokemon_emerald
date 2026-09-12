@@ -451,7 +451,7 @@ CB2_StartShowContestResults: @ 0x080F6318
 	strb r0, [r5, #8]
 	b _080F6404
 	.align 2, 0
-_080F63D8: .4byte 0x02037C74
+_080F63D8: .4byte gPaletteFade
 _080F63DC: .4byte 0x02039D00
 _080F63E0: .4byte Task_ShowContestResults
 _080F63E4: .4byte CB2_ShowContestResults
@@ -736,7 +736,7 @@ _080F6646:
 	ldr r0, _080F668C
 	b _080F66D0
 	.align 2, 0
-_080F667C: .4byte 0x02037C74
+_080F667C: .4byte gPaletteFade
 _080F6680: .4byte 0x03005B60
 _080F6684: .4byte 0x02039BCA
 _080F6688: .4byte gText_CommunicationStandby
@@ -1988,7 +1988,7 @@ Task_EndShowContestResults: @ 0x080F7044
 	ldr r0, _080F7088
 	b _080F7092
 	.align 2, 0
-_080F707C: .4byte 0x02037C74
+_080F707C: .4byte gPaletteFade
 _080F7080: .4byte 0x03005B60
 _080F7084: .4byte 0x02039D00
 _080F7088: .4byte 0x0000FFFF
@@ -5612,7 +5612,7 @@ _080F8C82:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8C88: .4byte 0x02037C74
+_080F8C88: .4byte gPaletteFade
 _080F8C8C: .4byte CB2_SetStartContestCallback
 	thumb_func_end Task_StartContest
 
@@ -5674,7 +5674,7 @@ _080F8CFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8D00: .4byte 0x02037C74
+_080F8D00: .4byte gPaletteFade
 _080F8D04: .4byte CB2_StartShowContestResults
 	thumb_func_end Task_StartShowContestResults
 

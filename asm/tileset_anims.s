@@ -2043,7 +2043,7 @@ _080A112A:
 	.align 2, 0
 _080A1130: .4byte gTilesetAnims_BattleDomeFloorLightPals
 _080A1134: .4byte gPlttBufferUnfaded + 0x100
-_080A1138: .4byte 0x02037C74
+_080A1138: .4byte gPaletteFade
 _080A113C: .4byte Phase2Task_Magma
 _080A1140: .4byte 0x03000F44
 _080A1144: .4byte TilesetAnim_BattleDome2
@@ -2097,7 +2097,7 @@ _080A119E:
 _080A11A4: .4byte gTilesetAnims_BattleDomeFloorLightPals
 _080A11A8: .4byte gPlttBufferUnfaded + 0x100
 _080A11AC: .4byte Phase2Task_Magma
-_080A11B0: .4byte 0x02037C74
+_080A11B0: .4byte gPaletteFade
 _080A11B4: .4byte 0x03000F3C
 _080A11B8: .4byte 0x03000F44
 	thumb_func_end BlendAnimPalette_BattleDome_FloorLightsNoBlend

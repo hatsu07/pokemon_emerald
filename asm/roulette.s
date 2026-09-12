@@ -4800,7 +4800,7 @@ _081429D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081429D8: .4byte 0x02037C74
+_081429D8: .4byte gPaletteFade
 _081429DC: .4byte CB2_LoadRoulette
 	thumb_func_end Task_FadeToRouletteGame
 
@@ -4846,7 +4846,7 @@ Task_AcceptMinBet: @ 0x081429E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08142A38: .4byte 0x02037C74
+_08142A38: .4byte gPaletteFade
 _08142A3C: .4byte 0x03005B60
 _08142A40: .4byte Task_FadeToRouletteGame
 	thumb_func_end Task_AcceptMinBet

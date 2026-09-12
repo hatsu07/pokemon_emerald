@@ -2402,7 +2402,7 @@ SetBattleEndCallbacks: @ 0x080583C0
 	bl SetCloseLinkCallback
 	b _08058404
 	.align 2, 0
-_080583F4: .4byte 0x02037C74
+_080583F4: .4byte gPaletteFade
 _080583F8: .4byte 0x02022C90
 _080583FC: .4byte 0x0300319C
 _08058400:
@@ -4378,7 +4378,7 @@ _0805941A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08059420: .4byte 0x02037C74
+_08059420: .4byte gPaletteFade
 _08059424: .4byte 0x03005AC0
 _08059428: .4byte gActiveBattler
 _0805942C: .4byte WaitForMonSelection
@@ -4413,7 +4413,7 @@ WaitForMonSelection: @ 0x08059438
 	.align 2, 0
 _08059468: .4byte 0x03002360
 _0805946C: .4byte BattleMainCB2
-_08059470: .4byte 0x02037C74
+_08059470: .4byte gPaletteFade
 _08059474: .4byte 0x0203CBB4
 _08059478: .4byte 0x0203CBB5
 _0805947C: .4byte 0x0203CBCC
@@ -4468,7 +4468,7 @@ _080594DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080594E0: .4byte 0x02037C74
+_080594E0: .4byte gPaletteFade
 _080594E4: .4byte 0x03005AC0
 _080594E8: .4byte gActiveBattler
 _080594EC: .4byte CompleteWhenChoseItem
@@ -4499,7 +4499,7 @@ _08059516:
 	.align 2, 0
 _0805951C: .4byte 0x03002360
 _08059520: .4byte BattleMainCB2
-_08059524: .4byte 0x02037C74
+_08059524: .4byte gPaletteFade
 _08059528: .4byte 0x0203CB48
 	thumb_func_end CompleteWhenChoseItem
 

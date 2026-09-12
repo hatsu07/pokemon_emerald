@@ -135,7 +135,7 @@ _08177BBC: .4byte .LInitBerryTagScreen_JumpTable
 	orrs r0, r1
 	b _08177CC2
 	.align 2, 0
-_08177C24: .4byte 0x02037C74
+_08177C24: .4byte gPaletteFade
 .LInitBerryTagScreen_Case3:
 	bl ResetSpriteData
 	b _08177CC4
@@ -221,7 +221,7 @@ _08177CC4:
 	strb r0, [r1]
 	b _08177CF4
 	.align 2, 0
-_08177CD4: .4byte 0x02037C74
+_08177CD4: .4byte gPaletteFade
 _08177CD8: .4byte 0x03002360
 _08177CDC:
 	ldr r0, _08177CEC
@@ -1223,7 +1223,7 @@ _081784FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178500: .4byte 0x02037C74
+_08178500: .4byte gPaletteFade
 _08178504: .4byte 0x0203B9C0
 _08178508: .4byte bag_menu_mail_related
 	thumb_func_end Task_CloseBerryTagScreen
@@ -1252,7 +1252,7 @@ Task_HandleInput: @ 0x0817850C
 	bl TryChangeDisplayedBerry
 	b _0817855E
 	.align 2, 0
-_08178538: .4byte 0x02037C74
+_08178538: .4byte gPaletteFade
 _0817853C: .4byte 0x03002360
 _08178540:
 	cmp r1, #0x80
@@ -1848,7 +1848,7 @@ _081789D8:
 	adds r1, r1, r2
 	b _08178CF4
 	.align 2, 0
-_081789F4: .4byte 0x02037C74
+_081789F4: .4byte gPaletteFade
 _081789F8: .4byte gBerryTagScreenData_085CD0DC
 _081789FC: .4byte 0x03002360
 .LCB2_MysteryEventMenu_Case2:
@@ -2259,7 +2259,7 @@ _08178D50:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178D6C: .4byte 0x02037C74
+_08178D6C: .4byte gPaletteFade
 _08178D70: .4byte 0x03003180
 _08178D74: .4byte 0x02021C7C
 _08178D78: .4byte 0x03002360

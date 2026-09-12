@@ -481,7 +481,7 @@ _0816641C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166424: .4byte 0x02037C74
+_08166424: .4byte gPaletteFade
 _08166428: .4byte 0x0203B978
 _0816642C: .4byte 0x00007B1C
 _08166430: .4byte 0x00008041
@@ -802,7 +802,7 @@ _081666E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081666E8: .4byte 0x02037C74
+_081666E8: .4byte gPaletteFade
 _081666EC: .4byte 0x0203B96C
 _081666F0: .4byte 0x0203B970
 _081666F4: .4byte 0x0203B974
@@ -947,7 +947,7 @@ _081667FC: .4byte 0x0203B95C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816682C: .4byte 0x02037C74
+_0816682C: .4byte gPaletteFade
 _08166830: .4byte 0x0203B978
 _08166834: .4byte 0x00007B1C
 _08166838: .4byte ShowPokeblockResults
@@ -1199,7 +1199,7 @@ _08166A34:
 	strb r0, [r2]
 	b _08166B24
 	.align 2, 0
-_08166A48: .4byte 0x02037C74
+_08166A48: .4byte gPaletteFade
 _08166A4C:
 	ldr r1, _08166A64
 	movs r0, #3

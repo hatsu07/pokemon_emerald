@@ -477,7 +477,7 @@ _081462B4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081462BC: .4byte 0x02037C74
+_081462BC: .4byte gPaletteFade
 _081462C0: .4byte Phase2Task_30
 	thumb_func_end Phase2_Blur_Func3
 
@@ -612,7 +612,7 @@ _081463BA:
 	.align 2, 0
 _081463D0: .4byte 0x0203A86C
 _081463D4: .4byte 0x020388C8
-_081463D8: .4byte 0x02037C74
+_081463D8: .4byte gPaletteFade
 _081463DC: .4byte Phase2Task_31
 	thumb_func_end Phase2_Swirl_Func2
 
@@ -811,7 +811,7 @@ _0814654E:
 	.align 2, 0
 _08146560: .4byte 0x0203A86C
 _08146564: .4byte 0x020388C8
-_08146568: .4byte 0x02037C74
+_08146568: .4byte gPaletteFade
 _0814656C: .4byte Phase2Task_32
 	thumb_func_end Phase2_Shuffle_Func2
 
@@ -1741,7 +1741,7 @@ _08146C9E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146CA8: .4byte 0x02037C74
+_08146CA8: .4byte gPaletteFade
 _08146CAC: .4byte 0x040000B0
 _08146CB0: .4byte 0x0000C5FF
 _08146CB4: .4byte 0x00007FFF
@@ -2020,7 +2020,7 @@ _08146EAE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146EB4: .4byte 0x02037C74
+_08146EB4: .4byte gPaletteFade
 	thumb_func_end Phase2_WaitPaletteFade
 
 	thumb_func_start Phase2_BigPokeball_Func6
@@ -3371,7 +3371,7 @@ _0814791A:
 _08147934: .4byte 0x0203A86C
 _08147938: .4byte 0x1FFF0000
 _0814793C: .4byte 0x020388C8
-_08147940: .4byte 0x02037C74
+_08147940: .4byte gPaletteFade
 _08147944: .4byte Phase2Task_Kyogre
 	thumb_func_end Phase2_Ripple_Func2
 
@@ -6992,7 +6992,7 @@ _081494EE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081494F4: .4byte 0x02037C74
+_081494F4: .4byte gPaletteFade
 _081494F8: .4byte 0x0203A86C
 	thumb_func_end Phase2_Rayquaza_Func7
 
@@ -9405,7 +9405,7 @@ _0814A714:
 	.align 2, 0
 _0814A734: .4byte 0x020388C8
 _0814A738: .4byte 0x0203A86C
-_0814A73C: .4byte 0x02037C74
+_0814A73C: .4byte gPaletteFade
 _0814A740: .4byte Phase2Task_Wave
 	thumb_func_end Phase2_30_Func4
 

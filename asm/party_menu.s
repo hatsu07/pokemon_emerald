@@ -317,7 +317,7 @@ _081AFF80: .4byte 0x03002360
 	adds r1, r1, r0
 	b _081B0164
 	.align 2, 0
-_081AFFA4: .4byte 0x02037C74
+_081AFFA4: .4byte gPaletteFade
 _081AFFA8: .4byte 0x03002360
 .LPartyMenuSetup_Case3:
 	bl ResetSpriteData
@@ -518,7 +518,7 @@ _081B0120: .4byte 0x0203CB90
 	adds r1, r1, r0
 	b _081B0164
 	.align 2, 0
-_081B0144: .4byte 0x02037C74
+_081B0144: .4byte gPaletteFade
 _081B0148: .4byte 0x03002360
 .LPartyMenuSetup_Case22:
 	movs r0, #1
@@ -609,7 +609,7 @@ _081B01F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B01FC: .4byte 0x02037C74
+_081B01FC: .4byte gPaletteFade
 _081B0200: .4byte 0x0203CB94
 	thumb_func_end PartyMenuExitTask
 
@@ -2411,7 +2411,7 @@ _081B0FEA:
 	bl SetMainCallback2
 	b _081B100E
 	.align 2, 0
-_081B0FFC: .4byte 0x02037C74
+_081B0FFC: .4byte gPaletteFade
 _081B1000: .4byte 0x0203CB94
 _081B1004: .4byte 0x0203CB90
 _081B1008:
@@ -2479,7 +2479,7 @@ Task_HandleChooseMonInput: @ 0x081B1040
 	beq _081B1086
 	b _081B10B0
 	.align 2, 0
-_081B107C: .4byte 0x02037C74
+_081B107C: .4byte gPaletteFade
 _081B1080:
 	cmp r0, #8
 	beq _081B109A
@@ -7050,7 +7050,7 @@ HandleMenuInput: @ 0x081B33D0
 	bl Menu_ProcessInputNoWrapAround_other
 	b _081B3418
 	.align 2, 0
-_081B3408: .4byte 0x02037C74
+_081B3408: .4byte gPaletteFade
 _081B340C: .4byte 0x03005B68
 _081B3410: .4byte 0x0203CB90
 _081B3414:
@@ -7220,7 +7220,7 @@ CB2_ReturnToPartyMenuFromSummaryScreen: @ 0x081B3534
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B356C: .4byte 0x02037C74
+_081B356C: .4byte gPaletteFade
 _081B3570: .4byte 0x0203CB94
 _081B3574: .4byte 0x0203CBEC
 _081B3578: .4byte Task_TryCreateSelectionWindow
@@ -8509,7 +8509,7 @@ _081B3FCC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B3FD8: .4byte 0x02037C74
+_081B3FD8: .4byte gPaletteFade
 _081B3FDC: .4byte 0x0203CB48
 _081B3FE0: .4byte 0x0203CB94
 _081B3FE4: .4byte gPlayerParty
@@ -8551,7 +8551,7 @@ _081B4028:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B4030: .4byte 0x02037C74
+_081B4030: .4byte gPaletteFade
 _081B4034: .4byte 0x0203CB94
 _081B4038: .4byte gPlayerParty
 _081B403C: .4byte 0x0203CBC8
@@ -8886,7 +8886,7 @@ Task_DisplayGaveMailFromPartyMessage: @ 0x081B42C4
 	bl DisplayGaveHeldItemMessage
 	b _081B431C
 	.align 2, 0
-_081B42FC: .4byte 0x02037C74
+_081B42FC: .4byte gPaletteFade
 _081B4300: .4byte 0x0203CBC8
 _081B4304: .4byte 0x0203CB94
 _081B4308: .4byte gPlayerParty
@@ -9443,7 +9443,7 @@ CB2_ReturnToPartyMenuFromReadingMail: @ 0x081B4780
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B47B4: .4byte 0x02037C74
+_081B47B4: .4byte gPaletteFade
 _081B47B8: .4byte 0x0203CB94
 _081B47BC: .4byte Task_TryCreateSelectionWindow
 	thumb_func_end CB2_ReturnToPartyMenuFromReadingMail
@@ -12436,7 +12436,7 @@ _081B5F52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5F58: .4byte 0x02037C74
+_081B5F58: .4byte gPaletteFade
 _081B5F5C: .4byte 0x0203CB94
 _081B5F60: .4byte 0x0203CB90
 _081B5F64: .4byte CB2_SetUpExitToBattleScreen
@@ -14234,7 +14234,7 @@ Task_ReturnToPartyMenuWhileLearningMove: @ 0x081B6DCC
 	bl DisplayPartyMenuForgotMoveMessage
 	b _081B6DFE
 	.align 2, 0
-_081B6DF4: .4byte 0x02037C74
+_081B6DF4: .4byte gPaletteFade
 _081B6DF8:
 	adds r0, r5, #0
 	bl StopLearningMovePrompt
@@ -15881,7 +15881,7 @@ TryTutorSelectedMon: @ 0x081B7AF0
 	bl Task_LearnedMove
 	b _081B7BBC
 	.align 2, 0
-_081B7B70: .4byte 0x02037C74
+_081B7B70: .4byte gPaletteFade
 _081B7B74: .4byte 0x0203CB94
 _081B7B78: .4byte gPlayerParty
 _081B7B7C: .4byte 0x02021C40
@@ -16142,7 +16142,7 @@ _081B7D84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B7D90: .4byte 0x02037C74
+_081B7D90: .4byte gPaletteFade
 _081B7D94: .4byte 0x0203CB94
 _081B7D98: .4byte gPlayerParty
 _081B7D9C: .4byte 0x03005B60
@@ -16312,7 +16312,7 @@ Task_DisplayGaveMailFromBagMessage: @ 0x081B7ED0
 	bl DisplaySwitchedHeldItemMessage
 	b _081B7F1C
 	.align 2, 0
-_081B7EF8: .4byte 0x02037C74
+_081B7EF8: .4byte gPaletteFade
 _081B7EFC: .4byte 0x0203CBC8
 _081B7F00: .4byte 0x0203CB94
 _081B7F04:
@@ -18396,7 +18396,7 @@ _081B8EC0:
 	bx r0
 	.align 2, 0
 _081B8EC8: .4byte 0x03005B68
-_081B8ECC: .4byte 0x02037C74
+_081B8ECC: .4byte gPaletteFade
 _081B8ED0: .4byte gMultiPartnerParty
 _081B8ED4: .4byte 0x0203CBA8
 _081B8ED8: .4byte 0x03005B60
@@ -18687,7 +18687,7 @@ _081B90FC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B9104: .4byte 0x02037C74
+_081B9104: .4byte gPaletteFade
 _081B9108: .4byte Task_HandleChooseMonInput
 _081B910C: .4byte CB2_ChooseContestMon
 	thumb_func_end Task_ChooseContestMon
@@ -18772,7 +18772,7 @@ _081B91A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B91B0: .4byte 0x02037C74
+_081B91B0: .4byte gPaletteFade
 _081B91B4: .4byte Task_HandleChooseMonInput
 _081B91B8: .4byte BufferMonSelection
 	thumb_func_end Task_PartyMenuChooseContestMon
@@ -18826,7 +18826,7 @@ _081B9214:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B921C: .4byte 0x02037C74
+_081B921C: .4byte gPaletteFade
 _081B9220: .4byte Task_HandleChooseMonInput
 _081B9224: .4byte CB2_ChooseMonForMoveRelearner
 	thumb_func_end Task_PartyMenuChooseMonForMoveRelearner
@@ -18959,7 +18959,7 @@ _081B9318:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B9320: .4byte 0x02037C74
+_081B9320: .4byte gPaletteFade
 _081B9324: .4byte Task_HandleChooseMonInput
 _081B9328: .4byte BufferMonSelection
 	thumb_func_end Task_BattlePyramidChooseMonHeldItems

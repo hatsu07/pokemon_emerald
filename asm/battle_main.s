@@ -2398,7 +2398,7 @@ _080379B4:
 	bl SetLinkStandbyCallback
 	b _08037A5A
 	.align 2, 0
-_080379E0: .4byte 0x02037C74
+_080379E0: .4byte gPaletteFade
 _080379E4: .4byte 0x0300319C
 _080379E8:
 	bl SetCloseLinkCallback
@@ -2548,7 +2548,7 @@ _08037B26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08037B30: .4byte 0x02037C74
+_08037B30: .4byte gPaletteFade
 _08037B34: .4byte 0x02022C90
 _08037B38: .4byte 0x03002360
 _08037B3C: .4byte CB2_InitBattleInternal
@@ -3378,7 +3378,7 @@ _080381EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080381F4: .4byte 0x02037C74
+_080381F4: .4byte gPaletteFade
 _080381F8: .4byte 0x03007510
 _080381FC: .4byte 0x03007550
 _08038200: .4byte 0x03002360
@@ -4750,7 +4750,7 @@ _08038CD6:
 	bl SetMainCallback2
 	b _08038E7A
 	.align 2, 0
-_08038D04: .4byte 0x02037C74
+_08038D04: .4byte gPaletteFade
 _08038D08: .4byte 0x03002360
 _08038D0C: .4byte 0x00000439
 _08038D10: .4byte 0x02022C90
@@ -4835,7 +4835,7 @@ _08038DC0:
 	strb r0, [r4]
 	b _08038E7A
 	.align 2, 0
-_08038DC8: .4byte 0x02037C74
+_08038DC8: .4byte gPaletteFade
 .LEndLinkBattleInSteps_Case5:
 	ldr r0, _08038DDC
 	bl FuncIsActiveTask
@@ -5232,7 +5232,7 @@ _08039132:
 	adds r0, #1
 	b _08039410
 	.align 2, 0
-_08039144: .4byte 0x02037C74
+_08039144: .4byte gPaletteFade
 _08039148: .4byte gText_RecordBattleToPass
 _0803914C: .4byte gBattleCommunication
 .LAskRecordBattle_Case4:
@@ -5456,7 +5456,7 @@ _08039318: .4byte 0x03002360
 _0803931C: .4byte 0x00000439
 _08039320: .4byte 0x0300319C
 _08039324: .4byte 0x030031C4
-_08039328: .4byte 0x02037C74
+_08039328: .4byte gPaletteFade
 .LAskRecordBattle_Case10:
 	ldrb r0, [r4, #1]
 	cmp r0, #1
@@ -5687,7 +5687,7 @@ _080394F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080394F8: .4byte 0x02037C74
+_080394F8: .4byte gPaletteFade
 	thumb_func_end SpriteCb_WildMonAnimate
 
 	thumb_func_start SpriteCallbackDummy_2
@@ -14317,7 +14317,7 @@ _0803DAA2:
 	str r0, [r1]
 	b _0803DAE2
 	.align 2, 0
-_0803DAAC: .4byte 0x02037C74
+_0803DAAC: .4byte gPaletteFade
 _0803DAB0: .4byte 0x03005AB4
 _0803DAB4: .4byte gBattleOutcome
 _0803DAB8: .4byte 0x03005A64

@@ -103,7 +103,7 @@ _081A4EF6:
 	bl HandleBattleWindow
 	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
-_081A4F08: .4byte 0x02037C74
+_081A4F08: .4byte gPaletteFade
 .LBattleArena_ShowJudgmentWindow_Case2:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -346,7 +346,7 @@ _081A5134:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A5140: .4byte 0x02037C74
+_081A5140: .4byte gPaletteFade
 _081A5144: .4byte 0x00003F3F
 	thumb_func_end BattleArena_ShowJudgmentWindow
 

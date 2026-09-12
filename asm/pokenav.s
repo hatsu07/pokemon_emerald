@@ -319,7 +319,7 @@ CB2_InitPokenavForTutorial: @ 0x081C6A7C
 	bl SetMainCallback2
 	b _081C6AE0
 	.align 2, 0
-_081C6AA4: .4byte 0x02037C74
+_081C6AA4: .4byte gPaletteFade
 _081C6AA8: .4byte 0x0203CC0C
 _081C6AAC: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _081C6AB0:

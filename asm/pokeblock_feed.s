@@ -87,7 +87,7 @@ _08179AD4: .4byte 0x03002360
 	orrs r0, r1
 	b _08179BE8
 	.align 2, 0
-_08179AE8: .4byte 0x02037C74
+_08179AE8: .4byte gPaletteFade
 .LTransitionToPokeblockFeedScene_Case2:
 	bl ResetSpriteData
 	ldr r1, _08179AFC
@@ -220,7 +220,7 @@ _08179BF2:
 	strb r0, [r1]
 	b _08179C1C
 	.align 2, 0
-_08179BFC: .4byte 0x02037C74
+_08179BFC: .4byte gPaletteFade
 _08179C00: .4byte 0x03002360
 _08179C04:
 	ldr r0, _08179C14
@@ -588,7 +588,7 @@ _08179EFC:
 	beq _08179F64
 	b _08179FBC
 	.align 2, 0
-_08179F20: .4byte 0x02037C74
+_08179F20: .4byte gPaletteFade
 _08179F24: .4byte 0x03005B60
 _08179F28: .4byte 0x0000010D
 _08179F2C:
@@ -900,7 +900,7 @@ _0817A1BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A1C4: .4byte 0x02037C74
+_0817A1C4: .4byte gPaletteFade
 _0817A1C8: .4byte 0x030074D0
 _0817A1CC: .4byte 0x0000FFFF
 _0817A1D0: .4byte 0x03002360

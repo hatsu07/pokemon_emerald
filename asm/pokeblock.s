@@ -262,7 +262,7 @@ _08135A54: .4byte 0x03002360
 	adds r1, r1, r0
 	b _08135BF6
 	.align 2, 0
-_08135A78: .4byte 0x02037C74
+_08135A78: .4byte gPaletteFade
 _08135A7C: .4byte 0x03002360
 .LInitPokeblockMenu_Case4:
 	bl ResetSpriteData
@@ -443,7 +443,7 @@ _08135BF6:
 	strb r0, [r1]
 	b _08135C20
 	.align 2, 0
-_08135C00: .4byte 0x02037C74
+_08135C00: .4byte gPaletteFade
 _08135C04: .4byte 0x03002360
 _08135C08:
 	ldr r0, _08135C18
@@ -1687,7 +1687,7 @@ _0813659A:
 	b _081365EC
 	.align 2, 0
 _081365C8: .4byte 0x03005B68
-_081365CC: .4byte 0x02037C74
+_081365CC: .4byte gPaletteFade
 _081365D0: .4byte 0x0203A81C
 _081365D4: .4byte 0x00000809
 _081365D8: .4byte 0x03005B0C
@@ -1792,7 +1792,7 @@ _08136642:
 	b _08136748
 	.align 2, 0
 _081366A4: .4byte 0x03005B68
-_081366A8: .4byte 0x02037C74
+_081366A8: .4byte gPaletteFade
 _081366AC: .4byte 0x03002360
 _081366B0: .4byte 0x0203A81A
 _081366B4: .4byte 0x0203A81C

@@ -2839,7 +2839,7 @@ _080A47F4:
 	strb r0, [r1]
 	b _080A485C
 	.align 2, 0
-_080A4810: .4byte 0x02037C74
+_080A4810: .4byte gPaletteFade
 _080A4814: .4byte 0x020380D3
 _080A4818:
 	cmp r3, #2

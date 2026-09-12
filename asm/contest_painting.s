@@ -291,7 +291,7 @@ _08130032:
 	subs r0, #1
 	b _081300B8
 	.align 2, 0
-_08130048: .4byte 0x02037C74
+_08130048: .4byte gPaletteFade
 _0813004C: .4byte 0x030011F6
 _08130050: .4byte 0x030011F4
 _08130054:
@@ -351,7 +351,7 @@ _081300BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081300C0: .4byte 0x02037C74
+_081300C0: .4byte gPaletteFade
 _081300C4: .4byte CB2_QuitContestPainting
 _081300C8: .4byte 0x030011F6
 _081300CC: .4byte 0x030011F4

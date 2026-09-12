@@ -37,7 +37,7 @@ MainCB2_Intro: @ 0x0816CA10
 	b _0816CA5C
 	.align 2, 0
 _0816CA40: .4byte 0x03002360
-_0816CA44: .4byte 0x02037C74
+_0816CA44: .4byte gPaletteFade
 _0816CA48: .4byte MainCB2_EndIntro
 _0816CA4C:
 	ldr r2, _0816CA60
@@ -2117,7 +2117,7 @@ _0816DB78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816DB80: .4byte 0x02037C74
+_0816DB80: .4byte gPaletteFade
 _0816DB84: .4byte 0x030030BC
 _0816DB88: .4byte gIntroData_08D88478
 _0816DB8C: .4byte gIntroData_08D88D24
@@ -2595,7 +2595,7 @@ _0816DF5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816DF64: .4byte 0x02037C74
+_0816DF64: .4byte gPaletteFade
 _0816DF68: .4byte 0x03005B60
 _0816DF6C: .4byte Task_IntroLoadKyogreScene
 _0816DF70: .4byte 0x020397C8
@@ -3257,7 +3257,7 @@ _0816E4A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816E4A8: .4byte 0x02037C74
+_0816E4A8: .4byte gPaletteFade
 _0816E4AC: .4byte 0x03005B60
 _0816E4B0: .4byte Task_IntroLoadClouds1
 _0816E4B4: .4byte 0x020397C8
@@ -3744,7 +3744,7 @@ _0816E88A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816E894: .4byte 0x02037C74
+_0816E894: .4byte gPaletteFade
 _0816E898: .4byte Task_IntroLoadRayquazaLightningScene
 	thumb_func_end Task_IntroCloudScene
 
@@ -4206,7 +4206,7 @@ _0816EC1E:
 	strh r0, [r2]
 	b _0816EC6A
 	.align 2, 0
-_0816EC50: .4byte 0x02037C74
+_0816EC50: .4byte gPaletteFade
 _0816EC54:
 	ldrh r0, [r2, #0xa]
 	subs r0, #1
@@ -4499,7 +4499,7 @@ _0816EE96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816EEA0: .4byte 0x02037C74
+_0816EEA0: .4byte gPaletteFade
 	thumb_func_end Task_IntroRayquazaGlowScene_1
 
 	thumb_func_start intro_reset_and_hide_bgs

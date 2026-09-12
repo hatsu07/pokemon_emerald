@@ -567,7 +567,7 @@ _0817B414:
 	b _0817B456
 	.align 2, 0
 _0817B440: .4byte 0x03002360
-_0817B444: .4byte 0x02037C74
+_0817B444: .4byte gPaletteFade
 _0817B448: .4byte gPlttBufferUnfaded
 _0817B44C:
 	ldr r2, _0817B474
@@ -616,7 +616,7 @@ _0817B478:
 	b _0817B4C6
 	.align 2, 0
 _0817B4A8: .4byte 0x03002360
-_0817B4AC: .4byte 0x02037C74
+_0817B4AC: .4byte gPaletteFade
 _0817B4B0: .4byte 0x00003D27
 _0817B4B4: .4byte 0x00000295
 _0817B4B8:

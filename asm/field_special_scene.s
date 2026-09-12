@@ -456,7 +456,7 @@ _080FBC54: .4byte Task_Truck1
 	bl PlaySE
 	b _080FBD48
 	.align 2, 0
-_080FBCB8: .4byte 0x02037C74
+_080FBCB8: .4byte gPaletteFade
 _080FBCBC: .4byte Task_Truck2
 .LTask_HandleTruckSequence_Case3:
 	ldr r2, _080FBCE0
@@ -700,7 +700,7 @@ _080FBE9E:
 	strh r0, [r4]
 	b _080FBF52
 	.align 2, 0
-_080FBEB4: .4byte 0x02037C74
+_080FBEB4: .4byte gPaletteFade
 _080FBEB8:
 	ldr r0, _080FBEEC
 	ldrh r1, [r0, #0x2e]

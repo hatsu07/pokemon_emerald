@@ -31,7 +31,7 @@ LoadCompressedPalette: @ 0x080A11BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A11F4: .4byte 0x02037C88
+_080A11F4: .4byte gPaletteDecompressionBuffer
 _080A11F8: .4byte gPlttBufferUnfaded
 _080A11FC: .4byte gPlttBufferFaded
 	thumb_func_end LoadCompressedPalette
@@ -143,11 +143,11 @@ _080A12CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A12D0: .4byte 0x02037C74
+_080A12D0: .4byte gPaletteFade
 _080A12D4: .4byte gPlttBufferFaded
 _080A12D8: .4byte 0x040000D4
 _080A12DC: .4byte 0x80000200
-_080A12E0: .4byte 0x02037C84
+_080A12E0: .4byte sPlttBufferTransferPending
 	thumb_func_end TransferPlttBuffer
 
 	thumb_func_start UpdatePaletteFade
@@ -160,7 +160,7 @@ UpdatePaletteFade: @ 0x080A12E4
 	movs r0, #0xff
 	b _080A1330
 	.align 2, 0
-_080A12F4: .4byte 0x02037C84
+_080A12F4: .4byte sPlttBufferTransferPending
 _080A12F8:
 	ldr r0, _080A130C
 	ldrb r0, [r0, #9]
@@ -171,7 +171,7 @@ _080A12F8:
 	bl UpdateNormalPaletteFade
 	b _080A131E
 	.align 2, 0
-_080A130C: .4byte 0x02037C74
+_080A130C: .4byte gPaletteFade
 _080A1310:
 	cmp r1, #1
 	bne _080A131A
@@ -193,8 +193,8 @@ _080A1330:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A1334: .4byte 0x02037C84
-_080A1338: .4byte 0x02037C74
+_080A1334: .4byte sPlttBufferTransferPending
+_080A1338: .4byte gPaletteFade
 	thumb_func_end UpdatePaletteFade
 
 	thumb_func_start ResetPaletteFade
@@ -276,7 +276,7 @@ BeginNormalPaletteFade: @ 0x080A139C
 	movs r0, #0
 	b _080A14C8
 	.align 2, 0
-_080A13CC: .4byte 0x02037C74
+_080A13CC: .4byte gPaletteFade
 _080A13D0:
 	ldrb r0, [r5, #0xa]
 	movs r3, #0x79
@@ -407,10 +407,10 @@ _080A14C8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A14D4: .4byte 0x02037C74
+_080A14D4: .4byte gPaletteFade
 _080A14D8: .4byte gPlttBufferFaded
 _080A14DC: .4byte 0x04000100
-_080A14E0: .4byte 0x02037C84
+_080A14E0: .4byte sPlttBufferTransferPending
 	thumb_func_end BeginNormalPaletteFade
 
 	thumb_func_start BeginPlttFade
@@ -744,7 +744,7 @@ unused_sub_80A1E40: @ 0x080A1708
 	bl BlendPalette
 	b _080A17BC
 	.align 2, 0
-_080A1760: .4byte 0x02037C74
+_080A1760: .4byte gPaletteFade
 _080A1764:
 	ldrb r1, [r3, #4]
 	movs r0, #0x3f
@@ -965,7 +965,7 @@ ResetPaletteFadeControl: @ 0x080A1898
 	strb r3, [r2, #0xa]
 	bx lr
 	.align 2, 0
-_080A1900: .4byte 0x02037C74
+_080A1900: .4byte gPaletteFade
 _080A1904: .4byte 0xFFFFF83F
 _080A1908: .4byte 0xFFFF8000
 _080A190C: .4byte 0xFFFE0FFF
@@ -1068,7 +1068,7 @@ UpdateNormalPaletteFade: @ 0x080A19A0
 	movs r0, #0
 	b _080A1AD4
 	.align 2, 0
-_080A19B4: .4byte 0x02037C74
+_080A19B4: .4byte gPaletteFade
 _080A19B8:
 	bl IsSoftwarePaletteFadeFinishing
 	lsls r0, r0, #0x18
@@ -1116,7 +1116,7 @@ _080A19FA:
 	ldrh r4, [r7]
 	b _080A1A1A
 	.align 2, 0
-_080A1A10: .4byte 0x02037C74
+_080A1A10: .4byte gPaletteFade
 _080A1A14:
 	ldrh r4, [r7, #2]
 	movs r5, #0x80
@@ -1180,7 +1180,7 @@ _080A1A4C:
 	strb r4, [r7, #0xa]
 	b _080A1AD0
 	.align 2, 0
-_080A1A88: .4byte 0x02037C74
+_080A1A88: .4byte gPaletteFade
 _080A1A8C:
 	ldrb r1, [r7, #8]
 	movs r0, #0x40
@@ -1457,7 +1457,7 @@ BeginFastPaletteFade: @ 0x080A1C58
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1C78: .4byte 0x02037C74
+_080A1C78: .4byte gPaletteFade
 	thumb_func_end BeginFastPaletteFade
 
 	thumb_func_start BeginFastPaletteFadeInternal
@@ -1520,7 +1520,7 @@ _080A1CE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A1CF0: .4byte 0x02037C74
+_080A1CF0: .4byte gPaletteFade
 _080A1CF4: .4byte gPlttBufferFaded
 _080A1CF8: .4byte 0x01000200
 _080A1CFC: .4byte 0x00007FFF
@@ -1543,7 +1543,7 @@ UpdateFastPaletteFade: @ 0x080A1D00
 	movs r0, #0
 	b _080A205A
 	.align 2, 0
-_080A1D1C: .4byte 0x02037C74
+_080A1D1C: .4byte gPaletteFade
 _080A1D20:
 	bl IsSoftwarePaletteFadeFinishing
 	lsls r0, r0, #0x18
@@ -1581,7 +1581,7 @@ _080A1D4C:
 	beq _080A1D76
 	b _080A1F5C
 	.align 2, 0
-_080A1D64: .4byte 0x02037C74
+_080A1D64: .4byte gPaletteFade
 _080A1D68:
 	cmp r0, #2
 	bne _080A1D6E
@@ -1874,7 +1874,7 @@ _080A1F5C:
 	b _080A2058
 	.align 2, 0
 _080A1F84: .4byte gPlttBufferFaded
-_080A1F88: .4byte 0x02037C74
+_080A1F88: .4byte gPaletteFade
 _080A1F8C:
 	ldr r2, _080A1FA8
 	ldrh r4, [r2, #4]
@@ -1891,7 +1891,7 @@ _080A1F8C:
 	strh r0, [r3, #4]
 	b _080A1FC6
 	.align 2, 0
-_080A1FA8: .4byte 0x02037C74
+_080A1FA8: .4byte gPaletteFade
 _080A1FAC: .4byte 0xFFFFF83F
 _080A1FB0:
 	lsrs r1, r5, #0x1b
@@ -1926,7 +1926,7 @@ _080A1FC6:
 	b _080A2040
 	.align 2, 0
 _080A1FEC: .4byte 0xFFFFF83F
-_080A1FF0: .4byte 0x02037C74
+_080A1FF0: .4byte gPaletteFade
 _080A1FF4:
 	cmp r0, #2
 	beq _080A1FFE
@@ -1989,7 +1989,7 @@ _080A205A:
 	.align 2, 0
 _080A206C: .4byte gPlttBufferFaded
 _080A2070: .4byte 0x05000100
-_080A2074: .4byte 0x02037C74
+_080A2074: .4byte gPaletteFade
 	thumb_func_end UpdateFastPaletteFade
 
 	thumb_func_start BeginHardwarePaletteFade
@@ -2062,7 +2062,7 @@ BeginHardwarePaletteFade: @ 0x080A2078
 	ands r6, r0
 	b _080A210C
 	.align 2, 0
-_080A2100: .4byte 0x02037C74
+_080A2100: .4byte gPaletteFade
 _080A2104: .4byte 0xFFFFF83F
 _080A2108:
 	movs r0, #0x40
@@ -2087,7 +2087,7 @@ UpdateHardwarePaletteFade: @ 0x080A2114
 	movs r0, #0
 	b _080A2224
 	.align 2, 0
-_080A2128: .4byte 0x02037C74
+_080A2128: .4byte gPaletteFade
 _080A212C:
 	ldrb r2, [r4, #4]
 	lsls r1, r2, #0x1a
@@ -2265,7 +2265,7 @@ _080A2274:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A227C: .4byte 0x02037C74
+_080A227C: .4byte gPaletteFade
 _080A2280: .4byte 0xFFFFF83F
 	thumb_func_end UpdateBlendRegisters
 
@@ -2300,7 +2300,7 @@ IsSoftwarePaletteFadeFinishing: @ 0x080A2284
 	str r0, [r3, #8]
 	b _080A22D8
 	.align 2, 0
-_080A22BC: .4byte 0x02037C74
+_080A22BC: .4byte gPaletteFade
 _080A22C0: .4byte 0xFFFE0FFF
 _080A22C4:
 	lsls r0, r2, #0xf

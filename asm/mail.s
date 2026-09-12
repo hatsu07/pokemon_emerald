@@ -483,7 +483,7 @@ _08121968: .4byte 0x02039E00
 	b _08121A44
 	.align 2, 0
 _08121988: .4byte VBlankCB_MailRead
-_0812198C: .4byte 0x02037C74
+_0812198C: .4byte gPaletteFade
 .LMailReadBuildGraphics_Case17:
 	ldr r5, _081219B4
 	ldr r0, [r5]
@@ -564,7 +564,7 @@ _081219F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	movs r0, #1
 	b _08121A54
 	.align 2, 0
-_08121A38: .4byte 0x02037C74
+_08121A38: .4byte gPaletteFade
 _08121A3C: .4byte 0x02039E00
 _08121A40: .4byte CB2_WaitForPaletteExitOnKeyPress
 _08121A44:

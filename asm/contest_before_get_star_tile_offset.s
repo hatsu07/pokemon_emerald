@@ -626,7 +626,7 @@ _080D737A:
 	.align 2, 0
 _080D73EC: .4byte 0x02039BD8
 _080D73F0: .4byte gMonSpritesGfxPtr
-_080D73F4: .4byte 0x02037C74
+_080D73F4: .4byte gPaletteFade
 _080D73F8: .4byte 0x030030BC
 _080D73FC: .4byte 0x02000000
 _080D7400:
@@ -696,7 +696,7 @@ _080D7482:
 	.align 2, 0
 _080D7488: .4byte gBattle_BG1_X
 _080D748C: .4byte gBattle_BG1_Y
-_080D7490: .4byte 0x02037C74
+_080D7490: .4byte gPaletteFade
 _080D7494: .4byte vblank_cb_battle
 _080D7498: .4byte Task_StartContestWaitFade
 _080D749C: .4byte 0x02039BD4
@@ -729,7 +729,7 @@ _080D74CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D74D4: .4byte 0x02037C74
+_080D74D4: .4byte gPaletteFade
 _080D74D8: .4byte 0x03005B60
 _080D74DC: .4byte Task_TryStartLinkContest
 	thumb_func_end Task_StartContestWaitFade
@@ -835,7 +835,7 @@ _080D758E:
 	str r1, [r0]
 	b _080D75CA
 	.align 2, 0
-_080D75A8: .4byte 0x02037C74
+_080D75A8: .4byte gPaletteFade
 _080D75AC: .4byte 0x02039BCA
 _080D75B0: .4byte Task_CommunicateMonIdxs
 _080D75B4: .4byte 0x03005B60
@@ -991,7 +991,7 @@ _080D7690: .4byte .LSetupContestGraphics_JumpTable
 	bl RequestDma3Fill
 	b _080D78DA
 	.align 2, 0
-_080D76E8: .4byte 0x02037C74
+_080D76E8: .4byte gPaletteFade
 _080D76EC: .4byte 0x06008000
 _080D76F0: .4byte 0x06010000
 .LSetupContestGraphics_Case1:
@@ -1241,7 +1241,7 @@ _080D7924:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D7928: .4byte 0x02037C74
+_080D7928: .4byte gPaletteFade
 _080D792C: .4byte 0x03005B60
 _080D7930: .4byte Task_RaiseCurtainAtStart
 	thumb_func_end Task_WaitToRaiseCurtainAtStart
@@ -4487,7 +4487,7 @@ _080D9450:
 	strh r0, [r4, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D945C: .4byte 0x02037C74
+_080D945C: .4byte gPaletteFade
 .LTask_DoAppeals_Case54:
 	mov r3, r8
 	lsls r1, r3, #2
@@ -4654,7 +4654,7 @@ _080D958E:
 	strh r1, [r0, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D95A0: .4byte 0x02037C74
+_080D95A0: .4byte gPaletteFade
 .LTask_DoAppeals_Case43:
 	mov r5, sb
 	ldr r0, [r5]
@@ -6008,7 +6008,7 @@ _080DA050:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DA054: .4byte 0x02037C74
+_080DA054: .4byte gPaletteFade
 _080DA058: .4byte 0x03005B0C
 _080DA05C: .4byte FieldCB_ContestReturnToField
 _080DA060: .4byte CB2_ReturnToField

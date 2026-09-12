@@ -772,7 +772,7 @@ _08020F24:
 	strb r1, [r0, #8]
 	b _08021028
 	.align 2, 0
-_08020F44: .4byte 0x02037C74
+_08020F44: .4byte gPaletteFade
 .LShowGameDisplay_Case7:
 	ldr r0, _08020F94
 	movs r2, #0xc0
@@ -862,7 +862,7 @@ _08020FDC: .4byte 0x02021B3A
 	movs r0, #1
 	b _08021030
 	.align 2, 0
-_08021024: .4byte 0x02037C74
+_08021024: .4byte gPaletteFade
 _08021028:
 	ldrb r0, [r5, #0xc]
 	adds r0, #1
@@ -4113,7 +4113,7 @@ Cmd_BeginNormalPaletteFade: @ 0x080229BC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08022A10: .4byte 0x02037C74
+_08022A10: .4byte gPaletteFade
 	thumb_func_end Cmd_BeginNormalPaletteFade
 
 	thumb_func_start Cmd_WaitPaletteFade

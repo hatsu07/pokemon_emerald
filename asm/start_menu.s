@@ -941,7 +941,7 @@ StartMenuPokedexCallback: @ 0x0809F48C
 	movs r0, #0
 	b _0809F4BE
 	.align 2, 0
-_0809F4A0: .4byte 0x02037C74
+_0809F4A0: .4byte gPaletteFade
 _0809F4A4:
 	movs r0, #0x29
 	bl IncrementGameStat
@@ -970,7 +970,7 @@ StartMenuPokemonCallback: @ 0x0809F4C8
 	movs r0, #0
 	b _0809F4F4
 	.align 2, 0
-_0809F4DC: .4byte 0x02037C74
+_0809F4DC: .4byte gPaletteFade
 _0809F4E0:
 	bl PlayRainStoppingSoundEffect
 	bl RemoveExtraStartMenuWindows
@@ -997,7 +997,7 @@ StartMenuBagCallback: @ 0x0809F4FC
 	movs r0, #0
 	b _0809F528
 	.align 2, 0
-_0809F510: .4byte 0x02037C74
+_0809F510: .4byte gPaletteFade
 _0809F514:
 	bl PlayRainStoppingSoundEffect
 	bl RemoveExtraStartMenuWindows
@@ -1024,7 +1024,7 @@ StartMenuPokeNavCallback: @ 0x0809F530
 	movs r0, #0
 	b _0809F55C
 	.align 2, 0
-_0809F544: .4byte 0x02037C74
+_0809F544: .4byte gPaletteFade
 _0809F548:
 	bl PlayRainStoppingSoundEffect
 	bl RemoveExtraStartMenuWindows
@@ -1062,7 +1062,7 @@ _0809F58E:
 	bl ShowPlayerTrainerCard
 	b _0809F5C2
 	.align 2, 0
-_0809F598: .4byte 0x02037C74
+_0809F598: .4byte gPaletteFade
 _0809F59C: .4byte CB2_ReturnToFieldWithOpenMenu
 _0809F5A0:
 	ldr r0, _0809F5B4
@@ -1124,7 +1124,7 @@ StartMenuOptionCallback: @ 0x0809F5F8
 	movs r0, #0
 	b _0809F62A
 	.align 2, 0
-_0809F60C: .4byte 0x02037C74
+_0809F60C: .4byte gPaletteFade
 _0809F610:
 	bl PlayRainStoppingSoundEffect
 	bl RemoveExtraStartMenuWindows
@@ -1177,7 +1177,7 @@ StartMenuLinkModePlayerNameCallback: @ 0x0809F660
 	movs r0, #0
 	b _0809F68C
 	.align 2, 0
-_0809F674: .4byte 0x02037C74
+_0809F674: .4byte gPaletteFade
 _0809F678:
 	bl PlayRainStoppingSoundEffect
 	bl CleanupOverworldWindowsAndTilemaps
@@ -1234,7 +1234,7 @@ StartMenuBattlePyramidBagCallback: @ 0x0809F6CC
 	movs r0, #0
 	b _0809F6F8
 	.align 2, 0
-_0809F6E0: .4byte 0x02037C74
+_0809F6E0: .4byte gPaletteFade
 _0809F6E4:
 	bl PlayRainStoppingSoundEffect
 	bl RemoveExtraStartMenuWindows
@@ -2247,7 +2247,7 @@ _0809FE52:
 	mov pc, r0
 	.align 2, 0
 _0809FE5C: .4byte 0x03005B68
-_0809FE60: .4byte 0x02037C74
+_0809FE60: .4byte gPaletteFade
 _0809FE64: .4byte .LTask_SaveAfterLinkBattle_JumpTable
 .LTask_SaveAfterLinkBattle_JumpTable: @ jump table
 	.4byte .LTask_SaveAfterLinkBattle_Case0 @ case 0

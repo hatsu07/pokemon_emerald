@@ -2497,7 +2497,7 @@ _080E85D8: .4byte gRecordMixingData_08566D42
 _080E85DC: .4byte gRecordMixingData_08566D42 + 0x4
 _080E85E0: .4byte gRecordMixingData_08566D42 + 0x8
 _080E85E4: .4byte gRecordMixingData_08566D42 + 0x14
-_080E85E8: .4byte 0x02037C74
+_080E85E8: .4byte gPaletteFade
 _080E85EC: .4byte 0x03005B60
 _080E85F0: .4byte Task_HandleDrawingSoundCheckMenuText
 	thumb_func_end Task_InitSoundCheckMenu_CreateWindows
@@ -2889,7 +2889,7 @@ _080E88D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E88E0: .4byte 0x02037C74
+_080E88E0: .4byte gPaletteFade
 _080E88E4: .4byte CB2_InitTitleScreen
 	thumb_func_end Task_ExitToTitleScreen
 

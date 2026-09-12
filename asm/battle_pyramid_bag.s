@@ -79,7 +79,7 @@ _081C4776:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C477C: .4byte 0x02037C74
+_081C477C: .4byte gPaletteFade
 _081C4780: .4byte 0x03005B10
 _081C4784: .4byte hm_add_c3_without_phase_2
 _081C4788: .4byte CB2_ReturnToField
@@ -265,7 +265,7 @@ _081C48A4: .4byte .LLoadPyramidBagMenu_JumpTable
 	orrs r0, r1
 	b _081C49A8
 	.align 2, 0
-_081C4910: .4byte 0x02037C74
+_081C4910: .4byte gPaletteFade
 .LLoadPyramidBagMenu_Case4:
 	bl ResetSpriteData
 	b _081C49AA
@@ -348,7 +348,7 @@ _081C49AA:
 	strb r0, [r1]
 	b _081C49DC
 	.align 2, 0
-_081C49BC: .4byte 0x02037C74
+_081C49BC: .4byte gPaletteFade
 _081C49C0: .4byte 0x03002360
 _081C49C4:
 	ldr r0, _081C49D4
@@ -1588,7 +1588,7 @@ Task_ClosePyramidBag: @ 0x081C5348
 	b _081C539A
 	.align 2, 0
 _081C5380: .4byte 0x03005B68
-_081C5384: .4byte 0x02037C74
+_081C5384: .4byte gPaletteFade
 _081C5388: .4byte 0x0203CC04
 _081C538C: .4byte 0x0203CBF8
 _081C5390:
@@ -1678,7 +1678,7 @@ _081C540E:
 	b _081C5512
 	.align 2, 0
 _081C5440: .4byte 0x03005B68
-_081C5444: .4byte 0x02037C74
+_081C5444: .4byte gPaletteFade
 _081C5448: .4byte 0x03002360
 _081C544C: .4byte 0x0203CBFC
 _081C5450: .4byte 0x0203CBF8

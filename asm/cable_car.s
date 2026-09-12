@@ -23,7 +23,7 @@ _0814FC6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814FC70: .4byte 0x02037C74
+_0814FC70: .4byte gPaletteFade
 _0814FC74: .4byte CableCarMainCallback_Setup
 	thumb_func_end CableCarTask1
 
@@ -1027,7 +1027,7 @@ _081504EC:
 	strb r0, [r3, #1]
 	b _0815051E
 	.align 2, 0
-_08150500: .4byte 0x02037C74
+_08150500: .4byte gPaletteFade
 _08150504:
 	movs r0, #0
 	bl SetVBlankCallback

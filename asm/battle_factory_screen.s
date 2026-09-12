@@ -1274,7 +1274,7 @@ _0819AB04:
 	strh r0, [r6, #8]
 	b _0819ABF0
 	.align 2, 0
-_0819AB6C: .4byte 0x02037C74
+_0819AB6C: .4byte gPaletteFade
 _0819AB70: .4byte 0x03001278
 _0819AB74: .4byte 0x000002A1
 _0819AB78: .4byte 0x0203CAF8
@@ -1810,7 +1810,7 @@ _0819AFE4:
 	strh r1, [r0, #8]
 	b .LTask_HandleSelectionScreenMenu_Case2_3_4_5_6_8_9
 	.align 2, 0
-_0819AFEC: .4byte 0x02037C74
+_0819AFEC: .4byte gPaletteFade
 _0819AFF0: .4byte 0x03001278
 _0819AFF4: .4byte gPlttBufferFaded
 _0819AFF8: .4byte gPlttBufferUnfaded
@@ -1881,7 +1881,7 @@ _0819B05A:
 	strb r0, [r1]
 	b _0819B116
 	.align 2, 0
-_0819B074: .4byte 0x02037C74
+_0819B074: .4byte gPaletteFade
 _0819B078: .4byte 0x000002A2
 _0819B07C:
 	ldr r2, _0819B0A0
@@ -4658,7 +4658,7 @@ _0819C638:
 	strh r0, [r6, #8]
 	b _0819C6D8
 	.align 2, 0
-_0819C694: .4byte 0x02037C74
+_0819C694: .4byte gPaletteFade
 _0819C698: .4byte 0x03001280
 _0819C69C: .4byte 0x0203CB0C
 _0819C6A0: .4byte 0x0203CB10
@@ -5267,7 +5267,7 @@ _0819CB4C:
 	strh r1, [r4, #8]
 	b _0819CC34
 	.align 2, 0
-_0819CB68: .4byte 0x02037C74
+_0819CB68: .4byte gPaletteFade
 _0819CB6C: .4byte 0x03001280
 _0819CB70:
 	ldr r2, _0819CB9C
@@ -6329,7 +6329,7 @@ _0819D336:
 	strh r0, [r2, #8]
 	b _0819D44A
 	.align 2, 0
-_0819D388: .4byte 0x02037C74
+_0819D388: .4byte gPaletteFade
 _0819D38C: .4byte 0x03001280
 _0819D390: .4byte Swap_Task_SlideButtonOnOffScreen
 _0819D394: .4byte 0x03005B60
@@ -6640,7 +6640,7 @@ _0819D5F4: .4byte gBattleFactoryScreenData_085D9C38
 	bl Swap_PrintOneActionString
 	b _0819D678
 	.align 2, 0
-_0819D60C: .4byte 0x02037C74
+_0819D60C: .4byte gPaletteFade
 .LSwap_Task_ScreenInfoTransitionIn_Case5:
 	movs r0, #1
 	bl Swap_PrintOneActionString

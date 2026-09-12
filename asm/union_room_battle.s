@@ -1634,7 +1634,7 @@ _0801A206:
 	adds r0, r0, r2
 	b _0801A346
 	.align 2, 0
-_0801A210: .4byte 0x02037C74
+_0801A210: .4byte gPaletteFade
 .LTask_WirelessCommunicationScreen_Case3:
 	ldr r0, _0801A28C
 	ldr r0, [r0]
@@ -1805,7 +1805,7 @@ _0801A36C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801A37C: .4byte 0x02037C74
+_0801A37C: .4byte gPaletteFade
 _0801A380: .4byte CB2_ExitWirelessCommunicationStatusScreen
 	thumb_func_end Task_WirelessCommunicationScreen
 

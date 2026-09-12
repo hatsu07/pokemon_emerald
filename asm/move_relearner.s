@@ -59,7 +59,7 @@ _081605C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081605C8: .4byte 0x02037C74
+_081605C8: .4byte gPaletteFade
 _081605CC: .4byte CB2_InitLearnMove
 _081605D0: .4byte 0x03005B0C
 _081605D4: .4byte FieldCallback_ReturnToEventScript2
@@ -332,7 +332,7 @@ _08160874:
 	movs r0, #4
 	b _08160DB4
 	.align 2, 0
-_0816087C: .4byte 0x02037C74
+_0816087C: .4byte gPaletteFade
 .LDoMoveRelearnerMain_Case2:
 	ldr r1, [r7]
 	ldrb r0, [r1]
@@ -729,7 +729,7 @@ _08160B8A:
 	bl FreeMoveRelearnerResources
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
-_08160BB8: .4byte 0x02037C74
+_08160BB8: .4byte gPaletteFade
 _08160BBC: .4byte gPlayerParty
 _08160BC0: .4byte 0x0203B900
 _08160BC4: .4byte gPlayerPartyCount
@@ -781,7 +781,7 @@ _08160C1A:
 	bl SetMainCallback2
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
-_08160C28: .4byte 0x02037C74
+_08160C28: .4byte gPaletteFade
 _08160C2C: .4byte CB2_ReturnToField
 .LDoMoveRelearnerMain_Case28:
 	movs r0, #1
@@ -835,7 +835,7 @@ _08160C8A:
 	movs r0, #0x18
 	b _08160DB4
 	.align 2, 0
-_08160C9C: .4byte 0x02037C74
+_08160C9C: .4byte gPaletteFade
 _08160CA0:
 	adds r0, r1, #0
 	adds r0, #0x44

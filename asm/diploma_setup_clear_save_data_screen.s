@@ -189,7 +189,7 @@ _0817AE64:
 	movs r0, #1
 	b _0817AE8A
 	.align 2, 0
-_0817AE80: .4byte 0x02037C74
+_0817AE80: .4byte gPaletteFade
 _0817AE84: .4byte MainCB
 _0817AE88:
 	movs r0, #0

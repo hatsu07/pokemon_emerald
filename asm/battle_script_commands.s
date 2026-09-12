@@ -16177,7 +16177,7 @@ _0804DDC2:
 	strb r0, [r1, #0x1f]
 	b _0804DFE8
 	.align 2, 0
-_0804DDCC: .4byte 0x02037C74
+_0804DDCC: .4byte gPaletteFade
 _0804DDD0: .4byte gPlayerParty
 _0804DDD4: .4byte gBattleStruct
 _0804DDD8: .4byte gPlayerPartyCount
@@ -16204,7 +16204,7 @@ _0804DE02:
 	adds r0, #1
 	b _0804DFE6
 	.align 2, 0
-_0804DE08: .4byte 0x02037C74
+_0804DE08: .4byte gPaletteFade
 _0804DE0C: .4byte 0x03002360
 _0804DE10: .4byte BattleMainCB2
 .Latk5A_yesnoboxlearnmove_Case4:
@@ -16234,7 +16234,7 @@ _0804DE3A:
 	strb r0, [r1, #0x1f]
 	b _0804DFE8
 	.align 2, 0
-_0804DE44: .4byte 0x02037C74
+_0804DE44: .4byte gPaletteFade
 _0804DE48: .4byte 0x03002360
 _0804DE4C: .4byte BattleMainCB2
 _0804DE50: .4byte gBattleScripting
@@ -33219,7 +33219,7 @@ _08056548:
 	strb r0, [r1, #1]
 	b _08056618
 	.align 2, 0
-_08056578: .4byte 0x02037C74
+_08056578: .4byte gPaletteFade
 _0805657C: .4byte gBattleMons
 _08056580: .4byte gBattlerTarget
 _08056584: .4byte gBattleCommunication
@@ -33252,7 +33252,7 @@ _08056584: .4byte gBattleCommunication
 	strb r0, [r4]
 	b _0805663C
 	.align 2, 0
-_080565C0: .4byte 0x02037C74
+_080565C0: .4byte gPaletteFade
 _080565C4: .4byte 0x03002360
 _080565C8: .4byte BattleMainCB2
 _080565CC: .4byte 0x03005B60
@@ -33312,7 +33312,7 @@ _0805663C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08056644: .4byte 0x02037C74
+_08056644: .4byte gPaletteFade
 _08056648: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF2_displaydexinfo
 
@@ -33761,7 +33761,7 @@ _0805691A:
 	strb r0, [r1]
 	b _08056A72
 	.align 2, 0
-_080569C8: .4byte 0x02037C74
+_080569C8: .4byte gPaletteFade
 _080569CC: .4byte gBattlerPartyIndexes
 _080569D0: .4byte gBattlerAttacker
 _080569D4: .4byte gEnemyParty
@@ -33801,7 +33801,7 @@ _080569E0: .4byte gBattleCommunication
 	.align 2, 0
 _08056A20: .4byte 0x03002360
 _08056A24: .4byte BattleMainCB2
-_08056A28: .4byte 0x02037C74
+_08056A28: .4byte gPaletteFade
 _08056A2C: .4byte gBattlerPartyIndexes
 _08056A30: .4byte gBattlerAttacker
 _08056A34: .4byte gEnemyParty

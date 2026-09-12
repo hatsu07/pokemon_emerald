@@ -2679,7 +2679,7 @@ _08171794:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817179C: .4byte 0x02037C74
+_0817179C: .4byte gPaletteFade
 _081717A0: .4byte DestroySpriteAfterOneFrame
 	thumb_func_end SpriteCB_Ball_FadeOut
 
@@ -4903,7 +4903,7 @@ _08172914:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817291C: .4byte 0x02037C74
+_0817291C: .4byte gPaletteFade
 _08172920: .4byte 0x00007FFF
 	thumb_func_end Task_FadeMon_ToBallColor
 
@@ -4942,7 +4942,7 @@ _0817295C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08172964: .4byte 0x02037C74
+_08172964: .4byte gPaletteFade
 _08172968: .4byte 0x03005B60
 _0817296C: .4byte 0x00007FFF
 _08172970: .4byte Task_FadeMon_ToNormal_Step

@@ -36,7 +36,7 @@ ReshowBattleScreenAfterMenu: @ 0x080A8BC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A8BF8: .4byte 0x02037C74
+_080A8BF8: .4byte gPaletteFade
 _080A8BFC: .4byte gBattleScripting
 _080A8C00: .4byte CB2_ReshowBattleScreenAfterMenu
 	thumb_func_end ReshowBattleScreenAfterMenu
@@ -337,7 +337,7 @@ _080A8E9A:
 	bx r0
 	.align 2, 0
 _080A8EAC: .4byte VBlankCB_Battle
-_080A8EB0: .4byte 0x02037C74
+_080A8EB0: .4byte gPaletteFade
 _080A8EB4: .4byte BattleMainCB2
 _080A8EB8: .4byte gBattleScripting
 	thumb_func_end CB2_ReshowBattleScreenAfterMenu

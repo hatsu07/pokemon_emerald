@@ -593,7 +593,7 @@ _08134D24:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134D28: .4byte 0x02037C74
+_08134D28: .4byte gPaletteFade
 _08134D2C: .4byte 0x03005B60
 _08134D30: .4byte Task_SetClock2
 	thumb_func_end Task_ViewClock1
@@ -874,7 +874,7 @@ _08134F56:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134F5C: .4byte 0x02037C74
+_08134F5C: .4byte gPaletteFade
 _08134F60: .4byte 0x03002360
 	thumb_func_end Task_SetClock6
 
@@ -900,7 +900,7 @@ _08134F84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134F88: .4byte 0x02037C74
+_08134F88: .4byte gPaletteFade
 _08134F8C: .4byte 0x03005B60
 _08134F90: .4byte Task_ViewClock2
 	thumb_func_end Task_SetClock1
@@ -981,7 +981,7 @@ _0813501A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135020: .4byte 0x02037C74
+_08135020: .4byte gPaletteFade
 _08135024: .4byte 0x03002360
 	thumb_func_end Task_ViewClock4
 

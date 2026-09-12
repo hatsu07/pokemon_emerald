@@ -52,7 +52,7 @@ _0812A540:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A548: .4byte 0x02037C74
+_0812A548: .4byte gPaletteFade
 _0812A54C: .4byte CB2_SlotMachineSetup
 	thumb_func_end Task_FadeToSlotMachine
 
@@ -803,7 +803,7 @@ _0812AB60:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AB68: .4byte 0x02037C74
+_0812AB68: .4byte gPaletteFade
 _0812AB6C: .4byte 0x0203A800
 	thumb_func_end SlotAction_WaitForUnfade
 
@@ -2003,7 +2003,7 @@ _0812B480:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B488: .4byte 0x02037C74
+_0812B488: .4byte gPaletteFade
 _0812B48C: .4byte 0x0203A800
 _0812B490: .4byte 0x0203A7C0
 _0812B494: .4byte 0x0203A7C4
@@ -7537,7 +7537,7 @@ _0812DD4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DD54: .4byte 0x02037C74
+_0812DD54: .4byte gPaletteFade
 	thumb_func_end InfoBox_WaitFade
 
 	thumb_func_start InfoBox_DrawWindow

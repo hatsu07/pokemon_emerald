@@ -389,7 +389,7 @@ _081AABC4: .4byte 0x03002360
 	adds r1, r1, r2
 	b _081AAD8A
 	.align 2, 0
-_081AABE8: .4byte 0x02037C74
+_081AABE8: .4byte gPaletteFade
 _081AABEC: .4byte 0x03002360
 .LSetupBagMenu_Case4:
 	bl ResetSpriteData
@@ -588,7 +588,7 @@ _081AAD8A:
 	strb r0, [r1]
 	b _081AADB4
 	.align 2, 0
-_081AAD94: .4byte 0x02037C74
+_081AAD94: .4byte gPaletteFade
 _081AAD98: .4byte 0x03002360
 _081AAD9C:
 	ldr r0, _081AADAC
@@ -1768,7 +1768,7 @@ TaskCloseBagMenu_2: @ 0x081AB6DC
 	b _081AB736
 	.align 2, 0
 _081AB720: .4byte 0x03005B68
-_081AB724: .4byte 0x02037C74
+_081AB724: .4byte gPaletteFade
 _081AB728: .4byte 0x0203CB24
 _081AB72C: .4byte 0x0203CB20
 _081AB730:
@@ -2298,7 +2298,7 @@ _081ABB30:
 	.align 2, 0
 _081ABB34: .4byte 0x03005B68
 _081ABB38: .4byte 0x0203CB24
-_081ABB3C: .4byte 0x02037C74
+_081ABB3C: .4byte gPaletteFade
 _081ABB40: .4byte 0x03002360
 _081ABB44:
 	movs r1, #1
@@ -6210,7 +6210,7 @@ Task_WallyTutorialBagMenu: @ 0x081ADBA4
 	b _081ADC38
 	.align 2, 0
 _081ADBD4: .4byte 0x03005B68
-_081ADBD8: .4byte 0x02037C74
+_081ADBD8: .4byte gPaletteFade
 _081ADBDC:
 	movs r0, #0x99
 	lsls r0, r0, #1

@@ -788,7 +788,7 @@ _0813C5B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C5BC: .4byte 0x02037C74
+_0813C5BC: .4byte gPaletteFade
 _0813C5C0: .4byte 0x03005B60
 _0813C5C4: .4byte Task_CloseTrainerHillRecordsOnButton
 	thumb_func_end Task_TrainerHillWaitForPaletteFade
@@ -884,7 +884,7 @@ _0813C670:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C678: .4byte 0x02037C74
+_0813C678: .4byte gPaletteFade
 _0813C67C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _0813C680: .4byte 0x0203A844
 	thumb_func_end Task_ExitTrainerHillRecords

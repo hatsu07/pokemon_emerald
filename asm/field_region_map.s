@@ -221,7 +221,7 @@ _08170168: .4byte 0x0000088C
 	ldr r1, [r4]
 	b _081701C0
 	.align 2, 0
-_0817017C: .4byte 0x02037C74
+_0817017C: .4byte gPaletteFade
 .LFieldUpdateRegionMap_Case4:
 	bl ProcessRegionMapInput
 	lsls r0, r0, #0x18
@@ -292,7 +292,7 @@ _08170202:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817020C: .4byte 0x02037C74
+_0817020C: .4byte gPaletteFade
 _08170210: .4byte 0x0203B99C
 	thumb_func_end FieldUpdateRegionMap
 

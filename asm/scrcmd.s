@@ -1386,7 +1386,7 @@ IsPaletteNotActive: @ 0x08099630
 	movs r0, #0
 	b _0809964A
 	.align 2, 0
-_08099644: .4byte 0x02037C74
+_08099644: .4byte gPaletteFade
 _08099648:
 	movs r0, #1
 _0809964A:
@@ -1470,7 +1470,7 @@ _080996C6:
 	b _080996FA
 	.align 2, 0
 _080996DC: .4byte gPlttBufferUnfaded
-_080996E0: .4byte 0x02037C88
+_080996E0: .4byte gPaletteDecompressionBuffer
 _080996E4: .4byte 0x04000100
 _080996E8:
 	ldr r0, _0809970C
@@ -1489,7 +1489,7 @@ _080996FA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809970C: .4byte 0x02037C88
+_0809970C: .4byte gPaletteDecompressionBuffer
 _08099710: .4byte gPlttBufferUnfaded
 _08099714: .4byte 0x04000100
 _08099718: .4byte IsPaletteNotActive

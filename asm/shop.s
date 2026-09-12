@@ -287,7 +287,7 @@ _080DF21E:
 	bx r0
 	.align 2, 0
 _080DF224: .4byte 0x03005B68
-_080DF228: .4byte 0x02037C74
+_080DF228: .4byte gPaletteFade
 	thumb_func_end Task_GoToBuyOrSellMenu
 
 	thumb_func_start MapPostLoadHook_ReturnToShopMenu
@@ -2072,7 +2072,7 @@ _080E002E:
 	b _080E01DA
 	.align 2, 0
 _080E0058: .4byte 0x03005B68
-_080E005C: .4byte 0x02037C74
+_080E005C: .4byte gPaletteFade
 _080E0060: .4byte 0x02039C10
 _080E0064: .4byte 0x00002008
 _080E0068:
@@ -2864,7 +2864,7 @@ _080E0722:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0728: .4byte 0x02037C74
+_080E0728: .4byte gPaletteFade
 _080E072C: .4byte CB2_ReturnToField
 	thumb_func_end Task_ExitBuyMenu
 

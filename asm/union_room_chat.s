@@ -181,7 +181,7 @@ _0801DD28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801DD30: .4byte 0x02037C74
+_0801DD30: .4byte gPaletteFade
 _0801DD34: .4byte CB2_UnionRoomChatMain
 _0801DD38: .4byte Task_HandlePlayerInput
 _0801DD3C: .4byte sWork
@@ -1774,7 +1774,7 @@ _0801E9E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801E9F0: .4byte 0x02037C74
+_0801E9F0: .4byte gPaletteFade
 _0801E9F4: .4byte CB2_ReturnToField
 	thumb_func_end Chat_SaveAndExit
 

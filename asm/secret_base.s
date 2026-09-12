@@ -703,7 +703,7 @@ _080E9C80:
 	strh r0, [r2, #8]
 	b _080E9CD6
 	.align 2, 0
-_080E9C94: .4byte 0x02037C74
+_080E9C94: .4byte gPaletteFade
 _080E9C98:
 	ldr r0, _080E9CDC
 	bl VarGet
@@ -929,7 +929,7 @@ _080E9E60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9E68: .4byte 0x02037C74
+_080E9E68: .4byte gPaletteFade
 _080E9E6C: .4byte 0x02039CE8
 _080E9E70: .4byte 0x03005AEC
 _080E9E74: .4byte sSecretBaseEntrancePositions
@@ -1589,7 +1589,7 @@ _080EA37C:
 	strh r0, [r4, #8]
 	b _080EA3B4
 	.align 2, 0
-_080EA390: .4byte 0x02037C74
+_080EA390: .4byte gPaletteFade
 _080EA394:
 	movs r0, #0x7e
 	bl SetWarpDestinationToDynamicWarp

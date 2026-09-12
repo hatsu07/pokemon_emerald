@@ -812,7 +812,7 @@ _080E2918:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2920: .4byte 0x02037C74
+_080E2920: .4byte gPaletteFade
 _080E2924: .4byte 0x02039C34
 _080E2928: .4byte 0x00001E10
 	thumb_func_end MainState_WaitFadeIn
@@ -973,7 +973,7 @@ _080E2A5A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2A64: .4byte 0x02037C74
+_080E2A64: .4byte gPaletteFade
 _080E2A68: .4byte 0x02039C34
 _080E2A6C: .4byte 0x00001E2C
 _080E2A70: .4byte 0x00001E3C

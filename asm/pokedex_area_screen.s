@@ -1670,7 +1670,7 @@ _0813D6E6:
 	b _0813D79C
 	.align 2, 0
 _0813D6F4: .4byte 0x03005B60
-_0813D6F8: .4byte 0x02037C74
+_0813D6F8: .4byte gPaletteFade
 _0813D6FC:
 	ldr r0, _0813D714
 	ldrh r2, [r0, #0x2e]
@@ -1743,7 +1743,7 @@ _0813D756:
 	str r7, [r4]
 	b _0813D7AC
 	.align 2, 0
-_0813D794: .4byte 0x02037C74
+_0813D794: .4byte gPaletteFade
 _0813D798: .4byte 0x0203A848
 _0813D79C:
 	ldr r0, _0813D7B4
@@ -2212,7 +2212,7 @@ _0813DB34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813DB3C: .4byte 0x02037C74
+_0813DB3C: .4byte gPaletteFade
 _0813DB40: .4byte gPlayerParty
 	thumb_func_end Task_BeginEvolutionScene
 

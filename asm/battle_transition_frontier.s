@@ -755,7 +755,7 @@ _081DA4F4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA4FC: .4byte 0x02037C74
+_081DA4FC: .4byte gPaletteFade
 _081DA500: .4byte Phase2Task_34
 	thumb_func_end CirclesMeet_End
 
@@ -866,7 +866,7 @@ _081DA5CC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA5D4: .4byte 0x02037C74
+_081DA5D4: .4byte gPaletteFade
 _081DA5D8: .4byte Phase2Task_35
 	thumb_func_end CirclesCross_End
 
@@ -987,7 +987,7 @@ _081DA6B8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA6C0: .4byte 0x02037C74
+_081DA6C0: .4byte gPaletteFade
 _081DA6C4: .4byte Phase2Task_36
 	thumb_func_end CirclesAsymmetricSpiral_End
 
@@ -1110,7 +1110,7 @@ _081DA7A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA7B0: .4byte 0x02037C74
+_081DA7B0: .4byte gPaletteFade
 _081DA7B4: .4byte Phase2Task_37
 	thumb_func_end CirclesSymmetricSpiral_End
 
@@ -1240,7 +1240,7 @@ _081DA8A0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA8A8: .4byte 0x02037C74
+_081DA8A8: .4byte gPaletteFade
 _081DA8AC: .4byte Phase2Task_38
 	thumb_func_end CirclesMeetInSeq_End
 
@@ -1370,7 +1370,7 @@ _081DA998:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA9A0: .4byte 0x02037C74
+_081DA9A0: .4byte gPaletteFade
 _081DA9A4: .4byte Phase2Task_39
 	thumb_func_end CirclesCrossInSeq_End
 
@@ -1504,7 +1504,7 @@ _081DAA98:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DAAA0: .4byte 0x02037C74
+_081DAAA0: .4byte gPaletteFade
 _081DAAA4: .4byte Phase2Task_40
 	thumb_func_end CirclesAsymmetricSpiralInSeq_End
 
@@ -1640,6 +1640,6 @@ _081DAB9C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DABA4: .4byte 0x02037C74
+_081DABA4: .4byte gPaletteFade
 _081DABA8: .4byte Phase2Task_41
 	thumb_func_end CirclesSymmetricSpiralInSeq_End

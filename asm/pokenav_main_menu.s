@@ -76,7 +76,7 @@ WaitForPokenavShutdownFade: @ 0x081C6EF8
 	movs r0, #1
 	b _081C6F1E
 	.align 2, 0
-_081C6F0C: .4byte 0x02037C74
+_081C6F0C: .4byte gPaletteFade
 _081C6F10:
 	bl FreeMenuHandlerSubstruct2
 	bl CleanupPokenavMainMenuResources
@@ -625,7 +625,7 @@ IsDma3ManagerBusyWithBgCopy_: @ 0x081C72F4
 	lsrs r0, r0, #7
 	bx lr
 	.align 2, 0
-_081C72FC: .4byte 0x02037C74
+_081C72FC: .4byte gPaletteFade
 	thumb_func_end IsDma3ManagerBusyWithBgCopy_
 
 	thumb_func_start FadeToBlackExceptPrimary

@@ -594,7 +594,7 @@ _0807F66C: .4byte VBlankCB0_BerryBlender
 	bne _0807F71A
 	b _0807F6D8
 	.align 2, 0
-_0807F698: .4byte 0x02037C74
+_0807F698: .4byte gPaletteFade
 .LCB2_LoadBerryBlender_Case4:
 	ldr r4, [r6]
 	ldr r0, _0807F6C0
@@ -663,7 +663,7 @@ _0807F71A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807F734: .4byte 0x02037C74
+_0807F734: .4byte gPaletteFade
 _0807F738: .4byte StartBlender
 _0807F73C: .4byte sBerryBlender
 	thumb_func_end CB2_LoadBerryBlender
@@ -1224,7 +1224,7 @@ _0807FBA0: .4byte 0x0300319C
 _0807FBC8:
 	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
-_0807FBCC: .4byte 0x02037C74
+_0807FBCC: .4byte gPaletteFade
 .LCB2_StartBlenderLink_Case5:
 	ldr r4, _0807FBF4
 	ldr r0, [r4]
@@ -2334,7 +2334,7 @@ _080804C6:
 	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _080804D0: .4byte sBerryBlender
-_080804D4: .4byte 0x02037C74
+_080804D4: .4byte gPaletteFade
 .LCB2_StartBlenderLocal_Case8:
 	ldr r2, _080804F0
 	ldr r1, [r2]
@@ -6121,7 +6121,7 @@ _08082264: .4byte sBerryBlender
 	bl SetMainCallback2
 	b _080822F8
 	.align 2, 0
-_080822A8: .4byte 0x02037C74
+_080822A8: .4byte gPaletteFade
 _080822AC: .4byte 0x00002222
 _080822B0: .4byte DoBerryBlending
 _080822B4:
@@ -6339,7 +6339,7 @@ _08082460: .4byte sBerryBlender
 	bl SetMainCallback2
 	b _08082492
 	.align 2, 0
-_08082484: .4byte 0x02037C74
+_08082484: .4byte gPaletteFade
 _08082488: .4byte DoBerryBlending
 _0808248C:
 	ldr r0, _080824E8

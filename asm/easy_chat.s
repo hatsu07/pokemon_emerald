@@ -237,7 +237,7 @@ _0811AC06:
 	bl EnterQuizLadyScreen
 	b _0811AC6C
 	.align 2, 0
-_0811AC38: .4byte 0x02037C74
+_0811AC38: .4byte gPaletteFade
 .LTask_EasyChatScreen_Case4:
 	ldr r0, _0811AC58
 	ldrb r1, [r0, #7]
@@ -251,7 +251,7 @@ _0811AC38: .4byte 0x02037C74
 	bl ExitEasyChatScreen
 	b _0811AC6C
 	.align 2, 0
-_0811AC58: .4byte 0x02037C74
+_0811AC58: .4byte gPaletteFade
 .LTask_EasyChatScreen_Case5:
 	ldr r0, _0811AC74
 	ldrb r1, [r0, #7]
@@ -269,7 +269,7 @@ _0811AC6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811AC74: .4byte 0x02037C74
+_0811AC74: .4byte gPaletteFade
 	thumb_func_end Task_EasyChatScreen
 
 	thumb_func_start InitEasyChatScreen
@@ -738,7 +738,7 @@ _0811B05E:
 	bl DoQuizQuestionEasyChatScreen
 	b _0811B09E
 	.align 2, 0
-_0811B080: .4byte 0x02037C74
+_0811B080: .4byte gPaletteFade
 _0811B084: .4byte 0x03005AEC
 _0811B088: .4byte 0x00003B58
 _0811B08C: .4byte 0x0000FFFF

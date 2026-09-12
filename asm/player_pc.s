@@ -646,7 +646,7 @@ _0816B134:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B13C: .4byte 0x02037C74
+_0816B13C: .4byte gPaletteFade
 	thumb_func_end Task_ItemStorage_Deposit
 
 	thumb_func_start CB2_PlayerPCExitBagMenu
@@ -1119,7 +1119,7 @@ Mailbox_ProcessInput: @ 0x0816B488
 	b _0816B532
 	.align 2, 0
 _0816B4DC: .4byte 0x03005B68
-_0816B4E0: .4byte 0x02037C74
+_0816B4E0: .4byte gPaletteFade
 _0816B4E4: .4byte 0x0203B986
 _0816B4E8:
 	movs r0, #5
@@ -1397,7 +1397,7 @@ _0816B726:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B72C: .4byte 0x02037C74
+_0816B72C: .4byte gPaletteFade
 _0816B730: .4byte 0x03005AEC
 _0816B734: .4byte 0x0203B984
 _0816B738: .4byte 0x00002BE0
@@ -1683,7 +1683,7 @@ _0816B95C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B964: .4byte 0x02037C74
+_0816B964: .4byte gPaletteFade
 	thumb_func_end Mailbox_DoGiveMailPokeMenu
 
 	thumb_func_start Mailbox_ReturnToMailListAfterDeposit

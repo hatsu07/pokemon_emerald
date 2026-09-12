@@ -1582,7 +1582,7 @@ _080FE478:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE480: .4byte 0x02037C74
+_080FE480: .4byte gPaletteFade
 _080FE484: .4byte CB2_ReturnToField
 	thumb_func_end Task_OpenRegisteredPokeblockCase
 
