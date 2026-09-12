@@ -7755,7 +7755,7 @@ _080281C0: .4byte gDodrioBerryPickingData_082CEA6C
 _080281C4: .4byte gDodrioBerryPickingData_082CEAB4
 _080281C8: .4byte gDummySpriteAffineAnimTable
 _080281CC: .4byte SpriteCB_Dodrio
-_080281D0: .4byte 0x02022950
+_080281D0: .4byte sDodrioSpriteIds
 	thumb_func_end CreateDodrioSprite
 
 	thumb_func_start SpriteCB_Dodrio
@@ -7806,7 +7806,7 @@ StartDodrioMissedAnim: @ 0x080281F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028228: .4byte 0x02022950
+_08028228: .4byte sDodrioSpriteIds
 _0802822C: .4byte 0x020205AC
 	thumb_func_end StartDodrioMissedAnim
 
@@ -7835,7 +7835,7 @@ StartDodrioIntroAnim: @ 0x08028230
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028260: .4byte 0x02022950
+_08028260: .4byte sDodrioSpriteIds
 _08028264: .4byte 0x020205AC
 	thumb_func_end StartDodrioIntroAnim
 
@@ -7989,7 +7989,7 @@ _08028372:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028378: .4byte 0x02022950
+_08028378: .4byte sDodrioSpriteIds
 _0802837C: .4byte 0x020205AC
 	thumb_func_end FreeDodrioSprites
 
@@ -8021,7 +8021,7 @@ SetDodrioInvisibility: @ 0x08028380
 	bx lr
 	.align 2, 0
 _080283B0: .4byte 0x020205AC
-_080283B4: .4byte 0x02022950
+_080283B4: .4byte sDodrioSpriteIds
 	thumb_func_end SetDodrioInvisibility
 
 	thumb_func_start SetAllDodrioInvisibility
@@ -8069,7 +8069,7 @@ SetDodrioAnim: @ 0x080283E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028404: .4byte 0x02022950
+_08028404: .4byte sDodrioSpriteIds
 _08028408: .4byte 0x020205AC
 	thumb_func_end SetDodrioAnim
 
@@ -8120,7 +8120,7 @@ _0802841C:
 	bx r0
 	.align 2, 0
 _08028458: .4byte 0x020205AC
-_0802845C: .4byte 0x020229A8
+_0802845C: .4byte sStatusBar
 	thumb_func_end InitStatusBarPos
 
 	thumb_func_start CreateStatusBarSprites
@@ -8203,7 +8203,7 @@ _080284F0:
 _08028500: .4byte sDodrioBerryPickingStatusSpritePalette
 _08028504: .4byte gDodrioBerryPickingData_082CCF6C
 _08028508: .4byte sDodrioBerryPickingStatusSpriteTemplate
-_0802850C: .4byte 0x020229A8
+_0802850C: .4byte sStatusBar
 	thumb_func_end CreateStatusBarSprites
 
 	thumb_func_start FreeStatusBar
@@ -8239,7 +8239,7 @@ _08028532:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802854C: .4byte 0x020229A8
+_0802854C: .4byte sStatusBar
 _08028550: .4byte 0x020205AC
 	thumb_func_end FreeStatusBar
 
@@ -8321,7 +8321,7 @@ _080285D2:
 	movs r0, #1
 	b _080285F2
 	.align 2, 0
-_080285E4: .4byte 0x020229A8
+_080285E4: .4byte sStatusBar
 _080285E8: .4byte 0x020205AC
 _080285EC: .4byte 0x0000FFF0
 _080285F0:
@@ -8365,7 +8365,7 @@ _0802860C:
 	bls _0802860C
 	b _08028706
 	.align 2, 0
-_08028634: .4byte 0x020229A8
+_08028634: .4byte sStatusBar
 _08028638: .4byte 0x020205AC
 _0802863C:
 	movs r4, #0
@@ -8394,7 +8394,7 @@ _08028648:
 	b _080286CA
 	.align 2, 0
 _0802866C: .4byte 0x020205AC
-_08028670: .4byte 0x020229A8
+_08028670: .4byte sStatusBar
 _08028674: .4byte 0x0000FFFA
 _08028678:
 	cmp r0, #0xa
@@ -8447,7 +8447,7 @@ _080286CA:
 	blt _08028648
 	b _08028702
 	.align 2, 0
-_080286DC: .4byte 0x020229A8
+_080286DC: .4byte sStatusBar
 _080286E0:
 	ldr r0, _0802870C
 	ldr r0, [r0]
@@ -8473,7 +8473,7 @@ _08028706:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802870C: .4byte 0x020229A8
+_0802870C: .4byte sStatusBar
 _08028710: .4byte 0x020205AC
 	thumb_func_end UpdateStatusBarAnim
 
@@ -8516,7 +8516,7 @@ _0802872A:
 	bx r0
 	.align 2, 0
 _08028758: .4byte 0x020205AC
-_0802875C: .4byte 0x020229A8
+_0802875C: .4byte sStatusBar
 	thumb_func_end SetStatusBarInvisibility
 
 	thumb_func_start DodrioGame_LoadBerryGfx
@@ -8632,8 +8632,8 @@ _0802881C:
 	.align 2, 0
 _08028844: .4byte sDodrioBerryPickingBerrySpriteTemplate
 _08028848: .4byte sDodrioBerryPickingBerryIconSpriteTemplate
-_0802884C: .4byte 0x0202296C
-_08028850: .4byte 0x02022998
+_0802884C: .4byte sBerrySpriteIds
+_08028850: .4byte sBerryIconSpriteIds
 _08028854: .4byte sDodrioBerryPickingBerryIconXCoords
 _08028858:
 	lsls r0, r5, #1
@@ -8734,9 +8734,9 @@ _080288FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028918: .4byte 0x0202296C
+_08028918: .4byte sBerrySpriteIds
 _0802891C: .4byte 0x020205AC
-_08028920: .4byte 0x02022998
+_08028920: .4byte sBerryIconSpriteIds
 	thumb_func_end FreeBerrySprites
 
 	thumb_func_start SetBerryInvisibility
@@ -8767,7 +8767,7 @@ SetBerryInvisibility: @ 0x08028924
 	bx lr
 	.align 2, 0
 _08028954: .4byte 0x020205AC
-_08028958: .4byte 0x0202296C
+_08028958: .4byte sBerrySpriteIds
 	thumb_func_end SetBerryInvisibility
 
 	thumb_func_start SetBerryIconsInvisibility
@@ -8808,7 +8808,7 @@ _08028972:
 	bx r0
 	.align 2, 0
 _080289A0: .4byte 0x020205AC
-_080289A4: .4byte 0x02022998
+_080289A4: .4byte sBerryIconSpriteIds
 	thumb_func_end SetBerryIconsInvisibility
 
 	thumb_func_start SetBerryYPos
@@ -8830,7 +8830,7 @@ SetBerryYPos: @ 0x080289A8
 	bx lr
 	.align 2, 0
 _080289C8: .4byte 0x020205AC
-_080289CC: .4byte 0x0202296C
+_080289CC: .4byte sBerrySpriteIds
 	thumb_func_end SetBerryYPos
 
 	thumb_func_start SetBerryAnim
@@ -8853,7 +8853,7 @@ SetBerryAnim: @ 0x080289D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080289F4: .4byte 0x0202296C
+_080289F4: .4byte sBerrySpriteIds
 _080289F8: .4byte 0x020205AC
 	thumb_func_end SetBerryAnim
 
@@ -8921,7 +8921,7 @@ _08028A62:
 	bx r0
 	.align 2, 0
 _08028A68: .4byte sDodrioBerryPickingCloudMoveDelays
-_08028A6C: .4byte 0x02022964
+_08028A6C: .4byte sCloudSpriteIds
 	thumb_func_end SpriteCB_Cloud
 
 	thumb_func_start DodrioGame_CreateCloudSprites
@@ -9007,7 +9007,7 @@ _08028B14: .4byte sDodrioBerryPickingCloudSpritePalette
 _08028B18: .4byte gDodrioBerryPickingData_082CD000
 _08028B1C: .4byte sDodrioBerryPickingCloudSpriteTemplate
 _08028B20: .4byte sDodrioBerryPickingCloudStartCoords
-_08028B24: .4byte 0x02022964
+_08028B24: .4byte sCloudSpriteIds
 	thumb_func_end DodrioGame_CreateCloudSprites
 
 	thumb_func_start ResetCloudPos
@@ -9048,7 +9048,7 @@ _08028B38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028B6C: .4byte 0x02022964
+_08028B6C: .4byte sCloudSpriteIds
 _08028B70: .4byte sDodrioBerryPickingCloudStartCoords
 _08028B74: .4byte 0x020205AC
 	thumb_func_end ResetCloudPos
@@ -9080,7 +9080,7 @@ _08028B82:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028BA8: .4byte 0x02022964
+_08028BA8: .4byte sCloudSpriteIds
 _08028BAC: .4byte 0x020205AC
 	thumb_func_end StartCloudMovement
 
@@ -9116,7 +9116,7 @@ _08028BD0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028BEC: .4byte 0x02022964
+_08028BEC: .4byte sCloudSpriteIds
 _08028BF0: .4byte 0x020205AC
 	thumb_func_end FreeCloudSprites
 
@@ -9158,7 +9158,7 @@ _08028C0A:
 	bx r0
 	.align 2, 0
 _08028C38: .4byte 0x020205AC
-_08028C3C: .4byte 0x02022964
+_08028C3C: .4byte sCloudSpriteIds
 	thumb_func_end SetCloudInvisibility
 
 	thumb_func_start GetDodrioXPos
@@ -9352,7 +9352,7 @@ ResetGfxState: @ 0x08028D68
 	strb r2, [r0]
 	bx lr
 	.align 2, 0
-_08028D98: .4byte 0x020229AC
+_08028D98: .4byte sGfx
 _08028D9C: .4byte 0x00003014
 	thumb_func_end ResetGfxState
 
@@ -9641,7 +9641,7 @@ InitGameGfx: @ 0x08028FA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08028FE8: .4byte 0x020229AC
+_08028FE8: .4byte sGfx
 _08028FEC: .4byte 0x00003014
 _08028FF0: .4byte 0x00003018
 _08028FF4: .4byte Task_TryRunGfxFunc
@@ -9705,7 +9705,7 @@ _0802905A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08029060: .4byte 0x020229AC
+_08029060: .4byte sGfx
 	thumb_func_end Task_TryRunGfxFunc
 
 	thumb_func_start LoadGfx
@@ -9724,7 +9724,7 @@ LoadGfx: @ 0x08029064
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08029080: .4byte 0x020229AC
+_08029080: .4byte sGfx
 _08029084: .4byte 0x00003014
 _08029088: .4byte .LLoadGfx_JumpTable
 .LLoadGfx_JumpTable: @ jump table
@@ -9746,7 +9746,7 @@ _08029088: .4byte .LLoadGfx_JumpTable
 	adds r1, r1, r2
 	b _08029148
 	.align 2, 0
-_080290B8: .4byte 0x020229AC
+_080290B8: .4byte sGfx
 _080290BC: .4byte 0x00003014
 .LLoadGfx_Case2:
 	ldr r1, _080290F8
@@ -9790,7 +9790,7 @@ _08029100: .4byte gDodrioBerryPickingData_082CE5D0
 	adds r1, r1, r2
 	b _08029148
 	.align 2, 0
-_08029128: .4byte 0x020229AC
+_08029128: .4byte sGfx
 _0802912C: .4byte 0x00003014
 .LLoadGfx_Case4:
 	ldr r0, _08029150
@@ -9811,7 +9811,7 @@ _08029148:
 	b _08029166
 	.align 2, 0
 _08029150: .4byte 0x03005AF0
-_08029154: .4byte 0x020229AC
+_08029154: .4byte sGfx
 _08029158: .4byte 0x00003014
 _0802915C:
 	movs r2, #0xc0
@@ -9862,7 +9862,7 @@ _0802919A:
 _080291AA:
 	b _0802936C
 	.align 2, 0
-_080291AC: .4byte 0x020229AC
+_080291AC: .4byte sGfx
 _080291B0: .4byte 0x00003014
 _080291B4:
 	bl GetNumPlayers
@@ -10022,7 +10022,7 @@ _08029300: .4byte 0x0000FFFF
 _08029304: .4byte 0x00003008
 _08029308: .4byte 0xFF00FFFF
 _0802930C: .4byte sDodrioBerryPickingTextColorTable
-_08029310: .4byte 0x020229AC
+_08029310: .4byte sGfx
 _08029314: .4byte 0x00003014
 _08029318:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -10061,7 +10061,7 @@ _08029356:
 	b _080293BA
 	.align 2, 0
 _08029360: .4byte 0x00003008
-_08029364: .4byte 0x020229AC
+_08029364: .4byte sGfx
 _08029368: .4byte 0x00003014
 _0802936C:
 	ldr r5, _080293CC
@@ -10110,7 +10110,7 @@ _080293BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080293CC: .4byte 0x020229AC
+_080293CC: .4byte sGfx
 _080293D0: .4byte 0x00003008
 	thumb_func_end ShowNames
 
@@ -10338,7 +10338,7 @@ _08029576:
 	.align 2, 0
 _08029588: .4byte gDodrioBerryPickingData_082CECE8
 _0802958C: .4byte 0x00003009
-_08029590: .4byte 0x020229AC
+_08029590: .4byte sGfx
 _08029594: .4byte sDodrioBerryPickingRankingTexts
 _08029598: .4byte sDodrioBerryPickingRankingYCoords
 _0802959C: .4byte sDodrioBerryPickingTextColorTable
@@ -10372,7 +10372,7 @@ _080295CA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080295D4: .4byte 0x020229AC
+_080295D4: .4byte sGfx
 _080295D8: .4byte 0x00003014
 _080295DC: .4byte .LShowResults_JumpTable
 .LShowResults_JumpTable: @ jump table
@@ -10398,7 +10398,7 @@ _080295DC: .4byte .LShowResults_JumpTable
 	strh r0, [r2]
 	b _08029CA2
 	.align 2, 0
-_08029624: .4byte 0x020229AC
+_08029624: .4byte sGfx
 _08029628: .4byte 0x0000301C
 .LShowResults_Case1:
 	ldr r6, _08029674
@@ -10433,7 +10433,7 @@ _08029628: .4byte 0x0000301C
 	b _08029CA0
 	.align 2, 0
 _08029674: .4byte gDodrioBerryPickingData_082CB448
-_08029678: .4byte 0x020229AC
+_08029678: .4byte sGfx
 _0802967C: .4byte 0x00003008
 _08029680: .4byte 0x00003009
 .LShowResults_Case2:
@@ -10592,7 +10592,7 @@ _08029752:
 	bl AddTextPrinterParameterized3
 	b _0802982A
 	.align 2, 0
-_080297D0: .4byte 0x020229AC
+_080297D0: .4byte sGfx
 _080297D4: .4byte 0x00003008
 _080297D8: .4byte 0x00003009
 _080297DC: .4byte gText_BerryPickingResults
@@ -10659,7 +10659,7 @@ _08029844:
 	adds r1, r1, r0
 	b _08029CA6
 	.align 2, 0
-_0802986C: .4byte 0x020229AC
+_0802986C: .4byte sGfx
 _08029870: .4byte 0x00003009
 _08029874: .4byte sDodrioBerryPickingResultsXCoords
 _08029878: .4byte sDodrioBerryPickingResultsYCoords
@@ -10693,7 +10693,7 @@ _080298AC:
 	adds r1, r1, r0
 	b _08029CA6
 	.align 2, 0
-_080298C4: .4byte 0x020229AC
+_080298C4: .4byte sGfx
 _080298C8: .4byte 0x00003008
 _080298CC: .4byte 0x00003009
 _080298D0: .4byte 0x00003014
@@ -10727,7 +10727,7 @@ _080298FA:
 	bl SetBerryIconsInvisibility
 	b _08029CA0
 	.align 2, 0
-_0802990C: .4byte 0x020229AC
+_0802990C: .4byte sGfx
 _08029910: .4byte 0x0000301C
 _08029914: .4byte 0x03002360
 .LShowResults_Case5:
@@ -10769,7 +10769,7 @@ _08029914: .4byte 0x03002360
 	bl AddTextPrinterParameterized
 	b _08029CA0
 	.align 2, 0
-_0802996C: .4byte 0x020229AC
+_0802996C: .4byte sGfx
 _08029970: .4byte 0x00003008
 _08029974: .4byte 0x00003009
 _08029978: .4byte gText_AnnouncingRankings
@@ -10794,7 +10794,7 @@ _08029978: .4byte gText_AnnouncingRankings
 	adds r1, r1, r0
 	b _08029CA6
 	.align 2, 0
-_080299A8: .4byte 0x020229AC
+_080299A8: .4byte sGfx
 _080299AC: .4byte 0x00003008
 _080299B0: .4byte 0x00003009
 _080299B4: .4byte 0x00003014
@@ -10823,7 +10823,7 @@ _080299DC:
 	adds r1, r1, r0
 	b _08029CA6
 	.align 2, 0
-_080299EC: .4byte 0x020229AC
+_080299EC: .4byte sGfx
 _080299F0: .4byte 0x00003008
 _080299F4: .4byte 0x00003009
 _080299F8: .4byte 0x00003014
@@ -10864,7 +10864,7 @@ _08029A22:
 	strb r1, [r0]
 	b _08029A68
 	.align 2, 0
-_08029A44: .4byte 0x020229AC
+_08029A44: .4byte sGfx
 _08029A48: .4byte 0x0000301C
 _08029A4C: .4byte 0x03002360
 _08029A50: .4byte 0x00000BB7
@@ -10908,7 +10908,7 @@ _08029A68:
 	b _08029D10
 	.align 2, 0
 _08029AAC: .4byte 0x00003014
-_08029AB0: .4byte 0x020229AC
+_08029AB0: .4byte sGfx
 _08029AB4: .4byte 0x00003009
 _08029AB8: .4byte gDodrioBerryPickingData_082CB458
 .LShowResults_Case9:
@@ -11005,7 +11005,7 @@ _08029AB8: .4byte gDodrioBerryPickingData_082CB458
 	b _08029BC4
 	.align 2, 0
 _08029B94: .4byte 0x0000016F
-_08029B98: .4byte 0x020229AC
+_08029B98: .4byte sGfx
 _08029B9C: .4byte 0x00003008
 _08029BA0: .4byte 0x00003009
 _08029BA4: .4byte gText_AnnouncingPrizes
@@ -11054,7 +11054,7 @@ _08029BE2:
 	b _08029CA6
 	.align 2, 0
 _08029C08: .4byte gText_FilledStorageSpace
-_08029C0C: .4byte 0x020229AC
+_08029C0C: .4byte sGfx
 _08029C10: .4byte 0x00003009
 _08029C14: .4byte 0x02021C7C
 _08029C18: .4byte 0x00003008
@@ -11088,7 +11088,7 @@ _08029C44:
 	adds r1, r1, r0
 	b _08029CA6
 	.align 2, 0
-_08029C60: .4byte 0x020229AC
+_08029C60: .4byte sGfx
 _08029C64: .4byte 0x00003008
 _08029C68: .4byte 0x00003009
 _08029C6C: .4byte 0x0000020B
@@ -11126,7 +11126,7 @@ _08029CA6:
 	strb r0, [r1]
 	b _08029D10
 	.align 2, 0
-_08029CB0: .4byte 0x020229AC
+_08029CB0: .4byte sGfx
 _08029CB4: .4byte 0x0000301C
 _08029CB8: .4byte 0x03002360
 _08029CBC: .4byte 0x00003014
@@ -11201,7 +11201,7 @@ DodrioGame_Msg_WantToPlayAgain: @ 0x08029D28
 	beq _08029D66
 	b _08029FF4
 	.align 2, 0
-_08029D50: .4byte 0x020229AC
+_08029D50: .4byte sGfx
 _08029D54: .4byte 0x00003014
 _08029D58:
 	cmp r7, #2
@@ -11585,7 +11585,7 @@ Msg_SavingDontTurnOff: @ 0x0802A074
 	beq _0802A0A2
 	b _0802A114
 	.align 2, 0
-_0802A090: .4byte 0x020229AC
+_0802A090: .4byte sGfx
 _0802A094: .4byte 0x00003014
 _0802A098:
 	cmp r4, #2
@@ -11674,7 +11674,7 @@ _0802A13C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802A144: .4byte 0x020229AC
+_0802A144: .4byte sGfx
 	thumb_func_end Msg_SavingDontTurnOff
 
 	thumb_func_start Msg_CommunicationStandby
@@ -11695,7 +11695,7 @@ Msg_CommunicationStandby: @ 0x0802A148
 	beq _0802A176
 	b _0802A214
 	.align 2, 0
-_0802A168: .4byte 0x020229AC
+_0802A168: .4byte sGfx
 _0802A16C: .4byte 0x00003014
 _0802A170:
 	cmp r0, #2
@@ -11824,7 +11824,7 @@ DodrioGame_EraseMessage: @ 0x0802A228
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802A274: .4byte 0x020229AC
+_0802A274: .4byte sGfx
 _0802A278: .4byte 0x00003008
 	thumb_func_end DodrioGame_EraseMessage
 
@@ -11846,7 +11846,7 @@ Msg_SomeoneDroppedOut: @ 0x0802A27C
 	beq _0802A2AE
 	b _0802A398
 	.align 2, 0
-_0802A29C: .4byte 0x020229AC
+_0802A29C: .4byte sGfx
 _0802A2A0: .4byte 0x00003014
 _0802A2A4:
 	cmp r5, #2
@@ -12022,7 +12022,7 @@ StopGfxFuncs: @ 0x0802A3F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802A414: .4byte 0x020229AC
+_0802A414: .4byte sGfx
 _0802A418: .4byte 0x00003004
 	thumb_func_end StopGfxFuncs
 
@@ -12053,7 +12053,7 @@ SetGfxFunc: @ 0x0802A420
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802A444: .4byte 0x020229AC
+_0802A444: .4byte sGfx
 _0802A448: .4byte 0x00003014
 _0802A44C: .4byte 0x00003028
 	thumb_func_end SetGfxFunc
@@ -12067,7 +12067,7 @@ GetGfxFunc: @ 0x0802A450
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_0802A45C: .4byte 0x020229AC
+_0802A45C: .4byte sGfx
 _0802A460: .4byte 0x00003028
 	thumb_func_end GetGfxFunc
 
@@ -12085,7 +12085,7 @@ IsGfxFuncActive: @ 0x0802A464
 	movs r0, #1
 	b _0802A482
 	.align 2, 0
-_0802A47C: .4byte 0x020229AC
+_0802A47C: .4byte sGfx
 _0802A480:
 	movs r0, #0
 _0802A482:
@@ -12103,7 +12103,7 @@ GetPlayAgainState: @ 0x0802A488
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0802A494: .4byte 0x020229AC
+_0802A494: .4byte sGfx
 _0802A498: .4byte 0x00003024
 	thumb_func_end GetPlayAgainState
 
@@ -12249,7 +12249,7 @@ _0802A4C2:
 _0802A5CC: .4byte 0x040000D4
 _0802A5D0: .4byte 0x81000800
 _0802A5D4: .4byte gDodrioBerryPickingData_082CB430
-_0802A5D8: .4byte 0x020229AC
+_0802A5D8: .4byte sGfx
 	thumb_func_end InitBgs
 
 	thumb_func_start LoadBgGfx
@@ -12269,7 +12269,7 @@ LoadBgGfx: @ 0x0802A5DC
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0802A5F8: .4byte 0x020229AC
+_0802A5F8: .4byte sGfx
 _0802A5FC: .4byte 0x00003018
 _0802A600: .4byte .LLoadBgGfx_JumpTable
 .LLoadBgGfx_JumpTable: @ jump table
@@ -12344,7 +12344,7 @@ _0802A68E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802A694: .4byte 0x020229AC
+_0802A694: .4byte sGfx
 _0802A698: .4byte 0x00003018
 	thumb_func_end LoadBgGfx
 
