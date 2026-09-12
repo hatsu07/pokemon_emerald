@@ -3762,8 +3762,8 @@ _0800ABFC: .4byte sWirelessLinkDisplayGfx
 _0800AC00: .4byte sWirelessLinkDisplayTilemap
 _0800AC04: .4byte sWirelessLinkDisplayPal
 _0800AC08: .4byte sLinkTextColors
-_0800AC0C: .4byte 0x082BFE50
-_0800AC10: .4byte 0x082BFE62
+_0800AC0C: .4byte gText_CommErrorEllipsis
+_0800AC10: .4byte gText_MoveCloserToLinkPartner
 	thumb_func_end ErrorMsg_MoveCloserToPartner
 
 	thumb_func_start ErrorMsg_CheckConnections
@@ -3808,7 +3808,7 @@ ErrorMsg_CheckConnections: @ 0x0800AC14
 	.align 2, 0
 _0800AC70: .4byte gLinkCommErrorBgGfx
 _0800AC74: .4byte sLinkTextColors
-_0800AC78: .4byte 0x082BFE00
+_0800AC78: .4byte gText_CommErrorCheckConnections
 	thumb_func_end ErrorMsg_CheckConnections
 
 	thumb_func_start CB2_PrintErrorMessage
@@ -3891,7 +3891,7 @@ _0800ACF0:
 	.align 2, 0
 _0800AD14: .4byte 0x0300319C
 _0800AD18: .4byte sLinkTextColors
-_0800AD1C: .4byte 0x082BFE9F
+_0800AD1C: .4byte gText_ABtnTitleScreen
 _0800AD20:
 	cmp r0, #1
 	bne _0800AD3C
@@ -3933,7 +3933,7 @@ _0800AD3C:
 	b _0800AD9E
 	.align 2, 0
 _0800AD70: .4byte sLinkTextColors
-_0800AD74: .4byte 0x082BFE8D
+_0800AD74: .4byte gText_ABtnRegistrationCounter
 _0800AD78: .4byte 0x03002360
 _0800AD7C: .4byte 0x0300319C
 _0800AD80: .4byte 0x020227B8

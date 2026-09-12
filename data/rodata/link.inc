@@ -35,13 +35,23 @@ sText_UnableToConnectPrefix: @ 0x082BFDB8
 	.string "かくにん　は　しっぱい{EOS}"
 
 	@ Decoded text from ROM range: offset=0x2BFE00, size=0x50
+	.globl gText_CommErrorCheckConnections
+gText_CommErrorCheckConnections: @ 0x082BFE00
 	.string "　　つうしん　エラーが　はっせいしました\n　　　しゅうへんきき　との　せつぞくを\n　　　　きちんと　かくにん　してから\n　　　でんげんを　いれなおしてください{EOS}"
 	@ Decoded text from ROM range: offset=0x2BFE50, size=0x12
+	.globl gText_CommErrorEllipsis
+gText_CommErrorEllipsis: @ 0x082BFE50
 	.string "つうしんエラーが　はっせいしました{EOS}"
 	@ Decoded text from ROM range: offset=0x2BFE62, size=0x2B
+	.globl gText_MoveCloserToLinkPartner
+gText_MoveCloserToLinkPartner: @ 0x082BFE62
 	.string "　つうしんあいてと　ちかづいて　ください\nしょうがいぶつが　ないように　してください{EOS}"
 	@ Decoded text from ROM range: offset=0x2BFE8D, size=0x12
+	.globl gText_ABtnRegistrationCounter
+gText_ABtnRegistrationCounter: @ 0x082BFE8D
 	.string "Aボタンで　うけつけに　もどります{EOS}"
 	@ Decoded text and trailing text-control bytes from ROM range: offset=0x2BFE9F, size=0x15
+	.globl gText_ABtnTitleScreen
+gText_ABtnTitleScreen: @ 0x082BFE9F
 	.string "Aボタンで　タイトルに　もどります{EOS}"
 	.string "{HIGHLIGHT}{TRANSPARENT}"
