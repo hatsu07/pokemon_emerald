@@ -72,7 +72,7 @@ SetCurSecretBaseId: @ 0x080E97E4
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_080E97F0: .4byte 0x02039CE8
+_080E97F0: .4byte sCurSecretBaseId
 _080E97F4: .4byte gSpecialVar_0x8004
 	thumb_func_end SetCurSecretBaseId
 
@@ -117,7 +117,7 @@ _080E983C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9844: .4byte 0x02039CE8
+_080E9844: .4byte sCurSecretBaseId
 _080E9848: .4byte 0x03005AEC
 _080E984C: .4byte 0x00001A9C
 _080E9850: .4byte 0x00004054
@@ -533,7 +533,7 @@ _080E9ABE:
 	bx r0
 	.align 2, 0
 _080E9B40: .4byte 0x03005AEC
-_080E9B44: .4byte 0x02039CE8
+_080E9B44: .4byte sCurSecretBaseId
 _080E9B48: .4byte 0x00001A9C
 _080E9B4C: .4byte 0x00001AA5
 _080E9B50: .4byte 0x03005AF0
@@ -669,7 +669,7 @@ SetSecretBaseWarpDestination: @ 0x080E9C28
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9C54: .4byte 0x02039CE8
+_080E9C54: .4byte sCurSecretBaseId
 _080E9C58: .4byte sSecretBaseEntrancePositions
 	thumb_func_end SetSecretBaseWarpDestination
 
@@ -930,7 +930,7 @@ _080E9E60:
 	bx r0
 	.align 2, 0
 _080E9E68: .4byte gPaletteFade
-_080E9E6C: .4byte 0x02039CE8
+_080E9E6C: .4byte sCurSecretBaseId
 _080E9E70: .4byte 0x03005AEC
 _080E9E74: .4byte sSecretBaseEntrancePositions
 _080E9E78: .4byte 0x03005B0C
@@ -1497,7 +1497,7 @@ _080EA2B8:
 	strb r0, [r6]
 	b _080EA300
 	.align 2, 0
-_080EA2EC: .4byte 0x02039CE8
+_080EA2EC: .4byte sCurSecretBaseId
 _080EA2F0:
 	movs r1, #0x80
 	lsls r1, r1, #9
@@ -1645,7 +1645,7 @@ IsCurSecretBaseOwnedByAnotherPlayer: @ 0x080EA3E4
 	.align 2, 0
 _080EA400: .4byte 0x03005AEC
 _080EA404: .4byte 0x00001A9C
-_080EA408: .4byte 0x02039CE8
+_080EA408: .4byte sCurSecretBaseId
 _080EA40C: .4byte gSpecialVar_Result
 _080EA410:
 	ldr r1, _080EA41C
@@ -2334,7 +2334,7 @@ Task_ShowSecretBaseRegistryMenu: @ 0x080EA8FC
 	b _080EA97A
 	.align 2, 0
 _080EA960: .4byte 0x03005B68
-_080EA964: .4byte 0x02039CEC
+_080EA964: .4byte sRegistryMenu
 _080EA968: .4byte sRegistryWindowTemplates
 _080EA96C: .4byte HandleRegistryMenuInput
 _080EA970:
@@ -2421,7 +2421,7 @@ _080EA9DC:
 	b _080EAA1C
 	.align 2, 0
 _080EAA0C: .4byte 0x03005B68
-_080EAA10: .4byte 0x02039CEC
+_080EAA10: .4byte sRegistryMenu
 _080EAA14: .4byte sInfoText_ChoiceBack
 _080EAA18:
 	movs r0, #8
@@ -2590,7 +2590,7 @@ _080EAB28:
 	bl GoToSecretBasePCMainMenu
 	b _080EAB7A
 	.align 2, 0
-_080EAB68: .4byte 0x02039CEC
+_080EAB68: .4byte sRegistryMenu
 _080EAB6C:
 	movs r0, #5
 	bl PlaySE
@@ -3230,7 +3230,7 @@ _080EB05C:
 	b _080EB080
 	.align 2, 0
 _080EB074: .4byte 0x00004054
-_080EB078: .4byte 0x02039CE9
+_080EB078: .4byte sInFriendSecretBase
 _080EB07C:
 	ldr r0, _080EB08C
 	strb r1, [r0]
@@ -3240,7 +3240,7 @@ _080EB080:
 	bl PlayerGetDestCoords
 	b _080EB464
 	.align 2, 0
-_080EB08C: .4byte 0x02039CE9
+_080EB08C: .4byte sInFriendSecretBase
 _080EB090:
 	mov r4, sp
 	adds r4, #2
@@ -3314,7 +3314,7 @@ _080EB114:
 	b _080EB442
 	.align 2, 0
 _080EB124: .4byte 0x000040EC
-_080EB128: .4byte 0x02039CE9
+_080EB128: .4byte sInFriendSecretBase
 _080EB12C: .4byte 0x000040EF
 _080EB130:
 	ldr r3, _080EB17C
@@ -3357,7 +3357,7 @@ _080EB16C:
 	b _080EB442
 	.align 2, 0
 _080EB17C: .4byte 0xFFFFFD48
-_080EB180: .4byte 0x02039CE9
+_080EB180: .4byte sInFriendSecretBase
 _080EB184: .4byte 0x000040EE
 _080EB188:
 	ldr r0, _080EB1B8
@@ -3387,7 +3387,7 @@ _080EB1AA:
 	b _080EB442
 	.align 2, 0
 _080EB1B8: .4byte 0x00000239
-_080EB1BC: .4byte 0x02039CE9
+_080EB1BC: .4byte sInFriendSecretBase
 _080EB1C0: .4byte 0x000040EE
 _080EB1C4:
 	cmp r5, #0x34
@@ -3425,7 +3425,7 @@ _080EB1F0:
 	.align 2, 0
 _080EB204: .4byte 0x0000026D
 _080EB208: .4byte 0x0000026A
-_080EB20C: .4byte 0x02039CE9
+_080EB20C: .4byte sInFriendSecretBase
 _080EB210: .4byte 0x000040EF
 _080EB214:
 	cmp r5, #0xc1
@@ -3460,7 +3460,7 @@ _080EB228:
 	b _080EB442
 	.align 2, 0
 _080EB254: .4byte 0x0000023D
-_080EB258: .4byte 0x02039CE9
+_080EB258: .4byte sInFriendSecretBase
 _080EB25C: .4byte 0x000040EF
 _080EB260:
 	cmp r5, #0x47
@@ -3496,7 +3496,7 @@ _080EB274:
 	b _080EB444
 	.align 2, 0
 _080EB2A4: .4byte 0x0000023E
-_080EB2A8: .4byte 0x02039CE9
+_080EB2A8: .4byte sInFriendSecretBase
 _080EB2AC: .4byte 0x000040EF
 _080EB2B0:
 	adds r0, r5, #0
@@ -3518,7 +3518,7 @@ _080EB2C8:
 	movs r0, #0x80
 	b _080EB442
 	.align 2, 0
-_080EB2D8: .4byte 0x02039CE9
+_080EB2D8: .4byte sInFriendSecretBase
 _080EB2DC: .4byte 0x000040EF
 _080EB2E0:
 	adds r0, r5, #0
@@ -3566,7 +3566,7 @@ _080EB318:
 	beq _080EB35C
 	b _080EB468
 	.align 2, 0
-_080EB340: .4byte 0x02039CE9
+_080EB340: .4byte sInFriendSecretBase
 _080EB344:
 	movs r0, #0xcf
 	lsls r0, r0, #2
@@ -3624,7 +3624,7 @@ _080EB3A6:
 	bl ShatterSecretBaseBreakableDoor
 	b _080EB468
 	.align 2, 0
-_080EB3B8: .4byte 0x02039CE9
+_080EB3B8: .4byte sInFriendSecretBase
 _080EB3BC: .4byte 0x000040EF
 _080EB3C0:
 	adds r0, r5, #0
@@ -3646,7 +3646,7 @@ _080EB3C0:
 	adds r0, r3, #0
 	b _080EB442
 	.align 2, 0
-_080EB3E8: .4byte 0x02039CE9
+_080EB3E8: .4byte sInFriendSecretBase
 _080EB3EC: .4byte 0x000040EE
 _080EB3F0:
 	adds r0, r5, #0
@@ -3668,7 +3668,7 @@ _080EB3F0:
 	adds r0, r2, #0
 	b _080EB442
 	.align 2, 0
-_080EB418: .4byte 0x02039CE9
+_080EB418: .4byte sInFriendSecretBase
 _080EB41C: .4byte 0x000040EF
 _080EB420:
 	adds r0, r5, #0
@@ -3696,7 +3696,7 @@ _080EB444:
 	bl VarSet
 	b _080EB468
 	.align 2, 0
-_080EB450: .4byte 0x02039CE9
+_080EB450: .4byte sInFriendSecretBase
 _080EB454: .4byte 0x000040EF
 _080EB458:
 	ldrb r0, [r5, #8]
@@ -4976,7 +4976,7 @@ _080EBDA4:
 	bx r0
 	.align 2, 0
 _080EBDB0: .4byte 0x000040F0
-_080EBDB4: .4byte 0x02039CE9
+_080EBDB4: .4byte sInFriendSecretBase
 	thumb_func_end InitSecretBaseVars
 
 	thumb_func_start CheckLeftFriendsSecretBase
@@ -5023,7 +5023,7 @@ _080EBE12:
 	bx r0
 	.align 2, 0
 _080EBE18: .4byte 0x000040F0
-_080EBE1C: .4byte 0x02039CE9
+_080EBE1C: .4byte sInFriendSecretBase
 _080EBE20: .4byte 0x000040EC
 _080EBE24: .4byte 0x000040ED
 _080EBE28: .4byte 0x000040EE
