@@ -18,7 +18,7 @@ InitMatchCallCounters: @ 0x08195A10
 	bx r0
 	.align 2, 0
 _08195A2C: .4byte 0x03005A50
-_08195A30: .4byte 0x0203CA4C
+_08195A30: .4byte sMatchCallState
 	thumb_func_end InitMatchCallCounters
 
 	thumb_func_start GetCurrentTotalMinutes
@@ -63,7 +63,7 @@ _08195A74:
 	b _08195A86
 	.align 2, 0
 _08195A7C: .4byte 0x03005A50
-_08195A80: .4byte 0x0203CA4C
+_08195A80: .4byte sMatchCallState
 _08195A84:
 	movs r0, #0
 _08195A86:
@@ -182,7 +182,7 @@ UpdateMatchCallStepCounter: @ 0x08195B40
 	movs r0, #0
 	b _08195B62
 	.align 2, 0
-_08195B58: .4byte 0x0203CA4C
+_08195B58: .4byte sMatchCallState
 _08195B5C:
 	movs r0, #0
 	strb r0, [r1, #6]
@@ -232,7 +232,7 @@ _08195BB8:
 	movs r0, #0
 	b _08195BC6
 	.align 2, 0
-_08195BBC: .4byte 0x0203CA4C
+_08195BBC: .4byte sMatchCallState
 _08195BC0: .4byte gMapHeader
 _08195BC4:
 	movs r0, #1
@@ -352,7 +352,7 @@ StartMatchCallFromScript: @ 0x08195C80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195C90: .4byte 0x0203CA4C
+_08195C90: .4byte sMatchCallState
 	thumb_func_end StartMatchCallFromScript
 
 	thumb_func_start IsMatchCallTaskActive
@@ -388,7 +388,7 @@ _08195CC2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195CD4: .4byte 0x0203CA4C
+_08195CD4: .4byte sMatchCallState
 _08195CD8: .4byte 0x00000107
 _08195CDC: .4byte ExecuteMatchCall
 	thumb_func_end StartMatchCall
@@ -675,7 +675,7 @@ _08195F0C:
 	b _08195F2A
 	.align 2, 0
 _08195F1C: .4byte 0x03005B68
-_08195F20: .4byte 0x0203CA4C
+_08195F20: .4byte sMatchCallState
 _08195F24: .4byte 0x02021C7C
 _08195F28:
 	movs r0, #0
@@ -820,7 +820,7 @@ _08196046:
 	movs r0, #1
 	b _08196056
 	.align 2, 0
-_0819604C: .4byte 0x0203CA4C
+_0819604C: .4byte sMatchCallState
 _08196050: .4byte gObjectEvents
 _08196054:
 	movs r0, #0
@@ -1291,7 +1291,7 @@ SelectMatchCallMessage: @ 0x081963AC
 	bl GetSameRouteMatchCallText
 	b _08196430
 	.align 2, 0
-_081963E4: .4byte 0x0203CA54
+_081963E4: .4byte sBattleFrontierStreakInfo
 _081963E8: .4byte gMapHeader
 _081963EC:
 	adds r0, r5, #0
@@ -1527,7 +1527,7 @@ _08196580:
 	adds r0, r0, r1
 	b _081965D0
 	.align 2, 0
-_081965A0: .4byte 0x0203CA54
+_081965A0: .4byte sBattleFrontierStreakInfo
 _081965A4: .4byte gMatchCallTrainers
 _081965A8: .4byte gMatchCallGeneralTopics
 _081965AC:
@@ -2004,7 +2004,7 @@ PopulateBattleFrontierFacilityName: @ 0x081968E8
 	bx r0
 	.align 2, 0
 _08196900: .4byte sBattleFrontierFacilityNames
-_08196904: .4byte 0x0203CA54
+_08196904: .4byte sBattleFrontierStreakInfo
 	thumb_func_end PopulateBattleFrontierFacilityName
 
 	thumb_func_start PopulateBattleFrontierStreak
@@ -2036,7 +2036,7 @@ _08196928:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819693C: .4byte 0x0203CA54
+_0819693C: .4byte sBattleFrontierStreakInfo
 	thumb_func_end PopulateBattleFrontierStreak
 
 	thumb_func_start GetNumOwnedBadges
