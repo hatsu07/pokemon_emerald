@@ -2525,7 +2525,7 @@ _080EDE48: .4byte 0x0000371A
 _080EDE4C: .4byte 0x00005555
 _080EDE50: .4byte 0x000027CC
 _080EDE54: .4byte 0x03005E20
-_080EDE58: .4byte 0x02039C20
+_080EDE58: .4byte gMartPurchaseHistory
 _080EDE5C: .4byte gMapHeader
 _080EDE60: .4byte 0x03005AF0
 _080EDE64: .4byte gGameLanguage
@@ -6812,7 +6812,7 @@ _080F0040:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F0050: .4byte 0x02039C20
+_080F0050: .4byte gMartPurchaseHistory
 	thumb_func_end TV_SortPurchasesByQuantity
 
 	thumb_func_start FindActiveBroadcastByShowType_SetScriptResult

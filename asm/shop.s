@@ -23,7 +23,7 @@ CB2_BuyMenu: @ 0x080DEFF0
 	movs r6, #3
 	b _080DF032
 	.align 2, 0
-_080DF018: .4byte 0x02039C00
+_080DF018: .4byte sMartInfo
 _080DF01C: .4byte gShopData_085629BC
 _080DF020: .4byte sShopMenuActions_BuySellQuit
 _080DF024:
@@ -74,7 +74,7 @@ _080DF032:
 	.align 2, 0
 _080DF088: .4byte gShopData_085629C4
 _080DF08C: .4byte sShopMenuActions_BuyQuit
-_080DF090: .4byte 0x02039C00
+_080DF090: .4byte sMartInfo
 _080DF094: .4byte Task_ShopMenu
 	thumb_func_end CB2_BuyMenu
 
@@ -84,7 +84,7 @@ SetShopMenuCallback: @ 0x080DF098
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080DF0A0: .4byte 0x02039C00
+_080DF0A0: .4byte sMartInfo
 	thumb_func_end SetShopMenuCallback
 
 	thumb_func_start SetShopItemsForSale
@@ -114,7 +114,7 @@ _080DF0CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF0D0: .4byte 0x02039C00
+_080DF0D0: .4byte sMartInfo
 	thumb_func_end SetShopItemsForSale
 
 	thumb_func_start Task_ShopMenu
@@ -151,7 +151,7 @@ _080DF110:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF118: .4byte 0x02039C00
+_080DF118: .4byte sMartInfo
 	thumb_func_end Task_ShopMenu
 
 	thumb_func_start Task_HandleShopMenuBuy
@@ -255,7 +255,7 @@ _080DF1E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF1EC: .4byte 0x02039C00
+_080DF1EC: .4byte sMartInfo
 	thumb_func_end Task_HandleShopMenuQuit
 
 	thumb_func_start Task_GoToBuyOrSellMenu
@@ -324,7 +324,7 @@ Task_ReturnToShopMenu: @ 0x080DF244
 	bl DisplayItemMessageOnField
 	b _080DF282
 	.align 2, 0
-_080DF26C: .4byte 0x02039C00
+_080DF26C: .4byte sMartInfo
 _080DF270: .4byte gText_CanIHelpWithAnythingElse
 _080DF274: .4byte ShowShopMenuAfterExitingBuyOrSellMenu
 _080DF278:
@@ -356,7 +356,7 @@ ShowShopMenuAfterExitingBuyOrSellMenu: @ 0x080DF290
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF2AC: .4byte 0x02039C00
+_080DF2AC: .4byte sMartInfo
 	thumb_func_end ShowShopMenuAfterExitingBuyOrSellMenu
 
 	thumb_func_start BuyMenuPrintPriceInList
@@ -514,7 +514,7 @@ _080DF36C:
 	b _080DF43A
 	.align 2, 0
 _080DF418: .4byte 0x01000100
-_080DF41C: .4byte 0x02039C10
+_080DF41C: .4byte sShopData
 _080DF420: .4byte 0x000020B0
 _080DF424: .4byte 0x0000200B
 _080DF428: .4byte 0x0000200D
@@ -551,9 +551,9 @@ BuyMenuFreeMemory: @ 0x080DF448
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF46C: .4byte 0x02039C10
-_080DF470: .4byte 0x02039C14
-_080DF474: .4byte 0x02039C18
+_080DF46C: .4byte sShopData
+_080DF470: .4byte sListMenuItems
+_080DF474: .4byte sItemNames
 	thumb_func_end BuyMenuFreeMemory
 
 	thumb_func_start BuyMenuBuildListMenuTemplate
@@ -637,9 +637,9 @@ _080DF4CA:
 	strh r0, [r3, #0xe]
 	b _080DF532
 	.align 2, 0
-_080DF518: .4byte 0x02039C14
-_080DF51C: .4byte 0x02039C00
-_080DF520: .4byte 0x02039C18
+_080DF518: .4byte sListMenuItems
+_080DF51C: .4byte sMartInfo
+_080DF520: .4byte sItemNames
 _080DF524: .4byte gText_Exit
 _080DF528: .4byte 0x03006050
 _080DF52C: .4byte gShopData_085629CC
@@ -657,7 +657,7 @@ _080DF532:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF548: .4byte 0x02039C10
+_080DF548: .4byte sShopData
 _080DF54C: .4byte 0x03006050
 _080DF550: .4byte 0x00002004
 	thumb_func_end BuyMenuBuildListMenuTemplate
@@ -678,7 +678,7 @@ BuyMenuSetListEntry: @ 0x080DF554
 	bl CopyItemName
 	b _080DF584
 	.align 2, 0
-_080DF570: .4byte 0x02039C00
+_080DF570: .4byte sMartInfo
 _080DF574:
 	lsls r1, r4, #3
 	subs r1, r1, r4
@@ -725,7 +725,7 @@ _080DF5AC:
 	bl BuyMenuAddItemIcon
 	b _080DF5E2
 	.align 2, 0
-_080DF5C8: .4byte 0x02039C10
+_080DF5C8: .4byte sShopData
 _080DF5CC: .4byte 0x0000200C
 _080DF5D0:
 	ldr r0, _080DF620
@@ -768,9 +768,9 @@ _080DF5E2:
 	b _080DF646
 	.align 2, 0
 _080DF620: .4byte 0x0000FFFF
-_080DF624: .4byte 0x02039C10
+_080DF624: .4byte sShopData
 _080DF628: .4byte 0x0000200C
-_080DF62C: .4byte 0x02039C00
+_080DF62C: .4byte sMartInfo
 _080DF630:
 	ldr r1, _080DF640
 	lsls r0, r7, #3
@@ -842,7 +842,7 @@ CreateShopMenu: @ 0x080DF670
 	bl ConvertIntToDecimalStringN
 	b _080DF6D6
 	.align 2, 0
-_080DF6B8: .4byte 0x02039C00
+_080DF6B8: .4byte sMartInfo
 _080DF6BC: .4byte 0x02021C40
 _080DF6C0:
 	ldr r0, _080DF6FC
@@ -919,9 +919,9 @@ _080DF74A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF754: .4byte 0x02039C10
+_080DF754: .4byte sShopData
 _080DF758: .4byte 0x0000200B
-_080DF75C: .4byte 0x02039C00
+_080DF75C: .4byte sMartInfo
 _080DF760: .4byte 0x00000834
 _080DF764: .4byte 0x00002008
 	thumb_func_end BuyMenuAddScrollIndicatorArrows
@@ -947,7 +947,7 @@ _080DF786:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF78C: .4byte 0x02039C10
+_080DF78C: .4byte sShopData
 _080DF790: .4byte 0x0000200B
 	thumb_func_end BuyMenuRemoveScrollIndicatorArrows
 
@@ -1023,9 +1023,9 @@ _080DF7F2:
 	strh r1, [r0, #0x26]
 	b _080DF854
 	.align 2, 0
-_080DF81C: .4byte 0x02039C10
+_080DF81C: .4byte sShopData
 _080DF820: .4byte 0x0000200D
-_080DF824: .4byte 0x02039C00
+_080DF824: .4byte sMartInfo
 _080DF828: .4byte 0x0000FFFF
 _080DF82C: .4byte 0x0000083E
 _080DF830: .4byte 0x020205AC
@@ -1087,7 +1087,7 @@ _080DF89A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF8A0: .4byte 0x02039C10
+_080DF8A0: .4byte sShopData
 _080DF8A4: .4byte 0x0000200D
 _080DF8A8: .4byte 0x0000083E
 _080DF8AC: .4byte 0x020205AC
@@ -1165,7 +1165,7 @@ BuyMenuInitBgs: @ 0x080DF8B0
 	bx r0
 	.align 2, 0
 _080DF960: .4byte gShopData_085629E4
-_080DF964: .4byte 0x02039C10
+_080DF964: .4byte sShopData
 	thumb_func_end BuyMenuInitBgs
 
 	thumb_func_start BuyMenuDecompressBgGraphics
@@ -1195,7 +1195,7 @@ BuyMenuDecompressBgGraphics: @ 0x080DF968
 _080DF998: .4byte gShopMenu_Gfx
 _080DF99C: .4byte 0x000003E3
 _080DF9A0: .4byte gShopMenu_Tilemap
-_080DF9A4: .4byte 0x02039C10
+_080DF9A4: .4byte sShopData
 _080DF9A8: .4byte gShopMenu_Pal
 	thumb_func_end BuyMenuDecompressBgGraphics
 
@@ -1498,7 +1498,7 @@ _080DFBDA:
 	lsls r1, r1, #4
 	b _080DFC26
 	.align 2, 0
-_080DFC00: .4byte 0x02039C10
+_080DFC00: .4byte sShopData
 _080DFC04:
 	ldr r6, _080DFC38
 	ldr r0, [r6]
@@ -1525,7 +1525,7 @@ _080DFC26:
 	bl BuyMenuDrawMapMetatileLayer
 	b _080DFC6C
 	.align 2, 0
-_080DFC38: .4byte 0x02039C10
+_080DFC38: .4byte sShopData
 _080DFC3C:
 	ldr r6, _080DFC74
 	ldr r0, [r6]
@@ -1554,7 +1554,7 @@ _080DFC6C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DFC74: .4byte 0x02039C10
+_080DFC74: .4byte sShopData
 	thumb_func_end BuyMenuDrawMapMetatile
 
 	thumb_func_start BuyMenuDrawMapMetatileLayer
@@ -1705,7 +1705,7 @@ _080DFCEE:
 	beq _080DFDBA
 	b _080DFDE8
 	.align 2, 0
-_080DFD94: .4byte 0x02039C10
+_080DFD94: .4byte sShopData
 _080DFD98: .4byte 0x00002010
 _080DFD9C: .4byte 0x0000FFFC
 _080DFDA0: .4byte 0x0000FFFE
@@ -1916,7 +1916,7 @@ _080DFF1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DFF38: .4byte 0x02039C10
+_080DFF38: .4byte sShopData
 _080DFF3C: .4byte gObjectEvents
 _080DFF40: .4byte 0x020205AC
 _080DFF44: .4byte 0x00002010
@@ -1988,7 +1988,7 @@ _080DFFAE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DFFC0: .4byte 0x02039C10
+_080DFFC0: .4byte sShopData
 _080DFFC4: .4byte 0x0000C3E3
 _080DFFC8: .4byte 0x000003FF
 	thumb_func_end BuyMenuCopyMenuBgToBg1TilemapBuffer
@@ -2022,7 +2022,7 @@ BuyMenuCheckForOverlapWithMenuBg: @ 0x080DFFCC
 	movs r0, #1
 	b _080E0006
 	.align 2, 0
-_080E0000: .4byte 0x02039C10
+_080E0000: .4byte sShopData
 _080E0004:
 	movs r0, #0
 _080E0006:
@@ -2073,7 +2073,7 @@ _080E002E:
 	.align 2, 0
 _080E0058: .4byte 0x03005B68
 _080E005C: .4byte gPaletteFade
-_080E0060: .4byte 0x02039C10
+_080E0060: .4byte sShopData
 _080E0064: .4byte 0x00002008
 _080E0068:
 	movs r0, #5
@@ -2113,7 +2113,7 @@ _080E0076:
 	str r4, [r1]
 	b _080E00DA
 	.align 2, 0
-_080E00C0: .4byte 0x02039C00
+_080E00C0: .4byte sMartInfo
 _080E00C4:
 	ldr r1, [r7]
 	movs r3, #0x80
@@ -2149,7 +2149,7 @@ _080E00DA:
 	.align 2, 0
 _080E0104: .4byte gDecorations
 _080E0108: .4byte 0x03005AEC
-_080E010C: .4byte 0x02039C10
+_080E010C: .4byte sShopData
 _080E0110: .4byte gText_YouDontHaveMoney
 _080E0114: .4byte BuyMenuReturnToItemList
 _080E0118:
@@ -2181,7 +2181,7 @@ _080E0118:
 	ldr r1, _080E0168
 	b _080E016E
 	.align 2, 0
-_080E0158: .4byte 0x02039C00
+_080E0158: .4byte sMartInfo
 _080E015C: .4byte 0x02021C40
 _080E0160: .4byte 0x02021C54
 _080E0164: .4byte gMoveNames
@@ -2324,7 +2324,7 @@ _080E0294: .4byte 0x02021C40
 _080E0298: .4byte 0x02021C7C
 _080E029C: .4byte gText_InBagVar1
 _080E02A0: .4byte 0x03005AEC
-_080E02A4: .4byte 0x02039C10
+_080E02A4: .4byte sShopData
 _080E02A8: .4byte 0x0000200A
 _080E02AC:
 	ldr r2, _080E02C8
@@ -2393,7 +2393,7 @@ Task_BuyHowManyDialogueHandleInput: @ 0x080E02D4
 	b _080E03F0
 	.align 2, 0
 _080E0330: .4byte 0x03005B68
-_080E0334: .4byte 0x02039C10
+_080E0334: .4byte sShopData
 _080E0338: .4byte 0x0000200A
 _080E033C:
 	ldr r0, _080E03A8
@@ -2531,7 +2531,7 @@ BuyMenuTryMakePurchase: @ 0x080E0428
 	b _080E04C6
 	.align 2, 0
 _080E046C: .4byte 0x03005B68
-_080E0470: .4byte 0x02039C00
+_080E0470: .4byte sMartInfo
 _080E0474: .4byte gText_HereYouGoThankYou
 _080E0478: .4byte BuyMenuSubtractMoney
 _080E047C:
@@ -2620,8 +2620,8 @@ BuyMenuSubtractMoney: @ 0x080E04D4
 	b _080E0548
 	.align 2, 0
 _080E0528: .4byte 0x03005AEC
-_080E052C: .4byte 0x02039C10
-_080E0530: .4byte 0x02039C00
+_080E052C: .4byte sShopData
+_080E0530: .4byte sMartInfo
 _080E0534: .4byte 0x03005B60
 _080E0538: .4byte Task_ReturnToItemListAfterItemPurchase
 _080E053C:
@@ -2801,7 +2801,7 @@ BuyMenuPrintItemQuantityAndPrice: @ 0x080E0638
 	bx r0
 	.align 2, 0
 _080E06A0: .4byte 0x03005B68
-_080E06A4: .4byte 0x02039C10
+_080E06A4: .4byte sShopData
 _080E06A8: .4byte 0x02021C40
 _080E06AC: .4byte 0x02021C7C
 _080E06B0: .4byte gText_xVar1
@@ -2881,8 +2881,8 @@ ClearItemPurchases: @ 0x080E0730
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E0748: .4byte 0x02039C1C
-_080E074C: .4byte 0x02039C20
+_080E0748: .4byte sPurchaseHistoryId
+_080E074C: .4byte gMartPurchaseHistory
 	thumb_func_end ClearItemPurchases
 
 	thumb_func_start RecordItemPurchase
@@ -2920,7 +2920,7 @@ _080E0766:
 	b _080E07C6
 	.align 2, 0
 _080E078C: .4byte 0x03005B68
-_080E0790: .4byte 0x02039C20
+_080E0790: .4byte gMartPurchaseHistory
 _080E0794:
 	ldrh r0, [r4, #2]
 	adds r0, r1, r0
@@ -2953,7 +2953,7 @@ _080E07C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E07CC: .4byte 0x02039C1C
+_080E07CC: .4byte sPurchaseHistoryId
 	thumb_func_end RecordItemPurchase
 
 	thumb_func_start CreatePokemartMenu

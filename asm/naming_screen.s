@@ -26,7 +26,7 @@ DoNamingScreen: @ 0x080E2244
 	bl SetMainCallback2
 	b _080E22AE
 	.align 2, 0
-_080E2270: .4byte 0x02039C34
+_080E2270: .4byte sNamingScreen
 _080E2274:
 	ldr r1, _080E22B8
 	adds r0, r0, r1
@@ -243,7 +243,7 @@ _080E242A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E2434: .4byte 0x02039C34
+_080E2434: .4byte sNamingScreen
 _080E2438: .4byte 0x00001E10
 _080E243C: .4byte 0x00001E18
 _080E2440: .4byte 0x00001E1C
@@ -482,7 +482,7 @@ _080E2640: .4byte 0x040000D4
 _080E2644: .4byte 0x81000800
 _080E2648: .4byte sNamingScreenBgTemplates
 _080E264C: .4byte sNamingScreenWindowTemplates
-_080E2650: .4byte 0x02039C34
+_080E2650: .4byte sNamingScreen
 _080E2654: .4byte 0x00001E11
 _080E2658: .4byte 0x0000080C
 	thumb_func_end NamingScreen_InitBGs
@@ -518,7 +518,7 @@ Task_NamingScreen: @ 0x080E2678
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E2694: .4byte 0x02039C34
+_080E2694: .4byte sNamingScreen
 _080E2698: .4byte 0x00001E10
 _080E269C: .4byte .LTask_NamingScreen_JumpTable
 .LTask_NamingScreen_JumpTable: @ jump table
@@ -583,7 +583,7 @@ _080E2720:
 	movs r0, #1
 	b _080E272E
 	.align 2, 0
-_080E2724: .4byte 0x02039C34
+_080E2724: .4byte sNamingScreen
 _080E2728: .4byte 0x00001E2C
 _080E272C:
 	movs r0, #0
@@ -633,7 +633,7 @@ NamingScreen_CurrentPageToNextKeyboardId: @ 0x080E2758
 	bx r1
 	.align 2, 0
 _080E277C: .4byte sNamingScreenPageToNextKeyboardId
-_080E2780: .4byte 0x02039C34
+_080E2780: .4byte sNamingScreen
 _080E2784: .4byte 0x00001E22
 	thumb_func_end NamingScreen_CurrentPageToNextKeyboardId
 
@@ -657,7 +657,7 @@ NamingScreen_CurrentPageToKeyboardId: @ 0x080E2788
 	bx r1
 	.align 2, 0
 _080E27AC: .4byte sNamingScreenPageToKeyboardId
-_080E27B0: .4byte 0x02039C34
+_080E27B0: .4byte sNamingScreen
 _080E27B4: .4byte 0x00001E22
 	thumb_func_end NamingScreen_CurrentPageToKeyboardId
 
@@ -705,7 +705,7 @@ MainState_BeginFadeIn: @ 0x080E27B8
 	b _080E287A
 	.align 2, 0
 _080E2818: .4byte gNamingScreenBackground_Tilemap
-_080E281C: .4byte 0x02039C34
+_080E281C: .4byte sNamingScreen
 _080E2820: .4byte 0x00001E22
 _080E2824: .4byte gNamingScreenKeyboardLower_Tilemap
 _080E2828: .4byte gNamingScreenKeyboardUpper_Tilemap
@@ -778,7 +778,7 @@ _080E287A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E28D4: .4byte 0x02039C34
+_080E28D4: .4byte sNamingScreen
 _080E28D8: .4byte 0x00001E22
 _080E28DC: .4byte gNamingScreenKeyboardLower_Tilemap
 _080E28E0: .4byte gNamingScreenKeyboardUpper_Tilemap
@@ -813,7 +813,7 @@ _080E2918:
 	bx r1
 	.align 2, 0
 _080E2920: .4byte gPaletteFade
-_080E2924: .4byte 0x02039C34
+_080E2924: .4byte sNamingScreen
 _080E2928: .4byte 0x00001E10
 	thumb_func_end MainState_WaitFadeIn
 
@@ -849,7 +849,7 @@ _080E295E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2964: .4byte 0x02039C34
+_080E2964: .4byte sNamingScreen
 _080E2968: .4byte 0x00001E10
 	thumb_func_end MainState_MoveToOKButton
 
@@ -886,7 +886,7 @@ MainState_6: @ 0x080E296C
 	movs r0, #0
 	b _080E29CE
 	.align 2, 0
-_080E29B4: .4byte 0x02039C34
+_080E29B4: .4byte sNamingScreen
 _080E29B8: .4byte 0x00001E2C
 _080E29BC: .4byte 0x00001E10
 _080E29C0:
@@ -902,7 +902,7 @@ _080E29CE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E29D4: .4byte 0x02039C34
+_080E29D4: .4byte sNamingScreen
 _080E29D8: .4byte 0x00001E10
 	thumb_func_end MainState_6
 
@@ -929,7 +929,7 @@ MainState_BeginFadeInOut: @ 0x080E29DC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2A08: .4byte 0x02039C34
+_080E2A08: .4byte sNamingScreen
 _080E2A0C: .4byte 0x00001E10
 	thumb_func_end MainState_BeginFadeInOut
 
@@ -974,7 +974,7 @@ _080E2A5A:
 	bx r1
 	.align 2, 0
 _080E2A64: .4byte gPaletteFade
-_080E2A68: .4byte 0x02039C34
+_080E2A68: .4byte sNamingScreen
 _080E2A6C: .4byte 0x00001E2C
 _080E2A70: .4byte 0x00001E3C
 _080E2A74: .4byte Task_NamingScreen
@@ -1010,7 +1010,7 @@ DisplaySentToPCMessage: @ 0x080E2A78
 _080E2AB4: .4byte 0x02021C40
 _080E2AB8: .4byte 0x00004036
 _080E2ABC: .4byte 0x02021C54
-_080E2AC0: .4byte 0x02039C34
+_080E2AC0: .4byte sNamingScreen
 _080E2AC4: .4byte 0x00001E30
 _080E2AC8:
 	ldr r4, _080E2B70
@@ -1090,7 +1090,7 @@ _080E2B1A:
 _080E2B70: .4byte 0x02021C40
 _080E2B74: .4byte 0x00004036
 _080E2B78: .4byte 0x02021C54
-_080E2B7C: .4byte 0x02039C34
+_080E2B7C: .4byte sNamingScreen
 _080E2B80: .4byte 0x00001E30
 _080E2B84: .4byte 0x02021C68
 _080E2B88: .4byte 0x000008AB
@@ -1126,7 +1126,7 @@ _080E2BC2:
 	bx r1
 	.align 2, 0
 _080E2BC8: .4byte 0x03002360
-_080E2BCC: .4byte 0x02039C34
+_080E2BCC: .4byte sNamingScreen
 _080E2BD0: .4byte 0x00001E10
 	thumb_func_end MainState_WaitSentToPCMessage
 
@@ -1155,7 +1155,7 @@ MainState_StartPageSwap: @ 0x080E2BD4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2C0C: .4byte 0x02039C34
+_080E2C0C: .4byte sNamingScreen
 _080E2C10: .4byte 0x00001E10
 	thumb_func_end MainState_StartPageSwap
 
@@ -1195,7 +1195,7 @@ _080E2C56:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2C60: .4byte 0x02039C34
+_080E2C60: .4byte sNamingScreen
 _080E2C64: .4byte 0x00001E10
 _080E2C68: .4byte 0x00001E22
 	thumb_func_end NamingScreen_MainState_WaitPageSwap
@@ -1285,7 +1285,7 @@ PageSwapAnimState_Init: @ 0x080E2CE4
 	movs r0, #0
 	bx lr
 	.align 2, 0
-_080E2D00: .4byte 0x02039C34
+_080E2D00: .4byte sNamingScreen
 _080E2D04: .4byte 0x00001E18
 _080E2D08: .4byte 0x00001E1A
 	thumb_func_end PageSwapAnimState_Init
@@ -1356,7 +1356,7 @@ _080E2D82:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2D8C: .4byte 0x02039C34
+_080E2D8C: .4byte sNamingScreen
 _080E2D90: .4byte 0x00001E1A
 _080E2D94: .4byte 0x00001E18
 _080E2D98: .4byte 0x00001E21
@@ -1431,7 +1431,7 @@ _080E2E1A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2E24: .4byte 0x02039C34
+_080E2E24: .4byte sNamingScreen
 _080E2E28: .4byte 0x00001E1A
 _080E2E2C: .4byte 0x00001E18
 _080E2E30: .4byte 0x00001E21
@@ -2027,7 +2027,7 @@ CursorInit: @ 0x080E3208
 	bx r0
 	.align 2, 0
 _080E328C: .4byte sSpriteTemplate_Cursor
-_080E3290: .4byte 0x02039C34
+_080E3290: .4byte sNamingScreen
 _080E3294: .4byte 0x00001E23
 _080E3298: .4byte 0x020205AC
 	thumb_func_end CursorInit
@@ -2065,7 +2065,7 @@ NamingScreen_SetCursorPos: @ 0x080E329C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E32D8: .4byte 0x02039C34
+_080E32D8: .4byte sNamingScreen
 _080E32DC: .4byte 0x00001E23
 _080E32E0: .4byte 0x020205AC
 	thumb_func_end NamingScreen_SetCursorPos
@@ -2088,7 +2088,7 @@ GetCursorPos: @ 0x080E32E4
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_080E3304: .4byte 0x02039C34
+_080E3304: .4byte sNamingScreen
 _080E3308: .4byte 0x00001E23
 _080E330C: .4byte 0x020205AC
 	thumb_func_end GetCursorPos
@@ -2143,7 +2143,7 @@ SetCursorInvisibility: @ 0x080E3320
 	bx r0
 	.align 2, 0
 _080E3368: .4byte 0x020205AC
-_080E336C: .4byte 0x02039C34
+_080E336C: .4byte sNamingScreen
 _080E3370: .4byte 0x00001E23
 _080E3374: .4byte 0xFFFFFF00
 	thumb_func_end SetCursorInvisibility
@@ -2180,7 +2180,7 @@ SetCursorFlashing: @ 0x080E3378
 	bx r0
 	.align 2, 0
 _080E33B0: .4byte 0x020205AC
-_080E33B4: .4byte 0x02039C34
+_080E33B4: .4byte sNamingScreen
 _080E33B8: .4byte 0x00001E23
 	thumb_func_end SetCursorFlashing
 
@@ -2202,7 +2202,7 @@ SquishCursor: @ 0x080E33BC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E33DC: .4byte 0x02039C34
+_080E33DC: .4byte sNamingScreen
 _080E33E0: .4byte 0x00001E23
 _080E33E4: .4byte 0x020205AC
 	thumb_func_end SquishCursor
@@ -2226,7 +2226,7 @@ IsCursorAnimFinished: @ 0x080E33E8
 	bx lr
 	.align 2, 0
 _080E3408: .4byte 0x020205AC
-_080E340C: .4byte 0x02039C34
+_080E340C: .4byte sNamingScreen
 _080E3410: .4byte 0x00001E23
 	thumb_func_end IsCursorAnimFinished
 
@@ -2342,7 +2342,7 @@ CreatePageSwitcherSprites: @ 0x080E344C
 	bx r0
 	.align 2, 0
 _080E34F0: .4byte sSpriteTemplate_PageSwapFrame
-_080E34F4: .4byte 0x02039C34
+_080E34F4: .4byte sNamingScreen
 _080E34F8: .4byte 0x00001E24
 _080E34FC: .4byte 0x020205AC
 _080E3500: .4byte sSubspriteTable_PageSwapFrame
@@ -2371,7 +2371,7 @@ StartPageSwapButtonAnim: @ 0x080E3510
 	strh r1, [r0, #0x30]
 	bx lr
 	.align 2, 0
-_080E3534: .4byte 0x02039C34
+_080E3534: .4byte sNamingScreen
 _080E3538: .4byte 0x00001E24
 _080E353C: .4byte 0x020205AC
 _080E3540: .4byte 0x00001E22
@@ -2437,7 +2437,7 @@ PageSwapSprite_Init: @ 0x080E356C
 	bx r1
 	.align 2, 0
 _080E35B4: .4byte 0x020205AC
-_080E35B8: .4byte 0x02039C34
+_080E35B8: .4byte sNamingScreen
 _080E35BC: .4byte 0x00001E22
 	thumb_func_end PageSwapSprite_Init
 
@@ -2743,7 +2743,7 @@ _080E3800:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3808: .4byte 0x02039C34
+_080E3808: .4byte sNamingScreen
 _080E380C: .4byte 0x00001E16
 _080E3810: .4byte sSpriteTemplate_InputArrow
 _080E3814: .4byte 0x020205AC
@@ -2773,7 +2773,7 @@ TaskDummy3: @ 0x080E383C
 	bx r0
 	.align 2, 0
 _080E3840: .4byte sNamingScreenIconFunctions
-_080E3844: .4byte 0x02039C34
+_080E3844: .4byte sNamingScreen
 _080E3848: .4byte 0x00001E28
 	thumb_func_end TaskDummy3
 
@@ -2820,7 +2820,7 @@ NamingScreen_CreatePlayerIcon: @ 0x080E3850
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E389C: .4byte 0x02039C34
+_080E389C: .4byte sNamingScreen
 _080E38A0: .4byte 0x00001E34
 _080E38A4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E38A8: .4byte 0x020205AC
@@ -2894,7 +2894,7 @@ NamingScreen_CreateMonIcon: @ 0x080E38EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3934: .4byte 0x02039C34
+_080E3934: .4byte sNamingScreen
 _080E3938: .4byte 0x00001E34
 _080E393C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E3940: .4byte 0x00001E38
@@ -3016,7 +3016,7 @@ _080E3A1E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E3A28: .4byte 0x02039C34
+_080E3A28: .4byte sNamingScreen
 _080E3A2C: .4byte 0x00001E10
 	thumb_func_end KeyboardKeyHandler_Character
 
@@ -3094,7 +3094,7 @@ _080E3AAA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E3AB0: .4byte 0x02039C34
+_080E3AB0: .4byte sNamingScreen
 _080E3AB4: .4byte 0x00001E10
 	thumb_func_end KeyboardKeyHandler_OK
 
@@ -3109,7 +3109,7 @@ SwapKeyboardPage: @ 0x080E3AB8
 	movs r0, #1
 	bx lr
 	.align 2, 0
-_080E3AC8: .4byte 0x02039C34
+_080E3AC8: .4byte sNamingScreen
 _080E3ACC: .4byte 0x00001E10
 	thumb_func_end SwapKeyboardPage
 
@@ -3501,7 +3501,7 @@ DrawNormalTextEntryBox: @ 0x080E3D50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3D98: .4byte 0x02039C34
+_080E3D98: .4byte sNamingScreen
 _080E3D9C: .4byte 0x00001E14
 _080E3DA0: .4byte 0x00001E28
 	thumb_func_end DrawNormalTextEntryBox
@@ -3557,7 +3557,7 @@ DrawMonTextEntryBox: @ 0x080E3DA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3E10: .4byte 0x02039C34
+_080E3E10: .4byte sNamingScreen
 _080E3E14: .4byte 0x00001E34
 _080E3E18: .4byte gSpeciesNames
 _080E3E1C: .4byte 0x00001E28
@@ -3585,7 +3585,7 @@ nullsub_10: @ 0x080E3E3C
 	bx r0
 	.align 2, 0
 _080E3E40: .4byte sNamingScreenDrawTextEntryBoxFuncs
-_080E3E44: .4byte 0x02039C34
+_080E3E44: .4byte sNamingScreen
 _080E3E48: .4byte 0x00001E2C
 	thumb_func_end nullsub_10
 
@@ -3611,7 +3611,7 @@ InputState_Disabled: @ 0x080E3E68
 	bx r0
 	.align 2, 0
 _080E3E6C: .4byte sNamingScreenDrawGenderIconFuncs
-_080E3E70: .4byte 0x02039C34
+_080E3E70: .4byte sNamingScreen
 _080E3E74: .4byte 0x00001E28
 	thumb_func_end InputState_Disabled
 
@@ -3667,7 +3667,7 @@ _080E3ECA:
 	bx r0
 	.align 2, 0
 _080E3ED4: .4byte gText_MaleSymbol
-_080E3ED8: .4byte 0x02039C34
+_080E3ED8: .4byte sNamingScreen
 _080E3EDC: .4byte 0x00001E36
 _080E3EE0: .4byte gText_FemaleSymbol
 _080E3EE4: .4byte 0x00001E13
@@ -3727,7 +3727,7 @@ _080E3F3C:
 	adds r0, r2, #0
 	b _080E3F6A
 	.align 2, 0
-_080E3F48: .4byte 0x02039C34
+_080E3F48: .4byte sNamingScreen
 _080E3F4C: .4byte 0x00001E28
 _080E3F50:
 	adds r0, r2, #1
@@ -3777,7 +3777,7 @@ _080E3F90:
 	lsrs r0, r1, #0x18
 	b _080E3FB2
 	.align 2, 0
-_080E3FA0: .4byte 0x02039C34
+_080E3FA0: .4byte sNamingScreen
 _080E3FA4: .4byte 0x00001E28
 _080E3FA8:
 	subs r0, r2, #1
@@ -3835,7 +3835,7 @@ _080E4006:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E4014: .4byte 0x02039C34
+_080E4014: .4byte sNamingScreen
 	thumb_func_end DeleteTextCharacter
 
 	thumb_func_start NamingScreen_AddTextCharacter
@@ -3896,7 +3896,7 @@ _080E405C:
 	movs r0, #1
 	b _080E409E
 	.align 2, 0
-_080E4094: .4byte 0x02039C34
+_080E4094: .4byte sNamingScreen
 _080E4098: .4byte 0x00001E28
 _080E409C:
 	movs r0, #0
@@ -3939,7 +3939,7 @@ _080E40CC:
 	strb r1, [r0]
 	b _080E40F6
 	.align 2, 0
-_080E40E0: .4byte 0x02039C34
+_080E40E0: .4byte sNamingScreen
 _080E40E4: .4byte sNamingScreenCharConversionFrom
 _080E40E8: .4byte sNamingScreenCharConversionTo
 _080E40EC:
@@ -3981,7 +3981,7 @@ TryAddDakutenToLastCharacter: @ 0x080E4110
 	movs r0, #0
 	b _080E4146
 	.align 2, 0
-_080E4138: .4byte 0x02039C34
+_080E4138: .4byte sNamingScreen
 _080E413C:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -4014,7 +4014,7 @@ TryAddHandakutenToLastCharacter: @ 0x080E414C
 	movs r0, #0
 	b _080E4182
 	.align 2, 0
-_080E4174: .4byte 0x02039C34
+_080E4174: .4byte sNamingScreen
 _080E4178:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -4046,7 +4046,7 @@ AddTextCharacter: @ 0x080E4188
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E41AC: .4byte 0x02039C34
+_080E41AC: .4byte sNamingScreen
 	thumb_func_end AddTextCharacter
 
 	thumb_func_start CanAddDakuten
@@ -4255,7 +4255,7 @@ _080E4302:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E4314: .4byte 0x02039C34
+_080E4314: .4byte sNamingScreen
 	thumb_func_end MainState_WaitPageSwap
 
 	thumb_func_start AddHandakutenToCharacterAt
@@ -4313,7 +4313,7 @@ _080E4364:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E4378: .4byte 0x02039C34
+_080E4378: .4byte sNamingScreen
 	thumb_func_end AddHandakutenToCharacterAt
 
 	thumb_func_start SaveInputText
@@ -4328,7 +4328,7 @@ SaveInputText: @ 0x080E437C
 	adds r5, r1, #0
 	b _080E43DC
 	.align 2, 0
-_080E4390: .4byte 0x02039C34
+_080E4390: .4byte sNamingScreen
 _080E4394: .4byte 0x00001E28
 _080E4398:
 	ldr r1, [r1]
@@ -4414,7 +4414,7 @@ choose_name_or_words_screen_load_bg_tile_patterns: @ 0x080E43EC
 	bx r0
 	.align 2, 0
 _080E443C: .4byte gNamingScreenMenu_Gfx
-_080E4440: .4byte 0x02039C34
+_080E4440: .4byte sNamingScreen
 _080E4444: .4byte 0x00001810
 _080E4448: .4byte sNamingScreenSpriteSheets
 _080E444C: .4byte sNamingScreenSpritePalettes
@@ -4610,7 +4610,7 @@ _080E45A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E45C0: .4byte 0x02039C34
+_080E45C0: .4byte sNamingScreen
 _080E45C4: .4byte 0x00001E28
 _080E45C8: .4byte 0x00001E13
 _080E45CC: .4byte gText_ExpandedPlaceholder_Empty
@@ -4695,7 +4695,7 @@ DrawKeyboardPageOnDeck: @ 0x080E4648
 	ldr r1, _080E4674
 	b _080E4682
 	.align 2, 0
-_080E4670: .4byte 0x02039C34
+_080E4670: .4byte sNamingScreen
 _080E4674: .4byte 0x00001E11
 _080E4678:
 	movs r6, #2
@@ -4739,7 +4739,7 @@ _080E4682:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E46D4: .4byte 0x02039C34
+_080E46D4: .4byte sNamingScreen
 _080E46D8: .4byte 0x00001E12
 _080E46DC: .4byte sNamingScreenNextKeyboardPageTilemaps
 _080E46E0: .4byte 0x00001E22
@@ -4788,7 +4788,7 @@ PrintControls: @ 0x080E46E4
 	bx r0
 	.align 2, 0
 _080E473C: .4byte sNamingScreenControlsTextColor
-_080E4740: .4byte 0x02039C34
+_080E4740: .4byte sNamingScreen
 _080E4744: .4byte 0x00001E15
 _080E4748: .4byte sText_NamingScreenControls
 	thumb_func_end PrintControls
@@ -4876,7 +4876,7 @@ VBlankCB_NamingScreen: @ 0x080E4788
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E47F8: .4byte 0x02039C34
+_080E47F8: .4byte sNamingScreen
 _080E47FC: .4byte 0x00001E18
 _080E4800: .4byte 0x00001E1A
 _080E4804: .4byte 0x0000FFFC

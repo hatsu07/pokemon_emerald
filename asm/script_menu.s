@@ -324,7 +324,7 @@ _080E1500:
 	movs r0, #1
 	b _080E153E
 	.align 2, 0
-_080E152C: .4byte 0x02039C30
+_080E152C: .4byte sProcessInputDelay
 _080E1530: .4byte Task_HandleMultichoiceInput
 _080E1534: .4byte sLinkServicesMultichoiceIds
 _080E1538: .4byte 0x03005B60
@@ -378,7 +378,7 @@ Task_HandleMultichoiceInput: @ 0x080E1568
 	.align 2, 0
 _080E1594: .4byte 0x03005B68
 _080E1598: .4byte gPaletteFade
-_080E159C: .4byte 0x02039C30
+_080E159C: .4byte sProcessInputDelay
 _080E15A0:
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]
@@ -1962,7 +1962,7 @@ InitMultichoiceNoWrap: @ 0x080E21F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E2238: .4byte 0x02039C30
+_080E2238: .4byte sProcessInputDelay
 _080E223C: .4byte Task_HandleMultichoiceInput
 _080E2240: .4byte 0x03005B60
 	thumb_func_end InitMultichoiceNoWrap
