@@ -17,8 +17,8 @@ InitStandardTextBoxWindows: @ 0x08196DC4
 	bx r0
 	.align 2, 0
 _08196DDC: .4byte gMenuData_085D7B28
-_08196DE0: .4byte 0x0203CA58
-_08196DE4: .4byte 0x0203CA59
+_08196DE0: .4byte sStartMenuWindowId
+_08196DE4: .4byte sMapNamePopupWindowId
 	thumb_func_end InitStandardTextBoxWindows
 
 	thumb_func_start FreeAllOverworldWindowBuffers
@@ -1317,7 +1317,7 @@ _081977FC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08197808: .4byte 0x0203CA58
+_08197808: .4byte sStartMenuWindowId
 	thumb_func_end AddStartMenuWindow
 
 	thumb_func_start GetStartMenuWindowId
@@ -1326,7 +1326,7 @@ GetStartMenuWindowId: @ 0x0819780C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_08197814: .4byte 0x0203CA58
+_08197814: .4byte sStartMenuWindowId
 	thumb_func_end GetStartMenuWindowId
 
 	thumb_func_start RemoveMapNamePopUpWindow
@@ -1344,7 +1344,7 @@ _0819782A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197830: .4byte 0x0203CA58
+_08197830: .4byte sStartMenuWindowId
 	thumb_func_end RemoveMapNamePopUpWindow
 
 	thumb_func_start GetDialogFrameBaseTileNum
@@ -1391,7 +1391,7 @@ _0819786C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08197878: .4byte 0x0203CA59
+_08197878: .4byte sMapNamePopupWindowId
 	thumb_func_end AddMapNamePopUpWindow
 
 	thumb_func_start GetMapNamePopUpWindowId
@@ -1400,7 +1400,7 @@ GetMapNamePopUpWindowId: @ 0x0819787C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_08197884: .4byte 0x0203CA59
+_08197884: .4byte sMapNamePopupWindowId
 	thumb_func_end GetMapNamePopUpWindowId
 
 	thumb_func_start RemoveStartMenuWindow
@@ -1418,7 +1418,7 @@ _0819789A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081978A0: .4byte 0x0203CA59
+_081978A0: .4byte sMapNamePopupWindowId
 	thumb_func_end RemoveStartMenuWindow
 
 	thumb_func_start AddTextPrinterWithCallbackForMessage
@@ -1519,8 +1519,8 @@ _0819795A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197960: .4byte 0x0203CA68
-_08197964: .4byte 0x0203CA6A
+_08197960: .4byte sMenuTileNum
+_08197964: .4byte sMenuPaletteNum
 _08197968: .4byte WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 	thumb_func_end DrawDialogFrameWithCustomTileAndPalette
 
@@ -1557,8 +1557,8 @@ _081979AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081979B0: .4byte 0x0203CA68
-_081979B4: .4byte 0x0203CA6A
+_081979B0: .4byte sMenuTileNum
+_081979B4: .4byte sMenuPaletteNum
 _081979B8: .4byte WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 	thumb_func_end DrawDialogFrameWithCustomTile
 
@@ -2058,8 +2058,8 @@ WindowFunc_DrawDialogFrameWithCustomTileAndPalette: @ 0x081979BC
 	adds r1, r1, r2
 	b _08197E00
 	.align 2, 0
-_08197DD0: .4byte 0x0203CA68
-_08197DD4: .4byte 0x0203CA6A
+_08197DD0: .4byte sMenuTileNum
+_08197DD4: .4byte sMenuPaletteNum
 _08197DD8: .4byte 0x0000040B
 _08197DDC: .4byte 0x00000807
 _08197DE0: .4byte 0x0000080D
@@ -2262,8 +2262,8 @@ _08197F7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197F80: .4byte 0x0203CA68
-_08197F84: .4byte 0x0203CA6A
+_08197F80: .4byte sMenuTileNum
+_08197F84: .4byte sMenuPaletteNum
 _08197F88: .4byte WindowFunc_DrawStdFrameWithCustomTileAndPalette
 	thumb_func_end DrawStdFrameWithCustomTileAndPalette
 
@@ -2300,8 +2300,8 @@ _08197FCA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197FD0: .4byte 0x0203CA68
-_08197FD4: .4byte 0x0203CA6A
+_08197FD0: .4byte sMenuTileNum
+_08197FD4: .4byte sMenuPaletteNum
 _08197FD8: .4byte WindowFunc_DrawStdFrameWithCustomTileAndPalette
 	thumb_func_end DrawStdFrameWithCustomTile
 
@@ -2467,8 +2467,8 @@ WindowFunc_DrawStdFrameWithCustomTileAndPalette: @ 0x08197FDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819812C: .4byte 0x0203CA68
-_08198130: .4byte 0x0203CA6A
+_0819812C: .4byte sMenuTileNum
+_08198130: .4byte sMenuPaletteNum
 	thumb_func_end WindowFunc_DrawStdFrameWithCustomTileAndPalette
 
 	thumb_func_start ClearStdWindowAndFrameToTransparent
@@ -2591,7 +2591,7 @@ _081981EE:
 	movs r5, #0xf0
 	b _08198220
 	.align 2, 0
-_08198218: .4byte 0x0203CA6C
+_08198218: .4byte sHofPCTopBarWindowId
 _0819821C:
 	lsls r0, r5, #0x1c
 	lsrs r5, r0, #0x18
@@ -2610,7 +2610,7 @@ _08198220:
 	bx r1
 	.align 2, 0
 _0819823C: .4byte gMenuData_085D7B48
-_08198240: .4byte 0x0203CA6C
+_08198240: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_AddWindow
 
 	thumb_func_start HofPCTopBar_Print
@@ -2692,7 +2692,7 @@ _081982D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081982E0: .4byte 0x0203CA6C
+_081982E0: .4byte sHofPCTopBarWindowId
 _081982E4: .4byte gMenuData_085D7B68
 	thumb_func_end HofPCTopBar_Print
 
@@ -2725,7 +2725,7 @@ HofPCTopBar_PrintPair: @ 0x081982E8
 	adds r1, r0, #0
 	b _08198326
 	.align 2, 0
-_0819831C: .4byte 0x0203CA6C
+_0819831C: .4byte sHofPCTopBarWindowId
 _08198320:
 	add r1, sp, #0x14
 	movs r0, #0xf
@@ -2818,7 +2818,7 @@ _081983C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081983D8: .4byte 0x0203CA6C
+_081983D8: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_PrintPair
 
 	thumb_func_start HofPCTopBar_CopyToVram
@@ -2834,7 +2834,7 @@ _081983EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081983F0: .4byte 0x0203CA6C
+_081983F0: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_CopyToVram
 
 	thumb_func_start HofPCTopBar_Clear
@@ -2854,7 +2854,7 @@ _0819840C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08198414: .4byte 0x0203CA6C
+_08198414: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_Clear
 
 	thumb_func_start HofPCTopBar_RemoveWindow
@@ -2880,7 +2880,7 @@ _08198440:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08198448: .4byte 0x0203CA6C
+_08198448: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_RemoveWindow
 
 	thumb_func_start InitMenu
@@ -2921,7 +2921,7 @@ _0819848C:
 	strb r6, [r5, #2]
 	b _08198496
 	.align 2, 0
-_08198490: .4byte 0x0203CA5C
+_08198490: .4byte sMenuState
 _08198494:
 	strb r7, [r5, #2]
 _08198496:
@@ -2935,7 +2935,7 @@ _08198496:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081984AC: .4byte 0x0203CA5C
+_081984AC: .4byte sMenuState
 	thumb_func_end InitMenu
 
 	thumb_func_start InitMenuNormal
@@ -3093,7 +3093,7 @@ RedrawMenuCursor: @ 0x0819854C
 	bx r0
 	.align 2, 0
 _081985E0: .4byte gMenuData_085D7B6C
-_081985E4: .4byte 0x0203CA5C
+_081985E4: .4byte sMenuState
 	thumb_func_end RedrawMenuCursor
 
 	thumb_func_start Menu_MoveCursor
@@ -3114,7 +3114,7 @@ Menu_MoveCursor: @ 0x081985E8
 	ldrb r0, [r4, #4]
 	b _0819861A
 	.align 2, 0
-_08198608: .4byte 0x0203CA5C
+_08198608: .4byte sMenuState
 _0819860C:
 	movs r0, #4
 	ldrsb r0, [r4, r0]
@@ -3153,7 +3153,7 @@ Menu_MoveCursorNoWrapAround: @ 0x0819862C
 	ldrb r0, [r4, #3]
 	b _0819865E
 	.align 2, 0
-_0819864C: .4byte 0x0203CA5C
+_0819864C: .4byte sMenuState
 _08198650:
 	movs r0, #4
 	ldrsb r0, [r4, r0]
@@ -3180,7 +3180,7 @@ Menu_GetCursorPos: @ 0x08198670
 	ldrb r0, [r0, #2]
 	bx lr
 	.align 2, 0
-_08198678: .4byte 0x0203CA5C
+_08198678: .4byte sMenuState
 	thumb_func_end Menu_GetCursorPos
 
 	thumb_func_start Menu_ProcessInput
@@ -3204,7 +3204,7 @@ _08198698:
 	b _081986E2
 	.align 2, 0
 _081986A0: .4byte 0x03002360
-_081986A4: .4byte 0x0203CA5C
+_081986A4: .4byte sMenuState
 _081986A8:
 	movs r0, #2
 	ands r0, r1
@@ -3264,7 +3264,7 @@ _08198708:
 	ldrsb r0, [r4, r0]
 	b _08198760
 	.align 2, 0
-_08198710: .4byte 0x0203CA5C
+_08198710: .4byte sMenuState
 _08198714: .4byte 0x03002360
 _08198718:
 	movs r0, #2
@@ -3332,7 +3332,7 @@ _08198784:
 	b _081987CC
 	.align 2, 0
 _0819878C: .4byte 0x03002360
-_08198790: .4byte 0x0203CA5C
+_08198790: .4byte sMenuState
 _08198794:
 	movs r0, #2
 	ands r0, r1
@@ -3392,7 +3392,7 @@ _081987F4:
 	ldrsb r0, [r4, r0]
 	b _0819884A
 	.align 2, 0
-_081987FC: .4byte 0x0203CA5C
+_081987FC: .4byte sMenuState
 _08198800: .4byte 0x03002360
 _08198804:
 	movs r0, #2
@@ -4077,7 +4077,7 @@ CreateYesNoMenu: @ 0x08198C08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08198D3C: .4byte 0x0203CA6B
+_08198D3C: .4byte sYesNoWindowId
 _08198D40: .4byte gText_YesNo
 	thumb_func_end CreateYesNoMenu
 
@@ -4134,7 +4134,7 @@ EraseYesNoWindow: @ 0x08198D88
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08198DA0: .4byte 0x0203CA6B
+_08198DA0: .4byte sYesNoWindowId
 	thumb_func_end EraseYesNoWindow
 
 	thumb_func_start PrintMenuActionGridText
@@ -4548,7 +4548,7 @@ _081990BC:
 	strb r6, [r5, #2]
 	b _081990C6
 	.align 2, 0
-_081990C0: .4byte 0x0203CA5C
+_081990C0: .4byte sMenuState
 _081990C4:
 	strb r7, [r5, #2]
 _081990C6:
@@ -4565,7 +4565,7 @@ _081990C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081990E0: .4byte 0x0203CA5C
+_081990E0: .4byte sMenuState
 	thumb_func_end InitMenuGrid
 
 	thumb_func_start InitMenuGridDefaultCursorHeight
@@ -4742,7 +4742,7 @@ MoveMenuGridCursor: @ 0x08199170
 	bx r0
 	.align 2, 0
 _08199248: .4byte gMenuData_085D7B6C
-_0819924C: .4byte 0x0203CA5C
+_0819924C: .4byte sMenuState
 	thumb_func_end MoveMenuGridCursor
 
 	thumb_func_start ChangeMenuGridCursorPosition
@@ -4776,7 +4776,7 @@ ChangeMenuGridCursorPosition: @ 0x08199250
 	add r0, r8
 	b _081992A4
 	.align 2, 0
-_0819928C: .4byte 0x0203CA5C
+_0819928C: .4byte sMenuState
 _08199290:
 	cmp r0, r4
 	blt _081992A0
@@ -4913,7 +4913,7 @@ _08199374:
 	bl MoveMenuGridCursor
 	b _08199392
 	.align 2, 0
-_0819938C: .4byte 0x0203CA5C
+_0819938C: .4byte sMenuState
 _08199390:
 	strb r7, [r5, #2]
 _08199392:
@@ -4944,7 +4944,7 @@ Menu_ProcessGridInput_NoSoundLimit: @ 0x081993A0
 	b _08199448
 	.align 2, 0
 _081993C0: .4byte 0x03002360
-_081993C4: .4byte 0x0203CA5C
+_081993C4: .4byte sMenuState
 _081993C8:
 	movs r0, #2
 	ands r0, r1
@@ -5036,7 +5036,7 @@ Menu_ProcessInputGridLayout: @ 0x08199450
 	ldrsb r0, [r5, r0]
 	b _081994EE
 	.align 2, 0
-_08199470: .4byte 0x0203CA5C
+_08199470: .4byte sMenuState
 _08199474: .4byte 0x03002360
 _08199478:
 	movs r0, #2
@@ -5127,7 +5127,7 @@ Menu_ProcessGridInputRepeat_NoSoundLimit: @ 0x081994F4
 	b _08199598
 	.align 2, 0
 _08199514: .4byte 0x03002360
-_08199518: .4byte 0x0203CA5C
+_08199518: .4byte sMenuState
 _0819951C:
 	movs r0, #2
 	ands r0, r1
@@ -5217,7 +5217,7 @@ Menu_ProcessGridInputRepeat: @ 0x081995A0
 	ldrsb r0, [r6, r0]
 	b _0819963A
 	.align 2, 0
-_081995C0: .4byte 0x0203CA5C
+_081995C0: .4byte sMenuState
 _081995C4: .4byte 0x03002360
 _081995C8:
 	movs r0, #2
@@ -5298,7 +5298,7 @@ clear_scheduled_bg_copies_to_vram: @ 0x08199640
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08199650: .4byte 0x0203CA70
+_08199650: .4byte sScheduledBgCopiesToVram
 	thumb_func_end clear_scheduled_bg_copies_to_vram
 
 	thumb_func_start ScheduleBgCopyTilemapToVram
@@ -5311,7 +5311,7 @@ ScheduleBgCopyTilemapToVram: @ 0x08199654
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_08199664: .4byte 0x0203CA70
+_08199664: .4byte sScheduledBgCopiesToVram
 	thumb_func_end ScheduleBgCopyTilemapToVram
 
 	thumb_func_start do_scheduled_bg_tilemap_copies_to_vram
@@ -5354,7 +5354,7 @@ _081996AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081996B4: .4byte 0x0203CA70
+_081996B4: .4byte sScheduledBgCopiesToVram
 	thumb_func_end do_scheduled_bg_tilemap_copies_to_vram
 
 	thumb_func_start reset_temp_tile_data_buffers
@@ -5375,8 +5375,8 @@ _081996C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081996D4: .4byte 0x0203CA74
-_081996D8: .4byte 0x0203CA78
+_081996D4: .4byte sTempTileDataBufferIdx
+_081996D8: .4byte sTempTileDataBuffer
 	thumb_func_end reset_temp_tile_data_buffers
 
 	thumb_func_start free_temp_tile_data_buffers_if_possible
@@ -5413,8 +5413,8 @@ _08199714:
 	movs r0, #0
 	b _08199722
 	.align 2, 0
-_08199718: .4byte 0x0203CA74
-_0819971C: .4byte 0x0203CA78
+_08199718: .4byte sTempTileDataBufferIdx
+_0819971C: .4byte sTempTileDataBuffer
 _08199720:
 	movs r0, #1
 _08199722:
@@ -5474,8 +5474,8 @@ _08199784:
 	adds r0, r4, #0
 	b _08199792
 	.align 2, 0
-_08199788: .4byte 0x0203CA74
-_0819978C: .4byte 0x0203CA78
+_08199788: .4byte sTempTileDataBufferIdx
+_0819978C: .4byte sTempTileDataBuffer
 _08199790:
 	movs r0, #0
 _08199792:
