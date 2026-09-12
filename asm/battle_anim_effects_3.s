@@ -1806,7 +1806,7 @@ _0815ADCA:
 	ldr r0, _0815ADD8
 	b _0815ADDE
 	.align 2, 0
-_0815ADD4: .4byte 0x020388C8
+_0815ADD4: .4byte gScanlineEffectRegBuffers
 _0815ADD8: .4byte 0x04000014
 _0815ADDC:
 	ldr r0, _0815AE08
@@ -1986,8 +1986,8 @@ _0815AF1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815AF24: .4byte 0x020388C8
-_0815AF28: .4byte 0x020397C8
+_0815AF24: .4byte gScanlineEffectRegBuffers
+_0815AF28: .4byte gScanlineEffect
 	thumb_func_end RapinSpinMonElevation_Step
 
 	thumb_func_start AnimTask_TormentAttacker
@@ -6515,7 +6515,7 @@ _0815D2B8: .4byte 0x04000018
 _0815D2BC: .4byte 0x00003F44
 _0815D2C0: .4byte gBattle_BG2_X
 _0815D2C4: .4byte gBattle_BG2_Y
-_0815D2C8: .4byte 0x020388C8
+_0815D2C8: .4byte gScanlineEffectRegBuffers
 _0815D2CC: .4byte 0xA6600001
 _0815D2D0: .4byte AnimTask_AcidArmorStep
 	thumb_func_end AnimTask_AcidArmor
@@ -6772,8 +6772,8 @@ _0815D496:
 	strh r0, [r6, #0xe]
 	b _0815D4D6
 	.align 2, 0
-_0815D4C0: .4byte 0x020397C8
-_0815D4C4: .4byte 0x020388C8
+_0815D4C0: .4byte gScanlineEffect
+_0815D4C4: .4byte gScanlineEffectRegBuffers
 _0815D4C8: .4byte gSineTable
 _0815D4CC: .4byte 0xFFFF0000
 _0815D4D0:
@@ -6821,7 +6821,7 @@ _0815D508:
 	strh r0, [r6, #0xc]
 	b _0815D56A
 	.align 2, 0
-_0815D524: .4byte 0x020397C8
+_0815D524: .4byte gScanlineEffect
 _0815D528:
 	ldrh r0, [r6, #0xc]
 	adds r0, #1

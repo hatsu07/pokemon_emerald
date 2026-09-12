@@ -2341,7 +2341,7 @@ SetMenuOptionGlow: @ 0x081CA1E8
 	bx r0
 	.align 2, 0
 _081CA274: .4byte sPokenavMenuOptionLabelGfx
-_081CA278: .4byte 0x020388C8
+_081CA278: .4byte gScanlineEffectRegBuffers
 _081CA27C: .4byte 0x010000A0
 _081CA280: .4byte 0x000072F0
 _081CA284: .4byte 0x01000010

@@ -3099,7 +3099,7 @@ _0801F36A:
 	bx r0
 	.align 2, 0
 _0801F37C: .4byte sDisplayWork
-_0801F380: .4byte 0x020397C8
+_0801F380: .4byte gScanlineEffect
 	thumb_func_end FreeDisplay
 
 	thumb_func_start ResetDisplayStateData
@@ -5385,7 +5385,7 @@ InitScanlineEffect: @ 0x0802048C
 _080204C8: .4byte 0xA2600001
 _080204CC: .4byte 0x04000014
 _080204D0: .4byte sDisplayWork
-_080204D4: .4byte 0x020388C8
+_080204D4: .4byte gScanlineEffectRegBuffers
 _080204D8: .4byte 0x010003C0
 	thumb_func_end InitScanlineEffect
 
@@ -5426,8 +5426,8 @@ UpdateSlidingKeyboard: @ 0x080204DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020524: .4byte 0x020397C8
-_08020528: .4byte 0x020388C8
+_08020524: .4byte gScanlineEffect
+_08020528: .4byte gScanlineEffectRegBuffers
 _0802052C: .4byte 0x01000090
 _08020530: .4byte 0x01000010
 	thumb_func_end UpdateSlidingKeyboard
@@ -5485,7 +5485,7 @@ FinishSlidingKeyboard: @ 0x08020534
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080205A0: .4byte 0x020388C8
+_080205A0: .4byte gScanlineEffectRegBuffers
 _080205A4: .4byte 0x01000090
 _080205A8: .4byte 0x01000010
 	thumb_func_end FinishSlidingKeyboard

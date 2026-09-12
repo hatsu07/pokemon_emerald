@@ -628,7 +628,7 @@ _08113CF0: .4byte 0x04000018
 _08113CF4: .4byte gBattle_BG2_X
 _08113CF8: .4byte 0xA2600001
 _08113CFC: .4byte gBattleAnimAttacker
-_08113D00: .4byte 0x020388C8
+_08113D00: .4byte gScanlineEffectRegBuffers
 _08113D04: .4byte AnimTask_DragonDanceWaver_Step
 	thumb_func_end AnimTask_DragonDanceWaver
 
@@ -720,7 +720,7 @@ _08113D9E:
 	strh r0, [r2, #8]
 	b _08113DBE
 	.align 2, 0
-_08113DB4: .4byte 0x020397C8
+_08113DB4: .4byte gScanlineEffect
 .LAnimTask_DragonDanceWaver_Step_Case4:
 	adds r0, r3, #0
 	bl DestroyAnimVisualTask
@@ -788,9 +788,9 @@ _08113E1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113E30: .4byte 0x020388C8
+_08113E30: .4byte gScanlineEffectRegBuffers
 _08113E34: .4byte gSineTable
-_08113E38: .4byte 0x020397C8
+_08113E38: .4byte gScanlineEffect
 	thumb_func_end UpdateDragonDanceScanlineEffect
 
 	thumb_func_start AnimOverheatFlame

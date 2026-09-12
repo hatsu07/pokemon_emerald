@@ -31,7 +31,7 @@ _080C1CEC:
 	.align 2, 0
 _080C1CF0: .4byte 0x02039988
 _080C1CF4: .4byte 0x040000D4
-_080C1CF8: .4byte 0x020388C8
+_080C1CF8: .4byte gScanlineEffectRegBuffers
 _080C1CFC: .4byte 0x800000A0
 	thumb_func_end VblankCb_TrainerCard
 
@@ -61,7 +61,7 @@ HblankCb_TrainerCard: @ 0x080C1D00
 	bx r0
 	.align 2, 0
 _080C1D2C: .4byte 0x04000208
-_080C1D30: .4byte 0x020388C8
+_080C1D30: .4byte gScanlineEffectRegBuffers
 _080C1D34: .4byte 0x04000006
 _080C1D38: .4byte 0x04000012
 	thumb_func_end HblankCb_TrainerCard
@@ -4691,7 +4691,7 @@ _080C42F0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C4308: .4byte 0x020388C8
+_080C4308: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Task_BeginCardFlip
 
 	thumb_func_start Task_AnimateCardFlipDown
@@ -4849,7 +4849,7 @@ _080C441A:
 _080C442C: .4byte 0x02039988
 _080C4430: .4byte 0x00007C94
 _080C4434: .4byte 0xFFFF0000
-_080C4438: .4byte 0x020388C8
+_080C4438: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Task_AnimateCardFlipDown
 
 	thumb_func_start Task_DrawFlippedCardSide
@@ -5188,7 +5188,7 @@ _080C46C0:
 _080C46D4: .4byte 0x02039988
 _080C46D8: .4byte 0x00007C94
 _080C46DC: .4byte 0xFFFF0000
-_080C46E0: .4byte 0x020388C8
+_080C46E0: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Task_AnimateCardFlipUp
 
 	thumb_func_start Task_EndCardFlip

@@ -1293,7 +1293,7 @@ Task_DuoFightAnim: @ 0x081D6A70
 	b _081D6B2A
 	.align 2, 0
 _081D6AE8: .4byte 0x03005B68
-_081D6AEC: .4byte 0x020388C8
+_081D6AEC: .4byte gScanlineEffectRegBuffers
 _081D6AF0: .4byte 0x010003C0
 _081D6AF4: .4byte gRayquazaSceneScanlineParams_DuoFight_Clouds
 _081D6AF8: .4byte Task_DuoFight_AnimateClouds
@@ -1375,7 +1375,7 @@ _081D6B80:
 	.align 2, 0
 _081D6B9C: .4byte 0x03005B68
 _081D6BA0: .4byte 0x0203CC2C
-_081D6BA4: .4byte 0x020388C8
+_081D6BA4: .4byte gScanlineEffectRegBuffers
 _081D6BA8:
 	cmp r1, #0x3f
 	bgt _081D6BBC

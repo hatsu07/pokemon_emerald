@@ -1528,7 +1528,7 @@ _081129FE:
 	lsls r1, r1, #2
 	b _08112A24
 	.align 2, 0
-_08112A1C: .4byte 0x020397C8
+_08112A1C: .4byte gScanlineEffect
 _08112A20:
 	movs r1, #0x80
 	lsls r1, r1, #3

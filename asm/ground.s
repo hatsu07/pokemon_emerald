@@ -638,7 +638,7 @@ _081156CE:
 	strh r0, [r4, #8]
 	b _081156FA
 	.align 2, 0
-_081156D8: .4byte 0x020397C8
+_081156D8: .4byte gScanlineEffect
 .LAnimTask_DigBounceMovement_Case4:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
@@ -932,7 +932,7 @@ _08115912:
 	b _0811592A
 	.align 2, 0
 _0811591C: .4byte 0x020205AC
-_08115920: .4byte 0x020397C8
+_08115920: .4byte gScanlineEffect
 .LAnimTask_DigRiseUpFromHole_Case4:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
@@ -1040,7 +1040,7 @@ _081159BE:
 	.align 2, 0
 _081159E0: .4byte gBattle_BG2_X
 _081159E4: .4byte 0x04000018
-_081159E8: .4byte 0x020388C8
+_081159E8: .4byte gScanlineEffectRegBuffers
 _081159EC: .4byte 0xA2600001
 	thumb_func_end SetDigScanlineEffect
 

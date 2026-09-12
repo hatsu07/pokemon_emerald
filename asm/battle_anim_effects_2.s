@@ -3483,7 +3483,7 @@ _0810576A:
 	.align 2, 0
 _08105790: .4byte gBattle_BG2_X
 _08105794: .4byte 0x04000018
-_08105798: .4byte 0x020388C8
+_08105798: .4byte gScanlineEffectRegBuffers
 _0810579C: .4byte 0xA2600001
 _081057A0: .4byte AnimTask_SketchDrawMon_Step
 	thumb_func_end AnimTask_SketchDrawMon
@@ -3593,8 +3593,8 @@ _0810585E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08105864: .4byte 0x020388C8
-_08105868: .4byte 0x020397C8
+_08105864: .4byte gScanlineEffectRegBuffers
+_08105868: .4byte gScanlineEffect
 	thumb_func_end AnimTask_SketchDrawMon_Step
 
 	thumb_func_start AnimPencil

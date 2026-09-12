@@ -11761,7 +11761,7 @@ _08194466:
 	bx r0
 	.align 2, 0
 _08194478: .4byte 0x03005B60
-_0819447C: .4byte 0x020388C8
+_0819447C: .4byte gScanlineEffectRegBuffers
 _08194480: .4byte 0x00001F0A
 _08194484: .4byte gBattleDomeTourneyTreeScanlineEffectParams
 _08194488: .4byte 0x00001F09

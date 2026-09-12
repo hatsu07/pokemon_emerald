@@ -1638,7 +1638,7 @@ _0810868A:
 	ldrh r0, [r4, #0xa]
 	b _081086CA
 	.align 2, 0
-_081086AC: .4byte 0x020388C8
+_081086AC: .4byte gScanlineEffectRegBuffers
 _081086B0: .4byte 0x0000FFFF
 _081086B4:
 	lsls r0, r3, #0x10
@@ -1782,8 +1782,8 @@ _0810879E:
 	ble _0810879E
 	b _08108872
 	.align 2, 0
-_081087C0: .4byte 0x020388C8
-_081087C4: .4byte 0x020397C8
+_081087C0: .4byte gScanlineEffectRegBuffers
+_081087C4: .4byte gScanlineEffect
 _081087C8:
 	movs r3, #0
 	movs r1, #0x10
@@ -1880,8 +1880,8 @@ _08108872:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810887C: .4byte 0x020388C8
-_08108880: .4byte 0x020397C8
+_0810887C: .4byte gScanlineEffectRegBuffers
+_08108880: .4byte gScanlineEffect
 	thumb_func_end AnimTask_SurfWaveScanlineEffect
 
 	thumb_func_start AnimSmallDriftingBubbles

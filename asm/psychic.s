@@ -1714,7 +1714,7 @@ _0811074A:
 	.align 2, 0
 _08110770: .4byte gBattle_BG2_X
 _08110774: .4byte 0x04000018
-_08110778: .4byte 0x020388C8
+_08110778: .4byte gScanlineEffectRegBuffers
 _0811077C: .4byte 0xA2600001
 _08110780: .4byte AnimTask_ExtrasensoryDistortion_Step
 	thumb_func_end AnimTask_ExtrasensoryDistortion
@@ -1787,7 +1787,7 @@ _081107D8:
 	b _08110814
 	.align 2, 0
 _08110800: .4byte gSineTable
-_08110804: .4byte 0x020388C8
+_08110804: .4byte gScanlineEffectRegBuffers
 _08110808:
 	cmp r3, #0
 	bge _08110818
@@ -1845,7 +1845,7 @@ _08110864:
 	strh r0, [r5, #8]
 	b _08110876
 	.align 2, 0
-_0811086C: .4byte 0x020397C8
+_0811086C: .4byte gScanlineEffect
 _08110870:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask

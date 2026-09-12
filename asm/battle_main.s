@@ -223,7 +223,7 @@ _08036792:
 	.align 2, 0
 _0803679C: .4byte gBattle_WIN0V
 _080367A0: .4byte 0x00005051
-_080367A4: .4byte 0x020388C8
+_080367A4: .4byte gScanlineEffectRegBuffers
 _080367A8: .4byte sIntroScanlineParams16Bit
 _080367AC: .4byte 0x0000FF10
 _080367B0: .4byte gBattle_BG0_X
@@ -3351,7 +3351,7 @@ FreeRestoreBattleData: @ 0x08038178
 	.align 2, 0
 _080381B0: .4byte 0x03002360
 _080381B4: .4byte 0x03005A60
-_080381B8: .4byte 0x020397C8
+_080381B8: .4byte gScanlineEffect
 _080381BC: .4byte 0x00000439
 	thumb_func_end FreeRestoreBattleData
 
@@ -4584,7 +4584,7 @@ _08038B74: .4byte 0x05006000
 _08038B78: .4byte 0x00005051
 _08038B7C: .4byte gBattle_WIN0H
 _08038B80: .4byte gBattle_WIN0V
-_08038B84: .4byte 0x020388C8
+_08038B84: .4byte gScanlineEffectRegBuffers
 _08038B88: .4byte 0x0000FF10
 _08038B8C: .4byte gBattle_BG0_X
 _08038B90: .4byte gBattle_BG0_Y

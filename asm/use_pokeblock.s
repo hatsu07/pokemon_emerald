@@ -1213,7 +1213,7 @@ _08166A56:
 	strb r0, [r1]
 	b _08166B24
 	.align 2, 0
-_08166A64: .4byte 0x020397C8
+_08166A64: .4byte gScanlineEffect
 _08166A68:
 	ldr r0, [r0, #4]
 	bl SetMainCallback2

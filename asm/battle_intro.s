@@ -626,8 +626,8 @@ _08118D50: .4byte gBattle_BG1_Y
 _08118D54: .4byte 0x0000FFC8
 _08118D58: .4byte gBattle_WIN0V
 _08118D5C: .4byte 0xFFFFFC04
-_08118D60: .4byte 0x020397C8
-_08118D64: .4byte 0x020388C8
+_08118D60: .4byte gScanlineEffect
+_08118D64: .4byte gScanlineEffectRegBuffers
 _08118D68: .4byte 0x03005B60
 _08118D6C: .4byte 0x0600E000
 _08118D70: .4byte 0x05000200
@@ -998,8 +998,8 @@ _08118FF4:
 _08119048: .4byte gBattle_WIN0V
 _0811904C: .4byte 0xFFFFFC04
 _08119050: .4byte 0x03005B60
-_08119054: .4byte 0x020397C8
-_08119058: .4byte 0x020388C8
+_08119054: .4byte gScanlineEffect
+_08119058: .4byte gScanlineEffectRegBuffers
 _0811905C: .4byte 0x0600E000
 _08119060: .4byte 0x05000200
 .LBattleIntroSlide2_Case4:
@@ -1305,8 +1305,8 @@ _0811926E:
 	.align 2, 0
 _081192C4: .4byte gBattle_WIN0V
 _081192C8: .4byte 0xFFFFFC04
-_081192CC: .4byte 0x020397C8
-_081192D0: .4byte 0x020388C8
+_081192CC: .4byte gScanlineEffect
+_081192D0: .4byte gScanlineEffectRegBuffers
 _081192D4: .4byte 0x03005B60
 _081192D8: .4byte 0x0600E000
 _081192DC: .4byte 0x05000200
@@ -1652,8 +1652,8 @@ _08119548:
 	.align 2, 0
 _08119590: .4byte gBattle_WIN0V
 _08119594: .4byte 0xFFFFFC04
-_08119598: .4byte 0x020397C8
-_0811959C: .4byte 0x020388C8
+_08119598: .4byte gScanlineEffect
+_0811959C: .4byte gScanlineEffectRegBuffers
 _081195A0: .4byte 0x03005B60
 .LBattleIntroSlideLink_Case4:
 	adds r0, r6, #0
@@ -1933,7 +1933,7 @@ _081197E4: .4byte gBattle_WIN0V
 _081197E8: .4byte 0x0600E000
 _081197EC: .4byte 0x05000800
 _081197F0: .4byte 0x0000BFFF
-_081197F4: .4byte 0x020397C8
+_081197F4: .4byte gScanlineEffect
 _081197F8: .4byte 0x03005B60
 .LBattleIntroSlidePartner_Case5:
 	adds r0, r4, #0

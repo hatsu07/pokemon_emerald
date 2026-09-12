@@ -850,7 +850,7 @@ _0811458C: .4byte 0x00003F44
 _08114590: .4byte 0x0400001A
 _08114594: .4byte gBattle_BG1_X
 _08114598: .4byte 0xA2600001
-_0811459C: .4byte 0x020388C8
+_0811459C: .4byte gScanlineEffectRegBuffers
 _081145A0: .4byte 0x00003F3F
 _081145A4: .4byte gBattle_WIN0H
 _081145A8: .4byte gBattle_WIN0V
@@ -992,7 +992,7 @@ _081146AE:
 	strh r0, [r4, #8]
 	b _081146C2
 	.align 2, 0
-_081146B8: .4byte 0x020397C8
+_081146B8: .4byte gScanlineEffect
 .LAnimTask_MoveAttackerMementoShadow_Step_Case4:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
@@ -1226,7 +1226,7 @@ _08114894:
 	b _081148F6
 	.align 2, 0
 _0811489C: .4byte 0x0400001A
-_081148A0: .4byte 0x020388C8
+_081148A0: .4byte gScanlineEffectRegBuffers
 _081148A4: .4byte 0xA2600001
 .LAnimTask_MoveTargetMementoShadow_Case4:
 	movs r1, #0xe
@@ -1448,7 +1448,7 @@ _08114A54:
 	strh r0, [r4, #8]
 	b _08114A82
 	.align 2, 0
-_08114A5C: .4byte 0x020397C8
+_08114A5C: .4byte gScanlineEffect
 .LAnimTask_MoveTargetMementoShadow_Step_Case4:
 	ldr r0, _08114A88
 	movs r1, #0
@@ -1600,8 +1600,8 @@ _08114B6E:
 	blt _08114B56
 	b _08114BB6
 	.align 2, 0
-_08114B80: .4byte 0x020388C8
-_08114B84: .4byte 0x020397C8
+_08114B80: .4byte gScanlineEffectRegBuffers
+_08114B84: .4byte gScanlineEffect
 _08114B88:
 	movs r1, #0x1c
 	ldrsh r0, [r6, r1]
@@ -1634,7 +1634,7 @@ _08114BB6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08114BC0: .4byte 0x020388C8
+_08114BC0: .4byte gScanlineEffectRegBuffers
 	thumb_func_end DoMementoShadowEffect
 
 	thumb_func_start SetAllBattlersSpritePriority

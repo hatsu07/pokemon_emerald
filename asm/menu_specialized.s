@@ -667,7 +667,7 @@ _081D1806:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D1818: .4byte 0x020388C8
+_081D1818: .4byte gScanlineEffectRegBuffers
 _081D181C: .4byte 0x0000FFFF
 _081D1820: .4byte 0x0000024A
 	thumb_func_end ConditionGraph_Draw

@@ -2598,7 +2598,7 @@ _0816DF5A:
 _0816DF64: .4byte gPaletteFade
 _0816DF68: .4byte 0x03005B60
 _0816DF6C: .4byte Task_IntroLoadKyogreScene
-_0816DF70: .4byte 0x020397C8
+_0816DF70: .4byte gScanlineEffect
 	thumb_func_end Task_IntroGroudonScene
 
 	thumb_func_start CreateGroudonRockSprites
@@ -3260,7 +3260,7 @@ _0816E4A0:
 _0816E4A8: .4byte gPaletteFade
 _0816E4AC: .4byte 0x03005B60
 _0816E4B0: .4byte Task_IntroLoadClouds1
-_0816E4B4: .4byte 0x020397C8
+_0816E4B4: .4byte gScanlineEffect
 	thumb_func_end Task_IntroKyogreScene
 
 	thumb_func_start CreateKyogreBubbleSprites_0

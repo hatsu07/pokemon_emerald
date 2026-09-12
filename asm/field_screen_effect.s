@@ -1861,8 +1861,8 @@ _080AF732:
 	strh r0, [r4]
 	b _080AF7C2
 	.align 2, 0
-_080AF758: .4byte 0x020397C8
-_080AF75C: .4byte 0x020388C8
+_080AF758: .4byte gScanlineEffect
+_080AF75C: .4byte gScanlineEffectRegBuffers
 _080AF760:
 	ldr r0, _080AF7A8
 	ldrb r1, [r0, #0x14]
@@ -1899,8 +1899,8 @@ _080AF760:
 	strh r0, [r4]
 	b _080AF7C2
 	.align 2, 0
-_080AF7A8: .4byte 0x020397C8
-_080AF7AC: .4byte 0x020388C8
+_080AF7A8: .4byte gScanlineEffect
+_080AF7AC: .4byte gScanlineEffectRegBuffers
 _080AF7B0:
 	adds r0, r5, #0
 	bl DestroyTask
@@ -1959,8 +1959,8 @@ _080AF7F6:
 	strh r0, [r4]
 	b _080AF886
 	.align 2, 0
-_080AF81C: .4byte 0x020397C8
-_080AF820: .4byte 0x020388C8
+_080AF81C: .4byte gScanlineEffect
+_080AF820: .4byte gScanlineEffectRegBuffers
 _080AF824:
 	ldr r0, _080AF86C
 	ldrb r1, [r0, #0x14]
@@ -1997,8 +1997,8 @@ _080AF824:
 	strh r0, [r4]
 	b _080AF886
 	.align 2, 0
-_080AF86C: .4byte 0x020397C8
-_080AF870: .4byte 0x020388C8
+_080AF86C: .4byte gScanlineEffect
+_080AF870: .4byte gScanlineEffectRegBuffers
 _080AF874:
 	adds r0, r5, #0
 	bl DestroyTask
@@ -2224,7 +2224,7 @@ _080AFA12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFA18: .4byte 0x020388C8
+_080AFA18: .4byte gScanlineEffectRegBuffers
 _080AFA1C: .4byte gFieldScreenEffectData_0852AB00
 	thumb_func_end WriteFlashScanlineEffectBuffer
 
@@ -2252,7 +2252,7 @@ WriteBattlePyramidViewScanlineEffectBuffer: @ 0x080AFA20
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AFA50: .4byte 0x020388C8
+_080AFA50: .4byte gScanlineEffectRegBuffers
 _080AFA54: .4byte 0x03005AF0
 _080AFA58: .4byte 0x00000E68
 	thumb_func_end WriteBattlePyramidViewScanlineEffectBuffer
@@ -2596,7 +2596,7 @@ _080AFD08: .4byte 0x04000048
 _080AFD0C: .4byte 0x0400004A
 _080AFD10: .4byte sBlendTarget2ObjBackdropMasks
 _080AFD14: .4byte 0x0000070C
-_080AFD18: .4byte 0x020388C8
+_080AFD18: .4byte gScanlineEffectRegBuffers
 _080AFD1C: .4byte gFieldScreenEffectData_0852AB18
 .LTask_OrbEffect_Case1:
 	movs r0, #0
