@@ -423,7 +423,7 @@ _0802F69A:
 	.align 2, 0
 _0802F6BC: .4byte gJPText_No1MSubCircuit
 _0802F6C0: .4byte Task_WaitForBatteryDryErrorWindow
-_0802F6C4: .4byte 0x020229BA
+_0802F6C4: .4byte sCurrItemAndOptionMenuCheck
 _0802F6C8:
 	cmp r0, #0
 	blt _0802F6F2
@@ -465,7 +465,7 @@ _0802F704:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802F710: .4byte 0x020229BA
+_0802F710: .4byte sCurrItemAndOptionMenuCheck
 _0802F714: .4byte 0x00007FFF
 	thumb_func_end Task_MainMenuCheckSaveFile
 
@@ -1180,7 +1180,7 @@ _0802FD90: .4byte gText_MainMenuOption
 _0802FD94: .4byte sWindowTemplates_MainMenu + 0x10
 _0802FD98: .4byte 0x000001D5
 _0802FD9C: .4byte sScrollArrowsTemplate_MainMenu
-_0802FDA0: .4byte 0x020229BA
+_0802FDA0: .4byte sCurrItemAndOptionMenuCheck
 _0802FDA4: .4byte Task_ScrollIndicatorArrowPairOnMainMenu
 _0802FDA8: .4byte 0x03005B60
 _0802FDAC: .4byte Task_HighlightSelectedMainMenuItem
@@ -1378,7 +1378,7 @@ _0802FF2C:
 	b _0802FF42
 	.align 2, 0
 _0802FF38: .4byte 0x03005B60
-_0802FF3C: .4byte 0x020229BA
+_0802FF3C: .4byte sCurrItemAndOptionMenuCheck
 _0802FF40:
 	movs r0, #0
 _0802FF42:
@@ -1763,7 +1763,7 @@ _08030250:
 	strh r0, [r1]
 	b _08030272
 	.align 2, 0
-_08030260: .4byte 0x020229BA
+_08030260: .4byte sCurrItemAndOptionMenuCheck
 _08030264:
 	ldr r0, _08030280
 	ldrh r1, [r0]
@@ -1781,7 +1781,7 @@ _08030272:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030280: .4byte 0x020229BA
+_08030280: .4byte sCurrItemAndOptionMenuCheck
 	thumb_func_end Task_HandleMainMenuAPressed
 
 	thumb_func_start Task_HandleMainMenuBPressed
@@ -1826,7 +1826,7 @@ _080302CC:
 	.align 2, 0
 _080302D4: .4byte 0x02037C74
 _080302D8: .4byte 0x03005B60
-_080302DC: .4byte 0x020229BA
+_080302DC: .4byte sCurrItemAndOptionMenuCheck
 _080302E0: .4byte CB2_InitTitleScreen
 	thumb_func_end Task_HandleMainMenuBPressed
 
@@ -2634,7 +2634,7 @@ _0803093E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030944: .4byte 0x020229B8
+_08030944: .4byte sStartedPokeBallTask
 _08030948: .4byte 0x02021C7C
 _0803094C: .4byte gText_Birch_AndYouAre
 _08030950: .4byte 0x03005B60
@@ -5576,7 +5576,7 @@ _080320B8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080320BC: .4byte 0x020229B8
+_080320BC: .4byte sStartedPokeBallTask
 _080320C0: .4byte Task_NewGameBirchSpeechSub_InitPokeBall
 	thumb_func_end NewGameBirchSpeech_ShowPokeBallPrinterCallback
 
