@@ -1058,11 +1058,11 @@ _08185442:
 	b _0818565A
 	.align 2, 0
 _0818546C: .4byte 0x000004EC
-_08185470: .4byte 0x0203886A
+_08185470: .4byte gTrainerBattleOpponent_A
 _08185474: .4byte 0x000004F4
-_08185478: .4byte 0x0203886C
+_08185478: .4byte gTrainerBattleOpponent_B
 _0818547C: .4byte 0x000004F6
-_08185480: .4byte 0x0203886E
+_08185480: .4byte gPartnerTrainerId
 _08185484: .4byte 0x0203C480
 _08185488: .4byte 0x00000CA9
 _0818548C: .4byte 0x000004FC
@@ -1108,7 +1108,7 @@ _081854CE:
 	b _0818565A
 	.align 2, 0
 _081854F4: .4byte 0x0000050E
-_081854F8: .4byte 0x0203886A
+_081854F8: .4byte gTrainerBattleOpponent_A
 _081854FC: .4byte 0x00000754
 _08185500:
 	ldr r2, _0818559C
@@ -1192,7 +1192,7 @@ _08185574:
 	ble _08185574
 	b _0818565A
 	.align 2, 0
-_0818559C: .4byte 0x0203886C
+_0818559C: .4byte gTrainerBattleOpponent_B
 _081855A0: .4byte 0x00000504
 _081855A4: .4byte 0xFFFFFED4
 _081855A8: .4byte 0x0000073C
@@ -1230,7 +1230,7 @@ _081855CA:
 	b _0818565A
 	.align 2, 0
 _081855F0: .4byte 0x0000050E
-_081855F4: .4byte 0x0203886C
+_081855F4: .4byte gTrainerBattleOpponent_B
 _081855F8: .4byte 0x00000754
 _081855FC:
 	ldr r2, _081856BC
@@ -1333,13 +1333,13 @@ _08185692:
 	ble _08185692
 	b _08185786
 	.align 2, 0
-_081856BC: .4byte 0x0203886E
+_081856BC: .4byte gPartnerTrainerId
 _081856C0: .4byte 0x00000504
 _081856C4: .4byte 0xFFFFFED4
 _081856C8: .4byte 0x0000073C
 _081856CC: .4byte 0x00000739
 _081856D0: .4byte 0x0000050C
-_081856D4: .4byte 0x0203886A
+_081856D4: .4byte gTrainerBattleOpponent_A
 _081856D8: .4byte 0x0000018F
 _081856DC: .4byte 0xFFFFFE70
 _081856E0: .4byte 0x0000050D
@@ -1396,7 +1396,7 @@ _08185720:
 	ble _08185720
 	b _08185786
 	.align 2, 0
-_0818574C: .4byte 0x0203886C
+_0818574C: .4byte gTrainerBattleOpponent_B
 _08185750: .4byte 0xFFFFFE70
 _08185754: .4byte 0x0000050D
 _08185758: .4byte 0x0000050E
@@ -1482,7 +1482,7 @@ _081857DA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081857F8: .4byte 0x0203886E
+_081857F8: .4byte gPartnerTrainerId
 _081857FC: .4byte 0xFFFFFE70
 _08185800: .4byte 0x0000050D
 _08185804: .4byte 0x00000297
@@ -1581,9 +1581,9 @@ _081858B8: .4byte 0x0203C479
 _081858BC: .4byte 0x00000CA9
 _081858C0: .4byte gBattleOutcome
 _081858C4: .4byte 0x02022C90
-_081858C8: .4byte 0x0203886A
-_081858CC: .4byte 0x0203886C
-_081858D0: .4byte 0x0203886E
+_081858C8: .4byte gTrainerBattleOpponent_A
+_081858CC: .4byte gTrainerBattleOpponent_B
+_081858D0: .4byte gPartnerTrainerId
 _081858D4: .4byte 0x0203C47C
 	thumb_func_end CB2_RecordedBattleEnd
 
@@ -1877,9 +1877,9 @@ _08185B0C: .4byte 0x020226A0
 _08185B10: .4byte 0x000004D4
 _08185B14: .4byte 0x0203B9F8
 _08185B18: .4byte 0x02022C90
-_08185B1C: .4byte 0x0203886A
-_08185B20: .4byte 0x0203886C
-_08185B24: .4byte 0x0203886E
+_08185B1C: .4byte gTrainerBattleOpponent_A
+_08185B20: .4byte gTrainerBattleOpponent_B
+_08185B24: .4byte gPartnerTrainerId
 _08185B28: .4byte 0x0203C480
 _08185B2C: .4byte 0x03005AF0
 _08185B30: .4byte 0x00000CA9

@@ -67,7 +67,7 @@ _08130982:
 _08130990: .4byte gBattleResources
 _08130994: .4byte 0x02022C90
 _08130998: .4byte 0x0A7F098A
-_0813099C: .4byte 0x0203886A
+_0813099C: .4byte gTrainerBattleOpponent_A
 _081309A0: .4byte gTrainers + 0xA
 	thumb_func_end BattleAI_HandleItemUseBeforeAISetup
 
@@ -319,8 +319,8 @@ _08130B64:
 	.align 2, 0
 _08130B94: .4byte gBattleResources
 _08130B98: .4byte gTrainers
-_08130B9C: .4byte 0x0203886A
-_08130BA0: .4byte 0x0203886C
+_08130B9C: .4byte gTrainerBattleOpponent_A
+_08130BA0: .4byte gTrainerBattleOpponent_B
 _08130BA4:
 	ldr r0, _08130BDC
 	ldr r0, [r0]
@@ -354,7 +354,7 @@ _08130BD4:
 	.align 2, 0
 _08130BDC: .4byte gBattleResources
 _08130BE0: .4byte gTrainers
-_08130BE4: .4byte 0x0203886A
+_08130BE4: .4byte gTrainerBattleOpponent_A
 _08130BE8: .4byte 0x02022C90
 	thumb_func_end BattleAI_SetupAIData
 

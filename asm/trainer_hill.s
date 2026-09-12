@@ -2134,7 +2134,7 @@ _081D5BA0:
 	strb r0, [r2]
 	b _081D5BE6
 	.align 2, 0
-_081D5BCC: .4byte 0x0203886A
+_081D5BCC: .4byte gTrainerBattleOpponent_A
 _081D5BD0: .4byte 0x03005AF0
 _081D5BD4: .4byte gBitTable
 _081D5BD8: .4byte 0x00000CB4
@@ -2179,7 +2179,7 @@ _081D5BFC:
 	b _081D5C3E
 	.align 2, 0
 _081D5C24: .4byte 0x02022C90
-_081D5C28: .4byte 0x0203886C
+_081D5C28: .4byte gTrainerBattleOpponent_B
 _081D5C2C: .4byte gBitTable
 _081D5C30: .4byte 0x00000CB4
 _081D5C34:
@@ -2320,7 +2320,7 @@ FillHillTrainerParty: @ 0x081D5D20
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5D34: .4byte 0x0203886A
+_081D5D34: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillHillTrainerParty
 
 	thumb_func_start FillHillTrainersParties
@@ -2338,8 +2338,8 @@ FillHillTrainersParties: @ 0x081D5D38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D5D58: .4byte 0x0203886A
-_081D5D5C: .4byte 0x0203886C
+_081D5D58: .4byte gTrainerBattleOpponent_A
+_081D5D5C: .4byte gTrainerBattleOpponent_B
 	thumb_func_end FillHillTrainersParties
 
 	thumb_func_start GetTrainerHillAIFlags

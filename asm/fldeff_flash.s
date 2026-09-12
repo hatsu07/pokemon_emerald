@@ -86,7 +86,7 @@ hm2_flash: @ 0x081371E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137218: .4byte 0x020388A8
+_08137218: .4byte gFieldEffectArguments
 _0813721C: .4byte 0x03005B60
 _08137220: .4byte FldEff_UseFlash
 	thumb_func_end hm2_flash

@@ -418,7 +418,7 @@ FieldCallback_CutGrass: @ 0x080D32F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D3308: .4byte 0x020388A8
+_080D3308: .4byte gFieldEffectArguments
 	thumb_func_end FieldCallback_CutGrass
 
 	thumb_func_start FldEff_UseCutOnGrass
@@ -459,7 +459,7 @@ FieldCallback_CutTree: @ 0x080D333C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D3354: .4byte 0x020388A8
+_080D3354: .4byte gFieldEffectArguments
 _080D3358: .4byte EventScript_UseCut
 	thumb_func_end FieldCallback_CutTree
 

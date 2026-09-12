@@ -378,7 +378,7 @@ _08155828:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08155830: .4byte 0x020388A8
+_08155830: .4byte gFieldEffectArguments
 _08155834: .4byte gFieldEffectObjectTemplatePointers
 _08155838: .4byte 0x020205AC
 	thumb_func_end FldEff_Dust
@@ -469,7 +469,7 @@ _081558E0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081558E8: .4byte 0x020388A8
+_081558E8: .4byte gFieldEffectArguments
 _081558EC: .4byte gObjectEvents
 _081558F0: .4byte gFieldEffectObjectTemplatePointers
 _081558F4: .4byte 0x020205AC
@@ -626,7 +626,7 @@ _08155A14:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08155A1C: .4byte 0x020388A8
+_08155A1C: .4byte gFieldEffectArguments
 _08155A20: .4byte gFieldEffectObjectTemplatePointers
 _08155A24: .4byte 0x020205AC
 	thumb_func_end FldEff_Bubbles
@@ -719,7 +719,7 @@ _08155AC8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08155AD0: .4byte 0x020388A8
+_08155AD0: .4byte gFieldEffectArguments
 _08155AD4: .4byte gFieldEffectObjectTemplatePointers
 _08155AD8: .4byte 0x020205AC
 	thumb_func_end FldEff_BerryTreeGrowthSparkle
@@ -784,7 +784,7 @@ ShowDisguiseFieldEffect: @ 0x08155B0C
 	movs r0, #0x40
 	b _08155BB0
 	.align 2, 0
-_08155B40: .4byte 0x020388A8
+_08155B40: .4byte gFieldEffectArguments
 _08155B44:
 	ldr r1, _08155BBC
 	lsls r0, r6, #2
@@ -1089,7 +1089,7 @@ _08155D78:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08155D80: .4byte 0x020388A8
+_08155D80: .4byte gFieldEffectArguments
 _08155D84: .4byte gFieldEffectObjectTemplatePointers
 _08155D88: .4byte 0x020205AC
 	thumb_func_end FldEff_Sparkle

@@ -76,7 +76,7 @@ _080B339A:
 	b _080B344C
 	.align 2, 0
 _080B33CC: .4byte 0x03005E08
-_080B33D0: .4byte 0x0203889C
+_080B33D0: .4byte gApproachingTrainerId
 _080B33D4: .4byte gObjectEvents
 _080B33D8: .4byte 0x03005DF0
 _080B33DC: .4byte 0x03005E0C
@@ -123,7 +123,7 @@ _080B341E:
 	b _080B344C
 	.align 2, 0
 _080B3434: .4byte 0x03005DF0
-_080B3438: .4byte 0x0203889C
+_080B3438: .4byte gApproachingTrainerId
 _080B343C: .4byte 0x03005E08
 _080B3440: .4byte 0x03005E0C
 _080B3444:
@@ -667,7 +667,7 @@ StartTrainerApproach: @ 0x080B3820
 	ldrb r5, [r0, #8]
 	b _080B3840
 	.align 2, 0
-_080B3834: .4byte 0x0203889C
+_080B3834: .4byte gApproachingTrainerId
 _080B3838: .4byte 0x03005DF0
 _080B383C:
 	ldr r0, _080B3864
@@ -781,7 +781,7 @@ TrainerExclamationMark: @ 0x080B38D4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3914: .4byte 0x020388A8
+_080B3914: .4byte gFieldEffectArguments
 	thumb_func_end TrainerExclamationMark
 
 	thumb_func_start WaitTrainerExclamationMark
@@ -1110,7 +1110,7 @@ _080B3B7E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3B88: .4byte 0x020388A8
+_080B3B88: .4byte gFieldEffectArguments
 _080B3B8C: .4byte 0x020205AC
 	thumb_func_end PopOutOfAshHiddenTrainer
 
@@ -1349,7 +1349,7 @@ TryPrepareSecondApproachingTrainer: @ 0x080B3D28
 	b _080B3D6E
 	.align 2, 0
 _080B3D54: .4byte 0x03005E08
-_080B3D58: .4byte 0x0203889C
+_080B3D58: .4byte gApproachingTrainerId
 _080B3D5C: .4byte gSpecialVar_Result
 _080B3D60: .4byte 0x03005DF0
 _080B3D64:
@@ -1497,7 +1497,7 @@ SetIconSpriteData: @ 0x080B3E30
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B3E74: .4byte 0x020388A8
+_080B3E74: .4byte gFieldEffectArguments
 _080B3E78: .4byte 0x0000FFFB
 	thumb_func_end SetIconSpriteData
 
@@ -1593,7 +1593,7 @@ GetCurrentApproachingTrainerEventObjectId: @ 0x080B3F14
 	ldrb r0, [r0, #0xc]
 	b _080B3F30
 	.align 2, 0
-_080B3F24: .4byte 0x0203889C
+_080B3F24: .4byte gApproachingTrainerId
 _080B3F28: .4byte 0x03005DF0
 _080B3F2C:
 	ldr r0, _080B3F34

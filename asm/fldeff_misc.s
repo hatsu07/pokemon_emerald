@@ -509,7 +509,7 @@ AdjustSecretPowerSpritePixelOffsets: @ 0x080FA7E8
 	b _080FA86E
 	.align 2, 0
 _080FA808: .4byte gPlayerAvatar
-_080FA80C: .4byte 0x020388A8
+_080FA80C: .4byte gFieldEffectArguments
 _080FA810:
 	cmp r0, #3
 	beq _080FA826
@@ -541,7 +541,7 @@ _080FA830:
 	beq _080FA852
 	b _080FA86E
 	.align 2, 0
-_080FA844: .4byte 0x020388A8
+_080FA844: .4byte gFieldEffectArguments
 _080FA848:
 	cmp r0, #3
 	beq _080FA85E
@@ -682,7 +682,7 @@ FieldCallback_SecretBaseCave: @ 0x080FA94C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA964: .4byte 0x020388A8
+_080FA964: .4byte gFieldEffectArguments
 _080FA968: .4byte SecretBase_EventScript_OpenIndentEntranceAfterMove
 	thumb_func_end FieldCallback_SecretBaseCave
 
@@ -756,7 +756,7 @@ FldEff_SecretPowerCave: @ 0x080FA9AC
 _080FA9EC: .4byte sSpriteTemplate_SecretPowerCave
 _080FA9F0: .4byte 0x020205AC
 _080FA9F4: .4byte gPlayerAvatar
-_080FA9F8: .4byte 0x020388A8
+_080FA9F8: .4byte gFieldEffectArguments
 	thumb_func_end FldEff_SecretPowerCave
 
 	thumb_func_start CaveEntranceSpriteCallback1
@@ -828,7 +828,7 @@ FieldCallback_SecretBaseShrub: @ 0x080FAA58
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FAA70: .4byte 0x020388A8
+_080FAA70: .4byte gFieldEffectArguments
 _080FAA74: .4byte SecretBase_EventScript_OpenTreeEntranceAfterMove
 	thumb_func_end FieldCallback_SecretBaseShrub
 
@@ -931,7 +931,7 @@ _080FAB26:
 	.align 2, 0
 _080FAB30: .4byte 0x0203A80C
 _080FAB34: .4byte 0x00000FFF
-_080FAB38: .4byte 0x020388A8
+_080FAB38: .4byte gFieldEffectArguments
 _080FAB3C: .4byte sSpriteTemplate_SecretPowerTree
 _080FAB40: .4byte 0x020205AC
 _080FAB44: .4byte gPlayerAvatar
@@ -956,7 +956,7 @@ TreeEntranceSpriteCallback1: @ 0x080FAB48
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FAB6C: .4byte 0x020388A8
+_080FAB6C: .4byte gFieldEffectArguments
 _080FAB70: .4byte TreeEntranceSpriteCallback2
 	thumb_func_end TreeEntranceSpriteCallback1
 
@@ -989,7 +989,7 @@ _080FAB9E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FABA4: .4byte 0x020388A8
+_080FABA4: .4byte gFieldEffectArguments
 _080FABA8: .4byte TreeEntranceSpriteCallbackEnd
 	thumb_func_end TreeEntranceSpriteCallback2
 
@@ -1016,7 +1016,7 @@ FieldCallback_SecretBaseTree: @ 0x080FABBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FABD4: .4byte 0x020388A8
+_080FABD4: .4byte gFieldEffectArguments
 _080FABD8: .4byte SecretBase_EventScript_OpenClumpEntranceAfterMove
 	thumb_func_end FieldCallback_SecretBaseTree
 
@@ -1090,7 +1090,7 @@ FldEff_SecretPowerShrub: @ 0x080FAC1C
 _080FAC5C: .4byte sSpriteTemplate_SecretPowerShrub
 _080FAC60: .4byte 0x020205AC
 _080FAC64: .4byte gPlayerAvatar
-_080FAC68: .4byte 0x020388A8
+_080FAC68: .4byte gFieldEffectArguments
 	thumb_func_end FldEff_SecretPowerShrub
 
 	thumb_func_start ShrubEntranceSpriteCallback1
@@ -1919,7 +1919,7 @@ FldEff_SandPillar: @ 0x080FB2EC
 	beq _080FB336
 	b _080FB3FC
 	.align 2, 0
-_080FB328: .4byte 0x020388A8
+_080FB328: .4byte gFieldEffectArguments
 _080FB32C:
 	cmp r0, #3
 	beq _080FB39C
@@ -2052,7 +2052,7 @@ SpriteCB_SandPillar_0: @ 0x080FB414
 	bl MapGridSetMetatileIdAt
 	b _080FB45A
 	.align 2, 0
-_080FB440: .4byte 0x020388A8
+_080FB440: .4byte gFieldEffectArguments
 _080FB444: .4byte 0x00000286
 _080FB448: .4byte 0x00000E02
 _080FB44C:
@@ -2083,7 +2083,7 @@ _080FB45A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB488: .4byte 0x020388A8
+_080FB488: .4byte gFieldEffectArguments
 _080FB48C: .4byte 0x0000020A
 _080FB490: .4byte SpriteCB_SandPillar_1
 	thumb_func_end SpriteCB_SandPillar_0
@@ -2118,7 +2118,7 @@ _080FB4C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB4CC: .4byte 0x020388A8
+_080FB4CC: .4byte gFieldEffectArguments
 _080FB4D0: .4byte 0x00000E8C
 _080FB4D4: .4byte SpriteCB_SandPillar_2
 	thumb_func_end SpriteCB_SandPillar_1

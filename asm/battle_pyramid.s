@@ -93,7 +93,7 @@ _081A8C94:
 	.align 2, 0
 _081A8CA8: .4byte 0x00000CDC
 _081A8CAC: .4byte 0x00000E1A
-_081A8CB0: .4byte 0x0203886A
+_081A8CB0: .4byte gTrainerBattleOpponent_A
 _081A8CB4: .4byte gBattleOutcome
 	thumb_func_end InitPyramidChallenge
 
@@ -1646,10 +1646,10 @@ _081A98A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A98AC: .4byte 0x0203886A
+_081A98AC: .4byte gTrainerBattleOpponent_A
 _081A98B0: .4byte 0x02022C90
 _081A98B4: .4byte 0x03005B50
-_081A98B8: .4byte 0x0203886C
+_081A98B8: .4byte gTrainerBattleOpponent_B
 	thumb_func_end MarkApproachingPyramidTrainersAsBattled
 
 	thumb_func_start MarkPyramidTrainerAsBattled

@@ -4941,7 +4941,7 @@ ScrCmd_setfieldeffectarg: @ 0x0809B0CC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809B0F8: .4byte 0x020388A8
+_0809B0F8: .4byte gFieldEffectArguments
 	thumb_func_end ScrCmd_setfieldeffectarg
 
 	thumb_func_start WaitForFieldEffectFinish

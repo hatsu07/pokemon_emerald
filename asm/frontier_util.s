@@ -4225,7 +4225,7 @@ IsTrainerFrontierBrain: @ 0x081A3898
 	movs r0, #1
 	b _081A38BC
 	.align 2, 0
-_081A38AC: .4byte 0x0203886A
+_081A38AC: .4byte gTrainerBattleOpponent_A
 _081A38B0: .4byte 0x000003FE
 _081A38B4: .4byte gSpecialVar_Result
 _081A38B8:
@@ -4471,7 +4471,7 @@ _081A3A8E:
 _081A3AA0: .4byte 0x03005AF0
 _081A3AA4: .4byte 0x00000E1A
 _081A3AA8: .4byte gFrontierUtilData_085DCEE0
-_081A3AAC: .4byte 0x0203886A
+_081A3AAC: .4byte gTrainerBattleOpponent_A
 _081A3AB0: .4byte 0x000003FE
 _081A3AB4: .4byte 0x00000EB8
 _081A3AB8: .4byte 0x02021C40
@@ -5269,7 +5269,7 @@ _081A40DC:
 	b _081A40FA
 	.align 2, 0
 _081A40E8: .4byte 0x02021C40
-_081A40EC: .4byte 0x0203886A
+_081A40EC: .4byte gTrainerBattleOpponent_A
 _081A40F0:
 	ldr r0, _081A4100
 	ldr r1, _081A4104
@@ -5280,7 +5280,7 @@ _081A40FA:
 	bx r0
 	.align 2, 0
 _081A4100: .4byte 0x02021C54
-_081A4104: .4byte 0x0203886A
+_081A4104: .4byte gTrainerBattleOpponent_A
 	thumb_func_end GetFrontierBrainTrainerClass
 
 	thumb_func_start ResetSketchedMoves
@@ -6709,7 +6709,7 @@ SetFrontierBrainEventObjGfx: @ 0x081A4C20
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A4C40: .4byte 0x0203886A
+_081A4C40: .4byte gTrainerBattleOpponent_A
 _081A4C44: .4byte 0x000003FE
 _081A4C48: .4byte 0x00004010
 _081A4C4C: .4byte gFrontierUtilData_085DD47F

@@ -242,7 +242,7 @@ HandleIntroSlide: @ 0x08118A24
 	b _08118AA8
 	.align 2, 0
 _08118A48: .4byte 0x02022C90
-_08118A4C: .4byte 0x0203886E
+_08118A4C: .4byte gPartnerTrainerId
 _08118A50: .4byte 0x00000C03
 _08118A54: .4byte BattleIntroSlidePartner
 _08118A58:

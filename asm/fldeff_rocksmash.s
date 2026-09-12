@@ -240,7 +240,7 @@ _08135650:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135658: .4byte 0x020388A8
+_08135658: .4byte gFieldEffectArguments
 _0813565C: .4byte gPlayerAvatar
 _08135660: .4byte gObjectEvents
 _08135664: .4byte 0x020205AC
@@ -343,7 +343,7 @@ FieldCallback_RockSmash: @ 0x08135718
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135730: .4byte 0x020388A8
+_08135730: .4byte gFieldEffectArguments
 _08135734: .4byte EventScript_UseRockSmash
 	thumb_func_end FieldCallback_RockSmash
 
@@ -427,7 +427,7 @@ FieldCallback_Dig: @ 0x081357B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081357D0: .4byte 0x020388A8
+_081357D0: .4byte gFieldEffectArguments
 	thumb_func_end FieldCallback_Dig
 
 	thumb_func_start FldEff_UseDig

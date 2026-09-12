@@ -3081,7 +3081,7 @@ PrepSecretBaseBattleFlags: @ 0x080EAF2C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAF48: .4byte 0x0203886A
+_080EAF48: .4byte gTrainerBattleOpponent_A
 _080EAF4C: .4byte 0x02022C90
 _080EAF50: .4byte SECRET_BASE_BATTLE_TYPE_FLAGS
 	thumb_func_end PrepSecretBaseBattleFlags

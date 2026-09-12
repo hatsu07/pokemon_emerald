@@ -7998,7 +7998,7 @@ _0805B1FC:
 _0805B21C: .4byte 0x03005AF0
 _0805B220: .4byte 0x02022C90
 _0805B224: .4byte gActiveBattler
-_0805B228: .4byte 0x0203886E
+_0805B228: .4byte gPartnerTrainerId
 _0805B22C: .4byte 0x00000C03
 _0805B230: .4byte gTrainerFrontPicCoords
 _0805B234:
@@ -8168,7 +8168,7 @@ _0805B28C:
 	b _0805B446
 	.align 2, 0
 _0805B384: .4byte gTrainerBackPicCoords
-_0805B388: .4byte 0x0203886E
+_0805B388: .4byte gPartnerTrainerId
 _0805B38C: .4byte 0x00000C03
 _0805B390: .4byte 0x03005AF0
 _0805B394: .4byte gActiveBattler

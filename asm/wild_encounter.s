@@ -9,7 +9,7 @@ DisableWildEncounters: @ 0x080B4010
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080B4018: .4byte 0x020388A0
+_080B4018: .4byte sWildEncountersDisabled
 	thumb_func_end DisableWildEncounters
 
 	thumb_func_start GetRoute119WaterTileNum
@@ -267,7 +267,7 @@ FeebasRandom: @ 0x080B41F0
 	lsrs r0, r0, #0x10
 	bx lr
 	.align 2, 0
-_080B4204: .4byte 0x020388A4
+_080B4204: .4byte sFeebasRngValue
 _080B4208: .4byte 0x41C64E6D
 _080B420C: .4byte 0x00003039
 	thumb_func_end FeebasRandom
@@ -280,7 +280,7 @@ FeebasSeedRng: @ 0x080B4210
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_080B421C: .4byte 0x020388A4
+_080B421C: .4byte sFeebasRngValue
 	thumb_func_end FeebasSeedRng
 
 	thumb_func_start ChooseWildMonIndex_Land
@@ -1415,7 +1415,7 @@ _080B4A70:
 	movs r0, #1
 	b _080B4C58
 	.align 2, 0
-_080B4A78: .4byte 0x020388A0
+_080B4A78: .4byte sWildEncountersDisabled
 _080B4A7C: .4byte 0x0000FFFF
 _080B4A80: .4byte gMapHeader
 _080B4A84: .4byte gBattlePikeWildMonHeaders

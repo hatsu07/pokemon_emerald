@@ -237,7 +237,7 @@ _080356A4:
 	b _080358A6
 	.align 2, 0
 _080356D0: .4byte gTrainers
-_080356D4: .4byte 0x0203886A
+_080356D4: .4byte gTrainerBattleOpponent_A
 _080356D8: .4byte gBattleEnvironmentTiles_Building
 _080356DC: .4byte 0x06008000
 _080356E0: .4byte gBattleEnvironmentTilemap_Building
@@ -1390,7 +1390,7 @@ _08036088:
 	b _080361E2
 	.align 2, 0
 _08036094: .4byte 0x023F0902
-_08036098: .4byte 0x0203886E
+_08036098: .4byte gPartnerTrainerId
 _0803609C: .4byte 0x00000C03
 _080360A0: .4byte gBattleEnvironmentAnimTiles_Building
 _080360A4: .4byte 0x06004000
@@ -1487,7 +1487,7 @@ _0803615C:
 	b _080361E2
 	.align 2, 0
 _08036180: .4byte gTrainers
-_08036184: .4byte 0x0203886A
+_08036184: .4byte gTrainerBattleOpponent_A
 _08036188: .4byte gBattleEnvironmentAnimTiles_Building
 _0803618C: .4byte 0x06004000
 _08036190: .4byte gBattleEnvironmentAnimTilemap_Building
@@ -1642,7 +1642,7 @@ _080362BC:
 	b _08036376
 	.align 2, 0
 _080362DC: .4byte gTrainers
-_080362E0: .4byte 0x0203886A
+_080362E0: .4byte gTrainerBattleOpponent_A
 _080362E4: .4byte gBattleEnvironmentTiles_Stadium
 _080362E8:
 	bl GetCurrentMapBattleScene
@@ -1768,7 +1768,7 @@ _080363C4:
 	b _0803647E
 	.align 2, 0
 _080363E4: .4byte gTrainers
-_080363E8: .4byte 0x0203886A
+_080363E8: .4byte gTrainerBattleOpponent_A
 _080363EC: .4byte gBattleEnvironmentTilemap_Stadium
 _080363F0:
 	bl GetCurrentMapBattleScene
@@ -1893,7 +1893,7 @@ _080364CC:
 	b _08036596
 	.align 2, 0
 _080364E8: .4byte gTrainers
-_080364EC: .4byte 0x0203886A
+_080364EC: .4byte gTrainerBattleOpponent_A
 _080364F0: .4byte gBattleEnvironmentPalette_BuildingLeader
 _080364F4:
 	cmp r0, #0x26

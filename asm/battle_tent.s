@@ -118,7 +118,7 @@ SetVerdanturfTentTrainerGfx: @ 0x081B9700
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B972C: .4byte 0x0203886A
+_081B972C: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetVerdanturfTentTrainerGfx
 
 	thumb_func_start BufferVerdanturfTentTrainerIntro
@@ -140,7 +140,7 @@ _081B974C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B9750: .4byte 0x0203886A
+_081B9750: .4byte gTrainerBattleOpponent_A
 _081B9754: .4byte 0x0000012B
 _081B9758: .4byte 0x0203B954
 	thumb_func_end BufferVerdanturfTentTrainerIntro
@@ -443,7 +443,7 @@ BufferFallarborTentTrainerName: @ 0x081B9990
 	bx r0
 	.align 2, 0
 _081B99A0: .4byte 0x02021C40
-_081B99A4: .4byte 0x0203886A
+_081B99A4: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferFallarborTentTrainerName
 
 	thumb_func_start CallSlateportTentFunction
@@ -978,7 +978,7 @@ _081B9D9C: .4byte 0x03005AF0
 _081B9DA0: .4byte 0x0000FFFF
 _081B9DA4: .4byte 0x00000CB2
 _081B9DA8: .4byte 0x00000CB4
-_081B9DAC: .4byte 0x0203886A
+_081B9DAC: .4byte gTrainerBattleOpponent_A
 _081B9DB0:
 	ldr r0, _081B9ED4
 	ldr r1, [r0]

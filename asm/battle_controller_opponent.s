@@ -4491,7 +4491,7 @@ _0806129C:
 	bl PrintHyphens
 	b _08061346
 	.align 2, 0
-_080612AC: .4byte 0x0203886A
+_080612AC: .4byte gTrainerBattleOpponent_A
 _080612B0: .4byte 0x000003FE
 _080612B4:
 	movs r0, #0x80
@@ -4519,7 +4519,7 @@ _080612DC:
 	bl GetTrainerHillTrainerFrontSpriteId
 	b _08061346
 	.align 2, 0
-_080612E8: .4byte 0x0203886C
+_080612E8: .4byte gTrainerBattleOpponent_B
 _080612EC:
 	ldrh r0, [r3]
 	bl GetTrainerHillTrainerFrontSpriteId
@@ -4550,7 +4550,7 @@ _08061320:
 	bl GetFrontierTrainerFrontSpriteId
 	b _08061346
 	.align 2, 0
-_0806132C: .4byte 0x0203886C
+_0806132C: .4byte gTrainerBattleOpponent_B
 _08061330:
 	ldrh r0, [r3]
 	bl GetFrontierTrainerFrontSpriteId
@@ -4583,7 +4583,7 @@ _0806134C:
 	.align 2, 0
 _08061368: .4byte gActiveBattler
 _0806136C: .4byte gTrainers
-_08061370: .4byte 0x0203886C
+_08061370: .4byte gTrainerBattleOpponent_B
 _08061374:
 	ldr r1, _080613A0
 	ldrh r0, [r3]
@@ -4762,7 +4762,7 @@ _080614E0:
 	bl PrintHyphens
 	b _0806158A
 	.align 2, 0
-_080614F0: .4byte 0x0203886A
+_080614F0: .4byte gTrainerBattleOpponent_A
 _080614F4: .4byte 0x000003FE
 _080614F8:
 	movs r0, #0x80
@@ -4790,7 +4790,7 @@ _08061520:
 	bl GetTrainerHillTrainerFrontSpriteId
 	b _0806158A
 	.align 2, 0
-_0806152C: .4byte 0x0203886C
+_0806152C: .4byte gTrainerBattleOpponent_B
 _08061530:
 	ldrh r0, [r3]
 	bl GetTrainerHillTrainerFrontSpriteId
@@ -4821,7 +4821,7 @@ _08061564:
 	bl GetFrontierTrainerFrontSpriteId
 	b _0806158A
 	.align 2, 0
-_08061570: .4byte 0x0203886C
+_08061570: .4byte gTrainerBattleOpponent_B
 _08061574:
 	ldrh r0, [r3]
 	bl GetFrontierTrainerFrontSpriteId
@@ -4854,7 +4854,7 @@ _08061590:
 	.align 2, 0
 _080615AC: .4byte gActiveBattler
 _080615B0: .4byte gTrainers
-_080615B4: .4byte 0x0203886C
+_080615B4: .4byte gTrainerBattleOpponent_B
 _080615B8:
 	ldr r1, _080616A8
 	ldrh r0, [r3]

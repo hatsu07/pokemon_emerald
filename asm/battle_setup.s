@@ -1163,7 +1163,7 @@ GetTrainerBattleTransition: @ 0x080B0824
 	movs r0, #0xc
 	b _080B08EC
 	.align 2, 0
-_080B084C: .4byte 0x0203886A
+_080B084C: .4byte gTrainerBattleOpponent_A
 _080B0850: .4byte gTrainers
 _080B0854: .4byte 0x00000105
 _080B0858:
@@ -1579,7 +1579,7 @@ GetTrainerBFlag: @ 0x080B0B64
 	lsrs r0, r0, #0x10
 	bx lr
 	.align 2, 0
-_080B0B78: .4byte 0x0203886A
+_080B0B78: .4byte gTrainerBattleOpponent_A
 	thumb_func_end GetTrainerBFlag
 
 	thumb_func_start GetTrainerAFlag
@@ -1594,7 +1594,7 @@ GetTrainerAFlag: @ 0x080B0B7C
 	lsrs r0, r0, #0x10
 	bx lr
 	.align 2, 0
-_080B0B90: .4byte 0x0203886C
+_080B0B90: .4byte gTrainerBattleOpponent_B
 	thumb_func_end GetTrainerAFlag
 
 	thumb_func_start IsPlayerDefeated
@@ -1638,8 +1638,8 @@ ResetTrainerOpponentIds: @ 0x080B0BD4
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_080B0BE0: .4byte 0x0203886A
-_080B0BE4: .4byte 0x0203886C
+_080B0BE0: .4byte gTrainerBattleOpponent_A
+_080B0BE4: .4byte gTrainerBattleOpponent_B
 	thumb_func_end ResetTrainerOpponentIds
 
 	thumb_func_start InitTrainerBattleVariables
@@ -1659,11 +1659,11 @@ InitTrainerBattleVariables: @ 0x080B0BE8
 	ldr r0, _080B0C14
 	b _080B0C24
 	.align 2, 0
-_080B0C04: .4byte 0x02038868
-_080B0C08: .4byte 0x0203889C
-_080B0C0C: .4byte 0x02038874
-_080B0C10: .4byte 0x0203887C
-_080B0C14: .4byte 0x02038890
+_080B0C04: .4byte sTrainerBattleMode
+_080B0C08: .4byte gApproachingTrainerId
+_080B0C0C: .4byte sTrainerAIntroSpeech
+_080B0C10: .4byte sTrainerADefeatSpeech
+_080B0C14: .4byte sTrainerAPostBattleScript
 _080B0C18:
 	ldr r0, _080B0C40
 	movs r1, #0
@@ -1686,13 +1686,13 @@ _080B0C24:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0C40: .4byte 0x02038878
-_080B0C44: .4byte 0x02038880
-_080B0C48: .4byte 0x02038894
-_080B0C4C: .4byte 0x02038870
-_080B0C50: .4byte 0x02038884
-_080B0C54: .4byte 0x02038888
-_080B0C58: .4byte 0x0203888C
+_080B0C40: .4byte sTrainerBIntroSpeech
+_080B0C44: .4byte sTrainerBDefeatSpeech
+_080B0C48: .4byte sTrainerBPostBattleScript
+_080B0C4C: .4byte sTrainerEventObjectLocalId
+_080B0C50: .4byte sTrainerVictorySpeech
+_080B0C54: .4byte sTrainerCannotBattleSpeech
+_080B0C58: .4byte sTrainerBattleScriptRetAddr
 	thumb_func_end InitTrainerBattleVariables
 
 	thumb_func_start TrainerBattleLoadArgs
@@ -1788,7 +1788,7 @@ _080B0D06:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0D0C: .4byte 0x02038870
+_080B0D0C: .4byte sTrainerEventObjectLocalId
 _080B0D10: .4byte gSpecialVar_LastTalked
 _080B0D14: .4byte 0x03005AEC
 _080B0D18: .4byte 0x03005B50
@@ -1817,7 +1817,7 @@ _080B0D3C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080B0D48: .4byte 0x02038868
+_080B0D48: .4byte sTrainerBattleMode
 _080B0D4C: .4byte .LBattleSetup_ConfigureTrainerBattle_JumpTable
 .LBattleSetup_ConfigureTrainerBattle_JumpTable: @ jump table
 	.4byte .LBattleSetup_ConfigureTrainerBattle_Case0 @ case 0
@@ -1854,7 +1854,7 @@ _080B0D98: .4byte gBattleSetupData_0852ABD8
 	ldr r0, _080B0DAC
 	b _080B0EEA
 	.align 2, 0
-_080B0DA8: .4byte 0x0203889C
+_080B0DA8: .4byte gApproachingTrainerId
 _080B0DAC: .4byte gBattleSetupData_0852AB90
 _080B0DB0:
 	ldr r0, _080B0DB4
@@ -1890,7 +1890,7 @@ _080B0DD4: .4byte Std_EventScript_StartTrainerApproachRematchBattle
 	b _080B0F0A
 	.align 2, 0
 _080B0DF4: .4byte gBattleSetupData_0852ABD8
-_080B0DF8: .4byte 0x0203886A
+_080B0DF8: .4byte gTrainerBattleOpponent_A
 _080B0DFC: .4byte Std_EventScript_StartDoubleTrainerApproachRematchBattle
 .LBattleSetup_ConfigureTrainerBattle_Case4:
 	ldr r0, _080B0E1C
@@ -1905,7 +1905,7 @@ _080B0DFC: .4byte Std_EventScript_StartDoubleTrainerApproachRematchBattle
 	b _080B0F0A
 	.align 2, 0
 _080B0E1C: .4byte gBattleSetupData_0852AB48
-_080B0E20: .4byte 0x0203886A
+_080B0E20: .4byte gTrainerBattleOpponent_A
 _080B0E24: .4byte Std_EventScript_StartDoubleTrainerApproachBattle
 .LBattleSetup_ConfigureTrainerBattle_Case8:
 	ldr r0, _080B0E48
@@ -1922,10 +1922,10 @@ _080B0E24: .4byte Std_EventScript_StartDoubleTrainerApproachBattle
 	ldr r1, _080B0E54
 	b _080B0E6A
 	.align 2, 0
-_080B0E48: .4byte 0x0203889C
+_080B0E48: .4byte gApproachingTrainerId
 _080B0E4C: .4byte gBattleSetupData_0852AB48
 _080B0E50: .4byte gSpecialVar_LastTalked
-_080B0E54: .4byte 0x0203886A
+_080B0E54: .4byte gTrainerBattleOpponent_A
 _080B0E58:
 	ldr r0, _080B0E70
 	adds r1, r5, #0
@@ -1941,7 +1941,7 @@ _080B0E6A:
 	.align 2, 0
 _080B0E70: .4byte gBattleSetupData_0852ACB0
 _080B0E74: .4byte gSpecialVar_LastTalked
-_080B0E78: .4byte 0x0203886C
+_080B0E78: .4byte gTrainerBattleOpponent_B
 .LBattleSetup_ConfigureTrainerBattle_Case9:
 	ldr r0, _080B0E80
 	b _080B0E86
@@ -1971,10 +1971,10 @@ _080B0E90: .4byte gBattleSetupData_0852ACB0
 	ldr r1, _080B0EC0
 	b _080B0E6A
 	.align 2, 0
-_080B0EB4: .4byte 0x0203889C
+_080B0EB4: .4byte gApproachingTrainerId
 _080B0EB8: .4byte gBattleSetupData_0852AB48
 _080B0EBC: .4byte gSpecialVar_LastTalked
-_080B0EC0: .4byte 0x0203886A
+_080B0EC0: .4byte gTrainerBattleOpponent_A
 _080B0EC4:
 	ldr r0, _080B0ED8
 	adds r1, r5, #0
@@ -1998,7 +1998,7 @@ _080B0EEA:
 	bl SetMapVarsToTrainer
 	b _080B0F08
 	.align 2, 0
-_080B0EF8: .4byte 0x0203889C
+_080B0EF8: .4byte gApproachingTrainerId
 _080B0EFC: .4byte gBattleSetupData_0852AB48
 _080B0F00:
 	ldr r0, _080B0F10
@@ -2137,7 +2137,7 @@ GetTrainerBattleMode: @ 0x080B0FF8
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080B1000: .4byte 0x02038868
+_080B1000: .4byte sTrainerBattleMode
 	thumb_func_end GetTrainerBattleMode
 
 	thumb_func_start GetTrainerFlag
@@ -2194,7 +2194,7 @@ _080B1062:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B1074: .4byte 0x0203886C
+_080B1074: .4byte gTrainerBattleOpponent_B
 	thumb_func_end SetBattledTrainersFlags
 
 	thumb_func_start SetBattledTrainerFlag
@@ -2373,9 +2373,9 @@ _080B11D4:
 	bl DoBattlePyramidTrainerHillBattle
 	b _080B11F8
 	.align 2, 0
-_080B11DC: .4byte 0x02038899
+_080B11DC: .4byte sNoOfPossibleTrainerRetScripts
 _080B11E0: .4byte 0x03005E08
-_080B11E4: .4byte 0x02038898
+_080B11E4: .4byte sShouldCheckTrainerBScript
 _080B11E8: .4byte 0x03005DE0
 _080B11EC: .4byte 0x03002360
 _080B11F0: .4byte CB2_EndTrainerBattle
@@ -2416,7 +2416,7 @@ _080B1232:
 	bl SetMainCallback2
 	b _080B1276
 	.align 2, 0
-_080B123C: .4byte 0x0203886A
+_080B123C: .4byte gTrainerBattleOpponent_A
 _080B1240: .4byte gBattleOutcome
 _080B1244: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _080B1248:
@@ -2458,7 +2458,7 @@ CB2_EndRematchBattle: @ 0x080B1280
 	bl SetMainCallback2
 	b _080B12CE
 	.align 2, 0
-_080B1298: .4byte 0x0203886A
+_080B1298: .4byte gTrainerBattleOpponent_A
 _080B129C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _080B12A0:
 	ldr r0, _080B12B4
@@ -2548,7 +2548,7 @@ _080B1330:
 	.align 2, 0
 _080B135C: .4byte gObjectEvents
 _080B1360: .4byte 0x03005DF0
-_080B1364: .4byte 0x0203889C
+_080B1364: .4byte gApproachingTrainerId
 _080B1368:
 	bl InTrainerHillChallenge
 	lsls r0, r0, #0x18
@@ -2597,7 +2597,7 @@ _080B13C4:
 	.align 2, 0
 _080B13CC: .4byte gObjectEvents
 _080B13D0: .4byte 0x03005DF0
-_080B13D4: .4byte 0x0203889C
+_080B13D4: .4byte gApproachingTrainerId
 _080B13D8:
 	bl GetIntroSpeechOfApproachingTrainer
 	bl ShowFieldMessage
@@ -2618,7 +2618,7 @@ _080B13F0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B13F4: .4byte 0x0203888C
+_080B13F4: .4byte sTrainerBattleScriptRetAddr
 _080B13F8: .4byte FrontierUtil_Text_UnusedMysteryLines
 	thumb_func_end BattleSetup_GetScriptAddrAfterBattle
 
@@ -2641,8 +2641,8 @@ BattleSetup_GetTrainerPostBattleScript: @ 0x080B13FC
 	adds r0, r2, #0
 	b _080B1442
 	.align 2, 0
-_080B141C: .4byte 0x02038898
-_080B1420: .4byte 0x02038894
+_080B141C: .4byte sShouldCheckTrainerBScript
+_080B1420: .4byte sTrainerBPostBattleScript
 _080B1424: .4byte 0x03005DE0
 _080B1428:
 	ldr r0, _080B1438
@@ -2654,7 +2654,7 @@ _080B1428:
 	adds r0, r1, #0
 	b _080B1442
 	.align 2, 0
-_080B1438: .4byte 0x02038890
+_080B1438: .4byte sTrainerAPostBattleScript
 _080B143C: .4byte 0x03005DE0
 _080B1440:
 	ldr r0, _080B1448
@@ -2685,8 +2685,8 @@ SetUpTrainerEncounterMusic: @ 0x080B145C
 	ldr r0, _080B1470
 	b _080B1476
 	.align 2, 0
-_080B146C: .4byte 0x0203889C
-_080B1470: .4byte 0x0203886A
+_080B146C: .4byte gApproachingTrainerId
+_080B1470: .4byte gTrainerBattleOpponent_A
 _080B1474:
 	ldr r0, _080B149C
 _080B1476:
@@ -2709,8 +2709,8 @@ _080B1476:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080B149C: .4byte 0x0203886C
-_080B14A0: .4byte 0x02038868
+_080B149C: .4byte gTrainerBattleOpponent_B
+_080B14A0: .4byte sTrainerBattleMode
 _080B14A4: .4byte .LSetUpTrainerEncounterMusic_JumpTable
 .LSetUpTrainerEncounterMusic_JumpTable: @ jump table
 	.4byte .LSetUpTrainerEncounterMusic_Case0 @ case 0
@@ -2823,8 +2823,8 @@ GetIntroSpeechOfApproachingTrainer: @ 0x080B1568
 	ldr r0, _080B157C
 	b _080B1582
 	.align 2, 0
-_080B1578: .4byte 0x0203889C
-_080B157C: .4byte 0x02038878
+_080B1578: .4byte gApproachingTrainerId
+_080B157C: .4byte sTrainerBIntroSpeech
 _080B1580:
 	ldr r0, _080B158C
 _080B1582:
@@ -2833,7 +2833,7 @@ _080B1582:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B158C: .4byte 0x02038874
+_080B158C: .4byte sTrainerAIntroSpeech
 	thumb_func_end GetIntroSpeechOfApproachingTrainer
 
 	thumb_func_start GetTrainerALoseText
@@ -2848,7 +2848,7 @@ GetTrainerALoseText: @ 0x080B1590
 	bl GetSecretBaseTrainerLoseText
 	b _080B15AC
 	.align 2, 0
-_080B15A4: .4byte 0x0203886A
+_080B15A4: .4byte gTrainerBattleOpponent_A
 _080B15A8:
 	ldr r0, _080B15C4
 	ldr r0, [r0]
@@ -2863,7 +2863,7 @@ _080B15AC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B15C4: .4byte 0x0203887C
+_080B15C4: .4byte sTrainerADefeatSpeech
 _080B15C8: .4byte 0x02021C7C
 	thumb_func_end GetTrainerALoseText
 
@@ -2883,7 +2883,7 @@ GetTrainerBLoseText: @ 0x080B15CC
 	bx r1
 	.align 2, 0
 _080B15E8: .4byte 0x02021C7C
-_080B15EC: .4byte 0x02038880
+_080B15EC: .4byte sTrainerBDefeatSpeech
 	thumb_func_end GetTrainerBLoseText
 
 	thumb_func_start GetTrainerWonSpeech
@@ -2895,7 +2895,7 @@ GetTrainerWonSpeech: @ 0x080B15F0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B1600: .4byte 0x02038884
+_080B1600: .4byte sTrainerVictorySpeech
 	thumb_func_end GetTrainerWonSpeech
 
 	thumb_func_start GetTrainerCantBattleSpeech
@@ -2907,7 +2907,7 @@ GetTrainerCantBattleSpeech: @ 0x080B1604
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B1614: .4byte 0x02038888
+_080B1614: .4byte sTrainerCannotBattleSpeech
 	thumb_func_end GetTrainerCantBattleSpeech
 
 	thumb_func_start FirstBattleTrainerIdToRematchTableId
@@ -3462,7 +3462,7 @@ _080B19CE:
 	bx r0
 	.align 2, 0
 _080B19D4: .4byte 0x0000012F
-_080B19D8: .4byte 0x0203886A
+_080B19D8: .4byte gTrainerBattleOpponent_A
 _080B19DC: .4byte 0x0000FFFF
 	thumb_func_end RegisterTrainerInMatchCall
 
@@ -3700,7 +3700,7 @@ ShouldTryRematchBattle: @ 0x080B1B58
 	b _080B1B86
 	.align 2, 0
 _080B1B7C: .4byte gRematchTable
-_080B1B80: .4byte 0x0203886A
+_080B1B80: .4byte gTrainerBattleOpponent_A
 _080B1B84:
 	movs r0, #1
 _080B1B86:
@@ -3722,7 +3722,7 @@ IsTrainerReadyForRematch: @ 0x080B1B8C
 	bx r1
 	.align 2, 0
 _080B1BA0: .4byte gRematchTable
-_080B1BA4: .4byte 0x0203886A
+_080B1BA4: .4byte gTrainerBattleOpponent_A
 	thumb_func_end IsTrainerReadyForRematch
 
 	thumb_func_start HandleRematchVarsOnBattleEnd
@@ -3737,7 +3737,7 @@ HandleRematchVarsOnBattleEnd: @ 0x080B1BA8
 	bx r0
 	.align 2, 0
 _080B1BBC: .4byte gRematchTable
-_080B1BC0: .4byte 0x0203886A
+_080B1BC0: .4byte gTrainerBattleOpponent_A
 	thumb_func_end HandleRematchVarsOnBattleEnd
 
 	thumb_func_start ShouldTryGetTrainerScript
@@ -3756,8 +3756,8 @@ ShouldTryGetTrainerScript: @ 0x080B1BC4
 	movs r0, #1
 	b _080B1BF6
 	.align 2, 0
-_080B1BE0: .4byte 0x02038899
-_080B1BE4: .4byte 0x02038898
+_080B1BE0: .4byte sNoOfPossibleTrainerRetScripts
+_080B1BE4: .4byte sShouldCheckTrainerBScript
 _080B1BE8: .4byte gSpecialVar_Result
 _080B1BEC:
 	ldr r1, _080B1BFC
@@ -3770,7 +3770,7 @@ _080B1BF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B1BFC: .4byte 0x02038898
+_080B1BFC: .4byte sShouldCheckTrainerBScript
 _080B1C00: .4byte gSpecialVar_Result
 	thumb_func_end ShouldTryGetTrainerScript
 

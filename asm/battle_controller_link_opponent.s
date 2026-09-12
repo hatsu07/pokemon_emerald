@@ -4347,7 +4347,7 @@ _08066354:
 	.align 2, 0
 _0806636C: .4byte 0x02022C90
 _08066370: .4byte gActiveBattler
-_08066374: .4byte 0x0203886A
+_08066374: .4byte gTrainerBattleOpponent_A
 _08066378:
 	ldr r0, _08066388
 _0806637A:
@@ -4357,7 +4357,7 @@ _0806637A:
 	lsrs r0, r0, #0x18
 	b _08066530
 	.align 2, 0
-_08066388: .4byte 0x0203886C
+_08066388: .4byte gTrainerBattleOpponent_B
 _0806638C:
 	ldrb r0, [r5]
 	bl GetBattlerMultiplayerId
@@ -4442,7 +4442,7 @@ _08066424:
 	bl GetUnionRoomTrainerPic
 	b _0806652C
 	.align 2, 0
-_08066438: .4byte 0x0203886A
+_08066438: .4byte gTrainerBattleOpponent_A
 _0806643C:
 	bl GetMultiplayerId
 	ldr r6, _08066498
@@ -4699,7 +4699,7 @@ LinkOpponentHandleTrainerSlide: @ 0x0806663C
 	b _0806665A
 	.align 2, 0
 _08066650: .4byte gActiveBattler
-_08066654: .4byte 0x0203886A
+_08066654: .4byte gTrainerBattleOpponent_A
 _08066658:
 	ldr r0, _0806674C
 _0806665A:
@@ -4818,7 +4818,7 @@ _0806665A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806674C: .4byte 0x0203886C
+_0806674C: .4byte gTrainerBattleOpponent_B
 _08066750: .4byte gActiveBattler
 _08066754: .4byte gMultiuseSpriteTemplate
 _08066758: .4byte gTrainerFrontPicCoords

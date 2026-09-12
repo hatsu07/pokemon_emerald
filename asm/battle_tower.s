@@ -106,7 +106,7 @@ _08161F54: .4byte 0x00000CA8
 _08161F58: .4byte 0x00000CDC
 _08161F5C: .4byte sWinStreakFlags
 _08161F60: .4byte 0x03005AEC
-_08161F64: .4byte 0x0203886A
+_08161F64: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitTowerChallenge
 
 	thumb_func_start GetTowerData
@@ -331,7 +331,7 @@ _08162102:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08162124: .4byte 0x0203886A
+_08162124: .4byte gTrainerBattleOpponent_A
 _08162128: .4byte 0x03005AF0
 _0816212C: .4byte 0x00000BEC
 _08162130: .4byte 0x00000D04
@@ -564,7 +564,7 @@ _081622EE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08162300: .4byte 0x0203886A
+_08162300: .4byte gTrainerBattleOpponent_A
 	thumb_func_end ChooseSpecialBattleTowerTrainer
 
 	thumb_func_start ChooseNextBattleTowerTrainer
@@ -629,9 +629,9 @@ _08162328:
 	.align 2, 0
 _08162388: .4byte 0x000040CE
 _0816238C: .4byte 0x00000CB2
-_08162390: .4byte 0x0203886A
+_08162390: .4byte gTrainerBattleOpponent_A
 _08162394: .4byte 0x00000CB4
-_08162398: .4byte 0x0203886C
+_08162398: .4byte gTrainerBattleOpponent_B
 _0816239C:
 	bl ChooseSpecialBattleTowerTrainer
 	lsls r0, r0, #0x18
@@ -649,7 +649,7 @@ _0816239C:
 	adds r2, #2
 	b _0816243C
 	.align 2, 0
-_081623C0: .4byte 0x0203886A
+_081623C0: .4byte gTrainerBattleOpponent_A
 _081623C4: .4byte 0x00000CB2
 _081623C8:
 	lsls r7, r5, #0x18
@@ -724,7 +724,7 @@ _08162444:
 _0816244C: .4byte 0x00000CB2
 _08162450: .4byte 0x00000CB4
 _08162454: .4byte 0x03005AF0
-_08162458: .4byte 0x0203886A
+_08162458: .4byte gTrainerBattleOpponent_A
 	thumb_func_end ChooseNextBattleTowerTrainer
 
 	thumb_func_start GetRandomScaledFrontierTrainerId
@@ -2178,7 +2178,7 @@ FillFrontierTrainerParty: @ 0x08162F68
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08162F88: .4byte 0x0203886A
+_08162F88: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillFrontierTrainerParty
 
 	thumb_func_start FillFrontierTrainersParties
@@ -2202,8 +2202,8 @@ FillFrontierTrainersParties: @ 0x08162F8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08162FB8: .4byte 0x0203886A
-_08162FBC: .4byte 0x0203886C
+_08162FB8: .4byte gTrainerBattleOpponent_A
+_08162FBC: .4byte gTrainerBattleOpponent_B
 	thumb_func_end FillFrontierTrainersParties
 
 	thumb_func_start FillTentTrainerParty
@@ -2222,7 +2222,7 @@ FillTentTrainerParty: @ 0x08162FC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08162FE0: .4byte 0x0203886A
+_08162FE0: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillTentTrainerParty
 
 	thumb_func_start FillTrainerParty
@@ -2277,7 +2277,7 @@ _08163044:
 	b _08163180
 	.align 2, 0
 _08163048: .4byte 0x0000012B
-_0816304C: .4byte 0x0203886A
+_0816304C: .4byte gTrainerBattleOpponent_A
 _08163050: .4byte 0x0203B954
 _08163054: .4byte 0x0000FFFF
 _08163058:
@@ -2867,7 +2867,7 @@ FillFactoryTrainerParty: @ 0x081634B0
 	.align 2, 0
 _081634D4: .4byte 0x03005AF0
 _081634D8: .4byte 0x00000CA9
-_081634DC: .4byte 0x0203886A
+_081634DC: .4byte gTrainerBattleOpponent_A
 _081634E0:
 	ldr r0, _081634F0
 	ldrh r0, [r0]
@@ -2877,7 +2877,7 @@ _081634EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081634F0: .4byte 0x0203886A
+_081634F0: .4byte gTrainerBattleOpponent_A
 	thumb_func_end FillFactoryTrainerParty
 
 	thumb_func_start FillFactoryFrontierTrainerParty
@@ -3310,7 +3310,7 @@ GetOpponentIntroSpeech: @ 0x0816383C
 	b _0816385A
 	.align 2, 0
 _08163850: .4byte gSpecialVar_0x8005
-_08163854: .4byte 0x0203886C
+_08163854: .4byte gTrainerBattleOpponent_B
 _08163858:
 	ldr r0, _0816386C
 _0816385A:
@@ -3324,7 +3324,7 @@ _0816385A:
 	ldr r1, _08163874
 	b _081638AE
 	.align 2, 0
-_0816386C: .4byte 0x0203886A
+_0816386C: .4byte gTrainerBattleOpponent_A
 _08163870: .4byte 0x03005AF0
 _08163874: .4byte 0x00000BFC
 _08163878:
@@ -3587,7 +3587,7 @@ _08163A8C:
 	str r0, [r5]
 	b _08163ACE
 	.align 2, 0
-_08163AB0: .4byte 0x0203886E
+_08163AB0: .4byte gPartnerTrainerId
 _08163AB4: .4byte 0x03005AF0
 _08163AB8: .4byte 0x00000CD6
 _08163ABC: .4byte 0x00408041
@@ -3683,7 +3683,7 @@ _08163B80: .4byte 0x03005AF0
 _08163B84: .4byte gEnemyParty
 _08163B88: .4byte 0x02022C90
 _08163B8C: .4byte 0x00000808
-_08163B90: .4byte 0x0203886A
+_08163B90: .4byte gTrainerBattleOpponent_A
 _08163B94: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case3:
 	ldr r4, _08163BD4
@@ -3718,7 +3718,7 @@ _08163BC2:
 _08163BD4: .4byte 0x02022C90
 _08163BD8: .4byte 0x00010008
 _08163BDC: .4byte 0x000040CE
-_08163BE0: .4byte 0x0203886A
+_08163BE0: .4byte gTrainerBattleOpponent_A
 _08163BE4: .4byte 0x000003FE
 _08163BE8: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case4:
@@ -3911,10 +3911,10 @@ _08163D90:
 _08163D98: .4byte 0x02022C90
 _08163D9C: .4byte 0x00408049
 _08163DA0: .4byte 0x00000C03
-_08163DA4: .4byte 0x0203889C
+_08163DA4: .4byte gApproachingTrainerId
 _08163DA8: .4byte MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload
 _08163DAC: .4byte MossdeepCity_SpaceCenter_2F_EventScript_MaxieTrainerBattleTail
-_08163DB0: .4byte 0x0203886E
+_08163DB0: .4byte gPartnerTrainerId
 _08163DB4: .4byte Task_StartBattleAfterTransition
 	thumb_func_end DoSpecialTrainerBattle
 
@@ -5294,7 +5294,7 @@ _08164898: .4byte 0x00000CC6
 	strh r0, [r4]
 	b _08164926
 	.align 2, 0
-_081648D0: .4byte 0x0203886E
+_081648D0: .4byte gPartnerTrainerId
 _081648D4: .4byte 0x0000012B
 _081648D8: .4byte 0x03005AF0
 _081648DC: .4byte 0x00000CB4
@@ -5414,7 +5414,7 @@ _081649B8: .4byte 0x03005AF0
 _081649BC: .4byte 0x03005FD8
 _081649C0: .4byte 0x00000CD8
 _081649C4: .4byte 0x00000CDA
-_081649C8: .4byte 0x0203886E
+_081649C8: .4byte gPartnerTrainerId
 _081649CC: .4byte 0x00000CB4
 _081649D0: .4byte 0x00000CD6
 _081649D4: .4byte sPartnerTrainerTextTables
@@ -5715,8 +5715,8 @@ _08164BF0: .4byte gSpecialVar_Result
 _08164C58: .4byte 0x03005AF0
 _08164C5C: .4byte 0x00000CB4
 _08164C60: .4byte 0x0202207C
-_08164C64: .4byte 0x0203886A
-_08164C68: .4byte 0x0203886C
+_08164C64: .4byte gTrainerBattleOpponent_A
+_08164C68: .4byte gTrainerBattleOpponent_B
 _08164C6C: .4byte 0x030031C4
 _08164C70: .4byte 0x0300319C
 _08164C74: .4byte gSpecialVar_Result
@@ -5855,7 +5855,7 @@ _08164D6A:
 _08164D70: .4byte 0x000040CE
 _08164D74: .4byte 0x03005AF0
 _08164D78: .4byte 0x00000BD8
-_08164D7C: .4byte 0x0203886A
+_08164D7C: .4byte gTrainerBattleOpponent_A
 _08164D80: .4byte 0x00000BEB
 _08164D84: .4byte gBattlerPartyIndexes
 _08164D88: .4byte gEnemyParty
@@ -7850,7 +7850,7 @@ _08165C98:
 _08165CA0: .4byte 0x03005AF0
 _08165CA4: .4byte 0x00000CB2
 _08165CA8: .4byte 0x00000CB4
-_08165CAC: .4byte 0x0203886A
+_08165CAC: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetNextBattleTentOpponent
 
 	thumb_func_start FillTentTrainerParty_
@@ -7886,7 +7886,7 @@ FillTentTrainerParty_: @ 0x08165CB0
 	ldrh r1, [r2]
 	b _08165D0A
 	.align 2, 0
-_08165CF0: .4byte 0x0203886A
+_08165CF0: .4byte gTrainerBattleOpponent_A
 _08165CF4: .4byte 0x0203B954
 _08165CF8:
 	ldr r0, [sp, #0x24]

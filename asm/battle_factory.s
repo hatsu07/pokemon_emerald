@@ -152,7 +152,7 @@ _081A5D2C: .4byte 0x03001284
 _081A5D30: .4byte 0x03005AEC
 _081A5D34: .4byte 0x0000FFFF
 _081A5D38: .4byte 0x03005FD8
-_081A5D3C: .4byte 0x0203886A
+_081A5D3C: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitFactoryChallenge
 
 	thumb_func_start GetBattleFactoryData
@@ -681,7 +681,7 @@ _081A612C: .4byte 0x0203B954
 _081A6130: .4byte gBattleFrontierTrainers
 _081A6134: .4byte 0x00000CB2
 _081A6138: .4byte 0x00000CB4
-_081A613C: .4byte 0x0203886A
+_081A613C: .4byte gTrainerBattleOpponent_A
 _081A6140: .4byte 0x0203B958
 _081A6144: .4byte 0x00000351
 _081A6148: .4byte gBattleFrontierHeldItems
@@ -698,7 +698,7 @@ SetOpponentGfxVar: @ 0x081A6150
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A6160: .4byte 0x0203886A
+_081A6160: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetOpponentGfxVar
 
 	thumb_func_start SetRentalsToOpponentParty
@@ -2288,7 +2288,7 @@ _081A6D94: .4byte 0x03005AF0
 _081A6D98: .4byte 0x00000CA9
 _081A6D9C: .4byte 0x000040CE
 _081A6DA0: .4byte 0x00000DE2
-_081A6DA4: .4byte 0x0203886A
+_081A6DA4: .4byte gTrainerBattleOpponent_A
 _081A6DA8: .4byte 0x000003FE
 _081A6DAC:
 	cmp r2, #3

@@ -4537,7 +4537,7 @@ _08069A5C:
 	.align 2, 0
 _08069A60: .4byte 0x02022C90
 _08069A64: .4byte 0x023F0902
-_08069A68: .4byte 0x0203886A
+_08069A68: .4byte gTrainerBattleOpponent_A
 _08069A6C:
 	movs r0, #1
 _08069A6E:
@@ -12216,7 +12216,7 @@ _0806D556:
 	.align 2, 0
 _0806D560: .4byte 0x02022C90
 _0806D564: .4byte gTrainers
-_0806D568: .4byte 0x0203886A
+_0806D568: .4byte gTrainerBattleOpponent_A
 _0806D56C: .4byte sFriendshipEventModifiers
 	thumb_func_end AdjustFriendship
 
@@ -13540,7 +13540,7 @@ _0806DF04:
 	.align 2, 0
 _0806DF1C: .4byte 0x02000002
 _0806DF20: .4byte 0x003F0100
-_0806DF24: .4byte 0x0203886A
+_0806DF24: .4byte gTrainerBattleOpponent_A
 _0806DF28:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
@@ -13569,7 +13569,7 @@ _0806DF4A:
 	mov pc, r0
 	.align 2, 0
 _0806DF54: .4byte gTrainers
-_0806DF58: .4byte 0x0203886A
+_0806DF58: .4byte gTrainerBattleOpponent_A
 _0806DF5C: .4byte .LGetBattleBGM_JumpTable
 .LGetBattleBGM_JumpTable: @ jump table
 	.4byte .LGetBattleBGM_Case0_6_8_46 @ case 0
@@ -13679,7 +13679,7 @@ _0806E094:
 	beq .LGetBattleBGM_Case1_2_3_4_5_7_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_30_31_32_33_34_36_37_38_39_40_41_42_43_44_45_48_49_51_52_53_54
 	b _0806E082
 	.align 2, 0
-_0806E0AC: .4byte 0x0203886A
+_0806E0AC: .4byte gTrainerBattleOpponent_A
 _0806E0B0: .4byte gTrainers + 4
 _0806E0B4: .4byte gText_BattleWallyName
 .LGetBattleBGM_Case28:
@@ -14486,7 +14486,7 @@ GetTrainerPartnerName: @ 0x0806E684
 	b _0806E6F0
 	.align 2, 0
 _0806E6A4: .4byte 0x02022C90
-_0806E6A8: .4byte 0x0203886E
+_0806E6A8: .4byte gPartnerTrainerId
 _0806E6AC: .4byte 0x00000C03
 _0806E6B0: .4byte gStevenTrainerName
 _0806E6B4:

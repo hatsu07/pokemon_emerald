@@ -1591,7 +1591,7 @@ PlayerAvatarTransition_Surfing: @ 0x0808AE3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808AE90: .4byte 0x020388A8
+_0808AE90: .4byte gFieldEffectArguments
 _0808AE94: .4byte gPlayerAvatar
 	thumb_func_end PlayerAvatarTransition_Surfing
 
@@ -3651,7 +3651,7 @@ _0808BDD6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808BDE0: .4byte 0x020388A8
+_0808BDE0: .4byte gFieldEffectArguments
 _0808BDE4: .4byte 0x020205AC
 	thumb_func_end do_boulder_dust
 

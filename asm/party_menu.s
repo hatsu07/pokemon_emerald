@@ -10933,7 +10933,7 @@ _081B541C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5424: .4byte 0x020388A8
+_081B5424: .4byte gFieldEffectArguments
 _081B5428: .4byte 0x0203CBB8
 	thumb_func_end task_launch_hm_phase_2
 
@@ -11019,7 +11019,7 @@ hm_surf_run_dp02scr: @ 0x081B54A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B54BC: .4byte 0x020388A8
+_081B54BC: .4byte gFieldEffectArguments
 	thumb_func_end hm_surf_run_dp02scr
 
 	thumb_func_start SetUpFieldMove_Surf
@@ -11133,7 +11133,7 @@ hm2_waterfall: @ 0x081B5574
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B558C: .4byte 0x020388A8
+_081B558C: .4byte gFieldEffectArguments
 	thumb_func_end hm2_waterfall
 
 	thumb_func_start SetUpFieldMove_Waterfall
@@ -11199,7 +11199,7 @@ FieldCallback_Dive: @ 0x081B55F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5610: .4byte 0x020388A8
+_081B5610: .4byte gFieldEffectArguments
 	thumb_func_end FieldCallback_Dive
 
 	thumb_func_start SetUpFieldMove_Dive
@@ -11215,7 +11215,7 @@ SetUpFieldMove_Dive: @ 0x081B5614
 	movs r0, #0
 	b _081B563E
 	.align 2, 0
-_081B562C: .4byte 0x020388A8
+_081B562C: .4byte gFieldEffectArguments
 _081B5630:
 	ldr r1, _081B5644
 	ldr r0, _081B5648

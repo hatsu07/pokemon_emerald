@@ -1888,7 +1888,7 @@ _080B2B4C:
 	bx r0
 	.align 2, 0
 _080B2B54: .4byte gSpecialVar_0x8004
-_080B2B58: .4byte 0x0203886A
+_080B2B58: .4byte gTrainerBattleOpponent_A
 _080B2B5C: .4byte CB2_InitBattle
 _080B2B60: .4byte 0x03002360
 _080B2B64: .4byte CB2_ReturnFromCableClubBattle
@@ -2075,7 +2075,7 @@ _080B2CDA:
 _080B2CE0: .4byte 0x020226A0
 _080B2CE4: .4byte 0x00002211
 _080B2CE8: .4byte gSpecialVar_0x8004
-_080B2CEC: .4byte 0x0203886A
+_080B2CEC: .4byte gTrainerBattleOpponent_A
 _080B2CF0: .4byte CB2_InitBattle
 _080B2CF4: .4byte 0x03002360
 _080B2CF8: .4byte CB2_ReturnFromCableClubBattle

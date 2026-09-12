@@ -105,7 +105,7 @@ _08195624: .4byte 0x00000CDC
 _08195628: .4byte gBattlePalaceWinStreakFlags
 _0819562C: .4byte 0x00000DC8
 _08195630: .4byte 0x03005AEC
-_08195634: .4byte 0x0203886A
+_08195634: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitPalaceChallenge
 
 	thumb_func_start GetPalaceData
@@ -373,7 +373,7 @@ SetPalaceOpponent: @ 0x08195820
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819584C: .4byte 0x0203886A
+_0819584C: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetPalaceOpponent
 
 	thumb_func_start BufferOpponentIntroSpeech
@@ -395,7 +395,7 @@ _0819586C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08195870: .4byte 0x0203886A
+_08195870: .4byte gTrainerBattleOpponent_A
 _08195874: .4byte 0x0000012B
 _08195878: .4byte 0x0203B954
 	thumb_func_end BufferOpponentIntroSpeech

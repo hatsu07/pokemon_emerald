@@ -656,7 +656,7 @@ _08154300:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154308: .4byte 0x020388A8
+_08154308: .4byte gFieldEffectArguments
 _0815430C: .4byte gObjectEvents
 _08154310: .4byte gFieldEffectObjectTemplatePointers
 _08154314: .4byte gFieldEffectHelpersData_085ACA46
@@ -837,7 +837,7 @@ _08154474:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154480: .4byte 0x020388A8
+_08154480: .4byte gFieldEffectArguments
 _08154484: .4byte gFieldEffectObjectTemplatePointers
 _08154488: .4byte 0x020205AC
 	thumb_func_end FldEff_TallGrass
@@ -1029,7 +1029,7 @@ _081545F0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081545F8: .4byte 0x020388A8
+_081545F8: .4byte gFieldEffectArguments
 _081545FC: .4byte gFieldEffectObjectTemplatePointers
 _08154600: .4byte 0x020205AC
 	thumb_func_end FldEff_JumpTallGrass
@@ -1188,7 +1188,7 @@ _08154724:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154730: .4byte 0x020388A8
+_08154730: .4byte gFieldEffectArguments
 _08154734: .4byte gFieldEffectObjectTemplatePointers
 _08154738: .4byte 0x020205AC
 	thumb_func_end FldEff_LongGrass
@@ -1372,7 +1372,7 @@ _08154894:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815489C: .4byte 0x020388A8
+_0815489C: .4byte gFieldEffectArguments
 _081548A0: .4byte gFieldEffectObjectTemplatePointers
 _081548A4: .4byte 0x020205AC
 	thumb_func_end FldEff_JumpLongGrass
@@ -1453,7 +1453,7 @@ _08154934:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815493C: .4byte 0x020388A8
+_0815493C: .4byte gFieldEffectArguments
 _08154940: .4byte gObjectEvents
 _08154944: .4byte gFieldEffectObjectTemplatePointers
 _08154948: .4byte 0x020205AC
@@ -1636,7 +1636,7 @@ _08154A9E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154AA8: .4byte 0x020388A8
+_08154AA8: .4byte gFieldEffectArguments
 _08154AAC: .4byte gFieldEffectObjectTemplatePointers
 _08154AB0: .4byte 0x020205AC
 	thumb_func_end FldEff_SandFootprints
@@ -1694,7 +1694,7 @@ _08154B14:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154B1C: .4byte 0x020388A8
+_08154B1C: .4byte gFieldEffectArguments
 _08154B20: .4byte gFieldEffectObjectTemplatePointers
 _08154B24: .4byte 0x020205AC
 	thumb_func_end FldEff_DeepSandFootprints
@@ -1752,7 +1752,7 @@ _08154B88:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154B90: .4byte 0x020388A8
+_08154B90: .4byte gFieldEffectArguments
 _08154B94: .4byte gFieldEffectObjectTemplatePointers
 _08154B98: .4byte 0x020205AC
 	thumb_func_end FldEff_BikeTireTracks
@@ -1909,7 +1909,7 @@ _08154CB2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154CBC: .4byte 0x020388A8
+_08154CBC: .4byte gFieldEffectArguments
 _08154CC0: .4byte gObjectEvents
 _08154CC4: .4byte gFieldEffectObjectTemplatePointers
 _08154CC8: .4byte 0x020205AC
@@ -2039,7 +2039,7 @@ _08154DB4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154DBC: .4byte 0x020388A8
+_08154DBC: .4byte gFieldEffectArguments
 _08154DC0: .4byte gFieldEffectObjectTemplatePointers
 _08154DC4: .4byte 0x020205AC
 	thumb_func_end FldEff_JumpSmallSplash
@@ -2096,7 +2096,7 @@ _08154E24:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154E2C: .4byte 0x020388A8
+_08154E2C: .4byte gFieldEffectArguments
 _08154E30: .4byte gFieldEffectObjectTemplatePointers
 _08154E34: .4byte 0x020205AC
 	thumb_func_end FldEff_JumpBigSplash
@@ -2180,7 +2180,7 @@ _08154ECE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08154ED8: .4byte 0x020388A8
+_08154ED8: .4byte gFieldEffectArguments
 _08154EDC: .4byte gObjectEvents
 _08154EE0: .4byte gFieldEffectObjectTemplatePointers
 _08154EE4: .4byte 0x020205AC
@@ -2316,7 +2316,7 @@ _08154FDC:
 	bx r1
 	.align 2, 0
 _08154FE4: .4byte gFieldEffectObjectTemplatePointers
-_08154FE8: .4byte 0x020388A8
+_08154FE8: .4byte gFieldEffectArguments
 _08154FEC: .4byte 0x020205AC
 	thumb_func_end FldEff_Ripple
 
@@ -2396,7 +2396,7 @@ _0815507C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08155084: .4byte 0x020388A8
+_08155084: .4byte gFieldEffectArguments
 _08155088: .4byte gObjectEvents
 _0815508C: .4byte gFieldEffectObjectTemplatePointers
 _08155090: .4byte 0x020205AC
@@ -2531,7 +2531,7 @@ _08155184:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815518C: .4byte 0x020388A8
+_0815518C: .4byte gFieldEffectArguments
 _08155190: .4byte gFieldEffectObjectTemplatePointers
 _08155194: .4byte 0x020205AC
 	thumb_func_end FldEff_Unknown19
@@ -2586,7 +2586,7 @@ _081551F0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081551F8: .4byte 0x020388A8
+_081551F8: .4byte gFieldEffectArguments
 _081551FC: .4byte gFieldEffectObjectTemplatePointers
 _08155200: .4byte 0x020205AC
 	thumb_func_end FldEff_Unknown20
@@ -2641,7 +2641,7 @@ _0815525C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08155264: .4byte 0x020388A8
+_08155264: .4byte gFieldEffectArguments
 _08155268: .4byte gFieldEffectObjectTemplatePointers
 _0815526C: .4byte 0x020205AC
 	thumb_func_end FldEff_Unknown21
@@ -2696,7 +2696,7 @@ _081552C8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081552D0: .4byte 0x020388A8
+_081552D0: .4byte gFieldEffectArguments
 _081552D4: .4byte gFieldEffectObjectTemplatePointers
 _081552D8: .4byte 0x020205AC
 	thumb_func_end FldEff_Unknown22
@@ -2727,7 +2727,7 @@ StartAshFieldEffect: @ 0x081552DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815530C: .4byte 0x020388A8
+_0815530C: .4byte gFieldEffectArguments
 	thumb_func_end StartAshFieldEffect
 
 	thumb_func_start FldEff_Ash
@@ -2796,7 +2796,7 @@ _08155386:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08155390: .4byte 0x020388A8
+_08155390: .4byte gFieldEffectArguments
 _08155394: .4byte gFieldEffectObjectTemplatePointers
 _08155398: .4byte 0x020205AC
 	thumb_func_end FldEff_Ash
@@ -2971,7 +2971,7 @@ _081554CA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081554D8: .4byte 0x020388A8
+_081554D8: .4byte gFieldEffectArguments
 _081554DC: .4byte gFieldEffectObjectTemplatePointers
 _081554E0: .4byte 0x020205AC
 _081554E4: .4byte 0x0000FFFF

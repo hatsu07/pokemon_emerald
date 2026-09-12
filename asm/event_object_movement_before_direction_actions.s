@@ -6007,7 +6007,7 @@ _0808F866:
 	movs r0, #0
 	b _0808F8B2
 	.align 2, 0
-_0808F86C: .4byte 0x020388A8
+_0808F86C: .4byte gFieldEffectArguments
 _0808F870:
 	ldrb r1, [r4, #1]
 	movs r0, #0x21
@@ -6106,7 +6106,7 @@ MovementType_BerryTreeGrowth_Step2: @ 0x0808F8D8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808F920: .4byte 0x020388A8
+_0808F920: .4byte gFieldEffectArguments
 	thumb_func_end MovementType_BerryTreeGrowth_Step2
 
 	thumb_func_start MovementType_BerryTreeGrowth_Step3
@@ -11507,7 +11507,7 @@ _08091EF4:
 	bx r0
 	.align 2, 0
 _08091F10: .4byte gObjectEvents
-_08091F14: .4byte 0x020388A8
+_08091F14: .4byte gFieldEffectArguments
 _08091F18: .4byte MovementType_Disguise_Callback
 	thumb_func_end MovementType_TreeDisguise
 
@@ -11573,7 +11573,7 @@ _08091F70:
 	bx r0
 	.align 2, 0
 _08091F8C: .4byte gObjectEvents
-_08091F90: .4byte 0x020388A8
+_08091F90: .4byte gFieldEffectArguments
 _08091F94: .4byte MovementType_Disguise_Callback
 	thumb_func_end MovementType_MountainDisguise
 

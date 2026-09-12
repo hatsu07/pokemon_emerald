@@ -4544,7 +4544,7 @@ PlayerPartnerHandleDrawTrainerPic: @ 0x081BD018
 	ldrb r1, [r0, #0x1c]
 	b _081BD05A
 	.align 2, 0
-_081BD038: .4byte 0x0203886E
+_081BD038: .4byte gPartnerTrainerId
 _081BD03C: .4byte 0x00000C03
 _081BD040: .4byte gTrainerBackPicCoords
 _081BD044:
@@ -4644,7 +4644,7 @@ _081BD05A:
 	b _081BD218
 	.align 2, 0
 _081BD10C: .4byte gTrainerFrontPicCoords
-_081BD110: .4byte 0x0203886E
+_081BD110: .4byte gPartnerTrainerId
 _081BD114: .4byte 0x00000C03
 _081BD118: .4byte gActiveBattler
 _081BD11C: .4byte gMultiuseSpriteTemplate
@@ -6351,7 +6351,7 @@ _081BDE7C: .4byte 0x0000FFD8
 _081BDE80: .4byte InitAndRunAnimFastLinearTranslation
 _081BDE84: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
 _081BDE88: .4byte 0x0000D6F9
-_081BDE8C: .4byte 0x0203886E
+_081BDE8C: .4byte gPartnerTrainerId
 _081BDE90: .4byte 0x00000C03
 _081BDE94: .4byte gTrainerBackPicPaletteTable
 _081BDE98:

@@ -156,7 +156,7 @@ _0814E2BC:
 	ldr r7, _0814E2D0
 	b _0814E788
 	.align 2, 0
-_0814E2CC: .4byte 0x0203886A
+_0814E2CC: .4byte gTrainerBattleOpponent_A
 _0814E2D0: .4byte gBattleMessageData_085AAE68
 _0814E2D4:
 	movs r0, #0x80
@@ -339,7 +339,7 @@ _0814E428:
 	b _0814E788
 	.align 2, 0
 _0814E42C: .4byte 0x02000002
-_0814E430: .4byte 0x0203886A
+_0814E430: .4byte gTrainerBattleOpponent_A
 _0814E434: .4byte sText_LinkTrainerSentOutPkmn
 _0814E438: .4byte sText_Trainer1SentOutPkmn
 .LBufferStringBattle_Case2:
@@ -412,7 +412,7 @@ _0814E4BC:
 	ldr r7, _0814E4CC
 	b _0814E788
 	.align 2, 0
-_0814E4C0: .4byte 0x0203886A
+_0814E4C0: .4byte gTrainerBattleOpponent_A
 _0814E4C4: .4byte 0x02022C90
 _0814E4C8: .4byte sText_LinkTrainer1WithdrewPkmn
 _0814E4CC: .4byte sText_LinkTrainer2WithdrewPkmn
@@ -504,7 +504,7 @@ _0814E574:
 	ldr r7, _0814E580
 	b _0814E788
 	.align 2, 0
-_0814E578: .4byte 0x0203886A
+_0814E578: .4byte gTrainerBattleOpponent_A
 _0814E57C: .4byte gText_LinkOpponentSentOutPokemonMessage
 _0814E580: .4byte sText_Trainer1SentOutPkmn2
 _0814E584:
@@ -622,7 +622,7 @@ _0814E660:
 	ldr r7, _0814E670
 	b _0814E788
 	.align 2, 0
-_0814E66C: .4byte 0x0203886A
+_0814E66C: .4byte gTrainerBattleOpponent_A
 _0814E670: .4byte sText_WildFled
 _0814E674:
 	mov r1, ip
@@ -700,7 +700,7 @@ _0814E6E8:
 	beq _0814E716
 	b _0814E788
 	.align 2, 0
-_0814E708: .4byte 0x0203886A
+_0814E708: .4byte gTrainerBattleOpponent_A
 _0814E70C: .4byte gBattleTextBuff1
 _0814E710:
 	cmp r0, #3
@@ -1856,7 +1856,7 @@ _0814F108:
 	lsrs r0, r0, #0x10
 	b _0814F5BC
 	.align 2, 0
-_0814F120: .4byte 0x0203886A
+_0814F120: .4byte gTrainerBattleOpponent_A
 _0814F124:
 	ldr r0, _0814F130
 	cmp r2, r0
@@ -1962,7 +1962,7 @@ _0814F1D4:
 	strb r0, [r1]
 	b _0814F5DA
 	.align 2, 0
-_0814F1EC: .4byte 0x0203886A
+_0814F1EC: .4byte gTrainerBattleOpponent_A
 _0814F1F0: .4byte 0x020226A0
 _0814F1F4:
 	ldr r0, _0814F204
@@ -2100,7 +2100,7 @@ _0814F2E0: .4byte 0x03005AF0
 	.align 2, 0
 _0814F2F8: .4byte 0x02022C90
 _0814F2FC: .4byte 0x003F0100
-_0814F300: .4byte 0x0203886A
+_0814F300: .4byte gTrainerBattleOpponent_A
 _0814F304:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
@@ -2112,7 +2112,7 @@ _0814F304:
 	movs r0, #4
 	b _0814F5A0
 	.align 2, 0
-_0814F318: .4byte 0x0203886A
+_0814F318: .4byte gTrainerBattleOpponent_A
 _0814F31C:
 	bl GetTrainerALoseText
 	adds r4, r0, #0
@@ -2129,7 +2129,7 @@ _0814F31C:
 	.align 2, 0
 _0814F334: .4byte 0x02022C90
 _0814F338: .4byte 0x003F0100
-_0814F33C: .4byte 0x0203886A
+_0814F33C: .4byte gTrainerBattleOpponent_A
 _0814F340:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
@@ -2141,7 +2141,7 @@ _0814F34C:
 	ldr r0, _0814F350
 	b _0814F59C
 	.align 2, 0
-_0814F350: .4byte 0x0203886A
+_0814F350: .4byte gTrainerBattleOpponent_A
 .LBattleStringExpandPlaceholders_Case38:
 	ldr r0, _0814F3A8
 	ldrb r0, [r0, #0x17]
@@ -2305,7 +2305,7 @@ _0814F488: .4byte sText_AllyPkmnPrefix3
 	.align 2, 0
 _0814F49C: .4byte 0x02022C90
 _0814F4A0: .4byte 0x003F0100
-_0814F4A4: .4byte 0x0203886C
+_0814F4A4: .4byte gTrainerBattleOpponent_B
 _0814F4A8:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
@@ -2317,7 +2317,7 @@ _0814F4A8:
 	bl GetTrainerHillOpponentClass
 	b _0814F5B8
 	.align 2, 0
-_0814F4BC: .4byte 0x0203886C
+_0814F4BC: .4byte gTrainerBattleOpponent_B
 _0814F4C0:
 	ldr r1, _0814F4D0
 	ldr r0, _0814F4D4
@@ -2329,7 +2329,7 @@ _0814F4C0:
 	b _0814F5BE
 	.align 2, 0
 _0814F4D0: .4byte gTrainers
-_0814F4D4: .4byte 0x0203886C
+_0814F4D4: .4byte gTrainerBattleOpponent_B
 .LBattleStringExpandPlaceholders_Case47:
 	ldr r0, _0814F4E8
 	ldr r1, [r0]
@@ -2342,7 +2342,7 @@ _0814F4D4: .4byte 0x0203886C
 	.align 2, 0
 _0814F4E8: .4byte 0x02022C90
 _0814F4EC: .4byte 0x003F0100
-_0814F4F0: .4byte 0x0203886C
+_0814F4F0: .4byte gTrainerBattleOpponent_B
 _0814F4F4:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
@@ -2355,7 +2355,7 @@ _0814F4F4:
 	bl GetTrainerHillTrainerName
 	b _0814F5DA
 	.align 2, 0
-_0814F50C: .4byte 0x0203886C
+_0814F50C: .4byte gTrainerBattleOpponent_B
 _0814F510:
 	ldr r0, _0814F51C
 	ldrh r0, [r0]
@@ -2365,7 +2365,7 @@ _0814F514:
 	adds r4, r0, r1
 	b _0814F5DC
 	.align 2, 0
-_0814F51C: .4byte 0x0203886C
+_0814F51C: .4byte gTrainerBattleOpponent_B
 _0814F520: .4byte gTrainers + 4
 .LBattleStringExpandPlaceholders_Case48:
 	ldr r0, _0814F538
@@ -2381,7 +2381,7 @@ _0814F520: .4byte gTrainers + 4
 	.align 2, 0
 _0814F538: .4byte 0x02022C90
 _0814F53C: .4byte 0x003F0100
-_0814F540: .4byte 0x0203886C
+_0814F540: .4byte gTrainerBattleOpponent_B
 _0814F544:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
@@ -2393,7 +2393,7 @@ _0814F544:
 	movs r0, #4
 	b _0814F5A0
 	.align 2, 0
-_0814F558: .4byte 0x0203886C
+_0814F558: .4byte gTrainerBattleOpponent_B
 _0814F55C:
 	bl GetTrainerBLoseText
 	adds r4, r0, #0
@@ -2416,7 +2416,7 @@ _0814F576:
 	.align 2, 0
 _0814F580: .4byte 0x02022C90
 _0814F584: .4byte 0x003F0100
-_0814F588: .4byte 0x0203886C
+_0814F588: .4byte gTrainerBattleOpponent_B
 _0814F58C: .4byte 0x02021C7C
 _0814F590:
 	movs r0, #0x80
@@ -2433,7 +2433,7 @@ _0814F5A0:
 	ldr r4, _0814F5AC
 	b _0814F5DC
 	.align 2, 0
-_0814F5A8: .4byte 0x0203886C
+_0814F5A8: .4byte gTrainerBattleOpponent_B
 _0814F5AC: .4byte 0x02021C7C
 .LBattleStringExpandPlaceholders_Case50:
 	ldr r0, _0814F5C8
@@ -2452,7 +2452,7 @@ _0814F5BE:
 	adds r4, r1, r0
 	b _0814F5DC
 	.align 2, 0
-_0814F5C8: .4byte 0x0203886E
+_0814F5C8: .4byte gPartnerTrainerId
 _0814F5CC: .4byte gTrainerClassNames
 .LBattleStringExpandPlaceholders_Case51:
 	ldr r0, _0814F628
@@ -2506,7 +2506,7 @@ _0814F612:
 	adds r6, #1
 	b _0814F638
 	.align 2, 0
-_0814F628: .4byte 0x0203886E
+_0814F628: .4byte gPartnerTrainerId
 	thumb_func_end BattleStringExpandPlaceholders
 
 	thumb_func_start BattlePutTextOnWindow

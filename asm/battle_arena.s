@@ -891,7 +891,7 @@ _081A5520:
 _081A5544: .4byte 0x00000CDC
 _081A5548: .4byte 0x00000DDA
 _081A554C: .4byte 0x03005AEC
-_081A5550: .4byte 0x0203886A
+_081A5550: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitArenaChallenge
 
 	thumb_func_start GetArenaData
@@ -1226,7 +1226,7 @@ BufferArenaOpponentName: @ 0x081A57D0
 	bx r0
 	.align 2, 0
 _081A57E0: .4byte 0x02021C40
-_081A57E4: .4byte 0x0203886A
+_081A57E4: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferArenaOpponentName
 
 	thumb_func_start DrawArenaRefereeTextBox

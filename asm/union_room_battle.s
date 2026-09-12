@@ -2176,7 +2176,7 @@ _0801A5F2:
 _0801A628: .4byte gPlayerParty
 _0801A62C: .4byte gEnemyParty
 _0801A630: .4byte 0x0203CBC4
-_0801A634: .4byte 0x0203886A
+_0801A634: .4byte gTrainerBattleOpponent_A
 _0801A638: .4byte CB2_InitBattle
 	thumb_func_end CB2_SetUpPartiesAndStartBattle
 

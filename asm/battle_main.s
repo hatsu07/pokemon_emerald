@@ -115,7 +115,7 @@ _080366A0: .4byte 0x05006000
 _080366A4: .4byte 0x00005051
 _080366A8: .4byte gBattle_WIN0H
 _080366AC: .4byte 0x02022C90
-_080366B0: .4byte 0x0203886E
+_080366B0: .4byte gPartnerTrainerId
 _080366B4: .4byte 0x00000C03
 _080366B8: .4byte gBattle_WIN0V
 _080366BC: .4byte gBattle_WIN1H
@@ -321,8 +321,8 @@ _08036880: .4byte CB2_HandleStartBattle
 _08036884: .4byte 0x02022C90
 _08036888: .4byte 0x01000002
 _0803688C: .4byte gEnemyParty
-_08036890: .4byte 0x0203886A
-_08036894: .4byte 0x0203886C
+_08036890: .4byte gTrainerBattleOpponent_A
+_08036894: .4byte gTrainerBattleOpponent_B
 _08036898: .4byte 0x03002360
 _0803689C: .4byte 0x00000439
 _080368A0: .4byte 0x03005AF0
@@ -1187,7 +1187,7 @@ _08036F58: .4byte 0x02022C90
 _08036F5C: .4byte 0x030031C4
 _08036F60: .4byte gBattleStruct
 _08036F64: .4byte 0x00000181
-_08036F68: .4byte 0x0203886A
+_08036F68: .4byte gTrainerBattleOpponent_A
 _08036F6C: .4byte 0x020226A0
 _08036F70: .4byte gBattleCommunication
 _08036F74: .4byte 0x0300319C
@@ -1690,8 +1690,8 @@ _080373D4: .4byte 0x0300319C
 _080373D8: .4byte 0x02022C90
 _080373DC: .4byte 0x030031C4
 _080373E0: .4byte 0x020226A0
-_080373E4: .4byte 0x0203886A
-_080373E8: .4byte 0x0203886C
+_080373E4: .4byte gTrainerBattleOpponent_A
+_080373E8: .4byte gTrainerBattleOpponent_B
 _080373EC: .4byte gBattleStruct
 _080373F0: .4byte 0x00000181
 _080373F4:
@@ -3266,7 +3266,7 @@ _080380E8: .4byte 0x03002360
 _080380EC: .4byte BattleMainCB1
 _080380F0: .4byte BattleMainCB2
 _080380F4: .4byte 0x02022C90
-_080380F8: .4byte 0x0203886A
+_080380F8: .4byte gTrainerBattleOpponent_A
 	thumb_func_end CB2_HandleStartMultiBattle
 
 	thumb_func_start BattleMainCB2
@@ -13759,7 +13759,7 @@ _0803D58A:
 _0803D58C: .4byte 0x043F0900
 _0803D590: .4byte gBattlescriptCurrInstr
 _0803D594: .4byte BattleScript_FrontierTrainerBattleWon
-_0803D598: .4byte 0x0203886A
+_0803D598: .4byte gTrainerBattleOpponent_A
 _0803D59C: .4byte 0x000003FE
 _0803D5A0:
 	ldr r0, [r1]
@@ -13793,7 +13793,7 @@ _0803D5CA:
 _0803D5D4: .4byte gBattlescriptCurrInstr
 _0803D5D8: .4byte BattleScript_LocalTrainerBattleWon
 _0803D5DC: .4byte gTrainers
-_0803D5E0: .4byte 0x0203886A
+_0803D5E0: .4byte gTrainerBattleOpponent_A
 _0803D5E4: .4byte .LHandleEndTurn_BattleWon_JumpTable
 .LHandleEndTurn_BattleWon_JumpTable: @ jump table
 	.4byte .LHandleEndTurn_BattleWon_Case0_6_8_10_46_50 @ case 0

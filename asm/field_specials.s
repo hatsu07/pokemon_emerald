@@ -6811,7 +6811,7 @@ _0813B130:
 	b _0813B172
 	.align 2, 0
 _0813B164: .4byte WaitForDeoxysRockMovement
-_0813B168: .4byte 0x020388A8
+_0813B168: .4byte gFieldEffectArguments
 _0813B16C: .4byte gFieldSpecialsData_08592E3C
 _0813B170:
 	movs r0, #5

@@ -2537,7 +2537,7 @@ _081A80D6:
 	bx r0
 	.align 2, 0
 _081A80DC: .4byte 0x00000CB2
-_081A80E0: .4byte 0x0203886A
+_081A80E0: .4byte gTrainerBattleOpponent_A
 _081A80E4: .4byte 0x0203B954
 _081A80E8: .4byte gBattleFrontierTrainers
 _081A80EC: .4byte 0x03005AF0
@@ -2696,10 +2696,10 @@ _081A821A:
 	bx r0
 	.align 2, 0
 _081A8220: .4byte 0x00000CB2
-_081A8224: .4byte 0x0203886A
+_081A8224: .4byte gTrainerBattleOpponent_A
 _081A8228: .4byte 0x03005AF0
 _081A822C: .4byte 0x00000CB4
-_081A8230: .4byte 0x0203886C
+_081A8230: .4byte gTrainerBattleOpponent_B
 	thumb_func_end PrepareTwoTrainers
 
 	thumb_func_start ClearPikeTrainerIds
@@ -2754,7 +2754,7 @@ BufferRecordMixingTrainerMessage: @ 0x081A826C
 	b _081A82C2
 	.align 2, 0
 _081A8294: .4byte gSpecialVar_0x8005
-_081A8298: .4byte 0x0203886A
+_081A8298: .4byte gTrainerBattleOpponent_A
 _081A829C: .4byte 0x0000012B
 _081A82A0: .4byte 0x0203B954
 _081A82A4:
@@ -2776,7 +2776,7 @@ _081A82C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A82C8: .4byte 0x0203886C
+_081A82C8: .4byte gTrainerBattleOpponent_B
 _081A82CC: .4byte 0x0000012B
 _081A82D0: .4byte 0x0203B954
 	thumb_func_end BufferRecordMixingTrainerMessage
@@ -3217,7 +3217,7 @@ _081A8618: .4byte 0x00000CB2
 _081A861C: .4byte 0x00000CDC
 _081A8620: .4byte sBattlePikeWinStreakFlags
 _081A8624: .4byte 0x00000E04
-_081A8628: .4byte 0x0203886A
+_081A8628: .4byte gTrainerBattleOpponent_A
 _081A862C: .4byte gBattleOutcome
 	thumb_func_end InitPikeChallenge
 

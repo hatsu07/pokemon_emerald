@@ -2755,7 +2755,7 @@ _081885E0:
 	.align 2, 0
 _081885F8: .4byte 0x02022C90
 _081885FC: .4byte gActiveBattler
-_08188600: .4byte 0x0203886A
+_08188600: .4byte gTrainerBattleOpponent_A
 _08188604:
 	ldr r0, _08188614
 _08188606:
@@ -2765,7 +2765,7 @@ _08188606:
 	lsrs r0, r0, #0x18
 	b _08188658
 	.align 2, 0
-_08188614: .4byte 0x0203886C
+_08188614: .4byte gTrainerBattleOpponent_B
 _08188618:
 	bl GetActiveBattlerLinkPlayerGender
 	lsls r0, r0, #0x18
@@ -2782,7 +2782,7 @@ _08188622:
 	bl GetUnionRoomTrainerPic
 	b _08188654
 	.align 2, 0
-_08188638: .4byte 0x0203886A
+_08188638: .4byte gTrainerBattleOpponent_A
 _0818863C:
 	ldr r2, _0818873C
 	ldr r0, _08188740

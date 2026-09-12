@@ -306,7 +306,7 @@ SetUpPuzzleEffectRegirock: @ 0x081796EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08179704: .4byte 0x020388A8
+_08179704: .4byte gFieldEffectArguments
 	thumb_func_end SetUpPuzzleEffectRegirock
 
 	thumb_func_start UseRegirockHm_Callback
@@ -414,7 +414,7 @@ SetUpPuzzleEffectRegisteel: @ 0x081797D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081797E8: .4byte 0x020388A8
+_081797E8: .4byte gFieldEffectArguments
 	thumb_func_end SetUpPuzzleEffectRegisteel
 
 	thumb_func_start UseRegisteelHm_Callback

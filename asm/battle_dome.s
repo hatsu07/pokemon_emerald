@@ -86,7 +86,7 @@ _0818E6CC: .4byte 0x00000CDC
 _0818E6D0: .4byte gBattleDomeWinStreakFlags
 _0818E6D4: .4byte 0x00000D0C
 _0818E6D8: .4byte 0x03005AEC
-_0818E6DC: .4byte 0x0203886A
+_0818E6DC: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitDomeChallenge
 
 	thumb_func_start GetDomeData
@@ -1993,7 +1993,7 @@ _0818F668: .4byte gRoundsStringTable
 _0818F66C: .4byte 0x03005AF0
 _0818F670: .4byte 0x00000CB2
 _0818F674: .4byte 0x02021C54
-_0818F678: .4byte 0x0203886A
+_0818F678: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferDomeOpponentName
 
 	thumb_func_start InitDomeOpponentParty
@@ -2031,7 +2031,7 @@ InitDomeOpponentParty: @ 0x0818F67C
 _0818F6C0: .4byte 0x0203CA3C
 _0818F6C4: .4byte gPlayerParty
 _0818F6C8: .4byte 0x0203CA40
-_0818F6CC: .4byte 0x0203886A
+_0818F6CC: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitDomeOpponentParty
 
 	thumb_func_start CreateDomeOpponentMon
@@ -3139,7 +3139,7 @@ SetDomeOpponentId: @ 0x0818FEF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818FF04: .4byte 0x0203886A
+_0818FF04: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetDomeOpponentId
 
 	thumb_func_start TrainerIdOfPlayerOpponent
@@ -3179,7 +3179,7 @@ SetDomeOpponentGraphicsId: @ 0x0818FF40
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818FF50: .4byte 0x0203886A
+_0818FF50: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetDomeOpponentGraphicsId
 
 	thumb_func_start SaveDomeChallenge
@@ -10469,7 +10469,7 @@ ResolveDomeRoundWinners: @ 0x0819395C
 	b _08193A8E
 	.align 2, 0
 _081939D8: .4byte gSpecialVar_0x8005
-_081939DC: .4byte 0x0203886A
+_081939DC: .4byte gTrainerBattleOpponent_A
 _081939E0: .4byte 0x03005AF0
 _081939E4: .4byte 0x00000D25
 _081939E8: .4byte 0x00000CB2
@@ -12536,7 +12536,7 @@ GetPlayerSeededBeforeOpponent: @ 0x08194AC0
 	movs r0, #1
 	b _08194AEC
 	.align 2, 0
-_08194ADC: .4byte 0x0203886A
+_08194ADC: .4byte gTrainerBattleOpponent_A
 _08194AE0: .4byte 0x000003FF
 _08194AE4: .4byte gSpecialVar_Result
 _08194AE8:

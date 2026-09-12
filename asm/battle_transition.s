@@ -2353,7 +2353,7 @@ _08147106:
 	.align 2, 0
 _08147158: .4byte gBattleTransitionData_085A8638
 _0814715C: .4byte gBattleTransitionData_085A863C
-_08147160: .4byte 0x020388A8
+_08147160: .4byte gFieldEffectArguments
 	thumb_func_end Phase2_PokeballsTrail_Func2
 
 	thumb_func_start Phase2_PokeballsTrail_Func3
@@ -2425,7 +2425,7 @@ FldEff_Pokeball: @ 0x08147190
 	bx r1
 	.align 2, 0
 _081471EC: .4byte gBattleTransitionData_085A8918
-_081471F0: .4byte 0x020388A8
+_081471F0: .4byte gFieldEffectArguments
 _081471F4: .4byte 0x020205AC
 _081471F8: .4byte 0x0000FFFF
 	thumb_func_end FldEff_Pokeball

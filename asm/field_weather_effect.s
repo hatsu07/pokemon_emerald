@@ -5271,8 +5271,8 @@ UnusedSetCurrentAlternatingWeather: @ 0x080AE590
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_080AE59C: .4byte 0x02038864
-_080AE5A0: .4byte 0x02038866
+_080AE59C: .4byte sCurrentAbnormalWeather
+_080AE5A0: .4byte sUnusedWeatherRelated
 	thumb_func_end UnusedSetCurrentAlternatingWeather
 
 	thumb_func_start Task_DoAlternatingWeather
@@ -5314,7 +5314,7 @@ _080AE5C8:
 	adds r0, #1
 	b _080AE616
 	.align 2, 0
-_080AE5F0: .4byte 0x02038864
+_080AE5F0: .4byte sCurrentAbnormalWeather
 _080AE5F4:
 	ldrh r0, [r4, #0x1e]
 	subs r1, r0, #1
@@ -5339,7 +5339,7 @@ _080AE618:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE620: .4byte 0x02038864
+_080AE620: .4byte sCurrentAbnormalWeather
 	thumb_func_end Task_DoAlternatingWeather
 
 	thumb_func_start CreateAlternatingWeatherTask
@@ -5368,7 +5368,7 @@ CreateAlternatingWeatherTask: @ 0x080AE624
 	.align 2, 0
 _080AE650: .4byte Task_DoAlternatingWeather
 _080AE654: .4byte 0x03005B68
-_080AE658: .4byte 0x02038864
+_080AE658: .4byte sCurrentAbnormalWeather
 _080AE65C:
 	cmp r2, #0xc
 	bne _080AE668
@@ -5497,7 +5497,7 @@ _080AE73A:
 	b _080AE76A
 	.align 2, 0
 _080AE740: .4byte Task_DoAlternatingWeather
-_080AE744: .4byte 0x02038864
+_080AE744: .4byte sCurrentAbnormalWeather
 _080AE748:
 	ldr r5, _080AE778
 	adds r0, r5, #0
@@ -5522,7 +5522,7 @@ _080AE76A:
 	bx r0
 	.align 2, 0
 _080AE778: .4byte Task_DoAlternatingWeather
-_080AE77C: .4byte 0x02038864
+_080AE77C: .4byte sCurrentAbnormalWeather
 	thumb_func_end DoCurrentWeather
 
 	thumb_func_start ResumePausedWeather
@@ -5545,7 +5545,7 @@ _080AE79E:
 	b _080AE7CE
 	.align 2, 0
 _080AE7A4: .4byte Task_DoAlternatingWeather
-_080AE7A8: .4byte 0x02038864
+_080AE7A8: .4byte sCurrentAbnormalWeather
 _080AE7AC:
 	ldr r5, _080AE7DC
 	adds r0, r5, #0
@@ -5570,7 +5570,7 @@ _080AE7CE:
 	bx r0
 	.align 2, 0
 _080AE7DC: .4byte Task_DoAlternatingWeather
-_080AE7E0: .4byte 0x02038864
+_080AE7E0: .4byte sCurrentAbnormalWeather
 	thumb_func_end ResumePausedWeather
 
 	thumb_func_start TranslateWeatherNum

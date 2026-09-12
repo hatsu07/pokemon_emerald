@@ -9545,7 +9545,7 @@ _0804A95C:
 	.align 2, 0
 _0804A964: .4byte gBattleControllerExecFlags
 _0804A968: .4byte 0x02022C90
-_0804A96C: .4byte 0x0203886E
+_0804A96C: .4byte gPartnerTrainerId
 _0804A970: .4byte 0x00000C03
 _0804A974: .4byte gPlayerParty
 _0804A978:
@@ -16873,9 +16873,9 @@ _0804E314:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804E364: .4byte 0x0203886A
+_0804E364: .4byte gTrainerBattleOpponent_A
 _0804E368: .4byte 0x02022C90
-_0804E36C: .4byte 0x0203886C
+_0804E36C: .4byte gTrainerBattleOpponent_B
 _0804E370: .4byte 0x03005AEC
 _0804E374: .4byte gBattleTextBuff1
 _0804E378: .4byte gBattlescriptCurrInstr
