@@ -184,7 +184,7 @@ AnimTask_SetCamouflageBlend: @ 0x08116FAC
 	mov pc, r0
 	.align 2, 0
 _08116FD0: .4byte 0x020380BE
-_08116FD4: .4byte 0x02022C94
+_08116FD4: .4byte gBattleEnvironment
 _08116FD8: .4byte .LAnimTask_SetCamouflageBlend_JumpTable
 .LAnimTask_SetCamouflageBlend_JumpTable: @ jump table
 	.4byte .LAnimTask_SetCamouflageBlend_Case0 @ case 0
@@ -2759,7 +2759,7 @@ AnimTask_GetBattleTerrain: @ 0x08118474
 	bx r0
 	.align 2, 0
 _0811848C: .4byte 0x020380BE
-_08118490: .4byte 0x02022C94
+_08118490: .4byte gBattleEnvironment
 	thumb_func_end AnimTask_GetBattleTerrain
 
 	thumb_func_start AnimTask_AllocBackupPalBuffer

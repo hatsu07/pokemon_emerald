@@ -331,7 +331,7 @@ _0813DE28: .4byte gBattle_BG2_X
 _0813DE2C: .4byte gBattle_BG2_Y
 _0813DE30: .4byte gBattle_BG3_X
 _0813DE34: .4byte gBattle_BG3_Y
-_0813DE38: .4byte 0x02022C94
+_0813DE38: .4byte gBattleEnvironment
 _0813DE3C: .4byte 0x030030BC
 _0813DE40: .4byte 0x0203A84C
 _0813DE44: .4byte 0x02021C40
@@ -538,7 +538,7 @@ _0813E038: .4byte gBattle_BG2_X
 _0813E03C: .4byte gBattle_BG2_Y
 _0813E040: .4byte gBattle_BG3_X
 _0813E044: .4byte gBattle_BG3_Y
-_0813E048: .4byte 0x02022C94
+_0813E048: .4byte gBattleEnvironment
 _0813E04C: .4byte 0x030030BC
 _0813E050: .4byte gMonFrontPicTable
 _0813E054: .4byte 0x02024178

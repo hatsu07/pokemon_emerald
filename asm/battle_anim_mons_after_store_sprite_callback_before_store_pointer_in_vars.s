@@ -1212,8 +1212,8 @@ GetBattleAnimBg1Data: @ 0x080A63F8
 	strh r1, [r4, #0xa]
 	b _080A6446
 	.align 2, 0
-_080A6424: .4byte 0x02022D00
-_080A6428: .4byte 0x02022D04
+_080A6424: .4byte gBattleAnimBgTileBuffer
+_080A6428: .4byte gBattleAnimBgTilemapBuffer
 _080A642C:
 	ldr r0, _080A6450
 	ldr r0, [r0]
@@ -1234,8 +1234,8 @@ _080A6446:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6450: .4byte 0x02022D00
-_080A6454: .4byte 0x02022D04
+_080A6450: .4byte gBattleAnimBgTileBuffer
+_080A6454: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end GetBattleAnimBg1Data
 
 	thumb_func_start GetBattleAnimBgData
@@ -1262,8 +1262,8 @@ GetBattleAnimBgData: @ 0x080A6458
 	strh r1, [r4, #0xa]
 	b _080A64B2
 	.align 2, 0
-_080A6484: .4byte 0x02022D00
-_080A6488: .4byte 0x02022D04
+_080A6484: .4byte gBattleAnimBgTileBuffer
+_080A6488: .4byte gBattleAnimBgTilemapBuffer
 _080A648C:
 	cmp r5, #1
 	bne _080A6498
@@ -1291,8 +1291,8 @@ _080A64B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A64BC: .4byte 0x02022D00
-_080A64C0: .4byte 0x02022D04
+_080A64BC: .4byte gBattleAnimBgTileBuffer
+_080A64C0: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end GetBattleAnimBgData
 
 	thumb_func_start GetBgDataForTransform
@@ -1319,8 +1319,8 @@ GetBgDataForTransform: @ 0x080A64C4
 	strh r0, [r4, #0xc]
 	b _080A6528
 	.align 2, 0
-_080A64F0: .4byte 0x02022D00
-_080A64F4: .4byte 0x02022D04
+_080A64F0: .4byte gBattleAnimBgTileBuffer
+_080A64F4: .4byte gBattleAnimBgTilemapBuffer
 _080A64F8:
 	ldr r0, _080A6514
 	ldrb r0, [r0]
@@ -1433,7 +1433,7 @@ AnimLoadCompressedBgGfx: @ 0x080A6588
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A65D0: .4byte 0x02022D00
+_080A65D0: .4byte gBattleAnimBgTileBuffer
 _080A65D4: .4byte 0x05000800
 	thumb_func_end AnimLoadCompressedBgGfx
 

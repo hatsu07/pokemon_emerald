@@ -469,8 +469,8 @@ AllocContestResources: @ 0x080D71B4
 	bx r0
 	.align 2, 0
 _080D727C: .4byte 0x02039BD4
-_080D7280: .4byte 0x02022D00
-_080D7284: .4byte 0x02022D04
+_080D7280: .4byte gBattleAnimBgTileBuffer
+_080D7284: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end AllocContestResources
 
 	thumb_func_start FreeContestResources
@@ -554,8 +554,8 @@ FreeContestResources: @ 0x080D7288
 	bx r0
 	.align 2, 0
 _080D7344: .4byte 0x02039BD4
-_080D7348: .4byte 0x02022D00
-_080D734C: .4byte 0x02022D04
+_080D7348: .4byte gBattleAnimBgTileBuffer
+_080D734C: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end FreeContestResources
 
 	thumb_func_start CB2_StartContest

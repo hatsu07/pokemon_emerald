@@ -104,8 +104,8 @@ _08056C14: .4byte 0x02022C90
 _08056C18: .4byte 0x02024140
 _08056C1C: .4byte 0x02024144
 _08056C20: .4byte 0x02024148
-_08056C24: .4byte 0x02022D00
-_08056C28: .4byte 0x02022D04
+_08056C24: .4byte gBattleAnimBgTileBuffer
+_08056C28: .4byte gBattleAnimBgTilemapBuffer
 _08056C2C: .4byte 0x00004054
 _08056C30: .4byte 0x03005AEC
 _08056C34: .4byte 0x00001A9C
@@ -193,8 +193,8 @@ _08056CEC: .4byte 0x0202414C
 _08056CF0: .4byte 0x02024140
 _08056CF4: .4byte 0x02024144
 _08056CF8: .4byte 0x02024148
-_08056CFC: .4byte 0x02022D00
-_08056D00: .4byte 0x02022D04
+_08056CFC: .4byte gBattleAnimBgTileBuffer
+_08056D00: .4byte gBattleAnimBgTilemapBuffer
 	thumb_func_end FreeBattleResources
 
 	thumb_func_start AdjustFriendshipOnBattleFaint

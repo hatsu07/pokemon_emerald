@@ -234,7 +234,7 @@ _080367C0: .4byte gBattle_BG2_X
 _080367C4: .4byte gBattle_BG2_Y
 _080367C8: .4byte gBattle_BG3_X
 _080367CC: .4byte gBattle_BG3_Y
-_080367D0: .4byte 0x02022C94
+_080367D0: .4byte gBattleEnvironment
 _080367D4: .4byte 0x02022C90
 _080367D8: .4byte 0x030030BC
 _080367DC: .4byte VBlankCB_Battle
@@ -2182,9 +2182,9 @@ _08037786:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08037820: .4byte 0x02022C9C
+_08037820: .4byte gMultiPartnerParty
 _08037824: .4byte 0x02024190
-_08037828: .4byte 0x02022CFC
+_08037828: .4byte sMultiPartnerPartyBuffer
 	thumb_func_end SetMultiPartnerMenuParty
 
 	thumb_func_start CB2_PreInitMultiBattle
@@ -2282,7 +2282,7 @@ _080378C4:
 	b _08037A5A
 	.align 2, 0
 _080378EC: .4byte 0x030031C4
-_080378F0: .4byte 0x02022CFC
+_080378F0: .4byte sMultiPartnerPartyBuffer
 _080378F4:
 	bl GetBlockReceivedStatus
 	adds r1, r4, #0
@@ -2339,7 +2339,7 @@ _08037954:
 	bl memcpy
 	b _0803796E
 	.align 2, 0
-_08037960: .4byte 0x02022C9C
+_08037960: .4byte gMultiPartnerParty
 _08037964:
 	ldr r0, _080379A0
 	adds r1, r4, #0
@@ -2372,7 +2372,7 @@ _0803797E:
 	bl ShowPartyMenuToShowcaseMultiBattleParty
 	b _08037A5A
 	.align 2, 0
-_080379A0: .4byte 0x02022C9C
+_080379A0: .4byte gMultiPartnerParty
 _080379A4: .4byte 0x02023FD6
 _080379A8: .4byte 0x03002360
 _080379AC: .4byte 0x02022C90
@@ -2431,7 +2431,7 @@ _080379EE:
 _08037A24: .4byte 0x0300319C
 _08037A28: .4byte 0x03002360
 _08037A2C: .4byte CB2_InitBattleInternal
-_08037A30: .4byte 0x02022CFC
+_08037A30: .4byte sMultiPartnerPartyBuffer
 _08037A34:
 	ldr r0, _08037A6C
 	ldrb r5, [r0]
@@ -2463,7 +2463,7 @@ _08037A5A:
 _08037A6C: .4byte 0x030031C4
 _08037A70: .4byte 0x03002360
 _08037A74: .4byte CB2_InitBattleInternal
-_08037A78: .4byte 0x02022CFC
+_08037A78: .4byte sMultiPartnerPartyBuffer
 	thumb_func_end CB2_PreInitMultiBattle
 
 	thumb_func_start CB2_PreInitIngamePlayerPartnerBattle
@@ -2513,7 +2513,7 @@ _08037AB4:
 	bl ShowPartyMenuToShowcaseMultiBattleParty
 	b _08037B26
 	.align 2, 0
-_08037AE4: .4byte 0x02022CFC
+_08037AE4: .4byte sMultiPartnerPartyBuffer
 _08037AE8: .4byte 0x03002360
 _08037AEC: .4byte 0x02022C90
 _08037AF0: .4byte CB2_PreInitIngamePlayerPartnerBattle
@@ -2552,7 +2552,7 @@ _08037B30: .4byte 0x02037C74
 _08037B34: .4byte 0x02022C90
 _08037B38: .4byte 0x03002360
 _08037B3C: .4byte CB2_InitBattleInternal
-_08037B40: .4byte 0x02022CFC
+_08037B40: .4byte sMultiPartnerPartyBuffer
 	thumb_func_end CB2_PreInitIngamePlayerPartnerBattle
 
 	thumb_func_start CB2_HandleStartMultiBattle
@@ -8237,7 +8237,7 @@ _0803A8A8:
 	.align 2, 0
 _0803A8B0: .4byte 0x02023D0C
 _0803A8B4: .4byte 0x02023D08
-_0803A8B8: .4byte 0x02022C94
+_0803A8B8: .4byte gBattleEnvironment
 _0803A8BC: .4byte 0x03005A64
 _0803A8C0: .4byte BattleIntroDrawTrainersOrMonsSprites
 _0803A8C4: .4byte 0x02023FD6

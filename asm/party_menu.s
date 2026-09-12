@@ -983,7 +983,7 @@ RenderPartyMenuBox: @ 0x081B04B8
 	b _081B050E
 	.align 2, 0
 _081B04F4: .4byte 0x0203CB94
-_081B04F8: .4byte 0x02022C9C
+_081B04F8: .4byte gMultiPartnerParty
 _081B04FC: .4byte 0x0203CBA8
 _081B0500:
 	ldr r0, _081B0530
@@ -1624,7 +1624,7 @@ DisplayPartyPokemonDataForMultiBattle: @ 0x081B09C4
 	b _081B0A60
 	.align 2, 0
 _081B09F4: .4byte 0x0203CBA8
-_081B09F8: .4byte 0x02022C9C
+_081B09F8: .4byte gMultiPartnerParty
 _081B09FC:
 	ldr r2, [r6]
 	ldrb r0, [r6, #8]
@@ -1781,7 +1781,7 @@ party_menu_add_per_mon_objects_internal: @ 0x081B0AB8
 	b _081B0B48
 	.align 2, 0
 _081B0B2C: .4byte 0x0203CB94
-_081B0B30: .4byte 0x02022C9C
+_081B0B30: .4byte gMultiPartnerParty
 _081B0B34: .4byte 0x0203CBA8
 _081B0B38:
 	mov r0, sb
@@ -1804,7 +1804,7 @@ _081B0B48:
 	bl party_menu_link_mon_status_condition_object
 	b _081B0BAC
 	.align 2, 0
-_081B0B60: .4byte 0x02022C9C
+_081B0B60: .4byte gMultiPartnerParty
 _081B0B64: .4byte 0x0203CBA8
 _081B0B68:
 	movs r0, #0x64
@@ -18397,7 +18397,7 @@ _081B8EC0:
 	.align 2, 0
 _081B8EC8: .4byte 0x03005B68
 _081B8ECC: .4byte 0x02037C74
-_081B8ED0: .4byte 0x02022C9C
+_081B8ED0: .4byte gMultiPartnerParty
 _081B8ED4: .4byte 0x0203CBA8
 _081B8ED8: .4byte 0x03005B60
 _081B8EDC: .4byte Task_WaitAfterMultiPartnerPartySlideIn
@@ -18522,7 +18522,7 @@ _081B8FA0:
 	.align 2, 0
 _081B8FBC: .4byte 0x03005B68
 _081B8FC0: .4byte 0x0203CBA8
-_081B8FC4: .4byte 0x02022C9C
+_081B8FC4: .4byte gMultiPartnerParty
 	thumb_func_end SlideMultiPartyMenuBoxSpritesOneStep
 
 	thumb_func_start ChooseMonForDaycare

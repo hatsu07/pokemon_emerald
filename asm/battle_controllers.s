@@ -124,7 +124,7 @@ _080325E8: .4byte 0x02023D1A
 _080325EC: .4byte 0x02023D0C
 _080325F0: .4byte 0x02022C90
 _080325F4: .4byte 0x020243E8
-_080325F8: .4byte 0x02022C98
+_080325F8: .4byte gUnusedFirstBattleVar1
 _080325FC: .4byte 0x02023F30
 	thumb_func_end SetUpBattleVarsAndBirchZigzagoon
 

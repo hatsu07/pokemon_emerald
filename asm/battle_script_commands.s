@@ -29570,7 +29570,7 @@ _0805484C: .4byte 0x02023F24
 _08054850: .4byte 0xFFFFFBFF
 _08054854: .4byte 0x02023E8E
 _08054858: .4byte gBattleScriptCommandsData_082ECD98
-_0805485C: .4byte 0x02022C94
+_0805485C: .4byte gBattleEnvironment
 _08054860: .4byte 0x02023EB0
 _08054864: .4byte gBattleScriptsForMoveEffects
 _08054868: .4byte gBattleMoves
@@ -31511,7 +31511,7 @@ atkE4_getsecretpowereffect: @ 0x08055758
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0805576C: .4byte 0x02022C94
+_0805576C: .4byte gBattleEnvironment
 _08055770: .4byte .LatkE4_getsecretpowereffect_JumpTable
 .LatkE4_getsecretpowereffect_JumpTable: @ jump table
 	.4byte .LatkE4_getsecretpowereffect_Case0 @ case 0
@@ -32245,7 +32245,7 @@ atkEB_settypetoterrain: @ 0x08055CCC
 _08055D3C: .4byte 0x02023D28
 _08055D40: .4byte 0x02023EAF
 _08055D44: .4byte gBattleScriptCommandsData_082ECE07
-_08055D48: .4byte 0x02022C94
+_08055D48: .4byte gBattleEnvironment
 _08055D4C: .4byte gBattleTextBuff1
 _08055D50: .4byte 0x02023EB8
 _08055D54:

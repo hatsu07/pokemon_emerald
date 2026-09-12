@@ -35,7 +35,7 @@ BattleInitBgsAndWindows: @ 0x080354B0
 _080354EC: .4byte gBattleBgTemplates
 _080354F0: .4byte 0x02022C90
 _080354F4: .4byte 0x02024118
-_080354F8: .4byte 0x02022D04
+_080354F8: .4byte gBattleAnimBgTilemapBuffer
 _080354FC:
 	ldr r0, _08035520
 	adds r0, #0x24
@@ -313,7 +313,7 @@ _08035730: .4byte .LDrawMainBattleBackground_JumpTable
 	b _080358A6
 	.align 2, 0
 _08035794: .4byte sBattleEnvironmentTable
-_08035798: .4byte 0x02022C94
+_08035798: .4byte gBattleEnvironment
 _0803579C: .4byte 0x06008000
 _080357A0: .4byte 0x0600D000
 .LDrawMainBattleBackground_Case1:
@@ -1533,7 +1533,7 @@ _080361E2:
 	b _0803620C
 	.align 2, 0
 _080361EC: .4byte sBattleEnvironmentTable
-_080361F0: .4byte 0x02022C94
+_080361F0: .4byte gBattleEnvironment
 _080361F4: .4byte 0x06004000
 _080361F8: .4byte 0x0600E000
 _080361FC:
@@ -1679,7 +1679,7 @@ _08036328:
 	b _08036376
 	.align 2, 0
 _0803633C: .4byte sBattleEnvironmentTable
-_08036340: .4byte 0x02022C94
+_08036340: .4byte gBattleEnvironment
 _08036344:
 	ldr r0, _08036348
 	b _08036376
@@ -1806,7 +1806,7 @@ _08036430:
 	b _0803647E
 	.align 2, 0
 _08036444: .4byte sBattleEnvironmentTable
-_08036448: .4byte 0x02022C94
+_08036448: .4byte gBattleEnvironment
 _0803644C:
 	ldr r0, _08036450
 	b _0803647E
@@ -1938,7 +1938,7 @@ _08036540:
 	b _08036596
 	.align 2, 0
 _08036554: .4byte sBattleEnvironmentTable
-_08036558: .4byte 0x02022C94
+_08036558: .4byte gBattleEnvironment
 _0803655C:
 	ldr r0, _08036560
 	b _08036596
