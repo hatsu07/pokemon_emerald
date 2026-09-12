@@ -80,8 +80,8 @@ _0814549E:
 	bls _0814549E
 	b _081454EC
 	.align 2, 0
-_081454B8: .4byte 0x0203A85C
-_081454BC: .4byte 0x0203A860
+_081454B8: .4byte sDexCryScreen
+_081454BC: .4byte sCryWaveformWindowTiledata
 _081454C0: .4byte gPokedexCryScreenData_085987C4
 _081454C4:
 	movs r4, #0
@@ -111,7 +111,7 @@ _081454EC:
 	strb r0, [r1]
 	b _08145516
 	.align 2, 0
-_081454F8: .4byte 0x0203A85C
+_081454F8: .4byte sDexCryScreen
 _081454FC: .4byte 0x03005F2C
 _08145500:
 	adds r0, r7, #0
@@ -167,7 +167,7 @@ _0814554A:
 	bl DrawWaveformFlatline
 	b _081455F6
 	.align 2, 0
-_0814556C: .4byte 0x0203A85C
+_0814556C: .4byte sDexCryScreen
 _08145570:
 	ldr r5, _08145580
 	ldr r0, [r5]
@@ -177,7 +177,7 @@ _08145570:
 	bl DrawWaveformFlatline
 	b _081455F6
 	.align 2, 0
-_08145580: .4byte 0x0203A85C
+_08145580: .4byte sDexCryScreen
 _08145584:
 	cmp r0, #1
 	bne _0814558E
@@ -238,7 +238,7 @@ _081455F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081455FC: .4byte 0x0203A85C
+_081455FC: .4byte sDexCryScreen
 	thumb_func_end UpdateCryWaveformWindow
 
 	thumb_func_start CryScreenPlayButton
@@ -274,7 +274,7 @@ CryScreenPlayButton: @ 0x08145600
 	b _0814564E
 	.align 2, 0
 _08145640: .4byte 0x030074D0
-_08145644: .4byte 0x0203A85C
+_08145644: .4byte sDexCryScreen
 _08145648:
 	adds r0, r5, #0
 	bl PlayCryScreenCry
@@ -300,7 +300,7 @@ PlayCryScreenCry: @ 0x08145654
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08145670: .4byte 0x0203A85C
+_08145670: .4byte sDexCryScreen
 	thumb_func_end PlayCryScreenCry
 
 	thumb_func_start BufferCryWaveformSegment
@@ -355,7 +355,7 @@ _081456AE:
 	bx r0
 	.align 2, 0
 _081456D0: .4byte 0x03006120
-_081456D4: .4byte 0x0203A85C
+_081456D4: .4byte sDexCryScreen
 	thumb_func_end BufferCryWaveformSegment
 
 	thumb_func_start DrawWaveformFlatline
@@ -386,7 +386,7 @@ DrawWaveformFlatline: @ 0x081456D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08145710: .4byte 0x0203A85C
+_08145710: .4byte sDexCryScreen
 	thumb_func_end DrawWaveformFlatline
 
 	thumb_func_start AdvancePlayhead
@@ -435,7 +435,7 @@ _0814574A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814576C: .4byte 0x0203A85C
+_0814576C: .4byte sDexCryScreen
 _08145770: .4byte gPokedexCryScreenData_085987C4
 	thumb_func_end AdvancePlayhead
 
@@ -535,9 +535,9 @@ _081457CC:
 	.align 2, 0
 _08145830: .4byte 0x40920000
 _08145834: .4byte 0x00000000
-_08145838: .4byte 0x0203A85C
+_08145838: .4byte sDexCryScreen
 _0814583C: .4byte gPokedexCryScreenData_085987E4
-_08145840: .4byte 0x0203A860
+_08145840: .4byte sCryWaveformWindowTiledata
 _08145844: .4byte gPokedexCryScreenData_08598324
 _08145848: .4byte gPokedexCryScreenData_085987E6
 _0814584C:
@@ -609,10 +609,10 @@ _081458B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081458D0: .4byte 0x0203A860
+_081458D0: .4byte sCryWaveformWindowTiledata
 _081458D4: .4byte gPokedexCryScreenData_08598324
 _081458D8: .4byte gPokedexCryScreenData_085987E6
-_081458DC: .4byte 0x0203A85C
+_081458DC: .4byte sDexCryScreen
 	thumb_func_end DrawWaveformSegment
 
 	thumb_func_start DrawWaveformWindow
@@ -694,7 +694,7 @@ _08145950:
 	strb r0, [r6]
 	b _081459C4
 	.align 2, 0
-_08145970: .4byte 0x0203A864
+_08145970: .4byte sCryMeterNeedle
 _08145974: .4byte sCryMeter_Gfx
 _08145978: .4byte gPokedexCryScreenData_08597FCC
 _0814597C:
@@ -742,7 +742,7 @@ _081459C4:
 _081459D0: .4byte gPokedexCryScreenData_08598834
 _081459D4: .4byte gPokedexCryScreenData_08598844
 _081459D8: .4byte gPokedexCryScreenData_0859881C
-_081459DC: .4byte 0x0203A864
+_081459DC: .4byte sCryMeterNeedle
 	thumb_func_end LoadCryMeter
 
 	thumb_func_start FreeCryScreen
@@ -782,8 +782,8 @@ FreeCryScreen: @ 0x081459E0
 	bx r0
 	.align 2, 0
 _08145A2C: .4byte 0x020205AC
-_08145A30: .4byte 0x0203A864
-_08145A34: .4byte 0x0203A85C
+_08145A30: .4byte sCryMeterNeedle
+_08145A34: .4byte sDexCryScreen
 	thumb_func_end FreeCryScreen
 
 	thumb_func_start SpriteCB_CryMeterNeedle
@@ -826,8 +826,8 @@ SpriteCB_CryMeterNeedle: @ 0x08145A38
 	b _08145AFA
 	.align 2, 0
 _08145A80: .4byte 0x020205AC
-_08145A84: .4byte 0x0203A864
-_08145A88: .4byte 0x0203A85C
+_08145A84: .4byte sCryMeterNeedle
+_08145A88: .4byte sDexCryScreen
 _08145A8C:
 	cmp r1, #6
 	beq _08145AEC
@@ -917,7 +917,7 @@ _08145AFC:
 	ble _08145B4E
 	b _08145B46
 	.align 2, 0
-_08145B2C: .4byte 0x0203A864
+_08145B2C: .4byte sCryMeterNeedle
 _08145B30:
 	ldrb r0, [r2, #2]
 	subs r0, r5, r0
@@ -1042,5 +1042,5 @@ _08145C0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08145C1C: .4byte 0x0203A864
+_08145C1C: .4byte sCryMeterNeedle
 	thumb_func_end SetCryMeterNeedleTarget
