@@ -1,5 +1,12 @@
 .if .L__inc_fragment_select_04e1de15a4d1 == 1
-	.space 0x2, 0xFF
+	@ src/data/trade.h gText_GenderlessSymbol; upstream value is an empty string.
+	.globl gText_GenderlessSymbol
+gText_GenderlessSymbol: @ 0x08300A99
+	.string "{EOS}"
+	.if (. - gText_GenderlessSymbol) != 0x1
+	.error "gText_GenderlessSymbol must remain a one-byte empty string"
+	.endif
+	.space 0x1, 0xFF @ retain original padding before sText_SpaceMove
 	.globl sText_SpaceMove
 sText_SpaceMove: @ 0x08300A9B
 	@ Decoded text from ROM range: offset=0x300A9B, size=0x3

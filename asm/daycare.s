@@ -2800,7 +2800,7 @@ _080709AE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080709BC: .4byte 0x08300A99
+_080709BC: .4byte gText_GenderlessSymbol
 	thumb_func_end AppendGenderSymbol
 
 	thumb_func_start AppendMonGenderSymbol
