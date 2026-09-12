@@ -150,7 +150,7 @@ _08134930: .4byte 0x040000D4
 _08134934: .4byte 0x81000800
 _08134938: .4byte gWallClock_Gfx
 _0813493C: .4byte 0x02037280
-_08134940: .4byte 0x08590D68
+_08134940: .4byte gWallClockMale_Pal
 _08134944:
 	ldr r0, _081349BC
 	movs r1, #0
@@ -196,7 +196,7 @@ _0813494E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081349BC: .4byte 0x08590D88
+_081349BC: .4byte gWallClockFemale_Pal
 _081349C0: .4byte gWallclockData_08591C20
 _081349C4: .4byte gWallclockData_08591C48
 _081349C8: .4byte gWallclockData_08591C28
