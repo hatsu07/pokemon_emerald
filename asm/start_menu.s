@@ -32,7 +32,7 @@ BuildStartMenuActions: @ 0x0809ED18
 	bl BuildLinkModeStartMenu
 	b _0809ED84
 	.align 2, 0
-_0809ED30: .4byte 0x020372AF
+_0809ED30: .4byte sNumStartMenuActions
 _0809ED34:
 	bl InUnionRoom
 	cmp r0, #1
@@ -85,8 +85,8 @@ AddStartMenuAction: @ 0x0809ED88
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809ED9C: .4byte 0x020372B0
-_0809EDA0: .4byte 0x020372AF
+_0809ED9C: .4byte sCurrentStartMenuActions
+_0809EDA0: .4byte sNumStartMenuActions
 	thumb_func_end AddStartMenuAction
 
 	thumb_func_start BuildNormalStartMenu
@@ -310,7 +310,7 @@ ShowSafariBallsWindow: @ 0x0809EF2C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809EF88: .4byte 0x020372AC
+_0809EF88: .4byte sSafariBallsWindowId
 _0809EF8C: .4byte gStartMenuData_084E8B94
 _0809EF90: .4byte 0x02021C40
 _0809EF94: .4byte 0x02039D18
@@ -335,7 +335,7 @@ ShowPyramidFloorWindow: @ 0x0809EFA0
 	.align 2, 0
 _0809EFB8: .4byte 0x03005AF0
 _0809EFBC: .4byte 0x00000CB2
-_0809EFC0: .4byte 0x020372AD
+_0809EFC0: .4byte sBattlePyramidFloorWindowId
 _0809EFC4: .4byte gStartMenuData_084E8C24
 _0809EFC8:
 	ldr r4, _0809F02C
@@ -383,7 +383,7 @@ _0809EFCC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F02C: .4byte 0x020372AD
+_0809F02C: .4byte sBattlePyramidFloorWindowId
 _0809F030: .4byte gStartMenuData_084E8C1C
 _0809F034: .4byte 0x02021C40
 _0809F038: .4byte sPyramidFloorNames
@@ -424,8 +424,8 @@ _0809F088:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F090: .4byte 0x020372AC
-_0809F094: .4byte 0x020372AD
+_0809F090: .4byte sSafariBallsWindowId
+_0809F094: .4byte sBattlePyramidFloorWindowId
 	thumb_func_end RemoveExtraStartMenuWindows
 
 	thumb_func_start PrintStartMenuActions
@@ -475,7 +475,7 @@ _0809F0B2:
 	.align 2, 0
 _0809F0F0: .4byte gStartMenuData_084E8C2C
 _0809F0F4: .4byte 0x02021C7C
-_0809F0F8: .4byte 0x020372B0
+_0809F0F8: .4byte sCurrentStartMenuActions
 _0809F0FC: .4byte StartMenuPlayerNameCallback
 _0809F100:
 	mov r1, sb
@@ -517,7 +517,7 @@ _0809F130:
 	movs r0, #0
 	b _0809F15A
 	.align 2, 0
-_0809F150: .4byte 0x020372AF
+_0809F150: .4byte sNumStartMenuActions
 _0809F154:
 	mov r0, r8
 	strb r2, [r0]
@@ -550,7 +550,7 @@ InitStartMenuStep: @ 0x0809F16C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0809F188: .4byte 0x020372B9
+_0809F188: .4byte sInitStartMenuData
 _0809F18C: .4byte .LInitStartMenuStep_JumpTable
 .LInitStartMenuStep_JumpTable: @ jump table
 	.4byte .LInitStartMenuStep_Case0 @ case 0
@@ -569,7 +569,7 @@ _0809F18C: .4byte .LInitStartMenuStep_JumpTable
 	ldr r1, _0809F1B8
 	b _0809F218
 	.align 2, 0
-_0809F1B8: .4byte 0x020372B9
+_0809F1B8: .4byte sInitStartMenuData
 .LInitStartMenuStep_Case2:
 	bl LoadMessageBoxAndBorderGfx
 	ldr r0, _0809F1DC
@@ -584,8 +584,8 @@ _0809F1B8: .4byte 0x020372B9
 	strb r0, [r1, #1]
 	b _0809F218
 	.align 2, 0
-_0809F1DC: .4byte 0x020372AF
-_0809F1E0: .4byte 0x020372B9
+_0809F1DC: .4byte sNumStartMenuActions
+_0809F1E0: .4byte sInitStartMenuData
 .LInitStartMenuStep_Case3:
 	bl GetSafariZoneFlag
 	cmp r0, #0
@@ -601,7 +601,7 @@ _0809F1FE:
 	ldr r1, _0809F204
 	b _0809F218
 	.align 2, 0
-_0809F204: .4byte 0x020372B9
+_0809F204: .4byte sInitStartMenuData
 .LInitStartMenuStep_Case4:
 	ldr r4, _0809F220
 	adds r0, r4, #0
@@ -616,7 +616,7 @@ _0809F218:
 	strb r0, [r1]
 	b _0809F264
 	.align 2, 0
-_0809F220: .4byte 0x020372BA
+_0809F220: .4byte sInitStartMenuData + 1
 .LInitStartMenuStep_Case5:
 	bl GetStartMenuWindowId
 	lsls r0, r0, #0x18
@@ -642,8 +642,8 @@ _0809F220: .4byte 0x020372BA
 	movs r0, #1
 	b _0809F266
 	.align 2, 0
-_0809F25C: .4byte 0x020372AF
-_0809F260: .4byte 0x020372AE
+_0809F25C: .4byte sNumStartMenuActions
+_0809F260: .4byte sStartMenuCursorPos
 _0809F264:
 	movs r0, #0
 _0809F266:
@@ -668,7 +668,7 @@ _0809F27A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F288: .4byte 0x020372B9
+_0809F288: .4byte sInitStartMenuData
 	thumb_func_end InitStartMenu
 
 	thumb_func_start StartMenuTask
@@ -709,7 +709,7 @@ CreateStartMenuTask: @ 0x0809F2A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F2D0: .4byte 0x020372B9
+_0809F2D0: .4byte sInitStartMenuData
 _0809F2D4: .4byte StartMenuTask
 	thumb_func_end CreateStartMenuTask
 
@@ -740,7 +740,7 @@ ShowReturnToFieldStartMenu: @ 0x0809F2F0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0809F300: .4byte 0x020372B9
+_0809F300: .4byte sInitStartMenuData
 _0809F304: .4byte 0x03005B10
 _0809F308: .4byte FieldCB_ReturnToFieldStartMenu
 	thumb_func_end ShowReturnToFieldStartMenu
@@ -902,9 +902,9 @@ _0809F40C:
 	b _0809F478
 	.align 2, 0
 _0809F448: .4byte 0x03002360
-_0809F44C: .4byte 0x020372AE
+_0809F44C: .4byte sStartMenuCursorPos
 _0809F450: .4byte gStartMenuData_084E8C2C
-_0809F454: .4byte 0x020372B0
+_0809F454: .4byte sCurrentStartMenuActions
 _0809F458: .4byte StartMenuPokedexCallback
 _0809F45C: .4byte 0x03005B54
 _0809F460: .4byte StartMenuSaveCallback
@@ -1393,9 +1393,9 @@ InitSave: @ 0x0809F800
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F818: .4byte 0x020372BC
+_0809F818: .4byte sSaveDialogCallback
 _0809F81C: .4byte SaveConfirmSaveCallback
-_0809F820: .4byte 0x020372C1
+_0809F820: .4byte sSavingComplete
 	thumb_func_end InitSave
 
 	thumb_func_start RunSaveCallback
@@ -1416,8 +1416,8 @@ RunSaveCallback: @ 0x0809F824
 	lsrs r0, r0, #0x18
 	b _0809F852
 	.align 2, 0
-_0809F848: .4byte 0x020372C1
-_0809F84C: .4byte 0x020372BC
+_0809F848: .4byte sSavingComplete
+_0809F84C: .4byte sSaveDialogCallback
 _0809F850:
 	movs r0, #0
 _0809F852:
@@ -1462,8 +1462,8 @@ ShowSaveMessage: @ 0x0809F870
 	bx r0
 	.align 2, 0
 _0809F89C: .4byte 0x02021C7C
-_0809F8A0: .4byte 0x020372C1
-_0809F8A4: .4byte 0x020372BC
+_0809F8A0: .4byte sSavingComplete
+_0809F8A4: .4byte sSaveDialogCallback
 	thumb_func_end ShowSaveMessage
 
 	thumb_func_start SaveGameTask
@@ -1532,7 +1532,7 @@ SaveStartTimer: @ 0x0809F908
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0809F910: .4byte 0x020372C0
+_0809F910: .4byte sSaveDialogTimer
 	thumb_func_end SaveStartTimer
 
 	thumb_func_start SaveSuccesTimer
@@ -1554,7 +1554,7 @@ SaveSuccesTimer: @ 0x0809F914
 	movs r0, #0
 	b _0809F944
 	.align 2, 0
-_0809F934: .4byte 0x020372C0
+_0809F934: .4byte sSaveDialogTimer
 _0809F938: .4byte 0x03002360
 _0809F93C:
 	movs r0, #5
@@ -1582,7 +1582,7 @@ SaveErrorTimer: @ 0x0809F948
 	movs r0, #1
 	b _0809F972
 	.align 2, 0
-_0809F964: .4byte 0x020372C0
+_0809F964: .4byte sSaveDialogTimer
 _0809F968: .4byte 0x03002360
 _0809F96C:
 	subs r0, #1
@@ -1640,7 +1640,7 @@ SaveConfirmOverwriteCallback: @ 0x0809F9C4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809F9D8: .4byte 0x020372BC
+_0809F9D8: .4byte sSaveDialogCallback
 _0809F9DC: .4byte SaveConfirmInputCallback
 	thumb_func_end SaveConfirmOverwriteCallback
 
@@ -1683,7 +1683,7 @@ _0809FA16:
 	.align 2, 0
 _0809FA20: .4byte 0x03005F50
 _0809FA24: .4byte gDifferentSaveFile
-_0809FA28: .4byte 0x020372BC
+_0809FA28: .4byte sSaveDialogCallback
 _0809FA2C: .4byte SaveFileExistsCallback
 _0809FA30:
 	ldr r1, _0809FA38
@@ -1691,7 +1691,7 @@ _0809FA30:
 	str r0, [r1]
 	b _0809FA4C
 	.align 2, 0
-_0809FA38: .4byte 0x020372BC
+_0809FA38: .4byte sSaveDialogCallback
 _0809FA3C: .4byte SaveSavingMessageCallback
 _0809FA40:
 	bl HideSaveInfoWindow
@@ -1746,7 +1746,7 @@ BattlePyramidRetireYesNoCallback: @ 0x0809FA8C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FAA0: .4byte 0x020372BC
+_0809FAA0: .4byte sSaveDialogCallback
 _0809FAA4: .4byte SaveOverwriteInputCallback
 	thumb_func_end BattlePyramidRetireYesNoCallback
 
@@ -1761,7 +1761,7 @@ SaveYesNoCallback: @ 0x0809FAA8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FABC: .4byte 0x020372BC
+_0809FABC: .4byte sSaveDialogCallback
 _0809FAC0: .4byte SaveOverwriteInputCallback
 	thumb_func_end SaveYesNoCallback
 
@@ -1790,7 +1790,7 @@ _0809FAE6:
 	str r0, [r1]
 	b _0809FB04
 	.align 2, 0
-_0809FAF0: .4byte 0x020372BC
+_0809FAF0: .4byte sSaveDialogCallback
 _0809FAF4: .4byte SaveSavingMessageCallback
 _0809FAF8:
 	bl HideSaveInfoWindow
@@ -1886,7 +1886,7 @@ _0809FBA2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FBA8: .4byte 0x020372BC
+_0809FBA8: .4byte sSaveDialogCallback
 _0809FBAC: .4byte SaveReturnSuccessCallback
 	thumb_func_end SaveSuccessCallback
 
@@ -1929,7 +1929,7 @@ _0809FBEE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FBF4: .4byte 0x020372BC
+_0809FBF4: .4byte sSaveDialogCallback
 _0809FBF8: .4byte SaveReturnErrorCallback
 	thumb_func_end SaveErrorCallback
 
@@ -1961,9 +1961,9 @@ InitBattlePyramidRetire: @ 0x0809FC18
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0809FC28: .4byte 0x020372BC
+_0809FC28: .4byte sSaveDialogCallback
 _0809FC2C: .4byte BattlePyramidConfirmRetireCallback
-_0809FC30: .4byte 0x020372C1
+_0809FC30: .4byte sSavingComplete
 	thumb_func_end InitBattlePyramidRetire
 
 	thumb_func_start BattlePyramidConfirmRetireCallback
@@ -1998,7 +1998,7 @@ SaveConfirmOverwriteDefaultNoCallback: @ 0x0809FC60
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809FC74: .4byte 0x020372BC
+_0809FC74: .4byte sSaveDialogCallback
 _0809FC78: .4byte BattlePyramidRetireInputCallback
 	thumb_func_end SaveConfirmOverwriteDefaultNoCallback
 
@@ -2552,7 +2552,7 @@ _080A00B6:
 _080A00F4: .4byte gStartMenuData_084E8CA8
 _080A00F8: .4byte 0x00000861
 _080A00FC: .4byte 0xFFFFFF00
-_080A0100: .4byte 0x020372C2
+_080A0100: .4byte sSaveInfoWindowId
 _080A0104: .4byte 0x03005AF0
 _080A0108: .4byte 0x02021C7C
 _080A010C: .4byte gText_ContinueMenuPlayer_Copy_MainMenu
@@ -2583,7 +2583,7 @@ _080A0130:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A014C: .4byte 0x020372C2
+_080A014C: .4byte sSaveInfoWindowId
 	thumb_func_end ShowSaveInfoWindow
 
 	thumb_func_start RemoveSaveInfoWindow
@@ -2599,7 +2599,7 @@ RemoveSaveInfoWindow: @ 0x080A0150
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A0168: .4byte 0x020372C2
+_080A0168: .4byte sSaveInfoWindowId
 	thumb_func_end RemoveSaveInfoWindow
 
 	thumb_func_start Task_WaitForBattleTowerLinkSave

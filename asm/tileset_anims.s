@@ -21,7 +21,7 @@ ResetTilesetAnimBuffer: @ 0x080A021C
 	bx r0
 	.align 2, 0
 _080A023C: .4byte 0x03000F34
-_080A0240: .4byte 0x020372C4
+_080A0240: .4byte sTilesetDMA3TransferBuffer
 _080A0244: .4byte 0x0500003C
 	thumb_func_end ResetTilesetAnimBuffer
 
@@ -65,7 +65,7 @@ _080A0288:
 	bx r0
 	.align 2, 0
 _080A0290: .4byte 0x03000F34
-_080A0294: .4byte 0x020372C4
+_080A0294: .4byte sTilesetDMA3TransferBuffer
 	thumb_func_end AppendTilesetAnimToBuffer
 
 	thumb_func_start TransferTilesetAnimsBuffer
@@ -105,7 +105,7 @@ _080A02CA:
 	.align 2, 0
 _080A02D4: .4byte 0x03000F34
 _080A02D8: .4byte 0x040000D4
-_080A02DC: .4byte 0x020372C4
+_080A02DC: .4byte sTilesetDMA3TransferBuffer
 	thumb_func_end TransferTilesetAnimsBuffer
 
 	thumb_func_start InitTilesetAnimations
