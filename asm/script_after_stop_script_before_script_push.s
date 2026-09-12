@@ -56,7 +56,7 @@ _080986EC:
 	svc #2
 	b _080986EC
 	.align 2, 0
-_080986F0: .4byte 0x084E8900
+_080986F0: .4byte gNullScriptPtr
 _080986F4:
 	ldrb r1, [r2]
 	adds r0, r2, #1

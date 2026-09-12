@@ -162,4 +162,7 @@ gTextWindowData_084E8860: @ 0x084E8860
 	.4byte gTextWindowFramePalette_18
 	.4byte gTextWindowFrameTiles_19
 	.4byte gTextWindowFramePalette_19
-	.space 0x4, 0x00
+	@ src/script.c gNullScriptPtr; sentinel pointer value used by RunScriptCommand.
+	.globl gNullScriptPtr
+gNullScriptPtr: @ 0x084E8900
+	.4byte 0
