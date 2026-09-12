@@ -2990,7 +2990,7 @@ _0808E35C:
 _0808E380: .4byte gEventObjectMovementData_084E4154
 _0808E384: .4byte 0x000011FF
 _0808E388: .4byte sObjectReflectionPaletteSlots
-_0808E38C: .4byte 0x02037254
+_0808E38C: .4byte sCurrentReflectionType
 _0808E390:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -3046,11 +3046,11 @@ _0808E3D0:
 	bl PatchObjectPalette
 	b _0808E418
 	.align 2, 0
-_0808E3F4: .4byte 0x02037256
+_0808E3F4: .4byte sCurrentSpecialObjectPaletteTag
 _0808E3F8: .4byte gEventObjectMovementData_084E41CC
 _0808E3FC: .4byte 0x000011FF
 _0808E400: .4byte sObjectReflectionPaletteSlots
-_0808E404: .4byte 0x02037254
+_0808E404: .4byte sCurrentReflectionType
 _0808E408:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -4301,9 +4301,9 @@ InitEventObjectPalettes: @ 0x0808EC68
 	strb r0, [r1]
 	b _0808ECC6
 	.align 2, 0
-_0808ECA0: .4byte 0x02037256
+_0808ECA0: .4byte sCurrentSpecialObjectPaletteTag
 _0808ECA4: .4byte 0x000011FF
-_0808ECA8: .4byte 0x02037254
+_0808ECA8: .4byte sCurrentReflectionType
 _0808ECAC: .4byte gEventObjectMovementData_084E428C
 _0808ECB0: .4byte 0x030030BC
 _0808ECB4:
@@ -4340,7 +4340,7 @@ GetObjectPaletteTag: @ 0x0808ECD0
 	b _0808ED00
 	.align 2, 0
 _0808ECEC: .4byte gEventObjectMovementData_084E428C
-_0808ECF0: .4byte 0x02037254
+_0808ECF0: .4byte sCurrentReflectionType
 _0808ECF4:
 	adds r1, r4, #4
 	adds r1, r2, r1
@@ -4353,7 +4353,7 @@ _0808ED00:
 	ldrh r0, [r0]
 	b _0808ED3E
 	.align 2, 0
-_0808ED08: .4byte 0x02037254
+_0808ED08: .4byte sCurrentReflectionType
 _0808ED0C:
 	movs r3, #0
 	ldr r0, _0808ED44
@@ -4389,7 +4389,7 @@ _0808ED3E:
 	.align 2, 0
 _0808ED44: .4byte gEventObjectMovementData_084E41CC
 _0808ED48: .4byte 0x000011FF
-_0808ED4C: .4byte 0x02037256
+_0808ED4C: .4byte sCurrentSpecialObjectPaletteTag
 	thumb_func_end GetObjectPaletteTag
 
 	thumb_func_start MovementType_None
