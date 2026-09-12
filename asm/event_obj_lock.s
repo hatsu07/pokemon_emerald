@@ -13,7 +13,7 @@ walkrun_is_standing_still: @ 0x08097D10
 	movs r0, #1
 	b _08097D26
 	.align 2, 0
-_08097D20: .4byte 0x02037230
+_08097D20: .4byte gPlayerAvatar
 _08097D24:
 	movs r0, #0
 _08097D26:

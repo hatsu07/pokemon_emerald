@@ -286,7 +286,7 @@ _081BE51E:
 _081BE528: .4byte 0x03005AEC
 _081BE52C: .4byte gObjectEvents
 _081BE530: .4byte 0x020205AC
-_081BE534: .4byte 0x02037230
+_081BE534: .4byte gPlayerAvatar
 	thumb_func_end PlayerDescendMirageTower
 
 	thumb_func_start StartScreenShake

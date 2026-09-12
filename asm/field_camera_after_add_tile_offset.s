@@ -1095,7 +1095,7 @@ _08089CD8:
 	beq _08089D60
 	b _08089CFE
 	.align 2, 0
-_08089CF0: .4byte 0x02037230
+_08089CF0: .4byte gPlayerAvatar
 _08089CF4: .4byte 0x03000E2C
 _08089CF8:
 	ldr r1, _08089D20

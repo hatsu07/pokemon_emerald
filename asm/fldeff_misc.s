@@ -508,7 +508,7 @@ AdjustSecretPowerSpritePixelOffsets: @ 0x080FA7E8
 	beq _080FA816
 	b _080FA86E
 	.align 2, 0
-_080FA808: .4byte 0x02037230
+_080FA808: .4byte gPlayerAvatar
 _080FA80C: .4byte 0x020388A8
 _080FA810:
 	cmp r0, #3
@@ -755,7 +755,7 @@ FldEff_SecretPowerCave: @ 0x080FA9AC
 	.align 2, 0
 _080FA9EC: .4byte sSpriteTemplate_SecretPowerCave
 _080FA9F0: .4byte 0x020205AC
-_080FA9F4: .4byte 0x02037230
+_080FA9F4: .4byte gPlayerAvatar
 _080FA9F8: .4byte 0x020388A8
 	thumb_func_end FldEff_SecretPowerCave
 
@@ -934,7 +934,7 @@ _080FAB34: .4byte 0x00000FFF
 _080FAB38: .4byte 0x020388A8
 _080FAB3C: .4byte sSpriteTemplate_SecretPowerTree
 _080FAB40: .4byte 0x020205AC
-_080FAB44: .4byte 0x02037230
+_080FAB44: .4byte gPlayerAvatar
 	thumb_func_end FldEff_SecretPowerTree
 
 	thumb_func_start TreeEntranceSpriteCallback1
@@ -1089,7 +1089,7 @@ FldEff_SecretPowerShrub: @ 0x080FAC1C
 	.align 2, 0
 _080FAC5C: .4byte sSpriteTemplate_SecretPowerShrub
 _080FAC60: .4byte 0x020205AC
-_080FAC64: .4byte 0x02037230
+_080FAC64: .4byte gPlayerAvatar
 _080FAC68: .4byte 0x020388A8
 	thumb_func_end FldEff_SecretPowerShrub
 
@@ -1884,7 +1884,7 @@ _080FB2CE:
 	bx r0
 	.align 2, 0
 _080FB2D8: .4byte gObjectEvents
-_080FB2DC: .4byte 0x02037230
+_080FB2DC: .4byte gPlayerAvatar
 _080FB2E0: .4byte gFieldEffectObjectTemplatePointers
 _080FB2E4: .4byte 0x020205AC
 _080FB2E8: .4byte SpriteCB_GlitterMatSparkle
@@ -1950,7 +1950,7 @@ _080FB336:
 	.align 2, 0
 _080FB360: .4byte sSpriteTemplate_SandPillar
 _080FB364: .4byte 0x020205AC
-_080FB368: .4byte 0x02037230
+_080FB368: .4byte gPlayerAvatar
 _080FB36C:
 	ldr r0, _080FB390
 	ldr r3, _080FB394
@@ -1972,7 +1972,7 @@ _080FB36C:
 	.align 2, 0
 _080FB390: .4byte sSpriteTemplate_SandPillar
 _080FB394: .4byte 0x020205AC
-_080FB398: .4byte 0x02037230
+_080FB398: .4byte gPlayerAvatar
 _080FB39C:
 	ldr r0, _080FB3C4
 	ldr r3, _080FB3C8
@@ -1997,7 +1997,7 @@ _080FB3BC:
 	.align 2, 0
 _080FB3C4: .4byte sSpriteTemplate_SandPillar
 _080FB3C8: .4byte 0x020205AC
-_080FB3CC: .4byte 0x02037230
+_080FB3CC: .4byte gPlayerAvatar
 _080FB3D0: .4byte 0xFFF80000
 _080FB3D4:
 	ldr r0, _080FB408
@@ -2028,7 +2028,7 @@ _080FB3FC:
 	.align 2, 0
 _080FB408: .4byte sSpriteTemplate_SandPillar
 _080FB40C: .4byte 0x020205AC
-_080FB410: .4byte 0x02037230
+_080FB410: .4byte gPlayerAvatar
 	thumb_func_end FldEff_SandPillar
 
 	thumb_func_start SpriteCB_SandPillar_0
@@ -2497,7 +2497,7 @@ _080FB7BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB7C4: .4byte 0x02037230
+_080FB7C4: .4byte gPlayerAvatar
 _080FB7C8: .4byte gObjectEvents
 _080FB7CC: .4byte 0x03005B60
 _080FB7D0: .4byte Task_WateringBerryTreeAnim_2
@@ -2543,7 +2543,7 @@ Task_WateringBerryTreeAnim_2: @ 0x080FB7D4
 	bl EventObjectSetHeldMovement
 	b _080FB838
 	.align 2, 0
-_080FB828: .4byte 0x02037230
+_080FB828: .4byte gPlayerAvatar
 _080FB82C: .4byte gObjectEvents
 _080FB830: .4byte 0x03005B60
 _080FB834:

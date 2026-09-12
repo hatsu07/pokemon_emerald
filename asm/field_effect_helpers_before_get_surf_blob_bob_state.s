@@ -2892,7 +2892,7 @@ UpdateAshFieldEffect_Step1: @ 0x081553E8
 	bx r0
 	.align 2, 0
 _08155440: .4byte gObjectEvents
-_08155444: .4byte 0x02037230
+_08155444: .4byte gPlayerAvatar
 	thumb_func_end UpdateAshFieldEffect_Step1
 
 	thumb_func_start UpdateAshFieldEffect_Step2

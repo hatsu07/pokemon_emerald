@@ -4680,7 +4680,7 @@ SetCameraToTrackPlayer: @ 0x080863E4
 	bx r0
 	.align 2, 0
 _08086408: .4byte gObjectEvents
-_0808640C: .4byte 0x02037230
+_0808640C: .4byte gPlayerAvatar
 	thumb_func_end SetCameraToTrackPlayer
 
 	thumb_func_start SetCameraToTrackGuestPlayer

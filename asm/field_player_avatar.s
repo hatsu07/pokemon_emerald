@@ -81,7 +81,7 @@ _0808A38A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808A394: .4byte 0x02037230
+_0808A394: .4byte gPlayerAvatar
 _0808A398: .4byte gObjectEvents
 	thumb_func_end player_step
 
@@ -159,7 +159,7 @@ npc_clear_strange_bits: @ 0x0808A400
 	strb r0, [r2]
 	bx lr
 	.align 2, 0
-_0808A420: .4byte 0x02037230
+_0808A420: .4byte gPlayerAvatar
 	thumb_func_end npc_clear_strange_bits
 
 	thumb_func_start MovePlayerAvatarUsingKeypadInput
@@ -182,7 +182,7 @@ MovePlayerAvatarUsingKeypadInput: @ 0x0808A424
 	bl MovePlayerOnBike
 	b _0808A454
 	.align 2, 0
-_0808A448: .4byte 0x02037230
+_0808A448: .4byte gPlayerAvatar
 _0808A44C:
 	adds r0, r3, #0
 	adds r1, r2, #0
@@ -209,7 +209,7 @@ _0808A46E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808A474: .4byte 0x02037230
+_0808A474: .4byte gPlayerAvatar
 	thumb_func_end PlayerAllowForcedMovementIfMovingSameDirection
 
 	thumb_func_start TryDoMetatileBehaviorForcedMovement
@@ -267,7 +267,7 @@ _0808A4BC:
 	lsrs r0, r0, #0x18
 	b _0808A4F0
 	.align 2, 0
-_0808A4D8: .4byte 0x02037230
+_0808A4D8: .4byte gPlayerAvatar
 _0808A4DC: .4byte gObjectEvents
 _0808A4E0: .4byte sForcedMovementTestFuncs
 _0808A4E4:
@@ -321,7 +321,7 @@ _0808A532:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A53C: .4byte 0x02037230
+_0808A53C: .4byte gPlayerAvatar
 _0808A540: .4byte gObjectEvents
 	thumb_func_end ForcedMovement_None
 
@@ -357,7 +357,7 @@ DoForcedMovement: @ 0x0808A544
 	movs r0, #0
 	b _0808A5AC
 	.align 2, 0
-_0808A584: .4byte 0x02037230
+_0808A584: .4byte gPlayerAvatar
 _0808A588:
 	cmp r7, #6
 	bne _0808A592
@@ -412,7 +412,7 @@ DoForcedMovementInCurrentDirection: @ 0x0808A5BC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A5E8: .4byte 0x02037230
+_0808A5E8: .4byte gPlayerAvatar
 _0808A5EC: .4byte gObjectEvents
 	thumb_func_end DoForcedMovementInCurrentDirection
 
@@ -566,7 +566,7 @@ ForcedMovement_Slide: @ 0x0808A6C4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A6F4: .4byte 0x02037230
+_0808A6F4: .4byte gPlayerAvatar
 _0808A6F8: .4byte gObjectEvents
 	thumb_func_end ForcedMovement_Slide
 
@@ -678,7 +678,7 @@ _0808A79A:
 	lsrs r0, r0, #0x18
 	b _0808A7C6
 	.align 2, 0
-_0808A7B8: .4byte 0x02037230
+_0808A7B8: .4byte gPlayerAvatar
 _0808A7BC: .4byte gObjectEvents
 _0808A7C0: .4byte PlayerGoSpeed2
 _0808A7C4:
@@ -731,7 +731,7 @@ CheckMovementInputNotOnBike: @ 0x0808A7FC
 	movs r0, #0
 	b _0808A836
 	.align 2, 0
-_0808A810: .4byte 0x02037230
+_0808A810: .4byte gPlayerAvatar
 _0808A814:
 	bl GetPlayerMovementDirection
 	lsls r0, r0, #0x18
@@ -745,7 +745,7 @@ _0808A814:
 	movs r0, #1
 	b _0808A834
 	.align 2, 0
-_0808A82C: .4byte 0x02037230
+_0808A82C: .4byte gPlayerAvatar
 _0808A830:
 	ldr r1, _0808A83C
 	movs r0, #2
@@ -756,7 +756,7 @@ _0808A836:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A83C: .4byte 0x02037230
+_0808A83C: .4byte gPlayerAvatar
 	thumb_func_end CheckMovementInputNotOnBike
 
 	thumb_func_start PlayerNotOnBikeNotMoving
@@ -831,7 +831,7 @@ _0808A8B2:
 	bl PlayerGoSpeed2
 	b _0808A91A
 	.align 2, 0
-_0808A8C8: .4byte 0x02037230
+_0808A8C8: .4byte gPlayerAvatar
 _0808A8CC:
 	movs r0, #0x10
 	ands r0, r1
@@ -924,7 +924,7 @@ CheckForPlayerAvatarCollision: @ 0x0808A920
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A984: .4byte 0x02037230
+_0808A984: .4byte gPlayerAvatar
 _0808A988: .4byte gObjectEvents
 	thumb_func_end CheckForPlayerAvatarCollision
 
@@ -977,7 +977,7 @@ CheckForPlayerAvatarStaticCollision: @ 0x0808A98C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808A9F0: .4byte 0x02037230
+_0808A9F0: .4byte gPlayerAvatar
 _0808A9F4: .4byte gObjectEvents
 	thumb_func_end CheckForPlayerAvatarStaticCollision
 
@@ -1173,7 +1173,7 @@ CanStopSurfing: @ 0x0808AB20
 	movs r0, #1
 	b _0808AB72
 	.align 2, 0
-_0808AB6C: .4byte 0x02037230
+_0808AB6C: .4byte gPlayerAvatar
 _0808AB70:
 	movs r0, #0
 _0808AB72:
@@ -1401,7 +1401,7 @@ _0808ACFC:
 	movs r0, #1
 	b _0808AD26
 	.align 2, 0
-_0808AD1C: .4byte 0x02037230
+_0808AD1C: .4byte gPlayerAvatar
 _0808AD20: .4byte gObjectEvents
 _0808AD24:
 	movs r0, #0
@@ -1426,7 +1426,7 @@ SetPlayerAvatarTransitionFlags: @ 0x0808AD30
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808AD48: .4byte 0x02037230
+_0808AD48: .4byte gPlayerAvatar
 	thumb_func_end SetPlayerAvatarTransitionFlags
 
 	thumb_func_start DoPlayerAvatarTransition
@@ -1469,7 +1469,7 @@ _0808AD8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808AD94: .4byte 0x02037230
+_0808AD94: .4byte gPlayerAvatar
 _0808AD98: .4byte sPlayerAvatarTransitionFuncs
 _0808AD9C: .4byte gObjectEvents
 	thumb_func_end DoPlayerAvatarTransition
@@ -1592,7 +1592,7 @@ PlayerAvatarTransition_Surfing: @ 0x0808AE3C
 	bx r0
 	.align 2, 0
 _0808AE90: .4byte 0x020388A8
-_0808AE94: .4byte 0x02037230
+_0808AE94: .4byte gPlayerAvatar
 	thumb_func_end PlayerAvatarTransition_Surfing
 
 	thumb_func_start PlayerAvatarTransition_Underwater
@@ -1629,7 +1629,7 @@ PlayerAvatarTransition_ReturnToField: @ 0x0808AECC
 	strb r0, [r2]
 	bx lr
 	.align 2, 0
-_0808AED8: .4byte 0x02037230
+_0808AED8: .4byte gPlayerAvatar
 	thumb_func_end PlayerAvatarTransition_ReturnToField
 
 	thumb_func_start UpdatePlayerAvatarTransitionState
@@ -1653,7 +1653,7 @@ UpdatePlayerAvatarTransitionState: @ 0x0808AEDC
 	movs r0, #1
 	b _0808AF18
 	.align 2, 0
-_0808AF08: .4byte 0x02037230
+_0808AF08: .4byte gPlayerAvatar
 _0808AF0C:
 	bl PlayerIsAnimInCertainRangesAndNotRunning
 	lsls r0, r0, #0x18
@@ -1710,7 +1710,7 @@ _0808AF66:
 	b _0808AF76
 	.align 2, 0
 _0808AF6C: .4byte gObjectEvents
-_0808AF70: .4byte 0x02037230
+_0808AF70: .4byte gPlayerAvatar
 _0808AF74:
 	movs r0, #0
 _0808AF76:
@@ -1733,7 +1733,7 @@ PlayerIsAnimInCertainRangesAndNotRunning: @ 0x0808AF7C
 	movs r0, #1
 	b _0808AF9A
 	.align 2, 0
-_0808AF94: .4byte 0x02037230
+_0808AF94: .4byte gPlayerAvatar
 _0808AF98:
 	movs r0, #0
 _0808AF9A:
@@ -1758,7 +1758,7 @@ PlayerCheckIfAnimFinishedOrInactive: @ 0x0808AFA0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808AFBC: .4byte 0x02037230
+_0808AFBC: .4byte gPlayerAvatar
 _0808AFC0: .4byte gObjectEvents
 	thumb_func_end PlayerCheckIfAnimFinishedOrInactive
 
@@ -1778,7 +1778,7 @@ PlayerIsAnimActive: @ 0x0808AFC4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808AFE0: .4byte 0x02037230
+_0808AFE0: .4byte gPlayerAvatar
 _0808AFE4: .4byte gObjectEvents
 	thumb_func_end PlayerIsAnimActive
 
@@ -1796,7 +1796,7 @@ PlayerSetCopyableMovement: @ 0x0808AFE8
 	bx lr
 	.align 2, 0
 _0808AFFC: .4byte gObjectEvents
-_0808B000: .4byte 0x02037230
+_0808B000: .4byte gPlayerAvatar
 	thumb_func_end PlayerSetCopyableMovement
 
 	thumb_func_start PlayerGetCopyableMovement
@@ -1813,7 +1813,7 @@ PlayerGetCopyableMovement: @ 0x0808B004
 	bx lr
 	.align 2, 0
 _0808B018: .4byte gObjectEvents
-_0808B01C: .4byte 0x02037230
+_0808B01C: .4byte gPlayerAvatar
 	thumb_func_end PlayerGetCopyableMovement
 
 	thumb_func_start PlayerForceSetHeldMovement
@@ -1833,7 +1833,7 @@ PlayerForceSetHeldMovement: @ 0x0808B020
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808B040: .4byte 0x02037230
+_0808B040: .4byte gPlayerAvatar
 _0808B044: .4byte gObjectEvents
 	thumb_func_end PlayerForceSetHeldMovement
 
@@ -1864,7 +1864,7 @@ _0808B076:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808B07C: .4byte 0x02037230
+_0808B07C: .4byte gPlayerAvatar
 _0808B080: .4byte gObjectEvents
 	thumb_func_end PlayerSetAnimId
 
@@ -2083,7 +2083,7 @@ _0808B1FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808B204: .4byte 0x02037230
+_0808B204: .4byte gPlayerAvatar
 _0808B208: .4byte gObjectEvents
 	thumb_func_end PlayerFreeze
 
@@ -2322,7 +2322,7 @@ _0808B3B8:
 	bx r0
 	.align 2, 0
 _0808B3C0: .4byte gObjectEvents
-_0808B3C4: .4byte 0x02037230
+_0808B3C4: .4byte gPlayerAvatar
 _0808B3C8: .4byte sArrowWarpMetatileBehaviorChecks
 	thumb_func_end PlayCollisionSoundIfNotFacingWarp
 
@@ -2358,7 +2358,7 @@ GetXYCoordsOneStepInFrontOfPlayer: @ 0x0808B3CC
 	bx r0
 	.align 2, 0
 _0808B408: .4byte gObjectEvents
-_0808B40C: .4byte 0x02037230
+_0808B40C: .4byte gPlayerAvatar
 	thumb_func_end GetXYCoordsOneStepInFrontOfPlayer
 
 	thumb_func_start PlayerGetDestCoords
@@ -2385,7 +2385,7 @@ PlayerGetDestCoords: @ 0x0808B410
 	bx r0
 	.align 2, 0
 _0808B438: .4byte gObjectEvents
-_0808B43C: .4byte 0x02037230
+_0808B43C: .4byte gPlayerAvatar
 	thumb_func_end PlayerGetDestCoords
 
 	thumb_func_start player_get_pos_including_state_based_drift
@@ -2435,7 +2435,7 @@ _0808B488:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0808B494: .4byte 0x02037230
+_0808B494: .4byte gPlayerAvatar
 _0808B498: .4byte gObjectEvents
 _0808B49C: .4byte 0x020205AC
 _0808B4A0: .4byte .Lplayer_get_pos_including_state_based_drift_JumpTable
@@ -2540,7 +2540,7 @@ GetPlayerFacingDirection: @ 0x0808B59C
 	bx lr
 	.align 2, 0
 _0808B5B4: .4byte gObjectEvents
-_0808B5B8: .4byte 0x02037230
+_0808B5B8: .4byte gPlayerAvatar
 	thumb_func_end GetPlayerFacingDirection
 
 	thumb_func_start GetPlayerMovementDirection
@@ -2557,7 +2557,7 @@ GetPlayerMovementDirection: @ 0x0808B5BC
 	bx lr
 	.align 2, 0
 _0808B5D0: .4byte gObjectEvents
-_0808B5D4: .4byte 0x02037230
+_0808B5D4: .4byte gPlayerAvatar
 	thumb_func_end GetPlayerMovementDirection
 
 	thumb_func_start PlayerGetZCoord
@@ -2574,7 +2574,7 @@ PlayerGetZCoord: @ 0x0808B5D8
 	bx lr
 	.align 2, 0
 _0808B5EC: .4byte gObjectEvents
-_0808B5F0: .4byte 0x02037230
+_0808B5F0: .4byte gPlayerAvatar
 	thumb_func_end PlayerGetZCoord
 
 	thumb_func_start MovePlayerToMapCoords
@@ -2598,7 +2598,7 @@ MovePlayerToMapCoords: @ 0x0808B5F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808B61C: .4byte 0x02037230
+_0808B61C: .4byte gPlayerAvatar
 _0808B620: .4byte gObjectEvents
 	thumb_func_end MovePlayerToMapCoords
 
@@ -2610,7 +2610,7 @@ TestPlayerAvatarFlags: @ 0x0808B624
 	adds r0, r1, #0
 	bx lr
 	.align 2, 0
-_0808B630: .4byte 0x02037230
+_0808B630: .4byte gPlayerAvatar
 	thumb_func_end TestPlayerAvatarFlags
 
 	thumb_func_start GetPlayerAvatarFlags
@@ -2619,7 +2619,7 @@ GetPlayerAvatarFlags: @ 0x0808B634
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_0808B63C: .4byte 0x02037230
+_0808B63C: .4byte gPlayerAvatar
 	thumb_func_end GetPlayerAvatarFlags
 
 	thumb_func_start GetPlayerAvatarObjectId
@@ -2628,7 +2628,7 @@ GetPlayerAvatarObjectId: @ 0x0808B640
 	ldrb r0, [r0, #4]
 	bx lr
 	.align 2, 0
-_0808B648: .4byte 0x02037230
+_0808B648: .4byte gPlayerAvatar
 	thumb_func_end GetPlayerAvatarObjectId
 
 	thumb_func_start CancelPlayerForcedMovement
@@ -2670,7 +2670,7 @@ _0808B690:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808B698: .4byte 0x02037230
+_0808B698: .4byte gPlayerAvatar
 _0808B69C: .4byte gObjectEvents
 	thumb_func_end StopPlayerAvatar
 
@@ -2741,7 +2741,7 @@ GetPlayerAvatarGraphicsIdByStateId: @ 0x0808B6F0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808B708: .4byte 0x02037230
+_0808B708: .4byte gPlayerAvatar
 	thumb_func_end GetPlayerAvatarGraphicsIdByStateId
 
 	thumb_func_start unref_GetRivalAvatarGenderByGraphicsId
@@ -2930,7 +2930,7 @@ IsPlayerFacingSurfableFishableWater: @ 0x0808B7D8
 	movs r0, #1
 	b _0808B85A
 	.align 2, 0
-_0808B850: .4byte 0x02037230
+_0808B850: .4byte gPlayerAvatar
 _0808B854: .4byte gObjectEvents
 _0808B858:
 	movs r0, #0
@@ -2952,7 +2952,7 @@ ClearPlayerAvatarInfo: @ 0x0808B864
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808B874: .4byte 0x02037230
+_0808B874: .4byte gPlayerAvatar
 	thumb_func_end ClearPlayerAvatarInfo
 
 	thumb_func_start SetPlayerAvatarStateMask
@@ -2967,7 +2967,7 @@ SetPlayerAvatarStateMask: @ 0x0808B878
 	strb r0, [r3]
 	bx lr
 	.align 2, 0
-_0808B88C: .4byte 0x02037230
+_0808B88C: .4byte gPlayerAvatar
 	thumb_func_end SetPlayerAvatarStateMask
 
 	thumb_func_start GetPlayerAvatarStateTransitionByGraphicsId
@@ -3033,7 +3033,7 @@ _0808B8E4:
 	ldrb r0, [r0]
 	b _0808B90C
 	.align 2, 0
-_0808B8F8: .4byte 0x02037230
+_0808B8F8: .4byte gPlayerAvatar
 _0808B8FC: .4byte gFieldPlayerAvatarData_0846F92C
 _0808B900:
 	adds r0, r2, #1
@@ -3071,7 +3071,7 @@ SetPlayerAvatarExtraStateTransition: @ 0x0808B914
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808B940: .4byte 0x02037230
+_0808B940: .4byte gPlayerAvatar
 	thumb_func_end SetPlayerAvatarExtraStateTransition
 
 	thumb_func_start InitPlayerAvatar
@@ -3168,7 +3168,7 @@ InitPlayerAvatar: @ 0x0808B944
 	bx r0
 	.align 2, 0
 _0808BA04: .4byte gObjectEvents
-_0808BA08: .4byte 0x02037230
+_0808BA08: .4byte gPlayerAvatar
 	thumb_func_end InitPlayerAvatar
 
 	thumb_func_start SetPlayerInvisibility
@@ -3222,7 +3222,7 @@ _0808BA64:
 	bx r0
 	.align 2, 0
 _0808BA6C: .4byte gObjectEvents
-_0808BA70: .4byte 0x02037230
+_0808BA70: .4byte gPlayerAvatar
 _0808BA74: .4byte 0x020205AC
 	thumb_func_end SetPlayerInvisibility
 
@@ -3255,7 +3255,7 @@ SetPlayerAvatarFieldMove: @ 0x0808BA78
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BAB4: .4byte 0x02037230
+_0808BAB4: .4byte gPlayerAvatar
 _0808BAB8: .4byte gObjectEvents
 _0808BABC: .4byte 0x020205AC
 	thumb_func_end SetPlayerAvatarFieldMove
@@ -3297,7 +3297,7 @@ SetPlayerAvatarFishing: @ 0x0808BAC0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BB0C: .4byte 0x02037230
+_0808BB0C: .4byte gPlayerAvatar
 _0808BB10: .4byte gObjectEvents
 _0808BB14: .4byte 0x020205AC
 	thumb_func_end SetPlayerAvatarFishing
@@ -3351,7 +3351,7 @@ PlayerUseAcroBikeOnBumpySlope: @ 0x0808BB18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BB80: .4byte 0x02037230
+_0808BB80: .4byte gPlayerAvatar
 _0808BB84: .4byte gObjectEvents
 _0808BB88: .4byte 0x020205AC
 	thumb_func_end PlayerUseAcroBikeOnBumpySlope
@@ -3393,7 +3393,7 @@ SetPlayerAvatarWatering: @ 0x0808BB8C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808BBD8: .4byte 0x02037230
+_0808BBD8: .4byte gPlayerAvatar
 _0808BBDC: .4byte gObjectEvents
 _0808BBE0: .4byte 0x020205AC
 	thumb_func_end SetPlayerAvatarWatering
@@ -3546,7 +3546,7 @@ _0808BCC4:
 _0808BCF8: .4byte sPushBoulderFuncs
 _0808BCFC: .4byte 0x03005B60
 _0808BD00: .4byte gObjectEvents
-_0808BD04: .4byte 0x02037230
+_0808BD04: .4byte gPlayerAvatar
 	thumb_func_end Task_BumpBoulder
 
 	thumb_func_start PushBoulder_Start
@@ -3565,7 +3565,7 @@ PushBoulder_Start: @ 0x0808BD08
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808BD24: .4byte 0x02037230
+_0808BD24: .4byte gPlayerAvatar
 	thumb_func_end PushBoulder_Start
 
 	thumb_func_start do_boulder_dust
@@ -3689,7 +3689,7 @@ _0808BE2A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808BE34: .4byte 0x02037230
+_0808BE34: .4byte gPlayerAvatar
 _0808BE38: .4byte Task_BumpBoulder
 	thumb_func_end PushBoulder_End
 
@@ -3749,7 +3749,7 @@ DoPlayerAvatarSecretBaseMatJump_Return: @ 0x0808BE8C
 	.align 2, 0
 _0808BE98: .4byte sPlayerAvatarSecretBaseMatJump
 _0808BE9C: .4byte 0x03005B60
-_0808BEA0: .4byte 0x02037230
+_0808BEA0: .4byte gPlayerAvatar
 _0808BEA4: .4byte gObjectEvents
 	thumb_func_end DoPlayerAvatarSecretBaseMatJump_Return
 
@@ -3801,7 +3801,7 @@ _0808BF04:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808BF0C: .4byte 0x02037230
+_0808BF0C: .4byte gPlayerAvatar
 _0808BF10: .4byte DoPlayerAvatarSecretBaseMatJump
 	thumb_func_end PlayerAvatar_DoSecretBaseMatJump
 
@@ -3861,7 +3861,7 @@ PlayerAvatar_DoSecretBaseMatSpin_Return: @ 0x0808BF64
 	.align 2, 0
 _0808BF70: .4byte sPlayerAvatarSecretBaseMatSpin
 _0808BF74: .4byte 0x03005B60
-_0808BF78: .4byte 0x02037230
+_0808BF78: .4byte gPlayerAvatar
 _0808BF7C: .4byte gObjectEvents
 	thumb_func_end PlayerAvatar_DoSecretBaseMatSpin_Return
 
@@ -3884,7 +3884,7 @@ PlayerAvatar_SecretBaseMatSpinStep0: @ 0x0808BF80
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808BFA4: .4byte 0x02037230
+_0808BFA4: .4byte gPlayerAvatar
 	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep0
 
 	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep1
@@ -4015,7 +4015,7 @@ _0808C0A4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C0AC: .4byte 0x02037230
+_0808C0AC: .4byte gPlayerAvatar
 _0808C0B0: .4byte PlayerAvatar_DoSecretBaseMatSpin
 	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep3
 
@@ -4054,7 +4054,7 @@ CreateStopSurfingTask: @ 0x0808C0B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808C100: .4byte 0x02037230
+_0808C100: .4byte gPlayerAvatar
 _0808C104: .4byte Task_StopSurfingInit
 _0808C108: .4byte 0x03005B60
 	thumb_func_end CreateStopSurfingTask
@@ -4104,7 +4104,7 @@ _0808C160:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808C168: .4byte 0x02037230
+_0808C168: .4byte gPlayerAvatar
 _0808C16C: .4byte gObjectEvents
 _0808C170: .4byte 0x03005B60
 _0808C174: .4byte Task_WaitStopSurfing
@@ -4160,7 +4160,7 @@ _0808C1DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808C1E4: .4byte 0x02037230
+_0808C1E4: .4byte gPlayerAvatar
 _0808C1E8: .4byte gObjectEvents
 _0808C1EC: .4byte 0x020205AC
 	thumb_func_end Task_WaitStopSurfing
@@ -4238,7 +4238,7 @@ Fishing1: @ 0x0808C25C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C278: .4byte 0x02037230
+_0808C278: .4byte gPlayerAvatar
 	thumb_func_end Fishing1
 
 	thumb_func_start Fishing2
@@ -4308,7 +4308,7 @@ Fishing2: @ 0x0808C27C
 _0808C304: .4byte gFieldPlayerAvatarData_0846F9BC
 _0808C308: .4byte gFieldPlayerAvatarData_0846F9C2
 _0808C30C: .4byte gObjectEvents
-_0808C310: .4byte 0x02037230
+_0808C310: .4byte gPlayerAvatar
 	thumb_func_end Fishing2
 
 	thumb_func_start Fishing3
@@ -4541,7 +4541,7 @@ _0808C4C4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C4CC: .4byte 0x02037230
+_0808C4CC: .4byte gPlayerAvatar
 _0808C4D0: .4byte 0x020205AC
 	thumb_func_end Fishing6
 
@@ -4791,7 +4791,7 @@ _0808C68A:
 	strh r0, [r5, #0xa]
 	b _0808C6F0
 	.align 2, 0
-_0808C6B4: .4byte 0x02037230
+_0808C6B4: .4byte gPlayerAvatar
 _0808C6B8: .4byte gObjectEvents
 _0808C6BC: .4byte 0x020205AC
 _0808C6C0:
@@ -4823,7 +4823,7 @@ _0808C6F0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C6FC: .4byte 0x02037230
+_0808C6FC: .4byte gPlayerAvatar
 _0808C700: .4byte Task_Fishing
 	thumb_func_end Fishing11
 
@@ -4873,7 +4873,7 @@ Fishing12: @ 0x0808C704
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C768: .4byte 0x02037230
+_0808C768: .4byte gPlayerAvatar
 _0808C76C: .4byte 0x020205AC
 _0808C770: .4byte gText_FishingNoBitePauseMessage
 	thumb_func_end Fishing12
@@ -4925,7 +4925,7 @@ Fishing13: @ 0x0808C774
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C7D8: .4byte 0x02037230
+_0808C7D8: .4byte gPlayerAvatar
 _0808C7DC: .4byte 0x020205AC
 _0808C7E0: .4byte gText_FishingGotAwayPauseMessage
 	thumb_func_end Fishing13
@@ -5020,7 +5020,7 @@ _0808C882:
 	bx r1
 	.align 2, 0
 _0808C890: .4byte 0x020205AC
-_0808C894: .4byte 0x02037230
+_0808C894: .4byte gPlayerAvatar
 _0808C898: .4byte gObjectEvents
 	thumb_func_end Fishing15
 
@@ -5053,7 +5053,7 @@ _0808C8D8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C8E0: .4byte 0x02037230
+_0808C8E0: .4byte gPlayerAvatar
 _0808C8E4: .4byte Task_Fishing
 	thumb_func_end Fishing16
 
@@ -5181,7 +5181,7 @@ _0808C9CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808C9D4: .4byte 0x02037230
+_0808C9D4: .4byte gPlayerAvatar
 _0808C9D8: .4byte 0x020205AC
 _0808C9DC: .4byte 0x0000FFF8
 _0808C9E0: .4byte gObjectEvents
@@ -5247,7 +5247,7 @@ Task_DoPlayerSpinExit: @ 0x0808CA04
 	beq _0808CA5E
 	b _0808CAFA
 	.align 2, 0
-_0808CA48: .4byte 0x02037230
+_0808CA48: .4byte gPlayerAvatar
 _0808CA4C: .4byte gObjectEvents
 _0808CA50: .4byte 0x020205AC
 _0808CA54: .4byte 0x03005B68
@@ -5437,7 +5437,7 @@ Task_DoPlayerSpinEntrance: @ 0x0808CB6C
 	beq _0808CBCE
 	b _0808CCEE
 	.align 2, 0
-_0808CBB4: .4byte 0x02037230
+_0808CBB4: .4byte gPlayerAvatar
 _0808CBB8: .4byte gObjectEvents
 _0808CBBC: .4byte 0x020205AC
 _0808CBC0: .4byte 0x03005B68

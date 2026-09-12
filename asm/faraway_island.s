@@ -110,7 +110,7 @@ _081D3984:
 	.align 2, 0
 _081D39A0: .4byte gObjectEvents
 _081D39A4: .4byte 0x030012F0
-_081D39A8: .4byte 0x02037230
+_081D39A8: .4byte gPlayerAvatar
 _081D39AC: .4byte 0x030012F2
 _081D39B0: .4byte 0x030012F4
 _081D39B4: .4byte 0x0000403A
@@ -179,7 +179,7 @@ _081D3A14:
 	b _081D3B1E
 	.align 2, 0
 _081D3A30: .4byte gObjectEvents
-_081D3A34: .4byte 0x02037230
+_081D3A34: .4byte gPlayerAvatar
 _081D3A38: .4byte gFarawayIslandData_085FAF28
 _081D3A3C: .4byte gFarawayIslandData_085FAF2A
 _081D3A40:
@@ -282,7 +282,7 @@ _081D3AFC:
 	movs r0, #2
 	b _081D3E96
 	.align 2, 0
-_081D3B00: .4byte 0x02037230
+_081D3B00: .4byte gPlayerAvatar
 _081D3B04: .4byte 0x030012F2
 _081D3B08:
 	movs r2, #0x10
@@ -331,7 +331,7 @@ _081D3B46:
 	bgt _081D3B7A
 	b _081D3C50
 	.align 2, 0
-_081D3B60: .4byte 0x02037230
+_081D3B60: .4byte gPlayerAvatar
 _081D3B64: .4byte gFarawayIslandData_085FAF28
 _081D3B68: .4byte gFarawayIslandData_085FAF2A
 _081D3B6C: .4byte gObjectEvents
@@ -434,7 +434,7 @@ _081D3C2A:
 	movs r0, #3
 	b _081D3E96
 	.align 2, 0
-_081D3C30: .4byte 0x02037230
+_081D3C30: .4byte gPlayerAvatar
 _081D3C34: .4byte 0x030012F0
 _081D3C38:
 	ldrh r0, [r5, #0x10]
@@ -744,7 +744,7 @@ _081D3E96:
 	.align 2, 0
 _081D3EA4: .4byte 0x030012F2
 _081D3EA8: .4byte gObjectEvents
-_081D3EAC: .4byte 0x02037230
+_081D3EAC: .4byte gPlayerAvatar
 _081D3EB0: .4byte 0x030012F0
 	thumb_func_end GetMewMoveDirection
 
@@ -777,7 +777,7 @@ CanMewWalkToCoords: @ 0x081D3EB4
 	b _081D3F08
 	.align 2, 0
 _081D3EE8: .4byte gObjectEvents
-_081D3EEC: .4byte 0x02037230
+_081D3EEC: .4byte gPlayerAvatar
 _081D3EF0:
 	lsls r0, r3, #0x10
 	asrs r0, r0, #0x10

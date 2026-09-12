@@ -869,7 +869,7 @@ FieldCB_ShowPortholeView: @ 0x080FBFD8
 	bx r0
 	.align 2, 0
 _080FC008: .4byte gObjectEvents
-_080FC00C: .4byte 0x02037230
+_080FC00C: .4byte gPlayerAvatar
 _080FC010: .4byte Task_HandlePorthole
 	thumb_func_end FieldCB_ShowPortholeView
 

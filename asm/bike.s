@@ -23,7 +23,7 @@ MovePlayerOnBike: @ 0x081199B4
 	bl MovePlayerOnMachBike
 	b _081199E4
 	.align 2, 0
-_081199D8: .4byte 0x02037230
+_081199D8: .4byte gPlayerAvatar
 _081199DC:
 	adds r0, r3, #0
 	adds r1, r4, #0
@@ -84,7 +84,7 @@ GetMachBikeTransition: @ 0x08119A1C
 	movs r0, #0
 	b _08119A6C
 	.align 2, 0
-_08119A40: .4byte 0x02037230
+_08119A40: .4byte gPlayerAvatar
 _08119A44:
 	ldr r2, _08119A60
 	cmp r1, r3
@@ -102,7 +102,7 @@ _08119A58:
 	movs r0, #3
 	b _08119A6C
 	.align 2, 0
-_08119A60: .4byte 0x02037230
+_08119A60: .4byte gPlayerAvatar
 _08119A64:
 	movs r0, #1
 	b _08119A6A
@@ -152,7 +152,7 @@ MachBikeTransition_TurnDirection: @ 0x08119A88
 	bl Bike_SetBikeStill
 	b _08119ACA
 	.align 2, 0
-_08119AB8: .4byte 0x02037230
+_08119AB8: .4byte gPlayerAvatar
 _08119ABC: .4byte gObjectEvents
 _08119AC0:
 	ldrb r0, [r4, #0x18]
@@ -192,7 +192,7 @@ MachBikeTransition_TrySpeedUp: @ 0x08119AD0
 	bl MachBikeTransition_TrySlowDown
 	b _08119B8A
 	.align 2, 0
-_08119B04: .4byte 0x02037230
+_08119B04: .4byte gPlayerAvatar
 _08119B08: .4byte gObjectEvents
 _08119B0C:
 	ldrb r0, [r4, #0x18]
@@ -292,7 +292,7 @@ _08119BAA:
 	bl PlayerJumpLedge
 	b _08119C0E
 	.align 2, 0
-_08119BCC: .4byte 0x02037230
+_08119BCC: .4byte gPlayerAvatar
 _08119BD0:
 	bl Bike_SetBikeStill
 	cmp r4, #4
@@ -384,7 +384,7 @@ CheckMovementInputAcroBike: @ 0x08119C50
 	bx r1
 	.align 2, 0
 _08119C74: .4byte sAcroBikeInputHandlers
-_08119C78: .4byte 0x02037230
+_08119C78: .4byte gPlayerAvatar
 	thumb_func_end CheckMovementInputAcroBike
 
 	thumb_func_start AcroBikeHandleInputNormal
@@ -415,7 +415,7 @@ AcroBikeHandleInputNormal: @ 0x08119C7C
 	movs r0, #3
 	b _08119D10
 	.align 2, 0
-_08119CB0: .4byte 0x02037230
+_08119CB0: .4byte gPlayerAvatar
 _08119CB4:
 	strb r3, [r4]
 	strb r1, [r2, #2]
@@ -462,7 +462,7 @@ _08119CE2:
 	lsrs r0, r0, #0x18
 	b _08119D10
 	.align 2, 0
-_08119D08: .4byte 0x02037230
+_08119D08: .4byte gPlayerAvatar
 _08119D0C:
 	movs r0, #2
 	strb r0, [r2, #2]
@@ -495,7 +495,7 @@ AcroBikeHandleInputTurning: @ 0x08119D18
 	movs r0, #1
 	b _08119D8A
 	.align 2, 0
-_08119D40: .4byte 0x02037230
+_08119D40: .4byte gPlayerAvatar
 _08119D44:
 	bl GetPlayerMovementDirection
 	lsls r0, r0, #0x18
@@ -573,7 +573,7 @@ AcroBikeHandleInputWheelieStanding: @ 0x08119D90
 	movs r0, #4
 	b _08119E28
 	.align 2, 0
-_08119DDC: .4byte 0x02037230
+_08119DDC: .4byte gPlayerAvatar
 _08119DE0: .4byte gObjectEvents
 _08119DE4:
 	ldrb r0, [r5, #0xa]
@@ -591,7 +591,7 @@ _08119DEA:
 	movs r0, #6
 	b _08119E28
 	.align 2, 0
-_08119E00: .4byte 0x02037230
+_08119E00: .4byte gPlayerAvatar
 _08119E04:
 	ldrb r0, [r7]
 	cmp r0, r6
@@ -666,7 +666,7 @@ AcroBikeHandleInputBunnyHop: @ 0x08119E30
 	lsrs r0, r0, #0x18
 	b _08119EC6
 	.align 2, 0
-_08119E90: .4byte 0x02037230
+_08119E90: .4byte gPlayerAvatar
 _08119E94: .4byte gObjectEvents
 _08119E98:
 	strb r5, [r6]
@@ -704,7 +704,7 @@ _08119EC6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08119ED4: .4byte 0x02037230
+_08119ED4: .4byte gPlayerAvatar
 	thumb_func_end AcroBikeHandleInputBunnyHop
 
 	thumb_func_start AcroBikeHandleInputWheelieMoving
@@ -753,7 +753,7 @@ AcroBikeHandleInputWheelieMoving: @ 0x08119ED8
 	strb r5, [r6]
 	b _08119F46
 	.align 2, 0
-_08119F34: .4byte 0x02037230
+_08119F34: .4byte gPlayerAvatar
 _08119F38: .4byte gObjectEvents
 _08119F3C:
 	cmp r0, r5
@@ -772,7 +772,7 @@ _08119F4C:
 	movs r0, #0xc
 	b _08119FA0
 	.align 2, 0
-_08119F58: .4byte 0x02037230
+_08119F58: .4byte gPlayerAvatar
 _08119F5C:
 	mov r0, sb
 	strb r0, [r4, #8]
@@ -818,7 +818,7 @@ _08119FA0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08119FB0: .4byte 0x02037230
+_08119FB0: .4byte gPlayerAvatar
 	thumb_func_end AcroBikeHandleInputWheelieMoving
 
 	thumb_func_start AcroBikeHandleInputSidewaysJump
@@ -863,7 +863,7 @@ AcroBikeHandleInputSidewaysJump: @ 0x08119FB4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0811A008: .4byte 0x02037230
+_0811A008: .4byte gPlayerAvatar
 _0811A00C: .4byte gObjectEvents
 	thumb_func_end AcroBikeHandleInputSidewaysJump
 
@@ -884,7 +884,7 @@ AcroBikeHandleInputTurnJump: @ 0x0811A010
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0811A030: .4byte 0x02037230
+_0811A030: .4byte gPlayerAvatar
 	thumb_func_end AcroBikeHandleInputTurnJump
 
 	thumb_func_start AcroBikeTransition_TurnJump
@@ -925,7 +925,7 @@ _0811A06A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A078: .4byte 0x02037230
+_0811A078: .4byte gPlayerAvatar
 _0811A07C: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_TurnDirection
 
@@ -953,7 +953,7 @@ AcroBikeTransition_Moving: @ 0x0811A080
 	bl AcroBikeTransition_TurnJump
 	b _0811A10A
 	.align 2, 0
-_0811A0B0: .4byte 0x02037230
+_0811A0B0: .4byte gPlayerAvatar
 _0811A0B4: .4byte gObjectEvents
 _0811A0B8:
 	adds r0, r5, #0
@@ -1027,7 +1027,7 @@ _0811A136:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A144: .4byte 0x02037230
+_0811A144: .4byte gPlayerAvatar
 _0811A148: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_NormalToWheelie
 
@@ -1058,7 +1058,7 @@ _0811A172:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A180: .4byte 0x02037230
+_0811A180: .4byte gPlayerAvatar
 _0811A184: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_WheelieToNormal
 
@@ -1089,7 +1089,7 @@ _0811A1AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A1BC: .4byte 0x02037230
+_0811A1BC: .4byte gPlayerAvatar
 _0811A1C0: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_WheelieIdle
 
@@ -1120,7 +1120,7 @@ _0811A1EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A1F8: .4byte 0x02037230
+_0811A1F8: .4byte gPlayerAvatar
 _0811A1FC: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_WheelieHoppingStanding
 
@@ -1147,7 +1147,7 @@ AcroBikeTransition_WheelieHoppingMoving: @ 0x0811A200
 	bl AcroBikeTransition_WheelieHoppingStanding
 	b _0811A26E
 	.align 2, 0
-_0811A22C: .4byte 0x02037230
+_0811A22C: .4byte gPlayerAvatar
 _0811A230: .4byte gObjectEvents
 _0811A234:
 	adds r0, r4, #0
@@ -1234,7 +1234,7 @@ _0811A2D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A2DC: .4byte 0x02037230
+_0811A2DC: .4byte gPlayerAvatar
 _0811A2E0: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_SideJump
 
@@ -1273,7 +1273,7 @@ AcroBikeTransition_WheelieMoving: @ 0x0811A2F4
 	bl PlayerIdleWheelie
 	b _0811A37C
 	.align 2, 0
-_0811A324: .4byte 0x02037230
+_0811A324: .4byte gPlayerAvatar
 _0811A328: .4byte gObjectEvents
 _0811A32C:
 	adds r0, r4, #0
@@ -1345,7 +1345,7 @@ AcroBikeTransition_WheelieRisingMoving: @ 0x0811A384
 	bl PlayerStartWheelie
 	b _0811A40C
 	.align 2, 0
-_0811A3B4: .4byte 0x02037230
+_0811A3B4: .4byte gPlayerAvatar
 _0811A3B8: .4byte gObjectEvents
 _0811A3BC:
 	adds r0, r4, #0
@@ -1417,7 +1417,7 @@ AcroBikeTransition_WheelieLoweringMoving: @ 0x0811A414
 	bl PlayerEndWheelie
 	b _0811A486
 	.align 2, 0
-_0811A444: .4byte 0x02037230
+_0811A444: .4byte gPlayerAvatar
 _0811A448: .4byte gObjectEvents
 _0811A44C:
 	adds r0, r4, #0
@@ -1473,7 +1473,7 @@ _0811A4AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A4B0: .4byte 0x02037230
+_0811A4B0: .4byte gPlayerAvatar
 	thumb_func_end Bike_TryAcroBikeHistoryUpdate
 
 	thumb_func_start AcroBike_TryHistoryUpdate
@@ -1498,7 +1498,7 @@ AcroBike_TryHistoryUpdate: @ 0x0811A4B4
 	strb r0, [r4, #0x14]
 	b _0811A4EA
 	.align 2, 0
-_0811A4DC: .4byte 0x02037230
+_0811A4DC: .4byte gPlayerAvatar
 _0811A4E0:
 	adds r0, r2, #0
 	bl Bike_UpdateDirTimerHistory
@@ -1521,7 +1521,7 @@ _0811A4EA:
 	strb r0, [r4, #0x1c]
 	b _0811A516
 	.align 2, 0
-_0811A508: .4byte 0x02037230
+_0811A508: .4byte gPlayerAvatar
 _0811A50C:
 	adds r0, r2, #0
 	bl Bike_UpdateABStartSelectHistory
@@ -1624,7 +1624,7 @@ _0811A586:
 	b _0811A5CA
 	.align 2, 0
 _0811A5B8: .4byte sAcroBikeTricksList
-_0811A5BC: .4byte 0x02037230
+_0811A5BC: .4byte gPlayerAvatar
 _0811A5C0:
 	adds r5, #0x1c
 	adds r6, #1
@@ -1669,7 +1669,7 @@ _0811A5EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A608: .4byte 0x02037230
+_0811A608: .4byte gPlayerAvatar
 	thumb_func_end Bike_UpdateDirTimerHistory
 
 	thumb_func_start Bike_UpdateABStartSelectHistory
@@ -1704,7 +1704,7 @@ _0811A628:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A644: .4byte 0x02037230
+_0811A644: .4byte gPlayerAvatar
 	thumb_func_end Bike_UpdateABStartSelectHistory
 
 	thumb_func_start Bike_DPadToDirection
@@ -1797,7 +1797,7 @@ get_some_collision: @ 0x0811A688
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0811A6EC: .4byte 0x02037230
+_0811A6EC: .4byte gPlayerAvatar
 _0811A6F0: .4byte gObjectEvents
 	thumb_func_end get_some_collision
 
@@ -2031,7 +2031,7 @@ IsBikingDisallowedByPlayer: @ 0x0811A848
 	movs r0, #0
 	b _0811A88A
 	.align 2, 0
-_0811A884: .4byte 0x02037230
+_0811A884: .4byte gPlayerAvatar
 _0811A888:
 	movs r0, #1
 _0811A88A:
@@ -2066,7 +2066,7 @@ player_should_look_direction_be_enforced_upon_movement: @ 0x0811A894
 	b _0811A8CA
 	.align 2, 0
 _0811A8C0: .4byte gObjectEvents
-_0811A8C4: .4byte 0x02037230
+_0811A8C4: .4byte gPlayerAvatar
 _0811A8C8:
 	movs r0, #1
 _0811A8CA:
@@ -2096,7 +2096,7 @@ GetOnOffBike: @ 0x0811A8D0
 	b _0811A914
 	.align 2, 0
 _0811A8F8: .4byte gUnusedBikeCameraAheadPanback
-_0811A8FC: .4byte 0x02037230
+_0811A8FC: .4byte gPlayerAvatar
 _0811A900:
 	adds r0, r2, #0
 	bl SetPlayerAvatarTransitionFlags
@@ -2148,7 +2148,7 @@ _0811A94A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811A95C: .4byte 0x02037230
+_0811A95C: .4byte gPlayerAvatar
 _0811A960: .4byte 0x0203724C
 	thumb_func_end BikeClearState
 
@@ -2163,7 +2163,7 @@ Bike_UpdateBikeCounterSpeed: @ 0x0811A964
 	strb r0, [r2, #0xb]
 	bx lr
 	.align 2, 0
-_0811A974: .4byte 0x02037230
+_0811A974: .4byte gPlayerAvatar
 	thumb_func_end Bike_UpdateBikeCounterSpeed
 
 	thumb_func_start Bike_SetBikeStill
@@ -2174,7 +2174,7 @@ Bike_SetBikeStill: @ 0x0811A978
 	strb r0, [r1, #0xb]
 	bx lr
 	.align 2, 0
-_0811A984: .4byte 0x02037230
+_0811A984: .4byte gPlayerAvatar
 	thumb_func_end Bike_SetBikeStill
 
 	thumb_func_start GetPlayerSpeed
@@ -2199,7 +2199,7 @@ GetPlayerSpeed: @ 0x0811A988
 	b _0811A9D2
 	.align 2, 0
 _0811A9B0: .4byte sMachBikeSpeeds
-_0811A9B4: .4byte 0x02037230
+_0811A9B4: .4byte gPlayerAvatar
 _0811A9B8:
 	movs r0, #4
 	ands r0, r1
@@ -2261,7 +2261,7 @@ _0811AA20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811AA28: .4byte 0x02037230
+_0811AA28: .4byte gPlayerAvatar
 	thumb_func_end Bike_HandleBumpySlopeJump
 
 	thumb_func_start IsRunningDisallowed

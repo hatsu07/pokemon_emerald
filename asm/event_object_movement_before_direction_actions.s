@@ -782,7 +782,7 @@ _0808D2E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808D2F4: .4byte 0x02037230
+_0808D2F4: .4byte gPlayerAvatar
 _0808D2F8: .4byte gObjectEvents
 	thumb_func_end RemoveAllEventObjectsExceptPlayer
 
@@ -2140,7 +2140,7 @@ SetPlayerAvatarEventObjectIdAndObjectId: @ 0x0808DD34
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808DD60: .4byte 0x02037230
+_0808DD60: .4byte gPlayerAvatar
 _0808DD64: .4byte gObjectEvents
 	thumb_func_end SetPlayerAvatarEventObjectIdAndObjectId
 
@@ -10651,7 +10651,7 @@ _08091850:
 	b _08091884
 	.align 2, 0
 _08091854: .4byte gObjectEvents
-_08091858: .4byte 0x02037230
+_08091858: .4byte gPlayerAvatar
 _0809185C:
 	ldr r5, _0809188C
 	bl PlayerGetCopyableMovement
@@ -11426,7 +11426,7 @@ _08091E68:
 	b _08091E9C
 	.align 2, 0
 _08091E6C: .4byte gObjectEvents
-_08091E70: .4byte 0x02037230
+_08091E70: .4byte gPlayerAvatar
 _08091E74:
 	ldr r5, _08091EA4
 	bl PlayerGetCopyableMovement

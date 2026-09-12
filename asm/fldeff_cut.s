@@ -622,7 +622,7 @@ _080D3498: .4byte 0x03001101
 _080D349C: .4byte 0x03001102
 _080D34A0: .4byte 0x02039A70
 _080D34A4: .4byte 0x020205AC
-_080D34A8: .4byte 0x02037230
+_080D34A8: .4byte gPlayerAvatar
 _080D34AC: .4byte gFldeffCutData_085571C8
 	thumb_func_end FldEff_CutGrass
 

@@ -823,7 +823,7 @@ _080E9D84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9D8C: .4byte 0x02037230
+_080E9D8C: .4byte gPlayerAvatar
 _080E9D90: .4byte gObjectEvents
 	thumb_func_end EnterNewlyCreatedSecretBase_WaitFadeIn
 

@@ -105,7 +105,7 @@ _08135526:
 	ldr r0, _08135554
 	b _08135570
 	.align 2, 0
-_08135544: .4byte 0x02037230
+_08135544: .4byte gPlayerAvatar
 _08135548: .4byte gObjectEvents
 _0813554C: .4byte gMapHeader
 _08135550: .4byte 0x03005B60
@@ -163,7 +163,7 @@ _081355B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081355BC: .4byte 0x02037230
+_081355BC: .4byte gPlayerAvatar
 _081355C0: .4byte gObjectEvents
 _081355C4: .4byte 0x03005B60
 _081355C8: .4byte Task_DoFieldMove_WaitForMon
@@ -241,7 +241,7 @@ _08135650:
 	bx r0
 	.align 2, 0
 _08135658: .4byte 0x020388A8
-_0813565C: .4byte 0x02037230
+_0813565C: .4byte gPlayerAvatar
 _08135660: .4byte gObjectEvents
 _08135664: .4byte 0x020205AC
 _08135668: .4byte 0x03005B60
@@ -274,7 +274,7 @@ Task_DoFieldMove_RunFunc: @ 0x08135670
 	bx r0
 	.align 2, 0
 _081356A0: .4byte 0x03005B60
-_081356A4: .4byte 0x02037230
+_081356A4: .4byte gPlayerAvatar
 	thumb_func_end Task_DoFieldMove_RunFunc
 
 	thumb_func_start SetUpFieldMove_RockSmash

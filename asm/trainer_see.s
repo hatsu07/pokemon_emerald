@@ -954,7 +954,7 @@ _080B3A60:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3A68: .4byte 0x02037230
+_080B3A68: .4byte gPlayerAvatar
 _080B3A6C: .4byte gObjectEvents
 	thumb_func_end PlayerFaceApproachingTrainer
 
@@ -989,7 +989,7 @@ _080B3AA2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3AAC: .4byte 0x02037230
+_080B3AAC: .4byte gPlayerAvatar
 _080B3AB0: .4byte gObjectEvents
 	thumb_func_end WaitPlayerFaceApproachingTrainer
 
@@ -1705,7 +1705,7 @@ _080B3FF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B4000: .4byte 0x02037230
+_080B4000: .4byte gPlayerAvatar
 _080B4004: .4byte gObjectEvents
 _080B4008: .4byte 0x03005DE4
 _080B400C: .4byte 0x03005AEC

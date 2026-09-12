@@ -141,7 +141,7 @@ _0809B8A0:
 	movs r0, #2
 	b _0809B8DC
 	.align 2, 0
-_0809B8B0: .4byte 0x02037230
+_0809B8B0: .4byte gPlayerAvatar
 _0809B8B4:
 	movs r0, #0x80
 	mov r1, r8
@@ -1459,7 +1459,7 @@ _0809C2DC:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C318: .4byte 0x02037230
+_0809C318: .4byte gPlayerAvatar
 _0809C31C: .4byte Common_EventScript_WhiteOut
 _0809C320:
 	bl ShouldEggHatch
