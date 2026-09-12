@@ -134,6 +134,9 @@ sText_WasMade: @ 0x0830F6FD
 
 	@ src/berry_blender.c:270 berry_blender_line_270
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
+	.globl sText_Mister
+	.set sText_Mister, . + 1
+	@ Upstream BLENDER_MISTER name; JP stored string has one leading space.
 	.string " おじさん{EOS}"
 	@ src/berry_blender.c:271 berry_blender_line_271
 	@ Preserve exact byte length: semantic suffix text pointer.
@@ -155,6 +158,9 @@ gText_BerryBlenderLocalMasterName: @ 0x0830F760
 
 	@ src/berry_blender.c:274 berry_blender_line_274
 	@ Preserve exact byte length: internal label, semantic suffix text pointer.
+	.globl sText_Dude
+	.set sText_Dude, . + 1
+	@ Upstream BLENDER_DUDE name; JP stored string has one leading space.
 	.string " おにいさん{EOS}"
 .elseif .L__inc_fragment_select_692f753bcdb8 == 4
 

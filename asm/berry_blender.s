@@ -906,7 +906,7 @@ _0807F8FC:
 	bl StringCopy
 	b _0807F992
 	.align 2, 0
-_0807F908: .4byte 0x0830F74E
+_0807F908: .4byte sText_Mister
 _0807F90C:
 	ldr r0, _0807F940
 	strb r1, [r0]
@@ -936,7 +936,7 @@ _0807F940: .4byte 0x03005AF8
 _0807F944: .4byte 0x02031F44
 _0807F948: .4byte 0x020226A8
 _0807F94C: .4byte 0x03005AF0
-_0807F950: .4byte 0x0830F766
+_0807F950: .4byte sText_Dude
 _0807F954:
 	ldr r0, _0807F998
 	strb r1, [r0]
