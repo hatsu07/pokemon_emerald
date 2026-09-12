@@ -64,23 +64,29 @@ gBattleFactoryScreenData_085DC1D1: @ 0x085DC1D1
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x04, 0x00
 	@ Resolved pointer table; original ROM range 0x5DC1D4..0x5DC1F3.
-	.4byte TYPE_FIGHT
+	.globl sSwap_PlayerScreenActions
+sSwap_PlayerScreenActions: @ 0x085DC1D4
+	@ struct SwapScreenAction[4]; first word is u8 action id + 3-byte padding.
+	.4byte 1 @ SWAPACTION_MON
 	.4byte Swap_ActionMon
-	.4byte TYPE_FIGHT
+	.4byte 1 @ SWAPACTION_MON
 	.4byte Swap_ActionMon
-	.4byte TYPE_FIGHT
+	.4byte 1 @ SWAPACTION_MON
 	.4byte Swap_ActionMon
-	.4byte TYPE_POISON
+	.4byte 3 @ SWAPACTION_CANCEL
 	.4byte Swap_ActionCancel
 	@ Resolved pointer table; original ROM range 0x5DC1F4..0x5DC21B.
-	.4byte TYPE_FIGHT
+	.globl sSwap_EnemyScreenActions
+sSwap_EnemyScreenActions: @ 0x085DC1F4
+	@ struct SwapScreenAction[5]; first word is u8 action id + 3-byte padding.
+	.4byte 1 @ SWAPACTION_MON
 	.4byte Swap_ActionMon
-	.4byte TYPE_FIGHT
+	.4byte 1 @ SWAPACTION_MON
 	.4byte Swap_ActionMon
-	.4byte TYPE_FIGHT
+	.4byte 1 @ SWAPACTION_MON
 	.4byte Swap_ActionMon
-	.4byte TYPE_FLYING
+	.4byte 2 @ SWAPACTION_PKMN_FOR_SWAP
 	.4byte Swap_ActionPkmnForSwap
-	.4byte TYPE_POISON
+	.4byte 3 @ SWAPACTION_CANCEL
 	.4byte Swap_ActionCancel
 	.globl gApprentices

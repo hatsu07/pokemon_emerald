@@ -955,6 +955,9 @@ gText_QuitSwapping: @ 0x085DC0FB
 	.endif
 .elseif .L__inc_fragment_select_b2cc841df96b == 12
 	@ Decoded text from ROM range: offset=0x5DC10C, size=0x3
+	.globl gText_Yes3
+gText_Yes3: @ 0x085DC10C
+	@ Upstream battle_factory_screen.c Swap_PrintYesNoOptions yes text.
 	.string "はい{EOS}"
 
 	@ src/data/script_menu.h:637 script_menu_line_637 (+3 aliases)

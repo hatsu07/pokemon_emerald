@@ -42,6 +42,9 @@ gText_TheseThreePkmnOkay: @ 0x085DBBF6
 	.space 0x14 - (. - gText_TheseThreePkmnOkay)
 	.endif
 	@ Decoded text from ROM range: offset=0x5DBC0A, size=0x3
+	.globl gText_Yes2
+gText_Yes2: @ 0x085DBC0A
+	@ Upstream battle_factory_screen.c Select_PrintYesNoOptions yes text.
 	.string "はい{EOS}"
 
 	@ src/data/script_menu.h:637 script_menu_line_637 (+3 aliases)

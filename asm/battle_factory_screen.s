@@ -2897,7 +2897,7 @@ Select_PrintYesNoOptions: @ 0x0819B84C
 	bx r0
 	.align 2, 0
 _0819B89C: .4byte gBattleFactoryScreenData_085DBC7E
-_0819B8A0: .4byte 0x085DBC0A
+_0819B8A0: .4byte gText_Yes2
 _0819B8A4: .4byte gText_BattleFactorySelectNo
 	thumb_func_end Select_PrintYesNoOptions
 
@@ -9122,7 +9122,7 @@ Swap_PrintYesNoOptions: @ 0x0819E9E4
 	bx r0
 	.align 2, 0
 _0819EA34: .4byte gBattleFactoryScreenData_085DC1CE
-_0819EA38: .4byte 0x085DC10C
+_0819EA38: .4byte gText_Yes3
 _0819EA3C: .4byte gText_BattleFactorySwapNo
 	thumb_func_end Swap_PrintYesNoOptions
 
@@ -9757,7 +9757,7 @@ _0819EF54:
 	ldr r0, _0819EF68
 	b _0819EF7E
 	.align 2, 0
-_0819EF68: .4byte 0x085DC1D4
+_0819EF68: .4byte sSwap_PlayerScreenActions
 _0819EF6C:
 	movs r1, #0
 	strb r2, [r3, #0x14]
@@ -9775,7 +9775,7 @@ _0819EF80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819EF88: .4byte 0x085DC1F4
+_0819EF88: .4byte sSwap_EnemyScreenActions
 	thumb_func_end Swap_InitActions
 
 	thumb_func_start Swap_RunMenuOptionFunc
