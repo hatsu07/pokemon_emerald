@@ -4781,8 +4781,8 @@ MoveSelectionDisplayPPString: @ 0x08059734
 	bx r0
 	.align 2, 0
 _08059760: .4byte 0x02022AE0
-_08059764: .4byte 0x085ABB9B
-_08059768: .4byte 0x085ABBA1
+_08059764: .4byte gText_MoveInterfacePP
+_08059768: .4byte gText_BattleMoveInterfaceType
 	thumb_func_end MoveSelectionDisplayPPString
 
 	thumb_func_start MoveSelectionDisplayPpNumber
