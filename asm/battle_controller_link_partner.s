@@ -21,7 +21,7 @@ SetControllerToLinkPartner: @ 0x0814AF70
 	bx lr
 	.align 2, 0
 _0814AF80: .4byte 0x03005AC0
-_0814AF84: .4byte 0x02023D08
+_0814AF84: .4byte gActiveBattler
 _0814AF88: .4byte LinkPartnerBufferRunCommand
 	thumb_func_end SetControllerToLinkPartner
 
@@ -53,9 +53,9 @@ LinkPartnerBufferRunCommand: @ 0x0814AF8C
 	bl _call_via_r0
 	b _0814AFD8
 	.align 2, 0
-_0814AFC0: .4byte 0x02023D0C
+_0814AFC0: .4byte gBattleControllerExecFlags
 _0814AFC4: .4byte gBitTable
-_0814AFC8: .4byte 0x02023D08
+_0814AFC8: .4byte gActiveBattler
 _0814AFCC: .4byte gBattleBufferA
 _0814AFD0: .4byte gBattleControllerLinkPartnerData_085A9544
 _0814AFD4:
@@ -90,7 +90,7 @@ _0814B000:
 	.align 2, 0
 _0814B004: .4byte 0x020205AC
 _0814B008: .4byte 0x02023E88
-_0814B00C: .4byte 0x02023D08
+_0814B00C: .4byte gActiveBattler
 _0814B010: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerCompleteOnBattlerSpriteCallbackDummy
 
@@ -139,7 +139,7 @@ _0814B064:
 	.align 2, 0
 _0814B06C: .4byte 0x020205AC
 _0814B070: .4byte 0x02023E88
-_0814B074: .4byte 0x02023D08
+_0814B074: .4byte gActiveBattler
 _0814B078: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkPartnerFreeTrainerSpriteAfterSlide
 
@@ -178,7 +178,7 @@ _0814B0B4:
 	bx r0
 	.align 2, 0
 _0814B0BC: .4byte 0x02024174
-_0814B0C0: .4byte 0x02023D08
+_0814B0C0: .4byte gActiveBattler
 	thumb_func_end LinkPartnerIntro_DelayAndEnd
 
 	thumb_func_start LinkPartnerIntro_WaitForHealthbox
@@ -220,7 +220,7 @@ _0814B0E8:
 _0814B108: .4byte 0x02022C90
 _0814B10C: .4byte 0x020205AC
 _0814B110: .4byte 0x03005AD0
-_0814B114: .4byte 0x02023D08
+_0814B114: .4byte gActiveBattler
 _0814B118: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B11C:
 	ldr r2, _0814B18C
@@ -285,7 +285,7 @@ _0814B186:
 	.align 2, 0
 _0814B18C: .4byte 0x020205AC
 _0814B190: .4byte 0x03005AD0
-_0814B194: .4byte 0x02023D08
+_0814B194: .4byte gActiveBattler
 _0814B198: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B19C: .4byte 0x02024174
 _0814B1A0: .4byte 0x03005AC0
@@ -479,14 +479,14 @@ _0814B312:
 	bx r0
 	.align 2, 0
 _0814B320: .4byte 0x02024174
-_0814B324: .4byte 0x02023D08
+_0814B324: .4byte gActiveBattler
 _0814B328: .4byte 0x020205AC
 _0814B32C: .4byte 0x03005ADC
 _0814B330: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B334: .4byte 0x02023E88
 _0814B338: .4byte 0x02022C90
 _0814B33C: .4byte 0x03005AD0
-_0814B340: .4byte 0x02023D12
+_0814B340: .4byte gBattlerPartyIndexes
 _0814B344: .4byte 0x02024190
 _0814B348: .4byte 0x03005AC0
 _0814B34C: .4byte LinkPartnerIntro_WaitForHealthbox
@@ -522,7 +522,7 @@ _0814B37E:
 	.align 2, 0
 _0814B384: .4byte 0x020205AC
 _0814B388: .4byte 0x02023E88
-_0814B38C: .4byte 0x02023D08
+_0814B38C: .4byte gActiveBattler
 	thumb_func_end LinkPartnerWaitForMonAnimAfterLoad
 
 	thumb_func_start LinkPartnerCompleteOnHealthbarDone
@@ -556,7 +556,7 @@ LinkPartnerCompleteOnHealthbarDone: @ 0x0814B390
 	bl UpdateHpTextInHealthbox
 	b _0814B3F2
 	.align 2, 0
-_0814B3D0: .4byte 0x02023D08
+_0814B3D0: .4byte gActiveBattler
 _0814B3D4: .4byte 0x03005AD0
 _0814B3D8:
 	ldr r2, _0814B3F8
@@ -575,7 +575,7 @@ _0814B3F2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814B3F8: .4byte 0x02023D12
+_0814B3F8: .4byte gBattlerPartyIndexes
 _0814B3FC: .4byte 0x02024190
 	thumb_func_end LinkPartnerCompleteOnHealthbarDone
 
@@ -644,8 +644,8 @@ _0814B47C:
 	.align 2, 0
 _0814B484: .4byte 0x020205AC
 _0814B488: .4byte 0x02023E88
-_0814B48C: .4byte 0x02023D08
-_0814B490: .4byte 0x02023D12
+_0814B48C: .4byte gActiveBattler
+_0814B490: .4byte gBattlerPartyIndexes
 _0814B494: .4byte 0x02024190
 _0814B498: .4byte 0x03005AD0
 	thumb_func_end LinkPartnerFreeMonSpriteAfterFaintAnim
@@ -696,7 +696,7 @@ _0814B4F0:
 	bx r0
 	.align 2, 0
 _0814B4F8: .4byte 0x02024174
-_0814B4FC: .4byte 0x02023D08
+_0814B4FC: .4byte gActiveBattler
 _0814B500: .4byte 0x02023E88
 _0814B504: .4byte 0x020205AC
 _0814B508: .4byte 0x03005AD0
@@ -749,7 +749,7 @@ LinkPartnerHandleHitAnimation: @ 0x0814B524
 	b _0814B59A
 	.align 2, 0
 _0814B560: .4byte 0x02023E88
-_0814B564: .4byte 0x02023D08
+_0814B564: .4byte gActiveBattler
 _0814B568: .4byte 0x020205AC
 _0814B56C: .4byte 0x0202415D
 _0814B570:
@@ -830,7 +830,7 @@ _0814B5F2:
 	.align 2, 0
 _0814B5F8: .4byte 0x020205AC
 _0814B5FC: .4byte 0x03005AD0
-_0814B600: .4byte 0x02023D08
+_0814B600: .4byte gActiveBattler
 _0814B604: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0814B608: .4byte 0x02024174
 _0814B60C: .4byte 0x03005AC0
@@ -873,7 +873,7 @@ _0814B650:
 	bx r0
 	.align 2, 0
 _0814B654: .4byte 0x02024174
-_0814B658: .4byte 0x02023D08
+_0814B658: .4byte gActiveBattler
 _0814B65C: .4byte 0x020205AC
 _0814B660: .4byte 0x02023E88
 _0814B664: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -975,10 +975,10 @@ _0814B724:
 	bx r0
 	.align 2, 0
 _0814B730: .4byte 0x02024174
-_0814B734: .4byte 0x02023D08
+_0814B734: .4byte gActiveBattler
 _0814B738: .4byte 0x000027F9
 _0814B73C: .4byte Task_PlayerController_RestoreBgmAfterCry
-_0814B740: .4byte 0x02023D12
+_0814B740: .4byte gBattlerPartyIndexes
 _0814B744: .4byte 0x02024190
 _0814B748: .4byte 0x02023E88
 _0814B74C: .4byte 0x020205AC
@@ -1054,8 +1054,8 @@ _0814B7D4:
 	bx r0
 	.align 2, 0
 _0814B7DC: .4byte 0x02024174
-_0814B7E0: .4byte 0x02023D08
-_0814B7E4: .4byte 0x02023D12
+_0814B7E0: .4byte gActiveBattler
+_0814B7E4: .4byte gBattlerPartyIndexes
 _0814B7E8: .4byte 0x02024190
 _0814B7EC: .4byte 0x020205AC
 _0814B7F0: .4byte 0x03005ADC
@@ -1097,7 +1097,7 @@ LinkPartnerBufferExecCompleted: @ 0x0814B800
 	b _0814B866
 	.align 2, 0
 _0814B840: .4byte 0x03005AC0
-_0814B844: .4byte 0x02023D08
+_0814B844: .4byte gActiveBattler
 _0814B848: .4byte LinkPartnerBufferRunCommand
 _0814B84C: .4byte 0x02022C90
 _0814B850: .4byte gBattleBufferA
@@ -1117,7 +1117,7 @@ _0814B866:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814B870: .4byte 0x02023D0C
+_0814B870: .4byte gBattleControllerExecFlags
 _0814B874: .4byte gBitTable
 	thumb_func_end LinkPartnerBufferExecCompleted
 
@@ -1144,7 +1144,7 @@ _0814B89A:
 	bx r0
 	.align 2, 0
 _0814B8A0: .4byte 0x02024174
-_0814B8A4: .4byte 0x02023D08
+_0814B8A4: .4byte gActiveBattler
 	thumb_func_end LinkPartnerHandleStatusAnimation
 
 	thumb_func_start LinkPartnerHandleStatusIconUpdate
@@ -1170,7 +1170,7 @@ _0814B8CA:
 	bx r0
 	.align 2, 0
 _0814B8D0: .4byte 0x02024174
-_0814B8D4: .4byte 0x02023D08
+_0814B8D4: .4byte gActiveBattler
 	thumb_func_end LinkPartnerHandleStatusIconUpdate
 
 	thumb_func_start LinkPartnerHandleGetMonData
@@ -1197,8 +1197,8 @@ LinkPartnerHandleGetMonData: @ 0x0814B8D8
 	b _0814B932
 	.align 2, 0
 _0814B904: .4byte gBattleBufferA
-_0814B908: .4byte 0x02023D08
-_0814B90C: .4byte 0x02023D12
+_0814B908: .4byte gActiveBattler
+_0814B90C: .4byte gBattlerPartyIndexes
 _0814B910:
 	ldrb r4, [r1]
 	movs r5, #0
@@ -1262,7 +1262,7 @@ _0814B976:
 	mov pc, r0
 	.align 2, 0
 _0814B980: .4byte gBattleBufferA
-_0814B984: .4byte 0x02023D08
+_0814B984: .4byte gActiveBattler
 _0814B988: .4byte .LCopyLinkPartnerMonData_JumpTable
 .LCopyLinkPartnerMonData_JumpTable: @ jump table
 	.4byte .LCopyLinkPartnerMonData_Case0 @ case 0
@@ -2194,8 +2194,8 @@ LinkPartnerHandleSetMonData: @ 0x0814C104
 	b _0814C152
 	.align 2, 0
 _0814C128: .4byte gBattleBufferA
-_0814C12C: .4byte 0x02023D08
-_0814C130: .4byte 0x02023D12
+_0814C12C: .4byte gActiveBattler
+_0814C130: .4byte gBattlerPartyIndexes
 _0814C134:
 	ldrb r4, [r1]
 	movs r5, #0
@@ -2250,7 +2250,7 @@ _0814C188:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0814C194: .4byte 0x02023D08
+_0814C194: .4byte gActiveBattler
 _0814C198: .4byte gBattleBufferA + 3
 _0814C19C: .4byte .LSetLinkPartnerMonData_JumpTable
 .LSetLinkPartnerMonData_JumpTable: @ jump table
@@ -2510,7 +2510,7 @@ _0814C424: .4byte 0x02024190
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C440: .4byte 0x02024190
-_0814C444: .4byte 0x02023D08
+_0814C444: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case2:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2525,7 +2525,7 @@ _0814C444: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C460: .4byte 0x02024190
-_0814C464: .4byte 0x02023D08
+_0814C464: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case3:
 	movs r0, #0
 	mov r8, r0
@@ -2585,7 +2585,7 @@ _0814C4BC: .4byte 0x02024190
 	.align 2, 0
 _0814C4DC: .4byte 0x02024190
 _0814C4E0: .4byte gBattleBufferA
-_0814C4E4: .4byte 0x02023D08
+_0814C4E4: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case8:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -2630,7 +2630,7 @@ _0814C4E4: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C544: .4byte 0x02024190
-_0814C548: .4byte 0x02023D08
+_0814C548: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case9_10_11_12:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2652,7 +2652,7 @@ _0814C564:
 	.align 2, 0
 _0814C570: .4byte 0x02024190
 _0814C574: .4byte gBattleBufferA
-_0814C578: .4byte 0x02023D08
+_0814C578: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case17:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2667,7 +2667,7 @@ _0814C578: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C594: .4byte 0x02024190
-_0814C598: .4byte 0x02023D08
+_0814C598: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case18:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2682,7 +2682,7 @@ _0814C598: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C5B4: .4byte 0x02024190
-_0814C5B8: .4byte 0x02023D08
+_0814C5B8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case19:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2697,7 +2697,7 @@ _0814C5B8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C5D4: .4byte 0x02024190
-_0814C5D8: .4byte 0x02023D08
+_0814C5D8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case20:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2712,7 +2712,7 @@ _0814C5D8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C5F4: .4byte 0x02024190
-_0814C5F8: .4byte 0x02023D08
+_0814C5F8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case21:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2727,7 +2727,7 @@ _0814C5F8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C614: .4byte 0x02024190
-_0814C618: .4byte 0x02023D08
+_0814C618: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case22:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2742,7 +2742,7 @@ _0814C618: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C634: .4byte 0x02024190
-_0814C638: .4byte 0x02023D08
+_0814C638: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case23:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2757,7 +2757,7 @@ _0814C638: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C654: .4byte 0x02024190
-_0814C658: .4byte 0x02023D08
+_0814C658: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case24:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2772,7 +2772,7 @@ _0814C658: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C674: .4byte 0x02024190
-_0814C678: .4byte 0x02023D08
+_0814C678: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case25:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2787,7 +2787,7 @@ _0814C678: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C694: .4byte 0x02024190
-_0814C698: .4byte 0x02023D08
+_0814C698: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case26:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2802,7 +2802,7 @@ _0814C698: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C6B4: .4byte 0x02024190
-_0814C6B8: .4byte 0x02023D08
+_0814C6B8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case27:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2817,7 +2817,7 @@ _0814C6B8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C6D4: .4byte 0x02024190
-_0814C6D8: .4byte 0x02023D08
+_0814C6D8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case28:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2832,7 +2832,7 @@ _0814C6D8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C6F4: .4byte 0x02024190
-_0814C6F8: .4byte 0x02023D08
+_0814C6F8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case29:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2847,7 +2847,7 @@ _0814C6F8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C714: .4byte 0x02024190
-_0814C718: .4byte 0x02023D08
+_0814C718: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case30:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2862,7 +2862,7 @@ _0814C718: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C734: .4byte 0x02024190
-_0814C738: .4byte 0x02023D08
+_0814C738: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case31:
 	movs r0, #0x64
 	adds r4, r5, #0
@@ -2912,7 +2912,7 @@ _0814C738: .4byte 0x02023D08
 	b _0814C85C
 	.align 2, 0
 _0814C7A4: .4byte 0x02024190
-_0814C7A8: .4byte 0x02023D08
+_0814C7A8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case32:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2927,7 +2927,7 @@ _0814C7A8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C7C4: .4byte 0x02024190
-_0814C7C8: .4byte 0x02023D08
+_0814C7C8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case33:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2942,7 +2942,7 @@ _0814C7C8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C7E4: .4byte 0x02024190
-_0814C7E8: .4byte 0x02023D08
+_0814C7E8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case34:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2957,7 +2957,7 @@ _0814C7E8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C804: .4byte 0x02024190
-_0814C808: .4byte 0x02023D08
+_0814C808: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case35:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2972,7 +2972,7 @@ _0814C808: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C824: .4byte 0x02024190
-_0814C828: .4byte 0x02023D08
+_0814C828: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case36:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -2987,7 +2987,7 @@ _0814C828: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C844: .4byte 0x02024190
-_0814C848: .4byte 0x02023D08
+_0814C848: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case37:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3003,7 +3003,7 @@ _0814C85C:
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C864: .4byte 0x02024190
-_0814C868: .4byte 0x02023D08
+_0814C868: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case38:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3018,7 +3018,7 @@ _0814C868: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C884: .4byte 0x02024190
-_0814C888: .4byte 0x02023D08
+_0814C888: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case39:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3033,7 +3033,7 @@ _0814C888: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C8A4: .4byte 0x02024190
-_0814C8A8: .4byte 0x02023D08
+_0814C8A8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case40:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3048,7 +3048,7 @@ _0814C8A8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C8C4: .4byte 0x02024190
-_0814C8C8: .4byte 0x02023D08
+_0814C8C8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case41:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3063,7 +3063,7 @@ _0814C8C8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C8E4: .4byte 0x02024190
-_0814C8E8: .4byte 0x02023D08
+_0814C8E8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case42:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3078,7 +3078,7 @@ _0814C8E8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C904: .4byte 0x02024190
-_0814C908: .4byte 0x02023D08
+_0814C908: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case43:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3093,7 +3093,7 @@ _0814C908: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C924: .4byte 0x02024190
-_0814C928: .4byte 0x02023D08
+_0814C928: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case44:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3108,7 +3108,7 @@ _0814C928: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C944: .4byte 0x02024190
-_0814C948: .4byte 0x02023D08
+_0814C948: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case45:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3123,7 +3123,7 @@ _0814C948: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C964: .4byte 0x02024190
-_0814C968: .4byte 0x02023D08
+_0814C968: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case46:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3138,7 +3138,7 @@ _0814C968: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C984: .4byte 0x02024190
-_0814C988: .4byte 0x02023D08
+_0814C988: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case47:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3153,7 +3153,7 @@ _0814C988: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C9A4: .4byte 0x02024190
-_0814C9A8: .4byte 0x02023D08
+_0814C9A8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case48:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3168,7 +3168,7 @@ _0814C9A8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C9C4: .4byte 0x02024190
-_0814C9C8: .4byte 0x02023D08
+_0814C9C8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case49:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3183,7 +3183,7 @@ _0814C9C8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814C9E4: .4byte 0x02024190
-_0814C9E8: .4byte 0x02023D08
+_0814C9E8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case50:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3198,7 +3198,7 @@ _0814C9E8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CA04: .4byte 0x02024190
-_0814CA08: .4byte 0x02023D08
+_0814CA08: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case51:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3213,7 +3213,7 @@ _0814CA08: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CA24: .4byte 0x02024190
-_0814CA28: .4byte 0x02023D08
+_0814CA28: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case52:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3228,7 +3228,7 @@ _0814CA28: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CA44: .4byte 0x02024190
-_0814CA48: .4byte 0x02023D08
+_0814CA48: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case53:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3243,7 +3243,7 @@ _0814CA48: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CA64: .4byte 0x02024190
-_0814CA68: .4byte 0x02023D08
+_0814CA68: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case54:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3258,7 +3258,7 @@ _0814CA68: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CA84: .4byte 0x02024190
-_0814CA88: .4byte 0x02023D08
+_0814CA88: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case55:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3273,7 +3273,7 @@ _0814CA88: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CAA4: .4byte 0x02024190
-_0814CAA8: .4byte 0x02023D08
+_0814CAA8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case56:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3288,7 +3288,7 @@ _0814CAA8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CAC4: .4byte 0x02024190
-_0814CAC8: .4byte 0x02023D08
+_0814CAC8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case57:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3303,7 +3303,7 @@ _0814CAC8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CAE4: .4byte 0x02024190
-_0814CAE8: .4byte 0x02023D08
+_0814CAE8: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case58:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3318,7 +3318,7 @@ _0814CAE8: .4byte 0x02023D08
 	b .LSetLinkPartnerMonData_Case13_14_15_16
 	.align 2, 0
 _0814CB04: .4byte 0x02024190
-_0814CB08: .4byte 0x02023D08
+_0814CB08: .4byte gActiveBattler
 .LSetLinkPartnerMonData_Case59:
 	movs r0, #0x64
 	muls r0, r5, r0
@@ -3352,8 +3352,8 @@ _0814CB08: .4byte 0x02023D08
 	bx r0
 	.align 2, 0
 _0814CB4C: .4byte 0x02024190
-_0814CB50: .4byte 0x02023D08
-_0814CB54: .4byte 0x02023D12
+_0814CB50: .4byte gActiveBattler
+_0814CB54: .4byte gBattlerPartyIndexes
 	thumb_func_end SetLinkPartnerMonData
 
 	thumb_func_start LinkPartnerHandleSetRawMonData
@@ -3409,8 +3409,8 @@ _0814CBB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814CBBC: .4byte 0x02023D12
-_0814CBC0: .4byte 0x02023D08
+_0814CBBC: .4byte gBattlerPartyIndexes
+_0814CBC0: .4byte gActiveBattler
 _0814CBC4: .4byte gBattleBufferA
 _0814CBC8: .4byte 0x02024190
 	thumb_func_end LinkPartnerHandleSetRawMonData
@@ -3530,8 +3530,8 @@ LinkPartnerHandleLoadMonSprite: @ 0x0814CBCC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814CCC0: .4byte 0x02023D12
-_0814CCC4: .4byte 0x02023D08
+_0814CCC0: .4byte gBattlerPartyIndexes
+_0814CCC4: .4byte gActiveBattler
 _0814CCC8: .4byte 0x02024190
 _0814CCCC: .4byte 0x02024640
 _0814CCD0: .4byte 0x02023E88
@@ -3586,9 +3586,9 @@ LinkPartnerHandleSwitchInAnim: @ 0x0814CCE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814CD40: .4byte 0x02023D08
+_0814CD40: .4byte gActiveBattler
 _0814CD44: .4byte gBattleBufferA
-_0814CD48: .4byte 0x02023D12
+_0814CD48: .4byte gBattlerPartyIndexes
 _0814CD4C: .4byte 0x02024190
 _0814CD50: .4byte 0x03005AC0
 _0814CD54: .4byte LinkPartnerSwitchIn_TryShinyAnim
@@ -3755,7 +3755,7 @@ LinkPartnerStartSendOutAnim: @ 0x0814CD58
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814CEAC: .4byte 0x02023D12
+_0814CEAC: .4byte gBattlerPartyIndexes
 _0814CEB0: .4byte gBattleBufferA
 _0814CEB4: .4byte 0x02024190
 _0814CEB8: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
@@ -3796,7 +3796,7 @@ LinkPartnerHandleReturnMonToBall: @ 0x0814CED4
 	b _0814CF52
 	.align 2, 0
 _0814CF08: .4byte gBattleBufferA
-_0814CF0C: .4byte 0x02023D08
+_0814CF0C: .4byte gActiveBattler
 _0814CF10: .4byte 0x02024174
 _0814CF14: .4byte 0x03005AC0
 _0814CF18: .4byte LinkPartnerDoSwitchOutAnimation
@@ -3854,7 +3854,7 @@ LinkPartnerDoSwitchOutAnimation: @ 0x0814CF64
 	b _0814CFE2
 	.align 2, 0
 _0814CF84: .4byte 0x02024174
-_0814CF88: .4byte 0x02023D08
+_0814CF88: .4byte gActiveBattler
 _0814CF8C:
 	ldr r1, [r4]
 	lsls r0, r2, #2
@@ -3931,7 +3931,7 @@ LinkPartnerHandleDrawTrainerPic: @ 0x0814CFF0
 	b _0814D022
 	.align 2, 0
 _0814D018: .4byte 0x02022C90
-_0814D01C: .4byte 0x02023D08
+_0814D01C: .4byte gActiveBattler
 _0814D020:
 	movs r7, #0x50
 _0814D022:
@@ -3969,7 +3969,7 @@ _0814D054:
 	adds r4, r0, #2
 	b _0814D0C2
 	.align 2, 0
-_0814D068: .4byte 0x02023D08
+_0814D068: .4byte gActiveBattler
 _0814D06C: .4byte 0x020226A0
 _0814D070:
 	ldrb r0, [r5]
@@ -4103,7 +4103,7 @@ _0814D0C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D180: .4byte 0x02023D08
+_0814D180: .4byte gActiveBattler
 _0814D184: .4byte 0x02024640
 _0814D188: .4byte gTrainerBackPicCoords
 _0814D18C: .4byte 0x02023E88
@@ -4195,7 +4195,7 @@ LinkPartnerHandleTrainerSlideBack: @ 0x0814D1B0
 	bx r0
 	.align 2, 0
 _0814D23C: .4byte 0x02023E88
-_0814D240: .4byte 0x02023D08
+_0814D240: .4byte gActiveBattler
 _0814D244: .4byte 0x020205AC
 _0814D248: .4byte 0x0000FFD8
 _0814D24C: .4byte InitAndRunAnimFastLinearTranslation
@@ -4245,7 +4245,7 @@ _0814D290:
 	b _0814D326
 	.align 2, 0
 _0814D2A8: .4byte 0x02024174
-_0814D2AC: .4byte 0x02023D08
+_0814D2AC: .4byte gActiveBattler
 _0814D2B0:
 	ldrb r1, [r3]
 	movs r0, #0x40
@@ -4309,7 +4309,7 @@ _0814D326:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D32C: .4byte 0x02023D12
+_0814D32C: .4byte gBattlerPartyIndexes
 _0814D330: .4byte 0x02024190
 _0814D334: .4byte 0x020205AC
 _0814D338: .4byte 0x02023E88
@@ -4474,7 +4474,7 @@ _0814D38E:
 	bl LinkPartnerBufferExecCompleted
 	b _0814D4B4
 	.align 2, 0
-_0814D468: .4byte 0x02023D08
+_0814D468: .4byte gActiveBattler
 _0814D46C: .4byte gBattleBufferA
 _0814D470: .4byte 0x020380D2
 _0814D474: .4byte 0x020380A8
@@ -4557,7 +4557,7 @@ LinkPartnerDoMoveAnimation: @ 0x0814D4CC
 	b _0814D640
 	.align 2, 0
 _0814D518: .4byte gBattleBufferA
-_0814D51C: .4byte 0x02023D08
+_0814D51C: .4byte gActiveBattler
 _0814D520: .4byte 0x02024174
 _0814D524:
 	cmp r2, #2
@@ -4667,7 +4667,7 @@ _0814D5DC:
 _0814D5F4: .4byte 0x02038098
 _0814D5F8: .4byte 0x0203809D
 _0814D5FC: .4byte 0x02024174
-_0814D600: .4byte 0x02023D08
+_0814D600: .4byte gActiveBattler
 _0814D604:
 	ldrb r1, [r0]
 	movs r0, #0x40
@@ -4739,7 +4739,7 @@ LinkPartnerHandlePrintString: @ 0x0814D650
 	.align 2, 0
 _0814D68C: .4byte gBattle_BG0_X
 _0814D690: .4byte gBattle_BG0_Y
-_0814D694: .4byte 0x02023D08
+_0814D694: .4byte gActiveBattler
 _0814D698: .4byte gBattleBufferA + 2
 _0814D69C: .4byte gDisplayedStringBattle
 _0814D6A0: .4byte 0x03005AC0
@@ -4868,9 +4868,9 @@ LinkPartnerHandleHealthBarUpdate: @ 0x0814D6FC
 	b _0814D7B6
 	.align 2, 0
 _0814D774: .4byte gBattleBufferA
-_0814D778: .4byte 0x02023D08
+_0814D778: .4byte gActiveBattler
 _0814D77C: .4byte 0x00007FFF
-_0814D780: .4byte 0x02023D12
+_0814D780: .4byte gBattlerPartyIndexes
 _0814D784: .4byte 0x02024190
 _0814D788: .4byte 0x03005AD0
 _0814D78C:
@@ -4909,11 +4909,11 @@ _0814D7B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D7D4: .4byte 0x02023D12
+_0814D7D4: .4byte gBattlerPartyIndexes
 _0814D7D8: .4byte 0x02024190
 _0814D7DC: .4byte 0x03005AD0
 _0814D7E0: .4byte 0x03005AC0
-_0814D7E4: .4byte 0x02023D08
+_0814D7E4: .4byte gActiveBattler
 _0814D7E8: .4byte LinkPartnerCompleteOnHealthbarDone
 	thumb_func_end LinkPartnerHandleHealthBarUpdate
 
@@ -4973,9 +4973,9 @@ _0814D84C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D854: .4byte 0x02023D08
+_0814D854: .4byte gActiveBattler
 _0814D858: .4byte 0x03005AD0
-_0814D85C: .4byte 0x02023D12
+_0814D85C: .4byte gBattlerPartyIndexes
 _0814D860: .4byte 0x02024190
 _0814D864: .4byte 0x02024174
 _0814D868: .4byte 0x03005AC0
@@ -5027,7 +5027,7 @@ _0814D8C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D8C8: .4byte 0x02023D08
+_0814D8C8: .4byte gActiveBattler
 _0814D8CC: .4byte gBattleBufferA
 _0814D8D0: .4byte 0x03005AC0
 _0814D8D4: .4byte LinkPartnerHandleStatusAnimation
@@ -5155,7 +5155,7 @@ LinkPartnerHandleCmd38: @ 0x0814D960
 	.align 2, 0
 _0814D98C: .4byte gUnusedControllerStruct
 _0814D990: .4byte gBattleBufferA
-_0814D994: .4byte 0x02023D08
+_0814D994: .4byte gActiveBattler
 	thumb_func_end LinkPartnerHandleCmd38
 
 	thumb_func_start LinkPartnerHandleCmd39
@@ -5218,7 +5218,7 @@ BattleControllerLinkPartner_LinkPartnerHandleHitAnimation: @ 0x0814D9D8
 	.align 2, 0
 _0814DA00: .4byte 0x020205AC
 _0814DA04: .4byte 0x02023E88
-_0814DA08: .4byte 0x02023D08
+_0814DA08: .4byte gActiveBattler
 _0814DA0C:
 	ldr r1, _0814DA3C
 	movs r0, #1
@@ -5290,7 +5290,7 @@ _0814DA68:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814DA90: .4byte 0x02023D08
+_0814DA90: .4byte gActiveBattler
 _0814DA94: .4byte gBattleBufferA
 	thumb_func_end BattleControllerLinkPartner_LinkPartnerHandlePlaySE
 
@@ -5321,7 +5321,7 @@ LinkPartnerHandlePlayFanfareOrBGM: @ 0x0814DA98
 	b _0814DAE8
 	.align 2, 0
 _0814DACC: .4byte gBattleBufferA
-_0814DAD0: .4byte 0x02023D08
+_0814DAD0: .4byte gActiveBattler
 _0814DAD4:
 	adds r0, r4, #1
 	adds r0, r3, r0
@@ -5365,8 +5365,8 @@ LinkPartnerHandleFaintingCry: @ 0x0814DAF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814DB28: .4byte 0x02023D12
-_0814DB2C: .4byte 0x02023D08
+_0814DB28: .4byte gBattlerPartyIndexes
+_0814DB2C: .4byte gActiveBattler
 _0814DB30: .4byte 0x02024190
 	thumb_func_end LinkPartnerHandleFaintingCry
 
@@ -5391,7 +5391,7 @@ LinkPartnerHandleIntroSlide: @ 0x0814DB34
 	bx r0
 	.align 2, 0
 _0814DB5C: .4byte gBattleBufferA
-_0814DB60: .4byte 0x02023D08
+_0814DB60: .4byte gActiveBattler
 _0814DB64: .4byte 0x020240A0
 	thumb_func_end LinkPartnerHandleIntroSlide
 
@@ -5511,7 +5511,7 @@ _0814DC40:
 	b _0814DCC6
 	.align 2, 0
 _0814DC54: .4byte 0x02023E88
-_0814DC58: .4byte 0x02023D08
+_0814DC58: .4byte gActiveBattler
 _0814DC5C: .4byte 0x020205AC
 _0814DC60: .4byte 0x0000FFD8
 _0814DC64: .4byte InitAndRunAnimFastLinearTranslation
@@ -5638,7 +5638,7 @@ _0814DD40:
 _0814DD60: .4byte gTrainerBackPicPaletteTable
 _0814DD64: .4byte 0x020205AC
 _0814DD68: .4byte 0x02023E88
-_0814DD6C: .4byte 0x02023D08
+_0814DD6C: .4byte gActiveBattler
 _0814DD70: .4byte LinkPartnerTask_StartSendOutAnim
 _0814DD74: .4byte 0x03005B60
 _0814DD78: .4byte 0x02024174
@@ -5704,10 +5704,10 @@ _0814DDD8:
 	bl LinkPartnerStartSendOutAnim
 	b _0814DE5C
 	.align 2, 0
-_0814DDF8: .4byte 0x02023D08
+_0814DDF8: .4byte gActiveBattler
 _0814DDFC: .4byte 0x02022C90
 _0814DE00: .4byte gBattleBufferA
-_0814DE04: .4byte 0x02023D12
+_0814DE04: .4byte gBattlerPartyIndexes
 _0814DE08:
 	ldr r4, _0814DE80
 	ldrb r0, [r7]
@@ -5769,10 +5769,10 @@ _0814DE74:
 	bx r0
 	.align 2, 0
 _0814DE80: .4byte gBattleBufferA
-_0814DE84: .4byte 0x02023D12
+_0814DE84: .4byte gBattlerPartyIndexes
 _0814DE88: .4byte 0x02024190
 _0814DE8C: .4byte 0x03005AC0
-_0814DE90: .4byte 0x02023D08
+_0814DE90: .4byte gActiveBattler
 _0814DE94: .4byte LinkPartnerIntro_ShowHealthbox
 	thumb_func_end LinkPartnerTask_StartSendOutAnim
 
@@ -5797,7 +5797,7 @@ LinkPartnerHandleDrawPartyStatusSummary: @ 0x0814DE98
 	b _0814DF3C
 	.align 2, 0
 _0814DEC0: .4byte gBattleBufferA
-_0814DEC4: .4byte 0x02023D08
+_0814DEC4: .4byte gActiveBattler
 _0814DEC8:
 	ldr r6, _0814DF44
 	ldr r0, [r6]
@@ -5863,7 +5863,7 @@ _0814DF3C:
 	bx r0
 	.align 2, 0
 _0814DF44: .4byte 0x02024174
-_0814DF48: .4byte 0x02023D08
+_0814DF48: .4byte gActiveBattler
 _0814DF4C: .4byte gBattleBufferA + 4
 _0814DF50: .4byte 0x02024158
 _0814DF54: .4byte 0x03005AC0
@@ -5905,7 +5905,7 @@ _0814DF94:
 	bx r0
 	.align 2, 0
 _0814DF9C: .4byte 0x02024174
-_0814DFA0: .4byte 0x02023D08
+_0814DFA0: .4byte gActiveBattler
 	thumb_func_end LinkPartnerEndDrawPartyStatusSummary
 
 	thumb_func_start LinkPartnerHandleHidePartyStatusSummary
@@ -5941,7 +5941,7 @@ _0814DFD6:
 	bx r0
 	.align 2, 0
 _0814DFE0: .4byte 0x02024174
-_0814DFE4: .4byte 0x02023D08
+_0814DFE4: .4byte gActiveBattler
 _0814DFE8: .4byte 0x03005B60
 _0814DFEC: .4byte 0x02024158
 _0814DFF0: .4byte Task_HidePartyStatusSummary
@@ -5997,7 +5997,7 @@ _0814E046:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814E050: .4byte 0x02023D08
+_0814E050: .4byte gActiveBattler
 _0814E054: .4byte 0x020205AC
 _0814E058: .4byte 0x02023E88
 _0814E05C: .4byte gBattleBufferA
@@ -6038,7 +6038,7 @@ LinkPartnerHandleBattleAnimation: @ 0x0814E060
 	bl LinkPartnerBufferExecCompleted
 	b _0814E0BC
 	.align 2, 0
-_0814E0A8: .4byte 0x02023D08
+_0814E0A8: .4byte gActiveBattler
 _0814E0AC: .4byte gBattleBufferA
 _0814E0B0:
 	ldr r0, _0814E0CC
@@ -6073,7 +6073,7 @@ LinkPartnerHandleLinkStandbyMsg: @ 0x0814E0D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814E0EC: .4byte 0x02023D08
+_0814E0EC: .4byte gActiveBattler
 _0814E0F0: .4byte gBattleBufferA + 2
 	thumb_func_end LinkPartnerHandleLinkStandbyMsg
 
@@ -6135,7 +6135,7 @@ LinkPartnerHandleCmd55: @ 0x0814E100
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814E164: .4byte 0x02023D08
+_0814E164: .4byte gActiveBattler
 _0814E168: .4byte gBattleBufferA + 4
 _0814E16C: .4byte 0x02023FDE
 _0814E170: .4byte 0x03005AF0

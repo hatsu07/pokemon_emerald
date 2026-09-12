@@ -347,7 +347,7 @@ _080A7B9A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A7BA0: .4byte 0x02023D10
+_080A7BA0: .4byte gBattlersCount
 _080A7BA4: .4byte 0x020205AC
 _080A7BA8: .4byte 0x02023E88
 	thumb_func_end InitPrioritiesForVisibleBattlers
@@ -891,7 +891,7 @@ _080A7F8C:
 	b _080A7FEC
 	.align 2, 0
 _080A7FD8: .4byte 0x02024174
-_080A7FDC: .4byte 0x02023D12
+_080A7FDC: .4byte gBattlerPartyIndexes
 _080A7FE0: .4byte 0x02024190
 _080A7FE4:
 	ldrh r7, [r1, #2]
@@ -988,7 +988,7 @@ _080A8058:
 	b _080A80AC
 	.align 2, 0
 _080A8098: .4byte 0x02024174
-_080A809C: .4byte 0x02023D12
+_080A809C: .4byte gBattlerPartyIndexes
 _080A80A0: .4byte 0x020243E8
 _080A80A4:
 	ldrh r7, [r1, #2]

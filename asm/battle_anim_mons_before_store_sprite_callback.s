@@ -115,7 +115,7 @@ _080A55F0:
 	b _080A5646
 	.align 2, 0
 _080A561C: .4byte 0x02024174
-_080A5620: .4byte 0x02023D12
+_080A5620: .4byte gBattlerPartyIndexes
 _080A5624: .4byte 0x020243E8
 _080A5628:
 	ldr r0, _080A5654
@@ -142,7 +142,7 @@ _080A5646:
 	b _080A5662
 	.align 2, 0
 _080A5654: .4byte 0x02024174
-_080A5658: .4byte 0x02023D12
+_080A5658: .4byte gBattlerPartyIndexes
 _080A565C: .4byte 0x02024190
 _080A5660:
 	ldrh r1, [r1, #2]
@@ -228,7 +228,7 @@ _080A56CC:
 	b _080A570A
 	.align 2, 0
 _080A56F8: .4byte 0x02024174
-_080A56FC: .4byte 0x02023D12
+_080A56FC: .4byte gBattlerPartyIndexes
 _080A5700: .4byte 0x02024190
 _080A5704:
 	ldr r0, _080A5740
@@ -328,7 +328,7 @@ _080A5790:
 	b _080A57D2
 	.align 2, 0
 _080A57C0: .4byte 0x02024174
-_080A57C4: .4byte 0x02023D12
+_080A57C4: .4byte gBattlerPartyIndexes
 _080A57C8: .4byte 0x020243E8
 _080A57CC:
 	ldr r0, _080A5808
@@ -714,7 +714,7 @@ GetBattlerYCoordWithElevation: @ 0x080A5A58
 	b _080A5ACA
 	.align 2, 0
 _080A5AA0: .4byte 0x02024174
-_080A5AA4: .4byte 0x02023D12
+_080A5AA4: .4byte gBattlerPartyIndexes
 _080A5AA8: .4byte 0x020243E8
 _080A5AAC:
 	ldr r0, _080A5AD8
@@ -741,7 +741,7 @@ _080A5ACA:
 	b _080A5AE6
 	.align 2, 0
 _080A5AD8: .4byte 0x02024174
-_080A5ADC: .4byte 0x02023D12
+_080A5ADC: .4byte gBattlerPartyIndexes
 _080A5AE0: .4byte 0x02024190
 _080A5AE4:
 	ldrh r4, [r1, #2]

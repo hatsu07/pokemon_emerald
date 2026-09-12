@@ -170,7 +170,7 @@ _080A334C:
 	ldr r1, _080A336C
 	b _080A3376
 	.align 2, 0
-_080A3364: .4byte 0x02023D12
+_080A3364: .4byte gBattlerPartyIndexes
 _080A3368: .4byte 0x020380D8
 _080A336C: .4byte 0x020243E8
 _080A3370:

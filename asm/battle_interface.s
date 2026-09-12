@@ -627,7 +627,7 @@ _080721F0: .4byte 0x020205AC
 _080721F4: .4byte 0x000003FF
 _080721F8: .4byte 0xFFFFFC00
 _080721FC: .4byte SpriteCB_HealthBoxOther
-_08072200: .4byte 0x02023D1A
+_08072200: .4byte gBattlerPositions
 _08072204: .4byte sHealthbarSpriteTemplates
 _08072208: .4byte sHealthBar_SubspriteTables
 _0807220C: .4byte 0x06010000
@@ -1053,7 +1053,7 @@ _08072510:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807251C: .4byte 0x02023D10
+_0807251C: .4byte gBattlersCount
 _08072520: .4byte 0x020205AC
 _08072524: .4byte 0x03005AD0
 	thumb_func_end UpdateOamPriorityInAllHealthboxes
@@ -2069,9 +2069,9 @@ _08072CDA:
 	ldr r2, _08072D60
 	b _08072E32
 	.align 2, 0
-_08072D3C: .4byte 0x02023D10
+_08072D3C: .4byte gBattlersCount
 _08072D40: .4byte 0x020205AC
-_08072D44: .4byte 0x02023D12
+_08072D44: .4byte gBattlerPartyIndexes
 _08072D48: .4byte 0x03005AD0
 _08072D4C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08072D50: .4byte 0x02024174
@@ -2249,7 +2249,7 @@ _08072EB6:
 _08072EC8: .4byte 0x020243E8
 _08072ECC: .4byte 0x02022C90
 _08072ED0: .4byte 0x03005AD0
-_08072ED4: .4byte 0x02023D10
+_08072ED4: .4byte gBattlersCount
 	thumb_func_end SwapHpBarsWithHpText
 
 	thumb_func_start CreatePartyStatusSummarySprites
@@ -4216,7 +4216,7 @@ TryAddPokeballIconToHealthbox: @ 0x08073D80
 	.align 2, 0
 _08073E1C: .4byte 0x02022C90
 _08073E20: .4byte 0x020205AC
-_08073E24: .4byte 0x02023D12
+_08073E24: .4byte gBattlerPartyIndexes
 _08073E28: .4byte 0x020243E8
 _08073E2C: .4byte 0x06010000
 _08073E30: .4byte 0x04000008
@@ -4297,7 +4297,7 @@ UpdateStatusIconInHealthbox: @ 0x08073E68
 	b _08073EF4
 	.align 2, 0
 _08073ECC: .4byte 0x020205AC
-_08073ED0: .4byte 0x02023D12
+_08073ED0: .4byte gBattlerPartyIndexes
 _08073ED4: .4byte 0x02024190
 _08073ED8:
 	ldr r1, _08073F14
@@ -4328,7 +4328,7 @@ _08073EF4:
 	movs r0, #2
 	b _08074028
 	.align 2, 0
-_08073F14: .4byte 0x02023D12
+_08073F14: .4byte gBattlerPartyIndexes
 _08073F18: .4byte 0x020243E8
 _08073F1C:
 	movs r0, #0x88
@@ -5539,7 +5539,7 @@ _08074892:
 	b _08074924
 	.align 2, 0
 _080748D4: .4byte 0x02024174
-_080748D8: .4byte 0x02023D12
+_080748D8: .4byte gBattlerPartyIndexes
 _080748DC: .4byte 0x02024190
 _080748E0: .4byte 0x020205AC
 _080748E4: .4byte 0x06010000

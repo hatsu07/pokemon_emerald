@@ -311,7 +311,7 @@ _0810D8DC:
 	bx r0
 	.align 2, 0
 _0810D8EC: .4byte 0x020380D7
-_0810D8F0: .4byte 0x02023D1A
+_0810D8F0: .4byte gBattlerPositions
 _0810D8F4: .4byte 0xFFF00000
 _0810D8F8: .4byte gBasicHitSplatSpriteTemplateSpriteTemplate
 _0810D8FC: .4byte 0x020205AC

@@ -115,7 +115,7 @@ ChooseMoveAndTargetInBattlePalace: @ 0x0805CDB8
 	adds r5, r4, #2
 	b _0805CE2A
 	.align 2, 0
-_0805CE18: .4byte 0x02023D08
+_0805CE18: .4byte gActiveBattler
 _0805CE1C: .4byte gBattleBufferA + 4
 _0805CE20: .4byte 0x02024140
 _0805CE24: .4byte gBitTable
@@ -310,7 +310,7 @@ _0805CF82:
 	beq _0805CF64
 	b _0805CFF0
 	.align 2, 0
-_0805CF8C: .4byte 0x02023D08
+_0805CF8C: .4byte gActiveBattler
 _0805CF90: .4byte 0x02023D70
 _0805CF94: .4byte gBattleGfxSfxUtilData_082ECE18
 _0805CF98: .4byte gBitTable
@@ -382,7 +382,7 @@ _0805D006:
 	.align 2, 0
 _0805D01C: .4byte gBitTable
 _0805D020: .4byte 0x02023FE0
-_0805D024: .4byte 0x02023D08
+_0805D024: .4byte gActiveBattler
 _0805D028:
 	mov r1, sb
 	lsls r0, r1, #1
@@ -423,7 +423,7 @@ _0805D05E:
 	b _0805D0A6
 	.align 2, 0
 _0805D070: .4byte gBattleMoves
-_0805D074: .4byte 0x02023D08
+_0805D074: .4byte gActiveBattler
 _0805D078:
 	cmp r5, #0
 	bne _0805D08C
@@ -463,7 +463,7 @@ _0805D0B2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0805D0C0: .4byte 0x02023D08
+_0805D0C0: .4byte gActiveBattler
 	thumb_func_end ChooseMoveAndTargetInBattlePalace
 
 	thumb_func_start GetBattlePalaceMoveGroup
@@ -604,7 +604,7 @@ BattlePalaceGetTargetRetValue: @ 0x0805D210
 	b _0805D25A
 	.align 2, 0
 _0805D244: .4byte 0x02022C90
-_0805D248: .4byte 0x02023D08
+_0805D248: .4byte gActiveBattler
 _0805D24C:
 	movs r0, #0
 	bl GetBattlerAtPosition
@@ -642,7 +642,7 @@ _0805D25A:
 	b _0805D31E
 	.align 2, 0
 _0805D294: .4byte 0x02023D28
-_0805D298: .4byte 0x02023D08
+_0805D298: .4byte gActiveBattler
 _0805D29C:
 	ldr r4, _0805D2C8
 	ldr r0, _0805D2CC
@@ -666,7 +666,7 @@ _0805D29C:
 	b _0805D316
 	.align 2, 0
 _0805D2C8: .4byte gBattleGfxSfxUtilData_082ECF8C
-_0805D2CC: .4byte 0x02023D08
+_0805D2CC: .4byte gActiveBattler
 _0805D2D0:
 	cmp r4, #2
 	beq _0805D2FA
@@ -722,7 +722,7 @@ _0805D320:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0805D32C: .4byte 0x02023D08
+_0805D32C: .4byte gActiveBattler
 	thumb_func_end BattlePalaceGetTargetRetValue
 
 	thumb_func_start SpriteCB_WaitForBattlerBallReleaseAnim
@@ -893,7 +893,7 @@ InitAndLaunchChosenStatusAnimation: @ 0x0805D424
 	b _0805D51E
 	.align 2, 0
 _0805D458: .4byte 0x02024174
-_0805D45C: .4byte 0x02023D08
+_0805D45C: .4byte gActiveBattler
 _0805D460:
 	cmp r4, #8
 	beq _0805D46C
@@ -1373,7 +1373,7 @@ _0805D7F8:
 	b _0805D81E
 	.align 2, 0
 _0805D7FC: .4byte 0x02024174
-_0805D800: .4byte 0x02023D08
+_0805D800: .4byte gActiveBattler
 _0805D804: .4byte 0x03007510
 _0805D808: .4byte 0x03007550
 _0805D80C:
@@ -1936,7 +1936,7 @@ _0805DC92:
 	.align 2, 0
 _0805DC98: .4byte sSpriteSheets_DoublesPlayerHealthbox_0
 _0805DC9C: .4byte sSpriteSheets_DoublesOpponentHealthbox_0
-_0805DCA0: .4byte 0x02023D1A
+_0805DCA0: .4byte gBattlerPositions
 _0805DCA4: .4byte sSpriteSheets_HealthBar
 	thumb_func_end BattleLoadAllHealthBoxesGfxAtOnce
 
@@ -2002,7 +2002,7 @@ _0805DD1C:
 	ldrb r0, [r0]
 	b _0805DDB4
 	.align 2, 0
-_0805DD28: .4byte 0x02023D1A
+_0805DD28: .4byte gBattlerPositions
 _0805DD2C:
 	cmp r4, #5
 	bne _0805DDC8
@@ -2010,7 +2010,7 @@ _0805DD2C:
 	ldrb r0, [r0, #1]
 	b _0805DDB4
 	.align 2, 0
-_0805DD38: .4byte 0x02023D1A
+_0805DD38: .4byte gBattlerPositions
 _0805DD3C:
 	cmp r4, #2
 	bne _0805DD4C
@@ -2050,7 +2050,7 @@ _0805DD7C:
 	ldrb r0, [r0]
 	b _0805DDB4
 	.align 2, 0
-_0805DD88: .4byte 0x02023D1A
+_0805DD88: .4byte gBattlerPositions
 _0805DD8C:
 	cmp r4, #7
 	bne _0805DD9C
@@ -2058,7 +2058,7 @@ _0805DD8C:
 	ldrb r0, [r0, #1]
 	b _0805DDB4
 	.align 2, 0
-_0805DD98: .4byte 0x02023D1A
+_0805DD98: .4byte gBattlerPositions
 _0805DD9C:
 	cmp r4, #8
 	bne _0805DDAC
@@ -2066,7 +2066,7 @@ _0805DD9C:
 	ldrb r0, [r0, #2]
 	b _0805DDB4
 	.align 2, 0
-_0805DDA8: .4byte 0x02023D1A
+_0805DDA8: .4byte gBattlerPositions
 _0805DDAC:
 	cmp r5, #9
 	bne _0805DDC8
@@ -2079,7 +2079,7 @@ _0805DDB4:
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DDC0: .4byte 0x02023D1A
+_0805DDC0: .4byte gBattlerPositions
 _0805DDC4: .4byte sSpriteSheets_HealthBar
 _0805DDC8:
 	movs r6, #1
@@ -2191,7 +2191,7 @@ _0805DE78: .4byte 0x03005AD0
 	bl DummyBattleInterfaceFunc
 	b _0805DF2A
 	.align 2, 0
-_0805DE9C: .4byte 0x02023D1A
+_0805DE9C: .4byte gBattlerPositions
 _0805DEA0: .4byte 0x03005AD0
 _0805DEA4:
 	ldr r0, _0805DEB4
@@ -2232,7 +2232,7 @@ _0805DEB4: .4byte 0x03005AD0
 	.align 2, 0
 _0805DEF0: .4byte 0x02022C90
 _0805DEF4: .4byte 0x03005AD0
-_0805DEF8: .4byte 0x02023D12
+_0805DEF8: .4byte gBattlerPartyIndexes
 _0805DEFC: .4byte 0x02024190
 _0805DF00:
 	ldr r0, _0805DF48
@@ -2275,9 +2275,9 @@ _0805DF3C:
 	b _0805DF62
 	.align 2, 0
 _0805DF48: .4byte 0x03005AD0
-_0805DF4C: .4byte 0x02023D12
+_0805DF4C: .4byte gBattlerPartyIndexes
 _0805DF50: .4byte 0x020243E8
-_0805DF54: .4byte 0x02023D10
+_0805DF54: .4byte gBattlersCount
 .LBattleInitAllSprites_Case6:
 	bl LoadAndCreateEnemyShadowSprites
 	bl BufferBattlePartyCurrentOrder
@@ -2381,7 +2381,7 @@ _0805E006:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805E014: .4byte 0x02023D10
+_0805E014: .4byte gBattlersCount
 _0805E018: .4byte 0x020205AC
 _0805E01C: .4byte 0x02024174
 _0805E020: .4byte 0x02023E88
@@ -2565,7 +2565,7 @@ _0805E174:
 	ldr r1, _0805E1A4
 	b _0805E1B8
 	.align 2, 0
-_0805E1A0: .4byte 0x02023D12
+_0805E1A0: .4byte gBattlerPartyIndexes
 _0805E1A4: .4byte 0x020243E8
 _0805E1A8:
 	ldr r1, _0805E220
@@ -2625,7 +2625,7 @@ _0805E216:
 	bl HandleLoadSpecialPokePic_DontHandleDeoxys
 	b _0805E27E
 	.align 2, 0
-_0805E220: .4byte 0x02023D12
+_0805E220: .4byte gBattlerPartyIndexes
 _0805E224: .4byte 0x02024190
 _0805E228: .4byte gMonBackPicTable
 _0805E22C: .4byte 0x02024178
@@ -2808,7 +2808,7 @@ _0805E396:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805E3A8: .4byte 0x02023D12
+_0805E3A8: .4byte gBattlerPartyIndexes
 _0805E3AC: .4byte 0x020243E8
 _0805E3B0: .4byte gMonFrontPicTable
 _0805E3B4: .4byte 0x02024178
@@ -2942,7 +2942,7 @@ _0805E4B4:
 	bl BattleLoadOpponentMonSpriteGfx
 	b _0805E502
 	.align 2, 0
-_0805E4E4: .4byte 0x02023D12
+_0805E4E4: .4byte gBattlerPartyIndexes
 _0805E4E8: .4byte 0x020243E8
 _0805E4EC:
 	ldr r1, _0805E508
@@ -2960,7 +2960,7 @@ _0805E502:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805E508: .4byte 0x02023D12
+_0805E508: .4byte gBattlerPartyIndexes
 _0805E50C: .4byte 0x02024190
 	thumb_func_end BattleLoadSubstituteOrMonSpriteGfx
 
@@ -3304,7 +3304,7 @@ _0805E79A:
 	.align 2, 0
 _0805E7A8: .4byte 0x03002360
 _0805E7AC: .4byte 0x00000439
-_0805E7B0: .4byte 0x02023D12
+_0805E7B0: .4byte gBattlerPartyIndexes
 _0805E7B4: .4byte 0x02024190
 	thumb_func_end HandleBattleLowHpMusicChange
 
@@ -3382,7 +3382,7 @@ _0805E7E4:
 	strb r1, [r0, #3]
 	b _0805E87C
 	.align 2, 0
-_0805E848: .4byte 0x02023D10
+_0805E848: .4byte gBattlersCount
 _0805E84C: .4byte 0x020205AC
 _0805E850: .4byte 0x02023E88
 _0805E854: .4byte 0x02024174
@@ -3422,7 +3422,7 @@ _0805E888:
 	bx r0
 	.align 2, 0
 _0805E898: .4byte 0x02024174
-_0805E89C: .4byte 0x02023D10
+_0805E89C: .4byte gBattlersCount
 	thumb_func_end SetBattlerSpriteAffineMode
 
 	thumb_func_start LoadAndCreateEnemyShadowSprites

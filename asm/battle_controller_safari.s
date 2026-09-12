@@ -21,7 +21,7 @@ SetControllerToSafari: @ 0x081592A8
 	bx lr
 	.align 2, 0
 _081592B8: .4byte 0x03005AC0
-_081592BC: .4byte 0x02023D08
+_081592BC: .4byte gActiveBattler
 _081592C0: .4byte SafariBufferRunCommand
 	thumb_func_end SetControllerToSafari
 
@@ -53,9 +53,9 @@ SafariBufferRunCommand: @ 0x081592C4
 	bl _call_via_r0
 	b _08159310
 	.align 2, 0
-_081592F8: .4byte 0x02023D0C
+_081592F8: .4byte gBattleControllerExecFlags
 _081592FC: .4byte gBitTable
-_08159300: .4byte 0x02023D08
+_08159300: .4byte gActiveBattler
 _08159304: .4byte gBattleBufferA
 _08159308: .4byte gBattleControllerSafariData_085ACD28
 _0815930C:
@@ -92,7 +92,7 @@ HandleInputChooseAction: @ 0x08159314
 	.align 2, 0
 _08159344: .4byte 0x03002360
 _08159348: .4byte 0x02024150
-_0815934C: .4byte 0x02023D08
+_0815934C: .4byte gActiveBattler
 _08159350:
 	cmp r0, #2
 	beq _08159366
@@ -149,7 +149,7 @@ _08159382:
 	b _0815942E
 	.align 2, 0
 _081593B8: .4byte 0x02024150
-_081593BC: .4byte 0x02023D08
+_081593BC: .4byte gActiveBattler
 _081593C0:
 	movs r0, #0x10
 	ands r0, r1
@@ -177,7 +177,7 @@ _081593C0:
 	b _0815942E
 	.align 2, 0
 _081593F4: .4byte 0x02024150
-_081593F8: .4byte 0x02023D08
+_081593F8: .4byte gActiveBattler
 _081593FC:
 	movs r0, #0x40
 	ands r0, r1
@@ -213,7 +213,7 @@ _0815942E:
 	b _0815948A
 	.align 2, 0
 _08159440: .4byte 0x02024150
-_08159444: .4byte 0x02023D08
+_08159444: .4byte gActiveBattler
 _08159448:
 	movs r0, #0x80
 	ands r0, r1
@@ -251,7 +251,7 @@ _0815948A:
 	bx r0
 	.align 2, 0
 _08159490: .4byte 0x02024150
-_08159494: .4byte 0x02023D08
+_08159494: .4byte gActiveBattler
 	thumb_func_end HandleInputChooseAction
 
 	thumb_func_start CompleteOnHealthboxSpriteCallbackDummy
@@ -279,7 +279,7 @@ _081594BC:
 	.align 2, 0
 _081594C0: .4byte 0x020205AC
 _081594C4: .4byte 0x02023E88
-_081594C8: .4byte 0x02023D08
+_081594C8: .4byte gActiveBattler
 _081594CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteOnHealthboxSpriteCallbackDummy
 
@@ -323,7 +323,7 @@ _0815950C:
 	.align 2, 0
 _08159510: .4byte 0x020205AC
 _08159514: .4byte 0x03005AD0
-_08159518: .4byte 0x02023D08
+_08159518: .4byte gActiveBattler
 _0815951C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteWhenChosePokeblock
 
@@ -388,7 +388,7 @@ _0815958A:
 	.align 2, 0
 _08159590: .4byte 0x0202415D
 _08159594: .4byte 0x02024174
-_08159598: .4byte 0x02023D08
+_08159598: .4byte gActiveBattler
 	thumb_func_end CompleteOnSpecialAnimDone
 
 	thumb_func_start SafariOpenPokeblockCase
@@ -415,7 +415,7 @@ _081595C0:
 	.align 2, 0
 _081595C4: .4byte 0x02037C74
 _081595C8: .4byte 0x03005AC0
-_081595CC: .4byte 0x02023D08
+_081595CC: .4byte gActiveBattler
 _081595D0: .4byte SafariCompleteWhenChosePokeblock
 	thumb_func_end SafariOpenPokeblockCase
 
@@ -471,7 +471,7 @@ _08159632:
 	bx r0
 	.align 2, 0
 _08159638: .4byte 0x02024174
-_0815963C: .4byte 0x02023D08
+_0815963C: .4byte gActiveBattler
 	thumb_func_end SafariHandleSuccessBallThrowAnim
 
 	thumb_func_start SafariBufferExecCompleted
@@ -507,7 +507,7 @@ SafariBufferExecCompleted: @ 0x08159640
 	b _081596A6
 	.align 2, 0
 _08159680: .4byte 0x03005AC0
-_08159684: .4byte 0x02023D08
+_08159684: .4byte gActiveBattler
 _08159688: .4byte SafariBufferRunCommand
 _0815968C: .4byte 0x02022C90
 _08159690: .4byte gBattleBufferA
@@ -527,7 +527,7 @@ _081596A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081596B0: .4byte 0x02023D0C
+_081596B0: .4byte gBattleControllerExecFlags
 _081596B4: .4byte gBitTable
 	thumb_func_end SafariBufferExecCompleted
 
@@ -554,7 +554,7 @@ _081596DA:
 	bx r0
 	.align 2, 0
 _081596E0: .4byte 0x02024174
-_081596E4: .4byte 0x02023D08
+_081596E4: .4byte gActiveBattler
 	thumb_func_end SafariHandleBallThrowAnim
 
 	thumb_func_start SafariHandleGetMonData
@@ -712,7 +712,7 @@ SafariHandleDrawTrainerPic: @ 0x0815973C
 	bx r0
 	.align 2, 0
 _081597F4: .4byte 0x03005AF0
-_081597F8: .4byte 0x02023D08
+_081597F8: .4byte gActiveBattler
 _081597FC: .4byte 0x02024640
 _08159800: .4byte gTrainerBackPicCoords
 _08159804: .4byte 0x02023E88
@@ -793,7 +793,7 @@ BattleControllerSafari_SafariHandleSuccessBallThrowAnim: @ 0x0815984C
 	.align 2, 0
 _0815988C: .4byte 0x02024174
 _08159890: .4byte 0x0202415D
-_08159894: .4byte 0x02023D08
+_08159894: .4byte gActiveBattler
 _08159898: .4byte 0x03005AC0
 _0815989C: .4byte CompleteOnSpecialAnimDone
 	thumb_func_end BattleControllerSafari_SafariHandleSuccessBallThrowAnim
@@ -836,7 +836,7 @@ BattleControllerSafari_SafariHandleBallThrowAnim: @ 0x081598A0
 	bx r0
 	.align 2, 0
 _081598E8: .4byte gBattleBufferA
-_081598EC: .4byte 0x02023D08
+_081598EC: .4byte gActiveBattler
 _081598F0: .4byte 0x02024174
 _081598F4: .4byte 0x0202415D
 _081598F8: .4byte 0x03005AC0
@@ -891,7 +891,7 @@ SafariHandlePrintString: @ 0x08159918
 	.align 2, 0
 _08159950: .4byte gBattle_BG0_X
 _08159954: .4byte gBattle_BG0_Y
-_08159958: .4byte 0x02023D08
+_08159958: .4byte gActiveBattler
 _0815995C: .4byte gBattleBufferA + 2
 _08159960: .4byte gDisplayedStringBattle
 _08159964: .4byte 0x03005AC0
@@ -910,7 +910,7 @@ SafariHandlePrintSelectionString: @ 0x0815996C
 	bl SafariHandlePrintString
 	b _0815998C
 	.align 2, 0
-_08159984: .4byte 0x02023D08
+_08159984: .4byte gActiveBattler
 _08159988:
 	bl SafariBufferExecCompleted
 _0815998C:
@@ -945,7 +945,7 @@ _081599B6:
 _081599BC: .4byte gBattle_BG0_X
 _081599C0: .4byte gBattle_BG0_Y
 _081599C4: .4byte 0x03005AC0
-_081599C8: .4byte 0x02023D08
+_081599C8: .4byte gActiveBattler
 _081599CC: .4byte HandleInputChooseAction
 	thumb_func_end SafariHandleChooseActionAfterDma3
 
@@ -987,7 +987,7 @@ _081599EA:
 	bx r0
 	.align 2, 0
 _08159A1C: .4byte 0x03005AC0
-_08159A20: .4byte 0x02023D08
+_08159A20: .4byte gActiveBattler
 _08159A24: .4byte SafariHandleChooseActionAfterDma3
 _08159A28: .4byte gBattleControllerSafariData_085ABB86
 _08159A2C: .4byte 0x02024150
@@ -1039,7 +1039,7 @@ SafariHandleChooseItem: @ 0x08159A50
 	bx r0
 	.align 2, 0
 _08159A80: .4byte 0x03005AC0
-_08159A84: .4byte 0x02023D08
+_08159A84: .4byte gActiveBattler
 _08159A88: .4byte SafariOpenPokeblockCase
 _08159A8C: .4byte 0x0202415C
 	thumb_func_end SafariHandleChooseItem
@@ -1103,8 +1103,8 @@ SafariHandleStatusIconUpdate: @ 0x08159AC0
 	bx r0
 	.align 2, 0
 _08159AEC: .4byte 0x03005AD0
-_08159AF0: .4byte 0x02023D08
-_08159AF4: .4byte 0x02023D12
+_08159AF0: .4byte gActiveBattler
+_08159AF4: .4byte gBattlerPartyIndexes
 _08159AF8: .4byte 0x02024190
 	thumb_func_end SafariHandleStatusIconUpdate
 
@@ -1283,7 +1283,7 @@ _08159BD0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159BF8: .4byte 0x02023D08
+_08159BF8: .4byte gActiveBattler
 _08159BFC: .4byte gBattleBufferA
 	thumb_func_end SafariHandlePlaySE
 
@@ -1314,7 +1314,7 @@ SafariHandlePlayFanfareOrBGM: @ 0x08159C00
 	b _08159C50
 	.align 2, 0
 _08159C34: .4byte gBattleBufferA
-_08159C38: .4byte 0x02023D08
+_08159C38: .4byte gActiveBattler
 _08159C3C:
 	adds r0, r4, #1
 	adds r0, r3, r0
@@ -1356,8 +1356,8 @@ SafariHandleFaintingCry: @ 0x08159C5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159C8C: .4byte 0x02023D12
-_08159C90: .4byte 0x02023D08
+_08159C8C: .4byte gBattlerPartyIndexes
+_08159C90: .4byte gActiveBattler
 _08159C94: .4byte 0x02024190
 	thumb_func_end SafariHandleFaintingCry
 
@@ -1382,7 +1382,7 @@ SafariHandleIntroSlide: @ 0x08159C98
 	bx r0
 	.align 2, 0
 _08159CC0: .4byte gBattleBufferA
-_08159CC4: .4byte 0x02023D08
+_08159CC4: .4byte gActiveBattler
 _08159CC8: .4byte 0x020240A0
 	thumb_func_end SafariHandleIntroSlide
 
@@ -1421,8 +1421,8 @@ SafariHandleIntroTrainerBallThrow: @ 0x08159CCC
 	bx r0
 	.align 2, 0
 _08159D10: .4byte 0x03005AD0
-_08159D14: .4byte 0x02023D08
-_08159D18: .4byte 0x02023D12
+_08159D14: .4byte gActiveBattler
+_08159D18: .4byte gBattlerPartyIndexes
 _08159D1C: .4byte 0x02024190
 _08159D20: .4byte 0x03005AC0
 _08159D24: .4byte CompleteWhenChosePokeblock
@@ -1494,7 +1494,7 @@ SafariHandleBattleAnimation: @ 0x08159D58
 	b _08159DA4
 	.align 2, 0
 _08159D90: .4byte gBattleBufferA
-_08159D94: .4byte 0x02023D08
+_08159D94: .4byte gActiveBattler
 _08159D98:
 	ldr r0, _08159DAC
 	ldrb r1, [r6]
@@ -1566,7 +1566,7 @@ _08159E08:
 	.align 2, 0
 _08159E10: .4byte 0x02023FDE
 _08159E14: .4byte gBattleBufferA
-_08159E18: .4byte 0x02023D08
+_08159E18: .4byte gActiveBattler
 _08159E1C: .4byte 0x02022C90
 _08159E20: .4byte 0x03005AC0
 _08159E24: .4byte SafariSetBattleEndCallbacks

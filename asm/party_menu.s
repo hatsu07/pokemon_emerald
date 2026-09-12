@@ -17485,8 +17485,8 @@ _081B87C4:
 	ldr r1, _081B87FC
 	b _081B88E2
 	.align 2, 0
-_081B87EC: .4byte 0x02023D12
-_081B87F0: .4byte 0x02023D10
+_081B87EC: .4byte gBattlerPartyIndexes
+_081B87F0: .4byte gBattlersCount
 _081B87F4: .4byte 0x02024190
 _081B87F8: .4byte 0x02021C7C
 _081B87FC: .4byte gText_EggCantBattle
@@ -17554,7 +17554,7 @@ _081B8848:
 	.align 2, 0
 _081B888C: .4byte 0x0203CBB5
 _081B8890: .4byte 0x0203CBB4
-_081B8894: .4byte 0x02023D12
+_081B8894: .4byte gBattlerPartyIndexes
 _081B8898: .4byte 0x0202415C
 _081B889C:
 	movs r0, #0x64
@@ -17599,7 +17599,7 @@ _081B88E8:
 	bx r1
 	.align 2, 0
 _081B88F4: .4byte 0x0202415C
-_081B88F8: .4byte 0x02023D12
+_081B88F8: .4byte gBattlerPartyIndexes
 _081B88FC: .4byte 0x02021C40
 _081B8900: .4byte 0x02021C7C
 _081B8904: .4byte gText_PkmnCantSwitchOut
@@ -17682,7 +17682,7 @@ _081B8990:
 	ble _081B8982
 	b _081B89E0
 	.align 2, 0
-_081B8998: .4byte 0x02023D12
+_081B8998: .4byte gBattlerPartyIndexes
 _081B899C:
 	movs r5, #2
 	movs r0, #0
@@ -17738,7 +17738,7 @@ _081B89F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8A00: .4byte 0x02023D12
+_081B8A00: .4byte gBattlerPartyIndexes
 	thumb_func_end BufferBattlePartyOrder
 
 	thumb_func_start BufferBattlePartyCurrentOrderBySide
@@ -17842,7 +17842,7 @@ _081B8ABA:
 	ble _081B8AAC
 	b _081B8AFA
 	.align 2, 0
-_081B8AC4: .4byte 0x02023D12
+_081B8AC4: .4byte gBattlerPartyIndexes
 _081B8AC8:
 	movs r3, #2
 	mov r1, sp
@@ -17891,7 +17891,7 @@ _081B8B12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B8B1C: .4byte 0x02023D12
+_081B8B1C: .4byte gBattlerPartyIndexes
 	thumb_func_end BufferBattlePartyOrderBySide
 
 	thumb_func_start SwitchPartyOrderLinkMulti

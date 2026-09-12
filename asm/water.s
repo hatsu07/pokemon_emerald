@@ -2331,7 +2331,7 @@ GetWaterSpoutPowerForAnim: @ 0x08108BD4
 	b _08108C18
 	.align 2, 0
 _08108BF8: .4byte 0x020380D6
-_08108BFC: .4byte 0x02023D12
+_08108BFC: .4byte gBattlerPartyIndexes
 _08108C00: .4byte 0x02024190
 _08108C04:
 	adds r0, r2, #0
@@ -2375,7 +2375,7 @@ _08108C4A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08108C50: .4byte 0x02023D12
+_08108C50: .4byte gBattlerPartyIndexes
 _08108C54: .4byte 0x020243E8
 	thumb_func_end GetWaterSpoutPowerForAnim
 

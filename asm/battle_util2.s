@@ -273,7 +273,7 @@ _08056D5A:
 	b _08056DDE
 	.align 2, 0
 _08056D9C: .4byte 0x02023D28
-_08056DA0: .4byte 0x02023D12
+_08056DA0: .4byte gBattlerPartyIndexes
 _08056DA4: .4byte 0x02024190
 _08056DA8:
 	ldr r1, _08056DC0
@@ -288,7 +288,7 @@ _08056DA8:
 	bl AdjustFriendship
 	b _08056DDE
 	.align 2, 0
-_08056DC0: .4byte 0x02023D12
+_08056DC0: .4byte gBattlerPartyIndexes
 _08056DC4: .4byte 0x02024190
 _08056DC8:
 	ldr r1, _08056DE4
@@ -306,7 +306,7 @@ _08056DDE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08056DE4: .4byte 0x02023D12
+_08056DE4: .4byte gBattlerPartyIndexes
 _08056DE8: .4byte 0x02024190
 	thumb_func_end AdjustFriendshipOnBattleFaint
 
@@ -369,7 +369,7 @@ _08056E58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08056E60: .4byte 0x02023D12
+_08056E60: .4byte gBattlerPartyIndexes
 _08056E64: .4byte 0x0203CBCC
 _08056E68: .4byte 0x02024140
 	thumb_func_end SwitchPartyOrderInGameMulti
@@ -620,7 +620,7 @@ _08057040:
 _08057054: .4byte 0x02023EB8
 _08057058: .4byte BattleScript_MoveUsedUnfroze
 _0805705C: .4byte 0x02023FD6
-_08057060: .4byte 0x02023D08
+_08057060: .4byte gActiveBattler
 _08057064: .4byte 0x02023D74
 	thumb_func_end BattlePalace_TryEscapeStatus
 

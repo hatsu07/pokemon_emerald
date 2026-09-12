@@ -1228,7 +1228,7 @@ _081045AC:
 	ands r0, r1
 	b _08104604
 	.align 2, 0
-_081045F0: .4byte 0x02023D1A
+_081045F0: .4byte gBattlerPositions
 _081045F4: .4byte 0x020380D7
 _081045F8: .4byte 0x03005B60
 _081045FC: .4byte 0x020380BE

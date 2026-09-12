@@ -1488,7 +1488,7 @@ BattleScript_EFFECT_PERISH_SONG: @ 0x08287EFE
 	bs_setbyte 0x0202412F, 0x00
 	bs_jumpifability 0x0A, 0x2B, 0x08287F34
 	bs_addbyte 0x0202412F, 0x01
-	bs_jumpifarraynotequal 0x0202412F, 0x02023D10, 0x01, 0x08287F14
+	bs_jumpifarraynotequal 0x0202412F, gBattlersCount, 0x01, 0x08287F14
 	bs_goto BattleScript_MoveEnd
 	bs_printstring 0x015E
 	bs_waitmessage 0x0040
@@ -2443,7 +2443,7 @@ BattleScript_EFFECT_TEETER_DANCE: @ 0x082889FA
 	bs_setbyte 0x0202412C, 0x00
 	bs_moveend 0x02, 0x10
 	bs_addbyte 0x02023EB0, 0x01
-	bs_jumpifarraynotequal 0x02023EB0, 0x02023D10, 0x01, 0x08288A03
+	bs_jumpifarraynotequal 0x02023EB0, gBattlersCount, 0x01, 0x08288A03
 	bs_end
 	bs_pause 0x0020
 	bs_printstring 0x00CA
@@ -2791,7 +2791,7 @@ BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_switchinanim 0x03, 0x00
 	bs_waitstate
 	bs_switchineffects 0x05
-	bs_jumpifarraynotequal 0x02023EB1, 0x02023D10, 0x01, 0x08288E90
+	bs_jumpifarraynotequal 0x02023EB1, gBattlersCount, 0x01, 0x08288E90
 	bs_end2
 	.global BattleScript_LocalTrainerBattleWon
 BattleScript_LocalTrainerBattleWon: @ 0x08288EB5
@@ -3043,7 +3043,7 @@ BattleScript_LevelUp: @ 0x08289145
 	bs_waitmessage 0x0040
 	bs_playanimation2 0x01, 0x02024128, 0x00000000
 	bs_setbyte 0x02023FD6, 0x00
-	bs_copyarraywithindex 0x02023EAF, 0x02023D22, 0x02023FD6, 0x01
+	bs_copyarraywithindex 0x02023EAF, gBattlerByTurnOrder, 0x02023FD6, 0x01
 	bs_weatherdamage
 	bs_jumpifword 0x00, 0x02023E94, 0x00000000, 0x08289228
 	bs_printfromtable 0x085AB9C4
@@ -3057,7 +3057,7 @@ BattleScript_LevelUp: @ 0x08289145
 	bs_atk24 0x08289228
 	bs_jumpifbyte 0x01, 0x02023FDE, 0x00, 0x08289247
 	bs_addbyte 0x02023FD6, 0x01
-	bs_jumpifarraynotequal 0x02023FD6, 0x02023D10, 0x01, 0x082891E7
+	bs_jumpifarraynotequal 0x02023FD6, gBattlersCount, 0x01, 0x082891E7
 	bs_bicword 0x02023F24, 0x01100120
 	bs_end2
 	bs_printfromtable 0x085AB9C8
@@ -3729,7 +3729,7 @@ BattleScript_ShedSkinActivates: @ 0x08289A0C
 	bs_setbyte 0x0202412F, 0x00
 	bs_trycastformdatachange
 	bs_addbyte 0x0202412F, 0x01
-	bs_jumpifarraynotequal 0x0202412F, 0x02023D10, 0x01, 0x08289A1B
+	bs_jumpifarraynotequal 0x0202412F, gBattlersCount, 0x01, 0x08289A1B
 	bs_return
 	bs_call 0x08289A37
 	bs_end3
@@ -4146,7 +4146,7 @@ BattleScript_PalacePrintFlavorText: @ 0x08289E09
 	bs_printfromtable 0x085ABEB4
 	bs_waitmessage 0x0040
 	bs_addbyte 0x02023FD7, 0x01
-	bs_jumpifarraynotequal 0x02023FD7, 0x02023D10, 0x01, 0x08289E0F
+	bs_jumpifarraynotequal 0x02023FD7, gBattlersCount, 0x01, 0x08289E0F
 	bs_setbyte 0x02023FD6, 0x00
 	bs_setbyte 0x02023FD7, 0x00
 	bs_end2

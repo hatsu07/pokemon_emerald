@@ -4417,7 +4417,7 @@ _08069968:
 	ble _08069954
 	b _08069A02
 	.align 2, 0
-_08069974: .4byte 0x02023D08
+_08069974: .4byte gActiveBattler
 _08069978: .4byte 0x02023EB4
 _0806997C: .4byte gBitTable
 _08069980:
@@ -8523,9 +8523,9 @@ _0806B8E4: .4byte 0x02023EB3
 _0806B8E8: .4byte 0x0202415C
 _0806B8EC: .4byte 0x03002360
 _0806B8F0: .4byte 0x00000439
-_0806B8F4: .4byte 0x02023D08
-_0806B8F8: .4byte 0x02023D10
-_0806B8FC: .4byte 0x02023D12
+_0806B8F4: .4byte gActiveBattler
+_0806B8F8: .4byte gBattlersCount
+_0806B8FC: .4byte gBattlerPartyIndexes
 _0806B900:
 	ldr r1, [sp, #0x1c]
 	adds r1, #2
@@ -8546,7 +8546,7 @@ _0806B900:
 	str r0, [sp, #0x38]
 	b _0806B934
 	.align 2, 0
-_0806B924: .4byte 0x02023D10
+_0806B924: .4byte gBattlersCount
 _0806B928:
 	ldr r0, _0806B950
 	strb r1, [r0]
@@ -8570,7 +8570,7 @@ _0806B934:
 	beq _0806B95E
 	b _0806B9B4
 	.align 2, 0
-_0806B950: .4byte 0x02023D08
+_0806B950: .4byte gActiveBattler
 _0806B954: .4byte gItemEffectTable
 _0806B958:
 	ldr r1, [sp, #0xc]
@@ -8596,7 +8596,7 @@ _0806B95E:
 	.align 2, 0
 _0806B980: .4byte 0x03002360
 _0806B984: .4byte 0x00000439
-_0806B988: .4byte 0x02023D08
+_0806B988: .4byte gActiveBattler
 _0806B98C: .4byte 0x020240B0
 _0806B990:
 	ldr r0, _0806B99C
@@ -8747,7 +8747,7 @@ _0806BAAC: .4byte 0x03002360
 _0806BAB0: .4byte 0x00000439
 _0806BAB4: .4byte 0x02023D28
 _0806BAB8: .4byte 0xFFF0FFFF
-_0806BABC: .4byte 0x02023D08
+_0806BABC: .4byte gActiveBattler
 .LPokemonUseItemEffects_Case1:
 	ldr r1, [sp, #0x24]
 	ldr r3, [sp, #0x1c]
@@ -8820,7 +8820,7 @@ _0806BB2E:
 	b _0806BBD4
 	.align 2, 0
 _0806BB48: .4byte 0x02023D28
-_0806BB4C: .4byte 0x02023D08
+_0806BB4C: .4byte gActiveBattler
 _0806BB50:
 	ldr r1, [sp, #0x24]
 	ldr r3, [sp, #0x1c]
@@ -8896,7 +8896,7 @@ _0806BBD4:
 	bl _0806C810
 	.align 2, 0
 _0806BBDC: .4byte 0x02023D28
-_0806BBE0: .4byte 0x02023D08
+_0806BBE0: .4byte gActiveBattler
 _0806BBE4:
 	ldr r1, [sp, #0x24]
 	ldr r3, [sp, #0x1c]
@@ -9117,7 +9117,7 @@ _0806BD90:
 	bl _0806C810
 	.align 2, 0
 _0806BDA0: .4byte 0x02023F38
-_0806BDA4: .4byte 0x02023D08
+_0806BDA4: .4byte gActiveBattler
 _0806BDA8: .4byte gExperienceTables
 _0806BDAC: .4byte gSpeciesInfo
 _0806BDB0: .4byte 0x02023D28
@@ -9407,8 +9407,8 @@ _0806C008: .4byte 0x03002360
 _0806C00C: .4byte 0x00000439
 _0806C010: .4byte 0x02023EB4
 _0806C014: .4byte gBitTable
-_0806C018: .4byte 0x02023D12
-_0806C01C: .4byte 0x02023D08
+_0806C018: .4byte gBattlerPartyIndexes
+_0806C01C: .4byte gActiveBattler
 _0806C020:
 	ldr r3, _0806C050
 	ldr r1, _0806C054
@@ -9437,7 +9437,7 @@ _0806C038:
 	.align 2, 0
 _0806C050: .4byte 0x02023EB4
 _0806C054: .4byte gBitTable
-_0806C058: .4byte 0x02023D08
+_0806C058: .4byte gActiveBattler
 _0806C05C: .4byte 0x03005A70
 _0806C060:
 	mov r0, r8
@@ -9591,7 +9591,7 @@ _0806C190: .4byte 0x02024118
 _0806C194: .4byte 0x03002360
 _0806C198: .4byte 0x00000439
 _0806C19C: .4byte 0x02023D28
-_0806C1A0: .4byte 0x02023D08
+_0806C1A0: .4byte gActiveBattler
 _0806C1A4: .4byte 0x03005A70
 _0806C1A8:
 	ldr r1, _0806C1C0
@@ -10518,7 +10518,7 @@ _0806C8E2:
 	beq _0806C98C
 	b _0806C9D6
 	.align 2, 0
-_0806C8F0: .4byte 0x02023D08
+_0806C8F0: .4byte gActiveBattler
 _0806C8F4: .4byte 0x020240B0
 _0806C8F8:
 	cmp r2, #0
@@ -14200,7 +14200,7 @@ SetMonPreventsSwitchingString: @ 0x0806E420
 _0806E464: .4byte 0x02023EAE
 _0806E468: .4byte 0x02024140
 _0806E46C: .4byte gBattleTextBuff1
-_0806E470: .4byte 0x02023D12
+_0806E470: .4byte gBattlerPartyIndexes
 _0806E474:
 	ldr r1, _0806E4B8
 	ldr r0, [r5]
@@ -14235,7 +14235,7 @@ _0806E482:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806E4B8: .4byte 0x02023D12
+_0806E4B8: .4byte gBattlerPartyIndexes
 _0806E4BC: .4byte gBattleTextBuff2
 _0806E4C0: .4byte 0x0202415C
 _0806E4C4: .4byte gText_PkmnsXPreventsSwitching

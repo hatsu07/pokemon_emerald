@@ -300,7 +300,7 @@ _080A8E24:
 	bl CreateWirelessStatusIndicatorSprite
 	b _080A8E9A
 	.align 2, 0
-_080A8E54: .4byte 0x02023D12
+_080A8E54: .4byte gBattlerPartyIndexes
 _080A8E58: .4byte 0x020243E8
 _080A8E5C: .4byte 0x02024150
 _080A8E60: .4byte 0x0202415C
@@ -397,9 +397,9 @@ LoadBattlerSpriteGfx: @ 0x080A8EDC
 	bl BattleLoadOpponentMonSpriteGfx
 	b _080A8FBC
 	.align 2, 0
-_080A8F24: .4byte 0x02023D10
+_080A8F24: .4byte gBattlersCount
 _080A8F28: .4byte 0x02024174
-_080A8F2C: .4byte 0x02023D12
+_080A8F2C: .4byte gBattlerPartyIndexes
 _080A8F30: .4byte 0x020243E8
 _080A8F34:
 	adds r0, r4, #0
@@ -460,7 +460,7 @@ _080A8F7A:
 	b _080A8FBC
 	.align 2, 0
 _080A8FA8: .4byte 0x02024174
-_080A8FAC: .4byte 0x02023D12
+_080A8FAC: .4byte gBattlerPartyIndexes
 _080A8FB0: .4byte 0x02024190
 _080A8FB4:
 	adds r0, r4, #0
@@ -511,7 +511,7 @@ _080A8FEA:
 	bl GetSubstituteSpriteDefault_Y
 	b _080A9016
 	.align 2, 0
-_080A9008: .4byte 0x02023D10
+_080A9008: .4byte gBattlersCount
 _080A900C: .4byte 0x02024174
 _080A9010:
 	adds r0, r7, #0
@@ -637,7 +637,7 @@ _080A904E:
 	adds r0, r2, r0
 	b _080A9318
 	.align 2, 0
-_080A9114: .4byte 0x02023D12
+_080A9114: .4byte gBattlerPartyIndexes
 _080A9118: .4byte 0x020243E8
 _080A911C: .4byte 0x02024640
 _080A9120: .4byte 0x02023E88
@@ -921,7 +921,7 @@ _080A9368:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A9378: .4byte 0x02023D12
+_080A9378: .4byte gBattlerPartyIndexes
 _080A937C: .4byte 0x02024190
 _080A9380: .4byte 0x02024640
 _080A9384: .4byte 0x02023E88
@@ -956,7 +956,7 @@ _080A93B4:
 	bl CreateSafariPlayerHealthboxSprites
 	b _080A93EC
 	.align 2, 0
-_080A93CC: .4byte 0x02023D10
+_080A93CC: .4byte gBattlersCount
 _080A93D0: .4byte 0x02022C90
 _080A93D4:
 	ldr r0, [r0]
@@ -1000,7 +1000,7 @@ _080A93EC:
 	b _080A9480
 	.align 2, 0
 _080A9428: .4byte 0x03005AD0
-_080A942C: .4byte 0x02023D12
+_080A942C: .4byte gBattlerPartyIndexes
 _080A9430: .4byte 0x020243E8
 _080A9434:
 	ldr r0, _080A945C
@@ -1023,7 +1023,7 @@ _080A9434:
 	b _080A9480
 	.align 2, 0
 _080A945C: .4byte 0x02022C90
-_080A9460: .4byte 0x02023D12
+_080A9460: .4byte gBattlerPartyIndexes
 _080A9464: .4byte 0x02024190
 _080A9468:
 	ldrb r0, [r4]
@@ -1058,7 +1058,7 @@ _080A949C:
 	bl DummyBattleInterfaceFunc
 	b _080A94C4
 	.align 2, 0
-_080A94AC: .4byte 0x02023D12
+_080A94AC: .4byte gBattlerPartyIndexes
 _080A94B0: .4byte 0x02024190
 _080A94B4: .4byte 0x03005AD0
 _080A94B8:
@@ -1089,7 +1089,7 @@ _080A94C4:
 	b _080A9526
 	.align 2, 0
 _080A94F0: .4byte 0x03005AD0
-_080A94F4: .4byte 0x02023D12
+_080A94F4: .4byte gBattlerPartyIndexes
 _080A94F8: .4byte 0x020243E8
 _080A94FC:
 	ldr r0, _080A952C
@@ -1117,7 +1117,7 @@ _080A9526:
 	bx r0
 	.align 2, 0
 _080A952C: .4byte 0x02022C90
-_080A9530: .4byte 0x02023D12
+_080A9530: .4byte gBattlerPartyIndexes
 _080A9534: .4byte 0x02024190
 	thumb_func_end CreateHealthboxSprite
 

@@ -2073,7 +2073,7 @@ _08185CBC:
 	b _08185CD6
 	.align 2, 0
 _08185CC4: .4byte 0x020226A0
-_08185CC8: .4byte 0x02023D08
+_08185CC8: .4byte gActiveBattler
 _08185CCC:
 	lsls r0, r2, #3
 	subs r0, r0, r2
@@ -2186,7 +2186,7 @@ _08185D74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08185D7C: .4byte 0x02023D08
+_08185D7C: .4byte gActiveBattler
 _08185D80: .4byte 0x02022C90
 _08185D84: .4byte 0x02000002
 _08185D88: .4byte 0x0203C478
@@ -2701,11 +2701,11 @@ _0818616C: .4byte 0x02023D28
 _08186170: .4byte 0x02023D4C
 _08186174: .4byte 0x02023F60
 _08186178: .4byte gBitTable
-_0818617C: .4byte 0x02023D12
+_0818617C: .4byte gBattlerPartyIndexes
 _08186180: .4byte 0x02024190
 _08186184: .4byte 0x02023F18
 _08186188: .4byte 0x02024140
-_0818618C: .4byte 0x02023D10
+_0818618C: .4byte gBattlersCount
 	thumb_func_end RecordedBattle_CheckMovesetChanges
 
 	thumb_func_start GetAiScriptsInRecordedBattle
@@ -2821,7 +2821,7 @@ SetControllerToRecordedOpponent: @ 0x08186218
 	bx lr
 	.align 2, 0
 _08186228: .4byte 0x03005AC0
-_0818622C: .4byte 0x02023D08
+_0818622C: .4byte gActiveBattler
 _08186230: .4byte RecordedOpponentBufferRunCommand
 	thumb_func_end SetControllerToRecordedOpponent
 
@@ -2853,9 +2853,9 @@ RecordedOpponentBufferRunCommand: @ 0x08186234
 	bl _call_via_r0
 	b _08186280
 	.align 2, 0
-_08186268: .4byte 0x02023D0C
+_08186268: .4byte gBattleControllerExecFlags
 _0818626C: .4byte gBitTable
-_08186270: .4byte 0x02023D08
+_08186270: .4byte gActiveBattler
 _08186274: .4byte gBattleBufferA
 _08186278: .4byte gRecordedOpponentBufferCommands
 _0818627C:
@@ -2890,7 +2890,7 @@ _081862A8:
 	.align 2, 0
 _081862AC: .4byte 0x020205AC
 _081862B0: .4byte 0x02023E88
-_081862B4: .4byte 0x02023D08
+_081862B4: .4byte gActiveBattler
 _081862B8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentCompleteOnBattlerSpriteCallbackDummy
 
@@ -2919,7 +2919,7 @@ _081862E0:
 	.align 2, 0
 _081862E4: .4byte 0x020205AC
 _081862E8: .4byte 0x02023E88
-_081862EC: .4byte 0x02023D08
+_081862EC: .4byte gActiveBattler
 _081862F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentCompleteOnBankSpriteCallbackDummy2
 
@@ -2969,7 +2969,7 @@ _08186346:
 	.align 2, 0
 _0818634C: .4byte 0x020205AC
 _08186350: .4byte 0x02023E88
-_08186354: .4byte 0x02023D08
+_08186354: .4byte gActiveBattler
 _08186358: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentFreeTrainerSpriteAfterSlide
 
@@ -3008,7 +3008,7 @@ _08186394:
 	bx r0
 	.align 2, 0
 _0818639C: .4byte 0x02024174
-_081863A0: .4byte 0x02023D08
+_081863A0: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentIntro_DelayAndEnd
 
 	thumb_func_start RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
@@ -3068,7 +3068,7 @@ _081863D0:
 _0818640C: .4byte 0x02022C90
 _08186410: .4byte 0x020205AC
 _08186414: .4byte 0x03005AD0
-_08186418: .4byte 0x02023D08
+_08186418: .4byte gActiveBattler
 _0818641C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186420: .4byte 0x02023E88
 _08186424:
@@ -3243,7 +3243,7 @@ _08186566:
 	.align 2, 0
 _08186574: .4byte 0x020205AC
 _08186578: .4byte 0x03005AD0
-_0818657C: .4byte 0x02023D08
+_0818657C: .4byte gActiveBattler
 _08186580: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186584: .4byte 0x02023E88
 _08186588: .4byte 0x02024174
@@ -3469,8 +3469,8 @@ _081866DA:
 	b _08186778
 	.align 2, 0
 _08186750: .4byte 0x02024174
-_08186754: .4byte 0x02023D08
-_08186758: .4byte 0x02023D12
+_08186754: .4byte gActiveBattler
+_08186758: .4byte gBattlerPartyIndexes
 _0818675C: .4byte 0x020243E8
 _08186760: .4byte 0x02022C90
 _08186764: .4byte 0x03005AD0
@@ -3532,7 +3532,7 @@ _08186796:
 _081867D4: .4byte 0x030074D0
 _081867D8: .4byte 0x0000FFFF
 _081867DC: .4byte 0x02024174
-_081867E0: .4byte 0x02023D08
+_081867E0: .4byte gActiveBattler
 _081867E4: .4byte 0x020205AC
 _081867E8: .4byte 0x03005ADC
 _081867EC: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -3708,11 +3708,11 @@ _0818693C:
 	.align 2, 0
 _08186948: .4byte 0x020205AC
 _0818694C: .4byte 0x03005ADC
-_08186950: .4byte 0x02023D08
+_08186950: .4byte gActiveBattler
 _08186954: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186958: .4byte 0x02023E88
 _0818695C: .4byte 0x02022C90
-_08186960: .4byte 0x02023D12
+_08186960: .4byte gBattlerPartyIndexes
 _08186964: .4byte 0x020243E8
 _08186968: .4byte 0x02024174
 _0818696C: .4byte 0x03005AC0
@@ -3768,10 +3768,10 @@ RecordedOpponentTryShinyAnimAfterMonAnim: @ 0x08186974
 	.align 2, 0
 _081869D0: .4byte 0x020205AC
 _081869D4: .4byte 0x02023E88
-_081869D8: .4byte 0x02023D08
+_081869D8: .4byte gActiveBattler
 _081869DC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081869E0: .4byte 0x02024174
-_081869E4: .4byte 0x02023D12
+_081869E4: .4byte gBattlerPartyIndexes
 _081869E8: .4byte 0x020243E8
 _081869EC:
 	ldrb r1, [r2, #1]
@@ -3839,7 +3839,7 @@ RecordedOpponentCompleteOnHealthbarDone: @ 0x08186A30
 	bl UpdateHpTextInHealthbox
 	b _08186A7C
 	.align 2, 0
-_08186A70: .4byte 0x02023D08
+_08186A70: .4byte gActiveBattler
 _08186A74: .4byte 0x03005AD0
 _08186A78:
 	bl RecordedOpponentBufferExecCompleted
@@ -3879,7 +3879,7 @@ _08186AB2:
 	.align 2, 0
 _08186AB8: .4byte 0x020205AC
 _08186ABC: .4byte 0x02023E88
-_08186AC0: .4byte 0x02023D08
+_08186AC0: .4byte gActiveBattler
 _08186AC4: .4byte 0x03005AD0
 	thumb_func_end RecordedOpponentHideHealthboxAfterMonFaint
 
@@ -3931,7 +3931,7 @@ _08186B22:
 	bx r0
 	.align 2, 0
 _08186B28: .4byte 0x02024174
-_08186B2C: .4byte 0x02023D08
+_08186B2C: .4byte gActiveBattler
 _08186B30: .4byte 0x02023E88
 _08186B34: .4byte 0x020205AC
 _08186B38: .4byte 0x03005AD0
@@ -3984,7 +3984,7 @@ RecordedOpponentDoHitAnimBlinkSpriteEffect: @ 0x08186B54
 	b _08186BCA
 	.align 2, 0
 _08186B90: .4byte 0x02023E88
-_08186B94: .4byte 0x02023D08
+_08186B94: .4byte gActiveBattler
 _08186B98: .4byte 0x020205AC
 _08186B9C: .4byte 0x0202415D
 _08186BA0:
@@ -4063,7 +4063,7 @@ _08186C1C:
 	.align 2, 0
 _08186C24: .4byte 0x020205AC
 _08186C28: .4byte 0x03005AD0
-_08186C2C: .4byte 0x02023D08
+_08186C2C: .4byte gActiveBattler
 _08186C30: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186C34: .4byte 0x02024174
 _08186C38: .4byte 0x03005AC0
@@ -4121,7 +4121,7 @@ _08186C9A:
 	bx r0
 	.align 2, 0
 _08186CA0: .4byte 0x02024174
-_08186CA4: .4byte 0x02023D08
+_08186CA4: .4byte gActiveBattler
 _08186CA8: .4byte 0x020205AC
 _08186CAC: .4byte 0x02023E88
 _08186CB0: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -4225,13 +4225,13 @@ _08186D7C:
 	bx r0
 	.align 2, 0
 _08186D84: .4byte 0x02024174
-_08186D88: .4byte 0x02023D08
+_08186D88: .4byte gActiveBattler
 _08186D8C: .4byte 0x020205AC
 _08186D90: .4byte 0x02023E88
 _08186D94: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08186D98: .4byte 0x000027F9
 _08186D9C: .4byte 0x03005AD0
-_08186DA0: .4byte 0x02023D12
+_08186DA0: .4byte gBattlerPartyIndexes
 _08186DA4: .4byte 0x020243E8
 _08186DA8: .4byte 0x03005AC0
 _08186DAC: .4byte RecordedOpponentSwitchIn_ShowSubstitute
@@ -4320,8 +4320,8 @@ _08186E4C:
 	bx r0
 	.align 2, 0
 _08186E54: .4byte 0x02024174
-_08186E58: .4byte 0x02023D08
-_08186E5C: .4byte 0x02023D12
+_08186E58: .4byte gActiveBattler
+_08186E5C: .4byte gBattlerPartyIndexes
 _08186E60: .4byte 0x020243E8
 _08186E64: .4byte 0x020205AC
 _08186E68: .4byte 0x03005ADC
@@ -4353,7 +4353,7 @@ _08186E9A:
 	bx r0
 	.align 2, 0
 _08186EA0: .4byte 0x02024174
-_08186EA4: .4byte 0x02023D08
+_08186EA4: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentCompleteOnFinishedStatusAnimation
 
 	thumb_func_start RecordedOpponentCompleteOnFinishedBattleAnimation
@@ -4379,5 +4379,5 @@ _08186ECA:
 	bx r0
 	.align 2, 0
 _08186ED0: .4byte 0x02024174
-_08186ED4: .4byte 0x02023D08
+_08186ED4: .4byte gActiveBattler
 	thumb_func_end RecordedOpponentCompleteOnFinishedBattleAnimation

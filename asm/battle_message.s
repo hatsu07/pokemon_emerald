@@ -93,7 +93,7 @@ _0814E220:
 	mov pc, r0
 	.align 2, 0
 _0814E22C: .4byte 0x0203A874
-_0814E230: .4byte 0x02023D08
+_0814E230: .4byte gActiveBattler
 _0814E234: .4byte gBattleBufferA + 4
 _0814E238: .4byte 0x02023EAC
 _0814E23C: .4byte 0x02023EAE
@@ -964,7 +964,7 @@ _0814E940: .4byte 0x02021C68
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814E970: .4byte 0x02023D12
+_0814E970: .4byte gBattlerPartyIndexes
 _0814E974: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case6:
 	movs r0, #1
@@ -985,7 +985,7 @@ _0814E974: .4byte 0x02024190
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814E9A4: .4byte 0x02023D12
+_0814E9A4: .4byte gBattlerPartyIndexes
 _0814E9A8: .4byte 0x020243E8
 .LBattleStringExpandPlaceholders_Case7:
 	movs r0, #2
@@ -1006,7 +1006,7 @@ _0814E9A8: .4byte 0x020243E8
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814E9D8: .4byte 0x02023D12
+_0814E9D8: .4byte gBattlerPartyIndexes
 _0814E9DC: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case8:
 	movs r0, #3
@@ -1027,7 +1027,7 @@ _0814E9DC: .4byte 0x02024190
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EA0C: .4byte 0x02023D12
+_0814EA0C: .4byte gBattlerPartyIndexes
 _0814EA10: .4byte 0x020243E8
 .LBattleStringExpandPlaceholders_Case9:
 	ldr r2, _0814EA44
@@ -1051,7 +1051,7 @@ _0814EA10: .4byte 0x020243E8
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EA44: .4byte 0x02023D12
+_0814EA44: .4byte gBattlerPartyIndexes
 _0814EA48: .4byte 0x020226A0
 _0814EA4C: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case10:
@@ -1078,7 +1078,7 @@ _0814EA4C: .4byte 0x02024190
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EA84: .4byte 0x02023D12
+_0814EA84: .4byte gBattlerPartyIndexes
 _0814EA88: .4byte 0x020226A0
 _0814EA8C: .4byte 0x020243E8
 .LBattleStringExpandPlaceholders_Case11:
@@ -1105,7 +1105,7 @@ _0814EA8C: .4byte 0x020243E8
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EAC4: .4byte 0x02023D12
+_0814EAC4: .4byte gBattlerPartyIndexes
 _0814EAC8: .4byte 0x020226A0
 _0814EACC: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case12:
@@ -1132,7 +1132,7 @@ _0814EACC: .4byte 0x02024190
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EB04: .4byte 0x02023D12
+_0814EB04: .4byte gBattlerPartyIndexes
 _0814EB08: .4byte 0x020226A0
 _0814EB0C: .4byte 0x020243E8
 .LBattleStringExpandPlaceholders_Case13:
@@ -1188,7 +1188,7 @@ _0814EB4E:
 	bl GetMonData
 	b _0814EBB6
 	.align 2, 0
-_0814EB84: .4byte 0x02023D12
+_0814EB84: .4byte gBattlerPartyIndexes
 _0814EB88: .4byte 0x020243E8
 _0814EB8C:
 	ldrb r0, [r2]
@@ -1214,7 +1214,7 @@ _0814EBB6:
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EBC0: .4byte 0x02023D12
+_0814EBC0: .4byte gBattlerPartyIndexes
 _0814EBC4: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case14:
 	ldr r4, _0814EC04
@@ -1245,7 +1245,7 @@ _0814EBC4: .4byte 0x02024190
 	b _0814EC3C
 	.align 2, 0
 _0814EC04: .4byte 0x02023EAF
-_0814EC08: .4byte 0x02023D12
+_0814EC08: .4byte gBattlerPartyIndexes
 _0814EC0C: .4byte 0x02024190
 _0814EC10:
 	ldrb r0, [r4]
@@ -1272,7 +1272,7 @@ _0814EC3C:
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EC48: .4byte 0x02023D12
+_0814EC48: .4byte gBattlerPartyIndexes
 _0814EC4C: .4byte 0x020243E8
 .LBattleStringExpandPlaceholders_Case15:
 	ldr r5, _0814ECA8
@@ -1325,7 +1325,7 @@ _0814ECA8: .4byte 0x02023EAF
 _0814ECAC: .4byte 0x02022C90
 _0814ECB0: .4byte sText_WildPkmnPrefix
 _0814ECB4: .4byte sText_FoePkmnPrefix
-_0814ECB8: .4byte 0x02023D12
+_0814ECB8: .4byte gBattlerPartyIndexes
 _0814ECBC: .4byte 0x020243E8
 _0814ECC0:
 	ldr r1, _0814ECE4
@@ -1345,7 +1345,7 @@ _0814ECDA:
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814ECE4: .4byte 0x02023D12
+_0814ECE4: .4byte gBattlerPartyIndexes
 _0814ECE8: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case16:
 	ldr r5, _0814ED44
@@ -1398,7 +1398,7 @@ _0814ED44: .4byte 0x02023EB0
 _0814ED48: .4byte 0x02022C90
 _0814ED4C: .4byte sText_WildPkmnPrefix
 _0814ED50: .4byte sText_FoePkmnPrefix
-_0814ED54: .4byte 0x02023D12
+_0814ED54: .4byte gBattlerPartyIndexes
 _0814ED58: .4byte 0x020243E8
 _0814ED5C:
 	ldr r1, _0814ED80
@@ -1418,7 +1418,7 @@ _0814ED76:
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814ED80: .4byte 0x02023D12
+_0814ED80: .4byte gBattlerPartyIndexes
 _0814ED84: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case17:
 	ldr r5, _0814EDE0
@@ -1471,7 +1471,7 @@ _0814EDE0: .4byte 0x02023EB2
 _0814EDE4: .4byte 0x02022C90
 _0814EDE8: .4byte sText_WildPkmnPrefix
 _0814EDEC: .4byte sText_FoePkmnPrefix
-_0814EDF0: .4byte 0x02023D12
+_0814EDF0: .4byte gBattlerPartyIndexes
 _0814EDF4: .4byte 0x020243E8
 _0814EDF8:
 	ldr r1, _0814EE1C
@@ -1491,7 +1491,7 @@ _0814EE12:
 	bl StringGetEnd10
 	bl _0814F5DA
 	.align 2, 0
-_0814EE1C: .4byte 0x02023D12
+_0814EE1C: .4byte gBattlerPartyIndexes
 _0814EE20: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case18:
 	ldr r5, _0814EE7C
@@ -1540,11 +1540,11 @@ _0814EE64:
 	bl GetMonData
 	b _0814EEAE
 	.align 2, 0
-_0814EE7C: .4byte 0x02023D08
+_0814EE7C: .4byte gActiveBattler
 _0814EE80: .4byte 0x02022C90
 _0814EE84: .4byte sText_WildPkmnPrefix
 _0814EE88: .4byte sText_FoePkmnPrefix
-_0814EE8C: .4byte 0x02023D12
+_0814EE8C: .4byte gBattlerPartyIndexes
 _0814EE90: .4byte 0x020243E8
 _0814EE94:
 	ldr r1, _0814EEB8
@@ -1564,7 +1564,7 @@ _0814EEAE:
 	bl StringGetEnd10
 	b _0814F5DA
 	.align 2, 0
-_0814EEB8: .4byte 0x02023D12
+_0814EEB8: .4byte gBattlerPartyIndexes
 _0814EEBC: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case19:
 	ldr r5, _0814EF18
@@ -1617,7 +1617,7 @@ _0814EF18: .4byte 0x02024118
 _0814EF1C: .4byte 0x02022C90
 _0814EF20: .4byte sText_WildPkmnPrefix
 _0814EF24: .4byte sText_FoePkmnPrefix
-_0814EF28: .4byte 0x02023D12
+_0814EF28: .4byte gBattlerPartyIndexes
 _0814EF2C: .4byte 0x020243E8
 _0814EF30:
 	ldr r1, _0814EF54
@@ -1637,7 +1637,7 @@ _0814EF4A:
 	bl StringGetEnd10
 	b _0814F5DA
 	.align 2, 0
-_0814EF54: .4byte 0x02023D12
+_0814EF54: .4byte gBattlerPartyIndexes
 _0814EF58: .4byte 0x02024190
 .LBattleStringExpandPlaceholders_Case20:
 	ldr r0, _0814EF70
@@ -3255,7 +3255,7 @@ SetPpNumbersPaletteInMoveSelection: @ 0x0814FB80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814FBE0: .4byte 0x02023D08
+_0814FBE0: .4byte gActiveBattler
 _0814FBE4: .4byte gBattleBufferA + 4
 _0814FBE8: .4byte 0x02024154
 _0814FBEC: .4byte 0x020373B4

@@ -7920,7 +7920,7 @@ _08102CE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08102CEC: .4byte 0x02023D10
+_08102CEC: .4byte gBattlersCount
 _08102CF0: .4byte 0x020380BE
 _08102CF4: .4byte 0x03005AD0
 	thumb_func_end AnimTask_HideBattlersHealthbox
@@ -7952,7 +7952,7 @@ _08102D12:
 	bx r0
 	.align 2, 0
 _08102D28: .4byte 0x03005AD0
-_08102D2C: .4byte 0x02023D10
+_08102D2C: .4byte gBattlersCount
 	thumb_func_end AnimTask_ShowBattlersHealthbox
 
 	thumb_func_start AnimMoon

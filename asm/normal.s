@@ -613,7 +613,7 @@ _081163D2:
 	.align 2, 0
 _08116400: .4byte 0x03005B60
 _08116404: .4byte 0x020380BE
-_08116408: .4byte 0x02023D10
+_08116408: .4byte gBattlersCount
 _0811640C: .4byte 0x020380D6
 _08116410: .4byte 0x020380D7
 _08116414: .4byte AnimTask_BlendColorCycleExcludeLoop
@@ -1433,7 +1433,7 @@ _08116A32:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08116A38: .4byte 0x02023D10
+_08116A38: .4byte gBattlersCount
 _08116A3C: .4byte 0x020205AC
 _08116A40: .4byte 0x02023E88
 	thumb_func_end AnimShakeMonOrBattlePlatforms_Step

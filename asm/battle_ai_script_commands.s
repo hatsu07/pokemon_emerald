@@ -104,7 +104,7 @@ _081309C6:
 	b _081309EC
 	.align 2, 0
 _081309DC: .4byte 0x0202414C
-_081309E0: .4byte 0x02023D08
+_081309E0: .4byte gActiveBattler
 _081309E4:
 	ldr r0, [r3]
 	ldr r0, [r0, #0x14]
@@ -198,7 +198,7 @@ _08130A22:
 _08130A98: .4byte 0x0202414C
 _08130A9C: .4byte gBitTable
 _08130AA0: .4byte 0x0203A808
-_08130AA4: .4byte 0x02023D08
+_08130AA4: .4byte gActiveBattler
 _08130AA8: .4byte 0x02022C90
 _08130AAC: .4byte 0x02023EB0
 _08130AB0: .4byte 0x02023EB4
@@ -3597,7 +3597,7 @@ _08132364: .4byte 0x02023EB0
 _08132368: .4byte 0x020243E8
 _0813236C: .4byte 0x02024190
 _08132370: .4byte 0x02022C90
-_08132374: .4byte 0x02023D12
+_08132374: .4byte gBattlerPartyIndexes
 _08132378:
 	ldr r1, _081323E0
 	lsls r0, r5, #1
@@ -3652,7 +3652,7 @@ _081323C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081323E0: .4byte 0x02023D12
+_081323E0: .4byte gBattlerPartyIndexes
 _081323E4: .4byte 0x0202414C
 _081323E8: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_count_usable_party_mons
@@ -3734,7 +3734,7 @@ _08132452:
 	b _08132538
 	.align 2, 0
 _08132474: .4byte 0x02023EB0
-_08132478: .4byte 0x02023D08
+_08132478: .4byte gActiveBattler
 _0813247C: .4byte 0x0202414C
 _08132480:
 	ldr r1, _081324B0
@@ -5674,7 +5674,7 @@ _081332D0:
 	b _0813333C
 	.align 2, 0
 _081332F0: .4byte 0x02023F60
-_081332F4: .4byte 0x02023D08
+_081332F4: .4byte gActiveBattler
 _081332F8: .4byte 0x0202414C
 _081332FC:
 	ldr r2, _08133330
@@ -5706,7 +5706,7 @@ _08133318:
 	b _08133340
 	.align 2, 0
 _08133330: .4byte 0x02023F60
-_08133334: .4byte 0x02023D08
+_08133334: .4byte gActiveBattler
 _08133338: .4byte 0x0202414C
 _0813333C:
 	adds r0, r3, #6
@@ -5828,7 +5828,7 @@ _081333EA:
 	b _08133426
 	.align 2, 0
 _08133408: .4byte 0x02023EB0
-_0813340C: .4byte 0x02023D08
+_0813340C: .4byte gActiveBattler
 _08133410: .4byte 0x0202414C
 _08133414:
 	ldr r1, _0813343C

@@ -1957,7 +1957,7 @@ _0810CE44:
 _0810CE98: .4byte 0x020380BE
 _0810CE9C: .4byte 0x020380D6
 _0810CEA0: .4byte 0x020380D7
-_0810CEA4: .4byte 0x02023D1A
+_0810CEA4: .4byte gBattlerPositions
 _0810CEA8: .4byte 0x020205AC
 _0810CEAC:
 	ldrh r0, [r6, #2]
@@ -2112,7 +2112,7 @@ _0810CF86:
 	b _0810CFDE
 	.align 2, 0
 _0810CFD4: .4byte 0x020380D7
-_0810CFD8: .4byte 0x02023D1A
+_0810CFD8: .4byte gBattlerPositions
 _0810CFDC:
 	strh r5, [r4, #0x38]
 _0810CFDE:
@@ -2260,7 +2260,7 @@ _0810D0AA:
 	lsls r0, r0, #1
 	b _0810D106
 	.align 2, 0
-_0810D0FC: .4byte 0x02023D1A
+_0810D0FC: .4byte gBattlerPositions
 _0810D100: .4byte 0x020380D7
 _0810D104:
 	ldr r0, _0810D11C

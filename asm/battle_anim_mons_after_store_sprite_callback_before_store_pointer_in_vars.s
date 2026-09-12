@@ -1056,7 +1056,7 @@ GetBattlerSide: @ 0x080A62F8
 	ands r0, r1
 	bx lr
 	.align 2, 0
-_080A6308: .4byte 0x02023D1A
+_080A6308: .4byte gBattlerPositions
 	thumb_func_end GetBattlerSide
 
 	thumb_func_start GetBattlerPosition
@@ -1068,7 +1068,7 @@ GetBattlerPosition: @ 0x080A630C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080A6318: .4byte 0x02023D1A
+_080A6318: .4byte gBattlerPositions
 	thumb_func_end GetBattlerPosition
 
 	thumb_func_start GetBattlerAtPosition
@@ -1101,8 +1101,8 @@ _080A6346:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A6350: .4byte 0x02023D10
-_080A6354: .4byte 0x02023D1A
+_080A6350: .4byte gBattlersCount
+_080A6354: .4byte gBattlerPositions
 	thumb_func_end GetBattlerAtPosition
 
 	thumb_func_start IsBattlerSpritePresent
@@ -1147,8 +1147,8 @@ _080A6384:
 	ldr r1, _080A63B4
 	b _080A63C6
 	.align 2, 0
-_080A63AC: .4byte 0x02023D1A
-_080A63B0: .4byte 0x02023D12
+_080A63AC: .4byte gBattlerPositions
+_080A63B0: .4byte gBattlerPartyIndexes
 _080A63B4: .4byte 0x020243E8
 _080A63B8:
 	ldr r1, _080A63D8
@@ -1168,7 +1168,7 @@ _080A63D2:
 	movs r0, #1
 	b _080A63E2
 	.align 2, 0
-_080A63D8: .4byte 0x02023D12
+_080A63D8: .4byte gBattlerPartyIndexes
 _080A63DC: .4byte 0x02024190
 _080A63E0:
 	movs r0, #0
@@ -3954,7 +3954,7 @@ _080A7840:
 	b _080A788A
 	.align 2, 0
 _080A787C: .4byte 0x02024174
-_080A7880: .4byte 0x02023D12
+_080A7880: .4byte gBattlerPartyIndexes
 _080A7884: .4byte 0x02024190
 _080A7888:
 	ldrh r2, [r1, #2]
@@ -3994,7 +3994,7 @@ _080A78A0:
 	b _080A78DA
 	.align 2, 0
 _080A78CC: .4byte 0x02024174
-_080A78D0: .4byte 0x02023D12
+_080A78D0: .4byte gBattlerPartyIndexes
 _080A78D4: .4byte 0x020243E8
 _080A78D8:
 	ldrh r2, [r1, #2]
