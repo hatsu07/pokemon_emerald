@@ -927,7 +927,10 @@ sContestResultsWirelessIndicatorWindowSpriteTemplate: @ 0x085694AC
 sContestResultsWirelessIndicatorWindowSpriteSheet: @ 0x085694C4
 	@ ANALYSIS: RAW_RANGE offset=0x5694C4, size=0x8
 	.byte 0x64, 0xAF, 0x2F, 0x08, 0x00, 0x02, 0xCE, 0x56
-	@ ANALYSIS: RAW_RANGE offset=0x5694CC, size=0x4
+	@ src/contest_util.c LoadLinkContestPlayerPalettes: sContestantLocalIds
+	@ LOCALID_CONTESTANT_1..4; exact JP u8 order preserved.
+	.globl sContestantLocalIds
+sContestantLocalIds: @ 0x085694CC
 	.byte 0x03, 0x04, 0x05, 0x0E
 	@ ANALYSIS: RAW_RANGE offset=0x5694D0, size=0x80
 	.global sBigMonSizeTable
