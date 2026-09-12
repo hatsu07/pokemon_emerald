@@ -1512,7 +1512,7 @@ _0809C380:
 	bl ScriptContext1_SetupScript
 	b _0809C400
 	.align 2, 0
-_0809C390: .4byte 0x081ED2AD
+_0809C390: .4byte Route119_EventScript_ScottWonAtFortreeGymCall
 _0809C394:
 	bl ShouldDoScottCall
 	cmp r0, #1
