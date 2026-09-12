@@ -40,7 +40,7 @@ ShouldSwitchIfPerishSong: @ 0x080627DC
 	movs r0, #1
 	b _08062836
 	.align 2, 0
-_08062824: .4byte 0x02023F50
+_08062824: .4byte gStatuses3
 _08062828: .4byte gActiveBattler
 _0806282C: .4byte 0x02023F60
 _08062830: .4byte 0x02024140
@@ -1404,7 +1404,7 @@ _080632A8:
 _080632E0: .4byte gBattleMons
 _080632E4: .4byte gActiveBattler
 _080632E8: .4byte 0x0400E000
-_080632EC: .4byte 0x02023F50
+_080632EC: .4byte gStatuses3
 _080632F0: .4byte 0x02022C90
 _080632F4: .4byte gAbsentBattlerFlags
 _080632F8: .4byte gBitTable
@@ -2984,7 +2984,7 @@ _08063F0C:
 	.align 2, 0
 _08063F40: .4byte gActiveBattler
 _08063F44: .4byte 0x02023F60
-_08063F48: .4byte 0x02023F38
+_08063F48: .4byte gSideTimers
 _08063F4C: .4byte 0x02024140
 _08063F50: .4byte 0x0202414C
 _08063F54:

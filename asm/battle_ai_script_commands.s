@@ -1848,7 +1848,7 @@ _0813167E:
 	b _081316CA
 	.align 2, 0
 _081316BC: .4byte gBattlerTarget
-_081316C0: .4byte 0x02023F50
+_081316C0: .4byte gStatuses3
 _081316C4:
 	adds r0, r3, #0
 	adds r0, #0xa
@@ -1909,7 +1909,7 @@ _081316EE:
 	b _0813173A
 	.align 2, 0
 _0813172C: .4byte gBattlerTarget
-_08131730: .4byte 0x02023F50
+_08131730: .4byte gStatuses3
 _08131734:
 	adds r0, r3, #0
 	adds r0, #0xa
@@ -1974,7 +1974,7 @@ _0813175A:
 	.align 2, 0
 _081317A4: .4byte gBattlerTarget
 _081317A8: .4byte 0x0203A804
-_081317AC: .4byte 0x02023F32
+_081317AC: .4byte gSideStatuses
 _081317B0:
 	adds r0, r3, #0
 	adds r0, #0xa
@@ -2039,7 +2039,7 @@ _081317D6:
 	.align 2, 0
 _08131820: .4byte gBattlerTarget
 _08131824: .4byte 0x0203A804
-_08131828: .4byte 0x02023F32
+_08131828: .4byte gSideStatuses
 _0813182C:
 	adds r0, r3, #0
 	adds r0, #0xa

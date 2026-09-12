@@ -4788,8 +4788,8 @@ _0817F054: .4byte 0x02024154
 _0817F058: .4byte gBattleTvMovesExcludedFromDamageCalculation
 _0817F05C: .4byte 0x0000FFFF
 _0817F060: .4byte gBattleMoveDamage
-_0817F064: .4byte 0x02023F32
-_0817F068: .4byte 0x02023F50
+_0817F064: .4byte gSideStatuses
+_0817F068: .4byte gStatuses3
 _0817F06C: .4byte 0x02023FE0
 _0817F070: .4byte gBattlerPartyIndexes
 _0817F074: .4byte 0x020243E8

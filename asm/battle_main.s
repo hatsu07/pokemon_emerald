@@ -6740,13 +6740,13 @@ _08039C8C: .4byte gLastMoves
 _08039C90: .4byte 0x02023F60
 _08039C94: .4byte gLastPrintedMoves
 _08039C98: .4byte gLockedMoves
-_08039C9C: .4byte 0x02023F50
+_08039C9C: .4byte gStatuses3
 _08039CA0: .4byte sUnusedBattlersArray
 _08039CA4: .4byte gLastHitBy
 _08039CA8: .4byte 0x0202414C
 _08039CAC: .4byte gPalaceSelectionBattleScripts
-_08039CB0: .4byte 0x02023F38
-_08039CB4: .4byte 0x02023F32
+_08039CB0: .4byte gSideTimers
+_08039CB4: .4byte gSideStatuses
 _08039CB8: .4byte gBattlerAttacker
 _08039CBC: .4byte gBattlerTarget
 _08039CC0: .4byte 0x02024070
@@ -7177,7 +7177,7 @@ _0803A02C: .4byte 0x02023F60
 _0803A030: .4byte gActiveBattler
 _0803A034: .4byte gBattleMoves
 _0803A038: .4byte gCurrentMove
-_0803A03C: .4byte 0x02023F50
+_0803A03C: .4byte gStatuses3
 _0803A040: .4byte gBattleMons
 _0803A044: .4byte gBattlersCount
 _0803A048: .4byte gBattleMons + 0x50
@@ -8089,7 +8089,7 @@ _0803A746:
 	b _0803A7B0
 	.align 2, 0
 _0803A764: .4byte gBattleMons
-_0803A768: .4byte 0x02023F50
+_0803A768: .4byte gStatuses3
 _0803A76C: .4byte 0x02024140
 _0803A770: .4byte 0x02024150
 _0803A774: .4byte 0x02024154
@@ -10331,7 +10331,7 @@ _0803B966:
 _0803B970: .4byte gBattleMons
 _0803B974: .4byte gActiveBattler
 _0803B978: .4byte 0x0400E000
-_0803B97C: .4byte 0x02023F50
+_0803B97C: .4byte gStatuses3
 _0803B980: .4byte 0x02023FD6
 _0803B984:
 	ldr r0, _0803B994
@@ -11006,7 +11006,7 @@ _0803BF1C: .4byte gBattlerPartyIndexes
 _0803BF20: .4byte gBattleMons
 _0803BF24: .4byte 0x0400E000
 _0803BF28: .4byte 0x02022C90
-_0803BF2C: .4byte 0x02023F50
+_0803BF2C: .4byte gStatuses3
 _0803BF30:
 	str r1, [sp]
 	movs r0, #0xc
@@ -13432,7 +13432,7 @@ _0803D2BC:
 _0803D2D4: .4byte 0xFFBFFFFF
 _0803D2D8: .4byte 0xFEFFFFFF
 _0803D2DC: .4byte gBattlersCount
-_0803D2E0: .4byte 0x02023F38
+_0803D2E0: .4byte gSideTimers
 	thumb_func_end TurnValuesCleanUp
 
 	thumb_func_start SpecialStatusesClear
@@ -14976,7 +14976,7 @@ _0803DFC4:
 	.align 2, 0
 _0803E028: .4byte 0x03005A70
 _0803E02C: .4byte gCurrentMove
-_0803E030: .4byte 0x02023F38
+_0803E030: .4byte gSideTimers
 _0803E034: .4byte gBattleMoves
 _0803E038: .4byte gBattleMons
 _0803E03C: .4byte gBattlerTarget
@@ -15129,7 +15129,7 @@ _0803E128:
 	.align 2, 0
 _0803E15C: .4byte 0x02022C90
 _0803E160: .4byte gBattlerAttacker
-_0803E164: .4byte 0x02023F38
+_0803E164: .4byte gSideTimers
 _0803E168: .4byte gBattleMoves
 _0803E16C: .4byte gCurrentMove
 _0803E170: .4byte gBattleMons

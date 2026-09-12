@@ -9116,7 +9116,7 @@ _0806BD90:
 	str r3, [sp, #0x20]
 	bl _0806C810
 	.align 2, 0
-_0806BDA0: .4byte 0x02023F38
+_0806BDA0: .4byte gSideTimers
 _0806BDA4: .4byte gActiveBattler
 _0806BDA8: .4byte gExperienceTables
 _0806BDAC: .4byte gSpeciesInfo
