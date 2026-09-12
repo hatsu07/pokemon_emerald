@@ -233,7 +233,7 @@ AdjustFriendshipOnBattleFaint: @ 0x08056D04
 	b _08056D5A
 	.align 2, 0
 _08056D48: .4byte 0x02022C90
-_08056D4C: .4byte 0x02023D28
+_08056D4C: .4byte gBattleMons
 _08056D50:
 	movs r0, #1
 	bl GetBattlerAtPosition
@@ -272,7 +272,7 @@ _08056D5A:
 	bl AdjustFriendship
 	b _08056DDE
 	.align 2, 0
-_08056D9C: .4byte 0x02023D28
+_08056D9C: .4byte gBattleMons
 _08056DA0: .4byte gBattlerPartyIndexes
 _08056DA4: .4byte 0x02024190
 _08056DA8:
@@ -452,7 +452,7 @@ _08056EAA:
 	mov r8, r0
 	b _08056F82
 	.align 2, 0
-_08056EFC: .4byte 0x02023D28
+_08056EFC: .4byte gBattleMons
 _08056F00: .4byte 0xF7FFFFFF
 _08056F04: .4byte 0x02023EB8
 _08056F08: .4byte BattleScript_MoveUsedWokeUp
@@ -498,7 +498,7 @@ _08056F32:
 	mov r8, r1
 	b _08056F82
 	.align 2, 0
-_08056F58: .4byte 0x02023D28
+_08056F58: .4byte gBattleMons
 _08056F5C: .4byte 0x02023EB8
 _08056F60: .4byte BattleScript_MoveUsedIsAsleep
 _08056F64:
@@ -555,7 +555,7 @@ _08056FA0:
 	str r0, [r1]
 	b _08056FFC
 	.align 2, 0
-_08056FD8: .4byte 0x02023D28
+_08056FD8: .4byte gBattleMons
 _08056FDC: .4byte 0x02023EB8
 _08056FE0: .4byte BattleScript_MoveUsedIsFrozen
 _08056FE4:
@@ -621,6 +621,6 @@ _08057054: .4byte 0x02023EB8
 _08057058: .4byte BattleScript_MoveUsedUnfroze
 _0805705C: .4byte 0x02023FD6
 _08057060: .4byte gActiveBattler
-_08057064: .4byte 0x02023D74
+_08057064: .4byte gBattleMons + 0x4C
 	thumb_func_end BattlePalace_TryEscapeStatus
 

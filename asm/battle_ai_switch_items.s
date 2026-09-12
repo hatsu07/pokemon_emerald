@@ -148,7 +148,7 @@ _080628CC:
 	.align 2, 0
 _080628F4: .4byte 0x02022C90
 _080628F8: .4byte gActiveBattler
-_080628FC: .4byte 0x02023D28
+_080628FC: .4byte gBattleMons
 _08062900: .4byte 0x00808000
 _08062904:
 	movs r4, #3
@@ -296,7 +296,7 @@ _08062A24: .4byte 0x020243E8
 _08062A28: .4byte 0x02024190
 _08062A2C: .4byte gBattlerPartyIndexes
 _08062A30: .4byte gActiveBattler
-_08062A34: .4byte 0x02023D28
+_08062A34: .4byte gBattleMons
 	thumb_func_end ShouldSwitchIfWonderGuard
 
 	thumb_func_start FindMonThatAbsorbsOpponentsMove
@@ -457,7 +457,7 @@ _08062B5A:
 	movs r0, #3
 	b _08062BB4
 	.align 2, 0
-_08062B74: .4byte 0x02023D28
+_08062B74: .4byte gBattleMons
 _08062B78: .4byte 0x02022C90
 _08062B7C: .4byte 0x00808000
 _08062B80:
@@ -653,7 +653,7 @@ _08062CEA:
 	ldrb r0, [r5]
 	b _08062D74
 	.align 2, 0
-_08062CFC: .4byte 0x02023D28
+_08062CFC: .4byte gBattleMons
 _08062D00: .4byte gActiveBattler
 _08062D04: .4byte 0x02023EF4
 _08062D08: .4byte 0x0000FFFF
@@ -819,7 +819,7 @@ _08062E3A:
 _08062E48: .4byte gActiveBattler
 _08062E4C: .4byte 0x02023EB4
 _08062E50: .4byte gBitTable
-_08062E54: .4byte 0x02023D28
+_08062E54: .4byte gBattleMons
 _08062E58: .4byte 0x02022C90
 _08062E5C:
 	movs r0, #1
@@ -899,7 +899,7 @@ _08062EE0:
 	.align 2, 0
 _08062EF0: .4byte 0x02023EB4
 _08062EF4: .4byte gBitTable
-_08062EF8: .4byte 0x02023D28
+_08062EF8: .4byte gBattleMons
 _08062EFC: .4byte gActiveBattler
 	thumb_func_end HasSuperEffectiveMoveAgainstOpponents
 
@@ -941,7 +941,7 @@ _08062F3A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08062F40: .4byte 0x02023D28
+_08062F40: .4byte gBattleMons
 _08062F44: .4byte gActiveBattler
 	thumb_func_end AreStatsRaised
 
@@ -1277,7 +1277,7 @@ _080631E4: .4byte gSpeciesInfo
 _080631E8: .4byte 0x02023EF4
 _080631EC: .4byte gActiveBattler
 _080631F0: .4byte 0x02023F14
-_080631F4: .4byte 0x02023D28
+_080631F4: .4byte gBattleMons
 	thumb_func_end FindMonWithFlagsAndSuperEffective
 
 	thumb_func_start ShouldSwitch
@@ -1401,7 +1401,7 @@ _080632A8:
 	ldrb r6, [r4]
 	b _08063316
 	.align 2, 0
-_080632E0: .4byte 0x02023D28
+_080632E0: .4byte gBattleMons
 _080632E4: .4byte gActiveBattler
 _080632E8: .4byte 0x0400E000
 _080632EC: .4byte 0x02023F50
@@ -2127,7 +2127,7 @@ _080638A8: .4byte gBitTable
 _080638AC: .4byte gBattlerPartyIndexes
 _080638B0: .4byte 0x02024140
 _080638B4: .4byte gSpeciesInfo
-_080638B8: .4byte 0x02023D28
+_080638B8: .4byte gBattleMons
 _080638BC:
 	mov r4, r8
 	ldr r0, [r4]
@@ -2595,7 +2595,7 @@ _08063C4A:
 	movs r7, #1
 	b _08063F0C
 	.align 2, 0
-_08063C50: .4byte 0x02023D28
+_08063C50: .4byte gBattleMons
 _08063C54: .4byte gActiveBattler
 .LShouldUseItem_Case1:
 	mov r0, sb
@@ -2633,7 +2633,7 @@ _08063C80:
 _08063C96:
 	b _08063C4A
 	.align 2, 0
-_08063C98: .4byte 0x02023D28
+_08063C98: .4byte gBattleMons
 _08063C9C: .4byte gActiveBattler
 .LShouldUseItem_Case2:
 	ldr r3, _08063DEC
@@ -2812,7 +2812,7 @@ _08063DDA:
 	.align 2, 0
 _08063DEC: .4byte gActiveBattler
 _08063DF0: .4byte 0x02024140
-_08063DF4: .4byte 0x02023D28
+_08063DF4: .4byte gBattleMons
 .LShouldUseItem_Case3:
 	ldr r4, _08063ECC
 	ldrb r0, [r4]

@@ -5862,7 +5862,7 @@ _08164D88: .4byte 0x020243E8
 _08164D8C: .4byte 0x00000BD6
 _08164D90: .4byte 0x02024190
 _08164D94: .4byte 0x00000BD4
-_08164D98: .4byte 0x02023D58
+_08164D98: .4byte gBattleMons + 0x30
 _08164D9C: .4byte 0x02023FDE
 _08164DA0: .4byte 0x00000D06
 	thumb_func_end SetTowerInterviewData

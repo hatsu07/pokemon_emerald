@@ -2890,7 +2890,7 @@ _08033B58: .4byte 0x02024118
 _08033B5C: .4byte 0x02024140
 _08033B60: .4byte 0x02023EB3
 _08033B64: .4byte gBattleMoves
-_08033B68: .4byte 0x02023D28
+_08033B68: .4byte gBattleMons
 _08033B6C: .4byte gBattleTextBuff1
 _08033B70: .4byte gBattleTextBuff2
 	thumb_func_end BtlController_EmitPrintString
@@ -2986,7 +2986,7 @@ _08033C20: .4byte 0x02023EAC
 _08033C24: .4byte 0x02023EAE
 _08033C28: .4byte 0x02024118
 _08033C2C: .4byte 0x02024140
-_08033C30: .4byte 0x02023D28
+_08033C30: .4byte gBattleMons
 _08033C34: .4byte gBattleTextBuff1
 _08033C38: .4byte gBattleTextBuff2
 	thumb_func_end BtlController_EmitPrintSelectionString

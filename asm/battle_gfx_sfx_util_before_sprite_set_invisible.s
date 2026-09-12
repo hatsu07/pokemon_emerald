@@ -311,7 +311,7 @@ _0805CF82:
 	b _0805CFF0
 	.align 2, 0
 _0805CF8C: .4byte gActiveBattler
-_0805CF90: .4byte 0x02023D70
+_0805CF90: .4byte gBattleMons + 0x48
 _0805CF94: .4byte gBattleGfxSfxUtilData_082ECE18
 _0805CF98: .4byte gBitTable
 _0805CF9C: .4byte 0x02024140
@@ -641,7 +641,7 @@ _0805D25A:
 	adds r0, r0, r1
 	b _0805D31E
 	.align 2, 0
-_0805D294: .4byte 0x02023D28
+_0805D294: .4byte gBattleMons
 _0805D298: .4byte gActiveBattler
 _0805D29C:
 	ldr r4, _0805D2C8

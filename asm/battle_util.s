@@ -114,7 +114,7 @@ PressurePPLose: @ 0x0803F0C0
 	adds r1, r0, r1
 	b _0803F0FC
 	.align 2, 0
-_0803F0F0: .4byte 0x02023D28
+_0803F0F0: .4byte gBattleMons
 _0803F0F4:
 	adds r1, #2
 	adds r3, #1
@@ -341,7 +341,7 @@ _0803F298:
 	bx r0
 	.align 2, 0
 _0803F2A8: .4byte gBattlersCount
-_0803F2AC: .4byte 0x02023D28
+_0803F2AC: .4byte gBattleMons
 _0803F2B0: .4byte 0x02023F60
 _0803F2B4: .4byte gBitTable
 _0803F2B8: .4byte gActiveBattler
@@ -478,9 +478,9 @@ _0803F3A2:
 	bx r0
 	.align 2, 0
 _0803F3B4: .4byte gBattlersCount
-_0803F3B8: .4byte 0x02023D28
-_0803F3BC: .4byte 0x02023D34
-_0803F3C0: .4byte 0x02023D4C
+_0803F3B8: .4byte gBattleMons
+_0803F3BC: .4byte gBattleMons + 0xC
+_0803F3C0: .4byte gBattleMons + 0x24
 _0803F3C4: .4byte 0x02023F60
 _0803F3C8: .4byte gBitTable
 _0803F3CC: .4byte gActiveBattler
@@ -671,7 +671,7 @@ CancelMultiTurnMoves: @ 0x0803F4E0
 	strb r0, [r1, #0x10]
 	bx lr
 	.align 2, 0
-_0803F530: .4byte 0x02023D28
+_0803F530: .4byte gBattleMons
 _0803F534: .4byte 0xFFFFEFFF
 _0803F538: .4byte 0xFFFFF3FF
 _0803F53C: .4byte 0xFFFFFCFF
@@ -1059,7 +1059,7 @@ TrySetCantSelectMoveBattleScript: @ 0x0803F78C
 	strb r0, [r1, #2]
 	b _0803F846
 	.align 2, 0
-_0803F80C: .4byte 0x02023D28
+_0803F80C: .4byte gBattleMons
 _0803F810: .4byte gBattleBufferB
 _0803F814: .4byte gActiveBattler
 _0803F818: .4byte 0x02024140
@@ -1124,7 +1124,7 @@ _0803F846:
 _0803F89C: .4byte 0x02023EC4
 _0803F8A0: .4byte BattleScript_SelectingDisabledMove
 _0803F8A4: .4byte 0x02023EEC
-_0803F8A8: .4byte 0x02023D28
+_0803F8A8: .4byte gBattleMons
 _0803F8AC: .4byte 0x02022C90
 _0803F8B0: .4byte 0x02023ED4
 _0803F8B4: .4byte BattleScript_SelectingTormentedMoveInPalace
@@ -1274,7 +1274,7 @@ _0803F9CE:
 	.align 2, 0
 _0803F9F0: .4byte 0x02023EC4
 _0803F9F4: .4byte BattleScript_SelectingImprisonedMove
-_0803F9F8: .4byte 0x02023D28
+_0803F9F8: .4byte gBattleMons
 _0803F9FC: .4byte gActiveBattler
 _0803FA00: .4byte 0x020240A8
 _0803FA04:
@@ -1330,7 +1330,7 @@ _0803FA0E:
 	.align 2, 0
 _0803FA68: .4byte 0x02023EB3
 _0803FA6C: .4byte gActiveBattler
-_0803FA70: .4byte 0x02023D28
+_0803FA70: .4byte gBattleMons
 _0803FA74: .4byte 0x0000FFFF
 _0803FA78: .4byte 0x02023E8E
 _0803FA7C: .4byte 0x02023EAC
@@ -1440,7 +1440,7 @@ CheckMoveLimitations: @ 0x0803FB0C
 	b _0803FB6E
 	.align 2, 0
 _0803FB50: .4byte 0x02024140
-_0803FB54: .4byte 0x02023D28
+_0803FB54: .4byte gBattleMons
 _0803FB58: .4byte 0x020240A8
 _0803FB5C:
 	ldrh r0, [r1, #0x2e]
@@ -1653,8 +1653,8 @@ _0803FCD6:
 	.align 2, 0
 _0803FCE8: .4byte 0x02023EB3
 _0803FCEC: .4byte 0x02023F60
-_0803FCF0: .4byte 0x02023D28
-_0803FCF4: .4byte 0x02023D34
+_0803FCF0: .4byte gBattleMons
+_0803FCF4: .4byte gBattleMons + 0xC
 _0803FCF8: .4byte gBitTable
 _0803FCFC: .4byte 0x02023EEC
 _0803FD00: .4byte gBattleMoves
@@ -1796,7 +1796,7 @@ _0803FDF4:
 	bx r1
 	.align 2, 0
 _0803FE04: .4byte gBattlersCount
-_0803FE08: .4byte 0x02023D34
+_0803FE08: .4byte gBattleMons + 0xC
 _0803FE0C: .4byte 0x02023F50
 	thumb_func_end GetImprisonedMovesCount
 
@@ -2451,7 +2451,7 @@ _0804033C: .4byte gBattlersCount
 _08040340: .4byte gActiveBattler
 _08040344: .4byte gBattlerByTurnOrder
 _08040348: .4byte 0x02024074
-_0804034C: .4byte 0x02023D28
+_0804034C: .4byte gBattleMons
 _08040350: .4byte 0x02023EB0
 _08040354: .4byte BattleScript_WishComesTrue
 _08040358: .4byte 0x02024140
@@ -2850,7 +2850,7 @@ _0804069C:
 	bl _08040F10
 	.align 2, 0
 _080406A8: .4byte 0x02023F50
-_080406AC: .4byte 0x02023D28
+_080406AC: .4byte gBattleMons
 _080406B0: .4byte 0x02023E94
 _080406B4: .4byte BattleScript_IngrainTurnHeal
 .LDoBattlerEndTurnEffects_Case1:
@@ -2943,7 +2943,7 @@ _0804075E:
 	b _08040F10
 	.align 2, 0
 _0804076C: .4byte 0x02023F50
-_08040770: .4byte 0x02023D28
+_08040770: .4byte gBattleMons
 _08040774: .4byte 0x02023EB0
 _08040778: .4byte 0x02023E94
 _0804077C: .4byte 0x02024118
@@ -2982,7 +2982,7 @@ _080407BA:
 	ldr r0, _080407C8
 	b _08040F10
 	.align 2, 0
-_080407C0: .4byte 0x02023D28
+_080407C0: .4byte gBattleMons
 _080407C4: .4byte 0x02023E94
 _080407C8: .4byte BattleScript_PoisonTurnDmg
 .LDoBattlerEndTurnEffects_Case5:
@@ -3048,7 +3048,7 @@ _08040824:
 	ldr r0, _08040848
 	b _08040F10
 	.align 2, 0
-_08040840: .4byte 0x02023D28
+_08040840: .4byte gBattleMons
 _08040844: .4byte 0x02023E94
 _08040848: .4byte BattleScript_PoisonTurnDmg
 .LDoBattlerEndTurnEffects_Case6:
@@ -3085,7 +3085,7 @@ _08040882:
 	ldr r0, _08040890
 	b _08040F10
 	.align 2, 0
-_08040888: .4byte 0x02023D28
+_08040888: .4byte gBattleMons
 _0804088C: .4byte 0x02023E94
 _08040890: .4byte BattleScript_BurnTurnDmg
 .LDoBattlerEndTurnEffects_Case7:
@@ -3130,7 +3130,7 @@ _080408DA:
 	ldr r0, _080408E8
 	b _08040F10
 	.align 2, 0
-_080408E0: .4byte 0x02023D28
+_080408E0: .4byte gBattleMons
 _080408E4: .4byte 0x02023E94
 _080408E8: .4byte BattleScript_NightmareTurnDmg
 _080408EC:
@@ -3175,7 +3175,7 @@ _08040930:
 	ldr r0, _0804093C
 	b _08040F10
 	.align 2, 0
-_08040934: .4byte 0x02023D28
+_08040934: .4byte gBattleMons
 _08040938: .4byte 0x02023E94
 _0804093C: .4byte BattleScript_CurseTurnDmg
 .LDoBattlerEndTurnEffects_Case9:
@@ -3261,7 +3261,7 @@ _08040970:
 	str r0, [r2]
 	b _08040A2C
 	.align 2, 0
-_080409E0: .4byte 0x02023D28
+_080409E0: .4byte gBattleMons
 _080409E4: .4byte 0xFFFFE000
 _080409E8: .4byte 0x02024118
 _080409EC: .4byte 0x02024140
@@ -3408,7 +3408,7 @@ _08040B08:
 	mov sb, r3
 	b _08040F58
 	.align 2, 0
-_08040B1C: .4byte 0x02023D28
+_08040B1C: .4byte gBattleMons
 _08040B20: .4byte 0x02023EAF
 _08040B24: .4byte gBattlersCount
 _08040B28:
@@ -3440,7 +3440,7 @@ _08040B28:
 	b _08040BA0
 	.align 2, 0
 _08040B60: .4byte gActiveBattler
-_08040B64: .4byte 0x02023D28
+_08040B64: .4byte gBattleMons
 _08040B68: .4byte 0x02023FD6
 _08040B6C:
 	ldrb r3, [r5]
@@ -3512,7 +3512,7 @@ _08040BDA:
 	bl CancelMultiTurnMoves
 	b _08040F1E
 	.align 2, 0
-_08040BF4: .4byte 0x02023D28
+_08040BF4: .4byte gBattleMons
 _08040BF8: .4byte 0xFFFFFC00
 _08040BFC:
 	ldrb r0, [r6]
@@ -3636,7 +3636,7 @@ _08040CBA:
 	b _08040F1E
 	.align 2, 0
 _08040CE4: .4byte 0x02023F60
-_08040CE8: .4byte 0x02023D28
+_08040CE8: .4byte gBattleMons
 _08040CEC:
 	ldrb r0, [r6]
 	lsls r2, r0, #3
@@ -3711,7 +3711,7 @@ _08040D3E:
 	b _08040F1E
 	.align 2, 0
 _08040D74: .4byte 0x02023F60
-_08040D78: .4byte 0x02023D28
+_08040D78: .4byte gBattleMons
 _08040D7C:
 	lsrs r1, r4, #0x1c
 	subs r1, #1
@@ -3932,7 +3932,7 @@ _08040F22:
 	.align 2, 0
 _08040F2C: .4byte 0x02023F50
 _08040F30: .4byte 0xFFFFF800
-_08040F34: .4byte 0x02023D28
+_08040F34: .4byte gBattleMons
 _08040F38: .4byte 0x02023EB2
 _08040F3C: .4byte BattleScript_YawnMakesAsleep
 _08040F40: .4byte 0x02024140
@@ -4109,7 +4109,7 @@ _08041062:
 	b _080410A2
 	.align 2, 0
 _08041090: .4byte 0x02024074
-_08041094: .4byte 0x02023D28
+_08041094: .4byte gBattleMons
 _08041098: .4byte 0x02023FD6
 _0804109C:
 	ldr r1, _0804113C
@@ -4338,7 +4338,7 @@ _080411FC:
 	.align 2, 0
 _08041270: .4byte 0x02023F50
 _08041274: .4byte 0x02023E94
-_08041278: .4byte 0x02023D28
+_08041278: .4byte gBattleMons
 _0804127C: .4byte 0x02023EB8
 _08041280: .4byte BattleScript_PerishSongTakesLife
 _08041284:
@@ -4433,7 +4433,7 @@ _08041306:
 	.align 2, 0
 _08041330: .4byte 0x000001A1
 _08041334: .4byte 0x02022C90
-_08041338: .4byte 0x02023D28
+_08041338: .4byte gBattleMons
 _0804133C: .4byte 0x02023EB8
 _08041340: .4byte BattleScript_ArenaDoJudgment
 _08041344: .4byte 0x02024140
@@ -4636,7 +4636,7 @@ _080414C8: .4byte gBitTable
 _080414CC: .4byte 0x02024140
 _080414D0: .4byte 0x02023EB1
 _080414D4: .4byte 0x02023EB0
-_080414D8: .4byte 0x02023D28
+_080414D8: .4byte gBattleMons
 _080414DC: .4byte gBattlerPartyIndexes
 .LHandleFaintedMonActions_Case2:
 	ldr r0, _0804150C
@@ -4725,7 +4725,7 @@ _08041570:
 _08041584: .4byte 0x02023EB1
 _08041588: .4byte 0x02023EB0
 _0804158C: .4byte 0x02024140
-_08041590: .4byte 0x02023D28
+_08041590: .4byte gBattleMons
 _08041594: .4byte gBitTable
 _08041598: .4byte 0x02023EB4
 _0804159C: .4byte gBattlersCount
@@ -4872,7 +4872,7 @@ _08041694:
 	.align 2, 0
 _0804169C: .4byte gBattlersCount
 _080416A0: .4byte 0x02023F18
-_080416A4: .4byte 0x02023D78
+_080416A4: .4byte gBattleMons + 0x50
 _080416A8: .4byte 0xFF7FFFFF
 	thumb_func_end TryClearRageStatuses
 
@@ -4960,7 +4960,7 @@ _080416FC: .4byte .LAtkCanceller_UnableToUseMove_JumpTable
 	adds r1, r0, r2
 	bl _08041FB0
 	.align 2, 0
-_08041770: .4byte 0x02023D28
+_08041770: .4byte gBattleMons
 _08041774: .4byte 0x02023EAF
 _08041778: .4byte 0xFDFFFFFF
 _0804177C: .4byte 0x02023F50
@@ -5019,7 +5019,7 @@ _080417A8:
 	mov sb, r4
 	b _080418AE
 	.align 2, 0
-_080417F0: .4byte 0x02023D28
+_080417F0: .4byte gBattleMons
 _080417F4: .4byte 0x02023EAF
 _080417F8: .4byte 0xF7FFFFFF
 _080417FC: .4byte 0x02023FD6
@@ -5085,7 +5085,7 @@ _08041838:
 	mov sb, r0
 	b _080418AE
 	.align 2, 0
-_08041878: .4byte 0x02023D28
+_08041878: .4byte gBattleMons
 _0804187C: .4byte 0x02023EAF
 _08041880: .4byte 0x02023E8E
 _08041884: .4byte 0x02023EB8
@@ -5165,7 +5165,7 @@ _08041916:
 	str r0, [r2]
 	b _08041968
 	.align 2, 0
-_0804192C: .4byte 0x02023D28
+_0804192C: .4byte gBattleMons
 _08041930: .4byte 0x02023EAF
 _08041934: .4byte gBattleMoves
 _08041938: .4byte 0x02023E8E
@@ -5250,7 +5250,7 @@ _080419BA:
 	strb r0, [r2]
 	b _08041D9E
 	.align 2, 0
-_080419E4: .4byte 0x02023D28
+_080419E4: .4byte gBattleMons
 _080419E8: .4byte 0x02023EAF
 _080419EC: .4byte 0x02023F60
 _080419F0: .4byte 0x02023F24
@@ -5303,7 +5303,7 @@ _08041A50:
 	adds r2, r0, r3
 	b _08041DAA
 	.align 2, 0
-_08041A5C: .4byte 0x02023D28
+_08041A5C: .4byte gBattleMons
 _08041A60: .4byte 0x02023EAF
 _08041A64: .4byte 0xFFBFFFFF
 _08041A68: .4byte 0x02023F60
@@ -5357,7 +5357,7 @@ _08041ACC:
 	adds r2, r0, r7
 	b _08041DAA
 	.align 2, 0
-_08041AD8: .4byte 0x02023D28
+_08041AD8: .4byte gBattleMons
 _08041ADC: .4byte 0x02023EAF
 _08041AE0: .4byte 0x02023FE0
 _08041AE4: .4byte 0x02023EB8
@@ -5560,7 +5560,7 @@ _08041C64: .4byte 0x000001A3
 	bl BattleScriptPushCursor
 	b _08041D06
 	.align 2, 0
-_08041CB0: .4byte 0x02023D28
+_08041CB0: .4byte gBattleMons
 _08041CB4: .4byte 0x02023EAF
 _08041CB8: .4byte 0x02023FD6
 _08041CBC:
@@ -5685,7 +5685,7 @@ _08041DAA:
 	mov r8, r1
 	b .LAtkCanceller_UnableToUseMove_Case14
 	.align 2, 0
-_08041DB4: .4byte 0x02023D28
+_08041DB4: .4byte gBattleMons
 _08041DB8: .4byte 0x02023EAF
 _08041DBC: .4byte 0x02023FE0
 _08041DC0: .4byte 0x02023EB8
@@ -5719,7 +5719,7 @@ _08041DD0: .4byte 0x000001A3
 	bl BattleScriptPushCursor
 	b _08041E40
 	.align 2, 0
-_08041E0C: .4byte 0x02023D28
+_08041E0C: .4byte gBattleMons
 _08041E10: .4byte 0x02023EAF
 _08041E14: .4byte 0x02024118
 _08041E18:
@@ -5793,7 +5793,7 @@ _08041E70: .4byte 0x000001A3
 	ldr r0, _08041EBC
 	b _08041F40
 	.align 2, 0
-_08041EAC: .4byte 0x02023D28
+_08041EAC: .4byte gBattleMons
 _08041EB0: .4byte 0x02023EAF
 _08041EB4: .4byte 0xFFFFFF00
 _08041EB8: .4byte 0x02023EB8
@@ -5959,7 +5959,7 @@ _08041FF4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08042008: .4byte 0x02023D28
+_08042008: .4byte gBattleMons
 _0804200C: .4byte 0x02023EAF
 _08042010: .4byte gBattleMoves
 _08042014: .4byte 0x02023E8E
@@ -5969,7 +5969,7 @@ _08042020: .4byte 0x02023FD6
 _08042024: .4byte 0x02024140
 _08042028: .4byte 0x000001A3
 _0804202C: .4byte gActiveBattler
-_08042030: .4byte 0x02023D74
+_08042030: .4byte gBattleMons + 0x4C
 	thumb_func_end AtkCanceller_UnableToUseMove
 
 	thumb_func_start HasNoMonsToSwitch
@@ -6385,7 +6385,7 @@ _0804234E:
 	movs r0, #1
 	b _08042458
 	.align 2, 0
-_0804236C: .4byte 0x02023D28
+_0804236C: .4byte gBattleMons
 _08042370: .4byte 0x00000181
 _08042374:
 	movs r0, #0
@@ -6513,7 +6513,7 @@ _08042458:
 	bx r1
 	.align 2, 0
 _08042460: .4byte 0x02024070
-_08042464: .4byte 0x02023D28
+_08042464: .4byte gBattleMons
 	thumb_func_end CastformDataTypeChange
 
 	thumb_func_start AbilityBattleEffects
@@ -6678,7 +6678,7 @@ _080425AE:
 	b _080425C4
 	.align 2, 0
 _080425B8: .4byte 0x02023EAE
-_080425BC: .4byte 0x02023D28
+_080425BC: .4byte gBattleMons
 _080425C0:
 	ldr r0, _080425D8
 	ldrh r5, [r0]
@@ -7095,7 +7095,7 @@ _08042932:
 _08042948:
 	bl _0804405E
 	.align 2, 0
-_0804294C: .4byte 0x02023D28
+_0804294C: .4byte gBattleMons
 _08042950: .4byte 0x02023EAF
 _08042954:
 	cmp r5, #0x36
@@ -7384,7 +7384,7 @@ _08042BA2:
 	.align 2, 0
 _08042BB0: .4byte sSoundMovesTable
 _08042BB4: .4byte 0x0000FFFF
-_08042BB8: .4byte 0x02023D28
+_08042BB8: .4byte gBattleMons
 _08042BBC: .4byte 0x02023EAF
 _08042BC0: .4byte 0x02023F24
 _08042BC4: .4byte 0x02023EB8
@@ -7535,7 +7535,7 @@ _08042C9C:
 	ldr r0, _08042D04
 	b _08042D0C
 	.align 2, 0
-_08042CEC: .4byte 0x02023D28
+_08042CEC: .4byte gBattleMons
 _08042CF0: .4byte 0x0202414C
 _08042CF4: .4byte 0x02023FD6
 _08042CF8: .4byte 0x02023FE0
@@ -7621,7 +7621,7 @@ _08042D70:
 	.align 2, 0
 _08042DA0: .4byte 0x02023EB8
 _08042DA4: .4byte BattleScript_FlashFireBoost_PPLoss
-_08042DA8: .4byte 0x02023D28
+_08042DA8: .4byte gBattleMons
 _08042DAC: .4byte 0x02023FE0
 _08042DB0: .4byte 0x02023EAF
 _08042DB4: .4byte BattleScript_MonMadeMoveUseless
@@ -7800,7 +7800,7 @@ _08042F70: .4byte 0x02023F20
 _08042F74: .4byte gBattleMoves
 _08042F78: .4byte 0x02024020
 _08042F7C: .4byte 0x02023EB0
-_08042F80: .4byte 0x02023D28
+_08042F80: .4byte gBattleMons
 _08042F84: .4byte gBattleTextBuff1
 _08042F88: .4byte 0x02023EB8
 _08042F8C: .4byte BattleScript_ColorChangeActivates
@@ -7881,7 +7881,7 @@ _08043018:
 	bl _08044010
 	.align 2, 0
 _08043028: .4byte 0x02023F20
-_0804302C: .4byte 0x02023D28
+_0804302C: .4byte gBattleMons
 _08043030: .4byte 0x02023EAF
 _08043034: .4byte 0x02023FE0
 _08043038: .4byte 0x02024020
@@ -7992,7 +7992,7 @@ _080430FC:
 	bl _08044010
 	.align 2, 0
 _0804311C: .4byte 0x02023F20
-_08043120: .4byte 0x02023D28
+_08043120: .4byte gBattleMons
 _08043124: .4byte 0x02023EAF
 _08043128: .4byte 0x02023FE0
 _0804312C: .4byte 0x02024020
@@ -8089,7 +8089,7 @@ _080431D8:
 	bl _08044010
 	.align 2, 0
 _080431F8: .4byte 0x02023F20
-_080431FC: .4byte 0x02023D28
+_080431FC: .4byte gBattleMons
 _08043200: .4byte 0x02023EAF
 _08043204: .4byte 0x02023FE0
 _08043208: .4byte 0x02024020
@@ -8186,7 +8186,7 @@ _080432B4:
 	bl _08044010
 	.align 2, 0
 _080432D4: .4byte 0x02023F20
-_080432D8: .4byte 0x02023D28
+_080432D8: .4byte gBattleMons
 _080432DC: .4byte 0x02023EAF
 _080432E0: .4byte 0x02023FE0
 _080432E4: .4byte 0x02024020
@@ -8283,7 +8283,7 @@ _08043390:
 	bl _08044010
 	.align 2, 0
 _080433B0: .4byte 0x02023F20
-_080433B4: .4byte 0x02023D28
+_080433B4: .4byte gBattleMons
 _080433B8: .4byte 0x02023EAF
 _080433BC: .4byte 0x02023FE0
 _080433C0: .4byte gBattleMoves
@@ -8450,7 +8450,7 @@ _080434F6:
 	bl _08044010
 	.align 2, 0
 _08043520: .4byte 0x02023F20
-_08043524: .4byte 0x02023D28
+_08043524: .4byte gBattleMons
 _08043528: .4byte 0x02023EAF
 _0804352C: .4byte 0x02023FE0
 _08043530: .4byte gBattleMoves
@@ -8489,7 +8489,7 @@ _08043572:
 	mov pc, r0
 	.align 2, 0
 _0804357C: .4byte gBattlersCount
-_08043580: .4byte 0x02023D28
+_08043580: .4byte gBattleMons
 _08043584: .4byte .LAbilityBattleEffects_JumpTable4
 .LAbilityBattleEffects_JumpTable4: @ jump table
 	.4byte _080436EC @ case 0
@@ -8746,7 +8746,7 @@ _080437FC:
 	movs r0, #0
 	b _0804383A
 	.align 2, 0
-_0804380C: .4byte 0x02023D28
+_0804380C: .4byte gBattleMons
 _08043810:
 	ldr r1, _08043824
 	movs r0, #0x58
@@ -8759,7 +8759,7 @@ _08043810:
 	rsbs r1, r1, #0
 	b _08043838
 	.align 2, 0
-_08043824: .4byte 0x02023D28
+_08043824: .4byte gBattleMons
 _08043828:
 	ldr r1, _08043874
 	movs r0, #0x58
@@ -8798,13 +8798,13 @@ _0804383C:
 	bl MarkBattlerForControllerExec
 	bl _0804407A
 	.align 2, 0
-_08043874: .4byte 0x02023D28
+_08043874: .4byte gBattleMons
 _08043878: .4byte 0xFFF0FFFF
 _0804387C: .4byte 0x02023EB8
 _08043880: .4byte BattleScript_AbilityCuredStatus
 _08043884: .4byte 0x02024118
 _08043888: .4byte gActiveBattler
-_0804388C: .4byte 0x02023D74
+_0804388C: .4byte gBattleMons + 0x4C
 _08043890:
 	mov r0, sl
 	adds r0, #1
@@ -8861,7 +8861,7 @@ _080438E0:
 	b _0804405E
 	.align 2, 0
 _080438F4: .4byte gBattlersCount
-_080438F8: .4byte 0x02023D28
+_080438F8: .4byte gBattleMons
 _080438FC:
 	ldrb r0, [r7]
 	cmp r0, #0x1c
@@ -9020,7 +9020,7 @@ _08043A2E:
 	b _0804405E
 	.align 2, 0
 _08043A3C: .4byte gBattlersCount
-_08043A40: .4byte 0x02023D28
+_08043A40: .4byte gBattleMons
 _08043A44: .4byte 0x02023F50
 .LAbilityBattleEffects_Case11:
 	movs r4, #0
@@ -9135,7 +9135,7 @@ _08043AB4:
 	.align 2, 0
 _08043B24: .4byte gBattlersCount
 _08043B28: .4byte gActiveBattler
-_08043B2C: .4byte 0x02023D28
+_08043B2C: .4byte gBattleMons
 _08043B30: .4byte 0x02023F50
 _08043B34: .4byte 0x02022C90
 _08043B38: .4byte 0x02023EAE
@@ -9172,7 +9172,7 @@ _08043B3C:
 	ldrb r0, [r0]
 	b _08043BE8
 	.align 2, 0
-_08043B7C: .4byte 0x02023D28
+_08043B7C: .4byte gBattleMons
 _08043B80:
 	ldr r3, _08043BC0
 	movs r2, #0x58
@@ -9206,7 +9206,7 @@ _08043B80:
 	ldrb r0, [r0]
 	b _08043BE8
 	.align 2, 0
-_08043BC0: .4byte 0x02023D28
+_08043BC0: .4byte gBattleMons
 _08043BC4:
 	mov r2, r8
 	strb r6, [r2]
@@ -9256,7 +9256,7 @@ _08043BFE:
 _08043C16:
 	b _0804405E
 	.align 2, 0
-_08043C18: .4byte 0x02023D28
+_08043C18: .4byte gBattleMons
 _08043C1C: .4byte 0x02023EAE
 _08043C20: .4byte gBattlersCount
 _08043C24:
@@ -9292,7 +9292,7 @@ _08043C4E:
 	b _0804405E
 	.align 2, 0
 _08043C5C: .4byte gBattlersCount
-_08043C60: .4byte 0x02023D28
+_08043C60: .4byte gBattleMons
 _08043C64: .4byte 0x02023F50
 .LAbilityBattleEffects_Case12:
 	mov r0, sl
@@ -9337,7 +9337,7 @@ _08043CAA:
 	b _0804405E
 	.align 2, 0
 _08043CB8: .4byte gBattlersCount
-_08043CBC: .4byte 0x02023D28
+_08043CBC: .4byte gBattleMons
 _08043CC0: .4byte 0x02023EAE
 _08043CC4:
 	mov r0, sl
@@ -9382,7 +9382,7 @@ _08043D06:
 	b _0804405E
 	.align 2, 0
 _08043D14: .4byte gBattlersCount
-_08043D18: .4byte 0x02023D28
+_08043D18: .4byte gBattleMons
 _08043D1C: .4byte 0x02023EAE
 .LAbilityBattleEffects_Case14:
 	ldrb r0, [r7]
@@ -9402,7 +9402,7 @@ _08043D38:
 	b _08043DB4
 	.align 2, 0
 _08043D3C: .4byte gBattlersCount
-_08043D40: .4byte 0x02023D28
+_08043D40: .4byte gBattleMons
 _08043D44:
 	movs r4, #0
 	ldr r0, _08043D74
@@ -9521,7 +9521,7 @@ _08043E0C:
 	b _0804405E
 	.align 2, 0
 _08043E14: .4byte gBattlersCount
-_08043E18: .4byte 0x02023D28
+_08043E18: .4byte gBattleMons
 _08043E1C:
 	movs r4, #0
 	ldr r0, _08043E54
@@ -9556,7 +9556,7 @@ _08043E4C:
 	b _0804405E
 	.align 2, 0
 _08043E54: .4byte gBattlersCount
-_08043E58: .4byte 0x02023D28
+_08043E58: .4byte gBattleMons
 _08043E5C: .4byte 0x02023EAE
 .LAbilityBattleEffects_Case16:
 	mov r0, sl
@@ -9602,7 +9602,7 @@ _08043EA4:
 	b _0804405E
 	.align 2, 0
 _08043EB0: .4byte gBattlersCount
-_08043EB4: .4byte 0x02023D28
+_08043EB4: .4byte gBattleMons
 _08043EB8: .4byte 0x02023EAE
 .LAbilityBattleEffects_Case17:
 	mov r0, sl
@@ -9648,7 +9648,7 @@ _08043F00:
 	b _0804405E
 	.align 2, 0
 _08043F0C: .4byte gBattlersCount
-_08043F10: .4byte 0x02023D28
+_08043F10: .4byte gBattleMons
 _08043F14: .4byte 0x02023EAE
 
 	.LAbilityBattleEffects_08043F18: @ 0x08043F18
@@ -9828,7 +9828,7 @@ _0804407A:
 	bx r1
 	.align 2, 0
 _0804408C: .4byte gBattlersCount
-_08044090: .4byte 0x02023D28
+_08044090: .4byte gBattleMons
 _08044094: .4byte 0x02023EAE
 	thumb_func_end AbilityBattleEffects
 
@@ -9939,7 +9939,7 @@ ItemBattleEffects: @ 0x0804411C
 	b _08044188
 	.align 2, 0
 _08044168: .4byte 0x02023EAC
-_0804416C: .4byte 0x02023D28
+_0804416C: .4byte gBattleMons
 _08044170: .4byte 0x020240A8
 _08044174:
 	ldrh r0, [r4]
@@ -9972,7 +9972,7 @@ _08044188:
 	ldrb r0, [r0, #0x1a]
 	b _080441D2
 	.align 2, 0
-_080441B0: .4byte 0x02023D28
+_080441B0: .4byte gBattleMons
 _080441B4: .4byte 0x02023EAF
 _080441B8: .4byte 0x020240A8
 _080441BC:
@@ -10012,7 +10012,7 @@ _080441FC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08044208: .4byte 0x02023D28
+_08044208: .4byte gBattleMons
 _0804420C: .4byte 0x02023EB0
 _08044210: .4byte .LItemBattleEffects_JumpTable1
 .LItemBattleEffects_JumpTable1: @ jump table
@@ -10088,7 +10088,7 @@ _08044294:
 	bl BattleScriptExecute
 	bl .LItemBattleEffects_Case2
 	.align 2, 0
-_080442B0: .4byte 0x02023D28
+_080442B0: .4byte gBattleMons
 _080442B4: .4byte 0x02024118
 _080442B8: .4byte 0x02023EB3
 _080442BC: .4byte gActiveBattler
@@ -10116,7 +10116,7 @@ _080442E6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080442F0: .4byte 0x02023D28
+_080442F0: .4byte gBattleMons
 _080442F4: .4byte .LItemBattleEffects_JumpTable2
 .LItemBattleEffects_JumpTable2: @ jump table
 	.4byte _080443A4 @ case 0
@@ -10365,7 +10365,7 @@ _0804452A:
 	bl BattleScriptExecute
 	bl .LItemBattleEffects_Case21_23_24_25_26_28_29_30_31_32_33_34_35_36_37_38_39_40_41
 	.align 2, 0
-_08044544: .4byte 0x02023D28
+_08044544: .4byte gBattleMons
 _08044548: .4byte 0x02024118
 _0804454C: .4byte 0x02023EB3
 _08044550: .4byte gActiveBattler
@@ -11156,7 +11156,7 @@ _08044AFC:
 	str r0, [sp, #0xc]
 	b _08044E1E
 	.align 2, 0
-_08044B6C: .4byte 0x02023D40
+_08044B6C: .4byte gBattleMons + 0x18
 _08044B70: .4byte gBattleTextBuff1
 _08044B74: .4byte gBattleTextBuff2
 _08044B78: .4byte 0x02023EB2
@@ -11458,7 +11458,7 @@ _08044DCA:
 	b _08044E1E
 	.align 2, 0
 _08044DD4: .4byte 0x02023FD6
-_08044DD8: .4byte 0x02023D28
+_08044DD8: .4byte gBattleMons
 _08044DDC: .4byte BattleScript_BerryCureChosenStatusEnd2
 .LItemBattleEffects_Case27:
 	movs r0, #0x58
@@ -11562,7 +11562,7 @@ _08044EA2:
 	strb r0, [r1]
 	b .LItemBattleEffects_Case2
 	.align 2, 0
-_08044EB4: .4byte 0x02023D28
+_08044EB4: .4byte gBattleMons
 _08044EB8: .4byte 0x02023F60
 _08044EBC: .4byte gBitTable
 _08044EC0:
@@ -11594,7 +11594,7 @@ _08044ECC:
 	.align 2, 0
 _08044EF0: .4byte gBattlersCount
 _08044EF4: .4byte 0x02023EAC
-_08044EF8: .4byte 0x02023D28
+_08044EF8: .4byte gBattleMons
 _08044EFC: .4byte 0x020240A8
 _08044F00:
 	ldrh r0, [r4]
@@ -11669,7 +11669,7 @@ _08044FAA:
 	str r0, [sp, #0xc]
 	b _080452BA
 	.align 2, 0
-_08044FC4: .4byte 0x02023D28
+_08044FC4: .4byte gBattleMons
 _08044FC8: .4byte 0x02023EB8
 _08044FCC: .4byte BattleScript_BerryCureParRet
 _08044FD0:
@@ -11696,7 +11696,7 @@ _08044FE6:
 	str r1, [sp, #0xc]
 	b _080452BA
 	.align 2, 0
-_08044FFC: .4byte 0x02023D28
+_08044FFC: .4byte gBattleMons
 _08045000: .4byte 0xFFFFF077
 _08045004: .4byte 0x02023EB8
 _08045008: .4byte BattleScript_BerryCurePsnRet
@@ -11725,7 +11725,7 @@ _08045022:
 	str r2, [sp, #0xc]
 	b _080452BA
 	.align 2, 0
-_0804503C: .4byte 0x02023D28
+_0804503C: .4byte gBattleMons
 _08045040: .4byte 0x02023EB8
 _08045044: .4byte BattleScript_BerryCureBrnRet
 _08045048:
@@ -11753,7 +11753,7 @@ _0804505E:
 	str r3, [sp, #0xc]
 	b _080452BA
 	.align 2, 0
-_08045078: .4byte 0x02023D28
+_08045078: .4byte gBattleMons
 _0804507C: .4byte 0x02023EB8
 _08045080: .4byte BattleScript_BerryCureFrzRet
 _08045084:
@@ -11786,7 +11786,7 @@ _0804509E:
 	ldr r0, _080450C8
 	b _0804521C
 	.align 2, 0
-_080450BC: .4byte 0x02023D28
+_080450BC: .4byte gBattleMons
 _080450C0: .4byte 0xF7FFFFFF
 _080450C4: .4byte 0x02023EB8
 _080450C8: .4byte BattleScript_BerryCureSlpRet
@@ -11815,7 +11815,7 @@ _080450E2:
 	str r0, [sp, #0xc]
 	b _080452BA
 	.align 2, 0
-_080450FC: .4byte 0x02023D28
+_080450FC: .4byte gBattleMons
 _08045100: .4byte 0x02023EB8
 _08045104: .4byte BattleScript_BerryCureConfusionRet
 .LItemBattleEffects_Case26:
@@ -11849,7 +11849,7 @@ _08045120:
 	str r1, [sp, #0xc]
 	b _080452BA
 	.align 2, 0
-_08045144: .4byte 0x02023D28
+_08045144: .4byte gBattleMons
 _08045148: .4byte 0xFFF0FFFF
 _0804514C: .4byte gBattleTextBuff1
 _08045150: .4byte gBattleDebugStatusTextJP_Infatuation_5ABC67
@@ -11957,7 +11957,7 @@ _0804521C:
 	str r5, [sp, #0xc]
 	b _080452BA
 	.align 2, 0
-_08045224: .4byte 0x02023D28
+_08045224: .4byte gBattleMons
 _08045228: .4byte gBattleTextBuff1
 _0804522C: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _08045230: .4byte 0xF7FFFFFF
@@ -12010,7 +12010,7 @@ _08045278:
 	str r0, [r1]
 	b .LItemBattleEffects_Case2
 	.align 2, 0
-_080452A0: .4byte 0x02023D28
+_080452A0: .4byte gBattleMons
 _080452A4: .4byte 0x02024118
 _080452A8: .4byte 0x02023EB3
 _080452AC: .4byte 0x02023EB8
@@ -12045,7 +12045,7 @@ _080452CC:
 _080452E8: .4byte 0x02024118
 _080452EC: .4byte 0x02023EB3
 _080452F0: .4byte gActiveBattler
-_080452F4: .4byte 0x02023D74
+_080452F4: .4byte gBattleMons + 0x4C
 _080452F8:
 	adds r0, r7, #1
 	lsls r0, r0, #0x18
@@ -12148,7 +12148,7 @@ _080453BC: .4byte 0x02024020
 _080453C0: .4byte 0x02023EB0
 _080453C4: .4byte gBattleMoves
 _080453C8: .4byte 0x02023E8E
-_080453CC: .4byte 0x02023D28
+_080453CC: .4byte gBattleMons
 _080453D0: .4byte 0x02023FD6
 _080453D4:
 	ldr r0, _0804547C
@@ -12241,7 +12241,7 @@ _08045480: .4byte 0x02024020
 _08045484: .4byte 0x02023EB0
 _08045488: .4byte 0x0000FFFF
 _0804548C: .4byte 0x02023EAF
-_08045490: .4byte 0x02023D28
+_08045490: .4byte gBattleMons
 _08045494: .4byte 0x02023EAC
 _08045498: .4byte 0x02023EB3
 _0804549C: .4byte 0x02024118
@@ -12280,7 +12280,7 @@ ClearFuryCutterDestinyBondGrudge: @ 0x080454A8
 	bx lr
 	.align 2, 0
 _080454E0: .4byte 0x02023F60
-_080454E4: .4byte 0x02023D28
+_080454E4: .4byte gBattleMons
 _080454E8: .4byte 0xFDFFFFFF
 _080454EC: .4byte 0x02023F50
 _080454F0: .4byte 0xFFFFBFFF
@@ -12527,7 +12527,7 @@ _08045722:
 	.align 2, 0
 _08045748: .4byte 0x02023EAF
 _0804574C: .4byte 0x02023F38
-_08045750: .4byte 0x02023D28
+_08045750: .4byte gBattleMons
 _08045754: .4byte gBattlersCount
 _08045758: .4byte 0x02023EB4
 _0804575C: .4byte gBitTable
@@ -12575,7 +12575,7 @@ _080457B0:
 	.align 2, 0
 _080457B4: .4byte 0x02023EAF
 _080457B8: .4byte 0x02023F38
-_080457BC: .4byte 0x02023D28
+_080457BC: .4byte gBattleMons
 _080457C0:
 	ldr r0, _080457F4
 	ldr r0, [r0]
@@ -12857,7 +12857,7 @@ _080459F0: .4byte 0x02022C90
 _080459F4: .4byte 0x02000002
 _080459F8: .4byte 0x02023EAF
 _080459FC: .4byte 0x003F0100
-_08045A00: .4byte 0x02023D28
+_08045A00: .4byte gBattleMons
 _08045A04: .4byte 0x0000086E
 _08045A08: .4byte 0x00000868
 _08045A0C: .4byte 0x0000086A
@@ -12980,7 +12980,7 @@ _08045AAE:
 	lsls r1, r1, #0xe
 	b _08045C0A
 	.align 2, 0
-_08045B00: .4byte 0x02023D28
+_08045B00: .4byte gBattleMons
 _08045B04: .4byte 0x02023EAF
 _08045B08: .4byte gBitTable
 _08045B0C: .4byte 0x02023E8C
@@ -13117,7 +13117,7 @@ _08045C10:
 	bx r1
 	.align 2, 0
 _08045C20: .4byte 0x02023EAF
-_08045C24: .4byte 0x02023D28
+_08045C24: .4byte gBattleMons
 _08045C28: .4byte 0x02023E94
 _08045C2C: .4byte 0x02023EB0
 _08045C30: .4byte 0x02023EB8

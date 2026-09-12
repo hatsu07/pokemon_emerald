@@ -455,7 +455,7 @@ _081A5202:
 	ldr r1, _081A5214
 	b _081A521A
 	.align 2, 0
-_081A5210: .4byte 0x02023D28
+_081A5210: .4byte gBattleMons
 _081A5214: .4byte gBattleTextBuff2
 _081A5218:
 	ldr r1, _081A5224
@@ -557,7 +557,7 @@ BattleArena_InitPoints: @ 0x081A52A4
 	bx lr
 	.align 2, 0
 _081A52D0: .4byte 0x02024140
-_081A52D4: .4byte 0x02023D28
+_081A52D4: .4byte gBattleMons
 	thumb_func_end BattleArena_InitPoints
 
 	thumb_func_start BattleArena_AddMindPoints
@@ -806,7 +806,7 @@ _081A5494:
 	bx r0
 	.align 2, 0
 _081A549C: .4byte 0x02024140
-_081A54A0: .4byte 0x02023D28
+_081A54A0: .4byte gBattleMons
 	thumb_func_end UpdateHPAtStart
 
 	thumb_func_start InitArenaChallenge

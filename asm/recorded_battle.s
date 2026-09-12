@@ -2191,7 +2191,7 @@ _08185D80: .4byte 0x02022C90
 _08185D84: .4byte 0x02000002
 _08185D88: .4byte 0x0203C478
 _08185D8C: .4byte 0x0203C93C
-_08185D90: .4byte 0x02023D34
+_08185D90: .4byte gBattleMons + 0xC
 	thumb_func_end RecordedBattle_CopyBattlerMoves
 
 	thumb_func_start RecordedBattle_CheckMovesetChanges
@@ -2302,7 +2302,7 @@ _08185E48:
 	b _08185E70
 	.align 2, 0
 _08185E60: .4byte 0x0203C93C
-_08185E64: .4byte 0x02023D34
+_08185E64: .4byte gBattleMons + 0xC
 _08185E68:
 	adds r1, #2
 	adds r2, #1
@@ -2697,8 +2697,8 @@ _08186154:
 	.align 2, 0
 _08186164: .4byte 0x0203BA00
 _08186168: .4byte 0x0203C460
-_0818616C: .4byte 0x02023D28
-_08186170: .4byte 0x02023D4C
+_0818616C: .4byte gBattleMons
+_08186170: .4byte gBattleMons + 0x24
 _08186174: .4byte 0x02023F60
 _08186178: .4byte gBitTable
 _0818617C: .4byte gBattlerPartyIndexes

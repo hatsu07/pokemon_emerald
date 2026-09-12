@@ -4779,7 +4779,7 @@ _0817EFC6:
 _0817F034: .4byte 0x02022C90
 _0817F038: .4byte 0x02000003
 _0817F03C: .4byte 0x02023EAF
-_0817F040: .4byte 0x02023D28
+_0817F040: .4byte gBattleMons
 _0817F044: .4byte 0x02023EB0
 _0817F048: .4byte 0x02023E8E
 _0817F04C: .4byte 0x00000137
@@ -4794,7 +4794,7 @@ _0817F06C: .4byte 0x02023FE0
 _0817F070: .4byte gBattlerPartyIndexes
 _0817F074: .4byte 0x020243E8
 _0817F078: .4byte 0x02024190
-_0817F07C: .4byte 0x02023D34
+_0817F07C: .4byte gBattleMons + 0xC
 _0817F080:
 	adds r5, #1
 	cmp r5, #3
@@ -4893,7 +4893,7 @@ _0817F132:
 	movs r0, #0
 	b _0817F14C
 	.align 2, 0
-_0817F138: .4byte 0x02023D28
+_0817F138: .4byte gBattleMons
 _0817F13C: .4byte 0x02023EAF
 _0817F140:
 	cmp r2, #0xde

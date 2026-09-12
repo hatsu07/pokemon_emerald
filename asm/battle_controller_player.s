@@ -2054,7 +2054,7 @@ _080580EC: .4byte 0x03005AD4
 _080580F0: .4byte gBattleBufferA + 4
 _080580F4: .4byte 0x02023F60
 _080580F8: .4byte gBitTable
-_080580FC: .4byte 0x02023D28
+_080580FC: .4byte gBattleMons
 _08058100: .4byte gBattlerPartyIndexes
 _08058104: .4byte 0x02024190
 _08058108: .4byte 0x03005AC0

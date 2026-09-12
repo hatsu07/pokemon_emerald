@@ -523,7 +523,7 @@ _08130D14:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08130D20: .4byte 0x02023D28
+_08130D20: .4byte gBattleMons
 _08130D24: .4byte 0x0203A808
 	thumb_func_end ChooseMoveOrAction_Singles
 
@@ -569,7 +569,7 @@ _08130D62:
 	b _08130EE2
 	.align 2, 0
 _08130D70: .4byte 0x0203A808
-_08130D74: .4byte 0x02023D28
+_08130D74: .4byte gBattleMons
 _08130D78: .4byte 0x0000FFFF
 _08130D7C:
 	ldr r0, _08130D9C
@@ -826,7 +826,7 @@ _08130F32:
 	bx r1
 	.align 2, 0
 _08130F6C: .4byte 0x0203A808
-_08130F70: .4byte 0x02023D34
+_08130F70: .4byte gBattleMons + 0xC
 _08130F74: .4byte 0x0000FFFF
 _08130F78: .4byte 0x02023EB0
 	thumb_func_end ChooseMoveOrAction_Doubles
@@ -899,7 +899,7 @@ _08130FE4:
 _08130FF4: .4byte 0x0202414C
 _08130FF8: .4byte 0x0203A804
 _08130FFC: .4byte gBattleAI_ScriptsTable
-_08131000: .4byte 0x02023D28
+_08131000: .4byte gBattleMons
 _08131004: .4byte 0x0203A808
 _08131008:
 	ldrh r1, [r2, #2]
@@ -1367,7 +1367,7 @@ _0813130E:
 	b _08131350
 	.align 2, 0
 _08131344: .4byte 0x02023EB0
-_08131348: .4byte 0x02023D28
+_08131348: .4byte gBattleMons
 _0813134C:
 	adds r0, r2, #7
 	str r0, [r4]
@@ -1423,7 +1423,7 @@ _08131376:
 	b _081313B8
 	.align 2, 0
 _081313AC: .4byte 0x02023EB0
-_081313B0: .4byte 0x02023D28
+_081313B0: .4byte gBattleMons
 _081313B4:
 	adds r0, r2, #7
 	str r0, [r4]
@@ -1479,7 +1479,7 @@ _081313DE:
 	b _08131420
 	.align 2, 0
 _08131414: .4byte 0x02023EB0
-_08131418: .4byte 0x02023D28
+_08131418: .4byte gBattleMons
 _0813141C:
 	adds r0, r2, #7
 	str r0, [r4]
@@ -1535,7 +1535,7 @@ _08131446:
 	b _08131488
 	.align 2, 0
 _0813147C: .4byte 0x02023EB0
-_08131480: .4byte 0x02023D28
+_08131480: .4byte gBattleMons
 _08131484:
 	adds r0, r2, #7
 	str r0, [r4]
@@ -1598,7 +1598,7 @@ _081314AE:
 	b _081314FE
 	.align 2, 0
 _081314F0: .4byte 0x02023EB0
-_081314F4: .4byte 0x02023D28
+_081314F4: .4byte gBattleMons
 _081314F8:
 	adds r0, r3, #0
 	adds r0, #0xa
@@ -1661,7 +1661,7 @@ _08131522:
 	b _08131572
 	.align 2, 0
 _08131564: .4byte 0x02023EB0
-_08131568: .4byte 0x02023D28
+_08131568: .4byte gBattleMons
 _0813156C:
 	adds r0, r3, #0
 	adds r0, #0xa
@@ -1724,7 +1724,7 @@ _08131596:
 	b _081315E6
 	.align 2, 0
 _081315D8: .4byte 0x02023EB0
-_081315DC: .4byte 0x02023D28
+_081315DC: .4byte gBattleMons
 _081315E0:
 	adds r0, r3, #0
 	adds r0, #0xa
@@ -1787,7 +1787,7 @@ _0813160A:
 	b _0813165A
 	.align 2, 0
 _0813164C: .4byte 0x02023EB0
-_08131650: .4byte 0x02023D28
+_08131650: .4byte gBattleMons
 _08131654:
 	adds r0, r3, #0
 	adds r0, #0xa
@@ -2732,7 +2732,7 @@ _08131CE2:
 	b _08131D18
 	.align 2, 0
 _08131CF0: .4byte 0x0203A804
-_08131CF4: .4byte 0x02023D28
+_08131CF4: .4byte gBattleMons
 _08131CF8: .4byte 0x0203A808
 _08131CFC: .4byte gBattleMoves
 _08131D00:
@@ -2793,7 +2793,7 @@ _08131D52:
 	b _08131D88
 	.align 2, 0
 _08131D60: .4byte 0x0203A804
-_08131D64: .4byte 0x02023D28
+_08131D64: .4byte gBattleMons
 _08131D68: .4byte 0x0203A808
 _08131D6C: .4byte gBattleMoves
 _08131D70:
@@ -2873,7 +2873,7 @@ _08131DD0: .4byte .LBattleAICmd_get_type_JumpTable
 	b _08131E8C
 	.align 2, 0
 _08131E00: .4byte 0x0202414C
-_08131E04: .4byte 0x02023D28
+_08131E04: .4byte gBattleMons
 _08131E08: .4byte 0x0203A808
 .LBattleAICmd_get_type_Case0:
 	ldr r0, _08131E24
@@ -2890,7 +2890,7 @@ _08131E08: .4byte 0x0203A808
 	b _08131E8C
 	.align 2, 0
 _08131E24: .4byte 0x0202414C
-_08131E28: .4byte 0x02023D28
+_08131E28: .4byte gBattleMons
 _08131E2C: .4byte 0x02023EB0
 .LBattleAICmd_get_type_Case3:
 	ldr r0, _08131E48
@@ -2907,7 +2907,7 @@ _08131E2C: .4byte 0x02023EB0
 	b _08131E8C
 	.align 2, 0
 _08131E48: .4byte 0x0202414C
-_08131E4C: .4byte 0x02023D28
+_08131E4C: .4byte gBattleMons
 _08131E50: .4byte 0x0203A808
 .LBattleAICmd_get_type_Case2:
 	ldr r0, _08131E6C
@@ -2924,7 +2924,7 @@ _08131E50: .4byte 0x0203A808
 	b _08131E8C
 	.align 2, 0
 _08131E6C: .4byte 0x0202414C
-_08131E70: .4byte 0x02023D28
+_08131E70: .4byte gBattleMons
 _08131E74: .4byte 0x02023EB0
 .LBattleAICmd_get_type_Case4:
 	ldr r0, _08131E9C
@@ -3027,7 +3027,7 @@ _08131F18:
 	b _08131F38
 	.align 2, 0
 _08131F24: .4byte 0x0203A804
-_08131F28: .4byte 0x02023D28
+_08131F28: .4byte gBattleMons
 _08131F2C: .4byte 0x0202414C
 _08131F30:
 	ldr r0, _08131F48
@@ -3247,7 +3247,7 @@ _081320D0: .4byte 0x02024140
 _081320D4: .4byte 0x02024118
 _081320D8: .4byte 0x02023F20
 _081320DC: .4byte 0x02023EB5
-_081320E0: .4byte 0x02023D28
+_081320E0: .4byte gBattleMons
 _081320E4: .4byte 0x0203A808
 _081320E8: .4byte 0x02023E8E
 _081320EC: .4byte 0x02023EB0
@@ -3762,7 +3762,7 @@ _0813249C:
 	str r0, [r1, #8]
 	b _08132538
 	.align 2, 0
-_081324B0: .4byte 0x02023D28
+_081324B0: .4byte gBattleMons
 _081324B4:
 	ldr r6, _081324F0
 	ldrh r0, [r4]
@@ -3842,7 +3842,7 @@ _08132538:
 	bx r0
 	.align 2, 0
 _08132548: .4byte 0x0202414C
-_0813254C: .4byte 0x02023D28
+_0813254C: .4byte gBattleMons
 	thumb_func_end BattleAICmd_get_ability
 
 	thumb_func_start BattleAICmd_check_ability
@@ -3900,7 +3900,7 @@ _081325AA:
 	ldrb r3, [r0]
 	b _081325FE
 	.align 2, 0
-_081325B8: .4byte 0x02023D28
+_081325B8: .4byte gBattleMons
 _081325BC:
 	ldr r2, _081325E4
 	ldrh r1, [r4]
@@ -3948,7 +3948,7 @@ _08132602:
 	ldr r2, _08132618
 	b _0813263C
 	.align 2, 0
-_08132610: .4byte 0x02023D28
+_08132610: .4byte gBattleMons
 _08132614: .4byte 0x0202414C
 _08132618: .4byte 0x0203A804
 _0813261C:
@@ -4090,7 +4090,7 @@ _08132714: .4byte 0x02023EB5
 _08132718: .4byte 0x0202414C
 _0813271C: .4byte 0x02023E94
 _08132720: .4byte 0x02023E8E
-_08132724: .4byte 0x02023D34
+_08132724: .4byte gBattleMons + 0xC
 _08132728: .4byte 0x0203A808
 _0813272C: .4byte 0x02023EB0
 _08132730: .4byte 0x0203A804
@@ -4626,7 +4626,7 @@ _08132AEA:
 	b _08132B2E
 	.align 2, 0
 _08132B20: .4byte 0x02023EB0
-_08132B24: .4byte 0x02023D28
+_08132B24: .4byte gBattleMons
 _08132B28:
 	adds r0, r2, #0
 	adds r0, #8
@@ -4683,7 +4683,7 @@ _08132B52:
 	b _08132B96
 	.align 2, 0
 _08132B88: .4byte 0x02023EB0
-_08132B8C: .4byte 0x02023D28
+_08132B8C: .4byte gBattleMons
 _08132B90:
 	adds r0, r2, #0
 	adds r0, #8
@@ -4740,7 +4740,7 @@ _08132BBA:
 	b _08132BFE
 	.align 2, 0
 _08132BF0: .4byte 0x02023EB0
-_08132BF4: .4byte 0x02023D28
+_08132BF4: .4byte gBattleMons
 _08132BF8:
 	adds r0, r2, #0
 	adds r0, #8
@@ -4797,7 +4797,7 @@ _08132C22:
 	b _08132C66
 	.align 2, 0
 _08132C58: .4byte 0x02023EB0
-_08132C5C: .4byte 0x02023D28
+_08132C5C: .4byte gBattleMons
 _08132C60:
 	adds r0, r2, #0
 	adds r0, #8
@@ -4907,7 +4907,7 @@ _08132D38: .4byte 0x02023E8E
 _08132D3C: .4byte 0x0203A808
 _08132D40: .4byte 0x02023EB0
 _08132D44: .4byte 0x02023E94
-_08132D48: .4byte 0x02023D28
+_08132D48: .4byte gBattleMons
 _08132D4C: .4byte 0x0203A804
 _08132D50:
 	ldr r1, _08132D64
@@ -5013,7 +5013,7 @@ _08132E20: .4byte 0x02023E8E
 _08132E24: .4byte 0x0203A808
 _08132E28: .4byte 0x02023EB0
 _08132E2C: .4byte 0x02023E94
-_08132E30: .4byte 0x02023D28
+_08132E30: .4byte gBattleMons
 _08132E34: .4byte 0x0203A804
 _08132E38:
 	ldr r1, _08132E48
@@ -5083,7 +5083,7 @@ _08132EA8:
 	beq _08132F4C
 	b _08132F5C
 	.align 2, 0
-_08132EB0: .4byte 0x02023D28
+_08132EB0: .4byte gBattleMons
 _08132EB4: .4byte 0x0203A808
 _08132EB8:
 	ldr r3, _08132ED4
@@ -5100,7 +5100,7 @@ _08132EB8:
 	adds r0, r5, #0
 	b _08132F4E
 	.align 2, 0
-_08132ED4: .4byte 0x02023D28
+_08132ED4: .4byte gBattleMons
 _08132ED8: .4byte 0x0203A808
 _08132EDC:
 	movs r4, #0
@@ -5248,7 +5248,7 @@ _08132FDA:
 	bne _08133024
 	b _08133034
 	.align 2, 0
-_08132FE0: .4byte 0x02023D28
+_08132FE0: .4byte gBattleMons
 _08132FE4: .4byte 0x0203A808
 _08132FE8:
 	movs r3, #0
@@ -5367,7 +5367,7 @@ _081330AE:
 	beq _08133110
 	b _0813312C
 	.align 2, 0
-_081330B4: .4byte 0x02023D28
+_081330B4: .4byte gBattleMons
 _081330B8: .4byte 0x0203A808
 _081330BC: .4byte gBattleMoves
 _081330C0: .4byte 0x0203A804
@@ -5419,7 +5419,7 @@ _08133110:
 	str r0, [r5]
 	b _08133144
 	.align 2, 0
-_08133118: .4byte 0x02023D28
+_08133118: .4byte gBattleMons
 _0813311C: .4byte 0x0203A808
 _08133120: .4byte gBattleMoves
 _08133124: .4byte 0x0202414C
@@ -5500,7 +5500,7 @@ _081331A6:
 	bne _081331F6
 	b _08133210
 	.align 2, 0
-_081331AC: .4byte 0x02023D28
+_081331AC: .4byte gBattleMons
 _081331B0: .4byte 0x0203A808
 _081331B4: .4byte gBattleMoves
 _081331B8: .4byte 0x0203A804
@@ -5852,7 +5852,7 @@ _08133426:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813343C: .4byte 0x02023D28
+_0813343C: .4byte gBattleMons
 _08133440: .4byte 0x0202414C
 _08133444: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_hold_effect
@@ -5883,7 +5883,7 @@ BattleAICmd_if_holds_item: @ 0x08133448
 	.align 2, 0
 _08133474: .4byte 0x0203A804
 _08133478: .4byte 0x0203A808
-_0813347C: .4byte 0x02023D28
+_0813347C: .4byte gBattleMons
 _08133480:
 	ldr r0, _081334B4
 	ldr r0, [r0]
@@ -5964,7 +5964,7 @@ _081334E2:
 	bx r0
 	.align 2, 0
 _08133510: .4byte 0x02023EB0
-_08133514: .4byte 0x02023D28
+_08133514: .4byte gBattleMons
 _08133518: .4byte 0x0202414C
 _0813351C: .4byte 0x0203A804
 	thumb_func_end BattleAICmd_get_gender
@@ -6364,7 +6364,7 @@ _081337AA:
 	bhi _0813382E
 	b _08133854
 	.align 2, 0
-_081337D0: .4byte 0x02023D28
+_081337D0: .4byte gBattleMons
 _081337D4: .4byte 0x0203A808
 _081337D8: .4byte 0x02023EB0
 _081337DC:
@@ -6387,7 +6387,7 @@ _081337DC:
 	blo _0813382E
 	b _08133854
 	.align 2, 0
-_08133800: .4byte 0x02023D28
+_08133800: .4byte gBattleMons
 _08133804: .4byte 0x0203A808
 _08133808: .4byte 0x02023EB0
 _0813380C:
@@ -6422,7 +6422,7 @@ _0813382E:
 	str r1, [r5]
 	b _08133858
 	.align 2, 0
-_08133848: .4byte 0x02023D28
+_08133848: .4byte gBattleMons
 _0813384C: .4byte 0x0203A808
 _08133850: .4byte 0x02023EB0
 _08133854:

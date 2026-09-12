@@ -8369,7 +8369,7 @@ _0806B776:
 	bx r0
 	.align 2, 0
 _0806B7AC: .4byte 0x02024190
-_0806B7B0: .4byte 0x02023D28
+_0806B7B0: .4byte gBattleMons
 _0806B7B4: .4byte 0xFFFFFC1F
 _0806B7B8: .4byte 0xFFF07FFF
 _0806B7BC: .4byte 0xFFFFFE0F
@@ -8745,7 +8745,7 @@ _0806BAA4:
 	.align 2, 0
 _0806BAAC: .4byte 0x03002360
 _0806BAB0: .4byte 0x00000439
-_0806BAB4: .4byte 0x02023D28
+_0806BAB4: .4byte gBattleMons
 _0806BAB8: .4byte 0xFFF0FFFF
 _0806BABC: .4byte gActiveBattler
 .LPokemonUseItemEffects_Case1:
@@ -8819,7 +8819,7 @@ _0806BB2E:
 	strb r0, [r1, #0x1b]
 	b _0806BBD4
 	.align 2, 0
-_0806BB48: .4byte 0x02023D28
+_0806BB48: .4byte gBattleMons
 _0806BB4C: .4byte gActiveBattler
 _0806BB50:
 	ldr r1, [sp, #0x24]
@@ -8895,7 +8895,7 @@ _0806BBD4:
 	str r0, [sp, #0x20]
 	bl _0806C810
 	.align 2, 0
-_0806BBDC: .4byte 0x02023D28
+_0806BBDC: .4byte gBattleMons
 _0806BBE0: .4byte gActiveBattler
 _0806BBE4:
 	ldr r1, [sp, #0x24]
@@ -9120,7 +9120,7 @@ _0806BDA0: .4byte 0x02023F38
 _0806BDA4: .4byte gActiveBattler
 _0806BDA8: .4byte gExperienceTables
 _0806BDAC: .4byte gSpeciesInfo
-_0806BDB0: .4byte 0x02023D28
+_0806BDB0: .4byte gBattleMons
 _0806BDB4: .4byte 0xF7FFFFFF
 _0806BDB8: .4byte 0x00000F88
 _0806BDBC: .4byte 0x03002360
@@ -9590,7 +9590,7 @@ _0806C172:
 _0806C190: .4byte 0x02024118
 _0806C194: .4byte 0x03002360
 _0806C198: .4byte 0x00000439
-_0806C19C: .4byte 0x02023D28
+_0806C19C: .4byte gBattleMons
 _0806C1A0: .4byte gActiveBattler
 _0806C1A4: .4byte 0x03005A70
 _0806C1A8:
@@ -9771,7 +9771,7 @@ _0806C302:
 	.align 2, 0
 _0806C308: .4byte 0x03002360
 _0806C30C: .4byte 0x00000439
-_0806C310: .4byte 0x02023D28
+_0806C310: .4byte gBattleMons
 _0806C314: .4byte 0x02023F60
 _0806C318: .4byte gBitTable
 _0806C31C:
@@ -9917,7 +9917,7 @@ _0806C43C:
 	.align 2, 0
 _0806C444: .4byte 0x03002360
 _0806C448: .4byte 0x00000439
-_0806C44C: .4byte 0x02023D28
+_0806C44C: .4byte gBattleMons
 _0806C450: .4byte 0x02023F60
 _0806C454: .4byte gBitTable
 _0806C458:
@@ -10459,7 +10459,7 @@ _0806C882:
 	.align 2, 0
 _0806C888: .4byte 0x03002360
 _0806C88C: .4byte 0x00000439
-_0806C890: .4byte 0x02023D28
+_0806C890: .4byte gBattleMons
 _0806C894:
 	movs r0, #1
 _0806C896:
