@@ -1771,7 +1771,7 @@ _0813EB26:
 	b _0813F26C
 	.align 2, 0
 _0813EB50: .4byte 0x03005B60
-_0813EB54: .4byte 0x02022C0C
+_0813EB54: .4byte gBattleTextBuff1
 _0813EB58: .4byte 0x0000FFFF
 _0813EB5C:
 	ldr r0, _0813EB6C
@@ -2440,7 +2440,7 @@ _0813F0DC:
 	adds r0, #1
 	b _0813F26A
 	.align 2, 0
-_0813F118: .4byte 0x02022C1C
+_0813F118: .4byte gBattleTextBuff2
 _0813F11C: .4byte 0x02024186
 _0813F120: .4byte 0x03005B60
 _0813F124:
@@ -3058,7 +3058,7 @@ _0813F648:
 	b _0813FD8C
 	.align 2, 0
 _0813F698: .4byte 0x03005B60
-_0813F69C: .4byte 0x02022C0C
+_0813F69C: .4byte gBattleTextBuff1
 _0813F6A0: .4byte 0x0000FFFF
 _0813F6A4:
 	ldr r0, _0813F6B4
@@ -3717,7 +3717,7 @@ _0813FC04:
 	adds r0, #1
 	b _0813FD8A
 	.align 2, 0
-_0813FC58: .4byte 0x02022C1C
+_0813FC58: .4byte gBattleTextBuff2
 _0813FC5C: .4byte 0x02024186
 _0813FC60: .4byte gBattleStringsTable
 _0813FC64: .4byte gDisplayedStringBattle

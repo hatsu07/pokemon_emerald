@@ -151,8 +151,8 @@ _081A4F18:
 	bl BattleMessage_BattlePutTextOnWindow
 	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
-_081A4F7C: .4byte 0x02022C0C
-_081A4F80: .4byte 0x02022C1C
+_081A4F7C: .4byte gBattleTextBuff1
+_081A4F80: .4byte gBattleTextBuff2
 _081A4F84: .4byte gBattleArenaData_085ABD9A
 _081A4F88: .4byte gDisplayedStringBattle
 _081A4F8C: .4byte gBattleArenaData_085ABD9D
@@ -273,8 +273,8 @@ _081A507C: .4byte gDisplayedStringBattle
 	strb r0, [r1, #0x17]
 	b .LBattleArena_ShowJudgmentWindow_Case8
 	.align 2, 0
-_081A50A0: .4byte 0x02022C0C
-_081A50A4: .4byte 0x02022C1C
+_081A50A0: .4byte gBattleTextBuff1
+_081A50A4: .4byte gBattleTextBuff2
 _081A50A8: .4byte 0x02024118
 _081A50AC:
 	cmp r2, r0
@@ -456,7 +456,7 @@ _081A5202:
 	b _081A521A
 	.align 2, 0
 _081A5210: .4byte 0x02023D28
-_081A5214: .4byte 0x02022C1C
+_081A5214: .4byte gBattleTextBuff2
 _081A5218:
 	ldr r1, _081A5224
 _081A521A:
@@ -465,7 +465,7 @@ _081A521A:
 	strb r0, [r1]
 	b _081A524E
 	.align 2, 0
-_081A5224: .4byte 0x02022C0C
+_081A5224: .4byte gBattleTextBuff1
 _081A5228:
 	cmp r6, r1
 	bne _081A524C
@@ -475,7 +475,7 @@ _081A5228:
 	ldr r1, _081A5238
 	b _081A523E
 	.align 2, 0
-_081A5238: .4byte 0x02022C1C
+_081A5238: .4byte gBattleTextBuff2
 _081A523C:
 	ldr r1, _081A5248
 _081A523E:
@@ -484,7 +484,7 @@ _081A523E:
 	strb r0, [r1]
 	b _081A524E
 	.align 2, 0
-_081A5248: .4byte 0x02022C0C
+_081A5248: .4byte gBattleTextBuff1
 _081A524C:
 	movs r4, #0
 _081A524E:

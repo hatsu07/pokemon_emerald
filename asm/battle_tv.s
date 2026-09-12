@@ -709,7 +709,7 @@ _0817D070:
 	movs r2, #0x14
 	bl _0817DF4E
 	.align 2, 0
-_0817D088: .4byte 0x02022C10
+_0817D088: .4byte gBattleTextBuff1 + 4
 .LBattleTv_SetDataBasedOnString_Case176:
 	lsls r0, r6, #1
 	adds r0, r0, r6
@@ -962,8 +962,8 @@ _0817D278:
 	movs r0, #0x17
 	b _0817D338
 	.align 2, 0
-_0817D28C: .4byte 0x02022C0C
-_0817D290: .4byte 0x02022C1E
+_0817D28C: .4byte gBattleTextBuff1
+_0817D290: .4byte gBattleTextBuff2 + 2
 _0817D294:
 	subs r2, #1
 	lsls r2, r2, #0x18
@@ -993,10 +993,10 @@ _0817D2AA:
 	movs r0, #0x17
 	b _0817D338
 	.align 2, 0
-_0817D2C8: .4byte 0x02022C0C
+_0817D2C8: .4byte gBattleTextBuff1
 _0817D2CC: .4byte 0x02023EAF
 _0817D2D0: .4byte 0x02023EB0
-_0817D2D4: .4byte 0x02022C1E
+_0817D2D4: .4byte gBattleTextBuff2 + 2
 _0817D2D8:
 	subs r2, #1
 	lsls r2, r2, #0x18
@@ -1022,7 +1022,7 @@ _0817D2F8:
 	movs r0, #0x18
 	b _0817D338
 	.align 2, 0
-_0817D304: .4byte 0x02022C0C
+_0817D304: .4byte gBattleTextBuff1
 .LBattleTv_SetDataBasedOnString_Case214:
 	ldr r0, _0817D328
 	ldrb r2, [r0, #2]
@@ -1040,8 +1040,8 @@ _0817D314:
 	movs r0, #0x1a
 	b _0817D338
 	.align 2, 0
-_0817D328: .4byte 0x02022C0C
-_0817D32C: .4byte 0x02022C1E
+_0817D328: .4byte gBattleTextBuff1
+_0817D32C: .4byte gBattleTextBuff2 + 2
 _0817D330:
 	subs r2, #1
 	lsls r2, r2, #0x18
@@ -2348,7 +2348,7 @@ _0817DD60:
 	rsbs r0, r0, #0
 	b _0817DE16
 	.align 2, 0
-_0817DD80: .4byte 0x02022C0E
+_0817DD80: .4byte gBattleTextBuff1 + 2
 _0817DD84: .4byte 0xFFFFFE3F
 _0817DD88:
 	lsls r2, r4, #1

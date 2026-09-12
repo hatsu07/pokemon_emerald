@@ -7695,7 +7695,7 @@ _08049A58: .4byte 0x02023E8E
 _08049A5C: .4byte 0x02024140
 _08049A60: .4byte BattleScript_GrudgeTakesPP
 _08049A64: .4byte 0x02023D08
-_08049A68: .4byte 0x02022C0C
+_08049A68: .4byte gBattleTextBuff1
 _08049A6C:
 	ldr r0, [r6]
 	adds r0, #7
@@ -8952,8 +8952,8 @@ _0804A45A:
 	b _0804A55A
 	.align 2, 0
 _0804A468: .4byte 0x02024140
-_0804A46C: .4byte 0x02022C0C
-_0804A470: .4byte 0x02022C1C
+_0804A46C: .4byte gBattleTextBuff1
+_0804A470: .4byte gBattleTextBuff2
 _0804A474: .4byte 0x02024190
 _0804A478: .4byte 0x02023D28
 _0804A47C: .4byte 0x02023EB1
@@ -9398,8 +9398,8 @@ _0804A828: .4byte 0x02023508
 _0804A82C: .4byte 0x02022C90
 _0804A830: .4byte 0x02023D12
 _0804A834: .4byte 0x02024190
-_0804A838: .4byte 0x02022C0C
-_0804A83C: .4byte 0x02022C1C
+_0804A838: .4byte gBattleTextBuff1
+_0804A83C: .4byte gBattleTextBuff2
 _0804A840: .4byte 0x03005AB4
 _0804A844: .4byte gBitTable
 _0804A848: .4byte 0x02023EB8
@@ -13399,7 +13399,7 @@ _0804C704: .4byte 0x02023E8E
 _0804C708: .4byte 0x02022C90
 _0804C70C: .4byte 0x02024140
 _0804C710: .4byte 0x02024118
-_0804C714: .4byte 0x02022C0C
+_0804C714: .4byte gBattleTextBuff1
 	thumb_func_end atk4D_switchindataupdate
 
 	thumb_func_start atk4E_switchinanim
@@ -15320,10 +15320,10 @@ _0804D6BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0804D6C0: .4byte 0x02022C0C
+_0804D6C0: .4byte gBattleTextBuff1
 _0804D6C4: .4byte 0x02023D28
 _0804D6C8: .4byte 0x02023EAF
-_0804D6CC: .4byte 0x02022C1C
+_0804D6CC: .4byte gBattleTextBuff2
 _0804D6D0: .4byte 0x02023D08
 _0804D6D4: .4byte 0x02023508
 _0804D6D8: .4byte 0x02023EB8
@@ -16391,7 +16391,7 @@ _0804DF3A:
 	b _0804DFE8
 	.align 2, 0
 _0804DF98: .4byte 0x02023EB8
-_0804DF9C: .4byte 0x02022C1C
+_0804DF9C: .4byte gBattleTextBuff2
 _0804DFA0: .4byte 0x02024186
 _0804DFA4: .4byte 0x02023D12
 _0804DFA8: .4byte 0x02023D28
@@ -16877,7 +16877,7 @@ _0804E364: .4byte 0x0203886A
 _0804E368: .4byte 0x02022C90
 _0804E36C: .4byte 0x0203886C
 _0804E370: .4byte 0x03005AEC
-_0804E374: .4byte 0x02022C0C
+_0804E374: .4byte gBattleTextBuff1
 _0804E378: .4byte 0x02023EB8
 	thumb_func_end atk5D_getmoneyreward
 
@@ -17823,7 +17823,7 @@ atk6B_atknameinbuff1: @ 0x0804EAE0
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0804EB0C: .4byte 0x02022C0C
+_0804EB0C: .4byte gBattleTextBuff1
 _0804EB10: .4byte 0x02023EAF
 _0804EB14: .4byte 0x02023D12
 _0804EB18: .4byte 0x02023EB8
@@ -18635,7 +18635,7 @@ BufferMoveToLearnIntoBattleTextBuff2: @ 0x0804F180
 	strb r0, [r2, #4]
 	bx lr
 	.align 2, 0
-_0804F1A0: .4byte 0x02022C1C
+_0804F1A0: .4byte gBattleTextBuff2
 _0804F1A4: .4byte 0x02024186
 	thumb_func_end BufferMoveToLearnIntoBattleTextBuff2
 
@@ -20936,7 +20936,7 @@ _080503DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080503E8: .4byte 0x02022C0C
+_080503E8: .4byte gBattleTextBuff1
 _080503EC: .4byte 0x02023FD6
 _080503F0: .4byte 0x02023EB8
 	thumb_func_end atk85_stockpile
@@ -21333,7 +21333,7 @@ _080506B8:
 	.align 2, 0
 _08050704: .4byte 0x02023D08
 _08050708: .4byte 0x02023EB0
-_0805070C: .4byte 0x02022C0C
+_0805070C: .4byte gBattleTextBuff1
 _08050710: .4byte 0x02023F38
 _08050714: .4byte 0x02023E8E
 _08050718: .4byte 0x02024020
@@ -21632,7 +21632,7 @@ _08050986:
 	b _08050A20
 	.align 2, 0
 _0805098C: .4byte 0x02023D08
-_08050990: .4byte 0x02022C1C
+_08050990: .4byte gBattleTextBuff2
 _08050994: .4byte 0x02023EB0
 _08050998: .4byte 0x02023FD6
 _0805099C:
@@ -21687,7 +21687,7 @@ _080509F2:
 	mov r8, r1
 	b _08050A20
 	.align 2, 0
-_080509FC: .4byte 0x02022C1C
+_080509FC: .4byte gBattleTextBuff2
 _08050A00: .4byte 0x02023D28
 _08050A04: .4byte 0x02023D08
 _08050A08: .4byte 0x02023FD6
@@ -22711,7 +22711,7 @@ _080511C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080511D0: .4byte 0x02022C0C
+_080511D0: .4byte gBattleTextBuff1
 _080511D4: .4byte 0x02023EB8
 	thumb_func_end atk90_tryconversiontypechange
 
@@ -22772,7 +22772,7 @@ _08051244: .4byte 0x02000002
 _08051248: .4byte 0x02023FD2
 _0805124C: .4byte 0x02024140
 _08051250: .4byte 0x03005AEC
-_08051254: .4byte 0x02022C0C
+_08051254: .4byte gBattleTextBuff1
 _08051258: .4byte 0x02023EB8
 _0805125C: .4byte BattleScript_PrintPayDayMoneyString
 _08051260:
@@ -24178,7 +24178,7 @@ _08051D98:
 	.align 2, 0
 _08051DBC: .4byte 0x02023EAF
 _08051DC0: .4byte 0x02023F60
-_08051DC4: .4byte 0x02022C0C
+_08051DC4: .4byte gBattleTextBuff1
 _08051DC8: .4byte 0x02023D08
 _08051DCC: .4byte gBattleMoves
 _08051DD0: .4byte 0x02023D34
@@ -24550,7 +24550,7 @@ _0805205C:
 	str r0, [r4]
 	b _080520DC
 	.align 2, 0
-_080520B4: .4byte 0x02022C0C
+_080520B4: .4byte gBattleTextBuff1
 _080520B8: .4byte 0x02023F60
 _080520BC: .4byte gBitTable
 _080520C0:
@@ -25097,7 +25097,7 @@ _08052508: .4byte 0x02023D28
 _0805250C: .4byte 0x02023EB0
 _08052510: .4byte 0x02023EEC
 _08052514: .4byte 0x02023F60
-_08052518: .4byte 0x02022C0C
+_08052518: .4byte gBattleTextBuff1
 _0805251C: .4byte 0x02023EB8
 _08052520:
 	ldr r3, _08052548
@@ -25460,7 +25460,7 @@ _080527C4:
 	ldr r1, _080527EC
 	b _0805281A
 	.align 2, 0
-_080527E8: .4byte 0x02022C0C
+_080527E8: .4byte gBattleTextBuff1
 _080527EC: .4byte 0x02023EB8
 _080527F0:
 	mov r0, r8
@@ -25491,7 +25491,7 @@ _0805281A:
 	b _08052918
 	.align 2, 0
 _08052824: .4byte 0x02023D28
-_08052828: .4byte 0x02022C0C
+_08052828: .4byte gBattleTextBuff1
 _0805282C:
 	movs r4, #0
 	mov r8, r4
@@ -25873,7 +25873,7 @@ _08052B10: .4byte 0x02023EB0
 _08052B14: .4byte 0x02023E8C
 _08052B18: .4byte gBattleMoves
 _08052B1C: .4byte 0x02023D08
-_08052B20: .4byte 0x02022C0C
+_08052B20: .4byte gBattleTextBuff1
 _08052B24: .4byte 0x02023EB8
 _08052B28:
 	ldr r3, _08052B54
@@ -26514,8 +26514,8 @@ _08052FF0: .4byte 0x02023EEC
 _08052FF4: .4byte 0x02023EB0
 _08052FF8: .4byte 0x0000FFFF
 _08052FFC: .4byte 0x02023D28
-_08053000: .4byte 0x02022C0C
-_08053004: .4byte 0x02022C1C
+_08053000: .4byte gBattleTextBuff1
+_08053004: .4byte gBattleTextBuff2
 _08053008: .4byte 0x02023D08
 _0805300C: .4byte 0x02023F60
 _08053010: .4byte gBitTable
@@ -27863,7 +27863,7 @@ _08053AA4:
 	bx r0
 	.align 2, 0
 _08053AB8: .4byte 0x020240A4
-_08053ABC: .4byte 0x02022C0C
+_08053ABC: .4byte gBattleTextBuff1
 _08053AC0: .4byte 0x02023EB0
 _08053AC4: .4byte 0x02023D10
 _08053AC8: .4byte 0x02023EB8
@@ -28281,7 +28281,7 @@ _08053E04: .4byte 0x02024118
 _08053E08: .4byte 0x02023EB0
 _08053E0C: .4byte 0xFFFF1FFF
 _08053E10: .4byte 0x02024140
-_08053E14: .4byte 0x02022C0C
+_08053E14: .4byte gBattleTextBuff1
 _08053E18: .4byte 0x02023EB8
 _08053E1C: .4byte BattleScript_WrapFree
 _08053E20:
@@ -29087,7 +29087,7 @@ _08054480:
 	b _080544F2
 	.align 2, 0
 _0805448C: .4byte 0x02023FD6
-_08054490: .4byte 0x02022C0C
+_08054490: .4byte gBattleTextBuff1
 _08054494: .4byte 0x02023EAF
 _08054498: .4byte 0x02023EB8
 _0805449C: .4byte 0x02023E94
@@ -30168,8 +30168,8 @@ _08054D0C: .4byte 0x02024140
 _08054D10: .4byte 0x02023EAF
 _08054D14: .4byte 0x02023D08
 _08054D18: .4byte 0x02023EB8
-_08054D1C: .4byte 0x02022C0C
-_08054D20: .4byte 0x02022C1C
+_08054D1C: .4byte gBattleTextBuff1
+_08054D20: .4byte gBattleTextBuff2
 _08054D24: .4byte 0x02023FD6
 _08054D28:
 	ldrh r0, [r6]
@@ -30355,7 +30355,7 @@ _08054E6C:
 	str r1, [r7]
 	b _08054E9C
 	.align 2, 0
-_08054E84: .4byte 0x02022C0C
+_08054E84: .4byte gBattleTextBuff1
 _08054E88: .4byte 0x02023EB0
 _08054E8C: .4byte 0x02024074
 _08054E90: .4byte 0x02023E94
@@ -31374,7 +31374,7 @@ _08055632:
 	.align 2, 0
 _08055650: .4byte 0x02024118
 _08055654: .4byte 0x02024140
-_08055658: .4byte 0x02022C0C
+_08055658: .4byte gBattleTextBuff1
 _0805565C: .4byte 0x02023D28
 _08055660: .4byte 0x02023EB0
 _08055664: .4byte 0x02023D10
@@ -32246,7 +32246,7 @@ _08055D3C: .4byte 0x02023D28
 _08055D40: .4byte 0x02023EAF
 _08055D44: .4byte gBattleScriptCommandsData_082ECE07
 _08055D48: .4byte 0x02022C94
-_08055D4C: .4byte 0x02022C0C
+_08055D4C: .4byte gBattleTextBuff1
 _08055D50: .4byte 0x02023EB8
 _08055D54:
 	ldr r3, _08055D78

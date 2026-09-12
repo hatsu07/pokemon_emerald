@@ -10680,10 +10680,10 @@ BufferStatRoseMessage: @ 0x0806C9E8
 	.align 2, 0
 _0806CA1C: .4byte 0x02023EB0
 _0806CA20: .4byte 0x0202415C
-_0806CA24: .4byte 0x02022C0C
+_0806CA24: .4byte gBattleTextBuff1
 _0806CA28: .4byte gStatNamesTable
 _0806CA2C: .4byte sStatsToRaise
-_0806CA30: .4byte 0x02022C1C
+_0806CA30: .4byte gBattleTextBuff2
 _0806CA34: .4byte gText_StatRose
 _0806CA38: .4byte gPokemonData_085AA894
 	thumb_func_end BufferStatRoseMessage
@@ -14199,7 +14199,7 @@ SetMonPreventsSwitchingString: @ 0x0806E420
 	.align 2, 0
 _0806E464: .4byte 0x02023EAE
 _0806E468: .4byte 0x02024140
-_0806E46C: .4byte 0x02022C0C
+_0806E46C: .4byte gBattleTextBuff1
 _0806E470: .4byte 0x02023D12
 _0806E474:
 	ldr r1, _0806E4B8
@@ -14236,7 +14236,7 @@ _0806E482:
 	bx r0
 	.align 2, 0
 _0806E4B8: .4byte 0x02023D12
-_0806E4BC: .4byte 0x02022C1C
+_0806E4BC: .4byte gBattleTextBuff2
 _0806E4C0: .4byte 0x0202415C
 _0806E4C4: .4byte gText_PkmnsXPreventsSwitching
 _0806E4C8: .4byte 0x02021C7C

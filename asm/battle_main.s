@@ -13730,7 +13730,7 @@ _0803D544: .4byte 0x02022C90
 _0803D548: .4byte 0x02000002
 _0803D54C: .4byte 0x02037290
 _0803D550: .4byte 0x02023FDE
-_0803D554: .4byte 0x02022C0C
+_0803D554: .4byte gBattleTextBuff1
 _0803D558: .4byte 0x02023EAF
 _0803D55C: .4byte 0x02023EB8
 _0803D560: .4byte BattleScript_LinkBattleWonOrLost
@@ -13962,7 +13962,7 @@ _0803D784:
 	strb r0, [r4]
 	b _0803D7C2
 	.align 2, 0
-_0803D7A8: .4byte 0x02022C0C
+_0803D7A8: .4byte gBattleTextBuff1
 _0803D7AC: .4byte 0x02023FDE
 _0803D7B0: .4byte 0x02023EAF
 _0803D7B4: .4byte 0x02023EB8
@@ -14119,7 +14119,7 @@ HandleEndTurn_MonFled: @ 0x0803D8C4
 	bx lr
 	.align 2, 0
 _0803D8F8: .4byte 0x02023D27
-_0803D8FC: .4byte 0x02022C0C
+_0803D8FC: .4byte gBattleTextBuff1
 _0803D900: .4byte 0x02023EAF
 _0803D904: .4byte 0x02023D12
 _0803D908: .4byte 0x02023EB8
@@ -15576,7 +15576,7 @@ _0803E520: .4byte gBattle_BG0_X
 _0803E524: .4byte gBattle_BG0_Y
 _0803E528: .4byte 0x02024150
 _0803E52C: .4byte 0x02024154
-_0803E530: .4byte 0x02022C0C
+_0803E530: .4byte gBattleTextBuff1
 _0803E534: .4byte 0x02024140
 _0803E538: .4byte 0x02024118
 _0803E53C: .4byte 0x02023EB8
@@ -15888,8 +15888,8 @@ _0803E7CC:
 	strb r1, [r2, #0x11]
 	b .LHandleAction_UseItem_Case0_1
 	.align 2, 0
-_0803E7DC: .4byte 0x02022C0C
-_0803E7E0: .4byte 0x02022C1C
+_0803E7DC: .4byte gBattleTextBuff1
+_0803E7E0: .4byte gBattleTextBuff2
 _0803E7E4: .4byte 0x02023EB8
 _0803E7E8: .4byte gBattlescriptsForUsingItem
 _0803E7EC: .4byte 0x02023D27
@@ -16731,7 +16731,7 @@ _0803EEBC: .4byte 0x02023D22
 _0803EEC0: .4byte 0x02023D26
 _0803EEC4: .4byte gBattle_BG0_X
 _0803EEC8: .4byte gBattle_BG0_Y
-_0803EECC: .4byte 0x02022C0C
+_0803EECC: .4byte gBattleTextBuff1
 _0803EED0: .4byte 0x02023D12
 _0803EED4: .4byte 0x02023EB8
 _0803EED8: .4byte gBattlescriptsForSafariActions

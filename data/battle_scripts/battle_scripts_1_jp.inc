@@ -595,7 +595,7 @@ BattleScript_EFFECT_MULTI_HIT: @ 0x08287372
 	bs_resultmessage
 	bs_waitmessage 0x0040
 	bs_jumpifbyte 0x04, 0x02023F20, 0x29, 0x0828741B
-	bs_copyarray 0x02022C0C, 0x02024120, 0x06
+	bs_copyarray gBattleTextBuff1, 0x02024120, 0x06
 	bs_printstring 0x0022
 	bs_waitmessage 0x0040
 	bs_seteffectwithchance
@@ -1348,7 +1348,7 @@ BattleScript_EFFECT_TRIPLE_KICK: @ 0x08287C8E
 	bs_waitmessage 0x0040
 	bs_jumpifbyte 0x00, 0x02024124, 0x00, 0x08287D5F
 	bs_jumpifbyte 0x04, 0x02023F20, 0x08, 0x08287D5F
-	bs_copyarray 0x02022C0C, 0x02024120, 0x06
+	bs_copyarray gBattleTextBuff1, 0x02024120, 0x06
 	bs_printstring 0x0022
 	bs_waitmessage 0x0040
 	bs_seteffectwithchance

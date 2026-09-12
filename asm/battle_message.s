@@ -100,9 +100,9 @@ _0814E23C: .4byte 0x02023EAE
 _0814E240: .4byte 0x02024118
 _0814E244: .4byte 0x02024140
 _0814E248: .4byte 0x02023EB3
-_0814E24C: .4byte 0x02022C0C
+_0814E24C: .4byte gBattleTextBuff1
 _0814E250: .4byte 0x0203A870
-_0814E254: .4byte 0x02022C1C
+_0814E254: .4byte gBattleTextBuff2
 _0814E258: .4byte .LBufferStringBattle_JumpTable
 .LBufferStringBattle_JumpTable: @ jump table
 	.4byte .LBufferStringBattle_Case0 @ case 0
@@ -547,7 +547,7 @@ _0814E59C: .4byte gBattleMessageData_085ABDE1
 	b _0814E5EA
 	.align 2, 0
 _0814E5CC: .4byte 0x0203A874
-_0814E5D0: .4byte 0x02022C1C
+_0814E5D0: .4byte gBattleTextBuff2
 _0814E5D4: .4byte 0x02024140
 _0814E5D8: .4byte gBattleMessageData_085ABC9A
 _0814E5DC:
@@ -563,7 +563,7 @@ _0814E5EA:
 	ldr r7, _0814E5FC
 	b _0814E788
 	.align 2, 0
-_0814E5F4: .4byte 0x02022C1C
+_0814E5F4: .4byte gBattleTextBuff2
 _0814E5F8: .4byte gMoveNames
 _0814E5FC: .4byte sText_AttackerUsedX
 .LBufferStringBattle_Case5:
@@ -600,7 +600,7 @@ _0814E62E:
 	ldr r7, _0814E644
 	b _0814E788
 	.align 2, 0
-_0814E640: .4byte 0x02022C0C
+_0814E640: .4byte gBattleTextBuff1
 _0814E644: .4byte sText_GotAwaySafely
 _0814E648:
 	ldr r0, _0814E658
@@ -656,7 +656,7 @@ _0814E690:
 	b _0814E788
 	.align 2, 0
 _0814E6B0: .4byte 0x02022C90
-_0814E6B4: .4byte 0x02022C0C
+_0814E6B4: .4byte gBattleTextBuff1
 _0814E6B8:
 	cmp r0, #3
 	beq _0814E6E0
@@ -701,7 +701,7 @@ _0814E6E8:
 	b _0814E788
 	.align 2, 0
 _0814E708: .4byte 0x0203886A
-_0814E70C: .4byte 0x02022C0C
+_0814E70C: .4byte gBattleTextBuff1
 _0814E710:
 	cmp r0, #3
 	beq _0814E728
@@ -732,7 +732,7 @@ _0814E730:
 	beq _0814E74E
 	b _0814E788
 	.align 2, 0
-_0814E744: .4byte 0x02022C0C
+_0814E744: .4byte gBattleTextBuff1
 _0814E748:
 	cmp r0, #3
 	beq _0814E760
@@ -911,7 +911,7 @@ _0814E814: .4byte .LBattleStringExpandPlaceholders_JumpTable
 	ldr r4, _0814E8F8
 	b _0814E906
 	.align 2, 0
-_0814E8F4: .4byte 0x02022C0C
+_0814E8F4: .4byte gBattleTextBuff1
 _0814E8F8: .4byte 0x02021C40
 .LBattleStringExpandPlaceholders_Case1:
 	ldr r1, _0814E914
@@ -925,7 +925,7 @@ _0814E906:
 	bl ExpandBattleTextBuffPlaceholders
 	bl _0814F5DC
 	.align 2, 0
-_0814E914: .4byte 0x02022C1C
+_0814E914: .4byte gBattleTextBuff2
 _0814E918: .4byte 0x02021C54
 _0814E91C:
 	adds r4, r1, #0

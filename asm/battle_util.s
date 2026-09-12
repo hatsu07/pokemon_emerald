@@ -2069,7 +2069,7 @@ _08040024: .4byte 0x02023D10
 _08040028: .4byte 0x02024140
 _0804002C: .4byte 0x02023D08
 _08040030: .4byte 0x02023EAF
-_08040034: .4byte 0x02022C0C
+_08040034: .4byte gBattleTextBuff1
 _08040038: .4byte 0x02023F38
 _0804003C: .4byte 0x02023F32
 _08040040: .4byte 0x0000FFFE
@@ -2163,7 +2163,7 @@ _080400E0:
 	b _080401B0
 	.align 2, 0
 _080400F0: .4byte 0x02023EAF
-_080400F4: .4byte 0x02022C0C
+_080400F4: .4byte gBattleTextBuff1
 _080400F8: .4byte 0x02023F38
 _080400FC: .4byte 0x02023D08
 _08040100: .4byte 0x02023F32
@@ -2270,7 +2270,7 @@ _080401B8:
 	.align 2, 0
 _080401CC: .4byte 0x02023D08
 _080401D0: .4byte 0x02023EAF
-_080401D4: .4byte 0x02022C0C
+_080401D4: .4byte gBattleTextBuff1
 _080401D8: .4byte 0x02023F38
 _080401DC: .4byte 0x02023F32
 _080401E0: .4byte 0x0000FEFF
@@ -3265,7 +3265,7 @@ _080409E0: .4byte 0x02023D28
 _080409E4: .4byte 0xFFFFE000
 _080409E8: .4byte 0x02024118
 _080409EC: .4byte 0x02024140
-_080409F0: .4byte 0x02022C0C
+_080409F0: .4byte gBattleTextBuff1
 _080409F4: .4byte 0x02023EB8
 _080409F8: .4byte BattleScript_WrapTurnDmg
 _080409FC: .4byte 0x02023E94
@@ -3296,7 +3296,7 @@ _08040A2C:
 	ldr r0, [r1]
 	b _08040F10
 	.align 2, 0
-_08040A30: .4byte 0x02022C0C
+_08040A30: .4byte gBattleTextBuff1
 _08040A34: .4byte 0x02024140
 _08040A38: .4byte 0x02023EB8
 _08040A3C: .4byte BattleScript_WrapEnds
@@ -4068,7 +4068,7 @@ _0804100A:
 _08041030: .4byte 0x000001A1
 _08041034: .4byte 0x02023D10
 _08041038: .4byte 0x02023D08
-_0804103C: .4byte 0x02022C0C
+_0804103C: .4byte gBattleTextBuff1
 _08041040: .4byte 0x02024074
 _08041044: .4byte 0x02023EB4
 _08041048: .4byte gBitTable
@@ -4271,7 +4271,7 @@ _080411AA:
 _080411D8: .4byte 0x000001A1
 _080411DC: .4byte 0x02023D10
 _080411E0: .4byte 0x02023D08
-_080411E4: .4byte 0x02022C0C
+_080411E4: .4byte gBattleTextBuff1
 _080411E8: .4byte 0x02023F60
 _080411EC: .4byte 0x02023EAF
 _080411F0: .4byte 0x02023D22
@@ -7254,7 +7254,7 @@ _08042A64:
 	bl MarkBattlerForControllerExec
 	bl _08044010
 	.align 2, 0
-_08042A9C: .4byte 0x02022C0C
+_08042A9C: .4byte gBattleTextBuff1
 _08042AA0: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _08042AA4: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
 _08042AA8: .4byte gBattleDebugStatusTextJP_Paralysis_5ABC5B
@@ -7801,7 +7801,7 @@ _08042F74: .4byte gBattleMoves
 _08042F78: .4byte 0x02024020
 _08042F7C: .4byte 0x02023EB0
 _08042F80: .4byte 0x02023D28
-_08042F84: .4byte 0x02022C0C
+_08042F84: .4byte gBattleTextBuff1
 _08042F88: .4byte 0x02023EB8
 _08042F8C: .4byte BattleScript_ColorChangeActivates
 _08042F90:
@@ -8578,7 +8578,7 @@ _080436AA:
 	b _0804379C
 	.align 2, 0
 _080436B0: .4byte 0x00000F88
-_080436B4: .4byte 0x02022C0C
+_080436B4: .4byte gBattleTextBuff1
 _080436B8: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _080436BC:
 	movs r0, #0x58
@@ -8602,7 +8602,7 @@ _080436D6:
 	mov sb, r2
 	b _080437DC
 	.align 2, 0
-_080436E4: .4byte 0x02022C0C
+_080436E4: .4byte gBattleTextBuff1
 _080436E8: .4byte gBattleDebugStatusTextJP_Confusion_5ABC62
 _080436EC:
 	movs r0, #0x58
@@ -8621,7 +8621,7 @@ _080436EC:
 	ldr r1, _08043710
 	b _0804379C
 	.align 2, 0
-_0804370C: .4byte 0x02022C0C
+_0804370C: .4byte gBattleTextBuff1
 _08043710: .4byte gBattleDebugStatusTextJP_Paralysis_5ABC5B
 .LAbilityBattleEffects_Case8_65:
 	movs r0, #0x58
@@ -8649,7 +8649,7 @@ _08043710: .4byte gBattleDebugStatusTextJP_Paralysis_5ABC5B
 	b _080437DC
 	.align 2, 0
 _08043744: .4byte 0xF7FFFFFF
-_08043748: .4byte 0x02022C0C
+_08043748: .4byte gBattleTextBuff1
 _0804374C: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
 .LAbilityBattleEffects_Case34:
 	movs r0, #0x58
@@ -8671,7 +8671,7 @@ _0804374C: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
 	mov sb, r2
 	b _080437DC
 	.align 2, 0
-_08043778: .4byte 0x02022C0C
+_08043778: .4byte gBattleTextBuff1
 _0804377C: .4byte gBattleDebugStatusTextJP_Burn_5ABC57
 .LAbilityBattleEffects_Case33:
 	movs r0, #0x58
@@ -8694,7 +8694,7 @@ _0804379C:
 	mov sb, r5
 	b _080437DC
 	.align 2, 0
-_080437A8: .4byte 0x02022C0C
+_080437A8: .4byte gBattleTextBuff1
 _080437AC: .4byte gBattleDebugStatusTextJP_Freeze_5ABC5E
 _080437B0:
 	movs r0, #0x58
@@ -8729,7 +8729,7 @@ _080437DC:
 	beq _080437FC
 	b _0804383C
 	.align 2, 0
-_080437EC: .4byte 0x02022C0C
+_080437EC: .4byte gBattleTextBuff1
 _080437F0: .4byte gBattleDebugStatusTextJP_Infatuation_5ABC67
 _080437F4:
 	mov r0, sb
@@ -9741,10 +9741,10 @@ _08043FD0: .4byte BattleScript_TraceActivates
 _08043FD4: .4byte 0x02023F50
 _08043FD8: .4byte 0xFFEFFFFF
 _08043FDC: .4byte 0x02024118
-_08043FE0: .4byte 0x02022C0C
+_08043FE0: .4byte gBattleTextBuff1
 _08043FE4: .4byte 0x02023D08
 _08043FE8: .4byte 0x02023D12
-_08043FEC: .4byte 0x02022C1C
+_08043FEC: .4byte gBattleTextBuff2
 _08043FF0: .4byte 0x02023EAE
 _08043FF4:
 	strb r1, [r7]
@@ -10318,7 +10318,7 @@ _080444A4:
 	str r0, [sp, #0xc]
 	bl _08044E1E
 	.align 2, 0
-_080444E4: .4byte 0x02022C0C
+_080444E4: .4byte gBattleTextBuff1
 _080444E8: .4byte BattleScript_BerryPPHealEnd2
 _080444EC: .4byte 0x02023D08
 .LItemBattleEffects_Case22:
@@ -10480,7 +10480,7 @@ _08044612:
 _08044630:
 	b _080447D0
 	.align 2, 0
-_08044634: .4byte 0x02022C0C
+_08044634: .4byte gBattleTextBuff1
 _08044638: .4byte 0x02023E94
 .LItemBattleEffects_Case10:
 	movs r0, #0x58
@@ -10543,7 +10543,7 @@ _08044690:
 _080446AE:
 	b _08044864
 	.align 2, 0
-_080446B0: .4byte 0x02022C0C
+_080446B0: .4byte gBattleTextBuff1
 _080446B4: .4byte 0x02023E94
 .LItemBattleEffects_Case11:
 	movs r0, #0x58
@@ -10608,7 +10608,7 @@ _0804470C:
 	bl BattleScriptExecute
 	b _08044742
 	.align 2, 0
-_08044730: .4byte 0x02022C0C
+_08044730: .4byte gBattleTextBuff1
 _08044734: .4byte 0x02023E94
 _08044738: .4byte BattleScript_BerryConfuseHealEnd2
 _0804473C:
@@ -10684,7 +10684,7 @@ _080447BC:
 	bl BattleScriptExecute
 	b _080447D6
 	.align 2, 0
-_080447C4: .4byte 0x02022C0C
+_080447C4: .4byte gBattleTextBuff1
 _080447C8: .4byte 0x02023E94
 _080447CC: .4byte BattleScript_BerryConfuseHealEnd2
 _080447D0:
@@ -10759,7 +10759,7 @@ _0804484E:
 	bl BattleScriptExecute
 	b _0804486A
 	.align 2, 0
-_08044858: .4byte 0x02022C0C
+_08044858: .4byte gBattleTextBuff1
 _0804485C: .4byte 0x02023E94
 _08044860: .4byte BattleScript_BerryConfuseHealEnd2
 _08044864:
@@ -10819,8 +10819,8 @@ _0804489C:
 	movs r0, #0xf
 	b _08044A30
 	.align 2, 0
-_080448CC: .4byte 0x02022C0C
-_080448D0: .4byte 0x02022C1C
+_080448CC: .4byte gBattleTextBuff1
+_080448D0: .4byte gBattleTextBuff2
 _080448D4: .4byte 0x02023EB2
 _080448D8: .4byte 0x02024118
 .LItemBattleEffects_Case15:
@@ -10863,7 +10863,7 @@ _08044904:
 	movs r0, #0x10
 	b _080449CA
 	.align 2, 0
-_08044924: .4byte 0x02022C0C
+_08044924: .4byte gBattleTextBuff1
 _08044928: .4byte 0x02023EB2
 _0804492C: .4byte 0x02024118
 .LItemBattleEffects_Case16:
@@ -10906,7 +10906,7 @@ _08044958:
 	movs r0, #0x11
 	b _08044A30
 	.align 2, 0
-_08044978: .4byte 0x02022C0C
+_08044978: .4byte gBattleTextBuff1
 _0804497C: .4byte 0x02023EB2
 _08044980: .4byte 0x02024118
 .LItemBattleEffects_Case17:
@@ -10956,7 +10956,7 @@ _080449CA:
 	str r2, [sp, #0xc]
 	b _08044E1E
 	.align 2, 0
-_080449DC: .4byte 0x02022C0C
+_080449DC: .4byte gBattleTextBuff1
 _080449E0: .4byte 0x02023EB2
 _080449E4: .4byte 0x02024118
 _080449E8: .4byte BattleScript_BerryStatRaiseEnd2
@@ -11006,7 +11006,7 @@ _08044A30:
 	str r5, [sp, #0xc]
 	b _08044E1E
 	.align 2, 0
-_08044A40: .4byte 0x02022C0C
+_08044A40: .4byte gBattleTextBuff1
 _08044A44: .4byte 0x02023EB2
 _08044A48: .4byte 0x02024118
 _08044A4C: .4byte BattleScript_BerryStatRaiseEnd2
@@ -11157,8 +11157,8 @@ _08044AFC:
 	b _08044E1E
 	.align 2, 0
 _08044B6C: .4byte 0x02023D40
-_08044B70: .4byte 0x02022C0C
-_08044B74: .4byte 0x02022C1C
+_08044B70: .4byte gBattleTextBuff1
+_08044B74: .4byte gBattleTextBuff2
 _08044B78: .4byte 0x02023EB2
 _08044B7C: .4byte 0x02024118
 _08044B80: .4byte BattleScript_BerryStatRaiseEnd2
@@ -11421,7 +11421,7 @@ _08044D72:
 	movs r0, #0
 	b _08044DA8
 	.align 2, 0
-_08044D80: .4byte 0x02022C0C
+_08044D80: .4byte gBattleTextBuff1
 _08044D84: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _08044D88: .4byte 0xF7FFFFFF
 _08044D8C: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
@@ -11508,7 +11508,7 @@ _08044E1E:
 	b .LItemBattleEffects_Case2
 	.align 2, 0
 _08044E3C: .4byte 0xFFF0FFFF
-_08044E40: .4byte 0x02022C0C
+_08044E40: .4byte gBattleTextBuff1
 _08044E44: .4byte gBattleDebugStatusTextJP_Infatuation_5ABC67
 _08044E48: .4byte BattleScript_BerryCureChosenStatusEnd2
 _08044E4C: .4byte 0x02023FD6
@@ -11851,7 +11851,7 @@ _08045120:
 	.align 2, 0
 _08045144: .4byte 0x02023D28
 _08045148: .4byte 0xFFF0FFFF
-_0804514C: .4byte 0x02022C0C
+_0804514C: .4byte gBattleTextBuff1
 _08045150: .4byte gBattleDebugStatusTextJP_Infatuation_5ABC67
 _08045154: .4byte 0x02023FD6
 _08045158: .4byte 0x02023EB8
@@ -11958,7 +11958,7 @@ _0804521C:
 	b _080452BA
 	.align 2, 0
 _08045224: .4byte 0x02023D28
-_08045228: .4byte 0x02022C0C
+_08045228: .4byte gBattleTextBuff1
 _0804522C: .4byte gBattleDebugStatusTextJP_Poison_5ABC54
 _08045230: .4byte 0xF7FFFFFF
 _08045234: .4byte gBattleDebugStatusTextJP_Sleep_5ABC50
