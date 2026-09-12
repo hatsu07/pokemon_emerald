@@ -62,6 +62,9 @@ sContestPaintingMonOamData: @ 0x0858F640
 	.globl sContestPaintingBgPalette
 sContestPaintingBgPalette: @ 0x0858F648
 	.space 0x4, 0x00
+	.globl sBattleAICmdTable
+sBattleAICmdTable: @ 0x0858F64C
+	@ Upstream battle_ai_script_commands.c 99-entry command dispatch table.
 	.4byte BattleAICmd_if_random_less_than
 	.4byte BattleAICmd_if_random_greater_than
 	.4byte BattleAICmd_if_random_equal
@@ -162,6 +165,10 @@ sContestPaintingBgPalette: @ 0x0858F648
 	.4byte BattleAICmd_if_flash_fired
 	.4byte BattleAICmd_if_holds_item
 	@ ANALYSIS: RAW_RANGE offset=0x58F7D8, size=0x1C
+	.globl sIgnoredPowerfulMoveEffects
+sIgnoredPowerfulMoveEffects: @ 0x0858F7D8
+	@ Upstream battle_ai_script_commands.c ignored-powerful-move effect list.
+	@ 13 u16 values through 0xFFFF terminator, followed by 2 alignment bytes.
 	.byte 0x07, 0x00, 0x08, 0x00, 0x27, 0x00, 0x4B, 0x00, 0x50, 0x00, 0x91, 0x00, 0x97, 0x00, 0xA1, 0x00
 	.byte 0xAA, 0x00, 0xB6, 0x00, 0xBE, 0x00, 0xCC, 0x00, 0xFF, 0xFF, 0x00, 0x00
 	.globl sDefaultTraderNames

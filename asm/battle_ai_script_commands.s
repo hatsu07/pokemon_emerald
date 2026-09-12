@@ -68,7 +68,7 @@ _08130990: .4byte 0x0202414C
 _08130994: .4byte 0x02022C90
 _08130998: .4byte 0x0A7F098A
 _0813099C: .4byte 0x0203886A
-_081309A0: .4byte 0x082E3846
+_081309A0: .4byte gTrainers + 0xA
 	thumb_func_end BattleAI_HandleItemUseBeforeAISetup
 
 	thumb_func_start BattleAI_SetupAIData
@@ -915,7 +915,7 @@ _08131008:
 	bl _call_via_r0
 	b _0813103E
 	.align 2, 0
-_08131024: .4byte 0x0858F64C
+_08131024: .4byte sBattleAICmdTable
 _08131028:
 	adds r0, r2, #4
 	ldrb r2, [r2, #1]
@@ -3238,7 +3238,7 @@ _08132048:
 	str r0, [r4]
 	b _081320FC
 	.align 2, 0
-_081320BC: .4byte 0x0858F7D8
+_081320BC: .4byte sIgnoredPowerfulMoveEffects
 _081320C0: .4byte 0x0000FFFF
 _081320C4: .4byte gBattleMoves
 _081320C8: .4byte 0x0202414C
