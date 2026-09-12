@@ -5979,7 +5979,7 @@ PlayerPartnerHandleCmd37: @ 0x081BDB84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BDB9C: .4byte 0x020229C0
+_081BDB9C: .4byte gUnusedControllerStruct
 	thumb_func_end PlayerPartnerHandleCmd37
 
 	thumb_func_start PlayerPartnerHandleCmd38
@@ -6005,7 +6005,7 @@ PlayerPartnerHandleCmd38: @ 0x081BDBA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BDBCC: .4byte 0x020229C0
+_081BDBCC: .4byte gUnusedControllerStruct
 _081BDBD0: .4byte 0x02022D08
 _081BDBD4: .4byte 0x02023D08
 	thumb_func_end PlayerPartnerHandleCmd38
@@ -6022,7 +6022,7 @@ PlayerPartnerHandleCmd39: @ 0x081BDBD8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BDBEC: .4byte 0x020229C0
+_081BDBEC: .4byte gUnusedControllerStruct
 	thumb_func_end PlayerPartnerHandleCmd39
 
 	thumb_func_start PlayerPartnerHandleCmd40
@@ -6044,7 +6044,7 @@ PlayerPartnerHandleCmd40: @ 0x081BDBF0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BDC14: .4byte 0x020229C0
+_081BDC14: .4byte gUnusedControllerStruct
 	thumb_func_end PlayerPartnerHandleCmd40
 
 	thumb_func_start PlayerPartnerHandleHitAnimation

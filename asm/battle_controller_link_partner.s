@@ -5127,7 +5127,7 @@ LinkPartnerHandleCmd37: @ 0x0814D944
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D95C: .4byte 0x020229C0
+_0814D95C: .4byte gUnusedControllerStruct
 	thumb_func_end LinkPartnerHandleCmd37
 
 	thumb_func_start LinkPartnerHandleCmd38
@@ -5153,7 +5153,7 @@ LinkPartnerHandleCmd38: @ 0x0814D960
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D98C: .4byte 0x020229C0
+_0814D98C: .4byte gUnusedControllerStruct
 _0814D990: .4byte 0x02022D08
 _0814D994: .4byte 0x02023D08
 	thumb_func_end LinkPartnerHandleCmd38
@@ -5170,7 +5170,7 @@ LinkPartnerHandleCmd39: @ 0x0814D998
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D9AC: .4byte 0x020229C0
+_0814D9AC: .4byte gUnusedControllerStruct
 	thumb_func_end LinkPartnerHandleCmd39
 
 	thumb_func_start LinkPartnerHandleCmd40
@@ -5192,7 +5192,7 @@ LinkPartnerHandleCmd40: @ 0x0814D9B0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814D9D4: .4byte 0x020229C0
+_0814D9D4: .4byte gUnusedControllerStruct
 	thumb_func_end LinkPartnerHandleCmd40
 
 	thumb_func_start BattleControllerLinkPartner_LinkPartnerHandleHitAnimation

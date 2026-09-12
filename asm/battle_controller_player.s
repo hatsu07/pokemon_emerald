@@ -10253,7 +10253,7 @@ PlayerHandleClearUnkVar: @ 0x0805C478
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805C490: .4byte 0x020229C0
+_0805C490: .4byte gUnusedControllerStruct
 	thumb_func_end PlayerHandleClearUnkVar
 
 	thumb_func_start PlayerHandleSetUnkVar
@@ -10279,7 +10279,7 @@ PlayerHandleSetUnkVar: @ 0x0805C494
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805C4C0: .4byte 0x020229C0
+_0805C4C0: .4byte gUnusedControllerStruct
 _0805C4C4: .4byte 0x02022D08
 _0805C4C8: .4byte 0x02023D08
 	thumb_func_end PlayerHandleSetUnkVar
@@ -10296,7 +10296,7 @@ PlayerHandleClearUnkFlag: @ 0x0805C4CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805C4E0: .4byte 0x020229C0
+_0805C4E0: .4byte gUnusedControllerStruct
 	thumb_func_end PlayerHandleClearUnkFlag
 
 	thumb_func_start PlayerHandleToggleUnkFlag
@@ -10318,7 +10318,7 @@ PlayerHandleToggleUnkFlag: @ 0x0805C4E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805C508: .4byte 0x020229C0
+_0805C508: .4byte gUnusedControllerStruct
 	thumb_func_end PlayerHandleToggleUnkFlag
 
 	thumb_func_start PlayerHandleHitAnimation

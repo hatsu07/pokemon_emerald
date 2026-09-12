@@ -5746,7 +5746,7 @@ RecordedPlayerHandleClearUnkVar: @ 0x0818C56C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C584: .4byte 0x020229C0
+_0818C584: .4byte gUnusedControllerStruct
 	thumb_func_end RecordedPlayerHandleClearUnkVar
 
 	thumb_func_start RecordedPlayerHandleSetUnkVar
@@ -5772,7 +5772,7 @@ RecordedPlayerHandleSetUnkVar: @ 0x0818C588
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C5B4: .4byte 0x020229C0
+_0818C5B4: .4byte gUnusedControllerStruct
 _0818C5B8: .4byte 0x02022D08
 _0818C5BC: .4byte 0x02023D08
 	thumb_func_end RecordedPlayerHandleSetUnkVar
@@ -5789,7 +5789,7 @@ RecordedPlayerHandleClearUnkFlag: @ 0x0818C5C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C5D4: .4byte 0x020229C0
+_0818C5D4: .4byte gUnusedControllerStruct
 	thumb_func_end RecordedPlayerHandleClearUnkFlag
 
 	thumb_func_start RecordedPlayerHandleToggleUnkFlag
@@ -5811,7 +5811,7 @@ RecordedPlayerHandleToggleUnkFlag: @ 0x0818C5D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818C5FC: .4byte 0x020229C0
+_0818C5FC: .4byte gUnusedControllerStruct
 	thumb_func_end RecordedPlayerHandleToggleUnkFlag
 
 	thumb_func_start RecordedPlayerHandleHitAnimation

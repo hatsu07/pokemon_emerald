@@ -3957,7 +3957,7 @@ RecordedOpponentHandleCmd37: @ 0x08188F44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08188F5C: .4byte 0x020229C0
+_08188F5C: .4byte gUnusedControllerStruct
 	thumb_func_end RecordedOpponentHandleCmd37
 
 	thumb_func_start RecordedOpponentHandleCmd38
@@ -3983,7 +3983,7 @@ RecordedOpponentHandleCmd38: @ 0x08188F60
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08188F8C: .4byte 0x020229C0
+_08188F8C: .4byte gUnusedControllerStruct
 _08188F90: .4byte 0x02022D08
 _08188F94: .4byte 0x02023D08
 	thumb_func_end RecordedOpponentHandleCmd38
@@ -4000,7 +4000,7 @@ RecordedOpponentHandleCmd39: @ 0x08188F98
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08188FAC: .4byte 0x020229C0
+_08188FAC: .4byte gUnusedControllerStruct
 	thumb_func_end RecordedOpponentHandleCmd39
 
 	thumb_func_start RecordedOpponentHandleCmd40
@@ -4022,7 +4022,7 @@ RecordedOpponentHandleCmd40: @ 0x08188FB0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08188FD4: .4byte 0x020229C0
+_08188FD4: .4byte gUnusedControllerStruct
 	thumb_func_end RecordedOpponentHandleCmd40
 
 	thumb_func_start RecordedOpponentHandleHitAnimation

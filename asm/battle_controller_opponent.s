@@ -6279,7 +6279,7 @@ OpponentHandleClearUnkVar: @ 0x080620C0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080620D8: .4byte 0x020229C0
+_080620D8: .4byte gUnusedControllerStruct
 	thumb_func_end OpponentHandleClearUnkVar
 
 	thumb_func_start OpponentHandleSetUnkVar
@@ -6305,7 +6305,7 @@ OpponentHandleSetUnkVar: @ 0x080620DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08062108: .4byte 0x020229C0
+_08062108: .4byte gUnusedControllerStruct
 _0806210C: .4byte 0x02022D08
 _08062110: .4byte 0x02023D08
 	thumb_func_end OpponentHandleSetUnkVar
@@ -6322,7 +6322,7 @@ OpponentHandleClearUnkFlag: @ 0x08062114
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08062128: .4byte 0x020229C0
+_08062128: .4byte gUnusedControllerStruct
 	thumb_func_end OpponentHandleClearUnkFlag
 
 	thumb_func_start OpponentHandleToggleUnkFlag
@@ -6344,7 +6344,7 @@ OpponentHandleToggleUnkFlag: @ 0x0806212C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08062150: .4byte 0x020229C0
+_08062150: .4byte gUnusedControllerStruct
 	thumb_func_end OpponentHandleToggleUnkFlag
 
 	thumb_func_start OpponentHandleHitAnimation

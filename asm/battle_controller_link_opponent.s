@@ -5805,7 +5805,7 @@ LinkOpponentHandleClearUnkVar: @ 0x08066ECC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08066EE4: .4byte 0x020229C0
+_08066EE4: .4byte gUnusedControllerStruct
 	thumb_func_end LinkOpponentHandleClearUnkVar
 
 	thumb_func_start LinkOpponentHandleSetUnkVar
@@ -5831,7 +5831,7 @@ LinkOpponentHandleSetUnkVar: @ 0x08066EE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08066F14: .4byte 0x020229C0
+_08066F14: .4byte gUnusedControllerStruct
 _08066F18: .4byte 0x02022D08
 _08066F1C: .4byte 0x02023D08
 	thumb_func_end LinkOpponentHandleSetUnkVar
@@ -5848,7 +5848,7 @@ LinkOpponentHandleClearUnkFlag: @ 0x08066F20
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08066F34: .4byte 0x020229C0
+_08066F34: .4byte gUnusedControllerStruct
 	thumb_func_end LinkOpponentHandleClearUnkFlag
 
 	thumb_func_start LinkOpponentHandleToggleUnkFlag
@@ -5870,7 +5870,7 @@ LinkOpponentHandleToggleUnkFlag: @ 0x08066F38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08066F5C: .4byte 0x020229C0
+_08066F5C: .4byte gUnusedControllerStruct
 	thumb_func_end LinkOpponentHandleToggleUnkFlag
 
 	thumb_func_start LinkOpponentHandleHitAnimation
