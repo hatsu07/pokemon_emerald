@@ -832,7 +832,7 @@ ExpandPlaceholder_Aqua: @ 0x08008D94
 	ldr r0, _08008D98
 	bx lr
 	.align 2, 0
-_08008D98: .4byte 0x085C8C3C
+_08008D98: .4byte gText_ExpandedPlaceholder_Aqua
 	thumb_func_end ExpandPlaceholder_Aqua
 
 	thumb_func_start ExpandPlaceholder_Magma
@@ -840,7 +840,7 @@ ExpandPlaceholder_Magma: @ 0x08008D9C
 	ldr r0, _08008DA0
 	bx lr
 	.align 2, 0
-_08008DA0: .4byte 0x085C8C40
+_08008DA0: .4byte gText_ExpandedPlaceholder_Magma
 	thumb_func_end ExpandPlaceholder_Magma
 
 	thumb_func_start ExpandPlaceholder_Archie
