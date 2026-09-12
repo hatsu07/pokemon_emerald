@@ -538,7 +538,7 @@ Task_IntroLoadPart1Graphics: @ 0x0816CCFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816CEA0: .4byte 0x0203B994
+_0816CEA0: .4byte sIntroCharacterGender
 _0816CEA4: .4byte gIntro1Bg_Gfx
 _0816CEA8: .4byte gIntro1Bg0_Tilemap
 _0816CEAC: .4byte 0x06008000
@@ -1027,7 +1027,7 @@ Task_IntroLoadPart2Graphics: @ 0x0816D270
 	.align 2, 0
 _0816D2B4: .4byte 0x0203B9F0
 _0816D2B8: .4byte 0x0203B9F2
-_0816D2BC: .4byte 0x0203B998
+_0816D2BC: .4byte sFlygonYOffset
 _0816D2C0: .4byte 0x03005B60
 _0816D2C4: .4byte Task_IntroStartBikeRide
 	thumb_func_end Task_IntroLoadPart2Graphics
@@ -1046,7 +1046,7 @@ Task_IntroStartBikeRide: @ 0x0816D2C8
 	bl LoadCompressedSpriteSheet
 	b _0816D2EE
 	.align 2, 0
-_0816D2E0: .4byte 0x0203B994
+_0816D2E0: .4byte sIntroCharacterGender
 _0816D2E4: .4byte gIntroCreditsBrendanSpriteSheet
 _0816D2E8:
 	ldr r0, _0816D350
@@ -1102,7 +1102,7 @@ _0816D360: .4byte gIntroCreditsSpritePalettes
 _0816D364: .4byte sSpritePalettes_RunningPokemon
 _0816D368: .4byte sSpriteTemplate_Manectric
 _0816D36C: .4byte sSpriteTemplate_Torchic
-_0816D370: .4byte 0x0203B994
+_0816D370: .4byte sIntroCharacterGender
 _0816D374:
 	adds r0, r5, #0
 	movs r1, #0x64
@@ -1382,7 +1382,7 @@ _0816D5B4: .4byte 0x000004BE
 _0816D5B8: .4byte 0x00000572
 _0816D5BC: .4byte 0x00000576
 _0816D5C0: .4byte 0x000006BF
-_0816D5C4: .4byte 0x0203B998
+_0816D5C4: .4byte sFlygonYOffset
 _0816D5C8: .4byte 0x000001FF
 	thumb_func_end Task_IntroHandleBikeAndFlygonMovement
 
@@ -5867,7 +5867,7 @@ _0816F8F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816F918: .4byte 0x0203B998
+_0816F918: .4byte sFlygonYOffset
 	thumb_func_end SpriteCB_IntroGraphicsFlygon
 
 	thumb_func_start SpriteCB_LogoLetter

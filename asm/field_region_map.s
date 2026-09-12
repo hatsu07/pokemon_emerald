@@ -25,7 +25,7 @@ FieldInitRegionMap: @ 0x0816FF84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816FFB0: .4byte 0x0203B99C
+_0816FFB0: .4byte sFieldRegionMapHandler
 _0816FFB4: .4byte 0x0000088C
 _0816FFB8: .4byte MCB2_InitRegionMapRegisters
 	thumb_func_end FieldInitRegionMap
@@ -133,7 +133,7 @@ _0817009E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081700A8: .4byte 0x0203B99C
+_081700A8: .4byte sFieldRegionMapHandler
 _081700AC: .4byte 0x0000088C
 _081700B0: .4byte .LFieldUpdateRegionMap_JumpTable
 .LFieldUpdateRegionMap_JumpTable: @ jump table
@@ -209,7 +209,7 @@ _08170140: .4byte gText_Hoenn
 	adds r1, r1, r0
 	b _081701C4
 	.align 2, 0
-_08170164: .4byte 0x0203B99C
+_08170164: .4byte sFieldRegionMapHandler
 _08170168: .4byte 0x0000088C
 .LFieldUpdateRegionMap_Case3:
 	ldr r0, _0817017C
@@ -241,7 +241,7 @@ _08170192:
 	adds r1, r1, r0
 	b _081701C4
 	.align 2, 0
-_081701A4: .4byte 0x0203B99C
+_081701A4: .4byte sFieldRegionMapHandler
 _081701A8: .4byte 0x0000088C
 .LFieldUpdateRegionMap_Case5:
 	movs r0, #1
@@ -263,7 +263,7 @@ _081701C4:
 	strh r0, [r1]
 	b _08170202
 	.align 2, 0
-_081701CC: .4byte 0x0203B99C
+_081701CC: .4byte sFieldRegionMapHandler
 _081701D0: .4byte 0x0000088C
 .LFieldUpdateRegionMap_Case6:
 	ldr r0, _0817020C
@@ -293,7 +293,7 @@ _08170202:
 	bx r0
 	.align 2, 0
 _0817020C: .4byte gPaletteFade
-_08170210: .4byte 0x0203B99C
+_08170210: .4byte sFieldRegionMapHandler
 	thumb_func_end FieldUpdateRegionMap
 
 	thumb_func_start PrintRegionMapSecName
@@ -318,7 +318,7 @@ PrintRegionMapSecName: @ 0x08170214
 	bl ScheduleBgCopyTilemapToVram
 	b _08170254
 	.align 2, 0
-_08170240: .4byte 0x0203B99C
+_08170240: .4byte sFieldRegionMapHandler
 _08170244:
 	movs r0, #0
 	movs r1, #0x11
