@@ -2210,7 +2210,7 @@ _080305D4: .4byte sBirchSpeechShadowGfx
 _080305D8: .4byte sBirchSpeechBgMap
 _080305DC: .4byte 0x06003800
 _080305E0: .4byte sBirchSpeechBgPals
-_080305E4: .4byte 0x082D28B6
+_080305E4: .4byte sBirchSpeechBgGradientPal + 0x10
 _080305E8: .4byte 0x03005B60
 _080305EC: .4byte Task_NewGameBirchSpeech_WaitToShowBirch
 	thumb_func_end Task_NewGameBirchSpeech_Init_StartFadeIn
@@ -4872,7 +4872,7 @@ NewGameBirchSpeech_ShowGenderMenu: @ 0x08031AB4
 	bx r0
 	.align 2, 0
 _08031B18: .4byte sNewGameBirchSpeechTextWindows + 8
-_08031B1C: .4byte 0x082D29A8
+_08031B1C: .4byte sMenuActions_Gender
 	thumb_func_end NewGameBirchSpeech_ShowGenderMenu
 
 	thumb_func_start NewGameBirchSpeech_ProcessGenderMenuInput

@@ -152,6 +152,9 @@ gMainMenuData_082D2980 = sBirchBgTemplate
 gMainMenuData_082D2984 = sScrollArrowsTemplate_MainMenu
 	.globl gMainMenuData_082D29A4
 gMainMenuData_082D29A4 = sSpriteAffineAnimTable_PlayerShrink
+	.globl sMenuActions_Gender
+sMenuActions_Gender: @ 0x082D29A8
+	@ Upstream main_menu.c: two-entry struct MenuAction gender menu.
 	.4byte gText_ScriptMenuMale
 	.4byte NULL
 	.4byte gText_ScriptMenuFemale
