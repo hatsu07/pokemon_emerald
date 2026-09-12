@@ -530,7 +530,7 @@ FormatMonSizeRecord: @ 0x080FA1A0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA1EC: .4byte 0x08569550
+_080FA1EC: .4byte gText_DecimalPoint
 	thumb_func_end FormatMonSizeRecord
 
 	thumb_func_start CompareMonSize
