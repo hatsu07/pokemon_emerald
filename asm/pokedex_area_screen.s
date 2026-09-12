@@ -14,7 +14,7 @@ ResetDrawAreaGlowState: @ 0x0813CA30
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_0813CA40: .4byte 0x0203A848
+_0813CA40: .4byte sPokedexAreaScreen
 	thumb_func_end ResetDrawAreaGlowState
 
 	thumb_func_start DrawAreaGlow
@@ -35,7 +35,7 @@ DrawAreaGlow: @ 0x0813CA44
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813CA64: .4byte 0x0203A848
+_0813CA64: .4byte sPokedexAreaScreen
 _0813CA68: .4byte .LDrawAreaGlow_JumpTable
 .LDrawAreaGlow_JumpTable: @ jump table
 	.4byte .LDrawAreaGlow_Case0 @ case 0
@@ -50,7 +50,7 @@ _0813CA68: .4byte .LDrawAreaGlow_JumpTable
 	bl FindMapsWithMon
 	b _0813CB00
 	.align 2, 0
-_0813CA8C: .4byte 0x0203A848
+_0813CA8C: .4byte sPokedexAreaScreen
 .LDrawAreaGlow_Case1:
 	bl BuildAreaGlowTilemap
 	b _0813CB00
@@ -75,7 +75,7 @@ _0813CA8C: .4byte 0x0203A848
 	b _0813CB00
 	.align 2, 0
 _0813CAC0: .4byte sAreaGlow_Gfx
-_0813CAC4: .4byte 0x0203A848
+_0813CAC4: .4byte sPokedexAreaScreen
 .LDrawAreaGlow_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -117,7 +117,7 @@ _0813CB12:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0813CB18: .4byte 0x0203A848
+_0813CB18: .4byte sPokedexAreaScreen
 	thumb_func_end DrawAreaGlow
 
 	thumb_func_start FindMapsWithMon
@@ -210,7 +210,7 @@ _0813CB9C:
 	beq _0813CBEA
 	b _0813CC0A
 	.align 2, 0
-_0813CBC4: .4byte 0x0203A848
+_0813CBC4: .4byte sPokedexAreaScreen
 _0813CBC8: .4byte 0x000006E2
 _0813CBCC: .4byte 0x0000403E
 _0813CBD0: .4byte 0x000006E4
@@ -398,7 +398,7 @@ _0813CD34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813CD3C: .4byte 0x0203A848
+_0813CD3C: .4byte sPokedexAreaScreen
 	thumb_func_end SetAreaHasMon
 
 	thumb_func_start SetSpecialMapHasMon
@@ -507,7 +507,7 @@ _0813CDFE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813CE04: .4byte 0x0203A848
+_0813CE04: .4byte sPokedexAreaScreen
 _0813CE08: .4byte sMovingRegionMapSections
 _0813CE0C: .4byte sLandmarkData
 	thumb_func_end SetSpecialMapHasMon
@@ -585,7 +585,7 @@ _0813CE98:
 	movs r0, #0
 	b _0813CEAA
 	.align 2, 0
-_0813CE9C: .4byte 0x0203A848
+_0813CE9C: .4byte sPokedexAreaScreen
 _0813CEA0: .4byte 0x000006E2
 _0813CEA4: .4byte 0x000006E4
 _0813CEA8:
@@ -914,7 +914,7 @@ _0813D0D2:
 	strh r0, [r3]
 	b .LBuildAreaGlowTilemap_Case3_7
 	.align 2, 0
-_0813D0F4: .4byte 0x0203A848
+_0813D0F4: .4byte sPokedexAreaScreen
 _0813D0F8: .4byte 0x0000027F
 _0813D0FC: .4byte 0x0000FFFF
 _0813D100: .4byte 0x0000A010
@@ -1178,7 +1178,7 @@ StartAreaGlow: @ 0x0813D2CC
 	strb r0, [r1]
 	b _0813D30A
 	.align 2, 0
-_0813D2F8: .4byte 0x0203A848
+_0813D2F8: .4byte sPokedexAreaScreen
 _0813D2FC: .4byte 0x0000061E
 _0813D300:
 	ldr r0, [r3]
@@ -1257,7 +1257,7 @@ DoAreaGlow: @ 0x0813D360
 	adds r0, r2, r3
 	b _0813D3AC
 	.align 2, 0
-_0813D39C: .4byte 0x0203A848
+_0813D39C: .4byte sPokedexAreaScreen
 _0813D3A0: .4byte 0x0000061E
 _0813D3A4: .4byte 0x00000616
 _0813D3A8:
@@ -1452,7 +1452,7 @@ ShowPokedexAreaScreen: @ 0x0813D4DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813D520: .4byte 0x0203A848
+_0813D520: .4byte sPokedexAreaScreen
 _0813D524: .4byte 0x000015BC
 _0813D528: .4byte Task_PokedexAreaScreen_0
 _0813D52C: .4byte 0x03005B60
@@ -1525,7 +1525,7 @@ _0813D55C: .4byte .LTask_PokedexAreaScreen_0_JumpTable
 	b _0813D688
 	.align 2, 0
 _0813D5D0: .4byte sPokedexAreaMapTemplate
-_0813D5D4: .4byte 0x0203A848
+_0813D5D4: .4byte sPokedexAreaScreen
 .LTask_PokedexAreaScreen_0_Case2:
 	bl TryShowPokedexAreaMap
 	cmp r0, #1
@@ -1558,7 +1558,7 @@ _0813D5D4: .4byte 0x0203A848
 	bl PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs
 	b _0813D688
 	.align 2, 0
-_0813D61C: .4byte 0x0203A848
+_0813D61C: .4byte sPokedexAreaScreen
 _0813D620: .4byte 0x000006EC
 .LTask_PokedexAreaScreen_0_Case6:
 	bl CreateAreaMarkerSprites
@@ -1744,7 +1744,7 @@ _0813D756:
 	b _0813D7AC
 	.align 2, 0
 _0813D794: .4byte gPaletteFade
-_0813D798: .4byte 0x0203A848
+_0813D798: .4byte sPokedexAreaScreen
 _0813D79C:
 	ldr r0, _0813D7B4
 	lsls r1, r5, #2
@@ -1933,7 +1933,7 @@ _0813D8FC: .4byte sAreaMarkerSpriteSheet
 _0813D900: .4byte sAreaMarkerSpritePalette
 _0813D904: .4byte 0x03001204
 _0813D908: .4byte 0x03001200
-_0813D90C: .4byte 0x0203A848
+_0813D90C: .4byte sPokedexAreaScreen
 _0813D910: .4byte 0x03001202
 _0813D914: .4byte 0x030011FC
 _0813D918: .4byte gRegionMapEntries
@@ -2006,7 +2006,7 @@ _0813D996:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813D9A8: .4byte 0x0203A848
+_0813D9A8: .4byte sPokedexAreaScreen
 	thumb_func_end DestroyAreaMarkerSprites
 
 	thumb_func_start LoadAreaUnknownGraphics
@@ -2030,7 +2030,7 @@ LoadAreaUnknownGraphics: @ 0x0813D9AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813D9D8: .4byte 0x0203A848
+_0813D9D8: .4byte sPokedexAreaScreen
 _0813D9DC: .4byte 0x00000FBC
 _0813D9E0: .4byte 0x00030600
 _0813D9E4: .4byte gPokedexAreaScreenAreaUnknown_Gfx
@@ -2066,7 +2066,7 @@ _0813DA08:
 	bls _0813DA08
 	b _0813DAA8
 	.align 2, 0
-_0813DA20: .4byte 0x0203A848
+_0813DA20: .4byte sPokedexAreaScreen
 _0813DA24:
 	movs r4, #0
 	ldr r5, _0813DA78
@@ -2115,7 +2115,7 @@ _0813DA78: .4byte 0x020205AC
 _0813DA7C: .4byte sAreaUnknownSpriteTemplate
 _0813DA80: .4byte 0x000003FF
 _0813DA84: .4byte 0xFFFFFC00
-_0813DA88: .4byte 0x0203A848
+_0813DA88: .4byte sPokedexAreaScreen
 _0813DA8C:
 	ldr r0, _0813DAB0
 	ldr r1, [r0]
@@ -2137,7 +2137,7 @@ _0813DAA8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813DAB0: .4byte 0x0203A848
+_0813DAB0: .4byte sPokedexAreaScreen
 	thumb_func_end CreateAreaUnknownSprites
 
 	thumb_func_start CB2_BeginEvolutionScene

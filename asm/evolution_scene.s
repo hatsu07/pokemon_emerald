@@ -333,7 +333,7 @@ _0813DE30: .4byte gBattle_BG3_X
 _0813DE34: .4byte gBattle_BG3_Y
 _0813DE38: .4byte gBattleEnvironment
 _0813DE3C: .4byte 0x030030BC
-_0813DE40: .4byte 0x0203A84C
+_0813DE40: .4byte sEvoStructPtr
 _0813DE44: .4byte 0x02021C40
 _0813DE48: .4byte 0x02021C54
 _0813DE4C: .4byte gSpeciesNames
@@ -527,7 +527,7 @@ CB2_EvolutionSceneLoadGraphics: @ 0x0813DE80
 	bx r0
 	.align 2, 0
 _0813E018: .4byte 0x03005B60
-_0813E01C: .4byte 0x0203A84C
+_0813E01C: .4byte sEvoStructPtr
 _0813E020: .4byte gPlayerParty
 _0813E024: .4byte 0x05006000
 _0813E028: .4byte gBattle_BG0_X
@@ -586,7 +586,7 @@ _0813E0A6:
 	mov pc, r0
 	.align 2, 0
 _0813E0B0: .4byte 0x03005B60
-_0813E0B4: .4byte 0x0203A84C
+_0813E0B4: .4byte sEvoStructPtr
 _0813E0B8: .4byte gPlayerParty
 _0813E0BC: .4byte 0x03002360
 _0813E0C0: .4byte .LCB2_TradeEvolutionSceneLoadGraphics_JumpTable
@@ -755,7 +755,7 @@ _0813E1F0: .4byte gMonSpritesGfxPtr
 	.align 2, 0
 _0813E24C: .4byte gMultiuseSpriteTemplate
 _0813E250: .4byte gDummySpriteAffineAnimTable
-_0813E254: .4byte 0x0203A84C
+_0813E254: .4byte sEvoStructPtr
 _0813E258: .4byte 0x020205AC
 _0813E25C: .4byte SpriteCallbackDummy_2
 _0813E260: .4byte 0x03002360
@@ -990,7 +990,7 @@ _0813E448: .4byte 0x02021C40
 _0813E44C: .4byte 0x02021C54
 _0813E450: .4byte gSpeciesNames
 _0813E454: .4byte 0x02021C3C
-_0813E458: .4byte 0x0203A84C
+_0813E458: .4byte sEvoStructPtr
 _0813E45C: .4byte gMonFrontPicTable
 _0813E460: .4byte gMonSpritesGfxPtr
 _0813E464: .4byte gMultiuseSpriteTemplate
@@ -1343,7 +1343,7 @@ _0813E738:
 	bl _0813F26C
 	.align 2, 0
 _0813E790: .4byte 0x020205AC
-_0813E794: .4byte 0x0203A84C
+_0813E794: .4byte sEvoStructPtr
 _0813E798: .4byte 0x03005B60
 _0813E79C:
 	ldr r0, _0813E7CC
@@ -1390,7 +1390,7 @@ _0813E7EC:
 	adds r4, r4, r1
 	b _0813EC58
 	.align 2, 0
-_0813E800: .4byte 0x0203A84C
+_0813E800: .4byte sEvoStructPtr
 _0813E804: .4byte 0x03005B60
 .LTask_EvolutionScene_Case3:
 	ldr r0, _0813E830
@@ -1411,7 +1411,7 @@ _0813E81A:
 	adds r1, r1, r0
 	b _0813ED1A
 	.align 2, 0
-_0813E830: .4byte 0x0203A84C
+_0813E830: .4byte sEvoStructPtr
 _0813E834: .4byte 0x03005B60
 _0813E838:
 	bl IsSEPlaying
@@ -1494,7 +1494,7 @@ _0813E8C6:
 	bl _0813F26C
 	.align 2, 0
 _0813E8E8: .4byte gBattleCommunication
-_0813E8EC: .4byte 0x0203A84C
+_0813E8EC: .4byte sEvoStructPtr
 _0813E8F0:
 	ldr r4, _0813E920
 	ldrb r0, [r4, #2]
@@ -1520,7 +1520,7 @@ _0813E906:
 	b _0813ED1A
 	.align 2, 0
 _0813E920: .4byte gBattleCommunication
-_0813E924: .4byte 0x0203A84C
+_0813E924: .4byte sEvoStructPtr
 _0813E928:
 	ldr r2, _0813E964
 	ldr r1, [r2]
@@ -1552,7 +1552,7 @@ _0813E958:
 	adds r1, r1, r5
 	b _0813ED1A
 	.align 2, 0
-_0813E964: .4byte 0x0203A84C
+_0813E964: .4byte sEvoStructPtr
 _0813E968: .4byte gBattleCommunication
 _0813E96C:
 	bl LaunchTask_PreEvoSparklesSet2
@@ -1640,7 +1640,7 @@ _0813E9EE:
 	b _0813ED1A
 	.align 2, 0
 _0813EA20: .4byte gPlttBufferUnfaded + 0x40
-_0813EA24: .4byte 0x0203A84C
+_0813EA24: .4byte sEvoStructPtr
 _0813EA28: .4byte 0x03005B60
 .LTask_EvolutionScene_Case13:
 	ldr r0, _0813EA50
@@ -1662,7 +1662,7 @@ _0813EA3C:
 	b _0813EC5A
 	.align 2, 0
 _0813EA50: .4byte gPaletteFade
-_0813EA54: .4byte 0x0203A84C
+_0813EA54: .4byte sEvoStructPtr
 .LTask_EvolutionScene_Case14:
 	bl IsCryFinished
 	lsls r0, r0, #0x18
@@ -1846,7 +1846,7 @@ _0813EBCE:
 	b _0813F26C
 	.align 2, 0
 _0813EBF0: .4byte gPaletteFade
-_0813EBF4: .4byte 0x0203A84C
+_0813EBF4: .4byte sEvoStructPtr
 _0813EBF8: .4byte 0x03005F28
 .LTask_EvolutionScene_Case17:
 	ldr r0, _0813EC30
@@ -1904,7 +1904,7 @@ _0813EC5E:
 	b _0813F26C
 	.align 2, 0
 _0813EC68: .4byte gPaletteFade
-_0813EC6C: .4byte 0x0203A84C
+_0813EC6C: .4byte sEvoStructPtr
 .LTask_EvolutionScene_Case19:
 	ldr r0, _0813EC9C
 	ldr r0, [r0]
@@ -1928,7 +1928,7 @@ _0813EC80:
 	bl StringExpandPlaceholders
 	b _0813ECB4
 	.align 2, 0
-_0813EC9C: .4byte 0x0203A84C
+_0813EC9C: .4byte sEvoStructPtr
 _0813ECA0: .4byte 0x03005B60
 _0813ECA4: .4byte 0x02021C7C
 _0813ECA8: .4byte gText_EvolutionQuestionPause
@@ -2786,7 +2786,7 @@ _0813F3EC:
 	.align 2, 0
 _0813F430: .4byte gPaletteFade
 _0813F434: .4byte 0x020205AC
-_0813F438: .4byte 0x0203A84C
+_0813F438: .4byte sEvoStructPtr
 _0813F43C: .4byte gBattleCommunication
 _0813F440: .4byte 0x03005B60
 _0813F444: .4byte 0x00000603
@@ -2818,7 +2818,7 @@ _0813F45E:
 	bl _0813FD8C
 	.align 2, 0
 _0813F480: .4byte gBattleCommunication
-_0813F484: .4byte 0x0203A84C
+_0813F484: .4byte sEvoStructPtr
 _0813F488:
 	ldr r4, _0813F4B0
 	ldrb r0, [r4, #2]
@@ -2840,7 +2840,7 @@ _0813F49E:
 	b _0813F768
 	.align 2, 0
 _0813F4B0: .4byte gBattleCommunication
-_0813F4B4: .4byte 0x0203A84C
+_0813F4B4: .4byte sEvoStructPtr
 _0813F4B8:
 	ldr r2, _0813F4EC
 	ldr r1, [r2]
@@ -2868,7 +2868,7 @@ _0813F4CC:
 _0813F4E8:
 	b _0813F768
 	.align 2, 0
-_0813F4EC: .4byte 0x0203A84C
+_0813F4EC: .4byte sEvoStructPtr
 _0813F4F0: .4byte gBattleCommunication
 _0813F4F4:
 	bl LaunchTask_PreEvoSparklesSet2
@@ -2946,7 +2946,7 @@ _0813F56E:
 	bl memcpy
 	b _0813F7AE
 	.align 2, 0
-_0813F594: .4byte 0x0203A84C
+_0813F594: .4byte sEvoStructPtr
 _0813F598: .4byte 0x03005B60
 _0813F59C: .4byte gPlttBufferUnfaded + 0x40
 .LTask_TradeEvolutionScene_Case12:
@@ -3114,7 +3114,7 @@ _0813F6F0:
 	bl SetMainCallback2
 	b _0813FD8C
 	.align 2, 0
-_0813F718: .4byte 0x0203A84C
+_0813F718: .4byte sEvoStructPtr
 _0813F71C: .4byte 0x030030B4
 _0813F720: .4byte 0x03005F28
 .LTask_TradeEvolutionScene_Case15:
@@ -3164,7 +3164,7 @@ _0813F770:
 	.align 2, 0
 _0813F778: .4byte gBattleCommunication
 _0813F77C: .4byte 0x020205AC
-_0813F780: .4byte 0x0203A84C
+_0813F780: .4byte sEvoStructPtr
 _0813F784: .4byte 0x0004001C
 _0813F788: .4byte 0x00007FFF
 .LTask_TradeEvolutionScene_Case16:
@@ -3192,7 +3192,7 @@ _0813F7AE:
 	b _0813FD8C
 	.align 2, 0
 _0813F7B8: .4byte gPaletteFade
-_0813F7BC: .4byte 0x0203A84C
+_0813F7BC: .4byte sEvoStructPtr
 .LTask_TradeEvolutionScene_Case17:
 	ldr r0, _0813F7F4
 	ldr r0, [r0]
@@ -3219,7 +3219,7 @@ _0813F7D0:
 	strh r1, [r0, #0x1a]
 	b _0813FD54
 	.align 2, 0
-_0813F7F4: .4byte 0x0203A84C
+_0813F7F4: .4byte sEvoStructPtr
 _0813F7F8: .4byte 0x02021C7C
 _0813F7FC: .4byte gText_EvolutionQuestionPause
 _0813F800: .4byte 0x03005B60
@@ -4066,7 +4066,7 @@ _0813FF62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813FF68: .4byte 0x0203A850
+_0813FF68: .4byte sBgAnimPal
 	thumb_func_end Task_UpdateBgPalette
 
 	thumb_func_start CreateBgAnimTask
@@ -4263,7 +4263,7 @@ InitMovingBackgroundTask: @ 0x081400C8
 	movs r4, #2
 	b _081400F4
 	.align 2, 0
-_081400EC: .4byte 0x0203A850
+_081400EC: .4byte sBgAnimPal
 _081400F0:
 	movs r6, #1
 	movs r4, #3
@@ -4455,7 +4455,7 @@ RestoreBgAfterAnim: @ 0x0814023C
 _08140298: .4byte gBattle_BG1_X
 _0814029C: .4byte gBattle_BG1_Y
 _081402A0: .4byte gBattle_BG2_X
-_081402A4: .4byte 0x0203A850
+_081402A4: .4byte sBgAnimPal
 	thumb_func_end RestoreBgAfterAnim
 
 	thumb_func_start EvoScene_DoMonAnimation
