@@ -478,8 +478,8 @@ DecorationItemsMenuAction_Trade: @ 0x08133D54
 	b _08133DC0
 	.align 2, 0
 _08133D9C: .4byte gSpecialVar_0x8006
-_08133DA0: .4byte 0x02039E3E
-_08133DA4: .4byte 0x02039E18
+_08133DA0: .4byte gCurDecorationIndex
+_08133DA4: .4byte gCurDecorationItems
 _08133DA8: .4byte 0x02021C68
 _08133DAC: .4byte gSpecialVar_0x8004
 _08133DB0: .4byte gDecorationNameFields

@@ -45,10 +45,10 @@ _08126994:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126998: .4byte 0x02039E3F
-_0812699C: .4byte 0x02039E18
+_08126998: .4byte sCurDecorationCategory
+_0812699C: .4byte gCurDecorationItems
 _081269A0: .4byte 0x0203B90C
-_081269A4: .4byte 0x02039E48
+_081269A4: .4byte sDecorationContext
 _081269A8: .4byte 0x03005AEC
 _081269AC: .4byte 0x00001AAE
 _081269B0: .4byte 0x00001ABE
@@ -81,7 +81,7 @@ AddDecorationWindow: @ 0x081269BC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081269F0: .4byte 0x02039E54
+_081269F0: .4byte sDecorMenuWindowIds
 _081269F4: .4byte gDecorationData_08581A74
 	thumb_func_end AddDecorationWindow
 
@@ -106,7 +106,7 @@ RemoveDecorationWindow: @ 0x081269F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126A24: .4byte 0x02039E54
+_08126A24: .4byte sDecorMenuWindowIds
 	thumb_func_end RemoveDecorationWindow
 
 	thumb_func_start AddDecorationActionsWindow
@@ -150,7 +150,7 @@ AddDecorationActionsWindow: @ 0x08126A28
 	bx r0
 	.align 2, 0
 _08126A7C: .4byte sDecorationMainMenuActions
-_08126A80: .4byte 0x02039E1C
+_08126A80: .4byte sDecorationActionsCursorPos
 	thumb_func_end AddDecorationActionsWindow
 
 	thumb_func_start InitDecorationActionsWindow
@@ -165,7 +165,7 @@ InitDecorationActionsWindow: @ 0x08126A84
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126A9C: .4byte 0x02039E1C
+_08126A9C: .4byte sDecorationActionsCursorPos
 	thumb_func_end InitDecorationActionsWindow
 
 	thumb_func_start DoSecretBaseDecorationMenu
@@ -199,7 +199,7 @@ DoSecretBaseDecorationMenu: @ 0x08126AA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126ADC: .4byte 0x02039E48
+_08126ADC: .4byte sDecorationContext
 _08126AE0: .4byte 0x03005AEC
 _08126AE4: .4byte 0x00001AAE
 _08126AE8: .4byte 0x00001ABE
@@ -238,7 +238,7 @@ DoPlayerRoomDecorationMenu: @ 0x08126AF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126B30: .4byte 0x02039E48
+_08126B30: .4byte sDecorationContext
 _08126B34: .4byte 0x03005AEC
 _08126B38: .4byte 0x0000271C
 _08126B3C: .4byte 0x00002728
@@ -285,7 +285,7 @@ HandleDecorationActionsMenuInput: @ 0x08126B48
 	.align 2, 0
 _08126B94: .4byte gPaletteFade
 _08126B98: .4byte sDecorationMainMenuActions
-_08126B9C: .4byte 0x02039E1C
+_08126B9C: .4byte sDecorationActionsCursorPos
 _08126BA0:
 	bl Menu_GetCursorPos
 	ldr r1, _08126BB8
@@ -298,7 +298,7 @@ _08126BA0:
 	bl PrintCurMainMenuDescription
 	b _08126BC8
 	.align 2, 0
-_08126BB8: .4byte 0x02039E1C
+_08126BB8: .4byte sDecorationActionsCursorPos
 _08126BBC:
 	movs r0, #5
 	bl PlaySE
@@ -341,7 +341,7 @@ PrintCurMainMenuDescription: @ 0x08126BD0
 	bx r0
 	.align 2, 0
 _08126C08: .4byte sSecretBasePCMenuItemDescriptions
-_08126C0C: .4byte 0x02039E1C
+_08126C0C: .4byte sDecorationActionsCursorPos
 	thumb_func_end PrintCurMainMenuDescription
 
 	thumb_func_start DecorationMenuAction_Decorate
@@ -385,7 +385,7 @@ _08126C5E:
 	bx r0
 	.align 2, 0
 _08126C64: .4byte 0x03005B60
-_08126C68: .4byte 0x02039E3F
+_08126C68: .4byte sCurDecorationCategory
 	thumb_func_end DecorationMenuAction_Decorate
 
 	thumb_func_start DecorationMenuAction_PutAway
@@ -479,7 +479,7 @@ _08126D26:
 	bx r0
 	.align 2, 0
 _08126D2C: .4byte 0x03005B60
-_08126D30: .4byte 0x02039E3F
+_08126D30: .4byte sCurDecorationCategory
 	thumb_func_end DecorationMenuAction_Toss
 
 	thumb_func_start DecorationMenuAction_Cancel
@@ -499,7 +499,7 @@ DecorationMenuAction_Cancel: @ 0x08126D34
 	bl DestroyTask
 	b _08126D66
 	.align 2, 0
-_08126D58: .4byte 0x02039E48
+_08126D58: .4byte sDecorationContext
 _08126D5C: .4byte SecretBase_EventScript_OpenPCMainMenu
 _08126D60:
 	adds r0, r4, #0
@@ -594,7 +594,7 @@ InitDecorationCategoriesWindow: @ 0x08126DC4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126E10: .4byte 0x02039E3F
+_08126E10: .4byte sCurDecorationCategory
 _08126E14: .4byte 0x03005B60
 _08126E18: .4byte HandleDecorationCategoriesMenuInput
 	thumb_func_end InitDecorationCategoriesWindow
@@ -636,8 +636,8 @@ InitDecorationCategoriesMenuInExistingWindow: @ 0x08126E1C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126E68: .4byte 0x02039E54
-_08126E6C: .4byte 0x02039E3F
+_08126E68: .4byte sDecorMenuWindowIds
+_08126E6C: .4byte sCurDecorationCategory
 _08126E70: .4byte 0x03005B60
 _08126E74: .4byte HandleDecorationCategoriesMenuInput
 	thumb_func_end InitDecorationCategoriesMenuInExistingWindow
@@ -686,8 +686,8 @@ _08126EA6:
 	b _08126EE8
 	.align 2, 0
 _08126EC8: .4byte 0x03005B68
-_08126ECC: .4byte 0x02039E54
-_08126ED0: .4byte 0x02039E48
+_08126ECC: .4byte sDecorMenuWindowIds
+_08126ED0: .4byte sDecorationContext
 _08126ED4:
 	lsls r3, r4, #0x1c
 	lsrs r3, r3, #0x18
@@ -911,7 +911,7 @@ _08127096:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812709C: .4byte 0x02039E3F
+_0812709C: .4byte sCurDecorationCategory
 	thumb_func_end HandleDecorationCategoriesMenuInput
 
 	thumb_func_start SelectDecorationCategory
@@ -952,12 +952,12 @@ SelectDecorationCategory: @ 0x081270A0
 	str r1, [r0]
 	b _08127126
 	.align 2, 0
-_081270EC: .4byte 0x02039E3F
-_081270F0: .4byte 0x02039E1D
-_081270F4: .4byte 0x02039E18
+_081270EC: .4byte sCurDecorationCategory
+_081270F0: .4byte sNumOwnedDecorationsInCurCategory
+_081270F4: .4byte gCurDecorationItems
 _081270F8: .4byte 0x0203B90C
-_081270FC: .4byte 0x02039E3C
-_08127100: .4byte 0x02039E3A
+_081270FC: .4byte sDecorationsScrollOffset
+_08127100: .4byte sDecorationsCursorPos
 _08127104: .4byte 0x03005B60
 _08127108: .4byte ShowDecorationItemsWindow
 _0812710C:
@@ -1084,7 +1084,7 @@ ShowDecorationCategoriesWindow: @ 0x081271C0
 	.align 2, 0
 _081271FC: .4byte gDecorationData_08581A94
 _08127200: .4byte 0x03005B60
-_08127204: .4byte 0x02039E3F
+_08127204: .4byte sCurDecorationCategory
 	thumb_func_end ShowDecorationCategoriesWindow
 
 	thumb_func_start CopyDecorationCategoryName
@@ -1141,8 +1141,8 @@ InitDecorationItemsMenuLimits: @ 0x0812723C
 	strb r0, [r1]
 	b _08127276
 	.align 2, 0
-_08127264: .4byte 0x02039E58
-_08127268: .4byte 0x02039E1D
+_08127264: .4byte sDecorationItemsMenu
+_08127268: .4byte sNumOwnedDecorationsInCurCategory
 _0812726C: .4byte 0x000003D9
 _08127270:
 	ldr r2, _0812727C
@@ -1173,9 +1173,9 @@ InitDecorationItemsMenuScrollAndCursor: @ 0x08127280
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081272A0: .4byte 0x02039E3C
-_081272A4: .4byte 0x02039E3A
-_081272A8: .4byte 0x02039E58
+_081272A0: .4byte sDecorationsScrollOffset
+_081272A4: .4byte sDecorationsCursorPos
+_081272A8: .4byte sDecorationItemsMenu
 _081272AC: .4byte 0x000003D9
 	thumb_func_end InitDecorationItemsMenuScrollAndCursor
 
@@ -1201,9 +1201,9 @@ InitDecorationItemsMenuScrollAndCursor2: @ 0x081272B0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081272D8: .4byte 0x02039E3C
-_081272DC: .4byte 0x02039E3A
-_081272E0: .4byte 0x02039E58
+_081272D8: .4byte sDecorationsScrollOffset
+_081272DC: .4byte sDecorationsCursorPos
+_081272E0: .4byte sDecorationItemsMenu
 _081272E4: .4byte 0x000003D9
 	thumb_func_end InitDecorationItemsMenuScrollAndCursor2
 
@@ -1238,8 +1238,8 @@ PrintDecorationItemMenuItems: @ 0x081272E8
 	b _08127338
 	.align 2, 0
 _08127320: .4byte 0x03005B68
-_08127324: .4byte 0x02039E3F
-_08127328: .4byte 0x02039E48
+_08127324: .4byte sCurDecorationCategory
+_08127328: .4byte sDecorationContext
 _0812732C: .4byte 0x02021C40
 _08127330:
 	ldr r0, _081273E4
@@ -1333,12 +1333,12 @@ _0812738A:
 	bx r0
 	.align 2, 0
 _081273E4: .4byte 0x02021C40
-_081273E8: .4byte 0x02039E58
-_081273EC: .4byte 0x02039E18
+_081273E8: .4byte sDecorationItemsMenu
+_081273EC: .4byte gCurDecorationItems
 _081273F0: .4byte sInfoText_ChoiceBack
 _081273F4: .4byte 0x03006050
 _081273F8: .4byte gDecorationData_08581AB4
-_081273FC: .4byte 0x02039E54
+_081273FC: .4byte sDecorMenuWindowIds
 _08127400: .4byte 0x000003D9
 	thumb_func_end PrintDecorationItemMenuItems
 
@@ -1473,9 +1473,9 @@ _081274F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081274F8: .4byte 0x02039E58
+_081274F8: .4byte sDecorationItemsMenu
 _081274FC: .4byte 0x000003DA
-_08127500: .4byte 0x02039E3C
+_08127500: .4byte sDecorationsScrollOffset
 	thumb_func_end AddDecorationItemsScrollIndicators
 
 	thumb_func_start RemoveDecorationItemsScrollIndicators
@@ -1499,7 +1499,7 @@ _08127522:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08127528: .4byte 0x02039E58
+_08127528: .4byte sDecorationItemsMenu
 _0812752C: .4byte 0x000003DA
 	thumb_func_end RemoveDecorationItemsScrollIndicators
 
@@ -1564,12 +1564,12 @@ InitDecorationItemsWindow: @ 0x0812754C
 	bx r0
 	.align 2, 0
 _081275B0: .4byte 0x03005B68
-_081275B4: .4byte 0x02039E3F
-_081275B8: .4byte 0x02039E58
+_081275B4: .4byte sCurDecorationCategory
+_081275B8: .4byte sDecorationItemsMenu
 _081275BC: .4byte 0x000003DA
 _081275C0: .4byte 0x03006050
-_081275C4: .4byte 0x02039E3C
-_081275C8: .4byte 0x02039E3A
+_081275C4: .4byte sDecorationsScrollOffset
+_081275C8: .4byte sDecorationsCursorPos
 	thumb_func_end InitDecorationItemsWindow
 
 	thumb_func_start ShowDecorationItemsWindow
@@ -1634,8 +1634,8 @@ HandleDecorationItemsMenuInput: @ 0x081275F8
 	.align 2, 0
 _08127640: .4byte 0x03005B68
 _08127644: .4byte gPaletteFade
-_08127648: .4byte 0x02039E3C
-_0812764C: .4byte 0x02039E3A
+_08127648: .4byte sDecorationsScrollOffset
+_0812764C: .4byte sDecorationsCursorPos
 _08127650:
 	movs r0, #5
 	bl PlaySE
@@ -1682,8 +1682,8 @@ _081276AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081276B8: .4byte 0x02039E3E
-_081276BC: .4byte 0x02039E58
+_081276B8: .4byte gCurDecorationIndex
+_081276BC: .4byte sDecorationItemsMenu
 _081276C0: .4byte sSecretBasePC_SelectedDecorationActions
 	thumb_func_end HandleDecorationItemsMenuInput
 
@@ -1728,8 +1728,8 @@ PrintDecorationItemDescription: @ 0x081276F0
 	ldr r2, _08127718
 	b _08127732
 	.align 2, 0
-_08127710: .4byte 0x02039E54
-_08127714: .4byte 0x02039E1D
+_08127710: .4byte sDecorMenuWindowIds
+_08127714: .4byte sNumOwnedDecorationsInCurCategory
 _08127718: .4byte gText_GoBackPrevMenu
 _0812771C:
 	ldr r2, _08127750
@@ -1759,7 +1759,7 @@ _08127732:
 	bx r0
 	.align 2, 0
 _08127750: .4byte gDecorations
-_08127754: .4byte 0x02039E18
+_08127754: .4byte gCurDecorationItems
 	thumb_func_end PrintDecorationItemDescription
 
 	thumb_func_start RemoveDecorationItemsOtherWindows
@@ -1789,7 +1789,7 @@ _08127776:
 	movs r0, #1
 	b _08127794
 	.align 2, 0
-_08127784: .4byte 0x02039E1E
+_08127784: .4byte sSecretBaseItemsIndicesBuffer
 _08127788:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -1817,7 +1817,7 @@ _081277A2:
 	movs r0, #1
 	b _081277C0
 	.align 2, 0
-_081277B0: .4byte 0x02039E2E
+_081277B0: .4byte sPlayerRoomItemsIndicesBuffer
 _081277B4:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
@@ -1914,13 +1914,13 @@ _08127852:
 	lsrs r5, r0, #0x10
 	b _08127892
 	.align 2, 0
-_08127864: .4byte 0x02039E1E
-_08127868: .4byte 0x02039E2E
+_08127864: .4byte sSecretBaseItemsIndicesBuffer
+_08127868: .4byte sPlayerRoomItemsIndicesBuffer
 _0812786C: .4byte 0x03005AEC
 _08127870: .4byte 0x00001AAE
-_08127874: .4byte 0x02039E3F
+_08127874: .4byte sCurDecorationCategory
 _08127878: .4byte 0x0203B90C
-_0812787C: .4byte 0x02039E18
+_0812787C: .4byte gCurDecorationItems
 _08127880:
 	lsls r0, r4, #0x10
 	lsrs r2, r0, #0x10
@@ -2008,10 +2008,10 @@ _08127916:
 	lsrs r5, r0, #0x10
 	b _0812794A
 	.align 2, 0
-_08127928: .4byte 0x02039E18
+_08127928: .4byte gCurDecorationItems
 _0812792C: .4byte 0x03005AEC
 _08127930: .4byte 0x0000271C
-_08127934: .4byte 0x02039E2E
+_08127934: .4byte sPlayerRoomItemsIndicesBuffer
 _08127938:
 	lsls r0, r4, #0x10
 	lsrs r2, r0, #0x10
@@ -2036,7 +2036,7 @@ _0812794A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08127960: .4byte 0x02039E3F
+_08127960: .4byte sCurDecorationCategory
 	thumb_func_end IdentifyOwnedDecorationsCurrentlyInUseInternal
 
 	thumb_func_start IdentifyOwnedDecorationsCurrentlyInUse
@@ -2077,10 +2077,10 @@ _0812799C:
 	movs r0, #0
 	b _081279BC
 	.align 2, 0
-_081279A0: .4byte 0x02039E3C
-_081279A4: .4byte 0x02039E3A
-_081279A8: .4byte 0x02039E1E
-_081279AC: .4byte 0x02039E2E
+_081279A0: .4byte sDecorationsScrollOffset
+_081279A4: .4byte sDecorationsCursorPos
+_081279A8: .4byte sSecretBaseItemsIndicesBuffer
+_081279AC: .4byte sPlayerRoomItemsIndicesBuffer
 _081279B0:
 	adds r0, r2, #1
 	lsls r0, r0, #0x10
@@ -2188,7 +2188,7 @@ DecorationItemsMenuAction_Cancel: @ 0x08127A3C
 	bx r0
 	.align 2, 0
 _08127A74: .4byte 0x03005B68
-_08127A78: .4byte 0x02039E58
+_08127A78: .4byte sDecorationItemsMenu
 	thumb_func_end DecorationItemsMenuAction_Cancel
 
 	thumb_func_start SetInitialPositions
@@ -2758,7 +2758,7 @@ _08127ED0: .4byte gSpecialVar_0x8005
 _08127ED4: .4byte gSpecialVar_0x8006
 _08127ED8: .4byte 0x03005AEC
 _08127EDC: .4byte 0x00003F20
-_08127EE0: .4byte 0x02039E5C
+_08127EE0: .4byte sPlaceDecorationGraphicsDataBuffer
 _08127EE4: .4byte 0x0203A700
 _08127EE8: .4byte 0x0203A702
 _08127EEC: .4byte gSpecialVar_0x8007
@@ -2797,7 +2797,7 @@ _08127F1A:
 	movs r0, #1
 	b _08127F38
 	.align 2, 0
-_08127F28: .4byte 0x02039E48
+_08127F28: .4byte sDecorationContext
 _08127F2C:
 	adds r0, r1, #1
 	lsls r0, r0, #0x10
@@ -2836,8 +2836,8 @@ DecorationItemsMenuAction_AttemptPlace: @ 0x08127F3C
 	bl DisplayItemMessageOnField
 	b _08128020
 	.align 2, 0
-_08127F6C: .4byte 0x02039E48
-_08127F70: .4byte 0x02039E3F
+_08127F6C: .4byte sDecorationContext
+_08127F70: .4byte sCurDecorationCategory
 _08127F74: .4byte 0x02021C7C
 _08127F78: .4byte gText_CantPlaceInRoom
 _08127F7C: .4byte ReturnToDecorationItemsAfterInvalidSelection
@@ -2884,7 +2884,7 @@ _08127FBC:
 	b _08127FF4
 	.align 2, 0
 _08127FDC: .4byte 0x02021C40
-_08127FE0: .4byte 0x02039E48
+_08127FE0: .4byte sDecorationContext
 _08127FE4: .4byte 0x02021C7C
 _08127FE8: .4byte gText_NoMoreDecorations
 _08127FEC:
@@ -2989,9 +2989,9 @@ _08128080:
 	b _081280E6
 	.align 2, 0
 _081280C0: .4byte gPaletteFade
-_081280C4: .4byte 0x02039E5C
-_081280C8: .4byte 0x02039E3E
-_081280CC: .4byte 0x02039E18
+_081280C4: .4byte sPlaceDecorationGraphicsDataBuffer
+_081280C8: .4byte gCurDecorationIndex
+_081280CC: .4byte gCurDecorationItems
 _081280D0:
 	bl IsWeatherNotFadingIn
 	lsls r0, r0, #0x18
@@ -3204,8 +3204,8 @@ _08128264:
 	mov pc, r0
 	.align 2, 0
 _08128270: .4byte gDecorations
-_08128274: .4byte 0x02039E3E
-_08128278: .4byte 0x02039E18
+_08128274: .4byte gCurDecorationIndex
+_08128278: .4byte gCurDecorationItems
 _0812827C: .4byte .LSetUpDecorationShape_JumpTable
 .LSetUpDecorationShape_JumpTable: @ jump table
 	.4byte .LSetUpDecorationShape_Case0 @ case 0
@@ -4106,8 +4106,8 @@ AttemptPlaceDecoration_: @ 0x08128928
 	bl DisplayItemMessageOnField
 	b _0812899A
 	.align 2, 0
-_08128968: .4byte 0x02039E3E
-_0812896C: .4byte 0x02039E18
+_08128968: .4byte gCurDecorationIndex
+_0812896C: .4byte gCurDecorationItems
 _08128970: .4byte gDecorations
 _08128974: .4byte 0x02021C7C
 _08128978: .4byte gText_PlaceItHere
@@ -4186,8 +4186,8 @@ PlaceDecoration: @ 0x081289CC
 	b _08128A44
 	.align 2, 0
 _08128A14: .4byte gDecorations
-_08128A18: .4byte 0x02039E3E
-_08128A1C: .4byte 0x02039E18
+_08128A18: .4byte gCurDecorationIndex
+_08128A1C: .4byte gCurDecorationItems
 _08128A20: .4byte 0x03005B60
 _08128A24:
 	ldr r2, _08128A70
@@ -4271,8 +4271,8 @@ _08128AB2:
 	bne _08128B08
 	b _08128B28
 	.align 2, 0
-_08128AC8: .4byte 0x02039E48
-_08128ACC: .4byte 0x02039E1E
+_08128AC8: .4byte sDecorationContext
+_08128ACC: .4byte sSecretBaseItemsIndicesBuffer
 _08128AD0:
 	ldr r0, _08128AFC
 	ldrb r1, [r0]
@@ -4297,8 +4297,8 @@ _08128AD0:
 	strb r0, [r2]
 	b _08128AB2
 	.align 2, 0
-_08128AFC: .4byte 0x02039E3E
-_08128B00: .4byte 0x02039E18
+_08128AFC: .4byte gCurDecorationIndex
+_08128B00: .4byte gCurDecorationItems
 _08128B04: .4byte 0x03005B60
 _08128B08:
 	adds r0, r3, #1
@@ -4325,8 +4325,8 @@ _08128B28:
 	strb r0, [r2]
 	b _08128B56
 	.align 2, 0
-_08128B34: .4byte 0x02039E2E
-_08128B38: .4byte 0x02039E3E
+_08128B34: .4byte sPlayerRoomItemsIndicesBuffer
+_08128B38: .4byte gCurDecorationIndex
 _08128B3C:
 	adds r0, r3, #1
 	lsls r0, r0, #0x10
@@ -4347,7 +4347,7 @@ _08128B56:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128B5C: .4byte 0x02039E3E
+_08128B5C: .4byte gCurDecorationIndex
 	thumb_func_end PlaceDecoration_
 
 	thumb_func_start CancelDecoratingPrompt
@@ -5688,7 +5688,7 @@ AddDecorationIconObjectFromEventObject: @ 0x081294A4
 	bl Free
 	b _081295A2
 	.align 2, 0
-_08129570: .4byte 0x02039E5C
+_08129570: .4byte sPlaceDecorationGraphicsDataBuffer
 _08129574: .4byte gDecorations
 _08129578: .4byte 0x00000884
 _0812957C: .4byte gDecorationData_083B8098
@@ -5883,7 +5883,7 @@ ClearDecorationContextIndex: @ 0x081296D4
 	strb r2, [r1]
 	bx lr
 	.align 2, 0
-_081296EC: .4byte 0x02039E48
+_081296EC: .4byte sDecorationContext
 	thumb_func_end ClearDecorationContextIndex
 
 	thumb_func_start PutAwayDecorationIteration
@@ -5965,7 +5965,7 @@ _08129782:
 	bx r0
 	.align 2, 0
 _08129788: .4byte gDecorations
-_0812978C: .4byte 0x02039E48
+_0812978C: .4byte sDecorationContext
 _08129790: .4byte 0x0203A710
 _08129794: .4byte gMapHeader
 	thumb_func_end PutAwayDecorationIteration
@@ -6135,7 +6135,7 @@ _081298AE:
 	bx r0
 	.align 2, 0
 _081298C8: .4byte 0x0203A710
-_081298CC: .4byte 0x02039E48
+_081298CC: .4byte sDecorationContext
 _081298D0: .4byte gDecorations
 _081298D4: .4byte gMapHeader
 _081298D8: .4byte 0x0203A790
@@ -6247,7 +6247,7 @@ _081299AA:
 	movs r0, #1
 	b _081299C8
 	.align 2, 0
-_081299B8: .4byte 0x02039E48
+_081299B8: .4byte sDecorationContext
 _081299BC:
 	adds r0, r1, #1
 	lsls r0, r0, #0x10
@@ -6922,7 +6922,7 @@ _08129ECC:
 	b _08129F0A
 	.align 2, 0
 _08129F00: .4byte 0x03005B60
-_08129F04: .4byte 0x02039E48
+_08129F04: .4byte sDecorationContext
 _08129F08:
 	movs r0, #0
 _08129F0A:
@@ -6995,7 +6995,7 @@ _08129F42:
 	strh r0, [r1, #4]
 	b _08129FB2
 	.align 2, 0
-_08129F8C: .4byte 0x02039E48
+_08129F8C: .4byte sDecorationContext
 _08129F90: .4byte 0x0203A710
 _08129F94: .4byte 0x0203A790
 _08129F98: .4byte 0x03005AEC
@@ -7066,7 +7066,7 @@ _08129FD8:
 	movs r0, #1
 	b _0812A040
 	.align 2, 0
-_0812A020: .4byte 0x02039E48
+_0812A020: .4byte sDecorationContext
 _0812A024: .4byte gDecorations
 _0812A028: .4byte 0x0203A710
 _0812A02C: .4byte 0x0203A790
@@ -7087,7 +7087,7 @@ _0812A040:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812A04C: .4byte 0x02039E48
+_0812A04C: .4byte sDecorationContext
 	thumb_func_end AttemptMarkSpriteDecorUnderCursorForRemoval
 
 	thumb_func_start MarkSpriteDecorsInBoundsForRemoval
@@ -7168,7 +7168,7 @@ _0812A0D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A0E4: .4byte 0x02039E48
+_0812A0E4: .4byte sDecorationContext
 _0812A0E8: .4byte 0x0203A790
 _0812A0EC: .4byte gDecorations
 _0812A0F0: .4byte 0x0203A710
@@ -7219,7 +7219,7 @@ _0812A11A:
 	b _0812A166
 	.align 2, 0
 _0812A14C: .4byte 0x0203A790
-_0812A150: .4byte 0x02039E48
+_0812A150: .4byte sDecorationContext
 _0812A154: .4byte 0x0203A710
 _0812A158:
 	adds r0, r5, #1
@@ -7259,7 +7259,7 @@ _0812A198:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A1A0: .4byte 0x02039E48
+_0812A1A0: .4byte sDecorationContext
 _0812A1A4: .4byte 0x0203A790
 _0812A1A8: .4byte 0x0203A710
 	thumb_func_end AttemptMarkDecorUnderCursorForRemoval
@@ -7604,8 +7604,8 @@ DecorationItemsMenuAction_AttemptToss: @ 0x0812A3E0
 	b _0812A454
 	.align 2, 0
 _0812A424: .4byte 0x02021C40
-_0812A428: .4byte 0x02039E3E
-_0812A42C: .4byte 0x02039E18
+_0812A428: .4byte gCurDecorationIndex
+_0812A42C: .4byte gCurDecorationItems
 _0812A430: .4byte gDecorationNameFields
 _0812A434: .4byte 0x02021C7C
 _0812A438: .4byte gText_DecorationWillBeDiscarded
@@ -7680,10 +7680,10 @@ TossDecoration: @ 0x0812A488
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A4D0: .4byte 0x02039E3E
-_0812A4D4: .4byte 0x02039E18
-_0812A4D8: .4byte 0x02039E3F
-_0812A4DC: .4byte 0x02039E1D
+_0812A4D0: .4byte gCurDecorationIndex
+_0812A4D4: .4byte gCurDecorationItems
+_0812A4D8: .4byte sCurDecorationCategory
+_0812A4DC: .4byte sNumOwnedDecorationsInCurCategory
 _0812A4E0: .4byte 0x02021C7C
 _0812A4E4: .4byte gText_DecorationThrownAway
 _0812A4E8: .4byte ReturnToDecorationItemsAfterInvalidSelection
