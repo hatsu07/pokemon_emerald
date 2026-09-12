@@ -39,7 +39,7 @@ UpdateMirageTowerPulseBlend: @ 0x081BE334
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE344: .4byte 0x0203CBE4
+_081BE344: .4byte sMirageTowerPulseBlend
 	thumb_func_end UpdateMirageTowerPulseBlend
 
 	thumb_func_start ClearMirageTowerPulseBlend
@@ -49,7 +49,7 @@ ClearMirageTowerPulseBlend: @ 0x081BE348
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_081BE350: .4byte 0x0203CBE4
+_081BE350: .4byte sMirageTowerPulseBlend
 	thumb_func_end ClearMirageTowerPulseBlend
 
 	thumb_func_start TryStartMirageTowerPulseBlendEffect
@@ -63,7 +63,7 @@ TryStartMirageTowerPulseBlendEffect: @ 0x081BE354
 	str r0, [r4]
 	b _081BE3B4
 	.align 2, 0
-_081BE364: .4byte 0x0203CBE4
+_081BE364: .4byte sMirageTowerPulseBlend
 _081BE368:
 	ldr r0, _081BE3BC
 	ldr r0, [r0]
@@ -156,7 +156,7 @@ _081BE424:
 	bx r0
 	.align 2, 0
 _081BE42C: .4byte 0x03005AEC
-_081BE430: .4byte 0x0203CBE4
+_081BE430: .4byte sMirageTowerPulseBlend
 _081BE434: .4byte UpdateMirageTowerPulseBlend
 	thumb_func_end ClearMirageTowerPulseBlendEffect
 
@@ -701,7 +701,7 @@ SetBgShakeOffsets: @ 0x081BE82C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE84C: .4byte 0x0203CBE0
+_081BE84C: .4byte sBgShakeOffsets
 	thumb_func_end SetBgShakeOffsets
 
 	thumb_func_start UpdateBgShake
@@ -730,7 +730,7 @@ UpdateBgShake: @ 0x081BE850
 	b _081BE88C
 	.align 2, 0
 _081BE880: .4byte 0x03005B60
-_081BE884: .4byte 0x0203CBE0
+_081BE884: .4byte sBgShakeOffsets
 _081BE888:
 	subs r0, r1, #1
 	strh r0, [r2, #8]
@@ -800,8 +800,8 @@ _081BE8BC: .4byte .LInitMirageTowerShake_JumpTable
 	bl ChangeBgY
 	b _081BE974
 	.align 2, 0
-_081BE91C: .4byte 0x0203CBD0
-_081BE920: .4byte 0x0203CBD4
+_081BE91C: .4byte sMirageTowerGfxBuffer
+_081BE920: .4byte sMirageTowerTilemapBuffer
 .LInitMirageTowerShake_Case2:
 	ldr r0, _081BE944
 	ldr r4, _081BE948
@@ -818,7 +818,7 @@ _081BE920: .4byte 0x0203CBD4
 	b _081BE974
 	.align 2, 0
 _081BE944: .4byte gMirageTowerData_085E7430
-_081BE948: .4byte 0x0203CBD0
+_081BE948: .4byte sMirageTowerGfxBuffer
 .LInitMirageTowerShake_Case3:
 	ldr r0, _081BE988
 	ldr r1, [r0]
@@ -848,7 +848,7 @@ _081BE974:
 	strh r1, [r0, #8]
 	b _081BE9DC
 	.align 2, 0
-_081BE988: .4byte 0x0203CBD4
+_081BE988: .4byte sMirageTowerTilemapBuffer
 _081BE98C: .4byte gMirageTowerData_085E7D50
 _081BE990: .4byte 0x03005B60
 .LInitMirageTowerShake_Case4:
@@ -890,7 +890,7 @@ _081BE9DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE9E4: .4byte 0x0203CBE0
+_081BE9E4: .4byte sBgShakeOffsets
 _081BE9E8: .4byte UpdateBgShake
 	thumb_func_end InitMirageTowerShake
 
@@ -944,7 +944,7 @@ _081BEA28: .4byte .LDoMirageTowerDisintegration_JumpTable
 	str r0, [r4]
 	b .LDoMirageTowerDisintegration_Case1
 	.align 2, 0
-_081BEA5C: .4byte 0x0203CBDC
+_081BEA5C: .4byte sFallingTower
 .LDoMirageTowerDisintegration_Case2:
 	mov r1, sl
 	lsls r0, r1, #2
@@ -1148,10 +1148,10 @@ _081BEBCE:
 	bhi .LDoMirageTowerDisintegration_Case1
 	b _081BECB0
 	.align 2, 0
-_081BEBF0: .4byte 0x0203CBDC
+_081BEBF0: .4byte sFallingTower
 _081BEBF4: .4byte 0x03005B60
-_081BEBF8: .4byte 0x0203CBD0
-_081BEBFC: .4byte 0x0203CBE0
+_081BEBF8: .4byte sMirageTowerGfxBuffer
+_081BEBFC: .4byte sBgShakeOffsets
 .LDoMirageTowerDisintegration_Case3:
 	movs r0, #0
 	bl UnsetBgTilemapBuffer
@@ -1172,7 +1172,7 @@ _081BEC18:
 	b .LDoMirageTowerDisintegration_Case1
 	.align 2, 0
 _081BEC28: .4byte UpdateBgShake
-_081BEC2C: .4byte 0x0203CBE0
+_081BEC2C: .4byte sBgShakeOffsets
 .LDoMirageTowerDisintegration_Case4:
 	ldr r4, _081BEC5C
 	ldr r0, [r4]
@@ -1193,10 +1193,10 @@ _081BEC2C: .4byte 0x0203CBE0
 	str r5, [r4]
 	b .LDoMirageTowerDisintegration_Case1
 	.align 2, 0
-_081BEC5C: .4byte 0x0203CBE0
-_081BEC60: .4byte 0x0203CBDC
-_081BEC64: .4byte 0x0203CBD0
-_081BEC68: .4byte 0x0203CBD4
+_081BEC5C: .4byte sBgShakeOffsets
+_081BEC60: .4byte sFallingTower
+_081BEC64: .4byte sMirageTowerGfxBuffer
+_081BEC68: .4byte sMirageTowerTilemapBuffer
 .LDoMirageTowerDisintegration_Case5:
 	movs r0, #0xc
 	movs r1, #2
