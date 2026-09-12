@@ -365,7 +365,7 @@ _0813C23C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C240: .4byte 0x0203980C
+_0813C240: .4byte gTrainerCards + 0x14
 _0813C244: .4byte 0x0000270F
 	thumb_func_end IncTrainerCardWins
 
@@ -389,7 +389,7 @@ _0813C264:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C268: .4byte 0x0203980E
+_0813C268: .4byte gTrainerCards + 0x16
 _0813C26C: .4byte 0x0000270F
 	thumb_func_end IncTrainerCardLosses
 
@@ -461,7 +461,7 @@ _0813C2E6:
 	.align 2, 0
 _0813C2F0: .4byte 0x03005AEC
 _0813C2F4: .4byte 0x00003150
-_0813C2F8: .4byte 0x02039828
+_0813C2F8: .4byte gTrainerCards + 0x30
 _0813C2FC: .4byte gBattleOutcome
 	thumb_func_end UpdatePlayerLinkBattleRecords
 
