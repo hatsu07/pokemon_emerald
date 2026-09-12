@@ -145,7 +145,7 @@ _080E0C00:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E0C08: .4byte 0x08563134
+_080E0C08: .4byte gBerries - 0x1C
 	thumb_func_end GetBerryInfo
 
 	thumb_func_start GetBerryTreeInfo
