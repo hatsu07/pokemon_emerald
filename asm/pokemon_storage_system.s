@@ -19,7 +19,7 @@ _080C875E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C8768: .4byte 0x020399A8
+_080C8768: .4byte sPSSData
 _080C876C: .4byte .LCb_ReleaseMon_JumpTable
 .LCb_ReleaseMon_JumpTable: @ jump table
 	.4byte .LCb_ReleaseMon_Case0 @ case 0
@@ -60,7 +60,7 @@ _080C876C: .4byte .LCb_ReleaseMon_JumpTable
 	beq _080C87E2
 	b _080C8932
 	.align 2, 0
-_080C87D8: .4byte 0x020399A8
+_080C87D8: .4byte sPSSData
 _080C87DC:
 	cmp r1, #1
 	beq _080C87E2
@@ -128,7 +128,7 @@ _080C883C: .4byte 0x03002360
 	b _080C88F8
 	.align 2, 0
 _080C8864: .4byte 0x03002360
-_080C8868: .4byte 0x020399AC
+_080C8868: .4byte sInPartyMenu
 _080C886C:
 	ldr r0, _080C8878
 	ldr r1, [r0]
@@ -136,7 +136,7 @@ _080C886C:
 	strb r0, [r1]
 	b _080C8932
 	.align 2, 0
-_080C8878: .4byte 0x020399A8
+_080C8878: .4byte sPSSData
 .LCb_ReleaseMon_Case6:
 	bl GetNumPartySpritesCompacting
 	lsls r0, r0, #0x18
@@ -205,7 +205,7 @@ _080C88F8:
 	b _080C8932
 	.align 2, 0
 _080C8904: .4byte 0x03002360
-_080C8908: .4byte 0x020399A8
+_080C8908: .4byte sPSSData
 _080C890C:
 	ldr r0, _080C8918
 	ldr r1, [r0]
@@ -213,7 +213,7 @@ _080C890C:
 	strb r0, [r1]
 	b _080C8932
 	.align 2, 0
-_080C8918: .4byte 0x020399A8
+_080C8918: .4byte sPSSData
 .LCb_ReleaseMon_Case13:
 	ldr r0, _080C8938
 	ldrh r1, [r0, #0x2e]
@@ -244,7 +244,7 @@ Cb_ShowMarkMenu: @ 0x080C8940
 	beq _080C898C
 	b _080C89B4
 	.align 2, 0
-_080C8954: .4byte 0x020399A8
+_080C8954: .4byte sPSSData
 _080C8958:
 	movs r0, #0xc
 	bl PrintStorageActionText
@@ -307,7 +307,7 @@ Cb_TakeItemForMoving: @ 0x080C89C4
 	beq _080C89EA
 	b _080C8A6E
 	.align 2, 0
-_080C89DC: .4byte 0x020399A8
+_080C89DC: .4byte sPSSData
 _080C89E0:
 	cmp r1, #2
 	beq _080C8A38
@@ -348,7 +348,7 @@ _080C8A10:
 	bl Item_FromMonToMoving
 	b _080C8A54
 	.align 2, 0
-_080C8A34: .4byte 0x020399AC
+_080C8A34: .4byte sInPartyMenu
 _080C8A38:
 	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
@@ -394,7 +394,7 @@ Cb_GiveMovingItemToMon: @ 0x080C8A78
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C8A90: .4byte 0x020399A8
+_080C8A90: .4byte sPSSData
 _080C8A94: .4byte .LCb_GiveMovingItemToMon_JumpTable
 .LCb_GiveMovingItemToMon_JumpTable: @ jump table
 	.4byte .LCb_GiveMovingItemToMon_Case0 @ case 0
@@ -418,7 +418,7 @@ _080C8A94: .4byte .LCb_GiveMovingItemToMon_JumpTable
 	bl Item_GiveMovingToMon
 	b _080C8B04
 	.align 2, 0
-_080C8AD0: .4byte 0x020399AC
+_080C8AD0: .4byte sInPartyMenu
 .LCb_GiveMovingItemToMon_Case2:
 	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
@@ -449,7 +449,7 @@ _080C8B04:
 	b _080C8B28
 	.align 2, 0
 _080C8B10: .4byte 0x03002360
-_080C8B14: .4byte 0x020399A8
+_080C8B14: .4byte sPSSData
 .LCb_GiveMovingItemToMon_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -482,7 +482,7 @@ _080C8B44:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C8B50: .4byte 0x020399A8
+_080C8B50: .4byte sPSSData
 _080C8B54: .4byte .LCb_ItemToBag_JumpTable
 .LCb_ItemToBag_JumpTable: @ jump table
 	.4byte .LCb_ItemToBag_Case0 @ case 0
@@ -529,7 +529,7 @@ _080C8B98:
 	strb r0, [r1]
 	b _080C8C3E
 	.align 2, 0
-_080C8BC0: .4byte 0x020399AC
+_080C8BC0: .4byte sInPartyMenu
 .LCb_ItemToBag_Case1:
 	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
@@ -543,7 +543,7 @@ _080C8BC0: .4byte 0x020399AC
 	strb r0, [r1]
 	b _080C8C3E
 	.align 2, 0
-_080C8BE0: .4byte 0x020399A8
+_080C8BE0: .4byte sPSSData
 .LCb_ItemToBag_Case2:
 	ldr r0, _080C8C08
 	ldrh r1, [r0, #0x2e]
@@ -561,7 +561,7 @@ _080C8BE0: .4byte 0x020399A8
 	b _080C8C3E
 	.align 2, 0
 _080C8C08: .4byte 0x03002360
-_080C8C0C: .4byte 0x020399A8
+_080C8C0C: .4byte sPSSData
 .LCb_ItemToBag_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -606,7 +606,7 @@ Cb_SwitchSelectedItem: @ 0x080C8C4C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C8C64: .4byte 0x020399A8
+_080C8C64: .4byte sPSSData
 _080C8C68: .4byte .LCb_SwitchSelectedItem_JumpTable
 .LCb_SwitchSelectedItem_JumpTable: @ jump table
 	.4byte .LCb_SwitchSelectedItem_Case0 @ case 0
@@ -650,7 +650,7 @@ _080C8CA8: .4byte Cb_PrintCantStoreMail
 	bl Item_SwitchMonsWithMoving
 	b _080C8D04
 	.align 2, 0
-_080C8CD0: .4byte 0x020399AC
+_080C8CD0: .4byte sInPartyMenu
 .LCb_SwitchSelectedItem_Case2:
 	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
@@ -681,7 +681,7 @@ _080C8D08:
 	b _080C8D28
 	.align 2, 0
 _080C8D10: .4byte 0x03002360
-_080C8D14: .4byte 0x020399A8
+_080C8D14: .4byte sPSSData
 .LCb_SwitchSelectedItem_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -711,7 +711,7 @@ Cb_ShowItemInfo: @ 0x080C8D34
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C8D4C: .4byte 0x020399A8
+_080C8D4C: .4byte sPSSData
 _080C8D50: .4byte .LCb_ShowItemInfo_JumpTable
 .LCb_ShowItemInfo_JumpTable: @ jump table
 	.4byte .LCb_ShowItemInfo_Case0 @ case 0
@@ -766,7 +766,7 @@ _080C8DBE:
 	strb r0, [r1]
 	b _080C8DE0
 	.align 2, 0
-_080C8DCC: .4byte 0x020399A8
+_080C8DCC: .4byte sPSSData
 .LCb_ShowItemInfo_Case6:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -797,7 +797,7 @@ _080C8DF6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C8E00: .4byte 0x020399A8
+_080C8E00: .4byte sPSSData
 _080C8E04: .4byte .LCb_CloseBoxWhileHoldingItem_JumpTable
 .LCb_CloseBoxWhileHoldingItem_JumpTable: @ jump table
 	.4byte .LCb_CloseBoxWhileHoldingItem_Case0 @ case 0
@@ -819,7 +819,7 @@ _080C8E04: .4byte .LCb_CloseBoxWhileHoldingItem_JumpTable
 	strb r0, [r1]
 	b _080C8F00
 	.align 2, 0
-_080C8E3C: .4byte 0x020399A8
+_080C8E3C: .4byte sPSSData
 .LCb_CloseBoxWhileHoldingItem_Case1:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -857,7 +857,7 @@ _080C8E64:
 	strb r0, [r1]
 	b _080C8F00
 	.align 2, 0
-_080C8E88: .4byte 0x020399A8
+_080C8E88: .4byte sPSSData
 _080C8E8C: .4byte 0x00002234
 _080C8E90:
 	movs r0, #0x1a
@@ -881,7 +881,7 @@ _080C8E90:
 	b _080C8F00
 	.align 2, 0
 _080C8EB8: .4byte 0x03002360
-_080C8EBC: .4byte 0x020399A8
+_080C8EBC: .4byte sPSSData
 .LCb_CloseBoxWhileHoldingItem_Case3:
 	bl MoveItemFromCursorToBag
 	ldr r0, _080C8ED0
@@ -890,7 +890,7 @@ _080C8EBC: .4byte 0x020399A8
 	strb r0, [r1]
 	b _080C8F00
 	.align 2, 0
-_080C8ED0: .4byte 0x020399A8
+_080C8ED0: .4byte sPSSData
 .LCb_CloseBoxWhileHoldingItem_Case4:
 	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
@@ -931,7 +931,7 @@ Task_HandleMovingMonFromParty: @ 0x080C8F0C
 	beq _080C8F36
 	b _080C8F4A
 	.align 2, 0
-_080C8F20: .4byte 0x020399A8
+_080C8F20: .4byte sPSSData
 _080C8F24:
 	bl CompactPartySlots
 	bl CompactPartySprites
@@ -970,7 +970,7 @@ Cb_PrintCantStoreMail: @ 0x080C8F54
 	beq _080C8F7A
 	b _080C8FBC
 	.align 2, 0
-_080C8F6C: .4byte 0x020399A8
+_080C8F6C: .4byte sPSSData
 _080C8F70:
 	cmp r0, #2
 	beq _080C8F8E
@@ -1032,7 +1032,7 @@ Cb_HandleBoxOptions: @ 0x080C8FC8
 	beq _080C8FEA
 	b .LCb_HandleBoxOptions_Case2_3_4_5_6_7_8_9
 	.align 2, 0
-_080C8FE0: .4byte 0x020399A8
+_080C8FE0: .4byte sPSSData
 _080C8FE4:
 	cmp r0, #2
 	beq _080C9010
@@ -1139,7 +1139,7 @@ _080C90CE:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C90D8: .4byte 0x020399A8
+_080C90D8: .4byte sPSSData
 _080C90DC: .4byte .LCb_HandleWallpapers_JumpTable
 .LCb_HandleWallpapers_JumpTable: @ jump table
 	.4byte .LCb_HandleWallpapers_Case0 @ case 0
@@ -1159,7 +1159,7 @@ _080C90DC: .4byte .LCb_HandleWallpapers_JumpTable
 	adds r0, #1
 	b _080C9266
 	.align 2, 0
-_080C9110: .4byte 0x020399A8
+_080C9110: .4byte sPSSData
 .LCb_HandleWallpapers_Case1:
 	bl IsMenuLoading
 	lsls r0, r0, #0x18
@@ -1173,7 +1173,7 @@ _080C9120:
 	adds r0, #1
 	b _080C9266
 	.align 2, 0
-_080C912C: .4byte 0x020399A8
+_080C912C: .4byte sPSSData
 .LCb_HandleWallpapers_Case2:
 	bl HandlePokemonStorageMenuInput
 	ldr r4, _080C9154
@@ -1193,7 +1193,7 @@ _080C912C: .4byte 0x020399A8
 	beq _080C9162
 	b _080C9268
 	.align 2, 0
-_080C9154: .4byte 0x020399A8
+_080C9154: .4byte sPSSData
 _080C9158: .4byte 0x0000078E
 _080C915C:
 	cmp r1, #0x16
@@ -1248,7 +1248,7 @@ _080C9188:
 	adds r0, #1
 	b _080C9266
 	.align 2, 0
-_080C91D0: .4byte 0x020399A8
+_080C91D0: .4byte sPSSData
 _080C91D4: .4byte 0x0000078E
 .LCb_HandleWallpapers_Case4:
 	bl HandlePokemonStorageMenuInput
@@ -1272,7 +1272,7 @@ _080C91D4: .4byte 0x0000078E
 	movs r0, #0
 	b _080C9266
 	.align 2, 0
-_080C9204: .4byte 0x020399A8
+_080C9204: .4byte sPSSData
 _080C9208:
 	movs r0, #5
 	bl PlaySE
@@ -1323,7 +1323,7 @@ _080C9268:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C9270: .4byte 0x020399A8
+_080C9270: .4byte sPSSData
 	thumb_func_end Cb_HandleWallpapers
 
 	thumb_func_start Cb_JumpBox
@@ -1341,7 +1341,7 @@ Cb_JumpBox: @ 0x080C9274
 	beq _080C929A
 	b _080C9354
 	.align 2, 0
-_080C928C: .4byte 0x020399A8
+_080C928C: .4byte sPSSData
 _080C9290:
 	cmp r4, #2
 	beq _080C9320
@@ -1452,7 +1452,7 @@ Cb_NameBox: @ 0x080C9364
 	beq _080C939A
 	b _080C93B4
 	.align 2, 0
-_080C9378: .4byte 0x020399A8
+_080C9378: .4byte sPSSData
 _080C937C:
 	bl SaveMovingMon
 	movs r0, #1
@@ -1485,7 +1485,7 @@ _080C93B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C93BC: .4byte 0x020399AF
+_080C93BC: .4byte sWhichToReshow
 _080C93C0: .4byte Cb_ChangeScreen
 	thumb_func_end Cb_NameBox
 
@@ -1502,7 +1502,7 @@ Cb_ShowMonSummary: @ 0x080C93C4
 	beq _080C93FA
 	b _080C9414
 	.align 2, 0
-_080C93D8: .4byte 0x020399A8
+_080C93D8: .4byte sPSSData
 _080C93DC:
 	bl InitSummaryScreenData
 	movs r0, #1
@@ -1535,7 +1535,7 @@ _080C9414:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C941C: .4byte 0x020399AF
+_080C941C: .4byte sWhichToReshow
 _080C9420: .4byte Cb_ChangeScreen
 	thumb_func_end Cb_ShowMonSummary
 
@@ -1552,7 +1552,7 @@ Cb_GiveItemFromBag: @ 0x080C9424
 	beq _080C9456
 	b _080C9472
 	.align 2, 0
-_080C9438: .4byte 0x020399A8
+_080C9438: .4byte sPSSData
 _080C943C:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1585,7 +1585,7 @@ _080C9472:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C947C: .4byte 0x020399AF
+_080C947C: .4byte sWhichToReshow
 _080C9480: .4byte Cb_ChangeScreen
 	thumb_func_end Cb_GiveItemFromBag
 
@@ -1605,7 +1605,7 @@ _080C9492:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C949C: .4byte 0x020399A8
+_080C949C: .4byte sPSSData
 _080C94A0: .4byte .LCb_OnCloseBoxPressed_JumpTable
 .LCb_OnCloseBoxPressed_JumpTable: @ jump table
 	.4byte .LCb_OnCloseBoxPressed_Case0 @ case 0
@@ -1628,7 +1628,7 @@ _080C94A0: .4byte .LCb_OnCloseBoxPressed_JumpTable
 	strb r0, [r1]
 	b _080C95A4
 	.align 2, 0
-_080C94D8: .4byte 0x020399A8
+_080C94D8: .4byte sPSSData
 _080C94DC:
 	bl IsActiveItemMoving
 	lsls r0, r0, #0x18
@@ -1652,7 +1652,7 @@ _080C94F4:
 	strb r0, [r1]
 	b _080C95A4
 	.align 2, 0
-_080C9510: .4byte 0x020399A8
+_080C9510: .4byte sPSSData
 .LCb_OnCloseBoxPressed_Case1:
 	ldr r0, _080C9524
 	ldrh r1, [r0, #0x2e]
@@ -1704,7 +1704,7 @@ _080C956E:
 	strb r0, [r1]
 	b _080C95A4
 	.align 2, 0
-_080C957C: .4byte 0x020399A8
+_080C957C: .4byte sPSSData
 .LCb_OnCloseBoxPressed_Case4:
 	bl IsComputerScreenCloseEffectActive
 	lsls r0, r0, #0x18
@@ -1726,7 +1726,7 @@ _080C95A4:
 	bx r0
 	.align 2, 0
 _080C95AC: .4byte gPlayerPartyCount
-_080C95B0: .4byte 0x020399A8
+_080C95B0: .4byte sPSSData
 _080C95B4: .4byte Cb_ChangeScreen
 	thumb_func_end Cb_OnCloseBoxPressed
 
@@ -1746,7 +1746,7 @@ _080C95C6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C95D0: .4byte 0x020399A8
+_080C95D0: .4byte sPSSData
 _080C95D4: .4byte .LCb_OnBPressed_JumpTable
 .LCb_OnBPressed_JumpTable: @ jump table
 	.4byte .LCb_OnBPressed_Case0 @ case 0
@@ -1769,7 +1769,7 @@ _080C95D4: .4byte .LCb_OnBPressed_JumpTable
 	strb r0, [r1]
 	b _080C96D8
 	.align 2, 0
-_080C960C: .4byte 0x020399A8
+_080C960C: .4byte sPSSData
 _080C9610:
 	bl IsActiveItemMoving
 	lsls r0, r0, #0x18
@@ -1793,7 +1793,7 @@ _080C9628:
 	strb r0, [r1]
 	b _080C96D8
 	.align 2, 0
-_080C9644: .4byte 0x020399A8
+_080C9644: .4byte sPSSData
 .LCb_OnBPressed_Case1:
 	ldr r0, _080C9658
 	ldrh r1, [r0, #0x2e]
@@ -1846,7 +1846,7 @@ _080C96A2:
 	strb r0, [r1]
 	b _080C96D8
 	.align 2, 0
-_080C96B0: .4byte 0x020399A8
+_080C96B0: .4byte sPSSData
 .LCb_OnBPressed_Case4:
 	bl IsComputerScreenCloseEffectActive
 	lsls r0, r0, #0x18
@@ -1868,7 +1868,7 @@ _080C96D8:
 	bx r0
 	.align 2, 0
 _080C96E0: .4byte gPlayerPartyCount
-_080C96E4: .4byte 0x020399A8
+_080C96E4: .4byte sPSSData
 _080C96E8: .4byte Cb_ChangeScreen
 	thumb_func_end Cb_OnBPressed
 
@@ -1895,8 +1895,8 @@ Cb_ChangeScreen: @ 0x080C96EC
 	ldr r1, _080C971C
 	b _080C9724
 	.align 2, 0
-_080C9718: .4byte 0x020399A8
-_080C971C: .4byte 0x020399B2
+_080C9718: .4byte sPSSData
+_080C971C: .4byte sMovingItemId
 _080C9720:
 	ldr r1, _080C9744
 	movs r0, #0
@@ -1916,7 +1916,7 @@ _080C9736:
 	bl SetMainCallback2
 	b _080C97CA
 	.align 2, 0
-_080C9744: .4byte 0x020399B2
+_080C9744: .4byte sMovingItemId
 _080C9748: .4byte Cb2_ExitPSS
 _080C974C:
 	ldr r0, _080C9780
@@ -1944,7 +1944,7 @@ _080C974C:
 	bl ShowPokemonSummaryScreen
 	b _080C97CA
 	.align 2, 0
-_080C9780: .4byte 0x020399A8
+_080C9780: .4byte sPSSData
 _080C9784: .4byte 0x0000218C
 _080C9788: .4byte 0x00002188
 _080C978C: .4byte Cb2_ReturnToPSS
@@ -2012,7 +2012,7 @@ GiveChosenBagItem: @ 0x080C97E0
 	b _080C982A
 	.align 2, 0
 _080C9814: .4byte 0x0203CB48
-_080C9818: .4byte 0x020399AC
+_080C9818: .4byte sInPartyMenu
 _080C981C: .4byte gPlayerParty
 _080C9820:
 	adds r0, r1, #0
@@ -2046,7 +2046,7 @@ FreePSSData: @ 0x080C983C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C985C: .4byte 0x020399A8
+_080C985C: .4byte sPSSData
 	thumb_func_end FreePSSData
 
 	thumb_func_start SetScrollingBackground
@@ -2129,7 +2129,7 @@ LoadPSSMenuGfx: @ 0x080C98B8
 _080C9904: .4byte sPokemonStorageBgTemplates
 _080C9908: .4byte gStorageSystemMenu_Gfx
 _080C990C: .4byte sDisplayMenu_Tilemap
-_080C9910: .4byte 0x020399A8
+_080C9910: .4byte sPSSData
 _080C9914: .4byte 0x00005AC4
 	thumb_func_end LoadPSSMenuGfx
 
@@ -2194,7 +2194,7 @@ InitPalettesAndSprites: @ 0x080C994C
 _080C9984: .4byte sInterface_Pal
 _080C9988: .4byte sPkmnDataGray_Pal
 _080C998C: .4byte sPokemonStorageTextWindows_Pal
-_080C9990: .4byte 0x020399A8
+_080C9990: .4byte sPSSData
 _080C9994: .4byte sScrollingBg_Pal
 _080C9998:
 	ldr r0, _080C99C0
@@ -2265,7 +2265,7 @@ CreateMarkingComboSprite: @ 0x080C99C8
 	bx r0
 	.align 2, 0
 _080C9A28: .4byte 0x0000DAC8
-_080C9A2C: .4byte 0x020399A8
+_080C9A2C: .4byte sPSSData
 _080C9A30: .4byte 0x00000D94
 _080C9A34: .4byte 0x06010000
 	thumb_func_end CreateMarkingComboSprite
@@ -2318,7 +2318,7 @@ _080C9A4E:
 	.align 2, 0
 _080C9A90: .4byte sPokemonStorageSpriteSheet_Waveform
 _080C9A94: .4byte sPokemonStorageSpriteTemplate_Waveform
-_080C9A98: .4byte 0x020399A8
+_080C9A98: .4byte sPSSData
 _080C9A9C: .4byte 0x00000D98
 _080C9AA0: .4byte 0x020205AC
 	thumb_func_end CreateWaveformSprites
@@ -2342,7 +2342,7 @@ RefreshCursorMonData: @ 0x080C9AA4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C9ACC: .4byte 0x020399A8
+_080C9ACC: .4byte sPSSData
 _080C9AD0: .4byte 0x00000CE4
 	thumb_func_end RefreshCursorMonData
 
@@ -2388,7 +2388,7 @@ _080C9B20:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C9B24: .4byte 0x020399A8
+_080C9B24: .4byte sPSSData
 _080C9B28: .4byte SpriteCB_DisplayMonMosaic
 	thumb_func_end BoxSetMosaic
 
@@ -2405,7 +2405,7 @@ IsDisplayMosaicActive: @ 0x080C9B2C
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_080C9B40: .4byte 0x020399A8
+_080C9B40: .4byte sPSSData
 	thumb_func_end IsDisplayMosaicActive
 
 	thumb_func_start SpriteCB_DisplayMonMosaic
@@ -2526,7 +2526,7 @@ _080C9BE0:
 	beq _080C9C94
 	b _080C9C80
 	.align 2, 0
-_080C9C20: .4byte 0x020399A8
+_080C9C20: .4byte sPSSData
 _080C9C24: .4byte 0x000022C4
 _080C9C28: .4byte 0x00002244
 _080C9C2C: .4byte 0x0000DAC6
@@ -2559,7 +2559,7 @@ _080C9C38:
 	str r0, [r2]
 	b _080C9C94
 	.align 2, 0
-_080C9C6C: .4byte 0x020399A8
+_080C9C6C: .4byte sPSSData
 _080C9C70: .4byte 0x020205AC
 _080C9C74: .4byte 0x0000223A
 _080C9C78: .4byte 0x0000223C
@@ -2593,7 +2593,7 @@ _080C9CB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C9CB8: .4byte 0x020399A8
+_080C9CB8: .4byte sPSSData
 _080C9CBC: .4byte 0x0000DAC6
 	thumb_func_end LoadCursorMonSprite
 
@@ -2657,7 +2657,7 @@ LoadCursorMonGfx: @ 0x080C9CC0
 	strb r0, [r1]
 	b _080C9D66
 	.align 2, 0
-_080C9D3C: .4byte 0x020399A8
+_080C9D3C: .4byte sPSSData
 _080C9D40: .4byte gMonFrontPicTable
 _080C9D44: .4byte 0x000022C4
 _080C9D48: .4byte 0x00000CDC
@@ -2745,7 +2745,7 @@ _080C9DA8:
 	bl AddTextPrinterParameterized
 	b _080C9E52
 	.align 2, 0
-_080C9DF0: .4byte 0x020399A8
+_080C9DF0: .4byte sPSSData
 _080C9DF4: .4byte 0x00000CF9
 _080C9DF8: .4byte 0x00000D65
 _080C9DFC:
@@ -2823,7 +2823,7 @@ _080C9E52:
 	.align 2, 0
 _080C9E8C: .4byte 0x00000D65
 _080C9E90: .4byte 0x00000CF9
-_080C9E94: .4byte 0x020399A8
+_080C9E94: .4byte sPSSData
 _080C9E98: .4byte 0x00000CE4
 _080C9E9C: .4byte 0x00000D94
 _080C9EA0:
@@ -2885,7 +2885,7 @@ _080C9EE4:
 	bls _080C9EE4
 	b _080C9F4A
 	.align 2, 0
-_080C9F0C: .4byte 0x020399A8
+_080C9F0C: .4byte sPSSData
 _080C9F10: .4byte 0x00000CE4
 _080C9F14: .4byte 0x00000D98
 _080C9F18:
@@ -2923,7 +2923,7 @@ _080C9F4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C9F60: .4byte 0x020399A8
+_080C9F60: .4byte sPSSData
 _080C9F64: .4byte 0x00000D98
 	thumb_func_end UpdateWaveformAnimation
 
@@ -2979,10 +2979,10 @@ InitSupplementalTilemaps: @ 0x080C9F68
 	b _080CA016
 	.align 2, 0
 _080C9FE0: .4byte gStorageSystemPartyMenu_Tilemap
-_080C9FE4: .4byte 0x020399A8
+_080C9FE4: .4byte sPSSData
 _080C9FE8: .4byte sDisplayMenu_Pal
 _080C9FEC: .4byte sPokemonStorageCloseBoxButton_Tilemap
-_080C9FF0: .4byte 0x020399AC
+_080C9FF0: .4byte sInPartyMenu
 _080C9FF4:
 	movs r0, #2
 	str r0, [sp]
@@ -3011,7 +3011,7 @@ _080CA016:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA030: .4byte 0x020399A8
+_080CA030: .4byte sPSSData
 _080CA034: .4byte 0x000002C7
 	thumb_func_end InitSupplementalTilemaps
 
@@ -3038,7 +3038,7 @@ SetUpShowPartyMenu: @ 0x080CA038
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA064: .4byte 0x020399A8
+_080CA064: .4byte sPSSData
 _080CA068: .4byte 0x000002C2
 _080CA06C: .4byte 0x000002C5
 	thumb_func_end SetUpShowPartyMenu
@@ -3087,7 +3087,7 @@ ShowPartyMenu: @ 0x080CA070
 	movs r0, #1
 	b _080CA0E0
 	.align 2, 0
-_080CA0CC: .4byte 0x020399A8
+_080CA0CC: .4byte sPSSData
 _080CA0D0: .4byte 0x000002C5
 _080CA0D4: .4byte 0x000002C2
 _080CA0D8:
@@ -3101,7 +3101,7 @@ _080CA0E0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CA0E8: .4byte 0x020399AC
+_080CA0E8: .4byte sInPartyMenu
 	thumb_func_end ShowPartyMenu
 
 	thumb_func_start SetUpHidePartyMenu
@@ -3132,7 +3132,7 @@ _080CA118:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA120: .4byte 0x020399A8
+_080CA120: .4byte sPSSData
 _080CA124: .4byte 0x000002C2
 _080CA128: .4byte 0x000002C5
 	thumb_func_end SetUpHidePartyMenu
@@ -3195,7 +3195,7 @@ HidePartyMenu: @ 0x080CA12C
 	movs r0, #1
 	b _080CA1DA
 	.align 2, 0
-_080CA1A4: .4byte 0x020399A8
+_080CA1A4: .4byte sPSSData
 _080CA1A8: .4byte 0x000002C5
 _080CA1AC: .4byte 0x000002C2
 _080CA1B0:
@@ -3222,7 +3222,7 @@ _080CA1DA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CA1E4: .4byte 0x020399AC
+_080CA1E4: .4byte sInPartyMenu
 	thumb_func_end HidePartyMenu
 
 	thumb_func_start UpdateCloseBoxButtonTilemap
@@ -3276,7 +3276,7 @@ StartFlashingCloseBoxButton: @ 0x080CA224
 	strb r3, [r0]
 	bx lr
 	.align 2, 0
-_080CA244: .4byte 0x020399A8
+_080CA244: .4byte sPSSData
 _080CA248: .4byte 0x000002C7
 _080CA24C: .4byte 0x000002C9
 	thumb_func_end StartFlashingCloseBoxButton
@@ -3299,7 +3299,7 @@ _080CA26A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA270: .4byte 0x020399A8
+_080CA270: .4byte sPSSData
 _080CA274: .4byte 0x000002C7
 	thumb_func_end StopFlashingCloseBoxButton
 
@@ -3348,7 +3348,7 @@ _080CA2C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA2CC: .4byte 0x020399A8
+_080CA2CC: .4byte sPSSData
 _080CA2D0: .4byte 0x000002C7
 _080CA2D4: .4byte 0x000002C9
 	thumb_func_end UpdateCloseBoxButtonFlash
@@ -3442,7 +3442,7 @@ _080CA344:
 	.align 2, 0
 _080CA378: .4byte sPokemonStoragePartySlotEmpty_Tilemap
 _080CA37C: .4byte sPokemonStoragePartySlotFilled_Tilemap
-_080CA380: .4byte 0x020399A8
+_080CA380: .4byte sPSSData
 	thumb_func_end SetPartySlotTilemap
 
 	thumb_func_start UpdatePartySlotColors
@@ -3482,7 +3482,7 @@ SetUpDoShowPartyMenu: @ 0x080CA3B0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA3CC: .4byte 0x020399A8
+_080CA3CC: .4byte sPSSData
 _080CA3D0: .4byte 0x000002C6
 	thumb_func_end SetUpDoShowPartyMenu
 
@@ -3502,7 +3502,7 @@ DoShowPartyMenu: @ 0x080CA3D4
 	beq _080CA3FE
 	b _080CA43C
 	.align 2, 0
-_080CA3F0: .4byte 0x020399A8
+_080CA3F0: .4byte sPSSData
 _080CA3F4: .4byte 0x000002C6
 _080CA3F8:
 	cmp r0, #2
@@ -3571,7 +3571,7 @@ _080CA46E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA474: .4byte 0x020399B0
+_080CA474: .4byte sLastUsedBox
 _080CA478: .4byte 0x000008D7
 _080CA47C: .4byte 0x00004036
 	thumb_func_end UpdateBoxToSendMons
@@ -3643,7 +3643,7 @@ _080CA4E4: .4byte .LPrintStorageActionText_JumpTable
 	adds r1, r1, r0
 	b _080CA524
 	.align 2, 0
-_080CA514: .4byte 0x020399A8
+_080CA514: .4byte sPSSData
 _080CA518: .4byte 0x00000CEE
 .LPrintStorageActionText_Case4_5_6:
 	ldr r0, _080CA52C
@@ -3655,7 +3655,7 @@ _080CA524:
 	bl DynamicPlaceholderTextUtil_SetPlaceholderPtr
 	b .LPrintStorageActionText_Case0
 	.align 2, 0
-_080CA52C: .4byte 0x020399A8
+_080CA52C: .4byte sPSSData
 _080CA530: .4byte 0x000021E0
 .LPrintStorageActionText_Case7:
 	bl IsActiveItemMoving
@@ -3671,7 +3671,7 @@ _080CA530: .4byte 0x000021E0
 	adds r0, r4, #0
 	b _080CA564
 	.align 2, 0
-_080CA550: .4byte 0x020399A8
+_080CA550: .4byte sPSSData
 _080CA554: .4byte 0x000021EB
 _080CA558:
 	ldr r0, _080CA56C
@@ -3685,7 +3685,7 @@ _080CA564:
 	adds r2, r0, #0
 	b _080CA57A
 	.align 2, 0
-_080CA56C: .4byte 0x020399A8
+_080CA56C: .4byte sPSSData
 _080CA570: .4byte 0x000021EB
 _080CA574: .4byte 0x00000D65
 _080CA578:
@@ -3744,7 +3744,7 @@ _080CA57A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA5F0: .4byte 0x020399A8
+_080CA5F0: .4byte sPSSData
 _080CA5F4: .4byte 0x000021EB
 _080CA5F8: .4byte 0x00002190
 _080CA5FC: .4byte sPokemonStorageMessages
@@ -3887,7 +3887,7 @@ GetCurrentBoxOption: @ 0x080CA714
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080CA71C: .4byte 0x020399AD
+_080CA71C: .4byte sCurrentBoxOption
 	thumb_func_end GetCurrentBoxOption
 
 	thumb_func_start InitCursorItemIcon
@@ -3909,7 +3909,7 @@ InitCursorItemIcon: @ 0x080CA720
 	bl TryLoadItemIconAtPos
 	b _080CA75C
 	.align 2, 0
-_080CA748: .4byte 0x020399AC
+_080CA748: .4byte sInPartyMenu
 _080CA74C:
 	bl GetCursorPosition
 	adds r1, r0, #0
@@ -3929,7 +3929,7 @@ _080CA76E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA774: .4byte 0x020399B2
+_080CA774: .4byte sMovingItemId
 	thumb_func_end InitCursorItemIcon
 
 	thumb_func_start InitMonIconFields
@@ -4010,7 +4010,7 @@ _080CA7DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA808: .4byte 0x020399A8
+_080CA808: .4byte sPSSData
 _080CA80C: .4byte 0x00000B08
 _080CA810: .4byte 0x00000B58
 _080CA814: .4byte 0x00000A88
@@ -4074,7 +4074,7 @@ CreateMovingMonIcon: @ 0x080CA838
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA88C: .4byte 0x020399A8
+_080CA88C: .4byte sPSSData
 _080CA890: .4byte 0x000020A4
 _080CA894: .4byte 0x00000A6C
 _080CA898: .4byte SpriteCB_HeldMon
@@ -4146,7 +4146,7 @@ _080CA8BC:
 	str r0, [r1]
 	b _080CA934
 	.align 2, 0
-_080CA91C: .4byte 0x020399A8
+_080CA91C: .4byte sPSSData
 _080CA920: .4byte 0x00000A88
 _080CA924:
 	ldr r0, _080CA9AC
@@ -4220,7 +4220,7 @@ _080CA99A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CA9AC: .4byte 0x020399A8
+_080CA9AC: .4byte sPSSData
 _080CA9B0: .4byte 0x00000A88
 	thumb_func_end InitBoxMonSprites
 
@@ -4306,7 +4306,7 @@ _080CAA4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CAA5C: .4byte 0x020399A8
+_080CAA5C: .4byte sPSSData
 _080CAA60: .4byte 0x00000A88
 	thumb_func_end CreateBoxMonIconAtPos
 
@@ -4343,7 +4343,7 @@ _080CAA8C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CAA9C: .4byte 0x020399A8
+_080CAA9C: .4byte sPSSData
 _080CAAA0: .4byte 0x00000A88
 _080CAAA4: .4byte SpriteCB_BoxMonIconScrollOut
 	thumb_func_end StartBoxMonIconsScrollOut
@@ -4380,7 +4380,7 @@ _080CAADA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CAAE0: .4byte 0x020399A8
+_080CAAE0: .4byte sPSSData
 _080CAAE4: .4byte 0x00000C66
 _080CAAE8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BoxMonIconScrollIn
@@ -4455,7 +4455,7 @@ _080CAB4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CAB64: .4byte 0x020399A8
+_080CAB64: .4byte sPSSData
 _080CAB68: .4byte 0x00000A88
 	thumb_func_end DestroyAllIconsInRow
 
@@ -4576,7 +4576,7 @@ _080CAC36:
 	bge _080CABCC
 	b _080CAD1A
 	.align 2, 0
-_080CAC50: .4byte 0x020399A8
+_080CAC50: .4byte sPSSData
 _080CAC54: .4byte 0x00000BA8
 _080CAC58: .4byte 0x00000BE4
 _080CAC5C: .4byte 0x00000A88
@@ -4741,7 +4741,7 @@ InitBoxMonIconScroll: @ 0x080CAD40
 	movs r1, #0
 	b _080CADC0
 	.align 2, 0
-_080CADA0: .4byte 0x020399A8
+_080CADA0: .4byte sPSSData
 _080CADA4: .4byte 0x00000C6A
 _080CADA8: .4byte 0x00000C6B
 _080CADAC: .4byte 0x00000C69
@@ -4776,7 +4776,7 @@ _080CADC0:
 	bx r0
 	.align 2, 0
 _080CADEC: .4byte 0x00000C68
-_080CADF0: .4byte 0x020399A8
+_080CADF0: .4byte sPSSData
 _080CADF4: .4byte 0x00000C62
 	thumb_func_end InitBoxMonIconScroll
 
@@ -4806,7 +4806,7 @@ _080CAE0E:
 	beq _080CAE34
 	b _080CAF52
 	.align 2, 0
-_080CAE24: .4byte 0x020399A8
+_080CAE24: .4byte sPSSData
 _080CAE28: .4byte 0x00000C6A
 _080CAE2C:
 	cmp r0, #2
@@ -4914,7 +4914,7 @@ _080CAEF8: .4byte 0x00000C64
 _080CAEFC: .4byte 0x00000C68
 _080CAF00: .4byte 0x00000C66
 _080CAF04: .4byte 0x00000C69
-_080CAF08: .4byte 0x020399A8
+_080CAF08: .4byte sPSSData
 _080CAF0C: .4byte 0x00000C6A
 _080CAF10:
 	ldr r3, _080CAF30
@@ -4934,7 +4934,7 @@ _080CAF10:
 	strb r2, [r0]
 	b _080CAF5C
 	.align 2, 0
-_080CAF30: .4byte 0x020399A8
+_080CAF30: .4byte sPSSData
 _080CAF34: .4byte 0x00000C68
 _080CAF38: .4byte 0x00000C69
 _080CAF3C: .4byte 0x00000C6A
@@ -5025,7 +5025,7 @@ _080CAFB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CAFDC: .4byte 0x020399A8
+_080CAFDC: .4byte sPSSData
 _080CAFE0: .4byte 0x00000BA8
 _080CAFE4: .4byte 0x00000BE4
 _080CAFE8: .4byte 0x00000C5C
@@ -5056,7 +5056,7 @@ _080CB012:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB018: .4byte 0x020399A8
+_080CB018: .4byte sPSSData
 _080CB01C: .4byte 0x00000A88
 	thumb_func_end DestroyBoxMonIconAtPosition
 
@@ -5089,7 +5089,7 @@ _080CB04E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB054: .4byte 0x020399A8
+_080CB054: .4byte sPSSData
 _080CB058: .4byte 0x00000A88
 	thumb_func_end SetBoxMonIconObjMode
 
@@ -5174,7 +5174,7 @@ _080CB0A4:
 	b _080CB118
 	.align 2, 0
 _080CB100: .4byte gPlayerParty
-_080CB104: .4byte 0x020399A8
+_080CB104: .4byte sPSSData
 _080CB108:
 	ldr r0, _080CB1BC
 	ldr r0, [r0]
@@ -5272,7 +5272,7 @@ _080CB1B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB1BC: .4byte 0x020399A8
+_080CB1BC: .4byte sPSSData
 _080CB1C0: .4byte gPlayerParty
 	thumb_func_end CreatePartyMonsSprites
 
@@ -5330,7 +5330,7 @@ _080CB214:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB228: .4byte 0x020399A8
+_080CB228: .4byte sPSSData
 _080CB22C: .4byte 0x00000C5E
 	thumb_func_end CompactPartySprites
 
@@ -5343,7 +5343,7 @@ GetNumPartySpritesCompacting: @ 0x080CB230
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080CB23C: .4byte 0x020399A8
+_080CB23C: .4byte sPSSData
 _080CB240: .4byte 0x00000C5E
 	thumb_func_end GetNumPartySpritesCompacting
 
@@ -5478,7 +5478,7 @@ _080CB326:
 	bx r0
 	.align 2, 0
 _080CB32C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080CB330: .4byte 0x020399A8
+_080CB330: .4byte sPSSData
 _080CB334: .4byte 0x00000C5E
 	thumb_func_end SpriteCB_MovePartyMonToNextSlot
 
@@ -5503,7 +5503,7 @@ _080CB356:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB35C: .4byte 0x020399A8
+_080CB35C: .4byte sPSSData
 _080CB360: .4byte 0x00000A6C
 	thumb_func_end DestroyMovingMonIcon
 
@@ -5554,7 +5554,7 @@ _080CB372:
 	strb r1, [r0]
 	b _080CB3CA
 	.align 2, 0
-_080CB3BC: .4byte 0x020399A8
+_080CB3BC: .4byte sPSSData
 _080CB3C0:
 	adds r2, #0x3e
 	ldrb r1, [r2]
@@ -5600,7 +5600,7 @@ _080CB406:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB40C: .4byte 0x020399A8
+_080CB40C: .4byte sPSSData
 	thumb_func_end DestroyPartyMonIcon
 
 	thumb_func_start DestroyAllPartyMonIcons
@@ -5636,7 +5636,7 @@ _080CB43A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB44C: .4byte 0x020399A8
+_080CB44C: .4byte sPSSData
 	thumb_func_end DestroyAllPartyMonIcons
 
 	thumb_func_start SetPartyMonIconObjMode
@@ -5669,7 +5669,7 @@ _080CB480:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB484: .4byte 0x020399A8
+_080CB484: .4byte sPSSData
 	thumb_func_end SetPartyMonIconObjMode
 
 	thumb_func_start SetMovingMonSprite
@@ -5695,7 +5695,7 @@ SetMovingMonSprite: @ 0x080CB488
 	str r4, [r0]
 	b _080CB4D4
 	.align 2, 0
-_080CB4B0: .4byte 0x020399A8
+_080CB4B0: .4byte sPSSData
 _080CB4B4: .4byte 0x00000A6C
 _080CB4B8:
 	cmp r4, #1
@@ -5744,7 +5744,7 @@ _080CB50A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB510: .4byte 0x020399A8
+_080CB510: .4byte sPSSData
 _080CB514: .4byte 0x00000A6C
 _080CB518: .4byte 0x00000A88
 _080CB51C: .4byte SpriteCB_HeldMon
@@ -5786,7 +5786,7 @@ SetPlacedMonSprite: @ 0x080CB520
 	strb r1, [r0]
 	b _080CB5A8
 	.align 2, 0
-_080CB564: .4byte 0x020399A8
+_080CB564: .4byte sPSSData
 _080CB568: .4byte 0x00000A6C
 _080CB56C:
 	ldr r5, _080CB5C0
@@ -5831,7 +5831,7 @@ _080CB5A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB5C0: .4byte 0x020399A8
+_080CB5C0: .4byte sPSSData
 _080CB5C4: .4byte 0x00000A88
 _080CB5C8: .4byte 0x00000A6C
 _080CB5CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -5856,7 +5856,7 @@ SaveMonSpriteAtPos: @ 0x080CB5D0
 	lsls r4, r4, #4
 	b _080CB602
 	.align 2, 0
-_080CB5F0: .4byte 0x020399A8
+_080CB5F0: .4byte sPSSData
 _080CB5F4:
 	ldr r3, _080CB624
 	ldr r1, [r3]
@@ -5883,7 +5883,7 @@ _080CB602:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB624: .4byte 0x020399A8
+_080CB624: .4byte sPSSData
 _080CB628: .4byte 0x00000A88
 _080CB62C: .4byte 0x00000A6C
 _080CB630: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -5907,7 +5907,7 @@ MoveShiftingMons: @ 0x080CB638
 	movs r0, #0
 	b _080CB768
 	.align 2, 0
-_080CB654: .4byte 0x020399A8
+_080CB654: .4byte sPSSData
 _080CB658: .4byte 0x00000C5D
 _080CB65C:
 	adds r0, #1
@@ -6092,7 +6092,7 @@ _080CB7A8:
 	lsls r4, r4, #4
 	b _080CB7CC
 	.align 2, 0
-_080CB7B8: .4byte 0x020399A8
+_080CB7B8: .4byte sPSSData
 _080CB7BC: .4byte 0x00000B04
 _080CB7C0:
 	ldr r3, _080CB7D8
@@ -6108,7 +6108,7 @@ _080CB7CC:
 	adds r4, r3, #0
 	b _080CB7F4
 	.align 2, 0
-_080CB7D8: .4byte 0x020399A8
+_080CB7D8: .4byte sPSSData
 _080CB7DC: .4byte 0x00000B04
 _080CB7E0: .4byte 0x00000A88
 _080CB7E4:
@@ -6156,7 +6156,7 @@ _080CB834:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB83C: .4byte 0x020399A8
+_080CB83C: .4byte sPSSData
 _080CB840: .4byte 0x00000B04
 _080CB844: .4byte 0x00000A6C
 _080CB848: .4byte sPokemonStorageAffineAnims_ReleaseMon
@@ -6184,7 +6184,7 @@ _080CB86C:
 	movs r0, #0
 	b _080CB88E
 	.align 2, 0
-_080CB870: .4byte 0x020399A8
+_080CB870: .4byte sPSSData
 _080CB874: .4byte 0x00000B04
 _080CB878:
 	adds r0, r1, #0
@@ -6237,7 +6237,7 @@ _080CB8CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB8D0: .4byte 0x020399A8
+_080CB8D0: .4byte sPSSData
 _080CB8D4: .4byte 0x00000B04
 	thumb_func_end DestroyReleaseMonIcon
 
@@ -6270,7 +6270,7 @@ _080CB908:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CB90C: .4byte 0x020399A8
+_080CB90C: .4byte sPSSData
 _080CB910: .4byte 0x00000B04
 	thumb_func_end ReshowReleaseMon
 
@@ -6287,7 +6287,7 @@ ResetReleaseMonSpritePtr: @ 0x080CB914
 	movs r0, #0
 	b _080CB944
 	.align 2, 0
-_080CB928: .4byte 0x020399A8
+_080CB928: .4byte sPSSData
 _080CB92C: .4byte 0x00000B04
 _080CB930:
 	ldr r0, [r0]
@@ -6326,7 +6326,7 @@ SetMovingMonPriority: @ 0x080CB948
 	strb r1, [r3, #5]
 	bx lr
 	.align 2, 0
-_080CB96C: .4byte 0x020399A8
+_080CB96C: .4byte sPSSData
 _080CB970: .4byte 0x00000A6C
 	thumb_func_end SetMovingMonPriority
 
@@ -6347,7 +6347,7 @@ SpriteCB_HeldMon: @ 0x080CB974
 	strh r1, [r0, #0x22]
 	bx lr
 	.align 2, 0
-_080CB990: .4byte 0x020399A8
+_080CB990: .4byte sPSSData
 _080CB994: .4byte 0x00000CB4
 	thumb_func_end SpriteCB_HeldMon
 
@@ -6410,7 +6410,7 @@ _080CB9F8:
 	ldr r0, _080CBA08
 	b _080CBA3E
 	.align 2, 0
-_080CBA00: .4byte 0x020399A8
+_080CBA00: .4byte sPSSData
 _080CBA04: .4byte 0x00000B58
 _080CBA08: .4byte 0x0000FFFF
 _080CBA0C:
@@ -6477,7 +6477,7 @@ _080CBA5E:
 	strh r0, [r4]
 	b _080CBA9E
 	.align 2, 0
-_080CBA88: .4byte 0x020399A8
+_080CBA88: .4byte sPSSData
 _080CBA8C: .4byte 0x00000B58
 _080CBA90: .4byte 0x00000B08
 _080CBA94:
@@ -6704,7 +6704,7 @@ _080CBC0C: .4byte .LTask_InitBox_JumpTable
 	strh r0, [r4, #0xa]
 	b _080CBCCC
 	.align 2, 0
-_080CBC50: .4byte 0x020399A8
+_080CBC50: .4byte sPSSData
 _080CBC54: .4byte 0x000002D2
 _080CBC58: .4byte 0x00004AC4
 .LTask_InitBox_Case1:
@@ -6727,7 +6727,7 @@ _080CBC58: .4byte 0x00004AC4
 	bl ShowBg
 	b _080CBCCC
 	.align 2, 0
-_080CBC88: .4byte 0x020399A8
+_080CBC88: .4byte sPSSData
 _080CBC8C: .4byte 0x00004AC4
 .LTask_InitBox_Case2:
 	ldrb r0, [r4, #0xc]
@@ -6872,7 +6872,7 @@ _080CBD5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CBD9C: .4byte 0x020399A8
+_080CBD9C: .4byte sPSSData
 _080CBDA0: .4byte 0x000002CE
 _080CBDA4: .4byte 0x000002D3
 _080CBDA8: .4byte 0x000002D6
@@ -6899,7 +6899,7 @@ ScrollToBox: @ 0x080CBDC0
 	beq _080CBDEA
 	b _080CBE98
 	.align 2, 0
-_080CBDDC: .4byte 0x020399A8
+_080CBDDC: .4byte sPSSData
 _080CBDE0: .4byte 0x00000A63
 _080CBDE4:
 	cmp r0, #2
@@ -6952,7 +6952,7 @@ _080CBE08:
 	b _080CBE98
 	.align 2, 0
 _080CBE4C: .4byte 0x00000A64
-_080CBE50: .4byte 0x020399A8
+_080CBE50: .4byte sPSSData
 _080CBE54: .4byte 0x00000A65
 _080CBE58:
 	bl UpdateBoxMonIconScroll
@@ -7000,7 +7000,7 @@ _080CBEA8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CBEB0: .4byte 0x020399A8
+_080CBEB0: .4byte sPSSData
 _080CBEB4: .4byte 0x00000A63
 	thumb_func_end ScrollToBox
 
@@ -7062,7 +7062,7 @@ SetWallpaperForCurrentBox: @ 0x080CBEF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CBF1C: .4byte 0x020399A8
+_080CBF1C: .4byte sPSSData
 _080CBF20: .4byte 0x00000A62
 	thumb_func_end SetWallpaperForCurrentBox
 
@@ -7084,7 +7084,7 @@ DoWallpaperGfxChange: @ 0x080CBF24
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080CBF44: .4byte 0x020399A8
+_080CBF44: .4byte sPSSData
 _080CBF48: .4byte 0x00000A62
 _080CBF4C: .4byte .LDoWallpaperGfxChange_JumpTable
 .LDoWallpaperGfxChange_JumpTable: @ jump table
@@ -7145,7 +7145,7 @@ _080CBF88: .4byte 0x00000A62
 	adds r1, r1, r2
 	b _080CBFF2
 	.align 2, 0
-_080CBFD4: .4byte 0x020399A8
+_080CBFD4: .4byte sPSSData
 _080CBFD8: .4byte 0x0000FFFF
 _080CBFDC: .4byte 0x00000A62
 .LDoWallpaperGfxChange_Case3:
@@ -7164,7 +7164,7 @@ _080CBFF2:
 	strb r0, [r1]
 	b _080CC008
 	.align 2, 0
-_080CBFFC: .4byte 0x020399A8
+_080CBFFC: .4byte sPSSData
 _080CC000: .4byte 0x00000A62
 .LDoWallpaperGfxChange_Case4:
 	movs r0, #0
@@ -7268,7 +7268,7 @@ _080CC05A:
 	bl LoadPalette
 	b _080CC0FC
 	.align 2, 0
-_080CC0C8: .4byte 0x020399A8
+_080CC0C8: .4byte sPSSData
 _080CC0CC: .4byte 0x000006F9
 _080CC0D0: .4byte 0x000006FA
 _080CC0D4: .4byte 0x000006FB
@@ -7309,7 +7309,7 @@ _080CC0FC:
 	.align 2, 0
 _080CC128: .4byte 0x000002D2
 _080CC12C: .4byte gPlttBufferUnfaded + 0x80
-_080CC130: .4byte 0x020399A8
+_080CC130: .4byte sPSSData
 _080CC134: .4byte 0x00000A68
 _080CC138:
 	bl GetWaldaWallpaperPatternId
@@ -7443,7 +7443,7 @@ _080CC24E:
 _080CC25C: .4byte 0x00000792
 _080CC260: .4byte 0x000002D2
 _080CC264: .4byte gPlttBufferUnfaded + 0x80
-_080CC268: .4byte 0x020399A8
+_080CC268: .4byte sPSSData
 _080CC26C: .4byte 0x00000A68
 _080CC270: .4byte sWaldaWallpaperIcons
 	thumb_func_end LoadWallpaperGfx
@@ -7478,7 +7478,7 @@ _080CC2A2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CC2A8: .4byte 0x020399A8
+_080CC2A8: .4byte sPSSData
 _080CC2AC: .4byte 0x00000A68
 	thumb_func_end WaitForWallpaperGfxLoad
 
@@ -7540,7 +7540,7 @@ DrawWallpaper: @ 0x080CC2B0
 	adds r0, r0, r1
 	b _080CC32A
 	.align 2, 0
-_080CC320: .4byte 0x020399A8
+_080CC320: .4byte sPSSData
 _080CC324:
 	lsls r0, r6, #0x10
 	ldr r3, _080CC350
@@ -7592,7 +7592,7 @@ TrimOldWallpaper: @ 0x080CC354
 	adds r0, r0, r6
 	b _080CC38C
 	.align 2, 0
-_080CC380: .4byte 0x020399A8
+_080CC380: .4byte sPSSData
 _080CC384:
 	lsls r0, r0, #1
 	movs r1, #0xc8
@@ -7819,7 +7819,7 @@ _080CC4F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CC550: .4byte 0x020399A8
+_080CC550: .4byte sPSSData
 _080CC554: .4byte 0x00030200
 _080CC558: .4byte 0x000006FC
 _080CC55C: .4byte 0x0000DAC9
@@ -7897,7 +7897,7 @@ _080CC5D0:
 	mov sb, r0
 	b _080CC630
 	.align 2, 0
-_080CC5F8: .4byte 0x020399A8
+_080CC5F8: .4byte sPSSData
 _080CC5FC: .4byte 0x0000FFFF
 _080CC600: .4byte 0x00030200
 _080CC604: .4byte sSpriteTemplate_BoxTitle
@@ -8081,7 +8081,7 @@ CycleBoxTitleSprites: @ 0x080CC76C
 	bl FreeSpriteTilesByTag
 	b _080CC792
 	.align 2, 0
-_080CC788: .4byte 0x020399A8
+_080CC788: .4byte sPSSData
 _080CC78C:
 	movs r0, #3
 	bl FreeSpriteTilesByTag
@@ -8104,7 +8104,7 @@ _080CC792:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CC7B4: .4byte 0x020399A8
+_080CC7B4: .4byte sPSSData
 _080CC7B8: .4byte 0x00000724
 	thumb_func_end CycleBoxTitleSprites
 
@@ -8203,7 +8203,7 @@ CycleBoxTitleColor: @ 0x080CC828
 	bl CpuSet
 	b _080CC888
 	.align 2, 0
-_080CC864: .4byte 0x020399A8
+_080CC864: .4byte sPSSData
 _080CC868: .4byte sBoxTitleColors
 _080CC86C: .4byte gPlttBufferUnfaded
 _080CC870:
@@ -8306,7 +8306,7 @@ _080CC91E:
 _080CC924: .4byte sSpriteSheet_Arrow
 _080CC928: .4byte sSpriteTemplate_Arrow
 _080CC92C: .4byte 0x020205AC
-_080CC930: .4byte 0x020399A8
+_080CC930: .4byte sPSSData
 	thumb_func_end CreateBoxScrollArrows
 
 	thumb_func_start StartBoxScrollArrowsSlide
@@ -8355,7 +8355,7 @@ _080CC948:
 	movs r2, #0x48
 	b _080CC9AC
 	.align 2, 0
-_080CC988: .4byte 0x020399A8
+_080CC988: .4byte sPSSData
 _080CC98C: .4byte 0x00000734
 _080CC990:
 	ldr r1, [r7]
@@ -8435,7 +8435,7 @@ _080CC9E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CCA20: .4byte 0x020399A8
+_080CCA20: .4byte sPSSData
 	thumb_func_end StopBoxScrollArrowsSlide
 
 	thumb_func_start AnimateBoxScrollArrows
@@ -8470,7 +8470,7 @@ _080CCA38:
 	bls _080CCA38
 	b _080CCA80
 	.align 2, 0
-_080CCA5C: .4byte 0x020399A8
+_080CCA5C: .4byte sPSSData
 _080CCA60:
 	movs r2, #0
 	ldr r5, _080CCA88
@@ -8494,7 +8494,7 @@ _080CCA80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CCA88: .4byte 0x020399A8
+_080CCA88: .4byte sPSSData
 	thumb_func_end AnimateBoxScrollArrows
 
 	thumb_func_start SpriteCB_Arrow
@@ -8590,7 +8590,7 @@ _080CCB1C:
 	strh r0, [r2, #0x2e]
 	b _080CCB58
 	.align 2, 0
-_080CCB40: .4byte 0x020399A8
+_080CCB40: .4byte sPSSData
 _080CCB44: .4byte 0x000002CE
 .LSpriteCB_Arrow_Case4:
 	ldr r0, _080CCB5C
@@ -8605,7 +8605,7 @@ _080CCB58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CCB5C: .4byte 0x020399A8
+_080CCB5C: .4byte sPSSData
 _080CCB60: .4byte 0x000002CE
 	thumb_func_end SpriteCB_Arrow
 
@@ -8689,8 +8689,8 @@ InitCursor: @ 0x080CCBE8
 	strb r0, [r1]
 	b _080CCC08
 	.align 2, 0
-_080CCBFC: .4byte 0x020399A8
-_080CCC00: .4byte 0x02039A18
+_080CCBFC: .4byte sPSSData
+_080CCC00: .4byte sCursorArea
 _080CCC04:
 	ldr r0, _080CCC44
 	strb r1, [r0]
@@ -8723,13 +8723,13 @@ _080CCC08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CCC44: .4byte 0x02039A18
-_080CCC48: .4byte 0x02039A19
-_080CCC4C: .4byte 0x02039A1A
-_080CCC50: .4byte 0x02039A1B
-_080CCC54: .4byte 0x02039A1C
-_080CCC58: .4byte 0x02039A1D
-_080CCC5C: .4byte 0x020399A8
+_080CCC44: .4byte sCursorArea
+_080CCC48: .4byte sCursorPosition
+_080CCC4C: .4byte sIsMonBeingMoved
+_080CCC50: .4byte sMovingMonOrigBoxId
+_080CCC54: .4byte sMovingMonOrigBoxPos
+_080CCC58: .4byte sAutoActionOn
+_080CCC5C: .4byte sPSSData
 _080CCC60: .4byte 0x00000CD6
 _080CCC64: .4byte 0x000021FF
 	thumb_func_end InitCursor
@@ -8765,12 +8765,12 @@ _080CCCA2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CCCA8: .4byte 0x020399A8
+_080CCCA8: .4byte sPSSData
 _080CCCAC: .4byte 0x00000CD6
 _080CCCB0: .4byte 0x000021FF
-_080CCCB4: .4byte 0x02039A1A
+_080CCCB4: .4byte sIsMonBeingMoved
 _080CCCB8: .4byte 0x000020A4
-_080CCCBC: .4byte 0x020399B4
+_080CCCBC: .4byte sSavedMovingMon
 	thumb_func_end InitCursorOnReopen
 
 	thumb_func_start GetCursorCoordsByPos
@@ -8862,7 +8862,7 @@ _080CCD5E:
 	strh r0, [r4]
 	b _080CCD78
 	.align 2, 0
-_080CCD6C: .4byte 0x02039A1A
+_080CCD6C: .4byte sIsMonBeingMoved
 .LGetCursorCoordsByPos_Case4:
 	movs r0, #0xa0
 	strh r0, [r4]
@@ -8898,8 +8898,8 @@ GetSpeciesAtCursorPosition: @ 0x080CCD80
 	bl GetMonData
 	b _080CCDBE
 	.align 2, 0
-_080CCDA8: .4byte 0x02039A18
-_080CCDAC: .4byte 0x02039A19
+_080CCDA8: .4byte sCursorArea
+_080CCDAC: .4byte sCursorPosition
 _080CCDB0: .4byte gPlayerParty
 _080CCDB4:
 	ldr r0, _080CCDC4
@@ -8911,7 +8911,7 @@ _080CCDBE:
 	lsrs r0, r0, #0x10
 	b _080CCDCA
 	.align 2, 0
-_080CCDC4: .4byte 0x02039A19
+_080CCDC4: .4byte sCursorPosition
 _080CCDC8:
 	movs r0, #0
 _080CCDCA:
@@ -8937,7 +8937,7 @@ UpdateCursorPos: @ 0x080CCDD0
 	movs r0, #0
 	b _080CCF16
 	.align 2, 0
-_080CCDEC: .4byte 0x020399A8
+_080CCDEC: .4byte sPSSData
 _080CCDF0:
 	bl IsItemIconAnimActive
 	lsls r0, r0, #0x18
@@ -9138,7 +9138,7 @@ InitNewCursorPos: @ 0x080CCF28
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CCF78: .4byte 0x020399A8
+_080CCF78: .4byte sPSSData
 _080CCF7C: .4byte 0x00000CD4
 _080CCF80: .4byte 0x00000CD5
 _080CCF84: .4byte 0x00000CCE
@@ -9161,7 +9161,7 @@ InitCursorMove: @ 0x080CCF88
 	movs r0, #0xc
 	b _080CCFB4
 	.align 2, 0
-_080CCFA4: .4byte 0x020399A8
+_080CCFA4: .4byte sPSSData
 _080CCFA8: .4byte 0x00000CD2
 _080CCFAC:
 	movs r3, #0xcd
@@ -9368,9 +9368,9 @@ SetCursorPosition: @ 0x080CD110
 	bl StartSpriteAnim
 	b _080CD178
 	.align 2, 0
-_080CD150: .4byte 0x020399A8
+_080CD150: .4byte sPSSData
 _080CD154: .4byte 0x000021FF
-_080CD158: .4byte 0x02039A1A
+_080CD158: .4byte sIsMonBeingMoved
 _080CD15C: .4byte 0x00000CB4
 _080CD160:
 	bl IsActiveItemMoving
@@ -9402,9 +9402,9 @@ _080CD178:
 	b _080CD1BA
 	.align 2, 0
 _080CD19C: .4byte 0x00000CB4
-_080CD1A0: .4byte 0x020399A8
-_080CD1A4: .4byte 0x02039A18
-_080CD1A8: .4byte 0x02039A19
+_080CD1A0: .4byte sPSSData
+_080CD1A4: .4byte sCursorArea
+_080CD1A8: .4byte sCursorPosition
 _080CD1AC:
 	cmp r0, #1
 	bne _080CD1BA
@@ -9420,7 +9420,7 @@ _080CD1BA:
 	bl TryLoadItemIconAtPos
 	b _080CD1D8
 	.align 2, 0
-_080CD1C8: .4byte 0x02039A19
+_080CD1C8: .4byte sCursorPosition
 _080CD1CC:
 	cmp r4, #1
 	bne _080CD204
@@ -9487,8 +9487,8 @@ _080CD204:
 	strb r2, [r1, #5]
 	b _080CD2D2
 	.align 2, 0
-_080CD24C: .4byte 0x02039A18
-_080CD250: .4byte 0x020399A8
+_080CD24C: .4byte sCursorArea
+_080CD250: .4byte sPSSData
 _080CD254: .4byte 0x00000CD6
 _080CD258: .4byte 0x00000CB8
 _080CD25C: .4byte 0x00000CB4
@@ -9519,7 +9519,7 @@ _080CD260:
 	strb r0, [r1]
 	b _080CD2D2
 	.align 2, 0
-_080CD294: .4byte 0x020399A8
+_080CD294: .4byte sPSSData
 _080CD298: .4byte 0x000021FF
 _080CD29C: .4byte 0x00000CB4
 _080CD2A0: .4byte 0x00000CB8
@@ -9552,8 +9552,8 @@ _080CD2D2:
 	bx r0
 	.align 2, 0
 _080CD2D8: .4byte 0x00000CB4
-_080CD2DC: .4byte 0x02039A18
-_080CD2E0: .4byte 0x02039A1A
+_080CD2DC: .4byte sCursorArea
+_080CD2E0: .4byte sIsMonBeingMoved
 	thumb_func_end SetCursorPosition
 
 	thumb_func_start DoCursorNewPosUpdate
@@ -9590,12 +9590,12 @@ DoCursorNewPosUpdate: @ 0x080CD2E4
 	bl StartSpriteAnim
 	b _080CD354
 	.align 2, 0
-_080CD324: .4byte 0x02039A18
-_080CD328: .4byte 0x020399A8
+_080CD324: .4byte sCursorArea
+_080CD328: .4byte sPSSData
 _080CD32C: .4byte 0x00000CD4
-_080CD330: .4byte 0x02039A19
+_080CD330: .4byte sCursorPosition
 _080CD334: .4byte 0x000021FF
-_080CD338: .4byte 0x02039A1A
+_080CD338: .4byte sIsMonBeingMoved
 _080CD33C:
 	bl IsActiveItemMoving
 	lsls r0, r0, #0x18
@@ -9622,7 +9622,7 @@ _080CD354:
 	b _080CD406
 	.align 2, 0
 _080CD370: .4byte 0x00000CB4
-_080CD374: .4byte 0x02039A18
+_080CD374: .4byte sCursorArea
 _080CD378:
 	cmp r0, #2
 	beq _080CD382
@@ -9647,7 +9647,7 @@ _080CD39A:
 	bl SetMovingMonPriority
 	b _080CD406
 	.align 2, 0
-_080CD3A4: .4byte 0x020399A8
+_080CD3A4: .4byte sPSSData
 _080CD3A8: .4byte 0x00000CB8
 _080CD3AC:
 	ldr r4, _080CD40C
@@ -9699,7 +9699,7 @@ _080CD406:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CD40C: .4byte 0x020399A8
+_080CD40C: .4byte sPSSData
 _080CD410: .4byte 0x000021FF
 _080CD414: .4byte 0x00000CB4
 _080CD418: .4byte 0x00000CB8
@@ -9715,7 +9715,7 @@ SetCursorInParty: @ 0x080CD41C
 	movs r3, #0
 	b _080CD43E
 	.align 2, 0
-_080CD42C: .4byte 0x02039A1A
+_080CD42C: .4byte sIsMonBeingMoved
 _080CD430:
 	bl CalculatePlayerPartyCount
 	lsls r0, r0, #0x18
@@ -9746,7 +9746,7 @@ _080CD45C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CD468: .4byte 0x020399A8
+_080CD468: .4byte sPSSData
 _080CD46C: .4byte 0x00000CB4
 _080CD470: .4byte 0x00000CD7
 	thumb_func_end SetCursorInParty
@@ -9783,7 +9783,7 @@ SaveCursorPos: @ 0x080CD494
 	bx lr
 	.align 2, 0
 _080CD4A0: .4byte 0x02039A1E
-_080CD4A4: .4byte 0x02039A19
+_080CD4A4: .4byte sCursorPosition
 	thumb_func_end SaveCursorPos
 
 	thumb_func_start GetSavedCursorPos
@@ -9814,7 +9814,7 @@ InitMonPlaceChange: @ 0x080CD4B4
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_080CD4D4: .4byte 0x020399A8
+_080CD4D4: .4byte sPSSData
 _080CD4D8: .4byte 0x00000D8C
 _080CD4DC: .4byte gPokemonStoragePlaceChangeFuncs
 	thumb_func_end InitMonPlaceChange
@@ -9832,7 +9832,7 @@ InitMultiMonPlaceChange: @ 0x080CD4E0
 	ldr r2, _080CD4FC
 	b _080CD50A
 	.align 2, 0
-_080CD4F4: .4byte 0x020399A8
+_080CD4F4: .4byte sPSSData
 _080CD4F8: .4byte 0x00000D8C
 _080CD4FC: .4byte MultiMonPlaceChange_Down
 _080CD500:
@@ -9852,7 +9852,7 @@ _080CD50A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CD51C: .4byte 0x020399A8
+_080CD51C: .4byte sPSSData
 _080CD520: .4byte 0x00000D8C
 _080CD524: .4byte MultiMonPlaceChange_Up
 	thumb_func_end InitMultiMonPlaceChange
@@ -9871,7 +9871,7 @@ DoMonPlaceChange: @ 0x080CD528
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CD540: .4byte 0x020399A8
+_080CD540: .4byte sPSSData
 _080CD544: .4byte 0x00000D8C
 	thumb_func_end DoMonPlaceChange
 
@@ -9892,7 +9892,7 @@ MonPlaceChange_Move: @ 0x080CD548
 	beq _080CD572
 	b _080CD5D0
 	.align 2, 0
-_080CD564: .4byte 0x020399A8
+_080CD564: .4byte sPSSData
 _080CD568:
 	cmp r0, #2
 	beq _080CD5BC
@@ -9908,7 +9908,7 @@ _080CD57A:
 	movs r0, #0
 	b _080CD5D2
 	.align 2, 0
-_080CD580: .4byte 0x02039A1A
+_080CD580: .4byte sIsMonBeingMoved
 _080CD584:
 	ldr r2, _080CD594
 	adds r0, r1, r2
@@ -9969,7 +9969,7 @@ MonPlaceChange_Place: @ 0x080CD5D8
 	beq _080CD5FE
 	b _080CD64C
 	.align 2, 0
-_080CD5F4: .4byte 0x020399A8
+_080CD5F4: .4byte sPSSData
 _080CD5F8:
 	cmp r0, #2
 	beq _080CD648
@@ -10037,7 +10037,7 @@ MonPlaceChange_Shift: @ 0x080CD654
 	beq _080CD67A
 	b _080CD728
 	.align 2, 0
-_080CD670: .4byte 0x020399A8
+_080CD670: .4byte sPSSData
 _080CD674:
 	cmp r0, #2
 	beq _080CD724
@@ -10056,7 +10056,7 @@ _080CD67A:
 	movs r0, #0xe
 	b _080CD6A6
 	.align 2, 0
-_080CD694: .4byte 0x02039A18
+_080CD694: .4byte sCursorArea
 _080CD698: .4byte 0x00000D91
 _080CD69C:
 	bl StorageGetCurrentBox
@@ -10086,9 +10086,9 @@ _080CD6A6:
 	b _080CD710
 	.align 2, 0
 _080CD6D4: .4byte 0x00000D91
-_080CD6D8: .4byte 0x020399A8
+_080CD6D8: .4byte sPSSData
 _080CD6DC: .4byte 0x00000CB4
-_080CD6E0: .4byte 0x02039A19
+_080CD6E0: .4byte sCursorPosition
 _080CD6E4:
 	bl MoveShiftingMons
 	lsls r0, r0, #0x18
@@ -10117,7 +10117,7 @@ _080CD710:
 	.align 2, 0
 _080CD718: .4byte 0x00000CB4
 _080CD71C: .4byte 0x00000D91
-_080CD720: .4byte 0x02039A19
+_080CD720: .4byte sCursorPosition
 _080CD724:
 	movs r0, #0
 	b _080CD72A
@@ -10171,7 +10171,7 @@ _080CD768:
 	strh r0, [r1, #0x26]
 	b _080CD77C
 	.align 2, 0
-_080CD770: .4byte 0x020399A8
+_080CD770: .4byte sPSSData
 _080CD774: .4byte 0x00000CB4
 _080CD778:
 	movs r0, #0
@@ -10202,7 +10202,7 @@ MonPlaceChange_CursorUp: @ 0x080CD784
 	movs r0, #1
 	b _080CD7AE
 	.align 2, 0
-_080CD7A4: .4byte 0x020399A8
+_080CD7A4: .4byte sPSSData
 _080CD7A8: .4byte 0x00000CB4
 _080CD7AC:
 	movs r0, #0
@@ -10232,8 +10232,8 @@ MoveMon: @ 0x080CD7B4
 	bl SetMovingMonSprite
 	b _080CD80A
 	.align 2, 0
-_080CD7DC: .4byte 0x02039A18
-_080CD7E0: .4byte 0x02039A19
+_080CD7DC: .4byte sCursorArea
+_080CD7E0: .4byte sCursorPosition
 _080CD7E4:
 	ldr r0, _080CD818
 	ldr r0, [r0]
@@ -10260,10 +10260,10 @@ _080CD810:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CD818: .4byte 0x020399A8
+_080CD818: .4byte sPSSData
 _080CD81C: .4byte 0x000021FF
-_080CD820: .4byte 0x02039A19
-_080CD824: .4byte 0x02039A1A
+_080CD820: .4byte sCursorPosition
+_080CD824: .4byte sIsMonBeingMoved
 	thumb_func_end MoveMon
 
 	thumb_func_start PlaceMon
@@ -10286,8 +10286,8 @@ PlaceMon: @ 0x080CD828
 	bl SetPlacedMonSprite
 	b _080CD874
 	.align 2, 0
-_080CD850: .4byte 0x02039A18
-_080CD854: .4byte 0x02039A19
+_080CD850: .4byte sCursorArea
+_080CD854: .4byte sCursorPosition
 _080CD858:
 	bl StorageGetCurrentBox
 	adds r4, r0, #0
@@ -10309,8 +10309,8 @@ _080CD87A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CD880: .4byte 0x02039A19
-_080CD884: .4byte 0x02039A1A
+_080CD880: .4byte sCursorPosition
+_080CD884: .4byte sIsMonBeingMoved
 	thumb_func_end PlaceMon
 
 	thumb_func_start RefreshDisplayMon
@@ -10346,10 +10346,10 @@ SetMovedMonData: @ 0x080CD894
 	bl memcpy
 	b _080CD8E0
 	.align 2, 0
-_080CD8C0: .4byte 0x020399A8
+_080CD8C0: .4byte sPSSData
 _080CD8C4: .4byte 0x000020A4
 _080CD8C8: .4byte gPlayerParty
-_080CD8CC: .4byte 0x02039A19
+_080CD8CC: .4byte sCursorPosition
 _080CD8D0:
 	ldr r0, _080CD8F8
 	ldr r2, [r0]
@@ -10370,10 +10370,10 @@ _080CD8E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CD8F8: .4byte 0x020399A8
+_080CD8F8: .4byte sPSSData
 _080CD8FC: .4byte 0x000020A4
-_080CD900: .4byte 0x02039A1B
-_080CD904: .4byte 0x02039A1C
+_080CD900: .4byte sMovingMonOrigBoxId
+_080CD904: .4byte sMovingMonOrigBoxPos
 	thumb_func_end SetMovedMonData
 
 	thumb_func_start SetPlacedMonData
@@ -10398,7 +10398,7 @@ SetPlacedMonData: @ 0x080CD908
 	b _080CD954
 	.align 2, 0
 _080CD930: .4byte gPlayerParty
-_080CD934: .4byte 0x020399A8
+_080CD934: .4byte sPSSData
 _080CD938: .4byte 0x000020A4
 _080CD93C:
 	ldr r5, _080CD95C
@@ -10416,7 +10416,7 @@ _080CD954:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CD95C: .4byte 0x020399A8
+_080CD95C: .4byte sPSSData
 _080CD960: .4byte 0x000020A4
 	thumb_func_end SetPlacedMonData
 
@@ -10465,7 +10465,7 @@ SetShiftedMonData: @ 0x080CD98C
 	bl memcpy
 	b _080CD9D0
 	.align 2, 0
-_080CD9B4: .4byte 0x020399A8
+_080CD9B4: .4byte sPSSData
 _080CD9B8: .4byte 0x00002108
 _080CD9BC: .4byte gPlayerParty
 _080CD9C0:
@@ -10500,11 +10500,11 @@ _080CD9D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CDA04: .4byte 0x020399A8
+_080CDA04: .4byte sPSSData
 _080CDA08: .4byte 0x00002108
 _080CDA0C: .4byte 0x000020A4
-_080CDA10: .4byte 0x02039A1B
-_080CDA14: .4byte 0x02039A1C
+_080CDA10: .4byte sMovingMonOrigBoxId
+_080CDA14: .4byte sMovingMonOrigBoxPos
 	thumb_func_end SetShiftedMonData
 
 	thumb_func_start TryStorePartyMonInBox
@@ -10537,7 +10537,7 @@ _080CDA36:
 	strb r0, [r5]
 	b _080CDA72
 	.align 2, 0
-_080CDA54: .4byte 0x02039A1A
+_080CDA54: .4byte sIsMonBeingMoved
 _080CDA58:
 	ldr r5, _080CDA9C
 	ldrb r1, [r5]
@@ -10571,8 +10571,8 @@ _080CDA96:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CDA9C: .4byte 0x02039A19
-_080CDAA0: .4byte 0x020399A8
+_080CDA9C: .4byte sCursorPosition
+_080CDAA0: .4byte sPSSData
 _080CDAA4: .4byte 0x00000CB4
 	thumb_func_end TryStorePartyMonInBox
 
@@ -10590,7 +10590,7 @@ ResetSelectionAfterDeposit: @ 0x080CDAA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CDAC4: .4byte 0x020399A8
+_080CDAC4: .4byte sPSSData
 _080CDAC8: .4byte 0x00000CB4
 	thumb_func_end ResetSelectionAfterDeposit
 
@@ -10604,7 +10604,7 @@ InitReleaseMon: @ 0x080CDACC
 	movs r2, #2
 	b _080CDAF0
 	.align 2, 0
-_080CDADC: .4byte 0x02039A1A
+_080CDADC: .4byte sIsMonBeingMoved
 _080CDAE0:
 	ldr r0, _080CDB10
 	movs r1, #0
@@ -10629,9 +10629,9 @@ _080CDAF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CDB10: .4byte 0x02039A18
-_080CDB14: .4byte 0x02039A19
-_080CDB18: .4byte 0x020399A8
+_080CDB10: .4byte sCursorArea
+_080CDB14: .4byte sCursorPosition
+_080CDB18: .4byte sPSSData
 _080CDB1C: .4byte 0x000021E0
 _080CDB20: .4byte 0x00000CEE
 	thumb_func_end InitReleaseMon
@@ -10658,7 +10658,7 @@ _080CDB46:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CDB4C: .4byte 0x020399A8
+_080CDB4C: .4byte sPSSData
 _080CDB50: .4byte 0x00000CB4
 	thumb_func_end TryHideReleaseMon
 
@@ -10674,7 +10674,7 @@ ReleaseMon: @ 0x080CDB54
 	strb r0, [r1]
 	b _080CDB92
 	.align 2, 0
-_080CDB68: .4byte 0x02039A1A
+_080CDB68: .4byte sIsMonBeingMoved
 _080CDB6C:
 	ldr r0, _080CDB7C
 	ldrb r0, [r0]
@@ -10685,7 +10685,7 @@ _080CDB6C:
 	movs r2, #0xe
 	b _080CDB88
 	.align 2, 0
-_080CDB7C: .4byte 0x02039A18
+_080CDB7C: .4byte sCursorArea
 _080CDB80:
 	bl StorageGetCurrentBox
 	lsls r0, r0, #0x18
@@ -10700,7 +10700,7 @@ _080CDB92:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CDB9C: .4byte 0x02039A19
+_080CDB9C: .4byte sCursorPosition
 	thumb_func_end ReleaseMon
 
 	thumb_func_start TrySetCursorFistAnim
@@ -10721,8 +10721,8 @@ _080CDBBA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CDBC0: .4byte 0x02039A1A
-_080CDBC4: .4byte 0x020399A8
+_080CDBC0: .4byte sIsMonBeingMoved
+_080CDBC4: .4byte sPSSData
 _080CDBC8: .4byte 0x00000CB4
 	thumb_func_end TrySetCursorFistAnim
 
@@ -10789,7 +10789,7 @@ InitCanRelaseMonVars: @ 0x080CDC1C
 	strb r3, [r0]
 	b _080CDD80
 	.align 2, 0
-_080CDC40: .4byte 0x020399A8
+_080CDC40: .4byte sPSSData
 _080CDC44: .4byte 0x0000216D
 _080CDC48: .4byte 0x0000216C
 _080CDC4C:
@@ -10817,8 +10817,8 @@ _080CDC4C:
 	rsbs r1, r1, #0
 	b _080CDD10
 	.align 2, 0
-_080CDC7C: .4byte 0x02039A1A
-_080CDC80: .4byte 0x020399A8
+_080CDC7C: .4byte sIsMonBeingMoved
+_080CDC80: .4byte sPSSData
 _080CDC84: .4byte 0x00002108
 _080CDC88: .4byte 0x000020A4
 _080CDC8C: .4byte 0x00002170
@@ -10850,11 +10850,11 @@ _080CDC94:
 	strb r1, [r0]
 	b _080CDD04
 	.align 2, 0
-_080CDCC8: .4byte 0x02039A18
-_080CDCCC: .4byte 0x020399A8
+_080CDCC8: .4byte sCursorArea
+_080CDCCC: .4byte sPSSData
 _080CDCD0: .4byte 0x00002108
 _080CDCD4: .4byte gPlayerParty
-_080CDCD8: .4byte 0x02039A19
+_080CDCD8: .4byte sCursorPosition
 _080CDCDC: .4byte 0x00002170
 _080CDCE0:
 	bl StorageGetCurrentBox
@@ -10905,8 +10905,8 @@ _080CDD10:
 	strb r0, [r1]
 	b _080CDD74
 	.align 2, 0
-_080CDD44: .4byte 0x02039A19
-_080CDD48: .4byte 0x020399A8
+_080CDD44: .4byte sCursorPosition
+_080CDD48: .4byte sPSSData
 _080CDD4C: .4byte 0x00002108
 _080CDD50: .4byte 0x00002170
 _080CDD54: .4byte 0x00002171
@@ -10936,7 +10936,7 @@ _080CDD80:
 	.align 2, 0
 _080CDD88: .4byte 0x0000216D
 _080CDD8C: .4byte 0x0000216C
-_080CDD90: .4byte 0x020399A8
+_080CDD90: .4byte sPSSData
 _080CDD94: .4byte 0x00002172
 	thumb_func_end InitCanRelaseMonVars
 
@@ -10969,7 +10969,7 @@ _080CDDC4:
 	movs r0, #1
 	b _080CDDF4
 	.align 2, 0
-_080CDDC8: .4byte 0x02039A1A
+_080CDDC8: .4byte sIsMonBeingMoved
 _080CDDCC: .4byte gPlayerParty
 _080CDDD0:
 	movs r6, #0
@@ -11019,7 +11019,7 @@ RunCanReleaseMon: @ 0x080CDDFC
 	asrs r0, r0, #0x18
 	b _080CDFB2
 	.align 2, 0
-_080CDE20: .4byte 0x020399A8
+_080CDE20: .4byte sPSSData
 _080CDE24: .4byte 0x0000216D
 _080CDE28: .4byte 0x0000216C
 _080CDE2C:
@@ -11096,7 +11096,7 @@ _080CDEB0: .4byte 0x00002171
 _080CDEB4: .4byte gPlayerParty
 _080CDEB8: .4byte 0x00002176
 _080CDEBC: .4byte 0x00002174
-_080CDEC0: .4byte 0x020399A8
+_080CDEC0: .4byte sPSSData
 _080CDEC4: .4byte 0x0000216C
 _080CDEC8:
 	ldr r3, _080CDEE8
@@ -11230,7 +11230,7 @@ _080CDFC0: .4byte 0x0000216E
 _080CDFC4: .4byte 0x0000216F
 _080CDFC8: .4byte 0x00002170
 _080CDFCC: .4byte 0x00002174
-_080CDFD0: .4byte 0x020399A8
+_080CDFD0: .4byte sPSSData
 _080CDFD4: .4byte 0x0000216D
 _080CDFD8: .4byte 0x0000216C
 	thumb_func_end RunCanReleaseMon
@@ -11253,9 +11253,9 @@ _080CDFF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CDFFC: .4byte 0x02039A1A
-_080CE000: .4byte 0x020399B4
-_080CE004: .4byte 0x020399A8
+_080CDFFC: .4byte sIsMonBeingMoved
+_080CE000: .4byte sSavedMovingMon
+_080CE004: .4byte sPSSData
 _080CE008: .4byte 0x000020A4
 	thumb_func_end SaveMovingMon
 
@@ -11279,11 +11279,11 @@ LoadSavedMovingMon: @ 0x080CE00C
 	bl memcpy
 	b _080CE054
 	.align 2, 0
-_080CE030: .4byte 0x02039A1A
-_080CE034: .4byte 0x02039A1B
-_080CE038: .4byte 0x020399A8
+_080CE030: .4byte sIsMonBeingMoved
+_080CE034: .4byte sMovingMonOrigBoxId
+_080CE038: .4byte sPSSData
 _080CE03C: .4byte 0x000020A4
-_080CE040: .4byte 0x020399B4
+_080CE040: .4byte sSavedMovingMon
 _080CE044:
 	ldr r0, _080CE058
 	ldr r0, [r0]
@@ -11296,9 +11296,9 @@ _080CE054:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CE058: .4byte 0x020399A8
+_080CE058: .4byte sPSSData
 _080CE05C: .4byte 0x000020A4
-_080CE060: .4byte 0x020399B4
+_080CE060: .4byte sSavedMovingMon
 	thumb_func_end LoadSavedMovingMon
 
 	thumb_func_start InitSummaryScreenData
@@ -11329,10 +11329,10 @@ InitSummaryScreenData: @ 0x080CE064
 	strb r2, [r0]
 	b _080CE146
 	.align 2, 0
-_080CE098: .4byte 0x02039A1A
-_080CE09C: .4byte 0x020399A8
+_080CE098: .4byte sIsMonBeingMoved
+_080CE09C: .4byte sPSSData
 _080CE0A0: .4byte 0x0000218C
-_080CE0A4: .4byte 0x020399B4
+_080CE0A4: .4byte sSavedMovingMon
 _080CE0A8: .4byte 0x00002187
 _080CE0AC: .4byte 0x00002186
 _080CE0B0: .4byte 0x00002188
@@ -11366,11 +11366,11 @@ _080CE0B4:
 	strb r5, [r0]
 	b _080CE146
 	.align 2, 0
-_080CE0F0: .4byte 0x02039A18
-_080CE0F4: .4byte 0x020399A8
+_080CE0F0: .4byte sCursorArea
+_080CE0F4: .4byte sPSSData
 _080CE0F8: .4byte 0x0000218C
 _080CE0FC: .4byte gPlayerParty
-_080CE100: .4byte 0x02039A19
+_080CE100: .4byte sCursorPosition
 _080CE104: .4byte 0x00002187
 _080CE108: .4byte 0x00002186
 _080CE10C: .4byte 0x00002188
@@ -11405,9 +11405,9 @@ _080CE146:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CE14C: .4byte 0x020399A8
+_080CE14C: .4byte sPSSData
 _080CE150: .4byte 0x0000218C
-_080CE154: .4byte 0x02039A19
+_080CE154: .4byte sCursorPosition
 _080CE158: .4byte 0x00002187
 _080CE15C: .4byte 0x00002186
 	thumb_func_end InitSummaryScreenData
@@ -11422,7 +11422,7 @@ SetSelectionAfterSummaryScreen: @ 0x080CE160
 	bl LoadSavedMovingMon
 	b _080CE17C
 	.align 2, 0
-_080CE170: .4byte 0x02039A1A
+_080CE170: .4byte sIsMonBeingMoved
 _080CE174:
 	ldr r0, _080CE180
 	ldr r1, _080CE184
@@ -11432,7 +11432,7 @@ _080CE17C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CE180: .4byte 0x02039A19
+_080CE180: .4byte sCursorPosition
 _080CE184: .4byte 0x0203CBEC
 	thumb_func_end SetSelectionAfterSummaryScreen
 
@@ -11544,9 +11544,9 @@ SetMonMarkings: @ 0x080CE224
 	bl SetMonData
 	b _080CE298
 	.align 2, 0
-_080CE254: .4byte 0x020399A8
+_080CE254: .4byte sPSSData
 _080CE258: .4byte 0x00000CEB
-_080CE25C: .4byte 0x02039A1A
+_080CE25C: .4byte sIsMonBeingMoved
 _080CE260: .4byte 0x000020A4
 _080CE264:
 	ldr r4, _080CE2A0
@@ -11580,8 +11580,8 @@ _080CE298:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CE2A0: .4byte 0x02039A18
-_080CE2A4: .4byte 0x02039A19
+_080CE2A0: .4byte sCursorArea
+_080CE2A4: .4byte sCursorPosition
 _080CE2A8: .4byte gPlayerParty
 	thumb_func_end SetMonMarkings
 
@@ -11607,9 +11607,9 @@ CanMovePartyMon: @ 0x080CE2AC
 	movs r0, #1
 	b _080CE2E2
 	.align 2, 0
-_080CE2D4: .4byte 0x02039A18
-_080CE2D8: .4byte 0x02039A1A
-_080CE2DC: .4byte 0x02039A19
+_080CE2D4: .4byte sCursorArea
+_080CE2D8: .4byte sIsMonBeingMoved
+_080CE2DC: .4byte sCursorPosition
 _080CE2E0:
 	movs r0, #0
 _080CE2E2:
@@ -11654,10 +11654,10 @@ _080CE328:
 	movs r0, #1
 	b _080CE346
 	.align 2, 0
-_080CE32C: .4byte 0x02039A1A
-_080CE330: .4byte 0x02039A18
-_080CE334: .4byte 0x02039A19
-_080CE338: .4byte 0x020399A8
+_080CE32C: .4byte sIsMonBeingMoved
+_080CE330: .4byte sCursorArea
+_080CE334: .4byte sCursorPosition
+_080CE338: .4byte sPSSData
 _080CE33C: .4byte 0x00000CED
 _080CE340: .4byte 0x000020A4
 _080CE344:
@@ -11674,7 +11674,7 @@ GetBoxCursorPosition: @ 0x080CE34C
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080CE354: .4byte 0x02039A1A
+_080CE354: .4byte sIsMonBeingMoved
 	thumb_func_end GetBoxCursorPosition
 
 	thumb_func_start IsCursorOnBox
@@ -11693,7 +11693,7 @@ _080CE36A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CE370: .4byte 0x02039A18
+_080CE370: .4byte sCursorArea
 	thumb_func_end IsCursorOnBox
 
 	thumb_func_start IsCursorOnCloseBox
@@ -11718,8 +11718,8 @@ _080CE392:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CE398: .4byte 0x02039A18
-_080CE39C: .4byte 0x02039A19
+_080CE398: .4byte sCursorArea
+_080CE39C: .4byte sCursorPosition
 	thumb_func_end IsCursorOnCloseBox
 
 	thumb_func_start IsCursorInBox
@@ -11738,7 +11738,7 @@ _080CE3B2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CE3B8: .4byte 0x02039A18
+_080CE3B8: .4byte sCursorArea
 	thumb_func_end IsCursorInBox
 
 	thumb_func_start TryRefreshDisplayMon
@@ -11771,10 +11771,10 @@ _080CE3CE:
 	beq _080CE436
 	b _080CE44C
 	.align 2, 0
-_080CE3F0: .4byte 0x020399A8
-_080CE3F4: .4byte 0x02039A1A
+_080CE3F0: .4byte sPSSData
+_080CE3F4: .4byte sIsMonBeingMoved
 _080CE3F8: .4byte 0x00000CEA
-_080CE3FC: .4byte 0x02039A18
+_080CE3FC: .4byte sCursorArea
 _080CE400:
 	cmp r0, #3
 	bgt _080CE44C
@@ -11794,7 +11794,7 @@ _080CE406:
 	bl SetCursorMonData
 	b _080CE44C
 	.align 2, 0
-_080CE424: .4byte 0x02039A19
+_080CE424: .4byte sCursorPosition
 _080CE428: .4byte gPlayerParty
 _080CE42C:
 	movs r0, #0
@@ -11815,7 +11815,7 @@ _080CE44C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CE454: .4byte 0x02039A19
+_080CE454: .4byte sCursorPosition
 	thumb_func_end TryRefreshDisplayMon
 
 	thumb_func_start ReshowDisplayMon
@@ -11830,8 +11830,8 @@ ReshowDisplayMon: @ 0x080CE458
 	bl SetCursorMonData
 	b _080CE478
 	.align 2, 0
-_080CE46C: .4byte 0x02039A1A
-_080CE470: .4byte 0x020399B4
+_080CE46C: .4byte sIsMonBeingMoved
+_080CE470: .4byte sSavedMovingMon
 _080CE474:
 	bl TryRefreshDisplayMon
 _080CE478:
@@ -11891,7 +11891,7 @@ _080CE4C0:
 	strb r1, [r0]
 	b _080CE502
 	.align 2, 0
-_080CE4E0: .4byte 0x020399A8
+_080CE4E0: .4byte sPSSData
 _080CE4E4: .4byte 0x00000CE6
 _080CE4E8: .4byte 0x00000CE4
 _080CE4EC: .4byte 0x00000CED
@@ -11958,7 +11958,7 @@ _080CE502:
 	b _080CE6A2
 	.align 2, 0
 _080CE578: .4byte 0x00000CED
-_080CE57C: .4byte 0x020399A8
+_080CE57C: .4byte sPSSData
 _080CE580: .4byte 0x00000CEE
 _080CE584: .4byte 0x00000CEC
 _080CE588: .4byte 0x00000CEB
@@ -12073,7 +12073,7 @@ _080CE5FA:
 	b _080CE6A2
 	.align 2, 0
 _080CE67C: .4byte 0x00000CED
-_080CE680: .4byte 0x020399A8
+_080CE680: .4byte sPSSData
 _080CE684: .4byte 0x00000CEE
 _080CE688: .4byte 0x00000CEC
 _080CE68C: .4byte 0x00000CEB
@@ -12125,7 +12125,7 @@ _080CE6B0:
 	b _080CE76E
 	.align 2, 0
 _080CE6F4: .4byte 0x00000CE4
-_080CE6F8: .4byte 0x020399A8
+_080CE6F8: .4byte sPSSData
 _080CE6FC: .4byte 0x00000CEE
 _080CE700: .4byte 0x00000CF9
 _080CE704: .4byte 0x00000D1D
@@ -12183,7 +12183,7 @@ _080CE76E:
 	.align 2, 0
 _080CE778: .4byte 0x00000CF9
 _080CE77C: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
-_080CE780: .4byte 0x020399A8
+_080CE780: .4byte sPSSData
 _080CE784: .4byte 0x00000D1D
 _080CE788: .4byte 0x00000D41
 _080CE78C: .4byte 0x00000D65
@@ -12259,7 +12259,7 @@ _080CE79C:
 	adds r2, r4, r0
 	b _080CE89C
 	.align 2, 0
-_080CE81C: .4byte 0x020399A8
+_080CE81C: .4byte sPSSData
 _080CE820: .4byte 0x00000CF9
 _080CE824: .4byte 0x00000CEE
 _080CE828: .4byte 0x00000D1D
@@ -12367,7 +12367,7 @@ _080CE89C:
 _080CE90C: .4byte 0x00000D44
 _080CE910: .4byte 0x00000D45
 _080CE914: .4byte 0x00000D46
-_080CE918: .4byte 0x020399A8
+_080CE918: .4byte sPSSData
 _080CE91C: .4byte 0x00000CEC
 _080CE920: .4byte 0x00000CE6
 _080CE924: .4byte 0x00000D65
@@ -12407,7 +12407,7 @@ _080CE960:
 	bl InBoxInput_Normal
 	b _080CE97A
 	.align 2, 0
-_080CE968: .4byte 0x020399A8
+_080CE968: .4byte sPSSData
 _080CE96C: .4byte 0x000021FF
 _080CE970:
 	bl InBoxInput_GrabbingMultiple
@@ -12491,9 +12491,9 @@ _080CE9E4:
 	strb r6, [r0]
 	b _080CEBD4
 	.align 2, 0
-_080CEA08: .4byte 0x02039A18
-_080CEA0C: .4byte 0x02039A19
-_080CEA10: .4byte 0x020399A8
+_080CEA08: .4byte sCursorArea
+_080CEA0C: .4byte sCursorPosition
+_080CEA10: .4byte sPSSData
 _080CEA14: .4byte 0x00000CD2
 _080CEA18: .4byte 0x00000CD3
 _080CEA1C: .4byte 0x00000CD7
@@ -12578,7 +12578,7 @@ _080CEA9C:
 	movs r0, #8
 	b _080CEBE2
 	.align 2, 0
-_080CEABC: .4byte 0x02039A1D
+_080CEABC: .4byte sAutoActionOn
 _080CEAC0:
 	ldr r1, [r5]
 	ldrb r0, [r1, #1]
@@ -12602,7 +12602,7 @@ _080CEAD0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080CEAEC: .4byte 0x02039A1A
+_080CEAEC: .4byte sIsMonBeingMoved
 _080CEAF0: .4byte .LInBoxInput_Normal_JumpTable
 .LInBoxInput_Normal_JumpTable: @ jump table
 	.4byte .LInBoxInput_Normal_Case0 @ case 0
@@ -12761,7 +12761,7 @@ InBoxInput_GrabbingMultiple: @ 0x080CEBF0
 	b _080CEC8A
 	.align 2, 0
 _080CEC20: .4byte 0x03002360
-_080CEC24: .4byte 0x02039A19
+_080CEC24: .4byte sCursorPosition
 _080CEC28:
 	movs r0, #0x80
 	ands r0, r1
@@ -12777,7 +12777,7 @@ _080CEC28:
 	adds r1, #6
 	b _080CEC8A
 	.align 2, 0
-_080CEC44: .4byte 0x02039A19
+_080CEC44: .4byte sCursorPosition
 _080CEC48:
 	movs r0, #0x20
 	ands r0, r1
@@ -12795,7 +12795,7 @@ _080CEC48:
 	subs r1, #1
 	b _080CEC8A
 	.align 2, 0
-_080CEC68: .4byte 0x02039A19
+_080CEC68: .4byte sCursorPosition
 _080CEC6C:
 	movs r0, #0x10
 	ands r0, r1
@@ -12819,7 +12819,7 @@ _080CEC8A:
 	movs r0, #0x15
 	b _080CED18
 	.align 2, 0
-_080CEC98: .4byte 0x02039A19
+_080CEC98: .4byte sCursorPosition
 _080CEC9C:
 	movs r0, #0x18
 	b _080CED18
@@ -12855,12 +12855,12 @@ _080CECA4:
 	movs r0, #0x17
 	b _080CED18
 	.align 2, 0
-_080CECE0: .4byte 0x02039A19
-_080CECE4: .4byte 0x02039A1A
-_080CECE8: .4byte 0x020399A8
+_080CECE0: .4byte sCursorPosition
+_080CECE4: .4byte sIsMonBeingMoved
+_080CECE8: .4byte sPSSData
 _080CECEC: .4byte 0x00000CE4
 _080CECF0: .4byte 0x000021FF
-_080CECF4: .4byte 0x02039A1B
+_080CECF4: .4byte sMovingMonOrigBoxId
 _080CECF8:
 	ldr r1, _080CED20
 	ldr r0, [r1]
@@ -12883,7 +12883,7 @@ _080CED18:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CED20: .4byte 0x020399A8
+_080CED20: .4byte sPSSData
 _080CED24: .4byte 0x000021FF
 _080CED28: .4byte 0x00000CB8
 	thumb_func_end InBoxInput_GrabbingMultiple
@@ -12908,7 +12908,7 @@ InBoxInput_MovingMultiple: @ 0x080CED2C
 	b _080CEDB6
 	.align 2, 0
 _080CED50: .4byte 0x03002360
-_080CED54: .4byte 0x02039A19
+_080CED54: .4byte sCursorPosition
 _080CED58:
 	movs r0, #0x80
 	ands r0, r1
@@ -12924,7 +12924,7 @@ _080CED58:
 	adds r1, #6
 	b _080CEDB6
 	.align 2, 0
-_080CED74: .4byte 0x02039A19
+_080CED74: .4byte sCursorPosition
 _080CED78:
 	movs r0, #0x20
 	ands r0, r1
@@ -12940,7 +12940,7 @@ _080CED78:
 	subs r1, #1
 	b _080CEDB6
 	.align 2, 0
-_080CED94: .4byte 0x02039A19
+_080CED94: .4byte sCursorPosition
 _080CED98:
 	movs r0, #0x10
 	ands r0, r1
@@ -12964,7 +12964,7 @@ _080CEDB6:
 	movs r0, #0x19
 	b _080CEE38
 	.align 2, 0
-_080CEDC4: .4byte 0x02039A19
+_080CEDC4: .4byte sCursorPosition
 _080CEDC8:
 	ldrh r1, [r2, #0x2e]
 	movs r0, #1
@@ -12985,8 +12985,8 @@ _080CEDC8:
 	movs r0, #0x1a
 	b _080CEE38
 	.align 2, 0
-_080CEDF0: .4byte 0x02039A1A
-_080CEDF4: .4byte 0x020399A8
+_080CEDF0: .4byte sIsMonBeingMoved
+_080CEDF4: .4byte sPSSData
 _080CEDF8: .4byte 0x000021FF
 _080CEDFC:
 	movs r0, #2
@@ -13093,9 +13093,9 @@ _080CEEAC:
 	movs r7, #1
 	b _080CF046
 	.align 2, 0
-_080CEEB0: .4byte 0x02039A18
-_080CEEB4: .4byte 0x02039A19
-_080CEEB8: .4byte 0x020399A8
+_080CEEB0: .4byte sCursorArea
+_080CEEB4: .4byte sCursorPosition
+_080CEEB8: .4byte sPSSData
 _080CEEBC: .4byte 0x00000CD3
 _080CEEC0: .4byte 0x00000CD2
 _080CEEC4: .4byte 0x03002360
@@ -13176,7 +13176,7 @@ _080CEF40:
 	movs r0, #8
 	b _080CF054
 	.align 2, 0
-_080CEF58: .4byte 0x02039A1D
+_080CEF58: .4byte sAutoActionOn
 _080CEF5C:
 	movs r0, #0
 	bl GetMenuItemTextId
@@ -13249,7 +13249,7 @@ _080CEF78: .4byte .LHandleInput_InParty_JumpTable
 	b _080CF054
 	.align 2, 0
 _080CEFF4: .4byte 0x03002360
-_080CEFF8: .4byte 0x020399A8
+_080CEFF8: .4byte sPSSData
 _080CEFFC:
 	movs r1, #1
 	mov r8, r1
@@ -13341,7 +13341,7 @@ HandleInput_OnBox: @ 0x080CF060
 	movs r6, #2
 	b _080CF132
 	.align 2, 0
-_080CF09C: .4byte 0x020399A8
+_080CF09C: .4byte sPSSData
 _080CF0A0: .4byte 0x00000CD3
 _080CF0A4: .4byte 0x00000CD2
 _080CF0A8: .4byte 0x00000CD7
@@ -13480,9 +13480,9 @@ HandleInput_OnButtons: @ 0x080CF154
 	ldr r0, [r4]
 	b _080CF24C
 	.align 2, 0
-_080CF1A4: .4byte 0x02039A18
-_080CF1A8: .4byte 0x02039A19
-_080CF1AC: .4byte 0x020399A8
+_080CF1A4: .4byte sCursorArea
+_080CF1A8: .4byte sCursorPosition
+_080CF1AC: .4byte sPSSData
 _080CF1B0: .4byte 0x00000CD3
 _080CF1B4: .4byte 0x00000CD2
 _080CF1B8: .4byte 0x00000CD7
@@ -13609,7 +13609,7 @@ _080CF278:
 	b _080CF2AE
 	.align 2, 0
 _080CF294: .4byte sPokemonStorageInputFuncs
-_080CF298: .4byte 0x02039A18
+_080CF298: .4byte sCursorArea
 _080CF29C:
 	adds r0, r3, #1
 	lsls r0, r0, #0x10
@@ -13656,7 +13656,7 @@ SetSelectionMenuTexts: @ 0x080CF2D8
 	bl SetMenuTexts_Item
 	b _080CF2F8
 	.align 2, 0
-_080CF2F0: .4byte 0x020399A8
+_080CF2F0: .4byte sPSSData
 _080CF2F4:
 	bl SetMenuTexts_Mon
 _080CF2F8:
@@ -13683,7 +13683,7 @@ SetMenuTexts_Mon: @ 0x080CF300
 	beq _080CF336
 	b _080CF370
 	.align 2, 0
-_080CF320: .4byte 0x020399A8
+_080CF320: .4byte sPSSData
 _080CF324:
 	cmp r0, #2
 	beq _080CF342
@@ -13711,7 +13711,7 @@ _080CF342:
 	bl SetMenuText
 	b _080CF374
 	.align 2, 0
-_080CF358: .4byte 0x02039A1A
+_080CF358: .4byte sIsMonBeingMoved
 _080CF35C:
 	movs r0, #5
 	bl SetMenuText
@@ -13743,8 +13743,8 @@ _080CF374:
 	bl SetMenuText
 	b _080CF3A6
 	.align 2, 0
-_080CF398: .4byte 0x020399A8
-_080CF39C: .4byte 0x02039A18
+_080CF398: .4byte sPSSData
+_080CF39C: .4byte sCursorArea
 _080CF3A0:
 	movs r0, #1
 	bl SetMenuText
@@ -13792,7 +13792,7 @@ SetMenuTexts_Item: @ 0x080CF3C0
 	bl SetMenuText
 	b _080CF460
 	.align 2, 0
-_080CF3FC: .4byte 0x020399A8
+_080CF3FC: .4byte sPSSData
 _080CF400: .4byte 0x00000CE4
 _080CF404: .4byte 0x00000CE6
 _080CF408:
@@ -13864,7 +13864,7 @@ SpriteCB_CursorShadow: @ 0x080CF470
 	strh r1, [r0, #0x22]
 	bx lr
 	.align 2, 0
-_080CF488: .4byte 0x020399A8
+_080CF488: .4byte sPSSData
 _080CF48C: .4byte 0x00000CB4
 	thumb_func_end SpriteCB_CursorShadow
 
@@ -13968,17 +13968,17 @@ CreateCursorSprites: @ 0x080CF490
 _080CF55C: .4byte sPokemonStorageCursorSpriteSheets
 _080CF560: .4byte sPokemonStorageCursorSpritePalettes
 _080CF564: .4byte 0x0000DACA
-_080CF568: .4byte 0x020399A8
+_080CF568: .4byte sPSSData
 _080CF56C: .4byte 0x00000CD8
 _080CF570: .4byte 0x0000DAC7
 _080CF574: .4byte 0x00000CD9
-_080CF578: .4byte 0x02039A18
-_080CF57C: .4byte 0x02039A19
+_080CF578: .4byte sCursorArea
+_080CF57C: .4byte sCursorPosition
 _080CF580: .4byte sPokemonStorageSpriteTemplate_Cursor
 _080CF584: .4byte 0x00000CB4
 _080CF588: .4byte 0x020205AC
-_080CF58C: .4byte 0x02039A1D
-_080CF590: .4byte 0x02039A1A
+_080CF58C: .4byte sAutoActionOn
+_080CF590: .4byte sIsMonBeingMoved
 _080CF594:
 	ldr r0, [r6]
 	ldr r1, _080CF5B0
@@ -13997,7 +13997,7 @@ _080CF59E:
 	b _080CF5BC
 	.align 2, 0
 _080CF5B0: .4byte 0x00000CB4
-_080CF5B4: .4byte 0x02039A18
+_080CF5B4: .4byte sCursorArea
 _080CF5B8:
 	movs r3, #0x15
 	movs r4, #2
@@ -14045,10 +14045,10 @@ _080CF5BC:
 	b _080CF630
 	.align 2, 0
 _080CF610: .4byte sPokemonStorageSpriteTemplate_CursorShadow
-_080CF614: .4byte 0x020399A8
+_080CF614: .4byte sPSSData
 _080CF618: .4byte 0x00000CB8
 _080CF61C: .4byte 0x020205AC
-_080CF620: .4byte 0x02039A18
+_080CF620: .4byte sCursorArea
 _080CF624:
 	ldr r0, _080CF638
 	ldr r0, [r0]
@@ -14062,7 +14062,7 @@ _080CF630:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CF638: .4byte 0x020399A8
+_080CF638: .4byte sPSSData
 _080CF63C: .4byte 0x00000CB8
 	thumb_func_end CreateCursorSprites
 
@@ -14096,8 +14096,8 @@ _080CF64E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CF674: .4byte 0x02039A1D
-_080CF678: .4byte 0x020399A8
+_080CF674: .4byte sAutoActionOn
+_080CF678: .4byte sPSSData
 _080CF67C: .4byte 0x00000CB4
 _080CF680: .4byte 0x00000CD8
 	thumb_func_end ToggleCursorAutoAction
@@ -14108,7 +14108,7 @@ GetCursorPosition: @ 0x080CF684
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080CF68C: .4byte 0x02039A19
+_080CF68C: .4byte sCursorPosition
 	thumb_func_end GetCursorPosition
 
 	thumb_func_start GetCursorBoxColumnAndRow
@@ -14134,8 +14134,8 @@ GetCursorBoxColumnAndRow: @ 0x080CF690
 	bl __divsi3
 	b _080CF6C8
 	.align 2, 0
-_080CF6BC: .4byte 0x02039A18
-_080CF6C0: .4byte 0x02039A19
+_080CF6BC: .4byte sCursorArea
+_080CF6C0: .4byte sCursorPosition
 _080CF6C4:
 	movs r0, #0
 	strb r0, [r5]
@@ -14161,7 +14161,7 @@ StartCursorAnim: @ 0x080CF6D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CF6EC: .4byte 0x020399A8
+_080CF6EC: .4byte sPSSData
 _080CF6F0: .4byte 0x00000CB4
 	thumb_func_end StartCursorAnim
 
@@ -14171,7 +14171,7 @@ GetMovingMonOriginalBoxId: @ 0x080CF6F4
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080CF6FC: .4byte 0x02039A1B
+_080CF6FC: .4byte sMovingMonOrigBoxId
 	thumb_func_end GetMovingMonOriginalBoxId
 
 	thumb_func_start SetCursorPriorityTo1
@@ -14190,7 +14190,7 @@ SetCursorPriorityTo1: @ 0x080CF700
 	strb r0, [r2, #5]
 	bx lr
 	.align 2, 0
-_080CF71C: .4byte 0x020399A8
+_080CF71C: .4byte sPSSData
 _080CF720: .4byte 0x00000CB4
 	thumb_func_end SetCursorPriorityTo1
 
@@ -14211,8 +14211,8 @@ _080CF73C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CF740: .4byte 0x02039A18
-_080CF744: .4byte 0x02039A19
+_080CF740: .4byte sCursorArea
+_080CF744: .4byte sCursorPosition
 	thumb_func_end TryHideItemAtCursor
 
 	thumb_func_start TryShowItemAtCursor
@@ -14232,8 +14232,8 @@ _080CF760:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CF764: .4byte 0x02039A18
-_080CF768: .4byte 0x02039A19
+_080CF764: .4byte sCursorArea
+_080CF768: .4byte sCursorPosition
 	thumb_func_end TryShowItemAtCursor
 
 	thumb_func_start PokemonStorage_InitMenu
@@ -14264,7 +14264,7 @@ PokemonStorage_InitMenu: @ 0x080CF76C
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_080CF7A0: .4byte 0x020399A8
+_080CF7A0: .4byte sPSSData
 _080CF7A4: .4byte 0x00000CAC
 _080CF7A8: .4byte 0x00000CAD
 _080CF7AC: .4byte 0x00000C71
@@ -14314,7 +14314,7 @@ _080CF7FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CF800: .4byte 0x020399A8
+_080CF800: .4byte sPSSData
 _080CF804: .4byte 0x00000CAC
 _080CF808: .4byte 0x00000C74
 _080CF80C: .4byte sPokemonStorageMenuTexts
@@ -14341,7 +14341,7 @@ GetMenuItemTextId: @ 0x080CF814
 	ldrsb r0, [r1, r0]
 	b _080CF848
 	.align 2, 0
-_080CF838: .4byte 0x020399A8
+_080CF838: .4byte sPSSData
 _080CF83C: .4byte 0x00000CAC
 _080CF840: .4byte 0x00000C78
 _080CF844:
@@ -14458,7 +14458,7 @@ AddMenu: @ 0x080CF84C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CF928: .4byte 0x020399A8
+_080CF928: .4byte sPSSData
 _080CF92C: .4byte 0x00000CAD
 _080CF930: .4byte 0x00000CAC
 _080CF934: .4byte 0x00000C6D
@@ -14543,7 +14543,7 @@ _080CF9C8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080CF9D4: .4byte 0x020399A8
+_080CF9D4: .4byte sPSSData
 _080CF9D8: .4byte 0x00000C78
 	thumb_func_end HandlePokemonStorageMenuInput
 
@@ -14566,7 +14566,7 @@ RemoveMenu: @ 0x080CF9DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080CFA00: .4byte 0x020399A8
+_080CFA00: .4byte sPSSData
 	thumb_func_end RemoveMenu
 
 	thumb_func_start MultiMove_Init
@@ -14601,7 +14601,7 @@ MultiMove_Init: @ 0x080CFA04
 _080CFA40: .4byte 0x02039A20
 _080CFA44: .4byte 0x00000974
 _080CFA48: .4byte sPokemonStorageWindowTemplate_MultiMove
-_080CFA4C: .4byte 0x020399A8
+_080CFA4C: .4byte sPSSData
 _080CFA50:
 	movs r0, #0
 _080CFA52:
@@ -14786,7 +14786,7 @@ _080CFBAE:
 	b _080CFBD8
 	.align 2, 0
 _080CFBB8: .4byte 0xFFFFFC00
-_080CFBBC: .4byte 0x020399A8
+_080CFBBC: .4byte sPSSData
 _080CFBC0: .4byte 0x00007FFF
 _080CFBC4:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -14906,7 +14906,7 @@ _080CFC68:
 	strb r0, [r1, #1]
 	b _080CFCB6
 	.align 2, 0
-_080CFCA8: .4byte 0x020399A8
+_080CFCA8: .4byte sPSSData
 _080CFCAC:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -15474,7 +15474,7 @@ _080D00C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D00D0: .4byte 0x020399A8
+_080D00D0: .4byte sPSSData
 	thumb_func_end MultiMove_SetIconToBg
 
 	thumb_func_start MultiMove_ClearIconFromBg
@@ -15517,7 +15517,7 @@ _080D0118:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0120: .4byte 0x020399A8
+_080D0120: .4byte sPSSData
 	thumb_func_end MultiMove_ClearIconFromBg
 
 	thumb_func_start MultiMove_InitMove
@@ -16180,7 +16180,7 @@ _080D05DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D05FC: .4byte 0x020399A8
+_080D05FC: .4byte sPSSData
 _080D0600: .4byte 0x03000F78
 _080D0604: .4byte 0xFFFF0000
 _080D0608: .4byte sPokemonStorageSpriteTemplate_ItemIcon
@@ -16221,7 +16221,7 @@ TryLoadItemIconAtPos: @ 0x080D062C
 	beq _080D067A
 	b _080D06E2
 	.align 2, 0
-_080D0660: .4byte 0x020399A8
+_080D0660: .4byte sPSSData
 _080D0664:
 	adds r0, r7, #0
 	movs r1, #5
@@ -16318,7 +16318,7 @@ _080D0726:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D072C: .4byte 0x020399A8
+_080D072C: .4byte sPSSData
 	thumb_func_end TryHideItemIconAtPos
 
 	thumb_func_start Item_FromMonToMoving
@@ -16367,7 +16367,7 @@ Item_FromMonToMoving: @ 0x080D0730
 	bl SetBoxMonIconObjMode
 	b _080D07B0
 	.align 2, 0
-_080D0794: .4byte 0x020399A8
+_080D0794: .4byte sPSSData
 _080D0798:
 	movs r0, #0x64
 	muls r0, r7, r0
@@ -16395,7 +16395,7 @@ _080D07C0:
 	bx r0
 	.align 2, 0
 _080D07C8: .4byte gPlayerParty
-_080D07CC: .4byte 0x020399A8
+_080D07CC: .4byte sPSSData
 _080D07D0: .4byte 0x00000CE6
 _080D07D4: .4byte 0x00002234
 	thumb_func_end Item_FromMonToMoving
@@ -16448,7 +16448,7 @@ InitItemIconInCursor: @ 0x080D07D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0844: .4byte 0x020399A8
+_080D0844: .4byte sPSSData
 _080D0848: .4byte 0x00002234
 	thumb_func_end InitItemIconInCursor
 
@@ -16502,7 +16502,7 @@ Item_SwitchMonsWithMoving: @ 0x080D084C
 	adds r0, r0, r4
 	b _080D08E8
 	.align 2, 0
-_080D08B4: .4byte 0x020399A8
+_080D08B4: .4byte sPSSData
 _080D08B8: .4byte 0x00002234
 _080D08BC:
 	movs r0, #0x64
@@ -16594,7 +16594,7 @@ Item_GiveMovingToMon: @ 0x080D0920
 	bl SetBoxMonIconObjMode
 	b _080D09A0
 	.align 2, 0
-_080D0978: .4byte 0x020399A8
+_080D0978: .4byte sPSSData
 _080D097C: .4byte 0x00002234
 _080D0980:
 	movs r0, #0x64
@@ -16664,7 +16664,7 @@ Item_TakeMons: @ 0x080D09B4
 	bl SetBoxMonIconObjMode
 	b _080D0A28
 	.align 2, 0
-_080D0A0C: .4byte 0x020399A8
+_080D0A0C: .4byte sPSSData
 _080D0A10:
 	movs r0, #0x64
 	muls r0, r7, r0
@@ -16712,7 +16712,7 @@ _080D0A62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0A68: .4byte 0x020399A8
+_080D0A68: .4byte sPSSData
 	thumb_func_end MoveItemFromCursorToBag
 
 	thumb_func_start MoveHeldItemWithPartyMenu
@@ -16754,7 +16754,7 @@ _080D0AAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0AB0: .4byte 0x020399A8
+_080D0AB0: .4byte sPSSData
 _080D0AB4: .4byte 0x00002210
 	thumb_func_end MoveHeldItemWithPartyMenu
 
@@ -16792,7 +16792,7 @@ _080D0AEE:
 	movs r0, #1
 	b _080D0B14
 	.align 2, 0
-_080D0AF4: .4byte 0x020399A8
+_080D0AF4: .4byte sPSSData
 _080D0AF8: .4byte 0x00002204
 _080D0AFC: .4byte 0x00002210
 _080D0B00: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -16832,7 +16832,7 @@ _080D0B2E:
 	movs r0, #1
 	b _080D0B52
 	.align 2, 0
-_080D0B40: .4byte 0x020399A8
+_080D0B40: .4byte sPSSData
 _080D0B44: .4byte 0x0000220E
 _080D0B48:
 	adds r1, #0x10
@@ -16859,7 +16859,7 @@ GetMovingItemName: @ 0x080D0B58
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D0B6C: .4byte 0x020399A8
+_080D0B6C: .4byte sPSSData
 _080D0B70: .4byte 0x00002234
 	thumb_func_end GetMovingItemName
 
@@ -16872,7 +16872,7 @@ GetMovingItem: @ 0x080D0B74
 	ldrh r0, [r0]
 	bx lr
 	.align 2, 0
-_080D0B80: .4byte 0x020399A8
+_080D0B80: .4byte sPSSData
 _080D0B84: .4byte 0x00002234
 	thumb_func_end GetMovingItem
 
@@ -16895,7 +16895,7 @@ _080D0B92:
 	adds r0, r2, #0
 	b _080D0BBC
 	.align 2, 0
-_080D0BA8: .4byte 0x020399A8
+_080D0BA8: .4byte sPSSData
 _080D0BAC: .4byte 0x00002210
 _080D0BB0:
 	adds r0, r2, #1
@@ -16940,7 +16940,7 @@ _080D0BD4:
 	movs r0, #1
 	b _080D0C0A
 	.align 2, 0
-_080D0BF8: .4byte 0x020399A8
+_080D0BF8: .4byte sPSSData
 _080D0BFC: .4byte 0x00002210
 _080D0C00:
 	adds r2, #0x10
@@ -16985,7 +16985,7 @@ _080D0C20:
 	adds r0, r3, #0
 	b _080D0C5C
 	.align 2, 0
-_080D0C48: .4byte 0x020399A8
+_080D0C48: .4byte sPSSData
 _080D0C4C: .4byte 0x00002210
 _080D0C50:
 	adds r0, r3, #1
@@ -17025,7 +17025,7 @@ _080D0C74:
 	adds r0, r2, #0
 	b _080D0CA4
 	.align 2, 0
-_080D0C8C: .4byte 0x020399A8
+_080D0C8C: .4byte sPSSData
 _080D0C90: .4byte 0x00002204
 _080D0C94: .4byte 0x00002210
 _080D0C98:
@@ -17064,7 +17064,7 @@ SetItemIconPosition: @ 0x080D0CAC
 	lsls r3, r5, #4
 	b _080D0D94
 	.align 2, 0
-_080D0CD4: .4byte 0x020399A8
+_080D0CD4: .4byte sPSSData
 _080D0CD8:
 	adds r0, r7, #0
 	movs r1, #6
@@ -17107,7 +17107,7 @@ _080D0CD8:
 	adds r3, r5, #0
 	b _080D0D94
 	.align 2, 0
-_080D0D2C: .4byte 0x020399A8
+_080D0D2C: .4byte sPSSData
 _080D0D30: .4byte 0x00002204
 _080D0D34:
 	cmp r7, #0
@@ -17126,7 +17126,7 @@ _080D0D34:
 	strh r0, [r1, #0x22]
 	b _080D0D7C
 	.align 2, 0
-_080D0D54: .4byte 0x020399A8
+_080D0D54: .4byte sPSSData
 _080D0D58: .4byte 0x00002204
 _080D0D5C:
 	ldr r4, _080D0DB4
@@ -17177,7 +17177,7 @@ _080D0DAA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0DB4: .4byte 0x020399A8
+_080D0DB4: .4byte sPSSData
 _080D0DB8: .4byte 0x00002204
 _080D0DBC: .4byte 0x0000220E
 _080D0DC0: .4byte 0x0000220F
@@ -17257,7 +17257,7 @@ _080D0E4C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0E5C: .4byte 0x020399A8
+_080D0E5C: .4byte sPSSData
 _080D0E60: .4byte 0x000042C4
 _080D0E64: .4byte 0x01000080
 _080D0E68: .4byte 0x000022C4
@@ -17287,7 +17287,7 @@ _080D0E96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0E9C: .4byte 0x020399A8
+_080D0E9C: .4byte sPSSData
 _080D0EA0: .4byte 0x00002204
 	thumb_func_end SetItemIconAffineAnim
 
@@ -17339,7 +17339,7 @@ _080D0ECC: .4byte .LSetItemIconCallback_JumpTable
 	ldr r0, _080D0F10
 	b _080D0FCC
 	.align 2, 0
-_080D0F08: .4byte 0x020399A8
+_080D0F08: .4byte sPSSData
 _080D0F0C: .4byte 0x00002204
 _080D0F10: .4byte SpriteCB_ItemIcon_WaitAnim
 .LSetItemIconCallback_Case1:
@@ -17356,7 +17356,7 @@ _080D0F10: .4byte SpriteCB_ItemIcon_WaitAnim
 	ldr r0, _080D0F34
 	b _080D0FCC
 	.align 2, 0
-_080D0F2C: .4byte 0x020399A8
+_080D0F2C: .4byte sPSSData
 _080D0F30: .4byte 0x00002204
 _080D0F34: .4byte SpriteCB_ItemIcon_ToHand
 .LSetItemIconCallback_Case2:
@@ -17377,7 +17377,7 @@ _080D0F34: .4byte SpriteCB_ItemIcon_ToHand
 	ldr r0, _080D0F60
 	b _080D0FCC
 	.align 2, 0
-_080D0F58: .4byte 0x020399A8
+_080D0F58: .4byte sPSSData
 _080D0F5C: .4byte 0x00002204
 _080D0F60: .4byte SpriteCB_ItemIcon_ToMon
 .LSetItemIconCallback_Case3:
@@ -17398,7 +17398,7 @@ _080D0F60: .4byte SpriteCB_ItemIcon_ToMon
 	strh r3, [r0, #0x3c]
 	b .LSetItemIconCallback_Case5_6
 	.align 2, 0
-_080D0F84: .4byte 0x020399A8
+_080D0F84: .4byte sPSSData
 _080D0F88: .4byte 0x00002204
 _080D0F8C: .4byte SpriteCB_ItemIcon_SwapToHand
 .LSetItemIconCallback_Case4:
@@ -17419,7 +17419,7 @@ _080D0F8C: .4byte SpriteCB_ItemIcon_SwapToHand
 	ldr r0, _080D0FB8
 	b _080D0FCC
 	.align 2, 0
-_080D0FB0: .4byte 0x020399A8
+_080D0FB0: .4byte sPSSData
 _080D0FB4: .4byte 0x00002204
 _080D0FB8: .4byte SpriteCB_ItemIcon_SwapToMon
 .LSetItemIconCallback_Case7:
@@ -17438,7 +17438,7 @@ _080D0FCC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D0FD4: .4byte 0x020399A8
+_080D0FD4: .4byte sPSSData
 _080D0FD8: .4byte 0x00002204
 _080D0FDC: .4byte SpriteCB_ItemIcon_HideParty
 	thumb_func_end SetItemIconCallback
@@ -17483,7 +17483,7 @@ _080D1020:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D1028: .4byte 0x020399A8
+_080D1028: .4byte sPSSData
 _080D102C: .4byte 0x00002210
 _080D1030: .4byte 0x00002204
 	thumb_func_end SetItemIconActive
@@ -17523,7 +17523,7 @@ Cb_HandleMovingMonFromParty: @ 0x080D1054
 	ldr r1, _080D1070
 	b _080D107A
 	.align 2, 0
-_080D106C: .4byte 0x020399A8
+_080D106C: .4byte sPSSData
 _080D1070: .4byte 0x00002234
 _080D1074:
 	ldr r0, _080D10B0
@@ -17554,7 +17554,7 @@ _080D107A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D10B0: .4byte 0x020399A8
+_080D10B0: .4byte sPSSData
 _080D10B4: .4byte 0x00000CE6
 	thumb_func_end Cb_HandleMovingMonFromParty
 
@@ -17578,7 +17578,7 @@ InitItemInfoWindow: @ 0x080D10B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D10E0: .4byte 0x020399A8
+_080D10E0: .4byte sPSSData
 _080D10E4: .4byte 0x00002236
 _080D10E8: .4byte sPokemonStorageItemInfoFrame_Gfx
 	thumb_func_end InitItemInfoWindow
@@ -17597,7 +17597,7 @@ UpdateItemInfoWindowSlideIn: @ 0x080D10EC
 	movs r0, #0
 	b _080D1172
 	.align 2, 0
-_080D1104: .4byte 0x020399A8
+_080D1104: .4byte sPSSData
 _080D1108: .4byte 0x00002236
 _080D110C:
 	subs r0, #1
@@ -17656,7 +17656,7 @@ _080D1172:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D117C: .4byte 0x020399A8
+_080D117C: .4byte sPSSData
 _080D1180: .4byte 0x00002236
 	thumb_func_end UpdateItemInfoWindowSlideIn
 
@@ -17674,7 +17674,7 @@ UpdateItemInfoWindowSlideOut: @ 0x080D1184
 	movs r0, #0
 	b _080D1244
 	.align 2, 0
-_080D119C: .4byte 0x020399A8
+_080D119C: .4byte sPSSData
 _080D11A0: .4byte 0x00002236
 _080D11A4:
 	cmp r0, #0
@@ -17761,7 +17761,7 @@ _080D1244:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D124C: .4byte 0x020399A8
+_080D124C: .4byte sPSSData
 _080D1250: .4byte 0x00002236
 	thumb_func_end UpdateItemInfoWindowSlideOut
 
@@ -17946,7 +17946,7 @@ SpriteCB_ItemIcon_SetPosToCursor: @ 0x080D1378
 	strb r1, [r0, #5]
 	bx lr
 	.align 2, 0
-_080D13AC: .4byte 0x020399A8
+_080D13AC: .4byte sPSSData
 _080D13B0: .4byte 0x00000CB4
 	thumb_func_end SpriteCB_ItemIcon_SetPosToCursor
 
