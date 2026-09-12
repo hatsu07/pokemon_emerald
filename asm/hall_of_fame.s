@@ -70,7 +70,7 @@ _08173384: .4byte .LInitHallOfFameScreen_JumpTable
 	strb r1, [r0]
 	b _0817346C
 	.align 2, 0
-_081733C0: .4byte 0x0203B9A8
+_081733C0: .4byte sHofGfxPtr
 _081733C4: .4byte 0x00002014
 _081733C8: .4byte 0x03002360
 .LInitHallOfFameScreen_Case1:
@@ -95,7 +95,7 @@ _081733C8: .4byte 0x03002360
 	b _08173426
 	.align 2, 0
 _081733FC: .4byte 0x00003F42
-_08173400: .4byte 0x0203B9A8
+_08173400: .4byte sHofGfxPtr
 .LInitHallOfFameScreen_Case3:
 	bl LoadHofBgs
 	lsls r0, r0, #0x18
@@ -181,7 +181,7 @@ _081734A8:
 	.align 2, 0
 _081734B0: .4byte Task_Hof_InitMonData
 _081734B4: .4byte 0x03005B60
-_081734B8: .4byte 0x0203B9A4
+_081734B8: .4byte sHofMonPtr
 	thumb_func_end CB2_DoHallOfFameScreen
 
 	thumb_func_start CB2_DoHallOfFameScreenDontSaveData
@@ -214,7 +214,7 @@ _081734EC:
 	.align 2, 0
 _081734F4: .4byte Task_Hof_InitMonData
 _081734F8: .4byte 0x03005B60
-_081734FC: .4byte 0x0203B9A4
+_081734FC: .4byte sHofMonPtr
 	thumb_func_end CB2_DoHallOfFameScreenDontSaveData
 
 	thumb_func_start Task_Hof_InitMonData
@@ -326,7 +326,7 @@ _081735AE:
 	b _08173624
 	.align 2, 0
 _081735DC: .4byte 0x03005B60
-_081735E0: .4byte 0x0203B9A4
+_081735E0: .4byte sHofMonPtr
 _081735E4: .4byte gPlayerParty
 _081735E8: .4byte 0x000001FF
 _081735EC: .4byte 0xFFFFFE00
@@ -403,7 +403,7 @@ _0817364E:
 	b _0817368A
 	.align 2, 0
 _08173678: .4byte 0xFFFFFE00
-_0817367C: .4byte 0x0203B9A0
+_0817367C: .4byte sHofFadePalettes
 _08173680: .4byte 0x03005B60
 _08173684: .4byte Task_Hof_SetMonDisplayTask
 _08173688:
@@ -543,7 +543,7 @@ _0817373A:
 	.align 2, 0
 _08173790: .4byte 0x000001FF
 _08173794: .4byte gDecompressionBuffer
-_08173798: .4byte 0x0203B9A4
+_08173798: .4byte sHofMonPtr
 _0817379C: .4byte gText_SavingDontTurnOffPower
 _081737A0: .4byte 0x03005B60
 _081737A4: .4byte Task_Hof_TrySaveData
@@ -595,8 +595,8 @@ _081737FA:
 _08173804: .4byte 0x03005F54
 _08173808: .4byte CB2_DoHallOfFameScreenDontSaveData
 _0817380C: .4byte 0x03005F3C
-_08173810: .4byte 0x0203B9A8
-_08173814: .4byte 0x0203B9A4
+_08173810: .4byte sHofGfxPtr
+_08173814: .4byte sHofMonPtr
 _08173818:
 	movs r0, #0x37
 	bl PlaySE
@@ -696,7 +696,7 @@ Task_Hof_DisplayMon: @ 0x0817388C
 	b _081738D2
 	.align 2, 0
 _081738C4: .4byte 0x03005B60
-_081738C8: .4byte 0x0203B9A4
+_081738C8: .4byte sHofMonPtr
 _081738CC: .4byte gHallOfFameData_085C6470
 _081738D0:
 	ldr r1, _08173988
@@ -853,7 +853,7 @@ _081739FE:
 	bx r0
 	.align 2, 0
 _08173A04: .4byte 0x03005B60
-_08173A08: .4byte 0x0203B9A4
+_08173A08: .4byte sHofMonPtr
 _08173A0C: .4byte 0x020205AC
 _08173A10: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08173A14: .4byte Task_Hof_TryDisplayAnotherMon
@@ -892,7 +892,7 @@ Task_Hof_TryDisplayAnotherMon: @ 0x08173A18
 	b _08173AF4
 	.align 2, 0
 _08173A54: .4byte 0x03005B60
-_08173A58: .4byte 0x0203B9A4
+_08173A58: .4byte sHofMonPtr
 _08173A5C:
 	ldr r2, _08173AD4
 	ldr r0, _08173AD8
@@ -954,7 +954,7 @@ _08173A5C:
 	str r0, [r4]
 	b _08173AF4
 	.align 2, 0
-_08173AD4: .4byte 0x0203B9A0
+_08173AD4: .4byte sHofFadePalettes
 _08173AD8: .4byte 0x020205AC
 _08173ADC: .4byte 0x000001FF
 _08173AE0: .4byte 0x000063B0
@@ -1160,7 +1160,7 @@ _08173C62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173C74: .4byte 0x0203B9A0
+_08173C74: .4byte sHofFadePalettes
 _08173C78: .4byte 0x020205AC
 _08173C7C: .4byte 0x000063B0
 _08173C80: .4byte 0x03005B60
@@ -1514,8 +1514,8 @@ _08173F48:
 _08173F54: .4byte gPaletteFade
 _08173F58: .4byte 0x03005B60
 _08173F5C: .4byte 0x020205AC
-_08173F60: .4byte 0x0203B9A8
-_08173F64: .4byte 0x0203B9A4
+_08173F60: .4byte sHofGfxPtr
+_08173F64: .4byte sHofMonPtr
 	thumb_func_end Task_Hof_HandleExit
 
 	thumb_func_start SetCallback2AfterHallOfFameDisplay
@@ -1570,7 +1570,7 @@ _08173F98: .4byte .LCB2_DoHallOfFamePC_JumpTable
 	strb r1, [r0]
 	b _081740EC
 	.align 2, 0
-_08173FD8: .4byte 0x0203B9A8
+_08173FD8: .4byte sHofGfxPtr
 _08173FDC: .4byte 0x00002014
 _08173FE0: .4byte 0x03002360
 .LCB2_DoHallOfFamePC_Case1:
@@ -1695,7 +1695,7 @@ _081740EC:
 _081740F4: .4byte 0x00003F42
 _081740F8: .4byte Task_HofPC_CopySaveData
 _081740FC: .4byte 0x03005B68
-_08174100: .4byte 0x0203B9A4
+_08174100: .4byte sHofMonPtr
 _08174104: .4byte CB2_HallOfFame
 	thumb_func_end CB2_DoHallOfFamePC
 
@@ -1768,7 +1768,7 @@ _0817417E:
 	b _081741AA
 	.align 2, 0
 _08174190: .4byte gDecompressionBuffer
-_08174194: .4byte 0x0203B9A4
+_08174194: .4byte sHofMonPtr
 _08174198: .4byte 0x000001FF
 _0817419C: .4byte 0x03005B60
 _081741A0:
@@ -1896,9 +1896,9 @@ _0817425C:
 	ldrh r4, [r1]
 	b _081742AC
 	.align 2, 0
-_08174284: .4byte 0x0203B9A4
+_08174284: .4byte sHofMonPtr
 _08174288: .4byte 0x03005B60
-_0817428C: .4byte 0x0203B9A0
+_0817428C: .4byte sHofFadePalettes
 _08174290: .4byte 0x000001FF
 _08174294: .4byte gHallOfFameData_085C6470
 _08174298: .4byte gHallOfFameData_085C6476
@@ -2188,12 +2188,12 @@ _081744CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081744E8: .4byte 0x0203B9A4
+_081744E8: .4byte sHofMonPtr
 _081744EC: .4byte 0x03005B60
 _081744F0: .4byte 0x03005B68
 _081744F4: .4byte 0x020205AC
 _081744F8: .4byte 0xFFFF0000
-_081744FC: .4byte 0x0203B9A0
+_081744FC: .4byte sHofFadePalettes
 _08174500: .4byte 0x000063B0
 _08174504: .4byte 0x000001FF
 _08174508: .4byte Task_HofPC_HandleInput
@@ -2494,8 +2494,8 @@ _0817476C:
 	bx r0
 	.align 2, 0
 _08174778: .4byte 0x03005B68
-_0817477C: .4byte 0x0203B9A8
-_08174780: .4byte 0x0203B9A4
+_0817477C: .4byte sHofGfxPtr
+_08174780: .4byte sHofMonPtr
 	thumb_func_end Task_HofPC_HandleExit
 
 	thumb_func_start Task_HofPC_PrintDataIsCorrupted
@@ -3411,7 +3411,7 @@ InitHofBgs: @ 0x08174EB0
 	bx r0
 	.align 2, 0
 _08174F1C: .4byte gHallOfFameData_085C6430
-_08174F20: .4byte 0x0203B9A8
+_08174F20: .4byte sHofGfxPtr
 _08174F24: .4byte 0x00001012
 	thumb_func_end InitHofBgs
 
@@ -3430,7 +3430,7 @@ LoadHofBgs: @ 0x08174F28
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08174F40: .4byte 0x0203B9A8
+_08174F40: .4byte sHofGfxPtr
 _08174F44: .4byte .LLoadHofBgs_JumpTable
 .LLoadHofBgs_JumpTable: @ jump table
 	.4byte .LLoadHofBgs_Case0 @ case 0
@@ -3514,7 +3514,7 @@ _08174F70: .4byte sHallOfFame_Gfx
 	strh r0, [r1]
 	b _08175018
 	.align 2, 0
-_08175008: .4byte 0x0203B9A8
+_08175008: .4byte sHofGfxPtr
 _0817500C:
 	ldr r0, _08175020
 	ldr r1, [r0]
@@ -3529,7 +3529,7 @@ _08175018:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08175020: .4byte 0x0203B9A8
+_08175020: .4byte sHofGfxPtr
 	thumb_func_end LoadHofBgs
 
 	thumb_func_start SpriteCB_GetOnScreenAndAnimate
