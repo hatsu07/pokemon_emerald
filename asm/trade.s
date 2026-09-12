@@ -1670,7 +1670,7 @@ _08077952:
 	.align 2, 0
 _08077994: .4byte gTradeData_083008A4
 _08077998: .4byte sTradeMenu
-_0807799C: .4byte 0x0203CBEC
+_0807799C: .4byte gLastViewedMonIndex
 _080779A0:
 	ldr r0, _080779E4
 	ldrb r0, [r0]
@@ -1707,7 +1707,7 @@ _080779A6:
 	strb r1, [r0]
 	b .LCB2_ReturnToTradeMenu_Case14_15
 	.align 2, 0
-_080779E4: .4byte 0x0203CBEC
+_080779E4: .4byte gLastViewedMonIndex
 _080779E8: .4byte gTradeData_0830088C
 _080779EC: .4byte gTradeData_08300A1C
 _080779F0: .4byte 0x03002360

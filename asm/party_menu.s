@@ -7222,7 +7222,7 @@ CB2_ReturnToPartyMenuFromSummaryScreen: @ 0x081B3534
 	.align 2, 0
 _081B356C: .4byte gPaletteFade
 _081B3570: .4byte gPartyMenu
-_081B3574: .4byte 0x0203CBEC
+_081B3574: .4byte gLastViewedMonIndex
 _081B3578: .4byte Task_TryCreateSelectionWindow
 	thumb_func_end CB2_ReturnToPartyMenuFromSummaryScreen
 

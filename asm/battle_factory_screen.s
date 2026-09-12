@@ -470,7 +470,7 @@ _0819A52C:
 	b _0819A58E
 	.align 2, 0
 _0819A538: .4byte 0x03001278
-_0819A53C: .4byte 0x0203CBEC
+_0819A53C: .4byte gLastViewedMonIndex
 _0819A540: .4byte 0x03002360
 .LCB2_InitSelectScreen_Case6:
 	bl Select_PrintSelectMonString
@@ -7292,7 +7292,7 @@ _0819DBC4:
 	b _0819DD16
 	.align 2, 0
 _0819DBCC: .4byte 0x03001280
-_0819DBD0: .4byte 0x0203CBEC
+_0819DBD0: .4byte gLastViewedMonIndex
 .LCB2_InitSwapScreen_Case6:
 	bl Swap_InitStruct
 	bl Swap_InitAllSprites

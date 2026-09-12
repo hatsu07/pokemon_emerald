@@ -11433,7 +11433,7 @@ _080CE17C:
 	bx r0
 	.align 2, 0
 _080CE180: .4byte sCursorPosition
-_080CE184: .4byte 0x0203CBEC
+_080CE184: .4byte gLastViewedMonIndex
 	thumb_func_end SetSelectionAfterSummaryScreen
 
 	thumb_func_start CompactPartySlots
