@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085957A8: roulette.s: CB2_LoadRoulette
-	.globl gRouletteData_085957A8
-gRouletteData_085957A8: @ 0x085957A8
+	.globl sRouletteWheelPal
+sRouletteWheelPal: @ 0x085957A8
 	@ analyzed canonical ROM range 0x085957A8-0x085959A7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x200 bytes=512
@@ -53,29 +53,29 @@ sWheel_Tilemap: @ 0x08595B4C
 	.error "sWheel_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08595CEC: roulette.s: InitRouletteBgAndWindows
-	.globl gRouletteData_08595CEC
-gRouletteData_08595CEC: @ 0x08595CEC
+	.globl sRouletteBgTemplates
+sRouletteBgTemplates: @ 0x08595CEC
 	@ analyzed canonical ROM range 0x08595CEC-0x08595CF7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x01F8, 0x0000, 0x1241, 0x0000, 0x2A66, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08595CF8: roulette.s: InitRouletteBgAndWindows
-	.globl gRouletteData_08595CF8
-gRouletteData_08595CF8: @ 0x08595CF8
+	.globl sRouletteWindowTemplates
+sRouletteWindowTemplates: @ 0x08595CF8
 	@ analyzed canonical ROM range 0x08595CF8-0x08595CFF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0300, 0x180F, 0x0F04, 0x00D6
 	@ pret/pokeemerald-jp direct xref for 0x08595D00: roulette.s: Task_SelectFirstEmptySquare, ProcessBetGridInput, Task_HandleBetGridInput, Task_EndTurn, FlashSelectionOnWheel (+5 more)
-	.globl gRouletteData_08595D00
-gRouletteData_08595D00: @ 0x08595D00
+	.globl sRouletteGridSelections
+sRouletteGridSelections: @ 0x08595D00
 	@ analyzed canonical ROM range 0x08595D00-0x08595D0B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x00FF, 0x0700, 0x0007, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08595D0C: roulette.s: SetBallStuck
-	.globl gRouletteData_08595D0C
-gRouletteData_08595D0C: @ 0x08595D0C
+	.globl sRouletteGridSelectionInSelectionFlagsBase
+sRouletteGridSelectionInSelectionFlagsBase: @ 0x08595D0C
 	@ analyzed canonical ROM range 0x08595D0C-0x08595E8F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x184 entries=194
@@ -162,8 +162,8 @@ sRouletteTables: @ 0x08595EF4
 	.2byte 0x1E03, 0x010F, 0x0000, 0x0000, 0x004B, 0x003C, 0x0002, 0x0000
 	.2byte 0x0000, 0x0036, 0x0030, 0x0000, 0x000A, 0x010E, 0x0000, 0xBF80
 	@ pret/pokeemerald-jp direct xref for 0x08595F34: roulette.s: InitRouletteTableData
-	.globl gRouletteData_08595F34
-gRouletteData_08595F34: @ 0x08595F34
+	.globl sRouletteFlashDataColors
+sRouletteFlashDataColors: @ 0x08595F34
 	@ analyzed canonical ROM range 0x08595F34-0x08595F9B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x68 bytes=104
@@ -175,8 +175,8 @@ gRouletteData_08595F34: @ 0x08595F34
 	.byte 0x00, 0x80, 0x9A, 0x00, 0x01, 0x01, 0xFF, 0x48, 0x00, 0x80, 0xA5, 0x00, 0x01, 0x01, 0xFF, 0x48
 	.byte 0xD6, 0x77, 0x28, 0x00, 0x02, 0x0A, 0xFF, 0x4E
 	@ pret/pokeemerald-jp direct xref for 0x08595F9C: roulette.s: FlashSelectionOnWheel
-	.globl gRouletteData_08595F9C
-gRouletteData_08595F9C: @ 0x08595F9C
+	.globl sRouletteFlashDataPokeIcons
+sRouletteFlashDataPokeIcons: @ 0x08595F9C
 	@ analyzed canonical ROM range 0x08595F9C-0x08595FB3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x18 bytes=24
@@ -193,43 +193,43 @@ sYesNoTable_KeepPlaying: @ 0x08595FC4
 	.4byte Task_ContinuePlaying
 	.4byte Task_StopPlaying
 	@ pret/pokeemerald-jp direct xref for 0x08595FCC: roulette.s: InitRouletteTableData
-	.globl gRouletteData_08595FCC
-gRouletteData_08595FCC: @ 0x08595FCC
+	.globl sRouletteTableBgColors
+sRouletteTableBgColors: @ 0x08595FCC
 	@ analyzed canonical ROM range 0x08595FCC-0x08595FD1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x98, 0x28, 0x6A, 0x1A, 0x98, 0x28
 	@ pret/pokeemerald-jp direct xref for 0x08595FD2: roulette.s: CanMoveSelectionInDir
-	.globl gRouletteData_08595FD2
-gRouletteData_08595FD2: @ 0x08595FD2
+	.globl sRouletteSelectionMoveOffsets
+sRouletteSelectionMoveOffsets: @ 0x08595FD2
 	@ analyzed canonical ROM range 0x08595FD2-0x08595FD5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xFB, 0x05, 0xFF, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x08595FD6: roulette.s: Task_InitBallRoll
-	.globl gRouletteData_08595FD6
-gRouletteData_08595FD6: @ 0x08595FD6
+	.globl sRouletteBallStartAngles
+sRouletteBallStartAngles: @ 0x08595FD6
 	@ analyzed canonical ROM range 0x08595FD6-0x08595FDF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0000, 0x00B4, 0x005A, 0x010E, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08595FE0: roulette.s: RecordHit
-	.globl gRouletteData_08595FE0
-gRouletteData_08595FE0: @ 0x08595FE0
+	.globl sRouletteColumnFlags
+sRouletteColumnFlags: @ 0x08595FE0
 	@ analyzed canonical ROM range 0x08595FE0-0x08595FEF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0842, 0x0001, 0x1084, 0x0002, 0x2108, 0x0004, 0x4210, 0x0008
 	@ pret/pokeemerald-jp direct xref for 0x08595FF0: roulette.s: RecordHit
-	.globl gRouletteData_08595FF0
-gRouletteData_08595FF0: @ 0x08595FF0
+	.globl sRouletteRowFlags
+sRouletteRowFlags: @ 0x08595FF0
 	@ analyzed canonical ROM range 0x08595FF0-0x08595FFB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xC bytes=12
 	.byte 0xE0, 0x03, 0x00, 0x00, 0x00, 0x7C, 0x00, 0x00, 0x00, 0x80, 0x0F, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08595FFC: roulette.s: GetMultiplier
-	.globl gRouletteData_08595FFC
-gRouletteData_08595FFC: @ 0x08595FFC
+	.globl sRouletteMultiplierValues
+sRouletteMultiplierValues: @ 0x08595FFC
 	@ analyzed canonical ROM range 0x08595FFC-0x08596F37
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 7 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal

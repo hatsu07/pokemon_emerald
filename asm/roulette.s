@@ -211,10 +211,10 @@ InitRouletteBgAndWindows:
 	bx r0
 	.align 2, 0
 _081404C0: .4byte sRoulette
-_081404C4: .4byte gRouletteData_08595CEC
+_081404C4: .4byte sRouletteBgTemplates
 _081404C8: .4byte 0x0000117C
 _081404CC: .4byte 0x0000317C
-_081404D0: .4byte gRouletteData_08595CF8
+_081404D0: .4byte sRouletteWindowTemplates
 _081404D4: .4byte sRouletteTextWindowId
 _081404D8: .4byte sGrid_Tilemap
 _081404DC: .4byte 0x0000397C
@@ -334,7 +334,7 @@ _08140572:
 	ldrh r2, [r0]
 	b _081405F0
 	.align 2, 0
-_081405CC: .4byte gRouletteData_08595FCC
+_081405CC: .4byte sRouletteTableBgColors
 _081405D0: .4byte sRoulette
 _081405D4: .4byte gSpecialVar_0x8004
 _081405D8: .4byte sRouletteTables
@@ -404,7 +404,7 @@ _0814065C: .4byte gPlttBufferUnfaded
 _08140660: .4byte gPlttBufferFaded
 _08140664: .4byte 0x0000FFFF
 _08140668: .4byte sRoulette
-_0814066C: .4byte gRouletteData_08595F34
+_0814066C: .4byte sRouletteFlashDataColors
 _08140670: .4byte gPlayerParty
 _08140674:
 	ldr r0, [r5]
@@ -505,7 +505,7 @@ _08140714: .4byte 0x0000060A
 	bl decompress_and_copy_tile_data_to_vram
 	b _081408C0
 	.align 2, 0
-_08140758: .4byte gRouletteData_085957A8
+_08140758: .4byte sRouletteWheelPal
 _0814075C: .4byte gRouletteMenu_Gfx
 _08140760: .4byte gRouletteWheel_Gfx
 .LCB2_LoadRoulette_Case4:
@@ -1166,7 +1166,7 @@ _08140CC6:
 	b _08140D36
 	.align 2, 0
 _08140CEC: .4byte sRoulette
-_08140CF0: .4byte gRouletteData_08595D00
+_08140CF0: .4byte sRouletteGridSelections
 _08140CF4: .4byte gTasks
 _08140CF8:
 	movs r3, #6
@@ -1222,7 +1222,7 @@ _08140D36:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08140D64: .4byte gRouletteData_08595D00
+_08140D64: .4byte sRouletteGridSelections
 _08140D68: .4byte gTasks
 _08140D6C: .4byte Task_StartHandleBetGridInput
 	thumb_func_end Task_SelectFirstEmptySquare
@@ -1263,7 +1263,7 @@ CanMoveSelectionInDir:
 	movs r6, #5
 	b _08140DE4
 	.align 2, 0
-_08140DB8: .4byte gRouletteData_08595FD2
+_08140DB8: .4byte sRouletteSelectionMoveOffsets
 _08140DBC:
 	cmp r5, #3
 	bgt _08140DE4
@@ -1578,7 +1578,7 @@ _08141020: .4byte 0x0000FFFF
 _08141024: .4byte gSprites
 _08141028: .4byte 0x000003FF
 _0814102C: .4byte 0xFFFFFC00
-_08141030: .4byte gRouletteData_08595D00
+_08141030: .4byte sRouletteGridSelections
 	thumb_func_end ProcessBetGridInput
 
 	thumb_func_start Task_StartSpin
@@ -1775,7 +1775,7 @@ _08141162:
 _081411A0: .4byte gTasks
 _081411A4: .4byte gMain
 _081411A8: .4byte sRoulette
-_081411AC: .4byte gRouletteData_08595D00
+_081411AC: .4byte sRouletteGridSelections
 _081411B0:
 	movs r0, #0x5f
 	bl m4aSongNumStart
@@ -2162,7 +2162,7 @@ _08141490:
 	lsls r0, r5, #0x19
 	b _081414B2
 	.align 2, 0
-_08141498: .4byte gRouletteData_08595FD6
+_08141498: .4byte sRouletteBallStartAngles
 _0814149C: .4byte sRoulette
 _081414A0: .4byte gTasks
 _081414A4: .4byte gLocalTime
@@ -3077,7 +3077,7 @@ Task_EndTurn:
 _08141C08: .4byte sRoulette
 _08141C0C: .4byte 0x0000FFFF
 _08141C10: .4byte gSprites
-_08141C14: .4byte gRouletteData_08595D00
+_08141C14: .4byte sRouletteGridSelections
 _08141C18: .4byte gTasks
 _08141C1C: .4byte Task_TryPrintEndTurnMsg
 	thumb_func_end Task_EndTurn
@@ -3780,8 +3780,8 @@ RecordHit:
 	movs r0, #0
 	b _08142290
 	.align 2, 0
-_081421CC: .4byte gRouletteData_08595FE0
-_081421D0: .4byte gRouletteData_08595FF0
+_081421CC: .4byte sRouletteColumnFlags
+_081421D0: .4byte sRouletteRowFlags
 _081421D4:
 	ldr r6, _081422A0
 	ldr r3, [r6]
@@ -4041,7 +4041,7 @@ _081423B0:
 	b _081425AA
 	.align 2, 0
 _081423C8: .4byte sRoulette
-_081423CC: .4byte gRouletteData_08595D00
+_081423CC: .4byte sRouletteGridSelections
 _081423D0: .4byte 0x0000DFFF
 _081423D4:
 	mov r0, sp
@@ -4084,7 +4084,7 @@ _081423F2:
 	mov ip, r4
 	b _0814249C
 	.align 2, 0
-_08142424: .4byte gRouletteData_08595F9C
+_08142424: .4byte sRouletteFlashDataPokeIcons
 _08142428: .4byte 0xFFFF0000
 _0814242C: .4byte sRoulette
 _08142430:
@@ -4182,7 +4182,7 @@ _0814249C:
 	.align 2, 0
 _081424EC: .4byte gSprites
 _081424F0: .4byte sRoulette
-_081424F4: .4byte gRouletteData_08595D00
+_081424F4: .4byte sRouletteGridSelections
 _081424F8:
 	movs r4, #0
 	lsls r5, r7, #2
@@ -4284,7 +4284,7 @@ _081425AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081425BC: .4byte gRouletteData_08595D00
+_081425BC: .4byte sRouletteGridSelections
 _081425C0: .4byte sRoulette
 	thumb_func_end FlashSelectionOnWheel
 
@@ -4575,7 +4575,7 @@ _081427EE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08142810: .4byte gRouletteData_08595D00
+_08142810: .4byte sRouletteGridSelections
 _08142814: .4byte sRoulette
 _08142818: .4byte 0x0000117C
 _0814281C: .4byte 0x0000397C
@@ -4611,8 +4611,8 @@ _08142838:
 	beq _08142866
 	b _081428D0
 	.align 2, 0
-_08142858: .4byte gRouletteData_08595FFC
-_0814285C: .4byte gRouletteData_08595D00
+_08142858: .4byte sRouletteMultiplierValues
+_0814285C: .4byte sRouletteGridSelections
 _08142860:
 	cmp r0, #0xc
 	beq _081428B0
@@ -5759,7 +5759,7 @@ _08143174:
 	.align 2, 0
 _08143190: .4byte sRoulette
 _08143194: .4byte gSprites
-_08143198: .4byte gRouletteData_08595D00
+_08143198: .4byte sRouletteGridSelections
 _0814319C:
 	adds r5, r6, #0
 	adds r5, #0x31
@@ -5902,7 +5902,7 @@ _0814329C:
 	.align 2, 0
 _081432A4: .4byte gSprites
 _081432A8: .4byte sRoulette
-_081432AC: .4byte gRouletteData_08595D00
+_081432AC: .4byte sRouletteGridSelections
 	thumb_func_end ShowHideWinSlotCursor
 
 	thumb_func_start CreateWheelIconSprites
@@ -6462,7 +6462,7 @@ _081436F8:
 	b _08143790
 	.align 2, 0
 _08143718: .4byte gRouletteData_085976B8
-_0814371C: .4byte gRouletteData_08595D00
+_0814371C: .4byte sRouletteGridSelections
 _08143720:
 	cmp r0, #0xc
 	beq _08143770
@@ -9209,7 +9209,7 @@ _08144CE4:
 	ldrh r0, [r0, #0xc]
 	b _08144D20
 	.align 2, 0
-_08144D0C: .4byte gRouletteData_08595D0C
+_08144D0C: .4byte sRouletteGridSelectionInSelectionFlagsBase
 _08144D10: .4byte sRouletteSlotFlagsBase
 _08144D14:
 	ldr r0, [sp, #0x10]
