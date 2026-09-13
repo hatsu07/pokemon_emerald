@@ -1,5 +1,5 @@
-	.globl gFieldWeatherEffectData_0852A928
-gFieldWeatherEffectData_0852A928: @ 0x0852A928
+	.globl sFieldWeatherSnowflakeSpriteTemplate
+sFieldWeatherSnowflakeSpriteTemplate: @ 0x0852A928
 	@ analyzed canonical ROM range 0x0852A928-0x0852A9B3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8C entries=70
@@ -13,18 +13,18 @@ gFieldWeatherEffectData_0852A928: @ 0x0852A928
 	.2byte 0xA978, 0x0852, 0xA980, 0x0852, 0x0200, 0x0200, 0x0000, 0x0000
 	.2byte 0x7FFF, 0x0000, 0x0000, 0x0000, 0xA9A0, 0x0852
 	@ pret/pokeemerald-jp direct xref for 0x0852A9B4: field_weather_effect.s: CreateFog1Sprites
-	.globl gFieldWeatherEffectData_0852A9B4
-gFieldWeatherEffectData_0852A9B4: @ 0x0852A9B4
+	.globl sFieldWeatherFogHorizontalSpriteTemplate
+sFieldWeatherFogHorizontalSpriteTemplate: @ 0x0852A9B4
 	@ analyzed canonical ROM range 0x0852A9B4-0x0852A9CB
 	rodata_sprite_template 0x1201, 0x1200, 0x0852A950, 0x0852A988, 0, 0x0852A9B0, Fog1SpriteCallback
 	@ pret/pokeemerald-jp direct xref for 0x0852A9CC: field_weather_effect.s: CreateFog1Sprites
-	.globl gFieldWeatherEffectData_0852A9CC
-gFieldWeatherEffectData_0852A9CC: @ 0x0852A9CC
+	.globl sFieldWeatherFogHorizontalSpriteSheet
+sFieldWeatherFogHorizontalSpriteSheet: @ 0x0852A9CC
 	@ analyzed canonical ROM range 0x0852A9CC-0x0852A9D3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x0852A9CC size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gWeatherFogHorizontalTiles
-	@ ANALYSIS: SPRITE_SHEET_META size=0x4 addr=0x0852A9D0 parent=gFieldWeatherEffectData_0852A9CC sheetSize=0x800 tag=0x1201
+	@ ANALYSIS: SPRITE_SHEET_META size=0x4 addr=0x0852A9D0 parent=sFieldWeatherFogHorizontalSpriteSheet sheetSize=0x800 tag=0x1201
 	@ ANALYSIS: SOURCE_RANGE addr=0x0852A9D0 size=0x4
 	.2byte 0x800, 0x1201 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x0852A9D4: field_weather_effect.s: LoadAshSpriteSheet

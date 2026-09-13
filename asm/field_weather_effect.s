@@ -1781,7 +1781,7 @@ CreateSnowflakeSprite:
 	movs r0, #1
 	b _080ACAC6
 	.align 2, 0
-_080ACAB4: .4byte gFieldWeatherEffectData_0852A928
+_080ACAB4: .4byte sFieldWeatherSnowflakeSpriteTemplate
 _080ACAB8: .4byte gSprites
 _080ACABC: .4byte gWeatherPtr
 _080ACAC0: .4byte 0x000006E4
@@ -3223,8 +3223,8 @@ _080AD5CC:
 	.align 2, 0
 _080AD61C: .4byte gWeatherPtr
 _080AD620: .4byte 0x000006FB
-_080AD624: .4byte gFieldWeatherEffectData_0852A9CC
-_080AD628: .4byte gFieldWeatherEffectData_0852A9B4
+_080AD624: .4byte sFieldWeatherFogHorizontalSpriteSheet
+_080AD628: .4byte sFieldWeatherFogHorizontalSpriteTemplate
 _080AD62C: .4byte gSprites
 _080AD630:
 	ldr r2, _080AD65C
