@@ -4058,8 +4058,8 @@ Task_DrawPanTestMenu:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9270: .4byte gRecordMixingData_08566E5D
-_080E9274: .4byte gRecordMixingData_08566E60
+_080E9270: .4byte sPanTestText_SE
+_080E9274: .4byte sPanTestText_PAN
 _080E9278: .4byte sDriverTestMenuItems
 _080E927C: .4byte gTasks
 _080E9280: .4byte Task_ProcessPanTestInput
@@ -4392,8 +4392,8 @@ PrintPanTestMenuText:
 	add r2, sp, #0xc
 	b _080E953C
 	.align 2, 0
-_080E951C: .4byte gRecordMixingData_08566E64
-_080E9520: .4byte gRecordMixingData_08566E69
+_080E951C: .4byte sPanTestText_LR
+_080E9520: .4byte sPanTestText_RL
 _080E9524: .4byte sDriverTestMenuItems
 _080E9528: .4byte sPanTestPanningValues
 _080E952C:
