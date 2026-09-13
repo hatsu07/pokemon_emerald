@@ -43,9 +43,3 @@ _08017CD2:
 	bx r1
 	.align 2, 0
 	thumb_func_end GetActivePartnersInfo
-
-
-
-@ Zero-byte data aliases required by union_room_partner_trainer_card.c
-	.globl gTrainerCards
-	.set gTrainerCards, 0x020397F8
