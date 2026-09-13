@@ -55,14 +55,6 @@ sWindowTemplates_MainMenu: @ 0x082D28C8
 	window_template 0, 2, 15, 26, 4, 15, 0x16D
 	null_window_template
 
-	.globl gMainMenuData_082D28C8
-gMainMenuData_082D28C8 = sWindowTemplates_MainMenu
-	.globl gMainMenuData_082D28D8
-gMainMenuData_082D28D8 = sWindowTemplates_MainMenu + 0x10
-	.globl gMainMenuData_082D2900
-gMainMenuData_082D2900 = sWindowTemplates_MainMenu + 0x38
-	.globl gMainMenuData_082D28D8
-	.globl gMainMenuData_082D2900
 
 	.globl sNewGameBirchSpeechTextWindows
 sNewGameBirchSpeechTextWindows: @ 0x082D2910
