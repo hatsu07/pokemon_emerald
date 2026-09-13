@@ -47,7 +47,7 @@ _08126994:
 	.align 2, 0
 _08126998: .4byte sCurDecorationCategory
 _0812699C: .4byte gCurDecorationItems
-_081269A0: .4byte 0x0203B90C
+_081269A0: .4byte gDecorationInventories
 _081269A4: .4byte sDecorationContext
 _081269A8: .4byte 0x03005AEC
 _081269AC: .4byte 0x00001AAE
@@ -831,7 +831,7 @@ _08126FF8: .4byte 0x02021C7C
 _08126FFC: .4byte sDecorationCategoryNames
 _08127000: .4byte 0x02021C40
 _08127004: .4byte 0x02021C54
-_08127008: .4byte 0x0203B90C
+_08127008: .4byte gDecorationInventories
 _0812700C: .4byte gText_Var3Var1SlashVar2
 	thumb_func_end PrintDecorationCategoryMenuItem
 
@@ -955,7 +955,7 @@ SelectDecorationCategory: @ 0x081270A0
 _081270EC: .4byte sCurDecorationCategory
 _081270F0: .4byte sNumOwnedDecorationsInCurCategory
 _081270F4: .4byte gCurDecorationItems
-_081270F8: .4byte 0x0203B90C
+_081270F8: .4byte gDecorationInventories
 _081270FC: .4byte sDecorationsScrollOffset
 _08127100: .4byte sDecorationsCursorPos
 _08127104: .4byte 0x03005B60
@@ -1919,7 +1919,7 @@ _08127868: .4byte sPlayerRoomItemsIndicesBuffer
 _0812786C: .4byte 0x03005AEC
 _08127870: .4byte 0x00001AAE
 _08127874: .4byte sCurDecorationCategory
-_08127878: .4byte 0x0203B90C
+_08127878: .4byte gDecorationInventories
 _0812787C: .4byte gCurDecorationItems
 _08127880:
 	lsls r0, r4, #0x10
@@ -1954,7 +1954,7 @@ _081278A4:
 	movs r2, #0
 	b _0812793C
 	.align 2, 0
-_081278BC: .4byte 0x0203B90C
+_081278BC: .4byte gDecorationInventories
 _081278C0: .4byte 0x03005AEC
 _081278C4: .4byte 0x0000271C
 _081278C8:
