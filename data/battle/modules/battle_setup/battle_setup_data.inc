@@ -20,36 +20,36 @@ gFieldScreenEffectData_0852AB18: @ 0x0852AB18
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0040, 0x0400, 0x0001, 0xA260, 0x0001, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0852AB24: battle_setup.s: GetWildBattleTransition
-	.globl gBattleSetupData_0852AB24
-gBattleSetupData_0852AB24: @ 0x0852AB24
+	.globl sBattleSetupTransitionTable_Wild
+sBattleSetupTransitionTable_Wild: @ 0x0852AB24
 	@ analyzed canonical ROM range 0x0852AB24-0x0852AB2B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0908, 0x0A05, 0x0A00, 0x0607
 	@ pret/pokeemerald-jp direct xref for 0x0852AB2C: battle_setup.s: GetTrainerBattleTransition
-	.globl gBattleSetupData_0852AB2C
-gBattleSetupData_0852AB2C: @ 0x0852AB2C
+	.globl sBattleSetupTransitionTable_Trainer
+sBattleSetupTransitionTable_Trainer: @ 0x0852AB2C
 	@ analyzed canonical ROM range 0x0852AB2C-0x0852AB33
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0B04, 0x0302, 0x0A00, 0x0601
 	@ pret/pokeemerald-jp direct xref for 0x0852AB34: battle_setup.s: GetSpecialBattleTransition
-	.globl gBattleSetupData_0852AB34
-gBattleSetupData_0852AB34: @ 0x0852AB34
+	.globl sBattleSetupTransitionTable_BattleFrontier
+sBattleSetupTransitionTable_BattleFrontier: @ 0x0852AB34
 	@ analyzed canonical ROM range 0x0852AB34-0x0852AB3F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x1E1D, 0x201F, 0x2322, 0x2524, 0x2726, 0x2928
 	@ pret/pokeemerald-jp direct xref for 0x0852AB40: battle_setup.s: GetSpecialBattleTransition
-	.globl gBattleSetupData_0852AB40
-gBattleSetupData_0852AB40: @ 0x0852AB40
+	.globl sBattleSetupTransitionTable_BattlePyramid
+sBattleSetupTransitionTable_BattlePyramid: @ 0x0852AB40
 	@ analyzed canonical ROM range 0x0852AB40-0x0852AB42
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x1F, 0x20, 0x21
 	@ pret/pokeemerald-jp direct xref for 0x0852AB43: battle_setup.s: GetSpecialBattleTransition
-	.globl gBattleSetupData_0852AB43
-gBattleSetupData_0852AB43: @ 0x0852AB43
+	.globl sBattleSetupTransitionTable_BattleDome
+sBattleSetupTransitionTable_BattleDome: @ 0x0852AB43
 	@ analyzed canonical ROM range 0x0852AB43-0x0852AB47
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5

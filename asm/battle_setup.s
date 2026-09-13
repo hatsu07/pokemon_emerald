@@ -1117,7 +1117,7 @@ _080B07F4:
 	lsls r1, r5, #1
 	b _080B0810
 	.align 2, 0
-_080B07FC: .4byte gBattleSetupData_0852AB24
+_080B07FC: .4byte sBattleSetupTransitionTable_Wild
 _080B0800:
 	bl InBattlePyramid
 	lsls r0, r0, #0x18
@@ -1131,7 +1131,7 @@ _080B0810:
 	ldrb r0, [r1]
 	b _080B081E
 	.align 2, 0
-_080B0818: .4byte gBattleSetupData_0852AB24
+_080B0818: .4byte sBattleSetupTransitionTable_Wild
 _080B081C:
 	movs r0, #0xa
 _080B081E:
@@ -1241,7 +1241,7 @@ _080B08B2:
 	adds r0, #1
 	b _080B08E8
 	.align 2, 0
-_080B08E0: .4byte gBattleSetupData_0852AB2C
+_080B08E0: .4byte sBattleSetupTransitionTable_Trainer
 _080B08E4:
 	ldr r0, _080B08F4
 	lsls r1, r6, #1
@@ -1253,7 +1253,7 @@ _080B08EC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B08F4: .4byte gBattleSetupData_0852AB2C
+_080B08F4: .4byte sBattleSetupTransitionTable_Trainer
 	thumb_func_end GetTrainerBattleTransition
 
 	thumb_func_start GetSpecialBattleTransition
@@ -1294,7 +1294,7 @@ _080B0934:
 	movs r1, #3
 	b _080B0A00
 	.align 2, 0
-_080B0944: .4byte gBattleSetupData_0852AB40
+_080B0944: .4byte sBattleSetupTransitionTable_BattlePyramid
 _080B0948:
 	ldr r4, _080B0954
 	bl Random
@@ -1302,7 +1302,7 @@ _080B0948:
 	lsls r0, r5, #0x10
 	b _080B0A06
 	.align 2, 0
-_080B0954: .4byte gBattleSetupData_0852AB43
+_080B0954: .4byte sBattleSetupTransitionTable_BattleDome
 _080B0958:
 	ldr r0, _080B0974
 	bl VarGet
@@ -1317,7 +1317,7 @@ _080B0958:
 	b _080B09FE
 	.align 2, 0
 _080B0974: .4byte 0x000040CE
-_080B0978: .4byte gBattleSetupData_0852AB34
+_080B0978: .4byte sBattleSetupTransitionTable_BattleFrontier
 _080B097C:
 	cmp r5, #0xa
 	beq _080B0992
@@ -1339,7 +1339,7 @@ _080B0992:
 	movs r1, #3
 	b _080B0A00
 	.align 2, 0
-_080B09A0: .4byte gBattleSetupData_0852AB40
+_080B09A0: .4byte sBattleSetupTransitionTable_BattlePyramid
 _080B09A4:
 	ldr r4, _080B09B0
 	bl Random
@@ -1347,7 +1347,7 @@ _080B09A4:
 	lsls r0, r5, #0x10
 	b _080B0A06
 	.align 2, 0
-_080B09B0: .4byte gBattleSetupData_0852AB43
+_080B09B0: .4byte sBattleSetupTransitionTable_BattleDome
 _080B09B4:
 	ldr r0, _080B09D0
 	bl VarGet
@@ -1362,7 +1362,7 @@ _080B09B4:
 	b _080B09FE
 	.align 2, 0
 _080B09D0: .4byte 0x000040CE
-_080B09D4: .4byte gBattleSetupData_0852AB34
+_080B09D4: .4byte sBattleSetupTransitionTable_BattleFrontier
 _080B09D8:
 	ldr r0, _080B0A14
 	ldr r1, [r0]
@@ -1400,7 +1400,7 @@ _080B0A0C:
 _080B0A14: .4byte gSaveBlock2Ptr
 _080B0A18: .4byte 0x00000CB2
 _080B0A1C: .4byte 0x00000CB4
-_080B0A20: .4byte gBattleSetupData_0852AB34
+_080B0A20: .4byte sBattleSetupTransitionTable_BattleFrontier
 	thumb_func_end GetSpecialBattleTransition
 
 	thumb_func_start ChooseStarter
