@@ -398,8 +398,6 @@ gDodrioBerryPickingDodrioGfx:
 	.error "gDodrioBerryPickingDodrioGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CE364: dodrio_berry_picking.s: LoadGfx
-	.globl gDodrioBerryPickingData_082CE364
-gDodrioBerryPickingData_082CE364:
 	.globl gDodrioBerryPickingBgTilemap
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/bg.bin: compressed=0x26C, decompressed=0x500
 gDodrioBerryPickingBgTilemap:
@@ -409,8 +407,6 @@ gDodrioBerryPickingBgTilemap:
 	.error "gDodrioBerryPickingBgTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CE5D0: dodrio_berry_picking.s: LoadGfx
-	.globl gDodrioBerryPickingData_082CE5D0
-gDodrioBerryPickingData_082CE5D0:
 	.globl gDodrioBerryPickingTreeBorderRightTilemap
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/tree_border_right.bin: compressed=0x250, decompressed=0x500
 gDodrioBerryPickingTreeBorderRightTilemap:
@@ -420,8 +416,6 @@ gDodrioBerryPickingTreeBorderRightTilemap:
 	.error "gDodrioBerryPickingTreeBorderRightTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CE820: dodrio_berry_picking.s: LoadGfx
-	.globl gDodrioBerryPickingData_082CE820
-gDodrioBerryPickingData_082CE820:
 	.globl gDodrioBerryPickingTreeBorderLeftTilemap
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/tree_border_left.bin: compressed=0x24C, decompressed=0x500
 gDodrioBerryPickingTreeBorderLeftTilemap:
@@ -431,8 +425,8 @@ gDodrioBerryPickingTreeBorderLeftTilemap:
 	.error "gDodrioBerryPickingTreeBorderLeftTilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CEA6C: dodrio_berry_picking.s: CreateDodrioSprite
-	.globl gDodrioBerryPickingData_082CEA6C
-gDodrioBerryPickingData_082CEA6C: @ 0x082CEA6C
+	.globl sDodrioBerryPickingDodrioOamData
+sDodrioBerryPickingDodrioOamData: @ 0x082CEA6C
 	@ analyzed canonical ROM range 0x082CEA6C-0x082CEAB3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x48 entries=36
@@ -442,8 +436,8 @@ gDodrioBerryPickingData_082CEA6C: @ 0x082CEA6C
 	.2byte 0x0080, 0x0014, 0xFFFE, 0x0000, 0x00C0, 0x0014, 0xFFFE, 0x0000
 	.2byte 0x0100, 0x0014, 0xFFFE, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082CEAB4: dodrio_berry_picking.s: CreateDodrioSprite
-	.globl gDodrioBerryPickingData_082CEAB4
-gDodrioBerryPickingData_082CEAB4: @ 0x082CEAB4
+	.globl sDodrioBerryPickingDodrioAnimTable
+sDodrioBerryPickingDodrioAnimTable: @ 0x082CEAB4
 	@ confirmed contiguous ROM pointer table: 5 entries from this address
 	@ analyzed canonical ROM range 0x082CEAB4-0x082CEB63
 	@ structured u8 payload; no safe higher-level semantic type was provable

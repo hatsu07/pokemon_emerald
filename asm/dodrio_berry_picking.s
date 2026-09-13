@@ -7751,8 +7751,8 @@ CreateDodrioSprite:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080281C0: .4byte gDodrioBerryPickingData_082CEA6C
-_080281C4: .4byte gDodrioBerryPickingData_082CEAB4
+_080281C0: .4byte sDodrioBerryPickingDodrioOamData
+_080281C4: .4byte sDodrioBerryPickingDodrioAnimTable
 _080281C8: .4byte gDummySpriteAffineAnimTable
 _080281CC: .4byte SpriteCB_Dodrio
 _080281D0: .4byte sDodrioSpriteIds
