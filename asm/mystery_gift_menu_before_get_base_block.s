@@ -2535,7 +2535,7 @@ _08019278: .4byte gText_SendingWonderNews
 	b _08018D22
 	.align 2, 0
 _080192A0: .4byte 0x02021C40
-_080192A4: .4byte 0x020226C4
+_080192A4: .4byte gLinkPlayers_LinkPlayerData
 .Ltask00_mystery_gift_Case34:
 	ldr r0, _080192B8
 	ldrb r0, [r0]

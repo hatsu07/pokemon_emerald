@@ -6908,7 +6908,7 @@ _08015C24:
 	.align 2, 0
 _08015C50: .4byte Task_ExchangeCards
 _08015C54: .4byte 0x02021C40
-_08015C58: .4byte 0x020226C4
+_08015C58: .4byte gLinkPlayers_LinkPlayerData
 _08015C5C: .4byte 0x02021C7C
 _08015C60: .4byte sPlayerContactedYouTexts
 .LTask_RunUnionRoom_Case33:
