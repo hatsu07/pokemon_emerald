@@ -233,7 +233,7 @@ _081A17DC: .4byte 0x00000CA9
 	.align 2, 0
 _081A1804: .4byte gSpecialVar_Result
 _081A1808: .4byte gSaveBlock2Ptr
-_081A180C: .4byte gFrontierUtilData_085DD228
+_081A180C: .4byte sBattledBrainBitFlags
 	thumb_func_end GetFrontierData
 
 	thumb_func_start SetFrontierData
@@ -403,7 +403,7 @@ _081A194C: .4byte 0x00000CA9
 	bx r0
 	.align 2, 0
 _081A1974: .4byte gSaveBlock2Ptr
-_081A1978: .4byte gFrontierUtilData_085DD228
+_081A1978: .4byte sBattledBrainBitFlags
 	thumb_func_end SetFrontierData
 
 	thumb_func_start SetSelectedPartyOrder
@@ -3627,7 +3627,7 @@ GetFrontierBrainStatus:
 	.align 2, 0
 _081A33E0: .4byte 0x000040CF
 _081A33E4: .4byte 0x000040CE
-_081A33E8: .4byte gFrontierUtilData_085DCB7C
+_081A33E8: .4byte sFrontierBrainStreakAppearances
 _081A33EC:
 	lsls r0, r6, #0x18
 	lsrs r0, r0, #0x18
@@ -3656,7 +3656,7 @@ _081A3410:
 	movs r0, #3
 	b _081A344A
 	.align 2, 0
-_081A3420: .4byte gFrontierUtilData_085DCB7C
+_081A3420: .4byte sFrontierBrainStreakAppearances
 _081A3424:
 	adds r0, r1, #1
 	adds r0, r2, r0
@@ -4470,7 +4470,7 @@ _081A3A8E:
 	.align 2, 0
 _081A3AA0: .4byte gSaveBlock2Ptr
 _081A3AA4: .4byte 0x00000E1A
-_081A3AA8: .4byte gFrontierUtilData_085DCEE0
+_081A3AA8: .4byte sBattlePointAwards
 _081A3AAC: .4byte gTrainerBattleOpponent_A
 _081A3AB0: .4byte 0x000003FE
 _081A3AB4: .4byte 0x00000EB8
@@ -6653,9 +6653,9 @@ _081A4BC0:
 	bx r0
 	.align 2, 0
 _081A4BD0: .4byte 0x0000EF2A
-_081A4BD4: .4byte gFrontierUtilData_085DCB98
+_081A4BD4: .4byte sFrontierBrainsMons
 _081A4BD8: .4byte gEnemyParty
-_081A4BDC: .4byte gFrontierUtilData_085DCBA4
+_081A4BDC: .4byte sFrontierBrainsMons + 0xC
 	thumb_func_end CreateFrontierBrainPokemon
 
 	thumb_func_start GetFrontierBrainMonSpecies
@@ -6688,7 +6688,7 @@ GetFrontierBrainMonSpecies:
 	bx r1
 	.align 2, 0
 _081A4C18: .4byte 0x000040CF
-_081A4C1C: .4byte gFrontierUtilData_085DCB98
+_081A4C1C: .4byte sFrontierBrainsMons
 	thumb_func_end GetFrontierBrainMonSpecies
 
 	thumb_func_start SetFrontierBrainEventObjGfx
@@ -6752,7 +6752,7 @@ GetFrontierBrainMonMove:
 	bx r1
 	.align 2, 0
 _081A4C98: .4byte 0x000040CF
-_081A4C9C: .4byte gFrontierUtilData_085DCB98
+_081A4C9C: .4byte sFrontierBrainsMons
 	thumb_func_end GetFrontierBrainMonMove
 
 	thumb_func_start GetFrontierBrainMonNature
@@ -6785,7 +6785,7 @@ GetFrontierBrainMonNature:
 	bx r1
 	.align 2, 0
 _081A4CD8: .4byte 0x000040CF
-_081A4CDC: .4byte gFrontierUtilData_085DCB98
+_081A4CDC: .4byte sFrontierBrainsMons
 	thumb_func_end GetFrontierBrainMonNature
 
 	thumb_func_start GetFrontierBrainMonEvs
@@ -6824,7 +6824,7 @@ GetFrontierBrainMonEvs:
 	bx r1
 	.align 2, 0
 _081A4D24: .4byte 0x000040CF
-_081A4D28: .4byte gFrontierUtilData_085DCB98
+_081A4D28: .4byte sFrontierBrainsMons
 	thumb_func_end GetFrontierBrainMonEvs
 
 	thumb_func_start GetFronterBrainSymbol
@@ -6858,7 +6858,7 @@ GetFronterBrainSymbol:
 	b _081A4D90
 	.align 2, 0
 _081A4D68: .4byte 0x000040CF
-_081A4D6C: .4byte gFrontierUtilData_085DCB7C
+_081A4D6C: .4byte sFrontierBrainStreakAppearances
 _081A4D70:
 	adds r0, r3, #1
 	adds r0, r2, r0

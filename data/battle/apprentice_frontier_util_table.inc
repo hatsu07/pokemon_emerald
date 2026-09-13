@@ -372,26 +372,20 @@ gApprenticeData_085DCB74: @ 0x085DCB74
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0302, 0x0706, 0x0908
 	@ pret/pokeemerald-jp direct xref for 0x085DCB7C: frontier_util.s: GetFronterBrainSymbol, GetFrontierBrainStatus
-	.globl gFrontierUtilData_085DCB7C
-gFrontierUtilData_085DCB7C: @ 0x085DCB7C
+	.globl sFrontierBrainStreakAppearances
+sFrontierBrainStreakAppearances: @ 0x085DCB7C
 	@ analyzed canonical ROM range 0x085DCB7C-0x085DCB97
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1C bytes=28
 	.byte 0x23, 0x46, 0x23, 0x01, 0x04, 0x09, 0x05, 0x00, 0x15, 0x2A, 0x15, 0x01, 0x1C, 0x38, 0x1C, 0x01
 	.byte 0x15, 0x2A, 0x15, 0x01, 0x1C, 0x8C, 0x38, 0x01, 0x15, 0x46, 0x23, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DCB98: frontier_util.s: CreateFrontierBrainPokemon, GetFrontierBrainMonEvs, GetFrontierBrainMonMove, GetFrontierBrainMonNature, GetFrontierBrainMonSpecies
-	.globl gFrontierUtilData_085DCB98
-gFrontierUtilData_085DCB98: @ 0x085DCB98
+	.globl sFrontierBrainsMons
+sFrontierBrainsMons: @ 0x085DCB98
 	@ analyzed canonical ROM range 0x085DCB98-0x085DCBA3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0041, 0x00B3, 0x0F18, 0x006A, 0x9898, 0x0064
-	@ pret/pokeemerald-jp direct xref for 0x085DCBA4: frontier_util.s: CreateFrontierBrainPokemon
-	.globl gFrontierUtilData_085DCBA4
-gFrontierUtilData_085DCBA4: @ 0x085DCBA4
-	@ analyzed canonical ROM range 0x085DCBA4-0x085DCEDF
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x33C entries=414
 	.2byte 0x0009, 0x0007, 0x0008, 0x0032, 0x00F4, 0x008D, 0x0118, 0x9864
 	.2byte 0x0098, 0x0664, 0x007E, 0x015B, 0x00D8, 0x002E, 0x008F, 0x00B7
 	.2byte 0x0318, 0x9898, 0x0000, 0x646A, 0x0022, 0x00BB, 0x0119, 0x00F7
@@ -445,8 +439,8 @@ gFrontierUtilData_085DCBA4: @ 0x085DCBA4
 	.2byte 0x0057, 0x00C5, 0x0041, 0x0071, 0x0092, 0x00B3, 0x101F, 0x0006
 	.2byte 0xFCFC, 0x0000, 0x007E, 0x003F, 0x014C, 0x00DB
 	@ pret/pokeemerald-jp direct xref for 0x085DCEE0: frontier_util.s: GiveBattlePoints
-	.globl gFrontierUtilData_085DCEE0
-gFrontierUtilData_085DCEE0: @ 0x085DCEE0
+	.globl sBattlePointAwards
+sBattlePointAwards: @ 0x085DCEE0
 	@ analyzed canonical ROM range 0x085DCEE0-0x085DD227
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x348 entries=420
@@ -504,8 +498,8 @@ gFrontierUtilData_085DCEE0: @ 0x085DCEE0
 	.2byte 0x0F0F, 0x0000, 0x0F0F, 0x0000, 0x000F, 0x0000, 0x0F0F, 0x0000
 	.2byte 0x000F, 0x0000, 0x000F, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DD228: frontier_util.s: GetFrontierData, SetFrontierData
-	.globl gFrontierUtilData_085DD228
-gFrontierUtilData_085DD228: @ 0x085DD228
+	.globl sBattledBrainBitFlags
+sBattledBrainBitFlags: @ 0x085DD228
 	@ analyzed canonical ROM range 0x085DD228-0x085DD243
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
