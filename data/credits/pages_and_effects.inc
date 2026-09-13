@@ -63,8 +63,8 @@ sCreditsWindowTemplates: @ 0x085C7918
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0000, 0x1E09, 0x080C, 0x0001, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C7928: credits.s: Task_ShowMons
-	.globl gCreditsData_085C7928
-gCreditsData_085C7928: @ 0x085C7928
+	.globl sCreditsMonSpritePos
+sCreditsMonSpritePos: @ 0x085C7928
 	@ analyzed canonical ROM range 0x085C7928-0x085C797B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x54 entries=42

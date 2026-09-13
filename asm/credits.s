@@ -1644,7 +1644,7 @@ _0817606C:
 	.align 2, 0
 _081760E8: .4byte sCreditsData
 _081760EC: .4byte Task_CreditsMain
-_081760F0: .4byte gCreditsData_085C7928
+_081760F0: .4byte sCreditsMonSpritePos
 _081760F4: .4byte gSprites
 _081760F8:
 	movs r0, #0
