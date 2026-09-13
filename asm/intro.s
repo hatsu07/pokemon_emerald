@@ -5671,7 +5671,7 @@ _0816F684:
 _0816F7A4: .4byte SpriteCB_WaterDropFall
 _0816F7A8: .4byte sSpriteTemplate_WaterDrop
 _0816F7AC: .4byte 0x020205AC
-_0816F7B0: .4byte 0x020205C8
+_0816F7B0: .4byte gSprites_Callback
 _0816F7B4: .4byte SpriteCB_WaterDropHalf
 	thumb_func_end CreateWaterDrop
 

@@ -2167,7 +2167,7 @@ _081671C4: .4byte sSpriteSheet_UpDown
 _081671C8: .4byte sSpritePalette_UpDown
 _081671CC: .4byte sInfo
 _081671D0: .4byte sUpDownCoordsOnGraph
-_081671D4: .4byte 0x020205C8
+_081671D4: .4byte gSprites_Callback
 _081671D8: .4byte sSpriteTemplate_UpDown
 _081671DC: .4byte SpriteCB_UpDown
 	thumb_func_end LoadAndCreateUpDownSprites

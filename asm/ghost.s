@@ -1941,7 +1941,7 @@ _08112D68: .4byte gBattleAnimArgs
 _08112D6C: .4byte gBattleAnimAttacker
 _08112D70: .4byte gDestinyBondWhiteShadowSpriteTemplate
 _08112D74: .4byte 0x020205AC
-_08112D78: .4byte 0x020205C8
+_08112D78: .4byte gSprites_Callback
 _08112D7C: .4byte AnimDestinyBondWhiteShadow_Step
 _08112D80:
 	ldr r0, _08112E1C

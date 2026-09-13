@@ -3585,7 +3585,7 @@ _08171E8C: .4byte 0x03005B60
 _08171E90: .4byte 0x020205AC
 _08171E94: .4byte gBattleAnimSpecialData_085C62AC
 _08171E98: .4byte gBattleAnimSpecialData_085C6270
-_08171E9C: .4byte 0x020205C8
+_08171E9C: .4byte gSprites_Callback
 _08171EA0: .4byte FanOutBallOpenParticles_Step1
 _08171EA4: .4byte 0x03002360
 _08171EA8: .4byte 0x00000439
@@ -3711,7 +3711,7 @@ _08171F90: .4byte 0x03005B60
 _08171F94: .4byte 0x020205AC
 _08171F98: .4byte gBattleAnimSpecialData_085C62AC
 _08171F9C: .4byte gBattleAnimSpecialData_085C6270
-_08171FA0: .4byte 0x020205C8
+_08171FA0: .4byte gSprites_Callback
 _08171FA4: .4byte FanOutBallOpenParticles_Step1
 _08171FA8: .4byte 0x03002360
 _08171FAC: .4byte 0x00000439
@@ -3835,7 +3835,7 @@ _08172090: .4byte 0x03005B60
 _08172094: .4byte 0x020205AC
 _08172098: .4byte gBattleAnimSpecialData_085C6270
 _0817209C: .4byte gBattleAnimSpecialData_085C62AC
-_081720A0: .4byte 0x020205C8
+_081720A0: .4byte gSprites_Callback
 _081720A4: .4byte FanOutBallOpenParticles_Step1
 _081720A8: .4byte 0x03002360
 _081720AC: .4byte 0x00000439
@@ -3963,7 +3963,7 @@ _08172198: .4byte 0x03005B60
 _0817219C: .4byte 0x020205AC
 _081721A0: .4byte gBattleAnimSpecialData_085C62AC
 _081721A4: .4byte gBattleAnimSpecialData_085C6270
-_081721A8: .4byte 0x020205C8
+_081721A8: .4byte gSprites_Callback
 _081721AC: .4byte FanOutBallOpenParticles_Step1
 _081721B0: .4byte 0x03002360
 _081721B4: .4byte 0x00000439
@@ -4113,7 +4113,7 @@ _081722BA:
 _081722CC: .4byte 0x020205AC
 _081722D0: .4byte gBattleAnimSpecialData_085C6270
 _081722D4: .4byte gBattleAnimSpecialData_085C62AC
-_081722D8: .4byte 0x020205C8
+_081722D8: .4byte gSprites_Callback
 _081722DC: .4byte FanOutBallOpenParticles_Step1
 _081722E0: .4byte 0x03005B60
 _081722E4: .4byte 0x03002360
@@ -4282,7 +4282,7 @@ _08172420: .4byte 0x03005B60
 _08172424: .4byte 0x020205AC
 _08172428: .4byte gBattleAnimSpecialData_085C6270
 _0817242C: .4byte gBattleAnimSpecialData_085C62AC
-_08172430: .4byte 0x020205C8
+_08172430: .4byte gSprites_Callback
 _08172434: .4byte RepeatBallOpenParticleAnimation_Step1
 _08172438: .4byte 0x03002360
 _0817243C: .4byte 0x00000439
@@ -4432,7 +4432,7 @@ _08172554: .4byte 0x03005B60
 _08172558: .4byte gBattleAnimSpecialData_085C62AC
 _0817255C: .4byte 0x020205AC
 _08172560: .4byte gBattleAnimSpecialData_085C6270
-_08172564: .4byte 0x020205C8
+_08172564: .4byte gSprites_Callback
 _08172568: .4byte FanOutBallOpenParticles_Step1
 _0817256C:
 	movs r0, #1
@@ -4597,7 +4597,7 @@ _081726A4: .4byte 0x03005B60
 _081726A8: .4byte 0x020205AC
 _081726AC: .4byte gBattleAnimSpecialData_085C6270
 _081726B0: .4byte gBattleAnimSpecialData_085C62AC
-_081726B4: .4byte 0x020205C8
+_081726B4: .4byte gSprites_Callback
 _081726B8: .4byte PremierBallOpenParticleAnimation_Step1
 _081726BC: .4byte 0x03002360
 _081726C0: .4byte 0x00000439

@@ -6970,7 +6970,7 @@ _0808296C: .4byte gSineTable
 _08082970: .4byte 0x020205AC
 _08082974: .4byte sBerryBlender
 _08082978: .4byte gBerryBlenderData_0830FAD0
-_0808297C: .4byte 0x020205C8
+_0808297C: .4byte gSprites_Callback
 _08082980: .4byte SpriteCB_Particle
 	thumb_func_end CreateParticleSprites
 

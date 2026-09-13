@@ -2486,7 +2486,7 @@ _0807306A:
 _080730B0: .4byte 0x020205AC
 _080730B4: .4byte sStatusSummaryBallsSpriteTemplates
 _080730B8: .4byte 0xFFFC0000
-_080730BC: .4byte 0x020205C8
+_080730BC: .4byte gSprites_Callback
 _080730C0: .4byte SpriteCB_StatusSummaryBallsOnSwitchout
 _080730C4:
 	ldrb r0, [r7]

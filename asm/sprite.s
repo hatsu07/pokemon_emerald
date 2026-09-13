@@ -977,7 +977,7 @@ _08006DD8:
 	b _08006DF0
 	.align 2, 0
 _08006DDC: .4byte 0x020205AC
-_08006DE0: .4byte 0x020205C8
+_08006DE0: .4byte gSprites_Callback
 _08006DE4:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
