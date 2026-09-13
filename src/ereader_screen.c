@@ -129,12 +129,14 @@ extern void SetSuppressLinkErrorMessage(u32 suppress);
 extern unsigned char gDecompressionBuffer[];
 
 // eリーダーリンクを開く
+extern u16 gLinkType;
+
 void OpenEReaderLink(void)
 {
     volatile u16 *linkType;
 
     memset(gDecompressionBuffer, 0, 0x2000);
-    linkType = (volatile u16 *)0x0202267E;
+    linkType = (volatile u16 *)&gLinkType;
     *linkType = (u16)0x5503;
     OpenLink();
     SetSuppressLinkErrorMessage(1);
