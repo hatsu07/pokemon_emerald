@@ -886,7 +886,7 @@ _0813C670:
 	.align 2, 0
 _0813C678: .4byte gPaletteFade
 _0813C67C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
-_0813C680: .4byte 0x0203A844
+_0813C680: .4byte sTrainerHillRecords
 	thumb_func_end Task_ExitTrainerHillRecords
 
 	thumb_func_start RemoveTrainerHillRecordsWindow
@@ -1241,7 +1241,7 @@ _0813C91C: .4byte .LCB2_ShowTrainerHillRecords_JumpTable
 	bl ResetBgCoordinates
 	b _0813C9DC
 	.align 2, 0
-_0813C97C: .4byte 0x0203A844
+_0813C97C: .4byte sTrainerHillRecords
 _0813C980: .4byte sTrainerHillRecordsBgTemplates
 .LCB2_ShowTrainerHillRecords_Case3:
 	movs r0, #3
