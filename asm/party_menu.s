@@ -10250,7 +10250,7 @@ _081B4E50:
 _081B4E5C: .4byte gStringVar4
 _081B4E60: .4byte gText_EggCantBeTradedNow
 _081B4E64: .4byte sPartyMenuInternal
-_081B4E68: .4byte gPartyMenuData_085CA273
+_081B4E68: .4byte gText_PauseUntilPress
 _081B4E6C: .4byte gTasks
 _081B4E70: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_Register
@@ -10355,7 +10355,7 @@ _081B4F4C: .4byte gUnionRoomRequestedMonType
 _081B4F50: .4byte gStringVar4
 _081B4F54: .4byte sUnionRoomTradeMessages
 _081B4F58: .4byte sPartyMenuInternal
-_081B4F5C: .4byte gPartyMenuData_085CA273
+_081B4F5C: .4byte gText_PauseUntilPress
 _081B4F60: .4byte gTasks
 _081B4F64: .4byte Task_ReturnToChooseMonAfterText
 _081B4F68:
@@ -10490,7 +10490,7 @@ _081B5084:
 	bx r0
 	.align 2, 0
 _081B508C: .4byte gStringVar4
-_081B5090: .4byte gPartyMenuData_085CA273
+_081B5090: .4byte gText_PauseUntilPress
 _081B5094: .4byte gTasks
 _081B5098: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_Trade2
@@ -17441,7 +17441,7 @@ _081B8764:
 _081B8788: .4byte gPlayerParty
 _081B878C: .4byte gStringVar1
 _081B8790: .4byte gStringVar4
-_081B8794: .4byte gPartyMenuData_085C9B59
+_081B8794: .4byte gText_PkmnHasNoEnergy
 _081B8798:
 	movs r4, #0
 	b _081B87C4

@@ -87,8 +87,8 @@ gText_ReturnToHealingSpot: @ 0x085CA25C
 	.space 0x17 - (. - gText_ReturnToHealingSpot)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085CA273: party_menu.s: CursorCb_Register, CursorCb_Trade1, CursorCb_Trade2
-	.globl gPartyMenuData_085CA273
-gPartyMenuData_085CA273: @ 0x085CA273
+	.globl gText_PauseUntilPress
+gText_PauseUntilPress: @ 0x085CA273
 	@ analyzed canonical ROM range 0x085CA273-0x085CA275
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
