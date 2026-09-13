@@ -801,7 +801,6 @@ gListMenuRedArrowCursor_Gfx:
 	.byte 0x05, 0x1A, 0xFF, 0xFF
 	.space 0x2, 0xFF
 	@ confirmed contiguous ROM pointer table: 756 entries from this address
-sPointerTable_085DFCC8:
 	.globl gItemIconTable
 gItemIconTable:
 	@ BEGIN SEMANTIC ITEM ICON TABLE
