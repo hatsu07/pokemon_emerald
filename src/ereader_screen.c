@@ -126,13 +126,14 @@ typedef unsigned int u32;
 // 外部関数宣言
 extern void OpenLink(void);
 extern void SetSuppressLinkErrorMessage(u32 suppress);
+extern unsigned char gDecompressionBuffer[];
 
 // eリーダーリンクを開く
 void OpenEReaderLink(void)
 {
     volatile u16 *linkType;
 
-    memset((void *)0x0201C000, 0, 0x2000);
+    memset(gDecompressionBuffer, 0, 0x2000);
     linkType = (volatile u16 *)0x0202267E;
     *linkType = (u16)0x5503;
     OpenLink();
@@ -485,11 +486,13 @@ struct MainKeysStub
 };
 
 // アドレス定義
+extern unsigned char gDecompressionBuffer[];
+
 #define TASK_DATA_BASE ((struct EReaderTaskData *)0x03005B68)
 #define MAIN ((volatile struct MainKeysStub *)0x03002360)
 #define RECEIVED_REMOTE_LINK_PLAYERS (*(volatile u8 *)0x030031C4)
 #define EREADER_DATA ((struct EReaderData *)0x03006110)
-#define DECOMP_BUFFER ((void *)0x0201C000)
+#define DECOMP_BUFFER ((void *)gDecompressionBuffer)
 
 extern const u8 gText_EReaderSelectWithGBA[];
 extern const u8 gText_EReaderConnectionComplete[];

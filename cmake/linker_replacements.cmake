@@ -210,7 +210,6 @@ gSpriteCoordOffsetY = 0x02021B3A;
 
 add_linker_absolute_bindings("item menu icons" [=[
 gBagMenu = 0x0203CB20;
-gDecompressionBuffer = 0x0201C000;
 ]=])
 
 add_linker_absolute_bindings("Bulk358" [=[
