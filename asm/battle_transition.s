@@ -1168,7 +1168,7 @@ Phase2_Aqua_Func1:
 	.align 2, 0
 _08146814: .4byte 0x1000400
 _08146818: .4byte sTeamAqua_Tileset
-_0814681C: .4byte gBattleTransitionData_0859A960
+_0814681C: .4byte gBattleTransitionAquaMagmaPalette
 	thumb_func_end Phase2_Aqua_Func1
 
 	thumb_func_start Phase2_Magma_Func1
@@ -1207,7 +1207,7 @@ Phase2_Magma_Func1:
 	.align 2, 0
 _08146868: .4byte 0x1000400
 _0814686C: .4byte sTeamMagma_Tileset
-_08146870: .4byte gBattleTransitionData_0859A960
+_08146870: .4byte gBattleTransitionAquaMagmaPalette
 	thumb_func_end Phase2_Magma_Func1
 
 	thumb_func_start Phase2_Regi_Func1
@@ -1467,7 +1467,7 @@ Phase2_Regice_Func2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146A80: .4byte gBattleTransitionData_0859BD64
+_08146A80: .4byte gBattleTransitionRegicePalette
 _08146A84: .4byte gBattleTransitionRegiceTilemap
 _08146A88: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Regice_Func2
@@ -1509,7 +1509,7 @@ Phase2_Registeel_Func2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146AD8: .4byte gBattleTransitionData_0859BD84
+_08146AD8: .4byte gBattleTransitionRegisteelPalette
 _08146ADC: .4byte gBattleTransitionRegisteelTilemap
 _08146AE0: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Registeel_Func2
@@ -1551,7 +1551,7 @@ Phase2_Regirock_Func2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146B30: .4byte gBattleTransitionData_0859BDA4
+_08146B30: .4byte gBattleTransitionRegirockPalette
 _08146B34: .4byte gBattleTransitionRegirockTilemap
 _08146B38: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Regirock_Func2
@@ -1587,7 +1587,7 @@ Phase2_Kyogre_Func3:
 	bx r1
 	.align 2, 0
 _08146B7C: .4byte 0x1000400
-_08146B80: .4byte gBattleTransitionData_0859D5E4
+_08146B80: .4byte gBattleTransitionKyogreTilesLz
 _08146B84: .4byte gBattleTransitionKyogre_Tilemap
 	thumb_func_end Phase2_Kyogre_Func3
 
@@ -3937,7 +3937,7 @@ _08147D3E:
 	bx r1
 	.align 2, 0
 _08147D8C: .4byte gBattleTransitionData_085A8F80
-_08147D90: .4byte gBattleTransitionData_085995A0
+_08147D90: .4byte gBattleTransitionMugshotTiles
 _08147D94: .4byte gBattleTransitionData_085A8A8C
 _08147D98: .4byte gBattleTransitionData_085A8AA0
 _08147D9C: .4byte gSaveBlock2Ptr
@@ -6328,7 +6328,7 @@ Phase2_RectangularSpiral_Func1:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08148FF0: .4byte gBattleTransitionData_0859A780
+_08148FF0: .4byte gBattleTransitionGridSquaresTilePatterns
 _08148FF4: .4byte 0x1000400
 _08148FF8: .4byte gBattleTransitionData_085A8984
 _08148FFC: .4byte sBattleTransitionWork4
@@ -7713,7 +7713,7 @@ Phase2_GridSquares_Func1:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149A9C: .4byte gBattleTransitionData_0859A780
+_08149A9C: .4byte gBattleTransitionGridSquaresTilePatterns
 _08149AA0: .4byte 0x1000400
 _08149AA4: .4byte gBattleTransitionData_085A8984
 	thumb_func_end Phase2_GridSquares_Func1
@@ -7761,7 +7761,7 @@ _08149AEA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149AFC: .4byte gBattleTransitionData_0859A780
+_08149AFC: .4byte gBattleTransitionGridSquaresTilePatterns
 	thumb_func_end Phase2_GridSquares_Func2
 
 	thumb_func_start Phase2_GridSquares_Func3

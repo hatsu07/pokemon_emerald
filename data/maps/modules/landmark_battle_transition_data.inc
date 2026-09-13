@@ -497,8 +497,6 @@ gLandmarkData_08598C68: @ 0x08598C68
 	.4byte 0
 .purgem landmark_table_entry
 	@ pret/pokeemerald-jp direct xref for 0x08598DE0: battle_transition.s: Phase2_BigPokeball_Func1
-	.globl gBattleTransitionData_08598DE0
-gBattleTransitionData_08598DE0: @ 0x08598DE0
 	@ analyzed canonical ROM range 0x08598DE0-0x0859935F
 gBattleTransitionBigPokeballTiles: @ 0x08598DE0
 	@ 0x580 bytes of 4bpp tile data copied to BG charblock by Phase2_BigPokeball_Func1
@@ -509,8 +507,6 @@ gBattleTransitionBigPokeballTiles: @ 0x08598DE0
 	.error "gBattleTransitionBigPokeballTiles must be 0x580 bytes"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08599360: battle_transition.s: Phase2_PokeballsTrail_Func1
-	.globl gBattleTransitionData_08599360
-gBattleTransitionData_08599360: @ 0x08599360
 	@ analyzed canonical ROM range 0x08599360-0x0859959F
 gBattleTransitionPokeballsTrailTiles: @ 0x08599360
 	@ 4bpp tile data for the Pokeballs Trail transition
@@ -531,9 +527,8 @@ gBattleTransitionPokeballSpriteTiles: @ 0x085993A0
 	.error "gBattleTransitionPokeballSpriteTiles must be 0x200 bytes"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085995A0: battle_transition.s: Phase2_Mugshot_Func2
-	.globl gBattleTransitionData_085995A0
-gBattleTransitionData_085995A0: @ 0x085995A0
 	@ analyzed canonical ROM range 0x085995A0-0x08599688
+.globl gBattleTransitionMugshotTiles
 gBattleTransitionMugshotTiles: @ 0x085995A0
 	@ ANALYSIS: SEMANTIC_NUMERIC_GRAPHICS_ASSET
 	@ 4bpp tile data read by Phase2_Mugshot_Func2
@@ -830,9 +825,8 @@ gBattleTransitionMugshotTiles_Continuation: @ 0x0859968D
 	.byte 0x33, 0x44, 0x00, 0x55, 0x66, 0x00, 0x00, 0x55, 0x66, 0x00, 0x00, 0x55, 0x66, 0x00, 0x00, 0x55
 	.byte 0x66, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0859A780: battle_transition.s: Phase2_GridSquares_Func1, Phase2_GridSquares_Func2, Phase2_RectangularSpiral_Func1
-	.globl gBattleTransitionData_0859A780
-gBattleTransitionData_0859A780: @ 0x0859A780
 	@ analyzed canonical ROM range 0x0859A780-0x0859A95F
+.globl gBattleTransitionGridSquaresTilePatterns
 gBattleTransitionGridSquaresTilePatterns: @ 0x0859A780
 	@ ANALYSIS: SEMANTIC_NUMERIC_BATTLE_TRANSITION_GRAPHICS
 	@ 16-color tile patterns copied by Grid Squares and Rectangular Spiral transitions
@@ -867,9 +861,8 @@ gBattleTransitionGridSquaresTilePatterns: @ 0x0859A780
 	.2byte 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
 	.2byte 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
 	@ pret/pokeemerald-jp direct xref for 0x0859A960: battle_transition.s: Phase2_Aqua_Func1, Phase2_Magma_Func1
-	.globl gBattleTransitionData_0859A960
-gBattleTransitionData_0859A960: @ 0x0859A960
 	@ analyzed canonical ROM range 0x0859A960-0x0859A97F
+.globl gBattleTransitionAquaMagmaPalette
 gBattleTransitionAquaMagmaPalette: @ 0x0859A960
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	@ 16-color BGR555 palette loaded to slot 0xF0 by Aqua and Magma transitions
@@ -908,8 +901,6 @@ sTeamMagma_Tilemap: @ 0x0859B3E0
 	.error "sTeamMagma_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0859B6C4: battle_transition.s: Phase2_Regi_Func1
-	.globl gBattleTransitionData_0859B6C4
-gBattleTransitionData_0859B6C4: @ 0x0859B6C4
 	@ analyzed canonical ROM range 0x0859B6C4-0x0859BD63
 gBattleTransitionRegiIntroTiles: @ 0x0859B6C4
 	@ 4bpp tile data used as the BG charblock source by Phase2_Regi_Func1
@@ -921,35 +912,30 @@ gBattleTransitionRegisTiles:
 	.error "gBattleTransitionRegisTiles must be 0x6A0 bytes"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0859BD64: battle_transition.s: Phase2_Regice_Func2
-	.globl gBattleTransitionData_0859BD64
-gBattleTransitionData_0859BD64: @ 0x0859BD64
 	@ analyzed canonical ROM range 0x0859BD64-0x0859BD83
+.globl gBattleTransitionRegicePalette
 gBattleTransitionRegicePalette: @ 0x0859BD64
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	@ 16-color BGR555 palette loaded to slot 0xF0 by Phase2_Regice_Func2
 	@ Editable palette PNG: 1 row(s), 16 colors per row.
 	.incbin "build/graphics/semantic_palettes/battle_transitions/gBattleTransitionRegicePalette.gbapal"
 	@ pret/pokeemerald-jp direct xref for 0x0859BD84: battle_transition.s: Phase2_Registeel_Func2
-	.globl gBattleTransitionData_0859BD84
-gBattleTransitionData_0859BD84: @ 0x0859BD84
 	@ analyzed canonical ROM range 0x0859BD84-0x0859BDA3
+.globl gBattleTransitionRegisteelPalette
 gBattleTransitionRegisteelPalette: @ 0x0859BD84
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	@ 16-color BGR555 palette loaded to slot 0xF0 by Phase2_Registeel_Func2
 	@ Editable palette PNG: 1 row(s), 16 colors per row.
 	.incbin "build/graphics/semantic_palettes/battle_transitions/gBattleTransitionRegisteelPalette.gbapal"
 	@ pret/pokeemerald-jp direct xref for 0x0859BDA4: battle_transition.s: Phase2_Regirock_Func2
-	.globl gBattleTransitionData_0859BDA4
-gBattleTransitionData_0859BDA4: @ 0x0859BDA4
 	@ analyzed canonical ROM range 0x0859BDA4-0x0859BDC3
+.globl gBattleTransitionRegirockPalette
 gBattleTransitionRegirockPalette: @ 0x0859BDA4
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	@ 16-color BGR555 palette loaded to slot 0xF0 by Phase2_Regirock_Func2
 	@ Editable palette PNG: 1 row(s), 16 colors per row.
 	.incbin "build/graphics/semantic_palettes/battle_transitions/gBattleTransitionRegirockPalette.gbapal"
 	@ pret/pokeemerald-jp direct xref for 0x0859BDC4: battle_transition.s: Phase2_Regice_Func2
-	.globl gBattleTransitionData_0859BDC4
-gBattleTransitionData_0859BDC4: @ 0x0859BDC4
 	@ analyzed canonical ROM range 0x0859BDC4-0x0859C5C3
 	.globl gBattleTransitionRegiceTilemap
 gBattleTransitionRegiceTilemap: @ 0x0859BDC4
@@ -958,8 +944,6 @@ gBattleTransitionRegiceTiles: @ 0x0859BDC4
 	@ Phase2_Regice_Func2 copies the visible first 20 rows (0x500 bytes) to BG screenbase.
 	.include "graphics/battle_transitions/regi/regice.tilemap.inc"
 	@ pret/pokeemerald-jp direct xref for 0x0859C5C4: battle_transition.s: Phase2_Registeel_Func2
-	.globl gBattleTransitionData_0859C5C4
-gBattleTransitionData_0859C5C4: @ 0x0859C5C4
 	@ analyzed canonical ROM range 0x0859C5C4-0x0859CDC3
 	.globl gBattleTransitionRegisteelTilemap
 gBattleTransitionRegisteelTilemap: @ 0x0859C5C4
@@ -968,8 +952,6 @@ gBattleTransitionRegisteelTiles: @ 0x0859C5C4
 	@ Phase2_Registeel_Func2 copies the visible first 20 rows (0x500 bytes) to BG screenbase.
 	.include "graphics/battle_transitions/regi/registeel.tilemap.inc"
 	@ pret/pokeemerald-jp direct xref for 0x0859CDC4: battle_transition.s: Phase2_Regirock_Func2
-	.globl gBattleTransitionData_0859CDC4
-gBattleTransitionData_0859CDC4: @ 0x0859CDC4
 	@ analyzed canonical ROM range 0x0859CDC4-0x0859D5E3
 	.globl gBattleTransitionRegirockTilemap
 gBattleTransitionRegirockTilemap: @ 0x0859CDC4
@@ -983,9 +965,8 @@ gBattleTransitionRegirockTail_0859D5C4: @ 0x0859D5C4
 	.byte 0x00, 0x00, 0x00, 0x00, 0xFF, 0x7F, 0x0A, 0x00, 0x0C, 0x00, 0x0E, 0x00, 0x10, 0x00, 0x11, 0x00
 	.byte 0x13, 0x00, 0x15, 0x00, 0x17, 0x00, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0859D5E4: battle_transition.s: Phase2_Kyogre_Func3
-	.globl gBattleTransitionData_0859D5E4
-gBattleTransitionData_0859D5E4: @ 0x0859D5E4
 	@ analyzed canonical ROM range 0x0859D5E4-0x0859D8EA
+.globl gBattleTransitionKyogreTilesLz
 gBattleTransitionKyogreTilesLz: @ 0x0859D5E4
 	@ ANALYSIS: SEMANTIC_NUMERIC_BATTLE_TRANSITION_GRAPHICS
 	@ GBA LZ77-compressed 4bpp tile data decompressed by Phase2_Kyogre_Func3
