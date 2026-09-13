@@ -12149,7 +12149,7 @@ _081B5D2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5D34: .4byte gPartyMenuData_085E18C0
+_081B5D34: .4byte sSpriteTemplate_StatusIcons
 	thumb_func_end party_menu_status_condition_object
 
 	thumb_func_start party_menu_link_mon_status_condition_object
@@ -12187,7 +12187,7 @@ _081B5D74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5D7C: .4byte gPartyMenuData_085E18C0
+_081B5D7C: .4byte sSpriteTemplate_StatusIcons
 _081B5D80: .4byte gSprites
 	thumb_func_end party_menu_link_mon_status_condition_object
 

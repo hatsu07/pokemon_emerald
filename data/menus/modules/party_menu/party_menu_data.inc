@@ -446,6 +446,8 @@ gPartyMenuData_085E18B8: @ 0x085E18B8
 	.globl gPartyMenuData_085E18C0
 gPartyMenuData_085E18C0: @ 0x085E18C0
 	@ analyzed canonical ROM range 0x085E18C0-0x085E18D7
+	.globl sSpriteTemplate_StatusIcons
+sSpriteTemplate_StatusIcons: @ 0x085E18C0
 sSpriteTemplate_085E18C0: @ 0x085E18C0
 	rodata_sprite_template 0x04B2, 0x04B2, 0x085E1848, 0x085E1890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ Resolved pointer table; original ROM range 0x5E18D8..0x5E18F7.
