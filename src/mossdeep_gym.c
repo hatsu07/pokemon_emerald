@@ -19,7 +19,7 @@ struct MossdeepGymState
     u8 filler42[2];
 };
 
-#define GYM_STATE (*(struct MossdeepGymState **)0x0203CB1C)
+extern struct MossdeepGymState *GYM_STATE;
 
 extern void *AllocZeroed(u32 size);
 extern void Free(void *ptr);
@@ -69,7 +69,7 @@ struct MossdeepGymState
     u8 filler42[2];
 };
 
-#define GYM_STATE (*(struct MossdeepGymState **)0x0203CB1C)
+extern struct MossdeepGymState *GYM_STATE;
 
 void AddEventObject(u8 eventIndex, u8 turn)
 {
