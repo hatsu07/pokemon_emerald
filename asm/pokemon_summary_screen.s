@@ -815,7 +815,7 @@ _081BF974: .4byte 0x000040F0
 	bl LoadCompressedSpriteSheet
 	b _081BF9A6
 	.align 2, 0
-_081BF980: .4byte gPokemonSummaryScreenData_085ED548
+_081BF980: .4byte sPokemonSummaryStatusIconsSpriteSheet
 .LSummaryScreen_DecompressGraphics_Case10:
 	ldr r0, _081BF994
 	bl LoadCompressedSpritePalette
@@ -825,7 +825,7 @@ _081BF980: .4byte gPokemonSummaryScreenData_085ED548
 	adds r1, r1, r2
 	b _081BF9AE
 	.align 2, 0
-_081BF994: .4byte gPokemonSummaryScreenData_085ED550
+_081BF994: .4byte sPokemonSummaryStatusIconsSpritePalette
 _081BF998: .4byte sMonSummaryScreen
 _081BF99C: .4byte 0x000040F0
 .LSummaryScreen_DecompressGraphics_Case11:
@@ -9757,7 +9757,7 @@ _081C41D6:
 	bx r0
 	.align 2, 0
 _081C41DC: .4byte 0x7533
-_081C41E0: .4byte gPokemonSummaryScreenData_085ED570
+_081C41E0: .4byte sPokemonSummaryMarkingsPalette
 _081C41E4: .4byte sMonSummaryScreen
 	thumb_func_end CreateMonMarkingsSprite
 
@@ -9881,7 +9881,7 @@ _081C42AE:
 	.align 2, 0
 _081C42E0: .4byte sMonSummaryScreen
 _081C42E4: .4byte 0x000040D5
-_081C42E8: .4byte gPokemonSummaryScreenData_085ED558
+_081C42E8: .4byte sPokemonSummaryStatusConditionSpriteTemplate
 _081C42EC: .4byte gSprites
 _081C42F0:
 	movs r0, #2

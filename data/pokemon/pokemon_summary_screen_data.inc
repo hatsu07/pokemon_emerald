@@ -64,33 +64,33 @@ sPokemonSummaryMoveSelectorSpriteTemplate: @ 0x085ED4D4
 	.byte 0x04, 0xD5, 0x5E, 0x08, 0x0C, 0xD5, 0x5E, 0x08, 0x14, 0xD5, 0x5E, 0x08, 0x1C, 0xD5, 0x5E, 0x08
 	.byte 0x24, 0xD5, 0x5E, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x085ED548: pokemon_summary_screen.s: SummaryScreen_DecompressGraphics
-	.globl gPokemonSummaryScreenData_085ED548
-gPokemonSummaryScreenData_085ED548: @ 0x085ED548
+	.globl sPokemonSummaryStatusIconsSpriteSheet
+sPokemonSummaryStatusIconsSpriteSheet: @ 0x085ED548
 	@ analyzed canonical ROM range 0x085ED548-0x085ED54F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085ED548 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gStatusGfx_Icons
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED54C parent=gPokemonSummaryScreenData_085ED548 sheetSize=0x380 tag=0x7531
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085ED54C parent=sPokemonSummaryStatusIconsSpriteSheet sheetSize=0x380 tag=0x7531
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED54C size=0x4
 	.2byte 0x380, 0x7531 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x085ED550: pokemon_summary_screen.s: SummaryScreen_DecompressGraphics
-	.globl gPokemonSummaryScreenData_085ED550
-gPokemonSummaryScreenData_085ED550: @ 0x085ED550
+	.globl sPokemonSummaryStatusIconsSpritePalette
+sPokemonSummaryStatusIconsSpritePalette: @ 0x085ED550
 	@ analyzed canonical ROM range 0x085ED550-0x085ED557
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085ED550 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gStatusPal_Icons
-	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085ED554 parent=gPokemonSummaryScreenData_085ED550 tag=0x7531 padding=0
+	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085ED554 parent=sPokemonSummaryStatusIconsSpritePalette tag=0x7531 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085ED554 size=0x4
 	.2byte 0x7531, 0 @ tag, padding
 	@ pret/pokeemerald-jp direct xref for 0x085ED558: pokemon_summary_screen.s: CreateSetStatusSprite
-	.globl gPokemonSummaryScreenData_085ED558
-gPokemonSummaryScreenData_085ED558: @ 0x085ED558
+	.globl sPokemonSummaryStatusConditionSpriteTemplate
+sPokemonSummaryStatusConditionSpriteTemplate: @ 0x085ED558
 	@ analyzed canonical ROM range 0x085ED558-0x085ED56F
 	rodata_sprite_template 0x7531, 0x7531, 0x085ED4EC, 0x085ED52C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085ED570: pokemon_summary_screen.s: CreateMonMarkingsSprite
-	.globl gPokemonSummaryScreenData_085ED570
-gPokemonSummaryScreenData_085ED570: @ 0x085ED570
+	.globl sPokemonSummaryMarkingsPalette
+sPokemonSummaryMarkingsPalette: @ 0x085ED570
 	@ analyzed canonical ROM range 0x085ED570-0x085ED58F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
