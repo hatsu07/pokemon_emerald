@@ -1,6 +1,4 @@
 	@ pret/pokeemerald-jp direct xref for 0x08D8A918: intro.s: Task_IntroLoadKyogreScene
-	.globl gIntroData_08D8A918
-gIntroData_08D8A918:
 	.globl gIntroKyogreBg_Tilemap
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/kyogre_bg.tilemap.u16: compressed=0x11E, decompressed=0x800
 gIntroKyogreBg_Tilemap:
@@ -10,8 +8,6 @@ gIntroKyogreBg_Tilemap:
 	.error "gIntroKyogreBg_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D8AA38: intro.s: Task_IntroLoadClouds1
-	.globl gIntroData_08D8AA38
-gIntroData_08D8AA38:
 	.globl gIntroClouds_Gfx
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/clouds.png: compressed=0x729, decompressed=0x2000
 gIntroClouds_Gfx:
@@ -21,8 +17,6 @@ gIntroClouds_Gfx:
 	.error "gIntroClouds_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D8B164: intro.s: Task_IntroLoadClouds2
-	.globl gIntroData_08D8B164
-gIntroData_08D8B164:
 	.globl gIntroCloudsLeft_Tilemap
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/clouds_left.tilemap.u16: compressed=0x2BE, decompressed=0x1000
 gIntroCloudsLeft_Tilemap:
@@ -32,8 +26,6 @@ gIntroCloudsLeft_Tilemap:
 	.error "gIntroCloudsLeft_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D8B424: intro.s: Task_IntroLoadClouds2
-	.globl gIntroData_08D8B424
-gIntroData_08D8B424:
 	.globl gIntroCloudsRight_Tilemap
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/clouds_right.tilemap.u16: compressed=0x2A6, decompressed=0x1000
 gIntroCloudsRight_Tilemap:
@@ -58,8 +50,6 @@ gIntroLightning_Gfx: @ 0x08D8B7F0
 	.byte 0x32, 0x32, 0xD6, 0x3A, 0x5A, 0x43, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D8BA58: intro.s: Task_IntroLoadRayquazaLightningScene
-	.globl gIntroData_08D8BA58
-gIntroData_08D8BA58:
 	.globl gIntroRayquaza_Gfx
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/rayquaza.png: compressed=0x6F6, decompressed=0x2000
 gIntroRayquaza_Gfx:
@@ -84,8 +74,6 @@ gLz77Asset_08D8C5A8: @ 0x08D8C5A8
 	.incbin "build/assets/lz77_raw/08D8C5A8.bin.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D8C81C: intro.s: Task_IntroLoadRayquazaLightningScene
-	.globl gIntroData_08D8C81C
-gIntroData_08D8C81C:
 	.globl gIntroRayquazaClouds_Gfx
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/rayquaza_clouds.png: compressed=0x48F, decompressed=0x2000
 gIntroRayquazaClouds_Gfx:

@@ -13,7 +13,7 @@
 .globl gIntroSparkle_Gfx
 
 .globl gIntroLightning_Pal
-.set gIntroLightning_Pal, gIntroData_08D8BA58 - 0x20
+.set gIntroLightning_Pal, gIntroRayquaza_Gfx - 0x20
 
 .globl gIntroVolbeat_Pal
 .set gIntroVolbeat_Pal, gIntroCreditsFlygonPalette - 0x60
