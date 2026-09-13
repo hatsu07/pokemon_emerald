@@ -2683,7 +2683,7 @@ HallOfFame_PrintMonInfo:
 	.align 2, 0
 _08174904: .4byte 0x000001FF
 _08174908: .4byte sHallOfFameMonInfoTextColors
-_0817490C: .4byte gHallOfFameData_085C934B
+_0817490C: .4byte gText_HofNumberLabel
 _08174910: .4byte 0x0000FFFF
 _08174914:
 	add r3, sp, #0xc
@@ -2975,7 +2975,7 @@ _08174B58:
 	bx r0
 	.align 2, 0
 _08174B60: .4byte sHallOfFameMonInfoTextColors
-_08174B64: .4byte gHallOfFameData_085C934F
+_08174B64: .4byte gText_HofLevelAndIdLabels
 _08174B68: .4byte gStringVar1
 _08174B6C: .4byte gText_IDNumber
 _08174B70: .4byte gText_Slash

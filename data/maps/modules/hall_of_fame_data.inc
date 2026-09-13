@@ -74,8 +74,7 @@ gText_LeagueChamp: @ 0x085C9337
 	.endif
 	.space 0x1, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085C934B: hall_of_fame.s: HallOfFame_PrintMonInfo
-	.globl gHallOfFameData_085C934B
-gHallOfFameData_085C934B: @ 0x085C934B
+	.globl gText_HofNumberLabel
 	@ analyzed canonical ROM range 0x085C934B-0x085C934E
 gText_HofNumberLabel: @ 0x085C934B
 	.string "No,{EOS}"
@@ -83,8 +82,7 @@ gText_HofNumberLabel: @ 0x085C934B
 	.error "gText_HofNumberLabel must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085C934F: hall_of_fame.s: HallOfFame_PrintMonInfo
-	.globl gHallOfFameData_085C934F
-gHallOfFameData_085C934F: @ 0x085C934F
+	.globl gText_HofLevelAndIdLabels
 	@ analyzed canonical ROM range 0x085C934F-0x085C9358
 gText_HofLevelAndIdLabels: @ 0x085C934F
 	.string "Lv{EOS}IDNo,/{EOS}"
