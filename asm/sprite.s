@@ -108,7 +108,7 @@ BuildOamBuffer: @ 0x08006724
 	.align 2, 0
 _08006764: .4byte 0x03002360
 _08006768: .4byte 0x00000439
-_0800676C: .4byte 0x020217B0
+_0800676C: .4byte sShouldProcessSpriteCopyRequests
 	thumb_func_end BuildOamBuffer
 
 	thumb_func_start UpdateOamCoords
@@ -244,7 +244,7 @@ _0800683C:
 	bx r0
 	.align 2, 0
 _0800686C: .4byte 0x020205AC
-_08006870: .4byte 0x020216F0
+_08006870: .4byte sSpritePriorities
 	thumb_func_end BuildSpritePriorities
 
 	thumb_func_start SortSprites
@@ -357,11 +357,11 @@ _08006928:
 	bne _08006A0E
 	b _08006A06
 	.align 2, 0
-_0800693C: .4byte 0x02021770
+_0800693C: .4byte sSortedSpriteIds
 _08006940: .4byte 0xFFFFFF00
 _08006944: .4byte 0xC0000300
 _08006948: .4byte 0x020205AC
-_0800694C: .4byte 0x020216F0
+_0800694C: .4byte sSpritePriorities
 _08006950:
 	mov r1, sl
 	adds r3, r5, r1
@@ -484,7 +484,7 @@ _08006A1C:
 	bx r0
 	.align 2, 0
 _08006A2C: .4byte 0x020205AC
-_08006A30: .4byte 0x020216F0
+_08006A30: .4byte sSpritePriorities
 	thumb_func_end SortSprites
 
 	thumb_func_start CopyMatricesToOamBuffer
@@ -595,7 +595,7 @@ _08006AF0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006AF8: .4byte 0x02021770
+_08006AF8: .4byte sSortedSpriteIds
 _08006AFC: .4byte 0x020205AC
 _08006B00: .4byte 0x02021AB4
 _08006B04: .4byte 0x03002398
@@ -1051,7 +1051,7 @@ _08006E5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006E64: .4byte 0x02021AB8
+_08006E64: .4byte sSpriteTileAllocBitmap
 	thumb_func_end DestroySprite
 
 	thumb_func_start ResetOamRange
@@ -1142,9 +1142,9 @@ _08006EE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006F04: .4byte 0x020217B0
-_08006F08: .4byte 0x020217B1
-_08006F0C: .4byte 0x020217B4
+_08006F04: .4byte sShouldProcessSpriteCopyRequests
+_08006F08: .4byte sSpriteCopyRequestCount
+_08006F0C: .4byte sSpriteCopyRequests
 	thumb_func_end ClearSpriteCopyRequests
 
 	thumb_func_start ResetOamMatrices
@@ -1283,7 +1283,7 @@ _08006FF2:
 	.align 2, 0
 _08006FF8: .4byte 0x02021AB6
 _08006FFC: .4byte 0x000003FF
-_08007000: .4byte 0x02021AB8
+_08007000: .4byte sSpriteTileAllocBitmap
 _08007004:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1395,7 +1395,7 @@ _080070BC:
 	bx r1
 	.align 2, 0
 _080070C8: .4byte 0x02021AB6
-_080070CC: .4byte 0x02021AB8
+_080070CC: .4byte sSpriteTileAllocBitmap
 	thumb_func_end AllocSpriteTiles
 
 	thumb_func_start SpriteTileAllocBitmapOp
@@ -1427,7 +1427,7 @@ SpriteTileAllocBitmapOp: @ 0x080070D0
 	strb r2, [r0]
 	b _08007134
 	.align 2, 0
-_08007104: .4byte 0x02021AB8
+_08007104: .4byte sSpriteTileAllocBitmap
 _08007108:
 	cmp r1, #1
 	bne _08007124
@@ -1441,7 +1441,7 @@ _08007108:
 	strb r2, [r0]
 	b _08007134
 	.align 2, 0
-_08007120: .4byte 0x02021AB8
+_08007120: .4byte sSpriteTileAllocBitmap
 _08007124:
 	movs r0, #0x80
 	lsls r0, r0, #0x11
@@ -1457,7 +1457,7 @@ _08007134:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800713C: .4byte 0x02021AB8
+_0800713C: .4byte sSpriteTileAllocBitmap
 	thumb_func_end SpriteTileAllocBitmapOp
 
 	thumb_func_start SpriteCallbackDummy
@@ -1510,9 +1510,9 @@ _0800718C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08007194: .4byte 0x020217B0
-_08007198: .4byte 0x020217B1
-_0800719C: .4byte 0x020217B4
+_08007194: .4byte sShouldProcessSpriteCopyRequests
+_08007198: .4byte sSpriteCopyRequestCount
+_0800719C: .4byte sSpriteCopyRequests
 	thumb_func_end ProcessSpriteCopyRequests
 
 	thumb_func_start RequestSpriteFrameImageCopy
@@ -1562,8 +1562,8 @@ _080071F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080071F8: .4byte 0x020217B1
-_080071FC: .4byte 0x020217B4
+_080071F8: .4byte sSpriteCopyRequestCount
+_080071FC: .4byte sSpriteCopyRequests
 _08007200: .4byte 0x06010000
 	thumb_func_end RequestSpriteFrameImageCopy
 
@@ -1606,8 +1606,8 @@ _08007244:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800724C: .4byte 0x020217B1
-_08007250: .4byte 0x020217B4
+_0800724C: .4byte sSpriteCopyRequestCount
+_08007250: .4byte sSpriteCopyRequests
 	thumb_func_end RequestSpriteCopy
 
 	thumb_func_start CopyFromSprites
@@ -1685,7 +1685,7 @@ _080072A8:
 	bx r0
 	.align 2, 0
 _080072D8: .4byte 0x020205AC
-_080072DC: .4byte 0x02021770
+_080072DC: .4byte sSortedSpriteIds
 	thumb_func_end ResetAllSprites
 
 	thumb_func_start FreeSpriteTiles
@@ -3910,7 +3910,7 @@ _080082DE:
 	.align 2, 0
 _080082E8: .4byte 0x03000A70
 _080082EC: .4byte 0x030009F0
-_080082F0: .4byte 0x02021AB8
+_080082F0: .4byte sSpriteTileAllocBitmap
 _080082F4: .4byte 0x0000FFFF
 	thumb_func_end FreeSpriteTilesByTag
 
