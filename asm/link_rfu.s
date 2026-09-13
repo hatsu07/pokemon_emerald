@@ -4470,7 +4470,7 @@ _0800DADC: .4byte sWirelessStatusIndicatorSpriteTemplate
 _0800DAE0: .4byte 0x020205AC
 _0800DAE4: .4byte 0x00001234
 _0800DAE8: .4byte sWirelessStatusIndicatorSpriteSheet
-_0800DAEC: .4byte 0x020227C8
+_0800DAEC: .4byte sWirelessStatusIndicatorSpriteId
 _0800DAF0:
 	ldr r0, _0800DB3C
 	adds r1, r3, #0
@@ -4511,7 +4511,7 @@ _0800DB36:
 	bx r0
 	.align 2, 0
 _0800DB3C: .4byte sWirelessStatusIndicatorSpriteTemplate
-_0800DB40: .4byte 0x020227C8
+_0800DB40: .4byte sWirelessStatusIndicatorSpriteId
 _0800DB44: .4byte 0x020205AC
 _0800DB48: .4byte 0x00001234
 _0800DB4C: .4byte sWirelessStatusIndicatorSpriteSheet
@@ -4558,7 +4558,7 @@ _0800DB96:
 	bx r0
 	.align 2, 0
 _0800DB9C: .4byte 0x020205AC
-_0800DBA0: .4byte 0x020227C8
+_0800DBA0: .4byte sWirelessStatusIndicatorSpriteId
 _0800DBA4: .4byte 0x00001234
 _0800DBA8: .4byte 0x03002360
 _0800DBAC: .4byte gDummyOamData
@@ -4590,7 +4590,7 @@ _0800DBCC:
 _0800DBE0: .4byte sWirelessStatusIndicatorSpriteSheet
 _0800DBE4: .4byte 0xFFFF0000
 _0800DBE8: .4byte sWirelessStatusIndicatorSpritePalette
-_0800DBEC: .4byte 0x020227C8
+_0800DBEC: .4byte sWirelessStatusIndicatorSpriteId
 	thumb_func_end LoadWirelessStatusIndicatorSpriteGfx
 
 	thumb_func_start GetParentSignalStrength
@@ -4684,7 +4684,7 @@ _0800DC68:
 	mov r8, r1
 	b _0800DCB2
 	.align 2, 0
-_0800DC84: .4byte 0x020227C8
+_0800DC84: .4byte sWirelessStatusIndicatorSpriteId
 _0800DC88: .4byte 0x020205AC
 _0800DC8C: .4byte 0x00001234
 _0800DC90: .4byte 0x03007630

@@ -2384,7 +2384,7 @@ _080F737C:
 	.align 2, 0
 _080F7384: .4byte gLinkContestFlags
 _080F7388: .4byte 0x020205AC
-_080F738C: .4byte 0x020227C8
+_080F738C: .4byte sWirelessStatusIndicatorSpriteId
 _080F7390: .4byte sContestResultsWirelessIndicatorWindowSpriteSheet
 _080F7394: .4byte 0x06010000
 _080F7398: .4byte sContestResultsWirelessIndicatorWindowSpriteTemplate
