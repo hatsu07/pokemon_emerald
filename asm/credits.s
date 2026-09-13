@@ -613,7 +613,7 @@ _081758BC: .4byte 0x030030BC
 _081758C0: .4byte gBirchBagGrass_Gfx
 _081758C4: .4byte gBirchGrassTilemap
 _081758C8: .4byte 0x06003800
-_081758CC: .4byte 0x0858F812
+_081758CC: .4byte gBirchBagGrass_Pal + 0x2
 _081758D0: .4byte gDecompressionBuffer
 _081758D4: .4byte 0x000007FF
 _081758D8: .4byte sCreditsBgTilemapBufferB
