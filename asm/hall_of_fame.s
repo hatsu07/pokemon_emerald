@@ -3359,8 +3359,8 @@ LoadHofGfx:
 	bx r0
 	.align 2, 0
 _08174EA4: .4byte gReservedSpritePaletteCount
-_08174EA8: .4byte gHallOfFameData_085C6450
-_08174EAC: .4byte gHallOfFameData_085C6460
+_08174EA8: .4byte sHallOfFameSpriteSheet_Confetti
+_08174EAC: .4byte sHallOfFameSpritePalette_Confetti
 	thumb_func_end LoadHofGfx
 
 	thumb_func_start InitHofBgs
@@ -3706,7 +3706,7 @@ CreateHofConfettiSprite:
 	movs r0, #0
 	b _0817517A
 	.align 2, 0
-_08175170: .4byte gHallOfFameData_085C658C
+_08175170: .4byte sHallOfFameSpriteTemplate_Confetti
 _08175174: .4byte gSprites
 _08175178:
 	movs r0, #1
@@ -3892,8 +3892,8 @@ _081752BC:
 _081752D0: .4byte gSpecialVar_0x8004
 _081752D4: .4byte gSpecialVar_0x8005
 _081752D8: .4byte 0x0000FFFF
-_081752DC: .4byte gHallOfFameData_085C6450
-_081752E0: .4byte gHallOfFameData_085C6460
+_081752DC: .4byte sHallOfFameSpriteSheet_Confetti
+_081752E0: .4byte sHallOfFameSpritePalette_Confetti
 _081752E4:
 	ldrh r0, [r6, #2]
 	cmp r0, #0
@@ -3970,7 +3970,7 @@ _0817537C:
 	strh r0, [r6, #2]
 	b _081753B4
 	.align 2, 0
-_0817538C: .4byte gHallOfFameData_085C64B8
+_0817538C: .4byte sHallOfFameOamData_Confetti
 _08175390: .4byte 0x000003E9
 _08175394: .4byte UpdateDomeConfetti
 _08175398:

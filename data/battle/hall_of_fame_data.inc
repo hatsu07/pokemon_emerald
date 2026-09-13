@@ -27,15 +27,15 @@ sHallOfFamePlayerInfoTextColors: @ 0x085C6448
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0200, 0x0003, 0x0504, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C6450: hall_of_fame.s: LoadHofGfx, Task_DoDomeConfetti
-	.globl gHallOfFameData_085C6450
-gHallOfFameData_085C6450: @ 0x085C6450
+	.globl sHallOfFameSpriteSheet_Confetti
+sHallOfFameSpriteSheet_Confetti: @ 0x085C6450
 	@ analyzed canonical ROM range 0x085C6450-0x085C645F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0xD4CC, 0x08C2, 0x0220, 0x03E9, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C6460: hall_of_fame.s: LoadHofGfx, Task_DoDomeConfetti
-	.globl gHallOfFameData_085C6460
-gHallOfFameData_085C6460: @ 0x085C6460
+	.globl sHallOfFameSpritePalette_Confetti
+sHallOfFameSpritePalette_Confetti: @ 0x085C6460
 	@ analyzed canonical ROM range 0x085C6460-0x085C646F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
@@ -65,9 +65,9 @@ gHallOfFameData_085C64A0: @ 0x085C64A0
 	.2byte 0x0078, 0x00EA, 0x0078, 0x0040, 0x0146, 0x00F4, 0x0038, 0x0040
 	.2byte 0xFFAA, 0x00F4, 0x00B8, 0x0040
 	@ pret/pokeemerald-jp direct xref for 0x085C64B8: hall_of_fame.s: Task_DoDomeConfetti
-	.globl gHallOfFameData_085C64B8
-gHallOfFameData_085C64B8:
-	.globl gHallOfFameData_085C64B8
+	.globl sHallOfFameOamData_Confetti
+sHallOfFameOamData_Confetti:
+	.globl sHallOfFameOamData_Confetti
 	@ analyzed canonical ROM range 0x085C64B8-0x085C658B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xD4 entries=106
@@ -86,10 +86,10 @@ gHallOfFameData_085C64B8:
 	.2byte 0x6520, 0x085C, 0x6528, 0x085C, 0x6530, 0x085C, 0x6538, 0x085C
 	.2byte 0x6540, 0x085C
 	@ pret/pokeemerald-jp direct xref for 0x085C658C: hall_of_fame.s: CreateHofConfettiSprite
-	.globl gHallOfFameData_085C658C
-gHallOfFameData_085C658C: @ 0x085C658C
+	.globl sHallOfFameSpriteTemplate_Confetti
+sHallOfFameSpriteTemplate_Confetti: @ 0x085C658C
 	@ analyzed canonical ROM range 0x085C658C-0x085C65A3
-	rodata_sprite_template 0x03E9, 0x03E9, gHallOfFameData_085C64B8, 0x085C6548, 0, gDummySpriteAffineAnimTable, SpriteCB_HofConfetti
+	rodata_sprite_template 0x03E9, 0x03E9, sHallOfFameOamData_Confetti, 0x085C6548, 0, gDummySpriteAffineAnimTable, SpriteCB_HofConfetti
 	@ pret/pokeemerald-jp direct xref for 0x085C65A4: hall_of_fame.s: ClearVramOamPltt_LoadHofPal
 	.globl gHallOfFameData_085C65A4
 gHallOfFameData_085C65A4: @ 0x085C65A4
