@@ -474,7 +474,7 @@ _08195D5C:
 	adds r0, r4, #0
 	b _08195DE0
 	.align 2, 0
-_08195D80: .4byte gMatchCallData_085D74E8
+_08195D80: .4byte sMatchCallWindow_Gfx
 _08195D84: .4byte 0xFFFF0000
 _08195D88:
 	ldr r1, _08195DC4
@@ -505,8 +505,8 @@ _08195D88:
 	.align 2, 0
 _08195DC4: .4byte sPokenavIcon_Gfx
 _08195DC8: .4byte 0x279
-_08195DCC: .4byte gMatchCallData_085D74C8
-_08195DD0: .4byte gMatchCallData_085D75E8
+_08195DCC: .4byte sMatchCallWindow_Pal
+_08195DD0: .4byte sPokenavIcon_Pal
 _08195DD4: .4byte 0xFFFFE000
 _08195DD8:
 	ldrb r0, [r5, #4]
@@ -2629,8 +2629,8 @@ MatchCall_LoadWindowTilesAndPalette:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196DB0: .4byte gMatchCallData_085D74E8
-_08196DB4: .4byte gMatchCallData_085D74C8
+_08196DB0: .4byte sMatchCallWindow_Gfx
+_08196DB4: .4byte sMatchCallWindow_Pal
 	thumb_func_end MatchCall_LoadWindowTilesAndPalette
 
 	thumb_func_start MatchCall_DrawTextBoxBorder
