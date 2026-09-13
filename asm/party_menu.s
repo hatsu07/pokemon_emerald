@@ -12270,7 +12270,7 @@ LoadPartyMenuAilmentGfx:
 	bx r0
 	.align 2, 0
 _081B5E14: .4byte sSpriteSheet_StatusIcons
-_081B5E18: .4byte gPartyMenuData_085E18B8
+_081B5E18: .4byte sSpritePalette_StatusIcons
 	thumb_func_end LoadPartyMenuAilmentGfx
 
 	thumb_func_start CB2_ShowPartyMenuForItemUse

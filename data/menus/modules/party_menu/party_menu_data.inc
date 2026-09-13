@@ -455,13 +455,13 @@ sSpriteSheet_StatusIcons: @ 0x085E18B0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E18B4 size=0x4
 	.2byte 0x400, 0x4B2 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x085E18B8: party_menu.s: LoadPartyMenuAilmentGfx
-	.globl gPartyMenuData_085E18B8
-gPartyMenuData_085E18B8: @ 0x085E18B8
+	.globl sSpritePalette_StatusIcons
+sSpritePalette_StatusIcons: @ 0x085E18B8
 	@ analyzed canonical ROM range 0x085E18B8-0x085E18BF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E18B8 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gStatusPal_Icons
-	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085E18BC parent=gPartyMenuData_085E18B8 tag=0x4B2 padding=0
+	@ ANALYSIS: COMPRESSED_SPRITE_PALETTE_META size=0x4 addr=0x085E18BC parent=sSpritePalette_StatusIcons tag=0x4B2 padding=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E18BC size=0x4
 	.2byte 0x4B2, 0 @ tag, padding
 	@ pret/pokeemerald-jp direct xref for 0x085E18C0: party_menu.s: party_menu_link_mon_status_condition_object, party_menu_status_condition_object
