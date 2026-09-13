@@ -456,7 +456,7 @@ LoadMatchCallWindowGfx:
 	b _08195DE0
 	.align 2, 0
 _08195D54: .4byte sTaskWork1
-_08195D58: .4byte gMatchCallData_085D7A14
+_08195D58: .4byte sMatchCallTextWindow
 _08195D5C:
 	ldr r1, _08195D80
 	movs r2, #0x80
@@ -1601,7 +1601,7 @@ _0819661A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196628: .4byte gMatchCallData_085D7A1C
+_08196628: .4byte sMatchCallTextStringVars
 	thumb_func_end PopulateMatchCallStringVars
 
 	thumb_func_start PopulateMatchCallStringVar
@@ -1616,7 +1616,7 @@ PopulateMatchCallStringVar:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196640: .4byte gMatchCallData_085D7A28
+_08196640: .4byte sPopulateMatchCallStringVarFuncs
 	thumb_func_end PopulateMatchCallStringVar
 
 	thumb_func_start PopulateTrainerName
@@ -1645,7 +1645,7 @@ _0819665A:
 	b _0819668C
 	.align 2, 0
 _08196670: .4byte gMatchCallTrainers
-_08196674: .4byte gMatchCallData_085D7A54
+_08196674: .4byte sMultiTrainerMatchCallTexts
 _08196678:
 	adds r1, #8
 	adds r3, #1

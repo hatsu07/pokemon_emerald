@@ -18,15 +18,15 @@ sMatchCallTaskFuncs: @ 0x085D79F4
 	.4byte MatchCall_SlideWindowOut
 	.4byte MatchCall_EndCall
 	@ pret/pokeemerald-jp direct xref for 0x085D7A14: match_call.s: LoadMatchCallWindowGfx
-	.globl gMatchCallData_085D7A14
-gMatchCallData_085D7A14: @ 0x085D7A14
+	.globl sMatchCallTextWindow
+sMatchCallTextWindow: @ 0x085D7A14
 	@ analyzed canonical ROM range 0x085D7A14-0x085D7A1B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C0F, 0x0F04, 0x0200
 	@ pret/pokeemerald-jp direct xref for 0x085D7A1C: match_call.s: PopulateMatchCallStringVars
-	.globl gMatchCallData_085D7A1C
-gMatchCallData_085D7A1C: @ 0x085D7A1C
+	.globl sMatchCallTextStringVars
+sMatchCallTextStringVars: @ 0x085D7A1C
 	@ analyzed canonical ROM range 0x085D7A1C-0x085D7A27
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085D7A1C size=0x4 source=v54_multi_pointer
@@ -36,11 +36,10 @@ gMatchCallData_085D7A1C: @ 0x085D7A1C
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085D7A24 size=0x4 source=v54_multi_pointer
 	.4byte gStringVar3
 	@ pret/pokeemerald-jp direct xref for 0x085D7A28: match_call.s: PopulateMatchCallStringVar
-	.globl gMatchCallData_085D7A28
-gMatchCallData_085D7A28: @ 0x085D7A28
 	@ confirmed contiguous ROM pointer table: 6 entries from this address
 	@ analyzed canonical ROM range 0x085D7A28-0x085D7A53
 	@ semantic recovery: rodata; byte-verified against linked ROM
+	.globl sPopulateMatchCallStringVarFuncs
 sPopulateMatchCallStringVarFuncs: @ 0x085D7A28
 	@ proven function-pointer table
 	.4byte PopulateTrainerName
@@ -49,17 +48,35 @@ sPopulateMatchCallStringVarFuncs: @ 0x085D7A28
 	.4byte PopulateSpeciesFromTrainerParty
 	.4byte PopulateBattleFrontierFacilityName
 	.4byte PopulateBattleFrontierStreak
-	.byte 0x65, 0x62, 0xFF, 0x58, 0x70, 0xFF, 0x8A, 0x7E, 0xFF, 0x5A, 0x53, 0xFF, 0x6F, 0x78, 0xFF, 0x70
-	.byte 0x6E, 0xFF, 0x00, 0x00
+sMatchCallMultiTrainerName_Kira: @ 0x085D7A40
+	.byte 0x65, 0x62, 0xFF
+sMatchCallMultiTrainerName_Amy: @ 0x085D7A43
+	.byte 0x58, 0x70, 0xFF
+sMatchCallMultiTrainerName_John: @ 0x085D7A46
+	.byte 0x8A, 0x7E, 0xFF
+sMatchCallMultiTrainerName_Roy: @ 0x085D7A49
+	.byte 0x5A, 0x53, 0xFF
+sMatchCallMultiTrainerName_Gabby: @ 0x085D7A4C
+	.byte 0x6F, 0x78, 0xFF
+sMatchCallMultiTrainerName_Anna: @ 0x085D7A4F
+	.byte 0x70, 0x6E, 0xFF
+	.byte 0x00, 0x00 @ alignment
 	@ pret/pokeemerald-jp direct xref for 0x085D7A54: match_call.s: PopulateTrainerName
-	.globl gMatchCallData_085D7A54
-gMatchCallData_085D7A54: @ 0x085D7A54
-	@ analyzed canonical ROM range 0x085D7A54-0x085D7A83
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x30 bytes=48
-	.byte 0x82, 0x02, 0x00, 0x00, 0x40, 0x7A, 0x5D, 0x08, 0xE1, 0x01, 0x00, 0x00, 0x43, 0x7A, 0x5D, 0x08
-	.byte 0xA9, 0x02, 0x00, 0x00, 0x46, 0x7A, 0x5D, 0x08, 0xAF, 0x02, 0x00, 0x00, 0x49, 0x7A, 0x5D, 0x08
-	.byte 0x33, 0x00, 0x00, 0x00, 0x4C, 0x7A, 0x5D, 0x08, 0x1F, 0x01, 0x00, 0x00, 0x4F, 0x7A, 0x5D, 0x08
+	.globl sMultiTrainerMatchCallTexts
+sMultiTrainerMatchCallTexts: @ 0x085D7A54
+	@ struct MultiTrainerMatchCallText[6], JP ROM layout
+	.2byte 0x0282, 0x0000 @ trainerId, alignment
+	.4byte sMatchCallMultiTrainerName_Kira
+	.2byte 0x01E1, 0x0000 @ trainerId, alignment
+	.4byte sMatchCallMultiTrainerName_Amy
+	.2byte 0x02A9, 0x0000 @ trainerId, alignment
+	.4byte sMatchCallMultiTrainerName_John
+	.2byte 0x02AF, 0x0000 @ trainerId, alignment
+	.4byte sMatchCallMultiTrainerName_Roy
+	.2byte 0x0033, 0x0000 @ trainerId, alignment
+	.4byte sMatchCallMultiTrainerName_Gabby
+	.2byte 0x011F, 0x0000 @ trainerId, alignment
+	.4byte sMatchCallMultiTrainerName_Anna
     .globl sBattleFrontierFacilityNames
 sBattleFrontierFacilityNames: @ 0x085D7A84
 	.4byte gStdString_BattleTower
