@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085C67AC: credits.s: InitCreditsBgsAndWindows
-	.globl gCreditsData_085C67AC
-gCreditsData_085C67AC: @ 0x085C67AC
+	.globl sCreditsPalette
+sCreditsPalette: @ 0x085C67AC
 	@ analyzed canonical ROM range 0x085C67AC-0x085C682B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x80 entries=64
@@ -21,36 +21,36 @@ sCreditsCopyrightEnd_Gfx: @ 0x085C682C
 	.error "sCreditsCopyrightEnd_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085C6C68: credits.s: DrawTheEnd
-	.globl gCreditsData_085C6C68
-gCreditsData_085C6C68: @ 0x085C6C68
+	.globl sCreditsTheEndLetterMap_T
+sCreditsTheEndLetterMap_T: @ 0x085C6C68
 	@ analyzed canonical ROM range 0x085C6C68-0x085C6C76
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xF bytes=15
 	.byte 0x00, 0x01, 0x00, 0xFF, 0x01, 0xFF, 0xFF, 0x01, 0xFF, 0xFF, 0x01, 0xFF, 0xFF, 0x01, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085C6C77: credits.s: DrawTheEnd
-	.globl gCreditsData_085C6C77
-gCreditsData_085C6C77: @ 0x085C6C77
+	.globl sCreditsTheEndLetterMap_H
+sCreditsTheEndLetterMap_H: @ 0x085C6C77
 	@ analyzed canonical ROM range 0x085C6C77-0x085C6C85
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xF bytes=15
 	.byte 0x01, 0xFF, 0x01, 0x01, 0xFF, 0x01, 0x01, 0x02, 0x01, 0x01, 0xFF, 0x01, 0x01, 0xFF, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x085C6C86: credits.s: DrawTheEnd
-	.globl gCreditsData_085C6C86
-gCreditsData_085C6C86: @ 0x085C6C86
+	.globl sCreditsTheEndLetterMap_E
+sCreditsTheEndLetterMap_E: @ 0x085C6C86
 	@ analyzed canonical ROM range 0x085C6C86-0x085C6C94
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xF bytes=15
 	.byte 0x01, 0x00, 0x00, 0x01, 0xFF, 0xFF, 0x01, 0x02, 0x02, 0x01, 0xFF, 0xFF, 0x01, 0x80, 0x80
 	@ pret/pokeemerald-jp direct xref for 0x085C6C95: credits.s: DrawTheEnd
-	.globl gCreditsData_085C6C95
-gCreditsData_085C6C95: @ 0x085C6C95
+	.globl sCreditsTheEndLetterMap_N
+sCreditsTheEndLetterMap_N: @ 0x085C6C95
 	@ analyzed canonical ROM range 0x085C6C95-0x085C6CA3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xF bytes=15
 	.byte 0x01, 0x03, 0x01, 0x01, 0x04, 0x01, 0x01, 0x05, 0x01, 0x01, 0xC4, 0x01, 0x01, 0xC3, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x085C6CA4: credits.s: DrawTheEnd
-	.globl gCreditsData_085C6CA4
-gCreditsData_085C6CA4: @ 0x085C6CA4
+	.globl sCreditsTheEndLetterMap_D
+sCreditsTheEndLetterMap_D: @ 0x085C6CA4
 	@ analyzed canonical ROM range 0x085C6CA4-0x085C6CB3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16

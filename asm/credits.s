@@ -93,7 +93,7 @@ InitCreditsBgsAndWindows:
 	bx r0
 	.align 2, 0
 _0817549C: .4byte gCreditsData_085C7914
-_081754A0: .4byte gCreditsData_085C67AC
+_081754A0: .4byte sCreditsPalette
 _081754A4: .4byte gCreditsData_085C7918
 	thumb_func_end InitCreditsBgsAndWindows
 
@@ -3174,12 +3174,12 @@ _08176CEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08176D5C: .4byte gCreditsData_085C6C68
+_08176D5C: .4byte sCreditsTheEndLetterMap_T
 _08176D60: .4byte 0x000003FF
-_08176D64: .4byte gCreditsData_085C6C77
-_08176D68: .4byte gCreditsData_085C6C86
-_08176D6C: .4byte gCreditsData_085C6C95
-_08176D70: .4byte gCreditsData_085C6CA4
+_08176D64: .4byte sCreditsTheEndLetterMap_H
+_08176D68: .4byte sCreditsTheEndLetterMap_E
+_08176D6C: .4byte sCreditsTheEndLetterMap_N
+_08176D70: .4byte sCreditsTheEndLetterMap_D
 	thumb_func_end DrawTheEnd
 
 	thumb_func_start Credits_SpriteCB_Player
