@@ -11707,7 +11707,7 @@ LoadHeldItemIcons:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B59E4: .4byte gPartyMenuData_085E1768
+_081B59E4: .4byte sSpriteSheet_HeldItem
 _081B59E8: .4byte gPartyMenuData_085E1770
 	thumb_func_end LoadHeldItemIcons
 

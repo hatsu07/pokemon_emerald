@@ -364,8 +364,8 @@ sPointerTable_085E16C4:
 	.byte 0xFF, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x50, 0x17, 0x5E, 0x08
 	.byte 0x58, 0x17, 0x5E, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x085E1768: party_menu.s: LoadHeldItemIcons
-	.globl gPartyMenuData_085E1768
-gPartyMenuData_085E1768: @ 0x085E1768
+	.globl sSpriteSheet_HeldItem
+sSpriteSheet_HeldItem: @ 0x085E1768
 	@ analyzed canonical ROM range 0x085E1768-0x085E176F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
