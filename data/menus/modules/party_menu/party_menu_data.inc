@@ -421,13 +421,13 @@ sSpriteTemplate_MenuPokeball: @ 0x085E17C0
 	.2byte 0x17E0, 0x085E, 0x17E8, 0x085E, 0x17F0, 0x085E, 0x17F8, 0x085E
 	.2byte 0x1800, 0x085E, 0x1808, 0x085E
 	@ pret/pokeemerald-jp direct xref for 0x085E1828: party_menu.s: LoadPartyMenuPokeballGfx
-	.globl gPartyMenuData_085E1828
-gPartyMenuData_085E1828: @ 0x085E1828
+	.globl sSpriteSheet_MenuPokeballSmall
+sSpriteSheet_MenuPokeballSmall: @ 0x085E1828
 	@ analyzed canonical ROM range 0x085E1828-0x085E182F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E1828 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gLz77Asset_08D96E0C
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E182C parent=gPartyMenuData_085E1828 sheetSize=0x300 tag=0x4B1
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E182C parent=sSpriteSheet_MenuPokeballSmall sheetSize=0x300 tag=0x4B1
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E182C size=0x4
 	.2byte 0x300, 0x4B1 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x085E1830: party_menu.s: CreateSmallPokeballButtonSprite
