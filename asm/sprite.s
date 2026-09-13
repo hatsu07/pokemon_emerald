@@ -31,8 +31,8 @@ ResetSpriteData: @ 0x0800668C
 	.align 2, 0
 _080066C8: .4byte gOamLimit
 _080066CC: .4byte 0x02021AB6
-_080066D0: .4byte 0x02021B38
-_080066D4: .4byte 0x02021B3A
+_080066D0: .4byte gSpriteCoordOffsetX
+_080066D4: .4byte gSpriteCoordOffsetY
 	thumb_func_end ResetSpriteData
 
 	thumb_func_start AnimateSprites
@@ -171,8 +171,8 @@ _0800677C:
 _080067DC: .4byte 0x020205AC
 _080067E0: .4byte 0x000001FF
 _080067E4: .4byte 0xFFFFFE00
-_080067E8: .4byte 0x02021B38
-_080067EC: .4byte 0x02021B3A
+_080067E8: .4byte gSpriteCoordOffsetX
+_080067EC: .4byte gSpriteCoordOffsetY
 _080067F0:
 	movs r2, #0x20
 	ldrsh r1, [r3, r2]

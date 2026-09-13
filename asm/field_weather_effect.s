@@ -1064,8 +1064,8 @@ _080AC50A:
 	b _080AC57C
 	.align 2, 0
 _080AC550: .4byte 0x000006DC
-_080AC554: .4byte 0x02021B38
-_080AC558: .4byte 0x02021B3A
+_080AC554: .4byte gSpriteCoordOffsetX
+_080AC558: .4byte gSpriteCoordOffsetY
 _080AC55C:
 	adds r0, r5, #0
 	adds r0, #0x3f
@@ -1904,8 +1904,8 @@ _080ACB90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ACBA4: .4byte 0x02021B3A
-_080ACBA8: .4byte 0x02021B38
+_080ACBA4: .4byte gSpriteCoordOffsetY
+_080ACBA8: .4byte gSpriteCoordOffsetX
 	thumb_func_end InitSnowflakeSpriteMovement
 
 	thumb_func_start WaitSnowflakeSprite
@@ -1953,7 +1953,7 @@ _080ACBF2:
 _080ACBF8: .4byte gWeatherPtr
 _080ACBFC: .4byte 0x000006E2
 _080ACC00: .4byte UpdateSnowflakeSprite
-_080ACC04: .4byte 0x02021B3A
+_080ACC04: .4byte gSpriteCoordOffsetY
 	thumb_func_end WaitSnowflakeSprite
 
 	thumb_func_start UpdateSnowflakeSprite
@@ -2022,7 +2022,7 @@ _080ACC6C:
 	b _080ACC98
 	.align 2, 0
 _080ACC80: .4byte gSineTable
-_080ACC84: .4byte 0x02021B38
+_080ACC84: .4byte gSpriteCoordOffsetX
 _080ACC88: .4byte 0x000001FF
 _080ACC8C: .4byte 0xFFFFFF00
 _080ACC90:
@@ -2064,7 +2064,7 @@ _080ACC9A:
 	strh r0, [r4, #0x3a]
 	b _080ACD08
 	.align 2, 0
-_080ACCD8: .4byte 0x02021B3A
+_080ACCD8: .4byte gSpriteCoordOffsetY
 _080ACCDC:
 	adds r0, r2, #0
 	subs r0, #0xf3
@@ -2980,7 +2980,7 @@ _080AD426:
 	b _080AD4A2
 	.align 2, 0
 _080AD438: .4byte gWeatherPtr
-_080AD43C: .4byte 0x02021B38
+_080AD43C: .4byte gSpriteCoordOffsetX
 _080AD440: .4byte 0x000006F2
 _080AD444: .4byte 0x000006EE
 _080AD448: .4byte 0x000006CC
@@ -3077,7 +3077,7 @@ _080AD4E6:
 	b _080AD53A
 	.align 2, 0
 _080AD4FC: .4byte gWeatherPtr
-_080AD500: .4byte 0x02021B38
+_080AD500: .4byte gSpriteCoordOffsetX
 _080AD504: .4byte 0x000006F2
 _080AD508: .4byte 0x000006EE
 _080AD50C: .4byte 0x000006CE
@@ -3157,7 +3157,7 @@ _080AD58C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AD594: .4byte 0x02021B3A
+_080AD594: .4byte gSpriteCoordOffsetY
 _080AD598: .4byte gWeatherPtr
 _080AD59C: .4byte 0x000006EE
 _080AD5A0: .4byte 0x010F0000
@@ -3410,7 +3410,7 @@ _080AD770:
 	b _080AD7E4
 	.align 2, 0
 _080AD788: .4byte gWeatherPtr
-_080AD78C: .4byte 0x02021B38
+_080AD78C: .4byte gSpriteCoordOffsetX
 _080AD790: .4byte 0x000001FF
 _080AD794: .4byte 0x000006FC
 _080AD798: .4byte 0x000006CC
@@ -3715,7 +3715,7 @@ _080AD9C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AD9CC: .4byte 0x02021B3A
+_080AD9CC: .4byte gSpriteCoordOffsetY
 _080AD9D0: .4byte gWeatherPtr
 _080AD9D4: .4byte 0x000006FC
 _080AD9D8: .4byte 0x010F0000
@@ -3991,8 +3991,8 @@ _080ADBD4: .4byte 0x0000071C
 _080ADBD8: .4byte 0x0000FFFF
 _080ADBDC: .4byte 0x0000071E
 _080ADBE0: .4byte 0x00000722
-_080ADBE4: .4byte 0x02021B38
-_080ADBE8: .4byte 0x02021B3A
+_080ADBE4: .4byte gSpriteCoordOffsetX
+_080ADBE8: .4byte gSpriteCoordOffsetY
 	thumb_func_end UpdateFog2Movement
 
 	thumb_func_start CreateFog2Sprites
@@ -4473,9 +4473,9 @@ _080ADF84: .4byte gWeatherPtr
 _080ADF88: .4byte 0x00000704
 _080ADF8C: .4byte gSineTable
 _080ADF90: .4byte 0x00000712
-_080ADF94: .4byte 0x02021B38
+_080ADF94: .4byte gSpriteCoordOffsetX
 _080ADF98: .4byte 0x0000070E
-_080ADF9C: .4byte 0x02021B3A
+_080ADF9C: .4byte gSpriteCoordOffsetY
 	thumb_func_end UpdateSandstormMovement
 
 	thumb_func_start DestroySandstormSprites
@@ -5151,7 +5151,7 @@ _080AE4AC:
 	bx r0
 	.align 2, 0
 _080AE4B4: .4byte gFieldWeatherEffectData_0852AA9C
-_080AE4B8: .4byte 0x02021B3A
+_080AE4B8: .4byte gSpriteCoordOffsetY
 _080AE4BC: .4byte gFieldWeatherEffectData_0852AAE0
 _080AE4C0: .4byte 0x020205AC
 _080AE4C4: .4byte gWeatherPtr

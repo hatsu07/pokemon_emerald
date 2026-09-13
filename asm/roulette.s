@@ -576,8 +576,8 @@ _08140784: .4byte sWheel_Tilemap
 	.align 2, 0
 _08140808: .4byte sRouletteTextWindowId
 _0814080C: .4byte Roulette_Text_ControlsInstruction
-_08140810: .4byte 0x02021B38
-_08140814: .4byte 0x02021B3A
+_08140810: .4byte gSpriteCoordOffsetX
+_08140814: .4byte gSpriteCoordOffsetY
 .LCB2_LoadRoulette_Case7:
 	movs r1, #0x82
 	lsls r1, r1, #5
@@ -1837,7 +1837,7 @@ _081411F0:
 	b _08141248
 	.align 2, 0
 _0814121C: .4byte 0x03005B60
-_08141220: .4byte 0x02021B38
+_08141220: .4byte gSpriteCoordOffsetX
 _08141224: .4byte sRoulette
 _08141228: .4byte 0x020205AC
 _0814122C: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -2572,7 +2572,7 @@ _081417C8:
 	b _08141830
 	.align 2, 0
 _081417F4: .4byte 0x03005B60
-_081417F8: .4byte 0x02021B38
+_081417F8: .4byte gSpriteCoordOffsetX
 _081417FC: .4byte sRoulette
 _08141800: .4byte 0x020205AC
 _08141804: .4byte SpriteCB_GridSquare
@@ -3492,8 +3492,8 @@ _08141FA6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08141FAC: .4byte 0x02021B38
-_08141FB0: .4byte 0x02021B3A
+_08141FAC: .4byte gSpriteCoordOffsetX
+_08141FB0: .4byte gSpriteCoordOffsetY
 _08141FB4: .4byte 0x03005B0C
 _08141FB8: .4byte FieldCallback_ReturnToEventScript2
 _08141FBC: .4byte CB2_ReturnToField
@@ -4756,8 +4756,8 @@ UpdateWheelPosition: @ 0x081428DC
 	bx r0
 	.align 2, 0
 _0814297C: .4byte sRoulette
-_08142980: .4byte 0x02021B3A
-_08142984: .4byte 0x02021B38
+_08142980: .4byte gSpriteCoordOffsetY
+_08142984: .4byte gSpriteCoordOffsetX
 _08142988: .4byte 0x0FFF0000
 	thumb_func_end UpdateWheelPosition
 
@@ -7321,7 +7321,7 @@ _08143D7A:
 _08143DB8: .4byte sRoulette
 _08143DBC: .4byte 0x01670000
 _08143DC0: .4byte 0xFFFFFE98
-_08143DC4: .4byte 0x02021B3A
+_08143DC4: .4byte gSpriteCoordOffsetY
 	thumb_func_end SpriteCB_BallLandInSlot
 
 	thumb_func_start SpriteCB_UnstickBall_ShroomishBallFall
@@ -9350,7 +9350,7 @@ _08144DFA:
 	b _08144E4A
 	.align 2, 0
 _08144E18: .4byte sShroomishScreenShakeOffsets
-_08144E1C: .4byte 0x02021B3A
+_08144E1C: .4byte gSpriteCoordOffsetY
 _08144E20:
 	ldr r1, _08144E54
 	movs r0, #0
@@ -9378,7 +9378,7 @@ _08144E4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08144E54: .4byte 0x02021B3A
+_08144E54: .4byte gSpriteCoordOffsetY
 _08144E58: .4byte 0x020205AC
 _08144E5C: .4byte sRoulette
 	thumb_func_end SpriteCB_ShroomishShakeScreen

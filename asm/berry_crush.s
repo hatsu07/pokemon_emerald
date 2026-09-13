@@ -832,7 +832,7 @@ _08020FA0: .4byte sBg_Tilemap
 	bl ChangeBgY
 	b _08021028
 	.align 2, 0
-_08020FDC: .4byte 0x02021B3A
+_08020FDC: .4byte gSpriteCoordOffsetY
 .LShowGameDisplay_Case9:
 	ldr r2, _08021024
 	ldrb r1, [r2, #8]
@@ -1048,7 +1048,7 @@ _080211A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080211B0: .4byte 0x02021B3A
+_080211B0: .4byte gSpriteCoordOffsetY
 	thumb_func_end UpdateBerryCrushGame
 
 	thumb_func_start ResetCrusherPos
@@ -1064,8 +1064,8 @@ ResetCrusherPos: @ 0x080211B4
 	bx lr
 	.align 2, 0
 _080211C8: .4byte 0x0000FF98
-_080211CC: .4byte 0x02021B38
-_080211D0: .4byte 0x02021B3A
+_080211CC: .4byte gSpriteCoordOffsetX
+_080211D0: .4byte gSpriteCoordOffsetY
 	thumb_func_end ResetCrusherPos
 
 	thumb_func_start CreateBerrySprites
@@ -3662,8 +3662,8 @@ _0802268C:
 	bx r0
 	.align 2, 0
 _08022694: .4byte 0x0000FF98
-_08022698: .4byte 0x02021B38
-_0802269C: .4byte 0x02021B3A
+_08022698: .4byte gSpriteCoordOffsetX
+_0802269C: .4byte gSpriteCoordOffsetY
 _080226A0: .4byte sBerryCrushSpriteSheets
 _080226A4: .4byte gBerryCrushData_082C7AA8
 _080226A8: .4byte gBerryCrushData_082C7B98

@@ -240,8 +240,8 @@ _0814FE50: .4byte sMathUtilWork
 _0814FE54: .4byte 0x000010FC
 _0814FE58: .4byte 0x000020FC
 _0814FE5C: .4byte 0x000030FC
-_0814FE60: .4byte 0x02021B38
-_0814FE64: .4byte 0x02021B3A
+_0814FE60: .4byte gSpriteCoordOffsetX
+_0814FE64: .4byte gSpriteCoordOffsetY
 _0814FE68: .4byte 0x03002360
 .LCableCarMainCallback_Setup_Case2:
 	movs r4, #0
@@ -842,7 +842,7 @@ _0815031C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08150394: .4byte 0x02021B38
+_08150394: .4byte gSpriteCoordOffsetX
 _08150398: .4byte gWeatherPtr
 _0815039C: .4byte sMathUtilWork
 _081503A0: .4byte 0x00004108
@@ -1186,7 +1186,7 @@ _08150622:
 	.align 2, 0
 _08150634: .4byte 0x00004108
 _08150638: .4byte 0x0000410C
-_0815063C: .4byte 0x02021B38
+_0815063C: .4byte gSpriteCoordOffsetX
 	thumb_func_end Task_AnimateBgGoingUp
 
 	thumb_func_start Task_AnimateBgGoingDown
@@ -1371,7 +1371,7 @@ _08150792:
 	.align 2, 0
 _081507AC: .4byte 0x00004108
 _081507B0: .4byte sMathUtilWork
-_081507B4: .4byte 0x02021B38
+_081507B4: .4byte gSpriteCoordOffsetX
 _081507B8:
 	ldr r0, _081507D4
 	ldr r4, [r0]

@@ -1062,10 +1062,10 @@ _08089C86:
 	bx r0
 	.align 2, 0
 _08089CA8: .4byte 0x03000E30
-_08089CAC: .4byte 0x02021B38
+_08089CAC: .4byte gSpriteCoordOffsetX
 _08089CB0: .4byte 0x03005B4C
 _08089CB4: .4byte 0x03000E28
-_08089CB8: .4byte 0x02021B3A
+_08089CB8: .4byte gSpriteCoordOffsetY
 _08089CBC: .4byte 0x03005B48
 _08089CC0: .4byte 0x03000E2A
 	thumb_func_end UpdateCameraPanning

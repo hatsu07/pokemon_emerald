@@ -1311,7 +1311,7 @@ _08116946:
 	bl StoreSpriteCallbackInData6
 	b _0811695C
 	.align 2, 0
-_08116950: .4byte 0x02021B38
+_08116950: .4byte gSpriteCoordOffsetX
 _08116954:
 	ldr r1, _0811698C
 	adds r0, r4, #0
@@ -1341,7 +1341,7 @@ _08116980:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811698C: .4byte 0x02021B3A
+_0811698C: .4byte gSpriteCoordOffsetY
 _08116990: .4byte gBattleAnimArgs
 _08116994: .4byte AnimShakeMonOrBattlePlatforms_Step
 	thumb_func_end AnimShakeMonOrBattlePlatforms

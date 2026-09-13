@@ -6528,8 +6528,8 @@ ReelTime_Init: @ 0x0812D52C
 	bx r0
 	.align 2, 0
 _0812D598: .4byte sSlotMachine
-_0812D59C: .4byte 0x02021B38
-_0812D5A0: .4byte 0x02021B3A
+_0812D59C: .4byte gSpriteCoordOffsetX
+_0812D5A0: .4byte gSpriteCoordOffsetY
 	thumb_func_end ReelTime_Init
 
 	thumb_func_start ReelTime_WindowEnter
@@ -6590,7 +6590,7 @@ _0812D604:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D614: .4byte 0x02021B38
+_0812D614: .4byte gSpriteCoordOffsetX
 _0812D618: .4byte 0x000001FF
 	thumb_func_end ReelTime_WindowEnter
 
@@ -7053,7 +7053,7 @@ ReelTime_CloseWindow: @ 0x0812D960
 	bl ClearReelTimeWindowTilemap
 	b _0812D9AE
 	.align 2, 0
-_0812D9A0: .4byte 0x02021B38
+_0812D9A0: .4byte gSpriteCoordOffsetX
 _0812D9A4: .4byte 0x000001FF
 _0812D9A8:
 	ldrh r0, [r4, #8]
@@ -7103,7 +7103,7 @@ ReelTime_DestroySprites: @ 0x0812D9B4
 	b _0812DA2A
 	.align 2, 0
 _0812DA08: .4byte sSlotMachine
-_0812DA0C: .4byte 0x02021B38
+_0812DA0C: .4byte gSpriteCoordOffsetX
 _0812DA10: .4byte RunReeltimeActions
 _0812DA14:
 	movs r0, #4
@@ -7298,7 +7298,7 @@ _0812DB8A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DB90: .4byte 0x02021B3A
+_0812DB90: .4byte gSpriteCoordOffsetY
 _0812DB94: .4byte 0x020205AC
 _0812DB98: .4byte sSlotMachine
 	thumb_func_end ReelTime_WaitExplode
@@ -7326,7 +7326,7 @@ _0812DBC2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DBC8: .4byte 0x02021B3A
+_0812DBC8: .4byte gSpriteCoordOffsetY
 	thumb_func_end ReelTime_WaitSmoke
 
 	thumb_func_start ReelTime_EndFailure
@@ -7355,7 +7355,7 @@ ReelTime_EndFailure: @ 0x0812DBCC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DC0C: .4byte 0x02021B38
+_0812DC0C: .4byte gSpriteCoordOffsetX
 _0812DC10: .4byte sSlotMachine
 _0812DC14: .4byte RunReeltimeActions
 	thumb_func_end ReelTime_EndFailure
@@ -8714,7 +8714,7 @@ _0812E5CC:
 _0812E644: .4byte sSlotMachineReel4TilemapBuffer
 _0812E648: .4byte sSlotMachineReelTimeGfx
 _0812E64C: .4byte sSpriteTemplate_BrokenReelTimeMachine
-_0812E650: .4byte 0x02021B38
+_0812E650: .4byte gSpriteCoordOffsetX
 _0812E654: .4byte 0x020205AC
 _0812E658: .4byte sSubspriteTable_BrokenReelTimeMachine
 _0812E65C: .4byte sSlotMachine
@@ -9513,7 +9513,7 @@ SpriteCB_ReelTimeExplosion: @ 0x0812EC74
 	strh r1, [r0, #0x26]
 	bx lr
 	.align 2, 0
-_0812EC7C: .4byte 0x02021B3A
+_0812EC7C: .4byte gSpriteCoordOffsetY
 	thumb_func_end SpriteCB_ReelTimeExplosion
 
 	thumb_func_start DestroyReelTimeExplosionSprite
@@ -9599,7 +9599,7 @@ _0812ECB4:
 	bx r0
 	.align 2, 0
 _0812ED1C: .4byte sSlotMachineReelTimeDuckAngles
-_0812ED20: .4byte 0x02021B38
+_0812ED20: .4byte gSpriteCoordOffsetX
 _0812ED24: .4byte sSpriteTemplate_ReelTimeDuck
 _0812ED28: .4byte 0x020205AC
 _0812ED2C: .4byte sSlotMachine
