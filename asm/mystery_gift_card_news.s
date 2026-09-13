@@ -22,7 +22,7 @@ _0801B5F4:
 	movs r0, #0
 	b _0801B664
 	.align 2, 0
-_0801B5F8: .4byte 0x02022928
+_0801B5F8: .4byte sMysteryGiftCardOrNews
 _0801B5FC: .4byte 0x0000126C
 _0801B600:
 	adds r1, r4, #0
@@ -104,7 +104,7 @@ _0801B68C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801B694: .4byte 0x02022928
+_0801B694: .4byte sMysteryGiftCardOrNews
 _0801B698: .4byte 0x0000126C
 	thumb_func_end DestroyWonderCardResources
 
@@ -120,7 +120,7 @@ FadeToWonderCardMenu: @ 0x0801B69C
 	rsbs r0, r0, #0
 	b _0801B8A4
 	.align 2, 0
-_0801B6B0: .4byte 0x02022928
+_0801B6B0: .4byte sMysteryGiftCardOrNews
 _0801B6B4:
 	adds r0, #0xcc
 	ldrb r0, [r0]
@@ -222,7 +222,7 @@ _0801B70A:
 	strh r0, [r1]
 	b _0801B896
 	.align 2, 0
-_0801B798: .4byte 0x02022928
+_0801B798: .4byte sMysteryGiftCardOrNews
 _0801B79C: .4byte sCard_WindowTemplates
 .LFadeToWonderCardMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
@@ -281,7 +281,7 @@ _0801B79C: .4byte sCard_WindowTemplates
 	b _0801B896
 	.align 2, 0
 _0801B81C: .4byte gPaletteFade
-_0801B820: .4byte 0x02022928
+_0801B820: .4byte sMysteryGiftCardOrNews
 .LFadeToWonderCardMenu_Case4:
 	bl BufferCardText
 	b _0801B896
@@ -346,7 +346,7 @@ _0801B8A4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801B8AC: .4byte 0x02022928
+_0801B8AC: .4byte sMysteryGiftCardOrNews
 	thumb_func_end FadeToWonderCardMenu
 
 	thumb_func_start FadeOutFromWonderCard
@@ -361,7 +361,7 @@ FadeOutFromWonderCard: @ 0x0801B8B0
 	rsbs r0, r0, #0
 	b _0801B9E4
 	.align 2, 0
-_0801B8C4: .4byte 0x02022928
+_0801B8C4: .4byte sMysteryGiftCardOrNews
 _0801B8C8:
 	adds r0, #0xcc
 	ldrb r0, [r0]
@@ -447,7 +447,7 @@ _0801B8DC: .4byte .LFadeOutFromWonderCard_JumpTable
 	bl RemoveWindow
 	b _0801B9D6
 	.align 2, 0
-_0801B98C: .4byte 0x02022928
+_0801B98C: .4byte sMysteryGiftCardOrNews
 .LFadeOutFromWonderCard_Case4:
 	bl DestroyCardSprites
 	bl FreeMonIconPalettes
@@ -494,7 +494,7 @@ _0801B9E4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801B9EC: .4byte 0x02022928
+_0801B9EC: .4byte sMysteryGiftCardOrNews
 	thumb_func_end FadeOutFromWonderCard
 
 	thumb_func_start BufferCardText
@@ -601,7 +601,7 @@ _0801BA56:
 	beq _0801BAE6
 	b _0801BC96
 	.align 2, 0
-_0801BAC4: .4byte 0x02022928
+_0801BAC4: .4byte sMysteryGiftCardOrNews
 _0801BAC8: .4byte 0x00000103
 _0801BACC: .4byte 0x000F423F
 _0801BAD0: .4byte 0x0000010B
@@ -725,7 +725,7 @@ _0801BB8C:
 	b _0801BC8A
 	.align 2, 0
 _0801BBB8: .4byte 0x000003E7
-_0801BBBC: .4byte 0x02022928
+_0801BBBC: .4byte sMysteryGiftCardOrNews
 _0801BBC0: .4byte 0x0000018D
 _0801BBC4:
 	adds r0, r5, #1
@@ -881,7 +881,7 @@ _0801BCE2:
 	mov r8, r7
 	b _0801C02A
 	.align 2, 0
-_0801BCF0: .4byte 0x02022928
+_0801BCF0: .4byte sMysteryGiftCardOrNews
 _0801BCF4:
 	cmp r5, #2
 	bne _0801BCFA
@@ -1072,7 +1072,7 @@ _0801BE22:
 	ble _0801BE22
 	b _0801C02A
 	.align 2, 0
-_0801BE78: .4byte 0x02022928
+_0801BE78: .4byte sMysteryGiftCardOrNews
 _0801BE7C: .4byte sCard_TextColorTable
 _0801BE80: .4byte 0x0000010B
 _0801BE84:
@@ -1439,7 +1439,7 @@ _0801C156:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801C164: .4byte 0x02022928
+_0801C164: .4byte sMysteryGiftCardOrNews
 _0801C168: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0801C16C: .4byte 0x020205AC
 _0801C170: .4byte sSpriteSheet_StampShadow
@@ -1529,7 +1529,7 @@ _0801C214:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801C21C: .4byte 0x02022928
+_0801C21C: .4byte sMysteryGiftCardOrNews
 _0801C220: .4byte 0x020205AC
 	thumb_func_end DestroyCardSprites
 
@@ -1549,7 +1549,7 @@ _0801C23A:
 	movs r0, #0
 	b _0801C274
 	.align 2, 0
-_0801C240: .4byte 0x0202292C
+_0801C240: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C244: .4byte 0x000011EC
 _0801C248:
 	adds r1, r4, #0
@@ -1601,7 +1601,7 @@ _0801C29C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801C2A4: .4byte 0x0202292C
+_0801C2A4: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C2A8: .4byte 0x000011EC
 	thumb_func_end DestroyWonderNewsResources
 
@@ -1621,7 +1621,7 @@ FadeToWonderNewsMenu: @ 0x0801C2AC
 	rsbs r0, r0, #0
 	b _0801C572
 	.align 2, 0
-_0801C2C8: .4byte 0x0202292C
+_0801C2C8: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C2CC:
 	adds r0, #0xe4
 	ldrb r0, [r0]
@@ -1760,7 +1760,7 @@ _0801C378: .4byte 0x00001C98
 	strh r0, [r1]
 	b _0801C55A
 	.align 2, 0
-_0801C410: .4byte 0x0202292C
+_0801C410: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C414: .4byte sNews_WindowTemplates
 .LFadeToWonderNewsMenu_Case3:
 	bl free_temp_tile_data_buffers_if_possible
@@ -1847,7 +1847,7 @@ _0801C426:
 	b _0801C55A
 	.align 2, 0
 _0801C4CC: .4byte gPaletteFade
-_0801C4D0: .4byte 0x0202292C
+_0801C4D0: .4byte sMysteryGiftCardOrNewsBuffer
 .LFadeToWonderNewsMenu_Case4:
 	bl BufferNewsText
 	b _0801C55A
@@ -1892,7 +1892,7 @@ _0801C4D0: .4byte 0x0202292C
 	b _0801C55A
 	.align 2, 0
 _0801C538: .4byte gPaletteFade
-_0801C53C: .4byte 0x0202292C
+_0801C53C: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C540:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -1930,7 +1930,7 @@ _0801C572:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801C584: .4byte 0x0202292C
+_0801C584: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end FadeToWonderNewsMenu
 
 	thumb_func_start FadeOutFromWonderNews
@@ -1945,7 +1945,7 @@ FadeOutFromWonderNews: @ 0x0801C588
 	rsbs r0, r0, #0
 	b _0801C746
 	.align 2, 0
-_0801C59C: .4byte 0x0202292C
+_0801C59C: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C5A0:
 	adds r0, #0xe4
 	ldrb r0, [r0]
@@ -2062,7 +2062,7 @@ _0801C5F2:
 	bl RemoveWindow
 	b _0801C72E
 	.align 2, 0
-_0801C6AC: .4byte 0x0202292C
+_0801C6AC: .4byte sMysteryGiftCardOrNewsBuffer
 .LFadeOutFromWonderNews_Case4:
 	movs r0, #2
 	movs r1, #0
@@ -2086,7 +2086,7 @@ _0801C6AC: .4byte 0x0202292C
 	strb r1, [r0]
 	b _0801C72E
 	.align 2, 0
-_0801C6E0: .4byte 0x0202292C
+_0801C6E0: .4byte sMysteryGiftCardOrNewsBuffer
 .LFadeOutFromWonderNews_Case5:
 	ldr r0, _0801C710
 	ldrb r0, [r0]
@@ -2140,7 +2140,7 @@ _0801C746:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0801C750: .4byte 0x0202292C
+_0801C750: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end FadeOutFromWonderNews
 
 	thumb_func_start MENews_RemoveScrollIndicatorArrowPair
@@ -2176,7 +2176,7 @@ _0801C78A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801C790: .4byte 0x0202292C
+_0801C790: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end MENews_RemoveScrollIndicatorArrowPair
 
 	thumb_func_start MENews_AddScrollIndicatorArrowPair
@@ -2212,7 +2212,7 @@ _0801C7CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801C7D0: .4byte 0x0202292C
+_0801C7D0: .4byte sMysteryGiftCardOrNewsBuffer
 	thumb_func_end MENews_AddScrollIndicatorArrowPair
 
 	thumb_func_start MENews_GetInput
@@ -2237,7 +2237,7 @@ _0801C7F6:
 	movs r0, #0xff
 	b _0801C8AE
 	.align 2, 0
-_0801C7FC: .4byte 0x0202292C
+_0801C7FC: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C800:
 	cmp r3, #2
 	beq _0801C81C
@@ -2417,7 +2417,7 @@ _0801C916:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801C94C: .4byte 0x0202292C
+_0801C94C: .4byte sMysteryGiftCardOrNewsBuffer
 _0801C950: .4byte 0x00000107
 _0801C954: .4byte 0x0000011B
 _0801C958: .4byte sNews_ArrowsTemplate
@@ -2546,7 +2546,7 @@ _0801C9F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801CA60: .4byte 0x0202292C
+_0801CA60: .4byte sMysteryGiftCardOrNewsBuffer
 _0801CA64: .4byte sNews_TextColorTable
 _0801CA68: .4byte 0x00000107
 	thumb_func_end DrawNewsWindows
@@ -2577,7 +2577,7 @@ UpdateNewsScroll: @ 0x0801CA6C
 	bl ChangeBgY
 	b _0801CAB8
 	.align 2, 0
-_0801CAA0: .4byte 0x0202292C
+_0801CAA0: .4byte sMysteryGiftCardOrNewsBuffer
 _0801CAA4:
 	movs r0, #2
 	adds r1, r4, #0
@@ -2621,7 +2621,7 @@ _0801CAB8:
 	adds r0, #1
 	b _0801CB02
 	.align 2, 0
-_0801CAF8: .4byte 0x0202292C
+_0801CAF8: .4byte sMysteryGiftCardOrNewsBuffer
 _0801CAFC:
 	adds r1, #0xea
 	ldrh r0, [r1]
