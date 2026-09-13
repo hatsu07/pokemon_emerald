@@ -511,6 +511,7 @@ sWeightToDamageTable:
 	@ pret/pokeemerald-jp direct xref for 0x082ECDC4: battle_script_commands.s: atkE5_pickup
 	.globl gBattleScriptCommandsData_082ECDC4
 gBattleScriptCommandsData_082ECDC4: @ 0x082ECDC4
+.globl sPickupItems
 sPickupItems:
 	.2byte ITEM_POTION @ 0x000D
 	.2byte ITEM_ANTIDOTE @ 0x000E

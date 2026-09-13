@@ -31827,7 +31827,7 @@ _080559E8:
 	bx r0
 	.align 2, 0
 _08055A00: .4byte gBattleScriptCommandsData_082ECDFE
-_08055A04: .4byte gBattleScriptCommandsData_082ECDC4
+_08055A04: .4byte sPickupItems
 _08055A08: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE5_pickup
 
