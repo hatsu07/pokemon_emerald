@@ -32244,7 +32244,7 @@ atkEB_settypetoterrain:
 	.align 2, 0
 _08055D3C: .4byte gBattleMons
 _08055D40: .4byte gBattlerAttacker
-_08055D44: .4byte gBattleScriptCommandsData_082ECE07
+_08055D44: .4byte sEnvironmentToType
 _08055D48: .4byte gBattleEnvironment
 _08055D4C: .4byte gBattleTextBuff1
 _08055D50: .4byte gBattlescriptCurrInstr

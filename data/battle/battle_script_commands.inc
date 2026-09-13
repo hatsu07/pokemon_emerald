@@ -559,6 +559,7 @@ sPickupProbabilities:
 	@ pret/pokeemerald-jp direct xref for 0x082ECE07: battle_script_commands.s: atkEB_settypetoterrain
 	.globl gBattleScriptCommandsData_082ECE07
 gBattleScriptCommandsData_082ECE07: @ 0x082ECE07
+.globl sEnvironmentToType
 sEnvironmentToType:
 	.byte TYPE_GRASS, TYPE_GRASS, TYPE_GROUND, TYPE_WATER, TYPE_WATER
 	.byte TYPE_WATER, TYPE_ROCK, TYPE_ROCK, TYPE_NORMAL, TYPE_NORMAL
