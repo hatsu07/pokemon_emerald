@@ -353,8 +353,6 @@ sBerries_Gfx: @ 0x082CB73C
 	.byte 0x7B, 0xDB, 0x7B, 0xBD, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082CB910: dodrio_berry_picking.s: LoadBgGfx
-	.globl gDodrioBerryPickingData_082CB910
-gDodrioBerryPickingData_082CB910:
 	.globl gDodrioBerryPickingBgGfx
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/bg.png: compressed=0x890, decompressed=0x1000
 gDodrioBerryPickingBgGfx:
@@ -364,8 +362,6 @@ gDodrioBerryPickingBgGfx:
 	.error "gDodrioBerryPickingBgGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CC1A0: dodrio_berry_picking.s: LoadBgGfx
-	.globl gDodrioBerryPickingData_082CC1A0
-gDodrioBerryPickingData_082CC1A0:
 	.globl gDodrioBerryPickingTreeBorderGfx
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/tree_border.png: compressed=0xDCC, decompressed=0x1A00
 gDodrioBerryPickingTreeBorderGfx:
@@ -375,8 +371,6 @@ gDodrioBerryPickingTreeBorderGfx:
 	.error "gDodrioBerryPickingTreeBorderGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CCF6C: dodrio_berry_picking.s: CreateStatusBarSprites
-	.globl gDodrioBerryPickingData_082CCF6C
-gDodrioBerryPickingData_082CCF6C:
 	.globl gDodrioBerryPickingStatusGfx
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/status.png: compressed=0x94, decompressed=0x180
 gDodrioBerryPickingStatusGfx:
@@ -386,8 +380,6 @@ gDodrioBerryPickingStatusGfx:
 	.error "gDodrioBerryPickingStatusGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CD000: dodrio_berry_picking.s: DodrioGame_CreateCloudSprites
-	.globl gDodrioBerryPickingData_082CD000
-gDodrioBerryPickingData_082CD000:
 	.globl gDodrioBerryPickingCloudGfx
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/cloud.png: compressed=0x148, decompressed=0x400
 gDodrioBerryPickingCloudGfx:
@@ -397,8 +389,6 @@ gDodrioBerryPickingCloudGfx:
 	.error "gDodrioBerryPickingCloudGfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082CD148: dodrio_berry_picking.s: LoadDodrioGfx
-	.globl gDodrioBerryPickingData_082CD148
-gDodrioBerryPickingData_082CD148:
 	.globl gDodrioBerryPickingDodrioGfx
 	@ exact GBA LZ77 from semantic graphics/dodrio_berry_picking/dodrio.png: compressed=0x121C, decompressed=0x3000
 gDodrioBerryPickingDodrioGfx:
