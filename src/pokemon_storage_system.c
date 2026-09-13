@@ -999,9 +999,10 @@ extern u8 sCurrentBoxOption;
 extern u8 sDepositBoxId;
 extern u8 sLastUsedBox;
 extern u16 sMovingItemId;
+extern u16 gReservedSpriteTileCount;
 extern const u16 sPkmnData_Tilemap[];
 
-#define STORAGE_HW_02021AB6 (*(u16 *)0x02021AB6)
+#define STORAGE_HW_02021AB6 gReservedSpriteTileCount
 #define STORAGE_HW_03002350 (*(u16 *)0x03002350)
 
 struct StorageTaskFuncOnly
@@ -1078,7 +1079,7 @@ void ResetForPokeStorage(void)
     FreeAllSpritePalettes();
     ClearDma3Requests();
 
-    *(u16 *)0x02021AB6 = 0x280;
+    gReservedSpriteTileCount = 0x280;
 
     PokemonStorageTransferUtil_Init(
         &sPSSData->unkUtil,

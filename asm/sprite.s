@@ -30,7 +30,7 @@ ResetSpriteData: @ 0x0800668C
 	bx r0
 	.align 2, 0
 _080066C8: .4byte gOamLimit
-_080066CC: .4byte 0x02021AB6
+_080066CC: .4byte gReservedSpriteTileCount
 _080066D0: .4byte gSpriteCoordOffsetX
 _080066D4: .4byte gSpriteCoordOffsetY
 	thumb_func_end ResetSpriteData
@@ -1281,7 +1281,7 @@ _08006FF2:
 	movs r0, #0
 	b _080070BC
 	.align 2, 0
-_08006FF8: .4byte 0x02021AB6
+_08006FF8: .4byte gReservedSpriteTileCount
 _08006FFC: .4byte 0x000003FF
 _08007000: .4byte sSpriteTileAllocBitmap
 _08007004:
@@ -1394,7 +1394,7 @@ _080070BC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080070C8: .4byte 0x02021AB6
+_080070C8: .4byte gReservedSpriteTileCount
 _080070CC: .4byte sSpriteTileAllocBitmap
 	thumb_func_end AllocSpriteTiles
 
