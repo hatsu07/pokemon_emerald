@@ -5522,7 +5522,7 @@ _081A42CC:
 	bx r0
 	.align 2, 0
 _081A42DC: .4byte gRecordsWindowId
-_081A42E0: .4byte gFrontierUtilData_085DD564
+_081A42E0: .4byte sRankingPositionTexts
 _081A42E4: .4byte 0x0000270F
 _081A42E8: .4byte gStringVar2
 _081A42EC: .4byte gStringVar4
@@ -5647,7 +5647,7 @@ _081A43D0:
 	bx r0
 	.align 2, 0
 _081A43E0: .4byte gRecordsWindowId
-_081A43E4: .4byte gFrontierUtilData_085DD564
+_081A43E4: .4byte sRankingPositionTexts
 _081A43E8: .4byte 0x0000270F
 _081A43EC: .4byte gStringVar2
 _081A43F0: .4byte gStringVar4

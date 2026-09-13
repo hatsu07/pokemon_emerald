@@ -85,8 +85,8 @@ sHallFacilityToRecordsText: @ 0x085DD53C
 	.4byte gText_FrontierFloorsCleared
 	.4byte gText_FrontierWinStreak
 	@ pret/pokeemerald-jp direct xref for 0x085DD564: frontier_util.s: FactoryPrintPrevOrCurrentStreak, Print1PRecord
-	.globl gFrontierUtilData_085DD564
-gFrontierUtilData_085DD564: @ 0x085DD564
+	.globl sRankingPositionTexts
+sRankingPositionTexts: @ 0x085DD564
 	@ analyzed canonical ROM range 0x085DD564-0x085DD569
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
