@@ -190,7 +190,7 @@ _0814E308:
 	b _0814E788
 	.align 2, 0
 _0814E30C: .4byte sText_Trainer1WantsToBattle
-_0814E310: .4byte gBattleMessageData_085ABDF4
+_0814E310: .4byte sText_TwoTrainersWantToBattle
 _0814E314:
 	movs r0, #0x80
 	lsls r0, r0, #6
@@ -246,7 +246,7 @@ _0814E350: .4byte sText_WildPkmnAppearedPause
 	b _0814E788
 	.align 2, 0
 _0814E37C: .4byte gBattleTypeFlags
-_0814E380: .4byte gBattleMessageData_085ABE13
+_0814E380: .4byte sText_InGamePartnerSentOutZGoN
 _0814E384:
 	movs r0, #0x80
 	lsls r0, r0, #8
@@ -297,7 +297,7 @@ _0814E3D8:
 	b _0814E788
 	.align 2, 0
 _0814E3DC: .4byte gBattleTypeFlags
-_0814E3E0: .4byte gBattleMessageData_085ABDBB
+_0814E3E0: .4byte sText_TwoTrainersSentPkmn
 _0814E3E4:
 	movs r0, #0x40
 	ands r0, r1
@@ -523,7 +523,7 @@ _0814E592:
 _0814E59A:
 	b _0814E574
 	.align 2, 0
-_0814E59C: .4byte gBattleMessageData_085ABDE1
+_0814E59C: .4byte sText_Trainer2SentOutPkmn
 .LBufferStringBattle_Case4:
 	mov r0, sb
 	bl ChooseMoveUsedParticle

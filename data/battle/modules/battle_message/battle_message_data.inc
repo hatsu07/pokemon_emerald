@@ -1698,8 +1698,8 @@ gBattleArenaData_085ABDAE: @ 0x085ABDAE
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
 	.byte 0xFD, 0x00, 0x00, 0x00, 0x1A, 0x2E, 0x13, 0x02, 0x00, 0x00, 0xFD, 0x01, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085ABDBB: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085ABDBB
-gBattleMessageData_085ABDBB: @ 0x085ABDBB
+	.globl sText_TwoTrainersSentPkmn
+sText_TwoTrainersSentPkmn: @ 0x085ABDBB
 	@ analyzed canonical ROM range 0x085ABDBB-0x085ABDE0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x26 bytes=38
@@ -1707,24 +1707,24 @@ gBattleMessageData_085ABDBB: @ 0x085ABDBB
 	.byte 0x10, 0xAB, 0xFB, 0xFD, 0x2E, 0x19, 0x00, 0xFD, 0x2F, 0x1A, 0xFE, 0xFD, 0x08, 0x2D, 0x00, 0x08
 	.byte 0x28, 0x41, 0x0C, 0x10, 0xAB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085ABDE1: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085ABDE1
-gBattleMessageData_085ABDE1: @ 0x085ABDE1
+	.globl sText_Trainer2SentOutPkmn
+sText_Trainer2SentOutPkmn: @ 0x085ABDE1
 	@ analyzed canonical ROM range 0x085ABDE1-0x085ABDF3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x13 bytes=19
 	.byte 0xFD, 0x2E, 0x19, 0x00, 0xFD, 0x2F, 0x1A, 0xFE, 0xFD, 0x00, 0x2D, 0x00, 0x08, 0x28, 0x41, 0x0C
 	.byte 0x10, 0xAB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085ABDF4: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085ABDF4
-gBattleMessageData_085ABDF4: @ 0x085ABDF4
+	.globl sText_TwoTrainersWantToBattle
+sText_TwoTrainersWantToBattle: @ 0x085ABDF4
 	@ analyzed canonical ROM range 0x085ABDF4-0x085ABE12
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1F bytes=31
 	.byte 0xFD, 0x1C, 0x19, 0x00, 0xFD, 0x1D, 0x14, 0xFE, 0xFD, 0x2E, 0x19, 0x00, 0xFD, 0x2F, 0x37, 0xFA
 	.byte 0x0C, 0x36, 0x03, 0x48, 0x2D, 0x00, 0x0C, 0x06, 0x09, 0x13, 0x07, 0x10, 0xAB, 0xFB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085ABE13: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085ABE13
-gBattleMessageData_085ABE13: @ 0x085ABE13
+	.globl sText_InGamePartnerSentOutZGoN
+sText_InGamePartnerSentOutZGoN: @ 0x085ABE13
 	@ analyzed canonical ROM range 0x085ABE13-0x085ABE25
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x13 bytes=19
