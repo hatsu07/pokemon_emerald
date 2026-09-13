@@ -316,7 +316,7 @@ _081790D0: .4byte 0x06007800
 _081790D4: .4byte gSaveFailedClockGraphics
 _081790D8: .4byte 0x06010020
 _081790DC: .4byte gSaveFailedBgTemplates
-_081790E0: .4byte 0x0201E000
+_081790E0: .4byte sSaveFailedScreenTilemapBuffer
 _081790E4: .4byte 0x05000200
 _081790E8: .4byte gSaveFailedScreenData_084E6CE0
 _081790EC: .4byte gSaveFailedWindowTemplates
