@@ -3604,7 +3604,7 @@ _081C641C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C644C: .4byte gBattlePyramidBagData_085EF778
+_081C644C: .4byte sBattlePyramidBagWindowTemplates
 _081C6450: .4byte gStandardMenuPalette
 	thumb_func_end InitPyramidBagWindows
 
@@ -3652,7 +3652,7 @@ PrintOnWindow_Font1:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C64A8: .4byte gBattlePyramidBagData_085EF76C
+_081C64A8: .4byte sBattlePyramidBagTextColors
 	thumb_func_end PrintOnWindow_Font1
 
 	thumb_func_start DrawTossNumberWindow
@@ -3720,7 +3720,7 @@ _081C6518:
 	.align 2, 0
 _081C6520: .4byte gPyramidBagMenu
 _081C6524: .4byte 0x0000080F
-_081C6528: .4byte gBattlePyramidBagData_085EF7A0
+_081C6528: .4byte sBattlePyramidBagMenuActionWindowTemplates
 	thumb_func_end OpenMenuActionWindowById
 
 	thumb_func_start CloseMenuActionWindowById

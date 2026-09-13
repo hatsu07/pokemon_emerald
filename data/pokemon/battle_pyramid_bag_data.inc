@@ -60,15 +60,15 @@ sPyramidBagYesNoTossFunctions:
 	.4byte TossItem
 	.4byte DontTossItem
 	@ pret/pokeemerald-jp direct xref for 0x085EF76C: battle_pyramid_bag.s: PrintOnWindow_Font1
-	.globl gBattlePyramidBagData_085EF76C
-gBattlePyramidBagData_085EF76C: @ 0x085EF76C
+	.globl sBattlePyramidBagTextColors
+sBattlePyramidBagTextColors: @ 0x085EF76C
 	@ analyzed canonical ROM range 0x085EF76C-0x085EF777
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0200, 0x0003, 0x0103, 0x0201, 0x0003, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085EF778: battle_pyramid_bag.s: InitPyramidBagWindows
-	.globl gBattlePyramidBagData_085EF778
-gBattlePyramidBagData_085EF778: @ 0x085EF778
+	.globl sBattlePyramidBagWindowTemplates
+sBattlePyramidBagWindowTemplates: @ 0x085EF778
 	@ analyzed canonical ROM range 0x085EF778-0x085EF79F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -76,8 +76,8 @@ gBattlePyramidBagData_085EF778: @ 0x085EF778
 	.2byte 0x0401, 0x160F, 0x0F04, 0x0156, 0x1801, 0x0511, 0x0F02, 0x01AE
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085EF7A0: battle_pyramid_bag.s: OpenMenuActionWindowById
-	.globl gBattlePyramidBagData_085EF7A0
-gBattlePyramidBagData_085EF7A0: @ 0x085EF7A0
+	.globl sBattlePyramidBagMenuActionWindowTemplates
+sBattlePyramidBagMenuActionWindowTemplates: @ 0x085EF7A0
 	@ analyzed canonical ROM range 0x085EF7A0-0x085EF7BF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
