@@ -1617,8 +1617,8 @@ struct SpriteJumpStub
 
 // 外部関数宣言
 extern void *memcpy(void *dst, const void *src, unsigned long size);
-extern const s16 gEventObjectMovementData_084E6410[3];
-extern const s16 gEventObjectMovementData_084E6416[3];
+extern const s16 gMovementActionCoordUpdateOffsets1[3];
+extern const s16 gMovementActionCoordUpdateOffsets2[3];
 
 // イベントオブジェクトの方向を設定
 extern void SetEventObjectDirection(
@@ -1672,7 +1672,7 @@ void InitJump(
     s16 y;
 
     // ジャンプ距離データをコピー
-    memcpy(jumpDistances, gEventObjectMovementData_084E6410, 6);
+    memcpy(jumpDistances, gMovementActionCoordUpdateOffsets1, 6);
     x = 0;
     y = 0;
     // イベントオブジェクトの方向を設定
@@ -1742,8 +1742,8 @@ struct SpriteJumpStub
 
 // 外部関数宣言
 extern void *memcpy(void *dst, const void *src, unsigned long size);
-extern const s16 gEventObjectMovementData_084E6410[3];
-extern const s16 gEventObjectMovementData_084E6416[3];
+extern const s16 gMovementActionCoordUpdateOffsets1[3];
+extern const s16 gMovementActionCoordUpdateOffsets2[3];
 
 // イベントオブジェクトの方向を設定
 extern void SetEventObjectDirection(
@@ -1856,8 +1856,8 @@ struct SpriteJumpStub
 
 // 外部関数宣言
 extern void *memcpy(void *dst, const void *src, unsigned long size);
-extern const s16 gEventObjectMovementData_084E6410[3];
-extern const s16 gEventObjectMovementData_084E6416[3];
+extern const s16 gMovementActionCoordUpdateOffsets1[3];
+extern const s16 gMovementActionCoordUpdateOffsets2[3];
 
 // イベントオブジェクトの方向を設定
 extern void SetEventObjectDirection(
@@ -1910,7 +1910,7 @@ u8 UpdateJumpAnim(
     u8 result;
 
     // ジャンプ距離データをコピー
-    memcpy(jumpDistances, gEventObjectMovementData_084E6416, 6);
+    memcpy(jumpDistances, gMovementActionCoordUpdateOffsets2, 6);
     result = callback(sprite);
 
     if (result == 1 && jumpDistances[sprite->jumpDataIndex] != 0)

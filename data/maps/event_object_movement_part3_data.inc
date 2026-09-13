@@ -1003,14 +1003,12 @@ sMovementActionFuncs_WalkNormalRight: @ 0x084E6404
 	.4byte MovementAction_WalkNormalRight_Step1
 	.4byte MovementAction_PauseSpriteAnim
 	@ pret/pokeemerald-jp direct xref for 0x084E6410: event_object_movement.s: InitJump
-	.globl gEventObjectMovementData_084E6410
-gEventObjectMovementData_084E6410:
+.globl gMovementActionCoordUpdateOffsets1
 gMovementActionCoordUpdateOffsets1: @ 0x084E6410
 	@ InitJump indexes this as three signed halfwords.
 	.2byte 0, 1, 1
 	@ pret/pokeemerald-jp direct xref for 0x084E6416: event_object_movement.s: UpdateJumpAnim
-	.globl gEventObjectMovementData_084E6416
-gEventObjectMovementData_084E6416:
+.globl gMovementActionCoordUpdateOffsets2
 gMovementActionCoordUpdateOffsets2: @ 0x084E6416
 	@ UpdateJumpAnim indexes this as three signed halfwords.
 	.2byte 0, 0, 1
