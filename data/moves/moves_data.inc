@@ -1776,32 +1776,22 @@ gDomeTourneyTree_Gfx: @ 0x08D82FB4
 	@ BEGIN RAYQUAZA SCENE 1 CLOUDS EXACT ASSETS
 	@ Complete Scene 1 clouds/rain BG asset set.
 	@ Editable sources -> exact original LZ77 build artifacts.
-	.globl gRayquazaSceneData_08DA3668
-gRayquazaSceneData_08DA3668:
 sLz77Block_08DA3668:
 	.globl gRaySceneDuoFight_Clouds_Gfx
 gRaySceneDuoFight_Clouds_Gfx: @ 0x08DA3668
 	.incbin "build/graphics/rayquaza_scene/scene_1/clouds.4bpp.lz"
-	.globl gRayquazaSceneData_08DA3A90
-gRayquazaSceneData_08DA3A90:
 sLz77Block_08DA3A90:
 	.globl gRaySceneDuoFight_Clouds_Pal
 gRaySceneDuoFight_Clouds_Pal: @ 0x08DA3A90
 	.incbin "build/graphics/rayquaza_scene/scene_1/clouds.gbapal.lz"
-	.globl gRayquazaSceneData_08DA3ACC
-gRayquazaSceneData_08DA3ACC:
 sLz77Block_08DA3ACC:
 	.globl gRaySceneDuoFight_Clouds1_Tilemap
 gRaySceneDuoFight_Clouds1_Tilemap: @ 0x08DA3ACC
 	.incbin "build/graphics/rayquaza_scene/scene_1/clouds1.bin.lz"
-	.globl gRayquazaSceneData_08DA3C30
-gRayquazaSceneData_08DA3C30:
 sLz77Block_08DA3C30:
 	.globl gRaySceneDuoFight_Clouds2_Tilemap
 gRaySceneDuoFight_Clouds2_Tilemap: @ 0x08DA3C30
 	.incbin "build/graphics/rayquaza_scene/scene_1/clouds2.bin.lz"
-	.globl gRayquazaSceneData_08DA3D30
-gRayquazaSceneData_08DA3D30:
 sLz77Block_08DA3D30:
 	.globl gRaySceneDuoFight_Clouds3_Tilemap
 gRaySceneDuoFight_Clouds3_Tilemap: @ 0x08DA3D30
