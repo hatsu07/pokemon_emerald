@@ -12402,7 +12402,7 @@ _081B5F16:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5F1C: .4byte 0x0203CBFC
+_081B5F1C: .4byte gPyramidBagMenuState
 	thumb_func_end CB2_ReturnToBagMenu
 
 	thumb_func_start Task_SetSacredAshCB

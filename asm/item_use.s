@@ -61,7 +61,7 @@ _080FD920:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD928: .4byte 0x0203CBF8
+_080FD928: .4byte gPyramidBagMenu
 _080FD92C: .4byte gItemUsePocketCallbacks
 	thumb_func_end SetUpItemUseCallback
 
@@ -2755,7 +2755,7 @@ _080FEDD2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEDD8: .4byte 0x0203CBF8
+_080FEDD8: .4byte gPyramidBagMenu
 _080FEDDC: .4byte ChooseMonForInBattleItem
 	thumb_func_end ItemUseInBattle_ShowPartyMenu
 
