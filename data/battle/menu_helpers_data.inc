@@ -19,8 +19,8 @@ gMenuHelpersData_0857B0F4: @ 0x0857B0F4
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x006D006D @ +0x0
-	.4byte gMailData_0857B0B4 + 0x4 @ +0x4
-	.4byte gMailData_0857B0B4 + 0x24 @ +0x8
+	.4byte sOamData_SwapLine @ +0x4
+	.4byte sAnims_SwapLine @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable
 	.4byte SpriteCallbackDummy

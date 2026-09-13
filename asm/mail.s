@@ -703,7 +703,7 @@ _08121AFA:
 	strb r1, [r2]
 	b _08121B5A
 	.align 2, 0
-_08121B44: .4byte gMailData_0857B0B4
+_08121B44: .4byte gText_FromSpace
 _08121B48: .4byte sMailRead
 _08121B4C:
 	adds r0, r1, #0
