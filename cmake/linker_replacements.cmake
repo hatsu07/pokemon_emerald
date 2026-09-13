@@ -248,12 +248,6 @@ sMEventNewsAssertFile = 0x082C5050;
 sMEventNewsAssertExpr = 0x082C5060;
 ]=])
 
-add_linker_absolute_bindings_if_missing(
-    "Batch369"
-    "sMathUtilWork = 0x0203A878;"
-    [=[
-sMathUtilWork = 0x0203A878;
-]=])
 
 add_linker_absolute_bindings("Batch372" [=[
 
