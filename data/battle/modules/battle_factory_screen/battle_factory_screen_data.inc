@@ -1,7 +1,7 @@
 	@ pret/pokeemerald-jp direct xref for 0x085D9C38: battle_factory_screen.s: Swap_Task_ScreenInfoTransitionOut, Swap_Task_ScreenInfoTransitionIn
-	.globl gBattleFactoryScreenData_085D9C38
-gBattleFactoryScreenData_085D9C38:
-	.globl gBattleFactoryScreenData_085D9C38
+	.globl sBattleFactoryScreenSharedAssets
+sBattleFactoryScreenSharedAssets:
+	.globl sBattleFactoryScreenSharedAssets
 	@ analyzed canonical ROM range 0x085D9C38-0x085DAD37
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1100 bytes=4352
@@ -278,8 +278,8 @@ gBattleFactoryScreenData_085D9C38:
 	.byte 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE
 	.byte 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0x0E
 	@ pret/pokeemerald-jp direct xref for 0x085DAD38: battle_factory_screen.s: CB2_InitSelectScreen, CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DAD38
-gBattleFactoryScreenData_085DAD38: @ 0x085DAD38
+	.globl sBattleFactoryScreenMenuGfx
+sBattleFactoryScreenMenuGfx: @ 0x085DAD38
 	@ analyzed canonical ROM range 0x085DAD38-0x085DB177
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x440 bytes=1088
@@ -352,8 +352,8 @@ gBattleFactoryScreenData_085DAD38: @ 0x085DAD38
 	.byte 0x77, 0x77, 0x44, 0x44, 0x77, 0x77, 0x44, 0x44, 0x77, 0x77, 0x44, 0x44, 0x77, 0x77, 0x44, 0x44
 	.byte 0x77, 0x77, 0x44, 0x44, 0x77, 0x77, 0x44, 0x44, 0x77, 0x77, 0x44, 0x44, 0x77, 0x77, 0x44, 0x44
 	@ pret/pokeemerald-jp direct xref for 0x085DB178: battle_factory_screen.s: CB2_InitSelectScreen, CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DB178
-gBattleFactoryScreenData_085DB178: @ 0x085DB178
+	.globl sBattleFactoryScreenMenuTilemap
+sBattleFactoryScreenMenuTilemap: @ 0x085DB178
 	@ analyzed canonical ROM range 0x085DB178-0x085DB977
 	@ semantic recovery: rodata; byte-verified against linked ROM
 	@ ANALYSIS: U8_DATA size=0xCC bytes=204
@@ -490,8 +490,8 @@ gBattleFactoryScreenData_085DB178: @ 0x085DB178
 	.byte 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00
 	.byte 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DB978: battle_factory_screen.s: CB2_InitSelectScreen, CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DB978
-gBattleFactoryScreenData_085DB978: @ 0x085DB978
+	.globl sBattleFactoryScreenMonPicBgTilemap
+sBattleFactoryScreenMonPicBgTilemap: @ 0x085DB978
 	@ analyzed canonical ROM range 0x085DB978-0x085DBA77
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x100 entries=128
@@ -512,8 +512,8 @@ gBattleFactoryScreenData_085DB978: @ 0x085DB978
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DBA78: battle_factory_screen.s: CB2_InitSelectScreen, CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DBA78
-gBattleFactoryScreenData_085DBA78: @ 0x085DBA78
+	.globl sBattleFactoryScreenMonPicBgGfx
+sBattleFactoryScreenMonPicBgGfx: @ 0x085DBA78
 	@ analyzed canonical ROM range 0x085DBA78-0x085DBAD7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x60 entries=48
@@ -524,8 +524,8 @@ gBattleFactoryScreenData_085DBA78: @ 0x085DBA78
 	.2byte 0x1111, 0x1111, 0x1111, 0x1111, 0x1111, 0x1111, 0x1111, 0x1111
 	.2byte 0x1111, 0x1111, 0x1111, 0x1111, 0x1111, 0x1111, 0x1111, 0x1111
 	@ pret/pokeemerald-jp direct xref for 0x085DBAD8: battle_factory_screen.s: CB2_InitSelectScreen, CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DBAD8
-gBattleFactoryScreenData_085DBAD8: @ 0x085DBAD8
+	.globl sBattleFactoryScreenMenuPal
+sBattleFactoryScreenMenuPal: @ 0x085DBAD8
 	@ analyzed canonical ROM range 0x085DBAD8-0x085DBB17
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x40 bytes=64
@@ -534,9 +534,9 @@ gBattleFactoryScreenData_085DBAD8: @ 0x085DBAD8
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xB4, 0x56, 0xDD, 0x77, 0x9B, 0x73, 0x17, 0x63
 	.byte 0x10, 0x42, 0x00, 0x00, 0x97, 0x7B, 0x55, 0x73, 0xF2, 0x66, 0xB0, 0x5E, 0xFF, 0x7F, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DBB18: battle_factory_screen.s: CB2_InitSelectScreen, CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DBB18
-gBattleFactoryScreenData_085DBB18:
-	.globl gBattleFactoryScreenData_085DBB18
+	.globl sBattleFactoryScreenMonPicBgPal
+sBattleFactoryScreenMonPicBgPal:
+	.globl sBattleFactoryScreenMonPicBgPal
 	@ analyzed canonical ROM range 0x085DBB18-0x085DBB37
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
@@ -548,13 +548,13 @@ gBattleFactoryScreenData_085DBB38: @ 0x085DBB38
 	@ analyzed canonical ROM range 0x085DBB38-0x085DBB5F
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x28 entries=10
-	.4byte gBattleFactoryScreenData_085D9C38 + 0x280 @ +0x0
+	.4byte sBattleFactoryScreenSharedAssets + 0x280 @ +0x0
 	.4byte 0x00650080 @ +0x4
-	.4byte gBattleFactoryScreenData_085D9C38 + 0x300 @ +0x8
+	.4byte sBattleFactoryScreenSharedAssets + 0x300 @ +0x8
 	.4byte 0x00660100 @ +0xC
-	.4byte gBattleFactoryScreenData_085D9C38 + 0x400 @ +0x10
+	.4byte sBattleFactoryScreenSharedAssets + 0x400 @ +0x10
 	.4byte 0x00670100 @ +0x14
-	.4byte gBattleFactoryScreenData_085D9C38 + 0x900 @ +0x18
+	.4byte sBattleFactoryScreenSharedAssets + 0x900 @ +0x18
 	.4byte 0x006D0800 @ +0x1C
 	.4byte 0 @ +0x20
 	.4byte 0 @ +0x24
@@ -570,14 +570,14 @@ gBattleFactoryScreenData_085DBB60: @ 0x085DBB60
 gBattleFactoryScreenData_085DBB70: @ 0x085DBB70
 	@ analyzed canonical ROM range 0x085DBB70-0x085DBB97
 	@ pointer/nullable table
-	.4byte gBattleFactoryScreenData_085D9C38 @ +0x0
+	.4byte sBattleFactoryScreenSharedAssets @ +0x0
 	@ ANALYSIS: U32_TABLE size=0x14 entries=5
 	.4byte 0x00000064 @ +0x4
-	.4byte gBattleFactoryScreenData_085D9C38 + 0x20 @ +0x8
+	.4byte sBattleFactoryScreenSharedAssets + 0x20 @ +0x8
 	.4byte 0x00000065 @ +0xC
-	.4byte gBattleFactoryScreenData_085D9C38 + 0x40 @ +0x10
+	.4byte sBattleFactoryScreenSharedAssets + 0x40 @ +0x10
 	.4byte 0x00000066 @ +0x14
-	.4byte gBattleFactoryScreenData_085DBB18 @ +0x18
+	.4byte sBattleFactoryScreenMonPicBgPal @ +0x18
 	@ ANALYSIS: U32_TABLE size=0xC entries=3
 	.4byte 0x00000067 @ +0x1C
 	.4byte 0 @ +0x20

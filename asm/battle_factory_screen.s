@@ -337,17 +337,17 @@ _0819A3D8:
 	adds r1, r1, r0
 	b _0819A58E
 	.align 2, 0
-_0819A3EC: .4byte gBattleFactoryScreenData_085DAD38
+_0819A3EC: .4byte sBattleFactoryScreenMenuGfx
 _0819A3F0: .4byte sSelectMenuTilesetBuffer
-_0819A3F4: .4byte gBattleFactoryScreenData_085DBA78
+_0819A3F4: .4byte sBattleFactoryScreenMonPicBgGfx
 _0819A3F8: .4byte sSelectMonPicBgTilesetBuffer
-_0819A3FC: .4byte gBattleFactoryScreenData_085DB178
+_0819A3FC: .4byte sBattleFactoryScreenMenuTilemap
 _0819A400: .4byte sSelectMenuTilemapBuffer
-_0819A404: .4byte gBattleFactoryScreenData_085DBAD8
+_0819A404: .4byte sBattleFactoryScreenMenuPal
 _0819A408: .4byte gBattleFactoryScreenData_085DBC74
 _0819A40C: .4byte sBattleFactoryScreenWork1
 _0819A410: .4byte gPlttBufferUnfaded
-_0819A414: .4byte gBattleFactoryScreenData_085DBB18
+_0819A414: .4byte sBattleFactoryScreenMonPicBgPal
 _0819A418: .4byte gMain
 .LCB2_InitSelectScreen_Case3:
 	ldr r0, _0819A464
@@ -382,7 +382,7 @@ _0819A418: .4byte gMain
 	b _0819A586
 	.align 2, 0
 _0819A464: .4byte sSelectMonPicBgTilemapBuffer
-_0819A468: .4byte gBattleFactoryScreenData_085DB978
+_0819A468: .4byte sBattleFactoryScreenMonPicBgTilemap
 .LCB2_InitSelectScreen_Case4:
 	ldr r0, _0819A4D8
 	bl LoadSpritePalettes
@@ -6278,7 +6278,7 @@ _0819D30A:
 	strh r1, [r0, #8]
 	b _0819D44A
 	.align 2, 0
-_0819D31C: .4byte gBattleFactoryScreenData_085D9C38
+_0819D31C: .4byte sBattleFactoryScreenSharedAssets
 _0819D320: .4byte gTasks
 .LSwap_Task_ScreenInfoTransitionOut_Case3:
 	ldr r0, _0819D388
@@ -6614,7 +6614,7 @@ _0819D5B2:
 	b _0819D6C0
 	.align 2, 0
 _0819D5D4: .4byte gPlttBufferFaded
-_0819D5D8: .4byte gBattleFactoryScreenData_085D9C38
+_0819D5D8: .4byte sBattleFactoryScreenSharedAssets
 .LSwap_Task_ScreenInfoTransitionIn_Case3:
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -6628,7 +6628,7 @@ _0819D5D8: .4byte gBattleFactoryScreenData_085D9C38
 	bl BeginNormalPaletteFade
 	b _0819D678
 	.align 2, 0
-_0819D5F4: .4byte gBattleFactoryScreenData_085D9C38
+_0819D5F4: .4byte sBattleFactoryScreenSharedAssets
 .LSwap_Task_ScreenInfoTransitionIn_Case4:
 	ldr r0, _0819D60C
 	ldrb r1, [r0, #7]
@@ -7227,15 +7227,15 @@ _0819DA8C: .4byte sSwapMonPicBgTilemapBuffer
 	adds r1, r1, r0
 	b _0819DD16
 	.align 2, 0
-_0819DB28: .4byte gBattleFactoryScreenData_085DAD38
+_0819DB28: .4byte sBattleFactoryScreenMenuGfx
 _0819DB2C: .4byte sSwapMenuTilesetBuffer
-_0819DB30: .4byte gBattleFactoryScreenData_085DBA78
+_0819DB30: .4byte sBattleFactoryScreenMonPicBgGfx
 _0819DB34: .4byte sSwapMonPicBgTilesetBuffer
-_0819DB38: .4byte gBattleFactoryScreenData_085DB178
+_0819DB38: .4byte sBattleFactoryScreenMenuTilemap
 _0819DB3C: .4byte sSwapMenuTilemapBuffer
-_0819DB40: .4byte gBattleFactoryScreenData_085DBAD8
+_0819DB40: .4byte sBattleFactoryScreenMenuPal
 _0819DB44: .4byte gBattleFactoryScreenData_085DC1C4
-_0819DB48: .4byte gBattleFactoryScreenData_085DBB18
+_0819DB48: .4byte sBattleFactoryScreenMonPicBgPal
 _0819DB4C: .4byte gMain
 .LCB2_InitSwapScreen_Case3:
 	ldr r0, _0819DB74
@@ -7255,7 +7255,7 @@ _0819DB4C: .4byte gMain
 	b _0819DD0E
 	.align 2, 0
 _0819DB74: .4byte sSwapMonPicBgTilemapBuffer
-_0819DB78: .4byte gBattleFactoryScreenData_085DB978
+_0819DB78: .4byte sBattleFactoryScreenMonPicBgTilemap
 .LCB2_InitSwapScreen_Case4:
 	ldr r0, _0819DBA0
 	bl LoadSpritePalettes
