@@ -1582,7 +1582,7 @@ _08033178: .4byte sLinkSendTaskId
 _0803317C: .4byte 0x03005B60
 _08033180: .4byte Task_HandleCopyReceivedLinkBuffersData
 _08033184: .4byte sLinkReceiveTaskId
-_08033188: .4byte 0x020229BE
+_08033188: .4byte sLinkBattleControllerDataTransferActive
 	thumb_func_end CreateTasksForSendRecvLinkBuffers
 
 	thumb_func_start PrepareBufferDataTransferLink
