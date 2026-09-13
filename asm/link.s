@@ -3311,7 +3311,7 @@ _0800A80C:
 	b _0800A834
 	.align 2, 0
 _0800A820: .4byte 0x030031E0
-_0800A824: .4byte 0x020227C0
+_0800A824: .4byte sLinkErrorState
 _0800A828:
 	ldr r0, _0800A838
 	str r0, [r2]
@@ -3543,7 +3543,7 @@ _0800A9D0:
 _0800A9D4: .4byte 0x0202267C
 _0800A9D8: .4byte 0x03003180
 _0800A9DC: .4byte 0x03003198
-_0800A9E0: .4byte 0x020227B8
+_0800A9E0: .4byte sLinkErrorBuffer
 _0800A9E4: .4byte 0x030041D0
 _0800A9E8: .4byte 0x03003200
 _0800A9EC: .4byte CB2_LinkError
@@ -3562,7 +3562,7 @@ SetLinkErrorBuffer: @ 0x0800A9F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800AA08: .4byte 0x020227B8
+_0800AA08: .4byte sLinkErrorBuffer
 	thumb_func_end SetLinkErrorBuffer
 
 	thumb_func_start CB2_LinkError
@@ -3678,10 +3678,10 @@ _0800AB24: .4byte 0x03007550
 _0800AB28: .4byte 0x030075A0
 _0800AB2C: .4byte 0x02000000
 _0800AB30: .4byte 0x0300319C
-_0800AB34: .4byte 0x020227B8
+_0800AB34: .4byte sLinkErrorBuffer
 _0800AB38: .4byte VBlankCB_LinkError
 _0800AB3C: .4byte sLinkErrorBgTemplates
-_0800AB40: .4byte 0x020227C4
+_0800AB40: .4byte sLinkErrorBgTilemap
 _0800AB44: .4byte sLinkErrorWindowTemplates
 _0800AB48: .4byte gStandardMenuPalette
 _0800AB4C: .4byte 0x030027A0
@@ -3851,7 +3851,7 @@ _0800ACB4:
 	bl ErrorMsg_MoveCloserToPartner
 	b _0800AD3C
 	.align 2, 0
-_0800ACC4: .4byte 0x020227B8
+_0800ACC4: .4byte sLinkErrorBuffer
 _0800ACC8:
 	bl ErrorMsg_CheckConnections
 	b _0800AD3C
@@ -3866,7 +3866,7 @@ _0800ACCE:
 	bl ShowBg
 	b _0800AD3C
 	.align 2, 0
-_0800ACE4: .4byte 0x020227B8
+_0800ACE4: .4byte sLinkErrorBuffer
 _0800ACE8:
 	movs r0, #0x16
 	bl PlaySE
@@ -3936,7 +3936,7 @@ _0800AD70: .4byte sLinkTextColors
 _0800AD74: .4byte gText_ABtnRegistrationCounter
 _0800AD78: .4byte 0x03002360
 _0800AD7C: .4byte 0x0300319C
-_0800AD80: .4byte 0x020227B8
+_0800AD80: .4byte sLinkErrorBuffer
 _0800AD84:
 	cmp r2, #2
 	bne _0800AD9E
