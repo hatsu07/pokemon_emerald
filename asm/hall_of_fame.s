@@ -2022,7 +2022,7 @@ _08174390: .4byte gStringVar1
 _08174394: .4byte gTasks
 _08174398: .4byte gStringVar4
 _0817439C: .4byte gText_HallOfFameEntryNumberText
-_081743A0: .4byte gHallOfFameData_085C8E7C
+_081743A0: .4byte gText_PickCancel
 _081743A4:
 	ldr r1, _081743D4
 	movs r0, #1
@@ -2048,7 +2048,7 @@ _081743B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081743D4: .4byte gHallOfFameData_085C8E68
+_081743D4: .4byte gText_PickNextCancel
 _081743D8: .4byte gTasks
 _081743DC: .4byte Task_HofPC_PrintMonInfo
 	thumb_func_end Task_HofPC_DrawSpritesPrintText

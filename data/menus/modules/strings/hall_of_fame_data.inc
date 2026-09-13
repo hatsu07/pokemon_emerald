@@ -131,8 +131,8 @@ gText_NextBack: @ 0x085C8E5C
 	.endif
 	.space 0x1, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085C8E68: hall_of_fame.s: Task_HofPC_DrawSpritesPrintText
-	.globl gHallOfFameData_085C8E68
-gHallOfFameData_085C8E68: @ 0x085C8E68
+	.globl gText_PickNextCancel
+gText_PickNextCancel: @ 0x085C8E68
 	@ analyzed canonical ROM range 0x085C8E68-0x085C8E74
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
@@ -140,8 +140,8 @@ gHallOfFameData_085C8E68: @ 0x085C8E68
 	.string "おわる{EOS}"
 	.space 0x3, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085C8E7C: hall_of_fame.s: Task_HofPC_DrawSpritesPrintText
-	.globl gHallOfFameData_085C8E7C
-gHallOfFameData_085C8E7C: @ 0x085C8E7C
+	.globl gText_PickCancel
+gText_PickCancel: @ 0x085C8E7C
 	@ analyzed canonical ROM range 0x085C8E7C-0x085C8E85
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
