@@ -172,8 +172,8 @@ _0819A218:
 	.align 2, 0
 _0819A250: .4byte sFactorySelectMons
 _0819A254: .4byte PLTT + 0x6000
-_0819A258: .4byte gBattleFactoryScreenData_085DBC30
-_0819A25C: .4byte gBattleFactoryScreenData_085DBC3C
+_0819A258: .4byte sBattleFactorySelectBgTemplates
+_0819A25C: .4byte sBattleFactorySelectWindowTemplates
 .LCB2_InitSelectScreen_Case1:
 	ldr r5, _0819A328
 	movs r4, #0x88
@@ -344,7 +344,7 @@ _0819A3F8: .4byte sSelectMonPicBgTilesetBuffer
 _0819A3FC: .4byte sBattleFactoryScreenMenuTilemap
 _0819A400: .4byte sSelectMenuTilemapBuffer
 _0819A404: .4byte sBattleFactoryScreenMenuPal
-_0819A408: .4byte gBattleFactoryScreenData_085DBC74
+_0819A408: .4byte sBattleFactorySelectTextPal
 _0819A40C: .4byte sBattleFactoryScreenWork1
 _0819A410: .4byte gPlttBufferUnfaded
 _0819A414: .4byte sBattleFactoryScreenMonPicBgPal
@@ -427,9 +427,9 @@ _0819A468: .4byte sBattleFactoryScreenMonPicBgTilemap
 	bl SetGpuReg
 	b _0819A4FA
 	.align 2, 0
-_0819A4D8: .4byte gBattleFactoryScreenData_085DBB70
-_0819A4DC: .4byte gBattleFactoryScreenData_085DBB38
-_0819A4E0: .4byte gBattleFactoryScreenData_085DBB60
+_0819A4D8: .4byte sBattleFactorySelectSpritePalettes
+_0819A4DC: .4byte sBattleFactorySelectSpriteSheets
+_0819A4E0: .4byte sBattleFactorySelectBallGfx
 _0819A4E4: .4byte Select_VblankCb
 _0819A4E8: .4byte sBattleFactoryScreenWork1
 _0819A4EC: .4byte 0x1248
@@ -2700,7 +2700,7 @@ Select_PrintMonSpecies:
 _0819B6F8: .4byte sBattleFactoryScreenWork1
 _0819B6FC: .4byte gStringVar4
 _0819B700: .4byte gSpeciesNames
-_0819B704: .4byte gBattleFactoryScreenData_085DBC81
+_0819B704: .4byte sBattleFactorySelectSpeciesNameTextColors
 	thumb_func_end Select_PrintMonSpecies
 
 	thumb_func_start Select_PrintSelectMonString
@@ -2821,7 +2821,7 @@ Select_PrintMenuOptions:
 	b _0819B818
 	.align 2, 0
 _0819B7F4: .4byte sBattleFactoryScreenWork1
-_0819B7F8: .4byte gBattleFactoryScreenData_085DBC7E
+_0819B7F8: .4byte sBattleFactorySelectMenuOptionTextColors
 _0819B7FC: .4byte gText_BattleFactorySelectSummaryOption
 _0819B800: .4byte gText_BattleFactorySelectDeselect
 _0819B804:
@@ -2855,7 +2855,7 @@ _0819B818:
 	bx r0
 	.align 2, 0
 _0819B840: .4byte gText_Rent
-_0819B844: .4byte gBattleFactoryScreenData_085DBC7E
+_0819B844: .4byte sBattleFactorySelectMenuOptionTextColors
 _0819B848: .4byte gText_Others2
 	thumb_func_end Select_PrintMenuOptions
 
@@ -2896,7 +2896,7 @@ Select_PrintYesNoOptions:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B89C: .4byte gBattleFactoryScreenData_085DBC7E
+_0819B89C: .4byte sBattleFactorySelectMenuOptionTextColors
 _0819B8A0: .4byte gText_Yes2
 _0819B8A4: .4byte gText_BattleFactorySelectNo
 	thumb_func_end Select_PrintYesNoOptions

@@ -543,8 +543,8 @@ sBattleFactoryScreenMonPicBgPal:
 	.byte 0x00, 0x00, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77
 	.byte 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77, 0xFA, 0x77
 	@ pret/pokeemerald-jp direct xref for 0x085DBB38: battle_factory_screen.s: CB2_InitSelectScreen
-	.globl gBattleFactoryScreenData_085DBB38
-gBattleFactoryScreenData_085DBB38: @ 0x085DBB38
+	.globl sBattleFactorySelectSpriteSheets
+sBattleFactorySelectSpriteSheets: @ 0x085DBB38
 	@ analyzed canonical ROM range 0x085DBB38-0x085DBB5F
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x28 entries=10
@@ -559,15 +559,15 @@ gBattleFactoryScreenData_085DBB38: @ 0x085DBB38
 	.4byte 0 @ +0x20
 	.4byte 0 @ +0x24
 	@ pret/pokeemerald-jp direct xref for 0x085DBB60: battle_factory_screen.s: CB2_InitSelectScreen
-	.globl gBattleFactoryScreenData_085DBB60
-gBattleFactoryScreenData_085DBB60: @ 0x085DBB60
+	.globl sBattleFactorySelectBallGfx
+sBattleFactorySelectBallGfx: @ 0x085DBB60
 	@ analyzed canonical ROM range 0x085DBB60-0x085DBB6F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x06BC, 0x0859, 0x0800, 0x0064, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DBB70: battle_factory_screen.s: CB2_InitSelectScreen
-	.globl gBattleFactoryScreenData_085DBB70
-gBattleFactoryScreenData_085DBB70: @ 0x085DBB70
+	.globl sBattleFactorySelectSpritePalettes
+sBattleFactorySelectSpritePalettes: @ 0x085DBB70
 	@ analyzed canonical ROM range 0x085DBB70-0x085DBB97
 	@ pointer/nullable table
 	.4byte sBattleFactoryScreenSharedAssets @ +0x0

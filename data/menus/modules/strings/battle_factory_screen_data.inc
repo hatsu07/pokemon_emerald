@@ -73,15 +73,15 @@ sSelect_MenuOptionFuncs: @ 0x085DBC24
 	.4byte Select_OptionRentDeselect
 	.4byte Select_OptionOthers
 	@ pret/pokeemerald-jp direct xref for 0x085DBC30: battle_factory_screen.s: CB2_InitSelectScreen
-	.globl gBattleFactoryScreenData_085DBC30
-gBattleFactoryScreenData_085DBC30: @ 0x085DBC30
+	.globl sBattleFactorySelectBgTemplates
+sBattleFactorySelectBgTemplates: @ 0x085DBC30
 	@ analyzed canonical ROM range 0x085DBC30-0x085DBC3B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0180, 0x0000, 0x3195, 0x0000, 0x21BB, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DBC3C: battle_factory_screen.s: CB2_InitSelectScreen
-	.globl gBattleFactoryScreenData_085DBC3C
-gBattleFactoryScreenData_085DBC3C: @ 0x085DBC3C
+	.globl sBattleFactorySelectWindowTemplates
+sBattleFactorySelectWindowTemplates: @ 0x085DBC3C
 	@ analyzed canonical ROM range 0x085DBC3C-0x085DBC73
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x38 entries=28
@@ -90,22 +90,22 @@ gBattleFactoryScreenData_085DBC3C: @ 0x085DBC3C
 	.2byte 0x1700, 0x030E, 0x0F04, 0x0081, 0x1400, 0x0900, 0x0F02, 0x008D
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DBC74: battle_factory_screen.s: CB2_InitSelectScreen
-	.globl gBattleFactoryScreenData_085DBC74
-gBattleFactoryScreenData_085DBC74: @ 0x085DBC74
+	.globl sBattleFactorySelectTextPal
+sBattleFactorySelectTextPal: @ 0x085DBC74
 	@ analyzed canonical ROM range 0x085DBC74-0x085DBC7D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0000, 0x0000, 0x7FFF, 0x0000, 0x001F
 	@ pret/pokeemerald-jp direct xref for 0x085DBC7E: battle_factory_screen.s: Select_PrintMenuOptions, Select_PrintYesNoOptions
-	.globl gBattleFactoryScreenData_085DBC7E
-gBattleFactoryScreenData_085DBC7E: @ 0x085DBC7E
+	.globl sBattleFactorySelectMenuOptionTextColors
+sBattleFactorySelectMenuOptionTextColors: @ 0x085DBC7E
 	@ analyzed canonical ROM range 0x085DBC7E-0x085DBC80
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x02, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DBC81: battle_factory_screen.s: Select_PrintMonSpecies
-	.globl gBattleFactoryScreenData_085DBC81
-gBattleFactoryScreenData_085DBC81: @ 0x085DBC81
+	.globl sBattleFactorySelectSpeciesNameTextColors
+sBattleFactorySelectSpeciesNameTextColors: @ 0x085DBC81
 	@ analyzed canonical ROM range 0x085DBC81-0x085DBDDF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x15F bytes=351
