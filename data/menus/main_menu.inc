@@ -63,11 +63,6 @@ sNewGameBirchSpeechTextWindows: @ 0x082D2910
 	window_template 0, 3, 2, 9, 10, 15, 0x06D
 	null_window_template
 
-	.globl gMainMenuData_082D2910
-gMainMenuData_082D2910 = sNewGameBirchSpeechTextWindows
-	.globl gMainMenuData_082D2918
-gMainMenuData_082D2918 = sNewGameBirchSpeechTextWindows + 8
-	.globl gMainMenuData_082D2918
 	.globl sMainMenuBgPal
 sMainMenuBgPal: @ 0x082D2930
 	.incbin "build/graphics/main_menu/main_menu_bg.gbapal"
