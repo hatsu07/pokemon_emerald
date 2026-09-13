@@ -384,7 +384,7 @@ _08009278:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800928C: .4byte 0x0202267C
+_0800928C: .4byte sLinkOpen
 _08009290: .4byte 0x030031B0
 _08009294: .4byte 0x0000EFFF
 	thumb_func_end InitLink
@@ -516,7 +516,7 @@ _08009398:
 	.align 2, 0
 _080093A8: .4byte 0x030031C4
 _080093AC: .4byte 0x0300319C
-_080093B0: .4byte 0x0202267C
+_080093B0: .4byte sLinkOpen
 	thumb_func_end CloseLink
 
 	thumb_func_start TestBlockTransfer
@@ -627,8 +627,8 @@ _08009484: .4byte 0x03000D68
 _08009488: .4byte 0x00000342
 _0800948C: .4byte 0x0202207C
 _08009490: .4byte 0x030031E8
-_08009494: .4byte 0x02022074
-_08009498: .4byte 0x02022075
+_08009494: .4byte sLinkTestBlockTransferActive
+_08009498: .4byte sLinkTestBlockTransferState
 	thumb_func_end TestBlockTransfer
 
 	thumb_func_start LinkTestProcessKeyInput
@@ -719,7 +719,7 @@ _0800953C: .4byte 0x03002360
 _08009540: .4byte 0x030031E4
 _08009544: .4byte 0x02004000
 _08009548: .4byte 0x00002004
-_0800954C: .4byte 0x02022074
+_0800954C: .4byte sLinkTestBlockTransferActive
 _08009550: .4byte 0x030027E8
 _08009554: .4byte 0x030031E0
 	thumb_func_end LinkTestProcessKeyInput
@@ -751,7 +751,7 @@ LinkMain2: @ 0x0800957C
 	movs r0, #0
 	b _080095D8
 	.align 2, 0
-_0800958C: .4byte 0x0202267C
+_0800958C: .4byte sLinkOpen
 _08009590:
 	movs r1, #0
 	ldr r5, _080095E0
@@ -1700,7 +1700,7 @@ OpenLinkTimed: @ 0x08009C70
 	bx r0
 	.align 2, 0
 _08009C84: .4byte 0x03000D5C
-_08009C88: .4byte 0x02022680
+_08009C88: .4byte sLinkDataExchangeTimer
 	thumb_func_end OpenLinkTimed
 
 	thumb_func_start GetLinkPlayerDataExchangeStatusTimed
@@ -1884,7 +1884,7 @@ _08009DF2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08009DF8: .4byte 0x02022680
+_08009DF8: .4byte sLinkDataExchangeTimer
 _08009DFC: .4byte 0x03000D5C
 	thumb_func_end GetLinkPlayerDataExchangeStatusTimed
 
@@ -3010,7 +3010,7 @@ _0800A5DC:
 _0800A5FC: .4byte 0x030031A0
 _0800A600: .4byte 0x030031C0
 _0800A604: .4byte 0x020226A0
-_0800A608: .4byte 0x0202272C
+_0800A608: .4byte sSavedLinkPlayers
 	thumb_func_end SaveLinkPlayers
 
 	thumb_func_start GetSavedPlayerCount
@@ -3095,7 +3095,7 @@ _0800A678:
 	.align 2, 0
 _0800A694: .4byte 0x030031A0
 _0800A698: .4byte 0x020226A0
-_0800A69C: .4byte 0x0202272C
+_0800A69C: .4byte sSavedLinkPlayers
 _0800A6A0: .4byte 0x00002288
 _0800A6A4: .4byte 0x0202267E
 _0800A6A8:
@@ -3128,7 +3128,7 @@ _0800A6BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A6D8: .4byte 0x0202272C
+_0800A6D8: .4byte sSavedLinkPlayers
 	thumb_func_end ClearSavedLinkPlayers
 
 	thumb_func_start CheckLinkPlayersMatchSaved
@@ -3189,7 +3189,7 @@ _0800A73C:
 	bx r0
 	.align 2, 0
 _0800A748: .4byte 0x030031A0
-_0800A74C: .4byte 0x0202272C
+_0800A74C: .4byte sSavedLinkPlayers
 _0800A750: .4byte 0x020226A0
 _0800A754: .4byte 0x0300310C
 _0800A758: .4byte CB2_LinkError
@@ -3540,7 +3540,7 @@ _0800A9D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800A9D4: .4byte 0x0202267C
+_0800A9D4: .4byte sLinkOpen
 _0800A9D8: .4byte 0x03003180
 _0800A9DC: .4byte 0x03003198
 _0800A9E0: .4byte sLinkErrorBuffer
