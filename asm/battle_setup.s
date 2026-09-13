@@ -2810,7 +2810,7 @@ _080B1560:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B1564: .4byte gBattleSetupData_085C93D0
+_080B1564: .4byte gBattleSetupText_EmptyString
 	thumb_func_end ReturnEmptyStringIfNull
 
 	thumb_func_start GetIntroSpeechOfApproachingTrainer

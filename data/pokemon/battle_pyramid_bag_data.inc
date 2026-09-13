@@ -25,7 +25,7 @@ sPyramidBagMenuActions:
 	.4byte BagAction_Cancel
 	.4byte gText_ItemActionUse
 	.4byte BagAction_UseInBattle
-	.4byte gBattleSetupData_085C93D0
+	.4byte gBattleSetupText_EmptyString
 	.4byte NULL
 	@ pret/pokeemerald-jp direct xref for 0x085EF758: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
 	.globl gBattlePyramidBagData_085EF758

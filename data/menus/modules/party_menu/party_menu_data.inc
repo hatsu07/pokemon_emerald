@@ -147,7 +147,7 @@ sActionStringTable: @ 0x085E13AC
 	.4byte gText_PokemonAreNeeded
 	.4byte gText_PokemonCantBeSame
 	.4byte gText_NoIdenticalHoldItems
-	.4byte gBattleSetupData_085C93D0
+	.4byte gBattleSetupText_EmptyString
 	.4byte gText_DoWhatWithPokemon
 	.4byte gText_RestoreWhichMove
 	.4byte gText_BoostPp

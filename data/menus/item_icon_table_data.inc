@@ -519,7 +519,7 @@ sItemMenuActions:
 	.4byte ItemMenu_GiveFavorLady @ ROM pointer 0x081ADC99
 	.4byte gText_PartyMenuConfirm @ ROM pointer 0x085C93BB
 	.4byte ItemMenu_ConfirmQuizLady @ ROM pointer 0x081ADCE9
-	.4byte gBattleSetupData_085C93D0 @ ROM pointer 0x085C93D0
+	.4byte gBattleSetupText_EmptyString @ ROM pointer 0x085C93D0
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: RAW_RANGE offset=0x5DF864, size=0x4
     .globl sContextMenuItems_ItemsPocket
