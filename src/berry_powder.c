@@ -16,7 +16,9 @@ typedef unsigned int u32;
 #define SAVE2_ENCRYPTION_KEY (*(u32 *)(SAVE_BLOCK2_PTR + 0xAC))
 #define BERRY_POWDER_PTR ((u32 *)(SAVE_BLOCK2_PTR + 0x1F4))
 extern u16 gSpecialVar_0x8004;
-#define STRING_VAR1 ((u8 *)0x02021C40)
+extern u8 gStringVar1[];
+
+#define STRING_VAR1 ((u8 *)gStringVar1)
 #define TEXT_POWDER ((const u8 *)0x085CCCEE)
 extern u8 BERRY_POWDER_VENDOR_WINDOW_ID;
 
