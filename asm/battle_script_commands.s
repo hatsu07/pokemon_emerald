@@ -30949,7 +30949,7 @@ _080552DE:
 	strh r1, [r0]
 	b _08055312
 	.align 2, 0
-_080552F8: .4byte gBattleScriptCommandsData_082ECDAC
+_080552F8: .4byte sWeightToDamageTable
 _080552FC: .4byte 0x0000FFFF
 _08055300: .4byte gBattleMons
 _08055304: .4byte gBattlerTarget

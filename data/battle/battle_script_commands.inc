@@ -499,6 +499,7 @@ sNaturePowerMoves:
 	@ pret/pokeemerald-jp direct xref for 0x082ECDAC: battle_script_commands.s: atkDD_weightdamagecalculation
 	.globl gBattleScriptCommandsData_082ECDAC
 gBattleScriptCommandsData_082ECDAC: @ 0x082ECDAC
+.globl sWeightToDamageTable
 sWeightToDamageTable:
 	.2byte 100, 20
 	.2byte 250, 40
