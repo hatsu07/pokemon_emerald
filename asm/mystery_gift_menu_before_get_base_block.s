@@ -635,7 +635,7 @@ _080183F0:
 	adds r0, #1
 	b _0801842A
 	.align 2, 0
-_080183F8: .4byte 0x0202290C
+_080183F8: .4byte sMysteryGiftMenuState
 _080183FC: .4byte 0x03002360
 _08018400:
 	movs r0, #1
@@ -655,7 +655,7 @@ _08018400:
 	movs r0, #1
 	b _0801842E
 	.align 2, 0
-_08018424: .4byte 0x0202290C
+_08018424: .4byte sMysteryGiftMenuState
 _08018428:
 	movs r0, #2
 _0801842A:
@@ -689,7 +689,7 @@ HideDownArrow: @ 0x08018438
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801845C: .4byte 0x0202290C
+_0801845C: .4byte sMysteryGiftMenuState
 	thumb_func_end HideDownArrow
 
 	thumb_func_start ShowDownArrow
@@ -711,7 +711,7 @@ ShowDownArrow: @ 0x08018460
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08018484: .4byte 0x0202290C
+_08018484: .4byte sMysteryGiftMenuState
 	thumb_func_end ShowDownArrow
 
 	thumb_func_start unref_HideDownArrowAndWaitButton

@@ -18,7 +18,7 @@ mevent_srv_init_wnews: @ 0x0801CB24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801CB40: .4byte 0x02022930
+_0801CB40: .4byte sMysteryGiftServer
 _0801CB44: .4byte gMysteryGiftServerScript_SendWonderNews
 	thumb_func_end mevent_srv_init_wnews
 
@@ -37,7 +37,7 @@ mevent_srv_new_wcard: @ 0x0801CB48
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801CB64: .4byte 0x02022930
+_0801CB64: .4byte sMysteryGiftServer
 _0801CB68: .4byte gMysteryGiftServerScript_SendWonderCard
 	thumb_func_end mevent_srv_new_wcard
 
@@ -52,7 +52,7 @@ mevent_srv_common_do_exec: @ 0x0801CB6C
 	movs r0, #3
 	b _0801CBA0
 	.align 2, 0
-_0801CB7C: .4byte 0x02022930
+_0801CB7C: .4byte sMysteryGiftServer
 _0801CB80:
 	bl mevent_srv_exec_common
 	adds r5, r0, #0
