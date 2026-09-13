@@ -86,7 +86,7 @@ PlaySlotMachine: @ 0x0812A550
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A58C: .4byte 0x0203A800
+_0812A58C: .4byte sSlotMachine
 _0812A590: .4byte Task_FadeToSlotMachine
 _0812A594: .4byte 0x03005B60
 	thumb_func_end PlaySlotMachine
@@ -237,7 +237,7 @@ SlotMachine_VBlankCallback: @ 0x0812A698
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A6E0: .4byte 0x0203A800
+_0812A6E0: .4byte sSlotMachine
 	thumb_func_end SlotMachine_VBlankCallback
 
 	thumb_func_start PlaySlotMachine_Internal
@@ -296,7 +296,7 @@ SlotMachine_InitFromTask: @ 0x0812A720
 	.align 2, 0
 _0812A750: .4byte SlotMachineDummyTask
 _0812A754: .4byte 0x03005B60
-_0812A758: .4byte 0x0203A800
+_0812A758: .4byte sSlotMachine
 	thumb_func_end SlotMachine_InitFromTask
 
 	thumb_func_start SlotMachineDummyTask
@@ -588,7 +588,7 @@ _0812A944:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A9B4: .4byte 0x0203A800
+_0812A9B4: .4byte sSlotMachine
 _0812A9B8: .4byte sSlotMachineInitialReelPositions
 	thumb_func_end SlotMachineSetup_0_1
 
@@ -753,7 +753,7 @@ _0812AAE8:
 	.align 2, 0
 _0812AB08: .4byte sSlotActions
 _0812AB0C: .4byte 0x03005B60
-_0812AB10: .4byte 0x0203A800
+_0812AB10: .4byte sSlotMachine
 	thumb_func_end RunSlotActions
 
 	thumb_func_start SlotAction_UnfadeScreen
@@ -781,7 +781,7 @@ SlotAction_UnfadeScreen: @ 0x0812AB14
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AB44: .4byte 0x0203A800
+_0812AB44: .4byte sSlotMachine
 	thumb_func_end SlotAction_UnfadeScreen
 
 	thumb_func_start SlotAction_WaitForUnfade
@@ -804,7 +804,7 @@ _0812AB60:
 	bx r1
 	.align 2, 0
 _0812AB68: .4byte gPaletteFade
-_0812AB6C: .4byte 0x0203A800
+_0812AB6C: .4byte sSlotMachine
 	thumb_func_end SlotAction_WaitForUnfade
 
 	thumb_func_start SlotAction_SetSlotMachineVars
@@ -832,7 +832,7 @@ SlotAction_SetSlotMachineVars: @ 0x0812AB70
 	strb r0, [r3]
 	b _0812ABB0
 	.align 2, 0
-_0812AB9C: .4byte 0x0203A800
+_0812AB9C: .4byte sSlotMachine
 _0812ABA0:
 	ldrb r0, [r3, #0xa]
 	cmp r0, #0
@@ -864,7 +864,7 @@ _0812ABCC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812ABD4: .4byte 0x0203A800
+_0812ABD4: .4byte sSlotMachine
 	thumb_func_end SlotAction3
 
 	thumb_func_start SlotAction4
@@ -889,7 +889,7 @@ _0812ABF8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AC00: .4byte 0x0203A800
+_0812AC00: .4byte sSlotMachine
 _0812AC04: .4byte 0x0000270E
 	thumb_func_end SlotAction4
 
@@ -910,7 +910,7 @@ SlotAction_AwaitPlayerInput: @ 0x0812AC08
 	b _0812ACF2
 	.align 2, 0
 _0812AC24: .4byte 0x03002360
-_0812AC28: .4byte 0x0203A800
+_0812AC28: .4byte sSlotMachine
 _0812AC2C:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -959,7 +959,7 @@ _0812AC6A:
 	bl PlaySE
 	b _0812ACF4
 	.align 2, 0
-_0812AC88: .4byte 0x0203A800
+_0812AC88: .4byte sSlotMachine
 _0812AC8C:
 	movs r0, #6
 	strb r0, [r2]
@@ -1022,7 +1022,7 @@ _0812ACF4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812ACFC: .4byte 0x0203A800
+_0812ACFC: .4byte sSlotMachine
 _0812AD00: .4byte 0x03002360
 	thumb_func_end SlotAction_AwaitPlayerInput
 
@@ -1055,7 +1055,7 @@ SlotAction_PrintYouDontHaveThreeCoins: @ 0x0812AD04
 	bx r1
 	.align 2, 0
 _0812AD3C: .4byte gText_YouDontHaveThreeCoins
-_0812AD40: .4byte 0x0203A800
+_0812AD40: .4byte sSlotMachine
 	thumb_func_end SlotAction_PrintYouDontHaveThreeCoins
 
 	thumb_func_start SlotAction_ExitMessage_9999Coins
@@ -1080,7 +1080,7 @@ _0812AD62:
 	bx r1
 	.align 2, 0
 _0812AD68: .4byte 0x03002360
-_0812AD6C: .4byte 0x0203A800
+_0812AD6C: .4byte sSlotMachine
 	thumb_func_end SlotAction_ExitMessage_9999Coins
 
 	thumb_func_start SlotAction_GivingInformation
@@ -1099,7 +1099,7 @@ _0812AD84:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AD8C: .4byte 0x0203A800
+_0812AD8C: .4byte sSlotMachine
 	thumb_func_end SlotAction_GivingInformation
 
 	thumb_func_start SlotAction9
@@ -1129,7 +1129,7 @@ SlotAction9: @ 0x0812AD90
 	movs r0, #0xa
 	b _0812ADDE
 	.align 2, 0
-_0812ADD0: .4byte 0x0203A800
+_0812ADD0: .4byte sSlotMachine
 _0812ADD4:
 	movs r0, #1
 	bl CreateDigitalDisplayScene
@@ -1153,7 +1153,7 @@ _0812ADF6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AE00: .4byte 0x0203A800
+_0812AE00: .4byte sSlotMachine
 	thumb_func_end SlotAction9
 
 	thumb_func_start SlotAction10
@@ -1179,7 +1179,7 @@ _0812AE28:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AE30: .4byte 0x0203A800
+_0812AE30: .4byte sSlotMachine
 	thumb_func_end SlotAction10
 
 	thumb_func_start SlotAction_SetLuckySpins
@@ -1202,7 +1202,7 @@ _0812AE50:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AE58: .4byte 0x0203A800
+_0812AE58: .4byte sSlotMachine
 	thumb_func_end SlotAction_SetLuckySpins
 
 	thumb_func_start SlotAction_AwaitReelStop
@@ -1233,7 +1233,7 @@ _0812AE88:
 	bx r1
 	.align 2, 0
 _0812AE90: .4byte 0x03002360
-_0812AE94: .4byte 0x0203A800
+_0812AE94: .4byte sSlotMachine
 	thumb_func_end SlotAction_AwaitReelStop
 
 	thumb_func_start SlotAction_WaitForAllReelsToStop
@@ -1263,7 +1263,7 @@ _0812AEC4:
 	movs r0, #1
 	b _0812AECE
 	.align 2, 0
-_0812AEC8: .4byte 0x0203A800
+_0812AEC8: .4byte sSlotMachine
 _0812AECC:
 	movs r0, #0
 _0812AECE:
@@ -1325,7 +1325,7 @@ _0812AF22:
 	bl CreateDigitalDisplayScene
 	b _0812AF72
 	.align 2, 0
-_0812AF40: .4byte 0x0203A800
+_0812AF40: .4byte sSlotMachine
 _0812AF44: .4byte 0x00000185
 _0812AF48:
 	movs r0, #0x40
@@ -1397,7 +1397,7 @@ _0812AFB6:
 	bl DisplayPikaPower
 	b _0812AFFE
 	.align 2, 0
-_0812AFD8: .4byte 0x0203A800
+_0812AFD8: .4byte sSlotMachine
 _0812AFDC:
 	movs r0, #3
 	bl CreateDigitalDisplayScene
@@ -1440,7 +1440,7 @@ _0812B020:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B028: .4byte 0x0203A800
+_0812B028: .4byte sSlotMachine
 	thumb_func_end SlotAction_WaitForPayoutToBeAwarded
 
 	thumb_func_start SlotAction_EndOfRoll
@@ -1505,7 +1505,7 @@ _0812B098:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B0A0: .4byte 0x0203A800
+_0812B0A0: .4byte sSlotMachine
 	thumb_func_end SlotAction_EndOfRoll
 
 	thumb_func_start SlotAction_MatchedPower
@@ -1542,7 +1542,7 @@ _0812B0DC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B0E4: .4byte 0x0203A800
+_0812B0E4: .4byte sSlotMachine
 	thumb_func_end SlotAction_MatchedPower
 
 	thumb_func_start SlotAction18
@@ -1569,7 +1569,7 @@ _0812B10C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B114: .4byte 0x0203A800
+_0812B114: .4byte sSlotMachine
 	thumb_func_end SlotAction18
 
 	thumb_func_start SlotAction_Loop
@@ -1589,7 +1589,7 @@ SlotAction_Loop: @ 0x0812B118
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B13C: .4byte 0x0203A800
+_0812B13C: .4byte sSlotMachine
 	thumb_func_end SlotAction_Loop
 
 	thumb_func_start SlotAction_NoMatches
@@ -1614,7 +1614,7 @@ _0812B15E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B164: .4byte 0x0203A800
+_0812B164: .4byte sSlotMachine
 	thumb_func_end SlotAction_NoMatches
 
 	thumb_func_start SlotAction_PrintQuitTheGame
@@ -1657,7 +1657,7 @@ SlotAction_PrintQuitTheGame: @ 0x0812B168
 	bx r1
 	.align 2, 0
 _0812B1B8: .4byte sText_QuitTheGame
-_0812B1BC: .4byte 0x0203A800
+_0812B1BC: .4byte sSlotMachine
 	thumb_func_end SlotAction_PrintQuitTheGame
 
 	thumb_func_start SlotAction_SeeIfPlayerQuits
@@ -1686,7 +1686,7 @@ SlotAction_SeeIfPlayerQuits: @ 0x0812B1C0
 	movs r0, #0x1b
 	b _0812B216
 	.align 2, 0
-_0812B1F8: .4byte 0x0203A800
+_0812B1F8: .4byte sSlotMachine
 _0812B1FC:
 	cmp r1, #1
 	beq _0812B208
@@ -1708,7 +1708,7 @@ _0812B218:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B220: .4byte 0x0203A800
+_0812B220: .4byte sSlotMachine
 	thumb_func_end SlotAction_SeeIfPlayerQuits
 
 	thumb_func_start SlotAction_PrintMessage_9999Coins
@@ -1740,7 +1740,7 @@ SlotAction_PrintMessage_9999Coins: @ 0x0812B224
 	bx r1
 	.align 2, 0
 _0812B25C: .4byte gText_YouveGot9999Coins
-_0812B260: .4byte 0x0203A800
+_0812B260: .4byte sSlotMachine
 	thumb_func_end SlotAction_PrintMessage_9999Coins
 
 	thumb_func_start SlotAction_ExitYouDontHaveThreeCoinsMessage
@@ -1765,7 +1765,7 @@ _0812B282:
 	bx r1
 	.align 2, 0
 _0812B288: .4byte 0x03002360
-_0812B28C: .4byte 0x0203A800
+_0812B28C: .4byte sSlotMachine
 	thumb_func_end SlotAction_ExitYouDontHaveThreeCoinsMessage
 
 	thumb_func_start SlotAction_PrintMessage_NoMoreCoins
@@ -1797,7 +1797,7 @@ SlotAction_PrintMessage_NoMoreCoins: @ 0x0812B290
 	bx r1
 	.align 2, 0
 _0812B2C8: .4byte gText_YouveRunOutOfCoins
-_0812B2CC: .4byte 0x0203A800
+_0812B2CC: .4byte sSlotMachine
 	thumb_func_end SlotAction_PrintMessage_NoMoreCoins
 
 	thumb_func_start SlotAction_ExitMessage_NoMoreCoins
@@ -1822,7 +1822,7 @@ _0812B2EE:
 	bx r1
 	.align 2, 0
 _0812B2F4: .4byte 0x03002360
-_0812B2F8: .4byte 0x0203A800
+_0812B2F8: .4byte sSlotMachine
 	thumb_func_end SlotAction_ExitMessage_NoMoreCoins
 
 	thumb_func_start SlotAction_EndGame
@@ -1854,7 +1854,7 @@ SlotAction_EndGame: @ 0x0812B2FC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B338: .4byte 0x0203A800
+_0812B338: .4byte sSlotMachine
 	thumb_func_end SlotAction_EndGame
 
 	thumb_func_start SlotAction_FreeDataStructures
@@ -2004,7 +2004,7 @@ _0812B480:
 	bx r1
 	.align 2, 0
 _0812B488: .4byte gPaletteFade
-_0812B48C: .4byte 0x0203A800
+_0812B48C: .4byte sSlotMachine
 _0812B490: .4byte 0x0203A7C0
 _0812B494: .4byte 0x0203A7C4
 _0812B498: .4byte 0x0203A7C8
@@ -2086,7 +2086,7 @@ _0812B55A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812B560: .4byte 0x0203A800
+_0812B560: .4byte sSlotMachine
 _0812B564: .4byte sSlotMachineBiasesSpecial
 _0812B568: .4byte sSlotMachineBiasesRegular
 	thumb_func_end DrawLuckyFlags
@@ -2108,7 +2108,7 @@ _0812B582:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812B588: .4byte 0x0203A800
+_0812B588: .4byte sSlotMachine
 	thumb_func_end SetLuckySpins
 
 	thumb_func_start GetBiasTag
@@ -2167,7 +2167,7 @@ IsThisRoundLucky: @ 0x0812B5C0
 	b _0812B5F6
 	.align 2, 0
 _0812B5EC: .4byte sSlotMachineSpecialDrawOdds
-_0812B5F0: .4byte 0x0203A800
+_0812B5F0: .4byte sSlotMachine
 _0812B5F4:
 	movs r0, #1
 _0812B5F6:
@@ -2212,7 +2212,7 @@ _0812B630:
 	bx r1
 	.align 2, 0
 _0812B63C: .4byte sSlotMachineBiasProbabilities_Special
-_0812B640: .4byte 0x0203A800
+_0812B640: .4byte sSlotMachine
 	thumb_func_end AttemptsAtLuckyFlags_Top3
 
 	thumb_func_start AttemptsAtLuckyFlags_NotTop3
@@ -2253,7 +2253,7 @@ _0812B654:
 	b _0812B6AE
 	.align 2, 0
 _0812B688: .4byte sSlotMachineBiasProbabilities_Regular
-_0812B68C: .4byte 0x0203A800
+_0812B68C: .4byte sSlotMachine
 _0812B690:
 	asrs r0, r2, #0x10
 	cmp r0, #4
@@ -2291,7 +2291,7 @@ _0812B6C4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B6D4: .4byte 0x0203A800
+_0812B6D4: .4byte sSlotMachine
 _0812B6D8: .4byte 0xFFF60000
 	thumb_func_end AttemptsAtLuckyFlags_NotTop3
 
@@ -2308,7 +2308,7 @@ GetReelTimeProbability: @ 0x0812B6DC
 	ldr r0, _0812B6F4
 	b _0812B6FA
 	.align 2, 0
-_0812B6F0: .4byte 0x0203A800
+_0812B6F0: .4byte sSlotMachine
 _0812B6F4: .4byte sSlotMachineReelTimeProbabilities_LuckyGame
 _0812B6F8:
 	ldr r0, _0812B70C
@@ -2344,7 +2344,7 @@ GetReeltimeDraw: @ 0x0812B710
 	movs r6, #5
 	b _0812B73E
 	.align 2, 0
-_0812B734: .4byte 0x0203A800
+_0812B734: .4byte sSlotMachine
 _0812B738:
 	subs r0, r5, #1
 	lsls r0, r0, #0x10
@@ -2373,7 +2373,7 @@ _0812B764:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812B76C: .4byte 0x0203A800
+_0812B76C: .4byte sSlotMachine
 	thumb_func_end GetReeltimeDraw
 
 	thumb_func_start SkipToReeltimeAction14
@@ -2417,7 +2417,7 @@ SlowReelSpeed: @ 0x0812B79C
 	movs r4, #4
 	b _0812B7D2
 	.align 2, 0
-_0812B7B4: .4byte 0x0203A800
+_0812B7B4: .4byte sSlotMachine
 _0812B7B8: .4byte 0x0000012B
 _0812B7BC:
 	cmp r1, #0xf9
@@ -2476,7 +2476,7 @@ _0812B7F8:
 	b _0812B832
 	.align 2, 0
 _0812B828: .4byte sSlotMachineQuarterSpeedProbabilityBoost
-_0812B82C: .4byte 0x0203A800
+_0812B82C: .4byte sSlotMachine
 _0812B830:
 	movs r0, #2
 _0812B832:
@@ -2511,7 +2511,7 @@ _0812B862:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812B868: .4byte 0x0203A800
+_0812B868: .4byte sSlotMachine
 	thumb_func_end CheckMatch
 
 	thumb_func_start CheckMatch_CenterRow
@@ -2564,7 +2564,7 @@ _0812B8CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812B8D4: .4byte 0x0203A800
+_0812B8D4: .4byte sSlotMachine
 _0812B8D8: .4byte sSlotMachinePayouts
 _0812B8DC: .4byte sSlotMachineMatchFlags
 	thumb_func_end CheckMatch_CenterRow
@@ -2664,7 +2664,7 @@ _0812B99E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812B9A4: .4byte 0x0203A800
+_0812B9A4: .4byte sSlotMachine
 _0812B9A8: .4byte sSlotMachinePayouts
 _0812B9AC: .4byte sSlotMachineMatchFlags
 	thumb_func_end CheckMatch_TopAndBottom
@@ -2762,7 +2762,7 @@ _0812BA6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812BA70: .4byte 0x0203A800
+_0812BA70: .4byte sSlotMachine
 _0812BA74: .4byte sSlotMachinePayouts
 _0812BA78: .4byte sSlotMachineMatchFlags
 	thumb_func_end CheckMatch_Diagonals
@@ -2906,7 +2906,7 @@ AwardPayoutAction0: @ 0x0812BB44
 	movs r0, #1
 	b _0812BB72
 	.align 2, 0
-_0812BB6C: .4byte 0x0203A800
+_0812BB6C: .4byte sSlotMachine
 _0812BB70:
 	movs r0, #0
 _0812BB72:
@@ -3004,7 +3004,7 @@ _0812BC18:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BC20: .4byte 0x0203A800
+_0812BC20: .4byte sSlotMachine
 _0812BC24: .4byte 0x0000270E
 _0812BC28: .4byte 0x03002360
 _0812BC2C: .4byte 0x0000270F
@@ -3071,7 +3071,7 @@ _0812BC86:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BCA0: .4byte 0x0203A800
+_0812BCA0: .4byte sSlotMachine
 _0812BCA4: .4byte sSlotMachineReelSymbols
 	thumb_func_end GetNearbyTag_Quantized
 
@@ -3113,7 +3113,7 @@ _0812BCD2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BCF0: .4byte 0x0203A800
+_0812BCF0: .4byte sSlotMachine
 _0812BCF4: .4byte 0x0000FFFF
 	thumb_func_end GetNearbyTag
 
@@ -3147,7 +3147,7 @@ _0812BD20:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BD30: .4byte 0x0203A800
+_0812BD30: .4byte sSlotMachine
 _0812BD34: .4byte sSlotMachineReelTimeSymbols
 	thumb_func_end GetNearbyReelTimeTag
 
@@ -3186,7 +3186,7 @@ AdvanceSlotReel: @ 0x0812BD38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812BD7C: .4byte 0x0203A800
+_0812BD7C: .4byte sSlotMachine
 	thumb_func_end AdvanceSlotReel
 
 	thumb_func_start AdvanceSlotReelToNextTag
@@ -3238,7 +3238,7 @@ _0812BDD4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BDE0: .4byte 0x0203A800
+_0812BDE0: .4byte sSlotMachine
 	thumb_func_end AdvanceSlotReelToNextTag
 
 	thumb_func_start AdvanceReeltimeReel
@@ -3267,7 +3267,7 @@ AdvanceReeltimeReel: @ 0x0812BDE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812BE18: .4byte 0x0203A800
+_0812BE18: .4byte sSlotMachine
 	thumb_func_end AdvanceReeltimeReel
 
 	thumb_func_start AdvanceReeltimeReelToNextTag
@@ -3310,7 +3310,7 @@ _0812BE5E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BE68: .4byte 0x0203A800
+_0812BE68: .4byte sSlotMachine
 	thumb_func_end AdvanceReeltimeReelToNextTag
 
 	thumb_func_start GameplayTask_StopSlotReel
@@ -3347,7 +3347,7 @@ _0812BE74:
 	.align 2, 0
 _0812BEA8: .4byte RunSlotReelActions
 _0812BEAC: .4byte 0x03005B60
-_0812BEB0: .4byte 0x0203A800
+_0812BEB0: .4byte sSlotMachine
 	thumb_func_end GameplayTask_StopSlotReel
 
 	thumb_func_start ReelTasks_SetUnkTaskData
@@ -3378,7 +3378,7 @@ ReelTasks_SetUnkTaskData: @ 0x0812BEB4
 	bx r0
 	.align 2, 0
 _0812BEE4: .4byte 0x03005B60
-_0812BEE8: .4byte 0x0203A800
+_0812BEE8: .4byte sSlotMachine
 	thumb_func_end ReelTasks_SetUnkTaskData
 
 	thumb_func_start StopSlotReel
@@ -3400,7 +3400,7 @@ StopSlotReel: @ 0x0812BEEC
 	bx lr
 	.align 2, 0
 _0812BF0C: .4byte 0x03005B60
-_0812BF10: .4byte 0x0203A800
+_0812BF10: .4byte sSlotMachine
 	thumb_func_end StopSlotReel
 
 	thumb_func_start IsSlotReelMoving
@@ -3423,7 +3423,7 @@ IsSlotReelMoving: @ 0x0812BF14
 	bx lr
 	.align 2, 0
 _0812BF34: .4byte 0x03005B60
-_0812BF38: .4byte 0x0203A800
+_0812BF38: .4byte sSlotMachine
 	thumb_func_end IsSlotReelMoving
 
 	thumb_func_start RunSlotReelActions
@@ -3477,7 +3477,7 @@ SlotReelAction_Spin: @ 0x0812BF78
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812BF94: .4byte 0x0203A800
+_0812BF94: .4byte sSlotMachine
 	thumb_func_end SlotReelAction_Spin
 
 	thumb_func_start SlotReelAction_DecideWhereToStop
@@ -3550,7 +3550,7 @@ _0812C004:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812C020: .4byte 0x0203A800
+_0812C020: .4byte sSlotMachine
 _0812C024: .4byte sDecideStop_Bias
 _0812C028: .4byte sDecideStop_NoBias
 	thumb_func_end SlotReelAction_DecideWhereToStop
@@ -3589,7 +3589,7 @@ SlotReelAction_MoveToStop: @ 0x0812C02C
 	b _0812C0B0
 	.align 2, 0
 _0812C070: .4byte sReelStopShocks
-_0812C074: .4byte 0x0203A800
+_0812C074: .4byte sSlotMachine
 _0812C078:
 	adds r0, r5, #0
 	adds r0, #0x2e
@@ -3651,7 +3651,7 @@ _0812C0E2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812C0EC: .4byte 0x0203A800
+_0812C0EC: .4byte sSlotMachine
 	thumb_func_end SlotReelAction_MoveToStop
 
 	thumb_func_start SlotReelAction_OscillatingStop
@@ -3700,7 +3700,7 @@ _0812C13A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812C144: .4byte 0x0203A800
+_0812C144: .4byte sSlotMachine
 	thumb_func_end SlotReelAction_OscillatingStop
 
 	thumb_func_start DecideStop_Bias_Reel1
@@ -3742,7 +3742,7 @@ nullsub_68: @ 0x0812C180
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812C18C: .4byte 0x0203A800
+_0812C18C: .4byte sSlotMachine
 _0812C190: .4byte sDecideStop_Bias_Reel1_Bets
 	thumb_func_end nullsub_68
 
@@ -3774,7 +3774,7 @@ _0812C1BC:
 	movs r0, #1
 	b _0812C1CE
 	.align 2, 0
-_0812C1C8: .4byte 0x0203A800
+_0812C1C8: .4byte sSlotMachine
 _0812C1CC:
 	movs r0, #0
 _0812C1CE:
@@ -3842,7 +3842,7 @@ IsBiasTowardsCherryOr7s: @ 0x0812C228
 	movs r0, #0
 	b _0812C242
 	.align 2, 0
-_0812C23C: .4byte 0x0203A800
+_0812C23C: .4byte sSlotMachine
 _0812C240:
 	movs r0, #1
 _0812C242:
@@ -3884,7 +3884,7 @@ _0812C25C:
 	movs r0, #1
 	b _0812C296
 	.align 2, 0
-_0812C284: .4byte 0x0203A800
+_0812C284: .4byte sSlotMachine
 _0812C288:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -3944,7 +3944,7 @@ _0812C2D2:
 	movs r0, #1
 	b _0812C3A0
 	.align 2, 0
-_0812C2F4: .4byte 0x0203A800
+_0812C2F4: .4byte sSlotMachine
 _0812C2F8:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -3996,7 +3996,7 @@ _0812C34A:
 	movs r0, #1
 	b _0812C3A0
 	.align 2, 0
-_0812C358: .4byte 0x0203A800
+_0812C358: .4byte sSlotMachine
 _0812C35C:
 	asrs r0, r5, #0x10
 	cmp r0, #3
@@ -4068,7 +4068,7 @@ nullsub_69: @ 0x0812C3C8
 	bx r1
 	.align 2, 0
 _0812C3D0: .4byte sDecideStop_Bias_Reel2_Bets
-_0812C3D4: .4byte 0x0203A800
+_0812C3D4: .4byte sSlotMachine
 	thumb_func_end nullsub_69
 
 	thumb_func_start DecideStop_Bias_Reel2_Bet1or2
@@ -4100,7 +4100,7 @@ _0812C3E6:
 	movs r0, #1
 	b _0812C41E
 	.align 2, 0
-_0812C40C: .4byte 0x0203A800
+_0812C40C: .4byte sSlotMachine
 _0812C410:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -4159,7 +4159,7 @@ _0812C44C:
 	ble _0812C44C
 	b _0812C482
 	.align 2, 0
-_0812C478: .4byte 0x0203A800
+_0812C478: .4byte sSlotMachine
 _0812C47C:
 	movs r0, #2
 	strh r0, [r1, #0x36]
@@ -4204,7 +4204,7 @@ _0812C4C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812C4C8: .4byte 0x0203A800
+_0812C4C8: .4byte sSlotMachine
 	thumb_func_end DecideStop_Bias_Reel2_Bet3
 
 	thumb_func_start DecideStop_Bias_Reel3
@@ -4240,7 +4240,7 @@ _0812C4E8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812C508: .4byte 0x0203A800
+_0812C508: .4byte sSlotMachine
 _0812C50C: .4byte sDecideStop_Bias_Reel3_Bets
 	thumb_func_end DecideStop_Bias_Reel3
 
@@ -4278,7 +4278,7 @@ _0812C528:
 	movs r0, #1
 	b _0812C562
 	.align 2, 0
-_0812C550: .4byte 0x0203A800
+_0812C550: .4byte sSlotMachine
 _0812C554:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -4316,7 +4316,7 @@ DecideStop_Bias_Reel3_Bet3: @ 0x0812C56C
 	lsrs r0, r0, #0x18
 	b _0812C5E2
 	.align 2, 0
-_0812C594: .4byte 0x0203A800
+_0812C594: .4byte sSlotMachine
 _0812C598:
 	ldr r0, _0812C5A8
 	ldr r0, [r0]
@@ -4326,7 +4326,7 @@ _0812C598:
 	movs r0, #1
 	b _0812C5E2
 	.align 2, 0
-_0812C5A8: .4byte 0x0203A800
+_0812C5A8: .4byte sSlotMachine
 _0812C5AC:
 	movs r2, #1
 	mov r8, r2
@@ -4388,7 +4388,7 @@ _0812C5F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812C614: .4byte 0x0203A800
+_0812C614: .4byte sSlotMachine
 	thumb_func_end DecideStop_NoBias_Reel1
 
 	thumb_func_start IsBiasTag777_SwitchColor
@@ -4434,7 +4434,7 @@ DecideStop_NoBias_Reel2: @ 0x0812C638
 	bx r0
 	.align 2, 0
 _0812C654: .4byte sDecideStop_NoBias_Reel2_Bets
-_0812C658: .4byte 0x0203A800
+_0812C658: .4byte sSlotMachine
 	thumb_func_end DecideStop_NoBias_Reel2
 
 	thumb_func_start DecideStop_NoBias_Reel2_Bet1
@@ -4489,7 +4489,7 @@ _0812C69C:
 	strh r5, [r1, #0x30]
 	b _0812C6D4
 	.align 2, 0
-_0812C6C4: .4byte 0x0203A800
+_0812C6C4: .4byte sSlotMachine
 _0812C6C8:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -4557,7 +4557,7 @@ _0812C71C:
 	strh r5, [r0, #0x30]
 	b _0812C754
 	.align 2, 0
-_0812C744: .4byte 0x0203A800
+_0812C744: .4byte sSlotMachine
 _0812C748:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -4593,7 +4593,7 @@ DecideStop_NoBias_Reel2_Bet3: @ 0x0812C75C
 	bl DecideStop_NoBias_Reel2_Bet2
 	b _0812C85A
 	.align 2, 0
-_0812C784: .4byte 0x0203A800
+_0812C784: .4byte sSlotMachine
 _0812C788:
 	ldr r0, _0812C794
 	ldr r0, [r0]
@@ -4602,7 +4602,7 @@ _0812C788:
 	strh r1, [r0, #0x30]
 	b _0812C85A
 	.align 2, 0
-_0812C794: .4byte 0x0203A800
+_0812C794: .4byte sSlotMachine
 _0812C798:
 	movs r0, #2
 	strh r0, [r1, #0x36]
@@ -4688,7 +4688,7 @@ _0812C834:
 	strh r5, [r1, #0x30]
 	b _0812C85A
 	.align 2, 0
-_0812C83C: .4byte 0x0203A800
+_0812C83C: .4byte sSlotMachine
 _0812C840:
 	cmp r4, #2
 	ble _0812C7A2
@@ -4842,7 +4842,7 @@ DecideStop_NoBias_Reel3: @ 0x0812C90C
 	bx r0
 	.align 2, 0
 _0812C928: .4byte sDecideStop_NoBias_Reel3_Bets
-_0812C92C: .4byte 0x0203A800
+_0812C92C: .4byte sSlotMachine
 	thumb_func_end DecideStop_NoBias_Reel3
 
 	thumb_func_start DecideStop_NoBias_Reel3_Bet1
@@ -4875,7 +4875,7 @@ DecideStop_NoBias_Reel3_Bet1: @ 0x0812C930
 	movs r4, #2
 	b _0812C97A
 	.align 2, 0
-_0812C96C: .4byte 0x0203A800
+_0812C96C: .4byte sSlotMachine
 _0812C970:
 	lsls r0, r6, #0x10
 	movs r1, #0x80
@@ -4963,7 +4963,7 @@ _0812CA06:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812CA14: .4byte 0x0203A800
+_0812CA14: .4byte sSlotMachine
 	thumb_func_end DecideStop_NoBias_Reel3_Bet1
 
 	thumb_func_start DecideStop_NoBias_Reel3_Bet2
@@ -5019,7 +5019,7 @@ DecideStop_NoBias_Reel3_Bet2: @ 0x0812CA18
 	movs r5, #0
 	b _0812CA8E
 	.align 2, 0
-_0812CA84: .4byte 0x0203A800
+_0812CA84: .4byte sSlotMachine
 _0812CA88:
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
@@ -5117,7 +5117,7 @@ _0812CB38:
 	mov r8, r0
 	b _0812CB5A
 	.align 2, 0
-_0812CB48: .4byte 0x0203A800
+_0812CB48: .4byte sSlotMachine
 _0812CB4C:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -5153,7 +5153,7 @@ _0812CB70:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812CB8C: .4byte 0x0203A800
+_0812CB8C: .4byte sSlotMachine
 	thumb_func_end DecideStop_NoBias_Reel3_Bet2
 
 	thumb_func_start DecideStop_NoBias_Reel3_Bet3
@@ -5237,7 +5237,7 @@ _0812CC06:
 	strh r0, [r1, #0x32]
 	b _0812CC44
 	.align 2, 0
-_0812CC34: .4byte 0x0203A800
+_0812CC34: .4byte sSlotMachine
 _0812CC38:
 	adds r0, r5, #1
 	lsls r0, r0, #0x10
@@ -5305,7 +5305,7 @@ _0812CCB4:
 	strh r0, [r1, #0x32]
 	b _0812CC46
 	.align 2, 0
-_0812CCC0: .4byte 0x0203A800
+_0812CCC0: .4byte sSlotMachine
 _0812CCC4:
 	ldr r7, _0812CD40
 _0812CCC6:
@@ -5366,7 +5366,7 @@ _0812CD34:
 	strh r0, [r1, #0x32]
 	b _0812CCC6
 	.align 2, 0
-_0812CD40: .4byte 0x0203A800
+_0812CD40: .4byte sSlotMachine
 _0812CD44:
 	pop {r3}
 	mov r8, r3
@@ -5649,7 +5649,7 @@ _0812CF0A:
 	.align 2, 0
 _0812CF38: .4byte 0x020205AC
 _0812CF3C: .4byte SpriteCB_FlashMatchingLines
-_0812CF40: .4byte 0x0203A800
+_0812CF40: .4byte sSlotMachine
 	thumb_func_end CreateInvisibleFlashMatchLineSprites
 
 	thumb_func_start FlashMatchLine
@@ -5678,7 +5678,7 @@ FlashMatchLine: @ 0x0812CF44
 	strh r2, [r0, #0x3c]
 	bx lr
 	.align 2, 0
-_0812CF74: .4byte 0x0203A800
+_0812CF74: .4byte sSlotMachine
 _0812CF78: .4byte 0x020205AC
 	thumb_func_end FlashMatchLine
 
@@ -5709,7 +5709,7 @@ _0812CF8A:
 	movs r0, #0
 	b _0812CFC0
 	.align 2, 0
-_0812CFAC: .4byte 0x0203A800
+_0812CFAC: .4byte sSlotMachine
 _0812CFB0: .4byte 0x020205AC
 _0812CFB4:
 	adds r0, r2, #1
@@ -5742,7 +5742,7 @@ _0812CFCC:
 	movs r0, #0
 	b _0812CFF4
 	.align 2, 0
-_0812CFE4: .4byte 0x0203A800
+_0812CFE4: .4byte sSlotMachine
 _0812CFE8:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -5997,7 +5997,7 @@ GameplayTask_PikaPower: @ 0x0812D198
 	bx r0
 	.align 2, 0
 _0812D1B0: .4byte RunInfoBoxActions
-_0812D1B4: .4byte 0x0203A800
+_0812D1B4: .4byte sSlotMachine
 	thumb_func_end GameplayTask_PikaPower
 
 	thumb_func_start DisplayPikaPower
@@ -6024,7 +6024,7 @@ DisplayPikaPower: @ 0x0812D1B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D1E4: .4byte 0x0203A800
+_0812D1E4: .4byte sSlotMachine
 _0812D1E8: .4byte 0x03005B60
 	thumb_func_end DisplayPikaPower
 
@@ -6050,7 +6050,7 @@ ResetPikaPowerBolts: @ 0x0812D1EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D214: .4byte 0x0203A800
+_0812D214: .4byte sSlotMachine
 _0812D218: .4byte 0x03005B60
 	thumb_func_end ResetPikaPowerBolts
 
@@ -6071,7 +6071,7 @@ IsPikaPowerBoltAnimating: @ 0x0812D21C
 	bx lr
 	.align 2, 0
 _0812D238: .4byte 0x03005B60
-_0812D23C: .4byte 0x0203A800
+_0812D23C: .4byte sSlotMachine
 	thumb_func_end IsPikaPowerBoltAnimating
 
 	thumb_func_start RunInfoBoxActions
@@ -6416,7 +6416,7 @@ _0812D494:
 	.align 2, 0
 _0812D4B0: .4byte 0x0203A798
 _0812D4B4: .4byte 0x03005B60
-_0812D4B8: .4byte 0x0203A800
+_0812D4B8: .4byte sSlotMachine
 	thumb_func_end LoadPikaPowerMeter
 
 	thumb_func_start BeginReeltime
@@ -6527,7 +6527,7 @@ ReelTime_Init: @ 0x0812D52C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D598: .4byte 0x0203A800
+_0812D598: .4byte sSlotMachine
 _0812D59C: .4byte 0x02021B38
 _0812D5A0: .4byte 0x02021B3A
 	thumb_func_end ReelTime_Init
@@ -6698,7 +6698,7 @@ _0812D6DC:
 _0812D6E8: .4byte sReelTimePikachuAnimIds
 _0812D6EC: .4byte sReelTimeBoltDelays
 _0812D6F0: .4byte sPikachuAuraFlashDelays
-_0812D6F4: .4byte 0x0203A800
+_0812D6F4: .4byte sSlotMachine
 _0812D6F8: .4byte 0x020205AC
 	thumb_func_end ReelTime_PikachuSpeedUp1
 
@@ -6740,7 +6740,7 @@ _0812D740:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D748: .4byte 0x0203A800
+_0812D748: .4byte sSlotMachine
 _0812D74C: .4byte 0x020205AC
 	thumb_func_end ReelTime_PikachuSpeedUp2
 
@@ -6808,7 +6808,7 @@ ReelTime_CheckExplode: @ 0x0812D784
 	adds r0, #1
 	b _0812D7E4
 	.align 2, 0
-_0812D7C4: .4byte 0x0203A800
+_0812D7C4: .4byte sSlotMachine
 _0812D7C8:
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
@@ -6857,7 +6857,7 @@ ReelTime_LandOnOutcome: @ 0x0812D7F4
 	bl AdvanceReeltimeReelToNextTag
 	b _0812D848
 	.align 2, 0
-_0812D81C: .4byte 0x0203A800
+_0812D81C: .4byte sSlotMachine
 _0812D820:
 	movs r0, #1
 	bl GetNearbyReelTimeTag
@@ -6905,7 +6905,7 @@ _0812D876:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D87C: .4byte 0x0203A800
+_0812D87C: .4byte sSlotMachine
 	thumb_func_end ReelTime_LandOnOutcome
 
 	thumb_func_start ReelTime_PikachuReact
@@ -6947,7 +6947,7 @@ ReelTime_PikachuReact: @ 0x0812D880
 	bl PlayFanfare
 	b _0812D924
 	.align 2, 0
-_0812D8D4: .4byte 0x0203A800
+_0812D8D4: .4byte sSlotMachine
 _0812D8D8: .4byte 0x020205AC
 _0812D8DC: .4byte 0x00000187
 _0812D8E0:
@@ -7102,7 +7102,7 @@ ReelTime_DestroySprites: @ 0x0812D9B4
 	bl DestroyTask
 	b _0812DA2A
 	.align 2, 0
-_0812DA08: .4byte 0x0203A800
+_0812DA08: .4byte sSlotMachine
 _0812DA0C: .4byte 0x02021B38
 _0812DA10: .4byte RunReeltimeActions
 _0812DA14:
@@ -7138,7 +7138,7 @@ ReelTime_SetReelSpeed: @ 0x0812DA30
 	strh r0, [r4, #8]
 	b _0812DA76
 	.align 2, 0
-_0812DA4C: .4byte 0x0203A800
+_0812DA4C: .4byte sSlotMachine
 _0812DA50:
 	movs r1, #0x1c
 	ldrsh r0, [r5, r1]
@@ -7231,7 +7231,7 @@ ReelTime_ExplodeMachine: @ 0x0812DAA0
 	bx r0
 	.align 2, 0
 _0812DB08: .4byte 0x020205AC
-_0812DB0C: .4byte 0x0203A800
+_0812DB0C: .4byte sSlotMachine
 _0812DB10: .4byte 0x00000187
 	thumb_func_end ReelTime_ExplodeMachine
 
@@ -7300,7 +7300,7 @@ _0812DB8A:
 	.align 2, 0
 _0812DB90: .4byte 0x02021B3A
 _0812DB94: .4byte 0x020205AC
-_0812DB98: .4byte 0x0203A800
+_0812DB98: .4byte sSlotMachine
 	thumb_func_end ReelTime_WaitExplode
 
 	thumb_func_start ReelTime_WaitSmoke
@@ -7356,7 +7356,7 @@ ReelTime_EndFailure: @ 0x0812DBCC
 	bx r0
 	.align 2, 0
 _0812DC0C: .4byte 0x02021B38
-_0812DC10: .4byte 0x0203A800
+_0812DC10: .4byte sSlotMachine
 _0812DC14: .4byte RunReeltimeActions
 	thumb_func_end ReelTime_EndFailure
 
@@ -7696,7 +7696,7 @@ InfoBox_LoadPikaPowerMeter: @ 0x0812DE58
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DE88: .4byte 0x0203A800
+_0812DE88: .4byte sSlotMachine
 	thumb_func_end InfoBox_LoadPikaPowerMeter
 
 	thumb_func_start InfoBox_FreeTask
@@ -7749,7 +7749,7 @@ _0812DED0:
 	bx r0
 	.align 2, 0
 _0812DEE4: .4byte Task_DigitalDisplay
-_0812DEE8: .4byte 0x0203A800
+_0812DEE8: .4byte sSlotMachine
 _0812DEEC: .4byte 0x03005B60
 _0812DEF0: .4byte 0x0000FFFF
 	thumb_func_end CreateDigitalDisplayTask
@@ -7817,7 +7817,7 @@ _0812DF62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DF6C: .4byte 0x0203A800
+_0812DF6C: .4byte sSlotMachine
 _0812DF70: .4byte 0x03005B60
 _0812DF74: .4byte sDigitalDisplayScenes
 	thumb_func_end CreateDigitalDisplayScene
@@ -7867,7 +7867,7 @@ _0812DFA6:
 	strh r0, [r4]
 	b _0812DFDE
 	.align 2, 0
-_0812DFCC: .4byte 0x0203A800
+_0812DFCC: .4byte sSlotMachine
 _0812DFD0: .4byte 0x03005B60
 _0812DFD4:
 	adds r0, r5, #1
@@ -7938,7 +7938,7 @@ _0812E03E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E050: .4byte 0x0203A800
+_0812E050: .4byte sSlotMachine
 _0812E054: .4byte 0x03005B60
 _0812E058: .4byte 0x0000FFFF
 _0812E05C: .4byte sDigitalDisplaySceneExitCallbacks
@@ -7979,7 +7979,7 @@ _0812E080:
 	movs r0, #0
 	b _0812E0B8
 	.align 2, 0
-_0812E0A0: .4byte 0x0203A800
+_0812E0A0: .4byte sSlotMachine
 _0812E0A4: .4byte 0x03005B60
 _0812E0A8: .4byte 0x020205AC
 _0812E0AC:
@@ -8139,7 +8139,7 @@ SpriteCB_ReelSymbol: @ 0x0812E164
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E1D4: .4byte 0x0203A800
+_0812E1D4: .4byte sSlotMachine
 	thumb_func_end SpriteCB_ReelSymbol
 
 	thumb_func_start CreateCreditPayoutNumberSprites
@@ -8301,7 +8301,7 @@ _0812E306:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E30C: .4byte 0x0203A800
+_0812E30C: .4byte sSlotMachine
 	thumb_func_end SpriteCB_CoinNumber
 
 	thumb_func_start CreateReelBackgroundSprite
@@ -8416,7 +8416,7 @@ _0812E3E4: .4byte 0x0203A7B0
 _0812E3E8: .4byte 0x0203A7A4
 _0812E3EC: .4byte sSpriteTemplate_ReelTimePikachu
 _0812E3F0: .4byte 0x020205AC
-_0812E3F4: .4byte 0x0203A800
+_0812E3F4: .4byte sSlotMachine
 	thumb_func_end CreateReelTimePikachuSprite
 
 	thumb_func_start DestroyReelTimePikachuSprite
@@ -8444,7 +8444,7 @@ _0812E420:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E428: .4byte 0x0203A800
+_0812E428: .4byte sSlotMachine
 _0812E42C: .4byte 0x020205AC
 _0812E430: .4byte 0x0203A7B0
 	thumb_func_end DestroyReelTimePikachuSprite
@@ -8634,7 +8634,7 @@ _0812E598: .4byte 0x0203A7A4
 _0812E59C: .4byte sSpriteTemplate_ReelTimeMachineAntennae
 _0812E5A0: .4byte 0x020205AC
 _0812E5A4: .4byte sSubspriteTable_ReelTimeMachineAntennae
-_0812E5A8: .4byte 0x0203A800
+_0812E5A8: .4byte sSlotMachine
 _0812E5AC: .4byte 0x0203A7B8
 _0812E5B0: .4byte sSpriteTemplate_ReelTimeMachine
 _0812E5B4: .4byte sSubspriteTable_ReelTimeMachine
@@ -8717,7 +8717,7 @@ _0812E64C: .4byte sSpriteTemplate_BrokenReelTimeMachine
 _0812E650: .4byte 0x02021B38
 _0812E654: .4byte 0x020205AC
 _0812E658: .4byte sSubspriteTable_BrokenReelTimeMachine
-_0812E65C: .4byte 0x0203A800
+_0812E65C: .4byte sSlotMachine
 	thumb_func_end CreateBrokenReelTimeMachineSprite
 
 	thumb_func_start CreateReelTimeNumberSprites
@@ -8777,7 +8777,7 @@ _0812E666:
 	.align 2, 0
 _0812E6C8: .4byte sSpriteTemplate_ReelTimeNumbers
 _0812E6CC: .4byte 0x020205AC
-_0812E6D0: .4byte 0x0203A800
+_0812E6D0: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeNumberSprites
 
 	thumb_func_start SpriteCB_ReelTimeNumbers
@@ -8812,7 +8812,7 @@ SpriteCB_ReelTimeNumbers: @ 0x0812E6D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E718: .4byte 0x0203A800
+_0812E718: .4byte sSlotMachine
 	thumb_func_end SpriteCB_ReelTimeNumbers
 
 	thumb_func_start CreateReelTimeShadowSprites
@@ -8904,7 +8904,7 @@ CreateReelTimeShadowSprites: @ 0x0812E71C
 _0812E7CC: .4byte sSpriteTemplate_ReelTimeShadow
 _0812E7D0: .4byte 0x020205AC
 _0812E7D4: .4byte sSubspriteTable_ReelTimeShadow
-_0812E7D8: .4byte 0x0203A800
+_0812E7D8: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeShadowSprites
 
 	thumb_func_start CreateReelTimeNumberGapSprite
@@ -8950,7 +8950,7 @@ CreateReelTimeNumberGapSprite: @ 0x0812E7DC
 _0812E82C: .4byte sSpriteTemplate_ReelTimeNumberGap
 _0812E830: .4byte 0x020205AC
 _0812E834: .4byte sSubspriteTable_ReelTimeNumberGap
-_0812E838: .4byte 0x0203A800
+_0812E838: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeNumberGapSprite
 
 	thumb_func_start DestroyReelTimeMachineSprites
@@ -9022,7 +9022,7 @@ _0812E89A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E8C4: .4byte 0x0203A800
+_0812E8C4: .4byte sSlotMachine
 _0812E8C8: .4byte 0x020205AC
 _0812E8CC: .4byte 0x0203A7B4
 _0812E8D0: .4byte 0x0203A7B8
@@ -9053,7 +9053,7 @@ _0812E8D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E900: .4byte 0x0203A800
+_0812E900: .4byte sSlotMachine
 _0812E904: .4byte 0x020205AC
 	thumb_func_end DestroyReelTimeShadowSprites
 
@@ -9082,7 +9082,7 @@ _0812E930:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E938: .4byte 0x0203A800
+_0812E938: .4byte sSlotMachine
 _0812E93C: .4byte 0x020205AC
 _0812E940: .4byte 0x0203A7BC
 	thumb_func_end DestroyBrokenReelTimeMachineSprite
@@ -9172,7 +9172,7 @@ CreateReelTimeSprites1: @ 0x0812E944
 	.align 2, 0
 _0812E9E8: .4byte sSpriteTemplate_ReelTimeBolt
 _0812E9EC: .4byte 0x020205AC
-_0812E9F0: .4byte 0x0203A800
+_0812E9F0: .4byte sSlotMachine
 _0812E9F4: .4byte 0x0000FFFF
 	thumb_func_end CreateReelTimeSprites1
 
@@ -9256,7 +9256,7 @@ SetReelTimeBoltDelay: @ 0x0812EA54
 	bx r0
 	.align 2, 0
 _0812EA84: .4byte 0x020205AC
-_0812EA88: .4byte 0x0203A800
+_0812EA88: .4byte sSlotMachine
 	thumb_func_end SetReelTimeBoltDelay
 
 	thumb_func_start DestroyReelTimeBoltSprites
@@ -9284,7 +9284,7 @@ _0812EA90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812EAB8: .4byte 0x0203A800
+_0812EAB8: .4byte sSlotMachine
 _0812EABC: .4byte 0x020205AC
 	thumb_func_end DestroyReelTimeBoltSprites
 
@@ -9360,7 +9360,7 @@ CreateReelTimeSprite2: @ 0x0812EAC0
 	.align 2, 0
 _0812EB4C: .4byte sSpriteTemplate_ReelTimePikachuAura
 _0812EB50: .4byte 0x020205AC
-_0812EB54: .4byte 0x0203A800
+_0812EB54: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeSprite2
 
 	thumb_func_start SpriteCB_ReelTimePikachuAura
@@ -9428,7 +9428,7 @@ SetReelTimePikachuAuraFlashDelay: @ 0x0812EBBC
 	bx lr
 	.align 2, 0
 _0812EBD4: .4byte 0x020205AC
-_0812EBD8: .4byte 0x0203A800
+_0812EBD8: .4byte sSlotMachine
 	thumb_func_end SetReelTimePikachuAuraFlashDelay
 
 	thumb_func_start DestroyReelTimePikachuAuraSprites
@@ -9468,7 +9468,7 @@ _0812EBFA:
 	bx r0
 	.align 2, 0
 _0812EC24: .4byte 0x01030000
-_0812EC28: .4byte 0x0203A800
+_0812EC28: .4byte sSlotMachine
 _0812EC2C: .4byte 0x020205AC
 	thumb_func_end DestroyReelTimePikachuAuraSprites
 
@@ -9503,7 +9503,7 @@ CreateReelTimeExplosionSprite: @ 0x0812EC30
 	.align 2, 0
 _0812EC68: .4byte sSpriteTemplate_ReelTimeExplosion
 _0812EC6C: .4byte 0x020205AC
-_0812EC70: .4byte 0x0203A800
+_0812EC70: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeExplosionSprite
 
 	thumb_func_start SpriteCB_ReelTimeExplosion
@@ -9532,7 +9532,7 @@ DestroyReelTimeExplosionSprite: @ 0x0812EC80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812EC9C: .4byte 0x0203A800
+_0812EC9C: .4byte sSlotMachine
 _0812ECA0: .4byte 0x020205AC
 	thumb_func_end DestroyReelTimeExplosionSprite
 
@@ -9602,7 +9602,7 @@ _0812ED1C: .4byte sSlotMachineReelTimeDuckAngles
 _0812ED20: .4byte 0x02021B38
 _0812ED24: .4byte sSpriteTemplate_ReelTimeDuck
 _0812ED28: .4byte 0x020205AC
-_0812ED2C: .4byte 0x0203A800
+_0812ED2C: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeDuckSprites
 
 	thumb_func_start SpriteCB_ReelTimeDuck
@@ -9688,7 +9688,7 @@ _0812EDA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812EDC8: .4byte 0x0203A800
+_0812EDC8: .4byte sSlotMachine
 _0812EDCC: .4byte 0x020205AC
 	thumb_func_end DestroyReelTimeDuckSprites
 
@@ -9730,7 +9730,7 @@ CreateReelTimeSmokeSprite: @ 0x0812EDD0
 	.align 2, 0
 _0812EE18: .4byte sSpriteTemplate_ReelTimeSmoke
 _0812EE1C: .4byte 0x020205AC
-_0812EE20: .4byte 0x0203A800
+_0812EE20: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeSmokeSprite
 
 	thumb_func_start SpriteCB_ReelTimeSmoke
@@ -9831,7 +9831,7 @@ IsReelTimeSmokeAnimFinished: @ 0x0812EEB8
 	bx lr
 	.align 2, 0
 _0812EED4: .4byte 0x020205AC
-_0812EED8: .4byte 0x0203A800
+_0812EED8: .4byte sSlotMachine
 	thumb_func_end IsReelTimeSmokeAnimFinished
 
 	thumb_func_start DestroyReelTimeSmokeSprite
@@ -9856,7 +9856,7 @@ DestroyReelTimeSmokeSprite: @ 0x0812EEDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812EF08: .4byte 0x0203A800
+_0812EF08: .4byte sSlotMachine
 _0812EF0C: .4byte 0x020205AC
 	thumb_func_end DestroyReelTimeSmokeSprite
 
@@ -10350,7 +10350,7 @@ _0812F244: .4byte .LSpriteCB_DigitalDisplay_ReelTimeNumber_JumpTable
 	strh r0, [r4, #0x30]
 	b _0812F2D6
 	.align 2, 0
-_0812F294: .4byte 0x0203A800
+_0812F294: .4byte sSlotMachine
 .LSpriteCB_DigitalDisplay_ReelTimeNumber_Case2:
 	ldrh r0, [r4, #0x20]
 	adds r0, #4
@@ -10952,7 +10952,7 @@ _0812F6CC:
 	ble _0812F77C
 	b _0812F76E
 	.align 2, 0
-_0812F6E8: .4byte 0x0203A800
+_0812F6E8: .4byte sSlotMachine
 _0812F6EC: .4byte 0x00002088
 _0812F6F0:
 	ldr r6, _0812F784
@@ -11034,7 +11034,7 @@ _0812F77C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812F784: .4byte 0x0203A800
+_0812F784: .4byte sSlotMachine
 _0812F788: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0812F78C: .4byte 0x0000C0E0
 	thumb_func_end SpriteCB_DigitalDisplay_AButtonStart
@@ -11099,7 +11099,7 @@ EndDigitalDisplayScene_InsertBet: @ 0x0812F7D0
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_0812F7F0: .4byte 0x0203A800
+_0812F7F0: .4byte sSlotMachine
 	thumb_func_end EndDigitalDisplayScene_InsertBet
 
 	thumb_func_start LoadSlotMachineGfx
