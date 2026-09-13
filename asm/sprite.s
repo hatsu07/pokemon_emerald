@@ -1791,7 +1791,7 @@ _0800738E:
 	bx r0
 	.align 2, 0
 _08007394: .4byte sAnimFuncs
-_08007398: .4byte 0x02021C3C
+_08007398: .4byte sAffineAnimPaused
 _0800739C: .4byte sAffineAnimFuncs
 	thumb_func_end AnimateSprite
 
@@ -3609,7 +3609,7 @@ _080080A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080080C0: .4byte 0x02021C3C
+_080080C0: .4byte sAffineAnimPaused
 _080080C4: .4byte 0x030030B8
 	thumb_func_end ResetAffineAnimData
 

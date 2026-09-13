@@ -989,7 +989,7 @@ TradeEvolutionScene: @ 0x0813E2D8
 _0813E448: .4byte 0x02021C40
 _0813E44C: .4byte 0x02021C54
 _0813E450: .4byte gSpeciesNames
-_0813E454: .4byte 0x02021C3C
+_0813E454: .4byte sAffineAnimPaused
 _0813E458: .4byte sEvoStructPtr
 _0813E45C: .4byte gMonFrontPicTable
 _0813E460: .4byte gMonSpritesGfxPtr
