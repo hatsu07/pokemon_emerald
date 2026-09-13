@@ -134,7 +134,7 @@ InitPlayerPCMenu:
 	.align 2, 0
 _0816AD04: .4byte sTaskWork1
 _0816AD08: .4byte sTopMenuNumOptions
-_0816AD0C: .4byte gPlayerPcData_085C0C08
+_0816AD0C: .4byte sWindowTemplates_MainMenus
 _0816AD10:
 	ldr r0, _0816AD98
 _0816AD12:
@@ -198,7 +198,7 @@ _0816AD12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816AD98: .4byte gPlayerPcData_085C0C10
+_0816AD98: .4byte sWindowTemplates_MainMenus + 0x8
 _0816AD9C: .4byte sTopMenuNumOptions
 _0816ADA0: .4byte sPlayerPCMenuActions
 _0816ADA4: .4byte sTopMenuOptionOrder
@@ -513,7 +513,7 @@ InitItemStorageMenu:
 	bx r0
 	.align 2, 0
 _0816B030: .4byte sTaskWork1
-_0816B034: .4byte gPlayerPcData_085C0C18
+_0816B034: .4byte sWindowTemplates_MainMenus + 0x10
 _0816B038: .4byte sItemStorage_MenuActions
 _0816B03C: .4byte sItemStorage_OptionDescriptions
 	thumb_func_end InitItemStorageMenu

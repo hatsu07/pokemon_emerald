@@ -149,22 +149,18 @@ gMailboxMailOptions: @ 0x085C0BE8
 	.4byte gText_Exit
 	.4byte Mailbox_Cancel
 	@ pret/pokeemerald-jp direct xref for 0x085C0C08: player_pc.s: InitPlayerPCMenu
-	.globl gPlayerPcData_085C0C08
-gPlayerPcData_085C0C08: @ 0x085C0C08
+	.globl sWindowTemplates_MainMenus
+sWindowTemplates_MainMenus: @ 0x085C0C08
 	@ analyzed canonical ROM range 0x085C0C08-0x085C0C0F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0901, 0x0F06, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085C0C10: player_pc.s: InitPlayerPCMenu
-	.globl gPlayerPcData_085C0C10
-gPlayerPcData_085C0C10: @ 0x085C0C10
 	@ analyzed canonical ROM range 0x085C0C10-0x085C0C17
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0901, 0x0F08, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x085C0C18: player_pc.s: InitItemStorageMenu
-	.globl gPlayerPcData_085C0C18
-gPlayerPcData_085C0C18: @ 0x085C0C18
 	@ analyzed canonical ROM range 0x085C0C18-0x085C0C1F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
