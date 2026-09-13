@@ -98,20 +98,20 @@ sFrontierBrainTrainerIds: @ 0x085DD56A
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7
 	.2byte 0x0325, 0x0326, 0x0327, 0x0328, 0x0329, 0x032A, 0x032B
-	.globl gFrontierUtilData_085DD578
-gFrontierUtilData_085DD578: @ 0x085DD578
+	.globl sFrontierBrainAndArenaDataBlock
+sFrontierBrainAndArenaDataBlock: @ 0x085DD578
 	.string "ばヘらくヌヘらくモホらくぁホらくKヘらくちホらくZホらくっヘらくゲヘらくビホらくぱホらくiヘらくにホらく{0xF7}{0x6E}らくクヘらくブヘらく6ホらくケホらくÜヘらくひホらくたマらくソヘらく♂ヘらくMホらくヌホらくけホらくみホらくぉマらくリaスく…aスくデaスくRaスく　あああああああああああああ　あああ　あああああああああ　ああああああああああ　あああ　あ　　　　あ　あああ　あああああああああああああ　ああああ　　ああ　　　あ　ああああ　あああああ　ああ　　　ああ　あ　　　　　　　　　　　　　　　　　　あああああああああああああ　　　あ　あ　ああ　あ　ああ　　あ　　ああああ　ああ　　あああ　あ　ああ　　　ああ　あ　あ　あ　あ{EOS}"
-	.if (. - gFrontierUtilData_085DD578) != 0x137
-	.error "gFrontierUtilData_085DD578 must retain its original byte length"
+	.if (. - sFrontierBrainAndArenaDataBlock) != 0x137
+	.error "sFrontierBrainAndArenaDataBlock must retain its original byte length"
 	.endif
 	.globl sFrontierBrainPlayerLostTexts
-	.set sFrontierBrainPlayerLostTexts, gFrontierUtilData_085DD578 + 0x70
+	.set sFrontierBrainPlayerLostTexts, sFrontierBrainAndArenaDataBlock + 0x70
 	@ Upstream frontier_util.c static table used when playerWonText == FALSE.
 	.globl sFrontierBrainPlayerWonTexts
-	.set sFrontierBrainPlayerWonTexts, gFrontierUtilData_085DD578 + 0x78
+	.set sFrontierBrainPlayerWonTexts, sFrontierBrainAndArenaDataBlock + 0x78
 	@ Upstream frontier_util.c static table used when playerWonText == TRUE.
 	.globl sMindRatings
-	.set sMindRatings, gFrontierUtilData_085DD578 + 0x80
+	.set sMindRatings, sFrontierBrainAndArenaDataBlock + 0x80
 	@ Battle Arena move mind-rating table; alias into preserved data.
 	@ RAW_BYTE_CLASS: UNRESOLVED_U8_BLOCK
 	@ 0x085DD6AF-0x085DD763 (0xB5 bytes): role not yet proven; preserve exactly.
