@@ -235,7 +235,7 @@ _0814FDD8:
 	b _08150200
 	.align 2, 0
 _0814FE48: .4byte gWeatherPtr
-_0814FE4C: .4byte gCableCarData_085AC474
+_0814FE4C: .4byte sCableCarBgTemplates
 _0814FE50: .4byte sMathUtilWork
 _0814FE54: .4byte 0x000010FC
 _0814FE58: .4byte 0x000020FC
@@ -314,10 +314,10 @@ _0814FF04: .4byte 0x000040FC
 _0814FF08: .4byte sTrees_Tilemap
 _0814FF0C: .4byte sBgMountains_Tilemap
 _0814FF10: .4byte 0x4104
-_0814FF14: .4byte gCableCarData_085AC938
+_0814FF14: .4byte sCableCarPylonPoleTilemap
 _0814FF18: .4byte 0x0000410C
 _0814FF1C: .4byte 0x4108
-_0814FF20: .4byte gCableCarData_085AC924
+_0814FF20: .4byte sCableCarPylonTopTilemap
 _0814FF24: .4byte gCableCarBg_Gfx
 _0814FF28: .4byte gMain
 .LCableCarMainCallback_Setup_Case3:

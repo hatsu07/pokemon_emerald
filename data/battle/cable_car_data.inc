@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085AC474: cable_car.s: CableCarMainCallback_Setup
-	.globl gCableCarData_085AC474
-gCableCarData_085AC474: @ 0x085AC474
+	.globl sCableCarBgTemplates
+sCableCarBgTemplates: @ 0x085AC474
 	@ analyzed canonical ROM range 0x085AC474-0x085AC483
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
@@ -31,19 +31,17 @@ sBgMountains_Tilemap: @ 0x085AC760
 	.incbin "build/graphics/cable_car/bg_mountains_rom_exact.tilemap.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085AC924: cable_car.s: CableCarMainCallback_Setup
-	.globl gCableCarData_085AC924
-gCableCarData_085AC924: @ 0x085AC924
+	.globl sCableCarPylonTopTilemap
+sCableCarPylonTopTilemap: @ 0x085AC924
 	@ analyzed canonical ROM range 0x085AC924-0x085AC937
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x3000, 0x3001, 0x3002, 0x3003, 0x3004, 0x3005, 0x3006, 0x3007
 	.2byte 0x3008, 0x3009
 	@ pret/pokeemerald-jp direct xref for 0x085AC938: cable_car.s: CableCarMainCallback_Setup
-	.globl gCableCarData_085AC938
-gCableCarData_085AC938: @ 0x085AC938
+	.globl sCableCarPylonPoleTilemap
+sCableCarPylonPoleTilemap: @ 0x085AC938
 	@ confirmed GBA LZ77 stream: compressed=0x24, decompressed=0x78
-sLz77Block_085AC938:
-	@ analyzed canonical ROM range 0x085AC938-0x085AC95B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x24 entries=18
 	.2byte 0x7810, 0x0000, 0x0A00, 0x0B30, 0x0C30, 0x0D30, 0x0130, 0x300E
