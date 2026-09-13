@@ -388,7 +388,6 @@ MauvilleCity_PokemonCenter_1F_Text_SavedGameStory: @ 0x08255333
 	@ analyzed canonical ROM range 0x0825538D-0x082553F4
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction: @ 0x0825538D
-.Lbatch81_text_start_EventText_JP_0825538D: @ 0x0825538D
 	.string "りゅうこうを　つくった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory: @ 0x08255399
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nりゅうこうを　うみだした　らしい!\p{STR_VAR_3}こそが　つぎつぎと\nホウエンの　りゅうこうを　うみだしている!{EOS}"
@@ -446,7 +445,6 @@ MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory: @ 0x0825567C
 	@ analyzed canonical ROM range 0x082556D5-0x0825573E
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction: @ 0x082556D5
-.Lbatch81_text_start_EventText_JP_082556D5: @ 0x082556D5
 	.string "ポケモンを　しんか　させた{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory: @ 0x082556E3
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}ひきもの\nポケモンを　しんか　させたそうだ!\p{STR_VAR_3}こそ　さいこうの\nポケモン　しんか　マスターだ!{EOS}"
@@ -468,7 +466,6 @@ MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory: @ 0x082557CF
 	@ analyzed canonical ROM range 0x08255838-0x082558A7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction: @ 0x08255838
-.Lbatch81_text_start_EventText_JP_08255838: @ 0x08255838
 	.string "サファリゾーンに　はいった{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory: @ 0x08255846
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nサファリゾーンに　はいった　そうだ!\p{STR_VAR_3}は　サファリゾーンでは\nやせいの　ちが　さわぐ　トレーナーだ!{EOS}"
@@ -490,7 +487,6 @@ MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory: @ 0x08255927
 	@ analyzed canonical ROM range 0x0825598A-0x082559E8
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction: @ 0x0825598A
-.Lbatch81_text_start_EventText_JP_0825598A: @ 0x0825598A
 	.string "ひっこし　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory: @ 0x08255992
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nひみつきちを　ひっこし　したそうだ!\p{STR_VAR_3}は　ひっこしが\nとっても　すきな　トレーナー　なのだ!{EOS}"
@@ -506,7 +502,6 @@ MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory: @ 0x082559F9
 	@ analyzed canonical ROM range 0x08255A54-0x08255AB7
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction: @ 0x08255A54
-.Lbatch81_text_start_EventText_JP_08255A54: @ 0x08255A54
 	.string "わるあがき　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory: @ 0x08255A5D
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nわるあがきを　した　らしい!\p{STR_VAR_3}は　どんな　じょうきょう　でも\nけっして　あきらめない　トレーナーだ!{EOS}"
@@ -514,7 +509,6 @@ MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory: @ 0x08255A5D
 	@ analyzed canonical ROM range 0x08255ABD-0x08255B25
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction: @ 0x08255ABD
-.Lbatch81_text_start_EventText_JP_08255ABD: @ 0x08255ABD
 	.string "スロットで　おおあたり　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory: @ 0x08255ACC
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nスロットで　おおあたり　した　らしい!\p{STR_VAR_3}は　スロットマシンを\nしりつくして　いる　トレーナーだ!{EOS}"
@@ -542,7 +536,6 @@ MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory: @ 0x08255C23
 	@ analyzed canonical ROM range 0x08255C84-0x08255CEC
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction: @ 0x08255C84
-.Lbatch81_text_start_EventText_JP_08255C84: @ 0x08255C84
 	.string "コンテストに　さんか　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory: @ 0x08255C92
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\p{STR_VAR_1}かいも\nコンテストに　さんか　した　そうだ!\p{STR_VAR_3}は　じぶんの　ポケモンを\nひとに　みせるのが　だいすき　なんだろう!{EOS}"
@@ -557,7 +550,6 @@ MauvilleCity_PokemonCenter_1F_Text_WonContestsStory: @ 0x08255D02
 	@ analyzed canonical ROM range 0x08255D63-0x08255DCD
 	@ semantic recovery: script_data; byte-verified against linked ROM
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction: @ 0x08255D63
-.Lbatch81_text_start_EventText_JP_08255D63: @ 0x08255D63
 	.string "かいものを　した{EOS}"
 MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory: @ 0x08255D6C
 	.string "{STR_VAR_3}という\nトレーナーの　はなし　だが……\pなんと　{STR_VAR_1}かいも\nおみせで　かいものを　した　らしい!\p{STR_VAR_3}は　おみせに　はいると\nついつい　かいもの　する　トレーナーだな!{EOS}"
