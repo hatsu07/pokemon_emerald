@@ -237,7 +237,7 @@ _0802A826:
 	bx r0
 	.align 2, 0
 _0802A874: .4byte sPokemonJump
-_0802A878: .4byte gPokemonJumpData_082CECF0
+_0802A878: .4byte sPokeJumpMons
 _0802A87C: .4byte 0x000082A8
 _0802A880: .4byte 0x000082F0
 _0802A884: .4byte 0x8398
@@ -311,7 +311,7 @@ _0802A8FE:
 	asrs r0, r0, #0x10
 	b _0802A91C
 	.align 2, 0
-_0802A90C: .4byte gPokemonJumpData_082CECF0
+_0802A90C: .4byte sPokeJumpMons
 _0802A910:
 	adds r2, #4
 	adds r1, #1
@@ -2957,8 +2957,8 @@ _0802BCB4:
 	strb r0, [r2]
 	b _0802BD76
 	.align 2, 0
-_0802BD00: .4byte gPokemonJumpData_082CEEC8
-_0802BD04: .4byte gPokemonJumpData_082CEED8
+_0802BD00: .4byte sVineBaseSpeeds
+_0802BD04: .4byte sVineSpeedDelays
 _0802BD08:
 	lsls r0, r1, #0x18
 	lsrs r0, r0, #0x18
@@ -3029,7 +3029,7 @@ _0802BD7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802BD84: .4byte gPokemonJumpData_082CEEC8
+_0802BD84: .4byte sVineBaseSpeeds
 _0802BD88: .4byte sPokemonJump
 	thumb_func_end UpdateVineSpeed
 
@@ -3263,7 +3263,7 @@ _0802BF10:
 	bx r0
 	.align 2, 0
 _0802BF2C: .4byte sPokemonJump
-_0802BF30: .4byte gPokemonJumpData_082CEEE0
+_0802BF30: .4byte sSoundEffects
 	thumb_func_end UpdateGame
 
 	thumb_func_start TryUpdateVineSwing
@@ -3515,7 +3515,7 @@ _0802C0DC:
 	.align 2, 0
 _0802C0FC: .4byte 0x0000FDE7
 _0802C100: .4byte 0xFFFF0218
-_0802C104: .4byte gPokemonJumpData_082CEEE8
+_0802C104: .4byte sJumpOffsets
 _0802C108:
 	movs r4, #0
 _0802C10A:
@@ -4017,7 +4017,7 @@ GetScoreBonus:
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_0802C490: .4byte gPokemonJumpData_082CEF78
+_0802C490: .4byte sScoreBonuses
 	thumb_func_end GetScoreBonus
 
 	thumb_func_start TryUpdateExcellentsRecord
@@ -4052,7 +4052,7 @@ HasEnoughScoreForPrize:
 	b _0802C4CE
 	.align 2, 0
 _0802C4C4: .4byte sPokemonJump
-_0802C4C8: .4byte gPokemonJumpData_082CEFA0
+_0802C4C8: .4byte sPrizeQuantityData
 _0802C4CC:
 	movs r0, #1
 _0802C4CE:
@@ -4110,7 +4110,7 @@ GetPrizeItemId:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802C528: .4byte gPokemonJumpData_082CEF90
+_0802C528: .4byte sPrizeItems
 	thumb_func_end GetPrizeItemId
 
 	thumb_func_start GetPrizeQuantity
@@ -4143,7 +4143,7 @@ _0802C546:
 	b _0802C546
 	.align 2, 0
 _0802C560: .4byte sPokemonJump
-_0802C564: .4byte gPokemonJumpData_082CEFA0
+_0802C564: .4byte sPrizeQuantityData
 _0802C568:
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10

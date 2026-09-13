@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x082CECF0: pokemon_jump.s: InitPlayerAndJumpTypes, GetPokemonJumpSpeciesIdx
-	.globl gPokemonJumpData_082CECF0
-gPokemonJumpData_082CECF0: @ 0x082CECF0
+	.globl sPokeJumpMons
+sPokeJumpMons: @ 0x082CECF0
 	@ analyzed canonical ROM range 0x082CECF0-0x082CEE7F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x190 entries=200
@@ -52,29 +52,29 @@ sPokeJumpMemberFuncs: @ 0x082CEEA4
 	.4byte GivePrize_Member
 	.4byte SavePokeJump
 	@ pret/pokeemerald-jp direct xref for 0x082CEEC8: pokemon_jump.s: UpdateVineSpeed
-	.globl gPokemonJumpData_082CEEC8
-gPokemonJumpData_082CEEC8: @ 0x082CEEC8
+	.globl sVineBaseSpeeds
+sVineBaseSpeeds: @ 0x082CEEC8
 	@ analyzed canonical ROM range 0x082CEEC8-0x082CEED7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x001A, 0x001F, 0x0024, 0x0029, 0x002E, 0x0033, 0x0038, 0x003D
 	@ pret/pokeemerald-jp direct xref for 0x082CEED8: pokemon_jump.s: UpdateVineSpeed
-	.globl gPokemonJumpData_082CEED8
-gPokemonJumpData_082CEED8: @ 0x082CEED8
+	.globl sVineSpeedDelays
+sVineSpeedDelays: @ 0x082CEED8
 	@ analyzed canonical ROM range 0x082CEED8-0x082CEEDF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0000, 0x0001, 0x0001, 0x0002
 	@ pret/pokeemerald-jp direct xref for 0x082CEEE0: pokemon_jump.s: UpdateGame
-	.globl gPokemonJumpData_082CEEE0
-gPokemonJumpData_082CEEE0: @ 0x082CEEE0
+	.globl sSoundEffects
+sSoundEffects: @ 0x082CEEE0
 	@ analyzed canonical ROM range 0x082CEEE0-0x082CEEE7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x005F, 0x0066, 0x00E4, 0x0105
 	@ pret/pokeemerald-jp direct xref for 0x082CEEE8: pokemon_jump.s: UpdateJump
-	.globl gPokemonJumpData_082CEEE8
-gPokemonJumpData_082CEEE8: @ 0x082CEEE8
+	.globl sJumpOffsets
+sJumpOffsets: @ 0x082CEEE8
 	@ analyzed canonical ROM range 0x082CEEE8-0x082CEF77
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x90 bytes=144
@@ -88,23 +88,23 @@ gPokemonJumpData_082CEEE8: @ 0x082CEEE8
 	.byte 0xE2, 0xE2, 0xE3, 0xE3, 0xE4, 0xE4, 0xE5, 0xE5, 0xE6, 0xE7, 0xE8, 0xEA, 0xEC, 0xEE, 0xF0, 0xF2
 	.byte 0xF4, 0xF5, 0xF7, 0xFA, 0xFC, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082CEF78: pokemon_jump.s: GetScoreBonus
-	.globl gPokemonJumpData_082CEF78
-gPokemonJumpData_082CEF78: @ 0x082CEF78
+	.globl sScoreBonuses
+sScoreBonuses: @ 0x082CEF78
 	@ analyzed canonical ROM range 0x082CEF78-0x082CEF8F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0032, 0x0000, 0x0064, 0x0000
 	.2byte 0x00C8, 0x0000, 0x01F4, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082CEF90: pokemon_jump.s: GetPrizeItemId
-	.globl gPokemonJumpData_082CEF90
-gPokemonJumpData_082CEF90: @ 0x082CEF90
+	.globl sPrizeItems
+sPrizeItems: @ 0x082CEF90
 	@ analyzed canonical ROM range 0x082CEF90-0x082CEF9F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x008A, 0x008D, 0x008E, 0x008F, 0x0090, 0x0091, 0x0092, 0x0093
 	@ pret/pokeemerald-jp direct xref for 0x082CEFA0: pokemon_jump.s: HasEnoughScoreForPrize, GetPrizeQuantity
-	.globl gPokemonJumpData_082CEFA0
-gPokemonJumpData_082CEFA0: @ 0x082CEFA0
+	.globl sPrizeQuantityData
+sPrizeQuantityData: @ 0x082CEFA0
 	@ analyzed canonical ROM range 0x082CEFA0-0x082CF693
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 5 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
