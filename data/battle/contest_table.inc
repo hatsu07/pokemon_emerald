@@ -171,8 +171,8 @@ sSpritePalette_JudgeSymbols: @ 0x08560B74
 sSpriteTemplate_JudgeSpeechBubble: @ 0x08560B7C
 	rodata_sprite_template 0xABE0, 0xABE0, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560B94: contest.s: LoadContestPalettes
-	.globl gContestData_08560B94
-gContestData_08560B94: @ 0x08560B94
+	.globl sContestTextPal
+sContestTextPal: @ 0x08560B94
 	@ analyzed canonical ROM range 0x08560B94-0x08560BB3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
@@ -380,15 +380,15 @@ gInvalidContestMoveNames:
 	.4byte gText_ToughMove
 	.4byte gText_3QuestionMarks
 	@ pret/pokeemerald-jp direct xref for 0x08560E98: contest.s: InitContestInfoBgs
-	.globl gContestData_08560E98
-gContestData_08560E98: @ 0x08560E98
+	.globl sContestBgTemplates
+sContestBgTemplates: @ 0x08560E98
 	@ analyzed canonical ROM range 0x08560E98-0x08560EA7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0580, 0x0000, 0x15E9, 0x0000, 0x05C2, 0x0000, 0x31A3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08560EA8: contest.s: InitContestWindows
-	.globl gContestData_08560EA8
-gContestData_08560EA8: @ 0x08560EA8
+	.globl sContestWindowTemplates
+sContestWindowTemplates: @ 0x08560EA8
 	@ analyzed canonical ROM range 0x08560EA8-0x08560F27
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x80 entries=64

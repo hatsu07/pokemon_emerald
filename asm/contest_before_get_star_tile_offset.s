@@ -172,7 +172,7 @@ _080D6FE6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D7008: .4byte gContestData_08560E98
+_080D7008: .4byte sContestBgTemplates
 _080D700C: .4byte gContestResources
 	thumb_func_end InitContestInfoBgs
 
@@ -196,7 +196,7 @@ InitContestWindows:
 	strb r0, [r2]
 	b _080D704E
 	.align 2, 0
-_080D7038: .4byte gContestData_08560EA8
+_080D7038: .4byte sContestWindowTemplates
 _080D703C: .4byte gLinkContestFlags
 _080D7040: .4byte gTextFlags
 _080D7044:
@@ -245,7 +245,7 @@ _080D7074:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D709C: .4byte gContestData_08560B94
+_080D709C: .4byte sContestTextPal
 _080D70A0: .4byte gPlttBufferUnfaded + 0x1E2
 _080D70A4: .4byte 0x00007E3F
 	thumb_func_end LoadContestPalettes
