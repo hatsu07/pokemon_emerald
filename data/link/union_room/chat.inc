@@ -86,8 +86,8 @@ sUnionRoomKeyboardText: @ 0x082C5180
 	.4byte gText_UnionRoomChatKeyboard_Emoji9 @ +0x98
 	.4byte gText_UnionRoomChatKeyboard_Emoji9 + 0xB @ +0x9C
 	@ pret/pokeemerald-jp direct xref for 0x082C5220: union_room_chat.s: LoadKeyboardWindowGfx
-	.globl gUnionRoomChatData_082C5220
-gUnionRoomChatData_082C5220: @ 0x082C5220
+	.globl gUnionRoomChat_Keyboard_Pal
+gUnionRoomChat_Keyboard_Pal: @ 0x082C5220
 	@ analyzed canonical ROM range 0x082C5220-0x082C523F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
@@ -108,16 +108,16 @@ gUnionRoomChat_Keyboard_Tilemap:
 	.error "gUnionRoomChat_Keyboard_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x082C5348: union_room_chat.s: LoadKeyboardWindowGfx
-	.globl gUnionRoomChatData_082C5348
-gUnionRoomChatData_082C5348: @ 0x082C5348
+	.globl gUnionRoomChat_InputText_Pal
+gUnionRoomChat_InputText_Pal: @ 0x082C5348
 	@ analyzed canonical ROM range 0x082C5348-0x082C5367
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0000, 0x0000, 0x673A, 0x7FFF, 0x7FFF, 0x14A5, 0x2A7F, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082C5368: union_room_chat.s: LoadChatWindowGfx
-	.globl gUnionRoomChatData_082C5368
-gUnionRoomChatData_082C5368: @ 0x082C5368
+	.globl gUnionRoomChat_Background_Pal
+gUnionRoomChat_Background_Pal: @ 0x082C5368
 	@ analyzed canonical ROM range 0x082C5368-0x082C5387
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
@@ -148,23 +148,23 @@ sUnusedPalette: @ 0x082C56B4
 	@ ANALYSIS: ZERO_PADDING size=0x18
 	.space 0x18, 0
 	@ pret/pokeemerald-jp direct xref for 0x082C56D4: union_room_chat.s: LoadChatMessagesWindow
-	.globl gUnionRoomChatData_082C56D4
-gUnionRoomChatData_082C56D4: @ 0x082C56D4
+	.globl sUnionRoomChatMessagesWindowPal
+sUnionRoomChatMessagesWindowPal: @ 0x082C56D4
 	@ analyzed canonical ROM range 0x082C56D4-0x082C56F3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x00, 0xDE, 0x7F, 0x00, 0x00, 0x39, 0x73, 0x46, 0x03, 0x9B, 0x6B, 0x00, 0x7C, 0x59, 0x6F
 	.byte 0x1F, 0x00, 0x5B, 0x63, 0xFF, 0x02, 0x9C, 0x6F, 0x18, 0x63, 0x85, 0x10, 0x00, 0x00, 0xE7, 0x1C
 	@ pret/pokeemerald-jp direct xref for 0x082C56F4: union_room_chat.s: TryAllocDisplay
-	.globl gUnionRoomChatData_082C56F4
-gUnionRoomChatData_082C56F4: @ 0x082C56F4
+	.globl sUnionRoomChatBgTemplates
+sUnionRoomChatBgTemplates: @ 0x082C56F4
 	@ analyzed canonical ROM range 0x082C56F4-0x082C5703
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0070, 0x0000, 0x11FD, 0x0000, 0x217A, 0x0000, 0x70F7, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082C5704: union_room_chat.s: TryAllocDisplay
-	.globl gUnionRoomChatData_082C5704
-gUnionRoomChatData_082C5704: @ 0x082C5704
+	.globl sUnionRoomChatWinTemplates
+sUnionRoomChatWinTemplates: @ 0x082C5704
 	@ analyzed canonical ROM range 0x082C5704-0x082C572B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -218,8 +218,8 @@ sDisplaySubtasks: @ 0x082C572C
 	.4byte 20 @ CHATDISPLAY_FUNC_ASK_CONFIRM_LEADER_LEAVE
 	.4byte Display_AskConfirmLeaderLeave
 	@ pret/pokeemerald-jp direct xref for 0x082C57D4: union_room_chat.s: AddStdMessageWindow
-	.globl gUnionRoomChatData_082C57D4
-gUnionRoomChatData_082C57D4: @ 0x082C57D4
+	.globl sUnionRoomChatDisplayStdMessages
+sUnionRoomChatDisplayStdMessages: @ 0x082C57D4
 	@ analyzed canonical ROM range 0x082C57D4-0x082C5857
 	@ ANALYSIS: UNION_ROOM_CHAT_MESSAGE_WINDOW_INFO_TABLE entries=11 stride=0xC layout=text_ptr,boxType,x,y,letterSpacing,lineSpacing,hasPlaceholders,useWiderBox,pad
 	.macro union_room_chat_message_window text, boxType, x, y, letterSpacing, lineSpacing, hasPlaceholders, useWiderBox

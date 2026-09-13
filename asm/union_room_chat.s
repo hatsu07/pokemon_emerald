@@ -3057,8 +3057,8 @@ TryAllocDisplay:
 	.align 2, 0
 _0801F32C: .4byte sDisplayWork
 _0801F330: .4byte 0x2168
-_0801F334: .4byte gUnionRoomChatData_082C56F4
-_0801F338: .4byte gUnionRoomChatData_082C5704
+_0801F334: .4byte sUnionRoomChatBgTemplates
+_0801F338: .4byte sUnionRoomChatWinTemplates
 _0801F33C:
 	movs r0, #0
 _0801F33E:
@@ -4523,7 +4523,7 @@ _0801FDF0: .4byte 0xFFFF00FF
 _0801FDF4: .4byte 0xFF00FFFF
 _0801FDF8: .4byte 0x00FFFFFF
 _0801FDFC: .4byte 0x0000FFFF
-_0801FE00: .4byte gUnionRoomChatData_082C57D4
+_0801FE00: .4byte sUnionRoomChatDisplayStdMessages
 _0801FE04: .4byte sDisplayWork
 _0801FE08:
 	ldr r6, [r4]
@@ -4576,7 +4576,7 @@ _0801FE0A:
 	bl AddTextPrinterParameterized5
 	b _0801FEA2
 	.align 2, 0
-_0801FE74: .4byte gUnionRoomChatData_082C57D4
+_0801FE74: .4byte sUnionRoomChatDisplayStdMessages
 _0801FE78:
 	adds r0, r5, #0
 	movs r1, #0xa
@@ -5169,8 +5169,8 @@ LoadKeyboardWindowGfx:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020310: .4byte gUnionRoomChatData_082C5220
-_08020314: .4byte gUnionRoomChatData_082C5348
+_08020310: .4byte gUnionRoomChat_Keyboard_Pal
+_08020314: .4byte gUnionRoomChat_InputText_Pal
 _08020318: .4byte gUnionRoomChat_Keyboard_Gfx
 _0802031C: .4byte gUnionRoomChat_Keyboard_Tilemap
 	thumb_func_end LoadKeyboardWindowGfx
@@ -5223,7 +5223,7 @@ _0802036A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020384: .4byte gUnionRoomChatData_082C5368
+_08020384: .4byte gUnionRoomChat_Background_Pal
 _08020388: .4byte gUnionRoomChat_Background_Gfx
 _0802038C: .4byte sDisplayWork
 _08020390: .4byte 0x2128
@@ -5268,7 +5268,7 @@ LoadChatMessagesWindow:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080203E8: .4byte gUnionRoomChatData_082C56D4
+_080203E8: .4byte sUnionRoomChatMessagesWindowPal
 	thumb_func_end LoadChatMessagesWindow
 
 	thumb_func_start DrawKeyboardWindow
