@@ -698,7 +698,7 @@ _08020E08: .4byte gReservedSpritePaletteCount
 	bl SetGpuReg
 	b _08021028
 	.align 2, 0
-_08020E98: .4byte gBerryCrushData_082C5EE0
+_08020E98: .4byte sBerryCrushBgTemplates
 _08020E9C: .4byte 0x000021AC
 _08020EA0: .4byte 0x000031AC
 .LShowGameDisplay_Case4:
@@ -1796,7 +1796,7 @@ PrintTextCentered:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08021754: .4byte gBerryCrushData_082C5EF0
+_08021754: .4byte sBerryCrushTextColorTable
 	thumb_func_end PrintTextCentered
 
 	thumb_func_start PrintResultsText
@@ -1952,7 +1952,7 @@ _080217F4:
 	.align 2, 0
 _08021880: .4byte gStringVar1
 _08021884: .4byte sBerryCrushResultsTexts
-_08021888: .4byte gBerryCrushData_082C5EF0
+_08021888: .4byte sBerryCrushTextColorTable
 _0802188C:
 	ldr r1, [sp, #0x24]
 	adds r0, r1, r7
@@ -2074,7 +2074,7 @@ _0802197C: .4byte 0x000F4240
 _08021980: .4byte gStringVar2
 _08021984: .4byte sBerryCrushResultsTexts
 _08021988: .4byte gStringVar4
-_0802198C: .4byte gBerryCrushData_082C5EF0
+_0802198C: .4byte sBerryCrushTextColorTable
 _08021990:
 	str r7, [sp, #0x1c]
 	str r7, [sp, #0x20]
@@ -2149,7 +2149,7 @@ _08021A20: .4byte gBerries
 _08021A24: .4byte gStringVar1
 _08021A28: .4byte sBerryCrushResultsTexts
 _08021A2C: .4byte gStringVar4
-_08021A30: .4byte gBerryCrushData_082C5EF0
+_08021A30: .4byte sBerryCrushTextColorTable
 _08021A34: .4byte gStringVar3
 _08021A38: .4byte gText_BerryCrushFirstPlaceHighlightedPrefix
 _08021A3C:
@@ -2210,7 +2210,7 @@ _08021A9A:
 _08021AAC: .4byte gStringVar3
 _08021AB0: .4byte gText_BerryCrushFirstPlacePrefix
 _08021AB4: .4byte gStringVar4
-_08021AB8: .4byte gBerryCrushData_082C5EF0
+_08021AB8: .4byte sBerryCrushTextColorTable
 	thumb_func_end PrintResultsText
 
 	thumb_func_start PrintCrushingResults
@@ -2479,7 +2479,7 @@ _08021C80:
 	bl AddTextPrinterParameterized3
 	b _08021D4A
 	.align 2, 0
-_08021CF4: .4byte gBerryCrushData_082C5EF0
+_08021CF4: .4byte sBerryCrushTextColorTable
 _08021CF8: .4byte gText_TimeColonNoLeadingSpaces
 _08021CFC: .4byte gText_SpaceSecNoLeadingSpaces
 _08021D00: .4byte gStringVar1
@@ -2493,7 +2493,7 @@ _08021D1C: .4byte gText_TimesPerSecBody
 _08021D20: .4byte sBerryCrushPressingSpeedConversionTable
 _08021D24: .4byte 0x000F4240
 _08021D28: .4byte gText_BerryCrushRankingValuePair
-_08021D2C: .4byte gBerryCrushData_082C5EFF
+_08021D2C: .4byte (sBerryCrushTextColorTable + 0xF)
 _08021D30:
 	movs r0, #0xd3
 	lsls r0, r0, #1
@@ -2567,7 +2567,7 @@ _08021D4A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08021DC8: .4byte gBerryCrushData_082C5EF0
+_08021DC8: .4byte sBerryCrushTextColorTable
 _08021DCC: .4byte gText_SilkinessNoLeadingSpaces
 _08021DD0: .4byte gStringVar1
 _08021DD4: .4byte gStringVar4
@@ -2622,7 +2622,7 @@ _08021DFC: .4byte .LOpenResultsWindow_JumpTable
 	adds r0, #4
 	b _08021E4A
 	.align 2, 0
-_08021E40: .4byte gBerryCrushData_082C5EE4
+_08021E40: .4byte (sBerryCrushBgTemplates + 0x4)
 _08021E44: .4byte gBerryCrushData_082C5F5C
 _08021E48:
 	ldr r0, _08021E60
@@ -3050,12 +3050,12 @@ _08022136:
 	b _0802221A
 	.align 2, 0
 _080221B0: .4byte gText_BerryCrush2
-_080221B4: .4byte gBerryCrushData_082C5EF9
+_080221B4: .4byte (sBerryCrushTextColorTable + 0x9)
 _080221B8: .4byte gText_PressingSpeedRankingsNoLeadingSpaces
 _080221BC: .4byte gStringVar1
 _080221C0: .4byte gStringVar4
 _080221C4: .4byte gText_Var1PlayersNoLeadingSpaces
-_080221C8: .4byte gBerryCrushData_082C5EF0
+_080221C8: .4byte sBerryCrushTextColorTable
 _080221CC: .4byte gText_TimesPerSecBody
 _080221D0: .4byte sBerryCrushPressingSpeedConversionTable
 _080221D4: .4byte 0x000F4240
@@ -3302,7 +3302,7 @@ _08022374:
 	b _08022400
 	.align 2, 0
 _080223C0: .4byte 0x000001A7
-_080223C4: .4byte gBerryCrushData_082C5EF3
+_080223C4: .4byte (sBerryCrushTextColorTable + 0x3)
 _080223C8:
 	lsls r4, r6, #3
 	subs r4, r4, r6
@@ -3353,7 +3353,7 @@ _0802241A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802242C: .4byte gBerryCrushData_082C5EF6
+_0802242C: .4byte (sBerryCrushTextColorTable + 0x6)
 _08022430: .4byte 0x000001A7
 	thumb_func_end DrawPlayerNameWindows
 

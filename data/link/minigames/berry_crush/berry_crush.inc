@@ -38,50 +38,40 @@ sBerryCrushMessages: @ 0x082C5EBC
 	.4byte gText_TimesUpNoGoodPowder + 0x2
 	.4byte gText_CommunicationStandby2 + 0x2
 	@ pret/pokeemerald-jp direct xref for 0x082C5EE0: berry_crush.s: ShowGameDisplay
-	.globl gBerryCrushData_082C5EE0
-gBerryCrushData_082C5EE0: @ 0x082C5EE0
+	.globl sBerryCrushBgTemplates
+sBerryCrushBgTemplates: @ 0x082C5EE0
 	@ analyzed canonical ROM range 0x082C5EE0-0x082C5EE3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xF8, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082C5EE4: berry_crush.s: OpenResultsWindow
-	.globl gBerryCrushData_082C5EE4
-gBerryCrushData_082C5EE4: @ 0x082C5EE4
 	@ analyzed canonical ROM range 0x082C5EE4-0x082C5EEF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x14D1, 0x0000, 0x20C2, 0x0000, 0x30B3, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082C5EF0: berry_crush.s: PrintTextCentered, PrintResultsText, PrintCrushingResults, Task_ShowRankings
-	.globl gBerryCrushData_082C5EF0
-gBerryCrushData_082C5EF0: @ 0x082C5EF0
+	.globl sBerryCrushTextColorTable
+sBerryCrushTextColorTable: @ 0x082C5EF0
 	@ analyzed canonical ROM range 0x082C5EF0-0x082C5EF2
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x01, 0x02, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x082C5EF3: berry_crush.s: DrawPlayerNameWindows
-	.globl gBerryCrushData_082C5EF3
-gBerryCrushData_082C5EF3: @ 0x082C5EF3
 	@ analyzed canonical ROM range 0x082C5EF3-0x082C5EF5
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x01, 0x02
 	@ pret/pokeemerald-jp direct xref for 0x082C5EF6: berry_crush.s: DrawPlayerNameWindows
-	.globl gBerryCrushData_082C5EF6
-gBerryCrushData_082C5EF6: @ 0x082C5EF6
 	@ analyzed canonical ROM range 0x082C5EF6-0x082C5EF8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x03, 0x04
 	@ pret/pokeemerald-jp direct xref for 0x082C5EF9: berry_crush.s: Task_ShowRankings
-	.globl gBerryCrushData_082C5EF9
-gBerryCrushData_082C5EF9: @ 0x082C5EF9
 	@ analyzed canonical ROM range 0x082C5EF9-0x082C5EFE
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x01, 0x08, 0x09, 0x01, 0x06, 0x07
 	@ pret/pokeemerald-jp direct xref for 0x082C5EFF: berry_crush.s: PrintCrushingResults
-	.globl gBerryCrushData_082C5EFF
-gBerryCrushData_082C5EFF: @ 0x082C5EFF
 	@ analyzed canonical ROM range 0x082C5EFF-0x082C5F03
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
