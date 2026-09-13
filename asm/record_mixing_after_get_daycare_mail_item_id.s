@@ -2183,7 +2183,7 @@ _080E8316:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E831C: .4byte 0x02039CBC
+_080E831C: .4byte sSoundCheckPlayBgm
 	thumb_func_end VBlankCB_SoundCheckMenu
 
 	thumb_func_start CB2_StartSoundCheckMenu
@@ -2353,7 +2353,7 @@ _080E848C: .4byte VBlankCB_SoundCheckMenu
 _080E8490: .4byte CB2_SoundCheckMenu
 _080E8494: .4byte Task_InitSoundCheckMenu_CreateWindows
 _080E8498: .4byte 0x03005B60
-_080E849C: .4byte 0x02039CBC
+_080E849C: .4byte sSoundCheckPlayBgm
 _080E84A0: .4byte 0x03002360
 	thumb_func_end CB2_StartSoundCheckMenu
 
@@ -2819,7 +2819,7 @@ _080E884C:
 	strb r7, [r0]
 	b _080E8868
 	.align 2, 0
-_080E8860: .4byte 0x02039CBC
+_080E8860: .4byte sSoundCheckPlayBgm
 _080E8864:
 	ldr r0, _080E8874
 	strb r1, [r0]
@@ -2831,7 +2831,7 @@ _080E886A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E8874: .4byte 0x02039CBC
+_080E8874: .4byte sSoundCheckPlayBgm
 	thumb_func_end Task_ProcessSoundCheckMenuInput
 
 	thumb_func_start Task_ProcessSoundCheckMenuInputAndRedraw
@@ -3416,12 +3416,12 @@ _080E8D38: .4byte gRecordMixingData_08566DCF + 0xA
 _080E8D3C: .4byte gRecordMixingData_08566DCF + 0x14
 _080E8D40: .4byte gRecordMixingData_08566DEC
 _080E8D44: .4byte gRecordMixingData_08566DF5
-_080E8D48: .4byte 0x02039CBD
-_080E8D4C: .4byte 0x02039CBE
+_080E8D48: .4byte sDriverTestSoundId
+_080E8D4C: .4byte sDriverTestSoundIdHi
 _080E8D50: .4byte 0x03005E1C
-_080E8D54: .4byte 0x02039CE4
-_080E8D58: .4byte 0x02039CE5
-_080E8D5C: .4byte 0x02039CC0
+_080E8D54: .4byte sDriverTestStereo
+_080E8D58: .4byte sDriverTestPanning
+_080E8D5C: .4byte sDriverTestMenuItems
 _080E8D60: .4byte 0x03005B60
 _080E8D64: .4byte Task_ProcessDriverTestInput
 	thumb_func_end Task_DrawDriverTestMenu
@@ -3482,7 +3482,7 @@ _080E8DC0:
 	bl PrintDriverTestMenuText
 	b _080E8F8E
 	.align 2, 0
-_080E8DD8: .4byte 0x02039CE4
+_080E8DD8: .4byte sDriverTestStereo
 _080E8DDC:
 	movs r0, #4
 	ands r0, r3
@@ -3498,7 +3498,7 @@ _080E8DDC:
 	bl SetPokemonCryStereo
 	b _080E8F8E
 	.align 2, 0
-_080E8DFC: .4byte 0x02039CE5
+_080E8DFC: .4byte sDriverTestPanning
 _080E8E00:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -3584,7 +3584,7 @@ _080E8E90:
 	beq _080E8EBA
 	b _080E8F6A
 	.align 2, 0
-_080E8EAC: .4byte 0x02039CC0
+_080E8EAC: .4byte sDriverTestMenuItems
 _080E8EB0:
 	cmp r0, #2
 	beq _080E8F10
@@ -3602,7 +3602,7 @@ _080E8EBA:
 	ldr r1, _080E8ED0
 	b _080E8F60
 	.align 2, 0
-_080E8ECC: .4byte 0x02039CE4
+_080E8ECC: .4byte sDriverTestStereo
 _080E8ED0: .4byte gCryTable_Reverse
 _080E8ED4:
 	lsls r0, r1, #1
@@ -3623,7 +3623,7 @@ _080E8EE4:
 	ldr r1, _080E8EFC
 	b _080E8F60
 	.align 2, 0
-_080E8EF8: .4byte 0x02039CE4
+_080E8EF8: .4byte sDriverTestStereo
 _080E8EFC: .4byte gCryTable_Reverse + 0x600
 _080E8F00:
 	lsls r0, r1, #1
@@ -3644,7 +3644,7 @@ _080E8F10:
 	ldr r1, _080E8F28
 	b _080E8F60
 	.align 2, 0
-_080E8F24: .4byte 0x02039CE4
+_080E8F24: .4byte sDriverTestStereo
 _080E8F28: .4byte gCryTable_Reverse + 0xC00
 _080E8F2C:
 	lsls r0, r1, #1
@@ -3665,7 +3665,7 @@ _080E8F3C:
 	ldr r1, _080E8F54
 	b _080E8F60
 	.align 2, 0
-_080E8F50: .4byte 0x02039CE4
+_080E8F50: .4byte sDriverTestStereo
 _080E8F54: .4byte gCryTable_Reverse + 0x1200
 _080E8F58:
 	lsls r0, r1, #1
@@ -3702,8 +3702,8 @@ _080E8F8E:
 	.align 2, 0
 _080E8F94: .4byte gCryTable + 0x1200
 _080E8F98: .4byte 0x03005E1C
-_080E8F9C: .4byte 0x02039CBD
-_080E8FA0: .4byte 0x02039CBE
+_080E8F9C: .4byte sDriverTestSoundId
+_080E8FA0: .4byte sDriverTestSoundIdHi
 	thumb_func_end Task_ProcessDriverTestInput
 
 	thumb_func_start AdjustSelectedDriverParam
@@ -3757,7 +3757,7 @@ _080E8FFA:
 	bx r0
 	.align 2, 0
 _080E9004: .4byte gRecordMixingData_08566E00
-_080E9008: .4byte 0x02039CC0
+_080E9008: .4byte sDriverTestMenuItems
 	thumb_func_end AdjustSelectedDriverParam
 
 	thumb_func_start PrintDriverTestMenuText
@@ -3832,10 +3832,10 @@ PrintDriverTestMenuText: @ 0x080E900C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E90B0: .4byte 0x02039CC0
-_080E90B4: .4byte 0x02039CBD
-_080E90B8: .4byte 0x02039CE4
-_080E90BC: .4byte 0x02039CE5
+_080E90B0: .4byte sDriverTestMenuItems
+_080E90B4: .4byte sDriverTestSoundId
+_080E90B8: .4byte sDriverTestStereo
+_080E90BC: .4byte sDriverTestPanning
 	thumb_func_end PrintDriverTestMenuText
 
 	thumb_func_start PrintSignedNumber
@@ -4060,7 +4060,7 @@ Task_DrawPanTestMenu: @ 0x080E91E4
 	.align 2, 0
 _080E9270: .4byte gRecordMixingData_08566E5D
 _080E9274: .4byte gRecordMixingData_08566E60
-_080E9278: .4byte 0x02039CC0
+_080E9278: .4byte sDriverTestMenuItems
 _080E927C: .4byte 0x03005B60
 _080E9280: .4byte Task_ProcessPanTestInput
 	thumb_func_end Task_DrawPanTestMenu
@@ -4081,7 +4081,7 @@ Task_ProcessPanTestInput: @ 0x080E9284
 	str r0, [r2, #0x14]
 	b _080E92EA
 	.align 2, 0
-_080E92A0: .4byte 0x02039CC0
+_080E92A0: .4byte sDriverTestMenuItems
 _080E92A4:
 	ldr r0, _080E92D0
 	ldr r1, [r2, #8]
@@ -4168,7 +4168,7 @@ _080E931C:
 	b _080E9364
 	.align 2, 0
 _080E9350: .4byte gRecordMixingData_08566E58
-_080E9354: .4byte 0x02039CC0
+_080E9354: .4byte sDriverTestMenuItems
 _080E9358:
 	ldrh r0, [r5]
 	movs r1, #0x3f
@@ -4238,7 +4238,7 @@ _080E93D2:
 	bl PrintPanTestMenuText
 	b _080E9400
 	.align 2, 0
-_080E93D8: .4byte 0x02039CC0
+_080E93D8: .4byte sDriverTestMenuItems
 _080E93DC: .4byte 0x03002360
 _080E93E0: .4byte 0x0000010D
 _080E93E4:
@@ -4261,7 +4261,7 @@ _080E9400:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9408: .4byte 0x02039CC0
+_080E9408: .4byte sDriverTestMenuItems
 _080E940C: .4byte 0x0000010D
 	thumb_func_end Task_ProcessPanTestInput
 
@@ -4394,7 +4394,7 @@ PrintPanTestMenuText: @ 0x080E94B8
 	.align 2, 0
 _080E951C: .4byte gRecordMixingData_08566E64
 _080E9520: .4byte gRecordMixingData_08566E69
-_080E9524: .4byte 0x02039CC0
+_080E9524: .4byte sDriverTestMenuItems
 _080E9528: .4byte gRecordMixingData_08566E58
 _080E952C:
 	movs r0, #0x1c
