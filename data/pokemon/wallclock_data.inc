@@ -103,8 +103,8 @@ sWallClockPMIndicatorSpriteTemplate: @ 0x08591D04
 	@ analyzed canonical ROM range 0x08591D04-0x08591D1B
 	rodata_sprite_template 0x1000, 0x1000, sWallClockPeriodIndicatorOamData, sWallClockPMIndicatorAnims, 0, gDummySpriteAffineAnimTable, SpriteCB_PMIndicator
 	@ pret/pokeemerald-jp direct xref for 0x08591D1C: wallclock.s: SpriteCB_HourHand, SpriteCB_MinuteHand
-	.globl gWallclockData_08591D1C
-gWallclockData_08591D1C: @ 0x08591D1C
+	.globl sWallClockHandCoords
+sWallClockHandCoords: @ 0x08591D1C
 	@ analyzed canonical ROM range 0x08591D1C-0x08591FEB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2D0 bytes=720

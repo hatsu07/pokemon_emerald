@@ -1335,7 +1335,7 @@ _08135284:
 	bx r0
 	.align 2, 0
 _08135290: .4byte gTasks
-_08135294: .4byte gWallclockData_08591D1C
+_08135294: .4byte sWallClockHandCoords
 	thumb_func_end SpriteCB_MinuteHand
 
 	thumb_func_start SpriteCB_HourHand
@@ -1415,7 +1415,7 @@ _0813531C:
 	bx r0
 	.align 2, 0
 _08135328: .4byte gTasks
-_0813532C: .4byte gWallclockData_08591D1C
+_0813532C: .4byte sWallClockHandCoords
 	thumb_func_end SpriteCB_HourHand
 
 	thumb_func_start SpriteCB_AMIndicator
