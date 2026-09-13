@@ -651,7 +651,7 @@ InitBGs:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BF800: .4byte gPokemonSummaryScreenData_085ECE88
+_081BF800: .4byte sPokemonSummaryBgTemplates
 _081BF804: .4byte sMonSummaryScreen
 _081BF808: .4byte 0x000020BC
 _081BF80C: .4byte 0x000010BC
@@ -2019,7 +2019,7 @@ _081C0336:
 	b _081C0378
 	.align 2, 0
 _081C0368: .4byte sMonSummaryScreen
-_081C036C: .4byte gPokemonSummaryScreenData_085ED064
+_081C036C: .4byte sPokemonSummaryMultiBattleOrder
 _081C0370: .4byte 0x000040BE
 _081C0374:
 	movs r0, #1
@@ -4430,7 +4430,7 @@ _081C16FA:
 	bl CopyNColumnsToTilemap
 	b _081C1746
 	.align 2, 0
-_081C1710: .4byte gPokemonSummaryScreenData_085ED04C
+_081C1710: .4byte sPokemonSummaryPowerAccSlidingWindow
 _081C1714: .4byte sMonSummaryScreen
 _081C1718: .4byte 0x000020BC
 _081C171C:
@@ -4486,7 +4486,7 @@ Task_SlidePowerAccWindow:
 	b _081C1794
 	.align 2, 0
 _081C177C: .4byte sTaskWork1
-_081C1780: .4byte gPokemonSummaryScreenData_085ED04C
+_081C1780: .4byte sPokemonSummaryPowerAccSlidingWindow
 _081C1784:
 	movs r0, #2
 	ldrsh r1, [r4, r0]
@@ -4527,7 +4527,7 @@ _081C17B4:
 	bl PutWindowTilemap
 	b _081C1808
 	.align 2, 0
-_081C17D0: .4byte gPokemonSummaryScreenData_085ED04C
+_081C17D0: .4byte sPokemonSummaryPowerAccSlidingWindow
 _081C17D4: .4byte sMonSummaryScreen
 _081C17D8: .4byte 0x000020BC
 _081C17DC: .4byte 0x000040C0
@@ -4603,7 +4603,7 @@ _081C1856:
 	bl CopyNColumnsToTilemap
 	b _081C18A4
 	.align 2, 0
-_081C186C: .4byte gPokemonSummaryScreenData_085ED058
+_081C186C: .4byte sPokemonSummaryAppealJamSlidingWindow
 _081C1870: .4byte sMonSummaryScreen
 _081C1874: .4byte 0x000030BC
 _081C1878:
@@ -4660,7 +4660,7 @@ Task_SlideAppealJamWindow:
 	b _081C18F4
 	.align 2, 0
 _081C18DC: .4byte sTaskWork1
-_081C18E0: .4byte gPokemonSummaryScreenData_085ED058
+_081C18E0: .4byte sPokemonSummaryAppealJamSlidingWindow
 _081C18E4:
 	movs r0, #2
 	ldrsh r1, [r4, r0]
@@ -4709,7 +4709,7 @@ _081C193A:
 	bl DrawContestMoveHearts
 	b _081C1980
 	.align 2, 0
-_081C1944: .4byte gPokemonSummaryScreenData_085ED058
+_081C1944: .4byte sPokemonSummaryAppealJamSlidingWindow
 _081C1948: .4byte sMonSummaryScreen
 _081C194C: .4byte 0x000030BC
 _081C1950: .4byte 0x000040C0
@@ -4790,9 +4790,9 @@ _081C19CA:
 	bl CopyNColumnsToTilemap
 	b _081C1A16
 	.align 2, 0
-_081C19F0: .4byte gPokemonSummaryScreenData_085ED034
+_081C19F0: .4byte sPokemonSummaryStatusSlidingWindow1
 _081C19F4: .4byte sMonSummaryScreen
-_081C19F8: .4byte gPokemonSummaryScreenData_085ED040
+_081C19F8: .4byte sPokemonSummaryStatusSlidingWindow2
 _081C19FC:
 	ldr r0, _081C1A1C
 	movs r1, #8
@@ -4838,7 +4838,7 @@ Task_SlideStatusWindow:
 	b _081C1A64
 	.align 2, 0
 _081C1A4C: .4byte sTaskWork1
-_081C1A50: .4byte gPokemonSummaryScreenData_085ED034
+_081C1A50: .4byte sPokemonSummaryStatusSlidingWindow1
 _081C1A54:
 	movs r0, #2
 	ldrsh r1, [r5, r0]
@@ -4889,9 +4889,9 @@ _081C1AB4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C1ABC: .4byte gPokemonSummaryScreenData_085ED034
+_081C1ABC: .4byte sPokemonSummaryStatusSlidingWindow1
 _081C1AC0: .4byte sMonSummaryScreen
-_081C1AC4: .4byte gPokemonSummaryScreenData_085ED040
+_081C1AC4: .4byte sPokemonSummaryStatusSlidingWindow2
 	thumb_func_end Task_SlideStatusWindow
 
 	thumb_func_start TilemapFiveMovesDisplay
@@ -4934,7 +4934,7 @@ _081C1ADC:
 	b _081C1B50
 	.align 2, 0
 _081C1B10: .4byte 0x0000056A
-_081C1B14: .4byte gPokemonSummaryScreenData_085ECFBC
+_081C1B14: .4byte sPokemonSummaryFiveMovesCancelTilemap
 _081C1B18:
 	movs r3, #0
 	ldr r5, _081C1B58
@@ -4970,7 +4970,7 @@ _081C1B50:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C1B58: .4byte gPokemonSummaryScreenData_085ECFBC
+_081C1B58: .4byte sPokemonSummaryFiveMovesCancelTilemap
 	thumb_func_end TilemapFiveMovesDisplay
 
 	thumb_func_start DrawPokerusCuredSymbol
@@ -5426,7 +5426,7 @@ _081C1EB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C1ECC: .4byte gPokemonSummaryScreenData_085ED06C
+_081C1ECC: .4byte sPokemonSummaryWindowTemplates
 _081C1ED0: .4byte sMonSummaryScreen
 _081C1ED4: .4byte 0x000040CB
 	thumb_func_end ResetWindows
@@ -5464,7 +5464,7 @@ SummaryScreen_PrintTextOnWindow:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C1F18: .4byte gPokemonSummaryScreenData_085ED17C
+_081C1F18: .4byte sPokemonSummaryTextColors
 	thumb_func_end SummaryScreen_PrintTextOnWindow
 
 	thumb_func_start Summary_PrintMonInfo
@@ -5787,7 +5787,7 @@ _081C21AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C21C8: .4byte gPokemonSummaryScreenData_085ED223
+_081C21C8: .4byte sPokemonSummaryBButtonGfx
 	thumb_func_end PrintAOrBButtonIcon
 
 	thumb_func_start PrintPageNamesAndStatsPageToWindows
@@ -6522,7 +6522,7 @@ PrintMonOTID:
 	bl SummaryScreen_PrintTextOnWindow
 	b _081C2822
 	.align 2, 0
-_081C2804: .4byte gPokemonSummaryScreenData_085ED114
+_081C2804: .4byte sPokemonSummaryInfoPageWindowTemplates
 _081C2808: .4byte sMonSummaryScreen
 _081C280C:
 	adds r1, r0, #0
@@ -6585,7 +6585,7 @@ _081C2876:
 	.align 2, 0
 _081C2880: .4byte gStringVar1
 _081C2884: .4byte sMonSummaryScreen
-_081C2888: .4byte gPokemonSummaryScreenData_085ED114
+_081C2888: .4byte sPokemonSummaryInfoPageWindowTemplates
 	thumb_func_end PrintEggOTID
 
 	thumb_func_start PrintMonAbilityDescription
@@ -6625,7 +6625,7 @@ PrintMonAbilityDescription:
 	bx r0
 	.align 2, 0
 _081C28D4: .4byte sMonSummaryScreen
-_081C28D8: .4byte gPokemonSummaryScreenData_085ED114
+_081C28D8: .4byte sPokemonSummaryInfoPageWindowTemplates
 _081C28DC: .4byte gAbilityNames
 	thumb_func_end PrintMonAbilityDescription
 
@@ -6666,7 +6666,7 @@ PrintMonAbilityName:
 	bx r0
 	.align 2, 0
 _081C2928: .4byte sMonSummaryScreen
-_081C292C: .4byte gPokemonSummaryScreenData_085ED114
+_081C292C: .4byte sPokemonSummaryInfoPageWindowTemplates
 _081C2930: .4byte gAbilityDescriptions
 	thumb_func_end PrintMonAbilityName
 
@@ -6814,7 +6814,7 @@ PrintMonTrainerMemo:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2A70: .4byte gPokemonSummaryScreenData_085ED114
+_081C2A70: .4byte sPokemonSummaryInfoPageWindowTemplates
 _081C2A74: .4byte gStringVar4
 	thumb_func_end PrintMonTrainerMemo
 
@@ -7096,7 +7096,7 @@ PrintLeftColumnStats:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2C7C: .4byte gPokemonSummaryScreenData_085ED114
+_081C2C7C: .4byte sPokemonSummaryInfoPageWindowTemplates
 _081C2C80: .4byte gText_FiveMarks
 	thumb_func_end PrintLeftColumnStats
 
@@ -7121,7 +7121,7 @@ PrintRightColumnStats:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2CAC: .4byte gPokemonSummaryScreenData_085ED114
+_081C2CAC: .4byte sPokemonSummaryInfoPageWindowTemplates
 _081C2CB0: .4byte gText_FiveMarks
 	thumb_func_end PrintRightColumnStats
 
@@ -7182,7 +7182,7 @@ _081C2CF8:
 	.align 2, 0
 _081C2D1C: .4byte gText_EggWillTakeALongTime
 _081C2D20: .4byte gText_EggWillTakeSomeTime
-_081C2D24: .4byte gPokemonSummaryScreenData_085ED114
+_081C2D24: .4byte sPokemonSummaryInfoPageWindowTemplates
 	thumb_func_end PrintEggState
 
 	thumb_func_start PrintEggMemo
@@ -7255,7 +7255,7 @@ _081C2D8E:
 	bx r0
 	.align 2, 0
 _081C2DB4: .4byte gText_OddEggFoundByCouple
-_081C2DB8: .4byte gPokemonSummaryScreenData_085ED114
+_081C2DB8: .4byte sPokemonSummaryInfoPageWindowTemplates
 	thumb_func_end PrintEggMemo
 
 	thumb_func_start PrintSkillsPageText
@@ -7412,7 +7412,7 @@ _081C2EDA:
 	bx r0
 	.align 2, 0
 _081C2F00: .4byte gStringVar1
-_081C2F04: .4byte gPokemonSummaryScreenData_085ED134
+_081C2F04: .4byte sPokemonSummarySkillsPageWindowTemplates
 	thumb_func_end PrintHeldItemName
 
 	thumb_func_start PrintRibbonCount
@@ -7462,7 +7462,7 @@ _081C2F3E:
 _081C2F64: .4byte gStringVar1
 _081C2F68: .4byte gStringVar4
 _081C2F6C: .4byte gText_RibbonsVar1
-_081C2F70: .4byte gPokemonSummaryScreenData_085ED134
+_081C2F70: .4byte sPokemonSummarySkillsPageWindowTemplates
 	thumb_func_end PrintRibbonCount
 
 	thumb_func_start BufferLeftColumnStats
@@ -7567,7 +7567,7 @@ PrintLeftColumnStatsJapaneseLayout:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C3060: .4byte gPokemonSummaryScreenData_085ED134
+_081C3060: .4byte sPokemonSummarySkillsPageWindowTemplates
 _081C3064: .4byte gStringVar4
 	thumb_func_end PrintLeftColumnStatsJapaneseLayout
 
@@ -7648,7 +7648,7 @@ ShowPokemonSummaryScreenSet40EF:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C3114: .4byte gPokemonSummaryScreenData_085ED134
+_081C3114: .4byte sPokemonSummarySkillsPageWindowTemplates
 _081C3118: .4byte gStringVar4
 	thumb_func_end ShowPokemonSummaryScreenSet40EF
 
@@ -7711,7 +7711,7 @@ PrintExpPointsNextLevel:
 	b _081C31AE
 	.align 2, 0
 _081C3194: .4byte sMonSummaryScreen
-_081C3198: .4byte gPokemonSummaryScreenData_085ED134
+_081C3198: .4byte sPokemonSummarySkillsPageWindowTemplates
 _081C319C: .4byte gStringVar1
 _081C31A0: .4byte sPokemonSummaryExpNextLevelText
 _081C31A4: .4byte gExperienceTables
@@ -8023,7 +8023,7 @@ PrintMoveNameAndPP:
 	b _081C3480
 	.align 2, 0
 _081C3438: .4byte sMonSummaryScreen
-_081C343C: .4byte gPokemonSummaryScreenData_085ED15C
+_081C343C: .4byte sPokemonSummaryMovesPageWindowTemplates
 _081C3440: .4byte gMoveNames
 _081C3444: .4byte gStringVar1
 _081C3448: .4byte gStringVar2
@@ -8335,7 +8335,7 @@ _081C36BC:
 	bx r0
 	.align 2, 0
 _081C36C4: .4byte sMonSummaryScreen
-_081C36C8: .4byte gPokemonSummaryScreenData_085ED15C
+_081C36C8: .4byte sPokemonSummaryMovesPageWindowTemplates
 _081C36CC: .4byte gContestMoveEffectDescriptionTable
 _081C36D0: .4byte gContestMoves
 	thumb_func_end PrintContestMoveDescription
@@ -8380,7 +8380,7 @@ PrintMoveDetails:
 	bl SummaryScreen_PrintTextOnWindow
 	b _081C3758
 	.align 2, 0
-_081C3728: .4byte gPokemonSummaryScreenData_085ED15C
+_081C3728: .4byte sPokemonSummaryMovesPageWindowTemplates
 _081C372C: .4byte sMonSummaryScreen
 _081C3730: .4byte 0x000040C0
 _081C3734: .4byte gMoveDescriptionTextIndexBase_JP
@@ -8455,7 +8455,7 @@ PrintNewMoveDetailsOrCancelText:
 	bl SummaryScreen_PrintTextOnWindow
 	b _081C3866
 	.align 2, 0
-_081C37C4: .4byte gPokemonSummaryScreenData_085ED15C
+_081C37C4: .4byte sPokemonSummaryMovesPageWindowTemplates
 _081C37C8: .4byte sMonSummaryScreen
 _081C37CC: .4byte 0x000040C4
 _081C37D0: .4byte sInfoText_ChoiceBack
@@ -8567,7 +8567,7 @@ AddAndFillMoveNamesWindow:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C38C0: .4byte gPokemonSummaryScreenData_085ED15C
+_081C38C0: .4byte sPokemonSummaryMovesPageWindowTemplates
 	thumb_func_end AddAndFillMoveNamesWindow
 
 	thumb_func_start PrintEggOTName
@@ -8653,7 +8653,7 @@ PrintEggOTName:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C3974: .4byte gPokemonSummaryScreenData_085ED15C
+_081C3974: .4byte sPokemonSummaryMovesPageWindowTemplates
 	thumb_func_end PrintEggOTName
 
 	thumb_func_start PrintHMMovesCantBeForgotten
@@ -8682,7 +8682,7 @@ PrintHMMovesCantBeForgotten:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C39AC: .4byte gPokemonSummaryScreenData_085ED15C
+_081C39AC: .4byte sPokemonSummaryMovesPageWindowTemplates
 _081C39B0: .4byte gText_HMMovesCantBeForgotten2
 	thumb_func_end PrintHMMovesCantBeForgotten
 
