@@ -552,6 +552,7 @@ sRarePickupItems:
 	@ pret/pokeemerald-jp direct xref for 0x082ECDFE: battle_script_commands.s: atkE5_pickup
 	.globl gBattleScriptCommandsData_082ECDFE
 gBattleScriptCommandsData_082ECDFE: @ 0x082ECDFE
+.globl sPickupProbabilities
 sPickupProbabilities:
 	.byte 30, 40, 50, 60, 70, 80, 90, 94, 98
 
