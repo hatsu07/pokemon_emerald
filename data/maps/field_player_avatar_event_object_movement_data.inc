@@ -18,78 +18,78 @@ sCameraObjectFuncs:
 	.4byte CameraObject_1 @ +0x4
 	.4byte CameraObject_2 @ +0x8
 sFieldObjectTiles_846FA4C:
-	.globl gObjectEventFrame_JP_0846FA4C
-gObjectEventFrame_JP_0846FA4C: @ 0x0846FA4C
+	.globl gObjectEventFrame_BrendanWalking_Frame0
+gObjectEventFrame_BrendanWalking_Frame0: @ 0x0846FA4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 0; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x0, 0x100 @ gObjectEventFrame_JP_0846FA4 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0846FB4C
-gObjectEventFrame_JP_0846FB4C: @ 0x0846FB4C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x0, 0x100 @ gObjectEventFrame_BrendanWalking_Frame0 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame1
+gObjectEventFrame_BrendanWalking_Frame1: @ 0x0846FB4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 1; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x100, 0x100 @ gObjectEventFrame_JP_0846FB4 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0846FC4C
-gObjectEventFrame_JP_0846FC4C: @ 0x0846FC4C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x100, 0x100 @ gObjectEventFrame_BrendanWalking_Frame1 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame2
+gObjectEventFrame_BrendanWalking_Frame2: @ 0x0846FC4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 2; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x200, 0x100 @ gObjectEventFrame_JP_0846FC4 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0846FD4C
-gObjectEventFrame_JP_0846FD4C: @ 0x0846FD4C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x200, 0x100 @ gObjectEventFrame_BrendanWalking_Frame2 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame3
+gObjectEventFrame_BrendanWalking_Frame3: @ 0x0846FD4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 3; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x300, 0x100 @ gObjectEventFrame_JP_0846FD4 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0846FE4C
-gObjectEventFrame_JP_0846FE4C: @ 0x0846FE4C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x300, 0x100 @ gObjectEventFrame_BrendanWalking_Frame3 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame4
+gObjectEventFrame_BrendanWalking_Frame4: @ 0x0846FE4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 4; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x400, 0x100 @ gObjectEventFrame_JP_0846FE4 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0846FF4C
-gObjectEventFrame_JP_0846FF4C: @ 0x0846FF4C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x400, 0x100 @ gObjectEventFrame_BrendanWalking_Frame4 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame5
+gObjectEventFrame_BrendanWalking_Frame5: @ 0x0846FF4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 5; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x500, 0x100 @ gObjectEventFrame_JP_0846FF4 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847004C
-gObjectEventFrame_JP_0847004C: @ 0x0847004C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x500, 0x100 @ gObjectEventFrame_BrendanWalking_Frame5 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame6
+gObjectEventFrame_BrendanWalking_Frame6: @ 0x0847004C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 6; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x600, 0x100 @ gObjectEventFrame_JP_0847004 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847014C
-gObjectEventFrame_JP_0847014C: @ 0x0847014C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x600, 0x100 @ gObjectEventFrame_BrendanWalking_Frame6 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame7
+gObjectEventFrame_BrendanWalking_Frame7: @ 0x0847014C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 7; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x700, 0x100 @ gObjectEventFrame_JP_0847014 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847024C
-gObjectEventFrame_JP_0847024C: @ 0x0847024C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x700, 0x100 @ gObjectEventFrame_BrendanWalking_Frame7 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanWalking_Frame8
+gObjectEventFrame_BrendanWalking_Frame8: @ 0x0847024C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 8; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x800, 0x100 @ gObjectEventFrame_JP_0847024 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847034C
-gObjectEventFrame_JP_0847034C: @ 0x0847034C
+	.incbin "build/graphics/object_events/pics/people/brendan/walking.4bpp", 0x800, 0x100 @ gObjectEventFrame_BrendanWalking_Frame8 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame0
+gObjectEventFrame_BrendanRunning_Frame0: @ 0x0847034C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 9; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x0, 0x100 @ gObjectEventFrame_JP_0847034 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847044C
-gObjectEventFrame_JP_0847044C: @ 0x0847044C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x0, 0x100 @ gObjectEventFrame_BrendanRunning_Frame0 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame1
+gObjectEventFrame_BrendanRunning_Frame1: @ 0x0847044C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 10; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x100, 0x100 @ gObjectEventFrame_JP_0847044 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847054C
-gObjectEventFrame_JP_0847054C: @ 0x0847054C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x100, 0x100 @ gObjectEventFrame_BrendanRunning_Frame1 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame2
+gObjectEventFrame_BrendanRunning_Frame2: @ 0x0847054C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 11; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x200, 0x100 @ gObjectEventFrame_JP_0847054 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847064C
-gObjectEventFrame_JP_0847064C: @ 0x0847064C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x200, 0x100 @ gObjectEventFrame_BrendanRunning_Frame2 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame3
+gObjectEventFrame_BrendanRunning_Frame3: @ 0x0847064C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 12; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x300, 0x100 @ gObjectEventFrame_JP_0847064 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847074C
-gObjectEventFrame_JP_0847074C: @ 0x0847074C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x300, 0x100 @ gObjectEventFrame_BrendanRunning_Frame3 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame4
+gObjectEventFrame_BrendanRunning_Frame4: @ 0x0847074C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 13; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x400, 0x100 @ gObjectEventFrame_JP_0847074 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847084C
-gObjectEventFrame_JP_0847084C: @ 0x0847084C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x400, 0x100 @ gObjectEventFrame_BrendanRunning_Frame4 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame5
+gObjectEventFrame_BrendanRunning_Frame5: @ 0x0847084C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 14; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x500, 0x100 @ gObjectEventFrame_JP_0847084 canonical Brendan frame
-	.globl gObjectEventFrame_JP_0847094C
-gObjectEventFrame_JP_0847094C: @ 0x0847094C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x500, 0x100 @ gObjectEventFrame_BrendanRunning_Frame5 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame6
+gObjectEventFrame_BrendanRunning_Frame6: @ 0x0847094C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 15; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x600, 0x100 @ gObjectEventFrame_JP_0847094 canonical Brendan frame
-	.globl gObjectEventFrame_JP_08470A4C
-gObjectEventFrame_JP_08470A4C: @ 0x08470A4C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x600, 0x100 @ gObjectEventFrame_BrendanRunning_Frame6 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame7
+gObjectEventFrame_BrendanRunning_Frame7: @ 0x08470A4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 16; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x700, 0x100 @ gObjectEventFrame_JP_08470A4 canonical Brendan frame
-	.globl gObjectEventFrame_JP_08470B4C
-gObjectEventFrame_JP_08470B4C: @ 0x08470B4C
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x700, 0x100 @ gObjectEventFrame_BrendanRunning_Frame7 canonical Brendan frame
+	.globl gObjectEventFrame_BrendanRunning_Frame8
+gObjectEventFrame_BrendanRunning_Frame8: @ 0x08470B4C
 	@ SpriteFrameImage 4bpp data; field object tiles frame 17; size=0x100
-	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x800, 0x100 @ gObjectEventFrame_JP_08470B4 canonical Brendan frame
+	.incbin "build/graphics/object_events/pics/people/brendan/running.4bpp", 0x800, 0x100 @ gObjectEventFrame_BrendanRunning_Frame8 canonical Brendan frame
 sFieldObjectTiles_846FA4C_End:
 	.if (. - sFieldObjectTiles_846FA4C) != 0x1200
 	.error "field object tiles must be 0x1200 bytes"
@@ -99,40 +99,40 @@ gObjectEventPal_RubySapphireBrendan: @ 0x08470C4C
 	@ 16-color object-event palette
 	@ Editable 16-color object-event palette.
 	.incbin "build/graphics/semantic_palettes/object_event/gObjectEventPal_RubySapphireBrendan.gbapal"
-	.globl gObjectEventFrame_JP_08470C6C
-gObjectEventFrame_JP_08470C6C: @ 0x08470C6C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame0
+gObjectEventFrame_RubySapphireBrendanNormal_Frame0: @ 0x08470C6C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x0, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_08470D6C
-gObjectEventFrame_JP_08470D6C: @ 0x08470D6C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame1
+gObjectEventFrame_RubySapphireBrendanNormal_Frame1: @ 0x08470D6C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x100, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_08470E6C
-gObjectEventFrame_JP_08470E6C: @ 0x08470E6C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame2
+gObjectEventFrame_RubySapphireBrendanNormal_Frame2: @ 0x08470E6C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x200, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_08470F6C
-gObjectEventFrame_JP_08470F6C: @ 0x08470F6C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame3
+gObjectEventFrame_RubySapphireBrendanNormal_Frame3: @ 0x08470F6C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x300, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_0847106C
-gObjectEventFrame_JP_0847106C: @ 0x0847106C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame4
+gObjectEventFrame_RubySapphireBrendanNormal_Frame4: @ 0x0847106C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x400, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_0847116C
-gObjectEventFrame_JP_0847116C: @ 0x0847116C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame5
+gObjectEventFrame_RubySapphireBrendanNormal_Frame5: @ 0x0847116C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x500, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_0847126C
-gObjectEventFrame_JP_0847126C: @ 0x0847126C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame6
+gObjectEventFrame_RubySapphireBrendanNormal_Frame6: @ 0x0847126C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x600, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_0847136C
-gObjectEventFrame_JP_0847136C: @ 0x0847136C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame7
+gObjectEventFrame_RubySapphireBrendanNormal_Frame7: @ 0x0847136C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x700, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
-	.globl gObjectEventFrame_JP_0847146C
-gObjectEventFrame_JP_0847146C: @ 0x0847146C
+	.globl gObjectEventFrame_RubySapphireBrendanNormal_Frame8
+gObjectEventFrame_RubySapphireBrendanNormal_Frame8: @ 0x0847146C
 	@ SpriteFrameImage 4bpp data; object gfx id(s): 235; size=0x100
 	.incbin "build/graphics/object_events/pics/people/ruby_sapphire_brendan/walking.4bpp", 0x800, 0x100 @ gObjectEventPic_RubySapphireBrendanNormal frame slice
 	.globl gObjectEventGfxUnreferenced_JP_0847156C
