@@ -11572,7 +11572,7 @@ _081B58DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B58E4: .4byte gPartyMenuData_085E1778
+_081B58E4: .4byte sSpriteTemplate_HeldItem
 	thumb_func_end party_menu_held_item_object
 
 	thumb_func_start party_menu_link_mon_held_item_object
@@ -11610,7 +11610,7 @@ _081B5924:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B592C: .4byte gPartyMenuData_085E1778
+_081B592C: .4byte sSpriteTemplate_HeldItem
 _081B5930: .4byte gSprites
 	thumb_func_end party_menu_link_mon_held_item_object
 
@@ -11857,7 +11857,7 @@ CreateHeldItemSpriteForTrade:
 	bx r0
 	.align 2, 0
 _081B5B08: .4byte gSprites
-_081B5B0C: .4byte gPartyMenuData_085E1778
+_081B5B0C: .4byte sSpriteTemplate_HeldItem
 _081B5B10: .4byte SpriteCB_HeldItem
 	thumb_func_end CreateHeldItemSpriteForTrade
 

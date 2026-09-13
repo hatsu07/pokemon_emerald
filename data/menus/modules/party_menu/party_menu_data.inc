@@ -378,8 +378,8 @@ sSpritePalette_HeldItem: @ 0x085E1770
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x28, 0x17, 0x5E, 0x08, 0x50, 0xD7, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085E1778: party_menu.s: party_menu_held_item_object, party_menu_link_mon_held_item_object, CreateHeldItemSpriteForTrade
-	.globl gPartyMenuData_085E1778
-gPartyMenuData_085E1778: @ 0x085E1778
+	.globl sSpriteTemplate_HeldItem
+sSpriteTemplate_HeldItem: @ 0x085E1778
 	@ analyzed canonical ROM range 0x085E1778-0x085E17AF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x38 entries=28
