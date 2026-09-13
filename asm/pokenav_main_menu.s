@@ -981,7 +981,7 @@ _081C7510:
 	.align 2, 0
 _081C75A4: .4byte sPokenavMenuLeftHeaderSpriteSheet
 _081C75A8: .4byte gSprites
-_081C75AC: .4byte gPokenavMainMenuData_085F14F0
+_081C75AC: .4byte sPokenavLeftHeaderSpriteTemplate
 _081C75B0: .4byte gPokenavSubmenuLeftHeaderSpriteTemplate
 _081C75B4: .4byte 0x000003FF
 _081C75B8: .4byte 0xFFFFFC00

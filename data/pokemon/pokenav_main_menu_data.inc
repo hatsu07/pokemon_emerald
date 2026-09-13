@@ -252,8 +252,6 @@ gSpinningPokenavAnims:
 gSpinningPokenavAnimTable:
 	.4byte gSpinningPokenavAnims
 	@ pret/pokeemerald-jp direct xref for 0x085F14C8: pokenav_main_menu.s: InitPokenavMainMenuResources
-	.globl gPokenavMainMenuData_085F14C8
-gPokenavMainMenuData_085F14C8: @ 0x085F14C8
 	@ struct SpriteTemplate for the spinning Pokenav icon.
 	.globl gSpinningPokenavSpriteTemplate
 gSpinningPokenavSpriteTemplate:
@@ -263,26 +261,28 @@ gSpinningPokenavSpriteTemplate:
 	.4byte 0 @ images = NULL
 	.4byte gDummySpriteAffineAnimTable @ affineAnims
 	.4byte SpriteCB_SpinningPokenav @ callback
-	@ ANALYSIS: U32_TABLE size=0x10 entries=4
-	.4byte 0xC0004000 @ +0x18
-	.4byte 0x00000400 @ +0x1C
-	.4byte 0x80004000 @ +0x20
-	.4byte 0x00000400 @ +0x24
+	@ OAM data for the main-menu left header.
+sPokenavOamData_LeftHeader: @ 0x085F14E0
+	.4byte 0xC0004000
+	.4byte 0x00000400
+
+	@ OAM data for submenu left headers.
+sPokenavOamData_SubmenuLeftHeader: @ 0x085F14E8
+	.4byte 0x80004000
+	.4byte 0x00000400
 	@ pret/pokeemerald-jp direct xref for 0x085F14F0: pokenav_main_menu.s: InitHoennMapHeaderSprites
-	.globl gPokenavMainMenuData_085F14F0
-gPokenavMainMenuData_085F14F0: @ 0x085F14F0
+	.globl sPokenavLeftHeaderSpriteTemplate
+sPokenavLeftHeaderSpriteTemplate: @ 0x085F14F0
 	@ analyzed canonical ROM range 0x085F14F0-0x085F1507
-	rodata_sprite_template 0x0002, 0x0001, 0x085F14E0, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0x0002, 0x0001, sPokenavOamData_LeftHeader, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085F1508: pokenav_main_menu.s: InitHoennMapHeaderSprites
-	.globl gPokenavMainMenuData_085F1508
-gPokenavMainMenuData_085F1508: @ 0x085F1508
 	@ analyzed canonical ROM range 0x085F1508-0x085F15A7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ struct SpriteTemplate for the submenu left header (24 bytes total).
 	.globl gPokenavSubmenuLeftHeaderSpriteTemplate
 gPokenavSubmenuLeftHeaderSpriteTemplate:
 	.2byte 0x0002, 0x0002 @ +0x0
-	.4byte gSpinningPokenavSpriteTemplate + 0x20 @ +0x4 ROM pointer; numeric preserved
+	.4byte sPokenavOamData_SubmenuLeftHeader @ oam
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085F1510 size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAnimTable
 	.4byte 0 @ images = NULL
