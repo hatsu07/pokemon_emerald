@@ -3944,7 +3944,7 @@ _0808C010:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C01C: .4byte gFieldPlayerAvatarData_0846F970
+_0808C01C: .4byte gSecretBaseSpinMatNextDirections
 	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep1
 
 	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep2
@@ -3977,7 +3977,7 @@ _0808C050:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C05C: .4byte gFieldPlayerAvatarData_0846F974
+_0808C05C: .4byte gSecretBaseSpinMatMovementActions
 	thumb_func_end PlayerAvatar_SecretBaseMatSpinStep2
 
 	thumb_func_start PlayerAvatar_SecretBaseMatSpinStep3

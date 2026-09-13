@@ -550,14 +550,12 @@ sPlayerAvatarSecretBaseMatSpin: @ 0x0846F960
 	.4byte PlayerAvatar_SecretBaseMatSpinStep2
 	.4byte PlayerAvatar_SecretBaseMatSpinStep3
 	@ pret/pokeemerald-jp direct xref for 0x0846F970: field_player_avatar.s: PlayerAvatar_SecretBaseMatSpinStep1
-	.globl gFieldPlayerAvatarData_0846F970
-gFieldPlayerAvatarData_0846F970: @ 0x0846F970
+	.globl gSecretBaseSpinMatNextDirections
 gSecretBaseSpinMatNextDirections: @ 0x0846F970
 	@ Indexed by facingDirection - 1.
 	.byte 0x03, 0x04, 0x02, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x0846F974: field_player_avatar.s: PlayerAvatar_SecretBaseMatSpinStep2
-	.globl gFieldPlayerAvatarData_0846F974
-gFieldPlayerAvatarData_0846F974: @ 0x0846F974
+	.globl gSecretBaseSpinMatMovementActions
 gSecretBaseSpinMatMovementActions: @ 0x0846F974
 	.byte 0x10, 0x10, 0x11, 0x12, 0x13
 	.byte 0x00, 0x00, 0x00 @ padding
