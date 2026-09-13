@@ -3,7 +3,6 @@
 	.globl gMPlayJumpTableTemplate
 gMPlayJumpTableTemplate: @ 0x085FD500
 	@ confirmed contiguous ROM pointer table: 36 entries from this address
-sPointerTable_085FD500:
 	@ analyzed canonical ROM range 0x085FD500-0x085FD58F
 	@ pointer/nullable table
 	.4byte ply_fine + 1 @ original ROM word; false-positive semantic pointer `ply_fine`
