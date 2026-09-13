@@ -6635,8 +6635,8 @@ _081B30A0:
 	bx r0
 	.align 2, 0
 _081B30A8: .4byte sPartyMenuInternal
-_081B30AC: .4byte gPartyMenuData_085E1628
-_081B30B0: .4byte gPartyMenuData_085E15F0
+_081B30AC: .4byte sPartyMenuActionCounts
+_081B30B0: .4byte sPartyMenuActions
 	thumb_func_end SetPartyMonSelectionActions
 
 	thumb_func_start CreateActionList
@@ -6700,7 +6700,7 @@ _081B30FA:
 	b _081B3140
 	.align 2, 0
 _081B3128: .4byte sPartyMenuInternal
-_081B312C: .4byte gPartyMenuData_085E1636
+_081B312C: .4byte sFieldMoves
 _081B3130:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -10353,7 +10353,7 @@ _081B4F44: .4byte gRfuPartnerCompatibilityData
 _081B4F48: .4byte gUnionRoomOfferedSpecies
 _081B4F4C: .4byte gUnionRoomRequestedMonType
 _081B4F50: .4byte gStringVar4
-_081B4F54: .4byte gPartyMenuData_085E16C4
+_081B4F54: .4byte sUnionRoomTradeMessages
 _081B4F58: .4byte sPartyMenuInternal
 _081B4F5C: .4byte gPartyMenuData_085CA273
 _081B4F60: .4byte gTasks

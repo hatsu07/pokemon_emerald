@@ -173,9 +173,7 @@ sPointerTable_085E1418:
 	.2byte 0x00D3, 0x011D, 0x0121, 0x013B, 0x000F, 0x0013, 0x0039, 0x0046
 	.2byte 0x0094, 0x00F9, 0x007F, 0x0123
 	@ pret/pokeemerald-jp direct xref for 0x085E14C0: party_menu.s: HandleMenuInput, DisplaySelectionWindow
-	.globl gPartyMenuData_085E14C0
-gPartyMenuData_085E14C0: @ 0x085E14C0
-	@ confirmed contiguous ROM pointer table: 66 entries from this address
+@ confirmed contiguous ROM pointer table: 66 entries from this address
 	.globl sCursorOptions
 sCursorOptions: @ 0x085E14C0
 	@ analyzed canonical ROM range 0x085E14C0-0x085E15EF
@@ -257,35 +255,62 @@ sCursorOptions: @ 0x085E14C0
 	.4byte 0x05020011 @ +0x128
 	.4byte 0x00000212 @ +0x12C
 	@ pret/pokeemerald-jp direct xref for 0x085E15F0: party_menu.s: SetPartyMonSelectionActions
-	.globl gPartyMenuData_085E15F0
-gPartyMenuData_085E15F0: @ 0x085E15F0
+	.globl sPartyMenuActions
+	.globl sPartyMenuAction_SummarySwitchCancel
+	.set sPartyMenuAction_SummarySwitchCancel, sCursorOptions + 0x108
+	.globl sPartyMenuAction_ShiftSummaryCancel
+	.set sPartyMenuAction_ShiftSummaryCancel, sCursorOptions + 0x10B
+	.globl sPartyMenuAction_SendOutSummaryCancel
+	.set sPartyMenuAction_SendOutSummaryCancel, sCursorOptions + 0x10E
+	.globl sPartyMenuAction_SummaryCancel
+	.set sPartyMenuAction_SummaryCancel, sCursorOptions + 0x111
+	.globl sPartyMenuAction_EnterSummaryCancel
+	.set sPartyMenuAction_EnterSummaryCancel, sCursorOptions + 0x113
+	.globl sPartyMenuAction_NoEntrySummaryCancel
+	.set sPartyMenuAction_NoEntrySummaryCancel, sCursorOptions + 0x116
+	.globl sPartyMenuAction_StoreSummaryCancel
+	.set sPartyMenuAction_StoreSummaryCancel, sCursorOptions + 0x119
+	.globl sPartyMenuAction_GiveTakeItemCancel
+	.set sPartyMenuAction_GiveTakeItemCancel, sCursorOptions + 0x11C
+	.globl sPartyMenuAction_ReadTakeMailCancel
+	.set sPartyMenuAction_ReadTakeMailCancel, sCursorOptions + 0x11F
+	.globl sPartyMenuAction_RegisterSummaryCancel
+	.set sPartyMenuAction_RegisterSummaryCancel, sCursorOptions + 0x122
+	.globl sPartyMenuAction_TradeSummaryCancel1
+	.set sPartyMenuAction_TradeSummaryCancel1, sCursorOptions + 0x125
+	.globl sPartyMenuAction_TradeSummaryCancel2
+	.set sPartyMenuAction_TradeSummaryCancel2, sCursorOptions + 0x128
+	.globl sPartyMenuAction_TakeItemTossCancel
+	.set sPartyMenuAction_TakeItemTossCancel, sCursorOptions + 0x12B
+
+sPartyMenuActions: @ 0x085E15F0
 	@ analyzed canonical ROM range 0x085E15F0-0x085E1627
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=14 size=0x38
 	.4byte 0
-	.4byte gPartyMenuData_085E14C0 + 0x108
-	.4byte gPartyMenuData_085E14C0 + 0x10B
-	.4byte gPartyMenuData_085E14C0 + 0x10E
-	.4byte gPartyMenuData_085E14C0 + 0x113
-	.4byte gPartyMenuData_085E14C0 + 0x116
-	.4byte gPartyMenuData_085E14C0 + 0x119
-	.4byte gPartyMenuData_085E14C0 + 0x111
-	.4byte gPartyMenuData_085E14C0 + 0x11C
-	.4byte gPartyMenuData_085E14C0 + 0x11F
-	.4byte gPartyMenuData_085E14C0 + 0x122
-	.4byte gPartyMenuData_085E14C0 + 0x125
-	.4byte gPartyMenuData_085E14C0 + 0x128
-	.4byte gPartyMenuData_085E14C0 + 0x12B
+	.4byte sPartyMenuAction_SummarySwitchCancel
+	.4byte sPartyMenuAction_ShiftSummaryCancel
+	.4byte sPartyMenuAction_SendOutSummaryCancel
+	.4byte sPartyMenuAction_EnterSummaryCancel
+	.4byte sPartyMenuAction_NoEntrySummaryCancel
+	.4byte sPartyMenuAction_StoreSummaryCancel
+	.4byte sPartyMenuAction_SummaryCancel
+	.4byte sPartyMenuAction_GiveTakeItemCancel
+	.4byte sPartyMenuAction_ReadTakeMailCancel
+	.4byte sPartyMenuAction_RegisterSummaryCancel
+	.4byte sPartyMenuAction_TradeSummaryCancel1
+	.4byte sPartyMenuAction_TradeSummaryCancel2
+	.4byte sPartyMenuAction_TakeItemTossCancel
 	@ pret/pokeemerald-jp direct xref for 0x085E1628: party_menu.s: SetPartyMonSelectionActions
-	.globl gPartyMenuData_085E1628
-gPartyMenuData_085E1628: @ 0x085E1628
+	.globl sPartyMenuActionCounts
+sPartyMenuActionCounts: @ 0x085E1628
 	@ analyzed canonical ROM range 0x085E1628-0x085E1635
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7
 	.2byte 0x0300, 0x0303, 0x0303, 0x0203, 0x0303, 0x0303, 0x0303
 	@ pret/pokeemerald-jp direct xref for 0x085E1636: party_menu.s: CreateActionList
-	.globl gPartyMenuData_085E1636
-gPartyMenuData_085E1636: @ 0x085E1636
+	.globl sFieldMoves
+sFieldMoves: @ 0x085E1636
 	@ analyzed canonical ROM range 0x085E1636-0x085E1653
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1E entries=15
@@ -323,8 +348,8 @@ sFieldMoveCursorCallbacks:
 	.4byte SetUpFieldMove_SweetScent
 	.4byte TYPE_ELECTRIC
 	@ pret/pokeemerald-jp direct xref for 0x085E16C4: party_menu.s: CursorCb_Trade1
-	.globl gPartyMenuData_085E16C4
-gPartyMenuData_085E16C4: @ 0x085E16C4
+	.globl sUnionRoomTradeMessages
+sUnionRoomTradeMessages: @ 0x085E16C4
 	@ confirmed contiguous ROM pointer table: 9 entries from this address
 sPointerTable_085E16C4:
 	@ analyzed canonical ROM range 0x085E16C4-0x085E1767
