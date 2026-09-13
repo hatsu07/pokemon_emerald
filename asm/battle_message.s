@@ -715,12 +715,12 @@ _0814E720:
 	ldr r7, _0814E724
 	b _0814E788
 	.align 2, 0
-_0814E724: .4byte gBattleMessageData_085AC0B1
+_0814E724: .4byte sText_PlayerLostAgainstTrainer1
 _0814E728:
 	ldr r7, _0814E72C
 	b _0814E788
 	.align 2, 0
-_0814E72C: .4byte gBattleMessageData_085AC0C6
+_0814E72C: .4byte sText_PlayerBattledToDrawTrainer1
 _0814E730:
 	ldr r0, _0814E744
 	ldrb r0, [r0]

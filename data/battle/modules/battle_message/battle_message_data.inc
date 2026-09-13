@@ -1939,8 +1939,8 @@ sBattleStatusText_JP_4: @ 0x085AC09E
 	.byte 0xFC, 0x10, 0x11, 0x00, 0xFD, 0x1C, 0x19, 0x00, 0xFD, 0x1D, 0x1A, 0xFE, 0x16, 0x3A, 0x41, 0x0C
 	.byte 0x10, 0xAB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AC0B1: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AC0B1
-gBattleMessageData_085AC0B1: @ 0x085AC0B1
+	.globl sText_PlayerLostAgainstTrainer1
+sText_PlayerLostAgainstTrainer1: @ 0x085AC0B1
 	@ analyzed canonical ROM range 0x085AC0B1-0x085AC0C0
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
@@ -1949,8 +1949,8 @@ gBattleMessageData_085AC0B1: @ 0x085AC0B1
 	@ src/data/script_menu.h:771 script_menu_line_771
 	.string "まけた！{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085AC0C6: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AC0C6
-gBattleMessageData_085AC0C6: @ 0x085AC0C6
+	.globl sText_PlayerBattledToDrawTrainer1
+sText_PlayerBattledToDrawTrainer1: @ 0x085AC0C6
 	@ analyzed canonical ROM range 0x085AC0C6-0x085AC0DC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x17 bytes=23
