@@ -6042,7 +6042,7 @@ _0813AAF6:
 	b _0813AB78
 	.align 2, 0
 _0813AB28: .4byte gBattleFrontierExchangeServiceDecorationTextTable
-_0813AB2C: .4byte gFieldSpecialsData_08592B88
+_0813AB2C: .4byte sFrontierExchangeCorner_Decor1
 _0813AB30: .4byte 0x0000FFFF
 _0813AB34:
 	ldr r1, _0813AB6C
@@ -6074,7 +6074,7 @@ _0813AB64:
 	b _0813AC0E
 	.align 2, 0
 _0813AB6C: .4byte gBattleFrontierExchangeServiceLargeDollTextTable
-_0813AB70: .4byte gFieldSpecialsData_08592B9E
+_0813AB70: .4byte sFrontierExchangeCorner_Decor2
 _0813AB74: .4byte 0x0000FFFF
 _0813AB78:
 	ldr r4, _0813ABA0
@@ -6121,7 +6121,7 @@ _0813ABA8:
 	b _0813AC0E
 	.align 2, 0
 _0813ABD8: .4byte gBattleFrontierExchangeServiceVitaminTextTable
-_0813ABDC: .4byte gFieldSpecialsData_08592BAA
+_0813ABDC: .4byte sFrontierExchangeCorner_Vitamins
 _0813ABE0:
 	ldr r1, _0813AC18
 	lsls r0, r5, #2
@@ -6151,7 +6151,7 @@ _0813AC0E:
 	bx r0
 	.align 2, 0
 _0813AC18: .4byte gBattleFrontierExchangeServiceHeldItemTextTable
-_0813AC1C: .4byte gFieldSpecialsData_08592BB8
+_0813AC1C: .4byte sFrontierExchangeCorner_HoldItems
 	thumb_func_end FillFrontierExchangeCornerWindowAndItemIcon
 
 	thumb_func_start ShowFrontierExchangeCornerItemIcon
@@ -6264,7 +6264,7 @@ BufferBattleFrontierTutorMoveName:
 	.align 2, 0
 _0813ACEC: .4byte gSpecialVar_0x8005
 _0813ACF0: .4byte gStringVar1
-_0813ACF4: .4byte gFieldSpecialsData_08592C68
+_0813ACF4: .4byte sBattleFrontier_TutorMoves2
 _0813ACF8: .4byte gSpecialVar_0x8004
 _0813ACFC: .4byte gMoveNames
 _0813AD00:
@@ -6284,7 +6284,7 @@ _0813AD18:
 	bx r0
 	.align 2, 0
 _0813AD1C: .4byte gStringVar1
-_0813AD20: .4byte gFieldSpecialsData_08592C54
+_0813AD20: .4byte sBattleFrontier_TutorMoves1
 _0813AD24: .4byte gSpecialVar_0x8004
 _0813AD28: .4byte gMoveNames
 	thumb_func_end BufferBattleFrontierTutorMoveName
@@ -6318,7 +6318,7 @@ _0813AD5C:
 	bx r0
 	.align 2, 0
 _0813AD64: .4byte sTutorMoveAndElevatorWindowId
-_0813AD68: .4byte gFieldSpecialsData_08592C7C
+_0813AD68: .4byte sBattleFrontierTutor_WindowTemplate
 	thumb_func_end ShowBattleFrontierTutorWindow
 
 	thumb_func_start ShowBattleFrontierTutorMoveDescription
@@ -6550,7 +6550,7 @@ _0813AF30: .4byte gSpecialVar_0x8005
 _0813AF34: .4byte 0x0000400E
 _0813AF38: .4byte 0x0000400D
 _0813AF3C: .4byte gTutorMoves
-_0813AF40: .4byte gFieldSpecialsData_08592C68
+_0813AF40: .4byte sBattleFrontier_TutorMoves2
 _0813AF44:
 	ldr r0, _0813AF4C
 	strh r2, [r0]
@@ -6581,7 +6581,7 @@ _0813AF70:
 	bx r0
 	.align 2, 0
 _0813AF78: .4byte gTutorMoves
-_0813AF7C: .4byte gFieldSpecialsData_08592C54
+_0813AF7C: .4byte sBattleFrontier_TutorMoves1
 	thumb_func_end GetBattleFrontierTutorMoveIndex
 
 	thumb_func_start ScrollableMultichoice_ClosePersistentMenu

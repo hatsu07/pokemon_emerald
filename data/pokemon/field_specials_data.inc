@@ -411,30 +411,30 @@ sFrontierExchangeCorner_ItemIconWindowTemplate: @ 0x08592B80
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0200, 0x0409, 0x0F04, 0x001A
 	@ pret/pokeemerald-jp direct xref for 0x08592B88: field_specials.s: FillFrontierExchangeCornerWindowAndItemIcon
-	.globl gFieldSpecialsData_08592B88
-gFieldSpecialsData_08592B88: @ 0x08592B88
+	.globl sFrontierExchangeCorner_Decor1
+sFrontierExchangeCorner_Decor1: @ 0x08592B88
 	@ analyzed canonical ROM range 0x08592B88-0x08592B9D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x16 entries=11
 	.2byte 0x004B, 0x0067, 0x0057, 0x004F, 0x0054, 0x0055, 0x0056, 0x0050
 	.2byte 0x0051, 0x0052, 0xFFFF
 	@ pret/pokeemerald-jp direct xref for 0x08592B9E: field_specials.s: FillFrontierExchangeCornerWindowAndItemIcon
-	.globl gFieldSpecialsData_08592B9E
-gFieldSpecialsData_08592B9E: @ 0x08592B9E
+	.globl sFrontierExchangeCorner_Decor2
+sFrontierExchangeCorner_Decor2: @ 0x08592B9E
 	@ analyzed canonical ROM range 0x08592B9E-0x08592BA9
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0071, 0x006F, 0x0072, 0x0073, 0x0074, 0xFFFF
 	@ pret/pokeemerald-jp direct xref for 0x08592BAA: field_specials.s: FillFrontierExchangeCornerWindowAndItemIcon
-	.globl gFieldSpecialsData_08592BAA
-gFieldSpecialsData_08592BAA: @ 0x08592BAA
+	.globl sFrontierExchangeCorner_Vitamins
+sFrontierExchangeCorner_Vitamins: @ 0x08592BAA
 	@ analyzed canonical ROM range 0x08592BAA-0x08592BB7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7
 	.2byte 0x0040, 0x0043, 0x0041, 0x0046, 0x0042, 0x003F, 0xFFFF
 	@ pret/pokeemerald-jp direct xref for 0x08592BB8: field_specials.s: FillFrontierExchangeCornerWindowAndItemIcon
-	.globl gFieldSpecialsData_08592BB8
-gFieldSpecialsData_08592BB8: @ 0x08592BB8
+	.globl sFrontierExchangeCorner_HoldItems
+sFrontierExchangeCorner_HoldItems: @ 0x08592BB8
 	@ analyzed canonical ROM range 0x08592BB8-0x08592BCB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
@@ -483,24 +483,24 @@ gBattleFrontierExchangeServiceHeldItemTextTable: @ 0x08592C2C
 	.4byte BattleFrontier_ExchangeServiceCorner_Text_ScopeLensDescription
 	.4byte gText_Exit
 	@ pret/pokeemerald-jp direct xref for 0x08592C54: field_specials.s: BufferBattleFrontierTutorMoveName, GetBattleFrontierTutorMoveIndex
-	.globl gFieldSpecialsData_08592C54
-gFieldSpecialsData_08592C54: @ 0x08592C54
+	.globl sBattleFrontier_TutorMoves1
+sBattleFrontier_TutorMoves1: @ 0x08592C54
 	@ analyzed canonical ROM range 0x08592C54-0x08592C67
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x0087, 0x0045, 0x008A, 0x0005, 0x0019, 0x0022, 0x009D, 0x0044
 	.2byte 0x0056, 0x000E
 	@ pret/pokeemerald-jp direct xref for 0x08592C68: field_specials.s: BufferBattleFrontierTutorMoveName, GetBattleFrontierTutorMoveIndex
-	.globl gFieldSpecialsData_08592C68
-gFieldSpecialsData_08592C68: @ 0x08592C68
+	.globl sBattleFrontier_TutorMoves2
+sBattleFrontier_TutorMoves2: @ 0x08592C68
 	@ analyzed canonical ROM range 0x08592C68-0x08592C7B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10
 	.2byte 0x006F, 0x00AD, 0x00BD, 0x0081, 0x00C4, 0x00CB, 0x00F4, 0x0008
 	.2byte 0x0009, 0x0007
 	@ pret/pokeemerald-jp direct xref for 0x08592C7C: field_specials.s: ShowBattleFrontierTutorWindow
-	.globl gFieldSpecialsData_08592C7C
-gFieldSpecialsData_08592C7C: @ 0x08592C7C
+	.globl sBattleFrontierTutor_WindowTemplate
+sBattleFrontierTutor_WindowTemplate: @ 0x08592C7C
 	@ analyzed canonical ROM range 0x08592C7C-0x08592C83
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
