@@ -404,6 +404,7 @@ sLevelUpBanner_Pal:
 	@ pret/pokeemerald-jp direct xref for 0x082ECC6C: battle_script_commands.s: InitLevelUpBanner
 	.globl gBattleScriptCommandsData_082ECC6C
 gBattleScriptCommandsData_082ECC6C: @ 0x082ECC6C
+.globl sLevelUpBanner_Gfx
 sLevelUpBanner_Gfx:
 	.incbin "build/graphics/battle_interface/level_up_banner.4bpp.lz"
 
