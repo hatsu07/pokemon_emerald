@@ -256,44 +256,44 @@ sDodrioBerryPickingDebugPlayerNames: @ 0x082CB41C
 	.4byte sText_Letters
 	.4byte sText_Digits
 	@ pret/pokeemerald-jp direct xref for 0x082CB430: dodrio_berry_picking.s: InitBgs
-	.globl gDodrioBerryPickingData_082CB430
-gDodrioBerryPickingData_082CB430: @ 0x082CB430
+	.globl sDodrioBerryPickingBgTemplates
+sDodrioBerryPickingBgTemplates: @ 0x082CB430
 	@ analyzed canonical ROM range 0x082CB430-0x082CB447
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x01E0, 0x0000, 0x12C9, 0x0000, 0x12EA, 0x0000, 0x21FF, 0x0000
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082CB448: dodrio_berry_picking.s: ShowResults
-	.globl gDodrioBerryPickingData_082CB448
-gDodrioBerryPickingData_082CB448: @ 0x082CB448
+	.globl sDodrioBerryPickingResultsWindowTemplates
+sDodrioBerryPickingResultsWindowTemplates: @ 0x082CB448
 	@ analyzed canonical ROM range 0x082CB448-0x082CB457
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0100, 0x1C01, 0x0D03, 0x0013, 0x0100, 0x1C06, 0x0D0D, 0x0067
 	@ pret/pokeemerald-jp direct xref for 0x082CB458: dodrio_berry_picking.s: ShowResults
-	.globl gDodrioBerryPickingData_082CB458
-gDodrioBerryPickingData_082CB458: @ 0x082CB458
+	.globl sDodrioBerryPickingPrizeWindowTemplate
+sDodrioBerryPickingPrizeWindowTemplate: @ 0x082CB458
 	@ analyzed canonical ROM range 0x082CB458-0x082CB45F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x1C06, 0x0D07, 0x0067
 	@ pret/pokeemerald-jp direct xref for 0x082CB460: dodrio_berry_picking.s: DodrioGame_Msg_WantToPlayAgain
-	.globl gDodrioBerryPickingData_082CB460
-gDodrioBerryPickingData_082CB460: @ 0x082CB460
+	.globl sDodrioBerryPickingPlayAgainWindowTemplates
+sDodrioBerryPickingPlayAgainWindowTemplates: @ 0x082CB460
 	@ analyzed canonical ROM range 0x082CB460-0x082CB46F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0100, 0x1308, 0x0D03, 0x0013, 0x1600, 0x0607, 0x0D04, 0x004C
 	@ pret/pokeemerald-jp direct xref for 0x082CB470: dodrio_berry_picking.s: Msg_SomeoneDroppedOut
-	.globl gDodrioBerryPickingData_082CB470
-gDodrioBerryPickingData_082CB470: @ 0x082CB470
+	.globl sDodrioBerryPickingDroppedOutWindowTemplate
+sDodrioBerryPickingDroppedOutWindowTemplate: @ 0x082CB470
 	@ analyzed canonical ROM range 0x082CB470-0x082CB477
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0400, 0x1606, 0x0D05, 0x0013
 	@ pret/pokeemerald-jp direct xref for 0x082CB478: dodrio_berry_picking.s: Msg_CommunicationStandby
-	.globl gDodrioBerryPickingData_082CB478
-gDodrioBerryPickingData_082CB478: @ 0x082CB478
+	.globl sDodrioBerryPickingCommStandbyWindowTemplate
+sDodrioBerryPickingCommStandbyWindowTemplate: @ 0x082CB478
 	@ analyzed canonical ROM range 0x082CB478-0x082CB67B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x204 entries=258

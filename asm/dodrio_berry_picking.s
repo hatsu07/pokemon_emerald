@@ -10432,7 +10432,7 @@ _08029628: .4byte 0x0000301C
 	bl DrawMessageWindow
 	b _08029CA0
 	.align 2, 0
-_08029674: .4byte gDodrioBerryPickingData_082CB448
+_08029674: .4byte sDodrioBerryPickingResultsWindowTemplates
 _08029678: .4byte sGfx
 _0802967C: .4byte 0x3008
 _08029680: .4byte 0x3009
@@ -10910,7 +10910,7 @@ _08029A68:
 _08029AAC: .4byte 0x3014
 _08029AB0: .4byte sGfx
 _08029AB4: .4byte 0x3009
-_08029AB8: .4byte gDodrioBerryPickingData_082CB458
+_08029AB8: .4byte sDodrioBerryPickingPrizeWindowTemplate
 .LShowResults_Case9:
 	ldr r0, _08029B94
 	bl PlayNewMapMusic
@@ -11256,7 +11256,7 @@ _08029D66:
 	strb r7, [r0]
 	b _0802A054
 	.align 2, 0
-_08029DC4: .4byte gDodrioBerryPickingData_082CB460
+_08029DC4: .4byte sDodrioBerryPickingPlayAgainWindowTemplates
 _08029DC8: .4byte 0x3008
 _08029DCC: .4byte 0x3009
 _08029DD0: .4byte 0x3014
@@ -11717,7 +11717,7 @@ _0802A176:
 	bl DrawMessageWindow
 	b _0802A204
 	.align 2, 0
-_0802A198: .4byte gDodrioBerryPickingData_082CB478
+_0802A198: .4byte sDodrioBerryPickingCommStandbyWindowTemplate
 _0802A19C: .4byte 0x3008
 _0802A1A0:
 	ldr r4, _0802A1DC
@@ -11887,7 +11887,7 @@ _0802A2AE:
 	strb r2, [r0]
 	b _0802A3DE
 	.align 2, 0
-_0802A2F4: .4byte gDodrioBerryPickingData_082CB470
+_0802A2F4: .4byte sDodrioBerryPickingDroppedOutWindowTemplate
 _0802A2F8: .4byte 0x3008
 _0802A2FC: .4byte 0x0000301C
 _0802A300: .4byte 0x3020
@@ -12248,7 +12248,7 @@ _0802A4C2:
 	.align 2, 0
 _0802A5CC: .4byte REG_DMA3
 _0802A5D0: .4byte 0x81000800
-_0802A5D4: .4byte gDodrioBerryPickingData_082CB430
+_0802A5D4: .4byte sDodrioBerryPickingBgTemplates
 _0802A5D8: .4byte sGfx
 	thumb_func_end InitBgs
 
