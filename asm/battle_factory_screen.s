@@ -6241,7 +6241,7 @@ _0819D2A0: .4byte .LSwap_Task_ScreenInfoTransitionOut_JumpTable
 	bl PutWindowTilemap
 	b _0819D30A
 	.align 2, 0
-_0819D2D4: .4byte gBattleFactoryScreenData_085DC1C4
+_0819D2D4: .4byte sBattleFactorySwapTextPal
 .LSwap_Task_ScreenInfoTransitionOut_Case1:
 	movs r0, #3
 	bl Swap_ErasePopupMenu
@@ -7078,8 +7078,8 @@ _0819D928: .4byte .LCB2_InitSwapScreen_JumpTable
 	b _0819DD16
 	.align 2, 0
 _0819D9AC: .4byte PLTT + 0x6000
-_0819D9B0: .4byte gBattleFactoryScreenData_085DC164
-_0819D9B4: .4byte gBattleFactoryScreenData_085DC174
+_0819D9B0: .4byte sBattleFactorySwapBgTemplates
+_0819D9B4: .4byte sBattleFactorySwapWindowTemplates
 _0819D9B8: .4byte gMain
 .LCB2_InitSwapScreen_Case1:
 	ldr r5, _0819DA80
@@ -7234,7 +7234,7 @@ _0819DB34: .4byte sSwapMonPicBgTilesetBuffer
 _0819DB38: .4byte sBattleFactoryScreenMenuTilemap
 _0819DB3C: .4byte sSwapMenuTilemapBuffer
 _0819DB40: .4byte sBattleFactoryScreenMenuPal
-_0819DB44: .4byte gBattleFactoryScreenData_085DC1C4
+_0819DB44: .4byte sBattleFactorySwapTextPal
 _0819DB48: .4byte sBattleFactoryScreenMonPicBgPal
 _0819DB4C: .4byte gMain
 .LCB2_InitSwapScreen_Case3:
@@ -9002,7 +9002,7 @@ _0819E924:
 _0819E92C: .4byte gEnemyParty
 _0819E930: .4byte gStringVar4
 _0819E934: .4byte gSpeciesNames
-_0819E938: .4byte gBattleFactoryScreenData_085DC1D1
+_0819E938: .4byte sBattleFactorySwapSpeciesNameTextColors
 	thumb_func_end Swap_PrintMonSpecies
 
 	thumb_func_start Swap_PrintOnInfoWindow
@@ -9078,7 +9078,7 @@ Swap_PrintMenuOptions:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E9D4: .4byte gBattleFactoryScreenData_085DC1CE
+_0819E9D4: .4byte sBattleFactorySwapMenuOptionTextColors
 _0819E9D8: .4byte gText_BattleFactorySwapSummaryOption
 _0819E9DC: .4byte gText_Swap
 _0819E9E0: .4byte gText_Rechoose
@@ -9121,7 +9121,7 @@ Swap_PrintYesNoOptions:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819EA34: .4byte gBattleFactoryScreenData_085DC1CE
+_0819EA34: .4byte sBattleFactorySwapMenuOptionTextColors
 _0819EA38: .4byte gText_Yes3
 _0819EA3C: .4byte gText_BattleFactorySwapNo
 	thumb_func_end Swap_PrintYesNoOptions
@@ -9153,7 +9153,7 @@ Swap_PrintActionString:
 	b _0819EA98
 	.align 2, 0
 _0819EA74: .4byte sBattleFactoryScreenWork3
-_0819EA78: .4byte gBattleFactoryScreenData_085DC1D1
+_0819EA78: .4byte sBattleFactorySwapSpeciesNameTextColors
 _0819EA7C: .4byte gText_SwapAction
 _0819EA80:
 	ldr r0, _0819EAA8
@@ -9175,7 +9175,7 @@ _0819EA98:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819EAA8: .4byte gBattleFactoryScreenData_085DC1D1
+_0819EAA8: .4byte sBattleFactorySwapSpeciesNameTextColors
 _0819EAAC: .4byte gText_Accept
 	thumb_func_end Swap_PrintActionString
 
@@ -9225,7 +9225,7 @@ _0819EAFA:
 	bx r0
 	.align 2, 0
 _0819EB08: .4byte sBattleFactoryScreenWork3
-_0819EB0C: .4byte gBattleFactoryScreenData_085DC1CE
+_0819EB0C: .4byte sBattleFactorySwapMenuOptionTextColors
 _0819EB10: .4byte gText_PkmnForSwap
 _0819EB14: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintActionStrings
@@ -9276,7 +9276,7 @@ _0819EB62:
 	bx r0
 	.align 2, 0
 _0819EB70: .4byte sBattleFactoryScreenWork3
-_0819EB74: .4byte gBattleFactoryScreenData_085DC1CE
+_0819EB74: .4byte sBattleFactorySwapMenuOptionTextColors
 _0819EB78: .4byte gText_PkmnForSwap
 _0819EB7C: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintActionStrings2
@@ -9311,7 +9311,7 @@ _0819EB92:
 	b _0819EBD8
 	.align 2, 0
 _0819EBB4: .4byte sBattleFactoryScreenWork3
-_0819EBB8: .4byte gBattleFactoryScreenData_085DC1CE
+_0819EBB8: .4byte sBattleFactorySwapMenuOptionTextColors
 _0819EBBC: .4byte gText_PkmnForSwap
 _0819EBC0:
 	ldr r0, _0819EBE8
@@ -9333,7 +9333,7 @@ _0819EBD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819EBE8: .4byte gBattleFactoryScreenData_085DC1CE
+_0819EBE8: .4byte sBattleFactorySwapMenuOptionTextColors
 _0819EBEC: .4byte gText_Cancel3
 	thumb_func_end Swap_PrintOneActionString
 
@@ -9359,7 +9359,7 @@ Swap_PrintMonSpecies2:
 	strh r1, [r0, #8]
 	b _0819EC2A
 	.align 2, 0
-_0819EC18: .4byte gBattleFactoryScreenData_085DC1C4
+_0819EC18: .4byte sBattleFactorySwapTextPal
 _0819EC1C: .4byte sBattleFactoryScreenWork3
 _0819EC20: .4byte gPlttBufferFaded
 _0819EC24:
@@ -9391,7 +9391,7 @@ _0819EC2A:
 	b _0819EC80
 	.align 2, 0
 _0819EC5C: .4byte sBattleFactoryScreenWork3
-_0819EC60: .4byte gBattleFactoryScreenData_085DC1D1
+_0819EC60: .4byte sBattleFactorySwapSpeciesNameTextColors
 _0819EC64: .4byte gText_SwapAction
 _0819EC68:
 	ldr r0, _0819ECAC
@@ -9424,7 +9424,7 @@ _0819EC80:
 	bl CopyWindowToVram
 	b _0819ED20
 	.align 2, 0
-_0819ECAC: .4byte gBattleFactoryScreenData_085DC1D1
+_0819ECAC: .4byte sBattleFactorySwapSpeciesNameTextColors
 _0819ECB0: .4byte gText_Accept
 _0819ECB4: .4byte sBattleFactoryScreenWork3
 _0819ECB8:
@@ -9486,7 +9486,7 @@ _0819ED20:
 _0819ED28: .4byte gEnemyParty
 _0819ED2C: .4byte gStringVar4
 _0819ED30: .4byte gSpeciesNames
-_0819ED34: .4byte gBattleFactoryScreenData_085DC1D1
+_0819ED34: .4byte sBattleFactorySwapSpeciesNameTextColors
 	thumb_func_end Swap_PrintMonSpecies2
 
 	thumb_func_start Swap_PrintMonSpecies3
@@ -9520,11 +9520,11 @@ Swap_PrintMonSpecies3:
 	bl AddTextPrinterParameterized3
 	b _0819EDA8
 	.align 2, 0
-_0819ED78: .4byte gBattleFactoryScreenData_085DC1C4
+_0819ED78: .4byte sBattleFactorySwapTextPal
 _0819ED7C: .4byte gPlttBufferUnfaded + 0x1E0
 _0819ED80: .4byte gPlttBufferFaded + 0x1C0
 _0819ED84: .4byte sBattleFactoryScreenWork3
-_0819ED88: .4byte gBattleFactoryScreenData_085DC1D1
+_0819ED88: .4byte sBattleFactorySwapSpeciesNameTextColors
 _0819ED8C: .4byte gText_SwapAction
 _0819ED90:
 	ldr r0, _0819EDC4
@@ -9552,7 +9552,7 @@ _0819EDA8:
 	bl CopyWindowToVram
 	b _0819EE38
 	.align 2, 0
-_0819EDC4: .4byte gBattleFactoryScreenData_085DC1D1
+_0819EDC4: .4byte sBattleFactorySwapSpeciesNameTextColors
 _0819EDC8: .4byte gText_Accept
 _0819EDCC: .4byte sBattleFactoryScreenWork3
 _0819EDD0:
@@ -9614,7 +9614,7 @@ _0819EE38:
 _0819EE40: .4byte gEnemyParty
 _0819EE44: .4byte gStringVar4
 _0819EE48: .4byte gSpeciesNames
-_0819EE4C: .4byte gBattleFactoryScreenData_085DC1D1
+_0819EE4C: .4byte sBattleFactorySwapSpeciesNameTextColors
 	thumb_func_end Swap_PrintMonSpecies3
 
 	thumb_func_start Swap_PrintMonCategory

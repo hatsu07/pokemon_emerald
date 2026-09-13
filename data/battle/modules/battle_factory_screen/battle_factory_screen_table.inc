@@ -25,15 +25,15 @@ sSwap_MenuOptionFuncs: @ 0x085DC158
 	.4byte Swap_OptionSwap
 	.4byte Swap_OptionRechoose
 	@ pret/pokeemerald-jp direct xref for 0x085DC164: battle_factory_screen.s: CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DC164
-gBattleFactoryScreenData_085DC164: @ 0x085DC164
+	.globl sBattleFactorySwapBgTemplates
+sBattleFactorySwapBgTemplates: @ 0x085DC164
 	@ analyzed canonical ROM range 0x085DC164-0x085DC173
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x1180, 0x0000, 0x3195, 0x0000, 0x01AA, 0x0000, 0x21BB, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DC174: battle_factory_screen.s: CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DC174
-gBattleFactoryScreenData_085DC174: @ 0x085DC174
+	.globl sBattleFactorySwapWindowTemplates
+sBattleFactorySwapWindowTemplates: @ 0x085DC174
 	@ analyzed canonical ROM range 0x085DC174-0x085DC1C3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x50 entries=40
@@ -43,22 +43,22 @@ gBattleFactoryScreenData_085DC174: @ 0x085DC174
 	.2byte 0x0A02, 0x0402, 0x0E02, 0x00A3, 0x1800, 0x0802, 0x0F02, 0x00AB
 	.2byte 0x1400, 0x0900, 0x0F02, 0x00BB, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DC1C4: battle_factory_screen.s: CB2_InitSwapScreen, Swap_PrintMonSpecies2, Swap_PrintMonSpecies3, Swap_Task_ScreenInfoTransitionOut
-	.globl gBattleFactoryScreenData_085DC1C4
-gBattleFactoryScreenData_085DC1C4: @ 0x085DC1C4
+	.globl sBattleFactorySwapTextPal
+sBattleFactorySwapTextPal: @ 0x085DC1C4
 	@ analyzed canonical ROM range 0x085DC1C4-0x085DC1CD
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0000, 0x0000, 0x7FFF, 0x0000, 0x001F
 	@ pret/pokeemerald-jp direct xref for 0x085DC1CE: battle_factory_screen.s: Swap_PrintActionStrings, Swap_PrintActionStrings2, Swap_PrintMenuOptions, Swap_PrintOneActionString, Swap_PrintYesNoOptions
-	.globl gBattleFactoryScreenData_085DC1CE
-gBattleFactoryScreenData_085DC1CE: @ 0x085DC1CE
+	.globl sBattleFactorySwapMenuOptionTextColors
+sBattleFactorySwapMenuOptionTextColors: @ 0x085DC1CE
 	@ analyzed canonical ROM range 0x085DC1CE-0x085DC1D0
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x02, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DC1D1: battle_factory_screen.s: Swap_PrintActionString, Swap_PrintMonSpecies, Swap_PrintMonSpecies2, Swap_PrintMonSpecies3
-	.globl gBattleFactoryScreenData_085DC1D1
-gBattleFactoryScreenData_085DC1D1: @ 0x085DC1D1
+	.globl sBattleFactorySwapSpeciesNameTextColors
+sBattleFactorySwapSpeciesNameTextColors: @ 0x085DC1D1
 	@ analyzed canonical ROM range 0x085DC1D1-0x085DC1D3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
