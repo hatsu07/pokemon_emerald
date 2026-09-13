@@ -57,8 +57,8 @@ sSpriteSheets_ContestantsTurnBlinkEffect: @ 0x08562888
 	rodata_compressed_sprite_sheet gBlankGfxCompressed, 0x1000, 0x80EA
 	rodata_compressed_sprite_sheet gBlankGfxCompressed, 0x1000, 0x80EB
 	@ pret/pokeemerald-jp direct xref for 0x085628A8: contest.s: CreateContestantBoxBlinkSprites
-	.globl gContestData_085628A8
-gContestData_085628A8: @ 0x085628A8
+	.globl sSpritePalettes_ContestantsTurnBlinkEffect
+sSpritePalettes_ContestantsTurnBlinkEffect: @ 0x085628A8
 	@ analyzed canonical ROM range 0x085628A8-0x0856290F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x68 bytes=104
@@ -70,41 +70,41 @@ gContestData_085628A8: @ 0x085628A8
 	.byte 0xFD, 0xFF, 0xFD, 0xFF, 0x00, 0x0F, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0xD0, 0x28, 0x56, 0x08, 0xE0, 0x28, 0x56, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x08562910: contest.s: CreateContestantBoxBlinkSprites
-	.globl gContestData_08562910
-gContestData_08562910: @ 0x08562910
+	.globl sSpriteTemplates_ContestantsTurnBlinkEffect
+sSpriteTemplates_ContestantsTurnBlinkEffect: @ 0x08562910
 	@ analyzed canonical ROM range 0x08562910-0x0856296F
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0x80E880E8 @ +0x0
-	.4byte gContestData_085628A8 + 0x20 @ +0x4
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x20 @ +0x4
 	.4byte gDummySpriteAnimTable @ +0x8
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0 @ +0xC
-	.4byte gContestData_085628A8 + 0x60 @ +0x10
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x60 @ +0x10
 	.4byte SpriteCallbackDummy @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0x80E980E9 @ +0x18
-	.4byte gContestData_085628A8 + 0x20 @ +0x1C
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x20 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0 @ +0x24
-	.4byte gContestData_085628A8 + 0x60 @ +0x28
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x60 @ +0x28
 	.4byte SpriteCallbackDummy @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0x80EA80EA @ +0x30
-	.4byte gContestData_085628A8 + 0x20 @ +0x34
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x20 @ +0x34
 	.4byte gDummySpriteAnimTable @ +0x38
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0 @ +0x3C
-	.4byte gContestData_085628A8 + 0x60 @ +0x40
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x60 @ +0x40
 	.4byte SpriteCallbackDummy @ +0x44
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0x80EB80EB @ +0x48
-	.4byte gContestData_085628A8 + 0x20 @ +0x4C
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x20 @ +0x4C
 	.4byte gDummySpriteAnimTable @ +0x50
 	@ ANALYSIS: U32_TABLE size=0x8 entries=2
 	.4byte 0 @ +0x54
-	.4byte gContestData_085628A8 + 0x60 @ +0x58
+	.4byte sSpritePalettes_ContestantsTurnBlinkEffect + 0x60 @ +0x58
 	.4byte SpriteCallbackDummy @ +0x5C
 	@ pret/pokeemerald-jp direct xref for 0x08562970: contest.s: Contest_GetMoveExcitement
 	.globl gContestData_08562970

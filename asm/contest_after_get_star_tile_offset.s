@@ -2902,8 +2902,8 @@ CreateContestantBoxBlinkSprites:
 	.align 2, 0
 _080DC2AC: .4byte gContestantTurnOrder
 _080DC2B0: .4byte sSpriteSheets_ContestantsTurnBlinkEffect
-_080DC2B4: .4byte gContestData_085628A8
-_080DC2B8: .4byte gContestData_08562910
+_080DC2B4: .4byte sSpritePalettes_ContestantsTurnBlinkEffect
+_080DC2B8: .4byte sSpriteTemplates_ContestantsTurnBlinkEffect
 _080DC2BC: .4byte gSprites
 _080DC2C0: .4byte 0x000003FF
 _080DC2C4: .4byte 0xFFFFFC00
