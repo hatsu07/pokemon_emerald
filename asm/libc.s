@@ -8548,7 +8548,7 @@ _0829BBB2:
 	pop {r4, r5, r6, pc}
 	.align 2, 0
 _0829BBBC: .4byte sLibcWork1
-_0829BBC0: .4byte gLibcData_088BA568
+_0829BBC0: .4byte SongHeader_MUS_END
 _0829BBC4: .4byte sLibcSbrkCollisionMessage
 	thumb_func_end _sbrk
 
