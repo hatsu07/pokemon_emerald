@@ -178,7 +178,6 @@ gPartyMenuData_085E14C0: @ 0x085E14C0
 	@ confirmed contiguous ROM pointer table: 66 entries from this address
 	.globl sCursorOptions
 sCursorOptions: @ 0x085E14C0
-sPointerTable_085E14C0:
 	@ analyzed canonical ROM range 0x085E14C0-0x085E15EF
 	@ pointer/nullable table
 	.4byte gPartyMenuActionText_Give @ +0x0
@@ -443,12 +442,9 @@ gPartyMenuData_085E18B8: @ 0x085E18B8
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E18BC size=0x4
 	.2byte 0x4B2, 0 @ tag, padding
 	@ pret/pokeemerald-jp direct xref for 0x085E18C0: party_menu.s: party_menu_link_mon_status_condition_object, party_menu_status_condition_object
-	.globl gPartyMenuData_085E18C0
-gPartyMenuData_085E18C0: @ 0x085E18C0
 	@ analyzed canonical ROM range 0x085E18C0-0x085E18D7
 	.globl sSpriteTemplate_StatusIcons
 sSpriteTemplate_StatusIcons: @ 0x085E18C0
-sSpriteTemplate_085E18C0: @ 0x085E18C0
 	rodata_sprite_template 0x04B2, 0x04B2, 0x085E1848, 0x085E1890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ Resolved pointer table; original ROM range 0x5E18D8..0x5E18F7.
 	.4byte DMA_SRC_FIXED
