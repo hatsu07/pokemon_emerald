@@ -12269,7 +12269,7 @@ LoadPartyMenuAilmentGfx:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5E14: .4byte gPartyMenuData_085E18B0
+_081B5E14: .4byte sSpriteSheet_StatusIcons
 _081B5E18: .4byte gPartyMenuData_085E18B8
 	thumb_func_end LoadPartyMenuAilmentGfx
 

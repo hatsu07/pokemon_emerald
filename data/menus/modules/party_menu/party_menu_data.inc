@@ -445,13 +445,13 @@ gPartyMenuData_085E1830: @ 0x085E1830
 	.2byte 0x1850, 0x085E, 0x1858, 0x085E, 0x1860, 0x085E, 0x1868, 0x085E
 	.2byte 0x1870, 0x085E, 0x1878, 0x085E, 0x1880, 0x085E, 0x1888, 0x085E
 	@ pret/pokeemerald-jp direct xref for 0x085E18B0: party_menu.s: LoadPartyMenuAilmentGfx
-	.globl gPartyMenuData_085E18B0
-gPartyMenuData_085E18B0: @ 0x085E18B0
+	.globl sSpriteSheet_StatusIcons
+sSpriteSheet_StatusIcons: @ 0x085E18B0
 	@ analyzed canonical ROM range 0x085E18B0-0x085E18B7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085E18B0 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gStatusGfx_Icons
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E18B4 parent=gPartyMenuData_085E18B0 sheetSize=0x400 tag=0x4B2
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085E18B4 parent=sSpriteSheet_StatusIcons sheetSize=0x400 tag=0x4B2
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E18B4 size=0x4
 	.2byte 0x400, 0x4B2 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x085E18B8: party_menu.s: LoadPartyMenuAilmentGfx
