@@ -77,29 +77,17 @@ sCableCarOam_CableCarDoor: @ 0x085AC994
 sCableCarOam_Cable: @ 0x085AC99C
 	.2byte 0x0300, 0x4000, 0x0800, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085AC9A4: cable_car.s: LoadCableCarSprites
-	.globl gCableCarData_085AC9A4
-gCableCarData_085AC9A4: @ 0x085AC9A4
+	.globl sCableCarSpriteTemplates_CableCar
+sCableCarSpriteTemplates_CableCar: @ 0x085AC9A4
 	@ analyzed canonical ROM range 0x085AC9A4-0x085AC9D3
-	@ pointer/nullable table
-	.4byte 0x00010001 @ +0x0
-	.4byte sCableCarSpritePalettes + 0x10 @ +0x4
-	.4byte gDummySpriteAnimTable @ +0x8
-	@ ANALYSIS: ZERO_PADDING size=0x4
-	.space 0x4, 0
-	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte SpriteCB_CableCar @ +0x14
-	.4byte 0x00010002 @ +0x18
-	.4byte sCableCarSpritePalettes + 0x18 @ +0x1C
-	.4byte gDummySpriteAnimTable @ +0x20
-	@ ANALYSIS: ZERO_PADDING size=0x4
-	.space 0x4, 0
-	.4byte gDummySpriteAffineAnimTable @ +0x28
-	.4byte SpriteCB_CableCar @ +0x2C
+	@ two struct SpriteTemplate records
+	rodata_sprite_template 0x0001, 0x0001, sCableCarOam_CableCar, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_CableCar
+	rodata_sprite_template 0x0002, 0x0001, sCableCarOam_CableCarDoor, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_CableCar
 	@ pret/pokeemerald-jp direct xref for 0x085AC9D4: cable_car.s: LoadCableCarSprites
-	.globl gCableCarData_085AC9D4
-gCableCarData_085AC9D4: @ 0x085AC9D4
+	.globl sCableCarSpriteTemplate_Cable
+sCableCarSpriteTemplate_Cable: @ 0x085AC9D4
 	@ analyzed canonical ROM range 0x085AC9D4-0x085AC9EB
-	rodata_sprite_template 0x0003, 0x0001, 0x085AC99C, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_Cable
+	rodata_sprite_template 0x0003, 0x0001, sCableCarOam_Cable, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_Cable
 	@ pret/pokeemerald-jp direct xref for 0x085AC9EC: cable_car.s: LoadCableCarSprites
 	.globl gCableCarData_085AC9EC
 gCableCarData_085AC9EC: @ 0x085AC9EC
