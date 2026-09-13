@@ -650,9 +650,9 @@ SlotMachineSetup_4_0: @ 0x0812A9DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812AA30: .4byte 0x0203A798
-_0812AA34: .4byte 0x0203A79C
-_0812AA38: .4byte 0x0203A7A8
+_0812AA30: .4byte sSlotMachineReelTilemap
+_0812AA34: .4byte sSlotMachineWheelOverlayTilemap
+_0812AA38: .4byte sSlotMachineReelButtonTilemap
 _0812AA3C: .4byte 0x00002051
 _0812AA40: .4byte 0x00002851
 _0812AA44: .4byte 0x00002061
@@ -2005,33 +2005,33 @@ _0812B480:
 	.align 2, 0
 _0812B488: .4byte gPaletteFade
 _0812B48C: .4byte sSlotMachine
-_0812B490: .4byte 0x0203A7C0
-_0812B494: .4byte 0x0203A7C4
-_0812B498: .4byte 0x0203A7C8
-_0812B49C: .4byte 0x0203A7CC
-_0812B4A0: .4byte 0x0203A7D0
-_0812B4A4: .4byte 0x0203A7D4
-_0812B4A8: .4byte 0x0203A7D8
-_0812B4AC: .4byte 0x0203A7DC
-_0812B4B0: .4byte 0x0203A7E0
-_0812B4B4: .4byte 0x0203A7E4
-_0812B4B8: .4byte 0x0203A7E8
-_0812B4BC: .4byte 0x0203A7EC
-_0812B4C0: .4byte 0x0203A7F0
-_0812B4C4: .4byte 0x0203A7F4
-_0812B4C8: .4byte 0x0203A7B0
-_0812B4CC: .4byte 0x0203A7B4
-_0812B4D0: .4byte 0x0203A7B8
-_0812B4D4: .4byte 0x0203A7BC
-_0812B4D8: .4byte 0x0203A794
-_0812B4DC: .4byte 0x0203A798
-_0812B4E0: .4byte 0x0203A79C
-_0812B4E4: .4byte 0x0203A7A0
-_0812B4E8: .4byte 0x0203A7A4
-_0812B4EC: .4byte 0x0203A7A8
-_0812B4F0: .4byte 0x0203A7AC
-_0812B4F4: .4byte 0x0203A7F8
-_0812B4F8: .4byte 0x0203A7FC
+_0812B490: .4byte sSlotMachineReel1SpriteSheet
+_0812B494: .4byte sSlotMachineReel2SpriteSheet
+_0812B498: .4byte sSlotMachineReel3SpriteSheet
+_0812B49C: .4byte sSlotMachineReel4SpriteSheet
+_0812B4A0: .4byte sSlotMachineReel5SpriteSheet
+_0812B4A4: .4byte sSlotMachineReel6SpriteSheet
+_0812B4A8: .4byte sSlotMachineReel7SpriteSheet
+_0812B4AC: .4byte sSlotMachineReel8SpriteSheet
+_0812B4B0: .4byte sSlotMachineReel9SpriteSheet
+_0812B4B4: .4byte sSlotMachineReel10SpriteSheet
+_0812B4B8: .4byte sSlotMachineReel11SpriteSheet
+_0812B4BC: .4byte sSlotMachineReel12SpriteSheet
+_0812B4C0: .4byte sSlotMachineReel13SpriteSheet
+_0812B4C4: .4byte sSlotMachineReel14SpriteSheet
+_0812B4C8: .4byte sSlotMachineReel1TilemapBuffer
+_0812B4CC: .4byte sSlotMachineReel2TilemapBuffer
+_0812B4D0: .4byte sSlotMachineReel3TilemapBuffer
+_0812B4D4: .4byte sSlotMachineReel4TilemapBuffer
+_0812B4D8: .4byte sSlotMachineMenuGfxBuffer
+_0812B4DC: .4byte sSlotMachineReelTilemap
+_0812B4E0: .4byte sSlotMachineWheelOverlayTilemap
+_0812B4E4: .4byte sSlotMachineDigitalDisplayGfx
+_0812B4E8: .4byte sSlotMachineReelTimeGfx
+_0812B4EC: .4byte sSlotMachineReelButtonTilemap
+_0812B4F0: .4byte sSlotMachineReelBackgroundTilemap
+_0812B4F4: .4byte sSlotMachineReelBackgroundSpriteSheet
+_0812B4F8: .4byte sSlotMachineSpriteSheetsPtr
 	thumb_func_end SlotAction_FreeDataStructures
 
 	thumb_func_start DrawLuckyFlags
@@ -6191,7 +6191,7 @@ _0812D30C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D314: .4byte 0x0203A798
+_0812D314: .4byte sSlotMachineReelTilemap
 _0812D318: .4byte sPikaPowerTileTable
 	thumb_func_end PikaPowerBolt_WaitAnim
 
@@ -6265,7 +6265,7 @@ _0812D394:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D39C: .4byte 0x0203A798
+_0812D39C: .4byte sSlotMachineReelTilemap
 _0812D3A0: .4byte sPikaPowerTileTable
 	thumb_func_end PikaPowerBolt_ClearAll
 
@@ -6362,7 +6362,7 @@ _0812D438:
 	movs r1, #1
 	b _0812D458
 	.align 2, 0
-_0812D448: .4byte 0x0203A798
+_0812D448: .4byte sSlotMachineReelTilemap
 _0812D44C: .4byte sPikaPowerTileTable + 2
 _0812D450:
 	cmp r0, #0xf
@@ -6414,7 +6414,7 @@ _0812D494:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D4B0: .4byte 0x0203A798
+_0812D4B0: .4byte sSlotMachineReelTilemap
 _0812D4B4: .4byte 0x03005B60
 _0812D4B8: .4byte sSlotMachine
 	thumb_func_end LoadPikaPowerMeter
@@ -8412,8 +8412,8 @@ _0812E360:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E3E4: .4byte 0x0203A7B0
-_0812E3E8: .4byte 0x0203A7A4
+_0812E3E4: .4byte sSlotMachineReel1TilemapBuffer
+_0812E3E8: .4byte sSlotMachineReelTimeGfx
 _0812E3EC: .4byte sSpriteTemplate_ReelTimePikachu
 _0812E3F0: .4byte 0x020205AC
 _0812E3F4: .4byte sSlotMachine
@@ -8446,7 +8446,7 @@ _0812E420:
 	.align 2, 0
 _0812E428: .4byte sSlotMachine
 _0812E42C: .4byte 0x020205AC
-_0812E430: .4byte 0x0203A7B0
+_0812E430: .4byte sSlotMachineReel1TilemapBuffer
 	thumb_func_end DestroyReelTimePikachuSprite
 
 	thumb_func_start SpriteCB_ReelTimePikachu
@@ -8629,13 +8629,13 @@ _0812E520:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E594: .4byte 0x0203A7B4
-_0812E598: .4byte 0x0203A7A4
+_0812E594: .4byte sSlotMachineReel2TilemapBuffer
+_0812E598: .4byte sSlotMachineReelTimeGfx
 _0812E59C: .4byte sSpriteTemplate_ReelTimeMachineAntennae
 _0812E5A0: .4byte 0x020205AC
 _0812E5A4: .4byte sSubspriteTable_ReelTimeMachineAntennae
 _0812E5A8: .4byte sSlotMachine
-_0812E5AC: .4byte 0x0203A7B8
+_0812E5AC: .4byte sSlotMachineReel3TilemapBuffer
 _0812E5B0: .4byte sSpriteTemplate_ReelTimeMachine
 _0812E5B4: .4byte sSubspriteTable_ReelTimeMachine
 	thumb_func_end CreateReelTimeMachineSprites
@@ -8711,8 +8711,8 @@ _0812E5CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812E644: .4byte 0x0203A7BC
-_0812E648: .4byte 0x0203A7A4
+_0812E644: .4byte sSlotMachineReel4TilemapBuffer
+_0812E648: .4byte sSlotMachineReelTimeGfx
 _0812E64C: .4byte sSpriteTemplate_BrokenReelTimeMachine
 _0812E650: .4byte 0x02021B38
 _0812E654: .4byte 0x020205AC
@@ -9024,8 +9024,8 @@ _0812E89A:
 	.align 2, 0
 _0812E8C4: .4byte sSlotMachine
 _0812E8C8: .4byte 0x020205AC
-_0812E8CC: .4byte 0x0203A7B4
-_0812E8D0: .4byte 0x0203A7B8
+_0812E8CC: .4byte sSlotMachineReel2TilemapBuffer
+_0812E8D0: .4byte sSlotMachineReel3TilemapBuffer
 	thumb_func_end DestroyReelTimeMachineSprites
 
 	thumb_func_start DestroyReelTimeShadowSprites
@@ -9084,7 +9084,7 @@ _0812E930:
 	.align 2, 0
 _0812E938: .4byte sSlotMachine
 _0812E93C: .4byte 0x020205AC
-_0812E940: .4byte 0x0203A7BC
+_0812E940: .4byte sSlotMachineReel4TilemapBuffer
 	thumb_func_end DestroyBrokenReelTimeMachineSprite
 
 	thumb_func_start CreateReelTimeSprites1
@@ -11178,11 +11178,11 @@ _0812F832:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812F894: .4byte 0x0203A7A0
+_0812F894: .4byte sSlotMachineDigitalDisplayGfx
 _0812F898: .4byte gSlotMachineDigitalDisplay_Gfx
-_0812F89C: .4byte 0x0203A7A4
+_0812F89C: .4byte sSlotMachineReelTimeGfx
 _0812F8A0: .4byte sReelTimeGfx
-_0812F8A4: .4byte 0x0203A7FC
+_0812F8A4: .4byte sSlotMachineSpriteSheetsPtr
 _0812F8A8: .4byte sSlotMachineSpriteSheets
 _0812F8AC: .4byte sSlotMachineSpritePalettes
 	thumb_func_end LoadSlotMachineGfx
@@ -11234,8 +11234,8 @@ _0812F8D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812F90C: .4byte 0x0203A7F8
-_0812F910: .4byte 0x0203A7AC
+_0812F90C: .4byte sSlotMachineReelBackgroundSpriteSheet
+_0812F910: .4byte sSlotMachineReelBackgroundTilemap
 _0812F914: .4byte sReelBackground_Tilemap
 	thumb_func_end LoadReelBackground
 
@@ -11268,7 +11268,7 @@ LoadMenuGfx: @ 0x0812F918
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812F958: .4byte 0x0203A794
+_0812F958: .4byte sSlotMachineMenuGfxBuffer
 _0812F95C: .4byte gSlotMachineMenu_Gfx
 _0812F960: .4byte gSlotMachineMenu_Pal
 _0812F964: .4byte sSlotMachineMenuBgPalette13
@@ -11431,7 +11431,7 @@ _0812FA56:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812FA98: .4byte 0x0203A79C
+_0812FA98: .4byte sSlotMachineWheelOverlayTilemap
 	thumb_func_end LoadSlotMachineWheelOverlay
 
 	thumb_func_start SetReelButtonTilemap
@@ -11489,7 +11489,7 @@ SetReelButtonTilemap: @ 0x0812FA9C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812FB0C: .4byte 0x0203A7A8
+_0812FB0C: .4byte sSlotMachineReelButtonTilemap
 _0812FB10: .4byte 0x000001E1
 _0812FB14: .4byte 0x00000201
 	thumb_func_end SetReelButtonTilemap
@@ -11583,20 +11583,20 @@ SlotMachineSetup_9_0: @ 0x0812FB4C
 	bx lr
 	.align 2, 0
 _0812FBC0: .4byte 0x03001188
-_0812FBC4: .4byte 0x0203A7C0
-_0812FBC8: .4byte 0x0203A7C4
-_0812FBCC: .4byte 0x0203A7C8
-_0812FBD0: .4byte 0x0203A7D0
-_0812FBD4: .4byte 0x0203A7D4
-_0812FBD8: .4byte 0x0203A7E4
-_0812FBDC: .4byte 0x0203A7E8
-_0812FBE0: .4byte 0x0203A7EC
-_0812FBE4: .4byte 0x0203A7F0
-_0812FBE8: .4byte 0x0203A7F4
-_0812FBEC: .4byte 0x0203A7CC
-_0812FBF0: .4byte 0x0203A7D8
-_0812FBF4: .4byte 0x0203A7DC
-_0812FBF8: .4byte 0x0203A7E0
+_0812FBC4: .4byte sSlotMachineReel1SpriteSheet
+_0812FBC8: .4byte sSlotMachineReel2SpriteSheet
+_0812FBCC: .4byte sSlotMachineReel3SpriteSheet
+_0812FBD0: .4byte sSlotMachineReel5SpriteSheet
+_0812FBD4: .4byte sSlotMachineReel6SpriteSheet
+_0812FBD8: .4byte sSlotMachineReel10SpriteSheet
+_0812FBDC: .4byte sSlotMachineReel11SpriteSheet
+_0812FBE0: .4byte sSlotMachineReel12SpriteSheet
+_0812FBE4: .4byte sSlotMachineReel13SpriteSheet
+_0812FBE8: .4byte sSlotMachineReel14SpriteSheet
+_0812FBEC: .4byte sSlotMachineReel4SpriteSheet
+_0812FBF0: .4byte sSlotMachineReel7SpriteSheet
+_0812FBF4: .4byte sSlotMachineReel8SpriteSheet
+_0812FBF8: .4byte sSlotMachineReel9SpriteSheet
 	thumb_func_end SlotMachineSetup_9_0
 
 	thumb_func_start SlotMachineSetup_8_0
@@ -11800,20 +11800,20 @@ SlotMachineSetup_8_0: @ 0x0812FBFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812FDA4: .4byte 0x0203A7C0
-_0812FDA8: .4byte 0x0203A7A0
-_0812FDAC: .4byte 0x0203A7C4
-_0812FDB0: .4byte 0x0203A7C8
-_0812FDB4: .4byte 0x0203A7CC
-_0812FDB8: .4byte 0x0203A7D0
-_0812FDBC: .4byte 0x0203A7D4
-_0812FDC0: .4byte 0x0203A7D8
-_0812FDC4: .4byte 0x0203A7DC
-_0812FDC8: .4byte 0x0203A7E0
-_0812FDCC: .4byte 0x0203A7E4
-_0812FDD0: .4byte 0x0203A7E8
-_0812FDD4: .4byte 0x0203A7EC
-_0812FDD8: .4byte 0x0203A7F0
-_0812FDDC: .4byte 0x0203A7F4
+_0812FDA4: .4byte sSlotMachineReel1SpriteSheet
+_0812FDA8: .4byte sSlotMachineDigitalDisplayGfx
+_0812FDAC: .4byte sSlotMachineReel2SpriteSheet
+_0812FDB0: .4byte sSlotMachineReel3SpriteSheet
+_0812FDB4: .4byte sSlotMachineReel4SpriteSheet
+_0812FDB8: .4byte sSlotMachineReel5SpriteSheet
+_0812FDBC: .4byte sSlotMachineReel6SpriteSheet
+_0812FDC0: .4byte sSlotMachineReel7SpriteSheet
+_0812FDC4: .4byte sSlotMachineReel8SpriteSheet
+_0812FDC8: .4byte sSlotMachineReel9SpriteSheet
+_0812FDCC: .4byte sSlotMachineReel10SpriteSheet
+_0812FDD0: .4byte sSlotMachineReel11SpriteSheet
+_0812FDD4: .4byte sSlotMachineReel12SpriteSheet
+_0812FDD8: .4byte sSlotMachineReel13SpriteSheet
+_0812FDDC: .4byte sSlotMachineReel14SpriteSheet
 	thumb_func_end SlotMachineSetup_8_0
 
