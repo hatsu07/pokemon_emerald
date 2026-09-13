@@ -8082,7 +8082,7 @@ CreateStaticCountdownTask:
 	.align 2, 0
 _0802E2E0: .4byte Task_StaticCountdown
 _0802E2E4: .4byte gTasks
-_0802E2E8: .4byte gPokemonJumpData_082D1FD4
+_0802E2E8: .4byte sStaticCountdownFuncs
 	thumb_func_end CreateStaticCountdownTask
 
 	thumb_func_start StartStaticCountdown
@@ -8166,7 +8166,7 @@ _0802E362:
 	strh r0, [r4]
 	b _0802E3B6
 	.align 2, 0
-_0802E37C: .4byte gPokemonJumpData_082D1FD4
+_0802E37C: .4byte sStaticCountdownFuncs
 _0802E380:
 	ldr r0, _0802E398
 	movs r2, #2
@@ -8179,7 +8179,7 @@ _0802E380:
 	bl _call_via_r1
 	b _0802E3B6
 	.align 2, 0
-_0802E398: .4byte gPokemonJumpData_082D1FD4
+_0802E398: .4byte sStaticCountdownFuncs
 _0802E39C:
 	ldr r0, _0802E3BC
 	movs r2, #2
@@ -8197,7 +8197,7 @@ _0802E3B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802E3BC: .4byte gPokemonJumpData_082D1FD4
+_0802E3BC: .4byte sStaticCountdownFuncs
 	thumb_func_end Task_StaticCountdown
 
 	thumb_func_start StaticCountdown_CreateSprites
@@ -8307,9 +8307,9 @@ _0802E484:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802E490: .4byte gPokemonJumpData_082D1F54
-_0802E494: .4byte gPokemonJumpData_082D1F64
-_0802E498: .4byte gPokemonJumpData_082D1FBC
+_0802E490: .4byte sSpriteSheet_321Start_Static
+_0802E494: .4byte sSpritePalette_321Start_Static
+_0802E498: .4byte sSpriteTemplate_StaticCountdown
 _0802E49C: .4byte gSprites
 	thumb_func_end StaticCountdown_CreateSprites
 
@@ -8433,8 +8433,8 @@ _0802E560:
 	bx r0
 	.align 2, 0
 _0802E590: .4byte gSprites
-_0802E594: .4byte gPokemonJumpData_082D1F54
-_0802E598: .4byte gPokemonJumpData_082D1F64
+_0802E594: .4byte sSpriteSheet_321Start_Static
+_0802E598: .4byte sSpritePalette_321Start_Static
 	thumb_func_end Task_StaticCountdown_Free
 
 	thumb_func_start SpriteCB_StaticCountdown
@@ -9272,8 +9272,8 @@ Load321StartGfx:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802EBFC: .4byte gPokemonJumpData_082D2458
-_0802EC00: .4byte gPokemonJumpData_082D2460
+_0802EBFC: .4byte sMinigameCountdownSpriteSheetTemplate
+_0802EC00: .4byte sMinigameCountdownSpritePaletteTemplate
 _0802EC04: .4byte 0x0000FFFF
 _0802EC08: .4byte 0xFFFF0000
 	thumb_func_end Load321StartGfx
@@ -9320,7 +9320,7 @@ CreateNumberSprite:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802EC5C: .4byte gPokemonJumpData_082D251C
+_0802EC5C: .4byte sMinigameCountdownNumberSpriteTemplate
 	thumb_func_end CreateNumberSprite
 
 	thumb_func_start CreateStartSprite
@@ -9421,7 +9421,7 @@ CreateStartSprite:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802ED24: .4byte gPokemonJumpData_082D2534
+_0802ED24: .4byte sMinigameCountdownStartSpriteTemplate
 _0802ED28: .4byte 0xFFE00000
 _0802ED2C: .4byte gSprites
 	thumb_func_end CreateStartSprite

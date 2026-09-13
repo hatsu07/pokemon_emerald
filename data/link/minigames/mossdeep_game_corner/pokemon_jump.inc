@@ -436,15 +436,15 @@ s321Start_Static_Gfx: @ 0x082D1B30
 	.incbin "build/graphics/link/321start_static_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082D1F54: pokemon_jump.s: StaticCountdown_CreateSprites, Task_StaticCountdown_Free
-	.globl gPokemonJumpData_082D1F54
-gPokemonJumpData_082D1F54: @ 0x082D1F54
+	.globl sSpriteSheet_321Start_Static
+sSpriteSheet_321Start_Static: @ 0x082D1F54
 	@ analyzed canonical ROM range 0x082D1F54-0x082D1F63
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x1B30, 0x082D, 0x0C00, 0x2000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082D1F64: pokemon_jump.s: StaticCountdown_CreateSprites, Task_StaticCountdown_Free
-	.globl gPokemonJumpData_082D1F64
-gPokemonJumpData_082D1F64: @ 0x082D1F64
+	.globl sSpritePalette_321Start_Static
+sSpritePalette_321Start_Static: @ 0x082D1F64
 	@ analyzed canonical ROM range 0x082D1F64-0x082D1FBB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x58 entries=44
@@ -455,13 +455,13 @@ gPokemonJumpData_082D1F64: @ 0x082D1F64
 	.2byte 0x1F74, 0x082D, 0x1F7C, 0x082D, 0x1F84, 0x082D, 0x1F8C, 0x082D
 	.2byte 0x1F94, 0x082D, 0x1F9C, 0x082D
 	@ pret/pokeemerald-jp direct xref for 0x082D1FBC: pokemon_jump.s: StaticCountdown_CreateSprites
-	.globl gPokemonJumpData_082D1FBC
-gPokemonJumpData_082D1FBC: @ 0x082D1FBC
+	.globl sSpriteTemplate_StaticCountdown
+sSpriteTemplate_StaticCountdown: @ 0x082D1FBC
 	@ analyzed canonical ROM range 0x082D1FBC-0x082D1FD3
 	rodata_sprite_template 0x2000, 0x2000, gOamData_AffineOff_ObjNormal_32x32, 0x082D1FA4, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082D1FD4: pokemon_jump.s: CreateStaticCountdownTask, Task_StaticCountdown
-	.globl gPokemonJumpData_082D1FD4
-gPokemonJumpData_082D1FD4: @ 0x082D1FD4
+	.globl sStaticCountdownFuncs
+sStaticCountdownFuncs: @ 0x082D1FD4
 	@ analyzed canonical ROM range 0x082D1FD4-0x082D2457
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal
@@ -473,15 +473,15 @@ s321Start_Gfx: @ 0x082D2004
 	.incbin "build/graphics/link/321start_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082D2458: pokemon_jump.s: Load321StartGfx
-	.globl gPokemonJumpData_082D2458
-gPokemonJumpData_082D2458: @ 0x082D2458
+	.globl sMinigameCountdownSpriteSheetTemplate
+sMinigameCountdownSpriteSheetTemplate: @ 0x082D2458
 	@ analyzed canonical ROM range 0x082D2458-0x082D245F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x2004, 0x082D, 0x0E00, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082D2460: pokemon_jump.s: Load321StartGfx
-	.globl gPokemonJumpData_082D2460
-gPokemonJumpData_082D2460: @ 0x082D2460
+	.globl sMinigameCountdownSpritePaletteTemplate
+sMinigameCountdownSpritePaletteTemplate: @ 0x082D2460
 	@ analyzed canonical ROM range 0x082D2460-0x082D251B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xBC entries=94
@@ -498,12 +498,12 @@ gPokemonJumpData_082D2460: @ 0x082D2460
 	.2byte 0x0000, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000, 0x24B4, 0x082D
 	.2byte 0x24C4, 0x082D, 0x24DC, 0x082D, 0x24EC, 0x082D
 	@ pret/pokeemerald-jp direct xref for 0x082D251C: pokemon_jump.s: CreateNumberSprite
-	.globl gPokemonJumpData_082D251C
-gPokemonJumpData_082D251C: @ 0x082D251C
+	.globl sMinigameCountdownNumberSpriteTemplate
+sMinigameCountdownNumberSpriteTemplate: @ 0x082D251C
 	@ analyzed canonical ROM range 0x082D251C-0x082D2533
 	rodata_sprite_template 0x0000, 0x0000, 0x082D2468, 0x082D2490, 0, 0x082D250C, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082D2534: pokemon_jump.s: CreateStartSprite
-	.globl gPokemonJumpData_082D2534
-gPokemonJumpData_082D2534: @ 0x082D2534
+	.globl sMinigameCountdownStartSpriteTemplate
+sMinigameCountdownStartSpriteTemplate: @ 0x082D2534
 	@ analyzed canonical ROM range 0x082D2534-0x082D254B
 	rodata_sprite_template 0x0000, 0x0000, 0x082D2470, 0x082D24AC, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
