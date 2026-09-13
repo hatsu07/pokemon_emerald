@@ -1801,44 +1801,30 @@ gRaySceneDuoFight_Clouds3_Tilemap: @ 0x08DA3D30
 	@ BEGIN RAYQUAZA SCENE 2 EXACT ASSETS
 	@ Takes Flight: smoke, Rayquaza, BG, palettes, tilemaps.
 	@ Editable sources -> exact original LZ77 artifacts.
-	.globl gRayquazaSceneData_08DA3E68
-gRayquazaSceneData_08DA3E68:
 sLz77Block_08DA3E68:
 	.globl gRaySceneTakesFlight_Smoke_Gfx
 gRaySceneTakesFlight_Smoke_Gfx: @ 0x08DA3E68
 	.incbin "build/graphics/rayquaza_scene/scene_2/smoke.4bpp.lz"
-	.globl gRayquazaSceneData_08DA3F24
-gRayquazaSceneData_08DA3F24:
 sLz77Block_08DA3F24:
 	.globl gRaySceneTakesFlight_Smoke_Pal
 gRaySceneTakesFlight_Smoke_Pal: @ 0x08DA3F24
 	.incbin "build/graphics/rayquaza_scene/scene_2/smoke.gbapal.lz"
-	.globl gRayquazaSceneData_08DA3F3C
-gRayquazaSceneData_08DA3F3C:
 sLz77Block_08DA3F3C:
 	.globl gRaySceneTakesFlight_Rayquaza_Gfx
 gRaySceneTakesFlight_Rayquaza_Gfx: @ 0x08DA3F3C
 	.incbin "build/graphics/rayquaza_scene/scene_2/rayquaza.8bpp.lz"
-	.globl gRayquazaSceneData_08DA5050
-gRayquazaSceneData_08DA5050:
 sLz77Block_08DA5050:
 	.globl gRaySceneTakesFlight_Rayquaza_Pal
 gRaySceneTakesFlight_Rayquaza_Pal: @ 0x08DA5050
 	.incbin "build/graphics/rayquaza_scene/scene_2/rayquaza.gbapal.lz"
-	.globl gRayquazaSceneData_08DA5094
-gRayquazaSceneData_08DA5094:
 sLz77Block_08DA5094:
 	.globl gRaySceneTakesFlight_Rayquaza_Tilemap
 gRaySceneTakesFlight_Rayquaza_Tilemap: @ 0x08DA5094
 	.incbin "build/graphics/rayquaza_scene/scene_2/rayquaza.bin.lz"
-	.globl gRayquazaSceneData_08DA5218
-gRayquazaSceneData_08DA5218:
 sLz77Block_08DA5218:
 	.globl gRaySceneTakesFlight_Bg_Gfx
 gRaySceneTakesFlight_Bg_Gfx: @ 0x08DA5218
 	.incbin "build/graphics/rayquaza_scene/scene_2/bg.4bpp.lz"
-	.globl gRayquazaSceneData_08DA6360
-gRayquazaSceneData_08DA6360:
 sLz77Block_08DA6360:
 	.globl gRaySceneTakesFlight_Bg_Tilemap
 gRaySceneTakesFlight_Bg_Tilemap: @ 0x08DA6360

@@ -2997,7 +2997,7 @@ _081D786C: .4byte gRaySceneTakesFlight_Bg_Tilemap
 _081D7870: .4byte 0x804
 _081D7874: .4byte gRaySceneTakesFlight_Rayquaza_Tilemap
 _081D7878: .4byte 0x1004
-_081D787C: .4byte gRayquazaSceneData_08DA5050
+_081D787C: .4byte gRaySceneTakesFlight_Rayquaza_Pal
 _081D7880: .4byte gRayquazaSceneSpriteSheet_TakesFlight_Smoke
 _081D7884: .4byte gRayquazaSceneSpritePal_TakesFlight_Smoke
 	thumb_func_end LoadTakesFlightSceneGfx
