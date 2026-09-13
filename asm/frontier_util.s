@@ -5961,7 +5961,7 @@ _081A4636:
 	b _081A468C
 	.align 2, 0
 _081A464C: .4byte gStringVar1
-_081A4650: .4byte gFrontierUtilData_085DD4A4
+_081A4650: .4byte sRecordsWindowChallengeTexts
 _081A4654: .4byte gStringVar4
 _081A4658: .4byte gRecordsWindowId
 _081A465C: .4byte sLevelModeText

@@ -113,8 +113,8 @@ gFrontierBannedSpecies: @ 0x085DD48E
 	.2byte 0x0097, 0x0096, 0x00FA, 0x00F9, 0x00FB, 0x0194, 0x0195, 0x0196
 	.2byte 0x0199, 0x019A, 0xFFFF
 	@ pret/pokeemerald-jp direct xref for 0x085DD4A4: frontier_util.s: DomePrintPrevOrCurrentStreak
-	.globl gFrontierUtilData_085DD4A4
-gFrontierUtilData_085DD4A4: @ 0x085DD4A4
+	.globl sRecordsWindowChallengeTexts
+sRecordsWindowChallengeTexts: @ 0x085DD4A4
 	@ analyzed canonical ROM range 0x085DD4A4-0x085DD4F4
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085DD4A4 size=0x4 source=v54_multi_pointer
@@ -139,7 +139,7 @@ gFrontierUtilData_085DD4A4: @ 0x085DD4A4
 	.4byte gText_FacilitySingle
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085DD4CC size=0x4 source=v54_multi_pointer
 	.4byte gStdString_BattleArena
-	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x085DD4D0 parent=gFrontierUtilData_085DD4A4 offset=0x2C value=0x085CC47C
+	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x085DD4D0 parent=sRecordsWindowChallengeTexts offset=0x2C value=0x085CC47C
 	@ ANALYSIS: SOURCE_RANGE addr=0x085DD4D0 size=0x4
 	.byte 0x7C, 0xC4, 0x5C, 0x08
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085DD4D4 size=0x4 source=v54_multi_pointer
@@ -148,20 +148,22 @@ gFrontierUtilData_085DD4A4: @ 0x085DD4A4
 	.4byte gText_FacilitySingle
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085DD4DC size=0x4 source=v54_multi_pointer
 	.4byte gStdString_BattlePike
-	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x085DD4E0 parent=gFrontierUtilData_085DD4A4 offset=0x3C value=0x085CC47C
+	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x085DD4E0 parent=sRecordsWindowChallengeTexts offset=0x3C value=0x085CC47C
 	@ ANALYSIS: SOURCE_RANGE addr=0x085DD4E0 size=0x4
 	.byte 0x7C, 0xC4, 0x5C, 0x08
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085DD4E4 size=0x4 source=v54_multi_pointer
 	.4byte gStdString_BattlePyramid
-	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x085DD4E8 parent=gFrontierUtilData_085DD4A4 offset=0x44 value=0x085CC47C
+	@ ANALYSIS: ROM_POINTER_FIELD size=0x4 addr=0x085DD4E8 parent=sRecordsWindowChallengeTexts offset=0x44 value=0x085CC47C
 	@ ANALYSIS: SOURCE_RANGE addr=0x085DD4E8 size=0x4
 	.byte 0x7C, 0xC4, 0x5C, 0x08
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085DD4EC size=0x4 source=v54_multi_pointer
 	.4byte gStdString_BattleTower
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085DD4F0 size=0x4 source=v54_multi_pointer
 	.4byte gText_FacilityLink
-	@ ANALYSIS: ZERO_BYTES size=0x1 addr=0x085DD4F4 parent=gFrontierUtilData_085DD4A4 offset=0x50
+	@ ANALYSIS: ZERO_BYTES size=0x1 addr=0x085DD4F4 parent=sRecordsWindowChallengeTexts offset=0x50
 	@ ANALYSIS: SOURCE_RANGE addr=0x085DD4F4 size=0x1
+	.globl gText_FrontierLevel50
+gText_FrontierLevel50: @ 0x085DD4F4
 	.byte 0x00
 	.string "レベル50{EOS}"
 	.space 0x1, 0x00
