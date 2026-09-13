@@ -1,14 +1,14 @@
 	@ pret/pokeemerald-jp direct xref for 0x085AC118: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AC118
-gBattleMessageData_085AC118: @ 0x085AC118
+	.globl sText_LinkTrainerWantsToBattlePause
+sText_LinkTrainerWantsToBattlePause: @ 0x085AC118
 	@ analyzed canonical ROM range 0x085AC118-0x085AC12C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x15 bytes=21
 	.byte 0xFD, 0x20, 0x37, 0xFE, 0x0C, 0x36, 0x03, 0x48, 0x2D, 0x00, 0x0C, 0x06, 0x09, 0x13, 0x07, 0x10
 	.byte 0xAB, 0xFC, 0x08, 0x31, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AC12D: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AC12D
-gBattleMessageData_085AC12D: @ 0x085AC12D
+	.globl sText_TwoLinkTrainersWantToBattlePause
+sText_TwoLinkTrainersWantToBattlePause: @ 0x085AC12D
 	@ analyzed canonical ROM range 0x085AC12D-0x085AC145
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x19 bytes=25

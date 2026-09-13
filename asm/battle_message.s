@@ -145,7 +145,7 @@ _0814E2A8:
 _0814E2AC: .4byte gBattleTypeFlags
 _0814E2B0: .4byte sHeapHeaderFlags
 _0814E2B4: .4byte sText_TwoLinkTrainersWantToBattle
-_0814E2B8: .4byte gBattleMessageData_085AC12D
+_0814E2B8: .4byte sText_TwoLinkTrainersWantToBattlePause
 _0814E2BC:
 	ldr r0, _0814E2CC
 	ldrh r1, [r0]
@@ -171,7 +171,7 @@ _0814E2E2:
 	b _0814E788
 	.align 2, 0
 _0814E2E8: .4byte sText_LinkTrainerWantsToBattle
-_0814E2EC: .4byte gBattleMessageData_085AC118
+_0814E2EC: .4byte sText_LinkTrainerWantsToBattlePause
 _0814E2F0:
 	movs r0, #0x80
 	lsls r0, r0, #0xf
