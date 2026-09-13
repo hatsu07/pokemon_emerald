@@ -483,7 +483,7 @@ _081C7CF6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7D0C: .4byte 0x0203CC10
+_081C7D0C: .4byte sMoveWindowDownIndex
 	thumb_func_end MatchCall_MoveWindow
 
 	thumb_func_start CreateMoveListWindowTask
