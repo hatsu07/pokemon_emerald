@@ -1835,44 +1835,30 @@ gRaySceneTakesFlight_Bg_Tilemap: @ 0x08DA6360
 	@ Descends: Rayquaza, tail, BG, light, palette, tilemaps.
 	@ Rayquaza uses first 124 tiles; tail appends the original 12 zero bytes before LZ77.
 	@ Editable sources -> exact original LZ77 artifacts.
-	.globl gRayquazaSceneData_08DA66E8
-gRayquazaSceneData_08DA66E8:
 sLz77Block_08DA66E8:
 	.globl gRaySceneDescends_Rayquaza_Gfx
 gRaySceneDescends_Rayquaza_Gfx: @ 0x08DA66E8
 	.incbin "build/graphics/rayquaza_scene/scene_3/rayquaza.4bpp.lz"
-	.globl gRayquazaSceneData_08DA6B54
-gRayquazaSceneData_08DA6B54:
 sLz77Block_08DA6B54:
 	.globl gRaySceneDescends_RayquazaTail_Gfx
 gRaySceneDescends_RayquazaTail_Gfx: @ 0x08DA6B54
 	.incbin "build/graphics/rayquaza_scene/scene_3/rayquaza_tail.4bpp.lz"
-	.globl gRayquazaSceneData_08DA6C64
-gRayquazaSceneData_08DA6C64:
 sLz77Block_08DA6C64:
 	.globl gRaySceneDescends_Bg_Gfx
 gRaySceneDescends_Bg_Gfx: @ 0x08DA6C64
 	.incbin "build/graphics/rayquaza_scene/scene_3/bg.4bpp.lz"
-	.globl gRayquazaSceneData_08DA77D0
-gRayquazaSceneData_08DA77D0:
 sLz77Block_08DA77D0:
 	.globl gRaySceneDescends_Light_Gfx
 gRaySceneDescends_Light_Gfx: @ 0x08DA77D0
 	.incbin "build/graphics/rayquaza_scene/scene_3/light.4bpp.lz"
-	.globl gRayquazaSceneData_08DA79EC
-gRayquazaSceneData_08DA79EC:
 sLz77Block_08DA79EC:
 	.globl gRaySceneDescends_Bg_Pal
 gRaySceneDescends_Bg_Pal: @ 0x08DA79EC
 	.incbin "build/graphics/rayquaza_scene/scene_3/bg.gbapal.lz"
-	.globl gRayquazaSceneData_08DA7A2C
-gRayquazaSceneData_08DA7A2C:
 sLz77Block_08DA7A2C:
 	.globl gRaySceneDescends_Bg_Tilemap
 gRaySceneDescends_Bg_Tilemap: @ 0x08DA7A2C
 	.incbin "build/graphics/rayquaza_scene/scene_3/bg.bin.lz"
-	.globl gRayquazaSceneData_08DA7D54
-gRayquazaSceneData_08DA7D54:
 sLz77Block_08DA7D54:
 	.globl gRaySceneDescends_Light_Tilemap
 gRaySceneDescends_Light_Tilemap: @ 0x08DA7D54
