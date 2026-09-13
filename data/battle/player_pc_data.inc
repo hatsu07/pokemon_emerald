@@ -108,15 +108,15 @@ sPlayerPCMenuActions: @ 0x085C0B98
 	.4byte gText_PlayerPCDisconnect
 	.4byte PlayerPC_TurnOff
 	@ pret/pokeemerald-jp direct xref for 0x085C0BB8: player_pc.s: BedroomPC
-	.globl gPlayerPcData_085C0BB8
-gPlayerPcData_085C0BB8: @ 0x085C0BB8
+	.globl sBedroomPC_OptionOrder
+sBedroomPC_OptionOrder: @ 0x085C0BB8
 	@ analyzed canonical ROM range 0x085C0BB8-0x085C0BBB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x01, 0x02, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x085C0BBC: player_pc.s: PlayerPC
-	.globl gPlayerPcData_085C0BBC
-gPlayerPcData_085C0BBC: @ 0x085C0BBC
+	.globl sPlayerPC_OptionOrder
+sPlayerPC_OptionOrder: @ 0x085C0BBC
 	@ analyzed canonical ROM range 0x085C0BBC-0x085C0BBF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
@@ -132,8 +132,8 @@ sItemStorage_MenuActions: @ 0x085C0BC0
 	.4byte sInfoText_ChoiceBack
 	.4byte ItemStorage_Exit
 	@ pret/pokeemerald-jp direct xref for 0x085C0BE0: player_pc.s: NewGameInitPCItems
-	.globl gPlayerPcData_085C0BE0
-gPlayerPcData_085C0BE0: @ 0x085C0BE0
+	.globl sNewGamePCItems
+sNewGamePCItems: @ 0x085C0BE0
 	@ analyzed canonical ROM range 0x085C0BE0-0x085C0BE7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

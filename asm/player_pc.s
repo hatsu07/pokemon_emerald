@@ -52,7 +52,7 @@ _0816AC50:
 	bx r0
 	.align 2, 0
 _0816AC58: .4byte gSaveBlock1Ptr
-_0816AC5C: .4byte gPlayerPcData_085C0BE0
+_0816AC5C: .4byte sNewGamePCItems
 	thumb_func_end NewGameInitPCItems
 
 	thumb_func_start BedroomPC
@@ -76,7 +76,7 @@ BedroomPC:
 	bx r0
 	.align 2, 0
 _0816AC88: .4byte sTopMenuOptionOrder
-_0816AC8C: .4byte gPlayerPcData_085C0BB8
+_0816AC8C: .4byte sBedroomPC_OptionOrder
 _0816AC90: .4byte sTopMenuNumOptions
 _0816AC94: .4byte TaskDummy
 _0816AC98: .4byte gText_PCWhatDoYouWantToDo
@@ -104,7 +104,7 @@ PlayerPC:
 	bx r0
 	.align 2, 0
 _0816ACC8: .4byte sTopMenuOptionOrder
-_0816ACCC: .4byte gPlayerPcData_085C0BBC
+_0816ACCC: .4byte sPlayerPC_OptionOrder
 _0816ACD0: .4byte sTopMenuNumOptions
 _0816ACD4: .4byte TaskDummy
 _0816ACD8: .4byte gText_PCWhatDoYouWantToDo
