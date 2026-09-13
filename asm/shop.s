@@ -24,7 +24,7 @@ CB2_BuyMenu:
 	b _080DF032
 	.align 2, 0
 _080DF018: .4byte sMartInfo
-_080DF01C: .4byte gShopData_085629BC
+_080DF01C: .4byte sShopMenuWindowTemplates
 _080DF020: .4byte sShopMenuActions_BuySellQuit
 _080DF024:
 	ldr r0, _080DF088
@@ -72,7 +72,7 @@ _080DF032:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DF088: .4byte gShopData_085629C4
+_080DF088: .4byte sShopMenuWindowTemplates + 0x8
 _080DF08C: .4byte sShopMenuActions_BuyQuit
 _080DF090: .4byte sMartInfo
 _080DF094: .4byte Task_ShopMenu
