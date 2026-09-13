@@ -22,10 +22,14 @@ typedef u32 bool32;
 #define MON_DATA_OT_ID 1
 #define MON_DATA_SPECIES 11
 #define SHOW_MON_CRY_NO_DUCKING (1u << 31)
-#define REG_BG0CNT (*(volatile u16 *)0x04000008)
-#define REG_WININ (*(volatile u16 *)0x04000048)
+#define REG_BASE (0x4u << 24)
+#define REG_BG0CNT (*(volatile u16 *)(REG_BASE + 0x08))
+#define REG_WININ (*(volatile u16 *)(REG_BASE + 0x48))
 #define REG_WINOUT (*(volatile u16 *)0x0400004A)
-#define VRAM 0x06000000u
+#define VRAM (0x6u << 24)
+#define CPU_SET_SRC_FIXED (1u << 24)
+#define CPU_SET_32BIT     (1u << 26)
+#define CPU_FILL_32(size) (CPU_SET_SRC_FIXED | CPU_SET_32BIT | ((size) / 4))
 #define REG_OFFSET_BG0HOFS 0x10
 #define REG_OFFSET_BG0VOFS 0x12
 #define REG_OFFSET_WIN0H 0x40
@@ -185,7 +189,7 @@ void FieldMoveShowMonOutdoorsEffect_LoadGfx(struct Task *task)
 
     CpuSet(sFieldMoveStreaksOutdoors_Gfx, (void *)(VRAM + offset), 0x100);
     zero = 0;
-    CpuSet(&zero, (void *)(VRAM + delta), 0x05000200);
+    CpuSet(&zero, (void *)(VRAM + delta), CPU_FILL_32(0x800));
     LoadPalette(sFieldMoveStreaksOutdoors_Pal, 0xF0, 0x20);
     LoadFieldMoveOutdoorStreaksTilemap(delta);
     task->tState++;
@@ -258,7 +262,7 @@ void FieldMoveShowMonOutdoorsEffect_RestoreBg(struct Task *task)
     u16 bg0cnt = (REG_BG0CNT >> 8) << 11;
     u32 zero = 0;
 
-    CpuSet(&zero, (void *)(VRAM + bg0cnt), 0x05000200);
+    CpuSet(&zero, (void *)(VRAM + bg0cnt), CPU_FILL_32(0x800));
     task->tWinHoriz = DISPLAY_WIDTH + 1;
     task->tWinVert = DISPLAY_HEIGHT + 1;
     task->tWinIn = task->data[11];
@@ -319,15 +323,16 @@ typedef u8 bool8;
 #define MAX_SPRITES 64
 #define DISPLAY_WIDTH 240
 #define DISPLAY_HEIGHT 160
-#define REG_BG0CNT (*(volatile u16 *)0x04000008)
-#define VRAM 0x06000000u
+#define REG_BASE (0x4u << 24)
+#define REG_BG0CNT (*(volatile u16 *)(REG_BASE + 0x08))
+#define VRAM (0x6u << 24)
 #define REG_OFFSET_BG0HOFS 0x10
 #define REG_OFFSET_BG0VOFS 0x12
 #define REG_OFFSET_WIN1H 0x42
 #define REG_OFFSET_WIN1V 0x46
-#define CPU_SET_SRC_FIXED 0x01000000u
-#define CPU_SET_32BIT     0x04000000u
-#define CPU_SET_16BIT     0x00000000u
+#define CPU_SET_SRC_FIXED (1u << 24)
+#define CPU_SET_32BIT     (1u << 26)
+#define CPU_SET_16BIT     0
 
 #define CPU_FILL_UNCHECKED(value, dest, size, bit) \
 { \

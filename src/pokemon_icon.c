@@ -19,7 +19,11 @@ typedef u32 bool32;
 #define SPECIES_UNOWN_B_MINUS_ONE 0x019C
 #define POKE_ICON_BASE_PAL_TAG 0xDAC0
 #define TAG_NONE 0xFFFF
-#define OBJ_VRAM0 0x06010000
+#define OBJ_VRAM0 ((0x6 << 24) + 0x10000)
+#define UNOWN_PERSONALITY_LETTER_MASK_3 (3 << 24)
+#define UNOWN_PERSONALITY_LETTER_MASK_2 (3 << 16)
+#define UNOWN_PERSONALITY_LETTER_MASK_1 (3 << 8)
+#define UNOWN_PERSONALITY_LETTER_MASK_0 3
 
 struct OamData
 {
@@ -232,10 +236,10 @@ u16 GetUnownLetterByPersonality(u32 personality)
     if (!personality)
         return 0;
     else
-        return ((((personality & 0x03000000) >> 18)
-               | ((personality & 0x00030000) >> 12)
-               | ((personality & 0x00000300) >> 6)
-               | (personality & 0x00000003)) % 28);
+        return ((((personality & UNOWN_PERSONALITY_LETTER_MASK_3) >> 18)
+               | ((personality & UNOWN_PERSONALITY_LETTER_MASK_2) >> 12)
+               | ((personality & UNOWN_PERSONALITY_LETTER_MASK_1) >> 6)
+               | (personality & UNOWN_PERSONALITY_LETTER_MASK_0)) % 28);
 }
 
 u16 GetIconSpeciesNoPersonality(u16 species)

@@ -5,7 +5,8 @@ typedef volatile unsigned short vu16;
 typedef u8 bool8;
 
 #define FALSE 0
-#define REG_IME (*(vu16 *)0x04000208)
+#define REG_BASE (0x4 << 24)
+#define REG_IME (*(vu16 *)(REG_BASE + 0x208))
 
 struct MainResetJP
 {

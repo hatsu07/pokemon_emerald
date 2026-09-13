@@ -15,8 +15,8 @@ typedef volatile unsigned int vu32;
 // メモリ管理システム識別子
 #define MALLOC_SYSTEM_ID 0xA3A3
 // CPUセット制御フラグ
-#define CPU_SET_SRC_FIXED 0x01000000
-#define CPU_SET_32BIT 0x04000000
+#define CPU_SET_SRC_FIXED (1 << 24)
+#define CPU_SET_32BIT (1 << 26)
 
 typedef u16 bool16;
 typedef s32 bool32;

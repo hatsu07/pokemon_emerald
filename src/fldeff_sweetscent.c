@@ -121,7 +121,7 @@ void TrySweetScentEncounter(u8 taskId)
     if (!(gPaletteFade.activeByte & 0x80))
     {
         ClearMirageTowerPulseBlendEffect();
-        BlendPalettes(0x00000040, 8, RGB_RED);
+        BlendPalettes(1 << 6, 8, RGB_RED);
         if (gTasks_JP[taskId].data[0] == 64)
         {
             gTasks_JP[taskId].data[0] = zero;

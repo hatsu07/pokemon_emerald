@@ -25,8 +25,10 @@ typedef u32 bool32;
 #define CpuFill16Exact(value, dest, size) \
 { \
     vu16 tmp = (vu16)(value); \
-    CpuSet((void *)&tmp, (dest), 0x01000000 | (((size) / 2) & 0x1FFFFF)); \
+    CpuSet((void *)&tmp, (dest), CPU_SET_SRC_FIXED | (((size) / 2) & 0x1FFFFF)); \
 }
+
+#define CPU_SET_SRC_FIXED (1 << 24)
 
 struct Pokemon { u8 raw[100]; };
 struct ObjectEvent { u8 raw[36]; };

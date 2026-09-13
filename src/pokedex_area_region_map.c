@@ -37,6 +37,9 @@ void CpuSet(const void *src, void *dst, u32 control);
 bool8 free_temp_tile_data_buffers_if_possible(void);
 void ShowBg(u8 bg);
 
+#define CPU_SET_32BIT (1 << 26)
+#define POKEDEX_AREA_MAP_PALETTE_COPY_CONTROL (CPU_SET_32BIT | 0x18)
+
 void LoadPokedexAreaMapGfx(const struct PokedexAreaMapTemplateJP *template)
 {
     u8 mode;
@@ -64,7 +67,7 @@ void LoadPokedexAreaMapGfx(const struct PokedexAreaMapTemplateJP *template)
     ChangeBgX(template->bg, 0, 0);
     ChangeBgY(template->bg, 0, 0);
     SetBgAttribute(template->bg, 4, 1);
-    CpuSet(sPokedexAreaMap_Pal, sPokedexAreaMapPaletteBuffer, 0x04000018);
+    CpuSet(sPokedexAreaMap_Pal, sPokedexAreaMapPaletteBuffer, POKEDEX_AREA_MAP_PALETTE_COPY_CONTROL);
     *sPokedexAreaMapBgNum = template->bg;
 }
 

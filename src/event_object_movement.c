@@ -7268,16 +7268,16 @@ extern bool8 MetatileBehavior_IsHotSprings(u8);
 extern bool8 MetatileBehavior_IsSeaweed(u8);
 
 // 地面エフェクトフラグ定義
-#define GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE     0x00000008  // 移動時背の高い草
-#define GROUND_EFFECT_FLAG_SHALLOW_FLOWING_WATER  0x00000040  // 浅い流水
-#define GROUND_EFFECT_FLAG_SAND                   0x00000080  // 砂
-#define GROUND_EFFECT_FLAG_DEEP_SAND              0x00000100  // 深い砂
-#define GROUND_EFFECT_FLAG_RIPPLE                 0x00000200  // 波紋
-#define GROUND_EFFECT_FLAG_PUDDLE                 0x00000400  // 水たまり
-#define GROUND_EFFECT_FLAG_SAND_PILE              0x00000800  // 砂山
-#define GROUND_EFFECT_FLAG_SHORT_GRASS            0x00020000  // 短草
-#define GROUND_EFFECT_FLAG_HOT_SPRINGS            0x00040000  // 温泉
-#define GROUND_EFFECT_FLAG_SEAWEED                0x00080000  // 海藻
+#define GROUND_EFFECT_FLAG_LONG_GRASS_ON_MOVE     (1 << 3)   // 移動時背の高い草
+#define GROUND_EFFECT_FLAG_SHALLOW_FLOWING_WATER  (1 << 6)   // 浅い流水
+#define GROUND_EFFECT_FLAG_SAND                   (1 << 7)   // 砂
+#define GROUND_EFFECT_FLAG_DEEP_SAND              (1 << 8)   // 深い砂
+#define GROUND_EFFECT_FLAG_RIPPLE                 (1 << 9)   // 波紋
+#define GROUND_EFFECT_FLAG_PUDDLE                 (1 << 10)  // 水たまり
+#define GROUND_EFFECT_FLAG_SAND_PILE              (1 << 11)  // 砂山
+#define GROUND_EFFECT_FLAG_SHORT_GRASS            (1 << 17)  // 短草
+#define GROUND_EFFECT_FLAG_HOT_SPRINGS            (1 << 18)  // 温泉
+#define GROUND_EFFECT_FLAG_SEAWEED                (1 << 19)  // 海藻
 
 // 歩行開始時の背の高い草地面エフェクトフラグを取得する
 void GetGroundEffectFlags_LongGrassOnBeginStep(struct GroundEffectObject *objEvent, u32 *flags)

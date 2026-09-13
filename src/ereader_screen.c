@@ -21,8 +21,9 @@ extern void EReaderHelper_SerialCallback(void);
 extern void EReaderHelper_Timer3Callback(void);
 
 // レジスタアドレス定義
-#define REG_IE_ADDR 0x04000200
-#define REG_IME_ADDR 0x04000208
+#define REG_BASE (0x4 << 24)
+#define REG_IE_ADDR (REG_BASE + 0x200)
+#define REG_IME_ADDR (REG_BASE + 0x208)
 #define EREADER_INTR_TABLE_ADDR 0x030027B0
 #define INTR_FLAG_VCOUNT_VALUE 0x4
 
@@ -60,17 +61,20 @@ extern void EReaderHelper_ClearsSendRecvMgr(void);
 extern void EReaderHelper_RestoreRegsState(void);
 extern void RestoreSerialTimer3IntrHandlers(void);
 
+#define REG_BASE (0x4 << 24)
+#define REG_IME_ADDR (REG_BASE + 0x208)
+
 // eリーダーをリセットする
 void EReader_Reset(void)
 {
     volatile u16 saved;
 
-    saved = *(volatile u16 *)0x04000208;
-    *(volatile u16 *)0x04000208 = 0;
+    saved = *(volatile u16 *)REG_IME_ADDR;
+    *(volatile u16 *)REG_IME_ADDR = 0;
     EReaderHelper_ClearsSendRecvMgr();
     EReaderHelper_RestoreRegsState();
     RestoreSerialTimer3IntrHandlers();
-    *(volatile u16 *)0x04000208 = saved;
+    *(volatile u16 *)REG_IME_ADDR = saved;
 }
 #endif /* EREADER_SCREEN_RESET */
 
@@ -150,8 +154,8 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 
 // レジスタアドレス定義
-#define REG_IME_ADDR 0x04000208
-#define EREADER_VALIDATE_SOURCE 0x03003214
+#define REG_BASE (0x4 << 24)
+#define REG_IME_ADDR (REG_BASE + 0x208)
 
 // 検証ペア構造体
 struct ValidatePair
@@ -159,6 +163,10 @@ struct ValidatePair
     u32 lo;  // 下位32ビット
     u32 hi;  // 上位32ビット
 };
+
+extern struct ValidatePair sLinkWork45;
+
+#define EREADER_VALIDATE_SOURCE ((volatile struct ValidatePair *)&sLinkWork45)
 
 // eリーダー接続を検証する
 u32 ValidateEReaderConnection(void)
@@ -169,7 +177,7 @@ u32 ValidateEReaderConnection(void)
     u16 *words;
 
     *(volatile u16 *)REG_IME_ADDR = 0;
-    src = (volatile struct ValidatePair *)EREADER_VALIDATE_SOURCE;
+    src = EREADER_VALIDATE_SOURCE;
     copy = *src;
     *(volatile u16 *)REG_IME_ADDR = backupIME;
 
@@ -206,8 +214,10 @@ struct MainKeysStub
     u16 newKeys;     // 新規キー
 };
 
+extern struct MainKeysStub gMain;
+
 // アドレス定義
-#define MAIN_KEYS ((volatile struct MainKeysStub *)0x03002360)
+#define MAIN_KEYS ((volatile struct MainKeysStub *)&gMain)
 #define RECEIVED_REMOTE_LINK_PLAYERS (*(volatile u8 *)0x030031C4)
 #define B_BUTTON 2
 #define SE_DING_DONG 0x49
@@ -476,6 +486,7 @@ extern u8 IsFanfareTaskInactive(void);
 extern void Free(void *ptr);
 extern void DestroyTask(u8 taskId);
 extern void SetMainCallback2(void (*callback)(void));
+extern void MainCB_FreeAllBuffersAndReturnToInitTitleScreen(void);
 
 extern const u8 gMultiBootProgram_EReader_Start[];
 extern const u8 gMultiBootProgram_EReader_End[];
@@ -489,11 +500,13 @@ struct MainKeysStub
 
 // アドレス定義
 extern unsigned char gDecompressionBuffer[];
+extern struct MainKeysStub gMain;
+extern struct EReaderData sSaveAndFrontendWork30;
 
 #define TASK_DATA_BASE ((struct EReaderTaskData *)0x03005B68)
-#define MAIN ((volatile struct MainKeysStub *)0x03002360)
+#define MAIN ((volatile struct MainKeysStub *)&gMain)
 #define RECEIVED_REMOTE_LINK_PLAYERS (*(volatile u8 *)0x030031C4)
-#define EREADER_DATA ((struct EReaderData *)0x03006110)
+#define EREADER_DATA (&sSaveAndFrontendWork30)
 #define DECOMP_BUFFER ((void *)gDecompressionBuffer)
 
 extern const u8 gText_EReaderSelectWithGBA[];
@@ -825,7 +838,7 @@ void Task_EReader(u8 taskId)
     case ER_STATE_END:
         Free(data->unusedBuffer);
         DestroyTask(taskId);
-        SetMainCallback2((void (*)(void))0x08018139);
+        SetMainCallback2(MainCB_FreeAllBuffersAndReturnToInitTitleScreen);
         break;
     }
 }

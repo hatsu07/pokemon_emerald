@@ -19,11 +19,14 @@ void LZ77UnCompVram(const void *src, void *dest);
 void CpuSet(const void *src, void *dest, u32 mode);
 
 // レジスタ定義
-#define REG_DISPCNT (*(vu16 *)0x04000000)
-#define REG_BG0CNT (*(vu16 *)0x04000008)
-#define REG_BG0HOFS (*(vu16 *)0x04000010)
-#define REG_BG0VOFS (*(vu16 *)0x04000012)
-#define REG_BLDCNT (*(vu16 *)0x04000050)
+#define REG_BASE (0x4 << 24)
+#define BG_VRAM ((void *)(0x6 << 24))
+#define BG_PLTT ((void *)(0x5 << 24))
+#define REG_DISPCNT (*(vu16 *)(REG_BASE + 0x00))
+#define REG_BG0CNT (*(vu16 *)(REG_BASE + 0x08))
+#define REG_BG0HOFS (*(vu16 *)(REG_BASE + 0x10))
+#define REG_BG0VOFS (*(vu16 *)(REG_BASE + 0x12))
+#define REG_BLDCNT (*(vu16 *)(REG_BASE + 0x50))
 
 // きのみ修正プログラムのグラフィックをロード
 void LoadBerryFixProgramGfx(u32 id)
@@ -34,9 +37,9 @@ void LoadBerryFixProgramGfx(u32 id)
     REG_BLDCNT = 0;
 
     // グラフィックデータを展開
-    LZ77UnCompVram(gBerryFixProgramGfxTable[id].gfx, (void *)0x06000000);
+    LZ77UnCompVram(gBerryFixProgramGfxTable[id].gfx, BG_VRAM);
     LZ77UnCompVram(gBerryFixProgramGfxTable[id].tilemap, (void *)0x0600F800);
-    CpuSet(gBerryFixProgramGfxTable[id].palette, (void *)0x05000000, 0x100);
+    CpuSet(gBerryFixProgramGfxTable[id].palette, BG_PLTT, 0x100);
 
     REG_BG0CNT = 0x1F00;
     REG_DISPCNT = 0x0100;

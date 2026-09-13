@@ -12,7 +12,7 @@ typedef u8 bool8;
 #define GPU_REG_BUF_SIZE 0x60
 #define EMPTY_SLOT 0xFF
 
-#define REG_BASE 0x04000000
+#define REG_BASE (0x4 << 24)
 #define REG_OFFSET_DISPCNT 0x00
 #define REG_OFFSET_DISPSTAT 0x04
 #define REG_OFFSET_VCOUNT 0x06
@@ -22,11 +22,11 @@ typedef u8 bool8;
 #define INTR_FLAG_VBLANK 0x0001
 #define INTR_FLAG_HBLANK 0x0002
 
-#define REG_DISPCNT (*(vu16 *)0x04000000)
-#define REG_DISPSTAT (*(vu16 *)0x04000004)
-#define REG_VCOUNT (*(vu16 *)0x04000006)
-#define REG_IE (*(vu16 *)0x04000200)
-#define REG_IME (*(vu16 *)0x04000208)
+#define REG_DISPCNT (*(vu16 *)(REG_BASE + REG_OFFSET_DISPCNT))
+#define REG_DISPSTAT (*(vu16 *)(REG_BASE + REG_OFFSET_DISPSTAT))
+#define REG_VCOUNT (*(vu16 *)(REG_BASE + REG_OFFSET_VCOUNT))
+#define REG_IE (*(vu16 *)(REG_BASE + 0x200))
+#define REG_IME (*(vu16 *)(REG_BASE + 0x208))
 
 extern u8 sGpuRegBuffer[GPU_REG_BUF_SIZE];
 extern u8 sGpuRegWaitingList[GPU_REG_BUF_SIZE];

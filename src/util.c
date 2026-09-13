@@ -36,7 +36,8 @@ u8 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subprior
 void CpuSet(const void *src, void *dest, u32 control);
 void BgAffineSet(const struct BgAffineSrcData *src, struct BgAffineDstData *dest, s32 count);
 
-#define CpuCopy32(src, dest, size) CpuSet((src), (dest), 0x04000000 | ((size) / 4))
+#define CPU_SET_32BIT (1 << 26)
+#define CpuCopy32(src, dest, size) CpuSet((src), (dest), CPU_SET_32BIT | ((size) / 4))
 #define RGB2(r, g, b) ((r) | ((g) << 5) | ((b) << 10))
 
 u8 CreateInvisibleSpriteWithCallback(void (*callback)(struct SpriteJP *))

@@ -72,14 +72,16 @@ typedef void (*TaskFunc)(u8);
 
 #define TRACKS_ALL 0xFFFF
 
-#define VRAM ((void *)0x06000000)
-#define OAM  ((void *)0x07000000)
-#define PLTT ((void *)0x05000000)
+#define REG_BASE (0x4 << 24)
+#define VRAM ((void *)(0x6 << 24))
+#define OAM  ((void *)(0x7 << 24))
+#define PLTT ((void *)(0x5 << 24))
+#define BG_VRAM_ADDR (0x6 << 24)
 #define VRAM_SIZE 0x18000
 #define OAM_SIZE  0x400
 #define PLTT_SIZE 0x400
 
-#define REG_ADDR_DMA3 0x040000D4
+#define REG_ADDR_DMA3 (REG_BASE + 0xD4)
 #define DMA_ENABLE 0x8000
 #define DMA_START_NOW 0
 #define DMA_16BIT 0
@@ -3771,10 +3773,10 @@ void DrawFootprint(u8 windowId, u16 dexNum)
 
 void RS_DrawFootprint(u16 offset, u16 tileNum)
 {
-    *(volatile u16 *)(0x06000232 + offset * 0x800) = 0xF000 + tileNum + 0;
-    *(volatile u16 *)(0x06000234 + offset * 0x800) = 0xF000 + tileNum + 1;
-    *(volatile u16 *)(0x06000272 + offset * 0x800) = 0xF000 + tileNum + 2;
-    *(volatile u16 *)(0x06000274 + offset * 0x800) = 0xF000 + tileNum + 3;
+    *(volatile u16 *)(BG_VRAM_ADDR + 0x232 + offset * 0x800) = 0xF000 + tileNum + 0;
+    *(volatile u16 *)(BG_VRAM_ADDR + 0x234 + offset * 0x800) = 0xF000 + tileNum + 1;
+    *(volatile u16 *)(BG_VRAM_ADDR + 0x272 + offset * 0x800) = 0xF000 + tileNum + 2;
+    *(volatile u16 *)(BG_VRAM_ADDR + 0x274 + offset * 0x800) = 0xF000 + tileNum + 3;
 }
 extern u16 CreateMonPicSprite_HandleDeoxys(u16 species, u32 otId, u32 personality, bool8 isFrontPic, s16 x, s16 y, u8 paletteSlot, u16 paletteTag);
 extern u16 CreateTrainerPicSprite(u16 species, bool8 isFrontPic, s16 x, s16 y, u8 paletteSlot, u16 paletteTag);

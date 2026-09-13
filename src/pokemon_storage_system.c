@@ -19,7 +19,13 @@ u32 GetBoxMonDataAt(u8 boxId, u8 monPosition, s32 field);
 u32 GetMonData(struct Pokemon *mon, s32 field);
 u8 *StringCopy(u8 *dest, const u8 *src);
 void CpuSet(const void *src, void *dest, u32 control);
-#define REG_ADDR_DMA3 0x040000D4
+#define REG_BASE (0x4 << 24)
+#define BG_VRAM ((void *)(0x6 << 24))
+#define OBJ_VRAM0 ((0x6 << 24) + 0x10000)
+#define REG_ADDR_DMA3 (REG_BASE + 0xD4)
+#define CPU_SET_SRC_FIXED (1 << 24)
+#define CPU_SET_32BIT (1 << 26)
+#define CPU_FILL_32(size) (CPU_SET_SRC_FIXED | CPU_SET_32BIT | ((size) / 4))
 #define DMA_ENABLE (1 << 15)
 #define DMA_START_NOW (0 << 12)
 #define DMA_16BIT (0 << 10)
@@ -191,7 +197,7 @@ struct StorageMainKeyState
     u8 filler[0x2E];
     u16 newKeys;
 };
-#define STORAGE_MAIN_KEY_STATE (*(struct StorageMainKeyState *)0x03002360)
+#define STORAGE_MAIN_KEY_STATE (*(struct StorageMainKeyState *)&gMain)
 void *memset();
 
 extern const u16 sChooseBoxMenu_Pal[];
@@ -909,7 +915,7 @@ void RenderChooseBoxMenuInfoToTiles(u8 *text, u16 x, u16 y)
 {
     RenderFrontierPassTextToTiles(
         text,
-        (void *)(0x06010000
+        (void *)(OBJ_VRAM0
                  + ((u32)GetSpriteTileStartByTag(sChooseBoxMenu->tileTag) << 5)
                  + ((u32)y << 8)
                  + ((u32)x << 5)),
@@ -1000,10 +1006,11 @@ extern u8 sDepositBoxId;
 extern u8 sLastUsedBox;
 extern u16 sMovingItemId;
 extern u16 gReservedSpriteTileCount;
+extern u16 gKeyRepeatStartDelay;
 extern const u16 sPkmnData_Tilemap[];
 
 #define STORAGE_HW_02021AB6 gReservedSpriteTileCount
-#define STORAGE_HW_03002350 (*(u16 *)0x03002350)
+#define STORAGE_HW_03002350 gKeyRepeatStartDelay
 
 struct StorageTaskFuncOnly
 {
@@ -1086,7 +1093,7 @@ void ResetForPokeStorage(void)
         sPSSData->unkUtilData,
         8);
 
-    *(u16 *)0x03002350 = 20;
+    gKeyRepeatStartDelay = 20;
 
     clear_scheduled_bg_copies_to_vram();
     TilemapUtil_Init(3);
@@ -1199,7 +1206,7 @@ void Cb_InitPSS(u8 taskId)
         PutWindowTilemap(0);
         ClearWindowTilemap(1);
         zero = 0;
-        CpuSet(&zero, (void *)0x06000000, 0x05000080);
+        CpuSet(&zero, BG_VRAM, CPU_FILL_32(0x200));
         LoadUserWindowBorderGfx(1, 0xB, 0xE0);
         break;
     case 3:
@@ -1297,7 +1304,7 @@ struct StorageMainInputStub
     u16 newKeys;
 };
 
-#define STORAGE_MAIN_INPUT ((struct StorageMainInputStub *)0x03002360)
+#define STORAGE_MAIN_INPUT ((struct StorageMainInputStub *)&gMain)
 extern u16 gSpecialVar_ItemId;
 
 void Cb_ReshowPSS(u8 taskId)
@@ -1386,7 +1393,7 @@ struct StorageMainInputForPSS
     u16 newKeys;
 };
 #endif
-#define STORAGE_MAIN_INPUT_PSS ((struct StorageMainInputForPSS *)0x03002360)
+#define STORAGE_MAIN_INPUT_PSS ((struct StorageMainInputForPSS *)&gMain)
 
 
 void Cb_MainPSS(u8 taskId)
@@ -1720,7 +1727,7 @@ void Cb_ShowMarkMenu(u8 taskId);
 void Cb_ShowMonSummary(u8 taskId);
 void Task_HandleMovingMonFromParty(u8 taskId);
 
-#define STORAGE_MAIN_INPUT_PSS ((struct StorageMainInputForPSS *)0x03002360)
+#define STORAGE_MAIN_INPUT_PSS ((struct StorageMainInputForPSS *)&gMain)
 #define STORAGE_CHOOSE_BOX_MENU_PTR ((void *)((u8 *)sPSSData + 0x1E5C))
 
 

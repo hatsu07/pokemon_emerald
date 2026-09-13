@@ -248,14 +248,15 @@ typedef void (*TaskFunc)(u8);
 #define DISPCNT_OBJ_1D_MAP 0x0040
 #define WIN_RANGE(a,b) (((a) << 8) | (b))
 
-#define VRAM ((void *)0x06000000)
-#define OAM  ((void *)0x07000000)
-#define PLTT ((void *)0x05000000)
+#define REG_BASE (0x4 << 24)
+#define VRAM ((void *)(0x6 << 24))
+#define OAM  ((void *)(0x7 << 24))
+#define PLTT ((void *)(0x5 << 24))
 #define VRAM_SIZE 0x18000
 #define OAM_SIZE  0x400
 #define PLTT_SIZE 0x400
 
-#define REG_ADDR_DMA3 0x040000D4
+#define REG_ADDR_DMA3 (REG_BASE + 0xD4)
 #define DMA_ENABLE 0x8000
 #define DMA_START_NOW 0
 #define DMA_16BIT 0

@@ -35,7 +35,7 @@ typedef u8 bool8;
 #define WININ_WIN1_CLR 0x2000
 
 #define BG_PLTT_ID(n) ((n) * 16)
-#define VRAM 0x06000000
+#define VRAM (0x6 << 24)
 #define BG_CHAR_ADDR(n) (VRAM + (n) * 0x4000)
 #define BG_SCREEN_ADDR(n) (VRAM + (n) * 0x800)
 
