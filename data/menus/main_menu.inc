@@ -114,22 +114,6 @@ sSpriteAffineAnim_PlayerShrink: @ 0x082D2994
 sSpriteAffineAnimTable_PlayerShrink: @ 0x082D29A4
 	.4byte sSpriteAffineAnim_PlayerShrink
 
-	.globl gMainMenuData_082D2930
-gMainMenuData_082D2930 = sMainMenuBgPal
-	.globl gMainMenuData_082D2950
-gMainMenuData_082D2950 = sMainMenuTextPal
-	.globl gMainMenuData_082D2970
-gMainMenuData_082D2970 = sTextColor_Headers
-	.globl gMainMenuData_082D2973
-gMainMenuData_082D2973 = sTextColor_MenuInfo
-	.globl gMainMenuData_082D2978
-gMainMenuData_082D2978 = sMainMenuBgTemplates
-	.globl gMainMenuData_082D2980
-gMainMenuData_082D2980 = sBirchBgTemplate
-	.globl gMainMenuData_082D2984
-gMainMenuData_082D2984 = sScrollArrowsTemplate_MainMenu
-	.globl gMainMenuData_082D29A4
-gMainMenuData_082D29A4 = sSpriteAffineAnimTable_PlayerShrink
 	.globl sMenuActions_Gender
 sMenuActions_Gender: @ 0x082D29A8
 	@ Upstream main_menu.c: two-entry struct MenuAction gender menu.
