@@ -24,8 +24,8 @@ gApprenticeData_085DC228: @ 0x085DC228
 	.2byte 0x0124, 0x0126, 0x0183, 0x012C, 0x0133, 0x012E, 0x012F, 0x007F
 	.2byte 0x00D6, 0x0182, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DC23E: frontier_util.s: CopyFrontierTrainerText
-	.globl gFrontierUtilData_085DC23E
-gFrontierUtilData_085DC23E: @ 0x085DC23E
+	.globl gApprenticeSpeechLost_Sadahiro
+gApprenticeSpeechLost_Sadahiro: @ 0x085DC23E
 	@ analyzed canonical ROM range 0x085DC23E-0x085DC24B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7

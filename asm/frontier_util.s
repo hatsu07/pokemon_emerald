@@ -3936,7 +3936,7 @@ _081A3656:
 	b _081A368E
 	.align 2, 0
 _081A3660: .4byte gBattleTypeFlags
-_081A3664: .4byte gFrontierUtilData_085DC23E
+_081A3664: .4byte gApprenticeSpeechLost_Sadahiro
 _081A3668:
 	ldr r0, _081A3694
 	ldr r1, [r0]
@@ -3962,7 +3962,7 @@ _081A368E:
 	.align 2, 0
 _081A3694: .4byte gSaveBlock2Ptr
 _081A3698: .4byte 0xFFFFFE70
-_081A369C: .4byte gFrontierUtilData_085DC23E
+_081A369C: .4byte gApprenticeSpeechLost_Sadahiro
 	thumb_func_end CopyFrontierTrainerText
 
 	thumb_func_start ResetWinStreaks
