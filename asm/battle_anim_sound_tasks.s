@@ -49,7 +49,7 @@ SoundTask_FireBlast: @ 0x08158A6C
 	bx r0
 	.align 2, 0
 _08158AC8: .4byte 0x03005B60
-_08158ACC: .4byte 0x020380BE
+_08158ACC: .4byte gBattleAnimArgs
 _08158AD0: .4byte SoundTask_FireBlast_Step1
 	thumb_func_end SoundTask_FireBlast
 
@@ -238,7 +238,7 @@ SoundTask_LoopSEAdjustPanning_Return: @ 0x08158C28
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08158C38: .4byte 0x020380BE
+_08158C38: .4byte gBattleAnimArgs
 _08158C3C: .4byte 0x03005B60
 _08158C40: .4byte SoundTask_LoopSEAdjustPanning_Step
 	thumb_func_end SoundTask_LoopSEAdjustPanning_Return
@@ -338,8 +338,8 @@ SoundTask_PlayCryHighPitch: @ 0x08158CC8
 	ldrh r4, [r0]
 	b _08158DB2
 	.align 2, 0
-_08158CFC: .4byte 0x020380BE
-_08158D00: .4byte 0x02039BD4
+_08158CFC: .4byte gBattleAnimArgs
+_08158D00: .4byte gContestResources
 _08158D04:
 	adds r0, r5, #0
 	bl DestroyAnimVisualTask
@@ -355,8 +355,8 @@ _08158D0C:
 	ldrb r4, [r0]
 	b _08158D4E
 	.align 2, 0
-_08158D20: .4byte 0x020380BE
-_08158D24: .4byte 0x020380D6
+_08158D20: .4byte gBattleAnimArgs
+_08158D24: .4byte gBattleAnimAttacker
 _08158D28:
 	cmp r1, #1
 	bne _08158D38
@@ -364,14 +364,14 @@ _08158D28:
 	ldrb r4, [r0]
 	b _08158D4E
 	.align 2, 0
-_08158D34: .4byte 0x020380D7
+_08158D34: .4byte gBattleAnimTarget
 _08158D38:
 	cmp r1, #2
 	bne _08158D44
 	ldr r0, _08158D40
 	b _08158D46
 	.align 2, 0
-_08158D40: .4byte 0x020380D6
+_08158D40: .4byte gBattleAnimAttacker
 _08158D44:
 	ldr r0, _08158D70
 _08158D46:
@@ -396,7 +396,7 @@ _08158D5A:
 	bl DestroyAnimVisualTask
 	b _08158DC8
 	.align 2, 0
-_08158D70: .4byte 0x020380D7
+_08158D70: .4byte gBattleAnimTarget
 _08158D74:
 	adds r0, r4, #0
 	bl GetBattlerSide
@@ -474,8 +474,8 @@ SoundTask_PlayDoubleCry: @ 0x08158DD8
 	ldrh r4, [r0]
 	b _08158EC2
 	.align 2, 0
-_08158E0C: .4byte 0x020380BE
-_08158E10: .4byte 0x02039BD4
+_08158E0C: .4byte gBattleAnimArgs
+_08158E10: .4byte gContestResources
 _08158E14:
 	adds r0, r6, #0
 	bl DestroyAnimVisualTask
@@ -491,8 +491,8 @@ _08158E1C:
 	ldrb r4, [r0]
 	b _08158E5E
 	.align 2, 0
-_08158E30: .4byte 0x020380BE
-_08158E34: .4byte 0x020380D6
+_08158E30: .4byte gBattleAnimArgs
+_08158E34: .4byte gBattleAnimAttacker
 _08158E38:
 	cmp r1, #1
 	bne _08158E48
@@ -500,14 +500,14 @@ _08158E38:
 	ldrb r4, [r0]
 	b _08158E5E
 	.align 2, 0
-_08158E44: .4byte 0x020380D7
+_08158E44: .4byte gBattleAnimTarget
 _08158E48:
 	cmp r1, #2
 	bne _08158E54
 	ldr r0, _08158E50
 	b _08158E56
 	.align 2, 0
-_08158E50: .4byte 0x020380D6
+_08158E50: .4byte gBattleAnimAttacker
 _08158E54:
 	ldr r0, _08158E80
 _08158E56:
@@ -532,7 +532,7 @@ _08158E6A:
 	bl DestroyAnimVisualTask
 	b _08158F2A
 	.align 2, 0
-_08158E80: .4byte 0x020380D7
+_08158E80: .4byte gBattleAnimTarget
 _08158E84:
 	adds r0, r4, #0
 	bl GetBattlerSide
@@ -592,7 +592,7 @@ _08158EC2:
 _08158EF4: .4byte gBattlerPartyIndexes
 _08158EF8: .4byte gPlayerParty
 _08158EFC: .4byte 0x03005B60
-_08158F00: .4byte 0x020380BE
+_08158F00: .4byte gBattleAnimArgs
 _08158F04:
 	adds r0, r4, #0
 	movs r2, #7
@@ -747,8 +747,8 @@ SoundTask_PlayCryWithEcho: @ 0x08158FF4
 	b _0815903E
 	.align 2, 0
 _08159028: .4byte 0x03005B60
-_0815902C: .4byte 0x020380BE
-_08159030: .4byte 0x02039BD4
+_0815902C: .4byte gBattleAnimArgs
+_08159030: .4byte gContestResources
 _08159034:
 	ldr r1, _0815905C
 	ldr r0, _08159060
@@ -772,8 +772,8 @@ _0815903E:
 	str r0, [r1]
 	b _08159072
 	.align 2, 0
-_0815905C: .4byte 0x020380D8
-_08159060: .4byte 0x020380D6
+_0815905C: .4byte gAnimBattlerSpecies
+_08159060: .4byte gBattleAnimAttacker
 _08159064: .4byte 0x03005B60
 _08159068: .4byte SoundTask_PlayCryWithEcho_Step
 _0815906C:
@@ -915,7 +915,7 @@ SoundTask_PlaySE1WithPanning: @ 0x0815914C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815917C: .4byte 0x020380BE
+_0815917C: .4byte gBattleAnimArgs
 	thumb_func_end SoundTask_PlaySE1WithPanning
 
 	thumb_func_start SoundTask_PlaySE2WithPanning
@@ -941,7 +941,7 @@ SoundTask_PlaySE2WithPanning: @ 0x08159180
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081591B0: .4byte 0x020380BE
+_081591B0: .4byte gBattleAnimArgs
 	thumb_func_end SoundTask_PlaySE2WithPanning
 
 	thumb_func_start SoundTask_AdjustPanningVar
@@ -1012,7 +1012,7 @@ SoundTask_AdjustPanningVar_Return: @ 0x0815922C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159238: .4byte 0x020380BE
+_08159238: .4byte gBattleAnimArgs
 _0815923C: .4byte 0x03005B60
 _08159240: .4byte SoundTask_AdjustPanningVar_Step
 	thumb_func_end SoundTask_AdjustPanningVar_Return
@@ -1065,5 +1065,5 @@ _08159296:
 	bx r0
 	.align 2, 0
 _0815929C: .4byte 0x03005B60
-_081592A0: .4byte 0x020380E0
+_081592A0: .4byte gAnimCustomPanning
 	thumb_func_end SoundTask_AdjustPanningVar_Step
