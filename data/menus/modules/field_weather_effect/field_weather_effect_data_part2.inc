@@ -1,20 +1,20 @@
-	.globl gFieldWeatherEffectData_0852A7EC
-gFieldWeatherEffectData_0852A7EC: @ 0x0852A7EC
+	.globl sFieldWeatherCloudSpriteMapCoords
+sFieldWeatherCloudSpriteMapCoords: @ 0x0852A7EC
 	@ analyzed canonical ROM range 0x0852A7EC-0x0852A7F7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0000, 0x0042, 0x0005, 0x0049, 0x000A, 0x004E
 	@ pret/pokeemerald-jp direct xref for 0x0852A7F8: field_weather_effect.s: CreateCloudSprites
-	.globl gFieldWeatherEffectData_0852A7F8
-gFieldWeatherEffectData_0852A7F8: @ 0x0852A7F8
+	.globl sFieldWeatherCloudSpriteSheet
+sFieldWeatherCloudSpriteSheet: @ 0x0852A7F8
 	@ analyzed canonical ROM range 0x0852A7F8-0x0852A813
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1C bytes=28
 	.byte 0x6C, 0x7F, 0x52, 0x08, 0x00, 0x08, 0x00, 0x12, 0x00, 0x04, 0x00, 0xC0, 0x00, 0x0C, 0x00, 0x00
 	.byte 0x00, 0x00, 0x10, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x08, 0xA8, 0x52, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x0852A814: field_weather_effect.s: CreateCloudSprites
-	.globl gFieldWeatherEffectData_0852A814
-gFieldWeatherEffectData_0852A814: @ 0x0852A814
+	.globl sFieldWeatherCloudSpriteTemplate
+sFieldWeatherCloudSpriteTemplate: @ 0x0852A814
 	@ analyzed canonical ROM range 0x0852A814-0x0852A82B
 	rodata_sprite_template 0x1200, 0x1201, 0x0852A800, 0x0852A810, 0, gDummySpriteAffineAnimTable, UpdateCloudSprite
 	@ pret/pokeemerald-jp direct xref for 0x0852A82C: field_weather_effect.s: CreateRainSprite

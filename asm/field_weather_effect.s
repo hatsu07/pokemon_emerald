@@ -262,11 +262,11 @@ _080ABEAE:
 	.align 2, 0
 _080ABF08: .4byte gWeatherPtr
 _080ABF0C: .4byte 0x000006DE
-_080ABF10: .4byte gFieldWeatherEffectData_0852A7F8
+_080ABF10: .4byte sFieldWeatherCloudSpriteSheet
 _080ABF14: .4byte gCloudsWeatherPalette
-_080ABF18: .4byte gFieldWeatherEffectData_0852A814
+_080ABF18: .4byte sFieldWeatherCloudSpriteTemplate
 _080ABF1C: .4byte gSprites
-_080ABF20: .4byte gFieldWeatherEffectData_0852A7EC
+_080ABF20: .4byte sFieldWeatherCloudSpriteMapCoords
 _080ABF24:
 	ldr r0, _080ABF54
 	ldr r1, [r0]
