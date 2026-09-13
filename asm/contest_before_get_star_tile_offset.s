@@ -7083,7 +7083,7 @@ CreateJudgeSprite:
 	.align 2, 0
 _080DA870: .4byte gContestData_08560B64
 _080DA874: .4byte gContest2Pal
-_080DA878: .4byte gContestData_08560B4C
+_080DA878: .4byte sSpriteTemplate_Judge
 _080DA87C: .4byte gSprites
 _080DA880: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CreateJudgeSprite

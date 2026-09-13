@@ -137,6 +137,8 @@ gContestData_08560B2C: @ 0x08560B2C
 	.globl gContestData_08560B4C
 gContestData_08560B4C: @ 0x08560B4C
 	@ analyzed canonical ROM range 0x08560B4C-0x08560B63
+	.globl sSpriteTemplate_Judge
+sSpriteTemplate_Judge: @ 0x08560B4C
 sSpriteTemplate_08560B4C: @ 0x08560B4C
 	rodata_sprite_template 0x4E21, 0x4E21, 0x08560B44, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560B64: contest.s: CreateJudgeSprite
