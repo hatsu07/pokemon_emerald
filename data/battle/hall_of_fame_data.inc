@@ -91,8 +91,8 @@ sHallOfFameSpriteTemplate_Confetti: @ 0x085C658C
 	@ analyzed canonical ROM range 0x085C658C-0x085C65A3
 	rodata_sprite_template 0x03E9, 0x03E9, sHallOfFameOamData_Confetti, 0x085C6548, 0, gDummySpriteAffineAnimTable, SpriteCB_HofConfetti
 	@ pret/pokeemerald-jp direct xref for 0x085C65A4: hall_of_fame.s: ClearVramOamPltt_LoadHofPal
-	.globl gHallOfFameData_085C65A4
-gHallOfFameData_085C65A4: @ 0x085C65A4
+	.globl sHallOfFame_Pal
+sHallOfFame_Pal: @ 0x085C65A4
 	@ analyzed canonical ROM range 0x085C65A4-0x085C65C3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
@@ -107,8 +107,8 @@ sHallOfFame_Gfx: @ 0x085C65C4
 	.error "sHallOfFame_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085C6790: hall_of_fame.s: CB2_DoHallOfFamePC, Task_HofPC_HandlePaletteOnExit
-	.globl gHallOfFameData_085C6790
-gHallOfFameData_085C6790: @ 0x085C6790
+	.globl sHallOfFameDummyMon
+sHallOfFameDummyMon: @ 0x085C6790
 	@ analyzed canonical ROM range 0x085C6790-0x085C67AB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14

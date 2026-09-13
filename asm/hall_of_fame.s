@@ -1624,7 +1624,7 @@ _08174020: .4byte gMain
 	b _08174086
 	.align 2, 0
 _08174054: .4byte gDecompressionBuffer
-_08174058: .4byte gHallOfFameData_085C6790
+_08174058: .4byte sHallOfFameDummyMon
 _0817405C: .4byte VBlankCB_HallOfFame
 _08174060: .4byte gMain
 .LCB2_DoHallOfFamePC_Case4:
@@ -2413,7 +2413,7 @@ Task_HofPC_HandlePaletteOnExit:
 _081746BC: .4byte gPlttBufferFaded
 _081746C0: .4byte gPlttBufferUnfaded
 _081746C4: .4byte gDecompressionBuffer
-_081746C8: .4byte gHallOfFameData_085C6790
+_081746C8: .4byte sHallOfFameDummyMon
 _081746CC: .4byte gTasks
 _081746D0: .4byte Task_HofPC_HandleExit
 	thumb_func_end Task_HofPC_HandlePaletteOnExit
@@ -3336,7 +3336,7 @@ _08174DEE:
 	.align 2, 0
 _08174E68: .4byte REG_DMA3
 _08174E6C: .4byte 0x81000800
-_08174E70: .4byte gHallOfFameData_085C65A4
+_08174E70: .4byte sHallOfFame_Pal
 	thumb_func_end ClearVramOamPltt_LoadHofPal
 
 	thumb_func_start LoadHofGfx
