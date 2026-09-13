@@ -11012,7 +11012,7 @@ _08029BA4: .4byte gText_AnnouncingPrizes
 _08029BA8: .4byte gStringVar1
 _08029BAC: .4byte gStringVar4
 _08029BB0: .4byte gText_FirstPlacePrize
-_08029BB4: .4byte 0x085CCD9F
+_08029BB4: .4byte gText_FirstPlacePrize + 0x19
 _08029BB8:
 	cmp r6, #1
 	bne _08029BC4
