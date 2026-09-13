@@ -145,8 +145,8 @@ sBerryFirmnessStrings: @ 0x085CD0C8
 	.4byte gText_BerryFirmnessVeryHard
 	.4byte gText_BerryFirmnessSuperHard
 	@ pret/pokeemerald-jp direct xref for 0x085CD0DC: berry_tag_screen.s: CB2_MysteryEventMenu
-	.globl gBerryTagScreenData_085CD0DC
-gBerryTagScreenData_085CD0DC: @ 0x085CD0DC
+	.globl gText_LinkStandby2
+gText_LinkStandby2: @ 0x085CD0DC
 	@ analyzed canonical ROM range 0x085CD0DC-0x085CD0F9
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1E bytes=30
@@ -156,8 +156,8 @@ gBerryTagScreenData_085CD0DC: @ 0x085CD0DC
 	@ Decoded text from ROM range: offset=0x5CD123, size=0x10
 	.string "できごとを　よみこみちゅう！！{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085CD133: berry_tag_screen.s: CB2_MysteryEventMenu
-	.globl gBerryTagScreenData_085CD133
-gBerryTagScreenData_085CD133: @ 0x085CD133
+	.globl gText_DontRemoveCableTurnOff
+gText_DontRemoveCableTurnOff: @ 0x085CD133
 	@ analyzed canonical ROM range 0x085CD133-0x085CD158
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x26 bytes=38

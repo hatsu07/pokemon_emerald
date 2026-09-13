@@ -1849,7 +1849,7 @@ _081789D8:
 	b _08178CF4
 	.align 2, 0
 _081789F4: .4byte gPaletteFade
-_081789F8: .4byte gBerryTagScreenData_085CD0DC
+_081789F8: .4byte gText_LinkStandby2
 _081789FC: .4byte gMain
 .LCB2_MysteryEventMenu_Case2:
 	movs r0, #0
@@ -2027,7 +2027,7 @@ _08178B64:
 	bl BerryTagScreen_PrintMysteryMenuText
 	b _08178CEC
 	.align 2, 0
-_08178B80: .4byte gBerryTagScreenData_085CD133
+_08178B80: .4byte gText_DontRemoveCableTurnOff
 _08178B84:
 	bl CloseLink
 _08178B88:
