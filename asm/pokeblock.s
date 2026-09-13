@@ -816,7 +816,7 @@ _08135F18: .4byte 0x954
 _08135F1C: .4byte 0x0000080C
 _08135F20: .4byte sText_StowCase
 _08135F24: .4byte sSaveAndFrontendWork24
-_08135F28: .4byte gPokeblockSpokeblockData_085921FC
+_08135F28: .4byte sPokeblockListMenuTemplate
 _08135F2C: .4byte 0x0000080B
 	thumb_func_end UpdatePokeblockList
 

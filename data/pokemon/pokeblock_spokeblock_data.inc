@@ -183,8 +183,8 @@ sPokeblockTossWindowTemplate: @ 0x085921F4
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1501, 0x0509, 0x0F04, 0x01C6
 	@ pret/pokeemerald-jp direct xref for 0x085921FC: pokeblock.s: UpdatePokeblockList
-	.globl gPokeblockSpokeblockData_085921FC
-gPokeblockSpokeblockData_085921FC: @ 0x085921FC
+	.globl sPokeblockListMenuTemplate
+sPokeblockListMenuTemplate: @ 0x085921FC
 	@ analyzed canonical ROM range 0x085921FC-0x08592213
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
