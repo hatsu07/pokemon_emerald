@@ -3724,9 +3724,9 @@ _08139926:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0813992C: .4byte gFieldSpecialsData_085925F8
+_0813992C: .4byte sAssertFileName_ScrTool
 _08139930: .4byte 0x00000B14
-_08139934: .4byte gFieldSpecialsData_08592604
+_08139934: .4byte sAssertExpression_Zero
 	thumb_func_end GetMysteryGiftCardStat
 
 	thumb_func_start BufferTMHMMoveName

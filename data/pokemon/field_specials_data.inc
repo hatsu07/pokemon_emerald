@@ -55,19 +55,17 @@ sSlotMachineServiceDayIds: @ 0x085925EC
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0303, 0x0303, 0x0303, 0x0404, 0x0404, 0x0505
 	@ pret/pokeemerald-jp direct xref for 0x085925F8: field_specials.s: GetMysteryGiftCardStat
-	.globl gFieldSpecialsData_085925F8
-gFieldSpecialsData_085925F8: @ 0x085925F8
-	@ analyzed canonical ROM range 0x085925F8-0x08592603
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0xC bytes=12
-	.byte 0x73, 0x63, 0x72, 0x5F, 0x74, 0x6F, 0x6F, 0x6C, 0x2E, 0x63, 0x00, 0x00
+	.globl sAssertFileName_ScrTool
+sAssertFileName_ScrTool: @ 0x085925F8
+	@ AGBAssert __FILE__ string used by GetMysteryGiftCardStat
+	.asciz "scr_tool.c"
+	.balign 4, 0
 	@ pret/pokeemerald-jp direct xref for 0x08592604: field_specials.s: GetMysteryGiftCardStat
-	.globl gFieldSpecialsData_08592604
-gFieldSpecialsData_08592604: @ 0x08592604
-	@ analyzed canonical ROM range 0x08592604-0x08592607
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x4 bytes=4
-	.byte 0x30, 0x00, 0x00, 0x00
+	.globl sAssertExpression_Zero
+sAssertExpression_Zero: @ 0x08592604
+	@ AGBAssert stringified expression for AGB_ASSERT(0)
+	.asciz "0"
+	.balign 4, 0
 	@ pret/pokeemerald-jp direct xref for 0x08592608: field_specials.s: ShowDeptStoreElevatorFloorSelect
 	.globl sWindowTemplate_ElevatorFloor
 sWindowTemplate_ElevatorFloor: @ 0x08592608
