@@ -1704,7 +1704,7 @@ LoadMoveRelearnerMovesList:
 	b _081D2004
 	.align 2, 0
 _081D1FF8: .4byte sSaveAndFrontendWork24
-_081D1FFC: .4byte gMenuSpecializedData_085F7C80
+_081D1FFC: .4byte sMoveRelearnerMovesListTemplate
 _081D2000:
 	movs r0, #6
 	strh r0, [r3, #0xe]
