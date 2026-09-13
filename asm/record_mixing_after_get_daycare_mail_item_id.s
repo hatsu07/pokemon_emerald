@@ -2492,11 +2492,11 @@ _080E85C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E85D4: .4byte gRecordMixingData_08566D2C
-_080E85D8: .4byte gRecordMixingData_08566D42
-_080E85DC: .4byte gRecordMixingData_08566D42 + 0x4
-_080E85E0: .4byte gRecordMixingData_08566D42 + 0x8
-_080E85E4: .4byte gRecordMixingData_08566D42 + 0x14
+_080E85D4: .4byte sSoundCheckText_SoundCheck
+_080E85D8: .4byte sSoundCheckText_BGM
+_080E85DC: .4byte sSoundCheckText_SE
+_080E85E0: .4byte sSoundCheckText_UpDown
+_080E85E4: .4byte sSoundCheckText_DriverTest
 _080E85E8: .4byte gPaletteFade
 _080E85EC: .4byte gTasks
 _080E85F0: .4byte Task_HandleDrawingSoundCheckMenuText
@@ -3402,20 +3402,20 @@ Task_DrawDriverTestMenu:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8D10: .4byte gRecordMixingData_08566D74
+_080E8D10: .4byte sSoundCheckText_BButtonBack
 _080E8D14: .4byte sInfoText_ChoiceBack_Copy_Credits + 0x4
-_080E8D18: .4byte gRecordMixingData_08566D89
-_080E8D1C: .4byte gRecordMixingData_08566D93
-_080E8D20: .4byte gRecordMixingData_08566D9D
-_080E8D24: .4byte gRecordMixingData_08566DA7
-_080E8D28: .4byte gRecordMixingData_08566DB1
-_080E8D2C: .4byte gRecordMixingData_08566DB1 + 0xA
-_080E8D30: .4byte gRecordMixingData_08566DB1 + 0x14
-_080E8D34: .4byte gRecordMixingData_08566DCF
-_080E8D38: .4byte gRecordMixingData_08566DCF + 0xA
-_080E8D3C: .4byte gRecordMixingData_08566DCF + 0x14
-_080E8D40: .4byte gRecordMixingData_08566DEC
-_080E8D44: .4byte gRecordMixingData_08566DF5
+_080E8D18: .4byte sSoundCheckText_Voice
+_080E8D1C: .4byte sSoundCheckText_Volume
+_080E8D20: .4byte sSoundCheckText_Panpot
+_080E8D24: .4byte sSoundCheckText_Pitch
+_080E8D28: .4byte sSoundCheckText_Length
+_080E8D2C: .4byte sSoundCheckText_Release
+_080E8D30: .4byte sSoundCheckText_Progress
+_080E8D34: .4byte sSoundCheckText_Chorus
+_080E8D38: .4byte sSoundCheckText_Priority
+_080E8D3C: .4byte sSoundCheckText_Playing
+_080E8D40: .4byte sSoundCheckText_Reverse
+_080E8D44: .4byte sSoundCheckText_Stereo
 _080E8D48: .4byte sDriverTestSoundId
 _080E8D4C: .4byte sDriverTestSoundIdHi
 _080E8D50: .4byte sTaskWork9

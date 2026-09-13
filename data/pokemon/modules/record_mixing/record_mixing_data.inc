@@ -63,8 +63,8 @@ sSoundDriverTestWindowTemplates: @ 0x08566D0C
 	.error "sound driver test WindowTemplate table size mismatch"
 	.endif
 
-	.globl gRecordMixingData_08566D2C
-gRecordMixingData_08566D2C: @ 0x08566D2C
+	.globl sSoundCheckText_SoundCheck
+sSoundCheckText_SoundCheck: @ 0x08566D2C
 	@ analyzed canonical ROM range 0x08566D2C-0x08566D3D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x12 bytes=18
