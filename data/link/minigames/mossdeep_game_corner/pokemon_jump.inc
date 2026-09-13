@@ -366,29 +366,29 @@ sPokeJumpGfxFuncs: @ 0x082D1A18
 	.4byte TYPE_STEEL
 	.4byte Msg_PokemonJumpCommunicationStandby
 	@ pret/pokeemerald-jp direct xref for 0x082D1A68: pokemon_jump.s: PrintScoreSuffixes
-	.globl gPokemonJumpData_082D1A68
-gPokemonJumpData_082D1A68: @ 0x082D1A68
+	.globl sPokeJumpScoreSuffixTextColors
+sPokeJumpScoreSuffixTextColors: @ 0x082D1A68
 	@ analyzed canonical ROM range 0x082D1A68-0x082D1A6A
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x02, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x082D1A6B: pokemon_jump.s: UpdateVineSwing
-	.globl gPokemonJumpData_082D1A6B
-gPokemonJumpData_082D1A6B: @ 0x082D1A6B
+	.globl sVenusaurStates
+sVenusaurStates: @ 0x082D1A6B
 	@ analyzed canonical ROM range 0x082D1A6B-0x082D1A77
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xD bytes=13
 	.byte 0x02, 0x02, 0x00, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082D1A78: pokemon_jump.s: InitDigitPrinters
-	.globl gPokemonJumpData_082D1A78
-gPokemonJumpData_082D1A78: @ 0x082D1A78
+	.globl sSpriteSheet_Digits
+sSpriteSheet_Digits: @ 0x082D1A78
 	@ analyzed canonical ROM range 0x082D1A78-0x082D1A7F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x2A88, 0x082D, 0x0000, 0x0320
 	@ pret/pokeemerald-jp direct xref for 0x082D1A80: pokemon_jump.s: InitDigitPrinters
-	.globl gPokemonJumpData_082D1A80
-gPokemonJumpData_082D1A80: @ 0x082D1A80
+	.globl sSpritePalette_Digits
+sSpritePalette_Digits: @ 0x082D1A80
 	@ analyzed canonical ROM range 0x082D1A80-0x082D1ABF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x40 entries=32
@@ -397,8 +397,8 @@ gPokemonJumpData_082D1A80: @ 0x082D1A80
 	.2byte 0x0006, 0x0008, 0x0010, 0x0008, 0x0014, 0x0006, 0x0002, 0x0006
 	.2byte 0x0006, 0x0008, 0x000B, 0x0006, 0x0010, 0x0008, 0x0014, 0x0006
 	@ pret/pokeemerald-jp direct xref for 0x082D1AC0: pokemon_jump.s: AddPlayerNameWindows
-	.globl gPokemonJumpData_082D1AC0
-gPokemonJumpData_082D1AC0: @ 0x082D1AC0
+	.globl sPlayerNameWindowCoords
+sPlayerNameWindowCoords: @ 0x082D1AC0
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
 	@ analyzed canonical ROM range 0x082D1AC0-0x082D1AEB
 	@ structured u16 table (semantic role inferred only to scalar width)
@@ -406,25 +406,25 @@ gPokemonJumpData_082D1AC0: @ 0x082D1AC0
 	.2byte 0x0058, 0x0098, 0x0058, 0x0078, 0x0098, 0x0038, 0x0058, 0x0098
 	.2byte 0x00B8, 0x0038, 0x0058, 0x0078, 0x0098, 0x00B8
 	@ pret/pokeemerald-jp direct xref for 0x082D1AEC: pokemon_jump.s: CreateJumpMonSprites
-	.globl gPokemonJumpData_082D1AEC
-gPokemonJumpData_082D1AEC: @ 0x082D1AEC
+	.globl sMonXCoords
+sMonXCoords: @ 0x082D1AEC
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
 	@ analyzed canonical ROM range 0x082D1AEC-0x082D1AFB
 	@ pointer/nullable table
-	.4byte gPokemonJumpData_082D1AC0 + 0x10 @ +0x0
-	.4byte gPokemonJumpData_082D1AC0 + 0x14 @ +0x4
-	.4byte gPokemonJumpData_082D1AC0 + 0x1A @ +0x8
-	.4byte gPokemonJumpData_082D1AC0 + 0x22 @ +0xC
+	.4byte sPlayerNameWindowCoords + 0x10 @ +0x0
+	.4byte sPlayerNameWindowCoords + 0x14 @ +0x4
+	.4byte sPlayerNameWindowCoords + 0x1A @ +0x8
+	.4byte sPlayerNameWindowCoords + 0x22 @ +0xC
 	@ pret/pokeemerald-jp direct xref for 0x082D1AFC: pokemon_jump.s: Task_ShowPokemonJumpRecords
-	.globl gPokemonJumpData_082D1AFC
-gPokemonJumpData_082D1AFC: @ 0x082D1AFC
+	.globl sWindowTemplate_Records
+sWindowTemplate_Records: @ 0x082D1AFC
 	@ analyzed canonical ROM range 0x082D1AFC-0x082D1B03
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0500, 0x1401, 0x0F09, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x082D1B04: pokemon_jump.s: PrintPokemonJumpRecordsText
-	.globl gPokemonJumpData_082D1B04
-gPokemonJumpData_082D1B04: @ 0x082D1B04
+	.globl sRecordsTexts
+sRecordsTexts: @ 0x082D1B04
 	@ analyzed canonical ROM range 0x082D1B04-0x082D1F53
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 1 exact LZ77 asset extracted from this former raw block; non-LZ residual bytes remain literal

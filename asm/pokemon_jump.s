@@ -6722,7 +6722,7 @@ PrintScoreSuffixes:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802D8E4: .4byte gPokemonJumpData_082D1A68
+_0802D8E4: .4byte sPokeJumpScoreSuffixTextColors
 _0802D8E8: .4byte gText_SpacePoints2
 _0802D8EC: .4byte gPokemonJumpData_085CCDFB
 	thumb_func_end PrintScoreSuffixes
@@ -6789,7 +6789,7 @@ _0802D95A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802D96C: .4byte gPokemonJumpData_082D1AEC
+_0802D96C: .4byte sMonXCoords
 _0802D970: .4byte gMonFrontPicCoords
 _0802D974: .4byte sPokemonJumpGfx
 	thumb_func_end CreateJumpMonSprites
@@ -6832,7 +6832,7 @@ UpdateVineSwing:
 	bx r0
 	.align 2, 0
 _0802D9BC: .4byte sPokemonJumpGfx
-_0802D9C0: .4byte gPokemonJumpData_082D1A6B
+_0802D9C0: .4byte sVenusaurStates
 	thumb_func_end UpdateVineSwing
 
 	thumb_func_start DoSameJumpTimeBonus
@@ -6910,8 +6910,8 @@ InitDigitPrinters:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802DA54: .4byte gPokemonJumpData_082D1A78
-_0802DA58: .4byte gPokemonJumpData_082D1A80
+_0802DA54: .4byte sSpriteSheet_Digits
+_0802DA58: .4byte sSpritePalette_Digits
 	thumb_func_end InitDigitPrinters
 
 	thumb_func_start PrintScore
@@ -7110,7 +7110,7 @@ _0802DBA4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802DBB4: .4byte gPokemonJumpData_082D1AC0
+_0802DBB4: .4byte sPlayerNameWindowCoords
 _0802DBB8: .4byte 0xFFFFFF00
 _0802DBBC: .4byte 0x00FFFFFF
 _0802DBC0: .4byte 0xFFFF00FF
@@ -7861,7 +7861,7 @@ _0802E10E:
 	movs r1, #3
 	b _0802E14A
 	.align 2, 0
-_0802E124: .4byte gPokemonJumpData_082D1AFC
+_0802E124: .4byte sWindowTemplate_Records
 _0802E128:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -8024,7 +8024,7 @@ _0802E1F2:
 _0802E274: .4byte 0x0000021D
 _0802E278: .4byte gText_PkmnJumpRecords
 _0802E27C: .4byte gStringVar1
-_0802E280: .4byte gPokemonJumpData_082D1B04
+_0802E280: .4byte sRecordsTexts
 	thumb_func_end PrintPokemonJumpRecordsText
 
 	thumb_func_start TruncateToFirstWordOnly
