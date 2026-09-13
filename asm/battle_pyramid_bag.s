@@ -474,7 +474,7 @@ _081C4ACC: .4byte gBattlePyramidBagInterface_Pal
 	bl LoadCompressedSpriteSheet
 	b _081C4AE0
 	.align 2, 0
-_081C4AD8: .4byte gBattlePyramidBagData_085EF81C
+_081C4AD8: .4byte sBattlePyramidBagSpriteSheet
 .LLoadPyramidBagGfx_Case4:
 	bl LoadPyramidBagPalette
 _081C4AE0:
@@ -3934,7 +3934,7 @@ CreatePyramidBagSprite:
 	.align 2, 0
 _081C66D4: .4byte gPyramidBagMenu
 _081C66D8: .4byte 0x804
-_081C66DC: .4byte gBattlePyramidBagData_085EF824
+_081C66DC: .4byte sBattlePyramidBagSpriteTemplate
 	thumb_func_end CreatePyramidBagSprite
 
 	thumb_func_start ShakePyramidBag

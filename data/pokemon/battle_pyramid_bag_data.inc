@@ -114,20 +114,20 @@ sBattlePyramidBagAffineAnims: @ 0x085EF814
 	.4byte sBattlePyramidBagAffineAnim_Still
 	.4byte sBattlePyramidBagAffineAnim_Shake
 	@ pret/pokeemerald-jp direct xref for 0x085EF81C: battle_pyramid_bag.s: LoadPyramidBagGfx
-	.globl gBattlePyramidBagData_085EF81C
-gBattlePyramidBagData_085EF81C: @ 0x085EF81C
+	.globl sBattlePyramidBagSpriteSheet
+sBattlePyramidBagSpriteSheet: @ 0x085EF81C
 	@ analyzed canonical ROM range 0x085EF81C-0x085EF823
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x085EF81C size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gLz77Asset_08D9ABE4
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085EF820 parent=gBattlePyramidBagData_085EF81C sheetSize=0x800 tag=0x1024
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x085EF820 parent=sBattlePyramidBagSpriteSheet sheetSize=0x800 tag=0x1024
 	@ ANALYSIS: SOURCE_RANGE addr=0x085EF820 size=0x4
 	.2byte 0x800, 0x1024 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x085EF824: battle_pyramid_bag.s: CreatePyramidBagSprite
-	.globl gBattlePyramidBagData_085EF824
-gBattlePyramidBagData_085EF824: @ 0x085EF824
+	.globl sBattlePyramidBagSpriteTemplate
+sBattlePyramidBagSpriteTemplate: @ 0x085EF824
 	@ analyzed canonical ROM range 0x085EF824-0x085EF83B
-	rodata_sprite_template 0x1024, 0x1024, 0x085EF7C8, 0x085EF7D8, 0, 0x085EF814, SpriteCallbackDummy
+	rodata_sprite_template 0x1024, 0x1024, sBattlePyramidBagOamData, sBattlePyramidBagAnims, 0, sBattlePyramidBagAffineAnims, SpriteCallbackDummy
     .globl PokenavMenuCallbacks
 PokenavMenuCallbacks: @ 0x085EF83C
 	.4byte PokenavCallback_Init_MainMenuCursorOnMap
