@@ -4620,7 +4620,7 @@ _081A3BD2:
 	bl StringAppend
 	b _081A3BFC
 	.align 2, 0
-_081A3BDC: .4byte gFrontierUtilData_085ABC70
+_081A3BDC: .4byte gText_FrontierBannedSpeciesNewLine
 _081A3BE0:
 	ldr r0, _081A3BEC
 	ldr r1, _081A3BF0
@@ -4628,7 +4628,7 @@ _081A3BE0:
 	b _081A3BFC
 	.align 2, 0
 _081A3BEC: .4byte gStringVar1
-_081A3BF0: .4byte gFrontierUtilData_085ABC6E
+_081A3BF0: .4byte gText_FrontierBannedSpeciesLineBreak
 _081A3BF4:
 	ldr r0, _081A3C04
 	ldr r1, _081A3C08
@@ -4945,7 +4945,7 @@ _081A3E48: .4byte gStringVar1
 _081A3E4C: .4byte gSpecialVar_0x8004
 _081A3E50: .4byte gFrontierBannedSpecies
 _081A3E54: .4byte 0x0000FFFF
-_081A3E58: .4byte gFrontierUtilData_085ABC72
+_081A3E58: .4byte gText_FrontierBannedSpeciesShortListSuffix
 _081A3E5C:
 	ldr r1, _081A3E68
 _081A3E5E:
@@ -4953,7 +4953,7 @@ _081A3E5E:
 	bl StringAppend
 	b _081A3E8E
 	.align 2, 0
-_081A3E68: .4byte gFrontierUtilData_085ABC75
+_081A3E68: .4byte gText_FrontierBannedSpeciesLongListSuffix
 _081A3E6C:
 	ldr r1, _081A3EA0
 	movs r0, #0
