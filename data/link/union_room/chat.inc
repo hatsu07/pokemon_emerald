@@ -40,12 +40,9 @@ gUnionRoomChatData_082C5091: @ 0x082C5091
 	.byte 0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5
 	.byte 0xC6, 0xC7, 0xC8, 0xC9, 0xCA, 0xCB, 0xCC, 0xCD, 0xCE, 0xCF, 0xD0, 0xD1, 0xD2, 0xD3, 0xD4
 	@ pret/pokeemerald-jp direct xref for 0x082C5180: union_room_chat.s: AppendTextToMessage, PrintCurrentKeyboardPage
-	.globl gUnionRoomChatData_082C5180
-gUnionRoomChatData_082C5180: @ 0x082C5180
 	@ confirmed contiguous ROM pointer table: 28 entries from this address
 	.globl sUnionRoomKeyboardText
 sUnionRoomKeyboardText: @ 0x082C5180
-sPointerTable_082C5180:
 	@ analyzed canonical ROM range 0x082C5180-0x082C521F
 	@ pointer/nullable table
 	.4byte gText_DexSearchAlphaABC_Copy_Battle @ +0x0
