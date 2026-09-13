@@ -38,7 +38,7 @@ gBattlescriptsForSafariActions: @ 0x0828A2E0
 
 
 BattleScript_BallThrow: @ 0x0828A2F0
-	bs_jumpifword 0x04, 0x02022C90, 0x00000200, 0x0828A302
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000200, 0x0828A302
 	bs_printstring 0x0101
 	bs_handleballthrow
 	bs_printstring 0x0102
@@ -78,7 +78,7 @@ BattleScript_WallyBallThrow:
 BattleScript_ShakeBallThrow:
 	bs_printfromtable 0x085ABA7E
 	bs_waitmessage 0x0040
-	bs_jumpifword 0x05, 0x02022C90, 0x00000080, 0x0828A389
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00000080, 0x0828A389
 	bs_jumpifbyte 0x01, gNumSafariBalls, 0x00, 0x0828A389
 	bs_printstring 0x0122
 	bs_waitmessage 0x0040

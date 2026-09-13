@@ -552,7 +552,7 @@ BattleScript_EFFECT_ROAR: @ 0x0828733C
 	bs_jumpifstatus3condition 0x00, 0x00000400, 0x00, 0x08289691
 	bs_accuracycheck BattleScript_ButItFailed, 0xFFFF
 	bs_accuracycheck BattleScript_MoveMissedPause, 0x0000
-	bs_jumpifword 0x04, 0x02022C90, 0x00040000, BattleScript_ButItFailed
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00040000, BattleScript_ButItFailed
 	bs_forcerandomswitch BattleScript_ButItFailed
 
 BattleScript_EFFECT_MULTI_HIT: @ 0x08287372
@@ -1598,7 +1598,7 @@ BattleScript_EFFECT_BATON_PASS: @ 0x0828803D
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifword 0x04, 0x02022C90, 0x00040000, BattleScript_ButItFailed
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00040000, BattleScript_ButItFailed
 	bs_jumpifcantswitch 0x81, BattleScript_ButItFailed
 	bs_attackanimation
 	bs_waitanimation
@@ -1823,7 +1823,7 @@ BattleScript_EFFECT_TELEPORT: @ 0x08288302
 	bs_attackcanceler
 	bs_attackstring
 	bs_ppreduce
-	bs_jumpifword 0x04, 0x02022C90, 0x00000008, BattleScript_ButItFailed
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000008, BattleScript_ButItFailed
 	bs_various 0x01, 0x02
 	bs_jumpifbyte 0x00, gBattleCommunication, 0x01, BattleScript_ButItFailed
 	bs_jumpifbyte 0x00, gBattleCommunication, 0x02, 0x0828890A
@@ -2720,7 +2720,7 @@ BattleScript_GiveExp: @ 0x08288D4C
 BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_atk24 0x08288E7E
 	bs_jumpifbyte 0x01, gBattleOutcome, 0x00, 0x08288E7D
-	bs_jumpifword 0x04, 0x02022C90, 0x00000008, 0x08288D9E
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000008, 0x08288D9E
 	bs_jumpifword 0x05, gHitMarker, 0x00400000, 0x08288D9E
 	bs_printstring 0x0151
 	bs_setbyte gBattleCommunication, 0x00
@@ -2730,11 +2730,11 @@ BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_printstring 0x0112
 	bs_openpartyscreen 0x03, 0x08288E7D
 	bs_switchhandleorder 0x03, 0x02
-	bs_jumpifword 0x05, 0x02022C90, 0x00000008, 0x08288E58
-	bs_jumpifword 0x04, 0x02022C90, 0x00000002, 0x08288E58
-	bs_jumpifword 0x04, 0x02022C90, 0x02000000, 0x08288E58
-	bs_jumpifword 0x04, 0x02022C90, 0x003F0100, 0x08288E58
-	bs_jumpifword 0x04, 0x02022C90, 0x00000001, 0x08288E58
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00000008, 0x08288E58
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000002, 0x08288E58
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x02000000, 0x08288E58
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x003F0100, 0x08288E58
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000001, 0x08288E58
 	bs_jumpifword 0x04, gHitMarker, 0x00400000, 0x08288E58
 	bs_jumpifbyte 0x00, gBattleScripting + 29, 0x01, 0x08288E58
 	bs_jumpifcantswitch 0x0B, 0x08288E58
@@ -2774,7 +2774,7 @@ BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_waitstate
 	bs_various 0x01, 0x07
 	bs_switchineffects 0x03
-	bs_jumpifword 0x04, 0x02022C90, 0x00000001, 0x08288E7D
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000001, 0x08288E7D
 	bs_cancelallactions
 	bs_end2
 	bs_openpartyscreen 0x05, 0x08288E84
@@ -2795,14 +2795,14 @@ BattleScript_HandleFaintedMon: @ 0x08288D55
 	bs_end2
 	.global BattleScript_LocalTrainerBattleWon
 BattleScript_LocalTrainerBattleWon: @ 0x08288EB5
-	bs_jumpifword 0x04, 0x02022C90, 0x00008000, 0x08288ECB
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00008000, 0x08288ECB
 	bs_printstring 0x0141
 	bs_goto 0x08288ECE
 	bs_printstring 0x016B
 	bs_trainerslidein 0x01
 	bs_waitstate
 	bs_printstring 0x000C
-	bs_jumpifword 0x05, 0x02022C90, 0x00008000, 0x08288EEB
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00008000, 0x08288EEB
 	bs_trainerslideout 0x01
 	bs_waitstate
 	bs_trainerslidein 0x03
@@ -2818,10 +2818,10 @@ BattleScript_PayDayMoneyAndPickUpItems: @ 0x08288EF2
 	bs_end2
 	.global BattleScript_LocalBattleLost
 BattleScript_LocalBattleLost: @ 0x08288EF5
-	bs_jumpifword 0x04, 0x02022C90, 0x00010000, 0x08288F46
-	bs_jumpifword 0x04, 0x02022C90, 0x003F0100, 0x08288F51
-	bs_jumpifword 0x04, 0x02022C90, 0x04000000, 0x08288F51
-	bs_jumpifword 0x04, 0x02022C90, 0x00000800, 0x08288F45
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00010000, 0x08288F46
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x003F0100, 0x08288F51
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x04000000, 0x08288F51
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000800, 0x08288F45
 	bs_jumpifhalfword 0x00, gTrainerBattleOpponent_A, 0x0400, 0x08288F45
 	bs_printstring 0x001F
 	bs_waitmessage 0x0040
@@ -2829,7 +2829,7 @@ BattleScript_LocalBattleLost: @ 0x08288EF5
 	bs_waitmessage 0x0040
 	bs_end2
 	bs_jumpifbyte 0x00, gBattleOutcome, 0x03, 0x08288F92
-	bs_jumpifword 0x05, 0x02022C90, 0x00000008, 0x08288F39
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00000008, 0x08288F39
 	bs_various 0x01, 0x13
 	bs_waitstate
 	bs_various 0x01, 0x14
@@ -2837,8 +2837,8 @@ BattleScript_LocalBattleLost: @ 0x08288EF5
 	bs_trainerslidein 0x01
 	bs_waitstate
 	bs_printstring 0x017B
-	bs_jumpifword 0x04, 0x02022C90, 0x00800000, 0x08288F89
-	bs_jumpifword 0x05, 0x02022C90, 0x00008000, 0x08288F92
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00800000, 0x08288F89
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00008000, 0x08288F92
 	bs_trainerslideout 0x01
 	bs_waitstate
 	bs_trainerslidein 0x03
@@ -2859,14 +2859,14 @@ BattleScript_FrontierLinkBattleLost: @ 0x08288F93
 	bs_trainerslidein 0x03
 	bs_waitstate
 	bs_printstring 0x017C
-	bs_jumpifword 0x04, 0x02022C90, 0x01000000, 0x08288FB9
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x01000000, 0x08288FB9
 	bs_atk57
 	bs_waitmessage 0x0040
 	bs_end2
-	bs_jumpifword 0x04, 0x02022C90, 0x00000100, 0x08288FE4
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000100, 0x08288FE4
 	bs_printstring 0x0005
 	bs_waitmessage 0x0040
-	bs_jumpifword 0x04, 0x02022C90, 0x01000000, 0x08288FE0
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x01000000, 0x08288FE0
 	bs_atk57
 	bs_waitmessage 0x0040
 	bs_end2
@@ -2881,27 +2881,27 @@ BattleScript_FrontierLinkBattleLost: @ 0x08288F93
 	bs_trainerslidein 0x03
 	bs_waitstate
 	bs_printstring 0x016C
-	bs_jumpifword 0x04, 0x02022C90, 0x01000000, 0x0828900B
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x01000000, 0x0828900B
 	bs_atk57
 	bs_waitmessage 0x0040
 	bs_end2
 	.global BattleScript_FrontierTrainerBattleWon
 BattleScript_FrontierTrainerBattleWon: @ 0x0828900F
-	bs_jumpifword 0x05, 0x02022C90, 0x00000008, 0x08288EF2
-	bs_jumpifword 0x04, 0x02022C90, 0x00008000, 0x08289033
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00000008, 0x08288EF2
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00008000, 0x08289033
 	bs_printstring 0x0141
 	bs_goto 0x08289036
 	bs_printstring 0x016B
 	bs_trainerslidein 0x01
 	bs_waitstate
 	bs_printstring 0x000C
-	bs_jumpifword 0x05, 0x02022C90, 0x00008000, 0x08289053
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00008000, 0x08289053
 	bs_trainerslideout 0x01
 	bs_waitstate
 	bs_trainerslidein 0x03
 	bs_waitstate
 	bs_printstring 0x016C
-	bs_jumpifword 0x05, 0x02022C90, 0x00200000, 0x08289062
+	bs_jumpifword 0x05, gBattleTypeFlags, 0x00200000, 0x08289062
 	bs_pickup
 	bs_end2
 	.global BattleScript_SmokeBallEscape
@@ -2945,7 +2945,7 @@ BattleScript_ActionSwitch: @ 0x0828909D
 	bs_hpthresholds2 0x01
 	bs_printstring 0x0002
 	bs_setbyte gBattleScripting + 14, 0x02
-	bs_jumpifword 0x04, 0x02022C90, 0x00000001, 0x082890BD
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000001, 0x082890BD
 	bs_setmultihit 0x01
 	bs_goto 0x082890BF
 	bs_setmultihit 0x02
@@ -3151,7 +3151,7 @@ BattleScript_SuccessForceOut: @ 0x08289360
 	bs_switchoutabilities 0x00
 	bs_returntoball 0x00
 	bs_waitstate
-	bs_jumpifword 0x04, 0x02022C90, 0x00000008, 0x08289379
+	bs_jumpifword 0x04, gBattleTypeFlags, 0x00000008, 0x08289379
 	bs_various 0x01, 0x19
 	bs_finishaction
 	bs_getswitchedmondata 0x00
