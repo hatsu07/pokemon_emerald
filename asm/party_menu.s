@@ -11708,7 +11708,7 @@ LoadHeldItemIcons:
 	bx r0
 	.align 2, 0
 _081B59E4: .4byte sSpriteSheet_HeldItem
-_081B59E8: .4byte gPartyMenuData_085E1770
+_081B59E8: .4byte sSpritePalette_HeldItem
 	thumb_func_end LoadHeldItemIcons
 
 	thumb_func_start DrawHeldItemIconsForTrade
