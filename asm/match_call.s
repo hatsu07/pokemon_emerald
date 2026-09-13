@@ -2046,7 +2046,7 @@ GetNumOwnedBadges:
 	ldr r5, _08196948
 	b _08196950
 	.align 2, 0
-_08196948: .4byte gMatchCallData_085D7AA0
+_08196948: .4byte sMatchCallBadgeFlags
 _0819694C:
 	adds r5, #2
 	adds r4, #1
