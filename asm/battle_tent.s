@@ -20,7 +20,7 @@ CallVerdanturfTentFunction:
 CallVerdanturfTentFunction_ReturnTail:
 	bx r0
 	.align 2, 0
-_081B966C: .4byte gPartyMenuData_085E18F8 + 0x74
+_081B966C: .4byte sVerdanturfTentFuncs
 _081B9670: .4byte gSpecialVar_0x8004
 	thumb_func_end CallVerdanturfTentFunction_ReturnTail
 

@@ -479,8 +479,8 @@ sSpriteTemplate_StatusIcons: @ 0x085E18C0
 	.4byte gBattleDebugStatTextJP_SpDefense_5CA37E
 	.4byte gBattleDebugStatTextJP_Speed_5CA383
 	@ pret/pokeemerald-jp direct xref for 0x085E18F8: party_menu.s: IsMoveHm, ItemIdToBattleMoveId
-	.globl gPartyMenuData_085E18F8
-gPartyMenuData_085E18F8: @ 0x085E18F8
+	.globl sTMHMMoves
+sTMHMMoves: @ 0x085E18F8
 	@ analyzed canonical ROM range 0x085E18F8-0x085E196B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x74 entries=58

@@ -1,3 +1,5 @@
+	.globl sVerdanturfTentFuncs
+sVerdanturfTentFuncs: @ 0x085E196C
 	.4byte InitVerdanturfTentChallenge
 	.4byte GetVerdanturfTentPrize
 	.4byte SetVerdanturfTentPrize

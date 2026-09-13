@@ -13696,7 +13696,7 @@ ItemIdToBattleMoveId:
 	bx lr
 	.align 2, 0
 _081B69C4: .4byte 0xFEDF0000
-_081B69C8: .4byte gPartyMenuData_085E18F8
+_081B69C8: .4byte sTMHMMoves
 	thumb_func_end ItemIdToBattleMoveId
 
 	thumb_func_start IsMoveHm
@@ -13717,7 +13717,7 @@ _081B69D6:
 	movs r0, #1
 	b _081B69F8
 	.align 2, 0
-_081B69E8: .4byte gPartyMenuData_085E18F8
+_081B69E8: .4byte sTMHMMoves
 _081B69EC:
 	adds r0, r1, #1
 	lsls r0, r0, #0x18
