@@ -69,8 +69,8 @@ gFieldSpecialsData_08592604: @ 0x08592604
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x30, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08592608: field_specials.s: ShowDeptStoreElevatorFloorSelect
-	.globl gFieldSpecialsData_08592608
-gFieldSpecialsData_08592608: @ 0x08592608
+	.globl sWindowTemplate_ElevatorFloor
+sWindowTemplate_ElevatorFloor: @ 0x08592608
 	@ analyzed canonical ROM range 0x08592608-0x0859260F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
@@ -94,31 +94,31 @@ sDeptStoreFloorNames: @ 0x08592610
 	.4byte gText_DeptStoreFloor11
 	.4byte gText_DeptStoreRooftop
 	@ pret/pokeemerald-jp direct xref for 0x08592650: field_specials.s: MoveElevatorWindowLights
-	.globl gFieldSpecialsData_08592650
-gFieldSpecialsData_08592650: @ 0x08592650
+	.globl sElevatorWindowTiles_Ascending
+sElevatorWindowTiles_Ascending: @ 0x08592650
 	@ analyzed canonical ROM range 0x08592650-0x08592661
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x12 entries=9
 	.2byte 0x0329, 0x032A, 0x032B, 0x0331, 0x0332, 0x0333, 0x0339, 0x033A
 	.2byte 0x033B
 	@ pret/pokeemerald-jp direct xref for 0x08592662: field_specials.s: MoveElevatorWindowLights
-	.globl gFieldSpecialsData_08592662
-gFieldSpecialsData_08592662: @ 0x08592662
+	.globl sElevatorWindowTiles_Descending
+sElevatorWindowTiles_Descending: @ 0x08592662
 	@ analyzed canonical ROM range 0x08592662-0x08592673
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x12 entries=9
 	.2byte 0x0329, 0x032B, 0x032A, 0x0331, 0x0333, 0x0332, 0x0339, 0x033B
 	.2byte 0x033A
 	@ pret/pokeemerald-jp direct xref for 0x08592674: field_specials.s: ShakeScreenInElevator
-	.globl gFieldSpecialsData_08592674
-gFieldSpecialsData_08592674: @ 0x08592674
+	.globl sElevatorTripLength
+sElevatorTripLength: @ 0x08592674
 	@ analyzed canonical ROM range 0x08592674-0x0859267C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x9 bytes=9
 	.byte 0x08, 0x10, 0x18, 0x20, 0x26, 0x2E, 0x34, 0x38, 0x39
 	@ pret/pokeemerald-jp direct xref for 0x0859267D: field_specials.s: FieldSpecial_MoveElevatorWindowLights
-	.globl gFieldSpecialsData_0859267D
-gFieldSpecialsData_0859267D: @ 0x0859267D
+	.globl sElevatorLightCycles
+sElevatorLightCycles: @ 0x0859267D
 	@ analyzed canonical ROM range 0x0859267D-0x08592685
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x9 bytes=9
@@ -173,8 +173,8 @@ gFrontierManiacStreakThresholds: @ 0x08592724
 	.2byte 0x3815, 0x2315, 0xFFFF, 0xFFFF, 0x0402, 0x1507, 0x1507, 0x1C0E
 	.2byte 0x700D, 0x3807
 	@ pret/pokeemerald-jp direct xref for 0x08592738: field_specials.s: BufferBattleTowerElevatorFloors
-	.globl gFieldSpecialsData_08592738
-gFieldSpecialsData_08592738: @ 0x08592738
+	.globl sBattleTowerStreakThresholds
+sBattleTowerStreakThresholds: @ 0x08592738
 	@ analyzed canonical ROM range 0x08592738-0x0859274B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x14 entries=10

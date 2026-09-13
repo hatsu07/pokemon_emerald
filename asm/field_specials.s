@@ -4026,7 +4026,7 @@ _08139B42:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139B64: .4byte gFieldSpecialsData_08592674
+_08139B64: .4byte sElevatorTripLength
 	thumb_func_end ShakeScreenInElevator
 
 	thumb_func_start Task_MoveElevator
@@ -4128,7 +4128,7 @@ ShowDeptStoreElevatorFloorSelect:
 	bx r0
 	.align 2, 0
 _08139C38: .4byte sTutorMoveAndElevatorWindowId
-_08139C3C: .4byte gFieldSpecialsData_08592608
+_08139C3C: .4byte sWindowTemplate_ElevatorFloor
 _08139C40: .4byte gText_ElevatorNowOn
 _08139C44: .4byte sDeptStoreFloorNames
 _08139C48: .4byte gSpecialVar_0x8005
@@ -4189,7 +4189,7 @@ _08139CA8:
 	.align 2, 0
 _08139CB0: .4byte MoveElevatorWindowLights
 _08139CB4: .4byte gTasks
-_08139CB8: .4byte gFieldSpecialsData_0859267D
+_08139CB8: .4byte sElevatorLightCycles
 	thumb_func_end FieldSpecial_MoveElevatorWindowLights
 
 	thumb_func_start MoveElevatorWindowLights
@@ -4264,7 +4264,7 @@ _08139D06:
 	b _08139D9E
 	.align 2, 0
 _08139D44: .4byte sTaskWork1
-_08139D48: .4byte gFieldSpecialsData_08592650
+_08139D48: .4byte sElevatorWindowTiles_Ascending
 _08139D4C:
 	movs r1, #0
 	ldr r0, _08139DD0
@@ -4332,7 +4332,7 @@ _08139DB8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139DD0: .4byte gFieldSpecialsData_08592662
+_08139DD0: .4byte sElevatorWindowTiles_Descending
 	thumb_func_end MoveElevatorWindowLights
 
 	thumb_func_start BufferVarsForIVRater
@@ -4784,7 +4784,7 @@ _0813A14C:
 	.align 2, 0
 _0813A154: .4byte gSpecialVar_0x8005
 _0813A158: .4byte gSpecialVar_0x8006
-_0813A15C: .4byte gFieldSpecialsData_08592738
+_0813A15C: .4byte sBattleTowerStreakThresholds
 _0813A160: .4byte gSaveBlock2Ptr
 	thumb_func_end BufferBattleTowerElevatorFloors
 
