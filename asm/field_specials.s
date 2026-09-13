@@ -5133,7 +5133,7 @@ _0813A414: .4byte sScrollableMultichoice_ScrollOffset
 _0813A418: .4byte sScrollableMultichoice_ItemSpriteId
 _0813A41C: .4byte sScrollableMultichoice_ListMenuItem
 _0813A420: .4byte sFrontierExchangeCorner_NeverRead
-_0813A424: .4byte gFieldSpecialsData_0859274C
+_0813A424: .4byte sScrollableMultichoiceOptions
 _0813A428: .4byte gSpecialVar_0x8004
 _0813A42C: .4byte sSaveAndFrontendWork1
 _0813A430: .4byte ScrollableMultichoice_ProcessInput
@@ -6505,7 +6505,7 @@ _0813AEC8:
 	.align 2, 0
 _0813AED8: .4byte Task_ScrollableMultichoice_WaitReturnToList
 _0813AEDC: .4byte gTasks
-_0813AEE0: .4byte gFieldSpecialsData_0859274C
+_0813AEE0: .4byte sScrollableMultichoiceOptions
 _0813AEE4: .4byte gSpecialVar_0x8004
 _0813AEE8: .4byte gText_SelectorArrow
 	thumb_func_end ScrollableMultichoice_RedrawPersistentMenu

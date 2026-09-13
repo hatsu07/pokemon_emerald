@@ -181,8 +181,8 @@ sBattleTowerStreakThresholds: @ 0x08592738
 	.2byte 0x0007, 0x000E, 0x0015, 0x001C, 0x0023, 0x0031, 0x003F, 0x004D
 	.2byte 0x005B, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0859274C: field_specials.s: Task_ShowScrollableMultichoice, ScrollableMultichoice_RedrawPersistentMenu
-	.globl gFieldSpecialsData_0859274C
-gFieldSpecialsData_0859274C: @ 0x0859274C
+	.globl sScrollableMultichoiceOptions
+sScrollableMultichoiceOptions: @ 0x0859274C
 	@ analyzed canonical ROM range 0x0859274C-0x08592A8B
 	@ pointer/nullable table
 	.4byte gText_Exit @ +0x0
