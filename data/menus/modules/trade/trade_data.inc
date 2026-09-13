@@ -3860,30 +3860,36 @@ sTradeMonSpriteCoords: @ 0x08300A1C
 	.2byte 0x0501, 0x0508, 0x0A01, 0x0A08, 0x0F01, 0x0F08, 0x0510, 0x0517
 	.2byte 0x0A10, 0x0A17, 0x0F10, 0x0F17, 0x1217
 	@ pret/pokeemerald-jp direct xref for 0x08300A36: trade.s: PrintPartyLevelsAndGenders
-	.globl gTradeData_08300A36
-gTradeData_08300A36: @ 0x08300A36
+	.globl sTradeMonLevelCoords
+sTradeMonLevelCoords: @ 0x08300A36
 	@ analyzed canonical ROM range 0x08300A36-0x08300A4D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0405, 0x040C, 0x0905, 0x090C, 0x0E05, 0x0E0C, 0x0414, 0x041B
 	.2byte 0x0914, 0x091B, 0x0E14, 0x0E1B
 	@ pret/pokeemerald-jp direct xref for 0x08300A4E: trade.s: PrintPartyLevelsAndGenders
-	.globl gTradeData_08300A4E
-gTradeData_08300A4E: @ 0x08300A4E
+	.globl sTradeMonBoxCoords
+sTradeMonBoxCoords: @ 0x08300A4E
 	@ analyzed canonical ROM range 0x08300A4E-0x08300A89
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x3C entries=30
 	.2byte 0x0301, 0x0308, 0x0801, 0x0808, 0x0D01, 0x0D08, 0x0310, 0x0317
-	.2byte 0x0810, 0x0817, 0x0D10, 0x0D17, 0x0E00, 0x1D0F, 0x0503, 0x0703
+	.2byte 0x0810, 0x0817, 0x0D10, 0x0D17
+
+sTradeUnusedCoords: @ 0x08300A66
+	.2byte 0x0E00, 0x1D0F, 0x0503, 0x0703
 	.2byte 0x0512, 0x0712, 0x0708, 0x0C16, 0x0708, 0x0C16, 0x0706, 0x0C18
 	.2byte 0x0706, 0x0C18, 0x0708, 0x0C16, 0x0707, 0x0C17
 	@ pret/pokeemerald-jp direct xref for 0x08300A8A: trade.s: BufferMovesString
-	.globl gTradeData_08300A8A
-gTradeData_08300A8A: @ 0x08300A8A
+	.globl sTradeText_EmptyString
+sTradeText_EmptyString: @ 0x08300A8A
 	@ analyzed canonical ROM range 0x08300A8A-0x08300A94
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xB bytes=11
-	.byte 0xFF, 0xFC, 0x01, 0x01, 0xFC, 0x02, 0x00, 0xFC, 0x03, 0x02, 0xFF
+	.byte 0xFF
+
+sTradeText_UnusedTextFormat: @ 0x08300A8B
+	.byte 0xFC, 0x01, 0x01, 0xFC, 0x02, 0x00, 0xFC, 0x03, 0x02, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x08300A95: daycare.s: AppendGenderSymbol
 .elseif .L__inc_fragment_select_826ea214a185 == 2
 	@ asm/trade.s:5088 GetMonNicknameWidth

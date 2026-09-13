@@ -5219,7 +5219,7 @@ _080795FA:
 	bls _080795E0
 	b _0807962C
 	.align 2, 0
-_08079610: .4byte gTradeData_08300A8A
+_08079610: .4byte sTradeText_EmptyString
 _08079614: .4byte gMoveNames
 _08079618: .4byte sText_NewLine
 _0807961C:
@@ -5238,7 +5238,7 @@ _0807962C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807963C: .4byte gTradeData_08300A8A
+_0807963C: .4byte sTradeText_EmptyString
 _08079640: .4byte sText_FourQuestionMarks
 	thumb_func_end BufferMovesString
 
@@ -5579,8 +5579,8 @@ _080798CC:
 	bx r0
 	.align 2, 0
 _080798D4: .4byte sTradeMenu
-_080798D8: .4byte gTradeData_08300A36
-_080798DC: .4byte gTradeData_08300A4E
+_080798D8: .4byte sTradeMonLevelCoords
+_080798DC: .4byte sTradeMonBoxCoords
 	thumb_func_end PrintPartyLevelsAndGenders
 
 	thumb_func_start ShowTradePartyMonIcons
