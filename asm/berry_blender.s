@@ -8909,7 +8909,7 @@ _08083820:
 	bx r0
 	.align 2, 0
 _080838A4: .4byte gBerryBlenderData_0830FC60
-_080838A8: .4byte 0x0203A840
+_080838A8: .4byte gRecordsWindowId
 _080838AC: .4byte sText_BlenderMaxSpeedRecord
 _080838B0: .4byte sText_234Players
 _080838B4: .4byte 0x03005AEC

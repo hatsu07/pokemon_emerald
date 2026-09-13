@@ -666,7 +666,7 @@ _081A1B38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1B78: .4byte sFrontierRecordsWindowId
+_081A1B78: .4byte gRecordsWindowId
 _081A1B7C: .4byte 0x0000270F
 _081A1B80: .4byte gStringVar1
 _081A1B84: .4byte gStringVar4
@@ -846,7 +846,7 @@ ShowTowerResultsWindow: @ 0x081A1C9C
 	bl StringExpandPlaceholders
 	b _081A1D14
 	.align 2, 0
-_081A1CCC: .4byte sFrontierRecordsWindowId
+_081A1CCC: .4byte gRecordsWindowId
 _081A1CD0: .4byte gFrontierUtilData_085DD2A0
 _081A1CD4: .4byte gStringVar4
 _081A1CD8: .4byte gText_SingleBattleRoomResults
@@ -957,7 +957,7 @@ _081A1D56:
 	.align 2, 0
 _081A1DC4: .4byte gStringVar4
 _081A1DC8: .4byte gText_FrontierTowerMultiLinkResultsTitle
-_081A1DCC: .4byte sFrontierRecordsWindowId
+_081A1DCC: .4byte gRecordsWindowId
 _081A1DD0: .4byte gText_Lv502
 _081A1DD4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
@@ -1056,7 +1056,7 @@ PrintTwoStrings: @ 0x081A1E0C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1E94: .4byte sFrontierRecordsWindowId
+_081A1E94: .4byte gRecordsWindowId
 _081A1E98: .4byte gStringVar1
 _081A1E9C: .4byte gStringVar4
 	thumb_func_end PrintTwoStrings
@@ -1164,7 +1164,7 @@ ShowDomeResultsWindow: @ 0x081A1F30
 	bl StringExpandPlaceholders
 	b _081A1F80
 	.align 2, 0
-_081A1F68: .4byte sFrontierRecordsWindowId
+_081A1F68: .4byte gRecordsWindowId
 _081A1F6C: .4byte gFrontierUtilData_085DD2A8
 _081A1F70: .4byte gStringVar4
 _081A1F74: .4byte gText_FrontierDomeSingleResultsTitle
@@ -1302,7 +1302,7 @@ _081A1FC4:
 	.align 2, 0
 _081A2094: .4byte gStringVar4
 _081A2098: .4byte gText_FrontierDomeDoubleResultsTitle
-_081A209C: .4byte sFrontierRecordsWindowId
+_081A209C: .4byte gRecordsWindowId
 _081A20A0: .4byte gText_Lv502
 _081A20A4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A20A8: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
@@ -1382,7 +1382,7 @@ _081A2114:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2154: .4byte sFrontierRecordsWindowId
+_081A2154: .4byte gRecordsWindowId
 _081A2158: .4byte 0x0000270F
 _081A215C: .4byte gStringVar1
 _081A2160: .4byte gStringVar4
@@ -1538,7 +1538,7 @@ ShowPalaceResultsWindow: @ 0x081A2250
 	bl StringExpandPlaceholders
 	b _081A2298
 	.align 2, 0
-_081A2280: .4byte sFrontierRecordsWindowId
+_081A2280: .4byte gRecordsWindowId
 _081A2284: .4byte gFrontierUtilData_085DD2B0
 _081A2288: .4byte gStringVar4
 _081A228C: .4byte gText_FrontierPalaceSingleResultsTitle
@@ -1628,7 +1628,7 @@ _081A22DA:
 	.align 2, 0
 _081A2348: .4byte gStringVar4
 _081A234C: .4byte gText_FrontierPalaceDoubleResultsTitle
-_081A2350: .4byte sFrontierRecordsWindowId
+_081A2350: .4byte gRecordsWindowId
 _081A2354: .4byte gText_Lv502
 _081A2358: .4byte gText_FrontierOpenLevelResultsLabel
 _081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
@@ -1724,7 +1724,7 @@ PikePrintCleared: @ 0x081A238C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2414: .4byte sFrontierRecordsWindowId
+_081A2414: .4byte gRecordsWindowId
 _081A2418: .4byte gStringVar1
 _081A241C: .4byte gStringVar4
 	thumb_func_end PikePrintCleared
@@ -1922,7 +1922,7 @@ _081A24FE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A25BC: .4byte sFrontierRecordsWindowId
+_081A25BC: .4byte gRecordsWindowId
 _081A25C0: .4byte gFrontierUtilData_085DD2B8
 _081A25C4: .4byte gStringVar4
 _081A25C8: .4byte gText_FrontierPikeResultsTitle
@@ -2007,7 +2007,7 @@ _081A2640:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2684: .4byte sFrontierRecordsWindowId
+_081A2684: .4byte gRecordsWindowId
 _081A2688: .4byte 0x0000270F
 _081A268C: .4byte gStringVar1
 _081A2690: .4byte gStringVar4
@@ -2208,7 +2208,7 @@ _081A277A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2828: .4byte sFrontierRecordsWindowId
+_081A2828: .4byte gRecordsWindowId
 _081A282C: .4byte gFrontierUtilData_085DD2C0
 _081A2830: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
 _081A2834: .4byte gStringVar4
@@ -2313,7 +2313,7 @@ _081A2892:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A290C: .4byte sFrontierRecordsWindowId
+_081A290C: .4byte gRecordsWindowId
 _081A2910: .4byte 0x0000270F
 _081A2914: .4byte gStringVar1
 _081A2918: .4byte gStringVar4
@@ -2524,7 +2524,7 @@ ShowFactoryResultsWindow: @ 0x081A2A78
 	bl StringExpandPlaceholders
 	b _081A2AC0
 	.align 2, 0
-_081A2AA8: .4byte sFrontierRecordsWindowId
+_081A2AA8: .4byte gRecordsWindowId
 _081A2AAC: .4byte gFrontierUtilData_085DD2C8
 _081A2AB0: .4byte gStringVar4
 _081A2AB4: .4byte gText_FrontierFactorySingleResultsTitle
@@ -2622,7 +2622,7 @@ _081A2B14:
 	.align 2, 0
 _081A2B80: .4byte gStringVar4
 _081A2B84: .4byte gText_FrontierFactoryDoubleResultsTitle
-_081A2B88: .4byte sFrontierRecordsWindowId
+_081A2B88: .4byte gRecordsWindowId
 _081A2B8C: .4byte gText_Lv502
 _081A2B90: .4byte gText_RentalSwap
 _081A2B94: .4byte gText_FrontierOpenLevelResultsLabel
@@ -2696,7 +2696,7 @@ _081A2BE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2C24: .4byte sFrontierRecordsWindowId
+_081A2C24: .4byte gRecordsWindowId
 _081A2C28: .4byte 0x0000270F
 _081A2C2C: .4byte gStringVar1
 _081A2C30: .4byte gStringVar4
@@ -2898,7 +2898,7 @@ _081A2D64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2DC8: .4byte sFrontierRecordsWindowId
+_081A2DC8: .4byte gRecordsWindowId
 _081A2DCC: .4byte gFrontierUtilData_085DD2D0
 _081A2DD0: .4byte gStringVar4
 _081A2DD4: .4byte gText_FrontierPyramidResultsTitle
@@ -3077,7 +3077,7 @@ _081A2EF2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2F54: .4byte sFrontierRecordsWindowId
+_081A2F54: .4byte gRecordsWindowId
 _081A2F58: .4byte gFrontierUtilData_085DD2D8
 _081A2F5C: .4byte gStringVar4
 _081A2F60: .4byte gText_LinkContestResults
@@ -5521,7 +5521,7 @@ _081A42CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A42DC: .4byte sFrontierRecordsWindowId
+_081A42DC: .4byte gRecordsWindowId
 _081A42E0: .4byte gFrontierUtilData_085DD564
 _081A42E4: .4byte 0x0000270F
 _081A42E8: .4byte gStringVar2
@@ -5646,7 +5646,7 @@ _081A43D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A43E0: .4byte sFrontierRecordsWindowId
+_081A43E0: .4byte gRecordsWindowId
 _081A43E4: .4byte gFrontierUtilData_085DD564
 _081A43E8: .4byte 0x0000270F
 _081A43EC: .4byte gStringVar2
@@ -5963,7 +5963,7 @@ _081A4636:
 _081A464C: .4byte gStringVar1
 _081A4650: .4byte gFrontierUtilData_085DD4A4
 _081A4654: .4byte gStringVar4
-_081A4658: .4byte sFrontierRecordsWindowId
+_081A4658: .4byte gRecordsWindowId
 _081A465C: .4byte gFrontierUtilData_085DD504
 _081A4660: .4byte 0x03005AF0
 _081A4664: .4byte 0x00000EE8
@@ -6022,7 +6022,7 @@ ShowRankingHallRecordsWindow: @ 0x081A469C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A46D8: .4byte sFrontierRecordsWindowId
+_081A46D8: .4byte gRecordsWindowId
 _081A46DC: .4byte gFrontierUtilData_085DD2E0
 _081A46E0: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowRankingHallRecordsWindow
@@ -6045,7 +6045,7 @@ ScrollRankingHallRecordsWindow: @ 0x081A46E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A4708: .4byte sFrontierRecordsWindowId
+_081A4708: .4byte gRecordsWindowId
 _081A470C: .4byte gSpecialVar_0x8005
 	thumb_func_end ScrollRankingHallRecordsWindow
 

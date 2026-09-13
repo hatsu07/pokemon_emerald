@@ -518,7 +518,7 @@ _0813C370: .4byte gStringVar2
 _0813C374: .4byte gStringVar3
 _0813C378: .4byte gStringVar4
 _0813C37C: .4byte gText_TotalRecordWLD
-_0813C380: .4byte sFrontierRecordsWindowId
+_0813C380: .4byte gRecordsWindowId
 	thumb_func_end PrintLinkBattleWinsLossesDraws
 
 	thumb_func_start PrintLinkBattleRecord
@@ -580,7 +580,7 @@ PrintLinkBattleRecord: @ 0x0813C384
 	bl AddTextPrinterParameterized
 	b _0813C49A
 	.align 2, 0
-_0813C3FC: .4byte sFrontierRecordsWindowId
+_0813C3FC: .4byte gRecordsWindowId
 _0813C400: .4byte sText_DashesNoPlayer
 _0813C404: .4byte sText_DashesNoScore
 _0813C408:
@@ -657,7 +657,7 @@ _0813C49A:
 	bx r0
 	.align 2, 0
 _0813C4A8: .4byte gStringVar1
-_0813C4AC: .4byte sFrontierRecordsWindowId
+_0813C4AC: .4byte gRecordsWindowId
 	thumb_func_end PrintLinkBattleRecord
 
 	thumb_func_start ShowLinkBattleRecords
@@ -741,7 +741,7 @@ _0813C52A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C560: .4byte sFrontierRecordsWindowId
+_0813C560: .4byte gRecordsWindowId
 _0813C564: .4byte sLinkBattleRecordsWindow
 _0813C568: .4byte gStringVar4
 _0813C56C: .4byte gText_PlayersBattleResults
@@ -763,7 +763,7 @@ RemoveRecordsWindow: @ 0x0813C57C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C594: .4byte sFrontierRecordsWindowId
+_0813C594: .4byte gRecordsWindowId
 	thumb_func_end RemoveRecordsWindow
 
 	thumb_func_start Task_TrainerHillWaitForPaletteFade
