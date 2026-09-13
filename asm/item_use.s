@@ -98,7 +98,7 @@ _080FD96E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD974: .4byte 0x02039DC0
+_080FD974: .4byte sItemUseOnFieldCallback
 	thumb_func_end SetUpItemUseOnFieldCallback
 
 	thumb_func_start MapPostLoadHook_UseItem
@@ -133,7 +133,7 @@ _080FD9AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FD9B4: .4byte 0x02039DC0
+_080FD9B4: .4byte sItemUseOnFieldCallback
 	thumb_func_end Task_CallItemUseOnFieldCallback
 
 	thumb_func_start DisplayCannotUseItemMessage
@@ -379,7 +379,7 @@ _080FDB74:
 	bl SetUpItemUseOnFieldCallback
 	b _080FDBA4
 	.align 2, 0
-_080FDB94: .4byte 0x02039DC0
+_080FDB94: .4byte sItemUseOnFieldCallback
 _080FDB98: .4byte ItemUseOnFieldCB_Bike
 _080FDB9C:
 	ldrb r1, [r6, #6]
@@ -511,7 +511,7 @@ ItemUseOutOfBattle_Rod: @ 0x080FDC7C
 	bl SetUpItemUseOnFieldCallback
 	b _080FDCB2
 	.align 2, 0
-_080FDC98: .4byte 0x02039DC0
+_080FDC98: .4byte sItemUseOnFieldCallback
 _080FDC9C: .4byte ItemUseOnFieldCB_Rod
 _080FDCA0:
 	ldr r0, _080FDCB8
@@ -568,7 +568,7 @@ ItemUseOutOfBattle_Itemfinder: @ 0x080FDCE4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FDD04: .4byte 0x02039DC0
+_080FDD04: .4byte sItemUseOnFieldCallback
 _080FDD08: .4byte ItemUseOnFieldCB_Itemfinder
 	thumb_func_end ItemUseOutOfBattle_Itemfinder
 
@@ -1712,7 +1712,7 @@ ItemUseOutOfBattle_Berry: @ 0x080FE564
 	bl Task_FadeAndCloseBagMenu
 	b _080FE5BC
 	.align 2, 0
-_080FE594: .4byte 0x02039DC0
+_080FE594: .4byte sItemUseOnFieldCallback
 _080FE598: .4byte ItemUseOnFieldCB_Berry
 _080FE59C: .4byte 0x03005B0C
 _080FE5A0: .4byte MapPostLoadHook_UseItem
@@ -1771,7 +1771,7 @@ ItemUseOutOfBattle_WailmerPail: @ 0x080FE5F8
 	ldr r0, _080FE618
 	b _080FE62C
 	.align 2, 0
-_080FE614: .4byte 0x02039DC0
+_080FE614: .4byte sItemUseOnFieldCallback
 _080FE618: .4byte ItemUseOnFieldCB_WailmerPailSudowoodo
 _080FE61C:
 	bl TryToWaterBerryTree
@@ -1787,7 +1787,7 @@ _080FE62C:
 	bl SetUpItemUseOnFieldCallback
 	b _080FE652
 	.align 2, 0
-_080FE638: .4byte 0x02039DC0
+_080FE638: .4byte sItemUseOnFieldCallback
 _080FE63C: .4byte ItemUseOnFieldCB_WailmerPailBerry
 _080FE640:
 	ldr r0, _080FE658
@@ -2480,7 +2480,7 @@ ItemUseOutOfBattle_EscapeRope: @ 0x080FEB84
 	bl SetUpItemUseOnFieldCallback
 	b _080FEBBE
 	.align 2, 0
-_080FEBA4: .4byte 0x02039DC0
+_080FEBA4: .4byte sItemUseOnFieldCallback
 _080FEBA8: .4byte re_escape_rope
 _080FEBAC:
 	ldr r0, _080FEBC4
