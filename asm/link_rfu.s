@@ -5450,7 +5450,7 @@ _0800E230: .4byte .LTask_ParentSearchForChildren_JumpTable
 	strh r2, [r0, #0xa]
 	b .LTask_ParentSearchForChildren_Case1_3_5_6_7_8_9_10_11_12_13_14_15_16_17
 	.align 2, 0
-_0800E29C: .4byte 0x020227E4
+_0800E29C: .4byte sRfuLinkManagerWork
 _0800E2A0: .4byte 0x030050A0
 _0800E2A4: .4byte 0x03005B60
 .LTask_ParentSearchForChildren_Case2:
@@ -5801,7 +5801,7 @@ _0800E556:
 _0800E564: .4byte 0x000008F6
 _0800E568: .4byte 0x000008F7
 _0800E56C: .4byte 0x03005B60
-_0800E570: .4byte 0x020227FC
+_0800E570: .4byte sRfuChildRecvBuffers
 _0800E574: .4byte Task_PlayerExchange
 	thumb_func_end Task_ChildSearchForParent
 
@@ -5951,7 +5951,7 @@ _0800E65C: .4byte .LTask_UnionRoomListen_JumpTable
 	strh r2, [r0, #0xa]
 	b .LTask_UnionRoomListen_Case1_2_3_4_5_6_7_8_9_10_11_12_15_18
 	.align 2, 0
-_0800E6C8: .4byte 0x020227E4
+_0800E6C8: .4byte sRfuLinkManagerWork
 _0800E6CC: .4byte 0x030050A0
 _0800E6D0: .4byte 0x03005B60
 .LTask_UnionRoomListen_Case17:
@@ -6147,7 +6147,7 @@ _0800E868: .4byte 0x03007610
 _0800E86C: .4byte 0x000008F6
 _0800E870: .4byte 0x00000988
 _0800E874: .4byte 0x000008F7
-_0800E878: .4byte 0x020227FC
+_0800E878: .4byte sRfuChildRecvBuffers
 	thumb_func_end MSCCallback_Child
 
 	thumb_func_start MSCCallback_Parent
@@ -6836,7 +6836,7 @@ _0800ED84: .4byte 0x00000993
 _0800ED88: .4byte 0x030041E0
 _0800ED8C: .4byte 0x0000099A
 _0800ED90: .4byte 0x00000994
-_0800ED94: .4byte 0x020227FC
+_0800ED94: .4byte sRfuChildRecvBuffers
 _0800ED98: .4byte 0x000009A6
 _0800ED9C: .4byte 0x000009A2
 _0800EDA0:
@@ -7002,7 +7002,7 @@ _0800EEE8: .4byte 0x03005A36
 _0800EEEC: .4byte 0x03003130
 _0800EEF0: .4byte 0x0000099D
 _0800EEF4: .4byte 0x00000991
-_0800EEF8: .4byte 0x020227FC
+_0800EEF8: .4byte sRfuChildRecvBuffers
 _0800EEFC: .4byte 0x00000992
 _0800EF00: .4byte Task_PlayerExchangeUpdate
 _0800EF04:
@@ -8441,7 +8441,7 @@ _0800F9B4: .4byte 0x00000755
 _0800F9B8: .4byte sASCII_RfuSizeAssertion
 _0800F9BC: .4byte 0x030050A0
 _0800F9C0: .4byte 0x030031B0
-_0800F9C4: .4byte 0x020227FC
+_0800F9C4: .4byte sRfuChildRecvBuffers
 _0800F9C8:
 	adds r0, r6, #0
 	movs r1, #0xc
@@ -8713,7 +8713,7 @@ _0800FBD4: .4byte 0x030031B0
 _0800FBD8: .4byte 0xFFFF8900
 _0800FBDC: .4byte 0x03003130
 _0800FBE0: .4byte sAllBlocksReceived
-_0800FBE4: .4byte 0x020227FC
+_0800FBE4: .4byte sRfuChildRecvBuffers
 _0800FBE8:
 	movs r0, #0
 	mov r4, sb
@@ -12354,7 +12354,7 @@ InitializeRfuLinkManager_LinkLeader: @ 0x080116FC
 	.align 2, 0
 _08011734: .4byte 0x030050A0
 _08011738: .4byte LinkManagerCB_Parent
-_0801173C: .4byte 0x020227E4
+_0801173C: .4byte sRfuLinkManagerWork
 _08011740: .4byte sRfuReqConfigTemplate
 _08011744: .4byte sAvailSlots
 	thumb_func_end InitializeRfuLinkManager_LinkLeader
@@ -12411,7 +12411,7 @@ InitializeRfuLinkManager_EnterUnionRoom: @ 0x08011770
 	.align 2, 0
 _080117B0: .4byte 0x030050A0
 _080117B4: .4byte LinkManagerCB_UnionRoom
-_080117B8: .4byte 0x020227E4
+_080117B8: .4byte sRfuLinkManagerWork
 _080117BC: .4byte sRfuReqConfigTemplate
 _080117C0: .4byte Task_UnionRoomListen
 	thumb_func_end InitializeRfuLinkManager_EnterUnionRoom
