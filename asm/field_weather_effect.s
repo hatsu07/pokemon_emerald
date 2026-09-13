@@ -951,10 +951,10 @@ _080AC3C0:
 _080AC464: .4byte 0x169
 _080AC468: .4byte 0x41C64E6D
 _080AC46C: .4byte 0x3039
-_080AC470: .4byte gFieldWeatherEffectData_0852A8E8
+_080AC470: .4byte sFieldWeatherRainSpriteFallingDurations
 _080AC474: .4byte gWeatherPtr
 _080AC478: .4byte 0x000006DC
-_080AC47C: .4byte gFieldWeatherEffectData_0852A8E0
+_080AC47C: .4byte sFieldWeatherRainSpriteMovement
 	thumb_func_end StartRainSpriteFall
 
 	thumb_func_start UpdateRainSprite
@@ -1018,7 +1018,7 @@ UpdateRainSprite:
 	ands r1, r2
 	b _080AC50A
 	.align 2, 0
-_080AC4F4: .4byte gFieldWeatherEffectData_0852A8E0
+_080AC4F4: .4byte sFieldWeatherRainSpriteMovement
 _080AC4F8: .4byte gWeatherPtr
 _080AC4FC: .4byte 0x000006DC
 _080AC500:
@@ -1184,7 +1184,7 @@ _080AC630:
 	movs r0, #0
 	b _080AC658
 	.align 2, 0
-_080AC634: .4byte gFieldWeatherEffectData_0852A8E8
+_080AC634: .4byte sFieldWeatherRainSpriteFallingDurations
 _080AC638: .4byte gWeatherPtr
 _080AC63C: .4byte 0x000006DC
 _080AC640: .4byte 0x0000FFFF
@@ -1310,8 +1310,8 @@ _080AC6F2:
 	.align 2, 0
 _080AC720: .4byte gWeatherPtr
 _080AC724: .4byte 0x000006DA
-_080AC728: .4byte gFieldWeatherEffectData_0852A8C8
-_080AC72C: .4byte gFieldWeatherEffectData_0852A82C
+_080AC728: .4byte sFieldWeatherRainSpriteTemplate
+_080AC72C: .4byte sFieldWeatherRainSpriteCoords
 _080AC730: .4byte gSprites
 _080AC734: .4byte 0x257
 _080AC738: .4byte 0xFFFFFDA8

@@ -18,8 +18,8 @@ sFieldWeatherCloudSpriteTemplate: @ 0x0852A814
 	@ analyzed canonical ROM range 0x0852A814-0x0852A82B
 	rodata_sprite_template 0x1200, 0x1201, 0x0852A800, 0x0852A810, 0, gDummySpriteAffineAnimTable, UpdateCloudSprite
 	@ pret/pokeemerald-jp direct xref for 0x0852A82C: field_weather_effect.s: CreateRainSprite
-	.globl gFieldWeatherEffectData_0852A82C
-gFieldWeatherEffectData_0852A82C: @ 0x0852A82C
+	.globl sFieldWeatherRainSpriteCoords
+sFieldWeatherRainSpriteCoords: @ 0x0852A82C
 	@ analyzed canonical ROM range 0x0852A82C-0x0852A8C7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x9C entries=78
@@ -34,26 +34,24 @@ gFieldWeatherEffectData_0852A82C: @ 0x0852A82C
 	.2byte 0x0008, 0x0003, 0x0010, 0x0003, 0x0018, 0x0004, 0xFFFF, 0x0000
 	.2byte 0xA894, 0x0852, 0xA89C, 0x0852, 0xA8AC, 0x0852
 	@ pret/pokeemerald-jp direct xref for 0x0852A8C8: field_weather_effect.s: CreateRainSprite
-	.globl gFieldWeatherEffectData_0852A8C8
-gFieldWeatherEffectData_0852A8C8: @ 0x0852A8C8
+	.globl sFieldWeatherRainSpriteTemplate
+sFieldWeatherRainSpriteTemplate: @ 0x0852A8C8
 	@ analyzed canonical ROM range 0x0852A8C8-0x0852A8DF
 	rodata_sprite_template 0x1206, 0x1200, 0x0852A88C, 0x0852A8BC, 0, gDummySpriteAffineAnimTable, UpdateRainSprite
 	@ pret/pokeemerald-jp direct xref for 0x0852A8E0: field_weather_effect.s: StartRainSpriteFall, UpdateRainSprite
-	.globl gFieldWeatherEffectData_0852A8E0
-gFieldWeatherEffectData_0852A8E0: @ 0x0852A8E0
+	.globl sFieldWeatherRainSpriteMovement
+sFieldWeatherRainSpriteMovement: @ 0x0852A8E0
 	@ analyzed canonical ROM range 0x0852A8E0-0x0852A8E7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x98, 0xFF, 0xD0, 0x00, 0x60, 0xFF, 0x40, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x0852A8E8: field_weather_effect.s: InitRainSpriteMovement, StartRainSpriteFall
-	.globl gFieldWeatherEffectData_0852A8E8
-gFieldWeatherEffectData_0852A8E8: @ 0x0852A8E8
+	.globl sFieldWeatherRainSpriteFallingDurations
+sFieldWeatherRainSpriteFallingDurations: @ 0x0852A8E8
 	@ analyzed canonical ROM range 0x0852A8E8-0x0852A8EF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0012, 0x0007, 0x000C, 0x000A
 	@ pret/pokeemerald-jp direct xref for 0x0852A8F0: field_weather_effect.s: LoadRainSpriteSheet
-	.globl gFieldWeatherEffectData_0852A8F0
-gFieldWeatherEffectData_0852A8F0: @ 0x0852A8F0
 	@ analyzed canonical ROM range 0x0852A8F0-0x0852A927
 	@ structured u16 table (semantic role inferred only to scalar width)
