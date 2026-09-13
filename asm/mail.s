@@ -270,7 +270,7 @@ _08121788:
 	bl SetBgTilemapBuffer
 	b _08121A44
 	.align 2, 0
-_081217BC: .4byte gMailData_0857AEB4
+_081217BC: .4byte sMailBgTemplates
 _081217C0: .4byte sMailRead
 _081217C4: .4byte 0x000010EC
 .LMailReadBuildGraphics_Case7:
@@ -279,7 +279,7 @@ _081217C4: .4byte 0x000010EC
 	bl DeactivateAllTextPrinters
 	b _08121A44
 	.align 2, 0
-_081217D4: .4byte gMailData_0857AEC0
+_081217D4: .4byte sMailWindowTemplates
 .LMailReadBuildGraphics_Case8:
 	ldr r2, _08121800
 	ldr r0, _08121804
@@ -300,7 +300,7 @@ _081217D4: .4byte gMailData_0857AEC0
 	bl decompress_and_copy_tile_data_to_vram
 	b _08121A44
 	.align 2, 0
-_08121800: .4byte gMailData_0857AEE4
+_08121800: .4byte sMailGraphics
 _08121804: .4byte sMailRead
 .LMailReadBuildGraphics_Case9:
 	bl free_temp_tile_data_buffers_if_possible
@@ -344,7 +344,7 @@ _08121814:
 	bl CopyToBgTilemapBuffer
 	b _08121A44
 	.align 2, 0
-_0812185C: .4byte gMailData_0857AEE4
+_0812185C: .4byte sMailGraphics
 _08121860: .4byte sMailRead
 .LMailReadBuildGraphics_Case11:
 	movs r0, #0
@@ -437,10 +437,10 @@ _08121860: .4byte sMailRead
 	b _08121A44
 	.align 2, 0
 _08121920: .4byte gPlttBufferUnfaded
-_08121924: .4byte gMailData_0857AEE4
+_08121924: .4byte sMailGraphics
 _08121928: .4byte sMailRead
 _0812192C: .4byte gPlttBufferFaded
-_08121930: .4byte gMailData_0857AEDC
+_08121930: .4byte sMailBgColors
 _08121934: .4byte gSaveBlock2Ptr
 .LMailReadBuildGraphics_Case13:
 	ldr r0, _0812194C
@@ -842,7 +842,7 @@ _08121C10:
 	bx r0
 	.align 2, 0
 _08121C58: .4byte sMailRead
-_08121C5C: .4byte gMailData_0857AED8
+_08121C5C: .4byte sMailTextColors
 	thumb_func_end PrintMailText
 
 	thumb_func_start VBlankCB_MailRead
