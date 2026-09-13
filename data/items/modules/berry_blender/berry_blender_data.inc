@@ -639,22 +639,22 @@ sJPText_BadTvReady: @ 0x0830FC03
 	@ src/berry_blender.c:919 berry_blender_line_919 (+2 aliases)
 	.string "すっぱい{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x0830FC29: berry_blender.s: Blender_PrintBlendingResults
-	.globl gBerryBlenderData_0830FC29
-gBerryBlenderData_0830FC29: @ 0x0830FC29
+	.globl sBerryBlenderResultsPlayerRowBaseY
+sBerryBlenderResultsPlayerRowBaseY: @ 0x0830FC29
 	@ analyzed canonical ROM range 0x0830FC29-0x0830FC2D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x06, 0x06, 0x06, 0x06, 0x05
 	@ pret/pokeemerald-jp direct xref for 0x0830FC2E: berry_blender.s: Blender_PrintBlendingResults
-	.globl gBerryBlenderData_0830FC2E
-gBerryBlenderData_0830FC2E: @ 0x0830FC2E
+	.globl sBerryBlenderResultsPlayerRowSpacing
+sBerryBlenderResultsPlayerRowSpacing: @ 0x0830FC2E
 	@ analyzed canonical ROM range 0x0830FC2E-0x0830FC32
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x03, 0x03, 0x03, 0x02, 0x02
 	@ pret/pokeemerald-jp direct xref for 0x0830FC33: berry_blender.s: Blender_PrintBlendingRanking
-	.globl gBerryBlenderData_0830FC33
-gBerryBlenderData_0830FC33: @ 0x0830FC33
+	.globl sBerryBlenderRankingPlayerRowSpacing
+sBerryBlenderRankingPlayerRowSpacing: @ 0x0830FC33
 	@ analyzed canonical ROM range 0x0830FC33-0x0830FC37
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5

@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x0830FC60: berry_blender.s: ShowBerryBlenderRecordWindow
-	.globl gBerryBlenderData_0830FC60
-gBerryBlenderData_0830FC60: @ 0x0830FC60
+	.globl sBerryBlenderRecordWindowTemplate
+sBerryBlenderRecordWindowTemplate: @ 0x0830FC60
 	@ analyzed canonical ROM range 0x0830FC60-0x0830FC67
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

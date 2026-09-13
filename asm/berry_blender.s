@@ -8014,10 +8014,10 @@ _0808302A:
 	.align 2, 0
 _08083154: .4byte sText_BlendingResults
 _08083158: .4byte sBerryBlender
-_0808315C: .4byte gBerryBlenderData_0830FC2E
+_0808315C: .4byte sBerryBlenderResultsPlayerRowSpacing
 _08083160: .4byte gText_BerryBlenderCommaSeparator
 _08083164: .4byte gLinkPlayers_Player0Name
-_08083168: .4byte gBerryBlenderData_0830FC29
+_08083168: .4byte sBerryBlenderResultsPlayerRowBaseY
 _0808316C: .4byte gText_BerryBlenderBerryNameSuffix
 _08083170: .4byte sText_MaximumSpeed
 _08083174: .4byte sText_RPM
@@ -8754,7 +8754,7 @@ _08083750: .4byte sBerryBlenderScoreSymbolsSpriteTemplate
 _08083754: .4byte sBerryBlender
 _08083758: .4byte gSprites
 _0808375C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_08083760: .4byte gBerryBlenderData_0830FC33
+_08083760: .4byte sBerryBlenderRankingPlayerRowSpacing
 _08083764: .4byte gText_BerryBlenderCommaSeparator
 _08083768: .4byte gLinkPlayers_Player0Name
 .LBlender_PrintBlendingRanking_Case4:
@@ -8908,7 +8908,7 @@ _08083820:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080838A4: .4byte gBerryBlenderData_0830FC60
+_080838A4: .4byte sBerryBlenderRecordWindowTemplate
 _080838A8: .4byte gRecordsWindowId
 _080838AC: .4byte sText_BlenderMaxSpeedRecord
 _080838B0: .4byte sText_234Players
