@@ -1539,7 +1539,7 @@ CreatePokeblockCaseSprite:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081364AC: .4byte gPokeblockSpokeblockData_08592150
+_081364AC: .4byte sPokeblockSpriteTemplate_Case
 	thumb_func_end CreatePokeblockCaseSprite
 
 	thumb_func_start SpriteCB_ShakePokeblockCase
@@ -1577,7 +1577,7 @@ _081364CE:
 	strh r5, [r4, #0x30]
 	b _08136520
 	.align 2, 0
-_081364F0: .4byte gPokeblockSpokeblockData_0859213C
+_081364F0: .4byte sPokeblockAffineAnims_CaseShake
 _081364F4:
 	ldrh r0, [r4, #0x30]
 	adds r0, #1
@@ -2419,7 +2419,7 @@ CreateTossPokeblockYesNoMenu:
 	bx r0
 	.align 2, 0
 _08136BE0: .4byte gPokeblockSpokeblockData_085921F4
-_08136BE4: .4byte gPokeblockSpokeblockData_085920F0
+_08136BE4: .4byte sPokeblockTossYesNoFuncTable
 	thumb_func_end CreateTossPokeblockYesNoMenu
 
 	thumb_func_start TossedPokeblockMessage
