@@ -830,42 +830,44 @@ gBattleStringJP_OUTOFSAFARIBALLS: @ STRINGID STRINGID_OUTOFSAFARIBALLS semantic 
 	.space 0x2e - (. - gBattleStringJP_OUTOFSAFARIBALLS)
 	.endif
 	@ Decoded text from ROM range: offset=0x5AADFB, size=0x11
+	.globl sText_OpponentMon1Appeared
+sText_OpponentMon1Appeared: @ 0x085AADFB
 	.string "あ！　{B_OPPONENT_MON1_NAME}が　とびだしてきた！\p{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085AAE0C: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AAE0C
-gBattleMessageData_085AAE0C: @ 0x085AAE0C
+	.globl sText_WildPkmnAppeared
+sText_WildPkmnAppeared: @ 0x085AAE0C
 	@ analyzed canonical ROM range 0x085AAE0C-0x085AAE21
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x16 bytes=22
 	.byte 0x01, 0xAB, 0x00, 0x24, 0x0E, 0x02, 0x19, 0xFE, 0xFD, 0x06, 0x37, 0x00, 0x14, 0x47, 0x41, 0x0C
 	.byte 0x13, 0x07, 0x10, 0xAB, 0xFB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AAE22: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AAE22
-gBattleMessageData_085AAE22: @ 0x085AAE22
+	.globl sText_LegendaryPkmnAppeared
+sText_LegendaryPkmnAppeared: @ 0x085AAE22
 	@ analyzed canonical ROM range 0x085AAE22-0x085AAE35
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x14 bytes=20
 	.byte 0x01, 0xAB, 0x00, 0x24, 0x0E, 0x02, 0x19, 0xFE, 0xFD, 0x06, 0x37, 0x00, 0x01, 0x27, 0x2C, 0x2A
 	.byte 0x10, 0xAB, 0xFB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AAE36: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AAE36
-gBattleMessageData_085AAE36: @ 0x085AAE36
+	.globl sText_WildPkmnAppearedPause
+sText_WildPkmnAppearedPause: @ 0x085AAE36
 	@ analyzed canonical ROM range 0x085AAE36-0x085AAE4D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x18 bytes=24
 	.byte 0x01, 0xAB, 0x00, 0x24, 0x0E, 0x02, 0x19, 0xFE, 0xFD, 0x06, 0x37, 0x00, 0x14, 0x47, 0x41, 0x0C
 	.byte 0x13, 0x07, 0x10, 0xAB, 0xFC, 0x08, 0x7F, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AAE4E: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AAE4E
-gBattleMessageData_085AAE4E: @ 0x085AAE4E
+	.globl sText_TwoWildPkmnAppeared
+sText_TwoWildPkmnAppeared: @ 0x085AAE4E
 	@ analyzed canonical ROM range 0x085AAE4E-0x085AAE67
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1A bytes=26
 	.byte 0x01, 0xAB, 0x00, 0x24, 0x0E, 0x02, 0x19, 0xFE, 0xFD, 0x06, 0x14, 0x00, 0xFD, 0x08, 0x37, 0x00
 	.byte 0x14, 0x47, 0x41, 0x0C, 0x13, 0x07, 0x10, 0xAB, 0xFB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AAE68: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AAE68
-gBattleMessageData_085AAE68: @ 0x085AAE68
+	.globl sText_Trainer1WantsToBattle
+sText_Trainer1WantsToBattle: @ 0x085AAE68
 	@ analyzed canonical ROM range 0x085AAE68-0x085AAE7E
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x17 bytes=23

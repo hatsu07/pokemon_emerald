@@ -157,7 +157,7 @@ _0814E2BC:
 	b _0814E788
 	.align 2, 0
 _0814E2CC: .4byte gTrainerBattleOpponent_A
-_0814E2D0: .4byte gBattleMessageData_085AAE68
+_0814E2D0: .4byte sText_Trainer1WantsToBattle
 _0814E2D4:
 	movs r0, #0x80
 	lsls r0, r0, #0x11
@@ -189,7 +189,7 @@ _0814E308:
 	ldr r7, _0814E310
 	b _0814E788
 	.align 2, 0
-_0814E30C: .4byte gBattleMessageData_085AAE68
+_0814E30C: .4byte sText_Trainer1WantsToBattle
 _0814E310: .4byte gBattleMessageData_085ABDF4
 _0814E314:
 	movs r0, #0x80
@@ -200,7 +200,7 @@ _0814E314:
 	ldr r7, _0814E324
 	b _0814E788
 	.align 2, 0
-_0814E324: .4byte gBattleMessageData_085AAE22
+_0814E324: .4byte sText_LegendaryPkmnAppeared
 _0814E328:
 	movs r0, #1
 	ands r0, r2
@@ -209,7 +209,7 @@ _0814E328:
 	ldr r7, _0814E334
 	b _0814E788
 	.align 2, 0
-_0814E334: .4byte gBattleMessageData_085AAE4E
+_0814E334: .4byte sText_TwoWildPkmnAppeared
 _0814E338:
 	movs r0, #0x80
 	lsls r0, r0, #2
@@ -222,8 +222,8 @@ _0814E346:
 	ldr r7, _0814E350
 	b _0814E788
 	.align 2, 0
-_0814E34C: .4byte gBattleMessageData_085AAE0C
-_0814E350: .4byte gBattleMessageData_085AAE36
+_0814E34C: .4byte sText_WildPkmnAppeared
+_0814E350: .4byte sText_WildPkmnAppearedPause
 .LBufferStringBattle_Case1:
 	mov r1, ip
 	ldrb r0, [r1]
