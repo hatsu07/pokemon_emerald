@@ -3515,7 +3515,7 @@ _080B1A1C:
 	movs r0, #1
 	b _080B1A42
 	.align 2, 0
-_080B1A34: .4byte gBattleSetupData_0852B220
+_080B1A34: .4byte sBattleSetupBadgeFlags
 _080B1A38:
 	adds r4, #2
 	adds r5, #1

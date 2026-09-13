@@ -498,13 +498,17 @@ gRematchTable: @ 0x0852AD40
 
 	.purgem rematch_entry
 	@ pret/pokeemerald-jp direct xref for 0x0852B220: battle_setup.s: HasAtLeastFiveBadges
-	.globl gBattleSetupData_0852B220
-gBattleSetupData_0852B220: @ 0x0852B220
+	.globl sBattleSetupBadgeFlags
+sBattleSetupBadgeFlags: @ 0x0852B220
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
 	@ analyzed canonical ROM range 0x0852B220-0x0852B22F
 	@ pointer/nullable table
-	.4byte DirectSoundWaveData_Instrument_050_JP_0867B868 + 0x4fff @ +0x0
-	.4byte DirectSoundWaveData_Instrument_063_JP_086A0804 + 0x65 @ +0x4
-	.4byte DirectSoundWaveData_Instrument_084_JP_086BFD08 + 0xB63 @ +0x8
-	.4byte DirectSoundWaveData_Cry_019_JP_086E0160 + 0x70D @ +0xC
+	.2byte 0x0867 @ FLAG_BADGE01_GET
+	.2byte 0x0868 @ FLAG_BADGE02_GET
+	.2byte 0x0869 @ FLAG_BADGE03_GET
+	.2byte 0x086A @ FLAG_BADGE04_GET
+	.2byte 0x086B @ FLAG_BADGE05_GET
+	.2byte 0x086C @ FLAG_BADGE06_GET
+	.2byte 0x086D @ FLAG_BADGE07_GET
+	.2byte 0x086E @ FLAG_BADGE08_GET
 	.globl gText_NumPlayerLink
