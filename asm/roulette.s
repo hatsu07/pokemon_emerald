@@ -5170,7 +5170,7 @@ LoadOrFreeMiscSpritePalettesAndSheets:
 	b _08142D26
 	.align 2, 0
 _08142D00: .4byte sRouletteSpritePalettes
-_08142D04: .4byte gRouletteData_08597418
+_08142D04: .4byte sRouletteSpriteSheetBall
 _08142D08: .4byte gRouletteData_0859752C
 _08142D0C: .4byte gRouletteData_085975F4
 _08142D10:
@@ -5679,7 +5679,7 @@ _08143058:
 	.align 2, 0
 _081430F4: .4byte sRoulette
 _081430F8: .4byte gSprites
-_081430FC: .4byte gRouletteData_085974DC
+_081430FC: .4byte sRouletteSpriteTemplateBall
 _08143100: .4byte SpriteCB_GridSquare
 	thumb_func_end CreateGridBallSprites
 
@@ -6292,16 +6292,16 @@ _081434E8:
 	bx r0
 	.align 2, 0
 _081435B4: .4byte gDecompressionBuffer
-_081435B8: .4byte gRouletteData_08597304
+_081435B8: .4byte sRouletteSpriteSheetsInterface
 _081435BC: .4byte 0xFFFF0000
 _081435C0: .4byte 0x0000FFFF
-_081435C4: .4byte gRouletteData_08597398
+_081435C4: .4byte sRouletteSpriteTemplateCredit
 _081435C8: .4byte sRoulette
 _081435CC: .4byte gSprites
-_081435D0: .4byte gRouletteData_085973B0
-_081435D4: .4byte gRouletteData_085973C8
-_081435D8: .4byte gRouletteData_085973E0
-_081435DC: .4byte gRouletteData_085973F8
+_081435D0: .4byte sRouletteSpriteTemplateCreditDigit
+_081435D4: .4byte sRouletteSpriteTemplateMultiplier
+_081435D8: .4byte sRouletteSpriteTemplateBallCounter
+_081435DC: .4byte sRouletteSpriteTemplateCursor
 	thumb_func_end Roulette_CreateInterfaceSprites
 
 	thumb_func_start SetCreditDigits
@@ -6973,7 +6973,7 @@ _08143AF0:
 	.align 2, 0
 _08143B00: .4byte sRoulette
 _08143B04: .4byte gSprites
-_08143B08: .4byte gRouletteData_085974DC
+_08143B08: .4byte sRouletteSpriteTemplateBall
 	thumb_func_end CreateWheelBallSprites
 
 	thumb_func_start HideWheelBalls

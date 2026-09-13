@@ -531,33 +531,33 @@ sRouletteSpriteTemplatesWheelIcons: @ 0x085971C4
 	.4byte 0x00004000 @ +0x138
 	.4byte 0x00000400 @ +0x13C
 	@ pret/pokeemerald-jp direct xref for 0x08597304: roulette.s: Roulette_CreateInterfaceSprites
-	.globl gRouletteData_08597304
-gRouletteData_08597304: @ 0x08597304
+	.globl sRouletteSpriteSheetsInterface
+sRouletteSpriteSheetsInterface: @ 0x08597304
 	@ analyzed canonical ROM range 0x08597304-0x08597397
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08597304 size=0x4 source=v54_multi_pointer
 	.4byte gRouletteCredit_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597308 parent=gRouletteData_08597304 sheetSize=0x400 tag=0x7
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597308 parent=sRouletteSpriteSheetsInterface sheetSize=0x400 tag=0x7
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597308 size=0x4
 	.2byte 0x400, 0x7 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0859730C size=0x4 source=v54_multi_pointer
 	.4byte gRouletteNumbers_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597310 parent=gRouletteData_08597304 sheetSize=0x280 tag=0x8
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597310 parent=sRouletteSpriteSheetsInterface sheetSize=0x280 tag=0x8
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597310 size=0x4
 	.2byte 0x280, 0x8 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08597314 size=0x4 source=v54_multi_pointer
 	.4byte gRouletteMultiplier_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597318 parent=gRouletteData_08597304 sheetSize=0x500 tag=0x9
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597318 parent=sRouletteSpriteSheetsInterface sheetSize=0x500 tag=0x9
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597318 size=0x4
 	.2byte 0x500, 0x9 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0859731C size=0x4 source=v54_multi_pointer
 	.4byte sBallCounter_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597320 parent=gRouletteData_08597304 sheetSize=0x140 tag=0xA
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597320 parent=sRouletteSpriteSheetsInterface sheetSize=0x140 tag=0xA
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597320 size=0x4
 	.2byte 0x140, 0xA @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x08597324 size=0x4 source=v54_multi_pointer
 	.4byte sCursor_Gfx
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597328 parent=gRouletteData_08597304 offset=0x24 sheetSize=0x200 tag=0xB
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x08597328 parent=sRouletteSpriteSheetsInterface offset=0x24 sheetSize=0x200 tag=0xB
 	@ ANALYSIS: SOURCE_RANGE addr=0x08597328 size=0x4
 	.2byte 0x200, 0xB @ size, tag
 	@ Empty CompressedSpriteSheet entry terminating the preceding sheet array.
@@ -607,28 +607,28 @@ gRouletteBallCounterAnim: @ 0x0859737C
 gRouletteBallCounterAnims: @ 0x08597394
 	.4byte gRouletteBallCounterAnim
 	@ pret/pokeemerald-jp direct xref for 0x08597398: roulette.s: Roulette_CreateInterfaceSprites
-	.globl gRouletteData_08597398
-gRouletteData_08597398: @ 0x08597398
+	.globl sRouletteSpriteTemplateCredit
+sRouletteSpriteTemplateCredit: @ 0x08597398
 	@ analyzed canonical ROM range 0x08597398-0x085973AF
 	rodata_sprite_template 0x0007, 0x0005, 0x085972E4, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085973B0: roulette.s: Roulette_CreateInterfaceSprites
-	.globl gRouletteData_085973B0
-gRouletteData_085973B0: @ 0x085973B0
+	.globl sRouletteSpriteTemplateCreditDigit
+sRouletteSpriteTemplateCreditDigit: @ 0x085973B0
 	@ analyzed canonical ROM range 0x085973B0-0x085973C7
 	rodata_sprite_template 0x0008, 0x0005, 0x085972EC, 0x0859735C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085973C8: roulette.s: Roulette_CreateInterfaceSprites
-	.globl gRouletteData_085973C8
-gRouletteData_085973C8: @ 0x085973C8
+	.globl sRouletteSpriteTemplateMultiplier
+sRouletteSpriteTemplateMultiplier: @ 0x085973C8
 	@ analyzed canonical ROM range 0x085973C8-0x085973DF
 	rodata_sprite_template 0x0009, 0x0005, 0x085972F4, 0x08597378, 0, gDummySpriteAffineAnimTable, SpriteCB_GridSquare
 	@ pret/pokeemerald-jp direct xref for 0x085973E0: roulette.s: Roulette_CreateInterfaceSprites
-	.globl gRouletteData_085973E0
-gRouletteData_085973E0: @ 0x085973E0
+	.globl sRouletteSpriteTemplateBallCounter
+sRouletteSpriteTemplateBallCounter: @ 0x085973E0
 	@ analyzed canonical ROM range 0x085973E0-0x085973F7
 	rodata_sprite_template 0x000A, 0x0003, 0x085972FC, 0x08597394, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085973F8: roulette.s: Roulette_CreateInterfaceSprites
-	.globl gRouletteData_085973F8
-gRouletteData_085973F8: @ 0x085973F8
+	.globl sRouletteSpriteTemplateCursor
+sRouletteSpriteTemplateCursor: @ 0x085973F8
 	@ analyzed canonical ROM range 0x085973F8-0x08597417
 	@ pointer/nullable table
 	.4byte 0x0005000B @ +0x0
@@ -641,8 +641,8 @@ gRouletteData_085973F8: @ 0x085973F8
 	.4byte 0x40000000 @ +0x18
 	.4byte 0x00000800 @ +0x1C
 	@ pret/pokeemerald-jp direct xref for 0x08597418: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
-	.globl gRouletteData_08597418
-gRouletteData_08597418: @ 0x08597418
+	.globl sRouletteSpriteSheetBall
+sRouletteSpriteSheetBall: @ 0x08597418
 	@ analyzed canonical ROM range 0x08597418-0x085974DB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC4 entries=98
@@ -660,14 +660,14 @@ gRouletteData_08597418: @ 0x08597418
 	.2byte 0x74A4, 0x0859, 0x7470, 0x0859, 0x7488, 0x0859, 0x7488, 0x0859
 	.2byte 0x749C, 0x0859
 	@ pret/pokeemerald-jp direct xref for 0x085974DC: roulette.s: CreateGridBallSprites, CreateWheelBallSprites
-	.globl gRouletteData_085974DC
-gRouletteData_085974DC: @ 0x085974DC
+	.globl sRouletteSpriteTemplateBall
+sRouletteSpriteTemplateBall: @ 0x085974DC
 	@ analyzed canonical ROM range 0x085974DC-0x085974FB
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x0002000C @ +0x0
-	.4byte gRouletteData_085973F8 + 0x18 @ +0x4
-	.4byte gRouletteData_08597418 + 0xA0 @ +0x8
+	.4byte sRouletteSpriteTemplateCursor + 0x18 @ +0x4
+	.4byte sRouletteSpriteSheetBall + 0xA0 @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCallbackDummy @ +0x14
@@ -675,8 +675,6 @@ gRouletteData_085974DC: @ 0x085974DC
 	.4byte 0xC0000351 @ +0x18
 	.4byte 0x00000800 @ +0x1C
 	@ pret/pokeemerald-jp direct xref for 0x085974FC: roulette.s: CreateWheelCenterSprite
-	.globl gRouletteData_085974FC
-gRouletteData_085974FC: @ 0x085974FC
 	@ struct CompressedSpriteSheet for the roulette wheel center.
 	.globl gRouletteWheelCenterSpriteSheet
 gRouletteWheelCenterSpriteSheet:
@@ -684,15 +682,13 @@ gRouletteWheelCenterSpriteSheet:
 	.2byte 0x0800 @ uncompressed size
 	.2byte 0x0006 @ tag
 	@ pret/pokeemerald-jp direct xref for 0x08597504: roulette.s: CreateWheelCenterSprite
-	.globl gRouletteData_08597504
-gRouletteData_08597504: @ 0x08597504
 	@ analyzed canonical ROM range 0x08597504-0x0859752B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ struct SpriteTemplate for the roulette wheel center (24 bytes total).
 	.globl gRouletteWheelCenterSpriteTemplate
 gRouletteWheelCenterSpriteTemplate:
 	.2byte 0x0006, 0x0002 @ +0x0
-	.4byte gRouletteData_085974DC + 0x18 @ +0x4 ROM pointer; numeric preserved
+	.4byte sRouletteSpriteTemplateBall + 0x18 @ +0x4 ROM pointer; numeric preserved
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0859750C size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAnimTable
 	.4byte 0 @ images = NULL
