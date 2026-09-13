@@ -6106,7 +6106,7 @@ _081B2C9C:
 	bx r0
 	.align 2, 0
 _081B2CA8: .4byte gPartyMenuFontColorTable
-_081B2CAC: .4byte gPartyMenuData_085E1418
+_081B2CAC: .4byte sDescriptionStringTable
 	thumb_func_end DisplayPartyPokemonOtherText
 
 	thumb_func_start PartyMenuRemoveWindow

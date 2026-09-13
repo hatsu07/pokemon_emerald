@@ -155,12 +155,10 @@ sActionStringTable: @ 0x085E13AC
 	.4byte gText_DoWhatWithMail
 	.4byte gText_AlreadyHoldingOne
 	@ pret/pokeemerald-jp direct xref for 0x085E1418: party_menu.s: DisplayPartyPokemonOtherText
-	.globl gPartyMenuData_085E1418
-gPartyMenuData_085E1418: @ 0x085E1418
+	.globl sDescriptionStringTable
+sDescriptionStringTable: @ 0x085E1418
 	@ confirmed contiguous ROM pointer table: 13 entries from this address
-sPointerTable_085E1418:
-	@ analyzed canonical ROM range 0x085E1418-0x085E14BF
-	@ structured u16 table (semantic role inferred only to scalar width)
+@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0xA1A4, 0x085C, 0xA1AB, 0x085C, 0xA1B2, 0x085C, 0xA1B8, 0x085C
 	.2byte 0xA1BD, 0x085C, 0xA1F5, 0x085C, 0xA1C3, 0x085C, 0xA1C9, 0x085C
 	.2byte 0xA1D0, 0x085C, 0xA1D8, 0x085C, 0xA1E0, 0x085C, 0xA1E8, 0x085C
