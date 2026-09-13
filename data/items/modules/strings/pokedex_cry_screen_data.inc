@@ -145,14 +145,18 @@ sCryMeterNeedleSpriteSheets: @ 0x08598834
 	@ analyzed canonical ROM range 0x08598834-0x08598843
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
-	.2byte 0x772C, 0x0859, 0x0800, 0x2000, 0x0000, 0x0000, 0x0000, 0x0000
+	.4byte sCryMeterNeedle_Gfx
+	.2byte 0x0800, 0x2000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08598844: pokedex_cry_screen.s: LoadCryMeter
 	.globl sCryMeterNeedleSpritePalettes
 sCryMeterNeedleSpritePalettes: @ 0x08598844
 	@ analyzed canonical ROM range 0x08598844-0x08598857
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x14 bytes=20
-	.byte 0x0C, 0x77, 0x59, 0x08, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.4byte sCryMeterNeedle_Pal
+	.2byte 0x2000, 0x0000
+	.4byte 0
+	.4byte 0
 .globl gText_RegionMap_FlowerShop
 gText_RegionMap_FlowerShop: @ 0x08598854
 	.string "フラワーショップ{EOS}"
