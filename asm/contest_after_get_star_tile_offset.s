@@ -7666,7 +7666,7 @@ _080DE754:
 	.align 2, 0
 _080DE77C: .4byte gSaveBlock1Ptr
 _080DE780: .4byte 0x00002E90
-_080DE784: .4byte gContestData_08560F28
+_080DE784: .4byte gDefaultContestWinners
 	thumb_func_end ClearContestWinnerPicsInContestHall
 
 	thumb_func_start SetContestLiveUpdateFlags

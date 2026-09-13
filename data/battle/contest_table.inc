@@ -401,8 +401,8 @@ gContestData_08560EA8: @ 0x08560EA8
 	.2byte 0x0200, 0x0725, 0x0F02, 0x0316, 0x1000, 0x011F, 0x0F02, 0x0324
 	.2byte 0x0B00, 0x1223, 0x0F04, 0x0326, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08560F28: contest.s: ClearContestWinnerPicsInContestHall
-	.globl gContestData_08560F28
-gContestData_08560F28: @ 0x08560F28
+	.globl gDefaultContestWinners
+gDefaultContestWinners: @ 0x08560F28
 	@ analyzed canonical ROM range 0x08560F28-0x08560F9D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x76 bytes=118

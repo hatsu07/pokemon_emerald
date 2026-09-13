@@ -6417,8 +6417,8 @@ _080DA36A:
 	.align 2, 0
 _080DA380: .4byte 0x864
 _080DA384: .4byte gLinkContestFlags
-_080DA388: .4byte gContestData_08561028
-_080DA38C: .4byte gContestData_08562828
+_080DA388: .4byte gContestOpponents
+_080DA38C: .4byte gPostgameContestOpponentFilter
 _080DA390:
 	ldrb r0, [r3]
 	cmp r0, #2
@@ -6525,7 +6525,7 @@ _080DA436:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DA454: .4byte gContestData_08561028
+_080DA454: .4byte gContestOpponents
 _080DA458: .4byte gContestMons
 _080DA45C: .4byte gContestMonPartyIndex
 	thumb_func_end SetContestants
@@ -6565,8 +6565,8 @@ _080DA484:
 	b _080DA4AE
 	.align 2, 0
 _080DA49C: .4byte gNumLinkContestPlayers
-_080DA4A0: .4byte gContestData_08561028
-_080DA4A4: .4byte gContestData_08562828
+_080DA4A0: .4byte gContestOpponents
+_080DA4A4: .4byte gPostgameContestOpponentFilter
 _080DA4A8:
 	ldrb r0, [r2]
 	cmp r0, #2
@@ -6686,7 +6686,7 @@ _080DA572:
 	.align 2, 0
 _080DA580: .4byte gContestMons
 _080DA584: .4byte gNumLinkContestPlayers
-_080DA588: .4byte gContestData_08561028
+_080DA588: .4byte gContestOpponents
 	thumb_func_end SetLinkAIContestants
 
 	thumb_func_start GetContestEntryEligibility
