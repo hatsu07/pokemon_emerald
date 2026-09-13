@@ -941,14 +941,6 @@ gFallarborBattleTentMons: @ 0x085BE5E0
 	@ Compatibility aliases for previous generated labels.
 	.globl gBattleTentData_085BC650
 	.set gBattleTentData_085BC650, gSlateportBattleTentTrainerMons_Jolie
-	.globl gBattleTowerData_085BD554
-	.set gBattleTowerData_085BD554, gVerdanturfBattleTentTrainers
-	.globl gBattleTowerData_085BDB6C
-	.set gBattleTowerData_085BDB6C, gVerdanturfBattleTentMons
-	.globl gBattleTowerData_085BDFC8
-	.set gBattleTowerData_085BDFC8, gFallarborBattleTentTrainers
-	.globl gBattleTowerData_085BE5E0
-	.set gBattleTowerData_085BE5E0, gFallarborBattleTentMons
 
 	@ No relocatable GAS .if size assertions are used here.
 	@ Preflight reconstructs the full 0x2260-byte region against baserom.gba,
