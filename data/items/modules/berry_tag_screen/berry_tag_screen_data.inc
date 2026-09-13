@@ -154,6 +154,8 @@ gText_LinkStandby2: @ 0x085CD0DC
 	.byte 0xB0, 0xB0, 0xBC, 0x9A, 0x60, 0x7E, 0x44, 0x00, 0x57, 0x84, 0x7E, 0x5E, 0x79, 0x00
 .elseif .L__inc_fragment_select_53efa54ccaca == 3
 	@ Decoded text from ROM range: offset=0x5CD123, size=0x10
+	.globl gText_LoadingEvent
+gText_LoadingEvent: @ 0x085CD123
 	.string "できごとを　よみこみちゅう！！{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x085CD133: berry_tag_screen.s: CB2_MysteryEventMenu
 	.globl gText_DontRemoveCableTurnOff

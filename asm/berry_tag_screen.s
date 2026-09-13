@@ -1910,7 +1910,7 @@ _08178A50:
 	b _08178BB8
 	.align 2, 0
 _08178A78: .4byte sLinkWork26
-_08178A7C: .4byte gBerryTagScreenData_085CD0FE
+_08178A7C: .4byte gText_PressAToLoadEvent
 _08178A80: .4byte gMain
 .LCB2_MysteryEventMenu_Case4:
 	movs r0, #0
@@ -1959,7 +1959,7 @@ _08178A92:
 	b _08178CF4
 	.align 2, 0
 _08178AE8: .4byte gMain
-_08178AEC: .4byte gBerryTagScreenData_085CD0FE + 0x25
+_08178AEC: .4byte gText_LoadingEvent
 _08178AF0:
 	adds r0, r2, #0
 	ands r0, r1

@@ -9,8 +9,8 @@ gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA: @ 0x085CD0FA
 	.space 0x4 - (. - gEasyChatWordJP_Endings_Shimasu_Copy_Rom_5CD0FA)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085CD0FE: berry_tag_screen.s: CB2_MysteryEventMenu
-	.globl gBerryTagScreenData_085CD0FE
-gBerryTagScreenData_085CD0FE: @ 0x085CD0FE
+	.globl gText_PressAToLoadEvent
+gText_PressAToLoadEvent: @ 0x085CD0FE
 	@ analyzed canonical ROM range 0x085CD0FE-0x085CD11E
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x21 bytes=33
