@@ -1959,7 +1959,7 @@ _08178A92:
 	b _08178CF4
 	.align 2, 0
 _08178AE8: .4byte 0x03002360
-_08178AEC: .4byte 0x085CD123
+_08178AEC: .4byte gBerryTagScreenData_085CD0FE + 0x25
 _08178AF0:
 	adds r0, r2, #0
 	ands r0, r1
