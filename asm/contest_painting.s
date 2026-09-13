@@ -838,7 +838,7 @@ _081304A6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081304C4: .4byte gContestPaintingData_085886AC
+_081304C4: .4byte sPictureFramePalettes
 _081304C8: .4byte sTaskWork26
 _081304CC: .4byte .LLoadContestPaintingFrame_JumpTable1
 .LLoadContestPaintingFrame_JumpTable1: @ jump table

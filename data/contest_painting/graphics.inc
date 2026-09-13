@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085886AC: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_085886AC
-gContestPaintingData_085886AC: @ 0x085886AC
+	.globl sPictureFramePalettes
+sPictureFramePalettes: @ 0x085886AC
 	@ analyzed canonical ROM range 0x085886AC-0x085888AB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x200 entries=256
