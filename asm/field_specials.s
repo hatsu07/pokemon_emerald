@@ -6707,7 +6707,7 @@ _0813B03C:
 	.align 2, 0
 _0813B084: .4byte 0x4035
 _0813B088: .4byte 0x4034
-_0813B08C: .4byte gFieldSpecialsData_08592E52
+_0813B08C: .4byte sStoneMaxStepCounts
 _0813B090: .4byte gSpecialVar_Result
 _0813B094:
 	cmp r5, #0xa
@@ -6778,7 +6778,7 @@ ChangeDeoxysRockLevel:
 	bl PlaySE
 	b _0813B130
 	.align 2, 0
-_0813B120: .4byte gFieldSpecialsData_08592CDC
+_0813B120: .4byte sDeoxysRockPalettes
 _0813B124: .4byte gSaveBlock1Ptr
 _0813B128:
 	movs r0, #0x82
@@ -6812,7 +6812,7 @@ _0813B130:
 	.align 2, 0
 _0813B164: .4byte WaitForDeoxysRockMovement
 _0813B168: .4byte gFieldEffectArguments
-_0813B16C: .4byte gFieldSpecialsData_08592E3C
+_0813B16C: .4byte sDeoxysRockCoords
 _0813B170:
 	movs r0, #5
 _0813B172:
@@ -6832,7 +6832,7 @@ _0813B172:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B194: .4byte gFieldSpecialsData_08592E3C
+_0813B194: .4byte sDeoxysRockCoords
 	thumb_func_end ChangeDeoxysRockLevel
 
 	thumb_func_start WaitForDeoxysRockMovement
@@ -6915,7 +6915,7 @@ SetDeoxysRockPalette:
 	bx r0
 	.align 2, 0
 _0813B234: .4byte 0x4035
-_0813B238: .4byte gFieldSpecialsData_08592CDC
+_0813B238: .4byte sDeoxysRockPalettes
 	thumb_func_end SetDeoxysRockPalette
 
 	thumb_func_start set_unknown_box_id

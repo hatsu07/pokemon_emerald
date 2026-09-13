@@ -532,8 +532,8 @@ sBattleFrontier_TutorMoveDescriptions2: @ 0x08592CB0
 	.4byte gText_BattleFrontierTutorMoveDesc_FirePunch
 	.4byte gText_Exit
 	@ pret/pokeemerald-jp direct xref for 0x08592CDC: field_specials.s: ChangeDeoxysRockLevel, SetDeoxysRockPalette
-	.globl gFieldSpecialsData_08592CDC
-gFieldSpecialsData_08592CDC: @ 0x08592CDC
+	.globl sDeoxysRockPalettes
+sDeoxysRockPalettes: @ 0x08592CDC
 	@ analyzed canonical ROM range 0x08592CDC-0x08592E3B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x160 entries=176
@@ -560,16 +560,16 @@ gFieldSpecialsData_08592CDC: @ 0x08592CDC
 	.2byte 0x530E, 0x4F3F, 0x295F, 0x1099, 0x0430, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08592E3C: field_specials.s: ChangeDeoxysRockLevel
-	.globl gFieldSpecialsData_08592E3C
-gFieldSpecialsData_08592E3C: @ 0x08592E3C
+	.globl sDeoxysRockCoords
+sDeoxysRockCoords: @ 0x08592E3C
 	@ analyzed canonical ROM range 0x08592E3C-0x08592E51
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x16 entries=11
 	.2byte 0x0C0F, 0x0E0B, 0x080F, 0x0E13, 0x0B0C, 0x0B12, 0x0E0F, 0x0E0B
 	.2byte 0x0E13, 0x0F0F, 0x0A0F
 	@ pret/pokeemerald-jp direct xref for 0x08592E52: field_specials.s: Task_DeoxysRockInteraction
-	.globl gFieldSpecialsData_08592E52
-gFieldSpecialsData_08592E52: @ 0x08592E52
+	.globl sStoneMaxStepCounts
+sStoneMaxStepCounts: @ 0x08592E52
 	@ analyzed canonical ROM range 0x08592E52-0x08592E5B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
