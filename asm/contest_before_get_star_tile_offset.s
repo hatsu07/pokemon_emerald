@@ -7124,7 +7124,7 @@ CreateJudgeSpeechBubbleSprite:
 	.align 2, 0
 _080DA8C8: .4byte gContestData_08560B6C
 _080DA8CC: .4byte gContestData_08560B74
-_080DA8D0: .4byte gContestData_08560B7C
+_080DA8D0: .4byte sSpriteTemplate_JudgeSpeechBubble
 _080DA8D4: .4byte gSprites
 	thumb_func_end CreateJudgeSpeechBubbleSprite
 

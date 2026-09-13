@@ -175,6 +175,8 @@ gContestData_08560B74: @ 0x08560B74
 	.globl gContestData_08560B7C
 gContestData_08560B7C: @ 0x08560B7C
 	@ analyzed canonical ROM range 0x08560B7C-0x08560B93
+	.globl sSpriteTemplate_JudgeSpeechBubble
+sSpriteTemplate_JudgeSpeechBubble: @ 0x08560B7C
 sSpriteTemplate_08560B7C: @ 0x08560B7C
 	rodata_sprite_template 0xABE0, 0xABE0, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560B94: contest.s: LoadContestPalettes
