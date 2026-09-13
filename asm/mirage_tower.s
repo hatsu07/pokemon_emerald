@@ -103,7 +103,7 @@ _081BE3B4:
 	bx r0
 	.align 2, 0
 _081BE3BC: .4byte gSaveBlock1Ptr
-_081BE3C0: .4byte gMirageTowerData_085E7FD4
+_081BE3C0: .4byte gMirageTowerPulseBlendSettings
 _081BE3C4: .4byte UpdateMirageTowerPulseBlend
 	thumb_func_end TryStartMirageTowerPulseBlendEffect
 
@@ -577,8 +577,8 @@ _081BE714:
 	.align 2, 0
 _081BE764: .4byte sCeilingCrumblePositions
 _081BE768: .4byte gSprites
-_081BE76C: .4byte gMirageTowerData_085E801C
-_081BE770: .4byte gMirageTowerData_085E7FF0
+_081BE76C: .4byte sSpriteTemplate_CeilingCrumbleLarge
+_081BE770: .4byte sSpriteTemplate_CeilingCrumbleSmall
 	thumb_func_end CreateCeilingCrumbleSprites
 
 	thumb_func_start MoveCeilingCrumbleSprite

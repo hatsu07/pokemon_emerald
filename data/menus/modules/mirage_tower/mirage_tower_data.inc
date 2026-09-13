@@ -236,22 +236,32 @@ sSpriteTemplate_FallingFossil: @ 0x085E7FBC
 	@ analyzed canonical ROM range 0x085E7FBC-0x085E7FD3
 	rodata_sprite_template 0xFFFF, 0xFFFF, sOamData_FallingFossil, sAnims_FallingFossil, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085E7FD4: mirage_tower.s: TryStartMirageTowerPulseBlendEffect
-	.globl gMirageTowerData_085E7FD4
-gMirageTowerData_085E7FD4: @ 0x085E7FD4
+	.globl gMirageTowerPulseBlendSettings
+gMirageTowerPulseBlendSettings: @ 0x085E7FD4
 	@ analyzed canonical ROM range 0x085E7FD4-0x085E7FEF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1C bytes=28
-	.byte 0x3B, 0x43, 0x61, 0x00, 0x0F, 0x05, 0xFF, 0x9B, 0x00, 0x00, 0x0C, 0x00, 0xFE, 0xFF, 0x00, 0x00
-	.byte 0xDC, 0x7F, 0x5E, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	.byte 0x3B, 0x43, 0x61, 0x00, 0x0F, 0x05, 0xFF, 0x9B
+
+sAnim_CeilingCrumbleSmall: @ 0x085E7FDC
+	.4byte 0x000C0000
+	.4byte 0x0000FFFE
+
+sAnims_CeilingCrumbleSmall: @ 0x085E7FE4
+	.4byte sAnim_CeilingCrumbleSmall
+
+sOamData_CeilingCrumbleSmall: @ 0x085E7FE8
+	.4byte 0x00000000
+	.4byte 0x00000000
 	@ pret/pokeemerald-jp direct xref for 0x085E7FF0: mirage_tower.s: CreateCeilingCrumbleSprites
-	.globl gMirageTowerData_085E7FF0
-gMirageTowerData_085E7FF0: @ 0x085E7FF0
+	.globl sSpriteTemplate_CeilingCrumbleSmall
+sSpriteTemplate_CeilingCrumbleSmall: @ 0x085E7FF0
 	@ analyzed canonical ROM range 0x085E7FF0-0x085E7FFB
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0xC entries=3
 	.4byte 0xFFFF0FA0 @ +0x0
-	.4byte gMirageTowerData_085E7FD4 + 0x14 @ +0x4
-	.4byte gMirageTowerData_085E7FD4 + 0x10 @ +0x8
+	.4byte sOamData_CeilingCrumbleSmall @ +0x4
+	.4byte sAnims_CeilingCrumbleSmall @ +0x8
 	@ pret/pokeemerald-jp direct xref for 0x085E7FFC: menu_specialized.s: MoveRelearnerCursorCallback; pokemon_summary_screen.s: PrintMoveDetails
 	.globl gMoveDescriptionTextIndexBase_JP
 gMoveDescriptionTextIndexBase_JP: @ 0x085E7FFC
@@ -263,17 +273,27 @@ gMoveDescriptionTextIndexBase_JP: @ 0x085E7FFC
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x4
 	.4byte MoveCeilingCrumbleSprite @ +0x8
+sAnim_CeilingCrumbleLarge: @ 0x085E8008
 	.4byte 0x000C0000 @ +0xC
 	.4byte 0x0000FFFE @ +0x10
-	.4byte gMoveDescriptionTextIndexBase_JP + 0xC @ +0x14
+
+sAnims_CeilingCrumbleLarge: @ 0x085E8010
+	.4byte sAnim_CeilingCrumbleLarge @ +0x14
+
+sOamData_CeilingCrumbleLarge: @ 0x085E8014
 	.4byte 0x40000000 @ +0x18
 	.4byte 0 @ +0x1C
 	@ pret/pokeemerald-jp direct xref for 0x085E801C: mirage_tower.s: CreateCeilingCrumbleSprites
-	.globl gMirageTowerData_085E801C
-gMirageTowerData_085E801C: @ 0x085E801C
+	.globl sSpriteTemplate_CeilingCrumbleLarge
+sSpriteTemplate_CeilingCrumbleLarge: @ 0x085E801C
 	@ analyzed canonical ROM range 0x085E801C-0x085E804A
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2F bytes=47
-	.byte 0xA0, 0x0F, 0xFF, 0xFF, 0x14, 0x80, 0x5E, 0x08, 0x10, 0x80, 0x5E, 0x08, 0x00, 0x00, 0x00, 0x00
-	.byte 0x10, 0xF3, 0x2B, 0x08, 0x75, 0xE7, 0x1B, 0x08, 0x13, 0x24, 0x00, 0x0C, 0x50, 0x4F, 0x15, 0x45
+	.4byte 0xFFFF0FA0
+	.4byte sOamData_CeilingCrumbleLarge
+	.4byte sAnims_CeilingCrumbleLarge
+	.4byte 0
+	.4byte gDummySpriteAffineAnimTable
+	.4byte MoveCeilingCrumbleSprite
+	.byte 0x13, 0x24, 0x00, 0x0C, 0x50, 0x4F, 0x15, 0x45
 	.byte 0x2D, 0x00, 0x12, 0x06, 0x02, 0xFE, 0x13, 0x07, 0x2D, 0x00, 0x1A, 0x10, 0x02, 0x13, 0x00
