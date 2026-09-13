@@ -212,7 +212,6 @@ gPokeblockNames = 0x08592078;
 ]=])
 
 add_linker_absolute_bindings("Batch363V5" [=[
-sPokedexAreaMapPaletteBuffer = 0x02037494;
 sSaveLocationPokeCenterList = 0x085DFC74;
 sSaveLocationReloadLocList = 0x085DFCC2;
 sEmptyMapList = 0x085DFCC6;
