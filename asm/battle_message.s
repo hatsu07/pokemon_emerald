@@ -549,7 +549,7 @@ _0814E59C: .4byte sText_Trainer2SentOutPkmn
 _0814E5CC: .4byte gBattleMsgDataPtr
 _0814E5D0: .4byte gBattleTextBuff2
 _0814E5D4: .4byte gBattleStruct
-_0814E5D8: .4byte gBattleMessageData_085ABC9A
+_0814E5D8: .4byte sATypeMove_Table
 _0814E5DC:
 	ldr r0, _0814E5F4
 	ldrh r1, [r2]
@@ -1672,7 +1672,7 @@ _0814EF82:
 	.align 2, 0
 _0814EF94: .4byte gBattleMsgDataPtr
 _0814EF98: .4byte gBattleStruct
-_0814EF9C: .4byte gBattleMessageData_085ABC9A
+_0814EF9C: .4byte sATypeMove_Table
 _0814EFA0:
 	ldrh r0, [r2, #2]
 _0814EFA2:

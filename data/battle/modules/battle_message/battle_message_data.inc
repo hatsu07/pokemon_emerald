@@ -1642,8 +1642,8 @@ sText_ApostropheS: @ 0x085ABC98
 	.space 0x2 - (. - sText_ApostropheS)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085ABC9A: battle_message.s: BattleStringExpandPlaceholders, BufferStringBattle
-	.globl gBattleMessageData_085ABC9A
-gBattleMessageData_085ABC9A: @ 0x085ABC9A
+	.globl sATypeMove_Table
+sATypeMove_Table: @ 0x085ABC9A
 	@ analyzed canonical ROM range 0x085ABC9A-0x085ABD17
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x7E bytes=126
