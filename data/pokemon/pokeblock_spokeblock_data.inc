@@ -148,15 +148,15 @@ sPokeblockSpriteTemplate_Case: @ 0x08592150
 	@ analyzed canonical ROM range 0x08592150-0x08592167
 	rodata_sprite_template 0x39D0, 0x39D0, sPokeblockOamData_Case, sPokeblockSpriteAnimTable_Case, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08592168: pokeblock.s: PrintOnPokeblockWindow
-	.globl gPokeblockSpokeblockData_08592168
-gPokeblockSpokeblockData_08592168: @ 0x08592168
+	.globl sPokeblockTextColor
+sPokeblockTextColor: @ 0x08592168
 	@ analyzed canonical ROM range 0x08592168-0x0859216B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x02, 0x03, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0859216C: pokeblock.s: CopyMonFavoritePokeblockName
-	.globl gPokeblockSpokeblockData_0859216C
-gPokeblockSpokeblockData_0859216C: @ 0x0859216C
+	.globl sPokeblockFavoritePokeblocksTable
+sPokeblockFavoritePokeblocksTable: @ 0x0859216C
 	@ analyzed canonical ROM range 0x0859216C-0x08592193
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -164,8 +164,8 @@ gPokeblockSpokeblockData_0859216C: @ 0x0859216C
 	.2byte 0x0003, 0x1400, 0x0000, 0x0014, 0x0004, 0x0000, 0x0014, 0x0014
 	.2byte 0x0005, 0x0000, 0x1400, 0x0014
 	@ pret/pokeemerald-jp direct xref for 0x08592194: pokeblock.s: HandlePokeblockCaseInitWindows
-	.globl gPokeblockSpokeblockData_08592194
-gPokeblockSpokeblockData_08592194: @ 0x08592194
+	.globl sPokeblockWindowTemplates
+sPokeblockWindowTemplates: @ 0x08592194
 	@ analyzed canonical ROM range 0x08592194-0x085921F3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x60 entries=48
@@ -176,8 +176,8 @@ gPokeblockSpokeblockData_08592194: @ 0x08592194
 	.2byte 0x0801, 0x0505, 0x0F06, 0x013C, 0x0801, 0x0507, 0x0F04, 0x015A
 	.2byte 0x0401, 0x160F, 0x0F04, 0x016E, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085921F4: pokeblock.s: CreateTossPokeblockYesNoMenu
-	.globl gPokeblockSpokeblockData_085921F4
-gPokeblockSpokeblockData_085921F4: @ 0x085921F4
+	.globl sPokeblockTossWindowTemplate
+sPokeblockTossWindowTemplate: @ 0x085921F4
 	@ analyzed canonical ROM range 0x085921F4-0x085921FB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

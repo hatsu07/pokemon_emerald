@@ -647,7 +647,7 @@ _08135DA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135DC4: .4byte gPokeblockSpokeblockData_08592194
+_08135DC4: .4byte sPokeblockWindowTemplates
 _08135DC8: .4byte gStandardMenuPalette
 	thumb_func_end HandlePokeblockCaseInitWindows
 
@@ -672,7 +672,7 @@ PrintOnPokeblockWindow:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135DF4: .4byte gPokeblockSpokeblockData_08592168
+_08135DF4: .4byte sPokeblockTextColor
 	thumb_func_end PrintOnPokeblockWindow
 
 	thumb_func_start DrawPokeblockMenuTitleText
@@ -2418,7 +2418,7 @@ CreateTossPokeblockYesNoMenu:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136BE0: .4byte gPokeblockSpokeblockData_085921F4
+_08136BE0: .4byte sPokeblockTossWindowTemplate
 _08136BE4: .4byte sPokeblockTossYesNoFuncTable
 	thumb_func_end CreateTossPokeblockYesNoMenu
 
@@ -3099,7 +3099,7 @@ _081370E4:
 	b _0813711C
 	.align 2, 0
 _08137108: .4byte gPokeblockNames
-_0813710C: .4byte gPokeblockSpokeblockData_0859216C
+_0813710C: .4byte sPokeblockFavoritePokeblocksTable
 _08137110:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
