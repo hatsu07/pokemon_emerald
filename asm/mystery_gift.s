@@ -1320,7 +1320,7 @@ MysteryGift_DisableStats: @ 0x0801B458
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0801B460: .4byte 0x02022924
+_0801B460: .4byte sMysteryGiftWork
 	thumb_func_end MysteryGift_DisableStats
 
 	thumb_func_start MysteryGift_TryEnableStatsByFlagId
@@ -1348,7 +1348,7 @@ MysteryGift_TryEnableStatsByFlagId: @ 0x0801B464
 	str r0, [r5]
 	b _0801B4A2
 	.align 2, 0
-_0801B494: .4byte 0x02022924
+_0801B494: .4byte sMysteryGiftWork
 _0801B498: .4byte 0x03005AEC
 _0801B49C: .4byte 0x00003314
 _0801B4A0:
@@ -1381,7 +1381,7 @@ MysteryGift_TryIncrementStat: @ 0x0801B4A8
 	movs r0, #2
 	b _0801B4F6
 	.align 2, 0
-_0801B4D0: .4byte 0x02022924
+_0801B4D0: .4byte sMysteryGiftWork
 _0801B4D4: .4byte 0x03005AEC
 _0801B4D8:
 	ldr r0, _0801B4E4
