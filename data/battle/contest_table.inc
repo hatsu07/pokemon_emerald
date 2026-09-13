@@ -25,12 +25,9 @@ gContestData_085609D8: @ 0x085609D8
 	.2byte 0x000A, 0x000A, 0x1414, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000
 	.2byte 0x09E8, 0x0856, 0x09F8, 0x0856, 0x0A10, 0x0856
 	@ pret/pokeemerald-jp direct xref for 0x08560A34: contest.s: CreateSliderHeartSprites
-	.globl gContestData_08560A34
-gContestData_08560A34: @ 0x08560A34
 	@ analyzed canonical ROM range 0x08560A34-0x08560A4B
 	.globl sSpriteTemplate_SliderHeart
 sSpriteTemplate_SliderHeart: @ 0x08560A34
-sSpriteTemplate_08560A34: @ 0x08560A34
 	rodata_sprite_template 0x4E20, 0xABE0, 0x085609E0, gDummySpriteAnimTable, 0, 0x08560A28, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560A4C: contest.s: CreateNextTurnSprites
 
@@ -134,12 +131,9 @@ gContestData_08560B2C: @ 0x08560B2C
 	.4byte 0xC0000000 @ +0x18
 	.4byte 0x00002C00 @ +0x1C
 	@ pret/pokeemerald-jp direct xref for 0x08560B4C: contest.s: CreateJudgeSprite
-	.globl gContestData_08560B4C
-gContestData_08560B4C: @ 0x08560B4C
 	@ analyzed canonical ROM range 0x08560B4C-0x08560B63
 	.globl sSpriteTemplate_Judge
 sSpriteTemplate_Judge: @ 0x08560B4C
-sSpriteTemplate_08560B4C: @ 0x08560B4C
 	rodata_sprite_template 0x4E21, 0x4E21, 0x08560B44, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560B64: contest.s: CreateJudgeSprite
 	.globl gContestData_08560B64
@@ -172,12 +166,9 @@ gContestData_08560B74: @ 0x08560B74
 	@ ANALYSIS: SOURCE_RANGE addr=0x08560B78 size=0x4
 	.2byte 0xABE0, 0 @ tag, padding
 	@ pret/pokeemerald-jp direct xref for 0x08560B7C: contest.s: CreateJudgeSpeechBubbleSprite
-	.globl gContestData_08560B7C
-gContestData_08560B7C: @ 0x08560B7C
 	@ analyzed canonical ROM range 0x08560B7C-0x08560B93
 	.globl sSpriteTemplate_JudgeSpeechBubble
 sSpriteTemplate_JudgeSpeechBubble: @ 0x08560B7C
-sSpriteTemplate_08560B7C: @ 0x08560B7C
 	rodata_sprite_template 0xABE0, 0xABE0, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560B94: contest.s: LoadContestPalettes
 	.globl gContestData_08560B94
@@ -272,12 +263,9 @@ gContestCategoryNameTable: @ 0x08560CAC
 	.4byte gText_Contest_PrettyGoodAppeal
 	.4byte gText_Contest_SlightlyBetterAppeal
 	@ pret/pokeemerald-jp direct xref for 0x08560CF4: contest.s: Task_PrintRoundResultText
-	.globl gContestData_08560CF4
-gContestData_08560CF4: @ 0x08560CF4
 	@ confirmed contiguous ROM pointer table: 32 entries from this address
 	.globl sRoundResultTexts
 sRoundResultTexts: @ 0x08560CF4
-sPointerTable_08560CF4:
 	@ analyzed canonical ROM range 0x08560CF4-0x08560D73
 	@ pointer/nullable table
 	.4byte gText_Contest_NotNoticeableAtAll @ +0x0
