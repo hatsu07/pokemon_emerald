@@ -589,8 +589,8 @@ sAbnormalWeatherMapNumbers_HasExpired: @ 0x08592E6C
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x1D1D, 0x1E1E, 0x1F1F, 0x2121, 0x1414, 0x2828, 0x2A2A, 0x2C2C
 	@ pret/pokeemerald-jp direct xref for 0x08592E7C: field_specials.s: GetMartEmployeeObjectEventId
-	.globl gFieldSpecialsData_08592E7C
-gFieldSpecialsData_08592E7C: @ 0x08592E7C
+	.globl sPokeMarts
+sPokeMarts: @ 0x08592E7C
 	@ analyzed canonical ROM range 0x08592E7C-0x08592E9F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x24 entries=18

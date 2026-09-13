@@ -7280,7 +7280,7 @@ _0813B4DC:
 	b _0813B510
 	.align 2, 0
 _0813B4FC: .4byte gSaveBlock1Ptr
-_0813B500: .4byte gFieldSpecialsData_08592E7C
+_0813B500: .4byte sPokeMarts
 _0813B504:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
