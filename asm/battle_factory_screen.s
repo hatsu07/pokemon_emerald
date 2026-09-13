@@ -7271,9 +7271,9 @@ _0819DB78: .4byte sBattleFactoryScreenMonPicBgTilemap
 	adds r1, r1, r0
 	b _0819DD16
 	.align 2, 0
-_0819DBA0: .4byte gBattleFactoryScreenData_085DBEB8
-_0819DBA4: .4byte gBattleFactoryScreenData_085DBE58
-_0819DBA8: .4byte gBattleFactoryScreenData_085DBEA8
+_0819DBA0: .4byte sBattleFactorySwapSpritePalettes
+_0819DBA4: .4byte sBattleFactorySwapSpriteSheets
+_0819DBA8: .4byte sBattleFactorySwapBallGfx
 _0819DBAC: .4byte Swap_VblankCb
 _0819DBB0: .4byte gMain
 .LCB2_InitSwapScreen_Case5:
@@ -8012,12 +8012,12 @@ _0819E19E:
 	adds r0, r3, #0
 	b _0819E1D0
 	.align 2, 0
-_0819E1B8: .4byte gBattleFactoryScreenData_085DC03C
+_0819E1B8: .4byte sBattleFactorySwapPokeballSpriteTemplate
 _0819E1BC: .4byte sBattleFactoryScreenWork3
 _0819E1C0: .4byte gSprites
-_0819E1C4: .4byte gBattleFactoryScreenData_085DC054
-_0819E1C8: .4byte gBattleFactoryScreenData_085DC06C
-_0819E1CC: .4byte gBattleFactoryScreenData_085DC084
+_0819E1C4: .4byte sBattleFactorySwapArrowSpriteTemplate
+_0819E1C8: .4byte sBattleFactorySwapMenuHighlightLeftSpriteTemplate
+_0819E1CC: .4byte sBattleFactorySwapMenuHighlightRightSpriteTemplate
 _0819E1D0:
 	ands r0, r2
 	strb r0, [r1]
@@ -10085,7 +10085,7 @@ OpenMonPic:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819F1E4: .4byte gBattleFactoryScreenData_085DC09C
+_0819F1E4: .4byte sBattleFactorySwapMonPicBgAnimSpriteTemplate
 _0819F1E8: .4byte gSprites
 _0819F1EC: .4byte SpriteCB_OpenMonPic
 	thumb_func_end OpenMonPic
@@ -10199,7 +10199,7 @@ Swap_ShowSummaryMonSprite:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819F2D0: .4byte gBattleFactoryScreenData_085DC09C
+_0819F2D0: .4byte sBattleFactorySwapMonPicBgAnimSpriteTemplate
 _0819F2D4: .4byte sBattleFactoryScreenWork3
 _0819F2D8: .4byte gSprites
 _0819F2DC: .4byte gPlayerParty

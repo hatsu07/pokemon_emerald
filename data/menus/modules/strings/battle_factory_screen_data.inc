@@ -157,8 +157,8 @@ sBattleFactorySelectMonPicBgAnimSpriteTemplate: @ 0x085DBE40
 	@ analyzed canonical ROM range 0x085DBE40-0x085DBE57
 	rodata_sprite_template 0x006D, 0x0067, 0x085DBC9C, 0x085DBD08, 0, 0x085DBDD4, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DBE58: battle_factory_screen.s: CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DBE58
-gBattleFactoryScreenData_085DBE58: @ 0x085DBE58
+	.globl sBattleFactorySwapSpriteSheets
+sBattleFactorySwapSpriteSheets: @ 0x085DBE58
 	@ analyzed canonical ROM range 0x085DBE58-0x085DBEA7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x50 bytes=80
@@ -168,15 +168,15 @@ gBattleFactoryScreenData_085DBE58: @ 0x085DBE58
 	.byte 0x38, 0xA3, 0x5D, 0x08, 0x00, 0x01, 0x6B, 0x00, 0x38, 0xA4, 0x5D, 0x08, 0x00, 0x01, 0x6C, 0x00
 	.byte 0x38, 0xA5, 0x5D, 0x08, 0x00, 0x08, 0x6D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DBEA8: battle_factory_screen.s: CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DBEA8
-gBattleFactoryScreenData_085DBEA8: @ 0x085DBEA8
+	.globl sBattleFactorySwapBallGfx
+sBattleFactorySwapBallGfx: @ 0x085DBEA8
 	@ analyzed canonical ROM range 0x085DBEA8-0x085DBEB7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x06BC, 0x0859, 0x0800, 0x0064, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085DBEB8: battle_factory_screen.s: CB2_InitSwapScreen
-	.globl gBattleFactoryScreenData_085DBEB8
-gBattleFactoryScreenData_085DBEB8: @ 0x085DBEB8
+	.globl sBattleFactorySwapSpritePalettes
+sBattleFactorySwapSpritePalettes: @ 0x085DBEB8
 	@ analyzed canonical ROM range 0x085DBEB8-0x085DC03B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x184 entries=194
@@ -206,28 +206,28 @@ gBattleFactoryScreenData_085DBEB8: @ 0x085DBEB8
 	.2byte 0x7FFF, 0x0000, 0x0000, 0x0000, 0xBF70, 0x085D, 0xBFD0, 0x085D
 	.2byte 0xC020, 0x085D
 	@ pret/pokeemerald-jp direct xref for 0x085DC03C: battle_factory_screen.s: Swap_InitAllSprites
-	.globl gBattleFactoryScreenData_085DC03C
-gBattleFactoryScreenData_085DC03C: @ 0x085DC03C
+	.globl sBattleFactorySwapPokeballSpriteTemplate
+sBattleFactorySwapPokeballSpriteTemplate: @ 0x085DC03C
 	@ analyzed canonical ROM range 0x085DC03C-0x085DC053
 	rodata_sprite_template 0x0064, 0x0064, 0x085DBEE0, 0x085DBF68, 0, gDummySpriteAffineAnimTable, BattleFactory_SpriteCB_Pokeball
 	@ pret/pokeemerald-jp direct xref for 0x085DC054: battle_factory_screen.s: Swap_InitAllSprites
-	.globl gBattleFactoryScreenData_085DC054
-gBattleFactoryScreenData_085DC054: @ 0x085DC054
+	.globl sBattleFactorySwapArrowSpriteTemplate
+sBattleFactorySwapArrowSpriteTemplate: @ 0x085DC054
 	@ analyzed canonical ROM range 0x085DC054-0x085DC06B
 	rodata_sprite_template 0x0065, 0x0066, 0x085DBEE8, 0x085DBF60, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DC06C: battle_factory_screen.s: Swap_InitAllSprites
-	.globl gBattleFactoryScreenData_085DC06C
-gBattleFactoryScreenData_085DC06C: @ 0x085DC06C
+	.globl sBattleFactorySwapMenuHighlightLeftSpriteTemplate
+sBattleFactorySwapMenuHighlightLeftSpriteTemplate: @ 0x085DC06C
 	@ analyzed canonical ROM range 0x085DC06C-0x085DC083
 	rodata_sprite_template 0x0066, 0x0066, 0x085DBEF0, 0x085DBF60, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DC084: battle_factory_screen.s: Swap_InitAllSprites
-	.globl gBattleFactoryScreenData_085DC084
-gBattleFactoryScreenData_085DC084: @ 0x085DC084
+	.globl sBattleFactorySwapMenuHighlightRightSpriteTemplate
+sBattleFactorySwapMenuHighlightRightSpriteTemplate: @ 0x085DC084
 	@ analyzed canonical ROM range 0x085DC084-0x085DC09B
 	rodata_sprite_template 0x0067, 0x0066, 0x085DBEF0, 0x085DBF60, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DC09C: battle_factory_screen.s: Swap_ShowSummaryMonSprite, OpenMonPic
-	.globl gBattleFactoryScreenData_085DC09C
-gBattleFactoryScreenData_085DC09C: @ 0x085DC09C
+	.globl sBattleFactorySwapMonPicBgAnimSpriteTemplate
+sBattleFactorySwapMonPicBgAnimSpriteTemplate: @ 0x085DC09C
 	@ analyzed canonical ROM range 0x085DC09C-0x085DC0B3
 	rodata_sprite_template 0x006D, 0x0067, 0x085DBEF8, 0x085DBF64, 0, 0x085DC030, SpriteCallbackDummy
 
