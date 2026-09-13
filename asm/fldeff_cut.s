@@ -348,7 +348,7 @@ _080D325C:
 	b _080D32AC
 	.align 2, 0
 _080D3274: .4byte sFieldMovePosition
-_080D3278: .4byte 0x08557164
+_080D3278: .4byte sSpriteImageSizes + 0x18
 _080D327C: .4byte sHyperCutStruct
 _080D3280: .4byte 0x03005B10
 _080D3284: .4byte FieldCallback_PrepareFadeInFromMenu
