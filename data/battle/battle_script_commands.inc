@@ -607,6 +607,7 @@ gBattlePalaceNatureToMoveGroupLikelihood: @ 0x082ECE18
 	@ pret/pokeemerald-jp direct xref for 0x082ECE7C: battle_script_commands.s: atk76_various
 	.globl gBattleScriptCommandsData_082ECE7C
 gBattleScriptCommandsData_082ECE7C: @ 0x082ECE7C
+.globl sBattlePalaceNatureToFlavorTextId
 sBattlePalaceNatureToFlavorTextId:
 	.byte 3 @ NATURE_HARDY: B_MSG_EAGER_FOR_MORE
 	.byte 0 @ NATURE_LONELY: B_MSG_GLINT_IN_EYE

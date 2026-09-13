@@ -19275,7 +19275,7 @@ _0804F6C4: .4byte gActiveBattler
 _0804F6C8: .4byte gBattleStruct
 _0804F6CC: .4byte gBitTable
 _0804F6D0: .4byte gBattleMons
-_0804F6D4: .4byte gBattleScriptCommandsData_082ECE7C
+_0804F6D4: .4byte sBattlePalaceNatureToFlavorTextId
 .Latk76_various_Case9:
 	ldr r4, _0804F6F0
 	adds r0, r4, #0
