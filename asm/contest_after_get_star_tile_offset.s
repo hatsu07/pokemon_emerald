@@ -2141,14 +2141,14 @@ _080DBC6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DBCD8: .4byte gContestData_08560A6C
+_080DBCD8: .4byte sSpritePalette_NextTurn
 _080DBCDC: .4byte gContestResources
 _080DBCE0: .4byte gSprites
 _080DBCE4: .4byte sSpriteSheet_NextTurn
-_080DBCE8: .4byte gContestData_08560A7C
-_080DBCEC: .4byte gContestData_085609D4
+_080DBCE8: .4byte sSpriteTemplates_NextTurn
+_080DBCEC: .4byte sNextTurnSpriteYPositions
 _080DBCF0: .4byte gContestantTurnOrder
-_080DBCF4: .4byte gContestData_08560AE4
+_080DBCF4: .4byte sSubspriteTable_NextTurn
 	thumb_func_end CreateNextTurnSprites
 
 	thumb_func_start CreateApplauseMeterSprite
@@ -5682,7 +5682,7 @@ _080DD808: .4byte gContestResources
 _080DD80C: .4byte gSprites
 _080DD810: .4byte OBJ_VRAM0 + 0x40
 _080DD814: .4byte REG_BG0CNT
-_080DD818: .4byte gContestData_085609D4
+_080DD818: .4byte sNextTurnSpriteYPositions
 _080DD81C: .4byte gContestantTurnOrder
 _080DD820:
 	mov r1, sb

@@ -6,8 +6,8 @@ sSliderHeartYPositions: @ 0x085609D0
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x24, 0x4C, 0x74, 0x9C
 	@ pret/pokeemerald-jp direct xref for 0x085609D4: contest.s: CreateNextTurnSprites, ShowHideNextTurnGfx
-	.globl gContestData_085609D4
-gContestData_085609D4: @ 0x085609D4
+	.globl sNextTurnSpriteYPositions
+sNextTurnSpriteYPositions: @ 0x085609D4
 	@ analyzed canonical ROM range 0x085609D4-0x085609D7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
@@ -40,40 +40,40 @@ sSpriteSheet_NextTurn: @ 0x08560A4C
 	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E24
 	rodata_compressed_sprite_sheet gLz77Asset_08D8E920, 0x00A0, 0x4E25
 	@ pret/pokeemerald-jp direct xref for 0x08560A6C: contest.s: CreateNextTurnSprites
-	.globl gContestData_08560A6C
-gContestData_08560A6C: @ 0x08560A6C
+	.globl sSpritePalette_NextTurn
+sSpritePalette_NextTurn: @ 0x08560A6C
 	@ analyzed canonical ROM range 0x08560A6C-0x08560A7B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x10 bytes=16
 	.byte 0x58, 0xEC, 0xD8, 0x08, 0x22, 0x4E, 0x00, 0x00, 0x00, 0x40, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08560A7C: contest.s: CreateNextTurnSprites
-	.globl gContestData_08560A7C
-gContestData_08560A7C: @ 0x08560A7C
+	.globl sSpriteTemplates_NextTurn
+sSpriteTemplates_NextTurn: @ 0x08560A7C
 	@ analyzed canonical ROM range 0x08560A7C-0x08560AE3
 	@ pointer/nullable table
 	.4byte 0x4E224E22 @ +0x0
-	.4byte gContestData_08560A6C + 0x8 @ +0x4
+	.4byte sSpritePalette_NextTurn + 0x8 @ +0x4
 	.4byte gDummySpriteAnimTable @ +0x8
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCallbackDummy @ +0x14
 	.4byte 0x4E224E23 @ +0x18
-	.4byte gContestData_08560A6C + 0x8 @ +0x1C
+	.4byte sSpritePalette_NextTurn + 0x8 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCallbackDummy @ +0x2C
 	.4byte 0x4E224E24 @ +0x30
-	.4byte gContestData_08560A6C + 0x8 @ +0x34
+	.4byte sSpritePalette_NextTurn + 0x8 @ +0x34
 	.4byte gDummySpriteAnimTable @ +0x38
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x40
 	.4byte SpriteCallbackDummy @ +0x44
 	.4byte 0x4E224E25 @ +0x48
-	.4byte gContestData_08560A6C + 0x8 @ +0x4C
+	.4byte sSpritePalette_NextTurn + 0x8 @ +0x4C
 	.4byte gDummySpriteAnimTable @ +0x50
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
@@ -82,18 +82,18 @@ gContestData_08560A7C: @ 0x08560A7C
 	.4byte 0x0005FCEC @ +0x60
 	.4byte 0x0040FC0C @ +0x64
 	@ pret/pokeemerald-jp direct xref for 0x08560AE4: contest.s: CreateNextTurnSprites
-	.globl gContestData_08560AE4
-gContestData_08560AE4: @ 0x08560AE4
+	.globl sSubspriteTable_NextTurn
+sSubspriteTable_NextTurn: @ 0x08560AE4
 	@ analyzed canonical ROM range 0x08560AE4-0x08560B13
 	@ pointer/nullable table
 	.4byte 0x00000002 @ +0x0
-	.4byte gContestData_08560A7C + 0x60 @ +0x4
+	.4byte sSpriteTemplates_NextTurn + 0x60 @ +0x4
 	.4byte gMoveLz77Data_Rom_C192AC @ +0x8
 	.4byte 0xABE10180 @ +0xC
 	.4byte 0x40000000 @ +0x10
 	.4byte 0 @ +0x14
 	.4byte 0xABE0ABE1 @ +0x18
-	.4byte gContestData_08560AE4 + 0x10 @ +0x1C
+	.4byte sSubspriteTable_NextTurn + 0x10 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
