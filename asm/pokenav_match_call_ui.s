@@ -1761,8 +1761,8 @@ _081C8682:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C869C: .4byte gPokenavMatchCallUiData_085F15C0
-_081C86A0: .4byte gPokenavMatchCallUiData_085F15C8
+_081C869C: .4byte sPokenavListArrowSpriteSheets
+_081C86A0: .4byte sPokenavListArrowPalettes
 	thumb_func_end LoadListArrowGfx
 
 	thumb_func_start CreateListArrowSprites

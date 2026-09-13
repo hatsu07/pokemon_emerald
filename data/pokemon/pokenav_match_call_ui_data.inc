@@ -25,21 +25,24 @@ sMatchCallFlavorTextLineOffsets: @ 0x085F15BB
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x02, 0x04, 0x06, 0x07, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F15C0: pokenav_match_call_ui.s: LoadListArrowGfx
-	.globl gPokenavMatchCallUiData_085F15C0
-gPokenavMatchCallUiData_085F15C0: @ 0x085F15C0
+	.globl sPokenavListArrowSpriteSheets
+sPokenavListArrowSpriteSheets: @ 0x085F15C0
 	@ analyzed canonical ROM range 0x085F15C0-0x085F15C7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.4byte gMatchCallRightArrowGfx
 	.2byte 0x00C0, 0x000A @ size, tileTag
 	@ pret/pokeemerald-jp direct xref for 0x085F15C8: pokenav_match_call_ui.s: LoadListArrowGfx
-	.globl gPokenavMatchCallUiData_085F15C8
-gPokenavMatchCallUiData_085F15C8: @ 0x085F15C8
+	.globl sPokenavListArrowPalettes
+sPokenavListArrowPalettes: @ 0x085F15C8
 	@ analyzed canonical ROM range 0x085F15C8-0x085F15DF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.4byte gMatchCallRightArrowPal
 	.2byte 0x0014, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000 @ paletteTag + following JP-local fields
+	.globl sPokenavListArrowOamData_RightArrow
+sPokenavListArrowOamData_RightArrow: @ 0x085F15D8
+	@ upstream role: sOamData_RightArrow
 	.2byte 0x8000, 0x0000, 0x0C00, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F15E0: pokenav_match_call_ui.s: CreateListArrowSprites
 	.globl gPokenavMatchCallUiData_085F15E0
@@ -47,7 +50,7 @@ gPokenavMatchCallUiData_085F15E0: @ 0x085F15E0
 	@ analyzed canonical ROM range 0x085F15E0-0x085F15FF
 	@ pointer/nullable table
 	.4byte 0x0014000A @ +0x0
-	.4byte gPokenavMatchCallUiData_085F15C8 + 0x10 @ +0x4
+	.4byte sPokenavListArrowOamData_RightArrow @ +0x4
 	.4byte gDummySpriteAnimTable @ +0x8
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
