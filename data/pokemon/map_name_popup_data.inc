@@ -331,5 +331,4 @@ sBerryPicRotatingAnimCmds: @ 0x0855A7A4
 	.globl gItemMenuIconsData_0855A7AC
 gItemMenuIconsData_0855A7AC: @ 0x0855A7AC
 	@ analyzed canonical ROM range 0x0855A7AC-0x0855A7C3
-sSpriteTemplate_0855A7AC: @ 0x0855A7AC
 	rodata_sprite_template 0xFFFF, 0x7544, 0x0855A700, 0x0855A710, 0x0855A714, 0x0855A7A4, SpriteCallbackDummy

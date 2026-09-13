@@ -222,7 +222,6 @@ gMirageTowerData_085E7F60: @ 0x085E7F60
 	.globl gMirageTowerData_085E7FBC
 gMirageTowerData_085E7FBC: @ 0x085E7FBC
 	@ analyzed canonical ROM range 0x085E7FBC-0x085E7FD3
-sSpriteTemplate_085E7FBC: @ 0x085E7FBC
 	rodata_sprite_template 0xFFFF, 0xFFFF, 0x085E7FB0, 0x085E7FB8, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085E7FD4: mirage_tower.s: TryStartMirageTowerPulseBlendEffect
 	.globl gMirageTowerData_085E7FD4

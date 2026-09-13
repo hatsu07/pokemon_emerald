@@ -547,7 +547,6 @@ gBerryBlenderStartSpriteSheet: @ 0x0830FB48
 	.globl gBerryBlenderData_0830FB50
 gBerryBlenderData_0830FB50: @ 0x0830FB50
 	@ analyzed canonical ROM range 0x0830FB50-0x0830FB67
-sSpriteTemplate_0830FB50: @ 0x0830FB50
 	rodata_sprite_template 0x303A, 0xB5D2, 0x0830FB34, 0x0830FB44, 0, gDummySpriteAffineAnimTable, SpriteCB_Start
 	@ pret/pokeemerald-jp direct xref for 0x0830FB68: berry_blender.s: BerryBlender_CreateBerrySprite
 	.globl gBerryBlenderData_0830FB68

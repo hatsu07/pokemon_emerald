@@ -112,7 +112,6 @@ gPokenavMainMenuData_085F13CC: @ 0x085F13CC
 	.globl gPokenavMainMenuData_085F13DC
 gPokenavMainMenuData_085F13DC: @ 0x085F13DC
 	@ confirmed contiguous ROM pointer table: 12 entries from this address
-sPointerTable_085F13DC:
 	@ analyzed canonical ROM range 0x085F13DC-0x085F140B
 	@ pointer/nullable table
 	.4byte gText_PokenavMatchCall_SelfIntroduction + 0x8 @ +0x0
@@ -273,7 +272,6 @@ gSpinningPokenavSpriteTemplate:
 	.globl gPokenavMainMenuData_085F14F0
 gPokenavMainMenuData_085F14F0: @ 0x085F14F0
 	@ analyzed canonical ROM range 0x085F14F0-0x085F1507
-sSpriteTemplate_085F14F0: @ 0x085F14F0
 	rodata_sprite_template 0x0002, 0x0001, 0x085F14E0, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085F1508: pokenav_main_menu.s: InitHoennMapHeaderSprites
 	.globl gPokenavMainMenuData_085F1508

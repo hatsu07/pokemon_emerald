@@ -23,5 +23,4 @@ gResetRtcCursorAnims: @ 0x084E8B34
 gResetRtcScreenData_084E8B40: @ 0x084E8B40
 	@ analyzed canonical ROM range 0x084E8B40-0x084E8B57
 gResetRtcCursorSpriteTemplate: @ 0x084E8B40
-sSpriteTemplate_084E8B40: @ 0x084E8B40
 	rodata_sprite_template 0xFFFF, 0x1000, gResetRtcCursorOam, gResetRtcCursorAnims, gResetRtcCursorFrameImages, gDummySpriteAffineAnimTable, SpriteCallbackDummy

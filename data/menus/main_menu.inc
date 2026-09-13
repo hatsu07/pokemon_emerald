@@ -163,7 +163,6 @@ sMenuActions_Gender: @ 0x082D29A8
 	.globl gMainMenuData_082D29B8
 gMainMenuData_082D29B8: @ 0x082D29B8
 	@ confirmed contiguous ROM pointer table: 40 entries from this address
-sPointerTable_082D29B8:
 	@ analyzed canonical ROM range 0x082D29B8-0x082D2A07
 	@ pointer/nullable table
 	.4byte gText_DefaultNameStu @ +0x0

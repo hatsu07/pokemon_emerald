@@ -175,7 +175,6 @@ gPokemonJumpData_082CF6BC: @ 0x082CF6BC
 	.globl gPokemonJumpData_082CF6CC
 gPokemonJumpData_082CF6CC: @ 0x082CF6CC
 	@ analyzed canonical ROM range 0x082CF6CC-0x082CF6E3
-sSpriteTemplate_082CF6CC: @ 0x082CF6CC
 	rodata_sprite_template 0x0000, 0x0000, 0x082CF754, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082CF6E4: pokemon_jump.s: CreateVineSprites, UpdateVineAnim
 	.globl gPokemonJumpData_082CF6E4
@@ -199,7 +198,6 @@ gPokemonJumpData_082CF734: @ 0x082CF734
 	.globl gPokemonJumpData_082CF744
 gPokemonJumpData_082CF744: @ 0x082CF744
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_082CF744:
 	@ analyzed canonical ROM range 0x082CF744-0x082CF897
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x04, 0xF8, 0x2C, 0x08, 0x1C, 0xF8, 0x2C, 0x08, 0x34, 0xF8, 0x2C, 0x08, 0x4C, 0xF8, 0x2C, 0x08
@@ -228,7 +226,6 @@ sPointerTable_082CF744:
 	.globl gPokemonJumpData_082CF898
 gPokemonJumpData_082CF898: @ 0x082CF898
 	@ analyzed canonical ROM range 0x082CF898-0x082CF8AF
-sSpriteTemplate_082CF898: @ 0x082CF898
 	rodata_sprite_template 0x000A, 0x0005, 0x082CF864, 0x082CF890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082CF8B0: pokemon_jump.s: LoadPokeJumpGfx
 	.globl gPokemonJumpData_082CF8B0
@@ -403,7 +400,6 @@ gPokemonJumpData_082D1A80: @ 0x082D1A80
 	.globl gPokemonJumpData_082D1AC0
 gPokemonJumpData_082D1AC0: @ 0x082D1AC0
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_082D1AC0:
 	@ analyzed canonical ROM range 0x082D1AC0-0x082D1AEB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	.2byte 0x1A88, 0x082D, 0x1A90, 0x082D, 0x1A9C, 0x082D, 0x1AAC, 0x082D
@@ -413,7 +409,6 @@ sPointerTable_082D1AC0:
 	.globl gPokemonJumpData_082D1AEC
 gPokemonJumpData_082D1AEC: @ 0x082D1AEC
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_082D1AEC:
 	@ analyzed canonical ROM range 0x082D1AEC-0x082D1AFB
 	@ pointer/nullable table
 	.4byte gPokemonJumpData_082D1AC0 + 0x10 @ +0x0
@@ -463,7 +458,6 @@ gPokemonJumpData_082D1F64: @ 0x082D1F64
 	.globl gPokemonJumpData_082D1FBC
 gPokemonJumpData_082D1FBC: @ 0x082D1FBC
 	@ analyzed canonical ROM range 0x082D1FBC-0x082D1FD3
-sSpriteTemplate_082D1FBC: @ 0x082D1FBC
 	rodata_sprite_template 0x2000, 0x2000, gOamData_AffineOff_ObjNormal_32x32, 0x082D1FA4, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082D1FD4: pokemon_jump.s: CreateStaticCountdownTask, Task_StaticCountdown
 	.globl gPokemonJumpData_082D1FD4
@@ -507,11 +501,9 @@ gPokemonJumpData_082D2460: @ 0x082D2460
 	.globl gPokemonJumpData_082D251C
 gPokemonJumpData_082D251C: @ 0x082D251C
 	@ analyzed canonical ROM range 0x082D251C-0x082D2533
-sSpriteTemplate_082D251C: @ 0x082D251C
 	rodata_sprite_template 0x0000, 0x0000, 0x082D2468, 0x082D2490, 0, 0x082D250C, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082D2534: pokemon_jump.s: CreateStartSprite
 	.globl gPokemonJumpData_082D2534
 gPokemonJumpData_082D2534: @ 0x082D2534
 	@ analyzed canonical ROM range 0x082D2534-0x082D254B
-sSpriteTemplate_082D2534: @ 0x082D2534
 	rodata_sprite_template 0x0000, 0x0000, 0x082D2470, 0x082D24AC, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy

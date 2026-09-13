@@ -358,7 +358,6 @@ gUnionRoomChatData_082C5DB4: @ 0x082C5DB4
 	.globl gUnionRoomChatData_082C5DD4
 gUnionRoomChatData_082C5DD4: @ 0x082C5DD4
 	@ analyzed canonical ROM range 0x082C5DD4-0x082C5DEB
-sSpriteTemplate_082C5DD4: @ 0x082C5DD4
 	rodata_sprite_template 0x0002, 0x0000, 0x082C5DCC, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_TextEntryCursor
 	@ pret/pokeemerald-jp direct xref for 0x082C5DEC: union_room_chat.s: CreateTextEntrySprites
 	.globl gUnionRoomChatData_082C5DEC
@@ -398,11 +397,9 @@ gUnionRoomChatData_082C5DEC: @ 0x082C5DEC
 	.globl gUnionRoomChatData_082C5E44
 gUnionRoomChatData_082C5E44: @ 0x082C5E44
 	@ analyzed canonical ROM range 0x082C5E44-0x082C5E5B
-sSpriteTemplate_082C5E44: @ 0x082C5E44
 	rodata_sprite_template 0x0003, 0x0000, 0x082C5E04, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082C5E5C: union_room_chat.s: CreateRButtonSprites
 	.globl gUnionRoomChatData_082C5E5C
 gUnionRoomChatData_082C5E5C: @ 0x082C5E5C
 	@ analyzed canonical ROM range 0x082C5E5C-0x082C5E73
-sSpriteTemplate_082C5E5C: @ 0x082C5E5C
 	rodata_sprite_template 0x0004, 0x0000, 0x082C5E0C, 0x082C5E34, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy

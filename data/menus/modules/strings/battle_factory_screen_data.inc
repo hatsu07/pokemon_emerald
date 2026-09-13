@@ -135,31 +135,26 @@ gBattleFactoryScreenData_085DBC81: @ 0x085DBC81
 	.globl gBattleFactoryScreenData_085DBDE0
 gBattleFactoryScreenData_085DBDE0: @ 0x085DBDE0
 	@ analyzed canonical ROM range 0x085DBDE0-0x085DBDF7
-sSpriteTemplate_085DBDE0: @ 0x085DBDE0
 	rodata_sprite_template 0x0064, 0x0064, 0x085DBC84, 0x085DBD0C, 0, gDummySpriteAffineAnimTable, BattleFactory_SpriteCB_Pokeball
 	@ pret/pokeemerald-jp direct xref for 0x085DBDF8: battle_factory_screen.s: Select_InitAllSprites
 	.globl gBattleFactoryScreenData_085DBDF8
 gBattleFactoryScreenData_085DBDF8: @ 0x085DBDF8
 	@ analyzed canonical ROM range 0x085DBDF8-0x085DBE0F
-sSpriteTemplate_085DBDF8: @ 0x085DBDF8
 	rodata_sprite_template 0x0065, 0x0066, 0x085DBC8C, 0x085DBD04, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DBE10: battle_factory_screen.s: Select_InitAllSprites
 	.globl gBattleFactoryScreenData_085DBE10
 gBattleFactoryScreenData_085DBE10: @ 0x085DBE10
 	@ analyzed canonical ROM range 0x085DBE10-0x085DBE27
-sSpriteTemplate_085DBE10: @ 0x085DBE10
 	rodata_sprite_template 0x0066, 0x0066, 0x085DBC94, 0x085DBD04, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DBE28: battle_factory_screen.s: Select_InitAllSprites
 	.globl gBattleFactoryScreenData_085DBE28
 gBattleFactoryScreenData_085DBE28: @ 0x085DBE28
 	@ analyzed canonical ROM range 0x085DBE28-0x085DBE3F
-sSpriteTemplate_085DBE28: @ 0x085DBE28
 	rodata_sprite_template 0x0067, 0x0066, 0x085DBC94, 0x085DBD04, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DBE40: battle_factory_screen.s: Select_ShowSummaryMonSprite, Select_ShowChosenMons
 	.globl gBattleFactoryScreenData_085DBE40
 gBattleFactoryScreenData_085DBE40: @ 0x085DBE40
 	@ analyzed canonical ROM range 0x085DBE40-0x085DBE57
-sSpriteTemplate_085DBE40: @ 0x085DBE40
 	rodata_sprite_template 0x006D, 0x0067, 0x085DBC9C, 0x085DBD08, 0, 0x085DBDD4, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DBE58: battle_factory_screen.s: CB2_InitSwapScreen
 	.globl gBattleFactoryScreenData_085DBE58
@@ -214,31 +209,26 @@ gBattleFactoryScreenData_085DBEB8: @ 0x085DBEB8
 	.globl gBattleFactoryScreenData_085DC03C
 gBattleFactoryScreenData_085DC03C: @ 0x085DC03C
 	@ analyzed canonical ROM range 0x085DC03C-0x085DC053
-sSpriteTemplate_085DC03C: @ 0x085DC03C
 	rodata_sprite_template 0x0064, 0x0064, 0x085DBEE0, 0x085DBF68, 0, gDummySpriteAffineAnimTable, BattleFactory_SpriteCB_Pokeball
 	@ pret/pokeemerald-jp direct xref for 0x085DC054: battle_factory_screen.s: Swap_InitAllSprites
 	.globl gBattleFactoryScreenData_085DC054
 gBattleFactoryScreenData_085DC054: @ 0x085DC054
 	@ analyzed canonical ROM range 0x085DC054-0x085DC06B
-sSpriteTemplate_085DC054: @ 0x085DC054
 	rodata_sprite_template 0x0065, 0x0066, 0x085DBEE8, 0x085DBF60, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DC06C: battle_factory_screen.s: Swap_InitAllSprites
 	.globl gBattleFactoryScreenData_085DC06C
 gBattleFactoryScreenData_085DC06C: @ 0x085DC06C
 	@ analyzed canonical ROM range 0x085DC06C-0x085DC083
-sSpriteTemplate_085DC06C: @ 0x085DC06C
 	rodata_sprite_template 0x0066, 0x0066, 0x085DBEF0, 0x085DBF60, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DC084: battle_factory_screen.s: Swap_InitAllSprites
 	.globl gBattleFactoryScreenData_085DC084
 gBattleFactoryScreenData_085DC084: @ 0x085DC084
 	@ analyzed canonical ROM range 0x085DC084-0x085DC09B
-sSpriteTemplate_085DC084: @ 0x085DC084
 	rodata_sprite_template 0x0067, 0x0066, 0x085DBEF0, 0x085DBF60, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085DC09C: battle_factory_screen.s: Swap_ShowSummaryMonSprite, OpenMonPic
 	.globl gBattleFactoryScreenData_085DC09C
 gBattleFactoryScreenData_085DC09C: @ 0x085DC09C
 	@ analyzed canonical ROM range 0x085DC09C-0x085DC0B3
-sSpriteTemplate_085DC09C: @ 0x085DC09C
 	rodata_sprite_template 0x006D, 0x0067, 0x085DBEF8, 0x085DBF64, 0, 0x085DC030, SpriteCallbackDummy
 
 	@ src/strings.c:1004 gText_PkmnSwap

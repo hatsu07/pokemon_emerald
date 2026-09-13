@@ -455,7 +455,6 @@ gDodrioBerryPickingData_082CEA6C: @ 0x082CEA6C
 	.globl gDodrioBerryPickingData_082CEAB4
 gDodrioBerryPickingData_082CEAB4: @ 0x082CEAB4
 	@ confirmed contiguous ROM pointer table: 5 entries from this address
-sPointerTable_082CEAB4:
 	@ analyzed canonical ROM range 0x082CEAB4-0x082CEB63
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x8C, 0xEA, 0x2C, 0x08, 0x94, 0xEA, 0x2C, 0x08, 0x9C, 0xEA, 0x2C, 0x08, 0xA4, 0xEA, 0x2C, 0x08

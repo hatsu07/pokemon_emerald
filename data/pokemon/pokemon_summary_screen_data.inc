@@ -12,7 +12,6 @@ gPokemonSummaryScreenData_085ED40C: @ 0x085ED40C
 	.globl gPokemonSummaryScreenData_085ED414
 gPokemonSummaryScreenData_085ED414: @ 0x085ED414
 	@ analyzed canonical ROM range 0x085ED414-0x085ED42B
-sSpriteTemplate_085ED414: @ 0x085ED414
 	rodata_sprite_template 0x7532, 0x7532, 0x085ED2F0, 0x085ED3B0, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085ED42C: pokemon_summary_screen.s: SetMoveTypeSpritePosAndType
 	.globl gPokemonSummaryScreenData_085ED42C
@@ -88,7 +87,6 @@ gPokemonSummaryScreenData_085ED550: @ 0x085ED550
 	.globl gPokemonSummaryScreenData_085ED558
 gPokemonSummaryScreenData_085ED558: @ 0x085ED558
 	@ analyzed canonical ROM range 0x085ED558-0x085ED56F
-sSpriteTemplate_085ED558: @ 0x085ED558
 	rodata_sprite_template 0x7531, 0x7531, 0x085ED4EC, 0x085ED52C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085ED570: pokemon_summary_screen.s: CreateMonMarkingsSprite
 	.globl gPokemonSummaryScreenData_085ED570

@@ -114,5 +114,4 @@ gCreditsData_085C79D8: @ 0x085C79D8
 	.globl gCreditsData_085C7A14
 gCreditsData_085C7A14: @ 0x085C7A14
 	@ analyzed canonical ROM range 0x085C7A14-0x085C7A2B
-sSpriteTemplate_085C7A14: @ 0x085C7A14
 	rodata_sprite_template 0x03E9, 0x03E9, 0x085C79E8, 0x085C7A08, 0, gDummySpriteAffineAnimTable, SpriteCB_CreditsMonBg

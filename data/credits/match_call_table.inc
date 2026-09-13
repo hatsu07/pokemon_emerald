@@ -39,7 +39,6 @@ gMatchCallData_085D7A1C: @ 0x085D7A1C
 	.globl gMatchCallData_085D7A28
 gMatchCallData_085D7A28: @ 0x085D7A28
 	@ confirmed contiguous ROM pointer table: 6 entries from this address
-sPointerTable_085D7A28:
 	@ analyzed canonical ROM range 0x085D7A28-0x085D7A53
 	@ semantic recovery: rodata; byte-verified against linked ROM
 sPopulateMatchCallStringVarFuncs: @ 0x085D7A28
@@ -74,7 +73,6 @@ sBattleFrontierFacilityNames: @ 0x085D7A84
 	.globl gMatchCallData_085D7AA0
 gMatchCallData_085D7AA0: @ 0x085D7AA0
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_085D7AA0:
 	@ analyzed canonical ROM range 0x085D7AA0-0x085D7AAF
 	@ pointer/nullable table
 	.4byte DirectSoundWaveData_Instrument_050_JP_0867B868 + 0x4fff @ +0x0

@@ -2,7 +2,6 @@
 	.globl gEasyChatData_08579ED8
 gEasyChatData_08579ED8: @ 0x08579ED8
 	@ confirmed contiguous ROM pointer table: 22 entries from this address
-sPointerTable_08579ED8:
 	@ analyzed canonical ROM range 0x08579ED8-0x08579F2F
 	@ pointer/nullable table
 	.4byte gText_EasyChatGroupPokemon @ +0x0

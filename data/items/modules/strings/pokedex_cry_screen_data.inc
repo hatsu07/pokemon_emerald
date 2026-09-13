@@ -129,7 +129,6 @@ gPokedexCryScreenData_085987E6: @ 0x085987E6
 	.globl gPokedexCryScreenData_0859881C
 gPokedexCryScreenData_0859881C: @ 0x0859881C
 	@ analyzed canonical ROM range 0x0859881C-0x08598833
-sSpriteTemplate_0859881C: @ 0x0859881C
 	rodata_sprite_template 0x2000, 0x2000, 0x08598814, 0x08598810, 0, gDummySpriteAffineAnimTable, SpriteCB_CryMeterNeedle
 	@ pret/pokeemerald-jp direct xref for 0x08598834: pokedex_cry_screen.s: LoadCryMeter
 	.globl gPokedexCryScreenData_08598834

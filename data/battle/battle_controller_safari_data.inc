@@ -2,7 +2,6 @@
 	.globl gBattleControllerSafariData_085ACD28
 gBattleControllerSafariData_085ACD28: @ 0x085ACD28
 	@ confirmed contiguous ROM pointer table: 57 entries from this address
-sPointerTable_085ACD28:
 	@ analyzed canonical ROM range 0x085ACD28-0x085AD0A7
 	@ semantic recovery: rodata; byte-verified against linked ROM
 sSafariBufferCommands: @ 0x085ACD28

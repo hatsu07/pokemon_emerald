@@ -14,7 +14,6 @@ gMonMarkingsData_0857AAA8: @ 0x0857AAA8
 	.globl gMonMarkingsData_0857AB00
 gMonMarkingsData_0857AB00: @ 0x0857AB00
 	@ confirmed contiguous ROM pointer table: 10 entries from this address
-sPointerTable_0857AB00:
 	@ analyzed canonical ROM range 0x0857AB00-0x0857AB37
 	@ pointer/nullable table
 	.4byte gMonMarkingsData_0857AAA8 + 0x8 @ +0x0
@@ -58,7 +57,6 @@ gMonMarkingsData_0857AB40: @ 0x0857AB40
 	.globl gMonMarkingsData_0857ABC8
 gMonMarkingsData_0857ABC8: @ 0x0857ABC8
 	@ confirmed contiguous ROM pointer table: 16 entries from this address
-sPointerTable_0857ABC8:
 	@ analyzed canonical ROM range 0x0857ABC8-0x0857AC07
 	@ pointer/nullable table
 	.4byte gMonMarkingsData_0857AB40 + 0x8 @ +0x0

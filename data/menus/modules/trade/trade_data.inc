@@ -3771,7 +3771,6 @@ gTradeData_0830083C: @ 0x0830083C
 	.globl gTradeData_0830088C
 gTradeData_0830088C: @ 0x0830088C
 	@ analyzed canonical ROM range 0x0830088C-0x083008A3
-sSpriteTemplate_0830088C: @ 0x0830088C
 	rodata_sprite_template 0x012C, 0x0929, 0x08300814, 0x0830082C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x083008A4: trade.s: CB2_CreateTradeMenu, CB2_ReturnToTradeMenu
 	.globl gTradeData_083008A4

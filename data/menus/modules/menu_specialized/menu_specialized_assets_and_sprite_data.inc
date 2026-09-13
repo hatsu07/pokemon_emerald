@@ -223,7 +223,6 @@ gMenuSpecializedData_085FA898: @ 0x085FA898
 	.globl gMenuSpecializedData_085FA8A0
 gMenuSpecializedData_085FA8A0: @ 0x085FA8A0
 	@ analyzed canonical ROM range 0x085FA8A0-0x085FA8B7
-sSpriteTemplate_085FA8A0: @ 0x085FA8A0
 	rodata_sprite_template 0x0064, 0x0064, 0x085FA870, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ src/menu_specialized.c LoadConditionMonPicTemplate: dataPal
 	@ struct SpritePalette { NULL, TAG_CONDITION_MON }; exact JP 8-byte initializer.
@@ -257,7 +256,6 @@ gMenuSpecializedData_085FA8E0: @ 0x085FA8E0
 	.globl gMenuSpecializedData_085FA8F8
 gMenuSpecializedData_085FA8F8: @ 0x085FA8F8
 	@ analyzed canonical ROM range 0x085FA8F8-0x085FA90F
-sSpriteTemplate_085FA8F8: @ 0x085FA8F8
 	rodata_sprite_template 0x0065, 0x0065, 0x085FA878, 0x085FA890, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085FA910: menu_specialized.s: LoadConditionSparkle
 	.globl gMenuSpecializedData_085FA910
@@ -281,7 +279,6 @@ gMenuSpecializedData_085FA918: @ 0x085FA918
 	.globl gMenuSpecializedData_085FA964
 gMenuSpecializedData_085FA964: @ 0x085FA964
 	@ analyzed canonical ROM range 0x085FA964-0x085FA97B
-sSpriteTemplate_085FA964: @ 0x085FA964
 	rodata_sprite_template 0x0068, 0x0068, 0x085FA920, 0x085FA948, 0, gDummySpriteAffineAnimTable, SpriteCB_ConditionSparkle
 	@ pret/pokeemerald-jp direct xref for 0x085FA97C: menu_specialized.s: SetConditionSparklePosition
 	.globl gMenuSpecializedData_085FA97C

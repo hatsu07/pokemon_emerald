@@ -501,7 +501,6 @@ gRematchTable: @ 0x0852AD40
 	.globl gBattleSetupData_0852B220
 gBattleSetupData_0852B220: @ 0x0852B220
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_0852B220:
 	@ analyzed canonical ROM range 0x0852B220-0x0852B22F
 	@ pointer/nullable table
 	.4byte DirectSoundWaveData_Instrument_050_JP_0867B868 + 0x4fff @ +0x0

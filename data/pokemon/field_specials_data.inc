@@ -335,7 +335,6 @@ gFieldSpecialsData_08592A8C: @ 0x08592A8C
 	.globl gFieldSpecialsData_08592A9C
 gFieldSpecialsData_08592A9C: @ 0x08592A9C
 	@ confirmed contiguous ROM pointer table: 25 entries from this address
-sPointerTable_08592A9C:
 	@ analyzed canonical ROM range 0x08592A9C-0x08592AFF
 	@ pointer/nullable table
 	.4byte BattleFrontier_Lounge5_Text_NatureGirlAttackHighAttackLow_Copy_Rom_239047 @ +0x0

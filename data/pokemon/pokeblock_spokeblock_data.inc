@@ -132,7 +132,6 @@ gPokeblockCase_SpritePal: @ 0x08592148
 	.globl gPokeblockSpokeblockData_08592150
 gPokeblockSpokeblockData_08592150: @ 0x08592150
 	@ analyzed canonical ROM range 0x08592150-0x08592167
-sSpriteTemplate_08592150: @ 0x08592150
 	rodata_sprite_template 0x39D0, 0x39D0, 0x08592100, 0x08592110, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08592168: pokeblock.s: PrintOnPokeblockWindow
 	.globl gPokeblockSpokeblockData_08592168

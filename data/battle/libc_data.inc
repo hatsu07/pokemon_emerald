@@ -82,7 +82,6 @@ gLibcData_0890F1E8: @ 0x0890F1E8
 	.globl gLibcData_0890F1EC
 gLibcData_0890F1EC: @ 0x0890F1EC
 	@ confirmed contiguous ROM pointer table: 10 entries from this address
-sPointerTable_0890F1EC:
 	@ analyzed canonical ROM range 0x0890F1EC-0x0890F21B
 	@ pointer/nullable table
 	.4byte gLibcLocaleDecimalPoint @ +0x0

@@ -2,7 +2,6 @@
 	.globl gTrainerHillData_085FB90C
 gTrainerHillData_085FB90C: @ 0x085FB90C
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_085FB90C:
 	@ analyzed canonical ROM range 0x085FB90C-0x085FB91B
 	@ pointer/nullable table
 	.4byte TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle + 0xE @ +0x0

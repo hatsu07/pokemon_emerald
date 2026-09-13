@@ -16,7 +16,6 @@ gFieldWeatherEffectData_0852A7F8: @ 0x0852A7F8
 	.globl gFieldWeatherEffectData_0852A814
 gFieldWeatherEffectData_0852A814: @ 0x0852A814
 	@ analyzed canonical ROM range 0x0852A814-0x0852A82B
-sSpriteTemplate_0852A814: @ 0x0852A814
 	rodata_sprite_template 0x1200, 0x1201, 0x0852A800, 0x0852A810, 0, gDummySpriteAffineAnimTable, UpdateCloudSprite
 	@ pret/pokeemerald-jp direct xref for 0x0852A82C: field_weather_effect.s: CreateRainSprite
 	.globl gFieldWeatherEffectData_0852A82C
@@ -38,7 +37,6 @@ gFieldWeatherEffectData_0852A82C: @ 0x0852A82C
 	.globl gFieldWeatherEffectData_0852A8C8
 gFieldWeatherEffectData_0852A8C8: @ 0x0852A8C8
 	@ analyzed canonical ROM range 0x0852A8C8-0x0852A8DF
-sSpriteTemplate_0852A8C8: @ 0x0852A8C8
 	rodata_sprite_template 0x1206, 0x1200, 0x0852A88C, 0x0852A8BC, 0, gDummySpriteAffineAnimTable, UpdateRainSprite
 	@ pret/pokeemerald-jp direct xref for 0x0852A8E0: field_weather_effect.s: StartRainSpriteFall, UpdateRainSprite
 	.globl gFieldWeatherEffectData_0852A8E0

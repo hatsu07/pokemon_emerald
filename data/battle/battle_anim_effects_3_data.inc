@@ -280,7 +280,6 @@ gBattleAnimEffects3Data_085AD554: @ 0x085AD554
 	.globl gBattleAnimEffects3Data_085AD574
 gBattleAnimEffects3Data_085AD574: @ 0x085AD574
 	@ analyzed canonical ROM range 0x085AD574-0x085AD58B
-sSpriteTemplate_085AD574: @ 0x085AD574
 	rodata_sprite_template 0x2803, 0x2803, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimFacadeSweatDrop
 	.globl gFacadeBlendColors
 gFacadeBlendColors: @ 0x085AD58C

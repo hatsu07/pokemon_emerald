@@ -814,7 +814,6 @@ gBattleTransitionSharedPalettes: @ 0x085A8984
 	.globl gBattleTransitionData_085A8A8C
 gBattleTransitionData_085A8A8C: @ 0x085A8A8C
 	@ confirmed contiguous ROM pointer table: 7 entries from this address
-sPointerTable_085A8A8C:
 	@ analyzed canonical ROM range 0x085A8A8C-0x085A8A9F
 gBattleTransitionMugshotPaletteGroupPointers: @ 0x085A8A8C
 	@ pointer/nullable table
@@ -1060,7 +1059,6 @@ gBattleTransitionPhase32RevealOrder: @ 0x085A9503
 	.globl gBattleControllerLinkPartnerData_085A9544
 gBattleControllerLinkPartnerData_085A9544: @ 0x085A9544
 	@ confirmed contiguous ROM pointer table: 57 entries from this address
-sPointerTable_085A9544:
 	@ analyzed canonical ROM range 0x085A9544-0x085A966E
 	@ semantic recovery: rodata; byte-verified against linked ROM
 gLinkPartnerBufferCommandHandlers: @ 0x085A9544

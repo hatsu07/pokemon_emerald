@@ -43,7 +43,6 @@ gBattleDebugStatTextJP_SpDefense_5ABC1B: @ 0x085ABC1B
 	.space 0x5 - (. - gBattleDebugStatTextJP_SpDefense_5ABC1B)
 	.endif
 	@ analyzed canonical ROM range 0x085ABC20-0x085ABC37
-sSpriteTemplate_085ABC20: @ 0x085ABC20
 	rodata_sprite_template 0xBC07, 0x085A, gBattleDebugStatTextJP_SpAttack_5ABC16, gBattleDebugStatTextJP_Attack_5ABC0C, gBattleDebugStatTextJP_SpDefense_5ABC1B, gBattleDebugStatTextJP_Defense_5ABC11, gText_BattleStatName_Speed
 .elseif .L__inc_fragment_select_54a0826dc30b == 2
 

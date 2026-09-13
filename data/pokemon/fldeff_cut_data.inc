@@ -39,5 +39,4 @@ gSpritePalette_CutGrass: @ 0x085571C0
 	.globl gFldeffCutData_085571C8
 gFldeffCutData_085571C8: @ 0x085571C8
 	@ analyzed canonical ROM range 0x085571C8-0x085571DF
-sSpriteTemplate_085571C8: @ 0x085571C8
 	rodata_sprite_template 0xFFFF, 0x1000, 0x085571A4, sSpriteAnimTable_CutGrass, sSpriteImageTable_CutGrass, gDummySpriteAffineAnimTable, CutGrassSpriteCallback1

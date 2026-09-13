@@ -48,7 +48,6 @@ gWallclockData_08591C64: @ 0x08591C64
 	.globl gWallclockData_08591C9C
 gWallclockData_08591C9C: @ 0x08591C9C
 	@ analyzed canonical ROM range 0x08591C9C-0x08591CB3
-sSpriteTemplate_08591C9C: @ 0x08591C9C
 	rodata_sprite_template 0x1000, 0x1000, 0x08591C7C, 0x08591C94, 0, gDummySpriteAffineAnimTable, SpriteCB_MinuteHand
 	@ pret/pokeemerald-jp direct xref for 0x08591CB4: wallclock.s: CB2_StartWallClock, CB2_ViewWallClock
 	.globl gWallclockData_08591CB4
@@ -64,13 +63,11 @@ gWallclockData_08591CB4: @ 0x08591CB4
 	.globl gWallclockData_08591CEC
 gWallclockData_08591CEC: @ 0x08591CEC
 	@ analyzed canonical ROM range 0x08591CEC-0x08591D03
-sSpriteTemplate_08591CEC: @ 0x08591CEC
 	rodata_sprite_template 0x1000, 0x1000, 0x08591CCC, 0x08591CE4, 0, gDummySpriteAffineAnimTable, SpriteCB_AMIndicator
 	@ pret/pokeemerald-jp direct xref for 0x08591D04: wallclock.s: CB2_StartWallClock, CB2_ViewWallClock
 	.globl gWallclockData_08591D04
 gWallclockData_08591D04: @ 0x08591D04
 	@ analyzed canonical ROM range 0x08591D04-0x08591D1B
-sSpriteTemplate_08591D04: @ 0x08591D04
 	rodata_sprite_template 0x1000, 0x1000, 0x08591CCC, 0x08591CE8, 0, gDummySpriteAffineAnimTable, SpriteCB_PMIndicator
 	@ pret/pokeemerald-jp direct xref for 0x08591D1C: wallclock.s: SpriteCB_HourHand, SpriteCB_MinuteHand
 	.globl gWallclockData_08591D1C

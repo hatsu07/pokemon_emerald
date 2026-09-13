@@ -90,7 +90,6 @@ gCableCarData_085AC9A4: @ 0x085AC9A4
 	.globl gCableCarData_085AC9D4
 gCableCarData_085AC9D4: @ 0x085AC9D4
 	@ analyzed canonical ROM range 0x085AC9D4-0x085AC9EB
-sSpriteTemplate_085AC9D4: @ 0x085AC9D4
 	rodata_sprite_template 0x0003, 0x0001, 0x085AC99C, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_Cable
 	@ pret/pokeemerald-jp direct xref for 0x085AC9EC: cable_car.s: LoadCableCarSprites
 	.globl gCableCarData_085AC9EC

@@ -26,7 +26,6 @@ gStartMenuData_084E8C24: @ 0x084E8C24
 	.globl gStartMenuData_084E8C2C
 gStartMenuData_084E8C2C: @ 0x084E8C2C
 	@ confirmed contiguous ROM pointer table: 26 entries from this address
-sPointerTable_084E8C2C:
 	@ analyzed canonical ROM range 0x084E8C2C-0x084E8C93
 	@ pointer/nullable table
 	.4byte gText_StartMenuPokedex @ +0x0

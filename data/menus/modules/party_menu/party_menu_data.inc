@@ -349,7 +349,6 @@ sFieldMoveCursorCallbacks:
 	.globl sUnionRoomTradeMessages
 sUnionRoomTradeMessages: @ 0x085E16C4
 	@ confirmed contiguous ROM pointer table: 9 entries from this address
-sPointerTable_085E16C4:
 	@ analyzed canonical ROM range 0x085E16C4-0x085E1767
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0x38, 0xA3, 0x5C, 0x08, 0x58, 0xA3, 0x5C, 0x08, 0xB4, 0xA2, 0x5C, 0x08, 0xB4, 0xA2, 0x5C, 0x08

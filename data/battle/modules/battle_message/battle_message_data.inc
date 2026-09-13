@@ -1297,7 +1297,6 @@ sText_PokeblockWasTooSour: @ 0x085AB0C8
 	.globl gBattleMessageData_085AB0D0
 gBattleMessageData_085AB0D0: @ 0x085AB0D0
 	@ confirmed contiguous ROM pointer table: 5 entries from this address
-sPointerTable_085AB0D0:
 	@ analyzed canonical ROM range 0x085AB0D0-0x085AB0E8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	.byte 0xAC, 0xB0, 0x5A, 0x08, 0xB3, 0xB0, 0x5A, 0x08, 0xBA, 0xB0, 0x5A, 0x08, 0xC1, 0xB0, 0x5A, 0x08

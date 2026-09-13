@@ -59,5 +59,4 @@ gPokenavMatchCallUiData_085F15E0: @ 0x085F15E0
 	.globl gPokenavMatchCallUiData_085F1600
 gPokenavMatchCallUiData_085F1600: @ 0x085F1600
 	@ analyzed canonical ROM range 0x085F1600-0x085F1617
-sSpriteTemplate_085F1600: @ 0x085F1600
 	rodata_sprite_template 0x000A, 0x0014, 0x085F15F8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
