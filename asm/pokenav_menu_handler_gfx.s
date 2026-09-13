@@ -2344,7 +2344,7 @@ _081CA274: .4byte sPokenavMenuOptionLabelGfx
 _081CA278: .4byte gScanlineEffectRegBuffers
 _081CA27C: .4byte 0x010000A0
 _081CA280: .4byte 0x000072F0
-_081CA284: .4byte 0x01000010
+_081CA284: .4byte 0x1000010
 	thumb_func_end SetMenuOptionGlow
 
 	thumb_func_start ResetBldCnt_

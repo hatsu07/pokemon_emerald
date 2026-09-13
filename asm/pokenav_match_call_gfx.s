@@ -23,7 +23,7 @@ OpenMatchCall: @ 0x081CAA04
 	movs r0, #1
 	b _081CAA3A
 	.align 2, 0
-_081CAA2C: .4byte 0x00002048
+_081CAA2C: .4byte 0x2048
 _081CAA30: .4byte LoopedTask_OpenMatchCall
 _081CAA34: .4byte GetCurrentLoopedTaskActive
 _081CAA38:
@@ -169,7 +169,7 @@ _081CAAE8: .4byte .LLoopedTask_OpenMatchCall_JumpTable
 	.align 2, 0
 _081CAB64: .4byte sMatchCallBgTemplates
 _081CAB68: .4byte sMatchCallUI_Gfx
-_081CAB6C: .4byte 0x00001024
+_081CAB6C: .4byte 0x1024
 _081CAB70: .4byte sMatchCallUI_Tilemap
 _081CAB74: .4byte sMatchCallUI_Pal
 .LLoopedTask_OpenMatchCall_Case1:
@@ -696,7 +696,7 @@ _081CAF48:
 	movs r0, #0
 	b _081CAF90
 	.align 2, 0
-_081CAF68: .4byte 0x00000107
+_081CAF68: .4byte 0x107
 _081CAF6C:
 	adds r0, r5, #0
 	bl WaitForCallingDotsText
@@ -1360,7 +1360,7 @@ TryDrawRematchPokeballIcon: @ 0x081CB45C
 	strh r0, [r1]
 	b _081CB4AC
 	.align 2, 0
-_081CB49C: .4byte 0x00005001
+_081CB49C: .4byte 0x5001
 _081CB4A0:
 	ldr r0, _081CB4B4
 	adds r1, r0, #0
@@ -1373,7 +1373,7 @@ _081CB4AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB4B4: .4byte 0x00005002
+_081CB4B4: .4byte 0x5002
 	thumb_func_end TryDrawRematchPokeballIcon
 
 	thumb_func_start ClearRematchPokeballIcon
@@ -1399,7 +1399,7 @@ ClearRematchPokeballIcon: @ 0x081CB4B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CB4E4: .4byte 0x00005002
+_081CB4E4: .4byte 0x5002
 	thumb_func_end ClearRematchPokeballIcon
 
 	thumb_func_start DrawMatchCallLeftColumnWindows
@@ -2071,10 +2071,10 @@ _081CB978:
 	.align 2, 0
 _081CB9EC: .4byte sOptionsCursorSpriteSheets
 _081CB9F0: .4byte sOptionsCursorSpritePalettes
-_081CB9F4: .4byte 0x00001828
+_081CB9F4: .4byte 0x1828
 _081CB9F8: .4byte 0xFFFF0000
 _081CB9FC: .4byte 0x0000FFFF
-_081CBA00: .4byte 0x00001824
+_081CBA00: .4byte 0x1824
 _081CBA04: .4byte OBJ_VRAM0
 	thumb_func_end AllocMatchCallSprites
 
@@ -2259,10 +2259,10 @@ _081CBB54:
 	bx r0
 	.align 2, 0
 _081CBB5C: .4byte gTrainerFrontPicTable
-_081CBB60: .4byte 0x00001828
+_081CBB60: .4byte 0x1828
 _081CBB64: .4byte gTrainerFrontPicPaletteTable
-_081CBB68: .4byte 0x00002028
-_081CBB6C: .4byte 0x00001824
+_081CBB68: .4byte 0x2028
+_081CBB6C: .4byte 0x1824
 _081CBB70: .4byte SpriteCB_TrainerPicSlideOnscreen
 	thumb_func_end LoadCheckPageTrainerPic
 
@@ -2391,7 +2391,7 @@ _081CBC44:
 	movs r0, #0
 	b _081CBC6E
 	.align 2, 0
-_081CBC48: .4byte 0x00000884
+_081CBC48: .4byte 0x884
 _081CBC4C:
 	ldr r0, _081CBC60
 	ldrb r0, [r0, #0x14]
@@ -2562,7 +2562,7 @@ OpenPokenavRegionMap: @ 0x081CBD48
 	movs r0, #1
 	b _081CBD7A
 	.align 2, 0
-_081CBD6C: .4byte 0x00001948
+_081CBD6C: .4byte 0x1948
 _081CBD70: .4byte LoopedTask_OpenRegionMap
 _081CBD74: .4byte GetRegionMapCurrentLoopedTaskActive
 _081CBD78:
@@ -3151,7 +3151,7 @@ LoadPokenavRegionMapGfx: @ 0x081CC170
 	bl ChangeBgY
 	b _081CC23E
 	.align 2, 0
-_081CC21C: .4byte 0x01000400
+_081CC21C: .4byte 0x1000400
 _081CC220: .4byte sMapSecInfoWindowTemplate
 _081CC224: .4byte sRegionMapCityZoomTiles_Gfx
 _081CC228: .4byte sMapSecInfoWindow_Pal
@@ -3269,7 +3269,7 @@ _081CC280: .4byte .LUpdateMapSecInfoWindow_JumpTable
 	bl FillBgTilemapBufferRect
 	b _081CC34C
 	.align 2, 0
-_081CC318: .4byte 0x00001041
+_081CC318: .4byte 0x1041
 .LUpdateMapSecInfoWindow_Case1_4:
 	ldrb r0, [r5, #8]
 	movs r1, #0x11
@@ -3320,7 +3320,7 @@ _081CC380:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CC388: .4byte 0x00001041
+_081CC388: .4byte 0x1041
 	thumb_func_end UpdateMapSecInfoWindow
 
 	thumb_func_start IsDma3ManagerBusyWithRegionMapBgCopy
@@ -3480,7 +3480,7 @@ _081CC4A2:
 	bx r1
 	.align 2, 0
 _081CC4A8: .4byte sPokenavCityMaps
-_081CC4AC: .4byte 0x00000818
+_081CC4AC: .4byte 0x818
 	thumb_func_end LoopedTask_DecompressCityMaps
 
 	thumb_func_start DrawCityMap
@@ -3542,8 +3542,8 @@ _081CC514:
 	bx r0
 	.align 2, 0
 _081CC51C: .4byte sPokenavCityMaps
-_081CC520: .4byte 0x00001041
-_081CC524: .4byte 0x00000818
+_081CC520: .4byte 0x1041
+_081CC524: .4byte 0x818
 	thumb_func_end DrawCityMap
 
 	thumb_func_start PrintLandmarkNames
@@ -3838,9 +3838,9 @@ PokenavCallback_Init_ConditionGraph_Party: @ 0x081CC718
 	b _081CC75E
 	.align 2, 0
 _081CC748: .4byte 0x0000678C
-_081CC74C: .4byte 0x00006428
+_081CC74C: .4byte 0x6428
 _081CC750: .4byte gKeyRepeatStartDelay
-_081CC754: .4byte 0x00006304
+_081CC754: .4byte 0x6304
 _081CC758: .4byte HandlePokenavConditionMenuInput
 _081CC75C:
 	movs r0, #0
@@ -3874,9 +3874,9 @@ PokenavCallback_Init_ConditionGraph_Search: @ 0x081CC764
 	b _081CC7AA
 	.align 2, 0
 _081CC794: .4byte 0x0000678C
-_081CC798: .4byte 0x00006428
+_081CC798: .4byte 0x6428
 _081CC79C: .4byte gKeyRepeatStartDelay
-_081CC7A0: .4byte 0x00006304
+_081CC7A0: .4byte 0x6304
 _081CC7A4: .4byte HandlePokenavConditionMenuInput
 _081CC7A8:
 	movs r0, #0
@@ -3898,7 +3898,7 @@ GetConditionGraphMenuCallback: @ 0x081CC7B0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CC7C8: .4byte 0x00006304
+_081CC7C8: .4byte 0x6304
 	thumb_func_end GetConditionGraphMenuCallback
 
 	thumb_func_start HandlePokenavConditionMenuInput
@@ -3946,7 +3946,7 @@ _081CC810:
 	b _081CC840
 	.align 2, 0
 _081CC824: .4byte gMain
-_081CC828: .4byte 0x00006304
+_081CC828: .4byte 0x6304
 _081CC82C: .4byte GetConditionReturnCallback
 _081CC830:
 	movs r0, #5
@@ -3962,7 +3962,7 @@ _081CC840:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CC848: .4byte 0x00006304
+_081CC848: .4byte 0x6304
 _081CC84C: .4byte OpenMarkingsMenu
 	thumb_func_end HandlePokenavConditionMenuInput
 
@@ -4009,8 +4009,8 @@ OpenMarkingsMenu: @ 0x081CC850
 	bl SetMonData
 	b _081CC8C0
 	.align 2, 0
-_081CC8A8: .4byte 0x00006786
-_081CC8AC: .4byte 0x00006783
+_081CC8A8: .4byte 0x6786
+_081CC8AC: .4byte 0x6783
 _081CC8B0: .4byte gPlayerParty
 _081CC8B4:
 	adds r0, r2, #0
@@ -4031,7 +4031,7 @@ _081CC8CA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CC8D4: .4byte 0x00006304
+_081CC8D4: .4byte 0x6304
 _081CC8D8: .4byte HandlePokenavConditionMenuInput
 	thumb_func_end OpenMarkingsMenu
 
@@ -4160,7 +4160,7 @@ SwitchConditionSummaryIndex: @ 0x081CC998
 	adds r0, r4, r1
 	b _081CC9C8
 	.align 2, 0
-_081CC9C0: .4byte 0x00006788
+_081CC9C0: .4byte 0x6788
 _081CC9C4:
 	ldr r2, _081CCA08
 	adds r0, r4, r2
@@ -4196,9 +4196,9 @@ _081CC9C8:
 	ldrh r1, [r5]
 	b _081CCA1C
 	.align 2, 0
-_081CCA08: .4byte 0x00006787
-_081CCA0C: .4byte 0x00006428
-_081CCA10: .4byte 0x00006786
+_081CCA08: .4byte 0x6787
+_081CCA0C: .4byte 0x6428
+_081CCA10: .4byte 0x6786
 _081CCA14: .4byte 0x0000643C
 _081CCA18:
 	ldrh r1, [r5]
@@ -4240,9 +4240,9 @@ _081CCA52:
 	subs r1, #1
 	b _081CCAC4
 	.align 2, 0
-_081CCA60: .4byte 0x00006787
-_081CCA64: .4byte 0x00006786
-_081CCA68: .4byte 0x00006789
+_081CCA60: .4byte 0x6787
+_081CCA64: .4byte 0x6786
+_081CCA68: .4byte 0x6789
 _081CCA6C:
 	ldrh r0, [r5]
 	subs r1, r0, #1
@@ -4271,10 +4271,10 @@ _081CCA72:
 	adds r0, r1, #1
 	b _081CCAB2
 	.align 2, 0
-_081CCAA0: .4byte 0x00006788
-_081CCAA4: .4byte 0x00006787
-_081CCAA8: .4byte 0x00006786
-_081CCAAC: .4byte 0x00006789
+_081CCAA0: .4byte 0x6788
+_081CCAA4: .4byte 0x6787
+_081CCAA8: .4byte 0x6786
+_081CCAAC: .4byte 0x6789
 _081CCAB0:
 	movs r0, #0
 _081CCAB2:
@@ -4299,7 +4299,7 @@ _081CCAC4:
 	ldrh r1, [r5]
 	b _081CCAE0
 	.align 2, 0
-_081CCAD8: .4byte 0x00006302
+_081CCAD8: .4byte 0x6302
 _081CCADC:
 	ldrh r1, [r5]
 	subs r1, #1
@@ -4400,7 +4400,7 @@ _081CCB80:
 	movs r0, #1
 	b _081CCC7C
 	.align 2, 0
-_081CCBA4: .4byte 0x00006786
+_081CCBA4: .4byte 0x6786
 _081CCBA8:
 	ldr r0, _081CCBC4
 	adds r1, r4, r0
@@ -4416,9 +4416,9 @@ _081CCBA8:
 	strb r0, [r1]
 	b _081CCC70
 	.align 2, 0
-_081CCBC4: .4byte 0x00006786
-_081CCBC8: .4byte 0x00006787
-_081CCBCC: .4byte 0x00006788
+_081CCBC4: .4byte 0x6786
+_081CCBC8: .4byte 0x6787
+_081CCBCC: .4byte 0x6788
 _081CCBD0:
 	ldrh r0, [r2, #2]
 	adds r0, #1
@@ -4550,8 +4550,8 @@ _081CCCAC:
 	bl CopyMonNameGenderLocation
 	b _081CCD04
 	.align 2, 0
-_081CCCC0: .4byte 0x00006302
-_081CCCC4: .4byte 0x00006789
+_081CCCC0: .4byte 0x6302
+_081CCCC4: .4byte 0x6789
 _081CCCC8:
 	ldr r2, _081CCCDC
 	adds r0, r1, r2
@@ -4563,8 +4563,8 @@ _081CCCC8:
 	bl GetMonConditionGraphData
 	b _081CCD04
 	.align 2, 0
-_081CCCDC: .4byte 0x00006302
-_081CCCE0: .4byte 0x00006789
+_081CCCDC: .4byte 0x6302
+_081CCCE0: .4byte 0x6789
 _081CCCE4:
 	ldr r2, _081CCCFC
 	adds r0, r1, r2
@@ -4577,8 +4577,8 @@ _081CCCE4:
 	movs r0, #1
 	b _081CCD06
 	.align 2, 0
-_081CCCFC: .4byte 0x00006302
-_081CCD00: .4byte 0x00006789
+_081CCCFC: .4byte 0x6302
+_081CCD00: .4byte 0x6789
 _081CCD04:
 	movs r0, #0
 _081CCD06:
@@ -4991,13 +4991,13 @@ _081CCFC2:
 	ldr r1, _081CD040
 	b _081CD054
 	.align 2, 0
-_081CD024: .4byte 0x00006368
-_081CD028: .4byte 0x00006320
-_081CD02C: .4byte 0x00006321
-_081CD030: .4byte 0x00006322
-_081CD034: .4byte 0x00006323
-_081CD038: .4byte 0x00006324
-_081CD03C: .4byte 0x00006325
+_081CD024: .4byte 0x6368
+_081CD028: .4byte 0x6320
+_081CD02C: .4byte 0x6321
+_081CD030: .4byte 0x6322
+_081CD034: .4byte 0x6323
+_081CD038: .4byte 0x6324
+_081CD03C: .4byte 0x6325
 _081CD040: .4byte gText_InParty
 _081CD044:
 	adds r4, r4, r5
@@ -5012,7 +5012,7 @@ _081CD054:
 	bl CopyStringLeftAlignedToConditionData
 	b _081CD0BC
 	.align 2, 0
-_081CD05C: .4byte 0x00006325
+_081CD05C: .4byte 0x6325
 _081CD060:
 	movs r1, #0
 	lsls r4, r6, #6
@@ -5069,8 +5069,8 @@ _081CD0BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CD0C8: .4byte 0x00006368
-_081CD0CC: .4byte 0x00006320
+_081CD0C8: .4byte 0x6368
+_081CD0CC: .4byte 0x6320
 	thumb_func_end CopyMonNameGenderLocation
 
 	thumb_func_start InitPartyConditionListParameters
@@ -5269,8 +5269,8 @@ _081CD1BA:
 	bl __udivsi3
 	b _081CD272
 	.align 2, 0
-_081CD25C: .4byte 0x00006428
-_081CD260: .4byte 0x00006429
+_081CD25C: .4byte 0x6428
+_081CD260: .4byte 0x6429
 _081CD264: .4byte 0x0000642A
 _081CD268: .4byte 0x0000642B
 _081CD26C: .4byte 0x0000642C
@@ -5299,8 +5299,8 @@ _081CD272:
 	bl ConditionGraph_CalcPositions
 	b _081CD2E0
 	.align 2, 0
-_081CD2A0: .4byte 0x00006783
-_081CD2A4: .4byte 0x00006428
+_081CD2A0: .4byte 0x6783
+_081CD2A4: .4byte 0x6428
 _081CD2A8:
 	movs r2, #0
 	mov r0, sb
@@ -5339,7 +5339,7 @@ _081CD2E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CD2EC: .4byte 0x00006428
+_081CD2EC: .4byte 0x6428
 _081CD2F0: .4byte 0x0000643C
 _081CD2F4: .4byte 0x0000643E
 	thumb_func_end GetMonConditionGraphData
@@ -5466,7 +5466,7 @@ GetConditionGraphPtr: @ 0x081CD3D0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD3E0: .4byte 0x00006428
+_081CD3E0: .4byte 0x6428
 	thumb_func_end GetConditionGraphPtr
 
 	thumb_func_start GetConditionGraphMenuCurrentLoadIndex
@@ -5480,7 +5480,7 @@ GetConditionGraphMenuCurrentLoadIndex: @ 0x081CD3E4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD3F8: .4byte 0x00006786
+_081CD3F8: .4byte 0x6786
 	thumb_func_end GetConditionGraphMenuCurrentLoadIndex
 
 	thumb_func_start GetConditionGraphMenuToLoadListIndex
@@ -5494,7 +5494,7 @@ GetConditionGraphMenuToLoadListIndex: @ 0x081CD3FC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD410: .4byte 0x00006302
+_081CD410: .4byte 0x6302
 	thumb_func_end GetConditionGraphMenuToLoadListIndex
 
 	thumb_func_start GetConditionMonPicGfx
@@ -5542,7 +5542,7 @@ GetConditionGraphMenuToLoadId: @ 0x081CD44C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD460: .4byte 0x00006789
+_081CD460: .4byte 0x6789
 	thumb_func_end GetConditionGraphMenuToLoadId
 
 	thumb_func_start GetConditionMonNameText
@@ -5561,7 +5561,7 @@ GetConditionMonNameText: @ 0x081CD464
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD480: .4byte 0x00006368
+_081CD480: .4byte 0x6368
 	thumb_func_end GetConditionMonNameText
 
 	thumb_func_start GetConditionMonLocationText
@@ -5582,7 +5582,7 @@ GetConditionMonLocationText: @ 0x081CD484
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD4A4: .4byte 0x00006320
+_081CD4A4: .4byte 0x6320
 	thumb_func_end GetConditionMonLocationText
 
 	thumb_func_start GetConditionMonDataBuffer
@@ -5646,7 +5646,7 @@ _081CD506:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD50C: .4byte 0x00006786
+_081CD50C: .4byte 0x6786
 	thumb_func_end TryGetMonMarkId
 
 	thumb_func_start GetNumConditionMonSparkles
@@ -5666,7 +5666,7 @@ GetNumConditionMonSparkles: @ 0x081CD510
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CD530: .4byte 0x00006786
+_081CD530: .4byte 0x6786
 	thumb_func_end GetNumConditionMonSparkles
 
 	thumb_func_start OpenConditionGraphMenu
@@ -5698,11 +5698,11 @@ OpenConditionGraphMenu: @ 0x081CD534
 	b _081CD586
 	.align 2, 0
 _081CD56C: .4byte 0x000038AC
-_081CD570: .4byte 0x00001816
+_081CD570: .4byte 0x1816
 _081CD574: .4byte LoopedTask_OpenConditionGraphMenu
-_081CD578: .4byte 0x00001810
+_081CD578: .4byte 0x1810
 _081CD57C: .4byte GetConditionGraphMenuLoopedTaskActive
-_081CD580: .4byte 0x00002908
+_081CD580: .4byte 0x2908
 _081CD584:
 	movs r0, #0
 _081CD586:
@@ -5734,7 +5734,7 @@ CreateConditionGraphMenuLoopedTask: @ 0x081CD58C
 	bx r0
 	.align 2, 0
 _081CD5B8: .4byte sLoopedTaskFuncs
-_081CD5BC: .4byte 0x00001810
+_081CD5BC: .4byte 0x1810
 _081CD5C0: .4byte GetConditionGraphMenuLoopedTaskActive
 	thumb_func_end CreateConditionGraphMenuLoopedTask
 
@@ -5752,7 +5752,7 @@ IsConditionGraphMenuLoopedTaskActive: @ 0x081CD5C4
 
 	bx r1
 	.align 2, 0
-_081CD5DC: .4byte 0x00001810
+_081CD5DC: .4byte 0x1810
 	thumb_func_end IsConditionGraphMenuLoopedTaskActive
 
 	thumb_func_start GetConditionGraphMenuLoopedTaskActive
@@ -5859,8 +5859,8 @@ _081CD676:
 	b _081CD708
 	.align 2, 0
 _081CD6E0: .4byte sMenuBgTemplates
-_081CD6E4: .4byte 0x00007940
-_081CD6E8: .4byte 0x00000844
+_081CD6E4: .4byte 0x7940
+_081CD6E8: .4byte 0x844
 _081CD6EC: .4byte 0x0000040B
 _081CD6F0: .4byte gPokenavCondition_Gfx
 .LLoopedTask_OpenConditionGraphMenu_Case2:
@@ -5930,7 +5930,7 @@ _081CD778: .4byte gPokenavCondition_Tilemap
 _081CD77C: .4byte gPokenavOptions_Tilemap
 _081CD780: .4byte gPokenavCondition_Pal
 _081CD784: .4byte gConditionText_Pal
-_081CD788: .4byte 0x00001814
+_081CD788: .4byte 0x1814
 _081CD78C: .4byte 0x0000FFB0
 .LLoopedTask_OpenConditionGraphMenu_Case4:
 	bl free_temp_tile_data_buffers_if_possible
@@ -5958,7 +5958,7 @@ _081CD79C:
 	b _081CD710
 	.align 2, 0
 _081CD7C8: .4byte sConditionGraphData_Tilemap
-_081CD7CC: .4byte 0x00001004
+_081CD7CC: .4byte 0x1004
 _081CD7D0: .4byte gConditionGraphData_Pal
 .LLoopedTask_OpenConditionGraphMenu_Case5:
 	movs r0, #1
@@ -5984,7 +5984,7 @@ _081CD7D0: .4byte gConditionGraphData_Pal
 	bl SetBgTilemapBuffer
 	b _081CD710
 	.align 2, 0
-_081CD808: .4byte 0x00000804
+_081CD808: .4byte 0x804
 _081CD80C: .4byte PLTT + 0x200
 .LLoopedTask_OpenConditionGraphMenu_Case6:
 	bl free_temp_tile_data_buffers_if_possible
@@ -6023,11 +6023,11 @@ _081CD856:
 	.align 2, 0
 _081CD85C: .4byte sMonNameGenderWindowTemplate
 _081CD860: .4byte sListIndexWindowTemplate
-_081CD864: .4byte 0x00001821
+_081CD864: .4byte 0x1821
 _081CD868: .4byte sUnusedWindowTemplate1
-_081CD86C: .4byte 0x00001822
+_081CD86C: .4byte 0x1822
 _081CD870: .4byte sUnusedWindowTemplate2
-_081CD874: .4byte 0x00001823
+_081CD874: .4byte 0x1823
 .LLoopedTask_OpenConditionGraphMenu_Case7:
 	movs r0, #0
 	bl CreateConditionMonPic
@@ -6107,9 +6107,9 @@ _081CD8FC:
 	bl PutWindowTilemap
 	b _081CD710
 	.align 2, 0
-_081CD91C: .4byte 0x00001821
-_081CD920: .4byte 0x00001822
-_081CD924: .4byte 0x00001823
+_081CD91C: .4byte 0x1821
+_081CD920: .4byte 0x1822
+_081CD924: .4byte 0x1823
 .LLoopedTask_OpenConditionGraphMenu_Case14:
 	movs r0, #1
 	bl ShowBg
@@ -6211,9 +6211,9 @@ _081CD9F8:
 	bl CreateConditionSparkleSprites
 	b _081CDA24
 	.align 2, 0
-_081CDA14: .4byte 0x00001814
+_081CDA14: .4byte 0x1814
 _081CDA18: .4byte 0x000028E0
-_081CDA1C: .4byte 0x00001816
+_081CDA1C: .4byte 0x1816
 _081CDA20:
 	movs r0, #2
 	b _081CDA26
@@ -6269,7 +6269,7 @@ _081CDA68:
 	movs r0, #1
 	b _081CDAD6
 	.align 2, 0
-_081CDA84: .4byte 0x00001814
+_081CDA84: .4byte 0x1814
 _081CDA88:
 	movs r0, #0
 	bl PokenavFadeScreen
@@ -6379,7 +6379,7 @@ _081CDB4C: .4byte 0x000028E0
 	bl CreateConditionMonPic
 	b _081CDB36
 	.align 2, 0
-_081CDB74: .4byte 0x00001814
+_081CDB74: .4byte 0x1814
 .LLoopedTask_TransitionMons_Case5:
 	bl GetConditionGraphMenuCurrentLoadIndex
 	adds r1, r0, #0
@@ -6457,9 +6457,9 @@ _081CDC00:
 	bl CreateConditionSparkleSprites
 	b _081CDB36
 	.align 2, 0
-_081CDC20: .4byte 0x00001814
+_081CDC20: .4byte 0x1814
 _081CDC24: .4byte 0x000028E0
-_081CDC28: .4byte 0x00001816
+_081CDC28: .4byte 0x1816
 _081CDC2C:
 	movs r0, #2
 	b _081CDC32
@@ -6582,9 +6582,9 @@ _081CDCCC:
 	movs r0, #1
 	b _081CDD3E
 	.align 2, 0
-_081CDD2C: .4byte 0x00001814
+_081CDD2C: .4byte 0x1814
 _081CDD30: .4byte 0x000028E0
-_081CDD34: .4byte 0x00001816
+_081CDD34: .4byte 0x1816
 _081CDD38:
 	movs r0, #2
 	b _081CDD3E
@@ -6650,7 +6650,7 @@ _081CDDA8:
 	beq _081CDD8E
 	b _081CDE0E
 	.align 2, 0
-_081CDDBC: .4byte 0x00001814
+_081CDDBC: .4byte 0x1814
 _081CDDC0:
 	bl GetConditionGraphMenuCurrentLoadIndex
 	adds r1, r0, #0
@@ -6839,7 +6839,7 @@ _081CDEFC:
 	bl FillWindowPixelBuffer
 	b _081CE05C
 	.align 2, 0
-_081CDF0C: .4byte 0x00001821
+_081CDF0C: .4byte 0x1821
 _081CDF10:
 	bl GetConditionGraphCurrentListIndex
 	adds r4, r0, #0
@@ -6930,7 +6930,7 @@ _081CDFC4:
 	b _081CE05C
 	.align 2, 0
 _081CDFCC: .4byte gStringVar4
-_081CDFD0: .4byte 0x00001821
+_081CDFD0: .4byte 0x1821
 _081CDFD4:
 	ldr r1, _081CDFE4
 	adds r0, r6, r1
@@ -6941,7 +6941,7 @@ _081CDFD4:
 	beq _081CE024
 	b _081CE05C
 	.align 2, 0
-_081CDFE4: .4byte 0x00002908
+_081CDFE4: .4byte 0x2908
 _081CDFE8:
 	cmp r4, #0
 	beq _081CDFFC
@@ -6970,7 +6970,7 @@ _081CE00A:
 	strb r0, [r1]
 	b _081CE05C
 	.align 2, 0
-_081CE020: .4byte 0x00002908
+_081CE020: .4byte 0x2908
 _081CE024:
 	cmp r4, #0
 	beq _081CE03C
@@ -6981,7 +6981,7 @@ _081CE024:
 	bl CopyWindowToVram
 	b _081CE048
 	.align 2, 0
-_081CE038: .4byte 0x00001821
+_081CE038: .4byte 0x1821
 _081CE03C:
 	ldr r1, _081CE054
 	adds r0, r6, r1
@@ -6996,8 +6996,8 @@ _081CE048:
 	movs r0, #1
 	b _081CE05E
 	.align 2, 0
-_081CE054: .4byte 0x00001821
-_081CE058: .4byte 0x00002908
+_081CE054: .4byte 0x1821
+_081CE058: .4byte 0x2908
 _081CE05C:
 	movs r0, #0
 _081CE05E:
@@ -7028,8 +7028,8 @@ CopyUnusedConditionWindowsToVram: @ 0x081CE068
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CE090: .4byte 0x00001822
-_081CE094: .4byte 0x00001823
+_081CE090: .4byte 0x1822
+_081CE094: .4byte 0x1823
 	thumb_func_end CopyUnusedConditionWindowsToVram
 
 	thumb_func_start SpriteCB_PartyPokeball
@@ -7162,8 +7162,8 @@ CreateMonMarkingsOrPokeballIndicators: @ 0x081CE118
 	mov r8, r3
 	b _081CE2FA
 	.align 2, 0
-_081CE198: .4byte 0x00001824
-_081CE19C: .4byte 0x00001826
+_081CE198: .4byte 0x1824
+_081CE19C: .4byte 0x1826
 _081CE1A0: .4byte sConditionMonMarkings_Pal
 _081CE1A4: .4byte MonMarkingsCallback
 _081CE1A8: .4byte 0x000028DC
@@ -7208,7 +7208,7 @@ _081CE1C0:
 	str r1, [r0]
 	b _081CE216
 	.align 2, 0
-_081CE200: .4byte 0x00001806
+_081CE200: .4byte 0x1806
 _081CE204: .4byte gSprites
 _081CE208: .4byte SpriteCB_PartyPokeball
 _081CE20C:
@@ -7266,7 +7266,7 @@ _081CE23E:
 	strb r0, [r1, #3]
 	b _081CE286
 	.align 2, 0
-_081CE274: .4byte 0x00001806
+_081CE274: .4byte 0x1806
 _081CE278: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081CE27C: .4byte gSprites
 _081CE280:
@@ -7323,7 +7323,7 @@ _081CE290:
 	b _081CE2FA
 	.align 2, 0
 _081CE2E4: .4byte HighlightCurrentPartyIndexPokeball
-_081CE2E8: .4byte 0x00001806
+_081CE2E8: .4byte 0x1806
 _081CE2EC: .4byte gSprites
 _081CE2F0:
 	ldr r2, _081CE324
@@ -7351,7 +7351,7 @@ _081CE2FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CE324: .4byte 0x00001806
+_081CE324: .4byte 0x1806
 	thumb_func_end CreateMonMarkingsOrPokeballIndicators
 
 	thumb_func_start FreeConditionMenuGfx
@@ -7426,9 +7426,9 @@ _081CE3C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CE3C8: .4byte 0x00001806
+_081CE3C8: .4byte 0x1806
 _081CE3CC: .4byte gSprites
-_081CE3D0: .4byte 0x00001816
+_081CE3D0: .4byte 0x1816
 	thumb_func_end FreeConditionMenuGfx
 
 	thumb_func_start FreeConditionGraphMenuSubstruct2
@@ -7459,9 +7459,9 @@ FreeConditionGraphMenuSubstruct2: @ 0x081CE3D4
 	bl RemoveWindow
 	b _081CE424
 	.align 2, 0
-_081CE414: .4byte 0x00001821
-_081CE418: .4byte 0x00001822
-_081CE41C: .4byte 0x00001823
+_081CE414: .4byte 0x1821
+_081CE418: .4byte 0x1822
+_081CE41C: .4byte 0x1823
 _081CE420:
 	bl SetLeftHeaderSpritesInvisibility
 _081CE424:
@@ -7494,7 +7494,7 @@ MonPicGfxSpriteCallback: @ 0x081CE444
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CE460: .4byte 0x00001814
+_081CE460: .4byte 0x1814
 	thumb_func_end MonPicGfxSpriteCallback
 
 	thumb_func_start CreateConditionMonPic
@@ -7555,8 +7555,8 @@ CreateConditionMonPic: @ 0x081CE464
 	strb r0, [r7]
 	b _081CE55A
 	.align 2, 0
-_081CE4E4: .4byte 0x00001816
-_081CE4E8: .4byte 0x00001818
+_081CE4E4: .4byte 0x1816
+_081CE4E8: .4byte 0x1818
 _081CE4EC: .4byte 0x0000181A
 _081CE4F0:
 	strb r0, [r7]
@@ -7618,7 +7618,7 @@ _081CE55A:
 _081CE568: .4byte 0x0000181C
 _081CE56C: .4byte 0x040000D4
 _081CE570: .4byte 0x80000400
-_081CE574: .4byte 0x00001818
+_081CE574: .4byte 0x1818
 	thumb_func_end CreateConditionMonPic
 
 	thumb_func_start VBlankCB_PokenavConditionGraph
@@ -7750,7 +7750,7 @@ _081CE664:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CE66C: .4byte 0x00001828
+_081CE66C: .4byte 0x1828
 	thumb_func_end GetMonMarkingsData
 
 	thumb_func_start PokenavCallback_Init_ConditionSearch

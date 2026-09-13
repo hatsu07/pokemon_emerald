@@ -1522,7 +1522,7 @@ _080A1CE4:
 	.align 2, 0
 _080A1CF0: .4byte gPaletteFade
 _080A1CF4: .4byte gPlttBufferFaded
-_080A1CF8: .4byte 0x01000200
+_080A1CF8: .4byte 0x1000200
 _080A1CFC: .4byte 0x00007FFF
 	thumb_func_end BeginFastPaletteFadeInternal
 
@@ -2546,7 +2546,7 @@ _080A246A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2470: .4byte 0x00000133
+_080A2470: .4byte 0x133
 	thumb_func_end TintPalette_SepiaTone
 
 	thumb_func_start TintPalette_CustomTone

@@ -737,7 +737,7 @@ _0805F338: .4byte gActiveBattler
 _0805F33C: .4byte gBattlerPartyIndexes
 _0805F340: .4byte gEnemyParty
 _0805F344: .4byte gBattleTypeFlags
-_0805F348: .4byte 0x00008040
+_0805F348: .4byte 0x8040
 _0805F34C: .4byte 0x03005AD0
 _0805F350: .4byte 0x030074D0
 _0805F354:
@@ -4542,7 +4542,7 @@ _080612F4:
 	b _08061346
 	.align 2, 0
 _08061314: .4byte 0x003F0100
-_08061318: .4byte 0x00808000
+_08061318: .4byte 0x808000
 _0806131C: .4byte gActiveBattler
 _08061320:
 	ldr r0, _0806132C
@@ -4611,7 +4611,7 @@ _0806137E:
 	.align 2, 0
 _080613A0: .4byte gTrainers
 _080613A4: .4byte gBattleTypeFlags
-_080613A8: .4byte 0x00008040
+_080613A8: .4byte 0x8040
 _080613AC: .4byte gActiveBattler
 _080613B0:
 	movs r7, #0xb0
@@ -4813,7 +4813,7 @@ _08061538:
 	b _0806158A
 	.align 2, 0
 _08061558: .4byte 0x003F0100
-_0806155C: .4byte 0x00808000
+_0806155C: .4byte 0x808000
 _08061560: .4byte gActiveBattler
 _08061564:
 	ldr r0, _08061570
@@ -5886,7 +5886,7 @@ _08061DCC:
 	b _08061DFC
 	.align 2, 0
 _08061DE8: .4byte gBattleTypeFlags
-_08061DEC: .4byte 0x00808000
+_08061DEC: .4byte 0x808000
 _08061DF0: .4byte gActiveBattler
 _08061DF4:
 	movs r0, #3
@@ -7169,7 +7169,7 @@ _080627BE:
 	.align 2, 0
 _080627C8: .4byte gBattleTypeFlags
 _080627CC: .4byte gMain
-_080627D0: .4byte 0x00000439
+_080627D0: .4byte 0x439
 _080627D4: .4byte 0x03005A60
 	thumb_func_end OpponentHandleEndLinkBattle
 

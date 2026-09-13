@@ -106,7 +106,7 @@ _08056C1C: .4byte gLinkBattleSendBuffer
 _08056C20: .4byte gLinkBattleRecvBuffer
 _08056C24: .4byte gBattleAnimBgTileBuffer
 _08056C28: .4byte gBattleAnimBgTilemapBuffer
-_08056C2C: .4byte 0x00004054
+_08056C2C: .4byte 0x4054
 _08056C30: .4byte 0x03005AEC
 _08056C34: .4byte 0x00001A9C
 	thumb_func_end AllocateBattleResources

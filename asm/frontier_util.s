@@ -3091,7 +3091,7 @@ _081A2F7C: .4byte gStdString_Cute
 _081A2F80: .4byte gStdString_Smart
 _081A2F84: .4byte gStdString_Tough
 _081A2F88: .4byte 0x03005AF0
-_081A2F8C: .4byte 0x00000624
+_081A2F8C: .4byte 0x624
 	thumb_func_end PrintHallRecords
 
 	thumb_func_start CheckPutFrontierTVShowOnAir
@@ -6185,11 +6185,11 @@ _081A47AA:
 	bx r0
 	.align 2, 0
 _081A4814: .4byte 0x03005AF0
-_081A4818: .4byte 0x00000222
+_081A4818: .4byte 0x222
 _081A481C: .4byte 0x0000057C
-_081A4820: .4byte 0x00000586
+_081A4820: .4byte 0x586
 _081A4824: .4byte 0x0000058E
-_081A4828: .4byte 0x00000584
+_081A4828: .4byte 0x584
 	thumb_func_end ClearRankingHallRecords
 
 	thumb_func_start SaveGameFrontier
@@ -6415,7 +6415,7 @@ SetFrontierBrainEventObjGfx_2: @ 0x081A49C8
 	bx r0
 	.align 2, 0
 _081A49E8: .4byte 0x000040CF
-_081A49EC: .4byte 0x00004010
+_081A49EC: .4byte 0x4010
 _081A49F0: .4byte gFrontierUtilData_085DD47F
 	thumb_func_end SetFrontierBrainEventObjGfx_2
 
@@ -6711,7 +6711,7 @@ SetFrontierBrainEventObjGfx: @ 0x081A4C20
 	.align 2, 0
 _081A4C40: .4byte gTrainerBattleOpponent_A
 _081A4C44: .4byte 0x000003FE
-_081A4C48: .4byte 0x00004010
+_081A4C48: .4byte 0x4010
 _081A4C4C: .4byte gFrontierUtilData_085DD47F
 	thumb_func_end SetFrontierBrainEventObjGfx
 

@@ -2258,7 +2258,7 @@ _081B0EC8:
 	.align 2, 0
 _081B0ECC: .4byte gBattleTypeFlags
 _081B0ED0: .4byte gMain
-_081B0ED4: .4byte 0x00000439
+_081B0ED4: .4byte 0x439
 _081B0ED8: .4byte gBattleStruct
 	thumb_func_end PartyBoxPal_ParnterOrDisqualifiedInArena
 
@@ -2318,7 +2318,7 @@ IsMultiBattle: @ 0x081B0F20
 	.align 2, 0
 _081B0F44: .4byte gBattleTypeFlags
 _081B0F48: .4byte gMain
-_081B0F4C: .4byte 0x00000439
+_081B0F4C: .4byte 0x439
 _081B0F50:
 	movs r0, #0
 _081B0F52:
@@ -10637,7 +10637,7 @@ _081B5188:
 	str r1, [r0]
 	b _081B5304
 	.align 2, 0
-_081B51B4: .4byte 0x00000867
+_081B51B4: .4byte 0x867
 _081B51B8: .4byte gText_CantUseUntilNewBadge
 _081B51BC: .4byte 0x03005B60
 _081B51C0: .4byte Task_ReturnToChooseMonAfterText
@@ -10996,7 +10996,7 @@ DisplayCantUseFlashMessage: @ 0x081B547C
 	bl DisplayPartyMenuStdMessage
 	b _081B549E
 	.align 2, 0
-_081B5494: .4byte 0x00000888
+_081B5494: .4byte 0x888
 _081B5498:
 	movs r0, #0xd
 	bl DisplayPartyMenuStdMessage
@@ -11287,7 +11287,7 @@ _081B568A:
 	bx r0
 	.align 2, 0
 _081B56C0: .4byte gMain
-_081B56C4: .4byte 0x00000439
+_081B56C4: .4byte 0x439
 _081B56C8: .4byte gPartyMenuMultiBattlePartnersPartyMask
 	thumb_func_end party_menu_icon_anim
 
@@ -12297,7 +12297,7 @@ CB2_ShowPartyMenuForItemUse: @ 0x081B5E1C
 	.align 2, 0
 _081B5E44: .4byte CB2_ReturnToBagMenu
 _081B5E48: .4byte gMain
-_081B5E4C: .4byte 0x00000439
+_081B5E4C: .4byte 0x439
 _081B5E50:
 	ldr r0, _081B5E58
 	strb r5, [r0, #9]
@@ -12458,7 +12458,7 @@ IsHPRecoveryItem: @ 0x081B5F70
 	b _081B5F96
 	.align 2, 0
 _081B5F84: .4byte 0x03005AEC
-_081B5F88: .4byte 0x00003214
+_081B5F88: .4byte 0x3214
 _081B5F8C:
 	ldr r1, _081B5FA4
 	subs r0, #0xd
@@ -12740,7 +12740,7 @@ ExecuteTableBasedItemEffect__: @ 0x081B61C0
 	b _081B6212
 	.align 2, 0
 _081B61EC: .4byte gMain
-_081B61F0: .4byte 0x00000439
+_081B61F0: .4byte 0x439
 _081B61F4: .4byte gPlayerParty
 _081B61F8:
 	movs r0, #0x64
@@ -13469,7 +13469,7 @@ dp05_ether: @ 0x081B67C4
 	.align 2, 0
 _081B67DC: .4byte gSpecialVar_ItemId
 _081B67E0: .4byte 0x03005AEC
-_081B67E4: .4byte 0x00003214
+_081B67E4: .4byte 0x3214
 _081B67E8:
 	ldr r1, _081B680C
 	subs r0, #0xd
@@ -15636,7 +15636,7 @@ _081B79A4:
 	b _081B79C4
 	.align 2, 0
 _081B79B4: .4byte 0x03005AEC
-_081B79B8: .4byte 0x00003214
+_081B79B8: .4byte 0x3214
 _081B79BC:
 	ldr r1, _081B79EC
 	lsls r0, r2, #2

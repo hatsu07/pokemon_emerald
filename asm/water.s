@@ -2858,7 +2858,7 @@ _08108FFC: .4byte gSmallWaterOrbSpriteTemplate
 _08109000: .4byte gSprites
 _08109004: .4byte AnimWaterSpoutRain
 _08109008: .4byte 0x41C64E6D
-_0810900C: .4byte 0x00003039
+_0810900C: .4byte 0x3039
 	thumb_func_end CreateWaterSpoutRainDroplet
 
 	thumb_func_start AnimWaterSpoutRain

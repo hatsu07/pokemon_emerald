@@ -138,7 +138,7 @@ _080A8CF0: .4byte gBattle_BG3_Y
 	bl CpuFastSet
 	b _080A8E9A
 	.align 2, 0
-_080A8D08: .4byte 0x01006000
+_080A8D08: .4byte 0x1006000
 .LCB2_ReshowBattleScreenAfterMenu_Case2:
 	bl LoadBattleTextboxAndBackground
 	b _080A8E9A
@@ -929,9 +929,9 @@ _080A9388: .4byte gSprites
 _080A938C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A9390: .4byte gBattleMonForms
 _080A9394: .4byte gBattleSpritesDataPtr
-_080A9398: .4byte 0x00000181
+_080A9398: .4byte 0x181
 _080A939C: .4byte gMonFrontPicAnimTable
-_080A93A0: .4byte 0x00000604
+_080A93A0: .4byte 0x604
 	thumb_func_end CreateBattlerSprite
 
 	thumb_func_start CreateHealthboxSprite

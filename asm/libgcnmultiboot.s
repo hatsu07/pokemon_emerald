@@ -446,7 +446,7 @@ GameCubeMultiBoot_Quit: @ 0x0828D59A
 	strh r2, [r3, #8]
 	bx lr
 	.align 2, 0
-_0828D5BC: .4byte 0x00004000
+_0828D5BC: .4byte 0x4000
 _0828D5C0: .4byte REG_IE
 _0828D5C4: .4byte REG_SIODATA32
 _0828D5C8: .4byte REG_DISPSTAT

@@ -3135,7 +3135,7 @@ _0814FAD4:
 	.align 2, 0
 _0814FAF0: .4byte 0x030030B4
 _0814FAF4: .4byte gBattleTypeFlags
-_0814FAF8: .4byte 0x01000002
+_0814FAF8: .4byte 0x1000002
 _0814FAFC:
 	ldrb r1, [r3]
 	movs r0, #5

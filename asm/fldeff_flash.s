@@ -48,7 +48,7 @@ _081371C2:
 	b _081371E2
 	.align 2, 0
 _081371C8: .4byte gMapHeader
-_081371CC: .4byte 0x00000888
+_081371CC: .4byte 0x888
 _081371D0: .4byte 0x03005B10
 _081371D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _081371D8: .4byte gPostMenuFieldCallback
@@ -103,7 +103,7 @@ FldEff_UseFlash:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813723C: .4byte 0x00000888
+_0813723C: .4byte 0x888
 _08137240: .4byte EventScript_UseFlash
 	thumb_func_end FldEff_UseFlash
 
@@ -538,7 +538,7 @@ Task_ExitCaveTransition4: @ 0x0813757C
 	bl LoadPalette
 	b _081375D6
 	.align 2, 0
-_081375B8: .4byte 0x00001010
+_081375B8: .4byte 0x1010
 _081375BC: .4byte 0x03005B60
 _081375C0: .4byte gFldeffFlashData_085922EC
 _081375C4:
@@ -728,7 +728,7 @@ _08137738:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137740: .4byte 0x00001010
+_08137740: .4byte 0x1010
 _08137744: .4byte 0x00003E41
 _08137748: .4byte Task_EnterCaveTransition4 + 1
 	thumb_func_end Task_EnterCaveTransition3

@@ -204,7 +204,7 @@ _080D5F6A:
 	lsrs r0, r0, #0x18
 	b _080D5FD0
 	.align 2, 0
-_080D5F78: .4byte 0x00004004
+_080D5F78: .4byte 0x4004
 _080D5F7C:
 	movs r0, #1
 	b _080D5FD0
@@ -329,7 +329,7 @@ _080D6050:
 	lsrs r0, r0, #0x18
 	b _080D612E
 	.align 2, 0
-_080D6060: .4byte 0x00004004
+_080D6060: .4byte 0x4004
 _080D6064:
 	mov r0, r8
 	bl ItemId_GetPocket
@@ -487,7 +487,7 @@ _080D617C:
 	lsrs r0, r0, #0x18
 	b _080D62AA
 	.align 2, 0
-_080D618C: .4byte 0x00004004
+_080D618C: .4byte 0x4004
 _080D6190:
 	mov r0, sb
 	bl ItemId_GetPocket
@@ -677,7 +677,7 @@ _080D62F8:
 	lsrs r0, r0, #0x18
 	b _080D6472
 	.align 2, 0
-_080D6308: .4byte 0x00004004
+_080D6308: .4byte 0x4004
 _080D630C:
 	mov r0, r8
 	bl ItemId_GetPocket
@@ -1232,8 +1232,8 @@ SwapRegisteredBike: @ 0x080D66F4
 	b _080D6726
 	.align 2, 0
 _080D6710: .4byte 0x03005AEC
-_080D6714: .4byte 0x00000496
-_080D6718: .4byte 0x00000103
+_080D6714: .4byte 0x496
+_080D6718: .4byte 0x103
 _080D671C:
 	movs r0, #0x88
 	lsls r0, r0, #1

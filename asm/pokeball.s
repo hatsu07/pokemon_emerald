@@ -597,7 +597,7 @@ _08075292:
 	beq _080752AA
 	b _080752C2
 	.align 2, 0
-_080752A0: .4byte 0x00000101
+_080752A0: .4byte 0x101
 _080752A4:
 	cmp r0, #3
 	beq _080752BA
@@ -1225,7 +1225,7 @@ _08075790:
 	.align 2, 0
 _080757B4: .4byte HandleBallAnimEnd
 _080757B8: .4byte gMain
-_080757BC: .4byte 0x00000439
+_080757BC: .4byte 0x439
 _080757C0: .4byte gBattlerPartyIndexes
 _080757C4: .4byte gEnemyParty
 _080757C8:
@@ -1657,7 +1657,7 @@ SpriteCB_BallThrow_CaptureMon: @ 0x08075B00
 	b _08075B9E
 	.align 2, 0
 _08075B30: .4byte gDoingBattleAnim
-_08075B34: .4byte 0x00000173
+_08075B34: .4byte 0x173
 _08075B38:
 	ldr r0, _08075BA4
 	cmp r1, r0
@@ -1716,7 +1716,7 @@ _08075BA4: .4byte 0x0000013B
 _08075BA8: .4byte gSprites
 _08075BAC: .4byte gBattlerSpriteIds
 _08075BB0: .4byte gMain
-_08075BB4: .4byte 0x00000439
+_08075BB4: .4byte 0x439
 _08075BB8: .4byte gBattleSpritesDataPtr
 	thumb_func_end SpriteCB_BallThrow_CaptureMon
 

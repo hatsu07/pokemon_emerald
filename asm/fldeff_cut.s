@@ -655,7 +655,7 @@ SetCutGrassMetatile: @ 0x080D34B0
 	beq _080D353C
 	b _080D35A0
 	.align 2, 0
-_080D34E8: .4byte 0x00000207
+_080D34E8: .4byte 0x207
 _080D34EC:
 	movs r0, #0xe3
 	lsls r0, r0, #1
@@ -679,7 +679,7 @@ _080D34FC:
 	beq _080D3584
 	b _080D35A0
 	.align 2, 0
-_080D3514: .4byte 0x00000212
+_080D3514: .4byte 0x212
 _080D3518:
 	ldr r0, _080D352C
 	cmp r1, r0
@@ -691,14 +691,14 @@ _080D3518:
 	beq _080D355C
 	b _080D35A0
 	.align 2, 0
-_080D352C: .4byte 0x00000282
+_080D352C: .4byte 0x282
 _080D3530:
 	ldr r0, _080D3538
 	cmp r1, r0
 	beq _080D356C
 	b _080D35A0
 	.align 2, 0
-_080D3538: .4byte 0x00000283
+_080D3538: .4byte 0x283
 _080D353C:
 	lsls r0, r6, #0x10
 	asrs r0, r0, #0x10
@@ -720,7 +720,7 @@ _080D355C:
 	ldr r2, _080D3560
 	b _080D3576
 	.align 2, 0
-_080D3560: .4byte 0x00000279
+_080D3560: .4byte 0x279
 _080D3564:
 	ldr r2, _080D3568
 	b _080D3576
@@ -739,7 +739,7 @@ _080D3576:
 	bl MapGridSetMetatileIdAt
 	b _080D35A0
 	.align 2, 0
-_080D3580: .4byte 0x00000271
+_080D3580: .4byte 0x271
 _080D3584:
 	lsls r0, r6, #0x10
 	asrs r0, r0, #0x10
@@ -783,7 +783,7 @@ _080D35C4:
 	movs r0, #2
 	b _080D35F6
 	.align 2, 0
-_080D35D0: .4byte 0x00000279
+_080D35D0: .4byte 0x279
 _080D35D4:
 	ldr r0, _080D35E0
 	cmp r1, r0
@@ -888,7 +888,7 @@ _080D3688:
 	bl MapGridSetMetatileIdAt
 	b _080D36B2
 	.align 2, 0
-_080D3694: .4byte 0x00000281
+_080D3694: .4byte 0x281
 _080D3698:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -896,7 +896,7 @@ _080D3698:
 	bl MapGridSetMetatileIdAt
 	b _080D36B2
 	.align 2, 0
-_080D36A4: .4byte 0x00000282
+_080D36A4: .4byte 0x282
 _080D36A8:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -998,10 +998,10 @@ _080D3768:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D3778: .4byte 0x00000283
-_080D377C: .4byte 0x00000281
-_080D3780: .4byte 0x00000279
-_080D3784: .4byte 0x00000282
+_080D3778: .4byte 0x283
+_080D377C: .4byte 0x281
+_080D3780: .4byte 0x279
+_080D3784: .4byte 0x282
 _080D3788: .4byte 0x0000027A
 _080D378C: .4byte 0x0000027B
 _080D3790: .4byte sFldeffCutWork1
@@ -1145,11 +1145,11 @@ _080D3866:
 	b _080D38F6
 	.align 2, 0
 _080D38A8: .4byte sFldeffCutWork4
-_080D38AC: .4byte 0x00000281
-_080D38B0: .4byte 0x00000279
-_080D38B4: .4byte 0x00000282
+_080D38AC: .4byte 0x281
+_080D38B0: .4byte 0x279
+_080D38B4: .4byte 0x282
 _080D38B8: .4byte 0x0000027A
-_080D38BC: .4byte 0x00000283
+_080D38BC: .4byte 0x283
 _080D38C0: .4byte 0x0000027B
 _080D38C4:
 	cmp r0, #3
@@ -1165,7 +1165,7 @@ _080D38D4:
 	ldr r2, _080D38D8
 	b _080D38DE
 	.align 2, 0
-_080D38D8: .4byte 0x00000281
+_080D38D8: .4byte 0x281
 _080D38DC:
 	ldr r2, _080D38E8
 _080D38DE:
@@ -1174,7 +1174,7 @@ _080D38DE:
 	bl MapGridSetMetatileIdAt
 	b _080D38F6
 	.align 2, 0
-_080D38E8: .4byte 0x00000282
+_080D38E8: .4byte 0x282
 _080D38EC:
 	ldr r2, _080D39A0
 	adds r0, r6, #0
@@ -1260,10 +1260,10 @@ _080D3960:
 	beq _080D39C2
 	b _080D39EA
 	.align 2, 0
-_080D39A0: .4byte 0x00000283
-_080D39A4: .4byte 0x00000281
-_080D39A8: .4byte 0x00000279
-_080D39AC: .4byte 0x00000282
+_080D39A0: .4byte 0x283
+_080D39A4: .4byte 0x281
+_080D39A8: .4byte 0x279
+_080D39AC: .4byte 0x282
 _080D39B0: .4byte 0x0000027A
 _080D39B4: .4byte 0x0000027B
 _080D39B8:
@@ -1280,7 +1280,7 @@ _080D39C8:
 	ldr r2, _080D39CC
 	b _080D39D2
 	.align 2, 0
-_080D39CC: .4byte 0x00000281
+_080D39CC: .4byte 0x281
 _080D39D0:
 	ldr r2, _080D39DC
 _080D39D2:
@@ -1289,7 +1289,7 @@ _080D39D2:
 	bl MapGridSetMetatileIdAt
 	b _080D39EA
 	.align 2, 0
-_080D39DC: .4byte 0x00000282
+_080D39DC: .4byte 0x282
 _080D39E0:
 	ldr r2, _080D39FC
 	adds r0, r5, #0
@@ -1305,7 +1305,7 @@ _080D39EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D39FC: .4byte 0x00000283
+_080D39FC: .4byte 0x283
 	thumb_func_end HandleLongGrassOnHyper
 
 	thumb_func_start CutGrassSpriteCallback1
@@ -1466,7 +1466,7 @@ _080D3B2A:
 	ldr r2, _080D3B30
 	b _080D3B36
 	.align 2, 0
-_080D3B30: .4byte 0x00000281
+_080D3B30: .4byte 0x281
 _080D3B34:
 	ldr r2, _080D3B40
 _080D3B36:
@@ -1475,7 +1475,7 @@ _080D3B36:
 	bl MapGridSetMetatileIdAt
 	b _080D3B4E
 	.align 2, 0
-_080D3B40: .4byte 0x00000282
+_080D3B40: .4byte 0x282
 _080D3B44:
 	ldr r2, _080D3B54
 	adds r0, r5, #0
@@ -1486,7 +1486,7 @@ _080D3B4E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080D3B54: .4byte 0x00000283
+_080D3B54: .4byte 0x283
 	thumb_func_end FixLongGrassMetatilesWindowTop
 
 	thumb_func_start FixLongGrassMetatilesWindowBottom
@@ -1525,7 +1525,7 @@ FixLongGrassMetatilesWindowBottom: @ 0x080D3B58
 	beq _080D3BBC
 	b _080D3BEA
 	.align 2, 0
-_080D3BA4: .4byte 0x00000281
+_080D3BA4: .4byte 0x281
 _080D3BA8:
 	ldr r0, _080D3BB8
 	cmp r1, r0
@@ -1535,7 +1535,7 @@ _080D3BA8:
 	beq _080D3BE0
 	b _080D3BEA
 	.align 2, 0
-_080D3BB8: .4byte 0x00000282
+_080D3BB8: .4byte 0x282
 _080D3BBC:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -1546,7 +1546,7 @@ _080D3BC8:
 	ldr r2, _080D3BCC
 	b _080D3BD2
 	.align 2, 0
-_080D3BCC: .4byte 0x00000279
+_080D3BCC: .4byte 0x279
 _080D3BD0:
 	ldr r2, _080D3BDC
 _080D3BD2:

@@ -11154,8 +11154,8 @@ _08193EF8: .4byte 0x03005B60
 	lsls r0, r3, #2
 	b _0819401C
 	.align 2, 0
-_08193F60: .4byte 0x00005860
-_08193F64: .4byte 0x00009098
+_08193F60: .4byte 0x5860
+_08193F64: .4byte 0x9098
 _08193F68: .4byte 0x03005B60
 .LTask_ShowTourneyTree_Case2:
 	ldr r4, _0819402C
@@ -11765,7 +11765,7 @@ _0819447C: .4byte gScanlineEffectRegBuffers
 _08194480: .4byte 0x00001F0A
 _08194484: .4byte gBattleDomeTourneyTreeScanlineEffectParams
 _08194488: .4byte 0x00001F09
-_0819448C: .4byte 0x00000836
+_0819448C: .4byte 0x836
 	thumb_func_end Task_ShowTourneyTree
 
 	thumb_func_start DrawTourneyAdvancementLine
@@ -12241,7 +12241,7 @@ _08194860:
 	b _081948D4
 	.align 2, 0
 _08194878: .4byte REG_WININ
-_0819487C: .4byte 0x00003737
+_0819487C: .4byte 0x3737
 _08194880: .4byte 0x989B5558
 _08194884:
 	cmp r0, #0x76
@@ -12255,7 +12255,7 @@ _08194884:
 	b _081948D4
 	.align 2, 0
 _08194898: .4byte REG_WININ
-_0819489C: .4byte 0x00003737
+_0819489C: .4byte 0x3737
 _081948A0: .4byte 0x90985860
 _081948A4:
 	cmp r0, #0x7e
@@ -12271,7 +12271,7 @@ _081948A4:
 	b _081948D4
 	.align 2, 0
 _081948BC: .4byte REG_WININ
-_081948C0: .4byte 0x00003737
+_081948C0: .4byte 0x3737
 _081948C4: .4byte 0x989B5558
 _081948C8:
 	ldr r1, _081948DC

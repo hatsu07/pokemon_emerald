@@ -51,8 +51,8 @@ Overworld_ResetStateAfterDigEscRope: @ 0x08083FE8
 _08084010: .4byte 0x0000088B
 _08084014: .4byte 0x0000088D
 _08084018: .4byte 0x0000088C
-_0808401C: .4byte 0x00000889
-_08084020: .4byte 0x00000888
+_0808401C: .4byte 0x889
+_08084020: .4byte 0x888
 	thumb_func_end Overworld_ResetStateAfterDigEscRope
 
 	thumb_func_start Overworld_ResetStateAfterTeleport
@@ -77,8 +77,8 @@ Overworld_ResetStateAfterTeleport:
 _08084054: .4byte 0x0000088B
 _08084058: .4byte 0x0000088D
 _0808405C: .4byte 0x0000088C
-_08084060: .4byte 0x00000889
-_08084064: .4byte 0x00000888
+_08084060: .4byte 0x889
+_08084064: .4byte 0x888
 _08084068: .4byte EventScript_ResetMrBriney
 	thumb_func_end Overworld_ResetStateAfterTeleport
 
@@ -102,8 +102,8 @@ Overworld_ResetStateAfterFly: @ 0x0808406C
 _08084094: .4byte 0x0000088B
 _08084098: .4byte 0x0000088D
 _0808409C: .4byte 0x0000088C
-_080840A0: .4byte 0x00000889
-_080840A4: .4byte 0x00000888
+_080840A0: .4byte 0x889
+_080840A4: .4byte 0x888
 	thumb_func_end Overworld_ResetStateAfterFly
 
 	thumb_func_start Overworld_ResetStateAfterWhiteOut
@@ -141,10 +141,10 @@ _080840EC:
 _080840F4: .4byte 0x0000088B
 _080840F8: .4byte 0x0000088D
 _080840FC: .4byte 0x0000088C
-_08084100: .4byte 0x00000889
-_08084104: .4byte 0x00000888
-_08084108: .4byte 0x00004039
-_0808410C: .4byte 0x00004037
+_08084100: .4byte 0x889
+_08084104: .4byte 0x888
+_08084108: .4byte 0x4039
+_0808410C: .4byte 0x4037
 	thumb_func_end Overworld_ResetStateAfterWhiteOut
 
 	thumb_func_start UpdateMiscOverworldStates
@@ -1515,7 +1515,7 @@ mli0_load_map: @ 0x08084AC8
 	.align 2, 0
 _08084AEC: .4byte sObjectEventLoadFlag
 _08084AF0: .4byte gMapHeader
-_08084AF4: .4byte 0x00000169
+_08084AF4: .4byte 0x169
 _08084AF8:
 	bl InTrainerHill
 	cmp r0, #0
@@ -1577,8 +1577,8 @@ _08084B68:
 	.align 2, 0
 _08084B8C: .4byte gMapHeader
 _08084B90: .4byte 0x03005AEC
-_08084B94: .4byte 0x00000888
-_08084B98: .4byte 0x00000169
+_08084B94: .4byte 0x888
+_08084B98: .4byte 0x169
 _08084B9C:
 	bl InTrainerHill
 	cmp r0, #0
@@ -1936,7 +1936,7 @@ _08084E18:
 	strb r1, [r0]
 	b _08084E46
 	.align 2, 0
-_08084E30: .4byte 0x00000888
+_08084E30: .4byte 0x888
 _08084E34: .4byte 0x03005AEC
 _08084E38:
 	ldr r0, _08084E4C
@@ -2253,7 +2253,7 @@ GetCurrLocationDefaultMusic: @ 0x0808503C
 	b _08085098
 	.align 2, 0
 _0808505C: .4byte 0x03005AEC
-_08085060: .4byte 0x00000199
+_08085060: .4byte 0x199
 _08085064:
 	ldr r4, _0808507C
 	ldr r0, [r4]
@@ -2456,7 +2456,7 @@ _080851BE:
 	bl FadeOutAndFadeInNewMapMusic
 	b _080851F8
 	.align 2, 0
-_080851DC: .4byte 0x00004001
+_080851DC: .4byte 0x4001
 _080851E0: .4byte 0x000001BB
 _080851E4: .4byte 0x0000FFFF
 _080851E8: .4byte 0x0000019B
@@ -2595,7 +2595,7 @@ _080852E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080852EC: .4byte 0x00004001
+_080852EC: .4byte 0x4001
 _080852F0: .4byte 0x0000016D
 _080852F4: .4byte 0x000040CA
 _080852F8: .4byte 0x03005AEC
@@ -3737,7 +3737,7 @@ _08085BB2:
 	.align 2, 0
 _08085BD0: .4byte 0x03005F50
 _08085BD4: .4byte gMapHeader
-_08085BD8: .4byte 0x00000169
+_08085BD8: .4byte 0x169
 _08085BDC:
 	cmp r4, #0
 	beq _08085BEA
@@ -3761,7 +3761,7 @@ _08085BEE:
 	b _08085C22
 	.align 2, 0
 _08085C0C: .4byte gMapHeader
-_08085C10: .4byte 0x00000169
+_08085C10: .4byte 0x169
 _08085C14:
 	cmp r4, #0
 	beq _08085C1E
@@ -4542,11 +4542,11 @@ InitOverworldGraphicsRegisters: @ 0x080861DC
 	bx r0
 	.align 2, 0
 _080862D4: .4byte 0x00001F1F
-_080862D8: .4byte 0x00000101
+_080862D8: .4byte 0x101
 _080862DC: .4byte 0x0000FFFF
 _080862E0: .4byte sBlendTarget2BgMasks
 _080862E4: .4byte 0x0000070D
-_080862E8: .4byte 0x00007060
+_080862E8: .4byte 0x7060
 	thumb_func_end InitOverworldGraphicsRegisters
 
 	thumb_func_start ResumeMap
@@ -6344,7 +6344,7 @@ GetLinkSendQueueLength: @ 0x08086FF4
 	.align 2, 0
 _08087008: .4byte 0x0300319C
 _0808700C: .4byte sLinkWork44
-_08087010: .4byte 0x00000339
+_08087010: .4byte 0x339
 _08087014:
 	ldr r0, _08087020
 	ldr r1, _08087024

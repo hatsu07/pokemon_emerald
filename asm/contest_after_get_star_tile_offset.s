@@ -1286,7 +1286,7 @@ _080DB67C: .4byte 0x03005AF0
 _080DB680: .4byte gContestFinalStandings
 _080DB684: .4byte gContestPlayerMonIndex
 _080DB688: .4byte gSpecialVar_ContestCategory
-_080DB68C: .4byte 0x00000624
+_080DB68C: .4byte 0x624
 _080DB690: .4byte 0x0000270F
 	thumb_func_end SaveLinkContestResults
 
@@ -1400,10 +1400,10 @@ _080DB746:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DB750: .4byte 0x00005011
-_080DB754: .4byte 0x00006011
-_080DB758: .4byte 0x00008011
-_080DB75C: .4byte 0x00007011
+_080DB750: .4byte 0x5011
+_080DB754: .4byte 0x6011
+_080DB758: .4byte 0x8011
+_080DB75C: .4byte 0x7011
 	thumb_func_end GetAppealHeartTileOffset
 
 	thumb_func_start GetNumHeartsFromAppealPoints
@@ -2957,7 +2957,7 @@ SetBlendForContestantBoxBlink: @ 0x080DC318
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DC330: .4byte 0x00000907
+_080DC330: .4byte 0x907
 	thumb_func_end SetBlendForContestantBoxBlink
 
 	thumb_func_start ResetBlendForContestantBoxBlink
@@ -7303,7 +7303,7 @@ _080DE48C:
 	bx r0
 	.align 2, 0
 _080DE4A8: .4byte 0x03005AF0
-_080DE4AC: .4byte 0x00000624
+_080DE4AC: .4byte 0x624
 	thumb_func_end ResetContestLinkResults
 
 	thumb_func_start SaveContestWinner

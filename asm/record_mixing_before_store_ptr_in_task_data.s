@@ -144,15 +144,15 @@ _080E64F8:
 	.align 2, 0
 _080E6500: .4byte sRecordMixingWork2
 _080E6504: .4byte sRecordMixingWork3
-_080E6508: .4byte 0x00001004
+_080E6508: .4byte 0x1004
 _080E650C: .4byte 0x0300113C
-_080E6510: .4byte 0x00001044
+_080E6510: .4byte 0x1044
 _080E6514: .4byte sRecordMixingWork5
-_080E6518: .4byte 0x00001084
+_080E6518: .4byte 0x1084
 _080E651C: .4byte sRecordMixingWork6
 _080E6520: .4byte 0x000010AC
 _080E6524: .4byte 0x0300114C
-_080E6528: .4byte 0x00001124
+_080E6528: .4byte 0x1124
 _080E652C: .4byte 0x000011C8
 	thumb_func_end PrepareUnknownExchangePacket
 
@@ -229,14 +229,14 @@ _080E65CC:
 	.align 2, 0
 _080E65D4: .4byte sRecordMixingWork2
 _080E65D8: .4byte sRecordMixingWork3
-_080E65DC: .4byte 0x00001004
+_080E65DC: .4byte 0x1004
 _080E65E0: .4byte 0x0300113C
-_080E65E4: .4byte 0x00001044
+_080E65E4: .4byte 0x1044
 _080E65E8: .4byte sRecordMixingWork5
-_080E65EC: .4byte 0x00001084
+_080E65EC: .4byte 0x1084
 _080E65F0: .4byte sRecordMixingWork6
 _080E65F4: .4byte 0x000010AC
-_080E65F8: .4byte 0x00001124
+_080E65F8: .4byte 0x1124
 _080E65FC: .4byte 0x0300114C
 _080E6600: .4byte 0x000011C8
 	thumb_func_end PrepareExchangePacketForRubySapphire
@@ -349,19 +349,19 @@ _080E66EA:
 _080E66F0: .4byte sSentRecord
 _080E66F4: .4byte sRecordMixingWork2
 _080E66F8: .4byte sRecordMixingWork3
-_080E66FC: .4byte 0x00001004
+_080E66FC: .4byte 0x1004
 _080E6700: .4byte 0x0300113C
-_080E6704: .4byte 0x00001044
+_080E6704: .4byte 0x1044
 _080E6708: .4byte sRecordMixingWork5
-_080E670C: .4byte 0x00001214
+_080E670C: .4byte 0x1214
 _080E6710: .4byte sRecordMixingWork9
-_080E6714: .4byte 0x00001084
+_080E6714: .4byte 0x1084
 _080E6718: .4byte sRecordMixingWork6
 _080E671C: .4byte 0x000010AC
-_080E6720: .4byte 0x00001124
+_080E6720: .4byte 0x1124
 _080E6724: .4byte 0x0300114C
-_080E6728: .4byte 0x00001210
-_080E672C: .4byte 0x00001254
+_080E6728: .4byte 0x1210
+_080E672C: .4byte 0x1254
 _080E6730: .4byte sRecordMixingWork10
 _080E6734: .4byte 0x000012DC
 	thumb_func_end PrepareExchangePacket
@@ -433,12 +433,12 @@ ReceiveExchangePacket: @ 0x080E6738
 	b _080E6896
 	.align 2, 0
 _080E67CC: .4byte sReceivedRecords
-_080E67D0: .4byte 0x00001230
+_080E67D0: .4byte 0x1230
 _080E67D4: .4byte 0x000010AC
-_080E67D8: .4byte 0x00001124
-_080E67DC: .4byte 0x00001004
-_080E67E0: .4byte 0x00001044
-_080E67E4: .4byte 0x00001084
+_080E67D8: .4byte 0x1124
+_080E67DC: .4byte 0x1004
+_080E67E0: .4byte 0x1044
+_080E67E4: .4byte 0x1084
 _080E67E8: .4byte 0x000011C8
 _080E67EC:
 	ldr r5, _080E68A0
@@ -522,15 +522,15 @@ _080E6896:
 	bx r0
 	.align 2, 0
 _080E68A0: .4byte sReceivedRecords
-_080E68A4: .4byte 0x00001444
-_080E68A8: .4byte 0x00001004
-_080E68AC: .4byte 0x00001044
-_080E68B0: .4byte 0x00001084
+_080E68A4: .4byte 0x1444
+_080E68A8: .4byte 0x1004
+_080E68AC: .4byte 0x1044
+_080E68B0: .4byte 0x1084
 _080E68B4: .4byte 0x000010AC
-_080E68B8: .4byte 0x00001124
-_080E68BC: .4byte 0x00001210
-_080E68C0: .4byte 0x00001214
-_080E68C4: .4byte 0x00001254
+_080E68B8: .4byte 0x1124
+_080E68BC: .4byte 0x1210
+_080E68C0: .4byte 0x1214
+_080E68C4: .4byte 0x1254
 _080E68C8: .4byte 0x000012DC
 	thumb_func_end ReceiveExchangePacket
 
@@ -659,9 +659,9 @@ _080E695C: .4byte .LTask_RecordMixing_Main_JumpTable
 	b _080E6AE2
 	.align 2, 0
 _080E69D0: .4byte sSentRecord
-_080E69D4: .4byte 0x00001444
+_080E69D4: .4byte 0x1444
 _080E69D8: .4byte sReceivedRecords
-_080E69DC: .4byte 0x00005110
+_080E69DC: .4byte 0x5110
 _080E69E0: .4byte gSpecialVar_0x8005
 _080E69E4: .4byte sRecordMixingWork1
 _080E69E8: .4byte Task_MixingRecordsRecv
@@ -687,7 +687,7 @@ _080E69EC: .4byte Task_RecordMixing_SoundEffect
 	b _080E6AE2
 	.align 2, 0
 _080E6A1C: .4byte 0x03005B60
-_080E6A20: .4byte 0x00000894
+_080E6A20: .4byte 0x894
 .LTask_RecordMixing_Main_Case2:
 	ldr r0, _080E6A40
 	movs r1, #0xa
@@ -1022,7 +1022,7 @@ _080E6CC8: .4byte sSentRecord
 _080E6CCC: .4byte Task_CopyReceiveBuffer
 _080E6CD0: .4byte sReceivedRecords
 _080E6CD4: .4byte 0x0300115C
-_080E6CD8: .4byte 0x00001230
+_080E6CD8: .4byte 0x1230
 _080E6CDC:
 	ldr r0, _080E6D14
 	ldr r0, [r0]
@@ -1054,7 +1054,7 @@ _080E6D14: .4byte sSentRecord
 _080E6D18: .4byte Task_CopyReceiveBuffer
 _080E6D1C: .4byte sReceivedRecords
 _080E6D20: .4byte 0x0300115C
-_080E6D24: .4byte 0x00001444
+_080E6D24: .4byte 0x1444
 _080E6D28:
 	ldrh r0, [r5, #0x1c]
 	adds r0, #1

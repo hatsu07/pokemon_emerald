@@ -1129,7 +1129,7 @@ _0807FACC:
 	b _0807FF04
 	.align 2, 0
 _0807FAFC: .4byte gLinkType
-_0807FB00: .4byte 0x00004422
+_0807FB00: .4byte 0x4422
 _0807FB04: .4byte sBerryBlender
 .LCB2_StartBlenderLink_Case1:
 	bl LoadBerryBlenderGfx
@@ -1681,7 +1681,7 @@ _0807FF48:
 	.align 2, 0
 _0807FF84: .4byte sBerryBlender
 _0807FF88: .4byte CB2_PlayBlender
-_0807FF8C: .4byte 0x00000193
+_0807FF8C: .4byte 0x193
 	thumb_func_end CB2_StartBlenderLink
 
 	thumb_func_start InitBlenderBgs
@@ -2230,7 +2230,7 @@ _080803BC:
 _080803F0: .4byte gSpecialVar_ItemId
 _080803F4: .4byte sBerryBlender
 _080803F8: .4byte gLinkType
-_080803FC: .4byte 0x00004422
+_080803FC: .4byte 0x4422
 .LCB2_StartBlenderLocal_Case1:
 	bl LoadBerryBlenderGfx
 	lsls r0, r0, #0x18
@@ -2630,7 +2630,7 @@ _080806DC: .4byte sBerryBlender
 	b _0808075E
 	.align 2, 0
 _08080738: .4byte sBerryBlender
-_0808073C: .4byte 0x00000123
+_0808073C: .4byte 0x123
 _08080740: .4byte CB2_PlayBlender
 _08080744: .4byte gSpecialVar_0x8004
 _08080748: .4byte Task_HandleBerryMaster
@@ -2723,7 +2723,7 @@ _080807BA:
 _08080804: .4byte gBerryBlenderData_0830F8DC
 _08080808: .4byte gSpecialVar_0x8004
 _0808080C: .4byte sBerryBlender
-_08080810: .4byte 0x00000193
+_08080810: .4byte 0x193
 	thumb_func_end CB2_StartBlenderLocal
 
 	thumb_func_start ResetLinkCmds
@@ -2785,7 +2785,7 @@ _08080874:
 	.align 2, 0
 _0808087C: .4byte 0x03005B60
 _08080880: .4byte sLinkWork23
-_08080884: .4byte 0x00002345
+_08080884: .4byte 0x2345
 	thumb_func_end Task_OpponentMiss
 
 	thumb_func_start CreateOpponentMissTask
@@ -2875,11 +2875,11 @@ _080808F4:
 	.align 2, 0
 _0808092C: .4byte sBerryBlender
 _08080930: .4byte 0x03005B60
-_08080934: .4byte 0x00000123
+_08080934: .4byte 0x123
 _08080938: .4byte 0x0000028F
 _0808093C: .4byte 0x000001F3
 _08080940: .4byte sLinkWork23
-_08080944: .4byte 0x00004523
+_08080944: .4byte 0x4523
 _08080948:
 	ldr r1, _08080954
 	ldr r0, _08080958
@@ -2889,7 +2889,7 @@ _0808094C:
 	b _080809BA
 	.align 2, 0
 _08080954: .4byte sLinkWork23
-_08080958: .4byte 0x00005432
+_08080958: .4byte 0x5432
 _0808095C:
 	ldr r0, _08080978
 	cmp r2, r0
@@ -2908,7 +2908,7 @@ _0808095C:
 	.align 2, 0
 _08080978: .4byte 0x000005DB
 _0808097C: .4byte sLinkWork23
-_08080980: .4byte 0x00005432
+_08080980: .4byte 0x5432
 _08080984:
 	cmp r1, #9
 	bhi _080809BC
@@ -2927,7 +2927,7 @@ _0808098A:
 	b _080809BA
 	.align 2, 0
 _080809A0: .4byte sLinkWork23
-_080809A4: .4byte 0x00005432
+_080809A4: .4byte 0x5432
 _080809A8:
 	cmp r3, #0x1d
 	bhi _080809BC
@@ -2950,7 +2950,7 @@ _080809BC:
 	b _080809E0
 	.align 2, 0
 _080809C8: .4byte sLinkWork23
-_080809CC: .4byte 0x00004523
+_080809CC: .4byte 0x4523
 _080809D0: .4byte 0x03005B60
 _080809D4:
 	ldr r0, _080809E8
@@ -3039,11 +3039,11 @@ _08080A70: .4byte sBerryBlender
 _08080A74: .4byte 0x0000FFFF
 _08080A78: .4byte gBerryBlenderData_0830F8D7
 _08080A7C: .4byte 0x03005B60
-_08080A80: .4byte 0x00000123
+_08080A80: .4byte 0x123
 _08080A84: .4byte 0x0000028F
 _08080A88: .4byte 0x000001F3
 _08080A8C: .4byte sLinkWork23
-_08080A90: .4byte 0x00004523
+_08080A90: .4byte 0x4523
 _08080A94:
 	ldr r1, _08080A9C
 	ldr r0, _08080AA0
@@ -3051,7 +3051,7 @@ _08080A94:
 	b _08080ACC
 	.align 2, 0
 _08080A9C: .4byte sLinkWork23
-_08080AA0: .4byte 0x00005432
+_08080AA0: .4byte 0x5432
 _08080AA4:
 	cmp r2, #0x41
 	bls _08080AAE
@@ -3083,8 +3083,8 @@ _08080ACC:
 	b _08080B08
 	.align 2, 0
 _08080AD8: .4byte sLinkWork23
-_08080ADC: .4byte 0x00004523
-_08080AE0: .4byte 0x00005432
+_08080ADC: .4byte 0x4523
+_08080AE0: .4byte 0x5432
 _08080AE4: .4byte 0x03005B60
 _08080AE8:
 	ldr r0, _08080AF4
@@ -3095,7 +3095,7 @@ _08080AE8:
 	b _08080B0A
 	.align 2, 0
 _08080AF4: .4byte sLinkWork23
-_08080AF8: .4byte 0x00004523
+_08080AF8: .4byte 0x4523
 _08080AFC:
 	ldr r0, _08080B10
 	lsls r1, r4, #2
@@ -3182,11 +3182,11 @@ _08080B94: .4byte sBerryBlender
 _08080B98: .4byte 0x0000FFFF
 _08080B9C: .4byte gBerryBlenderData_0830F8D7
 _08080BA0: .4byte 0x03005B60
-_08080BA4: .4byte 0x00000123
+_08080BA4: .4byte 0x123
 _08080BA8: .4byte 0x0000028F
 _08080BAC: .4byte 0x000001F3
 _08080BB0: .4byte sLinkWork23
-_08080BB4: .4byte 0x00004523
+_08080BB4: .4byte 0x4523
 _08080BB8:
 	ldr r1, _08080BC0
 	ldr r0, _08080BC4
@@ -3194,7 +3194,7 @@ _08080BB8:
 	b _08080BFA
 	.align 2, 0
 _08080BC0: .4byte sLinkWork23
-_08080BC4: .4byte 0x00005432
+_08080BC4: .4byte 0x5432
 _08080BC8:
 	cmp r2, #0x3c
 	bls _08080BDC
@@ -3203,7 +3203,7 @@ _08080BC8:
 	b _08080BEC
 	.align 2, 0
 _08080BD4: .4byte sLinkWork23
-_08080BD8: .4byte 0x00004523
+_08080BD8: .4byte 0x4523
 _08080BDC:
 	adds r0, r2, #0
 	subs r0, #0x38
@@ -3230,7 +3230,7 @@ _08080BFA:
 	b _08080C34
 	.align 2, 0
 _08080C08: .4byte sLinkWork23
-_08080C0C: .4byte 0x00005432
+_08080C0C: .4byte 0x5432
 _08080C10: .4byte 0x03005B60
 _08080C14:
 	ldr r0, _08080C20
@@ -3241,7 +3241,7 @@ _08080C14:
 	b _08080C36
 	.align 2, 0
 _08080C20: .4byte sLinkWork23
-_08080C24: .4byte 0x00004523
+_08080C24: .4byte 0x4523
 _08080C28:
 	ldr r0, _08080C3C
 	lsls r1, r4, #2
@@ -3293,7 +3293,7 @@ Task_HandleBerryMaster: @ 0x08080C40
 _08080C7C: .4byte sBerryBlender
 _08080C80: .4byte 0x03005B60
 _08080C84: .4byte sLinkWork23
-_08080C88: .4byte 0x00004523
+_08080C88: .4byte 0x4523
 _08080C8C:
 	ldr r0, _08080CA0
 	lsls r1, r4, #2
@@ -3370,7 +3370,7 @@ CreateScoreSymbolSprite: @ 0x08080CA4
 _08080D18: .4byte gBerryBlenderData_0830FA30
 _08080D1C: .4byte gBerryBlenderData_0830F8B8
 _08080D20: .4byte gBerryBlenderData_0830F8B0
-_08080D24: .4byte 0x00004523
+_08080D24: .4byte 0x4523
 _08080D28: .4byte gSprites
 _08080D2C: .4byte SpriteCB_ScoreSymbolBest
 _08080D30:
@@ -3388,7 +3388,7 @@ _08080D30:
 	bl PlaySE
 	b _08080D74
 	.align 2, 0
-_08080D50: .4byte 0x00005432
+_08080D50: .4byte 0x5432
 _08080D54: .4byte gSprites
 _08080D58:
 	ldr r0, _08080D84
@@ -3411,7 +3411,7 @@ _08080D74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08080D84: .4byte 0x00002345
+_08080D84: .4byte 0x2345
 _08080D88: .4byte gSprites
 	thumb_func_end CreateScoreSymbolSprite
 
@@ -3432,15 +3432,15 @@ UpdateSpeedFromHit: @ 0x08080D8C
 	beq _08080E90
 	b _08080EBC
 	.align 2, 0
-_08080DAC: .4byte 0x00004523
-_08080DB0: .4byte 0x00002345
+_08080DAC: .4byte 0x4523
+_08080DB0: .4byte 0x2345
 _08080DB4:
 	ldr r0, _08080DBC
 	cmp r5, r0
 	beq _08080E58
 	b _08080EBC
 	.align 2, 0
-_08080DBC: .4byte 0x00005432
+_08080DBC: .4byte 0x5432
 _08080DC0:
 	ldr r7, _08080DF0
 	ldr r4, [r7]
@@ -3730,10 +3730,10 @@ _08080FD6:
 _08080FF0: .4byte gSpecialVar_0x8004
 _08080FF4: .4byte 0x030031B0
 _08080FF8: .4byte sLinkWork23
-_08080FFC: .4byte 0x00004444
+_08080FFC: .4byte 0x4444
 _08081000: .4byte sBerryBlender
-_08081004: .4byte 0x00005432
-_08081008: .4byte 0x00004523
+_08081004: .4byte 0x5432
+_08081008: .4byte 0x4523
 _0808100C: .4byte 0x03E70000
 _08081010:
 	cmp r4, sl
@@ -3826,9 +3826,9 @@ _08081094:
 	bl m4aMPlayTempoControl
 	b _080810EE
 	.align 2, 0
-_080810C8: .4byte 0x00002345
+_080810C8: .4byte 0x2345
 _080810CC: .4byte 0x000003E6
-_080810D0: .4byte 0x00004523
+_080810D0: .4byte 0x4523
 _080810D4: .4byte sBerryBlender
 _080810D8: .4byte 0x000005DC
 _080810DC: .4byte 0xFFFFFD12
@@ -3944,7 +3944,7 @@ _080811B0: .4byte 0x030031C4
 _080811B4: .4byte sBerryBlender
 _080811B8: .4byte 0x03005AF0
 _080811BC: .4byte gMain
-_080811C0: .4byte 0x00000201
+_080811C0: .4byte 0x201
 _080811C4:
 	ldr r0, _08081218
 	ldrh r1, [r0, #0x2e]
@@ -3993,7 +3993,7 @@ _08081218: .4byte gMain
 _0808121C: .4byte sBerryBlender
 _08081220: .4byte gSprites
 _08081224: .4byte 0x030031B0
-_08081228: .4byte 0x00004523
+_08081228: .4byte 0x4523
 _0808122C:
 	cmp r0, #1
 	bne _08081240
@@ -4002,7 +4002,7 @@ _0808122C:
 	b _08081244
 	.align 2, 0
 _08081238: .4byte 0x030031B0
-_0808123C: .4byte 0x00005432
+_0808123C: .4byte 0x5432
 _08081240:
 	ldr r1, _080812A0
 	ldr r0, _080812A4
@@ -4059,10 +4059,10 @@ _0808129A:
 	bx r0
 	.align 2, 0
 _080812A0: .4byte 0x030031B0
-_080812A4: .4byte 0x00002345
+_080812A4: .4byte 0x2345
 _080812A8: .4byte gEnableContestDebugging
 _080812AC: .4byte gMain
-_080812B0: .4byte 0x00000123
+_080812B0: .4byte 0x123
 	thumb_func_end HandlePlayerInput
 
 	thumb_func_start CB2_PlayBlender
@@ -4856,7 +4856,7 @@ Debug_SetStageVars: @ 0x0808183C
 	b _080818B6
 	.align 2, 0
 _0808185C: .4byte sBerryBlender
-_08081860: .4byte 0x00000383
+_08081860: .4byte 0x383
 _08081864:
 	ldr r3, _08081878
 	adds r0, r1, r3
@@ -4869,7 +4869,7 @@ _08081864:
 	b _080818B6
 	.align 2, 0
 _08081878: .4byte 0xFFFFFC7C
-_0808187C: .4byte 0x00000257
+_0808187C: .4byte 0x257
 _08081880:
 	ldr r6, _08081890
 	adds r0, r1, r6
@@ -5024,7 +5024,7 @@ _08081998:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080819A8: .4byte 0x00000257
+_080819A8: .4byte 0x257
 _080819AC: .4byte 0x0000FFF6
 	thumb_func_end Debug_SetStageVars
 
@@ -5560,7 +5560,7 @@ _08081DC8: .4byte sBerryBlender
 	.align 2, 0
 _08081DFC: .4byte 0x030031B0
 _08081E00: .4byte sBerryBlender
-_08081E04: .4byte 0x00009999
+_08081E04: .4byte 0x9999
 _08081E08:
 	bl GetFirstFreePokeblockSlot
 	lsls r0, r0, #0x18
@@ -5586,7 +5586,7 @@ _08081E30:
 	strh r0, [r6, #2]
 	b .LCB2_HandleBlenderEndGame_Case7
 	.align 2, 0
-_08081E34: .4byte 0x00007779
+_08081E34: .4byte 0x7779
 _08081E38:
 	adds r1, r2, #0
 	adds r1, #0x70
@@ -5597,7 +5597,7 @@ _08081E38:
 	subs r1, #0xd
 	b _08081E7A
 	.align 2, 0
-_08081E48: .4byte 0x00008888
+_08081E48: .4byte 0x8888
 .LCB2_HandleBlenderEndGame_Case11:
 	ldr r0, _08081E68
 	ldrb r0, [r0]
@@ -5913,9 +5913,9 @@ _080820D4:
 	strb r0, [r1]
 	b _080822F8
 	.align 2, 0
-_080820E8: .4byte 0x00002222
-_080820EC: .4byte 0x00001111
-_080820F0: .4byte 0x00009999
+_080820E8: .4byte 0x2222
+_080820EC: .4byte 0x1111
+_080820F0: .4byte 0x9999
 _080820F4:
 	ldr r0, _08082104
 	cmp r2, r0
@@ -6122,7 +6122,7 @@ _08082264: .4byte sBerryBlender
 	b _080822F8
 	.align 2, 0
 _080822A8: .4byte gPaletteFade
-_080822AC: .4byte 0x00002222
+_080822AC: .4byte 0x2222
 _080822B0: .4byte DoBerryBlending
 _080822B4:
 	movs r1, #0x84
@@ -6416,9 +6416,9 @@ _080824FC:
 _08082528: .4byte 0x030031C4
 _0808252C: .4byte sLinkWork23
 _08082530: .4byte 0x00002FFF
-_08082534: .4byte 0x00001111
-_08082538: .4byte 0x00009999
-_0808253C: .4byte 0x00008888
+_08082534: .4byte 0x1111
+_08082538: .4byte 0x9999
+_0808253C: .4byte 0x8888
 _08082540:
 	ldr r0, _0808254C
 _08082542:
@@ -6445,7 +6445,7 @@ _08082564:
 	b _08082580
 	.align 2, 0
 _0808256C: .4byte sBerryBlender
-_08082570: .4byte 0x00001111
+_08082570: .4byte 0x1111
 _08082574:
 	ldr r0, _080825AC
 	cmp r1, r0
@@ -6480,9 +6480,9 @@ _080825A6:
 	adds r7, r2, #0
 	b _08082610
 	.align 2, 0
-_080825AC: .4byte 0x00002222
+_080825AC: .4byte 0x2222
 _080825B0: .4byte sBerryBlender
-_080825B4: .4byte 0x00001111
+_080825B4: .4byte 0x1111
 _080825B8:
 	ldr r6, _080825E4
 	lsls r4, r5, #4
@@ -6507,8 +6507,8 @@ _080825B8:
 	.align 2, 0
 _080825E4: .4byte sLinkWork23
 _080825E8: .4byte 0x00002FFF
-_080825EC: .4byte 0x00008888
-_080825F0: .4byte 0x00007779
+_080825EC: .4byte 0x8888
+_080825F0: .4byte 0x7779
 _080825F4:
 	ldr r0, _08082620
 	cmp r2, r0
@@ -6536,7 +6536,7 @@ _08082610:
 	movs r5, #0
 	b _0808262E
 	.align 2, 0
-_08082620: .4byte 0x00009999
+_08082620: .4byte 0x9999
 _08082624: .4byte 0x0000AAAA
 _08082628:
 	adds r0, r5, #1
@@ -6567,7 +6567,7 @@ _0808264A:
 	b _0808266A
 	.align 2, 0
 _0808265C: .4byte sBerryBlender
-_08082660: .4byte 0x00007779
+_08082660: .4byte 0x7779
 _08082664:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -6601,7 +6601,7 @@ _08082686:
 	.align 2, 0
 _080826A0: .4byte sBerryBlender
 _080826A4: .4byte 0x030031B0
-_080826A8: .4byte 0x00002222
+_080826A8: .4byte 0x2222
 _080826AC:
 	ldr r0, _080826C8
 	strh r0, [r4, #2]
@@ -6618,7 +6618,7 @@ _080826C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080826C8: .4byte 0x00001111
+_080826C8: .4byte 0x1111
 _080826CC: .4byte sBerryBlender
 	thumb_func_end ProcessLinkPlayerCmds
 
@@ -7433,7 +7433,7 @@ _08082C6C:
 	.align 2, 0
 _08082CCC: .4byte sBerryBlender
 _08082CD0: .4byte VRAM + 0x6458
-_08082CD4: .4byte 0x00008072
+_08082CD4: .4byte 0x8072
 	thumb_func_end UpdateRPM
 
 	thumb_func_start ShakeBgCoordForHit

@@ -19,7 +19,7 @@ palette_bg_faded_fill_white: @ 0x080AE8F8
 	.align 2, 0
 _080AE910: .4byte 0x7FFF7FFF
 _080AE914: .4byte gPlttBufferFaded
-_080AE918: .4byte 0x01000100
+_080AE918: .4byte 0x1000100
 	thumb_func_end palette_bg_faded_fill_white
 
 	thumb_func_start palette_bg_faded_fill_black
@@ -37,7 +37,7 @@ palette_bg_faded_fill_black: @ 0x080AE91C
 	bx r0
 	.align 2, 0
 _080AE934: .4byte gPlttBufferFaded
-_080AE938: .4byte 0x01000100
+_080AE938: .4byte 0x1000100
 	thumb_func_end palette_bg_faded_fill_black
 
 	thumb_func_start pal_fill_for_maplights

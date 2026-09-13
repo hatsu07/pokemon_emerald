@@ -432,7 +432,7 @@ _0819A4DC: .4byte gBattleFactoryScreenData_085DBB38
 _0819A4E0: .4byte gBattleFactoryScreenData_085DBB60
 _0819A4E4: .4byte Select_VblankCb
 _0819A4E8: .4byte sBattleFactoryScreenWork1
-_0819A4EC: .4byte 0x00001248
+_0819A4EC: .4byte 0x1248
 _0819A4F0: .4byte 0x0000040B
 _0819A4F4:
 	movs r0, #3
@@ -1613,7 +1613,7 @@ _0819AE42:
 	b _0819B00C
 	.align 2, 0
 _0819AE50: .4byte sBattleFactoryScreenWork1
-_0819AE54: .4byte 0x00000299
+_0819AE54: .4byte 0x299
 _0819AE58: .4byte 0x03005B60
 .LTask_HandleSelectionScreenMenu_Case7:
 	ldr r4, _0819AE84
@@ -3335,7 +3335,7 @@ Select_ShowSummaryMonSprite: @ 0x0819BB1C
 	.align 2, 0
 _0819BC00: .4byte gBattleFactoryScreenData_085DBE40
 _0819BC04: .4byte sBattleFactoryScreenWork1
-_0819BC08: .4byte 0x00000299
+_0819BC08: .4byte 0x299
 _0819BC0C: .4byte gSprites
 _0819BC10: .4byte 0x0000FFFF
 	thumb_func_end Select_ShowSummaryMonSprite
@@ -3563,7 +3563,7 @@ _0819BDC4:
 	.align 2, 0
 _0819BDCC: .4byte gSprites
 _0819BDD0: .4byte sBattleFactoryScreenWork1
-_0819BDD4: .4byte 0x00000295
+_0819BDD4: .4byte 0x295
 _0819BDD8: .4byte 0x0000029D
 _0819BDDC: .4byte Select_Task_OpenChosenMonPics
 _0819BDE0: .4byte 0x03005B60
@@ -3666,7 +3666,7 @@ _0819BEA2:
 	.align 2, 0
 _0819BEA8: .4byte gSprites
 _0819BEAC: .4byte sBattleFactoryScreenWork1
-_0819BEB0: .4byte 0x00000295
+_0819BEB0: .4byte 0x295
 _0819BEB4: .4byte 0x0000029D
 	thumb_func_end SpriteCB_CloseChosenMonPics
 
@@ -3742,7 +3742,7 @@ _0819BF36:
 	bl SetGpuReg
 	b _0819BFAE
 	.align 2, 0
-_0819BF50: .4byte 0x00001248
+_0819BF50: .4byte 0x1248
 _0819BF54: .4byte 0x0000040B
 _0819BF58:
 	ldrh r0, [r4, #0x12]
@@ -3941,9 +3941,9 @@ _0819BFE4:
 _0819C0D8: .4byte 0x03005B60
 _0819C0DC: .4byte gSprites
 _0819C0E0: .4byte sBattleFactoryScreenWork1
-_0819C0E4: .4byte 0x00000299
+_0819C0E4: .4byte 0x299
 _0819C0E8: .4byte SpriteCB_CloseChosenMonPics
-_0819C0EC: .4byte 0x00000295
+_0819C0EC: .4byte 0x295
 _0819C0F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0819C0F4: .4byte 0x0000029D
 _0819C0F8:
@@ -4105,8 +4105,8 @@ Select_ShowChosenMons: @ 0x0819C19C
 	.align 2, 0
 _0819C230: .4byte gBattleFactoryScreenData_085DBE40
 _0819C234: .4byte sBattleFactoryScreenWork1
-_0819C238: .4byte 0x00000299
-_0819C23C: .4byte 0x00000295
+_0819C238: .4byte 0x299
+_0819C23C: .4byte 0x295
 _0819C240: .4byte 0x0000029D
 _0819C244: .4byte gSprites
 _0819C248: .4byte SpriteCB_OpenChosenMonPics
@@ -7422,7 +7422,7 @@ _0819DCA8: .4byte gMain
 	b _0819DD0E
 	.align 2, 0
 _0819DCFC: .4byte sBattleFactoryScreenWork3
-_0819DD00: .4byte 0x00001248
+_0819DD00: .4byte 0x1248
 _0819DD04: .4byte 0x0000040B
 _0819DD08:
 	movs r0, #3
@@ -10609,7 +10609,7 @@ _0819F606:
 	bl SetGpuReg
 	b _0819F692
 	.align 2, 0
-_0819F620: .4byte 0x00001248
+_0819F620: .4byte 0x1248
 _0819F624: .4byte 0x0000040B
 _0819F628:
 	ldrh r0, [r4, #0x12]

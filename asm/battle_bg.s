@@ -602,7 +602,7 @@ _080359E6:
 	bl CopyBgTilemapBufferToVram
 	b _08035A8A
 	.align 2, 0
-_08035A1C: .4byte 0x00006001
+_08035A1C: .4byte 0x6001
 _08035A20:
 	ldr r0, _08035A38
 	adds r0, #0x25
@@ -667,7 +667,7 @@ _08035A8A:
 	bx r0
 	.align 2, 0
 _08035A98: .4byte 0x03005B60
-_08035A9C: .4byte 0x00006001
+_08035A9C: .4byte 0x6001
 	thumb_func_end DrawLinkBattleParticipantPokeballs
 
 	thumb_func_start PrintLinkBattleVsScreenText
@@ -1049,7 +1049,7 @@ _08035D28:
 	strh r0, [r5, #8]
 	b _08035F9C
 	.align 2, 0
-_08035DA4: .4byte 0x00002710
+_08035DA4: .4byte 0x2710
 _08035DA8: .4byte gPlttBufferUnfaded
 _08035DAC: .4byte 0x0000021E
 _08035DB0: .4byte gPlttBufferFaded

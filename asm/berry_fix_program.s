@@ -369,7 +369,7 @@ _081BF190: .4byte sSaveAndFrontendWork29
 	b _081BF270
 	.align 2, 0
 _081BF1DC: .4byte sSaveAndFrontendWork29
-_081BF1E0: .4byte 0x00020200
+_081BF1E0: .4byte 0x20200
 _081BF1E4: .4byte sSaveAndFrontendWork26
 _081BF1E8: .4byte sSaveAndFrontendWork28
 _081BF1EC:

@@ -153,7 +153,7 @@ _081BA49A:
 _081BA4B8: .4byte REG_SIODATA32
 _081BA4BC: .4byte 0x0000FFFF
 _081BA4C0: .4byte REG_SIOMULTI3
-_081BA4C4: .4byte 0x00007208
+_081BA4C4: .4byte 0x7208
 _081BA4C8:
 	subs r5, #1
 	cmp r5, #0
@@ -560,7 +560,7 @@ MultiBootSend: @ 0x081BA798
 	.align 2, 0
 _081BA7C4: .4byte REG_SIOCNT
 _081BA7C8: .4byte 0x0400012A
-_081BA7CC: .4byte 0x00002083
+_081BA7CC: .4byte 0x2083
 _081BA7D0:
 	adds r0, r2, #0
 	bl MultiBootInit

@@ -39,7 +39,7 @@
 @
 @ The original raw conversion accidentally grouped bytes such as
 @   08 01 00 00 08
-@ as ".byte 0x08" followed by the apparent ROM pointer 0x08000001.
+@ as ".byte 0x08" followed by an apparent ROM_START + 1 pointer.
 @ These macros keep the real record boundaries explicit.
 
 .macro trainer_front_pic_coords trainerPic:req, yOffset:req

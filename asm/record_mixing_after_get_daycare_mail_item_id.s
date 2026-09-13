@@ -697,10 +697,10 @@ ReceiveGiftItem: @ 0x080E7750
 	bl FlagSet
 	b _080E77D4
 	.align 2, 0
-_080E77B8: .4byte 0x00004001
+_080E77B8: .4byte 0x4001
 _080E77BC: .4byte gStringVar1
 _080E77C0: .4byte gLinkPlayers_Player0Name
-_080E77C4: .4byte 0x00000113
+_080E77C4: .4byte 0x113
 _080E77C8: .4byte 0x000008B3
 _080E77CC:
 	ldr r0, _080E77DC
@@ -711,7 +711,7 @@ _080E77D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E77DC: .4byte 0x00004001
+_080E77DC: .4byte 0x4001
 	thumb_func_end ReceiveGiftItem
 
 	thumb_func_start Task_DoRecordMixing
@@ -2062,7 +2062,7 @@ GetRecordMixingDaycareMail: @ 0x080E81E0
 _080E8228: .4byte sRecordMixMail
 _080E822C: .4byte 0x03005AEC
 _080E8230: .4byte 0x0000310C
-_080E8234: .4byte 0x00003030
+_080E8234: .4byte 0x3030
 _080E8238: .4byte sRecordMixingWork7
 	thumb_func_end GetRecordMixingDaycareMail
 
@@ -2348,7 +2348,7 @@ _080E8480:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8488: .4byte 0x00001111
+_080E8488: .4byte 0x1111
 _080E848C: .4byte VBlankCB_SoundCheckMenu
 _080E8490: .4byte CB2_SoundCheckMenu
 _080E8494: .4byte Task_InitSoundCheckMenu_CreateWindows
@@ -2912,7 +2912,7 @@ _080E88F8:
 	bl SetGpuReg
 	b _080E8920
 	.align 2, 0
-_080E890C: .4byte 0x00003868
+_080E890C: .4byte 0x3868
 _080E8910:
 	movs r0, #0x42
 	movs r1, #0xef
@@ -4337,7 +4337,7 @@ _080E94A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E94A8: .4byte 0x00007140
+_080E94A8: .4byte 0x7140
 _080E94AC: .4byte 0x000011DF
 _080E94B0: .4byte 0x0000011F
 _080E94B4: .4byte Task_InitSoundCheckMenu_CreateWindows
@@ -4594,7 +4594,7 @@ SetupDispcnt: @ 0x080E96C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E96D8: .4byte 0x00007140
+_080E96D8: .4byte 0x7140
 	thumb_func_end SetupDispcnt
 
 	thumb_func_start SoundCheck_ResetBgPositions

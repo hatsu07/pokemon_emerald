@@ -14,8 +14,8 @@ MathUtil_Inv32:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0815164C: .4byte 0x00010000
-_08151650: .4byte 0x00000000
+_0815164C: .4byte 0x10000
+_08151650: .4byte 0x0
 	thumb_func_end MathUtil_Inv32
 
 	thumb_func_start RouletteFlash_Reset

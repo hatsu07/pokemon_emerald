@@ -683,7 +683,7 @@ _081A6134: .4byte 0x00000CB2
 _081A6138: .4byte 0x00000CB4
 _081A613C: .4byte gTrainerBattleOpponent_A
 _081A6140: .4byte gFacilityTrainerMons
-_081A6144: .4byte 0x00000351
+_081A6144: .4byte 0x351
 _081A6148: .4byte gBattleFrontierHeldItems
 _081A614C: .4byte 0x03005FD8
 	thumb_func_end GenerateOpponentMons
@@ -2136,7 +2136,7 @@ _081A6C6C: .4byte 0x00000CA9
 _081A6C70: .4byte 0x000040CE
 _081A6C74: .4byte 0x00000DE2
 _081A6C78: .4byte gFacilityTrainerMons
-_081A6C7C: .4byte 0x00000351
+_081A6C7C: .4byte 0x351
 _081A6C80: .4byte gBattleFrontierHeldItems
 _081A6C84: .4byte gEnemyParty
 	thumb_func_end FillFactoryBrainParty

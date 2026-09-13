@@ -240,7 +240,7 @@ _0802A874: .4byte sPokemonJump
 _0802A878: .4byte gPokemonJumpData_082CECF0
 _0802A87C: .4byte 0x000082A8
 _0802A880: .4byte 0x000082F0
-_0802A884: .4byte 0x00008398
+_0802A884: .4byte 0x8398
 _0802A888: .4byte 0x000082E4
 	thumb_func_end InitPlayerAndJumpTypes
 
@@ -567,7 +567,7 @@ SetLinkTimeInterval: @ 0x0802AB08
 	b _0802AB3A
 	.align 2, 0
 _0802AB20: .4byte sPokemonJump
-_0802AB24: .4byte 0x00001111
+_0802AB24: .4byte 0x1111
 _0802AB28:
 	ldr r0, _0802AB40
 	ldr r2, [r0]
@@ -739,7 +739,7 @@ _0802AC50:
 	bx r0
 	.align 2, 0
 _0802AC60: .4byte sPokemonJump
-_0802AC64: .4byte 0x00008308
+_0802AC64: .4byte 0x8308
 _0802AC68: .4byte 0x000082F4
 _0802AC6C: .4byte 0x000082F6
 _0802AC70: .4byte 0x000082FC
@@ -839,7 +839,7 @@ _0802AD24:
 	.align 2, 0
 _0802AD2C: .4byte sPokemonJump
 _0802AD30: .4byte 0x000082E4
-_0802AD34: .4byte 0x00001111
+_0802AD34: .4byte 0x1111
 	thumb_func_end SendLinkData_Leader
 
 	thumb_func_start SetFunc_Member
@@ -1009,7 +1009,7 @@ _0802AE6A:
 	.align 2, 0
 _0802AE78: .4byte sPokemonJump
 _0802AE7C: .4byte 0x000082F6
-_0802AE80: .4byte 0x00008308
+_0802AE80: .4byte 0x8308
 _0802AE84: .4byte 0x000082F4
 	thumb_func_end RecvLinkData_Member
 
@@ -1100,7 +1100,7 @@ _0802AF2A:
 	.align 2, 0
 _0802AF30: .4byte sPokemonJump
 _0802AF34: .4byte 0x000082E4
-_0802AF38: .4byte 0x00001111
+_0802AF38: .4byte 0x1111
 	thumb_func_end SendPokemonJumpLinkData_Member
 
 	thumb_func_start GameIntro_Leader
@@ -3048,7 +3048,7 @@ PokeJumpRandom: @ 0x0802BD8C
 	.align 2, 0
 _0802BDA0: .4byte sPokemonJump
 _0802BDA4: .4byte 0x41C64E6D
-_0802BDA8: .4byte 0x00006073
+_0802BDA8: .4byte 0x6073
 	thumb_func_end PokeJumpRandom
 
 	thumb_func_start ResetVineAfterHit
@@ -3119,7 +3119,7 @@ ResetPlayersMonState: @ 0x0802BE08
 	bx lr
 	.align 2, 0
 _0802BE1C: .4byte sPokemonJump
-_0802BE20: .4byte 0x00008398
+_0802BE20: .4byte 0x8398
 	thumb_func_end ResetPlayersMonState
 
 	thumb_func_start IsPlayersMonState
@@ -3171,7 +3171,7 @@ SetMonStateJump: @ 0x0802BE58
 	bx lr
 	.align 2, 0
 _0802BE78: .4byte sPokemonJump
-_0802BE7C: .4byte 0x00008398
+_0802BE7C: .4byte 0x8398
 	thumb_func_end SetMonStateJump
 
 	thumb_func_start SetMonStateHit
@@ -3198,7 +3198,7 @@ SetMonStateHit: @ 0x0802BE80
 	bx r0
 	.align 2, 0
 _0802BEA8: .4byte sPokemonJump
-_0802BEAC: .4byte 0x00008398
+_0802BEAC: .4byte 0x8398
 	thumb_func_end SetMonStateHit
 
 	thumb_func_start SetMonStateNormal
@@ -3216,7 +3216,7 @@ SetMonStateNormal: @ 0x0802BEB0
 	bx lr
 	.align 2, 0
 _0802BEC8: .4byte sPokemonJump
-_0802BECC: .4byte 0x00008398
+_0802BECC: .4byte 0x8398
 	thumb_func_end SetMonStateNormal
 
 	thumb_func_start UpdateGame
@@ -3692,7 +3692,7 @@ UpdateVineHitStates: @ 0x0802C22C
 	b _0802C276
 	.align 2, 0
 _0802C260: .4byte sPokemonJump
-_0802C264: .4byte 0x00008398
+_0802C264: .4byte 0x8398
 _0802C268:
 	movs r0, #0
 	b _0802C2BE
@@ -3745,7 +3745,7 @@ _0802C2BE:
 	bx r1
 	.align 2, 0
 _0802C2C4: .4byte sPokemonJump
-_0802C2C8: .4byte 0x00008398
+_0802C2C8: .4byte 0x8398
 _0802C2CC: .4byte 0x000082F4
 	thumb_func_end UpdateVineHitStates
 
@@ -3876,7 +3876,7 @@ _0802C396:
 	bx r0
 	.align 2, 0
 _0802C39C: .4byte sPokemonJump
-_0802C3A0: .4byte 0x00018695
+_0802C3A0: .4byte 0x18695
 	thumb_func_end AddJumpScore
 
 	thumb_func_start GetPlayersAtJumpPeak
@@ -7785,7 +7785,7 @@ _0802E090:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0802E098: .4byte 0x00018696
+_0802E098: .4byte 0x18696
 _0802E09C: .4byte 0x0000270F
 	thumb_func_end TryUpdateRecords
 

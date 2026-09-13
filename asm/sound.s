@@ -957,7 +957,7 @@ _080A2DD4: .4byte 0x00003CF0
 	ldr r4, _080A2DE0
 	b .LPlayCryInternal_Case0
 	.align 2, 0
-_080A2DE0: .4byte 0x00003868
+_080A2DE0: .4byte 0x3868
 .LPlayCryInternal_Case6:
 	movs r5, #0xdc
 	ldr r4, _080A2DF0

@@ -759,7 +759,7 @@ __fixunsdfsi: @ 0x08295F10
 	b _08295F4A
 	.align 2, 0
 _08295F2C: .4byte 0x41E00000
-_08295F30: .4byte 0x00000000
+_08295F30: .4byte 0x0
 _08295F34:
 	ldr r3, _08295F50
 	ldr r2, _08295F4C
@@ -774,7 +774,7 @@ _08295F4A:
 	pop {r4, r5, pc}
 	.align 2, 0
 _08295F4C: .4byte 0xC1E00000
-_08295F50: .4byte 0x00000000
+_08295F50: .4byte 0x0
 	thumb_func_end __fixunsdfsi
 
 	thumb_func_start __fixunssfsi
@@ -1704,8 +1704,8 @@ _082965F0:
 	b _082966C8
 	.align 2, 0
 _08296604: .4byte 0x000007FF
-_08296608: .4byte 0x00000000
-_0829660C: .4byte 0x00080000
+_08296608: .4byte 0x0
+_0829660C: .4byte 0x80000
 _08296610:
 	movs r2, #0
 	cmp r0, #4
@@ -1963,7 +1963,7 @@ _082967E8:
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
 _082967EC: .4byte 0xFFFFFC01
-_082967F0: .4byte 0x00000000
+_082967F0: .4byte 0x0
 _082967F4: .4byte 0x10000000
 	thumb_func_end __unpack_d
 
@@ -2717,8 +2717,8 @@ _08296D52:
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_08296D64: .4byte 0x00000000
-_08296D68: .4byte 0x00000001
+_08296D64: .4byte 0x0
+_08296D68: .4byte 0x1
 _08296D6C: .4byte 0x1FFFFFFF
 _08296D70: .4byte 0x0FFFFFFF
 	thumb_func_end __muldf3
@@ -2936,7 +2936,7 @@ _08296EE8:
 	add sp, #0x48
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_08296EF4: .4byte 0x00000000
+_08296EF4: .4byte 0x0
 _08296EF8: .4byte 0x10000000
 	thumb_func_end __divdf3
 
@@ -3413,7 +3413,7 @@ _08297208:
 	b _08297264
 	.align 2, 0
 _08297220: .4byte 0xC1E00000
-_08297224: .4byte 0x00000000
+_08297224: .4byte 0x0
 _08297228:
 	rsbs r0, r2, #0
 	asrs r1, r0, #0x1f

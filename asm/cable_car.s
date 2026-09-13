@@ -169,7 +169,7 @@ _0814FD2A:
 _0814FDA0: .4byte 0x040000D4
 _0814FDA4: .4byte 0x81000800
 _0814FDA8: .4byte sMathUtilWork
-_0814FDAC: .4byte 0x00004110
+_0814FDAC: .4byte 0x4110
 _0814FDB0: .4byte gMain
 .LCableCarMainCallback_Setup_Case1:
 	bl ResetSpriteData
@@ -313,10 +313,10 @@ _0814FF00: .4byte sMathUtilWork
 _0814FF04: .4byte 0x000040FC
 _0814FF08: .4byte sTrees_Tilemap
 _0814FF0C: .4byte sBgMountains_Tilemap
-_0814FF10: .4byte 0x00004104
+_0814FF10: .4byte 0x4104
 _0814FF14: .4byte gCableCarData_085AC938
 _0814FF18: .4byte 0x0000410C
-_0814FF1C: .4byte 0x00004108
+_0814FF1C: .4byte 0x4108
 _0814FF20: .4byte gCableCarData_085AC924
 _0814FF24: .4byte gCableCarBg_Gfx
 _0814FF28: .4byte gMain
@@ -470,8 +470,8 @@ _0814FFD0: .4byte gWeatherPtr
 	b _08150200
 	.align 2, 0
 _08150058: .4byte sMathUtilWork
-_0815005C: .4byte 0x00004104
-_08150060: .4byte 0x00004108
+_0815005C: .4byte 0x4104
+_08150060: .4byte 0x4108
 _08150064: .4byte 0x0000410C
 _08150068: .4byte gMain
 .LCableCarMainCallback_Setup_Case7:
@@ -845,9 +845,9 @@ _0815031C:
 _08150394: .4byte gSpriteCoordOffsetX
 _08150398: .4byte gWeatherPtr
 _0815039C: .4byte sMathUtilWork
-_081503A0: .4byte 0x00004108
+_081503A0: .4byte 0x4108
 _081503A4: .4byte 0x0000410C
-_081503A8: .4byte 0x00004104
+_081503A8: .4byte 0x4104
 _081503AC: .4byte 0x000040FC
 _081503B0: .4byte 0x040000D4
 _081503B4: .4byte 0x81000800
@@ -1184,7 +1184,7 @@ _08150622:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08150634: .4byte 0x00004108
+_08150634: .4byte 0x4108
 _08150638: .4byte 0x0000410C
 _0815063C: .4byte gSpriteCoordOffsetX
 	thumb_func_end Task_AnimateBgGoingUp
@@ -1331,7 +1331,7 @@ _081506F6:
 	bl FillBgTilemapBufferRect
 	b _08150792
 	.align 2, 0
-_0815075C: .4byte 0x00004108
+_0815075C: .4byte 0x4108
 _08150760:
 	ldr r5, _081507AC
 	adds r0, r0, r5
@@ -1369,7 +1369,7 @@ _08150792:
 	ldrsh r0, [r4, r1]
 	b _081507C2
 	.align 2, 0
-_081507AC: .4byte 0x00004108
+_081507AC: .4byte 0x4108
 _081507B0: .4byte sMathUtilWork
 _081507B4: .4byte gSpriteCoordOffsetX
 _081507B8:
@@ -2364,7 +2364,7 @@ _08150FEC: .4byte 0x03005AF0
 _08150FF0: .4byte SpriteCB_Player
 _08150FF4: .4byte gSprites
 _08150FF8: .4byte gCableCarData_085AC9A4
-_08150FFC: .4byte 0x00000109
+_08150FFC: .4byte 0x109
 _08151000: .4byte 0xFFF80000
 _08151004: .4byte gCableCarData_085AC9D4
 _08151008: .4byte gSpecialVar_0x8004

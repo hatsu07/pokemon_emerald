@@ -80,7 +80,7 @@ StartDodrioBerryPicking:
 _080247AC: .4byte 0x03000DB0
 _080247B0: .4byte 0x030031C4
 _080247B4: .4byte sDodrioGame
-_080247B8: .4byte 0x00003330
+_080247B8: .4byte 0x3330
 _080247BC: .4byte 0x000032CC
 _080247C0: .4byte 0x000031A0
 _080247C4: .4byte 0x0000318C
@@ -2243,8 +2243,8 @@ _0802586C:
 _080258A0: .4byte sDodrioGame
 _080258A4: .4byte 0x000031A0
 _080258A8: .4byte 0x000031CC
-_080258AC: .4byte 0x00003208
-_080258B0: .4byte 0x00003244
+_080258AC: .4byte 0x3208
+_080258B0: .4byte 0x3244
 _080258B4: .4byte 0x000031B0
 _080258B8:
 	adds r0, r1, r6
@@ -2498,8 +2498,8 @@ _08025A64:
 _08025A98: .4byte sDodrioGame
 _08025A9C: .4byte 0x000031A0
 _08025AA0: .4byte 0x000031CC
-_08025AA4: .4byte 0x00003208
-_08025AA8: .4byte 0x00003244
+_08025AA4: .4byte 0x3208
+_08025AA8: .4byte 0x3244
 _08025AAC: .4byte 0x000031B0
 _08025AB0:
 	adds r0, r1, r6
@@ -2608,8 +2608,8 @@ _08025B30:
 	.align 2, 0
 _08025B70: .4byte 0x000032CC
 _08025B74: .4byte 0x000031CC
-_08025B78: .4byte 0x00003208
-_08025B7C: .4byte 0x00003244
+_08025B78: .4byte 0x3208
+_08025B7C: .4byte 0x3244
 _08025B80:
 	ldr r1, _08025BC4
 	adds r0, r5, r1
@@ -2648,8 +2648,8 @@ _08025BBC:
 	.align 2, 0
 _08025BC4: .4byte 0x000032CC
 _08025BC8: .4byte 0x000031CC
-_08025BCC: .4byte 0x00003208
-_08025BD0: .4byte 0x00003244
+_08025BCC: .4byte 0x3208
+_08025BD0: .4byte 0x3244
 	thumb_func_end DodrioGame_SendLinkData_Leader
 
 	thumb_func_start DodrioGame_RecvLinkData_Member
@@ -2704,8 +2704,8 @@ _08025BEC:
 	.align 2, 0
 _08025C34: .4byte 0x000031A0
 _08025C38: .4byte 0x000031CC
-_08025C3C: .4byte 0x00003208
-_08025C40: .4byte 0x00003244
+_08025C3C: .4byte 0x3208
+_08025C40: .4byte 0x3244
 _08025C44:
 	adds r0, r5, #0
 	adds r0, #0x28
@@ -2748,8 +2748,8 @@ _08025C88:
 	.align 2, 0
 _08025C90: .4byte 0x000031A0
 _08025C94: .4byte 0x000031CC
-_08025C98: .4byte 0x00003208
-_08025C9C: .4byte 0x00003244
+_08025C98: .4byte 0x3208
+_08025C9C: .4byte 0x3244
 	thumb_func_end DodrioGame_RecvLinkData_Member
 
 	thumb_func_start SendLinkData_Member
@@ -5577,7 +5577,7 @@ _08027198: .4byte sDodrioGame
 _0802719C: .4byte 0x000031BF
 _080271A0: .4byte 0x000031CC
 _080271A4: .4byte 0x000031D0
-_080271A8: .4byte 0x00003308
+_080271A8: .4byte 0x3308
 _080271AC: .4byte 0x0000330C
 	thumb_func_end ResetForPlayAgainPrompt
 
@@ -5732,7 +5732,7 @@ _080272C4: .4byte sDodrioGame
 _080272C8: .4byte 0x0000270F
 _080272CC: .4byte 0x000F4236
 _080272D0: .4byte 0x03005AF0
-_080272D4: .4byte 0x00000212
+_080272D4: .4byte 0x212
 	thumb_func_end TryUpdateDodrioBerryPickingRecords
 
 	thumb_func_start UpdatePickStateQueue
@@ -6314,7 +6314,7 @@ _080276D6:
 	bx r1
 	.align 2, 0
 _080276EC: .4byte sDodrioGame
-_080276F0: .4byte 0x00003308
+_080276F0: .4byte 0x3308
 _080276F4: .4byte 0x0000330C
 _080276F8: .4byte 0x000F4236
 	thumb_func_end SetScoreResults
@@ -6335,7 +6335,7 @@ GetScoreResults: @ 0x080276FC
 	bx lr
 	.align 2, 0
 _08027714: .4byte sDodrioGame
-_08027718: .4byte 0x00003308
+_08027718: .4byte 0x3308
 	thumb_func_end GetScoreResults
 
 	thumb_func_start GetScoreRanking
@@ -6749,7 +6749,7 @@ _080279A2:
 	bx r0
 	.align 2, 0
 _08027A28: .4byte 0x03005AF0
-_08027A2C: .4byte 0x00000212
+_08027A2C: .4byte 0x212
 _08027A30: .4byte 0x0000021D
 _08027A34: .4byte gText_BerryPickingRecords
 _08027A38: .4byte gStringVar1
@@ -9353,7 +9353,7 @@ ResetGfxState: @ 0x08028D68
 	bx lr
 	.align 2, 0
 _08028D98: .4byte sGfx
-_08028D9C: .4byte 0x00003014
+_08028D9C: .4byte 0x3014
 	thumb_func_end ResetGfxState
 
 	thumb_func_start DrawYesNoMessageWindow
@@ -9642,10 +9642,10 @@ InitGameGfx: @ 0x08028FA0
 	bx r0
 	.align 2, 0
 _08028FE8: .4byte sGfx
-_08028FEC: .4byte 0x00003014
-_08028FF0: .4byte 0x00003018
+_08028FEC: .4byte 0x3014
+_08028FF0: .4byte 0x3018
 _08028FF4: .4byte Task_TryRunGfxFunc
-_08028FF8: .4byte 0x00003004
+_08028FF8: .4byte 0x3004
 _08028FFC: .4byte LoadGfx
 	thumb_func_end InitGameGfx
 
@@ -9725,7 +9725,7 @@ LoadGfx:
 	mov pc, r0
 	.align 2, 0
 _08029080: .4byte sGfx
-_08029084: .4byte 0x00003014
+_08029084: .4byte 0x3014
 _08029088: .4byte .LLoadGfx_JumpTable
 .LLoadGfx_JumpTable: @ jump table
 	.4byte .LLoadGfx_Case0 @ case 0
@@ -9747,7 +9747,7 @@ _08029088: .4byte .LLoadGfx_JumpTable
 	b _08029148
 	.align 2, 0
 _080290B8: .4byte sGfx
-_080290BC: .4byte 0x00003014
+_080290BC: .4byte 0x3014
 .LLoadGfx_Case2:
 	ldr r1, _080290F8
 	movs r0, #3
@@ -9791,7 +9791,7 @@ _08029100: .4byte gDodrioBerryPickingData_082CE5D0
 	b _08029148
 	.align 2, 0
 _08029128: .4byte sGfx
-_0802912C: .4byte 0x00003014
+_0802912C: .4byte 0x3014
 .LLoadGfx_Case4:
 	ldr r0, _08029150
 	ldr r0, [r0]
@@ -9812,7 +9812,7 @@ _08029148:
 	.align 2, 0
 _08029150: .4byte 0x03005AF0
 _08029154: .4byte sGfx
-_08029158: .4byte 0x00003014
+_08029158: .4byte 0x3014
 _0802915C:
 	movs r2, #0xc0
 	lsls r2, r2, #6
@@ -9863,7 +9863,7 @@ _080291AA:
 	b _0802936C
 	.align 2, 0
 _080291AC: .4byte sGfx
-_080291B0: .4byte 0x00003014
+_080291B0: .4byte 0x3014
 _080291B4:
 	bl GetNumPlayers
 	lsls r0, r0, #0x18
@@ -10019,11 +10019,11 @@ _080292F4: .4byte 0xFFFFFF00
 _080292F8: .4byte 0x00FFFFFF
 _080292FC: .4byte 0xFFFF00FF
 _08029300: .4byte 0x0000FFFF
-_08029304: .4byte 0x00003008
+_08029304: .4byte 0x3008
 _08029308: .4byte 0xFF00FFFF
 _0802930C: .4byte sDodrioBerryPickingTextColorTable
 _08029310: .4byte sGfx
-_08029314: .4byte 0x00003014
+_08029314: .4byte 0x3014
 _08029318:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -10060,9 +10060,9 @@ _08029356:
 	strb r0, [r1]
 	b _080293BA
 	.align 2, 0
-_08029360: .4byte 0x00003008
+_08029360: .4byte 0x3008
 _08029364: .4byte sGfx
-_08029368: .4byte 0x00003014
+_08029368: .4byte 0x3014
 _0802936C:
 	ldr r5, _080293CC
 	ldr r0, [r5]
@@ -10111,7 +10111,7 @@ _080293BA:
 	bx r0
 	.align 2, 0
 _080293CC: .4byte sGfx
-_080293D0: .4byte 0x00003008
+_080293D0: .4byte 0x3008
 	thumb_func_end ShowNames
 
 	thumb_func_start PrintRankedScores
@@ -10337,7 +10337,7 @@ _08029576:
 	bx r0
 	.align 2, 0
 _08029588: .4byte gDodrioBerryPickingData_082CECE8
-_0802958C: .4byte 0x00003009
+_0802958C: .4byte 0x3009
 _08029590: .4byte sGfx
 _08029594: .4byte sDodrioBerryPickingRankingTexts
 _08029598: .4byte sDodrioBerryPickingRankingYCoords
@@ -10373,7 +10373,7 @@ _080295CA:
 	mov pc, r0
 	.align 2, 0
 _080295D4: .4byte sGfx
-_080295D8: .4byte 0x00003014
+_080295D8: .4byte 0x3014
 _080295DC: .4byte .LShowResults_JumpTable
 .LShowResults_JumpTable: @ jump table
 	.4byte .LShowResults_Case0 @ case 0
@@ -10434,8 +10434,8 @@ _08029628: .4byte 0x0000301C
 	.align 2, 0
 _08029674: .4byte gDodrioBerryPickingData_082CB448
 _08029678: .4byte sGfx
-_0802967C: .4byte 0x00003008
-_08029680: .4byte 0x00003009
+_0802967C: .4byte 0x3008
+_08029680: .4byte 0x3009
 .LShowResults_Case2:
 	ldr r4, _080297D0
 	ldr r0, [r4]
@@ -10593,8 +10593,8 @@ _08029752:
 	b _0802982A
 	.align 2, 0
 _080297D0: .4byte sGfx
-_080297D4: .4byte 0x00003008
-_080297D8: .4byte 0x00003009
+_080297D4: .4byte 0x3008
+_080297D8: .4byte 0x3009
 _080297DC: .4byte gText_BerryPickingResults
 _080297E0: .4byte gText_DodrioBerryPickingScoreThresholds
 _080297E4: .4byte sDodrioBerryPickingResultsYCoords
@@ -10660,12 +10660,12 @@ _08029844:
 	b _08029CA6
 	.align 2, 0
 _0802986C: .4byte sGfx
-_08029870: .4byte 0x00003009
+_08029870: .4byte 0x3009
 _08029874: .4byte sDodrioBerryPickingResultsXCoords
 _08029878: .4byte sDodrioBerryPickingResultsYCoords
 _0802987C: .4byte gStringVar4
-_08029880: .4byte 0x00003008
-_08029884: .4byte 0x00003014
+_08029880: .4byte 0x3008
+_08029884: .4byte 0x3014
 .LShowResults_Case3:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -10694,9 +10694,9 @@ _080298AC:
 	b _08029CA6
 	.align 2, 0
 _080298C4: .4byte sGfx
-_080298C8: .4byte 0x00003008
-_080298CC: .4byte 0x00003009
-_080298D0: .4byte 0x00003014
+_080298C8: .4byte 0x3008
+_080298CC: .4byte 0x3009
+_080298D0: .4byte 0x3014
 .LShowResults_Case4:
 	ldr r4, _0802990C
 	ldr r0, [r4]
@@ -10770,8 +10770,8 @@ _08029914: .4byte gMain
 	b _08029CA0
 	.align 2, 0
 _0802996C: .4byte sGfx
-_08029970: .4byte 0x00003008
-_08029974: .4byte 0x00003009
+_08029970: .4byte 0x3008
+_08029974: .4byte 0x3009
 _08029978: .4byte gText_AnnouncingRankings
 .LShowResults_Case6:
 	ldr r0, [sp, #0xc]
@@ -10795,9 +10795,9 @@ _08029978: .4byte gText_AnnouncingRankings
 	b _08029CA6
 	.align 2, 0
 _080299A8: .4byte sGfx
-_080299AC: .4byte 0x00003008
-_080299B0: .4byte 0x00003009
-_080299B4: .4byte 0x00003014
+_080299AC: .4byte 0x3008
+_080299B0: .4byte 0x3009
+_080299B4: .4byte 0x3014
 .LShowResults_Case7:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -10824,9 +10824,9 @@ _080299DC:
 	b _08029CA6
 	.align 2, 0
 _080299EC: .4byte sGfx
-_080299F0: .4byte 0x00003008
-_080299F4: .4byte 0x00003009
-_080299F8: .4byte 0x00003014
+_080299F0: .4byte 0x3008
+_080299F4: .4byte 0x3009
+_080299F8: .4byte 0x3014
 .LShowResults_Case8:
 	ldr r4, _08029A44
 	ldr r0, [r4]
@@ -10868,7 +10868,7 @@ _08029A44: .4byte sGfx
 _08029A48: .4byte 0x0000301C
 _08029A4C: .4byte gMain
 _08029A50: .4byte 0x00000BB7
-_08029A54: .4byte 0x00003014
+_08029A54: .4byte 0x3014
 _08029A58:
 	bl StopMapMusic
 	ldr r1, [r4]
@@ -10907,9 +10907,9 @@ _08029A68:
 	bl DrawMessageWindow
 	b _08029D10
 	.align 2, 0
-_08029AAC: .4byte 0x00003014
+_08029AAC: .4byte 0x3014
 _08029AB0: .4byte sGfx
-_08029AB4: .4byte 0x00003009
+_08029AB4: .4byte 0x3009
 _08029AB8: .4byte gDodrioBerryPickingData_082CB458
 .LShowResults_Case9:
 	ldr r0, _08029B94
@@ -11006,8 +11006,8 @@ _08029AB8: .4byte gDodrioBerryPickingData_082CB458
 	.align 2, 0
 _08029B94: .4byte 0x0000016F
 _08029B98: .4byte sGfx
-_08029B9C: .4byte 0x00003008
-_08029BA0: .4byte 0x00003009
+_08029B9C: .4byte 0x3008
+_08029BA0: .4byte 0x3009
 _08029BA4: .4byte gText_AnnouncingPrizes
 _08029BA8: .4byte gStringVar1
 _08029BAC: .4byte gStringVar4
@@ -11055,10 +11055,10 @@ _08029BE2:
 	.align 2, 0
 _08029C08: .4byte gText_FilledStorageSpace
 _08029C0C: .4byte sGfx
-_08029C10: .4byte 0x00003009
+_08029C10: .4byte 0x3009
 _08029C14: .4byte gStringVar4
-_08029C18: .4byte 0x00003008
-_08029C1C: .4byte 0x00003014
+_08029C18: .4byte 0x3008
+_08029C1C: .4byte 0x3014
 .LShowResults_Case10:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -11089,10 +11089,10 @@ _08029C44:
 	b _08029CA6
 	.align 2, 0
 _08029C60: .4byte sGfx
-_08029C64: .4byte 0x00003008
-_08029C68: .4byte 0x00003009
+_08029C64: .4byte 0x3008
+_08029C68: .4byte 0x3009
 _08029C6C: .4byte 0x0000020B
-_08029C70: .4byte 0x00003014
+_08029C70: .4byte 0x3014
 .LShowResults_Case11:
 	ldr r4, _08029CB0
 	ldr r0, [r4]
@@ -11129,7 +11129,7 @@ _08029CA6:
 _08029CB0: .4byte sGfx
 _08029CB4: .4byte 0x0000301C
 _08029CB8: .4byte gMain
-_08029CBC: .4byte 0x00003014
+_08029CBC: .4byte 0x3014
 _08029CC0:
 	ldr r5, _08029D20
 	adds r0, r1, r5
@@ -11175,8 +11175,8 @@ _08029D10:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08029D20: .4byte 0x00003008
-_08029D24: .4byte 0x00003009
+_08029D20: .4byte 0x3008
+_08029D24: .4byte 0x3009
 	thumb_func_end ShowResults
 
 	thumb_func_start DodrioGame_Msg_WantToPlayAgain
@@ -11202,7 +11202,7 @@ DodrioGame_Msg_WantToPlayAgain: @ 0x08029D28
 	b _08029FF4
 	.align 2, 0
 _08029D50: .4byte sGfx
-_08029D54: .4byte 0x00003014
+_08029D54: .4byte 0x3014
 _08029D58:
 	cmp r7, #2
 	bne _08029D5E
@@ -11257,11 +11257,11 @@ _08029D66:
 	b _0802A054
 	.align 2, 0
 _08029DC4: .4byte gDodrioBerryPickingData_082CB460
-_08029DC8: .4byte 0x00003008
-_08029DCC: .4byte 0x00003009
-_08029DD0: .4byte 0x00003014
-_08029DD4: .4byte 0x00003020
-_08029DD8: .4byte 0x00003024
+_08029DC8: .4byte 0x3008
+_08029DCC: .4byte 0x3009
+_08029DD0: .4byte 0x3014
+_08029DD4: .4byte 0x3020
+_08029DD8: .4byte 0x3024
 _08029DDC:
 	ldr r3, _08029E84
 	mov r8, r3
@@ -11340,13 +11340,13 @@ _08029DDC:
 	adds r1, r1, r0
 	b _08029FE8
 	.align 2, 0
-_08029E84: .4byte 0x00003008
-_08029E88: .4byte 0x00003009
+_08029E84: .4byte 0x3008
+_08029E88: .4byte 0x3009
 _08029E8C: .4byte gText_DodrioBerryPickingPlayAgainPrompt
 _08029E90: .4byte sScriptMenuText_Yes
 _08029E94: .4byte sScriptMenuText_No
 _08029E98: .4byte gText_MenuSelectorArrow
-_08029E9C: .4byte 0x00003014
+_08029E9C: .4byte 0x3014
 _08029EA0:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -11367,8 +11367,8 @@ _08029EC2:
 	bl CopyBgTilemapBufferToVram
 	b _08029FE2
 	.align 2, 0
-_08029ECC: .4byte 0x00003008
-_08029ED0: .4byte 0x00003009
+_08029ECC: .4byte 0x3008
+_08029ED0: .4byte 0x3009
 _08029ED4:
 	ldr r0, _08029F7C
 	mov sl, r0
@@ -11449,8 +11449,8 @@ _08029EE2:
 	strb r4, [r1]
 	b _08029FE2
 	.align 2, 0
-_08029F7C: .4byte 0x00003020
-_08029F80: .4byte 0x00003009
+_08029F7C: .4byte 0x3020
+_08029F80: .4byte 0x3009
 _08029F84: .4byte sScriptMenuText_Yes
 _08029F88: .4byte sScriptMenuText_No
 _08029F8C: .4byte gText_MenuSelectorArrow
@@ -11508,7 +11508,7 @@ _08029FE8:
 	strb r0, [r1]
 	b _0802A054
 	.align 2, 0
-_08029FF0: .4byte 0x00003014
+_08029FF0: .4byte 0x3014
 _08029FF4:
 	ldr r0, [r6]
 	ldr r2, _0802A064
@@ -11562,10 +11562,10 @@ _0802A054:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802A064: .4byte 0x00003020
-_0802A068: .4byte 0x00003024
-_0802A06C: .4byte 0x00003008
-_0802A070: .4byte 0x00003009
+_0802A064: .4byte 0x3020
+_0802A068: .4byte 0x3024
+_0802A06C: .4byte 0x3008
+_0802A070: .4byte 0x3009
 	thumb_func_end DodrioGame_Msg_WantToPlayAgain
 
 	thumb_func_start Msg_SavingDontTurnOff
@@ -11586,7 +11586,7 @@ Msg_SavingDontTurnOff: @ 0x0802A074
 	b _0802A114
 	.align 2, 0
 _0802A090: .4byte sGfx
-_0802A094: .4byte 0x00003014
+_0802A094: .4byte 0x3014
 _0802A098:
 	cmp r4, #2
 	beq _0802A0E0
@@ -11621,7 +11621,7 @@ _0802A0CC:
 	adds r1, r1, r0
 	b _0802A108
 	.align 2, 0
-_0802A0DC: .4byte 0x00003014
+_0802A0DC: .4byte 0x3014
 _0802A0E0:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -11696,7 +11696,7 @@ Msg_CommunicationStandby: @ 0x0802A148
 	b _0802A214
 	.align 2, 0
 _0802A168: .4byte sGfx
-_0802A16C: .4byte 0x00003014
+_0802A16C: .4byte 0x3014
 _0802A170:
 	cmp r0, #2
 	beq _0802A1E8
@@ -11718,7 +11718,7 @@ _0802A176:
 	b _0802A204
 	.align 2, 0
 _0802A198: .4byte gDodrioBerryPickingData_082CB478
-_0802A19C: .4byte 0x00003008
+_0802A19C: .4byte 0x3008
 _0802A1A0:
 	ldr r4, _0802A1DC
 	adds r0, r2, r4
@@ -11748,9 +11748,9 @@ _0802A1A0:
 	adds r1, r1, r0
 	b _0802A208
 	.align 2, 0
-_0802A1DC: .4byte 0x00003008
+_0802A1DC: .4byte 0x3008
 _0802A1E0: .4byte gText_CommunicationStandby3
-_0802A1E4: .4byte 0x00003014
+_0802A1E4: .4byte 0x3014
 _0802A1E8:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -11773,7 +11773,7 @@ _0802A208:
 	strb r0, [r1]
 	b _0802A220
 	.align 2, 0
-_0802A210: .4byte 0x00003008
+_0802A210: .4byte 0x3008
 _0802A214:
 	ldr r0, [r5]
 	movs r1, #0xc0
@@ -11825,7 +11825,7 @@ DodrioGame_EraseMessage: @ 0x0802A228
 	bx r0
 	.align 2, 0
 _0802A274: .4byte sGfx
-_0802A278: .4byte 0x00003008
+_0802A278: .4byte 0x3008
 	thumb_func_end DodrioGame_EraseMessage
 
 	thumb_func_start Msg_SomeoneDroppedOut
@@ -11847,7 +11847,7 @@ Msg_SomeoneDroppedOut: @ 0x0802A27C
 	b _0802A398
 	.align 2, 0
 _0802A29C: .4byte sGfx
-_0802A2A0: .4byte 0x00003014
+_0802A2A0: .4byte 0x3014
 _0802A2A4:
 	cmp r5, #2
 	beq _0802A34C
@@ -11888,9 +11888,9 @@ _0802A2AE:
 	b _0802A3DE
 	.align 2, 0
 _0802A2F4: .4byte gDodrioBerryPickingData_082CB470
-_0802A2F8: .4byte 0x00003008
+_0802A2F8: .4byte 0x3008
 _0802A2FC: .4byte 0x0000301C
-_0802A300: .4byte 0x00003020
+_0802A300: .4byte 0x3020
 _0802A304:
 	ldr r4, _0802A340
 	adds r0, r1, r4
@@ -11920,9 +11920,9 @@ _0802A304:
 	adds r1, r1, r2
 	b _0802A36C
 	.align 2, 0
-_0802A340: .4byte 0x00003008
+_0802A340: .4byte 0x3008
 _0802A344: .4byte gText_SomeoneDroppedOut
-_0802A348: .4byte 0x00003014
+_0802A348: .4byte 0x3014
 _0802A34C:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -11944,7 +11944,7 @@ _0802A36C:
 	strb r0, [r1]
 	b _0802A3DE
 	.align 2, 0
-_0802A374: .4byte 0x00003008
+_0802A374: .4byte 0x3008
 _0802A378:
 	ldr r0, _0802A394
 	adds r1, r1, r0
@@ -11999,8 +11999,8 @@ _0802A3DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802A3E8: .4byte 0x00003024
-_0802A3EC: .4byte 0x00003008
+_0802A3E8: .4byte 0x3024
+_0802A3EC: .4byte 0x3008
 	thumb_func_end Msg_SomeoneDroppedOut
 
 	thumb_func_start StopGfxFuncs
@@ -12023,7 +12023,7 @@ StopGfxFuncs: @ 0x0802A3F0
 	bx r0
 	.align 2, 0
 _0802A414: .4byte sGfx
-_0802A418: .4byte 0x00003004
+_0802A418: .4byte 0x3004
 	thumb_func_end StopGfxFuncs
 
 	thumb_func_start GfxIdle
@@ -12054,8 +12054,8 @@ SetGfxFunc: @ 0x0802A420
 	bx r0
 	.align 2, 0
 _0802A444: .4byte sGfx
-_0802A448: .4byte 0x00003014
-_0802A44C: .4byte 0x00003028
+_0802A448: .4byte 0x3014
+_0802A44C: .4byte 0x3028
 	thumb_func_end SetGfxFunc
 
 	thumb_func_start GetGfxFunc
@@ -12068,7 +12068,7 @@ GetGfxFunc: @ 0x0802A450
 	bx lr
 	.align 2, 0
 _0802A45C: .4byte sGfx
-_0802A460: .4byte 0x00003028
+_0802A460: .4byte 0x3028
 	thumb_func_end GetGfxFunc
 
 	thumb_func_start IsGfxFuncActive
@@ -12104,7 +12104,7 @@ GetPlayAgainState: @ 0x0802A488
 	bx lr
 	.align 2, 0
 _0802A494: .4byte sGfx
-_0802A498: .4byte 0x00003024
+_0802A498: .4byte 0x3024
 	thumb_func_end GetPlayAgainState
 
 	thumb_func_start InitBgs
@@ -12270,7 +12270,7 @@ LoadBgGfx: @ 0x0802A5DC
 	mov pc, r0
 	.align 2, 0
 _0802A5F8: .4byte sGfx
-_0802A5FC: .4byte 0x00003018
+_0802A5FC: .4byte 0x3018
 _0802A600: .4byte .LLoadBgGfx_JumpTable
 .LLoadBgGfx_JumpTable: @ jump table
 	.4byte _0802A61C @ case 0
@@ -12345,6 +12345,6 @@ _0802A68E:
 	bx r1
 	.align 2, 0
 _0802A694: .4byte sGfx
-_0802A698: .4byte 0x00003018
+_0802A698: .4byte 0x3018
 	thumb_func_end LoadBgGfx
 

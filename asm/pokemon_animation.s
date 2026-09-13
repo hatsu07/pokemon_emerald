@@ -3286,7 +3286,7 @@ _08180AF8:
 	str r0, [r4, #0x1c]
 	b _08180B38
 	.align 2, 0
-_08180B14: .4byte 0x00006018
+_08180B14: .4byte 0x6018
 _08180B18: .4byte SpriteCB_SetDummyOnAnimEnd
 _08180B1C:
 	movs r2, #0x32
@@ -3309,7 +3309,7 @@ _08180B38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08180B44: .4byte 0x00006018
+_08180B44: .4byte 0x6018
 	thumb_func_end pokemonanimfunc_24
 
 	thumb_func_start pokemonanimfunc_25

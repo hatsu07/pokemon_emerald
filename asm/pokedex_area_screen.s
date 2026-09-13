@@ -1219,7 +1219,7 @@ _0813D30A:
 	bx r0
 	.align 2, 0
 _0813D34C: .4byte 0x0000061E
-_0813D350: .4byte 0x00000616
+_0813D350: .4byte 0x616
 _0813D354: .4byte 0x0000061C
 _0813D358: .4byte 0x0000061F
 _0813D35C: .4byte 0x00003F44
@@ -1259,7 +1259,7 @@ DoAreaGlow: @ 0x0813D360
 	.align 2, 0
 _0813D39C: .4byte sPokedexAreaScreen
 _0813D3A0: .4byte 0x0000061E
-_0813D3A4: .4byte 0x00000616
+_0813D3A4: .4byte 0x616
 _0813D3A8:
 	ldr r1, _0813D414
 	adds r0, r2, r1
@@ -1319,7 +1319,7 @@ _0813D3AC:
 _0813D414: .4byte 0x0000061C
 _0813D418: .4byte gSineTable
 _0813D41C: .4byte 0x0000061A
-_0813D420: .4byte 0x00000616
+_0813D420: .4byte 0x616
 _0813D424: .4byte 0x0000061E
 _0813D428:
 	subs r0, #1
@@ -1414,7 +1414,7 @@ _0813D4CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813D4D4: .4byte 0x00000616
+_0813D4D4: .4byte 0x616
 _0813D4D8: .4byte 0x0000061F
 	thumb_func_end DoAreaGlow
 
@@ -2032,7 +2032,7 @@ LoadAreaUnknownGraphics: @ 0x0813D9AC
 	.align 2, 0
 _0813D9D8: .4byte sPokedexAreaScreen
 _0813D9DC: .4byte 0x00000FBC
-_0813D9E0: .4byte 0x00030600
+_0813D9E0: .4byte 0x30600
 _0813D9E4: .4byte gPokedexAreaScreenAreaUnknown_Gfx
 _0813D9E8: .4byte sAreaUnknownSpritePalette
 	thumb_func_end LoadAreaUnknownGraphics

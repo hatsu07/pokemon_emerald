@@ -3495,7 +3495,7 @@ StartUnionRoomBattle: @ 0x08013D18
 	bx r0
 	.align 2, 0
 _08013D84: .4byte gLinkPlayers
-_08013D88: .4byte 0x00002211
+_08013D88: .4byte 0x2211
 _08013D8C: .4byte gMain
 _08013D90: .4byte CB2_ReturnFromCableClubBattle
 _08013D94: .4byte gBattleTypeFlags
@@ -3554,7 +3554,7 @@ WarpForWirelessMinigame: @ 0x08013D98
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08013E04: .4byte 0x00004087
+_08013E04: .4byte 0x4087
 _08013E08: .4byte 0x03005AEC
 	thumb_func_end WarpForWirelessMinigame
 
@@ -3612,7 +3612,7 @@ WarpForCableClubActivity: @ 0x08013E0C
 	bx r0
 	.align 2, 0
 _08013E7C: .4byte gSpecialVar_0x8004
-_08013E80: .4byte 0x00004087
+_08013E80: .4byte 0x4087
 _08013E84: .4byte 0x03005B18
 _08013E88: .4byte 0x03005B14
 	thumb_func_end WarpForCableClubActivity
@@ -4120,7 +4120,7 @@ _0801431C: .4byte .LTask_RunScriptAndFadeToActivity_JumpTable2
 	b _080144BA
 	.align 2, 0
 _080143AC: .4byte gLinkPlayers
-_080143B0: .4byte 0x00002211
+_080143B0: .4byte 0x2211
 _080143B4: .4byte gSelectedOrderFromParty
 _080143B8: .4byte gBattleScripting + 20
 _080143BC: .4byte gMain
@@ -8234,7 +8234,7 @@ _08016712:
 	movs r7, #2
 	b _0801676C
 	.align 2, 0
-_08016748: .4byte 0x00000257
+_08016748: .4byte 0x257
 _0801674C:
 	lsrs r0, r2, #0x1e
 	cmp r0, #2
@@ -8288,7 +8288,7 @@ _080167A0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080167AC: .4byte 0x00000383
+_080167AC: .4byte 0x383
 	thumb_func_end HandlePlayerListUpdate
 
 	thumb_func_start Task_SearchForChildOrParent

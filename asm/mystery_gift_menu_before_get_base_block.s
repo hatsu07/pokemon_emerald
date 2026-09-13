@@ -2568,7 +2568,7 @@ _080192E0:
 	b _08018D22
 	.align 2, 0
 _080192E4: .4byte 0x00FFFF00
-_080192E8: .4byte 0x00030100
+_080192E8: .4byte 0x30100
 .Ltask00_mystery_gift_Case16_36:
 	adds r0, r5, #0
 	adds r0, #9

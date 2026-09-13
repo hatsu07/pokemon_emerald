@@ -353,7 +353,7 @@ _08083F3C: .4byte 0x03005AF0
 _08083F40: .4byte 0x03005AEC
 _08083F44: .4byte 0x00000BB8
 _08083F48: .4byte gPlayerPartyCount
-_08083F4C: .4byte 0x00000496
+_08083F4C: .4byte 0x496
 _08083F50: .4byte EventScript_ResetAllMapFlags
 	thumb_func_end NewGameInitData
 
@@ -395,5 +395,5 @@ ResetMiniGamesResults: @ 0x08083F54
 	bx r0
 	.align 2, 0
 _08083FA0: .4byte 0x03005AF0
-_08083FA4: .4byte 0x01000008
+_08083FA4: .4byte 0x1000008
 	thumb_func_end ResetMiniGamesResults

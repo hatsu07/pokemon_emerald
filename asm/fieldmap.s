@@ -78,7 +78,7 @@ InitBattlePyramidMap:
 	.align 2, 0
 _0808773C: .4byte 0x03FF03FF
 _08087740: .4byte sBackupMapData
-_08087744: .4byte 0x01001400
+_08087744: .4byte 0x1001400
 	thumb_func_end InitBattlePyramidMap
 
 	thumb_func_start InitTrainerHillMap
@@ -101,7 +101,7 @@ InitTrainerHillMap:
 	.align 2, 0
 _0808776C: .4byte 0x03FF03FF
 _08087770: .4byte sBackupMapData
-_08087774: .4byte 0x01001400
+_08087774: .4byte 0x1001400
 	thumb_func_end InitTrainerHillMap
 
 	thumb_func_start InitMapLayoutData
@@ -144,7 +144,7 @@ _080877BA:
 	.align 2, 0
 _080877C4: .4byte 0x03FF03FF
 _080877C8: .4byte sBackupMapData
-_080877CC: .4byte 0x01001400
+_080877CC: .4byte 0x1001400
 _080877D0: .4byte 0x03005B20
 	thumb_func_end InitMapLayoutData
 
@@ -1019,7 +1019,7 @@ ClearSavedMapView: @ 0x08087DD8
 	bx r0
 	.align 2, 0
 _08087DF8: .4byte 0x03005AEC
-_08087DFC: .4byte 0x01000100
+_08087DFC: .4byte 0x1000100
 	thumb_func_end ClearSavedMapView
 
 	thumb_func_start LoadSavedMapView

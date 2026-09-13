@@ -87,7 +87,7 @@ AnimTask_AnimateGustTornadoPalette: @ 0x0810E728
 	.align 2, 0
 _0810E758: .4byte 0x03005B60
 _0810E75C: .4byte gBattleAnimArgs
-_0810E760: .4byte 0x00002719
+_0810E760: .4byte 0x2719
 _0810E764: .4byte AnimTask_AnimateGustTornadoPalette_Step
 	thumb_func_end AnimTask_AnimateGustTornadoPalette
 
@@ -161,8 +161,8 @@ _0810E7E0:
 	.align 2, 0
 _0810E7E8: .4byte 0x03005B60
 _0810E7EC: .4byte gPlttBufferFaded
-_0810E7F0: .4byte 0x00000107
-_0810E7F4: .4byte 0x00000101
+_0810E7F0: .4byte 0x107
+_0810E7F4: .4byte 0x101
 	thumb_func_end AnimTask_AnimateGustTornadoPalette_Step
 
 	thumb_func_start AnimGustToTarget

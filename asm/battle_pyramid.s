@@ -2029,7 +2029,7 @@ InBattlePyramid: @ 0x081A9BB8
 	b _081A9BDE
 	.align 2, 0
 _081A9BC8: .4byte gMapHeader
-_081A9BCC: .4byte 0x00000169
+_081A9BCC: .4byte 0x169
 _081A9BD0:
 	movs r0, #0xbd
 	lsls r0, r0, #1
@@ -2065,7 +2065,7 @@ _081A9BFA:
 	bx r1
 	.align 2, 0
 _081A9C00: .4byte gMapHeader
-_081A9C04: .4byte 0x00000169
+_081A9C04: .4byte 0x169
 	thumb_func_end InBattlePyramid_
 
 	thumb_func_start PausePyramidChallenge
@@ -2463,7 +2463,7 @@ _081A9EDC:
 	ldr r3, [r6]
 	b _081A9F0E
 	.align 2, 0
-_081A9EF0: .4byte 0x00000169
+_081A9EF0: .4byte 0x169
 _081A9EF4: .4byte gMapLayouts
 _081A9EF8: .4byte 0x03005B20
 _081A9EFC: .4byte 0x03005AEC

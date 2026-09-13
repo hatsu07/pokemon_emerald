@@ -250,7 +250,7 @@ _0829549C:
 	strh r0, [r4]
 	b _08295508
 	.align 2, 0
-_082954E8: .4byte 0x00008001
+_082954E8: .4byte 0x8001
 _082954EC: .4byte REG_IME
 _082954F0: .4byte REG_IE
 _082954F4: .4byte 0x0000FF7F
@@ -387,10 +387,10 @@ _082955E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_082955EC: .4byte 0x00008001
+_082955EC: .4byte 0x8001
 _082955F0: .4byte REG_SIODATA32
 _082955F4: .4byte 0x0000494E
-_082955F8: .4byte 0x00000257
+_082955F8: .4byte 0x257
 _082955FC: .4byte REG_SIOCNT
 	thumb_func_end Sio32IDIntr
 

@@ -423,7 +423,7 @@ _08019850:
 	.align 2, 0
 _08019868: .4byte sUnionRoomBattleState
 _0801986C: .4byte sUnionRoomAssertFile
-_08019870: .4byte 0x00000282
+_08019870: .4byte 0x282
 _08019874: .4byte sAssert_UnionObjWorkNotNull
 	thumb_func_end Task_AnimateUnionRoomPlayers
 

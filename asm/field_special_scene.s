@@ -559,10 +559,10 @@ ExecuteTruckSequence: @ 0x080FBD50
 	bx r0
 	.align 2, 0
 _080FBD98: .4byte 0x0000020D
-_080FBD9C: .4byte 0x00000215
+_080FBD9C: .4byte 0x215
 _080FBDA0: .4byte 0x0000021D
 _080FBDA4: .4byte gPlttBufferFaded
-_080FBDA8: .4byte 0x01000100
+_080FBDA8: .4byte 0x1000100
 _080FBDAC: .4byte Task_HandleTruckSequence
 	thumb_func_end ExecuteTruckSequence
 
@@ -783,7 +783,7 @@ _080FBF52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FBF58: .4byte 0x00004001
+_080FBF58: .4byte 0x4001
 	thumb_func_end Task_HandlePorthole
 
 	thumb_func_start ShowSSTidalWhileSailing
@@ -899,7 +899,7 @@ LookThroughPorthole: @ 0x080FC014
 	bx r0
 	.align 2, 0
 _080FC04C: .4byte 0x0000088D
-_080FC050: .4byte 0x00004001
+_080FC050: .4byte 0x4001
 _080FC054: .4byte 0x03005AEC
 	thumb_func_end LookThroughPorthole
 

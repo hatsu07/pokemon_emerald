@@ -608,7 +608,7 @@ MultiBootInit: @ 0x081BA36C
 	.align 2, 0
 _081BA398: .4byte REG_RCNT
 _081BA39C: .4byte REG_SIOCNT
-_081BA3A0: .4byte 0x00002003
+_081BA3A0: .4byte 0x2003
 _081BA3A4: .4byte 0x0400012A
 	thumb_func_end MultiBootInit
 

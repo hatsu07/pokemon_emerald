@@ -786,7 +786,7 @@ _081D115C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D116C: .4byte 0x00000864
+_081D116C: .4byte 0x864
 _081D1170: .4byte 0x03005AEC
 _081D1174: .4byte 0x000009CA
 	thumb_func_end MatchCall_BufferCallMessageTextByRematchTeam

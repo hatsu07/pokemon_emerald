@@ -298,7 +298,7 @@ _080C4C20:
 	movs r0, #0
 	b _080C4C36
 	.align 2, 0
-_080C4C30: .4byte 0x00002434
+_080C4C30: .4byte 0x2434
 _080C4C34:
 	movs r0, #2
 _080C4C36:
@@ -359,7 +359,7 @@ _080C4C9C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C4CA4: .4byte 0x00002434
+_080C4CA4: .4byte 0x2434
 	thumb_func_end FreeFrontierPassGfx
 
 	thumb_func_start VblankCb_FrontierPass
@@ -557,8 +557,8 @@ _080C4DA4: .4byte .LInitFrontierPass_JumpTable
 	.align 2, 0
 _080C4E4C: .4byte gFrontierPassBgTemplates
 _080C4E50: .4byte sPassGfx
-_080C4E54: .4byte 0x00001032
-_080C4E58: .4byte 0x00002032
+_080C4E54: .4byte 0x1032
+_080C4E58: .4byte 0x2032
 .LInitFrontierPass_Case5:
 	ldr r0, _080C4E68
 	bl InitWindows
@@ -2431,7 +2431,7 @@ _080C5D52:
 	bx r0
 	.align 2, 0
 _080C5D74: .4byte sMapData
-_080C5D78: .4byte 0x00003014
+_080C5D78: .4byte 0x3014
 _080C5D7C: .4byte Task_HandleFrontierMap
 _080C5D80: .4byte CB2_FrontierPass
 	thumb_func_end ShowFrontierMap
@@ -2457,7 +2457,7 @@ FreeFrontierMap: @ 0x080C5D84
 	bx r0
 	.align 2, 0
 _080C5DB0: .4byte sMapData
-_080C5DB4: .4byte 0x00003014
+_080C5DB4: .4byte 0x3014
 	thumb_func_end FreeFrontierMap
 
 	thumb_func_start InitFrontierMap
@@ -2556,8 +2556,8 @@ _080C5DD8: .4byte .LInitFrontierMap_JumpTable
 	.align 2, 0
 _080C5E9C: .4byte gFrontierPassMapBgTemplates
 _080C5EA0: .4byte sMapData
-_080C5EA4: .4byte 0x00001012
-_080C5EA8: .4byte 0x00002012
+_080C5EA4: .4byte 0x1012
+_080C5EA8: .4byte 0x2012
 .LInitFrontierMap_Case4:
 	ldr r0, _080C5ECC
 	bl InitWindows

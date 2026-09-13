@@ -48,11 +48,11 @@ SetLilycoveLadyGfx: @ 0x0818D6EC
 	movs r0, #1
 	b _0818D750
 	.align 2, 0
-_0818D730: .4byte 0x00004010
+_0818D730: .4byte 0x4010
 _0818D734: .4byte gLilycoveLadyGfxIds
 _0818D738: .4byte 0x03005AEC
 _0818D73C: .4byte 0x00003B58
-_0818D740: .4byte 0x00004011
+_0818D740: .4byte 0x4011
 _0818D744: .4byte gContestLadyMonGfxIds
 _0818D748: .4byte gSpecialVar_Result
 _0818D74C:

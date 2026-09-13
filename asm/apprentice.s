@@ -931,7 +931,7 @@ _0819FF84: .4byte gApprentices
 _0819FF88: .4byte gLevelUpLearnsets
 _0819FF8C: .4byte 0x0000FFFF
 _0819FF90: .4byte 0x000001FF
-_0819FF94: .4byte 0x00000121
+_0819FF94: .4byte 0x121
 _0819FF98:
 	subs r0, r5, #4
 	b _0819FF9E
@@ -3706,7 +3706,7 @@ _081A1460: .4byte gApprentices
 _081A1464: .4byte 0x03005AF0
 _081A1468: .4byte gTowerMaleFacilityClasses
 _081A146C: .4byte gTowerMaleTrainerGfxIds
-_081A1470: .4byte 0x00004010
+_081A1470: .4byte 0x4010
 _081A1474:
 	movs r1, #0
 	ldr r3, _081A14A4
@@ -3737,7 +3737,7 @@ _081A14A0:
 	.align 2, 0
 _081A14A4: .4byte gTowerFemaleFacilityClasses
 _081A14A8: .4byte gTowerFemaleTrainerGfxIds
-_081A14AC: .4byte 0x00004010
+_081A14AC: .4byte 0x4010
 	thumb_func_end SetSavedApprenticeTrainerGfxId
 
 	thumb_func_start Script_SetPlayerApprenticeTrainerGfxId
@@ -3782,7 +3782,7 @@ _081A14F4: .4byte gApprentices
 _081A14F8: .4byte 0x03005AF0
 _081A14FC: .4byte gTowerMaleFacilityClasses
 _081A1500: .4byte gTowerMaleTrainerGfxIds
-_081A1504: .4byte 0x00004010
+_081A1504: .4byte 0x4010
 _081A1508:
 	movs r1, #0
 	ldr r3, _081A1538
@@ -3813,7 +3813,7 @@ _081A1534:
 	.align 2, 0
 _081A1538: .4byte gTowerFemaleFacilityClasses
 _081A153C: .4byte gTowerFemaleTrainerGfxIds
-_081A1540: .4byte 0x00004010
+_081A1540: .4byte 0x4010
 	thumb_func_end Script_SetPlayerApprenticeTrainerGfxId
 
 	thumb_func_start ApprenticeGetShouldCheckGone

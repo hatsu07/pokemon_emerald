@@ -340,7 +340,7 @@ CheckDaycareMonReceivedMail: @ 0x0807101C
 	bx r1
 	.align 2, 0
 _08071038: .4byte 0x03005AEC
-_0807103C: .4byte 0x00003030
+_0807103C: .4byte 0x3030
 _08071040: .4byte gSpecialVar_0x8004
 	thumb_func_end CheckDaycareMonReceivedMail
 
@@ -830,7 +830,7 @@ _08071484:
 	bx r0
 	.align 2, 0
 _08071490: .4byte 0x03005B60
-_08071494: .4byte 0x00000179
+_08071494: .4byte 0x179
 	thumb_func_end Task_EggHatchPlayBGM
 
 	thumb_func_start CB2_EggHatch_1
@@ -1055,7 +1055,7 @@ _08071678: .4byte gPlayerParty
 _0807167C: .4byte gStringVar1
 _08071680: .4byte gStringVar4
 _08071684: .4byte gText_HatchedFromEgg
-_08071688: .4byte 0x00000173
+_08071688: .4byte 0x173
 .LCB2_EggHatch_1_Case6:
 	bl IsFanfareTaskInactive
 	lsls r0, r0, #0x18

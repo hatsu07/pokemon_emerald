@@ -5150,7 +5150,7 @@ _081017D4:
 	bx r0
 	.align 2, 0
 _08101818: .4byte gBattleAnimArgs
-_0810181C: .4byte 0x00002828
+_0810181C: .4byte 0x2828
 _08101820: .4byte AnimProtect_Step
 	thumb_func_end AnimProtect
 
@@ -6229,7 +6229,7 @@ _08101FF4:
 	.align 2, 0
 _08102050: .4byte 0x00007FFF
 _08102054: .4byte gPlttBufferUnfaded + 0x210
-_08102058: .4byte 0x00000101
+_08102058: .4byte 0x101
 _0810205C:
 	cmp r0, #0
 	bne _08102064
@@ -8661,7 +8661,7 @@ _0810325C:
 	b _081032D8
 	.align 2, 0
 _08103294: .4byte 0x03005B60
-_08103298: .4byte 0x00002771
+_08103298: .4byte 0x2771
 _0810329C: .4byte gSprites
 _081032A0: .4byte gPlttBufferUnfaded
 _081032A4:
@@ -8778,7 +8778,7 @@ _08103382:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08103388: .4byte 0x00002771
+_08103388: .4byte 0x2771
 	thumb_func_end AnimTask_DoubleTeam_Step
 
 	thumb_func_start AnimDoubleTeam

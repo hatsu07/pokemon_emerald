@@ -214,7 +214,7 @@ _081A4FF8: .4byte gSprites
 	movs r2, #0
 	b _081A5054
 	.align 2, 0
-_081A5018: .4byte 0x00000109
+_081A5018: .4byte 0x109
 .LBattleArena_ShowJudgmentWindow_Case5:
 	ldr r0, _081A5038
 	bl PlaySE
@@ -228,7 +228,7 @@ _081A5018: .4byte 0x00000109
 	movs r2, #1
 	b _081A5054
 	.align 2, 0
-_081A5038: .4byte 0x00000109
+_081A5038: .4byte 0x109
 .LBattleArena_ShowJudgmentWindow_Case6:
 	ldr r0, _081A5074
 	bl PlaySE
@@ -254,7 +254,7 @@ _081A5054:
 	movs r6, #1
 	b _081A5134
 	.align 2, 0
-_081A5074: .4byte 0x00000109
+_081A5074: .4byte 0x109
 _081A5078: .4byte gBattleArenaData_085ABDAE
 _081A507C: .4byte gDisplayedStringBattle
 .LBattleArena_ShowJudgmentWindow_Case7:
@@ -746,7 +746,7 @@ _081A541A:
 	beq _081A544C
 	b _081A5454
 	.align 2, 0
-_081A5434: .4byte 0x00000147
+_081A5434: .4byte 0x147
 _081A5438:
 	movs r0, #0xad
 	lsls r0, r0, #1
@@ -1554,12 +1554,12 @@ _081A5AB0: .4byte 0x0000043B
 _081A5AB4: .4byte 0x0000043C
 _081A5AB8: .4byte 0x0000083B
 _081A5ABC: .4byte 0x00000C3B
-_081A5AC0: .4byte 0x00000831
-_081A5AC4: .4byte 0x00000832
-_081A5AC8: .4byte 0x00000833
-_081A5ACC: .4byte 0x00000834
-_081A5AD0: .4byte 0x00000835
-_081A5AD4: .4byte 0x00000836
+_081A5AC0: .4byte 0x831
+_081A5AC4: .4byte 0x832
+_081A5AC8: .4byte 0x833
+_081A5ACC: .4byte 0x834
+_081A5AD0: .4byte 0x835
+_081A5AD4: .4byte 0x836
 	thumb_func_end DrawArenaRefereeTextBox
 
 	thumb_func_start RemoveArenaRefereeTextBox

@@ -168,9 +168,9 @@ _0817AE34: .4byte 0x810001FF
 _0817AE38: .4byte gPlttBufferUnfaded
 _0817AE3C: .4byte 0x00007FFF
 _0817AE40: .4byte gPlttBufferFaded
-_0817AE44: .4byte 0x00003945
+_0817AE44: .4byte 0x3945
 _0817AE48: .4byte VRAM + 0x20
-_0817AE4C: .4byte 0x00001111
+_0817AE4C: .4byte 0x1111
 _0817AE50: .4byte 0x0600F000
 _0817AE54: .4byte 0x000003FF
 _0817AE58: .4byte gClearSaveDataScreenBgTemplates

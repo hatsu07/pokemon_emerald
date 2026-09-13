@@ -206,7 +206,7 @@ _081216AC: .4byte .LMailReadBuildGraphics_JumpTable
 	bl CpuSet
 	b _08121A44
 	.align 2, 0
-_08121720: .4byte 0x01000200
+_08121720: .4byte 0x1000200
 .LMailReadBuildGraphics_Case2:
 	bl ResetPaletteFade
 	b _08121A44

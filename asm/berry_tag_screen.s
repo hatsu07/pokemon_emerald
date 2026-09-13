@@ -160,7 +160,7 @@ _08177C24: .4byte gPaletteFade
 	b _08177CC4
 	.align 2, 0
 _08177C58: .4byte sBerryTag
-_08177C5C: .4byte 0x00001808
+_08177C5C: .4byte 0x1808
 .LInitBerryTagScreen_Case7:
 	bl LoadBerryTagGfx
 	lsls r0, r0, #0x18
@@ -309,7 +309,7 @@ _08177D86:
 	mov pc, r0
 	.align 2, 0
 _08177D90: .4byte sBerryTag
-_08177D94: .4byte 0x00001808
+_08177D94: .4byte 0x1808
 _08177D98: .4byte .LLoadBerryTagGfx_JumpTable
 .LLoadBerryTagGfx_JumpTable: @ jump table
 	.4byte .LLoadBerryTagGfx_Case0 @ case 0
@@ -335,7 +335,7 @@ _08177D98: .4byte .LLoadBerryTagGfx_JumpTable
 	.align 2, 0
 _08177DD4: .4byte gBerryCheck_Gfx
 _08177DD8: .4byte sBerryTag
-_08177DDC: .4byte 0x00001808
+_08177DDC: .4byte 0x1808
 .LLoadBerryTagGfx_Case1:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -366,7 +366,7 @@ _08177E00: .4byte sBerryTag
 	b _08177EBE
 	.align 2, 0
 _08177E1C: .4byte gBerryTag_Tilemap
-_08177E20: .4byte 0x00001808
+_08177E20: .4byte 0x1808
 .LLoadBerryTagGfx_Case3:
 	ldr r0, _08177E50
 	ldr r0, [r0]
@@ -394,7 +394,7 @@ _08177E3A:
 	.align 2, 0
 _08177E50: .4byte 0x03005AF0
 _08177E54: .4byte sBerryTag
-_08177E58: .4byte 0x00004042
+_08177E58: .4byte 0x4042
 _08177E5C: .4byte 0x000003FF
 _08177E60:
 	movs r2, #0
@@ -419,7 +419,7 @@ _08177E80:
 	b _08177EBA
 	.align 2, 0
 _08177E84: .4byte sBerryTag
-_08177E88: .4byte 0x00005042
+_08177E88: .4byte 0x5042
 _08177E8C: .4byte 0x000003FF
 .LLoadBerryTagGfx_Case4:
 	ldr r0, _08177EA4
@@ -434,7 +434,7 @@ _08177E8C: .4byte 0x000003FF
 	.align 2, 0
 _08177EA4: .4byte gBerryCheck_Pal
 _08177EA8: .4byte sBerryTag
-_08177EAC: .4byte 0x00001808
+_08177EAC: .4byte 0x1808
 .LLoadBerryTagGfx_Case5:
 	ldr r0, _08177EC8
 	bl LoadCompressedSpriteSheet
@@ -451,7 +451,7 @@ _08177EBE:
 	.align 2, 0
 _08177EC8: .4byte gBerryCheckCircleSpriteSheet
 _08177ECC: .4byte sBerryTag
-_08177ED0: .4byte 0x00001808
+_08177ED0: .4byte 0x1808
 _08177ED4:
 	ldr r0, _08177EE0
 	bl LoadCompressedSpritePalette
@@ -860,7 +860,7 @@ CreateBerrySprite: @ 0x081781F0
 	bx r0
 	.align 2, 0
 _0817821C: .4byte sBerryTag
-_08178220: .4byte 0x00001802
+_08178220: .4byte 0x1802
 	thumb_func_end CreateBerrySprite
 
 	thumb_func_start DestroyBerrySprite
@@ -882,7 +882,7 @@ DestroyBerrySprite:
 	bx r0
 	.align 2, 0
 _08178248: .4byte sBerryTag
-_0817824C: .4byte 0x00001802
+_0817824C: .4byte 0x1802
 _08178250: .4byte gSprites
 	thumb_func_end DestroyBerrySprite
 
@@ -925,11 +925,11 @@ CreateFlavorCircleSprites:
 	bx r0
 	.align 2, 0
 _081782A4: .4byte sBerryTag
-_081782A8: .4byte 0x00001803
-_081782AC: .4byte 0x00001804
-_081782B0: .4byte 0x00001805
-_081782B4: .4byte 0x00001806
-_081782B8: .4byte 0x00001807
+_081782A8: .4byte 0x1803
+_081782AC: .4byte 0x1804
+_081782B0: .4byte 0x1805
+_081782B4: .4byte 0x1806
+_081782B8: .4byte 0x1807
 	thumb_func_end CreateFlavorCircleSprites
 
 	thumb_func_start SetFlavorCirclesVisiblity
@@ -964,7 +964,7 @@ SetFlavorCirclesVisiblity: @ 0x081782BC
 	.align 2, 0
 _081782F4: .4byte sBerryTag
 _081782F8: .4byte gSprites
-_081782FC: .4byte 0x00001803
+_081782FC: .4byte 0x1803
 _08178300:
 	ldr r3, _08178344
 	ldr r0, [r4]
@@ -1002,9 +1002,9 @@ _0817831A:
 	b _0817836E
 	.align 2, 0
 _08178344: .4byte gSprites
-_08178348: .4byte 0x00001803
+_08178348: .4byte 0x1803
 _0817834C: .4byte sBerryTag
-_08178350: .4byte 0x00001804
+_08178350: .4byte 0x1804
 _08178354:
 	ldr r3, _08178394
 	ldr r0, [r3]
@@ -1040,8 +1040,8 @@ _0817836E:
 	b _081783B8
 	.align 2, 0
 _08178394: .4byte sBerryTag
-_08178398: .4byte 0x00001804
-_0817839C: .4byte 0x00001805
+_08178398: .4byte 0x1804
+_0817839C: .4byte 0x1805
 _081783A0:
 	ldr r0, [r3]
 	ldr r1, _081783DC
@@ -1075,8 +1075,8 @@ _081783B8:
 	ands r1, r2
 	b _081783FC
 	.align 2, 0
-_081783DC: .4byte 0x00001805
-_081783E0: .4byte 0x00001806
+_081783DC: .4byte 0x1805
+_081783E0: .4byte 0x1806
 _081783E4:
 	ldr r0, [r3]
 	ldr r1, _08178420
@@ -1110,8 +1110,8 @@ _081783FC:
 	ands r1, r2
 	b _08178440
 	.align 2, 0
-_08178420: .4byte 0x00001806
-_08178424: .4byte 0x00001807
+_08178420: .4byte 0x1806
+_08178424: .4byte 0x1807
 _08178428:
 	ldr r0, [r3]
 	ldr r1, _08178448
@@ -1131,7 +1131,7 @@ _08178440:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08178448: .4byte 0x00001807
+_08178448: .4byte 0x1807
 	thumb_func_end SetFlavorCirclesVisiblity
 
 	thumb_func_start DestroyFlavorCircleSprites
@@ -1161,7 +1161,7 @@ _08178450:
 	bx r0
 	.align 2, 0
 _0817847C: .4byte sBerryTag
-_08178480: .4byte 0x00001803
+_08178480: .4byte 0x1803
 _08178484: .4byte gSprites
 	thumb_func_end DestroyFlavorCircleSprites
 
@@ -1620,8 +1620,8 @@ _081787DA:
 	.align 2, 0
 _081787E4: .4byte gSprites
 _081787E8: .4byte sBerryTag
-_081787EC: .4byte 0x00001802
-_081787F0: .4byte 0x00001803
+_081787EC: .4byte 0x1802
+_081787F0: .4byte 0x1803
 _081787F4: .4byte 0x03005B60
 _081787F8: .4byte Task_HandleInput
 	thumb_func_end Task_DisplayAnotherBerry
@@ -1875,7 +1875,7 @@ _08178A0E:
 	.align 2, 0
 _08178A2C: .4byte gMain
 _08178A30: .4byte gLinkType
-_08178A34: .4byte 0x00005501
+_08178A34: .4byte 0x5501
 .LCB2_MysteryEventMenu_Case3:
 	ldr r0, _08178A78
 	ldr r1, [r0]

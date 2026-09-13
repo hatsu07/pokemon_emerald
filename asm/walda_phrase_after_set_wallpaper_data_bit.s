@@ -194,7 +194,7 @@ _081D97A4: .4byte gContestMonPartyIndex
 _081D97A8: .4byte gPlayerParty
 _081D97AC: .4byte gContestMons
 _081D97B0: .4byte gContestPlayerMonIndex
-_081D97B4: .4byte 0x00000864
+_081D97B4: .4byte 0x864
 _081D97B8: .4byte Task_LinkContest_CommunicateMonsEm
 _081D97BC: .4byte GetLetterTableId
 	thumb_func_end Task_LinkContest_StartCommunicationEm

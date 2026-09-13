@@ -414,7 +414,7 @@ PokenavFillPalette: @ 0x081C7150
 	bx r0
 	.align 2, 0
 _081C7174: .4byte gPlttBufferFaded + 0x200
-_081C7178: .4byte 0x01000010
+_081C7178: .4byte 0x1000010
 	thumb_func_end PokenavFillPalette
 
 	thumb_func_start PokenavCopyPalette

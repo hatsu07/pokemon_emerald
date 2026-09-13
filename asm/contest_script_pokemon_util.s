@@ -508,10 +508,10 @@ _080F940C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9414: .4byte 0x00004010
-_080F9418: .4byte 0x00004011
-_080F941C: .4byte 0x00004012
-_080F9420: .4byte 0x00004013
+_080F9414: .4byte 0x4010
+_080F9418: .4byte 0x4011
+_080F941C: .4byte 0x4012
+_080F9420: .4byte 0x4013
 	thumb_func_end SetLinkContestPlayerGfx
 
 	thumb_func_start LoadLinkContestPlayerPalettes
@@ -1076,7 +1076,7 @@ ScriptRandom: @ 0x080F9878
 _080F989C: .4byte gLinkContestFlags
 _080F98A0: .4byte 0x03005E18
 _080F98A4: .4byte 0x41C64E6D
-_080F98A8: .4byte 0x00006073
+_080F98A8: .4byte 0x6073
 _080F98AC: .4byte gSpecialVar_Result
 _080F98B0:
 	ldr r4, _080F98C8
@@ -1108,7 +1108,7 @@ GetContestRand: @ 0x080F98CC
 	.align 2, 0
 _080F98E0: .4byte 0x03005E18
 _080F98E4: .4byte 0x41C64E6D
-_080F98E8: .4byte 0x00006073
+_080F98E8: .4byte 0x6073
 	thumb_func_end GetContestRand
 
 	thumb_func_start LinkContestWaitForConnection

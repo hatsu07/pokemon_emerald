@@ -182,7 +182,7 @@ _0801CE12:
 	.align 2, 0
 _0801CE20: .4byte sDebugFile_MEventServer
 _0801CE24: .4byte sAssert_MEventCmdFlagFalse
-_0801CE28: .4byte 0x00000179
+_0801CE28: .4byte 0x179
 _0801CE2C: .4byte sAssert_MEventCmdParameterNull
 .Lcommon_mainseq_4_Case6:
 	ldr r0, [r4, #4]
@@ -241,7 +241,7 @@ _0801CE96:
 	.align 2, 0
 _0801CEA0: .4byte sDebugFile_MEventServer
 _0801CEA4: .4byte sAssert_MEventCmdFlagFalse
-_0801CEA8: .4byte 0x00000185
+_0801CEA8: .4byte 0x185
 _0801CEAC: .4byte sAssert_MEventCmdParameterNull
 .Lcommon_mainseq_4_Case4:
 	ldr r1, [r5, #4]
@@ -304,7 +304,7 @@ _0801CF1A:
 	.align 2, 0
 _0801CF24: .4byte sDebugFile_MEventServer
 _0801CF28: .4byte sAssert_MEventCmdFlagFalse
-_0801CF2C: .4byte 0x00000199
+_0801CF2C: .4byte 0x199
 _0801CF30: .4byte sAssert_MEventCmdParameterNull
 .Lcommon_mainseq_4_Case9:
 	ldr r0, [r4, #4]
@@ -638,7 +638,7 @@ _0801D1EA:
 	b _0801D238
 	.align 2, 0
 _0801D1F4: .4byte sDebugFile_MEventServer
-_0801D1F8: .4byte 0x00000206
+_0801D1F8: .4byte 0x206
 _0801D1FC: .4byte sAssert_MEventCmdFlagFalseParameterNull
 .Lcommon_mainseq_4_Case28:
 	ldr r0, [r4, #4]

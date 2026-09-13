@@ -27,7 +27,7 @@ ClearLinkBattleRecord: @ 0x0813BFB8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813BFE4: .4byte 0x01000008
+_0813BFE4: .4byte 0x1000008
 	thumb_func_end ClearLinkBattleRecord
 
 	thumb_func_start ClearLinkBattleRecords
@@ -342,7 +342,7 @@ ClearPlayerLinkBattleRecords: @ 0x0813C204
 	bx r0
 	.align 2, 0
 _0813C218: .4byte 0x03005AEC
-_0813C21C: .4byte 0x00003150
+_0813C21C: .4byte 0x3150
 	thumb_func_end ClearPlayerLinkBattleRecords
 
 	thumb_func_start IncTrainerCardWins
@@ -460,7 +460,7 @@ _0813C2E6:
 	bx r0
 	.align 2, 0
 _0813C2F0: .4byte 0x03005AEC
-_0813C2F4: .4byte 0x00003150
+_0813C2F4: .4byte 0x3150
 _0813C2F8: .4byte gTrainerCards + 0x30
 _0813C2FC: .4byte gBattleOutcome
 	thumb_func_end UpdatePlayerLinkBattleRecords
@@ -746,7 +746,7 @@ _0813C564: .4byte sLinkBattleRecordsWindow
 _0813C568: .4byte gStringVar4
 _0813C56C: .4byte gText_PlayersBattleResults
 _0813C570: .4byte 0x03005AEC
-_0813C574: .4byte 0x00003150
+_0813C574: .4byte 0x3150
 _0813C578: .4byte gText_WinLoseDraw
 	thumb_func_end ShowLinkBattleRecords
 

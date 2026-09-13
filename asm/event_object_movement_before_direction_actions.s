@@ -1744,7 +1744,7 @@ _0808DA42:
 	.align 2, 0
 _0808DA50: .4byte gLinkPlayerObjectEvents
 _0808DA54: .4byte gObjectEvents
-_0808DA58: .4byte 0x00010001
+_0808DA58: .4byte 0x10001
 	thumb_func_end RemoveEventObjectsOutsideView
 
 	thumb_func_start RemoveEventObjectIfOutsideView

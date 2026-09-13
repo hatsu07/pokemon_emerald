@@ -639,7 +639,7 @@ _08020D9C: .4byte .LShowGameDisplay_JumpTable
 	bl DigitObjUtil_Init
 	b _08021028
 	.align 2, 0
-_08020E04: .4byte 0x01000200
+_08020E04: .4byte 0x1000200
 _08020E08: .4byte 0x030030BC
 .LShowGameDisplay_Case2:
 	bl ResetPaletteFade
@@ -4679,7 +4679,7 @@ _08022DF4: .4byte .LCmd_DropBerriesIntoCrusher_JumpTable
 	strb r0, [r1]
 	b _08022F14
 	.align 2, 0
-_08022E50: .4byte 0x00000125
+_08022E50: .4byte 0x125
 .LCmd_DropBerriesIntoCrusher_Case2:
 	movs r0, #0x92
 	lsls r0, r0, #1
@@ -4836,7 +4836,7 @@ _08022F50:
 	bl PlaySE
 	b _08023048
 	.align 2, 0
-_08022F80: .4byte 0x00000125
+_08022F80: .4byte 0x125
 _08022F84: .4byte sBerryCrushIntroOutroVibrationData
 _08022F88:
 	ldr r7, _08023000
@@ -4898,7 +4898,7 @@ _08022F88:
 	b _0802304E
 	.align 2, 0
 _08023000: .4byte sBerryCrushIntroOutroVibrationData
-_08023004: .4byte 0x00000125
+_08023004: .4byte 0x125
 _08023008:
 	movs r0, #0
 	strh r0, [r4, #0x2c]
@@ -5008,7 +5008,7 @@ _080230A4:
 	bl RunOrScheduleCommand
 	b _080230EE
 	.align 2, 0
-_080230E0: .4byte 0x00000125
+_080230E0: .4byte 0x125
 _080230E4:
 	movs r0, #0xe
 	movs r1, #1
@@ -5350,7 +5350,7 @@ _0802333C:
 	adds r1, r3, r4
 	b _0802339E
 	.align 2, 0
-_0802335C: .4byte 0x00000127
+_0802335C: .4byte 0x127
 _08023360:
 	ldr r5, _0802338C
 	adds r2, r3, r5
@@ -5374,8 +5374,8 @@ _08023360:
 	strb r0, [r1]
 	b _080233CC
 	.align 2, 0
-_0802338C: .4byte 0x00000127
-_08023390: .4byte 0x00000125
+_0802338C: .4byte 0x127
+_08023390: .4byte 0x125
 _08023394: .4byte sBerryCrushVibrationData
 _08023398:
 	movs r5, #0x92
@@ -5432,9 +5432,9 @@ _080233CC:
 	movs r1, #0
 	b _0802341C
 	.align 2, 0
-_080233FC: .4byte 0x00000125
+_080233FC: .4byte 0x125
 _08023400: .4byte sBerryCrushVibrationData
-_08023404: .4byte 0x00000127
+_08023404: .4byte 0x127
 _08023408:
 	ldr r2, _08023424
 	ldrb r1, [r1]
@@ -5453,7 +5453,7 @@ _0802341C:
 	b _08023434
 	.align 2, 0
 _08023424: .4byte sBerryCrushVibrationData
-_08023428: .4byte 0x00000125
+_08023428: .4byte 0x125
 _0802342C:
 	adds r1, r3, #0
 	adds r1, #0x5f
@@ -6012,7 +6012,7 @@ _08023836:
 	b _08023946
 	.align 2, 0
 _08023864: .4byte 0x000003FF
-_08023868: .4byte 0x00000125
+_08023868: .4byte 0x125
 _0802386C: .4byte sBerryCrushIntroOutroVibrationData
 .LCmd_FinishGame_Case2:
 	ldr r7, _080238E8
@@ -6074,7 +6074,7 @@ _0802386C: .4byte sBerryCrushIntroOutroVibrationData
 	b _0802394C
 	.align 2, 0
 _080238E8: .4byte sBerryCrushIntroOutroVibrationData
-_080238EC: .4byte 0x00000125
+_080238EC: .4byte 0x125
 .LCmd_FinishGame_Case3:
 	movs r0, #0
 	strh r0, [r4, #0x2c]

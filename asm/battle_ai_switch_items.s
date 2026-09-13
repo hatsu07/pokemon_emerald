@@ -149,7 +149,7 @@ _080628CC:
 _080628F4: .4byte gBattleTypeFlags
 _080628F8: .4byte gActiveBattler
 _080628FC: .4byte gBattleMons
-_08062900: .4byte 0x00808000
+_08062900: .4byte 0x808000
 _08062904:
 	movs r4, #3
 	movs r3, #6
@@ -459,7 +459,7 @@ _08062B5A:
 	.align 2, 0
 _08062B74: .4byte gBattleMons
 _08062B78: .4byte gBattleTypeFlags
-_08062B7C: .4byte 0x00808000
+_08062B7C: .4byte 0x808000
 _08062B80:
 	movs r4, #3
 	movs r1, #6
@@ -1063,7 +1063,7 @@ _08063014:
 	b _0806307C
 	.align 2, 0
 _08063038: .4byte gBattleTypeFlags
-_0806303C: .4byte 0x00808000
+_0806303C: .4byte 0x808000
 _08063040: .4byte gActiveBattler
 _08063044:
 	movs r4, #3
@@ -1440,7 +1440,7 @@ _08063316:
 	b _08063354
 	.align 2, 0
 _08063338: .4byte gBattleTypeFlags
-_0806333C: .4byte 0x00808000
+_0806333C: .4byte 0x808000
 _08063340: .4byte gActiveBattler
 _08063344:
 	movs r4, #3
@@ -1677,7 +1677,7 @@ _0806350C:
 	b _08063540
 	.align 2, 0
 _0806352C: .4byte gBattleTypeFlags
-_08063530: .4byte 0x00808000
+_08063530: .4byte 0x808000
 _08063534: .4byte gActiveBattler
 _08063538:
 	movs r0, #3
@@ -1987,7 +1987,7 @@ _0806376E:
 	b _080637B0
 	.align 2, 0
 _08063790: .4byte gBattleTypeFlags
-_08063794: .4byte 0x00808000
+_08063794: .4byte 0x808000
 _08063798: .4byte gActiveBattler
 _0806379C:
 	movs r4, #3
@@ -2530,7 +2530,7 @@ _08063BB8: .4byte gPlayerParty
 _08063BBC: .4byte gBattleResources
 _08063BC0: .4byte gItemEffectTable
 _08063BC4: .4byte 0x03005AEC
-_08063BC8: .4byte 0x00003214
+_08063BC8: .4byte 0x3214
 _08063BCC:
 	adds r5, r1, #0
 _08063BCE:

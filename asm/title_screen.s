@@ -823,7 +823,7 @@ _080AA3A4: .4byte 0x00001F1F
 _080AA3A8: .4byte 0x00003F1F
 _080AA3AC: .4byte 0x00001A0B
 _080AA3B0: .4byte 0x00001B0E
-_080AA3B4: .4byte 0x00004981
+_080AA3B4: .4byte 0x4981
 _080AA3B8: .4byte 0x0000B441
 _080AA3BC: .4byte 0x0000019D
 _080AA3C0: .4byte gMain
@@ -989,7 +989,7 @@ _080AA50A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA510: .4byte 0x00001441
+_080AA510: .4byte 0x1441
 _080AA514: .4byte 0x00003F50
 _080AA518: .4byte sVersionBannerLeftSpriteTemplate
 _080AA51C: .4byte gSprites
@@ -1133,9 +1133,9 @@ _080AA5F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AA63C: .4byte 0x00002142
+_080AA63C: .4byte 0x2142
 _080AA640: .4byte 0x00000F06
-_080AA644: .4byte 0x00001741
+_080AA644: .4byte 0x1741
 _080AA648: .4byte Task_TitleScreenPhase3
 _080AA64C: .4byte 0x03005B60
 	thumb_func_end Task_TitleScreenPhase2

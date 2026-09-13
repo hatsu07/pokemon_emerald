@@ -123,8 +123,8 @@ _0817B022:
 	bl SetGpuReg
 	b _0817B076
 	.align 2, 0
-_0817B048: .4byte 0x00000603
-_0817B04C: .4byte 0x00000702
+_0817B048: .4byte 0x603
+_0817B04C: .4byte 0x702
 _0817B050: .4byte 0x00000F05
 _0817B054:
 	ldr r1, _0817B07C
@@ -144,8 +144,8 @@ _0817B076:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817B07C: .4byte 0x00000603
-_0817B080: .4byte 0x00000702
+_0817B07C: .4byte 0x603
+_0817B080: .4byte 0x702
 _0817B084: .4byte 0x00000F05
 	thumb_func_end SetIntroPart2BgCnt
 
@@ -349,8 +349,8 @@ SetCreditsSceneBgCnt: @ 0x0817B268
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817B290: .4byte 0x00000603
-_0817B294: .4byte 0x00000702
+_0817B290: .4byte 0x603
+_0817B294: .4byte 0x702
 _0817B298: .4byte 0x00000F05
 	thumb_func_end SetCreditsSceneBgCnt
 
@@ -618,7 +618,7 @@ _0817B478:
 _0817B4A8: .4byte gMain
 _0817B4AC: .4byte gPaletteFade
 _0817B4B0: .4byte 0x00003D27
-_0817B4B4: .4byte 0x00000295
+_0817B4B4: .4byte 0x295
 _0817B4B8:
 	mov r1, sp
 	movs r2, #0xc7

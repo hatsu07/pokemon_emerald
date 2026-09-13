@@ -3992,7 +3992,7 @@ _0811C6B2:
 	bl FlagSet
 	b _0811C718
 	.align 2, 0
-_0811C6BC: .4byte 0x00000865
+_0811C6BC: .4byte 0x865
 _0811C6C0:
 	bl DidPlayerInputQuestionnairePhrase1
 	cmp r0, #0
@@ -4292,7 +4292,7 @@ _0811C8F4: .4byte sEasyChatBgTemplates
 _0811C8F8: .4byte sScreenControl
 _0811C8FC: .4byte 0x00000AFC
 _0811C900: .4byte sEasyChatWindowTemplates
-_0811C904: .4byte 0x01000100
+_0811C904: .4byte 0x1000100
 .LLoadEasyChatScreen_Case1:
 	ldr r1, _0811C944
 	movs r0, #0
@@ -6938,14 +6938,14 @@ _0811DDCE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811DDEC: .4byte 0x01000200
+_0811DDEC: .4byte 0x1000200
 _0811DDF0: .4byte sPhraseFrameDimensions
-_0811DDF4: .4byte 0x00001001
-_0811DDF8: .4byte 0x00001002
-_0811DDFC: .4byte 0x00001003
-_0811DE00: .4byte 0x00001005
-_0811DE04: .4byte 0x00001007
-_0811DE08: .4byte 0x00001009
+_0811DDF4: .4byte 0x1001
+_0811DDF8: .4byte 0x1002
+_0811DDFC: .4byte 0x1003
+_0811DE00: .4byte 0x1005
+_0811DE04: .4byte 0x1007
+_0811DE08: .4byte 0x1009
 _0811DE0C: .4byte 0x0000100A
 _0811DE10: .4byte 0x0000100B
 	thumb_func_end BufferFrameTilemap
@@ -7941,12 +7941,12 @@ _0811E53A:
 	bx r0
 	.align 2, 0
 _0811E574: .4byte sScreenControl
-_0811E578: .4byte 0x00004001
-_0811E57C: .4byte 0x00004002
-_0811E580: .4byte 0x00004003
-_0811E584: .4byte 0x00004005
-_0811E588: .4byte 0x00004007
-_0811E58C: .4byte 0x00004009
+_0811E578: .4byte 0x4001
+_0811E57C: .4byte 0x4002
+_0811E580: .4byte 0x4003
+_0811E584: .4byte 0x4005
+_0811E588: .4byte 0x4007
+_0811E58C: .4byte 0x4009
 _0811E590: .4byte 0x0000400A
 _0811E594: .4byte 0x0000400B
 	thumb_func_end BufferLowerWindowFrame
@@ -9428,7 +9428,7 @@ IsEasyChatGroupUnlocked: @ 0x0811F044
 	bl FlagGet
 	b _0811F07C
 	.align 2, 0
-_0811F060: .4byte 0x00000864
+_0811F060: .4byte 0x864
 _0811F064:
 	cmp r1, #0x15
 	beq _0811F078
@@ -9438,7 +9438,7 @@ _0811F06A:
 	bl FlagGet
 	b _0811F07C
 	.align 2, 0
-_0811F074: .4byte 0x00000866
+_0811F074: .4byte 0x866
 _0811F078:
 	bl EasyChatIsNationalPokedexEnabled
 _0811F07C:
@@ -10425,24 +10425,24 @@ _0811F770: .4byte 0x03005AEC
 _0811F774: .4byte 0x00002BB0
 _0811F778: .4byte 0x0000020E
 _0811F77C: .4byte 0x00002BB2
-_0811F780: .4byte 0x00001228
+_0811F780: .4byte 0x1228
 _0811F784: .4byte 0x00002BB4
 _0811F788: .4byte 0x0000020B
 _0811F78C: .4byte 0x0000101F
 _0811F790: .4byte 0x00002BBC
-_0811F794: .4byte 0x00000603
-_0811F798: .4byte 0x00001405
+_0811F794: .4byte 0x603
+_0811F798: .4byte 0x1405
 _0811F79C: .4byte 0x00000C02
 _0811F7A0: .4byte 0x00000E0E
 _0811F7A4: .4byte 0x00002BC4
-_0811F7A8: .4byte 0x00000803
+_0811F7A8: .4byte 0x803
 _0811F7AC: .4byte 0x00002BC6
 _0811F7B0: .4byte 0x00000C01
 _0811F7B4: .4byte 0x0000123C
 _0811F7B8: .4byte 0x00002BCA
 _0811F7BC: .4byte 0x0000FFFF
 _0811F7C0: .4byte 0x00002BCE
-_0811F7C4: .4byte 0x00000607
+_0811F7C4: .4byte 0x607
 _0811F7C8: .4byte 0x00002BD2
 _0811F7CC: .4byte 0x0000121B
 _0811F7D0: .4byte 0x00002BD6
@@ -10601,8 +10601,8 @@ _0811F8F4:
 	bx r0
 	.align 2, 0
 _0811F8FC: .4byte sWordData
-_0811F900: .4byte 0x00000864
-_0811F904: .4byte 0x00000866
+_0811F900: .4byte 0x864
+_0811F904: .4byte 0x866
 	thumb_func_end SetUnlockedEasyChatGroups
 
 	thumb_func_start GetNumUnlockedEasyChatGroups

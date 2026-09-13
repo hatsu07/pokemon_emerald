@@ -100,7 +100,7 @@ _08290FE6:
 _08291060: .4byte IntrSIO32
 _08291064: .4byte sRfuStwiStatus
 _08291068: .4byte REG_RCNT
-_0829106C: .4byte 0x00005003
+_0829106C: .4byte 0x5003
 _08291070: .4byte REG_IME
 _08291074: .4byte REG_IE
 	thumb_func_end STWI_init_all
@@ -223,7 +223,7 @@ _08291154: .4byte sRfuStwiStatus
 _08291158: .4byte REG_TM0CNT
 _0829115C: .4byte REG_TM0CNT_H
 _08291160: .4byte 0x000080A2
-_08291164: .4byte 0x00005003
+_08291164: .4byte 0x5003
 	thumb_func_end AgbRFU_SoftReset
 
 	thumb_func_start STWI_set_MS_mode
@@ -1400,7 +1400,7 @@ _082919A2:
 	bx r1
 	.align 2, 0
 _082919A8: .4byte REG_RCNT
-_082919AC: .4byte 0x00005003
+_082919AC: .4byte 0x5003
 	thumb_func_end STWI_init
 
 	thumb_func_start STWI_start_Command
@@ -1456,7 +1456,7 @@ _08291A10: .4byte REG_SIODATA32
 _08291A14: .4byte REG_IME
 _08291A18: .4byte REG_IE
 _08291A1C: .4byte REG_SIOCNT
-_08291A20: .4byte 0x00005083
+_08291A20: .4byte 0x5083
 	thumb_func_end STWI_start_Command
 
 	thumb_func_start STWI_restart_Command
@@ -1556,5 +1556,5 @@ STWI_reset_ClockCounter: @ 0x08291AA4
 	.align 2, 0
 _08291AD0: .4byte sRfuStwiStatus
 _08291AD4: .4byte REG_SIODATA32
-_08291AD8: .4byte 0x00005003
+_08291AD8: .4byte 0x5003
 	thumb_func_end STWI_reset_ClockCounter

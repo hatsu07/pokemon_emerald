@@ -295,9 +295,9 @@ _08137F56:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137F60: .4byte 0x00004028
-_08137F64: .4byte 0x00004029
-_08137F68: .4byte 0x00004027
+_08137F60: .4byte 0x4028
+_08137F64: .4byte 0x4029
+_08137F68: .4byte 0x4027
 	thumb_func_end RecordCyclingRoadResults
 
 	thumb_func_start GetRecordedCyclingRoadResults
@@ -324,9 +324,9 @@ GetRecordedCyclingRoadResults: @ 0x08137F6C
 	movs r0, #1
 	b _08137FAE
 	.align 2, 0
-_08137FA0: .4byte 0x00004028
-_08137FA4: .4byte 0x00004029
-_08137FA8: .4byte 0x00004027
+_08137FA0: .4byte 0x4028
+_08137FA4: .4byte 0x4029
+_08137FA8: .4byte 0x4027
 _08137FAC:
 	movs r0, #0
 _08137FAE:
@@ -1129,7 +1129,7 @@ _08138566:
 	.align 2, 0
 _08138580: .4byte gFieldSpecialsData_085925B4
 _08138584: .4byte gSpecialVar_0x8004
-_08138588: .4byte 0x00000206
+_08138588: .4byte 0x206
 _0813858C:
 	lsls r1, r4, #2
 	adds r1, r1, r5
@@ -1147,7 +1147,7 @@ _0813859A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081385AC: .4byte 0x00000205
+_081385AC: .4byte 0x205
 	thumb_func_end MauvilleGymSpecial1
 
 	thumb_func_start MauvilleGymSpecial2
@@ -1240,7 +1240,7 @@ _081385D8: .4byte .LMauvilleGymSpecial2_JumpTable
 	ldr r2, _081386C8
 	b _08138790
 	.align 2, 0
-_081386C8: .4byte 0x00000231
+_081386C8: .4byte 0x231
 .LMauvilleGymSpecial2_Case14:
 	movs r2, #0x8e
 	lsls r2, r2, #2
@@ -1249,7 +1249,7 @@ _081386C8: .4byte 0x00000231
 	ldr r2, _081386D8
 	b _08138790
 	.align 2, 0
-_081386D8: .4byte 0x00000239
+_081386D8: .4byte 0x239
 .LMauvilleGymSpecial2_Case22:
 	movs r2, #0x88
 	lsls r2, r2, #2
@@ -1258,7 +1258,7 @@ _081386D8: .4byte 0x00000239
 	ldr r2, _081386E8
 	b _08138790
 	.align 2, 0
-_081386E8: .4byte 0x00000221
+_081386E8: .4byte 0x221
 .LMauvilleGymSpecial2_Case30:
 	ldr r2, _081386F0
 	b _08138790
@@ -1273,12 +1273,12 @@ _081386F8: .4byte 0x00000E29
 	ldr r2, _08138700
 	b _08138790
 	.align 2, 0
-_08138700: .4byte 0x00000232
+_08138700: .4byte 0x232
 .LMauvilleGymSpecial2_Case9:
 	ldr r2, _08138708
 	b _08138790
 	.align 2, 0
-_08138708: .4byte 0x00000233
+_08138708: .4byte 0x233
 .LMauvilleGymSpecial2_Case16:
 	ldr r2, _08138710
 	b _08138790
@@ -1293,12 +1293,12 @@ _08138718: .4byte 0x0000023B
 	ldr r2, _08138720
 	b _08138790
 	.align 2, 0
-_08138720: .4byte 0x00000222
+_08138720: .4byte 0x222
 .LMauvilleGymSpecial2_Case25:
 	ldr r2, _08138728
 	b _08138790
 	.align 2, 0
-_08138728: .4byte 0x00000223
+_08138728: .4byte 0x223
 .LMauvilleGymSpecial2_Case32:
 	ldr r2, _08138730
 	b _08138790
@@ -1383,7 +1383,7 @@ _081387B4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081387BC: .4byte 0x00000251
+_081387BC: .4byte 0x251
 	thumb_func_end MauvilleGymSpecial2
 
 	thumb_func_start MauvilleGymSpecial3
@@ -1421,7 +1421,7 @@ _081387F0:
 	mov pc, r0
 	.align 2, 0
 _081387FC: .4byte gFieldSpecialsData_085925B4
-_08138800: .4byte 0x00000206
+_08138800: .4byte 0x206
 _08138804: .4byte 0xFFFFFDE0
 _08138808: .4byte .LMauvilleGymSpecial3_JumpTable
 .LMauvilleGymSpecial3_JumpTable: @ jump table
@@ -1482,7 +1482,7 @@ _08138808: .4byte .LMauvilleGymSpecial3_JumpTable
 	ldr r2, _081388DC
 	b _08138922
 	.align 2, 0
-_081388DC: .4byte 0x00000231
+_081388DC: .4byte 0x231
 .LMauvilleGymSpecial3_Case8:
 	movs r2, #0x8e
 	lsls r2, r2, #2
@@ -1491,17 +1491,17 @@ _081388DC: .4byte 0x00000231
 	ldr r2, _081388EC
 	b _08138922
 	.align 2, 0
-_081388EC: .4byte 0x00000239
+_081388EC: .4byte 0x239
 .LMauvilleGymSpecial3_Case2:
 	ldr r2, _081388F4
 	b _08138922
 	.align 2, 0
-_081388F4: .4byte 0x00000232
+_081388F4: .4byte 0x232
 .LMauvilleGymSpecial3_Case3:
 	ldr r2, _081388FC
 	b _08138922
 	.align 2, 0
-_081388FC: .4byte 0x00000233
+_081388FC: .4byte 0x233
 .LMauvilleGymSpecial3_Case10:
 	ldr r2, _08138904
 	b _08138922
@@ -1551,7 +1551,7 @@ _0813894A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138950: .4byte 0x00000251
+_08138950: .4byte 0x251
 	thumb_func_end MauvilleGymSpecial3
 
 	thumb_func_start PetalburgGymSpecial1
@@ -2223,7 +2223,7 @@ _08138E28:
 	ldr r3, _08138E30
 	b _08138E56
 	.align 2, 0
-_08138E30: .4byte 0x00000259
+_08138E30: .4byte 0x259
 _08138E34:
 	ldr r0, _08138E40
 	ldrh r0, [r0]
@@ -2359,7 +2359,7 @@ _08138EF2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138F28: .4byte 0x00000259
+_08138F28: .4byte 0x259
 _08138F2C: .4byte 0x03005AEC
 	thumb_func_end PCTurnOffEffect
 
@@ -2823,7 +2823,7 @@ GetSecretBaseNearbyMapName:
 	bx r0
 	.align 2, 0
 _08139290: .4byte gStringVar1
-_08139294: .4byte 0x00004026
+_08139294: .4byte 0x4026
 	thumb_func_end GetSecretBaseNearbyMapName
 
 	thumb_func_start GetBestBattleTowerStreak
@@ -2911,7 +2911,7 @@ FoundAbandonedShipRoom1Key: @ 0x0813931C
 	b _0813933E
 	.align 2, 0
 _08139334: .4byte gSpecialVar_0x8004
-_08139338: .4byte 0x00000213
+_08139338: .4byte 0x213
 _0813933C:
 	movs r0, #0
 _0813933E:
@@ -2957,7 +2957,7 @@ FoundAbandonedShipRoom4Key:
 	b _0813938A
 	.align 2, 0
 _08139380: .4byte gSpecialVar_0x8004
-_08139384: .4byte 0x00000215
+_08139384: .4byte 0x215
 _08139388:
 	movs r0, #0
 _0813938A:
@@ -2980,7 +2980,7 @@ FoundAbandonedShipRoom6Key:
 	b _081393B2
 	.align 2, 0
 _081393A8: .4byte gSpecialVar_0x8004
-_081393AC: .4byte 0x00000216
+_081393AC: .4byte 0x216
 _081393B0:
 	movs r0, #0
 _081393B2:
@@ -3220,7 +3220,7 @@ _0813956A:
 	movs r0, #1
 	b _08139598
 	.align 2, 0
-_08139584: .4byte 0x00004023
+_08139584: .4byte 0x4023
 _08139588: .4byte gPlayerParty
 _0813958C:
 	adds r0, r4, #1
@@ -3894,7 +3894,7 @@ _08139A5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139A64: .4byte 0x00004043
+_08139A64: .4byte 0x4043
 	thumb_func_end SetDepartmentStoreFloorVar
 
 	thumb_func_start GetDeptStoreDefaultFloorChoice
@@ -5652,7 +5652,7 @@ UpdateFrontierGambler: @ 0x0813A7FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A824: .4byte 0x00004030
+_0813A824: .4byte 0x4030
 	thumb_func_end UpdateFrontierGambler
 
 	thumb_func_start ShowFrontierGamblerLookingMessage
@@ -5675,9 +5675,9 @@ ShowFrontierGamblerLookingMessage: @ 0x0813A828
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A850: .4byte 0x00004030
+_0813A850: .4byte 0x4030
 _0813A854: .4byte gBattleFrontierLounge3TextPointerTable
-_0813A858: .4byte 0x00004031
+_0813A858: .4byte 0x4031
 	thumb_func_end ShowFrontierGamblerLookingMessage
 
 	thumb_func_start ShowFrontierGamblerGoMessage
@@ -5696,7 +5696,7 @@ ShowFrontierGamblerGoMessage: @ 0x0813A85C
 	bx r0
 	.align 2, 0
 _0813A878: .4byte gBattleFrontierLounge3TextPointerTable + 0x30
-_0813A87C: .4byte 0x00004031
+_0813A87C: .4byte 0x4031
 	thumb_func_end ShowFrontierGamblerGoMessage
 
 	thumb_func_start FrontierGamblerSetWonOrLost
@@ -5743,9 +5743,9 @@ FrontierGamblerSetWonOrLost: @ 0x0813A880
 	b _0813A8F8
 	.align 2, 0
 _0813A8DC: .4byte 0x000040CE
-_0813A8E0: .4byte 0x00004031
+_0813A8E0: .4byte 0x4031
 _0813A8E4: .4byte 0x000040CF
-_0813A8E8: .4byte 0x00004033
+_0813A8E8: .4byte 0x4033
 _0813A8EC: .4byte gFieldSpecialsData_08592B60
 _0813A8F0:
 	adds r0, r4, #0
@@ -6705,8 +6705,8 @@ _0813B03C:
 	strh r0, [r1]
 	b _0813B0A8
 	.align 2, 0
-_0813B084: .4byte 0x00004035
-_0813B088: .4byte 0x00004034
+_0813B084: .4byte 0x4035
+_0813B088: .4byte 0x4034
 _0813B08C: .4byte gFieldSpecialsData_08592E52
 _0813B090: .4byte gSpecialVar_Result
 _0813B094:
@@ -6748,7 +6748,7 @@ _0813B0DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B0E4: .4byte 0x00004035
+_0813B0E4: .4byte 0x4035
 _0813B0E8: .4byte gSpecialVar_Result
 	thumb_func_end Task_DeoxysRockInteraction
 
@@ -6879,7 +6879,7 @@ IncrementBirthIslandRockStepCount: @ 0x0813B1BC
 	bl VarSet
 	b _0813B200
 	.align 2, 0
-_0813B1EC: .4byte 0x00004034
+_0813B1EC: .4byte 0x4034
 _0813B1F0: .4byte 0x03005AEC
 _0813B1F4: .4byte 0x00003A1A
 _0813B1F8:
@@ -6914,7 +6914,7 @@ SetDeoxysRockPalette: @ 0x0813B208
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B234: .4byte 0x00004035
+_0813B234: .4byte 0x4035
 _0813B238: .4byte gFieldSpecialsData_08592CDC
 	thumb_func_end SetDeoxysRockPalette
 
@@ -6961,7 +6961,7 @@ ShouldShowBoxWasFullMessage: @ 0x0813B254
 	b _0813B292
 	.align 2, 0
 _0813B288: .4byte 0x000008D7
-_0813B28C: .4byte 0x00004036
+_0813B28C: .4byte 0x4036
 _0813B290:
 	movs r0, #0
 _0813B292:
@@ -7011,7 +7011,7 @@ _0813B2DE:
 	lsrs r0, r0, #0x18
 	b _0813B314
 	.align 2, 0
-_0813B2F0: .4byte 0x00004036
+_0813B2F0: .4byte 0x4036
 _0813B2F4: .4byte 0x000008D7
 _0813B2F8:
 	adds r5, #1
@@ -7065,9 +7065,9 @@ CreateUnusualWeatherEvent: @ 0x0813B31C
 	bl VarSet
 	b _0813B3A2
 	.align 2, 0
-_0813B35C: .4byte 0x00004038
+_0813B35C: .4byte 0x4038
 _0813B360: .4byte 0x000001BF
-_0813B364: .4byte 0x00004037
+_0813B364: .4byte 0x4037
 _0813B368:
 	movs r0, #1
 	ands r4, r0
@@ -7084,7 +7084,7 @@ _0813B378:
 	bl VarSet
 	b _0813B3A2
 	.align 2, 0
-_0813B388: .4byte 0x00004037
+_0813B388: .4byte 0x4037
 _0813B38C:
 	bl Random
 	lsls r0, r0, #0x10
@@ -7100,7 +7100,7 @@ _0813B3A2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813B3A8: .4byte 0x00004037
+_0813B3A8: .4byte 0x4037
 	thumb_func_end CreateUnusualWeatherEvent
 
 	thumb_func_start GetUnusualWeatherMapNameAndType
@@ -7123,7 +7123,7 @@ GetUnusualWeatherMapNameAndType: @ 0x0813B3AC
 	movs r0, #1
 	b _0813B3E2
 	.align 2, 0
-_0813B3D4: .4byte 0x00004037
+_0813B3D4: .4byte 0x4037
 _0813B3D8: .4byte gStringVar1
 _0813B3DC: .4byte gFieldSpecialsData_08592E5C
 _0813B3E0:
@@ -7173,11 +7173,11 @@ UnusualWeatherHasExpired: @ 0x0813B3E8
 	movs r1, #1
 	b _0813B4B0
 	.align 2, 0
-_0813B438: .4byte 0x00004038
-_0813B43C: .4byte 0x00004037
+_0813B438: .4byte 0x4038
+_0813B43C: .4byte 0x4037
 _0813B440: .4byte 0x000003E7
 _0813B444: .4byte 0x03005AEC
-_0813B448: .4byte 0x00004039
+_0813B448: .4byte 0x4039
 _0813B44C:
 	ldr r0, _0813B474
 	ldr r2, [r0]
@@ -7202,7 +7202,7 @@ _0813B46E:
 	b _0813B4B0
 	.align 2, 0
 _0813B474: .4byte 0x03005AEC
-_0813B478: .4byte 0x00004039
+_0813B478: .4byte 0x4039
 _0813B47C:
 	ldr r3, [r3]
 	movs r2, #5
@@ -7226,7 +7226,7 @@ _0813B4A0:
 	movs r1, #0
 	b _0813B4B0
 	.align 2, 0
-_0813B4A8: .4byte 0x00004037
+_0813B4A8: .4byte 0x4037
 _0813B4AC:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -7867,7 +7867,7 @@ _0813B986:
 	.align 2, 0
 _0813B994: .4byte 0x03005B68
 _0813B998: .4byte 0x03005AEC
-_0813B99C: .4byte 0x00000201
+_0813B99C: .4byte 0x201
 	thumb_func_end Task_CloseBattlePikeCurtain
 
 	thumb_func_start GetBattlePyramidHint
@@ -8051,11 +8051,11 @@ _0813BAEE:
 _0813BAF4: .4byte 0x03005AEC
 _0813BAF8: .4byte 0x0000141E
 _0813BAFC: .4byte 0x03005AF0
-_0813BB00: .4byte 0x00000315
-_0813BB04: .4byte 0x00000316
-_0813BB08: .4byte 0x00000317
+_0813BB00: .4byte 0x315
+_0813BB04: .4byte 0x316
+_0813BB08: .4byte 0x317
 _0813BB0C: .4byte 0x000002DA
-_0813BB10: .4byte 0x00004095
+_0813BB10: .4byte 0x4095
 	thumb_func_end UpdateTrainerFanClubGameClear
 
 	thumb_func_start TryGainNewFanFromCounter
@@ -8096,7 +8096,7 @@ TryGainNewFanFromCounter: @ 0x0813BB14
 	strh r1, [r0]
 	b _0813BB90
 	.align 2, 0
-_0813BB60: .4byte 0x00004095
+_0813BB60: .4byte 0x4095
 _0813BB64: .4byte 0x03005AEC
 _0813BB68: .4byte 0x0000141E
 _0813BB6C: .4byte gFieldSpecialsData_08592ECC
@@ -8498,7 +8498,7 @@ _0813BE0C: .4byte .LBufferStreakTrainerText_JumpTable
 	bx r0
 	.align 2, 0
 _0813BE60: .4byte 0x03005AEC
-_0813BE64: .4byte 0x00003150
+_0813BE64: .4byte 0x3150
 	thumb_func_end BufferStreakTrainerText
 
 	thumb_func_start BufferFanClubTrainerName_
@@ -8608,7 +8608,7 @@ UpdateTrainerFansAfterLinkBattle: @ 0x0813BF34
 	bl PlayerGainRandomTrainerFan
 	b _0813BF64
 	.align 2, 0
-_0813BF58: .4byte 0x00004095
+_0813BF58: .4byte 0x4095
 _0813BF5C: .4byte gBattleOutcome
 _0813BF60:
 	bl PlayerLoseRandomTrainerFan

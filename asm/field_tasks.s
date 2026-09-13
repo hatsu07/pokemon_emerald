@@ -809,7 +809,7 @@ _0809D75A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809D760: .4byte 0x00000257
+_0809D760: .4byte 0x257
 	thumb_func_end SetLoweredForetreeBridgeMetatile
 
 	thumb_func_start SetNormalFortreeBridgeMetatile
@@ -861,7 +861,7 @@ _0809D7BE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809D7C4: .4byte 0x00000256
+_0809D7C4: .4byte 0x256
 	thumb_func_end SetNormalFortreeBridgeMetatile
 
 	thumb_func_start FortreeBridgePerStepCallback
@@ -1377,7 +1377,7 @@ _0809DB72:
 	movs r0, #2
 	b _0809DBD0
 	.align 2, 0
-_0809DBB4: .4byte 0x00004022
+_0809DBB4: .4byte 0x4022
 _0809DBB8:
 	adds r0, r4, #0
 	bl MetatileBehavior_IsCrackedIce
@@ -1481,7 +1481,7 @@ _0809DC7E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809DC88: .4byte 0x00000206
+_0809DC88: .4byte 0x206
 	thumb_func_end SootopolisGymIcePerStepCallback
 
 	thumb_func_start AshGrassPerStepCallback
@@ -1551,7 +1551,7 @@ _0809DCC6:
 	.align 2, 0
 _0809DD10: .4byte 0x03005B68
 _0809DD14: .4byte 0x0000020A
-_0809DD18: .4byte 0x00000212
+_0809DD18: .4byte 0x212
 _0809DD1C:
 	mov r0, sp
 	movs r3, #0
@@ -1584,8 +1584,8 @@ _0809DD52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809DD5C: .4byte 0x00000206
-_0809DD60: .4byte 0x00004048
+_0809DD5C: .4byte 0x206
+_0809DD60: .4byte 0x4048
 _0809DD64: .4byte 0x0000270E
 	thumb_func_end AshGrassPerStepCallback
 
@@ -1616,7 +1616,7 @@ _0809DD84:
 	bx r0
 	.align 2, 0
 _0809DD9C: .4byte 0x0000022F
-_0809DDA0: .4byte 0x00000237
+_0809DDA0: .4byte 0x237
 	thumb_func_end SetCrackedFloorHoleMetatile
 
 	thumb_func_start CrackedFloorPerStepCallback
@@ -1734,7 +1734,7 @@ _0809DE72:
 	b _0809DEAA
 	.align 2, 0
 _0809DE8C: .4byte 0x03005B68
-_0809DE90: .4byte 0x00004022
+_0809DE90: .4byte 0x4022
 _0809DE94:
 	movs r2, #0xe
 	ldrsh r0, [r5, r2]

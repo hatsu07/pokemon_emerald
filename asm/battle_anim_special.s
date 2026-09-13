@@ -1958,7 +1958,7 @@ _08171206:
 	beq _0817121E
 	b _08171236
 	.align 2, 0
-_08171214: .4byte 0x00000101
+_08171214: .4byte 0x101
 _08171218:
 	cmp r0, #3
 	beq _0817122E
@@ -2521,7 +2521,7 @@ _0817163E:
 	b _081716A0
 	.align 2, 0
 _0817165C: .4byte gDoingBattleAnim
-_08171660: .4byte 0x00000213
+_08171660: .4byte 0x213
 _08171664:
 	ldr r0, _081716AC
 	cmp r1, r0
@@ -3269,7 +3269,7 @@ _08171C22:
 	bx r0
 	.align 2, 0
 _08171C28: .4byte gMain
-_08171C2C: .4byte 0x00000439
+_08171C2C: .4byte 0x439
 _08171C30: .4byte gBattleSpritesDataPtr
 	thumb_func_end IncrBallParticleCount
 
@@ -3390,7 +3390,7 @@ _08171D18: .4byte gSprites
 _08171D1C: .4byte gBattleAnimSpecialData_085C6270
 _08171D20: .4byte PokeBallOpenParticleAnimation_Step1
 _08171D24: .4byte gMain
-_08171D28: .4byte 0x00000439
+_08171D28: .4byte 0x439
 _08171D2C:
 	mov r4, r8
 	lsls r0, r4, #2
@@ -3588,7 +3588,7 @@ _08171E98: .4byte gBattleAnimSpecialData_085C6270
 _08171E9C: .4byte gSprites_Callback
 _08171EA0: .4byte FanOutBallOpenParticles_Step1
 _08171EA4: .4byte gMain
-_08171EA8: .4byte 0x00000439
+_08171EA8: .4byte 0x439
 	thumb_func_end TimerBallOpenParticleAnimation
 
 	thumb_func_start DiveBallOpenParticleAnimation
@@ -3714,7 +3714,7 @@ _08171F9C: .4byte gBattleAnimSpecialData_085C6270
 _08171FA0: .4byte gSprites_Callback
 _08171FA4: .4byte FanOutBallOpenParticles_Step1
 _08171FA8: .4byte gMain
-_08171FAC: .4byte 0x00000439
+_08171FAC: .4byte 0x439
 	thumb_func_end DiveBallOpenParticleAnimation
 
 	thumb_func_start SafariBallOpenParticleAnimation
@@ -3838,7 +3838,7 @@ _0817209C: .4byte gBattleAnimSpecialData_085C62AC
 _081720A0: .4byte gSprites_Callback
 _081720A4: .4byte FanOutBallOpenParticles_Step1
 _081720A8: .4byte gMain
-_081720AC: .4byte 0x00000439
+_081720AC: .4byte 0x439
 	thumb_func_end SafariBallOpenParticleAnimation
 
 	thumb_func_start UltraBallOpenParticleAnimation
@@ -3966,7 +3966,7 @@ _081721A4: .4byte gBattleAnimSpecialData_085C6270
 _081721A8: .4byte gSprites_Callback
 _081721AC: .4byte FanOutBallOpenParticles_Step1
 _081721B0: .4byte gMain
-_081721B4: .4byte 0x00000439
+_081721B4: .4byte 0x439
 	thumb_func_end UltraBallOpenParticleAnimation
 
 	thumb_func_start GreatBallOpenParticleAnimation
@@ -4117,7 +4117,7 @@ _081722D8: .4byte gSprites_Callback
 _081722DC: .4byte FanOutBallOpenParticles_Step1
 _081722E0: .4byte 0x03005B60
 _081722E4: .4byte gMain
-_081722E8: .4byte 0x00000439
+_081722E8: .4byte 0x439
 	thumb_func_end GreatBallOpenParticleAnimation
 
 	thumb_func_start FanOutBallOpenParticles_Step1
@@ -4285,7 +4285,7 @@ _0817242C: .4byte gBattleAnimSpecialData_085C62AC
 _08172430: .4byte gSprites_Callback
 _08172434: .4byte RepeatBallOpenParticleAnimation_Step1
 _08172438: .4byte gMain
-_0817243C: .4byte 0x00000439
+_0817243C: .4byte 0x439
 	thumb_func_end RepeatBallOpenParticleAnimation
 
 	thumb_func_start RepeatBallOpenParticleAnimation_Step1
@@ -4480,7 +4480,7 @@ _081725A8:
 	bx r0
 	.align 2, 0
 _081725C0: .4byte gMain
-_081725C4: .4byte 0x00000439
+_081725C4: .4byte 0x439
 _081725C8: .4byte gSprites
 	thumb_func_end MasterBallOpenParticleAnimation
 
@@ -4600,7 +4600,7 @@ _081726B0: .4byte gBattleAnimSpecialData_085C62AC
 _081726B4: .4byte gSprites_Callback
 _081726B8: .4byte PremierBallOpenParticleAnimation_Step1
 _081726BC: .4byte gMain
-_081726C0: .4byte 0x00000439
+_081726C0: .4byte 0x439
 	thumb_func_end PremierBallOpenParticleAnimation
 
 	thumb_func_start PremierBallOpenParticleAnimation_Step1
@@ -4675,7 +4675,7 @@ DestroyBallOpenAnimationParticle:
 	b _081727C6
 	.align 2, 0
 _0817274C: .4byte gMain
-_08172750: .4byte 0x00000439
+_08172750: .4byte 0x439
 _08172754:
 	ldr r2, _08172770
 	ldr r0, [r2]

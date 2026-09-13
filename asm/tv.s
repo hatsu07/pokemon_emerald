@@ -220,7 +220,7 @@ _080ECC0A:
 	bl SetTVMetatilesOnMap
 	b _080ECC5E
 	.align 2, 0
-_080ECC18: .4byte 0x00000891
+_080ECC18: .4byte 0x891
 _080ECC1C: .4byte 0x03005AEC
 _080ECC20:
 	ldr r0, _080ECC64
@@ -254,8 +254,8 @@ _080ECC5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ECC64: .4byte 0x00000892
-_080ECC68: .4byte 0x00000891
+_080ECC64: .4byte 0x892
+_080ECC68: .4byte 0x891
 	thumb_func_end UpdateTVScreensOnMap
 
 	thumb_func_start SetTVMetatilesOnMap
@@ -2522,7 +2522,7 @@ _080EDE3A:
 _080EDE40: .4byte 0x03005AEC
 _080EDE44: .4byte 0x00003C1A
 _080EDE48: .4byte 0x0000371A
-_080EDE4C: .4byte 0x00005555
+_080EDE4C: .4byte 0x5555
 _080EDE50: .4byte 0x000027CC
 _080EDE54: .4byte 0x03005E20
 _080EDE58: .4byte gMartPurchaseHistory
@@ -3085,10 +3085,10 @@ _080EE304:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EE30C: .4byte 0x00000864
+_080EE30C: .4byte 0x864
 _080EE310: .4byte 0x03005AEC
 _080EE314: .4byte 0x000027CC
-_080EE318: .4byte 0x00000147
+_080EE318: .4byte 0x147
 _080EE31C: .4byte 0x03005E20
 _080EE320: .4byte gMassOutbreakTemplates
 _080EE324: .4byte gGameLanguage
@@ -3569,7 +3569,7 @@ _080EE6BC:
 _080EE6D8: .4byte 0x03005AEC
 _080EE6DC: .4byte 0x000027CC
 _080EE6E0: .4byte 0x03005E20
-_080EE6E4: .4byte 0x00000867
+_080EE6E4: .4byte 0x867
 _080EE6E8: .4byte 0x0000086E
 _080EE6EC:
 	movs r0, #1
@@ -5113,7 +5113,7 @@ _080EF314: .4byte 0x03005AEC
 _080EF318: .4byte 0x000027CC
 _080EF31C: .4byte 0x03005E20
 _080EF320: .4byte gSpecialVar_Result
-_080EF324: .4byte 0x00003150
+_080EF324: .4byte 0x3150
 _080EF328:
 	movs r0, #1
 _080EF32A:
@@ -5500,7 +5500,7 @@ _080EF65C: .4byte 0x000040ED
 _080EF660: .4byte 0x000040EE
 _080EF664: .4byte 0x000040EF
 _080EF668: .4byte gGameLanguage
-_080EF66C: .4byte 0x00004054
+_080EF66C: .4byte 0x4054
 _080EF670: .4byte 0x00001AA9
 _080EF674:
 	adds r0, r6, #0
@@ -5845,7 +5845,7 @@ _080EF910:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EF918: .4byte 0x00000864
+_080EF918: .4byte 0x864
 _080EF91C: .4byte 0x03005AEC
 _080EF920: .4byte 0x00002B50
 _080EF924: .4byte 0x03005E20
@@ -6339,7 +6339,7 @@ _080EFC9A:
 	bx r0
 	.align 2, 0
 _080EFCB4: .4byte 0x00002B51
-_080EFCB8: .4byte 0x00000864
+_080EFCB8: .4byte 0x864
 _080EFCBC: .4byte 0x00002B52
 	thumb_func_end UpdatePokeNewsCountdown
 
@@ -6587,7 +6587,7 @@ _080EFEA4:
 	movs r0, #4
 	b _080EFF0A
 	.align 2, 0
-_080EFEB4: .4byte 0x00002710
+_080EFEB4: .4byte 0x2710
 _080EFEB8:
 	ldr r1, _080EFEC8
 	adds r0, r4, #0
@@ -6617,7 +6617,7 @@ _080EFEE0:
 	movs r0, #7
 	b _080EFF0A
 	.align 2, 0
-_080EFEF0: .4byte 0x00989680
+_080EFEF0: .4byte 0x989680
 _080EFEF4:
 	ldr r1, _080EFF04
 	adds r0, r4, #0
@@ -8334,7 +8334,7 @@ _080F0BA4: .4byte 0x03005AEC
 _080F0BA8: .4byte 0x03005AF0
 _080F0BAC: .4byte gStringVar1
 _080F0BB0: .4byte gText_TVParentMom
-_080F0BB4: .4byte 0x00004003
+_080F0BB4: .4byte 0x4003
 _080F0BB8:
 	movs r0, #5
 	ldrsb r0, [r1, r0]
@@ -8382,7 +8382,7 @@ _080F0C0E:
 	.align 2, 0
 _080F0C18: .4byte gStringVar1
 _080F0C1C: .4byte gText_TVParentMom
-_080F0C20: .4byte 0x00004003
+_080F0C20: .4byte 0x4003
 _080F0C24:
 	ldr r0, _080F0C30
 	ldr r1, _080F0C34
@@ -8444,7 +8444,7 @@ HideBattleTowerReporter: @ 0x080F0C84
 	.align 2, 0
 _080F0CA8: .4byte 0x000040BC
 _080F0CAC: .4byte 0x03005AEC
-_080F0CB0: .4byte 0x00000396
+_080F0CB0: .4byte 0x396
 	thumb_func_end HideBattleTowerReporter
 
 	thumb_func_start ReceiveTvShowsData
@@ -9688,7 +9688,7 @@ _080F167E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F1684: .4byte 0x00000864
+_080F1684: .4byte 0x864
 _080F1688: .4byte 0x000027CD
 _080F168C: .4byte 0x03005AEC
 _080F1690: .4byte 0x000027CC
@@ -10186,7 +10186,7 @@ _080F1A2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F1A34: .4byte 0x00000864
+_080F1A34: .4byte 0x864
 _080F1A38: .4byte 0x03005AEC
 _080F1A3C: .4byte 0x00002B51
 	thumb_func_end TVShowGetFlagCount
@@ -14775,7 +14775,7 @@ _080F42EE:
 	strb r0, [r2]
 	b _080F4456
 	.align 2, 0
-_080F4304: .4byte 0x00000117
+_080F4304: .4byte 0x117
 _080F4308:
 	movs r0, #9
 	strb r0, [r2]
@@ -15163,7 +15163,7 @@ _080F462A:
 	b _080F46C2
 	.align 2, 0
 _080F4654: .4byte gStringVar1
-_080F4658: .4byte 0x00000117
+_080F4658: .4byte 0x117
 _080F465C:
 	ldr r1, _080F4664
 	movs r0, #1

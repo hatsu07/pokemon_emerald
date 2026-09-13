@@ -2504,7 +2504,7 @@ _0803083C: .4byte 0x03005B60
 _08030840: .4byte 0x03000DD0
 _08030844: .4byte gSprites
 _08030848: .4byte 0x0000FFFF
-_0803084C: .4byte 0x00000127
+_0803084C: .4byte 0x127
 _08030850: .4byte Task_NewGameBirchSpeechSub_WaitForLotad
 	thumb_func_end Task_NewGameBirchSpeechSub_InitPokeBall
 
@@ -4261,7 +4261,7 @@ NewGameBirchSpeech_CreateLotadSprite:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08031664: .4byte 0x00000127
+_08031664: .4byte 0x127
 _08031668: .4byte 0x0000FFFF
 	thumb_func_end NewGameBirchSpeech_CreateLotadSprite
 
@@ -5084,7 +5084,7 @@ MainMenu_FormatSavegamePokedex: @ 0x08031CB0
 	bl GetNationalPokedexCount
 	b _08031CDE
 	.align 2, 0
-_08031CD4: .4byte 0x00000861
+_08031CD4: .4byte 0x861
 _08031CD8:
 	movs r0, #1
 	bl GetHoennPokedexCount
@@ -5168,7 +5168,7 @@ _08031D44:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08031D84: .4byte 0x00000867
+_08031D84: .4byte 0x867
 _08031D88: .4byte 0x0000086E
 _08031D8C: .4byte gStringVar1
 _08031D90: .4byte gStringVar4

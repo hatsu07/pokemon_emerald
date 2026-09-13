@@ -50,7 +50,7 @@ ResetVramOamAndBgCntRegs: @ 0x08121D90
 	.align 2, 0
 _08121DF4: .4byte 0x0100C000
 _08121DF8: .4byte PLTT + 0x100
-_08121DFC: .4byte 0x01000200
+_08121DFC: .4byte 0x1000200
 	thumb_func_end ResetVramOamAndBgCntRegs
 
 	thumb_func_start ResetAllBgsCoordinates
@@ -526,7 +526,7 @@ _08122172:
 	b _08122182
 	.align 2, 0
 _08122178: .4byte 0x03005AEC
-_0812217C: .4byte 0x00001919
+_0812217C: .4byte 0x1919
 _08122180:
 	movs r0, #1
 _08122182:

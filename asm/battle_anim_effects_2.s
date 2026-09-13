@@ -4245,7 +4245,7 @@ _08105D5E:
 	bx r0
 	.align 2, 0
 _08105D78: .4byte 0x000027DB
-_08105D7C: .4byte 0x01010000
+_08105D7C: .4byte 0x1010000
 _08105D80: .4byte gBattleAnimArgs
 _08105D84: .4byte AnimSpriteOnMonPos
 	thumb_func_end AnimUproarRing
@@ -5333,7 +5333,7 @@ _08106550:
 	bx r0
 	.align 2, 0
 _081065A0: .4byte 0x000027DE
-_081065A4: .4byte 0x00002710
+_081065A4: .4byte 0x2710
 _081065A8: .4byte gMonSpritesGfxPtr
 _081065AC: .4byte gBattleAnimSpritePal_MusicNotes2
 	thumb_func_end AnimTask_LoadMusicNotesPals

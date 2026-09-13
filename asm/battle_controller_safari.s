@@ -355,7 +355,7 @@ _0815954A:
 	.align 2, 0
 _08159550: .4byte gPaletteFade
 _08159554: .4byte gMain
-_08159558: .4byte 0x00000439
+_08159558: .4byte 0x439
 _0815955C: .4byte 0x03005A60
 	thumb_func_end SafariSetBattleEndCallbacks
 

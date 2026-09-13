@@ -831,7 +831,7 @@ _080E18C6:
 	bl AddTextPrinterParameterized
 	b _080E1966
 	.align 2, 0
-_080E1924: .4byte 0x00000864
+_080E1924: .4byte 0x864
 _080E1928: .4byte gEasyChatWord_HallOfFame_Copy_Menus
 _080E192C: .4byte gText_LogOff
 _080E1930:
@@ -1257,10 +1257,10 @@ _080E1C7C:
 	.align 2, 0
 _080E1C94: .4byte sScriptMenuWork1
 _080E1C98: .4byte gSpecialVar_0x8004
-_080E1C9C: .4byte 0x00000113
+_080E1C9C: .4byte 0x113
 _080E1CA0: .4byte 0x000008B3
 _080E1CA4: .4byte 0x000001DB
-_080E1CA8: .4byte 0x00000173
+_080E1CA8: .4byte 0x173
 _080E1CAC: .4byte 0x000008D5
 _080E1CB0: .4byte 0x000001AF
 _080E1CB4: .4byte 0x000008D6

@@ -1116,7 +1116,7 @@ ScrSpecial_SetMauvilleOldManEventObjGfx: @ 0x08120E18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08120E28: .4byte 0x00004010
+_08120E28: .4byte 0x4010
 	thumb_func_end ScrSpecial_SetMauvilleOldManEventObjGfx
 
 	thumb_func_start StorytellerDisplayStory

@@ -33,7 +33,7 @@ CreatePokenavList: @ 0x081C797C
 	b _081C79C6
 	.align 2, 0
 _081C79B8: .4byte 0x000008A4
-_081C79BC: .4byte 0x00000888
+_081C79BC: .4byte 0x888
 _081C79C0: .4byte LoopedTask_CreatePokenavList
 _081C79C4:
 	movs r0, #0
@@ -114,7 +114,7 @@ _081C7A20: .4byte .LLoopedTask_CreatePokenavList_JumpTable
 	movs r0, #0
 	b _081C7A80
 	.align 2, 0
-_081C7A5C: .4byte 0x00000888
+_081C7A5C: .4byte 0x888
 .LLoopedTask_CreatePokenavList_Case3:
 	bl IsPrintListItemsTaskActive
 	cmp r0, #0
@@ -138,7 +138,7 @@ _081C7A80:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C7A88: .4byte 0x00000888
+_081C7A88: .4byte 0x888
 	thumb_func_end LoopedTask_CreatePokenavList
 
 	thumb_func_start InitPokenavListBg
@@ -392,7 +392,7 @@ ShouldShowUpArrow: @ 0x081C7C4C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C7C64: .4byte 0x00000888
+_081C7C64: .4byte 0x888
 	thumb_func_end ShouldShowUpArrow
 
 	thumb_func_start ShouldShowDownArrow
@@ -415,7 +415,7 @@ _081C7C84:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C7C8C: .4byte 0x00000888
+_081C7C8C: .4byte 0x888
 	thumb_func_end ShouldShowDownArrow
 
 	thumb_func_start MatchCall_MoveWindow
@@ -448,7 +448,7 @@ _081C7CB2:
 	bl PrintListItems
 	b _081C7CF6
 	.align 2, 0
-_081C7CC8: .4byte 0x00000888
+_081C7CC8: .4byte 0x888
 _081C7CCC:
 	cmp r4, #0
 	beq _081C7CF6
@@ -619,7 +619,7 @@ GetMatchCallWindowStruct: @ 0x081C7DEC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C7DFC: .4byte 0x00000888
+_081C7DFC: .4byte 0x888
 	thumb_func_end GetMatchCallWindowStruct
 
 	thumb_func_start MatchCall_MoveCursorUp
@@ -850,7 +850,7 @@ PrintCheckPageInfo: @ 0x081C7F54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7F8C: .4byte 0x00000888
+_081C7F8C: .4byte 0x888
 _081C7F90: .4byte 0x0000089C
 _081C7F94: .4byte LoopedTask_PrintCheckPageInfo
 	thumb_func_end PrintCheckPageInfo
@@ -919,7 +919,7 @@ PokenavList_DrawCurrentItemIcon: @ 0x081C7FE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C8014: .4byte 0x00000888
+_081C8014: .4byte 0x888
 	thumb_func_end PokenavList_DrawCurrentItemIcon
 
 	thumb_func_start LoopedTask_EraseListForCheckPage
@@ -1076,7 +1076,7 @@ _081C8128: .4byte .LLoopedTask_PrintCheckPageInfo_JumpTable
 	bl PrintCheckPageTrainerName
 	b _081C81C8
 	.align 2, 0
-_081C8158: .4byte 0x00000888
+_081C8158: .4byte 0x888
 .LLoopedTask_PrintCheckPageInfo_Case1:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1090,7 +1090,7 @@ _081C8158: .4byte 0x00000888
 	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
-_081C8174: .4byte 0x00000888
+_081C8174: .4byte 0x888
 .LLoopedTask_PrintCheckPageInfo_Case3:
 	adds r0, r4, #0
 	movs r1, #1
@@ -1104,7 +1104,7 @@ _081C8174: .4byte 0x00000888
 	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
-_081C8190: .4byte 0x00000888
+_081C8190: .4byte 0x888
 .LLoopedTask_PrintCheckPageInfo_Case5:
 	adds r0, r4, #0
 	movs r1, #2
@@ -1118,7 +1118,7 @@ _081C8190: .4byte 0x00000888
 	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
-_081C81AC: .4byte 0x00000888
+_081C81AC: .4byte 0x888
 .LLoopedTask_PrintCheckPageInfo_Case7:
 	ldr r1, _081C81C0
 	adds r0, r4, r1
@@ -1127,7 +1127,7 @@ _081C81AC: .4byte 0x00000888
 	bl PrintMatchCallFlavorText
 	b _081C81C8
 	.align 2, 0
-_081C81C0: .4byte 0x00000888
+_081C81C0: .4byte 0x888
 _081C81C4:
 	movs r0, #4
 	b _081C81CA
@@ -1164,7 +1164,7 @@ _081C81F4:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C8200: .4byte 0x00000888
+_081C8200: .4byte 0x888
 _081C8204: .4byte .LLoopedTask_ReshowListFromCheckPage_JumpTable
 .LLoopedTask_ReshowListFromCheckPage_JumpTable: @ jump table
 	.4byte .LLoopedTask_ReshowListFromCheckPage_Case0 @ case 0

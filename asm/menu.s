@@ -536,10 +536,10 @@ _0819716C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081971D0: .4byte 0x00000215
-_081971D4: .4byte 0x00000216
-_081971D8: .4byte 0x00000217
-_081971DC: .4byte 0x00000219
+_081971D0: .4byte 0x215
+_081971D4: .4byte 0x216
+_081971D8: .4byte 0x217
+_081971DC: .4byte 0x219
 _081971E0: .4byte 0x0000021A
 _081971E4: .4byte 0x0000021B
 	thumb_func_end WindowFunc_DrawStandardFrame
@@ -944,15 +944,15 @@ WindowFunc_DrawDialogueFrame: @ 0x081971E8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197544: .4byte 0x00000201
-_08197548: .4byte 0x00000202
-_0819754C: .4byte 0x00000203
-_08197550: .4byte 0x00000205
-_08197554: .4byte 0x00000206
-_08197558: .4byte 0x00000207
+_08197544: .4byte 0x201
+_08197548: .4byte 0x202
+_0819754C: .4byte 0x203
+_08197550: .4byte 0x205
+_08197554: .4byte 0x206
+_08197558: .4byte 0x207
 _0819755C: .4byte 0x0000020D
 _08197560: .4byte 0x0000020B
-_08197564: .4byte 0x00000209
+_08197564: .4byte 0x209
 _08197568: .4byte 0x0000060B
 _0819756C: .4byte 0x0000020A
 _08197570: .4byte 0x00000A07
@@ -2061,15 +2061,15 @@ WindowFunc_DrawDialogFrameWithCustomTileAndPalette: @ 0x081979BC
 _08197DD0: .4byte sMenuTileNum
 _08197DD4: .4byte sMenuPaletteNum
 _08197DD8: .4byte 0x0000040B
-_08197DDC: .4byte 0x00000807
+_08197DDC: .4byte 0x807
 _08197DE0: .4byte 0x0000080D
 _08197DE4: .4byte 0x0000080B
-_08197DE8: .4byte 0x00000809
+_08197DE8: .4byte 0x809
 _08197DEC: .4byte 0x00000C0B
 _08197DF0: .4byte 0x0000080A
-_08197DF4: .4byte 0x00000801
-_08197DF8: .4byte 0x00000802
-_08197DFC: .4byte 0x00000803
+_08197DF4: .4byte 0x801
+_08197DF8: .4byte 0x802
+_08197DFC: .4byte 0x803
 _08197E00:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -2155,9 +2155,9 @@ _08197E00:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197EB0: .4byte 0x00000804
-_08197EB4: .4byte 0x00000805
-_08197EB8: .4byte 0x00000806
+_08197EB0: .4byte 0x804
+_08197EB4: .4byte 0x805
+_08197EB8: .4byte 0x806
 	thumb_func_end WindowFunc_DrawDialogFrameWithCustomTileAndPalette
 
 	thumb_func_start ClearDialogWindowAndFrameToTransparent
@@ -6735,7 +6735,7 @@ _0819A0DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819A0E4: .4byte 0x00000867
+_0819A0E4: .4byte 0x867
 _0819A0E8: .4byte 0x0000086E
 	thumb_func_end BufferSaveMenuText
 

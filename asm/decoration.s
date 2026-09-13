@@ -53,7 +53,7 @@ _081269A8: .4byte 0x03005AEC
 _081269AC: .4byte 0x00001AAE
 _081269B0: .4byte 0x00001ABE
 _081269B4: .4byte 0x0000271C
-_081269B8: .4byte 0x00002728
+_081269B8: .4byte 0x2728
 	thumb_func_end InitDecorationContextItems
 
 	thumb_func_start AddDecorationWindow
@@ -241,7 +241,7 @@ DoPlayerRoomDecorationMenu: @ 0x08126AF4
 _08126B30: .4byte sDecorationContext
 _08126B34: .4byte 0x03005AEC
 _08126B38: .4byte 0x0000271C
-_08126B3C: .4byte 0x00002728
+_08126B3C: .4byte 0x2728
 _08126B40: .4byte 0x03005B60
 _08126B44: .4byte HandleDecorationActionsMenuInput
 	thumb_func_end DoPlayerRoomDecorationMenu
@@ -5009,7 +5009,7 @@ ClearPlaceDecorationGraphicsDataBuffer:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08129044: .4byte 0x01000452
+_08129044: .4byte 0x1000452
 	thumb_func_end ClearPlaceDecorationGraphicsDataBuffer
 
 	thumb_func_start CopyPalette
@@ -5457,7 +5457,7 @@ gpu_pal_decompress_alloc_tag_and_upload:
 	.align 2, 0
 _08129380: .4byte gDecorations
 _08129384: .4byte 0x00000BE5
-_08129388: .4byte 0x00000884
+_08129388: .4byte 0x884
 _0812938C: .4byte gDecorationData_083B8098
 _08129390: .4byte gDecorationData_085821A0
 _08129394: .4byte gDecorationData_08582170
@@ -5690,7 +5690,7 @@ AddDecorationIconObjectFromEventObject: @ 0x081294A4
 	.align 2, 0
 _08129570: .4byte sPlaceDecorationGraphicsDataBuffer
 _08129574: .4byte gDecorations
-_08129578: .4byte 0x00000884
+_08129578: .4byte 0x884
 _0812957C: .4byte gDecorationData_083B8098
 _08129580: .4byte gDecorationData_085821D8
 _08129584: .4byte 0xFFFF0000

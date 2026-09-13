@@ -2912,7 +2912,7 @@ _0817E1BC:
 	.align 2, 0
 _0817E1CC: .4byte gBattlerPartyIndexes
 _0817E1D0: .4byte gBattleMoves
-_0817E1D4: .4byte 0x00000111
+_0817E1D4: .4byte 0x111
 	thumb_func_end BattleTv_SetDataBasedOnMove
 
 	thumb_func_start BattleTv_SetDataBasedOnAnimation
@@ -4782,7 +4782,7 @@ _0817F03C: .4byte gBattlerAttacker
 _0817F040: .4byte gBattleMons
 _0817F044: .4byte gBattlerTarget
 _0817F048: .4byte gCurrentMove
-_0817F04C: .4byte 0x00000137
+_0817F04C: .4byte 0x137
 _0817F050: .4byte gBattleMoves
 _0817F054: .4byte gMoveSelectionCursor
 _0817F058: .4byte gBattleTvMovesExcludedFromDamageCalculation
@@ -4982,7 +4982,7 @@ _0817F1D0:
 _0817F1D8: .4byte gBattleTypeFlags
 _0817F1DC: .4byte gBattleStruct
 _0817F1E0: .4byte 0x0000025B
-_0817F1E4: .4byte 0x00000267
+_0817F1E4: .4byte 0x267
 	thumb_func_end BattleTv_ClearExplosionFaintCause
 
 	thumb_func_start GetBattlerMoveSlotId

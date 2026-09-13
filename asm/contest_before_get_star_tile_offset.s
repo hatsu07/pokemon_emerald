@@ -4418,7 +4418,7 @@ _080D93C8:
 	bl PlayFanfare
 	b _080D9436
 	.align 2, 0
-_080D93DC: .4byte 0x00000187
+_080D93DC: .4byte 0x187
 _080D93E0:
 	mov r1, sb
 	ldr r0, [r1]
@@ -6296,7 +6296,7 @@ _080DA290:
 	lsrs r6, r0, #0x10
 	b _080DA2BA
 	.align 2, 0
-_080DA2A4: .4byte 0x00000101
+_080DA2A4: .4byte 0x101
 _080DA2A8:
 	movs r0, #0x81
 	lsls r0, r0, #1
@@ -6415,7 +6415,7 @@ _080DA36A:
 	beq _080DA3DE
 	b _080DA396
 	.align 2, 0
-_080DA380: .4byte 0x00000864
+_080DA380: .4byte 0x864
 _080DA384: .4byte gLinkContestFlags
 _080DA388: .4byte gContestData_08561028
 _080DA38C: .4byte gContestData_08562828
@@ -7350,12 +7350,12 @@ _080DAAA8:
 	ldr r0, _080DAAAC
 	b _080DAABA
 	.align 2, 0
-_080DAAAC: .4byte 0x00009082
+_080DAAAC: .4byte 0x9082
 _080DAAB0:
 	ldr r0, _080DAAB4
 	b _080DAABA
 	.align 2, 0
-_080DAAB4: .4byte 0x00009088
+_080DAAB4: .4byte 0x9088
 _080DAAB8:
 	ldr r0, _080DAAD0
 _080DAABA:
@@ -7371,7 +7371,7 @@ _080DAABA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DAAD0: .4byte 0x00009086
+_080DAAD0: .4byte 0x9086
 	thumb_func_end GetMoveEffectSymbolTileOffset_JP
 
 	thumb_func_start GetMoveEffectSymbolTileOffset
@@ -7441,7 +7441,7 @@ _080DAB08:
 	b _080DAB6C
 	.align 2, 0
 _080DAB54: .4byte gContestMoves
-_080DAB58: .4byte 0x00004040
+_080DAB58: .4byte 0x4040
 _080DAB5C: .4byte gContestEffects
 _080DAB60:
 	ldrb r0, [r2, #1]
@@ -7485,8 +7485,8 @@ _080DAB72:
 	movs r6, #0
 	b _080DABD0
 	.align 2, 0
-_080DABB4: .4byte 0x00005035
-_080DABB8: .4byte 0x00005012
+_080DABB4: .4byte 0x5035
+_080DABB8: .4byte 0x5012
 _080DABBC: .4byte gContestEffects
 _080DABC0: .4byte gContestMoves
 _080DABC4:
@@ -7541,8 +7541,8 @@ _080DABD6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DAC30: .4byte 0x00005036
-_080DAC34: .4byte 0x00005014
+_080DAC30: .4byte 0x5036
+_080DAC34: .4byte 0x5014
 _080DAC38: .4byte gContestMoveEffectDescriptionTable
 _080DAC3C: .4byte gContestMoves
 _080DAC40: .4byte gText_Slash

@@ -3453,7 +3453,7 @@ _080A74AA:
 	.align 2, 0
 _080A74B0: .4byte 0x03005B60
 _080A74B4: .4byte gSprites
-_080A74B8: .4byte 0x00000101
+_080A74B8: .4byte 0x101
 	thumb_func_end AnimTask_BlendMonInAndOut
 
 	thumb_func_start AnimTask_BlendMonInAndOutSetup
@@ -3592,7 +3592,7 @@ _080A75B6:
 	bx r0
 	.align 2, 0
 _080A75BC: .4byte 0x03005B60
-_080A75C0: .4byte 0x00000101
+_080A75C0: .4byte 0x101
 	thumb_func_end AnimTask_BlendPalInAndOutByTag
 
 	thumb_func_start PrepareAffineAnimInTaskData
@@ -3920,7 +3920,7 @@ _080A780A:
 	.align 2, 0
 _080A7828: .4byte gSprites
 _080A782C: .4byte gBattlerSpriteIds
-_080A7830: .4byte 0x00000181
+_080A7830: .4byte 0x181
 _080A7834: .4byte gBattleMonForms
 _080A7838: .4byte gContestResources
 _080A783C: .4byte gMonBackPicCoords

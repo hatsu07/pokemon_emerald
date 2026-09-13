@@ -193,7 +193,7 @@ _080C1E48: .4byte 0x00000EE4
 	ldr r1, [r4]
 	b _080C1F04
 	.align 2, 0
-_080C1E5C: .4byte 0x00000584
+_080C1E5C: .4byte 0x584
 .LTask_TrainerCard_Case6:
 	bl DrawStarsAndBadgesOnCard
 	b _080C1F00
@@ -313,7 +313,7 @@ _080C1F36:
 	b _080C20F6
 	.align 2, 0
 _080C1F58: .4byte 0x030031C4
-_080C1F5C: .4byte 0x00000515
+_080C1F5C: .4byte 0x515
 _080C1F60: .4byte gMain
 _080C1F64: .4byte sTrainerCardData
 _080C1F68:
@@ -555,7 +555,7 @@ _080C2120: .4byte .LLoadCardGfx_JumpTable
 	b _080C227E
 	.align 2, 0
 _080C2150: .4byte sTrainerCardData
-_080C2154: .4byte 0x00000516
+_080C2154: .4byte 0x516
 _080C2158: .4byte gHoennTrainerCardBg_Tilemap
 _080C215C: .4byte 0x00000EE4
 _080C2160:
@@ -578,7 +578,7 @@ _080C216C: .4byte 0x00000EE4
 	b _080C227E
 	.align 2, 0
 _080C2184: .4byte sTrainerCardData
-_080C2188: .4byte 0x00000516
+_080C2188: .4byte 0x516
 _080C218C: .4byte gHoennTrainerCardBack_Tilemap
 _080C2190: .4byte 0x00000A34
 _080C2194:
@@ -604,7 +604,7 @@ _080C21A0: .4byte 0x00000A34
 	b _080C227E
 	.align 2, 0
 _080C21C0: .4byte sTrainerCardData
-_080C21C4: .4byte 0x00000516
+_080C21C4: .4byte 0x516
 _080C21C8: .4byte gHoennTrainerCardFront_Tilemap
 _080C21CC:
 	ldr r0, _080C21D4
@@ -612,7 +612,7 @@ _080C21CC:
 	b _080C227E
 	.align 2, 0
 _080C21D4: .4byte gKantoTrainerCardFront_Tilemap
-_080C21D8: .4byte 0x00000584
+_080C21D8: .4byte 0x584
 _080C21DC:
 	ldr r2, _080C21EC
 	adds r0, r1, r2
@@ -623,7 +623,7 @@ _080C21DC:
 	adds r2, #0x6e
 	b _080C227E
 	.align 2, 0
-_080C21EC: .4byte 0x00000516
+_080C21EC: .4byte 0x516
 _080C21F0: .4byte gHoennTrainerCardFrontLink_Tilemap
 _080C21F4:
 	ldr r0, _080C21FC
@@ -631,7 +631,7 @@ _080C21F4:
 	b _080C227E
 	.align 2, 0
 _080C21FC: .4byte gKantoTrainerCardFrontLink_Tilemap
-_080C2200: .4byte 0x00000584
+_080C2200: .4byte 0x584
 .LLoadCardGfx_Case3:
 	ldr r0, _080C2218
 	ldr r1, [r0]
@@ -645,16 +645,16 @@ _080C2200: .4byte 0x00000584
 	b _080C227E
 	.align 2, 0
 _080C2218: .4byte sTrainerCardData
-_080C221C: .4byte 0x00000516
+_080C221C: .4byte 0x516
 _080C2220: .4byte sHoennTrainerCardBadges_Gfx
-_080C2224: .4byte 0x00001394
+_080C2224: .4byte 0x1394
 _080C2228:
 	ldr r0, _080C2230
 	ldr r2, _080C2234
 	b _080C227E
 	.align 2, 0
 _080C2230: .4byte sKantoTrainerCardBadges_Gfx
-_080C2234: .4byte 0x00001394
+_080C2234: .4byte 0x1394
 .LLoadCardGfx_Case4:
 	ldr r0, _080C224C
 	ldr r1, [r0]
@@ -668,16 +668,16 @@ _080C2234: .4byte 0x00001394
 	b _080C227E
 	.align 2, 0
 _080C224C: .4byte sTrainerCardData
-_080C2250: .4byte 0x00000516
+_080C2250: .4byte 0x516
 _080C2254: .4byte gHoennTrainerCard_Gfx
-_080C2258: .4byte 0x00001994
+_080C2258: .4byte 0x1994
 _080C225C:
 	ldr r0, _080C2264
 	ldr r2, _080C2268
 	b _080C227E
 	.align 2, 0
 _080C2264: .4byte gKantoTrainerCard_Gfx
-_080C2268: .4byte 0x00001994
+_080C2268: .4byte 0x1994
 .LLoadCardGfx_Case5:
 	ldr r0, _080C2288
 	ldr r1, [r0]
@@ -694,9 +694,9 @@ _080C227E:
 	b _080C22A0
 	.align 2, 0
 _080C2288: .4byte sTrainerCardData
-_080C228C: .4byte 0x00000516
+_080C228C: .4byte 0x516
 _080C2290: .4byte sTrainerCardStickers_Gfx
-_080C2294: .4byte 0x00001794
+_080C2294: .4byte 0x1794
 _080C2298:
 	movs r0, #0
 	strb r0, [r1, #2]
@@ -1125,7 +1125,7 @@ _080C25A4:
 	.align 2, 0
 _080C25D4: .4byte 0x03005AF0
 _080C25D8: .4byte 0x000003E7
-_080C25DC: .4byte 0x00000861
+_080C25DC: .4byte 0x861
 _080C25E0: .4byte 0x0000270F
 _080C25E4: .4byte 0x0000FFFF
 _080C25E8: .4byte 0x03005AEC
@@ -1480,10 +1480,10 @@ _080C2878:
 	bx r0
 	.align 2, 0
 _080C288C: .4byte sTrainerCardData
-_080C2890: .4byte 0x00000522
-_080C2894: .4byte 0x00000526
-_080C2898: .4byte 0x00000534
-_080C289C: .4byte 0x00000867
+_080C2890: .4byte 0x522
+_080C2894: .4byte 0x526
+_080C2898: .4byte 0x534
+_080C289C: .4byte 0x867
 _080C28A0: .4byte 0x0000086E
 	thumb_func_end SetDataFromTrainerCard
 
@@ -1583,7 +1583,7 @@ _080C2932:
 	bx r0
 	.align 2, 0
 _080C2970: .4byte sTrainerCardData
-_080C2974: .4byte 0x00000514
+_080C2974: .4byte 0x514
 _080C2978: .4byte 0x00007C94
 	thumb_func_end UpdateCardFlipRegs
 
@@ -1868,7 +1868,7 @@ PrintNameOnCardFront: @ 0x080C2BA4
 	b _080C2C04
 	.align 2, 0
 _080C2BD4: .4byte sTrainerCardData
-_080C2BD8: .4byte 0x00000516
+_080C2BD8: .4byte 0x516
 _080C2BDC: .4byte sTrainerCardFontIds
 _080C2BE0: .4byte sTrainerCardTextColors
 _080C2BE4: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F
@@ -1921,7 +1921,7 @@ _080C2C44: .4byte sTrainerCardTextColors
 _080C2C48: .4byte gEasyChatWordJP_Lifestyle_Namae_Copy_Rom_5CC31F
 _080C2C4C: .4byte sTrainerCardNameXByLayout
 _080C2C50: .4byte sTrainerCardData
-_080C2C54: .4byte 0x00000517
+_080C2C54: .4byte 0x517
 _080C2C58: .4byte sTrainerCardNameYByLayout
 	thumb_func_end PrintNameOnCardFront
 
@@ -1971,7 +1971,7 @@ PrintIdOnCard: @ 0x080C2C5C
 	.align 2, 0
 _080C2CB4: .4byte sTrainerCardData
 _080C2CB8: .4byte 0x0000052E
-_080C2CBC: .4byte 0x00000516
+_080C2CBC: .4byte 0x516
 _080C2CC0: .4byte sTrainerCardFontIds
 _080C2CC4: .4byte sTrainerCardTextColors
 _080C2CC8: .4byte gText_TrainerCardIDNo
@@ -2074,8 +2074,8 @@ PrintMoneyOnCard: @ 0x080C2D14
 	.align 2, 0
 _080C2D94: .4byte gStringVar4
 _080C2D98: .4byte sTrainerCardData
-_080C2D9C: .4byte 0x00000544
-_080C2DA0: .4byte 0x00000517
+_080C2D9C: .4byte 0x544
+_080C2DA0: .4byte 0x517
 _080C2DA4: .4byte sTrainerCardFontIds
 _080C2DA8: .4byte sTrainerCardTextColors
 _080C2DAC: .4byte gEasyChatWordJP_Lifestyle_Okozukai_Copy_Rom_5CC329
@@ -2217,11 +2217,11 @@ PrintPokedexOnCard: @ 0x080C2E40
 	bl AddTextPrinterParameterized3
 	b _080C2F44
 	.align 2, 0
-_080C2ECC: .4byte 0x00000861
+_080C2ECC: .4byte 0x861
 _080C2ED0: .4byte gStringVar4
 _080C2ED4: .4byte sTrainerCardData
 _080C2ED8: .4byte 0x0000052C
-_080C2EDC: .4byte 0x00000517
+_080C2EDC: .4byte 0x517
 _080C2EE0: .4byte sTrainerCardFontIds
 _080C2EE4: .4byte sTrainerCardTextColors
 _080C2EE8: .4byte gText_TrainerCardPokedex
@@ -2359,7 +2359,7 @@ _080C2FA4:
 _080C2FF0: .4byte 0x03005AF0
 _080C2FF4: .4byte 0x000003E7
 _080C2FF8: .4byte sTrainerCardTimeHoursXByLayout
-_080C2FFC: .4byte 0x00000517
+_080C2FFC: .4byte 0x517
 _080C3000: .4byte sTrainerCardTimeYByLayout
 _080C3004: .4byte sTrainerCardFontIds
 _080C3008: .4byte sTrainerCardTextColors
@@ -2468,7 +2468,7 @@ _080C30E4: .4byte gText_TrainerCardPlayTime
 _080C30E8: .4byte gStringVar4
 _080C30EC: .4byte sTrainerCardTimeHoursXByLayout
 _080C30F0: .4byte sTrainerCardData
-_080C30F4: .4byte 0x00000517
+_080C30F4: .4byte 0x517
 _080C30F8: .4byte sTrainerCardTimeYByLayout
 _080C30FC: .4byte sTrainerCardTimeColonXByLayout
 _080C3100: .4byte sTimeColonTextColors
@@ -2585,7 +2585,7 @@ _080C31DC:
 	.align 2, 0
 _080C31E8: .4byte sTrainerCardData
 _080C31EC: .4byte sProfilePhraseLine1YByLayout
-_080C31F0: .4byte 0x00000517
+_080C31F0: .4byte 0x517
 _080C31F4: .4byte sTrainerCardTextColors
 _080C31F8: .4byte sProfilePhraseLine2YByLayout
 	thumb_func_end PrintProfilePhraseOnCard
@@ -2618,7 +2618,7 @@ _080C3228:
 	bx r0
 	.align 2, 0
 _080C3230: .4byte sTrainerCardData
-_080C3234: .4byte 0x00000516
+_080C3234: .4byte 0x516
 _080C3238: .4byte gText_TrainerCardTitleSuffix
 	thumb_func_end BufferNameForCardBack
 
@@ -2650,7 +2650,7 @@ PrintNameOnCardBack: @ 0x080C323C
 	b _080C32B0
 	.align 2, 0
 _080C3270: .4byte sTrainerCardData
-_080C3274: .4byte 0x00000517
+_080C3274: .4byte 0x517
 _080C3278: .4byte sTrainerCardFontIds
 _080C327C: .4byte sTrainerCardTextColors
 _080C3280:
@@ -2729,7 +2729,7 @@ _080C330C:
 	.align 2, 0
 _080C3314: .4byte sTrainerCardData
 _080C3318: .4byte gStringVar1
-_080C331C: .4byte 0x00000526
+_080C331C: .4byte 0x526
 _080C3320: .4byte gStringVar2
 _080C3324: .4byte gStringVar3
 _080C3328: .4byte 0x0000052A
@@ -2783,7 +2783,7 @@ _080C337C:
 _080C3384: .4byte sTrainerCardData
 _080C3388: .4byte sTrainerCardFontIds
 _080C338C: .4byte sTrainerCardStatLabelXByLayout
-_080C3390: .4byte 0x00000517
+_080C3390: .4byte 0x517
 _080C3394: .4byte sTrainerCardTextColors
 _080C3398: .4byte gText_HallOfFameDebut
 _080C339C: .4byte sTrainerCardStatColors
@@ -2832,11 +2832,11 @@ _080C33EA:
 	.align 2, 0
 _080C33F0: .4byte sTrainerCardData
 _080C33F4: .4byte sTrainerCardLinkBattleTypeTexts
-_080C33F8: .4byte 0x00000516
-_080C33FC: .4byte 0x00000151
-_080C3400: .4byte 0x00000534
-_080C3404: .4byte 0x00000197
-_080C3408: .4byte 0x00000536
+_080C33F8: .4byte 0x516
+_080C33FC: .4byte 0x151
+_080C3400: .4byte 0x534
+_080C3404: .4byte 0x197
+_080C3408: .4byte 0x536
 	thumb_func_end BufferLinkBattleResults
 
 	thumb_func_start PrintLinkBattleResultsOnCard
@@ -2909,12 +2909,12 @@ _080C348A:
 _080C3494: .4byte sTrainerCardData
 _080C3498: .4byte sTrainerCardFontIds
 _080C349C: .4byte sTrainerCardStatLabelXByLayout
-_080C34A0: .4byte 0x00000517
+_080C34A0: .4byte 0x517
 _080C34A4: .4byte sTrainerCardTextColors
 _080C34A8: .4byte gText_TrainerCardWinsLosses
 _080C34AC: .4byte sTrainerCardStatColors
-_080C34B0: .4byte 0x00000151
-_080C34B4: .4byte 0x00000197
+_080C34B0: .4byte 0x151
+_080C34B4: .4byte 0x197
 	thumb_func_end PrintLinkBattleResultsOnCard
 
 	thumb_func_start BufferNumTrades
@@ -2939,7 +2939,7 @@ _080C34D8:
 	bx r0
 	.align 2, 0
 _080C34DC: .4byte sTrainerCardData
-_080C34E0: .4byte 0x00000223
+_080C34E0: .4byte 0x223
 	thumb_func_end BufferNumTrades
 
 	thumb_func_start PrintTradesStringOnCard
@@ -2990,11 +2990,11 @@ PrintTradesStringOnCard: @ 0x080C34E4
 _080C353C: .4byte sTrainerCardData
 _080C3540: .4byte sTrainerCardFontIds
 _080C3544: .4byte sTrainerCardStatLabelXByLayout
-_080C3548: .4byte 0x00000517
+_080C3548: .4byte 0x517
 _080C354C: .4byte sTrainerCardTextColors
 _080C3550: .4byte gText_PokemonTrades
 _080C3554: .4byte sTrainerCardStatColors
-_080C3558: .4byte 0x00000223
+_080C3558: .4byte 0x223
 _080C355C:
 	ldrb r1, [r6]
 	ldr r0, _080C357C
@@ -3014,7 +3014,7 @@ _080C3574:
 	bx r0
 	.align 2, 0
 _080C357C: .4byte sTrainerCardStatColors
-_080C3580: .4byte 0x00000223
+_080C3580: .4byte 0x223
 	thumb_func_end PrintTradesStringOnCard
 
 	thumb_func_start BufferBerryCrushPoints
@@ -3042,7 +3042,7 @@ _080C35AA:
 	bx r0
 	.align 2, 0
 _080C35B0: .4byte sTrainerCardData
-_080C35B4: .4byte 0x00000516
+_080C35B4: .4byte 0x516
 _080C35B8: .4byte 0x0000055C
 _080C35BC: .4byte 0x000002AF
 	thumb_func_end BufferBerryCrushPoints
@@ -3100,11 +3100,11 @@ _080C361C:
 	bx r0
 	.align 2, 0
 _080C3624: .4byte sTrainerCardData
-_080C3628: .4byte 0x00000516
+_080C3628: .4byte 0x516
 _080C362C: .4byte 0x0000055C
 _080C3630: .4byte sTrainerCardFontIds
 _080C3634: .4byte sTrainerCardStatLabelXByLayout
-_080C3638: .4byte 0x00000517
+_080C3638: .4byte 0x517
 _080C363C: .4byte sTrainerCardTextColors
 _080C3640: .4byte gText_BerryCrush
 _080C3644: .4byte sTrainerCardStatColors
@@ -3137,7 +3137,7 @@ _080C3674:
 	bx r0
 	.align 2, 0
 _080C3678: .4byte sTrainerCardData
-_080C367C: .4byte 0x00000516
+_080C367C: .4byte 0x516
 _080C3680: .4byte 0x0000033B
 	thumb_func_end BufferUnionRoomStats
 
@@ -3195,10 +3195,10 @@ _080C36E2:
 	bx r0
 	.align 2, 0
 _080C36EC: .4byte sTrainerCardData
-_080C36F0: .4byte 0x00000516
+_080C36F0: .4byte 0x516
 _080C36F4: .4byte sTrainerCardFontIds
 _080C36F8: .4byte sTrainerCardStatLabelXByLayout
-_080C36FC: .4byte 0x00000517
+_080C36FC: .4byte 0x517
 _080C3700: .4byte sTrainerCardTextColors
 _080C3704: .4byte gText_UnionTradesAndBattles
 _080C3708: .4byte sTrainerCardStatColors
@@ -3236,10 +3236,10 @@ _080C3742:
 	bx r0
 	.align 2, 0
 _080C3748: .4byte sTrainerCardData
-_080C374C: .4byte 0x00000516
+_080C374C: .4byte 0x516
 _080C3750: .4byte 0x0000053E
 _080C3754: .4byte gStringVar1
-_080C3758: .4byte 0x00000381
+_080C3758: .4byte 0x381
 _080C375C: .4byte gText_NumPokeblocks
 	thumb_func_end BufferLinkPokeblocksNum
 
@@ -3296,15 +3296,15 @@ _080C37BC:
 	bx r0
 	.align 2, 0
 _080C37C4: .4byte sTrainerCardData
-_080C37C8: .4byte 0x00000516
+_080C37C8: .4byte 0x516
 _080C37CC: .4byte 0x0000053E
 _080C37D0: .4byte sTrainerCardFontIds
 _080C37D4: .4byte sTrainerCardStatLabelXByLayout
-_080C37D8: .4byte 0x00000517
+_080C37D8: .4byte 0x517
 _080C37DC: .4byte sTrainerCardTextColors
 _080C37E0: .4byte gText_PokeblocksWithFriends
 _080C37E4: .4byte sTrainerCardStatColors
-_080C37E8: .4byte 0x00000381
+_080C37E8: .4byte 0x381
 	thumb_func_end PrintPokeblockStringOnCard
 
 	thumb_func_start BufferLinkContestNum
@@ -3333,7 +3333,7 @@ _080C3814:
 	bx r0
 	.align 2, 0
 _080C3818: .4byte sTrainerCardData
-_080C381C: .4byte 0x00000516
+_080C381C: .4byte 0x516
 _080C3820: .4byte 0x0000053C
 _080C3824: .4byte 0x000003C7
 	thumb_func_end BufferLinkContestNum
@@ -3391,11 +3391,11 @@ _080C3884:
 	bx r0
 	.align 2, 0
 _080C388C: .4byte sTrainerCardData
-_080C3890: .4byte 0x00000516
+_080C3890: .4byte 0x516
 _080C3894: .4byte 0x0000053C
 _080C3898: .4byte sTrainerCardFontIds
 _080C389C: .4byte sTrainerCardStatLabelXByLayout
-_080C38A0: .4byte 0x00000517
+_080C38A0: .4byte 0x517
 _080C38A4: .4byte sTrainerCardTextColors
 _080C38A8: .4byte gText_WonContestsWFriends
 _080C38AC: .4byte sTrainerCardStatColors
@@ -3419,7 +3419,7 @@ BufferBattleFacilityStats: @ 0x080C38B4
 	b _080C3946
 	.align 2, 0
 _080C38D0: .4byte sTrainerCardData
-_080C38D4: .4byte 0x00000516
+_080C38D4: .4byte 0x516
 _080C38D8:
 	ldrb r0, [r1, #0xd]
 	cmp r0, #0
@@ -3473,7 +3473,7 @@ _080C3946:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C394C: .4byte 0x00000582
+_080C394C: .4byte 0x582
 _080C3950: .4byte gStringVar1
 _080C3954: .4byte 0x0000040D
 _080C3958: .4byte gText_NumBP
@@ -3499,7 +3499,7 @@ PrintBattleFacilityStringOnCard: @ 0x080C395C
 	b _080C3A42
 	.align 2, 0
 _080C397C: .4byte sTrainerCardData
-_080C3980: .4byte 0x00000516
+_080C3980: .4byte 0x516
 _080C3984:
 	ldrb r0, [r3, #0xd]
 	cmp r0, #0
@@ -3545,7 +3545,7 @@ _080C3984:
 	.align 2, 0
 _080C39DC: .4byte sTrainerCardFontIds
 _080C39E0: .4byte sTrainerCardStatLabelXByLayout
-_080C39E4: .4byte 0x00000517
+_080C39E4: .4byte 0x517
 _080C39E8: .4byte sTrainerCardTextColors
 _080C39EC: .4byte gText_TrainerCardBattleTowerWinsStreak
 _080C39F0: .4byte sTrainerCardStatColors
@@ -3594,10 +3594,10 @@ _080C3A42:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C3A50: .4byte 0x00000582
+_080C3A50: .4byte 0x582
 _080C3A54: .4byte sTrainerCardFontIds
 _080C3A58: .4byte sTrainerCardStatLabelXByLayout
-_080C3A5C: .4byte 0x00000517
+_080C3A5C: .4byte 0x517
 _080C3A60: .4byte sTrainerCardTextColors
 _080C3A64: .4byte gText_BattlePtsWon
 _080C3A68: .4byte sTrainerCardStatColors
@@ -3676,8 +3676,8 @@ _080C3AEE:
 _080C3AF8: .4byte sTrainerCardPokemonIconPaletteSlots
 _080C3AFC: .4byte sTrainerCardPokemonIconXOffsets
 _080C3B00: .4byte sTrainerCardData
-_080C3B04: .4byte 0x00000516
-_080C3B08: .4byte 0x00000574
+_080C3B04: .4byte 0x516
+_080C3B08: .4byte 0x574
 	thumb_func_end PrintPokemonIconsOnCard
 
 	thumb_func_start LoadMonIconGfx
@@ -3707,7 +3707,7 @@ LoadMonIconGfx: @ 0x080C3B0C
 	.align 2, 0
 _080C3B3C: .4byte gMonIconPalette0
 _080C3B40: .4byte sTrainerCardData
-_080C3B44: .4byte 0x00000454
+_080C3B44: .4byte 0x454
 _080C3B48: .4byte 0x0000056E
 _080C3B4C:
 	ldr r2, _080C3B60
@@ -3720,7 +3720,7 @@ _080C3B4C:
 	bl TintPalette_CustomTone
 	b _080C3B84
 	.align 2, 0
-_080C3B60: .4byte 0x00000454
+_080C3B60: .4byte 0x454
 _080C3B64:
 	adds r0, r4, r5
 	movs r2, #0xfa
@@ -3780,8 +3780,8 @@ _080C3BC4:
 	bx r0
 	.align 2, 0
 _080C3BD8: .4byte sTrainerCardData
-_080C3BDC: .4byte 0x00000454
-_080C3BE0: .4byte 0x00000574
+_080C3BDC: .4byte 0x454
+_080C3BE0: .4byte 0x574
 	thumb_func_end LoadMonIconGfx
 
 	thumb_func_start PrintStickersOnCard
@@ -3852,7 +3852,7 @@ _080C3C58:
 	.align 2, 0
 _080C3C60: .4byte sTrainerCardStickerPaletteSlots
 _080C3C64: .4byte sTrainerCardData
-_080C3C68: .4byte 0x00000516
+_080C3C68: .4byte 0x516
 	thumb_func_end PrintStickersOnCard
 
 	thumb_func_start LoadStickerGfx
@@ -3891,7 +3891,7 @@ _080C3CB4: .4byte sTrainerCardSticker2_Pal
 _080C3CB8: .4byte sTrainerCardSticker3_Pal
 _080C3CBC: .4byte sTrainerCardSticker4_Pal
 _080C3CC0: .4byte sTrainerCardData
-_080C3CC4: .4byte 0x00001794
+_080C3CC4: .4byte 0x1794
 	thumb_func_end LoadStickerGfx
 
 	thumb_func_start DrawTrainerCardWindow
@@ -3946,7 +3946,7 @@ _080C3D04: .4byte .LSetCardBgsAndPals_JumpTable
 	b _080C3D42
 	.align 2, 0
 _080C3D2C: .4byte sTrainerCardData
-_080C3D30: .4byte 0x00001394
+_080C3D30: .4byte 0x1394
 .LSetCardBgsAndPals_Case1:
 	ldr r0, _080C3D4C
 	ldr r1, [r0]
@@ -3961,7 +3961,7 @@ _080C3D42:
 	b _080C3E6A
 	.align 2, 0
 _080C3D4C: .4byte sTrainerCardData
-_080C3D50: .4byte 0x00001994
+_080C3D50: .4byte 0x1994
 .LSetCardBgsAndPals_Case2:
 	ldr r4, _080C3D9C
 	ldr r2, [r4]
@@ -3998,9 +3998,9 @@ _080C3D50: .4byte 0x00001994
 	b _080C3DEC
 	.align 2, 0
 _080C3D9C: .4byte sTrainerCardData
-_080C3DA0: .4byte 0x00000516
+_080C3DA0: .4byte 0x516
 _080C3DA4: .4byte sHoennTrainerCardPals
-_080C3DA8: .4byte 0x00000521
+_080C3DA8: .4byte 0x521
 _080C3DAC: .4byte sHoennTrainerCardBadges_Pal
 _080C3DB0: .4byte sHoennTrainerCardFemaleBg_Pal
 _080C3DB4:
@@ -4037,7 +4037,7 @@ _080C3DEC:
 	b _080C3E6A
 	.align 2, 0
 _080C3DF8: .4byte sKantoTrainerCardPals
-_080C3DFC: .4byte 0x00000521
+_080C3DFC: .4byte 0x521
 _080C3E00: .4byte sKantoTrainerCardBadges_Pal
 _080C3E04: .4byte sKantoTrainerCardFemaleBg_Pal
 _080C3E08: .4byte sTrainerCardStar_Pal
@@ -4357,8 +4357,8 @@ _080C4058:
 	.align 2, 0
 _080C4070: .4byte sTrainerCardStarsAndBadgesYOffsets
 _080C4074: .4byte sTrainerCardData
-_080C4078: .4byte 0x00000517
-_080C407C: .4byte 0x00000521
+_080C4078: .4byte 0x517
+_080C407C: .4byte 0x521
 	thumb_func_end DrawStarsAndBadgesOnCard
 
 	thumb_func_start DrawCardBackStats
@@ -4444,7 +4444,7 @@ _080C40F0:
 	b _080C41EA
 	.align 2, 0
 _080C4128: .4byte sTrainerCardData
-_080C412C: .4byte 0x00000516
+_080C412C: .4byte 0x516
 _080C4130: .4byte 0x0000055C
 _080C4134:
 	ldrb r0, [r1, #0x10]
@@ -4573,7 +4573,7 @@ _080C422A:
 	bx r0
 	.align 2, 0
 _080C4230: .4byte sTrainerCardData
-_080C4234: .4byte 0x00000515
+_080C4234: .4byte 0x515
 	thumb_func_end BlinkTimeColon
 
 	thumb_func_start GetTrainerCardStars
@@ -5032,7 +5032,7 @@ _080C4582:
 	.align 2, 0
 _080C45AC: .4byte sTrainerCardData
 _080C45B0: .4byte 0x00000EE4
-_080C45B4: .4byte 0x00000584
+_080C45B4: .4byte 0x584
 	thumb_func_end Task_SetCardFlipped
 
 	thumb_func_start Task_AnimateCardFlipUp
@@ -5365,8 +5365,8 @@ _080C481E:
 	.align 2, 0
 _080C4848: .4byte sTrainerCardData
 _080C484C: .4byte 0x03005AF0
-_080C4850: .4byte 0x00000514
-_080C4854: .4byte 0x00000516
+_080C4850: .4byte 0x514
+_080C4854: .4byte 0x516
 	thumb_func_end InitTrainerCardData
 
 	thumb_func_start GetSetCardType
@@ -5409,7 +5409,7 @@ _080C4884:
 	strb r0, [r1]
 	b _080C48C6
 	.align 2, 0
-_080C48A0: .4byte 0x00000517
+_080C48A0: .4byte 0x517
 _080C48A4:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
@@ -5421,7 +5421,7 @@ _080C48A4:
 	strb r0, [r1]
 	b _080C48C6
 	.align 2, 0
-_080C48B8: .4byte 0x00000517
+_080C48B8: .4byte 0x517
 _080C48BC:
 	ldr r0, _080C48CC
 	adds r1, r1, r0
@@ -5433,7 +5433,7 @@ _080C48C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080C48CC: .4byte 0x00000517
+_080C48CC: .4byte 0x517
 	thumb_func_end GetSetCardType
 
 	thumb_func_start VersionToCardType
@@ -5509,7 +5509,7 @@ _080C494C: .4byte 0x030031C4
 _080C4950: .4byte sTrainerCardData
 _080C4954: .4byte 0x0000056F
 _080C4958: .4byte sTrainerPicOffset
-_080C495C: .4byte 0x00000517
+_080C495C: .4byte 0x517
 _080C4960:
 	ldr r2, _080C49B8
 	ldr r6, _080C49BC
@@ -5557,8 +5557,8 @@ _080C49B0:
 	.align 2, 0
 _080C49B8: .4byte sTrainerPicFacilityClass
 _080C49BC: .4byte sTrainerCardData
-_080C49C0: .4byte 0x00000516
+_080C49C0: .4byte 0x516
 _080C49C4: .4byte sTrainerPicOffset
-_080C49C8: .4byte 0x00000517
+_080C49C8: .4byte 0x517
 	thumb_func_end CreateTrainerCardTrainerPic
 

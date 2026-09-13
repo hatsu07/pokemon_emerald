@@ -71,7 +71,7 @@ _08173384: .4byte .LInitHallOfFameScreen_JumpTable
 	b _0817346C
 	.align 2, 0
 _081733C0: .4byte sHofGfxPtr
-_081733C4: .4byte 0x00002014
+_081733C4: .4byte 0x2014
 _081733C8: .4byte gMain
 .LInitHallOfFameScreen_Case1:
 	bl LoadHofGfx
@@ -1571,7 +1571,7 @@ _08173F98: .4byte .LCB2_DoHallOfFamePC_JumpTable
 	b _081740EC
 	.align 2, 0
 _08173FD8: .4byte sHofGfxPtr
-_08173FDC: .4byte 0x00002014
+_08173FDC: .4byte 0x2014
 _08173FE0: .4byte gMain
 .LCB2_DoHallOfFamePC_Case1:
 	bl LoadHofGfx
@@ -1726,7 +1726,7 @@ Task_HofPC_CopySaveData:
 	ldr r0, _08174144
 	b _081741BE
 	.align 2, 0
-_0817413C: .4byte 0x00000226
+_0817413C: .4byte 0x226
 _08174140: .4byte 0x03005B60
 _08174144: .4byte Task_HofPC_PrintDataIsCorrupted
 _08174148:
@@ -3249,7 +3249,7 @@ _08174DB0: .4byte gHallOfFameData_085C6448
 _08174DB4: .4byte 0x03005AF0
 _08174DB8: .4byte gText_IDNumber
 _08174DBC: .4byte 0x000186A0
-_08174DC0: .4byte 0x00002710
+_08174DC0: .4byte 0x2710
 _08174DC4: .4byte gText_HallOfFamePlayTime
 	thumb_func_end HallOfFame_PrintPlayerInfo
 
@@ -3412,7 +3412,7 @@ InitHofBgs: @ 0x08174EB0
 	.align 2, 0
 _08174F1C: .4byte gHallOfFameData_085C6430
 _08174F20: .4byte sHofGfxPtr
-_08174F24: .4byte 0x00001012
+_08174F24: .4byte 0x1012
 	thumb_func_end InitHofBgs
 
 	thumb_func_start LoadHofBgs

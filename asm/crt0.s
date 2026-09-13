@@ -7,14 +7,14 @@
 
 @ ---------------------------------------------------------------------------
 @ GBA cartridge header
-@ ROM: 0x08000000 - 0x080000BF
+@ ROM: ROM_START - ROM_START + 0xBF
 @ ---------------------------------------------------------------------------
 
 	arm_func_start _start
 _start:
 	b Init
 
-@ 0x08000004 - 0x0800009F
+@ ROM_START + 4 - ROM_START + 0x9F
 @ Nintendo logo data checked by the GBA BIOS.
 .globl gNintendoLogo
 gNintendoLogo:

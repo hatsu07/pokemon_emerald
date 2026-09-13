@@ -602,12 +602,12 @@ _0801BA56:
 	b _0801BC96
 	.align 2, 0
 _0801BAC4: .4byte sMysteryGiftCardOrNews
-_0801BAC8: .4byte 0x00000103
+_0801BAC8: .4byte 0x103
 _0801BACC: .4byte 0x000F423F
 _0801BAD0: .4byte 0x0000010B
 _0801BAD4: .4byte 0x0000011F
 _0801BAD8: .4byte 0x0000015F
-_0801BADC: .4byte 0x00000173
+_0801BADC: .4byte 0x173
 _0801BAE0:
 	cmp r0, #2
 	beq _0801BB0C
@@ -2418,7 +2418,7 @@ _0801C916:
 	bx r0
 	.align 2, 0
 _0801C94C: .4byte sMysteryGiftCardOrNewsBuffer
-_0801C950: .4byte 0x00000107
+_0801C950: .4byte 0x107
 _0801C954: .4byte 0x0000011B
 _0801C958: .4byte sNews_ArrowsTemplate
 	thumb_func_end BufferNewsText
@@ -2548,7 +2548,7 @@ _0801C9F4:
 	.align 2, 0
 _0801CA60: .4byte sMysteryGiftCardOrNewsBuffer
 _0801CA64: .4byte sNews_TextColorTable
-_0801CA68: .4byte 0x00000107
+_0801CA68: .4byte 0x107
 	thumb_func_end DrawNewsWindows
 
 	thumb_func_start UpdateNewsScroll

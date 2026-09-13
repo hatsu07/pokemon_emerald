@@ -21,7 +21,7 @@ ResetLotteryCorner: @ 0x081773E4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817740C: .4byte 0x00004045
+_0817740C: .4byte 0x4045
 	thumb_func_end ResetLotteryCorner
 
 	thumb_func_start SetRandomLotteryNumber
@@ -59,7 +59,7 @@ _08177440:
 	.align 2, 0
 _0817744C: .4byte 0x0000FFFF
 _08177450: .4byte 0x41C64E6D
-_08177454: .4byte 0x00003039
+_08177454: .4byte 0x3039
 	thumb_func_end SetRandomLotteryNumber
 
 	thumb_func_start RetrieveLotteryNumber

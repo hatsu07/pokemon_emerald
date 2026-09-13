@@ -1330,7 +1330,7 @@ _0816108E:
 	bx r0
 	.align 2, 0
 _081610B4: .4byte sMoveRelearnerStruct
-_081610B8: .4byte 0x00000113
+_081610B8: .4byte 0x113
 _081610BC: .4byte sContestMoveHeartSprite
 _081610C0: .4byte gSprites
 	thumb_func_end CreateUISprites
@@ -1393,10 +1393,10 @@ _08161128:
 	.align 2, 0
 _08161130: .4byte sMoveRelearnerStruct
 _08161134: .4byte sDisplayModeArrowsTemplate
-_08161138: .4byte 0x00000113
+_08161138: .4byte 0x113
 _0816113C: .4byte gTempScrollArrowTemplate
 _08161140: .4byte sMoveListScrollArrowsTemplate
-_08161144: .4byte 0x00000111
+_08161144: .4byte 0x111
 _08161148: .4byte sMoveRelearnerMenuState
 	thumb_func_end AddScrollArrows
 
@@ -1437,7 +1437,7 @@ _08161188:
 	bx r0
 	.align 2, 0
 _08161190: .4byte sMoveRelearnerStruct
-_08161194: .4byte 0x00000113
+_08161194: .4byte 0x113
 	thumb_func_end RemoveScrollArrows
 
 	thumb_func_start CreateLearnableMovesList
@@ -1549,7 +1549,7 @@ _0816126C: .4byte gPlayerParty
 _08161270: .4byte gMoveNames
 _08161274: .4byte gStringVar1
 _08161278: .4byte sInfoText_ChoiceBack
-_0816127C: .4byte 0x00000111
+_0816127C: .4byte 0x111
 	thumb_func_end CreateLearnableMovesList
 
 	thumb_func_start MoveRelearnerShowHideHearts

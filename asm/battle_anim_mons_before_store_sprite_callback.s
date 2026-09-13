@@ -286,7 +286,7 @@ _080A5758:
 	ldrb r0, [r1]
 	b _080A585C
 	.align 2, 0
-_080A576C: .4byte 0x00000181
+_080A576C: .4byte 0x181
 _080A5770: .4byte sCastformBackSpriteYCoords
 _080A5774: .4byte gBattleMonForms
 _080A5778:
@@ -387,7 +387,7 @@ _080A5820:
 	ldrb r0, [r1, #1]
 	b _080A585C
 	.align 2, 0
-_080A5838: .4byte 0x00000181
+_080A5838: .4byte 0x181
 _080A583C: .4byte gCastformFrontSpriteCoords
 _080A5840: .4byte gBattleMonForms
 _080A5844:
@@ -445,7 +445,7 @@ GetBattlerElevation: @ 0x080A5868
 	ldrb r5, [r1]
 	b _080A58C6
 	.align 2, 0
-_080A58A4: .4byte 0x00000181
+_080A58A4: .4byte 0x181
 _080A58A8: .4byte sCastformElevations
 _080A58AC: .4byte gBattleMonForms
 _080A58B0:

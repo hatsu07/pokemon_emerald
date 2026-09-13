@@ -77,7 +77,7 @@ _08179A74: .4byte .LTransitionToPokeblockFeedScene_JumpTable
 	b _08179BF2
 	.align 2, 0
 _08179ACC: .4byte sPokeblockFeed
-_08179AD0: .4byte 0x00001084
+_08179AD0: .4byte 0x1084
 _08179AD4: .4byte gMain
 .LTransitionToPokeblockFeedScene_Case1:
 	bl ResetPaletteFade
@@ -550,7 +550,7 @@ SetPokeblockSpritePal: @ 0x08179EA4
 	bx r0
 	.align 2, 0
 _08179ED4: .4byte 0x03005AEC
-_08179ED8: .4byte 0x00000848
+_08179ED8: .4byte 0x848
 _08179EDC: .4byte sPokeblockSpritePal
 _08179EE0: .4byte gPokeblockFeedPaletteTable
 _08179EE4: .4byte 0x000039E2
@@ -600,7 +600,7 @@ _08179F2C:
 	beq _08179FB0
 	b _08179FBC
 	.align 2, 0
-_08179F3C: .4byte 0x00000119
+_08179F3C: .4byte 0x119
 _08179F40:
 	ldr r0, _08179F58
 	ldr r1, [r0]
@@ -615,8 +615,8 @@ _08179F40:
 	b _08179FBC
 	.align 2, 0
 _08179F58: .4byte sPokeblockFeed
-_08179F5C: .4byte 0x00001050
-_08179F60: .4byte 0x00001058
+_08179F5C: .4byte 0x1050
+_08179F60: .4byte 0x1058
 _08179F64:
 	ldr r0, _08179F78
 	ldr r0, [r0]
@@ -672,7 +672,7 @@ _08179FBC:
 	b _08179FF0
 	.align 2, 0
 _08179FD8: .4byte sPokeblockFeed
-_08179FDC: .4byte 0x00001058
+_08179FDC: .4byte 0x1058
 _08179FE0:
 	cmp r1, r0
 	bne _08179FF0
@@ -704,7 +704,7 @@ _0817A00C:
 	.align 2, 0
 _0817A014: .4byte 0x03005B60
 _0817A018: .4byte sPokeblockFeed
-_0817A01C: .4byte 0x00001058
+_0817A01C: .4byte 0x1058
 	thumb_func_end Task_HandlePokeblockFeed
 
 	thumb_func_start LaunchPokeblockFeedTask
@@ -806,7 +806,7 @@ _0817A0D8: .4byte gPokeblockMonId
 _0817A0DC: .4byte gPlayerParty
 _0817A0E0: .4byte 0x03005AEC
 _0817A0E4: .4byte gSpecialVar_ItemId
-_0817A0E8: .4byte 0x00000848
+_0817A0E8: .4byte 0x848
 _0817A0EC: .4byte gPokeblockGain
 _0817A0F0: .4byte gStringVar1
 _0817A0F4: .4byte gStringVar2
@@ -1030,12 +1030,12 @@ _0817A2BA:
 	.align 2, 0
 _0817A2C8: .4byte gMultiuseSpriteTemplate
 _0817A2CC: .4byte sPokeblockFeed
-_0817A2D0: .4byte 0x00001054
+_0817A2D0: .4byte 0x1054
 _0817A2D4: .4byte 0x0000105B
 _0817A2D8: .4byte 0x0000105A
 _0817A2DC: .4byte gSprites
 _0817A2E0: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0817A2E4: .4byte 0x00001053
+_0817A2E4: .4byte 0x1053
 _0817A2E8: .4byte gPokeblockFeedMonAffineAnimTable
 	thumb_func_end CreateMonSprite
 
@@ -1303,7 +1303,7 @@ _0817A4D2:
 	bx r0
 	.align 2, 0
 _0817A4D8: .4byte sPokeblockFeed
-_0817A4DC: .4byte 0x00001056
+_0817A4DC: .4byte 0x1056
 _0817A4E0: .4byte gPokeblockFeedNatureAnimationInfo
 _0817A4E4: .4byte 0x0000105A
 _0817A4E8: .4byte gPokeblockFeedMotionSteps + 0x12
@@ -1328,7 +1328,7 @@ _0817A4FE:
 	mov pc, r0
 	.align 2, 0
 _0817A508: .4byte sPokeblockFeed
-_0817A50C: .4byte 0x00001050
+_0817A50C: .4byte 0x1050
 _0817A510: .4byte .LUpdateMonAnim_JumpTable
 .LUpdateMonAnim_JumpTable: @ jump table
 	.4byte .LUpdateMonAnim_Case0 @ case 0
@@ -1453,10 +1453,10 @@ _0817A510: .4byte .LUpdateMonAnim_JumpTable
 	.align 2, 0
 _0817A6B8: .4byte gPokeblockFeedNatureAnimationInfo
 _0817A6BC: .4byte 0x0000105A
-_0817A6C0: .4byte 0x00001051
+_0817A6C0: .4byte 0x1051
 _0817A6C4: .4byte 0x0000105B
 _0817A6C8: .4byte gSprites
-_0817A6CC: .4byte 0x00001050
+_0817A6CC: .4byte 0x1050
 .LUpdateMonAnim_Case10:
 	bl InitMonAnimStage
 	ldr r1, _0817A73C
@@ -1515,8 +1515,8 @@ _0817A708:
 _0817A73C: .4byte gPokeblockFeedNatureAnimationInfo
 _0817A740: .4byte 0x0000105A
 _0817A744: .4byte gPokeblockFeedAffineAnimTable
-_0817A748: .4byte 0x00001050
-_0817A74C: .4byte 0x00001053
+_0817A748: .4byte 0x1050
+_0817A74C: .4byte 0x1053
 _0817A750:
 	ldr r0, [r4]
 	ldrb r1, [r2]
@@ -1547,9 +1547,9 @@ _0817A780:
 	strb r0, [r1]
 	b .LUpdateMonAnim_Case1_2_3_4_5_6_7_8_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_51_52_53_54_55_56_57_58_59_61_62_63_64_65_66_67_68_69_71_72_73_74_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90
 	.align 2, 0
-_0817A78C: .4byte 0x00001072
-_0817A790: .4byte 0x00001051
-_0817A794: .4byte 0x00001050
+_0817A78C: .4byte 0x1072
+_0817A790: .4byte 0x1051
+_0817A794: .4byte 0x1050
 _0817A798:
 	ldr r0, [r4]
 	ldrb r0, [r0, #3]
@@ -1562,7 +1562,7 @@ _0817A798:
 	strb r0, [r1]
 	b .LUpdateMonAnim_Case1_2_3_4_5_6_7_8_9_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_51_52_53_54_55_56_57_58_59_61_62_63_64_65_66_67_68_69_71_72_73_74_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90
 	.align 2, 0
-_0817A7B0: .4byte 0x00001050
+_0817A7B0: .4byte 0x1050
 .LUpdateMonAnim_Case70:
 	bl FreeMonSpriteOamMatrix
 	ldr r3, _0817A7CC
@@ -1577,8 +1577,8 @@ _0817A7B0: .4byte 0x00001050
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817A7CC: .4byte 0x00001051
-_0817A7D0: .4byte 0x00001050
+_0817A7CC: .4byte 0x1051
+_0817A7D0: .4byte 0x1050
 	thumb_func_end UpdateMonAnim
 
 	thumb_func_start InitMonAnimStage
@@ -1664,11 +1664,11 @@ _0817A7EA:
 	.align 2, 0
 _0817A878: .4byte sPokeblockFeed
 _0817A87C: .4byte gPokeblockFeedMotionSteps
-_0817A880: .4byte 0x00001051
-_0817A884: .4byte 0x00001068
-_0817A888: .4byte 0x00001074
-_0817A88C: .4byte 0x00001076
-_0817A890: .4byte 0x00001078
+_0817A880: .4byte 0x1051
+_0817A884: .4byte 0x1068
+_0817A888: .4byte 0x1074
+_0817A88C: .4byte 0x1076
+_0817A890: .4byte 0x1078
 _0817A894:
 	movs r0, #1
 _0817A896:
@@ -1715,8 +1715,8 @@ DoMonAnimStep: @ 0x0817A89C
 	b _0817A8EE
 	.align 2, 0
 _0817A8E0: .4byte sPokeblockFeed
-_0817A8E4: .4byte 0x00001078
-_0817A8E8: .4byte 0x00001068
+_0817A8E4: .4byte 0x1078
+_0817A8E8: .4byte 0x1068
 _0817A8EC:
 	movs r0, #1
 _0817A8EE:
@@ -1871,8 +1871,8 @@ _0817A9D8:
 	bx r0
 	.align 2, 0
 _0817AA0C: .4byte sPokeblockFeed
-_0817AA10: .4byte 0x00001070
-_0817AA14: .4byte 0x00001078
+_0817AA10: .4byte 0x1070
+_0817AA14: .4byte 0x1078
 _0817AA18: .4byte 0x0000107A
 _0817AA1C: .4byte 0x0000107C
 	thumb_func_end CalculateMonAnimMovementEnd
@@ -1981,14 +1981,14 @@ _0817AA9A:
 	.align 2, 0
 _0817AAE4: .4byte sPokeblockFeed
 _0817AAE8: .4byte 0x0000107A
-_0817AAEC: .4byte 0x00001074
+_0817AAEC: .4byte 0x1074
 _0817AAF0: .4byte 0x0000107C
-_0817AAF4: .4byte 0x00001076
-_0817AAF8: .4byte 0x00001068
+_0817AAF4: .4byte 0x1076
+_0817AAF8: .4byte 0x1068
 _0817AAFC: .4byte 0x0000106A
-_0817AB00: .4byte 0x00001066
-_0817AB04: .4byte 0x00001064
-_0817AB08: .4byte 0x00001078
+_0817AB00: .4byte 0x1066
+_0817AB04: .4byte 0x1064
+_0817AB08: .4byte 0x1078
 _0817AB0C:
 	mov r1, r8
 	movs r3, #0
@@ -2037,7 +2037,7 @@ _0817AB38:
 	strh r0, [r1]
 	b _0817AA6A
 	.align 2, 0
-_0817AB6C: .4byte 0x00001062
+_0817AB6C: .4byte 0x1062
 _0817AB70:
 	add sp, #8
 	pop {r3, r4, r5}

@@ -899,7 +899,7 @@ _0816258E:
 _08162594: .4byte 0x0000018F
 _08162598: .4byte 0x03005AF0
 _0816259C: .4byte 0xFFFFFED4
-_081625A0: .4byte 0x00000739
+_081625A0: .4byte 0x739
 _081625A4:
 	ldr r3, _081625F8
 	ldr r0, _081625FC
@@ -985,13 +985,13 @@ _0816263A:
 	.align 2, 0
 _08162644: .4byte gTowerFemaleFacilityClasses
 _08162648: .4byte gTowerFemaleTrainerGfxIds
-_0816264C: .4byte 0x00004010
+_0816264C: .4byte 0x4010
 _08162650:
 	ldr r0, _08162658
 	bl VarSet
 	b _08162694
 	.align 2, 0
-_08162658: .4byte 0x00004011
+_08162658: .4byte 0x4011
 _0816265C:
 	ldr r0, _08162664
 	bl VarSet
@@ -1009,7 +1009,7 @@ _08162674:
 	ldr r0, _08162678
 	b _0816267E
 	.align 2, 0
-_08162678: .4byte 0x00004010
+_08162678: .4byte 0x4010
 _0816267C:
 	ldr r0, _08162688
 _0816267E:
@@ -1017,7 +1017,7 @@ _0816267E:
 	bl VarSet
 	b _08162694
 	.align 2, 0
-_08162688: .4byte 0x00004011
+_08162688: .4byte 0x4011
 _0816268C:
 	ldr r0, _0816269C
 	movs r1, #7
@@ -1091,7 +1091,7 @@ _08162702:
 _08162708: .4byte 0x0000018F
 _0816270C: .4byte 0x03005AF0
 _08162710: .4byte 0xFFFFFED4
-_08162714: .4byte 0x00000739
+_08162714: .4byte 0x739
 _08162718:
 	ldr r3, _0816275C
 	ldr r0, _08162760
@@ -1244,7 +1244,7 @@ _08162820:
 	b _08162848
 	.align 2, 0
 _08162828: .4byte 0x03005AF0
-_0816282C: .4byte 0x00000744
+_0816282C: .4byte 0x744
 _08162830: .4byte 0x0000073C
 _08162834:
 	adds r6, #1
@@ -1527,7 +1527,7 @@ _08162A3C:
 _08162A58: .4byte gFacilityClassToPicIndex
 _08162A5C: .4byte 0x03005AF0
 _08162A60: .4byte 0xFFFFFED4
-_08162A64: .4byte 0x00000739
+_08162A64: .4byte 0x739
 _08162A68:
 	ldr r0, _08162AA0
 	ldr r0, [r0]
@@ -1631,7 +1631,7 @@ _08162B2A:
 	.align 2, 0
 _08162B30: .4byte 0x00000C03
 _08162B34: .4byte gTrainers
-_08162B38: .4byte 0x00006481
+_08162B38: .4byte 0x6481
 _08162B3C:
 	ldr r0, _08162B58
 	cmp r4, r0
@@ -1691,7 +1691,7 @@ _08162B94:
 _08162BB0: .4byte gFacilityClassToTrainerClass
 _08162BB4: .4byte 0x03005AF0
 _08162BB8: .4byte 0xFFFFFED4
-_08162BBC: .4byte 0x00000739
+_08162BBC: .4byte 0x739
 _08162BC0:
 	ldr r0, _08162BEC
 	ldr r0, [r0]
@@ -1814,7 +1814,7 @@ _08162CAC:
 	.align 2, 0
 _08162CB4: .4byte 0x03005AF0
 _08162CB8: .4byte 0xFFFFFED4
-_08162CBC: .4byte 0x00000739
+_08162CBC: .4byte 0x739
 _08162CC0:
 	ldr r0, _08162CE4
 	ldr r0, [r0]
@@ -2110,7 +2110,7 @@ _08162EF6:
 _08162EFC: .4byte 0x0000018F
 _08162F00: .4byte 0x03005AF0
 _08162F04: .4byte 0xFFFFFED4
-_08162F08: .4byte 0x00000739
+_08162F08: .4byte 0x739
 _08162F0C:
 	ldr r3, _08162F50
 	ldr r0, _08162F54
@@ -2481,7 +2481,7 @@ _081631DE:
 	b _081631F2
 	.align 2, 0
 _081631E8: .4byte 0x0000FFFF
-_081631EC: .4byte 0x00000351
+_081631EC: .4byte 0x351
 _081631F0:
 	adds r6, #1
 _081631F2:
@@ -2843,7 +2843,7 @@ _081634A0:
 	bx r1
 	.align 2, 0
 _081634A8: .4byte 0x0000FFFF
-_081634AC: .4byte 0x00000351
+_081634AC: .4byte 0x351
 	thumb_func_end RandomizeFacilityTrainerMonSet
 
 	thumb_func_start FillFactoryTrainerParty
@@ -3590,7 +3590,7 @@ _08163A8C:
 _08163AB0: .4byte gPartnerTrainerId
 _08163AB4: .4byte 0x03005AF0
 _08163AB8: .4byte 0x00000CD6
-_08163ABC: .4byte 0x00408041
+_08163ABC: .4byte 0x408041
 _08163AC0:
 	ldr r0, [r5]
 	ldr r1, _08163AE0
@@ -3607,7 +3607,7 @@ _08163ACE:
 	movs r0, #0
 	b _08163D38
 	.align 2, 0
-_08163AE0: .4byte 0x00800043
+_08163AE0: .4byte 0x800043
 _08163AE4: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case1:
 	movs r5, #0
@@ -3682,7 +3682,7 @@ _08163B40:
 _08163B80: .4byte 0x03005AF0
 _08163B84: .4byte gEnemyParty
 _08163B88: .4byte gBattleTypeFlags
-_08163B8C: .4byte 0x00000808
+_08163B8C: .4byte 0x808
 _08163B90: .4byte gTrainerBattleOpponent_A
 _08163B94: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case3:
@@ -3716,7 +3716,7 @@ _08163BC2:
 	b _08163D38
 	.align 2, 0
 _08163BD4: .4byte gBattleTypeFlags
-_08163BD8: .4byte 0x00010008
+_08163BD8: .4byte 0x10008
 _08163BDC: .4byte 0x000040CE
 _08163BE0: .4byte gTrainerBattleOpponent_A
 _08163BE4: .4byte 0x000003FE
@@ -3749,7 +3749,7 @@ _08163C06:
 	b _08163C3A
 	.align 2, 0
 _08163C20: .4byte gBattleTypeFlags
-_08163C24: .4byte 0x00020008
+_08163C24: .4byte 0x20008
 _08163C28: .4byte 0x000040CE
 _08163C2C: .4byte 0x03005AF0
 _08163C30: .4byte 0x00000CA9
@@ -3784,7 +3784,7 @@ _08163C4C: .4byte Task_StartBattleAfterTransition
 	b _08163C86
 	.align 2, 0
 _08163C70: .4byte gBattleTypeFlags
-_08163C74: .4byte 0x00040008
+_08163C74: .4byte 0x40008
 _08163C78: .4byte 0x03005AF0
 _08163C7C: .4byte 0x00000CA9
 _08163C80:
@@ -3824,7 +3824,7 @@ _08163CB6:
 	b _08163D38
 	.align 2, 0
 _08163CCC: .4byte gBattleTypeFlags
-_08163CD0: .4byte 0x00080008
+_08163CD0: .4byte 0x80008
 _08163CD4: .4byte 0x000040CE
 _08163CD8: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case7:
@@ -3852,7 +3852,7 @@ _08163CEC: .4byte gBattleTypeFlags
 	b _08163D38
 	.align 2, 0
 _08163D10: .4byte gBattleTypeFlags
-_08163D14: .4byte 0x00200008
+_08163D14: .4byte 0x200008
 _08163D18: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case9:
 	ldr r1, _08163D48
@@ -3875,7 +3875,7 @@ _08163D38:
 	b _08163D90
 	.align 2, 0
 _08163D48: .4byte gBattleTypeFlags
-_08163D4C: .4byte 0x00008109
+_08163D4C: .4byte 0x8109
 _08163D50: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case8:
 	ldr r1, _08163D98
@@ -3909,7 +3909,7 @@ _08163D90:
 	bx r0
 	.align 2, 0
 _08163D98: .4byte gBattleTypeFlags
-_08163D9C: .4byte 0x00408049
+_08163D9C: .4byte 0x408049
 _08163DA0: .4byte 0x00000C03
 _08163DA4: .4byte gApproachingTrainerId
 _08163DA8: .4byte MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload
@@ -4937,7 +4937,7 @@ _081645C8:
 	.align 2, 0
 _081645D8: .4byte 0x03005AF0
 _081645DC: .4byte 0x00000CC2
-_081645E0: .4byte 0x00000361
+_081645E0: .4byte 0x361
 	thumb_func_end LoadMultiPartnerCandidatesData
 
 	thumb_func_start GetPotentialPartnerMoveAndSpecies
@@ -5944,7 +5944,7 @@ _08164E1E:
 	.align 2, 0
 _08164E30: .4byte 0x03005AF0
 _08164E34: .4byte 0x0000064C
-_08164E38: .4byte 0x00000734
+_08164E38: .4byte 0x734
 	thumb_func_end ValidateBattleTowerRecordChecksums
 
 	thumb_func_start CalcEmeraldBattleTowerChecksum

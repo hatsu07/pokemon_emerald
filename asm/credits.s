@@ -699,7 +699,7 @@ _08175982:
 	.align 2, 0
 _08175990: .4byte Task_ShowMons
 _08175994: .4byte 0x03005B60
-_08175998: .4byte 0x00000703
+_08175998: .4byte 0x703
 _0817599C: .4byte gIntroCredits_MovingSceneryState
 _081759A0: .4byte Task_WaitPaletteFade
 	thumb_func_end Task_LoadShowMons
@@ -1255,7 +1255,7 @@ _08175DFE:
 	bl BeginNormalPaletteFade
 	b _08175F0A
 	.align 2, 0
-_08175E0C: .4byte 0x00001967
+_08175E0C: .4byte 0x1967
 _08175E10:
 	movs r0, #0xa
 	strh r0, [r3, #8]
@@ -1335,7 +1335,7 @@ _08175E96:
 	bl BeginNormalPaletteFade
 	b _08175F0A
 	.align 2, 0
-_08175EA4: .4byte 0x00001967
+_08175EA4: .4byte 0x1967
 .LTask_UpdatePage_Case5:
 	ldr r0, _08175ED4
 	ldrb r1, [r0, #7]
@@ -3864,10 +3864,10 @@ _08177292:
 	strh r6, [r0]
 	b _081772C2
 	.align 2, 0
-_081772AC: .4byte 0x00004023
-_081772B0: .4byte 0x00000181
+_081772AC: .4byte 0x4023
+_081772B0: .4byte 0x181
 _081772B4: .4byte sCreditsData
-_081772B8: .4byte 0x00000382
+_081772B8: .4byte 0x382
 _081772BC:
 	adds r1, #0x7c
 	movs r0, #0x38
@@ -3882,7 +3882,7 @@ _081772C2:
 	b _081772DC
 	.align 2, 0
 _081772D0: .4byte sCreditsData
-_081772D4: .4byte 0x00000382
+_081772D4: .4byte 0x382
 _081772D8:
 	cmp r6, #0x37
 	bhi _08177338

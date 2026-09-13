@@ -401,7 +401,7 @@ ClearRamScript: @ 0x08098A58
 	bx r0
 	.align 2, 0
 _08098A78: .4byte 0x03005AEC
-_08098A7C: .4byte 0x00003728
+_08098A7C: .4byte 0x3728
 _08098A80: .4byte 0x050000FB
 	thumb_func_end ClearRamScript
 
@@ -457,8 +457,8 @@ InitRamScript: @ 0x08098A84
 _08098AE8: .4byte 0x03005AEC
 _08098AEC: .4byte 0x0000372C
 _08098AF0: .4byte 0x000003E3
-_08098AF4: .4byte 0x00003730
-_08098AF8: .4byte 0x00003728
+_08098AF4: .4byte 0x3730
+_08098AF8: .4byte 0x3728
 _08098AFC:
 	movs r0, #0
 _08098AFE:
@@ -517,8 +517,8 @@ GetRamScript: @ 0x08098B10
 _08098B60: .4byte 0x03005AEC
 _08098B64: .4byte 0x0000372C
 _08098B68: .4byte gRamScriptRetAddr
-_08098B6C: .4byte 0x00003728
-_08098B70: .4byte 0x00003730
+_08098B6C: .4byte 0x3728
+_08098B70: .4byte 0x3730
 _08098B74:
 	bl ClearRamScript
 _08098B78:
@@ -560,7 +560,7 @@ ValidateSavedRamScript: @ 0x08098B80
 	.align 2, 0
 _08098BB8: .4byte 0x03005AEC
 _08098BBC: .4byte 0x0000372C
-_08098BC0: .4byte 0x00003728
+_08098BC0: .4byte 0x3728
 _08098BC4:
 	movs r0, #0
 _08098BC6:
@@ -604,8 +604,8 @@ GetSavedRamScriptIfValid: @ 0x08098BCC
 	.align 2, 0
 _08098C0C: .4byte 0x03005AEC
 _08098C10: .4byte 0x0000372C
-_08098C14: .4byte 0x00003728
-_08098C18: .4byte 0x00003730
+_08098C14: .4byte 0x3728
+_08098C18: .4byte 0x3730
 _08098C1C:
 	bl ClearRamScript
 _08098C20:

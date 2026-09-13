@@ -668,7 +668,7 @@ _080F65E0: .4byte gSpecialVar_Result
 _080F65E4: .4byte gSpecialVar_ContestRank
 _080F65E8: .4byte gCurContestWinnerIsForArtist
 _080F65EC: .4byte gCurContestWinnerSaveIdx
-_080F65F0: .4byte 0x00004086
+_080F65F0: .4byte 0x4086
 _080F65F4: .4byte 0x03005B60
 _080F65F8:
 	ldrh r0, [r4, #8]
@@ -1545,7 +1545,7 @@ _080F6CB0:
 	.align 2, 0
 _080F6CE4: .4byte gBattle_WIN0H
 _080F6CE8: .4byte gBattle_WIN0V
-_080F6CEC: .4byte 0x00005050
+_080F6CEC: .4byte 0x5050
 _080F6CF0: .4byte gContestFinalStandings
 _080F6CF4: .4byte gContestMons
 _080F6CF8: .4byte gContestPlayerMonIndex
@@ -2684,7 +2684,7 @@ _080F75CA:
 	bx r0
 	.align 2, 0
 _080F75F8: .4byte sContestResultsTextWindowGfx + 0xC0
-_080F75FC: .4byte 0x00000107
+_080F75FC: .4byte 0x107
 _080F7600: .4byte sContestResultsTextWindowGfx + 0x20
 _080F7604: .4byte REG_BG0CNT
 _080F7608: .4byte sContestResults
@@ -4853,7 +4853,7 @@ _080F866C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F867C: .4byte 0x00005057
+_080F867C: .4byte 0x5057
 _080F8680: .4byte sContestResults
 	thumb_func_end Task_UpdateContestResultBar
 

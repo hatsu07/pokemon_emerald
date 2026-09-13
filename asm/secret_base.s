@@ -1,6 +1,6 @@
 .include "asm/macros.inc"
 .include "constants/constants.inc"
-.equ SECRET_BASE_BATTLE_TYPE_FLAGS, 0x08000008
+.equ SECRET_BASE_BATTLE_TYPE_FLAGS, (1 << 27) | (1 << 3)
 
 .text
 .syntax unified
@@ -34,7 +34,7 @@ _080E9796:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E97B0: .4byte 0x01000028
+_080E97B0: .4byte 0x1000028
 	thumb_func_end ClearSecretBase
 
 	thumb_func_start ClearSecretBases
@@ -120,7 +120,7 @@ _080E983C:
 _080E9844: .4byte sCurSecretBaseId
 _080E9848: .4byte 0x03005AEC
 _080E984C: .4byte 0x00001A9C
-_080E9850: .4byte 0x00004054
+_080E9850: .4byte 0x4054
 	thumb_func_end TrySetCurSecretBaseIndex
 
 	thumb_func_start CheckPlayerHasSecretBase
@@ -537,11 +537,11 @@ _080E9B44: .4byte sCurSecretBaseId
 _080E9B48: .4byte 0x00001A9C
 _080E9B4C: .4byte 0x00001AA5
 _080E9B50: .4byte 0x03005AF0
-_080E9B54: .4byte 0x00004054
+_080E9B54: .4byte 0x4054
 _080E9B58: .4byte 0x00001A9E
 _080E9B5C: .4byte 0x00001A9D
 _080E9B60: .4byte 0x00001AA9
-_080E9B64: .4byte 0x00004026
+_080E9B64: .4byte 0x4026
 _080E9B68: .4byte gMapHeader
 	thumb_func_end SetPlayerSecretBase
 
@@ -737,7 +737,7 @@ _080E9CD6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9CDC: .4byte 0x00004054
+_080E9CDC: .4byte 0x4054
 _080E9CE0: .4byte 0x03005AEC
 _080E9CE4: .4byte 0x00001AAC
 _080E9CE8: .4byte 0x03005B0C
@@ -787,7 +787,7 @@ SecretBaseMapPopupEnabled: @ 0x080E9D28
 	b _080E9D4E
 	.align 2, 0
 _080E9D44: .4byte gMapHeader
-_080E9D48: .4byte 0x00004097
+_080E9D48: .4byte 0x4097
 _080E9D4C:
 	movs r0, #1
 _080E9D4E:
@@ -1065,7 +1065,7 @@ _080E9F40:
 	bl MapGridSetMetatileIdAt
 	b _080E9FBC
 	.align 2, 0
-_080E9F74: .4byte 0x00004054
+_080E9F74: .4byte 0x4054
 _080E9F78: .4byte 0x03005AEC
 _080E9F7C: .4byte 0x00001A9C
 _080E9F80: .4byte gDecorations
@@ -1103,7 +1103,7 @@ _080E9FBC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9FCC: .4byte 0x00004089
+_080E9FCC: .4byte 0x4089
 _080E9FD0: .4byte 0x00000E0A
 	thumb_func_end InitSecretBaseAppearance
 
@@ -1133,7 +1133,7 @@ InitSecretBaseDecorationSprites: @ 0x080E9FD4
 	.align 2, 0
 _080EA000: .4byte 0x03005AEC
 _080EA004: .4byte 0x0000271C
-_080EA008: .4byte 0x00002728
+_080EA008: .4byte 0x2728
 _080EA00C:
 	ldr r0, _080EA038
 	bl VarGet
@@ -1158,7 +1158,7 @@ _080EA034:
 	movs r6, #0
 	b _080EA1FA
 	.align 2, 0
-_080EA038: .4byte 0x00004054
+_080EA038: .4byte 0x4054
 _080EA03C: .4byte 0x03005AEC
 _080EA040: .4byte 0x00001A9C
 _080EA044:
@@ -1348,7 +1348,7 @@ _080EA1C4: .4byte gSpecialVar_Result
 _080EA1C8: .4byte 0x00003F20
 _080EA1CC: .4byte gDecorations + 0x18
 _080EA1D0: .4byte 0x03005AEC
-_080EA1D4: .4byte 0x00004054
+_080EA1D4: .4byte 0x4054
 _080EA1D8:
 	ldr r1, [sp, #0xc]
 	cmp r1, #7
@@ -1457,7 +1457,7 @@ SetSecretBaseOwnerGfxId: @ 0x080EA274
 	.align 2, 0
 _080EA29C: .4byte 0x0000401F
 _080EA2A0: .4byte sSecretBaseOwnerGfxIds
-_080EA2A4: .4byte 0x00004054
+_080EA2A4: .4byte 0x4054
 	thumb_func_end SetSecretBaseOwnerGfxId
 
 	thumb_func_start SetCurSecretBaseIdFromPosition
@@ -1709,7 +1709,7 @@ RegistryMenu_OnCursorMove: @ 0x080EA46C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080EA488: .4byte 0x00004054
+_080EA488: .4byte 0x4054
 	thumb_func_end RegistryMenu_OnCursorMove
 
 	thumb_func_start DeleteRegistry_Yes
@@ -1742,7 +1742,7 @@ DeleteRegistry_Yes: @ 0x080EA48C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA4C8: .4byte 0x00004054
+_080EA4C8: .4byte 0x4054
 _080EA4CC: .4byte 0x03005AEC
 _080EA4D0: .4byte 0x00001A9E
 _080EA4D4: .4byte gStringVar1
@@ -2204,7 +2204,7 @@ GetCurSecretBaseRegistrationValidity: @ 0x080EA83C
 	strh r1, [r0]
 	b _080EA882
 	.align 2, 0
-_080EA85C: .4byte 0x00004054
+_080EA85C: .4byte 0x4054
 _080EA860: .4byte gSpecialVar_Result
 _080EA864:
 	bl GetNumRegisteredSecretBases
@@ -2259,7 +2259,7 @@ ToggleCurSecretBaseRegistry: @ 0x080EA88C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EA8C8: .4byte 0x00004054
+_080EA8C8: .4byte 0x4054
 _080EA8CC: .4byte 0x03005AEC
 _080EA8D0: .4byte 0x00001A9D
 	thumb_func_end ToggleCurSecretBaseRegistry
@@ -2932,7 +2932,7 @@ GoToSecretBasePCMainMenu: @ 0x080EAE18
 	bl ScriptContext1_SetupScript
 	b _080EAE42
 	.align 2, 0
-_080EAE34: .4byte 0x00004054
+_080EAE34: .4byte 0x4054
 _080EAE38: .4byte SecretBase_EventScript_OpenPCMainMenu
 _080EAE3C:
 	ldr r0, _080EAE50
@@ -2998,7 +2998,7 @@ GetSecretBaseTrainerLoseText: @ 0x080EAE98
 	ldr r0, _080EAEBC
 	b _080EAF22
 	.align 2, 0
-_080EAEB8: .4byte 0x00004054
+_080EAEB8: .4byte 0x4054
 _080EAEBC: .4byte SecretBase_Text_Trainer0Defeated
 _080EAEC0:
 	cmp r0, #1
@@ -3115,7 +3115,7 @@ SetBattledOwnerFromResult: @ 0x080EAF54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAF8C: .4byte 0x00004054
+_080EAF8C: .4byte 0x4054
 _080EAF90: .4byte 0x03005AEC
 _080EAF94: .4byte gSpecialVar_Result
 _080EAF98: .4byte 0x00001A9D
@@ -3181,8 +3181,8 @@ _080EAFE2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EB014: .4byte 0x00004054
-_080EB018: .4byte 0x00000922
+_080EB014: .4byte 0x4054
+_080EB018: .4byte 0x922
 _080EB01C: .4byte 0x03005AEC
 _080EB020: .4byte 0x00001A9D
 _080EB024: .4byte gSpecialVar_0x8004
@@ -3229,7 +3229,7 @@ _080EB05C:
 	strb r0, [r1]
 	b _080EB080
 	.align 2, 0
-_080EB074: .4byte 0x00004054
+_080EB074: .4byte 0x4054
 _080EB078: .4byte sInFriendSecretBase
 _080EB07C:
 	ldr r0, _080EB08C
@@ -3386,7 +3386,7 @@ _080EB1AA:
 	movs r0, #4
 	b _080EB442
 	.align 2, 0
-_080EB1B8: .4byte 0x00000239
+_080EB1B8: .4byte 0x239
 _080EB1BC: .4byte sInFriendSecretBase
 _080EB1C0: .4byte 0x000040EE
 _080EB1C4:
@@ -4962,7 +4962,7 @@ _080EBD84: .4byte 0x000040EC
 _080EBD88: .4byte 0x000040ED
 _080EBD8C: .4byte 0x000040EE
 _080EBD90: .4byte 0x000040EF
-_080EBD94: .4byte 0x00004054
+_080EBD94: .4byte 0x4054
 _080EBD98: .4byte 0x000040F0
 _080EBD9C:
 	ldr r0, _080EBDB0
@@ -5055,7 +5055,7 @@ _080EBE5A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EBE60: .4byte 0x00004054
+_080EBE60: .4byte 0x4054
 _080EBE64: .4byte 0x000040EF
 	thumb_func_end CheckInteractedWithFriendsDollDecor
 
@@ -5084,7 +5084,7 @@ _080EBE92:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EBE98: .4byte 0x00004054
+_080EBE98: .4byte 0x4054
 _080EBE9C: .4byte 0x000040EE
 	thumb_func_end CheckInteractedWithFriendsCushionDecor
 
@@ -5126,7 +5126,7 @@ _080EBEEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EBEF4: .4byte 0x00004054
+_080EBEF4: .4byte 0x4054
 _080EBEF8: .4byte 0x000040EE
 _080EBEFC: .4byte 0x0000C7FF
 _080EBF00: .4byte 0x000040EF
@@ -5171,7 +5171,7 @@ _080EBF54:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EBF5C: .4byte 0x00004054
+_080EBF5C: .4byte 0x4054
 _080EBF60: .4byte 0x000040EE
 _080EBF64: .4byte 0x0000C7FF
 _080EBF68: .4byte 0x000040EF
@@ -5216,7 +5216,7 @@ _080EBFBC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EBFC4: .4byte 0x00004054
+_080EBFC4: .4byte 0x4054
 _080EBFC8: .4byte 0x000040EE
 _080EBFCC: .4byte 0x0000C7FF
 _080EBFD0: .4byte 0x000040EF
@@ -5259,7 +5259,7 @@ _080EC020:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EC028: .4byte 0x00004054
+_080EC028: .4byte 0x4054
 _080EC02C: .4byte 0x000040EE
 _080EC030: .4byte 0x0000C7FF
 _080EC034: .4byte 0x0000FFFE
@@ -5342,7 +5342,7 @@ _080EC06C: .4byte .LSetSecretBaseSecretsTvFlags_Poster_JumpTable
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EC104: .4byte 0x00004054
+_080EC104: .4byte 0x4054
 _080EC108: .4byte 0x000040EE
 	thumb_func_end SetSecretBaseSecretsTvFlags_Poster
 
@@ -5597,7 +5597,7 @@ _080EC144: .4byte .LSetSecretBaseSecretsTvFlags_MiscFurnature_JumpTable
 	movs r0, #0x40
 	b _080EC534
 	.align 2, 0
-_080EC4A4: .4byte 0x00004054
+_080EC4A4: .4byte 0x4054
 _080EC4A8: .4byte 0x000040EE
 .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case172_173_174_175_176_177_188_189_190_191_192_193_194_195_204_205_206_207:
 	ldr r0, _080EC4C8
@@ -5612,7 +5612,7 @@ _080EC4A8: .4byte 0x000040EE
 	movs r0, #8
 	b _080EC534
 	.align 2, 0
-_080EC4C8: .4byte 0x00004054
+_080EC4C8: .4byte 0x4054
 _080EC4CC: .4byte 0x000040EE
 .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case0_7:
 	ldr r0, _080EC4EC
@@ -5627,7 +5627,7 @@ _080EC4CC: .4byte 0x000040EE
 	movs r0, #0x40
 	b _080EC534
 	.align 2, 0
-_080EC4EC: .4byte 0x00004054
+_080EC4EC: .4byte 0x4054
 _080EC4F0: .4byte 0x000040EF
 .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case92_93:
 	ldr r0, _080EC514
@@ -5644,7 +5644,7 @@ _080EC4F0: .4byte 0x000040EF
 	adds r0, r2, #0
 	b _080EC534
 	.align 2, 0
-_080EC514: .4byte 0x00004054
+_080EC514: .4byte 0x4054
 _080EC518: .4byte 0x000040EF
 .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case1_2_3:
 	ldr r0, _080EC544
@@ -5665,7 +5665,7 @@ _080EC534:
 	bl VarSet
 	b .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case4_5_6_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65_66_67_68_69_70_71_72_73_74_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90_96_97_98_100_101_102_103_104_105_106_107_116_117_118_119_120_121_122_123_124_125_126_128_129_130_131_135_140_141_142_143_144_145_146_147_148_149_150_151_152_153_154_155_156_157_158_164_165_166_167_168_169_170_171_178_179_180_181_182_183_184_185_186_187_196_197_198_199_200_201_202_203
 	.align 2, 0
-_080EC544: .4byte 0x00004054
+_080EC544: .4byte 0x4054
 _080EC548: .4byte 0x000040EF
 .LSetSecretBaseSecretsTvFlags_MiscFurnature_Case91_99_108_109_110_111_112_113_114_115_127_132_133_134_136_137_138_139_159_160_161_162_163:
 	ldr r0, _080EC578
@@ -5689,7 +5689,7 @@ _080EC548: .4byte 0x000040EF
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EC578: .4byte 0x00004054
+_080EC578: .4byte 0x4054
 _080EC57C: .4byte 0x000040EF
 	thumb_func_end SetSecretBaseSecretsTvFlags_MiscFurnature
 
@@ -5799,7 +5799,7 @@ _080EC5B8: .4byte .LSetSecretBaseSecretsTvFlags_LargeDecorationSpot_JumpTable
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EC6C0: .4byte 0x00004054
+_080EC6C0: .4byte 0x4054
 _080EC6C4: .4byte 0x000040EF
 	thumb_func_end SetSecretBaseSecretsTvFlags_LargeDecorationSpot
 
@@ -6009,7 +6009,7 @@ _080EC700: .4byte .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_JumpTable
 	movs r0, #8
 	b _080EC9D0
 	.align 2, 0
-_080EC9AC: .4byte 0x00004054
+_080EC9AC: .4byte 0x4054
 _080EC9B0: .4byte 0x000040EF
 .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case91_92:
 	ldr r0, _080EC9E0
@@ -6032,7 +6032,7 @@ _080EC9D0:
 	bl VarSet
 	b .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49_50_51_52_53_54_55_56_57_58_59_60_61_62_63_64_65_66_67_68_69_70_71_72_73_74_75_76_77_78_79_80_81_82_83_84_85_86_87_88_89_90_93_94_95_96_97_98_99_100_101_102_103_104_105_106_108_111_114_115_116_117_118_119_120_121_122_124_128_132_134_136_139_140_141_142_143_144_145_146_147_148_149_150_153_155_156_157_158_161
 	.align 2, 0
-_080EC9E0: .4byte 0x00004054
+_080EC9E0: .4byte 0x4054
 _080EC9E4: .4byte 0x000040EF
 .LSetSecretBaseSecretsTvFlags_SmallDecorationSpot_Case0_1_2:
 	ldr r0, _080ECA14
@@ -6056,7 +6056,7 @@ _080EC9E4: .4byte 0x000040EF
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080ECA14: .4byte 0x00004054
+_080ECA14: .4byte 0x4054
 _080ECA18: .4byte 0x000040EF
 	thumb_func_end SetSecretBaseSecretsTvFlags_SmallDecorationSpot
 
@@ -6104,7 +6104,6 @@ _080ECA6C:
 	bx r0
 	.align 2, 0
 _080ECA74: .4byte 0x0000028E
-_080ECA78: .4byte 0x00004054
+_080ECA78: .4byte 0x4054
 _080ECA7C: .4byte 0x000040EF
 	thumb_func_end SetSecretBaseSecretsTvFlags_SandOrnament
-

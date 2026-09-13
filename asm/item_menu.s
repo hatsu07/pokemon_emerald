@@ -187,7 +187,7 @@ GoToBagMenu: @ 0x081AAA08
 	b _081AAAB2
 	.align 2, 0
 _081AAA2C: .4byte gBagMenu
-_081AAA30: .4byte 0x00000844
+_081AAA30: .4byte 0x844
 _081AAA34:
 	ldr r0, _081AAAB8
 	cmp r5, #0xc
@@ -263,7 +263,7 @@ _081AAABC: .4byte 0x0000081B
 _081AAAC0: .4byte 0x0000081A
 _081AAAC4: .4byte 0x0000081E
 _081AAAC8: .4byte 0x0000081F
-_081AAACC: .4byte 0x00000804
+_081AAACC: .4byte 0x804
 _081AAAD0: .4byte CB2_Bag
 	thumb_func_end GoToBagMenu
 
@@ -428,7 +428,7 @@ _081AAC18: .4byte gMain
 	b _081AAD8A
 	.align 2, 0
 _081AAC38: .4byte gBagMenu
-_081AAC3C: .4byte 0x00000834
+_081AAC3C: .4byte 0x834
 _081AAC40: .4byte gMain
 .LSetupBagMenu_Case8:
 	bl LoadBagMenu_Graphics
@@ -676,7 +676,7 @@ _081AAE42:
 	mov pc, r0
 	.align 2, 0
 _081AAE4C: .4byte gBagMenu
-_081AAE50: .4byte 0x00000834
+_081AAE50: .4byte 0x834
 _081AAE54: .4byte .LLoadBagMenu_Graphics_JumpTable
 .LLoadBagMenu_Graphics_JumpTable: @ jump table
 	.4byte .LLoadBagMenu_Graphics_Case0 @ case 0
@@ -778,7 +778,7 @@ _081AAF22:
 	.align 2, 0
 _081AAF30: .4byte gBagPaletteTable
 _081AAF34: .4byte gBagMenu
-_081AAF38: .4byte 0x00000834
+_081AAF38: .4byte 0x834
 _081AAF3C:
 	bl LoadListMenuArrowsGfx
 	ldr r0, [r4]
@@ -789,7 +789,7 @@ _081AAF3C:
 	movs r0, #1
 	b _081AAF56
 	.align 2, 0
-_081AAF50: .4byte 0x00000834
+_081AAF50: .4byte 0x834
 _081AAF54:
 	movs r0, #0
 _081AAF56:
@@ -930,7 +930,7 @@ _081AB026:
 _081AB050: .4byte gBagPockets
 _081AB054: .4byte gBagMenu
 _081AB058: .4byte 0x0000081B
-_081AB05C: .4byte 0x00000829
+_081AB05C: .4byte 0x829
 _081AB060: .4byte sBagListBuffer2
 _081AB064: .4byte sBagListBuffer1
 _081AB068: .4byte gText_CloseBag
@@ -1003,7 +1003,7 @@ _081AB0BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AB0F0: .4byte 0x00000829
+_081AB0F0: .4byte 0x829
 _081AB0F4: .4byte sBagListBuffer2
 _081AB0F8: .4byte sBagListBuffer1
 _081AB0FC: .4byte gBagMenu
@@ -1369,7 +1369,7 @@ _081AB3FA:
 	bx r0
 	.align 2, 0
 _081AB408: .4byte 0x03005AEC
-_081AB40C: .4byte 0x00000496
+_081AB40C: .4byte 0x496
 _081AB410: .4byte sRegisteredSelect_Gfx
 	thumb_func_end PrintItemQuantityPlusGFX
 
@@ -1591,7 +1591,7 @@ _081AB5B6:
 _081AB5C0: .4byte gBagMenu
 _081AB5C4: .4byte 0x0000081E
 _081AB5C8: .4byte gBagPosition
-_081AB5CC: .4byte 0x00000829
+_081AB5CC: .4byte 0x829
 	thumb_func_end bag_menu_add_pocket_scroll_arrow_indicators_maybe
 
 	thumb_func_start BagDestroyPocketScrollArrowPair
@@ -1875,7 +1875,7 @@ _081AB7DA:
 	b _081AB80C
 	.align 2, 0
 _081AB7F4: .4byte gBagMenu
-_081AB7F8: .4byte 0x00000829
+_081AB7F8: .4byte 0x829
 _081AB7FC: .4byte 0x0000081B
 _081AB800: .4byte 0x0000082E
 _081AB804:
@@ -2340,7 +2340,7 @@ _081ABB58:
 	.align 2, 0
 _081ABB90: .4byte gBagMenu
 _081ABB94: .4byte gBagPosition
-_081ABB98: .4byte 0x00000829
+_081ABB98: .4byte 0x829
 _081ABB9C:
 	ldrb r0, [r6]
 	bl ListMenu_ProcessInput
@@ -2644,7 +2644,7 @@ _081ABE00: .4byte gBagPosition
 _081ABE04: .4byte gSprites
 _081ABE08: .4byte gBagMenu
 _081ABE0C: .4byte 0x0000081B
-_081ABE10: .4byte 0x00000806
+_081ABE10: .4byte 0x806
 _081ABE14: .4byte gStringVar4
 _081ABE18: .4byte gText_BagPocketNameTable
 _081ABE1C:
@@ -2914,7 +2914,7 @@ BagMenu_DrawPocketIndicatorSquare: @ 0x081AC030
 	bl FillBgTilemapBufferRect_Palette0
 	b _081AC072
 	.align 2, 0
-_081AC058: .4byte 0x00001017
+_081AC058: .4byte 0x1017
 _081AC05C:
 	ldr r1, _081AC080
 	adds r2, r0, #5
@@ -3412,7 +3412,7 @@ _081AC428: .4byte .LOpenContextMenu_JumpTable1
 _081AC478: .4byte gSpecialVar_ItemId
 _081AC47C: .4byte gBagMenu
 _081AC480: .4byte sContextMenuItems_BattleUse
-_081AC484: .4byte 0x00000828
+_081AC484: .4byte 0x828
 _081AC488:
 	ldr r0, _081AC4A0
 	ldr r1, [r0]
@@ -3428,7 +3428,7 @@ _081AC488:
 	.align 2, 0
 _081AC4A0: .4byte gBagMenu
 _081AC4A4: .4byte sContextMenuItems_Cancel
-_081AC4A8: .4byte 0x00000828
+_081AC4A8: .4byte 0x828
 _081AC4AC:
 	ldr r0, _081AC4C4
 	ldr r1, [r0]
@@ -3444,7 +3444,7 @@ _081AC4AC:
 	.align 2, 0
 _081AC4C4: .4byte gBagMenu
 _081AC4C8: .4byte sContextMenuItems_BerryBlenderCrush
-_081AC4CC: .4byte 0x00000828
+_081AC4CC: .4byte 0x828
 .LOpenContextMenu_Case8:
 	ldr r4, _081AC4FC
 	ldrh r0, [r4]
@@ -3470,7 +3470,7 @@ _081AC4CC: .4byte 0x00000828
 _081AC4FC: .4byte gSpecialVar_ItemId
 _081AC500: .4byte gBagMenu
 _081AC504: .4byte sContextMenuItems_Apprentice
-_081AC508: .4byte 0x00000828
+_081AC508: .4byte 0x828
 _081AC50C:
 	ldr r0, _081AC524
 	ldr r1, [r0]
@@ -3486,7 +3486,7 @@ _081AC50C:
 	.align 2, 0
 _081AC524: .4byte gBagMenu
 _081AC528: .4byte sContextMenuItems_Cancel
-_081AC52C: .4byte 0x00000828
+_081AC52C: .4byte 0x828
 .LOpenContextMenu_Case6:
 	ldr r4, _081AC55C
 	ldrh r0, [r4]
@@ -3512,7 +3512,7 @@ _081AC52C: .4byte 0x00000828
 _081AC55C: .4byte gSpecialVar_ItemId
 _081AC560: .4byte gBagMenu
 _081AC564: .4byte sContextMenuItems_FavorLady
-_081AC568: .4byte 0x00000828
+_081AC568: .4byte 0x828
 _081AC56C:
 	ldr r0, _081AC584
 	ldr r1, [r0]
@@ -3528,7 +3528,7 @@ _081AC56C:
 	.align 2, 0
 _081AC584: .4byte gBagMenu
 _081AC588: .4byte sContextMenuItems_Cancel
-_081AC58C: .4byte 0x00000828
+_081AC58C: .4byte 0x828
 .LOpenContextMenu_Case7:
 	ldr r4, _081AC5BC
 	ldrh r0, [r4]
@@ -3554,7 +3554,7 @@ _081AC58C: .4byte 0x00000828
 _081AC5BC: .4byte gSpecialVar_ItemId
 _081AC5C0: .4byte gBagMenu
 _081AC5C4: .4byte sContextMenuItems_QuizLady
-_081AC5C8: .4byte 0x00000828
+_081AC5C8: .4byte 0x828
 _081AC5CC:
 	ldr r0, _081AC5E4
 	ldr r1, [r0]
@@ -3570,7 +3570,7 @@ _081AC5CC:
 	.align 2, 0
 _081AC5E4: .4byte gBagMenu
 _081AC5E8: .4byte sContextMenuItems_Cancel
-_081AC5EC: .4byte 0x00000828
+_081AC5EC: .4byte 0x828
 .LOpenContextMenu_Case1_2_3_5:
 	bl MenuHelpers_IsLinkActive
 	lsls r0, r0, #0x18
@@ -3608,7 +3608,7 @@ _081AC630: .4byte gBagPosition
 _081AC634: .4byte gSpecialVar_ItemId
 _081AC638: .4byte gBagMenu
 _081AC63C: .4byte sContextMenuItems_Cancel
-_081AC640: .4byte 0x00000828
+_081AC640: .4byte 0x828
 _081AC644:
 	ldr r0, _081AC65C
 	ldr r1, [r0]
@@ -3624,7 +3624,7 @@ _081AC644:
 	.align 2, 0
 _081AC65C: .4byte gBagMenu
 _081AC660: .4byte sContextMenuItems_Give
-_081AC664: .4byte 0x00000828
+_081AC664: .4byte 0x828
 _081AC668:
 	ldr r0, _081AC67C
 	ldrb r0, [r0, #5]
@@ -3681,8 +3681,8 @@ _081AC6CE:
 	b _081AC7D6
 	.align 2, 0
 _081AC6DC: .4byte gBagMenu
-_081AC6E0: .4byte 0x00000824
-_081AC6E4: .4byte 0x00000828
+_081AC6E0: .4byte 0x824
+_081AC6E4: .4byte 0x828
 _081AC6E8: .4byte sContextMenuItems_ItemsPocket
 _081AC6EC: .4byte gSpecialVar_ItemId
 _081AC6F0:
@@ -3738,14 +3738,14 @@ _081AC73E:
 	b _081AC7D6
 	.align 2, 0
 _081AC754: .4byte gBagMenu
-_081AC758: .4byte 0x00000824
-_081AC75C: .4byte 0x00000828
+_081AC758: .4byte 0x824
+_081AC75C: .4byte 0x828
 _081AC760: .4byte sContextMenuItems_KeyItemsPocket
 _081AC764: .4byte 0x03005AEC
-_081AC768: .4byte 0x00000496
+_081AC768: .4byte 0x496
 _081AC76C: .4byte gSpecialVar_ItemId
-_081AC770: .4byte 0x00000825
-_081AC774: .4byte 0x00000103
+_081AC770: .4byte 0x825
+_081AC774: .4byte 0x103
 .LOpenContextMenu_Case1:
 	ldr r0, _081AC790
 	ldr r1, [r0]
@@ -3761,7 +3761,7 @@ _081AC774: .4byte 0x00000103
 	.align 2, 0
 _081AC790: .4byte gBagMenu
 _081AC794: .4byte sContextMenuItems_BallsPocket
-_081AC798: .4byte 0x00000828
+_081AC798: .4byte 0x828
 .LOpenContextMenu_Case2:
 	ldr r0, _081AC7B4
 	ldr r1, [r0]
@@ -3777,7 +3777,7 @@ _081AC798: .4byte 0x00000828
 	.align 2, 0
 _081AC7B4: .4byte gBagMenu
 _081AC7B8: .4byte sContextMenuItems_TmHmPocket
-_081AC7BC: .4byte 0x00000828
+_081AC7BC: .4byte 0x828
 .LOpenContextMenu_Case3:
 	ldr r0, _081AC800
 	ldr r1, [r0]
@@ -3811,7 +3811,7 @@ _081AC7D6:
 	.align 2, 0
 _081AC800: .4byte gBagMenu
 _081AC804: .4byte sContextMenuItems_BerriesPocket
-_081AC808: .4byte 0x00000828
+_081AC808: .4byte 0x828
 _081AC80C: .4byte gBagPosition
 _081AC810: .4byte gSpecialVar_ItemId
 _081AC814:
@@ -3854,7 +3854,7 @@ _081AC860: .4byte gStringVar1
 _081AC864: .4byte gStringVar4
 _081AC868: .4byte gText_Var1IsSelected
 _081AC86C: .4byte gBagMenu
-_081AC870: .4byte 0x00000828
+_081AC870: .4byte 0x828
 _081AC874:
 	cmp r0, #2
 	bne _081AC888
@@ -3949,7 +3949,7 @@ PrintContextMenuItems: @ 0x081AC8BC
 	bx r0
 	.align 2, 0
 _081AC92C: .4byte gBagMenu
-_081AC930: .4byte 0x00000828
+_081AC930: .4byte 0x828
 _081AC934: .4byte sItemMenuActions
 	thumb_func_end PrintContextMenuItems
 
@@ -4032,7 +4032,7 @@ Task_ItemContext_Normal: @ 0x081AC9A8
 	b _081AC9EC
 	.align 2, 0
 _081AC9D0: .4byte gBagMenu
-_081AC9D4: .4byte 0x00000828
+_081AC9D4: .4byte 0x828
 _081AC9D8: .4byte 0x03005B60
 _081AC9DC: .4byte Task_HandleInBattleItemMenuInput
 _081AC9E0:
@@ -4186,7 +4186,7 @@ _081ACAEA:
 	b _081ACBE8
 	.align 2, 0
 _081ACB0C: .4byte gBagMenu
-_081ACB10: .4byte 0x00000828
+_081ACB10: .4byte 0x828
 _081ACB14:
 	movs r0, #0x20
 	ands r0, r1
@@ -4322,7 +4322,7 @@ IsValidContextMenuPos: @ 0x081ACBF4
 	b _081ACC2A
 	.align 2, 0
 _081ACC20: .4byte gBagMenu
-_081ACC24: .4byte 0x00000828
+_081ACC24: .4byte 0x828
 _081ACC28:
 	movs r0, #0
 _081ACC2A:
@@ -4346,7 +4346,7 @@ BagMenu_RemoveSomeWindow: @ 0x081ACC30
 	b _081ACC6E
 	.align 2, 0
 _081ACC48: .4byte gBagMenu
-_081ACC4C: .4byte 0x00000828
+_081ACC4C: .4byte 0x828
 _081ACC50:
 	cmp r0, #2
 	bne _081ACC5C
@@ -4606,7 +4606,7 @@ Task_ChooseHowManyToToss: @ 0x081ACE3C
 	.align 2, 0
 _081ACE74: .4byte 0x03005B68
 _081ACE78: .4byte gBagMenu
-_081ACE7C: .4byte 0x00000817
+_081ACE7C: .4byte 0x817
 _081ACE80:
 	ldr r0, _081ACEA0
 	ldrh r1, [r0, #0x2e]
@@ -4802,7 +4802,7 @@ ItemMenu_Register: @ 0x081ACFE4
 _081AD01C: .4byte 0x03005B68
 _081AD020: .4byte gBagPosition
 _081AD024: .4byte 0x03005AEC
-_081AD028: .4byte 0x00000496
+_081AD028: .4byte 0x496
 _081AD02C: .4byte gSpecialVar_ItemId
 _081AD030:
 	strh r2, [r1]
@@ -5229,7 +5229,7 @@ _081AD348:
 	b _081AD3C8
 	.align 2, 0
 _081AD3AC: .4byte 0x03005AEC
-_081AD3B0: .4byte 0x00000496
+_081AD3B0: .4byte 0x496
 _081AD3B4: .4byte gSpecialVar_ItemId
 _081AD3B8: .4byte 0x03005B60
 _081AD3BC:
@@ -5465,7 +5465,7 @@ bag_menu_leave_maybe_2: @ 0x081AD57C
 	bx r0
 	.align 2, 0
 _081AD5A0: .4byte gBagMenu
-_081AD5A4: .4byte 0x00000818
+_081AD5A4: .4byte 0x818
 	thumb_func_end bag_menu_leave_maybe_2
 
 	thumb_func_start Task_ChooseHowManyToSell
@@ -5508,7 +5508,7 @@ Task_ChooseHowManyToSell: @ 0x081AD5A8
 	.align 2, 0
 _081AD5F8: .4byte 0x03005B68
 _081AD5FC: .4byte gBagMenu
-_081AD600: .4byte 0x00000818
+_081AD600: .4byte 0x818
 _081AD604: .4byte gSpecialVar_ItemId
 _081AD608:
 	ldr r0, _081AD628
@@ -5709,7 +5709,7 @@ _081AD7BC: .4byte gSpecialVar_ItemId
 _081AD7C0: .4byte 0x03005AEC
 _081AD7C4: .4byte sSaveAndFrontendWork24
 _081AD7C8: .4byte gBagMenu
-_081AD7CC: .4byte 0x00000819
+_081AD7CC: .4byte 0x819
 _081AD7D0: .4byte WaitAfterItemSell
 	thumb_func_end SellItem
 
@@ -5834,7 +5834,7 @@ Task_ChooseHowManyToDeposit: @ 0x081AD890
 	.align 2, 0
 _081AD8C8: .4byte 0x03005B68
 _081AD8CC: .4byte gBagMenu
-_081AD8D0: .4byte 0x00000817
+_081AD8D0: .4byte 0x817
 _081AD8D4:
 	ldr r0, _081AD8F4
 	ldrh r1, [r0, #0x2e]

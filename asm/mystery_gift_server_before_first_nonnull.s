@@ -162,6 +162,6 @@ _0801CC3E:
 	bx r0
 	.align 2, 0
 _0801CC54: .4byte sDebugFile_MEventServer
-_0801CC58: .4byte 0x00000101
+_0801CC58: .4byte 0x101
 _0801CC5C: .4byte sAssert_MEventSendSize
 	thumb_func_end mevent_srv_common_init_send

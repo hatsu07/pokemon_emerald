@@ -1277,7 +1277,7 @@ TryPushBoulder: @ 0x0808AB9C
 	movs r0, #1
 	b _0808AC3E
 	.align 2, 0
-_0808AC34: .4byte 0x00000889
+_0808AC34: .4byte 0x889
 _0808AC38: .4byte gObjectEvents
 _0808AC3C:
 	movs r0, #0

@@ -1439,7 +1439,7 @@ _0813E848:
 	bl BeginNormalPaletteFade
 	bl _0813F26C
 	.align 2, 0
-_0813E870: .4byte 0x00000179
+_0813E870: .4byte 0x179
 _0813E874: .4byte 0x03005B60
 _0813E878:
 	ldr r0, _0813E8A4
@@ -1716,7 +1716,7 @@ _0813EA66:
 	.align 2, 0
 _0813EAD4: .4byte gStringVar4
 _0813EAD8: .4byte gText_CongratsPkmnEvolved
-_0813EADC: .4byte 0x00000173
+_0813EADC: .4byte 0x173
 _0813EAE0: .4byte 0x03005B60
 .LTask_EvolutionScene_Case15:
 	movs r0, #0
@@ -2717,7 +2717,7 @@ _0813F382:
 	adds r0, r0, r1
 	b _0813F770
 	.align 2, 0
-_0813F39C: .4byte 0x00000179
+_0813F39C: .4byte 0x179
 _0813F3A0: .4byte 0x03005B60
 .LTask_TradeEvolutionScene_Case3:
 	bl IsSEPlaying
@@ -2742,7 +2742,7 @@ _0813F3B4:
 	movs r1, #4
 	b _0813FA90
 	.align 2, 0
-_0813F3D4: .4byte 0x00000179
+_0813F3D4: .4byte 0x179
 _0813F3D8: .4byte 0x03005B60
 _0813F3DC:
 	ldr r0, _0813F430
@@ -2789,7 +2789,7 @@ _0813F434: .4byte gSprites
 _0813F438: .4byte sEvoStructPtr
 _0813F43C: .4byte gBattleCommunication
 _0813F440: .4byte 0x03005B60
-_0813F444: .4byte 0x00000603
+_0813F444: .4byte 0x603
 _0813F448:
 	ldr r4, _0813F480
 	ldrb r0, [r4, #2]
@@ -3003,7 +3003,7 @@ _0813F5AE:
 	.align 2, 0
 _0813F61C: .4byte gStringVar4
 _0813F620: .4byte gText_CongratsPkmnEvolved
-_0813F624: .4byte 0x00000173
+_0813F624: .4byte 0x173
 _0813F628: .4byte 0x03005B60
 .LTask_TradeEvolutionScene_Case13:
 	movs r0, #0
@@ -3085,7 +3085,7 @@ _0813F6B8:
 	adds r1, r1, r0
 	b _0813F848
 	.align 2, 0
-_0813F6D4: .4byte 0x00000179
+_0813F6D4: .4byte 0x179
 _0813F6D8: .4byte sText_CommunicationStandby_Copy_BerryBlender
 _0813F6DC: .4byte 0x03005B60
 .LTask_TradeEvolutionScene_Case14:
@@ -4323,8 +4323,8 @@ _08140174: .4byte gEvolutionSceneData_08594D50
 _08140178: .4byte sBgAnim_Gfx
 _0814017C: .4byte sBgAnim_Inner_Tilemap
 _08140180: .4byte sBgAnim_Outer_Tilemap
-_08140184: .4byte 0x00000442
-_08140188: .4byte 0x00000808
+_08140184: .4byte 0x442
+_08140188: .4byte 0x808
 _0814018C:
 	ldr r1, _081401BC
 	movs r0, #0x50
@@ -4347,8 +4347,8 @@ _081401A6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081401BC: .4byte 0x00000842
-_081401C0: .4byte 0x00000808
+_081401BC: .4byte 0x842
+_081401C0: .4byte 0x808
 _081401C4: .4byte Task_UpdateBgPalette
 	thumb_func_end InitMovingBackgroundTask
 

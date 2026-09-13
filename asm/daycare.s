@@ -262,7 +262,7 @@ StoreSelectedPokemonInDaycare: @ 0x0806F670
 	.align 2, 0
 _0806F694: .4byte gPlayerParty
 _0806F698: .4byte 0x03005AEC
-_0806F69C: .4byte 0x00003030
+_0806F69C: .4byte 0x3030
 	thumb_func_end StoreSelectedPokemonInDaycare
 
 	thumb_func_start ShiftDaycareSlots
@@ -467,7 +467,7 @@ TakePokemonFromDaycare: @ 0x0806F81C
 	bx r1
 	.align 2, 0
 _0806F838: .4byte 0x03005AEC
-_0806F83C: .4byte 0x00003030
+_0806F83C: .4byte 0x3030
 _0806F840: .4byte gSpecialVar_0x8004
 	thumb_func_end TakePokemonFromDaycare
 
@@ -609,7 +609,7 @@ GetDaycareCost: @ 0x0806F930
 	bx r0
 	.align 2, 0
 _0806F94C: .4byte 0x03005AEC
-_0806F950: .4byte 0x00003030
+_0806F950: .4byte 0x3030
 _0806F954: .4byte gSpecialVar_0x8004
 _0806F958: .4byte gSpecialVar_0x8005
 	thumb_func_end GetDaycareCost
@@ -634,7 +634,7 @@ Debug_AddDaycareSteps: @ 0x0806F95C
 	.align 2, 0
 _0806F97C: .4byte 0x03005AEC
 _0806F980: .4byte 0x000030B8
-_0806F984: .4byte 0x00003144
+_0806F984: .4byte 0x3144
 	thumb_func_end Debug_AddDaycareSteps
 
 	thumb_func_start GetNumLevelsGainedFromDaycare
@@ -659,7 +659,7 @@ GetNumLevelsGainedFromDaycare: @ 0x0806F988
 	.align 2, 0
 _0806F9AC: .4byte 0x03005AEC
 _0806F9B0: .4byte gSpecialVar_0x8004
-_0806F9B4: .4byte 0x00003030
+_0806F9B4: .4byte 0x3030
 _0806F9B8:
 	ldrh r0, [r5]
 	adds r1, r0, #0
@@ -676,7 +676,7 @@ _0806F9CE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806F9D4: .4byte 0x00003030
+_0806F9D4: .4byte 0x3030
 	thumb_func_end GetNumLevelsGainedFromDaycare
 
 	thumb_func_start ClearDaycareMonMail
@@ -1020,7 +1020,7 @@ TriggerPendingDaycareEgg: @ 0x0806FC38
 	bx r0
 	.align 2, 0
 _0806FC4C: .4byte 0x03005AEC
-_0806FC50: .4byte 0x00003030
+_0806FC50: .4byte 0x3030
 	thumb_func_end TriggerPendingDaycareEgg
 
 	thumb_func_start TriggerPendingDaycareMaleEgg
@@ -1035,7 +1035,7 @@ TriggerPendingDaycareMaleEgg: @ 0x0806FC54
 	bx r0
 	.align 2, 0
 _0806FC68: .4byte 0x03005AEC
-_0806FC6C: .4byte 0x00003030
+_0806FC6C: .4byte 0x3030
 	thumb_func_end TriggerPendingDaycareMaleEgg
 
 	thumb_func_start RemoveIVIndexFromList
@@ -1341,7 +1341,7 @@ _0806FEAE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806FEBC: .4byte 0x00000471
+_0806FEBC: .4byte 0x471
 _0806FEC0: .4byte gEggMoves
 _0806FEC4: .4byte 0x00004E20
 	thumb_func_end GetEggMoves
@@ -1647,7 +1647,7 @@ _080700E2:
 	.align 2, 0
 _08070118: .4byte sHatchedEggFatherMoves
 _0807011C: .4byte 0x0000FFFF
-_08070120: .4byte 0x00000121
+_08070120: .4byte 0x121
 _08070124: .4byte sHatchedEggFinalMoves
 _08070128: .4byte sHatchedEggMotherMoves
 _0807012C: .4byte sHatchedEggLevelUpMoves
@@ -1712,7 +1712,7 @@ RejectEggFromDayCare:
 	bx r0
 	.align 2, 0
 _08070194: .4byte 0x03005AEC
-_08070198: .4byte 0x00003030
+_08070198: .4byte 0x3030
 	thumb_func_end RejectEggFromDayCare
 
 	thumb_func_start AlterEggSpeciesWithIncenseItem
@@ -1918,7 +1918,7 @@ _0807030C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0807031C: .4byte 0x00000183
+_0807031C: .4byte 0x183
 	thumb_func_end DetermineEggSpeciesAndParentSlots
 
 	thumb_func_start _GiveEggFromDaycare
@@ -2135,7 +2135,7 @@ GiveEggFromDaycare: @ 0x080704D0
 	bx r0
 	.align 2, 0
 _080704E4: .4byte 0x03005AEC
-_080704E8: .4byte 0x00003030
+_080704E8: .4byte 0x3030
 	thumb_func_end GiveEggFromDaycare
 
 	thumb_func_start _DoEggActions_CheckHatch
@@ -2287,7 +2287,7 @@ ShouldEggHatch: @ 0x080705F8
 	bx r1
 	.align 2, 0
 _08070610: .4byte 0x03005AEC
-_08070614: .4byte 0x00003030
+_08070614: .4byte 0x3030
 	thumb_func_end ShouldEggHatch
 
 	thumb_func_start IsEggPending
@@ -2386,7 +2386,7 @@ GetDaycareMonNicknames: @ 0x080706BC
 	bx r0
 	.align 2, 0
 _080706D0: .4byte 0x03005AEC
-_080706D4: .4byte 0x00003030
+_080706D4: .4byte 0x3030
 	thumb_func_end GetDaycareMonNicknames
 
 	thumb_func_start GetDaycareState
@@ -2404,7 +2404,7 @@ GetDaycareState: @ 0x080706D8
 	b _0807071A
 	.align 2, 0
 _080706F0: .4byte 0x03005AEC
-_080706F4: .4byte 0x00003030
+_080706F4: .4byte 0x3030
 _080706F8:
 	ldr r0, [r4]
 	ldr r1, _08070710
@@ -2417,7 +2417,7 @@ _080706F8:
 	movs r0, #0
 	b _0807071A
 	.align 2, 0
-_08070710: .4byte 0x00003030
+_08070710: .4byte 0x3030
 _08070714:
 	adds r0, #1
 	lsls r0, r0, #0x18
@@ -2446,7 +2446,7 @@ _08070738:
 	bx r1
 	.align 2, 0
 _0807073C: .4byte 0x03005AEC
-_08070740: .4byte 0x00003030
+_08070740: .4byte 0x3030
 	thumb_func_end GetDaycarePokemonCount
 
 	thumb_func_start EggGroupsOverlap
@@ -2647,7 +2647,7 @@ GetDaycareCompatibilityScoreFromSave:
 	bx r1
 	.align 2, 0
 _080708AC: .4byte 0x03005AEC
-_080708B0: .4byte 0x00003030
+_080708B0: .4byte 0x3030
 	thumb_func_end GetDaycareCompatibilityScoreFromSave
 
 	thumb_func_start SetDaycareCompatibilityString
@@ -3108,7 +3108,7 @@ _08070C10:
 	bx r0
 	.align 2, 0
 _08070C1C: .4byte 0x03005AEC
-_08070C20: .4byte 0x00003030
+_08070C20: .4byte 0x3030
 	thumb_func_end DaycarePrintMonInfo
 
 	thumb_func_start Task_HandleDaycareLevelMenuInput

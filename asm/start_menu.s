@@ -16,8 +16,8 @@ SetDexPokemonPokenavFlags: @ 0x0809ECF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809ED10: .4byte 0x00000861
-_0809ED14: .4byte 0x00000862
+_0809ED10: .4byte 0x861
+_0809ED14: .4byte 0x862
 	thumb_func_end SetDexPokemonPokenavFlags
 
 	thumb_func_start BuildStartMenuActions
@@ -133,8 +133,8 @@ _0809EDEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809EE08: .4byte 0x00000861
-_0809EE0C: .4byte 0x00000862
+_0809EE08: .4byte 0x861
+_0809EE0C: .4byte 0x862
 	thumb_func_end BuildNormalStartMenu
 
 	thumb_func_start BuildSafariZoneStartMenu
@@ -183,7 +183,7 @@ _0809EE62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809EE78: .4byte 0x00000862
+_0809EE78: .4byte 0x862
 	thumb_func_end BuildLinkModeStartMenu
 
 	thumb_func_start BuildUnionRoomStartMenu
@@ -211,7 +211,7 @@ _0809EE9E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809EEB4: .4byte 0x00000862
+_0809EEB4: .4byte 0x862
 	thumb_func_end BuildUnionRoomStartMenu
 
 	thumb_func_start BuildBattlePikeStartMenu
@@ -2550,7 +2550,7 @@ _080A00B6:
 	b _080A0130
 	.align 2, 0
 _080A00F4: .4byte gStartMenuData_084E8CA8
-_080A00F8: .4byte 0x00000861
+_080A00F8: .4byte 0x861
 _080A00FC: .4byte 0xFFFFFF00
 _080A0100: .4byte sSaveInfoWindowId
 _080A0104: .4byte 0x03005AF0

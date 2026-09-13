@@ -872,7 +872,7 @@ _08118F14: .4byte 0x0000FFFE
 	b _08118F78
 	.align 2, 0
 _08118F50: .4byte 0x03005B60
-_08118F54: .4byte 0x00001842
+_08118F54: .4byte 0x1842
 _08118F58:
 	ldrh r2, [r1, #0x10]
 	movs r0, #0x1f
@@ -1093,8 +1093,8 @@ _081190D0: .4byte .LBattleIntroSlide3_JumpTable
 	movs r0, #0x10
 	b _08119136
 	.align 2, 0
-_08119120: .4byte 0x00001842
-_08119124: .4byte 0x00000808
+_08119120: .4byte 0x1842
+_08119124: .4byte 0x808
 _08119128: .4byte 0x03005B60
 _0811912C: .4byte gBattleTypeFlags
 _08119130: .4byte sHeapHeaderFlags

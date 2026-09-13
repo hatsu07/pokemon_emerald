@@ -33,9 +33,9 @@ _081794CE:
 	.align 2, 0
 _081794D4: .4byte 0x000008AF
 _081794D8: .4byte 0x03005AEC
-_081794DC: .4byte 0x00004718
+_081794DC: .4byte 0x4718
 _081794E0: .4byte 0x0003000A
-_081794E4: .4byte 0x00030009
+_081794E4: .4byte 0x30009
 _081794E8: .4byte 0x0003000B
 _081794EC:
 	movs r0, #0
@@ -85,7 +85,7 @@ DoBrailleDigEffect: @ 0x081794F4
 _0817954C: .4byte 0x0000022A
 _08179550: .4byte 0x0000022B
 _08179554: .4byte 0x00000E32
-_08179558: .4byte 0x00000233
+_08179558: .4byte 0x233
 _0817955C: .4byte 0x00000E34
 _08179560: .4byte 0x000008AF
 	thumb_func_end DoBrailleDigEffect
@@ -281,9 +281,9 @@ _081796C8:
 	b _081796E6
 	.align 2, 0
 _081796D0: .4byte 0x03005AEC
-_081796D4: .4byte 0x00170006
-_081796D8: .4byte 0x00170005
-_081796DC: .4byte 0x00170007
+_081796D4: .4byte 0x170006
+_081796D8: .4byte 0x170005
+_081796DC: .4byte 0x170007
 _081796E0: .4byte sIsRegisteelPuzzle
 _081796E4:
 	movs r0, #0
@@ -360,7 +360,7 @@ DoBrailleRegirockEffect:
 _08179774: .4byte 0x0000022A
 _08179778: .4byte 0x0000022B
 _0817977C: .4byte 0x00000E32
-_08179780: .4byte 0x00000233
+_08179780: .4byte 0x233
 _08179784: .4byte 0x00000E34
 	thumb_func_end DoBrailleRegirockEffect
 
@@ -390,8 +390,8 @@ ShouldDoBrailleRegisteelEffect:
 	.align 2, 0
 _081797B4: .4byte 0x000008B2
 _081797B8: .4byte 0x03005AEC
-_081797BC: .4byte 0x00004418
-_081797C0: .4byte 0x00190008
+_081797BC: .4byte 0x4418
+_081797C0: .4byte 0x190008
 _081797C4: .4byte sIsRegisteelPuzzle
 _081797C8:
 	movs r0, #0
@@ -467,7 +467,7 @@ DoBrailleRegisteelEffect: @ 0x081797FC
 _08179854: .4byte 0x0000022A
 _08179858: .4byte 0x0000022B
 _0817985C: .4byte 0x00000E32
-_08179860: .4byte 0x00000233
+_08179860: .4byte 0x233
 _08179864: .4byte 0x00000E34
 _08179868: .4byte 0x000008B2
 	thumb_func_end DoBrailleRegisteelEffect
@@ -555,7 +555,7 @@ _081798EE:
 	b _08179A12
 	.align 2, 0
 _08179900: .4byte 0x03005AEC
-_08179904: .4byte 0x00004318
+_08179904: .4byte 0x4318
 _08179908: .4byte 0x000008B1
 _0817990C:
 	movs r0, #1
@@ -665,7 +665,7 @@ _081799E8: .4byte 0x0000403B
 _081799EC: .4byte 0x0000FFFF
 _081799F0: .4byte 0x0000403C
 _081799F4: .4byte 0x03005AEC
-_081799F8: .4byte 0x00150008
+_081799F8: .4byte 0x150008
 _081799FC:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18

@@ -269,7 +269,7 @@ FeebasRandom: @ 0x080B41F0
 	.align 2, 0
 _080B4204: .4byte sFeebasRngValue
 _080B4208: .4byte 0x41C64E6D
-_080B420C: .4byte 0x00003039
+_080B420C: .4byte 0x3039
 	thumb_func_end FeebasRandom
 
 	thumb_func_start FeebasSeedRng
@@ -1240,7 +1240,7 @@ _080B48F2:
 	.align 2, 0
 _080B4934: .4byte gPlayerParty
 _080B4938: .4byte gMapHeader
-_080B493C: .4byte 0x00000169
+_080B493C: .4byte 0x169
 _080B4940:
 	cmp r0, #0x23
 	bne _080B494A
@@ -1467,7 +1467,7 @@ _080B4ADE:
 	bl GenerateBattlePyramidWildMon
 	b _080B4C4E
 	.align 2, 0
-_080B4AE4: .4byte 0x00000169
+_080B4AE4: .4byte 0x169
 _080B4AE8: .4byte 0x03005AF0
 _080B4AEC: .4byte 0x00000CB2
 _080B4AF0: .4byte gBattlePyramidWildMonHeaders
@@ -1779,7 +1779,7 @@ _080B4D44:
 	bl GenerateBattlePyramidWildMon
 	b _080B4E42
 	.align 2, 0
-_080B4D74: .4byte 0x00000169
+_080B4D74: .4byte 0x169
 _080B4D78: .4byte 0x03005AF0
 _080B4D7C: .4byte 0x00000CB2
 _080B4D80: .4byte gBattlePyramidWildMonHeaders
@@ -2108,7 +2108,7 @@ UpdateRepelCounter: @ 0x080B4FC8
 	movs r0, #1
 	b _080B501E
 	.align 2, 0
-_080B5014: .4byte 0x00004021
+_080B5014: .4byte 0x4021
 _080B5018: .4byte EventScript_RepelWoreOff
 _080B501C:
 	movs r0, #0
@@ -2156,7 +2156,7 @@ _080B506A:
 	movs r0, #1
 	b _080B5084
 	.align 2, 0
-_080B5070: .4byte 0x00004021
+_080B5070: .4byte 0x4021
 _080B5074: .4byte gPlayerParty
 _080B5078:
 	adds r0, r5, #1

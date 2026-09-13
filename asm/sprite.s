@@ -107,7 +107,7 @@ BuildOamBuffer:
 	bx r0
 	.align 2, 0
 _08006764: .4byte gMain
-_08006768: .4byte 0x00000439
+_08006768: .4byte 0x439
 _0800676C: .4byte sShouldProcessSpriteCopyRequests
 	thumb_func_end BuildOamBuffer
 
@@ -1108,7 +1108,7 @@ _08006EC0:
 	bx r0
 	.align 2, 0
 _08006EC4: .4byte gMain
-_08006EC8: .4byte 0x00000439
+_08006EC8: .4byte 0x439
 _08006ECC: .4byte REG_TM0CNT
 	thumb_func_end LoadOam
 

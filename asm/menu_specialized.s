@@ -351,7 +351,7 @@ _081D1564:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D15C8: .4byte 0x00000352
+_081D15C8: .4byte 0x352
 	thumb_func_end ConditionGraph_Init
 
 	thumb_func_start ConditionGraph_SetNewPositions
@@ -475,7 +475,7 @@ _081D165A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D16B8: .4byte 0x00000352
+_081D16B8: .4byte 0x352
 	thumb_func_end ConditionGraph_SetNewPositions
 
 	thumb_func_start ConditionGraph_TryUpdate
@@ -490,7 +490,7 @@ ConditionGraph_TryUpdate: @ 0x081D16BC
 	movs r0, #0
 	b _081D16EE
 	.align 2, 0
-_081D16D0: .4byte 0x00000352
+_081D16D0: .4byte 0x352
 _081D16D4:
 	adds r0, r1, #0
 	bl ConditionGraph_Update
@@ -518,7 +518,7 @@ ConditionGraph_InitResetScanline: @ 0x081D16F4
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_081D1700: .4byte 0x00000355
+_081D1700: .4byte 0x355
 	thumb_func_end ConditionGraph_InitResetScanline
 
 	thumb_func_start ConditionGraph_ResetScanline
@@ -534,7 +534,7 @@ ConditionGraph_ResetScanline: @ 0x081D1704
 	beq _081D172A
 	b _081D1742
 	.align 2, 0
-_081D1718: .4byte 0x00000355
+_081D1718: .4byte 0x355
 _081D171C:
 	bl ScanlineEffect_Clear
 	ldrb r0, [r4]
@@ -708,7 +708,7 @@ _081D1830:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D1870: .4byte 0x00003879
+_081D1870: .4byte 0x3879
 _081D1874: .4byte 0x00003F3F
 	thumb_func_end ConditionGraph_InitWindow
 
@@ -749,7 +749,7 @@ _081D188C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D18BC: .4byte 0x00000352
+_081D18BC: .4byte 0x352
 	thumb_func_end ConditionGraph_Update
 
 	thumb_func_start ConditionGraph_CalcLine

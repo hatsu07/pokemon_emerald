@@ -513,7 +513,7 @@ _080DF36C:
 	bl BuyMenuDecompressBgGraphics
 	b _080DF43A
 	.align 2, 0
-_080DF418: .4byte 0x01000100
+_080DF418: .4byte 0x1000100
 _080DF41C: .4byte sShopData
 _080DF420: .4byte 0x000020B0
 _080DF424: .4byte 0x0000200B
@@ -659,7 +659,7 @@ _080DF532:
 	.align 2, 0
 _080DF548: .4byte sShopData
 _080DF54C: .4byte sSaveAndFrontendWork24
-_080DF550: .4byte 0x00002004
+_080DF550: .4byte 0x2004
 	thumb_func_end BuyMenuBuildListMenuTemplate
 
 	thumb_func_start BuyMenuSetListEntry
@@ -922,8 +922,8 @@ _080DF74A:
 _080DF754: .4byte sShopData
 _080DF758: .4byte 0x0000200B
 _080DF75C: .4byte sMartInfo
-_080DF760: .4byte 0x00000834
-_080DF764: .4byte 0x00002008
+_080DF760: .4byte 0x834
+_080DF764: .4byte 0x2008
 	thumb_func_end BuyMenuAddScrollIndicatorArrows
 
 	thumb_func_start BuyMenuRemoveScrollIndicatorArrows
@@ -1706,12 +1706,12 @@ _080DFCEE:
 	b _080DFDE8
 	.align 2, 0
 _080DFD94: .4byte sShopData
-_080DFD98: .4byte 0x00002010
+_080DFD98: .4byte 0x2010
 _080DFD9C: .4byte 0x0000FFFC
 _080DFDA0: .4byte 0x0000FFFE
-_080DFDA4: .4byte 0x00002012
-_080DFDA8: .4byte 0x00002014
-_080DFDAC: .4byte 0x00002018
+_080DFDA4: .4byte 0x2012
+_080DFDA8: .4byte 0x2014
+_080DFDAC: .4byte 0x2018
 _080DFDB0: .4byte gObjectEvents
 _080DFDB4:
 	cmp r0, #3
@@ -1724,7 +1724,7 @@ _080DFDBA:
 	mov r1, sl
 	b _080DFDFA
 	.align 2, 0
-_080DFDC4: .4byte 0x00002016
+_080DFDC4: .4byte 0x2016
 _080DFDC8:
 	ldr r4, _080DFDD4
 	adds r0, r2, r4
@@ -1732,7 +1732,7 @@ _080DFDC8:
 	movs r1, #1
 	b _080DFDFA
 	.align 2, 0
-_080DFDD4: .4byte 0x00002016
+_080DFDD4: .4byte 0x2016
 _080DFDD8:
 	ldr r1, _080DFDE4
 	adds r0, r2, r1
@@ -1740,7 +1740,7 @@ _080DFDD8:
 	movs r1, #2
 	b _080DFDFA
 	.align 2, 0
-_080DFDE4: .4byte 0x00002016
+_080DFDE4: .4byte 0x2016
 _080DFDE8:
 	mov r2, sb
 	ldr r0, [r2]
@@ -1782,7 +1782,7 @@ _080DFE1E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DFE30: .4byte 0x00002016
+_080DFE30: .4byte 0x2016
 	thumb_func_end BuyMenuCollectEventObjectData
 
 	thumb_func_start BuyMenuDrawEventObjects
@@ -1919,11 +1919,11 @@ _080DFF1C:
 _080DFF38: .4byte sShopData
 _080DFF3C: .4byte gObjectEvents
 _080DFF40: .4byte gSprites
-_080DFF44: .4byte 0x00002010
-_080DFF48: .4byte 0x00002012
-_080DFF4C: .4byte 0x00002014
+_080DFF44: .4byte 0x2010
+_080DFF48: .4byte 0x2012
+_080DFF4C: .4byte 0x2014
 _080DFF50: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080DFF54: .4byte 0x00002016
+_080DFF54: .4byte 0x2016
 	thumb_func_end BuyMenuDrawEventObjects
 
 	thumb_func_start BuyMenuCheckIfEventObjectOverlapsMenuBg
@@ -2074,7 +2074,7 @@ _080E002E:
 _080E0058: .4byte 0x03005B68
 _080E005C: .4byte gPaletteFade
 _080E0060: .4byte sShopData
-_080E0064: .4byte 0x00002008
+_080E0064: .4byte 0x2008
 _080E0068:
 	movs r0, #5
 	bl PlaySE

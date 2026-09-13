@@ -2334,7 +2334,7 @@ _08058348:
 _08058350: .4byte 0x0300319C
 _08058354: .4byte 0x030031C4
 _08058358: .4byte gMain
-_0805835C: .4byte 0x00000439
+_0805835C: .4byte 0x439
 _08058360: .4byte 0x03005A60
 _08058364: .4byte CB2_InitEndLinkBattle
 _08058368: .4byte gBattleOutcome
@@ -2370,7 +2370,7 @@ _080583A8:
 	bx r0
 	.align 2, 0
 _080583AC: .4byte gMain
-_080583B0: .4byte 0x00000439
+_080583B0: .4byte 0x439
 _080583B4: .4byte 0x03005A60
 _080583B8: .4byte CB2_InitEndLinkBattle
 _080583BC: .4byte gBattleOutcome
@@ -2441,7 +2441,7 @@ _08058442:
 	bx r0
 	.align 2, 0
 _08058448: .4byte gMain
-_0805844C: .4byte 0x00000439
+_0805844C: .4byte 0x439
 _08058450: .4byte 0x03005A60
 	thumb_func_end SetBattleEndCallbacks
 
@@ -4952,7 +4952,7 @@ MoveSelectionDestroyCursorAt:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080598C4: .4byte 0x00001016
+_080598C4: .4byte 0x1016
 	thumb_func_end MoveSelectionDestroyCursorAt
 
 	thumb_func_start SetCB2ToReshowScreenAfterMenu
@@ -5030,7 +5030,7 @@ ActionSelectionDestroyCursorAt:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08059958: .4byte 0x00001016
+_08059958: .4byte 0x1016
 	thumb_func_end ActionSelectionDestroyCursorAt
 
 	thumb_func_start SetCB2ToReshowScreenAfterMenu2

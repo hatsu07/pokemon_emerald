@@ -555,9 +555,9 @@ _0816CED4: .4byte gIntro1Bg3_Tilemap
 _0816CED8: .4byte 0x0600B000
 _0816CEDC: .4byte 0x0600B800
 _0816CEE0: .4byte gIntro1Bg_Pal
-_0816CEE4: .4byte 0x00009603
-_0816CEE8: .4byte 0x00009402
-_0816CEEC: .4byte 0x00009201
+_0816CEE4: .4byte 0x9603
+_0816CEE8: .4byte 0x9402
+_0816CEEC: .4byte 0x9201
 _0816CEF0: .4byte sSpriteSheet_WaterDropsAndLogo
 _0816CEF4: .4byte sSpriteSheet_FlygonSilhouette
 _0816CEF8: .4byte sSpritePalettes_Intro1
@@ -929,7 +929,7 @@ Task_IntroScrollDownAndShowFlygon: @ 0x0816D138
 	b _0816D222
 	.align 2, 0
 _0816D1DC: .4byte 0x03005FE0
-_0816D1E0: .4byte 0x00000387
+_0816D1E0: .4byte 0x387
 _0816D1E4: .4byte 0x03005B60
 _0816D1E8: .4byte 0xFFFFA000
 _0816D1EC: .4byte 0xFFFF8000
@@ -989,7 +989,7 @@ _0816D25A:
 	bx r0
 	.align 2, 0
 _0816D260: .4byte 0x03005FE0
-_0816D264: .4byte 0x00000402
+_0816D264: .4byte 0x402
 _0816D268: .4byte 0x03005B60
 _0816D26C: .4byte Task_IntroLoadPart2Graphics
 	thumb_func_end Task_IntroWaitToSetupPart3
@@ -1376,11 +1376,11 @@ _0816D59C: .4byte 0x03005B60
 _0816D5A0: .4byte 0x0000079A
 _0816D5A4: .4byte 0x0000FFFF
 _0816D5A8: .4byte Task_IntroWaitToSetupPart2
-_0816D5AC: .4byte 0x00000455
+_0816D5AC: .4byte 0x455
 _0816D5B0: .4byte gSprites
 _0816D5B4: .4byte 0x000004BE
-_0816D5B8: .4byte 0x00000572
-_0816D5BC: .4byte 0x00000576
+_0816D5B8: .4byte 0x572
+_0816D5BC: .4byte 0x576
 _0816D5C0: .4byte 0x000006BF
 _0816D5C4: .4byte sFlygonYOffset
 _0816D5C8: .4byte 0x000001FF
@@ -1408,7 +1408,7 @@ _0816D5EA:
 	bx r0
 	.align 2, 0
 _0816D5F0: .4byte 0x03005FE0
-_0816D5F4: .4byte 0x00000814
+_0816D5F4: .4byte 0x814
 _0816D5F8: .4byte 0x03005B60
 _0816D5FC: .4byte Task_IntroLoadPart3Graphics
 	thumb_func_end Task_IntroWaitToSetupPart2
@@ -1960,8 +1960,8 @@ _0816DA28: .4byte VRAM + 0x4000
 _0816DA2C: .4byte gIntroPokeball_Pal
 _0816DA30: .4byte 0x03005B60
 _0816DA34: .4byte 0x0000FFFF
-_0816DA38: .4byte 0x00004883
-_0816DA3C: .4byte 0x00001441
+_0816DA38: .4byte 0x4883
+_0816DA3C: .4byte 0x1441
 _0816DA40: .4byte Task_IntroSpinAndZoomPokeball
 _0816DA44: .4byte 0x03005FE0
 	thumb_func_end Task_IntroLoadPart3Graphics
@@ -2195,7 +2195,7 @@ Task_IntroLoadPart3Graphics1: @ 0x0816DBBC
 	.align 2, 0
 _0816DC40: .4byte 0x0000B880
 _0816DC44: .4byte 0x00001C05
-_0816DC48: .4byte 0x00003641
+_0816DC48: .4byte 0x3641
 _0816DC4C: .4byte 0x0000FFFF
 _0816DC50: .4byte 0x03005B60
 _0816DC54: .4byte 0x0000FFA0
@@ -2500,7 +2500,7 @@ _0816DE5C: .4byte gPlttBufferFaded + 0x3E
 	bl PlayCryInternal
 	b _0816DF32
 	.align 2, 0
-_0816DEA8: .4byte 0x00000195
+_0816DEA8: .4byte 0x195
 .LTask_IntroGroudonScene_Case6:
 	ldrh r0, [r4, #0xc]
 	subs r0, #1
@@ -2555,7 +2555,7 @@ _0816DEA8: .4byte 0x00000195
 	strh r0, [r4, #8]
 	b _0816DF32
 	.align 2, 0
-_0816DF18: .4byte 0x00000666
+_0816DF18: .4byte 0x666
 _0816DF1C: .4byte 0x00007FFF
 .LTask_IntroGroudonScene_Case8:
 	ldrh r1, [r4, #6]
@@ -3725,7 +3725,7 @@ _0816E858:
 	b _0816E88A
 	.align 2, 0
 _0816E86C: .4byte 0x0000FFFE
-_0816E870: .4byte 0x00002949
+_0816E870: .4byte 0x2949
 _0816E874:
 	ldr r0, _0816E894
 	ldrb r1, [r0, #7]
@@ -4101,7 +4101,7 @@ _0816EB78: .4byte sSpritePalette_RayquazaOrb
 _0816EB7C: .4byte 0x03005B60
 _0816EB80: .4byte Task_IntroRayquazaGlowScene_0
 _0816EB84: .4byte 0x0000FFDE
-_0816EB88: .4byte 0x00002949
+_0816EB88: .4byte 0x2949
 _0816EB8C: .4byte 0x0000FFF0
 _0816EB90: .4byte 0x0000FF78
 _0816EB94: .4byte Task_IntroRayquazaGlowScene_1
@@ -4452,7 +4452,7 @@ _0816EDE8:
 	bl CpuSet
 	b _0816EE96
 	.align 2, 0
-_0816EE3C: .4byte 0x00002949
+_0816EE3C: .4byte 0x2949
 _0816EE40: .4byte gIntroData_08D85E60
 _0816EE44: .4byte gPlttBufferFaded + 0xBC
 _0816EE48: .4byte gIntroData_08D85E40

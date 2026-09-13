@@ -239,7 +239,7 @@ ClearRecordMixingGift:
 	.align 2, 0
 _081538A0: .4byte 0x03005AEC
 _081538A4: .4byte 0x00003B14
-_081538A8: .4byte 0x01000008
+_081538A8: .4byte 0x1000008
 	thumb_func_end ClearRecordMixingGift
 
 	thumb_func_start SetRecordMixingGift

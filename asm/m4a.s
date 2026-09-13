@@ -79,8 +79,8 @@ _0828D650: .4byte 0x03007FF0
 _0828D654: .4byte 0x68736D53
 _0828D658: .4byte 0x03001B51
 _0828D65C: .4byte REG_VCOUNT
-_0828D660: .4byte 0x00000350
-_0828D664: .4byte 0x00000630
+_0828D660: .4byte 0x350
+_0828D664: .4byte 0x630
 	thumb_func_end SoundMain
 
 	thumb_func_start SoundMainRAM
@@ -2075,7 +2075,7 @@ _0828E680: .4byte REG_IE
 _0828E684: .4byte gSoundInfo_JP
 _0828E688: .4byte sM4aWork10
 _0828E68C: .4byte 0x0094C500
-_0828E690: .4byte 0x00000004
+_0828E690: .4byte 0x4
 _0828E694: .4byte gMPlayTable
 _0828E698: .4byte sM4aWork13
 _0828E69C: .4byte sM4aWork12
@@ -2289,7 +2289,7 @@ _0828E80E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E824: .4byte 0x00000004
+_0828E824: .4byte 0x4
 _0828E828: .4byte gMPlayTable
 _0828E82C: .4byte sM4aWork5
 	thumb_func_end m4aMPlayAllStop
@@ -2334,7 +2334,7 @@ _0828E85E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E874: .4byte 0x00000004
+_0828E874: .4byte 0x4
 _0828E878: .4byte gMPlayTable
 _0828E87C: .4byte sM4aWork5
 	thumb_func_end m4aMPlayAllContinue
@@ -2367,7 +2367,7 @@ _0828E8A6:
 	bx lr
 	.align 2, 0
 _0828E8A8: .4byte 0x68736D53
-_0828E8AC: .4byte 0x00000101
+_0828E8AC: .4byte 0x101
 	thumb_func_end m4aMPlayFadeOutTemporarily
 
 	thumb_func_start m4aMPlayFadeIn
@@ -2557,7 +2557,7 @@ _0828EA20: .4byte TrkVolPitSet
 _0828EA24: .4byte CgbSound
 _0828EA28: .4byte CgbOscOff
 _0828EA2C: .4byte MidiKeyToCgbFreq
-_0828EA30: .4byte 0x00000000
+_0828EA30: .4byte 0x0
 _0828EA34: .4byte PLTT + 0x40
 	thumb_func_end MPlayExtender
 
@@ -2769,11 +2769,11 @@ _0828EBC8:
 _0828EBDC: .4byte 0x03007FF0
 _0828EBE0: .4byte gPcmSamplesPerVBlankTable
 _0828EBE4: .4byte 0x00091D1B
-_0828EBE8: .4byte 0x00001388
-_0828EBEC: .4byte 0x00002710
+_0828EBE8: .4byte 0x1388
+_0828EBEC: .4byte 0x2710
 _0828EBF0: .4byte REG_TM0CNT_H
 _0828EBF4: .4byte REG_TM0CNT
-_0828EBF8: .4byte 0x00044940
+_0828EBF8: .4byte 0x44940
 _0828EBFC: .4byte REG_VCOUNT
 	thumb_func_end SampleFreqSet
 
@@ -5312,7 +5312,7 @@ _0828FDCA:
 	bx lr
 	.align 2, 0
 _0828FDD0: .4byte REG_SOUNDCNT_H
-_0828FDD4: .4byte 0x00003302
+_0828FDD4: .4byte 0x3302
 	thumb_func_end SetPokemonCryStereo
 
 	thumb_func_start SetPokemonCryPriority

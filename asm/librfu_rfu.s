@@ -44,7 +44,7 @@ _08292476:
 	movs r0, #1
 	b _08292540
 	.align 2, 0
-_08292480: .4byte 0x00000504
+_08292480: .4byte 0x504
 _08292484:
 	ldr r0, _08292548
 	str r4, [r0]
@@ -216,7 +216,7 @@ _082925B8:
 	.align 2, 0
 _082925D8: .4byte REG_IME
 _082925DC: .4byte sRfuManagerFlags
-_082925E0: .4byte 0x01000014
+_082925E0: .4byte 0x1000014
 _082925E4: .4byte sRfuManagerStatus
 _082925E8: .4byte 0x0100005A
 	thumb_func_end rfu_STC_clearAPIVariables
@@ -630,7 +630,7 @@ _082928B2:
 	bl STWI_send_StopModeREQ
 	b _082928EA
 	.align 2, 0
-_082928C4: .4byte 0x00008001
+_082928C4: .4byte 0x8001
 _082928C8: .4byte sRfuStwiStatus
 _082928CC: .4byte REG_TM0CNT
 _082928D0: .4byte 0x0105FFFF
@@ -1085,7 +1085,7 @@ _08292BEC:
 	bx r0
 	.align 2, 0
 _08292C18: .4byte sRfuManagerStatus
-_08292C1C: .4byte 0x01000040
+_08292C1C: .4byte 0x1000040
 	thumb_func_end rfu_STC_clearLinkStatus
 
 	thumb_func_start rfu_REQ_pollSearchChild
@@ -1445,7 +1445,7 @@ _08292E60:
 	b _08292ECA
 	.align 2, 0
 _08292EB8: .4byte sRfuManagerStatus
-_08292EBC: .4byte 0x01000040
+_08292EBC: .4byte 0x1000040
 _08292EC0: .4byte sRfuManagerScratch
 _08292EC4: .4byte 0x00007FFF
 _08292EC8:
@@ -1667,7 +1667,7 @@ _0829301A:
 _08293058: .4byte sRfuManagerScratch
 _0829305C: .4byte sRfuManagerStatus
 _08293060: .4byte sRfuManagerFlags
-_08293064: .4byte 0x01000040
+_08293064: .4byte 0x1000040
 _08293068:
 	adds r0, r4, #0
 	adds r0, #0x14
@@ -2498,7 +2498,7 @@ _08293698:
 _082936A4: .4byte sRfuManagerFlags
 _082936A8: .4byte sRfuManagerStatus
 _082936AC: .4byte 0x00FF00FF
-_082936B0: .4byte 0x01000010
+_082936B0: .4byte 0x1000010
 	thumb_func_end rfu_STC_removeLinkData
 
 	thumb_func_start rfu_REQ_disconnect
@@ -3022,7 +3022,7 @@ _08293A2C:
 	.align 2, 0
 _08293A94: .4byte REG_IME
 _08293A98: .4byte sRfuStatusBufferB
-_08293A9C: .4byte 0x01000034
+_08293A9C: .4byte 0x1000034
 _08293AA0: .4byte sRfuStatusBufferA
 _08293AA4: .4byte 0x0100000A
 _08293AA8: .4byte sRfuManagerStatus
@@ -3311,9 +3311,9 @@ _08293CB4:
 	bx r1
 	.align 2, 0
 _08293CC4: .4byte sRfuManagerStatus
-_08293CC8: .4byte 0x01000006
+_08293CC8: .4byte 0x1000006
 _08293CCC: .4byte sRfuStatusBufferA
-_08293CD0: .4byte 0x01000004
+_08293CD0: .4byte 0x1000004
 _08293CD4: .4byte REG_IME
 	thumb_func_end rfu_clearSlot
 
@@ -3487,7 +3487,7 @@ rfu_STC_setSendData_org: @ 0x08293DD4
 	b _08293FBE
 	.align 2, 0
 _08293E00: .4byte sRfuManagerStatus
-_08293E04: .4byte 0x00000301
+_08293E04: .4byte 0x301
 _08293E08:
 	movs r0, #0xf
 	ands r0, r3
@@ -3506,7 +3506,7 @@ _08293E16:
 	ldr r0, _08293E28
 	b _08293FBE
 	.align 2, 0
-_08293E28: .4byte 0x00000401
+_08293E28: .4byte 0x401
 _08293E2C:
 	movs r0, #0x10
 	ands r0, r6
@@ -3523,7 +3523,7 @@ _08293E3A:
 	ldr r0, _08293E44
 	b _08293FBE
 	.align 2, 0
-_08293E44: .4byte 0x00000402
+_08293E44: .4byte 0x402
 _08293E48:
 	movs r2, #0
 	movs r0, #1
@@ -3688,7 +3688,7 @@ _08293F4C:
 	b _08293FB4
 	.align 2, 0
 _08293F74: .4byte sRfuStatusBufferB
-_08293F78: .4byte 0x00008021
+_08293F78: .4byte 0x8021
 _08293F7C:
 	movs r0, #0x10
 	ands r0, r6
@@ -3735,7 +3735,7 @@ _08293FBE:
 	bx r1
 	.align 2, 0
 _08293FD0: .4byte sRfuStatusBufferA
-_08293FD4: .4byte 0x00008024
+_08293FD4: .4byte 0x8024
 _08293FD8: .4byte REG_IME
 	thumb_func_end rfu_STC_setSendData_org
 
@@ -3836,7 +3836,7 @@ _08294086:
 	b _08294132
 	.align 2, 0
 _08294090: .4byte sRfuStatusBufferB
-_08294094: .4byte 0x00008020
+_08294094: .4byte 0x8020
 _08294098: .4byte REG_IME
 _0829409C: .4byte sRfuManagerStatus
 _082940A0:
@@ -3856,8 +3856,8 @@ _082940B6:
 	b _08294134
 	.align 2, 0
 _082940BC: .4byte sRfuStatusBufferA
-_082940C0: .4byte 0x00008024
-_082940C4: .4byte 0x00000403
+_082940C0: .4byte 0x8024
+_082940C4: .4byte 0x403
 _082940C8:
 	movs r3, #0
 	movs r2, #0
@@ -3884,7 +3884,7 @@ _082940EE:
 	ldr r0, _082940F4
 	b _08294134
 	.align 2, 0
-_082940F4: .4byte 0x00000404
+_082940F4: .4byte 0x404
 _082940F8:
 	ldr r3, _08294124
 	ldrh r0, [r3]
@@ -3964,7 +3964,7 @@ _08294154:
 	.align 2, 0
 _08294180: .4byte sRfuStatusBufferB
 _08294184: .4byte REG_IME
-_08294188: .4byte 0x00008043
+_08294188: .4byte 0x8043
 _0829418C:
 	movs r0, #0x47
 _0829418E:
@@ -4020,8 +4020,8 @@ _082941D4:
 	b _08294248
 	.align 2, 0
 _082941E8: .4byte sRfuStatusBufferA
-_082941EC: .4byte 0x00008024
-_082941F0: .4byte 0x00000403
+_082941EC: .4byte 0x8024
+_082941F0: .4byte 0x403
 _082941F4:
 	ldr r0, _08294208
 	ldr r1, [r0]
@@ -4096,7 +4096,7 @@ _0829426E:
 	bx r0
 	.align 2, 0
 _08294274: .4byte sRfuStatusBufferA
-_08294278: .4byte 0x00008024
+_08294278: .4byte 0x8024
 	thumb_func_end rfu_UNI_readySendData
 
 	thumb_func_start rfu_UNI_clearRecvNewDataFlag
@@ -4349,7 +4349,7 @@ _0829444A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08294468: .4byte 0x00008020
+_08294468: .4byte 0x8020
 _0829446C: .4byte sRfuStatusBufferA
 _08294470: .4byte sRfuStatusBufferB
 _08294474: .4byte sRfuManagerStatus
@@ -4482,7 +4482,7 @@ _08294548:
 	.align 2, 0
 _0829455C: .4byte sRfuManagerStatus
 _08294560: .4byte sRfuManagerScratch
-_08294564: .4byte 0x00008024
+_08294564: .4byte 0x8024
 _08294568: .4byte sRfuStatusBufferB
 _0829456C: .4byte sRfuStatusBufferA
 _08294570:
@@ -4620,7 +4620,7 @@ _08294652:
 	.align 2, 0
 _08294664: .4byte sRfuManagerStatus
 _08294668: .4byte gLibrfuRfuData_0890EEA4
-_0829466C: .4byte 0x00008022
+_0829466C: .4byte 0x8022
 _08294670:
 	ldr r0, _0829469C
 	cmp sb, r0
@@ -4645,7 +4645,7 @@ _08294670:
 	lsrs r5, r0, #0x10
 	b _082946B8
 	.align 2, 0
-_0829469C: .4byte 0x00008022
+_0829469C: .4byte 0x8022
 _082946A0:
 	adds r5, r7, #0
 	b _082946B8
@@ -4764,7 +4764,7 @@ _08294764:
 	.align 2, 0
 _08294774: .4byte sRfuManagerStatus
 _08294778: .4byte sRfuManagerScratch
-_0829477C: .4byte 0x00008022
+_0829477C: .4byte 0x8022
 _08294780:
 	movs r0, #1
 	mov r1, sl
@@ -5047,7 +5047,7 @@ _08294980:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08294998: .4byte 0x00008043
+_08294998: .4byte 0x8043
 _0829499C: .4byte sRfuManagerStatus
 _082949A0: .4byte sRfuStatusBufferB
 _082949A4: .4byte sRfuManagerFlags
@@ -5509,7 +5509,7 @@ rfu_STC_UNI_receive: @ 0x08294CDC
 	b _08294D66
 	.align 2, 0
 _08294D10: .4byte sRfuStatusBufferA
-_08294D14: .4byte 0x00000701
+_08294D14: .4byte 0x701
 _08294D18:
 	ldrb r0, [r5, #7]
 	cmp r0, #0
@@ -5521,7 +5521,7 @@ _08294D18:
 	strh r0, [r5, #2]
 	b _08294D66
 	.align 2, 0
-_08294D2C: .4byte 0x00000709
+_08294D2C: .4byte 0x709
 _08294D30:
 	ldrb r0, [r5, #6]
 	cmp r0, #0
@@ -5567,7 +5567,7 @@ _08294D7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08294D84: .4byte 0x00008042
+_08294D84: .4byte 0x8042
 _08294D88: .4byte sRfuManagerScratch
 _08294D8C: .4byte sRfuManagerFlags
 	thumb_func_end rfu_STC_UNI_receive
@@ -5682,9 +5682,9 @@ _08294E0A:
 	b _08294E86
 	.align 2, 0
 _08294E5C: .4byte sRfuStatusBufferB
-_08294E60: .4byte 0x00008022
-_08294E64: .4byte 0x00008021
-_08294E68: .4byte 0x00008023
+_08294E60: .4byte 0x8022
+_08294E64: .4byte 0x8021
+_08294E68: .4byte 0x8023
 _08294E6C: .4byte 0x00007FDF
 _08294E70:
 	ldrb r2, [r6, #4]
@@ -5745,8 +5745,8 @@ _08294EAE:
 	strh r0, [r7]
 	b _08294F06
 	.align 2, 0
-_08294EDC: .4byte 0x00008021
-_08294EE0: .4byte 0x00008022
+_08294EDC: .4byte 0x8021
+_08294EE0: .4byte 0x8022
 _08294EE4:
 	strb r2, [r5]
 	mov r0, ip
@@ -5756,7 +5756,7 @@ _08294EE4:
 	strh r0, [r1]
 	b _08294F06
 	.align 2, 0
-_08294EF4: .4byte 0x00008023
+_08294EF4: .4byte 0x8023
 _08294EF8:
 	lsls r1, r1, #0x10
 	ldr r0, _08294F68
@@ -5818,7 +5818,7 @@ _08294F56:
 	bx r0
 	.align 2, 0
 _08294F68: .4byte 0x80230000
-_08294F6C: .4byte 0x00008020
+_08294F6C: .4byte 0x8020
 _08294F70: .4byte REG_IME
 _08294F74: .4byte sRfuManagerFlags
 _08294F78: .4byte sRfuStatusBufferB
@@ -5877,8 +5877,8 @@ rfu_STC_NI_receive_Receiver: @ 0x08294F7C
 	.align 2, 0
 _08294FDC: .4byte sRfuStatusBufferB
 _08294FE0: .4byte sRfuManagerFlags
-_08294FE4: .4byte 0x00008042
-_08294FE8: .4byte 0x00008043
+_08294FE4: .4byte 0x8042
+_08294FE8: .4byte 0x8043
 _08294FEC:
 	cmp r0, #2
 	bne _08295018
@@ -5898,8 +5898,8 @@ _08295004:
 	bne _08295032
 	b _08295036
 	.align 2, 0
-_08295010: .4byte 0x00008041
-_08295014: .4byte 0x00008042
+_08295010: .4byte 0x8041
+_08295014: .4byte 0x8042
 _08295018:
 	cmp r0, #1
 	bne _08295032
@@ -6007,9 +6007,9 @@ _082950D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_082950E4: .4byte 0x00008041
+_082950E4: .4byte 0x8041
 _082950E8: .4byte sRfuManagerScratch
-_082950EC: .4byte 0x00008042
+_082950EC: .4byte 0x8042
 _082950F0: .4byte REG_IME
 _082950F4: .4byte sRfuManagerFlags
 	thumb_func_end rfu_STC_NI_receive_Receiver
@@ -6062,7 +6062,7 @@ _08295120:
 	strb r0, [r2, #4]
 	b _0829517E
 	.align 2, 0
-_08295150: .4byte 0x00000702
+_08295150: .4byte 0x702
 _08295154: .4byte sRfuManagerFlags
 _08295158:
 	strh r3, [r2, #0x18]
@@ -6089,7 +6089,7 @@ _0829517E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08295184: .4byte 0x00008041
+_08295184: .4byte 0x8041
 	thumb_func_end rfu_STC_NI_initSlot_asRecvControllData
 
 	thumb_func_start rfu_STC_NI_initSlot_asRecvDataEntity
@@ -6149,7 +6149,7 @@ _082951AC:
 _082951F0: .4byte sRfuStatusBufferB
 _082951F4: .4byte sRfuManagerFlags
 _082951F8: .4byte sRfuManagerStatus
-_082951FC: .4byte 0x00000701
+_082951FC: .4byte 0x701
 _08295200:
 	ldr r0, [r2, #0x68]
 _08295202:
@@ -6184,7 +6184,7 @@ _08295234:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0829523C: .4byte 0x00008042
+_0829523C: .4byte 0x8042
 	thumb_func_end rfu_STC_NI_initSlot_asRecvDataEntity
 
 	thumb_func_start rfu_NI_checkCommFailCounter

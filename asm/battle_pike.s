@@ -125,8 +125,8 @@ _081A6EB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A6EB8: .4byte 0x00004010
-_081A6EBC: .4byte 0x00004011
+_081A6EB8: .4byte 0x4010
+_081A6EBC: .4byte 0x4011
 	thumb_func_end SetupRoomEventObjects
 
 	thumb_func_start GetBattlePikeData
@@ -3293,6 +3293,6 @@ _081A86AA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A86B0: .4byte 0x00000149
+_081A86B0: .4byte 0x149
 	thumb_func_end SpeciesToPikeMonId
 

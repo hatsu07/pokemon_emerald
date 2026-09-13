@@ -1166,7 +1166,7 @@ Phase2_Aqua_Func1: @ 0x081467CC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146814: .4byte 0x01000400
+_08146814: .4byte 0x1000400
 _08146818: .4byte sTeamAqua_Tileset
 _0814681C: .4byte gBattleTransitionData_0859A960
 	thumb_func_end Phase2_Aqua_Func1
@@ -1205,7 +1205,7 @@ Phase2_Magma_Func1:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146868: .4byte 0x01000400
+_08146868: .4byte 0x1000400
 _0814686C: .4byte sTeamMagma_Tileset
 _08146870: .4byte gBattleTransitionData_0859A960
 	thumb_func_end Phase2_Magma_Func1
@@ -1242,7 +1242,7 @@ Phase2_Regi_Func1:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081468B8: .4byte 0x01000400
+_081468B8: .4byte 0x1000400
 _081468BC: .4byte gBattleTransitionRegisTiles
 	thumb_func_end Phase2_Regi_Func1
 
@@ -1280,7 +1280,7 @@ Phase2_BigPokeball_Func1: @ 0x081468C0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146908: .4byte 0x01000400
+_08146908: .4byte 0x1000400
 _0814690C: .4byte gBattleTransitionBigPokeballTiles
 _08146910: .4byte gBattleTransitionData_085A8984
 	thumb_func_end Phase2_BigPokeball_Func1
@@ -1586,7 +1586,7 @@ Phase2_Kyogre_Func3: @ 0x08146B3C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146B7C: .4byte 0x01000400
+_08146B7C: .4byte 0x1000400
 _08146B80: .4byte gBattleTransitionData_0859D5E4
 _08146B84: .4byte gBattleTransitionKyogre_Tilemap
 	thumb_func_end Phase2_Kyogre_Func3
@@ -6329,12 +6329,12 @@ Phase2_RectangularSpiral_Func1: @ 0x08148F4C
 	bx r1
 	.align 2, 0
 _08148FF0: .4byte gBattleTransitionData_0859A780
-_08148FF4: .4byte 0x01000400
+_08148FF4: .4byte 0x1000400
 _08148FF8: .4byte gBattleTransitionData_085A8984
 _08148FFC: .4byte sBattleTransitionWork4
 _08149000: .4byte 0x0000FFFF
 _08149004: .4byte 0x0000FFFD
-_08149008: .4byte 0x00000133
+_08149008: .4byte 0x133
 	thumb_func_end Phase2_RectangularSpiral_Func1
 
 	thumb_func_start Phase2_RectangularSpiral_Func2
@@ -6667,7 +6667,7 @@ Phase2_Groudon_Func3:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814927C: .4byte 0x01000400
+_0814927C: .4byte 0x1000400
 _08149280: .4byte gBattleTransitionGroudon_Gfx
 _08149284: .4byte gBattleTransitionGroudon_Tilemap
 	thumb_func_end Phase2_Groudon_Func3
@@ -6860,7 +6860,7 @@ _081493D6:
 	bx r1
 	.align 2, 0
 _081493FC: .4byte 0x00009A08
-_08149400: .4byte 0x01000400
+_08149400: .4byte 0x1000400
 _08149404: .4byte gBattleTransitionData_0859F150
 _08149408: .4byte sTransitionData
 _0814940C: .4byte gBattleTransitionData_0859EFF0
@@ -7714,7 +7714,7 @@ Phase2_GridSquares_Func1: @ 0x08149A54
 	bx r1
 	.align 2, 0
 _08149A9C: .4byte gBattleTransitionData_0859A780
-_08149AA0: .4byte 0x01000400
+_08149AA0: .4byte 0x1000400
 _08149AA4: .4byte gBattleTransitionData_085A8984
 	thumb_func_end Phase2_GridSquares_Func1
 
@@ -9017,7 +9017,7 @@ Phase2_29_Func1: @ 0x0814A3E4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814A428: .4byte 0x01000400
+_0814A428: .4byte 0x1000400
 _0814A42C: .4byte sFrontierLogo_Tileset
 _0814A430: .4byte gBattleTransitionData_085A7690
 	thumb_func_end Phase2_29_Func1
@@ -9185,7 +9185,7 @@ _0814A578: .4byte sTransitionData
 _0814A57C: .4byte 0x00003F41
 _0814A580: .4byte REG_BLDCNT
 _0814A584: .4byte REG_BLDALPHA
-_0814A588: .4byte 0x01000400
+_0814A588: .4byte 0x1000400
 _0814A58C: .4byte sFrontierLogo_Tileset
 _0814A590: .4byte gBattleTransitionData_085A7690
 	thumb_func_end Phase2_30_Func1

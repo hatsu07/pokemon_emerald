@@ -12,7 +12,7 @@ GetSavedWonderNews: @ 0x0801AAE0
 	bx lr
 	.align 2, 0
 _0801AAEC: .4byte 0x03005AEC
-_0801AAF0: .4byte 0x00003230
+_0801AAF0: .4byte 0x3230
 	thumb_func_end GetSavedWonderNews
 
 	thumb_func_start GetSavedWonderCard
@@ -24,7 +24,7 @@ GetSavedWonderCard: @ 0x0801AAF4
 	bx lr
 	.align 2, 0
 _0801AB00: .4byte 0x03005AEC
-_0801AB04: .4byte 0x00003314
+_0801AB04: .4byte 0x3314
 	thumb_func_end GetSavedWonderCard
 
 	thumb_func_start sav1_get_mevent_buffer_2
@@ -101,7 +101,7 @@ SaveWonderNews: @ 0x0801AB50
 	b _0801AB9A
 	.align 2, 0
 _0801AB8C: .4byte 0x03005AEC
-_0801AB90: .4byte 0x00003230
+_0801AB90: .4byte 0x3230
 _0801AB94: .4byte 0x0000322C
 _0801AB98:
 	movs r0, #0
@@ -137,7 +137,7 @@ ValidateReceivedWonderNews: @ 0x0801ABA0
 	b _0801ABDE
 	.align 2, 0
 _0801ABD0: .4byte 0x03005AEC
-_0801ABD4: .4byte 0x00003230
+_0801ABD4: .4byte 0x3230
 _0801ABD8: .4byte 0x0000322C
 _0801ABDC:
 	movs r0, #0
@@ -177,7 +177,7 @@ WonderNews_Test_Unk_02: @ 0x0801ABF8
 	b _0801AC16
 	.align 2, 0
 _0801AC0C: .4byte 0x03005AEC
-_0801AC10: .4byte 0x00003230
+_0801AC10: .4byte 0x3230
 _0801AC14:
 	movs r0, #0
 _0801AC16:
@@ -247,7 +247,7 @@ _0801AC88:
 	b _0801ACAA
 	.align 2, 0
 _0801AC8C: .4byte 0x03005AEC
-_0801AC90: .4byte 0x00003230
+_0801AC90: .4byte 0x3230
 _0801AC94:
 	movs r2, #0
 _0801AC96:
@@ -322,8 +322,8 @@ SaveWonderCard: @ 0x0801ACE4
 	b _0801AD3A
 	.align 2, 0
 _0801AD28: .4byte 0x03005AEC
-_0801AD2C: .4byte 0x00003314
-_0801AD30: .4byte 0x00003310
+_0801AD2C: .4byte 0x3314
+_0801AD30: .4byte 0x3310
 _0801AD34: .4byte 0x000033BC
 _0801AD38:
 	movs r0, #0
@@ -362,8 +362,8 @@ ValidateReceivedWonderCard: @ 0x0801AD40
 	b _0801AD86
 	.align 2, 0
 _0801AD78: .4byte 0x03005AEC
-_0801AD7C: .4byte 0x00003310
-_0801AD80: .4byte 0x00003314
+_0801AD7C: .4byte 0x3310
+_0801AD80: .4byte 0x3314
 _0801AD84:
 	movs r0, #0
 _0801AD86:
@@ -425,7 +425,7 @@ WonderCard_Test_Unk_08_6: @ 0x0801ADC8
 	b _0801ADEA
 	.align 2, 0
 _0801ADE0: .4byte 0x03005AEC
-_0801ADE4: .4byte 0x00003314
+_0801ADE4: .4byte 0x3314
 _0801ADE8:
 	movs r0, #0
 _0801ADEA:
@@ -457,9 +457,9 @@ ClearSavedWonderCard: @ 0x0801ADF0
 	bx r0
 	.align 2, 0
 _0801AE18: .4byte 0x03005AEC
-_0801AE1C: .4byte 0x00003314
+_0801AE1C: .4byte 0x3314
 _0801AE20: .4byte PLTT + 0x29
-_0801AE24: .4byte 0x00003310
+_0801AE24: .4byte 0x3310
 	thumb_func_end ClearSavedWonderCard
 
 	thumb_func_start ClearSavedWonderCardMetadata
@@ -507,7 +507,7 @@ _0801AE74:
 	bx r1
 	.align 2, 0
 _0801AE78: .4byte 0x03005AEC
-_0801AE7C: .4byte 0x00003314
+_0801AE7C: .4byte 0x3314
 	thumb_func_end GetWonderCardFlagID
 
 	thumb_func_start WonderCard_ResetInternalReceivedFlag
@@ -699,7 +699,7 @@ GetNumStampsInSavedCard: @ 0x0801AF8C
 	b _0801AFC2
 	.align 2, 0
 _0801AFB4: .4byte 0x03005AEC
-_0801AFB8: .4byte 0x00003314
+_0801AFB8: .4byte 0x3314
 _0801AFBC: .4byte 0x000033BC
 _0801AFC0:
 	movs r0, #0
@@ -733,7 +733,7 @@ MysteryGift_TrySaveStamp: @ 0x0801AFC8
 	b _0801B032
 	.align 2, 0
 _0801AFF4: .4byte 0x03005AEC
-_0801AFF8: .4byte 0x00003314
+_0801AFF8: .4byte 0x3314
 _0801AFFC: .4byte 0x000033BC
 _0801B000:
 	ldrh r0, [r5, #2]
@@ -803,8 +803,8 @@ MysteryGift_LoadLinkGameData: @ 0x0801B040
 	b _0801B088
 	.align 2, 0
 _0801B074: .4byte PLTT + 0x19
-_0801B078: .4byte 0x00000101
-_0801B07C: .4byte 0x00000201
+_0801B078: .4byte 0x101
+_0801B07C: .4byte 0x201
 _0801B080:
 	movs r0, #4
 	strh r0, [r5, #0xc]
@@ -949,7 +949,7 @@ _0801B19C:
 	movs r0, #0
 	b _0801B1A6
 	.align 2, 0
-_0801B1A0: .4byte 0x00000101
+_0801B1A0: .4byte 0x101
 _0801B1A4:
 	movs r0, #1
 _0801B1A6:
@@ -1136,7 +1136,7 @@ IncrementCardStat: @ 0x0801B2B0
 	mov pc, r0
 	.align 2, 0
 _0801B2D8: .4byte 0x03005AEC
-_0801B2DC: .4byte 0x00003314
+_0801B2DC: .4byte 0x3314
 _0801B2E0: .4byte .LIncrementCardStat_JumpTable
 .LIncrementCardStat_JumpTable: @ jump table
 	.4byte _0801B2F8 @ case 0
@@ -1227,7 +1227,7 @@ _0801B364: .4byte .Lmevent_081445C0_JumpTable
 	b _0801B446
 	.align 2, 0
 _0801B398: .4byte 0x03005AEC
-_0801B39C: .4byte 0x00003314
+_0801B39C: .4byte 0x3314
 _0801B3A0: .4byte 0x000033BC
 .Lmevent_081445C0_Case1:
 	ldr r0, _0801B3C0
@@ -1245,7 +1245,7 @@ _0801B3A0: .4byte 0x000033BC
 	b _0801B446
 	.align 2, 0
 _0801B3C0: .4byte 0x03005AEC
-_0801B3C4: .4byte 0x00003314
+_0801B3C4: .4byte 0x3314
 _0801B3C8: .4byte 0x000033BC
 .Lmevent_081445C0_Case2:
 	ldr r0, _0801B3E8
@@ -1263,7 +1263,7 @@ _0801B3C8: .4byte 0x000033BC
 	b _0801B446
 	.align 2, 0
 _0801B3E8: .4byte 0x03005AEC
-_0801B3EC: .4byte 0x00003314
+_0801B3EC: .4byte 0x3314
 _0801B3F0: .4byte 0x000033BC
 .Lmevent_081445C0_Case3:
 	ldr r0, _0801B410
@@ -1281,7 +1281,7 @@ _0801B3F0: .4byte 0x000033BC
 	b _0801B446
 	.align 2, 0
 _0801B410: .4byte 0x03005AEC
-_0801B414: .4byte 0x00003314
+_0801B414: .4byte 0x3314
 .Lmevent_081445C0_Case4:
 	ldr r0, _0801B430
 	ldr r0, [r0]
@@ -1296,7 +1296,7 @@ _0801B414: .4byte 0x00003314
 	b _0801B446
 	.align 2, 0
 _0801B430: .4byte 0x03005AEC
-_0801B434: .4byte 0x00003314
+_0801B434: .4byte 0x3314
 _0801B438:
 	ldr r0, _0801B44C
 	ldr r1, _0801B450
@@ -1350,7 +1350,7 @@ MysteryGift_TryEnableStatsByFlagId: @ 0x0801B464
 	.align 2, 0
 _0801B494: .4byte sMysteryGiftWork
 _0801B498: .4byte 0x03005AEC
-_0801B49C: .4byte 0x00003314
+_0801B49C: .4byte 0x3314
 _0801B4A0:
 	movs r0, #0
 _0801B4A2:

@@ -534,7 +534,7 @@ _081457CC:
 	b _081458B6
 	.align 2, 0
 _08145830: .4byte 0x40920000
-_08145834: .4byte 0x00000000
+_08145834: .4byte 0x0
 _08145838: .4byte sDexCryScreen
 _0814583C: .4byte gPokedexCryScreenData_085987E4
 _08145840: .4byte sCryWaveformWindowTiledata

@@ -1306,7 +1306,7 @@ DoSecretBasePCTurnOffEffect: @ 0x080FADEC
 	bl MapGridSetMetatileIdAt
 	b _080FAE38
 	.align 2, 0
-_080FAE24: .4byte 0x00004054
+_080FAE24: .4byte 0x4054
 _080FAE28:
 	mov r0, sp
 	movs r1, #0
@@ -1527,7 +1527,7 @@ DoSecretBaseBreakableDoorEffect: @ 0x080FAF74
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FAFBC: .4byte 0x00000276
+_080FAFBC: .4byte 0x276
 _080FAFC0: .4byte 0x0000026E
 	thumb_func_end DoSecretBaseBreakableDoorEffect
 
@@ -2053,7 +2053,7 @@ SpriteCB_SandPillar_0: @ 0x080FB414
 	b _080FB45A
 	.align 2, 0
 _080FB440: .4byte gFieldEffectArguments
-_080FB444: .4byte 0x00000286
+_080FB444: .4byte 0x286
 _080FB448: .4byte 0x00000E02
 _080FB44C:
 	ldr r0, [r4, #0x14]
@@ -2200,7 +2200,7 @@ _080FB56C: .4byte gStringVar1
 _080FB570: .4byte gStringVar2
 _080FB574: .4byte gText_Gold
 _080FB578: .4byte gSpecialVar_Result
-_080FB57C: .4byte 0x00004054
+_080FB57C: .4byte 0x4054
 _080FB580: .4byte 0x000040EE
 _080FB584:
 	ldr r0, _080FB5B8
@@ -2230,7 +2230,7 @@ _080FB5B8: .4byte gStringVar1
 _080FB5BC: .4byte gStringVar2
 _080FB5C0: .4byte gText_Silver
 _080FB5C4: .4byte gSpecialVar_Result
-_080FB5C8: .4byte 0x00004054
+_080FB5C8: .4byte 0x4054
 _080FB5CC: .4byte 0x000040EE
 _080FB5D0:
 	ldr r1, _080FB5D8
@@ -2262,7 +2262,7 @@ _080FB5FA:
 	b _080FB63E
 	.align 2, 0
 _080FB608: .4byte gSpecialVar_Result
-_080FB60C: .4byte 0x00004054
+_080FB60C: .4byte 0x4054
 _080FB610: .4byte 0x000040EE
 _080FB614:
 	ldr r1, _080FB648
@@ -2290,7 +2290,7 @@ _080FB63E:
 	bx r0
 	.align 2, 0
 _080FB648: .4byte gSpecialVar_Result
-_080FB64C: .4byte 0x00004054
+_080FB64C: .4byte 0x4054
 _080FB650: .4byte 0x000040EE
 	thumb_func_end GetShieldToyTVDecorationInfo
 
@@ -2322,7 +2322,7 @@ _080FB680:
 	b _080FB69A
 	.align 2, 0
 _080FB684: .4byte 0xFFFFFD7B
-_080FB688: .4byte 0x00000237
+_080FB688: .4byte 0x237
 _080FB68C:
 	ldr r0, _080FB6A0
 	cmp r4, r0

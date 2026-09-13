@@ -476,8 +476,8 @@ SlotMachineSetup_2_1: @ 0x0812A844
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A8CC: .4byte 0x00001048
-_0812A8D0: .4byte 0x00000809
+_0812A8CC: .4byte 0x1048
+_0812A8D0: .4byte 0x809
 	thumb_func_end SlotMachineSetup_2_1
 
 	thumb_func_start SlotMachineSetup_0_1
@@ -653,10 +653,10 @@ SlotMachineSetup_4_0: @ 0x0812A9DC
 _0812AA30: .4byte sSlotMachineReelTilemap
 _0812AA34: .4byte sSlotMachineWheelOverlayTilemap
 _0812AA38: .4byte sSlotMachineReelButtonTilemap
-_0812AA3C: .4byte 0x00002051
-_0812AA40: .4byte 0x00002851
-_0812AA44: .4byte 0x00002061
-_0812AA48: .4byte 0x00002861
+_0812AA3C: .4byte 0x2051
+_0812AA40: .4byte 0x2851
+_0812AA44: .4byte 0x2061
+_0812AA48: .4byte 0x2861
 _0812AA4C: .4byte 0x000020BE
 _0812AA50: .4byte 0x000028BE
 _0812AA54: .4byte 0x000020BF
@@ -1326,7 +1326,7 @@ _0812AF22:
 	b _0812AF72
 	.align 2, 0
 _0812AF40: .4byte sSlotMachine
-_0812AF44: .4byte 0x00000185
+_0812AF44: .4byte 0x185
 _0812AF48:
 	movs r0, #0x40
 	ands r0, r1
@@ -1338,7 +1338,7 @@ _0812AF48:
 	bl CreateDigitalDisplayScene
 	b _0812AF72
 	.align 2, 0
-_0812AF60: .4byte 0x00000185
+_0812AF60: .4byte 0x185
 _0812AF64:
 	movs r0, #0xc3
 	lsls r0, r0, #1
@@ -6949,7 +6949,7 @@ ReelTime_PikachuReact: @ 0x0812D880
 	.align 2, 0
 _0812D8D4: .4byte sSlotMachine
 _0812D8D8: .4byte gSprites
-_0812D8DC: .4byte 0x00000187
+_0812D8DC: .4byte 0x187
 _0812D8E0:
 	movs r0, #0xc0
 	strh r0, [r4, #0x10]
@@ -7232,7 +7232,7 @@ ReelTime_ExplodeMachine: @ 0x0812DAA0
 	.align 2, 0
 _0812DB08: .4byte gSprites
 _0812DB0C: .4byte sSlotMachine
-_0812DB10: .4byte 0x00000187
+_0812DB10: .4byte 0x187
 	thumb_func_end ReelTime_ExplodeMachine
 
 	thumb_func_start ReelTime_WaitExplode
@@ -9410,7 +9410,7 @@ _0812EBAA:
 	bx r0
 	.align 2, 0
 _0812EBB4: .4byte sSlotMachineReelTimePikachuAuraFlashColors
-_0812EBB8: .4byte 0x01030000
+_0812EBB8: .4byte 0x1030000
 	thumb_func_end SpriteCB_ReelTimePikachuAura
 
 	thumb_func_start SetReelTimePikachuAuraFlashDelay
@@ -9467,7 +9467,7 @@ _0812EBFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812EC24: .4byte 0x01030000
+_0812EC24: .4byte 0x1030000
 _0812EC28: .4byte sSlotMachine
 _0812EC2C: .4byte gSprites
 	thumb_func_end DestroyReelTimePikachuAuraSprites
@@ -10953,7 +10953,7 @@ _0812F6CC:
 	b _0812F76E
 	.align 2, 0
 _0812F6E8: .4byte sSlotMachine
-_0812F6EC: .4byte 0x00002088
+_0812F6EC: .4byte 0x2088
 _0812F6F0:
 	ldr r6, _0812F784
 	ldr r0, [r6]
@@ -11491,7 +11491,7 @@ SetReelButtonTilemap: @ 0x0812FA9C
 	.align 2, 0
 _0812FB0C: .4byte sSlotMachineReelButtonTilemap
 _0812FB10: .4byte 0x000001E1
-_0812FB14: .4byte 0x00000201
+_0812FB14: .4byte 0x201
 	thumb_func_end SetReelButtonTilemap
 
 	thumb_func_start LoadInfoBoxTilemap

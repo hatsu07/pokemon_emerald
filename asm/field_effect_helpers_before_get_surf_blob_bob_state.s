@@ -283,7 +283,7 @@ _0815401C:
 	.align 2, 0
 _0815402C: .4byte gObjectEvents
 _08154030: .4byte gSprites
-_08154034: .4byte 0x00020001
+_08154034: .4byte 0x20001
 _08154038:
 	ldr r1, _0815415C
 	ldrb r0, [r5, #5]
@@ -758,7 +758,7 @@ _081543D4:
 	.align 2, 0
 _081543DC: .4byte gObjectEvents
 _081543E0: .4byte gSprites
-_081543E4: .4byte 0x00400001
+_081543E4: .4byte 0x400001
 	thumb_func_end UpdateShadowFieldEffect
 
 	thumb_func_start FldEff_TallGrass

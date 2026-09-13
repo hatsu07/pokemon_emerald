@@ -103,7 +103,7 @@ DroughtStateRun: @ 0x080AB918
 	b _080ABA14
 	.align 2, 0
 _080AB934: .4byte gWeather
-_080AB938: .4byte 0x00000742
+_080AB938: .4byte 0x742
 _080AB93C:
 	cmp r1, #2
 	beq _080AB9E0
@@ -248,7 +248,7 @@ Weather_SetBlendCoeffs: @ 0x080ABA20
 	bx r0
 	.align 2, 0
 _080ABA58: .4byte gWeather
-_080ABA5C: .4byte 0x00000736
+_080ABA5C: .4byte 0x736
 	thumb_func_end Weather_SetBlendCoeffs
 
 	thumb_func_start Weather_SetTargetBlendCoeffs
@@ -281,8 +281,8 @@ Weather_SetTargetBlendCoeffs: @ 0x080ABA60
 	bx r0
 	.align 2, 0
 _080ABA94: .4byte gWeather
-_080ABA98: .4byte 0x00000734
-_080ABA9C: .4byte 0x00000736
+_080ABA98: .4byte 0x734
+_080ABA9C: .4byte 0x736
 _080ABAA0: .4byte 0x0000073A
 	thumb_func_end Weather_SetTargetBlendCoeffs
 
@@ -333,8 +333,8 @@ Weather_UpdateBlend: @ 0x080ABAA4
 	b _080ABB32
 	.align 2, 0
 _080ABAFC: .4byte gWeather
-_080ABB00: .4byte 0x00000734
-_080ABB04: .4byte 0x00000739
+_080ABB00: .4byte 0x734
+_080ABB04: .4byte 0x739
 _080ABB08: .4byte 0x0000073A
 _080ABB0C:
 	ldr r1, _080ABB24
@@ -349,8 +349,8 @@ _080ABB0C:
 	adds r0, r1, #1
 	b _080ABB32
 	.align 2, 0
-_080ABB24: .4byte 0x00000732
-_080ABB28: .4byte 0x00000736
+_080ABB24: .4byte 0x732
+_080ABB28: .4byte 0x736
 _080ABB2C:
 	cmp r2, r0
 	bls _080ABB34
@@ -380,8 +380,8 @@ _080ABB34:
 	movs r0, #0
 	b _080ABB6A
 	.align 2, 0
-_080ABB60: .4byte 0x00000732
-_080ABB64: .4byte 0x00000734
+_080ABB60: .4byte 0x732
+_080ABB64: .4byte 0x734
 _080ABB68:
 	movs r0, #1
 _080ABB6A:

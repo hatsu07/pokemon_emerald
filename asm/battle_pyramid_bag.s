@@ -152,9 +152,9 @@ _081C47C2:
 _081C4804: .4byte gPyramidBagMenu
 _081C4808: .4byte 0x0000098C
 _081C480C: .4byte gPyramidBagMenuState
-_081C4810: .4byte 0x00000814
-_081C4814: .4byte 0x00000816
-_081C4818: .4byte 0x00000804
+_081C4810: .4byte 0x814
+_081C4814: .4byte 0x816
+_081C4818: .4byte 0x804
 _081C481C: .4byte 0x0000080F
 _081C4820: .4byte CB2_LoadPyramidBagMenu
 	thumb_func_end GoToBattlePyramidBagMenu
@@ -287,7 +287,7 @@ _081C4910: .4byte gPaletteFade
 	b _081C49AA
 	.align 2, 0
 _081C493C: .4byte gPyramidBagMenu
-_081C4940: .4byte 0x00000984
+_081C4940: .4byte 0x984
 .LLoadPyramidBagMenu_Case7:
 	bl LoadPyramidBagGfx
 	lsls r0, r0, #0x18
@@ -425,7 +425,7 @@ LoadPyramidBagGfx: @ 0x081C4A40
 	mov pc, r0
 	.align 2, 0
 _081C4A60: .4byte gPyramidBagMenu
-_081C4A64: .4byte 0x00000984
+_081C4A64: .4byte 0x984
 _081C4A68: .4byte .LLoadPyramidBagGfx_JumpTable
 .LLoadPyramidBagGfx_JumpTable: @ jump table
 	.4byte .LLoadPyramidBagGfx_Case0 @ case 0
@@ -489,7 +489,7 @@ _081C4AE4:
 	b _081C4B10
 	.align 2, 0
 _081C4AF0: .4byte gPyramidBagMenu
-_081C4AF4: .4byte 0x00000984
+_081C4AF4: .4byte 0x984
 _081C4AF8:
 	bl LoadListMenuArrowsGfx
 	ldr r0, [r4]
@@ -500,7 +500,7 @@ _081C4AF8:
 	movs r0, #1
 	b _081C4B12
 	.align 2, 0
-_081C4B0C: .4byte 0x00000984
+_081C4B0C: .4byte 0x984
 _081C4B10:
 	movs r0, #0
 _081C4B12:
@@ -618,14 +618,14 @@ _081C4BE4: .4byte 0x03005AF0
 _081C4BE8: .4byte 0x00000CA9
 _081C4BEC: .4byte 0x00000E2C
 _081C4BF0: .4byte gPyramidBagMenu
-_081C4BF4: .4byte 0x00000821
+_081C4BF4: .4byte 0x821
 _081C4BF8: .4byte 0x0000087C
-_081C4BFC: .4byte 0x00000824
-_081C4C00: .4byte 0x00000828
+_081C4BFC: .4byte 0x824
+_081C4C00: .4byte 0x828
 _081C4C04: .4byte gText_CloseBag
 _081C4C08: .4byte sSaveAndFrontendWork24
 _081C4C0C: .4byte sPyramidBagListMenuTemplate
-_081C4C10: .4byte 0x00000822
+_081C4C10: .4byte 0x822
 	thumb_func_end SetBagItemsListTemplate
 
 	thumb_func_start PyramidBag_CopyItemName
@@ -721,11 +721,11 @@ _081C4C7E:
 	b _081C4CF6
 	.align 2, 0
 _081C4CD0: .4byte gPyramidBagMenu
-_081C4CD4: .4byte 0x00000814
+_081C4CD4: .4byte 0x814
 _081C4CD8: .4byte 0x03005AF0
 _081C4CDC: .4byte 0x00000CA9
 _081C4CE0: .4byte 0x00000E2C
-_081C4CE4: .4byte 0x00000815
+_081C4CE4: .4byte 0x815
 _081C4CE8:
 	ldr r0, _081C4D14
 	ldr r1, [r5]
@@ -750,7 +750,7 @@ _081C4D0C:
 	bx r0
 	.align 2, 0
 _081C4D14: .4byte 0x0000FFFF
-_081C4D18: .4byte 0x00000815
+_081C4D18: .4byte 0x815
 _081C4D1C: .4byte gPyramidBagMenu
 	thumb_func_end PyramidBagMoveCursorFunc
 
@@ -784,7 +784,7 @@ PrintItemQuantity: @ 0x081C4D20
 	b _081C4D68
 	.align 2, 0
 _081C4D58: .4byte gPyramidBagMenu
-_081C4D5C: .4byte 0x00000814
+_081C4D5C: .4byte 0x814
 _081C4D60:
 	adds r0, r5, #0
 	movs r1, #0xff
@@ -949,7 +949,7 @@ _081C4EB0:
 	bx r0
 	.align 2, 0
 _081C4EB8: .4byte gPyramidBagMenu
-_081C4EBC: .4byte 0x00000816
+_081C4EBC: .4byte 0x816
 _081C4EC0: .4byte 0x00000B5E
 _081C4EC4: .4byte gPyramidBagMenuState + 8
 	thumb_func_end AddScrollArrow
@@ -976,7 +976,7 @@ _081C4EE6:
 	bx r0
 	.align 2, 0
 _081C4EEC: .4byte gPyramidBagMenu
-_081C4EF0: .4byte 0x00000816
+_081C4EF0: .4byte 0x816
 	thumb_func_end RemoveScrollArrow
 
 	thumb_func_start CreatePyramidBagInputTask
@@ -1333,8 +1333,8 @@ _081C5190: .4byte 0x03005AF0
 _081C5194: .4byte 0x00000CA9
 _081C5198: .4byte 0x00000E2C
 _081C519C: .4byte gPyramidBagMenu
-_081C51A0: .4byte 0x00000821
-_081C51A4: .4byte 0x00000822
+_081C51A0: .4byte 0x821
+_081C51A4: .4byte 0x822
 _081C51A8:
 	ldr r1, _081C51B4
 	adds r0, r0, r1
@@ -1344,7 +1344,7 @@ _081C51AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C51B4: .4byte 0x00000822
+_081C51B4: .4byte 0x822
 	thumb_func_end UpdatePyramidBagList
 
 	thumb_func_start UpdatePyramidBagCursorPos
@@ -1388,8 +1388,8 @@ _081C51E0:
 	.align 2, 0
 _081C5200: .4byte gPyramidBagMenuState
 _081C5204: .4byte gPyramidBagMenu
-_081C5208: .4byte 0x00000822
-_081C520C: .4byte 0x00000821
+_081C5208: .4byte 0x822
+_081C520C: .4byte 0x821
 _081C5210:
 	subs r0, #1
 	strh r0, [r3, #6]
@@ -1458,8 +1458,8 @@ _081C527C:
 	.align 2, 0
 _081C5284: .4byte gPyramidBagMenuState
 _081C5288: .4byte gPyramidBagMenu
-_081C528C: .4byte 0x00000822
-_081C5290: .4byte 0x00000821
+_081C528C: .4byte 0x822
+_081C5290: .4byte 0x821
 	thumb_func_end InitPyramidBagScroll
 
 	thumb_func_start PrintSelectorArrow
@@ -1682,7 +1682,7 @@ _081C5444: .4byte gPaletteFade
 _081C5448: .4byte gMain
 _081C544C: .4byte gPyramidBagMenuState
 _081C5450: .4byte gPyramidBagMenu
-_081C5454: .4byte 0x00000821
+_081C5454: .4byte 0x821
 _081C5458:
 	ldrb r0, [r7]
 	bl ListMenu_ProcessInput
@@ -1810,7 +1810,7 @@ PyramidBag_OpenContextMenu: @ 0x081C551C
 _081C555C: .4byte 0x03005B68
 _081C5560: .4byte gPyramidBagMenuState
 _081C5564: .4byte gPyramidBagMenu
-_081C5568: .4byte 0x00000818
+_081C5568: .4byte 0x818
 _081C556C: .4byte gBattlePyramidBagData_085EF758
 _081C5570:
 	ldr r0, _081C558C
@@ -1828,7 +1828,7 @@ _081C5570:
 	.align 2, 0
 _081C558C: .4byte gSpecialVar_ItemId
 _081C5590: .4byte gPyramidBagMenu
-_081C5594: .4byte 0x00000818
+_081C5594: .4byte 0x818
 _081C5598: .4byte gBattlePyramidBagData_085EF75E
 _081C559C:
 	ldr r0, _081C55B4
@@ -1844,7 +1844,7 @@ _081C559C:
 	b _081C55D6
 	.align 2, 0
 _081C55B4: .4byte gPyramidBagMenu
-_081C55B8: .4byte 0x00000818
+_081C55B8: .4byte 0x818
 _081C55BC: .4byte gBattlePyramidBagData_085EF760
 _081C55C0:
 	ldr r0, _081C561C
@@ -1894,7 +1894,7 @@ _081C55D6:
 	b _081C563E
 	.align 2, 0
 _081C561C: .4byte gPyramidBagMenu
-_081C5620: .4byte 0x00000818
+_081C5620: .4byte 0x818
 _081C5624: .4byte gBattlePyramidBagData_085EF75C
 _081C5628: .4byte gSpecialVar_ItemId
 _081C562C: .4byte gStringVar1
@@ -2014,7 +2014,7 @@ PrintMenuActionText_SingleRow: @ 0x081C56A8
 	.align 2, 0
 _081C5718: .4byte gPyramidBagMenu
 _081C571C: .4byte sPyramidBagMenuActions
-_081C5720: .4byte 0x00000818
+_081C5720: .4byte 0x818
 	thumb_func_end PrintMenuActionText_SingleRow
 
 	thumb_func_start PrintMenuActionText_MultiRow
@@ -2070,7 +2070,7 @@ PrintMenuActionText_MultiRow: @ 0x081C5724
 	.align 2, 0
 _081C5788: .4byte sPyramidBagMenuActions
 _081C578C: .4byte gPyramidBagMenu
-_081C5790: .4byte 0x00000818
+_081C5790: .4byte 0x818
 	thumb_func_end PrintMenuActionText_MultiRow
 
 	thumb_func_start HandleFewMenuActionsInput
@@ -2129,7 +2129,7 @@ _081C57FC:
 	.align 2, 0
 _081C5804: .4byte sPyramidBagMenuActions
 _081C5808: .4byte gPyramidBagMenu
-_081C580C: .4byte 0x00000818
+_081C580C: .4byte 0x818
 	thumb_func_end HandleFewMenuActionsInput
 
 	thumb_func_start HandleMenuActionInput
@@ -2301,7 +2301,7 @@ _081C592E:
 	.align 2, 0
 _081C5968: .4byte sPyramidBagMenuActions
 _081C596C: .4byte gPyramidBagMenu
-_081C5970: .4byte 0x00000818
+_081C5970: .4byte 0x818
 _081C5974:
 	movs r0, #2
 	ands r0, r1
@@ -2347,7 +2347,7 @@ IsValidMenuAction: @ 0x081C5998
 	b _081C59CE
 	.align 2, 0
 _081C59C4: .4byte gPyramidBagMenu
-_081C59C8: .4byte 0x00000818
+_081C59C8: .4byte 0x818
 _081C59CC:
 	movs r0, #0
 _081C59CE:
@@ -3175,7 +3175,7 @@ Task_BeginItemSwap: @ 0x081C5FDC
 _081C609C: .4byte 0x03005B68
 _081C60A0: .4byte gPyramidBagMenuState
 _081C60A4: .4byte gPyramidBagMenu
-_081C60A8: .4byte 0x00000814
+_081C60A8: .4byte 0x814
 _081C60AC: .4byte 0x03005AF0
 _081C60B0: .4byte 0x00000CA9
 _081C60B4: .4byte 0x00000E2C
@@ -3349,7 +3349,7 @@ _081C6214:
 	bx r0
 	.align 2, 0
 _081C6220: .4byte gPyramidBagMenu
-_081C6224: .4byte 0x00000814
+_081C6224: .4byte 0x814
 _081C6228: .4byte sSaveAndFrontendWork24
 	thumb_func_end PerformItemSwap
 
@@ -3408,7 +3408,7 @@ _081C6276:
 _081C6298: .4byte 0x03005B68
 _081C629C: .4byte gPyramidBagMenuState + 8
 _081C62A0: .4byte gPyramidBagMenu
-_081C62A4: .4byte 0x00000814
+_081C62A4: .4byte 0x814
 _081C62A8: .4byte sSaveAndFrontendWork24
 	thumb_func_end CancelItemSwap
 
@@ -3869,8 +3869,8 @@ _081C6640:
 	bx r0
 	.align 2, 0
 _081C6648: .4byte gPyramidBagMenu
-_081C664C: .4byte 0x00000804
-_081C6650: .4byte 0x00001024
+_081C664C: .4byte 0x804
+_081C6650: .4byte 0x1024
 _081C6654: .4byte gSprites
 	thumb_func_end FreeItemIconSprite
 
@@ -3912,7 +3912,7 @@ _081C66A0: .4byte gBattlePyramidBag_Pal
 _081C66A4: .4byte 0x03005AF0
 _081C66A8: .4byte 0x00000CA9
 _081C66AC: .4byte 0xFFFF0000
-_081C66B0: .4byte 0x00001024
+_081C66B0: .4byte 0x1024
 	thumb_func_end LoadPyramidBagPalette
 
 	thumb_func_start CreatePyramidBagSprite
@@ -3933,7 +3933,7 @@ CreatePyramidBagSprite: @ 0x081C66B4
 	bx r0
 	.align 2, 0
 _081C66D4: .4byte gPyramidBagMenu
-_081C66D8: .4byte 0x00000804
+_081C66D8: .4byte 0x804
 _081C66DC: .4byte gBattlePyramidBagData_085EF824
 	thumb_func_end CreatePyramidBagSprite
 
@@ -3968,7 +3968,7 @@ _081C6710:
 	bx r0
 	.align 2, 0
 _081C6718: .4byte gPyramidBagMenu
-_081C671C: .4byte 0x00000804
+_081C671C: .4byte 0x804
 _081C6720: .4byte gSprites
 _081C6724: .4byte SpriteCB_BagWaitForShake
 	thumb_func_end ShakePyramidBag
@@ -4041,8 +4041,8 @@ _081C67A0:
 	bx r0
 	.align 2, 0
 _081C67A8: .4byte gPyramidBagMenu
-_081C67AC: .4byte 0x00000805
-_081C67B0: .4byte 0x00001025
+_081C67AC: .4byte 0x805
+_081C67B0: .4byte 0x1025
 _081C67B4: .4byte gSprites
 	thumb_func_end ShowItemImage
 
@@ -4072,7 +4072,7 @@ CreateSwapLine: @ 0x081C67CC
 	bx r0
 	.align 2, 0
 _081C67E0: .4byte gPyramidBagMenu
-_081C67E4: .4byte 0x00000807
+_081C67E4: .4byte 0x807
 	thumb_func_end CreateSwapLine
 
 	thumb_func_start SetSwapLineInvisibility
@@ -4091,7 +4091,7 @@ SetSwapLineInvisibility: @ 0x081C67E8
 	bx r0
 	.align 2, 0
 _081C6804: .4byte gPyramidBagMenu
-_081C6808: .4byte 0x00000807
+_081C6808: .4byte 0x807
 	thumb_func_end SetSwapLineInvisibility
 
 	thumb_func_start UpdateSwapLinePos
@@ -4115,6 +4115,6 @@ UpdateSwapLinePos: @ 0x081C680C
 	bx r0
 	.align 2, 0
 _081C6830: .4byte gPyramidBagMenu
-_081C6834: .4byte 0x00000807
+_081C6834: .4byte 0x807
 	thumb_func_end UpdateSwapLinePos
 

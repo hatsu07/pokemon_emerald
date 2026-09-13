@@ -662,7 +662,7 @@ _08155A5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08155A64: .4byte 0x00001004
+_08155A64: .4byte 0x1004
 	thumb_func_end UpdateBubblesFieldEffect
 
 	thumb_func_start FldEff_BerryTreeGrowthSparkle

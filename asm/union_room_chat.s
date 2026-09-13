@@ -3056,7 +3056,7 @@ TryAllocDisplay: @ 0x0801F2E0
 	b _0801F33E
 	.align 2, 0
 _0801F32C: .4byte sDisplayWork
-_0801F330: .4byte 0x00002168
+_0801F330: .4byte 0x2168
 _0801F334: .4byte gUnionRoomChatData_082C56F4
 _0801F338: .4byte gUnionRoomChatData_082C5704
 _0801F33C:
@@ -5109,9 +5109,9 @@ SetBgTilemapBuffers:
 	bx r0
 	.align 2, 0
 _08020290: .4byte sDisplayWork
-_08020294: .4byte 0x00000928
-_08020298: .4byte 0x00001128
-_0802029C: .4byte 0x00001928
+_08020294: .4byte 0x928
+_08020298: .4byte 0x1128
+_0802029C: .4byte 0x1928
 	thumb_func_end SetBgTilemapBuffers
 
 	thumb_func_start ClearBg0
@@ -5226,8 +5226,8 @@ _0802036A:
 _08020384: .4byte gUnionRoomChatData_082C5368
 _08020388: .4byte gUnionRoomChat_Background_Gfx
 _0802038C: .4byte sDisplayWork
-_08020390: .4byte 0x00002128
-_08020394: .4byte 0x00002148
+_08020390: .4byte 0x2128
+_08020394: .4byte 0x2148
 _08020398: .4byte gUnionRoomChat_Background_Tilemap
 	thumb_func_end LoadChatWindowGfx
 
@@ -5325,7 +5325,7 @@ _08020414:
 	bx r0
 	.align 2, 0
 _08020454: .4byte sDisplayWork
-_08020458: .4byte 0x00002128
+_08020458: .4byte 0x2128
 	thumb_func_end LoadTextEntryWindow
 
 	thumb_func_start LoadKeyboardSwapWindow
@@ -5428,8 +5428,8 @@ UpdateSlidingKeyboard: @ 0x080204DC
 	.align 2, 0
 _08020524: .4byte gScanlineEffect
 _08020528: .4byte gScanlineEffectRegBuffers
-_0802052C: .4byte 0x01000090
-_08020530: .4byte 0x01000010
+_0802052C: .4byte 0x1000090
+_08020530: .4byte 0x1000010
 	thumb_func_end UpdateSlidingKeyboard
 
 	thumb_func_start FinishSlidingKeyboard
@@ -5486,8 +5486,8 @@ FinishSlidingKeyboard:
 	bx r0
 	.align 2, 0
 _080205A0: .4byte gScanlineEffectRegBuffers
-_080205A4: .4byte 0x01000090
-_080205A8: .4byte 0x01000010
+_080205A4: .4byte 0x1000090
+_080205A8: .4byte 0x1000010
 	thumb_func_end FinishSlidingKeyboard
 
 	thumb_func_start TryAllocSprites
@@ -5664,7 +5664,7 @@ SetRegisteredTextPalette: @ 0x080206C4
 	bx r0
 	.align 2, 0
 _080206F0: .4byte gUnionRoomChatData_082C588A
-_080206F4: .4byte 0x01010000
+_080206F4: .4byte 0x1010000
 	thumb_func_end SetRegisteredTextPalette
 
 	thumb_func_start StartKeyboardCursorAnim

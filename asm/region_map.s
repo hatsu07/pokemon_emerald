@@ -2245,47 +2245,47 @@ _08123DEA:
 	ldr r0, _08123DF0
 	b _08123E56
 	.align 2, 0
-_08123DF0: .4byte 0x00000871
+_08123DF0: .4byte 0x871
 _08123DF4:
 	ldr r0, _08123DF8
 	b _08123E56
 	.align 2, 0
-_08123DF8: .4byte 0x00000872
+_08123DF8: .4byte 0x872
 _08123DFC:
 	ldr r0, _08123E00
 	b _08123E56
 	.align 2, 0
-_08123E00: .4byte 0x00000873
+_08123E00: .4byte 0x873
 _08123E04:
 	ldr r0, _08123E08
 	b _08123E56
 	.align 2, 0
-_08123E08: .4byte 0x00000874
+_08123E08: .4byte 0x874
 _08123E0C:
 	ldr r0, _08123E10
 	b _08123E56
 	.align 2, 0
-_08123E10: .4byte 0x00000875
+_08123E10: .4byte 0x875
 _08123E14:
 	ldr r0, _08123E18
 	b _08123E56
 	.align 2, 0
-_08123E18: .4byte 0x00000876
+_08123E18: .4byte 0x876
 _08123E1C:
 	ldr r0, _08123E20
 	b _08123E56
 	.align 2, 0
-_08123E20: .4byte 0x00000877
+_08123E20: .4byte 0x877
 _08123E24:
 	ldr r0, _08123E28
 	b _08123E56
 	.align 2, 0
-_08123E28: .4byte 0x00000878
+_08123E28: .4byte 0x878
 _08123E2C:
 	ldr r0, _08123E30
 	b _08123E56
 	.align 2, 0
-_08123E30: .4byte 0x00000879
+_08123E30: .4byte 0x879
 _08123E34:
 	ldr r0, _08123E38
 	b _08123E56
@@ -2437,7 +2437,7 @@ _08123F24:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08123F34: .4byte 0x00004037
+_08123F34: .4byte 0x4037
 _08123F38: .4byte sTerraOrMarineCaveMapSecIds
 	thumb_func_end RegionMap_GetTerraCaveMapSecId
 
@@ -2472,7 +2472,7 @@ _08123F58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08123F74: .4byte 0x00004037
+_08123F74: .4byte 0x4037
 _08123F78: .4byte 0xFFF70000
 _08123F7C: .4byte sMarineCaveLocationCoords
 	thumb_func_end RegionMap_GetMarineCaveCoords
@@ -2855,7 +2855,7 @@ _08124234:
 	bx r0
 	.align 2, 0
 _0812423C: .4byte sRegionMap
-_08124240: .4byte 0x00000101
+_08124240: .4byte 0x101
 	thumb_func_end CreateRegionMapCursor
 
 	thumb_func_start FreeRegionMapCursorSprite

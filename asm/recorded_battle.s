@@ -258,7 +258,7 @@ _08184E50:
 	bx r0
 	.align 2, 0
 _08184E58: .4byte sBattlerRecordSizes
-_08184E5C: .4byte 0x00000297
+_08184E5C: .4byte 0x297
 _08184E60: .4byte sRecordedBattleRecordMode
 _08184E64: .4byte sBattleRecords
 	thumb_func_end RecordedBattle_SetBattlerAction
@@ -348,7 +348,7 @@ _08184EDA:
 	b _08184F26
 	.align 2, 0
 _08184F04: .4byte sBattlerRecordSizes
-_08184F08: .4byte 0x00000297
+_08184F08: .4byte 0x297
 _08184F0C: .4byte sBattleRecords
 _08184F10: .4byte gSpecialVar_Result
 _08184F14: .4byte gBattleOutcome
@@ -1072,9 +1072,9 @@ _08185498: .4byte sRecordedBattleFrontierBrainSymbol
 _0818549C: .4byte 0x000004FE
 _081854A0: .4byte sRecordedBattleAIScripts
 _081854A4: .4byte 0xFFFFFED4
-_081854A8: .4byte 0x00000504
+_081854A8: .4byte 0x504
 _081854AC: .4byte 0x0000073C
-_081854B0: .4byte 0x00000739
+_081854B0: .4byte 0x739
 _081854B4: .4byte 0x0000050C
 _081854B8: .4byte sRecordedBattleBattleOutcome
 _081854BC: .4byte 0x0000050E
@@ -1109,7 +1109,7 @@ _081854CE:
 	.align 2, 0
 _081854F4: .4byte 0x0000050E
 _081854F8: .4byte gTrainerBattleOpponent_A
-_081854FC: .4byte 0x00000754
+_081854FC: .4byte 0x754
 _08185500:
 	ldr r2, _0818559C
 	ldrh r2, [r2]
@@ -1193,10 +1193,10 @@ _08185574:
 	b _0818565A
 	.align 2, 0
 _0818559C: .4byte gTrainerBattleOpponent_B
-_081855A0: .4byte 0x00000504
+_081855A0: .4byte 0x504
 _081855A4: .4byte 0xFFFFFED4
 _081855A8: .4byte 0x0000073C
-_081855AC: .4byte 0x00000739
+_081855AC: .4byte 0x739
 _081855B0: .4byte 0x0000050C
 _081855B4: .4byte sRecordedBattleBattleOutcome
 _081855B8: .4byte 0x0000050E
@@ -1231,7 +1231,7 @@ _081855CA:
 	.align 2, 0
 _081855F0: .4byte 0x0000050E
 _081855F4: .4byte gTrainerBattleOpponent_B
-_081855F8: .4byte 0x00000754
+_081855F8: .4byte 0x754
 _081855FC:
 	ldr r2, _081856BC
 	ldrh r2, [r2]
@@ -1334,10 +1334,10 @@ _08185692:
 	b _08185786
 	.align 2, 0
 _081856BC: .4byte gPartnerTrainerId
-_081856C0: .4byte 0x00000504
+_081856C0: .4byte 0x504
 _081856C4: .4byte 0xFFFFFED4
 _081856C8: .4byte 0x0000073C
-_081856CC: .4byte 0x00000739
+_081856CC: .4byte 0x739
 _081856D0: .4byte 0x0000050C
 _081856D4: .4byte gTrainerBattleOpponent_A
 _081856D8: .4byte 0x0000018F
@@ -1485,7 +1485,7 @@ _081857DA:
 _081857F8: .4byte gPartnerTrainerId
 _081857FC: .4byte 0xFFFFFE70
 _08185800: .4byte 0x0000050D
-_08185804: .4byte 0x00000297
+_08185804: .4byte 0x297
 _08185808: .4byte sBattleRecords
 _0818580C: .4byte 0x0000051C
 	thumb_func_end MoveRecordedBattleToSaveData
@@ -1891,14 +1891,14 @@ _08185B44: .4byte sRecordedBattleBattleScene
 _08185B48: .4byte sRecordedBattleTextSpeed
 _08185B4C: .4byte sRecordedBattleAIScripts
 _08185B50: .4byte sRecordedBattleRecordMixFriendName
-_08185B54: .4byte 0x00000504
+_08185B54: .4byte 0x504
 _08185B58: .4byte 0x0000050C
 _08185B5C: .4byte sRecordedBattleRecordMixFriendClass
 _08185B60: .4byte sRecordedBattleApprenticeId
 _08185B64: .4byte 0x0000050E
 _08185B68: .4byte sRecordedBattleEasyChatSpeech
 _08185B6C: .4byte 0x000004FC
-_08185B70: .4byte 0x00000297
+_08185B70: .4byte 0x297
 _08185B74: .4byte sBattleRecords
 _08185B78: .4byte 0x0000051C
 	thumb_func_end SetVariablesForRecordedBattle

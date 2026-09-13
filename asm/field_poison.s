@@ -664,7 +664,7 @@ InitSeedotSizeRecord: @ 0x080FA2EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA2FC: .4byte 0x00004047
+_080FA2FC: .4byte 0x4047
 	thumb_func_end InitSeedotSizeRecord
 
 	thumb_func_start GetSeedotSizeRecordInfo
@@ -679,7 +679,7 @@ GetSeedotSizeRecordInfo: @ 0x080FA300
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA318: .4byte 0x00004047
+_080FA318: .4byte 0x4047
 	thumb_func_end GetSeedotSizeRecordInfo
 
 	thumb_func_start CompareSeedotSize
@@ -699,7 +699,7 @@ CompareSeedotSize: @ 0x080FA31C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA33C: .4byte 0x00004047
+_080FA33C: .4byte 0x4047
 _080FA340: .4byte gSpecialVar_Result
 	thumb_func_end CompareSeedotSize
 
@@ -728,7 +728,7 @@ GetLotadSizeRecordInfo: @ 0x080FA358
 	bx r0
 	.align 2, 0
 _080FA36C: .4byte 0x0000404F
-_080FA370: .4byte 0x00000127
+_080FA370: .4byte 0x127
 	thumb_func_end GetLotadSizeRecordInfo
 
 	thumb_func_start CompareLotadSize
@@ -749,7 +749,7 @@ CompareLotadSize: @ 0x080FA374
 	.align 2, 0
 _080FA394: .4byte 0x0000404F
 _080FA398: .4byte gSpecialVar_Result
-_080FA39C: .4byte 0x00000127
+_080FA39C: .4byte 0x127
 	thumb_func_end CompareLotadSize
 
 	thumb_func_start GiveGiftRibbonToParty

@@ -4996,7 +4996,7 @@ DrawPokerusCuredSymbol: @ 0x081C1B5C
 	b _081C1B9A
 	.align 2, 0
 _081C1B88: .4byte sMonSummaryScreen
-_081C1B8C: .4byte 0x00000482
+_081C1B8C: .4byte 0x482
 _081C1B90:
 	ldr r0, _081C1BB0
 	ldr r0, [r0]
@@ -5015,7 +5015,7 @@ _081C1B9A:
 	bx r0
 	.align 2, 0
 _081C1BB0: .4byte sMonSummaryScreen
-_081C1BB4: .4byte 0x00000482
+_081C1BB4: .4byte 0x482
 _081C1BB8: .4byte 0x0000081A
 _081C1BBC: .4byte 0x00000C82
 	thumb_func_end DrawPokerusCuredSymbol
@@ -5141,7 +5141,7 @@ _081C1C96:
 	b _081C1CEA
 	.align 2, 0
 _081C1CA4: .4byte 0x00001D66
-_081C1CA8: .4byte 0x00002062
+_081C1CA8: .4byte 0x2062
 _081C1CAC: .4byte 0x0000206A
 _081C1CB0:
 	mov r1, ip
@@ -5329,7 +5329,7 @@ _081C1DFA:
 	ldr r7, _081C1E20
 	b _081C1E36
 	.align 2, 0
-_081C1E18: .4byte 0x00001039
+_081C1E18: .4byte 0x1039
 _081C1E1C: .4byte 0x0000044C
 _081C1E20: .4byte 0x0000103C
 _081C1E24:
@@ -7064,7 +7064,7 @@ _081C2C32:
 	.align 2, 0
 _081C2C38: .4byte gBattleTypeFlags
 _081C2C3C: .4byte gMain
-_081C2C40: .4byte 0x00000439
+_081C2C40: .4byte 0x439
 _081C2C44: .4byte sMonSummaryScreen
 _081C2C48: .4byte 0x000040BE
 _081C2C4C:
@@ -9319,7 +9319,7 @@ _081C3E44:
 	b _081C3EEA
 	.align 2, 0
 _081C3E78: .4byte gMain
-_081C3E7C: .4byte 0x00000439
+_081C3E7C: .4byte 0x439
 _081C3E80: .4byte 0x000040BE
 _081C3E84: .4byte gMonFrontPicTable
 _081C3E88: .4byte gMonSpritesGfxPtr
@@ -9756,7 +9756,7 @@ _081C41D6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C41DC: .4byte 0x00007533
+_081C41DC: .4byte 0x7533
 _081C41E0: .4byte gPokemonSummaryScreenData_085ED570
 _081C41E4: .4byte sMonSummaryScreen
 	thumb_func_end CreateMonMarkingsSprite
@@ -9778,7 +9778,7 @@ RemoveAndCreateMonMarkingsSprite: @ 0x081C41E8
 	bx r0
 	.align 2, 0
 _081C4208: .4byte sMonSummaryScreen
-_081C420C: .4byte 0x00007533
+_081C420C: .4byte 0x7533
 	thumb_func_end RemoveAndCreateMonMarkingsSprite
 
 	thumb_func_start CreateCaughtBallSprite

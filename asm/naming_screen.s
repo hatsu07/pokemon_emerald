@@ -1008,7 +1008,7 @@ DisplaySentToPCMessage: @ 0x080E2A78
 	b _080E2B08
 	.align 2, 0
 _080E2AB4: .4byte gStringVar1
-_080E2AB8: .4byte 0x00004036
+_080E2AB8: .4byte 0x4036
 _080E2ABC: .4byte gStringVar2
 _080E2AC0: .4byte sNamingScreen
 _080E2AC4: .4byte 0x00001E30
@@ -1088,7 +1088,7 @@ _080E2B1A:
 	bx r0
 	.align 2, 0
 _080E2B70: .4byte gStringVar1
-_080E2B74: .4byte 0x00004036
+_080E2B74: .4byte 0x4036
 _080E2B78: .4byte gStringVar2
 _080E2B7C: .4byte sNamingScreen
 _080E2B80: .4byte 0x00001E30
@@ -1689,7 +1689,7 @@ GetButtonPalOffset: @ 0x080E2FA4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E3014: .4byte 0x00000101
+_080E3014: .4byte 0x101
 	thumb_func_end GetButtonPalOffset
 
 	thumb_func_start RestoreButtonColor
@@ -1853,7 +1853,7 @@ _080E313A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3140: .4byte 0x01010000
+_080E3140: .4byte 0x1010000
 	thumb_func_end NamingScreen_SpriteCB_Cursor
 
 	thumb_func_start SpriteCB_InputArrow
@@ -4415,7 +4415,7 @@ choose_name_or_words_screen_load_bg_tile_patterns: @ 0x080E43EC
 	.align 2, 0
 _080E443C: .4byte gNamingScreenMenu_Gfx
 _080E4440: .4byte sNamingScreen
-_080E4444: .4byte 0x00001810
+_080E4444: .4byte 0x1810
 _080E4448: .4byte sNamingScreenSpriteSheets
 _080E444C: .4byte sNamingScreenSpritePalettes
 	thumb_func_end choose_name_or_words_screen_load_bg_tile_patterns

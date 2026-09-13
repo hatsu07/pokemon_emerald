@@ -1497,8 +1497,8 @@ _080A3D78:
 	.align 2, 0
 _080A3DC0: .4byte VRAM + 0x4000
 _080A3DC4: .4byte 0x0600E000
-_080A3DC8: .4byte 0x01000800
-_080A3DCC: .4byte 0x01000400
+_080A3DC8: .4byte 0x1000800
+_080A3DCC: .4byte 0x1000400
 _080A3DD0: .4byte gBattlerSpriteIds
 _080A3DD4: .4byte gBattle_BG1_X
 _080A3DD8: .4byte gSprites
@@ -1665,8 +1665,8 @@ _080A3F2E:
 	.align 2, 0
 _080A3F3C: .4byte VRAM + 0x6000
 _080A3F40: .4byte 0x0600F000
-_080A3F44: .4byte 0x01000800
-_080A3F48: .4byte 0x01000400
+_080A3F44: .4byte 0x1000800
+_080A3F48: .4byte 0x1000400
 _080A3F4C: .4byte gBattlerSpriteIds
 _080A3F50: .4byte gBattle_BG2_X
 _080A3F54: .4byte gSprites
@@ -2676,7 +2676,7 @@ IsContest: @ 0x080A46B8
 	b _080A46DA
 	.align 2, 0
 _080A46D0: .4byte gMain
-_080A46D4: .4byte 0x00000439
+_080A46D4: .4byte 0x439
 _080A46D8:
 	movs r0, #1
 _080A46DA:

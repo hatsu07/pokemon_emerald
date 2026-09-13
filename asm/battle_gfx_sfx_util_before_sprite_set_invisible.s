@@ -1551,7 +1551,7 @@ _0805D962:
 	bx r0
 	.align 2, 0
 _0805D974: .4byte gDecompressionBuffer
-_0805D978: .4byte 0x00000181
+_0805D978: .4byte 0x181
 _0805D97C: .4byte gBattleStruct
 _0805D980: .4byte gBattleMonForms
 _0805D984: .4byte gBattleSpritesDataPtr
@@ -1752,7 +1752,7 @@ _0805DB18:
 	bx r0
 	.align 2, 0
 _0805DB28: .4byte gDecompressionBuffer
-_0805DB2C: .4byte 0x00000181
+_0805DB2C: .4byte 0x181
 _0805DB30: .4byte gBattleStruct
 _0805DB34: .4byte gBattleMonForms
 _0805DB38: .4byte gBattleSpritesDataPtr
@@ -2819,7 +2819,7 @@ _0805E3C4: .4byte OBJ_VRAM0
 _0805E3C8: .4byte 0x040000D4
 _0805E3CC: .4byte 0x84000200
 _0805E3D0: .4byte gDecompressionBuffer
-_0805E3D4: .4byte 0x00000181
+_0805E3D4: .4byte 0x181
 _0805E3D8: .4byte gMonFrontPicAnimTable
 _0805E3DC: .4byte gBattleStruct
 _0805E3E0: .4byte gBattleMonForms
@@ -3303,7 +3303,7 @@ _0805E79A:
 	bx r0
 	.align 2, 0
 _0805E7A8: .4byte gMain
-_0805E7AC: .4byte 0x00000439
+_0805E7AC: .4byte 0x439
 _0805E7B0: .4byte gBattlerPartyIndexes
 _0805E7B4: .4byte gPlayerParty
 	thumb_func_end HandleBattleLowHpMusicChange

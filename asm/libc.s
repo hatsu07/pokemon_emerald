@@ -873,8 +873,8 @@ _082983DA:
 	movs r3, #3
 	b _0829876A
 	.align 2, 0
-_082983E4: .4byte 0x00000000
-_082983E8: .4byte 0x00000000
+_082983E4: .4byte 0x0
+_082983E8: .4byte 0x0
 _082983EC: .4byte 0x000001C9
 _082983F0: .4byte gLibcData_0890F17C
 _082983F4:
@@ -1787,8 +1787,8 @@ _08298A74:
 	adds r0, r0, r4
 	b _08298DAA
 	.align 2, 0
-_08298A80: .4byte 0x00000000
-_08298A84: .4byte 0x00000000
+_08298A80: .4byte 0x0
+_08298A84: .4byte 0x0
 _08298A88: .4byte gLibcData_0890F1D0
 _08298A8C: .4byte zeroes
 _08298A90:
@@ -2125,8 +2125,8 @@ _08298CE6:
 	adds r0, r0, r1
 	b _08298D80
 	.align 2, 0
-_08298D0C: .4byte 0x00000000
-_08298D10: .4byte 0x00000000
+_08298D0C: .4byte 0x0
+_08298D10: .4byte 0x0
 _08298D14:
 	ldr r0, [r4]
 	subs r4, r0, #1
@@ -2473,8 +2473,8 @@ _08298F78:
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_08298F90: .4byte 0x00000000
-_08298F94: .4byte 0x00000000
+_08298F90: .4byte 0x0
+_08298F94: .4byte 0x0
 	thumb_func_end cvt
 
 	thumb_func_start exponent
@@ -2934,8 +2934,8 @@ _082992E0:
 	mov r0, sb
 	bl _08299EFA
 	.align 2, 0
-_082992E8: .4byte 0x00000000
-_082992EC: .4byte 0x00000000
+_082992E8: .4byte 0x0
+_082992EC: .4byte 0x0
 _082992F0: .4byte gLibcData_0890F1E8
 _082992F4:
 	add r0, sp, #8
@@ -2996,8 +2996,8 @@ _08299344:
 	orrs r4, r0
 	b _0829937E
 	.align 2, 0
-_0829936C: .4byte 0x00000432
-_08299370: .4byte 0x00000412
+_0829936C: .4byte 0x432
+_08299370: .4byte 0x412
 _08299374:
 	movs r0, #0x20
 	mov r3, r8
@@ -3104,19 +3104,19 @@ _0829943E:
 	b _08299494
 	.align 2, 0
 _08299450: .4byte 0x41F00000
-_08299454: .4byte 0x00000000
+_08299454: .4byte 0x0
 _08299458: .4byte 0xFE100000
 _0829945C: .4byte 0xFFFFFBCD
 _08299460: .4byte 0x3FF80000
-_08299464: .4byte 0x00000000
+_08299464: .4byte 0x0
 _08299468: .4byte 0x3FD287A7
 _0829946C: .4byte 0x636F4361
 _08299470: .4byte 0x3FC68A28
 _08299474: .4byte 0x8B60C8B3
 _08299478: .4byte 0x3FD34413
 _0829947C: .4byte 0x509F79FB
-_08299480: .4byte 0x00000000
-_08299484: .4byte 0x00000000
+_08299480: .4byte 0x0
+_08299484: .4byte 0x0
 _08299488: .4byte gLibcData_0890F234
 _0829948C:
 	rsbs r4, r4, #0
@@ -3449,14 +3449,14 @@ _0829970A:
 _0829970C: .4byte gLibcData_0890F234
 _08299710: .4byte gLibcData_0890F2FC
 _08299714: .4byte 0x3FF00000
-_08299718: .4byte 0x00000000
+_08299718: .4byte 0x0
 _0829971C: .4byte 0x40240000
-_08299720: .4byte 0x00000000
+_08299720: .4byte 0x0
 _08299724: .4byte 0x401C0000
-_08299728: .4byte 0x00000000
+_08299728: .4byte 0x0
 _0829972C: .4byte 0xFCC00000
 _08299730: .4byte 0x40140000
-_08299734: .4byte 0x00000000
+_08299734: .4byte 0x0
 _08299738:
 	ldr r0, [sp, #0x30]
 	cmp r0, #0
@@ -3482,7 +3482,7 @@ _08299738:
 	.align 2, 0
 _08299768: .4byte gLibcData_0890F234
 _0829976C: .4byte 0x3FE00000
-_08299770: .4byte 0x00000000
+_08299770: .4byte 0x0
 _08299774:
 	ldr r1, _082997FC
 	ldr r0, _082997F8
@@ -3546,9 +3546,9 @@ _082997EA:
 	b _082998E0
 	.align 2, 0
 _082997F8: .4byte 0x40240000
-_082997FC: .4byte 0x00000000
+_082997FC: .4byte 0x0
 _08299800: .4byte 0x3FF00000
-_08299804: .4byte 0x00000000
+_08299804: .4byte 0x0
 _08299808:
 	ldr r1, _08299828
 	ldr r0, [sp, #0x18]
@@ -3646,9 +3646,9 @@ _082998BE:
 	b _08299A1A
 	.align 2, 0
 _082998D0: .4byte 0x40240000
-_082998D4: .4byte 0x00000000
+_082998D4: .4byte 0x0
 _082998D8: .4byte 0x3FE00000
-_082998DC: .4byte 0x00000000
+_082998DC: .4byte 0x0
 _082998E0:
 	ldr r1, [sp, #0x74]
 	mov sb, r1
@@ -3711,7 +3711,7 @@ _0829994C:
 	.align 2, 0
 _08299950: .4byte gLibcData_0890F234
 _08299954: .4byte 0x40140000
-_08299958: .4byte 0x00000000
+_08299958: .4byte 0x0
 _0829995C:
 	movs r2, #1
 	mov r8, r2
@@ -3811,9 +3811,9 @@ _08299A1A:
 	b _08299EDA
 	.align 2, 0
 _08299A20: .4byte 0x40240000
-_08299A24: .4byte 0x00000000
-_08299A28: .4byte 0x00000000
-_08299A2C: .4byte 0x00000000
+_08299A24: .4byte 0x0
+_08299A28: .4byte 0x0
+_08299A2C: .4byte 0x0
 _08299A30:
 	ldr r5, [sp, #0x10]
 	ldr r6, [sp, #0x14]
@@ -3835,7 +3835,7 @@ _08299A30:
 	mov r8, r3
 	b _08299A90
 	.align 2, 0
-_08299A58: .4byte 0x00000433
+_08299A58: .4byte 0x433
 _08299A5C:
 	ldr r1, [sp, #8]
 	movs r0, #0x36
@@ -4925,7 +4925,7 @@ _0829A250:
 	adds r4, #0x7c
 	b _0829A266
 	.align 2, 0
-_0829A260: .4byte 0x00000554
+_0829A260: .4byte 0x554
 _0829A264:
 	movs r4, #0x7e
 _0829A266:
@@ -5887,7 +5887,7 @@ _0829A946:
 	mov ip, r0
 	b _0829A960
 	.align 2, 0
-_0829A958: .4byte 0x00000554
+_0829A958: .4byte 0x554
 _0829A95C:
 	movs r2, #0x7e
 _0829A95E:
@@ -6044,7 +6044,7 @@ _0829AA66:
 	adds r2, #0x7c
 	b _0829AA7A
 	.align 2, 0
-_0829AA74: .4byte 0x00000554
+_0829AA74: .4byte 0x554
 _0829AA78:
 	movs r2, #0x7e
 _0829AA7A:
@@ -7107,7 +7107,7 @@ _0829B196:
 	b _0829B1D8
 	.align 2, 0
 _0829B1B8: .4byte p05
-_0829B1BC: .4byte 0x00000271
+_0829B1BC: .4byte 0x271
 _0829B1C0:
 	ldr r0, [r5]
 	adds r4, r0, #0
@@ -7735,7 +7735,7 @@ _mprec_log10: @ 0x0829B614
 	b _0829B64A
 	.align 2, 0
 _0829B62C: .4byte 0x3FF00000
-_0829B630: .4byte 0x00000000
+_0829B630: .4byte 0x0
 _0829B634: .4byte gLibcData_0890F234
 _0829B638:
 	cmp r4, #0
@@ -7751,7 +7751,7 @@ _0829B64A:
 	pop {r4, pc}
 	.align 2, 0
 _0829B64C: .4byte 0x40240000
-_0829B650: .4byte 0x00000000
+_0829B650: .4byte 0x0
 	thumb_func_end _mprec_log10
 
 	thumb_func_start isinf
@@ -8492,7 +8492,7 @@ _exit: @ 0x0829BB48
 	mov r8, r3
 	bx lr
 	.align 2, 0
-_0829BB64: .4byte 0x00020026
+_0829BB64: .4byte 0x20026
 	thumb_func_end _exit
 
 	thumb_func_start _kill
@@ -8511,7 +8511,7 @@ _kill: @ 0x0829BB68
 	mov r8, r3
 	bx lr
 	.align 2, 0
-_0829BB84: .4byte 0x00020026
+_0829BB84: .4byte 0x20026
 	thumb_func_end _kill
 
 	thumb_func_start _getpid
@@ -8781,7 +8781,7 @@ abort: @ 0x0829BD1C
 	mov r8, r3
 	bx lr
 	.align 2, 0
-_0829BD38: .4byte 0x00020022
+_0829BD38: .4byte 0x20022
 	thumb_func_end abort
 
 	thumb_func_start isatty

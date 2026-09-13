@@ -389,7 +389,7 @@ _08195CC2:
 	bx r0
 	.align 2, 0
 _08195CD4: .4byte sMatchCallState
-_08195CD8: .4byte 0x00000107
+_08195CD8: .4byte 0x107
 _08195CDC: .4byte ExecuteMatchCall
 	thumb_func_end StartMatchCall
 
@@ -504,7 +504,7 @@ _08195D88:
 	b _08195DE6
 	.align 2, 0
 _08195DC4: .4byte sPokenavIcon_Gfx
-_08195DC8: .4byte 0x00000279
+_08195DC8: .4byte 0x279
 _08195DCC: .4byte gMatchCallData_085D74C8
 _08195DD0: .4byte gMatchCallData_085D75E8
 _08195DD4: .4byte 0xFFFFE000
@@ -1167,7 +1167,7 @@ _081962FC:
 	bx r0
 	.align 2, 0
 _08196304: .4byte 0x03005B68
-_08196308: .4byte 0x00000279
+_08196308: .4byte 0x279
 _0819630C: .4byte 0xFFFFF000
 	thumb_func_end Task_SpinPokenavIcon
 
@@ -2478,7 +2478,7 @@ _08196C60:
 	movs r0, #0x14
 	b _08196C6E
 	.align 2, 0
-_08196C68: .4byte 0x00000199
+_08196C68: .4byte 0x199
 _08196C6C:
 	movs r0, #0x13
 _08196C6E:

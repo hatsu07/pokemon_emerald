@@ -202,7 +202,7 @@ _08155F5E:
 	.align 2, 0
 _08155F64: .4byte 0x0600F800
 _08155F68: .4byte 0x0000BFF4
-_08155F6C: .4byte 0x00000137
+_08155F6C: .4byte 0x137
 .LUpdateRayquazaSpotlightEffect_Case1:
 	ldr r4, _08155FA4
 	movs r3, #0x2e

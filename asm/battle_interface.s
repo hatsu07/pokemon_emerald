@@ -2812,7 +2812,7 @@ _08073308:
 	b _0807338E
 	.align 2, 0
 _0807333C: .4byte gBattleTypeFlags
-_08073340: .4byte 0x00008040
+_08073340: .4byte 0x8040
 _08073344: .4byte 0x0000FFFF
 _08073348: .4byte gSprites
 _0807334C: .4byte 0x000003FF

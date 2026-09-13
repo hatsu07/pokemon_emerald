@@ -1173,7 +1173,7 @@ _0811274E:
 	bl DestroyAnimVisualTask
 	b _0811291C
 	.align 2, 0
-_08112758: .4byte 0x00002771
+_08112758: .4byte 0x2771
 _0811275C:
 	ldr r4, _08112808
 	movs r1, #8
@@ -1582,7 +1582,7 @@ _08112A40:
 	b _08112AA2
 	.align 2, 0
 _08112A90: .4byte gSprites
-_08112A94: .4byte 0x00002771
+_08112A94: .4byte 0x2771
 _08112A98:
 	movs r1, #0x80
 	lsls r1, r1, #3
@@ -2305,7 +2305,7 @@ _0811300A:
 	.align 2, 0
 _08113048: .4byte gBattle_WIN0H
 _0811304C: .4byte gBattle_WIN0V
-_08113050: .4byte 0x00002828
+_08113050: .4byte 0x2828
 _08113054: .4byte 0x03005B60
 _08113058: .4byte AnimTask_CurseStretchingBlackBg_Step1
 	thumb_func_end AnimTask_CurseStretchingBlackBg
@@ -2437,7 +2437,7 @@ _08113098:
 	.align 2, 0
 _0811317C: .4byte 0x03005B60
 _08113180: .4byte 0x3FB00000
-_08113184: .4byte 0x00000000
+_08113184: .4byte 0x0
 _08113188:
 	movs r2, #0
 	mov sb, r2

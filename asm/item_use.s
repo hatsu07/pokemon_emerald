@@ -2179,7 +2179,7 @@ ItemUseOutOfBattle_Repel: @ 0x080FE90C
 	str r0, [r1]
 	b _080FE966
 	.align 2, 0
-_080FE930: .4byte 0x00004021
+_080FE930: .4byte 0x4021
 _080FE934: .4byte 0x03005B60
 _080FE938: .4byte Task_StartUseRepel
 _080FE93C:
@@ -2276,7 +2276,7 @@ Task_UseRepel: @ 0x080FE9B4
 	bl DisplayItemMessage
 	b _080FEA12
 	.align 2, 0
-_080FE9F8: .4byte 0x00004021
+_080FE9F8: .4byte 0x4021
 _080FE9FC: .4byte gSpecialVar_ItemId
 _080FEA00: .4byte gStringVar4
 _080FEA04: .4byte BagMenu_InitListsMenu

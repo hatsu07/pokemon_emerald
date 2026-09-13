@@ -2703,7 +2703,7 @@ _081D5FC8:
 	b _081D5FFA
 	.align 2, 0
 _081D5FF0: .4byte sTrainerHillDataStruct
-_081D5FF4: .4byte 0x00000864
+_081D5FF4: .4byte 0x864
 _081D5FF8:
 	movs r0, #0
 _081D5FFA:

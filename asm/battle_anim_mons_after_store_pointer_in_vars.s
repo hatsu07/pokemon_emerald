@@ -852,7 +852,7 @@ _080A7F74:
 	ldr r0, _080A7F88
 	b _080A812C
 	.align 2, 0
-_080A7F84: .4byte 0x00000181
+_080A7F84: .4byte 0x181
 _080A7F88: .4byte gMonBackPicCoords
 _080A7F8C:
 	mov r0, r8
@@ -1047,7 +1047,7 @@ _080A80FC:
 	adds r4, r0, r1
 	b _080A812E
 	.align 2, 0
-_080A810C: .4byte 0x00000181
+_080A810C: .4byte 0x181
 _080A8110: .4byte gBattleMonForms
 _080A8114: .4byte gCastformFrontSpriteCoords
 _080A8118:
@@ -1573,7 +1573,7 @@ _080A851C:
 _080A8520: .4byte 0x03005B60
 _080A8524: .4byte gBattleAnimAttacker
 _080A8528: .4byte gSprites
-_080A852C: .4byte 0x00002771
+_080A852C: .4byte 0x2771
 _080A8530:
 	movs r0, #3
 _080A8532:
@@ -1706,7 +1706,7 @@ _080A8634:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A863C: .4byte 0x00002771
+_080A863C: .4byte 0x2771
 	thumb_func_end AnimTask_AttackerPunchWithTrace_Step
 
 	thumb_func_start CreateBattlerTrace

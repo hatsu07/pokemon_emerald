@@ -1328,7 +1328,7 @@ _0809EC18:
 	.align 2, 0
 _0809EC60: .4byte 0x03005A50
 _0809EC64: .4byte 0x03005AF0
-_0809EC68: .4byte 0x00004040
+_0809EC68: .4byte 0x4040
 _0809EC6C: .4byte gText_ClockHasBeenReset
 .LTask_ResetRtcScreen_Case4:
 	movs r0, #0

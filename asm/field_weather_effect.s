@@ -948,9 +948,9 @@ _080AC3C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AC464: .4byte 0x00000169
+_080AC464: .4byte 0x169
 _080AC468: .4byte 0x41C64E6D
-_080AC46C: .4byte 0x00003039
+_080AC46C: .4byte 0x3039
 _080AC470: .4byte gFieldWeatherEffectData_0852A8E8
 _080AC474: .4byte gWeatherPtr
 _080AC478: .4byte 0x000006DC
@@ -1313,7 +1313,7 @@ _080AC724: .4byte 0x000006DA
 _080AC728: .4byte gFieldWeatherEffectData_0852A8C8
 _080AC72C: .4byte gFieldWeatherEffectData_0852A82C
 _080AC730: .4byte gSprites
-_080AC734: .4byte 0x00000257
+_080AC734: .4byte 0x257
 _080AC738: .4byte 0xFFFFFDA8
 _080AC73C:
 	adds r1, r4, r6
@@ -1492,7 +1492,7 @@ _080AC866:
 	.align 2, 0
 _080AC87C: .4byte gWeatherPtr
 _080AC880: .4byte 0x000006DA
-_080AC884: .4byte 0x00001206
+_080AC884: .4byte 0x1206
 	thumb_func_end DestroyRainSprites
 
 	thumb_func_start Snow_InitVars
@@ -3296,7 +3296,7 @@ _080AD6A4:
 	.align 2, 0
 _080AD6AC: .4byte gWeatherPtr
 _080AD6B0: .4byte 0x000006FB
-_080AD6B4: .4byte 0x00001201
+_080AD6B4: .4byte 0x1201
 	thumb_func_end DestroyFog1Sprites
 
 	thumb_func_start Ash_InitVars
@@ -3656,7 +3656,7 @@ _080AD954:
 	bx r0
 	.align 2, 0
 _080AD95C: .4byte gWeatherPtr
-_080AD960: .4byte 0x00001202
+_080AD960: .4byte 0x1202
 	thumb_func_end DestroyAshSprites
 
 	thumb_func_start UpdateAshSprite
@@ -3785,7 +3785,7 @@ _080ADA50: .4byte gWeatherPtr
 _080ADA54: .4byte 0x000006CC
 _080ADA58: .4byte 0x000006D2
 _080ADA5C: .4byte 0x000006C2
-_080ADA60: .4byte 0x00000724
+_080ADA60: .4byte 0x724
 	thumb_func_end Fog2_InitVars
 
 	thumb_func_start Fog2_InitAll
@@ -3990,7 +3990,7 @@ _080ADBD0: .4byte gWeatherPtr
 _080ADBD4: .4byte 0x0000071C
 _080ADBD8: .4byte 0x0000FFFF
 _080ADBDC: .4byte 0x0000071E
-_080ADBE0: .4byte 0x00000722
+_080ADBE0: .4byte 0x722
 _080ADBE4: .4byte gSpriteCoordOffsetX
 _080ADBE8: .4byte gSpriteCoordOffsetY
 	thumb_func_end UpdateFog2Movement
@@ -4050,7 +4050,7 @@ _080ADC10:
 	b _080ADC7E
 	.align 2, 0
 _080ADC58: .4byte gWeatherPtr
-_080ADC5C: .4byte 0x00000724
+_080ADC5C: .4byte 0x724
 _080ADC60: .4byte gFieldWeatherEffectData_0852AA0C
 _080ADC64: .4byte gFieldWeatherEffectData_0852AA28
 _080ADC68: .4byte gSprites
@@ -4082,7 +4082,7 @@ _080ADC92:
 	bx r0
 	.align 2, 0
 _080ADC9C: .4byte gWeatherPtr
-_080ADCA0: .4byte 0x00000724
+_080ADCA0: .4byte 0x724
 	thumb_func_end CreateFog2Sprites
 
 	thumb_func_start DestroyFog2Sprites
@@ -4126,8 +4126,8 @@ _080ADCE6:
 	bx r0
 	.align 2, 0
 _080ADCEC: .4byte gWeatherPtr
-_080ADCF0: .4byte 0x00000724
-_080ADCF4: .4byte 0x00001203
+_080ADCF0: .4byte 0x724
+_080ADCF4: .4byte 0x1203
 	thumb_func_end DestroyFog2Sprites
 
 	thumb_func_start UpdateFog2Sprite
@@ -4237,8 +4237,8 @@ _080ADDC0: .4byte 0x000006CC
 _080ADDC4: .4byte 0x000006D2
 _080ADDC8: .4byte 0x000006C1
 _080ADDCC: .4byte 0x000006C2
-_080ADDD0: .4byte 0x00000716
-_080ADDD4: .4byte 0x00000712
+_080ADDD0: .4byte 0x716
+_080ADDD4: .4byte 0x712
 	thumb_func_end Sandstorm_InitVars
 
 	thumb_func_start Sandstorm_InitAll
@@ -4294,7 +4294,7 @@ _080ADE24:
 	b _080ADE78
 	.align 2, 0
 _080ADE38: .4byte gWeatherPtr
-_080ADE3C: .4byte 0x00000712
+_080ADE3C: .4byte 0x712
 _080ADE40: .4byte 0x000006CC
 _080ADE44:
 	cmp r0, #2
@@ -4412,8 +4412,8 @@ _080ADF0E:
 	bx r0
 	.align 2, 0
 _080ADF14: .4byte gWeatherPtr
-_080ADF18: .4byte 0x00000714
-_080ADF1C: .4byte 0x00000712
+_080ADF18: .4byte 0x714
+_080ADF1C: .4byte 0x712
 	thumb_func_end UpdateSandstormWaveIndex
 
 	thumb_func_start UpdateSandstormMovement
@@ -4470,9 +4470,9 @@ UpdateSandstormMovement: @ 0x080ADF20
 	bx r0
 	.align 2, 0
 _080ADF84: .4byte gWeatherPtr
-_080ADF88: .4byte 0x00000704
+_080ADF88: .4byte 0x704
 _080ADF8C: .4byte gSineTable
-_080ADF90: .4byte 0x00000712
+_080ADF90: .4byte 0x712
 _080ADF94: .4byte gSpriteCoordOffsetX
 _080ADF98: .4byte 0x0000070E
 _080ADF9C: .4byte gSpriteCoordOffsetY
@@ -4550,9 +4550,9 @@ _080AE01C:
 	bx r0
 	.align 2, 0
 _080AE024: .4byte gWeatherPtr
-_080AE028: .4byte 0x00000716
-_080AE02C: .4byte 0x00001204
-_080AE030: .4byte 0x00000717
+_080AE028: .4byte 0x716
+_080AE02C: .4byte 0x1204
+_080AE030: .4byte 0x717
 	thumb_func_end DestroySandstormSprites
 
 	thumb_func_start CreateSandstormSprites
@@ -4610,7 +4610,7 @@ _080AE054:
 	b _080AE0CE
 	.align 2, 0
 _080AE0A4: .4byte gWeatherPtr
-_080AE0A8: .4byte 0x00000716
+_080AE0A8: .4byte 0x716
 _080AE0AC: .4byte gFieldWeatherEffectData_0852AA78
 _080AE0B0: .4byte gSandstormWeatherPalette
 _080AE0B4: .4byte gFieldWeatherEffectData_0852AA60
@@ -4643,7 +4643,7 @@ _080AE0E2:
 	bx r0
 	.align 2, 0
 _080AE0EC: .4byte gWeatherPtr
-_080AE0F0: .4byte 0x00000716
+_080AE0F0: .4byte 0x716
 	thumb_func_end CreateSandstormSprites
 
 	thumb_func_start CreateSwirlSandstormSprites
@@ -4731,10 +4731,10 @@ _080AE114:
 	b _080AE1CA
 	.align 2, 0
 _080AE19C: .4byte gWeatherPtr
-_080AE1A0: .4byte 0x00000717
+_080AE1A0: .4byte 0x717
 _080AE1A4: .4byte gFieldWeatherEffectData_0852AA60
 _080AE1A8: .4byte gSprites
-_080AE1AC: .4byte 0x00006730
+_080AE1AC: .4byte 0x6730
 _080AE1B0: .4byte gFieldWeatherEffectData_0852AA80
 _080AE1B4: .4byte WaitSandSwirlSpriteEntrance
 _080AE1B8:
@@ -4768,7 +4768,7 @@ _080AE1E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE1F0: .4byte 0x00000717
+_080AE1F0: .4byte 0x717
 	thumb_func_end CreateSwirlSandstormSprites
 
 	thumb_func_start UpdateSandstormSprite
@@ -5068,7 +5068,7 @@ _080AE40C:
 	bx r0
 	.align 2, 0
 _080AE414: .4byte gWeatherPtr
-_080AE418: .4byte 0x00000726
+_080AE418: .4byte 0x726
 _080AE41C: .4byte 0x0000FFFF
 _080AE420: .4byte gFieldWeatherEffectData_0852AA8C
 _080AE424: .4byte 0x0000072A
@@ -5206,7 +5206,7 @@ _080AE51C: .4byte gWeatherPtr
 _080AE520: .4byte 0x0000072C
 _080AE524: .4byte gSprites
 _080AE528: .4byte gFieldWeatherEffectData_0852AAE0
-_080AE52C: .4byte 0x00001205
+_080AE52C: .4byte 0x1205
 	thumb_func_end DestroyBubbleSprites
 
 	thumb_func_start UpdateBubbleSprite

@@ -416,7 +416,7 @@ _080B0270: .4byte gMain
 _080B0274: .4byte CB2_EndScriptedWildBattle
 _080B0278: .4byte gBattleTypeFlags
 _080B027C: .4byte gEnemyParty
-_080B0280: .4byte 0x00000229
+_080B0280: .4byte 0x229
 _080B0284:
 	movs r0, #0xcb
 	lsls r0, r0, #1
@@ -470,7 +470,7 @@ _080B02E2:
 	bl CreateBattleStartTask
 	b _080B02FA
 	.align 2, 0
-_080B02EC: .4byte 0x00000227
+_080B02EC: .4byte 0x227
 _080B02F0:
 	movs r1, #0xec
 	lsls r1, r1, #1
@@ -568,7 +568,7 @@ _080B03B8:
 	beq _080B03CC
 	b _080B03D0
 	.align 2, 0
-_080B03C0: .4byte 0x00000193
+_080B03C0: .4byte 0x193
 _080B03C4:
 	movs r0, #0x15
 	b _080B03D2
@@ -627,7 +627,7 @@ CB2_EndWildBattle: @ 0x080B03F4
 	bl SetMainCallback2
 	b _080B0454
 	.align 2, 0
-_080B043C: .4byte 0x01000100
+_080B043C: .4byte 0x1000100
 _080B0440: .4byte gBattleOutcome
 _080B0444: .4byte CB2_WhiteOut
 _080B0448:
@@ -674,7 +674,7 @@ CB2_EndScriptedWildBattle: @ 0x080B0468
 	bl SetMainCallback2
 	b _080B04C2
 	.align 2, 0
-_080B04A4: .4byte 0x01000100
+_080B04A4: .4byte 0x1000100
 _080B04A8: .4byte gBattleOutcome
 _080B04AC: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _080B04B0:
@@ -1165,7 +1165,7 @@ GetTrainerBattleTransition: @ 0x080B0824
 	.align 2, 0
 _080B084C: .4byte gTrainerBattleOpponent_A
 _080B0850: .4byte gTrainers
-_080B0854: .4byte 0x00000105
+_080B0854: .4byte 0x105
 _080B0858:
 	movs r0, #0x83
 	lsls r0, r0, #1
@@ -1180,7 +1180,7 @@ _080B0864:
 	movs r0, #0xe
 	b _080B08EC
 	.align 2, 0
-_080B0870: .4byte 0x00000107
+_080B0870: .4byte 0x107
 _080B0874:
 	movs r0, #0x84
 	lsls r0, r0, #1
@@ -1449,7 +1449,7 @@ CB2_GiveStarter: @ 0x080B0A44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0A88: .4byte 0x00004023
+_080B0A88: .4byte 0x4023
 _080B0A8C: .4byte gSpecialVar_Result
 _080B0A90: .4byte CB2_StartFirstBattle
 	thumb_func_end CB2_GiveStarter
@@ -2263,7 +2263,7 @@ BattleSetup_StartTrainerBattle: @ 0x080B10CC
 	.align 2, 0
 _080B10DC: .4byte 0x03005E08
 _080B10E0: .4byte gBattleTypeFlags
-_080B10E4: .4byte 0x00008009
+_080B10E4: .4byte 0x8009
 _080B10E8:
 	ldr r1, _080B1140
 	movs r0, #8
@@ -2735,7 +2735,7 @@ _080B14A4: .4byte .LSetUpTrainerEncounterMusic_JumpTable
 	ldr r0, _080B14EC
 	b _080B154A
 	.align 2, 0
-_080B14EC: .4byte 0x00000197
+_080B14EC: .4byte 0x197
 .LSetUpTrainerEncounterMusic_Case2:
 	ldr r0, _080B14F4
 	b _080B154A
@@ -2764,7 +2764,7 @@ _080B1514: .4byte 0x000001B9
 	ldr r0, _080B151C
 	b _080B154A
 	.align 2, 0
-_080B151C: .4byte 0x00000181
+_080B151C: .4byte 0x181
 .LSetUpTrainerEncounterMusic_Case9:
 	ldr r0, _080B1524
 	b _080B154A

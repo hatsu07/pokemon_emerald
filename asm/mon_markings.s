@@ -35,7 +35,7 @@ BufferMenuWindowTiles: @ 0x0811FE38
 _0811FE70: .4byte 0x03005AF0
 _0811FE74: .4byte sMonMarkingsMenu
 _0811FE78: .4byte 0x000010B4
-_0811FE7C: .4byte 0x01000800
+_0811FE7C: .4byte 0x1000800
 	thumb_func_end BufferMenuWindowTiles
 
 	thumb_func_start BufferMenuFrameTiles

@@ -2736,7 +2736,7 @@ _08040594:
 	bl _08040F6E
 	.align 2, 0
 _08040598: .4byte gHitMarker
-_0804059C: .4byte 0x01000020
+_0804059C: .4byte 0x1000020
 _080405A0: .4byte gBattleStruct
 _080405A4: .4byte gBattlersCount
 	thumb_func_end BattleScriptPop
@@ -4020,7 +4020,7 @@ _08040FCE:
 	b _08041348
 	.align 2, 0
 _08040FD8: .4byte gHitMarker
-_08040FDC: .4byte 0x01000020
+_08040FDC: .4byte 0x1000020
 _08040FE0: .4byte gBattleStruct
 _08040FE4:
 	cmp r0, #2
@@ -6386,7 +6386,7 @@ _0804234E:
 	b _08042458
 	.align 2, 0
 _0804236C: .4byte gBattleMons
-_08042370: .4byte 0x00000181
+_08042370: .4byte 0x181
 _08042374:
 	movs r0, #0
 	str r0, [sp]
@@ -12859,7 +12859,7 @@ _080459F8: .4byte gBattlerAttacker
 _080459FC: .4byte 0x003F0100
 _08045A00: .4byte gBattleMons
 _08045A04: .4byte 0x0000086E
-_08045A08: .4byte 0x00000868
+_08045A08: .4byte 0x868
 _08045A0C: .4byte 0x0000086A
 _08045A10: .4byte 0x0000086C
 _08045A14:

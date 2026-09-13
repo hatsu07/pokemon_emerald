@@ -1830,8 +1830,8 @@ ItemStorage_Init: @ 0x0816BA54
 	bx r0
 	.align 2, 0
 _0816BA8C: .4byte sItemStorageMenu
-_0816BA90: .4byte 0x00000666
-_0816BA94: .4byte 0x00000667
+_0816BA90: .4byte 0x666
+_0816BA94: .4byte 0x667
 	thumb_func_end ItemStorage_Init
 
 	thumb_func_start ItemStorage_Free
@@ -2067,7 +2067,7 @@ _0816BC2E:
 	b _0816BC72
 	.align 2, 0
 _0816BC60: .4byte sItemStorageMenu
-_0816BC64: .4byte 0x00000666
+_0816BC64: .4byte 0x666
 _0816BC68: .4byte 0x03005AEC
 _0816BC6C:
 	ldr r0, _0816BC80
@@ -2114,7 +2114,7 @@ fish4_goto_x5_or_x6: @ 0x0816BC84
 	b _0816BCCE
 	.align 2, 0
 _0816BCBC: .4byte sItemStorageMenu
-_0816BCC0: .4byte 0x00000666
+_0816BCC0: .4byte 0x666
 _0816BCC4:
 	adds r0, r5, #0
 	movs r1, #0xff
@@ -2185,7 +2185,7 @@ ItemStorage_PrintDescription: @ 0x0816BD24
 	b _0816BD66
 	.align 2, 0
 _0816BD54: .4byte sItemStorageMenu
-_0816BD58: .4byte 0x00000661
+_0816BD58: .4byte 0x661
 _0816BD5C: .4byte 0x03005AEC
 _0816BD60:
 	ldr r0, _0816BD90
@@ -2397,7 +2397,7 @@ _0816BEE6:
 	bx r0
 	.align 2, 0
 _0816BEEC: .4byte sItemStorageMenu
-_0816BEF0: .4byte 0x00000667
+_0816BEF0: .4byte 0x667
 _0816BEF4: .4byte 0x000013F6
 _0816BEF8: .4byte gSprites
 	thumb_func_end ItemStorage_DrawItemIcon
@@ -2432,7 +2432,7 @@ _0816BF2E:
 	bx r0
 	.align 2, 0
 _0816BF34: .4byte sItemStorageMenu
-_0816BF38: .4byte 0x00000667
+_0816BF38: .4byte 0x667
 _0816BF3C: .4byte 0x000013F6
 _0816BF40: .4byte gSprites
 	thumb_func_end ItemStorage_EraseItemIcon
@@ -2515,7 +2515,7 @@ _0816BFA0:
 	.align 2, 0
 _0816BFD4: .4byte 0x03005B68
 _0816BFD8: .4byte sItemStorageMenu
-_0816BFDC: .4byte 0x00000663
+_0816BFDC: .4byte 0x663
 _0816BFE0: .4byte sText_WithdrawItem
 _0816BFE4:
 	ldr r0, _0816C050
@@ -2567,9 +2567,9 @@ _0816C002:
 	bx r0
 	.align 2, 0
 _0816C050: .4byte sItemStorageMenu
-_0816C054: .4byte 0x00000663
+_0816C054: .4byte 0x663
 _0816C058: .4byte sText_TossItem
-_0816C05C: .4byte 0x00000662
+_0816C05C: .4byte 0x662
 _0816C060: .4byte sSaveAndFrontendWork24
 _0816C064: .4byte gPlayerPCItemPageInfo
 _0816C068: .4byte 0x03005B60
@@ -2690,7 +2690,7 @@ ItemStorage_PrintItemPcResponse: @ 0x0816C108
 	bx r0
 	.align 2, 0
 _0816C148: .4byte sItemStorageMenu
-_0816C14C: .4byte 0x00000661
+_0816C14C: .4byte 0x661
 _0816C150: .4byte gStringVar4
 	thumb_func_end ItemStorage_PrintItemPcResponse
 
@@ -2894,7 +2894,7 @@ ItemStorage_ItemSwapChoosePrompt: @ 0x0816C268
 _0816C2F4: .4byte 0x03005B68
 _0816C2F8: .4byte sItemStorageMenu
 _0816C2FC: .4byte gPlayerPCItemPageInfo
-_0816C300: .4byte 0x00000666
+_0816C300: .4byte 0x666
 _0816C304: .4byte 0x03005AEC
 _0816C308: .4byte gStringVar1
 _0816C30C: .4byte 0x0000FFF7
@@ -3086,7 +3086,7 @@ _0816C43A:
 _0816C488: .4byte 0x03005B68
 _0816C48C: .4byte gPlayerPCItemPageInfo
 _0816C490: .4byte sItemStorageMenu
-_0816C494: .4byte 0x00000666
+_0816C494: .4byte 0x666
 _0816C498: .4byte 0x03005AEC
 _0816C49C: .4byte sSaveAndFrontendWork24
 _0816C4A0: .4byte 0x03005B60

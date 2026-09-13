@@ -696,7 +696,7 @@ _080899E6:
 	bx r0
 	.align 2, 0
 _08089A00: .4byte 0x03005B04
-_08089A04: .4byte 0x00003014
+_08089A04: .4byte 0x3014
 _08089A08: .4byte 0x03005AFC
 _08089A0C: .4byte 0x03005B00
 	thumb_func_end DrawMetatile
