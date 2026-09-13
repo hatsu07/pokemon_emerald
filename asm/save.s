@@ -1450,7 +1450,7 @@ HandleSavingData: @ 0x08153154
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08153174: .4byte 0x0203CC28
+_08153174: .4byte gTrainerHillVBlankCounter
 _08153178: .4byte .LHandleSavingData_JumpTable
 .LHandleSavingData_JumpTable: @ jump table
 	.4byte .LHandleSavingData_Case0 @ case 0
@@ -1554,7 +1554,7 @@ _08153256:
 _08153264: .4byte 0x03007600
 _08153268: .4byte 0x0000FFFF
 _0815326C: .4byte 0x03005F60
-_08153270: .4byte 0x0203CC28
+_08153270: .4byte gTrainerHillVBlankCounter
 	thumb_func_end HandleSavingData
 
 	thumb_func_start TrySavingData
