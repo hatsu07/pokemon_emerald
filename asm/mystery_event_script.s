@@ -48,7 +48,7 @@ SetIncompatible: @ 0x08153740
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08153754: .4byte 0x02021C7C
+_08153754: .4byte gStringVar4
 _08153758: .4byte gText_MysteryEventIncompatibleVersionMessage
 	thumb_func_end SetIncompatible
 
@@ -429,7 +429,7 @@ _081539FA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153A04: .4byte 0x02021C7C
+_08153A04: .4byte gStringVar4
 	thumb_func_end MEScrCmd_setmsg
 
 	thumb_func_start MEScrCmd_runscript
@@ -487,11 +487,11 @@ MEScrCmd_setenigmaberry: @ 0x08153A24
 	ldr r1, _08153A8C
 	b _08153AB0
 	.align 2, 0
-_08153A78: .4byte 0x02021C40
+_08153A78: .4byte gStringVar1
 _08153A7C: .4byte 0x03005AEC
 _08153A80: .4byte 0x000031F8
-_08153A84: .4byte 0x02021C54
-_08153A88: .4byte 0x02021C7C
+_08153A84: .4byte gStringVar2
+_08153A88: .4byte gStringVar4
 _08153A8C: .4byte gText_MysteryEventBerry
 _08153A90:
 	mov r0, sb
@@ -503,7 +503,7 @@ _08153A90:
 	ldr r1, _08153AA8
 	b _08153AB0
 	.align 2, 0
-_08153AA4: .4byte 0x02021C7C
+_08153AA4: .4byte gStringVar4
 _08153AA8: .4byte gText_MysteryEventBerryTransform
 _08153AAC:
 	ldr r0, _08153ACC
@@ -520,7 +520,7 @@ _08153AB0:
 	bl VarSet
 	b _08153ADC
 	.align 2, 0
-_08153ACC: .4byte 0x02021C7C
+_08153ACC: .4byte gStringVar4
 _08153AD0: .4byte gText_MysteryEventBerryObtained
 _08153AD4: .4byte 0x0000402D
 _08153AD8:
@@ -559,7 +559,7 @@ MEScrCmd_giveribbon: @ 0x08153AEC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153B18: .4byte 0x02021C7C
+_08153B18: .4byte gStringVar4
 _08153B1C: .4byte gText_MysteryEventRibbonReceivedMessage
 	thumb_func_end MEScrCmd_giveribbon
 
@@ -631,7 +631,7 @@ MEScrCmd_enableresetrtc: @ 0x08153B88
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153BA4: .4byte 0x02021C7C
+_08153BA4: .4byte gStringVar4
 _08153BA8: .4byte gText_MysteryEventNationalDexAddedMessage
 	thumb_func_end MEScrCmd_enableresetrtc
 
@@ -654,7 +654,7 @@ MEScrCmd_addrareword: @ 0x08153BAC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153BD0: .4byte 0x02021C7C
+_08153BD0: .4byte gStringVar4
 _08153BD4: .4byte gText_MysteryEventRareWordAddedMessage
 	thumb_func_end MEScrCmd_addrareword
 
@@ -717,7 +717,7 @@ MEScrCmd_givepokemon: @ 0x08153C04
 	bl StringCopyN
 	b _08153C5E
 	.align 2, 0
-_08153C4C: .4byte 0x02021C40
+_08153C4C: .4byte gStringVar1
 _08153C50: .4byte gEasyChatWord_Egg_Copy_Rom_5C8C62
 _08153C54:
 	ldr r0, _08153C74
@@ -735,10 +735,10 @@ _08153C5E:
 	movs r0, #3
 	b _08153CF2
 	.align 2, 0
-_08153C74: .4byte 0x02021C40
+_08153C74: .4byte gStringVar1
 _08153C78: .4byte gEasyChatWord_Pokemon_Copy_Rom_5C8C66
 _08153C7C: .4byte gPlayerPartyCount
-_08153C80: .4byte 0x02021C7C
+_08153C80: .4byte gStringVar4
 _08153C84: .4byte gText_MysteryEventPartyFullPokemonNotReceived
 _08153C88:
 	ldr r7, _08153D04
@@ -796,7 +796,7 @@ _08153CF2:
 	bx r1
 	.align 2, 0
 _08153D04: .4byte gPlayerParty + 500
-_08153D08: .4byte 0x02021C7C
+_08153D08: .4byte gStringVar4
 _08153D0C: .4byte gText_MysteryEventPokemonReceivedMessage
 	thumb_func_end MEScrCmd_givepokemon
 
@@ -829,7 +829,7 @@ MEScrCmd_addtrainer: @ 0x08153D10
 	.align 2, 0
 _08153D48: .4byte 0x03005AF0
 _08153D4C: .4byte 0x00000BEC
-_08153D50: .4byte 0x02021C7C
+_08153D50: .4byte gStringVar4
 _08153D54: .4byte gText_MysteryEventTrainerArrivedMessage
 	thumb_func_end MEScrCmd_addtrainer
 
@@ -848,7 +848,7 @@ MEScrCmd_givenationaldex: @ 0x08153D58
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153D74: .4byte 0x02021C7C
+_08153D74: .4byte gStringVar4
 _08153D78: .4byte gText_InGameClockUsable
 	thumb_func_end MEScrCmd_givenationaldex
 

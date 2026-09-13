@@ -1961,7 +1961,7 @@ BufferDomeRoundText: @ 0x0818F60C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818F62C: .4byte 0x02021C40
+_0818F62C: .4byte gStringVar1
 _0818F630: .4byte gRoundsStringTable
 _0818F634: .4byte 0x03005AF0
 _0818F638: .4byte 0x00000CB2
@@ -1988,11 +1988,11 @@ BufferDomeOpponentName: @ 0x0818F63C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818F664: .4byte 0x02021C40
+_0818F664: .4byte gStringVar1
 _0818F668: .4byte gRoundsStringTable
 _0818F66C: .4byte 0x03005AF0
 _0818F670: .4byte 0x00000CB2
-_0818F674: .4byte 0x02021C54
+_0818F674: .4byte gStringVar2
 _0818F678: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferDomeOpponentName
 
@@ -3703,7 +3703,7 @@ _081903CE:
 	bx r0
 	.align 2, 0
 _081903E0: .4byte gBattleDomeTourneyTreeVerticalArrowSpriteTemplate
-_081903E4: .4byte 0x020205AC
+_081903E4: .4byte gSprites
 _081903E8: .4byte gBattleDomeTourneyTreeHorizontalArrowSpriteTemplate
 	thumb_func_end Task_ShowOpponentInfo
 
@@ -4930,7 +4930,7 @@ _08190D50: .4byte gBattle_BG2_X
 _08190D54: .4byte gBattle_BG2_Y
 _08190D58: .4byte 0x03005B60
 _08190D5C: .4byte sInfoCard
-_08190D60: .4byte 0x020205AC
+_08190D60: .4byte gSprites
 _08190D64: .4byte SpriteCb_TrainerIconCardScrollUp
 _08190D68:
 	mov r2, sl
@@ -5028,7 +5028,7 @@ _08190DCA:
 	.align 2, 0
 _08190E1C: .4byte SpriteCb_MonIconCardScrollUp
 _08190E20: .4byte sInfoCard
-_08190E24: .4byte 0x020205AC
+_08190E24: .4byte gSprites
 _08190E28: .4byte 0x03005B60
 _08190E2C: .4byte SpriteCb_TrainerIconCardScrollUp
 _08190E30:
@@ -5362,7 +5362,7 @@ _081910E8: .4byte gBattle_BG2_X
 _081910EC: .4byte gBattle_BG2_Y
 _081910F0: .4byte 0x03005B60
 _081910F4: .4byte sInfoCard
-_081910F8: .4byte 0x020205AC
+_081910F8: .4byte gSprites
 _081910FC: .4byte SpriteCb_TrainerIconCardScrollDown
 _08191100:
 	mov r2, sl
@@ -5460,7 +5460,7 @@ _08191162:
 	.align 2, 0
 _081911B4: .4byte SpriteCb_MonIconCardScrollDown
 _081911B8: .4byte sInfoCard
-_081911BC: .4byte 0x020205AC
+_081911BC: .4byte gSprites
 _081911C0: .4byte 0x03005B60
 _081911C4: .4byte SpriteCb_TrainerIconCardScrollDown
 _081911C8:
@@ -5690,7 +5690,7 @@ _08191398: .4byte gBattle_BG2_Y
 _0819139C: .4byte gBattleDomeIdToMatchNumber
 _081913A0: .4byte 0x03005B60
 _081913A4: .4byte sInfoCard
-_081913A8: .4byte 0x020205AC
+_081913A8: .4byte gSprites
 _081913AC: .4byte SpriteCb_TrainerIconCardScrollLeft
 _081913B0:
 	mov r2, sl
@@ -5788,7 +5788,7 @@ _08191412:
 	.align 2, 0
 _08191464: .4byte SpriteCb_MonIconCardScrollLeft
 _08191468: .4byte sInfoCard
-_0819146C: .4byte 0x020205AC
+_0819146C: .4byte gSprites
 _08191470: .4byte 0x03005B60
 _08191474: .4byte SpriteCb_TrainerIconCardScrollLeft
 _08191478:
@@ -6003,7 +6003,7 @@ _08191624: .4byte gBattle_BG2_X
 _08191628: .4byte gBattle_BG2_Y
 _0819162C: .4byte 0x03005B60
 _08191630: .4byte sInfoCard
-_08191634: .4byte 0x020205AC
+_08191634: .4byte gSprites
 _08191638: .4byte SpriteCb_TrainerIconCardScrollLeft
 _0819163C:
 	mov r2, sl
@@ -6101,7 +6101,7 @@ _0819169E:
 	.align 2, 0
 _081916F0: .4byte SpriteCb_MonIconCardScrollLeft
 _081916F4: .4byte sInfoCard
-_081916F8: .4byte 0x020205AC
+_081916F8: .4byte gSprites
 _081916FC: .4byte 0x03005B60
 _08191700: .4byte SpriteCb_TrainerIconCardScrollLeft
 _08191704:
@@ -6302,7 +6302,7 @@ _08191894: .4byte gBattle_BG2_Y
 _08191898: .4byte gBattleDomeIdToMatchNumber
 _0819189C: .4byte sInfoCard
 _081918A0: .4byte 0x03005B60
-_081918A4: .4byte 0x020205AC
+_081918A4: .4byte gSprites
 _081918A8: .4byte SpriteCb_TrainerIconCardScrollRight
 _081918AC:
 	mov r3, sl
@@ -6401,7 +6401,7 @@ _08191910:
 	.align 2, 0
 _08191964: .4byte SpriteCb_MonIconCardScrollRight
 _08191968: .4byte sInfoCard
-_0819196C: .4byte 0x020205AC
+_0819196C: .4byte gSprites
 _08191970: .4byte 0x03005B60
 _08191974: .4byte SpriteCb_TrainerIconCardScrollRight
 _08191978:
@@ -6608,7 +6608,7 @@ _08191B10: .4byte gBattle_BG2_X
 _08191B14: .4byte gBattle_BG2_Y
 _08191B18: .4byte 0x03005B60
 _08191B1C: .4byte sInfoCard
-_08191B20: .4byte 0x020205AC
+_08191B20: .4byte gSprites
 _08191B24: .4byte SpriteCb_TrainerIconCardScrollRight
 _08191B28:
 	mov r2, sl
@@ -6706,7 +6706,7 @@ _08191B8A:
 	.align 2, 0
 _08191BDC: .4byte SpriteCb_MonIconCardScrollRight
 _08191BE0: .4byte sInfoCard
-_08191BE4: .4byte 0x020205AC
+_08191BE4: .4byte gSprites
 _08191BE8: .4byte 0x03005B60
 _08191BEC: .4byte SpriteCb_TrainerIconCardScrollRight
 _08191BF0:
@@ -6941,7 +6941,7 @@ _08191DB4:
 	bl FreeAndDestroyTrainerPicSprite
 	b _08191DEA
 	.align 2, 0
-_08191DC8: .4byte 0x020205AC
+_08191DC8: .4byte gSprites
 _08191DCC: .4byte sInfoCard
 _08191DD0:
 	ldr r0, [r4]
@@ -6974,7 +6974,7 @@ _08191DEA:
 	bl SetMainCallback2
 	b _08191E58
 	.align 2, 0
-_08191E14: .4byte 0x020205AC
+_08191E14: .4byte gSprites
 _08191E18: .4byte sInfoCard
 _08191E1C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _08191E20:
@@ -7575,7 +7575,7 @@ _08192280:
 	.align 2, 0
 _081922A0: .4byte 0x0000FFFF
 _081922A4: .4byte sInfoCard
-_081922A8: .4byte 0x020205AC
+_081922A8: .4byte gSprites
 _081922AC: .4byte 0x000003FF
 _081922B0: .4byte 0x03005AF0
 _081922B4: .4byte 0x00000D64
@@ -7776,7 +7776,7 @@ _08192426:
 	b _08192492
 	.align 2, 0
 _0819244C: .4byte gTrainerClassNames
-_08192450: .4byte 0x02021C40
+_08192450: .4byte gStringVar1
 _08192454: .4byte 0x000003FF
 _08192458: .4byte 0x03005AF0
 _0819245C:
@@ -7793,7 +7793,7 @@ _0819245C:
 	b _08192492
 	.align 2, 0
 _08192478: .4byte 0x000003FE
-_0819247C: .4byte 0x02021C54
+_0819247C: .4byte gStringVar2
 _08192480:
 	ldr r4, _081924F4
 	ldr r1, [sp, #0x24]
@@ -7850,8 +7850,8 @@ _081924D2:
 	adds r1, r1, r4
 	b _0819254A
 	.align 2, 0
-_081924F4: .4byte 0x02021C54
-_081924F8: .4byte 0x02021C40
+_081924F4: .4byte gStringVar2
+_081924F8: .4byte gStringVar1
 _081924FC: .4byte gSpeciesNames
 _08192500: .4byte gBattleDomeSpeciesNameTextYCoords
 _08192504: .4byte 0x000003FF
@@ -8732,7 +8732,7 @@ _08192BBC: .4byte 0x000003FE
 _08192BC0: .4byte gBattleDomeTourneyTreeTrainerIds2
 _08192BC4: .4byte 0x00000D25
 _08192BC8: .4byte 0x00000D24
-_08192BCC: .4byte 0x02021C40
+_08192BCC: .4byte gStringVar1
 _08192BD0:
 	lsrs r0, r1, #0x16
 	cmp r0, sb
@@ -8741,7 +8741,7 @@ _08192BD0:
 	bl CopyDomeBrainTrainerName
 	b _08192BEC
 	.align 2, 0
-_08192BE0: .4byte 0x02021C40
+_08192BE0: .4byte gStringVar1
 _08192BE4:
 	lsrs r1, r1, #0x16
 	ldr r0, _08192C14
@@ -8769,7 +8769,7 @@ _08192C08:
 	movs r0, #0
 	b _08192D6C
 	.align 2, 0
-_08192C14: .4byte 0x02021C40
+_08192C14: .4byte gStringVar1
 _08192C18: .4byte gBattleDomeCompetitorRangeByMatch
 _08192C1C:
 	mov ip, r3
@@ -8872,7 +8872,7 @@ _08192CD8: .4byte 0x03005AF0
 _08192CDC: .4byte 0x00000D25
 _08192CE0: .4byte gBattleDomeTourneyTreeTrainerIds2
 _08192CE4: .4byte gMoveNames
-_08192CE8: .4byte 0x02021C54
+_08192CE8: .4byte gStringVar2
 _08192CEC:
 	ldr r5, _08192D04
 	adds r0, r2, r5
@@ -8888,7 +8888,7 @@ _08192CEC:
 	.align 2, 0
 _08192D04: .4byte 0x00000D24
 _08192D08: .4byte 0xFFC00000
-_08192D0C: .4byte 0x02021C40
+_08192D0C: .4byte gStringVar1
 _08192D10:
 	ldr r0, _08192D20
 	cmp r1, r0
@@ -8898,7 +8898,7 @@ _08192D10:
 	b _08192D30
 	.align 2, 0
 _08192D20: .4byte 0xFF800000
-_08192D24: .4byte 0x02021C40
+_08192D24: .4byte gStringVar1
 _08192D28:
 	lsrs r1, r1, #0x16
 	ldr r0, _08192D60
@@ -8930,7 +8930,7 @@ _08192D56:
 	adds r0, #1
 	b _08192D6C
 	.align 2, 0
-_08192D60: .4byte 0x02021C40
+_08192D60: .4byte gStringVar1
 _08192D64: .4byte gBattleDomeCompetitorRangeByMatch
 _08192D68:
 	ldr r0, [sp, #4]
@@ -9228,7 +9228,7 @@ _08192F8A:
 	.align 2, 0
 _08192FA4: .4byte 0x0000FFFF
 _08192FA8: .4byte sInfoCard
-_08192FAC: .4byte 0x020205AC
+_08192FAC: .4byte gSprites
 _08192FB0: .4byte 0x000003FF
 _08192FB4: .4byte 0x03005AF0
 _08192FB8:
@@ -9336,7 +9336,7 @@ _0819305C:
 	.align 2, 0
 _0819307C: .4byte 0x0000FFFF
 _08193080: .4byte sInfoCard
-_08193084: .4byte 0x020205AC
+_08193084: .4byte gSprites
 _08193088: .4byte 0x000003FF
 _0819308C: .4byte 0x03005AF0
 _08193090: .4byte 0x00000D64
@@ -9497,7 +9497,7 @@ _081931C4: .4byte gBattleDomeLeftTrainerMonX
 _081931C8: .4byte gBattleDomeLeftTrainerMonY
 _081931CC: .4byte SpriteCb_MonIcon
 _081931D0: .4byte sInfoCard
-_081931D4: .4byte 0x020205AC
+_081931D4: .4byte gSprites
 _081931D8: .4byte 0x000003FF
 _081931DC:
 	ldr r0, _081931FC
@@ -9696,10 +9696,10 @@ _08193364: .4byte gFacilityTrainerMons
 _08193368: .4byte gBattleDomeRightTrainerMonX
 _0819336C: .4byte gBattleDomeRightTrainerMonY
 _08193370: .4byte SpriteCb_MonIcon
-_08193374: .4byte 0x02021C7C
+_08193374: .4byte gStringVar4
 _08193378: .4byte gBattleDomeWinTexts
 _0819337C: .4byte 0x000003FF
-_08193380: .4byte 0x02021C40
+_08193380: .4byte gStringVar1
 _08193384:
 	ldr r0, _08193394
 	cmp r1, r0
@@ -9709,7 +9709,7 @@ _08193384:
 	b _081933A6
 	.align 2, 0
 _08193394: .4byte 0x000003FE
-_08193398: .4byte 0x02021C40
+_08193398: .4byte gStringVar1
 _0819339C:
 	ldr r0, _081933E8
 	lsls r1, r1, #0x10
@@ -9746,7 +9746,7 @@ _081933A6:
 	bl StringCopy
 	b _08193412
 	.align 2, 0
-_081933E8: .4byte 0x02021C40
+_081933E8: .4byte gStringVar1
 _081933EC: .4byte 0x000003FF
 _081933F0: .4byte 0x03005AF0
 _081933F4:
@@ -9811,7 +9811,7 @@ _08193412:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819347C: .4byte 0x02021C40
+_0819347C: .4byte gStringVar1
 _08193480: .4byte gBattleDomeMatchNumberTexts
 	thumb_func_end DisplayMatchInfoOnCard
 
@@ -9974,7 +9974,7 @@ _081935A2:
 	.align 2, 0
 _081935D4: .4byte gPaletteFade
 _081935D8: .4byte 0x03005B60
-_081935DC: .4byte 0x020205AC
+_081935DC: .4byte gSprites
 .LTask_HandleTourneyTreeInput_Case1:
 	ldr r0, _081935FC
 	ldrb r1, [r0, #7]
@@ -10373,7 +10373,7 @@ _08193906:
 	bx r1
 	.align 2, 0
 _08193914: .4byte gBattleDomeTourneyTreeCursorMovementMap
-_08193918: .4byte 0x020205AC
+_08193918: .4byte gSprites
 _0819391C: .4byte 0x03005B60
 	thumb_func_end UpdateTourneyTreeCursor
 
@@ -11961,7 +11961,7 @@ _081945B8:
 	b _08194636
 	.align 2, 0
 _0819460C: .4byte gPaletteFade
-_08194610: .4byte 0x02021C40
+_08194610: .4byte gStringVar1
 _08194614: .4byte 0x03005AF0
 _08194618: .4byte 0x00000D24
 _0819461C: .4byte gDisplayedStringBattle
@@ -12043,7 +12043,7 @@ _081946B2:
 _081946BA:
 	b _0819473C
 	.align 2, 0
-_081946BC: .4byte 0x02021C40
+_081946BC: .4byte gStringVar1
 _081946C0: .4byte gDisplayedStringBattle
 _081946C4: .4byte gBattleDomeTrainerNamePositions
 _081946C8: .4byte gBattleDomeTrainerNameYCoords
@@ -12596,7 +12596,7 @@ _08194B2A:
 	.align 2, 0
 _08194B48: .4byte 0x03005AF0
 _08194B4C: .4byte 0x00000D25
-_08194B50: .4byte 0x02021C40
+_08194B50: .4byte gStringVar1
 _08194B54: .4byte 0x00000D24
 	thumb_func_end BufferLastDomeWinnerName
 

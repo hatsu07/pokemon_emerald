@@ -390,7 +390,7 @@ AnimFlyBallUp: @ 0x0810E98C
 	.align 2, 0
 _0810E9C8: .4byte gBattleAnimArgs
 _0810E9CC: .4byte AnimFlyBallUp_Step
-_0810E9D0: .4byte 0x020205AC
+_0810E9D0: .4byte gSprites
 	thumb_func_end AnimFlyBallUp
 
 	thumb_func_start AnimFlyBallUp_Step
@@ -556,7 +556,7 @@ _0810EB0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810EB14: .4byte 0x020205AC
+_0810EB14: .4byte gSprites
 	thumb_func_end AnimFlyBallAttack_Step
 
 	thumb_func_start DestroyAnimSpriteAfterTimer
@@ -1848,7 +1848,7 @@ _0810F496:
 	strh r0, [r4, #0x2e]
 	b _0810F4DC
 	.align 2, 0
-_0810F4C4: .4byte 0x020205AC
+_0810F4C4: .4byte gSprites
 _0810F4C8:
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -1944,7 +1944,7 @@ _0810F56E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810F574: .4byte 0x020205AC
+_0810F574: .4byte gSprites
 	thumb_func_end AnimBounceBallLand
 
 	thumb_func_start AnimDiveBall
@@ -1980,7 +1980,7 @@ AnimDiveBall: @ 0x0810F578
 	.align 2, 0
 _0810F5B4: .4byte gBattleAnimArgs
 _0810F5B8: .4byte AnimDiveBall_Step1
-_0810F5BC: .4byte 0x020205AC
+_0810F5BC: .4byte gSprites
 	thumb_func_end AnimDiveBall
 
 	thumb_func_start AnimDiveBall_Step1
@@ -2567,7 +2567,7 @@ unref_sub_810F184: @ 0x0810F9D4
 	b _0810FA2A
 	.align 2, 0
 _0810FA04: .4byte gBattleAnimArgs
-_0810FA08: .4byte 0x020205AC
+_0810FA08: .4byte gSprites
 _0810FA0C:
 	movs r0, #0
 	bl GetAnimBattlerSpriteId
@@ -2591,6 +2591,6 @@ _0810FA2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FA38: .4byte 0x020205AC
+_0810FA38: .4byte gSprites
 	thumb_func_end unref_sub_810F184
 

@@ -248,7 +248,7 @@ FormatAndPrintText: @ 0x08160784
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816079C: .4byte 0x02021C7C
+_0816079C: .4byte gStringVar4
 	thumb_func_end FormatAndPrintText
 
 	thumb_func_start DoMoveRelearnerMain
@@ -581,7 +581,7 @@ _08160A5C: .4byte sMoveRelearnerStruct
 	adds r0, #1
 	b _08160DB4
 	.align 2, 0
-_08160A84: .4byte 0x02021C54
+_08160A84: .4byte gStringVar2
 _08160A88: .4byte gMoveNames
 _08160A8C: .4byte gText_StopLearningMove2_Copy_Moves
 _08160A90: .4byte sMoveRelearnerStruct
@@ -895,9 +895,9 @@ _08160CA0:
 	b .LDoMoveRelearnerMain_Case7_10_11_23
 	.align 2, 0
 _08160D20: .4byte gPlayerParty
-_08160D24: .4byte 0x02021C68
+_08160D24: .4byte gStringVar3
 _08160D28: .4byte gMoveNames
-_08160D2C: .4byte 0x02021C54
+_08160D2C: .4byte gStringVar2
 _08160D30: .4byte gMoveRelearnerData_085ADA42
 _08160D34: .4byte gSpecialVar_0x8004
 .LDoMoveRelearnerMain_Case30:
@@ -1043,9 +1043,9 @@ _08160E58:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160E60: .4byte 0x020205AC
+_08160E60: .4byte gSprites
 _08160E64: .4byte sMoveRelearnerStruct
-_08160E68: .4byte 0x02021C7C
+_08160E68: .4byte gStringVar4
 _08160E6C: .4byte gText_MoveRelearnerChooseMovePrompt
 	thumb_func_end HideHeartSpritesAndShowTeachMoveText
 
@@ -1132,7 +1132,7 @@ _08160F04:
 	bl MoveRelearnerPrintMessage
 	b _08160F5C
 	.align 2, 0
-_08160F28: .4byte 0x02021C7C
+_08160F28: .4byte gStringVar4
 _08160F2C: .4byte gText_MoveRelearnerGiveUp
 _08160F30:
 	movs r0, #5
@@ -1157,9 +1157,9 @@ _08160F5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160F64: .4byte 0x02021C54
+_08160F64: .4byte gStringVar2
 _08160F68: .4byte gMoveNames
-_08160F6C: .4byte 0x02021C7C
+_08160F6C: .4byte gStringVar4
 _08160F70: .4byte gText_MoveRelearnerTeachMoveConfirm
 	thumb_func_end MoveRelearner_HandleInput
 
@@ -1208,7 +1208,7 @@ _08160FBE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160FC8: .4byte 0x02021C7C
+_08160FC8: .4byte gStringVar4
 _08160FCC: .4byte gText_MoveRelearnerChooseMovePrompt
 	thumb_func_end ShowTeachMoveText
 
@@ -1332,7 +1332,7 @@ _0816108E:
 _081610B4: .4byte sMoveRelearnerStruct
 _081610B8: .4byte 0x00000113
 _081610BC: .4byte sContestMoveHeartSprite
-_081610C0: .4byte 0x020205AC
+_081610C0: .4byte gSprites
 	thumb_func_end CreateUISprites
 
 	thumb_func_start AddScrollArrows
@@ -1547,7 +1547,7 @@ _081611FE:
 _08161268: .4byte sMoveRelearnerStruct
 _0816126C: .4byte gPlayerParty
 _08161270: .4byte gMoveNames
-_08161274: .4byte 0x02021C40
+_08161274: .4byte gStringVar1
 _08161278: .4byte sInfoText_ChoiceBack
 _0816127C: .4byte 0x00000111
 	thumb_func_end CreateLearnableMovesList
@@ -1592,7 +1592,7 @@ _081612A0:
 	b _08161402
 	.align 2, 0
 _081612C4: .4byte sMoveRelearnerMenuState
-_081612C8: .4byte 0x020205AC
+_081612C8: .4byte gSprites
 _081612CC: .4byte sMoveRelearnerStruct
 _081612D0:
 	ldr r1, _08161314
@@ -1633,7 +1633,7 @@ _081612F8:
 _08161314: .4byte gContestEffects
 _08161318: .4byte gContestMoves
 _0816131C: .4byte sMoveRelearnerStruct
-_08161320: .4byte 0x020205AC
+_08161320: .4byte gSprites
 _08161324:
 	ldr r0, [r7]
 	adds r0, #1
@@ -1706,7 +1706,7 @@ _08161388:
 _081613AC: .4byte gContestEffects
 _081613B0: .4byte gContestMoves
 _081613B4: .4byte sMoveRelearnerStruct
-_081613B8: .4byte 0x020205AC
+_081613B8: .4byte gSprites
 _081613BC:
 	mov r3, r8
 	ldr r0, [r3]

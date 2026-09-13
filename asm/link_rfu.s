@@ -4467,7 +4467,7 @@ _0800DA96:
 	.align 2, 0
 _0800DAD8: .4byte 0x03007630
 _0800DADC: .4byte sWirelessStatusIndicatorSpriteTemplate
-_0800DAE0: .4byte 0x020205AC
+_0800DAE0: .4byte gSprites
 _0800DAE4: .4byte 0x00001234
 _0800DAE8: .4byte sWirelessStatusIndicatorSpriteSheet
 _0800DAEC: .4byte sWirelessStatusIndicatorSpriteId
@@ -4512,7 +4512,7 @@ _0800DB36:
 	.align 2, 0
 _0800DB3C: .4byte sWirelessStatusIndicatorSpriteTemplate
 _0800DB40: .4byte sWirelessStatusIndicatorSpriteId
-_0800DB44: .4byte 0x020205AC
+_0800DB44: .4byte gSprites
 _0800DB48: .4byte 0x00001234
 _0800DB4C: .4byte sWirelessStatusIndicatorSpriteSheet
 	thumb_func_end CreateWirelessStatusIndicatorSprite
@@ -4557,7 +4557,7 @@ _0800DB96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800DB9C: .4byte 0x020205AC
+_0800DB9C: .4byte gSprites
 _0800DBA0: .4byte sWirelessStatusIndicatorSpriteId
 _0800DBA4: .4byte 0x00001234
 _0800DBA8: .4byte 0x03002360
@@ -4685,7 +4685,7 @@ _0800DC68:
 	b _0800DCB2
 	.align 2, 0
 _0800DC84: .4byte sWirelessStatusIndicatorSpriteId
-_0800DC88: .4byte 0x020205AC
+_0800DC88: .4byte gSprites
 _0800DC8C: .4byte 0x00001234
 _0800DC90: .4byte 0x03007630
 _0800DC94:
@@ -5027,10 +5027,10 @@ _0800DF00:
 	ldr r5, [sp, #0x14]
 	b _0800DF78
 	.align 2, 0
-_0800DF24: .4byte 0x020226A8
+_0800DF24: .4byte gLinkPlayers_Player0Name
 _0800DF28: .4byte 0x00003B98
 _0800DF2C: .4byte 0x03005AEC
-_0800DF30: .4byte 0x020226A0
+_0800DF30: .4byte gLinkPlayers
 _0800DF34:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
@@ -5334,7 +5334,7 @@ _0800E17C: .4byte 0x030031B0
 _0800E180: .4byte 0x01000008
 _0800E184: .4byte 0x03003130
 _0800E188: .4byte 0x01000028
-_0800E18C: .4byte 0x020226A0
+_0800E18C: .4byte gLinkPlayers
 _0800E190: .4byte 0x01000046
 	thumb_func_end ResetLinkRfuGFLayer
 
@@ -5393,7 +5393,7 @@ _0800E1F6:
 _0800E1FC: .4byte 0x03004230
 _0800E200: .4byte 0x00000E64
 _0800E204: .4byte 0x030027B4
-_0800E208: .4byte 0x0202267E
+_0800E208: .4byte gLinkType
 	thumb_func_end InitRFUAPI
 
 	thumb_func_start Task_ParentSearchForChildren
@@ -7879,7 +7879,7 @@ _0800F574:
 	b _0800F6EC
 	.align 2, 0
 _0800F57C: .4byte 0x030050A0
-_0800F580: .4byte 0x0202207C
+_0800F580: .4byte gBlockRecvBuffer
 _0800F584: .4byte 0x03003130
 _0800F588: .4byte sAllBlocksReceived
 _0800F58C: .4byte 0x030031C4
@@ -8879,7 +8879,7 @@ _0800FCE6:
 	b _0800FD20
 	.align 2, 0
 _0800FD14: .4byte 0x030050A0
-_0800FD18: .4byte 0x02022C90
+_0800FD18: .4byte gBattleTypeFlags
 _0800FD1C:
 	ldr r0, _0800FD28
 	str r0, [r3]
@@ -10012,7 +10012,7 @@ _0801053A:
 	.align 2, 0
 _0801055C: .4byte 0x030050A0
 _08010560: .4byte 0x00000996
-_08010564: .4byte 0x020226A0
+_08010564: .4byte gLinkPlayers
 	thumb_func_end ReceiveRfuLinkPlayers
 
 	thumb_func_start ValidateAndReceivePokemonSioInfo
@@ -10168,8 +10168,8 @@ _08010680:
 	str r1, [r0]
 	b _0801073A
 	.align 2, 0
-_080106A8: .4byte 0x0202207C
-_080106AC: .4byte 0x020226A0
+_080106A8: .4byte gBlockRecvBuffer
+_080106AC: .4byte gLinkPlayers
 .LTask_PlayerExchangeUpdate_Case3:
 	ldr r5, _0801074C
 	adds r1, r5, #0
@@ -10255,7 +10255,7 @@ _0801074C: .4byte gBlockSendBuffer
 _08010750: .4byte sASCII_PokemonSioInfo
 _08010754: .4byte 0x030050A0
 _08010758: .4byte 0x00000996
-_0801075C: .4byte 0x020226A0
+_0801075C: .4byte gLinkPlayers
 _08010760: .4byte 0x03005B60
 _08010764:
 	adds r0, r3, #0
@@ -10324,7 +10324,7 @@ _080107E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080107EC: .4byte 0x0202207C
+_080107EC: .4byte gBlockRecvBuffer
 _080107F0: .4byte 0x0100007E
 _080107F4: .4byte 0x030050A0
 _080107F8: .4byte 0x0000099E
@@ -10410,7 +10410,7 @@ _08010896:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801089C: .4byte 0x0202207C
+_0801089C: .4byte gBlockRecvBuffer
 _080108A0: .4byte 0x030031C4
 	thumb_func_end Task_PlayerExchangeChat
 
@@ -10752,7 +10752,7 @@ GetLinkPlayerInfoFlags: @ 0x08010AFC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08010B28: .4byte 0x020226A0
+_08010B28: .4byte gLinkPlayers
 	thumb_func_end GetLinkPlayerInfoFlags
 
 	thumb_func_start GetOtherPlayersInfoFlags
@@ -10913,7 +10913,7 @@ _08010C3C:
 _08010C4C: .4byte 0x030050A0
 _08010C50: .4byte 0x0000099A
 _08010C54: .4byte 0x0000099B
-_08010C58: .4byte 0x020226A0
+_08010C58: .4byte gLinkPlayers
 _08010C5C: .4byte 0x00000996
 	thumb_func_end SetUnionRoomChatPlayerData
 
@@ -12247,7 +12247,7 @@ _0801165C:
 	bx r0
 	.align 2, 0
 _08011664: .4byte VBlank_RfuIdle
-_08011668: .4byte 0x0202267E
+_08011668: .4byte gLinkType
 _0801166C: .4byte 0x00001111
 _08011670: .4byte 0x03002360
 _08011674: .4byte 0x03005AF0

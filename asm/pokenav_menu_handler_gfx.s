@@ -972,7 +972,7 @@ _081C9800:
 	bx r0
 	.align 2, 0
 _081C9838: .4byte sMenuOptionSpriteTemplate
-_081C983C: .4byte 0x020205AC
+_081C983C: .4byte gSprites
 	thumb_func_end CreateMenuOptionSprites
 
 	thumb_func_start DestroyMenuOptionSprites
@@ -1782,7 +1782,7 @@ CreateMatchCallBlueLightSprite: @ 0x081C9DEC
 	b _081C9E3C
 	.align 2, 0
 _081C9E24: .4byte sMatchCallBlueLightSpriteTemplate
-_081C9E28: .4byte 0x020205AC
+_081C9E28: .4byte gSprites
 _081C9E2C: .4byte SpriteCB_BlinkingBlueLight
 _081C9E30:
 	ldr r0, [r4, #0x28]

@@ -425,7 +425,7 @@ _0806F7CC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806F7EC: .4byte 0x02021C40
+_0806F7EC: .4byte gStringVar1
 _0806F7F0: .4byte gPlayerParty
 	thumb_func_end TakeSelectedPokemonFromDaycare
 
@@ -546,8 +546,8 @@ GetNumLevelsGainedForDaycareMon: @ 0x0806F8AC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806F8D8: .4byte 0x02021C54
-_0806F8DC: .4byte 0x02021C40
+_0806F8D8: .4byte gStringVar2
+_0806F8DC: .4byte gStringVar1
 	thumb_func_end GetNumLevelsGainedForDaycareMon
 
 	thumb_func_start GetDaycareCostForSelectedMon
@@ -574,8 +574,8 @@ GetDaycareCostForSelectedMon: @ 0x0806F8E0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806F910: .4byte 0x02021C40
-_0806F914: .4byte 0x02021C54
+_0806F910: .4byte gStringVar1
+_0806F914: .4byte gStringVar2
 	thumb_func_end GetDaycareCostForSelectedMon
 
 	thumb_func_start GetDaycareCostForMon
@@ -2340,9 +2340,9 @@ _0807066C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070674: .4byte 0x02021C40
-_08070678: .4byte 0x02021C68
-_0807067C: .4byte 0x02021C54
+_08070674: .4byte gStringVar1
+_08070678: .4byte gStringVar3
+_0807067C: .4byte gStringVar2
 	thumb_func_end _GetDaycareMonNicknames
 
 	thumb_func_start GetSelectedMonNickAndSpecies
@@ -2371,7 +2371,7 @@ GetSelectedMonNickAndSpecies: @ 0x08070680
 	bx r1
 	.align 2, 0
 _080706B4: .4byte gPlayerParty
-_080706B8: .4byte 0x02021C40
+_080706B8: .4byte gStringVar1
 	thumb_func_end GetSelectedMonNickAndSpecies
 
 	thumb_func_start GetDaycareMonNicknames
@@ -2683,7 +2683,7 @@ _080708DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080708EC: .4byte 0x02021C7C
+_080708EC: .4byte gStringVar4
 _080708F0: .4byte sCompatibilityMessages
 	thumb_func_end SetDaycareCompatibilityString
 

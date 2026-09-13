@@ -754,7 +754,7 @@ FldEff_SecretPowerCave: @ 0x080FA9AC
 	bx r1
 	.align 2, 0
 _080FA9EC: .4byte sSpriteTemplate_SecretPowerCave
-_080FA9F0: .4byte 0x020205AC
+_080FA9F0: .4byte gSprites
 _080FA9F4: .4byte gPlayerAvatar
 _080FA9F8: .4byte gFieldEffectArguments
 	thumb_func_end FldEff_SecretPowerCave
@@ -933,7 +933,7 @@ _080FAB30: .4byte sFieldMovePosition
 _080FAB34: .4byte 0x00000FFF
 _080FAB38: .4byte gFieldEffectArguments
 _080FAB3C: .4byte sSpriteTemplate_SecretPowerTree
-_080FAB40: .4byte 0x020205AC
+_080FAB40: .4byte gSprites
 _080FAB44: .4byte gPlayerAvatar
 	thumb_func_end FldEff_SecretPowerTree
 
@@ -1088,7 +1088,7 @@ FldEff_SecretPowerShrub: @ 0x080FAC1C
 	bx r1
 	.align 2, 0
 _080FAC5C: .4byte sSpriteTemplate_SecretPowerShrub
-_080FAC60: .4byte 0x020205AC
+_080FAC60: .4byte gSprites
 _080FAC64: .4byte gPlayerAvatar
 _080FAC68: .4byte gFieldEffectArguments
 	thumb_func_end FldEff_SecretPowerShrub
@@ -1886,7 +1886,7 @@ _080FB2CE:
 _080FB2D8: .4byte gObjectEvents
 _080FB2DC: .4byte gPlayerAvatar
 _080FB2E0: .4byte gFieldEffectObjectTemplatePointers
-_080FB2E4: .4byte 0x020205AC
+_080FB2E4: .4byte gSprites
 _080FB2E8: .4byte SpriteCB_GlitterMatSparkle
 	thumb_func_end DoSecretBaseGlitterMatSparkle
 
@@ -1949,7 +1949,7 @@ _080FB336:
 	b _080FB3FC
 	.align 2, 0
 _080FB360: .4byte sSpriteTemplate_SandPillar
-_080FB364: .4byte 0x020205AC
+_080FB364: .4byte gSprites
 _080FB368: .4byte gPlayerAvatar
 _080FB36C:
 	ldr r0, _080FB390
@@ -1971,7 +1971,7 @@ _080FB36C:
 	b _080FB3BC
 	.align 2, 0
 _080FB390: .4byte sSpriteTemplate_SandPillar
-_080FB394: .4byte 0x020205AC
+_080FB394: .4byte gSprites
 _080FB398: .4byte gPlayerAvatar
 _080FB39C:
 	ldr r0, _080FB3C4
@@ -1996,7 +1996,7 @@ _080FB3BC:
 	b _080FB3FC
 	.align 2, 0
 _080FB3C4: .4byte sSpriteTemplate_SandPillar
-_080FB3C8: .4byte 0x020205AC
+_080FB3C8: .4byte gSprites
 _080FB3CC: .4byte gPlayerAvatar
 _080FB3D0: .4byte 0xFFF80000
 _080FB3D4:
@@ -2027,7 +2027,7 @@ _080FB3FC:
 	bx r1
 	.align 2, 0
 _080FB408: .4byte sSpriteTemplate_SandPillar
-_080FB40C: .4byte 0x020205AC
+_080FB40C: .4byte gSprites
 _080FB410: .4byte gPlayerAvatar
 	thumb_func_end FldEff_SandPillar
 
@@ -2196,8 +2196,8 @@ _080FB532:
 	b _080FB5FA
 	.align 2, 0
 _080FB568: .4byte 0x000002F6
-_080FB56C: .4byte 0x02021C40
-_080FB570: .4byte 0x02021C54
+_080FB56C: .4byte gStringVar1
+_080FB570: .4byte gStringVar2
 _080FB574: .4byte gText_Gold
 _080FB578: .4byte gSpecialVar_Result
 _080FB57C: .4byte 0x00004054
@@ -2226,8 +2226,8 @@ _080FB584:
 	movs r0, #0x20
 	b _080FB5FA
 	.align 2, 0
-_080FB5B8: .4byte 0x02021C40
-_080FB5BC: .4byte 0x02021C54
+_080FB5B8: .4byte gStringVar1
+_080FB5BC: .4byte gStringVar2
 _080FB5C0: .4byte gText_Silver
 _080FB5C4: .4byte gSpecialVar_Result
 _080FB5C8: .4byte 0x00004054
@@ -2630,7 +2630,7 @@ CreateRecordMixingSprite: @ 0x080FB87C
 	.align 2, 0
 _080FB8D0: .4byte sSpritePalette_RecordMixLights
 _080FB8D4: .4byte sSpriteTemplate_RecordMixLights
-_080FB8D8: .4byte 0x020205AC
+_080FB8D8: .4byte gSprites
 _080FB8DC:
 	movs r0, #0x40
 _080FB8DE:
@@ -2668,7 +2668,7 @@ _080FB908:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FB918: .4byte 0x020205AC
+_080FB918: .4byte gSprites
 _080FB91C: .4byte sSpriteTemplate_RecordMixLights
 	thumb_func_end DestroyRecordMixingSprite
 

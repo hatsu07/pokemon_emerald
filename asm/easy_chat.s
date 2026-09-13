@@ -555,7 +555,7 @@ _0811AED4: .4byte 0x000027CE
 	strh r0, [r4, #2]
 	b _0811B012
 	.align 2, 0
-_0811AEF4: .4byte 0x02021C68
+_0811AEF4: .4byte gStringVar3
 _0811AEF8: .4byte 0x03005AEC
 _0811AEFC: .4byte 0x00002E6C
 _0811AF00: .4byte 0x00002E6E
@@ -620,7 +620,7 @@ _0811AF78: .4byte 0x000027E4
 	bl InitializeEasyChatWordArray
 	b _0811B012
 	.align 2, 0
-_0811AF88: .4byte 0x02021C68
+_0811AF88: .4byte gStringVar3
 .LShowEasyChatScreen_Case14:
 	ldr r2, _0811AFB0
 	ldr r0, _0811AFB4
@@ -3938,7 +3938,7 @@ BufferCurrentPhraseToStringVar2: @ 0x0811C644
 	b _0811C676
 	.align 2, 0
 _0811C654: .4byte sEasyChatScreen
-_0811C658: .4byte 0x02021C54
+_0811C658: .4byte gStringVar2
 _0811C65C:
 	ldrh r1, [r4]
 	adds r0, r2, #0
@@ -8164,7 +8164,7 @@ CreateMainCursorSprite: @ 0x0811E6D8
 _0811E724: .4byte sPhraseFrameDimensions
 _0811E728: .4byte sSpriteTemplate_TriangleCursor
 _0811E72C: .4byte sScreenControl
-_0811E730: .4byte 0x020205AC
+_0811E730: .4byte gSprites
 	thumb_func_end CreateMainCursorSprite
 
 	thumb_func_start SpriteCB_Cursor
@@ -8290,7 +8290,7 @@ CreateRectangleCursorSprites: @ 0x0811E7D8
 	.align 2, 0
 _0811E808: .4byte sSpriteTemplate_RectangleCursor
 _0811E80C: .4byte sScreenControl
-_0811E810: .4byte 0x020205AC
+_0811E810: .4byte gSprites
 	thumb_func_end CreateRectangleCursorSprites
 
 	thumb_func_start DestroyRectangleCursorSprites
@@ -8563,7 +8563,7 @@ CreateWordSelectCursorSprite: @ 0x0811E9D0
 	.align 2, 0
 _0811EA14: .4byte sSpriteTemplate_TriangleCursor
 _0811EA18: .4byte sScreenControl
-_0811EA1C: .4byte 0x020205AC
+_0811EA1C: .4byte gSprites
 _0811EA20: .4byte SpriteCB_WordSelectCursor
 	thumb_func_end CreateWordSelectCursorSprite
 
@@ -8735,7 +8735,7 @@ CreateSideWindowSprites: @ 0x0811EAF8
 	.align 2, 0
 _0811EB50: .4byte sSpriteTemplate_ButtonWindow
 _0811EB54: .4byte sScreenControl
-_0811EB58: .4byte 0x020205AC
+_0811EB58: .4byte gSprites
 _0811EB5C: .4byte 0x0000FFC0
 _0811EB60: .4byte sSpriteTemplate_ModeWindow
 	thumb_func_end CreateSideWindowSprites
@@ -9043,7 +9043,7 @@ _0811ED82:
 	.align 2, 0
 _0811ED8C: .4byte sSpriteTemplate_ScrollIndicator
 _0811ED90: .4byte sScreenControl
-_0811ED94: .4byte 0x020205AC
+_0811ED94: .4byte gSprites
 	thumb_func_end CreateScrollIndicatorSprites
 
 	thumb_func_start UpdateScrollIndicatorsVisibility
@@ -9218,7 +9218,7 @@ _0811EECA:
 	.align 2, 0
 _0811EED4: .4byte sSpriteTemplate_StartSelectButton
 _0811EED8: .4byte sScreenControl
-_0811EEDC: .4byte 0x020205AC
+_0811EEDC: .4byte gSprites
 	thumb_func_end CreateStartSelectButtonSprites
 
 	thumb_func_start UpdateStartSelectButtonsVisibility
@@ -9408,7 +9408,7 @@ _0811F02E:
 	bx r0
 	.align 2, 0
 _0811F038: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0811F03C: .4byte 0x020205AC
+_0811F03C: .4byte gSprites
 _0811F040: .4byte 0x03005AF0
 	thumb_func_end TryAddInterviewObjectEvents
 
@@ -9984,7 +9984,7 @@ _0811F438:
 	.align 2, 0
 _0811F440: .4byte 0x03005AEC
 _0811F444: .4byte 0x00002BD4
-_0811F448: .4byte 0x02021C7C
+_0811F448: .4byte gStringVar4
 	thumb_func_end ShowEasyChatProfile
 
 	thumb_func_start BufferDeepLinkPhrase
@@ -10007,7 +10007,7 @@ _0811F45E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811F474: .4byte 0x02021C54
+_0811F474: .4byte gStringVar2
 	thumb_func_end BufferDeepLinkPhrase
 
 	thumb_func_start IsTrendySayingUnlocked

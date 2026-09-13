@@ -3851,7 +3851,7 @@ ScrCmd_braillemessage: @ 0x0809A7F4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809A8DC: .4byte 0x02021C7C
+_0809A8DC: .4byte gStringVar4
 _0809A8E0: .4byte 0x03000F30
 	thumb_func_end ScrCmd_braillemessage
 
@@ -4176,7 +4176,7 @@ ScrCmd_vloadword: @ 0x0809AB48
 	bx r1
 	.align 2, 0
 _0809AB64: .4byte sAddressOffset
-_0809AB68: .4byte 0x02021C7C
+_0809AB68: .4byte gStringVar4
 	thumb_func_end ScrCmd_vloadword
 
 	thumb_func_start ScrCmd_vbufferstring

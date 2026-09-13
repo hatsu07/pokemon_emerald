@@ -243,7 +243,7 @@ _08135650:
 _08135658: .4byte gFieldEffectArguments
 _0813565C: .4byte gPlayerAvatar
 _08135660: .4byte gObjectEvents
-_08135664: .4byte 0x020205AC
+_08135664: .4byte gSprites
 _08135668: .4byte 0x03005B60
 _0813566C: .4byte Task_DoFieldMove_RunFunc
 	thumb_func_end Task_DoFieldMove_WaitForMon

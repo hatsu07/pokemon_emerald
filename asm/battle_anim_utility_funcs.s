@@ -600,7 +600,7 @@ _081172F6:
 	strh r0, [r4, #0xa]
 	b _0811731A
 	.align 2, 0
-_08117304: .4byte 0x020205AC
+_08117304: .4byte gSprites
 _08117308: .4byte AnimMonTrace
 _0811730C:
 	movs r1, #0x12
@@ -797,7 +797,7 @@ _08117498: .4byte 0x00003F3D
 _0811749C: .4byte 0x00003F42
 _081174A0: .4byte 0x00000C08
 _081174A4: .4byte gBattleAnimAttacker
-_081174A8: .4byte 0x020205AC
+_081174A8: .4byte gSprites
 _081174AC: .4byte gBattlerSpriteIds
 _081174B0: .4byte gContestResources
 _081174B4:
@@ -908,7 +908,7 @@ _08117594: .4byte gBattleAnimMaskTilemap_Curse
 _08117598: .4byte gBattleAnimMaskImage_Curse
 _0811759C: .4byte sCurseLinesPalette
 _081175A0: .4byte gBattle_BG1_X
-_081175A4: .4byte 0x020205AC
+_081175A4: .4byte gSprites
 _081175A8: .4byte gBattle_BG1_Y
 _081175AC: .4byte 0x03005B60
 _081175B0: .4byte AnimTask_DrawFallingWhiteLinesOnAttacker_Step
@@ -1061,7 +1061,7 @@ _081176E8: .4byte gBattle_BG1_Y
 _081176EC: .4byte gBattle_WIN0H
 _081176F0: .4byte gBattle_WIN0V
 _081176F4: .4byte 0x00003F3F
-_081176F8: .4byte 0x020205AC
+_081176F8: .4byte gSprites
 _081176FC: .4byte gBattlerSpriteIds
 _08117700: .4byte gBattleAnimAttacker
 	thumb_func_end AnimTask_DrawFallingWhiteLinesOnAttacker_Step
@@ -1270,7 +1270,7 @@ _081178AC: .4byte gBattle_WIN0V
 _081178B0: .4byte 0x00003F3F
 _081178B4: .4byte 0x00003F3D
 _081178B8: .4byte 0x00003F42
-_081178BC: .4byte 0x020205AC
+_081178BC: .4byte gSprites
 _081178C0: .4byte gBattlerSpriteIds
 _081178C4: .4byte gContestResources
 _081178C8:
@@ -1780,7 +1780,7 @@ _08117CC8:
 _08117CD0: .4byte gBattle_WIN0H
 _08117CD4: .4byte gBattle_WIN0V
 _08117CD8: .4byte 0x00003F3F
-_08117CDC: .4byte 0x020205AC
+_08117CDC: .4byte gSprites
 _08117CE0: .4byte sStatsChangeAnimationData
 	thumb_func_end StatsChangeAnimation_Step3
 
@@ -2274,7 +2274,7 @@ _0811807C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08118094: .4byte 0x020205AC
+_08118094: .4byte gSprites
 _08118098: .4byte gBattleAnimAttacker
 _0811809C: .4byte gBattlerSpriteIds
 _081180A0: .4byte gBattleAnimArgs
@@ -2742,7 +2742,7 @@ _0811845C:
 _08118464: .4byte gBattle_WIN0H
 _08118468: .4byte gBattle_WIN0V
 _0811846C: .4byte 0x00003F3F
-_08118470: .4byte 0x020205AC
+_08118470: .4byte gSprites
 	thumb_func_end UpdateMonScrollingBgMask
 
 	thumb_func_start AnimTask_GetBattleTerrain

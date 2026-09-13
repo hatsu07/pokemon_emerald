@@ -1196,11 +1196,11 @@ Mailbox_PrintWhatToDoWithPlayerMailText: @ 0x0816B544
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816B588: .4byte 0x02021C40
+_0816B588: .4byte gStringVar1
 _0816B58C: .4byte 0x03005AEC
 _0816B590: .4byte gPlayerPCItemPageInfo
 _0816B594: .4byte 0x00002BF2
-_0816B598: .4byte 0x02021C7C
+_0816B598: .4byte gStringVar4
 _0816B59C: .4byte gText_WhatToDoWithVar1sMail
 _0816B5A0: .4byte Mailbox_PrintMailOptions
 	thumb_func_end Mailbox_PrintWhatToDoWithPlayerMailText
@@ -2152,10 +2152,10 @@ _0816BD06:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816BD10: .4byte 0x02021C40
+_0816BD10: .4byte gStringVar1
 _0816BD14: .4byte 0x03005AEC
 _0816BD18: .4byte 0x0000049A
-_0816BD1C: .4byte 0x02021C7C
+_0816BD1C: .4byte gStringVar4
 _0816BD20: .4byte gText_xVar1
 	thumb_func_end fish4_goto_x5_or_x6
 
@@ -2399,7 +2399,7 @@ _0816BEE6:
 _0816BEEC: .4byte sItemStorageMenu
 _0816BEF0: .4byte 0x00000667
 _0816BEF4: .4byte 0x000013F6
-_0816BEF8: .4byte 0x020205AC
+_0816BEF8: .4byte gSprites
 	thumb_func_end ItemStorage_DrawItemIcon
 
 	thumb_func_start ItemStorage_EraseItemIcon
@@ -2434,7 +2434,7 @@ _0816BF2E:
 _0816BF34: .4byte sItemStorageMenu
 _0816BF38: .4byte 0x00000667
 _0816BF3C: .4byte 0x000013F6
-_0816BF40: .4byte 0x020205AC
+_0816BF40: .4byte gSprites
 	thumb_func_end ItemStorage_EraseItemIcon
 
 	thumb_func_start ItemStorage_CompactList
@@ -2691,7 +2691,7 @@ ItemStorage_PrintItemPcResponse: @ 0x0816C108
 	.align 2, 0
 _0816C148: .4byte sItemStorageMenu
 _0816C14C: .4byte 0x00000661
-_0816C150: .4byte 0x02021C7C
+_0816C150: .4byte gStringVar4
 	thumb_func_end ItemStorage_PrintItemPcResponse
 
 	thumb_func_start ItemStorage_ProcessInput
@@ -2896,7 +2896,7 @@ _0816C2F8: .4byte sItemStorageMenu
 _0816C2FC: .4byte gPlayerPCItemPageInfo
 _0816C300: .4byte 0x00000666
 _0816C304: .4byte 0x03005AEC
-_0816C308: .4byte 0x02021C40
+_0816C308: .4byte gStringVar1
 _0816C30C: .4byte 0x0000FFF7
 _0816C310: .4byte ItemStorage_ProcessItemSwapInput
 	thumb_func_end ItemStorage_ItemSwapChoosePrompt
@@ -3159,8 +3159,8 @@ ItemStorage_PrintItemQuantity: @ 0x0816C4D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816C528: .4byte 0x02021C40
-_0816C52C: .4byte 0x02021C7C
+_0816C528: .4byte gStringVar1
+_0816C52C: .4byte gStringVar4
 _0816C530: .4byte gText_xVar1
 	thumb_func_end ItemStorage_PrintItemQuantity
 
@@ -3217,7 +3217,7 @@ _0816C58C:
 	bl ItemStorage_PrintItemPcResponse
 	b _0816C5EC
 	.align 2, 0
-_0816C5A8: .4byte 0x02021C40
+_0816C5A8: .4byte gStringVar1
 _0816C5AC: .4byte 0x0000FFFE
 _0816C5B0:
 	ldr r0, _0816C5CC
@@ -3271,7 +3271,7 @@ _0816C616:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816C620: .4byte 0x02021C40
+_0816C620: .4byte gStringVar1
 _0816C624: .4byte 0x0000FFFC
 _0816C628: .4byte 0x03005B60
 _0816C62C: .4byte ItemStorage_HandleQuantityRolling
@@ -3438,8 +3438,8 @@ ItemStorage_DoItemWithdraw: @ 0x0816C70C
 _0816C780: .4byte 0x03005B68
 _0816C784: .4byte gPlayerPCItemPageInfo
 _0816C788: .4byte 0x03005AEC
-_0816C78C: .4byte 0x02021C40
-_0816C790: .4byte 0x02021C54
+_0816C78C: .4byte gStringVar1
+_0816C790: .4byte gStringVar2
 _0816C794: .4byte 0x0000FFFD
 _0816C798: .4byte ItemStorage_HandleRemoveItem
 _0816C79C:
@@ -3534,8 +3534,8 @@ ItemStorage_DoItemToss: @ 0x0816C7C8
 _0816C854: .4byte 0x03005B68
 _0816C858: .4byte gPlayerPCItemPageInfo
 _0816C85C: .4byte 0x03005AEC
-_0816C860: .4byte 0x02021C40
-_0816C864: .4byte 0x02021C54
+_0816C860: .4byte gStringVar1
+_0816C864: .4byte gStringVar2
 _0816C868: .4byte 0x0000FFF8
 _0816C86C: .4byte gPlayerPcData_085C0C68
 _0816C870: .4byte ItemTossYesNoFuncs

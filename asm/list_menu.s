@@ -2050,7 +2050,7 @@ AddScrollIndicatorArrowObject: @ 0x081AEFC8
 	bx r1
 	.align 2, 0
 _081AF04C: .4byte sSpriteTemplate_ScrollArrowIndicator
-_081AF050: .4byte 0x020205AC
+_081AF050: .4byte gSprites
 _081AF054: .4byte sScrollIndicatorTemplates
 	thumb_func_end AddScrollIndicatorArrowObject
 
@@ -2189,7 +2189,7 @@ _081AF164: .4byte sRedInterface_Pal
 _081AF168: .4byte Task_ScrollIndicatorArrowPair
 _081AF16C: .4byte 0x03005B68
 _081AF170: .4byte 0x0000FFFF
-_081AF174: .4byte 0x020205AC
+_081AF174: .4byte gSprites
 	thumb_func_end AddScrollIndicatorArrowPair
 
 	thumb_func_start AddScrollIndicatorArrowPairParameterized
@@ -2277,7 +2277,7 @@ Task_ScrollIndicatorArrowPair: @ 0x081AF1DC
 	.align 2, 0
 _081AF214: .4byte 0x03005B68
 _081AF218: .4byte 0x0000FFFF
-_081AF21C: .4byte 0x020205AC
+_081AF21C: .4byte gSprites
 _081AF220:
 	ldr r3, _081AF254
 	ldrb r1, [r4, #0xc]
@@ -2306,7 +2306,7 @@ _081AF236:
 	orrs r1, r2
 	b _081AF26C
 	.align 2, 0
-_081AF254: .4byte 0x020205AC
+_081AF254: .4byte gSprites
 _081AF258:
 	ldrb r1, [r4, #0xd]
 	lsls r0, r1, #4
@@ -2363,7 +2363,7 @@ Task_ScrollIndicatorArrowPairOnMainMenu: @ 0x081AF274
 	b _081AF2EA
 	.align 2, 0
 _081AF2B8: .4byte 0x03005B68
-_081AF2BC: .4byte 0x020205AC
+_081AF2BC: .4byte gSprites
 _081AF2C0:
 	ldr r3, _081AF2F4
 	ldrb r1, [r4, #0xc]
@@ -2392,7 +2392,7 @@ _081AF2EA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AF2F4: .4byte 0x020205AC
+_081AF2F4: .4byte gSprites
 	thumb_func_end Task_ScrollIndicatorArrowPairOnMainMenu
 
 	thumb_func_start RemoveScrollIndicatorArrowPair
@@ -2438,7 +2438,7 @@ _081AF320:
 	.align 2, 0
 _081AF34C: .4byte 0x03005B68
 _081AF350: .4byte 0x0000FFFF
-_081AF354: .4byte 0x020205AC
+_081AF354: .4byte gSprites
 	thumb_func_end RemoveScrollIndicatorArrowPair
 
 	thumb_func_start ListMenuAddCursorObjectInternal
@@ -2847,7 +2847,7 @@ _081AF654: .4byte sRedInterface_Pal
 _081AF658: .4byte Task_RedOutlineCursor
 _081AF65C: .4byte 0x03005B68
 _081AF660: .4byte gDummySpriteTemplate
-_081AF664: .4byte 0x020205AC
+_081AF664: .4byte gSprites
 _081AF668: .4byte 0x0000FFFF
 	thumb_func_end ListMenuAddRedOutlineCursorObject
 
@@ -2885,7 +2885,7 @@ ListMenuUpdateRedOutlineCursorObject: @ 0x081AF66C
 	bx r0
 	.align 2, 0
 _081AF6A8: .4byte 0x03005B68
-_081AF6AC: .4byte 0x020205AC
+_081AF6AC: .4byte gSprites
 	thumb_func_end ListMenuUpdateRedOutlineCursorObject
 
 	thumb_func_start ListMenuRemoveRedOutlineCursorObject
@@ -2927,7 +2927,7 @@ _081AF6DE:
 	.align 2, 0
 _081AF6FC: .4byte 0x03005B68
 _081AF700: .4byte 0x0000FFFF
-_081AF704: .4byte 0x020205AC
+_081AF704: .4byte gSprites
 	thumb_func_end ListMenuRemoveRedOutlineCursorObject
 
 	thumb_func_start SpriteCallback_RedArrowCursor
@@ -3083,7 +3083,7 @@ _081AF828: .4byte sRedInterface_Pal
 _081AF82C: .4byte ListMenuDummyTask
 _081AF830: .4byte 0x03005B68
 _081AF834: .4byte sSpriteTemplate_RedArrowCursor
-_081AF838: .4byte 0x020205AC
+_081AF838: .4byte gSprites
 _081AF83C: .4byte 0x0000FFFF
 	thumb_func_end ListMenuAddRedArrowCursorObject
 
@@ -3115,7 +3115,7 @@ ListMenuUpdateRedArrowCursorObject: @ 0x081AF840
 	bx r0
 	.align 2, 0
 _081AF870: .4byte 0x03005B68
-_081AF874: .4byte 0x020205AC
+_081AF874: .4byte gSprites
 	thumb_func_end ListMenuUpdateRedArrowCursorObject
 
 	thumb_func_start ListMenuRemoveRedArrowCursorObject
@@ -3155,6 +3155,6 @@ _081AF8A0:
 	.align 2, 0
 _081AF8BC: .4byte 0x03005B68
 _081AF8C0: .4byte 0x0000FFFF
-_081AF8C4: .4byte 0x020205AC
+_081AF8C4: .4byte gSprites
 	thumb_func_end ListMenuRemoveRedArrowCursorObject
 

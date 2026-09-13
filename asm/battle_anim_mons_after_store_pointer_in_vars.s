@@ -133,7 +133,7 @@ _080A79FE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A7A04: .4byte 0x020205AC
+_080A7A04: .4byte gSprites
 	thumb_func_end UpdateEruptAnimTask
 
 	thumb_func_start AnimTask_GetFrustrationPowerLevel
@@ -290,7 +290,7 @@ _080A7B24:
 	bx r0
 	.align 2, 0
 _080A7B30: .4byte gBattleAnimTarget
-_080A7B34: .4byte 0x020205AC
+_080A7B34: .4byte gSprites
 _080A7B38: .4byte gBattlerSpriteIds
 _080A7B3C: .4byte gBattleAnimAttacker
 	thumb_func_end SetPriorityForVisibleBattlers
@@ -348,7 +348,7 @@ _080A7B9A:
 	bx r0
 	.align 2, 0
 _080A7BA0: .4byte gBattlersCount
-_080A7BA4: .4byte 0x020205AC
+_080A7BA4: .4byte gSprites
 _080A7BA8: .4byte gBattlerSpriteIds
 	thumb_func_end InitPrioritiesForVisibleBattlers
 
@@ -753,7 +753,7 @@ _080A7EB6:
 	.align 2, 0
 _080A7EC8: .4byte sSpriteTemplates_MoveEffectMons
 _080A7ECC: .4byte gMonBackPicCoords
-_080A7ED0: .4byte 0x020205AC
+_080A7ED0: .4byte gSprites
 _080A7ED4: .4byte gAffineAnims_BattleSpriteContest
 	thumb_func_end CreateAdditionalMonSpriteForMoveAnim
 
@@ -1322,7 +1322,7 @@ CreateInvisibleSpriteCopy: @ 0x080A8290
 	bx r1
 	.align 2, 0
 _080A8328: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080A832C: .4byte 0x020205AC
+_080A832C: .4byte gSprites
 _080A8330: .4byte 0xFFFFFC00
 	thumb_func_end CreateInvisibleSpriteCopy
 
@@ -1572,7 +1572,7 @@ _080A851C:
 	.align 2, 0
 _080A8520: .4byte 0x03005B60
 _080A8524: .4byte gBattleAnimAttacker
-_080A8528: .4byte 0x020205AC
+_080A8528: .4byte gSprites
 _080A852C: .4byte 0x00002771
 _080A8530:
 	movs r0, #3
@@ -1655,7 +1655,7 @@ _080A85A2:
 	strh r1, [r4, #0xe]
 	b _080A8612
 	.align 2, 0
-_080A85D4: .4byte 0x020205AC
+_080A85D4: .4byte gSprites
 _080A85D8:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -1691,7 +1691,7 @@ _080A8612:
 	strh r0, [r4, #0xc]
 	b _080A8634
 	.align 2, 0
-_080A861C: .4byte 0x020205AC
+_080A861C: .4byte gSprites
 _080A8620:
 	movs r2, #0x12
 	ldrsh r0, [r4, r2]
@@ -1773,7 +1773,7 @@ _080A86B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A86BC: .4byte 0x020205AC
+_080A86BC: .4byte gSprites
 _080A86C0: .4byte AnimBattlerTrace
 	thumb_func_end CreateBattlerTrace
 

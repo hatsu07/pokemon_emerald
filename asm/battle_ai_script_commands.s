@@ -65,7 +65,7 @@ _08130982:
 	bx r0
 	.align 2, 0
 _08130990: .4byte gBattleResources
-_08130994: .4byte 0x02022C90
+_08130994: .4byte gBattleTypeFlags
 _08130998: .4byte 0x0A7F098A
 _0813099C: .4byte gTrainerBattleOpponent_A
 _081309A0: .4byte gTrainers + 0xA
@@ -199,7 +199,7 @@ _08130A98: .4byte gBattleResources
 _08130A9C: .4byte gBitTable
 _08130AA0: .4byte sBattleAIBattler
 _08130AA4: .4byte gActiveBattler
-_08130AA8: .4byte 0x02022C90
+_08130AA8: .4byte gBattleTypeFlags
 _08130AAC: .4byte gBattlerTarget
 _08130AB0: .4byte gAbsentBattlerFlags
 _08130AB4:
@@ -219,7 +219,7 @@ _08130ABC:
 	b _08130B3A
 	.align 2, 0
 _08130AD0: .4byte gBattlerTarget
-_08130AD4: .4byte 0x02022C90
+_08130AD4: .4byte gBattleTypeFlags
 _08130AD8:
 	movs r0, #0x80
 	ands r0, r1
@@ -355,7 +355,7 @@ _08130BD4:
 _08130BDC: .4byte gBattleResources
 _08130BE0: .4byte gTrainers
 _08130BE4: .4byte gTrainerBattleOpponent_A
-_08130BE8: .4byte 0x02022C90
+_08130BE8: .4byte gBattleTypeFlags
 	thumb_func_end BattleAI_SetupAIData
 
 	thumb_func_start BattleAI_ChooseMoveOrAction
@@ -370,7 +370,7 @@ BattleAI_ChooseMoveOrAction: @ 0x08130BEC
 	bl ChooseMoveOrAction_Doubles
 	b _08130C08
 	.align 2, 0
-_08130C00: .4byte 0x02022C90
+_08130C00: .4byte gBattleTypeFlags
 _08130C04:
 	bl ChooseMoveOrAction_Singles
 _08130C08:
@@ -587,7 +587,7 @@ _08130D7C:
 	bl BattleAI_SetupAIData
 	b _08130DAA
 	.align 2, 0
-_08130D9C: .4byte 0x02022C90
+_08130D9C: .4byte gBattleTypeFlags
 _08130DA0: .4byte gBattleStruct
 _08130DA4:
 	movs r0, #0xf
@@ -3596,7 +3596,7 @@ _08132334:
 _08132364: .4byte gBattlerTarget
 _08132368: .4byte gEnemyParty
 _0813236C: .4byte gPlayerParty
-_08132370: .4byte 0x02022C90
+_08132370: .4byte gBattleTypeFlags
 _08132374: .4byte gBattlerPartyIndexes
 _08132378:
 	ldr r1, _081323E0
@@ -6066,7 +6066,7 @@ BattleAICmd_is_double_battle: @ 0x081335B8
 	bx lr
 	.align 2, 0
 _081335D4: .4byte gBattleResources
-_081335D8: .4byte 0x02022C90
+_081335D8: .4byte gBattleTypeFlags
 _081335DC: .4byte sAIScriptPtr
 	thumb_func_end BattleAICmd_is_double_battle
 

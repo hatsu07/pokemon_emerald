@@ -1871,7 +1871,7 @@ CreateListArrowSprites: @ 0x081C86A4
 	.align 2, 0
 _081C8774: .4byte gPokenavMatchCallUiData_085F15E0
 _081C8778: .4byte 0xFFFC0000
-_081C877C: .4byte 0x020205AC
+_081C877C: .4byte gSprites
 _081C8780: .4byte gPokenavMatchCallUiData_085F1600
 _081C8784: .4byte 0x000003FF
 _081C8788: .4byte 0xFFFFFC00

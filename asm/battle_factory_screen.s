@@ -787,7 +787,7 @@ _0819A6C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819A7C8: .4byte 0x020205AC
+_0819A7C8: .4byte gSprites
 _0819A7CC: .4byte gBattleFactoryScreenData_085DBDE0
 _0819A7D0: .4byte 0x03001278
 _0819A7D4: .4byte gBattleFactoryScreenData_085DBDF8
@@ -843,7 +843,7 @@ _0819A7E4:
 	bx r0
 	.align 2, 0
 _0819A840: .4byte 0x03001278
-_0819A844: .4byte 0x020205AC
+_0819A844: .4byte gSprites
 	thumb_func_end Select_DestroyAllSprites
 
 	thumb_func_start Select_UpdateBallCursorPosition
@@ -902,7 +902,7 @@ _0819A87E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819A8AC: .4byte 0x020205AC
+_0819A8AC: .4byte gSprites
 	thumb_func_end Select_UpdateBallCursorPosition
 
 	thumb_func_start Select_UpdateMenuCursorPosition
@@ -962,7 +962,7 @@ _0819A8E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819A914: .4byte 0x020205AC
+_0819A914: .4byte gSprites
 	thumb_func_end Select_UpdateMenuCursorPosition
 
 	thumb_func_start Select_UpdateYesNoCursorPosition
@@ -1022,7 +1022,7 @@ _0819A94E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819A97C: .4byte 0x020205AC
+_0819A97C: .4byte gSprites
 	thumb_func_end Select_UpdateYesNoCursorPosition
 
 	thumb_func_start Select_HandleMonSelectionChange
@@ -1128,7 +1128,7 @@ _0819AA3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819AA44: .4byte 0x020205AC
+_0819AA44: .4byte gSprites
 _0819AA48: .4byte 0x03001278
 	thumb_func_end Select_HandleMonSelectionChange
 
@@ -1176,7 +1176,7 @@ _0819AA6E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819AAA0: .4byte 0x020205AC
+_0819AAA0: .4byte gSprites
 _0819AAA4: .4byte 0x03001278
 	thumb_func_end Select_SetBallSpritePaletteNum
 
@@ -2503,7 +2503,7 @@ _0819B4F2:
 	bx r0
 	.align 2, 0
 _0819B56C: .4byte 0x03001278
-_0819B570: .4byte 0x020205AC
+_0819B570: .4byte gSprites
 	thumb_func_end Select_ShowMenuOptions
 
 	thumb_func_start Select_ShowYesNoOptions
@@ -2570,7 +2570,7 @@ Select_ShowYesNoOptions: @ 0x0819B574
 	bx r0
 	.align 2, 0
 _0819B5F0: .4byte 0x03001278
-_0819B5F4: .4byte 0x020205AC
+_0819B5F4: .4byte gSprites
 	thumb_func_end Select_ShowYesNoOptions
 
 	thumb_func_start Select_ErasePopupMenu
@@ -2614,7 +2614,7 @@ Select_ErasePopupMenu: @ 0x0819B5F8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819B64C: .4byte 0x020205AC
+_0819B64C: .4byte gSprites
 _0819B650: .4byte 0x03001278
 	thumb_func_end Select_ErasePopupMenu
 
@@ -2698,7 +2698,7 @@ Select_PrintMonSpecies: @ 0x0819B688
 	bx r0
 	.align 2, 0
 _0819B6F8: .4byte 0x03001278
-_0819B6FC: .4byte 0x02021C7C
+_0819B6FC: .4byte gStringVar4
 _0819B700: .4byte gSpeciesNames
 _0819B704: .4byte gBattleFactoryScreenData_085DBC81
 	thumb_func_end Select_PrintMonSpecies
@@ -3206,7 +3206,7 @@ Summary_ShowMonSprite: @ 0x0819BA58
 	.align 2, 0
 _0819BAFC: .4byte 0x03001278
 _0819BB00: .4byte 0x0000FFFF
-_0819BB04: .4byte 0x020205AC
+_0819BB04: .4byte gSprites
 	thumb_func_end Summary_ShowMonSprite
 
 	thumb_func_start Select_SetMonPicAnimating
@@ -3336,7 +3336,7 @@ Select_ShowSummaryMonSprite: @ 0x0819BB1C
 _0819BC00: .4byte gBattleFactoryScreenData_085DBE40
 _0819BC04: .4byte 0x03001278
 _0819BC08: .4byte 0x00000299
-_0819BC0C: .4byte 0x020205AC
+_0819BC0C: .4byte gSprites
 _0819BC10: .4byte 0x0000FFFF
 	thumb_func_end Select_ShowSummaryMonSprite
 
@@ -3446,7 +3446,7 @@ _0819BC30:
 	.align 2, 0
 _0819BCE4: .4byte 0x03001278
 _0819BCE8: .4byte 0x0000FFFF
-_0819BCEC: .4byte 0x020205AC
+_0819BCEC: .4byte gSprites
 _0819BCF0:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -3561,7 +3561,7 @@ _0819BDC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819BDCC: .4byte 0x020205AC
+_0819BDCC: .4byte gSprites
 _0819BDD0: .4byte 0x03001278
 _0819BDD4: .4byte 0x00000295
 _0819BDD8: .4byte 0x0000029D
@@ -3664,7 +3664,7 @@ _0819BEA2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819BEA8: .4byte 0x020205AC
+_0819BEA8: .4byte gSprites
 _0819BEAC: .4byte 0x03001278
 _0819BEB0: .4byte 0x00000295
 _0819BEB4: .4byte 0x0000029D
@@ -3939,7 +3939,7 @@ _0819BFE4:
 	b _0819C18C
 	.align 2, 0
 _0819C0D8: .4byte 0x03005B60
-_0819C0DC: .4byte 0x020205AC
+_0819C0DC: .4byte gSprites
 _0819C0E0: .4byte 0x03001278
 _0819C0E4: .4byte 0x00000299
 _0819C0E8: .4byte SpriteCB_CloseChosenMonPics
@@ -4108,7 +4108,7 @@ _0819C234: .4byte 0x03001278
 _0819C238: .4byte 0x00000299
 _0819C23C: .4byte 0x00000295
 _0819C240: .4byte 0x0000029D
-_0819C244: .4byte 0x020205AC
+_0819C244: .4byte gSprites
 _0819C248: .4byte SpriteCB_OpenChosenMonPics
 _0819C24C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end Select_ShowChosenMons
@@ -5704,7 +5704,7 @@ _0819CEA6:
 	b _0819CEF8
 	.align 2, 0
 _0819CEB4: .4byte 0x03005B60
-_0819CEB8: .4byte 0x020205AC
+_0819CEB8: .4byte gSprites
 _0819CEBC: .4byte 0x03001280
 _0819CEC0:
 	cmp r5, #0x10
@@ -5772,7 +5772,7 @@ _0819CEF8:
 	movs r7, #1
 	b _0819CF54
 	.align 2, 0
-_0819CF3C: .4byte 0x020205AC
+_0819CF3C: .4byte gSprites
 _0819CF40: .4byte 0x03001280
 _0819CF44: .4byte 0x03005B60
 _0819CF48:
@@ -5940,7 +5940,7 @@ _0819D050:
 	movs r0, #0xf0
 	b _0819D098
 	.align 2, 0
-_0819D07C: .4byte 0x020205AC
+_0819D07C: .4byte gSprites
 _0819D080: .4byte 0x03001280
 _0819D084:
 	lsls r0, r0, #0x10
@@ -5991,7 +5991,7 @@ _0819D0AA:
 	bls _0819D0A6
 	b _0819D258
 	.align 2, 0
-_0819D0DC: .4byte 0x020205AC
+_0819D0DC: .4byte gSprites
 _0819D0E0: .4byte 0x03001280
 _0819D0E4:
 	movs r4, #0
@@ -6056,7 +6056,7 @@ _0819D0F6:
 	bl DestroyTask
 	b _0819D258
 	.align 2, 0
-_0819D160: .4byte 0x020205AC
+_0819D160: .4byte gSprites
 _0819D164: .4byte 0x03001280
 _0819D168:
 	ldr r2, _0819D194
@@ -6082,7 +6082,7 @@ _0819D168:
 	movs r0, #0xf0
 	b _0819D1B0
 	.align 2, 0
-_0819D194: .4byte 0x020205AC
+_0819D194: .4byte gSprites
 _0819D198: .4byte 0x03001280
 _0819D19C:
 	lsls r0, r0, #0x10
@@ -6132,7 +6132,7 @@ _0819D1C2:
 	bls _0819D1BE
 	b _0819D258
 	.align 2, 0
-_0819D1F0: .4byte 0x020205AC
+_0819D1F0: .4byte gSprites
 _0819D1F4: .4byte 0x03001280
 _0819D1F8:
 	movs r4, #0
@@ -6192,7 +6192,7 @@ _0819D258:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819D268: .4byte 0x020205AC
+_0819D268: .4byte gSprites
 _0819D26C: .4byte 0x03001280
 	thumb_func_end Swap_Task_SlideButtonOnOffScreen
 
@@ -6702,7 +6702,7 @@ _0819D678:
 	.align 2, 0
 _0819D688: .4byte gText_SelectPkmnToAccept
 _0819D68C: .4byte 0x03001280
-_0819D690: .4byte 0x020205AC
+_0819D690: .4byte gSprites
 _0819D694: .4byte 0x03005B60
 .LSwap_Task_ScreenInfoTransitionIn_Case8:
 	bl Swap_PrintMonSpecies3
@@ -6806,7 +6806,7 @@ _0819D73C: .4byte 0x03005B60
 	adds r1, r1, r0
 	b _0819D87E
 	.align 2, 0
-_0819D768: .4byte 0x020205AC
+_0819D768: .4byte gSprites
 _0819D76C: .4byte 0x03001280
 _0819D770: .4byte 0x03005B60
 .LSwap_Task_SwitchPartyScreen_Case2:
@@ -6945,7 +6945,7 @@ _0819D87E:
 	strh r0, [r1, #8]
 	b _0819D8B2
 	.align 2, 0
-_0819D888: .4byte 0x020205AC
+_0819D888: .4byte gSprites
 _0819D88C: .4byte 0x03001280
 _0819D890: .4byte 0x03005B60
 _0819D894: .4byte Task_SwapFadeSpeciesName
@@ -8014,7 +8014,7 @@ _0819E19E:
 	.align 2, 0
 _0819E1B8: .4byte gBattleFactoryScreenData_085DC03C
 _0819E1BC: .4byte 0x03001280
-_0819E1C0: .4byte 0x020205AC
+_0819E1C0: .4byte gSprites
 _0819E1C4: .4byte gBattleFactoryScreenData_085DC054
 _0819E1C8: .4byte gBattleFactoryScreenData_085DC06C
 _0819E1CC: .4byte gBattleFactoryScreenData_085DC084
@@ -8179,7 +8179,7 @@ _0819E2D4:
 	bx r0
 	.align 2, 0
 _0819E308: .4byte 0x03001280
-_0819E30C: .4byte 0x020205AC
+_0819E30C: .4byte gSprites
 	thumb_func_end Swap_DestroyAllSprites
 
 	thumb_func_start Swap_HandleActionCursorChange
@@ -8221,7 +8221,7 @@ Swap_HandleActionCursorChange: @ 0x0819E310
 	strh r0, [r1, #0x20]
 	b _0819E38C
 	.align 2, 0
-_0819E35C: .4byte 0x020205AC
+_0819E35C: .4byte gSprites
 _0819E360: .4byte 0x03001280
 _0819E364:
 	ldr r2, _0819E394
@@ -8248,7 +8248,7 @@ _0819E38C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E394: .4byte 0x020205AC
+_0819E394: .4byte gSprites
 _0819E398: .4byte 0x03001280
 	thumb_func_end Swap_HandleActionCursorChange
 
@@ -8417,7 +8417,7 @@ _0819E496:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E4C4: .4byte 0x020205AC
+_0819E4C4: .4byte gSprites
 	thumb_func_end Swap_UpdateYesNoCursorPosition
 
 	thumb_func_start Swap_UpdateMenuCursorPosition
@@ -8483,7 +8483,7 @@ _0819E50A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E53C: .4byte 0x020205AC
+_0819E53C: .4byte gSprites
 	thumb_func_end Swap_UpdateMenuCursorPosition
 
 	thumb_func_start Swap_HighlightActionButton
@@ -8533,7 +8533,7 @@ _0819E55E:
 	adds r0, r0, r5
 	b _0819E5D2
 	.align 2, 0
-_0819E598: .4byte 0x020205AC
+_0819E598: .4byte gSprites
 _0819E59C: .4byte 0x03001280
 _0819E5A0:
 	cmp r6, #3
@@ -8628,7 +8628,7 @@ _0819E634:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E644: .4byte 0x020205AC
+_0819E644: .4byte gSprites
 _0819E648: .4byte 0x03001280
 	thumb_func_end Swap_HideActionButtonHighlights
 
@@ -8711,7 +8711,7 @@ _0819E668:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E6E4: .4byte 0x020205AC
+_0819E6E4: .4byte gSprites
 	thumb_func_end Swap_ShowMenuOptions
 
 	thumb_func_start Swap_ShowYesNoOptions
@@ -8778,7 +8778,7 @@ Swap_ShowYesNoOptions: @ 0x0819E6E8
 	bx r0
 	.align 2, 0
 _0819E764: .4byte 0x03001280
-_0819E768: .4byte 0x020205AC
+_0819E768: .4byte gSprites
 	thumb_func_end Swap_ShowYesNoOptions
 
 	thumb_func_start Swap_ErasePopupMenu
@@ -8822,7 +8822,7 @@ Swap_ErasePopupMenu: @ 0x0819E76C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819E7C0: .4byte 0x020205AC
+_0819E7C0: .4byte gSprites
 _0819E7C4: .4byte 0x03001280
 	thumb_func_end Swap_ErasePopupMenu
 
@@ -9000,7 +9000,7 @@ _0819E924:
 	bx r0
 	.align 2, 0
 _0819E92C: .4byte gEnemyParty
-_0819E930: .4byte 0x02021C7C
+_0819E930: .4byte gStringVar4
 _0819E934: .4byte gSpeciesNames
 _0819E938: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies
@@ -9484,7 +9484,7 @@ _0819ED20:
 	bx r0
 	.align 2, 0
 _0819ED28: .4byte gEnemyParty
-_0819ED2C: .4byte 0x02021C7C
+_0819ED2C: .4byte gStringVar4
 _0819ED30: .4byte gSpeciesNames
 _0819ED34: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies2
@@ -9612,7 +9612,7 @@ _0819EE38:
 	bx r0
 	.align 2, 0
 _0819EE40: .4byte gEnemyParty
-_0819EE44: .4byte 0x02021C7C
+_0819EE44: .4byte gStringVar4
 _0819EE48: .4byte gSpeciesNames
 _0819EE4C: .4byte gBattleFactoryScreenData_085DC1D1
 	thumb_func_end Swap_PrintMonSpecies3
@@ -10086,7 +10086,7 @@ OpenMonPic: @ 0x0819F1A0
 	bx r0
 	.align 2, 0
 _0819F1E4: .4byte gBattleFactoryScreenData_085DC09C
-_0819F1E8: .4byte 0x020205AC
+_0819F1E8: .4byte gSprites
 _0819F1EC: .4byte SpriteCB_OpenMonPic
 	thumb_func_end OpenMonPic
 
@@ -10201,7 +10201,7 @@ Swap_ShowSummaryMonSprite: @ 0x0819F1F0
 	.align 2, 0
 _0819F2D0: .4byte gBattleFactoryScreenData_085DC09C
 _0819F2D4: .4byte 0x03001280
-_0819F2D8: .4byte 0x020205AC
+_0819F2D8: .4byte gSprites
 _0819F2DC: .4byte gPlayerParty
 _0819F2E0: .4byte 0x0000FFFF
 	thumb_func_end Swap_ShowSummaryMonSprite
@@ -10274,7 +10274,7 @@ HideMonPic: @ 0x0819F330
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0819F370: .4byte 0x020205AC
+_0819F370: .4byte gSprites
 	thumb_func_end HideMonPic
 
 	thumb_func_start Task_SwapCantHaveSameMons
@@ -10741,7 +10741,7 @@ Task_CloseMonPic: @ 0x0819F6A0
 	b _0819F7C4
 	.align 2, 0
 _0819F724: .4byte 0x03005B60
-_0819F728: .4byte 0x020205AC
+_0819F728: .4byte gSprites
 _0819F72C: .4byte SpriteCB_CloseMonPic
 _0819F730:
 	movs r0, #0x58
@@ -10911,6 +10911,6 @@ _0819F7F4:
 _0819F878: .4byte gEnemyParty
 _0819F87C: .4byte 0x0000FFFF
 _0819F880: .4byte 0x03001280
-_0819F884: .4byte 0x020205AC
+_0819F884: .4byte gSprites
 	thumb_func_end Swap_ShowMonSprite
 

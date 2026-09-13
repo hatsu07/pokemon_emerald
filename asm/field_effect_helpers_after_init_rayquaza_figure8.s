@@ -543,7 +543,7 @@ _081561C8:
 	b _081561FA
 	.align 2, 0
 _081561E8: .4byte gObjectEvents
-_081561EC: .4byte 0x020205AC
+_081561EC: .4byte gSprites
 _081561F0:
 	adds r0, r7, #1
 	lsls r0, r0, #0x18

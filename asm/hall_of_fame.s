@@ -795,7 +795,7 @@ _08173904:
 _08173988: .4byte gHallOfFameData_085C64A0
 _0817398C: .4byte 0x000001FF
 _08173990: .4byte 0x0000FFFF
-_08173994: .4byte 0x020205AC
+_08173994: .4byte gSprites
 _08173998: .4byte SpriteCB_GetOnScreenAndAnimate
 _0817399C: .4byte 0x03005B60
 _081739A0: .4byte Task_Hof_PrintMonInfoAfterAnimating
@@ -854,7 +854,7 @@ _081739FE:
 	.align 2, 0
 _08173A04: .4byte 0x03005B60
 _08173A08: .4byte sHofMonPtr
-_08173A0C: .4byte 0x020205AC
+_08173A0C: .4byte gSprites
 _08173A10: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08173A14: .4byte Task_Hof_TryDisplayAnotherMon
 	thumb_func_end Task_Hof_PrintMonInfoAfterAnimating
@@ -955,7 +955,7 @@ _08173A5C:
 	b _08173AF4
 	.align 2, 0
 _08173AD4: .4byte sHofFadePalettes
-_08173AD8: .4byte 0x020205AC
+_08173AD8: .4byte gSprites
 _08173ADC: .4byte 0x000001FF
 _08173AE0: .4byte 0x000063B0
 _08173AE4: .4byte Task_Hof_DisplayMon
@@ -1050,7 +1050,7 @@ _08173B58:
 	.align 2, 0
 _08173B90: .4byte 0xFFFF0000
 _08173B94: .4byte 0x03005B68
-_08173B98: .4byte 0x020205AC
+_08173B98: .4byte gSprites
 _08173B9C: .4byte 0x03005B60
 _08173BA0: .4byte Task_Hof_DoConfetti
 	thumb_func_end Task_Hof_PaletteFadeAndPrintWelcomeText
@@ -1161,7 +1161,7 @@ _08173C62:
 	bx r0
 	.align 2, 0
 _08173C74: .4byte sHofFadePalettes
-_08173C78: .4byte 0x020205AC
+_08173C78: .4byte gSprites
 _08173C7C: .4byte 0x000063B0
 _08173C80: .4byte 0x03005B60
 _08173C84: .4byte Task_Hof_WaitToDisplayPlayer
@@ -1310,7 +1310,7 @@ _08173D90:
 	strh r0, [r1, #0x20]
 	b _08173DFC
 	.align 2, 0
-_08173DB0: .4byte 0x020205AC
+_08173DB0: .4byte gSprites
 _08173DB4:
 	movs r0, #0x20
 	str r0, [sp]
@@ -1513,7 +1513,7 @@ _08173F48:
 	.align 2, 0
 _08173F54: .4byte gPaletteFade
 _08173F58: .4byte 0x03005B60
-_08173F5C: .4byte 0x020205AC
+_08173F5C: .4byte gSprites
 _08173F60: .4byte sHofGfxPtr
 _08173F64: .4byte sHofMonPtr
 	thumb_func_end Task_Hof_HandleExit
@@ -1966,7 +1966,7 @@ _081742C2:
 	.align 2, 0
 _08174314: .4byte gHallOfFameData_085C64A0
 _08174318: .4byte 0x0000FFFF
-_0817431C: .4byte 0x020205AC
+_0817431C: .4byte gSprites
 _08174320: .4byte 0x03005B68
 _08174324:
 	adds r0, r5, #5
@@ -2018,9 +2018,9 @@ _08174332:
 _08174384: .4byte 0x03005B68
 _08174388: .4byte 0xFFFF0000
 _0817438C: .4byte 0x000063B0
-_08174390: .4byte 0x02021C40
+_08174390: .4byte gStringVar1
 _08174394: .4byte 0x03005B60
-_08174398: .4byte 0x02021C7C
+_08174398: .4byte gStringVar4
 _0817439C: .4byte gText_HallOfFameEntryNumberText
 _081743A0: .4byte gHallOfFameData_085C8E7C
 _081743A4:
@@ -2191,7 +2191,7 @@ _081744CA:
 _081744E8: .4byte sHofMonPtr
 _081744EC: .4byte 0x03005B60
 _081744F0: .4byte 0x03005B68
-_081744F4: .4byte 0x020205AC
+_081744F4: .4byte gSprites
 _081744F8: .4byte 0xFFFF0000
 _081744FC: .4byte sHofFadePalettes
 _08174500: .4byte 0x000063B0
@@ -2976,7 +2976,7 @@ _08174B58:
 	.align 2, 0
 _08174B60: .4byte gHallOfFameData_085C6444
 _08174B64: .4byte gHallOfFameData_085C934F
-_08174B68: .4byte 0x02021C40
+_08174B68: .4byte gStringVar1
 _08174B6C: .4byte gText_IDNumber
 _08174B70: .4byte gText_Slash
 	thumb_func_end HallOfFame_PrintMonInfo
@@ -3707,7 +3707,7 @@ CreateHofConfettiSprite: @ 0x08175100
 	b _0817517A
 	.align 2, 0
 _08175170: .4byte gHallOfFameData_085C658C
-_08175174: .4byte 0x020205AC
+_08175174: .4byte gSprites
 _08175178:
 	movs r0, #1
 _0817517A:

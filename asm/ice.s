@@ -1958,7 +1958,7 @@ _0810CE98: .4byte gBattleAnimArgs
 _0810CE9C: .4byte gBattleAnimAttacker
 _0810CEA0: .4byte gBattleAnimTarget
 _0810CEA4: .4byte gBattlerPositions
-_0810CEA8: .4byte 0x020205AC
+_0810CEA8: .4byte gSprites
 _0810CEAC:
 	ldrh r0, [r6, #2]
 	ldrh r1, [r5, #0x20]
@@ -2596,7 +2596,7 @@ _0810D332:
 	b _0810D396
 	.align 2, 0
 _0810D38C: .4byte gHailParticleSpriteTemplate
-_0810D390: .4byte 0x020205AC
+_0810D390: .4byte gSprites
 _0810D394:
 	movs r0, #0
 _0810D396:
@@ -2694,7 +2694,7 @@ _0810D436:
 	b _0810D482
 	.align 2, 0
 _0810D448: .4byte gIceCrystalHitLargeSpriteTemplateSpriteTemplate
-_0810D44C: .4byte 0x020205AC
+_0810D44C: .4byte gSprites
 _0810D450: .4byte AnimHailContinue
 _0810D454:
 	ldr r3, _0810D488

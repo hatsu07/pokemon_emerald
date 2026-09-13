@@ -114,7 +114,7 @@ _080FCE00:
 	.align 2, 0
 _080FCE24: .4byte 0x03005B60
 _080FCE28: .4byte Task_LinkContest_StartInitFlags
-_080FCE2C: .4byte 0x0202207C
+_080FCE2C: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_Init
 
 	thumb_func_start Task_LinkContest_StartInitFlags
@@ -205,7 +205,7 @@ _080FCECC: .4byte gContestPlayerMonIndex
 _080FCED0: .4byte gNumLinkContestPlayers
 _080FCED4: .4byte gLinkContestFlags
 _080FCED8: .4byte 0x0300319C
-_080FCEDC: .4byte 0x020226A0
+_080FCEDC: .4byte gLinkPlayers
 	thumb_func_end Task_LinkContest_InitFlags
 
 	thumb_func_start LinkContest_TryLinkStandby
@@ -360,7 +360,7 @@ _080FCFF2:
 	b _080FD04C
 	.align 2, 0
 _080FD008: .4byte gContestMons
-_080FD00C: .4byte 0x0202207C
+_080FD00C: .4byte gBlockRecvBuffer
 _080FD010: .4byte gNumLinkContestPlayers
 _080FD014: .4byte 0x03005B60
 _080FD018:
@@ -463,7 +463,7 @@ _080FD0D4:
 	bx r0
 	.align 2, 0
 _080FD0DC: .4byte 0x03005AE0
-_080FD0E0: .4byte 0x0202207C
+_080FD0E0: .4byte gBlockRecvBuffer
 _080FD0E4: .4byte 0x03005E18
 	thumb_func_end Task_LinkContest_CommunicateRngRS
 
@@ -562,7 +562,7 @@ _080FD18E:
 	b _080FD1DA
 	.align 2, 0
 _080FD1A0: .4byte gNumLinkContestPlayers
-_080FD1A4: .4byte 0x0202207C
+_080FD1A4: .4byte gBlockRecvBuffer
 _080FD1A8:
 	ldrh r0, [r4, #0x1e]
 	adds r0, #1
@@ -754,7 +754,7 @@ _080FD306:
 	.align 2, 0
 _080FD314: .4byte gNumLinkContestPlayers
 _080FD318: .4byte gContestResources
-_080FD31C: .4byte 0x0202207C
+_080FD31C: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_CommunicateMoveSelections
 
 	thumb_func_start Task_LinkContest_CommunicateFinalStandings
@@ -825,7 +825,7 @@ _080FD3A4:
 	.align 2, 0
 _080FD3B4: .4byte gContestMonTotalPoints
 _080FD3B8: .4byte gContestLinkLeaderIndex
-_080FD3BC: .4byte 0x0202207C
+_080FD3BC: .4byte gBlockRecvBuffer
 .LTask_LinkContest_CommunicateFinalStandings_Case2_5_8_11:
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -872,7 +872,7 @@ _080FD3F4: .4byte gContestMonAppealPointTotals
 	.align 2, 0
 _080FD414: .4byte gContestMonAppealPointTotals
 _080FD418: .4byte gContestLinkLeaderIndex
-_080FD41C: .4byte 0x0202207C
+_080FD41C: .4byte gBlockRecvBuffer
 .LTask_LinkContest_CommunicateFinalStandings_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -899,7 +899,7 @@ _080FD430: .4byte gContestMonRound2Points
 	.align 2, 0
 _080FD450: .4byte gContestMonRound2Points
 _080FD454: .4byte gContestLinkLeaderIndex
-_080FD458: .4byte 0x0202207C
+_080FD458: .4byte gBlockRecvBuffer
 .LTask_LinkContest_CommunicateFinalStandings_Case9:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -949,7 +949,7 @@ _080FD4A4:
 	.align 2, 0
 _080FD4BC: .4byte gContestFinalStandings
 _080FD4C0: .4byte gContestLinkLeaderIndex
-_080FD4C4: .4byte 0x0202207C
+_080FD4C4: .4byte gBlockRecvBuffer
 _080FD4C8: .4byte 0x03005B60
 _080FD4CC:
 	movs r0, #0
@@ -1034,7 +1034,7 @@ _080FD564:
 	.align 2, 0
 _080FD578: .4byte gContestResources
 _080FD57C: .4byte gContestLinkLeaderIndex
-_080FD580: .4byte 0x0202207C
+_080FD580: .4byte gBlockRecvBuffer
 .LTask_LinkContest_CommunicateAppealsState_Case2_5_8_11:
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -1085,7 +1085,7 @@ _080FD5BC: .4byte gContestResources
 	.align 2, 0
 _080FD5E0: .4byte gContestResources
 _080FD5E4: .4byte gContestLinkLeaderIndex
-_080FD5E8: .4byte 0x0202207C
+_080FD5E8: .4byte gBlockRecvBuffer
 .LTask_LinkContest_CommunicateAppealsState_Case6:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18
@@ -1159,7 +1159,7 @@ _080FD664:
 	.align 2, 0
 _080FD67C: .4byte gContestantTurnOrder
 _080FD680: .4byte gContestLinkLeaderIndex
-_080FD684: .4byte 0x0202207C
+_080FD684: .4byte gBlockRecvBuffer
 _080FD688: .4byte 0x03005B60
 _080FD68C:
 	movs r0, #0
@@ -1262,7 +1262,7 @@ _080FD730:
 	strh r0, [r1, #8]
 	b _080FD782
 	.align 2, 0
-_080FD74C: .4byte 0x0202207C
+_080FD74C: .4byte gBlockRecvBuffer
 _080FD750:
 	ldrh r0, [r4, #0x1e]
 	adds r0, #1
@@ -1367,7 +1367,7 @@ _080FD812:
 	.align 2, 0
 _080FD818: .4byte gContestMonRound1Points
 _080FD81C: .4byte gContestLinkLeaderIndex
-_080FD820: .4byte 0x0202207C
+_080FD820: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_CommunicateRound1Points
 
 	thumb_func_start Task_LinkContest_CommunicateRngJP
@@ -1438,6 +1438,6 @@ _080FD8A2:
 	.align 2, 0
 _080FD8A8: .4byte gContestantTurnOrder
 _080FD8AC: .4byte gContestLinkLeaderIndex
-_080FD8B0: .4byte 0x0202207C
+_080FD8B0: .4byte gBlockRecvBuffer
 	thumb_func_end Task_LinkContest_CommunicateRngJP
 

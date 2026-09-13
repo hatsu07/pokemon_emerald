@@ -33,7 +33,7 @@ BattleInitBgsAndWindows: @ 0x080354B0
 	b _08035502
 	.align 2, 0
 _080354EC: .4byte gBattleBgTemplates
-_080354F0: .4byte 0x02022C90
+_080354F0: .4byte gBattleTypeFlags
 _080354F4: .4byte gBattleScripting
 _080354F8: .4byte gBattleAnimBgTilemapBuffer
 _080354FC:
@@ -124,7 +124,7 @@ _080355B2:
 	bx r0
 	.align 2, 0
 _080355B8: .4byte gBattleWindowTextPalette
-_080355BC: .4byte 0x02022C90
+_080355BC: .4byte gBattleTypeFlags
 _080355C0: .4byte gPlttBufferUnfaded
 _080355C4: .4byte gPlttBufferFaded + 0xEC
 	thumb_func_end LoadBattleMenuWindowGfx
@@ -147,7 +147,7 @@ DrawMainBattleBackground: @ 0x080355C8
 	ldr r0, _08035604
 	b _080358A6
 	.align 2, 0
-_080355EC: .4byte 0x02022C90
+_080355EC: .4byte gBattleTypeFlags
 _080355F0: .4byte 0x023F0902
 _080355F4: .4byte gBattleEnvironmentTiles_Building
 _080355F8: .4byte 0x06008000
@@ -522,7 +522,7 @@ DrawLinkBattleParticipantPokeballs: @ 0x08035938
 	beq _080359A2
 	b _080359DC
 	.align 2, 0
-_08035990: .4byte 0x02022C90
+_08035990: .4byte gBattleTypeFlags
 _08035994: .4byte 0x03005B60
 _08035998:
 	cmp r5, #2
@@ -710,8 +710,8 @@ _08035ABC:
 	beq _08035B8A
 	b _08035BBC
 	.align 2, 0
-_08035AEC: .4byte 0x02022C90
-_08035AF0: .4byte 0x020226A0
+_08035AEC: .4byte gBattleTypeFlags
+_08035AF0: .4byte gLinkPlayers
 _08035AF4: .4byte gBattleScripting
 _08035AF8:
 	cmp r0, #2
@@ -737,7 +737,7 @@ _08035B02:
 	beq _08035B50
 	b _08035BBC
 	.align 2, 0
-_08035B24: .4byte 0x020226A0
+_08035B24: .4byte gLinkPlayers
 _08035B28: .4byte gBattleScripting
 _08035B2C:
 	cmp r0, #2
@@ -768,7 +768,7 @@ _08035B50:
 	bl BattleMessage_BattlePutTextOnWindow
 	b _08035BBC
 	.align 2, 0
-_08035B64: .4byte 0x020226A0
+_08035B64: .4byte gLinkPlayers
 _08035B68: .4byte gBattleScripting
 _08035B6C: .4byte gBattleBgData_085ABC82
 _08035B70: .4byte gBattleBgData_085ABC88
@@ -793,7 +793,7 @@ _08035B8A:
 	bl BattleMessage_BattlePutTextOnWindow
 	b _08035BBC
 	.align 2, 0
-_08035B9C: .4byte 0x020226A0
+_08035B9C: .4byte gLinkPlayers
 _08035BA0: .4byte gBattleScripting
 _08035BA4: .4byte gBattleBgData_085ABC82
 _08035BA8: .4byte gBattleBgData_085ABC88
@@ -868,8 +868,8 @@ _08035C12:
 	beq _08035C3E
 	b _08035C92
 	.align 2, 0
-_08035C2C: .4byte 0x02022C90
-_08035C30: .4byte 0x020226A8
+_08035C2C: .4byte gBattleTypeFlags
+_08035C30: .4byte gLinkPlayers_Player0Name
 _08035C34:
 	cmp r0, #2
 	beq _08035C60
@@ -987,7 +987,7 @@ _08035D0C:
 	b _08035F9C
 	.align 2, 0
 _08035D1C: .4byte gBattleScripting
-_08035D20: .4byte 0x020226A0
+_08035D20: .4byte gLinkPlayers
 _08035D24: .4byte 0x03005B60
 _08035D28:
 	ldr r0, _08035DA4
@@ -1057,7 +1057,7 @@ _08035DB4: .4byte 0x00007FFF
 _08035DB8: .4byte sVsLetter_V_SpriteTemplate
 _08035DBC: .4byte gBattleStruct
 _08035DC0: .4byte sVsLetter_S_SpriteTemplate
-_08035DC4: .4byte 0x020205AC
+_08035DC4: .4byte gSprites
 _08035DC8:
 	movs r1, #0x12
 	ldrsh r0, [r5, r1]
@@ -1292,7 +1292,7 @@ _08035F9C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08035FA8: .4byte 0x020205AC
+_08035FA8: .4byte gSprites
 _08035FAC: .4byte gBattleStruct
 _08035FB0: .4byte 0x000003FF
 _08035FB4: .4byte 0xFFFFFC00
@@ -1355,7 +1355,7 @@ DrawBattleEntryBackground: @ 0x08035FB8
 	bl LoadCompressedSpriteSheetUsingHeap
 	b _0803620C
 	.align 2, 0
-_0803603C: .4byte 0x02022C90
+_0803603C: .4byte gBattleTypeFlags
 _08036040: .4byte gBattleVSFrame_Gfx
 _08036044: .4byte 0x06004000
 _08036048: .4byte gVsLettersGfx
@@ -1620,7 +1620,7 @@ _08036294:
 	ldr r0, _080362B8
 	b _08036376
 	.align 2, 0
-_080362B0: .4byte 0x02022C90
+_080362B0: .4byte gBattleTypeFlags
 _080362B4: .4byte 0x023F0902
 _080362B8: .4byte gBattleEnvironmentTiles_Cave
 _080362BC:
@@ -1740,7 +1740,7 @@ _08036396:
 	ldr r0, _080363B8
 	b _0803647E
 	.align 2, 0
-_080363AC: .4byte 0x02022C90
+_080363AC: .4byte gBattleTypeFlags
 _080363B0: .4byte 0x023F0902
 _080363B4: .4byte gGameVersion
 _080363B8: .4byte gBattleEnvironmentTilemap_Cave
@@ -1867,7 +1867,7 @@ _0803649E:
 	ldr r0, _080364C0
 	b _08036596
 	.align 2, 0
-_080364B4: .4byte 0x02022C90
+_080364B4: .4byte gBattleTypeFlags
 _080364B8: .4byte 0x023F0902
 _080364BC: .4byte gGameVersion
 _080364C0: .4byte gBattleEnvironmentPalette_Groudon

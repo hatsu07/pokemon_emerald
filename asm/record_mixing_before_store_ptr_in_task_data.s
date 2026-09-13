@@ -974,7 +974,7 @@ _080E6C46:
 	b _080E6D3C
 	.align 2, 0
 _080E6C60: .4byte 0x030031C4
-_080E6C64: .4byte 0x02021C40
+_080E6C64: .4byte gStringVar1
 _080E6C68:
 	bl GetLinkPlayerCount_2
 	lsls r0, r0, #0x18

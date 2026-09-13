@@ -1507,7 +1507,7 @@ _08162A0C:
 	b _08162ACC
 	.align 2, 0
 _08162A30: .4byte 0x0000018F
-_08162A34: .4byte 0x02022C90
+_08162A34: .4byte gBattleTypeFlags
 _08162A38: .4byte gFacilityClassToPicIndex
 _08162A3C:
 	ldr r3, _08162A58
@@ -1558,7 +1558,7 @@ _08162A68:
 	adds r0, r0, r4
 	b _08162ACC
 	.align 2, 0
-_08162AA0: .4byte 0x02022C90
+_08162AA0: .4byte gBattleTypeFlags
 _08162AA4: .4byte gFacilityClassToPicIndex
 _08162AA8: .4byte gApprentices
 _08162AAC: .4byte 0x03005AF0
@@ -1670,7 +1670,7 @@ _08162B64:
 	b _08162C22
 	.align 2, 0
 _08162B88: .4byte 0x0000018F
-_08162B8C: .4byte 0x02022C90
+_08162B8C: .4byte gBattleTypeFlags
 _08162B90: .4byte gFacilityClassToTrainerClass
 _08162B94:
 	ldr r3, _08162BB0
@@ -1714,7 +1714,7 @@ _08162BC0:
 	ldrb r0, [r0]
 	b _08162C22
 	.align 2, 0
-_08162BEC: .4byte 0x02022C90
+_08162BEC: .4byte gBattleTypeFlags
 _08162BF0: .4byte gFacilityClassToTrainerClass
 _08162BF4: .4byte gApprentices
 _08162BF8:
@@ -1797,7 +1797,7 @@ _08162C74:
 	b _08162D10
 	.align 2, 0
 _08162C94: .4byte 0x0000018F
-_08162C98: .4byte 0x02022C90
+_08162C98: .4byte gBattleTypeFlags
 _08162C9C:
 	ldr r0, _08162CB4
 	ldr r0, [r0]
@@ -1834,7 +1834,7 @@ _08162CC0:
 	ldrb r0, [r1, #0xa]
 	b _08162D10
 	.align 2, 0
-_08162CE4: .4byte 0x02022C90
+_08162CE4: .4byte gBattleTypeFlags
 _08162CE8: .4byte gApprentices
 _08162CEC:
 	ldr r3, _08162D18
@@ -1957,7 +1957,7 @@ _08162DB8:
 	b _08162E7C
 	.align 2, 0
 _08162DD4: .4byte 0x0000018F
-_08162DD8: .4byte 0x02022C90
+_08162DD8: .4byte gBattleTypeFlags
 _08162DDC:
 	ldr r0, _08162E00
 	ldr r1, [r0]
@@ -2007,7 +2007,7 @@ _08162E1C:
 	ble _08162E1C
 	b _08162E76
 	.align 2, 0
-_08162E3C: .4byte 0x02022C90
+_08162E3C: .4byte gBattleTypeFlags
 _08162E40: .4byte gApprentices
 _08162E44:
 	ldr r7, _08162E84
@@ -3283,7 +3283,7 @@ _08163818:
 	strb r0, [r1]
 	b _08163830
 	.align 2, 0
-_08163820: .4byte 0x02021C7C
+_08163820: .4byte gStringVar4
 _08163824:
 	ldr r0, _08163838
 	adds r1, r4, #0
@@ -3295,7 +3295,7 @@ _08163830:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08163838: .4byte 0x02021C7C
+_08163838: .4byte gStringVar4
 	thumb_func_end FrontierSpeechToString
 
 	thumb_func_start GetOpponentIntroSpeech
@@ -3550,7 +3550,7 @@ _08163A14: .4byte .LDoSpecialTrainerBattle_JumpTable
 	beq _08163A76
 	b _08163ACE
 	.align 2, 0
-_08163A64: .4byte 0x02022C90
+_08163A64: .4byte gBattleTypeFlags
 _08163A68: .4byte 0x000040CE
 _08163A6C:
 	cmp r4, #2
@@ -3681,7 +3681,7 @@ _08163B40:
 	.align 2, 0
 _08163B80: .4byte 0x03005AF0
 _08163B84: .4byte gEnemyParty
-_08163B88: .4byte 0x02022C90
+_08163B88: .4byte gBattleTypeFlags
 _08163B8C: .4byte 0x00000808
 _08163B90: .4byte gTrainerBattleOpponent_A
 _08163B94: .4byte Task_StartBattleAfterTransition
@@ -3715,7 +3715,7 @@ _08163BC2:
 	movs r0, #3
 	b _08163D38
 	.align 2, 0
-_08163BD4: .4byte 0x02022C90
+_08163BD4: .4byte gBattleTypeFlags
 _08163BD8: .4byte 0x00010008
 _08163BDC: .4byte 0x000040CE
 _08163BE0: .4byte gTrainerBattleOpponent_A
@@ -3748,7 +3748,7 @@ _08163C06:
 	bl FillFrontierTrainerParty
 	b _08163C3A
 	.align 2, 0
-_08163C20: .4byte 0x02022C90
+_08163C20: .4byte gBattleTypeFlags
 _08163C24: .4byte 0x00020008
 _08163C28: .4byte 0x000040CE
 _08163C2C: .4byte 0x03005AF0
@@ -3783,7 +3783,7 @@ _08163C4C: .4byte Task_StartBattleAfterTransition
 	bl FillFrontierTrainerParty
 	b _08163C86
 	.align 2, 0
-_08163C70: .4byte 0x02022C90
+_08163C70: .4byte gBattleTypeFlags
 _08163C74: .4byte 0x00040008
 _08163C78: .4byte 0x03005AF0
 _08163C7C: .4byte 0x00000CA9
@@ -3823,7 +3823,7 @@ _08163CB6:
 	movs r0, #6
 	b _08163D38
 	.align 2, 0
-_08163CCC: .4byte 0x02022C90
+_08163CCC: .4byte gBattleTypeFlags
 _08163CD0: .4byte 0x00080008
 _08163CD4: .4byte 0x000040CE
 _08163CD8: .4byte Task_StartBattleAfterTransition
@@ -3836,7 +3836,7 @@ _08163CD8: .4byte Task_StartBattleAfterTransition
 	bl FillFrontierTrainerParty
 	b _08163D28
 	.align 2, 0
-_08163CEC: .4byte 0x02022C90
+_08163CEC: .4byte gBattleTypeFlags
 .LDoSpecialTrainerBattle_Case10:
 	ldr r1, _08163D10
 	ldr r0, _08163D14
@@ -3851,7 +3851,7 @@ _08163CEC: .4byte 0x02022C90
 	movs r0, #0xa
 	b _08163D38
 	.align 2, 0
-_08163D10: .4byte 0x02022C90
+_08163D10: .4byte gBattleTypeFlags
 _08163D14: .4byte 0x00200008
 _08163D18: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case9:
@@ -3874,7 +3874,7 @@ _08163D38:
 	bl BattleTransition_StartOnField
 	b _08163D90
 	.align 2, 0
-_08163D48: .4byte 0x02022C90
+_08163D48: .4byte gBattleTypeFlags
 _08163D4C: .4byte 0x00008109
 _08163D50: .4byte Task_StartBattleAfterTransition
 .LDoSpecialTrainerBattle_Case8:
@@ -3908,7 +3908,7 @@ _08163D90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08163D98: .4byte 0x02022C90
+_08163D98: .4byte gBattleTypeFlags
 _08163D9C: .4byte 0x00408049
 _08163DA0: .4byte 0x00000C03
 _08163DA4: .4byte gApproachingTrainerId
@@ -5079,10 +5079,10 @@ _081646F4: .4byte 0x03005AF0
 _081646F8: .4byte 0x03005FD8
 _081646FC: .4byte gSpecialVar_0x8005
 _08164700: .4byte 0xFFFFFE70
-_08164704: .4byte 0x02021C68
-_08164708: .4byte 0x02021C40
+_08164704: .4byte gStringVar3
+_08164708: .4byte gStringVar1
 _0816470C: .4byte gMoveNames
-_08164710: .4byte 0x02021C54
+_08164710: .4byte gStringVar2
 _08164714: .4byte gSpeciesNames
 	thumb_func_end GetPotentialPartnerMoveAndSpecies
 
@@ -5180,7 +5180,7 @@ _081647D2:
 	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
 _081647DC: .4byte 0x0000018F
-_081647E0: .4byte 0x02021C40
+_081647E0: .4byte gStringVar1
 _081647E4:
 	movs r3, #0
 	ldr r6, _08164850
@@ -5236,10 +5236,10 @@ _08164806:
 	b .LShowPartnerCandidateMessage_Case4
 	.align 2, 0
 _08164850: .4byte 0x03005AF0
-_08164854: .4byte 0x02021C40
-_08164858: .4byte 0x02021C54
+_08164854: .4byte gStringVar1
+_08164858: .4byte gStringVar2
 _0816485C: .4byte 0xFFFFFE70
-_08164860: .4byte 0x02021C68
+_08164860: .4byte gStringVar3
 .LShowPartnerCandidateMessage_Case1:
 	ldr r0, _08164874
 	ldr r1, [r0]
@@ -5641,7 +5641,7 @@ _08164B90:
 	movs r0, #2
 	b _08164C94
 	.align 2, 0
-_08164BB0: .4byte 0x0202207C
+_08164BB0: .4byte gBlockRecvBuffer
 _08164BB4: .4byte 0x03005AF0
 _08164BB8: .4byte 0x00000CB4
 _08164BBC: .4byte gSpecialVar_Result
@@ -5714,7 +5714,7 @@ _08164BF0: .4byte gSpecialVar_Result
 	.align 2, 0
 _08164C58: .4byte 0x03005AF0
 _08164C5C: .4byte 0x00000CB4
-_08164C60: .4byte 0x0202207C
+_08164C60: .4byte gBlockRecvBuffer
 _08164C64: .4byte gTrainerBattleOpponent_A
 _08164C68: .4byte gTrainerBattleOpponent_B
 _08164C6C: .4byte 0x030031C4
@@ -6472,7 +6472,7 @@ CopyEReaderTrainerFarewellMessage: @ 0x081651F8
 	b _0816523C
 	.align 2, 0
 _0816520C: .4byte gBattleOutcome
-_08165210: .4byte 0x02021C7C
+_08165210: .4byte gStringVar4
 _08165214:
 	cmp r0, #1
 	bne _08165230
@@ -8294,7 +8294,7 @@ _08165FF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08165FFC: .4byte 0x02022C90
+_08165FFC: .4byte gBattleTypeFlags
 _08166000: .4byte 0x02000002
 _08166004: .4byte gSpeciesInfo
 _08166008: .4byte gExperienceTables

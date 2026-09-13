@@ -627,9 +627,9 @@ PrintBerryNumberAndName: @ 0x08177FE8
 	bx r0
 	.align 2, 0
 _08178038: .4byte sBerryTag
-_0817803C: .4byte 0x02021C40
-_08178040: .4byte 0x02021C54
-_08178044: .4byte 0x02021C7C
+_0817803C: .4byte gStringVar1
+_08178040: .4byte gStringVar2
+_08178044: .4byte gStringVar4
 _08178048: .4byte sText_NumberVar1Var2
 	thumb_func_end PrintBerryNumberAndName
 
@@ -696,9 +696,9 @@ BerryTagScreen_PrintBerrySize: @ 0x0817804C
 	.align 2, 0
 _081780D0: .4byte sBerryTag
 _081780D4: .4byte sText_SizeSlash
-_081780D8: .4byte 0x02021C40
-_081780DC: .4byte 0x02021C54
-_081780E0: .4byte 0x02021C7C
+_081780D8: .4byte gStringVar1
+_081780DC: .4byte gStringVar2
+_081780E0: .4byte gStringVar4
 _081780E4: .4byte gText_Var1DotVar2
 _081780E8:
 	ldr r2, _08178104
@@ -883,7 +883,7 @@ DestroyBerrySprite: @ 0x08178224
 	.align 2, 0
 _08178248: .4byte sBerryTag
 _0817824C: .4byte 0x00001802
-_08178250: .4byte 0x020205AC
+_08178250: .4byte gSprites
 	thumb_func_end DestroyBerrySprite
 
 	thumb_func_start CreateFlavorCircleSprites
@@ -963,7 +963,7 @@ SetFlavorCirclesVisiblity: @ 0x081782BC
 	b _0817831A
 	.align 2, 0
 _081782F4: .4byte sBerryTag
-_081782F8: .4byte 0x020205AC
+_081782F8: .4byte gSprites
 _081782FC: .4byte 0x00001803
 _08178300:
 	ldr r3, _08178344
@@ -1001,7 +1001,7 @@ _0817831A:
 	ands r1, r2
 	b _0817836E
 	.align 2, 0
-_08178344: .4byte 0x020205AC
+_08178344: .4byte gSprites
 _08178348: .4byte 0x00001803
 _0817834C: .4byte sBerryTag
 _08178350: .4byte 0x00001804
@@ -1162,7 +1162,7 @@ _08178450:
 	.align 2, 0
 _0817847C: .4byte sBerryTag
 _08178480: .4byte 0x00001803
-_08178484: .4byte 0x020205AC
+_08178484: .4byte gSprites
 	thumb_func_end DestroyFlavorCircleSprites
 
 	thumb_func_start PrepareToCloseBerryTagScreen
@@ -1618,7 +1618,7 @@ _081787DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081787E4: .4byte 0x020205AC
+_081787E4: .4byte gSprites
 _081787E8: .4byte sBerryTag
 _081787EC: .4byte 0x00001802
 _081787F0: .4byte 0x00001803
@@ -1652,7 +1652,7 @@ _08178820:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08178828: .4byte 0x020226A0
+_08178828: .4byte gLinkPlayers
 	thumb_func_end CheckLanguageMatch
 
 	thumb_func_start CB2_InitMysteryEventMenu
@@ -1874,7 +1874,7 @@ _08178A0E:
 	b _08178D10
 	.align 2, 0
 _08178A2C: .4byte 0x03002360
-_08178A30: .4byte 0x0202267E
+_08178A30: .4byte gLinkType
 _08178A34: .4byte 0x00005501
 .LCB2_MysteryEventMenu_Case3:
 	ldr r0, _08178A78
@@ -2011,7 +2011,7 @@ _08178B20:
 	b _08178BAA
 	.align 2, 0
 _08178B58: .4byte 0x030031C4
-_08178B5C: .4byte 0x02021C7C
+_08178B5C: .4byte gStringVar4
 _08178B60: .4byte 0x03002360
 _08178B64:
 	bl CheckLanguageMatch
@@ -2051,7 +2051,7 @@ _08178BAA:
 	strb r1, [r0]
 	b _08178D10
 	.align 2, 0
-_08178BB0: .4byte 0x02021C7C
+_08178BB0: .4byte gStringVar4
 _08178BB4: .4byte 0x03002360
 _08178BB8:
 	ldr r4, _08178BDC
@@ -2141,7 +2141,7 @@ _08178C28: .4byte 0x03002360
 _08178C64: .4byte 0x030031C4
 _08178C68: .4byte gDecompressionBuffer
 _08178C6C: .4byte 0x050001F5
-_08178C70: .4byte 0x02021C7C
+_08178C70: .4byte gStringVar4
 .LCB2_MysteryEventMenu_Case12:
 	ldr r1, _08178C90
 	movs r0, #1
@@ -2156,7 +2156,7 @@ _08178C70: .4byte 0x02021C7C
 	adds r1, r1, r2
 	b _08178CF4
 	.align 2, 0
-_08178C90: .4byte 0x02021C7C
+_08178C90: .4byte gStringVar4
 _08178C94: .4byte 0x03002360
 .LCB2_MysteryEventMenu_Case13:
 	movs r0, #0
@@ -2261,7 +2261,7 @@ _08178D50:
 	.align 2, 0
 _08178D6C: .4byte gPaletteFade
 _08178D70: .4byte 0x03003180
-_08178D74: .4byte 0x02021C7C
+_08178D74: .4byte gStringVar4
 _08178D78: .4byte 0x03002360
 	thumb_func_end CB2_MysteryEventMenu
 

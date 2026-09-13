@@ -2320,7 +2320,7 @@ _080C9A90: .4byte sPokemonStorageSpriteSheet_Waveform
 _080C9A94: .4byte sPokemonStorageSpriteTemplate_Waveform
 _080C9A98: .4byte sPSSData
 _080C9A9C: .4byte 0x00000D98
-_080C9AA0: .4byte 0x020205AC
+_080C9AA0: .4byte gSprites
 	thumb_func_end CreateWaveformSprites
 
 	thumb_func_start RefreshCursorMonData
@@ -2560,7 +2560,7 @@ _080C9C38:
 	b _080C9C94
 	.align 2, 0
 _080C9C6C: .4byte sPSSData
-_080C9C70: .4byte 0x020205AC
+_080C9C70: .4byte gSprites
 _080C9C74: .4byte 0x0000223A
 _080C9C78: .4byte 0x0000223C
 _080C9C7C: .4byte 0x06010000
@@ -6583,7 +6583,7 @@ _080CBB54: .4byte sPokemonStorageSpriteTemplate_MonIcon
 _080CBB58: .4byte gMonIconPaletteIndices
 _080CBB5C: .4byte 0x0000DAC0
 _080CBB60: .4byte 0x0000FFFF
-_080CBB64: .4byte 0x020205AC
+_080CBB64: .4byte gSprites
 _080CBB68: .4byte 0x000003FF
 _080CBB6C: .4byte 0xFFFFFC00
 _080CBB70:
@@ -7829,7 +7829,7 @@ _080CC568: .4byte 0x0000071C
 _080CC56C: .4byte 0x0000071E
 _080CC570: .4byte 0x000021B8
 _080CC574: .4byte sSpriteTemplate_BoxTitle
-_080CC578: .4byte 0x020205AC
+_080CC578: .4byte gSprites
 	thumb_func_end InitBoxTitle
 
 	thumb_func_start CreateIncomingBoxTitle
@@ -8061,7 +8061,7 @@ _080CC750: .4byte 0x0000071C
 _080CC754: .4byte 0x0000DAC9
 _080CC758: .4byte 0x000021B8
 _080CC75C: .4byte sBoxTitleColors
-_080CC760: .4byte 0x020205AC
+_080CC760: .4byte gSprites
 _080CC764: .4byte SpriteCB_IncomingBoxTitle
 _080CC768: .4byte SpriteCB_OutgoingBoxTitle
 	thumb_func_end CreateIncomingBoxTitle
@@ -8305,7 +8305,7 @@ _080CC91E:
 	.align 2, 0
 _080CC924: .4byte sSpriteSheet_Arrow
 _080CC928: .4byte sSpriteTemplate_Arrow
-_080CC92C: .4byte 0x020205AC
+_080CC92C: .4byte gSprites
 _080CC930: .4byte sPSSData
 	thumb_func_end CreateBoxScrollArrows
 
@@ -8664,7 +8664,7 @@ CreateChooseBoxArrows: @ 0x080CCB64
 	b _080CCBDE
 	.align 2, 0
 _080CCBD0: .4byte sSpriteTemplate_Arrow
-_080CCBD4: .4byte 0x020205AC
+_080CCBD4: .4byte gSprites
 _080CCBD8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080CCBDC:
 	movs r0, #0
@@ -13976,7 +13976,7 @@ _080CF578: .4byte sCursorArea
 _080CF57C: .4byte sCursorPosition
 _080CF580: .4byte sPokemonStorageSpriteTemplate_Cursor
 _080CF584: .4byte 0x00000CB4
-_080CF588: .4byte 0x020205AC
+_080CF588: .4byte gSprites
 _080CF58C: .4byte sAutoActionOn
 _080CF590: .4byte sIsMonBeingMoved
 _080CF594:
@@ -14047,7 +14047,7 @@ _080CF5BC:
 _080CF610: .4byte sPokemonStorageSpriteTemplate_CursorShadow
 _080CF614: .4byte sPSSData
 _080CF618: .4byte 0x00000CB8
-_080CF61C: .4byte 0x020205AC
+_080CF61C: .4byte gSprites
 _080CF620: .4byte sCursorArea
 _080CF624:
 	ldr r0, _080CF638
@@ -16189,7 +16189,7 @@ _080D0610: .4byte 0x06010000
 _080D0614: .4byte 0xFFFFDACB
 _080D0618: .4byte 0x0000220C
 _080D061C: .4byte 0x00002204
-_080D0620: .4byte 0x020205AC
+_080D0620: .4byte gSprites
 _080D0624: .4byte 0x00002210
 _080D0628: .4byte 0x00002234
 	thumb_func_end CreateItemIconSprites

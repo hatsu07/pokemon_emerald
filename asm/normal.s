@@ -1256,7 +1256,7 @@ _081168DC: .4byte gBattleAnimArgs
 _081168E0: .4byte gBattleAnimAttacker
 _081168E4: .4byte gBattleAnimTarget
 _081168E8: .4byte 0x0000FFFF
-_081168EC: .4byte 0x020205AC
+_081168EC: .4byte gSprites
 _081168F0: .4byte 0x03005AD0
 	thumb_func_end AnimTask_TintPalettes
 
@@ -1434,7 +1434,7 @@ _08116A32:
 	bx r0
 	.align 2, 0
 _08116A38: .4byte gBattlersCount
-_08116A3C: .4byte 0x020205AC
+_08116A3C: .4byte gSprites
 _08116A40: .4byte gBattlerSpriteIds
 	thumb_func_end AnimShakeMonOrBattlePlatforms_Step
 
@@ -1498,7 +1498,7 @@ AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled: @ 0x08116A44
 	ldrb r1, [r0]
 	b _08116AE8
 	.align 2, 0
-_08116AB8: .4byte 0x020205AC
+_08116AB8: .4byte gSprites
 _08116ABC: .4byte gBattlerSpriteIds
 _08116AC0: .4byte gBattleAnimAttacker
 _08116AC4: .4byte gBattleAnimTarget
@@ -1869,7 +1869,7 @@ AnimHitSplatOnMonEdge: @ 0x08116D40
 	bx r0
 	.align 2, 0
 _08116DA0: .4byte gBattleAnimArgs
-_08116DA4: .4byte 0x020205AC
+_08116DA4: .4byte gSprites
 _08116DA8: .4byte DestroySpriteAndMatrix
 _08116DAC: .4byte RunStoredCallbackWhenAffineAnimEnds
 	thumb_func_end AnimHitSplatOnMonEdge

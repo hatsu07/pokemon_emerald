@@ -340,7 +340,7 @@ CreateCursor: @ 0x0809E3DC
 	.align 2, 0
 _0809E44C: .4byte gResetRtcScreenData_084E8B14
 _0809E450: .4byte gResetRtcScreenData_084E8B40
-_0809E454: .4byte 0x020205AC
+_0809E454: .4byte gSprites
 _0809E458: .4byte SpriteCB_ResetRtcCursor0
 _0809E45C: .4byte 0x0000FFFF
 _0809E460: .4byte SpriteCB_ResetRtcCursor1
@@ -480,8 +480,8 @@ PrintTime: @ 0x0809E49C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809E57C: .4byte 0x02021C7C
-_0809E580: .4byte 0x02021C40
+_0809E57C: .4byte gStringVar4
+_0809E580: .4byte gStringVar1
 _0809E584: .4byte gText_ResetRtcDaySuffix
 _0809E588: .4byte gResetRtcScreenData_084E8A6F
 	thumb_func_end PrintTime

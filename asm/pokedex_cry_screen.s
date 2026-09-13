@@ -781,7 +781,7 @@ FreeCryScreen: @ 0x081459E0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08145A2C: .4byte 0x020205AC
+_08145A2C: .4byte gSprites
 _08145A30: .4byte sCryMeterNeedle
 _08145A34: .4byte sDexCryScreen
 	thumb_func_end FreeCryScreen
@@ -825,7 +825,7 @@ SpriteCB_CryMeterNeedle: @ 0x08145A38
 	beq _08145A92
 	b _08145AFA
 	.align 2, 0
-_08145A80: .4byte 0x020205AC
+_08145A80: .4byte gSprites
 _08145A84: .4byte sCryMeterNeedle
 _08145A88: .4byte sDexCryScreen
 _08145A8C:

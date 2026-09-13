@@ -277,7 +277,7 @@ _081594BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081594C0: .4byte 0x020205AC
+_081594C0: .4byte gSprites
 _081594C4: .4byte gBattlerSpriteIds
 _081594C8: .4byte gActiveBattler
 _081594CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -321,7 +321,7 @@ _0815950C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159510: .4byte 0x020205AC
+_08159510: .4byte gSprites
 _08159514: .4byte 0x03005AD0
 _08159518: .4byte gActiveBattler
 _0815951C: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -509,7 +509,7 @@ SafariBufferExecCompleted: @ 0x08159640
 _08159680: .4byte 0x03005AC0
 _08159684: .4byte gActiveBattler
 _08159688: .4byte SafariBufferRunCommand
-_0815968C: .4byte 0x02022C90
+_0815968C: .4byte gBattleTypeFlags
 _08159690: .4byte gBattleBufferA
 _08159694:
 	ldr r2, _081596B0
@@ -716,7 +716,7 @@ _081597F8: .4byte gActiveBattler
 _081597FC: .4byte gMultiuseSpriteTemplate
 _08159800: .4byte gTrainerBackPicCoords
 _08159804: .4byte gBattlerSpriteIds
-_08159808: .4byte 0x020205AC
+_08159808: .4byte gSprites
 _0815980C: .4byte 0x0000FFFE
 _08159810: .4byte SpriteCB_TrainerSlideIn
 _08159814: .4byte 0x03005AC0
@@ -1567,7 +1567,7 @@ _08159E08:
 _08159E10: .4byte gBattleOutcome
 _08159E14: .4byte gBattleBufferA
 _08159E18: .4byte gActiveBattler
-_08159E1C: .4byte 0x02022C90
+_08159E1C: .4byte gBattleTypeFlags
 _08159E20: .4byte 0x03005AC0
 _08159E24: .4byte SafariSetBattleEndCallbacks
 	thumb_func_end SafariHandleCmd55

@@ -676,7 +676,7 @@ _08195F0C:
 	.align 2, 0
 _08195F1C: .4byte 0x03005B68
 _08195F20: .4byte sMatchCallState
-_08195F24: .4byte 0x02021C7C
+_08195F24: .4byte gStringVar4
 _08195F28:
 	movs r0, #0
 _08195F2A:
@@ -2593,8 +2593,8 @@ _08196D50:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196D60: .4byte 0x02021C40
-_08196D64: .4byte 0x02021C54
+_08196D60: .4byte gStringVar1
+_08196D64: .4byte gStringVar2
 _08196D68: .4byte gBirchDexRatingText_AreYouCurious
 _08196D6C: .4byte gBirchDexRatingText_SoYouveSeenAndCaught
 _08196D70: .4byte gMatchCallPokedexRatingTextTable

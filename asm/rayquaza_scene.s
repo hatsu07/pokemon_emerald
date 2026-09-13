@@ -364,7 +364,7 @@ DuoFightPre_CreateGroudonSprites: @ 0x081D62C0
 	bx r1
 	.align 2, 0
 _081D6348: .4byte gRayquazaSceneSpriteTemplate_DuoFightPre_Groudon
-_081D634C: .4byte 0x020205AC
+_081D634C: .4byte gSprites
 _081D6350: .4byte SpriteCB_DuoFightPre_Groudon
 _081D6354: .4byte gRayquazaSceneSpriteTemplate_DuoFightPre_GroudonShoulder
 _081D6358: .4byte gRayquazaSceneSpriteTemplate_DuoFightPre_GroudonClaw
@@ -434,7 +434,7 @@ _081D63C0:
 	beq _081D63E2
 	b _081D64A4
 	.align 2, 0
-_081D63D4: .4byte 0x020205AC
+_081D63D4: .4byte gSprites
 _081D63D8:
 	cmp r3, #2
 	beq _081D6460
@@ -472,7 +472,7 @@ _081D63E2:
 	ldrsh r1, [r0, r4]
 	b _081D649A
 	.align 2, 0
-_081D641C: .4byte 0x020205AC
+_081D641C: .4byte gSprites
 _081D6420:
 	ldr r2, _081D6458
 	mov r0, ip
@@ -503,7 +503,7 @@ _081D6420:
 	rsbs r1, r1, #0
 	b _081D6494
 	.align 2, 0
-_081D6458: .4byte 0x020205AC
+_081D6458: .4byte gSprites
 _081D645C: .4byte 0x0000FFFF
 _081D6460:
 	ldr r2, _081D64AC
@@ -547,7 +547,7 @@ _081D64A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D64AC: .4byte 0x020205AC
+_081D64AC: .4byte gSprites
 _081D64B0: .4byte 0x0000FFFF
 _081D64B4: .4byte 0x0000FFFE
 	thumb_func_end SpriteCB_DuoFightPre_Groudon
@@ -737,7 +737,7 @@ DuoFightPre_CreateKyogreSprites: @ 0x081D64B8
 	bx r1
 	.align 2, 0
 _081D6648: .4byte gRayquazaSceneSpriteTemplate_DuoFightPre_Kyogre
-_081D664C: .4byte 0x020205AC
+_081D664C: .4byte gSprites
 _081D6650: .4byte SpriteCB_DuoFightPre_Kyogre
 _081D6654: .4byte gRayquazaSceneSpriteTemplate_DuoFightPre_KyogrePectoralFin
 _081D6658: .4byte gRayquazaSceneSpriteTemplate_DuoFightPre_KyogreDorsalFin
@@ -882,7 +882,7 @@ _081D674A:
 	beq _081D677C
 	b _081D6904
 	.align 2, 0
-_081D676C: .4byte 0x020205AC
+_081D676C: .4byte gSprites
 _081D6770:
 	cmp r2, #2
 	bne _081D6776
@@ -1803,7 +1803,7 @@ _081D6EE2:
 	bx r0
 	.align 2, 0
 _081D6EE8: .4byte 0x03005B68
-_081D6EEC: .4byte 0x020205AC
+_081D6EEC: .4byte gSprites
 	thumb_func_end DuoFight_PanOffScene
 
 	thumb_func_start DuoFightEnd
@@ -1956,7 +1956,7 @@ DuoFight_CreateGroudonSprites: @ 0x081D6FA0
 	bx r1
 	.align 2, 0
 _081D7028: .4byte gRayquazaSceneSpriteTemplate_DuoFight_Groudon
-_081D702C: .4byte 0x020205AC
+_081D702C: .4byte gSprites
 _081D7030: .4byte SpriteCB_DuoFight_Groudon
 _081D7034: .4byte gRayquazaSceneSpriteTemplate_DuoFight_GroudonShoulder
 _081D7038: .4byte gRayquazaSceneSpriteTemplate_DuoFight_GroudonClaw
@@ -2028,7 +2028,7 @@ _081D70A4:
 	beq _081D70C6
 	b _081D7188
 	.align 2, 0
-_081D70B8: .4byte 0x020205AC
+_081D70B8: .4byte gSprites
 _081D70BC:
 	cmp r3, #2
 	beq _081D7144
@@ -2066,7 +2066,7 @@ _081D70C6:
 	ldrsh r1, [r0, r4]
 	b _081D717E
 	.align 2, 0
-_081D7100: .4byte 0x020205AC
+_081D7100: .4byte gSprites
 _081D7104:
 	ldr r2, _081D713C
 	mov r0, ip
@@ -2097,7 +2097,7 @@ _081D7104:
 	rsbs r1, r1, #0
 	b _081D7178
 	.align 2, 0
-_081D713C: .4byte 0x020205AC
+_081D713C: .4byte gSprites
 _081D7140: .4byte 0x0000FFFF
 _081D7144:
 	ldr r2, _081D7190
@@ -2141,7 +2141,7 @@ _081D7188:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D7190: .4byte 0x020205AC
+_081D7190: .4byte gSprites
 _081D7194: .4byte 0x0000FFFF
 _081D7198: .4byte 0x0000FFFE
 	thumb_func_end SpriteCB_DuoFight_Groudon
@@ -2193,7 +2193,7 @@ _081D71EC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D71F4: .4byte 0x020205AC
+_081D71F4: .4byte gSprites
 	thumb_func_end DuoFight_SlideGroudonDown
 
 	thumb_func_start DuoFight_CreateKyogreSprites
@@ -2381,7 +2381,7 @@ DuoFight_CreateKyogreSprites: @ 0x081D71F8
 	bx r1
 	.align 2, 0
 _081D7388: .4byte gRayquazaSceneSpriteTemplate_DuoFight_Kyogre
-_081D738C: .4byte 0x020205AC
+_081D738C: .4byte gSprites
 _081D7390: .4byte SpriteCB_DuoFight_Kyogre
 _081D7394: .4byte gRayquazaSceneSpriteTemplate_DuoFight_KyogrePectoralFin
 _081D7398: .4byte gRayquazaSceneSpriteTemplate_DuoFight_KyogreDorsalFin
@@ -2528,7 +2528,7 @@ _081D748E:
 	beq _081D74C0
 	b _081D7648
 	.align 2, 0
-_081D74B0: .4byte 0x020205AC
+_081D74B0: .4byte gSprites
 _081D74B4:
 	cmp r2, #2
 	bne _081D74BA
@@ -2873,7 +2873,7 @@ _081D7744:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D7748: .4byte 0x020205AC
+_081D7748: .4byte gSprites
 	thumb_func_end DuoFight_SlideKyogreDown
 
 	thumb_func_start InitTakesFlightSceneBgs
@@ -3383,7 +3383,7 @@ Task_TakesFlight_CreateSmoke: @ 0x081D7AE0
 _081D7B7C: .4byte 0x03005B68
 _081D7B80: .4byte gRayquazaSceneSpriteTemplate_TakesFlight_Smoke
 _081D7B84: .4byte gRayquazaSceneTakesFlight_SmokeCoords
-_081D7B88: .4byte 0x020205AC
+_081D7B88: .4byte gSprites
 _081D7B8C:
 	adds r0, r1, #1
 	strh r0, [r4]
@@ -4098,7 +4098,7 @@ _081D8154:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D8160: .4byte 0x020205AC
+_081D8160: .4byte gSprites
 	thumb_func_end SpriteCB_Descends_Rayquaza
 
 	thumb_func_start InitChargesSceneBgs
@@ -4895,7 +4895,7 @@ _081D881A:
 	bl ChasesAway_GroudonStartLeave
 	b _081D8868
 	.align 2, 0
-_081D884C: .4byte 0x020205AC
+_081D884C: .4byte gSprites
 _081D8850: .4byte SpriteCB_ChasesAway_RayquazaFloat
 _081D8854:
 	adds r0, r1, #1
@@ -5419,7 +5419,7 @@ ChasesAway_PushDuoBack: @ 0x081D8BB0
 	bx r0
 	.align 2, 0
 _081D8C68: .4byte 0x03005B68
-_081D8C6C: .4byte 0x020205AC
+_081D8C6C: .4byte gSprites
 _081D8C70: .4byte SpriteCB_ChasesAway_DuoRingPush
 	thumb_func_end ChasesAway_PushDuoBack
 
@@ -5451,7 +5451,7 @@ SpriteCB_ChasesAway_DuoRingPush: @ 0x081D8C74
 	subs r1, r1, r3
 	b _081D8CDA
 	.align 2, 0
-_081D8CA8: .4byte 0x020205AC
+_081D8CA8: .4byte gSprites
 _081D8CAC:
 	ldrh r2, [r4, #0x3a]
 	ldrh r1, [r4, #0x20]
@@ -5496,7 +5496,7 @@ _081D8CDA:
 	str r0, [r4, #0x1c]
 	b _081D8D0E
 	.align 2, 0
-_081D8D00: .4byte 0x020205AC
+_081D8D00: .4byte gSprites
 _081D8D04: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081D8D08:
 	ldrh r0, [r4, #0x36]
@@ -5541,7 +5541,7 @@ ChasesAway_GroudonStartLeave: @ 0x081D8D14
 	bx r0
 	.align 2, 0
 _081D8D50: .4byte 0x03005B68
-_081D8D54: .4byte 0x020205AC
+_081D8D54: .4byte gSprites
 _081D8D58: .4byte SpriteCB_ChasesAway_GroudonLeave
 	thumb_func_end ChasesAway_GroudonStartLeave
 
@@ -5599,7 +5599,7 @@ _081D8DAC:
 	strh r0, [r1, #0x26]
 	b _081D8E00
 	.align 2, 0
-_081D8DC0: .4byte 0x020205AC
+_081D8DC0: .4byte gSprites
 _081D8DC4:
 	ldr r2, _081D8E08
 	movs r0, #0x2e
@@ -5636,7 +5636,7 @@ _081D8E00:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D8E08: .4byte 0x020205AC
+_081D8E08: .4byte gSprites
 _081D8E0C: .4byte 0x0000FFFE
 	thumb_func_end SpriteCB_ChasesAway_GroudonLeave
 
@@ -5789,7 +5789,7 @@ _081D8F0A:
 	b _081D8F38
 	.align 2, 0
 _081D8F2C: .4byte gRayquazaSceneSpriteTemplate_ChasesAway_KyogreSplash
-_081D8F30: .4byte 0x020205AC
+_081D8F30: .4byte gSprites
 _081D8F34:
 	adds r0, r1, #1
 	strh r0, [r7, #0x38]
@@ -5866,7 +5866,7 @@ _081D8F88:
 	strh r2, [r0, #0x38]
 	b _081D90DA
 	.align 2, 0
-_081D8FC0: .4byte 0x020205AC
+_081D8FC0: .4byte gSprites
 _081D8FC4: .4byte 0x0000FFFF
 _081D8FC8:
 	cmp r1, #0x6f
@@ -5914,7 +5914,7 @@ _081D8FFA:
 	strh r1, [r0, #0x38]
 	b _081D902E
 	.align 2, 0
-_081D9024: .4byte 0x020205AC
+_081D9024: .4byte gSprites
 _081D9028:
 	ldr r0, _081D9038
 	cmp r1, r0
@@ -5956,7 +5956,7 @@ _081D903C:
 	bl CreateTask
 	b _081D90DA
 	.align 2, 0
-_081D9080: .4byte 0x020205AC
+_081D9080: .4byte gSprites
 _081D9084: .4byte Task_ChasesAway_AnimateRing
 _081D9088:
 	movs r0, #0xb0
@@ -5987,7 +5987,7 @@ _081D9088:
 	str r0, [r4, #0x1c]
 	b _081D910E
 	.align 2, 0
-_081D90C4: .4byte 0x020205AC
+_081D90C4: .4byte gSprites
 _081D90C8: .4byte SpriteCB_ChasesAway_RayquazaFloat
 _081D90CC:
 	ldr r0, _081D9114
@@ -6029,7 +6029,7 @@ _081D910E:
 	bx r0
 	.align 2, 0
 _081D9114: .4byte Task_HandleRayChasesAway
-_081D9118: .4byte 0x020205AC
+_081D9118: .4byte gSprites
 	thumb_func_end SpriteCB_ChasesAway_Rayquaza
 
 	thumb_func_start SpriteCB_ChasesAway_RayquazaFloat
@@ -6083,7 +6083,7 @@ _081D9172:
 	strh r6, [r3, #0x36]
 	b _081D9190
 	.align 2, 0
-_081D917C: .4byte 0x020205AC
+_081D917C: .4byte gSprites
 _081D9180:
 	movs r0, #0x36
 	ldrsh r1, [r3, r0]
@@ -6143,7 +6143,7 @@ ChasesAway_SetRayquazaAnim: @ 0x081D91A4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D91EC: .4byte 0x020205AC
+_081D91EC: .4byte gSprites
 	thumb_func_end ChasesAway_SetRayquazaAnim
 
 	thumb_func_start Task_ChasesAway_AnimateRing

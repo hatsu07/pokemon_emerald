@@ -466,14 +466,14 @@ PrintContestPaintingCaption: @ 0x08130144
 	b _08130224
 	.align 2, 0
 _081301C8: .4byte 0x03005F00
-_081301CC: .4byte 0x02021C40
+_081301CC: .4byte gStringVar1
 _081301D0: .4byte sContestPaintingCategoryNamesUnused
 _081301D4: .4byte gEasyChatWord_Contest_Copy_EasyChat
 _081301D8: .4byte gText_ContestPaintingCaptionSpace
 _081301DC: .4byte sContestPaintingRankNames
-_081301E0: .4byte 0x02021C54
-_081301E4: .4byte 0x02021C68
-_081301E8: .4byte 0x02021C7C
+_081301E0: .4byte gStringVar2
+_081301E4: .4byte gStringVar3
+_081301E8: .4byte gStringVar4
 _081301EC: .4byte gText_ContestPainting_CaptionPlayerMonMove
 _081301F0: .4byte 0x030011F7
 _081301F4:
@@ -507,8 +507,8 @@ _0813022A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08130234: .4byte 0x02021C40
-_08130238: .4byte 0x02021C7C
+_08130234: .4byte gStringVar1
+_08130238: .4byte gStringVar4
 _0813023C: .4byte sContestPaintingMuseumCaptions
 _08130240: .4byte 0x030011F7
 	thumb_func_end PrintContestPaintingCaption

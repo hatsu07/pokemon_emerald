@@ -887,7 +887,7 @@ _080E111A:
 _080E1144: .4byte gSpecialVar_0x8004
 _080E1148: .4byte gSpecialVar_0x8005
 _080E114C: .4byte gSpecialVar_0x8006
-_080E1150: .4byte 0x02021C40
+_080E1150: .4byte gStringVar1
 	thumb_func_end EventObjectInteractionGetBerryTreeData
 
 	thumb_func_start Bag_ChooseBerry

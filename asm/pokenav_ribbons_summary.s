@@ -1410,8 +1410,8 @@ PrintCurrentMonRibbonCount: @ 0x081D0534
 	bx r0
 	.align 2, 0
 _081D059C: .4byte sRibbonSummaryTextColors
-_081D05A0: .4byte 0x02021C40
-_081D05A4: .4byte 0x02021C7C
+_081D05A0: .4byte gStringVar1
+_081D05A4: .4byte gStringVar4
 _081D05A8: .4byte gText_RibbonsF700
 	thumb_func_end PrintCurrentMonRibbonCount
 
@@ -1585,9 +1585,9 @@ PrintRibbbonsSummaryMonInfo: @ 0x081D06A0
 	ldr r1, _081D0718
 	b _081D0726
 	.align 2, 0
-_081D070C: .4byte 0x02021C68
-_081D0710: .4byte 0x02021C40
-_081D0714: .4byte 0x02021C54
+_081D070C: .4byte gStringVar3
+_081D0710: .4byte gStringVar1
+_081D0714: .4byte gStringVar2
 _081D0718: .4byte gText_PokenavMonInfo_Genderless
 _081D071C:
 	ldr r1, _081D0720
@@ -1625,7 +1625,7 @@ _081D0726:
 	bx r0
 	.align 2, 0
 _081D0764: .4byte gText_PokenavMonInfo_Female
-_081D0768: .4byte 0x02021C7C
+_081D0768: .4byte gStringVar4
 	thumb_func_end PrintRibbbonsSummaryMonInfo
 
 	thumb_func_start AddRibbonListIndexWindow
@@ -1706,7 +1706,7 @@ PrintRibbonsMonListCount: @ 0x081D07B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0818: .4byte 0x02021C40
+_081D0818: .4byte gStringVar1
 	thumb_func_end PrintRibbonsMonListCount
 
 	thumb_func_start PrintRibbonsMonListIndex
@@ -1741,7 +1741,7 @@ PrintRibbonsMonListIndex: @ 0x081D081C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0860: .4byte 0x02021C40
+_081D0860: .4byte gStringVar1
 	thumb_func_end PrintRibbonsMonListIndex
 
 	thumb_func_start ResetSpritesAndDrawMonFrontPic
@@ -1816,7 +1816,7 @@ DrawRibbonsMonFrontPic: @ 0x081D08A0
 	bx r1
 	.align 2, 0
 _081D08EC: .4byte 0x0000FFFF
-_081D08F0: .4byte 0x020205AC
+_081D08F0: .4byte gSprites
 	thumb_func_end DrawRibbonsMonFrontPic
 
 	thumb_func_start SlideMonSpriteOff
@@ -1836,7 +1836,7 @@ SlideMonSpriteOff: @ 0x081D08F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D0914: .4byte 0x020205AC
+_081D0914: .4byte gSprites
 	thumb_func_end SlideMonSpriteOff
 
 	thumb_func_start SlideMonSpriteOn
@@ -1865,7 +1865,7 @@ SlideMonSpriteOn: @ 0x081D0918
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D094C: .4byte 0x020205AC
+_081D094C: .4byte gSprites
 	thumb_func_end SlideMonSpriteOn
 
 	thumb_func_start IsMonSpriteAnimating
@@ -1885,7 +1885,7 @@ IsMonSpriteAnimating: @ 0x081D0950
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_081D096C: .4byte 0x020205AC
+_081D096C: .4byte gSprites
 _081D0970: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end IsMonSpriteAnimating
 
@@ -2148,7 +2148,7 @@ CreateBigRibbonSprite: @ 0x081D0B18
 _081D0B54: .4byte sSpriteSheet_RibbonIconsBig
 _081D0B58: .4byte sSpritePalettes_RibbonIcons
 _081D0B5C: .4byte sSpriteTemplate_RibbonIconBig
-_081D0B60: .4byte 0x020205AC
+_081D0B60: .4byte gSprites
 	thumb_func_end CreateBigRibbonSprite
 
 	thumb_func_start UpdateAndZoomInSelectedRibbon

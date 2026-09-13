@@ -394,7 +394,7 @@ AnimTask_NightShadeClone: @ 0x081120DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08112154: .4byte 0x020205AC
+_08112154: .4byte gSprites
 _08112158: .4byte 0x03005B60
 _0811215C: .4byte gBattleAnimArgs
 _08112160: .4byte AnimTask_NightShadeClone_Step1
@@ -904,7 +904,7 @@ _081124D0:
 	movs r1, #0x70
 	b _08112562
 	.align 2, 0
-_08112538: .4byte 0x020205AC
+_08112538: .4byte gSprites
 _0811253C: .4byte gBattleAnimTarget
 _08112540: .4byte 0x0000FF70
 _08112544:
@@ -966,7 +966,7 @@ _081125AC:
 	bx r0
 	.align 2, 0
 _081125B4: .4byte 0x0000FF90
-_081125B8: .4byte 0x020205AC
+_081125B8: .4byte gSprites
 _081125BC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081125C0: .4byte TranslateSpriteLinearFixedPoint
 _081125C4: .4byte AnimTask_NightmareClone_Step
@@ -1055,7 +1055,7 @@ _0811262A:
 	strh r0, [r4, #0x10]
 	b _08112698
 	.align 2, 0
-_08112668: .4byte 0x020205AC
+_08112668: .4byte gSprites
 _0811266C:
 	ldrh r0, [r4, #0x14]
 	adds r0, #1
@@ -1261,7 +1261,7 @@ _0811275C:
 	lsls r1, r1, #2
 	b _08112818
 	.align 2, 0
-_08112808: .4byte 0x020205AC
+_08112808: .4byte gSprites
 _0811280C: .4byte gBattleSpritesDataPtr
 _08112810: .4byte gBattleAnimTarget
 _08112814:
@@ -1333,7 +1333,7 @@ _08112884:
 	str r6, [sp, #8]
 	b _081128BC
 	.align 2, 0
-_081128A0: .4byte 0x020205AC
+_081128A0: .4byte gSprites
 _081128A4:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
@@ -1581,7 +1581,7 @@ _08112A40:
 	bl SetGpuRegBits
 	b _08112AA2
 	.align 2, 0
-_08112A90: .4byte 0x020205AC
+_08112A90: .4byte gSprites
 _08112A94: .4byte 0x00002771
 _08112A98:
 	movs r1, #0x80
@@ -1940,7 +1940,7 @@ _08112D64: .4byte 0x03005B60
 _08112D68: .4byte gBattleAnimArgs
 _08112D6C: .4byte gBattleAnimAttacker
 _08112D70: .4byte gDestinyBondWhiteShadowSpriteTemplate
-_08112D74: .4byte 0x020205AC
+_08112D74: .4byte gSprites
 _08112D78: .4byte gSprites_Callback
 _08112D7C: .4byte AnimDestinyBondWhiteShadow_Step
 _08112D80:
@@ -2021,7 +2021,7 @@ _08112E04:
 	bx r0
 	.align 2, 0
 _08112E1C: .4byte gDestinyBondWhiteShadowSpriteTemplate
-_08112E20: .4byte 0x020205AC
+_08112E20: .4byte gSprites
 _08112E24: .4byte gBattleAnimArgs
 _08112E28: .4byte AnimDestinyBondWhiteShadow_Step
 _08112E2C: .4byte AnimTask_DestinyBondWhiteShadow_Step
@@ -2200,7 +2200,7 @@ _08112F68:
 	blt _08112F44
 	b _08112F84
 	.align 2, 0
-_08112F74: .4byte 0x020205AC
+_08112F74: .4byte gSprites
 _08112F78:
 	ldrh r0, [r4, #0x12]
 	adds r0, #1
@@ -3017,7 +3017,7 @@ _081135FA:
 	b _081136C8
 	.align 2, 0
 _08113608: .4byte gGrudgeFlameSpriteTemplate
-_0811360C: .4byte 0x020205AC
+_0811360C: .4byte gSprites
 _08113610: .4byte gBattleAnimAttacker
 .LAnimTask_GrudgeFlames_Step_Case1:
 	ldrh r0, [r4, #0xa]
@@ -3282,5 +3282,5 @@ _081137F4: .4byte gBattlerSpriteIds
 _081137F8: .4byte gBattleAnimAttacker
 _081137FC: .4byte gBattleAnimArgs
 _08113800: .4byte AnimMonMoveCircular_Step + 1
-_08113804: .4byte 0x020205AC
+_08113804: .4byte gSprites
 	thumb_func_end AnimMonMoveCircular

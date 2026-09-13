@@ -2150,7 +2150,7 @@ _08150E28: .4byte 0x085ACA00
 _08150E2C: .4byte gSpecialVar_0x8004
 _08150E30: .4byte 0x03005AF0
 _08150E34: .4byte SpriteCB_Player
-_08150E38: .4byte 0x020205AC
+_08150E38: .4byte gSprites
 _08150E3C: .4byte gCableCarData_085AC9A4
 _08150E40: .4byte sMathUtilWork
 _08150E44:
@@ -2362,7 +2362,7 @@ _08150FE4: .4byte sMathUtilWork
 _08150FE8: .4byte 0x000040FC
 _08150FEC: .4byte 0x03005AF0
 _08150FF0: .4byte SpriteCB_Player
-_08150FF4: .4byte 0x020205AC
+_08150FF4: .4byte gSprites
 _08150FF8: .4byte gCableCarData_085AC9A4
 _08150FFC: .4byte 0x00000109
 _08151000: .4byte 0xFFF80000
@@ -2416,7 +2416,7 @@ _08151050:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08151060: .4byte 0x020205AC
+_08151060: .4byte gSprites
 	thumb_func_end LoadCableCarSprites
 
 	thumb_func_start BufferNextGroundSegment

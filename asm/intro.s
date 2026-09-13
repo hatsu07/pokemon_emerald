@@ -741,7 +741,7 @@ _0816D05E:
 	bx r0
 	.align 2, 0
 _0816D068: .4byte 0x03005FE0
-_0816D06C: .4byte 0x020205AC
+_0816D06C: .4byte gSprites
 _0816D070: .4byte 0x03005B60
 _0816D074: .4byte Task_IntroWaterDrops_1
 _0816D078: .4byte Task_IntroWaterDrops_2
@@ -935,7 +935,7 @@ _0816D1E8: .4byte 0xFFFFA000
 _0816D1EC: .4byte 0xFFFF8000
 _0816D1F0: .4byte 0xFFFF4000
 _0816D1F4: .4byte sSpriteTemplate_FlygonSilhouette
-_0816D1F8: .4byte 0x020205AC
+_0816D1F8: .4byte gSprites
 _0816D1FC:
 	ldr r0, _0816D22C
 	cmp r2, r0
@@ -1176,7 +1176,7 @@ _0816D37C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816D410: .4byte 0x020205AC
+_0816D410: .4byte gSprites
 _0816D414: .4byte SpriteCB_IntroGraphicsBicycle
 _0816D418: .4byte sAnims_PlayerBicycle
 _0816D41C: .4byte 0x03005B60
@@ -1377,7 +1377,7 @@ _0816D5A0: .4byte 0x0000079A
 _0816D5A4: .4byte 0x0000FFFF
 _0816D5A8: .4byte Task_IntroWaitToSetupPart2
 _0816D5AC: .4byte 0x00000455
-_0816D5B0: .4byte 0x020205AC
+_0816D5B0: .4byte gSprites
 _0816D5B4: .4byte 0x000004BE
 _0816D5B8: .4byte 0x00000572
 _0816D5BC: .4byte 0x00000576
@@ -2647,7 +2647,7 @@ _0816DF80:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816DFCC: .4byte 0x020205AC
+_0816DFCC: .4byte gSprites
 _0816DFD0: .4byte sGroudonRockData
 _0816DFD4: .4byte gAncientPowerRockSpriteTemplateSpriteTemplate
 _0816DFD8: .4byte SpriteCB_IntroGroudonRocks
@@ -3320,7 +3320,7 @@ _0816E4D2:
 	bx r0
 	.align 2, 0
 _0816E524: .4byte sKyogreBubbleData
-_0816E528: .4byte 0x020205AC
+_0816E528: .4byte gSprites
 _0816E52C: .4byte sSpriteTemplate_Bubbles
 	thumb_func_end CreateKyogreBubbleSprites_0
 
@@ -3374,7 +3374,7 @@ _0816E542:
 	bx r0
 	.align 2, 0
 _0816E58C: .4byte sKyogreBubbleData
-_0816E590: .4byte 0x020205AC
+_0816E590: .4byte gSprites
 _0816E594: .4byte sSpriteTemplate_Bubbles
 	thumb_func_end CreateKyogreBubbleSprites_1
 
@@ -3877,7 +3877,7 @@ _0816E956:
 	b _0816EA46
 	.align 2, 0
 _0816E9BC: .4byte sSpriteTemplate_Lightning
-_0816E9C0: .4byte 0x020205AC
+_0816E9C0: .4byte gSprites
 _0816E9C4:
 	ldrh r0, [r6, #0xc]
 	subs r0, #1
@@ -3926,7 +3926,7 @@ _0816E9C4:
 	b _0816EA46
 	.align 2, 0
 _0816EA28: .4byte sSpriteTemplate_Lightning
-_0816EA2C: .4byte 0x020205AC
+_0816EA2C: .4byte gSprites
 _0816EA30:
 	ldrh r0, [r6, #0xc]
 	subs r0, #1
@@ -4410,7 +4410,7 @@ _0816ED9A:
 _0816EDD8: .4byte gIntroData_08D85E36
 _0816EDDC: .4byte gPlttBufferFaded + 0xB8
 _0816EDE0: .4byte sSpriteTemplate_RayquazaOrb
-_0816EDE4: .4byte 0x020205AC
+_0816EDE4: .4byte gSprites
 _0816EDE8:
 	subs r0, r1, #1
 	strh r0, [r5, #6]
@@ -4921,7 +4921,7 @@ SpriteCB_WaterDropHalf: @ 0x0816F188
 	bl CalcCenterToCornerVec
 	b _0816F230
 	.align 2, 0
-_0816F1FC: .4byte 0x020205AC
+_0816F1FC: .4byte gSprites
 _0816F200: .4byte SpriteCB_WaterDrop_Ripple
 _0816F204:
 	ldrh r0, [r1, #0x24]
@@ -5523,7 +5523,7 @@ CreateWaterDrop: @ 0x0816F5B4
 	b _0816F684
 	.align 2, 0
 _0816F670: .4byte sSpriteTemplate_WaterDrop
-_0816F674: .4byte 0x020205AC
+_0816F674: .4byte gSprites
 _0816F678: .4byte SpriteCB_WaterDrop
 _0816F67C:
 	mov r0, sb
@@ -5670,7 +5670,7 @@ _0816F684:
 	.align 2, 0
 _0816F7A4: .4byte SpriteCB_WaterDropFall
 _0816F7A8: .4byte sSpriteTemplate_WaterDrop
-_0816F7AC: .4byte 0x020205AC
+_0816F7AC: .4byte gSprites
 _0816F7B0: .4byte gSprites_Callback
 _0816F7B4: .4byte SpriteCB_WaterDropHalf
 	thumb_func_end CreateWaterDrop
@@ -6331,7 +6331,7 @@ _0816FBCA:
 _0816FCBC: .4byte sGameFreakLetterData
 _0816FCC0: .4byte 0xFFFC0000
 _0816FCC4: .4byte sSpriteTemplate_GameFreakLetter
-_0816FCC8: .4byte 0x020205AC
+_0816FCC8: .4byte gSprites
 _0816FCCC: .4byte sGameFreakLetterStartDelays
 _0816FCD0: .4byte sSpriteTemplate_GameFreakLogo
 	thumb_func_end CreatePart1Animations

@@ -133,7 +133,7 @@ CreateReflectionEffectSprites: @ 0x0808CDC0
 	bx r0
 	.align 2, 0
 _0808CE5C: .4byte gFieldEffectObjectTemplatePointers
-_0808CE60: .4byte 0x020205AC
+_0808CE60: .4byte gSprites
 	thumb_func_end CreateReflectionEffectSprites
 
 	thumb_func_start GetFirstInactiveEventObjectId
@@ -754,7 +754,7 @@ RemoveEventObjectInternal: @ 0x0808D27C
 	bx r0
 	.align 2, 0
 _0808D2C0: .4byte 0xFFFF0000
-_0808D2C4: .4byte 0x020205AC
+_0808D2C4: .4byte gSprites
 	thumb_func_end RemoveEventObjectInternal
 
 	thumb_func_start RemoveAllEventObjectsExceptPlayer
@@ -1000,7 +1000,7 @@ _0808D49C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808D4AC: .4byte 0x020205AC
+_0808D4AC: .4byte gSprites
 	thumb_func_end TrySetupEventObjectSprite
 
 	thumb_func_start TrySpawnEventObjectTemplate
@@ -1100,7 +1100,7 @@ _0808D562:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808D570: .4byte 0x020205AC
+_0808D570: .4byte gSprites
 _0808D574: .4byte gObjectEvents
 	thumb_func_end TrySpawnEventObjectTemplate
 
@@ -1372,7 +1372,7 @@ _0808D762:
 	bx r1
 	.align 2, 0
 _0808D774: .4byte 0x0000FFFF
-_0808D778: .4byte 0x020205AC
+_0808D778: .4byte gSprites
 	thumb_func_end AddPseudoEventObject
 
 	thumb_func_start sprite_new
@@ -1504,7 +1504,7 @@ _0808D854:
 	.align 2, 0
 _0808D87C: .4byte UpdateEventObjectSpriteSubpriorityAndVisibility
 _0808D880: .4byte 0x0000FFFF
-_0808D884: .4byte 0x020205AC
+_0808D884: .4byte gSprites
 _0808D888:
 	lsls r1, r1, #0x1c
 	lsrs r0, r1, #0x1c
@@ -2083,7 +2083,7 @@ _0808DCE4:
 	bx r0
 	.align 2, 0
 _0808DCF4: .4byte 0x0000FFFF
-_0808DCF8: .4byte 0x020205AC
+_0808DCF8: .4byte gSprites
 	thumb_func_end SpawnObjectEventOnReturnToField
 
 	thumb_func_start ResetObjectEventFldEffData
@@ -2172,7 +2172,7 @@ EventObjectSetGraphicsId: @ 0x0808DD68
 	bl PatchObjectPalette
 	b _0808DDC6
 	.align 2, 0
-_0808DDA0: .4byte 0x020205AC
+_0808DDA0: .4byte gSprites
 _0808DDA4:
 	cmp r5, #0xa
 	bne _0808DDB2
@@ -2352,7 +2352,7 @@ _0808DEFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808DF00: .4byte 0x020205AC
+_0808DF00: .4byte gSprites
 	thumb_func_end EventObjectTurn
 
 	thumb_func_start EventObjectTurnByLocalIdAndMap
@@ -2674,7 +2674,7 @@ _0808E142:
 	bx r0
 	.align 2, 0
 _0808E14C: .4byte gObjectEvents
-_0808E150: .4byte 0x020205AC
+_0808E150: .4byte gSprites
 	thumb_func_end SetObjectSubpriority
 
 	thumb_func_start ResetObjectSubpriority
@@ -2758,7 +2758,7 @@ _0808E1E0:
 	bx r0
 	.align 2, 0
 _0808E1E8: .4byte gObjectEvents
-_0808E1EC: .4byte 0x020205AC
+_0808E1EC: .4byte gSprites
 	thumb_func_end SetObjectEventSpritePosByLocalIdAndMap
 
 	thumb_func_start FreeAndReserveObjectSpritePalettes
@@ -3203,7 +3203,7 @@ _0808E50A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E514: .4byte 0x020205AC
+_0808E514: .4byte gSprites
 	thumb_func_end MoveEventObjectToMapCoords
 
 	thumb_func_start TryMoveEventObjectToMapCoords
@@ -3460,7 +3460,7 @@ AddCameraObject: @ 0x0808E6A4
 	bx r1
 	.align 2, 0
 _0808E6E0: .4byte sCameraObjectSpriteTemplate
-_0808E6E4: .4byte 0x020205AC
+_0808E6E4: .4byte gSprites
 	thumb_func_end AddCameraObject
 
 	thumb_func_start ObjectCB_CameraObject
@@ -3515,7 +3515,7 @@ CameraObject_0: @ 0x0808E710
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E748: .4byte 0x020205AC
+_0808E748: .4byte gSprites
 	thumb_func_end CameraObject_0
 
 	thumb_func_start CameraObject_1
@@ -3546,7 +3546,7 @@ CameraObject_1: @ 0x0808E74C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E780: .4byte 0x020205AC
+_0808E780: .4byte gSprites
 	thumb_func_end CameraObject_1
 
 	thumb_func_start CameraObject_2
@@ -3574,7 +3574,7 @@ CameraObject_2: @ 0x0808E784
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E7B0: .4byte 0x020205AC
+_0808E7B0: .4byte gSprites
 	thumb_func_end CameraObject_2
 
 	thumb_func_start FindCameraObject
@@ -3603,7 +3603,7 @@ _0808E7BE:
 	adds r0, r2, #0
 	b _0808E7F4
 	.align 2, 0
-_0808E7E0: .4byte 0x020205AC
+_0808E7E0: .4byte gSprites
 _0808E7E4: .4byte ObjectCB_CameraObject
 _0808E7E8:
 	adds r0, r3, #1
@@ -3719,7 +3719,7 @@ _0808E876:
 	strb r7, [r0]
 	b _0808E8B2
 	.align 2, 0
-_0808E8A4: .4byte 0x020205AC
+_0808E8A4: .4byte gSprites
 _0808E8A8:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -3780,7 +3780,7 @@ _0808E8DE:
 	lsrs r0, r0, #0x18
 	b _0808E926
 	.align 2, 0
-_0808E914: .4byte 0x020205AC
+_0808E914: .4byte gSprites
 _0808E918:
 	subs r0, r1, #1
 	lsls r0, r0, #0x10

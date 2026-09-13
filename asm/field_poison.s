@@ -91,7 +91,7 @@ FaintFromFieldPoison: @ 0x080F9E50
 	bx r0
 	.align 2, 0
 _080F9E94: .4byte gPlayerParty
-_080F9E98: .4byte 0x02021C40
+_080F9E98: .4byte gStringVar1
 	thumb_func_end FaintFromFieldPoison
 
 	thumb_func_start MonFaintedFromPoison
@@ -594,7 +594,7 @@ _080FA238:
 	movs r0, #3
 	b _080FA276
 	.align 2, 0
-_080FA270: .4byte 0x02021C54
+_080FA270: .4byte gStringVar2
 _080FA274:
 	movs r0, #2
 _080FA276:
@@ -635,10 +635,10 @@ GetMonSizeRecordInfo: @ 0x080FA280
 	bl StringCopy
 	b _080FA2DE
 	.align 2, 0
-_080FA2C0: .4byte 0x02021C68
-_080FA2C4: .4byte 0x02021C40
+_080FA2C0: .4byte gStringVar3
+_080FA2C4: .4byte gStringVar1
 _080FA2C8: .4byte gSpeciesNames
-_080FA2CC: .4byte 0x02021C54
+_080FA2CC: .4byte gStringVar2
 _080FA2D0: .4byte gText_Marco
 _080FA2D4:
 	ldr r0, _080FA2E4
@@ -650,7 +650,7 @@ _080FA2DE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA2E4: .4byte 0x02021C54
+_080FA2E4: .4byte gStringVar2
 _080FA2E8: .4byte 0x03005AF0
 	thumb_func_end GetMonSizeRecordInfo
 

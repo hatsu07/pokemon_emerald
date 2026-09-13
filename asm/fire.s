@@ -790,7 +790,7 @@ AnimTask_EruptionLaunchRocks: @ 0x08109CB0
 	bx r0
 	.align 2, 0
 _08109D10: .4byte 0x03005B60
-_08109D14: .4byte 0x020205AC
+_08109D14: .4byte gSprites
 _08109D18: .4byte gBattleAnimAttacker
 _08109D1C: .4byte AnimTask_EruptionLaunchRocks_Step
 	thumb_func_end AnimTask_EruptionLaunchRocks
@@ -874,7 +874,7 @@ _08109D4C: .4byte .LAnimTask_EruptionLaunchRocks_Step_JumpTable
 	movs r1, #3
 	b _08109DD8
 	.align 2, 0
-_08109DC4: .4byte 0x020205AC
+_08109DC4: .4byte gSprites
 _08109DC8:
 	ldr r2, _08109E3C
 	movs r0, #0x26
@@ -936,7 +936,7 @@ _08109E18:
 	strh r5, [r4, #0xe]
 	b _08109FE0
 	.align 2, 0
-_08109E3C: .4byte 0x020205AC
+_08109E3C: .4byte gSprites
 _08109E40: .4byte 0x0000FFFD
 .LAnimTask_EruptionLaunchRocks_Step_Case2:
 	ldrh r0, [r4, #0xa]
@@ -1031,7 +1031,7 @@ _08109EB2:
 	adds r1, #3
 	b _08109F0E
 	.align 2, 0
-_08109EF8: .4byte 0x020205AC
+_08109EF8: .4byte gSprites
 _08109EFC:
 	ldr r2, _08109F48
 	movs r0, #0x26
@@ -1072,7 +1072,7 @@ _08109F10:
 	bl PrepareEruptAnimTaskData
 	b _08109F6A
 	.align 2, 0
-_08109F48: .4byte 0x020205AC
+_08109F48: .4byte gSprites
 _08109F4C:
 	ldrh r1, [r4, #0x26]
 	lsls r1, r1, #0x18
@@ -1111,7 +1111,7 @@ _08109F88:
 	strh r0, [r4, #0xe]
 	b _08109FE0
 	.align 2, 0
-_08109F94: .4byte 0x020205AC
+_08109F94: .4byte gSprites
 .LAnimTask_EruptionLaunchRocks_Step_Case5:
 	movs r1, #0x12
 	ldrsh r0, [r4, r1]
@@ -1154,7 +1154,7 @@ _08109FE0:
 	strh r0, [r4, #8]
 	b _08109FFA
 	.align 2, 0
-_08109FE8: .4byte 0x020205AC
+_08109FE8: .4byte gSprites
 .LAnimTask_EruptionLaunchRocks_Step_Case6:
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
@@ -1210,7 +1210,7 @@ CreateEruptionLaunchRocks: @ 0x0810A004
 	movs r0, #1
 	b _0810A066
 	.align 2, 0
-_0810A054: .4byte 0x020205AC
+_0810A054: .4byte gSprites
 _0810A058: .4byte gBattleAnimAttacker
 _0810A05C:
 	adds r0, r4, #0
@@ -1316,7 +1316,7 @@ _0810A106:
 	.align 2, 0
 _0810A120: .4byte sEruptionLaunchRockSpeeds
 _0810A124: .4byte gWeatherBallIceDownData
-_0810A128: .4byte 0x020205AC
+_0810A128: .4byte gSprites
 _0810A12C: .4byte 0x000003FF
 _0810A130: .4byte 0xFFFFFC00
 _0810A134: .4byte sEruptionLaunchRockSpeeds + 2
@@ -1390,7 +1390,7 @@ GetEruptionLaunchRockInitialYPos: @ 0x0810A180
 	lsls r1, r1, #0xf
 	b _0810A1C6
 	.align 2, 0
-_0810A1B8: .4byte 0x020205AC
+_0810A1B8: .4byte gSprites
 _0810A1BC: .4byte gBattleAnimAttacker
 _0810A1C0:
 	lsls r0, r4, #0x10
@@ -2137,7 +2137,7 @@ _0810A736:
 	b _0810A850
 	.align 2, 0
 _0810A73C: .4byte 0x0000FFFE
-_0810A740: .4byte 0x020205AC
+_0810A740: .4byte gSprites
 _0810A744:
 	ldrh r0, [r2, #0xa]
 	adds r0, #1
@@ -2209,7 +2209,7 @@ _0810A7AE:
 	b _0810A850
 	.align 2, 0
 _0810A7C4: .4byte 0x0000FFFE
-_0810A7C8: .4byte 0x020205AC
+_0810A7C8: .4byte gSprites
 _0810A7CC:
 	movs r7, #0x20
 	ldrsh r1, [r2, r7]
@@ -2288,7 +2288,7 @@ _0810A850:
 	b _0810A8A4
 	.align 2, 0
 _0810A858: .4byte 0x0000FFFE
-_0810A85C: .4byte 0x020205AC
+_0810A85C: .4byte gSprites
 _0810A860:
 	movs r1, #0
 	strh r1, [r2, #0xe]
@@ -2330,7 +2330,7 @@ _0810A8A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810A8AC: .4byte 0x020205AC
+_0810A8AC: .4byte gSprites
 	thumb_func_end AnimTask_MoveHeatWaveTargets_Step
 
 	thumb_func_start AnimTask_BlendBackground
@@ -2453,7 +2453,7 @@ _0810A994:
 	b _0810A9BE
 	.align 2, 0
 _0810A99C: .4byte sShakeDirsPattern1
-_0810A9A0: .4byte 0x020205AC
+_0810A9A0: .4byte gSprites
 _0810A9A4:
 	ldr r3, _0810A9F4
 	lsls r4, r6, #4
@@ -2496,5 +2496,5 @@ _0810A9E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810A9F4: .4byte 0x020205AC
+_0810A9F4: .4byte gSprites
 	thumb_func_end AnimTask_ShakeTargetInPattern

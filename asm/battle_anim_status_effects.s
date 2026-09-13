@@ -91,7 +91,7 @@ _080A95E0: .4byte Task_UpdateFlashingCircleImpacts
 _080A95E4: .4byte gBattleAnimStatusEffectsData_084FD690
 _080A95E8: .4byte gBattleAnimStatusEffectsData_084FDF98
 _080A95EC: .4byte 0x03005B60
-_080A95F0: .4byte 0x020205AC
+_080A95F0: .4byte gSprites
 _080A95F4: .4byte gBattleAnimFlashingCircleImpactSpriteTemplate
 _080A95F8:
 	movs r0, #0xf8
@@ -158,7 +158,7 @@ _080A9658:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080A9674: .4byte 0x020205AC
+_080A9674: .4byte gSprites
 _080A9678: .4byte gBattleAnimFlashingCircleImpactSpriteTemplate
 	thumb_func_end Task_FlashingCircleImpacts
 
@@ -426,7 +426,7 @@ _080A9878: .4byte 0xFFFA0000
 _080A987C: .4byte gBattleAnimFrozenIceCubeSpriteTemplate
 _080A9880: .4byte 0x0000271A
 _080A9884: .4byte 0xFFFF0000
-_080A9888: .4byte 0x020205AC
+_080A9888: .4byte gSprites
 _080A988C: .4byte gBattleAnimFrozenIceCubeSubspriteTable
 _080A9890: .4byte 0x03005B60
 _080A9894: .4byte AnimTask_FrozenIceCube_Step1
@@ -639,7 +639,7 @@ AnimTask_FrozenIceCube_Step4: @ 0x080A99EC
 	b _080A9A4E
 	.align 2, 0
 _080A9A2C: .4byte 0x03005B60
-_080A9A30: .4byte 0x020205AC
+_080A9A30: .4byte gSprites
 _080A9A34:
 	cmp r0, #0x27
 	bne _080A9A4E

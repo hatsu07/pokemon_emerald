@@ -1441,7 +1441,7 @@ _0801C156:
 	.align 2, 0
 _0801C164: .4byte sMysteryGiftCardOrNews
 _0801C168: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_0801C16C: .4byte 0x020205AC
+_0801C16C: .4byte gSprites
 _0801C170: .4byte sSpriteSheet_StampShadow
 _0801C174: .4byte sSpritePalettes_StampShadow
 _0801C178: .4byte sSpriteTemplate_StampShadow
@@ -1530,7 +1530,7 @@ _0801C214:
 	bx r0
 	.align 2, 0
 _0801C21C: .4byte sMysteryGiftCardOrNews
-_0801C220: .4byte 0x020205AC
+_0801C220: .4byte gSprites
 	thumb_func_end DestroyCardSprites
 
 	thumb_func_start InitWonderNewsResources

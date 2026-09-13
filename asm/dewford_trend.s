@@ -649,7 +649,7 @@ BufferTrendyPhraseString: @ 0x081229A4
 	.align 2, 0
 _081229C4: .4byte 0x03005AEC
 _081229C8: .4byte gSpecialVar_0x8004
-_081229CC: .4byte 0x02021C40
+_081229CC: .4byte gStringVar1
 _081229D0: .4byte 0x00002E6C
 	thumb_func_end BufferTrendyPhraseString
 

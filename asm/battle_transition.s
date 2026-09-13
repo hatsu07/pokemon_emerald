@@ -2426,7 +2426,7 @@ FldEff_Pokeball: @ 0x08147190
 	.align 2, 0
 _081471EC: .4byte gBattleTransitionData_085A8918
 _081471F0: .4byte gFieldEffectArguments
-_081471F4: .4byte 0x020205AC
+_081471F4: .4byte gSprites
 _081471F8: .4byte 0x0000FFFF
 	thumb_func_end FldEff_Pokeball
 
@@ -4776,7 +4776,7 @@ _08148420: .4byte gBattleTransitionData_085A86A4
 _08148424: .4byte gBattleTransitionData_085A86BE
 _08148428: .4byte gDecompressionBuffer
 _0814842C: .4byte 0x03005AF0
-_08148430: .4byte 0x020205AC
+_08148430: .4byte gSprites
 _08148434: .4byte SpriteCB_MugshotTrainerPic
 _08148438: .4byte gBattleTransitionData_085A86AA
 _0814843C: .4byte 0xFFFFFE00
@@ -4949,7 +4949,7 @@ SetTrainerPicSlideDirection: @ 0x08148544
 	strh r1, [r2, #0x3c]
 	bx lr
 	.align 2, 0
-_08148558: .4byte 0x020205AC
+_08148558: .4byte gSprites
 	thumb_func_end SetTrainerPicSlideDirection
 
 	thumb_func_start IncrementTrainerPicState
@@ -4966,7 +4966,7 @@ IncrementTrainerPicState: @ 0x0814855C
 	strh r0, [r1, #0x2e]
 	bx lr
 	.align 2, 0
-_08148574: .4byte 0x020205AC
+_08148574: .4byte gSprites
 	thumb_func_end IncrementTrainerPicState
 
 	thumb_func_start IsTrainerPicSlideDone
@@ -4982,7 +4982,7 @@ IsTrainerPicSlideDone: @ 0x08148578
 	ldrsh r0, [r1, r2]
 	bx lr
 	.align 2, 0
-_0814858C: .4byte 0x020205AC
+_0814858C: .4byte gSprites
 	thumb_func_end IsTrainerPicSlideDone
 
 	thumb_func_start Phase2Task_Rayquaza
@@ -7290,7 +7290,7 @@ _081496FC:
 	.align 2, 0
 _08149750: .4byte gBattleTransitionData_085A8850
 _08149754: .4byte SpriteCB_WhiteBarFade
-_08149758: .4byte 0x020205AC
+_08149758: .4byte gSprites
 	thumb_func_end Phase2_WhiteFade_Func2
 
 	thumb_func_start Phase2_WhiteFade_Func3

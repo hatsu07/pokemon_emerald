@@ -2974,7 +2974,7 @@ SetConditionSparklePosition: @ 0x081D2944
 	adds r0, r0, r1
 	b _081D29AE
 	.align 2, 0
-_081D2988: .4byte 0x020205AC
+_081D2988: .4byte gSprites
 _081D298C: .4byte gMenuSpecializedData_085FA97C
 _081D2990:
 	ldr r1, _081D29B8
@@ -3115,7 +3115,7 @@ _081D2A84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2A8C: .4byte 0x020205AC
+_081D2A8C: .4byte gSprites
 _081D2A90: .4byte SpriteCB_ConditionSparkle
 	thumb_func_end SetNextConditionSparkle
 
@@ -3193,7 +3193,7 @@ _081D2AD2:
 	b _081D2B22
 	.align 2, 0
 _081D2B18: .4byte gMenuSpecializedData_085FA964
-_081D2B1C: .4byte 0x020205AC
+_081D2B1C: .4byte gSprites
 _081D2B20:
 	mov sb, r6
 _081D2B22:
@@ -3379,7 +3379,7 @@ _081D2C66:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2C6C: .4byte 0x020205AC
+_081D2C6C: .4byte gSprites
 	thumb_func_end ShowAllConditionSparkles
 
 	thumb_func_start DrawLevelUpWindowPg1

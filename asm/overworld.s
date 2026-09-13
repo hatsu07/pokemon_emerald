@@ -4803,7 +4803,7 @@ _080864E2:
 	.align 2, 0
 _080864F4: .4byte 0x03005B14
 _080864F8: .4byte 0x03005B18
-_080864FC: .4byte 0x020226A0
+_080864FC: .4byte gLinkPlayers
 	thumb_func_end SpawnLinkPlayers
 
 	thumb_func_start CreateLinkPlayerSprites
@@ -4837,7 +4837,7 @@ _0808652E:
 	bx r0
 	.align 2, 0
 _08086534: .4byte 0x03005B18
-_08086538: .4byte 0x020226A0
+_08086538: .4byte gLinkPlayers
 	thumb_func_end CreateLinkPlayerSprites
 
 	thumb_func_start CB1_UpdateLinkState
@@ -6572,7 +6572,7 @@ _0808719C:
 	.align 2, 0
 _080871B0: .4byte gLinkPlayerObjectEvents
 _080871B4: .4byte gObjectEvents
-_080871B8: .4byte 0x020205AC
+_080871B8: .4byte gSprites
 	thumb_func_end DestroyLinkPlayerObject
 
 	thumb_func_start GetSpriteForLinkedPlayer
@@ -7161,7 +7161,7 @@ _080875DE:
 	bx r0
 	.align 2, 0
 _080875E8: .4byte SpriteCB_LinkPlayer
-_080875EC: .4byte 0x020205AC
+_080875EC: .4byte gSprites
 	thumb_func_end CreateLinkPlayerSprite
 
 	thumb_func_start SpriteCB_LinkPlayer

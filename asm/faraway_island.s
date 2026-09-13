@@ -1112,7 +1112,7 @@ SetMewAboveGrass: @ 0x081D4110
 	.align 2, 0
 _081D416C: .4byte gObjectEvents
 _081D4170: .4byte gSpecialVar_0x8004
-_081D4174: .4byte 0x020205AC
+_081D4174: .4byte gSprites
 _081D4178:
 	ldr r0, _081D424C
 	ldr r1, _081D4250
@@ -1219,7 +1219,7 @@ _081D4244:
 	.align 2, 0
 _081D424C: .4byte 0x0000403A
 _081D4250: .4byte 0x0000FFFF
-_081D4254: .4byte 0x020205AC
+_081D4254: .4byte gSprites
 _081D4258: .4byte gSpecialVar_Facing
 _081D425C: .4byte gFarawayIslandData_084E4E1C
 _081D4260: .4byte gFieldEffectObjectTemplatePointers
@@ -1246,7 +1246,7 @@ _081D4286:
 	bx r0
 	.align 2, 0
 _081D428C: .4byte sMewAboveGrassSpriteId
-_081D4290: .4byte 0x020205AC
+_081D4290: .4byte gSprites
 	thumb_func_end DestroyMewEmergingGrassSprite
 
 	thumb_func_start ShouldMewMoveNorth

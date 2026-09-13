@@ -2437,7 +2437,7 @@ _0808B488:
 	.align 2, 0
 _0808B494: .4byte gPlayerAvatar
 _0808B498: .4byte gObjectEvents
-_0808B49C: .4byte 0x020205AC
+_0808B49C: .4byte gSprites
 _0808B4A0: .4byte .Lplayer_get_pos_including_state_based_drift_JumpTable
 .Lplayer_get_pos_including_state_based_drift_JumpTable: @ jump table
 	.4byte .Lplayer_get_pos_including_state_based_drift_Case0_45 @ case 0
@@ -3223,7 +3223,7 @@ _0808BA64:
 	.align 2, 0
 _0808BA6C: .4byte gObjectEvents
 _0808BA70: .4byte gPlayerAvatar
-_0808BA74: .4byte 0x020205AC
+_0808BA74: .4byte gSprites
 	thumb_func_end SetPlayerInvisibility
 
 	thumb_func_start SetPlayerAvatarFieldMove
@@ -3257,7 +3257,7 @@ SetPlayerAvatarFieldMove: @ 0x0808BA78
 	.align 2, 0
 _0808BAB4: .4byte gPlayerAvatar
 _0808BAB8: .4byte gObjectEvents
-_0808BABC: .4byte 0x020205AC
+_0808BABC: .4byte gSprites
 	thumb_func_end SetPlayerAvatarFieldMove
 
 	thumb_func_start SetPlayerAvatarFishing
@@ -3299,7 +3299,7 @@ SetPlayerAvatarFishing: @ 0x0808BAC0
 	.align 2, 0
 _0808BB0C: .4byte gPlayerAvatar
 _0808BB10: .4byte gObjectEvents
-_0808BB14: .4byte 0x020205AC
+_0808BB14: .4byte gSprites
 	thumb_func_end SetPlayerAvatarFishing
 
 	thumb_func_start PlayerUseAcroBikeOnBumpySlope
@@ -3353,7 +3353,7 @@ PlayerUseAcroBikeOnBumpySlope: @ 0x0808BB18
 	.align 2, 0
 _0808BB80: .4byte gPlayerAvatar
 _0808BB84: .4byte gObjectEvents
-_0808BB88: .4byte 0x020205AC
+_0808BB88: .4byte gSprites
 	thumb_func_end PlayerUseAcroBikeOnBumpySlope
 
 	thumb_func_start SetPlayerAvatarWatering
@@ -3395,7 +3395,7 @@ SetPlayerAvatarWatering: @ 0x0808BB8C
 	.align 2, 0
 _0808BBD8: .4byte gPlayerAvatar
 _0808BBDC: .4byte gObjectEvents
-_0808BBE0: .4byte 0x020205AC
+_0808BBE0: .4byte gSprites
 	thumb_func_end SetPlayerAvatarWatering
 
 	thumb_func_start HideShowWarpArrow
@@ -3652,7 +3652,7 @@ _0808BDD6:
 	bx r1
 	.align 2, 0
 _0808BDE0: .4byte gFieldEffectArguments
-_0808BDE4: .4byte 0x020205AC
+_0808BDE4: .4byte gSprites
 	thumb_func_end do_boulder_dust
 
 	thumb_func_start PushBoulder_End
@@ -4162,7 +4162,7 @@ _0808C1DE:
 	.align 2, 0
 _0808C1E4: .4byte gPlayerAvatar
 _0808C1E8: .4byte gObjectEvents
-_0808C1EC: .4byte 0x020205AC
+_0808C1EC: .4byte gSprites
 	thumb_func_end Task_WaitStopSurfing
 
 	thumb_func_start StartFishing
@@ -4542,7 +4542,7 @@ _0808C4C4:
 	bx r1
 	.align 2, 0
 _0808C4CC: .4byte gPlayerAvatar
-_0808C4D0: .4byte 0x020205AC
+_0808C4D0: .4byte gSprites
 	thumb_func_end Fishing6
 
 	thumb_func_start Fishing7
@@ -4793,7 +4793,7 @@ _0808C68A:
 	.align 2, 0
 _0808C6B4: .4byte gPlayerAvatar
 _0808C6B8: .4byte gObjectEvents
-_0808C6BC: .4byte 0x020205AC
+_0808C6BC: .4byte gSprites
 _0808C6C0:
 	movs r1, #0xa
 	ldrsh r0, [r5, r1]
@@ -4874,7 +4874,7 @@ Fishing12: @ 0x0808C704
 	bx r1
 	.align 2, 0
 _0808C768: .4byte gPlayerAvatar
-_0808C76C: .4byte 0x020205AC
+_0808C76C: .4byte gSprites
 _0808C770: .4byte gText_FishingNoBitePauseMessage
 	thumb_func_end Fishing12
 
@@ -4926,7 +4926,7 @@ Fishing13: @ 0x0808C774
 	bx r1
 	.align 2, 0
 _0808C7D8: .4byte gPlayerAvatar
-_0808C7DC: .4byte 0x020205AC
+_0808C7DC: .4byte gSprites
 _0808C7E0: .4byte gText_FishingGotAwayPauseMessage
 	thumb_func_end Fishing13
 
@@ -5019,7 +5019,7 @@ _0808C882:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C890: .4byte 0x020205AC
+_0808C890: .4byte gSprites
 _0808C894: .4byte gPlayerAvatar
 _0808C898: .4byte gObjectEvents
 	thumb_func_end Fishing15
@@ -5182,7 +5182,7 @@ _0808C9CE:
 	bx r0
 	.align 2, 0
 _0808C9D4: .4byte gPlayerAvatar
-_0808C9D8: .4byte 0x020205AC
+_0808C9D8: .4byte gSprites
 _0808C9DC: .4byte 0x0000FFF8
 _0808C9E0: .4byte gObjectEvents
 	thumb_func_end AlignFishingAnimationFrames
@@ -5249,7 +5249,7 @@ Task_DoPlayerSpinExit: @ 0x0808CA04
 	.align 2, 0
 _0808CA48: .4byte gPlayerAvatar
 _0808CA4C: .4byte gObjectEvents
-_0808CA50: .4byte 0x020205AC
+_0808CA50: .4byte gSprites
 _0808CA54: .4byte 0x03005B68
 _0808CA58:
 	cmp r6, #2
@@ -5439,7 +5439,7 @@ Task_DoPlayerSpinEntrance: @ 0x0808CB6C
 	.align 2, 0
 _0808CBB4: .4byte gPlayerAvatar
 _0808CBB8: .4byte gObjectEvents
-_0808CBBC: .4byte 0x020205AC
+_0808CBBC: .4byte gSprites
 _0808CBC0: .4byte 0x03005B68
 _0808CBC4:
 	cmp r6, #2

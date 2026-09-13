@@ -708,7 +708,7 @@ _081203A4: .4byte sOamData_MenuWindow
 _081203A8: .4byte gMonMarkingsData_0857AB38
 _081203AC: .4byte gDummySpriteAffineAnimTable
 _081203B0: .4byte TaskDummy7
-_081203B4: .4byte 0x020205AC
+_081203B4: .4byte gSprites
 _081203B8: .4byte gMonMarkingsData_0857AB00
 _081203BC: .4byte SpriteCB_Marking
 _081203C0: .4byte gMonMarkingsData_0857AAA8
@@ -752,7 +752,7 @@ _081203CE:
 	.align 2, 0
 _08120410: .4byte SpriteCB_MonMarkingAllCombos + 1
 _08120414: .4byte sMonMarkingsMenu
-_08120418: .4byte 0x020205AC
+_08120418: .4byte gSprites
 _0812041C:
 	ldr r0, _08120428
 	ldr r0, [r0]
@@ -965,7 +965,7 @@ _08120592:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081205A0: .4byte 0x020205AC
+_081205A0: .4byte gSprites
 	thumb_func_end CreateMonMarkingSprite
 
 	thumb_func_start UpdateMonMarkingTiles

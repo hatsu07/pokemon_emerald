@@ -514,7 +514,7 @@ _0803F3EC:
 	blt _0803F3EC
 	b _0803F42E
 	.align 2, 0
-_0803F400: .4byte 0x02022C90
+_0803F400: .4byte gBattleTypeFlags
 _0803F404: .4byte gBattlersCount
 _0803F408: .4byte gBattleControllerExecFlags
 _0803F40C: .4byte gBitTable
@@ -567,7 +567,7 @@ MarkBattlerForControllerExec: @ 0x0803F440
 	str r0, [r2]
 	b _0803F484
 	.align 2, 0
-_0803F468: .4byte 0x02022C90
+_0803F468: .4byte gBattleTypeFlags
 _0803F46C: .4byte gBattleControllerExecFlags
 _0803F470: .4byte gBitTable
 _0803F474:
@@ -1066,7 +1066,7 @@ _0803F818: .4byte gBattleStruct
 _0803F81C: .4byte gDisableStructs
 _0803F820: .4byte gBattleScripting
 _0803F824: .4byte gCurrentMove
-_0803F828: .4byte 0x02022C90
+_0803F828: .4byte gBattleTypeFlags
 _0803F82C: .4byte gPalaceSelectionBattleScripts
 _0803F830: .4byte BattleScript_SelectingDisabledMoveInPalace
 _0803F834: .4byte gProtectStructs
@@ -1125,7 +1125,7 @@ _0803F89C: .4byte gSelectionBattleScripts
 _0803F8A0: .4byte BattleScript_SelectingDisabledMove
 _0803F8A4: .4byte gLastMoves
 _0803F8A8: .4byte gBattleMons
-_0803F8AC: .4byte 0x02022C90
+_0803F8AC: .4byte gBattleTypeFlags
 _0803F8B0: .4byte gPalaceSelectionBattleScripts
 _0803F8B4: .4byte BattleScript_SelectingTormentedMoveInPalace
 _0803F8B8: .4byte gProtectStructs
@@ -1189,7 +1189,7 @@ _0803F928: .4byte BattleScript_SelectingTormentedMove
 _0803F92C: .4byte gDisableStructs
 _0803F930: .4byte gBattleMoves
 _0803F934: .4byte gCurrentMove
-_0803F938: .4byte 0x02022C90
+_0803F938: .4byte gBattleTypeFlags
 _0803F93C: .4byte gPalaceSelectionBattleScripts
 _0803F940: .4byte BattleScript_SelectingNotAllowedMoveTauntInPalace
 _0803F944: .4byte gProtectStructs
@@ -1240,7 +1240,7 @@ _0803F99C: .4byte gSelectionBattleScripts
 _0803F9A0: .4byte BattleScript_SelectingNotAllowedMoveTaunt
 _0803F9A4: .4byte gActiveBattler
 _0803F9A8: .4byte gCurrentMove
-_0803F9AC: .4byte 0x02022C90
+_0803F9AC: .4byte gBattleTypeFlags
 _0803F9B0: .4byte gPalaceSelectionBattleScripts
 _0803F9B4: .4byte BattleScript_SelectingImprisonedMoveInPalace
 _0803F9B8: .4byte gProtectStructs
@@ -1334,7 +1334,7 @@ _0803FA70: .4byte gBattleMons
 _0803FA74: .4byte 0x0000FFFF
 _0803FA78: .4byte gCurrentMove
 _0803FA7C: .4byte gLastUsedItem
-_0803FA80: .4byte 0x02022C90
+_0803FA80: .4byte gBattleTypeFlags
 _0803FA84: .4byte gProtectStructs
 _0803FA88:
 	ldr r1, _0803FAD4
@@ -1380,7 +1380,7 @@ _0803FA98:
 _0803FAD4: .4byte gSelectionBattleScripts
 _0803FAD8: .4byte BattleScript_SelectingNotAllowedMoveChoiceItem
 _0803FADC: .4byte gBattleBufferB
-_0803FAE0: .4byte 0x02022C90
+_0803FAE0: .4byte gBattleTypeFlags
 _0803FAE4: .4byte gProtectStructs
 _0803FAE8:
 	ldr r1, _0803FB04
@@ -4432,7 +4432,7 @@ _08041306:
 	b _080412A4
 	.align 2, 0
 _08041330: .4byte 0x000001A1
-_08041334: .4byte 0x02022C90
+_08041334: .4byte gBattleTypeFlags
 _08041338: .4byte gBattleMons
 _0804133C: .4byte gBattlescriptCurrInstr
 _08041340: .4byte BattleScript_ArenaDoJudgment
@@ -4470,7 +4470,7 @@ HandleFaintedMonActions: @ 0x08041368
 	beq _080413B0
 	b _0804164A
 	.align 2, 0
-_08041380: .4byte 0x02022C90
+_08041380: .4byte gBattleTypeFlags
 _08041384:
 	ldr r0, _08041394
 	bl BattleScriptExecute
@@ -5996,7 +5996,7 @@ HasNoMonsToSwitch: @ 0x08042034
 	movs r0, #0
 	b _080422E0
 	.align 2, 0
-_08042060: .4byte 0x02022C90
+_08042060: .4byte gBattleTypeFlags
 _08042064:
 	movs r0, #0x80
 	lsls r0, r0, #0xf
@@ -6657,7 +6657,7 @@ _0804257A:
 	.align 2, 0
 _08042588: .4byte gBattlerPartyIndexes
 _0804258C: .4byte gEnemyParty
-_08042590: .4byte 0x02022C90
+_08042590: .4byte gBattleTypeFlags
 _08042594: .4byte gLastUsedAbility
 _08042598:
 	ldr r2, _080425B8
@@ -6819,7 +6819,7 @@ _080426C6:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080426EC: .4byte 0x02022C90
+_080426EC: .4byte gBattleTypeFlags
 _080426F0: .4byte .LAbilityBattleEffects_JumpTable2
 .LAbilityBattleEffects_JumpTable2: @ jump table
 	.4byte .LAbilityBattleEffects_Case0_2_10 @ case 0
@@ -9137,7 +9137,7 @@ _08043B24: .4byte gBattlersCount
 _08043B28: .4byte gActiveBattler
 _08043B2C: .4byte gBattleMons
 _08043B30: .4byte gStatuses3
-_08043B34: .4byte 0x02022C90
+_08043B34: .4byte gBattleTypeFlags
 _08043B38: .4byte gLastUsedAbility
 _08043B3C:
 	ldr r3, _08043B7C
@@ -12601,7 +12601,7 @@ _080457C0:
 	movs r0, #1
 	b _08045812
 	.align 2, 0
-_080457F4: .4byte 0x02022C90
+_080457F4: .4byte gBattleTypeFlags
 _080457F8: .4byte gBattlerAttacker
 _080457FC:
 	movs r0, #3
@@ -12853,7 +12853,7 @@ _080459EC:
 	movs r0, #0
 	b _08045C10
 	.align 2, 0
-_080459F0: .4byte 0x02022C90
+_080459F0: .4byte gBattleTypeFlags
 _080459F4: .4byte 0x02000002
 _080459F8: .4byte gBattlerAttacker
 _080459FC: .4byte 0x003F0100

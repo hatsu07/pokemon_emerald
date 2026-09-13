@@ -2889,7 +2889,7 @@ _0801F1B2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801F1D8: .4byte 0x0202207C
+_0801F1D8: .4byte gBlockRecvBuffer
 _0801F1DC: .4byte .LTask_ReceiveChatMessage_JumpTable2
 .LTask_ReceiveChatMessage_JumpTable2: @ jump table
 	.4byte _0801F1F4 @ case 0
@@ -2934,7 +2934,7 @@ _0801F206:
 	b _0801F23E
 	.align 2, 0
 _0801F234: .4byte sWork
-_0801F238: .4byte 0x0202207C
+_0801F238: .4byte gBlockRecvBuffer
 _0801F23C:
 	ldrh r0, [r4, #0xa]
 _0801F23E:
@@ -5562,7 +5562,7 @@ CreateKeyboardCursorSprite: @ 0x08020604
 	.align 2, 0
 _0802062C: .4byte gUnionRoomChatData_082C5DB4
 _08020630: .4byte sSpriteWork
-_08020634: .4byte 0x020205AC
+_08020634: .4byte gSprites
 	thumb_func_end CreateKeyboardCursorSprite
 
 	thumb_func_start SetKeyboardCursorInvisibility
@@ -5781,7 +5781,7 @@ CreateTextEntrySprites: @ 0x08020780
 	.align 2, 0
 _080207C4: .4byte gUnionRoomChatData_082C5DD4
 _080207C8: .4byte sSpriteWork
-_080207CC: .4byte 0x020205AC
+_080207CC: .4byte gSprites
 _080207D0: .4byte gUnionRoomChatData_082C5DEC
 	thumb_func_end CreateTextEntrySprites
 
@@ -5887,7 +5887,7 @@ CreateRButtonSprites: @ 0x08020838
 	.align 2, 0
 _08020888: .4byte gUnionRoomChatData_082C5E44
 _0802088C: .4byte sSpriteWork
-_08020890: .4byte 0x020205AC
+_08020890: .4byte gSprites
 _08020894: .4byte gUnionRoomChatData_082C5E5C
 	thumb_func_end CreateRButtonSprites
 

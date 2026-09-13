@@ -1869,7 +1869,7 @@ _080DBABA:
 	movs r0, #1
 	b _080DBAF2
 	.align 2, 0
-_080DBAEC: .4byte 0x020205AC
+_080DBAEC: .4byte gSprites
 _080DBAF0:
 	ldr r0, _080DBB08
 _080DBAF2:
@@ -2015,7 +2015,7 @@ _080DBBBC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DBBE4: .4byte 0x020205AC
+_080DBBE4: .4byte gSprites
 _080DBBE8: .4byte gContestResources
 _080DBBEC: .4byte gContestData_085609D0
 _080DBBF0: .4byte gContestantTurnOrder
@@ -2050,7 +2050,7 @@ _080DBC04:
 	b _080DBC44
 	.align 2, 0
 _080DBC24: .4byte gContestantTurnOrder
-_080DBC28: .4byte 0x020205AC
+_080DBC28: .4byte gSprites
 _080DBC2C: .4byte gContestResources
 _080DBC30:
 	ldr r0, [r4]
@@ -2143,7 +2143,7 @@ _080DBC6A:
 	.align 2, 0
 _080DBCD8: .4byte gContestData_08560A6C
 _080DBCDC: .4byte gContestResources
-_080DBCE0: .4byte 0x020205AC
+_080DBCE0: .4byte gSprites
 _080DBCE4: .4byte sSpriteSheet_NextTurn
 _080DBCE8: .4byte gContestData_08560A7C
 _080DBCEC: .4byte gContestData_085609D4
@@ -2186,7 +2186,7 @@ CreateApplauseMeterSprite: @ 0x080DBCF8
 _080DBD38: .4byte gContestData_08560B14
 _080DBD3C: .4byte gContestData_08560B1C
 _080DBD40: .4byte gContestData_08560B2C
-_080DBD44: .4byte 0x020205AC
+_080DBD44: .4byte gSprites
 _080DBD48: .4byte gContestResources
 	thumb_func_end CreateApplauseMeterSprite
 
@@ -2904,7 +2904,7 @@ _080DC2AC: .4byte gContestantTurnOrder
 _080DC2B0: .4byte sSpriteSheets_ContestantsTurnBlinkEffect
 _080DC2B4: .4byte gContestData_085628A8
 _080DC2B8: .4byte gContestData_08562910
-_080DC2BC: .4byte 0x020205AC
+_080DC2BC: .4byte gSprites
 _080DC2C0: .4byte 0x000003FF
 _080DC2C4: .4byte 0xFFFFFC00
 _080DC2C8: .4byte 0x0600E026
@@ -2941,7 +2941,7 @@ DestroyContestantBoxBlinkSprites: @ 0x080DC2DC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DC314: .4byte 0x020205AC
+_080DC314: .4byte gSprites
 	thumb_func_end DestroyContestantBoxBlinkSprites
 
 	thumb_func_start SetBlendForContestantBoxBlink
@@ -3034,7 +3034,7 @@ BlinkContestantBox: @ 0x080DC34C
 	b _080DC3DA
 	.align 2, 0
 _080DC3C4: .4byte gContestResources
-_080DC3C8: .4byte 0x020205AC
+_080DC3C8: .4byte gSprites
 _080DC3CC: .4byte SpriteCB_BlinkContestantBox
 _080DC3D0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DC3D4:
@@ -3092,7 +3092,7 @@ _080DC430:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DC434: .4byte 0x020205AC
+_080DC434: .4byte gSprites
 _080DC438: .4byte SpriteCB_EndBlinkContestantBox
 	thumb_func_end SpriteCB_BlinkContestantBox
 
@@ -4151,13 +4151,13 @@ PrintAppealMoveResultText: @ 0x080DCBC0
 	bl StringCopy
 	b _080DCC90
 	.align 2, 0
-_080DCC20: .4byte 0x02021C40
+_080DCC20: .4byte gStringVar1
 _080DCC24: .4byte gContestMons + 0x2
-_080DCC28: .4byte 0x02021C54
+_080DCC28: .4byte gStringVar2
 _080DCC2C: .4byte gContestResources
 _080DCC30: .4byte gMoveNames
 _080DCC34: .4byte gContestMoves
-_080DCC38: .4byte 0x02021C68
+_080DCC38: .4byte gStringVar3
 _080DCC3C: .4byte gText_Contest_AppealMood_MojiMoji
 _080DCC40:
 	lsrs r0, r1, #0x1d
@@ -4168,7 +4168,7 @@ _080DCC40:
 	bl StringCopy
 	b _080DCC90
 	.align 2, 0
-_080DCC50: .4byte 0x02021C68
+_080DCC50: .4byte gStringVar3
 _080DCC54: .4byte gText_Contest_AppealMood_DokiDoki
 _080DCC58:
 	lsrs r0, r1, #0x1d
@@ -4179,7 +4179,7 @@ _080DCC58:
 	bl StringCopy
 	b _080DCC90
 	.align 2, 0
-_080DCC68: .4byte 0x02021C68
+_080DCC68: .4byte gStringVar3
 _080DCC6C: .4byte gText_Contest_AppealMood_DereDere
 _080DCC70:
 	lsrs r0, r1, #0x1d
@@ -4190,7 +4190,7 @@ _080DCC70:
 	bl StringCopy
 	b _080DCC90
 	.align 2, 0
-_080DCC80: .4byte 0x02021C68
+_080DCC80: .4byte gStringVar3
 _080DCC84: .4byte gText_Contest_AppealMood_OroOro
 _080DCC88:
 	ldr r0, _080DCCB4
@@ -4212,9 +4212,9 @@ _080DCC90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DCCB4: .4byte 0x02021C68
+_080DCCB4: .4byte gStringVar3
 _080DCCB8: .4byte gText_Contest_AppealMood_BikuBiku
-_080DCCBC: .4byte 0x02021C7C
+_080DCCBC: .4byte gStringVar4
 _080DCCC0: .4byte gContestTextPointerTable
 	thumb_func_end PrintAppealMoveResultText
 
@@ -4511,7 +4511,7 @@ _080DCEA8: .4byte .LDoJudgeSpeechBubble_JumpTable
 	bl PlaySE
 	b _080DD05C
 	.align 2, 0
-_080DCEF4: .4byte 0x020205AC
+_080DCEF4: .4byte gSprites
 _080DCEF8: .4byte 0x000003FF
 _080DCEFC: .4byte 0xFFFFFC00
 .LDoJudgeSpeechBubble_Case2:
@@ -4534,7 +4534,7 @@ _080DCEFC: .4byte 0xFFFFFC00
 	bl PlaySE
 	b _080DD05C
 	.align 2, 0
-_080DCF28: .4byte 0x020205AC
+_080DCF28: .4byte gSprites
 _080DCF2C: .4byte 0x000003FF
 _080DCF30: .4byte 0xFFFFFC00
 .LDoJudgeSpeechBubble_Case3:
@@ -4557,7 +4557,7 @@ _080DCF30: .4byte 0xFFFFFC00
 	bl PlaySE
 	b _080DD05C
 	.align 2, 0
-_080DCF5C: .4byte 0x020205AC
+_080DCF5C: .4byte gSprites
 _080DCF60: .4byte 0x000003FF
 _080DCF64: .4byte 0xFFFFFC00
 .LDoJudgeSpeechBubble_Case4:
@@ -4580,7 +4580,7 @@ _080DCF64: .4byte 0xFFFFFC00
 	bl PlaySE
 	b _080DD05C
 	.align 2, 0
-_080DCF90: .4byte 0x020205AC
+_080DCF90: .4byte gSprites
 _080DCF94: .4byte 0x000003FF
 _080DCF98: .4byte 0xFFFFFC00
 .LDoJudgeSpeechBubble_Case5:
@@ -4603,7 +4603,7 @@ _080DCF98: .4byte 0xFFFFFC00
 	bl PlaySE
 	b _080DD05C
 	.align 2, 0
-_080DCFC4: .4byte 0x020205AC
+_080DCFC4: .4byte gSprites
 _080DCFC8: .4byte 0x000003FF
 _080DCFCC: .4byte 0xFFFFFC00
 .LDoJudgeSpeechBubble_Case6:
@@ -4626,7 +4626,7 @@ _080DCFCC: .4byte 0xFFFFFC00
 	bl PlaySE
 	b _080DD05C
 	.align 2, 0
-_080DCFF8: .4byte 0x020205AC
+_080DCFF8: .4byte gSprites
 _080DCFFC: .4byte 0x000003FF
 _080DD000: .4byte 0xFFFFFC00
 .LDoJudgeSpeechBubble_Case8:
@@ -4649,7 +4649,7 @@ _080DD000: .4byte 0xFFFFFC00
 	bl PlaySE
 	b _080DD05C
 	.align 2, 0
-_080DD02C: .4byte 0x020205AC
+_080DD02C: .4byte gSprites
 _080DD030: .4byte 0x000003FF
 _080DD034: .4byte 0xFFFFFC00
 .LDoJudgeSpeechBubble_Case7:
@@ -4698,7 +4698,7 @@ _080DD05C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DD090: .4byte 0x020205AC
+_080DD090: .4byte gSprites
 _080DD094: .4byte 0x000003FF
 _080DD098: .4byte 0xFFFFFC00
 _080DD09C: .4byte SpriteCB_JudgeSpeechBubble
@@ -4786,7 +4786,7 @@ _080DD12C:
 	bx r0
 	.align 2, 0
 _080DD140: .4byte gContestResources
-_080DD144: .4byte 0x020205AC
+_080DD144: .4byte gSprites
 _080DD148: .4byte 0x06010000
 _080DD14C: .4byte 0x04000008
 _080DD150: .4byte gContestData_08D8EBD8
@@ -4980,7 +4980,7 @@ StartMoveApplauseMeterOnscreen: @ 0x080DD270
 	bx r0
 	.align 2, 0
 _080DD2C0: .4byte Task_MoveApplauseMeterOnscreen
-_080DD2C4: .4byte 0x020205AC
+_080DD2C4: .4byte gSprites
 _080DD2C8: .4byte gContestResources
 _080DD2CC: .4byte 0x0000FFBA
 	thumb_func_end StartMoveApplauseMeterOnscreen
@@ -5045,7 +5045,7 @@ _080DD338:
 	bx r0
 	.align 2, 0
 _080DD340: .4byte gContestResources
-_080DD344: .4byte 0x020205AC
+_080DD344: .4byte gSprites
 _080DD348: .4byte 0x03005B60
 	thumb_func_end Task_MoveApplauseMeterOnscreen
 
@@ -5074,7 +5074,7 @@ TryMoveApplauseMeterOffscreen: @ 0x080DD34C
 	ands r0, r1
 	b _080DD3A4
 	.align 2, 0
-_080DD378: .4byte 0x020205AC
+_080DD378: .4byte gSprites
 _080DD37C: .4byte gContestResources
 _080DD380:
 	ldr r0, _080DD3AC
@@ -5171,7 +5171,7 @@ _080DD428:
 	bx r0
 	.align 2, 0
 _080DD430: .4byte gContestResources
-_080DD434: .4byte 0x020205AC
+_080DD434: .4byte gSprites
 _080DD438: .4byte 0x03005B60
 _080DD43C: .4byte 0x0000FFBA
 	thumb_func_end Task_MoveApplauseMeterOffscreen
@@ -5313,7 +5313,7 @@ HideApplauseMeterNoAnim: @ 0x080DD50C
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_080DD540: .4byte 0x020205AC
+_080DD540: .4byte gSprites
 _080DD544: .4byte gContestResources
 	thumb_func_end HideApplauseMeterNoAnim
 
@@ -5336,7 +5336,7 @@ ShowApplauseMeterNoAnim: @ 0x080DD548
 	strb r1, [r0]
 	bx lr
 	.align 2, 0
-_080DD568: .4byte 0x020205AC
+_080DD568: .4byte gSprites
 _080DD56C: .4byte gContestResources
 	thumb_func_end ShowApplauseMeterNoAnim
 
@@ -5679,7 +5679,7 @@ _080DD78A:
 	b _080DD83A
 	.align 2, 0
 _080DD808: .4byte gContestResources
-_080DD80C: .4byte 0x020205AC
+_080DD80C: .4byte gSprites
 _080DD810: .4byte 0x06010040
 _080DD814: .4byte 0x04000008
 _080DD818: .4byte gContestData_085609D4
@@ -6014,7 +6014,7 @@ _080DDAA0: .4byte gBattle_BG1_Y
 _080DDAA4: .4byte gContestResources
 _080DDAA8: .4byte 0x05000400
 _080DDAAC: .4byte gContestCurtainTilemap
-_080DDAB0: .4byte 0x020205AC
+_080DDAB0: .4byte gSprites
 	thumb_func_end SetBgForCurtainDrop
 
 	thumb_func_start UpdateContestantBoxOrder
@@ -6114,7 +6114,7 @@ _080DDB74: .4byte gContestResources
 _080DDB78: .4byte 0x05000400
 _080DDB7C: .4byte gBattle_BG1_X
 _080DDB80: .4byte gBattle_BG1_Y
-_080DDB84: .4byte 0x020205AC
+_080DDB84: .4byte gSprites
 	thumb_func_end UpdateContestantBoxOrder
 
 	thumb_func_start Task_StartDropCurtainAtRoundEnd
@@ -6560,7 +6560,7 @@ _080DDEB0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDEE8: .4byte 0x020205AC
+_080DDEE8: .4byte gSprites
 _080DDEEC: .4byte gContestResources
 _080DDEF0: .4byte Task_WaitForSliderHeartAnim
 _080DDEF4: .4byte 0x03005B60
@@ -6645,7 +6645,7 @@ _080DDF86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDF8C: .4byte 0x020205AC
+_080DDF8C: .4byte gSprites
 _080DDF90: .4byte gContestResources
 _080DDF94: .4byte 0x03005B60
 	thumb_func_end Task_WaitForSliderHeartAnim
@@ -6936,7 +6936,7 @@ CreateInvisibleBattleTargetSprite: @ 0x080DE184
 _080DE1B0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DE1B4: .4byte gBattlerSpriteIds
 _080DE1B8: .4byte gBattlerTarget
-_080DE1BC: .4byte 0x020205AC
+_080DE1BC: .4byte gSprites
 	thumb_func_end CreateInvisibleBattleTargetSprite
 
 	thumb_func_start SetBattleTargetSpritePosition
@@ -6974,7 +6974,7 @@ SetBattleTargetSpritePosition: @ 0x080DE1C0
 	bx r0
 	.align 2, 0
 _080DE204: .4byte gBattlerSpriteIds
-_080DE208: .4byte 0x020205AC
+_080DE208: .4byte gSprites
 	thumb_func_end SetBattleTargetSpritePosition
 
 	thumb_func_start SelectContestMoveBankTarget

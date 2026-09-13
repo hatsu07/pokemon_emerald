@@ -21,7 +21,7 @@ GetPlayerRecvBuffer: @ 0x080E6FF8
 	adds r0, r0, r1
 	bx lr
 	.align 2, 0
-_080E7004: .4byte 0x0202207C
+_080E7004: .4byte gBlockRecvBuffer
 	thumb_func_end GetPlayerRecvBuffer
 
 	thumb_func_start ShufflePlayerIndices
@@ -140,7 +140,7 @@ ReceiveOldManData: @ 0x080E709C
 	bl SetMauvilleOldManLanguage
 	b _080E70F8
 	.align 2, 0
-_080E70E4: .4byte 0x020226A0
+_080E70E4: .4byte gLinkPlayers
 _080E70E8:
 	adds r0, r4, #0
 	muls r0, r2, r0
@@ -219,7 +219,7 @@ ReceiveBattleTowerData: @ 0x080E711C
 	strb r0, [r1]
 	b _080E71AC
 	.align 2, 0
-_080E7184: .4byte 0x020226A0
+_080E7184: .4byte gLinkPlayers
 _080E7188:
 	adds r0, r5, #4
 	bl IsStringJapanese

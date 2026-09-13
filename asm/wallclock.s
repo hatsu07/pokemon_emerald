@@ -393,7 +393,7 @@ _08134B68: .4byte 0x06003800
 _08134B6C: .4byte Task_ViewClock1
 _08134B70: .4byte 0x03005B60
 _08134B74: .4byte gWallclockData_08591C9C
-_08134B78: .4byte 0x020205AC
+_08134B78: .4byte gSprites
 _08134B7C: .4byte gWallclockData_08591CB4
 _08134B80: .4byte gWallclockData_08591CEC
 _08134B84: .4byte gWallclockData_08591D04
@@ -551,7 +551,7 @@ _08134BEC:
 	bx r0
 	.align 2, 0
 _08134CD0: .4byte gWallclockData_08591C9C
-_08134CD4: .4byte 0x020205AC
+_08134CD4: .4byte gSprites
 _08134CD8: .4byte gWallclockData_08591CB4
 _08134CDC: .4byte gWallclockData_08591CEC
 _08134CE0: .4byte gWallclockData_08591D04

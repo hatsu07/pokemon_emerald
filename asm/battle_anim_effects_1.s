@@ -1609,7 +1609,7 @@ AnimTask_ShrinkTargetCopy: @ 0x080FFCA8
 	bl DestroyAnimVisualTask
 	b _080FFD6C
 	.align 2, 0
-_080FFCE4: .4byte 0x020205AC
+_080FFCE4: .4byte gSprites
 _080FFCE8:
 	adds r0, r1, #0
 	movs r1, #1
@@ -1753,7 +1753,7 @@ _080FFE04:
 	bx r0
 	.align 2, 0
 _080FFE0C: .4byte 0x03005B60
-_080FFE10: .4byte 0x020205AC
+_080FFE10: .4byte gSprites
 _080FFE14: .4byte gBattleAnimTarget
 _080FFE18: .4byte AnimTask_DuplicateAndShrinkToPos_Step2
 	thumb_func_end AnimTask_DuplicateAndShrinkToPos_Step1
@@ -1826,7 +1826,7 @@ AnimTask_DuplicateAndShrinkToPos_Step2: @ 0x080FFE1C
 _080FFEA0: .4byte gBattleAnimArgs
 _080FFEA4: .4byte 0x0000FFFF
 _080FFEA8: .4byte 0x03005B60
-_080FFEAC: .4byte 0x020205AC
+_080FFEAC: .4byte gSprites
 _080FFEB0:
 	ldr r1, _080FFEE4
 	lsls r2, r3, #2
@@ -3234,7 +3234,7 @@ _081008B0:
 _08100964: .4byte 0x03005B60
 _08100968: .4byte gBattleAnimTarget
 _0810096C: .4byte gTrickBagItemSpriteTemplate
-_08100970: .4byte 0x020205AC
+_08100970: .4byte gSprites
 _08100974: .4byte AnimTask_LeafBlade_Step
 	thumb_func_end AnimTask_LeafBlade
 
@@ -3278,7 +3278,7 @@ _081009AA:
 	b _08100D4C
 	.align 2, 0
 _081009BC: .4byte 0x03005B60
-_081009C0: .4byte 0x020205AC
+_081009C0: .4byte gSprites
 _081009C4:
 	cmp r5, #5
 	bne _081009CA
@@ -3837,7 +3837,7 @@ _08100E0A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08100E14: .4byte 0x020205AC
+_08100E14: .4byte gSprites
 _08100E18: .4byte gTrickBagItemSpriteTemplate
 _08100E1C: .4byte 0x03005B60
 _08100E20: .4byte AnimTask_LeafBlade_Step2_Callback
@@ -4863,7 +4863,7 @@ UnusedFlickerAnim: @ 0x08101588
 	strb r2, [r0]
 	b _0810161A
 	.align 2, 0
-_081015E0: .4byte 0x020205AC
+_081015E0: .4byte gSprites
 _081015E4:
 	adds r1, r5, #0
 	adds r1, #0x3e
@@ -4900,7 +4900,7 @@ _0810161A:
 	strh r0, [r5, #0x34]
 	b _08101630
 	.align 2, 0
-_08101628: .4byte 0x020205AC
+_08101628: .4byte gSprites
 _0810162C:
 	adds r0, r1, #1
 	strh r0, [r5, #0x32]
@@ -4931,7 +4931,7 @@ _08101660:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08101668: .4byte 0x020205AC
+_08101668: .4byte gSprites
 	thumb_func_end UnusedFlickerAnim
 
 	thumb_func_start AnimCirclingMusicNote
@@ -7028,7 +7028,7 @@ _0810263A:
 	strh r0, [r4, #0x14]
 	b _081026F8
 	.align 2, 0
-_08102644: .4byte 0x020205AC
+_08102644: .4byte gSprites
 .LAnimTask_SkullBashPositionSet_Case2:
 	ldrh r2, [r4, #0xe]
 	movs r3, #0xe
@@ -7060,7 +7060,7 @@ _08102662:
 	adds r1, r1, r2
 	b _08102698
 	.align 2, 0
-_08102680: .4byte 0x020205AC
+_08102680: .4byte gSprites
 _08102684:
 	ldr r2, _081026A0
 	movs r3, #8
@@ -7078,7 +7078,7 @@ _08102698:
 	strh r0, [r4, #0x14]
 	b _08102724
 	.align 2, 0
-_081026A0: .4byte 0x020205AC
+_081026A0: .4byte gSprites
 _081026A4:
 	ldr r2, _081026BC
 	movs r0, #8
@@ -7093,7 +7093,7 @@ _081026A4:
 	strh r0, [r4, #0xe]
 	b _081026F8
 	.align 2, 0
-_081026BC: .4byte 0x020205AC
+_081026BC: .4byte gSprites
 .LAnimTask_SkullBashPositionSet_Case3:
 	ldrh r1, [r4, #0xe]
 	movs r2, #0xe
@@ -7131,7 +7131,7 @@ _081026F8:
 	strh r0, [r4, #0xc]
 	b _08102736
 	.align 2, 0
-_08102700: .4byte 0x020205AC
+_08102700: .4byte gSprites
 .LAnimTask_SkullBashPositionSet_Case4:
 	movs r3, #0xe
 	ldrsh r0, [r4, r3]
@@ -7156,7 +7156,7 @@ _08102724:
 	strh r0, [r4, #0xe]
 	b _08102736
 	.align 2, 0
-_0810272C: .4byte 0x020205AC
+_0810272C: .4byte gSprites
 _08102730:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
@@ -8355,7 +8355,7 @@ _0810301A:
 	b _08103064
 	.align 2, 0
 _0810302C: .4byte gPaletteFade
-_08103030: .4byte 0x020205AC
+_08103030: .4byte gSprites
 _08103034: .4byte gBattleAnimSpriteTemplate_MoonlightMoon
 _08103038: .4byte gBattleAnimSpriteTemplate_MoonlightSparkle
 _0810303C:
@@ -8662,7 +8662,7 @@ _0810325C:
 	.align 2, 0
 _08103294: .4byte 0x03005B60
 _08103298: .4byte 0x00002771
-_0810329C: .4byte 0x020205AC
+_0810329C: .4byte gSprites
 _081032A0: .4byte gPlttBufferUnfaded
 _081032A4:
 	lsls r2, r0, #4

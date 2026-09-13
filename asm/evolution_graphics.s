@@ -186,7 +186,7 @@ _0817BA42:
 	bx r0
 	.align 2, 0
 _0817BA48: .4byte gEvolutionSparkleSpriteTemplate
-_0817BA4C: .4byte 0x020205AC
+_0817BA4C: .4byte gSprites
 _0817BA50: .4byte SpriteCB_PreEvoSparkleSet1
 	thumb_func_end CreatePreEvoSparkleSet1
 
@@ -300,7 +300,7 @@ _0817BB1E:
 	bx r0
 	.align 2, 0
 _0817BB24: .4byte gEvolutionSparkleSpriteTemplate
-_0817BB28: .4byte 0x020205AC
+_0817BB28: .4byte gSprites
 _0817BB2C: .4byte SpriteCB_PreEvoSparkleSet2
 	thumb_func_end CreatePreEvoSparkleSet2
 
@@ -393,7 +393,7 @@ _0817BBCE:
 	bx r0
 	.align 2, 0
 _0817BBD4: .4byte gEvolutionSparkleSpriteTemplate
-_0817BBD8: .4byte 0x020205AC
+_0817BBD8: .4byte gSprites
 _0817BBDC: .4byte SpriteCB_PostEvoSparkleSet1
 	thumb_func_end CreatePostEvoSparkleSet1
 
@@ -571,7 +571,7 @@ _0817BD20:
 	bx r0
 	.align 2, 0
 _0817BD2C: .4byte gEvolutionSparkleSpriteTemplate
-_0817BD30: .4byte 0x020205AC
+_0817BD30: .4byte gSprites
 _0817BD34: .4byte SpriteCB_PostEvoSparkleSet2
 	thumb_func_end CreatePostEvoSparkleSet2
 
@@ -1427,7 +1427,7 @@ _0817C27A:
 _0817C394: .4byte Task_CycleEvolutionMonSprite_Init
 _0817C398: .4byte 0x00007FFF
 _0817C39C: .4byte 0x03005B60
-_0817C3A0: .4byte 0x020205AC
+_0817C3A0: .4byte gSprites
 _0817C3A4: .4byte EvoSparkle_DummySpriteCb
 _0817C3A8: .4byte gPlttBufferFaded + 0x200
 	thumb_func_end CycleEvolutionMonSprite
@@ -1735,7 +1735,7 @@ PreEvoInvisible_PostEvoVisible_KillTask: @ 0x0817C53C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817C5E4: .4byte 0x020205AC
+_0817C5E4: .4byte gSprites
 _0817C5E8: .4byte 0x03005B60
 	thumb_func_end PreEvoInvisible_PostEvoVisible_KillTask
 
@@ -1825,7 +1825,7 @@ PreEvoVisible_PostEvoInvisible_KillTask: @ 0x0817C5EC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817C694: .4byte 0x020205AC
+_0817C694: .4byte gSprites
 _0817C698: .4byte 0x03005B60
 	thumb_func_end PreEvoVisible_PostEvoInvisible_KillTask
 

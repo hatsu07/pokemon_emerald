@@ -1184,7 +1184,7 @@ _080D782C: .4byte 0x84000080
 	.align 2, 0
 _080D78B8: .4byte gContestResources
 _080D78BC: .4byte gBattlerPositions
-_080D78C0: .4byte 0x02022C90
+_080D78C0: .4byte gBattleTypeFlags
 _080D78C4: .4byte gBattlerAttacker
 _080D78C8: .4byte gBattlerTarget
 _080D78CC: .4byte gBattlerSpriteIds
@@ -1582,7 +1582,7 @@ _080D7C00:
 	b _080D7C46
 	.align 2, 0
 _080D7C28: .4byte gText_Contest_AppealTurnCannotParticipate
-_080D7C2C: .4byte 0x02021C7C
+_080D7C2C: .4byte gStringVar4
 _080D7C30: .4byte gDisplayedStringBattle
 _080D7C34: .4byte 0x03005B60
 _080D7C38:
@@ -1958,7 +1958,7 @@ _080D7F10:
 	b _080D8026
 	.align 2, 0
 _080D7F40: .4byte gText_Contest_AppealTurnCannotParticipate
-_080D7F44: .4byte 0x02021C7C
+_080D7F44: .4byte gStringVar4
 _080D7F48: .4byte gDisplayedStringBattle
 _080D7F4C: .4byte gBattle_BG0_Y
 _080D7F50: .4byte gBattle_BG2_Y
@@ -2775,7 +2775,7 @@ _080D85CC:
 	.align 2, 0
 _080D865C: .4byte gBattleMonForms
 _080D8660: .4byte gContestMons
-_080D8664: .4byte 0x020205AC
+_080D8664: .4byte gSprites
 _080D8668: .4byte SpriteCB_MonSlideIn
 _080D866C: .4byte 0x03005B60
 _080D8670: .4byte gBattlerSpriteIds
@@ -2815,7 +2815,7 @@ _080D86B4:
 	strh r0, [r2, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D86BC: .4byte 0x020205AC
+_080D86BC: .4byte gSprites
 _080D86C0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 .LTask_DoAppeals_Case5:
 	mov r5, sb
@@ -2861,9 +2861,9 @@ _080D86EE:
 	bl StringCopy
 	b _080D8740
 	.align 2, 0
-_080D8720: .4byte 0x02021C40
+_080D8720: .4byte gStringVar1
 _080D8724: .4byte gContestMons + 0x2
-_080D8728: .4byte 0x02021C54
+_080D8728: .4byte gStringVar2
 _080D872C: .4byte gMoveNames
 _080D8730:
 	ldr r0, _080D8768
@@ -2891,9 +2891,9 @@ _080D8740:
 	strh r1, [r0, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8768: .4byte 0x02021C54
+_080D8768: .4byte gStringVar2
 _080D876C: .4byte gInvalidContestMoveNames
-_080D8770: .4byte 0x02021C7C
+_080D8770: .4byte gStringVar4
 _080D8774: .4byte gText_Contest_MonAppealedWithMove
 _080D8778: .4byte 0x03005B60
 .LTask_DoAppeals_Case6:
@@ -3837,9 +3837,9 @@ _080D8EEE:
 	strh r0, [r1, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D8F00: .4byte 0x02021C40
+_080D8F00: .4byte gStringVar1
 _080D8F04: .4byte gContestMons + 0x2
-_080D8F08: .4byte 0x02021C7C
+_080D8F08: .4byte gStringVar4
 _080D8F0C: .4byte gText_Contest_CannotParticipateNextAppeal
 _080D8F10: .4byte 0x03005B60
 .LTask_DoAppeals_Case52:
@@ -3962,9 +3962,9 @@ _080D900A:
 	strh r1, [r0, #8]
 	bl .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9014: .4byte 0x02021C40
+_080D9014: .4byte gStringVar1
 _080D9018: .4byte gContestMons + 0x2
-_080D901C: .4byte 0x02021C7C
+_080D901C: .4byte gStringVar4
 _080D9020: .4byte gContestTextPointerTable_Entry40
 _080D9024: .4byte 0x03005B60
 .LTask_DoAppeals_Case45:
@@ -4107,9 +4107,9 @@ _080D90E8:
 	strh r0, [r4, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9150: .4byte 0x02021C40
+_080D9150: .4byte gStringVar1
 _080D9154: .4byte gContestMons + 0x2
-_080D9158: .4byte 0x02021C7C
+_080D9158: .4byte gStringVar4
 _080D915C: .4byte gText_Contest_DisappointedByRepeatedAppeal
 _080D9160: .4byte 0x03005B60
 _080D9164:
@@ -4257,7 +4257,7 @@ _080D924E:
 	bl StringCopy
 	b _080D92A6
 	.align 2, 0
-_080D9284: .4byte 0x02021C68
+_080D9284: .4byte gStringVar3
 _080D9288: .4byte gMoveNames
 _080D928C:
 	ldr r0, _080D930C
@@ -4324,11 +4324,11 @@ _080D92FE:
 	lsls r1, r2, #2
 	b _080D9748
 	.align 2, 0
-_080D930C: .4byte 0x02021C68
+_080D930C: .4byte gStringVar3
 _080D9310: .4byte gContestConditions
 _080D9314: .4byte gContestMoves
 _080D9318: .4byte gContestResources
-_080D931C: .4byte 0x02021C40
+_080D931C: .4byte gStringVar1
 _080D9320: .4byte gContestMons + 0x2
 _080D9324: .4byte 0x03005B60
 _080D9328:
@@ -4339,7 +4339,7 @@ _080D9328:
 	bl StringExpandPlaceholders
 	b _080D936C
 	.align 2, 0
-_080D9338: .4byte 0x02021C7C
+_080D9338: .4byte gStringVar4
 _080D933C: .4byte gText_Contest_MoveDidNotGoOverHere
 _080D9340:
 	cmp r3, #0
@@ -4356,7 +4356,7 @@ _080D9340:
 	bl StringExpandPlaceholders
 	b _080D936C
 	.align 2, 0
-_080D935C: .4byte 0x02021C7C
+_080D935C: .4byte gStringVar4
 _080D9360: .4byte gText_Contest_MoveWentOverVeryWell
 _080D9364:
 	ldr r0, _080D9390
@@ -4381,7 +4381,7 @@ _080D936C:
 	strh r0, [r1, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9390: .4byte 0x02021C7C
+_080D9390: .4byte gStringVar4
 _080D9394: .4byte gText_Contest_MoveExcitedEveryone
 _080D9398: .4byte 0x03005B60
 _080D939C:
@@ -4721,13 +4721,13 @@ _080D95C8: .4byte 0x03005B60
 	strh r1, [r0, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9630: .4byte 0x02021C68
+_080D9630: .4byte gStringVar3
 _080D9634: .4byte gContestResources
 _080D9638: .4byte gContestMons + 0x2
-_080D963C: .4byte 0x02021C40
-_080D9640: .4byte 0x02021C54
+_080D963C: .4byte gStringVar1
+_080D9640: .4byte gStringVar2
 _080D9644: .4byte gMoveNames
-_080D9648: .4byte 0x02021C7C
+_080D9648: .4byte gStringVar4
 _080D964C: .4byte gText_Contest_AudienceKeepsWatching
 _080D9650: .4byte 0x03005B60
 .LTask_DoAppeals_Case58:
@@ -4754,7 +4754,7 @@ _080D965E:
 	strh r1, [r0, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9688: .4byte 0x02021C7C
+_080D9688: .4byte gStringVar4
 _080D968C: .4byte gText_Contest_AttentionTurnedAway
 _080D9690: .4byte 0x03005B60
 .LTask_DoAppeals_Case59:
@@ -4822,11 +4822,11 @@ _080D96D0:
 	strh r1, [r0, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D971C: .4byte 0x02021C40
+_080D971C: .4byte gStringVar1
 _080D9720: .4byte gContestMons + 0x2
-_080D9724: .4byte 0x02021C54
+_080D9724: .4byte gStringVar2
 _080D9728: .4byte gMoveNames
-_080D972C: .4byte 0x02021C7C
+_080D972C: .4byte gStringVar4
 _080D9730: .4byte gText_Contest_NervousCouldNotAppeal
 _080D9734: .4byte 0x03005B60
 .LTask_DoAppeals_Case34:
@@ -4910,7 +4910,7 @@ _080D97AC: .4byte 0x03005B60
 	strh r0, [r2, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D97D4: .4byte 0x020205AC
+_080D97D4: .4byte gSprites
 _080D97D8: .4byte SpriteCB_MonSlideOut
 .LTask_DoAppeals_Case11:
 	mov r5, r8
@@ -4938,7 +4938,7 @@ _080D97D8: .4byte SpriteCB_MonSlideOut
 	strh r0, [r4, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D9810: .4byte 0x020205AC
+_080D9810: .4byte gSprites
 .LTask_DoAppeals_Case20:
 	mov r1, r8
 	lsls r0, r1, #2
@@ -4974,9 +4974,9 @@ _080D9810: .4byte 0x020205AC
 	strh r1, [r0, #8]
 	b .LTask_DoAppeals_Case42_44
 	.align 2, 0
-_080D985C: .4byte 0x02021C40
+_080D985C: .4byte gStringVar1
 _080D9860: .4byte gContestMons + 0x2
-_080D9864: .4byte 0x02021C7C
+_080D9864: .4byte gStringVar4
 _080D9868: .4byte gText_Contest_MonWatchedOthers
 _080D986C: .4byte 0x03005B60
 .LTask_DoAppeals_Case32:
@@ -5477,9 +5477,9 @@ Task_PrintRoundResultText: @ 0x080D9BBC
 _080D9C1C: .4byte 0x03005B60
 _080D9C20: .4byte gContestResources
 _080D9C24: .4byte gContestPlayerMonIndex
-_080D9C28: .4byte 0x02021C40
+_080D9C28: .4byte gStringVar1
 _080D9C2C: .4byte gContestMons + 0x2
-_080D9C30: .4byte 0x02021C7C
+_080D9C30: .4byte gStringVar4
 _080D9C34: .4byte gContestData_08560CF4
 _080D9C38:
 	bl Contest_RunTextPrinters
@@ -5784,7 +5784,7 @@ _080D9E58:
 	.align 2, 0
 _080D9E8C: .4byte 0x03005E18
 _080D9E90: .4byte 0x03005AE0
-_080D9E94: .4byte 0x02021C7C
+_080D9E94: .4byte gStringVar4
 _080D9E98: .4byte gText_Contest_AppealTimeEnded
 _080D9E9C: .4byte 0x03005B60
 _080D9EA0: .4byte Task_WaitForOutOfTimeMsg
@@ -7084,7 +7084,7 @@ CreateJudgeSprite: @ 0x080DA828
 _080DA870: .4byte gContestData_08560B64
 _080DA874: .4byte gContest2Pal
 _080DA878: .4byte gContestData_08560B4C
-_080DA87C: .4byte 0x020205AC
+_080DA87C: .4byte gSprites
 _080DA880: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CreateJudgeSprite
 
@@ -7125,7 +7125,7 @@ CreateJudgeSpeechBubbleSprite: @ 0x080DA884
 _080DA8C8: .4byte gContestData_08560B6C
 _080DA8CC: .4byte gContestData_08560B74
 _080DA8D0: .4byte gContestData_08560B7C
-_080DA8D4: .4byte 0x020205AC
+_080DA8D4: .4byte gSprites
 	thumb_func_end CreateJudgeSpeechBubbleSprite
 
 	thumb_func_start CreateContestantSprite
@@ -7241,7 +7241,7 @@ _080DA930:
 _080DA9C4: .4byte gMonBackPicTable
 _080DA9C8: .4byte gMonSpritesGfxPtr
 _080DA9CC: .4byte gMultiuseSpriteTemplate
-_080DA9D0: .4byte 0x020205AC
+_080DA9D0: .4byte gSprites
 _080DA9D4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080DA9D8: .4byte gAffineAnims_BattleSpriteContest
 _080DA9DC:
@@ -7266,7 +7266,7 @@ _080DA9E4:
 	bx r1
 	.align 2, 0
 _080DAA04: .4byte gAffineAnims_BattleSpriteOpponentSide
-_080DAA08: .4byte 0x020205AC
+_080DAA08: .4byte gSprites
 	thumb_func_end CreateContestantSprite
 
 	thumb_func_start IsSpeciesNotUnown

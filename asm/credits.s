@@ -1645,7 +1645,7 @@ _0817606C:
 _081760E8: .4byte sCreditsData
 _081760EC: .4byte Task_CreditsMain
 _081760F0: .4byte gCreditsData_085C7928
-_081760F4: .4byte 0x020205AC
+_081760F4: .4byte gSprites
 _081760F8:
 	movs r0, #0
 	strh r0, [r1]
@@ -1676,7 +1676,7 @@ _0817610A:
 	strh r0, [r1, #8]
 	b _08176150
 	.align 2, 0
-_08176130: .4byte 0x020205AC
+_08176130: .4byte gSprites
 _08176134: .4byte sCreditsData
 _08176138: .4byte 0x03005B60
 _0817613C:
@@ -1837,7 +1837,7 @@ _081762AC:
 	strh r4, [r1, #0x12]
 	b _08176340
 	.align 2, 0
-_081762CC: .4byte 0x020205AC
+_081762CC: .4byte gSprites
 .LTask_BikeScene_Case2:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -1880,7 +1880,7 @@ _081762CC: .4byte 0x020205AC
 	strh r0, [r2, #8]
 	b .LTask_BikeScene_Case7_8_9_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_08176320: .4byte 0x020205AC
+_08176320: .4byte gSprites
 .LTask_BikeScene_Case4:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -1939,7 +1939,7 @@ _08176374:
 	strh r0, [r4, #8]
 	b .LTask_BikeScene_Case7_8_9_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_08176390: .4byte 0x020205AC
+_08176390: .4byte gSprites
 .LTask_BikeScene_Case6:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -1962,7 +1962,7 @@ _08176390: .4byte 0x020205AC
 	movs r2, #2
 	b _081763D8
 	.align 2, 0
-_081763BC: .4byte 0x020205AC
+_081763BC: .4byte gSprites
 .LTask_BikeScene_Case20:
 	ldr r3, _081763E0
 	lsls r1, r5, #2
@@ -1982,7 +1982,7 @@ _081763D8:
 	strh r0, [r1, #8]
 	b .LTask_BikeScene_Case7_8_9_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_081763E0: .4byte 0x020205AC
+_081763E0: .4byte gSprites
 .LTask_BikeScene_Case30:
 	ldr r3, _08176414
 	lsls r2, r5, #2
@@ -2009,7 +2009,7 @@ _081763E0: .4byte 0x020205AC
 	strh r0, [r2, #8]
 	b .LTask_BikeScene_Case7_8_9_11_12_13_14_15_16_17_18_19_21_22_23_24_25_26_27_28_29_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_08176414: .4byte 0x020205AC
+_08176414: .4byte gSprites
 .LTask_BikeScene_Case50:
 	lsls r0, r5, #2
 	adds r0, r0, r5
@@ -2179,7 +2179,7 @@ _081764A8: .4byte .LSetBikeScene_JumpTable
 	movs r2, #0x20
 	b _08176810
 	.align 2, 0
-_08176560: .4byte 0x020205AC
+_08176560: .4byte gSprites
 _08176564: .4byte 0x03005B60
 .LSetBikeScene_Case1:
 	ldr r5, _0817660C
@@ -2264,7 +2264,7 @@ _08176564: .4byte 0x03005B60
 	movs r2, #0x20
 	b _08176810
 	.align 2, 0
-_0817660C: .4byte 0x020205AC
+_0817660C: .4byte gSprites
 _08176610: .4byte 0x03005B60
 .LSetBikeScene_Case2:
 	ldr r5, _081766B8
@@ -2350,7 +2350,7 @@ _08176610: .4byte 0x03005B60
 	movs r0, #1
 	b _08176810
 	.align 2, 0
-_081766B8: .4byte 0x020205AC
+_081766B8: .4byte gSprites
 _081766BC: .4byte 0x03005B60
 .LSetBikeScene_Case3:
 	ldr r5, _08176764
@@ -2435,7 +2435,7 @@ _081766BC: .4byte 0x03005B60
 	movs r0, #1
 	b _08176810
 	.align 2, 0
-_08176764: .4byte 0x020205AC
+_08176764: .4byte gSprites
 _08176768: .4byte 0x03005B60
 _0817676C: .4byte 0x0000FFE0
 .LSetBikeScene_Case4:
@@ -2595,7 +2595,7 @@ _0817681C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081768A8: .4byte 0x020205AC
+_081768A8: .4byte gSprites
 _081768AC: .4byte 0x03005B60
 _081768B0: .4byte Task_CycleSceneryPalette
 _081768B4: .4byte Task_BikeScene
@@ -2723,7 +2723,7 @@ _081769C4: .4byte gCreditsMayBikeReducedSpriteSheet
 _081769C8: .4byte gCreditsBicycleSpriteSheet
 _081769CC: .4byte gCreditsBikeRideSpritePalettes
 _081769D0: .4byte 0x03005B60
-_081769D4: .4byte 0x020205AC
+_081769D4: .4byte gSprites
 _081769D8: .4byte Credits_SpriteCB_Player
 _081769DC: .4byte gCreditsData_085C797C
 _081769E0:
@@ -2790,7 +2790,7 @@ _08176A60: .4byte gCreditsBrendanBikeReducedSpriteSheet
 _08176A64: .4byte gCreditsBicycleSpriteSheet
 _08176A68: .4byte gCreditsBikeRideSpritePalettes
 _08176A6C: .4byte 0x03005B60
-_08176A70: .4byte 0x020205AC
+_08176A70: .4byte gSprites
 _08176A74: .4byte Credits_SpriteCB_Player
 _08176A78: .4byte gCreditsData_085C797C
 _08176A7C: .4byte SpriteCB_Rival
@@ -3672,7 +3672,7 @@ CreateCreditsMonSprite: @ 0x081770B0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08177138: .4byte 0x020205AC
+_08177138: .4byte gSprites
 _0817713C: .4byte SpriteCB_CreditsMon
 _08177140: .4byte gCreditsData_085C7A14
 	thumb_func_end CreateCreditsMonSprite
@@ -3702,7 +3702,7 @@ _08177168:
 	bl DestroySprite
 	b _0817720C
 	.align 2, 0
-_08177170: .4byte 0x020205AC
+_08177170: .4byte gSprites
 _08177174: .4byte gIntroCredits_MovingSceneryState
 _08177178:
 	adds r0, r1, #0

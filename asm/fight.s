@@ -314,7 +314,7 @@ _0810D8EC: .4byte gBattleAnimTarget
 _0810D8F0: .4byte gBattlerPositions
 _0810D8F4: .4byte 0xFFF00000
 _0810D8F8: .4byte gBasicHitSplatSpriteTemplateSpriteTemplate
-_0810D8FC: .4byte 0x020205AC
+_0810D8FC: .4byte gSprites
 _0810D900: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0810D904: .4byte AnimFistOrFootRandomPos_Step
 	thumb_func_end AnimFistOrFootRandomPos
@@ -354,7 +354,7 @@ _0810D944:
 	bl DestroyAnimSprite
 	b _0810D954
 	.align 2, 0
-_0810D94C: .4byte 0x020205AC
+_0810D94C: .4byte gSprites
 _0810D950:
 	subs r0, r1, #1
 	strh r0, [r5, #0x2e]

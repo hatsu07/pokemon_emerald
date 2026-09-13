@@ -570,7 +570,7 @@ AddTextPrinterToWindow1: @ 0x0801832C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08018380: .4byte 0x02021C7C
+_08018380: .4byte gStringVar4
 _08018384: .4byte sMG_Ereader_TextColor_2
 	thumb_func_end AddTextPrinterToWindow1
 
@@ -866,7 +866,7 @@ _0801858A:
 	ldr r0, _0801859C
 	b _080185A2
 	.align 2, 0
-_08018598: .4byte 0x02021C7C
+_08018598: .4byte gStringVar4
 _0801859C: .4byte sWindowTemplate_YesNoMsg_Wide
 _080185A0:
 	ldr r0, _080185E8
@@ -903,7 +903,7 @@ _080185A2:
 	.align 2, 0
 _080185E8: .4byte sWindowTemplate_YesNoMsg
 _080185EC: .4byte sMG_Ereader_TextColor_2
-_080185F0: .4byte 0x02021C7C
+_080185F0: .4byte gStringVar4
 _080185F4:
 	ldr r0, _08018610
 	ldr r1, [r0, #4]
@@ -1025,7 +1025,7 @@ _080186D4:
 	bl StringExpandPlaceholders
 	b _080186F4
 	.align 2, 0
-_080186E4: .4byte 0x02021C7C
+_080186E4: .4byte gStringVar4
 _080186E8: .4byte gText_WhatToDoWithCards
 _080186EC:
 	ldr r0, _08018744
@@ -1067,7 +1067,7 @@ _080186F4:
 	strb r0, [r6]
 	b _080187F8
 	.align 2, 0
-_08018744: .4byte 0x02021C7C
+_08018744: .4byte gStringVar4
 _08018748: .4byte gText_WhatToDoWithNews
 _0801874C: .4byte sWindowTemplate_GiftSelect
 _08018750: .4byte sMG_Ereader_TextColor_2
@@ -1946,9 +1946,9 @@ _08018DFA:
 	beq _08018E3E
 	b _08018E56
 	.align 2, 0
-_08018E18: .4byte 0x02021C40
-_08018E1C: .4byte 0x02021C54
-_08018E20: .4byte 0x02021C68
+_08018E18: .4byte gStringVar1
+_08018E1C: .4byte gStringVar2
+_08018E20: .4byte gStringVar3
 _08018E24:
 	ldrb r0, [r5, #0xd]
 	cmp r0, #1
@@ -2060,8 +2060,8 @@ _08018EFA:
 	bl StringCopy
 	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
-_08018F08: .4byte 0x02021C40
-_08018F0C: .4byte 0x020226A8
+_08018F08: .4byte gStringVar1
+_08018F0C: .4byte gLinkPlayers_Player0Name
 .Ltask00_mystery_gift_Case9:
 	adds r4, r5, #0
 	adds r4, #9
@@ -2178,8 +2178,8 @@ _08018FEA:
 	b _08018D22
 	.align 2, 0
 _08018FF0: .4byte gText_CommunicationCompleted
-_08018FF4: .4byte 0x02021C40
-_08018FF8: .4byte 0x020226A8
+_08018FF4: .4byte gStringVar1
+_08018FF8: .4byte gLinkPlayers_Player0Name
 .Ltask00_mystery_gift_Case15:
 	ldrb r1, [r5, #0xc]
 	ldrb r2, [r5, #0xd]
@@ -2504,9 +2504,9 @@ _08019234: .4byte gSpecialVar_Result
 	bl mevent_srv_new_wcard
 	b _08019272
 	.align 2, 0
-_08019258: .4byte 0x02021C40
-_0801925C: .4byte 0x02021C54
-_08019260: .4byte 0x02021C68
+_08019258: .4byte gStringVar1
+_0801925C: .4byte gStringVar2
+_08019260: .4byte gStringVar3
 _08019264: .4byte gText_SendingWonderCard
 _08019268:
 	ldr r0, _08019278
@@ -2534,7 +2534,7 @@ _08019278: .4byte gText_SendingWonderNews
 	movs r0, #0x22
 	b _08018D22
 	.align 2, 0
-_080192A0: .4byte 0x02021C40
+_080192A0: .4byte gStringVar1
 _080192A4: .4byte gLinkPlayers_LinkPlayerData
 .Ltask00_mystery_gift_Case34:
 	ldr r0, _080192B8

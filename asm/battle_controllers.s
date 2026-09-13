@@ -32,7 +32,7 @@ _0803251E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08032524: .4byte 0x02022C90
+_08032524: .4byte gBattleTypeFlags
 _08032528: .4byte 0x0300319C
 _0803252C: .4byte 0x030031C4
 _08032530: .4byte Task_WaitForLinkPlayerConnection
@@ -122,7 +122,7 @@ _080325E0: .4byte gMoveSelectionCursor
 _080325E4: .4byte nullsub_21
 _080325E8: .4byte gBattlerPositions
 _080325EC: .4byte gBattleControllerExecFlags
-_080325F0: .4byte 0x02022C90
+_080325F0: .4byte gBattleTypeFlags
 _080325F4: .4byte gEnemyParty
 _080325F8: .4byte gUnusedFirstBattleVar1
 _080325FC: .4byte gUnusedFirstBattleVar2
@@ -142,7 +142,7 @@ InitBattleControllers: @ 0x08032600
 	bl RecordedBattle_Init
 	b _08032622
 	.align 2, 0
-_08032618: .4byte 0x02022C90
+_08032618: .4byte gBattleTypeFlags
 _0803261C:
 	movs r0, #2
 	bl RecordedBattle_Init
@@ -164,7 +164,7 @@ _08032634:
 	bl InitLinkBtlControllers
 	b _0803264C
 	.align 2, 0
-_08032644: .4byte 0x02022C90
+_08032644: .4byte gBattleTypeFlags
 _08032648:
 	bl InitSinglePlayerBtlControllers
 _0803264C:
@@ -221,7 +221,7 @@ _0803269C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080326B0: .4byte 0x02022C90
+_080326B0: .4byte gBattleTypeFlags
 _080326B4: .4byte gBattlersCount
 _080326B8: .4byte gBattleStruct
 	thumb_func_end InitBattleControllers
@@ -256,7 +256,7 @@ InitSinglePlayerBtlControllers: @ 0x080326BC
 	strb r0, [r1]
 	b _08032716
 	.align 2, 0
-_080326F4: .4byte 0x02022C90
+_080326F4: .4byte gBattleTypeFlags
 _080326F8: .4byte 0x03005A64
 _080326FC: .4byte BeginBattleIntro
 _08032700: .4byte 0x03005AC0
@@ -402,7 +402,7 @@ _0803282C: .4byte SetControllerToPlayer
 _08032830: .4byte gBattlerPositions
 _08032834: .4byte SetControllerToOpponent
 _08032838: .4byte gBattlersCount
-_0803283C: .4byte 0x02022C90
+_0803283C: .4byte gBattleTypeFlags
 _08032840: .4byte 0x03005A64
 _08032844: .4byte SetControllerToRecordedPlayer
 _08032848: .4byte SetControllerToRecordedOpponent
@@ -548,7 +548,7 @@ _0803295A:
 	b _0803299E
 	.align 2, 0
 _08032970: .4byte gRecordedBattleMultiplayerId
-_08032974: .4byte 0x020226A0
+_08032974: .4byte gLinkPlayers
 _08032978: .4byte gBattlerPartyIndexes
 _0803297C:
 	cmp r0, #3
@@ -561,7 +561,7 @@ _08032980:
 	bl BufferBattlePartyCurrentOrderBySide
 	b _0803299E
 	.align 2, 0
-_08032990: .4byte 0x020226A0
+_08032990: .4byte gLinkPlayers
 _08032994:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -588,7 +588,7 @@ _0803299E:
 	beq _080329D4
 	b _08032AC4
 	.align 2, 0
-_080329C4: .4byte 0x020226A0
+_080329C4: .4byte gLinkPlayers
 _080329C8: .4byte 0x03005AC0
 _080329CC: .4byte SetControllerToRecordedPlayer
 _080329D0:
@@ -630,7 +630,7 @@ _080329EE:
 	beq _08032A2A
 	b _08032A70
 	.align 2, 0
-_08032A14: .4byte 0x020226A0
+_08032A14: .4byte gLinkPlayers
 _08032A18:
 	lsls r0, r5, #3
 	subs r0, r0, r5
@@ -840,7 +840,7 @@ InitLinkBtlControllers: @ 0x08032B58
 	movs r0, #2
 	b _08032ED2
 	.align 2, 0
-_08032B94: .4byte 0x02022C90
+_08032B94: .4byte gBattleTypeFlags
 _08032B98: .4byte 0x03005A64
 _08032B9C: .4byte BeginBattleIntro
 _08032BA0: .4byte 0x03005AC0
@@ -1044,7 +1044,7 @@ _08032D50:
 	.align 2, 0
 _08032D64: .4byte 0x03005A64
 _08032D68: .4byte BeginBattleIntro
-_08032D6C: .4byte 0x020226A0
+_08032D6C: .4byte gLinkPlayers
 _08032D70: .4byte gBattlerPositions
 _08032D74: .4byte gBattlerPartyIndexes
 _08032D78:
@@ -1058,7 +1058,7 @@ _08032D7C:
 	bl BufferBattlePartyCurrentOrderBySide
 	b _08032D9A
 	.align 2, 0
-_08032D8C: .4byte 0x020226A0
+_08032D8C: .4byte gLinkPlayers
 _08032D90:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1085,7 +1085,7 @@ _08032D9A:
 	beq _08032DD0
 	b _08032EC0
 	.align 2, 0
-_08032DC0: .4byte 0x020226A0
+_08032DC0: .4byte gLinkPlayers
 _08032DC4: .4byte 0x03005AC0
 _08032DC8: .4byte SetControllerToPlayer
 _08032DCC:
@@ -1127,7 +1127,7 @@ _08032DEA:
 	beq _08032E26
 	b _08032E6C
 	.align 2, 0
-_08032E10: .4byte 0x020226A0
+_08032E10: .4byte gLinkPlayers
 _08032E14:
 	lsls r0, r5, #3
 	subs r0, r0, r5
@@ -1267,7 +1267,7 @@ _08032F00:
 	mov r8, r0
 	b _08033012
 	.align 2, 0
-_08032F08: .4byte 0x02022C90
+_08032F08: .4byte gBattleTypeFlags
 _08032F0C:
 	movs r5, #0
 	movs r0, #1
@@ -1422,7 +1422,7 @@ _08033034:
 	bx r0
 	.align 2, 0
 _08033044: .4byte gBattlersCount
-_08033048: .4byte 0x02022C90
+_08033048: .4byte gBattleTypeFlags
 _0803304C: .4byte gBattlerPartyIndexes
 	thumb_func_end SetBattlePartyIds
 
@@ -1447,7 +1447,7 @@ PrepareBufferDataTransfer: @ 0x08033050
 	bl PrepareBufferDataTransferLink
 	b _080330CE
 	.align 2, 0
-_08033078: .4byte 0x02022C90
+_08033078: .4byte gBattleTypeFlags
 _0803307C:
 	cmp r5, #0
 	beq _08033086
@@ -1860,7 +1860,7 @@ _0803339C:
 	movs r5, #2
 	b _080333C2
 	.align 2, 0
-_080333B0: .4byte 0x02022C90
+_080333B0: .4byte gBattleTypeFlags
 _080333B4:
 	movs r0, #0x40
 	ands r1, r0
@@ -2042,8 +2042,8 @@ TryReceiveLinkBattleData: @ 0x080334E0
 	b _080335C4
 	.align 2, 0
 _0803350C: .4byte 0x030031C4
-_08033510: .4byte 0x02022C90
-_08033514: .4byte 0x0202207C
+_08033510: .4byte gBattleTypeFlags
+_08033514: .4byte gBlockRecvBuffer
 _08033518:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
@@ -2273,7 +2273,7 @@ _0803366A:
 _080336D4: .4byte gBattleControllerExecFlags
 _080336D8: .4byte gBitTable
 _080336DC: .4byte gBattleBufferA
-_080336E0: .4byte 0x02022C90
+_080336E0: .4byte gBattleTypeFlags
 _080336E4: .4byte gBattlerAttacker
 _080336E8: .4byte gBattlerTarget
 _080336EC: .4byte gAbsentBattlerFlags

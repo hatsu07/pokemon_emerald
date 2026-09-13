@@ -150,7 +150,7 @@ _080AFFEE:
 	.align 2, 0
 _080B0018: .4byte 0x03002360
 _080B001C: .4byte CB2_EndWildBattle
-_080B0020: .4byte 0x02022C90
+_080B0020: .4byte gBattleTypeFlags
 _080B0024: .4byte 0x0000400E
 	thumb_func_end DoStandardWildBattle
 
@@ -183,7 +183,7 @@ BattleSetup_StartRoamerBattle: @ 0x080B0028
 	.align 2, 0
 _080B006C: .4byte 0x03002360
 _080B0070: .4byte CB2_EndWildBattle
-_080B0074: .4byte 0x02022C90
+_080B0074: .4byte gBattleTypeFlags
 	thumb_func_end BattleSetup_StartRoamerBattle
 
 	thumb_func_start DoSafariBattle
@@ -208,7 +208,7 @@ DoSafariBattle: @ 0x080B0078
 	.align 2, 0
 _080B00A4: .4byte 0x03002360
 _080B00A8: .4byte CB2_EndSafariBattle
-_080B00AC: .4byte 0x02022C90
+_080B00AC: .4byte gBattleTypeFlags
 	thumb_func_end DoSafariBattle
 
 	thumb_func_start DoBattlePikeWildBattle
@@ -240,7 +240,7 @@ DoBattlePikeWildBattle: @ 0x080B00B0
 	.align 2, 0
 _080B00F4: .4byte 0x03002360
 _080B00F8: .4byte CB2_EndWildBattle
-_080B00FC: .4byte 0x02022C90
+_080B00FC: .4byte gBattleTypeFlags
 	thumb_func_end DoBattlePikeWildBattle
 
 	thumb_func_start DoTrainerBattle
@@ -317,7 +317,7 @@ StartWallyTutorialBattle: @ 0x080B0168
 _080B0194: .4byte gEnemyParty
 _080B0198: .4byte 0x03002360
 _080B019C: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
-_080B01A0: .4byte 0x02022C90
+_080B01A0: .4byte gBattleTypeFlags
 	thumb_func_end StartWallyTutorialBattle
 
 	thumb_func_start BattleSetup_StartScriptedWildBattle
@@ -346,7 +346,7 @@ BattleSetup_StartScriptedWildBattle: @ 0x080B01A4
 	.align 2, 0
 _080B01DC: .4byte 0x03002360
 _080B01E0: .4byte CB2_EndScriptedWildBattle
-_080B01E4: .4byte 0x02022C90
+_080B01E4: .4byte gBattleTypeFlags
 	thumb_func_end BattleSetup_StartScriptedWildBattle
 
 	thumb_func_start BattleSetup_StartLatiBattle
@@ -376,7 +376,7 @@ BattleSetup_StartLatiBattle: @ 0x080B01E8
 	.align 2, 0
 _080B0224: .4byte 0x03002360
 _080B0228: .4byte CB2_EndScriptedWildBattle
-_080B022C: .4byte 0x02022C90
+_080B022C: .4byte gBattleTypeFlags
 	thumb_func_end BattleSetup_StartLatiBattle
 
 	thumb_func_start BattleSetup_StartLegendaryBattle
@@ -414,7 +414,7 @@ BattleSetup_StartLegendaryBattle: @ 0x080B0230
 	.align 2, 0
 _080B0270: .4byte 0x03002360
 _080B0274: .4byte CB2_EndScriptedWildBattle
-_080B0278: .4byte 0x02022C90
+_080B0278: .4byte gBattleTypeFlags
 _080B027C: .4byte gEnemyParty
 _080B0280: .4byte 0x00000229
 _080B0284:
@@ -440,7 +440,7 @@ _080B0296:
 	bl CreateBattleStartTask
 	b _080B02FA
 	.align 2, 0
-_080B02B0: .4byte 0x02022C90
+_080B02B0: .4byte gBattleTypeFlags
 _080B02B4:
 	ldr r0, [r4]
 	movs r1, #0x80
@@ -511,7 +511,7 @@ StartGroudonKyogreBattle: @ 0x080B0314
 	.align 2, 0
 _080B033C: .4byte 0x03002360
 _080B0340: .4byte CB2_EndScriptedWildBattle
-_080B0344: .4byte 0x02022C90
+_080B0344: .4byte gBattleTypeFlags
 _080B0348: .4byte gGameVersion
 _080B034C:
 	movs r1, #0xf0
@@ -560,7 +560,7 @@ StartRegiBattle: @ 0x080B0370
 	.align 2, 0
 _080B03A8: .4byte 0x03002360
 _080B03AC: .4byte CB2_EndScriptedWildBattle
-_080B03B0: .4byte 0x02022C90
+_080B03B0: .4byte gBattleTypeFlags
 _080B03B4: .4byte gEnemyParty
 _080B03B8:
 	ldr r0, _080B03C0
@@ -1485,7 +1485,7 @@ _080B0ADC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B0AE0: .4byte 0x02022C90
+_080B0AE0: .4byte gBattleTypeFlags
 _080B0AE4: .4byte 0x03002360
 _080B0AE8: .4byte CB2_EndFirstBattle
 _080B0AEC: .4byte CB2_InitBattle
@@ -2262,7 +2262,7 @@ BattleSetup_StartTrainerBattle: @ 0x080B10CC
 	b _080B10EC
 	.align 2, 0
 _080B10DC: .4byte 0x03005E08
-_080B10E0: .4byte 0x02022C90
+_080B10E0: .4byte gBattleTypeFlags
 _080B10E4: .4byte 0x00008009
 _080B10E8:
 	ldr r1, _080B1140
@@ -2304,7 +2304,7 @@ _080B10EC:
 	bl ZeroMonData
 	b _080B1166
 	.align 2, 0
-_080B1140: .4byte 0x02022C90
+_080B1140: .4byte gBattleTypeFlags
 _080B1144: .4byte 0x0000400E
 _080B1148: .4byte 0x03005E08
 _080B114C: .4byte gEnemyParty + 100
@@ -2340,7 +2340,7 @@ _080B1170:
 	bl FillHillTrainersParties
 	b _080B11A0
 	.align 2, 0
-_080B1194: .4byte 0x02022C90
+_080B1194: .4byte gBattleTypeFlags
 _080B1198: .4byte 0x03005E08
 _080B119C:
 	bl FillHillTrainerParty
@@ -2499,7 +2499,7 @@ BattleSetup_StartRematchBattle: @ 0x080B12D8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B12F4: .4byte 0x02022C90
+_080B12F4: .4byte gBattleTypeFlags
 _080B12F8: .4byte 0x03002360
 _080B12FC: .4byte CB2_EndRematchBattle
 	thumb_func_end BattleSetup_StartRematchBattle
@@ -2864,7 +2864,7 @@ _080B15AC:
 	bx r1
 	.align 2, 0
 _080B15C4: .4byte sTrainerADefeatSpeech
-_080B15C8: .4byte 0x02021C7C
+_080B15C8: .4byte gStringVar4
 	thumb_func_end GetTrainerALoseText
 
 	thumb_func_start GetTrainerBLoseText
@@ -2882,7 +2882,7 @@ GetTrainerBLoseText: @ 0x080B15CC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B15E8: .4byte 0x02021C7C
+_080B15E8: .4byte gStringVar4
 _080B15EC: .4byte sTrainerBDefeatSpeech
 	thumb_func_end GetTrainerBLoseText
 

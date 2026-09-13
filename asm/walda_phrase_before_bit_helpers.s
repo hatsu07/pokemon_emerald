@@ -17,7 +17,7 @@ TryBufferWaldaPhrase: @ 0x081D92F8
 	movs r0, #1
 	b _081D931A
 	.align 2, 0
-_081D9314: .4byte 0x02021C40
+_081D9314: .4byte gStringVar1
 _081D9318:
 	movs r0, #0
 _081D931A:
@@ -49,7 +49,7 @@ DoWaldaNamingScreen: @ 0x081D9320
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D9350: .4byte 0x02021C54
+_081D9350: .4byte gStringVar2
 _081D9354: .4byte CB2_HandleGivenWaldaPhrase
 	thumb_func_end DoWaldaNamingScreen
 
@@ -71,7 +71,7 @@ CB2_HandleGivenWaldaPhrase: @ 0x081D9358
 	b _081D93A4
 	.align 2, 0
 _081D9378: .4byte gSpecialVar_0x8004
-_081D937C: .4byte 0x02021C54
+_081D937C: .4byte gStringVar2
 _081D9380:
 	cmp r0, #2
 	bne _081D93A4
@@ -105,7 +105,7 @@ _081D93A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D93C4: .4byte 0x02021C40
+_081D93C4: .4byte gStringVar1
 _081D93C8: .4byte 0x03005B0C
 _081D93CC: .4byte FieldCallback_ReturnToEventScript2
 _081D93D0: .4byte CB2_ReturnToField

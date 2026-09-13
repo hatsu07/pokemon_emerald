@@ -318,7 +318,7 @@ _0812080C: .4byte 0x03005AEC
 _08120810: .4byte gSpecialVar_0x8004
 _08120814: .4byte 0x00002E36
 _08120818: .4byte 0x00002E2A
-_0812081C: .4byte 0x02021C7C
+_0812081C: .4byte gStringVar4
 	thumb_func_end PrepareSongText
 
 	thumb_func_start ScrSpecial_PlayBardSong
@@ -389,7 +389,7 @@ _08120896:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812089C: .4byte 0x02021C40
+_0812089C: .4byte gStringVar1
 _081208A0: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_HipsterTeachWord
 
@@ -475,7 +475,7 @@ _08120940: .4byte 0x03005AEC
 _08120944: .4byte 0x00002E28
 _08120948: .4byte 0x00002E2C
 _0812094C: .4byte 0x0000FFFF
-_08120950: .4byte 0x02021C7C
+_08120950: .4byte gStringVar4
 _08120954: .4byte gText_MauvilleOldManGiddy_QuoteSuffix
 _08120958: .4byte sGiddyAdjectives
 _0812095C: .4byte gText_MauvilleOldManGiddy_DontYouThinkSo
@@ -508,7 +508,7 @@ _08120982:
 	movs r0, #0xa
 	b _081209A8
 	.align 2, 0
-_0812099C: .4byte 0x02021C7C
+_0812099C: .4byte gStringVar4
 _081209A0: .4byte sGiddyQuestions
 _081209A4:
 	ldrb r0, [r5, #1]
@@ -900,7 +900,7 @@ _08120C54: .4byte .LTask_BardSong_JumpTable
 	movs r0, #1
 	b _08120E0A
 	.align 2, 0
-_08120C90: .4byte 0x02021C7C
+_08120C90: .4byte gStringVar4
 .LTask_BardSong_Case1:
 	bl IsBGMPausedOrStopped
 	lsls r0, r0, #0x18
@@ -929,7 +929,7 @@ _08120CA0:
 	.align 2, 0
 _08120CC4: .4byte 0x03005AEC
 _08120CC8: .4byte 0x00002E28
-_08120CCC: .4byte 0x02021C7C
+_08120CCC: .4byte gStringVar4
 _08120CD0: .4byte sUnusedPitchTableIndex
 _08120CD4:
 	adds r1, #1
@@ -1014,7 +1014,7 @@ _08120D38:
 	bl DestroyTask
 	b _08120E0C
 	.align 2, 0
-_08120D70: .4byte 0x02021C7C
+_08120D70: .4byte gStringVar4
 _08120D74:
 	cmp r5, #0
 	bne _08120D8A
@@ -1618,8 +1618,8 @@ StorytellerRecordNewStat: @ 0x08121128
 	.align 2, 0
 _0812119C: .4byte sStorytellerPtr
 _081211A0: .4byte 0x03005AF0
-_081211A4: .4byte 0x02021C40
-_081211A8: .4byte 0x02021C54
+_081211A4: .4byte gStringVar1
+_081211A8: .4byte gStringVar2
 _081211AC: .4byte gGameLanguage
 	thumb_func_end StorytellerRecordNewStat
 
@@ -1801,9 +1801,9 @@ ScrSpecial_StorytellerGetFreeStorySlot: @ 0x081212C4
 	bx r0
 	.align 2, 0
 _08121310: .4byte sStorytellerPtr
-_08121314: .4byte 0x02021C40
-_08121318: .4byte 0x02021C54
-_0812131C: .4byte 0x02021C68
+_08121314: .4byte gStringVar1
+_08121318: .4byte gStringVar2
+_0812131C: .4byte gStringVar3
 	thumb_func_end ScrSpecial_StorytellerGetFreeStorySlot
 
 	thumb_func_start PrintStoryList

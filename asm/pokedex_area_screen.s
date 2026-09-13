@@ -1939,7 +1939,7 @@ _0813D914: .4byte 0x030011FC
 _0813D918: .4byte gRegionMapEntries
 _0813D91C: .4byte 0x030011FE
 _0813D920: .4byte sAreaMarkerSpriteTemplate
-_0813D924: .4byte 0x020205AC
+_0813D924: .4byte gSprites
 	thumb_func_end CreateAreaMarkerSprites
 
 	thumb_func_start DestroyAreaMarkerSprites
@@ -2111,7 +2111,7 @@ _0813DA28:
 	str r3, [r0]
 	b _0813DA9E
 	.align 2, 0
-_0813DA78: .4byte 0x020205AC
+_0813DA78: .4byte gSprites
 _0813DA7C: .4byte sAreaUnknownSpriteTemplate
 _0813DA80: .4byte 0x000003FF
 _0813DA84: .4byte 0xFFFFFC00

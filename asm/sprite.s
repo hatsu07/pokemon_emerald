@@ -73,7 +73,7 @@ _0800670E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006720: .4byte 0x020205AC
+_08006720: .4byte gSprites
 	thumb_func_end AnimateSprites
 
 	thumb_func_start BuildOamBuffer
@@ -168,7 +168,7 @@ _0800677C:
 	adds r0, r0, r2
 	b _08006820
 	.align 2, 0
-_080067DC: .4byte 0x020205AC
+_080067DC: .4byte gSprites
 _080067E0: .4byte 0x000001FF
 _080067E4: .4byte 0xFFFFFE00
 _080067E8: .4byte gSpriteCoordOffsetX
@@ -243,7 +243,7 @@ _0800683C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800686C: .4byte 0x020205AC
+_0800686C: .4byte gSprites
 _08006870: .4byte sSpritePriorities
 	thumb_func_end BuildSpritePriorities
 
@@ -360,7 +360,7 @@ _08006928:
 _0800693C: .4byte sSortedSpriteIds
 _08006940: .4byte 0xFFFFFF00
 _08006944: .4byte 0xC0000300
-_08006948: .4byte 0x020205AC
+_08006948: .4byte gSprites
 _0800694C: .4byte sSpritePriorities
 _08006950:
 	mov r1, sl
@@ -483,7 +483,7 @@ _08006A1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006A2C: .4byte 0x020205AC
+_08006A2C: .4byte gSprites
 _08006A30: .4byte sSpritePriorities
 	thumb_func_end SortSprites
 
@@ -596,7 +596,7 @@ _08006AF0:
 	bx r0
 	.align 2, 0
 _08006AF8: .4byte sSortedSpriteIds
-_08006AFC: .4byte 0x020205AC
+_08006AFC: .4byte gSprites
 _08006B00: .4byte gOamLimit
 _08006B04: .4byte 0x03002398
 _08006B08: .4byte gDummyOamData
@@ -634,7 +634,7 @@ _08006B20:
 	lsrs r0, r0, #0x18
 	b _08006B58
 	.align 2, 0
-_08006B48: .4byte 0x020205AC
+_08006B48: .4byte gSprites
 _08006B4C:
 	adds r0, r3, #1
 	lsls r0, r0, #0x18
@@ -689,7 +689,7 @@ _08006B7E:
 	lsrs r0, r0, #0x18
 	b _08006BBE
 	.align 2, 0
-_08006BAC: .4byte 0x020205AC
+_08006BAC: .4byte gSprites
 _08006BB0:
 	subs r0, r1, #1
 	lsls r0, r0, #0x10
@@ -738,7 +738,7 @@ CreateInvisibleSprite: @ 0x08006BCC
 	b _08006C0E
 	.align 2, 0
 _08006C04: .4byte gDummySpriteTemplate
-_08006C08: .4byte 0x020205AC
+_08006C08: .4byte gSprites
 _08006C0C:
 	movs r0, #0x40
 _08006C0E:
@@ -844,7 +844,7 @@ CreateSpriteAt: @ 0x08006C14
 	movs r0, #0x40
 	b _08006D58
 	.align 2, 0
-_08006CD8: .4byte 0x020205AC
+_08006CD8: .4byte gSprites
 _08006CDC: .4byte 0xFFFF0000
 _08006CE0:
 	ldr r1, _08006D08
@@ -976,7 +976,7 @@ _08006DD8:
 	adds r0, r5, #0
 	b _08006DF0
 	.align 2, 0
-_08006DDC: .4byte 0x020205AC
+_08006DDC: .4byte gSprites
 _08006DE0: .4byte gSprites_Callback
 _08006DE4:
 	adds r0, r3, #1
@@ -1629,7 +1629,7 @@ _0800725E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08007274: .4byte 0x020205AC
+_08007274: .4byte gSprites
 _08007278: .4byte 0x000010FF
 	thumb_func_end CopyFromSprites
 
@@ -1652,7 +1652,7 @@ _08007286:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800729C: .4byte 0x020205AC
+_0800729C: .4byte gSprites
 _080072A0: .4byte 0x000010FF
 	thumb_func_end CopyToSprites
 
@@ -1684,7 +1684,7 @@ _080072A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080072D8: .4byte 0x020205AC
+_080072D8: .4byte gSprites
 _080072DC: .4byte sSortedSpriteIds
 	thumb_func_end ResetAllSprites
 

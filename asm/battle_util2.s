@@ -100,7 +100,7 @@ _08056C0A:
 	bx r0
 	.align 2, 0
 _08056C10: .4byte gBattleResources
-_08056C14: .4byte 0x02022C90
+_08056C14: .4byte gBattleTypeFlags
 _08056C18: .4byte gBattleStruct
 _08056C1C: .4byte gLinkBattleSendBuffer
 _08056C20: .4byte gLinkBattleRecvBuffer
@@ -188,7 +188,7 @@ _08056CE0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08056CE8: .4byte 0x02022C90
+_08056CE8: .4byte gBattleTypeFlags
 _08056CEC: .4byte gBattleResources
 _08056CF0: .4byte gBattleStruct
 _08056CF4: .4byte gLinkBattleSendBuffer
@@ -232,7 +232,7 @@ AdjustFriendshipOnBattleFaint: @ 0x08056D04
 	adds r4, r3, #0
 	b _08056D5A
 	.align 2, 0
-_08056D48: .4byte 0x02022C90
+_08056D48: .4byte gBattleTypeFlags
 _08056D4C: .4byte gBattleMons
 _08056D50:
 	movs r0, #1

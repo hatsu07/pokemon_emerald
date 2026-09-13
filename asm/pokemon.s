@@ -1743,7 +1743,7 @@ _08068450: .4byte .LShouldIgnoreDeoxysForm_JumpTable
 	beq .LShouldIgnoreDeoxysForm_Case0
 	b _080684F6
 	.align 2, 0
-_0806848C: .4byte 0x02022C90
+_0806848C: .4byte gBattleTypeFlags
 _08068490: .4byte 0x03002360
 _08068494: .4byte 0x00000439
 .LShouldIgnoreDeoxysForm_Case3:
@@ -1769,7 +1769,7 @@ _08068494: .4byte 0x00000439
 	beq .LShouldIgnoreDeoxysForm_Case2_4
 	b .LShouldIgnoreDeoxysForm_Case0
 	.align 2, 0
-_080684C4: .4byte 0x02022C90
+_080684C4: .4byte gBattleTypeFlags
 _080684C8: .4byte 0x03002360
 _080684CC: .4byte 0x00000439
 .LShouldIgnoreDeoxysForm_Case5:
@@ -1808,10 +1808,10 @@ _080684F6:
 	movs r0, #0
 	b _08068542
 	.align 2, 0
-_08068514: .4byte 0x02022C90
+_08068514: .4byte gBattleTypeFlags
 _08068518: .4byte 0x03002360
 _0806851C: .4byte 0x00000439
-_08068520: .4byte 0x020226A0
+_08068520: .4byte gLinkPlayers
 _08068524:
 	ldr r0, _08068548
 	ldr r1, _0806854C
@@ -1861,7 +1861,7 @@ _08068574:
 	movs r0, #0
 	b _080685DA
 	.align 2, 0
-_08068578: .4byte 0x02022C90
+_08068578: .4byte gBattleTypeFlags
 _0806857C:
 	adds r1, r6, #0
 	adds r1, #0x27
@@ -2006,7 +2006,7 @@ GetUnionRoomTrainerPic: @ 0x08068688
 	eors r0, r1
 	b _080686B8
 	.align 2, 0
-_080686A4: .4byte 0x02022C90
+_080686A4: .4byte gBattleTypeFlags
 _080686A8: .4byte gRecordedBattleMultiplayerId
 _080686AC:
 	bl GetMultiplayerId
@@ -2038,7 +2038,7 @@ _080686B8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080686E8: .4byte 0x020226A0
+_080686E8: .4byte gLinkPlayers
 _080686EC: .4byte gUnionRoomFacilityClasses
 	thumb_func_end GetUnionRoomTrainerPic
 
@@ -2058,7 +2058,7 @@ GetUnionRoomTrainerClass: @ 0x080686F0
 	eors r0, r1
 	b _08068720
 	.align 2, 0
-_0806870C: .4byte 0x02022C90
+_0806870C: .4byte gBattleTypeFlags
 _08068710: .4byte gRecordedBattleMultiplayerId
 _08068714:
 	bl GetMultiplayerId
@@ -2090,7 +2090,7 @@ _08068720:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806874C: .4byte 0x020226A0
+_0806874C: .4byte gLinkPlayers
 _08068750: .4byte gFacilityClassToTrainerClass
 _08068754: .4byte gUnionRoomFacilityClasses
 	thumb_func_end GetUnionRoomTrainerClass
@@ -3940,7 +3940,7 @@ _080695A0:
 	ldr r2, _080695D8
 	b _080695E6
 	.align 2, 0
-_080695B8: .4byte 0x02022C90
+_080695B8: .4byte gBattleTypeFlags
 _080695BC: .4byte 0x003F0100
 _080695C0: .4byte 0xFFFFFE69
 _080695C4: .4byte 0x00000175
@@ -4064,7 +4064,7 @@ _08069688:
 	b _080696CA
 	.align 2, 0
 _080696BC: .4byte gStatStageRatios
-_080696C0: .4byte 0x02022C90
+_080696C0: .4byte gBattleTypeFlags
 _080696C4:
 	lsrs r0, r5, #0x1f
 	adds r0, r5, r0
@@ -4121,7 +4121,7 @@ _08069712:
 	ldr r2, _08069734
 	b _08069742
 	.align 2, 0
-_08069728: .4byte 0x02022C90
+_08069728: .4byte gBattleTypeFlags
 _0806972C: .4byte gBattleMoves
 _08069730: .4byte gCritMultiplier
 _08069734: .4byte gStatStageRatios
@@ -4224,7 +4224,7 @@ _080697B6:
 	b _0806980A
 	.align 2, 0
 _080697FC: .4byte gStatStageRatios
-_08069800: .4byte 0x02022C90
+_08069800: .4byte gBattleTypeFlags
 _08069804:
 	lsrs r0, r5, #0x1f
 	adds r0, r5, r0
@@ -4289,7 +4289,7 @@ _0806983C:
 	beq _08069898
 	b _080698A4
 	.align 2, 0
-_08069884: .4byte 0x02022C90
+_08069884: .4byte gBattleTypeFlags
 _08069888: .4byte gBattleMoves
 _0806988C: .4byte gBattleWeather
 _08069890:
@@ -4535,7 +4535,7 @@ _08069A5C:
 	movs r0, #0
 	b _08069A6E
 	.align 2, 0
-_08069A60: .4byte 0x02022C90
+_08069A60: .4byte gBattleTypeFlags
 _08069A64: .4byte 0x023F0902
 _08069A68: .4byte gTrainerBattleOpponent_A
 _08069A6C:
@@ -4566,7 +4566,7 @@ GetDefaultMoveTarget: @ 0x08069A74
 	adds r0, r4, #0
 	b _08069AE6
 	.align 2, 0
-_08069A98: .4byte 0x02022C90
+_08069A98: .4byte gBattleTypeFlags
 _08069A9C:
 	movs r0, #0
 	bl CountAliveMonsInBattle
@@ -11811,7 +11811,7 @@ _0806D278:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806D280: .4byte 0x02021C40
+_0806D280: .4byte gStringVar1
 _0806D284: .4byte gSpeciesNames
 	thumb_func_end EvolutionRenameMonIfDefaultNickname
 
@@ -11836,7 +11836,7 @@ GetPlayerFlankId: @ 0x0806D288
 	beq _0806D2B8
 	b _0806D2BE
 	.align 2, 0
-_0806D2B0: .4byte 0x020226A0
+_0806D2B0: .4byte gLinkPlayers
 _0806D2B4:
 	cmp r0, #3
 	bne _0806D2BE
@@ -11873,7 +11873,7 @@ GetLinkTrainerFlankId: @ 0x0806D2C8
 	beq _0806D2F4
 	b _0806D2FA
 	.align 2, 0
-_0806D2EC: .4byte 0x020226A0
+_0806D2EC: .4byte gLinkPlayers
 _0806D2F0:
 	cmp r0, #3
 	bne _0806D2FA
@@ -11897,7 +11897,7 @@ GetBattlerMultiplayerId: @ 0x0806D300
 	ldr r1, _0806D30C
 	b _0806D318
 	.align 2, 0
-_0806D30C: .4byte 0x020226A0
+_0806D30C: .4byte gLinkPlayers
 _0806D310:
 	adds r1, #0x1c
 	adds r2, #1
@@ -12214,7 +12214,7 @@ _0806D556:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0806D560: .4byte 0x02022C90
+_0806D560: .4byte gBattleTypeFlags
 _0806D564: .4byte gTrainers
 _0806D568: .4byte gTrainerBattleOpponent_A
 _0806D56C: .4byte sFriendshipEventModifiers
@@ -13503,7 +13503,7 @@ GetBattleBGM: @ 0x0806DEC0
 	lsls r0, r0, #1
 	b _0806E0D2
 	.align 2, 0
-_0806DED8: .4byte 0x02022C90
+_0806DED8: .4byte gBattleTypeFlags
 _0806DEDC:
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -13664,7 +13664,7 @@ _0806E082:
 	ldr r0, _0806E090
 	b _0806E0D2
 	.align 2, 0
-_0806E088: .4byte 0x02022C90
+_0806E088: .4byte gBattleTypeFlags
 _0806E08C: .4byte 0x003F0100
 _0806E090: .4byte 0x000001E1
 _0806E094:
@@ -14239,7 +14239,7 @@ _0806E4B8: .4byte gBattlerPartyIndexes
 _0806E4BC: .4byte gBattleTextBuff2
 _0806E4C0: .4byte gBattlerInMenuId
 _0806E4C4: .4byte gText_PkmnsXPreventsSwitching
-_0806E4C8: .4byte 0x02021C7C
+_0806E4C8: .4byte gStringVar4
 	thumb_func_end SetMonPreventsSwitchingString
 
 	thumb_func_start GetWildMonTableIdInAlteringCave
@@ -14333,7 +14333,7 @@ _0806E552:
 	ldr r1, _0806E58C
 	b _0806E5F8
 	.align 2, 0
-_0806E578: .4byte 0x02022C90
+_0806E578: .4byte gBattleTypeFlags
 _0806E57C: .4byte 0x00302008
 _0806E580: .4byte gEnemyParty
 _0806E584: .4byte gPlayerParty
@@ -14485,7 +14485,7 @@ GetTrainerPartnerName: @ 0x0806E684
 	ldr r0, _0806E6B0
 	b _0806E6F0
 	.align 2, 0
-_0806E6A4: .4byte 0x02022C90
+_0806E6A4: .4byte gBattleTypeFlags
 _0806E6A8: .4byte gPartnerTrainerId
 _0806E6AC: .4byte 0x00000C03
 _0806E6B0: .4byte gStevenTrainerName
@@ -14497,7 +14497,7 @@ _0806E6B4:
 	adds r0, r4, #0
 	b _0806E6F0
 	.align 2, 0
-_0806E6C4: .4byte 0x02021C40
+_0806E6C4: .4byte gStringVar1
 _0806E6C8:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
@@ -14522,7 +14522,7 @@ _0806E6F0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806E6F8: .4byte 0x020226A0
+_0806E6F8: .4byte gLinkPlayers
 	thumb_func_end GetTrainerPartnerName
 
 	thumb_func_start Task_AnimateAfterDelay
@@ -14621,7 +14621,7 @@ BattleAnimateFrontSprite: @ 0x0806E778
 	b _0806E7C4
 	.align 2, 0
 _0806E7B0: .4byte gHitMarker
-_0806E7B4: .4byte 0x02022C90
+_0806E7B4: .4byte gBattleTypeFlags
 _0806E7B8: .4byte 0x02000002
 _0806E7BC:
 	adds r0, r5, #0
@@ -14843,7 +14843,7 @@ BattleAnimateBackSprite: @ 0x0806E940
 	b _0806E988
 	.align 2, 0
 _0806E964: .4byte gHitMarker
-_0806E968: .4byte 0x02022C90
+_0806E968: .4byte gBattleTypeFlags
 _0806E96C: .4byte 0x02000002
 _0806E970: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0806E974:
@@ -14887,7 +14887,7 @@ GetOwnOpposingLinkMultiBattlerId: @ 0x0806E994
 	beq _0806E9CE
 	b _0806E9E2
 	.align 2, 0
-_0806E9C0: .4byte 0x020226A0
+_0806E9C0: .4byte gLinkPlayers
 _0806E9C4:
 	cmp r0, #2
 	beq _0806E9CE
@@ -14930,7 +14930,7 @@ _0806EA00:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0806EA0C: .4byte 0x020226A0
+_0806EA0C: .4byte gLinkPlayers
 	thumb_func_end GetOwnOpposingLinkMultiBattlerId
 
 	thumb_func_start GetOpposingLinkMultiBattlerId
@@ -14955,7 +14955,7 @@ GetOpposingLinkMultiBattlerId: @ 0x0806EA10
 	beq _0806EA46
 	b _0806EA5A
 	.align 2, 0
-_0806EA38: .4byte 0x020226A0
+_0806EA38: .4byte gLinkPlayers
 _0806EA3C:
 	cmp r0, #2
 	beq _0806EA46
@@ -15190,7 +15190,7 @@ _0806EBC8:
 	.align 2, 0
 _0806EBCC: .4byte 0x03002360
 _0806EBD0: .4byte 0x00000439
-_0806EBD4: .4byte 0x02022C90
+_0806EBD4: .4byte gBattleTypeFlags
 _0806EBD8: .4byte 0x003F0100
 _0806EBDC:
 	movs r0, #0

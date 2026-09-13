@@ -393,9 +393,9 @@ _080F9324:
 	.align 2, 0
 _080F932C: .4byte gContestMonRound1Points
 _080F9330: .4byte gSpecialVar_0x8006
-_080F9334: .4byte 0x02021C40
+_080F9334: .4byte gStringVar1
 _080F9338: .4byte gContestMons + 0x2
-_080F933C: .4byte 0x02021C54
+_080F933C: .4byte gStringVar2
 _080F9340:
 	ldr r1, _080F9358
 	adds r0, r5, #4
@@ -472,7 +472,7 @@ _080F93AC:
 _080F93C0: .4byte gLinkContestFlags
 _080F93C4: .4byte gNumLinkContestPlayers
 _080F93C8: .4byte gContestMons
-_080F93CC: .4byte 0x020226A0
+_080F93CC: .4byte gLinkPlayers
 _080F93D0:
 	movs r0, #0xec
 _080F93D2:
@@ -581,8 +581,8 @@ _080F94A0: .4byte gNumLinkContestPlayers
 _080F94A4: .4byte sContestantLocalIds
 _080F94A8: .4byte 0x03005AEC
 _080F94AC: .4byte gObjectEvents
-_080F94B0: .4byte 0x020205AC
-_080F94B4: .4byte 0x020226A0
+_080F94B0: .4byte gSprites
+_080F94B4: .4byte gLinkPlayers
 _080F94B8: .4byte gObjectEventPal_RubySapphireMay
 _080F94BC:
 	lsrs r1, r4, #0x10
@@ -849,7 +849,7 @@ _080F96D4: .4byte gMonFrontPicTable
 _080F96D8: .4byte gMonSpritesGfxPtr
 _080F96DC: .4byte gMultiuseSpriteTemplate
 _080F96E0: .4byte gLinkContestFlags
-_080F96E4: .4byte 0x020205AC
+_080F96E4: .4byte gSprites
 _080F96E8:
 	lsls r4, r5, #4
 	adds r0, r4, r5
@@ -894,7 +894,7 @@ _080F972C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F973C: .4byte 0x020205AC
+_080F973C: .4byte gSprites
 _080F9740: .4byte 0x03005B60
 _080F9744: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end ShowContestEntryMonPic
@@ -997,7 +997,7 @@ _080F9802:
 	strh r0, [r5, #8]
 	b .LTask_ShowContestEntryMonPic_Case2
 	.align 2, 0
-_080F9810: .4byte 0x020205AC
+_080F9810: .4byte gSprites
 .LTask_ShowContestEntryMonPic_Case4:
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -1558,7 +1558,7 @@ _080F9C22:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080F9C2C: .4byte 0x02021C40
+_080F9C2C: .4byte gStringVar1
 	thumb_func_end DoesPartyHaveEnigmaBerry
 
 	thumb_func_start CreateScriptedWildMon

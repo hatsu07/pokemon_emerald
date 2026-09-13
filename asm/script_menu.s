@@ -930,7 +930,7 @@ _080E19B2:
 	bx r0
 	.align 2, 0
 _080E1A00: .4byte gText_SomeonesPC
-_080E1A04: .4byte 0x02021C7C
+_080E1A04: .4byte gStringVar4
 _080E1A08: .4byte gText_PlayersPC
 	thumb_func_end CreatePCMenu
 
@@ -1415,7 +1415,7 @@ _080E1DD2:
 	strh r0, [r4, #8]
 	b _080E1DEC
 	.align 2, 0
-_080E1DDC: .4byte 0x020205AC
+_080E1DDC: .4byte gSprites
 _080E1DE0:
 	ldrb r0, [r4, #0x12]
 	bl ClearToTransparentAndRemoveWindow
@@ -1510,7 +1510,7 @@ ScriptMenu_ShowPokemonPic: @ 0x080E1DF4
 	.align 2, 0
 _080E1E9C: .4byte Task_PokemonPicWindow
 _080E1EA0: .4byte 0x03005B60
-_080E1EA4: .4byte 0x020205AC
+_080E1EA4: .4byte gSprites
 _080E1EA8: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E1EAC:
 	movs r0, #0

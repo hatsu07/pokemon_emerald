@@ -142,7 +142,7 @@ _0814E2A8:
 	ldr r7, _0814E2B8
 	b _0814E788
 	.align 2, 0
-_0814E2AC: .4byte 0x02022C90
+_0814E2AC: .4byte gBattleTypeFlags
 _0814E2B0: .4byte 0x02000002
 _0814E2B4: .4byte sText_TwoLinkTrainersWantToBattle
 _0814E2B8: .4byte gBattleMessageData_085AC12D
@@ -245,7 +245,7 @@ _0814E350: .4byte gBattleMessageData_085AAE36
 	ldr r7, _0814E380
 	b _0814E788
 	.align 2, 0
-_0814E37C: .4byte 0x02022C90
+_0814E37C: .4byte gBattleTypeFlags
 _0814E380: .4byte gBattleMessageData_085ABE13
 _0814E384:
 	movs r0, #0x80
@@ -296,7 +296,7 @@ _0814E3D8:
 	ldr r7, _0814E3E0
 	b _0814E788
 	.align 2, 0
-_0814E3DC: .4byte 0x02022C90
+_0814E3DC: .4byte gBattleTypeFlags
 _0814E3E0: .4byte gBattleMessageData_085ABDBB
 _0814E3E4:
 	movs r0, #0x40
@@ -373,7 +373,7 @@ _0814E474:
 	ldr r7, _0814E47C
 	b _0814E788
 	.align 2, 0
-_0814E478: .4byte 0x02022C90
+_0814E478: .4byte gBattleTypeFlags
 _0814E47C: .4byte sText_PkmnComeBack
 _0814E480:
 	ldr r7, _0814E48C
@@ -413,7 +413,7 @@ _0814E4BC:
 	b _0814E788
 	.align 2, 0
 _0814E4C0: .4byte gTrainerBattleOpponent_A
-_0814E4C4: .4byte 0x02022C90
+_0814E4C4: .4byte gBattleTypeFlags
 _0814E4C8: .4byte sText_LinkTrainer1WithdrewPkmn
 _0814E4CC: .4byte sText_LinkTrainer2WithdrewPkmn
 _0814E4D0:
@@ -445,7 +445,7 @@ _0814E4FE:
 	b _0814E788
 	.align 2, 0
 _0814E504: .4byte gBattleStruct
-_0814E508: .4byte 0x02022C90
+_0814E508: .4byte gBattleTypeFlags
 _0814E50C: .4byte sText_GoPkmn2
 _0814E510:
 	cmp r2, #1
@@ -480,7 +480,7 @@ _0814E530:
 	ldrb r0, [r4, #0x17]
 	b _0814E592
 	.align 2, 0
-_0814E54C: .4byte 0x02022C90
+_0814E54C: .4byte gBattleTypeFlags
 _0814E550: .4byte 0x02000002
 _0814E554:
 	movs r0, #0x40
@@ -612,7 +612,7 @@ _0814E648:
 	ldr r7, _0814E65C
 	b _0814E788
 	.align 2, 0
-_0814E658: .4byte 0x02022C90
+_0814E658: .4byte gBattleTypeFlags
 _0814E65C: .4byte gBattleMessageData_085AAA45
 _0814E660:
 	ldr r0, _0814E66C
@@ -655,7 +655,7 @@ _0814E690:
 	beq _0814E6BE
 	b _0814E788
 	.align 2, 0
-_0814E6B0: .4byte 0x02022C90
+_0814E6B0: .4byte gBattleTypeFlags
 _0814E6B4: .4byte gBattleTextBuff1
 _0814E6B8:
 	cmp r0, #3
@@ -817,7 +817,7 @@ BattleStringExpandPlaceholdersToDisplayedString: @ 0x0814E7B0
 	ldrb r7, [r0]
 	b _0814E7E8
 	.align 2, 0
-_0814E7D8: .4byte 0x02022C90
+_0814E7D8: .4byte gBattleTypeFlags
 _0814E7DC: .4byte gRecordedBattleMultiplayerId
 _0814E7E0:
 	bl GetMultiplayerId
@@ -912,7 +912,7 @@ _0814E814: .4byte .LBattleStringExpandPlaceholders_JumpTable
 	b _0814E906
 	.align 2, 0
 _0814E8F4: .4byte gBattleTextBuff1
-_0814E8F8: .4byte 0x02021C40
+_0814E8F8: .4byte gStringVar1
 .LBattleStringExpandPlaceholders_Case1:
 	ldr r1, _0814E914
 	ldrb r0, [r1]
@@ -926,7 +926,7 @@ _0814E906:
 	bl _0814F5DC
 	.align 2, 0
 _0814E914: .4byte gBattleTextBuff2
-_0814E918: .4byte 0x02021C54
+_0814E918: .4byte gStringVar2
 _0814E91C:
 	adds r4, r1, #0
 	bl _0814F5DC
@@ -934,17 +934,17 @@ _0814E91C:
 	ldr r4, _0814E928
 	bl _0814F5DC
 	.align 2, 0
-_0814E928: .4byte 0x02021C40
+_0814E928: .4byte gStringVar1
 .LBattleStringExpandPlaceholders_Case3:
 	ldr r4, _0814E934
 	bl _0814F5DC
 	.align 2, 0
-_0814E934: .4byte 0x02021C54
+_0814E934: .4byte gStringVar2
 .LBattleStringExpandPlaceholders_Case4:
 	ldr r4, _0814E940
 	bl _0814F5DC
 	.align 2, 0
-_0814E940: .4byte 0x02021C68
+_0814E940: .4byte gStringVar3
 .LBattleStringExpandPlaceholders_Case5:
 	movs r0, #0
 	bl GetBattlerAtPosition
@@ -1052,7 +1052,7 @@ _0814EA10: .4byte gEnemyParty
 	bl _0814F5DA
 	.align 2, 0
 _0814EA44: .4byte gBattlerPartyIndexes
-_0814EA48: .4byte 0x020226A0
+_0814EA48: .4byte gLinkPlayers
 _0814EA4C: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case10:
 	ldr r2, _0814EA84
@@ -1079,7 +1079,7 @@ _0814EA4C: .4byte gPlayerParty
 	bl _0814F5DA
 	.align 2, 0
 _0814EA84: .4byte gBattlerPartyIndexes
-_0814EA88: .4byte 0x020226A0
+_0814EA88: .4byte gLinkPlayers
 _0814EA8C: .4byte gEnemyParty
 .LBattleStringExpandPlaceholders_Case11:
 	ldr r2, _0814EAC4
@@ -1106,7 +1106,7 @@ _0814EA8C: .4byte gEnemyParty
 	bl _0814F5DA
 	.align 2, 0
 _0814EAC4: .4byte gBattlerPartyIndexes
-_0814EAC8: .4byte 0x020226A0
+_0814EAC8: .4byte gLinkPlayers
 _0814EACC: .4byte gPlayerParty
 .LBattleStringExpandPlaceholders_Case12:
 	ldr r2, _0814EB04
@@ -1133,7 +1133,7 @@ _0814EACC: .4byte gPlayerParty
 	bl _0814F5DA
 	.align 2, 0
 _0814EB04: .4byte gBattlerPartyIndexes
-_0814EB08: .4byte 0x020226A0
+_0814EB08: .4byte gLinkPlayers
 _0814EB0C: .4byte gEnemyParty
 .LBattleStringExpandPlaceholders_Case13:
 	ldr r4, _0814EB34
@@ -1154,7 +1154,7 @@ _0814EB0C: .4byte gEnemyParty
 	b _0814EB4E
 	.align 2, 0
 _0814EB34: .4byte gBattlerAttacker
-_0814EB38: .4byte 0x02022C90
+_0814EB38: .4byte gBattleTypeFlags
 _0814EB3C: .4byte sText_WildPkmnPrefix
 _0814EB40: .4byte sText_FoePkmnPrefix
 _0814EB44:
@@ -1322,7 +1322,7 @@ _0814EC90:
 	b _0814ECDA
 	.align 2, 0
 _0814ECA8: .4byte gBattlerAttacker
-_0814ECAC: .4byte 0x02022C90
+_0814ECAC: .4byte gBattleTypeFlags
 _0814ECB0: .4byte sText_WildPkmnPrefix
 _0814ECB4: .4byte sText_FoePkmnPrefix
 _0814ECB8: .4byte gBattlerPartyIndexes
@@ -1395,7 +1395,7 @@ _0814ED2C:
 	b _0814ED76
 	.align 2, 0
 _0814ED44: .4byte gBattlerTarget
-_0814ED48: .4byte 0x02022C90
+_0814ED48: .4byte gBattleTypeFlags
 _0814ED4C: .4byte sText_WildPkmnPrefix
 _0814ED50: .4byte sText_FoePkmnPrefix
 _0814ED54: .4byte gBattlerPartyIndexes
@@ -1468,7 +1468,7 @@ _0814EDC8:
 	b _0814EE12
 	.align 2, 0
 _0814EDE0: .4byte gEffectBattler
-_0814EDE4: .4byte 0x02022C90
+_0814EDE4: .4byte gBattleTypeFlags
 _0814EDE8: .4byte sText_WildPkmnPrefix
 _0814EDEC: .4byte sText_FoePkmnPrefix
 _0814EDF0: .4byte gBattlerPartyIndexes
@@ -1541,7 +1541,7 @@ _0814EE64:
 	b _0814EEAE
 	.align 2, 0
 _0814EE7C: .4byte gActiveBattler
-_0814EE80: .4byte 0x02022C90
+_0814EE80: .4byte gBattleTypeFlags
 _0814EE84: .4byte sText_WildPkmnPrefix
 _0814EE88: .4byte sText_FoePkmnPrefix
 _0814EE8C: .4byte gBattlerPartyIndexes
@@ -1614,7 +1614,7 @@ _0814EF00:
 	b _0814EF4A
 	.align 2, 0
 _0814EF18: .4byte gBattleScripting
-_0814EF1C: .4byte 0x02022C90
+_0814EF1C: .4byte gBattleTypeFlags
 _0814EF20: .4byte sText_WildPkmnPrefix
 _0814EF24: .4byte sText_FoePkmnPrefix
 _0814EF28: .4byte gBattlerPartyIndexes
@@ -1710,7 +1710,7 @@ _0814EFAC: .4byte gMoveNames
 	bne _0814F004
 	b _0814F074
 	.align 2, 0
-_0814EFE4: .4byte 0x02022C90
+_0814EFE4: .4byte gBattleTypeFlags
 _0814EFE8: .4byte 0x02000002
 _0814EFEC: .4byte gLastUsedItem
 _0814EFF0: .4byte gBattleScripting
@@ -1765,7 +1765,7 @@ _0814F02C:
 	bl StringAppend
 	b _0814F5DA
 	.align 2, 0
-_0814F060: .4byte 0x020226A0
+_0814F060: .4byte gLinkPlayers
 _0814F064: .4byte gBattleScripting
 _0814F068: .4byte gPotentialItemEffectBattler
 _0814F06C: .4byte gEnigmaBerries
@@ -1843,7 +1843,7 @@ _0814F0EC: .4byte gAbilityNames
 	bl GetSecretBaseTrainerPicIndex
 	b _0814F5B8
 	.align 2, 0
-_0814F104: .4byte 0x02022C90
+_0814F104: .4byte gBattleTypeFlags
 _0814F108:
 	ldr r3, _0814F120
 	ldrh r2, [r3]
@@ -1929,7 +1929,7 @@ _0814F18C:
 	strb r0, [r1]
 	b _0814F5DA
 	.align 2, 0
-_0814F1AC: .4byte 0x02022C90
+_0814F1AC: .4byte gBattleTypeFlags
 _0814F1B0: .4byte gBattleResources
 _0814F1B4:
 	ldr r3, _0814F1EC
@@ -1963,7 +1963,7 @@ _0814F1D4:
 	b _0814F5DA
 	.align 2, 0
 _0814F1EC: .4byte gTrainerBattleOpponent_A
-_0814F1F0: .4byte 0x020226A0
+_0814F1F0: .4byte gLinkPlayers
 _0814F1F4:
 	ldr r0, _0814F204
 	cmp r2, r0
@@ -2012,7 +2012,7 @@ _0814F23E:
 	adds r4, r0, r1
 	b _0814F5DC
 	.align 2, 0
-_0814F250: .4byte 0x020226A8
+_0814F250: .4byte gLinkPlayers_Player0Name
 .LBattleStringExpandPlaceholders_Case31:
 	ldr r4, _0814F264
 	lsls r0, r7, #3
@@ -2023,7 +2023,7 @@ _0814F250: .4byte 0x020226A8
 	movs r0, #2
 	b _0814F28A
 	.align 2, 0
-_0814F264: .4byte 0x020226A0
+_0814F264: .4byte gLinkPlayers
 .LBattleStringExpandPlaceholders_Case32:
 	ldr r4, _0814F278
 	lsls r0, r7, #3
@@ -2034,7 +2034,7 @@ _0814F264: .4byte 0x020226A0
 	movs r0, #1
 	b _0814F28A
 	.align 2, 0
-_0814F278: .4byte 0x020226A0
+_0814F278: .4byte gLinkPlayers
 .LBattleStringExpandPlaceholders_Case33:
 	ldr r4, _0814F29C
 	lsls r0, r7, #3
@@ -2053,7 +2053,7 @@ _0814F28A:
 	adds r4, r1, r4
 	b _0814F5DC
 	.align 2, 0
-_0814F29C: .4byte 0x020226A0
+_0814F29C: .4byte gLinkPlayers
 .LBattleStringExpandPlaceholders_Case34:
 	ldr r0, _0814F2B4
 	ldrb r0, [r0, #0x17]
@@ -2066,7 +2066,7 @@ _0814F29C: .4byte 0x020226A0
 	b _0814F5DC
 	.align 2, 0
 _0814F2B4: .4byte gBattleScripting
-_0814F2B8: .4byte 0x020226A8
+_0814F2B8: .4byte gLinkPlayers_Player0Name
 .LBattleStringExpandPlaceholders_Case35:
 	ldr r0, _0814F2D0
 	ldr r0, [r0]
@@ -2078,8 +2078,8 @@ _0814F2B8: .4byte 0x020226A8
 	ldr r4, _0814F2D4
 	b _0814F5DC
 	.align 2, 0
-_0814F2D0: .4byte 0x02022C90
-_0814F2D4: .4byte 0x020226A8
+_0814F2D0: .4byte gBattleTypeFlags
+_0814F2D4: .4byte gLinkPlayers_Player0Name
 _0814F2D8:
 	ldr r0, _0814F2E0
 	ldr r4, [r0]
@@ -2098,7 +2098,7 @@ _0814F2E0: .4byte 0x03005AF0
 	movs r0, #2
 	b _0814F576
 	.align 2, 0
-_0814F2F8: .4byte 0x02022C90
+_0814F2F8: .4byte gBattleTypeFlags
 _0814F2FC: .4byte 0x003F0100
 _0814F300: .4byte gTrainerBattleOpponent_A
 _0814F304:
@@ -2127,7 +2127,7 @@ _0814F31C:
 	ldr r0, _0814F33C
 	b _0814F572
 	.align 2, 0
-_0814F334: .4byte 0x02022C90
+_0814F334: .4byte gBattleTypeFlags
 _0814F338: .4byte 0x003F0100
 _0814F33C: .4byte gTrainerBattleOpponent_A
 _0814F340:
@@ -2188,7 +2188,7 @@ _0814F392:
 	b _0814F3D8
 	.align 2, 0
 _0814F3A8: .4byte gBattleScripting
-_0814F3AC: .4byte 0x02022C90
+_0814F3AC: .4byte gBattleTypeFlags
 _0814F3B0: .4byte sText_WildPkmnPrefix
 _0814F3B4: .4byte sText_FoePkmnPrefix
 _0814F3B8: .4byte gEnemyParty
@@ -2303,7 +2303,7 @@ _0814F488: .4byte sText_AllyPkmnPrefix3
 	ldr r0, _0814F4A4
 	b _0814F5B2
 	.align 2, 0
-_0814F49C: .4byte 0x02022C90
+_0814F49C: .4byte gBattleTypeFlags
 _0814F4A0: .4byte 0x003F0100
 _0814F4A4: .4byte gTrainerBattleOpponent_B
 _0814F4A8:
@@ -2340,7 +2340,7 @@ _0814F4D4: .4byte gTrainerBattleOpponent_B
 	ldr r0, _0814F4F0
 	b _0814F5D2
 	.align 2, 0
-_0814F4E8: .4byte 0x02022C90
+_0814F4E8: .4byte gBattleTypeFlags
 _0814F4EC: .4byte 0x003F0100
 _0814F4F0: .4byte gTrainerBattleOpponent_B
 _0814F4F4:
@@ -2379,7 +2379,7 @@ _0814F520: .4byte gTrainers + 4
 	movs r0, #2
 	b _0814F576
 	.align 2, 0
-_0814F538: .4byte 0x02022C90
+_0814F538: .4byte gBattleTypeFlags
 _0814F53C: .4byte 0x003F0100
 _0814F540: .4byte gTrainerBattleOpponent_B
 _0814F544:
@@ -2414,10 +2414,10 @@ _0814F576:
 	ldr r4, _0814F58C
 	b _0814F5DC
 	.align 2, 0
-_0814F580: .4byte 0x02022C90
+_0814F580: .4byte gBattleTypeFlags
 _0814F584: .4byte 0x003F0100
 _0814F588: .4byte gTrainerBattleOpponent_B
-_0814F58C: .4byte 0x02021C7C
+_0814F58C: .4byte gStringVar4
 _0814F590:
 	movs r0, #0x80
 	lsls r0, r0, #0x13
@@ -2434,7 +2434,7 @@ _0814F5A0:
 	b _0814F5DC
 	.align 2, 0
 _0814F5A8: .4byte gTrainerBattleOpponent_B
-_0814F5AC: .4byte 0x02021C7C
+_0814F5AC: .4byte gStringVar4
 .LBattleStringExpandPlaceholders_Case50:
 	ldr r0, _0814F5C8
 _0814F5B2:
@@ -2702,7 +2702,7 @@ _0814F784:
 	bl StringAppend
 	b _0814F7AC
 	.align 2, 0
-_0814F79C: .4byte 0x02022C90
+_0814F79C: .4byte gBattleTypeFlags
 _0814F7A0: .4byte sText_FoePkmnPrefix
 _0814F7A4:
 	ldr r1, _0814F7D0
@@ -2841,9 +2841,9 @@ _0814F86C: .4byte gAbilityNames
 	ldr r1, _0814F8D0
 	b _0814F8D6
 	.align 2, 0
-_0814F8B8: .4byte 0x02022C90
+_0814F8B8: .4byte gBattleTypeFlags
 _0814F8BC: .4byte 0x02000002
-_0814F8C0: .4byte 0x020226A0
+_0814F8C0: .4byte gLinkPlayers
 _0814F8C4: .4byte gBattleScripting
 _0814F8C8: .4byte gPotentialItemEffectBattler
 _0814F8CC: .4byte gEnigmaBerries
@@ -3134,7 +3134,7 @@ _0814FAD4:
 	b _0814FB04
 	.align 2, 0
 _0814FAF0: .4byte 0x030030B4
-_0814FAF4: .4byte 0x02022C90
+_0814FAF4: .4byte gBattleTypeFlags
 _0814FAF8: .4byte 0x01000002
 _0814FAFC:
 	ldrb r1, [r3]

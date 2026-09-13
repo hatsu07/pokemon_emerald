@@ -992,7 +992,7 @@ _08121D7E:
 	bx r0
 	.align 2, 0
 _08121D84: .4byte sMailRead
-_08121D88: .4byte 0x020205AC
+_08121D88: .4byte gSprites
 _08121D8C: .4byte 0x000020EC
 	thumb_func_end CB2_ExitMailReadFreeVars
 

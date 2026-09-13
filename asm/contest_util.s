@@ -1426,9 +1426,9 @@ _080F6BE4:
 	b _080F6C1C
 	.align 2, 0
 _080F6BEC: .4byte gContestFinalStandings
-_080F6BF0: .4byte 0x02021C40
+_080F6BF0: .4byte gStringVar1
 _080F6BF4: .4byte gContestMons + 0xD
-_080F6BF8: .4byte 0x02021C54
+_080F6BF8: .4byte gStringVar2
 _080F6BFC: .4byte gText_ContestantsMonWon
 _080F6C00: .4byte sContestResults
 _080F6C04: .4byte 0x0000FFFF
@@ -1617,7 +1617,7 @@ _080F6D16:
 	b _080F6EC0
 	.align 2, 0
 _080F6D90: .4byte gMultiuseSpriteTemplate
-_080F6D94: .4byte 0x020205AC
+_080F6D94: .4byte gSprites
 _080F6D98: .4byte SpriteCB_WinnerMonSlideIn
 _080F6D9C: .4byte sContestResults
 _080F6DA0: .4byte sContestResultsConfettiSpriteSheet
@@ -1708,7 +1708,7 @@ _080F6E10: .4byte sContestResults
 	strh r0, [r3, #8]
 	b _080F6EC0
 	.align 2, 0
-_080F6E50: .4byte 0x020205AC
+_080F6E50: .4byte gSprites
 _080F6E54: .4byte sContestResults
 _080F6E58: .4byte SpriteCB_WinnerMonSlideOut
 .LTask_ShowWinnerMonBanner_Case4:
@@ -2383,7 +2383,7 @@ _080F737C:
 	bx r0
 	.align 2, 0
 _080F7384: .4byte gLinkContestFlags
-_080F7388: .4byte 0x020205AC
+_080F7388: .4byte gSprites
 _080F738C: .4byte sWirelessStatusIndicatorSpriteId
 _080F7390: .4byte sContestResultsWirelessIndicatorWindowSpriteSheet
 _080F7394: .4byte 0x06010000
@@ -2525,7 +2525,7 @@ _080F74A6:
 	ldr r0, [r0, #0x1c]
 	b _080F74F4
 	.align 2, 0
-_080F74B4: .4byte 0x020205AC
+_080F74B4: .4byte gSprites
 _080F74B8: .4byte 0x06010000
 _080F74BC: .4byte sContestResults
 _080F74C0: .4byte 0x05000400
@@ -2794,7 +2794,7 @@ _080F763A:
 _080F76D4: .4byte sContestResultsTextWindowSpriteTemplate
 _080F76D8: .4byte sContestResultsTextWindowSpriteSheets
 _080F76DC: .4byte sContestResultsTextWindowSpritePalette
-_080F76E0: .4byte 0x020205AC
+_080F76E0: .4byte gSprites
 _080F76E4: .4byte sContestResults
 	thumb_func_end CreateResultsTextWindowSprites
 
@@ -2859,7 +2859,7 @@ StartTextBoxSlideIn: @ 0x080F7708
 	bx r0
 	.align 2, 0
 _080F7754: .4byte sContestResults
-_080F7758: .4byte 0x020205AC
+_080F7758: .4byte gSprites
 _080F775C: .4byte SpriteCB_TextBoxSlideIn
 	thumb_func_end StartTextBoxSlideIn
 
@@ -2898,7 +2898,7 @@ StartTextBoxSlideOut: @ 0x080F7760
 	bx r0
 	.align 2, 0
 _080F77A0: .4byte sContestResults
-_080F77A4: .4byte 0x020205AC
+_080F77A4: .4byte gSprites
 _080F77A8: .4byte SpriteCB_TextBoxSlideOut
 	thumb_func_end StartTextBoxSlideOut
 
@@ -2984,7 +2984,7 @@ _080F7838:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7840: .4byte 0x020205AC
+_080F7840: .4byte gSprites
 _080F7844: .4byte SpriteCB_EndTextBoxSlideIn
 	thumb_func_end SpriteCB_TextBoxSlideIn
 
@@ -3072,7 +3072,7 @@ _080F78DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F78E4: .4byte 0x020205AC
+_080F78E4: .4byte gSprites
 	thumb_func_end SpriteCB_TextBoxSlideOut
 
 	thumb_func_start ShowLinkResultsTextBox
@@ -3171,7 +3171,7 @@ _080F7934:
 	bx r0
 	.align 2, 0
 _080F79A4: .4byte sContestResults
-_080F79A8: .4byte 0x020205AC
+_080F79A8: .4byte gSprites
 _080F79AC: .4byte gBattle_WIN0H
 _080F79B0: .4byte gBattle_WIN0V
 _080F79B4: .4byte 0x00003F3E
@@ -3235,7 +3235,7 @@ _080F79E8:
 	bx r0
 	.align 2, 0
 _080F7A28: .4byte sContestResults
-_080F7A2C: .4byte 0x020205AC
+_080F7A2C: .4byte gSprites
 _080F7A30: .4byte gBattle_WIN0H
 _080F7A34: .4byte gBattle_WIN0V
 _080F7A38: .4byte 0x00003F3F
@@ -3984,7 +3984,7 @@ _080F7FD4:
 _080F7FE0: .4byte 0x03005B60
 _080F7FE4: .4byte sContestResults
 _080F7FE8: .4byte sContestResultsConfettiSpriteTemplate
-_080F7FEC: .4byte 0x020205AC
+_080F7FEC: .4byte gSprites
 _080F7FF0: .4byte 0x000003FF
 _080F7FF4: .4byte 0xFFFFFC00
 	thumb_func_end Task_CreateConfetti
@@ -5407,7 +5407,7 @@ BufferContestantTrainerName: @ 0x080F8AF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8B0C: .4byte 0x02021C40
+_080F8B0C: .4byte gStringVar1
 _080F8B10: .4byte gSpecialVar_0x8006
 _080F8B14: .4byte gContestMons + 0xD
 	thumb_func_end BufferContestantTrainerName
@@ -5425,7 +5425,7 @@ BufferContestantMonNickname: @ 0x080F8B18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F8B30: .4byte 0x02021C68
+_080F8B30: .4byte gStringVar3
 _080F8B34: .4byte gSpecialVar_0x8006
 _080F8B38: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestantMonNickname
@@ -5544,7 +5544,7 @@ _080F8BF6:
 	bx r0
 	.align 2, 0
 _080F8C08: .4byte gContestFinalStandings
-_080F8C0C: .4byte 0x02021C68
+_080F8C0C: .4byte gStringVar3
 _080F8C10: .4byte gContestMons + 0xD
 	thumb_func_end BufferContestWinnerTrainerName
 
@@ -5578,7 +5578,7 @@ _080F8C36:
 	bx r0
 	.align 2, 0
 _080F8C48: .4byte gContestFinalStandings
-_080F8C4C: .4byte 0x02021C40
+_080F8C4C: .4byte gStringVar1
 _080F8C50: .4byte gContestMons + 0x2
 	thumb_func_end BufferContestWinnerMonName
 

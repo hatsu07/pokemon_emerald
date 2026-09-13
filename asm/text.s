@@ -2707,7 +2707,7 @@ _080057F8:
 	movs r0, #3
 	b _08005822
 	.align 2, 0
-_08005818: .4byte 0x02022C90
+_08005818: .4byte gBattleTypeFlags
 _0800581C: .4byte 0x030030B4
 _08005820:
 	ldrb r0, [r6, #0x1d]
@@ -3498,12 +3498,12 @@ _08005E5A:
 	ldr r5, _08005E60
 	b .LGetStringWidth_Case0
 	.align 2, 0
-_08005E60: .4byte 0x02021C40
+_08005E60: .4byte gStringVar1
 _08005E64:
 	ldr r5, _08005E68
 	b .LGetStringWidth_Case0
 	.align 2, 0
-_08005E68: .4byte 0x02021C54
+_08005E68: .4byte gStringVar2
 _08005E6C:
 	ldr r5, _08005E80
 .LGetStringWidth_Case0:
@@ -3515,7 +3515,7 @@ _08005E6C:
 	adds r5, r0, #0
 	b _08005E90
 	.align 2, 0
-_08005E80: .4byte 0x02021C68
+_08005E80: .4byte gStringVar3
 _08005E84:
 	ldrb r0, [r5]
 	bl _call_via_r6

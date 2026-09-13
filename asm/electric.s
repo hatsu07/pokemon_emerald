@@ -1052,7 +1052,7 @@ _0810B20C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810B21C: .4byte 0x020205AC
+_0810B21C: .4byte gSprites
 _0810B220: .4byte 0x000003FF
 _0810B224: .4byte 0xFFFFFC00
 _0810B228: .4byte 0x03005B60
@@ -1160,7 +1160,7 @@ AnimThunderWave: @ 0x0810B27C
 	.align 2, 0
 _0810B2E4: .4byte gBattleAnimArgs
 _0810B2E8: .4byte gElectricOrbsData
-_0810B2EC: .4byte 0x020205AC
+_0810B2EC: .4byte gSprites
 _0810B2F0: .4byte 0x000003FF
 _0810B2F4: .4byte 0xFFFFFC00
 _0810B2F8: .4byte gAnimVisualTaskCount
@@ -1390,7 +1390,7 @@ _0810B4A2:
 	.align 2, 0
 _0810B4B0: .4byte 0x03005B60
 _0810B4B4: .4byte gElectricChargingParticlesSpriteTemplate
-_0810B4B8: .4byte 0x020205AC
+_0810B4B8: .4byte gSprites
 _0810B4BC: .4byte sElectricChargingParticleCoordOffsets
 _0810B4C0: .4byte AnimElectricChargingParticles
 _0810B4C4: .4byte RunStoredCallbackWhenAnimEnds
@@ -1641,7 +1641,7 @@ _0810B6A0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810B6A8: .4byte 0x020205AC
+_0810B6A8: .4byte gSprites
 	thumb_func_end AnimVoltTackleOrbSlide_Step
 
 	thumb_func_start AnimTask_VoltTackleAttackerReappear
@@ -1717,7 +1717,7 @@ _0810B722:
 	b _0810B7E2
 	.align 2, 0
 _0810B738: .4byte 0x0000FFFE
-_0810B73C: .4byte 0x020205AC
+_0810B73C: .4byte gSprites
 _0810B740:
 	ldrh r0, [r5, #0xa]
 	adds r0, #1
@@ -1764,7 +1764,7 @@ _0810B740:
 	strh r2, [r0, #0x24]
 	b _0810B810
 	.align 2, 0
-_0810B798: .4byte 0x020205AC
+_0810B798: .4byte gSprites
 _0810B79C:
 	ldrh r0, [r5, #0xa]
 	adds r0, #1
@@ -1807,7 +1807,7 @@ _0810B7E2:
 	strh r0, [r5, #8]
 	b _0810B810
 	.align 2, 0
-_0810B7EC: .4byte 0x020205AC
+_0810B7EC: .4byte gSprites
 _0810B7F0:
 	ldr r2, _0810B818
 	movs r0, #0x26
@@ -1829,7 +1829,7 @@ _0810B810:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810B818: .4byte 0x020205AC
+_0810B818: .4byte gSprites
 	thumb_func_end AnimTask_VoltTackleAttackerReappear
 
 	thumb_func_start AnimTask_VoltTackleBolt
@@ -2114,7 +2114,7 @@ _0810BA2C:
 	b _0810BA3A
 	.align 2, 0
 _0810BA30: .4byte gVoltTackleBoltSpriteTemplate
-_0810BA34: .4byte 0x020205AC
+_0810BA34: .4byte gSprites
 _0810BA38:
 	movs r0, #0
 _0810BA3A:
@@ -2526,7 +2526,7 @@ _0810BD34:
 	b _0810BD64
 	.align 2, 0
 _0810BD48: .4byte gShockWaveProgressingBoltSpriteTemplate
-_0810BD4C: .4byte 0x020205AC
+_0810BD4C: .4byte gSprites
 _0810BD50: .4byte 0x000003FF
 _0810BD54: .4byte 0xFFFFFC00
 _0810BD58:
@@ -2727,7 +2727,7 @@ _0810BEA8:
 	b _0810BECE
 	.align 2, 0
 _0810BEC0: .4byte gLightningSpriteTemplate
-_0810BEC4: .4byte 0x020205AC
+_0810BEC4: .4byte gSprites
 _0810BEC8: .4byte AnimShockWaveLightningSprite_Step + 1
 _0810BECC:
 	movs r0, #1

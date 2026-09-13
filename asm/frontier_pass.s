@@ -1704,7 +1704,7 @@ _080C57A4: .4byte gFrontierPassTextColors
 _080C57A8: .4byte gText_SymbolsEarned
 _080C57AC: .4byte gText_BattleRecord
 _080C57B0: .4byte gText_FrontierPassBattlePointsLabel
-_080C57B4: .4byte 0x02021C7C
+_080C57B4: .4byte gStringVar4
 _080C57B8: .4byte sPassData
 	thumb_func_end ShowAndPrintWindows
 
@@ -2350,7 +2350,7 @@ _080C5CC8: .4byte gFrontierPassCursorSpriteSheets
 _080C5CCC: .4byte gFrontierPassCursorSpriteTemplate
 _080C5CD0: .4byte sPassData
 _080C5CD4: .4byte sPassGfx
-_080C5CD8: .4byte 0x020205AC
+_080C5CD8: .4byte gSprites
 _080C5CDC: .4byte gFrontierPassMedalSpriteTemplate
 _080C5CE0: .4byte 0x0000FFFF
 _080C5CE4: .4byte gFrontierPassAreasLayout
@@ -3155,7 +3155,7 @@ _080C6368: .4byte gFrontierPassSpritePalettes
 _080C636C: .4byte gFrontierPassCursorSpriteSheets
 _080C6370: .4byte gFrontierPassCursorSpriteTemplate
 _080C6374: .4byte sMapData
-_080C6378: .4byte 0x020205AC
+_080C6378: .4byte gSprites
 _080C637C: .4byte gFrontierPassMapLandmarks
 _080C6380: .4byte 0x03005AEC
 _080C6384:
@@ -3283,7 +3283,7 @@ _080C6466:
 	bx r0
 	.align 2, 0
 _080C6474: .4byte sMapData
-_080C6478: .4byte 0x020205AC
+_080C6478: .4byte gSprites
 _080C647C: .4byte 0x03005AF0
 	thumb_func_end InitFrontierMapSprites
 

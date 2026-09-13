@@ -52,7 +52,7 @@ _080A5560: .4byte .LGetBattlerSpriteCoord_JumpTable
 	b _080A5678
 	.align 2, 0
 _080A5598: .4byte sBattlerCoords
-_080A559C: .4byte 0x02022C90
+_080A559C: .4byte gBattleTypeFlags
 .LGetBattlerSpriteCoord_Case1:
 	ldr r4, _080A55C0
 	adds r0, r5, #0
@@ -70,7 +70,7 @@ _080A559C: .4byte 0x02022C90
 	b _080A5678
 	.align 2, 0
 _080A55C0: .4byte sBattlerCoords
-_080A55C4: .4byte 0x02022C90
+_080A55C4: .4byte gBattleTypeFlags
 .LGetBattlerSpriteCoord_Case3_4:
 	bl IsContest
 	lsls r0, r0, #0x18
@@ -549,7 +549,7 @@ _080A5964:
 	bx r1
 	.align 2, 0
 _080A596C: .4byte sBattlerCoords
-_080A5970: .4byte 0x02022C90
+_080A5970: .4byte gBattleTypeFlags
 	thumb_func_end GetBattlerSpriteFinal_Y
 
 	thumb_func_start GetBattlerSpriteCoord2

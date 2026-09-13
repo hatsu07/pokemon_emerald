@@ -200,7 +200,7 @@ _081A4FBE:
 	.align 2, 0
 _081A4FF0: .4byte 0x00003F3F
 _081A4FF4: .4byte gBattleArenaJudgmentIconSpriteTemplate
-_081A4FF8: .4byte 0x020205AC
+_081A4FF8: .4byte gSprites
 .LBattleArena_ShowJudgmentWindow_Case4:
 	ldr r0, _081A5018
 	bl PlaySE
@@ -512,7 +512,7 @@ _081A524E:
 	bx r0
 	.align 2, 0
 _081A5280: .4byte gBattleArenaJudgmentIconSpriteTemplate
-_081A5284: .4byte 0x020205AC
+_081A5284: .4byte gSprites
 	thumb_func_end ShowJudgmentSprite
 
 	thumb_func_start SpriteCb_JudgmentIcon
@@ -1201,7 +1201,7 @@ GiveArenaRewardItem: @ 0x081A5778
 	.align 2, 0
 _081A57B0: .4byte 0x03005AF0
 _081A57B4: .4byte 0x00000DD8
-_081A57B8: .4byte 0x02021C40
+_081A57B8: .4byte gStringVar1
 _081A57BC: .4byte gSpecialVar_Result
 _081A57C0:
 	ldr r1, _081A57CC
@@ -1225,7 +1225,7 @@ BufferArenaOpponentName: @ 0x081A57D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A57E0: .4byte 0x02021C40
+_081A57E0: .4byte gStringVar1
 _081A57E4: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferArenaOpponentName
 

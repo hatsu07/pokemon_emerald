@@ -241,7 +241,7 @@ HandleIntroSlide: @ 0x08118A24
 	ldr r0, _08118A54
 	b _08118AA8
 	.align 2, 0
-_08118A48: .4byte 0x02022C90
+_08118A48: .4byte gBattleTypeFlags
 _08118A4C: .4byte gPartnerTrainerId
 _08118A50: .4byte 0x00000C03
 _08118A54: .4byte BattleIntroSlidePartner
@@ -408,7 +408,7 @@ _08118B7C: .4byte .LBattleIntroSlide1_JumpTable
 	movs r1, #0x10
 	b _08118BBA
 	.align 2, 0
-_08118BAC: .4byte 0x02022C90
+_08118BAC: .4byte gBattleTypeFlags
 _08118BB0:
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -776,7 +776,7 @@ _08118E54: .4byte .LBattleIntroSlide2_JumpTable
 	b _08118E94
 	.align 2, 0
 _08118E88: .4byte 0x03005B60
-_08118E8C: .4byte 0x02022C90
+_08118E8C: .4byte gBattleTypeFlags
 _08118E90:
 	movs r0, #1
 	strh r0, [r2, #0xc]
@@ -1096,7 +1096,7 @@ _081190D0: .4byte .LBattleIntroSlide3_JumpTable
 _08119120: .4byte 0x00001842
 _08119124: .4byte 0x00000808
 _08119128: .4byte 0x03005B60
-_0811912C: .4byte 0x02022C90
+_0811912C: .4byte gBattleTypeFlags
 _08119130: .4byte 0x02000002
 _08119134:
 	movs r0, #1
@@ -1512,7 +1512,7 @@ _081193F8:
 	bl SetGpuReg
 	b _081195AA
 	.align 2, 0
-_08119478: .4byte 0x020205AC
+_08119478: .4byte gSprites
 _0811947C: .4byte gBattleStruct
 _08119480: .4byte SpriteCB_VsLetterInit
 _08119484: .4byte 0x00003F06

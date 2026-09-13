@@ -161,7 +161,7 @@ DisplayCannotUseItemMessage: @ 0x080FD9B8
 	bl DisplayItemMessage
 	b _080FDA12
 	.align 2, 0
-_080FD9EC: .4byte 0x02021C7C
+_080FD9EC: .4byte gStringVar4
 _080FD9F0: .4byte BagMenu_InitListsMenu
 _080FD9F4:
 	ldr r1, _080FDA00
@@ -1620,8 +1620,8 @@ ItemUseOutOfBattle_CoinCase: @ 0x080FE488
 	bl DisplayItemMessage
 	b _080FE4EE
 	.align 2, 0
-_080FE4D0: .4byte 0x02021C40
-_080FE4D4: .4byte 0x02021C7C
+_080FE4D0: .4byte gStringVar1
+_080FE4D4: .4byte gStringVar4
 _080FE4D8: .4byte sText_CoinCase
 _080FE4DC: .4byte 0x03005B60
 _080FE4E0: .4byte BagMenu_InitListsMenu
@@ -1670,8 +1670,8 @@ ItemUseOutOfBattle_PowderJar: @ 0x080FE4F8
 	bl DisplayItemMessage
 	b _080FE55A
 	.align 2, 0
-_080FE53C: .4byte 0x02021C40
-_080FE540: .4byte 0x02021C7C
+_080FE53C: .4byte gStringVar1
+_080FE540: .4byte gStringVar4
 _080FE544: .4byte sText_PowderQty
 _080FE548: .4byte 0x03005B60
 _080FE54C: .4byte BagMenu_InitListsMenu
@@ -2078,10 +2078,10 @@ _080FE852:
 	bx r0
 	.align 2, 0
 _080FE858: .4byte 0x03002360
-_080FE85C: .4byte 0x02021C40
+_080FE85C: .4byte gStringVar1
 _080FE860: .4byte gSpecialVar_ItemId
 _080FE864: .4byte gMoveNames
-_080FE868: .4byte 0x02021C7C
+_080FE868: .4byte gStringVar4
 _080FE86C: .4byte sText_TMHMContainedVar1
 _080FE870: .4byte UseTMHMYesNo
 	thumb_func_end Task_ShowTMHMContainedMessage
@@ -2146,8 +2146,8 @@ RemoveUsedItem: @ 0x080FE8A8
 	b _080FE904
 	.align 2, 0
 _080FE8EC: .4byte gSpecialVar_ItemId
-_080FE8F0: .4byte 0x02021C54
-_080FE8F4: .4byte 0x02021C7C
+_080FE8F0: .4byte gStringVar2
+_080FE8F4: .4byte gStringVar4
 _080FE8F8: .4byte gText_PlayerUsedVar2
 _080FE8FC:
 	bl UpdatePyramidBagList
@@ -2278,7 +2278,7 @@ Task_UseRepel: @ 0x080FE9B4
 	.align 2, 0
 _080FE9F8: .4byte 0x00004021
 _080FE9FC: .4byte gSpecialVar_ItemId
-_080FEA00: .4byte 0x02021C7C
+_080FEA00: .4byte gStringVar4
 _080FEA04: .4byte BagMenu_InitListsMenu
 _080FEA08:
 	ldr r1, _080FEA18
@@ -2290,7 +2290,7 @@ _080FEA12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEA18: .4byte 0x02021C7C
+_080FEA18: .4byte gStringVar4
 _080FEA1C: .4byte Task_CloseBattlePyramidBagMessage
 	thumb_func_end Task_UseRepel
 
@@ -2326,7 +2326,7 @@ Task_UsedBlackWhiteFlute: @ 0x080FEA20
 	b _080FEA76
 	.align 2, 0
 _080FEA60: .4byte 0x03005B60
-_080FEA64: .4byte 0x02021C7C
+_080FEA64: .4byte gStringVar4
 _080FEA68: .4byte BagMenu_InitListsMenu
 _080FEA6C:
 	ldr r1, _080FEA7C
@@ -2338,7 +2338,7 @@ _080FEA76:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEA7C: .4byte 0x02021C7C
+_080FEA7C: .4byte gStringVar4
 _080FEA80: .4byte Task_CloseBattlePyramidBagMessage
 	thumb_func_end Task_UsedBlackWhiteFlute
 
@@ -2364,10 +2364,10 @@ ItemUseOutOfBattle_BlackWhiteFlute: @ 0x080FEA84
 	b _080FEADC
 	.align 2, 0
 _080FEAB0: .4byte gSpecialVar_ItemId
-_080FEAB4: .4byte 0x02021C54
+_080FEAB4: .4byte gStringVar2
 _080FEAB8: .4byte 0x000008AD
 _080FEABC: .4byte 0x000008AE
-_080FEAC0: .4byte 0x02021C7C
+_080FEAC0: .4byte gStringVar4
 _080FEAC4: .4byte sText_UsedVar2WildLured
 _080FEAC8:
 	ldr r0, _080FEAF4
@@ -2393,7 +2393,7 @@ _080FEADC:
 	.align 2, 0
 _080FEAF4: .4byte 0x000008AE
 _080FEAF8: .4byte 0x000008AD
-_080FEAFC: .4byte 0x02021C7C
+_080FEAFC: .4byte gStringVar4
 _080FEB00: .4byte sText_UsedVar2WildRepelled
 _080FEB04: .4byte 0x03005B60
 _080FEB08: .4byte Task_UsedBlackWhiteFlute
@@ -2438,7 +2438,7 @@ re_escape_rope: @ 0x080FEB28
 	bx r0
 	.align 2, 0
 _080FEB58: .4byte 0x03005B60
-_080FEB5C: .4byte 0x02021C7C
+_080FEB5C: .4byte gStringVar4
 _080FEB60: .4byte Task_UseDigEscapeRopeOnField
 	thumb_func_end re_escape_rope
 
@@ -2830,8 +2830,8 @@ ItemUseInBattle_Escape: @ 0x080FEE34
 	bl DisplayItemMessage
 	b _080FEE96
 	.align 2, 0
-_080FEE64: .4byte 0x02022C90
-_080FEE68: .4byte 0x02021C7C
+_080FEE64: .4byte gBattleTypeFlags
+_080FEE68: .4byte gStringVar4
 _080FEE6C: .4byte Task_FadeAndCloseBagMenu
 _080FEE70:
 	ldr r1, _080FEE7C
@@ -2840,7 +2840,7 @@ _080FEE70:
 	bl DisplayItemMessageInBattlePyramid
 	b _080FEE96
 	.align 2, 0
-_080FEE7C: .4byte 0x02021C7C
+_080FEE7C: .4byte gStringVar4
 _080FEE80: .4byte CloseBattlePyramidBag
 _080FEE84:
 	ldr r0, _080FEE9C

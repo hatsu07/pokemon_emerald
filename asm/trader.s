@@ -324,7 +324,7 @@ _08133C70:
 	bx r0
 	.align 2, 0
 _08133C78: .4byte gSpecialVar_0x8005
-_08133C7C: .4byte 0x02021C40
+_08133C7C: .4byte gStringVar1
 	thumb_func_end Task_HandleGetDecorationMenuInput
 
 	thumb_func_start ScrSpecial_GetTraderTradedFlag
@@ -426,7 +426,7 @@ _08133D2C: .4byte gSpecialVar_Result
 _08133D30: .4byte gDecorations
 _08133D34: .4byte gSpecialVar_0x8004
 _08133D38: .4byte gSpecialVar_0x8006
-_08133D3C: .4byte 0x02021C54
+_08133D3C: .4byte gStringVar2
 	thumb_func_end IsDecorationCategoryFull
 
 	thumb_func_start CreateAvailableDecorationsMenu
@@ -480,10 +480,10 @@ DecorationItemsMenuAction_Trade: @ 0x08133D54
 _08133D9C: .4byte gSpecialVar_0x8006
 _08133DA0: .4byte gCurDecorationIndex
 _08133DA4: .4byte gCurDecorationItems
-_08133DA8: .4byte 0x02021C68
+_08133DA8: .4byte gStringVar3
 _08133DAC: .4byte gSpecialVar_0x8004
 _08133DB0: .4byte gDecorationNameFields
-_08133DB4: .4byte 0x02021C54
+_08133DB4: .4byte gStringVar2
 _08133DB8:
 	ldr r1, _08133DD0
 	ldr r2, _08133DD4

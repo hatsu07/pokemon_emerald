@@ -175,7 +175,7 @@ _080E7380:
 	str r3, [sp, #0x40]
 	b _080E74EC
 	.align 2, 0
-_080E73BC: .4byte 0x020226A0
+_080E73BC: .4byte gLinkPlayers
 _080E73C0:
 	ldr r1, [sp, #0x30]
 	mov r0, r8
@@ -213,7 +213,7 @@ _080E73E4:
 	movs r2, #1
 	b _080E7418
 	.align 2, 0
-_080E7408: .4byte 0x020226A0
+_080E7408: .4byte gLinkPlayers
 _080E740C:
 	adds r0, r5, #0
 	adds r0, #0x37
@@ -698,8 +698,8 @@ ReceiveGiftItem: @ 0x080E7750
 	b _080E77D4
 	.align 2, 0
 _080E77B8: .4byte 0x00004001
-_080E77BC: .4byte 0x02021C40
-_080E77C0: .4byte 0x020226A8
+_080E77BC: .4byte gStringVar1
+_080E77C0: .4byte gLinkPlayers_Player0Name
 _080E77C4: .4byte 0x00000113
 _080E77C8: .4byte 0x000008B3
 _080E77CC:
@@ -2965,7 +2965,7 @@ PrintSoundNumber: @ 0x080E8928
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E8974: .4byte 0x02021C40
+_080E8974: .4byte gStringVar1
 	thumb_func_end PrintSoundNumber
 
 	thumb_func_start PrintPaddedString

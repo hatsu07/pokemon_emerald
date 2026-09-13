@@ -557,7 +557,7 @@ _08020D3A:
 	beq _08020D62
 	b _08020D6E
 	.align 2, 0
-_08020D54: .4byte 0x020226A8
+_08020D54: .4byte gLinkPlayers_Player0Name
 _08020D58: .4byte 0x03005AF0
 _08020D5C:
 	cmp r0, #2
@@ -1239,7 +1239,7 @@ _08021314:
 	.align 2, 0
 _08021324: .4byte sBerryCrushPlayerBerrySpriteTags
 _08021328: .4byte gBerryCrushData_082C7BF8
-_0802132C: .4byte 0x020205AC
+_0802132C: .4byte gSprites
 _08021330: .4byte 0x0000FFF0
 _08021334: .4byte 0xFFFF8000
 	thumb_func_end CreateBerrySprites
@@ -1950,7 +1950,7 @@ _080217F4:
 	mov sb, r0
 	b _08021A0A
 	.align 2, 0
-_08021880: .4byte 0x02021C40
+_08021880: .4byte gStringVar1
 _08021884: .4byte sBerryCrushResultsTexts
 _08021888: .4byte gBerryCrushData_082C5EF0
 _0802188C:
@@ -2068,12 +2068,12 @@ _08021916:
 	bl AddTextPrinterParameterized3
 	b _08021A0A
 	.align 2, 0
-_08021974: .4byte 0x02021C40
+_08021974: .4byte gStringVar1
 _08021978: .4byte sBerryCrushPressingSpeedConversionTable
 _0802197C: .4byte 0x000F4240
-_08021980: .4byte 0x02021C54
+_08021980: .4byte gStringVar2
 _08021984: .4byte sBerryCrushResultsTexts
-_08021988: .4byte 0x02021C7C
+_08021988: .4byte gStringVar4
 _0802198C: .4byte gBerryCrushData_082C5EF0
 _08021990:
 	str r7, [sp, #0x1c]
@@ -2146,11 +2146,11 @@ _08021A0A:
 	b _08021A44
 	.align 2, 0
 _08021A20: .4byte gBerries
-_08021A24: .4byte 0x02021C40
+_08021A24: .4byte gStringVar1
 _08021A28: .4byte sBerryCrushResultsTexts
-_08021A2C: .4byte 0x02021C7C
+_08021A2C: .4byte gStringVar4
 _08021A30: .4byte gBerryCrushData_082C5EF0
-_08021A34: .4byte 0x02021C68
+_08021A34: .4byte gStringVar3
 _08021A38: .4byte gText_BerryCrushFirstPlaceHighlightedPrefix
 _08021A3C:
 	ldr r0, _08021AAC
@@ -2207,9 +2207,9 @@ _08021A9A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08021AAC: .4byte 0x02021C68
+_08021AAC: .4byte gStringVar3
 _08021AB0: .4byte gText_BerryCrushFirstPlacePrefix
-_08021AB4: .4byte 0x02021C7C
+_08021AB4: .4byte gStringVar4
 _08021AB8: .4byte gBerryCrushData_082C5EF0
 	thumb_func_end PrintResultsText
 
@@ -2482,9 +2482,9 @@ _08021C80:
 _08021CF4: .4byte gBerryCrushData_082C5EF0
 _08021CF8: .4byte gText_TimeColonNoLeadingSpaces
 _08021CFC: .4byte gText_SpaceSecNoLeadingSpaces
-_08021D00: .4byte 0x02021C40
-_08021D04: .4byte 0x02021C54
-_08021D08: .4byte 0x02021C7C
+_08021D00: .4byte gStringVar1
+_08021D04: .4byte gStringVar2
+_08021D08: .4byte gStringVar4
 _08021D0C: .4byte gText_BerryCrushResultValuePair
 _08021D10: .4byte gText_SpaceMinNoLeadingSpace
 _08021D14: .4byte gBerryCrushData_085CCA04
@@ -2569,8 +2569,8 @@ _08021D4A:
 	.align 2, 0
 _08021DC8: .4byte gBerryCrushData_082C5EF0
 _08021DCC: .4byte gText_SilkinessNoLeadingSpaces
-_08021DD0: .4byte 0x02021C40
-_08021DD4: .4byte 0x02021C7C
+_08021DD0: .4byte gStringVar1
+_08021DD4: .4byte gStringVar4
 _08021DD8: .4byte gText_Var1PercentNoLeadingSpace
 	thumb_func_end PrintCrushingResults
 
@@ -3052,14 +3052,14 @@ _08022136:
 _080221B0: .4byte gText_BerryCrush2
 _080221B4: .4byte gBerryCrushData_082C5EF9
 _080221B8: .4byte gText_PressingSpeedRankingsNoLeadingSpaces
-_080221BC: .4byte 0x02021C40
-_080221C0: .4byte 0x02021C7C
+_080221BC: .4byte gStringVar1
+_080221C0: .4byte gStringVar4
 _080221C4: .4byte gText_Var1PlayersNoLeadingSpaces
 _080221C8: .4byte gBerryCrushData_082C5EF0
 _080221CC: .4byte gText_TimesPerSecBody
 _080221D0: .4byte sBerryCrushPressingSpeedConversionTable
 _080221D4: .4byte 0x000F4240
-_080221D8: .4byte 0x02021C54
+_080221D8: .4byte gStringVar2
 _080221DC: .4byte gText_BerryCrushRankingValuePair
 _080221E0:
 	ldr r0, _080221F0
@@ -3667,7 +3667,7 @@ _0802269C: .4byte gSpriteCoordOffsetY
 _080226A0: .4byte sBerryCrushSpriteSheets
 _080226A4: .4byte gBerryCrushData_082C7AA8
 _080226A8: .4byte gBerryCrushData_082C7B98
-_080226AC: .4byte 0x020205AC
+_080226AC: .4byte gSprites
 _080226B0: .4byte gBerryCrushData_082C7BB0
 _080226B4: .4byte sBerryCrushSparkleCoords
 _080226B8: .4byte gBerryCrushData_082C7BC8
@@ -4235,7 +4235,7 @@ _08022AA6:
 	bl AddTextPrinterParameterized2
 	b _08022B16
 	.align 2, 0
-_08022AEC: .4byte 0x02021C7C
+_08022AEC: .4byte gStringVar4
 _08022AF0: .4byte sBerryCrushMessages
 _08022AF4:
 	ldr r1, _08022B20
@@ -4599,7 +4599,7 @@ _08022D8A:
 	b _08022DCC
 	.align 2, 0
 _08022DA4: .4byte sBerryCrushReceivedPlayerBitmasks
-_08022DA8: .4byte 0x0202207C
+_08022DA8: .4byte gBlockRecvBuffer
 _08022DAC: .4byte gBerryCrush_BerryData
 .LCmd_WaitForOthersToPickBerries_Case5:
 	movs r0, #0
@@ -6229,7 +6229,7 @@ _080239F0:
 	strh r4, [r5, #0x10]
 	b _08023A34
 	.align 2, 0
-_08023A2C: .4byte 0x02021C40
+_08023A2C: .4byte gStringVar1
 _08023A30:
 	ldrb r0, [r5, #0xc]
 	adds r0, #1
@@ -6374,7 +6374,7 @@ _08023B2C:
 	b _08023DFC
 	.align 2, 0
 _08023B44: .4byte sBerryCrushReceivedPlayerBitmasks
-_08023B48: .4byte 0x0202207C
+_08023B48: .4byte gBlockRecvBuffer
 _08023B4C:
 	movs r0, #6
 	mov r1, r8
@@ -6700,7 +6700,7 @@ _08023D82:
 	strh r0, [r5, #0x10]
 	b _08023DF4
 	.align 2, 0
-_08023DD0: .4byte 0x0202207C
+_08023DD0: .4byte gBlockRecvBuffer
 .LCmd_TabulateResults_Case7:
 	bl SaveResults
 	movs r0, #0x12
@@ -6837,8 +6837,8 @@ _08023E90: .4byte 0x03002360
 	strb r4, [r5, #0xc]
 	b _08023EF2
 	.align 2, 0
-_08023EE4: .4byte 0x02021C40
-_08023EE8: .4byte 0x02021C54
+_08023EE4: .4byte gStringVar1
+_08023EE8: .4byte gStringVar2
 _08023EEC:
 	ldrb r0, [r5, #0xc]
 	adds r0, #1
@@ -7152,7 +7152,7 @@ _0802413C:
 	b _08024162
 	.align 2, 0
 _08024150: .4byte sBerryCrushReceivedPlayerBitmasks
-_08024154: .4byte 0x0202207C
+_08024154: .4byte gBlockRecvBuffer
 _08024158:
 	movs r0, #0x16
 	movs r1, #1

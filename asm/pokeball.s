@@ -167,7 +167,7 @@ _08074ECA:
 _08074F38: .4byte gBattlerPartyIndexes
 _08074F3C: .4byte gPlayerParty
 _08074F40: .4byte gBallSpriteTemplates
-_08074F44: .4byte 0x020205AC
+_08074F44: .4byte gSprites
 _08074F48: .4byte gBattlerTarget
 _08074F4C: .4byte SpriteCB_PlayerMonSendOut_1
 _08074F50:
@@ -221,7 +221,7 @@ _08074F9A:
 	b _0807500A
 	.align 2, 0
 _08074FB8: .4byte gBattlerTarget
-_08074FBC: .4byte 0x020205AC
+_08074FBC: .4byte gSprites
 _08074FC0:
 	movs r0, #0x22
 	strh r0, [r4, #0x2e]
@@ -419,7 +419,7 @@ _08075142:
 	.align 2, 0
 _08075148: .4byte SpriteCB_BallThrow_ShrinkMon
 _0807514C: .4byte gBattlerSpriteIds
-_08075150: .4byte 0x020205AC
+_08075150: .4byte gSprites
 	thumb_func_end SpriteCB_BallThrow_StartShrinkMon
 
 	thumb_func_start SpriteCB_BallThrow_ShrinkMon
@@ -474,7 +474,7 @@ _0807516C:
 	str r0, [r4, #0x1c]
 	b _080751E4
 	.align 2, 0
-_080751B8: .4byte 0x020205AC
+_080751B8: .4byte gSprites
 _080751BC: .4byte gBattlerSpriteIds
 _080751C0: .4byte SpriteCB_BallThrow_Close
 _080751C4:
@@ -973,7 +973,7 @@ _080755A6:
 	strh r1, [r0, #0x26]
 	b _0807570C
 	.align 2, 0
-_080755B8: .4byte 0x020205AC
+_080755B8: .4byte gSprites
 .LTask_PlayCryWhenReleasedFromBall_Case1:
 	adds r0, r3, #0
 	bl ShouldPlayNormalMonCry
@@ -1289,7 +1289,7 @@ _08075808:
 _08075840: .4byte gBattlerPartyIndexes
 _08075844: .4byte gPlayerParty
 _08075848: .4byte gBattleSpritesDataPtr
-_0807584C: .4byte 0x02022C90
+_0807584C: .4byte gBattleTypeFlags
 _08075850: .4byte 0x030074D0
 _08075854:
 	ldr r0, _0807587C
@@ -1413,7 +1413,7 @@ _08075940: .4byte gBattleSpritesDataPtr
 _08075944: .4byte Task_PlayCryWhenReleasedFromBall
 _08075948: .4byte 0x03005B60
 _0807594C: .4byte gBattlerSpriteIds
-_08075950: .4byte 0x020205AC
+_08075950: .4byte gSprites
 _08075954: .4byte SpriteCB_OpponentMonFromBall
 _08075958:
 	movs r1, #0x3a
@@ -1462,7 +1462,7 @@ _0807596E:
 	.align 2, 0
 _080759B0: .4byte SpriteCB_PlayerMonFromBall
 _080759B4: .4byte gBattlerSpriteIds
-_080759B8: .4byte 0x020205AC
+_080759B8: .4byte gSprites
 	thumb_func_end SpriteCB_ReleaseMonFromBall
 
 	thumb_func_start SpriteCB_BallThrow_StartCaptureMon
@@ -1537,7 +1537,7 @@ _08075A1E:
 	movs r7, #1
 	b _08075A64
 	.align 2, 0
-_08075A40: .4byte 0x020205AC
+_08075A40: .4byte gSprites
 _08075A44: .4byte gBattlerSpriteIds
 _08075A48:
 	ldr r2, _08075AEC
@@ -1626,7 +1626,7 @@ _08075AE6:
 	bx r0
 	.align 2, 0
 _08075AEC: .4byte 0xFFFFFEE0
-_08075AF0: .4byte 0x020205AC
+_08075AF0: .4byte gSprites
 _08075AF4: .4byte gBattlerSpriteIds
 _08075AF8: .4byte gDoingBattleAnim
 _08075AFC: .4byte gBattleSpritesDataPtr
@@ -1713,7 +1713,7 @@ _08075B9E:
 	bx r0
 	.align 2, 0
 _08075BA4: .4byte 0x0000013B
-_08075BA8: .4byte 0x020205AC
+_08075BA8: .4byte gSprites
 _08075BAC: .4byte gBattlerSpriteIds
 _08075BB0: .4byte 0x03002360
 _08075BB4: .4byte 0x00000439
@@ -2161,7 +2161,7 @@ CreatePokeballSpriteToReleaseMon: @ 0x08075E40
 _08075F18: .4byte gBallSpriteSheets
 _08075F1C: .4byte gBallSpritePalettes
 _08075F20: .4byte gBallSpriteTemplates
-_08075F24: .4byte 0x020205AC
+_08075F24: .4byte gSprites
 _08075F28: .4byte SpriteCB_PokeballReleaseMon
 	thumb_func_end CreatePokeballSpriteToReleaseMon
 
@@ -2248,7 +2248,7 @@ _08075F68:
 	b _08075FDC
 	.align 2, 0
 _08075FD0: .4byte SpriteCB_ReleasedMonFlyOut
-_08075FD4: .4byte 0x020205AC
+_08075FD4: .4byte gSprites
 _08075FD8:
 	subs r0, r1, #1
 	strh r0, [r6, #0x30]
@@ -2365,7 +2365,7 @@ _08076098:
 	strh r0, [r5, #0x26]
 	b _080760C2
 	.align 2, 0
-_080760AC: .4byte 0x020205AC
+_080760AC: .4byte gSprites
 _080760B0: .4byte gSineTable
 _080760B4:
 	ldrh r0, [r4, #0x38]
@@ -2406,7 +2406,7 @@ _080760C2:
 	bl DoMonFrontSpriteAnimation
 	b _08076110
 	.align 2, 0
-_08076100: .4byte 0x020205AC
+_08076100: .4byte gSprites
 _08076104:
 	ldrh r1, [r2, #0x3c]
 	adds r0, r2, #0
@@ -2511,7 +2511,7 @@ CreateTradePokeballSprite: @ 0x08076124
 _080761C8: .4byte gBallSpriteSheets
 _080761CC: .4byte gBallSpritePalettes
 _080761D0: .4byte gBallSpriteTemplates
-_080761D4: .4byte 0x020205AC
+_080761D4: .4byte gSprites
 _080761D8: .4byte SpriteCB_TradePokeball
 	thumb_func_end CreateTradePokeballSprite
 
@@ -2588,7 +2588,7 @@ _08076218:
 	b _08076278
 	.align 2, 0
 _0807626C: .4byte SpriteCB_TradePokeballSendOff
-_08076270: .4byte 0x020205AC
+_08076270: .4byte gSprites
 _08076274:
 	subs r0, r1, #1
 	strh r0, [r4, #0x30]
@@ -2644,7 +2644,7 @@ _0807629C:
 	str r0, [r5, #0x1c]
 	b _080762F0
 	.align 2, 0
-_080762D8: .4byte 0x020205AC
+_080762D8: .4byte gSprites
 _080762DC: .4byte SpriteCB_TradePokeballEnd
 _080762E0:
 	ldrh r0, [r4, #0x30]
@@ -2756,7 +2756,7 @@ _08076398:
 	bx r0
 	.align 2, 0
 _080763A0: .4byte 0x03005AD0
-_080763A4: .4byte 0x020205AC
+_080763A4: .4byte gSprites
 _080763A8: .4byte SpriteCB_HealthboxSlideIn
 _080763AC: .4byte SpriteCB_HealthboxSlideInDelayed
 	thumb_func_end StartHealthboxSlideIn
@@ -2837,7 +2837,7 @@ DoHitAnimHealthboxEffect: @ 0x080763FC
 	bx r0
 	.align 2, 0
 _08076434: .4byte SpriteCB_HitAnimHealthoxEffect
-_08076438: .4byte 0x020205AC
+_08076438: .4byte gSprites
 _0807643C: .4byte 0x03005AD0
 	thumb_func_end DoHitAnimHealthboxEffect
 
@@ -2874,7 +2874,7 @@ _08076478:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807647C: .4byte 0x020205AC
+_0807647C: .4byte gSprites
 	thumb_func_end SpriteCB_HitAnimHealthoxEffect
 
 	thumb_func_start LoadBallGfx

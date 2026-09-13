@@ -1575,7 +1575,7 @@ _08141014: .4byte 0x03005B68
 _08141018: .4byte 0x03005B60
 _0814101C: .4byte sRoulette
 _08141020: .4byte 0x0000FFFF
-_08141024: .4byte 0x020205AC
+_08141024: .4byte gSprites
 _08141028: .4byte 0x000003FF
 _0814102C: .4byte 0xFFFFFC00
 _08141030: .4byte gRouletteData_08595D00
@@ -1839,7 +1839,7 @@ _081411F0:
 _0814121C: .4byte 0x03005B60
 _08141220: .4byte gSpriteCoordOffsetX
 _08141224: .4byte sRoulette
-_08141228: .4byte 0x020205AC
+_08141228: .4byte gSprites
 _0814122C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08141230:
 	movs r0, #1
@@ -2389,7 +2389,7 @@ Task_RollBall: @ 0x08141624
 	bx r0
 	.align 2, 0
 _08141688: .4byte sRoulette
-_0814168C: .4byte 0x020205AC
+_0814168C: .4byte gSprites
 _08141690: .4byte SpriteCB_RollBall_Start
 _08141694: .4byte 0x03005B60
 _08141698: .4byte Task_RecordBallHit
@@ -2574,7 +2574,7 @@ _081417C8:
 _081417F4: .4byte 0x03005B60
 _081417F8: .4byte gSpriteCoordOffsetX
 _081417FC: .4byte sRoulette
-_08141800: .4byte 0x020205AC
+_08141800: .4byte gSprites
 _08141804: .4byte SpriteCB_GridSquare
 _08141808:
 	ldrh r0, [r4, #0x20]
@@ -2999,10 +2999,10 @@ Task_PrintPayout: @ 0x08141AE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08141B6C: .4byte 0x02021C40
+_08141B6C: .4byte gStringVar1
 _08141B70: .4byte sRoulette
 _08141B74: .4byte 0x03005B60
-_08141B78: .4byte 0x02021C7C
+_08141B78: .4byte gStringVar4
 _08141B7C: .4byte Roulette_Text_YouveWonXCoins
 _08141B80: .4byte sRouletteTextWindowId
 _08141B84: .4byte Task_GivePayout
@@ -3076,7 +3076,7 @@ Task_EndTurn: @ 0x08141B88
 	.align 2, 0
 _08141C08: .4byte sRoulette
 _08141C0C: .4byte 0x0000FFFF
-_08141C10: .4byte 0x020205AC
+_08141C10: .4byte gSprites
 _08141C14: .4byte gRouletteData_08595D00
 _08141C18: .4byte 0x03005B60
 _08141C1C: .4byte Task_TryPrintEndTurnMsg
@@ -3195,7 +3195,7 @@ _08141C78:
 	.align 2, 0
 _08141D00: .4byte 0x03005B60
 _08141D04: .4byte sRoulette
-_08141D08: .4byte 0x020205AC
+_08141D08: .4byte gSprites
 _08141D0C: .4byte 0xFFFFFC00
 _08141D10: .4byte 0x000003FF
 _08141D14: .4byte sRouletteTextWindowId
@@ -3361,7 +3361,7 @@ _08141E0C:
 	b _08141EA0
 	.align 2, 0
 _08141E7C: .4byte 0x03005B60
-_08141E80: .4byte 0x020205AC
+_08141E80: .4byte gSprites
 _08141E84: .4byte sRoulette
 _08141E88: .4byte 0x0000270F
 _08141E8C: .4byte sRouletteTextWindowId
@@ -4104,7 +4104,7 @@ _08142444:
 	adds r0, #0x43
 	b _08142488
 	.align 2, 0
-_08142450: .4byte 0x020205AC
+_08142450: .4byte gSprites
 _08142454: .4byte sRoulette
 _08142458:
 	ldr r3, _08142464
@@ -4113,7 +4113,7 @@ _08142458:
 	adds r0, #0x44
 	b _08142488
 	.align 2, 0
-_08142464: .4byte 0x020205AC
+_08142464: .4byte gSprites
 _08142468: .4byte sRoulette
 _0814246C:
 	ldr r3, _08142478
@@ -4122,7 +4122,7 @@ _0814246C:
 	adds r0, #0x45
 	b _08142488
 	.align 2, 0
-_08142478: .4byte 0x020205AC
+_08142478: .4byte gSprites
 _0814247C: .4byte sRoulette
 _08142480:
 	ldr r3, _081424EC
@@ -4180,7 +4180,7 @@ _0814249C:
 	bl RouletteFlash_Add
 	b _0814258C
 	.align 2, 0
-_081424EC: .4byte 0x020205AC
+_081424EC: .4byte gSprites
 _081424F0: .4byte sRoulette
 _081424F4: .4byte gRouletteData_08595D00
 _081424F8:
@@ -4970,8 +4970,8 @@ _08142B28:
 _08142B30: .4byte 0x03002360
 _08142B34: .4byte sTableMinBets
 _08142B38: .4byte gSpecialVar_0x8004
-_08142B3C: .4byte 0x02021C40
-_08142B40: .4byte 0x02021C7C
+_08142B3C: .4byte gStringVar1
+_08142B40: .4byte gStringVar4
 _08142B44: .4byte Roulette_Text_PlayMinimumWagerIsX
 _08142B48: .4byte 0x03005B60
 _08142B4C: .4byte Task_ShowMinBetYesNo
@@ -5045,7 +5045,7 @@ Task_Roulette_0: @ 0x08142B50
 _08142BD8: .4byte 0x03005B60
 _08142BDC: .4byte sTableMinBets
 _08142BE0: .4byte gSpecialVar_0x8004
-_08142BE4: .4byte 0x02021C40
+_08142BE4: .4byte gStringVar1
 _08142BE8: .4byte Roulette_Text_SpecialRateTable
 _08142BEC: .4byte Task_PrintMinBet
 _08142BF0:
@@ -5078,7 +5078,7 @@ _08142BF0:
 	str r1, [r0]
 	b _08142C7A
 	.align 2, 0
-_08142C30: .4byte 0x02021C7C
+_08142C30: .4byte gStringVar4
 _08142C34: .4byte Roulette_Text_PlayMinimumWagerIsX
 _08142C38: .4byte 0x03005B60
 _08142C3C: .4byte Task_ShowMinBetYesNo
@@ -5116,7 +5116,7 @@ _08142C7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08142C88: .4byte 0x02021C7C
+_08142C88: .4byte gStringVar4
 _08142C8C: .4byte Roulette_Text_NotEnoughCoins
 _08142C90: .4byte Task_NotEnoughForMinBet
 	thumb_func_end Task_Roulette_0
@@ -5240,7 +5240,7 @@ _08142D88:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08142D90: .4byte 0x020205AC
+_08142D90: .4byte gSprites
 _08142D94: .4byte 0x01670000
 _08142D98: .4byte 0xFFFFFEB6
 	thumb_func_end CreateWheelIconSprite
@@ -5414,7 +5414,7 @@ _08142E98:
 _08142EE8: .4byte gRouletteData_0859703C
 _08142EEC: .4byte gDecompressionBuffer
 _08142EF0: .4byte gRouletteData_08597044
-_08142EF4: .4byte 0x020205AC
+_08142EF4: .4byte gSprites
 _08142EF8: .4byte gRouletteData_08597164
 _08142EFC: .4byte sRoulette
 _08142F00: .4byte gRouletteData_085970BC
@@ -5447,7 +5447,7 @@ _08142F0C:
 	bx r0
 	.align 2, 0
 _08142F34: .4byte sRoulette
-_08142F38: .4byte 0x020205AC
+_08142F38: .4byte gSprites
 	thumb_func_end DestroyGridSprites
 
 	thumb_func_start ShowHideGridIcons
@@ -5489,7 +5489,7 @@ _08142F5E:
 	bls _08142F5E
 	b _08143032
 	.align 2, 0
-_08142F84: .4byte 0x020205AC
+_08142F84: .4byte gSprites
 _08142F88: .4byte sRoulette
 _08142F8C:
 	movs r4, #0
@@ -5532,7 +5532,7 @@ _08142F9E:
 	.align 2, 0
 _08142FD4: .4byte sRoulette
 _08142FD8: .4byte sRouletteSlots
-_08142FDC: .4byte 0x020205AC
+_08142FDC: .4byte gSprites
 _08142FE0:
 	adds r0, r2, r4
 	adds r0, #0x59
@@ -5585,7 +5585,7 @@ _08143032:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08143040: .4byte 0x020205AC
+_08143040: .4byte gSprites
 _08143044: .4byte sRoulette
 	thumb_func_end ShowHideGridIcons
 
@@ -5678,7 +5678,7 @@ _08143058:
 	bx r0
 	.align 2, 0
 _081430F4: .4byte sRoulette
-_081430F8: .4byte 0x020205AC
+_081430F8: .4byte gSprites
 _081430FC: .4byte gRouletteData_085974DC
 _08143100: .4byte SpriteCB_GridSquare
 	thumb_func_end CreateGridBallSprites
@@ -5720,7 +5720,7 @@ _08143122:
 	bls _08143122
 	b _0814320E
 	.align 2, 0
-_08143148: .4byte 0x020205AC
+_08143148: .4byte gSprites
 _0814314C: .4byte sRoulette
 _08143150:
 	ldr r0, _08143190
@@ -5758,7 +5758,7 @@ _08143174:
 	b _08143204
 	.align 2, 0
 _08143190: .4byte sRoulette
-_08143194: .4byte 0x020205AC
+_08143194: .4byte gSprites
 _08143198: .4byte gRouletteData_08595D00
 _0814319C:
 	adds r5, r6, #0
@@ -5852,7 +5852,7 @@ ShowHideWinSlotCursor: @ 0x0814321C
 	strb r1, [r0]
 	b _0814329C
 	.align 2, 0
-_08143244: .4byte 0x020205AC
+_08143244: .4byte gSprites
 _08143248: .4byte sRoulette
 _0814324C:
 	ldr r4, _081432A4
@@ -5900,7 +5900,7 @@ _0814329C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081432A4: .4byte 0x020205AC
+_081432A4: .4byte gSprites
 _081432A8: .4byte sRoulette
 _081432AC: .4byte gRouletteData_08595D00
 	thumb_func_end ShowHideWinSlotCursor
@@ -5977,7 +5977,7 @@ _081432E2:
 	.align 2, 0
 _08143338: .4byte gRouletteData_08596FD0
 _0814333C: .4byte gDecompressionBuffer
-_08143340: .4byte 0x020205AC
+_08143340: .4byte gSprites
 _08143344: .4byte gRouletteData_085971C4
 _08143348: .4byte sRoulette
 	thumb_func_end CreateWheelIconSprites
@@ -6297,7 +6297,7 @@ _081435BC: .4byte 0xFFFF0000
 _081435C0: .4byte 0x0000FFFF
 _081435C4: .4byte gRouletteData_08597398
 _081435C8: .4byte sRoulette
-_081435CC: .4byte 0x020205AC
+_081435CC: .4byte gSprites
 _081435D0: .4byte gRouletteData_085973B0
 _081435D4: .4byte gRouletteData_085973C8
 _081435D8: .4byte gRouletteData_085973E0
@@ -6424,7 +6424,7 @@ _08143698:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081436CC: .4byte 0x020205AC
+_081436CC: .4byte gSprites
 _081436D0: .4byte sRoulette
 _081436D4: .4byte gSprites_Anims
 _081436D8: .4byte 0x000003FF
@@ -6572,7 +6572,7 @@ SetMultiplierSprite: @ 0x0814379C
 	bx r0
 	.align 2, 0
 _081437E8: .4byte sRoulette
-_081437EC: .4byte 0x020205AC
+_081437EC: .4byte gSprites
 _081437F0: .4byte 0x000003FF
 _081437F4: .4byte 0xFFFFFC00
 	thumb_func_end SetMultiplierSprite
@@ -6671,7 +6671,7 @@ _0814385C:
 	bls _0814385C
 	b _081439C0
 	.align 2, 0
-_081438B8: .4byte 0x020205AC
+_081438B8: .4byte gSprites
 _081438BC: .4byte sRoulette
 _081438C0: .4byte 0xFFFFFC00
 _081438C4: .4byte 0x000003FF
@@ -6681,7 +6681,7 @@ _081438C4: .4byte 0x000003FF
 	adds r0, #0x58
 	b _08143936
 	.align 2, 0
-_081438D0: .4byte 0x020205AC
+_081438D0: .4byte gSprites
 .LSetBallCounterNumLeft_Case4:
 	ldr r2, _081438F8
 	ldr r0, [r5]
@@ -6702,14 +6702,14 @@ _081438D0: .4byte 0x020205AC
 	ldrh r1, [r0, #8]
 	b _08143952
 	.align 2, 0
-_081438F8: .4byte 0x020205AC
+_081438F8: .4byte gSprites
 .LSetBallCounterNumLeft_Case3:
 	ldr r2, _08143904
 	ldr r0, [r5]
 	adds r0, #0x57
 	b _08143936
 	.align 2, 0
-_08143904: .4byte 0x020205AC
+_08143904: .4byte gSprites
 .LSetBallCounterNumLeft_Case2:
 	ldr r2, _0814392C
 	ldr r0, [r5]
@@ -6730,7 +6730,7 @@ _08143904: .4byte 0x020205AC
 	ldrh r1, [r0, #8]
 	b _08143952
 	.align 2, 0
-_0814392C: .4byte 0x020205AC
+_0814392C: .4byte gSprites
 .LSetBallCounterNumLeft_Case1:
 	ldr r2, _08143968
 	ldr r0, [r5]
@@ -6763,7 +6763,7 @@ _08143952:
 	strh r0, [r3, #4]
 	b _081439C0
 	.align 2, 0
-_08143968: .4byte 0x020205AC
+_08143968: .4byte gSprites
 _0814396C: .4byte 0x000003FF
 _08143970: .4byte 0xFFFFFC00
 .LSetBallCounterNumLeft_Case0:
@@ -6813,7 +6813,7 @@ _081439C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081439CC: .4byte 0x020205AC
+_081439CC: .4byte gSprites
 _081439D0: .4byte 0xFFFFFC00
 _081439D4: .4byte 0x000003FF
 	thumb_func_end SetBallCounterNumLeft
@@ -6885,7 +6885,7 @@ CreateWheelCenterSprite: @ 0x081439E8
 _08143A54: .4byte gRouletteData_085974FC
 _08143A58: .4byte gDecompressionBuffer
 _08143A5C: .4byte gRouletteData_08597504
-_08143A60: .4byte 0x020205AC
+_08143A60: .4byte gSprites
 _08143A64: .4byte sRoulette
 	thumb_func_end CreateWheelCenterSprite
 
@@ -6972,7 +6972,7 @@ _08143AF0:
 	bx r0
 	.align 2, 0
 _08143B00: .4byte sRoulette
-_08143B04: .4byte 0x020205AC
+_08143B04: .4byte gSprites
 _08143B08: .4byte gRouletteData_085974DC
 	thumb_func_end CreateWheelBallSprites
 
@@ -7042,7 +7042,7 @@ _08143B58:
 	bx r0
 	.align 2, 0
 _08143B88: .4byte sRoulette
-_08143B8C: .4byte 0x020205AC
+_08143B8C: .4byte gSprites
 _08143B90: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end HideWheelBalls
 
@@ -7750,7 +7750,7 @@ SpriteCB_UnstickBall_TaillowPickUp: @ 0x0814411C
 	strh r4, [r3, #0x26]
 	b _081441EA
 	.align 2, 0
-_0814415C: .4byte 0x020205AC
+_0814415C: .4byte gSprites
 _08144160: .4byte sRoulette
 _08144164:
 	lsls r0, r1, #0x10
@@ -7784,7 +7784,7 @@ _08144164:
 	strh r0, [r3, #0x26]
 	b _081441EA
 	.align 2, 0
-_081441A0: .4byte 0x020205AC
+_081441A0: .4byte gSprites
 _081441A4: .4byte sRoulette
 _081441A8:
 	ldrh r0, [r3, #0x26]
@@ -8752,7 +8752,7 @@ _08144968: .4byte gRouletteData_085976BE
 _0814496C: .4byte sRoulette
 _08144970: .4byte gRouletteData_085975AC
 _08144974: .4byte gRouletteData_08597670
-_08144978: .4byte 0x020205AC
+_08144978: .4byte gSprites
 _0814497C: .4byte sRouletteTables
 _08144980: .4byte 0x0000FFFF
 	thumb_func_end CreateShroomishSprite
@@ -8929,7 +8929,7 @@ _08144A5E:
 _08144AD8: .4byte gRouletteData_085976C6
 _08144ADC: .4byte gRouletteData_085975C4
 _08144AE0: .4byte sRoulette
-_08144AE4: .4byte 0x020205AC
+_08144AE4: .4byte gSprites
 _08144AE8: .4byte gRouletteData_085976A0
 _08144AEC: .4byte sRouletteTables
 	thumb_func_end CreateTaillowSprite
@@ -9379,7 +9379,7 @@ _08144E4A:
 	bx r0
 	.align 2, 0
 _08144E54: .4byte gSpriteCoordOffsetY
-_08144E58: .4byte 0x020205AC
+_08144E58: .4byte gSprites
 _08144E5C: .4byte sRoulette
 	thumb_func_end SpriteCB_ShroomishShakeScreen
 
@@ -9475,7 +9475,7 @@ _08144F10: .4byte 0x3D1FBE77
 _08144F14: .4byte sRoulette
 _08144F18: .4byte sShroomishShadowAlphas
 _08144F1C: .4byte SpriteCB_ShroomishExit
-_08144F20: .4byte 0x020205AC
+_08144F20: .4byte gSprites
 _08144F24: .4byte 0x0000FFFE
 _08144F28: .4byte SpriteCB_ShroomishShakeScreen
 	thumb_func_end SpriteCB_ShroomishFall
@@ -9629,7 +9629,7 @@ _08145048:
 	bx r0
 	.align 2, 0
 _08145050: .4byte sRouletteTables
-_08145054: .4byte 0x020205AC
+_08145054: .4byte gSprites
 _08145058: .4byte SpriteCB_ShroomishFall
 _0814505C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Shroomish
@@ -9711,7 +9711,7 @@ _081450E8:
 	bx r0
 	.align 2, 0
 _081450F0: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_081450F4: .4byte 0x020205AC
+_081450F4: .4byte gSprites
 _081450F8: .4byte sRoulette
 	thumb_func_end SpriteCB_Taillow_FlyAway
 
@@ -9801,7 +9801,7 @@ _08145192:
 	.align 2, 0
 _08145198: .4byte sRoulette
 _0814519C: .4byte SpriteCB_Taillow_FlyAway
-_081451A0: .4byte 0x020205AC
+_081451A0: .4byte gSprites
 	thumb_func_end SpriteCB_Taillow_PickUpBall
 
 	thumb_func_start SpriteCB_Taillow_FlyIn
@@ -10008,7 +10008,7 @@ SpriteCB_TaillowShadow_FlyIn: @ 0x081452E4
 	.align 2, 0
 _08145344: .4byte sTaillowHorizontalDirections
 _08145348: .4byte sRoulette
-_0814534C: .4byte 0x020205AC
+_0814534C: .4byte gSprites
 _08145350:
 	ldr r0, _0814535C
 	str r0, [r4, #0x1c]
@@ -10055,7 +10055,7 @@ SpriteCB_Taillow: @ 0x08145360
 	.align 2, 0
 _0814539C: .4byte sRoulette
 _081453A0: .4byte sRouletteTables
-_081453A4: .4byte 0x020205AC
+_081453A4: .4byte gSprites
 _081453A8:
 	movs r0, #0x34
 	ldrsh r2, [r1, r0]
@@ -10112,7 +10112,7 @@ _0814540A:
 	bx r0
 	.align 2, 0
 _08145410: .4byte sRouletteTables
-_08145414: .4byte 0x020205AC
+_08145414: .4byte gSprites
 _08145418: .4byte SpriteCB_TaillowShadow_FlyIn
 _0814541C: .4byte SpriteCB_Taillow_FlyIn
 	thumb_func_end SpriteCB_Taillow

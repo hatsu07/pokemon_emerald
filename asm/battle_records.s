@@ -327,7 +327,7 @@ _0813C1E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C200: .4byte 0x020226A0
+_0813C200: .4byte gLinkPlayers
 	thumb_func_end UpdateLinkBattleRecords
 
 	thumb_func_start ClearPlayerLinkBattleRecords
@@ -513,10 +513,10 @@ PrintLinkBattleWinsLossesDraws: @ 0x0813C300
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C36C: .4byte 0x02021C40
-_0813C370: .4byte 0x02021C54
-_0813C374: .4byte 0x02021C68
-_0813C378: .4byte 0x02021C7C
+_0813C36C: .4byte gStringVar1
+_0813C370: .4byte gStringVar2
+_0813C374: .4byte gStringVar3
+_0813C378: .4byte gStringVar4
 _0813C37C: .4byte gText_TotalRecordWLD
 _0813C380: .4byte sFrontierRecordsWindowId
 	thumb_func_end PrintLinkBattleWinsLossesDraws
@@ -656,7 +656,7 @@ _0813C49A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813C4A8: .4byte 0x02021C40
+_0813C4A8: .4byte gStringVar1
 _0813C4AC: .4byte sFrontierRecordsWindowId
 	thumb_func_end PrintLinkBattleRecord
 
@@ -743,7 +743,7 @@ _0813C52A:
 	.align 2, 0
 _0813C560: .4byte sFrontierRecordsWindowId
 _0813C564: .4byte sLinkBattleRecordsWindow
-_0813C568: .4byte 0x02021C7C
+_0813C568: .4byte gStringVar4
 _0813C56C: .4byte gText_PlayersBattleResults
 _0813C570: .4byte 0x03005AEC
 _0813C574: .4byte 0x00003150

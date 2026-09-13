@@ -420,7 +420,7 @@ _080A8F3E:
 	ldrb r0, [r0, #8]
 	b _080A8F72
 	.align 2, 0
-_080A8F58: .4byte 0x02022C90
+_080A8F58: .4byte gBattleTypeFlags
 _080A8F5C: .4byte 0x03005AF0
 _080A8F60:
 	ldr r0, [r0]
@@ -641,7 +641,7 @@ _080A9114: .4byte gBattlerPartyIndexes
 _080A9118: .4byte gEnemyParty
 _080A911C: .4byte gMultiuseSpriteTemplate
 _080A9120: .4byte gBattlerSpriteIds
-_080A9124: .4byte 0x020205AC
+_080A9124: .4byte gSprites
 _080A9128: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A912C: .4byte gBattleMonForms
 _080A9130: .4byte gBattleSpritesDataPtr
@@ -686,7 +686,7 @@ _080A9134:
 	adds r0, r6, #0
 	b _080A91DC
 	.align 2, 0
-_080A9188: .4byte 0x02022C90
+_080A9188: .4byte gBattleTypeFlags
 _080A918C: .4byte 0x03005AF0
 _080A9190: .4byte gMultiuseSpriteTemplate
 _080A9194: .4byte gTrainerBackPicCoords
@@ -758,7 +758,7 @@ _080A91DC:
 _080A921C: .4byte gMultiuseSpriteTemplate
 _080A9220: .4byte gTrainerBackPicCoords
 _080A9224: .4byte gBattlerSpriteIds
-_080A9228: .4byte 0x020205AC
+_080A9228: .4byte gSprites
 _080A922C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A9230:
 	ldr r1, _080A9378
@@ -925,7 +925,7 @@ _080A9378: .4byte gBattlerPartyIndexes
 _080A937C: .4byte gPlayerParty
 _080A9380: .4byte gMultiuseSpriteTemplate
 _080A9384: .4byte gBattlerSpriteIds
-_080A9388: .4byte 0x020205AC
+_080A9388: .4byte gSprites
 _080A938C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080A9390: .4byte gBattleMonForms
 _080A9394: .4byte gBattleSpritesDataPtr
@@ -957,7 +957,7 @@ _080A93B4:
 	b _080A93EC
 	.align 2, 0
 _080A93CC: .4byte gBattlersCount
-_080A93D0: .4byte 0x02022C90
+_080A93D0: .4byte gBattleTypeFlags
 _080A93D4:
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -1022,7 +1022,7 @@ _080A9434:
 	bl UpdateHealthboxAttribute
 	b _080A9480
 	.align 2, 0
-_080A945C: .4byte 0x02022C90
+_080A945C: .4byte gBattleTypeFlags
 _080A9460: .4byte gBattlerPartyIndexes
 _080A9464: .4byte gPlayerParty
 _080A9468:
@@ -1116,7 +1116,7 @@ _080A9526:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A952C: .4byte 0x02022C90
+_080A952C: .4byte gBattleTypeFlags
 _080A9530: .4byte gBattlerPartyIndexes
 _080A9534: .4byte gPlayerParty
 	thumb_func_end CreateHealthboxSprite

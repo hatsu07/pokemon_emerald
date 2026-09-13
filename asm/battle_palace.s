@@ -582,7 +582,7 @@ GivePalacePrize: @ 0x081959B8
 	.align 2, 0
 _081959F0: .4byte 0x03005AF0
 _081959F4: .4byte 0x00000DC6
-_081959F8: .4byte 0x02021C40
+_081959F8: .4byte gStringVar1
 _081959FC: .4byte gSpecialVar_Result
 _08195A00:
 	ldr r1, _08195A0C

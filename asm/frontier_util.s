@@ -668,8 +668,8 @@ _081A1B38:
 	.align 2, 0
 _081A1B78: .4byte sFrontierRecordsWindowId
 _081A1B7C: .4byte 0x0000270F
-_081A1B80: .4byte 0x02021C40
-_081A1B84: .4byte 0x02021C7C
+_081A1B80: .4byte gStringVar1
+_081A1B84: .4byte gStringVar4
 _081A1B88: .4byte gText_WinStreak
 	thumb_func_end TowerPrintStreak
 
@@ -848,7 +848,7 @@ ShowTowerResultsWindow: @ 0x081A1C9C
 	.align 2, 0
 _081A1CCC: .4byte sFrontierRecordsWindowId
 _081A1CD0: .4byte gFrontierUtilData_085DD2A0
-_081A1CD4: .4byte 0x02021C7C
+_081A1CD4: .4byte gStringVar4
 _081A1CD8: .4byte gText_SingleBattleRoomResults
 _081A1CDC:
 	cmp r6, #1
@@ -858,7 +858,7 @@ _081A1CDC:
 	bl StringExpandPlaceholders
 	b _081A1D14
 	.align 2, 0
-_081A1CEC: .4byte 0x02021C7C
+_081A1CEC: .4byte gStringVar4
 _081A1CF0: .4byte gText_FrontierTowerDoubleResultsTitle
 _081A1CF4:
 	cmp r6, #2
@@ -868,7 +868,7 @@ _081A1CF4:
 	bl StringExpandPlaceholders
 	b _081A1D14
 	.align 2, 0
-_081A1D04: .4byte 0x02021C7C
+_081A1D04: .4byte gStringVar4
 _081A1D08: .4byte gText_FrontierTowerMultiResultsTitle
 _081A1D0C:
 	ldr r0, _081A1DC4
@@ -955,7 +955,7 @@ _081A1D56:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1DC4: .4byte 0x02021C7C
+_081A1DC4: .4byte gStringVar4
 _081A1DC8: .4byte gText_FrontierTowerMultiLinkResultsTitle
 _081A1DCC: .4byte sFrontierRecordsWindowId
 _081A1DD0: .4byte gText_Lv502
@@ -1057,8 +1057,8 @@ PrintTwoStrings: @ 0x081A1E0C
 	bx r0
 	.align 2, 0
 _081A1E94: .4byte sFrontierRecordsWindowId
-_081A1E98: .4byte 0x02021C40
-_081A1E9C: .4byte 0x02021C7C
+_081A1E98: .4byte gStringVar1
+_081A1E9C: .4byte gStringVar4
 	thumb_func_end PrintTwoStrings
 
 	thumb_func_start PyramidPrintPrevOrCurrentStreak
@@ -1166,7 +1166,7 @@ ShowDomeResultsWindow: @ 0x081A1F30
 	.align 2, 0
 _081A1F68: .4byte sFrontierRecordsWindowId
 _081A1F6C: .4byte gFrontierUtilData_085DD2A8
-_081A1F70: .4byte 0x02021C7C
+_081A1F70: .4byte gStringVar4
 _081A1F74: .4byte gText_FrontierDomeSingleResultsTitle
 _081A1F78:
 	ldr r0, _081A2094
@@ -1300,7 +1300,7 @@ _081A1FC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2094: .4byte 0x02021C7C
+_081A2094: .4byte gStringVar4
 _081A2098: .4byte gText_FrontierDomeDoubleResultsTitle
 _081A209C: .4byte sFrontierRecordsWindowId
 _081A20A0: .4byte gText_Lv502
@@ -1384,8 +1384,8 @@ _081A2114:
 	.align 2, 0
 _081A2154: .4byte sFrontierRecordsWindowId
 _081A2158: .4byte 0x0000270F
-_081A215C: .4byte 0x02021C40
-_081A2160: .4byte 0x02021C7C
+_081A215C: .4byte gStringVar1
+_081A2160: .4byte gStringVar4
 _081A2164: .4byte gText_WinStreak
 	thumb_func_end PalacePrintStreak
 
@@ -1540,7 +1540,7 @@ ShowPalaceResultsWindow: @ 0x081A2250
 	.align 2, 0
 _081A2280: .4byte sFrontierRecordsWindowId
 _081A2284: .4byte gFrontierUtilData_085DD2B0
-_081A2288: .4byte 0x02021C7C
+_081A2288: .4byte gStringVar4
 _081A228C: .4byte gText_FrontierPalaceSingleResultsTitle
 _081A2290:
 	ldr r0, _081A2348
@@ -1626,7 +1626,7 @@ _081A22DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2348: .4byte 0x02021C7C
+_081A2348: .4byte gStringVar4
 _081A234C: .4byte gText_FrontierPalaceDoubleResultsTitle
 _081A2350: .4byte sFrontierRecordsWindowId
 _081A2354: .4byte gText_Lv502
@@ -1725,8 +1725,8 @@ PikePrintCleared: @ 0x081A238C
 	bx r0
 	.align 2, 0
 _081A2414: .4byte sFrontierRecordsWindowId
-_081A2418: .4byte 0x02021C40
-_081A241C: .4byte 0x02021C7C
+_081A2418: .4byte gStringVar1
+_081A241C: .4byte gStringVar4
 	thumb_func_end PikePrintCleared
 
 	thumb_func_start PikePrintPrevOrCurrentStreak
@@ -1924,7 +1924,7 @@ _081A24FE:
 	.align 2, 0
 _081A25BC: .4byte sFrontierRecordsWindowId
 _081A25C0: .4byte gFrontierUtilData_085DD2B8
-_081A25C4: .4byte 0x02021C7C
+_081A25C4: .4byte gStringVar4
 _081A25C8: .4byte gText_FrontierPikeResultsTitle
 _081A25CC: .4byte gText_Lv502
 _081A25D0: .4byte gText_FrontierOpenLevelResultsLabel
@@ -2009,8 +2009,8 @@ _081A2640:
 	.align 2, 0
 _081A2684: .4byte sFrontierRecordsWindowId
 _081A2688: .4byte 0x0000270F
-_081A268C: .4byte 0x02021C40
-_081A2690: .4byte 0x02021C7C
+_081A268C: .4byte gStringVar1
+_081A2690: .4byte gStringVar4
 _081A2694: .4byte gText_KOsInARow
 	thumb_func_end ArenaPrintStreak
 
@@ -2211,7 +2211,7 @@ _081A277A:
 _081A2828: .4byte sFrontierRecordsWindowId
 _081A282C: .4byte gFrontierUtilData_085DD2C0
 _081A2830: .4byte gEasyChatWordJP_Voices_Index08_Copy_Rom_5DD2E8
-_081A2834: .4byte 0x02021C7C
+_081A2834: .4byte gStringVar4
 _081A2838: .4byte gText_FrontierArenaResultsTitle
 _081A283C: .4byte gText_Lv502
 _081A2840: .4byte gText_FrontierOpenLevelResultsLabel
@@ -2315,8 +2315,8 @@ _081A2892:
 	.align 2, 0
 _081A290C: .4byte sFrontierRecordsWindowId
 _081A2910: .4byte 0x0000270F
-_081A2914: .4byte 0x02021C40
-_081A2918: .4byte 0x02021C7C
+_081A2914: .4byte gStringVar1
+_081A2918: .4byte gStringVar4
 _081A291C: .4byte gText_WinStreak
 _081A2920: .4byte gText_TimesVar1
 	thumb_func_end FactoryPrintStreak
@@ -2526,7 +2526,7 @@ ShowFactoryResultsWindow: @ 0x081A2A78
 	.align 2, 0
 _081A2AA8: .4byte sFrontierRecordsWindowId
 _081A2AAC: .4byte gFrontierUtilData_085DD2C8
-_081A2AB0: .4byte 0x02021C7C
+_081A2AB0: .4byte gStringVar4
 _081A2AB4: .4byte gText_FrontierFactorySingleResultsTitle
 _081A2AB8:
 	ldr r0, _081A2B80
@@ -2620,7 +2620,7 @@ _081A2B14:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A2B80: .4byte 0x02021C7C
+_081A2B80: .4byte gStringVar4
 _081A2B84: .4byte gText_FrontierFactoryDoubleResultsTitle
 _081A2B88: .4byte sFrontierRecordsWindowId
 _081A2B8C: .4byte gText_Lv502
@@ -2698,8 +2698,8 @@ _081A2BE0:
 	.align 2, 0
 _081A2C24: .4byte sFrontierRecordsWindowId
 _081A2C28: .4byte 0x0000270F
-_081A2C2C: .4byte 0x02021C40
-_081A2C30: .4byte 0x02021C7C
+_081A2C2C: .4byte gStringVar1
+_081A2C30: .4byte gStringVar4
 _081A2C34: .4byte gText_FloorsCleared
 	thumb_func_end PyramidPrintStreak
 
@@ -2900,7 +2900,7 @@ _081A2D64:
 	.align 2, 0
 _081A2DC8: .4byte sFrontierRecordsWindowId
 _081A2DCC: .4byte gFrontierUtilData_085DD2D0
-_081A2DD0: .4byte 0x02021C7C
+_081A2DD0: .4byte gStringVar4
 _081A2DD4: .4byte gText_FrontierPyramidResultsTitle
 _081A2DD8: .4byte gText_Lv502
 _081A2DDC: .4byte gText_FrontierOpenLevelResultsLabel
@@ -3079,7 +3079,7 @@ _081A2EF2:
 	.align 2, 0
 _081A2F54: .4byte sFrontierRecordsWindowId
 _081A2F58: .4byte gFrontierUtilData_085DD2D8
-_081A2F5C: .4byte 0x02021C7C
+_081A2F5C: .4byte gStringVar4
 _081A2F60: .4byte gText_LinkContestResults
 _081A2F64: .4byte gText_FrontierRankingFirstPlaceLabel
 _081A2F68: .4byte gText_2nd
@@ -3250,7 +3250,7 @@ _081A30C0:
 	.align 2, 0
 _081A30D0: .4byte 0x03005AF0
 _081A30D4: .4byte gBattleScripting
-_081A30D8: .4byte 0x020226A0
+_081A30D8: .4byte gLinkPlayers
 _081A30DC: .4byte 0x00000EE1
 _081A30E0: .4byte 0x00000EF1
 _081A30E4:
@@ -3826,7 +3826,7 @@ _081A3548:
 	b _081A3656
 	.align 2, 0
 _081A356C: .4byte 0x0000018F
-_081A3570: .4byte 0x02022C90
+_081A3570: .4byte gBattleTypeFlags
 _081A3574: .4byte 0x03005AF0
 _081A3578: .4byte 0xFFFEF2C4
 _081A357C:
@@ -3846,7 +3846,7 @@ _081A357C:
 	ldr r1, _081A35A4
 	b _081A3656
 	.align 2, 0
-_081A359C: .4byte 0x02022C90
+_081A359C: .4byte gBattleTypeFlags
 _081A35A0: .4byte 0x03005AF0
 _081A35A4: .4byte 0xFFFF96C4
 _081A35A8:
@@ -3903,7 +3903,7 @@ _081A360C:
 	b _081A368E
 	.align 2, 0
 _081A3618: .4byte 0x0000018F
-_081A361C: .4byte 0x02022C90
+_081A361C: .4byte gBattleTypeFlags
 _081A3620:
 	ldr r1, _081A3630
 	movs r0, #0xec
@@ -3935,7 +3935,7 @@ _081A3656:
 	bl FrontierSpeechToString
 	b _081A368E
 	.align 2, 0
-_081A3660: .4byte 0x02022C90
+_081A3660: .4byte gBattleTypeFlags
 _081A3664: .4byte gFrontierUtilData_085DC23E
 _081A3668:
 	ldr r0, _081A3694
@@ -4474,7 +4474,7 @@ _081A3AA8: .4byte gFrontierUtilData_085DCEE0
 _081A3AAC: .4byte gTrainerBattleOpponent_A
 _081A3AB0: .4byte 0x000003FE
 _081A3AB4: .4byte 0x00000EB8
-_081A3AB8: .4byte 0x02021C40
+_081A3AB8: .4byte gStringVar1
 _081A3ABC: .4byte 0x0000270F
 _081A3AC0: .4byte 0x00000EBA
 _081A3AC4: .4byte 0x0000FFFF
@@ -4551,7 +4551,7 @@ CheckBattleTypeFlag: @ 0x081A3B38
 	strh r0, [r1]
 	b _081A3B60
 	.align 2, 0
-_081A3B50: .4byte 0x02022C90
+_081A3B50: .4byte gBattleTypeFlags
 _081A3B54: .4byte gSpecialVar_0x8005
 _081A3B58: .4byte gSpecialVar_Result
 _081A3B5C:
@@ -4605,7 +4605,7 @@ _081A3B94:
 	beq _081A3BD2
 	b _081A3BF4
 	.align 2, 0
-_081A3BBC: .4byte 0x02021C40
+_081A3BBC: .4byte gStringVar1
 _081A3BC0: .4byte gText_FrontierBannedSpeciesSeparatorSpace
 _081A3BC4: .4byte gSpeciesNames
 _081A3BC8:
@@ -4627,7 +4627,7 @@ _081A3BE0:
 	bl StringAppend
 	b _081A3BFC
 	.align 2, 0
-_081A3BEC: .4byte 0x02021C40
+_081A3BEC: .4byte gStringVar1
 _081A3BF0: .4byte gFrontierUtilData_085ABC6E
 _081A3BF4:
 	ldr r0, _081A3C04
@@ -4639,7 +4639,7 @@ _081A3BFC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A3C04: .4byte 0x02021C40
+_081A3C04: .4byte gStringVar1
 _081A3C08: .4byte gText_FrontierBannedSpeciesSeparatorSpace
 	thumb_func_end AppendCaughtBannedMonSpeciesName
 
@@ -4941,7 +4941,7 @@ _081A3E22:
 	b _081A3E5E
 	.align 2, 0
 _081A3E44: .4byte gSpecialVar_Result
-_081A3E48: .4byte 0x02021C40
+_081A3E48: .4byte gStringVar1
 _081A3E4C: .4byte gSpecialVar_0x8004
 _081A3E50: .4byte gFrontierBannedSpecies
 _081A3E54: .4byte 0x0000FFFF
@@ -5268,7 +5268,7 @@ _081A40DC:
 	bl GetFrontierTrainerName
 	b _081A40FA
 	.align 2, 0
-_081A40E8: .4byte 0x02021C40
+_081A40E8: .4byte gStringVar1
 _081A40EC: .4byte gTrainerBattleOpponent_A
 _081A40F0:
 	ldr r0, _081A4100
@@ -5279,7 +5279,7 @@ _081A40FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A4100: .4byte 0x02021C54
+_081A4100: .4byte gStringVar2
 _081A4104: .4byte gTrainerBattleOpponent_A
 	thumb_func_end GetFrontierBrainTrainerClass
 
@@ -5524,8 +5524,8 @@ _081A42CC:
 _081A42DC: .4byte sFrontierRecordsWindowId
 _081A42E0: .4byte gFrontierUtilData_085DD564
 _081A42E4: .4byte 0x0000270F
-_081A42E8: .4byte 0x02021C54
-_081A42EC: .4byte 0x02021C7C
+_081A42E8: .4byte gStringVar2
+_081A42EC: .4byte gStringVar4
 _081A42F0: .4byte sHallFacilityToRecordsText
 	thumb_func_end Print1PRecord
 
@@ -5649,8 +5649,8 @@ _081A43D0:
 _081A43E0: .4byte sFrontierRecordsWindowId
 _081A43E4: .4byte gFrontierUtilData_085DD564
 _081A43E8: .4byte 0x0000270F
-_081A43EC: .4byte 0x02021C54
-_081A43F0: .4byte 0x02021C7C
+_081A43EC: .4byte gStringVar2
+_081A43F0: .4byte gStringVar4
 _081A43F4: .4byte sHallFacilityToRecordsText
 	thumb_func_end FactoryPrintPrevOrCurrentStreak
 
@@ -5960,9 +5960,9 @@ _081A4636:
 	ble _081A4636
 	b _081A468C
 	.align 2, 0
-_081A464C: .4byte 0x02021C40
+_081A464C: .4byte gStringVar1
 _081A4650: .4byte gFrontierUtilData_085DD4A4
-_081A4654: .4byte 0x02021C7C
+_081A4654: .4byte gStringVar4
 _081A4658: .4byte sFrontierRecordsWindowId
 _081A465C: .4byte gFrontierUtilData_085DD504
 _081A4660: .4byte 0x03005AF0
@@ -6267,7 +6267,7 @@ PrintHyphens: @ 0x081A48AC
 	lsrs r0, r0, #0x18
 	b _081A48D6
 	.align 2, 0
-_081A48C8: .4byte 0x02022C90
+_081A48C8: .4byte gBattleTypeFlags
 _081A48CC:
 	ldr r0, _081A48EC
 	bl VarGet
@@ -6305,7 +6305,7 @@ FrontierUtil_GetFrontierBrainTrainerClass: @ 0x081A48F8
 	lsrs r0, r0, #0x18
 	b _081A4922
 	.align 2, 0
-_081A4914: .4byte 0x02022C90
+_081A4914: .4byte gBattleTypeFlags
 _081A4918:
 	ldr r0, _081A4938
 	bl VarGet
@@ -6344,7 +6344,7 @@ CopyFrontierBrainTrainerName: @ 0x081A4944
 	lsrs r0, r0, #0x18
 	b _081A496E
 	.align 2, 0
-_081A4960: .4byte 0x02022C90
+_081A4960: .4byte gBattleTypeFlags
 _081A4964:
 	ldr r0, _081A499C
 	bl VarGet
@@ -6903,7 +6903,7 @@ CopyFrontierBrainText: @ 0x081A4D98
 	lsrs r1, r0, #0x18
 	b _081A4DD4
 	.align 2, 0
-_081A4DC0: .4byte 0x02022C90
+_081A4DC0: .4byte gBattleTypeFlags
 _081A4DC4:
 	ldr r0, _081A4DE0
 	bl VarGet
@@ -6931,7 +6931,7 @@ _081A4DE4:
 	bl StringCopy
 	b _081A4E18
 	.align 2, 0
-_081A4DFC: .4byte 0x02021C7C
+_081A4DFC: .4byte gStringVar4
 _081A4E00: .4byte sFrontierBrainPlayerLostTexts
 _081A4E04:
 	ldr r0, _081A4E20
@@ -6948,7 +6948,7 @@ _081A4E18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A4E20: .4byte 0x02021C7C
+_081A4E20: .4byte gStringVar4
 _081A4E24: .4byte sFrontierBrainPlayerWonTexts
 	thumb_func_end CopyFrontierBrainText
 

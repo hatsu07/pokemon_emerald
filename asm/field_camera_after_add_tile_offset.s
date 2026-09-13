@@ -768,7 +768,7 @@ _08089A78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08089A7C: .4byte 0x020205AC
+_08089A7C: .4byte gSprites
 	thumb_func_end CameraUpdateCallback
 
 	thumb_func_start ResetCameraUpdateInfo
@@ -815,7 +815,7 @@ _08089AB4:
 	bx r1
 	.align 2, 0
 _08089ACC: .4byte 0x03005B30
-_08089AD0: .4byte 0x020205AC
+_08089AD0: .4byte gSprites
 _08089AD4: .4byte CameraUpdateCallback
 	thumb_func_end InitCameraUpdateCallback
 

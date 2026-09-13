@@ -570,7 +570,7 @@ _0807F64C:
 _0807F654: .4byte gBerryBlenderData_0830F8B8
 _0807F658: .4byte sBerryBlender
 _0807F65C: .4byte gBerryBlenderData_0830F9C8
-_0807F660: .4byte 0x020205AC
+_0807F660: .4byte gSprites
 _0807F664: .4byte 0x030031C4
 _0807F668: .4byte 0x0300319C
 _0807F66C: .4byte VBlankCB0_BerryBlender
@@ -807,7 +807,7 @@ BerryBlender_CreateBerrySprite: @ 0x0807F7C8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807F844: .4byte 0x020205AC
+_0807F844: .4byte gSprites
 _0807F848: .4byte gBerryBlenderData_0830FB68
 	thumb_func_end BerryBlender_CreateBerrySprite
 
@@ -896,7 +896,7 @@ _0807F8B4:
 	.align 2, 0
 _0807F8E8: .4byte 0x03005AF8
 _0807F8EC: .4byte sBerryBlender
-_0807F8F0: .4byte 0x020226A8
+_0807F8F0: .4byte gLinkPlayers_Player0Name
 _0807F8F4: .4byte 0x03005AF0
 _0807F8F8: .4byte gText_BerryBlenderLocalMasterName
 _0807F8FC:
@@ -934,7 +934,7 @@ _0807F90C:
 	.align 2, 0
 _0807F940: .4byte 0x03005AF8
 _0807F944: .4byte sBerryBlender
-_0807F948: .4byte 0x020226A8
+_0807F948: .4byte gLinkPlayers_Player0Name
 _0807F94C: .4byte 0x03005AF0
 _0807F950: .4byte sText_Dude
 _0807F954:
@@ -972,7 +972,7 @@ _0807F992:
 	.align 2, 0
 _0807F998: .4byte 0x03005AF8
 _0807F99C: .4byte sBerryBlender
-_0807F9A0: .4byte 0x020226A8
+_0807F9A0: .4byte gLinkPlayers_Player0Name
 _0807F9A4: .4byte 0x03005AF0
 _0807F9A8: .4byte gText_BerryBlenderLocalWomanName
 	thumb_func_end Blender_SetPlayerNamesLocal
@@ -1128,7 +1128,7 @@ _0807FACC:
 	ldr r1, [r3]
 	b _0807FF04
 	.align 2, 0
-_0807FAFC: .4byte 0x0202267E
+_0807FAFC: .4byte gLinkType
 _0807FB00: .4byte 0x00004422
 _0807FB04: .4byte sBerryBlender
 .LCB2_StartBlenderLink_Case1:
@@ -1200,7 +1200,7 @@ _0807FB7C:
 _0807FB8C: .4byte gBerryBlenderData_0830F8B8
 _0807FB90: .4byte sBerryBlender
 _0807FB94: .4byte gBerryBlenderData_0830F9C8
-_0807FB98: .4byte 0x020205AC
+_0807FB98: .4byte gSprites
 _0807FB9C: .4byte 0x030031C4
 _0807FBA0: .4byte 0x0300319C
 .LCB2_StartBlenderLink_Case3:
@@ -1360,7 +1360,7 @@ _0807FCDC:
 	bl ResetBlockReceivedFlags
 	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
-_0807FCF0: .4byte 0x0202207C
+_0807FCF0: .4byte gBlockRecvBuffer
 _0807FCF4:
 	ldrb r1, [r4]
 	lsls r1, r1, #1
@@ -2082,8 +2082,8 @@ _080801F2:
 	.align 2, 0
 _0808029C: .4byte 0x030031C4
 _080802A0: .4byte sBerryBlender
-_080802A4: .4byte 0x020226A8
-_080802A8: .4byte 0x020205AC
+_080802A4: .4byte gLinkPlayers_Player0Name
+_080802A8: .4byte gSprites
 _080802AC:
 	lsls r2, r1, #0x1a
 	lsrs r2, r2, #0x18
@@ -2229,7 +2229,7 @@ _080803BC:
 	.align 2, 0
 _080803F0: .4byte gSpecialVar_ItemId
 _080803F4: .4byte sBerryBlender
-_080803F8: .4byte 0x0202267E
+_080803F8: .4byte gLinkType
 _080803FC: .4byte 0x00004422
 .LCB2_StartBlenderLocal_Case1:
 	bl LoadBerryBlenderGfx
@@ -2284,7 +2284,7 @@ _08080426:
 _08080464: .4byte gBerryBlenderData_0830F8B8
 _08080468: .4byte sBerryBlender
 _0808046C: .4byte gBerryBlenderData_0830F9C8
-_08080470: .4byte 0x020205AC
+_08080470: .4byte gSprites
 .LCB2_StartBlenderLocal_Case3:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -3371,7 +3371,7 @@ _08080D18: .4byte gBerryBlenderData_0830FA30
 _08080D1C: .4byte gBerryBlenderData_0830F8B8
 _08080D20: .4byte gBerryBlenderData_0830F8B0
 _08080D24: .4byte 0x00004523
-_08080D28: .4byte 0x020205AC
+_08080D28: .4byte gSprites
 _08080D2C: .4byte SpriteCB_ScoreSymbolBest
 _08080D30:
 	ldr r0, _08080D50
@@ -3389,7 +3389,7 @@ _08080D30:
 	b _08080D74
 	.align 2, 0
 _08080D50: .4byte 0x00005432
-_08080D54: .4byte 0x020205AC
+_08080D54: .4byte gSprites
 _08080D58:
 	ldr r0, _08080D84
 	cmp r8, r0
@@ -3412,7 +3412,7 @@ _08080D74:
 	bx r0
 	.align 2, 0
 _08080D84: .4byte 0x00002345
-_08080D88: .4byte 0x020205AC
+_08080D88: .4byte gSprites
 	thumb_func_end CreateScoreSymbolSprite
 
 	thumb_func_start UpdateSpeedFromHit
@@ -3991,7 +3991,7 @@ _080811D6:
 	.align 2, 0
 _08081218: .4byte 0x03002360
 _0808121C: .4byte sBerryBlender
-_08081220: .4byte 0x020205AC
+_08081220: .4byte gSprites
 _08081224: .4byte 0x030031B0
 _08081228: .4byte 0x00004523
 _0808122C:
@@ -5364,7 +5364,7 @@ _08081C3C:
 _08081C60: .4byte sBerryBlender
 _08081C64: .4byte 0x030031C4
 _08081C68: .4byte 0x0300319C
-_08081C6C: .4byte 0x0202207C
+_08081C6C: .4byte gBlockRecvBuffer
 _08081C70:
 	ldr r2, _08081C8C
 	ldr r0, _08081C90
@@ -5380,7 +5380,7 @@ _08081C70:
 	str r0, [r1]
 	b _08081EBA
 	.align 2, 0
-_08081C8C: .4byte 0x0202207C
+_08081C8C: .4byte gBlockRecvBuffer
 _08081C90: .4byte sBerryBlender
 .LCB2_HandleBlenderEndGame_Case4:
 	bl Blender_PrintBlendingRanking
@@ -5945,8 +5945,8 @@ _08082104: .4byte 0x0000AAAA
 	ldr r1, _08082134
 	b _0808215C
 	.align 2, 0
-_0808212C: .4byte 0x02021C7C
-_08082130: .4byte 0x020226A8
+_0808212C: .4byte gStringVar4
+_08082130: .4byte gLinkPlayers_Player0Name
 _08082134: .4byte sText_ApostropheSPokeblockCaseIsFull
 .LCB2_HandlePlayerLinkPlayAgainChoice_Case2:
 	ldr r1, [r6]
@@ -5971,8 +5971,8 @@ _0808215C:
 	bl StringAppend
 	b _080822F8
 	.align 2, 0
-_08082164: .4byte 0x02021C7C
-_08082168: .4byte 0x020226A8
+_08082164: .4byte gStringVar4
+_08082168: .4byte gLinkPlayers_Player0Name
 _0808216C: .4byte sText_HasNoBerriesToPut
 .LCB2_HandlePlayerLinkPlayAgainChoice_Case3:
 	ldr r4, [r6]
@@ -5999,7 +5999,7 @@ _08082190:
 	b _080822D8
 	.align 2, 0
 _080821A0: .4byte 0x000011B4
-_080821A4: .4byte 0x02021C7C
+_080821A4: .4byte gStringVar4
 .LCB2_HandlePlayerLinkPlayAgainChoice_Case4:
 	ldr r4, [r6]
 	movs r2, #0x84
@@ -6268,7 +6268,7 @@ _080823B2:
 	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	.align 2, 0
 _080823E4: .4byte 0x000011B4
-_080823E8: .4byte 0x02021C7C
+_080823E8: .4byte gStringVar4
 _080823EC: .4byte sText_YourPokeblockCaseIsFull
 .LCB2_HandlePlayerPlayAgainChoice_Case2:
 	ldr r1, [r6]
@@ -6287,7 +6287,7 @@ _080823EC: .4byte sText_YourPokeblockCaseIsFull
 	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	.align 2, 0
 _08082410: .4byte 0x000011B4
-_08082414: .4byte 0x02021C7C
+_08082414: .4byte gStringVar4
 _08082418: .4byte sText_RunOutOfBerriesForBlending
 .LCB2_HandlePlayerPlayAgainChoice_Case3:
 	ldr r4, [r6]
@@ -6310,7 +6310,7 @@ _08082418: .4byte sText_RunOutOfBerriesForBlending
 	b .LCB2_HandlePlayerPlayAgainChoice_Case4_5_6_7_8
 	.align 2, 0
 _08082444: .4byte 0x000011B4
-_08082448: .4byte 0x02021C7C
+_08082448: .4byte gStringVar4
 .LCB2_HandlePlayerPlayAgainChoice_Case9:
 	movs r0, #3
 	bl BeginFastPaletteFade
@@ -6967,7 +6967,7 @@ _0808295C:
 	bx r0
 	.align 2, 0
 _0808296C: .4byte gSineTable
-_08082970: .4byte 0x020205AC
+_08082970: .4byte gSprites
 _08082974: .4byte sBerryBlender
 _08082978: .4byte gBerryBlenderData_0830FAD0
 _0808297C: .4byte gSprites_Callback
@@ -7763,7 +7763,7 @@ _08082EFA:
 	b _08083248
 	.align 2, 0
 _08082F2C: .4byte sBerryBlender
-_08082F30: .4byte 0x020205AC
+_08082F30: .4byte gSprites
 .LBlender_PrintBlendingResults_Case3:
 	ldr r1, _08083154
 	movs r0, #0
@@ -8016,7 +8016,7 @@ _08083154: .4byte sText_BlendingResults
 _08083158: .4byte sBerryBlender
 _0808315C: .4byte gBerryBlenderData_0830FC2E
 _08083160: .4byte gText_BerryBlenderCommaSeparator
-_08083164: .4byte 0x020226A8
+_08083164: .4byte gLinkPlayers_Player0Name
 _08083168: .4byte gBerryBlenderData_0830FC29
 _0808316C: .4byte gText_BerryBlenderBerryNameSuffix
 _08083170: .4byte sText_MaximumSpeed
@@ -8752,11 +8752,11 @@ _0808372C:
 _0808374C: .4byte sText_Ranking
 _08083750: .4byte gBerryBlenderData_0830FA30
 _08083754: .4byte sBerryBlender
-_08083758: .4byte 0x020205AC
+_08083758: .4byte gSprites
 _0808375C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08083760: .4byte gBerryBlenderData_0830FC33
 _08083764: .4byte gText_BerryBlenderCommaSeparator
-_08083768: .4byte 0x020226A8
+_08083768: .4byte gLinkPlayers_Player0Name
 .LBlender_PrintBlendingRanking_Case4:
 	ldr r2, [r2]
 	movs r3, #0x84
@@ -9053,7 +9053,7 @@ TryAddContestLinkTvShow: @ 0x0808391C
 	.align 2, 0
 _080839D4: .4byte 0x030031C4
 _080839D8: .4byte sBerryBlender
-_080839DC: .4byte 0x020226A8
+_080839DC: .4byte gLinkPlayers_Player0Name
 _080839E0:
 	mov r0, r8
 	ldr r2, [r0]
@@ -9105,7 +9105,7 @@ _08083A42:
 	movs r0, #1
 	b _08083A4E
 	.align 2, 0
-_08083A48: .4byte 0x020226A8
+_08083A48: .4byte gLinkPlayers_Player0Name
 _08083A4C:
 	movs r0, #0
 _08083A4E:

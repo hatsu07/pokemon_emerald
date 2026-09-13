@@ -228,7 +228,7 @@ GiveVerdanturfTentPrize: @ 0x081B97C8
 	.align 2, 0
 _081B9800: .4byte 0x03005AF0
 _081B9804: .4byte 0x00000E6A
-_081B9808: .4byte 0x02021C40
+_081B9808: .4byte gStringVar1
 _081B980C: .4byte gSpecialVar_Result
 _081B9810:
 	ldr r1, _081B981C
@@ -418,7 +418,7 @@ GiveFallarborTentPrize: @ 0x081B9938
 	.align 2, 0
 _081B9970: .4byte 0x03005AF0
 _081B9974: .4byte 0x00000E6C
-_081B9978: .4byte 0x02021C40
+_081B9978: .4byte gStringVar1
 _081B997C: .4byte gSpecialVar_Result
 _081B9980:
 	ldr r1, _081B998C
@@ -442,7 +442,7 @@ BufferFallarborTentTrainerName: @ 0x081B9990
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B99A0: .4byte 0x02021C40
+_081B99A0: .4byte gStringVar1
 _081B99A4: .4byte gTrainerBattleOpponent_A
 	thumb_func_end BufferFallarborTentTrainerName
 
@@ -622,7 +622,7 @@ GiveSlateportTentPrize: @ 0x081B9AC0
 	.align 2, 0
 _081B9AF8: .4byte 0x03005AF0
 _081B9AFC: .4byte 0x00000E6E
-_081B9B00: .4byte 0x02021C40
+_081B9B00: .4byte gStringVar1
 _081B9B04: .4byte gSpecialVar_Result
 _081B9B08:
 	ldr r1, _081B9B14

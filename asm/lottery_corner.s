@@ -239,7 +239,7 @@ _081775B4: .4byte 0x03005AF4
 _081775B8: .4byte gSpecialVar_0x8005
 _081775BC: .4byte gLotteryCornerData_085C7A2C
 _081775C0: .4byte gSpecialVar_0x8006
-_081775C4: .4byte 0x02021C40
+_081775C4: .4byte gStringVar1
 _081775C8:
 	ldr r1, _0817760C
 	movs r0, #1
@@ -277,7 +277,7 @@ _081775FA:
 	.align 2, 0
 _0817760C: .4byte gSpecialVar_0x8006
 _08177610: .4byte 0x03005AF4
-_08177614: .4byte 0x02021C40
+_08177614: .4byte gStringVar1
 	thumb_func_end PickLotteryCornerTicket
 
 	thumb_func_start GetMatchingDigits

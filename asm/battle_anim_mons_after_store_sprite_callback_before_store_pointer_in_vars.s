@@ -518,7 +518,7 @@ TranslateMonSpriteLinear: @ 0x080A5EF8
 	strh r1, [r0, #0x26]
 	b _080A5F42
 	.align 2, 0
-_080A5F38: .4byte 0x020205AC
+_080A5F38: .4byte gSprites
 _080A5F3C:
 	adds r0, r3, #0
 	bl SetCallbackToStoredInData6
@@ -569,7 +569,7 @@ TranslateMonSpriteLinearFixedPoint: @ 0x080A5F48
 	strh r0, [r1, #0x26]
 	b _080A5F9E
 	.align 2, 0
-_080A5F94: .4byte 0x020205AC
+_080A5F94: .4byte gSprites
 _080A5F98:
 	adds r0, r4, #0
 	bl SetCallbackToStoredInData6
@@ -1186,7 +1186,7 @@ IsDoubleBattle: @ 0x080A63E8
 	ands r0, r1
 	bx lr
 	.align 2, 0
-_080A63F4: .4byte 0x02022C90
+_080A63F4: .4byte gBattleTypeFlags
 	thumb_func_end IsDoubleBattle
 
 	thumb_func_start GetBattleAnimBg1Data
@@ -2162,7 +2162,7 @@ _080A6AB8:
 	bx r0
 	.align 2, 0
 _080A6AF4: .4byte 0xFFFF0000
-_080A6AF8: .4byte 0x020205AC
+_080A6AF8: .4byte gSprites
 _080A6AFC: .4byte gOamMatrices
 	thumb_func_end SetSpriteRotScale
 
@@ -2189,7 +2189,7 @@ ShouldRotScaleSpeciesBeFlipped: @ 0x080A6B00
 	movs r0, #1
 	b _080A6B32
 	.align 2, 0
-_080A6B2C: .4byte 0x020205AC
+_080A6B2C: .4byte gSprites
 _080A6B30:
 	movs r0, #0
 _080A6B32:
@@ -2301,7 +2301,7 @@ _080A6BDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6C04: .4byte 0x020205AC
+_080A6C04: .4byte gSprites
 _080A6C08: .4byte gBattleSpritesDataPtr
 	thumb_func_end PrepareBattlerSpriteForRotScale
 
@@ -2349,7 +2349,7 @@ ResetSpriteRotScale: @ 0x080A6C0C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6C64: .4byte 0x020205AC
+_080A6C64: .4byte gSprites
 	thumb_func_end ResetSpriteRotScale
 
 	thumb_func_start SetBattlerSpriteYOffsetFromRotation
@@ -2383,7 +2383,7 @@ _080A6C94:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6CA0: .4byte 0x020205AC
+_080A6CA0: .4byte gSprites
 _080A6CA4: .4byte gOamMatrices
 	thumb_func_end SetBattlerSpriteYOffsetFromRotation
 
@@ -3225,7 +3225,7 @@ _080A72CC:
 	asrs r0, r0, #0x10
 	b _080A731E
 	.align 2, 0
-_080A730C: .4byte 0x020205AC
+_080A730C: .4byte gSprites
 _080A7310:
 	adds r0, r6, #1
 	lsls r0, r0, #0x10
@@ -3452,7 +3452,7 @@ _080A74AA:
 	bx r0
 	.align 2, 0
 _080A74B0: .4byte 0x03005B60
-_080A74B4: .4byte 0x020205AC
+_080A74B4: .4byte gSprites
 _080A74B8: .4byte 0x00000101
 	thumb_func_end AnimTask_BlendMonInAndOut
 
@@ -3777,7 +3777,7 @@ _080A7704:
 	movs r0, #0
 	b _080A772C
 	.align 2, 0
-_080A7724: .4byte 0x020205AC
+_080A7724: .4byte gSprites
 _080A7728:
 	strh r2, [r4, #0x16]
 _080A772A:
@@ -3829,7 +3829,7 @@ _080A7770:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A7780: .4byte 0x020205AC
+_080A7780: .4byte gSprites
 _080A7784: .4byte gOamMatrices
 	thumb_func_end SetBattlerSpriteYOffsetFromYScale
 
@@ -3875,7 +3875,7 @@ _080A77C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A77D8: .4byte 0x020205AC
+_080A77D8: .4byte gSprites
 _080A77DC: .4byte gOamMatrices
 	thumb_func_end SetBattlerSpriteYOffsetFromOtherYScale
 
@@ -3918,7 +3918,7 @@ _080A780A:
 	ldrb r0, [r0, #1]
 	b _080A790A
 	.align 2, 0
-_080A7828: .4byte 0x020205AC
+_080A7828: .4byte gSprites
 _080A782C: .4byte gBattlerSpriteIds
 _080A7830: .4byte 0x00000181
 _080A7834: .4byte gBattleMonForms

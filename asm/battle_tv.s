@@ -67,7 +67,7 @@ _0817C834:
 	ldr r0, _0817C8A8
 	b _0817C8BC
 	.align 2, 0
-_0817C88C: .4byte 0x02022C90
+_0817C88C: .4byte gBattleTypeFlags
 _0817C890: .4byte gBattleStruct
 _0817C894: .4byte gBattlerAttacker
 _0817C898: .4byte gBattlerTarget
@@ -553,7 +553,7 @@ _0817CF38:
 	bl TrySetBattleSeminarShow
 	bl _0817DF52
 	.align 2, 0
-_0817CF40: .4byte 0x02022C90
+_0817CF40: .4byte gBattleTypeFlags
 .LBattleTv_SetDataBasedOnString_Case219:
 	movs r0, #1
 	mov r1, sl
@@ -579,7 +579,7 @@ _0817CF72:
 	bl TrySetBattleSeminarShow
 	bl _0817DF52
 	.align 2, 0
-_0817CF7C: .4byte 0x02022C90
+_0817CF7C: .4byte gBattleTypeFlags
 .LBattleTv_SetDataBasedOnString_Case220:
 	movs r0, #1
 	mov r1, sl
@@ -2702,7 +2702,7 @@ _0817DFCE:
 	strb r1, [r0]
 	b _0817E1BC
 	.align 2, 0
-_0817E020: .4byte 0x02022C90
+_0817E020: .4byte gBattleTypeFlags
 _0817E024: .4byte gBattleStruct
 _0817E028: .4byte gBattlerAttacker
 _0817E02C: .4byte gBattlerTarget
@@ -2942,7 +2942,7 @@ BattleTv_SetDataBasedOnAnimation: @ 0x0817E1D8
 	beq _0817E256
 	b _0817E29A
 	.align 2, 0
-_0817E20C: .4byte 0x02022C90
+_0817E20C: .4byte gBattleTypeFlags
 _0817E210: .4byte gBattleStruct
 _0817E214: .4byte gBattlerAttacker
 _0817E218:
@@ -3222,7 +3222,7 @@ _0817E428: .4byte 0x00007FFF
 _0817E42C: .4byte gBattleStruct
 _0817E430: .4byte gPlayerParty
 _0817E434: .4byte gEnemyParty
-_0817E438: .4byte 0x02022C90
+_0817E438: .4byte gBattleTypeFlags
 _0817E43C:
 	cmp r1, r0
 	ble _0817E44C
@@ -3295,7 +3295,7 @@ _0817E474:
 	b _0817E51C
 	.align 2, 0
 _0817E4C0: .4byte gPlayerParty
-_0817E4C4: .4byte 0x02022C90
+_0817E4C4: .4byte gBattleTypeFlags
 _0817E4C8: .4byte gBattleScripting
 _0817E4CC:
 	ldr r0, _0817E504
@@ -4776,7 +4776,7 @@ _0817EFC6:
 	bl TryPutBattleSeminarOnAir
 	b _0817F088
 	.align 2, 0
-_0817F034: .4byte 0x02022C90
+_0817F034: .4byte gBattleTypeFlags
 _0817F038: .4byte 0x02000003
 _0817F03C: .4byte gBattlerAttacker
 _0817F040: .4byte gBattleMons
@@ -4979,7 +4979,7 @@ _0817F1D0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817F1D8: .4byte 0x02022C90
+_0817F1D8: .4byte gBattleTypeFlags
 _0817F1DC: .4byte gBattleStruct
 _0817F1E0: .4byte 0x0000025B
 _0817F1E4: .4byte 0x00000267

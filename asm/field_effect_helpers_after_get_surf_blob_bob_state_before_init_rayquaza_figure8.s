@@ -63,7 +63,7 @@ UpdateSurfBlobFieldEffect: @ 0x08155594
 	bx r0
 	.align 2, 0
 _081555E4: .4byte gObjectEvents
-_081555E8: .4byte 0x020205AC
+_081555E8: .4byte gSprites
 	thumb_func_end UpdateSurfBlobFieldEffect
 
 	thumb_func_start SynchroniseSurfAnim
@@ -284,7 +284,7 @@ StartUnderwaterSurfBlobBobbing: @ 0x0815573C
 	bx r1
 	.align 2, 0
 _08155780: .4byte gDummySpriteTemplate
-_08155784: .4byte 0x020205AC
+_08155784: .4byte gSprites
 _08155788: .4byte SpriteCB_UnderwaterSurfBlob
 	thumb_func_end StartUnderwaterSurfBlobBobbing
 
@@ -323,7 +323,7 @@ _081557C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081557C8: .4byte 0x020205AC
+_081557C8: .4byte gSprites
 	thumb_func_end SpriteCB_UnderwaterSurfBlob
 
 	thumb_func_start FldEff_Dust
@@ -380,7 +380,7 @@ _08155828:
 	.align 2, 0
 _08155830: .4byte gFieldEffectArguments
 _08155834: .4byte gFieldEffectObjectTemplatePointers
-_08155838: .4byte 0x020205AC
+_08155838: .4byte gSprites
 	thumb_func_end FldEff_Dust
 
 	thumb_func_start FldEff_SandPile
@@ -472,7 +472,7 @@ _081558E0:
 _081558E8: .4byte gFieldEffectArguments
 _081558EC: .4byte gObjectEvents
 _081558F0: .4byte gFieldEffectObjectTemplatePointers
-_081558F4: .4byte 0x020205AC
+_081558F4: .4byte gSprites
 	thumb_func_end FldEff_SandPile
 
 	thumb_func_start UpdateSandPileFieldEffect
@@ -576,7 +576,7 @@ _081559B2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081559BC: .4byte 0x020205AC
+_081559BC: .4byte gSprites
 _081559C0: .4byte gObjectEvents
 	thumb_func_end UpdateSandPileFieldEffect
 
@@ -628,7 +628,7 @@ _08155A14:
 	.align 2, 0
 _08155A1C: .4byte gFieldEffectArguments
 _08155A20: .4byte gFieldEffectObjectTemplatePointers
-_08155A24: .4byte 0x020205AC
+_08155A24: .4byte gSprites
 	thumb_func_end FldEff_Bubbles
 
 	thumb_func_start UpdateBubblesFieldEffect
@@ -721,7 +721,7 @@ _08155AC8:
 	.align 2, 0
 _08155AD0: .4byte gFieldEffectArguments
 _08155AD4: .4byte gFieldEffectObjectTemplatePointers
-_08155AD8: .4byte 0x020205AC
+_08155AD8: .4byte gSprites
 	thumb_func_end FldEff_BerryTreeGrowthSparkle
 
 	thumb_func_start ShowTreeDisguiseFieldEffect
@@ -849,7 +849,7 @@ _08155BB0:
 	bx r1
 	.align 2, 0
 _08155BBC: .4byte gFieldEffectObjectTemplatePointers
-_08155BC0: .4byte 0x020205AC
+_08155BC0: .4byte gSprites
 	thumb_func_end ShowDisguiseFieldEffect
 
 	thumb_func_start UpdateDisguiseFieldEffect
@@ -971,7 +971,7 @@ _08155CA4:
 	bx r0
 	.align 2, 0
 _08155CAC: .4byte gObjectEvents
-_08155CB0: .4byte 0x020205AC
+_08155CB0: .4byte gSprites
 	thumb_func_end UpdateDisguiseFieldEffect
 
 	thumb_func_start StartRevealDisguise
@@ -995,7 +995,7 @@ _08155CD2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08155CD8: .4byte 0x020205AC
+_08155CD8: .4byte gSprites
 	thumb_func_end StartRevealDisguise
 
 	thumb_func_start UpdateRevealDisguise
@@ -1021,7 +1021,7 @@ UpdateRevealDisguise: @ 0x08155CDC
 	movs r0, #0
 	b _08155D14
 	.align 2, 0
-_08155D04: .4byte 0x020205AC
+_08155D04: .4byte gSprites
 _08155D08:
 	movs r0, #2
 	strb r0, [r2]
@@ -1091,7 +1091,7 @@ _08155D78:
 	.align 2, 0
 _08155D80: .4byte gFieldEffectArguments
 _08155D84: .4byte gFieldEffectObjectTemplatePointers
-_08155D88: .4byte 0x020205AC
+_08155D88: .4byte gSprites
 	thumb_func_end FldEff_Sparkle
 
 	thumb_func_start UpdateSparkleFieldEffect

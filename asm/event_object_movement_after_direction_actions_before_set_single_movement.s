@@ -177,7 +177,7 @@ SetTrainerMovementType: @ 0x0809249C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080924E0: .4byte 0x020205AC
+_080924E0: .4byte gSprites
 _080924E4: .4byte sMovementTypeCallbacks
 	thumb_func_end SetTrainerMovementType
 
@@ -646,7 +646,7 @@ IsBerryTreeSparkling: @ 0x0809280C
 	movs r0, #1
 	b _0809285A
 	.align 2, 0
-_08092850: .4byte 0x020205AC
+_08092850: .4byte gSprites
 _08092854: .4byte gObjectEvents
 _08092858:
 	movs r0, #0
@@ -693,7 +693,7 @@ _0809289E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080928A4: .4byte 0x020205AC
+_080928A4: .4byte gSprites
 _080928A8: .4byte gObjectEvents
 	thumb_func_end SetBerryTreeJustPicked
 
@@ -1094,7 +1094,7 @@ EventObjectSetHeldMovement: @ 0x08092B30
 	movs r0, #0
 	b _08092B72
 	.align 2, 0
-_08092B6C: .4byte 0x020205AC
+_08092B6C: .4byte gSprites
 _08092B70:
 	movs r0, #1
 _08092B72:
@@ -1162,7 +1162,7 @@ EventObjectClearHeldMovement: @ 0x08092BAC
 	strh r2, [r0, #0x32]
 	bx lr
 	.align 2, 0
-_08092BDC: .4byte 0x020205AC
+_08092BDC: .4byte gSprites
 	thumb_func_end EventObjectClearHeldMovement
 
 	thumb_func_start EventObjectCheckHeldMovementStatus

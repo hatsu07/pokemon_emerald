@@ -1038,7 +1038,7 @@ Task_InitUpdateMonBg: @ 0x080A39BC
 	.align 2, 0
 _080A3A04: .4byte 0x03005B68
 _080A3A08: .4byte gBattlerSpriteIds
-_080A3A0C: .4byte 0x020205AC
+_080A3A0C: .4byte gSprites
 _080A3A10:
 	ldr r0, _080A3A4C
 	movs r1, #0xa
@@ -1314,7 +1314,7 @@ _080A3C3C:
 	b _080A3C4E
 	.align 2, 0
 _080A3C40: .4byte gBattleSpritesDataPtr
-_080A3C44: .4byte 0x020205AC
+_080A3C44: .4byte gSprites
 _080A3C48: .4byte gBattlerSpriteIds
 _080A3C4C:
 	movs r0, #0
@@ -1501,7 +1501,7 @@ _080A3DC8: .4byte 0x01000800
 _080A3DCC: .4byte 0x01000400
 _080A3DD0: .4byte gBattlerSpriteIds
 _080A3DD4: .4byte gBattle_BG1_X
-_080A3DD8: .4byte 0x020205AC
+_080A3DD8: .4byte gSprites
 _080A3DDC: .4byte gContestResources
 _080A3DE0: .4byte gBattle_BG1_Y
 _080A3DE4: .4byte gPlttBufferUnfaded + 0x200
@@ -1669,7 +1669,7 @@ _080A3F44: .4byte 0x01000800
 _080A3F48: .4byte 0x01000400
 _080A3F4C: .4byte gBattlerSpriteIds
 _080A3F50: .4byte gBattle_BG2_X
-_080A3F54: .4byte 0x020205AC
+_080A3F54: .4byte gSprites
 _080A3F58: .4byte gBattle_BG2_Y
 _080A3F5C: .4byte gPlttBufferUnfaded + 0x200
 _080A3F60: .4byte 0x05000120
@@ -1908,7 +1908,7 @@ task_pA_ma0A_obj_to_bg_pal: @ 0x080A40A0
 	b _080A415E
 	.align 2, 0
 _080A411C: .4byte 0x03005B60
-_080A4120: .4byte 0x020205AC
+_080A4120: .4byte gSprites
 _080A4124: .4byte gBattle_BG1_X
 _080A4128: .4byte gBattle_BG1_Y
 _080A412C: .4byte gPlttBufferFaded + 0x200
@@ -2023,7 +2023,7 @@ _080A41D0:
 	.align 2, 0
 _080A4200: .4byte gBattleAnimTarget
 _080A4204: .4byte sMonAnimTaskIdArray
-_080A4208: .4byte 0x020205AC
+_080A4208: .4byte gSprites
 _080A420C: .4byte gBattlerSpriteIds
 _080A4210:
 	movs r4, #0
@@ -2317,7 +2317,7 @@ _080A4400:
 	b _080A4442
 	.align 2, 0
 _080A4434: .4byte gBattleAnimTarget
-_080A4438: .4byte 0x020205AC
+_080A4438: .4byte gSprites
 _080A443C: .4byte gBattlerSpriteIds
 _080A4440:
 	movs r5, #0
@@ -4329,7 +4329,7 @@ _080A5370:
 	bx r0
 	.align 2, 0
 _080A537C: .4byte sBattleAnimScriptPtr
-_080A5380: .4byte 0x020205AC
+_080A5380: .4byte gSprites
 	thumb_func_end ScriptCmd_invisible
 
 	thumb_func_start ScriptCmd_visible
@@ -4363,7 +4363,7 @@ _080A53AE:
 	bx r0
 	.align 2, 0
 _080A53BC: .4byte sBattleAnimScriptPtr
-_080A53C0: .4byte 0x020205AC
+_080A53C0: .4byte gSprites
 	thumb_func_end ScriptCmd_visible
 
 	thumb_func_start ScriptCmd_doublebattle_2D
@@ -4442,7 +4442,7 @@ _080A5458:
 	bl ResetBattleAnimBg
 	b _080A546E
 	.align 2, 0
-_080A5464: .4byte 0x020205AC
+_080A5464: .4byte gSprites
 _080A5468:
 	movs r0, #1
 	bl ResetBattleAnimBg
@@ -4522,7 +4522,7 @@ _080A5500:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A5508: .4byte 0x020205AC
+_080A5508: .4byte gSprites
 	thumb_func_end ScriptCmd_doublebattle_2E
 
 	thumb_func_start Cmd_stopsound

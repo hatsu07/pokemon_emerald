@@ -5647,7 +5647,7 @@ _0812CF0A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812CF38: .4byte 0x020205AC
+_0812CF38: .4byte gSprites
 _0812CF3C: .4byte SpriteCB_FlashMatchingLines
 _0812CF40: .4byte sSlotMachine
 	thumb_func_end CreateInvisibleFlashMatchLineSprites
@@ -5679,7 +5679,7 @@ FlashMatchLine: @ 0x0812CF44
 	bx lr
 	.align 2, 0
 _0812CF74: .4byte sSlotMachine
-_0812CF78: .4byte 0x020205AC
+_0812CF78: .4byte gSprites
 	thumb_func_end FlashMatchLine
 
 	thumb_func_start IsMatchLineDoneFlashingBeforePayout
@@ -5710,7 +5710,7 @@ _0812CF8A:
 	b _0812CFC0
 	.align 2, 0
 _0812CFAC: .4byte sSlotMachine
-_0812CFB0: .4byte 0x020205AC
+_0812CFB0: .4byte gSprites
 _0812CFB4:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -5774,7 +5774,7 @@ TryStopMatchLineFlashing: @ 0x0812CFFC
 	movs r0, #1
 	b _0812D02E
 	.align 2, 0
-_0812D018: .4byte 0x020205AC
+_0812D018: .4byte gSprites
 _0812D01C:
 	ldrh r2, [r1, #0x3c]
 	movs r3, #0x3c
@@ -6157,7 +6157,7 @@ PikaPowerBolt_WaitAnim: @ 0x0812D29C
 	movs r2, #1
 	b _0812D2DC
 	.align 2, 0
-_0812D2D0: .4byte 0x020205AC
+_0812D2D0: .4byte gSprites
 _0812D2D4:
 	cmp r1, #0x10
 	bne _0812D2DC
@@ -6699,7 +6699,7 @@ _0812D6E8: .4byte sReelTimePikachuAnimIds
 _0812D6EC: .4byte sReelTimeBoltDelays
 _0812D6F0: .4byte sPikachuAuraFlashDelays
 _0812D6F4: .4byte sSlotMachine
-_0812D6F8: .4byte 0x020205AC
+_0812D6F8: .4byte gSprites
 	thumb_func_end ReelTime_PikachuSpeedUp1
 
 	thumb_func_start ReelTime_PikachuSpeedUp2
@@ -6741,7 +6741,7 @@ _0812D740:
 	bx r0
 	.align 2, 0
 _0812D748: .4byte sSlotMachine
-_0812D74C: .4byte 0x020205AC
+_0812D74C: .4byte gSprites
 	thumb_func_end ReelTime_PikachuSpeedUp2
 
 	thumb_func_start ReelTime_WaitReel
@@ -6948,7 +6948,7 @@ ReelTime_PikachuReact: @ 0x0812D880
 	b _0812D924
 	.align 2, 0
 _0812D8D4: .4byte sSlotMachine
-_0812D8D8: .4byte 0x020205AC
+_0812D8D8: .4byte gSprites
 _0812D8DC: .4byte 0x00000187
 _0812D8E0:
 	movs r0, #0xc0
@@ -6988,7 +6988,7 @@ _0812D924:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812D92C: .4byte 0x020205AC
+_0812D92C: .4byte gSprites
 	thumb_func_end ReelTime_PikachuReact
 
 	thumb_func_start ReelTime_WaitClearPikaPower
@@ -7230,7 +7230,7 @@ ReelTime_ExplodeMachine: @ 0x0812DAA0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DB08: .4byte 0x020205AC
+_0812DB08: .4byte gSprites
 _0812DB0C: .4byte sSlotMachine
 _0812DB10: .4byte 0x00000187
 	thumb_func_end ReelTime_ExplodeMachine
@@ -7299,7 +7299,7 @@ _0812DB8A:
 	bx r0
 	.align 2, 0
 _0812DB90: .4byte gSpriteCoordOffsetY
-_0812DB94: .4byte 0x020205AC
+_0812DB94: .4byte gSprites
 _0812DB98: .4byte sSlotMachine
 	thumb_func_end ReelTime_WaitExplode
 
@@ -7942,7 +7942,7 @@ _0812E050: .4byte sSlotMachine
 _0812E054: .4byte 0x03005B60
 _0812E058: .4byte 0x0000FFFF
 _0812E05C: .4byte sDigitalDisplaySceneExitCallbacks
-_0812E060: .4byte 0x020205AC
+_0812E060: .4byte gSprites
 	thumb_func_end DestroyDigitalDisplayScene
 
 	thumb_func_start IsDigitalDisplayAnimFinished
@@ -7981,7 +7981,7 @@ _0812E080:
 	.align 2, 0
 _0812E0A0: .4byte sSlotMachine
 _0812E0A4: .4byte 0x03005B60
-_0812E0A8: .4byte 0x020205AC
+_0812E0A8: .4byte gSprites
 _0812E0AC:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -8081,7 +8081,7 @@ _0812E100:
 	bx r0
 	.align 2, 0
 _0812E158: .4byte sSpriteTemplate_ReelSymbol
-_0812E15C: .4byte 0x020205AC
+_0812E15C: .4byte gSprites
 _0812E160: .4byte 0x0000FFFF
 	thumb_func_end CreateReelSymbolSprites
 
@@ -8254,7 +8254,7 @@ CreateCoinNumberSprite: @ 0x0812E240
 	bx r0
 	.align 2, 0
 _0812E2AC: .4byte sSpriteTemplate_CoinNumber
-_0812E2B0: .4byte 0x020205AC
+_0812E2B0: .4byte gSprites
 _0812E2B4: .4byte 0x0000FFFF
 	thumb_func_end CreateCoinNumberSprite
 
@@ -8330,7 +8330,7 @@ CreateReelBackgroundSprite: @ 0x0812E310
 	bx r0
 	.align 2, 0
 _0812E340: .4byte sSpriteTemplate_ReelBackground
-_0812E344: .4byte 0x020205AC
+_0812E344: .4byte gSprites
 _0812E348: .4byte sSubspriteTable_ReelBackground
 	thumb_func_end CreateReelBackgroundSprite
 
@@ -8415,7 +8415,7 @@ _0812E360:
 _0812E3E4: .4byte sSlotMachineReel1TilemapBuffer
 _0812E3E8: .4byte sSlotMachineReelTimeGfx
 _0812E3EC: .4byte sSpriteTemplate_ReelTimePikachu
-_0812E3F0: .4byte 0x020205AC
+_0812E3F0: .4byte gSprites
 _0812E3F4: .4byte sSlotMachine
 	thumb_func_end CreateReelTimePikachuSprite
 
@@ -8445,7 +8445,7 @@ _0812E420:
 	bx r0
 	.align 2, 0
 _0812E428: .4byte sSlotMachine
-_0812E42C: .4byte 0x020205AC
+_0812E42C: .4byte gSprites
 _0812E430: .4byte sSlotMachineReel1TilemapBuffer
 	thumb_func_end DestroyReelTimePikachuSprite
 
@@ -8632,7 +8632,7 @@ _0812E520:
 _0812E594: .4byte sSlotMachineReel2TilemapBuffer
 _0812E598: .4byte sSlotMachineReelTimeGfx
 _0812E59C: .4byte sSpriteTemplate_ReelTimeMachineAntennae
-_0812E5A0: .4byte 0x020205AC
+_0812E5A0: .4byte gSprites
 _0812E5A4: .4byte sSubspriteTable_ReelTimeMachineAntennae
 _0812E5A8: .4byte sSlotMachine
 _0812E5AC: .4byte sSlotMachineReel3TilemapBuffer
@@ -8715,7 +8715,7 @@ _0812E644: .4byte sSlotMachineReel4TilemapBuffer
 _0812E648: .4byte sSlotMachineReelTimeGfx
 _0812E64C: .4byte sSpriteTemplate_BrokenReelTimeMachine
 _0812E650: .4byte gSpriteCoordOffsetX
-_0812E654: .4byte 0x020205AC
+_0812E654: .4byte gSprites
 _0812E658: .4byte sSubspriteTable_BrokenReelTimeMachine
 _0812E65C: .4byte sSlotMachine
 	thumb_func_end CreateBrokenReelTimeMachineSprite
@@ -8776,7 +8776,7 @@ _0812E666:
 	bx r0
 	.align 2, 0
 _0812E6C8: .4byte sSpriteTemplate_ReelTimeNumbers
-_0812E6CC: .4byte 0x020205AC
+_0812E6CC: .4byte gSprites
 _0812E6D0: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeNumberSprites
 
@@ -8902,7 +8902,7 @@ CreateReelTimeShadowSprites: @ 0x0812E71C
 	bx r0
 	.align 2, 0
 _0812E7CC: .4byte sSpriteTemplate_ReelTimeShadow
-_0812E7D0: .4byte 0x020205AC
+_0812E7D0: .4byte gSprites
 _0812E7D4: .4byte sSubspriteTable_ReelTimeShadow
 _0812E7D8: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeShadowSprites
@@ -8948,7 +8948,7 @@ CreateReelTimeNumberGapSprite: @ 0x0812E7DC
 	bx r0
 	.align 2, 0
 _0812E82C: .4byte sSpriteTemplate_ReelTimeNumberGap
-_0812E830: .4byte 0x020205AC
+_0812E830: .4byte gSprites
 _0812E834: .4byte sSubspriteTable_ReelTimeNumberGap
 _0812E838: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeNumberGapSprite
@@ -9023,7 +9023,7 @@ _0812E89A:
 	bx r0
 	.align 2, 0
 _0812E8C4: .4byte sSlotMachine
-_0812E8C8: .4byte 0x020205AC
+_0812E8C8: .4byte gSprites
 _0812E8CC: .4byte sSlotMachineReel2TilemapBuffer
 _0812E8D0: .4byte sSlotMachineReel3TilemapBuffer
 	thumb_func_end DestroyReelTimeMachineSprites
@@ -9054,7 +9054,7 @@ _0812E8D8:
 	bx r0
 	.align 2, 0
 _0812E900: .4byte sSlotMachine
-_0812E904: .4byte 0x020205AC
+_0812E904: .4byte gSprites
 	thumb_func_end DestroyReelTimeShadowSprites
 
 	thumb_func_start DestroyBrokenReelTimeMachineSprite
@@ -9083,7 +9083,7 @@ _0812E930:
 	bx r0
 	.align 2, 0
 _0812E938: .4byte sSlotMachine
-_0812E93C: .4byte 0x020205AC
+_0812E93C: .4byte gSprites
 _0812E940: .4byte sSlotMachineReel4TilemapBuffer
 	thumb_func_end DestroyBrokenReelTimeMachineSprite
 
@@ -9171,7 +9171,7 @@ CreateReelTimeSprites1: @ 0x0812E944
 	bx r0
 	.align 2, 0
 _0812E9E8: .4byte sSpriteTemplate_ReelTimeBolt
-_0812E9EC: .4byte 0x020205AC
+_0812E9EC: .4byte gSprites
 _0812E9F0: .4byte sSlotMachine
 _0812E9F4: .4byte 0x0000FFFF
 	thumb_func_end CreateReelTimeSprites1
@@ -9255,7 +9255,7 @@ SetReelTimeBoltDelay: @ 0x0812EA54
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812EA84: .4byte 0x020205AC
+_0812EA84: .4byte gSprites
 _0812EA88: .4byte sSlotMachine
 	thumb_func_end SetReelTimeBoltDelay
 
@@ -9285,7 +9285,7 @@ _0812EA90:
 	bx r0
 	.align 2, 0
 _0812EAB8: .4byte sSlotMachine
-_0812EABC: .4byte 0x020205AC
+_0812EABC: .4byte gSprites
 	thumb_func_end DestroyReelTimeBoltSprites
 
 	thumb_func_start CreateReelTimeSprite2
@@ -9359,7 +9359,7 @@ CreateReelTimeSprite2: @ 0x0812EAC0
 	bx r0
 	.align 2, 0
 _0812EB4C: .4byte sSpriteTemplate_ReelTimePikachuAura
-_0812EB50: .4byte 0x020205AC
+_0812EB50: .4byte gSprites
 _0812EB54: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeSprite2
 
@@ -9427,7 +9427,7 @@ SetReelTimePikachuAuraFlashDelay: @ 0x0812EBBC
 	strh r0, [r1, #0x3c]
 	bx lr
 	.align 2, 0
-_0812EBD4: .4byte 0x020205AC
+_0812EBD4: .4byte gSprites
 _0812EBD8: .4byte sSlotMachine
 	thumb_func_end SetReelTimePikachuAuraFlashDelay
 
@@ -9469,7 +9469,7 @@ _0812EBFA:
 	.align 2, 0
 _0812EC24: .4byte 0x01030000
 _0812EC28: .4byte sSlotMachine
-_0812EC2C: .4byte 0x020205AC
+_0812EC2C: .4byte gSprites
 	thumb_func_end DestroyReelTimePikachuAuraSprites
 
 	thumb_func_start CreateReelTimeExplosionSprite
@@ -9502,7 +9502,7 @@ CreateReelTimeExplosionSprite: @ 0x0812EC30
 	bx r0
 	.align 2, 0
 _0812EC68: .4byte sSpriteTemplate_ReelTimeExplosion
-_0812EC6C: .4byte 0x020205AC
+_0812EC6C: .4byte gSprites
 _0812EC70: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeExplosionSprite
 
@@ -9533,7 +9533,7 @@ DestroyReelTimeExplosionSprite: @ 0x0812EC80
 	bx r0
 	.align 2, 0
 _0812EC9C: .4byte sSlotMachine
-_0812ECA0: .4byte 0x020205AC
+_0812ECA0: .4byte gSprites
 	thumb_func_end DestroyReelTimeExplosionSprite
 
 	thumb_func_start CreateReelTimeDuckSprites
@@ -9601,7 +9601,7 @@ _0812ECB4:
 _0812ED1C: .4byte sSlotMachineReelTimeDuckAngles
 _0812ED20: .4byte gSpriteCoordOffsetX
 _0812ED24: .4byte sSpriteTemplate_ReelTimeDuck
-_0812ED28: .4byte 0x020205AC
+_0812ED28: .4byte gSprites
 _0812ED2C: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeDuckSprites
 
@@ -9689,7 +9689,7 @@ _0812EDA0:
 	bx r0
 	.align 2, 0
 _0812EDC8: .4byte sSlotMachine
-_0812EDCC: .4byte 0x020205AC
+_0812EDCC: .4byte gSprites
 	thumb_func_end DestroyReelTimeDuckSprites
 
 	thumb_func_start CreateReelTimeSmokeSprite
@@ -9729,7 +9729,7 @@ CreateReelTimeSmokeSprite: @ 0x0812EDD0
 	bx r0
 	.align 2, 0
 _0812EE18: .4byte sSpriteTemplate_ReelTimeSmoke
-_0812EE1C: .4byte 0x020205AC
+_0812EE1C: .4byte gSprites
 _0812EE20: .4byte sSlotMachine
 	thumb_func_end CreateReelTimeSmokeSprite
 
@@ -9830,7 +9830,7 @@ IsReelTimeSmokeAnimFinished: @ 0x0812EEB8
 	lsrs r0, r0, #0x18
 	bx lr
 	.align 2, 0
-_0812EED4: .4byte 0x020205AC
+_0812EED4: .4byte gSprites
 _0812EED8: .4byte sSlotMachine
 	thumb_func_end IsReelTimeSmokeAnimFinished
 
@@ -9857,7 +9857,7 @@ DestroyReelTimeSmokeSprite: @ 0x0812EEDC
 	bx r0
 	.align 2, 0
 _0812EF08: .4byte sSlotMachine
-_0812EF0C: .4byte 0x020205AC
+_0812EF0C: .4byte gSprites
 	thumb_func_end DestroyReelTimeSmokeSprite
 
 	thumb_func_start CreatePikaPowerBoltSprite
@@ -9899,7 +9899,7 @@ CreatePikaPowerBoltSprite: @ 0x0812EF10
 	bx r1
 	.align 2, 0
 _0812EF5C: .4byte sSpriteTemplate_PikaPowerBolt
-_0812EF60: .4byte 0x020205AC
+_0812EF60: .4byte gSprites
 	thumb_func_end CreatePikaPowerBoltSprite
 
 	thumb_func_start SpriteCB_PikaPowerBolt
@@ -9939,7 +9939,7 @@ DestroyPikaPowerBoltSprite: @ 0x0812EF7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812EFA4: .4byte 0x020205AC
+_0812EFA4: .4byte gSprites
 	thumb_func_end DestroyPikaPowerBoltSprite
 
 	thumb_func_start CreateStdDigitalDisplaySprite
@@ -10051,7 +10051,7 @@ _0812F066:
 	.align 2, 0
 _0812F078: .4byte sSpriteTemplates_DigitalDisplay
 _0812F07C: .4byte 0x03001188
-_0812F080: .4byte 0x020205AC
+_0812F080: .4byte gSprites
 _0812F084: .4byte sSubspriteTables_DigitalDisplay
 	thumb_func_end CreateDigitalDisplaySprite
 

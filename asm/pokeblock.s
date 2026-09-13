@@ -876,7 +876,7 @@ PutPokeblockListMenuString: @ 0x08135F30
 _08135FA0: .4byte gPokeblockNames
 _08135FA4: .4byte 0x03005AEC
 _08135FA8: .4byte 0x00000848
-_08135FAC: .4byte 0x02021C40
+_08135FAC: .4byte gStringVar1
 _08135FB0: .4byte gPokeblockSpokeblockData_085C9864
 	thumb_func_end PutPokeblockListMenuString
 
@@ -918,7 +918,7 @@ _08135FF4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135FFC: .4byte 0x020205AC
+_08135FFC: .4byte gSprites
 _08136000: .4byte sPokeblockMenu
 _08136004: .4byte 0x00000D2C
 _08136008: .4byte SpriteCB_ShakePokeblockCase
@@ -1024,7 +1024,7 @@ _08136076:
 	bl PrintOnPokeblockWindow
 	b _08136138
 	.align 2, 0
-_081360DC: .4byte 0x02021C40
+_081360DC: .4byte gStringVar1
 _081360E0:
 	add r0, sp, #8
 	movs r1, #0xf
@@ -2386,12 +2386,12 @@ PokeblockAction_Toss: @ 0x08136B24
 	bx r0
 	.align 2, 0
 _08136B94: .4byte 0x03005B68
-_08136B98: .4byte 0x02021C40
+_08136B98: .4byte gStringVar1
 _08136B9C: .4byte gPokeblockNames
 _08136BA0: .4byte 0x03005AEC
 _08136BA4: .4byte gSpecialVar_ItemId
 _08136BA8: .4byte 0x00000848
-_08136BAC: .4byte 0x02021C7C
+_08136BAC: .4byte gStringVar4
 _08136BB0: .4byte sText_ThrowAwayVar1
 _08136BB4: .4byte CreateTossPokeblockYesNoMenu
 	thumb_func_end PokeblockAction_Toss
@@ -2452,7 +2452,7 @@ TossedPokeblockMessage: @ 0x08136BE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08136C24: .4byte 0x02021C7C
+_08136C24: .4byte gStringVar4
 _08136C28: .4byte sText_Var1ThrownAway
 _08136C2C: .4byte TossPokeblock
 	thumb_func_end TossedPokeblockMessage
@@ -2661,7 +2661,7 @@ PokeblockAction_UseOnPokeblockFeeder: @ 0x08136D9C
 	bx r0
 	.align 2, 0
 _08136DE8: .4byte gSpecialVar_ItemId
-_08136DEC: .4byte 0x02021C40
+_08136DEC: .4byte gStringVar1
 _08136DF0: .4byte gPokeblockNames
 _08136DF4: .4byte 0x03005AEC
 _08136DF8: .4byte 0x00000848

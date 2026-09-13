@@ -1745,7 +1745,7 @@ DeleteRegistry_Yes: @ 0x080EA48C
 _080EA4C8: .4byte 0x00004054
 _080EA4CC: .4byte 0x03005AEC
 _080EA4D0: .4byte 0x00001A9E
-_080EA4D4: .4byte 0x02021C40
+_080EA4D4: .4byte gStringVar1
 	thumb_func_end DeleteRegistry_Yes
 
 	thumb_func_start IsSecretBaseRegistered
@@ -2738,8 +2738,8 @@ ShowRegistryMenuDeleteConfirmation: @ 0x080EAC44
 	bx r0
 	.align 2, 0
 _080EACA0: .4byte 0x03005B68
-_080EACA4: .4byte 0x02021C40
-_080EACA8: .4byte 0x02021C7C
+_080EACA4: .4byte gStringVar1
+_080EACA8: .4byte gStringVar4
 _080EACAC: .4byte gText_OkayToDeleteFromRegistry
 _080EACB0: .4byte ShowRegistryMenuDeleteYesNo
 	thumb_func_end ShowRegistryMenuDeleteConfirmation
@@ -3082,7 +3082,7 @@ PrepSecretBaseBattleFlags: @ 0x080EAF2C
 	bx r0
 	.align 2, 0
 _080EAF48: .4byte gTrainerBattleOpponent_A
-_080EAF4C: .4byte 0x02022C90
+_080EAF4C: .4byte gBattleTypeFlags
 _080EAF50: .4byte SECRET_BASE_BATTLE_TYPE_FLAGS
 	thumb_func_end PrepSecretBaseBattleFlags
 
@@ -4758,7 +4758,7 @@ _080EBBD2:
 	str r4, [sp, #0x14]
 	b _080EBC76
 	.align 2, 0
-_080EBBFC: .4byte 0x020226A0
+_080EBBFC: .4byte gLinkPlayers
 _080EBC00:
 	lsls r2, r5, #1
 	adds r0, r6, r2
@@ -4782,7 +4782,7 @@ _080EBC00:
 	ldrh r0, [r4]
 	b _080EBC72
 	.align 2, 0
-_080EBC2C: .4byte 0x020226A0
+_080EBC2C: .4byte gLinkPlayers
 _080EBC30:
 	lsls r0, r5, #1
 	adds r0, r0, r5
@@ -4802,7 +4802,7 @@ _080EBC30:
 	str r0, [sp, #0x14]
 	b _080EBC76
 	.align 2, 0
-_080EBC54: .4byte 0x020226A0
+_080EBC54: .4byte gLinkPlayers
 _080EBC58:
 	str r6, [sp]
 	ldr r2, _080EBD14
@@ -4904,7 +4904,7 @@ _080EBD0C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EBD14: .4byte 0x020226A0
+_080EBD14: .4byte gLinkPlayers
 _080EBD18: .4byte 0x03005AEC
 _080EBD1C: .4byte 0x00001A9D
 _080EBD20: .4byte 0x00001A9C

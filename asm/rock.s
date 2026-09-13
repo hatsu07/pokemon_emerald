@@ -907,7 +907,7 @@ _08111984:
 	bl PlaySE12WithPanning
 	b _08111A5C
 	.align 2, 0
-_08111994: .4byte 0x020205AC
+_08111994: .4byte gSprites
 .LAnimTask_Rollout_Step_Case1:
 	ldrh r0, [r4, #0x1e]
 	subs r0, #1
@@ -960,7 +960,7 @@ _081119CA:
 	strh r0, [r1, #0x26]
 	b _08111A5C
 	.align 2, 0
-_081119F8: .4byte 0x020205AC
+_081119F8: .4byte gSprites
 .LAnimTask_Rollout_Step_Case3:
 	ldrh r0, [r4, #0x10]
 	ldrh r2, [r4, #0xc]
@@ -1141,7 +1141,7 @@ _08111B54:
 	bx r0
 	.align 2, 0
 _08111B5C: .4byte gRolloutRockSpriteTemplate
-_08111B60: .4byte 0x020205AC
+_08111B60: .4byte gSprites
 _08111B64: .4byte 0x000003FF
 _08111B68: .4byte 0xFFFFFC00
 	thumb_func_end CreateRolloutDirtSprite

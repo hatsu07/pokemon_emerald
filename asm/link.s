@@ -270,7 +270,7 @@ _0800913C:
 	bx r0
 	.align 2, 0
 _080091A0: .4byte VBlankCB_LinkError
-_080091A4: .4byte 0x0202267E
+_080091A4: .4byte gLinkType
 _080091A8: .4byte 0x00001111
 _080091AC: .4byte 0x03002360
 _080091B0: .4byte 0x03005AF0
@@ -348,7 +348,7 @@ _0800923A:
 	.align 2, 0
 _08009240: .4byte gLocalLinkPlayer
 _08009244: .4byte 0x03005AF0
-_08009248: .4byte 0x0202267E
+_08009248: .4byte gLinkType
 _0800924C: .4byte gGameLanguage
 _08009250: .4byte gGameVersion
 _08009254: .4byte 0x0000087F
@@ -625,7 +625,7 @@ _0800947C: .4byte 0x03000D10
 _08009480: .4byte 0x03000D20
 _08009484: .4byte 0x03000D68
 _08009488: .4byte 0x00000342
-_0800948C: .4byte 0x0202207C
+_0800948C: .4byte gBlockRecvBuffer
 _08009490: .4byte 0x030031E8
 _08009494: .4byte sLinkTestBlockTransferActive
 _08009498: .4byte sLinkTestBlockTransferState
@@ -1138,10 +1138,10 @@ _08009882:
 	bl SetMainCallback2
 	b _08009906
 	.align 2, 0
-_0800988C: .4byte 0x0202207C
+_0800988C: .4byte gBlockRecvBuffer
 _08009890: .4byte 0x03003130
 _08009894: .4byte 0x03003118
-_08009898: .4byte 0x020226A0
+_08009898: .4byte gLinkPlayers
 _0800989C: .4byte sASCIIGameFreakInc
 _080098A0: .4byte CB2_LinkError
 _080098A4:
@@ -1309,7 +1309,7 @@ _080099D0:
 	b _08009A9C
 	.align 2, 0
 _080099DC: .4byte 0x030031B0
-_080099E0: .4byte 0x0202267E
+_080099E0: .4byte gLinkType
 _080099E4:
 	ldr r0, _080099F0
 	strh r2, [r0]
@@ -1571,7 +1571,7 @@ _08009BB6:
 	movs r0, #1
 	b _08009BCC
 	.align 2, 0
-_08009BBC: .4byte 0x020226A0
+_08009BBC: .4byte gLinkPlayers
 _08009BC0:
 	adds r3, #0x1c
 	adds r2, #1
@@ -1594,7 +1594,7 @@ AreAnyLinkPlayersNotJapanese: @ 0x08009BD4
 	ldr r4, _08009BDC
 	b _08009BEE
 	.align 2, 0
-_08009BDC: .4byte 0x020226A0
+_08009BDC: .4byte gLinkPlayers
 _08009BE0:
 	ldrh r0, [r4, #0x1a]
 	cmp r0, #1
@@ -1678,7 +1678,7 @@ Link_AnyPartnersPlayingFRLG_JP: @ 0x08009C40
 	movs r0, #1
 	b _08009C6A
 	.align 2, 0
-_08009C64: .4byte 0x020226A0
+_08009C64: .4byte gLinkPlayers
 _08009C68:
 	movs r0, #0
 _08009C6A:
@@ -1745,7 +1745,7 @@ _08009CD2:
 	b _08009CF8
 	.align 2, 0
 _08009CDC: .4byte 0x0300310C
-_08009CE0: .4byte 0x020226A0
+_08009CE0: .4byte gLinkPlayers
 _08009CE4:
 	adds r0, r4, #0
 	adds r0, #0x14
@@ -1784,7 +1784,7 @@ _08009CF8:
 	ldr r3, _08009D38
 	b _08009DF0
 	.align 2, 0
-_08009D30: .4byte 0x020226A0
+_08009D30: .4byte gLinkPlayers
 _08009D34: .4byte 0x00001133
 _08009D38: .4byte 0x03000D5C
 _08009D3C:
@@ -1860,7 +1860,7 @@ _08009DBA:
 	b _08009DF0
 	.align 2, 0
 _08009DC4: .4byte 0x03000D5C
-_08009DC8: .4byte 0x020226A0
+_08009DC8: .4byte gLinkPlayers
 _08009DCC: .4byte 0x00002266
 _08009DD0: .4byte 0x00002277
 _08009DD4: .4byte gSpecialVar_0x8005
@@ -1896,7 +1896,7 @@ IsLinkPlayerDataExchangeComplete: @ 0x08009E00
 	ldr r5, _08009E0C
 	b _08009E30
 	.align 2, 0
-_08009E0C: .4byte 0x020226A0
+_08009E0C: .4byte gLinkPlayers
 _08009E10:
 	lsls r0, r4, #3
 	subs r0, r0, r4
@@ -1959,7 +1959,7 @@ GetLinkPlayerTrainerId: @ 0x08009E68
 	ldr r0, [r1]
 	bx lr
 	.align 2, 0
-_08009E7C: .4byte 0x020226A0
+_08009E7C: .4byte gLinkPlayers
 	thumb_func_end GetLinkPlayerTrainerId
 
 	thumb_func_start ResetLinkPlayers
@@ -1980,7 +1980,7 @@ _08009E86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009EA0: .4byte 0x020226A0
+_08009EA0: .4byte gLinkPlayers
 	thumb_func_end ResetLinkPlayers
 
 	thumb_func_start ResetBlockSend
@@ -3009,7 +3009,7 @@ _0800A5DC:
 	.align 2, 0
 _0800A5FC: .4byte 0x030031A0
 _0800A600: .4byte 0x030031C0
-_0800A604: .4byte 0x020226A0
+_0800A604: .4byte gLinkPlayers
 _0800A608: .4byte sSavedLinkPlayers
 	thumb_func_end SaveLinkPlayers
 
@@ -3094,10 +3094,10 @@ _0800A678:
 	b _0800A6AA
 	.align 2, 0
 _0800A694: .4byte 0x030031A0
-_0800A698: .4byte 0x020226A0
+_0800A698: .4byte gLinkPlayers
 _0800A69C: .4byte sSavedLinkPlayers
 _0800A6A0: .4byte 0x00002288
-_0800A6A4: .4byte 0x0202267E
+_0800A6A4: .4byte gLinkType
 _0800A6A8:
 	movs r0, #0
 _0800A6AA:
@@ -3190,7 +3190,7 @@ _0800A73C:
 	.align 2, 0
 _0800A748: .4byte 0x030031A0
 _0800A74C: .4byte sSavedLinkPlayers
-_0800A750: .4byte 0x020226A0
+_0800A750: .4byte gLinkPlayers
 _0800A754: .4byte 0x0300310C
 _0800A758: .4byte CB2_LinkError
 	thumb_func_end CheckLinkPlayersMatchSaved
@@ -3395,7 +3395,7 @@ _0800A8B8:
 	bx r0
 	.align 2, 0
 _0800A8C0: .4byte 0x03003190
-_0800A8C4: .4byte 0x02022C90
+_0800A8C4: .4byte gBattleTypeFlags
 _0800A8C8: .4byte 0x030027E8
 _0800A8CC: .4byte 0x030031E0
 _0800A8D0: .4byte 0x03003184
@@ -4123,8 +4123,8 @@ _0800AEC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800AED0: .4byte 0x0202207C
-_0800AED4: .4byte 0x020226A0
+_0800AED0: .4byte gBlockRecvBuffer
+_0800AED4: .4byte gLinkPlayers
 _0800AED8: .4byte sASCIIGameFreakInc
 _0800AEDC: .4byte CB2_LinkError
 	thumb_func_end LinkPlayerFromBlock

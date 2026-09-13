@@ -153,7 +153,7 @@ AnimTask_AttackerFadeToInvisible_Step: @ 0x08113FAC
 	b _0811402E
 	.align 2, 0
 _08114018: .4byte 0x03005B60
-_0811401C: .4byte 0x020205AC
+_0811401C: .4byte gSprites
 _08114020: .4byte gBattlerSpriteIds
 _08114024: .4byte gBattleAnimAttacker
 _08114028:
@@ -1676,7 +1676,7 @@ _08114BFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08114C0C: .4byte 0x020205AC
+_08114C0C: .4byte gSprites
 	thumb_func_end SetAllBattlersSpritePriority
 
 	thumb_func_start AnimTask_InitMementoShadow
@@ -1760,7 +1760,7 @@ _08114C9E:
 	bx r0
 	.align 2, 0
 _08114CB4: .4byte gBattleAnimAttacker
-_08114CB8: .4byte 0x020205AC
+_08114CB8: .4byte gSprites
 _08114CBC: .4byte gBattlerSpriteIds
 	thumb_func_end AnimTask_InitMementoShadow
 
@@ -1950,7 +1950,7 @@ _08114E48: .4byte 0x00003F3D
 _08114E4C: .4byte 0x00003F42
 _08114E50: .4byte 0x00000C08
 _08114E54: .4byte gBattleAnimAttacker
-_08114E58: .4byte 0x020205AC
+_08114E58: .4byte gSprites
 _08114E5C: .4byte gBattlerSpriteIds
 _08114E60: .4byte gContestResources
 _08114E64:
@@ -2055,7 +2055,7 @@ _08114F3C: .4byte gMetalShineTilemap
 _08114F40: .4byte gMetalShineGfx
 _08114F44: .4byte gMetalShinePalette
 _08114F48: .4byte gBattle_BG1_X
-_08114F4C: .4byte 0x020205AC
+_08114F4C: .4byte gSprites
 _08114F50: .4byte gBattle_BG1_Y
 _08114F54: .4byte gBattleAnimArgs
 _08114F58:
@@ -2192,7 +2192,7 @@ _08115008:
 	.align 2, 0
 _08115060: .4byte 0x03005B60
 _08115064: .4byte gBattle_BG1_X
-_08115068: .4byte 0x020205AC
+_08115068: .4byte gSprites
 _0811506C: .4byte gBattlerSpriteIds
 _08115070: .4byte gBattleAnimAttacker
 _08115074:
@@ -2340,7 +2340,7 @@ _0811519A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081151A8: .4byte 0x020205AC
+_081151A8: .4byte gSprites
 _081151AC: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_SetGreyscaleOrOriginalPal
 

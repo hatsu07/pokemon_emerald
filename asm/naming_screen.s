@@ -292,7 +292,7 @@ _080E2490:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E24A8: .4byte 0x020205AC
+_080E24A8: .4byte gSprites
 	thumb_func_end SetSpritesVisible
 
 	thumb_func_start NamingScreen_InitBGs
@@ -1007,9 +1007,9 @@ DisplaySentToPCMessage: @ 0x080E2A78
 	bl StringCopy
 	b _080E2B08
 	.align 2, 0
-_080E2AB4: .4byte 0x02021C40
+_080E2AB4: .4byte gStringVar1
 _080E2AB8: .4byte 0x00004036
-_080E2ABC: .4byte 0x02021C54
+_080E2ABC: .4byte gStringVar2
 _080E2AC0: .4byte sNamingScreen
 _080E2AC4: .4byte 0x00001E30
 _080E2AC8:
@@ -1087,14 +1087,14 @@ _080E2B1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E2B70: .4byte 0x02021C40
+_080E2B70: .4byte gStringVar1
 _080E2B74: .4byte 0x00004036
-_080E2B78: .4byte 0x02021C54
+_080E2B78: .4byte gStringVar2
 _080E2B7C: .4byte sNamingScreen
 _080E2B80: .4byte 0x00001E30
-_080E2B84: .4byte 0x02021C68
+_080E2B84: .4byte gStringVar3
 _080E2B88: .4byte 0x000008AB
-_080E2B8C: .4byte 0x02021C7C
+_080E2B8C: .4byte gStringVar4
 _080E2B90: .4byte sTransferredToPCMessages
 _080E2B94: .4byte 0x030030B4
 	thumb_func_end DisplaySentToPCMessage
@@ -2029,7 +2029,7 @@ CursorInit: @ 0x080E3208
 _080E328C: .4byte sSpriteTemplate_Cursor
 _080E3290: .4byte sNamingScreen
 _080E3294: .4byte 0x00001E23
-_080E3298: .4byte 0x020205AC
+_080E3298: .4byte gSprites
 	thumb_func_end CursorInit
 
 	thumb_func_start NamingScreen_SetCursorPos
@@ -2067,7 +2067,7 @@ NamingScreen_SetCursorPos: @ 0x080E329C
 	.align 2, 0
 _080E32D8: .4byte sNamingScreen
 _080E32DC: .4byte 0x00001E23
-_080E32E0: .4byte 0x020205AC
+_080E32E0: .4byte gSprites
 	thumb_func_end NamingScreen_SetCursorPos
 
 	thumb_func_start GetCursorPos
@@ -2090,7 +2090,7 @@ GetCursorPos: @ 0x080E32E4
 	.align 2, 0
 _080E3304: .4byte sNamingScreen
 _080E3308: .4byte 0x00001E23
-_080E330C: .4byte 0x020205AC
+_080E330C: .4byte gSprites
 	thumb_func_end GetCursorPos
 
 	thumb_func_start NamingScreen_MoveCursorToOKButton
@@ -2142,7 +2142,7 @@ SetCursorInvisibility: @ 0x080E3320
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3368: .4byte 0x020205AC
+_080E3368: .4byte gSprites
 _080E336C: .4byte sNamingScreen
 _080E3370: .4byte 0x00001E23
 _080E3374: .4byte 0xFFFFFF00
@@ -2179,7 +2179,7 @@ SetCursorFlashing: @ 0x080E3378
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E33B0: .4byte 0x020205AC
+_080E33B0: .4byte gSprites
 _080E33B4: .4byte sNamingScreen
 _080E33B8: .4byte 0x00001E23
 	thumb_func_end SetCursorFlashing
@@ -2204,7 +2204,7 @@ SquishCursor: @ 0x080E33BC
 	.align 2, 0
 _080E33DC: .4byte sNamingScreen
 _080E33E0: .4byte 0x00001E23
-_080E33E4: .4byte 0x020205AC
+_080E33E4: .4byte gSprites
 	thumb_func_end SquishCursor
 
 	thumb_func_start IsCursorAnimFinished
@@ -2225,7 +2225,7 @@ IsCursorAnimFinished: @ 0x080E33E8
 	lsrs r0, r0, #0x1f
 	bx lr
 	.align 2, 0
-_080E3408: .4byte 0x020205AC
+_080E3408: .4byte gSprites
 _080E340C: .4byte sNamingScreen
 _080E3410: .4byte 0x00001E23
 	thumb_func_end IsCursorAnimFinished
@@ -2344,7 +2344,7 @@ CreatePageSwitcherSprites: @ 0x080E344C
 _080E34F0: .4byte sSpriteTemplate_PageSwapFrame
 _080E34F4: .4byte sNamingScreen
 _080E34F8: .4byte 0x00001E24
-_080E34FC: .4byte 0x020205AC
+_080E34FC: .4byte gSprites
 _080E3500: .4byte sSubspriteTable_PageSwapFrame
 _080E3504: .4byte sSpriteTemplate_PageSwapText
 _080E3508: .4byte sSubspriteTable_PageSwapText
@@ -2373,7 +2373,7 @@ StartPageSwapButtonAnim: @ 0x080E3510
 	.align 2, 0
 _080E3534: .4byte sNamingScreen
 _080E3538: .4byte 0x00001E24
-_080E353C: .4byte 0x020205AC
+_080E353C: .4byte gSprites
 _080E3540: .4byte 0x00001E22
 	thumb_func_end StartPageSwapButtonAnim
 
@@ -2436,7 +2436,7 @@ PageSwapSprite_Init: @ 0x080E356C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E35B4: .4byte 0x020205AC
+_080E35B4: .4byte gSprites
 _080E35B8: .4byte sNamingScreen
 _080E35BC: .4byte 0x00001E22
 	thumb_func_end PageSwapSprite_Init
@@ -2502,7 +2502,7 @@ _080E3628:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E3630: .4byte 0x020205AC
+_080E3630: .4byte gSprites
 _080E3634: .4byte 0x0000FFFC
 	thumb_func_end PageSwapSprite_SlideOff
 
@@ -2540,7 +2540,7 @@ _080E366C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E3674: .4byte 0x020205AC
+_080E3674: .4byte gSprites
 	thumb_func_end PageSwapSprite_SlideOn
 
 	thumb_func_start SetPageSwapButtonGfx
@@ -2644,7 +2644,7 @@ CreateBackOkSprites: @ 0x080E36D8
 	bx r0
 	.align 2, 0
 _080E3740: .4byte sSpriteTemplate_BackButton
-_080E3744: .4byte 0x020205AC
+_080E3744: .4byte gSprites
 _080E3748: .4byte sSubspriteTable_Button
 _080E374C: .4byte sSpriteTemplate_OkButton
 	thumb_func_end CreateBackOkSprites
@@ -2746,7 +2746,7 @@ _080E3800:
 _080E3808: .4byte sNamingScreen
 _080E380C: .4byte 0x00001E16
 _080E3810: .4byte sSpriteTemplate_InputArrow
-_080E3814: .4byte 0x020205AC
+_080E3814: .4byte gSprites
 _080E3818: .4byte 0x00001E28
 _080E381C: .4byte sSpriteTemplate_Underscore
 	thumb_func_end CreateUnderscoreSprites
@@ -2823,7 +2823,7 @@ NamingScreen_CreatePlayerIcon: @ 0x080E3850
 _080E389C: .4byte sNamingScreen
 _080E38A0: .4byte 0x00001E34
 _080E38A4: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080E38A8: .4byte 0x020205AC
+_080E38A8: .4byte gSprites
 	thumb_func_end NamingScreen_CreatePlayerIcon
 
 	thumb_func_start NamingScreen_CreatePCIcon
@@ -2853,7 +2853,7 @@ NamingScreen_CreatePCIcon: @ 0x080E38AC
 	bx r0
 	.align 2, 0
 _080E38E0: .4byte sSpriteTemplate_PCIcon
-_080E38E4: .4byte 0x020205AC
+_080E38E4: .4byte gSprites
 _080E38E8: .4byte sSubspriteTable_PCIcon
 	thumb_func_end NamingScreen_CreatePCIcon
 
@@ -2898,7 +2898,7 @@ _080E3934: .4byte sNamingScreen
 _080E3938: .4byte 0x00001E34
 _080E393C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E3940: .4byte 0x00001E38
-_080E3944: .4byte 0x020205AC
+_080E3944: .4byte gSprites
 	thumb_func_end NamingScreen_CreateMonIcon
 
 	thumb_func_start NamingScreen_CreateWandaDadIcon
@@ -2931,7 +2931,7 @@ NamingScreen_CreateWandaDadIcon: @ 0x080E3948
 	bx r0
 	.align 2, 0
 _080E3980: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080E3984: .4byte 0x020205AC
+_080E3984: .4byte gSprites
 	thumb_func_end NamingScreen_CreateWandaDadIcon
 
 	thumb_func_start HandleKeyboardEvent

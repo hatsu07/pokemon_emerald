@@ -76,8 +76,8 @@ PrintNumPlayersInLink: @ 0x080B1C9C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B1CEC: .4byte 0x02021C40
-_080B1CF0: .4byte 0x02021C7C
+_080B1CEC: .4byte gStringVar1
+_080B1CF0: .4byte gStringVar4
 _080B1CF4: .4byte gText_NumPlayerLink
 	thumb_func_end PrintNumPlayersInLink
 
@@ -187,7 +187,7 @@ _080B1D78: .4byte .LExchangeDataAndGetLinkupStatus_JumpTable
 	movs r0, #4
 	b _080B1DCE
 	.align 2, 0
-_080B1DC4: .4byte 0x02021C40
+_080B1DC4: .4byte gStringVar1
 .LExchangeDataAndGetLinkupStatus_Case6:
 	movs r0, #0xa
 	b _080B1DCE
@@ -258,7 +258,7 @@ CheckLinkCanceledBeforeConnection: @ 0x080B1E08
 	b _080B1E4E
 	.align 2, 0
 _080B1E3C: .4byte 0x03002360
-_080B1E40: .4byte 0x0202267E
+_080B1E40: .4byte gLinkType
 _080B1E44: .4byte 0x03005B60
 _080B1E48: .4byte Task_LinkupFailed
 _080B1E4C:
@@ -308,7 +308,7 @@ _080B1E96:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B1E9C: .4byte 0x0202267E
+_080B1E9C: .4byte gLinkType
 _080B1EA0: .4byte 0x03005B60
 _080B1EA4: .4byte Task_LinkupFailed
 	thumb_func_end CheckLinkCanceled
@@ -583,7 +583,7 @@ _080B20C0:
 	.align 2, 0
 _080B20CC: .4byte 0x03005B68
 _080B20D0: .4byte 0x03002360
-_080B20D4: .4byte 0x02021C40
+_080B20D4: .4byte gStringVar1
 _080B20D8: .4byte gText_ConfirmStartLinkWithXPlayers
 _080B20DC: .4byte Task_LinkupTryConfirmation
 	thumb_func_end Task_LinkupAwaitConfirmation
@@ -1010,8 +1010,8 @@ _080B243A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B2460: .4byte 0x02021C40
-_080B2464: .4byte 0x02021C54
+_080B2460: .4byte gStringVar1
+_080B2464: .4byte gStringVar2
 _080B2468: .4byte gSpeciesNames
 _080B246C: .4byte gSpecialVar_0x8005
 	thumb_func_end AreBattleTowerLinkSpeciesSame
@@ -1053,7 +1053,7 @@ _080B248E:
 	b _080B24FE
 	.align 2, 0
 _080B24B4: .4byte gTrainerCards
-_080B24B8: .4byte 0x0202267E
+_080B24B8: .4byte gLinkType
 _080B24BC: .4byte 0x00002266
 _080B24C0: .4byte 0x03005B60
 _080B24C4: .4byte Task_StopLinkup
@@ -1110,7 +1110,7 @@ Task_LinkupAwaitTrainerCardData: @ 0x080B250C
 	ldr r6, _080B2534
 	b _080B255A
 	.align 2, 0
-_080B2534: .4byte 0x020226A0
+_080B2534: .4byte gLinkPlayers
 _080B2538:
 	movs r0, #0x64
 	muls r0, r4, r0
@@ -1146,7 +1146,7 @@ _080B2578:
 	bx r0
 	.align 2, 0
 _080B2580: .4byte gTrainerCards
-_080B2584: .4byte 0x0202207C
+_080B2584: .4byte gBlockRecvBuffer
 _080B2588: .4byte gSpecialVar_Result
 	thumb_func_end Task_LinkupAwaitTrainerCardData
 
@@ -1301,7 +1301,7 @@ _080B26A6:
 	ldr r4, _080B26B4
 	b _080B270C
 	.align 2, 0
-_080B26B0: .4byte 0x0202267E
+_080B26B0: .4byte gLinkType
 _080B26B4: .4byte 0x00002233
 _080B26B8:
 	movs r3, #2
@@ -1309,7 +1309,7 @@ _080B26B8:
 	ldr r4, _080B26C4
 	b _080B270C
 	.align 2, 0
-_080B26C0: .4byte 0x0202267E
+_080B26C0: .4byte gLinkType
 _080B26C4: .4byte 0x00002244
 _080B26C8:
 	movs r3, #4
@@ -1318,7 +1318,7 @@ _080B26C8:
 	ldr r4, _080B26D8
 	b _080B270C
 	.align 2, 0
-_080B26D4: .4byte 0x0202267E
+_080B26D4: .4byte gLinkType
 _080B26D8: .4byte 0x00002255
 _080B26DC:
 	movs r3, #2
@@ -1337,7 +1337,7 @@ _080B26DC:
 	.align 2, 0
 _080B26F8: .4byte 0x03005AF0
 _080B26FC: .4byte 0x00000CA9
-_080B2700: .4byte 0x0202267E
+_080B2700: .4byte gLinkType
 _080B2704: .4byte 0x00002266
 _080B2708:
 	ldr r1, _080B2720
@@ -1353,7 +1353,7 @@ _080B2710:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2720: .4byte 0x0202267E
+_080B2720: .4byte gLinkType
 _080B2724: .4byte 0x00002277
 	thumb_func_end TryBattleLinkup
 
@@ -1373,9 +1373,9 @@ TryTradeLinkup: @ 0x080B2728
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2744: .4byte 0x0202267E
+_080B2744: .4byte gLinkType
 _080B2748: .4byte 0x00001133
-_080B274C: .4byte 0x02022C90
+_080B274C: .4byte gBattleTypeFlags
 	thumb_func_end TryTradeLinkup
 
 	thumb_func_start TryRecordMixLinkup
@@ -1398,9 +1398,9 @@ TryRecordMixLinkup: @ 0x080B2750
 	bx r0
 	.align 2, 0
 _080B2774: .4byte gSpecialVar_Result
-_080B2778: .4byte 0x0202267E
+_080B2778: .4byte gLinkType
 _080B277C: .4byte 0x00003311
-_080B2780: .4byte 0x02022C90
+_080B2780: .4byte gBattleTypeFlags
 	thumb_func_end TryRecordMixLinkup
 
 	thumb_func_start TryBerryBlenderLinkup
@@ -1419,9 +1419,9 @@ TryBerryBlenderLinkup: @ 0x080B2784
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B27A0: .4byte 0x0202267E
+_080B27A0: .4byte gLinkType
 _080B27A4: .4byte 0x00004411
-_080B27A8: .4byte 0x02022C90
+_080B27A8: .4byte gBattleTypeFlags
 	thumb_func_end TryBerryBlenderLinkup
 
 	thumb_func_start TryContestGModeLinkup
@@ -1440,9 +1440,9 @@ TryContestGModeLinkup: @ 0x080B27AC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B27C8: .4byte 0x0202267E
+_080B27C8: .4byte gLinkType
 _080B27CC: .4byte 0x00006601
-_080B27D0: .4byte 0x02022C90
+_080B27D0: .4byte gBattleTypeFlags
 	thumb_func_end TryContestGModeLinkup
 
 	thumb_func_start TryContestEModeLinkup
@@ -1461,9 +1461,9 @@ TryContestEModeLinkup: @ 0x080B27D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B27F0: .4byte 0x0202267E
+_080B27F0: .4byte gLinkType
 _080B27F4: .4byte 0x00006602
-_080B27F8: .4byte 0x02022C90
+_080B27F8: .4byte gBattleTypeFlags
 	thumb_func_end TryContestEModeLinkup
 
 	thumb_func_start CreateTask_ReestablishCableClubLink
@@ -1507,21 +1507,21 @@ _080B282C: .4byte .LCreateTask_ReestablishCableClubLink_JumpTable
 	ldr r2, _080B2860
 	b _080B28D0
 	.align 2, 0
-_080B285C: .4byte 0x0202267E
+_080B285C: .4byte gLinkType
 _080B2860: .4byte 0x00002233
 .LCreateTask_ReestablishCableClubLink_Case1:
 	ldr r1, _080B286C
 	ldr r2, _080B2870
 	b _080B28D0
 	.align 2, 0
-_080B286C: .4byte 0x0202267E
+_080B286C: .4byte gLinkType
 _080B2870: .4byte 0x00002244
 .LCreateTask_ReestablishCableClubLink_Case4:
 	ldr r1, _080B287C
 	ldr r2, _080B2880
 	b _080B28D0
 	.align 2, 0
-_080B287C: .4byte 0x0202267E
+_080B287C: .4byte gLinkType
 _080B2880: .4byte 0x00002255
 .LCreateTask_ReestablishCableClubLink_Case8:
 	ldr r0, _080B289C
@@ -1539,21 +1539,21 @@ _080B2880: .4byte 0x00002255
 	.align 2, 0
 _080B289C: .4byte 0x03005AF0
 _080B28A0: .4byte 0x00000CA9
-_080B28A4: .4byte 0x0202267E
+_080B28A4: .4byte gLinkType
 _080B28A8: .4byte 0x00002266
 _080B28AC:
 	ldr r1, _080B28B4
 	ldr r2, _080B28B8
 	b _080B28D0
 	.align 2, 0
-_080B28B4: .4byte 0x0202267E
+_080B28B4: .4byte gLinkType
 _080B28B8: .4byte 0x00002277
 .LCreateTask_ReestablishCableClubLink_Case2:
 	ldr r1, _080B28C4
 	ldr r2, _080B28C8
 	b _080B28D0
 	.align 2, 0
-_080B28C4: .4byte 0x0202267E
+_080B28C4: .4byte gLinkType
 _080B28C8: .4byte 0x00001111
 .LCreateTask_ReestablishCableClubLink_Case3:
 	ldr r1, _080B28E4
@@ -1571,7 +1571,7 @@ _080B28E0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B28E4: .4byte 0x0202267E
+_080B28E4: .4byte gLinkType
 _080B28E8: .4byte 0x00003322
 _080B28EC: .4byte Task_ReestablishLink
 	thumb_func_end CreateTask_ReestablishCableClubLink
@@ -1746,20 +1746,20 @@ _080B2A26:
 	movs r0, #0xa
 	b _080B2A50
 	.align 2, 0
-_080B2A2C: .4byte 0x02022C90
+_080B2A2C: .4byte gBattleTypeFlags
 _080B2A30:
 	ldr r1, _080B2A38
 	movs r0, #0xb
 	b _080B2A50
 	.align 2, 0
-_080B2A38: .4byte 0x02022C90
+_080B2A38: .4byte gBattleTypeFlags
 _080B2A3C:
 	bl ReducePlayerPartyToSelectedMons
 	ldr r1, _080B2A48
 	movs r0, #0x4b
 	b _080B2A50
 	.align 2, 0
-_080B2A48: .4byte 0x02022C90
+_080B2A48: .4byte gBattleTypeFlags
 _080B2A4C:
 	ldr r1, _080B2A58
 	ldr r0, _080B2A5C
@@ -1769,7 +1769,7 @@ _080B2A52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2A58: .4byte 0x02022C90
+_080B2A58: .4byte gBattleTypeFlags
 _080B2A5C: .4byte 0x0000014B
 	thumb_func_end SetLinkBattleTypeFlags
 
@@ -1813,7 +1813,7 @@ _080B2A88: .4byte .LTask_StartWiredCableClubBattle_JumpTable
 	bl ClearLinkCallback_2
 	b _080B2AF2
 	.align 2, 0
-_080B2ABC: .4byte 0x0202267E
+_080B2ABC: .4byte gLinkType
 _080B2AC0: .4byte 0x00002211
 .LTask_StartWiredCableClubBattle_Case1:
 	ldr r0, _080B2AD0
@@ -1859,7 +1859,7 @@ _080B2AFC: .4byte 0x030031C4
 	bl PlayMapChosenOrBattleBGM
 	b _080B2B24
 	.align 2, 0
-_080B2B14: .4byte 0x020226A0
+_080B2B14: .4byte gLinkPlayers
 _080B2B18: .4byte 0x000001DD
 _080B2B1C:
 	movs r0, #0xee
@@ -1940,7 +1940,7 @@ _080B2B90: .4byte .LTask_StartWirelessCableClubBattle_JumpTable
 	strh r0, [r5]
 	b _080B2CDA
 	.align 2, 0
-_080B2BD0: .4byte 0x0202267E
+_080B2BD0: .4byte gLinkType
 _080B2BD4: .4byte 0x00002211
 .LTask_StartWirelessCableClubBattle_Case1:
 	ldr r0, _080B2BEC
@@ -1978,7 +1978,7 @@ _080B2C00: .4byte gLocalLinkPlayer
 	ldr r6, _080B2C1C
 	b _080B2C40
 	.align 2, 0
-_080B2C1C: .4byte 0x020226A0
+_080B2C1C: .4byte gLinkPlayers
 _080B2C20:
 	lsls r1, r4, #8
 	ldr r2, _080B2C54
@@ -2005,7 +2005,7 @@ _080B2C40:
 	strh r0, [r5]
 	b _080B2CDA
 	.align 2, 0
-_080B2C54: .4byte 0x0202207C
+_080B2C54: .4byte gBlockRecvBuffer
 .LTask_StartWirelessCableClubBattle_Case4:
 	ldrh r0, [r5, #2]
 	adds r0, #1
@@ -2041,7 +2041,7 @@ _080B2C54: .4byte 0x0202207C
 	bl PlayMapChosenOrBattleBGM
 	b _080B2CAC
 	.align 2, 0
-_080B2C9C: .4byte 0x020226A0
+_080B2C9C: .4byte gLinkPlayers
 _080B2CA0: .4byte 0x000001DD
 _080B2CA4:
 	movs r0, #0xee
@@ -2072,7 +2072,7 @@ _080B2CDA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2CE0: .4byte 0x020226A0
+_080B2CE0: .4byte gLinkPlayers
 _080B2CE4: .4byte 0x00002211
 _080B2CE8: .4byte gSpecialVar_0x8004
 _080B2CEC: .4byte gTrainerBattleOpponent_A
@@ -2174,7 +2174,7 @@ CB2_ReturnFromCableClubBattle: @ 0x080B2D68
 	beq _080B2DF0
 	b _080B2E0E
 	.align 2, 0
-_080B2DB8: .4byte 0x02022C90
+_080B2DB8: .4byte gBattleTypeFlags
 _080B2DBC: .4byte gSpecialVar_0x8004
 _080B2DC0: .4byte 0x03005B14
 _080B2DC4: .4byte 0x0300319C
@@ -2195,7 +2195,7 @@ _080B2DCC:
 	bl MysteryGift_TryIncrementStat
 	b _080B2E0E
 	.align 2, 0
-_080B2DEC: .4byte 0x020226A0
+_080B2DEC: .4byte gLinkPlayers
 _080B2DF0:
 	ldr r4, _080B2E1C
 	bl GetMultiplayerId
@@ -2218,7 +2218,7 @@ _080B2E0E:
 	ldr r0, _080B2E24
 	b _080B2E2C
 	.align 2, 0
-_080B2E1C: .4byte 0x020226A0
+_080B2E1C: .4byte gLinkPlayers
 _080B2E20: .4byte 0x03002360
 _080B2E24: .4byte CB2_CloseLinkAndReturnToUnionRoom
 _080B2E28:
@@ -2583,7 +2583,7 @@ ColosseumPlayerSpotTriggered: @ 0x080B30C4
 	bl CreateTask_EnterCableClubSeat
 	b _080B30F6
 	.align 2, 0
-_080B30E0: .4byte 0x0202267E
+_080B30E0: .4byte gLinkType
 _080B30E4: .4byte 0x00002211
 _080B30E8: .4byte 0x0300319C
 _080B30EC: .4byte Task_StartWirelessCableClubBattle
@@ -2655,9 +2655,9 @@ GetLinkTrainerCardColor: @ 0x080B3130
 	b _080B3182
 	.align 2, 0
 _080B316C: .4byte gSpecialVar_0x8006
-_080B3170: .4byte 0x02021C40
-_080B3174: .4byte 0x020226A8
-_080B3178: .4byte 0x02021C54
+_080B3170: .4byte gStringVar1
+_080B3174: .4byte gLinkPlayers_Player0Name
+_080B3178: .4byte gStringVar2
 _080B317C: .4byte gCableClubData_0852B23F
 _080B3180:
 	movs r0, #0
@@ -2884,6 +2884,6 @@ _080B332E:
 	bx r0
 	.align 2, 0
 _080B3334: .4byte 0x0300319C
-_080B3338: .4byte 0x0202267E
+_080B3338: .4byte gLinkType
 _080B333C: .4byte 0x00002288
 	thumb_func_end SetCableClubLinkTypeIfNotConnected

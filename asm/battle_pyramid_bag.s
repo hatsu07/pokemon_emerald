@@ -654,8 +654,8 @@ PyramidBag_CopyItemName: @ 0x081C4C14
 	bl StringExpandPlaceholders
 	b _081C4C60
 	.align 2, 0
-_081C4C4C: .4byte 0x02021C40
-_081C4C50: .4byte 0x02021C54
+_081C4C4C: .4byte gStringVar1
+_081C4C50: .4byte gStringVar2
 _081C4C54: .4byte gText_NumberItem_TMBerry
 _081C4C58:
 	adds r0, r4, #0
@@ -830,11 +830,11 @@ _081C4DB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4DBC: .4byte 0x02021C40
+_081C4DBC: .4byte gStringVar1
 _081C4DC0: .4byte 0x03005AF0
 _081C4DC4: .4byte 0x00000CA9
 _081C4DC8: .4byte 0x00000E54
-_081C4DCC: .4byte 0x02021C7C
+_081C4DCC: .4byte gStringVar4
 _081C4DD0: .4byte gText_xVar1
 	thumb_func_end PrintItemQuantity
 
@@ -902,10 +902,10 @@ _081C4E34:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4E5C: .4byte 0x02021C40
+_081C4E5C: .4byte gStringVar1
 _081C4E60: .4byte gItemUseContextTextPointers+48
 _081C4E64: .4byte gPyramidBagMenuState
-_081C4E68: .4byte 0x02021C7C
+_081C4E68: .4byte gStringVar4
 _081C4E6C: .4byte gText_ReturnToVar1
 	thumb_func_end PrintItemDescription
 
@@ -1897,8 +1897,8 @@ _081C561C: .4byte gPyramidBagMenu
 _081C5620: .4byte 0x00000818
 _081C5624: .4byte gBattlePyramidBagData_085EF75C
 _081C5628: .4byte gSpecialVar_ItemId
-_081C562C: .4byte 0x02021C40
-_081C5630: .4byte 0x02021C7C
+_081C562C: .4byte gStringVar1
+_081C5630: .4byte gStringVar4
 _081C5634: .4byte gText_Var1IsSelected
 _081C5638:
 	cmp r0, #2
@@ -2553,8 +2553,8 @@ _081C5B60:
 	bx r0
 	.align 2, 0
 _081C5B68: .4byte gSpecialVar_ItemId
-_081C5B6C: .4byte 0x02021C40
-_081C5B70: .4byte 0x02021C7C
+_081C5B6C: .4byte gStringVar1
+_081C5B70: .4byte gStringVar4
 _081C5B74: .4byte gText_TossHowManyVar1s
 _081C5B78: .4byte PyramidBag_Task_ChooseHowManyToToss
 	thumb_func_end BagAction_Toss
@@ -2608,9 +2608,9 @@ AskConfirmToss: @ 0x081C5B7C
 	.align 2, 0
 _081C5BE0: .4byte 0x03005B68
 _081C5BE4: .4byte gSpecialVar_ItemId
-_081C5BE8: .4byte 0x02021C40
-_081C5BEC: .4byte 0x02021C54
-_081C5BF0: .4byte 0x02021C7C
+_081C5BE8: .4byte gStringVar1
+_081C5BEC: .4byte gStringVar2
+_081C5BF0: .4byte gStringVar4
 _081C5BF4: .4byte gText_ConfirmTossItems
 _081C5BF8: .4byte sPyramidBagYesNoTossFunctions
 	thumb_func_end AskConfirmToss
@@ -2671,8 +2671,8 @@ ShowNumToToss: @ 0x081C5C30
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5C70: .4byte 0x02021C40
-_081C5C74: .4byte 0x02021C7C
+_081C5C70: .4byte gStringVar1
+_081C5C74: .4byte gStringVar4
 _081C5C78: .4byte gText_xVar1
 	thumb_func_end ShowNumToToss
 
@@ -2706,8 +2706,8 @@ UpdateNumToToss: @ 0x081C5C7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5CB8: .4byte 0x02021C40
-_081C5CBC: .4byte 0x02021C7C
+_081C5CB8: .4byte gStringVar1
+_081C5CBC: .4byte gStringVar4
 _081C5CC0: .4byte gText_xVar1
 	thumb_func_end UpdateNumToToss
 
@@ -2829,9 +2829,9 @@ TossItem: @ 0x081C5D5C
 	.align 2, 0
 _081C5DC0: .4byte 0x03005B68
 _081C5DC4: .4byte gSpecialVar_ItemId
-_081C5DC8: .4byte 0x02021C40
-_081C5DCC: .4byte 0x02021C54
-_081C5DD0: .4byte 0x02021C7C
+_081C5DC8: .4byte gStringVar1
+_081C5DCC: .4byte gStringVar2
+_081C5DD0: .4byte gStringVar4
 _081C5DD4: .4byte gText_ThrewAwayVar2Var1s
 _081C5DD8: .4byte Task_TossItem
 	thumb_func_end TossItem
@@ -2961,8 +2961,8 @@ ShowCantHoldMessage: @ 0x081C5EBC
 	bx r0
 	.align 2, 0
 _081C5EE8: .4byte gSpecialVar_ItemId
-_081C5EEC: .4byte 0x02021C40
-_081C5EF0: .4byte 0x02021C7C
+_081C5EEC: .4byte gStringVar1
+_081C5EF0: .4byte gStringVar4
 _081C5EF4: .4byte gText_Var1CantBeHeld
 _081C5EF8: .4byte Task_WaitCloseErrorMessage
 	thumb_func_end ShowCantHoldMessage
@@ -3179,8 +3179,8 @@ _081C60A8: .4byte 0x00000814
 _081C60AC: .4byte 0x03005AF0
 _081C60B0: .4byte 0x00000CA9
 _081C60B4: .4byte 0x00000E2C
-_081C60B8: .4byte 0x02021C40
-_081C60BC: .4byte 0x02021C7C
+_081C60B8: .4byte gStringVar1
+_081C60BC: .4byte gStringVar4
 _081C60C0: .4byte gText_MoveVar1Where
 _081C60C4: .4byte Task_ItemSwapHandleInput
 	thumb_func_end Task_BeginItemSwap
@@ -3871,7 +3871,7 @@ _081C6640:
 _081C6648: .4byte gPyramidBagMenu
 _081C664C: .4byte 0x00000804
 _081C6650: .4byte 0x00001024
-_081C6654: .4byte 0x020205AC
+_081C6654: .4byte gSprites
 	thumb_func_end FreeItemIconSprite
 
 	thumb_func_start LoadPyramidBagPalette
@@ -3969,7 +3969,7 @@ _081C6710:
 	.align 2, 0
 _081C6718: .4byte gPyramidBagMenu
 _081C671C: .4byte 0x00000804
-_081C6720: .4byte 0x020205AC
+_081C6720: .4byte gSprites
 _081C6724: .4byte SpriteCB_BagWaitForShake
 	thumb_func_end ShakePyramidBag
 
@@ -4043,7 +4043,7 @@ _081C67A0:
 _081C67A8: .4byte gPyramidBagMenu
 _081C67AC: .4byte 0x00000805
 _081C67B0: .4byte 0x00001025
-_081C67B4: .4byte 0x020205AC
+_081C67B4: .4byte gSprites
 	thumb_func_end ShowItemImage
 
 	thumb_func_start FreeItemIconSpriteByAltId

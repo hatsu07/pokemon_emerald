@@ -779,7 +779,7 @@ _080A2C5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2C64: .4byte 0x02022C90
+_080A2C64: .4byte gBattleTypeFlags
 _080A2C68: .4byte 0x030074D0
 _080A2C6C: .4byte 0x0000FFFF
 	thumb_func_end PlayCry4

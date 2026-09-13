@@ -233,7 +233,7 @@ _0810FC06:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FC0C: .4byte 0x020205AC
+_0810FC0C: .4byte gSprites
 _0810FC10: .4byte gBattlerSpriteIds
 _0810FC14: .4byte AnimDefensiveWall_Step2
 	thumb_func_end AnimDefensiveWall_Step1
@@ -417,7 +417,7 @@ _0810FD62:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810FD68: .4byte 0x020205AC
+_0810FD68: .4byte gSprites
 _0810FD6C: .4byte gBattlerSpriteIds
 _0810FD70: .4byte AnimDefensiveWall_Step5
 	thumb_func_end AnimDefensiveWall_Step4
@@ -919,7 +919,7 @@ _08110128:
 	strh r0, [r4, #0xe]
 	b _08110186
 	.align 2, 0
-_0811014C: .4byte 0x020205AC
+_0811014C: .4byte gSprites
 _08110150:
 	ldr r3, _0811018C
 	movs r0, #8
@@ -951,7 +951,7 @@ _08110186:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811018C: .4byte 0x020205AC
+_0811018C: .4byte gSprites
 	thumb_func_end AnimTask_Teleport_Step
 
 	thumb_func_start AnimTask_ImprisonOrbs
@@ -1110,7 +1110,7 @@ _081102B6:
 	ldrh r0, [r4, #0x20]
 	b _08110306
 	.align 2, 0
-_081102C4: .4byte 0x020205AC
+_081102C4: .4byte gSprites
 _081102C8:
 	ldr r0, _081102DC
 	lsls r1, r2, #4
@@ -1123,7 +1123,7 @@ _081102C8:
 	ldrh r0, [r4, #0x20]
 	b _0811030C
 	.align 2, 0
-_081102DC: .4byte 0x020205AC
+_081102DC: .4byte gSprites
 _081102E0:
 	ldr r1, _081102F4
 	lsls r0, r2, #4
@@ -1136,7 +1136,7 @@ _081102E0:
 	strh r1, [r0, #0x26]
 	b _0811030E
 	.align 2, 0
-_081102F4: .4byte 0x020205AC
+_081102F4: .4byte gSprites
 _081102F8:
 	ldr r0, _08110320
 	lsls r1, r2, #4
@@ -1161,7 +1161,7 @@ _0811030E:
 	bne _081103AA
 	b _08110386
 	.align 2, 0
-_08110320: .4byte 0x020205AC
+_08110320: .4byte gSprites
 _08110324:
 	ldrh r0, [r4, #0xa]
 	ands r1, r0
@@ -1220,7 +1220,7 @@ _08110386:
 	strh r0, [r4, #8]
 	b _081103AA
 	.align 2, 0
-_08110390: .4byte 0x020205AC
+_08110390: .4byte gSprites
 _08110394:
 	movs r0, #0x52
 	movs r1, #0
@@ -1533,7 +1533,7 @@ _08110604:
 	b _08110638
 	.align 2, 0
 _0811061C: .4byte gSkillSwapOrbSpriteTemplate
-_08110620: .4byte 0x020205AC
+_08110620: .4byte gSprites
 _08110624:
 	ldrh r0, [r5, #0xa]
 	adds r0, #1
@@ -1975,7 +1975,7 @@ _08110966:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08110974: .4byte 0x020205AC
+_08110974: .4byte gSprites
 _08110978: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0811097C: .4byte gBattleAnimArgs
 _08110980: .4byte AnimTask_TransparentCloneGrowAndShrink_Step
@@ -2101,7 +2101,7 @@ _08110A6A:
 	strh r0, [r4, #8]
 	b _08110A88
 	.align 2, 0
-_08110A74: .4byte 0x020205AC
+_08110A74: .4byte gSprites
 _08110A78:
 	ldrh r0, [r4, #0x24]
 	lsls r0, r0, #0x18

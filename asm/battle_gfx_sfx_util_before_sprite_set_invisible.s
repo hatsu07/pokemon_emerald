@@ -603,7 +603,7 @@ BattlePalaceGetTargetRetValue: @ 0x0805D210
 	movs r0, #3
 	b _0805D25A
 	.align 2, 0
-_0805D244: .4byte 0x02022C90
+_0805D244: .4byte gBattleTypeFlags
 _0805D248: .4byte gActiveBattler
 _0805D24C:
 	movs r0, #0
@@ -761,7 +761,7 @@ SpriteCB_WaitForBattlerBallReleaseAnim: @ 0x0805D330
 	strb r0, [r2]
 	b _0805D382
 	.align 2, 0
-_0805D374: .4byte 0x020205AC
+_0805D374: .4byte gSprites
 _0805D378:
 	lsls r0, r3, #0x1b
 	cmp r0, #0
@@ -1090,7 +1090,7 @@ _0805D59C:
 	movs r0, #1
 	b _0805D63A
 	.align 2, 0
-_0805D5E0: .4byte 0x020205AC
+_0805D5E0: .4byte gSprites
 _0805D5E4: .4byte gBattlerSpriteIds
 _0805D5E8:
 	ldr r0, _0805D64C
@@ -1979,7 +1979,7 @@ _0805DCD4:
 	bl LoadCompressedSpriteSheet
 	b _0805DDCA
 	.align 2, 0
-_0805DCF8: .4byte 0x02022C90
+_0805DCF8: .4byte gBattleTypeFlags
 _0805DCFC: .4byte sSpriteSheet_SafariHealthbox
 _0805DD00:
 	ldr r0, _0805DD08
@@ -2163,7 +2163,7 @@ _0805DE44:
 	bl CreateSafariPlayerHealthboxSprites
 	b _0805DE6E
 	.align 2, 0
-_0805DE64: .4byte 0x02022C90
+_0805DE64: .4byte gBattleTypeFlags
 _0805DE68:
 	ldrb r0, [r4]
 	bl CreateBattlerHealthboxSprites
@@ -2230,7 +2230,7 @@ _0805DEB4: .4byte 0x03005AD0
 	bl UpdateHealthboxAttribute
 	b _0805DF1E
 	.align 2, 0
-_0805DEF0: .4byte 0x02022C90
+_0805DEF0: .4byte gBattleTypeFlags
 _0805DEF4: .4byte 0x03005AD0
 _0805DEF8: .4byte gBattlerPartyIndexes
 _0805DEFC: .4byte gPlayerParty
@@ -2382,7 +2382,7 @@ _0805E006:
 	bx r0
 	.align 2, 0
 _0805E014: .4byte gBattlersCount
-_0805E018: .4byte 0x020205AC
+_0805E018: .4byte gSprites
 _0805E01C: .4byte gBattleSpritesDataPtr
 _0805E020: .4byte gBattlerSpriteIds
 	thumb_func_end CopyAllBattleSpritesInvisibilities
@@ -2417,7 +2417,7 @@ CopyBattleSpriteInvisibility: @ 0x0805E024
 	bx lr
 	.align 2, 0
 _0805E058: .4byte gBattleSpritesDataPtr
-_0805E05C: .4byte 0x020205AC
+_0805E05C: .4byte gSprites
 _0805E060: .4byte gBattlerSpriteIds
 	thumb_func_end CopyBattleSpriteInvisibility
 
@@ -2508,7 +2508,7 @@ _0805E0FA:
 	b _0805E396
 	.align 2, 0
 _0805E114: .4byte gBattlerSpriteIds
-_0805E118: .4byte 0x020205AC
+_0805E118: .4byte gSprites
 _0805E11C: .4byte gBattleSpritesDataPtr
 _0805E120: .4byte gBattleStruct
 _0805E124: .4byte gBattleMonForms
@@ -2814,7 +2814,7 @@ _0805E3B0: .4byte gMonFrontPicTable
 _0805E3B4: .4byte gMonSpritesGfxPtr
 _0805E3B8: .4byte gTransformedPersonalities
 _0805E3BC: .4byte gBattlerSpriteIds
-_0805E3C0: .4byte 0x020205AC
+_0805E3C0: .4byte gSprites
 _0805E3C4: .4byte 0x06010000
 _0805E3C8: .4byte 0x040000D4
 _0805E3CC: .4byte 0x84000200
@@ -2994,7 +2994,7 @@ LoadBattleMonGfxAndAnimate: @ 0x0805E510
 	bl GetSubstituteSpriteDefault_Y
 	b _0805E55A
 	.align 2, 0
-_0805E54C: .4byte 0x020205AC
+_0805E54C: .4byte gSprites
 _0805E550: .4byte gBattleMonForms
 _0805E554:
 	adds r0, r6, #0
@@ -3383,7 +3383,7 @@ _0805E7E4:
 	b _0805E87C
 	.align 2, 0
 _0805E848: .4byte gBattlersCount
-_0805E84C: .4byte 0x020205AC
+_0805E84C: .4byte gSprites
 _0805E850: .4byte gBattlerSpriteIds
 _0805E854: .4byte gBattleSpritesDataPtr
 _0805E858:
@@ -3532,7 +3532,7 @@ _0805E972:
 _0805E97C: .4byte gBattleGfxSfxUtilData_082ED028
 _0805E980: .4byte gBattleGfxSfxUtilData_082ED038
 _0805E984: .4byte gBattleSpritesDataPtr
-_0805E988: .4byte 0x020205AC
+_0805E988: .4byte gSprites
 	thumb_func_end LoadAndCreateEnemyShadowSprites
 
 	thumb_func_start SpriteCB_EnemyShadow
@@ -3572,7 +3572,7 @@ _0805E9C8:
 	b _0805EA52
 	.align 2, 0
 _0805E9D0: .4byte gBattlerSpriteIds
-_0805E9D4: .4byte 0x020205AC
+_0805E9D4: .4byte gSprites
 _0805E9D8: .4byte SpriteCB_SetInvisible
 _0805E9DC:
 	ldr r0, _0805E9F8

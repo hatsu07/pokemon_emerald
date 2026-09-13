@@ -52,7 +52,7 @@ AnimMonMoveCircular_Step: @ 0x08113808
 	strh r0, [r5, #0x2e]
 	b _081138A4
 	.align 2, 0
-_08113868: .4byte 0x020205AC
+_08113868: .4byte gSprites
 _0811386C: .4byte 0xFFFFFF00
 _08113870:
 	ldr r2, _081138AC
@@ -86,7 +86,7 @@ _081138A4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081138AC: .4byte 0x020205AC
+_081138AC: .4byte gSprites
 _081138B0: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimMonMoveCircular_Step
 

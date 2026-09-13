@@ -315,7 +315,7 @@ _08134178: .4byte MainCallback2_StarterChoose
 _0813417C: .4byte Task_StarterChoose1
 _08134180: .4byte 0x03005B60
 _08134184: .4byte gStarterChooseHandSpriteTemplate
-_08134188: .4byte 0x020205AC
+_08134188: .4byte gSprites
 _0813418C: .4byte gStarterChoosePokeballSpriteTemplate
 _08134190: .4byte gStarterPokemonSpritePositions
 _08134194: .4byte 0x030011F8
@@ -443,7 +443,7 @@ _08134290: .4byte 0x03005B60
 _08134294: .4byte 0x03002360
 _08134298: .4byte gStarterChooseCircleSpriteTemplate
 _0813429C: .4byte gStarterPokemonSpritePositions
-_081342A0: .4byte 0x020205AC
+_081342A0: .4byte gSprites
 _081342A4: .4byte gStarterChoosePokemonAffineAnims
 _081342A8: .4byte StarterPokemonSpriteCallback
 _081342AC: .4byte Task_StarterChoose3
@@ -523,7 +523,7 @@ _08134336:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813433C: .4byte 0x020205AC
+_0813433C: .4byte gSprites
 _08134340: .4byte 0x03005B60
 _08134344: .4byte Task_StarterChoose4
 	thumb_func_end Task_StarterChoose3
@@ -656,7 +656,7 @@ _08134452:
 	bx r0
 	.align 2, 0
 _08134458: .4byte 0x03005B60
-_0813445C: .4byte 0x020205AC
+_0813445C: .4byte gSprites
 _08134460: .4byte Task_StarterChoose6
 	thumb_func_end Task_StarterChoose5
 
@@ -1006,7 +1006,7 @@ CreatePokemonFrontSprite: @ 0x081346D8
 	bx r1
 	.align 2, 0
 _0813471C: .4byte 0x0000FFFF
-_08134720: .4byte 0x020205AC
+_08134720: .4byte gSprites
 	thumb_func_end CreatePokemonFrontSprite
 
 	thumb_func_start SpriteCB_SelectionHand

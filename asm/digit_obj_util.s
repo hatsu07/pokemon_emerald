@@ -1339,7 +1339,7 @@ UnusedBattleInit: @ 0x08035460
 	bx r0
 	.align 2, 0
 _08035494: .4byte gUnusedBattleInitSprite
-_08035498: .4byte 0x020205AC
+_08035498: .4byte gSprites
 _0803549C: .4byte CB2_UnusedBattleInit
 	thumb_func_end UnusedBattleInit
 

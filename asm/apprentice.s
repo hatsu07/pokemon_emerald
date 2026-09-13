@@ -74,10 +74,10 @@ _0819F8C8:
 	bx r0
 	.align 2, 0
 _0819F914: .4byte 0x03005AF0
-_0819F918: .4byte 0x02021C40
-_0819F91C: .4byte 0x02021C54
+_0819F918: .4byte gStringVar1
+_0819F91C: .4byte gStringVar2
 _0819F920: .4byte sApprenticeChallengeTexts
-_0819F924: .4byte 0x02021C7C
+_0819F924: .4byte gStringVar4
 	thumb_func_end CopyFriendsApprenticeChallengeText
 
 	thumb_func_start Apprentice_EnableBothScriptContexts
@@ -2512,7 +2512,7 @@ _081A0B56:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0B5C: .4byte 0x02021C7C
+_081A0B5C: .4byte gStringVar4
 _081A0B60: .4byte Task_WaitForPrintingMessage
 	thumb_func_end PrintMessage
 
@@ -2998,12 +2998,12 @@ _081A0EF6:
 	ldr r5, _081A0EFC
 	b _081A0F0A
 	.align 2, 0
-_081A0EFC: .4byte 0x02021C40
+_081A0EFC: .4byte gStringVar1
 _081A0F00:
 	ldr r5, _081A0F04
 	b _081A0F0A
 	.align 2, 0
-_081A0F04: .4byte 0x02021C54
+_081A0F04: .4byte gStringVar2
 _081A0F08:
 	ldr r5, _081A0F20
 _081A0F0A:
@@ -3019,7 +3019,7 @@ _081A0F14:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A0F20: .4byte 0x02021C68
+_081A0F20: .4byte gStringVar3
 _081A0F24: .4byte gSpecialVar_0x8006
 _081A0F28: .4byte .LApprenticeBufferString_JumpTable
 .LApprenticeBufferString_JumpTable: @ jump table
@@ -3184,7 +3184,7 @@ _081A107C:
 	b _081A10F2
 	.align 2, 0
 _081A1084: .4byte 0x03005AF0
-_081A1088: .4byte 0x02021C7C
+_081A1088: .4byte gStringVar4
 .LApprenticeBufferString_Case9:
 	ldr r0, _081A10C4
 	ldr r3, [r0]

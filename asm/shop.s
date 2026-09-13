@@ -843,7 +843,7 @@ CreateShopMenu: @ 0x080DF670
 	b _080DF6D6
 	.align 2, 0
 _080DF6B8: .4byte sMartInfo
-_080DF6BC: .4byte 0x02021C40
+_080DF6BC: .4byte gStringVar1
 _080DF6C0:
 	ldr r0, _080DF6FC
 	ldr r2, _080DF700
@@ -875,9 +875,9 @@ _080DF6F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DF6FC: .4byte 0x02021C40
+_080DF6FC: .4byte gStringVar1
 _080DF700: .4byte gDecorations
-_080DF704: .4byte 0x02021C7C
+_080DF704: .4byte gStringVar4
 _080DF708: .4byte gText_PokedollarVar1
 	thumb_func_end CreateShopMenu
 
@@ -1028,7 +1028,7 @@ _080DF820: .4byte 0x0000200D
 _080DF824: .4byte sMartInfo
 _080DF828: .4byte 0x0000FFFF
 _080DF82C: .4byte 0x0000083E
-_080DF830: .4byte 0x020205AC
+_080DF830: .4byte gSprites
 _080DF834:
 	lsls r0, r2, #0x18
 	lsrs r0, r0, #0x18
@@ -1090,7 +1090,7 @@ _080DF89A:
 _080DF8A0: .4byte sShopData
 _080DF8A4: .4byte 0x0000200D
 _080DF8A8: .4byte 0x0000083E
-_080DF8AC: .4byte 0x020205AC
+_080DF8AC: .4byte gSprites
 	thumb_func_end BuyMenuRemoveItemIcon
 
 	thumb_func_start BuyMenuInitBgs
@@ -1918,7 +1918,7 @@ _080DFF1C:
 	.align 2, 0
 _080DFF38: .4byte sShopData
 _080DFF3C: .4byte gObjectEvents
-_080DFF40: .4byte 0x020205AC
+_080DFF40: .4byte gSprites
 _080DFF44: .4byte 0x00002010
 _080DFF48: .4byte 0x00002012
 _080DFF4C: .4byte 0x00002014
@@ -2182,8 +2182,8 @@ _080E0118:
 	b _080E016E
 	.align 2, 0
 _080E0158: .4byte sMartInfo
-_080E015C: .4byte 0x02021C40
-_080E0160: .4byte 0x02021C54
+_080E015C: .4byte gStringVar1
+_080E0160: .4byte gStringVar2
 _080E0164: .4byte gMoveNames
 _080E0168: .4byte gShopData_085C9903
 _080E016C:
@@ -2221,10 +2221,10 @@ _080E0180:
 	bl StringExpandPlaceholders
 	b _080E01D0
 	.align 2, 0
-_080E01B4: .4byte 0x02021C40
+_080E01B4: .4byte gStringVar1
 _080E01B8: .4byte gDecorationNameFields
-_080E01BC: .4byte 0x02021C54
-_080E01C0: .4byte 0x02021C7C
+_080E01BC: .4byte gStringVar2
+_080E01C0: .4byte gStringVar4
 _080E01C4: .4byte gText_Var1IsItThatllBeVar2
 _080E01C8:
 	ldr r0, _080E01E4
@@ -2242,7 +2242,7 @@ _080E01DA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E01E4: .4byte 0x02021C7C
+_080E01E4: .4byte gStringVar4
 _080E01E8: .4byte gText_YouWantedVar1ThatllBeVar2
 _080E01EC: .4byte BuyMenuConfirmPurchase
 	thumb_func_end Task_BuyMenu
@@ -2320,8 +2320,8 @@ Task_BuyHowManyDialogueInit: @ 0x080E01F0
 	b _080E02B2
 	.align 2, 0
 _080E0290: .4byte 0x03005B68
-_080E0294: .4byte 0x02021C40
-_080E0298: .4byte 0x02021C7C
+_080E0294: .4byte gStringVar1
+_080E0298: .4byte gStringVar4
 _080E029C: .4byte gText_InBagVar1
 _080E02A0: .4byte 0x03005AEC
 _080E02A4: .4byte sShopData
@@ -2441,9 +2441,9 @@ _080E033C:
 	b _080E03F0
 	.align 2, 0
 _080E03A8: .4byte 0x03002360
-_080E03AC: .4byte 0x02021C40
-_080E03B0: .4byte 0x02021C54
-_080E03B4: .4byte 0x02021C68
+_080E03AC: .4byte gStringVar1
+_080E03B0: .4byte gStringVar2
+_080E03B4: .4byte gStringVar3
 _080E03B8: .4byte gText_Var1AndYouWantedVar2
 _080E03BC: .4byte BuyMenuConfirmPurchase
 _080E03C0:
@@ -2802,8 +2802,8 @@ BuyMenuPrintItemQuantityAndPrice: @ 0x080E0638
 	.align 2, 0
 _080E06A0: .4byte 0x03005B68
 _080E06A4: .4byte sShopData
-_080E06A8: .4byte 0x02021C40
-_080E06AC: .4byte 0x02021C7C
+_080E06A8: .4byte gStringVar1
+_080E06AC: .4byte gStringVar4
 _080E06B0: .4byte gText_xVar1
 	thumb_func_end BuyMenuPrintItemQuantityAndPrice
 

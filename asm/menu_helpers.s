@@ -177,7 +177,7 @@ _08121EB0:
 	bx r0
 	.align 2, 0
 _08121EF8: .4byte sMenuHelpersMessageWindowId
-_08121EFC: .4byte 0x02021C7C
+_08121EFC: .4byte gStringVar4
 _08121F00: .4byte 0x030030B4
 _08121F04: .4byte 0x0300117C
 _08121F08: .4byte 0x03005B60
@@ -859,7 +859,7 @@ _081223A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081223B4: .4byte 0x020205AC
+_081223B4: .4byte gSprites
 _081223B8: .4byte gMenuHelpersData_0857B0F4
 	thumb_func_end CreateSwapLineSprites
 
@@ -886,7 +886,7 @@ _081223CC:
 	bl DestroySpriteAndFreeResources
 	b _081223F8
 	.align 2, 0
-_081223E4: .4byte 0x020205AC
+_081223E4: .4byte gSprites
 _081223E8:
 	adds r0, r6, r4
 	ldrb r1, [r0]
@@ -948,7 +948,7 @@ _0812244A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08122450: .4byte 0x020205AC
+_08122450: .4byte gSprites
 	thumb_func_end SetSwapLineSpritesInvisibility
 
 	thumb_func_start UpdateSwapLineSpritesPos
@@ -997,7 +997,7 @@ _0812248A:
 	strh r1, [r0, #0x24]
 	b _081224BA
 	.align 2, 0
-_081224A8: .4byte 0x020205AC
+_081224A8: .4byte gSprites
 _081224AC:
 	adds r2, r6, r3
 	ldrb r1, [r2]

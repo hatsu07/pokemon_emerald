@@ -827,7 +827,7 @@ ShowSSTidalWhileSailing: @ 0x080FBF5C
 	b _080FBFCE
 	.align 2, 0
 _080FBFB0: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_080FBFB4: .4byte 0x020205AC
+_080FBFB4: .4byte gSprites
 _080FBFB8: .4byte 0x000040B4
 _080FBFBC:
 	movs r0, #3

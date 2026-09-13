@@ -113,7 +113,7 @@ DetermineCyclingRoadResults: @ 0x08137DCC
 	bl StringAppend
 	b _08137E00
 	.align 2, 0
-_08137DF0: .4byte 0x02021C40
+_08137DF0: .4byte gStringVar1
 _08137DF4: .4byte gText_SpaceTimes
 _08137DF8:
 	ldr r0, _08137E4C
@@ -152,10 +152,10 @@ _08137E00:
 	bl StringAppend
 	b _08137E68
 	.align 2, 0
-_08137E4C: .4byte 0x02021C40
+_08137E4C: .4byte gStringVar1
 _08137E50: .4byte sText_99TimesPlus
 _08137E54: .4byte 0x00000E0F
-_08137E58: .4byte 0x02021C54
+_08137E58: .4byte gStringVar2
 _08137E5C: .4byte sText_Sec_Copy_BerryBlender
 _08137E60:
 	ldr r0, _08137E74
@@ -168,7 +168,7 @@ _08137E68:
 	movs r4, #5
 	b _08137E9A
 	.align 2, 0
-_08137E74: .4byte 0x02021C54
+_08137E74: .4byte gStringVar2
 _08137E78: .4byte sText_1MinutePlus
 _08137E7C:
 	cmp r6, #3
@@ -793,7 +793,7 @@ _081382FA:
 	bx r1
 	.align 2, 0
 _08138308: .4byte gTVStringVarPtrs
-_0813830C: .4byte 0x020226A8
+_0813830C: .4byte gLinkPlayers_Player0Name
 	thumb_func_end GetLinkPartnerNames
 
 	thumb_func_start SpawnLinkPartnerEventObject
@@ -910,7 +910,7 @@ _081383C8:
 	beq _081383F8
 	b _081383FC
 	.align 2, 0
-_081383E8: .4byte 0x020226A0
+_081383E8: .4byte gLinkPlayers
 _081383EC:
 	ldrb r0, [r1, #0x13]
 	movs r5, #0xec
@@ -1066,7 +1066,7 @@ _081384C4:
 	.align 2, 0
 _0813850C: .4byte 0x03005AEC
 _08138510: .4byte gObjectEvents
-_08138514: .4byte 0x020205AC
+_08138514: .4byte gSprites
 _08138518:
 	cmp r4, #0xeb
 	beq _08138522
@@ -1805,7 +1805,7 @@ ShowFieldMessageStringVar4: @ 0x08138B30
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138B3C: .4byte 0x02021C7C
+_08138B3C: .4byte gStringVar4
 	thumb_func_end ShowFieldMessageStringVar4
 
 	thumb_func_start StorePlayerCoordsInVars
@@ -1858,7 +1858,7 @@ GetPlayerBigGuyGirlString: @ 0x08138B80
 	b _08138BAC
 	.align 2, 0
 _08138B98: .4byte 0x03005AF0
-_08138B9C: .4byte 0x02021C40
+_08138B9C: .4byte gStringVar1
 _08138BA0: .4byte sText_BigGuy
 _08138BA4:
 	ldr r0, _08138BB0
@@ -1868,7 +1868,7 @@ _08138BAC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138BB0: .4byte 0x02021C40
+_08138BB0: .4byte gStringVar1
 _08138BB4: .4byte sText_BigGirl
 	thumb_func_end GetPlayerBigGuyGirlString
 
@@ -1886,7 +1886,7 @@ GetRivalSonDaughterString: @ 0x08138BB8
 	b _08138BE4
 	.align 2, 0
 _08138BD0: .4byte 0x03005AF0
-_08138BD4: .4byte 0x02021C40
+_08138BD4: .4byte gStringVar1
 _08138BD8: .4byte sText_Daughter
 _08138BDC:
 	ldr r0, _08138BE8
@@ -1896,7 +1896,7 @@ _08138BE4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08138BE8: .4byte 0x02021C40
+_08138BE8: .4byte gStringVar1
 _08138BEC: .4byte sText_Son
 	thumb_func_end GetRivalSonDaughterString
 
@@ -2803,7 +2803,7 @@ GetPokeblockNameByMonNature: @ 0x08139240
 	bx r1
 	.align 2, 0
 _08139268: .4byte gPlayerParty
-_0813926C: .4byte 0x02021C40
+_0813926C: .4byte gStringVar1
 	thumb_func_end GetPokeblockNameByMonNature
 
 	thumb_func_start GetSecretBaseNearbyMapName
@@ -2822,7 +2822,7 @@ GetSecretBaseNearbyMapName: @ 0x08139270
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08139290: .4byte 0x02021C40
+_08139290: .4byte gStringVar1
 _08139294: .4byte 0x00004026
 	thumb_func_end GetSecretBaseNearbyMapName
 
@@ -2845,7 +2845,7 @@ BufferEReaderTrainerName: @ 0x081392A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081392B4: .4byte 0x02021C40
+_081392B4: .4byte gStringVar1
 	thumb_func_end BufferEReaderTrainerName
 
 	thumb_func_start GetSlotMachineId
@@ -3577,7 +3577,7 @@ MonOTNameMatchesPlayer: @ 0x081397E0
 	.align 2, 0
 _0813980C: .4byte gSpecialVar_0x8004
 _08139810: .4byte gPlayerParty
-_08139814: .4byte 0x02021C40
+_08139814: .4byte gStringVar1
 _08139818: .4byte 0x03005AF0
 _0813981C:
 	movs r0, #0
@@ -3612,7 +3612,7 @@ _08139840:
 	b _0813987C
 	.align 2, 0
 _08139850: .4byte 0x000003E7
-_08139854: .4byte 0x02021C40
+_08139854: .4byte gStringVar1
 _08139858:
 	cmp r1, #0x63
 	bls _0813986C
@@ -3623,7 +3623,7 @@ _08139858:
 	adds r4, #2
 	b _0813987C
 	.align 2, 0
-_08139868: .4byte 0x02021C40
+_08139868: .4byte gStringVar1
 _0813986C:
 	cmp r1, #9
 	bls _0813989C
@@ -3646,7 +3646,7 @@ _0813987C:
 	bl ConvertIntToDecimalStringN
 	b _081398C2
 	.align 2, 0
-_08139898: .4byte 0x02021C40
+_08139898: .4byte gStringVar1
 _0813989C:
 	ldr r4, _081398C8
 	movs r0, #0xa1
@@ -3670,7 +3670,7 @@ _081398C2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081398C8: .4byte 0x02021C40
+_081398C8: .4byte gStringVar1
 	thumb_func_end BufferLottoTicketNumber
 
 	thumb_func_start GetMysteryGiftCardStat
@@ -3763,7 +3763,7 @@ _08139972:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08139978: .4byte 0x02021C54
+_08139978: .4byte gStringVar2
 _0813997C: .4byte gMoveNames
 	thumb_func_end BufferTMHMMoveName
 
@@ -5583,7 +5583,7 @@ _0813A77E:
 	bl VarSet
 	b _0813A7B0
 	.align 2, 0
-_0813A79C: .4byte 0x020226A0
+_0813A79C: .4byte gLinkPlayers
 _0813A7A0: .4byte 0x0000401F
 _0813A7A4:
 	subs r0, r5, r4
@@ -5816,7 +5816,7 @@ ShowBattlePointsWindow: @ 0x0813A904
 _0813A974: .4byte sBattlePointsWindowId
 _0813A978: .4byte gFieldSpecialsData_08592B78
 _0813A97C: .4byte gText_BP
-_0813A980: .4byte 0x02021C40
+_0813A980: .4byte gStringVar1
 _0813A984: .4byte 0x03005AF0
 _0813A988: .4byte 0x00000EB8
 	thumb_func_end ShowBattlePointsWindow
@@ -5850,7 +5850,7 @@ UpdateBattlePointsWindow: @ 0x0813A98C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813A9C4: .4byte 0x02021C40
+_0813A9C4: .4byte gStringVar1
 _0813A9C8: .4byte 0x03005AF0
 _0813A9CC: .4byte 0x00000EB8
 _0813A9D0: .4byte sBattlePointsWindowId
@@ -6207,7 +6207,7 @@ _0813AC7E:
 	.align 2, 0
 _0813AC84: .4byte 0x0000157C
 _0813AC88: .4byte sScrollableMultichoice_ItemSpriteId
-_0813AC8C: .4byte 0x020205AC
+_0813AC8C: .4byte gSprites
 	thumb_func_end ShowFrontierExchangeCornerItemIcon
 
 	thumb_func_start HideFrontierExchangeCornerItemIcon
@@ -6239,7 +6239,7 @@ _0813ACBC:
 	bx r0
 	.align 2, 0
 _0813ACC0: .4byte sScrollableMultichoice_ItemSpriteId
-_0813ACC4: .4byte 0x020205AC
+_0813ACC4: .4byte gSprites
 	thumb_func_end HideFrontierExchangeCornerItemIcon
 
 	thumb_func_start BufferBattleFrontierTutorMoveName
@@ -6263,7 +6263,7 @@ BufferBattleFrontierTutorMoveName: @ 0x0813ACC8
 	b _0813AD18
 	.align 2, 0
 _0813ACEC: .4byte gSpecialVar_0x8005
-_0813ACF0: .4byte 0x02021C40
+_0813ACF0: .4byte gStringVar1
 _0813ACF4: .4byte gFieldSpecialsData_08592C68
 _0813ACF8: .4byte gSpecialVar_0x8004
 _0813ACFC: .4byte gMoveNames
@@ -6283,7 +6283,7 @@ _0813AD18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813AD1C: .4byte 0x02021C40
+_0813AD1C: .4byte gStringVar1
 _0813AD20: .4byte gFieldSpecialsData_08592C54
 _0813AD24: .4byte gSpecialVar_0x8004
 _0813AD28: .4byte gMoveNames
@@ -7124,7 +7124,7 @@ GetUnusualWeatherMapNameAndType: @ 0x0813B3AC
 	b _0813B3E2
 	.align 2, 0
 _0813B3D4: .4byte 0x00004037
-_0813B3D8: .4byte 0x02021C40
+_0813B3D8: .4byte gStringVar1
 _0813B3DC: .4byte gFieldSpecialsData_08592E5C
 _0813B3E0:
 	movs r0, #0
@@ -7366,7 +7366,7 @@ _0813B58A:
 	bx r0
 	.align 2, 0
 _0813B590: .4byte sBattleTowerMultiBattleTypeFlags
-_0813B594: .4byte 0x02022C90
+_0813B594: .4byte gBattleTypeFlags
 _0813B598: .4byte 0x030031C4
 _0813B59C: .4byte Task_ReconnectWithLinkPlayers
 	thumb_func_end BattleTowerReconnectLink
@@ -7487,7 +7487,7 @@ _0813B666:
 	b _0813B7C8
 	.align 2, 0
 _0813B690: .4byte gSpecialVar_0x8005
-_0813B694: .4byte 0x0202207C
+_0813B694: .4byte gBlockRecvBuffer
 _0813B698: .4byte gSpecialVar_0x8004
 _0813B69C: .4byte gSpecialVar_Result
 _0813B6A0:
@@ -7578,7 +7578,7 @@ _0813B740:
 	b _0813B7FE
 	.align 2, 0
 _0813B754: .4byte gSpecialVar_Result
-_0813B758: .4byte 0x0202207C
+_0813B758: .4byte gBlockRecvBuffer
 _0813B75C: .4byte 0x03005B60
 .LTask_LinkRetireStatusWithBattleTowerPartner_Case5:
 	bl GetMultiplayerId
@@ -7659,7 +7659,7 @@ _0813B7FE:
 	bx r0
 	.align 2, 0
 _0813B804: .4byte 0x0300319C
-_0813B808: .4byte 0x02022C90
+_0813B808: .4byte gBattleTypeFlags
 _0813B80C: .4byte sBattleTowerMultiBattleTypeFlags
 	thumb_func_end Task_LinkRetireStatusWithBattleTowerPartner
 
@@ -8534,7 +8534,7 @@ _0813BE88: .4byte .LBufferFanClubTrainerName__JumpTable
 	bl StringCopy
 	b _0813BF2A
 	.align 2, 0
-_0813BEB0: .4byte 0x02021C40
+_0813BEB0: .4byte gStringVar1
 _0813BEB4: .4byte gText_Steven
 .LBufferFanClubTrainerName__Case2:
 	ldr r0, _0813BEC4
@@ -8542,7 +8542,7 @@ _0813BEB4: .4byte gText_Steven
 	bl StringCopy
 	b _0813BF2A
 	.align 2, 0
-_0813BEC4: .4byte 0x02021C40
+_0813BEC4: .4byte gStringVar1
 _0813BEC8: .4byte gText_Brawly
 .LBufferFanClubTrainerName__Case3:
 	ldr r0, _0813BED8
@@ -8550,7 +8550,7 @@ _0813BEC8: .4byte gText_Brawly
 	bl StringCopy
 	b _0813BF2A
 	.align 2, 0
-_0813BED8: .4byte 0x02021C40
+_0813BED8: .4byte gStringVar1
 _0813BEDC: .4byte gText_Winona
 .LBufferFanClubTrainerName__Case4:
 	ldr r0, _0813BEEC
@@ -8558,7 +8558,7 @@ _0813BEDC: .4byte gText_Winona
 	bl StringCopy
 	b _0813BF2A
 	.align 2, 0
-_0813BEEC: .4byte 0x02021C40
+_0813BEEC: .4byte gStringVar1
 _0813BEF0: .4byte gText_Phoebe
 .LBufferFanClubTrainerName__Case5:
 	ldr r0, _0813BF00
@@ -8566,7 +8566,7 @@ _0813BEF0: .4byte gText_Phoebe
 	bl StringCopy
 	b _0813BF2A
 	.align 2, 0
-_0813BF00: .4byte 0x02021C40
+_0813BF00: .4byte gStringVar1
 _0813BF04: .4byte gText_Glacia
 .LBufferFanClubTrainerName__Case0:
 	ldr r0, _0813BF14
@@ -8574,7 +8574,7 @@ _0813BF04: .4byte gText_Glacia
 	bl StringCopy
 	b _0813BF2A
 	.align 2, 0
-_0813BF14: .4byte 0x02021C40
+_0813BF14: .4byte gStringVar1
 _0813BF18: .4byte gText_Wallace
 _0813BF1C:
 	ldr r4, _0813BF30
@@ -8588,7 +8588,7 @@ _0813BF2A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813BF30: .4byte 0x02021C40
+_0813BF30: .4byte gStringVar1
 	thumb_func_end BufferFanClubTrainerName_
 
 	thumb_func_start UpdateTrainerFansAfterLinkBattle

@@ -497,7 +497,7 @@ _0818D098: .4byte gPicSpriteOamDataNormal
 _0818D09C: .4byte 0x0000FFFF
 _0818D0A0: .4byte gDummySpriteAffineAnimTable
 _0818D0A4: .4byte DummyPicSpriteCallback
-_0818D0A8: .4byte 0x020205AC
+_0818D0A8: .4byte gSprites
 _0818D0AC: .4byte sSpritePics
 	thumb_func_end CreatePicSprite
 
@@ -780,7 +780,7 @@ _0818D2C4: .4byte gPicSpriteOamDataNormal
 _0818D2C8: .4byte gDummySpriteAffineAnimTable
 _0818D2CC: .4byte DummyPicSpriteCallback
 _0818D2D0: .4byte 0x0000FFFF
-_0818D2D4: .4byte 0x020205AC
+_0818D2D4: .4byte gSprites
 _0818D2D8: .4byte sSpritePics
 	thumb_func_end CreatePicSprite2
 
@@ -867,7 +867,7 @@ _0818D372:
 	bx r1
 	.align 2, 0
 _0818D37C: .4byte 0x0000FFFF
-_0818D380: .4byte 0x020205AC
+_0818D380: .4byte gSprites
 _0818D384: .4byte gDummyPicData
 	thumb_func_end FreeAndDestroyPicSpriteInternal
 

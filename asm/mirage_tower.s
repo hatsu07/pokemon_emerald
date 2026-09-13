@@ -285,7 +285,7 @@ _081BE51E:
 	.align 2, 0
 _081BE528: .4byte 0x03005AEC
 _081BE52C: .4byte gObjectEvents
-_081BE530: .4byte 0x020205AC
+_081BE530: .4byte gSprites
 _081BE534: .4byte gPlayerAvatar
 	thumb_func_end PlayerDescendMirageTower
 
@@ -576,7 +576,7 @@ _081BE714:
 	bx r0
 	.align 2, 0
 _081BE764: .4byte gMirageTowerData_085E7F20
-_081BE768: .4byte 0x020205AC
+_081BE768: .4byte gSprites
 _081BE76C: .4byte gMirageTowerData_085E801C
 _081BE770: .4byte gMirageTowerData_085E7FF0
 	thumb_func_end CreateCeilingCrumbleSprites
@@ -1395,7 +1395,7 @@ _081BEDE8:
 	.align 2, 0
 _081BEE00: .4byte gMirageTowerData_085E7FBC
 _081BEE04: .4byte 0x0203CBD8
-_081BEE08: .4byte 0x020205AC
+_081BEE08: .4byte gSprites
 .LDoFossilFallAndSink_Case5:
 	movs r5, #0
 	movs r6, #0xff
@@ -1437,7 +1437,7 @@ _081BEE14:
 	.align 2, 0
 _081BEE58: .4byte 0x000001FF
 _081BEE5C: .4byte 0x0203CBD8
-_081BEE60: .4byte 0x020205AC
+_081BEE60: .4byte gSprites
 _081BEE64: .4byte berry_fix_text_update
 .LDoFossilFallAndSink_Case6:
 	ldr r3, _081BEEB4
@@ -1474,7 +1474,7 @@ _081BEE64: .4byte berry_fix_text_update
 	str r4, [r5]
 	b _081BEEC4
 	.align 2, 0
-_081BEEB4: .4byte 0x020205AC
+_081BEEB4: .4byte gSprites
 _081BEEB8: .4byte 0x0203CBD8
 _081BEEBC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 .LDoFossilFallAndSink_Case7:

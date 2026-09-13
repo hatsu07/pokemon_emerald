@@ -2072,7 +2072,7 @@ PrintMoneyOnCard: @ 0x080C2D14
 	bl AddTextPrinterParameterized3
 	b _080C2E08
 	.align 2, 0
-_080C2D94: .4byte 0x02021C7C
+_080C2D94: .4byte gStringVar4
 _080C2D98: .4byte sTrainerCardData
 _080C2D9C: .4byte 0x00000544
 _080C2DA0: .4byte 0x00000517
@@ -2218,7 +2218,7 @@ PrintPokedexOnCard: @ 0x080C2E40
 	b _080C2F44
 	.align 2, 0
 _080C2ECC: .4byte 0x00000861
-_080C2ED0: .4byte 0x02021C7C
+_080C2ED0: .4byte gStringVar4
 _080C2ED4: .4byte sTrainerCardData
 _080C2ED8: .4byte 0x0000052C
 _080C2EDC: .4byte 0x00000517
@@ -2465,7 +2465,7 @@ _080C302C:
 _080C30DC: .4byte sTrainerCardFontIds
 _080C30E0: .4byte sTrainerCardTextColors
 _080C30E4: .4byte gText_TrainerCardPlayTime
-_080C30E8: .4byte 0x02021C7C
+_080C30E8: .4byte gStringVar4
 _080C30EC: .4byte sTrainerCardTimeHoursXByLayout
 _080C30F0: .4byte sTrainerCardData
 _080C30F4: .4byte 0x00000517
@@ -2728,10 +2728,10 @@ _080C330C:
 	bx r0
 	.align 2, 0
 _080C3314: .4byte sTrainerCardData
-_080C3318: .4byte 0x02021C40
+_080C3318: .4byte gStringVar1
 _080C331C: .4byte 0x00000526
-_080C3320: .4byte 0x02021C54
-_080C3324: .4byte 0x02021C68
+_080C3320: .4byte gStringVar2
+_080C3324: .4byte gStringVar3
 _080C3328: .4byte 0x0000052A
 _080C332C: .4byte sText_HofTime
 	thumb_func_end BufferHofDebutTime
@@ -3238,7 +3238,7 @@ _080C3742:
 _080C3748: .4byte sTrainerCardData
 _080C374C: .4byte 0x00000516
 _080C3750: .4byte 0x0000053E
-_080C3754: .4byte 0x02021C40
+_080C3754: .4byte gStringVar1
 _080C3758: .4byte 0x00000381
 _080C375C: .4byte gText_NumPokeblocks
 	thumb_func_end BufferLinkPokeblocksNum
@@ -3447,8 +3447,8 @@ _080C38D8:
 	bl StringExpandPlaceholders
 	b _080C3946
 	.align 2, 0
-_080C3910: .4byte 0x02021C40
-_080C3914: .4byte 0x02021C54
+_080C3910: .4byte gStringVar1
+_080C3914: .4byte gStringVar2
 _080C3918: .4byte 0x0000053A
 _080C391C: .4byte 0x0000040D
 _080C3920: .4byte gText_TrainerCardBattleTowerWinsStreakValues
@@ -3474,7 +3474,7 @@ _080C3946:
 	bx r0
 	.align 2, 0
 _080C394C: .4byte 0x00000582
-_080C3950: .4byte 0x02021C40
+_080C3950: .4byte gStringVar1
 _080C3954: .4byte 0x0000040D
 _080C3958: .4byte gText_NumBP
 	thumb_func_end BufferBattleFacilityStats

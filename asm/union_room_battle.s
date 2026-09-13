@@ -603,7 +603,7 @@ _080199A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080199C4: .4byte 0x020205AC
+_080199C4: .4byte gSprites
 	thumb_func_end DestroyUnionRoomPlayerSprites
 
 	thumb_func_start SetTilesAroundUnionRoomPlayersPassable
@@ -1692,7 +1692,7 @@ _0801A246:
 	b _0801A2AA
 	.align 2, 0
 _0801A28C: .4byte 0x03000DAC
-_0801A290: .4byte 0x02021C7C
+_0801A290: .4byte gStringVar4
 _0801A294: .4byte gText_F700Players
 _0801A298:
 	movs r0, #0x64
@@ -2551,7 +2551,7 @@ _0801A97A:
 	movs r1, #0x32
 	b _0801A9EA
 	.align 2, 0
-_0801A9AC: .4byte 0x0202207C
+_0801A9AC: .4byte gBlockRecvBuffer
 _0801A9B0: .4byte 0x03002360
 _0801A9B4:
 	bl SetCloseLinkCallback
@@ -2570,7 +2570,7 @@ _0801A9B4:
 	movs r1, #6
 	b _0801A9EA
 	.align 2, 0
-_0801A9D8: .4byte 0x0202207C
+_0801A9D8: .4byte gBlockRecvBuffer
 _0801A9DC: .4byte 0x03002360
 _0801A9E0:
 	ldr r0, _0801A9F4

@@ -534,7 +534,7 @@ _081155EA:
 _08115604: .4byte gBattle_BG2_X
 _08115608: .4byte gBattle_BG2_Y
 _0811560C: .4byte gBattleAnimAttacker
-_08115610: .4byte 0x020205AC
+_08115610: .4byte gSprites
 .LAnimTask_DigBounceMovement_Case1:
 	ldrb r0, [r4, #0x1e]
 	movs r2, #0x24
@@ -627,7 +627,7 @@ _0811569E:
 	b _081156CE
 	.align 2, 0
 _081156C0: .4byte gBattle_BG2_Y
-_081156C4: .4byte 0x020205AC
+_081156C4: .4byte gSprites
 .LAnimTask_DigBounceMovement_Case3:
 	ldr r1, _081156D8
 	movs r0, #3
@@ -659,7 +659,7 @@ _081156FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115700: .4byte 0x020205AC
+_08115700: .4byte gSprites
 	thumb_func_end AnimTask_DigBounceMovement
 
 	thumb_func_start AnimTask_DigEndBounceMovementSetInvisible
@@ -695,7 +695,7 @@ AnimTask_DigEndBounceMovementSetInvisible: @ 0x08115704
 	ldr r0, _0811574C
 	b _08115752
 	.align 2, 0
-_08115744: .4byte 0x020205AC
+_08115744: .4byte gSprites
 _08115748: .4byte gBattleAnimAttacker
 _0811574C: .4byte gBattle_BG1_Y
 _08115750:
@@ -805,7 +805,7 @@ _081157C8:
 	strh r0, [r4, #8]
 	b _08115822
 	.align 2, 0
-_08115818: .4byte 0x020205AC
+_08115818: .4byte gSprites
 _0811581C:
 	adds r0, r2, #0
 	bl DestroyAnimVisualTask
@@ -900,7 +900,7 @@ _081158B8: .4byte gBattleAnimAttacker
 	strh r1, [r0, #0x26]
 	b _08115912
 	.align 2, 0
-_081158E0: .4byte 0x020205AC
+_081158E0: .4byte gSprites
 .LAnimTask_DigRiseUpFromHole_Case3:
 	ldr r2, _0811591C
 	movs r0, #0x1c
@@ -931,7 +931,7 @@ _08115912:
 	strh r0, [r4, #8]
 	b _0811592A
 	.align 2, 0
-_0811591C: .4byte 0x020205AC
+_0811591C: .4byte gSprites
 _08115920: .4byte gScanlineEffect
 .LAnimTask_DigRiseUpFromHole_Case4:
 	adds r0, r2, #0
@@ -1564,7 +1564,7 @@ _08115DCE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115DD4: .4byte 0x020205AC
+_08115DD4: .4byte gSprites
 	thumb_func_end AnimTask_ShakeBattlers
 
 	thumb_func_start SetBattlersXOffsetForShake
@@ -1631,7 +1631,7 @@ _08115E44:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08115E4C: .4byte 0x020205AC
+_08115E4C: .4byte gSprites
 	thumb_func_end SetBattlersXOffsetForShake
 
 	thumb_func_start AnimTask_IsPowerOver99

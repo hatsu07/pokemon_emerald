@@ -312,9 +312,9 @@ ShowSafariBallsWindow: @ 0x0809EF2C
 	.align 2, 0
 _0809EF88: .4byte sSafariBallsWindowId
 _0809EF8C: .4byte gStartMenuData_084E8B94
-_0809EF90: .4byte 0x02021C40
+_0809EF90: .4byte gStringVar1
 _0809EF94: .4byte gNumSafariBalls
-_0809EF98: .4byte 0x02021C7C
+_0809EF98: .4byte gStringVar4
 _0809EF9C: .4byte gText_SafariBallStock
 	thumb_func_end ShowSafariBallsWindow
 
@@ -385,11 +385,11 @@ _0809EFCC:
 	.align 2, 0
 _0809F02C: .4byte sBattlePyramidFloorWindowId
 _0809F030: .4byte gStartMenuData_084E8C1C
-_0809F034: .4byte 0x02021C40
+_0809F034: .4byte gStringVar1
 _0809F038: .4byte sPyramidFloorNames
 _0809F03C: .4byte 0x03005AF0
 _0809F040: .4byte 0x00000CB2
-_0809F044: .4byte 0x02021C7C
+_0809F044: .4byte gStringVar4
 _0809F048: .4byte gText_BattlePyramidFloor
 	thumb_func_end ShowPyramidFloorWindow
 
@@ -474,7 +474,7 @@ _0809F0B2:
 	b _0809F130
 	.align 2, 0
 _0809F0F0: .4byte gStartMenuData_084E8C2C
-_0809F0F4: .4byte 0x02021C7C
+_0809F0F4: .4byte gStringVar4
 _0809F0F8: .4byte sCurrentStartMenuActions
 _0809F0FC: .4byte StartMenuPlayerNameCallback
 _0809F100:
@@ -1461,7 +1461,7 @@ ShowSaveMessage: @ 0x0809F870
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809F89C: .4byte 0x02021C7C
+_0809F89C: .4byte gStringVar4
 _0809F8A0: .4byte sSavingComplete
 _0809F8A4: .4byte sSaveDialogCallback
 	thumb_func_end ShowSaveMessage
@@ -2554,7 +2554,7 @@ _080A00F8: .4byte 0x00000861
 _080A00FC: .4byte 0xFFFFFF00
 _080A0100: .4byte sSaveInfoWindowId
 _080A0104: .4byte 0x03005AF0
-_080A0108: .4byte 0x02021C7C
+_080A0108: .4byte gStringVar4
 _080A010C: .4byte gText_ContinueMenuPlayer_Copy_MainMenu
 _080A0110: .4byte gText_ContinueMenuBadges
 _080A0114: .4byte gEasyChatWord_Pokedex_Copy_Rom_4E8CC0

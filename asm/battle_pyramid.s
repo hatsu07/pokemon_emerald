@@ -475,7 +475,7 @@ GiveBattlePyramidRewardItem: @ 0x081A8F7C
 	.align 2, 0
 _081A8FB4: .4byte 0x03005AF0
 _081A8FB8: .4byte 0x00000E18
-_081A8FBC: .4byte 0x02021C40
+_081A8FBC: .4byte gStringVar1
 _081A8FC0: .4byte gSpecialVar_Result
 _081A8FC4:
 	ldr r1, _081A8FD0
@@ -1647,7 +1647,7 @@ _081A98A6:
 	bx r0
 	.align 2, 0
 _081A98AC: .4byte gTrainerBattleOpponent_A
-_081A98B0: .4byte 0x02022C90
+_081A98B0: .4byte gBattleTypeFlags
 _081A98B4: .4byte 0x03005B50
 _081A98B8: .4byte gTrainerBattleOpponent_B
 	thumb_func_end MarkApproachingPyramidTrainersAsBattled

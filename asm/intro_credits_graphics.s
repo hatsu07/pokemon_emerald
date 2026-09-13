@@ -808,7 +808,7 @@ _0817B60E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817B620: .4byte 0x020205AC
+_0817B620: .4byte gSprites
 _0817B624: .4byte gIntroCreditsSceneSpriteTemplate
 _0817B628: .4byte gSprites_Anims
 	thumb_func_end CreateMovingScenerySprites
@@ -920,7 +920,7 @@ SpriteCB_Bicycle: @ 0x0817B684
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817B6F0: .4byte 0x020205AC
+_0817B6F0: .4byte gSprites
 	thumb_func_end SpriteCB_Bicycle
 
 	thumb_func_start intro_create_brendan_sprite
@@ -963,7 +963,7 @@ intro_create_brendan_sprite: @ 0x0817B6F4
 	.align 2, 0
 _0817B740: .4byte gIntroCreditsBrendanSpriteTemplate
 _0817B744: .4byte gIntroCreditsBrendanBicycleSpriteTemplate
-_0817B748: .4byte 0x020205AC
+_0817B748: .4byte gSprites
 	thumb_func_end intro_create_brendan_sprite
 
 	thumb_func_start intro_create_may_sprite
@@ -1006,7 +1006,7 @@ intro_create_may_sprite: @ 0x0817B74C
 	.align 2, 0
 _0817B798: .4byte gIntroCreditsMaySpriteTemplate
 _0817B79C: .4byte gIntroCreditsMayBicycleSpriteTemplate
-_0817B7A0: .4byte 0x020205AC
+_0817B7A0: .4byte gSprites
 	thumb_func_end intro_create_may_sprite
 
 	thumb_func_start nullsub_66
@@ -1064,7 +1064,7 @@ SpriteCB_FlygonRightHalf: @ 0x0817B7A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817B804: .4byte 0x020205AC
+_0817B804: .4byte gSprites
 	thumb_func_end SpriteCB_FlygonRightHalf
 
 	thumb_func_start intro_create_flygon_sprite
@@ -1122,7 +1122,7 @@ intro_create_flygon_sprite: @ 0x0817B808
 	.align 2, 0
 _0817B874: .4byte gIntroCreditsFlygonSpriteTemplate_0
 _0817B878: .4byte 0xFFE00000
-_0817B87C: .4byte 0x020205AC
+_0817B87C: .4byte gSprites
 _0817B880: .4byte SpriteCB_FlygonRightHalf
 	thumb_func_end intro_create_flygon_sprite
 
@@ -1181,7 +1181,7 @@ CreateIntroFlygonSprite: @ 0x0817B884
 	.align 2, 0
 _0817B8F0: .4byte gIntroCreditsFlygonSpriteTemplate_1
 _0817B8F4: .4byte 0xFFE00000
-_0817B8F8: .4byte 0x020205AC
+_0817B8F8: .4byte gSprites
 _0817B8FC: .4byte SpriteCB_FlygonRightHalf
 	thumb_func_end CreateIntroFlygonSprite
 

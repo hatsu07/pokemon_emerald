@@ -169,7 +169,7 @@ AddTextPrinterForMessage: @ 0x08196EB8
 	bx r0
 	.align 2, 0
 _08196EFC: .4byte 0x030030B4
-_08196F00: .4byte 0x02021C7C
+_08196F00: .4byte gStringVar4
 	thumb_func_end AddTextPrinterForMessage
 
 	thumb_func_start AddTextPrinterForMessage_2
@@ -208,7 +208,7 @@ AddTextPrinterForMessage_2: @ 0x08196F04
 	bx r0
 	.align 2, 0
 _08196F48: .4byte 0x030030B4
-_08196F4C: .4byte 0x02021C7C
+_08196F4C: .4byte gStringVar4
 	thumb_func_end AddTextPrinterForMessage_2
 
 	thumb_func_start AddTextPrinterWithCustomSpeedForMessage
@@ -246,7 +246,7 @@ AddTextPrinterWithCustomSpeedForMessage: @ 0x08196F50
 	bx r0
 	.align 2, 0
 _08196F90: .4byte 0x030030B4
-_08196F94: .4byte 0x02021C7C
+_08196F94: .4byte gStringVar4
 	thumb_func_end AddTextPrinterWithCustomSpeedForMessage
 
 	thumb_func_start LoadMessageBoxAndBorderGfx
@@ -1457,7 +1457,7 @@ AddTextPrinterWithCallbackForMessage: @ 0x081978A4
 	bx r0
 	.align 2, 0
 _081978E8: .4byte 0x030030B4
-_081978EC: .4byte 0x02021C7C
+_081978EC: .4byte gStringVar4
 	thumb_func_end AddTextPrinterWithCallbackForMessage
 
 	thumb_func_start EraseFieldMessageBox
@@ -6218,7 +6218,7 @@ _08199CE4:
 	bx r0
 	.align 2, 0
 _08199D10: .4byte 0x03005AF0
-_08199D14: .4byte 0x02021C7C
+_08199D14: .4byte gStringVar4
 	thumb_func_end PrintPlayerNameOnWindow
 
 	thumb_func_start UnusedBlitBitmapRect

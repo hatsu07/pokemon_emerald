@@ -173,7 +173,7 @@ _08103DCA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08103DD8: .4byte 0x020205AC
+_08103DD8: .4byte gSprites
 	thumb_func_end AnimVibrateBattlerBack_Step
 
 	thumb_func_start AnimVibrateBattlerBack
@@ -410,7 +410,7 @@ _08103F76:
 	b _08103FDA
 	.align 2, 0
 _08103FA8: .4byte 0x03005B60
-_08103FAC: .4byte 0x020205AC
+_08103FAC: .4byte gSprites
 _08103FB0:
 	cmp r0, #1
 	bne _08103FC6
@@ -462,7 +462,7 @@ _08103FFA:
 	bl DestroyAnimVisualTask
 	b _08104020
 	.align 2, 0
-_08104014: .4byte 0x020205AC
+_08104014: .4byte gSprites
 _08104018: .4byte 0x03005B60
 _0810401C:
 	adds r0, r2, #1
@@ -1070,7 +1070,7 @@ AirCutterProjectileStep1: @ 0x0810445C
 	.align 2, 0
 _081044B0: .4byte 0x03005B60
 _081044B4: .4byte gAirCutterProjectileSpriteTemplate
-_081044B8: .4byte 0x020205AC
+_081044B8: .4byte gSprites
 _081044BC:
 	ldrb r2, [r6, #3]
 	lsls r1, r2, #0x1a
@@ -1281,7 +1281,7 @@ _08104606:
 	.align 2, 0
 _08104660: .4byte gBattleAnimAttacker
 _08104664: .4byte 0x03005B60
-_08104668: .4byte 0x02022C90
+_08104668: .4byte gBattleTypeFlags
 _0810466C: .4byte gBattleAnimTarget
 _08104670:
 	mov r5, sp
@@ -2289,7 +2289,7 @@ AnimTask_GrowAndGreyscale: @ 0x08104E00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08104E58: .4byte 0x020205AC
+_08104E58: .4byte gSprites
 _08104E5C: .4byte 0x03005B60
 _08104E60: .4byte AnimTask_GrowAndGreyscaleStep
 	thumb_func_end AnimTask_GrowAndGreyscale
@@ -2338,7 +2338,7 @@ _08104EB4:
 	bx r0
 	.align 2, 0
 _08104EBC: .4byte 0x03005B60
-_08104EC0: .4byte 0x020205AC
+_08104EC0: .4byte gSprites
 	thumb_func_end AnimTask_GrowAndGreyscaleStep
 
 	thumb_func_start AnimTask_Minimize
@@ -2537,7 +2537,7 @@ _08105046:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810504C: .4byte 0x020205AC
+_0810504C: .4byte gSprites
 	thumb_func_end AnimTask_MinimizeStep1
 
 	thumb_func_start CreateMinimizeSprite
@@ -2572,7 +2572,7 @@ CreateMinimizeSprite: @ 0x08105050
 	bl obj_delete_but_dont_free_vram
 	b _0810512A
 	.align 2, 0
-_08105090: .4byte 0x020205AC
+_08105090: .4byte gSprites
 _08105094:
 	ldr r5, _08105138
 	lsls r3, r4, #4
@@ -2655,7 +2655,7 @@ _0810512A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08105138: .4byte 0x020205AC
+_08105138: .4byte gSprites
 _0810513C: .4byte ClonedMinizeSprite_Step
 	thumb_func_end CreateMinimizeSprite
 
@@ -2799,7 +2799,7 @@ _0810521A:
 	strh r5, [r4, #0xe]
 	b _081052AC
 	.align 2, 0
-_0810524C: .4byte 0x020205AC
+_0810524C: .4byte gSprites
 _08105250:
 	adds r0, r4, #0
 	bl RunAffineAnimFromTaskData
@@ -2825,7 +2825,7 @@ _08105250:
 	strh r0, [r4, #0xe]
 	b _081052AC
 	.align 2, 0
-_08105280: .4byte 0x020205AC
+_08105280: .4byte gSprites
 _08105284:
 	movs r1, #0x10
 	ldrsh r0, [r4, r1]
@@ -2846,7 +2846,7 @@ _08105284:
 	strh r0, [r4, #0x10]
 	b _081052F8
 	.align 2, 0
-_081052A8: .4byte 0x020205AC
+_081052A8: .4byte gSprites
 _081052AC:
 	ldrh r0, [r4, #0xa]
 	adds r0, #1
@@ -2877,7 +2877,7 @@ _081052B4:
 	bl DestroyAnimVisualTask
 	b _081052F8
 	.align 2, 0
-_081052E8: .4byte 0x020205AC
+_081052E8: .4byte gSprites
 _081052EC:
 	ldrb r1, [r4, #8]
 	ldr r2, _08105300
@@ -3197,7 +3197,7 @@ _0810555E:
 	bx r0
 	.align 2, 0
 _08105568: .4byte 0x03005B60
-_0810556C: .4byte 0x020205AC
+_0810556C: .4byte gSprites
 _08105570: .4byte gBattleAnimAttacker
 _08105574: .4byte AnimTask_ThrashMoveMonVertical_Step
 	thumb_func_end AnimTask_ThrashMoveMonVertical
@@ -3241,7 +3241,7 @@ AnimTask_ThrashMoveMonVertical_Step: @ 0x08105578
 	b _081055DC
 	.align 2, 0
 _081055C0: .4byte 0x03005B60
-_081055C4: .4byte 0x020205AC
+_081055C4: .4byte gSprites
 _081055C8:
 	ldr r2, _081055F0
 	movs r5, #8
@@ -3266,7 +3266,7 @@ _081055DE:
 	beq _081055FA
 	b _081056BC
 	.align 2, 0
-_081055F0: .4byte 0x020205AC
+_081055F0: .4byte gSprites
 _081055F4:
 	cmp r0, #2
 	beq _0810565C
@@ -3295,7 +3295,7 @@ _081055FA:
 	strh r0, [r3, #0xa]
 	b _081056BC
 	.align 2, 0
-_08105628: .4byte 0x020205AC
+_08105628: .4byte gSprites
 _0810562C:
 	ldr r2, _08105658
 	movs r5, #8
@@ -3320,7 +3320,7 @@ _0810562C:
 	strh r0, [r3, #0xa]
 	b _081056BC
 	.align 2, 0
-_08105658: .4byte 0x020205AC
+_08105658: .4byte gSprites
 _0810565C:
 	ldr r2, _08105694
 	movs r0, #8
@@ -3351,7 +3351,7 @@ _0810565C:
 	strh r1, [r3, #0xa]
 	b _081056BC
 	.align 2, 0
-_08105694: .4byte 0x020205AC
+_08105694: .4byte gSprites
 _08105698:
 	ldrh r1, [r3, #0x18]
 	movs r0, #1
@@ -4021,7 +4021,7 @@ _08105B60:
 	b _08105C3A
 	.align 2, 0
 _08105BA0: .4byte gBattleAnimArgs
-_08105BA4: .4byte 0x020205AC
+_08105BA4: .4byte gSprites
 _08105BA8: .4byte gBattlerSpriteIds
 _08105BAC:
 	ldr r2, _08105BB4
@@ -4029,7 +4029,7 @@ _08105BAC:
 	add r0, r8
 	b _08105C3A
 	.align 2, 0
-_08105BB4: .4byte 0x020205AC
+_08105BB4: .4byte gSprites
 _08105BB8: .4byte gBattlerSpriteIds
 _08105BBC:
 	adds r0, r7, #0
@@ -4082,7 +4082,7 @@ _08105BBC:
 	b _08105C4A
 	.align 2, 0
 _08105C24: .4byte gBattleAnimArgs
-_08105C28: .4byte 0x020205AC
+_08105C28: .4byte gSprites
 _08105C2C: .4byte gBattlerSpriteIds
 _08105C30:
 	adds r0, r6, #0
@@ -4134,7 +4134,7 @@ _08105C4A:
 	bl SetAverageBattlerPositions
 	b _08105CBC
 	.align 2, 0
-_08105C90: .4byte 0x020205AC
+_08105C90: .4byte gSprites
 _08105C94: .4byte gBattlerSpriteIds
 _08105C98: .4byte gBattleAnimArgs
 _08105C9C:
@@ -4630,7 +4630,7 @@ _08106052:
 	bx r0
 	.align 2, 0
 _08106058: .4byte 0x03005B60
-_0810605C: .4byte 0x020205AC
+_0810605C: .4byte gSprites
 	thumb_func_end AnimTask_AttackerStretchAndDisappear_Step
 
 	thumb_func_start AnimTask_ExtremeSpeedImpact
@@ -4729,7 +4729,7 @@ _081060FA:
 	strh r4, [r3, #0xe]
 	b _081061AA
 	.align 2, 0
-_08106118: .4byte 0x020205AC
+_08106118: .4byte gSprites
 _0810611C:
 	ldrh r0, [r3, #0xa]
 	adds r0, #1
@@ -4758,7 +4758,7 @@ _0810611C:
 	adds r1, #6
 	b _08106166
 	.align 2, 0
-_08106150: .4byte 0x020205AC
+_08106150: .4byte gSprites
 _08106154:
 	ldr r2, _08106194
 	movs r0, #0x26
@@ -4794,7 +4794,7 @@ _08106166:
 	strh r0, [r1, #0x24]
 	b _081061AA
 	.align 2, 0
-_08106194: .4byte 0x020205AC
+_08106194: .4byte gSprites
 _08106198:
 	ldrh r0, [r3, #0x20]
 	subs r0, #1
@@ -4839,7 +4839,7 @@ _081061E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081061E8: .4byte 0x020205AC
+_081061E8: .4byte gSprites
 	thumb_func_end AnimTask_ExtremeSpeedImpact_Step
 
 	thumb_func_start AnimTask_ExtremeSpeedMonReappear
@@ -4924,7 +4924,7 @@ AnimTask_ExtremeSpeedMonReappear_Step: @ 0x08106230
 	b _081062A2
 	.align 2, 0
 _08106284: .4byte 0x03005B60
-_08106288: .4byte 0x020205AC
+_08106288: .4byte gSprites
 _0810628C:
 	ldr r3, _081062D4
 	movs r0, #0x26
@@ -4963,7 +4963,7 @@ _081062A2:
 	strh r2, [r4, #0xe]
 	b _081062F6
 	.align 2, 0
-_081062D4: .4byte 0x020205AC
+_081062D4: .4byte gSprites
 _081062D8:
 	movs r0, #0x26
 	ldrsh r1, [r4, r0]
@@ -5183,7 +5183,7 @@ _081063EE:
 	b _08106492
 	.align 2, 0
 _08106478: .4byte gExtremeSpeedAfterimageSpriteTemplate
-_0810647C: .4byte 0x020205AC
+_0810647C: .4byte gSprites
 _08106480: .4byte gExtremeSpeedAfterimageOffsets
 _08106484:
 	movs r1, #0x22
@@ -5723,7 +5723,7 @@ AnimTask_StretchTargetUp: @ 0x08106870
 	.align 2, 0
 _081068C0: .4byte 0x03005B60
 _081068C4: .4byte gTrickTaskAffineAnim
-_081068C8: .4byte 0x020205AC
+_081068C8: .4byte gSprites
 _081068CC:
 	ldr r1, _081068FC
 	lsls r0, r4, #4
@@ -5748,7 +5748,7 @@ _081068F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081068FC: .4byte 0x020205AC
+_081068FC: .4byte gSprites
 	thumb_func_end AnimTask_StretchTargetUp
 
 	thumb_func_start AnimTask_StretchAttackerUp
@@ -5792,7 +5792,7 @@ AnimTask_StretchAttackerUp: @ 0x08106900
 	.align 2, 0
 _08106950: .4byte 0x03005B60
 _08106954: .4byte gTrickTaskAffineAnim
-_08106958: .4byte 0x020205AC
+_08106958: .4byte gSprites
 _0810695C:
 	ldr r1, _0810698C
 	lsls r0, r4, #4
@@ -5817,7 +5817,7 @@ _08106984:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0810698C: .4byte 0x020205AC
+_0810698C: .4byte gSprites
 	thumb_func_end AnimTask_StretchAttackerUp
 
 	thumb_func_start AnimRedHeartProjectile
@@ -7850,7 +7850,7 @@ AnimGuardRing: @ 0x081078FC
 	bl StartSpriteAffineAnim
 	b _08107968
 	.align 2, 0
-_08107940: .4byte 0x02022C90
+_08107940: .4byte gBattleTypeFlags
 _08107944: .4byte gBattleAnimAttacker
 _08107948:
 	ldr r4, _08107988

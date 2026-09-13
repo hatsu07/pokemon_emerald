@@ -702,7 +702,7 @@ _081CA748:
 	strb r0, [r6]
 	b _081CA770
 	.align 2, 0
-_081CA764: .4byte 0x02021C7C
+_081CA764: .4byte gStringVar4
 _081CA768:
 	ldrh r0, [r1, #0x1e]
 	ldr r1, _081CA778
@@ -714,7 +714,7 @@ _081CA772:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081CA778: .4byte 0x02021C7C
+_081CA778: .4byte gStringVar4
 	thumb_func_end GetMatchCallMessageText
 
 	thumb_func_start GetMatchCallFlavorText

@@ -265,7 +265,7 @@ _080ABF0C: .4byte 0x000006DE
 _080ABF10: .4byte gFieldWeatherEffectData_0852A7F8
 _080ABF14: .4byte gCloudsWeatherPalette
 _080ABF18: .4byte gFieldWeatherEffectData_0852A814
-_080ABF1C: .4byte 0x020205AC
+_080ABF1C: .4byte gSprites
 _080ABF20: .4byte gFieldWeatherEffectData_0852A7EC
 _080ABF24:
 	ldr r0, _080ABF54
@@ -1312,7 +1312,7 @@ _080AC720: .4byte gWeatherPtr
 _080AC724: .4byte 0x000006DA
 _080AC728: .4byte gFieldWeatherEffectData_0852A8C8
 _080AC72C: .4byte gFieldWeatherEffectData_0852A82C
-_080AC730: .4byte 0x020205AC
+_080AC730: .4byte gSprites
 _080AC734: .4byte 0x00000257
 _080AC738: .4byte 0xFFFFFDA8
 _080AC73C:
@@ -1782,7 +1782,7 @@ CreateSnowflakeSprite: @ 0x080ACA60
 	b _080ACAC6
 	.align 2, 0
 _080ACAB4: .4byte gFieldWeatherEffectData_0852A928
-_080ACAB8: .4byte 0x020205AC
+_080ACAB8: .4byte gSprites
 _080ACABC: .4byte gWeatherPtr
 _080ACAC0: .4byte 0x000006E4
 _080ACAC4:
@@ -3225,7 +3225,7 @@ _080AD61C: .4byte gWeatherPtr
 _080AD620: .4byte 0x000006FB
 _080AD624: .4byte gFieldWeatherEffectData_0852A9CC
 _080AD628: .4byte gFieldWeatherEffectData_0852A9B4
-_080AD62C: .4byte 0x020205AC
+_080AD62C: .4byte gSprites
 _080AD630:
 	ldr r2, _080AD65C
 	ldr r1, [r2]
@@ -3585,7 +3585,7 @@ _080AD87C:
 	.align 2, 0
 _080AD8D4: .4byte gWeatherPtr
 _080AD8D8: .4byte gFieldWeatherEffectData_0852A9F4
-_080AD8DC: .4byte 0x020205AC
+_080AD8DC: .4byte gSprites
 _080AD8E0:
 	ldr r2, _080AD90C
 	ldr r1, [r2]
@@ -4053,7 +4053,7 @@ _080ADC58: .4byte gWeatherPtr
 _080ADC5C: .4byte 0x00000724
 _080ADC60: .4byte gFieldWeatherEffectData_0852AA0C
 _080ADC64: .4byte gFieldWeatherEffectData_0852AA28
-_080ADC68: .4byte 0x020205AC
+_080ADC68: .4byte gSprites
 _080ADC6C:
 	ldr r2, _080ADC9C
 	ldr r1, [r2]
@@ -4614,7 +4614,7 @@ _080AE0A8: .4byte 0x00000716
 _080AE0AC: .4byte gFieldWeatherEffectData_0852AA78
 _080AE0B0: .4byte gSandstormWeatherPalette
 _080AE0B4: .4byte gFieldWeatherEffectData_0852AA60
-_080AE0B8: .4byte 0x020205AC
+_080AE0B8: .4byte gSprites
 _080AE0BC:
 	ldr r2, _080AE0EC
 	ldr r1, [r2]
@@ -4733,7 +4733,7 @@ _080AE114:
 _080AE19C: .4byte gWeatherPtr
 _080AE1A0: .4byte 0x00000717
 _080AE1A4: .4byte gFieldWeatherEffectData_0852AA60
-_080AE1A8: .4byte 0x020205AC
+_080AE1A8: .4byte gSprites
 _080AE1AC: .4byte 0x00006730
 _080AE1B0: .4byte gFieldWeatherEffectData_0852AA80
 _080AE1B4: .4byte WaitSandSwirlSpriteEntrance
@@ -5153,7 +5153,7 @@ _080AE4AC:
 _080AE4B4: .4byte gFieldWeatherEffectData_0852AA9C
 _080AE4B8: .4byte gSpriteCoordOffsetY
 _080AE4BC: .4byte gFieldWeatherEffectData_0852AAE0
-_080AE4C0: .4byte 0x020205AC
+_080AE4C0: .4byte gSprites
 _080AE4C4: .4byte gWeatherPtr
 _080AE4C8: .4byte 0x0000072C
 	thumb_func_end CreateBubbleSprite
@@ -5204,7 +5204,7 @@ _080AE516:
 	.align 2, 0
 _080AE51C: .4byte gWeatherPtr
 _080AE520: .4byte 0x0000072C
-_080AE524: .4byte 0x020205AC
+_080AE524: .4byte gSprites
 _080AE528: .4byte gFieldWeatherEffectData_0852AAE0
 _080AE52C: .4byte 0x00001205
 	thumb_func_end DestroyBubbleSprites

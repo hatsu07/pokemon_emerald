@@ -251,7 +251,7 @@ AddHatchedMonToParty: @ 0x08070ED0
 	.align 2, 0
 _08070F84: .4byte gPlayerParty
 _08070F88: .4byte gEnemyParty
-_08070F8C: .4byte 0x02021C40
+_08070F8C: .4byte gStringVar1
 	thumb_func_end AddHatchedMonToParty
 
 	thumb_func_start ScriptHatchMon
@@ -311,9 +311,9 @@ _08070FE4:
 	b _08071012
 	.align 2, 0
 _08071000: .4byte 0x03005AF0
-_08071004: .4byte 0x02021C40
-_08071008: .4byte 0x02021C54
-_0807100C: .4byte 0x02021C68
+_08071004: .4byte gStringVar1
+_08071008: .4byte gStringVar2
+_0807100C: .4byte gStringVar3
 _08071010:
 	movs r0, #0
 _08071012:
@@ -457,7 +457,7 @@ _0807111A:
 	bx r1
 	.align 2, 0
 _08071128: .4byte gMultiuseSpriteTemplate
-_0807112C: .4byte 0x020205AC
+_0807112C: .4byte gSprites
 _08071130: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end EggHatchCreateMonSprite
 
@@ -783,7 +783,7 @@ EggHatchSetMonNickname: @ 0x08071400
 	.align 2, 0
 _0807142C: .4byte gSpecialVar_0x8004
 _08071430: .4byte gPlayerParty
-_08071434: .4byte 0x02021C68
+_08071434: .4byte gStringVar3
 _08071438: .4byte 0x03000DE0
 _0807143C: .4byte CB2_ReturnToField
 	thumb_func_end EggHatchSetMonNickname
@@ -950,7 +950,7 @@ _0807157E:
 	str r1, [r0]
 	b _08071816
 	.align 2, 0
-_0807159C: .4byte 0x020205AC
+_0807159C: .4byte gSprites
 _080715A0: .4byte SpriteCB_Egg_0
 .LCB2_EggHatch_1_Case3:
 	ldr r4, _080715F0
@@ -990,7 +990,7 @@ _080715C0:
 	ldr r1, [r5]
 	b _080717D8
 	.align 2, 0
-_080715F0: .4byte 0x020205AC
+_080715F0: .4byte gSprites
 _080715F4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080715F8: .4byte gPlayerParty
 .LCB2_EggHatch_1_Case4:
@@ -1013,7 +1013,7 @@ _08071616:
 	strb r0, [r3, #2]
 	b _08071816
 	.align 2, 0
-_08071620: .4byte 0x020205AC
+_08071620: .4byte gSprites
 _08071624: .4byte gPriorityABattleAnimSpriteCallbackDummy
 .LCB2_EggHatch_1_Case5:
 	ldr r0, [r5]
@@ -1052,8 +1052,8 @@ _08071624: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	b _08071816
 	.align 2, 0
 _08071678: .4byte gPlayerParty
-_0807167C: .4byte 0x02021C40
-_08071680: .4byte 0x02021C7C
+_0807167C: .4byte gStringVar1
+_08071680: .4byte gStringVar4
 _08071684: .4byte gText_HatchedFromEgg
 _08071688: .4byte 0x00000173
 .LCB2_EggHatch_1_Case6:
@@ -1097,8 +1097,8 @@ _080716A6:
 	b _080717D8
 	.align 2, 0
 _080716DC: .4byte gPlayerParty
-_080716E0: .4byte 0x02021C40
-_080716E4: .4byte 0x02021C7C
+_080716E0: .4byte gStringVar1
+_080716E4: .4byte gStringVar4
 _080716E8: .4byte gText_NicknameHatchPrompt
 .LCB2_EggHatch_1_Case9:
 	ldr r0, [r5]
@@ -1197,7 +1197,7 @@ _0807174C:
 	.align 2, 0
 _080717B4: .4byte 0x03000DE0
 _080717B8: .4byte gPlayerParty
-_080717BC: .4byte 0x02021C68
+_080717BC: .4byte gStringVar3
 _080717C0: .4byte EggHatchSetMonNickname
 .LCB2_EggHatch_1_Case11:
 	movs r0, #1
@@ -1405,7 +1405,7 @@ SpriteCB_Egg_2: @ 0x08071900
 _0807195C: .4byte SpriteCB_Egg_3
 _08071960: .4byte 0x03000DE0
 _08071964: .4byte gPlayerParty
-_08071968: .4byte 0x020205AC
+_08071968: .4byte gSprites
 _0807196C:
 	ldrh r0, [r4, #0x30]
 	adds r0, #0x14
@@ -1605,7 +1605,7 @@ _08071ADA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08071AE8: .4byte 0x020205AC
+_08071AE8: .4byte gSprites
 _08071AEC: .4byte 0x03000DE0
 _08071AF0: .4byte 0x0000FFFF
 _08071AF4: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -1766,7 +1766,7 @@ CreateEggShardSprite: @ 0x08071BA4
 	bx r0
 	.align 2, 0
 _08071C1C: .4byte sSpriteTemplate_EggShard
-_08071C20: .4byte 0x020205AC
+_08071C20: .4byte gSprites
 	thumb_func_end CreateEggShardSprite
 
 	thumb_func_start EggHatchPrintMessage

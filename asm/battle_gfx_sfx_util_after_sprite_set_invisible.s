@@ -47,7 +47,7 @@ _0805EA9A:
 	.align 2, 0
 _0805EAC0: .4byte gBattleSpritesDataPtr
 _0805EAC4: .4byte gEnemyMonElevation
-_0805EAC8: .4byte 0x020205AC
+_0805EAC8: .4byte gSprites
 _0805EACC: .4byte SpriteCB_EnemyShadow
 _0805EAD0:
 	ldr r2, _0805EAF4
@@ -70,7 +70,7 @@ _0805EAEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805EAF4: .4byte 0x020205AC
+_0805EAF4: .4byte gSprites
 _0805EAF8: .4byte SpriteCB_SetInvisible
 	thumb_func_end SetBattlerShadowSpriteCallback
 
@@ -96,7 +96,7 @@ HideBattlerShadowSprite: @ 0x0805EAFC
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_0805EB24: .4byte 0x020205AC
+_0805EB24: .4byte gSprites
 _0805EB28: .4byte gBattleSpritesDataPtr
 _0805EB2C: .4byte SpriteCB_SetInvisible
 	thumb_func_end HideBattlerShadowSprite

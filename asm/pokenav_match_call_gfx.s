@@ -2137,7 +2137,7 @@ _081CBA74:
 	bx r0
 	.align 2, 0
 _081CBA7C: .4byte sOptionsCursorSpriteTemplate
-_081CBA80: .4byte 0x020205AC
+_081CBA80: .4byte gSprites
 	thumb_func_end CreateOptionsCursorSprite
 
 	thumb_func_start CloseMatchCallSelectOptionsWindow
@@ -2204,7 +2204,7 @@ CreateMatchCallTrainerPicSprite: @ 0x081CBAC4
 	bx r1
 	.align 2, 0
 _081CBAE8: .4byte sTrainerPicSpriteTemplate
-_081CBAEC: .4byte 0x020205AC
+_081CBAEC: .4byte gSprites
 	thumb_func_end CreateMatchCallTrainerPicSprite
 
 	thumb_func_start LoadCheckPageTrainerPic
@@ -3563,7 +3563,7 @@ PrintLandmarkNames: @ 0x081CC528
 	lsls r7, r2, #0x18
 	b _081CC574
 	.align 2, 0
-_081CC544: .4byte 0x02021C40
+_081CC544: .4byte gStringVar1
 _081CC548:
 	adds r0, r6, #0
 	movs r2, #0
@@ -3678,7 +3678,7 @@ _081CC5C0:
 	bx r0
 	.align 2, 0
 _081CC624: .4byte sCityZoomTextSpriteTemplate
-_081CC628: .4byte 0x020205AC
+_081CC628: .4byte gSprites
 _081CC62C: .4byte 0x000003FF
 _081CC630: .4byte 0xFFFFFC00
 	thumb_func_end CreateCityZoomTextSprites
@@ -6929,7 +6929,7 @@ _081CDFC4:
 	bl AddTextPrinterParameterized
 	b _081CE05C
 	.align 2, 0
-_081CDFCC: .4byte 0x02021C7C
+_081CDFCC: .4byte gStringVar4
 _081CDFD0: .4byte 0x00001821
 _081CDFD4:
 	ldr r1, _081CDFE4
@@ -7209,7 +7209,7 @@ _081CE1C0:
 	b _081CE216
 	.align 2, 0
 _081CE200: .4byte 0x00001806
-_081CE204: .4byte 0x020205AC
+_081CE204: .4byte gSprites
 _081CE208: .4byte SpriteCB_PartyPokeball
 _081CE20C:
 	ldr r3, _081CE274
@@ -7268,7 +7268,7 @@ _081CE23E:
 	.align 2, 0
 _081CE274: .4byte 0x00001806
 _081CE278: .4byte gPriorityABattleAnimSpriteCallbackDummy
-_081CE27C: .4byte 0x020205AC
+_081CE27C: .4byte gSprites
 _081CE280:
 	adds r1, r5, r4
 	movs r0, #0xff
@@ -7324,7 +7324,7 @@ _081CE290:
 	.align 2, 0
 _081CE2E4: .4byte HighlightCurrentPartyIndexPokeball
 _081CE2E8: .4byte 0x00001806
-_081CE2EC: .4byte 0x020205AC
+_081CE2EC: .4byte gSprites
 _081CE2F0:
 	ldr r2, _081CE324
 	adds r0, r6, r2
@@ -7427,7 +7427,7 @@ _081CE3C2:
 	bx r0
 	.align 2, 0
 _081CE3C8: .4byte 0x00001806
-_081CE3CC: .4byte 0x020205AC
+_081CE3CC: .4byte gSprites
 _081CE3D0: .4byte 0x00001816
 	thumb_func_end FreeConditionMenuGfx
 
@@ -7584,7 +7584,7 @@ _081CE4F0:
 	strh r0, [r4]
 	b _081CE55A
 	.align 2, 0
-_081CE520: .4byte 0x020205AC
+_081CE520: .4byte gSprites
 _081CE524: .4byte MonPicGfxSpriteCallback
 _081CE528: .4byte 0x0000181C
 _081CE52C: .4byte 0x06010000
@@ -8966,8 +8966,8 @@ PrintSearchResultListMenuItems: @ 0x081CEEE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CEF40: .4byte 0x02021C40
-_081CEF44: .4byte 0x02021C54
+_081CEF40: .4byte gStringVar1
+_081CEF44: .4byte gStringVar2
 _081CEF48: .4byte gText_NumberIndex
 	thumb_func_end PrintSearchResultListMenuItems
 
@@ -9043,7 +9043,7 @@ BufferSearchMonListItem: @ 0x081CEFA0
 	b _081CF00E
 	.align 2, 0
 _081CEFE0: .4byte gPlayerParty
-_081CEFE4: .4byte 0x02021C68
+_081CEFE4: .4byte gStringVar3
 _081CEFE8:
 	ldrb r0, [r4]
 	ldrb r1, [r4, #1]
@@ -9096,9 +9096,9 @@ _081CF00E:
 	ldr r1, _081CF06C
 	b _081CF07A
 	.align 2, 0
-_081CF060: .4byte 0x02021C68
-_081CF064: .4byte 0x02021C40
-_081CF068: .4byte 0x02021C54
+_081CF060: .4byte gStringVar3
+_081CF064: .4byte gStringVar1
+_081CF068: .4byte gStringVar2
 _081CF06C: .4byte gText_PokenavMonInfo_Male
 _081CF070:
 	ldr r1, _081CF074
@@ -10322,8 +10322,8 @@ AddRibbonsMonListWindow: @ 0x081CF8E0
 	bx r0
 	.align 2, 0
 _081CF94C: .4byte sRibbonsMonListWindowTemplate
-_081CF950: .4byte 0x02021C40
-_081CF954: .4byte 0x02021C54
+_081CF950: .4byte gStringVar1
+_081CF954: .4byte gStringVar2
 _081CF958: .4byte sText_RibbonsMonListCountTemplate
 	thumb_func_end AddRibbonsMonListWindow
 
@@ -10359,7 +10359,7 @@ UpdateIndexNumberDisplay: @ 0x081CF95C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081CF9A0: .4byte 0x02021C40
+_081CF9A0: .4byte gStringVar1
 	thumb_func_end UpdateIndexNumberDisplay
 
 	thumb_func_start CreateRibbonMonsList
@@ -10435,7 +10435,7 @@ BufferRibbonMonInfoText: @ 0x081CF9F8
 	b _081CFA6A
 	.align 2, 0
 _081CFA3C: .4byte gPlayerParty
-_081CFA40: .4byte 0x02021C68
+_081CFA40: .4byte gStringVar3
 _081CFA44:
 	ldrb r0, [r7]
 	ldrb r1, [r7, #1]
@@ -10496,9 +10496,9 @@ _081CFA6A:
 	ldr r1, _081CFADC
 	b _081CFAEA
 	.align 2, 0
-_081CFAD0: .4byte 0x02021C68
-_081CFAD4: .4byte 0x02021C40
-_081CFAD8: .4byte 0x02021C54
+_081CFAD0: .4byte gStringVar3
+_081CFAD4: .4byte gStringVar1
+_081CFAD8: .4byte gStringVar2
 _081CFADC: .4byte sText_MaleSymbol
 _081CFAE0:
 	ldr r1, _081CFAE4

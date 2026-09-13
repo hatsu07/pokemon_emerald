@@ -1111,7 +1111,7 @@ _080B3B7E:
 	bx r1
 	.align 2, 0
 _080B3B88: .4byte gFieldEffectArguments
-_080B3B8C: .4byte 0x020205AC
+_080B3B8C: .4byte gSprites
 	thumb_func_end PopOutOfAshHiddenTrainer
 
 	thumb_func_start JumpInPlaceHiddenTrainer
@@ -1171,7 +1171,7 @@ _080B3BF8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B3C00: .4byte 0x020205AC
+_080B3C00: .4byte gSprites
 	thumb_func_end JumpInPlaceHiddenTrainer
 
 	thumb_func_start WaitRevealHiddenTrainer
@@ -1392,7 +1392,7 @@ _080B3DA0:
 	bx r1
 	.align 2, 0
 _080B3DA8: .4byte gTrainerSeeExclamationQuestionMarkSpriteTemplate
-_080B3DAC: .4byte 0x020205AC
+_080B3DAC: .4byte gSprites
 	thumb_func_end FldEff_ExclamationMarkIcon
 
 	thumb_func_start FldEff_QuestionMarkIcon
@@ -1421,7 +1421,7 @@ _080B3DD8:
 	bx r1
 	.align 2, 0
 _080B3DE0: .4byte gTrainerSeeExclamationQuestionMarkSpriteTemplate
-_080B3DE4: .4byte 0x020205AC
+_080B3DE4: .4byte gSprites
 	thumb_func_end FldEff_QuestionMarkIcon
 
 	thumb_func_start FldEff_HeartIcon
@@ -1458,7 +1458,7 @@ _080B3E1E:
 	bx r1
 	.align 2, 0
 _080B3E28: .4byte sSpriteTemplate_HeartIcon
-_080B3E2C: .4byte 0x020205AC
+_080B3E2C: .4byte gSprites
 	thumb_func_end FldEff_HeartIcon
 
 	thumb_func_start SetIconSpriteData
@@ -1571,7 +1571,7 @@ _080B3EBC:
 	b _080B3F0A
 	.align 2, 0
 _080B3F00: .4byte gObjectEvents
-_080B3F04: .4byte 0x020205AC
+_080B3F04: .4byte gSprites
 _080B3F08:
 	strh r2, [r4, #0x34]
 _080B3F0A:

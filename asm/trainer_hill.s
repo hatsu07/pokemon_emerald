@@ -644,7 +644,7 @@ _081D4FC0:
 	strh r4, [r0]
 	b _081D5014
 	.align 2, 0
-_081D5000: .4byte 0x02021C54
+_081D5000: .4byte gStringVar2
 _081D5004: .4byte 0x03005AF0
 _081D5008: .4byte 0x00000EF9
 _081D500C: .4byte gSpecialVar_Result
@@ -882,9 +882,9 @@ _081D51D8: .4byte 0x03005AEC
 _081D51DC: .4byte 0x00003D64
 _081D51E0: .4byte 0x00034BBE
 _081D51E4: .4byte 0x00034BBF
-_081D51E8: .4byte 0x02021C40
-_081D51EC: .4byte 0x02021C54
-_081D51F0: .4byte 0x02021C68
+_081D51E8: .4byte gStringVar1
+_081D51EC: .4byte gStringVar2
+_081D51F0: .4byte gStringVar3
 	thumb_func_end BufferChallengeTime
 
 	thumb_func_start GetAllFloorsUsed
@@ -906,7 +906,7 @@ GetAllFloorsUsed: @ 0x081D51F4
 	b _081D5228
 	.align 2, 0
 _081D5218: .4byte sTrainerHillDataStruct
-_081D521C: .4byte 0x02021C40
+_081D521C: .4byte gStringVar1
 _081D5220: .4byte gSpecialVar_Result
 _081D5224:
 	ldr r1, _081D5234
@@ -1317,10 +1317,10 @@ _081D556C: .4byte gText_TimeCleared
 _081D5570: .4byte sTrainerHillDataStruct
 _081D5574: .4byte 0x03005AEC
 _081D5578: .4byte 0x00003D68
-_081D557C: .4byte 0x02021C40
-_081D5580: .4byte 0x02021C54
-_081D5584: .4byte 0x02021C68
-_081D5588: .4byte 0x02021C7C
+_081D557C: .4byte gStringVar1
+_081D5580: .4byte gStringVar2
+_081D5584: .4byte gStringVar3
+_081D5588: .4byte gStringVar4
 _081D558C: .4byte TrainerHill_Entrance_Text_ChallengeTime_Copy_Battle
 _081D5590: .4byte 0x03005AF0
 _081D5594: .4byte 0x00000EF9
@@ -2178,7 +2178,7 @@ _081D5BFC:
 	strb r0, [r2]
 	b _081D5C3E
 	.align 2, 0
-_081D5C24: .4byte 0x02022C90
+_081D5C24: .4byte gBattleTypeFlags
 _081D5C28: .4byte gTrainerBattleOpponent_B
 _081D5C2C: .4byte gBitTable
 _081D5C30: .4byte 0x00000CB4

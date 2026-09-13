@@ -90,7 +90,7 @@ _081D9FFC:
 	lsls r3, r5, #4
 	b _081DA048
 	.align 2, 0
-_081DA004: .4byte 0x020205AC
+_081DA004: .4byte gSprites
 _081DA008:
 	ldr r2, _081DA01C
 	lsls r3, r5, #4
@@ -102,7 +102,7 @@ _081DA008:
 	movs r1, #0x2d
 	b _081DA044
 	.align 2, 0
-_081DA01C: .4byte 0x020205AC
+_081DA01C: .4byte gSprites
 _081DA020:
 	ldr r2, _081DA030
 	lsls r3, r5, #4
@@ -112,7 +112,7 @@ _081DA020:
 	movs r1, #0x59
 	b _081DA040
 	.align 2, 0
-_081DA030: .4byte 0x020205AC
+_081DA030: .4byte gSprites
 _081DA034:
 	ldr r2, _081DA090
 	lsls r3, r5, #4
@@ -163,7 +163,7 @@ _081DA048:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA090: .4byte 0x020205AC
+_081DA090: .4byte gSprites
 _081DA094: .4byte SpriteCB_LogoCircleSlide
 	thumb_func_end CreateSlidingLogoCircleSprite
 
@@ -293,7 +293,7 @@ _081DA178:
 	lsls r3, r6, #4
 	b _081DA1C2
 	.align 2, 0
-_081DA180: .4byte 0x020205AC
+_081DA180: .4byte gSprites
 _081DA184:
 	ldr r2, _081DA198
 	lsls r3, r6, #4
@@ -305,7 +305,7 @@ _081DA184:
 	movs r1, #0x2d
 	b _081DA1C0
 	.align 2, 0
-_081DA198: .4byte 0x020205AC
+_081DA198: .4byte gSprites
 _081DA19C:
 	ldr r2, _081DA1AC
 	lsls r3, r6, #4
@@ -315,7 +315,7 @@ _081DA19C:
 	movs r1, #0x59
 	b _081DA1BC
 	.align 2, 0
-_081DA1AC: .4byte 0x020205AC
+_081DA1AC: .4byte gSprites
 _081DA1B0:
 	ldr r2, _081DA204
 	lsls r3, r6, #4
@@ -362,7 +362,7 @@ _081DA1C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081DA204: .4byte 0x020205AC
+_081DA204: .4byte gSprites
 _081DA208: .4byte SpriteCB_LogoCircleSpiral
 	thumb_func_end CreateSpiralingLogoCircleSprite
 
@@ -455,7 +455,7 @@ DestroyLogoCirclesGfx: @ 0x081DA270
 	bx r0
 	.align 2, 0
 _081DA2BC: .4byte 0x00002E90
-_081DA2C0: .4byte 0x020205AC
+_081DA2C0: .4byte gSprites
 	thumb_func_end DestroyLogoCirclesGfx
 
 	thumb_func_start IsLogoCirclesAnimFinished
@@ -496,7 +496,7 @@ IsLogoCirclesAnimFinished: @ 0x081DA2C4
 	movs r0, #1
 	b _081DA316
 	.align 2, 0
-_081DA30C: .4byte 0x020205AC
+_081DA30C: .4byte gSprites
 _081DA310: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081DA314:
 	movs r0, #0

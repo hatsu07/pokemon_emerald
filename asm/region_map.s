@@ -2808,7 +2808,7 @@ _0812417A:
 	.align 2, 0
 _081241DC: .4byte SpriteCallback_CursorZoomed
 _081241E0: .4byte sRegionMap
-_081241E4: .4byte 0x020205AC
+_081241E4: .4byte gSprites
 _081241E8:
 	ldrb r1, [r3, #3]
 	movs r0, #0x3f
@@ -3017,7 +3017,7 @@ _08124378: .4byte 0x03005AF0
 _0812437C: .4byte gRegionMapData_0857C4BC
 _08124380: .4byte gRegionMapData_0857C49C
 _08124384: .4byte sRegionMap
-_08124388: .4byte 0x020205AC
+_08124388: .4byte gSprites
 _0812438C: .4byte RegionMapPlayerIconSpriteCallback_Full
 _08124390:
 	adds r0, r2, #0
@@ -4035,7 +4035,7 @@ _08124B2C:
 	b _08124B8A
 	.align 2, 0
 _08124B78: .4byte sFlyDestIconSpriteTemplate
-_08124B7C: .4byte 0x020205AC
+_08124B7C: .4byte gSprites
 _08124B80: .4byte SpriteCB_FlyDestIcon
 _08124B84:
 	adds r0, r7, #3
@@ -4074,7 +4074,7 @@ _08124BA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08124BC8: .4byte 0x020205AC
+_08124BC8: .4byte gSprites
 	thumb_func_end CreateFlyDestIcons
 
 	thumb_func_start TryCreateRedOutlineFlyDestIcons
@@ -4180,7 +4180,7 @@ _08124C84:
 	bx r0
 	.align 2, 0
 _08124C94: .4byte sRedOutlineFlyDestinations
-_08124C98: .4byte 0x020205AC
+_08124C98: .4byte gSprites
 _08124C9C: .4byte sFlyDestIconSpriteTemplate
 _08124CA0: .4byte SpriteCB_FlyDestIcon
 	thumb_func_end TryCreateRedOutlineFlyDestIcons

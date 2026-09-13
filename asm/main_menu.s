@@ -2274,7 +2274,7 @@ _0803065A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030660: .4byte 0x020205AC
+_08030660: .4byte gSprites
 _08030664: .4byte Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome
 	thumb_func_end Task_NewGameBirchSpeech_WaitToShowBirch
 
@@ -2314,7 +2314,7 @@ Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome: @ 0x08030668
 	b _080306F6
 	.align 2, 0
 _080306A8: .4byte 0x03005B60
-_080306AC: .4byte 0x020205AC
+_080306AC: .4byte gSprites
 _080306B0:
 	ldr r0, _080306FC
 	bl InitWindows
@@ -2348,7 +2348,7 @@ _080306F6:
 	bx r0
 	.align 2, 0
 _080306FC: .4byte sNewGameBirchSpeechTextWindows
-_08030700: .4byte 0x02021C7C
+_08030700: .4byte gStringVar4
 _08030704: .4byte gText_Birch_Welcome
 _08030708: .4byte Task_NewGameBirchSpeech_ThisIsAPokemon
 	thumb_func_end Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome
@@ -2391,7 +2391,7 @@ _0803074A:
 _08030750: .4byte gPaletteFade
 _08030754: .4byte 0x03005B60
 _08030758: .4byte Task_NewGameBirchSpeech_MainSpeech
-_0803075C: .4byte 0x02021C7C
+_0803075C: .4byte gStringVar4
 _08030760: .4byte gText_ThisIsAPokemon
 _08030764: .4byte NewGameBirchSpeech_ShowPokeBallPrinterCallback
 _08030768: .4byte 0x03000DD0
@@ -2423,7 +2423,7 @@ _08030798:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080307A0: .4byte 0x02021C7C
+_080307A0: .4byte gStringVar4
 _080307A4: .4byte gText_Birch_MainSpeech
 _080307A8: .4byte 0x03005B60
 _080307AC: .4byte Task_NewGameBirchSpeech_AndYouAre
@@ -2502,7 +2502,7 @@ Task_NewGameBirchSpeechSub_InitPokeBall: @ 0x080307B0
 	.align 2, 0
 _0803083C: .4byte 0x03005B60
 _08030840: .4byte 0x03000DD0
-_08030844: .4byte 0x020205AC
+_08030844: .4byte gSprites
 _08030848: .4byte 0x0000FFFF
 _0803084C: .4byte 0x00000127
 _08030850: .4byte Task_NewGameBirchSpeechSub_WaitForLotad
@@ -2547,7 +2547,7 @@ Task_NewGameBirchSpeechSub_WaitForLotad: @ 0x08030854
 	.align 2, 0
 _08030898: .4byte 0x03005B68
 _0803089C: .4byte 0x03000DD0
-_080308A0: .4byte 0x020205AC
+_080308A0: .4byte gSprites
 _080308A4:
 	ldr r1, [r3, #0x1c]
 	ldr r0, _080308B8
@@ -2635,7 +2635,7 @@ _0803093E:
 	bx r0
 	.align 2, 0
 _08030944: .4byte sStartedPokeBallTask
-_08030948: .4byte 0x02021C7C
+_08030948: .4byte gStringVar4
 _0803094C: .4byte gText_Birch_AndYouAre
 _08030950: .4byte 0x03005B60
 _08030954: .4byte Task_NewGameBirchSpeech_StartBirchLotadPlatformFade
@@ -2695,7 +2695,7 @@ _080309BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080309C4: .4byte 0x020205AC
+_080309C4: .4byte gSprites
 _080309C8: .4byte 0x03005B60
 _080309CC: .4byte Task_NewGameBirchSpeech_SlidePlatformAway
 	thumb_func_end Task_NewGameBirchSpeech_StartBirchLotadPlatformFade
@@ -2785,7 +2785,7 @@ Task_NewGameBirchSpeech_StartPlayerFadeIn: @ 0x08030A14
 	b _08030ABA
 	.align 2, 0
 _08030A6C: .4byte 0x03005B60
-_08030A70: .4byte 0x020205AC
+_08030A70: .4byte gSprites
 _08030A74:
 	ldrb r3, [r4, #0x1c]
 	lsls r1, r3, #4
@@ -2861,7 +2861,7 @@ _08030AF8:
 	bx r0
 	.align 2, 0
 _08030AFC: .4byte 0x03005B60
-_08030B00: .4byte 0x020205AC
+_08030B00: .4byte gSprites
 _08030B04: .4byte Task_NewGameBirchSpeech_BoyOrGirl
 	thumb_func_end Task_NewGameBirchSpeech_WaitForPlayerFadeIn
 
@@ -2889,7 +2889,7 @@ Task_NewGameBirchSpeech_BoyOrGirl: @ 0x08030B08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030B38: .4byte 0x02021C7C
+_08030B38: .4byte gStringVar4
 _08030B3C: .4byte gText_Birch_BoyOrGirl
 _08030B40: .4byte 0x03005B60
 _08030B44: .4byte Task_NewGameBirchSpeech_WaitToShowGenderMenu
@@ -2992,7 +2992,7 @@ _08030BF8:
 _08030C00: .4byte 0x03005AF0
 _08030C04: .4byte 0x03005B60
 _08030C08: .4byte Task_NewGameBirchSpeech_WhatsYourName
-_08030C0C: .4byte 0x020205AC
+_08030C0C: .4byte gSprites
 _08030C10: .4byte Task_NewGameBirchSpeech_SlideOutOldGenderSprite
 	thumb_func_end Task_NewGameBirchSpeech_ChooseGender
 
@@ -3023,7 +3023,7 @@ Task_NewGameBirchSpeech_SlideOutOldGenderSprite: @ 0x08030C14
 	b _08030CB2
 	.align 2, 0
 _08030C44: .4byte 0x03005B60
-_08030C48: .4byte 0x020205AC
+_08030C48: .4byte gSprites
 _08030C4C:
 	ldr r3, _08030C6C
 	lsls r0, r5, #4
@@ -3042,7 +3042,7 @@ _08030C4C:
 	ldrb r5, [r4, #0x1e]
 	b _08030C72
 	.align 2, 0
-_08030C6C: .4byte 0x020205AC
+_08030C6C: .4byte gSprites
 _08030C70:
 	ldrb r5, [r4, #0x1c]
 _08030C72:
@@ -3111,7 +3111,7 @@ Task_NewGameBirchSpeech_SlideInNewGenderSprite: @ 0x08030CBC
 	b _08030D0A
 	.align 2, 0
 _08030CE8: .4byte 0x03005B60
-_08030CEC: .4byte 0x020205AC
+_08030CEC: .4byte gSprites
 _08030CF0:
 	movs r0, #0xb4
 	strh r0, [r2, #0x20]
@@ -3158,7 +3158,7 @@ Task_NewGameBirchSpeech_WhatsYourName: @ 0x08030D14
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030D44: .4byte 0x02021C7C
+_08030D44: .4byte gStringVar4
 _08030D48: .4byte gText_Birch_WhatsYourName
 _08030D4C: .4byte 0x03005B60
 _08030D50: .4byte Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint
@@ -3308,7 +3308,7 @@ Task_NewGameBirchSpeech_SoItsPlayerName: @ 0x08030E44
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030E74: .4byte 0x02021C7C
+_08030E74: .4byte gStringVar4
 _08030E78: .4byte gText_Birch_SoItsPlayer
 _08030E7C: .4byte 0x03005B60
 _08030E80: .4byte Task_NewGameBirchSpeech_CreateNameYesNo
@@ -3403,7 +3403,7 @@ _08030EEE:
 	str r0, [r4]
 	b _08030F50
 	.align 2, 0
-_08030F30: .4byte 0x020205AC
+_08030F30: .4byte gSprites
 _08030F34: .4byte 0x03005B60
 _08030F38: .4byte Task_NewGameBirchSpeech_SlidePlatformAway2
 _08030F3C:
@@ -3561,8 +3561,8 @@ _08031060:
 	bx r0
 	.align 2, 0
 _08031068: .4byte 0x03005B60
-_0803106C: .4byte 0x020205AC
-_08031070: .4byte 0x02021C7C
+_0803106C: .4byte gSprites
+_08031070: .4byte gStringVar4
 _08031074: .4byte gText_Birch_YourePlayer
 _08031078: .4byte Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter
 	thumb_func_end Task_NewGameBirchSpeech_ReshowBirchLotad
@@ -3647,7 +3647,7 @@ _08031112:
 	bx r0
 	.align 2, 0
 _08031118: .4byte 0x03005B60
-_0803111C: .4byte 0x020205AC
+_0803111C: .4byte gSprites
 _08031120: .4byte Task_NewGameBirchSpeech_AreYouReady
 	thumb_func_end Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter
 
@@ -3698,7 +3698,7 @@ Task_NewGameBirchSpeech_AreYouReady: @ 0x08031124
 	b _080311F0
 	.align 2, 0
 _0803117C: .4byte 0x03005B60
-_08031180: .4byte 0x020205AC
+_08031180: .4byte gSprites
 _08031184:
 	ldr r0, _08031194
 	ldr r0, [r0]
@@ -3756,7 +3756,7 @@ _080311F0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080311F8: .4byte 0x02021C7C
+_080311F8: .4byte gStringVar4
 _080311FC: .4byte gText_Birch_AreYouReady
 _08031200: .4byte Task_NewGameBirchSpeech_ShrinkPlayer
 	thumb_func_end Task_NewGameBirchSpeech_AreYouReady
@@ -3843,7 +3843,7 @@ _0803129C:
 	bx r0
 	.align 2, 0
 _080312A8: .4byte 0x03005B60
-_080312AC: .4byte 0x020205AC
+_080312AC: .4byte gSprites
 _080312B0: .4byte sSpriteAffineAnimTable_PlayerShrink
 _080312B4: .4byte SpriteCB_MovePlayerDownWhileShrinking
 _080312B8: .4byte 0x0000FFFF
@@ -3878,7 +3878,7 @@ _080312EA:
 	bx r0
 	.align 2, 0
 _080312F0: .4byte 0x03005B60
-_080312F4: .4byte 0x020205AC
+_080312F4: .4byte gSprites
 _080312F8: .4byte Task_NewGameBirchSpeech_FadePlayerToWhite
 	thumb_func_end Task_NewGameBirchSpeech_WaitForPlayerShrink
 
@@ -3929,7 +3929,7 @@ _0803134A:
 	.align 2, 0
 _08031354: .4byte gPaletteFade
 _08031358: .4byte 0x03005B60
-_0803135C: .4byte 0x020205AC
+_0803135C: .4byte gSprites
 _08031360: .4byte SpriteCB_Null
 _08031364: .4byte 0xFFFF0000
 _08031368: .4byte 0x0000FFFF
@@ -4201,7 +4201,7 @@ _08031520:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080315F4: .4byte 0x020205AC
+_080315F4: .4byte gSprites
 _080315F8: .4byte 0x03005B60
 _080315FC: .4byte 0x0000FFC4
 _08031600: .4byte 0x04000208
@@ -4406,7 +4406,7 @@ AddBirchSpeechObjects: @ 0x0803166C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803178C: .4byte 0x020205AC
+_0803178C: .4byte gSprites
 _08031790: .4byte SpriteCB_Null
 _08031794: .4byte 0x03005B60
 _08031798: .4byte gDecompressionBuffer
@@ -5015,9 +5015,9 @@ MainMenu_FormatSavegamePlayer: @ 0x08031C00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08031C38: .4byte 0x02021C40
+_08031C38: .4byte gStringVar1
 _08031C3C: .4byte 0x03005AF0
-_08031C40: .4byte 0x02021C7C
+_08031C40: .4byte gStringVar4
 _08031C44: .4byte gText_ContinueMenuPlayerName
 _08031C48: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegamePlayer
@@ -5059,10 +5059,10 @@ MainMenu_FormatSavegameTime: @ 0x08031C4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08031C98: .4byte 0x02021C40
+_08031C98: .4byte gStringVar1
 _08031C9C: .4byte 0x03005AF0
-_08031CA0: .4byte 0x02021C54
-_08031CA4: .4byte 0x02021C7C
+_08031CA0: .4byte gStringVar2
+_08031CA4: .4byte gStringVar4
 _08031CA8: .4byte gText_ContinueMenuPlayTime
 _08031CAC: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegameTime
@@ -5116,8 +5116,8 @@ _08031D0E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08031D18: .4byte 0x02021C40
-_08031D1C: .4byte 0x02021C7C
+_08031D18: .4byte gStringVar1
+_08031D1C: .4byte gStringVar4
 _08031D20: .4byte gText_ContinueMenuPokedexCount
 _08031D24: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegamePokedex
@@ -5170,8 +5170,8 @@ _08031D44:
 	.align 2, 0
 _08031D84: .4byte 0x00000867
 _08031D88: .4byte 0x0000086E
-_08031D8C: .4byte 0x02021C40
-_08031D90: .4byte 0x02021C7C
+_08031D8C: .4byte gStringVar1
+_08031D90: .4byte gStringVar4
 _08031D94: .4byte gText_ContinueMenuBadgeCount
 _08031D98: .4byte sTextColor_MenuInfo
 	thumb_func_end MainMenu_FormatSavegameBadges

@@ -756,7 +756,7 @@ ExpandPlaceholder_StringVar1: @ 0x08008D2C
 	ldr r0, _08008D30
 	bx lr
 	.align 2, 0
-_08008D30: .4byte 0x02021C40
+_08008D30: .4byte gStringVar1
 	thumb_func_end ExpandPlaceholder_StringVar1
 
 	thumb_func_start ExpandPlaceholder_StringVar2
@@ -764,7 +764,7 @@ ExpandPlaceholder_StringVar2: @ 0x08008D34
 	ldr r0, _08008D38
 	bx lr
 	.align 2, 0
-_08008D38: .4byte 0x02021C54
+_08008D38: .4byte gStringVar2
 	thumb_func_end ExpandPlaceholder_StringVar2
 
 	thumb_func_start ExpandPlaceholder_StringVar3
@@ -772,7 +772,7 @@ ExpandPlaceholder_StringVar3: @ 0x08008D3C
 	ldr r0, _08008D40
 	bx lr
 	.align 2, 0
-_08008D40: .4byte 0x02021C68
+_08008D40: .4byte gStringVar3
 	thumb_func_end ExpandPlaceholder_StringVar3
 
 	thumb_func_start ExpandPlaceholder_KunChan

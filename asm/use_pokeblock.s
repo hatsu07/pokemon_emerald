@@ -1306,7 +1306,7 @@ _08166B24:
 _08166B2C: .4byte sMenu
 _08166B30: .4byte 0x00007B1C
 _08166B34: .4byte 0x00007B06
-_08166B38: .4byte 0x020205AC
+_08166B38: .4byte gSprites
 _08166B3C: .4byte 0x00007B44
 _08166B40: .4byte 0x00007B10
 _08166B44: .4byte sGraph_Tilemap
@@ -1378,7 +1378,7 @@ _08166BD8: .4byte sMenu
 _08166BDC: .4byte 0x00008041
 _08166BE0: .4byte gPlayerParty
 _08166BE4: .4byte sText_GetsAPokeBlockQuestion
-_08166BE8: .4byte 0x02021C7C
+_08166BE8: .4byte gStringVar4
 _08166BEC: .4byte sUsePokeblockYesNoWinTemplate
 	thumb_func_end AskUsePokeblock
 
@@ -1482,7 +1482,7 @@ _08166C90:
 	b _08166CC4
 	.align 2, 0
 _08166CAC: .4byte sInfo
-_08166CB0: .4byte 0x02021C7C
+_08166CB0: .4byte gStringVar4
 _08166CB4:
 	ldr r0, _08166CE0
 	ldr r1, _08166CE4
@@ -1503,7 +1503,7 @@ _08166CC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166CE0: .4byte 0x02021C7C
+_08166CE0: .4byte gStringVar4
 _08166CE4: .4byte sInfo
 	thumb_func_end PrintFirstEnhancement
 
@@ -1564,7 +1564,7 @@ _08166D50:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08166D58: .4byte 0x02021C7C
+_08166D58: .4byte gStringVar4
 	thumb_func_end TryPrintNextEnhancement
 
 	thumb_func_start PrintWontEatAnymore
@@ -1630,7 +1630,7 @@ Pokeblock_MenuWindowTextPrint: @ 0x08166DB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166DD4: .4byte 0x02021C7C
+_08166DD4: .4byte gStringVar4
 	thumb_func_end Pokeblock_MenuWindowTextPrint
 
 	thumb_func_start Pokeblock_BufferEnhancedStatText
@@ -2566,7 +2566,7 @@ _081674B0:
 	strh r0, [r2]
 	b _08167546
 	.align 2, 0
-_08167504: .4byte 0x020205AC
+_08167504: .4byte gSprites
 _08167508: .4byte SpriteCB_MonPic
 _0816750C: .4byte 0x00007B18
 _08167510: .4byte 0x06010000
@@ -2678,7 +2678,7 @@ _081675B0:
 	.align 2, 0
 _081675EC: .4byte sMenu
 _081675F0: .4byte 0x00008040
-_081675F4: .4byte 0x020205AC
+_081675F4: .4byte gSprites
 _081675F8: .4byte 0x00007B06
 _081675FC: .4byte SpriteCB_SelectionIconPokeball
 _08167600:
@@ -2740,7 +2740,7 @@ _0816762C:
 _08167668: .4byte 0x00007B06
 _0816766C: .4byte 0x00008040
 _08167670: .4byte sMenu
-_08167674: .4byte 0x020205AC
+_08167674: .4byte gSprites
 _08167678:
 	ldr r0, [r5]
 	ldr r2, _081676E8
@@ -2802,7 +2802,7 @@ _0816768E:
 _081676E8: .4byte 0x00007B06
 _081676EC: .4byte SpriteCB_SelectionIconCancel
 _081676F0: .4byte sMenu
-_081676F4: .4byte 0x020205AC
+_081676F4: .4byte gSprites
 _081676F8:
 	ldr r0, _0816772C
 	ldr r0, [r0]
@@ -4041,7 +4041,7 @@ _08168106:
 _08168120: .4byte sMenu
 _08168124: .4byte 0x00007B44
 _08168128: .4byte sSpriteTemplate_Condition
-_0816812C: .4byte 0x020205AC
+_0816812C: .4byte gSprites
 	thumb_func_end CreateConditionSprite
 
 	thumb_func_start LoadConditionTitle

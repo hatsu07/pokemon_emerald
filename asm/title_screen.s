@@ -176,7 +176,7 @@ _080A9DC2:
 	.align 2, 0
 _080A9E04: .4byte 0xFFC00000
 _080A9E08: .4byte sStartCopyrightBannerSpriteTemplate
-_080A9E0C: .4byte 0x020205AC
+_080A9E0C: .4byte gSprites
 	thumb_func_end CreatePressStartBanner
 
 	thumb_func_start CreateCopyrightBanner
@@ -222,7 +222,7 @@ _080A9E1E:
 	.align 2, 0
 _080A9E60: .4byte 0xFFC00000
 _080A9E64: .4byte sStartCopyrightBannerSpriteTemplate
-_080A9E68: .4byte 0x020205AC
+_080A9E68: .4byte gSprites
 	thumb_func_end CreateCopyrightBanner
 
 	thumb_func_start SpriteCB_PokemonLogoShine
@@ -389,7 +389,7 @@ _080A9F64:
 	b _080AA02E
 	.align 2, 0
 _080A9F90: .4byte sPokemonLogoShineSpriteTemplate
-_080A9F94: .4byte 0x020205AC
+_080A9F94: .4byte gSprites
 _080A9F98:
 	ldr r0, _080AA03C
 	mov sb, r0
@@ -473,7 +473,7 @@ _080AA02E:
 	bx r0
 	.align 2, 0
 _080AA03C: .4byte sPokemonLogoShineSpriteTemplate
-_080AA040: .4byte 0x020205AC
+_080AA040: .4byte gSprites
 _080AA044: .4byte SpriteCB_PokemonLogoShine2
 	thumb_func_end StartPokemonLogoShine
 
@@ -992,7 +992,7 @@ _080AA50A:
 _080AA510: .4byte 0x00001441
 _080AA514: .4byte 0x00003F50
 _080AA518: .4byte sVersionBannerLeftSpriteTemplate
-_080AA51C: .4byte 0x020205AC
+_080AA51C: .4byte gSprites
 _080AA520: .4byte sVersionBannerRightSpriteTemplate
 _080AA524: .4byte Task_TitleScreenPhase2
 	thumb_func_end Task_TitleScreenPhase1

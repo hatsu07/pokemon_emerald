@@ -248,7 +248,7 @@ _08168398:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816839C: .4byte 0x020205AC
+_0816839C: .4byte gSprites
 _081683A0: .4byte gBattlerSpriteIds
 _081683A4: .4byte gActiveBattler
 _081683A8: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -548,11 +548,11 @@ _081685F0: .4byte gBattleSpritesDataPtr
 _081685F4: .4byte gActiveBattler
 _081685F8: .4byte gBattlerPartyIndexes
 _081685FC: .4byte gPlayerParty
-_08168600: .4byte 0x020205AC
+_08168600: .4byte gSprites
 _08168604: .4byte 0x03005ADC
 _08168608: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0816860C: .4byte gBattlerSpriteIds
-_08168610: .4byte 0x02022C90
+_08168610: .4byte gBattleTypeFlags
 _08168614: .4byte 0x03005AD0
 _08168618: .4byte 0x03005AC0
 _0816861C: .4byte WallyIntro_WaitForShinyAnimAndHealthbox
@@ -681,7 +681,7 @@ _0816870C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08168718: .4byte 0x020205AC
+_08168718: .4byte gSprites
 _0816871C: .4byte 0x03005AD0
 _08168720: .4byte gActiveBattler
 _08168724: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -779,7 +779,7 @@ WallyHandleGetRawMonData: @ 0x081687AC
 	.align 2, 0
 _081687E8: .4byte gBattlerSpriteIds
 _081687EC: .4byte gActiveBattler
-_081687F0: .4byte 0x020205AC
+_081687F0: .4byte gSprites
 _081687F4: .4byte gDoingBattleAnim
 _081687F8:
 	ldrh r0, [r4, #0x30]
@@ -858,7 +858,7 @@ _0816887C:
 _08168884: .4byte gBattleSpritesDataPtr
 _08168888: .4byte gActiveBattler
 _0816888C: .4byte gBattlerSpriteIds
-_08168890: .4byte 0x020205AC
+_08168890: .4byte gSprites
 _08168894: .4byte 0x03005AD0
 	thumb_func_end WallyFreeMonSpriteAfterSwitchOutAnim
 
@@ -885,7 +885,7 @@ _081688BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081688C0: .4byte 0x020205AC
+_081688C0: .4byte gSprites
 _081688C4: .4byte gBattlerSpriteIds
 _081688C8: .4byte gActiveBattler
 _081688CC: .4byte gPriorityABattleAnimSpriteCallbackDummy
@@ -952,7 +952,7 @@ WallyBufferExecCompleted: @ 0x08168900
 _08168940: .4byte 0x03005AC0
 _08168944: .4byte gActiveBattler
 _08168948: .4byte WallyBufferRunCommand
-_0816894C: .4byte 0x02022C90
+_0816894C: .4byte gBattleTypeFlags
 _08168950: .4byte gBattleBufferA
 _08168954:
 	ldr r2, _08168970
@@ -3268,7 +3268,7 @@ _08169CBE:
 	bx r0
 	.align 2, 0
 _08169CC4: .4byte gBattlerSpriteIds
-_08169CC8: .4byte 0x020205AC
+_08169CC8: .4byte gSprites
 _08169CCC: .4byte 0x03005AD0
 	thumb_func_end WallyHandleReturnMonToBall
 
@@ -3359,7 +3359,7 @@ _08169D78: .4byte gActiveBattler
 _08169D7C: .4byte gMultiuseSpriteTemplate
 _08169D80: .4byte gTrainerBackPicCoords
 _08169D84: .4byte gBattlerSpriteIds
-_08169D88: .4byte 0x020205AC
+_08169D88: .4byte gSprites
 _08169D8C: .4byte 0x0000FFFE
 _08169D90: .4byte SpriteCB_TrainerSlideIn
 _08169D94: .4byte 0x03005AC0
@@ -3453,7 +3453,7 @@ _08169E44: .4byte gActiveBattler
 _08169E48: .4byte gMultiuseSpriteTemplate
 _08169E4C: .4byte gTrainerBackPicCoords
 _08169E50: .4byte gBattlerSpriteIds
-_08169E54: .4byte 0x020205AC
+_08169E54: .4byte gSprites
 _08169E58: .4byte 0x0000FFA0
 _08169E5C: .4byte SpriteCB_TrainerSlideIn
 _08169E60: .4byte 0x03005AC0
@@ -4437,7 +4437,7 @@ WallyHandleHitAnimation: @ 0x0816A59C
 	bl WallyBufferExecCompleted
 	b _0816A5FA
 	.align 2, 0
-_0816A5C4: .4byte 0x020205AC
+_0816A5C4: .4byte gSprites
 _0816A5C8: .4byte gBattlerSpriteIds
 _0816A5CC: .4byte gActiveBattler
 _0816A5D0:
@@ -4758,7 +4758,7 @@ _0816A82C:
 	.align 2, 0
 _0816A84C: .4byte gBattlerSpriteIds
 _0816A850: .4byte gActiveBattler
-_0816A854: .4byte 0x020205AC
+_0816A854: .4byte gSprites
 _0816A858: .4byte 0x0000FFD8
 _0816A85C: .4byte InitAndRunAnimFastLinearTranslation
 _0816A860: .4byte SpriteCB_FreePlayerSpriteLoadMonSprite
@@ -4945,7 +4945,7 @@ _0816A9F0: .4byte SpriteCB_WaitForBattlerBallReleaseAnim
 _0816A9F4: .4byte 0x03005ADC
 _0816A9F8: .4byte gMultiuseSpriteTemplate
 _0816A9FC: .4byte gBattlerSpriteIds
-_0816AA00: .4byte 0x020205AC
+_0816AA00: .4byte gSprites
 _0816AA04: .4byte gBattleMonForms
 _0816AA08: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end WallyStartSendOutAnim
@@ -5201,7 +5201,7 @@ _0816ABD8:
 _0816ABE0: .4byte gBattleOutcome
 _0816ABE4: .4byte gBattleBufferA
 _0816ABE8: .4byte gActiveBattler
-_0816ABEC: .4byte 0x02022C90
+_0816ABEC: .4byte gBattleTypeFlags
 _0816ABF0: .4byte 0x03005AC0
 _0816ABF4: .4byte SetBattleEndCallbacks
 	thumb_func_end WallyHandleCmd55
