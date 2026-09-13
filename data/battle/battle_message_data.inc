@@ -118,8 +118,8 @@ sTextOnWindowsInfo_Arena: @ 0x085AC352 (23 x 12-byte JP records)
 	.purgem battle_window_text_jp
 	.2byte 0x0000 @ alignment before 0x085AC468
 	@ pret/pokeemerald-jp direct xref for 0x085AC468: battle_message.s: BattleMessage_BattlePutTextOnWindow
-	.globl gBattleMessageData_085AC468
-gBattleMessageData_085AC468: @ 0x085AC468
+	.globl sBattleTextOnWindowsInfo
+sBattleTextOnWindowsInfo: @ 0x085AC468
 	@ analyzed canonical ROM range 0x085AC468-0x085AC46F
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8

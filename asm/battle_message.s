@@ -3038,7 +3038,7 @@ BattleMessage_BattlePutTextOnWindow:
 	ands r7, r0
 	b _0814FA56
 	.align 2, 0
-_0814FA30: .4byte gBattleMessageData_085AC468
+_0814FA30: .4byte sBattleTextOnWindowsInfo
 _0814FA34: .4byte gBattleScripting
 _0814FA38:
 	lsls r0, r7, #1
