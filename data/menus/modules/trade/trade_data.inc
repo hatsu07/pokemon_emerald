@@ -3826,8 +3826,8 @@ sTradeMenuTextSpritePalette: @ 0x083008DC
 	.4byte sTradeMenuText_Pal
 	.2byte 0x133D, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x083008E4: trade.s: GetNewCursorPosition
-	.globl gTradeData_083008E4
-gTradeData_083008E4: @ 0x083008E4
+	.globl sTradeCursorMoveDestinations
+sTradeCursorMoveDestinations: @ 0x083008E4
 	@ analyzed canonical ROM range 0x083008E4-0x08300A1B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x138 entries=156
@@ -3852,8 +3852,8 @@ gTradeData_083008E4: @ 0x083008E4
 	.2byte 0x090B, 0x0607, 0x0000, 0x0607, 0x0000, 0x0000, 0x000C, 0x0000
 	.2byte 0x0000, 0x000C, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08300A1C: trade.s: TradeMenuMoveCursor, CB2_CreateTradeMenu, CB2_ReturnToTradeMenu, DrawSelectedMonScreen, ShowTradePartyMonIcons
-	.globl gTradeData_08300A1C
-gTradeData_08300A1C: @ 0x08300A1C
+	.globl sTradeMonSpriteCoords
+sTradeMonSpriteCoords: @ 0x08300A1C
 	@ analyzed canonical ROM range 0x08300A1C-0x08300A35
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1A entries=13

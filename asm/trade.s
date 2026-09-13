@@ -776,7 +776,7 @@ _080771C0:
 _080771CC: .4byte sTradeMenu
 _080771D0: .4byte gPlayerPartyCount
 _080771D4: .4byte gEnemyPartyCount
-_080771D8: .4byte gTradeData_08300A1C
+_080771D8: .4byte sTradeMonSpriteCoords
 _080771DC: .4byte gPlayerParty
 _080771E0: .4byte 0xFFF40000
 _080771E4: .4byte SpriteCB_MonIcon
@@ -1035,7 +1035,7 @@ _080773A2:
 	.align 2, 0
 _08077410: .4byte sTradeMenuTextSpriteTemplate
 _08077414: .4byte sTradeCursorSpriteTemplate
-_08077418: .4byte gTradeData_08300A1C
+_08077418: .4byte sTradeMonSpriteCoords
 _0807741C: .4byte sTradeMenu
 _08077420: .4byte gMain
 .LCB2_CreateTradeMenu_Case14:
@@ -1419,7 +1419,7 @@ _08077704:
 _08077768: .4byte sTradeMenu
 _0807776C: .4byte gPlayerPartyCount
 _08077770: .4byte gEnemyPartyCount
-_08077774: .4byte gTradeData_08300A1C
+_08077774: .4byte sTradeMonSpriteCoords
 _08077778: .4byte gPlayerParty
 _0807777C: .4byte 0xFFF40000
 _08077780: .4byte SpriteCB_MonIcon
@@ -1709,7 +1709,7 @@ _080779A6:
 	.align 2, 0
 _080779E4: .4byte gLastViewedMonIndex
 _080779E8: .4byte sTradeCursorSpriteTemplate
-_080779EC: .4byte gTradeData_08300A1C
+_080779EC: .4byte sTradeMonSpriteCoords
 _080779F0: .4byte gMain
 .LCB2_ReturnToTradeMenu_Case16:
 	movs r0, #0
@@ -3259,7 +3259,7 @@ _08078676:
 	b _08078694
 	.align 2, 0
 _08078684: .4byte sTradeMenu
-_08078688: .4byte gTradeData_083008E4
+_08078688: .4byte sTradeCursorMoveDestinations
 _0807868C:
 	adds r2, #1
 	adds r5, #1
@@ -3365,7 +3365,7 @@ _08078748:
 	.align 2, 0
 _08078750: .4byte sTradeMenu
 _08078754: .4byte gSprites
-_08078758: .4byte gTradeData_08300A1C
+_08078758: .4byte sTradeMonSpriteCoords
 	thumb_func_end TradeMenuMoveCursor
 
 	thumb_func_start SetReadyToTrade
@@ -4796,7 +4796,7 @@ _08079284:
 	.align 2, 0
 _0807928C: .4byte gSprites
 _08079290: .4byte sTradeMenu
-_08079294: .4byte gTradeData_08300A1C
+_08079294: .4byte sTradeMonSpriteCoords
 _08079298: .4byte SpriteCB_MonIcon
 _0807929C: .4byte sTradePartyBoxTilemap
 _080792A0:
@@ -4971,7 +4971,7 @@ _080792D8:
 _08079404: .4byte sTradeMovesBoxTilemap
 _08079408: .4byte gSprites
 _0807940C: .4byte sTradeMenu
-_08079410: .4byte gTradeData_08300A1C
+_08079410: .4byte sTradeMonSpriteCoords
 _08079414: .4byte sTradeTextColors
 _08079418: .4byte sText_SpaceMove
 _0807941C:
@@ -5686,7 +5686,7 @@ _08079992:
 	.align 2, 0
 _080799A0: .4byte sTradeMenu
 _080799A4: .4byte gSprites
-_080799A8: .4byte gTradeData_08300A1C
+_080799A8: .4byte sTradeMonSpriteCoords
 	thumb_func_end ShowTradePartyMonIcons
 
 	thumb_func_start PrintTradePartnerPartyNicknames
