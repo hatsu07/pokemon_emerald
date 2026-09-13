@@ -6300,7 +6300,7 @@ SetUpPuttingAwayDecorationPlayerAvatar:
 _08129A14: .4byte sDecor_CameraSpriteObjectIdx1
 _08129A18: .4byte gSprites
 _08129A1C: .4byte sRuntimeWork20
-_08129A20: .4byte gDecorationData_085822E8
+_08129A20: .4byte sPuttingAwayCursorSpriteTemplate
 _08129A24: .4byte gSaveBlock2Ptr
 _08129A28: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _08129A2C:
@@ -7321,7 +7321,7 @@ StopPuttingAwayDecorationsPrompt:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A218: .4byte gDecorationData_08582234
+_0812A218: .4byte sStopPuttingAwayDecorationsYesNoFunctions
 	thumb_func_end StopPuttingAwayDecorationsPrompt
 
 	thumb_func_start StopPuttingAwayDecorations
@@ -7550,7 +7550,7 @@ LoadPlayerSpritePalette:
 	b _0812A3CA
 	.align 2, 0
 _0812A3BC: .4byte gSaveBlock2Ptr
-_0812A3C0: .4byte gDecorationData_085822BC
+_0812A3C0: .4byte sSpritePal_PuttingAwayCursorBrendan
 _0812A3C4:
 	ldr r0, _0812A3D0
 	bl LoadSpritePalette
@@ -7558,7 +7558,7 @@ _0812A3CA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A3D0: .4byte gDecorationData_085822C4
+_0812A3D0: .4byte sSpritePal_PuttingAwayCursorMay
 	thumb_func_end LoadPlayerSpritePalette
 
 	thumb_func_start FreePlayerSpritePalette
@@ -7643,7 +7643,7 @@ TossDecorationPrompt:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A484: .4byte gDecorationData_08582300
+_0812A484: .4byte sTossDecorationYesNoFunctions
 	thumb_func_end TossDecorationPrompt
 
 	thumb_func_start TossDecoration

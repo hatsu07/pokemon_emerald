@@ -391,14 +391,16 @@ sReturnDecorationYesNoFunctions: @ 0x0858222C
 	.4byte PutAwayDecoration
 	.4byte ContinuePuttingAwayDecorations
 	@ pret/pokeemerald-jp direct xref for 0x08582234: decoration.s: StopPuttingAwayDecorationsPrompt
-	.globl gDecorationData_08582234
-gDecorationData_08582234: @ 0x08582234
+	.globl sStopPuttingAwayDecorationsYesNoFunctions
+sStopPuttingAwayDecorationsYesNoFunctions: @ 0x08582234
 	@ analyzed canonical ROM range 0x08582234-0x085822BB
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
 	@ proven function-pointer table
 	.4byte StopPuttingAwayDecorations
 	.4byte ContinuePuttingAwayDecorations
+	.globl sDecorationPuttingAwayCursor
+sDecorationPuttingAwayCursor: @ 0x0858223C
 	.byte 0xE0, 0xEE, 0xEE, 0xEE, 0xEE, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00
 	.byte 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x00, 0x00
 	.byte 0xEE, 0xEE, 0xEE, 0x0E, 0x00, 0x00, 0x00, 0xEE, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0
@@ -408,33 +410,42 @@ gDecorationData_08582234: @ 0x08582234
 	.byte 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0
 	.byte 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xE0, 0x00, 0x00, 0x00, 0xEE, 0xEE, 0xEE, 0xEE, 0x0E
 	@ pret/pokeemerald-jp direct xref for 0x085822BC: decoration.s: LoadPlayerSpritePalette
-	.globl gDecorationData_085822BC
-gDecorationData_085822BC: @ 0x085822BC
+	.globl sSpritePal_PuttingAwayCursorBrendan
+sSpritePal_PuttingAwayCursorBrendan: @ 0x085822BC
 	@ analyzed canonical ROM range 0x085822BC-0x085822C3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x21EC, 0x0858, 0x0008, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085822C4: decoration.s: LoadPlayerSpritePalette
-	.globl gDecorationData_085822C4
-gDecorationData_085822C4: @ 0x085822C4
+	.globl sSpritePal_PuttingAwayCursorMay
+sSpritePal_PuttingAwayCursorMay: @ 0x085822C4
 	@ analyzed canonical ROM range 0x085822C4-0x085822E7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x24 entries=18
-	.2byte 0x220C, 0x0858, 0x0008, 0x0000, 0x0000, 0x4000, 0x0400, 0x0000
-	.2byte 0x0000, 0x0000, 0xFFFF, 0x0000, 0x22D4, 0x0858, 0x223C, 0x0858
-	.2byte 0x0080, 0x0000
+	.2byte 0x220C, 0x0858, 0x0008, 0x0000
+	.globl sPuttingAwayCursorOamData
+sPuttingAwayCursorOamData: @ 0x085822CC
+	.2byte 0x0000, 0x4000, 0x0400, 0x0000
+	.globl sPuttingAwayCursorAnimCmd0
+sPuttingAwayCursorAnimCmd0: @ 0x085822D4
+	.2byte 0x0000, 0x0000, 0xFFFF, 0x0000
+	.globl sPuttingAwayCursorAnimCmds
+sPuttingAwayCursorAnimCmds: @ 0x085822DC
+	.2byte 0x22D4, 0x0858
+	.globl sPuttingAwayCursorPicTable
+sPuttingAwayCursorPicTable: @ 0x085822E0
+	.2byte 0x223C, 0x0858, 0x0080, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085822E8: decoration.s: SetUpPuttingAwayDecorationPlayerAvatar
-	.globl gDecorationData_085822E8
-gDecorationData_085822E8: @ 0x085822E8
+	.globl sPuttingAwayCursorSpriteTemplate
+sPuttingAwayCursorSpriteTemplate: @ 0x085822E8
 	@ analyzed canonical ROM range 0x085822E8-0x085822FF
-	rodata_sprite_template 0xFFFF, 0x0008, 0x085822CC, 0x085822DC, 0x085822E0, gDummySpriteAffineAnimTable, InitializeCameraSprite1
+	rodata_sprite_template 0xFFFF, 0x0008, sPuttingAwayCursorOamData, sPuttingAwayCursorAnimCmds, sPuttingAwayCursorPicTable, gDummySpriteAffineAnimTable, InitializeCameraSprite1
 	@ pret/pokeemerald-jp direct xref for 0x08582300: decoration.s: TossDecorationPrompt
-	.globl gDecorationData_08582300
-gDecorationData_08582300: @ 0x08582300
-	@ analyzed canonical ROM range 0x08582300-0x08582A2C
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: DECORATION_FRAGMENT size=0x72D addr=0x08582300 proof=exact_canonical_range parent=gDecorationData_08582300 offset=0x0 entropy=2.695 head=89A41208E17912080000000000000000
-	.byte 0x89, 0xA4, 0x12, 0x08, 0xE1, 0x79, 0x12, 0x08
+	.globl sTossDecorationYesNoFunctions
+sTossDecorationYesNoFunctions: @ 0x08582300
+	@ exact YesNoFuncTable range 0x08582300-0x08582307
+	.4byte TossDecoration
+	.4byte DontTossDecoration
 	.globl gSlotMachineReelSymbol1Tiles
 gSlotMachineReelSymbol1Tiles: @ 0x08582308
 	@ ANALYSIS: SEMANTIC_NUMERIC_GRAPHICS_ASSET
