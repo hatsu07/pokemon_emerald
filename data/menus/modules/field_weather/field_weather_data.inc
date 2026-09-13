@@ -2078,8 +2078,7 @@ gWeatherGammaShiftPlane5: @ 0x08524DE8
 gWeatherPtr: @ 0x08526DE8
 	@ const pointer used by field weather/effects and cable car code.
 	@ Canonical target is gWeather; this JP tree has no exported gWeather ELF symbol.
-	.set sWeatherStateEwram, 0x020380F4
-	.4byte sWeatherStateEwram
+	.4byte gWeather
 	.globl sWeatherFuncs
 sWeatherFuncs: @ 0x08526DEC
 	@ struct WeatherCallbacks[15], 4 function pointers per weather.
