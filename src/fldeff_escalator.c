@@ -40,13 +40,13 @@ void Task_DrawEscalator(u8 taskId);
 #define ESCALATOR_STAGES     3
 #define LAST_ESCALATOR_STAGE (ESCALATOR_STAGES - 1)
 
-extern const s16 gFldeffEscalatorData_08562A3E[ESCALATOR_STAGES];
-extern const s16 gFldeffEscalatorData_08562A44[ESCALATOR_STAGES];
-extern const s16 gFldeffEscalatorData_08562A4A[ESCALATOR_STAGES];
-extern const s16 gFldeffEscalatorData_08562A50[ESCALATOR_STAGES];
-extern const s16 gFldeffEscalatorData_08562A56[ESCALATOR_STAGES];
-extern const s16 gFldeffEscalatorData_08562A5C[ESCALATOR_STAGES];
-extern const s16 gFldeffEscalatorData_08562A62[ESCALATOR_STAGES];
+extern const s16 sEscalatorMetatiles_1F_0[ESCALATOR_STAGES];
+extern const s16 sEscalatorMetatiles_1F_1[ESCALATOR_STAGES];
+extern const s16 sEscalatorMetatiles_1F_2[ESCALATOR_STAGES];
+extern const s16 sEscalatorMetatiles_1F_3[ESCALATOR_STAGES];
+extern const s16 sEscalatorMetatiles_2F_0[ESCALATOR_STAGES];
+extern const s16 sEscalatorMetatiles_2F_1[ESCALATOR_STAGES];
+extern const s16 sEscalatorMetatiles_2F_2[ESCALATOR_STAGES];
 
 
 
@@ -119,25 +119,25 @@ void Task_DrawEscalator(u8 taskId)
     switch (tState)
     {
         case 0:
-            SetEscalatorMetatile(taskId, gFldeffEscalatorData_08562A3E, 0);
+            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_0, 0);
             break;
         case 1:
-            SetEscalatorMetatile(taskId, gFldeffEscalatorData_08562A44, 0);
+            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_1, 0);
             break;
         case 2:
-            SetEscalatorMetatile(taskId, gFldeffEscalatorData_08562A4A, MAPGRID_IMPASSABLE);
+            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_2, MAPGRID_IMPASSABLE);
             break;
         case 3:
-            SetEscalatorMetatile(taskId, gFldeffEscalatorData_08562A50, 0);
+            SetEscalatorMetatile(taskId, sEscalatorMetatiles_1F_3, 0);
             break;
         case 4:
-            SetEscalatorMetatile(taskId, gFldeffEscalatorData_08562A56, MAPGRID_IMPASSABLE);
+            SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_0, MAPGRID_IMPASSABLE);
             break;
         case 5:
-            SetEscalatorMetatile(taskId, gFldeffEscalatorData_08562A5C, 0);
+            SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_1, 0);
             break;
         case 6:
-            SetEscalatorMetatile(taskId, gFldeffEscalatorData_08562A62, 0);
+            SetEscalatorMetatile(taskId, sEscalatorMetatiles_2F_2, 0);
             break;
     }
 
