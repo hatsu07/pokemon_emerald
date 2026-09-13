@@ -5974,10 +5974,10 @@ _0816F994: .4byte sSaveAndFrontendWork14
 	strh r0, [r5, #0x30]
 	b _0816FB30
 	.align 2, 0
-_0816F9F0: .4byte gIntroData_08D85C34
+_0816F9F0: .4byte gIntroGameFreakTextFade_Pal
 _0816F9F4: .4byte gPlttBufferFaded + 0x23E
-_0816F9F8: .4byte gIntroData_08D85C54
-_0816F9FC: .4byte gIntroData_08D85C74
+_0816F9F8: .4byte (gIntroGameFreakTextFade_Pal + 0x20)
+_0816F9FC: .4byte (gIntroGameFreakTextFade_Pal + 0x40)
 _0816FA00:
 	movs r2, #0x30
 	ldrsh r0, [r5, r2]
@@ -6008,10 +6008,10 @@ _0816FA00:
 	bl CpuSet
 	b _0816FADE
 	.align 2, 0
-_0816FA40: .4byte gIntroData_08D85C34
+_0816FA40: .4byte gIntroGameFreakTextFade_Pal
 _0816FA44: .4byte gPlttBufferFaded + 0x23E
-_0816FA48: .4byte gIntroData_08D85C54
-_0816FA4C: .4byte gIntroData_08D85C74
+_0816FA48: .4byte (gIntroGameFreakTextFade_Pal + 0x20)
+_0816FA4C: .4byte (gIntroGameFreakTextFade_Pal + 0x40)
 .LSpriteCB_LogoLetter_Case3:
 	ldrh r1, [r5, #0x34]
 	movs r2, #0x34
@@ -6059,10 +6059,10 @@ _0816FA60:
 	strh r0, [r5, #0x30]
 	b _0816FB30
 	.align 2, 0
-_0816FAAC: .4byte gIntroData_08D85C34
+_0816FAAC: .4byte gIntroGameFreakTextFade_Pal
 _0816FAB0: .4byte gPlttBufferFaded + 0x23E
-_0816FAB4: .4byte gIntroData_08D85C54
-_0816FAB8: .4byte gIntroData_08D85C74
+_0816FAB4: .4byte (gIntroGameFreakTextFade_Pal + 0x20)
+_0816FAB8: .4byte (gIntroGameFreakTextFade_Pal + 0x40)
 .LSpriteCB_LogoLetter_Case4:
 	ldr r0, _0816FAE8
 	ldr r1, [r0]
