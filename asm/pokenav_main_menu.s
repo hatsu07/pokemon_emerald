@@ -122,7 +122,7 @@ _081C6F40:
 	movs r0, #1
 	b _081C6FEC
 	.align 2, 0
-_081C6F6C: .4byte gPokenavMainMenuData_085F13C8
+_081C6F6C: .4byte gPokenavMainMenuBgTemplates
 _081C6F70:
 	movs r0, #0
 	bl GetSubstructPtr
@@ -682,7 +682,7 @@ InitHelpBar:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7360: .4byte gPokenavMainMenuData_085F13CC
+_081C7360: .4byte sPokenavHelpBarWindowTemplate
 	thumb_func_end InitHelpBar
 
 	thumb_func_start PrintHelpBarText
@@ -714,8 +714,8 @@ PrintHelpBarText:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C73A0: .4byte gPokenavMainMenuData_085F140C
-_081C73A4: .4byte gPokenavMainMenuData_085F13DC
+_081C73A0: .4byte sPokenavHelpBarTextColors
+_081C73A4: .4byte sPokenavHelpBarTexts
 	thumb_func_end PrintHelpBarText
 
 	thumb_func_start WaitForHelpBar

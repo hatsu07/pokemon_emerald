@@ -95,22 +95,22 @@ gLz77Asset_085F1288: @ 0x085F1288
 	.incbin "build/assets/lz77_raw/085F1288.bin.lz"
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F13C8: pokenav_main_menu.s: LoopedTask_InitPokenavMenu
-	.globl gPokenavMainMenuData_085F13C8
-gPokenavMainMenuData_085F13C8: @ 0x085F13C8
+	.globl gPokenavMainMenuBgTemplates
+gPokenavMainMenuBgTemplates: @ 0x085F13C8
 	@ analyzed canonical ROM range 0x085F13C8-0x085F13CB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x50, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085F13CC: pokenav_main_menu.s: InitHelpBar
-	.globl gPokenavMainMenuData_085F13CC
-gPokenavMainMenuData_085F13CC: @ 0x085F13CC
+	.globl sPokenavHelpBarWindowTemplate
+sPokenavHelpBarWindowTemplate: @ 0x085F13CC
 	@ analyzed canonical ROM range 0x085F13CC-0x085F13DB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0100, 0x1016, 0x0002, 0x0036, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F13DC: pokenav_main_menu.s: PrintHelpBarText
-	.globl gPokenavMainMenuData_085F13DC
-gPokenavMainMenuData_085F13DC: @ 0x085F13DC
+	.globl sPokenavHelpBarTexts
+sPokenavHelpBarTexts: @ 0x085F13DC
 	@ confirmed contiguous ROM pointer table: 12 entries from this address
 	@ analyzed canonical ROM range 0x085F13DC-0x085F140B
 	@ pointer/nullable table
@@ -127,8 +127,8 @@ gPokenavMainMenuData_085F13DC: @ 0x085F13DC
 	.4byte gPokenavMainMenuHelpText_5CB78E @ +0x28
 	.4byte gPokenavMainMenuHelpText_5CB79C @ +0x2C
 	@ pret/pokeemerald-jp direct xref for 0x085F140C: pokenav_main_menu.s: PrintHelpBarText
-	.globl gPokenavMainMenuData_085F140C
-gPokenavMainMenuData_085F140C: @ 0x085F140C
+	.globl sPokenavHelpBarTextColors
+sPokenavHelpBarTextColors: @ 0x085F140C
 	@ analyzed canonical ROM range 0x085F140C-0x085F140F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
