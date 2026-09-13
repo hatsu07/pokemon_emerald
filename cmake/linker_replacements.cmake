@@ -163,7 +163,6 @@ gTasks = 0x03005B60;
 ]=])
 
 add_linker_absolute_bindings("decoration inventory" [=[
-gDecorationInventories = 0x0203B90C;
 ;gSaveBlock1Ptr = 0x03005AEC;
 ]=])
 
@@ -173,43 +172,25 @@ sHeapStart = 0x03000004;
 ]=])
 
 add_linker_absolute_bindings("event data" [=[
-sSpecialFlags = 0x0203729C;
 ]=])
 
 add_linker_absolute_bindings("util" [=[
 sInvisibleSpriteTemplate = 0x082FAD34;
 sSpriteDimensions = 0x082FAD4C;
 sCrc16Table = 0x082FAD64;
-gSprites = 0x020205AC;
-gPlttBufferUnfaded = 0x020373B4;
-gPlttBufferFaded = 0x020377B4;
 ]=])
 
 add_linker_absolute_bindings("roamer" [=[
-gEnemyParty = 0x020243E8;
-sLocationHistory = 0x0203B94C;
-sRoamerLocation = 0x0203B952;
 ]=])
 
 add_linker_absolute_bindings("load save" [=[
-gSaveblock1 = 0x020256A4;
-gPlayerPartyCount = 0x0202418D;
-gPlayerParty = 0x02024190;
 gObjectEvents = 0x02036FF0;
-gLoadedSaveData = 0x020318FC;
-gLastEncryptionKey = 0x02031E24;
 ]=])
 
 add_linker_absolute_bindings("rotating gate" [=[
-sRotatingGate_GateSpriteIds = 0x02039D04;
-sRotatingGate_PuzzleConfig = 0x02039D10;
-sRotatingGate_PuzzleCount = 0x02039D14;
-gSpriteCoordOffsetX = 0x02021B38;
-gSpriteCoordOffsetY = 0x02021B3A;
 ]=])
 
 add_linker_absolute_bindings("item menu icons" [=[
-gBagMenu = 0x0203CB20;
 ]=])
 
 add_linker_absolute_bindings("Bulk358" [=[
@@ -219,32 +200,18 @@ sGpuRegBufferLocked = 0x030008D8;
 sShouldSyncRegIE = 0x030008D9;
 sRegIE = 0x030008DA;
 gSaveFileStatus = 0x03005F50;
-gHasHallOfFameRecords = 0x0203B9B0;
 ]=])
 
 add_linker_absolute_bindings("Batch360" [=[
-sFieldMessageBoxMode = 0x0203725C;
 gTextFlags = 0x030030B4;
-gStringVar4 = 0x02021C7C;
 gFieldCallback2 = 0x03005B10;
-gPostMenuFieldCallback = 0x0203CBB8;
-gFieldEffectArguments = 0x020388A8;
-gStringVar1 = 0x02021C40;
 EventScript_UseStrength = 0x08256797;
-sSafariZoneStepCounter = 0x02039D1A;
-sSafariZoneCaughtMons = 0x02039D1C;
-sSafariZonePkblkUses = 0x02039D1D;
-sPokeblockFeeders = 0x02039D20;
 gBattleResults = 0x03005A70;
-gBattleOutcome = 0x02023FDE;
 gFieldCallback = 0x03005B0C;
-gPaletteFade = 0x02037C74;
-gStringVar2 = 0x02021C54;
 gPokeblockNames = 0x08592078;
 ]=])
 
 add_linker_absolute_bindings("Batch363V5" [=[
-sPokedexAreaMapBgNum = 0x0203CBF4;
 sPokedexAreaMapPaletteBuffer = 0x02037494;
 sSaveLocationPokeCenterList = 0x085DFC74;
 sSaveLocationReloadLocList = 0x085DFCC2;
@@ -270,13 +237,9 @@ gBirchDexRatingText_LessThan180 = 0x082630F0;
 gBirchDexRatingText_LessThan190 = 0x0826310C;
 gBirchDexRatingText_LessThan200 = 0x0826312D;
 gBirchDexRatingText_DexCompleted = 0x0826314F;
-gBattleAnimArgs = 0x020380BE;
-gBattleAnimAttacker = 0x020380D6;
-gBattleAnimTarget = 0x020380D7;
 ]=])
 
 add_linker_absolute_bindings("Batch366" [=[
-gPlayerAvatar = 0x02037230;
 sUnionRoomObjGfxIds = 0x082C2B7C;
 sUnionRoomPlayerCoords = 0x082C2B90;
 sUnionRoomGroupOffsets = 0x082C2BB0;
@@ -296,8 +259,6 @@ sMathUtilWork = 0x0203A878;
 ]=])
 
 add_linker_absolute_bindings("Batch372" [=[
-sEscalatorAnim_TaskId = 0x02039C2C;
-gPartyMenu = 0x0203CB94;
 
 ]=])
 
