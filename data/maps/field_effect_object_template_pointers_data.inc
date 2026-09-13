@@ -2781,8 +2781,6 @@ sObjectEventAffineAnimTable_084E18E8: @ 0x084E18E8
 	.4byte sObjectEventAffineAnimCmd_084E1494
 	.4byte sObjectEventAffineAnimCmd_084E14CC
 	.4byte sObjectEventAffineAnimCmd_084E14B4
-	.globl gEventObjectMovementData_084E1900
-gEventObjectMovementData_084E1900:
 	@ analyzed canonical ROM range 0x084E1900-0x084E401B
 sObjectEventGraphicsResources: @ 0x084E1900
 	@ ObjectEvent graphics resource tables plus 245 proven struct ObjectEventGraphicsInfo objects.
@@ -3826,9 +3824,8 @@ gObjectEventGraphicsInfo_JP_237: @ 0x084E3FD4
 	.globl gObjectEventGraphicsInfo_JP_238
 gObjectEventGraphicsInfo_JP_238: @ 0x084E3FF8
 	object_event_graphics_info 0xFFFF, 0x1120, 0x11FF, 0x0200, 32, 32, 0x1A, 1, sObjectEventOam_32x32, sObjectEventSubspriteTables_32x32, sObjectEventAnimTable_084E15A4, sSpriteFrameImages_HoOh, gDummySpriteAffineAnimTable
-	.globl gEventObjectMovementData_084E401C
-gEventObjectMovementData_084E401C:
 	@ ObjectEvent SpritePalette table used by PatchObjectPalette.
+.globl sObjectEventSpritePalettes
 sObjectEventSpritePalettes: @ 0x084E401C
 	rodata_sprite_palette gObjectEventPal_JP_08485D0C, 0x1103
 	rodata_sprite_palette gObjectEventPal_JP_08485D2C, 0x1104

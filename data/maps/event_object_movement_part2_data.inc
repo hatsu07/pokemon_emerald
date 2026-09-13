@@ -1,7 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x084E4154: event_object_movement.s: LoadPlayerObjectReflectionPalette
-	.globl gEventObjectMovementData_084E4154
-gEventObjectMovementData_084E4154:
 	@ ObjectEvent reflection palette override table.
+.globl sPlayerObjectReflectionPaletteOverrides
 sPlayerObjectReflectionPaletteOverrides: @ 0x084E4154
 	.2byte 0x1100, 0
 	.4byte sObjectEventPaletteTagList_084E413C
@@ -54,9 +53,8 @@ sObjectEventPaletteTagList_084E41BC: @ 0x084E41BC
 sObjectEventPaletteTagList_084E41C4: @ 0x084E41C4
 	.2byte 0x111D, 0x111D, 0x111D, 0x111D
 	@ pret/pokeemerald-jp direct xref for 0x084E41CC: event_object_movement.s: GetObjectPaletteTag, LoadSpecialObjectReflectionPalette
-	.globl gEventObjectMovementData_084E41CC
-gEventObjectMovementData_084E41CC:
 	@ ObjectEvent special reflection palette override table.
+.globl sSpecialObjectReflectionPaletteOverrides
 sSpecialObjectReflectionPaletteOverrides: @ 0x084E41CC
 	.2byte 0x1100, 0
 	.4byte sObjectEventPaletteTagList_084E413C
@@ -101,9 +99,8 @@ sObjectEventPaletteTagList_084E4264: @ 0x084E4264
 sObjectEventPaletteTagList_084E4278: @ 0x084E4278
 	.2byte 0x1100, 0x1101, 0x1103, 0x1104, 0x1105, 0x1106, 0x1107, 0x1108, 0x1109, 0x110A
 	@ pret/pokeemerald-jp direct xref for 0x084E428C: event_object_movement.s: GetObjectPaletteTag, InitEventObjectPalettes
-	.globl gEventObjectMovementData_084E428C
-gEventObjectMovementData_084E428C:
 	@ ObjectEvent default palette tag-list pointers.
+.globl sObjectEventDefaultPaletteTagListPointers
 sObjectEventDefaultPaletteTagListPointers: @ 0x084E428C
 	.4byte sObjectEventPaletteTagList_084E423C
 	.4byte sObjectEventPaletteTagList_084E4250

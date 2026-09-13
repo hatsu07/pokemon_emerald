@@ -82,8 +82,6 @@ sMovementTypeCallbacks: @ 0x084DD88C
 	.4byte MovementType_WalkSlowlyInPlace
 	.4byte MovementType_WalkSlowlyInPlace
 	@ pret/pokeemerald-jp direct xref for 0x084DD9D0: event_object_movement.s: InitEventObjectStateFromTemplate
-	.globl gEventObjectMovementData_084DD9D0
-gEventObjectMovementData_084DD9D0: @ 0x084DD9D0
 	@ analyzed canonical ROM range 0x084DD9D0-0x084DDA20
 @ Semantic movement initialization encodings.
 .set MOVEMENT_FACING_STATIC, 0
@@ -94,6 +92,8 @@ gEventObjectMovementData_084DD9D0: @ 0x084DD9D0
 .set MOVEMENT_DIR_WEST,  3
 .set MOVEMENT_DIR_EAST,  4
 
+.globl sMovementTypeInitialFacingCycleFlags
+
 sMovementTypeInitialFacingCycleFlags: @ 0x084DD9D0
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT_TYPE_TABLE
 	.byte MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_CYCLE, MOVEMENT_FACING_CYCLE, MOVEMENT_FACING_CYCLE, MOVEMENT_FACING_CYCLE, MOVEMENT_FACING_CYCLE, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC
@@ -103,9 +103,8 @@ sMovementTypeInitialFacingCycleFlags: @ 0x084DD9D0
 	.byte MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC, MOVEMENT_FACING_STATIC
 	.byte MOVEMENT_FACING_STATIC
 	@ pret/pokeemerald-jp direct xref for 0x084DDA21: event_object_movement.s: CopyablePlayerMovement_FaceDirection, CopyablePlayerMovement_GoSpeed0, CopyablePlayerMovement_GoSpeed1, CopyablePlayerMovement_GoSpeed2, CopyablePlayerMovement_GoSpeed4 (+6 more)
-	.globl gEventObjectMovementData_084DDA21
-gEventObjectMovementData_084DDA21: @ 0x084DDA21
 	@ analyzed canonical ROM range 0x084DDA21-0x084DDA73
+.globl sMovementTypeInitialDirections
 sMovementTypeInitialDirections: @ 0x084DDA21
 	@ ANALYSIS: SEMANTIC_NUMERIC_MOVEMENT_TYPE_TABLE
 	.byte MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_NORTH, MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_WEST, MOVEMENT_DIR_EAST, MOVEMENT_DIR_NORTH, MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_WEST, MOVEMENT_DIR_EAST, MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_SOUTH, MOVEMENT_DIR_WEST, MOVEMENT_DIR_NORTH
@@ -358,8 +357,6 @@ gObjectEventGraphicsInfoPointers:
 	.4byte gObjectEventGraphicsInfo_JP_236 @ OBJ_EVENT_GFX index 236
 	.4byte gObjectEventGraphicsInfo_JP_237 @ OBJ_EVENT_GFX index 237
 	.4byte gObjectEventGraphicsInfo_JP_238 @ OBJ_EVENT_GFX index 238
-	.globl gEventObjectMovementData_084DDE30
-gEventObjectMovementData_084DDE30:
 	@ analyzed canonical ROM range 0x084DDE30-0x084DDE4B
 	.globl gMauvilleOldManGraphicsInfoPointers
 gMauvilleOldManGraphicsInfoPointers: @ 0x084DDE30

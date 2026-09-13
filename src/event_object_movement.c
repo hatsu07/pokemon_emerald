@@ -4983,7 +4983,7 @@ struct SimpleMovementSprite
 };
 
 // 外部変数宣言
-extern const u8 gEventObjectMovementData_084DDA21[];
+extern const u8 sMovementTypeInitialDirections[];
 
 // 外部関数宣言
 extern void FaceDirection(
@@ -5001,7 +5001,7 @@ u8 MovementAction_FaceOriginalDirection_Step0(
     struct SimpleMovementObject *object,
     struct SimpleMovementSprite *sprite)
 {
-    FaceDirection(object, sprite, gEventObjectMovementData_084DDA21[object->movementType]);
+    FaceDirection(object, sprite, sMovementTypeInitialDirections[object->movementType]);
     return 1;
 }
 

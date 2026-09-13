@@ -494,8 +494,8 @@ _0808D0D2:
 	bx r1
 	.align 2, 0
 _0808D0E0: .4byte gObjectEvents
-_0808D0E4: .4byte gEventObjectMovementData_084DDA21
-_0808D0E8: .4byte gEventObjectMovementData_084DD9D0
+_0808D0E4: .4byte sMovementTypeInitialDirections
+_0808D0E8: .4byte sMovementTypeInitialFacingCycleFlags
 	thumb_func_end InitEventObjectStateFromTemplate
 
 	thumb_func_start Unref_TryInitLocalEventObject
@@ -2794,7 +2794,7 @@ _0808E222:
 	bx r0
 	.align 2, 0
 _0808E228: .4byte 0x000011FF
-_0808E22C: .4byte gEventObjectMovementData_084E401C
+_0808E22C: .4byte sObjectEventSpritePalettes
 	thumb_func_end LoadEventObjectPalette
 
 	thumb_func_start Unused_LoadEventObjectPaletteSet
@@ -2878,7 +2878,7 @@ PatchObjectPalette:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808E2C0: .4byte gEventObjectMovementData_084E401C
+_0808E2C0: .4byte sObjectEventSpritePalettes
 	thumb_func_end PatchObjectPalette
 
 	thumb_func_start PatchObjectPaletteRange
@@ -2931,7 +2931,7 @@ _0808E308:
 	adds r0, r2, #0
 	b _0808E332
 	.align 2, 0
-_0808E318: .4byte gEventObjectMovementData_084E401C
+_0808E318: .4byte sObjectEventSpritePalettes
 _0808E31C: .4byte 0x000011FF
 _0808E320:
 	adds r0, r2, #1
@@ -2987,7 +2987,7 @@ _0808E35C:
 	bl PatchObjectPalette
 	b _0808E3A0
 	.align 2, 0
-_0808E380: .4byte gEventObjectMovementData_084E4154
+_0808E380: .4byte sPlayerObjectReflectionPaletteOverrides
 _0808E384: .4byte 0x000011FF
 _0808E388: .4byte sObjectReflectionPaletteSlots
 _0808E38C: .4byte sCurrentReflectionType
@@ -3047,7 +3047,7 @@ _0808E3D0:
 	b _0808E418
 	.align 2, 0
 _0808E3F4: .4byte sCurrentSpecialObjectPaletteTag
-_0808E3F8: .4byte gEventObjectMovementData_084E41CC
+_0808E3F8: .4byte sSpecialObjectReflectionPaletteOverrides
 _0808E3FC: .4byte 0x000011FF
 _0808E400: .4byte sObjectReflectionPaletteSlots
 _0808E404: .4byte sCurrentReflectionType
@@ -4304,7 +4304,7 @@ InitEventObjectPalettes:
 _0808ECA0: .4byte sCurrentSpecialObjectPaletteTag
 _0808ECA4: .4byte 0x000011FF
 _0808ECA8: .4byte sCurrentReflectionType
-_0808ECAC: .4byte gEventObjectMovementData_084E428C
+_0808ECAC: .4byte sObjectEventDefaultPaletteTagListPointers
 _0808ECB0: .4byte gReservedSpritePaletteCount
 _0808ECB4:
 	ldr r0, _0808ECCC
@@ -4320,7 +4320,7 @@ _0808ECC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0808ECCC: .4byte gEventObjectMovementData_084E428C
+_0808ECCC: .4byte sObjectEventDefaultPaletteTagListPointers
 	thumb_func_end InitEventObjectPalettes
 
 	thumb_func_start GetObjectPaletteTag
@@ -4339,7 +4339,7 @@ GetObjectPaletteTag:
 	lsls r0, r2, #1
 	b _0808ED00
 	.align 2, 0
-_0808ECEC: .4byte gEventObjectMovementData_084E428C
+_0808ECEC: .4byte sObjectEventDefaultPaletteTagListPointers
 _0808ECF0: .4byte sCurrentReflectionType
 _0808ECF4:
 	adds r1, r4, #4
@@ -4387,7 +4387,7 @@ _0808ED3E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808ED44: .4byte gEventObjectMovementData_084E41CC
+_0808ED44: .4byte sSpecialObjectReflectionPaletteOverrides
 _0808ED48: .4byte 0x000011FF
 _0808ED4C: .4byte sCurrentSpecialObjectPaletteTag
 	thumb_func_end GetObjectPaletteTag
@@ -8382,7 +8382,7 @@ _080908C2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080908D4: .4byte gEventObjectMovementData_084DDA21
+_080908D4: .4byte sMovementTypeInitialDirections
 	thumb_func_end MovementType_WalkBackAndForth_Step1
 
 	thumb_func_start MovementType_WalkBackAndForth_Step2
@@ -10741,7 +10741,7 @@ CopyablePlayerMovement_FaceDirection:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091900: .4byte gEventObjectMovementData_084DDA21
+_08091900: .4byte sMovementTypeInitialDirections
 	thumb_func_end CopyablePlayerMovement_FaceDirection
 
 	thumb_func_start CopyablePlayerMovement_GoSpeed0
@@ -10791,7 +10791,7 @@ CopyablePlayerMovement_GoSpeed0:
 	bl EventObjectSetSingleMovement
 	b _080919F4
 	.align 2, 0
-_08091968: .4byte gEventObjectMovementData_084DDA21
+_08091968: .4byte sMovementTypeInitialDirections
 _0809196C:
 	ldr r1, _08091A10
 	ldrb r0, [r4, #6]
@@ -10869,7 +10869,7 @@ _080919F4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091A10: .4byte gEventObjectMovementData_084DDA21
+_08091A10: .4byte sMovementTypeInitialDirections
 	thumb_func_end CopyablePlayerMovement_GoSpeed0
 
 	thumb_func_start CopyablePlayerMovement_GoSpeed1
@@ -10958,7 +10958,7 @@ _08091AAE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091AC8: .4byte gEventObjectMovementData_084DDA21
+_08091AC8: .4byte sMovementTypeInitialDirections
 	thumb_func_end CopyablePlayerMovement_GoSpeed1
 
 	thumb_func_start CopyablePlayerMovement_GoSpeed2
@@ -11047,7 +11047,7 @@ _08091B66:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091B80: .4byte gEventObjectMovementData_084DDA21
+_08091B80: .4byte sMovementTypeInitialDirections
 	thumb_func_end CopyablePlayerMovement_GoSpeed2
 
 	thumb_func_start CopyablePlayerMovement_Slide
@@ -11136,7 +11136,7 @@ _08091C1E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091C38: .4byte gEventObjectMovementData_084DDA21
+_08091C38: .4byte sMovementTypeInitialDirections
 	thumb_func_end CopyablePlayerMovement_Slide
 
 	thumb_func_start cph_IM_DIFFERENT
@@ -11172,7 +11172,7 @@ cph_IM_DIFFERENT:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091C80: .4byte gEventObjectMovementData_084DDA21
+_08091C80: .4byte sMovementTypeInitialDirections
 	thumb_func_end cph_IM_DIFFERENT
 
 	thumb_func_start CopyablePlayerMovement_GoSpeed4
@@ -11261,7 +11261,7 @@ _08091D1E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091D38: .4byte gEventObjectMovementData_084DDA21
+_08091D38: .4byte sMovementTypeInitialDirections
 	thumb_func_end CopyablePlayerMovement_GoSpeed4
 
 	thumb_func_start CopyablePlayerMovement_Jump
@@ -11357,7 +11357,7 @@ _08091DE4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08091E00: .4byte gEventObjectMovementData_084DDA21
+_08091E00: .4byte sMovementTypeInitialDirections
 	thumb_func_end CopyablePlayerMovement_Jump
 
 	thumb_func_start MovementType_CopyPlayerInGrass
