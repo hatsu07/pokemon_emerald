@@ -19,8 +19,10 @@ void mevent_srv_sub_init_recv(u8 *sub, u16 command, void *dst)
 #if defined(MYSTERY_GIFT_LINK_RECV_BLOCK)
 typedef unsigned int u32;
 
+extern unsigned char gBlockRecvBuffer[];
+
 void mevent_recv_block(u32 blockId, void *dst, u32 size)
 {
-    memcpy(dst, (void *)(0x0202207C + (blockId << 8)), size);
+    memcpy(dst, (void *)(gBlockRecvBuffer + (blockId << 8)), size);
 }
 #endif /* MYSTERY_GIFT_LINK_RECV_BLOCK */
