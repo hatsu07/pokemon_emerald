@@ -8099,7 +8099,7 @@ TryGainNewFanFromCounter:
 _0813BB60: .4byte 0x4095
 _0813BB64: .4byte gSaveBlock1Ptr
 _0813BB68: .4byte 0x0000141E
-_0813BB6C: .4byte gFieldSpecialsData_08592ECC
+_0813BB6C: .4byte sCounterIncrements
 _0813BB70: .4byte 0x0000FF80
 _0813BB74:
 	ldr r2, [r4]
@@ -8173,7 +8173,7 @@ _0813BBBA:
 	.align 2, 0
 _0813BBF4: .4byte gSaveBlock1Ptr
 _0813BBF8: .4byte 0x0000141E
-_0813BBFC: .4byte gFieldSpecialsData_08592ED0
+_0813BBFC: .4byte sFanClubMemberIds_Gain
 _0813BC00:
 	adds r0, r5, #1
 	lsls r0, r0, #0x18
@@ -8201,7 +8201,7 @@ _0813BC22:
 	.align 2, 0
 _0813BC2C: .4byte gSaveBlock1Ptr
 _0813BC30: .4byte 0x0000141E
-_0813BC34: .4byte gFieldSpecialsData_08592ED0
+_0813BC34: .4byte sFanClubMemberIds_Gain
 	thumb_func_end PlayerGainRandomTrainerFan
 
 	thumb_func_start PlayerLoseRandomTrainerFan
@@ -8291,7 +8291,7 @@ _0813BCC6:
 	.align 2, 0
 _0813BCD4: .4byte gSaveBlock1Ptr
 _0813BCD8: .4byte 0x0000141E
-_0813BCDC: .4byte gFieldSpecialsData_08592ED8
+_0813BCDC: .4byte sFanClubMemberIds_Lose
 	thumb_func_end PlayerLoseRandomTrainerFan
 
 	thumb_func_start GetNumMovedLilycoveFanClubMembers

@@ -607,22 +607,22 @@ sPokemonCenters_CurrentLocation: @ 0x08592EA0
 	.2byte 0x0A05, 0x0B05, 0x0C02, 0x0D06, 0x0E03, 0x0F02, 0x100C, 0x100A
 	.2byte 0x1A35, 0x1918, 0x1919, 0x191A, 0x191B, 0xFFFF
 	@ pret/pokeemerald-jp direct xref for 0x08592ECC: field_specials.s: TryGainNewFanFromCounter
-	.globl gFieldSpecialsData_08592ECC
-gFieldSpecialsData_08592ECC: @ 0x08592ECC
+	.globl sCounterIncrements
+sCounterIncrements: @ 0x08592ECC
 	@ analyzed canonical ROM range 0x08592ECC-0x08592ECF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x02, 0x01, 0x02, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x08592ED0: field_specials.s: PlayerGainRandomTrainerFan
-	.globl gFieldSpecialsData_08592ED0
-gFieldSpecialsData_08592ED0: @ 0x08592ED0
+	.globl sFanClubMemberIds_Gain
+sFanClubMemberIds_Gain: @ 0x08592ED0
 	@ analyzed canonical ROM range 0x08592ED0-0x08592ED7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0908, 0x0B0A, 0x0D0C, 0x0F0E
 	@ pret/pokeemerald-jp direct xref for 0x08592ED8: field_specials.s: PlayerLoseRandomTrainerFan
-	.globl gFieldSpecialsData_08592ED8
-gFieldSpecialsData_08592ED8: @ 0x08592ED8
+	.globl sFanClubMemberIds_Lose
+sFanClubMemberIds_Lose: @ 0x08592ED8
 	@ analyzed canonical ROM range 0x08592ED8-0x08592EDF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
