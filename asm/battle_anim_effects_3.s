@@ -4408,7 +4408,7 @@ _0815C23E:
 	strh r0, [r4, #8]
 	b _0815C2D2
 	.align 2, 0
-_0815C248: .4byte 0x085AD2B0
+_0815C248: .4byte gBattleAnimEffects3Data_085AD2AC + 0x4
 .LAnimTask_DoomDesireLightBeam_Case4:
 	lsls r0, r6, #2
 	adds r0, r0, r6
