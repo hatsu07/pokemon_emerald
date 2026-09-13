@@ -40,25 +40,43 @@ gSwallowDeformMonAffineAnimCmds: @ 0x085AD238
 	.2byte 0x0007, 0xFFE2, 0x0600, 0x0000, 0x0000, 0x0000, 0x1400, 0x0000
 	.2byte 0xFFFE, 0x0003, 0x1400, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085AD268: battle_anim_effects_3.s: AnimTask_MorningSunLightBeam
-	.globl gBattleAnimEffects3Data_085AD268
-gBattleAnimEffects3Data_085AD268: @ 0x085AD268
+	.globl gMorningSunLightBeamCoordsTable
+gMorningSunLightBeamCoordsTable: @ 0x085AD268
 	@ analyzed canonical ROM range 0x085AD268-0x085AD293
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x2C entries=22
-	.2byte 0x18E8, 0x00FC, 0x0000, 0x0006, 0x0004, 0x0006, 0xFFFE, 0x0000
-	.2byte 0x0008, 0x0006, 0xFFFF, 0x0000, 0x000C, 0x0006, 0xFFFF, 0x0000
-	.2byte 0xD26C, 0x085A, 0xD278, 0x085A, 0xD280, 0x085A
+	.byte 0xE8, 0x18, 0xFC, 0x00
+
+.globl gGreenStarAnimCmds1
+gGreenStarAnimCmds1: @ 0x085AD26C
+	.2byte 0x0000, 0x0006, 0x0004, 0x0006, 0xFFFE, 0x0000
+
+.globl gGreenStarAnimCmds2
+gGreenStarAnimCmds2: @ 0x085AD278
+	.2byte 0x0008, 0x0006, 0xFFFF, 0x0000
+
+.globl gGreenStarAnimCmds3
+gGreenStarAnimCmds3: @ 0x085AD280
+	.2byte 0x000C, 0x0006, 0xFFFF, 0x0000
+
+.globl gGreenStarAnimTable
+gGreenStarAnimTable: @ 0x085AD288
+	.4byte gGreenStarAnimCmds1
+	.4byte gGreenStarAnimCmds2
+	.4byte gGreenStarAnimCmds3
 	@ pret/pokeemerald-jp direct xref for 0x085AD294: battle_anim_effects_3.s: AnimGreenStar
 .globl gGreenStarSpriteTemplate
 gGreenStarSpriteTemplate: @ 0x085AD294
 	rodata_sprite_template 0x2801, 0x2801, gOamData_AffineOff_ObjNormal_16x16, 0x085AD288, 0, gDummySpriteAffineAnimTable, AnimGreenStar
 	@ pret/pokeemerald-jp direct xref for 0x085AD2AC: battle_anim_effects_3.s: AnimTask_DoomDesireLightBeam
-	.globl gBattleAnimEffects3Data_085AD2AC
-gBattleAnimEffects3Data_085AD2AC: @ 0x085AD2AC
+	.globl gDoomDesireLightBeamCoordTable
+gDoomDesireLightBeamCoordTable: @ 0x085AD2AC
 	@ analyzed canonical ROM range 0x085AD2AC-0x085AD2AF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x78, 0x50, 0x28, 0x00
+.globl gDoomDesireLightBeamDelayTable
+gDoomDesireLightBeamDelayTable: @ 0x085AD2B0
 	@ Resolved pointer table; original ROM range 0x5AD2B0..0x5AD2B7.
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0

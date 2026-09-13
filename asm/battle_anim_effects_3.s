@@ -3710,7 +3710,7 @@ _0815BC5C:
 	b _0815BD2E
 	.align 2, 0
 _0815BCA0: .4byte gBattle_BG1_X
-_0815BCA4: .4byte gBattleAnimEffects3Data_085AD268
+_0815BCA4: .4byte gMorningSunLightBeamCoordsTable
 _0815BCA8:
 	movs r0, #3
 	strh r0, [r4, #8]
@@ -4322,7 +4322,7 @@ _0815C15C: .4byte gTasks
 _0815C194: .4byte gTasks
 _0815C198: .4byte gBattleAnimTarget
 _0815C19C: .4byte gBattle_BG1_X
-_0815C1A0: .4byte gBattleAnimEffects3Data_085AD2AC
+_0815C1A0: .4byte gDoomDesireLightBeamCoordTable
 _0815C1A4:
 	ldr r2, _0815C1D4
 	ldr r1, _0815C1D8
@@ -4350,7 +4350,7 @@ _0815C1B6:
 	b _0815C2D2
 	.align 2, 0
 _0815C1D4: .4byte gBattle_BG1_X
-_0815C1D8: .4byte gBattleAnimEffects3Data_085AD2AC
+_0815C1D8: .4byte gDoomDesireLightBeamCoordTable
 _0815C1DC: .4byte gTasks
 _0815C1E0:
 	ldrh r0, [r1, #8]
@@ -4408,7 +4408,7 @@ _0815C23E:
 	strh r0, [r4, #8]
 	b _0815C2D2
 	.align 2, 0
-_0815C248: .4byte gBattleAnimEffects3Data_085AD2AC + 0x4
+_0815C248: .4byte gDoomDesireLightBeamDelayTable
 .LAnimTask_DoomDesireLightBeam_Case4:
 	lsls r0, r6, #2
 	adds r0, r0, r6
