@@ -5392,7 +5392,7 @@ Task_AnimateAudience: @ 0x080DD594
 	b _080DD5F0
 	.align 2, 0
 _080DD5D0: .4byte 0x03005B60
-_080DD5D4: .4byte 0x02019000
+_080DD5D4: .4byte sContestBgTilemapBufferB
 _080DD5D8: .4byte 0x06002000
 _080DD5DC:
 	ldr r0, _080DD624

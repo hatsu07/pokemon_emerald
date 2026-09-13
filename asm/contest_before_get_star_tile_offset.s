@@ -1072,7 +1072,7 @@ _080D7768: .4byte gContestAudienceTilemap
 	.align 2, 0
 _080D7794: .4byte gContestInterfaceTilemap
 _080D7798: .4byte gContestResources
-_080D779C: .4byte 0x0201AA04
+_080D779C: .4byte sContestTilemapBufferC
 _080D77A0: .4byte 0x040000D4
 _080D77A4: .4byte 0x84000200
 .LSetupContestGraphics_Case5:
@@ -2282,7 +2282,7 @@ _080D8178:
 _080D81E0: .4byte gBattle_BG0_Y
 _080D81E4: .4byte gBattle_BG2_Y
 _080D81E8: .4byte gPlttBufferFaded
-_080D81EC: .4byte 0x0201A604
+_080D81EC: .4byte sContestTilemapBufferB
 _080D81F0: .4byte 0x040000D4
 _080D81F4: .4byte 0xFFFFFC00
 _080D81F8: .4byte 0x03005B60
