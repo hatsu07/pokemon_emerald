@@ -70,8 +70,8 @@ gText_Silkiness: @ 0x085CC9FA
 	.error "gText_Silkiness must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085CCA04: berry_crush.s: PrintCrushingResults
-	.globl gBerryCrushData_085CCA04
-gBerryCrushData_085CCA04: @ 0x085CCA04
+	.globl sBerryCrushStrVar1Text
+sBerryCrushStrVar1Text: @ 0x085CCA04
 	@ analyzed canonical ROM range 0x085CCA04-0x085CCA06
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3

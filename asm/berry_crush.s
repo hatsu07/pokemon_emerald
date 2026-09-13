@@ -2487,7 +2487,7 @@ _08021D04: .4byte gStringVar2
 _08021D08: .4byte gStringVar4
 _08021D0C: .4byte gText_BerryCrushResultValuePair
 _08021D10: .4byte gText_SpaceMinNoLeadingSpace
-_08021D14: .4byte gBerryCrushData_085CCA04
+_08021D14: .4byte sBerryCrushStrVar1Text
 _08021D18: .4byte gText_PressingSpeed
 _08021D1C: .4byte gText_TimesPerSecBody
 _08021D20: .4byte sBerryCrushPressingSpeedConversionTable
