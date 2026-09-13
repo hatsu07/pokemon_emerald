@@ -567,6 +567,7 @@ sEnvironmentToType:
 	@ pret/pokeemerald-jp direct xref for 0x082ECE11: battle_script_commands.s: atkEF_handleballthrow
 	.globl gBattleScriptCommandsData_082ECE11
 gBattleScriptCommandsData_082ECE11: @ 0x082ECE11
+.globl sBallCatchBonuses
 sBallCatchBonuses:
 	.byte 20, 15, 10, 15
 	.byte 0, 0, 0 @ alignment

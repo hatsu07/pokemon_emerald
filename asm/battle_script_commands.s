@@ -32740,7 +32740,7 @@ _08056132:
 	strb r1, [r0, #5]
 	b _08056174
 	.align 2, 0
-_0805614C: .4byte gBattleScriptCommandsData_082ECE11
+_0805614C: .4byte sBallCatchBonuses
 _08056150: .4byte gBattleMons
 _08056154: .4byte gBattlerTarget
 _08056158: .4byte gLastUsedItem
