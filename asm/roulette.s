@@ -6461,7 +6461,7 @@ _081436F8:
 	beq _08143726
 	b _08143790
 	.align 2, 0
-_08143718: .4byte gRouletteData_085976B8
+_08143718: .4byte sRouletteMultiplierAnimIds
 _0814371C: .4byte sRouletteGridSelections
 _08143720:
 	cmp r0, #0xc
@@ -8748,7 +8748,7 @@ _08144848:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08144968: .4byte gRouletteData_085976BE
+_08144968: .4byte sRouletteShroomishShadowCoords
 _0814496C: .4byte sRoulette
 _08144970: .4byte sRouletteSpriteTemplateShroomish
 _08144974: .4byte sRouletteSpriteTemplatesShroomishShadow
@@ -8926,7 +8926,7 @@ _08144A5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08144AD8: .4byte gRouletteData_085976C6
+_08144AD8: .4byte sRouletteTaillowApproachCoords
 _08144ADC: .4byte sRouletteSpriteTemplateTaillow
 _08144AE0: .4byte sRoulette
 _08144AE4: .4byte gSprites
@@ -9864,7 +9864,7 @@ SpriteCB_Taillow_FlyIn:
 	b _081452D4
 	.align 2, 0
 _08145220: .4byte sTaillowHorizontalDirections
-_08145224: .4byte gRouletteData_085976FC
+_08145224: .4byte sRouletteTaillowFlyInYMoveOffsets
 _08145228: .4byte sRoulette
 _0814522C: .4byte gMPlayInfo_SE1
 _08145230: .4byte 0x0000FFFF

@@ -770,22 +770,22 @@ sRouletteSpriteTemplateTaillowShadow: @ 0x085976A0
 	@ analyzed canonical ROM range 0x085976A0-0x085976B7
 	rodata_sprite_template 0x000E, 0x0001, 0x085975EC, 0x0859766C, 0, 0x08597640, SpriteCB_Taillow
 	@ pret/pokeemerald-jp direct xref for 0x085976B8: roulette.s: GetMultiplierAnimId
-	.globl gRouletteData_085976B8
-gRouletteData_085976B8: @ 0x085976B8
+	.globl sRouletteMultiplierAnimIds
+sRouletteMultiplierAnimIds: @ 0x085976B8
 	@ analyzed canonical ROM range 0x085976B8-0x085976BD
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x00, 0x01, 0x02, 0x03, 0x04, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085976BE: roulette.s: CreateShroomishSprite
-	.globl gRouletteData_085976BE
-gRouletteData_085976BE: @ 0x085976BE
+	.globl sRouletteShroomishShadowCoords
+sRouletteShroomishShadowCoords: @ 0x085976BE
 	@ analyzed canonical ROM range 0x085976BE-0x085976C5
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0074, 0x002C, 0x0074, 0x0070
 	@ pret/pokeemerald-jp direct xref for 0x085976C6: roulette.s: CreateTaillowSprite
-	.globl gRouletteData_085976C6
-gRouletteData_085976C6: @ 0x085976C6
+	.globl sRouletteTaillowApproachCoords
+sRouletteTaillowApproachCoords: @ 0x085976C6
 	@ analyzed canonical ROM range 0x085976C6-0x085976CD
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
@@ -806,8 +806,8 @@ sShroomishScreenShakeOffsets: @ 0x085976E2
 sTaillowHorizontalDirections: @ 0x085976FA
 	@ Shared horizontal direction multipliers: right approach=-1, left=+1.
 	.byte 0xFF, 0x01
-	.globl gRouletteData_085976FC
-gRouletteData_085976FC: @ 0x085976FC
+	.globl sRouletteTaillowFlyInYMoveOffsets
+sRouletteTaillowFlyInYMoveOffsets: @ 0x085976FC
 	@ analyzed canonical ROM range 0x085976FC-0x08597FCB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8D0 entries=1128
