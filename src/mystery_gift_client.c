@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-#define MEVENT_CLIENT (*(u8 **)0x02022934)
+extern u8 *MEVENT_CLIENT;
 
 void mevent_client_inc_flag(void)
 {
@@ -15,7 +15,7 @@ void mevent_client_inc_flag(void)
 #if defined(MYSTERY_GIFT_CLIENT_GET_BUFFER)
 typedef unsigned char u8;
 
-#define MEVENT_CLIENT (*(u8 **)0x02022934)
+extern u8 *MEVENT_CLIENT;
 
 void *mevent_client_get_buffer(void)
 {
@@ -27,7 +27,7 @@ void *mevent_client_get_buffer(void)
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-#define MEVENT_CLIENT (*(u8 **)0x02022934)
+extern u8 *MEVENT_CLIENT;
 
 void mevent_client_set_param(u32 value)
 {

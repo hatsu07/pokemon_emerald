@@ -21,5 +21,5 @@ mevent_client_do_init: @ 0x0801D294
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801D2B4: .4byte 0x02022934
+_0801D2B4: .4byte MEVENT_CLIENT
 	thumb_func_end mevent_client_do_init

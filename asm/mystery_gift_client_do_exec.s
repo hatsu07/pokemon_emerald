@@ -15,7 +15,7 @@ mevent_client_do_exec: @ 0x0801D2B8
 	movs r0, #6
 	b _0801D2EC
 	.align 2, 0
-_0801D2C8: .4byte 0x02022934
+_0801D2C8: .4byte MEVENT_CLIENT
 _0801D2CC:
 	bl mevent_client_exec
 	adds r5, r0, #0
