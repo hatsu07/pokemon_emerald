@@ -8088,7 +8088,7 @@ _0829B87A:
 	add sp, #0xc
 	pop {r4, r5, pc}
 	.align 2, 0
-_0829B894: .4byte gLibcData_0890F34C
+_0829B894: .4byte sLibcSemihostTerminalName
 _0829B898: .4byte sLibcWork2
 _0829B89C: .4byte sLibcWork3
 _0829B8A0: .4byte sLibcWork4
@@ -8549,7 +8549,7 @@ _0829BBB2:
 	.align 2, 0
 _0829BBBC: .4byte sLibcWork1
 _0829BBC0: .4byte gLibcData_088BA568
-_0829BBC4: .4byte gLibcData_0890F350
+_0829BBC4: .4byte sLibcSbrkCollisionMessage
 	thumb_func_end _sbrk
 
 	thumb_func_start _fstat

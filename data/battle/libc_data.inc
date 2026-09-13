@@ -148,15 +148,15 @@ sLibcMprecBigAndTinyTens: @ 0x0890F2FC
 	.byte 0x23, 0xF6, 0x49, 0x39, 0x33, 0xA7, 0xA8, 0xD5, 0xFD, 0x0F, 0xA5, 0x32, 0x3D, 0xA7, 0xF4, 0x44
 	.byte 0x08, 0xBA, 0x5B, 0x25, 0x9D, 0x97, 0x8C, 0xCF, 0x28, 0x06, 0xC8, 0x0A, 0x43, 0x6F, 0xAC, 0x64
 	@ pret/pokeemerald-jp direct xref for 0x0890F34C: libc.s: initialise_monitor_handles
-	.globl gLibcData_0890F34C
-gLibcData_0890F34C: @ 0x0890F34C
+	.globl sLibcSemihostTerminalName
+sLibcSemihostTerminalName: @ 0x0890F34C
 	@ analyzed canonical ROM range 0x0890F34C-0x0890F34F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x3A, 0x74, 0x74, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0890F350: libc.s: _sbrk
-	.globl gLibcData_0890F350
-gLibcData_0890F350: @ 0x0890F350
+	.globl sLibcSbrkCollisionMessage
+sLibcSbrkCollisionMessage: @ 0x0890F350
 	@ analyzed canonical ROM range 0x0890F350-0x0890F373
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x24 bytes=36
