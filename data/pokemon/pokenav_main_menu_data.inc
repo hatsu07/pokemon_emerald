@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085EF9E0: pokenav_main_menu.s: LoopedTask_InitPokenavMenu
-	.globl gPokenavMainMenuData_085EF9E0
-gPokenavMainMenuData_085EF9E0: @ 0x085EF9E0
+	.globl gPokenavHeader_Pal
+gPokenavHeader_Pal: @ 0x085EF9E0
 	@ analyzed canonical ROM range 0x085EF9E0-0x085EF9FF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
@@ -32,8 +32,8 @@ gLz77Asset_085EFDC8: @ 0x085EFDC8
 sBlueLightCopy: @ 0x085F01AC
 	.incbin "build/graphics/pokenav/blue_light_main_menu_rom_exact.4bpp.lz"
 	@ pret/pokeemerald-jp direct xref for 0x085F021C: pokenav_main_menu.s: LoadLeftHeaderGfxForMenu, LoadLeftHeaderGfxForSubMenu
-	.globl gPokenavMainMenuData_085F021C
-gPokenavMainMenuData_085F021C: @ 0x085F021C
+	.globl gPokenavLeftHeader_Pal
+gPokenavLeftHeader_Pal: @ 0x085F021C
 	@ analyzed canonical ROM range 0x085F021C-0x085F13C7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 12 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal

@@ -153,7 +153,7 @@ _081C6F70:
 	.align 2, 0
 _081C6FB0: .4byte gPokenavHeader_Gfx
 _081C6FB4: .4byte gPokenavHeader_Tilemap
-_081C6FB8: .4byte gPokenavMainMenuData_085EF9E0
+_081C6FB8: .4byte gPokenavHeader_Pal
 _081C6FBC:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -1114,7 +1114,7 @@ _081C76A8:
 	bx r0
 	.align 2, 0
 _081C76B4: .4byte gPokenavMainMenuData_085F1430
-_081C76B8: .4byte gPokenavMainMenuData_085F021C
+_081C76B8: .4byte gPokenavLeftHeader_Pal
 _081C76BC: .4byte gDecompressionBuffer
 _081C76C0: .4byte OBJ_VRAM0
 _081C76C4: .4byte 0x000003FF
@@ -1174,7 +1174,7 @@ _081C7732:
 	bx r0
 	.align 2, 0
 _081C7738: .4byte gPokenavMainMenuData_085F1460
-_081C773C: .4byte gPokenavMainMenuData_085F021C
+_081C773C: .4byte gPokenavLeftHeader_Pal
 _081C7740: .4byte gDecompressionBuffer + 0x1000
 _081C7744: .4byte OBJ_VRAM0 + 0x800
 	thumb_func_end LoadLeftHeaderGfxForSubMenu
