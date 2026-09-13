@@ -7448,7 +7448,7 @@ typedef bool8 (*MetatileBehaviorPredicate)(u8);
 
 // 外部変数宣言
 extern MetatileBehaviorPredicate gJumpLandingMetatileBehaviorPredicates[];
-extern u32 gEventObjectMovementData_084E6A50[];
+extern u32 gJumpLandingGroundEffectFlags[];
 
 // ジャンプ着地地面エフェクトフラグを取得する
 void GetGroundEffectFlags_JumpLanding(struct GroundEffectObject *objEvent, u32 *flags)
@@ -7462,7 +7462,7 @@ void GetGroundEffectFlags_JumpLanding(struct GroundEffectObject *objEvent, u32 *
         {
             if (gJumpLandingMetatileBehaviorPredicates[i](objEvent->currentMetatileBehavior))
             {
-                *flags |= gEventObjectMovementData_084E6A50[i];
+                *flags |= gJumpLandingGroundEffectFlags[i];
                 break;
             }
             i++;
@@ -9378,7 +9378,7 @@ extern struct UnionSprite gSprites[MAX_SPRITES];
 extern int GetVirtualObjectSpriteId(u8 virtualObjId);
 // AGBアサート
 extern void AGBAssert(const void *file, int line, const void *expr, int stop);
-extern const u8 gEventObjectMovementData_084E6CA8[];
+extern const u8 gEventObjectMovementAssertFile[];
 
 // ユニオンルームオブジェクトを上に移動
 void MoveUnionRoomObjectUp(struct UnionSprite *sprite)
@@ -9439,7 +9439,7 @@ void VirtualObject_UpdateAnim(struct UnionSprite *sprite)
         sprite->data[3] = 0;
         // AGBアサート
         AGBAssert(
-            gEventObjectMovementData_084E6CA8,
+            gEventObjectMovementAssertFile,
             0x3106,
             (const void *)0x084E6CB4,
             TRUE);

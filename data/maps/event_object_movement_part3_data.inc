@@ -1552,8 +1552,7 @@ gJumpLandingMetatileBehaviorPredicates: @ 0x084E6A38
 	.4byte MetatileBehavior_IsShallowFlowingWater
 	.4byte MetatileBehavior_IsATile
 	@ pret/pokeemerald-jp direct xref for 0x084E6A50: event_object_movement.s: GetGroundEffectFlags_JumpLanding
-	.globl gEventObjectMovementData_084E6A50
-gEventObjectMovementData_084E6A50:
+.globl gJumpLandingGroundEffectFlags
 gJumpLandingGroundEffectFlags: @ 0x084E6A50
 	@ Indexed with the metatile behavior predicate table at gJumpLandingMetatileBehaviorPredicates.
 	.4byte 0x00001000 @ tall grass
@@ -1570,23 +1569,17 @@ gLedgeJumpMetatileBehaviorPredicates: @ 0x084E6A68
 	.4byte MetatileBehavior_IsJumpWest
 	.4byte MetatileBehavior_IsJumpEast
 	@ pret/pokeemerald-jp direct xref for 0x084E6A78: event_object_movement.s: SetObjectSubpriorityByZCoord
-	.globl gEventObjectMovementData_084E6A78
 	.globl gObjectSubprioritiesByZCoord
 gObjectSubprioritiesByZCoord: @ 0x084E6A78
-gEventObjectMovementData_084E6A78:
 gObjectSubpriorityOffsetsByZCoord: @ 0x084E6A78
 	@ Indexed by Z coord in SetObjectSubpriorityByZCoord.
 	.byte 0x73, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x73, 0x53, 0x00, 0x00, 0x73
 	@ pret/pokeemerald-jp direct xref for 0x084E6A88: event_object_movement.s: InitObjectPriorityByZCoord, UpdateEventObjectZCoordAndPriority, ElevationToPriority
-	.globl gEventObjectMovementData_084E6A88
-gEventObjectMovementData_084E6A88:
 	.globl gObjectOamPrioritiesByZCoord
 gObjectOamPrioritiesByZCoord: @ 0x084E6A88
 	.byte 2, 2, 2, 2, 1, 2, 1, 2
 	.byte 1, 2, 1, 2, 1, 0, 0, 2
 	@ pret/pokeemerald-jp direct xref for 0x084E6A98: event_object_movement.s: InitObjectPriorityByZCoord, UpdateEventObjectZCoordAndPriority
-	.globl gEventObjectMovementData_084E6A98
-gEventObjectMovementData_084E6A98:
 	.globl gObjectPrioritiesByZCoord
 gObjectPrioritiesByZCoord: @ 0x084E6A98
 	.byte 1, 1, 1, 1, 2, 1, 2, 1
@@ -1597,14 +1590,10 @@ gGroundEffectTracksFuncs:
 	.4byte DoTracksGroundEffect_Footprints
 	.4byte DoTracksGroundEffect_BikeTireTracks
 	@ pret/pokeemerald-jp direct xref for 0x084E6AB4: event_object_movement.s: DoTracksGroundEffect_Footprints
-	.globl gEventObjectMovementData_084E6AB4
-gEventObjectMovementData_084E6AB4:
 .global gFootprintFieldEffectIds
 gFootprintFieldEffectIds: @ 0x084E6AB4
 	.2byte 0x0D, 0x18
 	@ pret/pokeemerald-jp direct xref for 0x084E6AB8: event_object_movement.s: DoTracksGroundEffect_BikeTireTracks
-	.globl gEventObjectMovementData_084E6AB8
-gEventObjectMovementData_084E6AB8:
 .global gBikeTireTrackDirections
 gBikeTireTrackDirections: @ 0x084E6AB8
 	.byte 0x01, 0x02, 0x07, 0x08
@@ -1675,8 +1664,6 @@ sMiniStepCallbackSequence_2Frames: @ 0x084E6BA0
 	.4byte Step8
 	.4byte Step8
 	@ pret/pokeemerald-jp direct xref for 0x084E6BA8: event_object_movement.s: obj_npc_ministep
-	.globl gEventObjectMovementData_084E6BA8
-gEventObjectMovementData_084E6BA8:
 	.globl gMiniStepCallbackSequencesByDurationSlot
 gMiniStepCallbackSequencesByDurationSlot: @ 0x084E6BA8
 	@ Indexed by the duration slot in obj_npc_ministep.
@@ -1686,14 +1673,10 @@ gMiniStepCallbackSequencesByDurationSlot: @ 0x084E6BA8
 	.4byte sMiniStepCallbackSequence_4Frames
 	.4byte sMiniStepCallbackSequence_2Frames
 	@ pret/pokeemerald-jp direct xref for 0x084E6BBC: event_object_movement.s: obj_npc_ministep
-	.globl gEventObjectMovementData_084E6BBC
-gEventObjectMovementData_084E6BBC:
 	.globl gMiniStepDurations
 gMiniStepDurations: @ 0x084E6BBC
 	.2byte 16, 8, 6, 4, 2
 	@ pret/pokeemerald-jp direct xref for 0x084E6BC6: event_object_movement.s: GetFigure8XOffset
-	.globl gEventObjectMovementData_084E6BC6
-gEventObjectMovementData_084E6BC6:
 	.globl gMovementOffsetTable1
 gMovementOffsetTable1: @ 0x084E6BC6
 	.byte 0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02
@@ -1706,8 +1689,6 @@ gMovementOffsetTable1: @ 0x084E6BC6
 	.byte 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00
 	.byte 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x084E6C0E: event_object_movement.s: GetFigure8YOffset
-	.globl gEventObjectMovementData_084E6C0E
-gEventObjectMovementData_084E6C0E:
 	.globl gMovementOffsetTable2
 gMovementOffsetTable2: @ 0x084E6C0E
 	.byte 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00
@@ -1730,8 +1711,6 @@ sMovementOffsetSequence_084E6C76: @ 0x084E6C76
 	.byte 0xF7, 0xF8, 0xFA, 0xFB, 0xFD, 0xFE, 0x00, 0x00
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x084E6C88: event_object_movement.s: GetJumpY
-	.globl gEventObjectMovementData_084E6C88
-gEventObjectMovementData_084E6C88:
 	.globl gMovementOffsetSequences
 gMovementOffsetSequences: @ 0x084E6C88
 	@ Signed offset sequences indexed by GetJumpY.
@@ -1739,34 +1718,25 @@ gMovementOffsetSequences: @ 0x084E6C88
 	.4byte sMovementOffsetSequence_084E6C66
 	.4byte sMovementOffsetSequence_084E6C76
 	@ pret/pokeemerald-jp direct xref for 0x084E6C94: event_object_movement.s: DoJumpSpriteMovement
-	.globl gEventObjectMovementData_084E6C94
-gEventObjectMovementData_084E6C94:
 	.globl gMovementOffsetDurations1
 gMovementOffsetDurations1: @ 0x084E6C94
 	.2byte 16, 16, 32
 	@ pret/pokeemerald-jp direct xref for 0x084E6C9A: event_object_movement.s: DoJumpSpriteMovement
-	.globl gEventObjectMovementData_084E6C9A
-gEventObjectMovementData_084E6C9A:
 	.globl gMovementOffsetShiftCounts1
 gMovementOffsetShiftCounts1: @ 0x084E6C9A
 	.byte 0, 0, 1
 	.byte 0 @ padding
 	@ pret/pokeemerald-jp direct xref for 0x084E6C9E: event_object_movement.s: DoJumpSpecialSpriteMovement
-	.globl gEventObjectMovementData_084E6C9E
-gEventObjectMovementData_084E6C9E:
 	.globl gMovementOffsetDurations2
 gMovementOffsetDurations2: @ 0x084E6C9E
 	.2byte 32, 32, 64
 	@ pret/pokeemerald-jp direct xref for 0x084E6CA4: event_object_movement.s: DoJumpSpecialSpriteMovement
-	.globl gEventObjectMovementData_084E6CA4
-gEventObjectMovementData_084E6CA4:
 	.globl gMovementOffsetShiftCounts2
 gMovementOffsetShiftCounts2: @ 0x084E6CA4
 	.byte 1, 1, 2
 	.byte 0 @ padding
 	@ pret/pokeemerald-jp direct xref for 0x084E6CA8: event_object_movement.s: VirtualObject_UpdateAnim
-	.globl gEventObjectMovementData_084E6CA8
-gEventObjectMovementData_084E6CA8:
+.globl gEventObjectMovementAssertFile
 gEventObjectMovementAssertFile: @ 0x084E6CA8
 	.ascii "evobjmv.c"
 	.byte 0, 0, 0
