@@ -499,8 +499,8 @@ gBattleScriptCommandsData_085AB9A0: @ 0x085AB9A0
 	.2byte 0x00C7, 0x0163, 0x016A, 0x00C9, 0x0163, 0x016A, 0x0166, 0x0167
 	.2byte 0x0168, 0x00CB, 0x0137, 0x0177, 0x0178, 0x0179, 0x017A
 	@ pret/pokeemerald-jp direct xref for 0x085ABAEE: battle_script_commands.s: SetMoveEffect
-	.globl gBattleScriptCommandsData_085ABAEE
-gBattleScriptCommandsData_085ABAEE: @ 0x085ABAEE
+	.globl gTrappingMoves
+gTrappingMoves: @ 0x085ABAEE
 	@ analyzed canonical ROM range 0x085ABAEE-0x085ABAFB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7

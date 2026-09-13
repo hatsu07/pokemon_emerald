@@ -6425,7 +6425,7 @@ _08048FBC: .4byte gBattlerAttacker
 _08048FC0: .4byte gBattlescriptCurrInstr
 _08048FC4: .4byte sMoveEffectBS_Ptrs
 _08048FC8: .4byte gBattleCommunication
-_08048FCC: .4byte gBattleScriptCommandsData_085ABAEE
+_08048FCC: .4byte gTrappingMoves
 .LSetMoveEffect_Case7:
 	ldr r1, _08049000
 	ldr r0, _08049004
