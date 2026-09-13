@@ -704,8 +704,8 @@ gRouletteShroomishOam:
 gRouletteTaillowOam:
 	.2byte 0x0000, 0x8000, 0x0800, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0859752C: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
-	.globl gRouletteData_0859752C
-gRouletteData_0859752C: @ 0x0859752C
+	.globl sRouletteSpriteSheetShroomishTaillow
+sRouletteSpriteSheetShroomishTaillow: @ 0x0859752C
 	@ analyzed canonical ROM range 0x0859752C-0x085975AB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x80 entries=64
@@ -718,13 +718,13 @@ gRouletteData_0859752C: @ 0x0859752C
 	.2byte 0xFFFE, 0x0000, 0x7534, 0x0859, 0x7550, 0x0859, 0x7558, 0x0859
 	.2byte 0x7560, 0x0859, 0x756C, 0x0859, 0x7578, 0x0859, 0x7584, 0x0859
 	@ pret/pokeemerald-jp direct xref for 0x085975AC: roulette.s: CreateShroomishSprite
-	.globl gRouletteData_085975AC
-gRouletteData_085975AC: @ 0x085975AC
+	.globl sRouletteSpriteTemplateShroomish
+sRouletteSpriteTemplateShroomish: @ 0x085975AC
 	@ analyzed canonical ROM range 0x085975AC-0x085975C3
 	rodata_sprite_template 0x000D, 0x0006, 0x0859751C, 0x08597590, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085975C4: roulette.s: CreateTaillowSprite
-	.globl gRouletteData_085975C4
-gRouletteData_085975C4: @ 0x085975C4
+	.globl sRouletteSpriteTemplateTaillow
+sRouletteSpriteTemplateTaillow: @ 0x085975C4
 	@ analyzed canonical ROM range 0x085975C4-0x085975F3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x30 bytes=48
@@ -732,8 +732,8 @@ gRouletteData_085975C4: @ 0x085975C4
 	.byte 0x10, 0xF3, 0x2B, 0x08, 0x61, 0x53, 0x14, 0x08, 0x00, 0x00, 0x00, 0x40, 0x00, 0x08, 0x00, 0x00
 	.byte 0x00, 0x40, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00, 0x00, 0x41, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085975F4: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
-	.globl gRouletteData_085975F4
-gRouletteData_085975F4: @ 0x085975F4
+	.globl sRouletteSpriteSheetShadow
+sRouletteSpriteSheetShadow: @ 0x085975F4
 	@ analyzed canonical ROM range 0x085975F4-0x0859766F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x7C entries=62
@@ -746,27 +746,27 @@ gRouletteData_085975F4: @ 0x085975F4
 	.2byte 0x7644, 0x0859, 0x0000, 0x0000, 0xFFFF, 0x0000, 0x0004, 0x0000
 	.2byte 0xFFFF, 0x0000, 0x7658, 0x0859, 0x7660, 0x0859
 	@ pret/pokeemerald-jp direct xref for 0x08597670: roulette.s: CreateShroomishSprite
-	.globl gRouletteData_08597670
-gRouletteData_08597670: @ 0x08597670
+	.globl sRouletteSpriteTemplatesShroomishShadow
+sRouletteSpriteTemplatesShroomishShadow: @ 0x08597670
 	@ analyzed canonical ROM range 0x08597670-0x0859769F
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x0001000E @ +0x0
-	.4byte gRouletteData_085975C4 + 0x18 @ +0x4
-	.4byte gRouletteData_085975F4 + 0x74 @ +0x8
+	.4byte sRouletteSpriteTemplateTaillow + 0x18 @ +0x4
+	.4byte sRouletteSpriteSheetShadow + 0x74 @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCallbackDummy @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x0001000E @ +0x18
-	.4byte gRouletteData_085975C4 + 0x20 @ +0x1C
-	.4byte gRouletteData_085975F4 + 0x78 @ +0x20
+	.4byte sRouletteSpriteTemplateTaillow + 0x20 @ +0x1C
+	.4byte sRouletteSpriteSheetShadow + 0x78 @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCB_Shroomish @ +0x2C
 	@ pret/pokeemerald-jp direct xref for 0x085976A0: roulette.s: CreateTaillowSprite
-	.globl gRouletteData_085976A0
-gRouletteData_085976A0: @ 0x085976A0
+	.globl sRouletteSpriteTemplateTaillowShadow
+sRouletteSpriteTemplateTaillowShadow: @ 0x085976A0
 	@ analyzed canonical ROM range 0x085976A0-0x085976B7
 	rodata_sprite_template 0x000E, 0x0001, 0x085975EC, 0x0859766C, 0, 0x08597640, SpriteCB_Taillow
 	@ pret/pokeemerald-jp direct xref for 0x085976B8: roulette.s: GetMultiplierAnimId

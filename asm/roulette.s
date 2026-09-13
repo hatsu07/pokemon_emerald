@@ -5171,8 +5171,8 @@ LoadOrFreeMiscSpritePalettesAndSheets:
 	.align 2, 0
 _08142D00: .4byte sRouletteSpritePalettes
 _08142D04: .4byte sRouletteSpriteSheetBall
-_08142D08: .4byte gRouletteData_0859752C
-_08142D0C: .4byte gRouletteData_085975F4
+_08142D08: .4byte sRouletteSpriteSheetShroomishTaillow
+_08142D0C: .4byte sRouletteSpriteSheetShadow
 _08142D10:
 	movs r0, #0xe
 	bl FreeSpriteTilesByTag
@@ -8750,8 +8750,8 @@ _08144848:
 	.align 2, 0
 _08144968: .4byte gRouletteData_085976BE
 _0814496C: .4byte sRoulette
-_08144970: .4byte gRouletteData_085975AC
-_08144974: .4byte gRouletteData_08597670
+_08144970: .4byte sRouletteSpriteTemplateShroomish
+_08144974: .4byte sRouletteSpriteTemplatesShroomishShadow
 _08144978: .4byte gSprites
 _0814497C: .4byte sRouletteTables
 _08144980: .4byte 0x0000FFFF
@@ -8927,10 +8927,10 @@ _08144A5E:
 	bx r0
 	.align 2, 0
 _08144AD8: .4byte gRouletteData_085976C6
-_08144ADC: .4byte gRouletteData_085975C4
+_08144ADC: .4byte sRouletteSpriteTemplateTaillow
 _08144AE0: .4byte sRoulette
 _08144AE4: .4byte gSprites
-_08144AE8: .4byte gRouletteData_085976A0
+_08144AE8: .4byte sRouletteSpriteTemplateTaillowShadow
 _08144AEC: .4byte sRouletteTables
 	thumb_func_end CreateTaillowSprite
 
