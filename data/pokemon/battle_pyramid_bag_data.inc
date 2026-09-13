@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085EF704: battle_pyramid_bag.s: InitPyramidBagBgs
-	.globl gBattlePyramidBagData_085EF704
-gBattlePyramidBagData_085EF704: @ 0x085EF704
+	.globl sBattlePyramidBagBgTemplates
+sBattlePyramidBagBgTemplates: @ 0x085EF704
 	@ analyzed canonical ROM range 0x085EF704-0x085EF70F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
@@ -28,29 +28,29 @@ sPyramidBagMenuActions:
 	.4byte gBattleSetupText_EmptyString
 	.4byte NULL
 	@ pret/pokeemerald-jp direct xref for 0x085EF758: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
-	.globl gBattlePyramidBagData_085EF758
-gBattlePyramidBagData_085EF758: @ 0x085EF758
+	.globl sBattlePyramidBagMenuActionIds_Field
+sBattlePyramidBagMenuActionIds_Field: @ 0x085EF758
 	@ analyzed canonical ROM range 0x085EF758-0x085EF75B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x00, 0x02, 0x01, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x085EF75C: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
-	.globl gBattlePyramidBagData_085EF75C
-gBattlePyramidBagData_085EF75C: @ 0x085EF75C
+	.globl sBattlePyramidBagMenuActionIds_ChooseToss
+sBattlePyramidBagMenuActionIds_ChooseToss: @ 0x085EF75C
 	@ analyzed canonical ROM range 0x085EF75C-0x085EF75D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x01, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x085EF75E: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
-	.globl gBattlePyramidBagData_085EF75E
-gBattlePyramidBagData_085EF75E: @ 0x085EF75E
+	.globl sBattlePyramidBagMenuActionIds_Battle
+sBattlePyramidBagMenuActionIds_Battle: @ 0x085EF75E
 	@ analyzed canonical ROM range 0x085EF75E-0x085EF75F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x04, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x085EF760: battle_pyramid_bag.s: PyramidBag_OpenContextMenu
-	.globl gBattlePyramidBagData_085EF760
-gBattlePyramidBagData_085EF760: @ 0x085EF760
+	.globl sBattlePyramidBagMenuActionIds_BattleCannotUse
+sBattlePyramidBagMenuActionIds_BattleCannotUse: @ 0x085EF760
 	@ analyzed canonical ROM range 0x085EF760-0x085EF763
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4

@@ -402,7 +402,7 @@ InitPyramidBagBgs:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C4A38: .4byte gBattlePyramidBagData_085EF704
+_081C4A38: .4byte sBattlePyramidBagBgTemplates
 _081C4A3C: .4byte gPyramidBagMenu
 	thumb_func_end InitPyramidBagBgs
 
@@ -1811,7 +1811,7 @@ _081C555C: .4byte sTaskWork1
 _081C5560: .4byte gPyramidBagMenuState
 _081C5564: .4byte gPyramidBagMenu
 _081C5568: .4byte 0x818
-_081C556C: .4byte gBattlePyramidBagData_085EF758
+_081C556C: .4byte sBattlePyramidBagMenuActionIds_Field
 _081C5570:
 	ldr r0, _081C558C
 	ldrh r0, [r0]
@@ -1829,7 +1829,7 @@ _081C5570:
 _081C558C: .4byte gSpecialVar_ItemId
 _081C5590: .4byte gPyramidBagMenu
 _081C5594: .4byte 0x818
-_081C5598: .4byte gBattlePyramidBagData_085EF75E
+_081C5598: .4byte sBattlePyramidBagMenuActionIds_Battle
 _081C559C:
 	ldr r0, _081C55B4
 	ldr r0, [r0]
@@ -1845,7 +1845,7 @@ _081C559C:
 	.align 2, 0
 _081C55B4: .4byte gPyramidBagMenu
 _081C55B8: .4byte 0x818
-_081C55BC: .4byte gBattlePyramidBagData_085EF760
+_081C55BC: .4byte sBattlePyramidBagMenuActionIds_BattleCannotUse
 _081C55C0:
 	ldr r0, _081C561C
 	ldr r1, [r0]
@@ -1895,7 +1895,7 @@ _081C55D6:
 	.align 2, 0
 _081C561C: .4byte gPyramidBagMenu
 _081C5620: .4byte 0x818
-_081C5624: .4byte gBattlePyramidBagData_085EF75C
+_081C5624: .4byte sBattlePyramidBagMenuActionIds_ChooseToss
 _081C5628: .4byte gSpecialVar_ItemId
 _081C562C: .4byte gStringVar1
 _081C5630: .4byte gStringVar4
