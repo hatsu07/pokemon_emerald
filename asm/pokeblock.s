@@ -877,7 +877,7 @@ _08135FA0: .4byte gPokeblockNames
 _08135FA4: .4byte gSaveBlock1Ptr
 _08135FA8: .4byte 0x848
 _08135FAC: .4byte gStringVar1
-_08135FB0: .4byte gPokeblockSpokeblockData_085C9864
+_08135FB0: .4byte sPokeblockText_LvVar1
 	thumb_func_end PutPokeblockListMenuString
 
 	thumb_func_start MovePokeblockMenuCursor

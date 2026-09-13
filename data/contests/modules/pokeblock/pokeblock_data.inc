@@ -136,8 +136,8 @@ sText_StowCase: @ 0x085C985C
 	.error "sText_StowCase must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085C9864: pokeblock.s: PutPokeblockListMenuString
-	.globl gPokeblockSpokeblockData_085C9864
-gPokeblockSpokeblockData_085C9864: @ 0x085C9864
+	.globl sPokeblockText_LvVar1
+sPokeblockText_LvVar1: @ 0x085C9864
 	@ analyzed canonical ROM range 0x085C9864-0x085C9868
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
