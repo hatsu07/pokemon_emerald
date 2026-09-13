@@ -1839,13 +1839,13 @@ _080B0D4C: .4byte .LBattleSetup_ConfigureTrainerBattle_JumpTable
 	ldr r0, _080B0D90
 	b _080B0F0A
 	.align 2, 0
-_080B0D8C: .4byte gBattleSetupData_0852AC20
+_080B0D8C: .4byte sBattleSetupOrdinaryNoIntroBattleParams
 _080B0D90: .4byte Std_EventScript_StartTrainerBattleAfterApproach
 .LBattleSetup_ConfigureTrainerBattle_Case3:
 	ldr r0, _080B0D98
 	b _080B0DC2
 	.align 2, 0
-_080B0D98: .4byte gBattleSetupData_0852ABD8
+_080B0D98: .4byte sBattleSetupDoubleBattleParams
 .LBattleSetup_ConfigureTrainerBattle_Case1:
 	ldr r0, _080B0DA8
 	ldrb r0, [r0]
@@ -1855,17 +1855,17 @@ _080B0D98: .4byte gBattleSetupData_0852ABD8
 	b _080B0EEA
 	.align 2, 0
 _080B0DA8: .4byte gApproachingTrainerId
-_080B0DAC: .4byte gBattleSetupData_0852AB90
+_080B0DAC: .4byte sBattleSetupContinueScriptBattleParams
 _080B0DB0:
 	ldr r0, _080B0DB4
 	b _080B0F02
 	.align 2, 0
-_080B0DB4: .4byte gBattleSetupData_0852ACF8
+_080B0DB4: .4byte sBattleSetupTrainerBContinueScriptBattleParams
 .LBattleSetup_ConfigureTrainerBattle_Case0:
 	ldr r0, _080B0DBC
 	b _080B0EEA
 	.align 2, 0
-_080B0DBC: .4byte gBattleSetupData_0852AB90
+_080B0DBC: .4byte sBattleSetupContinueScriptBattleParams
 .LBattleSetup_ConfigureTrainerBattle_Case5_7:
 	ldr r0, _080B0DD0
 _080B0DC2:
@@ -1875,7 +1875,7 @@ _080B0DC2:
 	ldr r0, _080B0DD4
 	b _080B0F0A
 	.align 2, 0
-_080B0DD0: .4byte gBattleSetupData_0852AC68
+_080B0DD0: .4byte sBattleSetupContinueScriptDoubleBattleParams
 _080B0DD4: .4byte Std_EventScript_StartTrainerApproachRematchBattle
 .LBattleSetup_ConfigureTrainerBattle_Case6:
 	ldr r0, _080B0DF4
@@ -1889,7 +1889,7 @@ _080B0DD4: .4byte Std_EventScript_StartTrainerApproachRematchBattle
 	ldr r0, _080B0DFC
 	b _080B0F0A
 	.align 2, 0
-_080B0DF4: .4byte gBattleSetupData_0852ABD8
+_080B0DF4: .4byte sBattleSetupDoubleBattleParams
 _080B0DF8: .4byte gTrainerBattleOpponent_A
 _080B0DFC: .4byte Std_EventScript_StartDoubleTrainerApproachRematchBattle
 .LBattleSetup_ConfigureTrainerBattle_Case4:
@@ -1904,7 +1904,7 @@ _080B0DFC: .4byte Std_EventScript_StartDoubleTrainerApproachRematchBattle
 	ldr r0, _080B0E24
 	b _080B0F0A
 	.align 2, 0
-_080B0E1C: .4byte gBattleSetupData_0852AB48
+_080B0E1C: .4byte sBattleSetupOrdinaryBattleParams
 _080B0E20: .4byte gTrainerBattleOpponent_A
 _080B0E24: .4byte Std_EventScript_StartDoubleTrainerApproachBattle
 .LBattleSetup_ConfigureTrainerBattle_Case8:
@@ -1923,7 +1923,7 @@ _080B0E24: .4byte Std_EventScript_StartDoubleTrainerApproachBattle
 	b _080B0E6A
 	.align 2, 0
 _080B0E48: .4byte gApproachingTrainerId
-_080B0E4C: .4byte gBattleSetupData_0852AB48
+_080B0E4C: .4byte sBattleSetupOrdinaryBattleParams
 _080B0E50: .4byte gSpecialVar_LastTalked
 _080B0E54: .4byte gTrainerBattleOpponent_A
 _080B0E58:
@@ -1939,14 +1939,14 @@ _080B0E6A:
 	strh r0, [r1]
 	b _080B0F08
 	.align 2, 0
-_080B0E70: .4byte gBattleSetupData_0852ACB0
+_080B0E70: .4byte sBattleSetupTrainerBOrdinaryBattleParams
 _080B0E74: .4byte gSpecialVar_LastTalked
 _080B0E78: .4byte gTrainerBattleOpponent_B
 .LBattleSetup_ConfigureTrainerBattle_Case9:
 	ldr r0, _080B0E80
 	b _080B0E86
 	.align 2, 0
-_080B0E80: .4byte gBattleSetupData_0852AB48
+_080B0E80: .4byte sBattleSetupOrdinaryBattleParams
 .LBattleSetup_ConfigureTrainerBattle_Case10:
 	ldr r0, _080B0E90
 _080B0E86:
@@ -1955,7 +1955,7 @@ _080B0E86:
 	movs r0, #0
 	b _080B0F0A
 	.align 2, 0
-_080B0E90: .4byte gBattleSetupData_0852ACB0
+_080B0E90: .4byte sBattleSetupTrainerBOrdinaryBattleParams
 .LBattleSetup_ConfigureTrainerBattle_Case11:
 	ldr r0, _080B0EB4
 	ldrb r0, [r0]
@@ -1972,7 +1972,7 @@ _080B0E90: .4byte gBattleSetupData_0852ACB0
 	b _080B0E6A
 	.align 2, 0
 _080B0EB4: .4byte gApproachingTrainerId
-_080B0EB8: .4byte gBattleSetupData_0852AB48
+_080B0EB8: .4byte sBattleSetupOrdinaryBattleParams
 _080B0EBC: .4byte gSpecialVar_LastTalked
 _080B0EC0: .4byte gTrainerBattleOpponent_A
 _080B0EC4:
@@ -1984,7 +1984,7 @@ _080B0EC4:
 	bl LocalIdToHillTrainerId
 	b _080B0E68
 	.align 2, 0
-_080B0ED8: .4byte gBattleSetupData_0852ACB0
+_080B0ED8: .4byte sBattleSetupTrainerBOrdinaryBattleParams
 _080B0EDC: .4byte gSpecialVar_LastTalked
 _080B0EE0:
 	ldr r0, _080B0EF8
@@ -1999,7 +1999,7 @@ _080B0EEA:
 	b _080B0F08
 	.align 2, 0
 _080B0EF8: .4byte gApproachingTrainerId
-_080B0EFC: .4byte gBattleSetupData_0852AB48
+_080B0EFC: .4byte sBattleSetupOrdinaryBattleParams
 _080B0F00:
 	ldr r0, _080B0F10
 _080B0F02:
@@ -2012,7 +2012,7 @@ _080B0F0A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080B0F10: .4byte gBattleSetupData_0852ACB0
+_080B0F10: .4byte sBattleSetupTrainerBOrdinaryBattleParams
 _080B0F14: .4byte Std_EventScript_StartTrainerApproachBattle
 	thumb_func_end BattleSetup_ConfigureTrainerBattle
 
