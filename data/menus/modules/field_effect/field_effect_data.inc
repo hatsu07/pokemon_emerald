@@ -526,7 +526,6 @@ gFieldEffectData_08536F70: @ 0x08536F70
 sSpriteTemplate_PokeballGlow:
 gFieldEffectData_08536FB0: @ 0x08536FB0
 	@ analyzed canonical ROM range 0x08536FB0-0x08536FC7
-sSpriteTemplate_08536FB0: @ 0x08536FB0
 	rodata_sprite_template 0xFFFF, 0x1007, 0x08536EC4, 0x08536FA4, 0x08536F20, gDummySpriteAffineAnimTable, SpriteCB_PokeballGlow
 	@ pret/pokeemerald-jp direct xref for 0x08536FC8: field_effect.s: CreatePokecenterMonitorSprite
 	.globl gFieldEffectData_08536FC8
@@ -534,7 +533,6 @@ sSpriteTemplate_08536FB0: @ 0x08536FB0
 sSpriteTemplate_PokecenterMonitor:
 gFieldEffectData_08536FC8: @ 0x08536FC8
 	@ analyzed canonical ROM range 0x08536FC8-0x08536FDF
-sSpriteTemplate_08536FC8: @ 0x08536FC8
 	rodata_sprite_template 0xFFFF, 0x1004, 0x08536ECC, 0x08536FA4, 0x08536F28, gDummySpriteAffineAnimTable, SpriteCB_PokecenterMonitor
 	@ pret/pokeemerald-jp direct xref for 0x08536FE0: field_effect.s: CreateHofMonitorSprite
 	.globl gFieldEffectData_08536FE0
@@ -542,7 +540,6 @@ sSpriteTemplate_08536FC8: @ 0x08536FC8
 sSpriteTemplate_HofMonitorBig:
 gFieldEffectData_08536FE0: @ 0x08536FE0
 	@ analyzed canonical ROM range 0x08536FE0-0x08536FF7
-sSpriteTemplate_08536FE0: @ 0x08536FE0
 	rodata_sprite_template 0xFFFF, 0x1010, 0x08536ECC, 0x08536FAC, 0x08536F38, gDummySpriteAffineAnimTable, SpriteCB_HallOfFameMonitor
 	@ pret/pokeemerald-jp direct xref for 0x08536FF8: field_effect.s: CreateHofMonitorSprite
 	.globl gFieldEffectData_08536FF8
@@ -550,7 +547,6 @@ sSpriteTemplate_08536FE0: @ 0x08536FE0
 sSpriteTemplate_HofMonitorSmall:
 gFieldEffectData_08536FF8: @ 0x08536FF8
 	@ analyzed canonical ROM range 0x08536FF8-0x0853700F
-sSpriteTemplate_08536FF8: @ 0x08536FF8
 	rodata_sprite_template 0xFFFF, 0x1010, 0x08536F18, 0x08536FAC, 0x08536F40, gDummySpriteAffineAnimTable, SpriteCB_HallOfFameMonitor
 .global sPokecenterHealEffectFuncs
 sPokecenterHealEffectFuncs:
@@ -721,7 +717,6 @@ sSurfFieldEffectFuncs:
 sFlyOutFieldEffectFuncs:
 gFieldEffectData_085371A0: @ 0x085371A0
 	@ confirmed contiguous ROM pointer table: 9 entries from this address
-sPointerTable_085371A0:
 	@ analyzed canonical ROM range 0x085371A0-0x085371F3
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
@@ -774,7 +769,6 @@ gFieldEffectData_08537218: @ 0x08537218
 sDestroyDeoxysRockEffectFuncs:
 gFieldEffectData_0853723C: @ 0x0853723C
 	@ confirmed contiguous ROM pointer table: 4 entries from this address
-sPointerTable_0853723C:
 	@ analyzed canonical ROM range 0x0853723C-0x08537297
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
