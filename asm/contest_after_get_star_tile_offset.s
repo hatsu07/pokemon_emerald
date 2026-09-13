@@ -1796,8 +1796,8 @@ _080DBA2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DBA58: .4byte gContestData_085609D8
-_080DBA5C: .4byte gContestData_085609D0
+_080DBA58: .4byte sSpriteSheet_SliderHeart
+_080DBA5C: .4byte sSliderHeartYPositions
 _080DBA60: .4byte gContestantTurnOrder
 _080DBA64: .4byte sSpriteTemplate_SliderHeart
 _080DBA68: .4byte gContestResources
@@ -2017,7 +2017,7 @@ _080DBBBC:
 	.align 2, 0
 _080DBBE4: .4byte gSprites
 _080DBBE8: .4byte gContestResources
-_080DBBEC: .4byte gContestData_085609D0
+_080DBBEC: .4byte sSliderHeartYPositions
 _080DBBF0: .4byte gContestantTurnOrder
 	thumb_func_end UpdateSliderHeartSpriteYPositions
 

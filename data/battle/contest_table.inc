@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085609D0: contest.s: CreateSliderHeartSprites, UpdateSliderHeartSpriteYPositions
-	.globl gContestData_085609D0
-gContestData_085609D0: @ 0x085609D0
+	.globl sSliderHeartYPositions
+sSliderHeartYPositions: @ 0x085609D0
 	@ analyzed canonical ROM range 0x085609D0-0x085609D3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
@@ -13,8 +13,8 @@ gContestData_085609D4: @ 0x085609D4
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x24, 0x4C, 0x74, 0x9C
 	@ pret/pokeemerald-jp direct xref for 0x085609D8: contest.s: CreateSliderHeartSprites
-	.globl gContestData_085609D8
-gContestData_085609D8: @ 0x085609D8
+	.globl sSpriteSheet_SliderHeart
+sSpriteSheet_SliderHeart: @ 0x085609D8
 	@ analyzed canonical ROM range 0x085609D8-0x08560A33
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x5C entries=46
