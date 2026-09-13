@@ -5553,7 +5553,7 @@ Summary_PrintNotEggInfo:
 _081C1FCC: .4byte sMonSummaryScreen
 _081C1FD0: .4byte 0x0000FFFF
 _081C1FD4: .4byte gStringVar1
-_081C1FD8: .4byte gPokemonSummaryScreenData_085C9411
+_081C1FD8: .4byte sPokemonSummaryNotEggInfoTextControl
 _081C1FDC: .4byte gStringVar2
 _081C1FE0:
 	movs r0, #0
@@ -5989,7 +5989,7 @@ _081C2390: .4byte gText_OTSlash
 _081C2394: .4byte gText_RentalPkmn
 _081C2398: .4byte gText_IDNumber2
 _081C239C: .4byte gText_MoveInterfaceType_Copy_BattleMessage
-_081C23A0: .4byte gPokemonSummaryScreenData_085CA388
+_081C23A0: .4byte sPokemonSummaryStatsPageLabelText
 _081C23A4: .4byte gBattleDebugStatTextJP_Attack_5CA36F
 _081C23A8: .4byte gBattleDebugStatTextJP_Defense_5CA374
 _081C23AC: .4byte gBattleDebugStatTextJP_SpAttack_5CA379
@@ -6790,8 +6790,8 @@ _081C2A3A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C2A40: .4byte gPokemonSummaryScreenData_085CA53B
-_081C2A44: .4byte gPokemonSummaryScreenData_085CA4F2
+_081C2A40: .4byte sPokemonSummaryTrainerMemoTextData
+_081C2A44: .4byte sPokemonSummaryTrainerMemoFormatData
 _081C2A48: .4byte gStringVar4
 	thumb_func_end BufferMonTrainerMemo
 
@@ -7713,7 +7713,7 @@ PrintExpPointsNextLevel:
 _081C3194: .4byte sMonSummaryScreen
 _081C3198: .4byte gPokemonSummaryScreenData_085ED134
 _081C319C: .4byte gStringVar1
-_081C31A0: .4byte gPokemonSummaryScreenData_085CA38B
+_081C31A0: .4byte sPokemonSummaryExpNextLevelText
 _081C31A4: .4byte gExperienceTables
 _081C31A8: .4byte gSpeciesInfo
 _081C31AC:

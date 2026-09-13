@@ -75,16 +75,16 @@ sMovesPPLayout: @ 0x085ED2E7
 	.byte 0x08, 0x98, 0xD3, 0x5E, 0x08, 0xA0, 0xD3, 0x5E, 0x08, 0xA8, 0xD3, 0x5E, 0x08
 .elseif .L__merged_file_select_9397b55bc785 == 2
 	@ pret/pokeemerald-jp direct xref for 0x085CA388: pokemon_summary_screen.s: PrintPageNamesAndStatsPageToWindows
-	.globl gPokemonSummaryScreenData_085CA388
-gPokemonSummaryScreenData_085CA388:
-	.globl gPokemonSummaryScreenData_085CA388
+	.globl sPokemonSummaryStatsPageLabelText
+sPokemonSummaryStatsPageLabelText:
+	.globl sPokemonSummaryStatsPageLabelText
 	@ analyzed canonical ROM range 0x085CA388-0x085CA38A
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0xC2, 0xCA, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085CA38B: pokemon_summary_screen.s: PrintExpPointsNextLevel
-	.globl gPokemonSummaryScreenData_085CA38B
-gPokemonSummaryScreenData_085CA38B: @ 0x085CA38B
+	.globl sPokemonSummaryExpNextLevelText
+sPokemonSummaryExpNextLevelText: @ 0x085CA38B
 	@ analyzed canonical ROM range 0x085CA38B-0x085CA38D
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3

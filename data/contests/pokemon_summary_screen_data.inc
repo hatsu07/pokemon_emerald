@@ -6,8 +6,8 @@ gText_Level: @ 0x085C940E
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0xF9, 0x05, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085C9411: pokemon_summary_screen.s: Summary_PrintNotEggInfo
-	.globl gPokemonSummaryScreenData_085C9411
-gPokemonSummaryScreenData_085C9411: @ 0x085C9411
+	.globl sPokemonSummaryNotEggInfoTextControl
+sPokemonSummaryNotEggInfoTextControl: @ 0x085C9411
 	@ analyzed canonical ROM range 0x085C9411-0x085C9419
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x9 bytes=9

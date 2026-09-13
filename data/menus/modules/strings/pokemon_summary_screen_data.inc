@@ -19,8 +19,8 @@ gText_EmptyString5: @ 0x085CA3D9
 
 .elseif .L__inc_fragment_select_baa2f2d89cbd == 2
 	@ pret/pokeemerald-jp direct xref for 0x085CA4F2: pokemon_summary_screen.s: BufferMonTrainerMemo
-	.globl gPokemonSummaryScreenData_085CA4F2
-gPokemonSummaryScreenData_085CA4F2: @ 0x085CA4F2
+	.globl sPokemonSummaryTrainerMemoFormatData
+sPokemonSummaryTrainerMemoFormatData: @ 0x085CA4F2
 	@ analyzed canonical ROM range 0x085CA4F2-0x085CA50D
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1C entries=14
@@ -48,8 +48,8 @@ gText_XNatureFatefulEncounter: @ 0x085CA512
 	.space 0x29 - (. - gText_XNatureFatefulEncounter)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085CA53B: pokemon_summary_screen.s: BufferMonTrainerMemo
-	.globl gPokemonSummaryScreenData_085CA53B
-gPokemonSummaryScreenData_085CA53B: @ 0x085CA53B
+	.globl sPokemonSummaryTrainerMemoTextData
+sPokemonSummaryTrainerMemoTextData: @ 0x085CA53B
 	@ analyzed canonical ROM range 0x085CA53B-0x085CA562
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x28 bytes=40

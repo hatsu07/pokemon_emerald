@@ -471,7 +471,7 @@ sSpriteTemplate_StatusIcons: @ 0x085E18C0
 	@ Resolved pointer table; original ROM range 0x5E18D8..0x5E18F7.
 	.4byte DMA_SRC_FIXED
 	.4byte SECRET_BASE_METATILE_POWDER_SNOW_MAT_1
-	.4byte gPokemonSummaryScreenData_085CA388
+	.4byte sPokemonSummaryStatsPageLabelText
 	.4byte gBattleDebugStatTextJP_Attack_5CA36F
 	.4byte gBattleDebugStatTextJP_Defense_5CA374
 	.4byte gBattleDebugStatTextJP_SpAttack_5CA379
