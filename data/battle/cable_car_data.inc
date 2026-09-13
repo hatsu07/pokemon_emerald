@@ -89,32 +89,34 @@ sCableCarSpriteTemplate_Cable: @ 0x085AC9D4
 	@ analyzed canonical ROM range 0x085AC9D4-0x085AC9EB
 	rodata_sprite_template 0x0003, 0x0001, sCableCarOam_Cable, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_Cable
 	@ pret/pokeemerald-jp direct xref for 0x085AC9EC: cable_car.s: LoadCableCarSprites
-	.globl gCableCarData_085AC9EC
-gCableCarData_085AC9EC: @ 0x085AC9EC
+	.globl sCableCarPlayerGraphicsIds
+sCableCarPlayerGraphicsIds: @ 0x085AC9EC
 	@ analyzed canonical ROM range 0x085AC9EC-0x085AC9ED
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x64, 0x69
 	@ pret/pokeemerald-jp direct xref for 0x085AC9EE: cable_car.s: LoadCableCarSprites
-	.globl gCableCarData_085AC9EE
-gCableCarData_085AC9EE: @ 0x085AC9EE
+	.globl sCableCarHikerGraphicsIds
+sCableCarHikerGraphicsIds: @ 0x085AC9EE
 	@ analyzed canonical ROM range 0x085AC9EE-0x085AC9F1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x37, 0x1F, 0x20, 0x62
 	@ pret/pokeemerald-jp direct xref for 0x085AC9F2: cable_car.s: LoadCableCarSprites
-	.globl gCableCarData_085AC9F2
-gCableCarData_085AC9F2: @ 0x085AC9F2
+	.globl sCableCarHikerCoords
+sCableCarHikerCoords: @ 0x085AC9F2
 	@ analyzed canonical ROM range 0x085AC9F2-0x085AC9F9
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0000, 0x0050, 0x00F0, 0x0092
 	@ pret/pokeemerald-jp direct xref for 0x085AC9FA: cable_car.s: LoadCableCarSprites
-	.globl gCableCarData_085AC9FA
-gCableCarData_085AC9FA: @ 0x085AC9FA
+	.globl sCableCarHikerMovementDelayTable
+sCableCarHikerMovementDelayTable: @ 0x085AC9FA
 	@ analyzed canonical ROM range 0x085AC9FA-0x085AC9FF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x00, 0x3C, 0x78, 0xAA, 0x00, 0x00
+.globl sCableCarHikerCallbacks
+sCableCarHikerCallbacks: @ 0x085ACA00
 	.4byte SpriteCB_HikerGoingUp
 	.4byte SpriteCB_HikerGoingDown
