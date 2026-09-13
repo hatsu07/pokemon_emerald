@@ -4940,7 +4940,7 @@ ShowKeyboardSwapMenu:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020128: .4byte gUnionRoomChatData_082C5858
+_08020128: .4byte sKeyboardPageTitleTexts
 	thumb_func_end ShowKeyboardSwapMenu
 
 	thumb_func_start HideKeyboardSwapMenu
@@ -5663,7 +5663,7 @@ SetRegisteredTextPalette:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080206F0: .4byte gUnionRoomChatData_082C588A
+_080206F0: .4byte sUnionRoomChatInterfacePal + 2
 _080206F4: .4byte 0x1010000
 	thumb_func_end SetRegisteredTextPalette
 

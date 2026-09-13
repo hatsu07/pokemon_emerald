@@ -249,21 +249,21 @@ gUnionRoomChatData_082C57D4: @ 0x082C57D4
 	@ entry=10 addr=0x082C584C text=0x085CC749
 	union_room_chat_message_window gText_IfLeaderLeavesChatEnds, 2, 0, 0, 1, 2, 0, 1
 	.purgem union_room_chat_message_window
-	.globl gUnionRoomChatData_082C5858
-gUnionRoomChatData_082C5858: @ 0x082C5858
-	@ analyzed canonical ROM range 0x082C5858-0x082C5889
+	.globl sKeyboardPageTitleTexts
+sKeyboardPageTitleTexts: @ 0x082C5858
+	@ exact MenuAction[6] range 0x082C5858-0x082C5887
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5858 size=0x18
 	.byte 0x10, 0xC6, 0x5C, 0x08, 0x00, 0x00, 0x00, 0x00, 0x15, 0xC6, 0x5C, 0x08, 0x00, 0x00, 0x00, 0x00
 	.byte 0x1A, 0xC6, 0x5C, 0x08, 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5870 size=0x4 source=v54_multi_pointer
 	.4byte sText_PageSwapSymbols
-	@ ANALYSIS: ZERO_BYTES size=0x4 addr=0x082C5874 parent=gUnionRoomChatData_082C5858 offset=0x1C
+	@ ANALYSIS: ZERO_BYTES size=0x4 addr=0x082C5874 parent=sKeyboardPageTitleTexts offset=0x1C
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5874 size=0x4
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5878 size=0x4 source=v54_multi_pointer
 	.4byte gText_Registry
-	@ ANALYSIS: ZERO_BYTES size=0x4 addr=0x082C587C parent=gUnionRoomChatData_082C5858 offset=0x24
+	@ ANALYSIS: ZERO_BYTES size=0x4 addr=0x082C587C parent=sKeyboardPageTitleTexts offset=0x24
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C587C size=0x4
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5880 size=0x4 source=v54_multi_pointer
@@ -271,13 +271,11 @@ gUnionRoomChatData_082C5858: @ 0x082C5858
 	@ ANALYSIS: UNION_ROOM_CHAT_MENU_ACTION_CALLBACK_NULL size=0x4 addr=0x082C5884 entry=5
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5884 size=0x6
 	.4byte 0 @ MenuAction callback union
+	.globl sUnionRoomChatInterfacePal
+sUnionRoomChatInterfacePal: @ 0x082C5888
+	@ 16-color interface sprite palette; SetRegisteredTextPalette references +2.
 	.2byte 0x3313
-	@ pret/pokeemerald-jp direct xref for 0x082C588A: union_room_chat.s: SetRegisteredTextPalette
-	.globl gUnionRoomChatData_082C588A
-gUnionRoomChatData_082C588A: @ 0x082C588A
-	@ analyzed canonical ROM range 0x082C588A-0x082C5D4B
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: 5 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
+	@ sUnionRoomChatInterfacePal + 0x2 @ 0x082C588A; remaining 15 colors follow.
 	.byte 0xDF, 0x18, 0xD3, 0x18, 0x86, 0x7D, 0x00, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x9C, 0x7F, 0x5A, 0x7F, 0xB5, 0x56, 0xCE, 0x39, 0xFF, 0x7F, 0x08, 0x21
 	.globl sKeyboardCursorTiles
