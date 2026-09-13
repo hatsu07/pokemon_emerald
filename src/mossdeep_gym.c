@@ -34,6 +34,8 @@ void InitMossdeepGymTiles(u8 mode)
     GYM_STATE->mode = mode;
 }
 
+extern u8 gObjectEvents[];
+
 void FinishMossdeepGymTiles(void)
 {
     u8 eventObjectId;
@@ -46,7 +48,7 @@ void FinishMossdeepGymTiles(void)
 
     eventObjectId = GetEventObjectIdByLocalIdAndMap(0xFF, 0, 0);
     ObjectEventClearHeldMovementIfFinished(
-        (void *)(0x02036FF0 + eventObjectId * 36));
+        (void *)(gObjectEvents + eventObjectId * 36));
     ScriptMovement_UnfreezeObjectEvents();
 }
 #endif /* MOSSDEEP_GYM */
