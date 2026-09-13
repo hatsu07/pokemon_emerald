@@ -800,8 +800,8 @@ _081C73F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7444: .4byte gPokenavMainMenuData_085F1410
-_081C7448: .4byte gPokenavMainMenuData_085F1418
+_081C7444: .4byte sPokenavSpinningPokenavSpriteSheet
+_081C7448: .4byte sPokenavSpinningNavgearPalettes
 _081C744C: .4byte gSpinningPokenavSpriteTemplate
 _081C7450: .4byte gSprites
 	thumb_func_end InitPokenavMainMenuResources
@@ -979,7 +979,7 @@ _081C7510:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C75A4: .4byte gPokenavMainMenuData_085F1428
+_081C75A4: .4byte sPokenavMenuLeftHeaderSpriteSheet
 _081C75A8: .4byte gSprites
 _081C75AC: .4byte gPokenavMainMenuData_085F14F0
 _081C75B0: .4byte gPokenavSubmenuLeftHeaderSpriteTemplate
@@ -1113,7 +1113,7 @@ _081C76A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C76B4: .4byte gPokenavMainMenuData_085F1430
+_081C76B4: .4byte sPokenavMenuLeftHeaderSpriteSheets
 _081C76B8: .4byte gPokenavLeftHeader_Pal
 _081C76BC: .4byte gDecompressionBuffer
 _081C76C0: .4byte OBJ_VRAM0
@@ -1173,7 +1173,7 @@ _081C7732:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C7738: .4byte gPokenavMainMenuData_085F1460
+_081C7738: .4byte sPokenavSubMenuLeftHeaderSpriteSheets
 _081C773C: .4byte gPokenavLeftHeader_Pal
 _081C7740: .4byte gDecompressionBuffer + 0x1000
 _081C7744: .4byte OBJ_VRAM0 + 0x800
