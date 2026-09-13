@@ -4808,7 +4808,7 @@ _08026BD8:
 	.align 2, 0
 _08026BF0: .4byte sDodrioGame
 _08026BF4: .4byte sDodrioBerryPickingNeighborMap
-_08026BF8: .4byte gDodrioBerryPickingData_082C7F0B
+_08026BF8: .4byte sDodrioBerryPickingUnsharedColumns
 _08026BFC:
 	ldr r0, [r4]
 	adds r0, #0x90

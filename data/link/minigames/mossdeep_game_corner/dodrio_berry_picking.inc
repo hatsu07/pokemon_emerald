@@ -59,8 +59,8 @@ sDodrioBerryPickingPlayerIdAtColumn: @ 0x082C7ED4
 	.byte 0x09, 0x09, 0x03, 0x03, 0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x09, 0x03, 0x03, 0x04, 0x04
 	.byte 0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x082C7F0B: dodrio_berry_picking.s: GetNewBerryId
-	.globl gDodrioBerryPickingData_082C7F0B
-gDodrioBerryPickingData_082C7F0B: @ 0x082C7F0B
+	.globl sDodrioBerryPickingUnsharedColumns
+sDodrioBerryPickingUnsharedColumns: @ 0x082C7F0B
 	@ analyzed canonical ROM range 0x082C7F0B-0x082CB313
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 9 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
