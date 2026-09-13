@@ -817,7 +817,7 @@ _081BE920: .4byte sMirageTowerTilemapBuffer
 	bl LoadBgTiles
 	b _081BE974
 	.align 2, 0
-_081BE944: .4byte gMirageTowerData_085E7430
+_081BE944: .4byte sMirageTower_Gfx
 _081BE948: .4byte sMirageTowerGfxBuffer
 .LInitMirageTowerShake_Case3:
 	ldr r0, _081BE988
@@ -849,7 +849,7 @@ _081BE974:
 	b _081BE9DC
 	.align 2, 0
 _081BE988: .4byte sMirageTowerTilemapBuffer
-_081BE98C: .4byte gMirageTowerData_085E7D50
+_081BE98C: .4byte sMirageTowerTilemap
 _081BE990: .4byte gTasks
 .LInitMirageTowerShake_Case4:
 	movs r0, #0
@@ -1321,7 +1321,7 @@ _081BED5A:
 	b _081BEEC4
 	.align 2, 0
 _081BED70: .4byte sMirageTowerFossilFall
-_081BED74: .4byte gMirageTowerData_085E7E00
+_081BED74: .4byte sFossil_Gfx
 .LDoFossilFallAndSink_Case2:
 	ldr r0, _081BED88
 	ldr r0, [r0]
