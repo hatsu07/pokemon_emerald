@@ -1739,7 +1739,7 @@ _0812125E:
 	bl StorytellerRecordNewStat
 	b _081212AA
 	.align 2, 0
-_0812128C: .4byte 0x0857AEAC
+_0812128C: .4byte gMauvilleOldManData_0857AE9C + 0x10
 _08121290: .4byte sStorytellerStories
 _08121294: .4byte sStorytellerPtr
 _08121298: .4byte 0x03001178
