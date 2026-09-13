@@ -197,8 +197,8 @@ sMirageTowerCrumbles_Palette: @ 0x085E7F00
 	.byte 0xE0, 0x61, 0xDD, 0x7F, 0x9B, 0x77, 0x37, 0x73, 0x93, 0x5E, 0x31, 0x4E, 0x8C, 0x3D, 0x28, 0x35
 	.byte 0x98, 0x31, 0x15, 0x35, 0x00, 0x00, 0x58, 0x02, 0x5E, 0x0F, 0x00, 0x00, 0xFF, 0x7F, 0xA9, 0x45
 	@ pret/pokeemerald-jp direct xref for 0x085E7F20: mirage_tower.s: CreateCeilingCrumbleSprites, MoveCeilingCrumbleSprite
-	.globl gMirageTowerData_085E7F20
-gMirageTowerData_085E7F20: @ 0x085E7F20
+	.globl sCeilingCrumblePositions
+sCeilingCrumblePositions: @ 0x085E7F20
 	@ analyzed canonical ROM range 0x085E7F20-0x085E7F4F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x30 bytes=48
@@ -206,15 +206,16 @@ gMirageTowerData_085E7F20: @ 0x085E7F20
 	.byte 0x4B, 0x00, 0x0A, 0x00, 0x0F, 0x00, 0x5A, 0x00, 0x07, 0x00, 0x08, 0x00, 0x41, 0x00, 0xEE, 0xFF
 	.byte 0x05, 0x00, 0x4B, 0x00, 0x16, 0x00, 0xF6, 0xFF, 0x37, 0x00, 0xE8, 0xFF, 0xFC, 0xFF, 0x41, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085E7F50: mirage_tower.s: DoMirageTowerCeilingCrumble
-	.globl gMirageTowerData_085E7F50
-gMirageTowerData_085E7F50: @ 0x085E7F50
+	.globl sCeilingCrumbleSpriteSheets
+sCeilingCrumbleSpriteSheets: @ 0x085E7F50
 	@ analyzed canonical ROM range 0x085E7F50-0x085E7F5F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
-	.2byte 0x7E80, 0x085E, 0x0080, 0x0FA0, 0x0000, 0x0000, 0x0000, 0x0000
+	.4byte sMirageTowerCrumbles_Gfx
+	.2byte 0x0080, 0x0FA0, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085E7F60: mirage_tower.s: SetInvisibleMirageTowerMetatiles
-	.globl gMirageTowerData_085E7F60
-gMirageTowerData_085E7F60: @ 0x085E7F60
+	.globl sInvisibleMirageTowerMetatiles
+sInvisibleMirageTowerMetatiles: @ 0x085E7F60
 	@ analyzed canonical ROM range 0x085E7F60-0x085E7FBB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x5C entries=46
@@ -222,13 +223,18 @@ gMirageTowerData_085E7F60: @ 0x085E7F60
 	.2byte 0x3613, 0x0251, 0x3614, 0x0251, 0x3712, 0x0251, 0x3713, 0x0251
 	.2byte 0x3714, 0x0251, 0x3812, 0x0251, 0x3813, 0x0251, 0x3814, 0x0251
 	.2byte 0x3912, 0x0259, 0x3913, 0x0259, 0x3914, 0x0259, 0x3A12, 0x0121
-	.2byte 0x3A13, 0x0121, 0x3A14, 0x0121, 0x0000, 0x0001, 0xFFFF, 0x0000
-	.2byte 0x0000, 0x4000, 0x3000, 0x0000, 0x7FA8, 0x085E
+	.2byte 0x3A13, 0x0121, 0x3A14, 0x0121
+sAnim_FallingFossil: @ 0x085E7FA8
+	.2byte 0x0000, 0x0001, 0xFFFF, 0x0000
+sOamData_FallingFossil: @ 0x085E7FB0
+	.2byte 0x0000, 0x4000, 0x3000, 0x0000
+sAnims_FallingFossil: @ 0x085E7FB8
+	.4byte sAnim_FallingFossil
 	@ pret/pokeemerald-jp direct xref for 0x085E7FBC: mirage_tower.s: DoFossilFallAndSink
-	.globl gMirageTowerData_085E7FBC
-gMirageTowerData_085E7FBC: @ 0x085E7FBC
+	.globl sSpriteTemplate_FallingFossil
+sSpriteTemplate_FallingFossil: @ 0x085E7FBC
 	@ analyzed canonical ROM range 0x085E7FBC-0x085E7FD3
-	rodata_sprite_template 0xFFFF, 0xFFFF, 0x085E7FB0, 0x085E7FB8, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0xFFFF, 0xFFFF, sOamData_FallingFossil, sAnims_FallingFossil, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085E7FD4: mirage_tower.s: TryStartMirageTowerPulseBlendEffect
 	.globl gMirageTowerData_085E7FD4
 gMirageTowerData_085E7FD4: @ 0x085E7FD4

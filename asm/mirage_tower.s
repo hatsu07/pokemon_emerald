@@ -431,7 +431,7 @@ DoMirageTowerCeilingCrumble:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE654: .4byte gMirageTowerData_085E7F50
+_081BE654: .4byte sCeilingCrumbleSpriteSheets
 _081BE658: .4byte WaitCeilingCrumble
 	thumb_func_end DoMirageTowerCeilingCrumble
 
@@ -575,7 +575,7 @@ _081BE714:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE764: .4byte gMirageTowerData_085E7F20
+_081BE764: .4byte sCeilingCrumblePositions
 _081BE768: .4byte gSprites
 _081BE76C: .4byte gMirageTowerData_085E801C
 _081BE770: .4byte gMirageTowerData_085E7FF0
@@ -619,7 +619,7 @@ _081BE7B6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE7BC: .4byte gMirageTowerData_085E7F20
+_081BE7BC: .4byte sCeilingCrumblePositions
 	thumb_func_end MoveCeilingCrumbleSprite
 
 	thumb_func_start SetInvisibleMirageTowerMetatiles
@@ -646,7 +646,7 @@ _081BE7C6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BE7EC: .4byte gMirageTowerData_085E7F60
+_081BE7EC: .4byte sInvisibleMirageTowerMetatiles
 	thumb_func_end SetInvisibleMirageTowerMetatiles
 
 	thumb_func_start StartMirageTowerDisintegration
@@ -1393,7 +1393,7 @@ _081BEDE8:
 	bls _081BEDE8
 	b _081BEEC4
 	.align 2, 0
-_081BEE00: .4byte gMirageTowerData_085E7FBC
+_081BEE00: .4byte sSpriteTemplate_FallingFossil
 _081BEE04: .4byte sMirageTowerFossilFall
 _081BEE08: .4byte gSprites
 .LDoFossilFallAndSink_Case5:
