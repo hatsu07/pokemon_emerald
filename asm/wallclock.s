@@ -392,11 +392,11 @@ _08134B64: .4byte gWallClockStart_Tilemap
 _08134B68: .4byte VRAM + 0x3800
 _08134B6C: .4byte Task_ViewClock1
 _08134B70: .4byte gTasks
-_08134B74: .4byte gWallclockData_08591C9C
+_08134B74: .4byte sWallClockMinuteHandSpriteTemplate
 _08134B78: .4byte gSprites
-_08134B7C: .4byte gWallclockData_08591CB4
-_08134B80: .4byte gWallclockData_08591CEC
-_08134B84: .4byte gWallclockData_08591D04
+_08134B7C: .4byte sWallClockHourHandSpriteTemplate
+_08134B80: .4byte sWallClockAMIndicatorSpriteTemplate
+_08134B84: .4byte sWallClockPMIndicatorSpriteTemplate
 _08134B88: .4byte gText_WallClockConfirm
 	thumb_func_end CB2_StartWallClock
 
@@ -550,11 +550,11 @@ _08134BEC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08134CD0: .4byte gWallclockData_08591C9C
+_08134CD0: .4byte sWallClockMinuteHandSpriteTemplate
 _08134CD4: .4byte gSprites
-_08134CD8: .4byte gWallclockData_08591CB4
-_08134CDC: .4byte gWallclockData_08591CEC
-_08134CE0: .4byte gWallclockData_08591D04
+_08134CD8: .4byte sWallClockHourHandSpriteTemplate
+_08134CDC: .4byte sWallClockAMIndicatorSpriteTemplate
+_08134CE0: .4byte sWallClockPMIndicatorSpriteTemplate
 _08134CE4: .4byte gText_Cancel4
 	thumb_func_end CB2_ViewWallClock
 
