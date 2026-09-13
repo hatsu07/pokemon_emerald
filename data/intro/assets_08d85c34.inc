@@ -21,8 +21,8 @@ gIntroGameFreakTextFade_Pal: @ 0x08D85C34
 gIntroCreditsRiderPalette: @ 0x08D85C94
 	.incbin "build/graphics/intro_credits/intro_rider_palette.gbapal"
 	@ pret/pokeemerald-jp direct xref for 0x08D85CB4: intro.s: SpriteCB_IntroRayquazaLightning, Task_IntroGroudonScene, Task_IntroKyogreScene, Task_IntroLoadGroudonScene
-	.globl gIntroData_08D85CB4
-gIntroData_08D85CB4: @ 0x08D85CB4
+	.globl gIntro3Bg_Pal
+gIntro3Bg_Pal: @ 0x08D85CB4
 	@ analyzed canonical ROM range 0x08D85CB4-0x08D85E35
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x182 bytes=386
@@ -52,31 +52,22 @@ gIntroData_08D85CB4: @ 0x08D85CB4
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D85E36: intro.s: Task_IntroRayquazaGlowScene_1
-	.globl gIntroData_08D85E36
-gIntroData_08D85E36: @ 0x08D85E36
 	@ analyzed canonical ROM range 0x08D85E36-0x08D85E3F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x2949, 0x252B, 0x210D, 0x1D0F, 0x18F1
 	@ pret/pokeemerald-jp direct xref for 0x08D85E40: intro.s: Task_IntroRayquazaGlowScene_1
-	.globl gIntroData_08D85E40
-gIntroData_08D85E40: @ 0x08D85E40
 	@ analyzed canonical ROM range 0x08D85E40-0x08D85E55
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x16 entries=11
 	.2byte 0x18F4, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08D85E56: intro.s: Task_IntroRayquazaGlowScene_1
-	.globl gIntroData_08D85E56
-gIntroData_08D85E56: @ 0x08D85E56
 	@ analyzed canonical ROM range 0x08D85E56-0x08D85E5F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x2949, 0x2DCD, 0x3251, 0x36D6, 0x3B5A
 	@ pret/pokeemerald-jp direct xref for 0x08D85E60: intro.s: Task_IntroRayquazaGlowScene_1
-	.globl gIntroData_08D85E60
-gIntroData_08D85E60:
-	.globl gIntroData_08D85E60
 	@ analyzed canonical ROM range 0x08D85E60-0x08D85F13
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xB4 bytes=180
