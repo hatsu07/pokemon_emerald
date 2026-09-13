@@ -75,7 +75,7 @@ extern struct PlayerAvatar gPlayerAvatar;
 extern u8 gPaletteFade[];
 extern MainCallback gFieldCallback;
 extern s16 gSpriteCoordOffsetY;
-extern const u8 gFieldEffectData_08537128[8];
+extern const u8 sFieldEffectSpinDirections[8];
 extern TeleportWarpFunc const sTeleportWarpOutFieldEffectFuncs[4];
 extern TeleportWarpFunc const sTeleportWarpInFieldEffectFuncs[3];
 extern u8 CreateTask(TaskFunc,u8);
@@ -131,7 +131,7 @@ void TeleportWarpOutFieldEffect_SpinGround(struct Task *task)
 {
     u8 spinDirections[5];
     struct ObjectEvent *objectEvent;
-    memcpy(spinDirections, gFieldEffectData_08537128, 5);
+    memcpy(spinDirections, sFieldEffectSpinDirections, 5);
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (task->data[1] == 0 || (--task->data[1]) == 0)
     {
@@ -154,7 +154,7 @@ void TeleportWarpOutFieldEffect_SpinExit(struct Task *task)
     u8 spinDirections[5];
     struct ObjectEvent *objectEvent;
     struct Sprite *sprite;
-    memcpy(spinDirections, gFieldEffectData_08537128, 5);
+    memcpy(spinDirections, sFieldEffectSpinDirections, 5);
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     sprite = &gSprites[gPlayerAvatar.spriteId];
     if ((--task->data[1]) <= 0)
@@ -237,7 +237,7 @@ void TeleportWarpInFieldEffect_SpinEnter(struct Task *task)
     u8 spinDirections[5];
     struct ObjectEvent *objectEvent;
     struct Sprite *sprite;
-    memcpy(spinDirections, gFieldEffectData_08537128, 5);
+    memcpy(spinDirections, sFieldEffectSpinDirections, 5);
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     sprite = &gSprites[gPlayerAvatar.spriteId];
     if ((sprite->y2 += task->data[1]) >= -8)
@@ -275,7 +275,7 @@ void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
 {
     u8 spinDirections[5];
     struct ObjectEvent *objectEvent;
-    memcpy(spinDirections, gFieldEffectData_08537128, 5);
+    memcpy(spinDirections, sFieldEffectSpinDirections, 5);
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if ((--task->data[1]) == 0)
     {

@@ -37,7 +37,7 @@ extern struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT];
 extern struct PlayerAvatar gPlayerAvatar;
 extern u8 gPaletteFade[];
 extern MainCallback gFieldCallback;
-extern const u8 gFieldEffectData_08537128[8];
+extern const u8 sFieldEffectSpinDirections[8];
 extern EscapeRopeFunc const sEscapeRopeWarpOutEffectFuncs[2];
 extern EscapeRopeFunc const sEscapeRopeWarpInEffectFuncs[2];
 extern void ScriptContext2_Enable(void);
@@ -97,7 +97,7 @@ void EscapeRopeWarpOutEffect_Spin(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
     u8 spinDirections[5];
-    memcpy(spinDirections, gFieldEffectData_08537128, 5);
+    memcpy(spinDirections, sFieldEffectSpinDirections, 5);
     if (task->tTimer != 0 && (--task->tTimer) == 0)
     {
         TryFadeOutOldMapMusic();
@@ -154,7 +154,7 @@ void EscapeRopeWarpInEffect_Spin(struct Task *task)
 {
     u8 spinDirections[5];
     struct ObjectEvent *objectEvent;
-    memcpy(spinDirections, gFieldEffectData_08537128, 5);
+    memcpy(spinDirections, sFieldEffectSpinDirections, 5);
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (task->tSpinDelay == 0 || (--task->tSpinDelay) == 0)
     {

@@ -631,8 +631,8 @@ sEscapeRopeWarpOutEffectFuncs:
 	.4byte EscapeRopeWarpOutEffect_Init
 	.4byte EscapeRopeWarpOutEffect_Spin
 	@ pret/pokeemerald-jp direct xref for 0x08537128: field_effect.s: EscapeRopeFieldEffect_Step1, TeleportFieldEffectTask2, TeleportFieldEffectTask3, EscapeRopeWarpInEffect_Spin, TeleportWarpInFieldEffect_SpinEnter (+1 more)
-	.globl gFieldEffectData_08537128
-gFieldEffectData_08537128: @ 0x08537128
+	.globl sFieldEffectSpinDirections
+sFieldEffectSpinDirections: @ 0x08537128
 	@ analyzed canonical ROM range 0x08537128-0x0853712F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
@@ -678,10 +678,8 @@ sSurfFieldEffectFuncs:
 	.4byte SurfFieldEffect_JumpOnSurfBlob
 	.4byte SurfFieldEffect_End
 	@ pret/pokeemerald-jp direct xref for 0x085371A0: field_effect.s: Task_FlyOut
-	.globl gFieldEffectData_085371A0
 .global sFlyOutFieldEffectFuncs
 sFlyOutFieldEffectFuncs:
-gFieldEffectData_085371A0: @ 0x085371A0
 	@ confirmed contiguous ROM pointer table: 9 entries from this address
 	@ analyzed canonical ROM range 0x085371A0-0x085371F3
 	@ semantic recovery: rodata; byte-verified against linked ROM
@@ -700,10 +698,8 @@ gFieldEffectData_085371A0: @ 0x085371A0
 	.byte 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x40, 0x00, 0x00, 0x00
 	.byte 0xF6, 0xFF, 0xF6, 0xFF, 0x00, 0x16, 0x00, 0x00, 0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085371F4: field_effect.s: SpriteCB_FlyBirdLeaveBall, SpriteCB_FlyBirdReturnToBall
-	.globl gFieldEffectData_085371F4
 .global sAffineAnims_FlyBird
 sAffineAnims_FlyBird:
-gFieldEffectData_085371F4: @ 0x085371F4
 	@ analyzed canonical ROM range 0x085371F4-0x085371FB
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
@@ -719,10 +715,8 @@ sFlyInFieldEffectFuncs:
 	.4byte FlyInFieldEffect_WaitBirdReturn
 	.4byte FlyInFieldEffect_End
 	@ pret/pokeemerald-jp direct xref for 0x08537218: field_effect.s: FlyInFieldEffect_JumpOffBird
-	.globl gFieldEffectData_08537218
 .global sFlyInJumpYOffsets
 sFlyInJumpYOffsets:
-gFieldEffectData_08537218: @ 0x08537218
 	@ analyzed canonical ROM range 0x08537218-0x0853723B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x24 bytes=36
