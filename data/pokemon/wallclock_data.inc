@@ -1,28 +1,28 @@
 	@ pret/pokeemerald-jp direct xref for 0x08591C20: wallclock.s: LoadWallClockGraphics
-	.globl gWallclockData_08591C20
-gWallclockData_08591C20: @ 0x08591C20
+	.globl sWallClockTextPrompt_Pal
+sWallClockTextPrompt_Pal: @ 0x08591C20
 	@ analyzed canonical ROM range 0x08591C20-0x08591C27
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x00, 0x00, 0xC9, 0x5E, 0xFF, 0x7F, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08591C28: wallclock.s: LoadWallClockGraphics
-	.globl gWallclockData_08591C28
-gWallclockData_08591C28: @ 0x08591C28
+	.globl sWallClockWindowTemplates
+sWallClockWindowTemplates: @ 0x08591C28
 	@ analyzed canonical ROM range 0x08591C28-0x08591C3F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0300, 0x1811, 0x0E02, 0x0200, 0x1802, 0x0410, 0x0C02, 0x0230
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08591C40: wallclock.s: Task_SetClock3
-	.globl gWallclockData_08591C40
-gWallclockData_08591C40: @ 0x08591C40
+	.globl sWallClockConfirmYesNoWindowTemplate
+sWallClockConfirmYesNoWindowTemplate: @ 0x08591C40
 	@ analyzed canonical ROM range 0x08591C40-0x08591C47
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1800, 0x0509, 0x0E04, 0x0238
 	@ pret/pokeemerald-jp direct xref for 0x08591C48: wallclock.s: LoadWallClockGraphics
-	.globl gWallclockData_08591C48
-gWallclockData_08591C48: @ 0x08591C48
+	.globl sWallClockBgTemplates
+sWallClockBgTemplates: @ 0x08591C48
 	@ analyzed canonical ROM range 0x08591C48-0x08591C53
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6

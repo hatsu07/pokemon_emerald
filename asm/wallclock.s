@@ -197,9 +197,9 @@ _0813494E:
 	bx r0
 	.align 2, 0
 _081349BC: .4byte gWallClockFemale_Pal
-_081349C0: .4byte gWallclockData_08591C20
-_081349C4: .4byte gWallclockData_08591C48
-_081349C8: .4byte gWallclockData_08591C28
+_081349C0: .4byte sWallClockTextPrompt_Pal
+_081349C4: .4byte sWallClockBgTemplates
+_081349C8: .4byte sWallClockWindowTemplates
 _081349CC: .4byte gWallclockData_08591C54
 _081349D0: .4byte gWallclockData_08591C64
 	thumb_func_end LoadWallClockGraphics
@@ -759,7 +759,7 @@ Task_SetClock3:
 	bx r0
 	.align 2, 0
 _08134E74: .4byte gText_IsThisTheCorrectTime
-_08134E78: .4byte gWallclockData_08591C40
+_08134E78: .4byte sWallClockConfirmYesNoWindowTemplate
 _08134E7C: .4byte gTasks
 _08134E80: .4byte Task_SetClock4
 	thumb_func_end Task_SetClock3
