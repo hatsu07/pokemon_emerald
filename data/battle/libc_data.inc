@@ -79,8 +79,8 @@ sLibcDtoaZeroText: @ 0x0890F1E8
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x30, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0890F1EC: libc.s: _localeconv_r
-	.globl gLibcData_0890F1EC
-gLibcData_0890F1EC: @ 0x0890F1EC
+	.globl sLibcCLocaleConv
+sLibcCLocaleConv: @ 0x0890F1EC
 	@ confirmed contiguous ROM pointer table: 10 entries from this address
 	@ analyzed canonical ROM range 0x0890F1EC-0x0890F21B
 	@ pointer/nullable table
@@ -105,8 +105,8 @@ gLibcLocaleDecimalPoint: @ 0x0890F220
 	@ newlib C locale decimal point "." plus padding.
 	.byte 0x2E, 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0890F224: libc.s: _setlocale_r
-	.globl gLibcData_0890F224
-gLibcData_0890F224: @ 0x0890F224
+	.globl sLibcCLocaleName
+sLibcCLocaleName: @ 0x0890F224
 	@ analyzed canonical ROM range 0x0890F224-0x0890F227
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4

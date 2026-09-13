@@ -5433,7 +5433,7 @@ _setlocale_r:
 	movs r0, #0
 	b _0829A61A
 	.align 2, 0
-_0829A60C: .4byte gLibcData_0890F224
+_0829A60C: .4byte sLibcCLocaleName
 _0829A610: .4byte gLibcLocaleEmptyString
 _0829A614:
 	str r6, [r5, #0x30]
@@ -5443,7 +5443,7 @@ _0829A618:
 _0829A61A:
 	pop {r4, r5, r6, pc}
 	.align 2, 0
-_0829A61C: .4byte gLibcData_0890F224
+_0829A61C: .4byte sLibcCLocaleName
 	thumb_func_end _setlocale_r
 
 	thumb_func_start _localeconv_r
@@ -5451,7 +5451,7 @@ _localeconv_r:
 	ldr r0, _0829A624
 	bx lr
 	.align 2, 0
-_0829A624: .4byte gLibcData_0890F1EC
+_0829A624: .4byte sLibcCLocaleConv
 	thumb_func_end _localeconv_r
 
 	thumb_func_start setlocale
