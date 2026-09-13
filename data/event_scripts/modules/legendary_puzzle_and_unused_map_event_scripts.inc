@@ -16,42 +16,42 @@ IslandCave_EventScript_OpenRegiEntrance: @ 0x0821B7F4
 	end
 	lockall
 	checkflag 0x0003
-	call_if 0x01, EventScriptData_JP_0821B88A
+	call_if 0x01, IslandCave_EventScript_ResetRegiPuzzleVars
 	checkflag 0x08B1
-	goto_if 0x01, EventScriptData_JP_0821B858
+	goto_if 0x01, IslandCave_EventScript_ShowBigHoleInWall
 	braillemessage BrailleMessage_26377A
 	setflag 0x0002
 	.byte 0x25 @ special 0x01EF; no matching SPECIAL_* constant
 	.2byte 0x01EF
-	goto EventScriptData_JP_0821B886
+	goto IslandCave_EventScript_CloseBrailleMessage
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x0821B857
 	end
-	.globl EventScriptData_JP_0821B858
-EventScriptData_JP_0821B858:
+	.globl IslandCave_EventScript_ShowBigHoleInWall
+IslandCave_EventScript_ShowBigHoleInWall:
 	loadword 0x00, gText_BigHoleInTheWall
 	callstd 0x04
 	releaseall
 	end
 	lockall
 	checkflag 0x0003
-	call_if 0x01, EventScriptData_JP_0821B88A
+	call_if 0x01, IslandCave_EventScript_ResetRegiPuzzleVars
 	braillemessage BrailleMessage_26377A
 	checkflag 0x08B1
-	goto_if 0x01, EventScriptData_JP_0821B886
+	goto_if 0x01, IslandCave_EventScript_CloseBrailleMessage
 	setflag 0x0002
 	.byte 0x25 @ special 0x01EF; no matching SPECIAL_* constant
 	.2byte 0x01EF
-	goto EventScriptData_JP_0821B886
+	goto IslandCave_EventScript_CloseBrailleMessage
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x0821B885
 	end
-	.globl EventScriptData_JP_0821B886
-EventScriptData_JP_0821B886:
+	.globl IslandCave_EventScript_CloseBrailleMessage
+IslandCave_EventScript_CloseBrailleMessage:
 	waitbuttonpress
 	hidebox2
 	releaseall
 	end
-	.globl EventScriptData_JP_0821B88A
-EventScriptData_JP_0821B88A:
+	.globl IslandCave_EventScript_ResetRegiPuzzleVars
+IslandCave_EventScript_ResetRegiPuzzleVars:
 	setvar 0x403B, 0x0000
 	setvar 0x403C, 0x0000
 	setvar 0x403D, 0x0000

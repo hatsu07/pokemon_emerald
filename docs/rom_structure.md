@@ -67,7 +67,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `MossdeepCity_SpaceCenter_2F_MaxieTrainerBattlePayload` | `0x20da82` | `0xf` | `0x820DA82` | 不明 | 小ブロック |
 | `MossdeepCity_SpaceCenter_2F_EventScript_MaxieTrainerBattleTail` | `0x20da91` | `0xe` | `0x820DA91` | 不明 | 小ブロック |
 | `MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall` | `0x20da9f` | `0xdd55` | `0x820DA9F` | 不明 | 大ブロック（56.6KB） |
-| `EventScriptData_JP_0821B7F4` | `0x21b7f4` | `0x54a` | `0x821B7F4` | 不明 | 中ブロック |
+| `IslandCave_EventScript_OpenRegiEntrance` | `0x21b7f4` | `0x54a` | `0x821B7F4` | 不明 | 中ブロック |
 | `SkyPillar_Outside_EventScript_DoorIsClosed` | `0x21bd3e` | `0x166c` | `0x821BD3E` | 不明 | 中ブロック |
 | `SecretBase_EventScript_BootUpPC` | `0x21d3aa` | `0x2d` | `0x821D3AA` | 不明 | 小ブロック |
 | `SecretBase_EventScript_OpenPCMainMenu` | `0x21d3d7` | `0xa1` | `0x821D3D7` | 不明 | 小ブロック |
@@ -101,7 +101,7 @@ map 別に semanticize 済みのソースは主に `data/generated/event_scripts
 | `gBattleAnims_Special` | `0x277908` | `0xf328` | `0x8277908` | 不明 | 大ブロック（62.2KB） |
 | `gBattleScriptsForMoveEffects` ~ | `0x286c30` | 多数の小ブロック | — | 不明 | 小ブロック群 |
 | `gContestAI_ScriptsTable` | `0x28c8d8` | `0x9dc` | `0x828C8D8` | 不明 | 中ブロック |
-| `EventScriptData_JP_0828D2B4` | `0x28d2b4` | `0x44` | `0x828D2B4` | 不明 | 最終ブロック（終端） |
+| `gMysteryEventScriptCmdTable` | `0x28d2b4` | `0x44` | `0x828D2B4` | 不明 | 最終ブロック（終端） |
 
 ---
 

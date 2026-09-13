@@ -490,16 +490,16 @@ EventScript_ResetAllMapFlags:
 	setflag 0x0319
 	setflag 0x0357
 	setflag 0x0050
-	call EventScriptData_JP_08242537
+	call Std_MsgboxAutocloseDispatch
 	end
 	.byte 0x25 @ special 0x0154; no matching SPECIAL_* constant
 	.2byte 0x0154
 	setflag 0x087F
-	call EventScriptData_JP_082428C3
+	call Std_ClearBattleFrontierChallengeFlags
 	compare_var_to_value 0x40CC, 0x0000
-	call_if 0x01, EventScriptData_JP_082428D3
+	call_if 0x01, Std_SetFossilManiacTunnelCaveInSeen
 	clearflag 0x039D
-	call EventScriptData_JP_08242966
+	call Std_ResetEliteFourRoomState
 	setflag 0x0365
 	clearflag 0x03B6
 	clearflag 0x02D7
@@ -514,43 +514,45 @@ EventScript_ResetAllMapFlags:
 	.byte 0x25 @ special 0x00A9; no matching SPECIAL_* constant
 	.2byte 0x00A9
 	checkflag 0x0123
-	call_if 0x00, EventScriptData_JP_082428DD
+	call_if 0x00, Std_ResetPlayerHouseSSTicketEventVars
 	checkflag 0x012A
-	call_if 0x00, EventScriptData_JP_082428D9
+	call_if 0x00, Std_ShowStevensHouseBeldumIfUnclaimed
 	setflag 0x02F8
 	setflag 0x02D2
 	compare_var_to_value 0x40D3, 0x0000
-	call_if 0x01, EventScriptData_JP_082428EB
+	call_if 0x01, Std_InitRivalRoomStoryState
 	return
-	.globl EventScriptData_JP_082428C3
-EventScriptData_JP_082428C3:
+	.globl Std_ClearBattleFrontierChallengeFlags
+Std_ClearBattleFrontierChallengeFlags:
 	clearflag 0x01C7
 	clearflag 0x01C8
 	clearflag 0x01AC
 	clearflag 0x01DD
 	clearflag 0x01DC
 	return
-	.globl EventScriptData_JP_082428D3
-EventScriptData_JP_082428D3:
+	.globl Std_SetFossilManiacTunnelCaveInSeen
+Std_SetFossilManiacTunnelCaveInSeen:
 	setvar 0x40CC, 0x0001
 	return
-	.globl EventScriptData_JP_082428D9
-EventScriptData_JP_082428D9:
+	.globl Std_ShowStevensHouseBeldumIfUnclaimed
+Std_ShowStevensHouseBeldumIfUnclaimed:
 	clearflag 0x03C8
 	return
-	.globl EventScriptData_JP_082428DD
-EventScriptData_JP_082428DD:
+	.globl Std_ResetPlayerHouseSSTicketEventVars
+Std_ResetPlayerHouseSSTicketEventVars:
 	setvar 0x4082, 0x0003
 	setvar 0x408C, 0x0003
 	clearflag 0x02DE
 	return
-	.globl EventScriptData_JP_082428EB
-EventScriptData_JP_082428EB:
+	.globl Std_InitRivalRoomStoryState
+Std_InitRivalRoomStoryState:
 	setvar 0x40D3, 0x0001
 	return
 	@ Embedded ROM bytes: file offset 0x2428F1, size 0xB
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0xA residual=0x1
-	call EventScriptData_JP_08242966
+	.globl Std_ResetWhiteOutEventState
+Std_ResetWhiteOutEventState:
+	call Std_ResetEliteFourRoomState
 	goto EventScript_ResetMrBriney
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x082428FB
 	end
@@ -560,14 +562,14 @@ EventScript_ResetMrBriney: @ 0x082428FC
 	@ semanticized-mass: resolved embedded ROM pointers
 	@ ANALYSIS: MIXED_EVENT_SCRIPT script=0x7C residual=0xB0
 	compare_var_to_value 0x4096, 0x0001
-	goto_if 0x01, EventScriptData_JP_0824291E
+	goto_if 0x01, Std_SetMrBrineyRouteStateDewford
 	compare_var_to_value 0x4096, 0x0002
-	goto_if 0x01, EventScriptData_JP_08242934
+	goto_if 0x01, Std_SetMrBrineyRouteStateSlateport
 	compare_var_to_value 0x4096, 0x0003
-	goto_if 0x01, EventScriptData_JP_0824294D
+	goto_if 0x01, Std_SetMrBrineyRouteStateRoute104
 	end
-	.globl EventScriptData_JP_0824291E
-EventScriptData_JP_0824291E:
+	.globl Std_SetMrBrineyRouteStateDewford
+Std_SetMrBrineyRouteStateDewford:
 	setflag 0x02E4
 	setflag 0x02E7
 	setflag 0x02E5
@@ -576,8 +578,8 @@ EventScriptData_JP_0824291E:
 	clearflag 0x02E3
 	clearflag 0x0371
 	end
-	.globl EventScriptData_JP_08242934
-EventScriptData_JP_08242934:
+	.globl Std_SetMrBrineyRouteStateSlateport
+Std_SetMrBrineyRouteStateSlateport:
 	setflag 0x02E5
 	setflag 0x02E8
 	setflag 0x02E2
@@ -587,8 +589,8 @@ EventScriptData_JP_08242934:
 	clearflag 0x02E4
 	clearflag 0x02E7
 	end
-	.globl EventScriptData_JP_0824294D
-EventScriptData_JP_0824294D:
+	.globl Std_SetMrBrineyRouteStateRoute104
+Std_SetMrBrineyRouteStateRoute104:
 	setflag 0x02E2
 	setflag 0x02E6
 	setflag 0x02E3
@@ -598,8 +600,8 @@ EventScriptData_JP_0824294D:
 	clearflag 0x02E5
 	clearflag 0x02E8
 	end
-	.globl EventScriptData_JP_08242966
-EventScriptData_JP_08242966:
+	.globl Std_ResetEliteFourRoomState
+Std_ResetEliteFourRoomState:
 	clearflag 0x04FB
 	clearflag 0x04FC
 	clearflag 0x04FD
@@ -612,22 +614,22 @@ EventScriptData_JP_08242966:
 	checkflag 0x04F4
 	goto_if 0x01, 0x08244178
 	checkflag 0x02E6
-	goto_if 0x00, EventScriptData_JP_082429A6
+	goto_if 0x00, Std_SetMrBrineyStateDewford
 	checkflag 0x02E4
-	goto_if 0x00, EventScriptData_JP_082429AC
+	goto_if 0x00, Std_SetMrBrineyStateSlateport
 	checkflag 0x02E5
-	goto_if 0x00, EventScriptData_JP_082429B2
+	goto_if 0x00, Std_SetMrBrineyStateRoute104
 	return
-	.globl EventScriptData_JP_082429A6
-EventScriptData_JP_082429A6:
+	.globl Std_SetMrBrineyStateDewford
+Std_SetMrBrineyStateDewford:
 	setvar 0x4096, 0x0001
 	return
-	.globl EventScriptData_JP_082429AC
-EventScriptData_JP_082429AC:
+	.globl Std_SetMrBrineyStateSlateport
+Std_SetMrBrineyStateSlateport:
 	setvar 0x4096, 0x0002
 	return
-	.globl EventScriptData_JP_082429B2
-EventScriptData_JP_082429B2:
+	.globl Std_SetMrBrineyStateRoute104
+Std_SetMrBrineyStateRoute104:
 	setvar 0x4096, 0x0003
 	return
 	lock
@@ -639,19 +641,19 @@ EventScriptData_JP_082429B2:
 	loadword 0x00, gText_WouldYouLikeToRestYourPkmn
 	callstd 0x05
 	compare_var_to_value 0x800D, 0x0001
-	goto_if 0x01, EventScriptData_JP_082429F4
+	goto_if 0x01, Std_PokemonCenterHealParty
 	compare_var_to_value 0x800D, 0x0000
-	goto_if 0x01, EventScriptData_JP_082429EE
+	goto_if 0x01, Std_PokemonCenterMessageWeHopeToSeeYouAgain
 	end
-	.globl EventScriptData_JP_082429EE
-EventScriptData_JP_082429EE:
+	.globl Std_PokemonCenterMessageWeHopeToSeeYouAgain
+Std_PokemonCenterMessageWeHopeToSeeYouAgain:
 	message gText_WeHopeToSeeYouAgain
 	return
-	.globl EventScriptData_JP_082429F4
-EventScriptData_JP_082429F4:
+	.globl Std_PokemonCenterHealParty
+Std_PokemonCenterHealParty:
 	incrementgamestat 0x0F
 	compare_var_to_value 0x8004, 0x0000
-	call_if 0x01, EventScriptData_JP_08242A21
+	call_if 0x01, Std_PokemonCenterMessageIllTakeYourPkmn
 	compare_var_to_value 0x8004, 0x0001
 	call_if 0x01, 0x08242A27
 	waitmessage
@@ -661,8 +663,8 @@ EventScriptData_JP_082429F4:
 	goto 0x08242A4B
 	@ ANALYSIS: PROVEN_EVENT_SUFFIX addr=0x08242A20
 	end
-	.globl EventScriptData_JP_08242A21
-EventScriptData_JP_08242A21:
+	.globl Std_PokemonCenterMessageIllTakeYourPkmn
+Std_PokemonCenterMessageIllTakeYourPkmn:
 	message gText_IllTakeYourPkmn
 	return
 	@ ANALYSIS: PROVEN_CROSS_BOUNDARY_EVENT addr=0x08242A27
@@ -822,8 +824,8 @@ EventScriptData_JP_08242A21:
 	@ ANALYSIS: PROVEN_EVENT_COMMAND_PREFIX addr=0x08242B5F size=0xA source=v42_bulk
 	@ setvar 0x8004, 0x0001 @ 0x08242B5F
 	setvar 0x8004, 0x0001
-	@ goto EventScriptData_JP_082429F4 @ 0x08242B64
-	goto EventScriptData_JP_082429F4
+	@ goto Std_PokemonCenterHealParty @ 0x08242B64
+	goto Std_PokemonCenterHealParty
 	@ ANALYSIS: PROVEN_EVENT_INTERNAL_RANGE addr=0x08242B69 size=0x1 source=v43_v44
 	@ end @ 0x08242B69
 	end
@@ -886,7 +888,7 @@ Common_EventScript_FindItem: @ 0x08242D49
 	copyvar 0x8007, 0x800D
 	bufferitemname 0x01, 0x8005
 	checkitemtype 0x8005
-	call EventScriptData_JP_08242BA0
+	call Std_ObtainItemCheckBagPocketSpace
 	compare_var_to_value 0x8007, 0x0001
 	goto_if 0x01, Common_EventScript_FindItemSucceeded
 	compare_var_to_value 0x8007, 0x0000
@@ -1140,30 +1142,30 @@ Common_EventScript_SetPlayerRoomBrendanDollAlt:
 	return
 	copyvar 0x8000, 0x8008
 	compare_var_to_value 0x8000, 0x0001
-	goto_if 0x01, EventScriptData_JP_0824302D
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup1
 	compare_var_to_value 0x8000, 0x0002
-	goto_if 0x01, EventScriptData_JP_08243037
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup2
 	compare_var_to_value 0x8000, 0x0003
-	goto_if 0x01, EventScriptData_JP_0824304A
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup3
 	compare_var_to_value 0x8000, 0x0004
-	goto_if 0x01, EventScriptData_JP_0824305A
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup4
 	compare_var_to_value 0x8000, 0x0005
-	goto_if 0x01, EventScriptData_JP_08243073
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup5
 	compare_var_to_value 0x8000, 0x0006
-	goto_if 0x01, EventScriptData_JP_08243089
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup6
 	compare_var_to_value 0x8000, 0x0007
-	goto_if 0x01, EventScriptData_JP_0824309C
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup7
 	compare_var_to_value 0x8000, 0x0008
-	goto_if 0x01, EventScriptData_JP_082430C1
+	goto_if 0x01, Std_SetSavedTrainerFlagsGroup8
 	end
-	.globl EventScriptData_JP_0824302D
-EventScriptData_JP_0824302D:
+	.globl Std_SetSavedTrainerFlagsGroup1
+Std_SetSavedTrainerFlagsGroup1:
 	settrainerflag 0x0140
 	settrainerflag 0x0141
 	settrainerflag 0x023B
 	return
-	.globl EventScriptData_JP_08243037
-EventScriptData_JP_08243037:
+	.globl Std_SetSavedTrainerFlagsGroup2
+Std_SetSavedTrainerFlagsGroup2:
 	settrainerflag 0x00B3
 	settrainerflag 0x01A9
 	settrainerflag 0x01AA
@@ -1171,16 +1173,16 @@ EventScriptData_JP_08243037:
 	settrainerflag 0x023E
 	settrainerflag 0x023D
 	return
-	.globl EventScriptData_JP_0824304A
-EventScriptData_JP_0824304A:
+	.globl Std_SetSavedTrainerFlagsGroup3
+Std_SetSavedTrainerFlagsGroup3:
 	settrainerflag 0x00BF
 	settrainerflag 0x00C2
 	settrainerflag 0x0143
 	settrainerflag 0x0289
 	settrainerflag 0x0322
 	return
-	.globl EventScriptData_JP_0824305A
-EventScriptData_JP_0824305A:
+	.globl Std_SetSavedTrainerFlagsGroup4
+Std_SetSavedTrainerFlagsGroup4:
 	settrainerflag 0x00C9
 	settrainerflag 0x00CB
 	settrainerflag 0x00CD
@@ -1190,8 +1192,8 @@ EventScriptData_JP_0824305A:
 	settrainerflag 0x00CA
 	settrainerflag 0x01F5
 	return
-	.globl EventScriptData_JP_08243073
-EventScriptData_JP_08243073:
+	.globl Std_SetSavedTrainerFlagsGroup5
+Std_SetSavedTrainerFlagsGroup5:
 	settrainerflag 0x0047
 	settrainerflag 0x0048
 	settrainerflag 0x0049
@@ -1200,8 +1202,8 @@ EventScriptData_JP_08243073:
 	settrainerflag 0x005A
 	settrainerflag 0x005B
 	return
-	.globl EventScriptData_JP_08243089
-EventScriptData_JP_08243089:
+	.globl Std_SetSavedTrainerFlagsGroup6
+Std_SetSavedTrainerFlagsGroup6:
 	settrainerflag 0x0191
 	settrainerflag 0x028E
 	settrainerflag 0x028F
@@ -1209,8 +1211,8 @@ EventScriptData_JP_08243089:
 	settrainerflag 0x0192
 	settrainerflag 0x0323
 	return
-	.globl EventScriptData_JP_0824309C
-EventScriptData_JP_0824309C:
+	.globl Std_SetSavedTrainerFlagsGroup7
+Std_SetSavedTrainerFlagsGroup7:
 	settrainerflag 0x00E9
 	settrainerflag 0x00EA
 	settrainerflag 0x00EB
@@ -1224,8 +1226,8 @@ EventScriptData_JP_0824309C:
 	settrainerflag 0x024F
 	settrainerflag 0x0249
 	return
-	.globl EventScriptData_JP_082430C1
-EventScriptData_JP_082430C1:
+	.globl Std_SetSavedTrainerFlagsGroup8
+Std_SetSavedTrainerFlagsGroup8:
 	settrainerflag 0x0265
 	settrainerflag 0x0266
 	settrainerflag 0x0076
@@ -1290,40 +1292,40 @@ EventScript_RegionMap: @ 0x0824311B
 	compare_var_to_value 0x4085, 0x0000
 	goto_if 0x01, 0x08244178
 	checkflag 0x0864
-	goto_if 0x01, EventScriptData_JP_082431A6
+	goto_if 0x01, Std_SetRegionMapStoryFlagGroupEarly
 	compare_var_to_value 0x4049, 0x0000
-	call_if 0x01, EventScriptData_JP_082431A6
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupEarly
 	compare_var_to_value 0x4049, 0x0001
-	call_if 0x01, EventScriptData_JP_082431A6
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupEarly
 	compare_var_to_value 0x4049, 0x0002
-	call_if 0x01, EventScriptData_JP_082431B3
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupMiddle
 	compare_var_to_value 0x4049, 0x0003
-	call_if 0x01, EventScriptData_JP_082431B3
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupMiddle
 	compare_var_to_value 0x4049, 0x0004
-	call_if 0x01, EventScriptData_JP_082431C0
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupLate
 	compare_var_to_value 0x4049, 0x0005
-	call_if 0x01, EventScriptData_JP_082431C0
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupLate
 	compare_var_to_value 0x4049, 0x0006
-	call_if 0x01, EventScriptData_JP_082431A6
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupEarly
 	compare_var_to_value 0x4049, 0x0007
-	call_if 0x01, EventScriptData_JP_082431A6
+	call_if 0x01, Std_SetRegionMapStoryFlagGroupEarly
 	return
-	.globl EventScriptData_JP_082431A6
-EventScriptData_JP_082431A6:
+	.globl Std_SetRegionMapStoryFlagGroupEarly
+Std_SetRegionMapStoryFlagGroupEarly:
 	clearflag 0x02D1
 	clearflag 0x0380
 	setflag 0x0381
 	setflag 0x0382
 	return
-	.globl EventScriptData_JP_082431B3
-EventScriptData_JP_082431B3:
+	.globl Std_SetRegionMapStoryFlagGroupMiddle
+Std_SetRegionMapStoryFlagGroupMiddle:
 	clearflag 0x0381
 	setflag 0x02D1
 	setflag 0x0380
 	setflag 0x0382
 	return
-	.globl EventScriptData_JP_082431C0
-EventScriptData_JP_082431C0:
+	.globl Std_SetRegionMapStoryFlagGroupLate
+Std_SetRegionMapStoryFlagGroupLate:
 	clearflag 0x0382
 	setflag 0x0381
 	setflag 0x02D1
@@ -1786,21 +1788,21 @@ Common_EventScript_Blueprint: @ 0x08243687
 	end
 
 	@ Interior event-script entry labels for already-semantic commands
-	.globl EventScriptData_JP_08242537
-	.set EventScriptData_JP_08242537, Std_MsgboxAutoclose + 0x9
-	.globl EventScriptData_JP_08242BA0
-	.set EventScriptData_JP_08242BA0, Std_ObtainItem + 0x33
-	.globl EventScriptData_JP_08242BDD
-	.set EventScriptData_JP_08242BDD, Std_ObtainItem + 0x70
-	.globl EventScriptData_JP_08242BED
-	.set EventScriptData_JP_08242BED, Std_ObtainItem + 0x80
-	.globl EventScriptData_JP_08242BFD
-	.set EventScriptData_JP_08242BFD, Std_ObtainItem + 0x90
-	.globl EventScriptData_JP_08242C0D
-	.set EventScriptData_JP_08242C0D, Std_ObtainItem + 0xA0
-	.globl EventScriptData_JP_08242C1D
-	.set EventScriptData_JP_08242C1D, Std_ObtainItem + 0xB0
-	.globl EventScriptData_JP_08242C47
-	.set EventScriptData_JP_08242C47, Std_ObtainItem + 0xDA
-	.globl EventScriptData_JP_08242C4B
-	.set EventScriptData_JP_08242C4B, Std_ObtainItem + 0xDE
+	.globl Std_MsgboxAutocloseDispatch
+	.set Std_MsgboxAutocloseDispatch, Std_MsgboxAutoclose + 0x9
+	.globl Std_ObtainItemCheckBagPocketSpace
+	.set Std_ObtainItemCheckBagPocketSpace, Std_ObtainItem + 0x33
+	.globl Std_ObtainItemCheckKeyItemsPocketSpace
+	.set Std_ObtainItemCheckKeyItemsPocketSpace, Std_ObtainItem + 0x70
+	.globl Std_ObtainItemCheckPokeBallsPocketSpace
+	.set Std_ObtainItemCheckPokeBallsPocketSpace, Std_ObtainItem + 0x80
+	.globl Std_ObtainItemCheckTMHMPocketSpace
+	.set Std_ObtainItemCheckTMHMPocketSpace, Std_ObtainItem + 0x90
+	.globl Std_ObtainItemCheckBerriesPocketSpace
+	.set Std_ObtainItemCheckBerriesPocketSpace, Std_ObtainItem + 0xA0
+	.globl Std_ObtainItemGiveAndShowPocketMessage
+	.set Std_ObtainItemGiveAndShowPocketMessage, Std_ObtainItem + 0xB0
+	.globl Std_ObtainItemReturnWithBagSpace
+	.set Std_ObtainItemReturnWithBagSpace, Std_ObtainItem + 0xDA
+	.globl Std_ObtainItemReturnBagFull
+	.set Std_ObtainItemReturnBagFull, Std_ObtainItem + 0xDE

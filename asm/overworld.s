@@ -27,7 +27,7 @@ DoWhiteOut:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083FE0: .4byte EventScriptData_JP_082428EB + 0x6
+_08083FE0: .4byte Std_ResetWhiteOutEventState
 _08083FE4: .4byte gSaveBlock1Ptr
 	thumb_func_end DoWhiteOut
 
@@ -7253,4 +7253,3 @@ _080876A0:
 	bx r0
 	.align 2, 0
 	thumb_func_end SpriteCB_LinkPlayer
-
