@@ -12122,7 +12122,7 @@ LoadPartyMenuPokeballGfx:
 	.align 2, 0
 _081B5CF8: .4byte sSpriteSheet_MenuPokeball
 _081B5CFC: .4byte gPartyMenuData_085E1828
-_081B5D00: .4byte gPartyMenuData_085E17B8
+_081B5D00: .4byte sSpritePalette_MenuPokeball
 	thumb_func_end LoadPartyMenuPokeballGfx
 
 	thumb_func_start party_menu_status_condition_object
