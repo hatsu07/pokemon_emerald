@@ -364,8 +364,7 @@ gFieldEffectObjectTemplate_Rayquaza: @ 0x084E5B10
 	rodata_sprite_template 0xFFFF, 0xFFFF, 0x084E1970, 0x084E5B04, 0x084E5B08, 0x082BF310, 0x08155EBD
 	@ preserved field-effect template support data: 0x084E5B28-0x084E5B2F
 	.byte 0x4C, 0x5D, 0x48, 0x08, 0x11, 0x10, 0x00, 0x00
-	.globl gEventObjectMovementData_084E5B30
-gEventObjectMovementData_084E5B30:
 	@ analyzed canonical ROM range 0x084E5B30-0x084E5B3F
+.globl sMovementDelayDurations_Wander
 sMovementDelayDurations_Wander: @ 0x084E5B30
 	.2byte 0x0020, 0x0040, 0x0060, 0x0080, 0x0020, 0x0040, 0x0080, 0x00C0

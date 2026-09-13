@@ -1,7 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x084E5B40: event_object_movement.s: MovementType_FaceDownAndLeft_Step2, MovementType_FaceDownAndRight_Step2, MovementType_FaceDownLeftAndRight_Step2, MovementType_FaceDownUpAndLeft_Step2, MovementType_FaceDownUpAndRight_Step2 (+3 more)
-	.globl gEventObjectMovementData_084E5B40
-gEventObjectMovementData_084E5B40:
 	@ analyzed canonical ROM range 0x084E5B40-0x084E5B47
+.globl sMovementDelayDurations_FaceDirectionPairs
 sMovementDelayDurations_FaceDirectionPairs: @ 0x084E5B40
 	.2byte 0x0020, 0x0030, 0x0040, 0x0050
     .globl gMovementTypeFuncs_WanderAround
@@ -14,9 +13,8 @@ gMovementTypeFuncs_WanderAround: @ 0x084E5B48
 	.4byte MovementType_WanderAround_Step5
 	.4byte MovementType_WanderAround_Step6
 	@ pret/pokeemerald-jp direct xref for 0x084E5B64: event_object_movement.s: MovementType_LookAround_Step4, MovementType_WalkSequenceDownUpLeftRight_Step1, MovementType_WanderAround_Step4
-	.globl gEventObjectMovementData_084E5B64
-gEventObjectMovementData_084E5B64:
 	@ analyzed canonical ROM range 0x084E5B64-0x084E5B67
+.globl sMovementDirections_DownUpLeftRight
 sMovementDirections_DownUpLeftRight: @ 0x084E5B64
 	.byte 0x01, 0x02, 0x03, 0x04
     .globl gGetVectorDirectionFuncs
@@ -49,9 +47,8 @@ gMovementTypeFuncs_WanderUpAndDown: @ 0x084E5BA8
 	.4byte MovementType_WanderUpAndDown_Step5
 	.4byte MovementType_WanderUpAndDown_Step6
 	@ pret/pokeemerald-jp direct xref for 0x084E5BC4: event_object_movement.s: MovementType_FaceDownAndUp_Step4, MovementType_WanderUpAndDown_Step4
-	.globl gEventObjectMovementData_084E5BC4
-gEventObjectMovementData_084E5BC4:
 	@ analyzed canonical ROM range 0x084E5BC4-0x084E5BC7
+.globl sMovementDirections_DownUp
 sMovementDirections_DownUp: @ 0x084E5BC4
 	.byte 0x01, 0x02, 0x00, 0x00
     .globl gMovementTypeFuncs_WanderLeftAndRight
@@ -64,9 +61,8 @@ gMovementTypeFuncs_WanderLeftAndRight: @ 0x084E5BC8
 	.4byte MovementType_WanderLeftAndRight_Step5
 	.4byte MovementType_WanderLeftAndRight_Step6
 	@ pret/pokeemerald-jp direct xref for 0x084E5BE4: event_object_movement.s: MovementType_FaceLeftAndRight_Step4, MovementType_WanderLeftAndRight_Step4
-	.globl gEventObjectMovementData_084E5BE4
-gEventObjectMovementData_084E5BE4:
 	@ analyzed canonical ROM range 0x084E5BE4-0x084E5BE7
+.globl sMovementDirections_LeftRight
 sMovementDirections_LeftRight: @ 0x084E5BE4
 	.byte 0x03, 0x04, 0x00, 0x00
     .globl gMovementTypeFuncs_FaceDirection
@@ -103,9 +99,8 @@ gMovementTypeFuncs_FaceUpAndLeft: @ 0x084E5C30
 	.4byte MovementType_FaceUpAndLeft_Step3
 	.4byte MovementType_FaceUpAndLeft_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5C44: event_object_movement.s: MovementType_FaceUpAndLeft_Step4
-	.globl gEventObjectMovementData_084E5C44
-gEventObjectMovementData_084E5C44:
 	@ analyzed canonical ROM range 0x084E5C44-0x084E5C47
+.globl sMovementDirections_UpLeft
 sMovementDirections_UpLeft: @ 0x084E5C44
 	.byte 0x02, 0x03, 0x00, 0x00
     .globl gMovementTypeFuncs_FaceUpAndRight
@@ -116,9 +111,8 @@ gMovementTypeFuncs_FaceUpAndRight: @ 0x084E5C48
 	.4byte MovementType_FaceUpAndRight_Step3
 	.4byte MovementType_FaceUpAndRight_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5C5C: event_object_movement.s: MovementType_FaceUpAndRight_Step4
-	.globl gEventObjectMovementData_084E5C5C
-gEventObjectMovementData_084E5C5C:
 	@ analyzed canonical ROM range 0x084E5C5C-0x084E5C5F
+.globl sMovementDirections_UpRight
 sMovementDirections_UpRight: @ 0x084E5C5C
 	.byte 0x02, 0x04, 0x00, 0x00
     .globl gMovementTypeFuncs_FaceDownAndLeft
@@ -129,9 +123,8 @@ gMovementTypeFuncs_FaceDownAndLeft: @ 0x084E5C60
 	.4byte MovementType_FaceDownAndLeft_Step3
 	.4byte MovementType_FaceDownAndLeft_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5C74: event_object_movement.s: MovementType_FaceDownAndLeft_Step4
-	.globl gEventObjectMovementData_084E5C74
-gEventObjectMovementData_084E5C74:
 	@ analyzed canonical ROM range 0x084E5C74-0x084E5C77
+.globl sMovementDirections_DownLeft
 sMovementDirections_DownLeft: @ 0x084E5C74
 	.byte 0x01, 0x03, 0x00, 0x00
     .globl gMovementTypeFuncs_FaceDownAndRight
@@ -142,9 +135,8 @@ gMovementTypeFuncs_FaceDownAndRight: @ 0x084E5C78
 	.4byte MovementType_FaceDownAndRight_Step3
 	.4byte MovementType_FaceDownAndRight_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5C8C: event_object_movement.s: MovementType_FaceDownAndRight_Step4
-	.globl gEventObjectMovementData_084E5C8C
-gEventObjectMovementData_084E5C8C:
 	@ analyzed canonical ROM range 0x084E5C8C-0x084E5C8F
+.globl sMovementDirections_DownRight
 sMovementDirections_DownRight: @ 0x084E5C8C
 	.byte 0x01, 0x04, 0x00, 0x00
     .globl gMovementTypeFuncs_FaceDownUpAndLeft
@@ -155,9 +147,8 @@ gMovementTypeFuncs_FaceDownUpAndLeft: @ 0x084E5C90
 	.4byte MovementType_FaceDownUpAndLeft_Step3
 	.4byte MovementType_FaceDownUpAndLeft_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5CA4: event_object_movement.s: MovementType_FaceDownUpAndLeft_Step4
-	.globl gEventObjectMovementData_084E5CA4
-gEventObjectMovementData_084E5CA4:
 	@ analyzed canonical ROM range 0x084E5CA4-0x084E5CA7
+.globl sMovementDirections_DownUpLeft
 sMovementDirections_DownUpLeft: @ 0x084E5CA4
 	.byte 0x02, 0x01, 0x03, 0x01
     .globl gMovementTypeFuncs_FaceDownUpAndRight
@@ -168,9 +159,8 @@ gMovementTypeFuncs_FaceDownUpAndRight: @ 0x084E5CA8
 	.4byte MovementType_FaceDownUpAndRight_Step3
 	.4byte MovementType_FaceDownUpAndRight_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5CBC: event_object_movement.s: MovementType_FaceDownUpAndRight_Step4
-	.globl gEventObjectMovementData_084E5CBC
-gEventObjectMovementData_084E5CBC:
 	@ analyzed canonical ROM range 0x084E5CBC-0x084E5CBF
+.globl sMovementDirections_DownUpRight
 sMovementDirections_DownUpRight: @ 0x084E5CBC
 	.byte 0x01, 0x02, 0x04, 0x01
     .globl gMovementTypeFuncs_FaceUpLeftAndRight
@@ -181,9 +171,8 @@ gMovementTypeFuncs_FaceUpLeftAndRight: @ 0x084E5CC0
 	.4byte MovementType_FaceUpLeftAndRight_Step3
 	.4byte MovementType_FaceUpLeftAndRight_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5CD4: event_object_movement.s: MovementType_FaceUpLeftAndRight_Step4
-	.globl gEventObjectMovementData_084E5CD4
-gEventObjectMovementData_084E5CD4:
 	@ analyzed canonical ROM range 0x084E5CD4-0x084E5CD7
+.globl sMovementDirections_UpLeftRight
 sMovementDirections_UpLeftRight: @ 0x084E5CD4
 	.byte 0x02, 0x03, 0x04, 0x02
     .globl gMovementTypeFuncs_FaceDownLeftAndRight
@@ -194,9 +183,8 @@ gMovementTypeFuncs_FaceDownLeftAndRight: @ 0x084E5CD8
 	.4byte MovementType_FaceDownLeftAndRight_Step3
 	.4byte MovementType_FaceDownLeftAndRight_Step4
 	@ pret/pokeemerald-jp direct xref for 0x084E5CEC: event_object_movement.s: MovementType_FaceDownLeftAndRight_Step4
-	.globl gEventObjectMovementData_084E5CEC
-gEventObjectMovementData_084E5CEC:
 	@ analyzed canonical ROM range 0x084E5CEC-0x084E5CEF
+.globl sMovementDirections_DownLeftRight
 sMovementDirections_DownLeftRight: @ 0x084E5CEC
 	.byte 0x03, 0x04, 0x01, 0x01
     .globl gMovementTypeFuncs_RotateCounterclockwise
@@ -206,9 +194,8 @@ gMovementTypeFuncs_RotateCounterclockwise: @ 0x084E5CF0
 	.4byte MovementType_RotateCounterclockwise_Step2
 	.4byte MovementType_RotateCounterclockwise_Step3
 	@ pret/pokeemerald-jp direct xref for 0x084E5D00: event_object_movement.s: MovementType_RotateCounterclockwise_Step3
-	.globl gEventObjectMovementData_084E5D00
-gEventObjectMovementData_084E5D00:
 	@ analyzed canonical ROM range 0x084E5D00-0x084E5D07
+.globl sMovementDirections_RotateCounterclockwise
 sMovementDirections_RotateCounterclockwise: @ 0x084E5D00
 	.byte 0x01, 0x04, 0x03, 0x01, 0x02, 0x00, 0x00, 0x00
     .globl gMovementTypeFuncs_RotateClockwise
@@ -218,9 +205,8 @@ gMovementTypeFuncs_RotateClockwise: @ 0x084E5D08
 	.4byte MovementType_RotateClockwise_Step2
 	.4byte MovementType_RotateClockwise_Step3
 	@ pret/pokeemerald-jp direct xref for 0x084E5D18: event_object_movement.s: MovementType_RotateClockwise_Step3
-	.globl gEventObjectMovementData_084E5D18
-gEventObjectMovementData_084E5D18:
 	@ analyzed canonical ROM range 0x084E5D18-0x084E5D1F
+.globl sMovementDirections_RotateClockwise
 sMovementDirections_RotateClockwise: @ 0x084E5D18
 	.byte 0x01, 0x03, 0x04, 0x02, 0x01, 0x00, 0x00, 0x00
     .globl gMovementTypeFuncs_WalkBackAndForth

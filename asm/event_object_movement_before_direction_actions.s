@@ -4521,7 +4521,7 @@ MovementType_WanderAround_Step2:
 	movs r0, #1
 	b _0808EE32
 	.align 2, 0
-_0808EE2C: .4byte gEventObjectMovementData_084E5B30
+_0808EE2C: .4byte sMovementDelayDurations_Wander
 _0808EE30:
 	movs r0, #0
 _0808EE32:
@@ -4587,7 +4587,7 @@ _0808EE96:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808EEA0: .4byte gEventObjectMovementData_084E5B64
+_0808EEA0: .4byte sMovementDirections_DownUpLeftRight
 	thumb_func_end MovementType_WanderAround_Step4
 
 	thumb_func_start MovementType_WanderAround_Step5
@@ -5283,7 +5283,7 @@ _0808F36E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808F378: .4byte gEventObjectMovementData_084E5B30
+_0808F378: .4byte sMovementDelayDurations_Wander
 	thumb_func_end MovementType_LookAround_Step2
 
 	thumb_func_start MovementType_LookAround_Step3
@@ -5348,7 +5348,7 @@ _0808F3DC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808F3F0: .4byte gEventObjectMovementData_084E5B64
+_0808F3F0: .4byte sMovementDirections_DownUpLeftRight
 	thumb_func_end MovementType_LookAround_Step4
 
 	thumb_func_start MovementType_WanderUpAndDown
@@ -5454,7 +5454,7 @@ MovementType_WanderUpAndDown_Step2:
 	movs r0, #1
 	b _0808F4AE
 	.align 2, 0
-_0808F4A8: .4byte gEventObjectMovementData_084E5B30
+_0808F4A8: .4byte sMovementDelayDurations_Wander
 _0808F4AC:
 	movs r0, #0
 _0808F4AE:
@@ -5520,7 +5520,7 @@ _0808F512:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808F51C: .4byte gEventObjectMovementData_084E5BC4
+_0808F51C: .4byte sMovementDirections_DownUp
 	thumb_func_end MovementType_WanderUpAndDown_Step4
 
 	thumb_func_start MovementType_WanderUpAndDown_Step5
@@ -5676,7 +5676,7 @@ MovementType_WanderLeftAndRight_Step2:
 	movs r0, #1
 	b _0808F632
 	.align 2, 0
-_0808F62C: .4byte gEventObjectMovementData_084E5B30
+_0808F62C: .4byte sMovementDelayDurations_Wander
 _0808F630:
 	movs r0, #0
 _0808F632:
@@ -5742,7 +5742,7 @@ _0808F696:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808F6A0: .4byte gEventObjectMovementData_084E5BE4
+_0808F6A0: .4byte sMovementDirections_LeftRight
 	thumb_func_end MovementType_WanderLeftAndRight_Step4
 
 	thumb_func_start MovementType_WanderLeftAndRight_Step5
@@ -6310,7 +6310,7 @@ _0808FA7A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FA84: .4byte gEventObjectMovementData_084E5B30
+_0808FA84: .4byte sMovementDelayDurations_Wander
 	thumb_func_end MovementType_FaceDownAndUp_Step2
 
 	thumb_func_start MovementType_FaceDownAndUp_Step3
@@ -6375,7 +6375,7 @@ _0808FAE8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FAFC: .4byte gEventObjectMovementData_084E5BC4
+_0808FAFC: .4byte sMovementDirections_DownUp
 	thumb_func_end MovementType_FaceDownAndUp_Step4
 
 	thumb_func_start MovementType_FaceLeftAndRight
@@ -6490,7 +6490,7 @@ _0808FBBA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FBC4: .4byte gEventObjectMovementData_084E5B30
+_0808FBC4: .4byte sMovementDelayDurations_Wander
 	thumb_func_end MovementType_FaceLeftAndRight_Step2
 
 	thumb_func_start MovementType_FaceLeftAndRight_Step3
@@ -6555,7 +6555,7 @@ _0808FC28:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FC3C: .4byte gEventObjectMovementData_084E5BE4
+_0808FC3C: .4byte sMovementDirections_LeftRight
 	thumb_func_end MovementType_FaceLeftAndRight_Step4
 
 	thumb_func_start MovementType_FaceUpAndLeft
@@ -6670,7 +6670,7 @@ _0808FCFA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FD04: .4byte gEventObjectMovementData_084E5B40
+_0808FD04: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceUpAndLeft_Step2
 
 	thumb_func_start MovementType_FaceUpAndLeft_Step3
@@ -6735,7 +6735,7 @@ _0808FD68:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FD7C: .4byte gEventObjectMovementData_084E5C44
+_0808FD7C: .4byte sMovementDirections_UpLeft
 	thumb_func_end MovementType_FaceUpAndLeft_Step4
 
 	thumb_func_start MovementType_FaceUpAndRight
@@ -6850,7 +6850,7 @@ _0808FE3A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FE44: .4byte gEventObjectMovementData_084E5B40
+_0808FE44: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceUpAndRight_Step2
 
 	thumb_func_start MovementType_FaceUpAndRight_Step3
@@ -6915,7 +6915,7 @@ _0808FEA8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FEBC: .4byte gEventObjectMovementData_084E5C5C
+_0808FEBC: .4byte sMovementDirections_UpRight
 	thumb_func_end MovementType_FaceUpAndRight_Step4
 
 	thumb_func_start MovementType_FaceDownAndLeft
@@ -7030,7 +7030,7 @@ _0808FF7A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FF84: .4byte gEventObjectMovementData_084E5B40
+_0808FF84: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceDownAndLeft_Step2
 
 	thumb_func_start MovementType_FaceDownAndLeft_Step3
@@ -7095,7 +7095,7 @@ _0808FFE8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808FFFC: .4byte gEventObjectMovementData_084E5C74
+_0808FFFC: .4byte sMovementDirections_DownLeft
 	thumb_func_end MovementType_FaceDownAndLeft_Step4
 
 	thumb_func_start MovementType_FaceDownAndRight
@@ -7210,7 +7210,7 @@ _080900BA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080900C4: .4byte gEventObjectMovementData_084E5B40
+_080900C4: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceDownAndRight_Step2
 
 	thumb_func_start MovementType_FaceDownAndRight_Step3
@@ -7275,7 +7275,7 @@ _08090128:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809013C: .4byte gEventObjectMovementData_084E5C8C
+_0809013C: .4byte sMovementDirections_DownRight
 	thumb_func_end MovementType_FaceDownAndRight_Step4
 
 	thumb_func_start MovementType_FaceDownUpAndLeft
@@ -7390,7 +7390,7 @@ _080901FA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08090204: .4byte gEventObjectMovementData_084E5B40
+_08090204: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceDownUpAndLeft_Step2
 
 	thumb_func_start MovementType_FaceDownUpAndLeft_Step3
@@ -7455,7 +7455,7 @@ _08090268:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809027C: .4byte gEventObjectMovementData_084E5CA4
+_0809027C: .4byte sMovementDirections_DownUpLeft
 	thumb_func_end MovementType_FaceDownUpAndLeft_Step4
 
 	thumb_func_start MovementType_FaceDownUpAndRight
@@ -7570,7 +7570,7 @@ _0809033A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08090344: .4byte gEventObjectMovementData_084E5B40
+_08090344: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceDownUpAndRight_Step2
 
 	thumb_func_start MovementType_FaceDownUpAndRight_Step3
@@ -7635,7 +7635,7 @@ _080903A8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080903BC: .4byte gEventObjectMovementData_084E5CBC
+_080903BC: .4byte sMovementDirections_DownUpRight
 	thumb_func_end MovementType_FaceDownUpAndRight_Step4
 
 	thumb_func_start MovementType_FaceUpRightAndLeft
@@ -7750,7 +7750,7 @@ _0809047A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08090484: .4byte gEventObjectMovementData_084E5B40
+_08090484: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceUpLeftAndRight_Step2
 
 	thumb_func_start MovementType_FaceUpLeftAndRight_Step3
@@ -7815,7 +7815,7 @@ _080904E8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080904FC: .4byte gEventObjectMovementData_084E5CD4
+_080904FC: .4byte sMovementDirections_UpLeftRight
 	thumb_func_end MovementType_FaceUpLeftAndRight_Step4
 
 	thumb_func_start MovementType_FaceDownRightAndLeft
@@ -7932,7 +7932,7 @@ _080905BA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080905C4: .4byte gEventObjectMovementData_084E5B40
+_080905C4: .4byte sMovementDelayDurations_FaceDirectionPairs
 	thumb_func_end MovementType_FaceDownLeftAndRight_Step2
 
 	thumb_func_start MovementType_FaceDownLeftAndRight_Step3
@@ -7997,7 +7997,7 @@ _08090628:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0809063C: .4byte gEventObjectMovementData_084E5CEC
+_0809063C: .4byte sMovementDirections_DownLeftRight
 	thumb_func_end MovementType_FaceDownLeftAndRight_Step4
 
 	thumb_func_start MovementType_RotateCounterclockwise
@@ -8146,7 +8146,7 @@ _0809072C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08090740: .4byte gEventObjectMovementData_084E5D00
+_08090740: .4byte sMovementDirections_RotateCounterclockwise
 	thumb_func_end MovementType_RotateCounterclockwise_Step3
 
 	thumb_func_start MovementType_RotateClockwise
@@ -8295,7 +8295,7 @@ _08090830:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08090844: .4byte gEventObjectMovementData_084E5D18
+_08090844: .4byte sMovementDirections_RotateClockwise
 	thumb_func_end MovementType_RotateClockwise_Step3
 
 	thumb_func_start MovementType_WalkBackAndForth
@@ -9188,7 +9188,7 @@ _08090E60:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08090E78: .4byte gEventObjectMovementData_084E5B64
+_08090E78: .4byte sMovementDirections_DownUpLeftRight
 	thumb_func_end MovementType_WalkSequenceDownUpLeftRight_Step1
 
 	thumb_func_start MovementType_WalkSequenceRightDownUpLeft
