@@ -9,7 +9,6 @@ gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1: @ 0x084BE0F1
 	.space 0x4 - (. - gEasyChatWordJP_Voices_Index57_Copy_Rom_4BE0F1)
 	.endif
 	@ analyzed canonical ROM range 0x084BE0F5-0x084CF8AA
-gObjectEventFrameGfx_JP_084BE0F5: @ 0x084BE0F5
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ Object-event / field-effect 4bpp frame payloads proven by struct SpriteFrameImage references.
 	@ 0x084BE0F5-0x084BE12B also lies inside the declared 0x084BDCAC ObjectEvent frame range.
@@ -24,24 +23,24 @@ gObjectEventPal_JP_084BE12C: @ 0x084BE12C
 	.byte 0x0E, 0x53, 0xF0, 0x32, 0xF0, 0x32, 0xF0, 0x32, 0xF0
 	.byte 0x32, 0x9B, 0x77, 0xB4, 0x62, 0xED, 0x4D, 0x27, 0x3D, 0x8B, 0x7E, 0x8B, 0x7D, 0x08, 0x61, 0x08
 	.byte 0x3D, 0xC6, 0x28, 0xFF, 0x7F, 0x00, 0x00
-	.globl gObjectEventFrameGfx_JP_084BE14C
-gObjectEventFrameGfx_JP_084BE14C: @ 0x084BE14C
+	.globl gObjectEventFrameGfx_Vigoroth_Frame0
+gObjectEventFrameGfx_Vigoroth_Frame0: @ 0x084BE14C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x0, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_JP_084BE34C
-gObjectEventFrameGfx_JP_084BE34C: @ 0x084BE34C
+	.globl gObjectEventFrameGfx_Vigoroth_Frame1
+gObjectEventFrameGfx_Vigoroth_Frame1: @ 0x084BE34C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x200, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_JP_084BE54C
-gObjectEventFrameGfx_JP_084BE54C: @ 0x084BE54C
+	.globl gObjectEventFrameGfx_Vigoroth_Frame2
+gObjectEventFrameGfx_Vigoroth_Frame2: @ 0x084BE54C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x400, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_JP_084BE74C
-gObjectEventFrameGfx_JP_084BE74C: @ 0x084BE74C
+	.globl gObjectEventFrameGfx_Vigoroth_Frame3
+gObjectEventFrameGfx_Vigoroth_Frame3: @ 0x084BE74C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x600, 0x200 @ gObjectEventPic_Vigoroth frame slice
-	.globl gObjectEventFrameGfx_JP_084BE94C
-gObjectEventFrameGfx_JP_084BE94C: @ 0x084BE94C
+	.globl gObjectEventFrameGfx_Vigoroth_Frame4
+gObjectEventFrameGfx_Vigoroth_Frame4: @ 0x084BE94C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/vigoroth.4bpp", 0x800, 0x200 @ gObjectEventPic_Vigoroth frame slice
 	.globl gObjectEventPal_JP_084BEB4C
@@ -51,44 +50,44 @@ gObjectEventPal_JP_084BEB4C: @ 0x084BEB4C
 	@ unreferenced payload gap: 0x084BEB4C-0x084BEB6B
 	.byte 0x0E, 0x53, 0xBD, 0x77, 0x39, 0x5F, 0xB5, 0x46, 0xAE, 0x25, 0x94, 0x4E, 0x31, 0x42, 0xEE, 0x39
 	.byte 0xC6, 0x1C, 0x5A, 0x73, 0xFC, 0x4A, 0xF6, 0x2D, 0x1A, 0x21, 0x31, 0x29, 0xFF, 0x7F, 0x00, 0x00
-	.globl gObjectEventFrameGfx_JP_084BEB6C
-gObjectEventFrameGfx_JP_084BEB6C: @ 0x084BEB6C
+	.globl gObjectEventFrameGfx_BirchsBag_Frame0
+gObjectEventFrameGfx_BirchsBag_Frame0: @ 0x084BEB6C
 	@ 4bpp frame payload; byte size = 0x80 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/misc/birchs_bag.4bpp", 0x0, 0x80 @ gObjectEventPic_BirchsBag frame slice
-	.globl gObjectEventFrameGfx_JP_084BEBEC
-gObjectEventFrameGfx_JP_084BEBEC: @ 0x084BEBEC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame0
+gObjectEventFrameGfx_EnemyZigzagoon_Frame0: @ 0x084BEBEC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0x0, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BEDEC
-gObjectEventFrameGfx_JP_084BEDEC: @ 0x084BEDEC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame1
+gObjectEventFrameGfx_EnemyZigzagoon_Frame1: @ 0x084BEDEC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0x200, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BEFEC
-gObjectEventFrameGfx_JP_084BEFEC: @ 0x084BEFEC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame2
+gObjectEventFrameGfx_EnemyZigzagoon_Frame2: @ 0x084BEFEC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0x400, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BF1EC
-gObjectEventFrameGfx_JP_084BF1EC: @ 0x084BF1EC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame3
+gObjectEventFrameGfx_EnemyZigzagoon_Frame3: @ 0x084BF1EC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0x600, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BF3EC
-gObjectEventFrameGfx_JP_084BF3EC: @ 0x084BF3EC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame4
+gObjectEventFrameGfx_EnemyZigzagoon_Frame4: @ 0x084BF3EC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0x800, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BF5EC
-gObjectEventFrameGfx_JP_084BF5EC: @ 0x084BF5EC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame5
+gObjectEventFrameGfx_EnemyZigzagoon_Frame5: @ 0x084BF5EC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0xA00, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BF7EC
-gObjectEventFrameGfx_JP_084BF7EC: @ 0x084BF7EC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame6
+gObjectEventFrameGfx_EnemyZigzagoon_Frame6: @ 0x084BF7EC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0xC00, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BF9EC
-gObjectEventFrameGfx_JP_084BF9EC: @ 0x084BF9EC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame7
+gObjectEventFrameGfx_EnemyZigzagoon_Frame7: @ 0x084BF9EC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0xE00, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
-	.globl gObjectEventFrameGfx_JP_084BFBEC
-gObjectEventFrameGfx_JP_084BFBEC: @ 0x084BFBEC
+	.globl gObjectEventFrameGfx_EnemyZigzagoon_Frame8
+gObjectEventFrameGfx_EnemyZigzagoon_Frame8: @ 0x084BFBEC
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/enemy_zigzagoon.4bpp", 0x1000, 0x200 @ gObjectEventPic_EnemyZigzagoon frame slice
 	.globl gObjectEventPal_JP_084BFDEC
@@ -98,40 +97,40 @@ gObjectEventPal_JP_084BFDEC: @ 0x084BFDEC
 	@ unreferenced payload gap: 0x084BFDEC-0x084BFE0B
 	.byte 0x0E, 0x53, 0x7F, 0x67, 0xDD, 0x52, 0x19, 0x3A, 0x6F, 0x29, 0x32, 0x4E, 0xAE, 0x3D, 0x07, 0x29
 	.byte 0xA5, 0x1C, 0x9B, 0x77, 0x1F, 0x2F, 0xF5, 0x2D, 0x18, 0x21, 0xD1, 0x20, 0xFF, 0x7F, 0x00, 0x00
-	.globl gObjectEventFrameGfx_JP_084BFE0C
-gObjectEventFrameGfx_JP_084BFE0C: @ 0x084BFE0C
+	.globl gObjectEventFrameGfx_Poochyena_Frame0
+gObjectEventFrameGfx_Poochyena_Frame0: @ 0x084BFE0C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0x0, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C000C
-gObjectEventFrameGfx_JP_084C000C: @ 0x084C000C
+	.globl gObjectEventFrameGfx_Poochyena_Frame1
+gObjectEventFrameGfx_Poochyena_Frame1: @ 0x084C000C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0x200, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C020C
-gObjectEventFrameGfx_JP_084C020C: @ 0x084C020C
+	.globl gObjectEventFrameGfx_Poochyena_Frame2
+gObjectEventFrameGfx_Poochyena_Frame2: @ 0x084C020C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0x400, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C040C
-gObjectEventFrameGfx_JP_084C040C: @ 0x084C040C
+	.globl gObjectEventFrameGfx_Poochyena_Frame3
+gObjectEventFrameGfx_Poochyena_Frame3: @ 0x084C040C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0x600, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C060C
-gObjectEventFrameGfx_JP_084C060C: @ 0x084C060C
+	.globl gObjectEventFrameGfx_Poochyena_Frame4
+gObjectEventFrameGfx_Poochyena_Frame4: @ 0x084C060C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0x800, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C080C
-gObjectEventFrameGfx_JP_084C080C: @ 0x084C080C
+	.globl gObjectEventFrameGfx_Poochyena_Frame5
+gObjectEventFrameGfx_Poochyena_Frame5: @ 0x084C080C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0xA00, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C0A0C
-gObjectEventFrameGfx_JP_084C0A0C: @ 0x084C0A0C
+	.globl gObjectEventFrameGfx_Poochyena_Frame6
+gObjectEventFrameGfx_Poochyena_Frame6: @ 0x084C0A0C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0xC00, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C0C0C
-gObjectEventFrameGfx_JP_084C0C0C: @ 0x084C0C0C
+	.globl gObjectEventFrameGfx_Poochyena_Frame7
+gObjectEventFrameGfx_Poochyena_Frame7: @ 0x084C0C0C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0xE00, 0x200 @ gObjectEventPic_Poochyena frame slice
-	.globl gObjectEventFrameGfx_JP_084C0E0C
-gObjectEventFrameGfx_JP_084C0E0C: @ 0x084C0E0C
+	.globl gObjectEventFrameGfx_Poochyena_Frame8
+gObjectEventFrameGfx_Poochyena_Frame8: @ 0x084C0E0C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/pokemon/poochyena.4bpp", 0x1000, 0x200 @ gObjectEventPic_Poochyena frame slice
 	.globl gObjectEventPal_JP_084C100C
@@ -141,8 +140,8 @@ gObjectEventPal_JP_084C100C: @ 0x084C100C
 	@ unreferenced payload gap: 0x084C100C-0x084C102B
 	.byte 0x0E, 0x53, 0x7F, 0x67, 0x9B, 0x4A, 0x19, 0x3A, 0x6F, 0x29, 0x32, 0x4E, 0xAE, 0x3D, 0x07, 0x29
 	.byte 0xA5, 0x1C, 0x9B, 0x77, 0x1F, 0x2F, 0xF5, 0x2D, 0x18, 0x21, 0xD1, 0x20, 0xFF, 0x7F, 0x00, 0x00
-	.globl gObjectEventFrameGfx_JP_084C102C
-gObjectEventFrameGfx_JP_084C102C: @ 0x084C102C
+	.globl gObjectEventFrameGfx_CableCar_Frame0
+gObjectEventFrameGfx_CableCar_Frame0: @ 0x084C102C
 	@ 4bpp frame payload; byte size = 0x800 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/misc/cable_car.4bpp", 0x0, 0x800 @ gObjectEventPic_CableCar frame slice
 	.globl gObjectEventPal_JP_084C182C
@@ -152,8 +151,8 @@ gObjectEventPal_JP_084C182C: @ 0x084C182C
 	@ unreferenced payload gap: 0x084C182C-0x084C184B
 	.byte 0x00, 0x00, 0xFF, 0x7F, 0x74, 0x6F, 0x2C, 0x46, 0xD1, 0x5A, 0x10, 0x46, 0x8C, 0x3D, 0x28, 0x35
 	.byte 0xC5, 0x2C, 0x31, 0x7B, 0xAC, 0x76, 0xFF, 0x4B, 0x5D, 0x2B, 0xBA, 0x0A, 0xB6, 0x01, 0x11, 0x01
-	.globl gObjectEventFrameGfx_JP_084C184C
-gObjectEventFrameGfx_JP_084C184C: @ 0x084C184C
+	.globl gObjectEventFrameGfx_SSTidal_Frame0
+gObjectEventFrameGfx_SSTidal_Frame0: @ 0x084C184C
 	@ 4bpp frame payload; byte size = 0x780 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/misc/ss_tidal.4bpp", 0x0, 0x780 @ gObjectEventPic_SSTidal frame slice
 	.globl gObjectEventPal_JP_084C1FCC
@@ -211,736 +210,736 @@ gObjectEventPal_JP_084C1FCC: @ 0x084C1FCC
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.globl gObjectEventFrameGfx_JP_084C22EC
-gObjectEventFrameGfx_JP_084C22EC: @ 0x084C22EC
+	.globl gObjectEventFrameGfx_BerryTreeDirtPile_Frame0
+gObjectEventFrameGfx_BerryTreeDirtPile_Frame0: @ 0x084C22EC
 	@ 4bpp frame payload; byte size = 0x80 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/dirt_pile.4bpp", 0x0, 0x80 @ gObjectEventPic_BerryTreeDirtPile frame slice
-	.globl gObjectEventFrameGfx_JP_084C236C
-gObjectEventFrameGfx_JP_084C236C: @ 0x084C236C
+	.globl gObjectEventFrameGfx_BerryTreeSprout_Frame0
+gObjectEventFrameGfx_BerryTreeSprout_Frame0: @ 0x084C236C
 	@ 4bpp frame payload; byte size = 0x80 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sprout.4bpp", 0x0, 0x80 @ gObjectEventPic_BerryTreeSprout frame slice
-	.globl gObjectEventFrameGfx_JP_084C23EC
-gObjectEventFrameGfx_JP_084C23EC: @ 0x084C23EC
+	.globl gObjectEventFrameGfx_BerryTreeSprout_Frame1
+gObjectEventFrameGfx_BerryTreeSprout_Frame1: @ 0x084C23EC
 	@ 4bpp frame payload; byte size = 0x80 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sprout.4bpp", 0x80, 0x80 @ gObjectEventPic_BerryTreeSprout frame slice
-	.globl gObjectEventFrameGfx_JP_084C246C
-gObjectEventFrameGfx_JP_084C246C: @ 0x084C246C
+	.globl gObjectEventFrameGfx_PechaBerryTree_Frame0
+gObjectEventFrameGfx_PechaBerryTree_Frame0: @ 0x084C246C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pecha.4bpp", 0x0, 0x100 @ gObjectEventPic_PechaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C256C
-gObjectEventFrameGfx_JP_084C256C: @ 0x084C256C
+	.globl gObjectEventFrameGfx_PechaBerryTree_Frame1
+gObjectEventFrameGfx_PechaBerryTree_Frame1: @ 0x084C256C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pecha.4bpp", 0x100, 0x100 @ gObjectEventPic_PechaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C266C
-gObjectEventFrameGfx_JP_084C266C: @ 0x084C266C
+	.globl gObjectEventFrameGfx_PechaBerryTree_Frame2
+gObjectEventFrameGfx_PechaBerryTree_Frame2: @ 0x084C266C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pecha.4bpp", 0x200, 0x100 @ gObjectEventPic_PechaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C276C
-gObjectEventFrameGfx_JP_084C276C: @ 0x084C276C
+	.globl gObjectEventFrameGfx_PechaBerryTree_Frame3
+gObjectEventFrameGfx_PechaBerryTree_Frame3: @ 0x084C276C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pecha.4bpp", 0x300, 0x100 @ gObjectEventPic_PechaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C286C
-gObjectEventFrameGfx_JP_084C286C: @ 0x084C286C
+	.globl gObjectEventFrameGfx_PechaBerryTree_Frame4
+gObjectEventFrameGfx_PechaBerryTree_Frame4: @ 0x084C286C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pecha.4bpp", 0x400, 0x100 @ gObjectEventPic_PechaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C296C
-gObjectEventFrameGfx_JP_084C296C: @ 0x084C296C
+	.globl gObjectEventFrameGfx_PechaBerryTree_Frame5
+gObjectEventFrameGfx_PechaBerryTree_Frame5: @ 0x084C296C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pecha.4bpp", 0x500, 0x100 @ gObjectEventPic_PechaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C2A6C
-gObjectEventFrameGfx_JP_084C2A6C: @ 0x084C2A6C
+	.globl gObjectEventFrameGfx_KelpsyBerryTree_Frame0
+gObjectEventFrameGfx_KelpsyBerryTree_Frame0: @ 0x084C2A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/kelpsy.4bpp", 0x0, 0x100 @ gObjectEventPic_KelpsyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C2B6C
-gObjectEventFrameGfx_JP_084C2B6C: @ 0x084C2B6C
+	.globl gObjectEventFrameGfx_KelpsyBerryTree_Frame1
+gObjectEventFrameGfx_KelpsyBerryTree_Frame1: @ 0x084C2B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/kelpsy.4bpp", 0x100, 0x100 @ gObjectEventPic_KelpsyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C2C6C
-gObjectEventFrameGfx_JP_084C2C6C: @ 0x084C2C6C
+	.globl gObjectEventFrameGfx_KelpsyBerryTree_Frame2
+gObjectEventFrameGfx_KelpsyBerryTree_Frame2: @ 0x084C2C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/kelpsy.4bpp", 0x200, 0x100 @ gObjectEventPic_KelpsyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C2D6C
-gObjectEventFrameGfx_JP_084C2D6C: @ 0x084C2D6C
+	.globl gObjectEventFrameGfx_KelpsyBerryTree_Frame3
+gObjectEventFrameGfx_KelpsyBerryTree_Frame3: @ 0x084C2D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/kelpsy.4bpp", 0x300, 0x100 @ gObjectEventPic_KelpsyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C2E6C
-gObjectEventFrameGfx_JP_084C2E6C: @ 0x084C2E6C
+	.globl gObjectEventFrameGfx_KelpsyBerryTree_Frame4
+gObjectEventFrameGfx_KelpsyBerryTree_Frame4: @ 0x084C2E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/kelpsy.4bpp", 0x400, 0x100 @ gObjectEventPic_KelpsyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C2F6C
-gObjectEventFrameGfx_JP_084C2F6C: @ 0x084C2F6C
+	.globl gObjectEventFrameGfx_KelpsyBerryTree_Frame5
+gObjectEventFrameGfx_KelpsyBerryTree_Frame5: @ 0x084C2F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/kelpsy.4bpp", 0x500, 0x100 @ gObjectEventPic_KelpsyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C306C
-gObjectEventFrameGfx_JP_084C306C: @ 0x084C306C
+	.globl gObjectEventFrameGfx_WepearBerryTree_Frame0
+gObjectEventFrameGfx_WepearBerryTree_Frame0: @ 0x084C306C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wepear.4bpp", 0x0, 0x100 @ gObjectEventPic_WepearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C316C
-gObjectEventFrameGfx_JP_084C316C: @ 0x084C316C
+	.globl gObjectEventFrameGfx_WepearBerryTree_Frame1
+gObjectEventFrameGfx_WepearBerryTree_Frame1: @ 0x084C316C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wepear.4bpp", 0x100, 0x100 @ gObjectEventPic_WepearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C326C
-gObjectEventFrameGfx_JP_084C326C: @ 0x084C326C
+	.globl gObjectEventFrameGfx_WepearBerryTree_Frame2
+gObjectEventFrameGfx_WepearBerryTree_Frame2: @ 0x084C326C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wepear.4bpp", 0x200, 0x100 @ gObjectEventPic_WepearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C336C
-gObjectEventFrameGfx_JP_084C336C: @ 0x084C336C
+	.globl gObjectEventFrameGfx_WepearBerryTree_Frame3
+gObjectEventFrameGfx_WepearBerryTree_Frame3: @ 0x084C336C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wepear.4bpp", 0x300, 0x100 @ gObjectEventPic_WepearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C346C
-gObjectEventFrameGfx_JP_084C346C: @ 0x084C346C
+	.globl gObjectEventFrameGfx_WepearBerryTree_Frame4
+gObjectEventFrameGfx_WepearBerryTree_Frame4: @ 0x084C346C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wepear.4bpp", 0x400, 0x100 @ gObjectEventPic_WepearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C356C
-gObjectEventFrameGfx_JP_084C356C: @ 0x084C356C
+	.globl gObjectEventFrameGfx_WepearBerryTree_Frame5
+gObjectEventFrameGfx_WepearBerryTree_Frame5: @ 0x084C356C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wepear.4bpp", 0x500, 0x100 @ gObjectEventPic_WepearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C366C
-gObjectEventFrameGfx_JP_084C366C: @ 0x084C366C
+	.globl gObjectEventFrameGfx_IapapaBerryTree_Frame0
+gObjectEventFrameGfx_IapapaBerryTree_Frame0: @ 0x084C366C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/iapapa.4bpp", 0x0, 0x100 @ gObjectEventPic_IapapaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C376C
-gObjectEventFrameGfx_JP_084C376C: @ 0x084C376C
+	.globl gObjectEventFrameGfx_IapapaBerryTree_Frame1
+gObjectEventFrameGfx_IapapaBerryTree_Frame1: @ 0x084C376C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/iapapa.4bpp", 0x100, 0x100 @ gObjectEventPic_IapapaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C386C
-gObjectEventFrameGfx_JP_084C386C: @ 0x084C386C
+	.globl gObjectEventFrameGfx_IapapaBerryTree_Frame2
+gObjectEventFrameGfx_IapapaBerryTree_Frame2: @ 0x084C386C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/iapapa.4bpp", 0x200, 0x100 @ gObjectEventPic_IapapaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C396C
-gObjectEventFrameGfx_JP_084C396C: @ 0x084C396C
+	.globl gObjectEventFrameGfx_IapapaBerryTree_Frame3
+gObjectEventFrameGfx_IapapaBerryTree_Frame3: @ 0x084C396C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/iapapa.4bpp", 0x300, 0x100 @ gObjectEventPic_IapapaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C3A6C
-gObjectEventFrameGfx_JP_084C3A6C: @ 0x084C3A6C
+	.globl gObjectEventFrameGfx_IapapaBerryTree_Frame4
+gObjectEventFrameGfx_IapapaBerryTree_Frame4: @ 0x084C3A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/iapapa.4bpp", 0x400, 0x100 @ gObjectEventPic_IapapaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C3B6C
-gObjectEventFrameGfx_JP_084C3B6C: @ 0x084C3B6C
+	.globl gObjectEventFrameGfx_IapapaBerryTree_Frame5
+gObjectEventFrameGfx_IapapaBerryTree_Frame5: @ 0x084C3B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/iapapa.4bpp", 0x500, 0x100 @ gObjectEventPic_IapapaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C3C6C
-gObjectEventFrameGfx_JP_084C3C6C: @ 0x084C3C6C
+	.globl gObjectEventFrameGfx_CheriBerryTree_Frame0
+gObjectEventFrameGfx_CheriBerryTree_Frame0: @ 0x084C3C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cheri.4bpp", 0x0, 0x100 @ gObjectEventPic_CheriBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C3D6C
-gObjectEventFrameGfx_JP_084C3D6C: @ 0x084C3D6C
+	.globl gObjectEventFrameGfx_CheriBerryTree_Frame1
+gObjectEventFrameGfx_CheriBerryTree_Frame1: @ 0x084C3D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cheri.4bpp", 0x100, 0x100 @ gObjectEventPic_CheriBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C3E6C
-gObjectEventFrameGfx_JP_084C3E6C: @ 0x084C3E6C
+	.globl gObjectEventFrameGfx_CheriBerryTree_Frame2
+gObjectEventFrameGfx_CheriBerryTree_Frame2: @ 0x084C3E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cheri.4bpp", 0x200, 0x100 @ gObjectEventPic_CheriBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C3F6C
-gObjectEventFrameGfx_JP_084C3F6C: @ 0x084C3F6C
+	.globl gObjectEventFrameGfx_CheriBerryTree_Frame3
+gObjectEventFrameGfx_CheriBerryTree_Frame3: @ 0x084C3F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cheri.4bpp", 0x300, 0x100 @ gObjectEventPic_CheriBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C406C
-gObjectEventFrameGfx_JP_084C406C: @ 0x084C406C
+	.globl gObjectEventFrameGfx_CheriBerryTree_Frame4
+gObjectEventFrameGfx_CheriBerryTree_Frame4: @ 0x084C406C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cheri.4bpp", 0x400, 0x100 @ gObjectEventPic_CheriBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C416C
-gObjectEventFrameGfx_JP_084C416C: @ 0x084C416C
+	.globl gObjectEventFrameGfx_CheriBerryTree_Frame5
+gObjectEventFrameGfx_CheriBerryTree_Frame5: @ 0x084C416C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cheri.4bpp", 0x500, 0x100 @ gObjectEventPic_CheriBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C426C
-gObjectEventFrameGfx_JP_084C426C: @ 0x084C426C
+	.globl gObjectEventFrameGfx_FigyBerryTree_Frame0
+gObjectEventFrameGfx_FigyBerryTree_Frame0: @ 0x084C426C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/figy.4bpp", 0x0, 0x100 @ gObjectEventPic_FigyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C436C
-gObjectEventFrameGfx_JP_084C436C: @ 0x084C436C
+	.globl gObjectEventFrameGfx_FigyBerryTree_Frame1
+gObjectEventFrameGfx_FigyBerryTree_Frame1: @ 0x084C436C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/figy.4bpp", 0x100, 0x100 @ gObjectEventPic_FigyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C446C
-gObjectEventFrameGfx_JP_084C446C: @ 0x084C446C
+	.globl gObjectEventFrameGfx_FigyBerryTree_Frame2
+gObjectEventFrameGfx_FigyBerryTree_Frame2: @ 0x084C446C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/figy.4bpp", 0x200, 0x100 @ gObjectEventPic_FigyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C456C
-gObjectEventFrameGfx_JP_084C456C: @ 0x084C456C
+	.globl gObjectEventFrameGfx_FigyBerryTree_Frame3
+gObjectEventFrameGfx_FigyBerryTree_Frame3: @ 0x084C456C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/figy.4bpp", 0x300, 0x100 @ gObjectEventPic_FigyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C466C
-gObjectEventFrameGfx_JP_084C466C: @ 0x084C466C
+	.globl gObjectEventFrameGfx_FigyBerryTree_Frame4
+gObjectEventFrameGfx_FigyBerryTree_Frame4: @ 0x084C466C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/figy.4bpp", 0x400, 0x100 @ gObjectEventPic_FigyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C476C
-gObjectEventFrameGfx_JP_084C476C: @ 0x084C476C
+	.globl gObjectEventFrameGfx_FigyBerryTree_Frame5
+gObjectEventFrameGfx_FigyBerryTree_Frame5: @ 0x084C476C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/figy.4bpp", 0x500, 0x100 @ gObjectEventPic_FigyBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C486C
-gObjectEventFrameGfx_JP_084C486C: @ 0x084C486C
+	.globl gObjectEventFrameGfx_MagoBerryTree_Frame0
+gObjectEventFrameGfx_MagoBerryTree_Frame0: @ 0x084C486C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/mago.4bpp", 0x0, 0x100 @ gObjectEventPic_MagoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C496C
-gObjectEventFrameGfx_JP_084C496C: @ 0x084C496C
+	.globl gObjectEventFrameGfx_MagoBerryTree_Frame1
+gObjectEventFrameGfx_MagoBerryTree_Frame1: @ 0x084C496C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/mago.4bpp", 0x100, 0x100 @ gObjectEventPic_MagoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C4A6C
-gObjectEventFrameGfx_JP_084C4A6C: @ 0x084C4A6C
+	.globl gObjectEventFrameGfx_MagoBerryTree_Frame2
+gObjectEventFrameGfx_MagoBerryTree_Frame2: @ 0x084C4A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/mago.4bpp", 0x200, 0x100 @ gObjectEventPic_MagoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C4B6C
-gObjectEventFrameGfx_JP_084C4B6C: @ 0x084C4B6C
+	.globl gObjectEventFrameGfx_MagoBerryTree_Frame3
+gObjectEventFrameGfx_MagoBerryTree_Frame3: @ 0x084C4B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/mago.4bpp", 0x300, 0x100 @ gObjectEventPic_MagoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C4C6C
-gObjectEventFrameGfx_JP_084C4C6C: @ 0x084C4C6C
+	.globl gObjectEventFrameGfx_MagoBerryTree_Frame4
+gObjectEventFrameGfx_MagoBerryTree_Frame4: @ 0x084C4C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/mago.4bpp", 0x400, 0x100 @ gObjectEventPic_MagoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C4D6C
-gObjectEventFrameGfx_JP_084C4D6C: @ 0x084C4D6C
+	.globl gObjectEventFrameGfx_MagoBerryTree_Frame5
+gObjectEventFrameGfx_MagoBerryTree_Frame5: @ 0x084C4D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/mago.4bpp", 0x500, 0x100 @ gObjectEventPic_MagoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C4E6C
-gObjectEventFrameGfx_JP_084C4E6C: @ 0x084C4E6C
+	.globl gObjectEventFrameGfx_LumBerryTree_Frame0
+gObjectEventFrameGfx_LumBerryTree_Frame0: @ 0x084C4E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lum.4bpp", 0x0, 0x100 @ gObjectEventPic_LumBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C4F6C
-gObjectEventFrameGfx_JP_084C4F6C: @ 0x084C4F6C
+	.globl gObjectEventFrameGfx_LumBerryTree_Frame1
+gObjectEventFrameGfx_LumBerryTree_Frame1: @ 0x084C4F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lum.4bpp", 0x100, 0x100 @ gObjectEventPic_LumBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C506C
-gObjectEventFrameGfx_JP_084C506C: @ 0x084C506C
+	.globl gObjectEventFrameGfx_LumBerryTree_Frame2
+gObjectEventFrameGfx_LumBerryTree_Frame2: @ 0x084C506C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lum.4bpp", 0x200, 0x100 @ gObjectEventPic_LumBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C516C
-gObjectEventFrameGfx_JP_084C516C: @ 0x084C516C
+	.globl gObjectEventFrameGfx_LumBerryTree_Frame3
+gObjectEventFrameGfx_LumBerryTree_Frame3: @ 0x084C516C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lum.4bpp", 0x300, 0x100 @ gObjectEventPic_LumBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C526C
-gObjectEventFrameGfx_JP_084C526C: @ 0x084C526C
+	.globl gObjectEventFrameGfx_LumBerryTree_Frame4
+gObjectEventFrameGfx_LumBerryTree_Frame4: @ 0x084C526C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lum.4bpp", 0x400, 0x100 @ gObjectEventPic_LumBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C536C
-gObjectEventFrameGfx_JP_084C536C: @ 0x084C536C
+	.globl gObjectEventFrameGfx_LumBerryTree_Frame5
+gObjectEventFrameGfx_LumBerryTree_Frame5: @ 0x084C536C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lum.4bpp", 0x500, 0x100 @ gObjectEventPic_LumBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C546C
-gObjectEventFrameGfx_JP_084C546C: @ 0x084C546C
+	.globl gObjectEventFrameGfx_RazzBerryTree_Frame0
+gObjectEventFrameGfx_RazzBerryTree_Frame0: @ 0x084C546C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/razz.4bpp", 0x0, 0x100 @ gObjectEventPic_RazzBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C556C
-gObjectEventFrameGfx_JP_084C556C: @ 0x084C556C
+	.globl gObjectEventFrameGfx_RazzBerryTree_Frame1
+gObjectEventFrameGfx_RazzBerryTree_Frame1: @ 0x084C556C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/razz.4bpp", 0x100, 0x100 @ gObjectEventPic_RazzBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C566C
-gObjectEventFrameGfx_JP_084C566C: @ 0x084C566C
+	.globl gObjectEventFrameGfx_RazzBerryTree_Frame2
+gObjectEventFrameGfx_RazzBerryTree_Frame2: @ 0x084C566C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/razz.4bpp", 0x200, 0x100 @ gObjectEventPic_RazzBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C576C
-gObjectEventFrameGfx_JP_084C576C: @ 0x084C576C
+	.globl gObjectEventFrameGfx_RazzBerryTree_Frame3
+gObjectEventFrameGfx_RazzBerryTree_Frame3: @ 0x084C576C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/razz.4bpp", 0x300, 0x100 @ gObjectEventPic_RazzBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C586C
-gObjectEventFrameGfx_JP_084C586C: @ 0x084C586C
+	.globl gObjectEventFrameGfx_RazzBerryTree_Frame4
+gObjectEventFrameGfx_RazzBerryTree_Frame4: @ 0x084C586C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/razz.4bpp", 0x400, 0x100 @ gObjectEventPic_RazzBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C596C
-gObjectEventFrameGfx_JP_084C596C: @ 0x084C596C
+	.globl gObjectEventFrameGfx_RazzBerryTree_Frame5
+gObjectEventFrameGfx_RazzBerryTree_Frame5: @ 0x084C596C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/razz.4bpp", 0x500, 0x100 @ gObjectEventPic_RazzBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C5A6C
-gObjectEventFrameGfx_JP_084C5A6C: @ 0x084C5A6C
+	.globl gObjectEventFrameGfx_GrepaBerryTree_Frame0
+gObjectEventFrameGfx_GrepaBerryTree_Frame0: @ 0x084C5A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/grepa.4bpp", 0x0, 0x100 @ gObjectEventPic_GrepaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C5B6C
-gObjectEventFrameGfx_JP_084C5B6C: @ 0x084C5B6C
+	.globl gObjectEventFrameGfx_GrepaBerryTree_Frame1
+gObjectEventFrameGfx_GrepaBerryTree_Frame1: @ 0x084C5B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/grepa.4bpp", 0x100, 0x100 @ gObjectEventPic_GrepaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C5C6C
-gObjectEventFrameGfx_JP_084C5C6C: @ 0x084C5C6C
+	.globl gObjectEventFrameGfx_GrepaBerryTree_Frame2
+gObjectEventFrameGfx_GrepaBerryTree_Frame2: @ 0x084C5C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/grepa.4bpp", 0x200, 0x100 @ gObjectEventPic_GrepaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C5D6C
-gObjectEventFrameGfx_JP_084C5D6C: @ 0x084C5D6C
+	.globl gObjectEventFrameGfx_GrepaBerryTree_Frame3
+gObjectEventFrameGfx_GrepaBerryTree_Frame3: @ 0x084C5D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/grepa.4bpp", 0x300, 0x100 @ gObjectEventPic_GrepaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C5E6C
-gObjectEventFrameGfx_JP_084C5E6C: @ 0x084C5E6C
+	.globl gObjectEventFrameGfx_GrepaBerryTree_Frame4
+gObjectEventFrameGfx_GrepaBerryTree_Frame4: @ 0x084C5E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/grepa.4bpp", 0x400, 0x100 @ gObjectEventPic_GrepaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C5F6C
-gObjectEventFrameGfx_JP_084C5F6C: @ 0x084C5F6C
+	.globl gObjectEventFrameGfx_GrepaBerryTree_Frame5
+gObjectEventFrameGfx_GrepaBerryTree_Frame5: @ 0x084C5F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/grepa.4bpp", 0x500, 0x100 @ gObjectEventPic_GrepaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C606C
-gObjectEventFrameGfx_JP_084C606C: @ 0x084C606C
+	.globl gObjectEventFrameGfx_RabutaBerryTree_Frame0
+gObjectEventFrameGfx_RabutaBerryTree_Frame0: @ 0x084C606C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rabuta.4bpp", 0x0, 0x100 @ gObjectEventPic_RabutaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C616C
-gObjectEventFrameGfx_JP_084C616C: @ 0x084C616C
+	.globl gObjectEventFrameGfx_RabutaBerryTree_Frame1
+gObjectEventFrameGfx_RabutaBerryTree_Frame1: @ 0x084C616C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rabuta.4bpp", 0x100, 0x100 @ gObjectEventPic_RabutaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C626C
-gObjectEventFrameGfx_JP_084C626C: @ 0x084C626C
+	.globl gObjectEventFrameGfx_RabutaBerryTree_Frame2
+gObjectEventFrameGfx_RabutaBerryTree_Frame2: @ 0x084C626C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rabuta.4bpp", 0x200, 0x100 @ gObjectEventPic_RabutaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C636C
-gObjectEventFrameGfx_JP_084C636C: @ 0x084C636C
+	.globl gObjectEventFrameGfx_RabutaBerryTree_Frame3
+gObjectEventFrameGfx_RabutaBerryTree_Frame3: @ 0x084C636C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rabuta.4bpp", 0x300, 0x100 @ gObjectEventPic_RabutaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C646C
-gObjectEventFrameGfx_JP_084C646C: @ 0x084C646C
+	.globl gObjectEventFrameGfx_RabutaBerryTree_Frame4
+gObjectEventFrameGfx_RabutaBerryTree_Frame4: @ 0x084C646C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rabuta.4bpp", 0x400, 0x100 @ gObjectEventPic_RabutaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C656C
-gObjectEventFrameGfx_JP_084C656C: @ 0x084C656C
+	.globl gObjectEventFrameGfx_RabutaBerryTree_Frame5
+gObjectEventFrameGfx_RabutaBerryTree_Frame5: @ 0x084C656C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rabuta.4bpp", 0x500, 0x100 @ gObjectEventPic_RabutaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C666C
-gObjectEventFrameGfx_JP_084C666C: @ 0x084C666C
+	.globl gObjectEventFrameGfx_NomelBerryTree_Frame0
+gObjectEventFrameGfx_NomelBerryTree_Frame0: @ 0x084C666C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/nomel.4bpp", 0x0, 0x100 @ gObjectEventPic_NomelBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C676C
-gObjectEventFrameGfx_JP_084C676C: @ 0x084C676C
+	.globl gObjectEventFrameGfx_NomelBerryTree_Frame1
+gObjectEventFrameGfx_NomelBerryTree_Frame1: @ 0x084C676C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/nomel.4bpp", 0x100, 0x100 @ gObjectEventPic_NomelBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C686C
-gObjectEventFrameGfx_JP_084C686C: @ 0x084C686C
+	.globl gObjectEventFrameGfx_NomelBerryTree_Frame2
+gObjectEventFrameGfx_NomelBerryTree_Frame2: @ 0x084C686C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/nomel.4bpp", 0x200, 0x100 @ gObjectEventPic_NomelBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C696C
-gObjectEventFrameGfx_JP_084C696C: @ 0x084C696C
+	.globl gObjectEventFrameGfx_NomelBerryTree_Frame3
+gObjectEventFrameGfx_NomelBerryTree_Frame3: @ 0x084C696C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/nomel.4bpp", 0x300, 0x100 @ gObjectEventPic_NomelBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C6A6C
-gObjectEventFrameGfx_JP_084C6A6C: @ 0x084C6A6C
+	.globl gObjectEventFrameGfx_NomelBerryTree_Frame4
+gObjectEventFrameGfx_NomelBerryTree_Frame4: @ 0x084C6A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/nomel.4bpp", 0x400, 0x100 @ gObjectEventPic_NomelBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C6B6C
-gObjectEventFrameGfx_JP_084C6B6C: @ 0x084C6B6C
+	.globl gObjectEventFrameGfx_NomelBerryTree_Frame5
+gObjectEventFrameGfx_NomelBerryTree_Frame5: @ 0x084C6B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/nomel.4bpp", 0x500, 0x100 @ gObjectEventPic_NomelBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C6C6C
-gObjectEventFrameGfx_JP_084C6C6C: @ 0x084C6C6C
+	.globl gObjectEventFrameGfx_LeppaBerryTree_Frame0
+gObjectEventFrameGfx_LeppaBerryTree_Frame0: @ 0x084C6C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/leppa.4bpp", 0x0, 0x100 @ gObjectEventPic_LeppaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C6D6C
-gObjectEventFrameGfx_JP_084C6D6C: @ 0x084C6D6C
+	.globl gObjectEventFrameGfx_LeppaBerryTree_Frame1
+gObjectEventFrameGfx_LeppaBerryTree_Frame1: @ 0x084C6D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/leppa.4bpp", 0x100, 0x100 @ gObjectEventPic_LeppaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C6E6C
-gObjectEventFrameGfx_JP_084C6E6C: @ 0x084C6E6C
+	.globl gObjectEventFrameGfx_LeppaBerryTree_Frame2
+gObjectEventFrameGfx_LeppaBerryTree_Frame2: @ 0x084C6E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/leppa.4bpp", 0x200, 0x100 @ gObjectEventPic_LeppaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C6F6C
-gObjectEventFrameGfx_JP_084C6F6C: @ 0x084C6F6C
+	.globl gObjectEventFrameGfx_LeppaBerryTree_Frame3
+gObjectEventFrameGfx_LeppaBerryTree_Frame3: @ 0x084C6F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/leppa.4bpp", 0x300, 0x100 @ gObjectEventPic_LeppaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C706C
-gObjectEventFrameGfx_JP_084C706C: @ 0x084C706C
+	.globl gObjectEventFrameGfx_LeppaBerryTree_Frame4
+gObjectEventFrameGfx_LeppaBerryTree_Frame4: @ 0x084C706C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/leppa.4bpp", 0x400, 0x100 @ gObjectEventPic_LeppaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C716C
-gObjectEventFrameGfx_JP_084C716C: @ 0x084C716C
+	.globl gObjectEventFrameGfx_LeppaBerryTree_Frame5
+gObjectEventFrameGfx_LeppaBerryTree_Frame5: @ 0x084C716C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/leppa.4bpp", 0x500, 0x100 @ gObjectEventPic_LeppaBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C726C
-gObjectEventFrameGfx_JP_084C726C: @ 0x084C726C
+	.globl gObjectEventFrameGfx_LiechiBerryTree_Frame0
+gObjectEventFrameGfx_LiechiBerryTree_Frame0: @ 0x084C726C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/liechi.4bpp", 0x0, 0x100 @ gObjectEventPic_LiechiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C736C
-gObjectEventFrameGfx_JP_084C736C: @ 0x084C736C
+	.globl gObjectEventFrameGfx_LiechiBerryTree_Frame1
+gObjectEventFrameGfx_LiechiBerryTree_Frame1: @ 0x084C736C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/liechi.4bpp", 0x100, 0x100 @ gObjectEventPic_LiechiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C746C
-gObjectEventFrameGfx_JP_084C746C: @ 0x084C746C
+	.globl gObjectEventFrameGfx_LiechiBerryTree_Frame2
+gObjectEventFrameGfx_LiechiBerryTree_Frame2: @ 0x084C746C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/liechi.4bpp", 0x200, 0x100 @ gObjectEventPic_LiechiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C756C
-gObjectEventFrameGfx_JP_084C756C: @ 0x084C756C
+	.globl gObjectEventFrameGfx_LiechiBerryTree_Frame3
+gObjectEventFrameGfx_LiechiBerryTree_Frame3: @ 0x084C756C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/liechi.4bpp", 0x300, 0x100 @ gObjectEventPic_LiechiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C766C
-gObjectEventFrameGfx_JP_084C766C: @ 0x084C766C
+	.globl gObjectEventFrameGfx_LiechiBerryTree_Frame4
+gObjectEventFrameGfx_LiechiBerryTree_Frame4: @ 0x084C766C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/liechi.4bpp", 0x400, 0x100 @ gObjectEventPic_LiechiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C776C
-gObjectEventFrameGfx_JP_084C776C: @ 0x084C776C
+	.globl gObjectEventFrameGfx_LiechiBerryTree_Frame5
+gObjectEventFrameGfx_LiechiBerryTree_Frame5: @ 0x084C776C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/liechi.4bpp", 0x500, 0x100 @ gObjectEventPic_LiechiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C786C
-gObjectEventFrameGfx_JP_084C786C: @ 0x084C786C
+	.globl gObjectEventFrameGfx_HondewBerryTree_Frame0
+gObjectEventFrameGfx_HondewBerryTree_Frame0: @ 0x084C786C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/hondew.4bpp", 0x0, 0x100 @ gObjectEventPic_HondewBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C796C
-gObjectEventFrameGfx_JP_084C796C: @ 0x084C796C
+	.globl gObjectEventFrameGfx_HondewBerryTree_Frame1
+gObjectEventFrameGfx_HondewBerryTree_Frame1: @ 0x084C796C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/hondew.4bpp", 0x100, 0x100 @ gObjectEventPic_HondewBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C7A6C
-gObjectEventFrameGfx_JP_084C7A6C: @ 0x084C7A6C
+	.globl gObjectEventFrameGfx_HondewBerryTree_Frame2
+gObjectEventFrameGfx_HondewBerryTree_Frame2: @ 0x084C7A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/hondew.4bpp", 0x200, 0x100 @ gObjectEventPic_HondewBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C7B6C
-gObjectEventFrameGfx_JP_084C7B6C: @ 0x084C7B6C
+	.globl gObjectEventFrameGfx_HondewBerryTree_Frame3
+gObjectEventFrameGfx_HondewBerryTree_Frame3: @ 0x084C7B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/hondew.4bpp", 0x300, 0x100 @ gObjectEventPic_HondewBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C7C6C
-gObjectEventFrameGfx_JP_084C7C6C: @ 0x084C7C6C
+	.globl gObjectEventFrameGfx_HondewBerryTree_Frame4
+gObjectEventFrameGfx_HondewBerryTree_Frame4: @ 0x084C7C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/hondew.4bpp", 0x400, 0x100 @ gObjectEventPic_HondewBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C7D6C
-gObjectEventFrameGfx_JP_084C7D6C: @ 0x084C7D6C
+	.globl gObjectEventFrameGfx_HondewBerryTree_Frame5
+gObjectEventFrameGfx_HondewBerryTree_Frame5: @ 0x084C7D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/hondew.4bpp", 0x500, 0x100 @ gObjectEventPic_HondewBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C7E6C
-gObjectEventFrameGfx_JP_084C7E6C: @ 0x084C7E6C
+	.globl gObjectEventFrameGfx_AguavBerryTree_Frame0
+gObjectEventFrameGfx_AguavBerryTree_Frame0: @ 0x084C7E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aguav.4bpp", 0x0, 0x100 @ gObjectEventPic_AguavBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C7F6C
-gObjectEventFrameGfx_JP_084C7F6C: @ 0x084C7F6C
+	.globl gObjectEventFrameGfx_AguavBerryTree_Frame1
+gObjectEventFrameGfx_AguavBerryTree_Frame1: @ 0x084C7F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aguav.4bpp", 0x100, 0x100 @ gObjectEventPic_AguavBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C806C
-gObjectEventFrameGfx_JP_084C806C: @ 0x084C806C
+	.globl gObjectEventFrameGfx_AguavBerryTree_Frame2
+gObjectEventFrameGfx_AguavBerryTree_Frame2: @ 0x084C806C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aguav.4bpp", 0x200, 0x100 @ gObjectEventPic_AguavBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C816C
-gObjectEventFrameGfx_JP_084C816C: @ 0x084C816C
+	.globl gObjectEventFrameGfx_AguavBerryTree_Frame3
+gObjectEventFrameGfx_AguavBerryTree_Frame3: @ 0x084C816C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aguav.4bpp", 0x300, 0x100 @ gObjectEventPic_AguavBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C826C
-gObjectEventFrameGfx_JP_084C826C: @ 0x084C826C
+	.globl gObjectEventFrameGfx_AguavBerryTree_Frame4
+gObjectEventFrameGfx_AguavBerryTree_Frame4: @ 0x084C826C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aguav.4bpp", 0x400, 0x100 @ gObjectEventPic_AguavBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C836C
-gObjectEventFrameGfx_JP_084C836C: @ 0x084C836C
+	.globl gObjectEventFrameGfx_AguavBerryTree_Frame5
+gObjectEventFrameGfx_AguavBerryTree_Frame5: @ 0x084C836C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aguav.4bpp", 0x500, 0x100 @ gObjectEventPic_AguavBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C846C
-gObjectEventFrameGfx_JP_084C846C: @ 0x084C846C
+	.globl gObjectEventFrameGfx_WikiBerryTree_Frame0
+gObjectEventFrameGfx_WikiBerryTree_Frame0: @ 0x084C846C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wiki.4bpp", 0x0, 0x100 @ gObjectEventPic_WikiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C856C
-gObjectEventFrameGfx_JP_084C856C: @ 0x084C856C
+	.globl gObjectEventFrameGfx_WikiBerryTree_Frame1
+gObjectEventFrameGfx_WikiBerryTree_Frame1: @ 0x084C856C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wiki.4bpp", 0x100, 0x100 @ gObjectEventPic_WikiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C866C
-gObjectEventFrameGfx_JP_084C866C: @ 0x084C866C
+	.globl gObjectEventFrameGfx_WikiBerryTree_Frame2
+gObjectEventFrameGfx_WikiBerryTree_Frame2: @ 0x084C866C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wiki.4bpp", 0x200, 0x100 @ gObjectEventPic_WikiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C876C
-gObjectEventFrameGfx_JP_084C876C: @ 0x084C876C
+	.globl gObjectEventFrameGfx_WikiBerryTree_Frame3
+gObjectEventFrameGfx_WikiBerryTree_Frame3: @ 0x084C876C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wiki.4bpp", 0x300, 0x100 @ gObjectEventPic_WikiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C886C
-gObjectEventFrameGfx_JP_084C886C: @ 0x084C886C
+	.globl gObjectEventFrameGfx_WikiBerryTree_Frame4
+gObjectEventFrameGfx_WikiBerryTree_Frame4: @ 0x084C886C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wiki.4bpp", 0x400, 0x100 @ gObjectEventPic_WikiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C896C
-gObjectEventFrameGfx_JP_084C896C: @ 0x084C896C
+	.globl gObjectEventFrameGfx_WikiBerryTree_Frame5
+gObjectEventFrameGfx_WikiBerryTree_Frame5: @ 0x084C896C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/wiki.4bpp", 0x500, 0x100 @ gObjectEventPic_WikiBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C8A6C
-gObjectEventFrameGfx_JP_084C8A6C: @ 0x084C8A6C
+	.globl gObjectEventFrameGfx_PomegBerryTree_Frame0
+gObjectEventFrameGfx_PomegBerryTree_Frame0: @ 0x084C8A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pomeg.4bpp", 0x0, 0x100 @ gObjectEventPic_PomegBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C8B6C
-gObjectEventFrameGfx_JP_084C8B6C: @ 0x084C8B6C
+	.globl gObjectEventFrameGfx_PomegBerryTree_Frame1
+gObjectEventFrameGfx_PomegBerryTree_Frame1: @ 0x084C8B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pomeg.4bpp", 0x100, 0x100 @ gObjectEventPic_PomegBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C8C6C
-gObjectEventFrameGfx_JP_084C8C6C: @ 0x084C8C6C
+	.globl gObjectEventFrameGfx_PomegBerryTree_Frame2
+gObjectEventFrameGfx_PomegBerryTree_Frame2: @ 0x084C8C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pomeg.4bpp", 0x200, 0x100 @ gObjectEventPic_PomegBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C8D6C
-gObjectEventFrameGfx_JP_084C8D6C: @ 0x084C8D6C
+	.globl gObjectEventFrameGfx_PomegBerryTree_Frame3
+gObjectEventFrameGfx_PomegBerryTree_Frame3: @ 0x084C8D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pomeg.4bpp", 0x300, 0x100 @ gObjectEventPic_PomegBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C8E6C
-gObjectEventFrameGfx_JP_084C8E6C: @ 0x084C8E6C
+	.globl gObjectEventFrameGfx_PomegBerryTree_Frame4
+gObjectEventFrameGfx_PomegBerryTree_Frame4: @ 0x084C8E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pomeg.4bpp", 0x400, 0x100 @ gObjectEventPic_PomegBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C8F6C
-gObjectEventFrameGfx_JP_084C8F6C: @ 0x084C8F6C
+	.globl gObjectEventFrameGfx_PomegBerryTree_Frame5
+gObjectEventFrameGfx_PomegBerryTree_Frame5: @ 0x084C8F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pomeg.4bpp", 0x500, 0x100 @ gObjectEventPic_PomegBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C906C
-gObjectEventFrameGfx_JP_084C906C: @ 0x084C906C
+	.globl gObjectEventFrameGfx_RawstBerryTree_Frame0
+gObjectEventFrameGfx_RawstBerryTree_Frame0: @ 0x084C906C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rawst.4bpp", 0x0, 0x100 @ gObjectEventPic_RawstBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C916C
-gObjectEventFrameGfx_JP_084C916C: @ 0x084C916C
+	.globl gObjectEventFrameGfx_RawstBerryTree_Frame1
+gObjectEventFrameGfx_RawstBerryTree_Frame1: @ 0x084C916C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rawst.4bpp", 0x100, 0x100 @ gObjectEventPic_RawstBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C926C
-gObjectEventFrameGfx_JP_084C926C: @ 0x084C926C
+	.globl gObjectEventFrameGfx_RawstBerryTree_Frame2
+gObjectEventFrameGfx_RawstBerryTree_Frame2: @ 0x084C926C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rawst.4bpp", 0x200, 0x100 @ gObjectEventPic_RawstBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C936C
-gObjectEventFrameGfx_JP_084C936C: @ 0x084C936C
+	.globl gObjectEventFrameGfx_RawstBerryTree_Frame3
+gObjectEventFrameGfx_RawstBerryTree_Frame3: @ 0x084C936C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rawst.4bpp", 0x300, 0x100 @ gObjectEventPic_RawstBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C946C
-gObjectEventFrameGfx_JP_084C946C: @ 0x084C946C
+	.globl gObjectEventFrameGfx_RawstBerryTree_Frame4
+gObjectEventFrameGfx_RawstBerryTree_Frame4: @ 0x084C946C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rawst.4bpp", 0x400, 0x100 @ gObjectEventPic_RawstBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C956C
-gObjectEventFrameGfx_JP_084C956C: @ 0x084C956C
+	.globl gObjectEventFrameGfx_RawstBerryTree_Frame5
+gObjectEventFrameGfx_RawstBerryTree_Frame5: @ 0x084C956C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/rawst.4bpp", 0x500, 0x100 @ gObjectEventPic_RawstBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C966C
-gObjectEventFrameGfx_JP_084C966C: @ 0x084C966C
+	.globl gObjectEventFrameGfx_SpelonBerryTree_Frame0
+gObjectEventFrameGfx_SpelonBerryTree_Frame0: @ 0x084C966C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/spelon.4bpp", 0x0, 0x100 @ gObjectEventPic_SpelonBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C976C
-gObjectEventFrameGfx_JP_084C976C: @ 0x084C976C
+	.globl gObjectEventFrameGfx_SpelonBerryTree_Frame1
+gObjectEventFrameGfx_SpelonBerryTree_Frame1: @ 0x084C976C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/spelon.4bpp", 0x100, 0x100 @ gObjectEventPic_SpelonBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C986C
-gObjectEventFrameGfx_JP_084C986C: @ 0x084C986C
+	.globl gObjectEventFrameGfx_SpelonBerryTree_Frame2
+gObjectEventFrameGfx_SpelonBerryTree_Frame2: @ 0x084C986C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/spelon.4bpp", 0x200, 0x100 @ gObjectEventPic_SpelonBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C996C
-gObjectEventFrameGfx_JP_084C996C: @ 0x084C996C
+	.globl gObjectEventFrameGfx_SpelonBerryTree_Frame3
+gObjectEventFrameGfx_SpelonBerryTree_Frame3: @ 0x084C996C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/spelon.4bpp", 0x300, 0x100 @ gObjectEventPic_SpelonBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C9A6C
-gObjectEventFrameGfx_JP_084C9A6C: @ 0x084C9A6C
+	.globl gObjectEventFrameGfx_SpelonBerryTree_Frame4
+gObjectEventFrameGfx_SpelonBerryTree_Frame4: @ 0x084C9A6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/spelon.4bpp", 0x400, 0x100 @ gObjectEventPic_SpelonBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C9B6C
-gObjectEventFrameGfx_JP_084C9B6C: @ 0x084C9B6C
+	.globl gObjectEventFrameGfx_SpelonBerryTree_Frame5
+gObjectEventFrameGfx_SpelonBerryTree_Frame5: @ 0x084C9B6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/spelon.4bpp", 0x500, 0x100 @ gObjectEventPic_SpelonBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C9C6C
-gObjectEventFrameGfx_JP_084C9C6C: @ 0x084C9C6C
+	.globl gObjectEventFrameGfx_ChestoBerryTree_Frame0
+gObjectEventFrameGfx_ChestoBerryTree_Frame0: @ 0x084C9C6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/chesto.4bpp", 0x0, 0x100 @ gObjectEventPic_ChestoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C9D6C
-gObjectEventFrameGfx_JP_084C9D6C: @ 0x084C9D6C
+	.globl gObjectEventFrameGfx_ChestoBerryTree_Frame1
+gObjectEventFrameGfx_ChestoBerryTree_Frame1: @ 0x084C9D6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/chesto.4bpp", 0x100, 0x100 @ gObjectEventPic_ChestoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C9E6C
-gObjectEventFrameGfx_JP_084C9E6C: @ 0x084C9E6C
+	.globl gObjectEventFrameGfx_ChestoBerryTree_Frame2
+gObjectEventFrameGfx_ChestoBerryTree_Frame2: @ 0x084C9E6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/chesto.4bpp", 0x200, 0x100 @ gObjectEventPic_ChestoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084C9F6C
-gObjectEventFrameGfx_JP_084C9F6C: @ 0x084C9F6C
+	.globl gObjectEventFrameGfx_ChestoBerryTree_Frame3
+gObjectEventFrameGfx_ChestoBerryTree_Frame3: @ 0x084C9F6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/chesto.4bpp", 0x300, 0x100 @ gObjectEventPic_ChestoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA06C
-gObjectEventFrameGfx_JP_084CA06C: @ 0x084CA06C
+	.globl gObjectEventFrameGfx_ChestoBerryTree_Frame4
+gObjectEventFrameGfx_ChestoBerryTree_Frame4: @ 0x084CA06C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/chesto.4bpp", 0x400, 0x100 @ gObjectEventPic_ChestoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA16C
-gObjectEventFrameGfx_JP_084CA16C: @ 0x084CA16C
+	.globl gObjectEventFrameGfx_ChestoBerryTree_Frame5
+gObjectEventFrameGfx_ChestoBerryTree_Frame5: @ 0x084CA16C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/chesto.4bpp", 0x500, 0x100 @ gObjectEventPic_ChestoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA26C
-gObjectEventFrameGfx_JP_084CA26C: @ 0x084CA26C
+	.globl gObjectEventFrameGfx_OranBerryTree_Frame0
+gObjectEventFrameGfx_OranBerryTree_Frame0: @ 0x084CA26C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/oran.4bpp", 0x0, 0x100 @ gObjectEventPic_OranBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA36C
-gObjectEventFrameGfx_JP_084CA36C: @ 0x084CA36C
+	.globl gObjectEventFrameGfx_OranBerryTree_Frame1
+gObjectEventFrameGfx_OranBerryTree_Frame1: @ 0x084CA36C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/oran.4bpp", 0x100, 0x100 @ gObjectEventPic_OranBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA46C
-gObjectEventFrameGfx_JP_084CA46C: @ 0x084CA46C
+	.globl gObjectEventFrameGfx_OranBerryTree_Frame2
+gObjectEventFrameGfx_OranBerryTree_Frame2: @ 0x084CA46C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/oran.4bpp", 0x200, 0x100 @ gObjectEventPic_OranBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA56C
-gObjectEventFrameGfx_JP_084CA56C: @ 0x084CA56C
+	.globl gObjectEventFrameGfx_OranBerryTree_Frame3
+gObjectEventFrameGfx_OranBerryTree_Frame3: @ 0x084CA56C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/oran.4bpp", 0x300, 0x100 @ gObjectEventPic_OranBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA66C
-gObjectEventFrameGfx_JP_084CA66C: @ 0x084CA66C
+	.globl gObjectEventFrameGfx_OranBerryTree_Frame4
+gObjectEventFrameGfx_OranBerryTree_Frame4: @ 0x084CA66C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/oran.4bpp", 0x400, 0x100 @ gObjectEventPic_OranBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA76C
-gObjectEventFrameGfx_JP_084CA76C: @ 0x084CA76C
+	.globl gObjectEventFrameGfx_OranBerryTree_Frame5
+gObjectEventFrameGfx_OranBerryTree_Frame5: @ 0x084CA76C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/oran.4bpp", 0x500, 0x100 @ gObjectEventPic_OranBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA86C
-gObjectEventFrameGfx_JP_084CA86C: @ 0x084CA86C
+	.globl gObjectEventFrameGfx_PersimBerryTree_Frame0
+gObjectEventFrameGfx_PersimBerryTree_Frame0: @ 0x084CA86C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/persim.4bpp", 0x0, 0x100 @ gObjectEventPic_PersimBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CA96C
-gObjectEventFrameGfx_JP_084CA96C: @ 0x084CA96C
+	.globl gObjectEventFrameGfx_PersimBerryTree_Frame1
+gObjectEventFrameGfx_PersimBerryTree_Frame1: @ 0x084CA96C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/persim.4bpp", 0x100, 0x100 @ gObjectEventPic_PersimBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CAA6C
-gObjectEventFrameGfx_JP_084CAA6C: @ 0x084CAA6C
+	.globl gObjectEventFrameGfx_PersimBerryTree_Frame2
+gObjectEventFrameGfx_PersimBerryTree_Frame2: @ 0x084CAA6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/persim.4bpp", 0x200, 0x100 @ gObjectEventPic_PersimBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CAB6C
-gObjectEventFrameGfx_JP_084CAB6C: @ 0x084CAB6C
+	.globl gObjectEventFrameGfx_PersimBerryTree_Frame3
+gObjectEventFrameGfx_PersimBerryTree_Frame3: @ 0x084CAB6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/persim.4bpp", 0x300, 0x100 @ gObjectEventPic_PersimBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CAC6C
-gObjectEventFrameGfx_JP_084CAC6C: @ 0x084CAC6C
+	.globl gObjectEventFrameGfx_PersimBerryTree_Frame4
+gObjectEventFrameGfx_PersimBerryTree_Frame4: @ 0x084CAC6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/persim.4bpp", 0x400, 0x100 @ gObjectEventPic_PersimBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CAD6C
-gObjectEventFrameGfx_JP_084CAD6C: @ 0x084CAD6C
+	.globl gObjectEventFrameGfx_PersimBerryTree_Frame5
+gObjectEventFrameGfx_PersimBerryTree_Frame5: @ 0x084CAD6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/persim.4bpp", 0x500, 0x100 @ gObjectEventPic_PersimBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CAE6C
-gObjectEventFrameGfx_JP_084CAE6C: @ 0x084CAE6C
+	.globl gObjectEventFrameGfx_SitrusBerryTree_Frame0
+gObjectEventFrameGfx_SitrusBerryTree_Frame0: @ 0x084CAE6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sitrus.4bpp", 0x0, 0x100 @ gObjectEventPic_SitrusBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CAF6C
-gObjectEventFrameGfx_JP_084CAF6C: @ 0x084CAF6C
+	.globl gObjectEventFrameGfx_SitrusBerryTree_Frame1
+gObjectEventFrameGfx_SitrusBerryTree_Frame1: @ 0x084CAF6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sitrus.4bpp", 0x100, 0x100 @ gObjectEventPic_SitrusBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB06C
-gObjectEventFrameGfx_JP_084CB06C: @ 0x084CB06C
+	.globl gObjectEventFrameGfx_SitrusBerryTree_Frame2
+gObjectEventFrameGfx_SitrusBerryTree_Frame2: @ 0x084CB06C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sitrus.4bpp", 0x200, 0x100 @ gObjectEventPic_SitrusBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB16C
-gObjectEventFrameGfx_JP_084CB16C: @ 0x084CB16C
+	.globl gObjectEventFrameGfx_SitrusBerryTree_Frame3
+gObjectEventFrameGfx_SitrusBerryTree_Frame3: @ 0x084CB16C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sitrus.4bpp", 0x300, 0x100 @ gObjectEventPic_SitrusBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB26C
-gObjectEventFrameGfx_JP_084CB26C: @ 0x084CB26C
+	.globl gObjectEventFrameGfx_SitrusBerryTree_Frame4
+gObjectEventFrameGfx_SitrusBerryTree_Frame4: @ 0x084CB26C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sitrus.4bpp", 0x400, 0x100 @ gObjectEventPic_SitrusBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB36C
-gObjectEventFrameGfx_JP_084CB36C: @ 0x084CB36C
+	.globl gObjectEventFrameGfx_SitrusBerryTree_Frame5
+gObjectEventFrameGfx_SitrusBerryTree_Frame5: @ 0x084CB36C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/sitrus.4bpp", 0x500, 0x100 @ gObjectEventPic_SitrusBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB46C
-gObjectEventFrameGfx_JP_084CB46C: @ 0x084CB46C
+	.globl gObjectEventFrameGfx_AspearBerryTree_Frame0
+gObjectEventFrameGfx_AspearBerryTree_Frame0: @ 0x084CB46C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aspear.4bpp", 0x0, 0x100 @ gObjectEventPic_AspearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB56C
-gObjectEventFrameGfx_JP_084CB56C: @ 0x084CB56C
+	.globl gObjectEventFrameGfx_AspearBerryTree_Frame1
+gObjectEventFrameGfx_AspearBerryTree_Frame1: @ 0x084CB56C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aspear.4bpp", 0x100, 0x100 @ gObjectEventPic_AspearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB66C
-gObjectEventFrameGfx_JP_084CB66C: @ 0x084CB66C
+	.globl gObjectEventFrameGfx_AspearBerryTree_Frame2
+gObjectEventFrameGfx_AspearBerryTree_Frame2: @ 0x084CB66C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aspear.4bpp", 0x200, 0x100 @ gObjectEventPic_AspearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB76C
-gObjectEventFrameGfx_JP_084CB76C: @ 0x084CB76C
+	.globl gObjectEventFrameGfx_AspearBerryTree_Frame3
+gObjectEventFrameGfx_AspearBerryTree_Frame3: @ 0x084CB76C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aspear.4bpp", 0x300, 0x100 @ gObjectEventPic_AspearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB86C
-gObjectEventFrameGfx_JP_084CB86C: @ 0x084CB86C
+	.globl gObjectEventFrameGfx_AspearBerryTree_Frame4
+gObjectEventFrameGfx_AspearBerryTree_Frame4: @ 0x084CB86C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aspear.4bpp", 0x400, 0x100 @ gObjectEventPic_AspearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CB96C
-gObjectEventFrameGfx_JP_084CB96C: @ 0x084CB96C
+	.globl gObjectEventFrameGfx_AspearBerryTree_Frame5
+gObjectEventFrameGfx_AspearBerryTree_Frame5: @ 0x084CB96C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/aspear.4bpp", 0x500, 0x100 @ gObjectEventPic_AspearBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CBA6C
-gObjectEventFrameGfx_JP_084CBA6C: @ 0x084CBA6C
+	.globl gObjectEventFrameGfx_PamtreBerryTree_Frame0
+gObjectEventFrameGfx_PamtreBerryTree_Frame0: @ 0x084CBA6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pamtre.4bpp", 0x0, 0x100 @ gObjectEventPic_PamtreBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CBB6C
-gObjectEventFrameGfx_JP_084CBB6C: @ 0x084CBB6C
+	.globl gObjectEventFrameGfx_PamtreBerryTree_Frame1
+gObjectEventFrameGfx_PamtreBerryTree_Frame1: @ 0x084CBB6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pamtre.4bpp", 0x100, 0x100 @ gObjectEventPic_PamtreBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CBC6C
-gObjectEventFrameGfx_JP_084CBC6C: @ 0x084CBC6C
+	.globl gObjectEventFrameGfx_PamtreBerryTree_Frame2
+gObjectEventFrameGfx_PamtreBerryTree_Frame2: @ 0x084CBC6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pamtre.4bpp", 0x200, 0x100 @ gObjectEventPic_PamtreBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CBD6C
-gObjectEventFrameGfx_JP_084CBD6C: @ 0x084CBD6C
+	.globl gObjectEventFrameGfx_PamtreBerryTree_Frame3
+gObjectEventFrameGfx_PamtreBerryTree_Frame3: @ 0x084CBD6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pamtre.4bpp", 0x300, 0x100 @ gObjectEventPic_PamtreBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CBE6C
-gObjectEventFrameGfx_JP_084CBE6C: @ 0x084CBE6C
+	.globl gObjectEventFrameGfx_PamtreBerryTree_Frame4
+gObjectEventFrameGfx_PamtreBerryTree_Frame4: @ 0x084CBE6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pamtre.4bpp", 0x400, 0x100 @ gObjectEventPic_PamtreBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CBF6C
-gObjectEventFrameGfx_JP_084CBF6C: @ 0x084CBF6C
+	.globl gObjectEventFrameGfx_PamtreBerryTree_Frame5
+gObjectEventFrameGfx_PamtreBerryTree_Frame5: @ 0x084CBF6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/pamtre.4bpp", 0x500, 0x100 @ gObjectEventPic_PamtreBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC06C
-gObjectEventFrameGfx_JP_084CC06C: @ 0x084CC06C
+	.globl gObjectEventFrameGfx_CornnBerryTree_Frame0
+gObjectEventFrameGfx_CornnBerryTree_Frame0: @ 0x084CC06C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cornn.4bpp", 0x0, 0x100 @ gObjectEventPic_CornnBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC16C
-gObjectEventFrameGfx_JP_084CC16C: @ 0x084CC16C
+	.globl gObjectEventFrameGfx_CornnBerryTree_Frame1
+gObjectEventFrameGfx_CornnBerryTree_Frame1: @ 0x084CC16C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cornn.4bpp", 0x100, 0x100 @ gObjectEventPic_CornnBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC26C
-gObjectEventFrameGfx_JP_084CC26C: @ 0x084CC26C
+	.globl gObjectEventFrameGfx_CornnBerryTree_Frame2
+gObjectEventFrameGfx_CornnBerryTree_Frame2: @ 0x084CC26C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cornn.4bpp", 0x200, 0x100 @ gObjectEventPic_CornnBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC36C
-gObjectEventFrameGfx_JP_084CC36C: @ 0x084CC36C
+	.globl gObjectEventFrameGfx_CornnBerryTree_Frame3
+gObjectEventFrameGfx_CornnBerryTree_Frame3: @ 0x084CC36C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cornn.4bpp", 0x300, 0x100 @ gObjectEventPic_CornnBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC46C
-gObjectEventFrameGfx_JP_084CC46C: @ 0x084CC46C
+	.globl gObjectEventFrameGfx_CornnBerryTree_Frame4
+gObjectEventFrameGfx_CornnBerryTree_Frame4: @ 0x084CC46C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cornn.4bpp", 0x400, 0x100 @ gObjectEventPic_CornnBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC56C
-gObjectEventFrameGfx_JP_084CC56C: @ 0x084CC56C
+	.globl gObjectEventFrameGfx_CornnBerryTree_Frame5
+gObjectEventFrameGfx_CornnBerryTree_Frame5: @ 0x084CC56C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/cornn.4bpp", 0x500, 0x100 @ gObjectEventPic_CornnBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC66C
-gObjectEventFrameGfx_JP_084CC66C: @ 0x084CC66C
+	.globl gObjectEventFrameGfx_LansatBerryTree_Frame0
+gObjectEventFrameGfx_LansatBerryTree_Frame0: @ 0x084CC66C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lansat.4bpp", 0x0, 0x100 @ gObjectEventPic_LansatBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC76C
-gObjectEventFrameGfx_JP_084CC76C: @ 0x084CC76C
+	.globl gObjectEventFrameGfx_LansatBerryTree_Frame1
+gObjectEventFrameGfx_LansatBerryTree_Frame1: @ 0x084CC76C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lansat.4bpp", 0x100, 0x100 @ gObjectEventPic_LansatBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC86C
-gObjectEventFrameGfx_JP_084CC86C: @ 0x084CC86C
+	.globl gObjectEventFrameGfx_LansatBerryTree_Frame2
+gObjectEventFrameGfx_LansatBerryTree_Frame2: @ 0x084CC86C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lansat.4bpp", 0x200, 0x100 @ gObjectEventPic_LansatBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CC96C
-gObjectEventFrameGfx_JP_084CC96C: @ 0x084CC96C
+	.globl gObjectEventFrameGfx_LansatBerryTree_Frame3
+gObjectEventFrameGfx_LansatBerryTree_Frame3: @ 0x084CC96C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lansat.4bpp", 0x300, 0x100 @ gObjectEventPic_LansatBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CCA6C
-gObjectEventFrameGfx_JP_084CCA6C: @ 0x084CCA6C
+	.globl gObjectEventFrameGfx_LansatBerryTree_Frame4
+gObjectEventFrameGfx_LansatBerryTree_Frame4: @ 0x084CCA6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lansat.4bpp", 0x400, 0x100 @ gObjectEventPic_LansatBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CCB6C
-gObjectEventFrameGfx_JP_084CCB6C: @ 0x084CCB6C
+	.globl gObjectEventFrameGfx_LansatBerryTree_Frame5
+gObjectEventFrameGfx_LansatBerryTree_Frame5: @ 0x084CCB6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/lansat.4bpp", 0x500, 0x100 @ gObjectEventPic_LansatBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CCC6C
-gObjectEventFrameGfx_JP_084CCC6C: @ 0x084CCC6C
+	.globl gObjectEventFrameGfx_DurinBerryTree_Frame0
+gObjectEventFrameGfx_DurinBerryTree_Frame0: @ 0x084CCC6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/durin.4bpp", 0x0, 0x100 @ gObjectEventPic_DurinBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CCD6C
-gObjectEventFrameGfx_JP_084CCD6C: @ 0x084CCD6C
+	.globl gObjectEventFrameGfx_DurinBerryTree_Frame1
+gObjectEventFrameGfx_DurinBerryTree_Frame1: @ 0x084CCD6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/durin.4bpp", 0x100, 0x100 @ gObjectEventPic_DurinBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CCE6C
-gObjectEventFrameGfx_JP_084CCE6C: @ 0x084CCE6C
+	.globl gObjectEventFrameGfx_DurinBerryTree_Frame2
+gObjectEventFrameGfx_DurinBerryTree_Frame2: @ 0x084CCE6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/durin.4bpp", 0x200, 0x100 @ gObjectEventPic_DurinBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CCF6C
-gObjectEventFrameGfx_JP_084CCF6C: @ 0x084CCF6C
+	.globl gObjectEventFrameGfx_DurinBerryTree_Frame3
+gObjectEventFrameGfx_DurinBerryTree_Frame3: @ 0x084CCF6C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/durin.4bpp", 0x300, 0x100 @ gObjectEventPic_DurinBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD06C
-gObjectEventFrameGfx_JP_084CD06C: @ 0x084CD06C
+	.globl gObjectEventFrameGfx_DurinBerryTree_Frame4
+gObjectEventFrameGfx_DurinBerryTree_Frame4: @ 0x084CD06C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/durin.4bpp", 0x400, 0x100 @ gObjectEventPic_DurinBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD16C
-gObjectEventFrameGfx_JP_084CD16C: @ 0x084CD16C
+	.globl gObjectEventFrameGfx_DurinBerryTree_Frame5
+gObjectEventFrameGfx_DurinBerryTree_Frame5: @ 0x084CD16C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/durin.4bpp", 0x500, 0x100 @ gObjectEventPic_DurinBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD26C
-gObjectEventFrameGfx_JP_084CD26C: @ 0x084CD26C
+	.globl gObjectEventFrameGfx_TamatoBerryTree_Frame0
+gObjectEventFrameGfx_TamatoBerryTree_Frame0: @ 0x084CD26C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/tamato.4bpp", 0x0, 0x100 @ gObjectEventPic_TamatoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD36C
-gObjectEventFrameGfx_JP_084CD36C: @ 0x084CD36C
+	.globl gObjectEventFrameGfx_TamatoBerryTree_Frame1
+gObjectEventFrameGfx_TamatoBerryTree_Frame1: @ 0x084CD36C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/tamato.4bpp", 0x100, 0x100 @ gObjectEventPic_TamatoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD46C
-gObjectEventFrameGfx_JP_084CD46C: @ 0x084CD46C
+	.globl gObjectEventFrameGfx_TamatoBerryTree_Frame2
+gObjectEventFrameGfx_TamatoBerryTree_Frame2: @ 0x084CD46C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/tamato.4bpp", 0x200, 0x100 @ gObjectEventPic_TamatoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD56C
-gObjectEventFrameGfx_JP_084CD56C: @ 0x084CD56C
+	.globl gObjectEventFrameGfx_TamatoBerryTree_Frame3
+gObjectEventFrameGfx_TamatoBerryTree_Frame3: @ 0x084CD56C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/tamato.4bpp", 0x300, 0x100 @ gObjectEventPic_TamatoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD66C
-gObjectEventFrameGfx_JP_084CD66C: @ 0x084CD66C
+	.globl gObjectEventFrameGfx_TamatoBerryTree_Frame4
+gObjectEventFrameGfx_TamatoBerryTree_Frame4: @ 0x084CD66C
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/tamato.4bpp", 0x400, 0x100 @ gObjectEventPic_TamatoBerryTree frame slice
-	.globl gObjectEventFrameGfx_JP_084CD76C
-gObjectEventFrameGfx_JP_084CD76C: @ 0x084CD76C
+	.globl gObjectEventFrameGfx_TamatoBerryTree_Frame5
+gObjectEventFrameGfx_TamatoBerryTree_Frame5: @ 0x084CD76C
 	@ ANALYSIS: SEMANTIC_NUMERIC_OBJECT_EVENT_GRAPHICS
 	@ 4bpp frame payload; byte size = 0x100 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/berry_trees/tamato.4bpp", 0x500, 0x100 @ gObjectEventPic_TamatoBerryTree frame slice
@@ -1040,32 +1039,32 @@ gObjectEventFrameGfx_JP_084CD76C: @ 0x084CD76C
 	.byte 0xFF, 0xFF, 0x06, 0x00, 0x6F, 0x06, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00
 	.byte 0x06, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-	.globl gObjectEventFrameGfx_JP_084CDE6C
-gObjectEventFrameGfx_JP_084CDE6C: @ 0x084CDE6C
+	.globl gObjectEventFrameGfx_QuintyPlump_Frame0
+gObjectEventFrameGfx_QuintyPlump_Frame0: @ 0x084CDE6C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0x0, 0x200 @ gObjectEventPic_QuintyPlump frame slice
-	.globl gObjectEventFrameGfx_JP_084CE06C
-gObjectEventFrameGfx_JP_084CE06C: @ 0x084CE06C
+	.globl gObjectEventFrameGfx_QuintyPlump_Frame1
+gObjectEventFrameGfx_QuintyPlump_Frame1: @ 0x084CE06C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0x200, 0x200 @ gObjectEventPic_QuintyPlump frame slice
-	.globl gObjectEventFrameGfx_JP_084CE26C
-gObjectEventFrameGfx_JP_084CE26C: @ 0x084CE26C
+	.globl gObjectEventFrameGfx_QuintyPlump_Frame2
+gObjectEventFrameGfx_QuintyPlump_Frame2: @ 0x084CE26C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0x400, 0x200 @ gObjectEventPic_QuintyPlump frame slice
-	.globl gObjectEventFrameGfx_JP_084CE46C
-gObjectEventFrameGfx_JP_084CE46C: @ 0x084CE46C
+	.globl gObjectEventFrameGfx_QuintyPlump_Frame3
+gObjectEventFrameGfx_QuintyPlump_Frame3: @ 0x084CE46C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0x600, 0x200 @ gObjectEventPic_QuintyPlump frame slice
-	.globl gObjectEventFrameGfx_JP_084CE66C
-gObjectEventFrameGfx_JP_084CE66C: @ 0x084CE66C
+	.globl gObjectEventFrameGfx_QuintyPlump_Frame4
+gObjectEventFrameGfx_QuintyPlump_Frame4: @ 0x084CE66C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0x800, 0x200 @ gObjectEventPic_QuintyPlump frame slice
-	.globl gObjectEventFrameGfx_JP_084CE86C
-gObjectEventFrameGfx_JP_084CE86C: @ 0x084CE86C
+	.globl gObjectEventFrameGfx_QuintyPlump_Frame5
+gObjectEventFrameGfx_QuintyPlump_Frame5: @ 0x084CE86C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0xA00, 0x200 @ gObjectEventPic_QuintyPlump frame slice
-	.globl gObjectEventFrameGfx_JP_084CEA6C
-gObjectEventFrameGfx_JP_084CEA6C: @ 0x084CEA6C
+	.globl gObjectEventFrameGfx_QuintyPlump_Frame6
+gObjectEventFrameGfx_QuintyPlump_Frame6: @ 0x084CEA6C
 	@ 4bpp frame payload; byte size = 0x200 from SpriteFrameImage
 	.incbin "build/graphics/object_events/pics/people/quinty_plump.4bpp", 0xC00, 0x200 @ gObjectEventPic_QuintyPlump frame slice
 	.globl gObjectEventPal_JP_084CEC6C

@@ -111,421 +111,421 @@ sObjectEventDefaultPaletteTagListPointers: @ 0x084E428C
 	.4byte sObjectEventPaletteTagList_084E4278
 	.globl sSpriteFrameImages_BerryTree_Pecha
 sSpriteFrameImages_BerryTree_Pecha: @ 0x084E429C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C246C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C256C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C266C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C276C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C286C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C296C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_PechaBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PechaBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PechaBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PechaBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PechaBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PechaBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E42E4: @ 0x084E42E4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Kelpsy
 sSpriteFrameImages_BerryTree_Kelpsy: @ 0x084E42EC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C2A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C2B6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C2C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C2D6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C2E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C2F6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_KelpsyBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_KelpsyBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_KelpsyBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_KelpsyBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_KelpsyBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_KelpsyBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4334: @ 0x084E4334
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_WepearQualot
 sSpriteFrameImages_BerryTree_WepearQualot: @ 0x084E433C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C306C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C316C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C326C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C336C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C346C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C356C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_WepearBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WepearBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WepearBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WepearBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WepearBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WepearBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4384: @ 0x084E4384
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_IapapaPinap
 sSpriteFrameImages_BerryTree_IapapaPinap: @ 0x084E438C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C366C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C376C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C386C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C396C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C3A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C3B6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_IapapaBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_IapapaBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_IapapaBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_IapapaBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_IapapaBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_IapapaBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E43D4: @ 0x084E43D4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Cheri
 sSpriteFrameImages_BerryTree_Cheri: @ 0x084E43DC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C3C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C3D6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C3E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C3F6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C406C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C416C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_CheriBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CheriBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CheriBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CheriBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CheriBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CheriBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4424: @ 0x084E4424
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Figy
 sSpriteFrameImages_BerryTree_Figy: @ 0x084E442C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C426C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C436C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C446C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C456C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C466C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C476C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_FigyBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_FigyBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_FigyBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_FigyBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_FigyBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_FigyBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4474: @ 0x084E4474
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_MagoNanab
 sSpriteFrameImages_BerryTree_MagoNanab: @ 0x084E447C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C486C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C496C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C4A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C4B6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C4C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C4D6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_MagoBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_MagoBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_MagoBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_MagoBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_MagoBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_MagoBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E44C4: @ 0x084E44C4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Lum
 sSpriteFrameImages_BerryTree_Lum: @ 0x084E44CC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C4E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C4F6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C506C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C516C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C526C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C536C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_LumBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LumBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LumBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LumBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LumBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LumBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4514: @ 0x084E4514
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_RazzBluk
 sSpriteFrameImages_BerryTree_RazzBluk: @ 0x084E451C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C546C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C556C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C566C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C576C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C586C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C596C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_RazzBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RazzBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RazzBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RazzBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RazzBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RazzBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4564: @ 0x084E4564
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_GrepaApicot
 sSpriteFrameImages_BerryTree_GrepaApicot: @ 0x084E456C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C5A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C5B6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C5C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C5D6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C5E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C5F6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_GrepaBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_GrepaBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_GrepaBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_GrepaBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_GrepaBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_GrepaBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E45B4: @ 0x084E45B4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_RabutaWatmel
 sSpriteFrameImages_BerryTree_RabutaWatmel: @ 0x084E45BC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C606C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C616C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C626C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C636C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C646C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C656C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_RabutaBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RabutaBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RabutaBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RabutaBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RabutaBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RabutaBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4604: @ 0x084E4604
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Nomel
 sSpriteFrameImages_BerryTree_Nomel: @ 0x084E460C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C666C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C676C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C686C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C696C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C6A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C6B6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_NomelBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_NomelBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_NomelBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_NomelBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_NomelBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_NomelBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4654: @ 0x084E4654
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Leppa
 sSpriteFrameImages_BerryTree_Leppa: @ 0x084E465C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C6C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C6D6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C6E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C6F6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C706C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C716C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_LeppaBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LeppaBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LeppaBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LeppaBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LeppaBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LeppaBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E46A4: @ 0x084E46A4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Liechi
 sSpriteFrameImages_BerryTree_Liechi: @ 0x084E46AC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C726C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C736C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C746C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C756C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C766C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C776C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_LiechiBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LiechiBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LiechiBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LiechiBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LiechiBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LiechiBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E46F4: @ 0x084E46F4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_HondewBelueGanlon
 sSpriteFrameImages_BerryTree_HondewBelueGanlon: @ 0x084E46FC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C786C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C796C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C7A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C7B6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C7C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C7D6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_HondewBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_HondewBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_HondewBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_HondewBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_HondewBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_HondewBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4744: @ 0x084E4744
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x05, 0x05, 0x05, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_AguavSalac
 sSpriteFrameImages_BerryTree_AguavSalac: @ 0x084E474C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C7E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C7F6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C806C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C816C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C826C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C836C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_AguavBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AguavBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AguavBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AguavBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AguavBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AguavBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4794: @ 0x084E4794
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Wiki
 sSpriteFrameImages_BerryTree_Wiki: @ 0x084E479C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C846C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C856C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C866C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C876C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C886C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C896C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_WikiBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WikiBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WikiBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WikiBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WikiBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_WikiBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E47E4: @ 0x084E47E4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_PomegMagostPetaya
 sSpriteFrameImages_BerryTree_PomegMagostPetaya: @ 0x084E47EC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C8A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C8B6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C8C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C8D6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C8E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C8F6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_PomegBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PomegBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PomegBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PomegBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PomegBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PomegBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4834: @ 0x084E4834
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Rawst
 sSpriteFrameImages_BerryTree_Rawst: @ 0x084E483C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C906C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C916C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C926C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C936C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C946C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C956C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_RawstBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RawstBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RawstBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RawstBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RawstBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_RawstBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4884: @ 0x084E4884
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Spelon
 sSpriteFrameImages_BerryTree_Spelon: @ 0x084E488C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C966C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C976C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C986C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C996C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C9A6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C9B6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_SpelonBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SpelonBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SpelonBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SpelonBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SpelonBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SpelonBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E48D4: @ 0x084E48D4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Chesto
 sSpriteFrameImages_BerryTree_Chesto: @ 0x084E48DC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C9C6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C9D6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C9E6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084C9F6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA06C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA16C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_ChestoBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_ChestoBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_ChestoBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_ChestoBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_ChestoBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_ChestoBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4924: @ 0x084E4924
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Oran
 sSpriteFrameImages_BerryTree_Oran: @ 0x084E492C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA26C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA36C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA46C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA56C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA66C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA76C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_OranBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_OranBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_OranBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_OranBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_OranBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_OranBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4974: @ 0x084E4974
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Persim
 sSpriteFrameImages_BerryTree_Persim: @ 0x084E497C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA86C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CA96C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CAA6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CAB6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CAC6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CAD6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_PersimBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PersimBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PersimBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PersimBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PersimBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PersimBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E49C4: @ 0x084E49C4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Sitrus
 sSpriteFrameImages_BerryTree_Sitrus: @ 0x084E49CC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CAE6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CAF6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB06C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB16C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB26C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB36C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_SitrusBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SitrusBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SitrusBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SitrusBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SitrusBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_SitrusBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4A14: @ 0x084E4A14
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Aspear
 sSpriteFrameImages_BerryTree_Aspear: @ 0x084E4A1C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB46C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB56C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB66C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB76C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB86C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CB96C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_AspearBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AspearBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AspearBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AspearBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AspearBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_AspearBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4A64: @ 0x084E4A64
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Pamtre
 sSpriteFrameImages_BerryTree_Pamtre: @ 0x084E4A6C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CBA6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CBB6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CBC6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CBD6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CBE6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CBF6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_PamtreBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PamtreBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PamtreBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PamtreBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PamtreBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_PamtreBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4AB4: @ 0x084E4AB4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_CornnStarf
 sSpriteFrameImages_BerryTree_CornnStarf: @ 0x084E4ABC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC06C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC16C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC26C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC36C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC46C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC56C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_CornnBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CornnBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CornnBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CornnBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CornnBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_CornnBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4B04: @ 0x084E4B04
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Lansat
 sSpriteFrameImages_BerryTree_Lansat: @ 0x084E4B0C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC66C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC76C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC86C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CC96C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CCA6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CCB6C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_LansatBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LansatBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LansatBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LansatBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LansatBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_LansatBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4B54: @ 0x084E4B54
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_DurinEnigma
 sSpriteFrameImages_BerryTree_DurinEnigma: @ 0x084E4B5C
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CCC6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CCD6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CCE6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CCF6C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD06C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD16C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_DurinBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_DurinBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_DurinBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_DurinBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_DurinBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_DurinBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4BA4: @ 0x084E4BA4
 	@ berry tree palette slots indexed by growth stage
 	.byte 0x03, 0x04, 0x04, 0x04, 0x04, 0x00, 0x00, 0x00
 	.globl sSpriteFrameImages_BerryTree_Tamato
 sSpriteFrameImages_BerryTree_Tamato: @ 0x084E4BAC
-	sprite_frame_image gObjectEventFrameGfx_JP_084C22EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C236C, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084C23EC, 0x80
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD26C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD36C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD46C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD56C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD66C, 0x100
-	sprite_frame_image gObjectEventFrameGfx_JP_084CD76C, 0x100
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeDirtPile_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame0, 0x80
+	sprite_frame_image gObjectEventFrameGfx_BerryTreeSprout_Frame1, 0x80
+	sprite_frame_image gObjectEventFrameGfx_TamatoBerryTree_Frame0, 0x100
+	sprite_frame_image gObjectEventFrameGfx_TamatoBerryTree_Frame1, 0x100
+	sprite_frame_image gObjectEventFrameGfx_TamatoBerryTree_Frame2, 0x100
+	sprite_frame_image gObjectEventFrameGfx_TamatoBerryTree_Frame3, 0x100
+	sprite_frame_image gObjectEventFrameGfx_TamatoBerryTree_Frame4, 0x100
+	sprite_frame_image gObjectEventFrameGfx_TamatoBerryTree_Frame5, 0x100
 sBerryTreePaletteSlots_084E4BF4: @ 0x084E4BF4
 	@ ANALYSIS: SEMANTIC_NUMERIC_BERRY_TREE_PALETTE_SLOTS
 	@ Berry-tree palette-slot lookup table.
