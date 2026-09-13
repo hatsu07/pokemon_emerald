@@ -717,7 +717,7 @@ _08009532:
 	.align 2, 0
 _0800953C: .4byte 0x03002360
 _08009540: .4byte 0x030031E4
-_08009544: .4byte 0x02004000
+_08009544: .4byte sLinkTestBlockBuffer
 _08009548: .4byte 0x00002004
 _0800954C: .4byte sLinkTestBlockTransferActive
 _08009550: .4byte 0x030027E8
