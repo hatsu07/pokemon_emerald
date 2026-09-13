@@ -536,10 +536,10 @@ _081457CC:
 _08145830: .4byte 0x40920000
 _08145834: .4byte 0x0
 _08145838: .4byte sDexCryScreen
-_0814583C: .4byte gPokedexCryScreenData_085987E4
+_0814583C: .4byte sWaveformTileDataNybbleMasks
 _08145840: .4byte sCryWaveformWindowTiledata
 _08145844: .4byte sWaveformOffsets
-_08145848: .4byte gPokedexCryScreenData_085987E6
+_08145848: .4byte sWaveformColor
 _0814584C:
 	lsls r3, r6, #4
 	mov sl, r3
@@ -611,7 +611,7 @@ _081458B6:
 	.align 2, 0
 _081458D0: .4byte sCryWaveformWindowTiledata
 _081458D4: .4byte sWaveformOffsets
-_081458D8: .4byte gPokedexCryScreenData_085987E6
+_081458D8: .4byte sWaveformColor
 _081458DC: .4byte sDexCryScreen
 	thumb_func_end DrawWaveformSegment
 
