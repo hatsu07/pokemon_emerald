@@ -2149,7 +2149,7 @@ LinkCB_BerryBlenderSendHeldKeys: @ 0x08009FBC
 	bx r0
 	.align 2, 0
 _08009FD4: .4byte 0x00004444
-_08009FD8: .4byte 0x02022078
+_08009FD8: .4byte sBerryBlenderKeySendAttempts
 	thumb_func_end LinkCB_BerryBlenderSendHeldKeys
 
 	thumb_func_start SetBerryBlenderLinkCallback
@@ -2165,7 +2165,7 @@ SetBerryBlenderLinkCallback: @ 0x08009FDC
 	bl Rfu_SetBerryBlenderLinkCallback
 	b _0800A002
 	.align 2, 0
-_08009FF4: .4byte 0x02022078
+_08009FF4: .4byte sBerryBlenderKeySendAttempts
 _08009FF8: .4byte 0x0300319C
 _08009FFC:
 	ldr r1, _0800A008
@@ -2185,7 +2185,7 @@ GetBerryBlenderKeySendAttempts: @ 0x0800A010
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_0800A018: .4byte 0x02022078
+_0800A018: .4byte sBerryBlenderKeySendAttempts
 	thumb_func_end GetBerryBlenderKeySendAttempts
 
 	thumb_func_start SendBerryBlenderNoSpaceForPokeblocks

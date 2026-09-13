@@ -7567,7 +7567,7 @@ _0800F320:
 	bx r0
 	.align 2, 0
 _0800F32C: .4byte 0x030031B0
-_0800F330: .4byte 0x02022078
+_0800F330: .4byte sBerryBlenderKeySendAttempts
 	thumb_func_end Rfu_BerryBlenderSendHeldKeys
 
 	thumb_func_start Rfu_SetBerryBlenderLinkCallback
