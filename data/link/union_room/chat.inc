@@ -294,110 +294,116 @@ sTextEntryArrowTiles: @ 0x082C5B4C
 sRButtonGfxTiles: @ 0x082C5B78
 	.incbin "build/graphics/union_room_chat/r_button_rom_exact.4bpp.lz"
 	.byte 0x00, 0x00, 0x00
-	.globl gLz77Asset_082C5BCC
-gLz77Asset_082C5BCC: @ 0x082C5BCC
+	.globl gUnionRoomChat_RButtonLabels
+gUnionRoomChat_RButtonLabels: @ 0x082C5BCC
 	.incbin "build/assets/lz77_raw/082C5BCC.bin.lz"
 	.byte 0x00, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x082C5D4C: union_room_chat.s: TryAllocSprites
-	.globl gUnionRoomChatData_082C5D4C
-gUnionRoomChatData_082C5D4C: @ 0x082C5D4C
+	.globl sUnionRoomChatSpriteSheets
+sUnionRoomChatSpriteSheets: @ 0x082C5D4C
 	@ analyzed canonical ROM range 0x082C5D4C-0x082C5D73
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D4C size=0x4 source=v54_multi_pointer
 	.4byte sKeyboardCursorTiles
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D50 parent=gUnionRoomChatData_082C5D4C entry=0 sheetSize=0x1000 tag=0
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D50 parent=sUnionRoomChatSpriteSheets entry=0 sheetSize=0x1000 tag=0
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D50 size=0x4
 	.2byte 0x1000, 0 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D54 size=0x4 source=v54_multi_pointer
 	.4byte sTextEntryArrowTiles
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D58 parent=gUnionRoomChatData_082C5D4C entry=1 sheetSize=0x40 tag=1
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D58 parent=sUnionRoomChatSpriteSheets entry=1 sheetSize=0x40 tag=1
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D58 size=0x4
 	.2byte 0x40, 1 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D5C size=0x4 source=v54_multi_pointer
 	.4byte sTextEntryCursorTiles
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D60 parent=gUnionRoomChatData_082C5D4C entry=2 sheetSize=0x40 tag=2
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D60 parent=sUnionRoomChatSpriteSheets entry=2 sheetSize=0x40 tag=2
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D60 size=0x4
 	.2byte 0x40, 2 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D64 size=0x4 source=v54_multi_pointer
 	.4byte sRButtonGfxTiles
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D68 parent=gUnionRoomChatData_082C5D4C entry=3 sheetSize=0x80 tag=3
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D68 parent=sUnionRoomChatSpriteSheets entry=3 sheetSize=0x80 tag=3
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D68 size=0x4
 	.2byte 0x80, 3 @ size, tag
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5D6C size=0x4 source=v54_multi_pointer
-	.4byte gLz77Asset_082C5BCC
-	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D70 parent=gUnionRoomChatData_082C5D4C entry=4 sheetSize=0x400 tag=4
+	.4byte gUnionRoomChat_RButtonLabels
+	@ ANALYSIS: COMPRESSED_SPRITE_SHEET_META size=0x4 addr=0x082C5D70 parent=sUnionRoomChatSpriteSheets entry=4 sheetSize=0x400 tag=4
 	@ ANALYSIS: SOURCE_RANGE addr=0x082C5D70 size=0x4
 	.2byte 0x400, 4 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x082C5D74: union_room_chat.s: TryAllocSprites
-	.globl gUnionRoomChatData_082C5D74
-gUnionRoomChatData_082C5D74: @ 0x082C5D74
-	@ analyzed canonical ROM range 0x082C5D74-0x082C5DB3
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x40 bytes=64
-	.byte 0x88, 0x58, 0x2C, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0xC0, 0x00, 0x04, 0x00, 0x00
-	.byte 0x00, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x20, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00
-	.byte 0x40, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x60, 0x00, 0x1E, 0x00, 0xFF, 0xFF, 0x00, 0x00
-	.byte 0x84, 0x5D, 0x2C, 0x08, 0x8C, 0x5D, 0x2C, 0x08, 0x94, 0x5D, 0x2C, 0x08, 0x9C, 0x5D, 0x2C, 0x08
+	.globl sUnionRoomChatSpritePalette
+sUnionRoomChatSpritePalette: @ 0x082C5D74
+	@ struct SpritePalette sUnionRoomChatSpritePalette, exact first 0x8 bytes
+	.4byte sUnionRoomChatInterfacePal
+	.2byte 0x0000, 0x0000
+	.globl sUnionRoomChatOam_KeyboardCursor
+sUnionRoomChatOam_KeyboardCursor: @ 0x082C5D7C
+	.2byte 0x4000, 0xC000, 0x0400, 0x0000
+	.globl sUnionRoomChatAnim_KeyboardCursor0
+sUnionRoomChatAnim_KeyboardCursor0: @ 0x082C5D84
+	.2byte 0x0000, 0x001E, 0xFFFF, 0x0000
+	.globl sUnionRoomChatAnim_KeyboardCursor1
+sUnionRoomChatAnim_KeyboardCursor1: @ 0x082C5D8C
+	.2byte 0x0020, 0x001E, 0xFFFF, 0x0000
+	.globl sUnionRoomChatAnim_KeyboardCursor2
+sUnionRoomChatAnim_KeyboardCursor2: @ 0x082C5D94
+	.2byte 0x0040, 0x001E, 0xFFFF, 0x0000
+	.globl sUnionRoomChatAnim_KeyboardCursor3
+sUnionRoomChatAnim_KeyboardCursor3: @ 0x082C5D9C
+	.2byte 0x0060, 0x001E, 0xFFFF, 0x0000
+	.globl sUnionRoomChatAnims_KeyboardCursor
+sUnionRoomChatAnims_KeyboardCursor: @ 0x082C5DA4
+	.4byte sUnionRoomChatAnim_KeyboardCursor0
+	.4byte sUnionRoomChatAnim_KeyboardCursor1
+	.4byte sUnionRoomChatAnim_KeyboardCursor2
+	.4byte sUnionRoomChatAnim_KeyboardCursor3
 	@ pret/pokeemerald-jp direct xref for 0x082C5DB4: union_room_chat.s: CreateKeyboardCursorSprite
-	.globl gUnionRoomChatData_082C5DB4
-gUnionRoomChatData_082C5DB4: @ 0x082C5DB4
-	@ analyzed canonical ROM range 0x082C5DB4-0x082C5DD3
-	@ pointer/nullable table
-	@ ANALYSIS: POINTER_TABLE entries=4 size=0x10
-	.4byte 0
-	.4byte gUnionRoomChatData_082C5D74 + 0x8
-	.4byte gUnionRoomChatData_082C5D74 + 0x30
-	.4byte 0
-	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte SpriteCallbackDummy @ +0x14
-	.4byte 0x00008000 @ +0x18
-	.4byte 0x00000800 @ +0x1C
+	.globl sUnionRoomChatSpriteTemplate_KeyboardCursor
+sUnionRoomChatSpriteTemplate_KeyboardCursor: @ 0x082C5DB4
+	@ struct SpriteTemplate sUnionRoomChatSpriteTemplate_KeyboardCursor
+	rodata_sprite_template 0x0000, 0x0000, sUnionRoomChatOam_KeyboardCursor, sUnionRoomChatAnims_KeyboardCursor, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	.globl sUnionRoomChatOam_TextEntrySprite
+sUnionRoomChatOam_TextEntrySprite: @ 0x082C5DCC
+	.2byte 0x8000, 0x0000, 0x0800, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x082C5DD4: union_room_chat.s: CreateTextEntrySprites
-	.globl gUnionRoomChatData_082C5DD4
-gUnionRoomChatData_082C5DD4: @ 0x082C5DD4
+	.globl sUnionRoomChatSpriteTemplate_TextEntryCursor
+sUnionRoomChatSpriteTemplate_TextEntryCursor: @ 0x082C5DD4
 	@ analyzed canonical ROM range 0x082C5DD4-0x082C5DEB
-	rodata_sprite_template 0x0002, 0x0000, 0x082C5DCC, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_TextEntryCursor
+	rodata_sprite_template 0x0002, 0x0000, sUnionRoomChatOam_TextEntrySprite, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_TextEntryCursor
 	@ pret/pokeemerald-jp direct xref for 0x082C5DEC: union_room_chat.s: CreateTextEntrySprites
-	.globl gUnionRoomChatData_082C5DEC
-gUnionRoomChatData_082C5DEC: @ 0x082C5DEC
-	@ analyzed canonical ROM range 0x082C5DEC-0x082C5E43
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: SPRITE_TEMPLATE_HEADER size=0x8 addr=0x082C5DEC tileTag=1 paletteTag=0 oam=0x082C5DCC
-	@ ANALYSIS: SOURCE_RANGE addr=0x082C5DEC size=0x8
-	.2byte 1, 0 @ tileTag, paletteTag
-	.4byte gUnionRoomChatData_082C5DB4 + 0x18 @ OamData pointer preserved numeric
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5DF4 size=0x4 source=v54_multi_pointer
-	.4byte gDummySpriteAnimTable
-	@ ANALYSIS: ZERO_BYTES size=0x4 addr=0x082C5DF8 parent=gUnionRoomChatData_082C5DEC offset=0xC
-	@ ANALYSIS: SOURCE_RANGE addr=0x082C5DF8 size=0x4
-	.byte 0x00, 0x00, 0x00, 0x00
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5DFC size=0x4 source=v54_multi_pointer
-	.4byte gDummySpriteAffineAnimTable
-	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x082C5E00 size=0x4 source=v54_multi_pointer
-	.4byte SpriteCB_TextEntryArrow
-	@ ANALYSIS: UNION_ROOM_CHAT_RBUTTON_OAM_ANIMS size=0x40 addr=0x082C5E04 layout=oamIcon,oamLabel,4xAnimCmd,animTable
-	@ ANALYSIS: SOURCE_RANGE addr=0x082C5E04 size=0x40
-	@ ANALYSIS: OAM_DATA size=0x8 addr=0x082C5E04 role=RButtonIcon
+	.globl sUnionRoomChatSpriteTemplate_TextEntryArrow
+sUnionRoomChatSpriteTemplate_TextEntryArrow: @ 0x082C5DEC
+	@ struct SpriteTemplate sUnionRoomChatSpriteTemplate_TextEntryArrow
+	rodata_sprite_template 0x0001, 0x0000, sUnionRoomChatOam_TextEntrySprite, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCB_TextEntryArrow
+	.globl sUnionRoomChatOam_RButtonIcon
+sUnionRoomChatOam_RButtonIcon: @ 0x082C5E04
 	.2byte 0x0000, 0x4000, 0x0800, 0x0000
-	@ ANALYSIS: OAM_DATA size=0x8 addr=0x082C5E0C role=RButtonLabel
+	.globl sUnionRoomChatOam_RButtonLabel
+sUnionRoomChatOam_RButtonLabel: @ 0x082C5E0C
 	.2byte 0x4000, 0x8000, 0x0800, 0x0000
-	@ ANALYSIS: ANIM_CMD_SEQUENCE size=0x8 addr=0x082C5E14 role=ToggleCase
+	.globl sUnionRoomChatAnim_ToggleCaseIcon
+sUnionRoomChatAnim_ToggleCaseIcon: @ 0x082C5E14
 	.2byte 0x0000, 0x0002, 0xFFFF, 0x0000
-	@ ANALYSIS: ANIM_CMD_SEQUENCE size=0x8 addr=0x082C5E1C role=ToggleCaseDuplicate1
+	.globl sUnionRoomChatAnim_ToggleCaseIcon_Duplicate1
+sUnionRoomChatAnim_ToggleCaseIcon_Duplicate1: @ 0x082C5E1C
 	.2byte 0x0008, 0x0002, 0xFFFF, 0x0000
-	@ ANALYSIS: ANIM_CMD_SEQUENCE size=0x8 addr=0x082C5E24 role=ToggleCaseDuplicate2
+	.globl sUnionRoomChatAnim_ToggleCaseIcon_Duplicate2
+sUnionRoomChatAnim_ToggleCaseIcon_Duplicate2: @ 0x082C5E24
 	.2byte 0x0010, 0x0002, 0xFFFF, 0x0000
-	@ ANALYSIS: ANIM_CMD_SEQUENCE size=0x8 addr=0x082C5E2C role=Register
+	.globl sUnionRoomChatAnim_RegisterIcon
+sUnionRoomChatAnim_RegisterIcon: @ 0x082C5E2C
 	.2byte 0x0018, 0x0002, 0xFFFF, 0x0000
-	@ ANALYSIS: ANIM_POINTER_TABLE size=0x10 addr=0x082C5E34 entries=4
-	.4byte gUnionRoomChatData_082C5DEC + 0x28, gUnionRoomChatData_082C5DEC + 0x30, gUnionRoomChatData_082C5DEC + 0x38, gUnionRoomChatData_082C5DEC + 0x40
+	.globl sUnionRoomChatAnims_RButtonLabels
+sUnionRoomChatAnims_RButtonLabels: @ 0x082C5E34
+	.4byte sUnionRoomChatAnim_ToggleCaseIcon
+	.4byte sUnionRoomChatAnim_ToggleCaseIcon_Duplicate1
+	.4byte sUnionRoomChatAnim_ToggleCaseIcon_Duplicate2
+	.4byte sUnionRoomChatAnim_RegisterIcon
 	@ pret/pokeemerald-jp direct xref for 0x082C5E44: union_room_chat.s: CreateRButtonSprites
-	.globl gUnionRoomChatData_082C5E44
-gUnionRoomChatData_082C5E44: @ 0x082C5E44
+	.globl sUnionRoomChatSpriteTemplate_RButtonIcon
+sUnionRoomChatSpriteTemplate_RButtonIcon: @ 0x082C5E44
 	@ analyzed canonical ROM range 0x082C5E44-0x082C5E5B
-	rodata_sprite_template 0x0003, 0x0000, 0x082C5E04, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0x0003, 0x0000, sUnionRoomChatOam_RButtonIcon, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082C5E5C: union_room_chat.s: CreateRButtonSprites
-	.globl gUnionRoomChatData_082C5E5C
-gUnionRoomChatData_082C5E5C: @ 0x082C5E5C
+	.globl sUnionRoomChatSpriteTemplate_RButtonLabels
+sUnionRoomChatSpriteTemplate_RButtonLabels: @ 0x082C5E5C
 	@ analyzed canonical ROM range 0x082C5E5C-0x082C5E73
-	rodata_sprite_template 0x0004, 0x0000, 0x082C5E0C, 0x082C5E34, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0x0004, 0x0000, sUnionRoomChatOam_RButtonLabel, sUnionRoomChatAnims_RButtonLabels, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy

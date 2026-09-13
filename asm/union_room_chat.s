@@ -5513,8 +5513,8 @@ _080205B2:
 	movs r0, #1
 	b _080205E6
 	.align 2, 0
-_080205D8: .4byte gUnionRoomChatData_082C5D4C
-_080205DC: .4byte gUnionRoomChatData_082C5D74
+_080205D8: .4byte sUnionRoomChatSpriteSheets
+_080205DC: .4byte sUnionRoomChatSpritePalette
 _080205E0: .4byte sSpriteWork
 _080205E4:
 	movs r0, #0
@@ -5560,7 +5560,7 @@ CreateKeyboardCursorSprite:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802062C: .4byte gUnionRoomChatData_082C5DB4
+_0802062C: .4byte sUnionRoomChatSpriteTemplate_KeyboardCursor
 _08020630: .4byte sSpriteWork
 _08020634: .4byte gSprites
 	thumb_func_end CreateKeyboardCursorSprite
@@ -5779,10 +5779,10 @@ CreateTextEntrySprites:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080207C4: .4byte gUnionRoomChatData_082C5DD4
+_080207C4: .4byte sUnionRoomChatSpriteTemplate_TextEntryCursor
 _080207C8: .4byte sSpriteWork
 _080207CC: .4byte gSprites
-_080207D0: .4byte gUnionRoomChatData_082C5DEC
+_080207D0: .4byte sUnionRoomChatSpriteTemplate_TextEntryArrow
 	thumb_func_end CreateTextEntrySprites
 
 	thumb_func_start SpriteCB_TextEntryCursor
@@ -5885,10 +5885,10 @@ CreateRButtonSprites:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08020888: .4byte gUnionRoomChatData_082C5E44
+_08020888: .4byte sUnionRoomChatSpriteTemplate_RButtonIcon
 _0802088C: .4byte sSpriteWork
 _08020890: .4byte gSprites
-_08020894: .4byte gUnionRoomChatData_082C5E5C
+_08020894: .4byte sUnionRoomChatSpriteTemplate_RButtonLabels
 	thumb_func_end CreateRButtonSprites
 
 	thumb_func_start UpdateRButtonLabel
