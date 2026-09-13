@@ -5,8 +5,8 @@ gWishStarSpriteTemplate: @ 0x085AD190
 	rodata_sprite_template 0x27F9, 0x27F9, gOamData_AffineOff_ObjNormal_16x16, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimWishStar
 .elseif .L__inc_fragment_select_dc7866d6dd89 == 2
 	@ pret/pokeemerald-jp direct xref for 0x085C6144: battle_anim_special.s: MakeCaptureStars
-	.globl gBattleAnimSpecialData_085C6144
-gBattleAnimSpecialData_085C6144: @ 0x085C6144
+	.globl sCaptureStars
+sCaptureStars: @ 0x085C6144
 	@ analyzed canonical ROM range 0x085C6144-0x085C614F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
@@ -83,8 +83,8 @@ sAnims_BallOpenParticles_085C6258: @ 0x085C6258
 	.4byte sAnim_BallOpenParticles_085C6244
 	.4byte sAnim_BallOpenParticles_085C6250
 	@ pret/pokeemerald-jp direct xref for 0x085C6270: battle_anim_special.s: DiveBallOpenParticleAnimation, GreatBallOpenParticleAnimation, MasterBallOpenParticleAnimation, PokeBallOpenParticleAnimation, PremierBallOpenParticleAnimation (+5 more)
-	.globl gBattleAnimSpecialData_085C6270
-gBattleAnimSpecialData_085C6270: @ 0x085C6270
+	.globl sBallParticleAnimNums
+sBallParticleAnimNums: @ 0x085C6270
 	@ analyzed canonical ROM range 0x085C6270-0x085C627B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
@@ -104,8 +104,8 @@ sBallParticleAnimationFuncs: @ 0x085C627C
 	.4byte GreatBallOpenParticleAnimation
 	.4byte PremierBallOpenParticleAnimation
 	@ pret/pokeemerald-jp direct xref for 0x085C62AC: battle_anim_special.s: DiveBallOpenParticleAnimation, GreatBallOpenParticleAnimation, MasterBallOpenParticleAnimation, PokeBallOpenParticleAnimation, PremierBallOpenParticleAnimation (+4 more)
-	.globl gBattleAnimSpecialData_085C62AC
-gBattleAnimSpecialData_085C62AC: @ 0x085C62AC
+	.globl sBallParticleSpriteTemplates
+sBallParticleSpriteTemplates: @ 0x085C62AC
 	@ analyzed canonical ROM range 0x085C62AC-0x085C630B
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
