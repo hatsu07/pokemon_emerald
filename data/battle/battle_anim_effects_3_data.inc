@@ -284,16 +284,16 @@ gSmokeBallEscapeCloudSpriteTemplate: @ 0x085AD53C
 	.4byte gSmokeBallEscapeCloudAffineAnimTable
 	.4byte AnimSmokeBallEscapeCloud
 	@ pret/pokeemerald-jp direct xref for 0x085AD554: battle_anim_effects_3.s: AnimTask_SquishAndSweatDroplets, AnimTask_SquishAndSweatDropletsStep
-	.globl gBattleAnimEffects3Data_085AD554
-gBattleAnimEffects3Data_085AD554: @ 0x085AD554
+	.globl gFacadeSquishAffineAnimCmds
+gFacadeSquishAffineAnimCmds: @ 0x085AD554
 	@ analyzed canonical ROM range 0x085AD554-0x085AD573
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0xFFF0, 0x0010, 0x0600, 0x0000, 0x0010, 0xFFF0, 0x0C00, 0x0000
 	.2byte 0xFFF0, 0x0010, 0x0600, 0x0000, 0x7FFF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085AD574: battle_anim_effects_3.s: CreateSweatDroplets
-	.globl gBattleAnimEffects3Data_085AD574
-gBattleAnimEffects3Data_085AD574: @ 0x085AD574
+	.globl gFacadeSweatDropSpriteTemplate
+gFacadeSweatDropSpriteTemplate: @ 0x085AD574
 	@ analyzed canonical ROM range 0x085AD574-0x085AD58B
 	rodata_sprite_template 0x2803, 0x2803, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimFacadeSweatDrop
 	.globl gFacadeBlendColors
@@ -331,8 +331,8 @@ gRoarNoiseLineSpriteTemplate: @ 0x085AD5DC
 	.4byte gDummySpriteAffineAnimTable
 	.4byte AnimRoarNoiseLine
 	@ pret/pokeemerald-jp direct xref for 0x085AD5F4: battle_anim_effects_3.s: AnimTask_GlareEyeDotsStep
-	.globl gBattleAnimEffects3Data_085AD5F4
-gBattleAnimEffects3Data_085AD5F4: @ 0x085AD5F4
+	.globl gGlareEyeDotSpriteTemplate
+gGlareEyeDotSpriteTemplate: @ 0x085AD5F4
 	@ analyzed canonical ROM range 0x085AD5F4-0x085AD653
 	@ pointer/nullable table
 	.4byte 0x28082808 @ +0x0
@@ -342,6 +342,8 @@ gBattleAnimEffects3Data_085AD5F4: @ 0x085AD5F4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte AnimGlareEyeDot @ +0x14
+.globl gAssistPawprintSpriteTemplate
+gAssistPawprintSpriteTemplate: @ 0x085AD60C
 	.4byte 0x280C280C @ +0x18
 	.4byte gOamData_AffineOff_ObjNormal_32x32 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20
@@ -349,29 +351,37 @@ gBattleAnimEffects3Data_085AD5F4: @ 0x085AD5F4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte AnimAssistPawprint @ +0x2C
+.globl gBarrageBallAffineAnimCmds1
+gBarrageBallAffineAnimCmds1: @ 0x085AD624
 	.4byte 0 @ +0x30
 	.4byte 0x000018FC @ +0x34
 	.4byte 0x00007FFF @ +0x38
 	.4byte 0 @ +0x3C
+.globl gBarrageBallAffineAnimCmds2
+gBarrageBallAffineAnimCmds2: @ 0x085AD634
 	.4byte 0x01000100 @ +0x40
 	.4byte 0x000000C0 @ +0x44
 	.4byte 0 @ +0x48
 	.4byte 0x00001804 @ +0x4C
 	.4byte 0x00007FFF @ +0x50
 	.4byte 0 @ +0x54
-	.4byte gBattleAnimEffects3Data_085AD5F4 + 0x30 @ +0x58
-	.4byte gBattleAnimEffects3Data_085AD5F4 + 0x40 @ +0x5C
+.globl gBarrageBallAffineAnimTable
+gBarrageBallAffineAnimTable: @ 0x085AD64C
+	.4byte gBarrageBallAffineAnimCmds1 @ +0x58
+	.4byte gBarrageBallAffineAnimCmds2 @ +0x5C
 	@ pret/pokeemerald-jp direct xref for 0x085AD654: battle_anim_effects_3.s: AnimTask_BarrageBall
-	.globl gBattleAnimEffects3Data_085AD654
-gBattleAnimEffects3Data_085AD654: @ 0x085AD654
+	.globl gBarrageBallSpriteTemplate
+gBarrageBallSpriteTemplate: @ 0x085AD654
 	@ analyzed canonical ROM range 0x085AD654-0x085AD683
 	@ pointer/nullable table
 	.4byte 0x280E280E @ +0x0
 	.4byte gOamData_AffineNormal_ObjNormal_32x32 @ +0x4
 	.4byte gDummySpriteAnimTable @ +0x8
 	.4byte 0 @ +0xC
-	.4byte gBattleAnimEffects3Data_085AD5F4 + 0x58 @ +0x10
+	.4byte gBarrageBallAffineAnimTable @ +0x10
 	.4byte SpriteCallbackDummy @ +0x14
+.globl gSmellingSaltsHandSpriteTemplate
+gSmellingSaltsHandSpriteTemplate: @ 0x085AD66C
 	.4byte 0x28072807 @ +0x18
 	.4byte gOamData_AffineOff_ObjNormal_32x32 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20

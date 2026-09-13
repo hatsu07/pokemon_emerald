@@ -7783,7 +7783,7 @@ _0815DC26:
 	.align 2, 0
 _0815DC74: .4byte gBattleAnimTarget
 _0815DC78: .4byte gBattleAnimArgs
-_0815DC7C: .4byte gBattleAnimEffects3Data_085AD554
+_0815DC7C: .4byte gFacadeSquishAffineAnimCmds
 _0815DC80: .4byte AnimTask_SquishAndSweatDropletsStep
 	thumb_func_end AnimTask_SquishAndSweatDroplets
 
@@ -7852,7 +7852,7 @@ _0815DCF0:
 	bl PrepareAffineAnimInTaskData
 	b _0815DD16
 	.align 2, 0
-_0815DD04: .4byte gBattleAnimEffects3Data_085AD554
+_0815DD04: .4byte gFacadeSquishAffineAnimCmds
 _0815DD08:
 	movs r1, #0xc
 	ldrsh r0, [r4, r1]
@@ -7976,7 +7976,7 @@ _0815DDD4:
 	bx r0
 	.align 2, 0
 _0815DDEC: .4byte gSprites
-_0815DDF0: .4byte gBattleAnimEffects3Data_085AD574
+_0815DDF0: .4byte gFacadeSweatDropSpriteTemplate
 _0815DDF4: .4byte 0x0000FFFF
 	thumb_func_end CreateSweatDroplets
 
@@ -8491,7 +8491,7 @@ _0815E1AA:
 	b _0815E226
 	.align 2, 0
 _0815E1E4: .4byte gSprites
-_0815E1E8: .4byte gBattleAnimEffects3Data_085AD5F4
+_0815E1E8: .4byte gGlareEyeDotSpriteTemplate
 _0815E1EC:
 	lsls r2, r3, #4
 	adds r1, r2, r3
@@ -8881,7 +8881,7 @@ _0815E4CE:
 _0815E4D4: .4byte gTasks
 _0815E4D8: .4byte gBattleAnimAttacker
 _0815E4DC: .4byte gBattleAnimTarget
-_0815E4E0: .4byte gBattleAnimEffects3Data_085AD654
+_0815E4E0: .4byte gBarrageBallSpriteTemplate
 _0815E4E4: .4byte gSprites
 _0815E4E8: .4byte 0x0000FFE0
 _0815E4EC: .4byte AnimTask_BarrageBallStep
