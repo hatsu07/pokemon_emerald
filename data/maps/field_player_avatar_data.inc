@@ -578,22 +578,19 @@ sFishingStateFuncs: @ 0x0846F97C
 	.4byte Fishing15
 	.4byte Fishing16
 	@ pret/pokeemerald-jp direct xref for 0x0846F9BC: field_player_avatar.s: Fishing2
-	.globl gFieldPlayerAvatarData_0846F9BC
-gFieldPlayerAvatarData_0846F9BC: @ 0x0846F9BC
+	.globl gFishingWaitStartByRod
 gFishingWaitStartByRod: @ 0x0846F9BC
 	.2byte 1 @ old rod
 	.2byte 1 @ good rod
 	.2byte 1 @ super rod
 	@ pret/pokeemerald-jp direct xref for 0x0846F9C2: field_player_avatar.s: Fishing2
-	.globl gFieldPlayerAvatarData_0846F9C2
-gFieldPlayerAvatarData_0846F9C2: @ 0x0846F9C2
+	.globl gFishingWaitRangeByRod
 gFishingWaitRangeByRod: @ 0x0846F9C2
 	.2byte 1 @ old rod
 	.2byte 3 @ good rod
 	.2byte 6 @ super rod
 	@ pret/pokeemerald-jp direct xref for 0x0846F9C8: field_player_avatar.s: Fishing5
-	.globl gFieldPlayerAvatarData_0846F9C8
-gFieldPlayerAvatarData_0846F9C8: @ 0x0846F9C8
+	.globl gFishingEllipsisDotText
 gFishingEllipsisDotText: @ 0x0846F9C8
 	.string "・{EOS}"
 	.if (. - gFishingEllipsisDotText) != 0x2
@@ -606,15 +603,13 @@ gFishingMonOnHookText:
 	.error "gFishingMonOnHookText must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0846F9D6: field_player_avatar.s: Fishing8
-	.globl gFieldPlayerAvatarData_0846F9D6
-gFieldPlayerAvatarData_0846F9D6: @ 0x0846F9D6
+	.globl gFishingButtonPressTimeoutByRod
 gFishingButtonPressTimeoutByRod: @ 0x0846F9D6
 	.2byte 36 @ old rod
 	.2byte 33 @ good rod
 	.2byte 30 @ super rod
 	@ pret/pokeemerald-jp direct xref for 0x0846F9DC: field_player_avatar.s: Fishing9
-	.globl gFieldPlayerAvatarData_0846F9DC
-gFieldPlayerAvatarData_0846F9DC: @ 0x0846F9DC
+	.globl gFishingBiteChanceByRodAndAttempt
 gFishingBiteChanceByRodAndAttempt: @ 0x0846F9DC
 	@ old rod
 	.2byte 0, 0

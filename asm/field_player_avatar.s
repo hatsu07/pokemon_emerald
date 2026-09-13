@@ -4305,8 +4305,8 @@ Fishing2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C304: .4byte gFieldPlayerAvatarData_0846F9BC
-_0808C308: .4byte gFieldPlayerAvatarData_0846F9C2
+_0808C304: .4byte gFishingWaitStartByRod
+_0808C308: .4byte gFishingWaitRangeByRod
 _0808C30C: .4byte gObjectEvents
 _0808C310: .4byte gPlayerAvatar
 	thumb_func_end Fishing2
@@ -4405,7 +4405,7 @@ _0808C3BA:
 	movs r0, #1
 	b _0808C41A
 	.align 2, 0
-_0808C3C0: .4byte gFieldPlayerAvatarData_0846F9C8
+_0808C3C0: .4byte gFishingEllipsisDotText
 _0808C3C4: .4byte gMain
 _0808C3C8:
 	lsls r0, r1, #0x10
@@ -4604,7 +4604,7 @@ Fishing8:
 	movs r0, #0xc
 	b _0808C55C
 	.align 2, 0
-_0808C548: .4byte gFieldPlayerAvatarData_0846F9D6
+_0808C548: .4byte gFishingButtonPressTimeoutByRod
 _0808C54C:
 	ldr r0, _0808C568
 	ldrh r1, [r0, #0x2e]
@@ -4677,7 +4677,7 @@ _0808C5C6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C5D0: .4byte gFieldPlayerAvatarData_0846F9DC
+_0808C5D0: .4byte gFishingBiteChanceByRodAndAttempt
 	thumb_func_end Fishing9
 
 	thumb_func_start Fishing10
