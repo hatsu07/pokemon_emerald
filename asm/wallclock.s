@@ -200,8 +200,8 @@ _081349BC: .4byte gWallClockFemale_Pal
 _081349C0: .4byte sWallClockTextPrompt_Pal
 _081349C4: .4byte sWallClockBgTemplates
 _081349C8: .4byte sWallClockWindowTemplates
-_081349CC: .4byte gWallclockData_08591C54
-_081349D0: .4byte gWallclockData_08591C64
+_081349CC: .4byte sWallClockHandSpriteSheet
+_081349D0: .4byte sWallClockSpritePalettes
 	thumb_func_end LoadWallClockGraphics
 
 	thumb_func_start WallClockInit

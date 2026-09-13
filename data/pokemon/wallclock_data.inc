@@ -28,22 +28,43 @@ sWallClockBgTemplates: @ 0x08591C48
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x01F8, 0x0000, 0x1086, 0x0000, 0x2073, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08591C54: wallclock.s: LoadWallClockGraphics
-	.globl gWallclockData_08591C54
-gWallclockData_08591C54: @ 0x08591C54
+	.globl sWallClockHandSpriteSheet
+sWallClockHandSpriteSheet: @ 0x08591C54
 	@ analyzed canonical ROM range 0x08591C54-0x08591C63
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
-	.2byte 0x1988, 0x0859, 0x2000, 0x1000, 0x0000, 0x0000, 0x0000, 0x0000
+	.4byte (gWallClock_Gfx + 0x67C)
+	.2byte 0x2000, 0x1000
+
+sWallClockUnusedData: @ 0x08591C5C
+	.2byte 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08591C64: wallclock.s: LoadWallClockGraphics
-	.globl gWallclockData_08591C64
-gWallclockData_08591C64: @ 0x08591C64
+	.globl sWallClockSpritePalettes
+sWallClockSpritePalettes: @ 0x08591C64
 	@ analyzed canonical ROM range 0x08591C64-0x08591C9B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x38 entries=28
-	.2byte 0x0D68, 0x0859, 0x1000, 0x0000, 0x0D88, 0x0859, 0x1001, 0x0000
-	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x00A0, 0xC000, 0x0400, 0x0000
-	.2byte 0x0000, 0x001E, 0xFFFF, 0x0000, 0x0040, 0x001E, 0xFFFF, 0x0000
-	.2byte 0x1C84, 0x0859, 0x1C8C, 0x0859
+	.4byte gWallClockMale_Pal
+	.2byte 0x1000, 0x0000
+	.4byte gWallClockFemale_Pal
+	.2byte 0x1001, 0x0000
+	.4byte 0x00000000
+	.2byte 0x0000, 0x0000
+
+sWallClockHandOamData: @ 0x08591C7C
+	.2byte 0x00A0, 0xC000, 0x0400, 0x0000
+
+sWallClockMinuteHandAnim: @ 0x08591C84
+	.2byte 0x0000, 0x001E, 0xFFFF, 0x0000
+
+sWallClockHourHandAnim: @ 0x08591C8C
+	.2byte 0x0040, 0x001E, 0xFFFF, 0x0000
+
+sWallClockMinuteHandAnims: @ 0x08591C94
+	.4byte sWallClockMinuteHandAnim
+
+sWallClockHourHandAnims: @ 0x08591C98
+	.4byte sWallClockHourHandAnim
 	@ pret/pokeemerald-jp direct xref for 0x08591C9C: wallclock.s: CB2_StartWallClock, CB2_ViewWallClock
 	.globl gWallclockData_08591C9C
 gWallclockData_08591C9C: @ 0x08591C9C
