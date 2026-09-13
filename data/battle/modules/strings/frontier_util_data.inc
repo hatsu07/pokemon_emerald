@@ -99,11 +99,10 @@ gText_FloorsCleared: @ 0x085DD476
 	.space 0x9 - (. - gText_FloorsCleared)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085DD47F: frontier_util.s: IsFrontierBrainFemale, SetFrontierBrainEventObjGfx, SetFrontierBrainEventObjGfx_2
-	.globl gFrontierUtilData_085DD47F
-gFrontierUtilData_085DD47F: @ 0x085DD47F
-	@ analyzed canonical ROM range 0x085DD47F-0x085DD48D
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0xF bytes=15
+	.globl sFrontierBrainObjEventGfx
+sFrontierBrainObjEventGfx: @ 0x085DD47F
+	@ sFrontierBrainObjEventGfx[7][2] occupies 0x085DD47F-0x085DD48C; final byte is alignment padding.
+	@ exact semantic payload size=0xE, physical slot size=0xF
 	.byte 0x46, 0x01, 0x47, 0x00, 0x49, 0x00, 0x48, 0x01, 0x4A, 0x00, 0x4B, 0x01, 0xEA, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085DD48E: frontier_util.s: AppendIfValid, CheckPartyIneligibility; party_menu.s: GetBattleEntryEligibility
 	.globl gFrontierBannedSpecies

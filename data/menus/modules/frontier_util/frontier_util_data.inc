@@ -7,8 +7,8 @@ gText_FrontierOpenLevel: @ 0x085DD4FC
 	.error "gText_FrontierOpenLevel must retain its original byte length"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085DD504: frontier_util.s: DomePrintPrevOrCurrentStreak
-	.globl gFrontierUtilData_085DD504
-gFrontierUtilData_085DD504: @ 0x085DD504
+	.globl sLevelModeText
+sLevelModeText: @ 0x085DD504
 	@ analyzed canonical ROM range 0x085DD504-0x085DD50B
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x4 entries=1
@@ -92,8 +92,8 @@ gFrontierUtilData_085DD564: @ 0x085DD564
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0xA2, 0xFF, 0xA3, 0xFF, 0xA4, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085DD56A: frontier_util.s: CopyFrontierBrainTrainerName, PrintHyphens, FrontierUtil_GetFrontierBrainTrainerClass
-	.globl gFrontierUtilData_085DD56A
-gFrontierUtilData_085DD56A: @ 0x085DD56A
+	.globl sFrontierBrainTrainerIds
+sFrontierBrainTrainerIds: @ 0x085DD56A
 	@ analyzed canonical ROM range 0x085DD56A-0x085DD577
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xE entries=7

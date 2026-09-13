@@ -5964,7 +5964,7 @@ _081A464C: .4byte gStringVar1
 _081A4650: .4byte gFrontierUtilData_085DD4A4
 _081A4654: .4byte gStringVar4
 _081A4658: .4byte gRecordsWindowId
-_081A465C: .4byte gFrontierUtilData_085DD504
+_081A465C: .4byte sLevelModeText
 _081A4660: .4byte gSaveBlock2Ptr
 _081A4664: .4byte 0x00000EE8
 _081A4668:
@@ -6287,7 +6287,7 @@ _081A48D6:
 	.align 2, 0
 _081A48EC: .4byte 0x000040CF
 _081A48F0: .4byte gTrainers
-_081A48F4: .4byte gFrontierUtilData_085DD56A
+_081A48F4: .4byte sFrontierBrainTrainerIds
 	thumb_func_end PrintHyphens
 
 	thumb_func_start FrontierUtil_GetFrontierBrainTrainerClass
@@ -6325,7 +6325,7 @@ _081A4922:
 	.align 2, 0
 _081A4938: .4byte 0x000040CF
 _081A493C: .4byte gTrainers
-_081A4940: .4byte gFrontierUtilData_085DD56A
+_081A4940: .4byte sFrontierBrainTrainerIds
 	thumb_func_end FrontierUtil_GetFrontierBrainTrainerClass
 
 	thumb_func_start CopyFrontierBrainTrainerName
@@ -6377,7 +6377,7 @@ _081A4980:
 	.align 2, 0
 _081A499C: .4byte 0x000040CF
 _081A49A0: .4byte gTrainers
-_081A49A4: .4byte gFrontierUtilData_085DD56A
+_081A49A4: .4byte sFrontierBrainTrainerIds
 	thumb_func_end CopyFrontierBrainTrainerName
 
 	thumb_func_start IsFrontierBrainFemale
@@ -6395,7 +6395,7 @@ IsFrontierBrainFemale:
 	bx r1
 	.align 2, 0
 _081A49C0: .4byte 0x000040CF
-_081A49C4: .4byte gFrontierUtilData_085DD47F
+_081A49C4: .4byte sFrontierBrainObjEventGfx
 	thumb_func_end IsFrontierBrainFemale
 
 	thumb_func_start SetFrontierBrainEventObjGfx_2
@@ -6416,7 +6416,7 @@ SetFrontierBrainEventObjGfx_2:
 	.align 2, 0
 _081A49E8: .4byte 0x000040CF
 _081A49EC: .4byte 0x4010
-_081A49F0: .4byte gFrontierUtilData_085DD47F
+_081A49F0: .4byte sFrontierBrainObjEventGfx
 	thumb_func_end SetFrontierBrainEventObjGfx_2
 
 	thumb_func_start CreateFrontierBrainPokemon
@@ -6712,7 +6712,7 @@ SetFrontierBrainEventObjGfx:
 _081A4C40: .4byte gTrainerBattleOpponent_A
 _081A4C44: .4byte 0x000003FE
 _081A4C48: .4byte 0x4010
-_081A4C4C: .4byte gFrontierUtilData_085DD47F
+_081A4C4C: .4byte sFrontierBrainObjEventGfx
 	thumb_func_end SetFrontierBrainEventObjGfx
 
 	thumb_func_start GetFrontierBrainMonMove
