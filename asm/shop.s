@@ -2185,7 +2185,7 @@ _080E0158: .4byte sMartInfo
 _080E015C: .4byte gStringVar1
 _080E0160: .4byte gStringVar2
 _080E0164: .4byte gMoveNames
-_080E0168: .4byte gShopData_085C9903
+_080E0168: .4byte gText_Var1CertainlyHowMany2
 _080E016C:
 	ldr r1, _080E0178
 _080E016E:

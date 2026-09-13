@@ -62,8 +62,8 @@ gText_Var1CertainlyHowMany: @ 0x085C98EC
 	.space 0x17 - (. - gText_Var1CertainlyHowMany)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085C9903: shop.s: Task_BuyMenu
-	.globl gShopData_085C9903
-gShopData_085C9903: @ 0x085C9903
+	.globl gText_Var1CertainlyHowMany2
+gText_Var1CertainlyHowMany2: @ 0x085C9903
 	@ analyzed canonical ROM range 0x085C9903-0x085C991E
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x1C bytes=28
