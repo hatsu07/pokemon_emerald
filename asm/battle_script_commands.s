@@ -31728,7 +31728,7 @@ _08055920:
 	bl SetMonData
 	b _080559E0
 	.align 2, 0
-_0805593C: .4byte gBattleScriptCommandsData_082ECDE8
+_0805593C: .4byte sRarePickupItems
 _08055940:
 	lsls r0, r5, #3
 	subs r0, r0, r5

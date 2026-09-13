@@ -535,6 +535,7 @@ sPickupItems:
 	@ pret/pokeemerald-jp direct xref for 0x082ECDE8: battle_script_commands.s: atkE5_pickup
 	.globl gBattleScriptCommandsData_082ECDE8
 gBattleScriptCommandsData_082ECDE8: @ 0x082ECDE8
+.globl sRarePickupItems
 sRarePickupItems:
 	.2byte ITEM_HYPER_POTION @ 0x0015
 	.2byte ITEM_NUGGET @ 0x006E
