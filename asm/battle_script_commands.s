@@ -29569,7 +29569,7 @@ atkCC_callterrainattack:
 _0805484C: .4byte gHitMarker
 _08054850: .4byte 0xFFFFFBFF
 _08054854: .4byte gCurrentMove
-_08054858: .4byte gBattleScriptCommandsData_082ECD98
+_08054858: .4byte sNaturePowerMoves
 _0805485C: .4byte gBattleEnvironment
 _08054860: .4byte gBattlerTarget
 _08054864: .4byte gBattleScriptsForMoveEffects

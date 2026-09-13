@@ -483,6 +483,7 @@ sFlailHpScaleToPowerTable:
 	@ pret/pokeemerald-jp direct xref for 0x082ECD98: battle_script_commands.s: atkCC_callterrainattack
 	.globl gBattleScriptCommandsData_082ECD98
 gBattleScriptCommandsData_082ECD98: @ 0x082ECD98
+.globl sNaturePowerMoves
 sNaturePowerMoves:
 	.2byte MOVE_STUN_SPORE @ BATTLE_ENVIRONMENT_GRASS
 	.2byte MOVE_RAZOR_LEAF @ BATTLE_ENVIRONMENT_LONG_GRASS
