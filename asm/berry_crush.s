@@ -1238,7 +1238,7 @@ _08021314:
 	bx r0
 	.align 2, 0
 _08021324: .4byte sBerryCrushPlayerBerrySpriteTags
-_08021328: .4byte gBerryCrushData_082C7BF8
+_08021328: .4byte sBerryCrushPlayerBerrySpriteTemplate
 _0802132C: .4byte gSprites
 _08021330: .4byte 0x0000FFF0
 _08021334: .4byte 0xFFFF8000
@@ -3665,13 +3665,13 @@ _08022694: .4byte 0x0000FF98
 _08022698: .4byte gSpriteCoordOffsetX
 _0802269C: .4byte gSpriteCoordOffsetY
 _080226A0: .4byte sBerryCrushSpriteSheets
-_080226A4: .4byte gBerryCrushData_082C7AA8
-_080226A8: .4byte gBerryCrushData_082C7B98
+_080226A4: .4byte sBerryCrushSpritePalettes
+_080226A8: .4byte sBerryCrushCrusherBaseSpriteTemplate
 _080226AC: .4byte gSprites
-_080226B0: .4byte gBerryCrushData_082C7BB0
+_080226B0: .4byte sBerryCrushImpactSpriteTemplate
 _080226B4: .4byte sBerryCrushSparkleCoords
-_080226B8: .4byte gBerryCrushData_082C7BC8
-_080226BC: .4byte gBerryCrushData_082C7BE0
+_080226B8: .4byte sBerryCrushSparkleSpriteTemplate
+_080226BC: .4byte sBerryCrushTimerSpriteTemplate
 _080226C0: .4byte sBerryCrushDigitObjTemplates
 	thumb_func_end CreateGameSprites
 

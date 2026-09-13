@@ -243,8 +243,8 @@ sBerryCrushSpriteSheets: @ 0x082C7A80
 	compressed_sprite_sheet gLz77Asset_082C7408, 0x2C0, 4
 	null_compressed_sprite_sheet
 	@ pret/pokeemerald-jp direct xref for 0x082C7AA8: berry_crush.s: CreateGameSprites
-	.globl gBerryCrushData_082C7AA8
-gBerryCrushData_082C7AA8: @ 0x082C7AA8
+	.globl sBerryCrushSpritePalettes
+sBerryCrushSpritePalettes: @ 0x082C7AA8
 	@ analyzed canonical ROM range 0x082C7AA8-0x082C7B97
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xF0 entries=120
@@ -264,28 +264,28 @@ gBerryCrushData_082C7AA8: @ 0x082C7AA8
 	.2byte 0x7AD0, 0x082C, 0x7AE0, 0x082C, 0x7AF4, 0x082C, 0x7B10, 0x082C
 	.2byte 0x7B34, 0x082C, 0x7B3C, 0x082C, 0x7B44, 0x082C, 0x7B5C, 0x082C
 	@ pret/pokeemerald-jp direct xref for 0x082C7B98: berry_crush.s: CreateGameSprites
-	.globl gBerryCrushData_082C7B98
-gBerryCrushData_082C7B98: @ 0x082C7B98
+	.globl sBerryCrushCrusherBaseSpriteTemplate
+sBerryCrushCrusherBaseSpriteTemplate: @ 0x082C7B98
 	@ analyzed canonical ROM range 0x082C7B98-0x082C7BAF
 	rodata_sprite_template 0x0001, 0x0001, gOamData_AffineOff_ObjNormal_64x64, 0x082C7B74, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082C7BB0: berry_crush.s: CreateGameSprites
-	.globl gBerryCrushData_082C7BB0
-gBerryCrushData_082C7BB0: @ 0x082C7BB0
+	.globl sBerryCrushImpactSpriteTemplate
+sBerryCrushImpactSpriteTemplate: @ 0x082C7BB0
 	@ analyzed canonical ROM range 0x082C7BB0-0x082C7BC7
 	rodata_sprite_template 0x0002, 0x0002, gOamData_AffineOff_ObjNormal_32x32, 0x082C7B78, 0, gDummySpriteAffineAnimTable, SpriteCB_Impact
 	@ pret/pokeemerald-jp direct xref for 0x082C7BC8: berry_crush.s: CreateGameSprites
-	.globl gBerryCrushData_082C7BC8
-gBerryCrushData_082C7BC8: @ 0x082C7BC8
+	.globl sBerryCrushSparkleSpriteTemplate
+sBerryCrushSparkleSpriteTemplate: @ 0x082C7BC8
 	@ analyzed canonical ROM range 0x082C7BC8-0x082C7BDF
 	rodata_sprite_template 0x0003, 0x0002, gOamData_AffineOff_ObjNormal_16x16, 0x082C7B80, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082C7BE0: berry_crush.s: CreateGameSprites
-	.globl gBerryCrushData_082C7BE0
-gBerryCrushData_082C7BE0: @ 0x082C7BE0
+	.globl sBerryCrushTimerSpriteTemplate
+sBerryCrushTimerSpriteTemplate: @ 0x082C7BE0
 	@ analyzed canonical ROM range 0x082C7BE0-0x082C7BF7
 	rodata_sprite_template 0x0004, 0x0004, gOamData_AffineOff_ObjNormal_8x16, 0x082C7B88, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082C7BF8: berry_crush.s: CreateBerrySprites
-	.globl gBerryCrushData_082C7BF8
-gBerryCrushData_082C7BF8: @ 0x082C7BF8
+	.globl sBerryCrushPlayerBerrySpriteTemplate
+sBerryCrushPlayerBerrySpriteTemplate: @ 0x082C7BF8
 	@ analyzed canonical ROM range 0x082C7BF8-0x082C7C0F
 	rodata_sprite_template 0x0005, 0x0005, gOamData_AffineDouble_ObjNormal_32x32, 0x082C7B8C, 0, 0x082C7B90, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x082C7C10: berry_crush.s: CreateGameSprites
