@@ -276,13 +276,13 @@ gMenuSpecializedData_085FA918: @ 0x085FA918
 	.byte 0x28, 0xA9, 0x5F, 0x08, 0x30, 0xA9, 0x5F, 0x08, 0x38, 0xA9, 0x5F, 0x08, 0x40, 0xA9, 0x5F, 0x08
 	.byte 0x48, 0xA9, 0x5F, 0x08, 0x50, 0xA9, 0x5F, 0x08, 0x58, 0xA9, 0x5F, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x085FA964: menu_specialized.s: CreateConditionSparkleSprites
-	.globl gMenuSpecializedData_085FA964
-gMenuSpecializedData_085FA964: @ 0x085FA964
+	.globl sSpriteTemplate_ConditionSparkle
+sSpriteTemplate_ConditionSparkle: @ 0x085FA964
 	@ analyzed canonical ROM range 0x085FA964-0x085FA97B
 	rodata_sprite_template 0x0068, 0x0068, 0x085FA920, 0x085FA948, 0, gDummySpriteAffineAnimTable, SpriteCB_ConditionSparkle
 	@ pret/pokeemerald-jp direct xref for 0x085FA97C: menu_specialized.s: SetConditionSparklePosition
-	.globl gMenuSpecializedData_085FA97C
-gMenuSpecializedData_085FA97C: @ 0x085FA97C
+	.globl sConditionSparkleCoords
+sConditionSparkleCoords: @ 0x085FA97C
 	@ analyzed canonical ROM range 0x085FA97C-0x085FA9A3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x28 bytes=40

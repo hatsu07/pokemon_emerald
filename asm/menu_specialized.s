@@ -2975,7 +2975,7 @@ SetConditionSparklePosition:
 	b _081D29AE
 	.align 2, 0
 _081D2988: .4byte gSprites
-_081D298C: .4byte gMenuSpecializedData_085FA97C
+_081D298C: .4byte sConditionSparkleCoords
 _081D2990:
 	ldr r1, _081D29B8
 	movs r5, #0x2e
@@ -2998,7 +2998,7 @@ _081D29AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D29B8: .4byte gMenuSpecializedData_085FA97C
+_081D29B8: .4byte sConditionSparkleCoords
 	thumb_func_end SetConditionSparklePosition
 
 	thumb_func_start InitConditionSparkles
@@ -3192,7 +3192,7 @@ _081D2AD2:
 	strh r3, [r0, #0x38]
 	b _081D2B22
 	.align 2, 0
-_081D2B18: .4byte gMenuSpecializedData_085FA964
+_081D2B18: .4byte sSpriteTemplate_ConditionSparkle
 _081D2B1C: .4byte gSprites
 _081D2B20:
 	mov sb, r6
