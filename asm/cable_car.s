@@ -72,7 +72,7 @@ CableCarMainCallback_Setup: @ 0x0814FCA4
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0814FCCC: .4byte 0x03002360
+_0814FCCC: .4byte gMain
 _0814FCD0: .4byte .LCableCarMainCallback_Setup_JumpTable
 .LCableCarMainCallback_Setup_JumpTable: @ jump table
 	.4byte .LCableCarMainCallback_Setup_Case0 @ case 0
@@ -170,7 +170,7 @@ _0814FDA0: .4byte 0x040000D4
 _0814FDA4: .4byte 0x81000800
 _0814FDA8: .4byte sMathUtilWork
 _0814FDAC: .4byte 0x00004110
-_0814FDB0: .4byte 0x03002360
+_0814FDB0: .4byte gMain
 .LCableCarMainCallback_Setup_Case1:
 	bl ResetSpriteData
 	bl ResetTasks
@@ -242,7 +242,7 @@ _0814FE58: .4byte 0x000020FC
 _0814FE5C: .4byte 0x000030FC
 _0814FE60: .4byte gSpriteCoordOffsetX
 _0814FE64: .4byte gSpriteCoordOffsetY
-_0814FE68: .4byte 0x03002360
+_0814FE68: .4byte gMain
 .LCableCarMainCallback_Setup_Case2:
 	movs r4, #0
 	add r5, sp, #0x14
@@ -319,7 +319,7 @@ _0814FF18: .4byte 0x0000410C
 _0814FF1C: .4byte 0x00004108
 _0814FF20: .4byte gCableCarData_085AC924
 _0814FF24: .4byte gCableCarBg_Gfx
-_0814FF28: .4byte 0x03002360
+_0814FF28: .4byte gMain
 .LCableCarMainCallback_Setup_Case3:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -340,7 +340,7 @@ _0814FF38:
 	b _08150200
 	.align 2, 0
 _0814FF50: .4byte gCableCarData_08DBA7C0
-_0814FF54: .4byte 0x03002360
+_0814FF54: .4byte gMain
 .LCableCarMainCallback_Setup_Case4:
 	bl LoadCableCarSprites
 	bl RunTasks
@@ -352,7 +352,7 @@ _0814FF54: .4byte 0x03002360
 	adds r0, #1
 	b _08150200
 	.align 2, 0
-_0814FF70: .4byte 0x03002360
+_0814FF70: .4byte gMain
 .LCableCarMainCallback_Setup_Case5:
 	ldr r0, _0814FF8C
 	ldr r0, [r0]
@@ -473,7 +473,7 @@ _08150058: .4byte sMathUtilWork
 _0815005C: .4byte 0x00004104
 _08150060: .4byte 0x00004108
 _08150064: .4byte 0x0000410C
-_08150068: .4byte 0x03002360
+_08150068: .4byte gMain
 .LCableCarMainCallback_Setup_Case7:
 	ldr r0, _0815015C
 	ldrb r0, [r0]
@@ -590,7 +590,7 @@ _08150068: .4byte 0x03002360
 _0815015C: .4byte gSpecialVar_0x8004
 _08150160: .4byte sMathUtilWork
 _08150164: .4byte 0x000040FC
-_08150168: .4byte 0x03002360
+_08150168: .4byte gMain
 .LCableCarMainCallback_Setup_Case8:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -614,7 +614,7 @@ _08150168: .4byte 0x03002360
 	b _08150200
 	.align 2, 0
 _0815019C: .4byte 0x000001A9
-_081501A0: .4byte 0x03002360
+_081501A0: .4byte gMain
 .LCableCarMainCallback_Setup_Case9:
 	ldr r3, _081501D8
 	ldrh r2, [r3]
@@ -640,8 +640,8 @@ _081501A0: .4byte 0x03002360
 	ldr r0, _081501F0
 	b _081501F6
 	.align 2, 0
-_081501D8: .4byte 0x04000208
-_081501DC: .4byte 0x04000200
+_081501D8: .4byte REG_IME
+_081501DC: .4byte REG_IE
 _081501E0: .4byte CableCarVblankCallback
 _081501E4: .4byte CableCarMainCallback_Run
 _081501E8: .4byte Task_CableCar
@@ -670,7 +670,7 @@ _08150214: .4byte sMathUtilWork
 	thumb_func_end CableCarMainCallback_Setup
 
 	thumb_func_start CableCarMainCallback_Run
-CableCarMainCallback_Run: @ 0x08150218
+CableCarMainCallback_Run:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -683,7 +683,7 @@ CableCarMainCallback_Run: @ 0x08150218
 	thumb_func_end CableCarMainCallback_Run
 
 	thumb_func_start CleanupCableCar
-CleanupCableCar: @ 0x08150234
+CleanupCableCar:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1190,7 +1190,7 @@ _0815063C: .4byte gSpriteCoordOffsetX
 	thumb_func_end Task_AnimateBgGoingUp
 
 	thumb_func_start Task_AnimateBgGoingDown
-Task_AnimateBgGoingDown: @ 0x08150640
+Task_AnimateBgGoingDown:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r7, _08150694
@@ -1435,13 +1435,13 @@ _0815083C: .4byte sMathUtilWork
 	thumb_func_end CableCarVblankCallback
 
 	thumb_func_start SpriteCB_Cable
-SpriteCB_Cable: @ 0x08150840
+SpriteCB_Cable:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCB_Cable
 
 	thumb_func_start SpriteCB_CableCar
-SpriteCB_CableCar: @ 0x08150844
+SpriteCB_CableCar:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _081508AC
@@ -1540,7 +1540,7 @@ _08150920: .4byte 0x3D89374C
 	thumb_func_end SpriteCB_CableCar
 
 	thumb_func_start SpriteCB_Player
-SpriteCB_Player: @ 0x08150924
+SpriteCB_Player:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _08150990
@@ -2420,7 +2420,7 @@ _08151060: .4byte gSprites
 	thumb_func_end LoadCableCarSprites
 
 	thumb_func_start BufferNextGroundSegment
-BufferNextGroundSegment: @ 0x08151064
+BufferNextGroundSegment:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2529,7 +2529,7 @@ _08151134: .4byte 0x000040FC
 	thumb_func_end BufferNextGroundSegment
 
 	thumb_func_start AnimateGroundGoingUp
-AnimateGroundGoingUp: @ 0x08151138
+AnimateGroundGoingUp:
 	push {r4, r5, lr}
 	ldr r5, _08151190
 	ldr r4, [r5]
@@ -2578,7 +2578,7 @@ _08151190: .4byte sMathUtilWork
 	thumb_func_end AnimateGroundGoingUp
 
 	thumb_func_start AnimateGroundGoingDown
-AnimateGroundGoingDown: @ 0x08151194
+AnimateGroundGoingDown:
 	push {r4, r5, lr}
 	ldr r5, _081511EC
 	ldr r4, [r5]
@@ -2811,7 +2811,7 @@ _08151360: .4byte sGroundY_Up
 	thumb_func_end DrawNextGroundSegmentGoingUp
 
 	thumb_func_start DrawNextGroundSegmentGoingDown
-DrawNextGroundSegmentGoingDown: @ 0x08151364
+DrawNextGroundSegmentGoingDown:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

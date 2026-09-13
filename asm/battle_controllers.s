@@ -39,7 +39,7 @@ _08032530: .4byte Task_WaitForLinkPlayerConnection
 	thumb_func_end HandleLinkBattleSetup
 
 	thumb_func_start SetUpBattleVarsAndBirchZigzagoon
-SetUpBattleVarsAndBirchZigzagoon: @ 0x08032534
+SetUpBattleVarsAndBirchZigzagoon:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	ldr r0, _080325D0
@@ -129,7 +129,7 @@ _080325FC: .4byte gUnusedFirstBattleVar2
 	thumb_func_end SetUpBattleVarsAndBirchZigzagoon
 
 	thumb_func_start InitBattleControllers
-InitBattleControllers: @ 0x08032600
+InitBattleControllers:
 	push {r4, r5, lr}
 	ldr r0, _08032618
 	ldr r0, [r0]
@@ -1427,7 +1427,7 @@ _0803304C: .4byte gBattlerPartyIndexes
 	thumb_func_end SetBattlePartyIds
 
 	thumb_func_start PrepareBufferDataTransfer
-PrepareBufferDataTransfer: @ 0x08033050
+PrepareBufferDataTransfer:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2346,7 +2346,7 @@ _0803376C: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitGetMonData
 
 	thumb_func_start BtlController_EmitGetRawMonData
-BtlController_EmitGetRawMonData: @ 0x08033770
+BtlController_EmitGetRawMonData:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -2368,7 +2368,7 @@ _08033794: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitGetRawMonData
 
 	thumb_func_start BtlController_EmitSetMonData
-BtlController_EmitSetMonData: @ 0x08033798
+BtlController_EmitSetMonData:
 	push {r4, r5, r6, lr}
 	ldr r4, [sp, #0x10]
 	lsls r0, r0, #0x18
@@ -2442,7 +2442,7 @@ _08033814: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitSetRawMonData
 
 	thumb_func_start BtlController_EmitLoadMonSprite
-BtlController_EmitLoadMonSprite: @ 0x08033818
+BtlController_EmitLoadMonSprite:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2460,7 +2460,7 @@ _08033834: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitLoadMonSprite
 
 	thumb_func_start BtlController_EmitSwitchInAnim
-BtlController_EmitSwitchInAnim: @ 0x08033838
+BtlController_EmitSwitchInAnim:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3535,7 +3535,7 @@ _08034010: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitChosenMonReturnValue
 
 	thumb_func_start BtlController_EmitOneReturnValue
-BtlController_EmitOneReturnValue: @ 0x08034014
+BtlController_EmitOneReturnValue:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3560,7 +3560,7 @@ _0803403C: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitOneReturnValue
 
 	thumb_func_start BtlController_EmitOneReturnValue_Duplicate
-BtlController_EmitOneReturnValue_Duplicate: @ 0x08034040
+BtlController_EmitOneReturnValue_Duplicate:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3723,7 +3723,7 @@ _08034154: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitPlaySE
 
 	thumb_func_start BtlController_EmitPlayFanfareOrBGM
-BtlController_EmitPlayFanfareOrBGM: @ 0x08034158
+BtlController_EmitPlayFanfareOrBGM:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3747,7 +3747,7 @@ _08034180: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitPlayFanfareOrBGM
 
 	thumb_func_start BtlController_EmitFaintingCry
-BtlController_EmitFaintingCry: @ 0x08034184
+BtlController_EmitFaintingCry:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3901,7 +3901,7 @@ _0803428C: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitSpriteInvisibility
 
 	thumb_func_start BtlController_EmitBattleAnimation
-BtlController_EmitBattleAnimation: @ 0x08034290
+BtlController_EmitBattleAnimation:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3961,7 +3961,7 @@ _080342FC: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitLinkStandbyMsg
 
 	thumb_func_start BtlController_EmitResetActionMoveSelection
-BtlController_EmitResetActionMoveSelection: @ 0x08034300
+BtlController_EmitResetActionMoveSelection:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -3979,7 +3979,7 @@ _0803431C: .4byte sBattleBuffersTransferData
 	thumb_func_end BtlController_EmitResetActionMoveSelection
 
 	thumb_func_start BtlController_EmitCmd55
-BtlController_EmitCmd55: @ 0x08034320
+BtlController_EmitCmd55:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18

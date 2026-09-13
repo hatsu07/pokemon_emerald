@@ -18,7 +18,7 @@ AgbRFU_checkID: @ 0x082952F4
 	rsbs r0, r0, #0
 	b _08295390
 	.align 2, 0
-_0829530C: .4byte 0x04000208
+_0829530C: .4byte REG_IME
 _08295310:
 	ldr r0, _0829533C
 	ldrh r0, [r0]
@@ -40,10 +40,10 @@ _08295310:
 	movs r7, #0
 	b _0829535E
 	.align 2, 0
-_0829533C: .4byte 0x04000200
-_08295340: .4byte 0x03007608
+_0829533C: .4byte REG_IE
+_08295340: .4byte sRfuStwiStatus
 _08295344: .4byte Sio32IDIntr
-_08295348: .4byte 0x04000100
+_08295348: .4byte REG_TM0CNT
 _0829534C:
 	strh r6, [r4, #2]
 	strh r6, [r4]
@@ -87,9 +87,9 @@ _08295390:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0829539C: .4byte 0x04000208
-_082953A0: .4byte 0x04000200
-_082953A4: .4byte 0x03007608
+_0829539C: .4byte REG_IME
+_082953A0: .4byte REG_IE
+_082953A4: .4byte sRfuStwiStatus
 	thumb_func_end AgbRFU_checkID
 
 	thumb_func_start Sio32IDInit
@@ -138,13 +138,13 @@ Sio32IDInit: @ 0x082953A8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08295400: .4byte 0x04000208
-_08295404: .4byte 0x04000200
-_08295408: .4byte 0x03007608
-_0829540C: .4byte 0x04000134
-_08295410: .4byte 0x03007640
-_08295414: .4byte 0x05000003
-_08295418: .4byte 0x04000202
+_08295400: .4byte REG_IME
+_08295404: .4byte REG_IE
+_08295408: .4byte sRfuStwiStatus
+_0829540C: .4byte REG_RCNT
+_08295410: .4byte sLibrfuWork1
+_08295414: .4byte PLTT + 0x3
+_08295418: .4byte REG_IF
 	thumb_func_end Sio32IDInit
 
 	thumb_func_start Sio32IDMain
@@ -160,7 +160,7 @@ Sio32IDMain: @ 0x0829541C
 	beq _0829546C
 	b _08295504
 	.align 2, 0
-_08295430: .4byte 0x03007640
+_08295430: .4byte sLibrfuWork1
 _08295434:
 	movs r6, #1
 	strb r6, [r7]
@@ -184,9 +184,9 @@ _08295434:
 	strb r0, [r3]
 	b _08295508
 	.align 2, 0
-_08295460: .4byte 0x04000128
-_08295464: .4byte 0x04000208
-_08295468: .4byte 0x04000200
+_08295460: .4byte REG_SIOCNT
+_08295464: .4byte REG_IME
+_08295468: .4byte REG_IE
 _0829546C:
 	ldrh r0, [r7, #0xa]
 	cmp r0, #0
@@ -208,8 +208,8 @@ _0829546C:
 	strh r1, [r3]
 	b _08295508
 	.align 2, 0
-_08295494: .4byte 0x04000208
-_08295498: .4byte 0x04000128
+_08295494: .4byte REG_IME
+_08295498: .4byte REG_SIOCNT
 _0829549C:
 	ldrh r1, [r7, #4]
 	ldr r0, _082954E8
@@ -251,11 +251,11 @@ _0829549C:
 	b _08295508
 	.align 2, 0
 _082954E8: .4byte 0x00008001
-_082954EC: .4byte 0x04000208
-_082954F0: .4byte 0x04000200
+_082954EC: .4byte REG_IME
+_082954F0: .4byte REG_IE
 _082954F4: .4byte 0x0000FF7F
-_082954F8: .4byte 0x04000128
-_082954FC: .4byte 0x04000202
+_082954F8: .4byte REG_SIOCNT
+_082954FC: .4byte REG_IF
 _08295500:
 	movs r0, #2
 	strb r0, [r7, #1]
@@ -271,7 +271,7 @@ _0829550A:
 	thumb_func_end Sio32IDMain
 
 	thumb_func_start Sio32IDIntr
-Sio32IDIntr: @ 0x08295510
+Sio32IDIntr:
 	push {r4, r5, lr}
 	ldr r0, _08295558
 	ldr r5, [r0]
@@ -309,9 +309,9 @@ _0829552A:
 	strh r5, [r4, #0xa]
 	b _0829557E
 	.align 2, 0
-_08295558: .4byte 0x04000120
-_0829555C: .4byte 0x03007640
-_08295560: .4byte 0x04000128
+_08295558: .4byte REG_SIODATA32
+_0829555C: .4byte sLibrfuWork1
+_08295560: .4byte REG_SIOCNT
 _08295564:
 	ldrh r0, [r4, #4]
 	mvns r0, r0
@@ -388,9 +388,9 @@ _082955E4:
 	bx r0
 	.align 2, 0
 _082955EC: .4byte 0x00008001
-_082955F0: .4byte 0x04000120
+_082955F0: .4byte REG_SIODATA32
 _082955F4: .4byte 0x0000494E
 _082955F8: .4byte 0x00000257
-_082955FC: .4byte 0x04000128
+_082955FC: .4byte REG_SIOCNT
 	thumb_func_end Sio32IDIntr
 

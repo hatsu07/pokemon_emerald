@@ -2048,7 +2048,7 @@ _0802B608:
 	ldr r1, [r0]
 	b _0802B638
 	.align 2, 0
-_0802B624: .4byte 0x03002360
+_0802B624: .4byte gMain
 _0802B628: .4byte sPokemonJump
 _0802B62C:
 	movs r0, #1
@@ -2281,7 +2281,7 @@ _0802B7E6:
 	strh r0, [r1, #0xa]
 	b _0802B870
 	.align 2, 0
-_0802B7F0: .4byte 0x03002360
+_0802B7F0: .4byte gMain
 .LTryGivePokemonJumpPrize_Case3:
 	bl RemoveMessageWindow
 	cmp r0, #0
@@ -7413,7 +7413,7 @@ _0802DDF8:
 	movs r0, #0
 	b _0802DE10
 	.align 2, 0
-_0802DDFC: .4byte 0x03003130
+_0802DDFC: .4byte sLinkWork23
 _0802DE00:
 	mov r0, sp
 	ldrh r0, [r0, #2]
@@ -7567,7 +7567,7 @@ RecvPacket_LeaderState: @ 0x0802DEB4
 	movs r0, #1
 	b _0802DF22
 	.align 2, 0
-_0802DF1C: .4byte 0x03003130
+_0802DF1C: .4byte sLinkWork23
 _0802DF20:
 	movs r0, #0
 _0802DF22:
@@ -7653,7 +7653,7 @@ RecvPacket_MemberStateToLeader: @ 0x0802DF5C
 	movs r0, #1
 	b _0802DFBE
 	.align 2, 0
-_0802DFB8: .4byte 0x03003130
+_0802DFB8: .4byte sLinkWork23
 _0802DFBC:
 	movs r0, #0
 _0802DFBE:
@@ -7704,7 +7704,7 @@ RecvPacket_MemberStateToMember: @ 0x0802DFC8
 	movs r0, #1
 	b _0802E01A
 	.align 2, 0
-_0802E014: .4byte 0x03003130
+_0802E014: .4byte sLinkWork23
 _0802E018:
 	movs r0, #0
 _0802E01A:
@@ -7887,7 +7887,7 @@ _0802E14E:
 	strh r0, [r4]
 	b _0802E176
 	.align 2, 0
-_0802E158: .4byte 0x03002360
+_0802E158: .4byte gMain
 _0802E15C:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -8669,7 +8669,7 @@ _0802E73C:
 	.align 2, 0
 _0802E768: .4byte 0x03005B68
 _0802E76C: .4byte 0x030031C4
-_0802E770: .4byte 0x03003130
+_0802E770: .4byte sLinkWork23
 _0802E774: .4byte 0x00007FFF
 _0802E778:
 	ldrh r0, [r4, #0x16]

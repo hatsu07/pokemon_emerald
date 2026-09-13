@@ -184,7 +184,7 @@ _0817F3D4:
 _0817F3E0: .4byte 0x03005B60
 _0817F3E4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _0817F3E8: .4byte gMonAnimFunctions
-_0817F3EC: .4byte 0x03001274
+_0817F3EC: .4byte sPokemonAnimationWork3
 	thumb_func_end Task_HandleMonAnimation
 
 	thumb_func_start LaunchAnimationTaskForFrontSprite
@@ -228,7 +228,7 @@ StartMonSummaryAnimation: @ 0x0817F424
 	str r1, [r0, #0x1c]
 	bx lr
 	.align 2, 0
-_0817F438: .4byte 0x03001274
+_0817F438: .4byte sPokemonAnimationWork3
 _0817F43C: .4byte gMonAnimFunctions
 	thumb_func_end StartMonSummaryAnimation
 
@@ -369,7 +369,7 @@ _0817F53A:
 	b _0817F55C
 	.align 2, 0
 _0817F54C: .4byte gMonAffineAnims
-_0817F550: .4byte 0x03001274
+_0817F550: .4byte sPokemonAnimationWork3
 _0817F554:
 	adds r0, r4, #0
 	movs r1, #0
@@ -465,7 +465,7 @@ InitAnimData: @ 0x0817F5D0
 	movs r0, #1
 	b _0817F5FE
 	.align 2, 0
-_0817F5F8: .4byte 0x03001240
+_0817F5F8: .4byte sPokemonAnimationWork1
 _0817F5FC:
 	movs r0, #0
 _0817F5FE:
@@ -492,7 +492,7 @@ AddNewAnim: @ 0x0817F604
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0817F624: .4byte 0x03001270
+_0817F624: .4byte sPokemonAnimationWork2
 	thumb_func_end AddNewAnim
 
 	thumb_func_start ResetSpriteAfterAnim
@@ -529,7 +529,7 @@ ResetSpriteAfterAnim: @ 0x0817F628
 	adds r5, r1, #0
 	b _0817F67C
 	.align 2, 0
-_0817F668: .4byte 0x03001274
+_0817F668: .4byte sPokemonAnimationWork3
 _0817F66C:
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -1450,7 +1450,7 @@ Twist: @ 0x0817FCDC
 	strh r0, [r5]
 	b _0817FDA4
 	.align 2, 0
-_0817FCFC: .4byte 0x03001240
+_0817FCFC: .4byte sPokemonAnimationWork1
 _0817FD00:
 	movs r1, #0x32
 	ldrsh r0, [r4, r1]
@@ -1498,7 +1498,7 @@ _0817FD1C:
 	strh r1, [r4, #0x32]
 	b _0817FD9E
 	.align 2, 0
-_0817FD5C: .4byte 0x03001240
+_0817FD5C: .4byte sPokemonAnimationWork1
 _0817FD60:
 	adds r0, r4, #0
 	bl ResetSpriteAfterAnim
@@ -1567,7 +1567,7 @@ pokemonanimfunc_12: @ 0x0817FDAC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817FDE0: .4byte 0x03001240
+_0817FDE0: .4byte sPokemonAnimationWork1
 _0817FDE4: .4byte Twist
 	thumb_func_end pokemonanimfunc_12
 
@@ -1607,7 +1607,7 @@ _0817FE00:
 	str r0, [r4, #0x1c]
 	b _0817FE56
 	.align 2, 0
-_0817FE30: .4byte 0x03001240
+_0817FE30: .4byte sPokemonAnimationWork1
 _0817FE34: .4byte SpriteCB_SetDummyOnAnimEnd
 _0817FE38:
 	movs r2, #8
@@ -1658,7 +1658,7 @@ pokemonanimfunc_1F: @ 0x0817FE64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817FE94: .4byte 0x03001240
+_0817FE94: .4byte sPokemonAnimationWork1
 _0817FE98: .4byte Spin
 	thumb_func_end pokemonanimfunc_1F
 
@@ -1689,7 +1689,7 @@ CircleCounterclockwise: @ 0x0817FE9C
 	str r0, [r5, #0x1c]
 	b _0817FF16
 	.align 2, 0
-_0817FED0: .4byte 0x03001240
+_0817FED0: .4byte sPokemonAnimationWork1
 _0817FED4: .4byte SpriteCB_SetDummyOnAnimEnd
 _0817FED8:
 	movs r0, #0x32
@@ -1739,7 +1739,7 @@ _0817FF16:
 	bx r0
 	.align 2, 0
 _0817FF34: .4byte 0x000001BF
-_0817FF38: .4byte 0x03001240
+_0817FF38: .4byte sPokemonAnimationWork1
 	thumb_func_end CircleCounterclockwise
 
 	thumb_func_start pokemonanimfunc_14
@@ -1770,7 +1770,7 @@ pokemonanimfunc_14: @ 0x0817FF3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817FF74: .4byte 0x03001240
+_0817FF74: .4byte sPokemonAnimationWork1
 _0817FF78: .4byte CircleCounterclockwise
 	thumb_func_end pokemonanimfunc_14
 
@@ -2161,7 +2161,7 @@ _08180264: .4byte VerticalShakeTwice
 	thumb_func_end pokemonanimfunc_19
 
 	thumb_func_start pokemonanimfunc_1A
-pokemonanimfunc_1A: @ 0x08180268
+pokemonanimfunc_1A:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2253,7 +2253,7 @@ _0818030A:
 	thumb_func_end pokemonanimfunc_1A
 
 	thumb_func_start pokemonanimfunc_1B
-pokemonanimfunc_1B: @ 0x08180320
+pokemonanimfunc_1B:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #0x32
@@ -2395,7 +2395,7 @@ _0818043C: .4byte 0x00000CCC
 	thumb_func_end VerticalSlideWobble
 
 	thumb_func_start pokemonanimfunc_1C
-pokemonanimfunc_1C: @ 0x08180440
+pokemonanimfunc_1C:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -2493,7 +2493,7 @@ _081804FC: .4byte 0x00000CCC
 	thumb_func_end RisingWobble
 
 	thumb_func_start pokemonanimfunc_18
-pokemonanimfunc_18: @ 0x08180500
+pokemonanimfunc_18:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -2817,7 +2817,7 @@ _0818077C:
 	thumb_func_end ShrinkGrow
 
 	thumb_func_start pokemonanimfunc_13
-pokemonanimfunc_13: @ 0x08180784
+pokemonanimfunc_13:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -2920,7 +2920,7 @@ _08180818:
 	str r0, [r4, #0x1c]
 	b _081808E6
 	.align 2, 0
-_08180850: .4byte 0x03001240
+_08180850: .4byte sPokemonAnimationWork1
 _08180854: .4byte gMonAnimBounceRotateToSidesData
 _08180858: .4byte SpriteCB_SetDummyOnAnimEnd
 _0818085C:
@@ -3031,12 +3031,12 @@ pokemonanimfunc_05: @ 0x081808FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08180930: .4byte 0x03001240
+_08180930: .4byte sPokemonAnimationWork1
 _08180934: .4byte BounceRotateToSides
 	thumb_func_end pokemonanimfunc_05
 
 	thumb_func_start pokemonanimfunc_20
-pokemonanimfunc_20: @ 0x08180938
+pokemonanimfunc_20:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -3991,7 +3991,7 @@ _08181032:
 	thumb_func_end FrontFlip_1
 
 	thumb_func_start FrontFlip_2
-FrontFlip_2: @ 0x08181050
+FrontFlip_2:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -4044,7 +4044,7 @@ pokemonanimfunc_2A: @ 0x0818108C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081810B8: .4byte 0x03001240
+_081810B8: .4byte sPokemonAnimationWork1
 _081810BC: .4byte TumblingFrontFlip
 	thumb_func_end pokemonanimfunc_2A
 
@@ -4066,7 +4066,7 @@ TumblingFrontFlip: @ 0x081810C0
 	strh r0, [r1]
 	b _081811F6
 	.align 2, 0
-_081810E0: .4byte 0x03001240
+_081810E0: .4byte sPokemonAnimationWork1
 _081810E4:
 	adds r0, r4, #0
 	bl TryFlipX
@@ -4188,7 +4188,7 @@ _08181186:
 	strh r1, [r0]
 	b _081811DE
 	.align 2, 0
-_081811D0: .4byte 0x03001240
+_081811D0: .4byte sPokemonAnimationWork1
 _081811D4:
 	adds r0, r4, #0
 	bl ResetSpriteAfterAnim
@@ -4214,7 +4214,7 @@ _081811FC: .4byte SpriteCB_SetDummyOnAnimEnd
 	thumb_func_end TumblingFrontFlip
 
 	thumb_func_start pokemonanimfunc_2B
-pokemonanimfunc_2B: @ 0x08181200
+pokemonanimfunc_2B:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl HandleStartAffineAnim
@@ -4413,7 +4413,7 @@ _0818137A:
 	thumb_func_end pokemonanimfunc_2C
 
 	thumb_func_start SwingConcave
-SwingConcave: @ 0x08181380
+SwingConcave:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #0x32
@@ -4462,7 +4462,7 @@ _08181392:
 	strh r3, [r6, #0x32]
 	b _08181434
 	.align 2, 0
-_081813E4: .4byte 0x03001240
+_081813E4: .4byte sPokemonAnimationWork1
 _081813E8:
 	adds r0, r6, #0
 	bl ResetSpriteAfterAnim
@@ -4534,12 +4534,12 @@ pokemonanimfunc_2D: @ 0x0818144C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08181478: .4byte 0x03001240
+_08181478: .4byte sPokemonAnimationWork1
 _0818147C: .4byte SwingConcave
 	thumb_func_end pokemonanimfunc_2D
 
 	thumb_func_start SwingConvex
-SwingConvex: @ 0x08181480
+SwingConvex:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #0x32
@@ -4588,7 +4588,7 @@ _08181492:
 	strh r3, [r6, #0x32]
 	b _08181536
 	.align 2, 0
-_081814E4: .4byte 0x03001240
+_081814E4: .4byte sPokemonAnimationWork1
 _081814E8:
 	adds r0, r6, #0
 	bl ResetSpriteAfterAnim
@@ -4661,12 +4661,12 @@ pokemonanimfunc_2E: @ 0x0818154C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08181578: .4byte 0x03001240
+_08181578: .4byte sPokemonAnimationWork1
 _0818157C: .4byte SwingConvex
 	thumb_func_end pokemonanimfunc_2E
 
 	thumb_func_start pokemonanimfunc_2F
-pokemonanimfunc_2F: @ 0x08181580
+pokemonanimfunc_2F:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl HandleStartAffineAnim
@@ -4767,7 +4767,7 @@ _0818163C: .4byte RotateUpSlamDown_2
 	thumb_func_end RotateUpSlamDown_1
 
 	thumb_func_start RotateUpSlamDown_2
-RotateUpSlamDown_2: @ 0x08181640
+RotateUpSlamDown_2:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -4845,7 +4845,7 @@ DeepVerticalSquishBounce: @ 0x081816BC
 	strh r0, [r1]
 	b _081817FC
 	.align 2, 0
-_081816DC: .4byte 0x03001240
+_081816DC: .4byte sPokemonAnimationWork1
 _081816E0:
 	movs r1, #0x32
 	ldrsh r0, [r5, r1]
@@ -4988,7 +4988,7 @@ _081817FC:
 	bx r0
 	.align 2, 0
 _08181804: .4byte SpriteCB_SetDummyOnAnimEnd
-_08181808: .4byte 0x03001240
+_08181808: .4byte sPokemonAnimationWork1
 	thumb_func_end DeepVerticalSquishBounce
 
 	thumb_func_start pokemonanimfunc_30
@@ -5014,12 +5014,12 @@ pokemonanimfunc_30: @ 0x0818180C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08181838: .4byte 0x03001240
+_08181838: .4byte sPokemonAnimationWork1
 _0818183C: .4byte DeepVerticalSquishBounce
 	thumb_func_end pokemonanimfunc_30
 
 	thumb_func_start pokemonanimfunc_31
-pokemonanimfunc_31: @ 0x08181840
+pokemonanimfunc_31:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x32
@@ -5153,7 +5153,7 @@ _0818190E:
 	thumb_func_end pokemonanimfunc_31
 
 	thumb_func_start pokemonanimfunc_32
-pokemonanimfunc_32: @ 0x08181924
+pokemonanimfunc_32:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl AddNewAnim
@@ -5179,13 +5179,13 @@ pokemonanimfunc_32: @ 0x08181924
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0818195C: .4byte 0x03001240
+_0818195C: .4byte sPokemonAnimationWork1
 _08181960: .4byte 0x0000FFFF
 _08181964: .4byte HorizontalJumpsVerticalStretch_0
 	thumb_func_end pokemonanimfunc_32
 
 	thumb_func_start HorizontalJumpsVerticalStretch_0
-HorizontalJumpsVerticalStretch_0: @ 0x08181968
+HorizontalJumpsVerticalStretch_0:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, _08181988
@@ -5203,7 +5203,7 @@ HorizontalJumpsVerticalStretch_0: @ 0x08181968
 	strh r0, [r1]
 	b _081819F0
 	.align 2, 0
-_08181988: .4byte 0x03001240
+_08181988: .4byte sPokemonAnimationWork1
 _0818198C:
 	adds r0, r4, #0
 	bl TryFlipX
@@ -5372,7 +5372,7 @@ _08181AC6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08181AD4: .4byte 0x03001240
+_08181AD4: .4byte sPokemonAnimationWork1
 	thumb_func_end HorizontalJumpsVerticalStretch_1
 
 	thumb_func_start HorizontalJumpsVerticalStretch_2
@@ -5413,7 +5413,7 @@ HorizontalJumpsVerticalStretch_2: @ 0x08181AD8
 	ldr r0, _08181B24
 	b _08181B30
 	.align 2, 0
-_08181B20: .4byte 0x03001240
+_08181B20: .4byte sPokemonAnimationWork1
 _08181B24: .4byte HorizontalJumpsVerticalStretch_0
 _08181B28:
 	adds r0, r4, #0
@@ -5471,7 +5471,7 @@ _08181B7C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08181B90: .4byte 0x03001240
+_08181B90: .4byte sPokemonAnimationWork1
 	thumb_func_end HorizontalJumpsVerticalStretch_2
 
 	thumb_func_start RotateToSides
@@ -5521,7 +5521,7 @@ _08181BAC:
 	strh r5, [r4, #0x3c]
 	b _08181BFE
 	.align 2, 0
-_08181BF0: .4byte 0x03001240
+_08181BF0: .4byte sPokemonAnimationWork1
 _08181BF4:
 	adds r0, r4, #0
 	bl ResetSpriteAfterAnim
@@ -5570,7 +5570,7 @@ _08181C52:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08181C58: .4byte 0x03001240
+_08181C58: .4byte sPokemonAnimationWork1
 	thumb_func_end RotateToSides
 
 	thumb_func_start pokemonanimfunc_33
@@ -5596,7 +5596,7 @@ pokemonanimfunc_33: @ 0x08181C5C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08181C88: .4byte 0x03001240
+_08181C88: .4byte sPokemonAnimationWork1
 _08181C8C: .4byte RotateToSides
 	thumb_func_end pokemonanimfunc_33
 
@@ -6073,7 +6073,7 @@ _08181FF6:
 	thumb_func_end TipAndShake_0
 
 	thumb_func_start TipAndShake_1
-TipAndShake_1: @ 0x08182018
+TipAndShake_1:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -6122,7 +6122,7 @@ _08182056:
 	thumb_func_end TipAndShake_1
 
 	thumb_func_start TipAndShake_2
-TipAndShake_2: @ 0x08182078
+TipAndShake_2:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -6654,7 +6654,7 @@ _08182480:
 	thumb_func_end pokemonanimfunc_3C
 
 	thumb_func_start pokemonanimfunc_3D
-pokemonanimfunc_3D: @ 0x08182488
+pokemonanimfunc_3D:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl HandleStartAffineAnim
@@ -6859,7 +6859,7 @@ _0818260C: .4byte SpriteCB_SetDummyOnAnimEnd
 	thumb_func_end SpringRising_2
 
 	thumb_func_start HorizontalSpring
-HorizontalSpring: @ 0x08182610
+HorizontalSpring:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x3c
@@ -7044,7 +7044,7 @@ _0818276C:
 	thumb_func_end HorizontalRepeatedSpring
 
 	thumb_func_start pokemonanimfunc_3F
-pokemonanimfunc_3F: @ 0x08182774
+pokemonanimfunc_3F:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x32
@@ -7162,7 +7162,7 @@ _0818284A:
 	thumb_func_end pokemonanimfunc_40
 
 	thumb_func_start pokemonanimfunc_41
-pokemonanimfunc_41: @ 0x08182858
+pokemonanimfunc_41:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -7259,7 +7259,7 @@ _0818290A:
 	thumb_func_end pokemonanimfunc_41
 
 	thumb_func_start pokemonanimfunc_42
-pokemonanimfunc_42: @ 0x08182918
+pokemonanimfunc_42:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -7697,7 +7697,7 @@ pokemonanimfunc_48: @ 0x08182C24
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182C58: .4byte 0x03001240
+_08182C58: .4byte sPokemonAnimationWork1
 _08182C5C: .4byte BounceRotateToSides
 	thumb_func_end pokemonanimfunc_48
 
@@ -7815,7 +7815,7 @@ pokemonanimfunc_4E: @ 0x08182CE8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182D20: .4byte 0x03001240
+_08182D20: .4byte sPokemonAnimationWork1
 _08182D24: .4byte Twist
 	thumb_func_end pokemonanimfunc_4E
 
@@ -7847,7 +7847,7 @@ pokemonanimfunc_4F: @ 0x08182D28
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182D60: .4byte 0x03001240
+_08182D60: .4byte sPokemonAnimationWork1
 _08182D64: .4byte CircleCounterclockwise
 	thumb_func_end pokemonanimfunc_4F
 
@@ -7927,7 +7927,7 @@ pokemonanimfunc_53: @ 0x08182DBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182DEC: .4byte 0x03001240
+_08182DEC: .4byte sPokemonAnimationWork1
 _08182DF0: .4byte Spin
 	thumb_func_end pokemonanimfunc_53
 
@@ -7956,7 +7956,7 @@ pokemonanimfunc_54: @ 0x08182DF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182E24: .4byte 0x03001240
+_08182E24: .4byte sPokemonAnimationWork1
 _08182E28: .4byte TumblingFrontFlip
 	thumb_func_end pokemonanimfunc_54
 
@@ -7985,7 +7985,7 @@ pokemonanimfunc_55: @ 0x08182E2C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182E5C: .4byte 0x03001240
+_08182E5C: .4byte sPokemonAnimationWork1
 _08182E60: .4byte DeepVerticalSquishBounce
 	thumb_func_end pokemonanimfunc_55
 
@@ -8018,7 +8018,7 @@ pokemonanimfunc_56: @ 0x08182E64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182EA0: .4byte 0x03001240
+_08182EA0: .4byte sPokemonAnimationWork1
 _08182EA4: .4byte HorizontalJumpsVerticalStretch_0
 	thumb_func_end pokemonanimfunc_56
 
@@ -8045,7 +8045,7 @@ pokemonanimfunc_07: @ 0x08182EA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182ED4: .4byte 0x03001240
+_08182ED4: .4byte sPokemonAnimationWork1
 _08182ED8: .4byte RotateToSides
 	thumb_func_end pokemonanimfunc_07
 
@@ -8074,7 +8074,7 @@ pokemonanimfunc_08: @ 0x08182EDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182F0C: .4byte 0x03001240
+_08182F0C: .4byte sPokemonAnimationWork1
 _08182F10: .4byte RotateToSides
 	thumb_func_end pokemonanimfunc_08
 
@@ -8101,7 +8101,7 @@ pokemonanimfunc_0B: @ 0x08182F14
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182F40: .4byte 0x03001240
+_08182F40: .4byte sPokemonAnimationWork1
 _08182F44: .4byte SwingConcave
 	thumb_func_end pokemonanimfunc_0B
 
@@ -8130,7 +8130,7 @@ pokemonanimfunc_0C: @ 0x08182F48
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182F78: .4byte 0x03001240
+_08182F78: .4byte sPokemonAnimationWork1
 _08182F7C: .4byte SwingConcave
 	thumb_func_end pokemonanimfunc_0C
 
@@ -8157,7 +8157,7 @@ pokemonanimfunc_0D: @ 0x08182F80
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182FAC: .4byte 0x03001240
+_08182FAC: .4byte sPokemonAnimationWork1
 _08182FB0: .4byte SwingConvex
 	thumb_func_end pokemonanimfunc_0D
 
@@ -8186,7 +8186,7 @@ pokemonanimfunc_0E: @ 0x08182FB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08182FE4: .4byte 0x03001240
+_08182FE4: .4byte sPokemonAnimationWork1
 _08182FE8: .4byte SwingConvex
 	thumb_func_end pokemonanimfunc_0E
 
@@ -8239,7 +8239,7 @@ _0818303C: .4byte 0x000001BF
 	thumb_func_end VerticalShakeBack
 
 	thumb_func_start pokemonanimfunc_57
-pokemonanimfunc_57: @ 0x08183040
+pokemonanimfunc_57:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x3c
@@ -8258,7 +8258,7 @@ _0818305C: .4byte VerticalShakeBack
 	thumb_func_end pokemonanimfunc_57
 
 	thumb_func_start pokemonanimfunc_58
-pokemonanimfunc_58: @ 0x08183060
+pokemonanimfunc_58:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x1e
@@ -8277,7 +8277,7 @@ _0818307C: .4byte VerticalShakeBack
 	thumb_func_end pokemonanimfunc_58
 
 	thumb_func_start pokemonanimfunc_59
-pokemonanimfunc_59: @ 0x08183080
+pokemonanimfunc_59:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -8413,7 +8413,7 @@ _08183168:
 	thumb_func_end pokemonanimfunc_59
 
 	thumb_func_start VerticalStretchBothEnds
-VerticalStretchBothEnds: @ 0x08183174
+VerticalStretchBothEnds:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8559,7 +8559,7 @@ _08183288:
 	thumb_func_end VerticalStretchBothEnds
 
 	thumb_func_start pokemonanimfunc_5A
-pokemonanimfunc_5A: @ 0x08183294
+pokemonanimfunc_5A:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x32
@@ -8762,7 +8762,7 @@ _08183412:
 	thumb_func_end pokemonanimfunc_5B
 
 	thumb_func_start VerticalShakeLowTwice
-VerticalShakeLowTwice: @ 0x08183420
+VerticalShakeLowTwice:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8889,7 +8889,7 @@ _08183500: .4byte HorizontalShake
 	thumb_func_end pokemonanimfunc_5D
 
 	thumb_func_start pokemonanimfunc_5E
-pokemonanimfunc_5E: @ 0x08183504
+pokemonanimfunc_5E:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x14
@@ -8906,7 +8906,7 @@ _0818351C: .4byte HorizontalSlide
 	thumb_func_end pokemonanimfunc_5E
 
 	thumb_func_start pokemonanimfunc_5F
-pokemonanimfunc_5F: @ 0x08183520
+pokemonanimfunc_5F:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x32]
@@ -8961,7 +8961,7 @@ _08183576:
 	thumb_func_end pokemonanimfunc_5F
 
 	thumb_func_start pokemonanimfunc_60
-pokemonanimfunc_60: @ 0x08183584
+pokemonanimfunc_60:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x32]
@@ -9035,7 +9035,7 @@ _08183604: .4byte VerticalShakeBack
 	thumb_func_end pokemonanimfunc_61
 
 	thumb_func_start pokemonanimfunc_62
-pokemonanimfunc_62: @ 0x08183608
+pokemonanimfunc_62:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x18
@@ -9054,7 +9054,7 @@ _08183624: .4byte VerticalShakeLowTwice
 	thumb_func_end pokemonanimfunc_62
 
 	thumb_func_start pokemonanimfunc_63
-pokemonanimfunc_63: @ 0x08183628
+pokemonanimfunc_63:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x38
@@ -9073,7 +9073,7 @@ _08183644: .4byte VerticalShakeLowTwice
 	thumb_func_end pokemonanimfunc_63
 
 	thumb_func_start pokemonanimfunc_64
-pokemonanimfunc_64: @ 0x08183648
+pokemonanimfunc_64:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AddNewAnim
@@ -9100,12 +9100,12 @@ pokemonanimfunc_64: @ 0x08183648
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08183680: .4byte 0x03001240
+_08183680: .4byte sPokemonAnimationWork1
 _08183684: .4byte CircleCounterclockwise
 	thumb_func_end pokemonanimfunc_64
 
 	thumb_func_start GrowStutter
-GrowStutter: @ 0x08183688
+GrowStutter:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9305,7 +9305,7 @@ _0818380A:
 	thumb_func_end pokemonanimfunc_65
 
 	thumb_func_start pokemonanimfunc_66
-pokemonanimfunc_66: @ 0x08183818
+pokemonanimfunc_66:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -10479,7 +10479,7 @@ _0818405C:
 	thumb_func_end pokemonanimfunc_7C
 
 	thumb_func_start pokemonanimfunc_7D
-pokemonanimfunc_7D: @ 0x08184068
+pokemonanimfunc_7D:
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0x32
@@ -10505,7 +10505,7 @@ _08184088:
 	thumb_func_end pokemonanimfunc_7D
 
 	thumb_func_start pokemonanimfunc_7E
-pokemonanimfunc_7E: @ 0x08184094
+pokemonanimfunc_7E:
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0x32
@@ -10579,7 +10579,7 @@ _08184106:
 	thumb_func_end pokemonanimfunc_80
 
 	thumb_func_start pokemonanimfunc_81
-pokemonanimfunc_81: @ 0x08184110
+pokemonanimfunc_81:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x32
@@ -10643,7 +10643,7 @@ SetHorizontalDip: @ 0x0818413C
 	thumb_func_end SetHorizontalDip
 
 	thumb_func_start pokemonanimfunc_82
-pokemonanimfunc_82: @ 0x08184188
+pokemonanimfunc_82:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x32
@@ -10781,7 +10781,7 @@ _08184288:
 	thumb_func_end pokemonanimfunc_83
 
 	thumb_func_start pokemonanimfunc_84
-pokemonanimfunc_84: @ 0x08184290
+pokemonanimfunc_84:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x32
@@ -10850,7 +10850,7 @@ _0818430C:
 	thumb_func_end pokemonanimfunc_84
 
 	thumb_func_start ShrinkGrowVibrate
-ShrinkGrowVibrate: @ 0x08184314
+ShrinkGrowVibrate:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0x32
@@ -10990,7 +10990,7 @@ _0818441C:
 	thumb_func_end pokemonanimfunc_85
 
 	thumb_func_start pokemonanimfunc_86
-pokemonanimfunc_86: @ 0x08184428
+pokemonanimfunc_86:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -11015,7 +11015,7 @@ _08184446:
 	thumb_func_end pokemonanimfunc_86
 
 	thumb_func_start pokemonanimfunc_87
-pokemonanimfunc_87: @ 0x08184454
+pokemonanimfunc_87:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x32
@@ -11040,7 +11040,7 @@ _08184472:
 	thumb_func_end pokemonanimfunc_87
 
 	thumb_func_start JoltRight
-JoltRight: @ 0x08184480
+JoltRight:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -11129,7 +11129,7 @@ _08184520: .4byte JoltRight_2
 	thumb_func_end JoltRight_1
 
 	thumb_func_start JoltRight_2
-JoltRight_2: @ 0x08184524
+JoltRight_2:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -11165,7 +11165,7 @@ _08184558:
 	thumb_func_end JoltRight_2
 
 	thumb_func_start JoltRight_3
-JoltRight_3: @ 0x08184564
+JoltRight_3:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TryFlipX
@@ -11192,7 +11192,7 @@ _08184594: .4byte SpriteCB_SetDummyOnAnimEnd
 	thumb_func_end JoltRight_3
 
 	thumb_func_start pokemonanimfunc_88
-pokemonanimfunc_88: @ 0x08184598
+pokemonanimfunc_88:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl HandleStartAffineAnim
@@ -11292,7 +11292,7 @@ _0818463C:
 	thumb_func_end SetShakeFlashYellowPos
 
 	thumb_func_start BackAnimBlendYellow
-BackAnimBlendYellow: @ 0x08184644
+BackAnimBlendYellow:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, _08184674
@@ -11406,7 +11406,7 @@ _0818470C:
 	thumb_func_end pokemonanimfunc_8B
 
 	thumb_func_start pokemonanimfunc_8C
-pokemonanimfunc_8C: @ 0x08184718
+pokemonanimfunc_8C:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x32]
@@ -11438,7 +11438,7 @@ _08184744:
 	thumb_func_end pokemonanimfunc_8C
 
 	thumb_func_start pokemonanimfunc_8D
-pokemonanimfunc_8D: @ 0x08184750
+pokemonanimfunc_8D:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x32]
@@ -11601,7 +11601,7 @@ _08184878:
 	thumb_func_end ShakeGlow_Move
 
 	thumb_func_start pokemonanimfunc_8E
-pokemonanimfunc_8E: @ 0x08184880
+pokemonanimfunc_8E:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x32
@@ -11715,7 +11715,7 @@ _08184944:
 	thumb_func_end pokemonanimfunc_8F
 
 	thumb_func_start pokemonanimfunc_90
-pokemonanimfunc_90: @ 0x08184950
+pokemonanimfunc_90:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x32

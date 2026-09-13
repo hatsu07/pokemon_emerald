@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ChooseMonToGivePokeblock
-ChooseMonToGivePokeblock: @ 0x08166010
+ChooseMonToGivePokeblock:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -35,7 +35,7 @@ _08166054: .4byte CB2_UsePokeblockMenu + 1
 	thumb_func_end ChooseMonToGivePokeblock
 
 	thumb_func_start CB2_ReturnAndChooseMonToGivePokeblock
-CB2_ReturnAndChooseMonToGivePokeblock: @ 0x08166058
+CB2_ReturnAndChooseMonToGivePokeblock:
 	push {r4, r5, lr}
 	ldr r4, _081660A8
 	ldr r0, _081660AC
@@ -121,7 +121,7 @@ _0816610C: .4byte CB2_ShowUsePokeblockMenuForResults
 	thumb_func_end CB2_ReturnToUsePokeblockMenu_Return
 
 	thumb_func_start CB2_ShowUsePokeblockMenuForResults
-CB2_ShowUsePokeblockMenuForResults: @ 0x08166110
+CB2_ShowUsePokeblockMenuForResults:
 	push {lr}
 	bl ShowUsePokeblockMenuForResults
 	bl AnimateSprites
@@ -133,7 +133,7 @@ CB2_ShowUsePokeblockMenuForResults: @ 0x08166110
 	thumb_func_end CB2_ShowUsePokeblockMenuForResults
 
 	thumb_func_start CB2_UsePokeblockMenu
-CB2_UsePokeblockMenu: @ 0x08166128
+CB2_UsePokeblockMenu:
 	push {lr}
 	ldr r0, _08166148
 	ldr r0, [r0]
@@ -143,7 +143,7 @@ CB2_UsePokeblockMenu: @ 0x08166128
 	thumb_func_end CB2_UsePokeblockMenu
 
 	thumb_func_start CB2_UsePokeblockMenu_Return
-CB2_UsePokeblockMenu_Return: @ 0x08166138
+CB2_UsePokeblockMenu_Return:
 	bl BuildOamBuffer
 	bl RunTextPrinters
 	bl UpdatePaletteFade
@@ -173,7 +173,7 @@ _08166174: .4byte 0x00007C58
 	thumb_func_end VBlankCB_UsePokeblockMenu
 
 	thumb_func_start SetUsePokeblockCallback
-SetUsePokeblockCallback: @ 0x08166178
+SetUsePokeblockCallback:
 	ldr r1, _08166188
 	ldr r1, [r1]
 	str r0, [r1]
@@ -255,7 +255,7 @@ _08166214: .4byte 0x00007C58
 	bl CpuSet
 	b _08166348
 	.align 2, 0
-_0816623C: .4byte 0x05006000
+_0816623C: .4byte PLTT + 0x6000
 .LLoadUsePokeblockMenu_Case3:
 	movs r0, #0
 	bl ResetBgsAndClearDma3BusyFlags
@@ -290,7 +290,7 @@ _0816626C: .4byte sWindowTemplates
 	bl LoadPartyInfo
 	b _08166348
 	.align 2, 0
-_0816628C: .4byte 0x03002350
+_0816628C: .4byte gKeyRepeatStartDelay
 .LLoadUsePokeblockMenu_Case7:
 	bl LoadUsePokeblockMenuGfx
 	lsls r0, r0, #0x18
@@ -396,7 +396,7 @@ _0816636C: .4byte ShowUsePokeblockMenu
 	thumb_func_end LoadUsePokeblockMenu
 
 	thumb_func_start ShowUsePokeblockMenu
-ShowUsePokeblockMenu: @ 0x08166370
+ShowUsePokeblockMenu:
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, _08166388
@@ -491,7 +491,7 @@ _0816643C: .4byte UsePokeblockMenu
 	thumb_func_end ShowUsePokeblockMenu
 
 	thumb_func_start UsePokeblockMenu
-UsePokeblockMenu: @ 0x08166440
+UsePokeblockMenu:
 	push {lr}
 	ldr r0, _0816645C
 	ldr r0, [r0]
@@ -540,7 +540,7 @@ _08166460: .4byte .LUsePokeblockMenu_JumpTable
 	movs r1, #1
 	b _08166618
 	.align 2, 0
-_081664B4: .4byte 0x03002360
+_081664B4: .4byte gMain
 _081664B8: .4byte sMenu
 _081664BC: .4byte 0x00007B1C
 _081664C0: .4byte sInfo
@@ -710,12 +710,12 @@ _08166618:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08166620: .4byte 0x03002360
+_08166620: .4byte gMain
 _08166624: .4byte sInfo
 	thumb_func_end UsePokeblockMenu
 
 	thumb_func_start FeedPokeblockToMon
-FeedPokeblockToMon: @ 0x08166628
+FeedPokeblockToMon:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, _08166640
@@ -807,12 +807,12 @@ _081666EC: .4byte sGraph_Tilemap
 _081666F0: .4byte sGraph_Gfx
 _081666F4: .4byte sMonFrame_TilemapPtr
 _081666F8: .4byte sMenu
-_081666FC: .4byte 0x03002360
+_081666FC: .4byte gMain
 _08166700: .4byte CB2_ReturnAndChooseMonToGivePokeblock
 	thumb_func_end FeedPokeblockToMon
 
 	thumb_func_start ShowUsePokeblockMenuForResults
-ShowUsePokeblockMenuForResults: @ 0x08166704
+ShowUsePokeblockMenuForResults:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _08166724
@@ -955,7 +955,7 @@ _0816683C: .4byte CB2_UsePokeblockMenu + 1
 	thumb_func_end ShowUsePokeblockMenuForResults
 
 	thumb_func_start ShowPokeblockResults
-ShowPokeblockResults: @ 0x08166840
+ShowPokeblockResults:
 	push {r4, r5, r6, lr}
 	ldr r1, _0816685C
 	ldr r0, [r1]
@@ -1019,7 +1019,7 @@ _081668B4: .4byte 0x00007B1C
 _081668C6:
 	b _081669B6
 	.align 2, 0
-_081668C8: .4byte 0x03002360
+_081668C8: .4byte gMain
 .LShowPokeblockResults_Case2:
 	bl CalculateConditionEnhancements
 	ldr r6, _0816690C
@@ -1150,7 +1150,7 @@ _081669E6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081669EC: .4byte 0x03002360
+_081669EC: .4byte gMain
 _081669F0: .4byte gSpecialVar_ItemId
 _081669F4: .4byte CloseUsePokeblockMenu
 	thumb_func_end ShowPokeblockResults
@@ -2080,7 +2080,7 @@ _08167124: .4byte gPlayerParty
 	thumb_func_end GetSelectionIdFromPartyId
 
 	thumb_func_start GetPartyIdFromSelectionId_
-GetPartyIdFromSelectionId_: @ 0x08167128
+GetPartyIdFromSelectionId_:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2214,7 +2214,7 @@ _08167220: .4byte sInfo
 	thumb_func_end SpriteCB_UpDown
 
 	thumb_func_start LoadPartyInfo
-LoadPartyInfo: @ 0x08167224
+LoadPartyInfo:
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	movs r5, #0
@@ -2351,7 +2351,7 @@ _0816733C: .4byte 0x00007FB5
 	thumb_func_end LoadInitialMonInfo
 
 	thumb_func_start LoadMonInfo
-LoadMonInfo: @ 0x08167340
+LoadMonInfo:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2569,7 +2569,7 @@ _081674B0:
 _08167504: .4byte gSprites
 _08167508: .4byte SpriteCB_MonPic
 _0816750C: .4byte 0x00007B18
-_08167510: .4byte 0x06010000
+_08167510: .4byte OBJ_VRAM0
 _08167514: .4byte 0x00007B12
 _08167518:
 	lsls r1, r6, #0xd
@@ -2609,7 +2609,7 @@ _08167560: .4byte 0x00007B12
 	thumb_func_end UpdateMonPic
 
 	thumb_func_start LoadAndCreateSelectionIcons
-LoadAndCreateSelectionIcons: @ 0x08167564
+LoadAndCreateSelectionIcons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2833,7 +2833,7 @@ _08167730: .4byte 0x00007B06
 	thumb_func_end LoadAndCreateSelectionIcons
 
 	thumb_func_start LoadUsePokeblockMenuGfx
-LoadUsePokeblockMenuGfx: @ 0x08167734
+LoadUsePokeblockMenuGfx:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r0, _08167754
@@ -3935,7 +3935,7 @@ _08168046:
 	thumb_func_end CalculateNumAdditionalSparkles
 
 	thumb_func_start LoadConditionGfx
-LoadConditionGfx: @ 0x08168050
+LoadConditionGfx:
 	push {lr}
 	sub sp, #0x10
 	ldr r0, _0816808C
@@ -4045,7 +4045,7 @@ _0816812C: .4byte gSprites
 	thumb_func_end CreateConditionSprite
 
 	thumb_func_start LoadConditionTitle
-LoadConditionTitle: @ 0x08168130
+LoadConditionTitle:
 	push {r4, r5, lr}
 	ldr r4, _08168148
 	ldr r0, [r4]

@@ -52,7 +52,7 @@ _08175426:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08175434: .4byte 0x03002360
+_08175434: .4byte gMain
 _08175438: .4byte gHasHallOfFameRecords
 _0817543C: .4byte 0x03005B60
 _08175440: .4byte sCreditsSavedTaskId
@@ -399,7 +399,7 @@ _0817570C: .4byte Task_ReadyShowMons
 	thumb_func_end Task_CreditsMain
 
 	thumb_func_start Task_ReadyBikeScene
-Task_ReadyBikeScene: @ 0x08175710
+Task_ReadyBikeScene:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -432,7 +432,7 @@ _0817574C: .4byte Task_SetBikeScene
 	thumb_func_end Task_ReadyBikeScene
 
 	thumb_func_start Task_SetBikeScene
-Task_SetBikeScene: @ 0x08175750
+Task_SetBikeScene:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -608,11 +608,11 @@ _08175876:
 	strb r0, [r1]
 	b _08175982
 	.align 2, 0
-_081758B8: .4byte 0x03002360
+_081758B8: .4byte gMain
 _081758BC: .4byte 0x030030BC
 _081758C0: .4byte gBirchBagGrass_Gfx
 _081758C4: .4byte gBirchGrassTilemap
-_081758C8: .4byte 0x06003800
+_081758C8: .4byte VRAM + 0x3800
 _081758CC: .4byte gBirchBagGrass_Pal + 0x2
 _081758D0: .4byte gDecompressionBuffer
 _081758D4: .4byte 0x000007FF
@@ -955,7 +955,7 @@ _08175B6E:
 	.align 2, 0
 _08175B8C: .4byte gPaletteFade
 _08175B90: .4byte 0x03005B60
-_08175B94: .4byte 0x03002360
+_08175B94: .4byte gMain
 _08175B98: .4byte 0x0000FFFF
 _08175B9C: .4byte Task_CreditsSoftReset
 _08175BA0:
@@ -1082,7 +1082,7 @@ ResetGpuAndVram: @ 0x08175BF0
 _08175C98: .4byte 0x040000D4
 _08175C9C: .4byte 0x8100C000
 _08175CA0: .4byte 0x85000100
-_08175CA4: .4byte 0x05000002
+_08175CA4: .4byte PLTT + 0x2
 _08175CA8: .4byte 0x810001FF
 	thumb_func_end ResetGpuAndVram
 
@@ -1542,7 +1542,7 @@ _0817601E:
 	thumb_func_end CheckChangeScene
 
 	thumb_func_start Task_ShowMons
-Task_ShowMons: @ 0x08176024
+Task_ShowMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2071,7 +2071,7 @@ _08176482:
 	thumb_func_end Task_CycleSceneryPalette
 
 	thumb_func_start SetBikeScene
-SetBikeScene: @ 0x08176488
+SetBikeScene:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2656,7 +2656,7 @@ _081768DE:
 	strb r0, [r6]
 	b _08176A9E
 	.align 2, 0
-_08176934: .4byte 0x03002360
+_08176934: .4byte gMain
 _08176938:
 	ldr r1, _08176954
 	movs r0, #0x22
@@ -2795,7 +2795,7 @@ _08176A74: .4byte Credits_SpriteCB_Player
 _08176A78: .4byte gCreditsData_085C797C
 _08176A7C: .4byte SpriteCB_Rival
 _08176A80: .4byte gCreditsData_085C79BC
-_08176A84: .4byte 0x03002360
+_08176A84: .4byte gMain
 _08176A88:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -2987,9 +2987,9 @@ _08176BE8: .4byte sCreditsCopyrightEnd_Gfx
 _08176BEC: .4byte gIntroCopyright_Pal
 _08176BF0: .4byte 0x000003FF
 _08176BF4: .4byte 0x060001C8
-_08176BF8: .4byte 0x06000248
+_08176BF8: .4byte VRAM + 0x248
 _08176BFC: .4byte 0x060002C8
-_08176C00: .4byte 0x06000348
+_08176C00: .4byte VRAM + 0x348
 	thumb_func_end LoadTheEndScreen
 
 	thumb_func_start GetLetterMapTile
@@ -3678,7 +3678,7 @@ _08177140: .4byte gCreditsData_085C7A14
 	thumb_func_end CreateCreditsMonSprite
 
 	thumb_func_start SpriteCB_CreditsMonBg
-SpriteCB_CreditsMonBg: @ 0x08177144
+SpriteCB_CreditsMonBg:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r4, _08177170
@@ -3787,7 +3787,7 @@ _0817720C:
 	thumb_func_end SpriteCB_CreditsMonBg
 
 	thumb_func_start DeterminePokemonToShow
-DeterminePokemonToShow: @ 0x08177214
+DeterminePokemonToShow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

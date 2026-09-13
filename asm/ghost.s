@@ -256,7 +256,7 @@ _0811203E:
 	thumb_func_end UpdateConfuseRayBallBlend
 
 	thumb_func_start AnimConfuseRayBallSpiral
-AnimConfuseRayBallSpiral: @ 0x08112044
+AnimConfuseRayBallSpiral:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -273,7 +273,7 @@ _08112060: .4byte AnimConfuseRayBallSpiral_Step
 	thumb_func_end AnimConfuseRayBallSpiral
 
 	thumb_func_start AnimConfuseRayBallSpiral_Step
-AnimConfuseRayBallSpiral_Step: @ 0x08112064
+AnimConfuseRayBallSpiral_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -401,7 +401,7 @@ _08112160: .4byte AnimTask_NightShadeClone_Step1
 	thumb_func_end AnimTask_NightShadeClone
 
 	thumb_func_start AnimTask_NightShadeClone_Step1
-AnimTask_NightShadeClone_Step1: @ 0x08112164
+AnimTask_NightShadeClone_Step1:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -505,7 +505,7 @@ _08112228:
 	thumb_func_end AnimTask_NightShadeClone_Step2
 
 	thumb_func_start InitAnimShadowBall
-InitAnimShadowBall: @ 0x08112230
+InitAnimShadowBall:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -742,7 +742,7 @@ _08112400: .4byte AnimLick_Step
 	thumb_func_end AnimLick
 
 	thumb_func_start AnimLick_Step
-AnimLick_Step: @ 0x08112404
+AnimLick_Step:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	movs r5, #0
@@ -1298,7 +1298,7 @@ _08112818:
 	.align 2, 0
 _08112854: .4byte gPlttBufferUnfaded
 _08112858: .4byte gPlttBufferFaded
-_0811285C: .4byte 0x04000008
+_0811285C: .4byte REG_BG0CNT
 _08112860: .4byte 0x00003C0D
 .LAnimTask_SpiteTargetShadow_Step1_Case2:
 	ldr r2, _081128A0
@@ -2528,7 +2528,7 @@ _0811323C: .4byte 0x00003F3F
 	thumb_func_end AnimTask_CurseStretchingBlackBg_Step2
 
 	thumb_func_start AnimCurseNail
-AnimCurseNail: @ 0x08113240
+AnimCurseNail:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -2707,7 +2707,7 @@ _08113390: .4byte AnimCurseNail_End
 	thumb_func_end AnimCurseNail_Step2
 
 	thumb_func_start AnimCurseNail_End
-AnimCurseNail_End: @ 0x08113394
+AnimCurseNail_End:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x50
@@ -2934,7 +2934,7 @@ _0811355C: .4byte AnimTask_GrudgeFlames_Step
 	thumb_func_end AnimTask_GrudgeFlames
 
 	thumb_func_start AnimTask_GrudgeFlames_Step
-AnimTask_GrudgeFlames_Step: @ 0x08113560
+AnimTask_GrudgeFlames_Step:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r7, r0, #0x18

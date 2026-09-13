@@ -272,7 +272,7 @@ _08075024: .4byte TaskDummy
 	thumb_func_end Task_DoPokeballSendOutAnim
 
 	thumb_func_start SpriteCB_TestBallThrow
-SpriteCB_TestBallThrow: @ 0x08075028
+SpriteCB_TestBallThrow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -423,7 +423,7 @@ _08075150: .4byte gSprites
 	thumb_func_end SpriteCB_BallThrow_StartShrinkMon
 
 	thumb_func_start SpriteCB_BallThrow_ShrinkMon
-SpriteCB_BallThrow_ShrinkMon: @ 0x08075154
+SpriteCB_BallThrow_ShrinkMon:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -546,7 +546,7 @@ _0807523C: .4byte SpriteCB_BallThrow_FallToGround
 	thumb_func_end SpriteCB_BallThrow_Close
 
 	thumb_func_start SpriteCB_BallThrow_FallToGround
-SpriteCB_BallThrow_FallToGround: @ 0x08075240
+SpriteCB_BallThrow_FallToGround:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -677,7 +677,7 @@ _08075334: .4byte SpriteCB_BallThrow_StartShakes
 	thumb_func_end SpriteCB_BallThrow_FallToGround
 
 	thumb_func_start SpriteCB_BallThrow_StartShakes
-SpriteCB_BallThrow_StartShakes: @ 0x08075338
+SpriteCB_BallThrow_StartShakes:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -711,7 +711,7 @@ _08075374: .4byte SpriteCB_BallThrow_Shake
 	thumb_func_end SpriteCB_BallThrow_StartShakes
 
 	thumb_func_start SpriteCB_BallThrow_Shake
-SpriteCB_BallThrow_Shake: @ 0x08075378
+SpriteCB_BallThrow_Shake:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x34]
@@ -1224,7 +1224,7 @@ _08075790:
 	b _080757DC
 	.align 2, 0
 _080757B4: .4byte HandleBallAnimEnd
-_080757B8: .4byte 0x03002360
+_080757B8: .4byte gMain
 _080757BC: .4byte 0x00000439
 _080757C0: .4byte gBattlerPartyIndexes
 _080757C4: .4byte gEnemyParty
@@ -1715,7 +1715,7 @@ _08075B9E:
 _08075BA4: .4byte 0x0000013B
 _08075BA8: .4byte gSprites
 _08075BAC: .4byte gBattlerSpriteIds
-_08075BB0: .4byte 0x03002360
+_08075BB0: .4byte gMain
 _08075BB4: .4byte 0x00000439
 _08075BB8: .4byte gBattleSpritesDataPtr
 	thumb_func_end SpriteCB_BallThrow_CaptureMon
@@ -2427,7 +2427,7 @@ _08076116:
 	thumb_func_end SpriteCB_ReleasedMonFlyOut
 
 	thumb_func_start CreateTradePokeballSprite
-CreateTradePokeballSprite: @ 0x08076124
+CreateTradePokeballSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2602,7 +2602,7 @@ _08076278:
 	thumb_func_end SpriteCB_TradePokeball
 
 	thumb_func_start SpriteCB_TradePokeballSendOff
-SpriteCB_TradePokeballSendOff: @ 0x08076284
+SpriteCB_TradePokeballSendOff:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x38]
@@ -2682,7 +2682,7 @@ _08076310: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_TradePokeballEnd
 
 	thumb_func_start Unref_DestroySpriteAndFreeResources
-Unref_DestroySpriteAndFreeResources: @ 0x08076314
+Unref_DestroySpriteAndFreeResources:
 	push {lr}
 	bl DestroySpriteAndFreeResources
 	pop {r0}
@@ -2691,7 +2691,7 @@ Unref_DestroySpriteAndFreeResources: @ 0x08076314
 	thumb_func_end Unref_DestroySpriteAndFreeResources
 
 	thumb_func_start StartHealthboxSlideIn
-StartHealthboxSlideIn: @ 0x08076320
+StartHealthboxSlideIn:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2842,7 +2842,7 @@ _0807643C: .4byte 0x03005AD0
 	thumb_func_end DoHitAnimHealthboxEffect
 
 	thumb_func_start SpriteCB_HitAnimHealthoxEffect
-SpriteCB_HitAnimHealthoxEffect: @ 0x08076440
+SpriteCB_HitAnimHealthoxEffect:
 	push {lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x30]
@@ -2878,7 +2878,7 @@ _0807647C: .4byte gSprites
 	thumb_func_end SpriteCB_HitAnimHealthoxEffect
 
 	thumb_func_start LoadBallGfx
-LoadBallGfx: @ 0x08076480
+LoadBallGfx:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -2927,7 +2927,7 @@ _080764DC: .4byte gBallSpriteSheets
 _080764E0: .4byte 0xFFFF0000
 _080764E4: .4byte gBallSpritePalettes
 _080764E8: .4byte gOpenPokeballGfx
-_080764EC: .4byte 0x06010100
+_080764EC: .4byte OBJ_VRAM0 + 0x100
 	thumb_func_end LoadBallGfx
 
 	thumb_func_start FreeBallGfx

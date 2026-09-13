@@ -91,7 +91,7 @@ _08179560: .4byte 0x000008AF
 	thumb_func_end DoBrailleDigEffect
 
 	thumb_func_start CheckRelicanthWailord
-CheckRelicanthWailord: @ 0x08179564
+CheckRelicanthWailord:
 	push {r4, lr}
 	ldr r4, _081795A0
 	adds r0, r4, #0
@@ -199,7 +199,7 @@ _0817962C: .4byte 0x03005B60
 	thumb_func_end DoSealedChamberShakingEffect2
 
 	thumb_func_start SealedChamberShakingEffect
-SealedChamberShakingEffect: @ 0x08179630
+SealedChamberShakingEffect:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -248,7 +248,7 @@ _08179690: .4byte 0x03005B60
 	thumb_func_end SealedChamberShakingEffect
 
 	thumb_func_start ShouldDoBrailleRegirockEffect
-ShouldDoBrailleRegirockEffect: @ 0x08179694
+ShouldDoBrailleRegirockEffect:
 	push {lr}
 	movs r0, #0x8b
 	lsls r0, r0, #4
@@ -310,7 +310,7 @@ _08179704: .4byte gFieldEffectArguments
 	thumb_func_end SetUpPuzzleEffectRegirock
 
 	thumb_func_start UseRegirockHm_Callback
-UseRegirockHm_Callback: @ 0x08179708
+UseRegirockHm_Callback:
 	push {lr}
 	movs r0, #0x3c
 	bl FieldEffectActiveListRemove
@@ -320,7 +320,7 @@ UseRegirockHm_Callback: @ 0x08179708
 	thumb_func_end UseRegirockHm_Callback
 
 	thumb_func_start DoBrailleRegirockEffect
-DoBrailleRegirockEffect: @ 0x08179718
+DoBrailleRegirockEffect:
 	push {lr}
 	ldr r2, _08179774
 	movs r0, #0xe
@@ -365,7 +365,7 @@ _08179784: .4byte 0x00000E34
 	thumb_func_end DoBrailleRegirockEffect
 
 	thumb_func_start ShouldDoBrailleRegisteelEffect
-ShouldDoBrailleRegisteelEffect: @ 0x08179788
+ShouldDoBrailleRegisteelEffect:
 	push {lr}
 	ldr r0, _081797B4
 	bl FlagGet
@@ -479,7 +479,7 @@ DoBrailleWait: @ 0x0817986C
 	thumb_func_end DoBrailleWait
 
 	thumb_func_start FldEff_UsePuzzleEffect
-FldEff_UsePuzzleEffect: @ 0x08179870
+FldEff_UsePuzzleEffect:
 	push {lr}
 	bl oei_task_add
 	lsls r0, r0, #0x18

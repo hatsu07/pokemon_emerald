@@ -5,7 +5,7 @@
 
 
 	thumb_func_start FillTilemapRect_Unused
-FillTilemapRect_Unused: @ 0x08152084
+FillTilemapRect_Unused:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

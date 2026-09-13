@@ -27,7 +27,7 @@ Special_ViewWallClock: @ 0x08137D38
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137D50: .4byte 0x03002360
+_08137D50: .4byte gMain
 _08137D54: .4byte CB2_ReturnToField
 _08137D58: .4byte CB2_ViewWallClock
 	thumb_func_end Special_ViewWallClock
@@ -66,7 +66,7 @@ Special_BeginCyclingRoadChallenge: @ 0x08137D7C
 _08137D94: .4byte gBikeCyclingChallenge
 _08137D98: .4byte gBikeCollisions
 _08137D9C: .4byte sBikeCyclingTimer
-_08137DA0: .4byte 0x03002360
+_08137DA0: .4byte gMain
 	thumb_func_end Special_BeginCyclingRoadChallenge
 
 	thumb_func_start GetPlayerAvatarBike
@@ -248,7 +248,7 @@ FinishCyclingRoadChallenge: @ 0x08137EDC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137F00: .4byte 0x03002360
+_08137F00: .4byte gMain
 _08137F04: .4byte sBikeCyclingTimer
 _08137F08: .4byte gBikeCollisions
 	thumb_func_end FinishCyclingRoadChallenge
@@ -373,7 +373,7 @@ _08137FFC: .4byte 0x000040A9
 	thumb_func_end UpdateCyclingRoadState
 
 	thumb_func_start SetSSTidalFlag
-SetSSTidalFlag: @ 0x08138000
+SetSSTidalFlag:
 	push {lr}
 	ldr r0, _08138018
 	bl FlagSet
@@ -389,7 +389,7 @@ _0813801C: .4byte 0x0000404A
 	thumb_func_end SetSSTidalFlag
 
 	thumb_func_start ResetSSTidalFlag
-ResetSSTidalFlag: @ 0x08138020
+ResetSSTidalFlag:
 	push {lr}
 	ldr r0, _0813802C
 	bl FlagClear
@@ -400,7 +400,7 @@ _0813802C: .4byte 0x0000088D
 	thumb_func_end ResetSSTidalFlag
 
 	thumb_func_start CountSSTidalStep
-CountSSTidalStep: @ 0x08138030
+CountSSTidalStep:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -547,7 +547,7 @@ _0813813E:
 	thumb_func_end GetSSTidalLocation
 
 	thumb_func_start ShouldDoWallyCall
-ShouldDoWallyCall: @ 0x08138148
+ShouldDoWallyCall:
 	push {lr}
 	movs r0, #0x88
 	bl FlagGet
@@ -587,7 +587,7 @@ _0813818A:
 	thumb_func_end ShouldDoWallyCall
 
 	thumb_func_start ShouldDoWinonaCall
-ShouldDoWinonaCall: @ 0x08138190
+ShouldDoWinonaCall:
 	push {lr}
 	movs r0, #0x8a
 	bl FlagGet
@@ -667,7 +667,7 @@ _0813821A:
 	thumb_func_end ShouldDoScottCall
 
 	thumb_func_start ShouldDoRoxanneCall
-ShouldDoRoxanneCall: @ 0x08138220
+ShouldDoRoxanneCall:
 	push {lr}
 	movs r0, #0x80
 	bl FlagGet
@@ -707,7 +707,7 @@ _08138262:
 	thumb_func_end ShouldDoRoxanneCall
 
 	thumb_func_start ShouldDoRivalRayquazaCall
-ShouldDoRivalRayquazaCall: @ 0x08138268
+ShouldDoRivalRayquazaCall:
 	push {lr}
 	movs r0, #0x75
 	bl FlagGet
@@ -797,7 +797,7 @@ _0813830C: .4byte gLinkPlayers_Player0Name
 	thumb_func_end GetLinkPartnerNames
 
 	thumb_func_start SpawnLinkPartnerEventObject
-SpawnLinkPartnerEventObject: @ 0x08138310
+SpawnLinkPartnerEventObject:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1110,7 +1110,7 @@ _0813855C: .4byte gObjectEventPal_Brendan
 	thumb_func_end LoadLinkPartnerEventObjectSpritePalette
 
 	thumb_func_start MauvilleGymSpecial1
-MauvilleGymSpecial1: @ 0x08138560
+MauvilleGymSpecial1:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _08138580
@@ -1555,7 +1555,7 @@ _08138950: .4byte 0x00000251
 	thumb_func_end MauvilleGymSpecial3
 
 	thumb_func_start PetalburgGymSpecial1
-PetalburgGymSpecial1: @ 0x08138954
+PetalburgGymSpecial1:
 	push {lr}
 	ldr r0, _08138974
 	movs r1, #0
@@ -1576,7 +1576,7 @@ _0813897C: .4byte Task_PetalburgGym
 	thumb_func_end PetalburgGymSpecial1
 
 	thumb_func_start Task_PetalburgGym
-Task_PetalburgGym: @ 0x08138980
+Task_PetalburgGym:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2503,7 +2503,7 @@ _08139040: .4byte 0x00000EA5
 	thumb_func_end EndLotteryCornerComputerEffect
 
 	thumb_func_start ResetTrickHouseEndRoomFlag
-ResetTrickHouseEndRoomFlag: @ 0x08139044
+ResetTrickHouseEndRoomFlag:
 	push {lr}
 	ldr r1, _08139054
 	ldr r0, _08139058
@@ -2531,7 +2531,7 @@ _08139070: .4byte 0x000001F5
 	thumb_func_end SetTrickHouseEndRoomFlag
 
 	thumb_func_start CheckLeadMonCool
-CheckLeadMonCool: @ 0x08139074
+CheckLeadMonCool:
 	push {lr}
 	bl GetLeadMonIndex
 	lsls r0, r0, #0x18
@@ -2635,7 +2635,7 @@ _0813911E:
 	thumb_func_end CheckLeadMonSmart
 
 	thumb_func_start CheckLeadMonTough
-CheckLeadMonTough: @ 0x08139124
+CheckLeadMonTough:
 	push {lr}
 	bl GetLeadMonIndex
 	lsls r0, r0, #0x18
@@ -2661,7 +2661,7 @@ _0813914A:
 	thumb_func_end CheckLeadMonTough
 
 	thumb_func_start IsGrassTypeInParty
-IsGrassTypeInParty: @ 0x08139150
+IsGrassTypeInParty:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r6, _081391A0
@@ -2783,7 +2783,7 @@ _0813923C: .4byte 0x03005AEC
 	thumb_func_end RemoveCameraObject
 
 	thumb_func_start GetPokeblockNameByMonNature
-GetPokeblockNameByMonNature: @ 0x08139240
+GetPokeblockNameByMonNature:
 	push {lr}
 	bl GetLeadMonIndex
 	lsls r0, r0, #0x18
@@ -2807,7 +2807,7 @@ _0813926C: .4byte gStringVar1
 	thumb_func_end GetPokeblockNameByMonNature
 
 	thumb_func_start GetSecretBaseNearbyMapName
-GetSecretBaseNearbyMapName: @ 0x08139270
+GetSecretBaseNearbyMapName:
 	push {r4, lr}
 	ldr r4, _08139290
 	ldr r0, _08139294
@@ -2827,7 +2827,7 @@ _08139294: .4byte 0x00004026
 	thumb_func_end GetSecretBaseNearbyMapName
 
 	thumb_func_start GetBestBattleTowerStreak
-GetBestBattleTowerStreak: @ 0x08139298
+GetBestBattleTowerStreak:
 	push {lr}
 	movs r0, #0x20
 	bl GetGameStat
@@ -2921,7 +2921,7 @@ _0813933E:
 	thumb_func_end FoundAbandonedShipRoom1Key
 
 	thumb_func_start FoundAbandonedShipRoom2Key
-FoundAbandonedShipRoom2Key: @ 0x08139344
+FoundAbandonedShipRoom2Key:
 	push {lr}
 	ldr r1, _0813935C
 	movs r0, #0x85
@@ -2944,7 +2944,7 @@ _08139362:
 	thumb_func_end FoundAbandonedShipRoom2Key
 
 	thumb_func_start FoundAbandonedShipRoom4Key
-FoundAbandonedShipRoom4Key: @ 0x08139368
+FoundAbandonedShipRoom4Key:
 	push {lr}
 	ldr r1, _08139380
 	ldr r0, _08139384
@@ -2967,7 +2967,7 @@ _0813938A:
 	thumb_func_end FoundAbandonedShipRoom4Key
 
 	thumb_func_start FoundAbandonedShipRoom6Key
-FoundAbandonedShipRoom6Key: @ 0x08139390
+FoundAbandonedShipRoom6Key:
 	push {lr}
 	ldr r1, _081393A8
 	ldr r0, _081393AC
@@ -3052,7 +3052,7 @@ _08139434: .4byte gPlayerParty
 	thumb_func_end GiveLeadMonEffortRibbon
 
 	thumb_func_start Special_AreLeadMonEVsMaxedOut
-Special_AreLeadMonEVsMaxedOut: @ 0x08139438
+Special_AreLeadMonEVsMaxedOut:
 	push {lr}
 	bl GetLeadMonIndex
 	lsls r0, r0, #0x18
@@ -3192,7 +3192,7 @@ _08139544: .4byte gPlayerParty
 	thumb_func_end PutZigzagoonInPlayerParty
 
 	thumb_func_start IsStarterInParty
-IsStarterInParty: @ 0x08139548
+IsStarterInParty:
 	push {r4, r5, r6, lr}
 	ldr r0, _08139584
 	bl VarGet
@@ -3362,7 +3362,7 @@ _0813968C: .4byte 0x03005B68
 	thumb_func_end Task_ShakeCamera
 
 	thumb_func_start StopCameraShake
-StopCameraShake: @ 0x08139690
+StopCameraShake:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3471,7 +3471,7 @@ _08139748:
 	thumb_func_end GetLeadMonIndex
 
 	thumb_func_start ScriptGetPartyMonSpecies
-ScriptGetPartyMonSpecies: @ 0x08139750
+ScriptGetPartyMonSpecies:
 	push {lr}
 	ldr r0, _08139770
 	ldrh r1, [r0]
@@ -3492,7 +3492,7 @@ _08139774: .4byte gPlayerParty
 	thumb_func_end ScriptGetPartyMonSpecies
 
 	thumb_func_start TryInitBattleTowerAwardManObjectEvent
-TryInitBattleTowerAwardManObjectEvent: @ 0x08139778
+TryInitBattleTowerAwardManObjectEvent:
 	bx lr
 	.align 2, 0
 	thumb_func_end TryInitBattleTowerAwardManObjectEvent
@@ -3588,7 +3588,7 @@ _0813981E:
 	thumb_func_end MonOTNameMatchesPlayer
 
 	thumb_func_start BufferLottoTicketNumber
-BufferLottoTicketNumber: @ 0x08139824
+BufferLottoTicketNumber:
 	push {r4, r5, lr}
 	ldr r2, _08139838
 	ldrh r1, [r2]
@@ -3730,7 +3730,7 @@ _08139934: .4byte gFieldSpecialsData_08592604
 	thumb_func_end GetMysteryGiftCardStat
 
 	thumb_func_start BufferTMHMMoveName
-BufferTMHMMoveName: @ 0x08139938
+BufferTMHMMoveName:
 	push {r4, lr}
 	ldr r1, _08139950
 	ldr r2, _08139954
@@ -3768,7 +3768,7 @@ _0813997C: .4byte gMoveNames
 	thumb_func_end BufferTMHMMoveName
 
 	thumb_func_start IsBadEggInParty
-IsBadEggInParty: @ 0x08139980
+IsBadEggInParty:
 	push {r4, r5, lr}
 	bl CalculatePlayerPartyCount
 	lsls r0, r0, #0x18

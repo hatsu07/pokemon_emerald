@@ -143,7 +143,7 @@ _0811898C: .4byte gBattleAnimBgCntSet
 	thumb_func_end SetAnimBgAttribute
 
 	thumb_func_start GetAnimBgAttribute
-GetAnimBgAttribute: @ 0x08118990
+GetAnimBgAttribute:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -630,7 +630,7 @@ _08118D60: .4byte gScanlineEffect
 _08118D64: .4byte gScanlineEffectRegBuffers
 _08118D68: .4byte 0x03005B60
 _08118D6C: .4byte 0x0600E000
-_08118D70: .4byte 0x05000200
+_08118D70: .4byte PLTT + 0x200
 .LBattleIntroSlide1_Case4:
 	adds r0, r4, #0
 	bl BattleIntroSlideEnd
@@ -1001,7 +1001,7 @@ _08119050: .4byte 0x03005B60
 _08119054: .4byte gScanlineEffect
 _08119058: .4byte gScanlineEffectRegBuffers
 _0811905C: .4byte 0x0600E000
-_08119060: .4byte 0x05000200
+_08119060: .4byte PLTT + 0x200
 .LBattleIntroSlide2_Case4:
 	adds r0, r5, #0
 	bl BattleIntroSlideEnd
@@ -1029,7 +1029,7 @@ _08119090: .4byte 0x03005B60
 	thumb_func_end BattleIntroSlide2
 
 	thumb_func_start BattleIntroSlide3
-BattleIntroSlide3: @ 0x08119094
+BattleIntroSlide3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1309,7 +1309,7 @@ _081192CC: .4byte gScanlineEffect
 _081192D0: .4byte gScanlineEffectRegBuffers
 _081192D4: .4byte 0x03005B60
 _081192D8: .4byte 0x0600E000
-_081192DC: .4byte 0x05000200
+_081192DC: .4byte PLTT + 0x200
 .LBattleIntroSlide3_Case4:
 	adds r0, r5, #0
 	bl BattleIntroSlideEnd
@@ -1338,7 +1338,7 @@ _0811930C: .4byte 0x03005B60
 	thumb_func_end BattleIntroSlide3
 
 	thumb_func_start BattleIntroSlideLink
-BattleIntroSlideLink: @ 0x08119310
+BattleIntroSlideLink:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1417,7 +1417,7 @@ _0811939E:
 	mov pc, r0
 	.align 2, 0
 _081193A8: .4byte 0x0600E000
-_081193AC: .4byte 0x05000200
+_081193AC: .4byte PLTT + 0x200
 _081193B0: .4byte 0x0600F000
 _081193B4: .4byte 0x03005B60
 _081193B8: .4byte .LBattleIntroSlideLink_JumpTable
@@ -1931,7 +1931,7 @@ _081197DC: .4byte gBattle_BG0_Y
 _081197E0: .4byte gBattle_BG2_Y
 _081197E4: .4byte gBattle_WIN0V
 _081197E8: .4byte 0x0600E000
-_081197EC: .4byte 0x05000800
+_081197EC: .4byte PLTT + 0x800
 _081197F0: .4byte 0x0000BFFF
 _081197F4: .4byte gScanlineEffect
 _081197F8: .4byte 0x03005B60

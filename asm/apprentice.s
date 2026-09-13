@@ -1649,7 +1649,7 @@ _081A04BC:
 	b _081A0556
 	.align 2, 0
 _081A04DC: .4byte 0x03005AF0
-_081A04E0: .4byte 0x03006030
+_081A04E0: .4byte sSaveAndFrontendWork21
 _081A04E4: .4byte gSpeciesNames
 .LCreateMenuWithAnswers_Case3:
 	movs r0, #0x11
@@ -1670,7 +1670,7 @@ _081A04E4: .4byte gSpeciesNames
 	str r0, [sp, #0x10]
 	b _081A0556
 	.align 2, 0
-_081A050C: .4byte 0x03006030
+_081A050C: .4byte sSaveAndFrontendWork21
 _081A0510: .4byte gMoveNames
 .LCreateMenuWithAnswers_Case4:
 	movs r0, #0x12
@@ -2776,7 +2776,7 @@ _081A0D06:
 	b _081A0EA6
 	.align 2, 0
 _081A0D4C: .4byte 0x03005AF0
-_081A0D50: .4byte 0x03006030
+_081A0D50: .4byte sSaveAndFrontendWork21
 _081A0D54: .4byte gSpecialVar_0x8005
 _081A0D58: .4byte gApprentices
 _081A0D5C:
@@ -2972,7 +2972,7 @@ FreeQuestionData: @ 0x081A0EBC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A0ED0: .4byte 0x03006030
+_081A0ED0: .4byte sSaveAndFrontendWork21
 	thumb_func_end FreeQuestionData
 
 	thumb_func_start ApprenticeBufferString
@@ -3044,7 +3044,7 @@ _081A0F28: .4byte .LApprenticeBufferString_JumpTable
 	adds r1, r1, r0
 	b _081A107C
 	.align 2, 0
-_081A0F68: .4byte 0x03006030
+_081A0F68: .4byte sSaveAndFrontendWork21
 _081A0F6C: .4byte gSpeciesNames
 .LApprenticeBufferString_Case1:
 	ldr r0, _081A0F84
@@ -3057,7 +3057,7 @@ _081A0F6C: .4byte gSpeciesNames
 	adds r1, r1, r0
 	b _081A107C
 	.align 2, 0
-_081A0F84: .4byte 0x03006030
+_081A0F84: .4byte sSaveAndFrontendWork21
 _081A0F88: .4byte gSpeciesNames
 .LApprenticeBufferString_Case2:
 	ldr r0, _081A0FA0
@@ -3070,7 +3070,7 @@ _081A0F88: .4byte gSpeciesNames
 	adds r1, r1, r0
 	b _081A107C
 	.align 2, 0
-_081A0FA0: .4byte 0x03006030
+_081A0FA0: .4byte sSaveAndFrontendWork21
 _081A0FA4: .4byte gSpeciesNames
 .LApprenticeBufferString_Case3:
 	ldr r0, _081A0FB8
@@ -3081,7 +3081,7 @@ _081A0FA4: .4byte gSpeciesNames
 	adds r1, r1, r0
 	b _081A107C
 	.align 2, 0
-_081A0FB8: .4byte 0x03006030
+_081A0FB8: .4byte sSaveAndFrontendWork21
 _081A0FBC: .4byte gMoveNames
 .LApprenticeBufferString_Case4:
 	ldr r0, _081A0FD0
@@ -3092,7 +3092,7 @@ _081A0FBC: .4byte gMoveNames
 	adds r1, r1, r0
 	b _081A107C
 	.align 2, 0
-_081A0FD0: .4byte 0x03006030
+_081A0FD0: .4byte sSaveAndFrontendWork21
 _081A0FD4: .4byte gMoveNames
 .LApprenticeBufferString_Case5:
 	ldr r0, _081A0FF8
@@ -3858,7 +3858,7 @@ _081A157C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A1580: .4byte 0x03002360
+_081A1580: .4byte gMain
 	thumb_func_end Task_SwitchToFollowupFuncAfterButtonPress
 
 	thumb_func_start Task_ExecuteFuncAfterButtonPress
@@ -3897,8 +3897,8 @@ _081A15C0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A15C8: .4byte 0x03002360
-_081A15CC: .4byte 0x03006034
+_081A15C8: .4byte gMain
+_081A15CC: .4byte sSaveAndFrontendWork22
 _081A15D0: .4byte 0x03005B60
 	thumb_func_end Task_ExecuteFuncAfterButtonPress
 

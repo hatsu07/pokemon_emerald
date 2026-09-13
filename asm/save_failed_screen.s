@@ -303,21 +303,21 @@ _08178EB0:
 	strb r0, [r7]
 	b _0817912A
 	.align 2, 0
-_081790AC: .4byte 0x03002360
+_081790AC: .4byte gMain
 _081790B0: .4byte 0x040000D4
 _081790B4: .4byte 0x8100C000
 _081790B8: .4byte 0x85000100
 _081790BC: .4byte 0x81000200
 _081790C0: .4byte gBirchBagGrass_Gfx
 _081790C4: .4byte gBirchBagTilemap
-_081790C8: .4byte 0x06007000
+_081790C8: .4byte VRAM + 0x7000
 _081790CC: .4byte gBirchGrassTilemap
-_081790D0: .4byte 0x06007800
+_081790D0: .4byte VRAM + 0x7800
 _081790D4: .4byte gSaveFailedClockGraphics
-_081790D8: .4byte 0x06010020
+_081790D8: .4byte OBJ_VRAM0 + 0x20
 _081790DC: .4byte gSaveFailedBgTemplates
 _081790E0: .4byte sSaveFailedScreenTilemapBuffer
-_081790E4: .4byte 0x05000200
+_081790E4: .4byte PLTT + 0x200
 _081790E8: .4byte gSaveFailedScreenData_084E6CE0
 _081790EC: .4byte gSaveFailedWindowTemplates
 _081790F0: .4byte gSaveFailedMainWindowTemplate
@@ -351,7 +351,7 @@ _0817913C: .4byte VBlankCB_UpdateClockGraphics
 	thumb_func_end CB2_SaveFailedScreen
 
 	thumb_func_start CB2_WipeSave
-CB2_WipeSave: @ 0x08179140
+CB2_WipeSave:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r0, _081791B8
@@ -468,7 +468,7 @@ _08179244: .4byte CB2_FadeAndReturnToTitleScreen
 	thumb_func_end CB2_WipeSave
 
 	thumb_func_start CB2_GameplayCannotBeContinued
-CB2_GameplayCannotBeContinued: @ 0x08179248
+CB2_GameplayCannotBeContinued:
 	push {lr}
 	ldr r1, _08179280
 	movs r0, #0
@@ -496,7 +496,7 @@ _0817927C:
 	bx r0
 	.align 2, 0
 _08179280: .4byte sSaveFailedClockInfo
-_08179284: .4byte 0x03002360
+_08179284: .4byte gMain
 _08179288: .4byte sSaveFailedWindowIds
 _0817928C: .4byte gSaveFailedScreenData_085CBDF7
 _08179290: .4byte VBlankCB_SaveFailedScreen + 1
@@ -504,7 +504,7 @@ _08179294: .4byte CB2_FadeAndReturnToTitleScreen
 	thumb_func_end CB2_GameplayCannotBeContinued
 
 	thumb_func_start CB2_FadeAndReturnToTitleScreen
-CB2_FadeAndReturnToTitleScreen: @ 0x08179298
+CB2_FadeAndReturnToTitleScreen:
 	push {lr}
 	sub sp, #4
 	ldr r0, _081792D0
@@ -532,7 +532,7 @@ _081792C8:
 	bx r0
 	.align 2, 0
 _081792D0: .4byte sSaveFailedClockInfo
-_081792D4: .4byte 0x03002360
+_081792D4: .4byte gMain
 _081792D8: .4byte VBlankCB_SaveFailedScreen + 1
 _081792DC: .4byte CB2_ReturnToTitleScreen
 	thumb_func_end CB2_FadeAndReturnToTitleScreen
@@ -621,7 +621,7 @@ VBlankCB_UpdateClockGraphics: @ 0x0817930C
 	strb r0, [r3]
 	b _081793A0
 	.align 2, 0
-_0817937C: .4byte 0x03002360
+_0817937C: .4byte gMain
 _08179380: .4byte gSaveFailedClockOamData
 _08179384: .4byte 0xFFFFFE00
 _08179388: .4byte sSaveFailedClockInfo
@@ -652,7 +652,7 @@ _081793B8:
 	bx r0
 	.align 2, 0
 _081793C0: .4byte 0xFFFFFC00
-_081793C4: .4byte 0x03002398
+_081793C4: .4byte sMainRuntimeWork5
 _081793C8: .4byte sSaveFailedClockInfo
 	thumb_func_end VBlankCB_UpdateClockGraphics
 
@@ -740,7 +740,7 @@ _08179460: .4byte 0x030075F4
 	thumb_func_end WipeSector
 
 	thumb_func_start WipeSectors
-WipeSectors: @ 0x08179464
+WipeSectors:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0

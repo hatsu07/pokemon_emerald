@@ -409,7 +409,7 @@ _080A14C8:
 	.align 2, 0
 _080A14D4: .4byte gPaletteFade
 _080A14D8: .4byte gPlttBufferFaded
-_080A14DC: .4byte 0x04000100
+_080A14DC: .4byte REG_TM0CNT
 _080A14E0: .4byte sPlttBufferTransferPending
 	thumb_func_end BeginNormalPaletteFade
 
@@ -1942,7 +1942,7 @@ _080A1FFE:
 	.align 2, 0
 _080A200C: .4byte gPlttBufferUnfaded
 _080A2010: .4byte gPlttBufferFaded
-_080A2014: .4byte 0x04000100
+_080A2014: .4byte REG_TM0CNT
 _080A2018:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1954,7 +1954,7 @@ _080A2018:
 	b _080A2040
 	.align 2, 0
 _080A202C: .4byte gPlttBufferFaded
-_080A2030: .4byte 0x05000100
+_080A2030: .4byte PLTT + 0x100
 _080A2034:
 	str r1, [sp, #4]
 	add r0, sp, #4
@@ -1988,7 +1988,7 @@ _080A205A:
 	bx r1
 	.align 2, 0
 _080A206C: .4byte gPlttBufferFaded
-_080A2070: .4byte 0x05000100
+_080A2070: .4byte PLTT + 0x100
 _080A2074: .4byte gPaletteFade
 	thumb_func_end UpdateFastPaletteFade
 

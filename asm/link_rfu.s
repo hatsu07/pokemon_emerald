@@ -61,7 +61,7 @@ rfu_REQ_sendData_wrapper: @ 0x0800B9C8
 	movs r2, #1
 	b _0800B9F8
 	.align 2, 0
-_0800B9E8: .4byte 0x03007630
+_0800B9E8: .4byte sRfuManagerStatus
 _0800B9EC: .4byte 0x030041E0
 _0800B9F0:
 	ldr r0, _0800BA04
@@ -421,7 +421,7 @@ _0800BC7A:
 	movs r0, #3
 	b _0800BCC0
 	.align 2, 0
-_0800BC8C: .4byte 0x03007630
+_0800BC8C: .4byte sRfuManagerStatus
 _0800BC90: .4byte 0x030041E0
 _0800BC94:
 	ldrb r0, [r5, #4]
@@ -514,7 +514,7 @@ _0800BD28:
 	bx r0
 	.align 2, 0
 _0800BD30: .4byte 0x030041E0
-_0800BD34: .4byte 0x03007630
+_0800BD34: .4byte sRfuManagerStatus
 	thumb_func_end rfu_LMAN_PARENT_stopWaitLinkRecoveryAndDisconnect
 
 	thumb_func_start rfu_LMAN_stopManager
@@ -612,7 +612,7 @@ _0800BD6C: .4byte .Lrfu_LMAN_stopManager_JumpTable
 	bl rfu_LMAN_occureCallback
 	b _0800BE22
 	.align 2, 0
-_0800BE04: .4byte 0x03007630
+_0800BE04: .4byte sRfuManagerStatus
 .Lrfu_LMAN_stopManager_Case12_13:
 	movs r0, #0x12
 	strb r0, [r5, #4]
@@ -865,7 +865,7 @@ _0800BFD4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800BFE4: .4byte 0x03007630
+_0800BFE4: .4byte sRfuManagerStatus
 _0800BFE8: .4byte 0x030041E0
 	thumb_func_end rfu_LMAN_linkWatcher
 
@@ -1060,7 +1060,7 @@ _0800C17C: .4byte 0x030041E0
 	bl rfu_REQ_CHILD_startConnectRecovery
 	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
 	.align 2, 0
-_0800C198: .4byte 0x03007630
+_0800C198: .4byte sRfuManagerStatus
 .Lrfu_LMAN_manager_entity_Case16:
 	bl rfu_REQ_CHILD_pollConnectRecovery
 	b .Lrfu_LMAN_manager_entity_Case7_14_19_21
@@ -1108,7 +1108,7 @@ _0800C1F2:
 	bx r0
 	.align 2, 0
 _0800C1F8: .4byte 0x030041E0
-_0800C1FC: .4byte 0x03007630
+_0800C1FC: .4byte sRfuManagerStatus
 	thumb_func_end rfu_LMAN_manager_entity
 
 	thumb_func_start rfu_LMAN_settingPCSWITCH
@@ -1416,7 +1416,7 @@ _0800C478:
 	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C484: .4byte 0x030041E0
-_0800C488: .4byte 0x03007630
+_0800C488: .4byte sRfuManagerStatus
 .Lrfu_LMAN_REQ_callback_Case14:
 	cmp r6, #0
 	beq _0800C492
@@ -1597,7 +1597,7 @@ _0800C5C4:
 	beq _0800C5B4
 	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
-_0800C5D4: .4byte 0x03007630
+_0800C5D4: .4byte sRfuManagerStatus
 .Lrfu_LMAN_REQ_callback_Case35:
 	cmp r6, #0
 	bne _0800C5F6
@@ -1694,7 +1694,7 @@ _0800C664:
 	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
 _0800C68C: .4byte 0x030041E0
-_0800C690: .4byte 0x03007630
+_0800C690: .4byte sRfuManagerStatus
 .Lrfu_LMAN_REQ_callback_Case23:
 	cmp r6, #0
 	bne .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
@@ -1769,7 +1769,7 @@ _0800C6C0:
 	bl rfu_LMAN_occureCallback
 	b .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
 	.align 2, 0
-_0800C730: .4byte 0x03007630
+_0800C730: .4byte sRfuManagerStatus
 .Lrfu_LMAN_REQ_callback_Case45:
 	cmp r6, #0
 	bne .Lrfu_LMAN_REQ_callback_Case1_2_3_4_5_8_18_19_20_21_22_24_25_26_27_28_29_30_31_32_33_37_38_39_40_41_42_43_44
@@ -1836,7 +1836,7 @@ _0800C7AA:
 _0800C7B4:
 	b _0800C8FA
 	.align 2, 0
-_0800C7B8: .4byte 0x03007630
+_0800C7B8: .4byte sRfuManagerStatus
 _0800C7BC:
 	mov r0, r8
 	cmp r0, #0x30
@@ -1944,7 +1944,7 @@ _0800C852:
 	b _0800C89A
 	.align 2, 0
 _0800C880: .4byte 0x030041E0
-_0800C884: .4byte 0x03007630
+_0800C884: .4byte sRfuManagerStatus
 _0800C888:
 	ldrb r0, [r7, #4]
 	subs r0, #6
@@ -1987,7 +1987,7 @@ _0800C8BE:
 	bl rfu_LMAN_occureCallback
 	b _0800C8FA
 	.align 2, 0
-_0800C8D8: .4byte 0x03007630
+_0800C8D8: .4byte sRfuManagerStatus
 _0800C8DC:
 	cmp r6, #0
 	bne _0800C8FE
@@ -2027,7 +2027,7 @@ _0800C8FE:
 	b _0800C960
 	.align 2, 0
 _0800C928: .4byte 0x030041E0
-_0800C92C: .4byte 0x03007630
+_0800C92C: .4byte sRfuManagerStatus
 _0800C930:
 	movs r1, #0
 	mov r3, r8
@@ -2088,7 +2088,7 @@ rfu_LMAN_MSC_callback: @ 0x0800C96C
 	b _0800C9E4
 	.align 2, 0
 _0800C9A0: .4byte 0x030041E0
-_0800C9A4: .4byte 0x03007630
+_0800C9A4: .4byte sRfuManagerStatus
 _0800C9A8:
 	mov r0, sp
 	bl rfu_UNI_PARENT_getDRAC_ACK
@@ -2198,7 +2198,7 @@ _0800CA44:
 	b _0800CB4C
 	.align 2, 0
 _0800CA74: .4byte 0x030041E0
-_0800CA78: .4byte 0x03007630
+_0800CA78: .4byte sRfuManagerStatus
 _0800CA7C:
 	ldrb r1, [r7]
 	adds r0, r4, #0
@@ -2261,9 +2261,9 @@ _0800CAE0:
 	orrs r5, r0
 	b _0800CB14
 	.align 2, 0
-_0800CAF0: .4byte 0x03007620
+_0800CAF0: .4byte sRfuStatusBufferB
 _0800CAF4: .4byte 0x0000FFFF
-_0800CAF8: .4byte 0x03007630
+_0800CAF8: .4byte sRfuManagerStatus
 _0800CAFC:
 	lsls r1, r6, #1
 	adds r0, r3, #0
@@ -2375,7 +2375,7 @@ _0800CBA6:
 	.align 2, 0
 _0800CBD0: .4byte 0x0000FFFF
 _0800CBD4: .4byte 0x030041E0
-_0800CBD8: .4byte 0x03007630
+_0800CBD8: .4byte sRfuManagerStatus
 _0800CBDC:
 	cmp r0, #2
 	bne _0800CBE8
@@ -2494,10 +2494,10 @@ _0800CCB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800CCB8: .4byte 0x04000208
+_0800CCB8: .4byte REG_IME
 _0800CCBC: .4byte 0x030041E0
-_0800CCC0: .4byte 0x03007620
-_0800CCC4: .4byte 0x03007630
+_0800CCC0: .4byte sRfuStatusBufferB
+_0800CCC4: .4byte sRfuManagerStatus
 	thumb_func_end rfu_LMAN_CHILD_checkSendChildName
 
 	thumb_func_start rfu_LMAN_CHILD_checkSendChildName2
@@ -2544,7 +2544,7 @@ _0800CD14:
 	bx r0
 	.align 2, 0
 _0800CD1C: .4byte 0x030041E0
-_0800CD20: .4byte 0x03007620
+_0800CD20: .4byte sRfuStatusBufferB
 	thumb_func_end rfu_LMAN_CHILD_checkSendChildName2
 
 	thumb_func_start rfu_LMAN_CHILD_linkRecoveryProcess
@@ -2636,7 +2636,7 @@ _0800CDAC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800CDBC: .4byte 0x03007630
+_0800CDBC: .4byte sRfuManagerStatus
 _0800CDC0: .4byte 0x030041E0
 _0800CDC4: .4byte 0x0000FFFF
 	thumb_func_end rfu_LMAN_CHILD_checkEnableParentCandidate
@@ -2794,9 +2794,9 @@ _0800CED8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800CEE0: .4byte 0x03007630
-_0800CEE4: .4byte 0x03007620
-_0800CEE8: .4byte 0x03007610
+_0800CEE0: .4byte sRfuManagerStatus
+_0800CEE4: .4byte sRfuStatusBufferB
+_0800CEE8: .4byte sRfuStatusBufferA
 _0800CEEC: .4byte 0x00008024
 	thumb_func_end rfu_LMAN_reflectCommunicationStatus
 
@@ -2929,8 +2929,8 @@ _0800CFCC:
 	bx r0
 	.align 2, 0
 _0800CFDC: .4byte 0x030041E0
-_0800CFE0: .4byte 0x03007630
-_0800CFE4: .4byte 0x03007620
+_0800CFE0: .4byte sRfuManagerStatus
+_0800CFE4: .4byte sRfuStatusBufferB
 	thumb_func_end rfu_LMAN_checkNICommunicateStatus
 
 	thumb_func_start rfu_LMAN_setMSCCallback
@@ -2992,7 +2992,7 @@ _0800D044:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800D04C: .4byte 0x04000208
+_0800D04C: .4byte REG_IME
 	thumb_func_end rfu_LMAN_setLinkRecovery
 
 	thumb_func_start rfu_LMAN_setNIFailCounterLimit
@@ -3012,7 +3012,7 @@ rfu_LMAN_setNIFailCounterLimit: @ 0x0800D050
 	movs r0, #0
 	b _0800D084
 	.align 2, 0
-_0800D06C: .4byte 0x03007630
+_0800D06C: .4byte sRfuManagerStatus
 _0800D070: .4byte 0x030041E0
 _0800D074:
 	ldr r1, _0800D088
@@ -3401,7 +3401,7 @@ _0800D324:
 	b _0800D33E
 	.align 2, 0
 _0800D32C: .4byte 0x0000057A
-_0800D330: .4byte 0x04000208
+_0800D330: .4byte REG_IME
 _0800D334:
 	ldr r1, _0800D344
 	adds r0, r5, r1
@@ -3495,7 +3495,7 @@ _0800D3D0:
 	b _0800D3EA
 	.align 2, 0
 _0800D3D8: .4byte 0x00000232
-_0800D3DC: .4byte 0x04000208
+_0800D3DC: .4byte REG_IME
 _0800D3E0:
 	ldr r1, _0800D3F0
 	adds r0, r6, r1
@@ -3551,7 +3551,7 @@ _0800D42A:
 	movs r0, #0
 	b _0800D490
 	.align 2, 0
-_0800D43C: .4byte 0x04000208
+_0800D43C: .4byte REG_IME
 _0800D440: .4byte 0x00000579
 _0800D444: .4byte 0x0000057B
 _0800D448:
@@ -3600,7 +3600,7 @@ _0800D490:
 	.align 2, 0
 _0800D49C: .4byte 0x00000579
 _0800D4A0: .4byte 0x0000057A
-_0800D4A4: .4byte 0x04000208
+_0800D4A4: .4byte REG_IME
 	thumb_func_end RfuRecvQueue_Dequeue
 
 	thumb_func_start RfuSendQueue_Dequeue
@@ -3672,7 +3672,7 @@ _0800D520:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800D528: .4byte 0x04000208
+_0800D528: .4byte REG_IME
 _0800D52C: .4byte 0x00000231
 _0800D530: .4byte 0x00000232
 	thumb_func_end RfuSendQueue_Dequeue
@@ -4098,7 +4098,7 @@ GetConnectedChildStrength: @ 0x0800D7E8
 	ldrb r0, [r4, #0xa]
 	b _0800D858
 	.align 2, 0
-_0800D810: .4byte 0x03007630
+_0800D810: .4byte sRfuManagerStatus
 _0800D814:
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
@@ -4305,7 +4305,7 @@ _0800D984:
 	b _0800D9F0
 	.align 2, 0
 _0800D99C: .4byte 0x030041E0
-_0800D9A0: .4byte 0x03007630
+_0800D9A0: .4byte sRfuManagerStatus
 _0800D9A4:
 	movs r0, #0
 	mov sb, r0
@@ -4332,7 +4332,7 @@ _0800D9BC:
 	bl memcpy
 	b _0800D9F0
 	.align 2, 0
-_0800D9D8: .4byte 0x03007630
+_0800D9D8: .4byte sRfuManagerStatus
 _0800D9DC:
 	adds r0, r7, #0
 	movs r1, #0
@@ -4382,7 +4382,7 @@ Rfu_GetWonderDistributorPlayerData: @ 0x0800DA00
 	movs r7, #1
 	b _0800DA54
 	.align 2, 0
-_0800DA38: .4byte 0x03007630
+_0800DA38: .4byte sRfuManagerStatus
 _0800DA3C: .4byte 0x00007F7F
 _0800DA40:
 	adds r0, r3, #0
@@ -4465,7 +4465,7 @@ _0800DA96:
 	strb r5, [r0]
 	b _0800DB36
 	.align 2, 0
-_0800DAD8: .4byte 0x03007630
+_0800DAD8: .4byte sRfuManagerStatus
 _0800DADC: .4byte sWirelessStatusIndicatorSpriteTemplate
 _0800DAE0: .4byte gSprites
 _0800DAE4: .4byte 0x00001234
@@ -4560,7 +4560,7 @@ _0800DB96:
 _0800DB9C: .4byte gSprites
 _0800DBA0: .4byte sWirelessStatusIndicatorSpriteId
 _0800DBA4: .4byte 0x00001234
-_0800DBA8: .4byte 0x03002360
+_0800DBA8: .4byte gMain
 _0800DBAC: .4byte gDummyOamData
 _0800DBB0: .4byte 0x070003E8
 	thumb_func_end DestroyWirelessStatusIndicatorSprite
@@ -4612,7 +4612,7 @@ _0800DBFC:
 	ldrb r0, [r0]
 	b _0800DC22
 	.align 2, 0
-_0800DC10: .4byte 0x03007630
+_0800DC10: .4byte sRfuManagerStatus
 _0800DC14:
 	lsrs r2, r2, #1
 	adds r0, r3, #1
@@ -4687,7 +4687,7 @@ _0800DC68:
 _0800DC84: .4byte sWirelessStatusIndicatorSpriteId
 _0800DC88: .4byte gSprites
 _0800DC8C: .4byte 0x00001234
-_0800DC90: .4byte 0x03007630
+_0800DC90: .4byte sRfuManagerStatus
 _0800DC94:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -4890,7 +4890,7 @@ _0800DE12:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800DE1C: .4byte 0x03002360
+_0800DE1C: .4byte gMain
 _0800DE20: .4byte sWirelessStatusIndicatorOamData
 _0800DE24: .4byte 0x00000422
 _0800DE28: .4byte 0x000001FF
@@ -5332,7 +5332,7 @@ _0800E174: .4byte 0x0300510C
 _0800E178: .4byte 0x00000634
 _0800E17C: .4byte 0x030031B0
 _0800E180: .4byte 0x01000008
-_0800E184: .4byte 0x03003130
+_0800E184: .4byte sLinkWork23
 _0800E188: .4byte 0x01000028
 _0800E18C: .4byte gLinkPlayers
 _0800E190: .4byte 0x01000046
@@ -5360,7 +5360,7 @@ InitRFU: @ 0x0800E194
 	bx r0
 	.align 2, 0
 _0800E1BC: .4byte 0x030027B0
-_0800E1C0: .4byte 0x04000208
+_0800E1C0: .4byte REG_IME
 	thumb_func_end InitRFU
 
 	thumb_func_start InitRFUAPI
@@ -5390,7 +5390,7 @@ _0800E1F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800E1FC: .4byte 0x03004230
+_0800E1FC: .4byte sRfuLinkWork7
 _0800E200: .4byte 0x00000E64
 _0800E204: .4byte 0x030027B4
 _0800E208: .4byte gLinkType
@@ -6143,7 +6143,7 @@ _0800E858:
 	bx r0
 	.align 2, 0
 _0800E864: .4byte 0x030050A0
-_0800E868: .4byte 0x03007610
+_0800E868: .4byte sRfuStatusBufferA
 _0800E86C: .4byte 0x000008F6
 _0800E870: .4byte 0x00000988
 _0800E874: .4byte 0x000008F7
@@ -6308,7 +6308,7 @@ TryReconnectParent: @ 0x0800E97C
 	b _0800E9BA
 	.align 2, 0
 _0800E9AC: .4byte 0x030050A0
-_0800E9B0: .4byte 0x03007630
+_0800E9B0: .4byte sRfuManagerStatus
 _0800E9B4: .4byte 0x000008F5
 _0800E9B8:
 	movs r0, #0
@@ -6476,7 +6476,7 @@ _0800EA90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800EAC4: .4byte 0x03003130
+_0800EAC4: .4byte sLinkWork23
 _0800EAC8: .4byte 0x030050A0
 _0800EACC: .4byte 0x0000093F
 _0800EAD0: .4byte 0x01000028
@@ -6509,7 +6509,7 @@ _0800EAF2:
 	bx r0
 	.align 2, 0
 _0800EB00: .4byte 0x030031B0
-_0800EB04: .4byte 0x03003130
+_0800EB04: .4byte sLinkWork23
 	thumb_func_end MoveSendCmdToRecv
 
 	thumb_func_start UpdateBackupQueue
@@ -6580,7 +6580,7 @@ _0800EB84:
 	movs r0, #0
 	b _0800EBAC
 	.align 2, 0
-_0800EB88: .4byte 0x03007630
+_0800EB88: .4byte sRfuManagerStatus
 _0800EB8C:
 	movs r3, #0
 	ldr r4, _0800EBB4
@@ -6605,7 +6605,7 @@ _0800EBAC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800EBB4: .4byte 0x03003130
+_0800EBB4: .4byte sLinkWork23
 	thumb_func_end IsRfuRecvQueueEmpty
 
 	thumb_func_start RfuMain1_Parent
@@ -6668,7 +6668,7 @@ _0800EBD8:
 	.align 2, 0
 _0800EC34: .4byte 0x00000993
 _0800EC38: .4byte 0x0000099A
-_0800EC3C: .4byte 0x03007630
+_0800EC3C: .4byte sRfuManagerStatus
 _0800EC40: .4byte 0x00000994
 _0800EC44: .4byte 0x0000099B
 _0800EC48: .4byte 0x0000099C
@@ -6999,7 +6999,7 @@ _0800EE96:
 _0800EEE0: .4byte 0x030050A0
 _0800EEE4: .4byte 0x000009A6
 _0800EEE8: .4byte 0x03005A36
-_0800EEEC: .4byte 0x03003130
+_0800EEEC: .4byte sLinkWork23
 _0800EEF0: .4byte 0x0000099D
 _0800EEF4: .4byte 0x00000991
 _0800EEF8: .4byte sRfuChildRecvBuffers
@@ -7034,7 +7034,7 @@ _0800EF1A:
 	.align 2, 0
 _0800EF34: .4byte 0x00000994
 _0800EF38: .4byte 0x030050A0
-_0800EF3C: .4byte 0x03007630
+_0800EF3C: .4byte sRfuManagerStatus
 _0800EF40:
 	movs r0, #0
 	b _0800EF46
@@ -7247,11 +7247,11 @@ _0800F0C4:
 	bx r1
 	.align 2, 0
 _0800F0D4: .4byte 0x030051C4
-_0800F0D8: .4byte 0x03003130
+_0800F0D8: .4byte sLinkWork23
 _0800F0DC: .4byte 0x030041E0
 _0800F0E0: .4byte 0x030050A0
 _0800F0E4: .4byte 0x0000099C
-_0800F0E8: .4byte 0x03007630
+_0800F0E8: .4byte sRfuManagerStatus
 _0800F0EC: .4byte 0x030031C4
 _0800F0F0: .4byte 0x00000988
 _0800F0F4: .4byte 0x030031B0
@@ -7353,7 +7353,7 @@ _0800F1A4: .4byte 0x030050A0
 _0800F1A8: .4byte 0x03000D90
 _0800F1AC: .4byte 0xFFFF8900
 _0800F1B0: .4byte 0x03000D80
-_0800F1B4: .4byte 0x03005740
+_0800F1B4: .4byte sRfuLinkWork16
 _0800F1B8: .4byte 0x0300510E
 	thumb_func_end HandleSendFailure
 
@@ -7478,7 +7478,7 @@ _0800F286:
 	.align 2, 0
 _0800F28C: .4byte 0x030031C4
 _0800F290: .4byte 0x03005B08
-_0800F294: .4byte 0x03002354
+_0800F294: .4byte gLinkTransferringData
 _0800F298: .4byte 0x03000D78
 	thumb_func_end SendKeysToRfu
 
@@ -7635,7 +7635,7 @@ _0800F396:
 _0800F3A0:
 	b _0800F6E8
 	.align 2, 0
-_0800F3A4: .4byte 0x03003130
+_0800F3A4: .4byte sLinkWork23
 _0800F3A8:
 	movs r0, #0xee
 	lsls r0, r0, #7
@@ -7714,9 +7714,9 @@ _0800F414:
 	.align 2, 0
 _0800F42C: .4byte 0x030050A0
 _0800F430: .4byte 0x030031C4
-_0800F434: .4byte 0x03007630
-_0800F438: .4byte 0x03003132
-_0800F43C: .4byte 0x03003134
+_0800F434: .4byte sRfuManagerStatus
+_0800F438: .4byte sLinkWork24
+_0800F43C: .4byte sLinkWork25
 _0800F440: .4byte 0x03005A26
 _0800F444:
 	ldr r0, _0800F4A0
@@ -7767,8 +7767,8 @@ _0800F466:
 	b _0800F6EC
 	.align 2, 0
 _0800F4A0: .4byte 0x030050A0
-_0800F4A4: .4byte 0x03003132
-_0800F4A8: .4byte 0x03003134
+_0800F4A4: .4byte sLinkWork24
+_0800F4A8: .4byte sLinkWork25
 _0800F4AC:
 	ldr r4, _0800F57C
 	mov sb, r4
@@ -7880,7 +7880,7 @@ _0800F574:
 	.align 2, 0
 _0800F57C: .4byte 0x030050A0
 _0800F580: .4byte gBlockRecvBuffer
-_0800F584: .4byte 0x03003130
+_0800F584: .4byte sLinkWork23
 _0800F588: .4byte sAllBlocksReceived
 _0800F58C: .4byte 0x030031C4
 _0800F590:
@@ -7898,7 +7898,7 @@ _0800F590:
 	b _0800F6E8
 	.align 2, 0
 _0800F5AC: .4byte sRfuBlockRequests
-_0800F5B0: .4byte 0x03003132
+_0800F5B0: .4byte sLinkWork24
 _0800F5B4:
 	ldr r1, _0800F5C0
 	add r1, r8
@@ -7906,7 +7906,7 @@ _0800F5B4:
 	strb r0, [r1]
 	b _0800F6E8
 	.align 2, 0
-_0800F5C0: .4byte 0x03005184
+_0800F5C0: .4byte sRfuLinkWork12
 _0800F5C4:
 	ldr r2, _0800F5EC
 	movs r4, #0x80
@@ -7930,7 +7930,7 @@ _0800F5DE:
 	b _0800F6EC
 	.align 2, 0
 _0800F5EC: .4byte 0x030050A0
-_0800F5F0: .4byte 0x03003132
+_0800F5F0: .4byte sLinkWork24
 _0800F5F4:
 	ldr r7, _0800F640
 	ldrb r2, [r7, #0xc]
@@ -7971,11 +7971,11 @@ _0800F62C:
 	.align 2, 0
 _0800F640: .4byte 0x030050A0
 _0800F644: .4byte 0x030031C4
-_0800F648: .4byte 0x03003132
-_0800F64C: .4byte 0x03007630
-_0800F650: .4byte 0x03003134
+_0800F648: .4byte sLinkWork24
+_0800F64C: .4byte sRfuManagerStatus
+_0800F650: .4byte sLinkWork25
 _0800F654: .4byte 0x0000099C
-_0800F658: .4byte 0x03003130
+_0800F658: .4byte sLinkWork23
 _0800F65C:
 	movs r0, #0xee
 	lsls r0, r0, #8
@@ -7997,9 +7997,9 @@ _0800F65C:
 	b _0800F6E8
 	.align 2, 0
 _0800F684: .4byte 0x030031B0
-_0800F688: .4byte 0x03003132
-_0800F68C: .4byte 0x03003134
-_0800F690: .4byte 0x03003130
+_0800F688: .4byte sLinkWork24
+_0800F68C: .4byte sLinkWork25
+_0800F690: .4byte sLinkWork23
 _0800F694:
 	ldr r4, _0800F6C4
 	ldrb r0, [r4, #0xc]
@@ -8027,8 +8027,8 @@ _0800F694:
 	.align 2, 0
 _0800F6C4: .4byte 0x030050A0
 _0800F6C8: .4byte 0x0000099B
-_0800F6CC: .4byte 0x03003132
-_0800F6D0: .4byte 0x03003134
+_0800F6CC: .4byte sLinkWork24
+_0800F6D0: .4byte sLinkWork25
 _0800F6D4: .4byte 0x0000099C
 _0800F6D8:
 	ldr r0, _0800F718
@@ -8066,7 +8066,7 @@ _0800F6EC:
 	b _0800F728
 	.align 2, 0
 _0800F718: .4byte 0x030030C0
-_0800F71C: .4byte 0x03003132
+_0800F71C: .4byte sLinkWork24
 _0800F720: .4byte 0x030050A0
 _0800F724:
 	adds r0, #1
@@ -8337,7 +8337,7 @@ _0800F8F8:
 	ldrh r0, [r0, #0x2c]
 	b _0800F928
 	.align 2, 0
-_0800F900: .4byte 0x03002360
+_0800F900: .4byte gMain
 _0800F904:
 	movs r4, #0
 	ldr r3, _0800F920
@@ -8355,7 +8355,7 @@ _0800F908:
 	bls _0800F908
 	b _0800F92A
 	.align 2, 0
-_0800F920: .4byte 0x03005192
+_0800F920: .4byte sRfuLinkWork13
 _0800F924:
 	ldr r0, _0800F930
 	ldrh r0, [r0]
@@ -8393,7 +8393,7 @@ _0800F95A:
 	bx r0
 	.align 2, 0
 _0800F960: .4byte 0x030031B0
-_0800F964: .4byte 0x03005192
+_0800F964: .4byte sRfuLinkWork13
 	thumb_func_end Rfu_SendPacket
 
 	thumb_func_start Rfu_InitBlockSend
@@ -8555,7 +8555,7 @@ _0800FAA0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800FAA8: .4byte 0x03003130
+_0800FAA8: .4byte sLinkWork23
 _0800FAAC: .4byte SendNextBlock
 	thumb_func_end HandleBlockSend
 
@@ -8711,7 +8711,7 @@ _0800FB64:
 _0800FBD0: .4byte 0x030050A0
 _0800FBD4: .4byte 0x030031B0
 _0800FBD8: .4byte 0xFFFF8900
-_0800FBDC: .4byte 0x03003130
+_0800FBDC: .4byte sLinkWork23
 _0800FBE0: .4byte sAllBlocksReceived
 _0800FBE4: .4byte sRfuChildRecvBuffers
 _0800FBE8:
@@ -8783,7 +8783,7 @@ DisconnectRfu: @ 0x0800FC48
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800FC64: .4byte 0x03007630
+_0800FC64: .4byte sRfuManagerStatus
 	thumb_func_end DisconnectRfu
 
 	thumb_func_start TryDisconnectRfu
@@ -8835,7 +8835,7 @@ LinkRfu_FatalError: @ 0x0800FC98
 	.align 2, 0
 _0800FCBC: .4byte 0x030050A0
 _0800FCC0: .4byte 0x0000099C
-_0800FCC4: .4byte 0x03007630
+_0800FCC4: .4byte sRfuManagerStatus
 _0800FCC8: .4byte 0x0000099B
 	thumb_func_end LinkRfu_FatalError
 
@@ -9285,7 +9285,7 @@ _0800FFFC: .4byte 0x030050A0
 	thumb_func_end Rfu_GetLinkPlayerCount
 
 	thumb_func_start IsLinkRfuTaskFinished
-IsLinkRfuTaskFinished: @ 0x08010000
+IsLinkRfuTaskFinished:
 	push {lr}
 	ldr r2, _08010014
 	adds r0, r2, #0
@@ -9311,7 +9311,7 @@ _08010024:
 	thumb_func_end IsLinkRfuTaskFinished
 
 	thumb_func_start CallRfuFunc
-CallRfuFunc: @ 0x08010028
+CallRfuFunc:
 	push {lr}
 	ldr r0, _0801003C
 	ldr r0, [r0]
@@ -9326,7 +9326,7 @@ _0801003C: .4byte 0x030050A0
 	thumb_func_end CallRfuFunc
 
 	thumb_func_start CheckForLeavingGroupMembers
-CheckForLeavingGroupMembers: @ 0x08010040
+CheckForLeavingGroupMembers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9384,7 +9384,7 @@ _08010076:
 _080100AC: .4byte 0x030050A0
 _080100B0: .4byte 0x000008F6
 _080100B4: .4byte 0x00000989
-_080100B8: .4byte 0x03007620
+_080100B8: .4byte sRfuStatusBufferB
 _080100BC: .4byte 0x0000098D
 _080100C0:
 	mov r2, r8
@@ -9500,7 +9500,7 @@ _08010182:
 	thumb_func_end HasTrainerLeftPartnersList
 
 	thumb_func_start SendRfuStatusToPartner
-SendRfuStatusToPartner: @ 0x08010188
+SendRfuStatusToPartner:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, r2, #0
@@ -9568,7 +9568,7 @@ _08010210: .4byte 0x000008F6
 	thumb_func_end SendLeaveGroupNotice
 
 	thumb_func_start WaitSendRfuStatusToPartner
-WaitSendRfuStatusToPartner: @ 0x08010214
+WaitSendRfuStatusToPartner:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -9593,7 +9593,7 @@ _08010230:
 	movs r0, #0
 	b _0801024A
 	.align 2, 0
-_08010244: .4byte 0x03007620
+_08010244: .4byte sRfuStatusBufferB
 _08010248:
 	movs r0, #1
 _0801024A:
@@ -9603,7 +9603,7 @@ _0801024A:
 	thumb_func_end WaitSendRfuStatusToPartner
 
 	thumb_func_start UpdateChildStatuses
-UpdateChildStatuses: @ 0x08010250
+UpdateChildStatuses:
 	push {r4, r5, lr}
 	bl CheckForLeavingGroupMembers
 	movs r4, #0
@@ -9642,7 +9642,7 @@ _08010288:
 	.align 2, 0
 _08010294: .4byte 0x030050A0
 _08010298: .4byte 0x0000098D
-_0801029C: .4byte 0x03007620
+_0801029C: .4byte sRfuStatusBufferB
 	thumb_func_end UpdateChildStatuses
 
 	thumb_func_start GetJoinGroupStatus
@@ -9709,7 +9709,7 @@ _080102FE:
 	.align 2, 0
 _08010318: .4byte 0x030050A0
 _0801031C: .4byte 0x0000093D
-_08010320: .4byte 0x03007620
+_08010320: .4byte sRfuStatusBufferB
 _08010324: .4byte 0x000008F6
 _08010328: .4byte 0x0000093E
 _0801032C:
@@ -9970,7 +9970,7 @@ _08010510: .4byte 0x03005A36
 	thumb_func_end ClearSelectedLinkPlayerIds
 
 	thumb_func_start ReceiveRfuLinkPlayers
-ReceiveRfuLinkPlayers: @ 0x08010514
+ReceiveRfuLinkPlayers:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldr r1, _0801055C
@@ -10016,7 +10016,7 @@ _08010564: .4byte gLinkPlayers
 	thumb_func_end ReceiveRfuLinkPlayers
 
 	thumb_func_start ValidateAndReceivePokemonSioInfo
-ValidateAndReceivePokemonSioInfo: @ 0x08010568
+ValidateAndReceivePokemonSioInfo:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -10485,7 +10485,7 @@ _08010910:
 	.align 2, 0
 _0801092C: .4byte 0x030050A0
 _08010930: .4byte 0x030041E0
-_08010934: .4byte 0x03002360
+_08010934: .4byte gMain
 _08010938: .4byte c2_mystery_gift_e_reader_run
 _0801093C: .4byte 0x0300319C
 _08010940: .4byte CB2_LinkError
@@ -10527,7 +10527,7 @@ _0801098C: .4byte 0x030041E0
 	thumb_func_end RfuCheckErrorStatus
 
 	thumb_func_start rfu_REQ_recvData_then_sendData
-rfu_REQ_recvData_then_sendData: @ 0x08010990
+rfu_REQ_recvData_then_sendData:
 	push {lr}
 	ldr r0, _080109AC
 	ldrb r0, [r0, #6]
@@ -11143,7 +11143,7 @@ _08010D96:
 _08010DE0: .4byte 0x030041E0
 _08010DE4: .4byte 0x030050A0
 _08010DE8: .4byte 0x0000098D
-_08010DEC: .4byte 0x03007630
+_08010DEC: .4byte sRfuManagerStatus
 _08010DF0: .4byte 0x00000989
 _08010DF4:
 	mov r0, r8
@@ -11550,7 +11550,7 @@ _08011114: .4byte 0x000009A2
 	thumb_func_end ParentResetChildRecvMetadata
 
 	thumb_func_start GetNewChildrenInUnionRoomChat
-GetNewChildrenInUnionRoomChat: @ 0x08011118
+GetNewChildrenInUnionRoomChat:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r3, #0
@@ -11589,11 +11589,11 @@ _0801114C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08011160: .4byte 0x03007630
+_08011160: .4byte sRfuManagerStatus
 	thumb_func_end GetNewChildrenInUnionRoomChat
 
 	thumb_func_start LinkManagerCB_UnionRoom
-LinkManagerCB_UnionRoom: @ 0x08011164
+LinkManagerCB_UnionRoom:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -11951,7 +11951,7 @@ _0801141A:
 	b _08011530
 	.align 2, 0
 _08011424: .4byte 0x030050A0
-_08011428: .4byte 0x03007630
+_08011428: .4byte sRfuManagerStatus
 _0801142C: .4byte 0x000008F4
 _08011430:
 	ldr r0, _08011470
@@ -12036,7 +12036,7 @@ _080114CA:
 	.align 2, 0
 _080114D4: .4byte 0x0000099C
 _080114D8: .4byte 0x030031C4
-_080114DC: .4byte 0x03007630
+_080114DC: .4byte sRfuManagerStatus
 _080114E0: .4byte 0x030041E0
 _080114E4: .4byte Task_UnionRoomListen
 _080114E8: .4byte 0x030050A0
@@ -12084,7 +12084,7 @@ _0801153C: .4byte 0x00000993
 	thumb_func_end LinkManagerCB_UnionRoom
 
 	thumb_func_start RfuSetNormalDisconnectMode
-RfuSetNormalDisconnectMode: @ 0x08011540
+RfuSetNormalDisconnectMode:
 	ldr r0, _0801154C
 	ldr r1, _08011550
 	adds r0, r0, r1
@@ -12097,7 +12097,7 @@ _08011550: .4byte 0x0000099C
 	thumb_func_end RfuSetNormalDisconnectMode
 
 	thumb_func_start RfuSetStatus
-RfuSetStatus: @ 0x08011554
+RfuSetStatus:
 	ldr r2, _08011560
 	adds r3, r2, #0
 	adds r3, #0xf1
@@ -12109,7 +12109,7 @@ _08011560: .4byte 0x030050A0
 	thumb_func_end RfuSetStatus
 
 	thumb_func_start RfuGetStatus
-RfuGetStatus: @ 0x08011564
+RfuGetStatus:
 	ldr r0, _0801156C
 	adds r0, #0xf1
 	ldrb r0, [r0]
@@ -12119,7 +12119,7 @@ _0801156C: .4byte 0x030050A0
 	thumb_func_end RfuGetStatus
 
 	thumb_func_start RfuHasErrored
-RfuHasErrored: @ 0x08011570
+RfuHasErrored:
 	push {lr}
 	bl RfuGetStatus
 	lsls r0, r0, #0x18
@@ -12182,8 +12182,8 @@ ClearRecvCommands: @ 0x080115B4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080115CC: .4byte 0x03003130
-_080115D0: .4byte 0x05000014
+_080115CC: .4byte sLinkWork23
+_080115D0: .4byte PLTT + 0x14
 	thumb_func_end ClearRecvCommands
 
 	thumb_func_start VBlank_RfuIdle
@@ -12249,7 +12249,7 @@ _0801165C:
 _08011664: .4byte VBlank_RfuIdle
 _08011668: .4byte gLinkType
 _0801166C: .4byte 0x00001111
-_08011670: .4byte 0x03002360
+_08011670: .4byte gMain
 _08011674: .4byte 0x03005AF0
 _08011678: .4byte CB2_RfuIdle
 	thumb_func_end Debug_RfuIdle
@@ -12268,7 +12268,7 @@ _0801168C: .4byte Task_UnionRoomListen
 	thumb_func_end IsUnionRoomListenTaskActive
 
 	thumb_func_start CreateTask_RfuIdle
-CreateTask_RfuIdle: @ 0x08011690
+CreateTask_RfuIdle:
 	push {r4, lr}
 	ldr r4, _080116B4
 	adds r0, r4, #0
@@ -12360,7 +12360,7 @@ _08011744: .4byte sAvailSlots
 	thumb_func_end InitializeRfuLinkManager_LinkLeader
 
 	thumb_func_start InitializeRfuLinkManager_JoinGroup
-InitializeRfuLinkManager_JoinGroup: @ 0x08011748
+InitializeRfuLinkManager_JoinGroup:
 	push {lr}
 	ldr r1, _08011764
 	movs r0, #0
@@ -12379,7 +12379,7 @@ _0801176C: .4byte MSCCallback_Child
 	thumb_func_end InitializeRfuLinkManager_JoinGroup
 
 	thumb_func_start InitializeRfuLinkManager_EnterUnionRoom
-InitializeRfuLinkManager_EnterUnionRoom: @ 0x08011770
+InitializeRfuLinkManager_EnterUnionRoom:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _080117B0
 	movs r5, #0
@@ -12495,11 +12495,11 @@ _08011842:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08011854: .4byte 0x03007630
+_08011854: .4byte sRfuManagerStatus
 	thumb_func_end GetPartnerIndexByNameAndTrainerID
 
 	thumb_func_start RfuReqDisconnectSlot
-RfuReqDisconnectSlot: @ 0x08011858
+RfuReqDisconnectSlot:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r0, r6, #0x18
@@ -12599,7 +12599,7 @@ _08011914: .4byte 0x03005A36
 	thumb_func_end Rfu_DisconnectPlayerById
 
 	thumb_func_start Task_SendDisconnectCommand
-Task_SendDisconnectCommand: @ 0x08011918
+Task_SendDisconnectCommand:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -12650,7 +12650,7 @@ _0801197C: .4byte sPlayerBitsToCount
 	thumb_func_end Task_SendDisconnectCommand
 
 	thumb_func_start SendDisconnectCommand
-SendDisconnectCommand: @ 0x08011980
+SendDisconnectCommand:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -12742,7 +12742,7 @@ Task_RfuReconnectWithParent: @ 0x080119E0
 	b _08011A70
 	.align 2, 0
 _08011A38: .4byte 0x03005B68
-_08011A3C: .4byte 0x03007630
+_08011A3C: .4byte sRfuManagerStatus
 _08011A40: .4byte 0x030050A0
 _08011A44: .4byte 0x000008F5
 _08011A48:
@@ -13005,7 +13005,7 @@ _08011C44: .4byte 0x03005B60
 _08011C48: .4byte 0x00000985
 _08011C4C: .4byte 0x030041E0
 _08011C50: .4byte 0x00000119
-_08011C54: .4byte 0x03007630
+_08011C54: .4byte sRfuManagerStatus
 _08011C58:
 	movs r1, #0xe0
 	lsls r1, r1, #7
@@ -13272,7 +13272,7 @@ _08011E2E:
 	bl Debug_PrintString
 	b _08011F96
 	.align 2, 0
-_08011E58: .4byte 0x03007630
+_08011E58: .4byte sRfuManagerStatus
 _08011E5C: .4byte 0x030050A0
 _08011E60: .4byte sASCII_NowSlot
 _08011E64:
@@ -13342,7 +13342,7 @@ _08011E78:
 	.align 2, 0
 _08011EEC: .4byte sASCII_15Spaces
 _08011EF0: .4byte sASCII_8Spaces
-_08011EF4: .4byte 0x03007630
+_08011EF4: .4byte sRfuManagerStatus
 _08011EF8: .4byte 0x030050A0
 _08011EFC: .4byte 0x000008F6
 _08011F00:
@@ -13426,7 +13426,7 @@ _08011F96:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08011FA0: .4byte 0x03007630
+_08011FA0: .4byte sRfuManagerStatus
 _08011FA4: .4byte sASCII_15Spaces
 _08011FA8: .4byte sASCII_8Spaces
 	thumb_func_end Debug_PrintStatus

@@ -66,6 +66,6 @@ _08152618:
 	bx r1
 	.align 2, 0
 _08152620: .4byte 0xFFFFFE00
-_08152624: .4byte 0x03002598
+_08152624: .4byte sMainRuntimeWork6
 _08152628: .4byte gDummyOamData
 	thumb_func_end ConfettiUtil_Remove

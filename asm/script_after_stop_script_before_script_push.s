@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start RunScriptCommand
-RunScriptCommand: @ 0x08098698
+RunScriptCommand:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #1]

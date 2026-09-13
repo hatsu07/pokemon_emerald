@@ -134,7 +134,7 @@ _080D6F8A:
 	.align 2, 0
 _080D6FAC: .4byte gContestInterfaceGfx
 _080D6FB0: .4byte gContestAudienceGfx
-_080D6FB4: .4byte 0x06002000
+_080D6FB4: .4byte VRAM + 0x2000
 _080D6FB8: .4byte gContestAudienceTilemap
 _080D6FBC: .4byte gContestInterfaceAudiencePalette
 _080D6FC0: .4byte sContestAppealMoveScratch
@@ -574,7 +574,7 @@ CB2_StartContest: @ 0x080D7350
 	beq _080D737A
 	b _080D7482
 	.align 2, 0
-_080D736C: .4byte 0x03002360
+_080D736C: .4byte gMain
 _080D7370:
 	cmp r5, #2
 	beq _080D7406
@@ -992,8 +992,8 @@ _080D7690: .4byte .LSetupContestGraphics_JumpTable
 	b _080D78DA
 	.align 2, 0
 _080D76E8: .4byte gPaletteFade
-_080D76EC: .4byte 0x06008000
-_080D76F0: .4byte 0x06010000
+_080D76EC: .4byte VRAM + 0x8000
+_080D76F0: .4byte OBJ_VRAM0
 .LSetupContestGraphics_Case1:
 	ldr r0, _080D7700
 	movs r1, #0xc0
@@ -1035,7 +1035,7 @@ _080D7720:
 	b _080D78DA
 	.align 2, 0
 _080D7740: .4byte gContestAudienceGfx
-_080D7744: .4byte 0x06002000
+_080D7744: .4byte VRAM + 0x2000
 _080D7748: .4byte sContestBgTilemapBufferA
 _080D774C: .4byte 0x040000D4
 _080D7750: .4byte 0x84000400
@@ -1125,7 +1125,7 @@ _080D77A4: .4byte 0x84000200
 	.align 2, 0
 _080D7810: .4byte gContestInterfaceAudiencePalette
 _080D7814: .4byte gPlttBufferUnfaded + 0x100
-_080D7818: .4byte 0x04000008
+_080D7818: .4byte REG_BG0CNT
 _080D781C: .4byte gContestPlayerMonIndex
 _080D7820: .4byte 0xFFFFFF00
 _080D7824: .4byte sContestAppealMoveScratch
@@ -1633,7 +1633,7 @@ _080D7C68:
 	ldr r0, _080D7C9C
 	b _080D7CAC
 	.align 2, 0
-_080D7C90: .4byte 0x03002360
+_080D7C90: .4byte gMain
 _080D7C94: .4byte gContestPlayerMonIndex
 _080D7C98: .4byte 0x03005B60
 _080D7C9C: .4byte Task_ShowMoveSelectScreen
@@ -1876,7 +1876,7 @@ _080D7E64:
 	str r0, [r1]
 	b _080D8026
 	.align 2, 0
-_080D7E8C: .4byte 0x03002360
+_080D7E8C: .4byte gMain
 _080D7E90: .4byte gContestMons
 _080D7E94: .4byte gContestPlayerMonIndex
 _080D7E98: .4byte 0x03005B60

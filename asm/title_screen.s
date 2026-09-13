@@ -511,7 +511,7 @@ CB2_InitTitleScreen: @ 0x080AA06C
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080AA088: .4byte 0x03002360
+_080AA088: .4byte gMain
 _080AA08C: .4byte .LCB2_InitTitleScreen_JumpTable
 .LCB2_InitTitleScreen_JumpTable: @ jump table
 	.4byte .LCB2_InitTitleScreen_Case0 @ case 0
@@ -610,9 +610,9 @@ _080AA170: .4byte 0x00007FFF
 _080AA174: .4byte 0x040000D4
 _080AA178: .4byte 0x8100C000
 _080AA17C: .4byte 0x85000100
-_080AA180: .4byte 0x05000002
+_080AA180: .4byte PLTT + 0x2
 _080AA184: .4byte 0x810001FF
-_080AA188: .4byte 0x03002360
+_080AA188: .4byte gMain
 .LCB2_InitTitleScreen_Case1:
 	ldr r0, _080AA224
 	movs r1, #0xc0
@@ -675,10 +675,10 @@ _080AA188: .4byte 0x03002360
 	.align 2, 0
 _080AA224: .4byte gTitleScreenPokemonLogo_Gfx
 _080AA228: .4byte gTitleScreenPokemonLogo_Tilemap
-_080AA22C: .4byte 0x06004800
+_080AA22C: .4byte VRAM + 0x4800
 _080AA230: .4byte gTitleScreenBgPalettes
 _080AA234: .4byte gTitleScreenRayquaza_Gfx
-_080AA238: .4byte 0x06008000
+_080AA238: .4byte VRAM + 0x8000
 _080AA23C: .4byte gTitleScreenRayquaza_Tilemap
 _080AA240: .4byte 0x0600D000
 _080AA244: .4byte gTitleScreenClouds_Gfx
@@ -690,7 +690,7 @@ _080AA258: .4byte sSpriteSheet_EmeraldVersion
 _080AA25C: .4byte sSpriteSheet_PressStart
 _080AA260: .4byte sPokemonLogoShineSpriteSheet
 _080AA264: .4byte sSpritePalette_PressStart
-_080AA268: .4byte 0x03002360
+_080AA268: .4byte gMain
 .LCB2_InitTitleScreen_Case2:
 	ldr r0, _080AA2A4
 	movs r1, #0
@@ -722,7 +722,7 @@ _080AA268: .4byte 0x03002360
 _080AA2A4: .4byte Task_TitleScreenPhase1
 _080AA2A8: .4byte 0x03005B60
 _080AA2AC: .4byte 0x0000FFF0
-_080AA2B0: .4byte 0x03002360
+_080AA2B0: .4byte gMain
 .LCB2_InitTitleScreen_Case3:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -744,7 +744,7 @@ _080AA2B0: .4byte 0x03002360
 	.align 2, 0
 _080AA2DC: .4byte 0x0000FFFF
 _080AA2E0: .4byte CB2_GoToClearSaveDataScreen
-_080AA2E4: .4byte 0x03002360
+_080AA2E4: .4byte gMain
 .LCB2_InitTitleScreen_Case4:
 	movs r2, #0x80
 	lsls r2, r2, #1
@@ -826,7 +826,7 @@ _080AA3B0: .4byte 0x00001B0E
 _080AA3B4: .4byte 0x00004981
 _080AA3B8: .4byte 0x0000B441
 _080AA3BC: .4byte 0x0000019D
-_080AA3C0: .4byte 0x03002360
+_080AA3C0: .4byte gMain
 .LCB2_InitTitleScreen_Case5:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -914,7 +914,7 @@ _080AA450:
 	bl StartPokemonLogoShine
 	b _080AA47E
 	.align 2, 0
-_080AA46C: .4byte 0x03002360
+_080AA46C: .4byte gMain
 _080AA470: .4byte 0x03005B60
 _080AA474:
 	cmp r0, #0x40
@@ -1042,7 +1042,7 @@ _080AA560:
 	strh r0, [r5, #8]
 	b _080AA5BA
 	.align 2, 0
-_080AA578: .4byte 0x03002360
+_080AA578: .4byte gMain
 _080AA57C: .4byte 0x03005B60
 _080AA580:
 	movs r0, #1
@@ -1173,7 +1173,7 @@ _080AA670:
 	bl SetMainCallback2
 	b _080AA794
 	.align 2, 0
-_080AA690: .4byte 0x03002360
+_080AA690: .4byte gMain
 _080AA694: .4byte 0x0000FFFF
 _080AA698: .4byte CB2_GoToMainMenu
 _080AA69C:
@@ -1229,7 +1229,7 @@ _080AA6E8:
 	bl SetMainCallback2
 	b _080AA794
 	.align 2, 0
-_080AA714: .4byte 0x03002360
+_080AA714: .4byte gMain
 _080AA718: .4byte CB2_GoToBerryFixScreen
 _080AA71C:
 	movs r0, #0x28

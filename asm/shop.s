@@ -437,9 +437,9 @@ _080DF2F8:
 	bl SetMainCallback2
 	b _080DF440
 	.align 2, 0
-_080DF354: .4byte 0x03002360
+_080DF354: .4byte gMain
 _080DF358: .4byte Task_BuyMenu
-_080DF35C: .4byte 0x03006050
+_080DF35C: .4byte sSaveAndFrontendWork24
 _080DF360: .4byte 0x03005B60
 _080DF364: .4byte VBlankCB_BuyMenu
 _080DF368: .4byte BuyMenuPrintPriceInList
@@ -641,7 +641,7 @@ _080DF518: .4byte sListMenuItems
 _080DF51C: .4byte sMartInfo
 _080DF520: .4byte sItemNames
 _080DF524: .4byte gText_Exit
-_080DF528: .4byte 0x03006050
+_080DF528: .4byte sSaveAndFrontendWork24
 _080DF52C: .4byte gShopData_085629CC
 _080DF530:
 	strh r1, [r3, #0xe]
@@ -658,7 +658,7 @@ _080DF532:
 	bx r0
 	.align 2, 0
 _080DF548: .4byte sShopData
-_080DF54C: .4byte 0x03006050
+_080DF54C: .4byte sSaveAndFrontendWork24
 _080DF550: .4byte 0x00002004
 	thumb_func_end BuyMenuBuildListMenuTemplate
 
@@ -2440,7 +2440,7 @@ _080E033C:
 	bl BuyMenuDisplayMessage
 	b _080E03F0
 	.align 2, 0
-_080E03A8: .4byte 0x03002360
+_080E03A8: .4byte gMain
 _080E03AC: .4byte gStringVar1
 _080E03B0: .4byte gStringVar2
 _080E03B4: .4byte gStringVar3
@@ -2681,7 +2681,7 @@ Task_ReturnToItemListAfterItemPurchase: @ 0x080E0558
 	b _080E05BE
 	.align 2, 0
 _080E05A8: .4byte 0x03005B68
-_080E05AC: .4byte 0x03002360
+_080E05AC: .4byte gMain
 _080E05B0: .4byte gText_ThrowInPremierBall
 _080E05B4: .4byte BuyMenuReturnToItemList
 _080E05B8:
@@ -2713,7 +2713,7 @@ _080E05E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E05E8: .4byte 0x03002360
+_080E05E8: .4byte gMain
 	thumb_func_end Task_ReturnToItemListAfterDecorationPurchase
 
 	thumb_func_start BuyMenuReturnToItemList

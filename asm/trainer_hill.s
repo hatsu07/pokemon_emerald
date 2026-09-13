@@ -1652,7 +1652,7 @@ _081D5818: .4byte 0x03005AEC
 _081D581C: .4byte 0x03005AF0
 _081D5820: .4byte 0x00000CB4
 _081D5824: .4byte 0x0000FFFF
-_081D5828: .4byte 0x05000180
+_081D5828: .4byte PLTT + 0x180
 _081D582C: .4byte sTrainerHillDataStruct
 _081D5830: .4byte gTrainerHillTrainerObjectEventTemplate
 _081D5834: .4byte 0x000003BA
@@ -1710,7 +1710,7 @@ _081D589C: .4byte 0x03005AEC
 _081D58A0: .4byte 0x00003D6D
 _081D58A4: .4byte sTrainerHillDataStruct
 _081D58A8: .4byte 0x00003D6E
-_081D58AC: .4byte 0x05000180
+_081D58AC: .4byte PLTT + 0x180
 	thumb_func_end LoadTrainerHillFloorObjectEventScripts
 
 	thumb_func_start GetMapDataForFloor

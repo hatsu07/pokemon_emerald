@@ -60,10 +60,10 @@ HblankCb_TrainerCard: @ 0x080C1D00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C1D2C: .4byte 0x04000208
+_080C1D2C: .4byte REG_IME
 _080C1D30: .4byte gScanlineEffectRegBuffers
-_080C1D34: .4byte 0x04000006
-_080C1D38: .4byte 0x04000012
+_080C1D34: .4byte REG_VCOUNT
+_080C1D38: .4byte REG_BG0VOFS
 	thumb_func_end HblankCb_TrainerCard
 
 	thumb_func_start CB2_TrainerCard
@@ -314,7 +314,7 @@ _080C1F36:
 	.align 2, 0
 _080C1F58: .4byte 0x030031C4
 _080C1F5C: .4byte 0x00000515
-_080C1F60: .4byte 0x03002360
+_080C1F60: .4byte gMain
 _080C1F64: .4byte sTrainerCardData
 _080C1F68:
 	movs r0, #2
@@ -392,7 +392,7 @@ _080C1FEC:
 	ldr r4, _080C2004
 	b _080C20A0
 	.align 2, 0
-_080C1FFC: .4byte 0x03002360
+_080C1FFC: .4byte gMain
 _080C2000: .4byte 0x030031C4
 _080C2004: .4byte sTrainerCardData
 _080C2008:
@@ -736,7 +736,7 @@ _080C22CA:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080C22D4: .4byte 0x03002360
+_080C22D4: .4byte gMain
 _080C22D8: .4byte .LCB2_InitTrainerCard_JumpTable
 .LCB2_InitTrainerCard_JumpTable: @ jump table
 	.4byte .LCB2_InitTrainerCard_Case0 @ case 0
@@ -759,7 +759,7 @@ _080C22D8: .4byte .LCB2_InitTrainerCard_JumpTable
 	adds r1, r1, r0
 	b _080C23FC
 	.align 2, 0
-_080C231C: .4byte 0x03002360
+_080C231C: .4byte gMain
 .LCB2_InitTrainerCard_Case1:
 	movs r1, #0xe0
 	lsls r1, r1, #0x13
@@ -822,7 +822,7 @@ _080C237C: .4byte 0x81000200
 	bl InitBgsAndWindows
 	b _080C23F4
 	.align 2, 0
-_080C23A0: .4byte 0x03002360
+_080C23A0: .4byte gMain
 .LCB2_InitTrainerCard_Case5:
 	bl LoadMonIconGfx
 	ldr r1, _080C23B4
@@ -831,7 +831,7 @@ _080C23A0: .4byte 0x03002360
 	adds r1, r1, r0
 	b _080C23FC
 	.align 2, 0
-_080C23B4: .4byte 0x03002360
+_080C23B4: .4byte gMain
 .LCB2_InitTrainerCard_Case6:
 	bl LoadCardGfx
 	b _080C23EC
@@ -843,7 +843,7 @@ _080C23B4: .4byte 0x03002360
 	adds r1, r1, r0
 	b _080C23FC
 	.align 2, 0
-_080C23CC: .4byte 0x03002360
+_080C23CC: .4byte gMain
 .LCB2_InitTrainerCard_Case8:
 	bl InitGpuRegs
 	b _080C23F4
@@ -855,7 +855,7 @@ _080C23CC: .4byte 0x03002360
 	adds r1, r1, r0
 	b _080C23FC
 	.align 2, 0
-_080C23E4: .4byte 0x03002360
+_080C23E4: .4byte gMain
 .LCB2_InitTrainerCard_Case10:
 	bl SetCardBgsAndPals
 _080C23EC:
@@ -874,7 +874,7 @@ _080C23FC:
 	strb r0, [r1]
 	b _080C240C
 	.align 2, 0
-_080C2404: .4byte 0x03002360
+_080C2404: .4byte gMain
 _080C2408:
 	bl SetTrainerCardCb2
 _080C240C:

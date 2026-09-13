@@ -124,7 +124,7 @@ _08064050: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkOpponentCompleteOnBankSpriteCallbackDummy2
 
 	thumb_func_start LinkOpponentFreeTrainerSpriteAfterSlide
-LinkOpponentFreeTrainerSpriteAfterSlide: @ 0x08064054
+LinkOpponentFreeTrainerSpriteAfterSlide:
 	push {r4, r5, r6, lr}
 	ldr r5, _080640AC
 	ldr r6, _080640B0
@@ -212,7 +212,7 @@ _08064100: .4byte gActiveBattler
 	thumb_func_end LinkOpponentIntro_DelayAndEnd
 
 	thumb_func_start LinkOpponentIntro_WaitForShinyAnimAndHealthbox
-LinkOpponentIntro_WaitForShinyAnimAndHealthbox: @ 0x08064104
+LinkOpponentIntro_WaitForShinyAnimAndHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -468,7 +468,7 @@ _08064314: .4byte LinkOpponentIntro_DelayAndEnd
 	thumb_func_end LinkOpponentIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start LinkOpponentIntro_TryShinyAnimShowHealthbox
-LinkOpponentIntro_TryShinyAnimShowHealthbox: @ 0x08064318
+LinkOpponentIntro_TryShinyAnimShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1230,7 +1230,7 @@ _0806493E:
 	thumb_func_end LinkOpponentDoHitAnimBlinkSpriteEffect
 
 	thumb_func_start LinkOpponentSwitchIn_ShowSubstitute
-LinkOpponentSwitchIn_ShowSubstitute: @ 0x08064944
+LinkOpponentSwitchIn_ShowSubstitute:
 	push {r4, lr}
 	ldr r2, _08064998
 	ldr r0, _0806499C
@@ -2700,7 +2700,7 @@ _0806553E:
 	thumb_func_end LinkOpponentHandleSetMonData
 
 	thumb_func_start SetLinkOpponentMonData
-SetLinkOpponentMonData: @ 0x08065548
+SetLinkOpponentMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3986,7 +3986,7 @@ _08066074: .4byte LinkOpponentSwitchIn_TryShinyAnim
 	thumb_func_end LinkOpponentHandleSwitchInAnim
 
 	thumb_func_start LinkOpponentStartSendOutAnim
-LinkOpponentStartSendOutAnim: @ 0x08066078
+LinkOpponentStartSendOutAnim:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -4169,7 +4169,7 @@ _08066204: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end LinkOpponentStartSendOutAnim
 
 	thumb_func_start LinkOpponentHandleReturnMonToBall
-LinkOpponentHandleReturnMonToBall: @ 0x08066208
+LinkOpponentHandleReturnMonToBall:
 	push {r4, r5, r6, lr}
 	ldr r1, _0806623C
 	ldr r6, _08066240
@@ -4832,7 +4832,7 @@ _08066774: .4byte LinkOpponentCompleteOnBankSpriteCallbackDummy2
 	thumb_func_end LinkOpponentHandleTrainerSlide
 
 	thumb_func_start LinkOpponentHandleTrainerSlideBack
-LinkOpponentHandleTrainerSlideBack: @ 0x08066778
+LinkOpponentHandleTrainerSlideBack:
 	push {r4, r5, r6, lr}
 	ldr r6, _08066808
 	ldr r4, _0806680C
@@ -4913,7 +4913,7 @@ _08066820: .4byte LinkOpponentFreeTrainerSpriteAfterSlide
 	thumb_func_end LinkOpponentHandleTrainerSlideBack
 
 	thumb_func_start LinkOpponentHandleFaintAnimation
-LinkOpponentHandleFaintAnimation: @ 0x08066824
+LinkOpponentHandleFaintAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _08066870
 	ldr r4, [r6]
@@ -5033,7 +5033,7 @@ LinkOpponentHandlePause: @ 0x080668F4
 	thumb_func_end LinkOpponentHandlePause
 
 	thumb_func_start LinkOpponentHandleMoveAnimation
-LinkOpponentHandleMoveAnimation: @ 0x08066900
+LinkOpponentHandleMoveAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5973,7 +5973,7 @@ _0806701C: .4byte gBattleBufferA
 	thumb_func_end LinkOpponentHandlePlaySE
 
 	thumb_func_start LinkOpponentHandlePlayFanfareOrBGM
-LinkOpponentHandlePlayFanfareOrBGM: @ 0x08067020
+LinkOpponentHandlePlayFanfareOrBGM:
 	push {r4, r5, lr}
 	ldr r4, _08067054
 	ldr r5, _08067058
@@ -6458,7 +6458,7 @@ _0806740C: .4byte LinkOpponentEndDrawPartyStatusSummary
 	thumb_func_end LinkOpponentHandleDrawPartyStatusSummary
 
 	thumb_func_start LinkOpponentEndDrawPartyStatusSummary
-LinkOpponentEndDrawPartyStatusSummary: @ 0x08067410
+LinkOpponentEndDrawPartyStatusSummary:
 	push {r4, lr}
 	ldr r4, _08067450
 	ldr r0, [r4]
@@ -6496,7 +6496,7 @@ _08067454: .4byte gActiveBattler
 	thumb_func_end LinkOpponentEndDrawPartyStatusSummary
 
 	thumb_func_start LinkOpponentHandleHidePartyStatusSummary
-LinkOpponentHandleHidePartyStatusSummary: @ 0x08067458
+LinkOpponentHandleHidePartyStatusSummary:
 	push {lr}
 	ldr r0, _08067494
 	ldr r1, [r0]
@@ -6591,7 +6591,7 @@ _08067510: .4byte gBattleBufferA
 	thumb_func_end LinkOpponentHandleSpriteInvisibility
 
 	thumb_func_start LinkOpponentHandleBattleAnimation
-LinkOpponentHandleBattleAnimation: @ 0x08067514
+LinkOpponentHandleBattleAnimation:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r5, _0806755C
@@ -6648,7 +6648,7 @@ _08067584: .4byte LinkOpponentCompleteOnFinishedBattleAnimation
 	thumb_func_end LinkOpponentHandleBattleAnimation
 
 	thumb_func_start LinkOpponentHandleLinkStandbyMsg
-LinkOpponentHandleLinkStandbyMsg: @ 0x08067588
+LinkOpponentHandleLinkStandbyMsg:
 	push {lr}
 	ldr r0, _080675A0
 	ldrb r0, [r0]
@@ -6747,7 +6747,7 @@ _08067650: .4byte SetBattleEndCallbacks
 	thumb_func_end LinkOpponentHandleEndLinkBattle
 
 	thumb_func_start LinkOpponentCmdEnd
-LinkOpponentCmdEnd: @ 0x08067654
+LinkOpponentCmdEnd:
 	bx lr
 	.align 2, 0
 	thumb_func_end LinkOpponentCmdEnd

@@ -38,7 +38,7 @@ _08290704: .4byte 0x03001A76
 	thumb_func_end SiiRtcProtect
 
 	thumb_func_start SiiRtcProbe
-SiiRtcProbe: @ 0x08290708
+SiiRtcProbe:
 	push {r7, lr}
 	sub sp, #0x10
 	mov r7, sp
@@ -220,7 +220,7 @@ _0829085C:
 	thumb_func_end SiiRtcReset
 
 	thumb_func_start SiiRtcGetStatus
-SiiRtcGetStatus: @ 0x08290864
+SiiRtcGetStatus:
 	push {r4, r7, lr}
 	sub sp, #8
 	mov r7, sp
@@ -324,7 +324,7 @@ _08290928:
 	thumb_func_end SiiRtcGetStatus
 
 	thumb_func_start SiiRtcSetStatus
-SiiRtcSetStatus: @ 0x08290930
+SiiRtcSetStatus:
 	push {r4, r7, lr}
 	sub sp, #8
 	mov r7, sp

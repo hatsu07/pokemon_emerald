@@ -200,7 +200,7 @@ _081D1440:
 	.align 2, 0
 _081D14A8: .4byte sMailboxList
 _081D14AC: .4byte gText_Exit
-_081D14B0: .4byte 0x03006050
+_081D14B0: .4byte sSaveAndFrontendWork24
 _081D14B4: .4byte sMailboxWindowIds
 _081D14B8: .4byte 0x03005AEC
 _081D14BC: .4byte 0x00002CB8
@@ -1703,7 +1703,7 @@ LoadMoveRelearnerMovesList: @ 0x081D1FD8
 	strh r4, [r3, #0xe]
 	b _081D2004
 	.align 2, 0
-_081D1FF8: .4byte 0x03006050
+_081D1FF8: .4byte sSaveAndFrontendWork24
 _081D1FFC: .4byte gMenuSpecializedData_085F7C80
 _081D2000:
 	movs r0, #6

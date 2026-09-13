@@ -939,7 +939,7 @@ _TriggerPendingDaycareEgg: @ 0x0806FB6C
 	str r4, [r5]
 	b _0806FC04
 	.align 2, 0
-_0806FBB0: .4byte 0x03002360
+_0806FBB0: .4byte gMain
 _0806FBB4: .4byte 0x0000FFFE
 _0806FBB8:
 	movs r0, #0x8c
@@ -1685,7 +1685,7 @@ _08070164: .4byte sHatchedEggFinalMoves
 	thumb_func_end BuildEggMoveset
 
 	thumb_func_start RemoveEggFromDayCare
-RemoveEggFromDayCare: @ 0x08070168
+RemoveEggFromDayCare:
 	adds r2, r0, #0
 	movs r1, #0x8c
 	lsls r1, r1, #1
@@ -1701,7 +1701,7 @@ RemoveEggFromDayCare: @ 0x08070168
 	thumb_func_end RemoveEggFromDayCare
 
 	thumb_func_start RejectEggFromDayCare
-RejectEggFromDayCare: @ 0x08070180
+RejectEggFromDayCare:
 	push {lr}
 	ldr r0, _08070194
 	ldr r0, [r0]
@@ -1807,7 +1807,7 @@ _08070240: .4byte 0xFFFF0000
 	thumb_func_end GiveVoltTackleIfLightBall
 
 	thumb_func_start DetermineEggSpeciesAndParentSlots
-DetermineEggSpeciesAndParentSlots: @ 0x08070244
+DetermineEggSpeciesAndParentSlots:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1922,7 +1922,7 @@ _0807031C: .4byte 0x00000183
 	thumb_func_end DetermineEggSpeciesAndParentSlots
 
 	thumb_func_start _GiveEggFromDaycare
-_GiveEggFromDaycare: @ 0x08070320
+_GiveEggFromDaycare:
 	push {r4, r5, r6, lr}
 	sub sp, #0x6c
 	adds r6, r0, #0
@@ -2291,7 +2291,7 @@ _08070614: .4byte 0x00003030
 	thumb_func_end ShouldEggHatch
 
 	thumb_func_start IsEggPending
-IsEggPending: @ 0x08070618
+IsEggPending:
 	push {lr}
 	movs r1, #0x8c
 	lsls r1, r1, #1
@@ -2346,7 +2346,7 @@ _0807067C: .4byte gStringVar2
 	thumb_func_end _GetDaycareMonNicknames
 
 	thumb_func_start GetSelectedMonNickAndSpecies
-GetSelectedMonNickAndSpecies: @ 0x08070680
+GetSelectedMonNickAndSpecies:
 	push {r4, r5, lr}
 	bl GetCursorSelectionMonId
 	lsls r0, r0, #0x18
@@ -2429,7 +2429,7 @@ _0807071A:
 	thumb_func_end GetDaycareState
 
 	thumb_func_start GetDaycarePokemonCount
-GetDaycarePokemonCount: @ 0x08070720
+GetDaycarePokemonCount:
 	push {lr}
 	ldr r0, _0807073C
 	ldr r0, [r0]
@@ -2450,7 +2450,7 @@ _08070740: .4byte 0x00003030
 	thumb_func_end GetDaycarePokemonCount
 
 	thumb_func_start EggGroupsOverlap
-EggGroupsOverlap: @ 0x08070744
+EggGroupsOverlap:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	movs r4, #0
@@ -2482,7 +2482,7 @@ _0807076E:
 	thumb_func_end EggGroupsOverlap
 
 	thumb_func_start GetDaycareCompatibilityScore
-GetDaycareCompatibilityScore: @ 0x08070774
+GetDaycareCompatibilityScore:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2634,7 +2634,7 @@ _08070884:
 	thumb_func_end GetDaycareCompatibilityScore
 
 	thumb_func_start GetDaycareCompatibilityScoreFromSave
-GetDaycareCompatibilityScoreFromSave: @ 0x08070894
+GetDaycareCompatibilityScoreFromSave:
 	push {lr}
 	ldr r0, _080708AC
 	ldr r0, [r0]
@@ -2762,7 +2762,7 @@ _08070966:
 	thumb_func_end NameHasGenderSymbol
 
 	thumb_func_start AppendGenderSymbol
-AppendGenderSymbol: @ 0x08070970
+AppendGenderSymbol:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -3138,7 +3138,7 @@ Task_HandleDaycareLevelMenuInput: @ 0x08070C24
 	b _08070C6E
 	.align 2, 0
 _08070C54: .4byte 0x03005B60
-_08070C58: .4byte 0x03002360
+_08070C58: .4byte gMain
 _08070C5C:
 	ldr r0, _08070C64
 	strh r1, [r0]
@@ -3261,6 +3261,6 @@ ChooseSendDaycareMon: @ 0x08070D50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08070D60: .4byte 0x03002360
+_08070D60: .4byte gMain
 _08070D64: .4byte CB2_ReturnToField
 	thumb_func_end ChooseSendDaycareMon

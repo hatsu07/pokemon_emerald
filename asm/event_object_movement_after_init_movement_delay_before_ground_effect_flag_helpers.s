@@ -73,7 +73,7 @@ GetAllGroundEffectFlags_OnBeginStep: @ 0x08095FF0
 	thumb_func_end GetAllGroundEffectFlags_OnBeginStep
 
 	thumb_func_start GetAllGroundEffectFlags_OnFinishStep
-GetAllGroundEffectFlags_OnFinishStep: @ 0x08096048
+GetAllGroundEffectFlags_OnFinishStep:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -108,7 +108,7 @@ GetAllGroundEffectFlags_OnFinishStep: @ 0x08096048
 	thumb_func_end GetAllGroundEffectFlags_OnFinishStep
 
 	thumb_func_start EventObjectUpdateMetatileBehaviors
-EventObjectUpdateMetatileBehaviors: @ 0x08096098
+EventObjectUpdateMetatileBehaviors:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x14

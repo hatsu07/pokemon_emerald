@@ -49,7 +49,7 @@ ResetVramOamAndBgCntRegs: @ 0x08121D90
 	bx r0
 	.align 2, 0
 _08121DF4: .4byte 0x0100C000
-_08121DF8: .4byte 0x05000100
+_08121DF8: .4byte PLTT + 0x100
 _08121DFC: .4byte 0x01000200
 	thumb_func_end ResetVramOamAndBgCntRegs
 
@@ -345,7 +345,7 @@ _0812203C: .4byte sMenuHelpersYesNo
 	thumb_func_end Task_CallYesOrNoCallback
 
 	thumb_func_start AdjustQuantityAccordingToDPadInput
-AdjustQuantityAccordingToDPadInput: @ 0x08122040
+AdjustQuantityAccordingToDPadInput:
 	push {r4, r5, r6, lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -374,7 +374,7 @@ _0812206E:
 	lsls r0, r4, #0x10
 	b _081220C2
 	.align 2, 0
-_08122074: .4byte 0x03002360
+_08122074: .4byte gMain
 _08122078:
 	cmp r3, #0x80
 	bne _0812208E
@@ -454,7 +454,7 @@ GetLRKeysState: @ 0x081220DC
 	b _08122114
 	.align 2, 0
 _081220FC: .4byte 0x03005AF0
-_08122100: .4byte 0x03002360
+_08122100: .4byte gMain
 _08122104:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -471,7 +471,7 @@ _08122114:
 	thumb_func_end GetLRKeysState
 
 	thumb_func_start GetLRKeysPressedAndHeld
-GetLRKeysPressedAndHeld: @ 0x08122118
+GetLRKeysPressedAndHeld:
 	push {lr}
 	ldr r0, _08122138
 	ldr r0, [r0]
@@ -489,7 +489,7 @@ GetLRKeysPressedAndHeld: @ 0x08122118
 	b _08122150
 	.align 2, 0
 _08122138: .4byte 0x03005AF0
-_0812213C: .4byte 0x03002360
+_0812213C: .4byte gMain
 _08122140:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -506,7 +506,7 @@ _08122150:
 	thumb_func_end GetLRKeysPressedAndHeld
 
 	thumb_func_start IsHoldingItemAllowed
-IsHoldingItemAllowed: @ 0x08122154
+IsHoldingItemAllowed:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -536,7 +536,7 @@ _08122182:
 	thumb_func_end IsHoldingItemAllowed
 
 	thumb_func_start itemid_80BF6D8_mail_related
-itemid_80BF6D8_mail_related: @ 0x08122188
+itemid_80BF6D8_mail_related:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -626,7 +626,7 @@ _08122214:
 	thumb_func_end MenuHelpers_ShouldWaitForLinkRecv
 
 	thumb_func_start SetItemListPerPageCount
-SetItemListPerPageCount: @ 0x08122218
+SetItemListPerPageCount:
 	push {r4, r5, r6, lr}
 	adds r6, r2, #0
 	ldr r2, [sp, #0x10]
@@ -675,7 +675,7 @@ _08122260:
 	thumb_func_end SetItemListPerPageCount
 
 	thumb_func_start SetCursorWithinListBounds
-SetCursorWithinListBounds: @ 0x08122268
+SetCursorWithinListBounds:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -793,7 +793,7 @@ _0812232E:
 	thumb_func_end SetCursorScrollWithinListBounds
 
 	thumb_func_start LoadListMenuArrowsGfx
-LoadListMenuArrowsGfx: @ 0x08122334
+LoadListMenuArrowsGfx:
 	push {lr}
 	ldr r0, _08122348
 	bl LoadCompressedSpriteSheet
@@ -807,7 +807,7 @@ _0812234C: .4byte gMenuHelpersData_0857B0EC
 	thumb_func_end LoadListMenuArrowsGfx
 
 	thumb_func_start CreateSwapLineSprites
-CreateSwapLineSprites: @ 0x08122350
+CreateSwapLineSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -908,7 +908,7 @@ _08122402:
 	thumb_func_end DestroySwapLineSprites
 
 	thumb_func_start SetSwapLineSpritesInvisibility
-SetSwapLineSpritesInvisibility: @ 0x08122408
+SetSwapLineSpritesInvisibility:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x18
@@ -952,7 +952,7 @@ _08122450: .4byte gSprites
 	thumb_func_end SetSwapLineSpritesInvisibility
 
 	thumb_func_start UpdateSwapLineSpritesPos
-UpdateSwapLineSpritesPos: @ 0x08122454
+UpdateSwapLineSpritesPos:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8

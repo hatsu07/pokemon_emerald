@@ -2188,7 +2188,7 @@ _0810017E:
 	thumb_func_end AnimRootFlickerOut
 
 	thumb_func_start AnimIngrainOrb
-AnimIngrainOrb: @ 0x08100184
+AnimIngrainOrb:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #0x2e
@@ -2255,7 +2255,7 @@ _08100204: .4byte gBattleAnimArgs
 	thumb_func_end AnimIngrainOrb
 
 	thumb_func_start InitItemBagData
-InitItemBagData: @ 0x08100208
+InitItemBagData:
 	push {r4, r5, lr}
 	movs r2, #0x20
 	ldrsh r4, [r0, r2]
@@ -2279,7 +2279,7 @@ InitItemBagData: @ 0x08100208
 	thumb_func_end InitItemBagData
 
 	thumb_func_start moveAlongLinearPath
-moveAlongLinearPath: @ 0x08100230
+moveAlongLinearPath:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2395,7 +2395,7 @@ _081002FC:
 	thumb_func_end AnimItemSteal_Step2
 
 	thumb_func_start AnimItemSteal_Step1
-AnimItemSteal_Step1: @ 0x08100304
+AnimItemSteal_Step1:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -2448,7 +2448,7 @@ _08100364: .4byte AnimItemSteal_Step2
 	thumb_func_end AnimItemSteal_Step1
 
 	thumb_func_start AnimPresent
-AnimPresent: @ 0x08100368
+AnimPresent:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r1, #0
@@ -2558,7 +2558,7 @@ _0810043C:
 	thumb_func_end AnimKnockOffOpponentsItem
 
 	thumb_func_start AnimKnockOffItem
-AnimKnockOffItem: @ 0x08100444
+AnimKnockOffItem:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, _08100480
@@ -2658,7 +2658,7 @@ _08100500: .4byte gBattleAnimArgs
 	thumb_func_end AnimPresentHealParticle
 
 	thumb_func_start AnimItemSteal
-AnimItemSteal: @ 0x08100504
+AnimItemSteal:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r1, #0
@@ -2932,7 +2932,7 @@ _08100710: .4byte AnimTrickBagStep2
 	thumb_func_end AnimTrickBagStep1
 
 	thumb_func_start AnimTrickBagStep2
-AnimTrickBagStep2: @ 0x08100714
+AnimTrickBagStep2:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, _08100758
@@ -3068,7 +3068,7 @@ _081007DE:
 	thumb_func_end AnimTrickBagStep3
 
 	thumb_func_start AnimTask_LeafBlade
-AnimTask_LeafBlade: @ 0x08100810
+AnimTask_LeafBlade:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3239,7 +3239,7 @@ _08100974: .4byte AnimTask_LeafBlade_Step
 	thumb_func_end AnimTask_LeafBlade
 
 	thumb_func_start AnimTask_LeafBlade_Step
-AnimTask_LeafBlade_Step: @ 0x08100978
+AnimTask_LeafBlade_Step:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -4104,7 +4104,7 @@ _0810100C:
 	thumb_func_end AnimFlyingParticle_Step
 
 	thumb_func_start AnimTask_CycleMagicalLeafPal
-AnimTask_CycleMagicalLeafPal: @ 0x08101014
+AnimTask_CycleMagicalLeafPal:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -4394,7 +4394,7 @@ _08101242:
 	thumb_func_end AnimWhipHit_WaitEnd
 
 	thumb_func_start AnimSlidingHit
-AnimSlidingHit: @ 0x08101248
+AnimSlidingHit:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08101268
@@ -4511,7 +4511,7 @@ _0810132C: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimFlickeringPunch
 
 	thumb_func_start AnimCuttingSlice
-AnimCuttingSlice: @ 0x08101330
+AnimCuttingSlice:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08101380
@@ -4818,7 +4818,7 @@ _08101584: .4byte WaitAnimForDuration
 	thumb_func_end AnimSliceStep
 
 	thumb_func_start UnusedFlickerAnim
-UnusedFlickerAnim: @ 0x08101588
+UnusedFlickerAnim:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r1, [r5, #0x32]
@@ -5046,7 +5046,7 @@ _08101738:
 	thumb_func_end AnimCirclingMusicNote_Step
 
 	thumb_func_start AnimProtect
-AnimProtect: @ 0x08101740
+AnimProtect:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl IsContest
@@ -5155,7 +5155,7 @@ _08101820: .4byte AnimProtect_Step
 	thumb_func_end AnimProtect
 
 	thumb_func_start AnimProtect_Step
-AnimProtect_Step: @ 0x08101824
+AnimProtect_Step:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x38]
@@ -5337,7 +5337,7 @@ _08101984: .4byte AnimMilkBottle_Step1
 	thumb_func_end AnimMilkBottle
 
 	thumb_func_start AnimMilkBottle_Step1
-AnimMilkBottle_Step1: @ 0x08101988
+AnimMilkBottle_Step1:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -6245,7 +6245,7 @@ _0810206C: .4byte AnimLockOnTarget_Step5
 	thumb_func_end AnimLockOnTarget_Step4
 
 	thumb_func_start AnimLockOnTarget_Step5
-AnimLockOnTarget_Step5: @ 0x08102070
+AnimLockOnTarget_Step5:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0810208C
@@ -6268,7 +6268,7 @@ _08102094: .4byte AnimLockOnTarget_Step6
 	thumb_func_end AnimLockOnTarget_Step5
 
 	thumb_func_start AnimLockOnTarget_Step6
-AnimLockOnTarget_Step6: @ 0x08102098
+AnimLockOnTarget_Step6:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x2e
@@ -6402,7 +6402,7 @@ _0810218C: .4byte AnimLockOnTarget
 	thumb_func_end AnimLockOnMoveTarget
 
 	thumb_func_start AnimBowMon
-AnimBowMon: @ 0x08102190
+AnimBowMon:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r3, #0
@@ -6495,7 +6495,7 @@ _08102234: .4byte TranslateMonSpriteLinear
 	thumb_func_end AnimBowMon_Step1
 
 	thumb_func_start AnimBowMon_Step1_Callback
-AnimBowMon_Step1_Callback: @ 0x08102238
+AnimBowMon_Step1_Callback:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x2e
@@ -6605,7 +6605,7 @@ _08102310: .4byte TranslateMonSpriteLinear
 	thumb_func_end AnimBowMon_Step2
 
 	thumb_func_start AnimBowMon_Step3
-AnimBowMon_Step3: @ 0x08102314
+AnimBowMon_Step3:
 	push {lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #0x2e]
@@ -6627,7 +6627,7 @@ _08102334: .4byte AnimBowMon_Step3_Callback
 	thumb_func_end AnimBowMon_Step3
 
 	thumb_func_start AnimBowMon_Step3_Callback
-AnimBowMon_Step3_Callback: @ 0x08102338
+AnimBowMon_Step3_Callback:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -7211,7 +7211,7 @@ _08102788:
 	thumb_func_end AnimTask_SkullBashPositionReset
 
 	thumb_func_start AnimSlashSlice
-AnimSlashSlice: @ 0x08102790
+AnimSlashSlice:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _081027A4
@@ -7295,7 +7295,7 @@ _0810283C: .4byte RunStoredCallbackWhenAnimEnds
 	thumb_func_end AnimFalseSwipeSlice
 
 	thumb_func_start AnimFalseSwipePositionedSlice
-AnimFalseSwipePositionedSlice: @ 0x08102840
+AnimFalseSwipePositionedSlice:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, _08102884
@@ -7335,7 +7335,7 @@ _08102890: .4byte AnimFalseSwipeSlice_Step3
 	thumb_func_end AnimFalseSwipePositionedSlice
 
 	thumb_func_start AnimFalseSwipeSlice_Step1
-AnimFalseSwipeSlice_Step1: @ 0x08102894
+AnimFalseSwipeSlice_Step1:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -7420,7 +7420,7 @@ _08102924:
 	thumb_func_end AnimFalseSwipeSlice_Step3
 
 	thumb_func_start AnimEndureEnergy
-AnimEndureEnergy: @ 0x08102928
+AnimEndureEnergy:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _0810293C
@@ -8405,7 +8405,7 @@ _08103090: .4byte gPaletteFade
 	thumb_func_end AnimTask_MoonlightEndFade_Step
 
 	thumb_func_start AnimHornHit
-AnimHornHit: @ 0x08103094
+AnimHornHit:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _08103118
@@ -8589,7 +8589,7 @@ _08103200:
 	thumb_func_end AnimHornHit_Step
 
 	thumb_func_start AnimTask_DoubleTeam
-AnimTask_DoubleTeam: @ 0x08103204
+AnimTask_DoubleTeam:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8735,7 +8735,7 @@ _08103322:
 	thumb_func_end AnimTask_DoubleTeam
 
 	thumb_func_start AnimTask_DoubleTeam_Step
-AnimTask_DoubleTeam_Step: @ 0x08103330
+AnimTask_DoubleTeam_Step:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -8873,7 +8873,7 @@ _08103434: .4byte RunStoredCallbackWhenAnimEnds
 	thumb_func_end AnimSuperFang
 
 	thumb_func_start AnimTask_MusicNotesRainbowBlend
-AnimTask_MusicNotesRainbowBlend: @ 0x08103438
+AnimTask_MusicNotesRainbowBlend:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8997,7 +8997,7 @@ _08103520: .4byte gMusicNotePaletteVariants
 	thumb_func_end AnimTask_MusicNotesClearRainbowBlend
 
 	thumb_func_start AnimWavyMusicNotes
-AnimWavyMusicNotes: @ 0x08103524
+AnimWavyMusicNotes:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -9133,7 +9133,7 @@ _08103612:
 	thumb_func_end AnimWavyMusicNotes_CalcVelocity
 
 	thumb_func_start AnimWavyMusicNotes_Step
-AnimWavyMusicNotes_Step: @ 0x08103634
+AnimWavyMusicNotes_Step:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -9241,7 +9241,7 @@ _081036FC: .4byte gMusicNotePaletteVariants
 	thumb_func_end AnimWavyMusicNotes_Step
 
 	thumb_func_start AnimFlyingMusicNotes
-AnimFlyingMusicNotes: @ 0x08103700
+AnimFlyingMusicNotes:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r7, _08103784
@@ -9310,7 +9310,7 @@ _0810378C: .4byte AnimFlyingMusicNotes_Step
 	thumb_func_end AnimFlyingMusicNotes
 
 	thumb_func_start AnimFlyingMusicNotes_Step
-AnimFlyingMusicNotes_Step: @ 0x08103790
+AnimFlyingMusicNotes_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x3a]
@@ -9373,7 +9373,7 @@ _08103802:
 	thumb_func_end AnimFlyingMusicNotes_Step
 
 	thumb_func_start AnimBellyDrumHand
-AnimBellyDrumHand: @ 0x08103808
+AnimBellyDrumHand:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _08103828
@@ -9428,7 +9428,7 @@ _08103874: .4byte DestroyAnimSprite
 	thumb_func_end AnimBellyDrumHand
 
 	thumb_func_start AnimSlowFlyingMusicNotes
-AnimSlowFlyingMusicNotes: @ 0x08103878
+AnimSlowFlyingMusicNotes:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -9495,7 +9495,7 @@ _081038FC: .4byte AnimSlowFlyingMusicNotes_Step
 	thumb_func_end AnimSlowFlyingMusicNotes
 
 	thumb_func_start AnimSlowFlyingMusicNotes_Step
-AnimSlowFlyingMusicNotes_Step: @ 0x08103900
+AnimSlowFlyingMusicNotes_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimTranslateLinear

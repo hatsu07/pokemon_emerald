@@ -101,7 +101,7 @@ ResetGpuRegsAndBgs: @ 0x080C49CC
 	bx r0
 	.align 2, 0
 _080C4AB8: .4byte 0x0100C000
-_080C4ABC: .4byte 0x05000100
+_080C4ABC: .4byte PLTT + 0x100
 	thumb_func_end ResetGpuRegsAndBgs
 
 	thumb_func_start ShowFrontierPass
@@ -1287,7 +1287,7 @@ _080C5406:
 	bne _080C54C6
 	b _080C545A
 	.align 2, 0
-_080C5438: .4byte 0x03002360
+_080C5438: .4byte gMain
 _080C543C: .4byte sPassGfx
 _080C5440: .4byte sPassData
 _080C5444:
@@ -1315,7 +1315,7 @@ _080C545A:
 	b _080C54C6
 	.align 2, 0
 _080C547C: .4byte CB2_HideFrontierPass
-_080C5480: .4byte 0x03002360
+_080C5480: .4byte gMain
 _080C5484:
 	ldr r0, _080C54CC
 	ldr r0, [r0]
@@ -2833,7 +2833,7 @@ _080C60D0: .4byte .LTask_HandleFrontierMap_JumpTable
 	movs r0, #4
 	b _080C61CA
 	.align 2, 0
-_080C610C: .4byte 0x03002360
+_080C610C: .4byte gMain
 _080C6110:
 	movs r0, #0x80
 	ands r0, r1

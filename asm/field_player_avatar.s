@@ -4406,7 +4406,7 @@ _0808C3BA:
 	b _0808C41A
 	.align 2, 0
 _0808C3C0: .4byte gFieldPlayerAvatarData_0846F9C8
-_0808C3C4: .4byte 0x03002360
+_0808C3C4: .4byte gMain
 _0808C3C8:
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
@@ -4623,7 +4623,7 @@ _0808C55E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0808C568: .4byte 0x03002360
+_0808C568: .4byte gMain
 	thumb_func_end Fishing8
 
 	thumb_func_start Fishing9

@@ -99,14 +99,14 @@ _08290FE6:
 	.align 2, 0
 _08291060: .4byte IntrSIO32
 _08291064: .4byte sRfuStwiStatus
-_08291068: .4byte 0x04000134
+_08291068: .4byte REG_RCNT
 _0829106C: .4byte 0x00005003
-_08291070: .4byte 0x04000208
-_08291074: .4byte 0x04000200
+_08291070: .4byte REG_IME
+_08291074: .4byte REG_IE
 	thumb_func_end STWI_init_all
 
 	thumb_func_start STWI_init_timer
-STWI_init_timer: @ 0x08291078
+STWI_init_timer:
 	push {r4, r5, lr}
 	ldr r2, _082910A4
 	str r2, [r0]
@@ -132,8 +132,8 @@ STWI_init_timer: @ 0x08291078
 	.align 2, 0
 _082910A4: .4byte STWI_intr_timer
 _082910A8: .4byte sRfuStwiStatus
-_082910AC: .4byte 0x04000208
-_082910B0: .4byte 0x04000200
+_082910AC: .4byte REG_IME
+_082910B0: .4byte REG_IE
 	thumb_func_end STWI_init_timer
 
 	thumb_func_start AgbRFU_SoftReset
@@ -217,17 +217,17 @@ _082910F4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0829114C: .4byte 0x04000134
+_0829114C: .4byte REG_RCNT
 _08291150: .4byte 0x000080A0
 _08291154: .4byte sRfuStwiStatus
-_08291158: .4byte 0x04000100
-_0829115C: .4byte 0x04000102
+_08291158: .4byte REG_TM0CNT
+_0829115C: .4byte REG_TM0CNT_H
 _08291160: .4byte 0x000080A2
 _08291164: .4byte 0x00005003
 	thumb_func_end AgbRFU_SoftReset
 
 	thumb_func_start STWI_set_MS_mode
-STWI_set_MS_mode: @ 0x08291168
+STWI_set_MS_mode:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r1, _08291178
@@ -326,7 +326,7 @@ _082911FC: .4byte sRfuStwiStatus
 	thumb_func_end STWI_set_Callback_M
 
 	thumb_func_start STWI_set_Callback_S
-STWI_set_Callback_S: @ 0x08291200
+STWI_set_Callback_S:
 	ldr r1, _08291208
 	ldr r1, [r1]
 	str r0, [r1, #0x1c]
@@ -346,7 +346,7 @@ _08291214: .4byte sRfuStwiStatus
 	thumb_func_end STWI_set_Callback_ID
 
 	thumb_func_start STWI_poll_CommandEnd
-STWI_poll_CommandEnd: @ 0x08291218
+STWI_poll_CommandEnd:
 	push {lr}
 	ldr r0, _0829123C
 	ldr r1, [r0]
@@ -371,7 +371,7 @@ _0829123C: .4byte sRfuStwiStatus
 	thumb_func_end STWI_poll_CommandEnd
 
 	thumb_func_start STWI_send_ResetREQ
-STWI_send_ResetREQ: @ 0x08291240
+STWI_send_ResetREQ:
 	push {lr}
 	movs r0, #0x10
 	bl STWI_init
@@ -391,7 +391,7 @@ _08291260: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_ResetREQ
 
 	thumb_func_start STWI_send_LinkStatusREQ
-STWI_send_LinkStatusREQ: @ 0x08291264
+STWI_send_LinkStatusREQ:
 	push {lr}
 	movs r0, #0x11
 	bl STWI_init
@@ -411,7 +411,7 @@ _08291284: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_LinkStatusREQ
 
 	thumb_func_start STWI_send_VersionStatusREQ
-STWI_send_VersionStatusREQ: @ 0x08291288
+STWI_send_VersionStatusREQ:
 	push {lr}
 	movs r0, #0x12
 	bl STWI_init
@@ -491,7 +491,7 @@ _08291314: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_ConfigStatusREQ
 
 	thumb_func_start STWI_send_GameConfigREQ
-STWI_send_GameConfigREQ: @ 0x08291318
+STWI_send_GameConfigREQ:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -539,7 +539,7 @@ _0829136C: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_GameConfigREQ
 
 	thumb_func_start STWI_send_SystemConfigREQ
-STWI_send_SystemConfigREQ: @ 0x08291370
+STWI_send_SystemConfigREQ:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -654,7 +654,7 @@ _0829143C: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_SP_StartREQ
 
 	thumb_func_start STWI_send_SP_PollingREQ
-STWI_send_SP_PollingREQ: @ 0x08291440
+STWI_send_SP_PollingREQ:
 	push {lr}
 	movs r0, #0x1d
 	bl STWI_init
@@ -674,7 +674,7 @@ _08291460: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_SP_PollingREQ
 
 	thumb_func_start STWI_send_SP_EndREQ
-STWI_send_SP_EndREQ: @ 0x08291464
+STWI_send_SP_EndREQ:
 	push {lr}
 	movs r0, #0x1e
 	bl STWI_init
@@ -694,7 +694,7 @@ _08291484: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_SP_EndREQ
 
 	thumb_func_start STWI_send_CP_StartREQ
-STWI_send_CP_StartREQ: @ 0x08291488
+STWI_send_CP_StartREQ:
 	push {r4, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -760,7 +760,7 @@ _082914FC: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_CP_EndREQ
 
 	thumb_func_start STWI_send_DataTxREQ
-STWI_send_DataTxREQ: @ 0x08291500
+STWI_send_DataTxREQ:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r4, r1, #0x18
@@ -799,7 +799,7 @@ _08291544: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_DataTxREQ
 
 	thumb_func_start STWI_send_DataTxAndChangeREQ
-STWI_send_DataTxAndChangeREQ: @ 0x08291548
+STWI_send_DataTxAndChangeREQ:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r4, r1, #0x18
@@ -838,7 +838,7 @@ _0829158C: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_DataTxAndChangeREQ
 
 	thumb_func_start STWI_send_DataRxREQ
-STWI_send_DataRxREQ: @ 0x08291590
+STWI_send_DataRxREQ:
 	push {lr}
 	movs r0, #0x26
 	bl STWI_init
@@ -922,7 +922,7 @@ _08291624: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_DataReadyAndChangeREQ
 
 	thumb_func_start STWI_send_DisconnectedAndChangeREQ
-STWI_send_DisconnectedAndChangeREQ: @ 0x08291628
+STWI_send_DisconnectedAndChangeREQ:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -957,7 +957,7 @@ _08291664: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_DisconnectedAndChangeREQ
 
 	thumb_func_start STWI_send_ResumeRetransmitAndChangeREQ
-STWI_send_ResumeRetransmitAndChangeREQ: @ 0x08291668
+STWI_send_ResumeRetransmitAndChangeREQ:
 	push {lr}
 	movs r0, #0x37
 	bl STWI_init
@@ -1066,7 +1066,7 @@ _0829172C: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_CPR_StartREQ
 
 	thumb_func_start STWI_send_CPR_PollingREQ
-STWI_send_CPR_PollingREQ: @ 0x08291730
+STWI_send_CPR_PollingREQ:
 	push {lr}
 	movs r0, #0x33
 	bl STWI_init
@@ -1086,7 +1086,7 @@ _08291750: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_CPR_PollingREQ
 
 	thumb_func_start STWI_send_CPR_EndREQ
-STWI_send_CPR_EndREQ: @ 0x08291754
+STWI_send_CPR_EndREQ:
 	push {lr}
 	movs r0, #0x34
 	bl STWI_init
@@ -1106,7 +1106,7 @@ _08291774: .4byte sRfuStwiStatus
 	thumb_func_end STWI_send_CPR_EndREQ
 
 	thumb_func_start STWI_send_StopModeREQ
-STWI_send_StopModeREQ: @ 0x08291778
+STWI_send_StopModeREQ:
 	push {lr}
 	movs r0, #0x3d
 	bl STWI_init
@@ -1178,7 +1178,7 @@ _082917F8:
 	thumb_func_end STWI_intr_timer
 
 	thumb_func_start STWI_set_timer
-STWI_set_timer: @ 0x08291800
+STWI_set_timer:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -1204,8 +1204,8 @@ STWI_set_timer: @ 0x08291800
 	b _08291884
 	.align 2, 0
 _08291830: .4byte sRfuStwiStatus
-_08291834: .4byte 0x04000100
-_08291838: .4byte 0x04000208
+_08291834: .4byte REG_TM0CNT
+_08291838: .4byte REG_IME
 _0829183C:
 	cmp r5, #0x64
 	beq _08291868
@@ -1264,8 +1264,8 @@ _08291884:
 	bx r0
 	.align 2, 0
 _082918A0: .4byte 0x0000F7AD
-_082918A4: .4byte 0x04000202
-_082918A8: .4byte 0x04000208
+_082918A4: .4byte REG_IF
+_082918A8: .4byte REG_IME
 	thumb_func_end STWI_set_timer
 
 	thumb_func_start STWI_stop_timer
@@ -1288,8 +1288,8 @@ STWI_stop_timer: @ 0x082918AC
 	bx lr
 	.align 2, 0
 _082918CC: .4byte sRfuStwiStatus
-_082918D0: .4byte 0x04000100
-_082918D4: .4byte 0x04000102
+_082918D0: .4byte REG_TM0CNT
+_082918D4: .4byte REG_TM0CNT_H
 	thumb_func_end STWI_stop_timer
 
 	thumb_func_start STWI_init
@@ -1315,7 +1315,7 @@ STWI_init: @ 0x082918D8
 	bl _call_via_r2
 	b _08291956
 	.align 2, 0
-_08291904: .4byte 0x04000208
+_08291904: .4byte REG_IME
 _08291908: .4byte sRfuStwiStatus
 _0829190C:
 	ldr r4, _08291938
@@ -1399,7 +1399,7 @@ _082919A2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_082919A8: .4byte 0x04000134
+_082919A8: .4byte REG_RCNT
 _082919AC: .4byte 0x00005003
 	thumb_func_end STWI_init
 
@@ -1452,10 +1452,10 @@ STWI_start_Command: @ 0x082919B0
 	.align 2, 0
 _08291A08: .4byte sRfuStwiStatus
 _08291A0C: .4byte 0x99660000
-_08291A10: .4byte 0x04000120
-_08291A14: .4byte 0x04000208
-_08291A18: .4byte 0x04000200
-_08291A1C: .4byte 0x04000128
+_08291A10: .4byte REG_SIODATA32
+_08291A14: .4byte REG_IME
+_08291A18: .4byte REG_IE
+_08291A1C: .4byte REG_SIOCNT
 _08291A20: .4byte 0x00005083
 	thumb_func_end STWI_start_Command
 
@@ -1555,6 +1555,6 @@ STWI_reset_ClockCounter: @ 0x08291AA4
 	bx lr
 	.align 2, 0
 _08291AD0: .4byte sRfuStwiStatus
-_08291AD4: .4byte 0x04000120
+_08291AD4: .4byte REG_SIODATA32
 _08291AD8: .4byte 0x00005003
 	thumb_func_end STWI_reset_ClockCounter

@@ -2015,7 +2015,7 @@ _0816BBF0: .4byte gPlayerPCItemPageInfo
 _0816BBF4: .4byte sItemStorageMenu
 _0816BBF8: .4byte 0x03005AEC
 _0816BBFC: .4byte gText_Exit
-_0816BC00: .4byte 0x03006050
+_0816BC00: .4byte sSaveAndFrontendWork24
 _0816BC04: .4byte gPlayerPcData_085C0C28
 	thumb_func_end ItemStorage_RefreshListMenu
 
@@ -2570,7 +2570,7 @@ _0816C050: .4byte sItemStorageMenu
 _0816C054: .4byte 0x00000663
 _0816C058: .4byte sText_TossItem
 _0816C05C: .4byte 0x00000662
-_0816C060: .4byte 0x03006050
+_0816C060: .4byte sSaveAndFrontendWork24
 _0816C064: .4byte gPlayerPCItemPageInfo
 _0816C068: .4byte 0x03005B60
 _0816C06C: .4byte ItemStorage_ProcessInput
@@ -2729,7 +2729,7 @@ ItemStorage_ProcessInput: @ 0x0816C154
 	b _0816C1E6
 	.align 2, 0
 _0816C198: .4byte 0x03005B68
-_0816C19C: .4byte 0x03002360
+_0816C19C: .4byte gMain
 _0816C1A0: .4byte gPlayerPCItemPageInfo + 2
 _0816C1A4:
 	ldrb r0, [r4, #0xa]
@@ -2924,7 +2924,7 @@ ItemStorage_ProcessItemSwapInput: @ 0x0816C314
 	b _0816C396
 	.align 2, 0
 _0816C33C: .4byte 0x03005B68
-_0816C340: .4byte 0x03002360
+_0816C340: .4byte gMain
 _0816C344: .4byte gPlayerPCItemPageInfo + 2
 _0816C348:
 	ldrb r0, [r4, #0xa]
@@ -3088,7 +3088,7 @@ _0816C48C: .4byte gPlayerPCItemPageInfo
 _0816C490: .4byte sItemStorageMenu
 _0816C494: .4byte 0x00000666
 _0816C498: .4byte 0x03005AEC
-_0816C49C: .4byte 0x03006050
+_0816C49C: .4byte sSaveAndFrontendWork24
 _0816C4A0: .4byte 0x03005B60
 _0816C4A4: .4byte ItemStorage_ProcessInput
 	thumb_func_end ItemStorage_DoItemSwap
@@ -3346,7 +3346,7 @@ _0816C69C:
 	bl ItemStorage_DoItemWithdraw
 	b _0816C6FE
 	.align 2, 0
-_0816C6C4: .4byte 0x03002360
+_0816C6C4: .4byte gMain
 _0816C6C8:
 	adds r0, r4, #0
 	bl ItemStorage_DoItemToss
@@ -3664,9 +3664,9 @@ _0816C96E:
 	bx r0
 	.align 2, 0
 _0816C974: .4byte 0x03005B68
-_0816C978: .4byte 0x03002360
+_0816C978: .4byte gMain
 _0816C97C: .4byte gPlayerPCItemPageInfo
-_0816C980: .4byte 0x03006050
+_0816C980: .4byte sSaveAndFrontendWork24
 	thumb_func_end ItemStorage_HandleRemoveItem
 
 	thumb_func_start ItemStorage_WaitPressHandleResumeProcessInput
@@ -3701,7 +3701,7 @@ _0816C9BC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816C9C4: .4byte 0x03002360
+_0816C9C4: .4byte gMain
 _0816C9C8: .4byte 0x03005AEC
 _0816C9CC: .4byte gPlayerPCItemPageInfo
 	thumb_func_end ItemStorage_WaitPressHandleResumeProcessInput

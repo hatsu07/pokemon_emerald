@@ -715,7 +715,7 @@ CB2_QuizLadyQuestion: @ 0x0811B034
 	beq _0811B05E
 	b _0811B090
 	.align 2, 0
-_0811B050: .4byte 0x03002360
+_0811B050: .4byte gMain
 _0811B054:
 	movs r0, #1
 	movs r1, #0
@@ -754,7 +754,7 @@ _0811B09E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0811B0A4: .4byte 0x03002360
+_0811B0A4: .4byte gMain
 	thumb_func_end CB2_QuizLadyQuestion
 
 	thumb_func_start QuizLadyShowQuizQuestion
@@ -1166,7 +1166,7 @@ HandleEasyChatInput_Phrase: @ 0x0811B384
 	movs r0, #9
 	b _0811B4CE
 	.align 2, 0
-_0811B3B0: .4byte 0x03002360
+_0811B3B0: .4byte gMain
 _0811B3B4: .4byte sEasyChatScreen
 _0811B3B8:
 	movs r0, #0x20
@@ -1343,7 +1343,7 @@ HandleEasyChatInput_MainScreenButtons: @ 0x0811B4D4
 	beq _0811B536
 	b _0811B51C
 	.align 2, 0
-_0811B4F4: .4byte 0x03002360
+_0811B4F4: .4byte gMain
 _0811B4F8: .4byte sEasyChatScreen
 _0811B4FC:
 	movs r0, #0x20
@@ -1512,7 +1512,7 @@ HandleEasyChatInput_Keyboard: @ 0x0811B614
 	bl ExitKeyboardToMainScreen
 	b _0811B6C6
 	.align 2, 0
-_0811B62C: .4byte 0x03002360
+_0811B62C: .4byte gMain
 _0811B630:
 	movs r0, #1
 	ands r0, r2
@@ -1619,7 +1619,7 @@ HandleEasyChatInput_WordSelect: @ 0x0811B6D0
 	movs r0, #0xe
 	b _0811B756
 	.align 2, 0
-_0811B6EC: .4byte 0x03002360
+_0811B6EC: .4byte gMain
 _0811B6F0: .4byte sEasyChatScreen
 _0811B6F4:
 	movs r0, #1
@@ -1839,7 +1839,7 @@ HandleEasyChatInput_QuizQuestion: @ 0x0811B85C
 	movs r0, #0x1a
 	b _0811B888
 	.align 2, 0
-_0811B870: .4byte 0x03002360
+_0811B870: .4byte gMain
 _0811B874:
 	movs r0, #2
 	ands r0, r1
@@ -1868,7 +1868,7 @@ HandleEasyChatInput_WaitForMsg: @ 0x0811B88C
 	movs r0, #0
 	b _0811B8B0
 	.align 2, 0
-_0811B8A0: .4byte 0x03002360
+_0811B8A0: .4byte gMain
 _0811B8A4:
 	bl GetEasyChatBackupState
 	ldr r1, _0811B8B4

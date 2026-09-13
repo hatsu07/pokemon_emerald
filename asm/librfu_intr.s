@@ -33,7 +33,7 @@ _08291B30:
 	ldmdb fp, {fp, sp, lr}
 	bx lr
 	.align 2, 0
-_08291B3C: .4byte 0x03007608
+_08291B3C: .4byte sRfuStwiStatus
 	arm_func_end IntrSIO32
 
 	arm_func_start sio32intr_clock_master
@@ -207,7 +207,7 @@ _08291D88:
 	bl Callback_Dummy_M
 	b _08291DC8
 	.align 2, 0
-_08291DB4: .4byte 0x03007608
+_08291DB4: .4byte sRfuStwiStatus
 _08291DB8:
 	add r3, r5, #3
 	strh r3, [r4]
@@ -473,7 +473,7 @@ _0829216C:
 	bhi _0829216C
 	b _082921A8
 	.align 2, 0
-_0829217C: .4byte 0x03007608
+_0829217C: .4byte sRfuStwiStatus
 _08292180: .4byte 0x996601EE
 _08292184:
 	mov r2, #0xff00
@@ -533,11 +533,11 @@ _0829222C:
 	ldmdb fp, {fp, sp, lr}
 	bx lr
 	.align 2, 0
-_08292240: .4byte 0x03007608
+_08292240: .4byte sRfuStwiStatus
 	arm_func_end handshake_wait
 
 	arm_func_start STWI_set_timer_in_RAM
-STWI_set_timer_in_RAM: @ 0x08292244
+STWI_set_timer_in_RAM:
 	mov ip, sp
 	push {r4, r5, fp, ip, lr, pc}
 	mov r1, #0x208
@@ -589,7 +589,7 @@ _082922E4:
 	mov r3, #3
 	b _08292314
 	.align 2, 0
-_082922FC: .4byte 0x03007608
+_082922FC: .4byte sRfuStwiStatus
 _08292300:
 	mvn r3, #0x850
 	sub r3, r3, #2
@@ -617,7 +617,7 @@ _08292318:
 arm_func_end STWI_set_timer_in_RAM
 
 	arm_func_start STWI_stop_timer_in_RAM
-STWI_stop_timer_in_RAM: @ 0x08292354
+STWI_stop_timer_in_RAM:
 	mov ip, sp
 	push {fp, ip, lr, pc}
 	mov r1, #0x100
@@ -638,7 +638,7 @@ STWI_stop_timer_in_RAM: @ 0x08292354
 	ldmdb fp, {fp, sp, lr}
 	bx lr
 	.align 2, 0
-_082923A0: .4byte 0x03007608
+_082923A0: .4byte sRfuStwiStatus
 	arm_func_end STWI_stop_timer_in_RAM
 	arm_func_start STWI_init_slave
 STWI_init_slave: @ 0x082923A4
@@ -677,21 +677,21 @@ STWI_init_slave: @ 0x082923A4
 	ldmdb fp, {fp, sp, lr}
 	bx lr
 	.align 2, 0
-_0829242C: .4byte 0x03007608
+_0829242C: .4byte sRfuStwiStatus
 	arm_func_end STWI_init_slave
 
 	arm_func_start Callback_Dummy_M
-Callback_Dummy_M: @ 0x08292430
+Callback_Dummy_M:
 	bx r2
 	arm_func_end Callback_Dummy_M
 
 	arm_func_start Callback_Dummy_S
-Callback_Dummy_S: @ 0x08292434
+Callback_Dummy_S:
 	bx r1
 	arm_func_end Callback_Dummy_S
 
 	arm_func_start Callback_Dummy_ID
-Callback_Dummy_ID: @ 0x08292438
+Callback_Dummy_ID:
 	bx r0
 	arm_func_end Callback_Dummy_ID
 

@@ -5,7 +5,7 @@
 
 
 	thumb_func_start ConfettiUtil_SetData
-ConfettiUtil_SetData: @ 0x08152450
+ConfettiUtil_SetData:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18

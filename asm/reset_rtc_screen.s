@@ -695,7 +695,7 @@ Task_ResetRtc_1: @ 0x0809E6C0
 	.align 2, 0
 _0809E704: .4byte 0x03005B68
 _0809E708: .4byte gResetRtcCursorStateInfoBase
-_0809E70C: .4byte 0x03002360
+_0809E70C: .4byte gMain
 _0809E710: .4byte Task_ResetRtc_2
 _0809E714:
 	movs r0, #0x10
@@ -1130,7 +1130,7 @@ _0809EAA8: .4byte 0x03005A50
 _0809EAAC: .4byte gText_PreviousTime
 _0809EAB0: .4byte 0x03005AF0
 _0809EAB4: .4byte gResetRtcScreenData_085CBECB
-_0809EAB8: .4byte 0x03002360
+_0809EAB8: .4byte gMain
 _0809EABC:
 	movs r0, #1
 	ands r0, r1
@@ -1387,7 +1387,7 @@ _0809ECDC:
 	bx r0
 	.align 2, 0
 _0809ECE4: .4byte gText_SaveFailed
-_0809ECE8: .4byte 0x03002360
+_0809ECE8: .4byte gMain
 _0809ECEC: .4byte 0x0000FFFF
 _0809ECF0: .4byte gPaletteFade
 	thumb_func_end Task_ResetRtcScreen

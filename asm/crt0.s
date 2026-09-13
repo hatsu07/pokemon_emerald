@@ -11,7 +11,7 @@
 @ ---------------------------------------------------------------------------
 
 	arm_func_start _start
-_start: @ 0x08000000
+_start:
 	b Init
 
 @ 0x08000004 - 0x0800009F
@@ -152,7 +152,7 @@ gRomHeaderReserved:
 .set CRT0_SYSTEM_STACK_TOP,              IWRAM_END - 0x1C0
 .set CRT0_IRQ_STACK_TOP,                 IWRAM_END - 0x60
 .set CRT0_INTR_TABLE,                    0x030027B0
-.set CRT0_STWI_STATUS_PTR,               0x03007608
+.set CRT0_STWI_STATUS_PTR,               sRfuStwiStatus
 .set CRT0_INTR_TABLE_ENTRY_SIZE,         4
 .set CRT0_STWI_INTR_INDEX_OFFSET,        0xA
 .set CRT0_NESTED_INTR_ALWAYS_FLAGS,      INTR_FLAG_SERIAL | INTR_FLAG_TIMER3 | INTR_FLAG_VCOUNT | INTR_FLAG_HBLANK
@@ -173,7 +173,7 @@ Init:
 	arm_func_end _start
 
 	arm_func_start Init_Return
-Init_Return: @ 0x08000234
+Init_Return:
 	b Init
 	.align 2, 0
 .LSystemStackTop: .4byte CRT0_SYSTEM_STACK_TOP
@@ -185,7 +185,7 @@ Init_Return: @ 0x08000234
 	arm_func_end Init_Return
 
 	arm_func_start IntrMain
-IntrMain: @ 0x08000248
+IntrMain:
 	mov r3, #REG_BASE
 	add r3, r3, #OFFSET_REG_IE
 
@@ -290,7 +290,7 @@ IntrMain_FoundIntr:
 	arm_func_end IntrMain
 
 	arm_func_start IntrMain_Return
-IntrMain_Return: @ 0x08000374
+IntrMain_Return:
 	ldm sp!, {lr}
 
 	@ Return to IRQ mode with IRQs disabled before restoring IRQ-bank state.

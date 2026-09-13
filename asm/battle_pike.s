@@ -33,7 +33,7 @@ SetRoomType: @ 0x081A6DF4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A6E04: .4byte 0x03001288
+_081A6E04: .4byte sBattlePikeWork1
 	thumb_func_end SetRoomType
 
 	thumb_func_start SetupRoomEventObjects
@@ -53,7 +53,7 @@ SetupRoomEventObjects: @ 0x081A6E08
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081A6E24: .4byte 0x03001288
+_081A6E24: .4byte sBattlePikeWork1
 _081A6E28: .4byte .LSetupRoomEventObjects_JumpTable
 .LSetupRoomEventObjects_JumpTable: @ jump table
 	.4byte .LSetupRoomEventObjects_Case0 @ case 0
@@ -89,7 +89,7 @@ _081A6E28: .4byte .LSetupRoomEventObjects_JumpTable
 	movs r7, #0xe2
 	b _081A6E98
 	.align 2, 0
-_081A6E78: .4byte 0x03001289
+_081A6E78: .4byte sBattlePikeWork2
 .LSetupRoomEventObjects_Case4:
 	movs r5, #0x30
 	b _081A6E9A
@@ -472,7 +472,7 @@ GetRoomType: @ 0x081A716C
 	bx lr
 	.align 2, 0
 _081A7178: .4byte gSpecialVar_Result
-_081A717C: .4byte 0x03001288
+_081A717C: .4byte sBattlePikeWork1
 	thumb_func_end GetRoomType
 
 	thumb_func_start SetInWildMonRoom
@@ -608,7 +608,7 @@ GetRoomInflictedStatusMon: @ 0x081A724C
 	bx lr
 	.align 2, 0
 _081A7258: .4byte gSpecialVar_Result
-_081A725C: .4byte 0x03001289
+_081A725C: .4byte sBattlePikeWork2
 	thumb_func_end GetRoomInflictedStatusMon
 
 	thumb_func_start HealOneOrTwoMons
@@ -653,7 +653,7 @@ BufferNPCMessage: @ 0x081A7288
 _081A72A8: .4byte 0x03005AF0
 _081A72AC: .4byte 0x00000CB2
 _081A72B0: .4byte sNPCTable
-_081A72B4: .4byte 0x03001290
+_081A72B4: .4byte sBattlePikeWork5
 _081A72B8:
 	cmp r0, #0xa
 	bhi _081A72D4
@@ -666,7 +666,7 @@ _081A72B8:
 	b _081A72E0
 	.align 2, 0
 _081A72CC: .4byte sNPCTable
-_081A72D0: .4byte 0x03001290
+_081A72D0: .4byte sBattlePikeWork5
 _081A72D4:
 	ldr r1, _081A72F4
 	ldr r0, _081A72F8
@@ -685,7 +685,7 @@ _081A72E0:
 	bx r0
 	.align 2, 0
 _081A72F4: .4byte sNPCTable
-_081A72F8: .4byte 0x03001290
+_081A72F8: .4byte sBattlePikeWork5
 _081A72FC: .4byte sNPCSpeeches
 	thumb_func_end BufferNPCMessage
 
@@ -1111,7 +1111,7 @@ _081A7618:
 	movs r0, #1
 	b _081A7654
 	.align 2, 0
-_081A7620: .4byte 0x03001289
+_081A7620: .4byte sBattlePikeWork2
 _081A7624:
 	bl Random
 	lsls r0, r0, #0x10
@@ -1124,13 +1124,13 @@ _081A7624:
 	strb r2, [r0]
 	b _081A7656
 	.align 2, 0
-_081A763C: .4byte 0x03001289
+_081A763C: .4byte sBattlePikeWork2
 _081A7640:
 	ldr r0, _081A7648
 	strb r1, [r0]
 	b _081A7656
 	.align 2, 0
-_081A7648: .4byte 0x03001289
+_081A7648: .4byte sBattlePikeWork2
 _081A764C:
 	movs r0, #0
 	b _081A76D6
@@ -1210,7 +1210,7 @@ _081A76D6:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A76E8: .4byte 0x03001289
+_081A76E8: .4byte sBattlePikeWork2
 _081A76EC: .4byte gPlayerParty
 _081A76F0: .4byte 0x0300128C
 	thumb_func_end TryInflictRandomStatus
@@ -1492,7 +1492,7 @@ GetNPCRoomGraphicsId: @ 0x081A78D8
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081A78FC: .4byte 0x03001290
+_081A78FC: .4byte sBattlePikeWork5
 _081A7900: .4byte sNPCTable
 	thumb_func_end GetNPCRoomGraphicsId
 

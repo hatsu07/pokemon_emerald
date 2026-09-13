@@ -4,16 +4,16 @@
 .syntax unified
 
 	thumb_func_start SetFontsPointer
-SetFontsPointer: @ 0x08004474
+SetFontsPointer:
 	ldr r1, _0800447C
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_0800447C: .4byte 0x03003020
+_0800447C: .4byte sTextWork5
 	thumb_func_end SetFontsPointer
 
 	thumb_func_start DeactivateAllTextPrinters
-DeactivateAllTextPrinters: @ 0x08004480
+DeactivateAllTextPrinters:
 	push {lr}
 	ldr r1, _08004498
 	movs r2, #0
@@ -117,11 +117,11 @@ AddTextPrinterParameterized: @ 0x0800449C
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08004544: .4byte 0x03003020
+_08004544: .4byte sTextWork5
 	thumb_func_end AddTextPrinterParameterized
 
 	thumb_func_start AddTextPrinter
-AddTextPrinter: @ 0x08004548
+AddTextPrinter:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	mov ip, r2
@@ -134,7 +134,7 @@ AddTextPrinter: @ 0x08004548
 	movs r0, #0
 	b _0800461E
 	.align 2, 0
-_08004560: .4byte 0x03003020
+_08004560: .4byte sTextWork5
 _08004564:
 	ldr r0, _080045CC
 	movs r2, #0
@@ -237,11 +237,11 @@ _0800461E:
 	.align 2, 0
 _08004624: .4byte sTempTextPrinter
 _08004628: .4byte gTextPrinters
-_0800462C: .4byte 0x03003024
+_0800462C: .4byte sTextWork6
 	thumb_func_end AddTextPrinter
 
 	thumb_func_start RunTextPrinters
-RunTextPrinters: @ 0x08004630
+RunTextPrinters:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08004660
 	ldrb r0, [r0]
@@ -267,7 +267,7 @@ _0800463E:
 	beq _0800466E
 	b _08004698
 	.align 2, 0
-_08004660: .4byte 0x03003024
+_08004660: .4byte sTextWork6
 _08004664: .4byte gTextPrinters
 _08004668:
 	cmp r4, #3
@@ -341,7 +341,7 @@ _080046BC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080046E0: .4byte 0x03003020
+_080046E0: .4byte sTextWork5
 	thumb_func_end RenderFont
 
 	thumb_func_start GenerateFontHalfRowLookupTable
@@ -436,11 +436,11 @@ _08004740:
 _08004788: .4byte 0x030009EA
 _0800478C: .4byte 0x030009EC
 _08004790: .4byte 0x030009EE
-_08004794: .4byte 0x03000948
+_08004794: .4byte sTextWork1
 	thumb_func_end GenerateFontHalfRowLookupTable
 
 	thumb_func_start SaveTextColors
-SaveTextColors: @ 0x08004798
+SaveTextColors:
 	ldr r3, _080047AC
 	ldrh r3, [r3]
 	strb r3, [r1]
@@ -483,7 +483,7 @@ _080047D2:
 	adds r2, #2
 	b _080047EC
 	.align 2, 0
-_080047E0: .4byte 0x03000948
+_080047E0: .4byte sTextWork1
 _080047E4: .4byte sFontHalfRowOffsets
 _080047E8:
 	ldrh r0, [r2]
@@ -506,7 +506,7 @@ _080047EC:
 	thumb_func_end DecompressGlyphTile
 
 	thumb_func_start GetLastTextColor
-GetLastTextColor: @ 0x08004808
+GetLastTextColor:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -549,7 +549,7 @@ _0800484A:
 	thumb_func_end GetLastTextColor
 
 	thumb_func_start CopyGlyphToWindow
-CopyGlyphToWindow: @ 0x08004850
+CopyGlyphToWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -611,7 +611,7 @@ _080048B0:
 	b _08004E38
 	.align 2, 0
 _080048C0: .4byte gWindows
-_080048C4: .4byte 0x03003030
+_080048C4: .4byte sTextWork7
 _080048C8:
 	cmp r1, #2
 	bne _080048CE
@@ -866,7 +866,7 @@ _08004A90:
 	b _08004E38
 	.align 2, 0
 _08004A9C: .4byte gWindows
-_08004AA0: .4byte 0x03003050
+_08004AA0: .4byte sTextWork8
 _08004AA4:
 	adds r1, r3, #0
 	movs r2, #0
@@ -1030,7 +1030,7 @@ _08004BC6:
 	b _08004E38
 	.align 2, 0
 _08004BD4: .4byte gWindows
-_08004BD8: .4byte 0x03003070
+_08004BD8: .4byte sTextWork9
 _08004BDC:
 	mov r2, r8
 	movs r3, #0
@@ -1192,8 +1192,8 @@ _08004CF4:
 	b _08004D92
 	.align 2, 0
 _08004D0C: .4byte gWindows
-_08004D10: .4byte 0x03003050
-_08004D14: .4byte 0x03003070
+_08004D10: .4byte sTextWork8
+_08004D14: .4byte sTextWork9
 _08004D18:
 	ldm r3!, {r0}
 	mov sb, r0
@@ -1357,7 +1357,7 @@ _08004E38:
 	bx r0
 	.align 2, 0
 _08004E48: .4byte gWindows
-_08004E4C: .4byte 0x03003090
+_08004E4C: .4byte sTextWork10
 	thumb_func_end CopyGlyphToWindow
 
 	thumb_func_start ClearTextSpan
@@ -1424,7 +1424,7 @@ _08004EB4:
 	beq _08004ED6
 	b _0800533C
 	.align 2, 0
-_08004EC4: .4byte 0x03003030
+_08004EC4: .4byte sTextWork7
 _08004EC8:
 	cmp r1, #2
 	bne _08004ECE
@@ -1641,7 +1641,7 @@ _08005044:
 	blt _08004FDE
 	b _0800533C
 	.align 2, 0
-_08005054: .4byte 0x03003050
+_08005054: .4byte sTextWork8
 _08005058:
 	adds r0, r2, #0
 	movs r1, #0
@@ -1778,7 +1778,7 @@ _08005146:
 	blt _080050E4
 	b _0800533C
 	.align 2, 0
-_08005154: .4byte 0x03003070
+_08005154: .4byte sTextWork9
 _08005158:
 	movs r2, #0
 	ldr r4, [sp, #8]
@@ -2047,13 +2047,13 @@ _0800533C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0800534C: .4byte 0x03003050
-_08005350: .4byte 0x03003070
-_08005354: .4byte 0x03003090
+_0800534C: .4byte sTextWork8
+_08005350: .4byte sTextWork9
+_08005354: .4byte sTextWork10
 	thumb_func_end ClearTextSpan
 
 	thumb_func_start Font0Func
-Font0Func: @ 0x08005358
+Font0Func:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r2, #0
@@ -2179,7 +2179,7 @@ _08005424:
 	thumb_func_end Font3Func
 
 	thumb_func_start Font4Func
-Font4Func: @ 0x08005434
+Font4Func:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r2, #0
@@ -2467,11 +2467,11 @@ _0800563A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08005644: .4byte 0x03002360
+_08005644: .4byte gMain
 	thumb_func_end TextPrinterWaitWithDownArrow
 
 	thumb_func_start TextPrinterWait
-TextPrinterWait: @ 0x08005648
+TextPrinterWait:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r4, #0
@@ -2504,7 +2504,7 @@ _08005680:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08005688: .4byte 0x03002360
+_08005688: .4byte gMain
 	thumb_func_end TextPrinterWait
 
 	thumb_func_start DrawDownArrow
@@ -2617,7 +2617,7 @@ _0800575C: .4byte sDownArrowYCoords
 	thumb_func_end DrawDownArrow
 
 	thumb_func_start RenderText
-RenderText: @ 0x08005760
+RenderText:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r6, #0
@@ -2688,7 +2688,7 @@ _080057E0:
 	strb r0, [r6, #0x1e]
 	b _08005A96
 	.align 2, 0
-_080057F0: .4byte 0x03002360
+_080057F0: .4byte gMain
 _080057F4: .4byte 0x030030B4
 _080057F8:
 	ldr r0, _08005818
@@ -2756,7 +2756,7 @@ _08005864:
 	adds r0, r0, r1
 	b _08005A62
 	.align 2, 0
-_08005884: .4byte 0x03003020
+_08005884: .4byte sTextWork5
 _08005888:
 	ldr r0, [r6]
 	ldrb r3, [r0]
@@ -3045,7 +3045,7 @@ _08005AAC:
 	adds r0, r0, r2
 	b _08005B46
 	.align 2, 0
-_08005AD0: .4byte 0x03003030
+_08005AD0: .4byte sTextWork7
 _08005AD4:
 	ldr r0, [r4]
 	lsls r0, r0, #0x1c
@@ -3104,7 +3104,7 @@ _08005B46:
 	movs r0, #0
 	b _08005C42
 	.align 2, 0
-_08005B4C: .4byte 0x03003030
+_08005B4C: .4byte sTextWork7
 _08005B50:
 	adds r0, r6, #0
 	bl TextPrinterWait
@@ -3161,7 +3161,7 @@ _08005B9A:
 	strb r0, [r6, #0x1c]
 	b _08005A96
 	.align 2, 0
-_08005BC0: .4byte 0x03003020
+_08005BC0: .4byte sTextWork5
 _08005BC4:
 	ldrb r0, [r6, #0x1f]
 	cmp r0, #0
@@ -3819,12 +3819,12 @@ _080060FA:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0800611C: .4byte 0x03003030
-_08006120: .4byte 0x04000008
+_0800611C: .4byte sTextWork7
+_08006120: .4byte REG_BG0CNT
 	thumb_func_end RenderTextFont9
 
 	thumb_func_start DrawKeypadIcon
-DrawKeypadIcon: @ 0x08006124
+DrawKeypadIcon:
 	push {r4, r5, lr}
 	sub sp, #0x18
 	lsls r0, r0, #0x18
@@ -3865,7 +3865,7 @@ _08006170: .4byte sKeypadIconTiles
 	thumb_func_end DrawKeypadIcon
 
 	thumb_func_start GetKeypadIconTileOffset
-GetKeypadIconTileOffset: @ 0x08006174
+GetKeypadIconTileOffset:
 	lsls r0, r0, #0x18
 	ldr r1, _08006180
 	lsrs r0, r0, #0x16
@@ -3877,7 +3877,7 @@ _08006180: .4byte sKeypadIcons
 	thumb_func_end GetKeypadIconTileOffset
 
 	thumb_func_start GetKeypadIconWidth
-GetKeypadIconWidth: @ 0x08006184
+GetKeypadIconWidth:
 	lsls r0, r0, #0x18
 	ldr r1, _08006190
 	lsrs r0, r0, #0x16
@@ -3889,7 +3889,7 @@ _08006190: .4byte sKeypadIcons
 	thumb_func_end GetKeypadIconWidth
 
 	thumb_func_start GetKeypadIconHeight
-GetKeypadIconHeight: @ 0x08006194
+GetKeypadIconHeight:
 	lsls r0, r0, #0x18
 	ldr r1, _080061A0
 	lsrs r0, r0, #0x16
@@ -4077,17 +4077,17 @@ DecompressGlyphFont9: @ 0x080062B4
 	bx r0
 	.align 2, 0
 _080062F8: .4byte gFontSmallJapaneseGlyphs
-_080062FC: .4byte 0x03003030
+_080062FC: .4byte sTextWork7
 	thumb_func_end DecompressGlyphFont9
 
 	thumb_func_start GetGlyphWidthFont9
-GetGlyphWidthFont9: @ 0x08006300
+GetGlyphWidthFont9:
 	movs r0, #8
 	bx lr
 	thumb_func_end GetGlyphWidthFont9
 
 	thumb_func_start DecompressGlyphFont0
-DecompressGlyphFont0: @ 0x08006304
+DecompressGlyphFont0:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x14
@@ -4122,17 +4122,17 @@ DecompressGlyphFont0: @ 0x08006304
 	bx r0
 	.align 2, 0
 _08006348: .4byte gFontNormalJapaneseGlyphs
-_0800634C: .4byte 0x03003030
+_0800634C: .4byte sTextWork7
 	thumb_func_end DecompressGlyphFont0
 
 	thumb_func_start GetGlyphWidthFont0
-GetGlyphWidthFont0: @ 0x08006350
+GetGlyphWidthFont0:
 	movs r0, #8
 	bx lr
 	thumb_func_end GetGlyphWidthFont0
 
 	thumb_func_start DecompressGlyphFont7
-DecompressGlyphFont7: @ 0x08006354
+DecompressGlyphFont7:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r6, r0, #0x10
@@ -4162,7 +4162,7 @@ _0800637C:
 	ble _0800637C
 	b _080063E6
 	.align 2, 0
-_0800638C: .4byte 0x03003030
+_0800638C: .4byte sTextWork7
 _08006390:
 	lsrs r2, r0, #0x13
 	lsls r2, r2, #9
@@ -4209,7 +4209,7 @@ _080063E6:
 	bx r0
 	.align 2, 0
 _080063EC: .4byte gFontSmallLatinGlyphs
-_080063F0: .4byte 0x03003030
+_080063F0: .4byte sTextWork7
 _080063F4: .4byte gFontSmallLatinGlyphWidths
 	thumb_func_end DecompressGlyphFont7
 
@@ -4235,7 +4235,7 @@ _08006412:
 	thumb_func_end GetGlyphWidthFont7
 
 	thumb_func_start DecompressGlyphFont8
-DecompressGlyphFont8: @ 0x08006418
+DecompressGlyphFont8:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -4265,7 +4265,7 @@ _08006440:
 	ble _08006440
 	b _080064A4
 	.align 2, 0
-_08006450: .4byte 0x03003030
+_08006450: .4byte sTextWork7
 _08006454:
 	lsrs r2, r0, #0x13
 	lsls r2, r2, #9
@@ -4309,7 +4309,7 @@ _080064A4:
 	bx r0
 	.align 2, 0
 _080064AC: .4byte gFontSmallLatinGlyphs
-_080064B0: .4byte 0x03003030
+_080064B0: .4byte sTextWork7
 	thumb_func_end DecompressGlyphFont8
 
 	thumb_func_start GetGlyphWidthFont8
@@ -4349,7 +4349,7 @@ _080064E0:
 	ble _080064E0
 	b _0800654A
 	.align 2, 0
-_080064F0: .4byte 0x03003030
+_080064F0: .4byte sTextWork7
 _080064F4:
 	lsrs r2, r0, #0x13
 	lsls r2, r2, #9
@@ -4396,7 +4396,7 @@ _0800654A:
 	bx r0
 	.align 2, 0
 _08006550: .4byte gFontNarrowLatinGlyphs
-_08006554: .4byte 0x03003030
+_08006554: .4byte sTextWork7
 _08006558: .4byte gFontNarrowLatinGlyphWidths
 	thumb_func_end DecompressGlyphFont2
 
@@ -4452,7 +4452,7 @@ _080065A4:
 	ble _080065A4
 	b _0800660E
 	.align 2, 0
-_080065B4: .4byte 0x03003030
+_080065B4: .4byte sTextWork7
 _080065B8:
 	lsrs r2, r0, #0x13
 	lsls r2, r2, #9
@@ -4499,12 +4499,12 @@ _0800660E:
 	bx r0
 	.align 2, 0
 _08006614: .4byte gFontSmallNarrowLatinGlyphs
-_08006618: .4byte 0x03003030
+_08006618: .4byte sTextWork7
 _0800661C: .4byte gFontSmallNarrowLatinGlyphWidths
 	thumb_func_end DecompressGlyphFont1
 
 	thumb_func_start GetGlyphWidthFont1
-GetGlyphWidthFont1: @ 0x08006620
+GetGlyphWidthFont1:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -4525,7 +4525,7 @@ _0800663A:
 	thumb_func_end GetGlyphWidthFont1
 
 	thumb_func_start DecompressGlyph_Bold
-DecompressGlyph_Bold: @ 0x08006640
+DecompressGlyph_Bold:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x14
@@ -4560,6 +4560,6 @@ DecompressGlyph_Bold: @ 0x08006640
 	bx r0
 	.align 2, 0
 _08006684: .4byte sFontBoldJapaneseGlyphs
-_08006688: .4byte 0x03003030
+_08006688: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Bold
 

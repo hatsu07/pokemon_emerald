@@ -1732,7 +1732,7 @@ _080DB98A:
 	b _080DB9EE
 	.align 2, 0
 _080DB9DC: .4byte gContestantTurnOrder
-_080DB9E0: .4byte 0x03007510
+_080DB9E0: .4byte gMPlayInfo_SE1
 _080DB9E4: .4byte 0x0000FFFF
 _080DB9E8:
 	movs r0, #0x16
@@ -2911,7 +2911,7 @@ _080DC2C8: .4byte 0x0600E026
 _080DC2CC: .4byte gContestResources
 _080DC2D0: .4byte 0x0600E036
 _080DC2D4: .4byte 0x050000C0
-_080DC2D8: .4byte 0x06010000
+_080DC2D8: .4byte OBJ_VRAM0
 	thumb_func_end CreateContestantBoxBlinkSprites
 
 	thumb_func_start DestroyContestantBoxBlinkSprites
@@ -4787,8 +4787,8 @@ _080DD12C:
 	.align 2, 0
 _080DD140: .4byte gContestResources
 _080DD144: .4byte gSprites
-_080DD148: .4byte 0x06010000
-_080DD14C: .4byte 0x04000008
+_080DD148: .4byte OBJ_VRAM0
+_080DD14C: .4byte REG_BG0CNT
 _080DD150: .4byte gContestData_08D8EBD8
 	thumb_func_end UpdateApplauseMeter
 
@@ -5393,7 +5393,7 @@ Task_AnimateAudience: @ 0x080DD594
 	.align 2, 0
 _080DD5D0: .4byte 0x03005B60
 _080DD5D4: .4byte sContestBgTilemapBufferB
-_080DD5D8: .4byte 0x06002000
+_080DD5D8: .4byte VRAM + 0x2000
 _080DD5DC:
 	ldr r0, _080DD624
 	ldr r1, _080DD628
@@ -5433,7 +5433,7 @@ _080DD61E:
 	bx r0
 	.align 2, 0
 _080DD624: .4byte sContestBgTilemapBufferA
-_080DD628: .4byte 0x06002000
+_080DD628: .4byte VRAM + 0x2000
 _080DD62C: .4byte 0x03005B60
 _080DD630: .4byte gContestResources
 	thumb_func_end Task_AnimateAudience
@@ -5680,8 +5680,8 @@ _080DD78A:
 	.align 2, 0
 _080DD808: .4byte gContestResources
 _080DD80C: .4byte gSprites
-_080DD810: .4byte 0x06010040
-_080DD814: .4byte 0x04000008
+_080DD810: .4byte OBJ_VRAM0 + 0x40
+_080DD814: .4byte REG_BG0CNT
 _080DD818: .4byte gContestData_085609D4
 _080DD81C: .4byte gContestantTurnOrder
 _080DD820:
@@ -6012,7 +6012,7 @@ _080DDA54:
 _080DDA9C: .4byte gBattle_BG1_X
 _080DDAA0: .4byte gBattle_BG1_Y
 _080DDAA4: .4byte gContestResources
-_080DDAA8: .4byte 0x05000400
+_080DDAA8: .4byte PLTT + 0x400
 _080DDAAC: .4byte gContestCurtainTilemap
 _080DDAB0: .4byte gSprites
 	thumb_func_end SetBgForCurtainDrop
@@ -6109,9 +6109,9 @@ _080DDB2E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080DDB70: .4byte 0x06008000
+_080DDB70: .4byte VRAM + 0x8000
 _080DDB74: .4byte gContestResources
-_080DDB78: .4byte 0x05000400
+_080DDB78: .4byte PLTT + 0x400
 _080DDB7C: .4byte gBattle_BG1_X
 _080DDB80: .4byte gBattle_BG1_Y
 _080DDB84: .4byte gSprites

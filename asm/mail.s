@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ReadMail
-ReadMail: @ 0x08121568
+ReadMail:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -149,7 +149,7 @@ _08121684: .4byte CB2_InitMailRead
 	thumb_func_end ReadMail
 
 	thumb_func_start MailReadBuildGraphics
-MailReadBuildGraphics: @ 0x08121688
+MailReadBuildGraphics:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r0, _081216A8
@@ -167,7 +167,7 @@ _0812169C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081216A8: .4byte 0x03002360
+_081216A8: .4byte gMain
 _081216AC: .4byte .LMailReadBuildGraphics_JumpTable
 .LMailReadBuildGraphics_JumpTable: @ jump table
 	.4byte .LMailReadBuildGraphics_Case0 @ case 0
@@ -583,7 +583,7 @@ _08121A54:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08121A5C: .4byte 0x03002360
+_08121A5C: .4byte gMain
 	thumb_func_end MailReadBuildGraphics
 
 	thumb_func_start CB2_InitMailRead
@@ -927,7 +927,7 @@ _08121CEE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08121CF4: .4byte 0x03002360
+_08121CF4: .4byte gMain
 _08121CF8: .4byte sMailRead
 _08121CFC: .4byte CB2_ExitMailReadFreeVars
 	thumb_func_end CB2_ExitOnKeyPress

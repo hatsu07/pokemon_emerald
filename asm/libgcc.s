@@ -928,7 +928,7 @@ _0829604C:
 	thumb_func_end __modsi3
 
 	thumb_func_start __muldi3
-__muldi3: @ 0x08296058
+__muldi3:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -1565,7 +1565,7 @@ _0829650E:
 	thumb_func_end __udivsi3
 
 	thumb_func_start __umodsi3
-__umodsi3: @ 0x08296518
+__umodsi3:
 	cmp r1, #0
 	beq _082965CE
 	movs r3, #1
@@ -1852,7 +1852,7 @@ _0829671C: .4byte 0xFFFF800F
 	thumb_func_end __pack_d
 
 	thumb_func_start __unpack_d
-__unpack_d: @ 0x08296720
+__unpack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r2, r0, #0
@@ -3122,7 +3122,7 @@ __cmpdf2: @ 0x08296FFC
 	thumb_func_end __cmpdf2
 
 	thumb_func_start __eqdf2
-__eqdf2: @ 0x08297028
+__eqdf2:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x28]
@@ -3166,7 +3166,7 @@ _0829706E:
 	thumb_func_end __eqdf2
 
 	thumb_func_start __nedf2
-__nedf2: @ 0x08297074
+__nedf2:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x28]
@@ -3298,7 +3298,7 @@ _08297154:
 	thumb_func_end __gedf2
 
 	thumb_func_start __ltdf2
-__ltdf2: @ 0x08297158
+__ltdf2:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x28]
@@ -3547,7 +3547,7 @@ _082972FA:
 	thumb_func_end __negdf2
 
 	thumb_func_start __make_dp
-__make_dp: @ 0x08297308
+__make_dp:
 	sub sp, #4
 	push {r4, lr}
 	sub sp, #0x14
@@ -3570,7 +3570,7 @@ __make_dp: @ 0x08297308
 	thumb_func_end __make_dp
 
 	thumb_func_start __truncdfsf2
-__truncdfsf2: @ 0x08297330
+__truncdfsf2:
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	str r0, [sp, #0x14]
@@ -3607,7 +3607,7 @@ _08297370: .4byte 0x3FFFFFFF
 	thumb_func_end __truncdfsf2
 
 	thumb_func_start __pack_f
-__pack_f: @ 0x08297374
+__pack_f:
 	push {r4, r5, r6, lr}
 	ldr r2, [r0, #0xc]
 	ldr r6, [r0, #4]
@@ -4011,7 +4011,7 @@ _0829761C:
 	thumb_func_end _fpadd_parts_f
 
 	thumb_func_start __addsf3
-__addsf3: @ 0x08297624
+__addsf3:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x30]
@@ -4033,7 +4033,7 @@ __addsf3: @ 0x08297624
 	thumb_func_end __addsf3
 
 	thumb_func_start __subsf3
-__subsf3: @ 0x08297650
+__subsf3:
 	push {r4, lr}
 	sub sp, #0x38
 	str r0, [sp, #0x30]
@@ -4059,7 +4059,7 @@ __subsf3: @ 0x08297650
 	thumb_func_end __subsf3
 
 	thumb_func_start __mulsf3
-__mulsf3: @ 0x08297684
+__mulsf3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8

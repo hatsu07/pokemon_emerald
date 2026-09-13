@@ -1898,7 +1898,7 @@ ItemUseOutOfBattle_Medicine: @ 0x080FE6F4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE708: .4byte 0x03006068
+_080FE708: .4byte sSaveAndFrontendWork25
 _080FE70C: .4byte ItemUseCB_Medicine
 	thumb_func_end ItemUseOutOfBattle_Medicine
 
@@ -1914,7 +1914,7 @@ ItemUseOutOfBattle_ReduceEV: @ 0x080FE710
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE724: .4byte 0x03006068
+_080FE724: .4byte sSaveAndFrontendWork25
 _080FE728: .4byte ItemUseCB_ReduceEV
 	thumb_func_end ItemUseOutOfBattle_ReduceEV
 
@@ -1930,7 +1930,7 @@ ItemUseOutOfBattle_SacredAsh: @ 0x080FE72C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE740: .4byte 0x03006068
+_080FE740: .4byte sSaveAndFrontendWork25
 _080FE744: .4byte ItemUseCB_SacredAsh
 	thumb_func_end ItemUseOutOfBattle_SacredAsh
 
@@ -1946,7 +1946,7 @@ ItemUseOutOfBattle_PPRecovery: @ 0x080FE748
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE75C: .4byte 0x03006068
+_080FE75C: .4byte sSaveAndFrontendWork25
 _080FE760: .4byte dp05_ether
 	thumb_func_end ItemUseOutOfBattle_PPRecovery
 
@@ -1962,7 +1962,7 @@ ItemUseOutOfBattle_PPUp: @ 0x080FE764
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE778: .4byte 0x03006068
+_080FE778: .4byte sSaveAndFrontendWork25
 _080FE77C: .4byte dp05_pp_up
 	thumb_func_end ItemUseOutOfBattle_PPUp
 
@@ -1978,7 +1978,7 @@ ItemUseOutOfBattle_RareCandy: @ 0x080FE780
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE794: .4byte 0x03006068
+_080FE794: .4byte sSaveAndFrontendWork25
 _080FE798: .4byte dp05_rare_candy
 	thumb_func_end ItemUseOutOfBattle_RareCandy
 
@@ -2077,7 +2077,7 @@ _080FE852:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE858: .4byte 0x03002360
+_080FE858: .4byte gMain
 _080FE85C: .4byte gStringVar1
 _080FE860: .4byte gSpecialVar_ItemId
 _080FE864: .4byte gMoveNames
@@ -2112,7 +2112,7 @@ UseTMHM: @ 0x080FE88C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FE8A0: .4byte 0x03006068
+_080FE8A0: .4byte sSaveAndFrontendWork25
 _080FE8A4: .4byte ItemUseCB_TMHM
 	thumb_func_end UseTMHM
 
@@ -2511,7 +2511,7 @@ ItemUseOutOfBattle_EvolutionStone: @ 0x080FEBC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEBDC: .4byte 0x03006068
+_080FEBDC: .4byte sSaveAndFrontendWork25
 _080FEBE0: .4byte ItemUseCB_EvolutionStone
 	thumb_func_end ItemUseOutOfBattle_EvolutionStone
 
@@ -2590,7 +2590,7 @@ Task_CloseStatIncreaseMessage: @ 0x080FEC58
 	bl Task_FadeAndCloseBagMenu
 	b _080FEC8A
 	.align 2, 0
-_080FEC80: .4byte 0x03002360
+_080FEC80: .4byte gMain
 _080FEC84:
 	adds r0, r5, #0
 	bl CloseBattlePyramidBag
@@ -2771,7 +2771,7 @@ ItemUseInBattle_Medicine: @ 0x080FEDE0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEDF4: .4byte 0x03006068
+_080FEDF4: .4byte sSaveAndFrontendWork25
 _080FEDF8: .4byte ItemUseCB_Medicine
 	thumb_func_end ItemUseInBattle_Medicine
 
@@ -2787,7 +2787,7 @@ ItemUseInBattle_SacredAsh: @ 0x080FEDFC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEE10: .4byte 0x03006068
+_080FEE10: .4byte sSaveAndFrontendWork25
 _080FEE14: .4byte ItemUseCB_SacredAsh
 	thumb_func_end ItemUseInBattle_SacredAsh
 
@@ -2803,7 +2803,7 @@ ItemUseInBattle_PPRecovery: @ 0x080FEE18
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FEE2C: .4byte 0x03006068
+_080FEE2C: .4byte sSaveAndFrontendWork25
 _080FEE30: .4byte dp05_ether
 	thumb_func_end ItemUseInBattle_PPRecovery
 

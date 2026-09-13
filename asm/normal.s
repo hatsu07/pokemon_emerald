@@ -245,7 +245,7 @@ _08116144: .4byte AnimComplexPaletteBlend_Step1
 	thumb_func_end AnimComplexPaletteBlend
 
 	thumb_func_start AnimComplexPaletteBlend_Step1
-AnimComplexPaletteBlend_Step1: @ 0x08116148
+AnimComplexPaletteBlend_Step1:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -345,7 +345,7 @@ _08116200: .4byte gPaletteFade
 	thumb_func_end AnimComplexPaletteBlend_Step2
 
 	thumb_func_start AnimCirclingSparkle
-AnimCirclingSparkle: @ 0x08116204
+AnimCirclingSparkle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _08116248
@@ -385,7 +385,7 @@ _08116250: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimCirclingSparkle
 
 	thumb_func_start AnimTask_BlendColorCycle
-AnimTask_BlendColorCycle: @ 0x08116254
+AnimTask_BlendColorCycle:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -620,7 +620,7 @@ _08116414: .4byte AnimTask_BlendColorCycleExcludeLoop
 	thumb_func_end AnimTask_BlendColorCycleExclude
 
 	thumb_func_start BlendColorCycleExclude
-BlendColorCycleExclude: @ 0x08116418
+BlendColorCycleExclude:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -662,7 +662,7 @@ _08116464: .4byte 0x03005B60
 	thumb_func_end BlendColorCycleExclude
 
 	thumb_func_start AnimTask_BlendColorCycleExcludeLoop
-AnimTask_BlendColorCycleExcludeLoop: @ 0x08116468
+AnimTask_BlendColorCycleExcludeLoop:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -760,7 +760,7 @@ _0811651C: .4byte AnimTask_BlendColorCycleByTagLoop
 	thumb_func_end AnimTask_BlendColorCycleByTag
 
 	thumb_func_start BlendColorCycleByTag
-BlendColorCycleByTag: @ 0x08116520
+BlendColorCycleByTag:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -919,7 +919,7 @@ _0811664C: .4byte AnimTask_FlashAnimTagWithColor_Step1
 	thumb_func_end AnimTask_FlashAnimTagWithColor
 
 	thumb_func_start AnimTask_FlashAnimTagWithColor_Step1
-AnimTask_FlashAnimTagWithColor_Step1: @ 0x08116650
+AnimTask_FlashAnimTagWithColor_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1014,7 +1014,7 @@ _08116704: .4byte 0x03005B60
 	thumb_func_end AnimTask_FlashAnimTagWithColor_Step1
 
 	thumb_func_start AnimTask_FlashAnimTagWithColor_Step2
-AnimTask_FlashAnimTagWithColor_Step2: @ 0x08116708
+AnimTask_FlashAnimTagWithColor_Step2:
 	push {r4, r5, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -1058,7 +1058,7 @@ _0811675C: .4byte 0x03005B60
 	thumb_func_end AnimTask_FlashAnimTagWithColor_Step2
 
 	thumb_func_start AnimTask_InvertScreenColor
-AnimTask_InvertScreenColor: @ 0x08116760
+AnimTask_InvertScreenColor:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1347,7 +1347,7 @@ _08116994: .4byte AnimShakeMonOrBattlePlatforms_Step
 	thumb_func_end AnimShakeMonOrBattlePlatforms
 
 	thumb_func_start AnimShakeMonOrBattlePlatforms_Step
-AnimShakeMonOrBattlePlatforms_Step: @ 0x08116998
+AnimShakeMonOrBattlePlatforms_Step:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x34]

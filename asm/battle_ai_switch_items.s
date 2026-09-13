@@ -1582,7 +1582,7 @@ _08063452:
 	thumb_func_end ShouldSwitch
 
 	thumb_func_start AI_TrySwitchOrUseItem
-AI_TrySwitchOrUseItem: @ 0x08063464
+AI_TrySwitchOrUseItem:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1850,7 +1850,7 @@ _08063670: .4byte gTypeEffectiveness
 	thumb_func_end ModulateByTypeEffectiveness
 
 	thumb_func_start GetMostSuitableMonToSwitchInto
-GetMostSuitableMonToSwitchInto: @ 0x08063674
+GetMostSuitableMonToSwitchInto:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

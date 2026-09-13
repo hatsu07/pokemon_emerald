@@ -69,7 +69,7 @@ CB2_HandleMatchCallInput: @ 0x081CA2F0
 	movs r0, #2
 	b _081CA3A0
 	.align 2, 0
-_081CA304: .4byte 0x03002360
+_081CA304: .4byte gMain
 _081CA308:
 	movs r0, #0x80
 	ands r0, r1
@@ -181,7 +181,7 @@ CB2_HandleMatchCallOptionsInput: @ 0x081CA3B0
 	subs r0, #1
 	b _081CA3E4
 	.align 2, 0
-_081CA3CC: .4byte 0x03002360
+_081CA3CC: .4byte gMain
 _081CA3D0:
 	ldrh r1, [r2, #0x2e]
 	movs r0, #0x80
@@ -277,7 +277,7 @@ CB2_HandleCheckPageInput: @ 0x081CA464
 	movs r0, #0xc
 	b _081CA49C
 	.align 2, 0
-_081CA478: .4byte 0x03002360
+_081CA478: .4byte gMain
 _081CA47C:
 	movs r0, #0x80
 	ands r0, r1
@@ -317,7 +317,7 @@ CB2_HandleCallExitInput: @ 0x081CA4A4
 	movs r0, #0
 	b _081CA4C2
 	.align 2, 0
-_081CA4B8: .4byte 0x03002360
+_081CA4B8: .4byte gMain
 _081CA4BC:
 	ldr r0, _081CA4C8
 	str r0, [r2, #0x18]

@@ -140,7 +140,7 @@ InitMainMenu: @ 0x0802F358
 _0802F434: .4byte 0x040000D4
 _0802F438: .4byte 0x8100C000
 _0802F43C: .4byte 0x85000100
-_0802F440: .4byte 0x05000002
+_0802F440: .4byte PLTT + 0x2
 _0802F444: .4byte 0x810001FF
 _0802F448: .4byte sMainMenuBgPal
 _0802F44C: .4byte sMainMenuTextPal
@@ -502,7 +502,7 @@ _0802F754:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802F75C: .4byte 0x03002360
+_0802F75C: .4byte gMain
 _0802F760: .4byte sWindowTemplates_MainMenu + 0x38
 _0802F764: .4byte 0x03005B60
 _0802F768: .4byte Task_MainMenuCheckBattery
@@ -612,7 +612,7 @@ _0802F848:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0802F850: .4byte 0x03002360
+_0802F850: .4byte gMain
 _0802F854: .4byte sWindowTemplates_MainMenu + 0x38
 _0802F858: .4byte 0x03005B60
 _0802F85C: .4byte Task_DisplayMainMenu
@@ -1246,7 +1246,7 @@ HandleMainMenuInput: @ 0x0802FDE0
 	b _0802FF40
 	.align 2, 0
 _0802FE24: .4byte 0x03005B68
-_0802FE28: .4byte 0x03002360
+_0802FE28: .4byte gMain
 _0802FE2C: .4byte Task_HandleMainMenuAPressed
 _0802FE30:
 	movs r0, #2
@@ -1681,7 +1681,7 @@ _08030198:
 	ldr r0, _080301AC
 	b _080301C2
 	.align 2, 0
-_080301A4: .4byte 0x03002360
+_080301A4: .4byte gMain
 _080301A8: .4byte CB2_ReinitMainMenu
 _080301AC: .4byte CB2_InitOptionMenu
 _080301B0:
@@ -1785,7 +1785,7 @@ _08030280: .4byte sCurrItemAndOptionMenuCheck
 	thumb_func_end Task_HandleMainMenuAPressed
 
 	thumb_func_start Task_HandleMainMenuBPressed
-Task_HandleMainMenuBPressed: @ 0x08030284
+Task_HandleMainMenuBPressed:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1952,7 +1952,7 @@ _080303C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080303D0: .4byte 0x03002360
+_080303D0: .4byte gMain
 _080303D4: .4byte Task_HandleMainMenuBPressed
 	thumb_func_end Task_DisplayMainMenuInvalidActionError
 
@@ -2208,7 +2208,7 @@ Task_NewGameBirchSpeech_Init_StartFadeIn: @ 0x0803058C
 _080305D0: .4byte sBirchBgTemplate
 _080305D4: .4byte sBirchSpeechShadowGfx
 _080305D8: .4byte sBirchSpeechBgMap
-_080305DC: .4byte 0x06003800
+_080305DC: .4byte VRAM + 0x3800
 _080305E0: .4byte sBirchSpeechBgPals
 _080305E4: .4byte sBirchSpeechBgGradientPal + 0x10
 _080305E8: .4byte 0x03005B60
@@ -2279,7 +2279,7 @@ _08030664: .4byte Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome
 	thumb_func_end Task_NewGameBirchSpeech_WaitToShowBirch
 
 	thumb_func_start Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome
-Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome: @ 0x08030668
+Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2509,7 +2509,7 @@ _08030850: .4byte Task_NewGameBirchSpeechSub_WaitForLotad
 	thumb_func_end Task_NewGameBirchSpeechSub_InitPokeBall
 
 	thumb_func_start Task_NewGameBirchSpeechSub_WaitForLotad
-Task_NewGameBirchSpeechSub_WaitForLotad: @ 0x08030854
+Task_NewGameBirchSpeechSub_WaitForLotad:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2642,7 +2642,7 @@ _08030954: .4byte Task_NewGameBirchSpeech_StartBirchLotadPlatformFade
 	thumb_func_end Task_NewGameBirchSpeech_AndYouAre
 
 	thumb_func_start Task_NewGameBirchSpeech_StartBirchLotadPlatformFade
-Task_NewGameBirchSpeech_StartBirchLotadPlatformFade: @ 0x08030958
+Task_NewGameBirchSpeech_StartBirchLotadPlatformFade:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -3226,7 +3226,7 @@ _08030DBA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08030DC4: .4byte 0x03002360
+_08030DC4: .4byte gMain
 _08030DC8: .4byte 0x03005B60
 _08030DCC: .4byte Task_NewGameBirchSpeech_StartNamingScreen
 	thumb_func_end Task_NewGameBirchSpeech_WaitPressBeforeNameChoice
@@ -3652,7 +3652,7 @@ _08031120: .4byte Task_NewGameBirchSpeech_AreYouReady
 	thumb_func_end Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter
 
 	thumb_func_start Task_NewGameBirchSpeech_AreYouReady
-Task_NewGameBirchSpeech_AreYouReady: @ 0x08031124
+Task_NewGameBirchSpeech_AreYouReady:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -3762,7 +3762,7 @@ _08031200: .4byte Task_NewGameBirchSpeech_ShrinkPlayer
 	thumb_func_end Task_NewGameBirchSpeech_AreYouReady
 
 	thumb_func_start Task_NewGameBirchSpeech_ShrinkPlayer
-Task_NewGameBirchSpeech_ShrinkPlayer: @ 0x08031204
+Task_NewGameBirchSpeech_ShrinkPlayer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3937,7 +3937,7 @@ _0803136C: .4byte Task_NewGameBirchSpeech_Cleanup
 	thumb_func_end Task_NewGameBirchSpeech_FadePlayerToWhite
 
 	thumb_func_start Task_NewGameBirchSpeech_Cleanup
-Task_NewGameBirchSpeech_Cleanup: @ 0x08031370
+Task_NewGameBirchSpeech_Cleanup:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -4102,7 +4102,7 @@ _080314F0: .4byte 0x85000100
 _080314F4: .4byte 0x81000200
 _080314F8: .4byte sBirchSpeechShadowGfx
 _080314FC: .4byte sBirchSpeechBgMap
-_08031500: .4byte 0x06003800
+_08031500: .4byte VRAM + 0x3800
 _08031504: .4byte sBirchSpeechBgPals
 _08031508: .4byte sBirchSpeechBgGradientPal + 2
 _0803150C: .4byte Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox
@@ -4204,21 +4204,21 @@ _08031520:
 _080315F4: .4byte gSprites
 _080315F8: .4byte 0x03005B60
 _080315FC: .4byte 0x0000FFC4
-_08031600: .4byte 0x04000208
-_08031604: .4byte 0x04000200
+_08031600: .4byte REG_IME
+_08031604: .4byte REG_IE
 _08031608: .4byte VBlankCB_MainMenu
 _0803160C: .4byte CB2_MainMenu
 _08031610: .4byte sNewGameBirchSpeechTextWindows
 	thumb_func_end CB2_NewGameBirchSpeech_ReturnFromNamingScreen
 
 	thumb_func_start SpriteCB_Null
-SpriteCB_Null: @ 0x08031614
+SpriteCB_Null:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCB_Null
 
 	thumb_func_start SpriteCB_MovePlayerDownWhileShrinking
-SpriteCB_MovePlayerDownWhileShrinking: @ 0x08031618
+SpriteCB_MovePlayerDownWhileShrinking:
 	movs r2, #0x22
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #0x10
@@ -4236,7 +4236,7 @@ SpriteCB_MovePlayerDownWhileShrinking: @ 0x08031618
 	thumb_func_end SpriteCB_MovePlayerDownWhileShrinking
 
 	thumb_func_start NewGameBirchSpeech_CreateLotadSprite
-NewGameBirchSpeech_CreateLotadSprite: @ 0x08031634
+NewGameBirchSpeech_CreateLotadSprite:
 	push {lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -5491,7 +5491,7 @@ _0803200C: .4byte NewGameBirchSpeech_ClearGenderWindowTilemap
 	thumb_func_end NewGameBirchSpeech_ClearGenderWindow
 
 	thumb_func_start NewGameBirchSpeech_ClearWindow
-NewGameBirchSpeech_ClearWindow: @ 0x08032010
+NewGameBirchSpeech_ClearWindow:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -5556,7 +5556,7 @@ NewGameBirchSpeech_ClearWindow: @ 0x08032010
 	thumb_func_end NewGameBirchSpeech_ClearWindow
 
 	thumb_func_start NewGameBirchSpeech_ShowPokeBallPrinterCallback
-NewGameBirchSpeech_ShowPokeBallPrinterCallback: @ 0x08032098
+NewGameBirchSpeech_ShowPokeBallPrinterCallback:
 	push {lr}
 	ldr r0, [r0]
 	subs r0, #2
@@ -5672,7 +5672,7 @@ _08032170: .4byte NewGameBirchSpeech_CreateDialogueWindowBorder
 	thumb_func_end NewGameBirchSpeech_ShowDialogueWindow
 
 	thumb_func_start NewGameBirchSpeech_CreateDialogueWindowBorder
-NewGameBirchSpeech_CreateDialogueWindowBorder: @ 0x08032174
+NewGameBirchSpeech_CreateDialogueWindowBorder:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

@@ -163,7 +163,7 @@ _0805EB86:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805EB9C: .4byte 0x06000240
+_0805EB9C: .4byte VRAM + 0x240
 	thumb_func_end FillAroundBattleWindows
 
 	thumb_func_start ClearTemporarySpeciesSpriteData

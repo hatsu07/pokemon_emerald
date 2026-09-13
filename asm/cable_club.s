@@ -257,7 +257,7 @@ CheckLinkCanceledBeforeConnection: @ 0x080B1E08
 	movs r0, #1
 	b _080B1E4E
 	.align 2, 0
-_080B1E3C: .4byte 0x03002360
+_080B1E3C: .4byte gMain
 _080B1E40: .4byte gLinkType
 _080B1E44: .4byte 0x03005B60
 _080B1E48: .4byte Task_LinkupFailed
@@ -290,7 +290,7 @@ _080B1E6A:
 	movs r0, #0
 	b _080B1E96
 	.align 2, 0
-_080B1E7C: .4byte 0x03002360
+_080B1E7C: .4byte gMain
 _080B1E80:
 	ldr r1, _080B1E9C
 	movs r0, #0
@@ -582,7 +582,7 @@ _080B20C0:
 	bx r0
 	.align 2, 0
 _080B20CC: .4byte 0x03005B68
-_080B20D0: .4byte 0x03002360
+_080B20D0: .4byte gMain
 _080B20D4: .4byte gStringVar1
 _080B20D8: .4byte gText_ConfirmStartLinkWithXPlayers
 _080B20DC: .4byte Task_LinkupTryConfirmation
@@ -635,7 +635,7 @@ _080B212E:
 	str r1, [r0]
 	b _080B2174
 	.align 2, 0
-_080B2144: .4byte 0x03002360
+_080B2144: .4byte gMain
 _080B2148: .4byte gText_ConfirmLinkWhenPlayersReady
 _080B214C: .4byte 0x03005B60
 _080B2150: .4byte Task_LinkupConfirmWhenReady
@@ -1890,7 +1890,7 @@ _080B2B4C:
 _080B2B54: .4byte gSpecialVar_0x8004
 _080B2B58: .4byte gTrainerBattleOpponent_A
 _080B2B5C: .4byte CB2_InitBattle
-_080B2B60: .4byte 0x03002360
+_080B2B60: .4byte gMain
 _080B2B64: .4byte CB2_ReturnFromCableClubBattle
 	thumb_func_end Task_StartWiredCableClubBattle
 
@@ -2077,7 +2077,7 @@ _080B2CE4: .4byte 0x00002211
 _080B2CE8: .4byte gSpecialVar_0x8004
 _080B2CEC: .4byte gTrainerBattleOpponent_A
 _080B2CF0: .4byte CB2_InitBattle
-_080B2CF4: .4byte 0x03002360
+_080B2CF4: .4byte gMain
 _080B2CF8: .4byte CB2_ReturnFromCableClubBattle
 	thumb_func_end Task_StartWirelessCableClubBattle
 
@@ -2097,7 +2097,7 @@ CB2_CloseLinkAndReturnToUnionRoom: @ 0x080B2CFC
 	beq _080B2D22
 	b _080B2D5A
 	.align 2, 0
-_080B2D18: .4byte 0x03002360
+_080B2D18: .4byte gMain
 _080B2D1C:
 	cmp r0, #2
 	beq _080B2D54
@@ -2219,7 +2219,7 @@ _080B2E0E:
 	b _080B2E2C
 	.align 2, 0
 _080B2E1C: .4byte gLinkPlayers
-_080B2E20: .4byte 0x03002360
+_080B2E20: .4byte gMain
 _080B2E24: .4byte CB2_CloseLinkAndReturnToUnionRoom
 _080B2E28:
 	ldr r1, _080B2E3C
@@ -2232,7 +2232,7 @@ _080B2E2C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080B2E3C: .4byte 0x03002360
+_080B2E3C: .4byte gMain
 _080B2E40: .4byte CB2_ReturnToFieldFromMultiplayer
 _080B2E44: .4byte CB2_SetUpSaveAfterLinkBattle
 	thumb_func_end CB2_ReturnFromCableClubBattle

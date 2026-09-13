@@ -26,7 +26,7 @@ _08089504: .4byte 0x03000E20
 	thumb_func_end move_tilemap_camera_to_upper_left_corner
 
 	thumb_func_start FieldUpdateBgTilemapScroll
-FieldUpdateBgTilemapScroll: @ 0x08089508
+FieldUpdateBgTilemapScroll:
 	push {r4, r5, lr}
 	ldr r1, _08089560
 	ldr r0, _08089564
@@ -96,7 +96,7 @@ _08089594: .4byte 0x03000E2A
 	thumb_func_end GetCameraOffsetWithPan
 
 	thumb_func_start DrawWholeMapView
-DrawWholeMapView: @ 0x08089598
+DrawWholeMapView:
 	push {lr}
 	ldr r0, _080895B8
 	ldr r1, [r0]
@@ -191,7 +191,7 @@ _08089644: .4byte 0x03000E20
 	thumb_func_end DrawWholeMapViewInternal
 
 	thumb_func_start RedrawMapSlicesForCameraUpdate
-RedrawMapSlicesForCameraUpdate: @ 0x08089648
+RedrawMapSlicesForCameraUpdate:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -232,7 +232,7 @@ _08089690: .4byte gMapHeader
 	thumb_func_end RedrawMapSlicesForCameraUpdate
 
 	thumb_func_start RedrawMapSliceNorth
-RedrawMapSliceNorth: @ 0x08089694
+RedrawMapSliceNorth:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -328,7 +328,7 @@ _0808973C: .4byte 0x03005AEC
 	thumb_func_end RedrawMapSliceSouth
 
 	thumb_func_start RedrawMapSliceEast
-RedrawMapSliceEast: @ 0x08089740
+RedrawMapSliceEast:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -376,7 +376,7 @@ _08089794: .4byte 0x03005AEC
 	thumb_func_end RedrawMapSliceEast
 
 	thumb_func_start RedrawMapSliceWest
-RedrawMapSliceWest: @ 0x08089798
+RedrawMapSliceWest:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -435,7 +435,7 @@ _08089800: .4byte 0x03005AEC
 	thumb_func_end RedrawMapSliceWest
 
 	thumb_func_start CurrentMapDrawMetatileAt
-CurrentMapDrawMetatileAt: @ 0x08089804
+CurrentMapDrawMetatileAt:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -466,7 +466,7 @@ _0808983C: .4byte gMapHeader
 	thumb_func_end CurrentMapDrawMetatileAt
 
 	thumb_func_start DrawDoorMetatileAt
-DrawDoorMetatileAt: @ 0x08089840
+DrawDoorMetatileAt:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -494,7 +494,7 @@ _08089870: .4byte 0x03000E20
 	thumb_func_end DrawDoorMetatileAt
 
 	thumb_func_start DrawMetatileAt
-DrawMetatileAt: @ 0x08089874
+DrawMetatileAt:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

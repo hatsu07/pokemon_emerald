@@ -78,7 +78,7 @@ _0828D646:
 _0828D650: .4byte 0x03007FF0
 _0828D654: .4byte 0x68736D53
 _0828D658: .4byte 0x03001B51
-_0828D65C: .4byte 0x04000006
+_0828D65C: .4byte REG_VCOUNT
 _0828D660: .4byte 0x00000350
 _0828D664: .4byte 0x00000630
 	thumb_func_end SoundMain
@@ -165,7 +165,7 @@ _0828D714:
 	blo _0828D720
 	b _0828DA0A
 	.align 2, 0
-_0828D71C: .4byte 0x04000006
+_0828D71C: .4byte REG_VCOUNT
 _0828D720:
 	ldrb r6, [r4]
 	movs r0, #0xc7
@@ -1074,7 +1074,7 @@ ply_port: @ 0x0828DF80
 	strb r3, [r0]
 	bx ip
 	.align 2, 0
-_0828DF94: .4byte 0x04000060
+_0828DF94: .4byte REG_NR10
 	thumb_func_end ply_port
 
 	thumb_func_start m4aSoundVSync
@@ -2071,17 +2071,17 @@ _0828E654:
 	.align 2, 0
 _0828E678: .4byte SoundMainRAM
 _0828E67C: .4byte 0x03001B50
-_0828E680: .4byte 0x04000200
-_0828E684: .4byte 0x03006120
-_0828E688: .4byte 0x03007250
+_0828E680: .4byte REG_IE
+_0828E684: .4byte gSoundInfo_JP
+_0828E688: .4byte sM4aWork10
 _0828E68C: .4byte 0x0094C500
 _0828E690: .4byte 0x00000004
 _0828E694: .4byte gMPlayTable
-_0828E698: .4byte 0x03007590
-_0828E69C: .4byte 0x03007490
+_0828E698: .4byte sM4aWork13
+_0828E69C: .4byte sM4aWork12
 _0828E6A0: .4byte gPokemonCrySongTemplate
-_0828E6A4: .4byte 0x03007140
-_0828E6A8: .4byte 0x03007350
+_0828E6A4: .4byte sM4aWork5
+_0828E6A8: .4byte sM4aWork11
 	thumb_func_end m4aSoundInit
 
 	thumb_func_start m4aSoundMain
@@ -2291,7 +2291,7 @@ _0828E80E:
 	.align 2, 0
 _0828E824: .4byte 0x00000004
 _0828E828: .4byte gMPlayTable
-_0828E82C: .4byte 0x03007140
+_0828E82C: .4byte sM4aWork5
 	thumb_func_end m4aMPlayAllStop
 
 	thumb_func_start m4aMPlayContinue
@@ -2336,7 +2336,7 @@ _0828E85E:
 	.align 2, 0
 _0828E874: .4byte 0x00000004
 _0828E878: .4byte gMPlayTable
-_0828E87C: .4byte 0x03007140
+_0828E87C: .4byte sM4aWork5
 	thumb_func_end m4aMPlayAllContinue
 
 	thumb_func_start m4aMPlayFadeOut
@@ -2539,9 +2539,9 @@ _0828E9E0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828E9E8: .4byte 0x04000084
-_0828E9EC: .4byte 0x04000080
-_0828E9F0: .4byte 0x04000063
+_0828E9E8: .4byte REG_NR52
+_0828E9EC: .4byte REG_NR50
+_0828E9F0: .4byte REG_NR12
 _0828E9F4: .4byte 0x03007FF0
 _0828E9F8: .4byte 0x68736D53
 _0828E9FC: .4byte 0x030071C0
@@ -2558,7 +2558,7 @@ _0828EA24: .4byte CgbSound
 _0828EA28: .4byte CgbOscOff
 _0828EA2C: .4byte MidiKeyToCgbFreq
 _0828EA30: .4byte 0x00000000
-_0828EA34: .4byte 0x05000040
+_0828EA34: .4byte PLTT + 0x40
 	thumb_func_end MPlayExtender
 
 	thumb_func_start MusicPlayerJumpTableCopy
@@ -2576,7 +2576,7 @@ ClearChain: @ 0x0828EA3C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828EA4C: .4byte 0x03007248
+_0828EA4C: .4byte sM4aWork8
 	thumb_func_end ClearChain
 
 	thumb_func_start Clear64byte
@@ -2689,9 +2689,9 @@ _0828EB1C: .4byte 0x040000C4
 _0828EB20: .4byte 0x84400004
 _0828EB24: .4byte 0x040000D0
 _0828EB28: .4byte 0x040000C6
-_0828EB2C: .4byte 0x04000084
+_0828EB2C: .4byte REG_NR52
 _0828EB30: .4byte 0x0000A90E
-_0828EB34: .4byte 0x04000089
+_0828EB34: .4byte REG_BASE + 0x89
 _0828EB38: .4byte 0x040000BC
 _0828EB3C: .4byte 0x040000A0
 _0828EB40: .4byte 0x040000A4
@@ -2771,10 +2771,10 @@ _0828EBE0: .4byte gPcmSamplesPerVBlankTable
 _0828EBE4: .4byte 0x00091D1B
 _0828EBE8: .4byte 0x00001388
 _0828EBEC: .4byte 0x00002710
-_0828EBF0: .4byte 0x04000102
-_0828EBF4: .4byte 0x04000100
+_0828EBF0: .4byte REG_TM0CNT_H
+_0828EBF4: .4byte REG_TM0CNT
 _0828EBF8: .4byte 0x00044940
-_0828EBFC: .4byte 0x04000006
+_0828EBFC: .4byte REG_VCOUNT
 	thumb_func_end SampleFreqSet
 
 	thumb_func_start m4aSoundMode
@@ -2857,7 +2857,7 @@ _0828EC86:
 	.align 2, 0
 _0828EC8C: .4byte 0x03007FF0
 _0828EC90: .4byte 0x68736D53
-_0828EC94: .4byte 0x04000089
+_0828EC94: .4byte REG_BASE + 0x89
 	thumb_func_end m4aSoundMode
 
 	thumb_func_start SoundClear
@@ -2966,7 +2966,7 @@ _0828ED54: .4byte 0x040000C4
 _0828ED58: .4byte 0x84400004
 _0828ED5C: .4byte 0x040000D0
 _0828ED60: .4byte 0x040000C6
-_0828ED64: .4byte 0x05000318
+_0828ED64: .4byte PLTT + 0x318
 	thumb_func_end m4aSoundVSyncOff
 
 	thumb_func_start m4aSoundVSyncOn
@@ -3556,18 +3556,18 @@ _0828F17E:
 	adds r1, #2
 	b _0828F1A8
 	.align 2, 0
-_0828F188: .4byte 0x04000063
+_0828F188: .4byte REG_NR12
 _0828F18C:
 	ldr r1, _0828F190
 	b _0828F1A2
 	.align 2, 0
-_0828F190: .4byte 0x04000069
+_0828F190: .4byte REG_NR22
 _0828F194:
 	ldr r1, _0828F19C
 	movs r0, #0
 	b _0828F1AA
 	.align 2, 0
-_0828F19C: .4byte 0x04000070
+_0828F19C: .4byte REG_NR30
 _0828F1A0:
 	ldr r1, _0828F1B0
 _0828F1A2:
@@ -3580,7 +3580,7 @@ _0828F1AA:
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0828F1B0: .4byte 0x04000079
+_0828F1B0: .4byte REG_NR42
 	thumb_func_end CgbOscOff
 
 	thumb_func_start CgbModVol
@@ -3716,9 +3716,9 @@ _0828F28A:
 	adds r2, #2
 	b _0828F2F0
 	.align 2, 0
-_0828F29C: .4byte 0x04000060
-_0828F2A0: .4byte 0x04000062
-_0828F2A4: .4byte 0x04000063
+_0828F29C: .4byte REG_NR10
+_0828F2A0: .4byte REG_NR11
+_0828F2A4: .4byte REG_NR12
 _0828F2A8:
 	ldr r0, _0828F2B4
 	str r0, [sp, #8]
@@ -3726,9 +3726,9 @@ _0828F2A8:
 	ldr r2, _0828F2BC
 	b _0828F2E8
 	.align 2, 0
-_0828F2B4: .4byte 0x04000061
-_0828F2B8: .4byte 0x04000068
-_0828F2BC: .4byte 0x04000069
+_0828F2B4: .4byte REG_BASE + 0x61
+_0828F2B8: .4byte REG_NR21
+_0828F2BC: .4byte REG_NR22
 _0828F2C0:
 	ldr r0, _0828F2D4
 	str r0, [sp, #8]
@@ -3740,9 +3740,9 @@ _0828F2C0:
 	adds r2, #2
 	b _0828F2F0
 	.align 2, 0
-_0828F2D4: .4byte 0x04000070
-_0828F2D8: .4byte 0x04000072
-_0828F2DC: .4byte 0x04000073
+_0828F2D4: .4byte REG_NR30
+_0828F2D8: .4byte REG_NR31
+_0828F2DC: .4byte REG_NR32
 _0828F2E0:
 	ldr r0, _0828F340
 	str r0, [sp, #8]
@@ -3793,9 +3793,9 @@ _0828F2F0:
 	beq _0828F352
 	b _0828F3AC
 	.align 2, 0
-_0828F340: .4byte 0x04000071
-_0828F344: .4byte 0x04000078
-_0828F348: .4byte 0x04000079
+_0828F340: .4byte REG_BASE + 0x71
+_0828F344: .4byte REG_NR41
+_0828F348: .4byte REG_NR42
 _0828F34C:
 	cmp r6, #3
 	beq _0828F364
@@ -3843,7 +3843,7 @@ _0828F38C:
 	movs r0, #0xc0
 	b _0828F3C6
 	.align 2, 0
-_0828F3A0: .4byte 0x04000090
+_0828F3A0: .4byte REG_WAVE_RAM
 _0828F3A4:
 	movs r1, #0x80
 	rsbs r1, r1, #0
@@ -4109,7 +4109,7 @@ _0828F55E:
 	ldr r1, _0828F58C
 	b _0828F59A
 	.align 2, 0
-_0828F588: .4byte 0x04000089
+_0828F588: .4byte REG_BASE + 0x89
 _0828F58C: .4byte 0x000007FC
 _0828F590:
 	cmp r0, #0x7f
@@ -4188,7 +4188,7 @@ _0828F5D6:
 	strb r0, [r4, #0x1a]
 	b _0828F65C
 	.align 2, 0
-_0828F620: .4byte 0x04000081
+_0828F620: .4byte REG_NR51
 _0828F624: .4byte gCgb3Vol
 _0828F628:
 	movs r0, #0xf
@@ -5141,10 +5141,10 @@ _0828FC4E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0828FCB8: .4byte 0x03007140
+_0828FCB8: .4byte sM4aWork5
 _0828FCBC: .4byte 0x030070D0
-_0828FCC0: .4byte 0x03007490
-_0828FCC4: .4byte 0x03007350
+_0828FCC0: .4byte sM4aWork12
+_0828FCC4: .4byte sM4aWork11
 _0828FCC8: .4byte 0x68736D53
 	thumb_func_end SetPokemonCryTone
 
@@ -5158,7 +5158,7 @@ SetPokemonCryVolume: @ 0x0828FCCC
 	strb r0, [r2, #0x1d]
 	bx lr
 	.align 2, 0
-_0828FCDC: .4byte 0x03007490
+_0828FCDC: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryVolume
 
 	thumb_func_start SetPokemonCryPanpot
@@ -5173,7 +5173,7 @@ SetPokemonCryPanpot: @ 0x0828FCE0
 	strb r0, [r2]
 	bx lr
 	.align 2, 0
-_0828FCF4: .4byte 0x03007490
+_0828FCF4: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryPanpot
 
 	thumb_func_start SetPokemonCryPitch
@@ -5205,7 +5205,7 @@ SetPokemonCryPitch: @ 0x0828FCF8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828FD2C: .4byte 0x03007490
+_0828FD2C: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryPitch
 
 	thumb_func_start SetPokemonCryLength
@@ -5214,7 +5214,7 @@ SetPokemonCryLength: @ 0x0828FD30
 	strh r0, [r1, #0x2e]
 	bx lr
 	.align 2, 0
-_0828FD38: .4byte 0x03007490
+_0828FD38: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryLength
 
 	thumb_func_start SetPokemonCryRelease
@@ -5224,7 +5224,7 @@ SetPokemonCryRelease: @ 0x0828FD3C
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_0828FD44: .4byte 0x03007490
+_0828FD44: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryRelease
 
 	thumb_func_start SetPokemonCryProgress
@@ -5233,7 +5233,7 @@ SetPokemonCryProgress: @ 0x0828FD48
 	str r0, [r1, #0x20]
 	bx lr
 	.align 2, 0
-_0828FD50: .4byte 0x03007490
+_0828FD50: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryProgress
 
 	thumb_func_start IsPokemonCryPlaying
@@ -5270,7 +5270,7 @@ SetPokemonCryChorus: @ 0x0828FD6C
 	strb r0, [r2, #0x19]
 	b _0828FD92
 	.align 2, 0
-_0828FD88: .4byte 0x03007490
+_0828FD88: .4byte sM4aWork12
 _0828FD8C:
 	ldr r1, _0828FD94
 	movs r0, #1
@@ -5278,7 +5278,7 @@ _0828FD8C:
 _0828FD92:
 	bx lr
 	.align 2, 0
-_0828FD94: .4byte 0x03007490
+_0828FD94: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryChorus
 
 	thumb_func_start SetPokemonCryStereo
@@ -5297,7 +5297,7 @@ SetPokemonCryStereo: @ 0x0828FD98
 	b _0828FDCA
 	.align 2, 0
 _0828FDB0: .4byte 0x03007FF0
-_0828FDB4: .4byte 0x04000082
+_0828FDB4: .4byte REG_SOUNDCNT_H
 _0828FDB8: .4byte 0x0000210E
 _0828FDBC:
 	ldr r1, _0828FDD0
@@ -5311,7 +5311,7 @@ _0828FDCA:
 	strb r0, [r2, #9]
 	bx lr
 	.align 2, 0
-_0828FDD0: .4byte 0x04000082
+_0828FDD0: .4byte REG_SOUNDCNT_H
 _0828FDD4: .4byte 0x00003302
 	thumb_func_end SetPokemonCryStereo
 
@@ -5321,6 +5321,6 @@ SetPokemonCryPriority: @ 0x0828FDD8
 	strb r0, [r1, #2]
 	bx lr
 	.align 2, 0
-_0828FDE0: .4byte 0x03007490
+_0828FDE0: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryPriority
 

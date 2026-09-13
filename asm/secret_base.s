@@ -2448,7 +2448,7 @@ _080EAA1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080EAA44: .4byte 0x03006050
+_080EAA44: .4byte sSaveAndFrontendWork24
 _080EAA48: .4byte sRegistryListMenuTemplate
 	thumb_func_end BuildRegistryMenuItems
 
@@ -2496,7 +2496,7 @@ FinalizeRegistryMenu: @ 0x080EAA60
 	bx r0
 	.align 2, 0
 _080EAA9C: .4byte 0x03005B68
-_080EAAA0: .4byte 0x03006050
+_080EAAA0: .4byte sSaveAndFrontendWork24
 	thumb_func_end FinalizeRegistryMenu
 
 	thumb_func_start AddRegistryMenuScrollArrows

@@ -100,7 +100,7 @@ _08177BAC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08177BB8: .4byte 0x03002360
+_08177BB8: .4byte gMain
 _08177BBC: .4byte .LInitBerryTagScreen_JumpTable
 .LInitBerryTagScreen_JumpTable: @ jump table
 	.4byte .LInitBerryTagScreen_Case0 @ case 0
@@ -222,7 +222,7 @@ _08177CC4:
 	b _08177CF4
 	.align 2, 0
 _08177CD4: .4byte gPaletteFade
-_08177CD8: .4byte 0x03002360
+_08177CD8: .4byte gMain
 _08177CDC:
 	ldr r0, _08177CEC
 	bl SetVBlankCallback
@@ -719,7 +719,7 @@ _08178104: .4byte gText_ThreeMarks
 	thumb_func_end BerryTagScreen_PrintBerrySize
 
 	thumb_func_start PrintBerryFirmness
-PrintBerryFirmness: @ 0x08178108
+PrintBerryFirmness:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r0, _0817815C
@@ -781,7 +781,7 @@ _08178184: .4byte gText_ThreeMarks
 	thumb_func_end PrintBerryFirmness
 
 	thumb_func_start PrintBerryDescription1
-PrintBerryDescription1: @ 0x08178188
+PrintBerryDescription1:
 	push {lr}
 	sub sp, #0xc
 	ldr r0, _081781B8
@@ -864,7 +864,7 @@ _08178220: .4byte 0x00001802
 	thumb_func_end CreateBerrySprite
 
 	thumb_func_start DestroyBerrySprite
-DestroyBerrySprite: @ 0x08178224
+DestroyBerrySprite:
 	push {lr}
 	ldr r0, _08178248
 	ldr r0, [r0]
@@ -887,7 +887,7 @@ _08178250: .4byte gSprites
 	thumb_func_end DestroyBerrySprite
 
 	thumb_func_start CreateFlavorCircleSprites
-CreateFlavorCircleSprites: @ 0x08178254
+CreateFlavorCircleSprites:
 	push {r4, lr}
 	movs r0, #0x3c
 	bl CreateBerryFlavorCircleSprite
@@ -1166,7 +1166,7 @@ _08178484: .4byte gSprites
 	thumb_func_end DestroyFlavorCircleSprites
 
 	thumb_func_start PrepareToCloseBerryTagScreen
-PrepareToCloseBerryTagScreen: @ 0x08178488
+PrepareToCloseBerryTagScreen:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1253,7 +1253,7 @@ Task_HandleInput: @ 0x0817850C
 	b _0817855E
 	.align 2, 0
 _08178538: .4byte gPaletteFade
-_0817853C: .4byte 0x03002360
+_0817853C: .4byte gMain
 _08178540:
 	cmp r1, #0x80
 	bne _0817854E
@@ -1276,7 +1276,7 @@ _0817855E:
 	thumb_func_end Task_HandleInput
 
 	thumb_func_start TryChangeDisplayedBerry
-TryChangeDisplayedBerry: @ 0x08178564
+TryChangeDisplayedBerry:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1411,7 +1411,7 @@ _08178660: .4byte sBerryTag
 	thumb_func_end HandleBagCursorPositionChange
 
 	thumb_func_start Task_DisplayAnotherBerry
-Task_DisplayAnotherBerry: @ 0x08178664
+Task_DisplayAnotherBerry:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1638,7 +1638,7 @@ VBlankCB_BerryTagScreen: @ 0x081787FC
 	thumb_func_end VBlankCB_BerryTagScreen
 
 	thumb_func_start CheckLanguageMatch
-CheckLanguageMatch: @ 0x08178810
+CheckLanguageMatch:
 	push {lr}
 	movs r2, #0
 	ldr r1, _08178828
@@ -1767,7 +1767,7 @@ _0817892C: .4byte gText_EventLoadError
 	thumb_func_end GetEventLoadMessage
 
 	thumb_func_start CB2_MysteryEventMenu
-CB2_MysteryEventMenu: @ 0x08178930
+CB2_MysteryEventMenu:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r1, _08178950
@@ -1786,7 +1786,7 @@ _08178946:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08178950: .4byte 0x03002360
+_08178950: .4byte gMain
 _08178954: .4byte .LCB2_MysteryEventMenu_JumpTable
 .LCB2_MysteryEventMenu_JumpTable: @ jump table
 	.4byte .LCB2_MysteryEventMenu_Case0 @ case 0
@@ -1850,7 +1850,7 @@ _081789D8:
 	.align 2, 0
 _081789F4: .4byte gPaletteFade
 _081789F8: .4byte gBerryTagScreenData_085CD0DC
-_081789FC: .4byte 0x03002360
+_081789FC: .4byte gMain
 .LCB2_MysteryEventMenu_Case2:
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -1873,7 +1873,7 @@ _08178A0E:
 	bl OpenLink
 	b _08178D10
 	.align 2, 0
-_08178A2C: .4byte 0x03002360
+_08178A2C: .4byte gMain
 _08178A30: .4byte gLinkType
 _08178A34: .4byte 0x00005501
 .LCB2_MysteryEventMenu_Case3:
@@ -1909,9 +1909,9 @@ _08178A50:
 	strb r0, [r1]
 	b _08178BB8
 	.align 2, 0
-_08178A78: .4byte 0x03003180
+_08178A78: .4byte sLinkWork26
 _08178A7C: .4byte gBerryTagScreenData_085CD0FE
-_08178A80: .4byte 0x03002360
+_08178A80: .4byte gMain
 .LCB2_MysteryEventMenu_Case4:
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -1958,7 +1958,7 @@ _08178A92:
 	adds r1, r4, r2
 	b _08178CF4
 	.align 2, 0
-_08178AE8: .4byte 0x03002360
+_08178AE8: .4byte gMain
 _08178AEC: .4byte gBerryTagScreenData_085CD0FE + 0x25
 _08178AF0:
 	adds r0, r2, #0
@@ -2012,7 +2012,7 @@ _08178B20:
 	.align 2, 0
 _08178B58: .4byte 0x030031C4
 _08178B5C: .4byte gStringVar4
-_08178B60: .4byte 0x03002360
+_08178B60: .4byte gMain
 _08178B64:
 	bl CheckLanguageMatch
 	lsls r0, r0, #0x18
@@ -2052,7 +2052,7 @@ _08178BAA:
 	b _08178D10
 	.align 2, 0
 _08178BB0: .4byte gStringVar4
-_08178BB4: .4byte 0x03002360
+_08178BB4: .4byte gMain
 _08178BB8:
 	ldr r4, _08178BDC
 	ldrh r1, [r4, #0x2e]
@@ -2073,7 +2073,7 @@ _08178BD6:
 	strb r0, [r1]
 	b _08178D10
 	.align 2, 0
-_08178BDC: .4byte 0x03002360
+_08178BDC: .4byte gMain
 .LCB2_MysteryEventMenu_Case7:
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -2097,7 +2097,7 @@ _08178BFC:
 	adds r1, r1, r2
 	b _08178CF4
 	.align 2, 0
-_08178C0C: .4byte 0x03002360
+_08178C0C: .4byte gMain
 .LCB2_MysteryEventMenu_Case9:
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -2111,7 +2111,7 @@ _08178C0C: .4byte 0x03002360
 	adds r1, r1, r2
 	b _08178CF4
 	.align 2, 0
-_08178C28: .4byte 0x03002360
+_08178C28: .4byte gMain
 .LCB2_MysteryEventMenu_Case11:
 	ldr r0, _08178C64
 	ldrb r6, [r0]
@@ -2157,7 +2157,7 @@ _08178C70: .4byte gStringVar4
 	b _08178CF4
 	.align 2, 0
 _08178C90: .4byte gStringVar4
-_08178C94: .4byte 0x03002360
+_08178C94: .4byte gMain
 .LCB2_MysteryEventMenu_Case13:
 	movs r0, #0
 	bl IsTextPrinterActive
@@ -2176,7 +2176,7 @@ _08178C94: .4byte 0x03002360
 	strb r2, [r0]
 	b _08178D10
 	.align 2, 0
-_08178CBC: .4byte 0x03002360
+_08178CBC: .4byte gMain
 _08178CC0: .4byte sMysteryEventMenuUnused
 .LCB2_MysteryEventMenu_Case14:
 	ldrh r1, [r4, #0x2e]
@@ -2210,7 +2210,7 @@ _08178CF4:
 	strb r0, [r1]
 	b _08178D10
 	.align 2, 0
-_08178CFC: .4byte 0x03002360
+_08178CFC: .4byte gMain
 .LCB2_MysteryEventMenu_Case16:
 	ldr r0, _08178D6C
 	ldrb r1, [r0, #7]
@@ -2260,9 +2260,9 @@ _08178D50:
 	bx r0
 	.align 2, 0
 _08178D6C: .4byte gPaletteFade
-_08178D70: .4byte 0x03003180
+_08178D70: .4byte sLinkWork26
 _08178D74: .4byte gStringVar4
-_08178D78: .4byte 0x03002360
+_08178D78: .4byte gMain
 	thumb_func_end CB2_MysteryEventMenu
 
 	thumb_func_start BerryTagScreen_PrintMysteryMenuText

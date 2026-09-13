@@ -3631,7 +3631,7 @@ HBlankCB_RayDescends: @ 0x081D7D88
 	.align 2, 0
 _081D7DB8: .4byte sRayquazaScenePtr
 _081D7DBC: .4byte 0x00002008
-_081D7DC0: .4byte 0x04000052
+_081D7DC0: .4byte REG_BLDALPHA
 _081D7DC4: .4byte 0x00000D08
 _081D7DC8:
 	ldr r1, _081D7DF4
@@ -3658,7 +3658,7 @@ _081D7DCE:
 	adds r0, r4, #4
 	b _081D7E0E
 	.align 2, 0
-_081D7DF4: .4byte 0x04000052
+_081D7DF4: .4byte REG_BLDALPHA
 _081D7DF8: .4byte sRayquazaScenePtr
 _081D7DFC: .4byte 0x00002008
 _081D7E00: .4byte 0x00001FFF

@@ -46,7 +46,7 @@ _08017EFE:
 	beq _08017F1A
 	b _080180D8
 	.align 2, 0
-_08017F08: .4byte 0x03002360
+_08017F08: .4byte gMain
 _08017F0C:
 	cmp r0, #2
 	bne _08017F12
@@ -264,7 +264,7 @@ _0801810C: .4byte sMysteryGiftMenuWork
 	thumb_func_end c2_mystery_gift
 
 	thumb_func_start c2_ereader
-c2_ereader: @ 0x08018110
+c2_ereader:
 	push {lr}
 	movs r0, #1
 	bl HandleMysteryGiftOrEReaderSetup
@@ -285,7 +285,7 @@ _08018134: .4byte sMysteryGiftMenuWork
 	thumb_func_end c2_ereader
 
 	thumb_func_start MainCB_FreeAllBuffersAndReturnToInitTitleScreen
-MainCB_FreeAllBuffersAndReturnToInitTitleScreen: @ 0x08018138
+MainCB_FreeAllBuffersAndReturnToInitTitleScreen:
 	push {lr}
 	ldr r1, _08018178
 	movs r0, #0
@@ -313,7 +313,7 @@ _0801817C: .4byte CB2_InitTitleScreen
 	thumb_func_end MainCB_FreeAllBuffersAndReturnToInitTitleScreen
 
 	thumb_func_start PrintMysteryGiftOrEReaderTopMenu
-PrintMysteryGiftOrEReaderTopMenu: @ 0x08018180
+PrintMysteryGiftOrEReaderTopMenu:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	lsls r0, r0, #0x18
@@ -406,7 +406,7 @@ MG_DrawTextBorder: @ 0x0801822C
 	thumb_func_end MG_DrawTextBorder
 
 	thumb_func_start MG_DrawCheckerboardPattern
-MG_DrawCheckerboardPattern: @ 0x08018240
+MG_DrawCheckerboardPattern:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -575,7 +575,7 @@ _08018384: .4byte sMG_Ereader_TextColor_2
 	thumb_func_end AddTextPrinterToWindow1
 
 	thumb_func_start ClearTextWindow
-ClearTextWindow: @ 0x08018388
+ClearTextWindow:
 	push {lr}
 	movs r0, #1
 	bl rbox_fill_rectangle
@@ -636,7 +636,7 @@ _080183F0:
 	b _0801842A
 	.align 2, 0
 _080183F8: .4byte sMysteryGiftMenuState
-_080183FC: .4byte 0x03002360
+_080183FC: .4byte gMain
 _08018400:
 	movs r0, #1
 	str r0, [sp]
@@ -671,7 +671,7 @@ _0801842E:
 	thumb_func_end MG_PrintTextOnWindow1AndWaitButton
 
 	thumb_func_start HideDownArrow
-HideDownArrow: @ 0x08018438
+HideDownArrow:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -693,7 +693,7 @@ _0801845C: .4byte sMysteryGiftMenuState
 	thumb_func_end HideDownArrow
 
 	thumb_func_start ShowDownArrow
-ShowDownArrow: @ 0x08018460
+ShowDownArrow:
 	push {lr}
 	sub sp, #0xc
 	movs r0, #1
@@ -715,7 +715,7 @@ _08018484: .4byte sMysteryGiftMenuState
 	thumb_func_end ShowDownArrow
 
 	thumb_func_start unref_HideDownArrowAndWaitButton
-unref_HideDownArrowAndWaitButton: @ 0x08018488
+unref_HideDownArrowAndWaitButton:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
@@ -737,7 +737,7 @@ _08018498:
 	strb r0, [r4]
 	b _080184C0
 	.align 2, 0
-_080184B0: .4byte 0x03002360
+_080184B0: .4byte gMain
 _080184B4:
 	bl ShowDownArrow
 	movs r0, #0
@@ -834,7 +834,7 @@ _0801855C: .4byte sWindowTemplate_ThreeOptions
 	thumb_func_end MysteryGift_HandleThreeOptionMenu
 
 	thumb_func_start mevent_message_print_and_prompt_yes_no
-mevent_message_print_and_prompt_yes_no: @ 0x08018560
+mevent_message_print_and_prompt_yes_no:
 	push {r4, r5, r6, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -1154,7 +1154,7 @@ _080187FC:
 	thumb_func_end HandleMysteryGiftListMenu
 
 	thumb_func_start ValidateCardOrNews
-ValidateCardOrNews: @ 0x08018804
+ValidateCardOrNews:
 	push {lr}
 	cmp r0, #0
 	beq _08018810
@@ -1168,7 +1168,7 @@ _08018814:
 	thumb_func_end ValidateCardOrNews
 
 	thumb_func_start HandleLoadWonderCardOrNews
-HandleLoadWonderCardOrNews: @ 0x08018818
+HandleLoadWonderCardOrNews:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrb r0, [r5]
@@ -1220,7 +1220,7 @@ _0801886E:
 	thumb_func_end HandleLoadWonderCardOrNews
 
 	thumb_func_start DestroyNewsOrCard
-DestroyNewsOrCard: @ 0x08018874
+DestroyNewsOrCard:
 	push {lr}
 	cmp r0, #0
 	bne _08018880
@@ -1352,7 +1352,7 @@ _08018954:
 	strb r0, [r4]
 	b _0801896C
 	.align 2, 0
-_0801895C: .4byte 0x03002360
+_0801895C: .4byte gMain
 .Lmevent_save_game_Case4:
 	movs r0, #0
 	strb r0, [r4]
@@ -1368,7 +1368,7 @@ _0801896E:
 	thumb_func_end mevent_save_game
 
 	thumb_func_start mevent_message
-mevent_message: @ 0x08018974
+mevent_message:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -2269,7 +2269,7 @@ _0801908E:
 _0801909A:
 	b _080190BE
 	.align 2, 0
-_0801909C: .4byte 0x03002360
+_0801909C: .4byte gMain
 _080190A0:
 	ldr r0, _080190B4
 	ldrh r0, [r0, #0x2e]
@@ -2280,7 +2280,7 @@ _080190A0:
 	beq _080190BE
 	b .Ltask00_mystery_gift_Case19
 	.align 2, 0
-_080190B4: .4byte 0x03002360
+_080190B4: .4byte gMain
 _080190B8:
 	bl MENews_RemoveScrollIndicatorArrowPair
 	b _0801918C

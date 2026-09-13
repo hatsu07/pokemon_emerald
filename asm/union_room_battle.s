@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start WaitUnionRoomPlayerEnterExitMovement
-WaitUnionRoomPlayerEnterExitMovement: @ 0x08019548
+WaitUnionRoomPlayerEnterExitMovement:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _08019584
@@ -150,7 +150,7 @@ _08019660:
 	thumb_func_end AnimateUnionRoomPlayerDespawn
 
 	thumb_func_start AnimateUnionRoomPlayerSpawn
-AnimateUnionRoomPlayerSpawn: @ 0x08019668
+AnimateUnionRoomPlayerSpawn:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -242,7 +242,7 @@ _08019718:
 	thumb_func_end AnimateUnionRoomPlayerSpawn
 
 	thumb_func_start SpawnGroupLeader
-SpawnGroupLeader: @ 0x08019720
+SpawnGroupLeader:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r6, r2, #0
@@ -395,7 +395,7 @@ _0801982E:
 	thumb_func_end AnimateUnionRoomPlayer
 
 	thumb_func_start Task_AnimateUnionRoomPlayers
-Task_AnimateUnionRoomPlayers: @ 0x08019838
+Task_AnimateUnionRoomPlayers:
 	push {r4, r5, lr}
 	ldr r5, _08019868
 	ldr r0, [r5]
@@ -428,7 +428,7 @@ _08019874: .4byte sAssert_UnionObjWorkNotNull
 	thumb_func_end Task_AnimateUnionRoomPlayers
 
 	thumb_func_start CreateTask_AnimateUnionRoomPlayers
-CreateTask_AnimateUnionRoomPlayers: @ 0x08019878
+CreateTask_AnimateUnionRoomPlayers:
 	push {r4, lr}
 	ldr r4, _08019898
 	adds r0, r4, #0
@@ -1760,7 +1760,7 @@ _0801A304:
 	bl CyclePalette
 	b _0801A36C
 	.align 2, 0
-_0801A31C: .4byte 0x03002360
+_0801A31C: .4byte gMain
 _0801A320: .4byte 0x03005B60
 _0801A324: .4byte 0x03000DAC
 _0801A328: .4byte 0x03005B68
@@ -2323,7 +2323,7 @@ _0801A73E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801A748: .4byte 0x03002360
+_0801A748: .4byte gMain
 _0801A74C: .4byte .LCB2_UnionRoomBattle_JumpTable
 .LCB2_UnionRoomBattle_JumpTable: @ jump table
 	.4byte .LCB2_UnionRoomBattle_Case0 @ case 0
@@ -2444,7 +2444,7 @@ _0801A8BC: .4byte sUnionRoomBattleTaskData
 _0801A8C0: .4byte sUnionRoomBattleBgTemplates
 _0801A8C4: .4byte sUnionRoomBattleWindowTemplates
 _0801A8C8: .4byte VBlankCB_UnionRoomBattle
-_0801A8CC: .4byte 0x03002360
+_0801A8CC: .4byte gMain
 .LCB2_UnionRoomBattle_Case1:
 	ldr r0, _0801A8EC
 	ldr r0, [r0]
@@ -2463,7 +2463,7 @@ _0801A8E2:
 	.align 2, 0
 _0801A8EC: .4byte sUnionRoomBattleTaskData
 _0801A8F0: .4byte gText_CommStandbyAwaitingOtherPlayer
-_0801A8F4: .4byte 0x03002360
+_0801A8F4: .4byte gMain
 .LCB2_UnionRoomBattle_Case2:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -2480,7 +2480,7 @@ _0801A8F4: .4byte 0x03002360
 	adds r1, r1, r0
 	b _0801AA5E
 	.align 2, 0
-_0801A918: .4byte 0x03002360
+_0801A918: .4byte gMain
 .LCB2_UnionRoomBattle_Case3:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -2518,7 +2518,7 @@ _0801A94E:
 	b _0801AA5E
 	.align 2, 0
 _0801A964: .4byte gBlockSendBuffer
-_0801A968: .4byte 0x03002360
+_0801A968: .4byte gMain
 .LCB2_UnionRoomBattle_Case4:
 	bl GetBlockReceivedStatus
 	lsls r0, r0, #0x18
@@ -2552,7 +2552,7 @@ _0801A97A:
 	b _0801A9EA
 	.align 2, 0
 _0801A9AC: .4byte gBlockRecvBuffer
-_0801A9B0: .4byte 0x03002360
+_0801A9B0: .4byte gMain
 _0801A9B4:
 	bl SetCloseLinkCallback
 	ldr r4, _0801A9D8
@@ -2571,7 +2571,7 @@ _0801A9B4:
 	b _0801A9EA
 	.align 2, 0
 _0801A9D8: .4byte gBlockRecvBuffer
-_0801A9DC: .4byte 0x03002360
+_0801A9DC: .4byte gMain
 _0801A9E0:
 	ldr r0, _0801A9F4
 	movs r1, #0x87
@@ -2583,7 +2583,7 @@ _0801A9EA:
 	bl ResetBlockReceivedFlags
 	b .LCB2_UnionRoomBattle_Case5_10_11_12_13_14_15_16_17_18_19_20_21_22_23_24_25_26_27_28_29_30_31_32_33_34_35_36_37_38_39_40_41_42_43_44_45_46_47_48_49
 	.align 2, 0
-_0801A9F4: .4byte 0x03002360
+_0801A9F4: .4byte gMain
 .LCB2_UnionRoomBattle_Case50:
 	bl UpdatePaletteFade
 	lsls r0, r0, #0x18
@@ -2596,7 +2596,7 @@ _0801A9F4: .4byte 0x03002360
 	adds r1, r1, r2
 	b _0801AA5E
 	.align 2, 0
-_0801AA10: .4byte 0x03002360
+_0801AA10: .4byte gMain
 .LCB2_UnionRoomBattle_Case51:
 	bl IsLinkTaskFinished
 	lsls r0, r0, #0x18

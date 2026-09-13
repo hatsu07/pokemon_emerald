@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ResetBgs
-ResetBgs: @ 0x08001308
+ResetBgs:
 	push {lr}
 	bl ResetBgControlStructs
 	ldr r1, _0800131C
@@ -18,7 +18,7 @@ _0800131C: .4byte 0x030008E0
 	thumb_func_end ResetBgs
 
 	thumb_func_start SetBgModeInternal
-SetBgModeInternal: @ 0x08001320
+SetBgModeInternal:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r3, _08001334
@@ -90,7 +90,7 @@ _08001394: .4byte sZeroedBgControlStruct
 	thumb_func_end Unused_ResetBgControlStruct
 
 	thumb_func_start SetBgControlAttributes
-SetBgControlAttributes: @ 0x08001398
+SetBgControlAttributes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -345,7 +345,7 @@ _08001572:
 	thumb_func_end GetBgControlAttribute
 
 	thumb_func_start LoadBgVram
-LoadBgVram: @ 0x08001578
+LoadBgVram:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -421,7 +421,7 @@ _080015F6:
 	thumb_func_end LoadBgVram
 
 	thumb_func_start ShowBgInternal
-ShowBgInternal: @ 0x08001600
+ShowBgInternal:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -688,12 +688,12 @@ _080017E4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080017F8: .4byte 0x03000938
+_080017F8: .4byte sBgWork4
 _080017FC: .4byte 0x03002FF4
 	thumb_func_end ResetBgsAndClearDma3BusyFlags
 
 	thumb_func_start InitBgsFromTemplates
-InitBgsFromTemplates: @ 0x08001800
+InitBgsFromTemplates:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -964,7 +964,7 @@ _080019FE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08001A0C: .4byte 0x03000938
+_08001A0C: .4byte sBgWork4
 _08001A10: .4byte 0x03002FF4
 	thumb_func_end LoadBgTiles
 
@@ -999,7 +999,7 @@ LoadBgTilemap: @ 0x08001A14
 	adds r0, r3, #0
 	b _08001A56
 	.align 2, 0
-_08001A50: .4byte 0x03000938
+_08001A50: .4byte sBgWork4
 _08001A54:
 	ldr r0, _08001A60
 _08001A56:
@@ -1080,7 +1080,7 @@ _08001AE0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08001AE8: .4byte 0x03000938
+_08001AE8: .4byte sBgWork4
 	thumb_func_end Unused_LoadBgPalette
 
 	thumb_func_start IsDma3ManagerBusyWithBgCopy
@@ -1120,7 +1120,7 @@ _08001AFC:
 	movs r0, #1
 	b _08001B42
 	.align 2, 0
-_08001B30: .4byte 0x03000938
+_08001B30: .4byte sBgWork4
 _08001B34:
 	ldr r0, [r4]
 	bics r0, r6
@@ -1953,7 +1953,7 @@ _0800215C: .4byte 0x030008F8
 	thumb_func_end SetBgTilemapBuffer
 
 	thumb_func_start UnsetBgTilemapBuffer
-UnsetBgTilemapBuffer: @ 0x08002160
+UnsetBgTilemapBuffer:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1982,7 +1982,7 @@ _08002190: .4byte 0x030008F8
 	thumb_func_end UnsetBgTilemapBuffer
 
 	thumb_func_start GetBgTilemapBuffer
-GetBgTilemapBuffer: @ 0x08002194
+GetBgTilemapBuffer:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2076,7 +2076,7 @@ _08002244: .4byte 0x030008F8
 	thumb_func_end CopyToBgTilemapBuffer
 
 	thumb_func_start CopyBgTilemapBufferToVram
-CopyBgTilemapBufferToVram: @ 0x08002248
+CopyBgTilemapBufferToVram:
 	push {r4, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -3011,7 +3011,7 @@ _08002930:
 	thumb_func_end GetBgMetricTextMode
 
 	thumb_func_start GetBgMetricAffineMode
-GetBgMetricAffineMode: @ 0x08002938
+GetBgMetricAffineMode:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3066,7 +3066,7 @@ _0800298A:
 	thumb_func_end GetBgMetricAffineMode
 
 	thumb_func_start GetTileMapIndexFromCoords
-GetTileMapIndexFromCoords: @ 0x08002990
+GetTileMapIndexFromCoords:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [sp, #8]
@@ -3237,7 +3237,7 @@ IsTileMapOutsideWram: @ 0x08002A8C
 	b _08002AB2
 	.align 2, 0
 _08002AA8: .4byte 0x030008F8
-_08002AAC: .4byte 0x03008000
+_08002AAC: .4byte IWRAM_END
 _08002AB0:
 	movs r0, #1
 _08002AB2:
@@ -3245,4 +3245,3 @@ _08002AB2:
 	bx r1
 	.align 2, 0
 	thumb_func_end IsTileMapOutsideWram
-

@@ -46,7 +46,7 @@ _08179A64:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08179A70: .4byte 0x03002360
+_08179A70: .4byte gMain
 _08179A74: .4byte .LTransitionToPokeblockFeedScene_JumpTable
 .LTransitionToPokeblockFeedScene_JumpTable: @ jump table
 	.4byte .LTransitionToPokeblockFeedScene_Case0 @ case 0
@@ -78,7 +78,7 @@ _08179A74: .4byte .LTransitionToPokeblockFeedScene_JumpTable
 	.align 2, 0
 _08179ACC: .4byte sPokeblockFeed
 _08179AD0: .4byte 0x00001084
-_08179AD4: .4byte 0x03002360
+_08179AD4: .4byte gMain
 .LTransitionToPokeblockFeedScene_Case1:
 	bl ResetPaletteFade
 	ldr r2, _08179AE8
@@ -96,7 +96,7 @@ _08179AE8: .4byte gPaletteFade
 	adds r1, r1, r2
 	b _08179BF2
 	.align 2, 0
-_08179AFC: .4byte 0x03002360
+_08179AFC: .4byte gMain
 .LTransitionToPokeblockFeedScene_Case3:
 	bl FreeAllSpritePalettes
 	b _08179BEA
@@ -108,7 +108,7 @@ _08179AFC: .4byte 0x03002360
 	adds r1, r1, r2
 	b _08179BF2
 	.align 2, 0
-_08179B14: .4byte 0x03002360
+_08179B14: .4byte gMain
 .LTransitionToPokeblockFeedScene_Case5:
 	bl HandleInitBackgrounds
 	b _08179BEA
@@ -120,7 +120,7 @@ _08179B14: .4byte 0x03002360
 	adds r1, r1, r2
 	b _08179BF2
 	.align 2, 0
-_08179B2C: .4byte 0x03002360
+_08179B2C: .4byte gMain
 .LTransitionToPokeblockFeedScene_Case7:
 	ldr r0, _08179B48
 	ldrb r1, [r0]
@@ -178,7 +178,7 @@ _08179B90: .4byte 0x0000105D
 	adds r1, r1, r2
 	b _08179BF2
 	.align 2, 0
-_08179BAC: .4byte 0x03002360
+_08179BAC: .4byte gMain
 .LTransitionToPokeblockFeedScene_Case11:
 	bl LaunchPokeblockFeedTask
 	b _08179BEA
@@ -194,7 +194,7 @@ _08179BAC: .4byte 0x03002360
 	adds r1, r1, r2
 	b _08179BF2
 	.align 2, 0
-_08179BCC: .4byte 0x03002360
+_08179BCC: .4byte gMain
 .LTransitionToPokeblockFeedScene_Case13:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -221,7 +221,7 @@ _08179BF2:
 	b _08179C1C
 	.align 2, 0
 _08179BFC: .4byte gPaletteFade
-_08179C00: .4byte 0x03002360
+_08179C00: .4byte gMain
 _08179C04:
 	ldr r0, _08179C14
 	bl SetVBlankCallback
@@ -903,7 +903,7 @@ _0817A1BC:
 _0817A1C4: .4byte gPaletteFade
 _0817A1C8: .4byte 0x030074D0
 _0817A1CC: .4byte 0x0000FFFF
-_0817A1D0: .4byte 0x03002360
+_0817A1D0: .4byte gMain
 _0817A1D4: .4byte sPokeblockFeed
 	thumb_func_end Task_ReturnAfterPaletteFade
 

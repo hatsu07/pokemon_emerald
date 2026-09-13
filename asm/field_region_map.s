@@ -90,7 +90,7 @@ _08170054: .4byte VBCB_FieldUpdateRegionMap
 	thumb_func_end MCB2_InitRegionMapRegisters
 
 	thumb_func_start VBCB_FieldUpdateRegionMap
-VBCB_FieldUpdateRegionMap: @ 0x08170058
+VBCB_FieldUpdateRegionMap:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -114,7 +114,7 @@ MCB2_FieldUpdateRegionMap: @ 0x0817006C
 	thumb_func_end MCB2_FieldUpdateRegionMap
 
 	thumb_func_start FieldUpdateRegionMap
-FieldUpdateRegionMap: @ 0x08170088
+FieldUpdateRegionMap:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, _081700A8
@@ -297,7 +297,7 @@ _08170210: .4byte sFieldRegionMapHandler
 	thumb_func_end FieldUpdateRegionMap
 
 	thumb_func_start PrintRegionMapSecName
-PrintRegionMapSecName: @ 0x08170214
+PrintRegionMapSecName:
 	push {lr}
 	sub sp, #0xc
 	ldr r0, _08170240

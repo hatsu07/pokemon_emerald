@@ -604,7 +604,7 @@ _080AC1A8:
 	ble _080AC21E
 	b _080AC20C
 	.align 2, 0
-_080AC1BC: .4byte 0x04000048
+_080AC1BC: .4byte REG_WININ
 _080AC1C0: .4byte 0x00003F3F
 .LUpdateDroughtBlend_Case2:
 	ldrh r0, [r4, #0xc]

@@ -967,8 +967,8 @@ _080A396A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3974: .4byte 0x03007510
-_080A3978: .4byte 0x03007550
+_080A3974: .4byte gMPlayInfo_SE1
+_080A3978: .4byte gMPlayInfo_SE2
 _080A397C: .4byte sSoundAnimFramesToWait
 _080A3980: .4byte 0x0000FFFF
 _080A3984: .4byte gBattleAnimPicTable
@@ -1361,7 +1361,7 @@ _080A3C72:
 	bl RequestDma3Fill
 	b _080A3CC0
 	.align 2, 0
-_080A3C9C: .4byte 0x06008000
+_080A3C9C: .4byte VRAM + 0x8000
 _080A3CA0: .4byte 0x0600F000
 _080A3CA4:
 	ldr r1, _080A3DC0
@@ -1495,7 +1495,7 @@ _080A3D78:
 	movs r3, #0
 	b _080A3DF6
 	.align 2, 0
-_080A3DC0: .4byte 0x06004000
+_080A3DC0: .4byte VRAM + 0x4000
 _080A3DC4: .4byte 0x0600E000
 _080A3DC8: .4byte 0x01000800
 _080A3DCC: .4byte 0x01000400
@@ -1505,7 +1505,7 @@ _080A3DD8: .4byte gSprites
 _080A3DDC: .4byte gContestResources
 _080A3DE0: .4byte gBattle_BG1_Y
 _080A3DE4: .4byte gPlttBufferUnfaded + 0x200
-_080A3DE8: .4byte 0x04000008
+_080A3DE8: .4byte REG_BG0CNT
 _080A3DEC:
 	adds r0, r6, #0
 	bl GetBattlerPosition
@@ -1663,7 +1663,7 @@ _080A3F2E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3F3C: .4byte 0x06006000
+_080A3F3C: .4byte VRAM + 0x6000
 _080A3F40: .4byte 0x0600F000
 _080A3F44: .4byte 0x01000800
 _080A3F48: .4byte 0x01000400
@@ -1672,8 +1672,8 @@ _080A3F50: .4byte gBattle_BG2_X
 _080A3F54: .4byte gSprites
 _080A3F58: .4byte gBattle_BG2_Y
 _080A3F5C: .4byte gPlttBufferUnfaded + 0x200
-_080A3F60: .4byte 0x05000120
-_080A3F64: .4byte 0x04000008
+_080A3F60: .4byte PLTT + 0x120
+_080A3F64: .4byte REG_BG0CNT
 	thumb_func_end MoveBattlerSpriteToBG
 
 	thumb_func_start FlipBattlerBgTiles
@@ -1913,7 +1913,7 @@ _080A4124: .4byte gBattle_BG1_X
 _080A4128: .4byte gBattle_BG1_Y
 _080A412C: .4byte gPlttBufferFaded + 0x200
 _080A4130: .4byte 0xFFFFFE00
-_080A4134: .4byte 0x04000008
+_080A4134: .4byte REG_BG0CNT
 _080A4138:
 	ldr r1, _080A4168
 	lsls r0, r3, #0x10
@@ -1942,7 +1942,7 @@ _080A415E:
 _080A4168: .4byte gBattle_BG2_X
 _080A416C: .4byte gBattle_BG2_Y
 _080A4170: .4byte gPlttBufferFaded + 0x200
-_080A4174: .4byte 0x04000008
+_080A4174: .4byte REG_BG0CNT
 	thumb_func_end task_pA_ma0A_obj_to_bg_pal
 
 	thumb_func_start ScriptCmd_clearmonbg
@@ -2675,7 +2675,7 @@ IsContest: @ 0x080A46B8
 	movs r0, #0
 	b _080A46DA
 	.align 2, 0
-_080A46D0: .4byte 0x03002360
+_080A46D0: .4byte gMain
 _080A46D4: .4byte 0x00000439
 _080A46D8:
 	movs r0, #1
@@ -2960,7 +2960,7 @@ _080A4904: .4byte gDecompressionBuffer
 _080A4908: .4byte 0x0600D000
 _080A490C: .4byte 0x040000D4
 _080A4910: .4byte 0x84000200
-_080A4914: .4byte 0x06002000
+_080A4914: .4byte VRAM + 0x2000
 _080A4918:
 	ldr r5, _080A494C
 	lsls r4, r7, #1
@@ -2989,7 +2989,7 @@ _080A4946:
 	.align 2, 0
 _080A494C: .4byte gBattleAnimBackgroundTable
 _080A4950: .4byte 0x0600D000
-_080A4954: .4byte 0x06008000
+_080A4954: .4byte VRAM + 0x8000
 	thumb_func_end LoadMoveBg
 
 	thumb_func_start LoadDefaultBg
@@ -4053,8 +4053,8 @@ ScriptCmd_waitsound: @ 0x080A5134
 	.align 2, 0
 _080A516C: .4byte gAnimSoundTaskCount
 _080A5170: .4byte sSoundAnimFramesToWait
-_080A5174: .4byte 0x03007510
-_080A5178: .4byte 0x03007550
+_080A5174: .4byte gMPlayInfo_SE1
+_080A5178: .4byte gMPlayInfo_SE2
 _080A517C:
 	ldr r1, _080A518C
 	movs r0, #0
@@ -4539,7 +4539,7 @@ Cmd_stopsound: @ 0x080A550C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A5528: .4byte 0x03007510
-_080A552C: .4byte 0x03007550
+_080A5528: .4byte gMPlayInfo_SE1
+_080A552C: .4byte gMPlayInfo_SE2
 _080A5530: .4byte sBattleAnimScriptPtr
 	thumb_func_end Cmd_stopsound

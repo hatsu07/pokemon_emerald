@@ -71,7 +71,7 @@ _08092422:
 	thumb_func_end npc_apply_anim_looping
 
 	thumb_func_start obj_npc_animation_step
-obj_npc_animation_step: @ 0x08092428
+obj_npc_animation_step:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r2, r2, #0x18
@@ -107,7 +107,7 @@ _08092460:
 	thumb_func_end obj_npc_animation_step
 
 	thumb_func_start GetDirectionToFace
-GetDirectionToFace: @ 0x08092468
+GetDirectionToFace:
 	push {lr}
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
@@ -228,7 +228,7 @@ GetCollisionInDirection: @ 0x080924F8
 	thumb_func_end GetCollisionInDirection
 
 	thumb_func_start GetCollisionAtCoords
-GetCollisionAtCoords: @ 0x08092538
+GetCollisionAtCoords:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -496,7 +496,7 @@ _08092732:
 	thumb_func_end IsCoordOutsideEventObjectMovementRange
 
 	thumb_func_start IsMetatileDirectionallyImpassable
-IsMetatileDirectionallyImpassable: @ 0x08092738
+IsMetatileDirectionallyImpassable:
 	push {r4, r5, r6, r7, lr}
 	lsls r1, r1, #0x10
 	lsrs r6, r1, #0x10
@@ -542,7 +542,7 @@ _0809278A:
 	thumb_func_end IsMetatileDirectionallyImpassable
 
 	thumb_func_start DoesObjectCollideWithObjectAt
-DoesObjectCollideWithObjectAt: @ 0x08092790
+DoesObjectCollideWithObjectAt:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x10
@@ -657,7 +657,7 @@ _0809285A:
 	thumb_func_end IsBerryTreeSparkling
 
 	thumb_func_start SetBerryTreeJustPicked
-SetBerryTreeJustPicked: @ 0x08092860
+SetBerryTreeJustPicked:
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -803,7 +803,7 @@ _0809295C: .4byte gEventObjectMovementData_084E5FD0
 	thumb_func_end MoveCoordsInDirection
 
 	thumb_func_start GetMapCoordsFromSpritePos
-GetMapCoordsFromSpritePos: @ 0x08092960
+GetMapCoordsFromSpritePos:
 	push {r4, r5, lr}
 	ldr r5, _0809299C
 	ldr r4, [r5]

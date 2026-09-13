@@ -207,7 +207,7 @@ ClearFrontierRecord: @ 0x08083D88
 	.align 2, 0
 _08083DC0: .4byte 0x03005AF0
 _08083DC4: .4byte 0x0000064C
-_08083DC8: .4byte 0x05000238
+_08083DC8: .4byte PLTT + 0x238
 _08083DCC: .4byte 0x00000EE1
 _08083DD0: .4byte 0x00000EE9
 	thumb_func_end ClearFrontierRecord
@@ -354,7 +354,7 @@ _08083F40: .4byte 0x03005AEC
 _08083F44: .4byte 0x00000BB8
 _08083F48: .4byte gPlayerPartyCount
 _08083F4C: .4byte 0x00000496
-_08083F50: .4byte 0x08242678
+_08083F50: .4byte EventScript_ResetAllMapFlags
 	thumb_func_end NewGameInitData
 
 	thumb_func_start ResetMiniGamesResults

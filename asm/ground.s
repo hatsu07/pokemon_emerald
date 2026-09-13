@@ -171,7 +171,7 @@ _0811533C: .4byte DestroyAnimSprite
 	thumb_func_end AnimBoneHitProjectile
 
 	thumb_func_start AnimDirtScatter
-AnimDirtScatter: @ 0x08115340
+AnimDirtScatter:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -311,7 +311,7 @@ _0811545C: .4byte AnimMudSportDirtFalling
 	thumb_func_end AnimMudSportDirt
 
 	thumb_func_start AnimMudSportDirtRising
-AnimMudSportDirtRising: @ 0x08115460
+AnimMudSportDirtRising:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x30]
@@ -663,7 +663,7 @@ _08115700: .4byte gSprites
 	thumb_func_end AnimTask_DigBounceMovement
 
 	thumb_func_start AnimTask_DigEndBounceMovementSetInvisible
-AnimTask_DigEndBounceMovementSetInvisible: @ 0x08115704
+AnimTask_DigEndBounceMovementSetInvisible:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -712,7 +712,7 @@ _08115760: .4byte gBattle_BG2_Y
 	thumb_func_end AnimTask_DigEndBounceMovementSetInvisible
 
 	thumb_func_start AnimTask_DigUpMovement
-AnimTask_DigUpMovement: @ 0x08115764
+AnimTask_DigUpMovement:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -816,7 +816,7 @@ _08115822:
 	thumb_func_end AnimTask_DigSetVisibleUnderground
 
 	thumb_func_start AnimTask_DigRiseUpFromHole
-AnimTask_DigRiseUpFromHole: @ 0x08115828
+AnimTask_DigRiseUpFromHole:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -943,7 +943,7 @@ _0811592A:
 	thumb_func_end AnimTask_DigRiseUpFromHole
 
 	thumb_func_start SetDigScanlineEffect
-SetDigScanlineEffect: @ 0x08115930
+SetDigScanlineEffect:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -960,7 +960,7 @@ SetDigScanlineEffect: @ 0x08115930
 	b _0811595A
 	.align 2, 0
 _0811594C: .4byte gBattle_BG1_X
-_08115950: .4byte 0x04000014
+_08115950: .4byte REG_BG1HOFS
 _08115954:
 	ldr r0, _081159E0
 	ldrh r3, [r0]
@@ -1039,7 +1039,7 @@ _081159BE:
 	bx r0
 	.align 2, 0
 _081159E0: .4byte gBattle_BG2_X
-_081159E4: .4byte 0x04000018
+_081159E4: .4byte REG_BG2HOFS
 _081159E8: .4byte gScanlineEffectRegBuffers
 _081159EC: .4byte 0xA2600001
 	thumb_func_end SetDigScanlineEffect

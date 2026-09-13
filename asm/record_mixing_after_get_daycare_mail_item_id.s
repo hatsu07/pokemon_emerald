@@ -92,7 +92,7 @@ _080E7306:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E7320: .4byte 0x03001160
+_080E7320: .4byte sRecordMixingWork13
 	thumb_func_end CalculateDaycareMailRandSum
 
 	thumb_func_start GetDaycareMailRandSum
@@ -101,7 +101,7 @@ GetDaycareMailRandSum: @ 0x080E7324
 	ldrb r0, [r0]
 	bx lr
 	.align 2, 0
-_080E732C: .4byte 0x03001160
+_080E732C: .4byte sRecordMixingWork13
 	thumb_func_end GetDaycareMailRandSum
 
 	thumb_func_start ReceiveDaycareMailData
@@ -1428,7 +1428,7 @@ GetNewHallRecords: @ 0x080E7D60
 	ldr r4, _080E7D7C
 	b _080E7D88
 	.align 2, 0
-_080E7D7C: .4byte 0x03001168
+_080E7D7C: .4byte sRecordMixingWork14
 _080E7D80:
 	adds r1, r1, r2
 	ldr r6, [sp, #4]
@@ -1814,7 +1814,7 @@ _080E804C:
 	bx r0
 	.align 2, 0
 _080E805C: .4byte 0x03005AF0
-_080E8060: .4byte 0x03001168
+_080E8060: .4byte sRecordMixingWork14
 _080E8064: .4byte 0x0000057C
 	thumb_func_end GetNewHallRecords
 
@@ -2063,7 +2063,7 @@ _080E8228: .4byte sRecordMixMail
 _080E822C: .4byte 0x03005AEC
 _080E8230: .4byte 0x0000310C
 _080E8234: .4byte 0x00003030
-_080E8238: .4byte 0x03001148
+_080E8238: .4byte sRecordMixingWork7
 	thumb_func_end GetRecordMixingDaycareMail
 
 	thumb_func_start SanitizeEmeraldBattleTowerRecord
@@ -2206,7 +2206,7 @@ _080E8336:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E8340: .4byte 0x03002360
+_080E8340: .4byte gMain
 _080E8344: .4byte .LCB2_StartSoundCheckMenu_JumpTable
 .LCB2_StartSoundCheckMenu_JumpTable: @ jump table
 	.4byte _080E8368 @ case 0
@@ -2227,7 +2227,7 @@ _080E8368:
 	adds r1, r1, r0
 	b _080E8400
 	.align 2, 0
-_080E837C: .4byte 0x03002360
+_080E837C: .4byte gMain
 _080E8380:
 	bl SoundCheck_ClearTasksAndGraphicalStructs
 	b _080E83F8
@@ -2246,7 +2246,7 @@ _080E8386:
 	b _080E8400
 	.align 2, 0
 _080E83A4: .4byte sSoundDriverTestBgTemplate
-_080E83A8: .4byte 0x03002360
+_080E83A8: .4byte gMain
 _080E83AC:
 	movs r0, #0x87
 	lsls r0, r0, #3
@@ -2273,7 +2273,7 @@ _080E83C8:
 	b _080E8400
 	.align 2, 0
 _080E83E0: .4byte sSoundDriverTestWindowTemplates
-_080E83E4: .4byte 0x03002360
+_080E83E4: .4byte gMain
 _080E83E8:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -2293,7 +2293,7 @@ _080E8400:
 	strb r0, [r1]
 	b _080E8480
 	.align 2, 0
-_080E8408: .4byte 0x03002360
+_080E8408: .4byte gMain
 _080E840C:
 	bl SetupDispcnt
 	ldr r1, _080E8488
@@ -2354,7 +2354,7 @@ _080E8490: .4byte CB2_SoundCheckMenu
 _080E8494: .4byte Task_InitSoundCheckMenu_CreateWindows
 _080E8498: .4byte 0x03005B60
 _080E849C: .4byte sSoundCheckPlayBgm
-_080E84A0: .4byte 0x03002360
+_080E84A0: .4byte gMain
 	thumb_func_end CB2_StartSoundCheckMenu
 
 	thumb_func_start Task_InitSoundCheckMenu_CreateWindows
@@ -2600,7 +2600,7 @@ _080E86B4:
 	b _080E8868
 	.align 2, 0
 _080E86BC: .4byte 0x03005B60
-_080E86C0: .4byte 0x03002360
+_080E86C0: .4byte gMain
 _080E86C4: .4byte Task_DrawSubmenu
 _080E86C8:
 	movs r0, #0x80
@@ -3448,7 +3448,7 @@ Task_ProcessDriverTestInput: @ 0x080E8D68
 	str r1, [r0]
 	b _080E8F8E
 	.align 2, 0
-_080E8D90: .4byte 0x03002360
+_080E8D90: .4byte gMain
 _080E8D94: .4byte 0x03005B60
 _080E8D98: .4byte Task_InitSoundCheckMenu
 _080E8D9C:
@@ -4137,7 +4137,7 @@ _080E92EA:
 	str r1, [r0]
 	b _080E9400
 	.align 2, 0
-_080E9310: .4byte 0x03002360
+_080E9310: .4byte gMain
 _080E9314: .4byte 0x03005B60
 _080E9318: .4byte Task_InitSoundCheckMenu
 _080E931C:
@@ -4239,7 +4239,7 @@ _080E93D2:
 	b _080E9400
 	.align 2, 0
 _080E93D8: .4byte sDriverTestMenuItems
-_080E93DC: .4byte 0x03002360
+_080E93DC: .4byte gMain
 _080E93E0: .4byte 0x0000010D
 _080E93E4:
 	movs r0, #0x20

@@ -28,7 +28,7 @@ _0817AEAA:
 	strb r0, [r4]
 	b _0817AEE0
 	.align 2, 0
-_0817AEC0: .4byte 0x03002360
+_0817AEC0: .4byte gMain
 _0817AEC4: .4byte 0x0000FFFF
 _0817AEC8:
 	bl UpdatePaletteFade

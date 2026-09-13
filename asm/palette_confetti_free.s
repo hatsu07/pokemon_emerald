@@ -5,7 +5,7 @@
 
 
 	thumb_func_start ConfettiUtil_Free
-ConfettiUtil_Free: @ 0x08152230
+ConfettiUtil_Free:
 	push {r4, r5, r6, r7, lr}
 	movs r3, #0
 	ldr r0, _08152244
@@ -65,6 +65,6 @@ _081522A0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081522A8: .4byte 0x03002598
+_081522A8: .4byte sMainRuntimeWork6
 _081522AC: .4byte gDummyOamData
 	thumb_func_end ConfettiUtil_Free

@@ -100,7 +100,7 @@ _080AA95C:
 _080AA964: .4byte Task_WeatherMain
 _080AA968: .4byte gFogPalette
 _080AA96C: .4byte gPlttBufferUnfaded + 0x200
-_080AA970: .4byte 0x04000008
+_080AA970: .4byte REG_BG0CNT
 _080AA974: .4byte gWeather
 _080AA978: .4byte 0x000006D5
 _080AA97C: .4byte 0x00001201

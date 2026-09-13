@@ -619,7 +619,7 @@ _08046154: .4byte gBattleCommunication
 	thumb_func_end JumpIfMoveAffectedByProtect
 
 	thumb_func_start AccuracyCalcHelper
-AccuracyCalcHelper: @ 0x08046158
+AccuracyCalcHelper:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x10
@@ -1222,7 +1222,7 @@ _08046624: .4byte gBattleCommunication
 	thumb_func_end atk01_accuracycheck
 
 	thumb_func_start atk02_attackstring
-atk02_attackstring: @ 0x08046628
+atk02_attackstring:
 	push {r4, r5, lr}
 	ldr r0, _08046668
 	ldr r5, [r0]
@@ -1497,7 +1497,7 @@ _08046854: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk03_ppreduce
 
 	thumb_func_start atk04_critcalc
-atk04_critcalc: @ 0x08046858
+atk04_critcalc:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _0804687C
 	ldr r0, _08046880
@@ -2748,7 +2748,7 @@ _0804721E:
 	thumb_func_end ModulateDmgByType2
 
 	thumb_func_start TypeCalc
-TypeCalc: @ 0x08047224
+TypeCalc:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3159,7 +3159,7 @@ _08047530: .4byte gBattleMoveDamage
 	thumb_func_end Unused_ApplyRandomDmgMultiplier
 
 	thumb_func_start atk07_adjustnormaldamage
-atk07_adjustnormaldamage: @ 0x08047534
+atk07_adjustnormaldamage:
 	push {r4, r5, r6, r7, lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -3551,7 +3551,7 @@ _0804786C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk08_adjustnormaldamage2
 
 	thumb_func_start atk09_attackanimation
-atk09_attackanimation: @ 0x08047870
+atk09_attackanimation:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r0, _080478B4
@@ -4505,7 +4505,7 @@ _0804801C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk0E_effectivenesssound
 
 	thumb_func_start atk0F_resultmessage
-atk0F_resultmessage: @ 0x08048020
+atk0F_resultmessage:
 	push {r4, r5, r6, r7, lr}
 	movs r3, #0
 	ldr r0, _0804805C
@@ -4761,7 +4761,7 @@ _0804820C: .4byte gBattleCommunication
 	thumb_func_end atk10_printstring
 
 	thumb_func_start atk11_printselectionstring
-atk11_printselectionstring: @ 0x08048210
+atk11_printselectionstring:
 	push {r4, r5, lr}
 	ldr r5, _08048244
 	ldr r0, _08048248
@@ -4794,7 +4794,7 @@ _08048250: .4byte gBattleCommunication
 	thumb_func_end atk11_printselectionstring
 
 	thumb_func_start atk12_waitmessage
-atk12_waitmessage: @ 0x08048254
+atk12_waitmessage:
 	push {r4, r5, r6, lr}
 	ldr r0, _08048270
 	ldr r4, [r0]
@@ -4886,7 +4886,7 @@ _08048300: .4byte gBattlerAttacker
 	thumb_func_end atk13_printfromtable
 
 	thumb_func_start atk14_printselectionstringfromtable
-atk14_printselectionstringfromtable: @ 0x08048304
+atk14_printselectionstringfromtable:
 	push {r4, r5, r6, lr}
 	ldr r0, _08048354
 	ldr r0, [r0]
@@ -4935,7 +4935,7 @@ _08048364: .4byte gBattlerAttacker
 	thumb_func_end atk14_printselectionstringfromtable
 
 	thumb_func_start GetBattlerTurnOrderNum
-GetBattlerTurnOrderNum: @ 0x08048368
+GetBattlerTurnOrderNum:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -7172,7 +7172,7 @@ _08049610: .4byte gBattleCommunication
 	thumb_func_end SetMoveEffect
 
 	thumb_func_start atk15_seteffectwithchance
-atk15_seteffectwithchance: @ 0x08049614
+atk15_seteffectwithchance:
 	push {r4, lr}
 	ldr r2, _08049640
 	ldr r0, _08049644
@@ -7286,7 +7286,7 @@ _080496FC: .4byte gBattleScripting
 	thumb_func_end atk15_seteffectwithchance
 
 	thumb_func_start atk16_seteffectprimary
-atk16_seteffectprimary: @ 0x08049700
+atk16_seteffectprimary:
 	push {lr}
 	movs r0, #1
 	movs r1, #0
@@ -7297,7 +7297,7 @@ atk16_seteffectprimary: @ 0x08049700
 	thumb_func_end atk16_seteffectprimary
 
 	thumb_func_start atk17_seteffectsecondary
-atk17_seteffectsecondary: @ 0x08049710
+atk17_seteffectsecondary:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
@@ -7308,7 +7308,7 @@ atk17_seteffectsecondary: @ 0x08049710
 	thumb_func_end atk17_seteffectsecondary
 
 	thumb_func_start atk18_clearstatusfromeffect
-atk18_clearstatusfromeffect: @ 0x08049720
+atk18_clearstatusfromeffect:
 	push {lr}
 	ldr r0, _08049744
 	ldr r0, [r0]
@@ -16134,7 +16134,7 @@ _0804DD3C:
 	bl BeginNormalPaletteFade
 	b _0804DDC2
 	.align 2, 0
-_0804DD78: .4byte 0x03002360
+_0804DD78: .4byte gMain
 _0804DD7C: .4byte gBattleCommunication
 _0804DD80:
 	movs r0, #2
@@ -16205,7 +16205,7 @@ _0804DE02:
 	b _0804DFE6
 	.align 2, 0
 _0804DE08: .4byte gPaletteFade
-_0804DE0C: .4byte 0x03002360
+_0804DE0C: .4byte gMain
 _0804DE10: .4byte BattleMainCB2
 .Latk5A_yesnoboxlearnmove_Case4:
 	ldr r0, _0804DE44
@@ -16235,7 +16235,7 @@ _0804DE3A:
 	b _0804DFE8
 	.align 2, 0
 _0804DE44: .4byte gPaletteFade
-_0804DE48: .4byte 0x03002360
+_0804DE48: .4byte gMain
 _0804DE4C: .4byte BattleMainCB2
 _0804DE50: .4byte gBattleScripting
 _0804DE54:
@@ -16532,7 +16532,7 @@ _0804E090:
 	str r1, [r3]
 	b _0804E0DC
 	.align 2, 0
-_0804E0C8: .4byte 0x03002360
+_0804E0C8: .4byte gMain
 _0804E0CC: .4byte gBattleCommunication
 _0804E0D0: .4byte gBattlescriptCurrInstr
 _0804E0D4:
@@ -17504,7 +17504,7 @@ _0804E86A:
 	strb r4, [r0, #1]
 	b _0804E892
 	.align 2, 0
-_0804E880: .4byte 0x03002360
+_0804E880: .4byte gMain
 _0804E884: .4byte gBattleCommunication
 _0804E888:
 	movs r4, #1
@@ -17973,7 +17973,7 @@ _0804EC40: .4byte gBattle_BG1_Y
 	bl CopyWindowToVram
 	b _0804EC82
 	.align 2, 0
-_0804EC60: .4byte 0x03002360
+_0804EC60: .4byte gMain
 .Latk6C_drawlvlupbox_Case7:
 	ldr r0, _0804EC8C
 	ldrh r0, [r0, #0x2e]
@@ -17995,7 +17995,7 @@ _0804EC82:
 	strb r0, [r1, #0x1e]
 	b _0804ED0A
 	.align 2, 0
-_0804EC8C: .4byte 0x03002360
+_0804EC8C: .4byte gMain
 _0804EC90: .4byte gBattleScripting
 .Latk6C_drawlvlupbox_Case8:
 	bl SlideOutLevelUpBanner
@@ -20576,7 +20576,7 @@ _08050134: .4byte gBattleMoveDamage
 	thumb_func_end atk80_manipulatedamage
 
 	thumb_func_start atk81_trysetrest
-atk81_trysetrest: @ 0x08050138
+atk81_trysetrest:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, _08050190
@@ -20680,7 +20680,7 @@ _08050204: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk81_trysetrest
 
 	thumb_func_start atk82_jumpifnotfirstturn
-atk82_jumpifnotfirstturn: @ 0x08050208
+atk82_jumpifnotfirstturn:
 	push {r4, r5, lr}
 	ldr r5, _0805023C
 	ldr r4, [r5]
@@ -20720,7 +20720,7 @@ _0805024A:
 	thumb_func_end atk82_jumpifnotfirstturn
 
 	thumb_func_start atk83_nop
-atk83_nop: @ 0x08050250
+atk83_nop:
 	ldr r1, _0805025C
 	ldr r0, [r1]
 	adds r0, #1
@@ -20731,7 +20731,7 @@ _0805025C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk83_nop
 
 	thumb_func_start UproarWakeUpCheck
-UproarWakeUpCheck: @ 0x08050260
+UproarWakeUpCheck:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -20879,7 +20879,7 @@ _08050372:
 	thumb_func_end atk84_jumpifcantmakeasleep
 
 	thumb_func_start atk85_stockpile
-atk85_stockpile: @ 0x08050378
+atk85_stockpile:
 	push {r4, r5, lr}
 	ldr r5, _080503A0
 	ldr r4, _080503A4
@@ -21077,7 +21077,7 @@ _08050510: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk86_stockpiletobasedamage
 
 	thumb_func_start atk87_stockpiletohpheal
-atk87_stockpiletohpheal: @ 0x08050514
+atk87_stockpiletohpheal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -22496,7 +22496,7 @@ _08051024:
 	thumb_func_end atk8F_forcerandomswitch
 
 	thumb_func_start atk90_tryconversiontypechange
-atk90_tryconversiontypechange: @ 0x08051034
+atk90_tryconversiontypechange:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -22789,7 +22789,7 @@ _08051270: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk91_givepaydaymoney
 
 	thumb_func_start atk92_setlightscreen
-atk92_setlightscreen: @ 0x08051274
+atk92_setlightscreen:
 	push {r4, r5, r6, lr}
 	ldr r5, _080512A4
 	ldrb r0, [r5]
@@ -22886,7 +22886,7 @@ _0805133C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk92_setlightscreen
 
 	thumb_func_start atk93_tryKO
-atk93_tryKO: @ 0x08051340
+atk93_tryKO:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -23292,7 +23292,7 @@ _08051690: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk93_tryKO
 
 	thumb_func_start atk94_damagetohalftargethp
-atk94_damagetohalftargethp: @ 0x08051694
+atk94_damagetohalftargethp:
 	push {lr}
 	ldr r3, _080516C0
 	ldr r2, _080516C4
@@ -23368,7 +23368,7 @@ _08051724: .4byte gBattlescriptCurrInstr
 	thumb_func_end atk95_setsandstorm
 
 	thumb_func_start atk96_weatherdamage
-atk96_weatherdamage: @ 0x08051728
+atk96_weatherdamage:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0
@@ -24661,7 +24661,7 @@ _08052190: .4byte gBattlerTarget
 	thumb_func_end atk9E_metronome
 
 	thumb_func_start atk9F_dmgtolevel
-atk9F_dmgtolevel: @ 0x08052194
+atk9F_dmgtolevel:
 	ldr r3, _080521B4
 	ldr r2, _080521B8
 	ldr r0, _080521BC
@@ -24727,7 +24727,7 @@ _08052214: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA0_psywavedamageeffect
 
 	thumb_func_start atkA1_counterdamagecalculator
-atkA1_counterdamagecalculator: @ 0x08052218
+atkA1_counterdamagecalculator:
 	push {r4, r5, r6, lr}
 	ldr r4, _08052288
 	ldrb r0, [r4]
@@ -24844,7 +24844,7 @@ _0805230C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA1_counterdamagecalculator
 
 	thumb_func_start atkA2_mirrorcoatdamagecalculator
-atkA2_mirrorcoatdamagecalculator: @ 0x08052310
+atkA2_mirrorcoatdamagecalculator:
 	push {r4, r5, r6, lr}
 	ldr r4, _08052380
 	ldrb r0, [r4]
@@ -24962,7 +24962,7 @@ _08052404: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA2_mirrorcoatdamagecalculator
 
 	thumb_func_start atkA3_disablelastusedattack
-atkA3_disablelastusedattack: @ 0x08052408
+atkA3_disablelastusedattack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -25284,7 +25284,7 @@ _0805267C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA4_trysetencore
 
 	thumb_func_start atkA5_painsplitdmgcalc
-atkA5_painsplitdmgcalc: @ 0x08052680
+atkA5_painsplitdmgcalc:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _08052700
 	ldr r0, _08052704
@@ -25381,7 +25381,7 @@ _08052740: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkA5_painsplitdmgcalc
 
 	thumb_func_start atkA6_settypetorandomresistance
-atkA6_settypetorandomresistance: @ 0x08052744
+atkA6_settypetorandomresistance:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -25634,7 +25634,7 @@ _08052940: .4byte 0x0000014F
 	thumb_func_end atkA6_settypetorandomresistance
 
 	thumb_func_start atkA7_setalwayshitflag
-atkA7_setalwayshitflag: @ 0x08052944
+atkA7_setalwayshitflag:
 	push {r4, lr}
 	ldr r4, _08052988
 	ldr r3, _0805298C
@@ -26548,7 +26548,7 @@ _08053044: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAD_tryspiteppreduce
 
 	thumb_func_start atkAE_healpartystatus
-atkAE_healpartystatus: @ 0x08053048
+atkAE_healpartystatus:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -27154,7 +27154,7 @@ _08053520: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB2_trysetperishsong
 
 	thumb_func_start atkB3_rolloutdamagecalculation
-atkB3_rolloutdamagecalculation: @ 0x08053524
+atkB3_rolloutdamagecalculation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -27398,7 +27398,7 @@ _08053702:
 	thumb_func_end atkB4_jumpifconfusedandstatmaxed
 
 	thumb_func_start atkB5_furycuttercalc
-atkB5_furycuttercalc: @ 0x08053708
+atkB5_furycuttercalc:
 	push {r4, r5, lr}
 	ldr r0, _08053730
 	ldrb r1, [r0]
@@ -27549,7 +27549,7 @@ _0805383C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkB6_happinesstodamagecalculation
 
 	thumb_func_start atkB7_presentdamagecalculation
-atkB7_presentdamagecalculation: @ 0x08053840
+atkB7_presentdamagecalculation:
 	push {r4, lr}
 	bl Random
 	movs r4, #0xff
@@ -28525,7 +28525,7 @@ _0805400C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC0_recoverbasedonsunlight
 
 	thumb_func_start atkC1_hiddenpowercalc
-atkC1_hiddenpowercalc: @ 0x08054010
+atkC1_hiddenpowercalc:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -28670,7 +28670,7 @@ _08054130: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC1_hiddenpowercalc
 
 	thumb_func_start atkC2_selectfirstvalidtarget
-atkC2_selectfirstvalidtarget: @ 0x08054134
+atkC2_selectfirstvalidtarget:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -29141,7 +29141,7 @@ _08054500: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC4_trydobeatup
 
 	thumb_func_start atkC5_setsemiinvulnerablebit
-atkC5_setsemiinvulnerablebit: @ 0x08054504
+atkC5_setsemiinvulnerablebit:
 	push {lr}
 	ldr r0, _08054518
 	ldrh r1, [r0]
@@ -29212,7 +29212,7 @@ _08054584: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC5_setsemiinvulnerablebit
 
 	thumb_func_start Cmd_clearsemiinvulnerablebit
-Cmd_clearsemiinvulnerablebit: @ 0x08054588
+Cmd_clearsemiinvulnerablebit:
 	push {lr}
 	ldr r0, _0805459C
 	ldrh r1, [r0]
@@ -29285,7 +29285,7 @@ _08054614: .4byte gBattlescriptCurrInstr
 	thumb_func_end Cmd_clearsemiinvulnerablebit
 
 	thumb_func_start atkC7_setminimize
-atkC7_setminimize: @ 0x08054618
+atkC7_setminimize:
 	push {lr}
 	ldr r0, _08054648
 	ldr r0, [r0]
@@ -29319,7 +29319,7 @@ _08054654: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkC7_setminimize
 
 	thumb_func_start atkC8_sethail
-atkC8_sethail: @ 0x08054658
+atkC8_sethail:
 	push {lr}
 	ldr r3, _0805467C
 	ldrh r1, [r3]
@@ -29475,7 +29475,7 @@ _08054794: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCA_setforcedtarget
 
 	thumb_func_start atkCB_setcharge
-atkCB_setcharge: @ 0x08054798
+atkCB_setcharge:
 	push {r4, lr}
 	ldr r0, _080547EC
 	ldr r3, _080547F0
@@ -29578,7 +29578,7 @@ _0805486C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkCC_callterrainattack
 
 	thumb_func_start atkCD_cureifburnedparalysedorpoisoned
-atkCD_cureifburnedparalysedorpoisoned: @ 0x08054870
+atkCD_cureifburnedparalysedorpoisoned:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r1, _080548BC
@@ -30582,7 +30582,7 @@ _08055034: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkD8_setdamagetohealthdifference
 
 	thumb_func_start atkD9_scaledamagebyhealthratio
-atkD9_scaledamagebyhealthratio: @ 0x08055038
+atkD9_scaledamagebyhealthratio:
 	push {r4, lr}
 	ldr r4, _08055084
 	ldrh r0, [r4]
@@ -30710,7 +30710,7 @@ _08055130: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDA_tryswapabilities
 
 	thumb_func_start atkDB_tryimprison
-atkDB_tryimprison: @ 0x08055134
+atkDB_tryimprison:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -30897,7 +30897,7 @@ _08055290: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDC_trysetgrudge
 
 	thumb_func_start atkDD_weightdamagecalculation
-atkDD_weightdamagecalculation: @ 0x08055294
+atkDD_weightdamagecalculation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -31226,7 +31226,7 @@ _0805552C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkDF_trysetmagiccoat
 
 	thumb_func_start atkE0_trysetsnatch
-atkE0_trysetsnatch: @ 0x08055530
+atkE0_trysetsnatch:
 	push {lr}
 	ldr r2, _08055574
 	ldr r3, _08055578
@@ -31395,7 +31395,7 @@ _08055684: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE1_trygetintimidatetarget
 
 	thumb_func_start atkE2_switchoutabilities
-atkE2_switchoutabilities: @ 0x08055688
+atkE2_switchoutabilities:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r5, _080556F0
@@ -31455,7 +31455,7 @@ _08055700: .4byte gBattleStruct
 	thumb_func_end atkE2_switchoutabilities
 
 	thumb_func_start atkE3_jumpifhasnohp
-atkE3_jumpifhasnohp: @ 0x08055704
+atkE3_jumpifhasnohp:
 	push {r4, lr}
 	ldr r4, _08055740
 	ldr r0, [r4]
@@ -31499,7 +31499,7 @@ _08055752:
 	thumb_func_end atkE3_jumpifhasnohp
 
 	thumb_func_start atkE4_getsecretpowereffect
-atkE4_getsecretpowereffect: @ 0x08055758
+atkE4_getsecretpowereffect:
 	push {lr}
 	ldr r0, _0805576C
 	ldrb r0, [r0]
@@ -31587,7 +31587,7 @@ _0805580C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkE4_getsecretpowereffect
 
 	thumb_func_start atkE5_pickup
-atkE5_pickup: @ 0x08055810
+atkE5_pickup:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -33087,7 +33087,7 @@ _0805645C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkF0_givecaughtmon
 
 	thumb_func_start atkF1_trysetcaughtmondexflags
-atkF1_trysetcaughtmondexflags: @ 0x08056460
+atkF1_trysetcaughtmondexflags:
 	push {r4, r5, lr}
 	ldr r4, _080564B0
 	adds r0, r4, #0
@@ -33253,7 +33253,7 @@ _08056584: .4byte gBattleCommunication
 	b _0805663C
 	.align 2, 0
 _080565C0: .4byte gPaletteFade
-_080565C4: .4byte 0x03002360
+_080565C4: .4byte gMain
 _080565C8: .4byte BattleMainCB2
 _080565CC: .4byte 0x03005B60
 _080565D0: .4byte gBattleCommunication
@@ -33485,7 +33485,7 @@ _08056772:
 	thumb_func_end HandleBattleWindow
 
 	thumb_func_start BattleCreateYesNoCursorAt
-BattleCreateYesNoCursorAt: @ 0x08056784
+BattleCreateYesNoCursorAt:
 	push {lr}
 	sub sp, #0x10
 	adds r3, r0, #0
@@ -33653,7 +33653,7 @@ _080568BE:
 	bl BeginFastPaletteFade
 	b _08056A72
 	.align 2, 0
-_080568E8: .4byte 0x03002360
+_080568E8: .4byte gMain
 _080568EC: .4byte gBattleCommunication
 _080568F0:
 	movs r0, #2
@@ -33799,7 +33799,7 @@ _080569E0: .4byte gBattleCommunication
 	bl SetMonData
 	b _08056A58
 	.align 2, 0
-_08056A20: .4byte 0x03002360
+_08056A20: .4byte gMain
 _08056A24: .4byte BattleMainCB2
 _08056A28: .4byte gPaletteFade
 _08056A2C: .4byte gBattlerPartyIndexes

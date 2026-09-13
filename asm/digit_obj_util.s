@@ -509,8 +509,8 @@ _08034E26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08034E84: .4byte 0x03002398
-_08034E88: .4byte 0x03002360
+_08034E84: .4byte sMainRuntimeWork5
+_08034E88: .4byte gMain
 _08034E8C: .4byte 0x000001FF
 _08034E90: .4byte 0xFFFFFE00
 _08034E94: .4byte 0x000003FF
@@ -645,7 +645,7 @@ _08034F72:
 	strb r1, [r0]
 	b _08034FAC
 	.align 2, 0
-_08034F8C: .4byte 0x03002360
+_08034F8C: .4byte gMain
 _08034F90: .4byte 0x000003FF
 _08034F94: .4byte 0xFFFFFC00
 _08034F98:
@@ -759,7 +759,7 @@ _08035020:
 _08035064: .4byte 0x03000DD4
 _08035068: .4byte 0x03000DD8
 _0803506C: .4byte 0x03000DDC
-_08035070: .4byte 0x03002360
+_08035070: .4byte gMain
 _08035074: .4byte 0x000003FF
 _08035078: .4byte 0xFFFFFC00
 _0803507C:
@@ -846,7 +846,7 @@ _08035106:
 	thumb_func_end DrawNumObjsMinusInFront
 
 	thumb_func_start DrawNumObjsMinusInBack
-DrawNumObjsMinusInBack: @ 0x08035118
+DrawNumObjsMinusInBack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -966,7 +966,7 @@ _080351E2:
 	strb r1, [r0]
 	b _0803521E
 	.align 2, 0
-_080351FC: .4byte 0x03002360
+_080351FC: .4byte gMain
 _08035200: .4byte 0x000003FF
 _08035204: .4byte 0xFFFFFC00
 _08035208:
@@ -991,11 +991,11 @@ _0803521E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08035230: .4byte 0x03002360
+_08035230: .4byte gMain
 	thumb_func_end DrawNumObjsMinusInBack
 
 	thumb_func_start DigitObjUtil_DeletePrinter
-DigitObjUtil_DeletePrinter: @ 0x08035234
+DigitObjUtil_DeletePrinter:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, _080352CC
@@ -1075,7 +1075,7 @@ _080352C6:
 	bx r0
 	.align 2, 0
 _080352CC: .4byte sOamWork
-_080352D0: .4byte 0x03002360
+_080352D0: .4byte gMain
 	thumb_func_end DigitObjUtil_DeletePrinter
 
 	thumb_func_start DigitObjUtil_HideOrShow
@@ -1125,7 +1125,7 @@ _08035314:
 	b _08035364
 	.align 2, 0
 _08035328: .4byte sOamWork
-_0803532C: .4byte 0x03002360
+_0803532C: .4byte gMain
 _08035330:
 	cmp r1, #0
 	beq _08035352
@@ -1159,11 +1159,11 @@ _08035364:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803536C: .4byte 0x03002360
+_0803536C: .4byte gMain
 	thumb_func_end DigitObjUtil_HideOrShow
 
 	thumb_func_start GetFirstOamId
-GetFirstOamId: @ 0x08035370
+GetFirstOamId:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1301,7 +1301,7 @@ _0803544A:
 	thumb_func_end SharesPalWithAnyActive
 
 	thumb_func_start GetTilesPerImage
-GetTilesPerImage: @ 0x08035450
+GetTilesPerImage:
 	ldr r2, _0803545C
 	lsls r0, r0, #2
 	adds r1, r1, r0
@@ -1313,7 +1313,7 @@ _0803545C: .4byte sTilesPerImage
 	thumb_func_end GetTilesPerImage
 
 	thumb_func_start UnusedBattleInit
-UnusedBattleInit: @ 0x08035460
+UnusedBattleInit:
 	push {lr}
 	bl ResetSpriteData
 	ldr r0, _08035494

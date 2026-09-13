@@ -55,7 +55,7 @@ _0808770C: .4byte 0x03005B20
 	thumb_func_end InitMapFromSavedGame
 
 	thumb_func_start InitBattlePyramidMap
-InitBattlePyramidMap: @ 0x08087710
+InitBattlePyramidMap:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -82,7 +82,7 @@ _08087744: .4byte 0x01001400
 	thumb_func_end InitBattlePyramidMap
 
 	thumb_func_start InitTrainerHillMap
-InitTrainerHillMap: @ 0x08087748
+InitTrainerHillMap:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _0808776C
@@ -105,7 +105,7 @@ _08087774: .4byte 0x01001400
 	thumb_func_end InitTrainerHillMap
 
 	thumb_func_start InitMapLayoutData
-InitMapLayoutData: @ 0x08087778
+InitMapLayoutData:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -386,7 +386,7 @@ _08087980: .4byte 0x03005B20
 	thumb_func_end FillSouthConnection
 
 	thumb_func_start FillNorthConnection
-FillNorthConnection: @ 0x08087984
+FillNorthConnection:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -1299,7 +1299,7 @@ _08087FFC: .4byte sBackupMapData
 	thumb_func_end MoveMapViewToBackup
 
 	thumb_func_start GetMapBorderIdAt
-GetMapBorderIdAt: @ 0x08088000
+GetMapBorderIdAt:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1446,7 +1446,7 @@ _08088110: .4byte 0x03005AEC
 	thumb_func_end GetPostCameraMoveMapBorderId
 
 	thumb_func_start CanCameraMoveInDirection
-CanCameraMoveInDirection: @ 0x08088114
+CanCameraMoveInDirection:
 	push {r4, r5, lr}
 	ldr r1, _0808814C
 	ldr r4, [r1]
@@ -1766,7 +1766,7 @@ _08088366:
 	thumb_func_end IsPosInIncomingConnectingMap
 
 	thumb_func_start IsCoordInIncomingConnectingMap
-IsCoordInIncomingConnectingMap: @ 0x08088370
+IsCoordInIncomingConnectingMap:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r2, #0
@@ -2056,7 +2056,7 @@ _08088550: .4byte 0x0000F3FF
 	thumb_func_end MapGridSetMetatileImpassabilityAt
 
 	thumb_func_start SkipCopyingMetatileFromSavedMap
-SkipCopyingMetatileFromSavedMap: @ 0x08088554
+SkipCopyingMetatileFromSavedMap:
 	push {lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -2098,7 +2098,7 @@ _08088592:
 	thumb_func_end SkipCopyingMetatileFromSavedMap
 
 	thumb_func_start copy_tileset_patterns_to_vram
-copy_tileset_patterns_to_vram: @ 0x08088598
+copy_tileset_patterns_to_vram:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -2174,19 +2174,19 @@ _08088618:
 	thumb_func_end copy_tileset_patterns_to_vram2
 
 	thumb_func_start ApplyGlobalTintToPaletteEntries
-ApplyGlobalTintToPaletteEntries: @ 0x08088620
+ApplyGlobalTintToPaletteEntries:
 	bx lr
 	.align 2, 0
 	thumb_func_end ApplyGlobalTintToPaletteEntries
 
 	thumb_func_start ApplyGlobalTintToPaletteSlot
-ApplyGlobalTintToPaletteSlot: @ 0x08088624
+ApplyGlobalTintToPaletteSlot:
 	bx lr
 	.align 2, 0
 	thumb_func_end ApplyGlobalTintToPaletteSlot
 
 	thumb_func_start apply_map_tileset_palette
-apply_map_tileset_palette: @ 0x08088628
+apply_map_tileset_palette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2306,7 +2306,7 @@ apply_map_tileset1_palette: @ 0x080886F0
 	thumb_func_end apply_map_tileset1_palette
 
 	thumb_func_start apply_map_tileset2_palette
-apply_map_tileset2_palette: @ 0x08088700
+apply_map_tileset2_palette:
 	push {lr}
 	ldr r0, [r0, #0x14]
 	movs r1, #0x60
@@ -2317,7 +2317,7 @@ apply_map_tileset2_palette: @ 0x08088700
 	thumb_func_end apply_map_tileset2_palette
 
 	thumb_func_start copy_map_tileset1_tileset2_to_vram
-copy_map_tileset1_tileset2_to_vram: @ 0x08088710
+copy_map_tileset1_tileset2_to_vram:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	cmp r5, #0
@@ -2340,7 +2340,7 @@ _08088730:
 	thumb_func_end copy_map_tileset1_tileset2_to_vram
 
 	thumb_func_start apply_map_tileset1_tileset2_palette
-apply_map_tileset1_tileset2_palette: @ 0x08088738
+apply_map_tileset1_tileset2_palette:
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, #0

@@ -1374,8 +1374,8 @@ _0805D7F8:
 	.align 2, 0
 _0805D7FC: .4byte gBattleSpritesDataPtr
 _0805D800: .4byte gActiveBattler
-_0805D804: .4byte 0x03007510
-_0805D808: .4byte 0x03007550
+_0805D804: .4byte gMPlayInfo_SE1
+_0805D808: .4byte gMPlayInfo_SE2
 _0805D80C:
 	ldr r0, _0805D824
 	ldr r0, [r0]
@@ -1558,7 +1558,7 @@ _0805D984: .4byte gBattleSpritesDataPtr
 _0805D988: .4byte 0x00007FFF
 _0805D98C: .4byte gPlttBufferFaded
 _0805D990: .4byte gPlttBufferUnfaded
-_0805D994: .4byte 0x04000008
+_0805D994: .4byte REG_BG0CNT
 	thumb_func_end BattleLoadOpponentMonSpriteGfx
 
 	thumb_func_start BattleLoadPlayerMonSpriteGfx
@@ -1759,7 +1759,7 @@ _0805DB38: .4byte gBattleSpritesDataPtr
 _0805DB3C: .4byte 0x00007FFF
 _0805DB40: .4byte gPlttBufferFaded
 _0805DB44: .4byte gPlttBufferUnfaded
-_0805DB48: .4byte 0x04000008
+_0805DB48: .4byte REG_BG0CNT
 	thumb_func_end BattleLoadPlayerMonSpriteGfx
 
 	thumb_func_start BattleGfxSfxDummy1
@@ -2515,7 +2515,7 @@ _0805E124: .4byte gBattleMonForms
 _0805E128: .4byte 0x00007FFF
 _0805E12C: .4byte gPlttBufferFaded
 _0805E130: .4byte gPlttBufferUnfaded
-_0805E134: .4byte 0x04000008
+_0805E134: .4byte REG_BG0CNT
 _0805E138:
 	bl IsContest
 	lsls r0, r0, #0x18
@@ -2815,7 +2815,7 @@ _0805E3B4: .4byte gMonSpritesGfxPtr
 _0805E3B8: .4byte gTransformedPersonalities
 _0805E3BC: .4byte gBattlerSpriteIds
 _0805E3C0: .4byte gSprites
-_0805E3C4: .4byte 0x06010000
+_0805E3C4: .4byte OBJ_VRAM0
 _0805E3C8: .4byte 0x040000D4
 _0805E3CC: .4byte 0x84000200
 _0805E3D0: .4byte gDecompressionBuffer
@@ -2826,7 +2826,7 @@ _0805E3E0: .4byte gBattleMonForms
 _0805E3E4: .4byte 0x00007FFF
 _0805E3E8: .4byte gPlttBufferFaded
 _0805E3EC: .4byte gPlttBufferUnfaded
-_0805E3F0: .4byte 0x04000008
+_0805E3F0: .4byte REG_BG0CNT
 _0805E3F4: .4byte gBattleSpritesDataPtr
 	thumb_func_end HandleSpeciesGfxDataChange
 
@@ -3302,7 +3302,7 @@ _0805E79A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805E7A8: .4byte 0x03002360
+_0805E7A8: .4byte gMain
 _0805E7AC: .4byte 0x00000439
 _0805E7B0: .4byte gBattlerPartyIndexes
 _0805E7B4: .4byte gPlayerParty

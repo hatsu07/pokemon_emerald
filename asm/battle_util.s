@@ -2708,7 +2708,7 @@ _08040560: .4byte BattleTurnPassed
 	thumb_func_end DoFieldEndTurnEffects
 
 	thumb_func_start BattleScriptPop
-BattleScriptPop: @ 0x08040564
+BattleScriptPop:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4457,7 +4457,7 @@ _08041364: .4byte 0xFEFFFFDF
 	thumb_func_end HandleWishPerishSongOnTurnEnd
 
 	thumb_func_start HandleFaintedMonActions
-HandleFaintedMonActions: @ 0x08041368
+HandleFaintedMonActions:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5973,7 +5973,7 @@ _08042030: .4byte gBattleMons + 0x4C
 	thumb_func_end AtkCanceller_UnableToUseMove
 
 	thumb_func_start HasNoMonsToSwitch
-HasNoMonsToSwitch: @ 0x08042034
+HasNoMonsToSwitch:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6517,7 +6517,7 @@ _08042464: .4byte gBattleMons
 	thumb_func_end CastformDataTypeChange
 
 	thumb_func_start AbilityBattleEffects
-AbilityBattleEffects: @ 0x08042468
+AbilityBattleEffects:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9833,7 +9833,7 @@ _08044094: .4byte gLastUsedAbility
 	thumb_func_end AbilityBattleEffects
 
 	thumb_func_start BattleScriptExecute
-BattleScriptExecute: @ 0x08044098
+BattleScriptExecute:
 	ldr r1, _080440C4
 	str r0, [r1]
 	ldr r0, _080440C8
@@ -12311,7 +12311,7 @@ _0804551C: .4byte gBattlescriptCurrInstr
 	thumb_func_end BattleUtil_HandleAction_RunBattleScript
 
 	thumb_func_start GetMoveTarget
-GetMoveTarget: @ 0x08045520
+GetMoveTarget:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12673,7 +12673,7 @@ _08045880: .4byte gBattleStruct
 	thumb_func_end GetMoveTarget
 
 	thumb_func_start HasObedientBitSet
-HasObedientBitSet: @ 0x08045884
+HasObedientBitSet:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18

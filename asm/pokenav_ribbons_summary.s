@@ -34,7 +34,7 @@ PokenavCallback_Init_RibbonsSummaryMenu: @ 0x081CFB00
 	.align 2, 0
 _081CFB3C: .4byte RibbonsSummaryHandleInput
 _081CFB40: .4byte 0x0300279C
-_081CFB44: .4byte 0x03002350
+_081CFB44: .4byte gKeyRepeatStartDelay
 _081CFB48:
 	movs r0, #0
 _081CFB4A:
@@ -83,7 +83,7 @@ RibbonsSummaryHandleInput: @ 0x081CFB74
 	subs r0, #1
 	b _081CFBAC
 	.align 2, 0
-_081CFB90: .4byte 0x03002360
+_081CFB90: .4byte gMain
 _081CFB94:
 	ldrh r1, [r2, #0x30]
 	movs r0, #0x80
@@ -191,7 +191,7 @@ _081CFC54:
 	movs r0, #3
 	b _081CFC7A
 	.align 2, 0
-_081CFC58: .4byte 0x03002360
+_081CFC58: .4byte gMain
 _081CFC5C:
 	ldr r0, _081CFC6C
 	ldrh r1, [r0, #0x2e]
@@ -202,7 +202,7 @@ _081CFC5C:
 	movs r0, #0
 	b _081CFC7A
 	.align 2, 0
-_081CFC6C: .4byte 0x03002360
+_081CFC6C: .4byte gMain
 _081CFC70:
 	adds r1, r4, #0
 	adds r1, #0x98

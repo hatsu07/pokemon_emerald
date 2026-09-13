@@ -453,7 +453,7 @@ _08156132:
 	thumb_func_end WaitFieldEffectSpriteAnim
 
 	thumb_func_start UpdateGrassFieldEffectSubpriority
-UpdateGrassFieldEffectSubpriority: @ 0x08156138
+UpdateGrassFieldEffectSubpriority:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, r1, #0

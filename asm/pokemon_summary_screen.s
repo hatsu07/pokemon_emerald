@@ -268,7 +268,7 @@ _081BF484:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081BF490: .4byte 0x03002360
+_081BF490: .4byte gMain
 _081BF494: .4byte .LSummaryScreen_LoadGraphics_JumpTable
 .LSummaryScreen_LoadGraphics_JumpTable: @ jump table
 	.4byte .LSummaryScreen_LoadGraphics_Case0 @ case 0
@@ -309,7 +309,7 @@ _081BF494: .4byte .LSummaryScreen_LoadGraphics_JumpTable
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF518: .4byte 0x03002360
+_081BF518: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case2:
 	bl ResetPaletteFade
 	ldr r2, _081BF52C
@@ -327,7 +327,7 @@ _081BF52C: .4byte gPaletteFade
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF540: .4byte 0x03002360
+_081BF540: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case4:
 	bl FreeAllSpritePalettes
 	b _081BF746
@@ -356,7 +356,7 @@ _081BF570:
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF57C: .4byte 0x03002360
+_081BF57C: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case7:
 	bl ResetWindows
 	b _081BF746
@@ -368,7 +368,7 @@ _081BF57C: .4byte 0x03002360
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF594: .4byte 0x03002360
+_081BF594: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case9:
 	ldr r4, _081BF5B0
 	ldr r0, [r4]
@@ -400,7 +400,7 @@ _081BF5CA:
 	b _081BF74E
 	.align 2, 0
 _081BF5D4: .4byte sMonSummaryScreen
-_081BF5D8: .4byte 0x03002360
+_081BF5D8: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case11:
 	bl Summary_PrintMonInfo
 	b _081BF746
@@ -412,7 +412,7 @@ _081BF5D8: .4byte 0x03002360
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF5F0: .4byte 0x03002360
+_081BF5F0: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case13:
 	ldr r0, _081BF604
 	ldr r0, [r0]
@@ -432,7 +432,7 @@ _081BF608: .4byte 0x000040C0
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF61C: .4byte 0x03002360
+_081BF61C: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case15:
 	ldr r0, _081BF630
 	ldr r0, [r0]
@@ -497,7 +497,7 @@ _081BF690: .4byte 0x000040D3
 	b _081BF74E
 	.align 2, 0
 _081BF6A8: .4byte sMonSummaryScreen
-_081BF6AC: .4byte 0x03002360
+_081BF6AC: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case19:
 	ldr r0, _081BF6BC
 	ldr r0, [r0]
@@ -514,7 +514,7 @@ _081BF6BC: .4byte sMonSummaryScreen
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF6D0: .4byte 0x03002360
+_081BF6D0: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case21:
 	bl SetTypeIcons
 	b _081BF746
@@ -553,7 +553,7 @@ _081BF70C: .4byte Task_SetHandleReplaceMoveInput
 	adds r1, r1, r0
 	b _081BF74E
 	.align 2, 0
-_081BF728: .4byte 0x03002360
+_081BF728: .4byte gMain
 .LSummaryScreen_LoadGraphics_Case24:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -580,7 +580,7 @@ _081BF74E:
 	b _081BF778
 	.align 2, 0
 _081BF758: .4byte gPaletteFade
-_081BF75C: .4byte 0x03002360
+_081BF75C: .4byte gMain
 _081BF760:
 	ldr r0, _081BF770
 	bl SetVBlankCallback
@@ -1410,7 +1410,7 @@ HandleInput: @ 0x081BFE44
 	b _081BFF32
 	.align 2, 0
 _081BFE7C: .4byte gPaletteFade
-_081BFE80: .4byte 0x03002360
+_081BFE80: .4byte gMain
 _081BFE84:
 	adds r0, r2, #0
 	ands r0, r1
@@ -2658,7 +2658,7 @@ HandleInput_MoveSelect: @ 0x081C0878
 	b _081C096E
 	.align 2, 0
 _081C08BC: .4byte 0x03005B68
-_081C08C0: .4byte 0x03002360
+_081C08C0: .4byte gMain
 _081C08C4: .4byte sMonSummaryScreen
 _081C08C8: .4byte 0x000040C6
 _081C08CC:
@@ -3099,7 +3099,7 @@ Task_HandleInput_MovePositionSwitch: @ 0x081C0C18
 	b _081C0CDE
 	.align 2, 0
 _081C0C5C: .4byte 0x03005B68
-_081C0C60: .4byte 0x03002360
+_081C0C60: .4byte gMain
 _081C0C64: .4byte sMonSummaryScreen
 _081C0C68: .4byte 0x000040C7
 _081C0C6C:
@@ -3651,7 +3651,7 @@ _081C10AE:
 	.align 2, 0
 _081C10D4: .4byte 0x03005B68
 _081C10D8: .4byte gPaletteFade
-_081C10DC: .4byte 0x03002360
+_081C10DC: .4byte gMain
 _081C10E0: .4byte sMonSummaryScreen
 _081C10E4: .4byte 0x000040C6
 _081C10E8:
@@ -3893,7 +3893,7 @@ _081C12A0:
 	.align 2, 0
 _081C12D0: .4byte 0x03005B68
 _081C12D4: .4byte Task_SlidePowerAccWindow
-_081C12D8: .4byte 0x03002360
+_081C12D8: .4byte gMain
 _081C12DC: .4byte sMonSummaryScreen
 _081C12E0: .4byte 0x000040C6
 _081C12E4:
@@ -7063,7 +7063,7 @@ _081C2C32:
 	b _081C2C4E
 	.align 2, 0
 _081C2C38: .4byte gBattleTypeFlags
-_081C2C3C: .4byte 0x03002360
+_081C2C3C: .4byte gMain
 _081C2C40: .4byte 0x00000439
 _081C2C44: .4byte sMonSummaryScreen
 _081C2C48: .4byte 0x000040BE
@@ -9318,7 +9318,7 @@ _081C3E44:
 	ldr r1, [r1, #8]
 	b _081C3EEA
 	.align 2, 0
-_081C3E78: .4byte 0x03002360
+_081C3E78: .4byte gMain
 _081C3E7C: .4byte 0x00000439
 _081C3E80: .4byte 0x000040BE
 _081C3E84: .4byte gMonFrontPicTable

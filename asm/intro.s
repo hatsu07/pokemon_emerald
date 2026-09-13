@@ -36,7 +36,7 @@ MainCB2_Intro: @ 0x0816CA10
 	bl SetMainCallback2
 	b _0816CA5C
 	.align 2, 0
-_0816CA40: .4byte 0x03002360
+_0816CA40: .4byte gMain
 _0816CA44: .4byte gPaletteFade
 _0816CA48: .4byte MainCB2_EndIntro
 _0816CA4C:
@@ -136,7 +136,7 @@ _0816CAEC:
 	beq _0816CB04
 	b _0816CBCC
 	.align 2, 0
-_0816CAF8: .4byte 0x03002360
+_0816CAF8: .4byte gMain
 _0816CAFC:
 	cmp r4, #0x8d
 	bne _0816CB02
@@ -236,15 +236,15 @@ _0816CBCC:
 	b _0816CC84
 	.align 2, 0
 _0816CBE8: .4byte 0x00007FFF
-_0816CBEC: .4byte 0x05006000
-_0816CBF0: .4byte 0x05000100
-_0816CBF4: .4byte 0x05000002
+_0816CBEC: .4byte PLTT + 0x6000
+_0816CBF0: .4byte PLTT + 0x100
+_0816CBF4: .4byte PLTT + 0x2
 _0816CBF8: .4byte 0x010001FF
 _0816CBFC: .4byte 0x0000FFFF
 _0816CC00: .4byte VBlankCB_Intro
 _0816CC04: .4byte SerialCB_CopyrightScreen
 _0816CC08: .4byte 0x03005FF0
-_0816CC0C: .4byte 0x03002360
+_0816CC0C: .4byte gMain
 _0816CC10:
 	ldr r4, _0816CC38
 	adds r0, r4, #0
@@ -541,13 +541,13 @@ Task_IntroLoadPart1Graphics: @ 0x0816CCFC
 _0816CEA0: .4byte sIntroCharacterGender
 _0816CEA4: .4byte gIntro1Bg_Gfx
 _0816CEA8: .4byte gIntro1Bg0_Tilemap
-_0816CEAC: .4byte 0x06008000
-_0816CEB0: .4byte 0x06008800
+_0816CEAC: .4byte VRAM + 0x8000
+_0816CEB0: .4byte VRAM + 0x8800
 _0816CEB4: .4byte 0x040000D4
 _0816CEB8: .4byte 0x81000400
 _0816CEBC: .4byte gIntro1Bg1_Tilemap
-_0816CEC0: .4byte 0x06009000
-_0816CEC4: .4byte 0x06009800
+_0816CEC0: .4byte VRAM + 0x9000
+_0816CEC4: .4byte VRAM + 0x9800
 _0816CEC8: .4byte gIntro1Bg2_Tilemap
 _0816CECC: .4byte 0x0600A000
 _0816CED0: .4byte 0x0600A800
@@ -1956,7 +1956,7 @@ Task_IntroLoadPart3Graphics: @ 0x0816D990
 	.align 2, 0
 _0816DA20: .4byte gIntroPokeball_Gfx
 _0816DA24: .4byte gIntroPokeball_Tilemap
-_0816DA28: .4byte 0x06004000
+_0816DA28: .4byte VRAM + 0x4000
 _0816DA2C: .4byte gIntroPokeball_Pal
 _0816DA30: .4byte 0x03005B60
 _0816DA34: .4byte 0x0000FFFF
@@ -2123,7 +2123,7 @@ _0816DB88: .4byte gIntroData_08D88478
 _0816DB8C: .4byte gIntroData_08D88D24
 _0816DB90: .4byte 0x0600C000
 _0816DB94: .4byte gIntroData_08D89F60
-_0816DB98: .4byte 0x06004000
+_0816DB98: .4byte VRAM + 0x4000
 _0816DB9C: .4byte gIntroData_08D8A7FC
 _0816DBA0: .4byte 0x0600E000
 _0816DBA4: .4byte gIntroData_084FD420
@@ -3567,7 +3567,7 @@ _0816E714: .4byte 0x00005A04
 _0816E718: .4byte 0x00001C06
 _0816E71C: .4byte 0x0000FFB0
 _0816E720: .4byte gIntroClouds_Gfx
-_0816E724: .4byte 0x06004000
+_0816E724: .4byte VRAM + 0x4000
 _0816E728: .4byte gIntroCloudsSun_Tilemap
 _0816E72C: .4byte 0x0600E000
 _0816E730: .4byte 0x03005B60
@@ -3796,7 +3796,7 @@ _0816E900: .4byte 0x0600E000
 _0816E904: .4byte gIntroRayquazaClouds_Tilemap
 _0816E908: .4byte 0x0600C000
 _0816E90C: .4byte gIntroRayquaza_Gfx
-_0816E910: .4byte 0x06004000
+_0816E910: .4byte VRAM + 0x4000
 _0816E914: .4byte gIntroRayquazaClouds_Gfx
 _0816E918: .4byte 0x03005B60
 _0816E91C: .4byte Task_IntroRayquazaLightningScene

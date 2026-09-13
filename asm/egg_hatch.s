@@ -345,7 +345,7 @@ _08071040: .4byte gSpecialVar_0x8004
 	thumb_func_end CheckDaycareMonReceivedMail
 
 	thumb_func_start EggHatchCreateMonSprite
-EggHatchCreateMonSprite: @ 0x08071044
+EggHatchCreateMonSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -462,7 +462,7 @@ _08071130: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end EggHatchCreateMonSprite
 
 	thumb_func_start VBlankCB_EggHatch
-VBlankCB_EggHatch: @ 0x08071134
+VBlankCB_EggHatch:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -473,7 +473,7 @@ VBlankCB_EggHatch: @ 0x08071134
 	thumb_func_end VBlankCB_EggHatch
 
 	thumb_func_start EggHatch
-EggHatch: @ 0x08071148
+EggHatch:
 	push {lr}
 	bl ScriptContext2_Enable
 	ldr r0, _08071164
@@ -489,7 +489,7 @@ _08071164: .4byte Task_EggHatch
 	thumb_func_end EggHatch
 
 	thumb_func_start Task_EggHatch
-Task_EggHatch: @ 0x08071168
+Task_EggHatch:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -537,7 +537,7 @@ _080711BC:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080711C8: .4byte 0x03002360
+_080711C8: .4byte gMain
 _080711CC: .4byte .LCB2_EggHatch_0_JumpTable
 .LCB2_EggHatch_0_JumpTable: @ jump table
 	.4byte .LCB2_EggHatch_0_Case0 @ case 0
@@ -737,7 +737,7 @@ _080713AA:
 _080713BC: .4byte gTradeGba2_Pal
 _080713C0: .4byte gTradeGba_Gfx
 _080713C4: .4byte gTradePlatform_Tilemap
-_080713C8: .4byte 0x03002360
+_080713C8: .4byte gMain
 .LCB2_EggHatch_0_Case8:
 	ldr r0, _080713F8
 	bl SetMainCallback2
@@ -761,7 +761,7 @@ _080713FC: .4byte 0x03000DE0
 	thumb_func_end CB2_EggHatch_0
 
 	thumb_func_start EggHatchSetMonNickname
-EggHatchSetMonNickname: @ 0x08071400
+EggHatchSetMonNickname:
 	push {lr}
 	ldr r0, _0807142C
 	ldrh r1, [r0]
@@ -789,7 +789,7 @@ _0807143C: .4byte CB2_ReturnToField
 	thumb_func_end EggHatchSetMonNickname
 
 	thumb_func_start Task_EggHatchPlayBGM
-Task_EggHatchPlayBGM: @ 0x08071440
+Task_EggHatchPlayBGM:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -834,7 +834,7 @@ _08071494: .4byte 0x00000179
 	thumb_func_end Task_EggHatchPlayBGM
 
 	thumb_func_start CB2_EggHatch_1
-CB2_EggHatch_1: @ 0x08071498
+CB2_EggHatch_1:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1257,7 +1257,7 @@ _08071840: .4byte CB2_ReturnToField
 	thumb_func_end CB2_EggHatch_1
 
 	thumb_func_start SpriteCB_Egg_0
-SpriteCB_Egg_0: @ 0x08071844
+SpriteCB_Egg_0:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -1356,7 +1356,7 @@ _080718F8:
 	thumb_func_end SpriteCB_Egg_1
 
 	thumb_func_start SpriteCB_Egg_2
-SpriteCB_Egg_2: @ 0x08071900
+SpriteCB_Egg_2:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x32]

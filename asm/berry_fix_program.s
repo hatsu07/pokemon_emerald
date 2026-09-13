@@ -293,7 +293,7 @@ _081BF130:
 	movs r0, #2
 	b _081BF270
 	.align 2, 0
-_081BF13C: .4byte 0x03002360
+_081BF13C: .4byte gMain
 .Lberry_fix_main_Case2:
 	ldr r0, _081BF158
 	ldrh r1, [r0, #0x2e]
@@ -308,7 +308,7 @@ _081BF14E:
 	movs r0, #4
 	b _081BF270
 	.align 2, 0
-_081BF158: .4byte 0x03002360
+_081BF158: .4byte gMain
 .Lberry_fix_main_Case4:
 	ldr r0, _081BF180
 	ldr r1, _081BF184
@@ -328,11 +328,11 @@ _081BF158: .4byte 0x03002360
 	movs r0, #5
 	b _081BF270
 	.align 2, 0
-_081BF180: .4byte 0x03006070
+_081BF180: .4byte sSaveAndFrontendWork26
 _081BF184: .4byte gMultiBootProgram_EReader_End
-_081BF188: .4byte 0x03006078
+_081BF188: .4byte sSaveAndFrontendWork28
 _081BF18C: .4byte 0x089158E0
-_081BF190: .4byte 0x03006080
+_081BF190: .4byte sSaveAndFrontendWork29
 .Lberry_fix_main_Case5:
 	ldr r0, _081BF1DC
 	ldrb r6, [r0, #0x18]
@@ -368,10 +368,10 @@ _081BF190: .4byte 0x03006080
 	movs r0, #6
 	b _081BF270
 	.align 2, 0
-_081BF1DC: .4byte 0x03006080
+_081BF1DC: .4byte sSaveAndFrontendWork29
 _081BF1E0: .4byte 0x00020200
-_081BF1E4: .4byte 0x03006070
-_081BF1E8: .4byte 0x03006078
+_081BF1E4: .4byte sSaveAndFrontendWork26
+_081BF1E8: .4byte sSaveAndFrontendWork28
 _081BF1EC:
 	movs r0, #0
 	strh r0, [r5, #2]
@@ -382,7 +382,7 @@ _081BF1F0:
 	str r0, [r1]
 	b .Lberry_fix_main_Case3
 	.align 2, 0
-_081BF1FC: .4byte 0x03006074
+_081BF1FC: .4byte sSaveAndFrontendWork27
 .Lberry_fix_main_Case6:
 	ldr r4, _081BF220
 	adds r0, r4, #0
@@ -398,8 +398,8 @@ _081BF1FC: .4byte 0x03006074
 	movs r0, #7
 	b _081BF270
 	.align 2, 0
-_081BF220: .4byte 0x03006080
-_081BF224: .4byte 0x03006074
+_081BF220: .4byte sSaveAndFrontendWork29
+_081BF224: .4byte sSaveAndFrontendWork27
 _081BF228:
 	ldrb r1, [r4, #0x1e]
 	movs r0, #2
@@ -423,7 +423,7 @@ _081BF228:
 	bl DoSoftReset
 	b .Lberry_fix_main_Case3
 	.align 2, 0
-_081BF254: .4byte 0x03002360
+_081BF254: .4byte gMain
 .Lberry_fix_main_Case9:
 	movs r0, #4
 	bl LoadBerryFixProgramGfx
@@ -445,6 +445,6 @@ _081BF270:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BF27C: .4byte 0x03002360
+_081BF27C: .4byte gMain
 	thumb_func_end berry_fix_main
 

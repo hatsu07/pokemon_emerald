@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitDecorationContextItems
-InitDecorationContextItems: @ 0x08126950
+InitDecorationContextItems:
 	push {lr}
 	ldr r3, _08126998
 	ldrb r0, [r3]
@@ -836,7 +836,7 @@ _0812700C: .4byte gText_Var3Var1SlashVar2
 	thumb_func_end PrintDecorationCategoryMenuItem
 
 	thumb_func_start ColorMenuItemString
-ColorMenuItemString: @ 0x08127010
+ColorMenuItemString:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r4, r1, #0x18
@@ -864,7 +864,7 @@ _08127036:
 	thumb_func_end ColorMenuItemString
 
 	thumb_func_start HandleDecorationCategoriesMenuInput
-HandleDecorationCategoriesMenuInput: @ 0x08127040
+HandleDecorationCategoriesMenuInput:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -982,7 +982,7 @@ _08127134: .4byte ReturnToDecorationCategoriesAfterInvalidSelection
 	thumb_func_end SelectDecorationCategory
 
 	thumb_func_start ReturnToDecorationCategoriesAfterInvalidSelection
-ReturnToDecorationCategoriesAfterInvalidSelection: @ 0x08127138
+ReturnToDecorationCategoriesAfterInvalidSelection:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -998,7 +998,7 @@ ReturnToDecorationCategoriesAfterInvalidSelection: @ 0x08127138
 	thumb_func_end ReturnToDecorationCategoriesAfterInvalidSelection
 
 	thumb_func_start ExitDecorationCategoriesMenu
-ExitDecorationCategoriesMenu: @ 0x08127154
+ExitDecorationCategoriesMenu:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -1026,7 +1026,7 @@ _0812717E:
 	thumb_func_end ExitDecorationCategoriesMenu
 
 	thumb_func_start ReturnToActionsMenuFromCategories
-ReturnToActionsMenuFromCategories: @ 0x08127184
+ReturnToActionsMenuFromCategories:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1088,7 +1088,7 @@ _08127204: .4byte sCurDecorationCategory
 	thumb_func_end ShowDecorationCategoriesWindow
 
 	thumb_func_start CopyDecorationCategoryName
-CopyDecorationCategoryName: @ 0x08127208
+CopyDecorationCategoryName:
 	push {lr}
 	lsls r1, r1, #0x18
 	ldr r2, _0812721C
@@ -1103,7 +1103,7 @@ _0812721C: .4byte sDecorationCategoryNames
 	thumb_func_end CopyDecorationCategoryName
 
 	thumb_func_start ExitTraderDecorationMenu
-ExitTraderDecorationMenu: @ 0x08127220
+ExitTraderDecorationMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1156,7 +1156,7 @@ _0812727C: .4byte 0x000003D9
 	thumb_func_end InitDecorationItemsMenuLimits
 
 	thumb_func_start InitDecorationItemsMenuScrollAndCursor
-InitDecorationItemsMenuScrollAndCursor: @ 0x08127280
+InitDecorationItemsMenuScrollAndCursor:
 	push {r4, lr}
 	ldr r0, _081272A0
 	ldr r1, _081272A4
@@ -1336,14 +1336,14 @@ _081273E4: .4byte gStringVar1
 _081273E8: .4byte sDecorationItemsMenu
 _081273EC: .4byte gCurDecorationItems
 _081273F0: .4byte sInfoText_ChoiceBack
-_081273F4: .4byte 0x03006050
+_081273F4: .4byte sSaveAndFrontendWork24
 _081273F8: .4byte gDecorationData_08581AB4
 _081273FC: .4byte sDecorMenuWindowIds
 _08127400: .4byte 0x000003D9
 	thumb_func_end PrintDecorationItemMenuItems
 
 	thumb_func_start CopyDecorationMenuItemName
-CopyDecorationMenuItemName: @ 0x08127404
+CopyDecorationMenuItemName:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r4, r1, #0x10
@@ -1366,7 +1366,7 @@ _0812742C: .4byte gDecorationNameFields
 	thumb_func_end CopyDecorationMenuItemName
 
 	thumb_func_start DecorationItemsMenu_OnCursorMove
-DecorationItemsMenu_OnCursorMove: @ 0x08127430
+DecorationItemsMenu_OnCursorMove:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x18
@@ -1385,7 +1385,7 @@ _08127442:
 	thumb_func_end DecorationItemsMenu_OnCursorMove
 
 	thumb_func_start DecorationItemsMenu_PrintDecorationInUse
-DecorationItemsMenu_PrintDecorationInUse: @ 0x08127450
+DecorationItemsMenu_PrintDecorationInUse:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1479,7 +1479,7 @@ _08127500: .4byte sDecorationsScrollOffset
 	thumb_func_end AddDecorationItemsScrollIndicators
 
 	thumb_func_start RemoveDecorationItemsScrollIndicators
-RemoveDecorationItemsScrollIndicators: @ 0x08127504
+RemoveDecorationItemsScrollIndicators:
 	push {r4, lr}
 	ldr r4, _08127528
 	ldr r0, [r4]
@@ -1504,7 +1504,7 @@ _0812752C: .4byte 0x000003DA
 	thumb_func_end RemoveDecorationItemsScrollIndicators
 
 	thumb_func_start AddDecorationItemsWindow
-AddDecorationItemsWindow: @ 0x08127530
+AddDecorationItemsWindow:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1567,7 +1567,7 @@ _081275B0: .4byte 0x03005B68
 _081275B4: .4byte sCurDecorationCategory
 _081275B8: .4byte sDecorationItemsMenu
 _081275BC: .4byte 0x000003DA
-_081275C0: .4byte 0x03006050
+_081275C0: .4byte sSaveAndFrontendWork24
 _081275C4: .4byte sDecorationsScrollOffset
 _081275C8: .4byte sDecorationsCursorPos
 	thumb_func_end InitDecorationItemsWindow
@@ -1763,7 +1763,7 @@ _08127754: .4byte gCurDecorationItems
 	thumb_func_end PrintDecorationItemDescription
 
 	thumb_func_start RemoveDecorationItemsOtherWindows
-RemoveDecorationItemsOtherWindows: @ 0x08127758
+RemoveDecorationItemsOtherWindows:
 	push {lr}
 	movs r0, #3
 	bl RemoveDecorationWindow
@@ -1803,7 +1803,7 @@ _08127794:
 	thumb_func_end IsDecorationIndexInSecretBase
 
 	thumb_func_start IsDecorationIndexInPlayersRoom
-IsDecorationIndexInPlayersRoom: @ 0x08127798
+IsDecorationIndexInPlayersRoom:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2040,7 +2040,7 @@ _08127960: .4byte sCurDecorationCategory
 	thumb_func_end IdentifyOwnedDecorationsCurrentlyInUseInternal
 
 	thumb_func_start IdentifyOwnedDecorationsCurrentlyInUse
-IdentifyOwnedDecorationsCurrentlyInUse: @ 0x08127964
+IdentifyOwnedDecorationsCurrentlyInUse:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2051,7 +2051,7 @@ IdentifyOwnedDecorationsCurrentlyInUse: @ 0x08127964
 	thumb_func_end IdentifyOwnedDecorationsCurrentlyInUse
 
 	thumb_func_start IsSelectedDecorInThePC
-IsSelectedDecorInThePC: @ 0x08127974
+IsSelectedDecorInThePC:
 	push {r4, lr}
 	movs r2, #0
 	ldr r0, _081279A0
@@ -2158,7 +2158,7 @@ _08127A32:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08127A38: .4byte 0x03002360
+_08127A38: .4byte gMain
 	thumb_func_end ReturnToDecorationItemsAfterInvalidSelection
 
 	thumb_func_start DecorationItemsMenuAction_Cancel
@@ -2921,7 +2921,7 @@ _08128030: .4byte ReturnToDecorationItemsAfterInvalidSelection
 	thumb_func_end DecorationItemsMenuAction_AttemptPlace
 
 	thumb_func_start Task_PlaceDecoration
-Task_PlaceDecoration: @ 0x08128034
+Task_PlaceDecoration:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -3177,7 +3177,7 @@ _0812823C: .4byte 0x03005B30
 	thumb_func_end SetUpPlacingDecorationPlayerAvatar
 
 	thumb_func_start SetUpDecorationShape
-SetUpDecorationShape: @ 0x08128240
+SetUpDecorationShape:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
@@ -3343,7 +3343,7 @@ _08128390: .4byte 0x03005B60
 	thumb_func_end SetUpDecorationShape
 
 	thumb_func_start AttemptPlaceDecoration
-AttemptPlaceDecoration: @ 0x08128394
+AttemptPlaceDecoration:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -3462,7 +3462,7 @@ _0812847C:
 	thumb_func_end IsSecretBaseTrainerSpot
 
 	thumb_func_start IsntInitialPosition
-IsntInitialPosition: @ 0x08128484
+IsntInitialPosition:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3545,7 +3545,7 @@ _0812850E:
 	thumb_func_end IsFloorOrBoardAndHole
 
 	thumb_func_start CanPlaceDecoration
-CanPlaceDecoration: @ 0x08128514
+CanPlaceDecoration:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4075,7 +4075,7 @@ _08128916:
 	thumb_func_end CanPlaceDecoration
 
 	thumb_func_start AttemptPlaceDecoration_
-AttemptPlaceDecoration_: @ 0x08128928
+AttemptPlaceDecoration_:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4665,7 +4665,7 @@ IsHoldingDirection: @ 0x08128D94
 	movs r0, #0
 	b _08128DBA
 	.align 2, 0
-_08128DB4: .4byte 0x03002360
+_08128DB4: .4byte gMain
 _08128DB8:
 	movs r0, #1
 _08128DBA:
@@ -4926,7 +4926,7 @@ _08128F9A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08128FA4: .4byte 0x03002360
+_08128FA4: .4byte gMain
 _08128FA8: .4byte sDecorationLastDirectionMoved
 _08128FAC: .4byte 0x0000FFFE
 _08128FB0: .4byte gSprites
@@ -4970,7 +4970,7 @@ _08128FFC: .4byte Task_SelectLocation
 	thumb_func_end ContinueDecorating
 
 	thumb_func_start CantPlaceDecorationPrompt
-CantPlaceDecorationPrompt: @ 0x08129000
+CantPlaceDecorationPrompt:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -4991,11 +4991,11 @@ _08129020:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08129024: .4byte 0x03002360
+_08129024: .4byte gMain
 	thumb_func_end CantPlaceDecorationPrompt
 
 	thumb_func_start ClearPlaceDecorationGraphicsDataBuffer
-ClearPlaceDecorationGraphicsDataBuffer: @ 0x08129028
+ClearPlaceDecorationGraphicsDataBuffer:
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
@@ -5013,7 +5013,7 @@ _08129044: .4byte 0x01000452
 	thumb_func_end ClearPlaceDecorationGraphicsDataBuffer
 
 	thumb_func_start CopyPalette
-CopyPalette: @ 0x08129048
+CopyPalette:
 	push {lr}
 	adds r2, r0, #0
 	lsls r1, r1, #0x10
@@ -5032,7 +5032,7 @@ _08129064: .4byte gDecorationData_083B8094
 	thumb_func_end CopyPalette
 
 	thumb_func_start CopyTile
-CopyTile: @ 0x08129068
+CopyTile:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r7, r0, #0
@@ -5184,7 +5184,7 @@ _0812917A:
 	thumb_func_end CopyTile
 
 	thumb_func_start SetDecorSelectionBoxTiles
-SetDecorSelectionBoxTiles: @ 0x08129184
+SetDecorSelectionBoxTiles:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -5408,7 +5408,7 @@ _0812930E:
 	thumb_func_end InitializePuttingAwayCursorSprite2
 
 	thumb_func_start gpu_pal_decompress_alloc_tag_and_upload
-gpu_pal_decompress_alloc_tag_and_upload: @ 0x08129314
+gpu_pal_decompress_alloc_tag_and_upload:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5571,7 +5571,7 @@ _08129476:
 	thumb_func_end AddDecorationIconObjectFromIconTable
 
 	thumb_func_start GetDecorationIconPicOrPalette
-GetDecorationIconPicOrPalette: @ 0x08129480
+GetDecorationIconPicOrPalette:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -5971,7 +5971,7 @@ _08129794: .4byte gMapHeader
 	thumb_func_end PutAwayDecorationIteration
 
 	thumb_func_start GetObjectEventLocalIdByFlag
-GetObjectEventLocalIdByFlag: @ 0x08129798
+GetObjectEventLocalIdByFlag:
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r0, _081297C4
@@ -6707,7 +6707,7 @@ _08129D74:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08129D78: .4byte 0x03002360
+_08129D78: .4byte gMain
 	thumb_func_end ContinuePuttingAwayDecorationsPrompt
 
 	thumb_func_start SetDecorRearrangementShape

@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start VBlankCB_HallOfFame
-VBlankCB_HallOfFame: @ 0x08173330
+VBlankCB_HallOfFame:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -15,7 +15,7 @@ VBlankCB_HallOfFame: @ 0x08173330
 	thumb_func_end VBlankCB_HallOfFame
 
 	thumb_func_start CB2_HallOfFame
-CB2_HallOfFame: @ 0x08173344
+CB2_HallOfFame:
 	push {lr}
 	bl RunTasks
 	bl RunTextPrinters
@@ -28,7 +28,7 @@ CB2_HallOfFame: @ 0x08173344
 	thumb_func_end CB2_HallOfFame
 
 	thumb_func_start InitHallOfFameScreen
-InitHallOfFameScreen: @ 0x08173360
+InitHallOfFameScreen:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _08173380
@@ -46,7 +46,7 @@ _08173374:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08173380: .4byte 0x03002360
+_08173380: .4byte gMain
 _08173384: .4byte .LInitHallOfFameScreen_JumpTable
 .LInitHallOfFameScreen_JumpTable: @ jump table
 	.4byte .LInitHallOfFameScreen_Case0 @ case 0
@@ -72,7 +72,7 @@ _08173384: .4byte .LInitHallOfFameScreen_JumpTable
 	.align 2, 0
 _081733C0: .4byte sHofGfxPtr
 _081733C4: .4byte 0x00002014
-_081733C8: .4byte 0x03002360
+_081733C8: .4byte gMain
 .LInitHallOfFameScreen_Case1:
 	bl LoadHofGfx
 	b _08173426
@@ -122,7 +122,7 @@ _08173426:
 	b _0817346C
 	.align 2, 0
 _08173438: .4byte VBlankCB_HallOfFame
-_0817343C: .4byte 0x03002360
+_0817343C: .4byte gMain
 .LInitHallOfFameScreen_Case4:
 	bl UpdatePaletteFade
 	ldr r0, _08173464
@@ -152,7 +152,7 @@ _0817346E:
 	thumb_func_end InitHallOfFameScreen
 
 	thumb_func_start CB2_DoHallOfFameScreen
-CB2_DoHallOfFameScreen: @ 0x08173478
+CB2_DoHallOfFameScreen:
 	push {r4, lr}
 	bl InitHallOfFameScreen
 	lsls r0, r0, #0x18
@@ -218,7 +218,7 @@ _081734FC: .4byte sHofMonPtr
 	thumb_func_end CB2_DoHallOfFameScreenDontSaveData
 
 	thumb_func_start Task_Hof_InitMonData
-Task_Hof_InitMonData: @ 0x08173500
+Task_Hof_InitMonData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -619,7 +619,7 @@ _0817383C: .4byte Task_Hof_WaitForFrames
 	thumb_func_end Task_Hof_TrySaveData
 
 	thumb_func_start Task_Hof_WaitForFrames
-Task_Hof_WaitForFrames: @ 0x08173840
+Task_Hof_WaitForFrames:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -649,7 +649,7 @@ _0817386C: .4byte Task_Hof_SetMonDisplayTask
 	thumb_func_end Task_Hof_WaitForFrames
 
 	thumb_func_start Task_Hof_SetMonDisplayTask
-Task_Hof_SetMonDisplayTask: @ 0x08173870
+Task_Hof_SetMonDisplayTask:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08173884
@@ -1378,7 +1378,7 @@ _08173E32:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08173E38: .4byte 0x03002360
+_08173E38: .4byte gMain
 _08173E3C: .4byte 0x03005B60
 _08173E40: .4byte Task_Hof_HandlePaletteOnExit
 	thumb_func_end Task_Hof_ExitOnKeyPressed
@@ -1545,7 +1545,7 @@ CB2_DoHallOfFamePC: @ 0x08173F78
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08173F94: .4byte 0x03002360
+_08173F94: .4byte gMain
 _08173F98: .4byte .LCB2_DoHallOfFamePC_JumpTable
 .LCB2_DoHallOfFamePC_JumpTable: @ jump table
 	.4byte .LCB2_DoHallOfFamePC_Case0 @ case 0
@@ -1572,7 +1572,7 @@ _08173F98: .4byte .LCB2_DoHallOfFamePC_JumpTable
 	.align 2, 0
 _08173FD8: .4byte sHofGfxPtr
 _08173FDC: .4byte 0x00002014
-_08173FE0: .4byte 0x03002360
+_08173FE0: .4byte gMain
 .LCB2_DoHallOfFamePC_Case1:
 	bl LoadHofGfx
 	ldr r1, _08173FF4
@@ -1581,7 +1581,7 @@ _08173FE0: .4byte 0x03002360
 	adds r1, r1, r3
 	b _08174086
 	.align 2, 0
-_08173FF4: .4byte 0x03002360
+_08173FF4: .4byte gMain
 .LCB2_DoHallOfFamePC_Case2:
 	movs r0, #0x50
 	movs r1, #0
@@ -1599,7 +1599,7 @@ _08173FF4: .4byte 0x03002360
 	adds r1, r1, r4
 	b _08174086
 	.align 2, 0
-_08174020: .4byte 0x03002360
+_08174020: .4byte gMain
 .LCB2_DoHallOfFamePC_Case3:
 	bl LoadHofBgs
 	lsls r0, r0, #0x18
@@ -1626,7 +1626,7 @@ _08174020: .4byte 0x03002360
 _08174054: .4byte gDecompressionBuffer
 _08174058: .4byte gHallOfFameData_085C6790
 _0817405C: .4byte VBlankCB_HallOfFame
-_08174060: .4byte 0x03002360
+_08174060: .4byte gMain
 .LCB2_DoHallOfFamePC_Case4:
 	bl RunTasks
 	bl AnimateSprites
@@ -1646,7 +1646,7 @@ _08174086:
 	strb r0, [r1]
 	b _081740EC
 	.align 2, 0
-_08174090: .4byte 0x03002360
+_08174090: .4byte gMain
 .LCB2_DoHallOfFamePC_Case5:
 	ldr r1, _081740F4
 	movs r0, #0x50
@@ -1700,7 +1700,7 @@ _08174104: .4byte CB2_HallOfFame
 	thumb_func_end CB2_DoHallOfFamePC
 
 	thumb_func_start Task_HofPC_CopySaveData
-Task_HofPC_CopySaveData: @ 0x08174108
+Task_HofPC_CopySaveData:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -2269,7 +2269,7 @@ _08174588:
 	str r0, [r1]
 	b _08174668
 	.align 2, 0
-_08174590: .4byte 0x03002360
+_08174590: .4byte gMain
 _08174594: .4byte 0x03005B60
 _08174598: .4byte Task_HofPC_DrawSpritesPrintText
 _0817459C:
@@ -2499,7 +2499,7 @@ _08174780: .4byte sHofMonPtr
 	thumb_func_end Task_HofPC_HandleExit
 
 	thumb_func_start Task_HofPC_PrintDataIsCorrupted
-Task_HofPC_PrintDataIsCorrupted: @ 0x08174784
+Task_HofPC_PrintDataIsCorrupted:
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -2568,7 +2568,7 @@ _0817480C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08174810: .4byte 0x03002360
+_08174810: .4byte gMain
 _08174814: .4byte 0x03005B60
 _08174818: .4byte Task_HofPC_HandlePaletteOnExit
 	thumb_func_end Task_HofPC_ExitOnButtonPress
@@ -3533,7 +3533,7 @@ _08175020: .4byte sHofGfxPtr
 	thumb_func_end LoadHofBgs
 
 	thumb_func_start SpriteCB_GetOnScreenAndAnimate
-SpriteCB_GetOnScreenAndAnimate: @ 0x08175024
+SpriteCB_GetOnScreenAndAnimate:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x20]
@@ -3656,7 +3656,7 @@ _081750FC: .4byte gSineTable
 	thumb_func_end SpriteCB_HofConfetti
 
 	thumb_func_start CreateHofConfettiSprite
-CreateHofConfettiSprite: @ 0x08175100
+CreateHofConfettiSprite:
 	push {r4, lr}
 	bl Random
 	lsls r0, r0, #0x10
@@ -3719,7 +3719,7 @@ _0817517A:
 	thumb_func_end CreateHofConfettiSprite
 
 	thumb_func_start DoDomeConfetti
-DoDomeConfetti: @ 0x08175184
+DoDomeConfetti:
 	push {r4, lr}
 	ldr r4, _081751B4
 	movs r0, #0xb4
@@ -3836,7 +3836,7 @@ _08175264: .4byte gSineTable
 	thumb_func_end UpdateDomeConfetti
 
 	thumb_func_start Task_DoDomeConfetti
-Task_DoDomeConfetti: @ 0x08175268
+Task_DoDomeConfetti:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

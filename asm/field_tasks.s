@@ -51,7 +51,7 @@ _0809D1A2:
 	adds r0, #1
 	b _0809D1D2
 	.align 2, 0
-_0809D1BC: .4byte 0x03002360
+_0809D1BC: .4byte gMain
 _0809D1C0:
 	ldr r0, _0809D1DC
 	ldr r0, [r0, #0x20]
@@ -69,7 +69,7 @@ _0809D1D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809D1DC: .4byte 0x03002360
+_0809D1DC: .4byte gMain
 	thumb_func_end RunTimeBasedEvents
 
 	thumb_func_start Task_RunTimeBasedEvents

@@ -250,7 +250,7 @@ _08120014: .4byte sMonMarkingsMenu
 	thumb_func_end OpenMonMarkingsMenu
 
 	thumb_func_start FreeMonMarkingsMenu
-FreeMonMarkingsMenu: @ 0x08120018
+FreeMonMarkingsMenu:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r4, _081200C0
@@ -364,7 +364,7 @@ HandleMonMarkingsMenuInput: @ 0x081200C4
 	strb r0, [r1, #5]
 	b _08120184
 	.align 2, 0
-_081200F4: .4byte 0x03002360
+_081200F4: .4byte gMain
 _081200F8: .4byte sMonMarkingsMenu
 _081200FC:
 	movs r0, #0x80
@@ -798,7 +798,7 @@ TaskDummy7: @ 0x0812045C
 	thumb_func_end TaskDummy7
 
 	thumb_func_start SpriteCB_Marking
-SpriteCB_Marking: @ 0x08120460
+SpriteCB_Marking:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08120488

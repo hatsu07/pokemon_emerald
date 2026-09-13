@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start bgid_upload_textbox_1
-bgid_upload_textbox_1: @ 0x08019330
+bgid_upload_textbox_1:
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18

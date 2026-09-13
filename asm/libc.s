@@ -2542,7 +2542,7 @@ _08299000:
 	thumb_func_end exponent
 
 	thumb_func_start __swsetup
-__swsetup: @ 0x08299008
+__swsetup:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x54]
@@ -2826,7 +2826,7 @@ _08299204:
 	thumb_func_end quorem
 
 	thumb_func_start _dtoa_r
-_dtoa_r: @ 0x08299210
+_dtoa_r:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

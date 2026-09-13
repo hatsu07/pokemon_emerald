@@ -75,7 +75,7 @@ _081B9F70:
 	strb r0, [r6, #0x1e]
 	b _081BA1AE
 	.align 2, 0
-_081B9F80: .4byte 0x03002360
+_081B9F80: .4byte gMain
 _081B9F84: .4byte 0x030030B4
 _081B9F88:
 	ldr r2, _081B9F98
@@ -138,7 +138,7 @@ _081B9FE0:
 	movs r0, #2
 	b _081BA302
 	.align 2, 0
-_081BA004: .4byte 0x03003020
+_081BA004: .4byte sTextWork5
 _081BA008:
 	ldr r0, [r6]
 	adds r0, #1
@@ -391,7 +391,7 @@ _081BA1CE:
 	movs r0, #0
 	b _081BA302
 	.align 2, 0
-_081BA1F0: .4byte 0x03003030
+_081BA1F0: .4byte sTextWork7
 _081BA1F4:
 	adds r0, r6, #0
 	bl TextPrinterWait
@@ -446,7 +446,7 @@ _081BA230:
 	strb r0, [r6, #0x1c]
 	b _081BA1AE
 	.align 2, 0
-_081BA264: .4byte 0x03003020
+_081BA264: .4byte sTextWork5
 _081BA268:
 	ldrb r2, [r6, #0x1f]
 	cmp r2, #0
@@ -578,7 +578,7 @@ DecompressGlyph_Braille: @ 0x081BA308
 	bx r0
 	.align 2, 0
 _081BA364: .4byte sFont_Braille
-_081BA368: .4byte 0x03003030
+_081BA368: .4byte sTextWork7
 	thumb_func_end DecompressGlyph_Braille
 
 	thumb_func_start MultiBootInit
@@ -606,8 +606,8 @@ MultiBootInit: @ 0x081BA36C
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_081BA398: .4byte 0x04000134
-_081BA39C: .4byte 0x04000128
+_081BA398: .4byte REG_RCNT
+_081BA39C: .4byte REG_SIOCNT
 _081BA3A0: .4byte 0x00002003
 _081BA3A4: .4byte 0x0400012A
 	thumb_func_end MultiBootInit

@@ -14,7 +14,7 @@ RtcDisableInterrupts: @ 0x0802ED30
 	bx lr
 	.align 2, 0
 _0802ED40: .4byte 0x03000DCE
-_0802ED44: .4byte 0x04000208
+_0802ED44: .4byte REG_IME
 	thumb_func_end RtcDisableInterrupts
 
 	thumb_func_start RtcRestoreInterrupts
@@ -25,7 +25,7 @@ RtcRestoreInterrupts: @ 0x0802ED48
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_0802ED54: .4byte 0x04000208
+_0802ED54: .4byte REG_IME
 _0802ED58: .4byte 0x03000DCE
 	thumb_func_end RtcRestoreInterrupts
 

@@ -27,7 +27,7 @@ _08152632:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08152658: .4byte 0x03007600
+_08152658: .4byte sAgbFlashWork13
 	thumb_func_end ClearSaveData
 
 	thumb_func_start Save_ResetSaveCounters
@@ -47,7 +47,7 @@ _08152674: .4byte 0x03005F3C
 	thumb_func_end Save_ResetSaveCounters
 
 	thumb_func_start SetDamagedSectorBits
-SetDamagedSectorBits: @ 0x08152678
+SetDamagedSectorBits:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -380,7 +380,7 @@ _0815290A:
 	thumb_func_end TryWriteSector
 
 	thumb_func_start RestoreSaveBackupVarsAndIncrement
-RestoreSaveBackupVarsAndIncrement: @ 0x08152910
+RestoreSaveBackupVarsAndIncrement:
 	push {r4, r5, r6, lr}
 	ldr r1, _0815294C
 	ldr r0, _08152950
@@ -648,7 +648,7 @@ _08152B3C: .4byte 0x00000FF8
 _08152B40: .4byte PrintNumPlayersWaitingForMsg + 0x4C
 _08152B44: .4byte 0x00000FFC
 _08152B48: .4byte 0x00000FF6
-_08152B4C: .4byte 0x03007600
+_08152B4C: .4byte sAgbFlashWork13
 _08152B50: .4byte 0x00000FF7
 _08152B54: .4byte 0x030075F4
 _08152B58:
@@ -1433,7 +1433,7 @@ _08153150: .4byte 0x03005AF4
 	thumb_func_end UpdateSaveAddresses
 
 	thumb_func_start HandleSavingData
-HandleSavingData: @ 0x08153154
+HandleSavingData:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1498,7 +1498,7 @@ _081531BC:
 	bl HandleWriteSectorNBytes
 	b _08153256
 	.align 2, 0
-_081531E8: .4byte 0x03007600
+_081531E8: .4byte sAgbFlashWork13
 _081531EC: .4byte 0x000003E6
 _081531F0: .4byte 0x0000FFFF
 _081531F4: .4byte 0x03005F60
@@ -1551,14 +1551,14 @@ _08153256:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08153264: .4byte 0x03007600
+_08153264: .4byte sAgbFlashWork13
 _08153268: .4byte 0x0000FFFF
 _0815326C: .4byte 0x03005F60
 _08153270: .4byte gTrainerHillVBlankCounter
 	thumb_func_end HandleSavingData
 
 	thumb_func_start TrySavingData
-TrySavingData: @ 0x08153274
+TrySavingData:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1672,7 +1672,7 @@ _08153340: .4byte 0x03005F3C
 	thumb_func_end LinkFullSave_ReplaceLastSector
 
 	thumb_func_start LinkFullSave_SetLastSectorSignature
-LinkFullSave_SetLastSectorSignature: @ 0x08153344
+LinkFullSave_SetLastSectorSignature:
 	push {lr}
 	ldr r1, _08153364
 	movs r0, #0xe
@@ -1842,7 +1842,7 @@ _08153494: .4byte gDecompressionBuffer
 	thumb_func_end Save_LoadGameData
 
 	thumb_func_start GetSaveBlocksPointersBaseOffset
-GetSaveBlocksPointersBaseOffset: @ 0x08153498
+GetSaveBlocksPointersBaseOffset:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _081534AC
 	ldr r0, _081534B0
@@ -1908,7 +1908,7 @@ _08153514: .4byte 0x00000FF4
 	thumb_func_end GetSaveBlocksPointersBaseOffset
 
 	thumb_func_start TryReadSpecialSaveSection
-TryReadSpecialSaveSection: @ 0x08153518
+TryReadSpecialSaveSection:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	lsls r0, r0, #0x18
@@ -1958,7 +1958,7 @@ _0815356C: .4byte 0x00000FFB
 	thumb_func_end TryReadSpecialSaveSection
 
 	thumb_func_start TryWriteSpecialSaveSection
-TryWriteSpecialSaveSection: @ 0x08153570
+TryWriteSpecialSaveSection:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18

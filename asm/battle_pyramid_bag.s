@@ -227,7 +227,7 @@ _081C4894:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C48A0: .4byte 0x03002360
+_081C48A0: .4byte gMain
 _081C48A4: .4byte .LLoadPyramidBagMenu_JumpTable
 .LLoadPyramidBagMenu_JumpTable: @ jump table
 	.4byte .LLoadPyramidBagMenu_Case0 @ case 0
@@ -349,7 +349,7 @@ _081C49AA:
 	b _081C49DC
 	.align 2, 0
 _081C49BC: .4byte gPaletteFade
-_081C49C0: .4byte 0x03002360
+_081C49C0: .4byte gMain
 _081C49C4:
 	ldr r0, _081C49D4
 	bl SetVBlankCallback
@@ -623,7 +623,7 @@ _081C4BF8: .4byte 0x0000087C
 _081C4BFC: .4byte 0x00000824
 _081C4C00: .4byte 0x00000828
 _081C4C04: .4byte gText_CloseBag
-_081C4C08: .4byte 0x03006050
+_081C4C08: .4byte sSaveAndFrontendWork24
 _081C4C0C: .4byte sPyramidBagListMenuTemplate
 _081C4C10: .4byte 0x00000822
 	thumb_func_end SetBagItemsListTemplate
@@ -1006,7 +1006,7 @@ CreatePyramidBagInputTask: @ 0x081C4EF4
 	.align 2, 0
 _081C4F24: .4byte Task_HandlePyramidBagInput
 _081C4F28: .4byte 0x03005B68
-_081C4F2C: .4byte 0x03006050
+_081C4F2C: .4byte sSaveAndFrontendWork24
 _081C4F30: .4byte gPyramidBagMenuState
 	thumb_func_end CreatePyramidBagInputTask
 
@@ -1679,7 +1679,7 @@ _081C540E:
 	.align 2, 0
 _081C5440: .4byte 0x03005B68
 _081C5444: .4byte gPaletteFade
-_081C5448: .4byte 0x03002360
+_081C5448: .4byte gMain
 _081C544C: .4byte gPyramidBagMenuState
 _081C5450: .4byte gPyramidBagMenu
 _081C5454: .4byte 0x00000821
@@ -2176,7 +2176,7 @@ _081C5854:
 	bl ChangeMenuGridCursorPosition
 	b _081C598C
 	.align 2, 0
-_081C5868: .4byte 0x03002360
+_081C5868: .4byte gMain
 _081C586C:
 	movs r0, #0x80
 	ands r0, r1
@@ -2756,7 +2756,7 @@ _081C5CF8:
 	bl AskConfirmToss
 	b _081C5D54
 	.align 2, 0
-_081C5D28: .4byte 0x03002360
+_081C5D28: .4byte gMain
 _081C5D2C:
 	movs r0, #2
 	ands r0, r1
@@ -2885,9 +2885,9 @@ _081C5E3E:
 	.align 2, 0
 _081C5E44: .4byte 0x03005B68
 _081C5E48: .4byte gPyramidBagMenuState + 8
-_081C5E4C: .4byte 0x03002360
+_081C5E4C: .4byte gMain
 _081C5E50: .4byte gSpecialVar_ItemId
-_081C5E54: .4byte 0x03006050
+_081C5E54: .4byte sSaveAndFrontendWork24
 	thumb_func_end Task_TossItem
 
 	thumb_func_start BagAction_Give
@@ -2987,7 +2987,7 @@ _081C5F1A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C5F20: .4byte 0x03002360
+_081C5F20: .4byte gMain
 	thumb_func_end Task_WaitCloseErrorMessage
 
 	thumb_func_start Task_CloseBattlePyramidBagMessage
@@ -3215,7 +3215,7 @@ Task_ItemSwapHandleInput: @ 0x081C60C8
 	b _081C6158
 	.align 2, 0
 _081C6104: .4byte 0x03005B68
-_081C6108: .4byte 0x03002360
+_081C6108: .4byte gMain
 _081C610C: .4byte gPyramidBagMenuState + 8
 _081C6110:
 	ldrb r0, [r4]
@@ -3350,7 +3350,7 @@ _081C6214:
 	.align 2, 0
 _081C6220: .4byte gPyramidBagMenu
 _081C6224: .4byte 0x00000814
-_081C6228: .4byte 0x03006050
+_081C6228: .4byte sSaveAndFrontendWork24
 	thumb_func_end PerformItemSwap
 
 	thumb_func_start CancelItemSwap
@@ -3409,7 +3409,7 @@ _081C6298: .4byte 0x03005B68
 _081C629C: .4byte gPyramidBagMenuState + 8
 _081C62A0: .4byte gPyramidBagMenu
 _081C62A4: .4byte 0x00000814
-_081C62A8: .4byte 0x03006050
+_081C62A8: .4byte sSaveAndFrontendWork24
 	thumb_func_end CancelItemSwap
 
 	thumb_func_start TryStoreHeldItemsInPyramidBag

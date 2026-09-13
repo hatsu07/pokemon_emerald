@@ -336,7 +336,7 @@ _081AAB46:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081AAB50: .4byte 0x03002360
+_081AAB50: .4byte gMain
 _081AAB54: .4byte .LSetupBagMenu_JumpTable
 .LSetupBagMenu_JumpTable: @ jump table
 	.4byte .LSetupBagMenu_Case0 @ case 0
@@ -372,7 +372,7 @@ _081AAB54: .4byte .LSetupBagMenu_JumpTable
 	adds r1, r1, r2
 	b _081AAD8A
 	.align 2, 0
-_081AABC4: .4byte 0x03002360
+_081AABC4: .4byte gMain
 .LSetupBagMenu_Case2:
 	bl FreeAllSpritePalettes
 	b _081AAD82
@@ -390,7 +390,7 @@ _081AABC4: .4byte 0x03002360
 	b _081AAD8A
 	.align 2, 0
 _081AABE8: .4byte gPaletteFade
-_081AABEC: .4byte 0x03002360
+_081AABEC: .4byte gMain
 .LSetupBagMenu_Case4:
 	bl ResetSpriteData
 	b _081AAD82
@@ -412,7 +412,7 @@ _081AAC0C:
 	adds r1, r1, r2
 	b _081AAD8A
 	.align 2, 0
-_081AAC18: .4byte 0x03002360
+_081AAC18: .4byte gMain
 .LSetupBagMenu_Case7:
 	bl BagMenu_InitBGs
 	ldr r0, _081AAC38
@@ -429,7 +429,7 @@ _081AAC18: .4byte 0x03002360
 	.align 2, 0
 _081AAC38: .4byte gBagMenu
 _081AAC3C: .4byte 0x00000834
-_081AAC40: .4byte 0x03002360
+_081AAC40: .4byte gMain
 .LSetupBagMenu_Case8:
 	bl LoadBagMenu_Graphics
 	lsls r0, r0, #0x18
@@ -446,7 +446,7 @@ _081AAC50:
 	adds r1, r1, r2
 	b _081AAD8A
 	.align 2, 0
-_081AAC60: .4byte 0x03002360
+_081AAC60: .4byte gMain
 .LSetupBagMenu_Case10:
 	bl UpdatePocketItemLists
 	bl SetPocketListPositions
@@ -460,7 +460,7 @@ _081AAC60: .4byte 0x03002360
 	adds r1, r1, r2
 	b _081AAD8A
 	.align 2, 0
-_081AAC80: .4byte 0x03002360
+_081AAC80: .4byte gMain
 .LSetupBagMenu_Case12:
 	ldr r0, _081AAC90
 	ldrb r0, [r0, #5]
@@ -488,7 +488,7 @@ _081AAC90: .4byte gBagPosition
 	.align 2, 0
 _081AACB8: .4byte gBagPosition
 _081AACBC: .4byte gText_BagPocketNameTable
-_081AACC0: .4byte 0x03002360
+_081AACC0: .4byte gMain
 .LSetupBagMenu_Case14:
 	ldr r4, _081AAD04
 	ldrb r0, [r4, #4]
@@ -521,7 +521,7 @@ _081AACC0: .4byte 0x03002360
 	b _081AAD82
 	.align 2, 0
 _081AAD04: .4byte gBagPosition
-_081AAD08: .4byte 0x03006050
+_081AAD08: .4byte sSaveAndFrontendWork24
 _081AAD0C: .4byte 0x03005B60
 .LSetupBagMenu_Case15:
 	ldr r0, _081AAD24
@@ -534,7 +534,7 @@ _081AAD0C: .4byte 0x03005B60
 	b _081AAD8A
 	.align 2, 0
 _081AAD24: .4byte gBagPosition
-_081AAD28: .4byte 0x03002360
+_081AAD28: .4byte gMain
 .LSetupBagMenu_Case16:
 	bl CreateItemMenuSwapLine
 	b _081AAD82
@@ -547,7 +547,7 @@ _081AAD28: .4byte 0x03002360
 	adds r1, r1, r2
 	b _081AAD8A
 	.align 2, 0
-_081AAD44: .4byte 0x03002360
+_081AAD44: .4byte gMain
 .LSetupBagMenu_Case18:
 	bl BagMenu_PrepareTMHMMoveWindow
 	b _081AAD82
@@ -563,7 +563,7 @@ _081AAD44: .4byte 0x03002360
 	adds r1, r1, r2
 	b _081AAD8A
 	.align 2, 0
-_081AAD64: .4byte 0x03002360
+_081AAD64: .4byte gMain
 .LSetupBagMenu_Case20:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -589,7 +589,7 @@ _081AAD8A:
 	b _081AADB4
 	.align 2, 0
 _081AAD94: .4byte gPaletteFade
-_081AAD98: .4byte 0x03002360
+_081AAD98: .4byte gMain
 _081AAD9C:
 	ldr r0, _081AADAC
 	bl SetVBlankCallback
@@ -1007,7 +1007,7 @@ _081AB0F0: .4byte 0x00000829
 _081AB0F4: .4byte sBagListBuffer2
 _081AB0F8: .4byte sBagListBuffer1
 _081AB0FC: .4byte gBagMenu
-_081AB100: .4byte 0x03006050
+_081AB100: .4byte sSaveAndFrontendWork24
 _081AB104: .4byte sItemListMenu
 _081AB108: .4byte 0x0000082E
 	thumb_func_end LoadBagItemListBuffers
@@ -2127,7 +2127,7 @@ BagMenu_InitListsMenu: @ 0x081AB968
 	.align 2, 0
 _081AB9DC: .4byte 0x03005B68
 _081AB9E0: .4byte gBagPosition
-_081AB9E4: .4byte 0x03006050
+_081AB9E4: .4byte sSaveAndFrontendWork24
 	thumb_func_end BagMenu_InitListsMenu
 
 	thumb_func_start PrintItemDepositAmount
@@ -2299,7 +2299,7 @@ _081ABB30:
 _081ABB34: .4byte 0x03005B68
 _081ABB38: .4byte gBagPosition
 _081ABB3C: .4byte gPaletteFade
-_081ABB40: .4byte 0x03002360
+_081ABB40: .4byte gMain
 _081ABB44:
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -2489,7 +2489,7 @@ _081ABCC8:
 	.align 2, 0
 _081ABCD4: .4byte gBagMenu
 _081ABCD8: .4byte 0x0000081B
-_081ABCDC: .4byte 0x03002360
+_081ABCDC: .4byte gMain
 _081ABCE0:
 	movs r0, #0x10
 	ands r0, r1
@@ -2864,7 +2864,7 @@ _081ABFF2:
 	bx r0
 	.align 2, 0
 _081ABFF8: .4byte gBagPosition + 5
-_081ABFFC: .4byte 0x03006050
+_081ABFFC: .4byte sSaveAndFrontendWork24
 	thumb_func_end Task_SwitchBagPocket
 
 	thumb_func_start bag_menu_leave_maybe
@@ -3096,7 +3096,7 @@ Task_HandleSwappingItemsInput: @ 0x081AC184
 	b _081AC236
 	.align 2, 0
 _081AC1D0: .4byte 0x03005B68
-_081AC1D4: .4byte 0x03002360
+_081AC1D4: .4byte gMain
 _081AC1D8: .4byte gBagPosition
 _081AC1DC:
 	ldrb r0, [r4]
@@ -3271,7 +3271,7 @@ _081AC338: .4byte gBagPockets
 _081AC33C: .4byte gBagMenu
 _081AC340: .4byte 0x0000081A
 _081AC344: .4byte gBagPosition + 8
-_081AC348: .4byte 0x03006050
+_081AC348: .4byte sSaveAndFrontendWork24
 _081AC34C: .4byte 0x03005B68
 _081AC350: .4byte Task_BagMenu
 	thumb_func_end DoItemSwap
@@ -3356,7 +3356,7 @@ _081AC3F0: .4byte 0x03005B68
 _081AC3F4: .4byte gBagPosition
 _081AC3F8: .4byte gBagMenu
 _081AC3FC: .4byte 0x0000081A
-_081AC400: .4byte 0x03006050
+_081AC400: .4byte sSaveAndFrontendWork24
 _081AC404: .4byte Task_BagMenu
 	thumb_func_end BagMenu_CancelItemSwap
 
@@ -4153,7 +4153,7 @@ _081ACAB4:
 	bl ChangeMenuGridCursorPosition
 	b _081ACBE8
 	.align 2, 0
-_081ACAC8: .4byte 0x03002360
+_081ACAC8: .4byte gMain
 _081ACACC:
 	movs r0, #0x80
 	ands r0, r1
@@ -4622,7 +4622,7 @@ _081ACE80:
 	bl BagMenu_TossItems
 	b _081ACEBE
 	.align 2, 0
-_081ACEA0: .4byte 0x03002360
+_081ACEA0: .4byte gMain
 _081ACEA4:
 	movs r0, #2
 	ands r0, r1
@@ -4763,9 +4763,9 @@ _081ACFC6:
 	.align 2, 0
 _081ACFD0: .4byte 0x03005B68
 _081ACFD4: .4byte gBagPosition
-_081ACFD8: .4byte 0x03002360
+_081ACFD8: .4byte gMain
 _081ACFDC: .4byte gSpecialVar_ItemId
-_081ACFE0: .4byte 0x03006050
+_081ACFE0: .4byte sSaveAndFrontendWork24
 	thumb_func_end Task_ActuallyToss
 
 	thumb_func_start ItemMenu_Register
@@ -4830,7 +4830,7 @@ _081AD032:
 	bx r0
 	.align 2, 0
 _081AD068: .4byte gBagPosition
-_081AD06C: .4byte 0x03006050
+_081AD06C: .4byte sSaveAndFrontendWork24
 	thumb_func_end ItemMenu_Register
 
 	thumb_func_start ItemMenu_Give
@@ -4955,7 +4955,7 @@ _081AD166:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AD16C: .4byte 0x03002360
+_081AD16C: .4byte gMain
 	thumb_func_end HandleErrorMessage
 
 	thumb_func_start ItemMenu_CheckTag
@@ -5525,7 +5525,7 @@ _081AD608:
 	bl DisplaySellItemPriceAndConfirm
 	b _081AD658
 	.align 2, 0
-_081AD628: .4byte 0x03002360
+_081AD628: .4byte gMain
 _081AD62C:
 	movs r0, #2
 	ands r0, r1
@@ -5707,7 +5707,7 @@ _081AD7B4: .4byte 0x03005B68
 _081AD7B8: .4byte gBagPosition
 _081AD7BC: .4byte gSpecialVar_ItemId
 _081AD7C0: .4byte 0x03005AEC
-_081AD7C4: .4byte 0x03006050
+_081AD7C4: .4byte sSaveAndFrontendWork24
 _081AD7C8: .4byte gBagMenu
 _081AD7CC: .4byte 0x00000819
 _081AD7D0: .4byte WaitAfterItemSell
@@ -5734,7 +5734,7 @@ _081AD7F6:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AD7FC: .4byte 0x03002360
+_081AD7FC: .4byte gMain
 	thumb_func_end WaitAfterItemSell
 
 	thumb_func_start DisplayDepositItemAskString
@@ -5850,7 +5850,7 @@ _081AD8D4:
 	bl TryDepositItem
 	b _081AD922
 	.align 2, 0
-_081AD8F4: .4byte 0x03002360
+_081AD8F4: .4byte gMain
 _081AD8F8:
 	movs r0, #2
 	ands r0, r1
@@ -6016,7 +6016,7 @@ _081ADA50:
 	bx r0
 	.align 2, 0
 _081ADA58: .4byte 0x03005B68
-_081ADA5C: .4byte 0x03002360
+_081ADA5C: .4byte gMain
 	thumb_func_end WaitDepositErrorMessage
 
 	thumb_func_start IsWallysBag

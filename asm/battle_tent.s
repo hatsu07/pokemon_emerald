@@ -1138,7 +1138,7 @@ _081B9EC0:
 _081B9ED4: .4byte 0x03005AF0
 _081B9ED8: .4byte 0x00000CB2
 _081B9EDC: .4byte 0x00000CB4
-_081B9EE0: .4byte 0x03001294
+_081B9EE0: .4byte sBattleTentWork1
 _081B9EE4: .4byte gFacilityTrainerMons
 _081B9EE8: .4byte gBattleFrontierHeldItems
 _081B9EEC: .4byte 0x03005FD8

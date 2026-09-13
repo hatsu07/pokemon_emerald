@@ -77,7 +77,7 @@ _08006720: .4byte gSprites
 	thumb_func_end AnimateSprites
 
 	thumb_func_start BuildOamBuffer
-BuildOamBuffer: @ 0x08006724
+BuildOamBuffer:
 	push {r4, r5, lr}
 	bl UpdateOamCoords
 	bl BuildSpritePriorities
@@ -106,13 +106,13 @@ BuildOamBuffer: @ 0x08006724
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006764: .4byte 0x03002360
+_08006764: .4byte gMain
 _08006768: .4byte 0x00000439
 _0800676C: .4byte sShouldProcessSpriteCopyRequests
 	thumb_func_end BuildOamBuffer
 
 	thumb_func_start UpdateOamCoords
-UpdateOamCoords: @ 0x08006770
+UpdateOamCoords:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r7, _080067DC
@@ -213,7 +213,7 @@ _08006822:
 	thumb_func_end UpdateOamCoords
 
 	thumb_func_start BuildSpritePriorities
-BuildSpritePriorities: @ 0x08006834
+BuildSpritePriorities:
 	push {r4, lr}
 	movs r2, #0
 	ldr r4, _0800686C
@@ -248,7 +248,7 @@ _08006870: .4byte sSpritePriorities
 	thumb_func_end BuildSpritePriorities
 
 	thumb_func_start SortSprites
-SortSprites: @ 0x08006874
+SortSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -525,7 +525,7 @@ _08006A3C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006A78: .4byte 0x03002360
+_08006A78: .4byte gMain
 _08006A7C: .4byte gOamMatrices
 	thumb_func_end CopyMatricesToOamBuffer
 
@@ -598,7 +598,7 @@ _08006AF0:
 _08006AF8: .4byte sSortedSpriteIds
 _08006AFC: .4byte gSprites
 _08006B00: .4byte gOamLimit
-_08006B04: .4byte 0x03002398
+_08006B04: .4byte sMainRuntimeWork5
 _08006B08: .4byte gDummyOamData
 	thumb_func_end AddSpritesToOamBuffer
 
@@ -1082,7 +1082,7 @@ _08006E90:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006E98: .4byte 0x03002398
+_08006E98: .4byte sMainRuntimeWork5
 _08006E9C: .4byte gDummyOamData
 	thumb_func_end ResetOamRange
 
@@ -1107,9 +1107,9 @@ _08006EC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08006EC4: .4byte 0x03002360
+_08006EC4: .4byte gMain
 _08006EC8: .4byte 0x00000439
-_08006ECC: .4byte 0x04000100
+_08006ECC: .4byte REG_TM0CNT
 	thumb_func_end LoadOam
 
 	thumb_func_start ClearSpriteCopyRequests
@@ -1461,13 +1461,13 @@ _0800713C: .4byte sSpriteTileAllocBitmap
 	thumb_func_end SpriteTileAllocBitmapOp
 
 	thumb_func_start SpriteCallbackDummy
-SpriteCallbackDummy: @ 0x08007140
+SpriteCallbackDummy:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCallbackDummy
 
 	thumb_func_start ProcessSpriteCopyRequests
-ProcessSpriteCopyRequests: @ 0x08007144
+ProcessSpriteCopyRequests:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08007194
 	ldrb r0, [r0]
@@ -1564,11 +1564,11 @@ _080071F0:
 	.align 2, 0
 _080071F8: .4byte sSpriteCopyRequestCount
 _080071FC: .4byte sSpriteCopyRequests
-_08007200: .4byte 0x06010000
+_08007200: .4byte OBJ_VRAM0
 	thumb_func_end RequestSpriteFrameImageCopy
 
 	thumb_func_start RequestSpriteCopy
-RequestSpriteCopy: @ 0x08007204
+RequestSpriteCopy:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1611,7 +1611,7 @@ _08007250: .4byte sSpriteCopyRequests
 	thumb_func_end RequestSpriteCopy
 
 	thumb_func_start CopyFromSprites
-CopyFromSprites: @ 0x08007254
+CopyFromSprites:
 	push {r4, lr}
 	adds r1, r0, #0
 	ldr r3, _08007274
@@ -1743,7 +1743,7 @@ _08007332:
 	thumb_func_end FreeSpriteOamMatrix
 
 	thumb_func_start DestroySpriteAndFreeResources
-DestroySpriteAndFreeResources: @ 0x08007338
+DestroySpriteAndFreeResources:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl FreeSpriteTiles
@@ -1759,7 +1759,7 @@ DestroySpriteAndFreeResources: @ 0x08007338
 	thumb_func_end DestroySpriteAndFreeResources
 
 	thumb_func_start AnimateSprite
-AnimateSprite: @ 0x08007358
+AnimateSprite:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r2, _08007394
@@ -1920,7 +1920,7 @@ _08007484:
 	thumb_func_end BeginAnim
 
 	thumb_func_start ContinueAnim
-ContinueAnim: @ 0x08007490
+ContinueAnim:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x2c
@@ -2004,7 +2004,7 @@ _0800752C: .4byte sAnimCmdFuncs
 	thumb_func_end ContinueAnim
 
 	thumb_func_start AnimCmd_frame
-AnimCmd_frame: @ 0x08007530
+AnimCmd_frame:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2265,7 +2265,7 @@ BeginAnimLoop: @ 0x080076DC
 	thumb_func_end BeginAnimLoop
 
 	thumb_func_start ContinueAnimLoop
-ContinueAnimLoop: @ 0x08007714
+ContinueAnimLoop:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -2283,7 +2283,7 @@ ContinueAnimLoop: @ 0x08007714
 	thumb_func_end ContinueAnimLoop
 
 	thumb_func_start JumpToTopOfAnimLoop
-JumpToTopOfAnimLoop: @ 0x08007734
+JumpToTopOfAnimLoop:
 	push {r4, r5, r6, r7, lr}
 	mov ip, r0
 	adds r0, #0x2d
@@ -2540,7 +2540,7 @@ _0800791A:
 	thumb_func_end AffineAnimDelay
 
 	thumb_func_start AffineAnimCmd_loop
-AffineAnimCmd_loop: @ 0x08007924
+AffineAnimCmd_loop:
 	push {lr}
 	adds r3, r1, #0
 	lsls r0, r0, #0x18
@@ -2569,7 +2569,7 @@ _08007954:
 	thumb_func_end AffineAnimCmd_loop
 
 	thumb_func_start BeginAffineAnimLoop
-BeginAffineAnimLoop: @ 0x08007958
+BeginAffineAnimLoop:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -2601,7 +2601,7 @@ _08007990: .4byte 0x03000B70
 	thumb_func_end BeginAffineAnimLoop
 
 	thumb_func_start ContinueAffineAnimLoop
-ContinueAffineAnimLoop: @ 0x08007994
+ContinueAffineAnimLoop:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18
@@ -3508,7 +3508,7 @@ _08008004: .4byte 0x03000B70
 	thumb_func_end ChangeSpriteAffineAnim
 
 	thumb_func_start ChangeSpriteAffineAnimIfDifferent
-ChangeSpriteAffineAnimIfDifferent: @ 0x08008008
+ChangeSpriteAffineAnimIfDifferent:
 .globl ChangeSpriteAffineAnimIfDifferent_CodeAddress
 ChangeSpriteAffineAnimIfDifferent_CodeAddress:
 	push {r4, r5, lr}
@@ -3587,7 +3587,7 @@ _08008090: .4byte 0xFFFFFC00
 	thumb_func_end SetSpriteSheetFrameTileNum
 
 	thumb_func_start ResetAffineAnimData
-ResetAffineAnimData: @ 0x08008094
+ResetAffineAnimData:
 	push {r4, lr}
 	ldr r1, _080080C0
 	movs r0, #0
@@ -3648,7 +3648,7 @@ _080080FA:
 	thumb_func_end AllocOamMatrix
 
 	thumb_func_start FreeOamMatrix
-FreeOamMatrix: @ 0x08008100
+FreeOamMatrix:
 	push {lr}
 	sub sp, #4
 	lsls r0, r0, #0x18
@@ -3684,7 +3684,7 @@ _0800813C: .4byte 0x030030B8
 	thumb_func_end FreeOamMatrix
 
 	thumb_func_start InitSpriteAffineAnim
-InitSpriteAffineAnim: @ 0x08008140
+InitSpriteAffineAnim:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl AllocOamMatrix
@@ -3726,7 +3726,7 @@ _08008188:
 	thumb_func_end InitSpriteAffineAnim
 
 	thumb_func_start SetOamMatrixRotationScaling
-SetOamMatrixRotationScaling: @ 0x08008190
+SetOamMatrixRotationScaling:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -3789,7 +3789,7 @@ _0800820C: .4byte 0x0000FFFF
 	thumb_func_end SetOamMatrixRotationScaling
 
 	thumb_func_start LoadSpriteSheet
-LoadSpriteSheet: @ 0x08008210
+LoadSpriteSheet:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #4]
@@ -3815,7 +3815,7 @@ LoadSpriteSheet: @ 0x08008210
 	adds r0, r4, #0
 	b _0800824E
 	.align 2, 0
-_08008248: .4byte 0x06010000
+_08008248: .4byte OBJ_VRAM0
 _0800824C:
 	movs r0, #0
 _0800824E:
@@ -3825,7 +3825,7 @@ _0800824E:
 	thumb_func_end LoadSpriteSheet
 
 	thumb_func_start LoadSpriteSheets
-LoadSpriteSheets: @ 0x08008254
+LoadSpriteSheets:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -3852,7 +3852,7 @@ _08008278:
 	thumb_func_end LoadSpriteSheets
 
 	thumb_func_start FreeSpriteTilesByTag
-FreeSpriteTilesByTag: @ 0x08008280
+FreeSpriteTilesByTag:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3950,7 +3950,7 @@ _08008334: .4byte 0x03000A70
 	thumb_func_end FreeSpriteTileRanges
 
 	thumb_func_start GetSpriteTileStartByTag
-GetSpriteTileStartByTag: @ 0x08008338
+GetSpriteTileStartByTag:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -3976,7 +3976,7 @@ _08008360: .4byte 0x0000FFFF
 	thumb_func_end GetSpriteTileStartByTag
 
 	thumb_func_start IndexOfSpriteTileTag
-IndexOfSpriteTileTag: @ 0x08008364
+IndexOfSpriteTileTag:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
@@ -4005,7 +4005,7 @@ _0800838C:
 	thumb_func_end IndexOfSpriteTileTag
 
 	thumb_func_start GetSpriteTileTagByTileStart
-GetSpriteTileTagByTileStart: @ 0x08008390
+GetSpriteTileTagByTileStart:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
@@ -4082,7 +4082,7 @@ _08008420: .4byte 0x03000A70
 	thumb_func_end AllocSpriteTileRange
 
 	thumb_func_start FreeAllSpritePalettes
-FreeAllSpritePalettes: @ 0x08008424
+FreeAllSpritePalettes:
 	push {r4, lr}
 	ldr r1, _08008450
 	movs r0, #0
@@ -4257,7 +4257,7 @@ _08008550:
 	thumb_func_end IndexOfSpritePaletteTag
 
 	thumb_func_start GetSpritePaletteTagByPaletteNum
-GetSpritePaletteTagByPaletteNum: @ 0x08008554
+GetSpritePaletteTagByPaletteNum:
 	lsls r0, r0, #0x18
 	ldr r1, _08008560
 	lsrs r0, r0, #0x17
@@ -4269,7 +4269,7 @@ _08008560: .4byte 0x03000CF0
 	thumb_func_end GetSpritePaletteTagByPaletteNum
 
 	thumb_func_start FreeSpritePaletteByTag
-FreeSpritePaletteByTag: @ 0x08008564
+FreeSpritePaletteByTag:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -4302,7 +4302,7 @@ SetSubspriteTables: @ 0x0800858C
 	thumb_func_end SetSubspriteTables
 
 	thumb_func_start AddSpriteToOamBuffer
-AddSpriteToOamBuffer: @ 0x08008598
+AddSpriteToOamBuffer:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -4342,7 +4342,7 @@ _080085C4:
 	movs r0, #0
 	b _080085F8
 	.align 2, 0
-_080085E0: .4byte 0x03002360
+_080085E0: .4byte gMain
 _080085E4:
 	ldrb r1, [r3]
 	lsls r1, r1, #3
@@ -4358,11 +4358,11 @@ _080085F8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08008600: .4byte 0x03002398
+_08008600: .4byte sMainRuntimeWork5
 	thumb_func_end AddSpriteToOamBuffer
 
 	thumb_func_start AddSubspritesToOamBuffer
-AddSubspritesToOamBuffer: @ 0x08008604
+AddSubspritesToOamBuffer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

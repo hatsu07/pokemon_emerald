@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimFireSpiralInward
-AnimFireSpiralInward: @ 0x08109718
+AnimFireSpiralInward:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0810974C
@@ -36,7 +36,7 @@ _08109754: .4byte TranslateSpriteInGrowingCircleOverDuration
 	thumb_func_end AnimFireSpiralInward
 
 	thumb_func_start AnimFireSpread
-AnimFireSpread: @ 0x08109758
+AnimFireSpread:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08109790
@@ -182,7 +182,7 @@ _08109874: .4byte AnimLargeFlame_Step
 	thumb_func_end AnimLargeFlame
 
 	thumb_func_start AnimLargeFlame_Step
-AnimLargeFlame_Step: @ 0x08109878
+AnimLargeFlame_Step:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -275,7 +275,7 @@ _08109924: .4byte AnimUnusedSmallEmber_Step
 	thumb_func_end AnimUnusedSmallEmber
 
 	thumb_func_start AnimUnusedSmallEmber_Step
-AnimUnusedSmallEmber_Step: @ 0x08109928
+AnimUnusedSmallEmber_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x34

@@ -87,7 +87,7 @@ C2_NamingScreen: @ 0x080E22D0
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080E22EC: .4byte 0x03002360
+_080E22EC: .4byte gMain
 _080E22F0: .4byte .LC2_NamingScreen_JumpTable
 .LC2_NamingScreen_JumpTable: @ jump table
 	.4byte .LC2_NamingScreen_Case0 @ case 0
@@ -135,7 +135,7 @@ _080E2352:
 	strb r0, [r1]
 	b _080E2370
 	.align 2, 0
-_080E2364: .4byte 0x03002360
+_080E2364: .4byte gMain
 _080E2368:
 	bl CreateHelperTasks
 	bl CreateNamingScreenTask
@@ -254,7 +254,7 @@ _080E2450: .4byte sNamingScreenTemplates
 _080E2454: .4byte 0x00001E2C
 _080E2458: .4byte 0x00001E22
 _080E245C: .4byte 0x00001E16
-_080E2460: .4byte 0x03002350
+_080E2460: .4byte gKeyRepeatStartDelay
 _080E2464: .4byte 0x00001E25
 _080E2468: .4byte 0x00001E30
 	thumb_func_end NamingScreen_Init
@@ -1125,7 +1125,7 @@ _080E2BC2:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080E2BC8: .4byte 0x03002360
+_080E2BC8: .4byte gMain
 _080E2BCC: .4byte sNamingScreen
 _080E2BD0: .4byte 0x00001E10
 	thumb_func_end MainState_WaitSentToPCMessage
@@ -3218,7 +3218,7 @@ InputState_Enabled: @ 0x080E3B6C
 	strh r0, [r1, #0xa]
 	b _080E3BCC
 	.align 2, 0
-_080E3B88: .4byte 0x03002360
+_080E3B88: .4byte gMain
 _080E3B8C:
 	movs r0, #2
 	ands r0, r2
@@ -3279,7 +3279,7 @@ _080E3BEA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E3BF0: .4byte 0x03002360
+_080E3BF0: .4byte gMain
 	thumb_func_end NamingScreen_InputState_Override
 
 	thumb_func_start HandleDpadMovement
@@ -3387,7 +3387,7 @@ _080E3CB8: .4byte sNamingScreenDpadDeltaX
 _080E3CBC: .4byte sNamingScreenDpadDeltaY
 _080E3CC0: .4byte sNamingScreenKeyRowToButtonRow
 _080E3CC4: .4byte sNamingScreenButtonRowToKeyRow
-_080E3CC8: .4byte 0x03002360
+_080E3CC8: .4byte gMain
 _080E3CCC:
 	cmp r3, #0x13
 	bne _080E3CE8

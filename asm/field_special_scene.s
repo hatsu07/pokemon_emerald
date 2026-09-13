@@ -727,7 +727,7 @@ _080FBEC6:
 	movs r0, #9
 	b _080FBEF2
 	.align 2, 0
-_080FBEEC: .4byte 0x03002360
+_080FBEEC: .4byte gMain
 _080FBEF0:
 	movs r0, #0xa
 _080FBEF2:

@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start ScriptPop
-ScriptPop: @ 0x08098748
+ScriptPop:
 	push {lr}
 	adds r2, r0, #0
 	ldrb r0, [r2]

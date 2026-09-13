@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CallBattlePalaceFunction
-CallBattlePalaceFunction: @ 0x08195560
+CallBattlePalaceFunction:
 	push {lr}
 	ldr r1, _08195578
 	ldr r0, _0819557C
@@ -23,7 +23,7 @@ _0819557C: .4byte gSpecialVar_0x8004
 	thumb_func_end CallBattlePalaceFunction
 
 	thumb_func_start InitPalaceChallenge
-InitPalaceChallenge: @ 0x08195580
+InitPalaceChallenge:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _08195614
 	ldr r0, [r4]
@@ -109,7 +109,7 @@ _08195634: .4byte gTrainerBattleOpponent_A
 	thumb_func_end InitPalaceChallenge
 
 	thumb_func_start GetPalaceData
-GetPalaceData: @ 0x08195638
+GetPalaceData:
 	push {r4, r5, r6, r7, lr}
 	ldr r5, _08195664
 	ldr r0, [r5]
@@ -352,7 +352,7 @@ _0819581C: .4byte gSpecialVar_Result
 	thumb_func_end GetPalaceCommentId
 
 	thumb_func_start SetPalaceOpponent
-SetPalaceOpponent: @ 0x08195820
+SetPalaceOpponent:
 	push {r4, lr}
 	ldr r4, _0819584C
 	bl Random
@@ -377,7 +377,7 @@ _0819584C: .4byte gTrainerBattleOpponent_A
 	thumb_func_end SetPalaceOpponent
 
 	thumb_func_start BufferOpponentIntroSpeech
-BufferOpponentIntroSpeech: @ 0x08195850
+BufferOpponentIntroSpeech:
 	push {lr}
 	ldr r3, _08195870
 	ldrh r1, [r3]
@@ -486,7 +486,7 @@ _08195924: .4byte 0x00000CA9
 	thumb_func_end SavePalaceChallenge
 
 	thumb_func_start SetRandomPalacePrize
-SetRandomPalacePrize: @ 0x08195928
+SetRandomPalacePrize:
 	push {r4, r5, lr}
 	ldr r0, _08195970
 	bl VarGet

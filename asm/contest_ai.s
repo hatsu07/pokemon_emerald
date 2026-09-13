@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ContestAI_ResetAI
-ContestAI_ResetAI: @ 0x08156200
+ContestAI_ResetAI:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -55,7 +55,7 @@ _0815625C: .4byte gContestMons
 	thumb_func_end ContestAI_ResetAI
 
 	thumb_func_start ContestAI_GetActionToUse
-ContestAI_GetActionToUse: @ 0x08156260
+ContestAI_GetActionToUse:
 	push {r4, r5, r6, lr}
 	ldr r1, _081562E8
 	ldr r0, [r1]
@@ -297,7 +297,7 @@ _0815640E:
 	thumb_func_end GetContestantIdByTurn
 
 	thumb_func_start ContestAICmd_score
-ContestAICmd_score: @ 0x08156418
+ContestAICmd_score:
 	push {r4, lr}
 	ldr r3, _08156444
 	ldr r0, [r3]
@@ -435,7 +435,7 @@ _08156510:
 	thumb_func_end ContestAICmd_if_turn_more_than
 
 	thumb_func_start ContestAICmd_if_turn_eq
-ContestAICmd_if_turn_eq: @ 0x08156514
+ContestAICmd_if_turn_eq:
 	push {lr}
 	bl ContestAICmd_get_turn
 	ldr r0, _08156548
@@ -472,7 +472,7 @@ _08156554:
 	thumb_func_end ContestAICmd_if_turn_eq
 
 	thumb_func_start ContestAICmd_if_turn_not_eq
-ContestAICmd_if_turn_not_eq: @ 0x08156558
+ContestAICmd_if_turn_not_eq:
 	push {lr}
 	bl ContestAICmd_get_turn
 	ldr r0, _0815658C
@@ -566,7 +566,7 @@ _08156600:
 	thumb_func_end ContestAICmd_if_excitement_less_than
 
 	thumb_func_start ContestAICmd_if_excitement_more_than
-ContestAICmd_if_excitement_more_than: @ 0x08156604
+ContestAICmd_if_excitement_more_than:
 	push {lr}
 	bl ContestAICmd_get_excitement
 	ldr r0, _08156638
@@ -603,7 +603,7 @@ _08156644:
 	thumb_func_end ContestAICmd_if_excitement_more_than
 
 	thumb_func_start ContestAICmd_if_excitement_eq
-ContestAICmd_if_excitement_eq: @ 0x08156648
+ContestAICmd_if_excitement_eq:
 	push {lr}
 	bl ContestAICmd_get_excitement
 	ldr r0, _0815667C
@@ -773,7 +773,7 @@ _0815677C:
 	thumb_func_end ContestAICmd_if_user_order_more_than
 
 	thumb_func_start ContestAICmd_if_user_order_eq
-ContestAICmd_if_user_order_eq: @ 0x08156780
+ContestAICmd_if_user_order_eq:
 	push {lr}
 	bl ContestAICmd_get_user_order
 	ldr r0, _081567B4
@@ -847,7 +847,7 @@ _08156804:
 	thumb_func_end ContestAICmd_if_user_order_not_eq
 
 	thumb_func_start ContestAICmd_get_user_condition
-ContestAICmd_get_user_condition: @ 0x08156808
+ContestAICmd_get_user_condition:
 	push {r4, lr}
 	ldr r0, _08156840
 	ldr r0, [r0]
@@ -881,7 +881,7 @@ _08156844: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_get_user_condition
 
 	thumb_func_start ContestAICmd_if_user_condition_less_than
-ContestAICmd_if_user_condition_less_than: @ 0x08156848
+ContestAICmd_if_user_condition_less_than:
 	push {lr}
 	bl ContestAICmd_get_user_condition
 	ldr r0, _0815687C
@@ -992,7 +992,7 @@ _08156910:
 	thumb_func_end ContestAICmd_if_user_condition_eq
 
 	thumb_func_start ContestAICmd_if_user_condition_not_eq
-ContestAICmd_if_user_condition_not_eq: @ 0x08156914
+ContestAICmd_if_user_condition_not_eq:
 	push {lr}
 	bl ContestAICmd_get_user_condition
 	ldr r0, _08156948
@@ -1029,7 +1029,7 @@ _08156954:
 	thumb_func_end ContestAICmd_if_user_condition_not_eq
 
 	thumb_func_start ContestAICmd_get_points
-ContestAICmd_get_points: @ 0x08156958
+ContestAICmd_get_points:
 	ldr r0, _0815697C
 	ldr r0, [r0]
 	ldr r3, [r0, #0xc]
@@ -1054,7 +1054,7 @@ _08156980: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_get_points
 
 	thumb_func_start ContestAICmd_if_preliminary_points_less_than
-ContestAICmd_if_preliminary_points_less_than: @ 0x08156984
+ContestAICmd_if_preliminary_points_less_than:
 	push {r4, r5, lr}
 	bl ContestAICmd_get_points
 	ldr r0, _081569C0
@@ -2011,7 +2011,7 @@ _08157056:
 	thumb_func_end ContestAICmd_check_most_appealing_move
 
 	thumb_func_start ContestAICmd_if_most_appealing_move
-ContestAICmd_if_most_appealing_move: @ 0x08157068
+ContestAICmd_if_most_appealing_move:
 	push {lr}
 	bl ContestAICmd_check_most_appealing_move
 	ldr r0, _08157098
@@ -2165,7 +2165,7 @@ _08157180: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_if_most_jamming_move
 
 	thumb_func_start ContestAICmd_get_num_move_hearts
-ContestAICmd_get_num_move_hearts: @ 0x08157184
+ContestAICmd_get_num_move_hearts:
 	push {r4, lr}
 	ldr r2, _081571CC
 	ldr r0, _081571D0
@@ -2247,7 +2247,7 @@ _08157220:
 	thumb_func_end ContestAICmd_if_num_move_hearts_less_than
 
 	thumb_func_start ContestAICmd_if_used_combo_starter_more_than
-ContestAICmd_if_used_combo_starter_more_than: @ 0x08157224
+ContestAICmd_if_used_combo_starter_more_than:
 	push {lr}
 	bl ContestAICmd_get_num_move_hearts
 	ldr r0, _08157258
@@ -2284,7 +2284,7 @@ _08157264:
 	thumb_func_end ContestAICmd_if_used_combo_starter_more_than
 
 	thumb_func_start ContestAICmd_if_used_combo_starter_eq
-ContestAICmd_if_used_combo_starter_eq: @ 0x08157268
+ContestAICmd_if_used_combo_starter_eq:
 	push {lr}
 	bl ContestAICmd_get_num_move_hearts
 	ldr r0, _0815729C
@@ -2440,7 +2440,7 @@ _0815738C:
 	thumb_func_end ContestAICmd_if_num_move_jam_hearts_less_than
 
 	thumb_func_start ContestAICmd_if_num_move_hearts_more_than
-ContestAICmd_if_num_move_hearts_more_than: @ 0x08157390
+ContestAICmd_if_num_move_hearts_more_than:
 	push {lr}
 	bl ContestAICmd_get_num_move_jam_hearts
 	ldr r0, _081573C4
@@ -2514,7 +2514,7 @@ _08157414:
 	thumb_func_end ContestAICmd_if_num_move_hearts_eq
 
 	thumb_func_start ContestAICmd_if_num_move_jam_hearts_not_eq
-ContestAICmd_if_num_move_jam_hearts_not_eq: @ 0x08157418
+ContestAICmd_if_num_move_jam_hearts_not_eq:
 	push {lr}
 	bl ContestAICmd_get_num_move_jam_hearts
 	ldr r0, _0815744C
@@ -2711,7 +2711,7 @@ _0815757C:
 	thumb_func_end ContestAICmd_if_most_used_count_eq
 
 	thumb_func_start ContestAICmd_if_most_used_count_not_eq
-ContestAICmd_if_most_used_count_not_eq: @ 0x08157580
+ContestAICmd_if_most_used_count_not_eq:
 	push {lr}
 	bl ContestAICmd_get_move_used_count
 	ldr r0, _081575B4
@@ -2853,7 +2853,7 @@ _08157680: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_if_combo_starter
 
 	thumb_func_start ContestAICmd_if_not_combo_starter
-ContestAICmd_if_not_combo_starter: @ 0x08157684
+ContestAICmd_if_not_combo_starter:
 	push {lr}
 	bl ContestAICmd_check_combo_starter
 	ldr r0, _081576B4
@@ -2957,7 +2957,7 @@ _08157740: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_check_combo_finisher
 
 	thumb_func_start ContestAICmd_if_combo_finisher
-ContestAICmd_if_combo_finisher: @ 0x08157744
+ContestAICmd_if_combo_finisher:
 	push {lr}
 	bl ContestAICmd_check_combo_finisher
 	ldr r0, _08157774
@@ -3087,7 +3087,7 @@ _08157830: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_check_would_finish_combo
 
 	thumb_func_start ContestAICmd_if_would_finish_combo
-ContestAICmd_if_would_finish_combo: @ 0x08157834
+ContestAICmd_if_would_finish_combo:
 	push {lr}
 	bl ContestAICmd_check_would_finish_combo
 	ldr r0, _08157864
@@ -3202,7 +3202,7 @@ _08157904: .4byte gContestResources
 	thumb_func_end ContestAICmd_get_condition
 
 	thumb_func_start ContestAICmd_if_condition_less_than
-ContestAICmd_if_condition_less_than: @ 0x08157908
+ContestAICmd_if_condition_less_than:
 	push {lr}
 	bl ContestAICmd_get_condition
 	ldr r0, _0815793C
@@ -3276,7 +3276,7 @@ _0815798C:
 	thumb_func_end ContestAICmd_if_condition_more_than
 
 	thumb_func_start ContestAICmd_if_condition_eq
-ContestAICmd_if_condition_eq: @ 0x08157990
+ContestAICmd_if_condition_eq:
 	push {lr}
 	bl ContestAICmd_get_condition
 	ldr r0, _081579C4
@@ -4206,7 +4206,7 @@ _08158040: .4byte gContestMoves
 	thumb_func_end ContestAICmd_get_used_moves_effect
 
 	thumb_func_start ContestAICmd_if_used_moves_effect_less_than
-ContestAICmd_if_used_moves_effect_less_than: @ 0x08158044
+ContestAICmd_if_used_moves_effect_less_than:
 	push {lr}
 	bl ContestAICmd_get_used_moves_effect
 	ldr r0, _08158078
@@ -4243,7 +4243,7 @@ _08158084:
 	thumb_func_end ContestAICmd_if_used_moves_effect_less_than
 
 	thumb_func_start ContestAICmd_if_used_moves_effect_more_than
-ContestAICmd_if_used_moves_effect_more_than: @ 0x08158088
+ContestAICmd_if_used_moves_effect_more_than:
 	push {lr}
 	bl ContestAICmd_get_used_moves_effect
 	ldr r0, _081580BC
@@ -4317,7 +4317,7 @@ _0815810C:
 	thumb_func_end ContestAICmd_if_used_moves_effect_eq
 
 	thumb_func_start ContestAICmd_if_used_moves_effect_not_eq
-ContestAICmd_if_used_moves_effect_not_eq: @ 0x08158110
+ContestAICmd_if_used_moves_effect_not_eq:
 	push {lr}
 	bl ContestAICmd_get_used_moves_effect
 	ldr r0, _08158144
@@ -4354,7 +4354,7 @@ _08158150:
 	thumb_func_end ContestAICmd_if_used_moves_effect_not_eq
 
 	thumb_func_start ContestAICmd_get_used_moves_excitement
-ContestAICmd_get_used_moves_excitement: @ 0x08158154
+ContestAICmd_get_used_moves_excitement:
 	push {r4, r5, lr}
 	ldr r5, _08158188
 	ldr r0, [r5]
@@ -4386,7 +4386,7 @@ _0815818C: .4byte gContestResources
 	thumb_func_end ContestAICmd_get_used_moves_excitement
 
 	thumb_func_start ContestAICmd_if_used_moves_excitement_less_than
-ContestAICmd_if_used_moves_excitement_less_than: @ 0x08158190
+ContestAICmd_if_used_moves_excitement_less_than:
 	push {lr}
 	bl ContestAICmd_get_used_moves_excitement
 	ldr r0, _081581C4
@@ -4460,7 +4460,7 @@ _08158214:
 	thumb_func_end ContestAICmd_if_used_moves_excitement_more_than
 
 	thumb_func_start ContestAICmd_if_used_moves_excitement_eq
-ContestAICmd_if_used_moves_excitement_eq: @ 0x08158218
+ContestAICmd_if_used_moves_excitement_eq:
 	push {lr}
 	bl ContestAICmd_get_used_moves_excitement
 	ldr r0, _0815824C
@@ -4612,7 +4612,7 @@ _08158334:
 	thumb_func_end ContestAICmd_if_used_moves_effect_type_eq
 
 	thumb_func_start ContestAICmd_if_used_moves_effect_type_not_eq
-ContestAICmd_if_used_moves_effect_type_not_eq: @ 0x08158338
+ContestAICmd_if_used_moves_effect_type_not_eq:
 	push {lr}
 	bl ContestAICmd_get_used_moves_effect_type
 	ldr r0, _0815836C
@@ -4731,7 +4731,7 @@ _0815840C: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_add
 
 	thumb_func_start ContestAICmd_addvar_duplicate
-ContestAICmd_addvar_duplicate: @ 0x08158410
+ContestAICmd_addvar_duplicate:
 	push {r4, lr}
 	ldr r0, _0815843C
 	ldr r0, [r0]
@@ -4760,7 +4760,7 @@ _08158440: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_addvar_duplicate
 
 	thumb_func_start ContestAICmd_addvar
-ContestAICmd_addvar: @ 0x08158444
+ContestAICmd_addvar:
 	push {r4, lr}
 	ldr r0, _08158470
 	ldr r0, [r0]
@@ -4789,7 +4789,7 @@ _08158474: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_addvar
 
 	thumb_func_start ContestAICmd_if_less_than
-ContestAICmd_if_less_than: @ 0x08158478
+ContestAICmd_if_less_than:
 	push {r4, lr}
 	ldr r0, _081584B4
 	ldr r0, [r0]
@@ -4879,7 +4879,7 @@ _08158512:
 	thumb_func_end ContestAICmd_if_greater_than
 
 	thumb_func_start ContestAICmd_if_eq
-ContestAICmd_if_eq: @ 0x08158518
+ContestAICmd_if_eq:
 	push {r4, lr}
 	ldr r0, _08158554
 	ldr r0, [r0]
@@ -4924,7 +4924,7 @@ _08158562:
 	thumb_func_end ContestAICmd_if_eq
 
 	thumb_func_start ContestAICmd_if_not_eq
-ContestAICmd_if_not_eq: @ 0x08158568
+ContestAICmd_if_not_eq:
 	push {r4, lr}
 	ldr r0, _081585A4
 	ldr r0, [r0]
@@ -5061,7 +5061,7 @@ _08158658:
 	thumb_func_end ContestAICmd_if_greater_than_var
 
 	thumb_func_start ContestAICmd_if_eq_var
-ContestAICmd_if_eq_var: @ 0x08158660
+ContestAICmd_if_eq_var:
 	push {r4, r5, lr}
 	ldr r0, _081586A0
 	ldr r0, [r0]
@@ -5153,7 +5153,7 @@ _08158700:
 	thumb_func_end ContestAICmd_if_not_eq_var
 
 	thumb_func_start ContestAICmd_if_random
-ContestAICmd_if_random: @ 0x08158708
+ContestAICmd_if_random:
 	push {r4, r5, lr}
 	bl Random
 	movs r2, #0xff
@@ -5197,7 +5197,7 @@ _08158750:
 	thumb_func_end ContestAICmd_if_random
 
 	thumb_func_start ContestAICmd_if_random_greater_than
-ContestAICmd_if_random_greater_than: @ 0x08158758
+ContestAICmd_if_random_greater_than:
 	push {r4, r5, lr}
 	bl Random
 	movs r2, #0xff
@@ -5331,7 +5331,7 @@ _08158840: .4byte gContestResources
 	thumb_func_end AIStackPushVar
 
 	thumb_func_start AIStackPop
-AIStackPop: @ 0x08158844
+AIStackPop:
 	push {lr}
 	ldr r3, _0815885C
 	ldr r0, [r3]
@@ -5368,7 +5368,7 @@ _08158880: .4byte gAIScriptPtr
 	thumb_func_end AIStackPop
 
 	thumb_func_start ContestAICmd_check_user_has_exciting_move
-ContestAICmd_check_user_has_exciting_move: @ 0x08158884
+ContestAICmd_check_user_has_exciting_move:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	movs r4, #0
@@ -5458,7 +5458,7 @@ _08158924: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_if_user_has_exciting_move
 
 	thumb_func_start ContestAICmd_if_user_doesnt_have_exciting_move
-ContestAICmd_if_user_doesnt_have_exciting_move: @ 0x08158928
+ContestAICmd_if_user_doesnt_have_exciting_move:
 	push {lr}
 	bl ContestAICmd_check_user_has_exciting_move
 	ldr r0, _08158958
@@ -5498,7 +5498,7 @@ _0815896C: .4byte gAIScriptPtr
 	thumb_func_end ContestAICmd_if_user_doesnt_have_exciting_move
 
 	thumb_func_start ContestAICmd_check_user_has_move
-ContestAICmd_check_user_has_move: @ 0x08158970
+ContestAICmd_check_user_has_move:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	ldr r3, _0815899C

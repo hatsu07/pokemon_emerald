@@ -189,7 +189,7 @@ _08162004: .4byte 0x00000D07
 	thumb_func_end GetTowerData
 
 	thumb_func_start SetTowerData
-SetTowerData: @ 0x08162008
+SetTowerData:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _08162038
 	ldr r0, [r6]
@@ -341,7 +341,7 @@ _0816213C: .4byte gSpecialVar_Result
 	thumb_func_end SetTowerBattleWon
 
 	thumb_func_start ChooseSpecialBattleTowerTrainer
-ChooseSpecialBattleTowerTrainer: @ 0x08162140
+ChooseSpecialBattleTowerTrainer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -568,7 +568,7 @@ _08162300: .4byte gTrainerBattleOpponent_A
 	thumb_func_end ChooseSpecialBattleTowerTrainer
 
 	thumb_func_start ChooseNextBattleTowerTrainer
-ChooseNextBattleTowerTrainer: @ 0x08162304
+ChooseNextBattleTowerTrainer:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _08162320
 	ldr r0, [r6]
@@ -840,7 +840,7 @@ _08162524: .4byte sFrontierTrainerIdRanges
 	thumb_func_end GetRandomScaledFrontierTrainerIdRange
 
 	thumb_func_start SetBattleFacilityTrainerGfxId
-SetBattleFacilityTrainerGfxId: @ 0x08162528
+SetBattleFacilityTrainerGfxId:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -2674,7 +2674,7 @@ _08163360: .4byte gBattleFrontierHeldItems
 	thumb_func_end FillTrainerParty
 
 	thumb_func_start Unused_CreateApprenticeMons
-Unused_CreateApprenticeMons: @ 0x08163364
+Unused_CreateApprenticeMons:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2789,7 +2789,7 @@ _08163440: .4byte gEnemyParty
 	thumb_func_end Unused_CreateApprenticeMons
 
 	thumb_func_start RandomizeFacilityTrainerMonSet
-RandomizeFacilityTrainerMonSet: @ 0x08163444
+RandomizeFacilityTrainerMonSet:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
@@ -3493,7 +3493,7 @@ _081639D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081639E0: .4byte 0x03002360
+_081639E0: .4byte gMain
 _081639E4: .4byte HandleSpecialTrainerBattleEnd
 _081639E8: .4byte CB2_InitBattle
 	thumb_func_end Task_StartBattleAfterTransition
@@ -4194,19 +4194,19 @@ _08163FFC: .4byte 0x00000CA8
 	thumb_func_end SaveBattleTowerProgress
 
 	thumb_func_start BattleTowerNop1
-BattleTowerNop1: @ 0x08164000
+BattleTowerNop1:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleTowerNop1
 
 	thumb_func_start BattleTowerNop2
-BattleTowerNop2: @ 0x08164004
+BattleTowerNop2:
 	bx lr
 	.align 2, 0
 	thumb_func_end BattleTowerNop2
 
 	thumb_func_start GetApprenticeMultiPartnerParty
-GetApprenticeMultiPartnerParty: @ 0x08164008
+GetApprenticeMultiPartnerParty:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -5087,7 +5087,7 @@ _08164714: .4byte gSpeciesNames
 	thumb_func_end GetPotentialPartnerMoveAndSpecies
 
 	thumb_func_start ShowPartnerCandidateMessage
-ShowPartnerCandidateMessage: @ 0x08164718
+ShowPartnerCandidateMessage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6318,7 +6318,7 @@ _081650FC: .4byte 0x00000BED
 	thumb_func_end GetEreaderTrainerClassId
 
 	thumb_func_start GetEreaderTrainerName
-GetEreaderTrainerName: @ 0x08165100
+GetEreaderTrainerName:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -6346,7 +6346,7 @@ _0816512C: .4byte 0x03005AF0
 	thumb_func_end GetEreaderTrainerName
 
 	thumb_func_start ValidateEReaderTrainer
-ValidateEReaderTrainer: @ 0x08165130
+ValidateEReaderTrainer:
 	push {r4, r5, r6, lr}
 	ldr r2, _0816515C
 	movs r0, #0
@@ -6500,7 +6500,7 @@ _08165244: .4byte 0x00000C08
 	thumb_func_end CopyEReaderTrainerFarewellMessage
 
 	thumb_func_start TryHideBattleTowerReporter
-TryHideBattleTowerReporter: @ 0x08165248
+TryHideBattleTowerReporter:
 	push {lr}
 	ldr r0, _08165278
 	ldr r0, [r0]
@@ -6529,7 +6529,7 @@ _0816527C: .4byte 0x00000CA8
 	thumb_func_end TryHideBattleTowerReporter
 
 	thumb_func_start FillPartnerParty
-FillPartnerParty: @ 0x08165280
+FillPartnerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7233,7 +7233,7 @@ _0816581C: .4byte 0x0500000B
 	thumb_func_end RubyBattleTowerRecordToEmerald
 
 	thumb_func_start EmeraldBattleTowerRecordToRuby
-EmeraldBattleTowerRecordToRuby: @ 0x08165820
+EmeraldBattleTowerRecordToRuby:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7377,7 +7377,7 @@ _08165914:
 	thumb_func_end EmeraldBattleTowerRecordToRuby
 
 	thumb_func_start CalcApprenticeChecksum
-CalcApprenticeChecksum: @ 0x08165924
+CalcApprenticeChecksum:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r0, #0
@@ -7398,7 +7398,7 @@ _08165930:
 	thumb_func_end CalcApprenticeChecksum
 
 	thumb_func_start ClearApprentice
-ClearApprentice: @ 0x08165944
+ClearApprentice:
 	push {lr}
 	movs r1, #0
 	movs r3, #0

@@ -45,13 +45,13 @@ _0817AF4C:
 	b _0817AFDE
 	.align 2, 0
 _0817AF80: .4byte gIntroCreditsCommonBgGfx
-_0817AF84: .4byte 0x06004000
+_0817AF84: .4byte VRAM + 0x4000
 _0817AF88: .4byte gIntroCreditsCommonBgTilemap
-_0817AF8C: .4byte 0x06007800
+_0817AF8C: .4byte VRAM + 0x7800
 _0817AF90: .4byte gIntroCreditsBgPalette_0
 _0817AF94: .4byte gIntroCreditsCloudsBgGfx
 _0817AF98: .4byte gIntroCreditsCloudsBgTilemaps
-_0817AF9C: .4byte 0x06003000
+_0817AF9C: .4byte VRAM + 0x3000
 _0817AFA0: .4byte gIntroCreditsScene0BgPalette
 _0817AFA4: .4byte gIntroCreditsCloudsSpriteSheet
 _0817AFA8: .4byte gIntroCreditsScene0CloudsObjPalette
@@ -88,7 +88,7 @@ _0817AFDE:
 	.align 2, 0
 _0817AFF0: .4byte gIntroCreditsMountainsBgGfx
 _0817AFF4: .4byte gIntroCreditsMountainsBgTilemaps
-_0817AFF8: .4byte 0x06003000
+_0817AFF8: .4byte VRAM + 0x3000
 _0817AFFC: .4byte gIntroPart2MountainsPalette
 _0817B000: .4byte gIntroCreditsMountainsSpriteSheet
 _0817B004: .4byte gIntroPart2MountainsObjPalette
@@ -169,9 +169,9 @@ LoadCreditsSceneGraphics: @ 0x0817B088
 	mov pc, r0
 	.align 2, 0
 _0817B0AC: .4byte gIntroCreditsCommonBgGfx
-_0817B0B0: .4byte 0x06004000
+_0817B0B0: .4byte VRAM + 0x4000
 _0817B0B4: .4byte gIntroCreditsCommonBgTilemap
-_0817B0B8: .4byte 0x06007800
+_0817B0B8: .4byte VRAM + 0x7800
 _0817B0BC: .4byte .LLoadCreditsSceneGraphics_JumpTable
 .LLoadCreditsSceneGraphics_JumpTable: @ jump table
 	.4byte .LLoadCreditsSceneGraphics_Case0 @ case 0
@@ -206,11 +206,11 @@ _0817B0BC: .4byte .LLoadCreditsSceneGraphics_JumpTable
 _0817B10C: .4byte gIntroCreditsBgPalette_0
 _0817B110: .4byte gIntroCreditsCloudsBgGfx
 _0817B114: .4byte gIntroCreditsCloudsBgTilemaps
-_0817B118: .4byte 0x06003000
+_0817B118: .4byte VRAM + 0x3000
 _0817B11C: .4byte gIntroCreditsScene0BgPalette
 _0817B120: .4byte gIntroCreditsCloudsSpriteSheet
 _0817B124: .4byte gIntroCreditsCloudsObjGfx
-_0817B128: .4byte 0x06010000
+_0817B128: .4byte OBJ_VRAM0
 _0817B12C: .4byte gIntroCreditsScene0CloudsObjPalette
 .LLoadCreditsSceneGraphics_Case1:
 	ldr r0, _0817B178
@@ -245,11 +245,11 @@ _0817B166:
 _0817B178: .4byte gIntroCreditsBgPalette_1
 _0817B17C: .4byte gIntroCreditsCloudsBgGfx
 _0817B180: .4byte gIntroCreditsCloudsBgTilemaps
-_0817B184: .4byte 0x06003000
+_0817B184: .4byte VRAM + 0x3000
 _0817B188: .4byte gIntroCreditsScene1BgPalette
 _0817B18C: .4byte gIntroCreditsCloudsSpriteSheet
 _0817B190: .4byte gIntroCreditsCloudsObjGfx
-_0817B194: .4byte 0x06010000
+_0817B194: .4byte OBJ_VRAM0
 _0817B198: .4byte gIntroCreditsScene1CloudsObjPalette
 .LLoadCreditsSceneGraphics_Case2_3:
 	ldr r0, _0817B1DC
@@ -281,7 +281,7 @@ _0817B198: .4byte gIntroCreditsScene1CloudsObjPalette
 _0817B1DC: .4byte gIntroCreditsBgPalette_1
 _0817B1E0: .4byte gIntroCreditsMountainsBgGfx
 _0817B1E4: .4byte gIntroCreditsMountainsBgTilemaps
-_0817B1E8: .4byte 0x06003000
+_0817B1E8: .4byte VRAM + 0x3000
 _0817B1EC: .4byte gIntroCreditsMountainsPalette
 _0817B1F0: .4byte gIntroCreditsMountainsSpriteSheet
 .LLoadCreditsSceneGraphics_Case4:
@@ -322,7 +322,7 @@ _0817B230:
 _0817B244: .4byte gIntroCreditsBgPalette_2
 _0817B248: .4byte gIntroCreditsCityBgGfx
 _0817B24C: .4byte gIntroCreditsCityBgTilemaps
-_0817B250: .4byte 0x06003000
+_0817B250: .4byte VRAM + 0x3000
 _0817B254: .4byte gIntroCreditsCityBgPalette
 _0817B258: .4byte gIntroCreditsCitySpriteSheet
 _0817B25C: .4byte gIntroCreditsCityObjPalette
@@ -566,7 +566,7 @@ _0817B414:
 	ldrh r1, [r2, #0x14]
 	b _0817B456
 	.align 2, 0
-_0817B440: .4byte 0x03002360
+_0817B440: .4byte gMain
 _0817B444: .4byte gPaletteFade
 _0817B448: .4byte gPlttBufferUnfaded
 _0817B44C:
@@ -615,7 +615,7 @@ _0817B478:
 	ldr r2, _0817B4B4
 	b _0817B4C6
 	.align 2, 0
-_0817B4A8: .4byte 0x03002360
+_0817B4A8: .4byte gMain
 _0817B4AC: .4byte gPaletteFade
 _0817B4B0: .4byte 0x00003D27
 _0817B4B4: .4byte 0x00000295

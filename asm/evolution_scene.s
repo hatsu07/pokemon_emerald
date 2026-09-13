@@ -322,7 +322,7 @@ EvolutionScene: @ 0x0813DB90
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0813DE14: .4byte 0x05006000
+_0813DE14: .4byte PLTT + 0x6000
 _0813DE18: .4byte gBattle_BG0_X
 _0813DE1C: .4byte gBattle_BG0_Y
 _0813DE20: .4byte gBattle_BG1_X
@@ -529,7 +529,7 @@ CB2_EvolutionSceneLoadGraphics: @ 0x0813DE80
 _0813E018: .4byte 0x03005B60
 _0813E01C: .4byte sEvoStructPtr
 _0813E020: .4byte gPlayerParty
-_0813E024: .4byte 0x05006000
+_0813E024: .4byte PLTT + 0x6000
 _0813E028: .4byte gBattle_BG0_X
 _0813E02C: .4byte gBattle_BG0_Y
 _0813E030: .4byte gBattle_BG1_X
@@ -588,7 +588,7 @@ _0813E0A6:
 _0813E0B0: .4byte 0x03005B60
 _0813E0B4: .4byte sEvoStructPtr
 _0813E0B8: .4byte gPlayerParty
-_0813E0BC: .4byte 0x03002360
+_0813E0BC: .4byte gMain
 _0813E0C0: .4byte .LCB2_TradeEvolutionSceneLoadGraphics_JumpTable
 .LCB2_TradeEvolutionSceneLoadGraphics_JumpTable: @ jump table
 	.4byte .LCB2_TradeEvolutionSceneLoadGraphics_Case0 @ case 0
@@ -657,7 +657,7 @@ _0813E150: .4byte gBattle_BG3_Y
 	.align 2, 0
 _0813E170: .4byte EvoDummyFunc
 _0813E174: .4byte VBlankCB_TradeEvolutionScene
-_0813E178: .4byte 0x03002360
+_0813E178: .4byte gMain
 .LCB2_TradeEvolutionSceneLoadGraphics_Case2:
 	bl LoadTradeAnimGfx
 	b _0813E284
@@ -680,7 +680,7 @@ _0813E178: .4byte 0x03002360
 	adds r1, r1, r3
 	b _0813E28C
 	.align 2, 0
-_0813E1A8: .4byte 0x03002360
+_0813E1A8: .4byte gMain
 .LCB2_TradeEvolutionSceneLoadGraphics_Case4:
 	adds r0, r4, #0
 	movs r1, #1
@@ -758,7 +758,7 @@ _0813E250: .4byte gDummySpriteAffineAnimTable
 _0813E254: .4byte sEvoStructPtr
 _0813E258: .4byte gSprites
 _0813E25C: .4byte SpriteCallbackDummy_2
-_0813E260: .4byte 0x03002360
+_0813E260: .4byte gMain
 .LCB2_TradeEvolutionSceneLoadGraphics_Case6:
 	ldr r0, _0813E294
 	ldrb r0, [r0]
@@ -786,7 +786,7 @@ _0813E28C:
 	b _0813E2CC
 	.align 2, 0
 _0813E294: .4byte 0x0300319C
-_0813E298: .4byte 0x03002360
+_0813E298: .4byte gMain
 .LCB2_TradeEvolutionSceneLoadGraphics_Case7:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -1257,7 +1257,7 @@ Task_EvolutionScene: @ 0x0813E638
 	.align 2, 0
 _0813E6A8: .4byte 0x03005B60
 _0813E6AC: .4byte gPlayerParty
-_0813E6B0: .4byte 0x03002360
+_0813E6B0: .4byte gMain
 _0813E6B4: .4byte gBattleCommunication
 _0813E6B8:
 	lsls r1, r7, #2
@@ -2258,7 +2258,7 @@ _0813EF4C:
 	strh r0, [r1, #0x14]
 	b _0813EFBA
 	.align 2, 0
-_0813EF88: .4byte 0x03002360
+_0813EF88: .4byte gMain
 _0813EF8C: .4byte gBattleCommunication
 _0813EF90: .4byte 0x03005B60
 _0813EF94:
@@ -2308,7 +2308,7 @@ _0813EFC8:
 	b _0813F26C
 	.align 2, 0
 _0813EFF0: .4byte 0x03005B60
-_0813EFF4: .4byte 0x03002360
+_0813EFF4: .4byte gMain
 _0813EFF8:
 	ldr r0, _0813F038
 	ldrb r1, [r0, #7]
@@ -3641,7 +3641,7 @@ _0813FB8A:
 	b _0813FD8A
 	.align 2, 0
 _0813FBA4: .4byte gPaletteFade
-_0813FBA8: .4byte 0x03002360
+_0813FBA8: .4byte gMain
 _0813FBAC: .4byte CB2_TradeEvolutionSceneUpdate
 _0813FBB0: .4byte 0x03005B60
 _0813FBB4:
@@ -4210,7 +4210,7 @@ _08140084: .4byte Task_UpdateBgPalette
 	thumb_func_end Task_AnimateBg
 
 	thumb_func_start InitMovingBgValues
-InitMovingBgValues: @ 0x08140088
+InitMovingBgValues:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r1, #0

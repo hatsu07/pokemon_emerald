@@ -901,7 +901,7 @@ _0809F40C:
 	bl FadeScreen
 	b _0809F478
 	.align 2, 0
-_0809F448: .4byte 0x03002360
+_0809F448: .4byte gMain
 _0809F44C: .4byte sStartMenuCursorPos
 _0809F450: .4byte gStartMenuData_084E8C2C
 _0809F454: .4byte sCurrentStartMenuActions
@@ -1140,7 +1140,7 @@ _0809F62A:
 	bx r1
 	.align 2, 0
 _0809F630: .4byte CB2_InitOptionMenu
-_0809F634: .4byte 0x03002360
+_0809F634: .4byte gMain
 _0809F638: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end StartMenuOptionCallback
 
@@ -1555,7 +1555,7 @@ SaveSuccesTimer: @ 0x0809F914
 	b _0809F944
 	.align 2, 0
 _0809F934: .4byte sSaveDialogTimer
-_0809F938: .4byte 0x03002360
+_0809F938: .4byte gMain
 _0809F93C:
 	movs r0, #5
 	bl PlaySE
@@ -1583,7 +1583,7 @@ SaveErrorTimer: @ 0x0809F948
 	b _0809F972
 	.align 2, 0
 _0809F964: .4byte sSaveDialogTimer
-_0809F968: .4byte 0x03002360
+_0809F968: .4byte gMain
 _0809F96C:
 	subs r0, #1
 	strb r0, [r1]
@@ -2200,7 +2200,7 @@ _0809FE06:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809FE0C: .4byte 0x03002798
+_0809FE0C: .4byte sMainRuntimeWork7
 _0809FE10: .4byte Task_SaveAfterLinkBattle
 _0809FE14: .4byte CB2_SaveAfterLinkBattle
 	thumb_func_end CB2_SetUpSaveAfterLinkBattle
@@ -2354,7 +2354,7 @@ _0809FF30: .4byte 0x030027A0
 	bl DestroyTask
 	b _0809FF80
 	.align 2, 0
-_0809FF5C: .4byte 0x03002360
+_0809FF5C: .4byte gMain
 .LTask_SaveAfterLinkBattle_Case5:
 	ldr r0, _0809FF6C
 	movs r1, #5

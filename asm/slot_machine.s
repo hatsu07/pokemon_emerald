@@ -108,7 +108,7 @@ CB2_SlotMachineSetup: @ 0x0812A598
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0812A5B4: .4byte 0x03002360
+_0812A5B4: .4byte gMain
 _0812A5B8: .4byte .LCB2_SlotMachineSetup_JumpTable
 .LCB2_SlotMachineSetup_JumpTable: @ jump table
 	.4byte .LCB2_SlotMachineSetup_Case0 @ case 0
@@ -182,7 +182,7 @@ _0812A65C:
 	strb r0, [r1]
 	b _0812A676
 	.align 2, 0
-_0812A66C: .4byte 0x03002360
+_0812A66C: .4byte gMain
 .LCB2_SlotMachineSetup_Case11:
 	ldr r0, _0812A67C
 	bl SetMainCallback2
@@ -333,7 +333,7 @@ SlotMachineSetup_0_0: @ 0x0812A760
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812A7A0: .4byte 0x05006000
+_0812A7A0: .4byte PLTT + 0x6000
 _0812A7A4: .4byte sSlotMachineBgTemplates
 _0812A7A8: .4byte sSlotMachineWindowTemplates
 	thumb_func_end SlotMachineSetup_0_0
@@ -909,7 +909,7 @@ SlotAction_AwaitPlayerInput: @ 0x0812AC08
 	movs r0, #8
 	b _0812ACF2
 	.align 2, 0
-_0812AC24: .4byte 0x03002360
+_0812AC24: .4byte gMain
 _0812AC28: .4byte sSlotMachine
 _0812AC2C:
 	movs r0, #0x80
@@ -1023,7 +1023,7 @@ _0812ACF4:
 	bx r1
 	.align 2, 0
 _0812ACFC: .4byte sSlotMachine
-_0812AD00: .4byte 0x03002360
+_0812AD00: .4byte gMain
 	thumb_func_end SlotAction_AwaitPlayerInput
 
 	thumb_func_start SlotAction_PrintYouDontHaveThreeCoins
@@ -1079,7 +1079,7 @@ _0812AD62:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AD68: .4byte 0x03002360
+_0812AD68: .4byte gMain
 _0812AD6C: .4byte sSlotMachine
 	thumb_func_end SlotAction_ExitMessage_9999Coins
 
@@ -1232,7 +1232,7 @@ _0812AE88:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812AE90: .4byte 0x03002360
+_0812AE90: .4byte gMain
 _0812AE94: .4byte sSlotMachine
 	thumb_func_end SlotAction_AwaitReelStop
 
@@ -1764,7 +1764,7 @@ _0812B282:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B288: .4byte 0x03002360
+_0812B288: .4byte gMain
 _0812B28C: .4byte sSlotMachine
 	thumb_func_end SlotAction_ExitYouDontHaveThreeCoinsMessage
 
@@ -1821,7 +1821,7 @@ _0812B2EE:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0812B2F4: .4byte 0x03002360
+_0812B2F4: .4byte gMain
 _0812B2F8: .4byte sSlotMachine
 	thumb_func_end SlotAction_ExitMessage_NoMoreCoins
 
@@ -3006,7 +3006,7 @@ _0812BC18:
 	.align 2, 0
 _0812BC20: .4byte sSlotMachine
 _0812BC24: .4byte 0x0000270E
-_0812BC28: .4byte 0x03002360
+_0812BC28: .4byte gMain
 _0812BC2C: .4byte 0x0000270F
 	thumb_func_end AwardPayoutAction_GivePayoutToPlayer
 
@@ -7638,7 +7638,7 @@ _0812DE18:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0812DE20: .4byte 0x03002360
+_0812DE20: .4byte gMain
 	thumb_func_end InfoBox_WaitInput
 
 	thumb_func_start InfoBox_LoadSlotMachineTilemap
@@ -10050,7 +10050,7 @@ _0812F066:
 	bx r1
 	.align 2, 0
 _0812F078: .4byte sSpriteTemplates_DigitalDisplay
-_0812F07C: .4byte 0x03001188
+_0812F07C: .4byte sSlotMachineWork1
 _0812F080: .4byte gSprites
 _0812F084: .4byte sSubspriteTables_DigitalDisplay
 	thumb_func_end CreateDigitalDisplaySprite
@@ -11582,7 +11582,7 @@ SlotMachineSetup_9_0: @ 0x0812FB4C
 	str r0, [r1, #0x64]
 	bx lr
 	.align 2, 0
-_0812FBC0: .4byte 0x03001188
+_0812FBC0: .4byte sSlotMachineWork1
 _0812FBC4: .4byte sSlotMachineReel1SpriteSheet
 _0812FBC8: .4byte sSlotMachineReel2SpriteSheet
 _0812FBCC: .4byte sSlotMachineReel3SpriteSheet

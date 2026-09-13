@@ -5,7 +5,7 @@
 
 
 	thumb_func_start ConfettiUtil_SetCallback
-ConfettiUtil_SetCallback: @ 0x08152414
+ConfettiUtil_SetCallback:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x18

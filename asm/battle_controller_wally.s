@@ -226,7 +226,7 @@ _0816836C:
 	thumb_func_end WallyHandleActions
 
 	thumb_func_start CompleteOnChosenItem
-CompleteOnChosenItem: @ 0x08168374
+CompleteOnChosenItem:
 	push {lr}
 	ldr r2, _0816839C
 	ldr r1, _081683A0
@@ -314,7 +314,7 @@ _08168414: .4byte WallyHandleCmd39
 	thumb_func_end OpenBagAfterPaletteFade
 
 	thumb_func_start WallyHandleCmd39
-WallyHandleCmd39: @ 0x08168418
+WallyHandleCmd39:
 	push {lr}
 	ldr r0, _08168444
 	ldr r1, [r0, #4]
@@ -336,14 +336,14 @@ _0816843E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08168444: .4byte 0x03002360
+_08168444: .4byte gMain
 _08168448: .4byte BattleMainCB2
 _0816844C: .4byte gPaletteFade
 _08168450: .4byte gSpecialVar_ItemId
 	thumb_func_end WallyHandleCmd39
 
 	thumb_func_start WallyIntro_TryShinyAnimShowHealthbox
-WallyIntro_TryShinyAnimShowHealthbox: @ 0x08168454
+WallyIntro_TryShinyAnimShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -559,7 +559,7 @@ _0816861C: .4byte WallyIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end WallyIntro_TryShinyAnimShowHealthbox
 
 	thumb_func_start WallyIntro_WaitForShinyAnimAndHealthbox
-WallyIntro_WaitForShinyAnimAndHealthbox: @ 0x08168620
+WallyIntro_WaitForShinyAnimAndHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -811,7 +811,7 @@ _08168822:
 	thumb_func_end WallyHandleGetRawMonData
 
 	thumb_func_start WallyFreeMonSpriteAfterSwitchOutAnim
-WallyFreeMonSpriteAfterSwitchOutAnim: @ 0x08168828
+WallyFreeMonSpriteAfterSwitchOutAnim:
 	push {r4, r5, r6, lr}
 	ldr r0, _08168884
 	ldr r0, [r0]
@@ -863,7 +863,7 @@ _08168894: .4byte 0x03005AD0
 	thumb_func_end WallyFreeMonSpriteAfterSwitchOutAnim
 
 	thumb_func_start WallyHandleOneReturnValue
-WallyHandleOneReturnValue: @ 0x08168898
+WallyHandleOneReturnValue:
 	push {lr}
 	ldr r2, _081688C0
 	ldr r1, _081688C4
@@ -918,7 +918,7 @@ _081688FC: .4byte gActiveBattler
 	thumb_func_end WallyCompleteOnFinishedBattleAnimation
 
 	thumb_func_start WallyBufferExecCompleted
-WallyBufferExecCompleted: @ 0x08168900
+WallyBufferExecCompleted:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _08168940
@@ -975,7 +975,7 @@ _08168974: .4byte gBitTable
 	thumb_func_end WallyBufferExecCompleted
 
 	thumb_func_start WallyCompleteOnFinishedStatusAnimation
-WallyCompleteOnFinishedStatusAnimation: @ 0x08168978
+WallyCompleteOnFinishedStatusAnimation:
 	push {lr}
 	ldr r0, _081689A0
 	ldr r2, [r0]

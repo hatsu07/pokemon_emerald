@@ -824,7 +824,7 @@ _0813C5F6:
 	bx r0
 	.align 2, 0
 _0813C5FC: .4byte 0x03005B60
-_0813C600: .4byte 0x03002360
+_0813C600: .4byte gMain
 _0813C604: .4byte Task_BeginPaletteFade
 	thumb_func_end Task_CloseTrainerHillRecordsOnButton
 
@@ -1204,7 +1204,7 @@ _0813C90C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0813C918: .4byte 0x03002360
+_0813C918: .4byte gMain
 _0813C91C: .4byte .LCB2_ShowTrainerHillRecords_JumpTable
 .LCB2_ShowTrainerHillRecords_JumpTable: @ jump table
 	.4byte .LCB2_ShowTrainerHillRecords_Case0 @ case 0
@@ -1290,7 +1290,7 @@ _0813C9DC:
 	strb r0, [r1]
 	b _0813CA18
 	.align 2, 0
-_0813C9EC: .4byte 0x03002360
+_0813C9EC: .4byte gMain
 .LCB2_ShowTrainerHillRecords_Case7:
 	bl SetDispcntReg
 	ldr r0, _0813CA20
@@ -1316,6 +1316,6 @@ _0813CA18:
 _0813CA20: .4byte VblankCB_TrainerHillRecords
 _0813CA24: .4byte Task_TrainerHillWaitForPaletteFade
 _0813CA28: .4byte MainCB2_TrainerHillRecords
-_0813CA2C: .4byte 0x03002360
+_0813CA2C: .4byte gMain
 	thumb_func_end CB2_ShowTrainerHillRecords
 

@@ -178,6 +178,7 @@ add_linker_absolute_bindings("util" [=[
 sInvisibleSpriteTemplate = 0x082FAD34;
 sSpriteDimensions = 0x082FAD4C;
 sCrc16Table = 0x082FAD64;
+gPriorityABattleAnimSpriteCallbackDummy = SpriteCallbackDummy + 1;
 ]=])
 
 add_linker_absolute_bindings("roamer" [=[

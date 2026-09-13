@@ -46,7 +46,7 @@ _081BA3D2:
 	eors r0, r5
 	b _081BA788
 	.align 2, 0
-_081BA3F8: .4byte 0x04000128
+_081BA3F8: .4byte REG_SIOCNT
 _081BA3FC:
 	ldrb r0, [r7, #0x18]
 	cmp r0, #0xdf
@@ -150,9 +150,9 @@ _081BA49A:
 	ldr r0, _081BA4C4
 	b _081BA4EE
 	.align 2, 0
-_081BA4B8: .4byte 0x04000120
+_081BA4B8: .4byte REG_SIODATA32
 _081BA4BC: .4byte 0x0000FFFF
-_081BA4C0: .4byte 0x04000126
+_081BA4C0: .4byte REG_SIOMULTI3
 _081BA4C4: .4byte 0x00007208
 _081BA4C8:
 	subs r5, #1
@@ -200,7 +200,7 @@ _081BA504:
 	bl MultiBootStartProbe
 	b _081BA52E
 	.align 2, 0
-_081BA51C: .4byte 0x04000120
+_081BA51C: .4byte REG_SIODATA32
 _081BA520:
 	subs r0, #1
 	mov r1, sl
@@ -257,8 +257,8 @@ _081BA566:
 	lsls r2, r2, #7
 	b _081BA62E
 	.align 2, 0
-_081BA584: .4byte 0x03001298
-_081BA588: .4byte 0x04000120
+_081BA584: .4byte sMultibootWork1
+_081BA588: .4byte REG_SIODATA32
 _081BA58C:
 	movs r5, #3
 	movs r0, #0x49
@@ -296,8 +296,8 @@ _081BA5C6:
 	bne _081BA5A0
 	b _081BA72C
 	.align 2, 0
-_081BA5D0: .4byte 0x03001298
-_081BA5D4: .4byte 0x04000120
+_081BA5D0: .4byte sMultibootWork1
+_081BA5D4: .4byte REG_SIODATA32
 _081BA5D8:
 	movs r3, #1
 	movs r5, #3
@@ -352,8 +352,8 @@ _081BA62E:
 	bl MultiBootSend
 	b _081BA788
 	.align 2, 0
-_081BA63C: .4byte 0x03001298
-_081BA640: .4byte 0x04000120
+_081BA63C: .4byte sMultibootWork1
+_081BA640: .4byte REG_SIODATA32
 _081BA644:
 	movs r0, #0xd1
 	strb r0, [r7, #0x18]
@@ -411,7 +411,7 @@ _081BA690:
 	strh r0, [r7, #0x16]
 	b _081BA786
 	.align 2, 0
-_081BA6B0: .4byte 0x04000126
+_081BA6B0: .4byte REG_SIOMULTI3
 _081BA6B4:
 	adds r0, r7, #0
 	bl MultiBootInit
@@ -474,7 +474,7 @@ _081BA70C:
 	strb r5, [r7, #0x18]
 	b _081BA526
 	.align 2, 0
-_081BA728: .4byte 0x04000120
+_081BA728: .4byte REG_SIODATA32
 _081BA72C:
 	mov r1, ip
 	ldrb r0, [r1]
@@ -558,7 +558,7 @@ MultiBootSend: @ 0x081BA798
 	movs r0, #0
 	b _081BA7DC
 	.align 2, 0
-_081BA7C4: .4byte 0x04000128
+_081BA7C4: .4byte REG_SIOCNT
 _081BA7C8: .4byte 0x0400012A
 _081BA7CC: .4byte 0x00002083
 _081BA7D0:
@@ -789,7 +789,7 @@ _081BA95E:
 	bl MultiBootSend
 	b _081BA9C4
 	.align 2, 0
-_081BA968: .4byte 0x04000126
+_081BA968: .4byte REG_SIOMULTI3
 _081BA96C:
 	lsls r0, r4, #1
 	ldr r1, _081BA9B4
@@ -828,7 +828,7 @@ _081BA988:
 	str r1, [r3, #4]
 	b _081BA95C
 	.align 2, 0
-_081BA9B4: .4byte 0x04000120
+_081BA9B4: .4byte REG_SIODATA32
 _081BA9B8:
 	adds r0, r3, #0
 	bl MultiBootInit
@@ -889,7 +889,7 @@ _081BAA08:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081BAA18: .4byte 0x04000128
+_081BAA18: .4byte REG_SIOCNT
 _081BAA1C: .4byte 0x0000795C
 	thumb_func_end MultiBootWaitSendDone
 

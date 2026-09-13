@@ -271,7 +271,7 @@ _08117094: .4byte 0x00007FFF
 	thumb_func_end AnimTask_SetCamouflageBlend
 
 	thumb_func_start AnimTask_BlendParticle
-AnimTask_BlendParticle: @ 0x08117098
+AnimTask_BlendParticle:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -329,7 +329,7 @@ _08117104: .4byte AnimTask_BlendSpriteColor_Step2
 	thumb_func_end StartBlendAnimSpriteColor
 
 	thumb_func_start AnimTask_BlendSpriteColor_Step2
-AnimTask_BlendSpriteColor_Step2: @ 0x08117108
+AnimTask_BlendSpriteColor_Step2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -474,7 +474,7 @@ _0811720C: .4byte gPaletteFade
 	thumb_func_end AnimTask_HardwarePaletteFade_Step
 
 	thumb_func_start AnimTask_TraceMonBlended
-AnimTask_TraceMonBlended: @ 0x08117210
+AnimTask_TraceMonBlended:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r0, #2
@@ -504,7 +504,7 @@ _08117244: .4byte AnimTask_TraceMonBlended_Step
 	thumb_func_end AnimTask_TraceMonBlended
 
 	thumb_func_start AnimTask_TraceMonBlended_Step
-AnimTask_TraceMonBlended_Step: @ 0x08117248
+AnimTask_TraceMonBlended_Step:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -616,7 +616,7 @@ _0811731A:
 	thumb_func_end AnimTask_TraceMonBlended_Step
 
 	thumb_func_start AnimMonTrace
-AnimMonTrace: @ 0x08117320
+AnimMonTrace:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r1, [r4, #0x2e]
@@ -654,7 +654,7 @@ _08117360: .4byte 0x03005B60
 	thumb_func_end AnimMonTrace
 
 	thumb_func_start AnimTask_DrawFallingWhiteLinesOnAttacker
-AnimTask_DrawFallingWhiteLinesOnAttacker: @ 0x08117364
+AnimTask_DrawFallingWhiteLinesOnAttacker:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1067,7 +1067,7 @@ _08117700: .4byte gBattleAnimAttacker
 	thumb_func_end AnimTask_DrawFallingWhiteLinesOnAttacker_Step
 
 	thumb_func_start InitStatsChangeAnimation
-InitStatsChangeAnimation: @ 0x08117704
+InitStatsChangeAnimation:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1108,7 +1108,7 @@ _08117750: .4byte StatsChangeAnimation_Step1
 	thumb_func_end InitStatsChangeAnimation
 
 	thumb_func_start StatsChangeAnimation_Step1
-StatsChangeAnimation_Step1: @ 0x08117754
+StatsChangeAnimation_Step1:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -2225,7 +2225,7 @@ _08118030: .4byte gBattleAnimTarget
 	thumb_func_end AnimTask_GetTargetIsAttackerPartner
 
 	thumb_func_start AnimTask_SetAllNonAttackersInvisiblity
-AnimTask_SetAllNonAttackersInvisiblity: @ 0x08118034
+AnimTask_SetAllNonAttackersInvisiblity:
 	push {r4, r5, r6, r7, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -2746,7 +2746,7 @@ _08118470: .4byte gSprites
 	thumb_func_end UpdateMonScrollingBgMask
 
 	thumb_func_start AnimTask_GetBattleTerrain
-AnimTask_GetBattleTerrain: @ 0x08118474
+AnimTask_GetBattleTerrain:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2763,7 +2763,7 @@ _08118490: .4byte gBattleEnvironment
 	thumb_func_end AnimTask_GetBattleTerrain
 
 	thumb_func_start AnimTask_AllocBackupPalBuffer
-AnimTask_AllocBackupPalBuffer: @ 0x08118494
+AnimTask_AllocBackupPalBuffer:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -2975,7 +2975,7 @@ _08118624: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_CopyPalUnfadedFromBackup
 
 	thumb_func_start AnimTask_CopyPalFadedToUnfaded
-AnimTask_CopyPalFadedToUnfaded: @ 0x08118628
+AnimTask_CopyPalFadedToUnfaded:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -3098,7 +3098,7 @@ _08118710: .4byte gEffectBattler
 	thumb_func_end AnimTask_SetAnimAttackerAndTargetForEffectTgt
 
 	thumb_func_start AnimTask_IsTargetSameSide
-AnimTask_IsTargetSameSide: @ 0x08118714
+AnimTask_IsTargetSameSide:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -3135,7 +3135,7 @@ _0811875C: .4byte gBattleAnimArgs
 	thumb_func_end AnimTask_IsTargetSameSide
 
 	thumb_func_start AnimTask_SetAnimTargetToBattlerTarget
-AnimTask_SetAnimTargetToBattlerTarget: @ 0x08118760
+AnimTask_SetAnimTargetToBattlerTarget:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3152,7 +3152,7 @@ _0811877C: .4byte gBattlerTarget
 	thumb_func_end AnimTask_SetAnimTargetToBattlerTarget
 
 	thumb_func_start AnimTask_SetAnimAttackerAndTargetForEffectAtk
-AnimTask_SetAnimAttackerAndTargetForEffectAtk: @ 0x08118780
+AnimTask_SetAnimAttackerAndTargetForEffectAtk:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3230,7 +3230,7 @@ _0811881C: .4byte gAnimVisualTaskCount
 	thumb_func_end AnimTask_SetAttackerInvisibleWaitForSignal
 
 	thumb_func_start AnimTask_WaitAndRestoreVisibility
-AnimTask_WaitAndRestoreVisibility: @ 0x08118820
+AnimTask_WaitAndRestoreVisibility:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18

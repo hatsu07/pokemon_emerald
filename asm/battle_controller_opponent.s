@@ -2795,7 +2795,7 @@ _08060420: .4byte gEnemyParty
 	thumb_func_end OpponentHandleGetRawMonData
 
 	thumb_func_start OpponentHandleSetMonData
-OpponentHandleSetMonData: @ 0x08060424
+OpponentHandleSetMonData:
 	push {r4, r5, lr}
 	ldr r1, _08060448
 	ldr r0, _0806044C
@@ -4323,7 +4323,7 @@ _08061154: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end OpponentStartSendOutAnim
 
 	thumb_func_start OpponentHandleReturnMonToBall
-OpponentHandleReturnMonToBall: @ 0x08061158
+OpponentHandleReturnMonToBall:
 	push {r4, r5, r6, lr}
 	ldr r1, _0806118C
 	ldr r6, _08061190
@@ -5068,7 +5068,7 @@ _0806177C: .4byte OpponentFreeTrainerSpriteAfterSlide
 	thumb_func_end OpponentHandleTrainerSlideBack
 
 	thumb_func_start OpponentHandleFaintAnimation
-OpponentHandleFaintAnimation: @ 0x08061780
+OpponentHandleFaintAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _080617CC
 	ldr r4, [r6]
@@ -5161,7 +5161,7 @@ OpponentHandlePaletteFade: @ 0x0806182C
 	thumb_func_end OpponentHandlePaletteFade
 
 	thumb_func_start OpponentHandleSuccessBallThrowAnim
-OpponentHandleSuccessBallThrowAnim: @ 0x08061838
+OpponentHandleSuccessBallThrowAnim:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5170,7 +5170,7 @@ OpponentHandleSuccessBallThrowAnim: @ 0x08061838
 	thumb_func_end OpponentHandleSuccessBallThrowAnim
 
 	thumb_func_start OpponentHandleBallThrow
-OpponentHandleBallThrow: @ 0x08061844
+OpponentHandleBallThrow:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5179,7 +5179,7 @@ OpponentHandleBallThrow: @ 0x08061844
 	thumb_func_end OpponentHandleBallThrow
 
 	thumb_func_start OpponentHandlePause
-OpponentHandlePause: @ 0x08061850
+OpponentHandlePause:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -5337,7 +5337,7 @@ _08061990: .4byte OpponentDoMoveAnimation
 	thumb_func_end OpponentHandleMoveAnimation
 
 	thumb_func_start OpponentDoMoveAnimation
-OpponentDoMoveAnimation: @ 0x08061994
+OpponentDoMoveAnimation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6186,7 +6186,7 @@ _08062050: .4byte OpponentHandleCmd37
 	thumb_func_end OpponentHandleStatusAnimation
 
 	thumb_func_start OpponentHandleStatusXor
-OpponentHandleStatusXor: @ 0x08062054
+OpponentHandleStatusXor:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6195,7 +6195,7 @@ OpponentHandleStatusXor: @ 0x08062054
 	thumb_func_end OpponentHandleStatusXor
 
 	thumb_func_start OpponentHandleDataTransfer
-OpponentHandleDataTransfer: @ 0x08062060
+OpponentHandleDataTransfer:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6213,7 +6213,7 @@ OpponentHandleDMA3Transfer: @ 0x0806206C
 	thumb_func_end OpponentHandleDMA3Transfer
 
 	thumb_func_start OpponentHandlePlayBGM
-OpponentHandlePlayBGM: @ 0x08062078
+OpponentHandlePlayBGM:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6222,7 +6222,7 @@ OpponentHandlePlayBGM: @ 0x08062078
 	thumb_func_end OpponentHandlePlayBGM
 
 	thumb_func_start OpponentHandleCmd32
-OpponentHandleCmd32: @ 0x08062084
+OpponentHandleCmd32:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6231,7 +6231,7 @@ OpponentHandleCmd32: @ 0x08062084
 	thumb_func_end OpponentHandleCmd32
 
 	thumb_func_start OpponentHandleTwoReturnValues
-OpponentHandleTwoReturnValues: @ 0x08062090
+OpponentHandleTwoReturnValues:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -6311,7 +6311,7 @@ _08062110: .4byte gActiveBattler
 	thumb_func_end OpponentHandleSetUnkVar
 
 	thumb_func_start OpponentHandleClearUnkFlag
-OpponentHandleClearUnkFlag: @ 0x08062114
+OpponentHandleClearUnkFlag:
 	push {lr}
 	ldr r2, _08062128
 	ldrb r1, [r2]
@@ -6348,7 +6348,7 @@ _08062150: .4byte gUnusedControllerStruct
 	thumb_func_end OpponentHandleToggleUnkFlag
 
 	thumb_func_start OpponentHandleHitAnimation
-OpponentHandleHitAnimation: @ 0x08062154
+OpponentHandleHitAnimation:
 	push {r4, lr}
 	ldr r3, _0806217C
 	ldr r2, _08062180
@@ -6447,7 +6447,7 @@ _08062210: .4byte gBattleBufferA
 	thumb_func_end OpponentHandlePlaySE
 
 	thumb_func_start OpponentHandlePlayFanfareOrBGM
-OpponentHandlePlayFanfareOrBGM: @ 0x08062214
+OpponentHandlePlayFanfareOrBGM:
 	push {r4, r5, lr}
 	ldr r4, _08062248
 	ldr r5, _0806224C
@@ -6493,7 +6493,7 @@ _08062264:
 	thumb_func_end OpponentHandlePlayFanfareOrBGM
 
 	thumb_func_start OpponentHandleFaintingCry
-OpponentHandleFaintingCry: @ 0x08062270
+OpponentHandleFaintingCry:
 	push {lr}
 	ldr r1, _080622A0
 	ldr r0, _080622A4
@@ -6937,7 +6937,7 @@ _0806260C: .4byte OpponentEndDrawPartyStatusSummary
 	thumb_func_end OpponentHandleDrawPartyStatusSummary
 
 	thumb_func_start OpponentEndDrawPartyStatusSummary
-OpponentEndDrawPartyStatusSummary: @ 0x08062610
+OpponentEndDrawPartyStatusSummary:
 	push {r4, lr}
 	ldr r4, _08062650
 	ldr r0, [r4]
@@ -6975,7 +6975,7 @@ _08062654: .4byte gActiveBattler
 	thumb_func_end OpponentEndDrawPartyStatusSummary
 
 	thumb_func_start OpponentHandleHidePartyStatusSummary
-OpponentHandleHidePartyStatusSummary: @ 0x08062658
+OpponentHandleHidePartyStatusSummary:
 	push {lr}
 	ldr r0, _08062694
 	ldr r1, [r0]
@@ -7070,7 +7070,7 @@ _08062710: .4byte gBattleBufferA
 	thumb_func_end OpponentHandleSpriteInvisibility
 
 	thumb_func_start OpponentHandleBattleAnimation
-OpponentHandleBattleAnimation: @ 0x08062714
+OpponentHandleBattleAnimation:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r6, _08062758
@@ -7132,7 +7132,7 @@ OpponentHandleLinkStandbyMsg: @ 0x0806277C
 	thumb_func_end OpponentHandleLinkStandbyMsg
 
 	thumb_func_start OpponentHandleResetActionMoveSelection
-OpponentHandleResetActionMoveSelection: @ 0x08062788
+OpponentHandleResetActionMoveSelection:
 	push {lr}
 	bl OpponentBufferExecCompleted
 	pop {r0}
@@ -7141,7 +7141,7 @@ OpponentHandleResetActionMoveSelection: @ 0x08062788
 	thumb_func_end OpponentHandleResetActionMoveSelection
 
 	thumb_func_start OpponentHandleEndLinkBattle
-OpponentHandleEndLinkBattle: @ 0x08062794
+OpponentHandleEndLinkBattle:
 	push {lr}
 	ldr r0, _080627C8
 	ldr r0, [r0]
@@ -7168,7 +7168,7 @@ _080627BE:
 	bx r0
 	.align 2, 0
 _080627C8: .4byte gBattleTypeFlags
-_080627CC: .4byte 0x03002360
+_080627CC: .4byte gMain
 _080627D0: .4byte 0x00000439
 _080627D4: .4byte 0x03005A60
 	thumb_func_end OpponentHandleEndLinkBattle

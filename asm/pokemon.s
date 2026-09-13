@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start ZeroBoxMonData
-ZeroBoxMonData: @ 0x08067658
+ZeroBoxMonData:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -21,7 +21,7 @@ _08067660:
 	thumb_func_end ZeroBoxMonData
 
 	thumb_func_start ZeroMonData
-ZeroMonData: @ 0x08067670
+ZeroMonData:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -98,7 +98,7 @@ _0806770C: .4byte gPlayerParty
 	thumb_func_end ZeroPlayerPartyMons
 
 	thumb_func_start ZeroEnemyPartyMons
-ZeroEnemyPartyMons: @ 0x08067710
+ZeroEnemyPartyMons:
 	push {r4, r5, lr}
 	ldr r4, _0806772C
 	movs r0, #0xfa
@@ -118,7 +118,7 @@ _0806772C: .4byte gEnemyParty
 	thumb_func_end ZeroEnemyPartyMons
 
 	thumb_func_start CreateMon
-CreateMon: @ 0x08067730
+CreateMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1244,7 +1244,7 @@ _08067F60:
 	thumb_func_end CreateBattleTowerMon2
 
 	thumb_func_start CreateApprenticeMon
-CreateApprenticeMon: @ 0x08068080
+CreateApprenticeMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1365,7 +1365,7 @@ _08068170: .4byte gApprentices
 	thumb_func_end CreateApprenticeMon
 
 	thumb_func_start CreateMonWithEVSpreadNatureOTID
-CreateMonWithEVSpreadNatureOTID: @ 0x08068174
+CreateMonWithEVSpreadNatureOTID:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1704,7 +1704,7 @@ CreateObedientMon: @ 0x080683E8
 	thumb_func_end CreateObedientMon
 
 	thumb_func_start ShouldIgnoreDeoxysForm
-ShouldIgnoreDeoxysForm: @ 0x08068438
+ShouldIgnoreDeoxysForm:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1744,7 +1744,7 @@ _08068450: .4byte .LShouldIgnoreDeoxysForm_JumpTable
 	b _080684F6
 	.align 2, 0
 _0806848C: .4byte gBattleTypeFlags
-_08068490: .4byte 0x03002360
+_08068490: .4byte gMain
 _08068494: .4byte 0x00000439
 .LShouldIgnoreDeoxysForm_Case3:
 	ldr r0, _080684C4
@@ -1770,7 +1770,7 @@ _08068494: .4byte 0x00000439
 	b .LShouldIgnoreDeoxysForm_Case0
 	.align 2, 0
 _080684C4: .4byte gBattleTypeFlags
-_080684C8: .4byte 0x03002360
+_080684C8: .4byte gMain
 _080684CC: .4byte 0x00000439
 .LShouldIgnoreDeoxysForm_Case5:
 	ldr r0, _08068514
@@ -1809,7 +1809,7 @@ _080684F6:
 	b _08068542
 	.align 2, 0
 _08068514: .4byte gBattleTypeFlags
-_08068518: .4byte 0x03002360
+_08068518: .4byte gMain
 _0806851C: .4byte 0x00000439
 _08068520: .4byte gLinkPlayers
 _08068524:
@@ -1834,12 +1834,12 @@ _08068542:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08068548: .4byte 0x03002360
+_08068548: .4byte gMain
 _0806854C: .4byte 0x00000439
 	thumb_func_end ShouldIgnoreDeoxysForm
 
 	thumb_func_start GetDeoxysStat
-GetDeoxysStat: @ 0x08068550
+GetDeoxysStat:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -1991,7 +1991,7 @@ _08068684: .4byte gPlayerParty
 	thumb_func_end SetDeoxysStats
 
 	thumb_func_start GetUnionRoomTrainerPic
-GetUnionRoomTrainerPic: @ 0x08068688
+GetUnionRoomTrainerPic:
 	push {lr}
 	ldr r0, _080686A4
 	ldr r0, [r0]
@@ -2096,7 +2096,7 @@ _08068754: .4byte gUnionRoomFacilityClasses
 	thumb_func_end GetUnionRoomTrainerClass
 
 	thumb_func_start CreateObedientEnemyMon
-CreateObedientEnemyMon: @ 0x08068758
+CreateObedientEnemyMon:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	ldr r0, _080687A8
@@ -3217,7 +3217,7 @@ _0806900C: .4byte gBattleMoves
 	thumb_func_end DeleteFirstMoveAndGiveMoveToMon
 
 	thumb_func_start DeleteFirstMoveAndGiveMoveToBoxMon
-DeleteFirstMoveAndGiveMoveToBoxMon: @ 0x08069010
+DeleteFirstMoveAndGiveMoveToBoxMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8455,7 +8455,7 @@ PokemonUseItemEffects: @ 0x0806B7EC
 	ldrb r0, [r0, #7]
 	b _0806B888
 	.align 2, 0
-_0806B85C: .4byte 0x03002360
+_0806B85C: .4byte gMain
 _0806B860: .4byte 0x00000439
 _0806B864: .4byte gEnigmaBerries
 _0806B868: .4byte gBattlerInMenuId
@@ -8521,7 +8521,7 @@ _0806B888:
 	.align 2, 0
 _0806B8E4: .4byte gPotentialItemEffectBattler
 _0806B8E8: .4byte gBattlerInMenuId
-_0806B8EC: .4byte 0x03002360
+_0806B8EC: .4byte gMain
 _0806B8F0: .4byte 0x00000439
 _0806B8F4: .4byte gActiveBattler
 _0806B8F8: .4byte gBattlersCount
@@ -8594,7 +8594,7 @@ _0806B95E:
 	adds r0, r0, r1
 	b _0806B9BA
 	.align 2, 0
-_0806B980: .4byte 0x03002360
+_0806B980: .4byte gMain
 _0806B984: .4byte 0x00000439
 _0806B988: .4byte gActiveBattler
 _0806B98C: .4byte gEnigmaBerries + 8
@@ -8743,7 +8743,7 @@ _0806BAA4:
 	strb r0, [r1, #0x19]
 	b _0806BBD4
 	.align 2, 0
-_0806BAAC: .4byte 0x03002360
+_0806BAAC: .4byte gMain
 _0806BAB0: .4byte 0x00000439
 _0806BAB4: .4byte gBattleMons
 _0806BAB8: .4byte 0xFFF0FFFF
@@ -9123,7 +9123,7 @@ _0806BDAC: .4byte gSpeciesInfo
 _0806BDB0: .4byte gBattleMons
 _0806BDB4: .4byte 0xF7FFFFFF
 _0806BDB8: .4byte 0x00000F88
-_0806BDBC: .4byte 0x03002360
+_0806BDBC: .4byte gMain
 _0806BDC0: .4byte 0x00000439
 _0806BDC4:
 	ldr r5, [sp, #0x24]
@@ -9403,7 +9403,7 @@ _0806BFC0:
 	ldrb r0, [r0]
 	b _0806C038
 	.align 2, 0
-_0806C008: .4byte 0x03002360
+_0806C008: .4byte gMain
 _0806C00C: .4byte 0x00000439
 _0806C010: .4byte gAbsentBattlerFlags
 _0806C014: .4byte gBitTable
@@ -9588,7 +9588,7 @@ _0806C172:
 	b _0806C1B0
 	.align 2, 0
 _0806C190: .4byte gBattleScripting
-_0806C194: .4byte 0x03002360
+_0806C194: .4byte gMain
 _0806C198: .4byte 0x00000439
 _0806C19C: .4byte gBattleMons
 _0806C1A0: .4byte gActiveBattler
@@ -9769,7 +9769,7 @@ _0806C302:
 	str r0, [sp, #0x28]
 	b .LPokemonUseItemEffects_Case4_5_6
 	.align 2, 0
-_0806C308: .4byte 0x03002360
+_0806C308: .4byte gMain
 _0806C30C: .4byte 0x00000439
 _0806C310: .4byte gBattleMons
 _0806C314: .4byte gDisableStructs
@@ -9915,7 +9915,7 @@ _0806C43C:
 	str r0, [sp, #0x20]
 	b .LPokemonUseItemEffects_Case4_5_6
 	.align 2, 0
-_0806C444: .4byte 0x03002360
+_0806C444: .4byte gMain
 _0806C448: .4byte 0x00000439
 _0806C44C: .4byte gBattleMons
 _0806C450: .4byte gDisableStructs
@@ -10457,7 +10457,7 @@ _0806C882:
 	movs r0, #0
 	b _0806C896
 	.align 2, 0
-_0806C888: .4byte 0x03002360
+_0806C888: .4byte gMain
 _0806C88C: .4byte 0x00000439
 _0806C890: .4byte gBattleMons
 _0806C894:
@@ -10714,7 +10714,7 @@ UseStatIncreaseItem: @ 0x0806CA3C
 	adds r7, r0, r1
 	b _0806CA9C
 	.align 2, 0
-_0806CA6C: .4byte 0x03002360
+_0806CA6C: .4byte gMain
 _0806CA70: .4byte 0x00000439
 _0806CA74: .4byte gBattlerInMenuId
 _0806CA78: .4byte gEnigmaBerries + 8
@@ -12047,7 +12047,7 @@ _0806D3E2:
 	ldrb r4, [r0, #7]
 	b _0806D440
 	.align 2, 0
-_0806D418: .4byte 0x03002360
+_0806D418: .4byte gMain
 _0806D41C: .4byte 0x00000439
 _0806D420: .4byte gEnigmaBerries
 _0806D424:
@@ -12366,7 +12366,7 @@ _0806D65C:
 	b _0806D6B0
 	.align 2, 0
 _0806D684: .4byte gSpeciesInfo
-_0806D688: .4byte 0x03002360
+_0806D688: .4byte gMain
 _0806D68C: .4byte 0x00000439
 _0806D690: .4byte gEnigmaBerries
 _0806D694:
@@ -15188,7 +15188,7 @@ _0806EBC8:
 	movs r0, #1
 	b _0806EBDE
 	.align 2, 0
-_0806EBCC: .4byte 0x03002360
+_0806EBCC: .4byte gMain
 _0806EBD0: .4byte 0x00000439
 _0806EBD4: .4byte gBattleTypeFlags
 _0806EBD8: .4byte 0x003F0100

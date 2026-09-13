@@ -110,7 +110,7 @@ _080C8836:
 	movs r0, #0xb
 	b _080C88F4
 	.align 2, 0
-_080C883C: .4byte 0x03002360
+_080C883C: .4byte gMain
 .LCb_ReleaseMon_Case5:
 	ldr r0, _080C8864
 	ldrh r1, [r0, #0x2e]
@@ -127,7 +127,7 @@ _080C883C: .4byte 0x03002360
 	bl CompactPartySprites
 	b _080C88F8
 	.align 2, 0
-_080C8864: .4byte 0x03002360
+_080C8864: .4byte gMain
 _080C8868: .4byte sInPartyMenu
 _080C886C:
 	ldr r0, _080C8878
@@ -165,7 +165,7 @@ _080C889C: .4byte Cb_MainPSS
 	movs r0, #0x15
 	b _080C88F4
 	.align 2, 0
-_080C88B4: .4byte 0x03002360
+_080C88B4: .4byte gMain
 .LCb_ReleaseMon_Case10:
 	ldr r0, _080C88D0
 	ldrh r1, [r0, #0x2e]
@@ -177,7 +177,7 @@ _080C88B4: .4byte 0x03002360
 	bl ReshowReleaseMon
 	b _080C88F8
 	.align 2, 0
-_080C88D0: .4byte 0x03002360
+_080C88D0: .4byte gMain
 .LCb_ReleaseMon_Case11:
 	bl ResetReleaseMonSpritePtr
 	lsls r0, r0, #0x18
@@ -204,7 +204,7 @@ _080C88F8:
 	strb r0, [r1]
 	b _080C8932
 	.align 2, 0
-_080C8904: .4byte 0x03002360
+_080C8904: .4byte gMain
 _080C8908: .4byte sPSSData
 _080C890C:
 	ldr r0, _080C8918
@@ -228,7 +228,7 @@ _080C8932:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C8938: .4byte 0x03002360
+_080C8938: .4byte gMain
 _080C893C: .4byte Cb_MainPSS
 	thumb_func_end Cb_ReleaseMon
 
@@ -448,7 +448,7 @@ _080C8B04:
 	strb r0, [r1]
 	b _080C8B28
 	.align 2, 0
-_080C8B10: .4byte 0x03002360
+_080C8B10: .4byte gMain
 _080C8B14: .4byte sPSSData
 .LCb_GiveMovingItemToMon_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -560,7 +560,7 @@ _080C8BE0: .4byte sPSSData
 	strb r0, [r1]
 	b _080C8C3E
 	.align 2, 0
-_080C8C08: .4byte 0x03002360
+_080C8C08: .4byte gMain
 _080C8C0C: .4byte sPSSData
 .LCb_ItemToBag_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -587,7 +587,7 @@ _080C8C3E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080C8C44: .4byte 0x03002360
+_080C8C44: .4byte gMain
 _080C8C48: .4byte Cb_MainPSS
 	thumb_func_end Cb_ItemToBag
 
@@ -680,7 +680,7 @@ _080C8D08:
 	strb r0, [r1]
 	b _080C8D28
 	.align 2, 0
-_080C8D10: .4byte 0x03002360
+_080C8D10: .4byte gMain
 _080C8D14: .4byte sPSSData
 .LCb_SwitchSelectedItem_Case4:
 	bl IsDma3ManagerBusyWithBgCopy
@@ -751,7 +751,7 @@ _080C8D50: .4byte .LCb_ShowItemInfo_JumpTable
 	bl PlaySE
 	b _080C8DBE
 	.align 2, 0
-_080C8DB0: .4byte 0x03002360
+_080C8DB0: .4byte gMain
 .LCb_ShowItemInfo_Case5:
 	bl UpdateItemInfoWindowSlideOut
 _080C8DB8:
@@ -880,7 +880,7 @@ _080C8E90:
 	strb r0, [r1]
 	b _080C8F00
 	.align 2, 0
-_080C8EB8: .4byte 0x03002360
+_080C8EB8: .4byte gMain
 _080C8EBC: .4byte sPSSData
 .LCb_CloseBoxWhileHoldingItem_Case3:
 	bl MoveItemFromCursorToBag
@@ -1002,7 +1002,7 @@ _080C8F9E:
 	strb r0, [r1]
 	b _080C8FBC
 	.align 2, 0
-_080C8FA8: .4byte 0x03002360
+_080C8FA8: .4byte gMain
 _080C8FAC:
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18
@@ -1662,7 +1662,7 @@ _080C9510: .4byte sPSSData
 	beq _080C95A4
 	b _080C9546
 	.align 2, 0
-_080C9524: .4byte 0x03002360
+_080C9524: .4byte gMain
 .LCb_OnCloseBoxPressed_Case2:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -1803,7 +1803,7 @@ _080C9644: .4byte sPSSData
 	beq _080C96D8
 	b _080C967C
 	.align 2, 0
-_080C9658: .4byte 0x03002360
+_080C9658: .4byte gMain
 .LCb_OnBPressed_Case2:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -2267,7 +2267,7 @@ CreateMarkingComboSprite: @ 0x080C99C8
 _080C9A28: .4byte 0x0000DAC8
 _080C9A2C: .4byte sPSSData
 _080C9A30: .4byte 0x00000D94
-_080C9A34: .4byte 0x06010000
+_080C9A34: .4byte OBJ_VRAM0
 	thumb_func_end CreateMarkingComboSprite
 
 	thumb_func_start CreateWaveformSprites
@@ -2563,7 +2563,7 @@ _080C9C6C: .4byte sPSSData
 _080C9C70: .4byte gSprites
 _080C9C74: .4byte 0x0000223A
 _080C9C78: .4byte 0x0000223C
-_080C9C7C: .4byte 0x06010000
+_080C9C7C: .4byte OBJ_VRAM0
 _080C9C80:
 	mov r0, sp
 	movs r1, #0x28
@@ -2663,7 +2663,7 @@ _080C9D44: .4byte 0x000022C4
 _080C9D48: .4byte 0x00000CDC
 _080C9D4C: .4byte 0x00002244
 _080C9D50: .4byte 0x0000223C
-_080C9D54: .4byte 0x04000200
+_080C9D54: .4byte REG_IE
 _080C9D58: .4byte 0x0000223A
 _080C9D5C:
 	adds r0, #0x3e
@@ -6444,8 +6444,8 @@ _080CBA3E:
 	.align 2, 0
 _080CBA44: .4byte 0x00000B58
 _080CBA48: .4byte 0x00000B08
-_080CBA4C: .4byte 0x06010000
-_080CBA50: .4byte 0x04000080
+_080CBA4C: .4byte OBJ_VRAM0
+_080CBA50: .4byte REG_NR50
 	thumb_func_end TryLoadMonIconTiles
 
 	thumb_func_start DecrementMonIconSpeciesRefCount
@@ -12497,7 +12497,7 @@ _080CEA10: .4byte sPSSData
 _080CEA14: .4byte 0x00000CD2
 _080CEA18: .4byte 0x00000CD3
 _080CEA1C: .4byte 0x00000CD7
-_080CEA20: .4byte 0x03002360
+_080CEA20: .4byte gMain
 _080CEA24:
 	movs r0, #0x20
 	ands r0, r1
@@ -12662,7 +12662,7 @@ _080CEB5C: .4byte 0x000021FF
 	movs r0, #0x13
 	b _080CEBE2
 	.align 2, 0
-_080CEB70: .4byte 0x03002360
+_080CEB70: .4byte gMain
 _080CEB74:
 	ldr r0, _080CEB90
 	ldr r0, [r0]
@@ -12760,7 +12760,7 @@ InBoxInput_GrabbingMultiple: @ 0x080CEBF0
 	subs r1, #6
 	b _080CEC8A
 	.align 2, 0
-_080CEC20: .4byte 0x03002360
+_080CEC20: .4byte gMain
 _080CEC24: .4byte sCursorPosition
 _080CEC28:
 	movs r0, #0x80
@@ -12907,7 +12907,7 @@ InBoxInput_MovingMultiple: @ 0x080CED2C
 	subs r1, #6
 	b _080CEDB6
 	.align 2, 0
-_080CED50: .4byte 0x03002360
+_080CED50: .4byte gMain
 _080CED54: .4byte sCursorPosition
 _080CED58:
 	movs r0, #0x80
@@ -13098,7 +13098,7 @@ _080CEEB4: .4byte sCursorPosition
 _080CEEB8: .4byte sPSSData
 _080CEEBC: .4byte 0x00000CD3
 _080CEEC0: .4byte 0x00000CD2
-_080CEEC4: .4byte 0x03002360
+_080CEEC4: .4byte gMain
 _080CEEC8:
 	movs r0, #0x20
 	ands r0, r3
@@ -13248,7 +13248,7 @@ _080CEF78: .4byte .LHandleInput_InParty_JumpTable
 	movs r0, #0x13
 	b _080CF054
 	.align 2, 0
-_080CEFF4: .4byte 0x03002360
+_080CEFF4: .4byte gMain
 _080CEFF8: .4byte sPSSData
 _080CEFFC:
 	movs r1, #1
@@ -13345,7 +13345,7 @@ _080CF09C: .4byte sPSSData
 _080CF0A0: .4byte 0x00000CD3
 _080CF0A4: .4byte 0x00000CD2
 _080CF0A8: .4byte 0x00000CD7
-_080CF0AC: .4byte 0x03002360
+_080CF0AC: .4byte gMain
 _080CF0B0:
 	ldrh r2, [r1, #0x2c]
 	movs r0, #0x20
@@ -13486,7 +13486,7 @@ _080CF1AC: .4byte sPSSData
 _080CF1B0: .4byte 0x00000CD3
 _080CF1B4: .4byte 0x00000CD2
 _080CF1B8: .4byte 0x00000CD7
-_080CF1BC: .4byte 0x03002360
+_080CF1BC: .4byte gMain
 _080CF1C0:
 	movs r0, #0x20
 	ands r0, r1
@@ -14505,7 +14505,7 @@ _080CF96E:
 	bl Menu_MoveCursor
 	b _080CF9AA
 	.align 2, 0
-_080CF988: .4byte 0x03002360
+_080CF988: .4byte gMain
 _080CF98C:
 	movs r0, #0x80
 	ands r0, r1
@@ -16185,7 +16185,7 @@ _080D0600: .4byte 0x03000F78
 _080D0604: .4byte 0xFFFF0000
 _080D0608: .4byte sPokemonStorageSpriteTemplate_ItemIcon
 _080D060C: .4byte 0x00002208
-_080D0610: .4byte 0x06010000
+_080D0610: .4byte OBJ_VRAM0
 _080D0614: .4byte 0xFFFFDACB
 _080D0618: .4byte 0x0000220C
 _080D061C: .4byte 0x00002204

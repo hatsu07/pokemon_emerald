@@ -329,6 +329,8 @@ Std_MsgboxAutoclose: @ 0x0824252E
 	.byte 0x05, 0x8A, 0x59, 0x04, 0x05, 0x8A, 0x52, 0x24, 0x05, 0x03
 	@ Embedded ROM bytes: file offset 0x242678, size 0x279
 	@ ANALYSIS: CLEAN_CFG_RECOVERY addr=0x08242678 size=0x279 commands=161
+	.globl EventScript_ResetAllMapFlags
+EventScript_ResetAllMapFlags:
 	setflag 0x0056
 	setflag 0x0301
 	setflag 0x0302

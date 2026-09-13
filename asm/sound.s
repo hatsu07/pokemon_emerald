@@ -1353,8 +1353,8 @@ PlaySE12WithPanning: @ 0x080A307C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A30C4: .4byte 0x03007510
-_080A30C8: .4byte 0x03007550
+_080A30C4: .4byte gMPlayInfo_SE1
+_080A30C8: .4byte gMPlayInfo_SE2
 _080A30CC: .4byte 0x0000FFFF
 	thumb_func_end PlaySE12WithPanning
 
@@ -1380,7 +1380,7 @@ PlaySE1WithPanning: @ 0x080A30D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A30FC: .4byte 0x03007510
+_080A30FC: .4byte gMPlayInfo_SE1
 _080A3100: .4byte 0x0000FFFF
 	thumb_func_end PlaySE1WithPanning
 
@@ -1406,7 +1406,7 @@ PlaySE2WithPanning: @ 0x080A3104
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3130: .4byte 0x03007550
+_080A3130: .4byte gMPlayInfo_SE2
 _080A3134: .4byte 0x0000FFFF
 	thumb_func_end PlaySE2WithPanning
 
@@ -1429,9 +1429,9 @@ SE12PanpotControl: @ 0x080A3138
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A315C: .4byte 0x03007510
+_080A315C: .4byte gMPlayInfo_SE1
 _080A3160: .4byte 0x0000FFFF
-_080A3164: .4byte 0x03007550
+_080A3164: .4byte gMPlayInfo_SE2
 	thumb_func_end SE12PanpotControl
 
 	thumb_func_start IsSEPlaying
@@ -1463,8 +1463,8 @@ _080A3194:
 	movs r0, #0
 	b _080A31A6
 	.align 2, 0
-_080A3198: .4byte 0x03007510
-_080A319C: .4byte 0x03007550
+_080A3198: .4byte gMPlayInfo_SE1
+_080A319C: .4byte gMPlayInfo_SE2
 _080A31A0: .4byte 0x0000FFFF
 _080A31A4:
 	movs r0, #1

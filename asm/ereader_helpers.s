@@ -461,7 +461,7 @@ _081D3242:
 	bx r1
 	.align 2, 0
 _081D3260: .4byte 0x030012C0
-_081D3264: .4byte 0x05000006
+_081D3264: .4byte PLTT + 0x6
 	thumb_func_end EReader_Send
 
 	thumb_func_start EReader_Recv
@@ -534,7 +534,7 @@ _081D32D6:
 	bx r1
 	.align 2, 0
 _081D32F4: .4byte 0x030012C0
-_081D32F8: .4byte 0x05000006
+_081D32F8: .4byte PLTT + 0x6
 	thumb_func_end EReader_Recv
 
 	thumb_func_start CloseSerial
@@ -561,11 +561,11 @@ CloseSerial: @ 0x081D32FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D3328: .4byte 0x04000208
-_081D332C: .4byte 0x04000200
+_081D3328: .4byte REG_IME
+_081D332C: .4byte REG_IE
 _081D3330: .4byte 0x0000FF3F
-_081D3334: .4byte 0x04000128
-_081D3338: .4byte 0x04000202
+_081D3334: .4byte REG_SIOCNT
+_081D3338: .4byte REG_IF
 	thumb_func_end CloseSerial
 
 	thumb_func_start OpenSerialMulti
@@ -614,14 +614,14 @@ _081D338A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D3394: .4byte 0x04000208
-_081D3398: .4byte 0x04000200
+_081D3394: .4byte REG_IME
+_081D3398: .4byte REG_IE
 _081D339C: .4byte 0x0000FF3F
-_081D33A0: .4byte 0x04000134
-_081D33A4: .4byte 0x04000128
+_081D33A0: .4byte REG_RCNT
+_081D33A4: .4byte REG_SIOCNT
 _081D33A8: .4byte 0x00004003
 _081D33AC: .4byte 0x030012C0
-_081D33B0: .4byte 0x05000006
+_081D33B0: .4byte PLTT + 0x6
 	thumb_func_end OpenSerialMulti
 
 	thumb_func_start OpenSerial32
@@ -647,8 +647,8 @@ OpenSerial32: @ 0x081D33B4
 	str r0, [r1]
 	bx lr
 	.align 2, 0
-_081D33DC: .4byte 0x04000134
-_081D33E0: .4byte 0x04000128
+_081D33DC: .4byte REG_RCNT
+_081D33E0: .4byte REG_SIOCNT
 _081D33E4: .4byte 0x030031E4
 _081D33E8: .4byte 0x030012DE
 _081D33EC: .4byte 0x030012E0
@@ -856,7 +856,7 @@ DetermineSendRecvState: @ 0x081D3568
 	movs r0, #1
 	b _081D3590
 	.align 2, 0
-_081D3584: .4byte 0x04000128
+_081D3584: .4byte REG_SIOCNT
 _081D3588: .4byte 0x030012C0
 _081D358C:
 	ldr r1, _081D3598
@@ -893,8 +893,8 @@ SetUpTransferManager: @ 0x081D359C
 	b _081D35DC
 	.align 2, 0
 _081D35C8: .4byte 0x030012C0
-_081D35CC: .4byte 0x04000128
-_081D35D0: .4byte 0x04000120
+_081D35CC: .4byte REG_SIOCNT
+_081D35D0: .4byte REG_SIODATA32
 _081D35D4:
 	ldr r1, _081D35E4
 	ldrh r0, [r1]
@@ -905,7 +905,7 @@ _081D35DC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D35E4: .4byte 0x04000128
+_081D35E4: .4byte REG_SIOCNT
 	thumb_func_end SetUpTransferManager
 
 	thumb_func_start StartTm3
@@ -931,7 +931,7 @@ StartTm3: @ 0x081D35E8
 _081D360C: .4byte 0x0400010C
 _081D3610: .4byte 0x0000FDA7
 _081D3614: .4byte 0x0400010E
-_081D3618: .4byte 0x04000208
+_081D3618: .4byte REG_IME
 	thumb_func_end StartTm3
 
 	thumb_func_start EReaderHelper_Timer3Callback
@@ -994,7 +994,7 @@ _081D366C:
 	.align 2, 0
 _081D3680: .4byte 0x0400012A
 _081D3684: .4byte 0x0000CCD0
-_081D3688: .4byte 0x04000120
+_081D3688: .4byte REG_SIODATA32
 _081D368C: .4byte 0x0000FFFF
 _081D3690:
 	cmp r0, r5
@@ -1050,13 +1050,13 @@ _081D36CA:
 	str r0, [r3, #0x14]
 	b _081D373A
 	.align 2, 0
-_081D36F0: .4byte 0x04000120
+_081D36F0: .4byte REG_SIODATA32
 _081D36F4:
 	ldr r1, _081D36FC
 	ldr r0, [r3, #0x14]
 	b _081D3738
 	.align 2, 0
-_081D36FC: .4byte 0x04000120
+_081D36FC: .4byte REG_SIODATA32
 _081D3700:
 	ldr r1, [r3, #0xc]
 	cmp r1, #0
@@ -1157,7 +1157,7 @@ _081D37AA:
 	bx r0
 	.align 2, 0
 _081D37B4: .4byte 0x0400012A
-_081D37B8: .4byte 0x04000120
+_081D37B8: .4byte REG_SIODATA32
 	thumb_func_end EReaderHelper_SerialCallback
 
 	thumb_func_start EnableSio
@@ -1169,7 +1169,7 @@ EnableSio: @ 0x081D37BC
 	strh r1, [r0]
 	bx lr
 	.align 2, 0
-_081D37C8: .4byte 0x04000128
+_081D37C8: .4byte REG_SIOCNT
 	thumb_func_end EnableSio
 
 	thumb_func_start DisableTm3
@@ -1210,7 +1210,7 @@ GetKeyInput: @ 0x081D37F0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D3810: .4byte 0x04000130
+_081D3810: .4byte REG_KEYINPUT
 _081D3814: .4byte 0x000003FF
 _081D3818: .4byte 0x030012DA
 _081D381C: .4byte 0x030012D8
@@ -1241,15 +1241,15 @@ EReaderHelper_SaveRegsState: @ 0x081D3820
 	bx lr
 	.align 2, 0
 _081D384C: .4byte 0x030012E4
-_081D3850: .4byte 0x04000208
+_081D3850: .4byte REG_IME
 _081D3854: .4byte 0x030012E6
-_081D3858: .4byte 0x04000200
+_081D3858: .4byte REG_IE
 _081D385C: .4byte 0x030012E8
 _081D3860: .4byte 0x0400010E
 _081D3864: .4byte 0x030012EA
-_081D3868: .4byte 0x04000128
+_081D3868: .4byte REG_SIOCNT
 _081D386C: .4byte 0x030012EC
-_081D3870: .4byte 0x04000134
+_081D3870: .4byte REG_RCNT
 	thumb_func_end EReaderHelper_SaveRegsState
 
 	thumb_func_start EReaderHelper_RestoreRegsState
@@ -1276,7 +1276,7 @@ EReaderHelper_RestoreRegsState: @ 0x081D3874
 	strh r0, [r1]
 	bx lr
 	.align 2, 0
-_081D38A0: .4byte 0x04000208
+_081D38A0: .4byte REG_IME
 _081D38A4: .4byte 0x030012E4
 _081D38A8: .4byte 0x030012E6
 _081D38AC: .4byte 0x030012E8
@@ -1299,6 +1299,6 @@ EReaderHelper_ClearsSendRecvMgr: @ 0x081D38B8
 	bx r0
 	.align 2, 0
 _081D38D0: .4byte 0x030012C0
-_081D38D4: .4byte 0x05000006
+_081D38D4: .4byte PLTT + 0x6
 	thumb_func_end EReaderHelper_ClearsSendRecvMgr
 

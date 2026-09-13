@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start StringCopy10
-StringCopy10: @ 0x08008828
+StringCopy10:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #5
@@ -66,7 +66,7 @@ _08008880:
 	thumb_func_end StringGetEnd10
 
 	thumb_func_start StringCopy7
-StringCopy7: @ 0x08008888
+StringCopy7:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #5
@@ -166,7 +166,7 @@ _08008916:
 	thumb_func_end StringCopyN
 
 	thumb_func_start StringAppendN
-StringAppendN: @ 0x08008920
+StringAppendN:
 	push {lr}
 	adds r3, r0, #0
 	lsls r2, r2, #0x18
@@ -233,7 +233,7 @@ _0800897C:
 	thumb_func_end StringCompare
 
 	thumb_func_start StringCompareN
-StringCompareN: @ 0x08008980
+StringCompareN:
 	push {r4, lr}
 	adds r3, r0, #0
 	b _08008998

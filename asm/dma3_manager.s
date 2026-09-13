@@ -28,9 +28,9 @@ _08000C5C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08000C74: .4byte 0x03000810
-_08000C78: .4byte 0x03000811
-_08000C7C: .4byte 0x03000010
+_08000C74: .4byte sDma3ManagerWork3
+_08000C78: .4byte sDma3ManagerWork4
+_08000C7C: .4byte sDma3ManagerWork1
 	thumb_func_end ClearDma3Requests
 
 	thumb_func_start ProcessDma3Requests
@@ -102,11 +102,11 @@ _08000CEA:
 	beq _08000D1C
 	b _08000E80
 	.align 2, 0
-_08000CFC: .4byte 0x03000810
-_08000D00: .4byte 0x03000010
-_08000D04: .4byte 0x03000811
+_08000CFC: .4byte sDma3ManagerWork3
+_08000D00: .4byte sDma3ManagerWork1
+_08000D04: .4byte sDma3ManagerWork4
 _08000D08: .4byte 0x040000D4
-_08000D0C: .4byte 0x04000006
+_08000D0C: .4byte REG_VCOUNT
 _08000D10:
 	cmp r0, #3
 	beq _08000DCC
@@ -357,7 +357,7 @@ _08000ED6:
 _08000EE8: .4byte 0x0300001C
 _08000EEC: .4byte 0x040000D4
 _08000EF0: .4byte 0x81000800
-_08000EF4: .4byte 0x03000010
+_08000EF4: .4byte sDma3ManagerWork1
 	thumb_func_end ProcessDma3Requests
 
 	thumb_func_start RequestDma3Copy
@@ -402,9 +402,9 @@ _08000F24:
 	strh r4, [r1, #0xa]
 	b _08000F54
 	.align 2, 0
-_08000F44: .4byte 0x03000810
-_08000F48: .4byte 0x03000811
-_08000F4C: .4byte 0x03000010
+_08000F44: .4byte sDma3ManagerWork3
+_08000F48: .4byte sDma3ManagerWork4
+_08000F4C: .4byte sDma3ManagerWork1
 _08000F50:
 	movs r0, #3
 	strh r0, [r1, #0xa]
@@ -416,7 +416,7 @@ _08000F54:
 	asrs r0, r0, #0x10
 	b _08000F80
 	.align 2, 0
-_08000F60: .4byte 0x03000810
+_08000F60: .4byte sDma3ManagerWork3
 _08000F64:
 	adds r1, #0x10
 	adds r2, #1
@@ -491,9 +491,9 @@ _08000FC0:
 	movs r0, #2
 	b _08000FF6
 	.align 2, 0
-_08000FE8: .4byte 0x03000811
-_08000FEC: .4byte 0x03000810
-_08000FF0: .4byte 0x03000010
+_08000FE8: .4byte sDma3ManagerWork4
+_08000FEC: .4byte sDma3ManagerWork3
+_08000FF0: .4byte sDma3ManagerWork1
 _08000FF4:
 	movs r0, #4
 _08000FF6:
@@ -505,7 +505,7 @@ _08000FF6:
 	asrs r0, r0, #0x10
 	b _08001026
 	.align 2, 0
-_08001004: .4byte 0x03000810
+_08001004: .4byte sDma3ManagerWork3
 _08001008:
 	adds r1, #0x10
 	adds r2, #1
@@ -534,7 +534,7 @@ _08001026:
 	thumb_func_end RequestDma3Fill
 
 	thumb_func_start CheckForSpaceForDma3Request
-CheckForSpaceForDma3Request: @ 0x08001034
+CheckForSpaceForDma3Request:
 	push {lr}
 	movs r2, #0
 	lsls r0, r0, #0x10
@@ -556,7 +556,7 @@ _08001054:
 	movs r0, #0
 	b _0800106C
 	.align 2, 0
-_08001058: .4byte 0x03000010
+_08001058: .4byte sDma3ManagerWork1
 _0800105C:
 	ldr r0, _08001070
 	lsls r1, r1, #4
@@ -571,6 +571,6 @@ _0800106C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08001070: .4byte 0x03000010
+_08001070: .4byte sDma3ManagerWork1
 	thumb_func_end CheckForSpaceForDma3Request
 

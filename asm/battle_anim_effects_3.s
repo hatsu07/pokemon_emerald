@@ -1807,7 +1807,7 @@ _0815ADCA:
 	b _0815ADDE
 	.align 2, 0
 _0815ADD4: .4byte gScanlineEffectRegBuffers
-_0815ADD8: .4byte 0x04000014
+_0815ADD8: .4byte REG_BG1HOFS
 _0815ADDC:
 	ldr r0, _0815AE08
 _0815ADDE:
@@ -1831,7 +1831,7 @@ _0815ADDE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815AE08: .4byte 0x04000018
+_0815AE08: .4byte REG_BG2HOFS
 _0815AE0C: .4byte 0xA2600001
 _0815AE10: .4byte RapinSpinMonElevation_Step
 	thumb_func_end AnimTask_RapinSpinMonElevation
@@ -3283,7 +3283,7 @@ _0815B8D8:
 _0815B908: .4byte gMonSpritesGfxPtr
 _0815B90C: .4byte gBattleMonForms
 _0815B910: .4byte gBattleAnimAttacker
-_0815B914: .4byte 0x04000200
+_0815B914: .4byte REG_IE
 _0815B918: .4byte gContestResources
 _0815B91C: .4byte gSprites
 _0815B920: .4byte gBattlerSpriteIds
@@ -6445,7 +6445,7 @@ _0815D1F0:
 	.align 2, 0
 _0815D228: .4byte gBattleAnimTarget
 _0815D22C: .4byte gBattleAnimArgs
-_0815D230: .4byte 0x04000014
+_0815D230: .4byte REG_BG1HOFS
 _0815D234: .4byte 0x00003F42
 _0815D238: .4byte gBattle_BG1_X
 _0815D23C: .4byte gBattle_BG1_Y
@@ -6511,7 +6511,7 @@ _0815D262:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0815D2B8: .4byte 0x04000018
+_0815D2B8: .4byte REG_BG2HOFS
 _0815D2BC: .4byte 0x00003F44
 _0815D2C0: .4byte gBattle_BG2_X
 _0815D2C4: .4byte gBattle_BG2_Y
@@ -12514,7 +12514,7 @@ _08160110: .4byte AnimTask_TeeterDanceMovementStep
 	thumb_func_end AnimTask_TeeterDanceMovement
 
 	thumb_func_start AnimTask_TeeterDanceMovementStep
-AnimTask_TeeterDanceMovementStep: @ 0x08160114
+AnimTask_TeeterDanceMovementStep:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -12649,7 +12649,7 @@ _08160212:
 	thumb_func_end AnimTask_TeeterDanceMovementStep
 
 	thumb_func_start AnimKnockOffStrikeStep
-AnimKnockOffStrikeStep: @ 0x08160218
+AnimKnockOffStrikeStep:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0816026C
@@ -12693,7 +12693,7 @@ _0816026C: .4byte gBattleAnimTarget
 	thumb_func_end AnimKnockOffStrikeStep
 
 	thumb_func_start AnimKnockOffStrike
-AnimKnockOffStrike: @ 0x08160270
+AnimKnockOffStrike:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081602A8
@@ -12926,7 +12926,7 @@ _08160420:
 	thumb_func_end AnimRecycleStep
 
 	thumb_func_start AnimTask_GetWeather
-AnimTask_GetWeather: @ 0x08160428
+AnimTask_GetWeather:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18

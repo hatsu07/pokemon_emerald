@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CheckCompatibility
-CheckCompatibility: @ 0x08153708
+CheckCompatibility:
 	push {r4, lr}
 	adds r4, r3, #0
 	lsls r0, r0, #0x10
@@ -38,7 +38,7 @@ _0815373A:
 	thumb_func_end CheckCompatibility
 
 	thumb_func_start SetIncompatible
-SetIncompatible: @ 0x08153740
+SetIncompatible:
 	push {lr}
 	ldr r0, _08153754
 	ldr r1, _08153758
@@ -146,7 +146,7 @@ _081537FC: .4byte sMysteryEventScriptContext
 	thumb_func_end RunMysteryEventScript
 
 	thumb_func_start SetMysteryEventScriptStatus
-SetMysteryEventScriptStatus: @ 0x08153800
+SetMysteryEventScriptStatus:
 	ldr r1, _08153808
 	str r0, [r1, #0x6c]
 	bx lr
@@ -179,7 +179,7 @@ _08153830: .4byte 0x00003B18
 	thumb_func_end CalcRecordMixingGiftChecksum
 
 	thumb_func_start IsRecordMixingGiftValid
-IsRecordMixingGiftValid: @ 0x08153834
+IsRecordMixingGiftValid:
 	push {r4, r5, lr}
 	ldr r5, _0815386C
 	ldr r0, [r5]
@@ -220,7 +220,7 @@ _0815387A:
 	thumb_func_end IsRecordMixingGiftValid
 
 	thumb_func_start ClearRecordMixingGift
-ClearRecordMixingGift: @ 0x08153880
+ClearRecordMixingGift:
 	push {lr}
 	sub sp, #4
 	mov r1, sp
@@ -294,7 +294,7 @@ _0815390C: .4byte 0x00003B14
 	thumb_func_end SetRecordMixingGift
 
 	thumb_func_start GetRecordMixingGift
-GetRecordMixingGift: @ 0x08153910
+GetRecordMixingGift:
 	push {r4, r5, r6, lr}
 	ldr r6, _0815392C
 	ldr r0, [r6]
@@ -336,7 +336,7 @@ _0815395C: .4byte 0x00003B14
 	thumb_func_end GetRecordMixingGift
 
 	thumb_func_start MEScrCmd_end
-MEScrCmd_end: @ 0x08153960
+MEScrCmd_end:
 	push {lr}
 	bl StopScript
 	movs r0, #1

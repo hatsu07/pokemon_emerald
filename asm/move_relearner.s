@@ -15,7 +15,7 @@ VBlankCB_MoveRelearner: @ 0x0816055C
 	thumb_func_end VBlankCB_MoveRelearner
 
 	thumb_func_start TeachMoveRelearnerMove
-TeachMoveRelearnerMove: @ 0x08160570
+TeachMoveRelearnerMove:
 	push {lr}
 	sub sp, #4
 	bl ScriptContext2_Enable
@@ -123,12 +123,12 @@ _08160660: .4byte VBlankCB_MoveRelearner
 _08160664: .4byte sMoveRelearnerMenuState
 _08160668: .4byte sMoveRelearnerSpriteSheet
 _0816066C: .4byte sMoveRelearnerPalette
-_08160670: .4byte 0x03006050
+_08160670: .4byte sSaveAndFrontendWork24
 _08160674: .4byte CB2_MoveRelearnerMain
 	thumb_func_end CB2_InitLearnMove
 
 	thumb_func_start CB2_InitLearnMoveReturnFromSelectMove
-CB2_InitLearnMoveReturnFromSelectMove: @ 0x08160678
+CB2_InitLearnMoveReturnFromSelectMove:
 	push {r4, r5, lr}
 	bl ResetSpriteData
 	bl FreeAllSpritePalettes
@@ -189,12 +189,12 @@ _0816070C: .4byte VBlankCB_MoveRelearner
 _08160710: .4byte sMoveRelearnerMenuState
 _08160714: .4byte sMoveRelearnerSpriteSheet
 _08160718: .4byte sMoveRelearnerPalette
-_0816071C: .4byte 0x03006050
+_0816071C: .4byte sSaveAndFrontendWork24
 _08160720: .4byte CB2_MoveRelearnerMain
 	thumb_func_end CB2_InitLearnMoveReturnFromSelectMove
 
 	thumb_func_start InitMoveRelearnerBackgroundLayers
-InitMoveRelearnerBackgroundLayers: @ 0x08160724
+InitMoveRelearnerBackgroundLayers:
 	push {lr}
 	bl ResetVramOamAndBgCntRegs
 	movs r0, #0
@@ -222,7 +222,7 @@ _08160760: .4byte sMoveRelearnerMenuBackgroundTemplates
 	thumb_func_end InitMoveRelearnerBackgroundLayers
 
 	thumb_func_start CB2_MoveRelearnerMain
-CB2_MoveRelearnerMain: @ 0x08160764
+CB2_MoveRelearnerMain:
 	push {lr}
 	bl DoMoveRelearnerMain
 	bl RunTasks
@@ -236,7 +236,7 @@ CB2_MoveRelearnerMain: @ 0x08160764
 	thumb_func_end CB2_MoveRelearnerMain
 
 	thumb_func_start FormatAndPrintText
-FormatAndPrintText: @ 0x08160784
+FormatAndPrintText:
 	push {r4, lr}
 	adds r1, r0, #0
 	ldr r4, _0816079C
@@ -964,7 +964,7 @@ _08160DB4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08160DC0: .4byte 0x03002360
+_08160DC0: .4byte gMain
 _08160DC4: .4byte sMoveRelearnerStruct
 	thumb_func_end DoMoveRelearnerMain
 
@@ -1102,7 +1102,7 @@ _08160EBC:
 	.align 2, 0
 _08160ED8: .4byte sMoveRelearnerStruct
 _08160EDC: .4byte sMoveRelearnerMenuState
-_08160EE0: .4byte 0x03002360
+_08160EE0: .4byte gMain
 _08160EE4:
 	movs r0, #0
 	bl PutWindowTilemap
@@ -1441,7 +1441,7 @@ _08161194: .4byte 0x00000113
 	thumb_func_end RemoveScrollArrows
 
 	thumb_func_start CreateLearnableMovesList
-CreateLearnableMovesList: @ 0x08161198
+CreateLearnableMovesList:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r4, _08161268
@@ -1553,7 +1553,7 @@ _0816127C: .4byte 0x00000111
 	thumb_func_end CreateLearnableMovesList
 
 	thumb_func_start MoveRelearnerShowHideHearts
-MoveRelearnerShowHideHearts: @ 0x08161280
+MoveRelearnerShowHideHearts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

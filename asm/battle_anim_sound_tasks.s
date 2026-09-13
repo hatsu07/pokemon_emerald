@@ -786,7 +786,7 @@ _08159072:
 	thumb_func_end SoundTask_PlayCryWithEcho
 
 	thumb_func_start SoundTask_PlayCryWithEcho_Step
-SoundTask_PlayCryWithEcho_Step: @ 0x08159078
+SoundTask_PlayCryWithEcho_Step:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -919,7 +919,7 @@ _0815917C: .4byte gBattleAnimArgs
 	thumb_func_end SoundTask_PlaySE1WithPanning
 
 	thumb_func_start SoundTask_PlaySE2WithPanning
-SoundTask_PlaySE2WithPanning: @ 0x08159180
+SoundTask_PlaySE2WithPanning:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -1018,7 +1018,7 @@ _08159240: .4byte SoundTask_AdjustPanningVar_Step
 	thumb_func_end SoundTask_AdjustPanningVar_Return
 
 	thumb_func_start SoundTask_AdjustPanningVar_Step
-SoundTask_AdjustPanningVar_Step: @ 0x08159244
+SoundTask_AdjustPanningVar_Step:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

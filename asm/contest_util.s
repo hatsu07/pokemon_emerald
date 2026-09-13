@@ -1823,7 +1823,7 @@ _080F6F26:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F6F2C: .4byte 0x03002360
+_080F6F2C: .4byte gMain
 _080F6F30: .4byte gLinkContestFlags
 _080F6F34: .4byte gContestMons
 _080F6F38: .4byte 0x03005B60
@@ -2232,7 +2232,7 @@ _080F7202:
 	b _080F7278
 	.align 2, 0
 _080F725C: .4byte gContestPlayerMonIndex
-_080F7260: .4byte 0x06004000
+_080F7260: .4byte VRAM + 0x4000
 _080F7264:
 	mov r0, r8
 	lsls r1, r0, #9
@@ -2251,7 +2251,7 @@ _080F7278:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F7284: .4byte 0x06004000
+_080F7284: .4byte VRAM + 0x4000
 	thumb_func_end LoadContestMonIcon
 
 	thumb_func_start LoadAllContestMonIcons
@@ -2386,7 +2386,7 @@ _080F7384: .4byte gLinkContestFlags
 _080F7388: .4byte gSprites
 _080F738C: .4byte sWirelessStatusIndicatorSpriteId
 _080F7390: .4byte sContestResultsWirelessIndicatorWindowSpriteSheet
-_080F7394: .4byte 0x06010000
+_080F7394: .4byte OBJ_VRAM0
 _080F7398: .4byte sContestResultsWirelessIndicatorWindowSpriteTemplate
 	thumb_func_end TryCreateWirelessSprites
 
@@ -2526,13 +2526,13 @@ _080F74A6:
 	b _080F74F4
 	.align 2, 0
 _080F74B4: .4byte gSprites
-_080F74B8: .4byte 0x06010000
+_080F74B8: .4byte OBJ_VRAM0
 _080F74BC: .4byte sContestResults
-_080F74C0: .4byte 0x05000400
+_080F74C0: .4byte PLTT + 0x400
 _080F74C4: .4byte gDisplayedStringBattle
 _080F74C8: .4byte gContestLink80F57C4Data_085CC4E4
 _080F74CC: .4byte sContestResultsTextWindowGfx
-_080F74D0: .4byte 0x04000008
+_080F74D0: .4byte REG_BG0CNT
 _080F74D4:
 	cmp r6, #0xe
 	bgt _080F74E0
@@ -2686,7 +2686,7 @@ _080F75CA:
 _080F75F8: .4byte sContestResultsTextWindowGfx + 0xC0
 _080F75FC: .4byte 0x00000107
 _080F7600: .4byte sContestResultsTextWindowGfx + 0x20
-_080F7604: .4byte 0x04000008
+_080F7604: .4byte REG_BG0CNT
 _080F7608: .4byte sContestResults
 	thumb_func_end DrawResultsTextWindow
 

@@ -1116,7 +1116,7 @@ _081C76A8:
 _081C76B4: .4byte gPokenavMainMenuData_085F1430
 _081C76B8: .4byte gPokenavMainMenuData_085F021C
 _081C76BC: .4byte gDecompressionBuffer
-_081C76C0: .4byte 0x06010000
+_081C76C0: .4byte OBJ_VRAM0
 _081C76C4: .4byte 0x000003FF
 _081C76C8: .4byte 0xFFFFFC00
 	thumb_func_end LoadLeftHeaderGfxForMenu
@@ -1176,7 +1176,7 @@ _081C7732:
 _081C7738: .4byte gPokenavMainMenuData_085F1460
 _081C773C: .4byte gPokenavMainMenuData_085F021C
 _081C7740: .4byte gDecompressionBuffer + 0x1000
-_081C7744: .4byte 0x06010800
+_081C7744: .4byte OBJ_VRAM0 + 0x800
 	thumb_func_end LoadLeftHeaderGfxForSubMenu
 
 	thumb_func_start ShowLeftHeaderGfx

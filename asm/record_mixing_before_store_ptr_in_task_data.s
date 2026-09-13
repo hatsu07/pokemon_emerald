@@ -61,26 +61,26 @@ SetSrcLookupPointers: @ 0x080E63D4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E642C: .4byte 0x03001134
+_080E642C: .4byte sRecordMixingWork2
 _080E6430: .4byte 0x03005AEC
 _080E6434: .4byte 0x00001A9C
-_080E6438: .4byte 0x03001138
+_080E6438: .4byte sRecordMixingWork3
 _080E643C: .4byte 0x000027CC
 _080E6440: .4byte 0x0300113C
 _080E6444: .4byte 0x00002B50
-_080E6448: .4byte 0x03001140
+_080E6448: .4byte sRecordMixingWork5
 _080E644C: .4byte 0x00002E28
-_080E6450: .4byte 0x03001144
+_080E6450: .4byte sRecordMixingWork6
 _080E6454: .4byte 0x00002E68
-_080E6458: .4byte 0x03001148
+_080E6458: .4byte sRecordMixingWork7
 _080E645C: .4byte sRecordMixMail
 _080E6460: .4byte 0x0300114C
 _080E6464: .4byte 0x03005AF0
 _080E6468: .4byte 0x0000064C
-_080E646C: .4byte 0x03001150
+_080E646C: .4byte sRecordMixingWork9
 _080E6470: .4byte 0x00003B58
-_080E6474: .4byte 0x03001154
-_080E6478: .4byte 0x03001158
+_080E6474: .4byte sRecordMixingWork10
+_080E6478: .4byte sRecordMixingWork11
 	thumb_func_end SetSrcLookupPointers
 
 	thumb_func_start PrepareUnknownExchangePacket
@@ -142,14 +142,14 @@ _080E64F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E6500: .4byte 0x03001134
-_080E6504: .4byte 0x03001138
+_080E6500: .4byte sRecordMixingWork2
+_080E6504: .4byte sRecordMixingWork3
 _080E6508: .4byte 0x00001004
 _080E650C: .4byte 0x0300113C
 _080E6510: .4byte 0x00001044
-_080E6514: .4byte 0x03001140
+_080E6514: .4byte sRecordMixingWork5
 _080E6518: .4byte 0x00001084
-_080E651C: .4byte 0x03001144
+_080E651C: .4byte sRecordMixingWork6
 _080E6520: .4byte 0x000010AC
 _080E6524: .4byte 0x0300114C
 _080E6528: .4byte 0x00001124
@@ -227,14 +227,14 @@ _080E65CC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E65D4: .4byte 0x03001134
-_080E65D8: .4byte 0x03001138
+_080E65D4: .4byte sRecordMixingWork2
+_080E65D8: .4byte sRecordMixingWork3
 _080E65DC: .4byte 0x00001004
 _080E65E0: .4byte 0x0300113C
 _080E65E4: .4byte 0x00001044
-_080E65E8: .4byte 0x03001140
+_080E65E8: .4byte sRecordMixingWork5
 _080E65EC: .4byte 0x00001084
-_080E65F0: .4byte 0x03001144
+_080E65F0: .4byte sRecordMixingWork6
 _080E65F4: .4byte 0x000010AC
 _080E65F8: .4byte 0x00001124
 _080E65FC: .4byte 0x0300114C
@@ -347,22 +347,22 @@ _080E66EA:
 	bx r0
 	.align 2, 0
 _080E66F0: .4byte sSentRecord
-_080E66F4: .4byte 0x03001134
-_080E66F8: .4byte 0x03001138
+_080E66F4: .4byte sRecordMixingWork2
+_080E66F8: .4byte sRecordMixingWork3
 _080E66FC: .4byte 0x00001004
 _080E6700: .4byte 0x0300113C
 _080E6704: .4byte 0x00001044
-_080E6708: .4byte 0x03001140
+_080E6708: .4byte sRecordMixingWork5
 _080E670C: .4byte 0x00001214
-_080E6710: .4byte 0x03001150
+_080E6710: .4byte sRecordMixingWork9
 _080E6714: .4byte 0x00001084
-_080E6718: .4byte 0x03001144
+_080E6718: .4byte sRecordMixingWork6
 _080E671C: .4byte 0x000010AC
 _080E6720: .4byte 0x00001124
 _080E6724: .4byte 0x0300114C
 _080E6728: .4byte 0x00001210
 _080E672C: .4byte 0x00001254
-_080E6730: .4byte 0x03001154
+_080E6730: .4byte sRecordMixingWork10
 _080E6734: .4byte 0x000012DC
 	thumb_func_end PrepareExchangePacket
 
@@ -663,7 +663,7 @@ _080E69D4: .4byte 0x00001444
 _080E69D8: .4byte sReceivedRecords
 _080E69DC: .4byte 0x00005110
 _080E69E0: .4byte gSpecialVar_0x8005
-_080E69E4: .4byte 0x03001130
+_080E69E4: .4byte sRecordMixingWork1
 _080E69E8: .4byte Task_MixingRecordsRecv
 _080E69EC: .4byte Task_RecordMixing_SoundEffect
 .LTask_RecordMixing_Main_Case1:
@@ -1380,7 +1380,7 @@ _080E6F9C:
 	.align 2, 0
 _080E6FA0: .4byte 0x03005B60
 _080E6FA4: .4byte Task_WaitReceivePacket
-_080E6FA8: .4byte 0x03001130
+_080E6FA8: .4byte sRecordMixingWork1
 	thumb_func_end Task_ReceivePacket
 
 	thumb_func_start Task_SendPacket_SwitchToReceive
@@ -1401,7 +1401,7 @@ Task_SendPacket_SwitchToReceive: @ 0x080E6FAC
 	.align 2, 0
 _080E6FC8: .4byte 0x03005B60
 _080E6FCC: .4byte Task_ReceivePacket
-_080E6FD0: .4byte 0x03001130
+_080E6FD0: .4byte sRecordMixingWork1
 	thumb_func_end Task_SendPacket_SwitchToReceive
 
 	thumb_func_start LoadPtrFromTaskData

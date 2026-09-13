@@ -769,7 +769,7 @@ _0811001C:
 	thumb_func_end AnimQuestionMark_Step2
 
 	thumb_func_start AnimTask_MeditateStretchAttacker
-AnimTask_MeditateStretchAttacker: @ 0x08110024
+AnimTask_MeditateStretchAttacker:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -799,7 +799,7 @@ _0811005C: .4byte AnimTask_MeditateStretchAttacker_Step
 	thumb_func_end AnimTask_MeditateStretchAttacker
 
 	thumb_func_start AnimTask_MeditateStretchAttacker_Step
-AnimTask_MeditateStretchAttacker_Step: @ 0x08110060
+AnimTask_MeditateStretchAttacker_Step:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -955,7 +955,7 @@ _0811018C: .4byte gSprites
 	thumb_func_end AnimTask_Teleport_Step
 
 	thumb_func_start AnimTask_ImprisonOrbs
-AnimTask_ImprisonOrbs: @ 0x08110190
+AnimTask_ImprisonOrbs:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1024,7 +1024,7 @@ _08110220: .4byte AnimTask_ImprisonOrbs_Step
 	thumb_func_end AnimTask_ImprisonOrbs
 
 	thumb_func_start AnimTask_ImprisonOrbs_Step
-AnimTask_ImprisonOrbs_Step: @ 0x08110224
+AnimTask_ImprisonOrbs_Step:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1314,7 +1314,7 @@ _0811043C: .4byte AnimRedX_Step
 	thumb_func_end AnimRedX
 
 	thumb_func_start AnimTask_SkillSwap
-AnimTask_SkillSwap: @ 0x08110440
+AnimTask_SkillSwap:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1552,7 +1552,7 @@ _08110638:
 	thumb_func_end AnimTask_SkillSwap_Step
 
 	thumb_func_start AnimSkillSwapOrb
-AnimSkillSwapOrb: @ 0x08110640
+AnimSkillSwapOrb:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TranslateAnimHorizontalArc
@@ -1572,7 +1572,7 @@ _0811065E:
 	thumb_func_end AnimSkillSwapOrb
 
 	thumb_func_start AnimTask_ExtrasensoryDistortion
-AnimTask_ExtrasensoryDistortion: @ 0x08110664
+AnimTask_ExtrasensoryDistortion:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -1655,7 +1655,7 @@ _081106E2:
 	.align 2, 0
 _081106FC: .4byte gBattleAnimTarget
 _08110700: .4byte gBattle_BG1_X
-_08110704: .4byte 0x04000014
+_08110704: .4byte REG_BG1HOFS
 _08110708:
 	ldr r0, _08110770
 	ldrh r0, [r0]
@@ -1713,14 +1713,14 @@ _0811074A:
 	bx r0
 	.align 2, 0
 _08110770: .4byte gBattle_BG2_X
-_08110774: .4byte 0x04000018
+_08110774: .4byte REG_BG2HOFS
 _08110778: .4byte gScanlineEffectRegBuffers
 _0811077C: .4byte 0xA2600001
 _08110780: .4byte AnimTask_ExtrasensoryDistortion_Step
 	thumb_func_end AnimTask_ExtrasensoryDistortion
 
 	thumb_func_start AnimTask_ExtrasensoryDistortion_Step
-AnimTask_ExtrasensoryDistortion_Step: @ 0x08110784
+AnimTask_ExtrasensoryDistortion_Step:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1860,7 +1860,7 @@ _08110876:
 	thumb_func_end AnimTask_ExtrasensoryDistortion_Step
 
 	thumb_func_start AnimTask_TransparentCloneGrowAndShrink
-AnimTask_TransparentCloneGrowAndShrink: @ 0x08110884
+AnimTask_TransparentCloneGrowAndShrink:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1982,7 +1982,7 @@ _08110980: .4byte AnimTask_TransparentCloneGrowAndShrink_Step
 	thumb_func_end AnimTask_TransparentCloneGrowAndShrink
 
 	thumb_func_start AnimTask_TransparentCloneGrowAndShrink_Step
-AnimTask_TransparentCloneGrowAndShrink_Step: @ 0x08110984
+AnimTask_TransparentCloneGrowAndShrink_Step:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18

@@ -64,7 +64,7 @@ _081522FE:
 	stm r0!, {r2, r3}
 	b _0815239C
 	.align 2, 0
-_0815231C: .4byte 0x03002598
+_0815231C: .4byte sMainRuntimeWork6
 _08152320: .4byte gDummyOamData
 _08152324:
 	ldrb r0, [r2, #0xe]
@@ -150,6 +150,6 @@ _081523B8: .4byte 0x000001FF
 _081523BC: .4byte 0xFFFFFE00
 _081523C0: .4byte 0x000003FF
 _081523C4: .4byte 0xFFFFFC00
-_081523C8: .4byte 0x03002598
+_081523C8: .4byte sMainRuntimeWork6
 _081523CC: .4byte sConfettiWork
 	thumb_func_end ConfettiUtil_Update

@@ -3,7 +3,7 @@
 .text
 .syntax unified
 	thumb_func_start ScriptReadHalfword
-ScriptReadHalfword: @ 0x08098794
+ScriptReadHalfword:
 	adds r3, r0, #0
 	ldr r2, [r3, #8]
 	ldrb r0, [r2]

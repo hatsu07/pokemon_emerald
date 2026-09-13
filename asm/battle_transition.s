@@ -72,7 +72,7 @@ BattleTransition_StartOnField: @ 0x08145FB4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08145FC8: .4byte 0x03002360
+_08145FC8: .4byte gMain
 _08145FCC: .4byte ResetSafariZoneFlag_
 	thumb_func_end BattleTransition_StartOnField
 
@@ -156,7 +156,7 @@ _08146064: .4byte sTransitionData
 	thumb_func_end LaunchBattleTransitionTask
 
 	thumb_func_start Phase2Task_29
-Phase2Task_29: @ 0x08146068
+Phase2Task_29:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -209,7 +209,7 @@ Transition_Phase1: @ 0x081460A0
 	.align 2, 0
 _081460CC: .4byte gPlttBufferFaded
 _081460D0: .4byte gPlttBufferUnfaded
-_081460D4: .4byte 0x04000100
+_081460D4: .4byte REG_TM0CNT
 _081460D8: .4byte gBattleTransitionTasksIntro
 _081460DC:
 	movs r1, #4
@@ -256,7 +256,7 @@ _0814611C:
 	thumb_func_end Transition_WaitForPhase1
 
 	thumb_func_start Transition_Phase2
-Transition_Phase2: @ 0x08146124
+Transition_Phase2:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _08146148
@@ -380,7 +380,7 @@ _08146200: .4byte 0x03005B60
 	thumb_func_end Phase2Task_30
 
 	thumb_func_start Phase2_Blur_Func1
-Phase2_Blur_Func1: @ 0x08146204
+Phase2_Blur_Func1:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x4c
@@ -406,7 +406,7 @@ Phase2_Blur_Func1: @ 0x08146204
 	thumb_func_end Phase2_Blur_Func1
 
 	thumb_func_start Phase2_Blur_Func2
-Phase2_Blur_Func2: @ 0x08146238
+Phase2_Blur_Func2:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -459,7 +459,7 @@ _0814628E:
 	thumb_func_end Phase2_Blur_Func2
 
 	thumb_func_start Phase2_Blur_Func3
-Phase2_Blur_Func3: @ 0x08146298
+Phase2_Blur_Func3:
 	push {lr}
 	ldr r0, _081462BC
 	ldrb r1, [r0, #7]
@@ -559,7 +559,7 @@ _08146364: .4byte HBlankCB_Phase2_Shuffle
 	thumb_func_end Phase2_Swirl_Func1
 
 	thumb_func_start Phase2_Swirl_Func2
-Phase2_Swirl_Func2: @ 0x08146368
+Phase2_Swirl_Func2:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r4, _081463D0
@@ -646,7 +646,7 @@ _08146414: .4byte 0x800000A0
 	thumb_func_end VBlankCB_Phase2_Swirl
 
 	thumb_func_start HBlankCB_Phase2_Shuffle
-HBlankCB_Phase2_Shuffle: @ 0x08146418
+HBlankCB_Phase2_Shuffle:
 	ldr r1, _08146438
 	ldr r0, _0814643C
 	ldrh r0, [r0]
@@ -665,12 +665,12 @@ HBlankCB_Phase2_Shuffle: @ 0x08146418
 	bx lr
 	.align 2, 0
 _08146438: .4byte gScanlineEffectRegBuffers
-_0814643C: .4byte 0x04000006
-_08146440: .4byte 0x04000014
+_0814643C: .4byte REG_VCOUNT
+_08146440: .4byte REG_BG1HOFS
 	thumb_func_end HBlankCB_Phase2_Shuffle
 
 	thumb_func_start Phase2Task_32
-Phase2Task_32: @ 0x08146444
+Phase2Task_32:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -816,7 +816,7 @@ _0814656C: .4byte Phase2Task_32
 	thumb_func_end Phase2_Shuffle_Func2
 
 	thumb_func_start VBlankCB_Phase2_Shuffle
-VBlankCB_Phase2_Shuffle: @ 0x08146570
+VBlankCB_Phase2_Shuffle:
 	push {lr}
 	bl VBlankCB_BattleTransition
 	ldr r0, _08146598
@@ -864,8 +864,8 @@ HBlankCB_Phase2_Swirl: @ 0x081465A8
 	bx lr
 	.align 2, 0
 _081465C8: .4byte gScanlineEffectRegBuffers
-_081465CC: .4byte 0x04000006
-_081465D0: .4byte 0x04000016
+_081465CC: .4byte REG_VCOUNT
+_081465D0: .4byte REG_BG1VOFS
 	thumb_func_end HBlankCB_Phase2_Swirl
 
 	thumb_func_start Phase2Task_33
@@ -929,7 +929,7 @@ _08146640: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Aqua
 
 	thumb_func_start Phase2Task_BigPokeball
-Phase2Task_BigPokeball: @ 0x08146644
+Phase2Task_BigPokeball:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1049,7 +1049,7 @@ _08146720: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Blur
 
 	thumb_func_start Phase2Task_Clockwise_BlackFade
-Phase2Task_Clockwise_BlackFade: @ 0x08146724
+Phase2Task_Clockwise_BlackFade:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1172,7 +1172,7 @@ _0814681C: .4byte gBattleTransitionData_0859A960
 	thumb_func_end Phase2_Aqua_Func1
 
 	thumb_func_start Phase2_Magma_Func1
-Phase2_Magma_Func1: @ 0x08146820
+Phase2_Magma_Func1:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1211,7 +1211,7 @@ _08146870: .4byte gBattleTransitionData_0859A960
 	thumb_func_end Phase2_Magma_Func1
 
 	thumb_func_start Phase2_Regi_Func1
-Phase2_Regi_Func1: @ 0x08146874
+Phase2_Regi_Func1:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1286,7 +1286,7 @@ _08146910: .4byte gBattleTransitionData_085A8984
 	thumb_func_end Phase2_BigPokeball_Func1
 
 	thumb_func_start Phase2_BigPokeball_Func2
-Phase2_BigPokeball_Func2: @ 0x08146914
+Phase2_BigPokeball_Func2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2176,7 +2176,7 @@ _08146FE8: .4byte sTransitionData
 _08146FEC: .4byte 0x040000D4
 _08146FF0: .4byte gScanlineEffectRegBuffers
 _08146FF4: .4byte 0x800000A0
-_08146FF8: .4byte 0x04000048
+_08146FF8: .4byte REG_WININ
 	thumb_func_end Transition_BigPokeball_Vblank
 
 	thumb_func_start VBlankCB0_Phase2_BigPokeball
@@ -2196,12 +2196,12 @@ VBlankCB0_Phase2_BigPokeball: @ 0x08146FFC
 	.align 2, 0
 _08147018: .4byte 0x040000B0
 _0814701C: .4byte gScanlineEffectRegBuffers + 0x780
-_08147020: .4byte 0x04000010
+_08147020: .4byte REG_BG0HOFS
 _08147024: .4byte 0xA2400001
 	thumb_func_end VBlankCB0_Phase2_BigPokeball
 
 	thumb_func_start VBlankCB1_Phase2_BigPokeball
-VBlankCB1_Phase2_BigPokeball: @ 0x08147028
+VBlankCB1_Phase2_BigPokeball:
 	push {lr}
 	bl Transition_BigPokeball_Vblank
 	ldr r1, _08147044
@@ -2217,12 +2217,12 @@ VBlankCB1_Phase2_BigPokeball: @ 0x08147028
 	.align 2, 0
 _08147044: .4byte 0x040000B0
 _08147048: .4byte gScanlineEffectRegBuffers + 0x780
-_0814704C: .4byte 0x04000040
+_0814704C: .4byte REG_WIN0H
 _08147050: .4byte 0xA2400001
 	thumb_func_end VBlankCB1_Phase2_BigPokeball
 
 	thumb_func_start Phase2Task_GridSquares
-Phase2Task_GridSquares: @ 0x08147054
+Phase2Task_GridSquares:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2283,7 +2283,7 @@ Phase2_PokeballsTrail_Func1: @ 0x0814708C
 	bx r1
 	.align 2, 0
 _081470CC: .4byte gBattleTransitionPokeballTrailTiles
-_081470D0: .4byte 0x05000200
+_081470D0: .4byte PLTT + 0x200
 _081470D4: .4byte gBattleTransitionData_085A8984
 	thumb_func_end Phase2_PokeballsTrail_Func1
 
@@ -2357,7 +2357,7 @@ _08147160: .4byte gFieldEffectArguments
 	thumb_func_end Phase2_PokeballsTrail_Func2
 
 	thumb_func_start Phase2_PokeballsTrail_Func3
-Phase2_PokeballsTrail_Func3: @ 0x08147164
+Phase2_PokeballsTrail_Func3:
 	push {lr}
 	movs r0, #0x2d
 	bl FieldEffectActiveListContains
@@ -2379,7 +2379,7 @@ _0814718C: .4byte Phase2Task_GridSquares
 	thumb_func_end Phase2_PokeballsTrail_Func3
 
 	thumb_func_start FldEff_Pokeball
-FldEff_Pokeball: @ 0x08147190
+FldEff_Pokeball:
 	push {r4, r5, lr}
 	ldr r0, _081471EC
 	ldr r5, _081471F0
@@ -2529,7 +2529,7 @@ _081472B2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081472BC: .4byte 0x04000008
+_081472BC: .4byte REG_BG0CNT
 _081472C0: .4byte 0x0000F001
 	thumb_func_end SpriteCB_FldEffPokeballTrail
 
@@ -2613,7 +2613,7 @@ _08147360: .4byte VBlankCB_Phase2_Clockwise_BlackFade
 	thumb_func_end Phase2_Clockwise_BlackFade_Func1
 
 	thumb_func_start Phase2_Clockwise_BlackFade_Func2
-Phase2_Clockwise_BlackFade_Func2: @ 0x08147364
+Phase2_Clockwise_BlackFade_Func2:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -2886,7 +2886,7 @@ _0814756C: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Clockwise_BlackFade_Func4
 
 	thumb_func_start Phase2_Clockwise_BlackFade_Func5
-Phase2_Clockwise_BlackFade_Func5: @ 0x08147570
+Phase2_Clockwise_BlackFade_Func5:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3019,7 +3019,7 @@ _0814766C: .4byte sTransitionData
 	thumb_func_end Phase2_Clockwise_BlackFade_Func5
 
 	thumb_func_start Phase2_Clockwise_BlackFade_Func6
-Phase2_Clockwise_BlackFade_Func6: @ 0x08147670
+Phase2_Clockwise_BlackFade_Func6:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -3098,7 +3098,7 @@ _08147704: .4byte gScanlineEffectRegBuffers
 	thumb_func_end Phase2_Clockwise_BlackFade_Func6
 
 	thumb_func_start Phase2_Clockwise_BlackFade_Func7
-Phase2_Clockwise_BlackFade_Func7: @ 0x08147708
+Phase2_Clockwise_BlackFade_Func7:
 	push {lr}
 	ldr r1, _08147738
 	ldrh r2, [r1, #0xa]
@@ -3127,7 +3127,7 @@ _08147744: .4byte Phase2Task_Groudon
 	thumb_func_end Phase2_Clockwise_BlackFade_Func7
 
 	thumb_func_start VBlankCB_Phase2_Clockwise_BlackFade
-VBlankCB_Phase2_Clockwise_BlackFade: @ 0x08147748
+VBlankCB_Phase2_Clockwise_BlackFade:
 	push {r4, lr}
 	ldr r4, _081477B4
 	ldrh r1, [r4, #0xa]
@@ -3189,7 +3189,7 @@ _081477C0: .4byte sTransitionData
 _081477C4: .4byte 0x040000D4
 _081477C8: .4byte gScanlineEffectRegBuffers
 _081477CC: .4byte 0x800000A0
-_081477D0: .4byte 0x04000048
+_081477D0: .4byte REG_WININ
 _081477D4: .4byte 0xA2400001
 	thumb_func_end VBlankCB_Phase2_Clockwise_BlackFade
 
@@ -3224,7 +3224,7 @@ _0814780C: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Kyogre
 
 	thumb_func_start Phase2_Ripple_Func1
-Phase2_Ripple_Func1: @ 0x08147810
+Phase2_Ripple_Func1:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl InitTransitionData
@@ -3264,7 +3264,7 @@ _08147864: .4byte HBlankCB_Phase2_Ripple
 	thumb_func_end Phase2_Ripple_Func1
 
 	thumb_func_start Phase2_Ripple_Func2
-Phase2_Ripple_Func2: @ 0x08147868
+Phase2_Ripple_Func2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3376,7 +3376,7 @@ _08147944: .4byte Phase2Task_Kyogre
 	thumb_func_end Phase2_Ripple_Func2
 
 	thumb_func_start VBlankCB_Phase2_Ripple
-VBlankCB_Phase2_Ripple: @ 0x08147948
+VBlankCB_Phase2_Ripple:
 	push {lr}
 	bl VBlankCB_BattleTransition
 	ldr r0, _08147970
@@ -3405,7 +3405,7 @@ _0814797C: .4byte 0x800000A0
 	thumb_func_end VBlankCB_Phase2_Ripple
 
 	thumb_func_start HBlankCB_Phase2_Ripple
-HBlankCB_Phase2_Ripple: @ 0x08147980
+HBlankCB_Phase2_Ripple:
 	ldr r1, _081479A0
 	ldr r0, _081479A4
 	ldrh r0, [r0]
@@ -3424,8 +3424,8 @@ HBlankCB_Phase2_Ripple: @ 0x08147980
 	bx lr
 	.align 2, 0
 _081479A0: .4byte gScanlineEffectRegBuffers
-_081479A4: .4byte 0x04000006
-_081479A8: .4byte 0x04000016
+_081479A4: .4byte REG_VCOUNT
+_081479A8: .4byte REG_BG1VOFS
 	thumb_func_end HBlankCB_Phase2_Ripple
 
 	thumb_func_start Phase2Task_MugShotTransition
@@ -3672,9 +3672,9 @@ _08147B84: .4byte sTransitionData
 _08147B88: .4byte 0x040000D4
 _08147B8C: .4byte gScanlineEffectRegBuffers
 _08147B90: .4byte 0x800000A0
-_08147B94: .4byte 0x04000048
+_08147B94: .4byte REG_WININ
 _08147B98: .4byte gScanlineEffectRegBuffers + 0x780
-_08147B9C: .4byte 0x04000040
+_08147B9C: .4byte REG_WIN0H
 _08147BA0: .4byte 0xA2400001
 	thumb_func_end VBlankCB_Phase2_Wave
 
@@ -4252,7 +4252,7 @@ _08147FFC: .4byte VBlankCB1_Phase2_Mugshots
 	thumb_func_end Phase2_Mugshot_Func6
 
 	thumb_func_start Phase2_Mugshot_Func7
-Phase2_Mugshot_Func7: @ 0x08148000
+Phase2_Mugshot_Func7:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r2, _081480C0
@@ -4391,7 +4391,7 @@ _081480FC: .4byte 0x00007FFF
 	thumb_func_end Phase2_Mugshot_Func8
 
 	thumb_func_start Phase2_Mugshot_Func9
-Phase2_Mugshot_Func9: @ 0x08148100
+Phase2_Mugshot_Func9:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08148144
@@ -4521,14 +4521,14 @@ _08148200: .4byte sTransitionData
 _08148204: .4byte 0x040000D4
 _08148208: .4byte gScanlineEffectRegBuffers
 _0814820C: .4byte 0x800000A0
-_08148210: .4byte 0x04000012
+_08148210: .4byte REG_BG0VOFS
 _08148214: .4byte gScanlineEffectRegBuffers + 0x780
-_08148218: .4byte 0x04000040
+_08148218: .4byte REG_WIN0H
 _0814821C: .4byte 0xA2400001
 	thumb_func_end VBlankCB0_Phase2_Mugshots
 
 	thumb_func_start VBlankCB1_Phase2_Mugshots
-VBlankCB1_Phase2_Mugshots: @ 0x08148220
+VBlankCB1_Phase2_Mugshots:
 	push {r4, lr}
 	ldr r4, _08148274
 	ldrh r1, [r4, #0xa]
@@ -4579,9 +4579,9 @@ _08148280: .4byte sTransitionData
 _08148284: .4byte 0x040000D4
 _08148288: .4byte gScanlineEffectRegBuffers
 _0814828C: .4byte 0x800000A0
-_08148290: .4byte 0x04000050
+_08148290: .4byte REG_BLDCNT
 _08148294: .4byte gScanlineEffectRegBuffers + 0x780
-_08148298: .4byte 0x04000054
+_08148298: .4byte REG_BLDY
 _0814829C: .4byte 0xA2400001
 	thumb_func_end VBlankCB1_Phase2_Mugshots
 
@@ -4598,8 +4598,8 @@ HBlankCB_Phase2_Mugshots: @ 0x081482A0
 	ldrh r0, [r0, #0x18]
 	b _081482C8
 	.align 2, 0
-_081482B4: .4byte 0x04000006
-_081482B8: .4byte 0x04000010
+_081482B4: .4byte REG_VCOUNT
+_081482B8: .4byte REG_BG0HOFS
 _081482BC: .4byte sTransitionData
 _081482C0:
 	ldr r1, _081482D0
@@ -4611,7 +4611,7 @@ _081482C8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081482D0: .4byte 0x04000010
+_081482D0: .4byte REG_BG0HOFS
 _081482D4: .4byte sTransitionData
 	thumb_func_end HBlankCB_Phase2_Mugshots
 
@@ -4783,7 +4783,7 @@ _0814843C: .4byte 0xFFFFFE00
 	thumb_func_end Mugshots_CreateOpponentPlayerSprites
 
 	thumb_func_start SpriteCB_MugshotTrainerPic
-SpriteCB_MugshotTrainerPic: @ 0x08148440
+SpriteCB_MugshotTrainerPic:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _08148464
@@ -4806,7 +4806,7 @@ _08148464: .4byte sMugshotTrainerPicFuncs
 	thumb_func_end SpriteCB_MugshotTrainerPic
 
 	thumb_func_start MugshotTrainerPic_Pause
-MugshotTrainerPic_Pause: @ 0x08148468
+MugshotTrainerPic_Pause:
 	movs r0, #0
 	bx lr
 	thumb_func_end MugshotTrainerPic_Pause
@@ -4911,7 +4911,7 @@ _08148512:
 	thumb_func_end MugshotTrainerPic_SlideSlow
 
 	thumb_func_start MugshotTrainerPic_SlideOffscreen
-MugshotTrainerPic_SlideOffscreen: @ 0x08148518
+MugshotTrainerPic_SlideOffscreen:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x32]
@@ -4938,7 +4938,7 @@ _0814853C:
 	thumb_func_end MugshotTrainerPic_SlideOffscreen
 
 	thumb_func_start SetTrainerPicSlideDirection
-SetTrainerPicSlideDirection: @ 0x08148544
+SetTrainerPicSlideDirection:
 	ldr r3, _08148558
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -4970,7 +4970,7 @@ _08148574: .4byte gSprites
 	thumb_func_end IncrementTrainerPicState
 
 	thumb_func_start IsTrainerPicSlideDone
-IsTrainerPicSlideDone: @ 0x08148578
+IsTrainerPicSlideDone:
 	ldr r2, _0814858C
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -4986,7 +4986,7 @@ _0814858C: .4byte gSprites
 	thumb_func_end IsTrainerPicSlideDone
 
 	thumb_func_start Phase2Task_Rayquaza
-Phase2Task_Rayquaza: @ 0x08148590
+Phase2Task_Rayquaza:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5080,7 +5080,7 @@ _0814864C: .4byte HBlankCB_Phase2_Slice
 	thumb_func_end Phase2_Slice_Func1
 
 	thumb_func_start Phase2_Slice_Func2
-Phase2_Slice_Func2: @ 0x08148650
+Phase2_Slice_Func2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5271,13 +5271,13 @@ _081487A6:
 _081487BC: .4byte 0x040000B0
 _081487C0: .4byte 0x0000C5FF
 _081487C4: .4byte 0x00007FFF
-_081487C8: .4byte 0x04000048
+_081487C8: .4byte REG_WININ
 _081487CC: .4byte sTransitionData
 _081487D0: .4byte 0x040000D4
 _081487D4: .4byte gScanlineEffectRegBuffers
 _081487D8: .4byte 0x80000140
 _081487DC: .4byte gScanlineEffectRegBuffers + 0x8C0
-_081487E0: .4byte 0x04000040
+_081487E0: .4byte REG_WIN0H
 _081487E4: .4byte 0xA2400001
 	thumb_func_end VBlankCB_Phase2_Slice
 
@@ -5306,13 +5306,13 @@ _0814880E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08148814: .4byte 0x04000006
+_08148814: .4byte REG_VCOUNT
 _08148818: .4byte gScanlineEffectRegBuffers
-_0814881C: .4byte 0x04000014
+_0814881C: .4byte REG_BG1HOFS
 	thumb_func_end HBlankCB_Phase2_Slice
 
 	thumb_func_start Phase2Task_RectangularSpiral
-Phase2Task_RectangularSpiral: @ 0x08148820
+Phase2Task_RectangularSpiral:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -5342,7 +5342,7 @@ _08148854: .4byte 0x03005B60
 	thumb_func_end Phase2Task_RectangularSpiral
 
 	thumb_func_start Phase2_ShredSplit_Func1
-Phase2_ShredSplit_Func1: @ 0x08148858
+Phase2_ShredSplit_Func1:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5441,7 +5441,7 @@ _08148920: .4byte HBlankCB_Phase2_Slice
 	thumb_func_end Phase2_ShredSplit_Func1
 
 	thumb_func_start Phase2_ShredSplit_Func2
-Phase2_ShredSplit_Func2: @ 0x08148924
+Phase2_ShredSplit_Func2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6331,7 +6331,7 @@ Phase2_RectangularSpiral_Func1: @ 0x08148F4C
 _08148FF0: .4byte gBattleTransitionData_0859A780
 _08148FF4: .4byte 0x01000400
 _08148FF8: .4byte gBattleTransitionData_085A8984
-_08148FFC: .4byte 0x03001210
+_08148FFC: .4byte sBattleTransitionWork4
 _08149000: .4byte 0x0000FFFF
 _08149004: .4byte 0x0000FFFD
 _08149008: .4byte 0x00000133
@@ -6430,7 +6430,7 @@ _081490A8:
 	bx r1
 	.align 2, 0
 _081490B8: .4byte gBattleTransitionData_085A87E8
-_081490BC: .4byte 0x03001210
+_081490BC: .4byte sBattleTransitionWork4
 _081490C0: .4byte 0x0000027D
 _081490C4: .4byte 0x0000F002
 	thumb_func_end Phase2_RectangularSpiral_Func2
@@ -6466,7 +6466,7 @@ _08149104: .4byte 0x00007FFF
 	thumb_func_end Phase2_RectangularSpiral_Func3
 
 	thumb_func_start UpdateRectangularSpiralLine
-UpdateRectangularSpiralLine: @ 0x08149108
+UpdateRectangularSpiralLine:
 	push {r4, lr}
 	adds r2, r1, #0
 	ldrb r1, [r2]
@@ -6501,7 +6501,7 @@ UpdateRectangularSpiralLine: @ 0x08149108
 	beq _0814915A
 	b _08149172
 	.align 2, 0
-_0814914C: .4byte 0x03001208
+_0814914C: .4byte sBattleTransitionWork1
 _08149150:
 	cmp r0, #3
 	beq _08149166
@@ -6606,7 +6606,7 @@ _081491F8:
 	thumb_func_end UpdateRectangularSpiralLine
 
 	thumb_func_start Phase2Task_Ripple
-Phase2Task_Ripple: @ 0x08149200
+Phase2Task_Ripple:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -6636,7 +6636,7 @@ _08149234: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Ripple
 
 	thumb_func_start Phase2_Groudon_Func3
-Phase2_Groudon_Func3: @ 0x08149238
+Phase2_Groudon_Func3:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -6673,7 +6673,7 @@ _08149284: .4byte gBattleTransitionGroudon_Tilemap
 	thumb_func_end Phase2_Groudon_Func3
 
 	thumb_func_start Phase2_Groudon_Func4
-Phase2_Groudon_Func4: @ 0x08149288
+Phase2_Groudon_Func4:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xa
@@ -6797,7 +6797,7 @@ _08149370: .4byte 0x03005B60
 	thumb_func_end Phase2Task_Shards
 
 	thumb_func_start Phase2_Rayquaza_Func3
-Phase2_Rayquaza_Func3: @ 0x08149374
+Phase2_Rayquaza_Func3:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -6869,7 +6869,7 @@ _08149414: .4byte VBlankCB_Phase2_Rayquaza
 	thumb_func_end Phase2_Rayquaza_Func3
 
 	thumb_func_start Phase2_Rayquaza_Func4
-Phase2_Rayquaza_Func4: @ 0x08149418
+Phase2_Rayquaza_Func4:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6894,7 +6894,7 @@ _08149444: .4byte gBattleTransitionData_085A6690
 	thumb_func_end Phase2_Rayquaza_Func4
 
 	thumb_func_start Phase2_Rayquaza_Func5
-Phase2_Rayquaza_Func5: @ 0x08149448
+Phase2_Rayquaza_Func5:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0xa]
@@ -6940,7 +6940,7 @@ _08149494: .4byte gBattleTransitionData_0859EF50
 	thumb_func_end Phase2_Rayquaza_Func5
 
 	thumb_func_start Phase2_Rayquaza_Func6
-Phase2_Rayquaza_Func6: @ 0x08149498
+Phase2_Rayquaza_Func6:
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
@@ -7145,12 +7145,12 @@ _08149614:
 	.align 2, 0
 _08149628: .4byte gScanlineEffectRegBuffers
 _0814962C: .4byte 0x040000B0
-_08149630: .4byte 0x04000012
+_08149630: .4byte REG_BG0VOFS
 _08149634: .4byte 0xA2400001
 	thumb_func_end VBlankCB_Phase2_Rayquaza
 
 	thumb_func_start Phase2Task_ShredSplit
-Phase2Task_ShredSplit: @ 0x08149638
+Phase2Task_ShredSplit:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -7180,7 +7180,7 @@ _0814966C: .4byte 0x03005B60
 	thumb_func_end Phase2Task_ShredSplit
 
 	thumb_func_start Phase2_WhiteFade_Func1
-Phase2_WhiteFade_Func1: @ 0x08149670
+Phase2_WhiteFade_Func1:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl InitTransitionData
@@ -7326,7 +7326,7 @@ _08149794: .4byte 0x00007FFF
 	thumb_func_end Phase2_WhiteFade_Func3
 
 	thumb_func_start Phase2_WhiteFade_Func4
-Phase2_WhiteFade_Func4: @ 0x08149798
+Phase2_WhiteFade_Func4:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, _081497EC
@@ -7374,7 +7374,7 @@ _081497FC: .4byte VBlankCB1_Phase2_WhiteFade
 	thumb_func_end Phase2_WhiteFade_Func4
 
 	thumb_func_start Phase2_WhiteFade_Func5
-Phase2_WhiteFade_Func5: @ 0x08149800
+Phase2_WhiteFade_Func5:
 	push {lr}
 	ldr r0, _0814982C
 	ldr r1, [r0]
@@ -7401,7 +7401,7 @@ _08149830: .4byte Phase2Task_ShredSplit
 	thumb_func_end Phase2_WhiteFade_Func5
 
 	thumb_func_start VBlankCB0_Phase2_WhiteFade
-VBlankCB0_Phase2_WhiteFade: @ 0x08149834
+VBlankCB0_Phase2_WhiteFade:
 	push {r4, lr}
 	ldr r4, _08149898
 	ldrh r1, [r4, #0xa]
@@ -7456,13 +7456,13 @@ _08149884:
 _08149898: .4byte 0x040000B0
 _0814989C: .4byte 0x0000C5FF
 _081498A0: .4byte 0x00007FFF
-_081498A4: .4byte 0x04000050
+_081498A4: .4byte REG_BLDCNT
 _081498A8: .4byte sTransitionData
 _081498AC: .4byte 0x040000D4
 _081498B0: .4byte gScanlineEffectRegBuffers
 _081498B4: .4byte 0x80000140
 _081498B8: .4byte gScanlineEffectRegBuffers + 0x8C0
-_081498BC: .4byte 0x04000040
+_081498BC: .4byte REG_WIN0H
 _081498C0: .4byte 0xA2400001
 	thumb_func_end VBlankCB0_Phase2_WhiteFade
 
@@ -7493,12 +7493,12 @@ VBlankCB1_Phase2_WhiteFade: @ 0x081498C4
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081498F8: .4byte 0x04000054
+_081498F8: .4byte REG_BLDY
 _081498FC: .4byte sTransitionData
 	thumb_func_end VBlankCB1_Phase2_WhiteFade
 
 	thumb_func_start HBlankCB_Phase2_WhiteFade
-HBlankCB_Phase2_WhiteFade: @ 0x08149900
+HBlankCB_Phase2_WhiteFade:
 	ldr r2, _08149918
 	ldr r1, _0814991C
 	ldr r0, _08149920
@@ -7512,13 +7512,13 @@ HBlankCB_Phase2_WhiteFade: @ 0x08149900
 	strh r0, [r2]
 	bx lr
 	.align 2, 0
-_08149918: .4byte 0x04000054
+_08149918: .4byte REG_BLDY
 _0814991C: .4byte gScanlineEffectRegBuffers
-_08149920: .4byte 0x04000006
+_08149920: .4byte REG_VCOUNT
 	thumb_func_end HBlankCB_Phase2_WhiteFade
 
 	thumb_func_start SpriteCB_WhiteBarFade
-SpriteCB_WhiteBarFade: @ 0x08149924
+SpriteCB_WhiteBarFade:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	ldrh r1, [r3, #0x38]
@@ -8183,7 +8183,7 @@ _08149E20: .4byte sTransitionData
 _08149E24: .4byte 0x040000D4
 _08149E28: .4byte gScanlineEffectRegBuffers
 _08149E2C: .4byte 0x800000A0
-_08149E30: .4byte 0x04000048
+_08149E30: .4byte REG_WININ
 _08149E34: .4byte 0xA2400001
 	thumb_func_end VBlankCB_Phase2_Shards
 
@@ -8450,7 +8450,7 @@ GetBg0TilemapDst: @ 0x0814A000
 	str r1, [r0]
 	bx lr
 	.align 2, 0
-_0814A014: .4byte 0x04000008
+_0814A014: .4byte REG_BG0CNT
 	thumb_func_end GetBg0TilemapDst
 
 	thumb_func_start GetBg0TilesDst
@@ -8475,7 +8475,7 @@ GetBg0TilesDst: @ 0x0814A018
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814A040: .4byte 0x04000008
+_0814A040: .4byte REG_BG0CNT
 	thumb_func_end GetBg0TilesDst
 
 	thumb_func_start FadeScreenBlack
@@ -9183,8 +9183,8 @@ Phase2_30_Func1: @ 0x0814A4EC
 _0814A574: .4byte 0x00007FFF
 _0814A578: .4byte sTransitionData
 _0814A57C: .4byte 0x00003F41
-_0814A580: .4byte 0x04000050
-_0814A584: .4byte 0x04000052
+_0814A580: .4byte REG_BLDCNT
+_0814A584: .4byte REG_BLDALPHA
 _0814A588: .4byte 0x01000400
 _0814A58C: .4byte sFrontierLogo_Tileset
 _0814A590: .4byte gBattleTransitionData_085A7690
@@ -9438,7 +9438,7 @@ _0814A774:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0814A778: .4byte 0x04000050
+_0814A778: .4byte REG_BLDCNT
 _0814A77C: .4byte sTransitionData
 _0814A780: .4byte 0x040000D4
 _0814A784: .4byte gScanlineEffectRegBuffers
@@ -9461,8 +9461,8 @@ HBlankCB_Phase2_30: @ 0x0814A78C
 	bx lr
 	.align 2, 0
 _0814A7A4: .4byte gScanlineEffectRegBuffers
-_0814A7A8: .4byte 0x04000006
-_0814A7AC: .4byte 0x04000012
+_0814A7A8: .4byte REG_VCOUNT
+_0814A7AC: .4byte REG_BG0VOFS
 	thumb_func_end HBlankCB_Phase2_30
 
 	thumb_func_start Phase2Task_WhiteFade

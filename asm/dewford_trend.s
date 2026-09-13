@@ -416,7 +416,7 @@ _0812280C: .4byte 0x00002E88
 	thumb_func_end TrySetTrendyPhrase
 
 	thumb_func_start SortTrends
-SortTrends: @ 0x08122810
+SortTrends:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -484,7 +484,7 @@ _08122878:
 	thumb_func_end SortTrends
 
 	thumb_func_start ReceiveEasyChatPairsData
-ReceiveEasyChatPairsData: @ 0x08122888
+ReceiveEasyChatPairsData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

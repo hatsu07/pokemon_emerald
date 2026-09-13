@@ -92,7 +92,7 @@ _08137220: .4byte FldEff_UseFlash
 	thumb_func_end hm2_flash
 
 	thumb_func_start FldEff_UseFlash
-FldEff_UseFlash: @ 0x08137224
+FldEff_UseFlash:
 	push {lr}
 	movs r0, #0xcf
 	bl PlaySE
@@ -108,7 +108,7 @@ _08137240: .4byte EventScript_UseFlash
 	thumb_func_end FldEff_UseFlash
 
 	thumb_func_start CB2_ChangeMapMain
-CB2_ChangeMapMain: @ 0x08137244
+CB2_ChangeMapMain:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -131,7 +131,7 @@ VBC_ChangeMapVBlank: @ 0x0813725C
 	thumb_func_end VBC_ChangeMapVBlank
 
 	thumb_func_start c2_change_map
-c2_change_map: @ 0x08137270
+c2_change_map:
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #0
@@ -228,17 +228,17 @@ _08137342:
 _0813734C: .4byte 0x040000D4
 _08137350: .4byte 0x8100C000
 _08137354: .4byte 0x85000100
-_08137358: .4byte 0x05000002
+_08137358: .4byte PLTT + 0x2
 _0813735C: .4byte 0x810001FF
-_08137360: .4byte 0x04000208
-_08137364: .4byte 0x04000200
+_08137360: .4byte REG_IME
+_08137364: .4byte REG_IE
 _08137368: .4byte VBC_ChangeMapVBlank
 _0813736C: .4byte CB2_ChangeMapMain
-_08137370: .4byte 0x03002360
+_08137370: .4byte gMain
 	thumb_func_end c2_change_map
 
 	thumb_func_start TryDoMapTransition
-TryDoMapTransition: @ 0x08137374
+TryDoMapTransition:
 	push {r4, r5, r6, r7, lr}
 	bl GetLastUsedWarpMapType
 	lsls r0, r0, #0x18
@@ -332,7 +332,7 @@ _08137412:
 	thumb_func_end GetMapPairFadeToType
 
 	thumb_func_start GetMapPairFadeFromType
-GetMapPairFadeFromType: @ 0x08137418
+GetMapPairFadeFromType:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -375,7 +375,7 @@ _0813745A:
 	thumb_func_end GetMapPairFadeFromType
 
 	thumb_func_start DoExitCaveTransition
-DoExitCaveTransition: @ 0x08137460
+DoExitCaveTransition:
 	push {lr}
 	ldr r0, _08137470
 	movs r1, #0
@@ -387,7 +387,7 @@ _08137470: .4byte Task_ExitCaveTransition1 + 1
 	thumb_func_end DoExitCaveTransition
 
 	thumb_func_start Task_ExitCaveTransition1
-Task_ExitCaveTransition1: @ 0x08137474
+Task_ExitCaveTransition1:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	ldr r2, _08137488
@@ -404,7 +404,7 @@ _0813748C: .4byte Task_ExitCaveTransition2 + 1
 	thumb_func_end Task_ExitCaveTransition1
 
 	thumb_func_start Task_ExitCaveTransition2
-Task_ExitCaveTransition2: @ 0x08137490
+Task_ExitCaveTransition2:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -470,7 +470,7 @@ _08137530: .4byte Task_ExitCaveTransition3 + 1
 	thumb_func_end Task_ExitCaveTransition2
 
 	thumb_func_start Task_ExitCaveTransition3
-Task_ExitCaveTransition3: @ 0x08137534
+Task_ExitCaveTransition3:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -587,11 +587,11 @@ _08137610:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08137614: .4byte 0x03002360
+_08137614: .4byte gMain
 	thumb_func_end Task_ExitCaveTransition5
 
 	thumb_func_start DoEnterCaveTransition
-DoEnterCaveTransition: @ 0x08137618
+DoEnterCaveTransition:
 	push {lr}
 	ldr r0, _08137628
 	movs r1, #0
@@ -620,7 +620,7 @@ _08137644: .4byte Task_EnterCaveTransition2 + 1
 	thumb_func_end Task_EnterCaveTransition1
 
 	thumb_func_start Task_EnterCaveTransition2
-Task_EnterCaveTransition2: @ 0x08137648
+Task_EnterCaveTransition2:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -776,5 +776,5 @@ _08137796:
 	bx r0
 	.align 2, 0
 _0813779C: .4byte sCaveTransitionPalette_Black
-_081377A0: .4byte 0x03002360
+_081377A0: .4byte gMain
 	thumb_func_end Task_EnterCaveTransition4

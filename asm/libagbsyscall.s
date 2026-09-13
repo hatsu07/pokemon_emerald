@@ -88,7 +88,7 @@ SoftReset: @ 0x082959E4
 	svc #0
 	movs r0, r0
 	.align 2, 0
-_082959F4: .4byte 0x04000208
+_082959F4: .4byte REG_IME
 _082959F8: .4byte 0x03007F00
 	thumb_func_end SoftReset
 

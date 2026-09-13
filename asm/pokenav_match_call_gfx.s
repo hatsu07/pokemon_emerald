@@ -1326,7 +1326,7 @@ _081CB448: .4byte sMatchCallPokeball_Pal
 _081CB44C: .4byte gPlttBufferUnfaded + 0xA0
 _081CB450: .4byte gPaletteFade
 _081CB454: .4byte gPlttBufferFaded + 0xA0
-_081CB458: .4byte 0x04000008
+_081CB458: .4byte REG_BG0CNT
 	thumb_func_end Task_FlashPokeballIcons
 
 	thumb_func_start TryDrawRematchPokeballIcon
@@ -1951,7 +1951,7 @@ WaitForMatchCallMessageText: @ 0x081CB8E8
 	strb r1, [r0]
 	b _081CB918
 	.align 2, 0
-_081CB904: .4byte 0x03002360
+_081CB904: .4byte gMain
 _081CB908: .4byte 0x030030B4
 _081CB90C:
 	ldr r2, _081CB92C
@@ -2075,7 +2075,7 @@ _081CB9F4: .4byte 0x00001828
 _081CB9F8: .4byte 0xFFFF0000
 _081CB9FC: .4byte 0x0000FFFF
 _081CBA00: .4byte 0x00001824
-_081CBA04: .4byte 0x06010000
+_081CBA04: .4byte OBJ_VRAM0
 	thumb_func_end AllocMatchCallSprites
 
 	thumb_func_start FreeMatchCallSprites
@@ -2513,7 +2513,7 @@ HandleRegionMapInputZoomDisabled: @ 0x081CBD08
 	movs r0, #0
 	b _081CBD26
 	.align 2, 0
-_081CBD1C: .4byte 0x03002360
+_081CBD1C: .4byte gMain
 _081CBD20:
 	ldr r0, _081CBD2C
 	str r0, [r2, #0x10]
@@ -3839,7 +3839,7 @@ PokenavCallback_Init_ConditionGraph_Party: @ 0x081CC718
 	.align 2, 0
 _081CC748: .4byte 0x0000678C
 _081CC74C: .4byte 0x00006428
-_081CC750: .4byte 0x03002350
+_081CC750: .4byte gKeyRepeatStartDelay
 _081CC754: .4byte 0x00006304
 _081CC758: .4byte HandlePokenavConditionMenuInput
 _081CC75C:
@@ -3875,7 +3875,7 @@ PokenavCallback_Init_ConditionGraph_Search: @ 0x081CC764
 	.align 2, 0
 _081CC794: .4byte 0x0000678C
 _081CC798: .4byte 0x00006428
-_081CC79C: .4byte 0x03002350
+_081CC79C: .4byte gKeyRepeatStartDelay
 _081CC7A0: .4byte 0x00006304
 _081CC7A4: .4byte HandlePokenavConditionMenuInput
 _081CC7A8:
@@ -3945,7 +3945,7 @@ _081CC810:
 	movs r2, #2
 	b _081CC840
 	.align 2, 0
-_081CC824: .4byte 0x03002360
+_081CC824: .4byte gMain
 _081CC828: .4byte 0x00006304
 _081CC82C: .4byte GetConditionReturnCallback
 _081CC830:
@@ -4106,7 +4106,7 @@ _081CC950:
 	movs r0, #1
 	b _081CC986
 	.align 2, 0
-_081CC95C: .4byte 0x03002360
+_081CC95C: .4byte gMain
 _081CC960:
 	movs r0, #0x80
 	ands r0, r1
@@ -5985,7 +5985,7 @@ _081CD7D0: .4byte gConditionGraphData_Pal
 	b _081CD710
 	.align 2, 0
 _081CD808: .4byte 0x00000804
-_081CD80C: .4byte 0x05000200
+_081CD80C: .4byte PLTT + 0x200
 .LLoopedTask_OpenConditionGraphMenu_Case6:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18
@@ -7587,7 +7587,7 @@ _081CE4F0:
 _081CE520: .4byte gSprites
 _081CE524: .4byte MonPicGfxSpriteCallback
 _081CE528: .4byte 0x0000181C
-_081CE52C: .4byte 0x06010000
+_081CE52C: .4byte OBJ_VRAM0
 _081CE530:
 	adds r0, r6, #0
 	bl GetConditionMonPicGfx
@@ -7894,7 +7894,7 @@ HandleConditionSearchInput: @ 0x081CE764
 	movs r0, #1
 	b _081CE7DA
 	.align 2, 0
-_081CE778: .4byte 0x03002360
+_081CE778: .4byte gMain
 _081CE77C:
 	movs r0, #0x80
 	ands r0, r1
@@ -9245,7 +9245,7 @@ HandleRibbonsMonListInput: @ 0x081CF15C
 	movs r0, #1
 	b _081CF1D2
 	.align 2, 0
-_081CF170: .4byte 0x03002360
+_081CF170: .4byte gMain
 _081CF174:
 	movs r0, #0x80
 	ands r0, r1

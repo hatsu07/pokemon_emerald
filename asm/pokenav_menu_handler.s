@@ -303,7 +303,7 @@ _081C8BF8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081C8C28: .4byte 0x03002360
+_081C8C28: .4byte gMain
 _081C8C2C: .4byte sMenuItems
 _081C8C30: .4byte .LPokenav_HandleMainMenuInput_JumpTable
 .LPokenav_HandleMainMenuInput_JumpTable: @ jump table
@@ -423,7 +423,7 @@ _081C8CDC:
 	movs r0, #8
 	b _081C8D2C
 	.align 2, 0
-_081C8D10: .4byte 0x03002360
+_081C8D10: .4byte gMain
 _081C8D14: .4byte sMenuItems
 _081C8D18: .4byte 0x000186AB
 _081C8D1C:
@@ -478,7 +478,7 @@ _081C8D44:
 	movs r0, #0
 	b _081C8DA4
 	.align 2, 0
-_081C8D78: .4byte 0x03002360
+_081C8D78: .4byte gMain
 _081C8D7C: .4byte sMenuItems
 _081C8D80:
 	movs r0, #6
@@ -528,7 +528,7 @@ _081C8DC2:
 	movs r0, #0
 	b _081C8DE0
 	.align 2, 0
-_081C8DD4: .4byte 0x03002360
+_081C8DD4: .4byte gMain
 _081C8DD8:
 	bl GetMainMenuInputHandler
 	str r0, [r4, #0xc]
@@ -576,7 +576,7 @@ _081C8DFA:
 	beq _081C8E50
 	b _081C8E64
 	.align 2, 0
-_081C8E2C: .4byte 0x03002360
+_081C8E2C: .4byte gMain
 _081C8E30: .4byte sMenuItems
 _081C8E34:
 	cmp r0, #7
@@ -678,7 +678,7 @@ _081C8EB8:
 	movs r0, #8
 	b _081C8F3E
 	.align 2, 0
-_081C8EF4: .4byte 0x03002360
+_081C8EF4: .4byte gMain
 _081C8EF8: .4byte sMenuItems
 _081C8EFC: .4byte 0x000186A8
 _081C8F00:
@@ -822,7 +822,7 @@ UpdateMenuCursorPos: @ 0x081C8FC0
 	strh r0, [r4, #2]
 	b _081C9016
 	.align 2, 0
-_081C8FEC: .4byte 0x03002360
+_081C8FEC: .4byte gMain
 _081C8FF0: .4byte sLastCursorPositions
 _081C8FF4:
 	movs r0, #0x80

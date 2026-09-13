@@ -380,7 +380,7 @@ QueueAnimTiles_General_Water: @ 0x080A04BC
 	bx r0
 	.align 2, 0
 _080A04DC: .4byte gTilesetAnims_General_Water
-_080A04E0: .4byte 0x06003600
+_080A04E0: .4byte VRAM + 0x3600
 	thumb_func_end QueueAnimTiles_General_Water
 
 	thumb_func_start QueueAnimTiles_General_SandWaterEdge
@@ -1314,8 +1314,8 @@ QueueAnimTiles_Lavaridge_Steam: @ 0x080A0B9C
 	bx r0
 	.align 2, 0
 _080A0BD8: .4byte gTilesetAnims_Lavaridge_Steam
-_080A0BDC: .4byte 0x06006400
-_080A0BE0: .4byte 0x06006480
+_080A0BDC: .4byte VRAM + 0x6400
+_080A0BE0: .4byte VRAM + 0x6480
 	thumb_func_end QueueAnimTiles_Lavaridge_Steam
 
 	thumb_func_start QueueAnimTiles_Pacifidlog_LogBridges
@@ -1507,7 +1507,7 @@ QueueAnimTiles_Rustboro_Fountain: @ 0x080A0D38
 	bx r0
 	.align 2, 0
 _080A0D58: .4byte gTilesetAnims_Rustboro_Fountain
-_080A0D5C: .4byte 0x06007800
+_080A0D5C: .4byte VRAM + 0x7800
 	thumb_func_end QueueAnimTiles_Rustboro_Fountain
 
 	thumb_func_start QueueAnimTiles_Lavaridge_Lava
@@ -1528,7 +1528,7 @@ QueueAnimTiles_Lavaridge_Lava: @ 0x080A0D60
 	bx r0
 	.align 2, 0
 _080A0D80: .4byte gTilesetAnims_Lavaridge_Cave_Lava
-_080A0D84: .4byte 0x06005400
+_080A0D84: .4byte VRAM + 0x5400
 	thumb_func_end QueueAnimTiles_Lavaridge_Lava
 
 	thumb_func_start QueueAnimTiles_EverGrande_Flowers
@@ -1578,7 +1578,7 @@ QueueAnimTiles_Cave_Lava: @ 0x080A0DC0
 	bx r0
 	.align 2, 0
 _080A0DE0: .4byte gTilesetAnims_Lavaridge_Cave_Lava
-_080A0DE4: .4byte 0x06007400
+_080A0DE4: .4byte VRAM + 0x7400
 	thumb_func_end QueueAnimTiles_Cave_Lava
 
 	thumb_func_start QueueAnimTiles_Dewford_Flag
@@ -1599,7 +1599,7 @@ QueueAnimTiles_Dewford_Flag: @ 0x080A0DE8
 	bx r0
 	.align 2, 0
 _080A0E08: .4byte gTilesetAnims_Dewford_Flag
-_080A0E0C: .4byte 0x06005540
+_080A0E0C: .4byte VRAM + 0x5540
 	thumb_func_end QueueAnimTiles_Dewford_Flag
 
 	thumb_func_start QueueAnimTiles_BattleFrontierOutsideWest_Flag
@@ -1908,7 +1908,7 @@ QueueAnimTiles_MauvilleGym_ElectricGates: @ 0x080A1010
 	bx r0
 	.align 2, 0
 _080A1030: .4byte gTilesetAnims_MauvilleGym_ElectricGates
-_080A1034: .4byte 0x06005200
+_080A1034: .4byte VRAM + 0x5200
 	thumb_func_end QueueAnimTiles_MauvilleGym_ElectricGates
 
 	thumb_func_start QueueAnimTiles_BikeShop_BlinkingLights

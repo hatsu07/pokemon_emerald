@@ -59,7 +59,7 @@ _08035524: .4byte gBattleWindowTemplates
 	thumb_func_end BattleInitBgsAndWindows
 
 	thumb_func_start InitBattleBgsVideo
-InitBattleBgsVideo: @ 0x08035528
+InitBattleBgsVideo:
 	push {lr}
 	movs r0, #2
 	bl DisableInterrupts
@@ -85,7 +85,7 @@ _08035560: .4byte 0x0000B040
 	thumb_func_end InitBattleBgsVideo
 
 	thumb_func_start LoadBattleMenuWindowGfx
-LoadBattleMenuWindowGfx: @ 0x08035564
+LoadBattleMenuWindowGfx:
 	push {lr}
 	movs r0, #2
 	movs r1, #0x12
@@ -150,7 +150,7 @@ DrawMainBattleBackground: @ 0x080355C8
 _080355EC: .4byte gBattleTypeFlags
 _080355F0: .4byte 0x023F0902
 _080355F4: .4byte gBattleEnvironmentTiles_Building
-_080355F8: .4byte 0x06008000
+_080355F8: .4byte VRAM + 0x8000
 _080355FC: .4byte gBattleEnvironmentTilemap_Building
 _08035600: .4byte 0x0600D000
 _08035604: .4byte gBattleEnvironmentPalette_Frontier
@@ -170,7 +170,7 @@ _08035608:
 	b _080358A6
 	.align 2, 0
 _08035628: .4byte gBattleEnvironmentTiles_Cave
-_0803562C: .4byte 0x06008000
+_0803562C: .4byte VRAM + 0x8000
 _08035630: .4byte gBattleEnvironmentTilemap_Cave
 _08035634: .4byte 0x0600D000
 _08035638: .4byte gBattleEnvironmentPalette_Groudon
@@ -190,7 +190,7 @@ _0803563C:
 	b _080358A6
 	.align 2, 0
 _0803565C: .4byte gBattleEnvironmentTiles_Water
-_08035660: .4byte 0x06008000
+_08035660: .4byte VRAM + 0x8000
 _08035664: .4byte gBattleEnvironmentTilemap_Water
 _08035668: .4byte 0x0600D000
 _0803566C: .4byte gBattleEnvironmentPalette_Kyogre
@@ -210,7 +210,7 @@ _08035670:
 	b _080358A6
 	.align 2, 0
 _08035690: .4byte gBattleEnvironmentTiles_Rayquaza
-_08035694: .4byte 0x06008000
+_08035694: .4byte VRAM + 0x8000
 _08035698: .4byte gBattleBgData_08D7DCA8
 _0803569C: .4byte 0x0600D000
 _080356A0: .4byte gBattleEnvironmentPalette_Rayquaza
@@ -239,7 +239,7 @@ _080356A4:
 _080356D0: .4byte gTrainers
 _080356D4: .4byte gTrainerBattleOpponent_A
 _080356D8: .4byte gBattleEnvironmentTiles_Building
-_080356DC: .4byte 0x06008000
+_080356DC: .4byte VRAM + 0x8000
 _080356E0: .4byte gBattleEnvironmentTilemap_Building
 _080356E4: .4byte 0x0600D000
 _080356E8: .4byte gBattleEnvironmentPalette_BuildingLeader
@@ -256,7 +256,7 @@ _080356EC:
 	b _080358A6
 	.align 2, 0
 _08035704: .4byte gBattleEnvironmentTiles_Stadium
-_08035708: .4byte 0x06008000
+_08035708: .4byte VRAM + 0x8000
 _0803570C: .4byte gBattleEnvironmentTilemap_Stadium
 _08035710: .4byte 0x0600D000
 _08035714: .4byte gBattleEnvironmentPalette_StadiumWallace
@@ -314,7 +314,7 @@ _08035730: .4byte .LDrawMainBattleBackground_JumpTable
 	.align 2, 0
 _08035794: .4byte sBattleEnvironmentTable
 _08035798: .4byte gBattleEnvironment
-_0803579C: .4byte 0x06008000
+_0803579C: .4byte VRAM + 0x8000
 _080357A0: .4byte 0x0600D000
 .LDrawMainBattleBackground_Case1:
 	ldr r0, _080357B8
@@ -327,7 +327,7 @@ _080357A0: .4byte 0x0600D000
 	b _080358A6
 	.align 2, 0
 _080357B8: .4byte gBattleEnvironmentTiles_Building
-_080357BC: .4byte 0x06008000
+_080357BC: .4byte VRAM + 0x8000
 _080357C0: .4byte gBattleEnvironmentTilemap_Building
 _080357C4: .4byte 0x0600D000
 _080357C8: .4byte gBattleEnvironmentPalette_BuildingGym
@@ -342,7 +342,7 @@ _080357C8: .4byte gBattleEnvironmentPalette_BuildingGym
 	b _080358A6
 	.align 2, 0
 _080357E0: .4byte gBattleEnvironmentTiles_Stadium
-_080357E4: .4byte 0x06008000
+_080357E4: .4byte VRAM + 0x8000
 _080357E8: .4byte gBattleEnvironmentTilemap_Stadium
 _080357EC: .4byte 0x0600D000
 _080357F0: .4byte gBattleEnvironmentPalette_StadiumMagma
@@ -357,7 +357,7 @@ _080357F0: .4byte gBattleEnvironmentPalette_StadiumMagma
 	b _080358A6
 	.align 2, 0
 _08035808: .4byte gBattleEnvironmentTiles_Stadium
-_0803580C: .4byte 0x06008000
+_0803580C: .4byte VRAM + 0x8000
 _08035810: .4byte gBattleEnvironmentTilemap_Stadium
 _08035814: .4byte 0x0600D000
 _08035818: .4byte gBattleEnvironmentPalette_StadiumAqua
@@ -372,7 +372,7 @@ _08035818: .4byte gBattleEnvironmentPalette_StadiumAqua
 	b _080358A6
 	.align 2, 0
 _08035830: .4byte gBattleEnvironmentTiles_Stadium
-_08035834: .4byte 0x06008000
+_08035834: .4byte VRAM + 0x8000
 _08035838: .4byte gBattleEnvironmentTilemap_Stadium
 _0803583C: .4byte 0x0600D000
 _08035840: .4byte gBattleEnvironmentPalette_StadiumSidney
@@ -387,7 +387,7 @@ _08035840: .4byte gBattleEnvironmentPalette_StadiumSidney
 	b _080358A6
 	.align 2, 0
 _08035858: .4byte gBattleEnvironmentTiles_Stadium
-_0803585C: .4byte 0x06008000
+_0803585C: .4byte VRAM + 0x8000
 _08035860: .4byte gBattleEnvironmentTilemap_Stadium
 _08035864: .4byte 0x0600D000
 _08035868: .4byte gBattleEnvironmentPalette_StadiumPhoebe
@@ -402,7 +402,7 @@ _08035868: .4byte gBattleEnvironmentPalette_StadiumPhoebe
 	b _080358A6
 	.align 2, 0
 _08035880: .4byte gBattleEnvironmentTiles_Stadium
-_08035884: .4byte 0x06008000
+_08035884: .4byte VRAM + 0x8000
 _08035888: .4byte gBattleEnvironmentTilemap_Stadium
 _0803588C: .4byte 0x0600D000
 _08035890: .4byte gBattleEnvironmentPalette_StadiumGlacia
@@ -421,7 +421,7 @@ _080358A6:
 	b _080358DE
 	.align 2, 0
 _080358B0: .4byte gBattleEnvironmentTiles_Stadium
-_080358B4: .4byte 0x06008000
+_080358B4: .4byte VRAM + 0x8000
 _080358B8: .4byte gBattleEnvironmentTilemap_Stadium
 _080358BC: .4byte 0x0600D000
 _080358C0: .4byte gBattleEnvironmentPalette_StadiumDrake
@@ -442,7 +442,7 @@ _080358DE:
 	bx r0
 	.align 2, 0
 _080358E4: .4byte gBattleEnvironmentTiles_Building
-_080358E8: .4byte 0x06008000
+_080358E8: .4byte VRAM + 0x8000
 _080358EC: .4byte gBattleEnvironmentTilemap_Building
 _080358F0: .4byte 0x0600D000
 _080358F4: .4byte gBattleEnvironmentPalette_Frontier
@@ -477,7 +477,7 @@ _08035934: .4byte gBattleInterface_Textbox_Pal
 	thumb_func_end LoadBattleTextboxAndBackground
 
 	thumb_func_start DrawLinkBattleParticipantPokeballs
-DrawLinkBattleParticipantPokeballs: @ 0x08035938
+DrawLinkBattleParticipantPokeballs:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1357,9 +1357,9 @@ DrawBattleEntryBackground: @ 0x08035FB8
 	.align 2, 0
 _0803603C: .4byte gBattleTypeFlags
 _08036040: .4byte gBattleVSFrame_Gfx
-_08036044: .4byte 0x06004000
+_08036044: .4byte VRAM + 0x4000
 _08036048: .4byte gVsLettersGfx
-_0803604C: .4byte 0x06010000
+_0803604C: .4byte OBJ_VRAM0
 _08036050: .4byte gBattleVSFrame_Pal
 _08036054: .4byte 0x00005C04
 _08036058: .4byte gBattleVSFrame_Tilemap
@@ -1393,7 +1393,7 @@ _08036094: .4byte 0x023F0902
 _08036098: .4byte gPartnerTrainerId
 _0803609C: .4byte 0x00000C03
 _080360A0: .4byte gBattleEnvironmentAnimTiles_Building
-_080360A4: .4byte 0x06004000
+_080360A4: .4byte VRAM + 0x4000
 _080360A8: .4byte gBattleEnvironmentAnimTilemap_Building
 _080360AC:
 	movs r0, #1
@@ -1435,7 +1435,7 @@ _080360F0:
 	b _080361E2
 	.align 2, 0
 _08036108: .4byte gBattleEnvironmentAnimTiles_Cave
-_0803610C: .4byte 0x06004000
+_0803610C: .4byte VRAM + 0x4000
 _08036110: .4byte gBattleEnvironmentAnimTilemap_Cave
 _08036114:
 	movs r0, #0x80
@@ -1450,7 +1450,7 @@ _08036114:
 	b _080361E2
 	.align 2, 0
 _0803612C: .4byte gBattleEnvironmentAnimTiles_Underwater
-_08036130: .4byte 0x06004000
+_08036130: .4byte VRAM + 0x4000
 _08036134: .4byte gBattleEnvironmentAnimTilemap_Underwater
 _08036138:
 	movs r0, #0x80
@@ -1465,7 +1465,7 @@ _08036138:
 	b _080361E2
 	.align 2, 0
 _08036150: .4byte gBattleEnvironmentAnimTiles_Rayquaza
-_08036154: .4byte 0x06004000
+_08036154: .4byte VRAM + 0x4000
 _08036158: .4byte gBattleEnvironmentAnimTilemap_Rayquaza
 _0803615C:
 	movs r0, #8
@@ -1489,7 +1489,7 @@ _0803615C:
 _08036180: .4byte gTrainers
 _08036184: .4byte gTrainerBattleOpponent_A
 _08036188: .4byte gBattleEnvironmentAnimTiles_Building
-_0803618C: .4byte 0x06004000
+_0803618C: .4byte VRAM + 0x4000
 _08036190: .4byte gBattleEnvironmentAnimTilemap_Building
 _08036194:
 	cmp r0, #0x26
@@ -1501,7 +1501,7 @@ _08036194:
 	b _080361E2
 	.align 2, 0
 _080361A4: .4byte gBattleEnvironmentAnimTiles_Building
-_080361A8: .4byte 0x06004000
+_080361A8: .4byte VRAM + 0x4000
 _080361AC: .4byte gBattleEnvironmentAnimTilemap_Building
 _080361B0:
 	bl GetCurrentMapBattleScene
@@ -1534,7 +1534,7 @@ _080361E2:
 	.align 2, 0
 _080361EC: .4byte sBattleEnvironmentTable
 _080361F0: .4byte gBattleEnvironment
-_080361F4: .4byte 0x06004000
+_080361F4: .4byte VRAM + 0x4000
 _080361F8: .4byte 0x0600E000
 _080361FC:
 	ldr r0, _08036214
@@ -1549,13 +1549,13 @@ _0803620C:
 	bx r0
 	.align 2, 0
 _08036214: .4byte gBattleEnvironmentAnimTiles_Building
-_08036218: .4byte 0x06004000
+_08036218: .4byte VRAM + 0x4000
 _0803621C: .4byte gBattleEnvironmentAnimTilemap_Building
 _08036220: .4byte 0x0600E000
 	thumb_func_end DrawBattleEntryBackground
 
 	thumb_func_start LoadChosenBattleElement
-LoadChosenBattleElement: @ 0x08036224
+LoadChosenBattleElement:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -1718,7 +1718,7 @@ _08036376:
 	b _080365AC
 	.align 2, 0
 _08036380: .4byte gBattleEnvironmentTiles_Building
-_08036384: .4byte 0x06008000
+_08036384: .4byte VRAM + 0x8000
 _08036388:
 	ldr r0, _080363AC
 	ldr r1, [r0]

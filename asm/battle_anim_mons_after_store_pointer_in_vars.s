@@ -699,7 +699,7 @@ _080A7E08:
 	.align 2, 0
 _080A7E54: .4byte gMonBackPicTable
 _080A7E58: .4byte gMonSpritesGfxPtr
-_080A7E5C: .4byte 0x06010000
+_080A7E5C: .4byte OBJ_VRAM0
 _080A7E60: .4byte sSpriteTemplates_MoveEffectMons
 _080A7E64: .4byte gMonFrontPicCoords
 _080A7E68:
@@ -1600,7 +1600,7 @@ _080A8532:
 	.align 2, 0
 _080A8560: .4byte gPlttBufferUnfaded
 _080A8564: .4byte gPlttBufferFaded
-_080A8568: .4byte 0x04000008
+_080A8568: .4byte REG_BG0CNT
 _080A856C: .4byte gBattleAnimArgs
 _080A8570: .4byte AnimTask_AttackerPunchWithTrace_Step
 	thumb_func_end AnimTask_AttackerPunchWithTrace

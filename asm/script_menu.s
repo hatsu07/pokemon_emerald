@@ -420,7 +420,7 @@ _080E15C8:
 	strh r0, [r1]
 	b _080E15FC
 	.align 2, 0
-_080E15F0: .4byte 0x03002360
+_080E15F0: .4byte gMain
 _080E15F4: .4byte gSpecialVar_Result
 _080E15F8:
 	ldr r0, _080E1614
@@ -1255,7 +1255,7 @@ _080E1C7C:
 	bl ShowScrollableMultichoice
 	b _080E1D54
 	.align 2, 0
-_080E1C94: .4byte 0x03001124
+_080E1C94: .4byte sScriptMenuWork1
 _080E1C98: .4byte gSpecialVar_0x8004
 _080E1C9C: .4byte 0x00000113
 _080E1CA0: .4byte 0x000008B3
@@ -1349,7 +1349,7 @@ _080E1D54:
 	bx r0
 	.align 2, 0
 _080E1D64: .4byte sLilycoveSSTidalDestinations
-_080E1D68: .4byte 0x03001124
+_080E1D68: .4byte sScriptMenuWork1
 	thumb_func_end CreateLilycoveSSTidalMultichoice
 
 	thumb_func_start GetLilycoveSSTidalSelection
@@ -1369,7 +1369,7 @@ _080E1D80:
 	bx r0
 	.align 2, 0
 _080E1D84: .4byte gSpecialVar_Result
-_080E1D88: .4byte 0x03001124
+_080E1D88: .4byte sScriptMenuWork1
 	thumb_func_end GetLilycoveSSTidalSelection
 
 	thumb_func_start Task_PokemonPicWindow

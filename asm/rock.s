@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimFallingRock
-AnimFallingRock: @ 0x08111240
+AnimFallingRock:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _081112AC
@@ -96,7 +96,7 @@ _08111300: .4byte TranslateSpriteInEllipseOverDuration
 	thumb_func_end AnimFallingRock_Step
 
 	thumb_func_start AnimRockFragment
-AnimRockFragment: @ 0x08111304
+AnimRockFragment:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _0811132C
@@ -159,7 +159,7 @@ _08111384: .4byte DestroySpriteAndMatrix
 	thumb_func_end AnimRockFragment
 
 	thumb_func_start AnimParticleInVortex
-AnimParticleInVortex: @ 0x08111388
+AnimParticleInVortex:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _081113A0
@@ -336,7 +336,7 @@ _081114FC: .4byte AnimTask_LoadSandstormBackground_Step
 	thumb_func_end AnimTask_LoadSandstormBackground
 
 	thumb_func_start AnimTask_LoadSandstormBackground_Step
-AnimTask_LoadSandstormBackground_Step: @ 0x08111500
+AnimTask_LoadSandstormBackground_Step:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -651,7 +651,7 @@ _0811177C: .4byte DestroyAnimSprite
 	thumb_func_end AnimDirtParticleAcrossScreen
 
 	thumb_func_start AnimRaiseSprite
-AnimRaiseSprite: @ 0x08111780
+AnimRaiseSprite:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, _081117B8

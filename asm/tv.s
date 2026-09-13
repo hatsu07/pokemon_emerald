@@ -8699,9 +8699,9 @@ _080F0E74:
 	mov sb, r6
 	b _080F0F4C
 	.align 2, 0
-_080F0EB0: .4byte 0x03001174
+_080F0EB0: .4byte sTvWork1
 _080F0EB4: .4byte sRecordMixingPartnersWithoutShowsToShare
-_080F0EB8: .4byte 0x03001176
+_080F0EB8: .4byte sTvWork3
 _080F0EBC:
 	movs r5, #0
 	mov r3, sl
@@ -8783,9 +8783,9 @@ _080F0F4C:
 	blo _080F0E6C
 	b _080F0E60
 	.align 2, 0
-_080F0F5C: .4byte 0x03001174
+_080F0F5C: .4byte sTvWork1
 _080F0F60: .4byte 0x03005E20
-_080F0F64: .4byte 0x03001176
+_080F0F64: .4byte sTvWork3
 _080F0F68:
 	add sp, #0x20
 	pop {r3, r4, r5}
@@ -8828,7 +8828,7 @@ TryMixTVShow: @ 0x080F0F78
 	beq _080F0FBE
 	b _080F1036
 	.align 2, 0
-_080F0FB4: .4byte 0x03001176
+_080F0FB4: .4byte sTvWork3
 _080F0FB8:
 	cmp r1, #4
 	beq _080F1010
@@ -8912,7 +8912,7 @@ _080F1050:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080F1058: .4byte 0x03001176
+_080F1058: .4byte sTvWork3
 	thumb_func_end TryMixTVShow
 
 	thumb_func_start TryMixNormalTVShow
@@ -9944,7 +9944,7 @@ _080F186C:
 	str r1, [sp, #0x20]
 	b _080F1904
 	.align 2, 0
-_080F1878: .4byte 0x03001175
+_080F1878: .4byte sTvWork2
 _080F187C:
 	lsls r4, r7, #2
 	mov r1, sp
@@ -10032,8 +10032,8 @@ _080F1904:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F1928: .4byte 0x03001176
-_080F192C: .4byte 0x03001175
+_080F1928: .4byte sTvWork3
+_080F192C: .4byte sTvWork2
 _080F1930: .4byte 0x03005E20
 	thumb_func_end SetMixedPokeNews
 
@@ -10056,7 +10056,7 @@ InitTryMixPokeNewsShow: @ 0x080F1934
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F1958: .4byte 0x03001176
+_080F1958: .4byte sTvWork3
 _080F195C: .4byte 0x03005E20
 	thumb_func_end InitTryMixPokeNewsShow
 

@@ -167,7 +167,7 @@ _0811402E:
 	thumb_func_end AnimTask_AttackerFadeToInvisible_Step
 
 	thumb_func_start AnimTask_AttackerFadeFromInvisible
-AnimTask_AttackerFadeFromInvisible: @ 0x08114034
+AnimTask_AttackerFadeFromInvisible:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -288,7 +288,7 @@ _08114120: .4byte 0x00003F44
 	thumb_func_end AnimTask_InitAttackerFadeFromInvisible
 
 	thumb_func_start AnimUnusedBagSteal
-AnimUnusedBagSteal: @ 0x08114124
+AnimUnusedBagSteal:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, _08114190
@@ -451,7 +451,7 @@ _08114264: .4byte AnimBite_Step1
 	thumb_func_end AnimBite
 
 	thumb_func_start AnimBite_Step1
-AnimBite_Step1: @ 0x08114268
+AnimBite_Step1:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -753,7 +753,7 @@ _081144B8: .4byte 0x0000FFC0
 _081144BC: .4byte gBattleAnimAttacker
 _081144C0: .4byte gBattle_BG1_Y
 _081144C4: .4byte 0x00003F42
-_081144C8: .4byte 0x04000016
+_081144C8: .4byte REG_BG1VOFS
 _081144CC: .4byte gBattle_BG2_X
 _081144D0:
 	ldr r0, _08114588
@@ -1182,7 +1182,7 @@ _0811483C: .4byte 0x0000FFC0
 	ldr r0, _0811484C
 	b _08114852
 	.align 2, 0
-_0811484C: .4byte 0x04000016
+_0811484C: .4byte REG_BG1VOFS
 _08114850:
 	ldr r0, _0811489C
 _08114852:
@@ -1280,7 +1280,7 @@ _08114914: .4byte AnimTask_MoveTargetMementoShadow_Step
 	thumb_func_end AnimTask_MoveTargetMementoShadow
 
 	thumb_func_start AnimTask_MoveTargetMementoShadow_Step
-AnimTask_MoveTargetMementoShadow_Step: @ 0x08114918
+AnimTask_MoveTargetMementoShadow_Step:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18

@@ -1053,7 +1053,7 @@ _0818776C: .4byte gEnemyParty
 	thumb_func_end CopyRecordedOpponentMonData
 
 	thumb_func_start RecordedOpponentHandleGetRawMonData
-RecordedOpponentHandleGetRawMonData: @ 0x08187770
+RecordedOpponentHandleGetRawMonData:
 	push {lr}
 	bl RecordedOpponentBufferExecCompleted
 	pop {r0}
@@ -2206,7 +2206,7 @@ _08188164: .4byte gEnemyParty
 	thumb_func_end RecordedOpponentHandleSetRawMonData
 
 	thumb_func_start RecordedOpponentHandleLoadMonSprite
-RecordedOpponentHandleLoadMonSprite: @ 0x08188168
+RecordedOpponentHandleLoadMonSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2394,7 +2394,7 @@ _08188300: .4byte RecordedOpponentSwitchIn_TryShinyAnim
 	thumb_func_end RecordedOpponentHandleSwitchInAnim
 
 	thumb_func_start RecordedOpponentStartSendOutAnim
-RecordedOpponentStartSendOutAnim: @ 0x08188304
+RecordedOpponentStartSendOutAnim:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -2577,7 +2577,7 @@ _08188490: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedOpponentStartSendOutAnim
 
 	thumb_func_start RecordedOpponentHandleReturnMonToBall
-RecordedOpponentHandleReturnMonToBall: @ 0x08188494
+RecordedOpponentHandleReturnMonToBall:
 	push {r4, r5, r6, lr}
 	ldr r1, _081884C8
 	ldr r6, _081884CC
@@ -2932,7 +2932,7 @@ RecordedOpponentHandleTrainerSlide: @ 0x0818876C
 	thumb_func_end RecordedOpponentHandleTrainerSlide
 
 	thumb_func_start RecordedOpponentHandleTrainerSlideBack
-RecordedOpponentHandleTrainerSlideBack: @ 0x08188778
+RecordedOpponentHandleTrainerSlideBack:
 	push {r4, r5, r6, lr}
 	ldr r6, _08188808
 	ldr r4, _0818880C
@@ -3013,7 +3013,7 @@ _08188820: .4byte RecordedOpponentFreeTrainerSpriteAfterSlide
 	thumb_func_end RecordedOpponentHandleTrainerSlideBack
 
 	thumb_func_start RecordedOpponentHandleFaintAnimation
-RecordedOpponentHandleFaintAnimation: @ 0x08188824
+RecordedOpponentHandleFaintAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _08188870
 	ldr r4, [r6]
@@ -3133,7 +3133,7 @@ RecordedOpponentHandlePause: @ 0x081888F4
 	thumb_func_end RecordedOpponentHandlePause
 
 	thumb_func_start RecordedOpponentHandleMoveAnimation
-RecordedOpponentHandleMoveAnimation: @ 0x08188900
+RecordedOpponentHandleMoveAnimation:
 	push {r4, r5, r6, lr}
 	ldr r6, _081889E4
 	ldrb r0, [r6]
@@ -4081,7 +4081,7 @@ _08189044: .4byte RecordedOpponentDoHitAnimBlinkSpriteEffect
 	thumb_func_end RecordedOpponentHandleHitAnimation
 
 	thumb_func_start RecordedOpponentHandleCmd42
-RecordedOpponentHandleCmd42: @ 0x08189048
+RecordedOpponentHandleCmd42:
 	push {lr}
 	bl RecordedOpponentBufferExecCompleted
 	pop {r0}
@@ -4090,7 +4090,7 @@ RecordedOpponentHandleCmd42: @ 0x08189048
 	thumb_func_end RecordedOpponentHandleCmd42
 
 	thumb_func_start RecordedOpponentHandlePlaySE
-RecordedOpponentHandlePlaySE: @ 0x08189054
+RecordedOpponentHandlePlaySE:
 	push {r4, lr}
 	ldr r4, _08189090
 	ldrb r0, [r4]
@@ -4125,7 +4125,7 @@ _08189094: .4byte gBattleBufferA
 	thumb_func_end RecordedOpponentHandlePlaySE
 
 	thumb_func_start RecordedOpponentHandlePlayFanfareOrBGM
-RecordedOpponentHandlePlayFanfareOrBGM: @ 0x08189098
+RecordedOpponentHandlePlayFanfareOrBGM:
 	push {r4, r5, lr}
 	ldr r4, _081890CC
 	ldr r5, _081890D0
@@ -4200,7 +4200,7 @@ _0818912C: .4byte gEnemyParty
 	thumb_func_end RecordedOpponentHandleFaintingCry
 
 	thumb_func_start RecordedOpponentHandleIntroSlide
-RecordedOpponentHandleIntroSlide: @ 0x08189130
+RecordedOpponentHandleIntroSlide:
 	push {lr}
 	ldr r1, _08189158
 	ldr r0, _0818915C
@@ -4225,7 +4225,7 @@ _08189160: .4byte gIntroSlideFlags
 	thumb_func_end RecordedOpponentHandleIntroSlide
 
 	thumb_func_start RecordedOpponentHandleIntroTrainerBallThrow
-RecordedOpponentHandleIntroTrainerBallThrow: @ 0x08189164
+RecordedOpponentHandleIntroTrainerBallThrow:
 	push {r4, r5, r6, lr}
 	ldr r5, _08189244
 	ldr r6, _08189248
@@ -4352,7 +4352,7 @@ _08189270: .4byte RecordedOpponentDummy
 	thumb_func_end RecordedOpponentHandleIntroTrainerBallThrow
 
 	thumb_func_start RecordedOpponentTask_StartSendOutAnim
-RecordedOpponentTask_StartSendOutAnim: @ 0x08189274
+RecordedOpponentTask_StartSendOutAnim:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4460,7 +4460,7 @@ _08189354: .4byte RecordedOpponentIntro_TryShinyAnimShowHealthbox
 	thumb_func_end RecordedOpponentTask_StartSendOutAnim
 
 	thumb_func_start RecordedOpponentSpriteCB_FreeOpponentSprite
-RecordedOpponentSpriteCB_FreeOpponentSprite: @ 0x08189358
+RecordedOpponentSpriteCB_FreeOpponentSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #6]
@@ -4475,7 +4475,7 @@ RecordedOpponentSpriteCB_FreeOpponentSprite: @ 0x08189358
 	thumb_func_end RecordedOpponentSpriteCB_FreeOpponentSprite
 
 	thumb_func_start RecordedOpponentHandleDrawPartyStatusSummary
-RecordedOpponentHandleDrawPartyStatusSummary: @ 0x08189374
+RecordedOpponentHandleDrawPartyStatusSummary:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _0818939C
 	ldr r0, _081893A0
@@ -4610,7 +4610,7 @@ _08189484: .4byte EndDrawPartyStatusSummary
 	thumb_func_end RecordedOpponentHandleDrawPartyStatusSummary
 
 	thumb_func_start EndDrawPartyStatusSummary
-EndDrawPartyStatusSummary: @ 0x08189488
+EndDrawPartyStatusSummary:
 	push {r4, lr}
 	ldr r4, _081894C8
 	ldr r0, [r4]
@@ -4687,7 +4687,7 @@ _0818951C: .4byte Task_HidePartyStatusSummary
 	thumb_func_end RecordedOpponentHandleHidePartyStatusSummary
 
 	thumb_func_start RecordedOpponentHandleEndBounceEffect
-RecordedOpponentHandleEndBounceEffect: @ 0x08189520
+RecordedOpponentHandleEndBounceEffect:
 	push {lr}
 	bl RecordedOpponentBufferExecCompleted
 	pop {r0}
@@ -4805,7 +4805,7 @@ RecordedOpponentHandleLinkStandbyMsg: @ 0x081895F4
 	thumb_func_end RecordedOpponentHandleLinkStandbyMsg
 
 	thumb_func_start RecordedOpponentHandleResetActionMoveSelection
-RecordedOpponentHandleResetActionMoveSelection: @ 0x08189600
+RecordedOpponentHandleResetActionMoveSelection:
 	push {lr}
 	bl RecordedOpponentBufferExecCompleted
 	pop {r0}
@@ -4860,7 +4860,7 @@ _0818966C: .4byte SetBattleEndCallbacks
 	thumb_func_end RecordedOpponentHandleCmd55
 
 	thumb_func_start RecordedOpponentCmdEnd
-RecordedOpponentCmdEnd: @ 0x08189670
+RecordedOpponentCmdEnd:
 	bx lr
 	.align 2, 0
 	thumb_func_end RecordedOpponentCmdEnd

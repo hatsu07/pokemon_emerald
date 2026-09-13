@@ -13,7 +13,7 @@ GetSurfBlob_DontSyncAnim: @ 0x0815557C
 	thumb_func_end GetSurfBlob_DontSyncAnim
 
 	thumb_func_start GetSurfBlob_HasPlayerOffset
-GetSurfBlob_HasPlayerOffset: @ 0x08155588
+GetSurfBlob_HasPlayerOffset:
 	ldrh r1, [r0, #0x2e]
 	movs r0, #0xf0
 	lsls r0, r0, #4
@@ -23,7 +23,7 @@ GetSurfBlob_HasPlayerOffset: @ 0x08155588
 	thumb_func_end GetSurfBlob_HasPlayerOffset
 
 	thumb_func_start UpdateSurfBlobFieldEffect
-UpdateSurfBlobFieldEffect: @ 0x08155594
+UpdateSurfBlobFieldEffect:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #0x32
@@ -97,7 +97,7 @@ _08155620: .4byte gFieldEffectHelpersData_085ACA68
 	thumb_func_end SynchroniseSurfAnim
 
 	thumb_func_start SynchronizeSurfPosition
-SynchronizeSurfPosition: @ 0x08155624
+SynchronizeSurfPosition:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}

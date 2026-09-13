@@ -808,7 +808,7 @@ _0810800A:
 	thumb_func_end AnimHydroCannonCharge_Step
 
 	thumb_func_start AnimHydroCannonBeam
-AnimHydroCannonBeam: @ 0x08108010
+AnimHydroCannonBeam:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r5, _081080D0
@@ -939,7 +939,7 @@ _0810811C: .4byte DestroyAnimSprite
 	thumb_func_end AnimWaterGunDroplet
 
 	thumb_func_start AnimSmallBubblePair
-AnimSmallBubblePair: @ 0x08108120
+AnimSmallBubblePair:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08108138
@@ -1426,7 +1426,7 @@ _08108510: .4byte AnimTask_CreateSurfWave_Step2
 	thumb_func_end AnimTask_CreateSurfWave_Step1
 
 	thumb_func_start AnimTask_CreateSurfWave_Step2
-AnimTask_CreateSurfWave_Step2: @ 0x08108514
+AnimTask_CreateSurfWave_Step2:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1673,7 +1673,7 @@ _081086CA:
 	strh r0, [r4, #8]
 	b _08108872
 	.align 2, 0
-_081086F4: .4byte 0x04000052
+_081086F4: .4byte REG_BLDALPHA
 _081086F8: .4byte 0xA2600001
 _081086FC:
 	movs r2, #0xe
@@ -1885,7 +1885,7 @@ _08108880: .4byte gScanlineEffect
 	thumb_func_end AnimTask_SurfWaveScanlineEffect
 
 	thumb_func_start AnimSmallDriftingBubbles
-AnimSmallDriftingBubbles: @ 0x08108884
+AnimSmallDriftingBubbles:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldrh r2, [r4, #4]
@@ -1978,7 +1978,7 @@ _0810892E:
 	thumb_func_end AnimSmallDriftingBubbles_Step
 
 	thumb_func_start AnimTask_WaterSpoutLaunch
-AnimTask_WaterSpoutLaunch: @ 0x08108934
+AnimTask_WaterSpoutLaunch:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2022,7 +2022,7 @@ _0810898C: .4byte AnimTask_WaterSpoutLaunch_Step
 	thumb_func_end AnimTask_WaterSpoutLaunch
 
 	thumb_func_start AnimTask_WaterSpoutLaunch_Step
-AnimTask_WaterSpoutLaunch_Step: @ 0x08108990
+AnimTask_WaterSpoutLaunch_Step:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -2862,7 +2862,7 @@ _0810900C: .4byte 0x00003039
 	thumb_func_end CreateWaterSpoutRainDroplet
 
 	thumb_func_start AnimWaterSpoutRain
-AnimWaterSpoutRain: @ 0x08109010
+AnimWaterSpoutRain:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x2e
@@ -3010,7 +3010,7 @@ _08109130: .4byte 0x03005B60
 	thumb_func_end AnimWaterSpoutRainHit
 
 	thumb_func_start AnimTask_WaterSport
-AnimTask_WaterSport: @ 0x08109134
+AnimTask_WaterSport:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -3248,7 +3248,7 @@ _08109308:
 	thumb_func_end AnimTask_WaterSport_Step
 
 	thumb_func_start CreateWaterSportDroplet
-CreateWaterSportDroplet: @ 0x08109310
+CreateWaterSportDroplet:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldrh r0, [r6, #0xc]
@@ -3395,7 +3395,7 @@ _0810942C: .4byte AnimTask_WaterSport_Step
 	thumb_func_end AnimWaterSportDroplet_Step
 
 	thumb_func_start AnimWaterPulseBubble
-AnimWaterPulseBubble: @ 0x08109430
+AnimWaterPulseBubble:
 	ldr r2, _08109450
 	ldrh r1, [r2]
 	strh r1, [r0, #0x20]
@@ -3418,7 +3418,7 @@ _08109454: .4byte AnimWaterPulseBubble_Step
 	thumb_func_end AnimWaterPulseBubble
 
 	thumb_func_start AnimWaterPulseBubble_Step
-AnimWaterPulseBubble_Step: @ 0x08109458
+AnimWaterPulseBubble_Step:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x36]

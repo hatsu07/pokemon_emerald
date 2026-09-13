@@ -83,7 +83,7 @@ _081AE198:
 	b _081AE248
 	.align 2, 0
 _081AE1C4: .4byte sMysteryGiftLinkMenu
-_081AE1C8: .4byte 0x03006050
+_081AE1C8: .4byte sSaveAndFrontendWork24
 _081AE1CC:
 	ldrb r0, [r5, #6]
 	bl ListMenu_ProcessInput
@@ -116,7 +116,7 @@ _081AE1F6:
 	bl ClearWindowTilemap
 	b _081AE21E
 	.align 2, 0
-_081AE208: .4byte 0x03002360
+_081AE208: .4byte gMain
 _081AE20C:
 	mov r4, sl
 	cmp r4, #0
@@ -253,7 +253,7 @@ ListMenu_ProcessInput: @ 0x081AE2DC
 	b _081AE39A
 	.align 2, 0
 _081AE308: .4byte 0x03005B68
-_081AE30C: .4byte 0x03002360
+_081AE30C: .4byte gMain
 _081AE310:
 	movs r0, #2
 	ands r0, r1
@@ -734,7 +734,7 @@ _081AE644:
 	.align 2, 0
 _081AE67C: .4byte Task_RedArrowCursor
 _081AE680: .4byte 0x03005B68
-_081AE684: .4byte 0x03006040
+_081AE684: .4byte sSaveAndFrontendWork23
 _081AE688: .4byte 0xFFFC0FFF
 	thumb_func_end ListMenuInitInternal
 
@@ -791,7 +791,7 @@ ListMenuPrint: @ 0x081AE68C
 	strb r0, [r5, #3]
 	b _081AE736
 	.align 2, 0
-_081AE6F4: .4byte 0x03006040
+_081AE6F4: .4byte sSaveAndFrontendWork23
 _081AE6F8:
 	add r2, sp, #0x14
 	ldrb r1, [r4, #0x15]
@@ -1638,7 +1638,7 @@ ListMenuOverrideSetColors: @ 0x081AED00
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081AED4C: .4byte 0x03006040
+_081AED4C: .4byte sSaveAndFrontendWork23
 	thumb_func_end ListMenuOverrideSetColors
 
 	thumb_func_start ListMenuDefaultCursorMoveFunc

@@ -185,7 +185,7 @@ _0800053C: .4byte gMain
 	thumb_func_end CallCallbacks
 
 	thumb_func_start SetMainCallback2
-SetMainCallback2: @ 0x08000540
+SetMainCallback2:
 	ldr r1, _08000550
 	str r0, [r1, #MAIN_CALLBACK2_OFFSET]
 	movs r0, #(MAIN_STATE_OFFSET >> 3)
@@ -199,7 +199,7 @@ _08000550: .4byte gMain
 	thumb_func_end SetMainCallback2
 
 	thumb_func_start StartTimer1
-StartTimer1: @ 0x08000554
+StartTimer1:
 	ldr r1, _0800055C
 	movs r0, #MAIN_TIMER_ENABLE
 	strh r0, [r1]
@@ -209,7 +209,7 @@ _0800055C: .4byte REG_TM1CNT_H
 	thumb_func_end StartTimer1
 
 	thumb_func_start SeedRngAndSetTrainerId
-SeedRngAndSetTrainerId: @ 0x08000560
+SeedRngAndSetTrainerId:
 	push {r4, lr}
 	ldr r0, _0800057C
 	ldrh r4, [r0]
@@ -230,7 +230,7 @@ _08000584: .4byte sTrainerId
 	thumb_func_end SeedRngAndSetTrainerId
 
 	thumb_func_start GetGeneratedTrainerIdLower
-GetGeneratedTrainerIdLower: @ 0x08000588
+GetGeneratedTrainerIdLower:
 	ldr r0, _08000590
 	ldrh r0, [r0]
 	bx lr
@@ -239,7 +239,7 @@ _08000590: .4byte sTrainerId
 	thumb_func_end GetGeneratedTrainerIdLower
 
 	thumb_func_start EnableVCountIntrAtLine150
-EnableVCountIntrAtLine150: @ 0x08000594
+EnableVCountIntrAtLine150:
 	push {lr}
 	movs r0, #OFFSET_REG_DISPSTAT
 	bl GetGpuReg
@@ -366,7 +366,7 @@ _08000680: .4byte gSaveBlock2Ptr
 	thumb_func_end ReadKeys
 
 	thumb_func_start InitIntrHandlers
-InitIntrHandlers: @ 0x08000684
+InitIntrHandlers:
 	push {r4, r5, lr}
 	ldr r5, _080006D0
 	ldr r4, _080006D4
@@ -431,7 +431,7 @@ _08000704: .4byte gMain
 	thumb_func_end SetHBlankCallback
 
 	thumb_func_start SetVCountCallback
-SetVCountCallback: @ 0x08000708
+SetVCountCallback:
 	ldr r1, _08000710
 	str r0, [r1, #MAIN_VCOUNT_CALLBACK_OFFSET]
 	bx lr
@@ -440,7 +440,7 @@ _08000710: .4byte gMain
 	thumb_func_end SetVCountCallback
 
 	thumb_func_start RestoreSerialTimer3IntrHandlers
-RestoreSerialTimer3IntrHandlers: @ 0x08000714
+RestoreSerialTimer3IntrHandlers:
 	ldr r0, _08000720
 	ldr r1, _08000724
 	str r1, [r0, #MAIN_INTR_TABLE_SERIAL_OFFSET]
@@ -463,7 +463,7 @@ _08000734: .4byte gMain
 	thumb_func_end SetSerialCallback
 
 	thumb_func_start VBlankIntr
-VBlankIntr: @ 0x08000738
+VBlankIntr:
 	push {r4, lr}
 	ldr r0, _08000748
 	ldrb r0, [r0]
@@ -556,7 +556,7 @@ _080007FC: .4byte INTR_CHECK
 	thumb_func_end VBlankIntr
 
 	thumb_func_start InitFlashTimer
-InitFlashTimer: @ 0x08000800
+InitFlashTimer:
 	push {lr}
 	ldr r1, _08000810
 	movs r0, #2
@@ -568,7 +568,7 @@ _08000810: .4byte gIntrTable + MAIN_INTR_TABLE_TIMER2_OFFSET
 	thumb_func_end InitFlashTimer
 
 	thumb_func_start HBlankIntr
-HBlankIntr: @ 0x08000814
+HBlankIntr:
 	push {r4, lr}
 	ldr r4, _0800083C
 	ldr r0, [r4, #MAIN_HBLANK_CALLBACK_OFFSET]
@@ -594,7 +594,7 @@ _08000840: .4byte INTR_CHECK
 	thumb_func_end HBlankIntr
 
 	thumb_func_start VCountIntr
-VCountIntr: @ 0x08000844
+VCountIntr:
 	push {r4, lr}
 	ldr r4, _08000870
 	ldr r0, [r4, #MAIN_VCOUNT_CALLBACK_OFFSET]
@@ -621,7 +621,7 @@ _08000874: .4byte INTR_CHECK
 	thumb_func_end VCountIntr
 
 	thumb_func_start SerialIntr
-SerialIntr: @ 0x08000878
+SerialIntr:
 	push {r4, lr}
 	ldr r4, _080008A0
 	ldr r0, [r4, #MAIN_SERIAL_CALLBACK_OFFSET]
@@ -753,7 +753,7 @@ _08000960: .4byte REG_DMA3SAD
 	thumb_func_end DoSoftReset
 
 	thumb_func_start ClearPokemonCrySongs
-ClearPokemonCrySongs: @ 0x08000964
+ClearPokemonCrySongs:
 	push {lr}
 	sub sp, #4
 	mov r1, sp

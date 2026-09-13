@@ -438,7 +438,7 @@ _08154160: .4byte 0xFFFFFC00
 	thumb_func_end UpdateObjectReflectionSprite
 
 	thumb_func_start CreateWarpArrowSprite
-CreateWarpArrowSprite: @ 0x08154164
+CreateWarpArrowSprite:
 	push {r4, lr}
 	ldr r0, _081541AC
 	ldr r0, [r0, #0x20]
@@ -665,7 +665,7 @@ _0815431C: .4byte gFieldEffectHelpersData_085ACA4A
 	thumb_func_end FldEff_Shadow
 
 	thumb_func_start UpdateShadowFieldEffect
-UpdateShadowFieldEffect: @ 0x08154320
+UpdateShadowFieldEffect:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -978,7 +978,7 @@ _08154590: .4byte gObjectEvents
 	thumb_func_end UpdateTallGrassFieldEffect
 
 	thumb_func_start FldEff_JumpTallGrass
-FldEff_JumpTallGrass: @ 0x08154594
+FldEff_JumpTallGrass:
 	push {r4, lr}
 	ldr r4, _081545F8
 	adds r1, r4, #4
@@ -1035,7 +1035,7 @@ _08154600: .4byte gSprites
 	thumb_func_end FldEff_JumpTallGrass
 
 	thumb_func_start FindTallGrassFieldEffectSpriteId
-FindTallGrassFieldEffectSpriteId: @ 0x08154604
+FindTallGrassFieldEffectSpriteId:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1112,7 +1112,7 @@ _08154688:
 	thumb_func_end FindTallGrassFieldEffectSpriteId
 
 	thumb_func_start FldEff_LongGrass
-FldEff_LongGrass: @ 0x08154694
+FldEff_LongGrass:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, _08154730
@@ -1321,7 +1321,7 @@ _08154834: .4byte gObjectEvents
 	thumb_func_end UpdateLongGrassFieldEffect
 
 	thumb_func_start FldEff_JumpLongGrass
-FldEff_JumpLongGrass: @ 0x08154838
+FldEff_JumpLongGrass:
 	push {r4, lr}
 	ldr r4, _0815489C
 	adds r1, r4, #4
@@ -2403,7 +2403,7 @@ _08155090: .4byte gSprites
 	thumb_func_end FldEff_HotSpringsWater
 
 	thumb_func_start UpdateHotSpringsWaterFieldEffect
-UpdateHotSpringsWaterFieldEffect: @ 0x08155094
+UpdateHotSpringsWaterFieldEffect:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2537,7 +2537,7 @@ _08155194: .4byte gSprites
 	thumb_func_end FldEff_Unknown19
 
 	thumb_func_start FldEff_Unknown20
-FldEff_Unknown20: @ 0x08155198
+FldEff_Unknown20:
 	push {r4, lr}
 	ldr r4, _081551F8
 	adds r1, r4, #4
@@ -2592,7 +2592,7 @@ _08155200: .4byte gSprites
 	thumb_func_end FldEff_Unknown20
 
 	thumb_func_start FldEff_Unknown21
-FldEff_Unknown21: @ 0x08155204
+FldEff_Unknown21:
 	push {r4, lr}
 	ldr r4, _08155264
 	adds r1, r4, #4
@@ -2647,7 +2647,7 @@ _0815526C: .4byte gSprites
 	thumb_func_end FldEff_Unknown21
 
 	thumb_func_start FldEff_Unknown22
-FldEff_Unknown22: @ 0x08155270
+FldEff_Unknown22:
 	push {r4, lr}
 	ldr r4, _081552D0
 	adds r1, r4, #4
@@ -2731,7 +2731,7 @@ _0815530C: .4byte gFieldEffectArguments
 	thumb_func_end StartAshFieldEffect
 
 	thumb_func_start FldEff_Ash
-FldEff_Ash: @ 0x08155310
+FldEff_Ash:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, _08155390
@@ -2896,7 +2896,7 @@ _08155444: .4byte gPlayerAvatar
 	thumb_func_end UpdateAshFieldEffect_Step1
 
 	thumb_func_start UpdateAshFieldEffect_Step2
-UpdateAshFieldEffect_Step2: @ 0x08155448
+UpdateAshFieldEffect_Step2:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -2919,7 +2919,7 @@ _08155468:
 	thumb_func_end UpdateAshFieldEffect_Step2
 
 	thumb_func_start FldEff_SurfBlob
-FldEff_SurfBlob: @ 0x08155470
+FldEff_SurfBlob:
 	push {r4, r5, lr}
 	ldr r4, _081554D8
 	adds r1, r4, #4
@@ -3003,7 +3003,7 @@ _08155510: .4byte gSprites
 	thumb_func_end SetSurfBlob_BobState
 
 	thumb_func_start SetSurfBlob_DontSyncAnim
-SetSurfBlob_DontSyncAnim: @ 0x08155514
+SetSurfBlob_DontSyncAnim:
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r1, r1, #0x18
@@ -3028,7 +3028,7 @@ _0815553C: .4byte gSprites
 	thumb_func_end SetSurfBlob_DontSyncAnim
 
 	thumb_func_start SetSurfBlob_PlayerOffset
-SetSurfBlob_PlayerOffset: @ 0x08155540
+SetSurfBlob_PlayerOffset:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18

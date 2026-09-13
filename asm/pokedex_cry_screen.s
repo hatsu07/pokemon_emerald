@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start LoadCryWaveformWindow
-LoadCryWaveformWindow: @ 0x08145420
+LoadCryWaveformWindow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -135,7 +135,7 @@ _08145524: .4byte gPokedexCryScreenData_085987A4
 	thumb_func_end LoadCryWaveformWindow
 
 	thumb_func_start UpdateCryWaveformWindow
-UpdateCryWaveformWindow: @ 0x08145528
+UpdateCryWaveformWindow:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -242,7 +242,7 @@ _081455FC: .4byte sDexCryScreen
 	thumb_func_end UpdateCryWaveformWindow
 
 	thumb_func_start CryScreenPlayButton
-CryScreenPlayButton: @ 0x08145600
+CryScreenPlayButton:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -285,7 +285,7 @@ _0814564E:
 	thumb_func_end CryScreenPlayButton
 
 	thumb_func_start PlayCryScreenCry
-PlayCryScreenCry: @ 0x08145654
+PlayCryScreenCry:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -304,7 +304,7 @@ _08145670: .4byte sDexCryScreen
 	thumb_func_end PlayCryScreenCry
 
 	thumb_func_start BufferCryWaveformSegment
-BufferCryWaveformSegment: @ 0x08145674
+BufferCryWaveformSegment:
 	push {r4, lr}
 	ldr r3, _08145684
 	movs r0, #0
@@ -315,7 +315,7 @@ BufferCryWaveformSegment: @ 0x08145674
 	b _081456A4
 	.align 2, 0
 _08145684: .4byte 0x03002FF0
-_08145688: .4byte 0x03006470
+_08145688: .4byte sM4aWork4
 _0814568C:
 	ldr r2, _081456D0
 	ldrb r1, [r2, #0xb]
@@ -354,7 +354,7 @@ _081456AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081456D0: .4byte 0x03006120
+_081456D0: .4byte gSoundInfo_JP
 _081456D4: .4byte sDexCryScreen
 	thumb_func_end BufferCryWaveformSegment
 
@@ -390,7 +390,7 @@ _08145710: .4byte sDexCryScreen
 	thumb_func_end DrawWaveformFlatline
 
 	thumb_func_start AdvancePlayhead
-AdvancePlayhead: @ 0x08145714
+AdvancePlayhead:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
@@ -440,7 +440,7 @@ _08145770: .4byte gPokedexCryScreenData_085987C4
 	thumb_func_end AdvancePlayhead
 
 	thumb_func_start DrawWaveformSegment
-DrawWaveformSegment: @ 0x08145774
+DrawWaveformSegment:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

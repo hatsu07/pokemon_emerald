@@ -4,13 +4,13 @@
 .syntax unified
 
 	thumb_func_start nullsub_120
-nullsub_120: @ 0x08189674
+nullsub_120:
 	bx lr
 	.align 2, 0
 	thumb_func_end nullsub_120
 
 	thumb_func_start SetControllerToRecordedPlayer
-SetControllerToRecordedPlayer: @ 0x08189678
+SetControllerToRecordedPlayer:
 	ldr r1, _08189688
 	ldr r0, _0818968C
 	ldrb r0, [r0]
@@ -26,7 +26,7 @@ _08189690: .4byte RecordedPlayerBufferRunCommand
 	thumb_func_end SetControllerToRecordedPlayer
 
 	thumb_func_start RecordedPlayerBufferRunCommand
-RecordedPlayerBufferRunCommand: @ 0x08189694
+RecordedPlayerBufferRunCommand:
 	push {lr}
 	ldr r2, _081896C8
 	ldr r1, _081896CC
@@ -144,7 +144,7 @@ _08189780: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end RecordedPlayerFreeTrainerSpriteAfterSlide
 
 	thumb_func_start RecordedPlayerIntro_DelayAndEnd
-RecordedPlayerIntro_DelayAndEnd: @ 0x08189784
+RecordedPlayerIntro_DelayAndEnd:
 	push {r4, lr}
 	ldr r4, _081897C4
 	ldr r1, [r4]

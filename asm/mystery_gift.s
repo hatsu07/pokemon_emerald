@@ -207,7 +207,7 @@ s_DestroyWonderNews: @ 0x0801AC1C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801AC44: .4byte 0x05000038
+_0801AC44: .4byte PLTT + 0x38
 _0801AC48: .4byte 0x03005AEC
 _0801AC4C: .4byte 0x0000322C
 	thumb_func_end s_DestroyWonderNews
@@ -228,7 +228,7 @@ ClearSavedWonderNewsMetadata: @ 0x0801AC50
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801AC70: .4byte 0x05000001
+_0801AC70: .4byte PLTT + 0x1
 	thumb_func_end ClearSavedWonderNewsMetadata
 
 	thumb_func_start IsWonderNewsSameAsSaved
@@ -458,7 +458,7 @@ ClearSavedWonderCard: @ 0x0801ADF0
 	.align 2, 0
 _0801AE18: .4byte 0x03005AEC
 _0801AE1C: .4byte 0x00003314
-_0801AE20: .4byte 0x05000029
+_0801AE20: .4byte PLTT + 0x29
 _0801AE24: .4byte 0x00003310
 	thumb_func_end ClearSavedWonderCard
 
@@ -483,7 +483,7 @@ ClearSavedWonderCardMetadata: @ 0x0801AE28
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801AE50: .4byte 0x05000009
+_0801AE50: .4byte PLTT + 0x9
 _0801AE54: .4byte 0x03005AEC
 _0801AE58: .4byte 0x000033B8
 	thumb_func_end ClearSavedWonderCardMetadata
@@ -802,7 +802,7 @@ MysteryGift_LoadLinkGameData: @ 0x0801B040
 	ldr r0, _0801B07C
 	b _0801B088
 	.align 2, 0
-_0801B074: .4byte 0x05000019
+_0801B074: .4byte PLTT + 0x19
 _0801B078: .4byte 0x00000101
 _0801B07C: .4byte 0x00000201
 _0801B080:

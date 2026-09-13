@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CB2_Roulette
-CB2_Roulette: @ 0x08140300
+CB2_Roulette:
 	push {lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -161,7 +161,7 @@ _0814044C: .4byte 0x810001A0
 	thumb_func_end VBlankCB_Roulette
 
 	thumb_func_start InitRouletteBgAndWindows
-InitRouletteBgAndWindows: @ 0x08140450
+InitRouletteBgAndWindows:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #0
@@ -259,7 +259,7 @@ _08140534: .4byte 0x0000397C
 	thumb_func_end FreeRoulette
 
 	thumb_func_start InitRouletteTableData
-InitRouletteTableData: @ 0x08140538
+InitRouletteTableData:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r1, _081405CC
@@ -427,7 +427,7 @@ _0814067E:
 	thumb_func_end InitRouletteTableData
 
 	thumb_func_start CB2_LoadRoulette
-CB2_LoadRoulette: @ 0x08140694
+CB2_LoadRoulette:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r0, _081406B4
@@ -445,7 +445,7 @@ _081406A8:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_081406B4: .4byte 0x03002360
+_081406B4: .4byte gMain
 _081406B8: .4byte .LCB2_LoadRoulette_JumpTable
 .LCB2_LoadRoulette_JumpTable: @ jump table
 	.4byte .LCB2_LoadRoulette_Case0 @ case 0
@@ -658,7 +658,7 @@ _081408CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081408D8: .4byte 0x03002360
+_081408D8: .4byte gMain
 	thumb_func_end CB2_LoadRoulette
 
 	thumb_func_start Task_SpinWheel
@@ -741,7 +741,7 @@ _0814096C: .4byte sRoulette
 	thumb_func_end Task_SpinWheel
 
 	thumb_func_start Task_StartPlaying
-Task_StartPlaying: @ 0x08140970
+Task_StartPlaying:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1570,7 +1570,7 @@ _08141002:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08141010: .4byte 0x03002360
+_08141010: .4byte gMain
 _08141014: .4byte 0x03005B68
 _08141018: .4byte 0x03005B60
 _0814101C: .4byte sRoulette
@@ -1582,7 +1582,7 @@ _08141030: .4byte gRouletteData_08595D00
 	thumb_func_end ProcessBetGridInput
 
 	thumb_func_start Task_StartSpin
-Task_StartSpin: @ 0x08141034
+Task_StartSpin:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -1691,7 +1691,7 @@ _08141104: .4byte Task_StartSpin
 	thumb_func_end Task_PlaceBet
 
 	thumb_func_start Task_HandleBetGridInput
-Task_HandleBetGridInput: @ 0x08141108
+Task_HandleBetGridInput:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -1773,7 +1773,7 @@ _08141162:
 	b _081411BA
 	.align 2, 0
 _081411A0: .4byte 0x03005B60
-_081411A4: .4byte 0x03002360
+_081411A4: .4byte gMain
 _081411A8: .4byte sRoulette
 _081411AC: .4byte gRouletteData_08595D00
 _081411B0:
@@ -1861,7 +1861,7 @@ _08141250: .4byte Task_InitBallRoll
 	thumb_func_end Task_SlideGridOffscreen
 
 	thumb_func_start GetRandomForBallTravelDistance
-GetRandomForBallTravelDistance: @ 0x08141254
+GetRandomForBallTravelDistance:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -2338,7 +2338,7 @@ _08141620: .4byte Task_RollBall
 	thumb_func_end Task_InitBallRoll
 
 	thumb_func_start Task_RollBall
-Task_RollBall: @ 0x08141624
+Task_RollBall:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -2489,7 +2489,7 @@ _08141748:
 	b _0814178E
 	.align 2, 0
 _08141750: .4byte 0x03005B60
-_08141754: .4byte 0x03002360
+_08141754: .4byte gMain
 _08141758:
 	ldr r0, _08141794
 	ldr r1, [r0]
@@ -2608,7 +2608,7 @@ _0814183C: .4byte Task_FlashBallOnWinningSquare
 	thumb_func_end Task_SlideGridOnscreen
 
 	thumb_func_start Task_FlashBallOnWinningSquare
-Task_FlashBallOnWinningSquare: @ 0x08141840
+Task_FlashBallOnWinningSquare:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r2, r0, #0x18
@@ -2750,7 +2750,7 @@ _08141960: .4byte 0x0000FFFF
 	thumb_func_end Task_TryIncrementWins
 
 	thumb_func_start Task_PrintSpinResult
-Task_PrintSpinResult: @ 0x08141964
+Task_PrintSpinResult:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -3563,13 +3563,13 @@ _0814202C:
 	bx r0
 	.align 2, 0
 _08142034: .4byte sRoulette
-_08142038: .4byte 0x03002360
+_08142038: .4byte gMain
 _0814203C: .4byte 0x03005B60
 _08142040: .4byte 0x0000FFFF
 	thumb_func_end Task_WaitForNextTask
 
 	thumb_func_start StartTaskAfterDelayOrInput
-StartTaskAfterDelayOrInput: @ 0x08142044
+StartTaskAfterDelayOrInput:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x18
@@ -3699,7 +3699,7 @@ _08142134: .4byte 0x03005B60
 	thumb_func_end ResetBallDataForNewSpin
 
 	thumb_func_start ResetHits
-ResetHits: @ 0x08142138
+ResetHits:
 	push {lr}
 	ldr r2, _08142194
 	ldr r1, [r2]
@@ -3753,7 +3753,7 @@ _08142194: .4byte sRoulette
 	thumb_func_end ResetHits
 
 	thumb_func_start RecordHit
-RecordHit: @ 0x08142198
+RecordHit:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4582,7 +4582,7 @@ _0814281C: .4byte 0x0000397C
 	thumb_func_end DrawGridBackground
 
 	thumb_func_start GetMultiplier
-GetMultiplier: @ 0x08142820
+GetMultiplier:
 	push {r4, lr}
 	sub sp, #8
 	lsls r0, r0, #0x18
@@ -4904,7 +4904,7 @@ _08142AA6:
 	bx r0
 	.align 2, 0
 _08142AAC: .4byte 0x03005B60
-_08142AB0: .4byte 0x03002360
+_08142AB0: .4byte gMain
 _08142AB4: .4byte gSpecialVar_0x8004
 	thumb_func_end Task_NotEnoughForMinBet
 
@@ -4967,7 +4967,7 @@ _08142B28:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08142B30: .4byte 0x03002360
+_08142B30: .4byte gMain
 _08142B34: .4byte sTableMinBets
 _08142B38: .4byte gSpecialVar_0x8004
 _08142B3C: .4byte gStringVar1
@@ -5590,7 +5590,7 @@ _08143044: .4byte sRoulette
 	thumb_func_end ShowHideGridIcons
 
 	thumb_func_start CreateGridBallSprites
-CreateGridBallSprites: @ 0x08143048
+CreateGridBallSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5684,7 +5684,7 @@ _08143100: .4byte SpriteCB_GridSquare
 	thumb_func_end CreateGridBallSprites
 
 	thumb_func_start ShowHideGridBalls
-ShowHideGridBalls: @ 0x08143104
+ShowHideGridBalls:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7266,9 +7266,9 @@ _08143D40:
 	bx r0
 	.align 2, 0
 _08143D4C: .4byte 0x00000000
-_08143D50: .4byte 0x03007510
+_08143D50: .4byte gMPlayInfo_SE1
 _08143D54: .4byte 0x0000FFFF
-_08143D58: .4byte 0x03007550
+_08143D58: .4byte gMPlayInfo_SE2
 	thumb_func_end UpdateBallPos
 
 	thumb_func_start SpriteCB_BallLandInSlot
@@ -7637,7 +7637,7 @@ _0814406C: .4byte SpriteCB_UnstickBall_ShroomishBallFall
 	thumb_func_end SpriteCB_UnstickBall_Shroomish
 
 	thumb_func_start SpriteCB_UnstickBall_TaillowDrop
-SpriteCB_UnstickBall_TaillowDrop: @ 0x08144070
+SpriteCB_UnstickBall_TaillowDrop:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x32
@@ -7867,7 +7867,7 @@ _08144230: .4byte SpriteCB_UnstickBall_TaillowPickUp
 	thumb_func_end SpriteCB_UnstickBall_Taillow
 
 	thumb_func_start SpriteCB_UnstickBall
-SpriteCB_UnstickBall: @ 0x08144234
+SpriteCB_UnstickBall:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl UpdateBallPos
@@ -7902,7 +7902,7 @@ _08144270: .4byte SpriteCB_UnstickBall_Taillow
 	thumb_func_end SpriteCB_UnstickBall
 
 	thumb_func_start prev_quest_read_x24_hm_usage
-prev_quest_read_x24_hm_usage: @ 0x08144274
+prev_quest_read_x24_hm_usage:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl UpdateBallPos
@@ -7992,7 +7992,7 @@ _08144328:
 	thumb_func_end prev_quest_read_x24_hm_usage
 
 	thumb_func_start SpriteCB_RollBall_TryLand
-SpriteCB_RollBall_TryLand: @ 0x08144330
+SpriteCB_RollBall_TryLand:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8499,7 +8499,7 @@ _08144774: .4byte SpriteCB_RollBall_Medium
 	thumb_func_end SpriteCB_RollBall_Fast
 
 	thumb_func_start SpriteCB_RollBall_Start
-SpriteCB_RollBall_Start: @ 0x08144778
+SpriteCB_RollBall_Start:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -8758,7 +8758,7 @@ _08144980: .4byte 0x0000FFFF
 	thumb_func_end CreateShroomishSprite
 
 	thumb_func_start CreateTaillowSprite
-CreateTaillowSprite: @ 0x08144984
+CreateTaillowSprite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9635,7 +9635,7 @@ _0814505C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Shroomish
 
 	thumb_func_start SpriteCB_TaillowShadow_Flash
-SpriteCB_TaillowShadow_Flash: @ 0x08145060
+SpriteCB_TaillowShadow_Flash:
 	adds r0, #0x3e
 	ldrb r3, [r0]
 	lsls r1, r3, #0x1d
@@ -9866,9 +9866,9 @@ SpriteCB_Taillow_FlyIn: @ 0x081451A4
 _08145220: .4byte sTaillowHorizontalDirections
 _08145224: .4byte gRouletteData_085976FC
 _08145228: .4byte sRoulette
-_0814522C: .4byte 0x03007510
+_0814522C: .4byte gMPlayInfo_SE1
 _08145230: .4byte 0x0000FFFF
-_08145234: .4byte 0x03007550
+_08145234: .4byte gMPlayInfo_SE2
 _08145238:
 	lsls r0, r1, #0x10
 	cmp r0, #0
@@ -10022,7 +10022,7 @@ _0814535C: .4byte SpriteCB_TaillowShadow_Flash
 	thumb_func_end SpriteCB_TaillowShadow_FlyIn
 
 	thumb_func_start SpriteCB_Taillow
-SpriteCB_Taillow: @ 0x08145360
+SpriteCB_Taillow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0814539C

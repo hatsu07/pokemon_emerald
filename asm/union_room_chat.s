@@ -24,7 +24,7 @@ EnterUnionRoomChat: @ 0x0801DBBC
 	bx r0
 	.align 2, 0
 _0801DBE8: .4byte sWork
-_0801DBEC: .4byte 0x03002350
+_0801DBEC: .4byte gKeyRepeatStartDelay
 _0801DBF0: .4byte CB2_LoadInterface
 	thumb_func_end EnterUnionRoomChat
 
@@ -112,7 +112,7 @@ CB2_LoadInterface: @ 0x0801DC78
 	beq _0801DC9E
 	b _0801DD28
 	.align 2, 0
-_0801DC94: .4byte 0x03002360
+_0801DC94: .4byte gMain
 _0801DC98:
 	cmp r0, #2
 	beq _0801DCEC
@@ -361,7 +361,7 @@ _0801DE6C:
 	bl SetChatFunction
 	b _0801DF3C
 	.align 2, 0
-_0801DE88: .4byte 0x03002360
+_0801DE88: .4byte gMain
 _0801DE8C:
 	movs r0, #4
 	ands r0, r2
@@ -538,7 +538,7 @@ _0801DFD8:
 	bl Menu_MoveCursor
 	b _0801E05E
 	.align 2, 0
-_0801DFF4: .4byte 0x03002360
+_0801DFF4: .4byte gMain
 _0801DFF8:
 	movs r0, #4
 	movs r1, #0
@@ -1403,7 +1403,7 @@ _0801E6C4: .4byte sWork
 	movs r0, #3
 	b _0801E78A
 	.align 2, 0
-_0801E6E8: .4byte 0x03002360
+_0801E6E8: .4byte gMain
 _0801E6EC: .4byte sWork
 _0801E6F0:
 	movs r4, #2
@@ -1488,7 +1488,7 @@ _0801E78C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801E794: .4byte 0x03002360
+_0801E794: .4byte gMain
 _0801E798: .4byte sWork
 	thumb_func_end Chat_Register
 
@@ -1817,7 +1817,7 @@ HandleDPadInput: @ 0x0801EA08
 	adds r0, r1, #1
 	b _0801EAAC
 	.align 2, 0
-_0801EA38: .4byte 0x03002360
+_0801EA38: .4byte gMain
 _0801EA3C: .4byte sWork
 _0801EA40: .4byte gUnionRoomChatData_082C508C
 _0801EA44:
@@ -4823,7 +4823,7 @@ _08020044: .4byte sDisplayWork
 	thumb_func_end PrintCurrentKeyboardPage
 
 	thumb_func_start SlideKeyboardPageOut
-SlideKeyboardPageOut: @ 0x08020048
+SlideKeyboardPageOut:
 	push {r4, lr}
 	ldr r1, _0802006C
 	ldr r2, [r1]
@@ -4864,7 +4864,7 @@ _08020088:
 	thumb_func_end SlideKeyboardPageOut
 
 	thumb_func_start SlideKeyboardPageIn
-SlideKeyboardPageIn: @ 0x08020090
+SlideKeyboardPageIn:
 	push {r4, lr}
 	ldr r1, _080200B4
 	ldr r2, [r1]
@@ -4956,7 +4956,7 @@ HideKeyboardSwapMenu: @ 0x0802012C
 	thumb_func_end HideKeyboardSwapMenu
 
 	thumb_func_start PrintChatMessage
-PrintChatMessage: @ 0x08020140
+PrintChatMessage:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r1, #0
@@ -5080,7 +5080,7 @@ _08020250: .4byte 0x000040F0
 	thumb_func_end ResetGpuBgState
 
 	thumb_func_start SetBgTilemapBuffers
-SetBgTilemapBuffers: @ 0x08020254
+SetBgTilemapBuffers:
 	push {r4, lr}
 	ldr r4, _08020290
 	ldr r1, [r4]
@@ -5176,7 +5176,7 @@ _0802031C: .4byte gUnionRoomChat_Keyboard_Tilemap
 	thumb_func_end LoadKeyboardWindowGfx
 
 	thumb_func_start LoadChatWindowGfx
-LoadChatWindowGfx: @ 0x08020320
+LoadChatWindowGfx:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, _08020384
@@ -5247,7 +5247,7 @@ LoadChatUnkPalette: @ 0x0802039C
 	bx r0
 	.align 2, 0
 _080203B8: .4byte sUnusedPalette
-_080203BC: .4byte 0x06004020
+_080203BC: .4byte VRAM + 0x4020
 	thumb_func_end LoadChatUnkPalette
 
 	thumb_func_start LoadChatMessagesWindow
@@ -5285,7 +5285,7 @@ DrawKeyboardWindow: @ 0x080203EC
 	thumb_func_end DrawKeyboardWindow
 
 	thumb_func_start LoadTextEntryWindow
-LoadTextEntryWindow: @ 0x08020404
+LoadTextEntryWindow:
 	push {r4, lr}
 	sub sp, #0xc
 	add r1, sp, #8
@@ -5383,7 +5383,7 @@ InitScanlineEffect: @ 0x0802048C
 	bx r0
 	.align 2, 0
 _080204C8: .4byte 0xA2600001
-_080204CC: .4byte 0x04000014
+_080204CC: .4byte REG_BG1HOFS
 _080204D0: .4byte sDisplayWork
 _080204D4: .4byte gScanlineEffectRegBuffers
 _080204D8: .4byte 0x010003C0
@@ -5433,7 +5433,7 @@ _08020530: .4byte 0x01000010
 	thumb_func_end UpdateSlidingKeyboard
 
 	thumb_func_start FinishSlidingKeyboard
-FinishSlidingKeyboard: @ 0x08020534
+FinishSlidingKeyboard:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -5540,7 +5540,7 @@ _08020600: .4byte sSpriteWork
 	thumb_func_end FreeSprites
 
 	thumb_func_start CreateKeyboardCursorSprite
-CreateKeyboardCursorSprite: @ 0x08020604
+CreateKeyboardCursorSprite:
 	push {lr}
 	ldr r0, _0802062C
 	movs r1, #0xa
@@ -5566,7 +5566,7 @@ _08020634: .4byte gSprites
 	thumb_func_end CreateKeyboardCursorSprite
 
 	thumb_func_start SetKeyboardCursorInvisibility
-SetKeyboardCursorInvisibility: @ 0x08020638
+SetKeyboardCursorInvisibility:
 	ldr r1, _08020654
 	ldr r1, [r1]
 	ldr r2, [r1]
@@ -5586,7 +5586,7 @@ _08020654: .4byte sSpriteWork
 	thumb_func_end SetKeyboardCursorInvisibility
 
 	thumb_func_start MoveUnionRoomChatKeyboardCursor
-MoveUnionRoomChatKeyboardCursor: @ 0x08020658
+MoveUnionRoomChatKeyboardCursor:
 	push {r4, r5, lr}
 	sub sp, #4
 	bl GetCurrentKeyboardPage
@@ -5701,7 +5701,7 @@ _08020730: .4byte sSpriteWork
 	thumb_func_end StartKeyboardCursorAnim
 
 	thumb_func_start TryKeyboardCursorReopen
-TryKeyboardCursorReopen: @ 0x08020734
+TryKeyboardCursorReopen:
 	push {r4, lr}
 	ldr r4, _08020744
 	ldr r1, [r4]
@@ -5745,7 +5745,7 @@ _0802077A:
 	thumb_func_end TryKeyboardCursorReopen
 
 	thumb_func_start CreateTextEntrySprites
-CreateTextEntrySprites: @ 0x08020780
+CreateTextEntrySprites:
 	push {r4, r5, lr}
 	ldr r0, _080207C4
 	movs r1, #0x4c
@@ -5846,7 +5846,7 @@ _08020832:
 	thumb_func_end SpriteCB_TextEntryArrow
 
 	thumb_func_start CreateRButtonSprites
-CreateRButtonSprites: @ 0x08020838
+CreateRButtonSprites:
 	push {r4, r5, lr}
 	ldr r0, _08020888
 	movs r1, #8
@@ -5892,7 +5892,7 @@ _08020894: .4byte gUnionRoomChatData_082C5E5C
 	thumb_func_end CreateRButtonSprites
 
 	thumb_func_start UpdateRButtonLabel
-UpdateRButtonLabel: @ 0x08020898
+UpdateRButtonLabel:
 	push {r4, lr}
 	bl GetCurrentKeyboardPage
 	lsls r0, r0, #0x18

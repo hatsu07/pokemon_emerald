@@ -148,7 +148,7 @@ _081A5D1C: .4byte 0x00000CB2
 _081A5D20: .4byte 0x00000CDC
 _081A5D24: .4byte gBattleFactoryWinStreakFlags
 _081A5D28: .4byte 0x00000DE2
-_081A5D2C: .4byte 0x03001284
+_081A5D2C: .4byte sBattleFactoryWork1
 _081A5D30: .4byte 0x03005AEC
 _081A5D34: .4byte 0x0000FFFF
 _081A5D38: .4byte 0x03005FD8
@@ -349,7 +349,7 @@ _081A5EC0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081A5EC8: .4byte 0x03001284
+_081A5EC8: .4byte sBattleFactoryWork1
 _081A5ECC: .4byte 0x00000DF2
 _081A5ED0: .4byte gSpecialVar_0x8006
 	thumb_func_end SetBattleFactoryData
@@ -424,7 +424,7 @@ SetPerformedRentalSwap: @ 0x081A5F3C
 	strb r0, [r1]
 	bx lr
 	.align 2, 0
-_081A5F44: .4byte 0x03001284
+_081A5F44: .4byte sBattleFactoryWork1
 	thumb_func_end SetPerformedRentalSwap
 
 	thumb_func_start GenerateOpponentMons

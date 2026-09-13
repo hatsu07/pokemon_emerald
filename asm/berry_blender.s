@@ -20,7 +20,7 @@ Blender_ControlHitPitch: @ 0x0807F170
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807F190: .4byte 0x03007550
+_0807F190: .4byte gMPlayInfo_SE2
 _0807F194: .4byte 0x0000FFFF
 _0807F198: .4byte sBerryBlender
 	thumb_func_end Blender_ControlHitPitch
@@ -1910,7 +1910,7 @@ _08080150: .4byte gBerryBlenderData_0830FBAE
 	thumb_func_end Blender_SetOpponentsBerryData
 
 	thumb_func_start SetPlayerIdMaps
-SetPlayerIdMaps: @ 0x08080154
+SetPlayerIdMaps:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r7, _080801BC
@@ -2727,7 +2727,7 @@ _08080810: .4byte 0x00000193
 	thumb_func_end CB2_StartBlenderLocal
 
 	thumb_func_start ResetLinkCmds
-ResetLinkCmds: @ 0x08080814
+ResetLinkCmds:
 	push {lr}
 	ldr r3, _08080834
 	movs r0, #0
@@ -2746,7 +2746,7 @@ _0808081E:
 	bx r0
 	.align 2, 0
 _08080834: .4byte 0x030031B0
-_08080838: .4byte 0x03003130
+_08080838: .4byte sLinkWork23
 	thumb_func_end ResetLinkCmds
 
 	thumb_func_start Task_OpponentMiss
@@ -2784,12 +2784,12 @@ _08080874:
 	bx r0
 	.align 2, 0
 _0808087C: .4byte 0x03005B60
-_08080880: .4byte 0x03003130
+_08080880: .4byte sLinkWork23
 _08080884: .4byte 0x00002345
 	thumb_func_end Task_OpponentMiss
 
 	thumb_func_start CreateOpponentMissTask
-CreateOpponentMissTask: @ 0x08080888
+CreateOpponentMissTask:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2878,7 +2878,7 @@ _08080930: .4byte 0x03005B60
 _08080934: .4byte 0x00000123
 _08080938: .4byte 0x0000028F
 _0808093C: .4byte 0x000001F3
-_08080940: .4byte 0x03003130
+_08080940: .4byte sLinkWork23
 _08080944: .4byte 0x00004523
 _08080948:
 	ldr r1, _08080954
@@ -2888,7 +2888,7 @@ _0808094C:
 	ldr r0, _08080958
 	b _080809BA
 	.align 2, 0
-_08080954: .4byte 0x03003130
+_08080954: .4byte sLinkWork23
 _08080958: .4byte 0x00005432
 _0808095C:
 	ldr r0, _08080978
@@ -2907,7 +2907,7 @@ _0808095C:
 	b _080809BA
 	.align 2, 0
 _08080978: .4byte 0x000005DB
-_0808097C: .4byte 0x03003130
+_0808097C: .4byte sLinkWork23
 _08080980: .4byte 0x00005432
 _08080984:
 	cmp r1, #9
@@ -2926,7 +2926,7 @@ _0808098A:
 	ldr r0, _080809A4
 	b _080809BA
 	.align 2, 0
-_080809A0: .4byte 0x03003130
+_080809A0: .4byte sLinkWork23
 _080809A4: .4byte 0x00005432
 _080809A8:
 	cmp r3, #0x1d
@@ -2949,7 +2949,7 @@ _080809BC:
 	movs r0, #1
 	b _080809E0
 	.align 2, 0
-_080809C8: .4byte 0x03003130
+_080809C8: .4byte sLinkWork23
 _080809CC: .4byte 0x00004523
 _080809D0: .4byte 0x03005B60
 _080809D4:
@@ -3042,7 +3042,7 @@ _08080A7C: .4byte 0x03005B60
 _08080A80: .4byte 0x00000123
 _08080A84: .4byte 0x0000028F
 _08080A88: .4byte 0x000001F3
-_08080A8C: .4byte 0x03003130
+_08080A8C: .4byte sLinkWork23
 _08080A90: .4byte 0x00004523
 _08080A94:
 	ldr r1, _08080A9C
@@ -3050,7 +3050,7 @@ _08080A94:
 	strh r0, [r1, #0x24]
 	b _08080ACC
 	.align 2, 0
-_08080A9C: .4byte 0x03003130
+_08080A9C: .4byte sLinkWork23
 _08080AA0: .4byte 0x00005432
 _08080AA4:
 	cmp r2, #0x41
@@ -3082,7 +3082,7 @@ _08080ACC:
 	movs r0, #1
 	b _08080B08
 	.align 2, 0
-_08080AD8: .4byte 0x03003130
+_08080AD8: .4byte sLinkWork23
 _08080ADC: .4byte 0x00004523
 _08080AE0: .4byte 0x00005432
 _08080AE4: .4byte 0x03005B60
@@ -3094,7 +3094,7 @@ _08080AE8:
 	strh r0, [r2, #8]
 	b _08080B0A
 	.align 2, 0
-_08080AF4: .4byte 0x03003130
+_08080AF4: .4byte sLinkWork23
 _08080AF8: .4byte 0x00004523
 _08080AFC:
 	ldr r0, _08080B10
@@ -3185,7 +3185,7 @@ _08080BA0: .4byte 0x03005B60
 _08080BA4: .4byte 0x00000123
 _08080BA8: .4byte 0x0000028F
 _08080BAC: .4byte 0x000001F3
-_08080BB0: .4byte 0x03003130
+_08080BB0: .4byte sLinkWork23
 _08080BB4: .4byte 0x00004523
 _08080BB8:
 	ldr r1, _08080BC0
@@ -3193,7 +3193,7 @@ _08080BB8:
 	strh r0, [r1, #0x34]
 	b _08080BFA
 	.align 2, 0
-_08080BC0: .4byte 0x03003130
+_08080BC0: .4byte sLinkWork23
 _08080BC4: .4byte 0x00005432
 _08080BC8:
 	cmp r2, #0x3c
@@ -3202,7 +3202,7 @@ _08080BC8:
 	ldr r0, _08080BD8
 	b _08080BEC
 	.align 2, 0
-_08080BD4: .4byte 0x03003130
+_08080BD4: .4byte sLinkWork23
 _08080BD8: .4byte 0x00004523
 _08080BDC:
 	adds r0, r2, #0
@@ -3229,7 +3229,7 @@ _08080BFA:
 	movs r0, #1
 	b _08080C34
 	.align 2, 0
-_08080C08: .4byte 0x03003130
+_08080C08: .4byte sLinkWork23
 _08080C0C: .4byte 0x00005432
 _08080C10: .4byte 0x03005B60
 _08080C14:
@@ -3240,7 +3240,7 @@ _08080C14:
 	strh r0, [r2, #8]
 	b _08080C36
 	.align 2, 0
-_08080C20: .4byte 0x03003130
+_08080C20: .4byte sLinkWork23
 _08080C24: .4byte 0x00004523
 _08080C28:
 	ldr r0, _08080C3C
@@ -3292,7 +3292,7 @@ Task_HandleBerryMaster: @ 0x08080C40
 	.align 2, 0
 _08080C7C: .4byte sBerryBlender
 _08080C80: .4byte 0x03005B60
-_08080C84: .4byte 0x03003130
+_08080C84: .4byte sLinkWork23
 _08080C88: .4byte 0x00004523
 _08080C8C:
 	ldr r0, _08080CA0
@@ -3729,7 +3729,7 @@ _08080FD6:
 	.align 2, 0
 _08080FF0: .4byte gSpecialVar_0x8004
 _08080FF4: .4byte 0x030031B0
-_08080FF8: .4byte 0x03003130
+_08080FF8: .4byte sLinkWork23
 _08080FFC: .4byte 0x00004444
 _08081000: .4byte sBerryBlender
 _08081004: .4byte 0x00005432
@@ -3894,11 +3894,11 @@ _0808113E:
 _08081150: .4byte 0x030074D0
 _08081154: .4byte sBerryBlender
 _08081158: .4byte gSpecialVar_0x8004
-_0808115C: .4byte 0x03003130
+_0808115C: .4byte sLinkWork23
 	thumb_func_end UpdateOpponentScores
 
 	thumb_func_start HandlePlayerInput
-HandlePlayerInput: @ 0x08081160
+HandlePlayerInput:
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	movs r6, #0
@@ -3943,7 +3943,7 @@ _08081176:
 _080811B0: .4byte 0x030031C4
 _080811B4: .4byte sBerryBlender
 _080811B8: .4byte 0x03005AF0
-_080811BC: .4byte 0x03002360
+_080811BC: .4byte gMain
 _080811C0: .4byte 0x00000201
 _080811C4:
 	ldr r0, _08081218
@@ -3989,7 +3989,7 @@ _080811D6:
 	ldr r0, _08081228
 	b _08081244
 	.align 2, 0
-_08081218: .4byte 0x03002360
+_08081218: .4byte gMain
 _0808121C: .4byte sBerryBlender
 _08081220: .4byte gSprites
 _08081224: .4byte 0x030031B0
@@ -4061,7 +4061,7 @@ _0808129A:
 _080812A0: .4byte 0x030031B0
 _080812A4: .4byte 0x00002345
 _080812A8: .4byte gEnableContestDebugging
-_080812AC: .4byte 0x03002360
+_080812AC: .4byte gMain
 _080812B0: .4byte 0x00000123
 	thumb_func_end HandlePlayerInput
 
@@ -4160,7 +4160,7 @@ Blender_DummiedOutFunc: @ 0x0808137C
 	thumb_func_end Blender_DummiedOutFunc
 
 	thumb_func_start AreBlenderBerriesSame
-AreBlenderBerriesSame: @ 0x08081380
+AreBlenderBerriesSame:
 	push {r4, r5, lr}
 	lsls r1, r1, #0x18
 	lsls r2, r2, #0x18
@@ -4821,7 +4821,7 @@ _0808181C: .4byte 0x03000DE8
 	thumb_func_end Blender_CalculatePokeblock
 
 	thumb_func_start BlenderDebug_CalculatePokeblock
-BlenderDebug_CalculatePokeblock: @ 0x08081820
+BlenderDebug_CalculatePokeblock:
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, [sp, #0xc]
@@ -5175,7 +5175,7 @@ _08081AE2:
 	b _08081EBA
 	.align 2, 0
 _08081AE8: .4byte sBerryBlender
-_08081AEC: .4byte 0x03007550
+_08081AEC: .4byte gMPlayInfo_SE2
 .LCB2_HandleBlenderEndGame_Case2:
 	bl GetMultiplayerId
 	lsls r0, r0, #0x18
@@ -5853,7 +5853,7 @@ _0808205A:
 	thumb_func_end LinkPlayAgainHandleSaving
 
 	thumb_func_start CB2_HandlePlayerLinkPlayAgainChoice
-CB2_HandlePlayerLinkPlayAgainChoice: @ 0x08082060
+CB2_HandlePlayerLinkPlayAgainChoice:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r1, _08082080
@@ -6191,7 +6191,7 @@ _0808233C: .4byte sBerryBlender
 	thumb_func_end CB2_HandlePlayerLinkPlayAgainChoice
 
 	thumb_func_start CB2_HandlePlayerPlayAgainChoice
-CB2_HandlePlayerPlayAgainChoice: @ 0x08082340
+CB2_HandlePlayerPlayAgainChoice:
 	push {r4, r5, r6, lr}
 	ldr r1, _0808235C
 	ldr r0, [r1]
@@ -6414,7 +6414,7 @@ _080824FC:
 	b _08082542
 	.align 2, 0
 _08082528: .4byte 0x030031C4
-_0808252C: .4byte 0x03003130
+_0808252C: .4byte sLinkWork23
 _08082530: .4byte 0x00002FFF
 _08082534: .4byte 0x00001111
 _08082538: .4byte 0x00009999
@@ -6505,7 +6505,7 @@ _080825B8:
 	ldr r0, _080825F0
 	b _080825FC
 	.align 2, 0
-_080825E4: .4byte 0x03003130
+_080825E4: .4byte sLinkWork23
 _080825E8: .4byte 0x00002FFF
 _080825EC: .4byte 0x00008888
 _080825F0: .4byte 0x00007779
@@ -6676,7 +6676,7 @@ _08082730: .4byte sBerryBlender
 	thumb_func_end DrawBlenderCenter
 
 	thumb_func_start GetBlenderArrowPosition
-GetBlenderArrowPosition: @ 0x08082734
+GetBlenderArrowPosition:
 	ldr r0, _08082740
 	ldr r0, [r0]
 	adds r0, #0x4a
@@ -6687,7 +6687,7 @@ _08082740: .4byte sBerryBlender
 	thumb_func_end GetBlenderArrowPosition
 
 	thumb_func_start UpdateBlenderCenter
-UpdateBlenderCenter: @ 0x08082744
+UpdateBlenderCenter:
 	push {r4, lr}
 	movs r1, #0
 	ldr r4, _0808279C
@@ -6762,7 +6762,7 @@ _080827AC:
 	bl DrawBlenderCenter
 	b _08082806
 	.align 2, 0
-_080827E0: .4byte 0x03003130
+_080827E0: .4byte sLinkWork23
 _080827E4: .4byte sBerryBlender
 _080827E8:
 	ldr r0, _0808280C
@@ -6788,7 +6788,7 @@ _0808280C: .4byte sBerryBlender
 	thumb_func_end UpdateBlenderCenter
 
 	thumb_func_start BerryBlender_SetBackgroundsPos
-BerryBlender_SetBackgroundsPos: @ 0x08082810
+BerryBlender_SetBackgroundsPos:
 	push {r4, r5, r6, lr}
 	ldr r4, _08082854
 	ldr r0, [r4]
@@ -6823,7 +6823,7 @@ _08082854: .4byte sBerryBlender
 	thumb_func_end BerryBlender_SetBackgroundsPos
 
 	thumb_func_start SpriteCB_Particle
-SpriteCB_Particle: @ 0x08082858
+SpriteCB_Particle:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x2e]
@@ -6975,7 +6975,7 @@ _08082980: .4byte SpriteCB_Particle
 	thumb_func_end CreateParticleSprites
 
 	thumb_func_start SpriteCB_ScoreSymbol
-SpriteCB_ScoreSymbol: @ 0x08082984
+SpriteCB_ScoreSymbol:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x2e]
@@ -7339,7 +7339,7 @@ _08082C16:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08082C1C: .4byte 0x06006000
+_08082C1C: .4byte VRAM + 0x6000
 _08082C20: .4byte 0x000080E9
 _08082C24: .4byte 0xFFFF80E1
 _08082C28: .4byte 0x000080E1
@@ -7432,7 +7432,7 @@ _08082C6C:
 	bx r0
 	.align 2, 0
 _08082CCC: .4byte sBerryBlender
-_08082CD0: .4byte 0x06006458
+_08082CD0: .4byte VRAM + 0x6458
 _08082CD4: .4byte 0x00008072
 	thumb_func_end UpdateRPM
 
@@ -8036,7 +8036,7 @@ _08083192:
 	ldr r1, [r4]
 	b _08083248
 	.align 2, 0
-_08083198: .4byte 0x03002360
+_08083198: .4byte gMain
 .LBlender_PrintBlendingResults_Case5:
 	movs r0, #5
 	movs r1, #1
@@ -8233,7 +8233,7 @@ _0808334C: .4byte gBerryBlenderData_0830F6FB
 	thumb_func_end Blender_PrintMadePokeblockString
 
 	thumb_func_start Blender_SortBasedOnPoints
-Blender_SortBasedOnPoints: @ 0x08083350
+Blender_SortBasedOnPoints:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8788,7 +8788,7 @@ _0808379C:
 	strb r0, [r1]
 	b _080837B6
 	.align 2, 0
-_080837A4: .4byte 0x03002360
+_080837A4: .4byte gMain
 _080837A8: .4byte sBerryBlender
 .LBlender_PrintBlendingRanking_Case6:
 	ldr r1, [r2]

@@ -2459,7 +2459,7 @@ UpdateOrbEffectBlend: @ 0x080AFBC4
 	lsrs r5, r0, #0x18
 	b _080AFBF2
 	.align 2, 0
-_080AFBE4: .4byte 0x04000052
+_080AFBE4: .4byte REG_BLDALPHA
 _080AFBE8:
 	cmp r4, #0xf
 	bhi _080AFBF2
@@ -2590,9 +2590,9 @@ _080AFC40: .4byte .LTask_OrbEffect_JumpTable
 	strh r0, [r5]
 	b _080AFE28
 	.align 2, 0
-_080AFD00: .4byte 0x04000050
-_080AFD04: .4byte 0x04000052
-_080AFD08: .4byte 0x04000048
+_080AFD00: .4byte REG_BLDCNT
+_080AFD04: .4byte REG_BLDALPHA
+_080AFD08: .4byte REG_WININ
 _080AFD0C: .4byte 0x0400004A
 _080AFD10: .4byte sBlendTarget2ObjBackdropMasks
 _080AFD14: .4byte 0x0000070C

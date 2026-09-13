@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start CheckObjectGraphicsInFrontOfPlayer
-CheckObjectGraphicsInFrontOfPlayer: @ 0x08135478
+CheckObjectGraphicsInFrontOfPlayer:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r5, r5, #0x18
@@ -133,7 +133,7 @@ _0813557C: .4byte Task_DoFieldMove_ShowMonAfterPose
 	thumb_func_end Task_DoFieldMove_Init
 
 	thumb_func_start Task_DoFieldMove_ShowMonAfterPose
-Task_DoFieldMove_ShowMonAfterPose: @ 0x08135580
+Task_DoFieldMove_ShowMonAfterPose:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r4, r0, #0x18
@@ -249,7 +249,7 @@ _0813566C: .4byte Task_DoFieldMove_RunFunc
 	thumb_func_end Task_DoFieldMove_WaitForMon
 
 	thumb_func_start Task_DoFieldMove_RunFunc
-Task_DoFieldMove_RunFunc: @ 0x08135670
+Task_DoFieldMove_RunFunc:
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
@@ -331,7 +331,7 @@ _08135714: .4byte FieldCallback_RockSmash + 1
 	thumb_func_end SetUpFieldMove_RockSmash
 
 	thumb_func_start FieldCallback_RockSmash
-FieldCallback_RockSmash: @ 0x08135718
+FieldCallback_RockSmash:
 	push {lr}
 	bl GetCursorSelectionMonId
 	ldr r1, _08135730
@@ -348,7 +348,7 @@ _08135734: .4byte EventScript_UseRockSmash
 	thumb_func_end FieldCallback_RockSmash
 
 	thumb_func_start FldEff_UseRockSmash
-FldEff_UseRockSmash: @ 0x08135738
+FldEff_UseRockSmash:
 	push {lr}
 	bl oei_task_add
 	lsls r0, r0, #0x18
@@ -373,7 +373,7 @@ _08135764: .4byte FldEff_UseRockSmashFinish + 1
 	thumb_func_end FldEff_UseRockSmash
 
 	thumb_func_start FldEff_UseRockSmashFinish
-FldEff_UseRockSmashFinish: @ 0x08135768
+FldEff_UseRockSmashFinish:
 	push {lr}
 	movs r0, #0x83
 	bl PlaySE
@@ -386,7 +386,7 @@ FldEff_UseRockSmashFinish: @ 0x08135768
 	thumb_func_end FldEff_UseRockSmashFinish
 
 	thumb_func_start SetUpFieldMove_Dig
-SetUpFieldMove_Dig: @ 0x08135780
+SetUpFieldMove_Dig:
 	push {lr}
 	bl CanUseEscapeRopeOnCurrMap
 	lsls r0, r0, #0x18
@@ -461,7 +461,7 @@ _0813580C: .4byte FldEff_UseDigFinish + 1
 	thumb_func_end FldEff_UseDig
 
 	thumb_func_start FldEff_UseDigFinish
-FldEff_UseDigFinish: @ 0x08135810
+FldEff_UseDigFinish:
 	push {r4, lr}
 	movs r0, #0x26
 	bl FieldEffectActiveListRemove

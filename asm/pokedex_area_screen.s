@@ -89,7 +89,7 @@ _0813CAC4: .4byte sPokedexAreaScreen
 	.align 2, 0
 _0813CAE0: .4byte sAreaGlow_Pal
 _0813CAE4: .4byte gPlttBufferUnfaded + 0x140
-_0813CAE8: .4byte 0x04000008
+_0813CAE8: .4byte REG_BG0CNT
 .LDrawAreaGlow_Case4:
 	ldr r1, _0813CAF8
 	movs r0, #2
@@ -1684,7 +1684,7 @@ _0813D6FC:
 	bl PlaySE
 	b _0813D79C
 	.align 2, 0
-_0813D714: .4byte 0x03002360
+_0813D714: .4byte gMain
 _0813D718:
 	movs r0, #0x10
 	ands r0, r2
@@ -1931,10 +1931,10 @@ _0813D8DC:
 	.align 2, 0
 _0813D8FC: .4byte sAreaMarkerSpriteSheet
 _0813D900: .4byte sAreaMarkerSpritePalette
-_0813D904: .4byte 0x03001204
-_0813D908: .4byte 0x03001200
+_0813D904: .4byte sPokedexAreaScreenWork5
+_0813D908: .4byte sPokedexAreaScreenWork3
 _0813D90C: .4byte sPokedexAreaScreen
-_0813D910: .4byte 0x03001202
+_0813D910: .4byte sPokedexAreaScreenWork4
 _0813D914: .4byte 0x030011FC
 _0813D918: .4byte gRegionMapEntries
 _0813D91C: .4byte 0x030011FE

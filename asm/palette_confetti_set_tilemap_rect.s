@@ -5,7 +5,7 @@
 
 
 	thumb_func_start SetTilemapRect_Unused
-SetTilemapRect_Unused: @ 0x08152110
+SetTilemapRect_Unused:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

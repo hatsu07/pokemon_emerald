@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AnimMonMoveCircular_Step
-AnimMonMoveCircular_Step: @ 0x08113808
+AnimMonMoveCircular_Step:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x34]
@@ -168,7 +168,7 @@ _0811394C: .4byte TranslateSpriteLinearAndFlicker
 	thumb_func_end AnimOutrageFlame
 
 	thumb_func_start StartDragonFireTranslation
-StartDragonFireTranslation: @ 0x08113950
+StartDragonFireTranslation:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl SetSpriteCoordsToAnimAttackerCoords
@@ -557,7 +557,7 @@ AnimTask_DragonDanceWaver: @ 0x08113C38
 	.align 2, 0
 _08113C64: .4byte 0x03005B60
 _08113C68: .4byte gBattleAnimAttacker
-_08113C6C: .4byte 0x04000014
+_08113C6C: .4byte REG_BG1HOFS
 _08113C70: .4byte gBattle_BG1_X
 _08113C74:
 	ldr r0, _08113CF0
@@ -624,7 +624,7 @@ _08113CD8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08113CF0: .4byte 0x04000018
+_08113CF0: .4byte REG_BG2HOFS
 _08113CF4: .4byte gBattle_BG2_X
 _08113CF8: .4byte 0xA2600001
 _08113CFC: .4byte gBattleAnimAttacker

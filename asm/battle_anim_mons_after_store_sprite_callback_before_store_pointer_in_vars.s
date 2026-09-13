@@ -1394,7 +1394,7 @@ ClearBattleAnimBg: @ 0x080A6530
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A6584: .4byte 0x05000800
+_080A6584: .4byte PLTT + 0x800
 	thumb_func_end ClearBattleAnimBg
 
 	thumb_func_start AnimLoadCompressedBgGfx
@@ -1434,7 +1434,7 @@ AnimLoadCompressedBgGfx: @ 0x080A6588
 	bx r0
 	.align 2, 0
 _080A65D0: .4byte gBattleAnimBgTileBuffer
-_080A65D4: .4byte 0x05000800
+_080A65D4: .4byte PLTT + 0x800
 	thumb_func_end AnimLoadCompressedBgGfx
 
 	thumb_func_start InitAnimBgTilemapBuffer
@@ -2624,7 +2624,7 @@ _080A6E60:
 	.align 2, 0
 _080A6E68: .4byte gPlttBufferUnfaded
 _080A6E6C: .4byte gPlttBufferFaded
-_080A6E70: .4byte 0x04000008
+_080A6E70: .4byte REG_BG0CNT
 	thumb_func_end SetGreyscaleOrOriginalPalette
 
 	thumb_func_start GetBattlePalettesMask

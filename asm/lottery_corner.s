@@ -25,7 +25,7 @@ _0817740C: .4byte 0x00004045
 	thumb_func_end ResetLotteryCorner
 
 	thumb_func_start SetRandomLotteryNumber
-SetRandomLotteryNumber: @ 0x08177410
+SetRandomLotteryNumber:
 	push {r4, r5, lr}
 	lsls r0, r0, #0x10
 	lsrs r4, r0, #0x10
@@ -63,7 +63,7 @@ _08177454: .4byte 0x00003039
 	thumb_func_end SetRandomLotteryNumber
 
 	thumb_func_start RetrieveLotteryNumber
-RetrieveLotteryNumber: @ 0x08177458
+RetrieveLotteryNumber:
 	push {lr}
 	bl GetLotteryNumber
 	ldr r1, _08177468
@@ -281,7 +281,7 @@ _08177614: .4byte gStringVar1
 	thumb_func_end PickLotteryCornerTicket
 
 	thumb_func_start GetMatchingDigits
-GetMatchingDigits: @ 0x08177618
+GetMatchingDigits:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -400,7 +400,7 @@ SetLotteryNumber16_Unused: @ 0x081776F0
 	thumb_func_end SetLotteryNumber16_Unused
 
 	thumb_func_start VBlankCB_Diploma
-VBlankCB_Diploma: @ 0x08177700
+VBlankCB_Diploma:
 	push {lr}
 	bl LoadOam
 	bl ProcessSpriteCopyRequests
@@ -411,7 +411,7 @@ VBlankCB_Diploma: @ 0x08177700
 	thumb_func_end VBlankCB_Diploma
 
 	thumb_func_start CB2_ShowDiploma
-CB2_ShowDiploma: @ 0x08177714
+CB2_ShowDiploma:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #0

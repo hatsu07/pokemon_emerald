@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start nullsub_21
-nullsub_21: @ 0x08057068
+nullsub_21:
 	bx lr
 	.align 2, 0
 	thumb_func_end nullsub_21
@@ -90,7 +90,7 @@ _08057110: .4byte gBitTable
 	thumb_func_end PlayerBufferExecCompleted
 
 	thumb_func_start PlayerBufferRunCommand
-PlayerBufferRunCommand: @ 0x08057114
+PlayerBufferRunCommand:
 	push {lr}
 	ldr r2, _08057148
 	ldr r1, _0805714C
@@ -130,7 +130,7 @@ _08057160:
 	thumb_func_end PlayerBufferRunCommand
 
 	thumb_func_start CompleteOnBankSpritePosX_0
-CompleteOnBankSpritePosX_0: @ 0x08057164
+CompleteOnBankSpritePosX_0:
 	push {lr}
 	ldr r2, _0805718C
 	ldr r1, _08057190
@@ -157,7 +157,7 @@ _08057194: .4byte gActiveBattler
 	thumb_func_end CompleteOnBankSpritePosX_0
 
 	thumb_func_start PlayerHandleInputChooseAction
-PlayerHandleInputChooseAction: @ 0x08057198
+PlayerHandleInputChooseAction:
 	push {r4, r5, r6, r7, lr}
 	ldr r3, _080571E8
 	ldr r4, _080571EC
@@ -198,7 +198,7 @@ PlayerHandleInputChooseAction: @ 0x08057198
 	.align 2, 0
 _080571E8: .4byte gBattleBufferA
 _080571EC: .4byte gActiveBattler
-_080571F0: .4byte 0x03002360
+_080571F0: .4byte gMain
 _080571F4: .4byte 0x03005AF0
 _080571F8: .4byte gPlayerDpadHoldFrames
 _080571FC:
@@ -229,7 +229,7 @@ _08057200:
 	b _080573D2
 	.align 2, 0
 _08057230: .4byte gPlayerDpadHoldFrames
-_08057234: .4byte 0x03002360
+_08057234: .4byte gMain
 _08057238: .4byte gActionSelectionCursor
 _0805723C: .4byte gActiveBattler
 _08057240:
@@ -453,7 +453,7 @@ _080573F8:
 	thumb_func_end PlayerHandleInputChooseAction
 
 	thumb_func_start UnusedEndBounceEffect
-UnusedEndBounceEffect: @ 0x08057400
+UnusedEndBounceEffect:
 	push {r4, lr}
 	ldr r4, _08057428
 	ldrb r0, [r4]
@@ -478,7 +478,7 @@ _08057430: .4byte HandleInputChooseTarget
 	thumb_func_end UnusedEndBounceEffect
 
 	thumb_func_start HandleInputChooseTarget
-HandleInputChooseTarget: @ 0x08057434
+HandleInputChooseTarget:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r1, _08057494
@@ -531,7 +531,7 @@ _08057476:
 _08057494: .4byte gBattleControllerPlayerData_082ECF80
 _08057498: .4byte 0x03005AD4
 _0805749C: .4byte gBattlersCount
-_080574A0: .4byte 0x03002360
+_080574A0: .4byte gMain
 _080574A4: .4byte 0x03005AF0
 _080574A8: .4byte gPlayerDpadHoldFrames
 _080574AC:
@@ -971,7 +971,7 @@ HandleInputChooseMove: @ 0x0805780C
 	.align 2, 0
 _08057840: .4byte gActiveBattler
 _08057844: .4byte gBattleBufferA + 4
-_08057848: .4byte 0x03002360
+_08057848: .4byte gMain
 _0805784C: .4byte 0x03005AF0
 _08057850: .4byte gPlayerDpadHoldFrames
 _08057854:
@@ -1573,7 +1573,7 @@ _08057D26:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08057D30: .4byte 0x03002360
+_08057D30: .4byte gMain
 _08057D34: .4byte gBattle_BG0_X
 _08057D38: .4byte gBattle_BG0_Y
 _08057D3C: .4byte gMoveSelectionCursor
@@ -2047,7 +2047,7 @@ _080580B8:
 	bl MoveSelectionCreateCursorAt
 	b _08058142
 	.align 2, 0
-_080580E0: .4byte 0x03002360
+_080580E0: .4byte gMain
 _080580E4: .4byte gMoveSelectionCursor
 _080580E8: .4byte gActiveBattler
 _080580EC: .4byte 0x03005AD4
@@ -2297,7 +2297,7 @@ _080582F8:
 	thumb_func_end HandleMoveSwitching
 
 	thumb_func_start SetLinkBattleEndCallbacks
-SetLinkBattleEndCallbacks: @ 0x08058308
+SetLinkBattleEndCallbacks:
 	push {lr}
 	ldr r0, _08058350
 	ldrb r0, [r0]
@@ -2333,7 +2333,7 @@ _08058348:
 	.align 2, 0
 _08058350: .4byte 0x0300319C
 _08058354: .4byte 0x030031C4
-_08058358: .4byte 0x03002360
+_08058358: .4byte gMain
 _0805835C: .4byte 0x00000439
 _08058360: .4byte 0x03005A60
 _08058364: .4byte CB2_InitEndLinkBattle
@@ -2369,7 +2369,7 @@ _080583A8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080583AC: .4byte 0x03002360
+_080583AC: .4byte gMain
 _080583B0: .4byte 0x00000439
 _080583B4: .4byte 0x03005A60
 _080583B8: .4byte CB2_InitEndLinkBattle
@@ -2440,13 +2440,13 @@ _08058442:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08058448: .4byte 0x03002360
+_08058448: .4byte gMain
 _0805844C: .4byte 0x00000439
 _08058450: .4byte 0x03005A60
 	thumb_func_end SetBattleEndCallbacks
 
 	thumb_func_start PlayerCompleteOnBattlerSpriteCallbackDummy
-PlayerCompleteOnBattlerSpriteCallbackDummy: @ 0x08058454
+PlayerCompleteOnBattlerSpriteCallbackDummy:
 	push {lr}
 	ldr r2, _0805847C
 	ldr r1, _08058480
@@ -2556,7 +2556,7 @@ _08058530: .4byte 0x03005AF0
 	thumb_func_end PlayerFreeTrainerSpriteAfterSlide
 
 	thumb_func_start PlayerIntro_DelayAndEnd
-PlayerIntro_DelayAndEnd: @ 0x08058534
+PlayerIntro_DelayAndEnd:
 	push {r4, lr}
 	ldr r4, _08058574
 	ldr r1, [r4]
@@ -2816,7 +2816,7 @@ _0805874C: .4byte PlayerIntro_DelayAndEnd
 	thumb_func_end PlayerIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start PlayerIntro_TryShinyAnimShowHealthbox
-PlayerIntro_TryShinyAnimShowHealthbox: @ 0x08058750
+PlayerIntro_TryShinyAnimShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3881,7 +3881,7 @@ _0805900C: .4byte PlayerTask_GiveExpWithExpBar
 	thumb_func_end PlayerTask_PrepareToGiveExpWithExpBar
 
 	thumb_func_start PlayerTask_GiveExpWithExpBar
-PlayerTask_GiveExpWithExpBar: @ 0x08059010
+PlayerTask_GiveExpWithExpBar:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4033,7 +4033,7 @@ _08059150: .4byte PlayerHandleCmd42
 	thumb_func_end PlayerTask_GiveExpWithExpBar
 
 	thumb_func_start Task_LaunchLvlUpAnim
-Task_LaunchLvlUpAnim: @ 0x08059154
+Task_LaunchLvlUpAnim:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
@@ -4277,7 +4277,7 @@ _08059350: .4byte 0x03005AD0
 	thumb_func_end PlayerFreeMonSpriteAfterFaintAnim
 
 	thumb_func_start PlayerFreeMonSpriteAfterSwitchOutAnim
-PlayerFreeMonSpriteAfterSwitchOutAnim: @ 0x08059354
+PlayerFreeMonSpriteAfterSwitchOutAnim:
 	push {r4, r5, r6, lr}
 	ldr r0, _080593B0
 	ldr r0, [r0]
@@ -4387,7 +4387,7 @@ _08059434: .4byte 0x03005ADC
 	thumb_func_end OpenPartyMenuToChooseMon
 
 	thumb_func_start WaitForMonSelection
-WaitForMonSelection: @ 0x08059438
+WaitForMonSelection:
 	push {lr}
 	ldr r0, _08059468
 	ldr r1, [r0, #4]
@@ -4411,7 +4411,7 @@ WaitForMonSelection: @ 0x08059438
 	bl BtlController_EmitChosenMonReturnValue
 	b _0805948A
 	.align 2, 0
-_08059468: .4byte 0x03002360
+_08059468: .4byte gMain
 _0805946C: .4byte BattleMainCB2
 _08059470: .4byte gPaletteFade
 _08059474: .4byte gPartyMenuUseExitCallback
@@ -4497,7 +4497,7 @@ _08059516:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0805951C: .4byte 0x03002360
+_0805951C: .4byte gMain
 _08059520: .4byte BattleMainCB2
 _08059524: .4byte gPaletteFade
 _08059528: .4byte gSpecialVar_ItemId
@@ -4536,7 +4536,7 @@ _08059564: .4byte gActiveBattler
 	thumb_func_end PlayerCompleteOnSpecialAnimDone
 
 	thumb_func_start PlayerDoHitAnimBlinkSpriteEffect
-PlayerDoHitAnimBlinkSpriteEffect: @ 0x08059568
+PlayerDoHitAnimBlinkSpriteEffect:
 	push {r4, lr}
 	ldr r1, _080595A4
 	ldr r0, _080595A8
@@ -4666,7 +4666,7 @@ _0805963C:
 	bl BtlController_EmitTwoReturnValues
 	b _08059686
 	.align 2, 0
-_08059674: .4byte 0x03002360
+_08059674: .4byte gMain
 _08059678: .4byte 0x03005AD4
 _0805967C:
 	movs r0, #1
@@ -4698,7 +4698,7 @@ _080596B0:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080596B8: .4byte 0x03002360
+_080596B8: .4byte gMain
 	thumb_func_end PlayerHandleYesNoInput
 
 	thumb_func_start MoveSelectionDisplayMoveNames
@@ -4761,7 +4761,7 @@ _08059730: .4byte gMoveNames
 	thumb_func_end MoveSelectionDisplayMoveNames
 
 	thumb_func_start MoveSelectionDisplayPPString
-MoveSelectionDisplayPPString: @ 0x08059734
+MoveSelectionDisplayPPString:
 	push {r4, lr}
 	ldr r4, _08059760
 	ldr r1, _08059764
@@ -4921,7 +4921,7 @@ MoveSelectionCreateCursorAt: @ 0x0805983C
 	thumb_func_end MoveSelectionCreateCursorAt
 
 	thumb_func_start MoveSelectionDestroyCursorAt
-MoveSelectionDestroyCursorAt: @ 0x08059884
+MoveSelectionDestroyCursorAt:
 	push {lr}
 	sub sp, #0x10
 	adds r3, r0, #0
@@ -4994,7 +4994,7 @@ SetCB2ToReshowScreenAfterMenu: @ 0x080598C8
 	thumb_func_end SetCB2ToReshowScreenAfterMenu
 
 	thumb_func_start ActionSelectionDestroyCursorAt
-ActionSelectionDestroyCursorAt: @ 0x08059910
+ActionSelectionDestroyCursorAt:
 	push {lr}
 	sub sp, #0x10
 	adds r3, r0, #0

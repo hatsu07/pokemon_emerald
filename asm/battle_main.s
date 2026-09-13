@@ -57,7 +57,7 @@ _08036624:
 	thumb_func_end CB2_InitBattle
 
 	thumb_func_start CB2_InitBattleInternal
-CB2_InitBattleInternal: @ 0x08036628
+CB2_InitBattleInternal:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0
@@ -111,7 +111,7 @@ CB2_InitBattleInternal: @ 0x08036628
 	strh r0, [r1]
 	b _08036712
 	.align 2, 0
-_080366A0: .4byte 0x05006000
+_080366A0: .4byte PLTT + 0x6000
 _080366A4: .4byte 0x00005051
 _080366A8: .4byte gBattle_WIN0H
 _080366AC: .4byte gBattleTypeFlags
@@ -323,7 +323,7 @@ _08036888: .4byte 0x01000002
 _0803688C: .4byte gEnemyParty
 _08036890: .4byte gTrainerBattleOpponent_A
 _08036894: .4byte gTrainerBattleOpponent_B
-_08036898: .4byte 0x03002360
+_08036898: .4byte gMain
 _0803689C: .4byte 0x00000439
 _080368A0: .4byte 0x03005AF0
 _080368A4: .4byte 0x00000CA9
@@ -449,7 +449,7 @@ _08036994: .4byte 0x000008D2
 	thumb_func_end BufferPartyVsScreenHealth_AtStart
 
 	thumb_func_start SetPlayerBerryDataInBattleStruct
-SetPlayerBerryDataInBattleStruct: @ 0x08036998
+SetPlayerBerryDataInBattleStruct:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08036A00
 	ldr r5, [r0]
@@ -1508,7 +1508,7 @@ _080371F8: .4byte gBattleCommunication
 	.align 2, 0
 _08037230: .4byte gBattleCommunication + 1
 _08037234: .4byte 0x03005A60
-_08037238: .4byte 0x03002360
+_08037238: .4byte gMain
 _0803723C: .4byte BattleMainCB1
 _08037240: .4byte BattleMainCB2
 _08037244: .4byte gBattleTypeFlags
@@ -1540,7 +1540,7 @@ _08037270: .4byte gBattleCommunication
 	thumb_func_end CB2_HandleStartBattle
 
 	thumb_func_start CB2_HandleStartMultiPartnerBattle
-CB2_HandleStartMultiPartnerBattle: @ 0x08037274
+CB2_HandleStartMultiPartnerBattle:
 	push {r4, r5, r6, r7, lr}
 	bl RunTasks
 	bl AnimateSprites
@@ -2095,14 +2095,14 @@ _08037752:
 	.align 2, 0
 _08037758: .4byte gBattleCommunication + 1
 _0803775C: .4byte 0x03005A60
-_08037760: .4byte 0x03002360
+_08037760: .4byte gMain
 _08037764: .4byte BattleMainCB1
 _08037768: .4byte BattleMainCB2
 _0803776C: .4byte gBattleTypeFlags
 	thumb_func_end CB2_HandleStartMultiPartnerBattle
 
 	thumb_func_start SetMultiPartnerMenuParty
-SetMultiPartnerMenuParty: @ 0x08037770
+SetMultiPartnerMenuParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2374,7 +2374,7 @@ _0803797E:
 	.align 2, 0
 _080379A0: .4byte gMultiPartnerParty
 _080379A4: .4byte gBattleCommunication
-_080379A8: .4byte 0x03002360
+_080379A8: .4byte gMain
 _080379AC: .4byte gBattleTypeFlags
 _080379B0: .4byte CB2_PreInitMultiBattle
 _080379B4:
@@ -2429,7 +2429,7 @@ _080379EE:
 	b _08037A5A
 	.align 2, 0
 _08037A24: .4byte 0x0300319C
-_08037A28: .4byte 0x03002360
+_08037A28: .4byte gMain
 _08037A2C: .4byte CB2_InitBattleInternal
 _08037A30: .4byte sMultiPartnerPartyBuffer
 _08037A34:
@@ -2461,7 +2461,7 @@ _08037A5A:
 	bx r0
 	.align 2, 0
 _08037A6C: .4byte 0x030031C4
-_08037A70: .4byte 0x03002360
+_08037A70: .4byte gMain
 _08037A74: .4byte CB2_InitBattleInternal
 _08037A78: .4byte sMultiPartnerPartyBuffer
 	thumb_func_end CB2_PreInitMultiBattle
@@ -2514,7 +2514,7 @@ _08037AB4:
 	b _08037B26
 	.align 2, 0
 _08037AE4: .4byte sMultiPartnerPartyBuffer
-_08037AE8: .4byte 0x03002360
+_08037AE8: .4byte gMain
 _08037AEC: .4byte gBattleTypeFlags
 _08037AF0: .4byte CB2_PreInitIngamePlayerPartnerBattle
 _08037AF4:
@@ -2550,7 +2550,7 @@ _08037B26:
 	.align 2, 0
 _08037B30: .4byte gPaletteFade
 _08037B34: .4byte gBattleTypeFlags
-_08037B38: .4byte 0x03002360
+_08037B38: .4byte gMain
 _08037B3C: .4byte CB2_InitBattleInternal
 _08037B40: .4byte sMultiPartnerPartyBuffer
 	thumb_func_end CB2_PreInitIngamePlayerPartnerBattle
@@ -3262,7 +3262,7 @@ _080380D4:
 	.align 2, 0
 _080380E0: .4byte gBattleCommunication + 1
 _080380E4: .4byte 0x03005A60
-_080380E8: .4byte 0x03002360
+_080380E8: .4byte gMain
 _080380EC: .4byte BattleMainCB1
 _080380F0: .4byte BattleMainCB2
 _080380F4: .4byte gBattleTypeFlags
@@ -3316,7 +3316,7 @@ _0803815E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08038164: .4byte 0x03002360
+_08038164: .4byte gMain
 _08038168: .4byte gBattleTypeFlags
 _0803816C: .4byte gSpecialVar_Result
 _08038170: .4byte gBattleOutcome
@@ -3324,7 +3324,7 @@ _08038174: .4byte CB2_QuitRecordedBattle
 	thumb_func_end BattleMainCB2
 
 	thumb_func_start FreeRestoreBattleData
-FreeRestoreBattleData: @ 0x08038178
+FreeRestoreBattleData:
 	push {lr}
 	ldr r1, _080381B0
 	ldr r0, _080381B4
@@ -3349,7 +3349,7 @@ FreeRestoreBattleData: @ 0x08038178
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080381B0: .4byte 0x03002360
+_080381B0: .4byte gMain
 _080381B4: .4byte 0x03005A60
 _080381B8: .4byte gScanlineEffect
 _080381BC: .4byte 0x00000439
@@ -3379,13 +3379,13 @@ _080381EE:
 	bx r0
 	.align 2, 0
 _080381F4: .4byte gPaletteFade
-_080381F8: .4byte 0x03007510
-_080381FC: .4byte 0x03007550
-_08038200: .4byte 0x03002360
+_080381F8: .4byte gMPlayInfo_SE1
+_080381FC: .4byte gMPlayInfo_SE2
+_08038200: .4byte gMain
 	thumb_func_end CB2_QuitRecordedBattle
 
 	thumb_func_start SpriteCB_UnusedBattleInit
-SpriteCB_UnusedBattleInit: @ 0x08038204
+SpriteCB_UnusedBattleInit:
 	movs r1, #0
 	strh r1, [r0, #0x2e]
 	ldr r1, _08038210
@@ -3396,7 +3396,7 @@ _08038210: .4byte SpriteCB_UnusedBattleInit_Main
 	thumb_func_end SpriteCB_UnusedBattleInit
 
 	thumb_func_start SpriteCB_UnusedBattleInit_Main
-SpriteCB_UnusedBattleInit_Main: @ 0x08038214
+SpriteCB_UnusedBattleInit_Main:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r5, _0803822C
@@ -4026,7 +4026,7 @@ _080386D2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080386D8: .4byte 0x04000006
+_080386D8: .4byte REG_VCOUNT
 	thumb_func_end HBlankCB_Battle
 
 	thumb_func_start VBlankCB_Battle
@@ -4177,7 +4177,7 @@ _08038824: .4byte 0x00002710
 	thumb_func_end SpriteCB_VsLetter
 
 	thumb_func_start SpriteCB_VsLetterInit
-SpriteCB_VsLetterInit: @ 0x08038828
+SpriteCB_VsLetterInit:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -4194,7 +4194,7 @@ _08038844: .4byte SpriteCB_VsLetter
 	thumb_func_end SpriteCB_VsLetterInit
 
 	thumb_func_start BufferPartyVsScreenHealth_AtEnd
-BufferPartyVsScreenHealth_AtEnd: @ 0x08038848
+BufferPartyVsScreenHealth_AtEnd:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4457,7 +4457,7 @@ CB2_InitEndLinkBattle: @ 0x08038A18
 	.align 2, 0
 _08038A54: .4byte gBattleTypeFlags
 _08038A58: .4byte 0x003F0100
-_08038A5C: .4byte 0x03002360
+_08038A5C: .4byte gMain
 _08038A60:
 	str r0, [sp]
 	movs r1, #0xc0
@@ -4580,7 +4580,7 @@ _08038B6A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08038B74: .4byte 0x05006000
+_08038B74: .4byte PLTT + 0x6000
 _08038B78: .4byte 0x00005051
 _08038B7C: .4byte gBattle_WIN0H
 _08038B80: .4byte gBattle_WIN0V
@@ -4751,7 +4751,7 @@ _08038CD6:
 	b _08038E7A
 	.align 2, 0
 _08038D04: .4byte gPaletteFade
-_08038D08: .4byte 0x03002360
+_08038D08: .4byte gMain
 _08038D0C: .4byte 0x00000439
 _08038D10: .4byte gBattleTypeFlags
 _08038D14: .4byte 0x03005AF0
@@ -4771,7 +4771,7 @@ _08038D28:
 	ldr r0, [r2, #8]
 	b _08038D64
 	.align 2, 0
-_08038D3C: .4byte 0x03002360
+_08038D3C: .4byte gMain
 _08038D40: .4byte 0x00000439
 _08038D44:
 	ldr r0, _08038D58
@@ -4795,7 +4795,7 @@ _08038D64:
 	bl FreeMonSpritesGfx
 	b _08038E7A
 	.align 2, 0
-_08038D78: .4byte 0x03002360
+_08038D78: .4byte gMain
 .LEndLinkBattleInSteps_Case3:
 	movs r0, #0
 	str r0, [sp, #4]
@@ -4821,7 +4821,7 @@ _08038D8E:
 	bl BeginNormalPaletteFade
 	b _08038E26
 	.align 2, 0
-_08038DB0: .4byte 0x05006000
+_08038DB0: .4byte PLTT + 0x6000
 .LEndLinkBattleInSteps_Case4:
 	ldr r0, _08038DC8
 	ldrb r1, [r0, #7]
@@ -4923,7 +4923,7 @@ _08038E7A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08038E84: .4byte 0x03002360
+_08038E84: .4byte gMain
 _08038E88: .4byte 0x00000439
 _08038E8C: .4byte 0x0300319C
 _08038E90: .4byte 0x030031C4
@@ -5098,7 +5098,7 @@ _08038FB2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08038FFC: .4byte 0x05006000
+_08038FFC: .4byte PLTT + 0x6000
 _08039000: .4byte gBattle_BG0_X
 _08039004: .4byte gBattle_BG0_Y
 _08039008: .4byte gBattle_BG1_X
@@ -5114,7 +5114,7 @@ _0803902C: .4byte gBattleCommunication
 	thumb_func_end CB2_InitAskRecordBattle
 
 	thumb_func_start CB2_AskRecordBattle
-CB2_AskRecordBattle: @ 0x08039030
+CB2_AskRecordBattle:
 	push {lr}
 	bl AskRecordBattle
 	bl AnimateSprites
@@ -5128,7 +5128,7 @@ CB2_AskRecordBattle: @ 0x08039030
 	thumb_func_end CB2_AskRecordBattle
 
 	thumb_func_start AskRecordBattle
-AskRecordBattle: @ 0x08039050
+AskRecordBattle:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, _0803906C
@@ -5195,7 +5195,7 @@ _080390E8:
 	adds r0, #1
 	b _08039410
 	.align 2, 0
-_080390F0: .4byte 0x03002360
+_080390F0: .4byte gMain
 _080390F4: .4byte 0x00000439
 _080390F8: .4byte 0x030031C4
 _080390FC: .4byte Task_ReconnectWithLinkPlayers
@@ -5280,7 +5280,7 @@ _080391A0:
 	movs r0, #0
 	b _080391D2
 	.align 2, 0
-_080391B0: .4byte 0x03002360
+_080391B0: .4byte gMain
 _080391B4:
 	movs r0, #0x80
 	ands r0, r1
@@ -5374,7 +5374,7 @@ _08039268:
 	adds r0, #1
 	b _08039410
 	.align 2, 0
-_08039270: .4byte 0x03002360
+_08039270: .4byte gMain
 _08039274: .4byte 0x00000439
 _08039278: .4byte CommonLink_Text_CommunicationStandby
 _0803927C: .4byte gBattleCommunication
@@ -5406,7 +5406,7 @@ _080392AA:
 	adds r0, #1
 	b _08039410
 	.align 2, 0
-_080392B4: .4byte 0x03002360
+_080392B4: .4byte gMain
 _080392B8: .4byte 0x00000439
 _080392BC: .4byte 0x0300319C
 _080392C0: .4byte gBattleCommunication
@@ -5452,7 +5452,7 @@ _08039304:
 	bl FreeMonSpritesGfx
 	b _08039412
 	.align 2, 0
-_08039318: .4byte 0x03002360
+_08039318: .4byte gMain
 _0803931C: .4byte 0x00000439
 _08039320: .4byte 0x0300319C
 _08039324: .4byte 0x030031C4
@@ -5517,7 +5517,7 @@ _0803939E:
 	b _08039412
 	.align 2, 0
 _080393A8: .4byte gBattleCommunication
-_080393AC: .4byte 0x03002360
+_080393AC: .4byte gMain
 _080393B0: .4byte 0x00000439
 _080393B4: .4byte CommonLink_Text_CommunicationStandby
 .LAskRecordBattle_Case7_12:
@@ -5547,7 +5547,7 @@ _080393B4: .4byte CommonLink_Text_CommunicationStandby
 	str r4, [sp]
 	b _080393FE
 	.align 2, 0
-_080393F0: .4byte 0x03002360
+_080393F0: .4byte gMain
 _080393F4: .4byte 0x00000439
 _080393F8:
 	movs r0, #1
@@ -5574,7 +5574,7 @@ _0803941C: .4byte gBattleCommunication
 	thumb_func_end AskRecordBattle
 
 	thumb_func_start SpriteCb_WildMon
-SpriteCb_WildMon: @ 0x08039420
+SpriteCb_WildMon:
 	push {lr}
 	sub sp, #4
 	ldr r1, _08039448
@@ -5598,7 +5598,7 @@ _0803944C: .4byte 0x00002108
 	thumb_func_end SpriteCb_WildMon
 
 	thumb_func_start SpriteCb_MoveWildMonToRight
-SpriteCb_MoveWildMonToRight: @ 0x08039450
+SpriteCb_MoveWildMonToRight:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08039474
@@ -5697,7 +5697,7 @@ SpriteCallbackDummy_2: @ 0x080394FC
 	thumb_func_end SpriteCallbackDummy_2
 
 	thumb_func_start SpriteCB_InitFlicker
-SpriteCB_InitFlicker: @ 0x08039500
+SpriteCB_InitFlicker:
 	movs r1, #6
 	strh r1, [r0, #0x34]
 	movs r1, #1
@@ -5710,7 +5710,7 @@ _08039510: .4byte SpriteCB_Flicker
 	thumb_func_end SpriteCB_InitFlicker
 
 	thumb_func_start SpriteCB_Flicker
-SpriteCB_Flicker: @ 0x08039514
+SpriteCB_Flicker:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x36]
@@ -5763,7 +5763,7 @@ _08039574: .4byte sFlickerArray
 	thumb_func_end SpriteCB_Flicker
 
 	thumb_func_start SpriteCB_FaintOpponentMon
-SpriteCB_FaintOpponentMon: @ 0x08039578
+SpriteCB_FaintOpponentMon:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5995,7 +5995,7 @@ _08039734: .4byte SpriteCB_BlinkVisible
 	thumb_func_end SpriteCB_ShowAsMoveTarget
 
 	thumb_func_start SpriteCB_BlinkVisible
-SpriteCB_BlinkVisible: @ 0x08039738
+SpriteCB_BlinkVisible:
 	push {lr}
 	adds r3, r0, #0
 	ldrh r0, [r3, #0x34]
@@ -6028,7 +6028,7 @@ _0803976A:
 	thumb_func_end SpriteCB_BlinkVisible
 
 	thumb_func_start SpriteCB_HideAsMoveTarget
-SpriteCB_HideAsMoveTarget: @ 0x08039770
+SpriteCB_HideAsMoveTarget:
 	movs r1, #0x3e
 	adds r1, r1, r0
 	mov ip, r1
@@ -6110,7 +6110,7 @@ _08039800: .4byte oac_poke_ally_
 	thumb_func_end SpriteCB_BattleSpriteStartSlideLeft
 
 	thumb_func_start oac_poke_ally_
-oac_poke_ally_: @ 0x08039804
+oac_poke_ally_:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0803982C
@@ -6138,7 +6138,7 @@ _08039830: .4byte SpriteCallbackDummy_3
 	thumb_func_end oac_poke_ally_
 
 	thumb_func_start SetIdleSpriteCallback
-SetIdleSpriteCallback: @ 0x08039834
+SetIdleSpriteCallback:
 	ldr r1, _0803983C
 	str r1, [r0, #0x1c]
 	bx lr
@@ -6147,13 +6147,13 @@ _0803983C: .4byte SpriteCallbackDummy_3
 	thumb_func_end SetIdleSpriteCallback
 
 	thumb_func_start SpriteCallbackDummy_3
-SpriteCallbackDummy_3: @ 0x08039840
+SpriteCallbackDummy_3:
 	bx lr
 	.align 2, 0
 	thumb_func_end SpriteCallbackDummy_3
 
 	thumb_func_start SpriteCB_FaintSlideAnim
-SpriteCB_FaintSlideAnim: @ 0x08039844
+SpriteCB_FaintSlideAnim:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _08039868
@@ -14434,7 +14434,7 @@ _0803DB9A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0803DBA0: .4byte 0x03002360
+_0803DBA0: .4byte gMain
 _0803DBA4: .4byte BattleMainCB2
 _0803DBA8: .4byte 0x03005A64
 _0803DBAC: .4byte TryEvolvePokemon
@@ -14512,7 +14512,7 @@ _0803DC38: .4byte gPlayerParty
 _0803DC3C: .4byte 0x030031C4
 _0803DC40: .4byte gSpecialVar_Result
 _0803DC44: .4byte gBattleOutcome
-_0803DC48: .4byte 0x03002360
+_0803DC48: .4byte gMain
 _0803DC4C: .4byte 0x00000439
 _0803DC50: .4byte 0x03005A60
 _0803DC54: .4byte gEnemyParty

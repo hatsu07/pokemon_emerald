@@ -723,7 +723,7 @@ MatchCall_PrintMessage: @ 0x08195F30
 	b _08195F8A
 	.align 2, 0
 _08195F80: .4byte 0x03005B68
-_08195F84: .4byte 0x03002360
+_08195F84: .4byte gMain
 _08195F88:
 	movs r0, #0
 _08195F8A:
@@ -1069,7 +1069,7 @@ _08196244: .4byte 0x030030B4
 	thumb_func_end InitMatchCallTextPrinter
 
 	thumb_func_start ExecuteMatchCallTextPrinter
-ExecuteMatchCallTextPrinter: @ 0x08196248
+ExecuteMatchCallTextPrinter:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08196264
@@ -1085,7 +1085,7 @@ ExecuteMatchCallTextPrinter: @ 0x08196248
 	strb r1, [r0]
 	b _08196278
 	.align 2, 0
-_08196264: .4byte 0x03002360
+_08196264: .4byte gMain
 _08196268: .4byte 0x030030B4
 _0819626C:
 	ldr r2, _08196290
@@ -1109,7 +1109,7 @@ _08196290: .4byte 0x030030B4
 	thumb_func_end ExecuteMatchCallTextPrinter
 
 	thumb_func_start Task_SpinPokenavIcon
-Task_SpinPokenavIcon: @ 0x08196294
+Task_SpinPokenavIcon:
 	push {lr}
 	sub sp, #0x10
 	lsls r0, r0, #0x18
@@ -1172,7 +1172,7 @@ _0819630C: .4byte 0xFFFFF000
 	thumb_func_end Task_SpinPokenavIcon
 
 	thumb_func_start TrainerIsEligibleForRematch
-TrainerIsEligibleForRematch: @ 0x08196310
+TrainerIsEligibleForRematch:
 	ldr r1, _08196324
 	ldr r1, [r1]
 	ldr r2, _08196328
@@ -1206,7 +1206,7 @@ _08196344: .4byte gRematchTable
 	thumb_func_end GetRematchTrainerLocation
 
 	thumb_func_start GetNumRematchTrainersFought
-GetNumRematchTrainersFought: @ 0x08196348
+GetNumRematchTrainersFought:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	movs r6, #0
@@ -1232,7 +1232,7 @@ _08196370: .4byte gRematchTable
 	thumb_func_end GetNumRematchTrainersFought
 
 	thumb_func_start GetNthRematchTrainerFought
-GetNthRematchTrainerFought: @ 0x08196374
+GetNthRematchTrainerFought:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r4, #0
@@ -1337,7 +1337,7 @@ _08196432:
 	thumb_func_end SelectMatchCallMessage
 
 	thumb_func_start GetTrainerMatchCallId
-GetTrainerMatchCallId: @ 0x08196444
+GetTrainerMatchCallId:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -1359,7 +1359,7 @@ _0819645C:
 	thumb_func_end GetTrainerMatchCallId
 
 	thumb_func_start GetSameRouteMatchCallText
-GetSameRouteMatchCallText: @ 0x08196464
+GetSameRouteMatchCallText:
 	ldr r2, _08196488
 	lsls r1, r0, #2
 	adds r1, r1, r0
@@ -1384,7 +1384,7 @@ _0819648C: .4byte gMatchCallBattleRequestTopics
 	thumb_func_end GetSameRouteMatchCallText
 
 	thumb_func_start GetDifferentRouteMatchCallText
-GetDifferentRouteMatchCallText: @ 0x08196490
+GetDifferentRouteMatchCallText:
 	ldr r2, _081964B4
 	lsls r1, r0, #2
 	adds r1, r1, r0
@@ -1452,7 +1452,7 @@ _0819650C: .4byte gMatchCallBattleTopics
 	thumb_func_end GetBattleMatchCallText
 
 	thumb_func_start GetGeneralMatchCallText
-GetGeneralMatchCallText: @ 0x08196510
+GetGeneralMatchCallText:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -1620,7 +1620,7 @@ _08196640: .4byte gMatchCallData_085D7A28
 	thumb_func_end PopulateMatchCallStringVar
 
 	thumb_func_start PopulateTrainerName
-PopulateTrainerName: @ 0x08196644
+PopulateTrainerName:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	ldr r2, _08196670
@@ -1665,7 +1665,7 @@ _08196694: .4byte gTrainers + 4
 	thumb_func_end PopulateTrainerName
 
 	thumb_func_start PopulateMapName
-PopulateMapName: @ 0x08196698
+PopulateMapName:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl GetRematchTrainerLocation
@@ -1814,7 +1814,7 @@ _0819678E:
 	thumb_func_end GetWaterEncounterSlot
 
 	thumb_func_start PopulateSpeciesFromTrainerLocation
-PopulateSpeciesFromTrainerLocation: @ 0x08196794
+PopulateSpeciesFromTrainerLocation:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2008,7 +2008,7 @@ _08196904: .4byte sBattleFrontierStreakInfo
 	thumb_func_end PopulateBattleFrontierFacilityName
 
 	thumb_func_start PopulateBattleFrontierStreak
-PopulateBattleFrontierStreak: @ 0x08196908
+PopulateBattleFrontierStreak:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	movs r4, #0
@@ -2040,7 +2040,7 @@ _0819693C: .4byte sBattleFrontierStreakInfo
 	thumb_func_end PopulateBattleFrontierStreak
 
 	thumb_func_start GetNumOwnedBadges
-GetNumOwnedBadges: @ 0x08196940
+GetNumOwnedBadges:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _08196948
@@ -2066,7 +2066,7 @@ _08196960:
 	thumb_func_end GetNumOwnedBadges
 
 	thumb_func_start ShouldTrainerRequestBattle
-ShouldTrainerRequestBattle: @ 0x08196968
+ShouldTrainerRequestBattle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8

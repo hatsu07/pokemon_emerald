@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start AGBPrintInit
-AGBPrintInit: @ 0x08295600
+AGBPrintInit:
 	push {r4, r7, lr}
 	sub sp, #0x10
 	mov r7, sp
@@ -69,12 +69,12 @@ AGBPrintInit: @ 0x08295600
 	bx r0
 	.align 2, 0
 _0829567C: .4byte 0x09FE20F8
-_08295680: .4byte 0x04000204
+_08295680: .4byte REG_WAITCNT
 _08295684: .4byte 0x09FE2FFE
 	thumb_func_end AGBPrintInit
 
 	thumb_func_start AGBPutcInternal
-AGBPutcInternal: @ 0x08295688
+AGBPutcInternal:
 	push {r4, r7, lr}
 	sub sp, #0x14
 	mov r7, sp
@@ -197,7 +197,7 @@ _08295728:
 	thumb_func_end AGBPutcInternal
 
 	thumb_func_start AGBPutc
-AGBPutc: @ 0x08295774
+AGBPutc:
 	push {r7, lr}
 	sub sp, #0x10
 	mov r7, sp
@@ -242,7 +242,7 @@ _082957C4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_082957CC: .4byte 0x04000204
+_082957CC: .4byte REG_WAITCNT
 _082957D0: .4byte 0x09FE20F8
 	thumb_func_end AGBPutc
 
@@ -274,7 +274,7 @@ _082957F8:
 	b _0829581E
 	.align 2, 0
 _08295804: .4byte 0x09FE20F8
-_08295808: .4byte 0x04000204
+_08295808: .4byte REG_WAITCNT
 _0829580C:
 	ldr r0, [r7]
 	ldrb r1, [r0]
@@ -297,7 +297,7 @@ _0829581E:
 	thumb_func_end AGBPrint
 
 	thumb_func_start AGBPrintf
-AGBPrintf: @ 0x08295830
+AGBPrintf:
 	push {r0, r1, r2, r3}
 	push {r7, lr}
 	sub sp, #0x104
@@ -333,7 +333,7 @@ AGBPrintf: @ 0x08295830
 	thumb_func_end AGBPrintf
 
 	thumb_func_start AGBPrintTransferDataInternal
-AGBPrintTransferDataInternal: @ 0x08295874
+AGBPrintTransferDataInternal:
 	push {r4, r7, lr}
 	sub sp, #0x20
 	mov r7, sp
@@ -391,8 +391,8 @@ _082958C6:
 _082958DC: .4byte 0x09FE2FFE
 _082958E0: .4byte 0x09FE20F8
 _082958E4: .4byte 0x09FE209D
-_082958E8: .4byte 0x04000208
-_082958EC: .4byte 0x04000204
+_082958E8: .4byte REG_IME
+_082958EC: .4byte REG_WAITCNT
 _082958F0: .4byte 0x0000FFFE
 _082958F4:
 	ldr r0, [r7, #0x18]

@@ -147,7 +147,7 @@ SetFlashTimerIntr: @ 0x0828FECC
 	.align 2, 0
 _0828FEF0: .4byte 0x03001A68
 _0828FEF4: .4byte 0x03001A6C
-_0828FEF8: .4byte 0x04000100
+_0828FEF8: .4byte REG_TM0CNT
 _0828FEFC: .4byte FlashTimerIntr
 _0828FF00:
 	movs r0, #1
@@ -225,15 +225,15 @@ StartFlashTimer: @ 0x0828FF08
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0828FF8C: .4byte 0x03007604
+_0828FF8C: .4byte sAgbFlashWork14
 _0828FF90: .4byte 0x03001A70
-_0828FF94: .4byte 0x04000208
+_0828FF94: .4byte REG_IME
 _0828FF98: .4byte 0x03001A6C
-_0828FF9C: .4byte 0x04000200
+_0828FF9C: .4byte REG_IE
 _0828FFA0: .4byte 0x03001A68
 _0828FFA4: .4byte 0x030075E0
 _0828FFA8: .4byte 0x03001A6A
-_0828FFAC: .4byte 0x04000202
+_0828FFAC: .4byte REG_IF
 	thumb_func_end StartFlashTimer
 
 	thumb_func_start StopFlashTimer
@@ -262,9 +262,9 @@ StopFlashTimer: @ 0x0828FFB0
 	strh r0, [r3]
 	bx lr
 	.align 2, 0
-_0828FFE0: .4byte 0x04000208
+_0828FFE0: .4byte REG_IME
 _0828FFE4: .4byte 0x03001A6C
-_0828FFE8: .4byte 0x04000200
+_0828FFE8: .4byte REG_IE
 _0828FFEC: .4byte 0x03001A68
 _0828FFF0: .4byte 0x03001A70
 	thumb_func_end StopFlashTimer
@@ -311,7 +311,7 @@ _0829002C:
 	thumb_func_end SetReadFlash1
 
 	thumb_func_start ReadFlash_Core
-ReadFlash_Core: @ 0x08290038
+ReadFlash_Core:
 	push {r4, lr}
 	adds r4, r0, #0
 	subs r3, r2, #1
@@ -374,7 +374,7 @@ _08290094:
 	lsls r0, r0, #0xf
 	b _082900C8
 	.align 2, 0
-_082900A8: .4byte 0x04000204
+_082900A8: .4byte REG_WAITCNT
 _082900AC: .4byte 0x0000FFFC
 _082900B0: .4byte 0x030075F0
 _082900B4: .4byte ReadFlash_Core
@@ -445,7 +445,7 @@ _08290120:
 	thumb_func_end VerifyFlashSector_Core
 
 	thumb_func_start VerifyFlashSector
-VerifyFlashSector: @ 0x08290128
+VerifyFlashSector:
 	push {r4, r5, lr}
 	sub sp, #0x100
 	adds r5, r1, #0
@@ -482,7 +482,7 @@ _0829015C:
 	lsls r0, r0, #0xf
 	b _08290190
 	.align 2, 0
-_08290170: .4byte 0x04000204
+_08290170: .4byte REG_WAITCNT
 _08290174: .4byte 0x0000FFFC
 _08290178: .4byte 0x030075F0
 _0829017C: .4byte VerifyFlashSector_Core
@@ -559,7 +559,7 @@ _082901E8:
 	b _08290228
 	.align 2, 0
 _08290208: .4byte 0x030075F0
-_0829020C: .4byte 0x04000204
+_0829020C: .4byte REG_WAITCNT
 _08290210: .4byte 0x0000FFFC
 _08290214: .4byte VerifyFlashSector_Core
 _08290218: .4byte VerifyFlashSector
@@ -596,7 +596,7 @@ _08290254: .4byte 0x030075F0
 	thumb_func_end VerifyFlashSectorNBytes
 
 	thumb_func_start ProgramFlashSectorAndVerify
-ProgramFlashSectorAndVerify: @ 0x08290258
+ProgramFlashSectorAndVerify:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
@@ -692,7 +692,7 @@ IdentifyFlash: @ 0x082902E4
 	movs r4, #1
 	b _08290312
 	.align 2, 0
-_08290304: .4byte 0x04000204
+_08290304: .4byte REG_WAITCNT
 _08290308: .4byte 0x0000FFFC
 _0829030C: .4byte gAgbFlashData_0890ED54
 _08290310:
@@ -745,14 +745,14 @@ _08290326:
 _08290368: .4byte 0x030075F4
 _0829036C: .4byte 0x030075EC
 _08290370: .4byte 0x030075FC
-_08290374: .4byte 0x03007600
+_08290374: .4byte sAgbFlashWork13
 _08290378: .4byte 0x030075E8
-_0829037C: .4byte 0x03007604
+_0829037C: .4byte sAgbFlashWork14
 _08290380: .4byte 0x030075F0
 	thumb_func_end IdentifyFlash
 
 	thumb_func_start WaitForFlashWrite_Common
-WaitForFlashWrite_Common: @ 0x08290384
+WaitForFlashWrite_Common:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -835,7 +835,7 @@ _08290410:
 	thumb_func_end WaitForFlashWrite_Common
 
 	thumb_func_start EraseFlashChip_MX
-EraseFlashChip_MX: @ 0x08290424
+EraseFlashChip_MX:
 	push {r4, r5, r6, lr}
 	sub sp, #0x40
 	ldr r5, _08290480
@@ -880,7 +880,7 @@ EraseFlashChip_MX: @ 0x08290424
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08290480: .4byte 0x04000204
+_08290480: .4byte REG_WAITCNT
 _08290484: .4byte 0x0000FFFC
 _08290488: .4byte 0x030075F0
 _0829048C: .4byte 0x0E005555
@@ -889,7 +889,7 @@ _08290494: .4byte 0x030075E8
 	thumb_func_end EraseFlashChip_MX
 
 	thumb_func_start EraseFlashSector_MX
-EraseFlashSector_MX: @ 0x08290498
+EraseFlashSector_MX:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	lsls r0, r0, #0x10
@@ -963,7 +963,7 @@ _082904C8:
 	lsrs r7, r0, #0x10
 	b _082904C8
 	.align 2, 0
-_08290530: .4byte 0x04000204
+_08290530: .4byte REG_WAITCNT
 _08290534: .4byte 0x0000FFFC
 _08290538: .4byte 0x030075F0
 _0829053C: .4byte 0x0E005555
@@ -984,12 +984,12 @@ _08290558:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08290560: .4byte 0x04000204
+_08290560: .4byte REG_WAITCNT
 _08290564: .4byte 0x0000FFFC
 	thumb_func_end EraseFlashSector_MX
 
 	thumb_func_start ProgramFlashByte_MX
-ProgramFlashByte_MX: @ 0x08290568
+ProgramFlashByte_MX:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	adds r6, r1, #0
@@ -1045,7 +1045,7 @@ ProgramFlashByte_MX: @ 0x08290568
 	b _082905F4
 	.align 2, 0
 _082905D8: .4byte 0x030075F0
-_082905DC: .4byte 0x04000204
+_082905DC: .4byte REG_WAITCNT
 _082905E0: .4byte 0x0000FFFC
 _082905E4: .4byte 0x0E005555
 _082905E8: .4byte 0x0E002AAA
@@ -1090,7 +1090,7 @@ _08290630: .4byte 0x030075E8
 	thumb_func_end ProgramByte
 
 	thumb_func_start ProgramFlashSector_MX
-ProgramFlashSector_MX: @ 0x08290634
+ProgramFlashSector_MX:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	adds r7, r1, #0
@@ -1141,7 +1141,7 @@ _08290654:
 	adds r6, r1, #0
 	b _082906B6
 	.align 2, 0
-_0829069C: .4byte 0x04000204
+_0829069C: .4byte REG_WAITCNT
 _082906A0: .4byte 0x0000FFFC
 _082906A4: .4byte 0x030075F0
 _082906A8: .4byte 0x030075F8

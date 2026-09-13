@@ -485,7 +485,7 @@ _08185004: .4byte sBattleRecords
 	thumb_func_end RecordedBattle_BufferNewBattlerData
 
 	thumb_func_start RecordedBattle_RecordAllBattlerData
-RecordedBattle_RecordAllBattlerData: @ 0x08185008
+RecordedBattle_RecordAllBattlerData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -624,7 +624,7 @@ CanCopyRecordedBattleSaveData: @ 0x081850F0
 	thumb_func_end CanCopyRecordedBattleSaveData
 
 	thumb_func_start IsRecordedBattleSaveValid
-IsRecordedBattleSaveValid: @ 0x08185110
+IsRecordedBattleSaveValid:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, _0818513C
@@ -659,7 +659,7 @@ _0818514A:
 	thumb_func_end IsRecordedBattleSaveValid
 
 	thumb_func_start RecordedBattleToSave
-RecordedBattleToSave: @ 0x08185150
+RecordedBattleToSave:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -697,7 +697,7 @@ _08185192:
 	thumb_func_end RecordedBattleToSave
 
 	thumb_func_start MoveRecordedBattleToSaveData
-MoveRecordedBattleToSaveData: @ 0x08185198
+MoveRecordedBattleToSaveData:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1491,7 +1491,7 @@ _0818580C: .4byte 0x0000051C
 	thumb_func_end MoveRecordedBattleToSaveData
 
 	thumb_func_start TryCopyRecordedBattleSaveData
-TryCopyRecordedBattleSaveData: @ 0x08185810
+TryCopyRecordedBattleSaveData:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1520,7 +1520,7 @@ _0818583C:
 	thumb_func_end TryCopyRecordedBattleSaveData
 
 	thumb_func_start CopyRecordedBattleFromSave
-CopyRecordedBattleFromSave: @ 0x08185844
+CopyRecordedBattleFromSave:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x80
@@ -1616,7 +1616,7 @@ _08185906:
 	bx r0
 	.align 2, 0
 _0818590C: .4byte 0x03005B60
-_08185910: .4byte 0x03002360
+_08185910: .4byte gMain
 _08185914: .4byte CB2_RecordedBattleEnd
 _08185918: .4byte CB2_InitBattle
 	thumb_func_end Task_StartAfterCountdown
@@ -2709,7 +2709,7 @@ _0818618C: .4byte gBattlersCount
 	thumb_func_end RecordedBattle_CheckMovesetChanges
 
 	thumb_func_start GetAiScriptsInRecordedBattle
-GetAiScriptsInRecordedBattle: @ 0x08186190
+GetAiScriptsInRecordedBattle:
 	ldr r0, _08186198
 	ldr r0, [r0]
 	bx lr
@@ -2804,13 +2804,13 @@ _08186210: .4byte sRecordedBattleEasyChatSpeech
 	thumb_func_end GetRecordedBattleEasyChatSpeech
 
 	thumb_func_start RecordedOpponentDummy
-RecordedOpponentDummy: @ 0x08186214
+RecordedOpponentDummy:
 	bx lr
 	.align 2, 0
 	thumb_func_end RecordedOpponentDummy
 
 	thumb_func_start SetControllerToRecordedOpponent
-SetControllerToRecordedOpponent: @ 0x08186218
+SetControllerToRecordedOpponent:
 	ldr r1, _08186228
 	ldr r0, _0818622C
 	ldrb r0, [r0]
@@ -2826,7 +2826,7 @@ _08186230: .4byte RecordedOpponentBufferRunCommand
 	thumb_func_end SetControllerToRecordedOpponent
 
 	thumb_func_start RecordedOpponentBufferRunCommand
-RecordedOpponentBufferRunCommand: @ 0x08186234
+RecordedOpponentBufferRunCommand:
 	push {lr}
 	ldr r2, _08186268
 	ldr r1, _0818626C
@@ -2866,7 +2866,7 @@ _08186280:
 	thumb_func_end RecordedOpponentBufferRunCommand
 
 	thumb_func_start RecordedOpponentCompleteOnBattlerSpriteCallbackDummy
-RecordedOpponentCompleteOnBattlerSpriteCallbackDummy: @ 0x08186284
+RecordedOpponentCompleteOnBattlerSpriteCallbackDummy:
 	push {lr}
 	ldr r2, _081862AC
 	ldr r1, _081862B0
@@ -3253,7 +3253,7 @@ _08186594: .4byte RecordedOpponentIntro_DelayAndEnd
 	thumb_func_end RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
 
 	thumb_func_start RecordedOpponentIntro_TryShinyAnimShowHealthbox
-RecordedOpponentIntro_TryShinyAnimShowHealthbox: @ 0x08186598
+RecordedOpponentIntro_TryShinyAnimShowHealthbox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3720,7 +3720,7 @@ _08186970: .4byte RecordedOpponentIntro_WaitForShinyAnimAndHealthbox
 	thumb_func_end RecordedOpponentIntro_TryShinyAnimShowHealthbox
 
 	thumb_func_start RecordedOpponentTryShinyAnimAfterMonAnim
-RecordedOpponentTryShinyAnimAfterMonAnim: @ 0x08186974
+RecordedOpponentTryShinyAnimAfterMonAnim:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _081869D0
 	ldr r0, _081869D4

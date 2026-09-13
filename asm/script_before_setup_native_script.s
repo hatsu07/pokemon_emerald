@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start InitScriptContext
-InitScriptContext: @ 0x08098640
+InitScriptContext:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #0

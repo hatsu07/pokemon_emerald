@@ -4,7 +4,7 @@
 .syntax unified
 
 	thumb_func_start MathUtil_Inv32
-MathUtil_Inv32: @ 0x08151638
+MathUtil_Inv32:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _08151650
@@ -19,7 +19,7 @@ _08151650: .4byte 0x00000000
 	thumb_func_end MathUtil_Inv32
 
 	thumb_func_start RouletteFlash_Reset
-RouletteFlash_Reset: @ 0x08151654
+RouletteFlash_Reset:
 	push {lr}
 	movs r1, #0
 	strb r1, [r0]
@@ -32,7 +32,7 @@ RouletteFlash_Reset: @ 0x08151654
 	thumb_func_end RouletteFlash_Reset
 
 	thumb_func_start RouletteFlash_Add
-RouletteFlash_Add: @ 0x08151668
+RouletteFlash_Add:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x18
@@ -138,7 +138,7 @@ _0815171A:
 	thumb_func_end RouletteFlash_Remove
 
 	thumb_func_start RouletteFlash_FadePalette
-RouletteFlash_FadePalette: @ 0x08151720
+RouletteFlash_FadePalette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -419,7 +419,7 @@ _0815191A:
 	thumb_func_end RouletteFlash_FadePalette
 
 	thumb_func_start RouletteFlash_FlashPalette
-RouletteFlash_FlashPalette: @ 0x08151928
+RouletteFlash_FlashPalette:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -1416,7 +1416,7 @@ _0815202E:
 	thumb_func_end FillTilemapRect
 
 	thumb_func_start SetTilemapRect
-SetTilemapRect: @ 0x08152034
+SetTilemapRect:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, [sp, #0x14]

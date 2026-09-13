@@ -7099,7 +7099,7 @@ _0808FFFC: .4byte gEventObjectMovementData_084E5C74
 	thumb_func_end MovementType_FaceDownAndLeft_Step4
 
 	thumb_func_start MovementType_FaceDownAndRight
-MovementType_FaceDownAndRight: @ 0x08090000
+MovementType_FaceDownAndRight:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -7119,7 +7119,7 @@ _08090020: .4byte MovementType_FaceUpAndRight_callback
 	thumb_func_end MovementType_FaceDownAndRight
 
 	thumb_func_start MovementType_FaceUpAndRight_callback
-MovementType_FaceUpAndRight_callback: @ 0x08090024
+MovementType_FaceUpAndRight_callback:
 	push {r4, lr}
 	ldr r3, _08090040
 	movs r4, #0x30
@@ -7132,7 +7132,7 @@ MovementType_FaceUpAndRight_callback: @ 0x08090024
 	thumb_func_end MovementType_FaceUpAndRight_callback
 
 	thumb_func_start MovementType_FaceUpAndRight_callback_Return
-MovementType_FaceUpAndRight_callback_Return: @ 0x08090038
+MovementType_FaceUpAndRight_callback_Return:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -7142,7 +7142,7 @@ _08090040: .4byte gMovementTypeFuncs_FaceDownAndRight
 	thumb_func_end MovementType_FaceUpAndRight_callback_Return
 
 	thumb_func_start MovementType_FaceDownAndRight_Step0
-MovementType_FaceDownAndRight_Step0: @ 0x08090044
+MovementType_FaceDownAndRight_Step0:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl ClearEventObjectMovement
@@ -7155,7 +7155,7 @@ MovementType_FaceDownAndRight_Step0: @ 0x08090044
 	thumb_func_end MovementType_FaceDownAndRight_Step0
 
 	thumb_func_start MovementType_FaceDownAndRight_Step1
-MovementType_FaceDownAndRight_Step1: @ 0x08090058
+MovementType_FaceDownAndRight_Step1:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7179,7 +7179,7 @@ MovementType_FaceDownAndRight_Step1: @ 0x08090058
 	thumb_func_end MovementType_FaceDownAndRight_Step1
 
 	thumb_func_start MovementType_FaceDownAndRight_Step2
-MovementType_FaceDownAndRight_Step2: @ 0x08090084
+MovementType_FaceDownAndRight_Step2:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -7279,7 +7279,7 @@ _0809013C: .4byte gEventObjectMovementData_084E5C8C
 	thumb_func_end MovementType_FaceDownAndRight_Step4
 
 	thumb_func_start MovementType_FaceDownUpAndLeft
-MovementType_FaceDownUpAndLeft: @ 0x08090140
+MovementType_FaceDownUpAndLeft:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -7299,7 +7299,7 @@ _08090160: .4byte MovementType_FaceUpRightAndLeft_callback
 	thumb_func_end MovementType_FaceDownUpAndLeft
 
 	thumb_func_start MovementType_FaceUpRightAndLeft_callback
-MovementType_FaceUpRightAndLeft_callback: @ 0x08090164
+MovementType_FaceUpRightAndLeft_callback:
 	push {r4, lr}
 	ldr r3, _08090180
 	movs r4, #0x30
@@ -7312,7 +7312,7 @@ MovementType_FaceUpRightAndLeft_callback: @ 0x08090164
 	thumb_func_end MovementType_FaceUpRightAndLeft_callback
 
 	thumb_func_start MovementType_FaceUpRightAndLeft_callback_Return
-MovementType_FaceUpRightAndLeft_callback_Return: @ 0x08090178
+MovementType_FaceUpRightAndLeft_callback_Return:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -7322,7 +7322,7 @@ _08090180: .4byte gMovementTypeFuncs_FaceDownUpAndLeft
 	thumb_func_end MovementType_FaceUpRightAndLeft_callback_Return
 
 	thumb_func_start MovementType_FaceDownUpAndLeft_Step0
-MovementType_FaceDownUpAndLeft_Step0: @ 0x08090184
+MovementType_FaceDownUpAndLeft_Step0:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl ClearEventObjectMovement
@@ -7335,7 +7335,7 @@ MovementType_FaceDownUpAndLeft_Step0: @ 0x08090184
 	thumb_func_end MovementType_FaceDownUpAndLeft_Step0
 
 	thumb_func_start MovementType_FaceDownUpAndLeft_Step1
-MovementType_FaceDownUpAndLeft_Step1: @ 0x08090198
+MovementType_FaceDownUpAndLeft_Step1:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7394,7 +7394,7 @@ _08090204: .4byte gEventObjectMovementData_084E5B40
 	thumb_func_end MovementType_FaceDownUpAndLeft_Step2
 
 	thumb_func_start MovementType_FaceDownUpAndLeft_Step3
-MovementType_FaceDownUpAndLeft_Step3: @ 0x08090208
+MovementType_FaceDownUpAndLeft_Step3:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7423,7 +7423,7 @@ _08090230:
 	thumb_func_end MovementType_FaceDownUpAndLeft_Step3
 
 	thumb_func_start MovementType_FaceDownUpAndLeft_Step4
-MovementType_FaceDownUpAndLeft_Step4: @ 0x08090238
+MovementType_FaceDownUpAndLeft_Step4:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7459,7 +7459,7 @@ _0809027C: .4byte gEventObjectMovementData_084E5CA4
 	thumb_func_end MovementType_FaceDownUpAndLeft_Step4
 
 	thumb_func_start MovementType_FaceDownUpAndRight
-MovementType_FaceDownUpAndRight: @ 0x08090280
+MovementType_FaceDownUpAndRight:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -7539,7 +7539,7 @@ MovementType_FaceDownUpAndRight_Step1: @ 0x080902D8
 	thumb_func_end MovementType_FaceDownUpAndRight_Step1
 
 	thumb_func_start MovementType_FaceDownUpAndRight_Step2
-MovementType_FaceDownUpAndRight_Step2: @ 0x08090304
+MovementType_FaceDownUpAndRight_Step2:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -7574,7 +7574,7 @@ _08090344: .4byte gEventObjectMovementData_084E5B40
 	thumb_func_end MovementType_FaceDownUpAndRight_Step2
 
 	thumb_func_start MovementType_FaceDownUpAndRight_Step3
-MovementType_FaceDownUpAndRight_Step3: @ 0x08090348
+MovementType_FaceDownUpAndRight_Step3:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7603,7 +7603,7 @@ _08090370:
 	thumb_func_end MovementType_FaceDownUpAndRight_Step3
 
 	thumb_func_start MovementType_FaceDownUpAndRight_Step4
-MovementType_FaceDownUpAndRight_Step4: @ 0x08090378
+MovementType_FaceDownUpAndRight_Step4:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7682,7 +7682,7 @@ _08090400: .4byte gMovementTypeFuncs_FaceUpLeftAndRight
 	thumb_func_end MovementType_Invisible_callback_Return
 
 	thumb_func_start MovementType_FaceUpLeftAndRight_Step0
-MovementType_FaceUpLeftAndRight_Step0: @ 0x08090404
+MovementType_FaceUpLeftAndRight_Step0:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl ClearEventObjectMovement
@@ -7695,7 +7695,7 @@ MovementType_FaceUpLeftAndRight_Step0: @ 0x08090404
 	thumb_func_end MovementType_FaceUpLeftAndRight_Step0
 
 	thumb_func_start MovementType_FaceUpLeftAndRight_Step1
-MovementType_FaceUpLeftAndRight_Step1: @ 0x08090418
+MovementType_FaceUpLeftAndRight_Step1:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7719,7 +7719,7 @@ MovementType_FaceUpLeftAndRight_Step1: @ 0x08090418
 	thumb_func_end MovementType_FaceUpLeftAndRight_Step1
 
 	thumb_func_start MovementType_FaceUpLeftAndRight_Step2
-MovementType_FaceUpLeftAndRight_Step2: @ 0x08090444
+MovementType_FaceUpLeftAndRight_Step2:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -7754,7 +7754,7 @@ _08090484: .4byte gEventObjectMovementData_084E5B40
 	thumb_func_end MovementType_FaceUpLeftAndRight_Step2
 
 	thumb_func_start MovementType_FaceUpLeftAndRight_Step3
-MovementType_FaceUpLeftAndRight_Step3: @ 0x08090488
+MovementType_FaceUpLeftAndRight_Step3:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7819,7 +7819,7 @@ _080904FC: .4byte gEventObjectMovementData_084E5CD4
 	thumb_func_end MovementType_FaceUpLeftAndRight_Step4
 
 	thumb_func_start MovementType_FaceDownRightAndLeft
-MovementType_FaceDownRightAndLeft: @ 0x08090500
+MovementType_FaceDownRightAndLeft:
 .globl MovementType_FaceDownRightAndLeft_CodeAddress
 MovementType_FaceDownRightAndLeft_CodeAddress:
 	push {lr}
@@ -7841,7 +7841,7 @@ _08090520: .4byte MovementType_JogInPlace_callback
 	thumb_func_end MovementType_FaceDownRightAndLeft
 
 	thumb_func_start MovementType_JogInPlace_callback
-MovementType_JogInPlace_callback: @ 0x08090524
+MovementType_JogInPlace_callback:
 	push {r4, lr}
 	ldr r3, _08090540
 	movs r4, #0x30
@@ -7854,7 +7854,7 @@ MovementType_JogInPlace_callback: @ 0x08090524
 	thumb_func_end MovementType_JogInPlace_callback
 
 	thumb_func_start MovementType_JogInPlace_callback_Return
-MovementType_JogInPlace_callback_Return: @ 0x08090538
+MovementType_JogInPlace_callback_Return:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -7864,7 +7864,7 @@ _08090540: .4byte gMovementTypeFuncs_FaceDownLeftAndRight
 	thumb_func_end MovementType_JogInPlace_callback_Return
 
 	thumb_func_start MovementType_FaceDownLeftAndRight_Step0
-MovementType_FaceDownLeftAndRight_Step0: @ 0x08090544
+MovementType_FaceDownLeftAndRight_Step0:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl ClearEventObjectMovement
@@ -7877,7 +7877,7 @@ MovementType_FaceDownLeftAndRight_Step0: @ 0x08090544
 	thumb_func_end MovementType_FaceDownLeftAndRight_Step0
 
 	thumb_func_start MovementType_FaceDownLeftAndRight_Step1
-MovementType_FaceDownLeftAndRight_Step1: @ 0x08090558
+MovementType_FaceDownLeftAndRight_Step1:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7901,7 +7901,7 @@ MovementType_FaceDownLeftAndRight_Step1: @ 0x08090558
 	thumb_func_end MovementType_FaceDownLeftAndRight_Step1
 
 	thumb_func_start MovementType_FaceDownLeftAndRight_Step2
-MovementType_FaceDownLeftAndRight_Step2: @ 0x08090584
+MovementType_FaceDownLeftAndRight_Step2:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -8001,7 +8001,7 @@ _0809063C: .4byte gEventObjectMovementData_084E5CEC
 	thumb_func_end MovementType_FaceDownLeftAndRight_Step4
 
 	thumb_func_start MovementType_RotateCounterclockwise
-MovementType_RotateCounterclockwise: @ 0x08090640
+MovementType_RotateCounterclockwise:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -8021,7 +8021,7 @@ _08090660: .4byte MovementType_LookAround_callback
 	thumb_func_end MovementType_RotateCounterclockwise
 
 	thumb_func_start MovementType_LookAround_callback
-MovementType_LookAround_callback: @ 0x08090664
+MovementType_LookAround_callback:
 	push {r4, lr}
 	ldr r3, _08090680
 	movs r4, #0x30
@@ -8034,7 +8034,7 @@ MovementType_LookAround_callback: @ 0x08090664
 	thumb_func_end MovementType_LookAround_callback
 
 	thumb_func_start GetTrainerFacingDirectionMovementType
-GetTrainerFacingDirectionMovementType: @ 0x08090678
+GetTrainerFacingDirectionMovementType:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -8044,7 +8044,7 @@ _08090680: .4byte gMovementTypeFuncs_RotateCounterclockwise
 	thumb_func_end GetTrainerFacingDirectionMovementType
 
 	thumb_func_start MovementType_RotateCounterclockwise_Step0
-MovementType_RotateCounterclockwise_Step0: @ 0x08090684
+MovementType_RotateCounterclockwise_Step0:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8114,7 +8114,7 @@ _080906F6:
 	thumb_func_end MovementType_RotateCounterclockwise_Step2
 
 	thumb_func_start MovementType_RotateCounterclockwise_Step3
-MovementType_RotateCounterclockwise_Step3: @ 0x08090700
+MovementType_RotateCounterclockwise_Step3:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8150,7 +8150,7 @@ _08090740: .4byte gEventObjectMovementData_084E5D00
 	thumb_func_end MovementType_RotateCounterclockwise_Step3
 
 	thumb_func_start MovementType_RotateClockwise
-MovementType_RotateClockwise: @ 0x08090744
+MovementType_RotateClockwise:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -8170,7 +8170,7 @@ _08090764: .4byte MovementType_RotateClockwise_callback
 	thumb_func_end MovementType_RotateClockwise
 
 	thumb_func_start MovementType_RotateClockwise_callback
-MovementType_RotateClockwise_callback: @ 0x08090768
+MovementType_RotateClockwise_callback:
 	push {r4, lr}
 	ldr r3, _08090784
 	movs r4, #0x30
@@ -8193,7 +8193,7 @@ _08090784: .4byte gMovementTypeFuncs_RotateClockwise
 	thumb_func_end GroundEffect_Ripple
 
 	thumb_func_start MovementType_RotateClockwise_Step0
-MovementType_RotateClockwise_Step0: @ 0x08090788
+MovementType_RotateClockwise_Step0:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8263,7 +8263,7 @@ _080907FA:
 	thumb_func_end MovementType_RotateClockwise_Step2
 
 	thumb_func_start MovementType_RotateClockwise_Step3
-MovementType_RotateClockwise_Step3: @ 0x08090804
+MovementType_RotateClockwise_Step3:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8299,7 +8299,7 @@ _08090844: .4byte gEventObjectMovementData_084E5D18
 	thumb_func_end MovementType_RotateClockwise_Step3
 
 	thumb_func_start MovementType_WalkBackAndForth
-MovementType_WalkBackAndForth: @ 0x08090848
+MovementType_WalkBackAndForth:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -8332,7 +8332,7 @@ MovementType_RotateCounterclockwise_callback: @ 0x0809086C
 	thumb_func_end MovementType_RotateCounterclockwise_callback
 
 	thumb_func_start Unref_GetAnimNums_08375633
-Unref_GetAnimNums_08375633: @ 0x08090880
+Unref_GetAnimNums_08375633:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -8475,7 +8475,7 @@ _08090970:
 	thumb_func_end MovementType_WalkBackAndForth_Step2
 
 	thumb_func_start MovementType_WalkBackAndForth_Step3
-MovementType_WalkBackAndForth_Step3: @ 0x08090990
+MovementType_WalkBackAndForth_Step3:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -9435,7 +9435,7 @@ _0809101C: .4byte gEventObjectMovementData_084E5DC8
 	thumb_func_end MovementType_WalkSequenceUpDownRightLeft_Step1
 
 	thumb_func_start MovementType_WalkSequenceRightLeftUpDown
-MovementType_WalkSequenceRightLeftUpDown: @ 0x08091020
+MovementType_WalkSequenceRightLeftUpDown:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -9455,7 +9455,7 @@ _08091040: .4byte MovementType_WalkSequenceLeftRightDownUp_callback
 	thumb_func_end MovementType_WalkSequenceRightLeftUpDown
 
 	thumb_func_start MovementType_WalkSequenceLeftRightDownUp_callback
-MovementType_WalkSequenceLeftRightDownUp_callback: @ 0x08091044
+MovementType_WalkSequenceLeftRightDownUp_callback:
 	push {r4, lr}
 	ldr r3, _08091060
 	movs r4, #0x30
@@ -9468,7 +9468,7 @@ MovementType_WalkSequenceLeftRightDownUp_callback: @ 0x08091044
 	thumb_func_end MovementType_WalkSequenceLeftRightDownUp_callback
 
 	thumb_func_start MovementType_WalkSequenceLeftRightUpDown_callback
-MovementType_WalkSequenceLeftRightUpDown_callback: @ 0x08091058
+MovementType_WalkSequenceLeftRightUpDown_callback:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -9478,7 +9478,7 @@ _08091060: .4byte gMovementTypeFuncs_WalkSequenceRightLeftUpDown
 	thumb_func_end MovementType_WalkSequenceLeftRightUpDown_callback
 
 	thumb_func_start MovementType_WalkSequenceRightLeftUpDown_Step1
-MovementType_WalkSequenceRightLeftUpDown_Step1: @ 0x08091064
+MovementType_WalkSequenceRightLeftUpDown_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9597,7 +9597,7 @@ _08091134: .4byte gEventObjectMovementData_084E5DE8
 	thumb_func_end MovementType_WalkSequenceDownRightLeftUp_Step1
 
 	thumb_func_start MovementType_WalkSequenceRightUpDownLeft
-MovementType_WalkSequenceRightUpDownLeft: @ 0x08091138
+MovementType_WalkSequenceRightUpDownLeft:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -9630,7 +9630,7 @@ MovementType_WalkSequenceRightDownLeftUp_callback: @ 0x0809115C
 	thumb_func_end MovementType_WalkSequenceRightDownLeftUp_callback
 
 	thumb_func_start MovementType_WalkSequenceRightDownUpLeft_callback
-MovementType_WalkSequenceRightDownUpLeft_callback: @ 0x08091170
+MovementType_WalkSequenceRightDownUpLeft_callback:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -9721,7 +9721,7 @@ _08091204: .4byte gMovementTypeFuncs_WalkSequenceUpDownLeftRight
 	thumb_func_end MovementType_WalkSequenceRightLeftUpDown_callback
 
 	thumb_func_start MovementType_WalkSequenceUpDownLeftRight_Step1
-MovementType_WalkSequenceUpDownLeftRight_Step1: @ 0x08091208
+MovementType_WalkSequenceUpDownLeftRight_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9759,7 +9759,7 @@ _0809124C: .4byte gEventObjectMovementData_084E5E08
 	thumb_func_end MovementType_WalkSequenceUpDownLeftRight_Step1
 
 	thumb_func_start MovementType_WalkSequenceLeftRightUpDown
-MovementType_WalkSequenceLeftRightUpDown: @ 0x08091250
+MovementType_WalkSequenceLeftRightUpDown:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -9779,7 +9779,7 @@ _08091270: .4byte MovementType_WalkSequenceRightUpDownLeft_callback
 	thumb_func_end MovementType_WalkSequenceLeftRightUpDown
 
 	thumb_func_start MovementType_WalkSequenceRightUpDownLeft_callback
-MovementType_WalkSequenceRightUpDownLeft_callback: @ 0x08091274
+MovementType_WalkSequenceRightUpDownLeft_callback:
 	push {r4, lr}
 	ldr r3, _08091290
 	movs r4, #0x30
@@ -9792,7 +9792,7 @@ MovementType_WalkSequenceRightUpDownLeft_callback: @ 0x08091274
 	thumb_func_end MovementType_WalkSequenceRightUpDownLeft_callback
 
 	thumb_func_start MovementType_WalkSequenceRightUpLeftDown_callback
-MovementType_WalkSequenceRightUpLeftDown_callback: @ 0x08091288
+MovementType_WalkSequenceRightUpLeftDown_callback:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -9802,7 +9802,7 @@ _08091290: .4byte gMovementTypeFuncs_WalkSequenceLeftRightUpDown
 	thumb_func_end MovementType_WalkSequenceRightUpLeftDown_callback
 
 	thumb_func_start MovementType_WalkSequenceLeftRightUpDown_Step1
-MovementType_WalkSequenceLeftRightUpDown_Step1: @ 0x08091294
+MovementType_WalkSequenceLeftRightUpDown_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9860,7 +9860,7 @@ _080912FC: .4byte MovementType_WalkSequenceUpDownLeftRight_callback
 	thumb_func_end MovementType_WalkSequenceDownLeftRightUp
 
 	thumb_func_start MovementType_WalkSequenceUpDownLeftRight_callback
-MovementType_WalkSequenceUpDownLeftRight_callback: @ 0x08091300
+MovementType_WalkSequenceUpDownLeftRight_callback:
 	push {r4, lr}
 	ldr r3, _0809131C
 	movs r4, #0x30
@@ -9873,7 +9873,7 @@ MovementType_WalkSequenceUpDownLeftRight_callback: @ 0x08091300
 	thumb_func_end MovementType_WalkSequenceUpDownLeftRight_callback
 
 	thumb_func_start MovementType_WalkSequenceUpDownRightLeft_callback
-MovementType_WalkSequenceUpDownRightLeft_callback: @ 0x08091314
+MovementType_WalkSequenceUpDownRightLeft_callback:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -9883,7 +9883,7 @@ _0809131C: .4byte gMovementTypeFuncs_WalkSequenceDownLeftRightUp
 	thumb_func_end MovementType_WalkSequenceUpDownRightLeft_callback
 
 	thumb_func_start MovementType_WalkSequenceDownLeftRightUp_Step1
-MovementType_WalkSequenceDownLeftRightUp_Step1: @ 0x08091320
+MovementType_WalkSequenceDownLeftRightUp_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9921,7 +9921,7 @@ _08091364: .4byte gEventObjectMovementData_084E5E28
 	thumb_func_end MovementType_WalkSequenceDownLeftRightUp_Step1
 
 	thumb_func_start MovementType_WalkSequenceUpLeftDownRight
-MovementType_WalkSequenceUpLeftDownRight: @ 0x08091368
+MovementType_WalkSequenceUpLeftDownRight:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -10022,7 +10022,7 @@ _08091414: .4byte MovementType_WalkSequenceUpRightDownLeft_callback
 	thumb_func_end MovementType_WalkSequenceDownRightUpLeft
 
 	thumb_func_start MovementType_WalkSequenceUpRightDownLeft_callback
-MovementType_WalkSequenceUpRightDownLeft_callback: @ 0x08091418
+MovementType_WalkSequenceUpRightDownLeft_callback:
 	push {r4, lr}
 	ldr r3, _08091434
 	movs r4, #0x30
@@ -10045,7 +10045,7 @@ _08091434: .4byte gMovementTypeFuncs_WalkSequenceDownRightUpLeft
 	thumb_func_end MovementType_WalkSequenceUpRightLeftDown_callback
 
 	thumb_func_start MovementType_WalkSequenceDownRightUpLeft_Step1
-MovementType_WalkSequenceDownRightUpLeft_Step1: @ 0x08091438
+MovementType_WalkSequenceDownRightUpLeft_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -10083,7 +10083,7 @@ _0809147C: .4byte gEventObjectMovementData_084E5E48
 	thumb_func_end MovementType_WalkSequenceDownRightUpLeft_Step1
 
 	thumb_func_start MovementType_WalkSequenceLeftDownRightUp
-MovementType_WalkSequenceLeftDownRightUp: @ 0x08091480
+MovementType_WalkSequenceLeftDownRightUp:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -10184,7 +10184,7 @@ _0809152C: .4byte MovementType_WanderLeftAndRight_callback
 	thumb_func_end MovementType_WalkSequenceRightUpLeftDown
 
 	thumb_func_start MovementType_WanderLeftAndRight_callback
-MovementType_WanderLeftAndRight_callback: @ 0x08091530
+MovementType_WanderLeftAndRight_callback:
 	push {r4, lr}
 	ldr r3, _0809154C
 	movs r4, #0x30
@@ -10197,7 +10197,7 @@ MovementType_WanderLeftAndRight_callback: @ 0x08091530
 	thumb_func_end MovementType_WanderLeftAndRight_callback
 
 	thumb_func_start MovementType_WanderUpAndDown_callback
-MovementType_WanderUpAndDown_callback: @ 0x08091544
+MovementType_WanderUpAndDown_callback:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -10207,7 +10207,7 @@ _0809154C: .4byte gMovementTypeFuncs_WalkSequenceRightUpLeftDown
 	thumb_func_end MovementType_WanderUpAndDown_callback
 
 	thumb_func_start MovementType_WalkSequenceRightUpLeftDown_Step1
-MovementType_WalkSequenceRightUpLeftDown_Step1: @ 0x08091550
+MovementType_WalkSequenceRightUpLeftDown_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -10245,7 +10245,7 @@ _08091594: .4byte gEventObjectMovementData_084E5E68
 	thumb_func_end MovementType_WalkSequenceRightUpLeftDown_Step1
 
 	thumb_func_start MovementType_WalkSequenceUpRightDownLeft
-MovementType_WalkSequenceUpRightDownLeft: @ 0x08091598
+MovementType_WalkSequenceUpRightDownLeft:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -10326,7 +10326,7 @@ _08091620: .4byte gEventObjectMovementData_084E5E78
 	thumb_func_end MovementType_WalkSequenceUpRightDownLeft_Step1
 
 	thumb_func_start MovementType_WalkSequenceDownLeftUpRight
-MovementType_WalkSequenceDownLeftUpRight: @ 0x08091624
+MovementType_WalkSequenceDownLeftUpRight:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -10346,7 +10346,7 @@ _08091644: .4byte MovementType_WalkSequenceDownLeftUpRight_Dispatch
 	thumb_func_end MovementType_WalkSequenceDownLeftUpRight
 
 	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_Dispatch
-MovementType_WalkSequenceDownLeftUpRight_Dispatch: @ 0x08091648
+MovementType_WalkSequenceDownLeftUpRight_Dispatch:
 	push {r4, lr}
 	ldr r3, _08091664
 	movs r4, #0x30
@@ -10365,7 +10365,7 @@ _08091664: .4byte gMovementTypeFuncs_WalkSequenceDownLeftUpRight
 	thumb_func_end MovementType_WalkSequenceDownLeftUpRight_Dispatch
 
 	thumb_func_start MovementType_WalkSequenceDownLeftUpRight_Step1
-MovementType_WalkSequenceDownLeftUpRight_Step1: @ 0x08091668
+MovementType_WalkSequenceDownLeftUpRight_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -10504,7 +10504,7 @@ _0809175C: .4byte MovementType_WalkSequenceRightDownLeftUp_Dispatch
 	thumb_func_end MovementType_WalkSequenceRightDownLeftUp
 
 	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_Dispatch
-MovementType_WalkSequenceRightDownLeftUp_Dispatch: @ 0x08091760
+MovementType_WalkSequenceRightDownLeftUp_Dispatch:
 	push {r4, lr}
 	ldr r3, _0809177C
 	movs r4, #0x30
@@ -10517,7 +10517,7 @@ MovementType_WalkSequenceRightDownLeftUp_Dispatch: @ 0x08091760
 	thumb_func_end MovementType_WalkSequenceRightDownLeftUp_Dispatch
 
 	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_Dispatch_Return
-MovementType_WalkSequenceRightDownLeftUp_Dispatch_Return: @ 0x08091774
+MovementType_WalkSequenceRightDownLeftUp_Dispatch_Return:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -10527,7 +10527,7 @@ _0809177C: .4byte gMovementTypeFuncs_WalkSequenceRightDownLeftUp
 	thumb_func_end MovementType_WalkSequenceRightDownLeftUp_Dispatch_Return
 
 	thumb_func_start MovementType_WalkSequenceRightDownLeftUp_Step1
-MovementType_WalkSequenceRightDownLeftUp_Step1: @ 0x08091780
+MovementType_WalkSequenceRightDownLeftUp_Step1:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -10598,7 +10598,7 @@ MovementType_CopyPlayerDispatch: @ 0x080917EC
 	thumb_func_end MovementType_CopyPlayerDispatch
 
 	thumb_func_start MovementType_CopyPlayerDispatch_Return
-MovementType_CopyPlayerDispatch_Return: @ 0x08091800
+MovementType_CopyPlayerDispatch_Return:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -10629,7 +10629,7 @@ _08091824:
 	thumb_func_end MovementType_CopyPlayer_Step0
 
 	thumb_func_start MovementType_CopyPlayer_Step1
-MovementType_CopyPlayer_Step1: @ 0x08091830
+MovementType_CopyPlayer_Step1:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -10679,7 +10679,7 @@ _0809188C: .4byte gCopyPlayerMovementFuncs
 	thumb_func_end MovementType_CopyPlayer_Step1
 
 	thumb_func_start MovementType_CopyPlayer_Step2
-MovementType_CopyPlayer_Step2: @ 0x08091890
+MovementType_CopyPlayer_Step2:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -10745,7 +10745,7 @@ _08091900: .4byte gEventObjectMovementData_084DDA21
 	thumb_func_end CopyablePlayerMovement_FaceDirection
 
 	thumb_func_start CopyablePlayerMovement_GoSpeed0
-CopyablePlayerMovement_GoSpeed0: @ 0x08091904
+CopyablePlayerMovement_GoSpeed0:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11643,7 +11643,7 @@ MovementType_Hidden_Dispatch: @ 0x08091FFC
 	thumb_func_end MovementType_Hidden_Dispatch
 
 	thumb_func_start MovementType_Hidden_Dispatch_Return
-MovementType_Hidden_Dispatch_Return: @ 0x08092010
+MovementType_Hidden_Dispatch_Return:
 	lsrs r0, r0, #0x18
 	pop {r4}
 	pop {r1}
@@ -11662,7 +11662,7 @@ MovementType_Hidden_Step0: @ 0x0809201C
 	thumb_func_end MovementType_Hidden_Step0
 
 	thumb_func_start MovementType_MoveInPlace_Step1
-MovementType_MoveInPlace_Step1: @ 0x08092028
+MovementType_MoveInPlace_Step1:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl EventObjectExecSingleMovementAction
@@ -11680,7 +11680,7 @@ _0809203A:
 	thumb_func_end MovementType_MoveInPlace_Step1
 
 	thumb_func_start MovementType_WalkInPlace
-MovementType_WalkInPlace: @ 0x08092044
+MovementType_WalkInPlace:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -11700,7 +11700,7 @@ _08092064: .4byte MovementType_WalkInPlace_Dispatch
 	thumb_func_end MovementType_WalkInPlace
 
 	thumb_func_start MovementType_WalkInPlace_Dispatch
-MovementType_WalkInPlace_Dispatch: @ 0x08092068
+MovementType_WalkInPlace_Dispatch:
 	push {r4, lr}
 	ldr r3, _08092084
 	movs r4, #0x30
@@ -11723,7 +11723,7 @@ _08092084: .4byte gMovementTypeFuncs_WalkInPlace
 	thumb_func_end MovementType_WalkInPlace_Dispatch_Return
 
 	thumb_func_start MovementType_WalkInPlace_Step0
-MovementType_WalkInPlace_Step0: @ 0x08092088
+MovementType_WalkInPlace_Step0:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -11812,7 +11812,7 @@ MovementType_WalkSlowlyInPlace_Step0: @ 0x080920F8
 	thumb_func_end MovementType_WalkSlowlyInPlace_Step0
 
 	thumb_func_start MovementType_JogInPlace
-MovementType_JogInPlace: @ 0x08092124
+MovementType_JogInPlace:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -11832,7 +11832,7 @@ _08092144: .4byte MovementType_JogInPlace_Dispatch
 	thumb_func_end MovementType_JogInPlace
 
 	thumb_func_start MovementType_JogInPlace_Dispatch
-MovementType_JogInPlace_Dispatch: @ 0x08092148
+MovementType_JogInPlace_Dispatch:
 	push {r4, lr}
 	ldr r3, _08092164
 	movs r4, #0x30
@@ -11855,7 +11855,7 @@ _08092164: .4byte gMovementTypeFuncs_JogInPlace
 	thumb_func_end MovementType_JogInPlace_Dispatch_Return
 
 	thumb_func_start MovementType_JogInPlace_Step0
-MovementType_JogInPlace_Step0: @ 0x08092168
+MovementType_JogInPlace_Step0:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -11878,7 +11878,7 @@ MovementType_JogInPlace_Step0: @ 0x08092168
 	thumb_func_end MovementType_JogInPlace_Step0
 
 	thumb_func_start MovementType_RunInPlace
-MovementType_RunInPlace: @ 0x08092194
+MovementType_RunInPlace:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -11944,7 +11944,7 @@ MovementType_RunInPlace_Step0: @ 0x080921D8
 	thumb_func_end MovementType_RunInPlace_Step0
 
 	thumb_func_start MovementType_Invisible
-MovementType_Invisible: @ 0x08092204
+MovementType_Invisible:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x2e
@@ -11964,7 +11964,7 @@ _08092224: .4byte MovementType_Invisible_Dispatch
 	thumb_func_end MovementType_Invisible
 
 	thumb_func_start MovementType_Invisible_Dispatch
-MovementType_Invisible_Dispatch: @ 0x08092228
+MovementType_Invisible_Dispatch:
 	push {r4, lr}
 	ldr r3, _08092244
 	movs r4, #0x30
@@ -11987,7 +11987,7 @@ _08092244: .4byte gMovementTypeFuncs_Invisible
 	thumb_func_end MovementType_Invisible_Dispatch_Return
 
 	thumb_func_start MovementType_Invisible_Step0
-MovementType_Invisible_Step0: @ 0x08092248
+MovementType_Invisible_Step0:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0

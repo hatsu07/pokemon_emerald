@@ -56,8 +56,8 @@ _080D2FF4:
 	.align 2, 0
 _080D3028: .4byte sFieldMovePosition
 _080D302C: .4byte gPlayerParty
-_080D3030: .4byte 0x03001100
-_080D3034: .4byte 0x03001101
+_080D3030: .4byte sFldeffCutWork1
+_080D3034: .4byte sFldeffCutWork2
 _080D3038:
 	ldr r1, _080D3118
 	movs r0, #3
@@ -173,10 +173,10 @@ _080D30F6:
 	adds r1, r3, r0
 	b _080D3164
 	.align 2, 0
-_080D3118: .4byte 0x03001100
-_080D311C: .4byte 0x03001101
-_080D3120: .4byte 0x03001102
-_080D3124: .4byte 0x03001108
+_080D3118: .4byte sFldeffCutWork1
+_080D311C: .4byte sFldeffCutWork2
+_080D3120: .4byte sFldeffCutWork3
+_080D3124: .4byte sFldeffCutWork4
 _080D3128: .4byte 0x0000FFFF
 _080D312C: .4byte sFieldMovePosition
 _080D3130:
@@ -199,7 +199,7 @@ _080D3130:
 	strb r1, [r0]
 	b _080D3168
 	.align 2, 0
-_080D3158: .4byte 0x03001108
+_080D3158: .4byte sFldeffCutWork4
 _080D315C:
 	adds r0, r7, r6
 	adds r0, r0, r5
@@ -354,7 +354,7 @@ _080D3280: .4byte 0x03005B10
 _080D3284: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D3288: .4byte gPostMenuFieldCallback
 _080D328C: .4byte FieldCallback_CutGrass
-_080D3290: .4byte 0x03001108
+_080D3290: .4byte sFldeffCutWork4
 _080D3294:
 	movs r7, #0
 	b _080D31FA
@@ -398,7 +398,7 @@ _080D32CC:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D32DC: .4byte 0x03001108
+_080D32DC: .4byte sFldeffCutWork4
 _080D32E0: .4byte 0x03005B10
 _080D32E4: .4byte FieldCallback_PrepareFadeInFromMenu
 _080D32E8: .4byte gPostMenuFieldCallback
@@ -617,9 +617,9 @@ _080D3440:
 	bx r1
 	.align 2, 0
 _080D3490: .4byte sFieldMovePosition
-_080D3494: .4byte 0x03001108
-_080D3498: .4byte 0x03001101
-_080D349C: .4byte 0x03001102
+_080D3494: .4byte sFldeffCutWork4
+_080D3498: .4byte sFldeffCutWork2
+_080D349C: .4byte sFldeffCutWork3
 _080D34A0: .4byte sCutGrassSpriteArrayPtr
 _080D34A4: .4byte gSprites
 _080D34A8: .4byte gPlayerAvatar
@@ -867,7 +867,7 @@ _080D362E:
 	beq _080D367A
 	b _080D36B2
 	.align 2, 0
-_080D366C: .4byte 0x03001100
+_080D366C: .4byte sFldeffCutWork1
 _080D3670:
 	cmp r0, #3
 	beq _080D3698
@@ -1004,7 +1004,7 @@ _080D3780: .4byte 0x00000279
 _080D3784: .4byte 0x00000282
 _080D3788: .4byte 0x0000027A
 _080D378C: .4byte 0x0000027B
-_080D3790: .4byte 0x03001100
+_080D3790: .4byte sFldeffCutWork1
 	thumb_func_end SetCutGrassMetatiles
 
 	thumb_func_start HandleLongGrassOnHyper
@@ -1036,7 +1036,7 @@ HandleLongGrassOnHyper: @ 0x080D3794
 	mov r8, r5
 	b _080D37EE
 	.align 2, 0
-_080D37C8: .4byte 0x03001108
+_080D37C8: .4byte sFldeffCutWork4
 _080D37CC:
 	cmp r0, #1
 	beq _080D37D2
@@ -1144,7 +1144,7 @@ _080D3866:
 	beq _080D38CE
 	b _080D38F6
 	.align 2, 0
-_080D38A8: .4byte 0x03001108
+_080D38A8: .4byte sFldeffCutWork4
 _080D38AC: .4byte 0x00000281
 _080D38B0: .4byte 0x00000279
 _080D38B4: .4byte 0x00000282

@@ -66,7 +66,7 @@ _08159310:
 	thumb_func_end SafariBufferRunCommand
 
 	thumb_func_start HandleInputChooseAction
-HandleInputChooseAction: @ 0x08159314
+HandleInputChooseAction:
 	push {r4, r5, lr}
 	ldr r0, _08159344
 	ldrh r1, [r0, #0x2e]
@@ -90,7 +90,7 @@ HandleInputChooseAction: @ 0x08159314
 	beq _0815935A
 	b _0815937C
 	.align 2, 0
-_08159344: .4byte 0x03002360
+_08159344: .4byte gMain
 _08159348: .4byte gActionSelectionCursor
 _0815934C: .4byte gActiveBattler
 _08159350:
@@ -255,7 +255,7 @@ _08159494: .4byte gActiveBattler
 	thumb_func_end HandleInputChooseAction
 
 	thumb_func_start CompleteOnHealthboxSpriteCallbackDummy
-CompleteOnHealthboxSpriteCallbackDummy: @ 0x08159498
+CompleteOnHealthboxSpriteCallbackDummy:
 	push {lr}
 	ldr r2, _081594C0
 	ldr r1, _081594C4
@@ -328,7 +328,7 @@ _0815951C: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end CompleteWhenChosePokeblock
 
 	thumb_func_start SafariSetBattleEndCallbacks
-SafariSetBattleEndCallbacks: @ 0x08159520
+SafariSetBattleEndCallbacks:
 	push {lr}
 	ldr r0, _08159550
 	ldrb r1, [r0, #7]
@@ -354,13 +354,13 @@ _0815954A:
 	bx r0
 	.align 2, 0
 _08159550: .4byte gPaletteFade
-_08159554: .4byte 0x03002360
+_08159554: .4byte gMain
 _08159558: .4byte 0x00000439
 _0815955C: .4byte 0x03005A60
 	thumb_func_end SafariSetBattleEndCallbacks
 
 	thumb_func_start CompleteOnSpecialAnimDone
-CompleteOnSpecialAnimDone: @ 0x08159560
+CompleteOnSpecialAnimDone:
 	push {lr}
 	ldr r0, _08159590
 	ldrb r0, [r0]
@@ -442,14 +442,14 @@ _081595FA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08159600: .4byte 0x03002360
+_08159600: .4byte gMain
 _08159604: .4byte BattleMainCB2
 _08159608: .4byte gPaletteFade
 _0815960C: .4byte gSpecialVar_ItemId
 	thumb_func_end SafariCompleteWhenChosePokeblock
 
 	thumb_func_start SafariHandleSuccessBallThrowAnim
-SafariHandleSuccessBallThrowAnim: @ 0x08159610
+SafariHandleSuccessBallThrowAnim:
 	push {lr}
 	ldr r0, _08159638
 	ldr r2, [r0]
@@ -475,7 +475,7 @@ _0815963C: .4byte gActiveBattler
 	thumb_func_end SafariHandleSuccessBallThrowAnim
 
 	thumb_func_start SafariBufferExecCompleted
-SafariBufferExecCompleted: @ 0x08159640
+SafariBufferExecCompleted:
 	push {r4, lr}
 	sub sp, #4
 	ldr r1, _08159680
@@ -576,7 +576,7 @@ SafariHandleGetRawMonData: @ 0x081596F4
 	thumb_func_end SafariHandleGetRawMonData
 
 	thumb_func_start SafariHandleSetMonData
-SafariHandleSetMonData: @ 0x08159700
+SafariHandleSetMonData:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -594,7 +594,7 @@ SafariHandleSetRawMonData: @ 0x0815970C
 	thumb_func_end SafariHandleSetRawMonData
 
 	thumb_func_start SafariHandleLoadMonSprite
-SafariHandleLoadMonSprite: @ 0x08159718
+SafariHandleLoadMonSprite:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -603,7 +603,7 @@ SafariHandleLoadMonSprite: @ 0x08159718
 	thumb_func_end SafariHandleLoadMonSprite
 
 	thumb_func_start SafariHandleSwitchInAnim
-SafariHandleSwitchInAnim: @ 0x08159724
+SafariHandleSwitchInAnim:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -612,7 +612,7 @@ SafariHandleSwitchInAnim: @ 0x08159724
 	thumb_func_end SafariHandleSwitchInAnim
 
 	thumb_func_start SafariHandleReturnMonToBall
-SafariHandleReturnMonToBall: @ 0x08159730
+SafariHandleReturnMonToBall:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -733,7 +733,7 @@ SafariHandleTrainerSlide: @ 0x0815981C
 	thumb_func_end SafariHandleTrainerSlide
 
 	thumb_func_start SafariHandleTrainerSlideBack
-SafariHandleTrainerSlideBack: @ 0x08159828
+SafariHandleTrainerSlideBack:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -742,7 +742,7 @@ SafariHandleTrainerSlideBack: @ 0x08159828
 	thumb_func_end SafariHandleTrainerSlideBack
 
 	thumb_func_start SafariHandleFaintAnimation
-SafariHandleFaintAnimation: @ 0x08159834
+SafariHandleFaintAnimation:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -751,7 +751,7 @@ SafariHandleFaintAnimation: @ 0x08159834
 	thumb_func_end SafariHandleFaintAnimation
 
 	thumb_func_start SafariHandlePaletteFade
-SafariHandlePaletteFade: @ 0x08159840
+SafariHandlePaletteFade:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -844,7 +844,7 @@ _081598FC: .4byte CompleteOnSpecialAnimDone
 	thumb_func_end BattleControllerSafari_SafariHandleBallThrowAnim
 
 	thumb_func_start SafariHandlePause
-SafariHandlePause: @ 0x08159900
+SafariHandlePause:
 	push {lr}
 	bl SafariBufferExecCompleted
 	pop {r0}
@@ -862,7 +862,7 @@ SafariHandleMoveAnimation: @ 0x0815990C
 	thumb_func_end SafariHandleMoveAnimation
 
 	thumb_func_start SafariHandlePrintString
-SafariHandlePrintString: @ 0x08159918
+SafariHandlePrintString:
 	push {r4, lr}
 	ldr r0, _08159950
 	movs r1, #0
@@ -919,7 +919,7 @@ _0815998C:
 	thumb_func_end SafariHandlePrintSelectionString
 
 	thumb_func_start SafariHandleChooseActionAfterDma3
-SafariHandleChooseActionAfterDma3: @ 0x08159990
+SafariHandleChooseActionAfterDma3:
 	push {lr}
 	bl IsDma3ManagerBusyWithBgCopy
 	lsls r0, r0, #0x18

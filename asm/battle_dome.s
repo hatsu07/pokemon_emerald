@@ -3277,7 +3277,7 @@ _08190010: .4byte 0x00000D14
 	thumb_func_end UpdateDomeStreaks
 
 	thumb_func_start ShowDomeOpponentInfo
-ShowDomeOpponentInfo: @ 0x08190014
+ShowDomeOpponentInfo:
 	push {r4, r5, lr}
 	ldr r0, _08190050
 	movs r1, #0
@@ -3396,7 +3396,7 @@ _081900AA:
 	strh r4, [r0]
 	b _08190142
 	.align 2, 0
-_0819010C: .4byte 0x05006000
+_0819010C: .4byte PLTT + 0x6000
 _08190110: .4byte gBattleDomeInfoCardBgTemplates
 _08190114: .4byte gBattleDomeInfoCardWindowTemplates
 _08190118: .4byte gBattle_BG0_X
@@ -3545,7 +3545,7 @@ _0819027C: .4byte gDomeTourneyTreeButtons_Pal
 _08190280: .4byte gBattleWindowTextPalette
 _08190284: .4byte gDomeTourneyMatchCardBg_Pal
 _08190288: .4byte gPlttBufferFaded
-_0819028C: .4byte 0x05000100
+_0819028C: .4byte PLTT + 0x100
 _08190290:
 	ldr r0, _081902F4
 	bl SetVBlankCallback
@@ -3766,7 +3766,7 @@ _08190450: .4byte sInfoCard
 	thumb_func_end SpriteCb_TrainerIconCardScrollUp
 
 	thumb_func_start SpriteCb_TrainerIconCardScrollDown
-SpriteCb_TrainerIconCardScrollDown: @ 0x08190454
+SpriteCb_TrainerIconCardScrollDown:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x22]
@@ -3883,7 +3883,7 @@ _08190524: .4byte sInfoCard
 	thumb_func_end SpriteCb_TrainerIconCardScrollLeft
 
 	thumb_func_start SpriteCb_TrainerIconCardScrollRight
-SpriteCb_TrainerIconCardScrollRight: @ 0x08190528
+SpriteCb_TrainerIconCardScrollRight:
 	push {lr}
 	adds r2, r0, #0
 	ldrh r0, [r2, #0x20]
@@ -3942,7 +3942,7 @@ _08190590: .4byte sInfoCard
 	thumb_func_end SpriteCb_TrainerIconCardScrollRight
 
 	thumb_func_start SpriteCb_MonIcon
-SpriteCb_MonIcon: @ 0x08190594
+SpriteCb_MonIcon:
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x34
@@ -4024,7 +4024,7 @@ _08190624: .4byte sInfoCard
 	thumb_func_end SpriteCb_MonIconCardScrollUp
 
 	thumb_func_start SpriteCb_MonIconCardScrollDown
-SpriteCb_MonIconCardScrollDown: @ 0x08190628
+SpriteCb_MonIconCardScrollDown:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -4156,7 +4156,7 @@ _0819071C: .4byte sInfoCard
 	thumb_func_end SpriteCb_MonIconCardScrollLeft
 
 	thumb_func_start SpriteCb_MonIconCardScrollRight
-SpriteCb_MonIconCardScrollRight: @ 0x08190720
+SpriteCb_MonIconCardScrollRight:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x34
@@ -4437,7 +4437,7 @@ _0819092A:
 	thumb_func_end SpriteCB_VerticalScrollArrow
 
 	thumb_func_start Task_HandleInfoCardInput
-Task_HandleInfoCardInput: @ 0x08190930
+Task_HandleInfoCardInput:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7095,7 +7095,7 @@ _08191EF8: .4byte 0x03005B60
 _08191EFC: .4byte gBattleDomeTourneyTreeTrainerIds
 _08191F00: .4byte 0x03005AF0
 _08191F04: .4byte 0x00000CB2
-_08191F08: .4byte 0x03002360
+_08191F08: .4byte gMain
 _08191F0C: .4byte sInfoCard
 _08191F10:
 	subs r5, #1
@@ -9816,7 +9816,7 @@ _08193480: .4byte gBattleDomeMatchNumberTexts
 	thumb_func_end DisplayMatchInfoOnCard
 
 	thumb_func_start ShowDomeTourneyTree
-ShowDomeTourneyTree: @ 0x08193484
+ShowDomeTourneyTree:
 	push {lr}
 	ldr r0, _081934B4
 	movs r1, #0
@@ -10243,7 +10243,7 @@ _08193800:
 _0819380C: .4byte 0x03005B60
 _08193810: .4byte 0x03005AF0
 _08193814: .4byte 0x00000CB2
-_08193818: .4byte 0x03002360
+_08193818: .4byte gMain
 _0819381C:
 	cmp r5, #0xf
 	bgt _0819382C
@@ -10378,7 +10378,7 @@ _0819391C: .4byte 0x03005B60
 	thumb_func_end UpdateTourneyTreeCursor
 
 	thumb_func_start ShowNonInteractiveDomeTourneyTree
-ShowNonInteractiveDomeTourneyTree: @ 0x08193920
+ShowNonInteractiveDomeTourneyTree:
 	push {lr}
 	ldr r0, _08193950
 	movs r1, #0
@@ -11107,7 +11107,7 @@ _08193E40: .4byte .LTask_ShowTourneyTree_JumpTable
 	lsls r0, r2, #2
 	b _0819401C
 	.align 2, 0
-_08193EDC: .4byte 0x05006000
+_08193EDC: .4byte PLTT + 0x6000
 _08193EE0: .4byte gBattleDomeTourneyTreeBgTemplates
 _08193EE4: .4byte gBattleDomeTourneyTreeWindowTemplates
 _08193EE8: .4byte gBattle_BG0_X
@@ -11249,7 +11249,7 @@ _08194044: .4byte gDomeTourneyTree_Pal
 _08194048: .4byte gDomeTourneyTreeButtons_Pal
 _0819404C: .4byte gBattleWindowTextPalette
 _08194050: .4byte gPlttBufferFaded
-_08194054: .4byte 0x05000100
+_08194054: .4byte PLTT + 0x100
 _08194058: .4byte 0x03005B60
 .LTask_ShowTourneyTree_Case3:
 	ldr r0, _0819409C
@@ -11769,7 +11769,7 @@ _0819448C: .4byte 0x00000836
 	thumb_func_end Task_ShowTourneyTree
 
 	thumb_func_start DrawTourneyAdvancementLine
-DrawTourneyAdvancementLine: @ 0x08194490
+DrawTourneyAdvancementLine:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	lsls r0, r0, #0x18
@@ -12086,7 +12086,7 @@ _081946D0: .4byte 0x00000D25
 	strh r1, [r0, #8]
 	b _0819473C
 	.align 2, 0
-_0819471C: .4byte 0x03002360
+_0819471C: .4byte gMain
 _08194720: .4byte 0x03005B60
 .LTask_HandleStaticTourneyTreeInput_Case4:
 	ldr r0, _0819474C
@@ -12114,7 +12114,7 @@ _08194750: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end Task_HandleStaticTourneyTreeInput
 
 	thumb_func_start CB2_BattleDome
-CB2_BattleDome: @ 0x08194754
+CB2_BattleDome:
 	push {lr}
 	bl AnimateSprites
 	bl BuildOamBuffer
@@ -12127,7 +12127,7 @@ CB2_BattleDome: @ 0x08194754
 	thumb_func_end CB2_BattleDome
 
 	thumb_func_start VblankCb0_BattleDome
-VblankCb0_BattleDome: @ 0x08194770
+VblankCb0_BattleDome:
 	push {lr}
 	movs r0, #3
 	movs r1, #0x80
@@ -12193,8 +12193,8 @@ HblankCb_BattleDome: @ 0x081947EC
 	ldr r0, _08194818
 	b _081948D4
 	.align 2, 0
-_0819480C: .4byte 0x04000006
-_08194810: .4byte 0x04000048
+_0819480C: .4byte REG_VCOUNT
+_08194810: .4byte REG_WININ
 _08194814: .4byte 0x00003B3B
 _08194818: .4byte 0x989B5558
 _0819481C:
@@ -12210,7 +12210,7 @@ _0819481C:
 	ldr r0, _0819483C
 	b _081948D4
 	.align 2, 0
-_08194834: .4byte 0x04000048
+_08194834: .4byte REG_WININ
 _08194838: .4byte 0x00003B3B
 _0819483C: .4byte 0x90985860
 _08194840:
@@ -12224,7 +12224,7 @@ _08194840:
 	ldr r0, _0819485C
 	b _081948D4
 	.align 2, 0
-_08194854: .4byte 0x04000048
+_08194854: .4byte REG_WININ
 _08194858: .4byte 0x00003B3B
 _0819485C: .4byte 0x989B5558
 _08194860:
@@ -12240,7 +12240,7 @@ _08194860:
 	ldr r0, _08194880
 	b _081948D4
 	.align 2, 0
-_08194878: .4byte 0x04000048
+_08194878: .4byte REG_WININ
 _0819487C: .4byte 0x00003737
 _08194880: .4byte 0x989B5558
 _08194884:
@@ -12254,7 +12254,7 @@ _08194884:
 	ldr r0, _081948A0
 	b _081948D4
 	.align 2, 0
-_08194898: .4byte 0x04000048
+_08194898: .4byte REG_WININ
 _0819489C: .4byte 0x00003737
 _081948A0: .4byte 0x90985860
 _081948A4:
@@ -12270,7 +12270,7 @@ _081948A4:
 	ldr r0, _081948C4
 	b _081948D4
 	.align 2, 0
-_081948BC: .4byte 0x04000048
+_081948BC: .4byte REG_WININ
 _081948C0: .4byte 0x00003737
 _081948C4: .4byte 0x989B5558
 _081948C8:
@@ -12285,7 +12285,7 @@ _081948D4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081948DC: .4byte 0x04000048
+_081948DC: .4byte REG_WININ
 _081948E0: .4byte 0x00003F3F
 	thumb_func_end HblankCb_BattleDome
 
@@ -12330,7 +12330,7 @@ _08194944: .4byte gBattle_BG1_Y
 	thumb_func_end VblankCb1_BattleDome
 
 	thumb_func_start InitDomeFacilityTrainersAndMons
-InitDomeFacilityTrainersAndMons: @ 0x08194948
+InitDomeFacilityTrainersAndMons:
 	ldr r1, _08194958
 	ldr r0, _0819495C
 	str r0, [r1]
@@ -12346,7 +12346,7 @@ _08194964: .4byte gBattleFrontierTrainers
 	thumb_func_end InitDomeFacilityTrainersAndMons
 
 	thumb_func_start RestoreDomePlayerParty
-RestoreDomePlayerParty: @ 0x08194968
+RestoreDomePlayerParty:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13230,7 +13230,7 @@ _08195030:
 	thumb_func_end GetOpposingNPCTournamentIdByRound
 
 	thumb_func_start DecideRoundWinners
-DecideRoundWinners: @ 0x08195038
+DecideRoundWinners:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13782,7 +13782,7 @@ _08195494: .4byte 0x00000D25
 	thumb_func_end DecideRoundWinners
 
 	thumb_func_start CopyDomeTrainerName
-CopyDomeTrainerName: @ 0x08195498
+CopyDomeTrainerName:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	lsls r1, r1, #0x10
@@ -13847,7 +13847,7 @@ _0819550C: .4byte gFacilityTrainers
 	thumb_func_end CopyDomeTrainerName
 
 	thumb_func_start CallBattleDomeFunction
-CallBattleDomeFunction: @ 0x08195510
+CallBattleDomeFunction:
 	ldr r0, _0819551C
 	ldr r1, _08195520
 	adds r0, r0, r1
@@ -13859,7 +13859,7 @@ _08195520: .4byte 0x000064C3
 	thumb_func_end CallBattleDomeFunction
 
 	thumb_func_start GetDomeBrainTrainerClass
-GetDomeBrainTrainerClass: @ 0x08195524
+GetDomeBrainTrainerClass:
 	ldr r0, _08195530
 	ldr r1, _08195534
 	adds r0, r0, r1
@@ -13871,7 +13871,7 @@ _08195534: .4byte 0x000064C1
 	thumb_func_end GetDomeBrainTrainerClass
 
 	thumb_func_start CopyDomeBrainTrainerName
-CopyDomeBrainTrainerName: @ 0x08195538
+CopyDomeBrainTrainerName:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0

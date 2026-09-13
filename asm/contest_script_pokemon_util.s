@@ -436,7 +436,7 @@ ShowContestWinner: @ 0x080F936C
 	bx r0
 	.align 2, 0
 _080F9380: .4byte CB2_ContestPainting
-_080F9384: .4byte 0x03002360
+_080F9384: .4byte gMain
 _080F9388: .4byte ShowContestWinnerCleanup
 	thumb_func_end ShowContestWinner
 
@@ -1655,7 +1655,7 @@ ChooseHalfPartyForBattle: @ 0x080F9CC8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9CE4: .4byte 0x03002360
+_080F9CE4: .4byte gMain
 _080F9CE8: .4byte CB2_ReturnFromChooseHalfParty
 _080F9CEC: .4byte 0x000040CF
 	thumb_func_end ChooseHalfPartyForBattle
@@ -1702,7 +1702,7 @@ ChoosePartyForBattleFrontier: @ 0x080F9D20
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9D3C: .4byte 0x03002360
+_080F9D3C: .4byte gMain
 _080F9D40: .4byte CB2_ReturnFromChooseBattleFrontierParty
 _080F9D44: .4byte gSpecialVar_0x8004
 	thumb_func_end ChoosePartyForBattleFrontier
@@ -1790,9 +1790,9 @@ _080F9DC8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080F9DE8: .4byte 0x05000064
+_080F9DE8: .4byte PLTT + 0x64
 _080F9DEC: .4byte gPlayerParty
 _080F9DF0: .4byte gSelectedOrderFromParty
-_080F9DF4: .4byte 0x05000096
+_080F9DF4: .4byte PLTT + 0x96
 	thumb_func_end ReducePlayerPartyToSelectedMons
 

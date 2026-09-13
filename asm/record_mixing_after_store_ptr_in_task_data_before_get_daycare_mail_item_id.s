@@ -165,7 +165,7 @@ _080E70F8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E7118: .4byte 0x03001140
+_080E7118: .4byte sRecordMixingWork5
 	thumb_func_end ReceiveOldManData
 
 	thumb_func_start ReceiveBattleTowerData
@@ -303,7 +303,7 @@ ReceiveLilycoveLadyData: @ 0x080E71E4
 	bl memcpy
 	b _080E7232
 	.align 2, 0
-_080E722C: .4byte 0x03001150
+_080E722C: .4byte sRecordMixingWork9
 _080E7230:
 	movs r4, #0
 _080E7232:
@@ -331,5 +331,5 @@ _080E725A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E7268: .4byte 0x03001150
+_080E7268: .4byte sRecordMixingWork9
 	thumb_func_end ReceiveLilycoveLadyData

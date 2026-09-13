@@ -392,7 +392,7 @@ _08125154: .4byte 0x03005EA4
 	thumb_func_end ApplyImageEffect_RedChannelGrayscale
 
 	thumb_func_start ApplyImageEffect_RedChannelGrayscaleHighlight
-ApplyImageEffect_RedChannelGrayscaleHighlight: @ 0x08125158
+ApplyImageEffect_RedChannelGrayscaleHighlight:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -492,7 +492,7 @@ _08125214: .4byte 0x03005EA0
 	thumb_func_end ApplyImageEffect_RedChannelGrayscaleHighlight
 
 	thumb_func_start ApplyImageEffect_Pointillism
-ApplyImageEffect_Pointillism: @ 0x08125218
+ApplyImageEffect_Pointillism:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r5, _08125234
@@ -511,7 +511,7 @@ _08125234: .4byte 0x00000C7F
 	thumb_func_end ApplyImageEffect_Pointillism
 
 	thumb_func_start ApplyImageEffect_Grayscale
-ApplyImageEffect_Grayscale: @ 0x08125238
+ApplyImageEffect_Grayscale:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -769,7 +769,7 @@ _0812542C: .4byte 0x03005EA0
 	thumb_func_end ApplyImageEffect_CoolColors
 
 	thumb_func_start ApplyImageEffect_BlackOrWhite
-ApplyImageEffect_BlackOrWhite: @ 0x08125430
+ApplyImageEffect_BlackOrWhite:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1014,7 +1014,7 @@ _08125614: .4byte 0x03005EB0
 	thumb_func_end ApplyImageEffect_BlackOutline
 
 	thumb_func_start ApplyImageEffect_Invert
-ApplyImageEffect_Invert: @ 0x08125618
+ApplyImageEffect_Invert:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1341,7 +1341,7 @@ _08125884: .4byte 0x03005EB0
 	thumb_func_end ApplyImageEffect_BlurRight
 
 	thumb_func_start ApplyImageEffect_BlurDown
-ApplyImageEffect_BlurDown: @ 0x08125888
+ApplyImageEffect_BlurDown:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2411,7 +2411,7 @@ _0812602E:
 	thumb_func_end QuantizePixel_BlurHard
 
 	thumb_func_start ConvertImageProcessingToGBA
-ConvertImageProcessingToGBA: @ 0x08126040
+ConvertImageProcessingToGBA:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2680,7 +2680,7 @@ _08126252:
 	thumb_func_end ApplyImageProcessingQuantization
 
 	thumb_func_start SetPresetPalette_PrimaryColors
-SetPresetPalette_PrimaryColors: @ 0x08126258
+SetPresetPalette_PrimaryColors:
 	ldr r2, _081262C0
 	ldr r1, [r2]
 	movs r0, #0
@@ -2752,7 +2752,7 @@ _081262FC: .4byte 0x000074CB
 	thumb_func_end SetPresetPalette_PrimaryColors
 
 	thumb_func_start SetPresetPalette_BlackAndWhite
-SetPresetPalette_BlackAndWhite: @ 0x08126300
+SetPresetPalette_BlackAndWhite:
 	ldr r2, _08126314
 	ldr r0, [r2]
 	movs r1, #0
@@ -2803,7 +2803,7 @@ _08126354: .4byte 0x03005EC0
 	thumb_func_end SetPresetPalette_GrayscaleSmall
 
 	thumb_func_start SetPresetPalette_Grayscale
-SetPresetPalette_Grayscale: @ 0x08126358
+SetPresetPalette_Grayscale:
 	push {r4, lr}
 	ldr r2, _08126388
 	ldr r1, [r2]
@@ -3445,7 +3445,7 @@ _08126810:
 	thumb_func_end QuantizePixel_Standard
 
 	thumb_func_start QuantizePixel_PrimaryColors
-QuantizePixel_PrimaryColors: @ 0x08126820
+QuantizePixel_PrimaryColors:
 	push {lr}
 	ldrh r0, [r0]
 	movs r1, #0x1f
@@ -3606,7 +3606,7 @@ _0812691E:
 	thumb_func_end QuantizePixel_GrayscaleSmall
 
 	thumb_func_start QuantizePixel_Grayscale
-QuantizePixel_Grayscale: @ 0x08126924
+QuantizePixel_Grayscale:
 	push {lr}
 	ldrh r1, [r0]
 	movs r3, #0x1f

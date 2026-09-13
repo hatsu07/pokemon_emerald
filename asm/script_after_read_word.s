@@ -32,7 +32,7 @@ _080987FC: .4byte 0x03000F2C
 	thumb_func_end ScriptContext2_IsEnabled
 
 	thumb_func_start ScriptContext1_IsScriptSetUp
-ScriptContext1_IsScriptSetUp: @ 0x08098800
+ScriptContext1_IsScriptSetUp:
 	push {lr}
 	ldr r0, _08098810
 	ldrb r0, [r0]
@@ -70,7 +70,7 @@ _08098840: .4byte 0x03000E38
 	thumb_func_end ScriptContext1_Init
 
 	thumb_func_start ScriptContext2_RunScript
-ScriptContext2_RunScript: @ 0x08098844
+ScriptContext2_RunScript:
 	push {r4, lr}
 	ldr r4, _08098868
 	ldrb r0, [r4]
@@ -102,7 +102,7 @@ _0809887A:
 	thumb_func_end ScriptContext2_RunScript
 
 	thumb_func_start ScriptContext1_SetupScript
-ScriptContext1_SetupScript: @ 0x08098880
+ScriptContext1_SetupScript:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _080988A8
@@ -179,7 +179,7 @@ _0809890C: .4byte gScriptCmdTableEnd
 	thumb_func_end ScriptContext2_RunNewScript
 
 	thumb_func_start MapHeaderGetScriptTable
-MapHeaderGetScriptTable: @ 0x08098910
+MapHeaderGetScriptTable:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
@@ -220,7 +220,7 @@ _0809894A:
 	thumb_func_end MapHeaderGetScriptTable
 
 	thumb_func_start MapHeaderRunScriptType
-MapHeaderRunScriptType: @ 0x08098950
+MapHeaderRunScriptType:
 	push {lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
@@ -235,7 +235,7 @@ _08098962:
 	thumb_func_end MapHeaderRunScriptType
 
 	thumb_func_start MapHeaderCheckScriptTable
-MapHeaderCheckScriptTable: @ 0x08098968
+MapHeaderCheckScriptTable:
 	push {r4, r5, r6, lr}
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
