@@ -1124,7 +1124,7 @@ _08046524:
 _0804654C: .4byte gBattlerAttacker
 _08046550: .4byte gBattleMoves
 _08046554: .4byte gBattleWeather
-_08046558: .4byte gBattleScriptCommandsData_082ECA78
+_08046558: .4byte sAccuracyStageRatios
 _0804655C: .4byte gBattleMons
 _08046560: .4byte gBattlerTarget
 _08046564: .4byte gEnigmaBerries

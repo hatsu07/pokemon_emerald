@@ -256,6 +256,7 @@ gBattleScriptingCommandsTable: @ 0x082EC694
 	@ pret/pokeemerald-jp direct xref for 0x082ECA78: battle_script_commands.s: atk01_accuracycheck
 	.globl gBattleScriptCommandsData_082ECA78
 gBattleScriptCommandsData_082ECA78: @ 0x082ECA78
+.globl sAccuracyStageRatios
 sAccuracyStageRatios:
 	.byte 33, 100, 0, 0 @ stage -6
 	.byte 36, 100, 0, 0 @ stage -5
