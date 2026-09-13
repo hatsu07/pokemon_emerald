@@ -3756,7 +3756,7 @@ _080E8FFA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E9004: .4byte gRecordMixingData_08566E00
+_080E9004: .4byte sSoundCheckParamRanges
 _080E9008: .4byte sDriverTestMenuItems
 	thumb_func_end AdjustSelectedDriverParam
 
@@ -3989,7 +3989,7 @@ _080E91AE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080E91E0: .4byte gRecordMixingData_08566E40
+_080E91E0: .4byte sSoundCheckPowersOfTen
 	thumb_func_end PrintSignedNumber
 
 	thumb_func_start Task_DrawPanTestMenu
@@ -4105,7 +4105,7 @@ _080E92A4:
 	bl SE12PanpotControl
 	b _080E92EA
 	.align 2, 0
-_080E92D0: .4byte gRecordMixingData_08566E58
+_080E92D0: .4byte sPanTestPanningValues
 _080E92D4:
 	ldr r0, [r2, #0x1c]
 	subs r1, r0, #2
@@ -4167,7 +4167,7 @@ _080E931C:
 	str r4, [r5, #0x1c]
 	b _080E9364
 	.align 2, 0
-_080E9350: .4byte gRecordMixingData_08566E58
+_080E9350: .4byte sPanTestPanningValues
 _080E9354: .4byte sDriverTestMenuItems
 _080E9358:
 	ldrh r0, [r5]
@@ -4395,7 +4395,7 @@ PrintPanTestMenuText:
 _080E951C: .4byte gRecordMixingData_08566E64
 _080E9520: .4byte gRecordMixingData_08566E69
 _080E9524: .4byte sDriverTestMenuItems
-_080E9528: .4byte gRecordMixingData_08566E58
+_080E9528: .4byte sPanTestPanningValues
 _080E952C:
 	movs r0, #0x1c
 	str r0, [sp]

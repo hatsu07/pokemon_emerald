@@ -72,29 +72,30 @@ sSoundCheckText_SoundCheck: @ 0x08566D2C
 	.byte 0xBC, 0xB0
 .elseif .L__inc_fragment_select_c0bdee4b94c4 == 2
 	@ pret/pokeemerald-jp direct xref for 0x08566E00: record_mixing.s: AdjustSelectedDriverParam
-	.globl gRecordMixingData_08566E00
-gRecordMixingData_08566E00: @ 0x08566E00
+	.globl sSoundCheckParamRanges
+sSoundCheckParamRanges: @ 0x08566E00
 	@ analyzed canonical ROM range 0x08566E00-0x08566E3F
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x40 entries=32
+	@ Sound Check Driver Test parameter min/max ranges as 16 little-endian s32 values.
+	@ {0,387}, {0,127}, {-127,127}, {-128,32639}, {0,65535}, {0,255}, {0,65535}, {-64,63}.
+	@ exact size 0x40
 	.2byte 0x0000, 0x0000, 0x0183, 0x0000, 0x0000, 0x0000, 0x007F, 0x0000
 	.2byte 0xFF81, 0xFFFF, 0x007F, 0x0000, 0xFF80, 0xFFFF, 0x7F7F, 0x0000
 	.2byte 0x0000, 0x0000, 0xFFFF, 0x0000, 0x0000, 0x0000, 0x00FF, 0x0000
 	.2byte 0x0000, 0x0000, 0xFFFF, 0x0000, 0xFFC0, 0xFFFF, 0x003F, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08566E40: record_mixing.s: PrintSignedNumber
-	.globl gRecordMixingData_08566E40
-gRecordMixingData_08566E40: @ 0x08566E40
+	.globl sSoundCheckPowersOfTen
+sSoundCheckPowersOfTen: @ 0x08566E40
 	@ analyzed canonical ROM range 0x08566E40-0x08566E57
-	@ structured u16 table (semantic role inferred only to scalar width)
-	@ ANALYSIS: U16_TABLE size=0x18 entries=12
+	@ PrintSignedNumber powersOfTen = {1,10,100,1000,10000,100000} as six little-endian s32 values.
+	@ exact size 0x18
 	.2byte 0x0001, 0x0000, 0x000A, 0x0000, 0x0064, 0x0000, 0x03E8, 0x0000
 	.2byte 0x2710, 0x0000, 0x86A0, 0x0001
 	@ pret/pokeemerald-jp direct xref for 0x08566E58: record_mixing.s: Task_ProcessPanTestInput, PrintPanTestMenuText
-	.globl gRecordMixingData_08566E58
-gRecordMixingData_08566E58: @ 0x08566E58
+	.globl sPanTestPanningValues
+sPanTestPanningValues: @ 0x08566E58
 	@ analyzed canonical ROM range 0x08566E58-0x08566E5C
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	@ ANALYSIS: U8_DATA size=0x5 bytes=5
+	@ Pan Test signed panning values = {63, 0, -64, 127, -128}.
+	@ exact size 0x5
 	.byte 0x3F, 0x00, 0xC0, 0x7F, 0x80
 	@ pret/pokeemerald-jp direct xref for 0x08566E5D: record_mixing.s: Task_DrawPanTestMenu
 	.globl gRecordMixingData_08566E5D
