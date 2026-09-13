@@ -36,7 +36,7 @@ DoRayquazaScene: @ 0x081D605C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D609C: .4byte 0x0203CC2C
+_081D609C: .4byte sRayquazaScenePtr
 _081D60A0: .4byte 0x00002018
 _081D60A4: .4byte 0x00002006
 _081D60A8: .4byte 0x00002007
@@ -74,7 +74,7 @@ CB2_InitRayquazaScene: @ 0x081D60B0
 	bx r0
 	.align 2, 0
 _081D60FC: .4byte gRayquazaSceneTasksForAnimations
-_081D6100: .4byte 0x0203CC2C
+_081D6100: .4byte sRayquazaScenePtr
 _081D6104: .4byte 0x00002006
 _081D6108: .4byte CB2_RayquazaScene
 	thumb_func_end CB2_InitRayquazaScene
@@ -130,7 +130,7 @@ _081D616C:
 	bx r0
 	.align 2, 0
 _081D6174: .4byte gPaletteFade
-_081D6178: .4byte 0x0203CC2C
+_081D6178: .4byte sRayquazaScenePtr
 	thumb_func_end Task_EndAfterFadeScreen
 
 	thumb_func_start Task_SetNextAnim
@@ -163,7 +163,7 @@ Task_SetNextAnim: @ 0x081D617C
 	b _081D61EC
 	.align 2, 0
 _081D61B0: .4byte gPaletteFade
-_081D61B4: .4byte 0x0203CC2C
+_081D61B4: .4byte sRayquazaScenePtr
 _081D61B8: .4byte 0x00002007
 _081D61BC: .4byte 0x03005B60
 _081D61C0: .4byte Task_EndAfterFadeScreen
@@ -1159,7 +1159,7 @@ InitDuoFightSceneBgs: @ 0x081D691C
 	bx r0
 	.align 2, 0
 _081D6998: .4byte gRayquazaSceneBgTemplates_DuoFight
-_081D699C: .4byte 0x0203CC2C
+_081D699C: .4byte sRayquazaScenePtr
 _081D69A0: .4byte 0x00000804
 _081D69A4: .4byte 0x00001004
 	thumb_func_end InitDuoFightSceneBgs
@@ -1222,7 +1222,7 @@ _081D69BE:
 	.align 2, 0
 _081D6A30: .4byte gRayquazaSceneData_08DA3668
 _081D6A34: .4byte gRayquazaSceneData_08DA3C30
-_081D6A38: .4byte 0x0203CC2C
+_081D6A38: .4byte sRayquazaScenePtr
 _081D6A3C: .4byte gRayquazaSceneData_08DA3ACC
 _081D6A40: .4byte 0x00000804
 _081D6A44: .4byte gRayquazaSceneData_08DA3D30
@@ -1297,7 +1297,7 @@ _081D6AEC: .4byte gScanlineEffectRegBuffers
 _081D6AF0: .4byte 0x010003C0
 _081D6AF4: .4byte gRayquazaSceneScanlineParams_DuoFight_Clouds
 _081D6AF8: .4byte Task_DuoFight_AnimateClouds
-_081D6AFC: .4byte 0x0203CC2C
+_081D6AFC: .4byte sRayquazaScenePtr
 _081D6B00: .4byte 0x00002006
 _081D6B04: .4byte Task_HandleDuoFightPre
 _081D6B08:
@@ -1374,7 +1374,7 @@ _081D6B80:
 	b _081D6C06
 	.align 2, 0
 _081D6B9C: .4byte 0x03005B68
-_081D6BA0: .4byte 0x0203CC2C
+_081D6BA0: .4byte sRayquazaScenePtr
 _081D6BA4: .4byte gScanlineEffectRegBuffers
 _081D6BA8:
 	cmp r1, #0x3f
@@ -2926,7 +2926,7 @@ InitTakesFlightSceneBgs: @ 0x081D774C
 	bx r0
 	.align 2, 0
 _081D77C8: .4byte gRayquazaSceneBgTemplates_TakesFlight
-_081D77CC: .4byte 0x0203CC2C
+_081D77CC: .4byte sRayquazaScenePtr
 _081D77D0: .4byte 0x00000804
 _081D77D4: .4byte 0x00001004
 	thumb_func_end InitTakesFlightSceneBgs
@@ -2992,7 +2992,7 @@ _081D7858: .4byte gRayquazaSceneData_08DA3668
 _081D785C: .4byte gRayquazaSceneData_08DA5218
 _081D7860: .4byte gRayquazaSceneData_08DA3F3C
 _081D7864: .4byte gRayquazaSceneData_08DA3C30
-_081D7868: .4byte 0x0203CC2C
+_081D7868: .4byte sRayquazaScenePtr
 _081D786C: .4byte gRayquazaSceneData_08DA6360
 _081D7870: .4byte 0x00000804
 _081D7874: .4byte gRayquazaSceneData_08DA5094
@@ -3501,7 +3501,7 @@ InitDescendsSceneBgs: @ 0x081D7BEC
 	bx r0
 	.align 2, 0
 _081D7C80: .4byte gRayquazaSceneBgTemplates_Descends
-_081D7C84: .4byte 0x0203CC2C
+_081D7C84: .4byte sRayquazaScenePtr
 _081D7C88: .4byte 0x00000804
 _081D7C8C: .4byte 0x00001004
 _081D7C90: .4byte 0x00001804
@@ -3587,7 +3587,7 @@ _081D7CBC:
 _081D7D40: .4byte gRayquazaSceneData_08DA77D0
 _081D7D44: .4byte gRayquazaSceneData_08DA6C64
 _081D7D48: .4byte gRayquazaSceneData_08DA7D54
-_081D7D4C: .4byte 0x0203CC2C
+_081D7D4C: .4byte sRayquazaScenePtr
 _081D7D50: .4byte gRayquazaSceneData_08DA7A2C
 _081D7D54: .4byte 0x00001804
 _081D7D58: .4byte 0x00001004
@@ -3629,7 +3629,7 @@ HBlankCB_RayDescends: @ 0x081D7D88
 	ldr r3, _081D7DC4
 	b _081D7DCE
 	.align 2, 0
-_081D7DB8: .4byte 0x0203CC2C
+_081D7DB8: .4byte sRayquazaScenePtr
 _081D7DBC: .4byte 0x00002008
 _081D7DC0: .4byte 0x04000052
 _081D7DC4: .4byte 0x00000D08
@@ -3659,7 +3659,7 @@ _081D7DCE:
 	b _081D7E0E
 	.align 2, 0
 _081D7DF4: .4byte 0x04000052
-_081D7DF8: .4byte 0x0203CC2C
+_081D7DF8: .4byte sRayquazaScenePtr
 _081D7DFC: .4byte 0x00002008
 _081D7E00: .4byte 0x00001FFF
 _081D7E04:
@@ -3744,7 +3744,7 @@ Task_RayDescendsAnim: @ 0x081D7E28
 _081D7E9C: .4byte 0x03005B68
 _081D7EA0: .4byte 0x00001E41
 _081D7EA4: .4byte VBlankCB_RayquazaScene
-_081D7EA8: .4byte 0x0203CC2C
+_081D7EA8: .4byte sRayquazaScenePtr
 _081D7EAC: .4byte 0x00002008
 _081D7EB0: .4byte 0x0000200A
 _081D7EB4: .4byte Task_HandleRayDescends
@@ -4160,7 +4160,7 @@ InitChargesSceneBgs: @ 0x081D8164
 	bx r0
 	.align 2, 0
 _081D81F8: .4byte gRayquazaSceneBgTemplates_Charges
-_081D81FC: .4byte 0x0203CC2C
+_081D81FC: .4byte sRayquazaScenePtr
 _081D8200: .4byte 0x00000804
 _081D8204: .4byte 0x00001004
 _081D8208: .4byte 0x00001804
@@ -4228,7 +4228,7 @@ _081D828C: .4byte gRayquazaSceneData_08DA8364
 _081D8290: .4byte gRayquazaSceneData_08DA8154
 _081D8294: .4byte gRayquazaSceneData_08DA7ED8
 _081D8298: .4byte gRayquazaSceneData_08DA9014
-_081D829C: .4byte 0x0203CC2C
+_081D829C: .4byte sRayquazaScenePtr
 _081D82A0: .4byte gRayquazaSceneData_08DA8DE8
 _081D82A4: .4byte 0x00000804
 _081D82A8: .4byte gRayquazaSceneData_08DA825C
@@ -4638,7 +4638,7 @@ InitChasesAwaySceneBgs: @ 0x081D8574
 	bx r0
 	.align 2, 0
 _081D85F0: .4byte gRayquazaSceneBgTemplates_ChasesAway
-_081D85F4: .4byte 0x0203CC2C
+_081D85F4: .4byte sRayquazaScenePtr
 _081D85F8: .4byte 0x00000804
 _081D85FC: .4byte 0x00001004
 	thumb_func_end InitChasesAwaySceneBgs
@@ -4713,7 +4713,7 @@ _081D8626:
 _081D86A4: .4byte gRayquazaSceneData_08DAADCC
 _081D86A8: .4byte gRayquazaSceneData_08DAAB5C
 _081D86AC: .4byte gRayquazaSceneData_08DAB0FC
-_081D86B0: .4byte 0x0203CC2C
+_081D86B0: .4byte sRayquazaScenePtr
 _081D86B4: .4byte 0x00000804
 _081D86B8: .4byte gRayquazaSceneData_08DAAEC4
 _081D86BC: .4byte gRayquazaSceneData_08DAB240
