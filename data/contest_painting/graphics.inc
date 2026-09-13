@@ -79,29 +79,23 @@ sPictureFrameTiles_HallLobby: @ 0x0858D180
 	@ Contest picture-frame lobby; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/lobby.4bpp.rl"
 	@ pret/pokeemerald-jp direct xref for 0x0858D784: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_0858D784
-gContestPaintingData_0858D784: @ 0x0858D784
+	.globl sPictureFrameTilemap_Cool
+sPictureFrameTilemap_Cool: @ 0x0858D784
 	@ confirmed GBA RLE stream: compressed=0x509, decompressed=0x800
-sRleBlock_0858D784:
-	@ analyzed canonical ROM range 0x0858D784-0x0858DC8F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ Contest picture-frame cool_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/cool_map.bin.rl"
 	@ pret/pokeemerald-jp direct xref for 0x0858DC90: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_0858DC90
-gContestPaintingData_0858DC90: @ 0x0858DC90
+	.globl sPictureFrameTilemap_Beauty
+sPictureFrameTilemap_Beauty: @ 0x0858DC90
 	@ confirmed GBA RLE stream: compressed=0x509, decompressed=0x800
-sRleBlock_0858DC90:
-	@ analyzed canonical ROM range 0x0858DC90-0x0858E19B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ Contest picture-frame beauty_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/beauty_map.bin.rl"
 	@ pret/pokeemerald-jp direct xref for 0x0858E19C: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_0858E19C
-gContestPaintingData_0858E19C: @ 0x0858E19C
+	.globl sPictureFrameTilemap_Cute
+sPictureFrameTilemap_Cute: @ 0x0858E19C
 	@ confirmed GBA RLE stream: compressed=0x509, decompressed=0x800
-sRleBlock_0858E19C:
-	@ analyzed canonical ROM range 0x0858E19C-0x0858E6A7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ Contest picture-frame cute_map; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/cute_map.bin.rl"

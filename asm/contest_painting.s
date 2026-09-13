@@ -856,7 +856,7 @@ _081304E4:
 	b _08130538
 	.align 2, 0
 _081304F4: .4byte sPictureFrameTiles_Cool
-_081304F8: .4byte gContestPaintingData_0858D784
+_081304F8: .4byte sPictureFrameTilemap_Cool
 _081304FC:
 	ldr r0, _0813050C
 	movs r1, #0xc0
@@ -866,7 +866,7 @@ _081304FC:
 	b _08130538
 	.align 2, 0
 _0813050C: .4byte sPictureFrameTiles_Beauty
-_08130510: .4byte gContestPaintingData_0858DC90
+_08130510: .4byte sPictureFrameTilemap_Beauty
 _08130514:
 	ldr r0, _08130524
 	movs r1, #0xc0
@@ -876,7 +876,7 @@ _08130514:
 	b _08130538
 	.align 2, 0
 _08130524: .4byte sPictureFrameTiles_Cute
-_08130528: .4byte gContestPaintingData_0858E19C
+_08130528: .4byte sPictureFrameTilemap_Cute
 _0813052C:
 	ldr r0, _08130544
 	movs r1, #0xc0
@@ -1022,7 +1022,7 @@ _08130654:
 	b _081306A8
 	.align 2, 0
 _08130664: .4byte sPictureFrameTiles_Cool
-_08130668: .4byte gContestPaintingData_0858D784
+_08130668: .4byte sPictureFrameTilemap_Cool
 _0813066C:
 	ldr r0, _0813067C
 	movs r1, #0xc0
@@ -1032,7 +1032,7 @@ _0813066C:
 	b _081306A8
 	.align 2, 0
 _0813067C: .4byte sPictureFrameTiles_Beauty
-_08130680: .4byte gContestPaintingData_0858DC90
+_08130680: .4byte sPictureFrameTilemap_Beauty
 _08130684:
 	ldr r0, _08130694
 	movs r1, #0xc0
@@ -1042,7 +1042,7 @@ _08130684:
 	b _081306A8
 	.align 2, 0
 _08130694: .4byte sPictureFrameTiles_Cute
-_08130698: .4byte gContestPaintingData_0858E19C
+_08130698: .4byte sPictureFrameTilemap_Cute
 _0813069C:
 	ldr r0, _081306B0
 	movs r1, #0xc0
