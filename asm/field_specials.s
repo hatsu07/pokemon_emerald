@@ -2879,9 +2879,9 @@ GetSlotMachineId:
 _081392EC: .4byte gSaveBlock1Ptr
 _081392F0: .4byte 0x00002E68
 _081392F4: .4byte 0x00002E6A
-_081392F8: .4byte gFieldSpecialsData_085925D4
+_081392F8: .4byte sSlotMachineRandomSeeds
 _081392FC: .4byte gSpecialVar_0x8004
-_08139300: .4byte gFieldSpecialsData_085925E0
+_08139300: .4byte sSlotMachineIds
 _08139304:
 	ldr r4, _08139318
 _08139306:
@@ -2894,7 +2894,7 @@ _08139306:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08139318: .4byte gFieldSpecialsData_085925EC
+_08139318: .4byte sSlotMachineServiceDayIds
 	thumb_func_end GetSlotMachineId
 
 	thumb_func_start FoundAbandonedShipRoom1Key

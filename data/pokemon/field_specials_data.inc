@@ -34,22 +34,22 @@ sPetalburgGymSlidingDoorMetatiles: @ 0x085925CA
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0218, 0x0219, 0x021A, 0x021B, 0x021C
 	@ pret/pokeemerald-jp direct xref for 0x085925D4: field_specials.s: GetSlotMachineId
-	.globl gFieldSpecialsData_085925D4
-gFieldSpecialsData_085925D4: @ 0x085925D4
+	.globl sSlotMachineRandomSeeds
+sSlotMachineRandomSeeds: @ 0x085925D4
 	@ analyzed canonical ROM range 0x085925D4-0x085925DF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x020C, 0x0504, 0x0801, 0x0B07, 0x0A03, 0x0609
 	@ pret/pokeemerald-jp direct xref for 0x085925E0: field_specials.s: GetSlotMachineId
-	.globl gFieldSpecialsData_085925E0
-gFieldSpecialsData_085925E0: @ 0x085925E0
+	.globl sSlotMachineIds
+sSlotMachineIds: @ 0x085925E0
 	@ analyzed canonical ROM range 0x085925E0-0x085925EB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0100, 0x0201, 0x0202, 0x0303, 0x0403, 0x0504
 	@ pret/pokeemerald-jp direct xref for 0x085925EC: field_specials.s: GetSlotMachineId
-	.globl gFieldSpecialsData_085925EC
-gFieldSpecialsData_085925EC: @ 0x085925EC
+	.globl sSlotMachineServiceDayIds
+sSlotMachineServiceDayIds: @ 0x085925EC
 	@ analyzed canonical ROM range 0x085925EC-0x085925F7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
