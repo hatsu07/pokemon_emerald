@@ -49,15 +49,15 @@ sCreditsPages: @ 0x085C7590
 	credits_page sCreditsEntry_EmptyString, sCreditsEntry_ExecProducers, sCreditsEntry_SatoruIwata, sCreditsEntry_EmptyString, sCreditsEntry_EmptyString @ page 43
 	credits_page sCreditsEntry_EmptyString, sCreditsEntry_ExecProducers, sCreditsEntry_TsunekazIshihara, sCreditsEntry_EmptyString, sCreditsEntry_EmptyString @ page 44
 	@ pret/pokeemerald-jp direct xref for 0x085C7914: credits.s: InitCreditsBgsAndWindows
-	.globl gCreditsData_085C7914
-gCreditsData_085C7914: @ 0x085C7914
+	.globl sCreditsBackgroundTemplates
+sCreditsBackgroundTemplates: @ 0x085C7914
 	@ analyzed canonical ROM range 0x085C7914-0x085C7917
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xC8, 0x01, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085C7918: credits.s: InitCreditsBgsAndWindows
-	.globl gCreditsData_085C7918
-gCreditsData_085C7918: @ 0x085C7918
+	.globl sCreditsWindowTemplates
+sCreditsWindowTemplates: @ 0x085C7918
 	@ analyzed canonical ROM range 0x085C7918-0x085C7927
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8

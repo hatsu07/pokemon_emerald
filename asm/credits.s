@@ -92,9 +92,9 @@ InitCreditsBgsAndWindows:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0817549C: .4byte gCreditsData_085C7914
+_0817549C: .4byte sCreditsBackgroundTemplates
 _081754A0: .4byte sCreditsPalette
-_081754A4: .4byte gCreditsData_085C7918
+_081754A4: .4byte sCreditsWindowTemplates
 	thumb_func_end InitCreditsBgsAndWindows
 
 	thumb_func_start FreeCreditsBgsAndWindows
