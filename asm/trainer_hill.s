@@ -90,7 +90,7 @@ GetTrainerHillOpponentClass: @ 0x081D4B90
 	bx lr
 	.align 2, 0
 _081D4BAC: .4byte gFacilityClassToTrainerClass
-_081D4BB0: .4byte 0x0203CC24
+_081D4BB0: .4byte sTrainerHillBattleStruct
 	thumb_func_end GetTrainerHillOpponentClass
 
 	thumb_func_start GetTrainerHillTrainerName
@@ -118,7 +118,7 @@ _081D4BCA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4BE0: .4byte 0x0203CC24
+_081D4BE0: .4byte sTrainerHillBattleStruct
 	thumb_func_end GetTrainerHillTrainerName
 
 	thumb_func_start GetTrainerHillTrainerFrontSpriteId
@@ -155,7 +155,7 @@ GetTrainerHillTrainerFrontSpriteId: @ 0x081D4BE4
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D4C28: .4byte 0x0203CC20
+_081D4C28: .4byte sTrainerHillDataStruct
 _081D4C2C: .4byte gFacilityClassToPicIndex
 	thumb_func_end GetTrainerHillTrainerFrontSpriteId
 
@@ -247,8 +247,8 @@ _081D4C64:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4CE0: .4byte 0x0203CC24
-_081D4CE4: .4byte 0x0203CC20
+_081D4CE0: .4byte sTrainerHillBattleStruct
+_081D4CE4: .4byte sTrainerHillDataStruct
 _081D4CE8: .4byte 0x03005AEC
 _081D4CEC: .4byte 0x00003D64
 	thumb_func_end InitTrainerHillBattleStruct
@@ -268,7 +268,7 @@ _081D4D02:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4D08: .4byte 0x0203CC24
+_081D4D08: .4byte sTrainerHillBattleStruct
 	thumb_func_end FreeDataStruct
 
 	thumb_func_start SetUpDataStruct
@@ -293,7 +293,7 @@ SetUpDataStruct: @ 0x081D4D0C
 	bl TryReadTrainerHill
 	b _081D4D54
 	.align 2, 0
-_081D4D38: .4byte 0x0203CC20
+_081D4D38: .4byte sTrainerHillDataStruct
 _081D4D3C: .4byte 0x00000ECC
 _081D4D40: .4byte gMapHeader
 _081D4D44:
@@ -327,7 +327,7 @@ _081D4D76:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4D7C: .4byte 0x0203CC20
+_081D4D7C: .4byte sTrainerHillDataStruct
 	thumb_func_end FreeTrainerHillBattleStruct
 
 	thumb_func_start CopyTrainerHillTrainerText
@@ -379,7 +379,7 @@ _081D4DB8:
 	bl FrontierSpeechToString
 	b _081D4E60
 	.align 2, 0
-_081D4DE0: .4byte 0x0203CC20
+_081D4DE0: .4byte sTrainerHillDataStruct
 _081D4DE4:
 	ldr r1, _081D4E0C
 	lsls r0, r2, #4
@@ -400,7 +400,7 @@ _081D4DE4:
 	bl FrontierSpeechToString
 	b _081D4E60
 	.align 2, 0
-_081D4E0C: .4byte 0x0203CC20
+_081D4E0C: .4byte sTrainerHillDataStruct
 _081D4E10:
 	ldr r1, _081D4E38
 	lsls r0, r2, #4
@@ -421,7 +421,7 @@ _081D4E10:
 	bl FrontierSpeechToString
 	b _081D4E60
 	.align 2, 0
-_081D4E38: .4byte 0x0203CC20
+_081D4E38: .4byte sTrainerHillDataStruct
 _081D4E3C:
 	ldr r1, _081D4E6C
 	lsls r0, r2, #4
@@ -446,7 +446,7 @@ _081D4E60:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D4E6C: .4byte 0x0203CC20
+_081D4E6C: .4byte sTrainerHillDataStruct
 	thumb_func_end CopyTrainerHillTrainerText
 
 	thumb_func_start TrainerHillStartChallenge
@@ -609,7 +609,7 @@ _081D4FA6:
 	strh r0, [r1]
 	b _081D5014
 	.align 2, 0
-_081D4FB0: .4byte 0x0203CC20
+_081D4FB0: .4byte sTrainerHillDataStruct
 _081D4FB4: .4byte 0x03005AEC
 _081D4FB8: .4byte 0x00003D6E
 _081D4FBC: .4byte gSpecialVar_Result
@@ -905,7 +905,7 @@ GetAllFloorsUsed: @ 0x081D51F4
 	movs r0, #0
 	b _081D5228
 	.align 2, 0
-_081D5218: .4byte 0x0203CC20
+_081D5218: .4byte sTrainerHillDataStruct
 _081D521C: .4byte 0x02021C40
 _081D5220: .4byte gSpecialVar_Result
 _081D5224:
@@ -990,7 +990,7 @@ _081D5296:
 	.align 2, 0
 _081D52C4: .4byte 0x03005AEC
 _081D52C8: .4byte 0x00003D6D
-_081D52CC: .4byte 0x0203CC20
+_081D52CC: .4byte sTrainerHillDataStruct
 _081D52D0: .4byte 0x00003D6E
 _081D52D4: .4byte gSpecialVar_Result
 _081D52D8: .4byte gMapHeader
@@ -1116,7 +1116,7 @@ _081D53A6:
 	.align 2, 0
 _081D53AC: .4byte 0x03005AEC
 _081D53B0: .4byte 0x00003D6D
-_081D53B4: .4byte 0x0203CC20
+_081D53B4: .4byte sTrainerHillDataStruct
 _081D53B8: .4byte 0x00003D68
 _081D53BC: .4byte 0x00034BBF
 _081D53C0: .4byte 0x00003D6E
@@ -1314,7 +1314,7 @@ _081D5560: .4byte sTrainerHillNoRecordText
 _081D5564: .4byte gTrainerHillData_085FB8E0
 _081D5568: .4byte gText_TimeBoard
 _081D556C: .4byte gText_TimeCleared
-_081D5570: .4byte 0x0203CC20
+_081D5570: .4byte sTrainerHillDataStruct
 _081D5574: .4byte 0x03005AEC
 _081D5578: .4byte 0x00003D68
 _081D557C: .4byte 0x02021C40
@@ -1405,7 +1405,7 @@ _081D562C:
 _081D5636:
 	b _081D56C2
 	.align 2, 0
-_081D5638: .4byte 0x0203CC20
+_081D5638: .4byte sTrainerHillDataStruct
 _081D563C: .4byte gFacilityClassToTrainerClass
 _081D5640: .4byte gTrainerHillData_085FB8E0
 _081D5644: .4byte gTrainerClassNames
@@ -1653,7 +1653,7 @@ _081D581C: .4byte 0x03005AF0
 _081D5820: .4byte 0x00000CB4
 _081D5824: .4byte 0x0000FFFF
 _081D5828: .4byte 0x05000180
-_081D582C: .4byte 0x0203CC20
+_081D582C: .4byte sTrainerHillDataStruct
 _081D5830: .4byte gTrainerHillTrainerObjectEventTemplate
 _081D5834: .4byte 0x000003BA
 _081D5838: .4byte 0x000003BB
@@ -1708,7 +1708,7 @@ _081D588E:
 	.align 2, 0
 _081D589C: .4byte 0x03005AEC
 _081D58A0: .4byte 0x00003D6D
-_081D58A4: .4byte 0x0203CC20
+_081D58A4: .4byte sTrainerHillDataStruct
 _081D58A8: .4byte 0x00003D6E
 _081D58AC: .4byte 0x05000180
 	thumb_func_end LoadTrainerHillFloorObjectEventScripts
@@ -1759,7 +1759,7 @@ GetMapDataForFloor: @ 0x081D58B0
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D5908: .4byte 0x0203CC20
+_081D5908: .4byte sTrainerHillDataStruct
 	thumb_func_end GetMapDataForFloor
 
 	thumb_func_start GenerateTrainerHillFloorLayout
@@ -1806,7 +1806,7 @@ _081D5958:
 	.align 2, 0
 _081D5964: .4byte 0x03005AEC
 _081D5968: .4byte 0x00003D6D
-_081D596C: .4byte 0x0203CC20
+_081D596C: .4byte sTrainerHillDataStruct
 _081D5970: .4byte 0x00003D6E
 _081D5974:
 	mov r0, sb
@@ -2306,7 +2306,7 @@ _081D5D06:
 	.align 2, 0
 _081D5D14: .4byte gTrainerHillTrainerPartySlots
 _081D5D18: .4byte gEnemyParty
-_081D5D1C: .4byte 0x0203CC20
+_081D5D1C: .4byte sTrainerHillDataStruct
 	thumb_func_end CreateNPCTrainerHillParty
 
 	thumb_func_start FillHillTrainerParty
@@ -2387,7 +2387,7 @@ _081D5DA4:
 	ldrb r0, [r1, #1]
 	b _081D5DC6
 	.align 2, 0
-_081D5DB0: .4byte 0x0203CC20
+_081D5DB0: .4byte sTrainerHillDataStruct
 _081D5DB4: .4byte gFacilityClassToTrainerClass
 _081D5DB8: .4byte gTrainerHillData_085FB6A0
 _081D5DBC:
@@ -2464,7 +2464,7 @@ GetNumFloorsInTrainerHillChallenge: @ 0x081D5E30
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D5E48: .4byte 0x0203CC20
+_081D5E48: .4byte sTrainerHillDataStruct
 	thumb_func_end GetNumFloorsInTrainerHillChallenge
 
 	thumb_func_start SetAllTrainerFlags
@@ -2652,7 +2652,7 @@ _081D5F82:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D5F94: .4byte 0x0203CC20
+_081D5F94: .4byte sTrainerHillDataStruct
 	thumb_func_end GetPrizeListId
 
 	thumb_func_start TrainerHill_GetPrizeItemId
@@ -2702,7 +2702,7 @@ _081D5FC8:
 	movs r0, #1
 	b _081D5FFA
 	.align 2, 0
-_081D5FF0: .4byte 0x0203CC20
+_081D5FF0: .4byte sTrainerHillDataStruct
 _081D5FF4: .4byte 0x00000864
 _081D5FF8:
 	movs r0, #0
