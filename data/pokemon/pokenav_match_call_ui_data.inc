@@ -45,21 +45,23 @@ sPokenavListArrowOamData_RightArrow: @ 0x085F15D8
 	@ upstream role: sOamData_RightArrow
 	.2byte 0x8000, 0x0000, 0x0C00, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F15E0: pokenav_match_call_ui.s: CreateListArrowSprites
-	.globl gPokenavMatchCallUiData_085F15E0
-gPokenavMatchCallUiData_085F15E0: @ 0x085F15E0
-	@ analyzed canonical ROM range 0x085F15E0-0x085F15FF
-	@ pointer/nullable table
-	.4byte 0x0014000A @ +0x0
-	.4byte sPokenavListArrowOamData_RightArrow @ +0x4
-	.4byte gDummySpriteAnimTable @ +0x8
-	@ ANALYSIS: ZERO_PADDING size=0x4
-	.space 0x4, 0
-	.4byte gDummySpriteAffineAnimTable @ +0x10
-	.4byte SpriteCB_MatchCallRightArrow @ +0x14
-	.4byte 0x00004000 @ +0x18
-	.4byte 0x00000800 @ +0x1C
+	.globl sPokenavListArrowSpriteTemplate_RightArrow
+sPokenavListArrowSpriteTemplate_RightArrow: @ 0x085F15E0
+	@ upstream role: sSpriteTemplate_RightArrow
+	@ SpriteTemplate size=0x18; canonical ROM range 0x085F15E0-0x085F15F7
+	.4byte 0x0014000A @ tileTag, paletteTag
+	.4byte sPokenavListArrowOamData_RightArrow
+	.4byte gDummySpriteAnimTable
+	.space 0x4, 0 @ images = NULL
+	.4byte gDummySpriteAffineAnimTable
+	.4byte SpriteCB_MatchCallRightArrow
+	.globl sPokenavListArrowOamData_UpDownArrow
+sPokenavListArrowOamData_UpDownArrow: @ 0x085F15F8
+	@ upstream role: sOamData_UpDownArrow
+	.2byte 0x4000, 0x0000, 0x0800, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F1600: pokenav_match_call_ui.s: CreateListArrowSprites
-	.globl gPokenavMatchCallUiData_085F1600
-gPokenavMatchCallUiData_085F1600: @ 0x085F1600
-	@ analyzed canonical ROM range 0x085F1600-0x085F1617
-	rodata_sprite_template 0x000A, 0x0014, 0x085F15F8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	.globl sPokenavListArrowSpriteTemplate_UpDownArrow
+sPokenavListArrowSpriteTemplate_UpDownArrow: @ 0x085F1600
+	@ upstream role: sSpriteTemplate_UpDownArrow
+	@ SpriteTemplate size=0x18; canonical ROM range 0x085F1600-0x085F1617
+	rodata_sprite_template 0x000A, 0x0014, sPokenavListArrowOamData_UpDownArrow, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy

@@ -1869,10 +1869,10 @@ CreateListArrowSprites:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C8774: .4byte gPokenavMatchCallUiData_085F15E0
+_081C8774: .4byte sPokenavListArrowSpriteTemplate_RightArrow
 _081C8778: .4byte 0xFFFC0000
 _081C877C: .4byte gSprites
-_081C8780: .4byte gPokenavMatchCallUiData_085F1600
+_081C8780: .4byte sPokenavListArrowSpriteTemplate_UpDownArrow
 _081C8784: .4byte 0x000003FF
 _081C8788: .4byte 0xFFFFFC00
 _081C878C: .4byte SpriteCB_MatchCallDownArrow
