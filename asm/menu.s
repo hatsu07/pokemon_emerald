@@ -2609,7 +2609,7 @@ _08198220:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0819823C: .4byte gMenuData_085D7B48
+_0819823C: .4byte sMenuHofPCTopBar_Pal
 _08198240: .4byte sHofPCTopBarWindowId
 	thumb_func_end HofPCTopBar_AddWindow
 
@@ -2693,7 +2693,7 @@ _081982D4:
 	bx r0
 	.align 2, 0
 _081982E0: .4byte sHofPCTopBarWindowId
-_081982E4: .4byte gMenuData_085D7B68
+_081982E4: .4byte sMenuHofPCTopBarTextColors
 	thumb_func_end HofPCTopBar_Print
 
 	thumb_func_start HofPCTopBar_PrintPair
@@ -3092,7 +3092,7 @@ RedrawMenuCursor:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081985E0: .4byte gMenuData_085D7B6C
+_081985E0: .4byte gText_SelectorArrow3
 _081985E4: .4byte sMenuState
 	thumb_func_end RedrawMenuCursor
 
@@ -4741,7 +4741,7 @@ MoveMenuGridCursor:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08199248: .4byte gMenuData_085D7B6C
+_08199248: .4byte gText_SelectorArrow3
 _0819924C: .4byte sMenuState
 	thumb_func_end MoveMenuGridCursor
 

@@ -1036,23 +1036,23 @@ gText_YesNo: @ 0x085D7B40
 	.endif
 	.space 0x1, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085D7B48: menu.s: HofPCTopBar_AddWindow
-	.globl gMenuData_085D7B48
-gMenuData_085D7B48: @ 0x085D7B48
+	.globl sMenuHofPCTopBar_Pal
+sMenuHofPCTopBar_Pal: @ 0x085D7B48
 	@ analyzed canonical ROM range 0x085D7B48-0x085D7B67
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x2E, 0x53, 0xFF, 0x7F, 0x8C, 0x31, 0x5A, 0x67, 0x3C, 0x04, 0xFF, 0x3A, 0x64, 0x06, 0xD2, 0x4B
 	.byte 0x46, 0x65, 0x14, 0x7B, 0xFF, 0x7F, 0x29, 0x77, 0x86, 0x76, 0x60, 0x41, 0x83, 0x61, 0x20, 0x2E
 	@ pret/pokeemerald-jp direct xref for 0x085D7B68: menu.s: HofPCTopBar_Print
-	.globl gMenuData_085D7B68
-gMenuData_085D7B68: @ 0x085D7B68
+	.globl sMenuHofPCTopBarTextColors
+sMenuHofPCTopBarTextColors: @ 0x085D7B68
 	@ analyzed canonical ROM range 0x085D7B68-0x085D7B6B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x0F, 0x01, 0x02, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085D7B6C: menu.s: RedrawMenuCursor, MoveMenuGridCursor
-	.globl gMenuData_085D7B6C
-gMenuData_085D7B6C: @ 0x085D7B6C
+	.globl gText_SelectorArrow3
+gText_SelectorArrow3: @ 0x085D7B6C
 	@ analyzed canonical ROM range 0x085D7B6C-0x085D7B6F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
