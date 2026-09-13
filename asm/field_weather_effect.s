@@ -3526,7 +3526,7 @@ LoadAshSpriteSheet:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AD864: .4byte gFieldWeatherEffectData_0852A9D4
+_080AD864: .4byte sFieldWeatherAshSpriteSheet
 	thumb_func_end LoadAshSpriteSheet
 
 	thumb_func_start CreateAshSprites
@@ -3584,7 +3584,7 @@ _080AD87C:
 	b _080AD8EE
 	.align 2, 0
 _080AD8D4: .4byte gWeatherPtr
-_080AD8D8: .4byte gFieldWeatherEffectData_0852A9F4
+_080AD8D8: .4byte sFieldWeatherAshSpriteTemplate
 _080AD8DC: .4byte gSprites
 _080AD8E0:
 	ldr r2, _080AD90C
@@ -4051,8 +4051,8 @@ _080ADC10:
 	.align 2, 0
 _080ADC58: .4byte gWeatherPtr
 _080ADC5C: .4byte 0x724
-_080ADC60: .4byte gFieldWeatherEffectData_0852AA0C
-_080ADC64: .4byte gFieldWeatherEffectData_0852AA28
+_080ADC60: .4byte sFieldWeatherFogDiagonalSpriteSheet
+_080ADC64: .4byte sFieldWeatherFogDiagonalSpriteTemplate
 _080ADC68: .4byte gSprites
 _080ADC6C:
 	ldr r2, _080ADC9C
@@ -4611,9 +4611,9 @@ _080AE054:
 	.align 2, 0
 _080AE0A4: .4byte gWeatherPtr
 _080AE0A8: .4byte 0x716
-_080AE0AC: .4byte gFieldWeatherEffectData_0852AA78
+_080AE0AC: .4byte sFieldWeatherSandstormSpriteSheet
 _080AE0B0: .4byte gSandstormWeatherPalette
-_080AE0B4: .4byte gFieldWeatherEffectData_0852AA60
+_080AE0B4: .4byte sFieldWeatherSandstormSpriteTemplate
 _080AE0B8: .4byte gSprites
 _080AE0BC:
 	ldr r2, _080AE0EC
@@ -4732,10 +4732,10 @@ _080AE114:
 	.align 2, 0
 _080AE19C: .4byte gWeatherPtr
 _080AE1A0: .4byte 0x717
-_080AE1A4: .4byte gFieldWeatherEffectData_0852AA60
+_080AE1A4: .4byte sFieldWeatherSandstormSpriteTemplate
 _080AE1A8: .4byte gSprites
 _080AE1AC: .4byte 0x6730
-_080AE1B0: .4byte gFieldWeatherEffectData_0852AA80
+_080AE1B0: .4byte sFieldWeatherSwirlEntranceDelays
 _080AE1B4: .4byte WaitSandSwirlSpriteEntrance
 _080AE1B8:
 	mov r2, sb
