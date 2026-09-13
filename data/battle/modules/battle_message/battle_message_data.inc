@@ -738,9 +738,9 @@ gBattleStringJP_PKMNPRETENDNOTNOTICE: @ STRINGID STRINGID_PKMNPRETENDNOTNOTICE s
 	.byte 0x2D, 0xFE, 0x02, 0x2A, 0x06, 0x04, 0x1F, 0x0D, 0x06, 0xAC, 0xFF, 0xFD, 0x0F, 0x1A, 0xFE, 0xFD
 	.byte 0x00, 0x2D, 0x00, 0x05, 0x4A, 0x04, 0x10, 0xAB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085AAD22: battle_message.s: BufferStringBattle
-	.globl gBattleMessageData_085AAD22
-gBattleMessageData_085AAD22:
-	.globl gBattleMessageData_085AAD22
+	.globl sText_PlayerDefeatedLinkTrainerTrainer1
+sText_PlayerDefeatedLinkTrainerTrainer1:
+	.globl sText_PlayerDefeatedLinkTrainerTrainer1
 	@ analyzed canonical ROM range 0x085AAD22-0x085AAD37
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x16 bytes=22

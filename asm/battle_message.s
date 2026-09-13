@@ -710,7 +710,7 @@ _0814E716:
 	ldr r7, _0814E71C
 	b _0814E788
 	.align 2, 0
-_0814E71C: .4byte gBattleMessageData_085AAD22
+_0814E71C: .4byte sText_PlayerDefeatedLinkTrainerTrainer1
 _0814E720:
 	ldr r7, _0814E724
 	b _0814E788

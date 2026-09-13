@@ -402,7 +402,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_PKMNSPRANGUP @ +0x4C8
 	.4byte gBattleStringJP_HMMOVESCANTBEFORGOTTEN @ +0x4CC
 	.4byte gBattleStringJP_XFOUNDONEY @ +0x4D0
-	.4byte gBattleMessageData_085AAD22 @ +0x4D4
+	.4byte sText_PlayerDefeatedLinkTrainerTrainer1 @ +0x4D4
 	.4byte gBattleStringJP_SOOTHINGAROMA @ +0x4D8
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
 	.4byte gBattleStringJP_ITEMSCANTBEUSEDNOW
