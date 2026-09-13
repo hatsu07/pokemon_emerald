@@ -1223,7 +1223,7 @@ _081D4254: .4byte 0x020205AC
 _081D4258: .4byte gSpecialVar_Facing
 _081D425C: .4byte gFarawayIslandData_084E4E1C
 _081D4260: .4byte gFieldEffectObjectTemplatePointers
-_081D4264: .4byte 0x0203CC1C
+_081D4264: .4byte sMewAboveGrassSpriteId
 _081D4268: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SetMewAboveGrass
 
@@ -1245,7 +1245,7 @@ _081D4286:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D428C: .4byte 0x0203CC1C
+_081D428C: .4byte sMewAboveGrassSpriteId
 _081D4290: .4byte 0x020205AC
 	thumb_func_end DestroyMewEmergingGrassSprite
 
