@@ -307,7 +307,7 @@ _0814FE72:
 	b _08150200
 	.align 2, 0
 _0814FEF4: .4byte sCableCarSpriteSheets
-_0814FEF8: .4byte gCableCarData_085AC97C
+_0814FEF8: .4byte sCableCarSpritePalettes
 _0814FEFC: .4byte sGround_Tilemap
 _0814FF00: .4byte sMathUtilWork
 _0814FF04: .4byte 0x000040FC
@@ -339,7 +339,7 @@ _0814FF38:
 	adds r0, #1
 	b _08150200
 	.align 2, 0
-_0814FF50: .4byte gCableCarData_08DBA7C0
+_0814FF50: .4byte gCableCarBg_Pal
 _0814FF54: .4byte gMain
 .LCableCarMainCallback_Setup_Case4:
 	bl LoadCableCarSprites

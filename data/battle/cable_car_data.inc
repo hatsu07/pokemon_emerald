@@ -57,13 +57,24 @@ sCableCarSpriteSheets: @ 0x085AC95C
 	compressed_sprite_sheet gLz77Asset_08DBC568, 0x80, 3
 	null_compressed_sprite_sheet
 	@ pret/pokeemerald-jp direct xref for 0x085AC97C: cable_car.s: CableCarMainCallback_Setup
-	.globl gCableCarData_085AC97C
-gCableCarData_085AC97C: @ 0x085AC97C
+	.globl sCableCarSpritePalettes
+sCableCarSpritePalettes: @ 0x085AC97C
 	@ analyzed canonical ROM range 0x085AC97C-0x085AC9A3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
-	.2byte 0xA840, 0x08DB, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
-	.2byte 0x0300, 0xC000, 0x0800, 0x0000, 0x4300, 0x0000, 0x0800, 0x0000
+	@ struct SpritePalette sSpritePalettes[]
+	.4byte gCableCar_Pal
+	.2byte 0x0001, 0x0000 @ tag, padding
+	.4byte 0x00000000
+	.4byte 0x00000000
+
+sCableCarOam_CableCar: @ 0x085AC98C
+	.2byte 0x0300, 0xC000, 0x0800, 0x0000
+
+sCableCarOam_CableCarDoor: @ 0x085AC994
+	.2byte 0x4300, 0x0000, 0x0800, 0x0000
+
+sCableCarOam_Cable: @ 0x085AC99C
 	.2byte 0x0300, 0x4000, 0x0800, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085AC9A4: cable_car.s: LoadCableCarSprites
 	.globl gCableCarData_085AC9A4
@@ -71,14 +82,14 @@ gCableCarData_085AC9A4: @ 0x085AC9A4
 	@ analyzed canonical ROM range 0x085AC9A4-0x085AC9D3
 	@ pointer/nullable table
 	.4byte 0x00010001 @ +0x0
-	.4byte gCableCarData_085AC97C + 0x10 @ +0x4
+	.4byte sCableCarSpritePalettes + 0x10 @ +0x4
 	.4byte gDummySpriteAnimTable @ +0x8
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCB_CableCar @ +0x14
 	.4byte 0x00010002 @ +0x18
-	.4byte gCableCarData_085AC97C + 0x18 @ +0x1C
+	.4byte sCableCarSpritePalettes + 0x18 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0
