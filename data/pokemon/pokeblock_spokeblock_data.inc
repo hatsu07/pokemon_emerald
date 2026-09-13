@@ -32,8 +32,8 @@ gPokeblockFlavorCompatibilityTable: @ 0x08591FEC
 	.error "gPokeblockFlavorCompatibilityTable size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0859206C: pokeblock.s: HandlePokeblockCaseInitBackgrounds
-	.globl gPokeblockSpokeblockData_0859206C
-gPokeblockSpokeblockData_0859206C: @ 0x0859206C
+	.globl sPokeblockBgTemplates
+sPokeblockBgTemplates: @ 0x0859206C
 	@ analyzed canonical ROM range 0x0859206C-0x08592077
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
@@ -68,29 +68,29 @@ sPokeblockMenuActions: @ 0x085920B4
 	.4byte gText_ItemActionGive
 	.4byte PokeblockAction_GiveToContestLady
 	@ pret/pokeemerald-jp direct xref for 0x085920E4: pokeblock.s: OpenPokeblockCase
-	.globl gPokeblockSpokeblockData_085920E4
-gPokeblockSpokeblockData_085920E4: @ 0x085920E4
+	.globl sPokeblockActionsOnField
+sPokeblockActionsOnField: @ 0x085920E4
 	@ analyzed canonical ROM range 0x085920E4-0x085920E6
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x00, 0x01, 0x02
 	@ pret/pokeemerald-jp direct xref for 0x085920E7: pokeblock.s: OpenPokeblockCase
-	.globl gPokeblockSpokeblockData_085920E7
-gPokeblockSpokeblockData_085920E7: @ 0x085920E7
+	.globl sPokeblockActionsInBattle
+sPokeblockActionsInBattle: @ 0x085920E7
 	@ analyzed canonical ROM range 0x085920E7-0x085920E8
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x03, 0x02
 	@ pret/pokeemerald-jp direct xref for 0x085920E9: pokeblock.s: OpenPokeblockCase
-	.globl gPokeblockSpokeblockData_085920E9
-gPokeblockSpokeblockData_085920E9: @ 0x085920E9
+	.globl sPokeblockActionsOnFeeder
+sPokeblockActionsOnFeeder: @ 0x085920E9
 	@ analyzed canonical ROM range 0x085920E9-0x085920EA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
 	.byte 0x04, 0x02
 	@ pret/pokeemerald-jp direct xref for 0x085920EB: pokeblock.s: OpenPokeblockCase
-	.globl gPokeblockSpokeblockData_085920EB
-gPokeblockSpokeblockData_085920EB: @ 0x085920EB
+	.globl sPokeblockActionsWhenGivingToLady
+sPokeblockActionsWhenGivingToLady: @ 0x085920EB
 	@ analyzed canonical ROM range 0x085920EB-0x085920EF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5

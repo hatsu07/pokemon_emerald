@@ -65,7 +65,7 @@ _081358BA:
 	b _08135922
 	.align 2, 0
 _081358CC: .4byte 0x804
-_081358D0: .4byte gPokeblockSpokeblockData_085920E7
+_081358D0: .4byte sPokeblockActionsInBattle
 _081358D4: .4byte 0x808
 _081358D8:
 	ldr r1, _081358E8
@@ -78,7 +78,7 @@ _081358D8:
 	b _08135924
 	.align 2, 0
 _081358E8: .4byte 0x804
-_081358EC: .4byte gPokeblockSpokeblockData_085920E9
+_081358EC: .4byte sPokeblockActionsOnFeeder
 _081358F0: .4byte 0x808
 _081358F4:
 	ldr r0, _08135904
@@ -91,7 +91,7 @@ _081358F4:
 	b _08135922
 	.align 2, 0
 _08135904: .4byte 0x804
-_08135908: .4byte gPokeblockSpokeblockData_085920EB
+_08135908: .4byte sPokeblockActionsWhenGivingToLady
 _0813590C: .4byte 0x808
 _08135910:
 	ldr r0, _08135930
@@ -114,7 +114,7 @@ _08135924:
 	.align 2, 0
 _08135930: .4byte sPokeblockMenu
 _08135934: .4byte 0x804
-_08135938: .4byte gPokeblockSpokeblockData_085920E4
+_08135938: .4byte sPokeblockActionsOnField
 _0813593C: .4byte 0x808
 _08135940: .4byte CB2_InitPokeblockMenu
 	thumb_func_end OpenPokeblockCase
@@ -498,7 +498,7 @@ HandlePokeblockCaseInitBackgrounds:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08135C80: .4byte gPokeblockSpokeblockData_0859206C
+_08135C80: .4byte sPokeblockBgTemplates
 _08135C84: .4byte sPokeblockMenu
 	thumb_func_end HandlePokeblockCaseInitBackgrounds
 
