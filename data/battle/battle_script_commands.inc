@@ -349,6 +349,7 @@ sStatusFlagsForMoveEffects:
 	@ pret/pokeemerald-jp direct xref for 0x082ECBA8: battle_script_commands.s: SetMoveEffect
 	.globl gBattleScriptCommandsData_082ECBA8
 gBattleScriptCommandsData_082ECBA8: @ 0x082ECBA8
+.globl sMoveEffectBS_Ptrs
 sMoveEffectBS_Ptrs:
 	.4byte BattleScript_EFFECT_CAMOUFLAGE + 0xBD5 @ BattleScript_MoveEffectSleep
 	.4byte BattleScript_EFFECT_CAMOUFLAGE + 0xBD5 @ BattleScript_MoveEffectSleep

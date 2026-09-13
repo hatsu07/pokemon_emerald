@@ -5903,7 +5903,7 @@ _08048AA4:
 _08048AF4: .4byte gBattleMons
 _08048AF8: .4byte gEffectBattler
 _08048AFC: .4byte gBattlescriptCurrInstr
-_08048B00: .4byte gBattleScriptCommandsData_082ECBA8
+_08048B00: .4byte sMoveEffectBS_Ptrs
 _08048B04: .4byte gBattleCommunication
 _08048B08: .4byte gActiveBattler
 _08048B0C: .4byte gBattleMons + 0x4C
@@ -6097,7 +6097,7 @@ _08048CCA:
 	bl _080495F0
 	.align 2, 0
 _08048D04: .4byte gBattlescriptCurrInstr
-_08048D08: .4byte gBattleScriptCommandsData_082ECBA8
+_08048D08: .4byte sMoveEffectBS_Ptrs
 _08048D0C: .4byte gBattleCommunication
 .LSetMoveEffect_Case1:
 	mov r4, sb
@@ -6216,7 +6216,7 @@ _08048DB8:
 _08048E04: .4byte gLockedMoves
 _08048E08: .4byte gCurrentMove
 _08048E0C: .4byte gBattlescriptCurrInstr
-_08048E10: .4byte gBattleScriptCommandsData_082ECBA8
+_08048E10: .4byte sMoveEffectBS_Ptrs
 _08048E14: .4byte gBattleCommunication
 .LSetMoveEffect_Case4:
 	ldr r5, _08048E68
@@ -6264,7 +6264,7 @@ _08048E6C: .4byte gPaydayMoney
 _08048E70: .4byte gBattleMons
 _08048E74: .4byte 0x0000FFFF
 _08048E78: .4byte gBattlescriptCurrInstr
-_08048E7C: .4byte gBattleScriptCommandsData_082ECBA8
+_08048E7C: .4byte sMoveEffectBS_Ptrs
 _08048E80: .4byte gBattleCommunication
 .LSetMoveEffect_Case2:
 	mov r4, sb
@@ -6423,7 +6423,7 @@ _08048FB4: .4byte gBattleStruct
 _08048FB8: .4byte gCurrentMove
 _08048FBC: .4byte gBattlerAttacker
 _08048FC0: .4byte gBattlescriptCurrInstr
-_08048FC4: .4byte gBattleScriptCommandsData_082ECBA8
+_08048FC4: .4byte sMoveEffectBS_Ptrs
 _08048FC8: .4byte gBattleCommunication
 _08048FCC: .4byte gBattleScriptCommandsData_085ABAEE
 .LSetMoveEffect_Case7:
@@ -6456,7 +6456,7 @@ _08048FE8:
 _08049000: .4byte gBattleMoveDamage
 _08049004: .4byte gHpDealt
 _08049008: .4byte gBattlescriptCurrInstr
-_0804900C: .4byte gBattleScriptCommandsData_082ECBA8
+_0804900C: .4byte sMoveEffectBS_Ptrs
 _08049010: .4byte gBattleCommunication
 .LSetMoveEffect_Case8_9_10_11_12_13_14:
 	ldr r4, _0804904C
@@ -6993,7 +6993,7 @@ _08049476:
 _08049490: .4byte gBattleMoveDamage
 _08049494: .4byte gHpDealt
 _08049498: .4byte gBattlescriptCurrInstr
-_0804949C: .4byte gBattleScriptCommandsData_082ECBA8
+_0804949C: .4byte sMoveEffectBS_Ptrs
 _080494A0: .4byte gBattleCommunication
 .LSetMoveEffect_Case46:
 	mov r4, sb
