@@ -4986,8 +4986,8 @@ _080AE368:
 	.align 2, 0
 _080AE370: .4byte gWeatherPtr
 _080AE374: .4byte 0x0000072E
-_080AE378: .4byte gFieldWeatherEffectData_0852AA94
-_080AE37C: .4byte gFieldWeatherEffectData_0852AA8C
+_080AE378: .4byte sFieldWeatherBubbleSpriteSheet
+_080AE37C: .4byte sFieldWeatherBubbleStartDelays
 _080AE380: .4byte 0x0000072A
 	thumb_func_end Bubbles_InitVars
 
@@ -5070,7 +5070,7 @@ _080AE40C:
 _080AE414: .4byte gWeatherPtr
 _080AE418: .4byte 0x726
 _080AE41C: .4byte 0x0000FFFF
-_080AE420: .4byte gFieldWeatherEffectData_0852AA8C
+_080AE420: .4byte sFieldWeatherBubbleStartDelays
 _080AE424: .4byte 0x0000072A
 	thumb_func_end Bubbles_Main
 
@@ -5150,9 +5150,9 @@ _080AE4AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AE4B4: .4byte gFieldWeatherEffectData_0852AA9C
+_080AE4B4: .4byte sFieldWeatherBubbleStartCoords
 _080AE4B8: .4byte gSpriteCoordOffsetY
-_080AE4BC: .4byte gFieldWeatherEffectData_0852AAE0
+_080AE4BC: .4byte sFieldWeatherBubbleSpriteTemplate
 _080AE4C0: .4byte gSprites
 _080AE4C4: .4byte gWeatherPtr
 _080AE4C8: .4byte 0x0000072C
@@ -5205,7 +5205,7 @@ _080AE516:
 _080AE51C: .4byte gWeatherPtr
 _080AE520: .4byte 0x0000072C
 _080AE524: .4byte gSprites
-_080AE528: .4byte gFieldWeatherEffectData_0852AAE0
+_080AE528: .4byte sFieldWeatherBubbleSpriteTemplate
 _080AE52C: .4byte 0x1205
 	thumb_func_end DestroyBubbleSprites
 
@@ -5659,7 +5659,7 @@ _080AE7F8: .4byte .LTranslateWeatherNum_JumpTable
 	ldr r1, _080AE894
 	b _080AE89A
 	.align 2, 0
-_080AE894: .4byte gFieldWeatherEffectData_0852AAF8
+_080AE894: .4byte sFieldWeatherCycleRoute119
 .LTranslateWeatherNum_Case21:
 	ldr r1, _080AE8A8
 _080AE89A:
@@ -5671,7 +5671,7 @@ _080AE89A:
 	ldrb r0, [r0]
 	b _080AE8B2
 	.align 2, 0
-_080AE8A8: .4byte gFieldWeatherEffectData_0852AAFC
+_080AE8A8: .4byte sFieldWeatherCycleRoute123
 _080AE8AC: .4byte gSaveBlock1Ptr
 .LTranslateWeatherNum_Case0_16_17_18_19:
 	movs r0, #0

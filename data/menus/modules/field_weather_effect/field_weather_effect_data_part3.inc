@@ -81,25 +81,25 @@ sFieldWeatherSwirlEntranceDelays: @ 0x0852AA80
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0000, 0x0078, 0x0050, 0x00A0, 0x0028, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0852AA8C: field_weather_effect.s: Bubbles_InitVars, Bubbles_Main
-	.globl gFieldWeatherEffectData_0852AA8C
-gFieldWeatherEffectData_0852AA8C: @ 0x0852AA8C
+	.globl sFieldWeatherBubbleStartDelays
+sFieldWeatherBubbleStartDelays: @ 0x0852AA8C
 	@ analyzed canonical ROM range 0x0852AA8C-0x0852AA93
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x28, 0x5A, 0x3C, 0x5A, 0x02, 0x3C, 0x28, 0x1E
 	@ pret/pokeemerald-jp direct xref for 0x0852AA94: field_weather_effect.s: Bubbles_InitVars
-	.globl gFieldWeatherEffectData_0852AA94
-gFieldWeatherEffectData_0852AA94: @ 0x0852AA94
+	.globl sFieldWeatherBubbleSpriteSheet
+sFieldWeatherBubbleSpriteSheet: @ 0x0852AA94
 	@ analyzed canonical ROM range 0x0852AA94-0x0852AA9B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: PROVEN_POINTER_FIELD addr=0x0852AA94 size=0x4 source=v53_repeated_layout_exact_elf_symbol
 	.4byte gWeatherBubbleTiles
-	@ ANALYSIS: SPRITE_SHEET_META size=0x4 addr=0x0852AA98 parent=gFieldWeatherEffectData_0852AA94 sheetSize=0x40 tag=0x1205
+	@ ANALYSIS: SPRITE_SHEET_META size=0x4 addr=0x0852AA98 parent=sFieldWeatherBubbleSpriteSheet sheetSize=0x40 tag=0x1205
 	@ ANALYSIS: SOURCE_RANGE addr=0x0852AA98 size=0x4
 	.2byte 0x40, 0x1205 @ size, tag
 	@ pret/pokeemerald-jp direct xref for 0x0852AA9C: field_weather_effect.s: CreateBubbleSprite
-	.globl gFieldWeatherEffectData_0852AA9C
-gFieldWeatherEffectData_0852AA9C: @ 0x0852AA9C
+	.globl sFieldWeatherBubbleStartCoords
+sFieldWeatherBubbleStartCoords: @ 0x0852AA9C
 	@ analyzed canonical ROM range 0x0852AA9C-0x0852AADF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x44 entries=34
@@ -109,20 +109,20 @@ gFieldWeatherEffectData_0852AA9C: @ 0x0852AA9C
 	.2byte 0x0100, 0x00A0, 0x0000, 0x0010, 0x0001, 0x0010, 0xFFFF, 0x0000
 	.2byte 0xAAD0, 0x0852
 	@ pret/pokeemerald-jp direct xref for 0x0852AAE0: field_weather_effect.s: CreateBubbleSprite, DestroyBubbleSprites
-	.globl gFieldWeatherEffectData_0852AAE0
-gFieldWeatherEffectData_0852AAE0: @ 0x0852AAE0
+	.globl sFieldWeatherBubbleSpriteTemplate
+sFieldWeatherBubbleSpriteTemplate: @ 0x0852AAE0
 	@ analyzed canonical ROM range 0x0852AAE0-0x0852AAF7
 	rodata_sprite_template 0x1205, 0x1200, gOamData_AffineOff_ObjNormal_8x8, 0x0852AADC, 0, gDummySpriteAffineAnimTable, UpdateBubbleSprite
 	@ pret/pokeemerald-jp direct xref for 0x0852AAF8: field_weather_effect.s: TranslateWeatherNum
-	.globl gFieldWeatherEffectData_0852AAF8
-gFieldWeatherEffectData_0852AAF8: @ 0x0852AAF8
+	.globl sFieldWeatherCycleRoute119
+sFieldWeatherCycleRoute119: @ 0x0852AAF8
 	@ analyzed canonical ROM range 0x0852AAF8-0x0852AAFB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x02, 0x03, 0x05, 0x03
 	@ pret/pokeemerald-jp direct xref for 0x0852AAFC: field_weather_effect.s: TranslateWeatherNum
-	.globl gFieldWeatherEffectData_0852AAFC
-gFieldWeatherEffectData_0852AAFC: @ 0x0852AAFC
+	.globl sFieldWeatherCycleRoute123
+sFieldWeatherCycleRoute123: @ 0x0852AAFC
 	@ analyzed canonical ROM range 0x0852AAFC-0x0852AAFF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
