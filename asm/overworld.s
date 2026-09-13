@@ -27,7 +27,7 @@ DoWhiteOut: @ 0x08083FA8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08083FE0: .4byte 0x082428F1
+_08083FE0: .4byte EventScriptData_JP_082428EB + 0x6
 _08083FE4: .4byte 0x03005AEC
 	thumb_func_end DoWhiteOut
 
