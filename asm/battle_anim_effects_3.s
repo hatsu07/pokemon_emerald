@@ -9270,7 +9270,7 @@ _0815E7BC:
 	bx r0
 	.align 2, 0
 _0815E7C4: .4byte gTasks
-_0815E7C8: .4byte gBattleAnimEffects3Data_085AD684
+_0815E7C8: .4byte gSmellingSaltsSquishAffineAnimCmds
 _0815E7CC: .4byte AnimTask_SmellingSaltsSquishStep
 	thumb_func_end AnimTask_SmellingSaltsSquish
 
@@ -9359,7 +9359,7 @@ _0815E82A:
 _0815E870: .4byte gSprites
 _0815E874: .4byte 0x0000FFFE
 _0815E878: .4byte gTasks
-_0815E87C: .4byte gBattleAnimEffects3Data_085AD684
+_0815E87C: .4byte gSmellingSaltsSquishAffineAnimCmds
 _0815E880:
 	adds r0, r6, #0
 	bl DestroyAnimVisualTask
@@ -13004,7 +13004,7 @@ AnimTask_SlackOffSquish:
 	.align 2, 0
 _081604B4: .4byte gTasks
 _081604B8: .4byte gBattleAnimArgs
-_081604BC: .4byte gBattleAnimEffects3Data_085AD7D0
+_081604BC: .4byte gSlackOffSquishAffineAnimCmds
 _081604C0: .4byte AnimTask_SlackOffSquishStep
 	thumb_func_end AnimTask_SlackOffSquish
 

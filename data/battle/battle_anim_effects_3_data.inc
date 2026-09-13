@@ -380,8 +380,8 @@ gBattleAnimEffects3Data_085AD654: @ 0x085AD654
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte AnimSmellingSaltsHand @ +0x2C
 	@ pret/pokeemerald-jp direct xref for 0x085AD684: battle_anim_effects_3.s: AnimTask_SmellingSaltsSquish, AnimTask_SmellingSaltsSquishStep
-	.globl gBattleAnimEffects3Data_085AD684
-gBattleAnimEffects3Data_085AD684: @ 0x085AD684
+	.globl gSmellingSaltsSquishAffineAnimCmds
+gSmellingSaltsSquishAffineAnimCmds: @ 0x085AD684
 	@ analyzed canonical ROM range 0x085AD684-0x085AD7CF
 	@ pointer/nullable table
 	.4byte 0xFFF00000 @ +0x0
@@ -390,6 +390,8 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.4byte 0x00000600 @ +0xC
 	.4byte 0x00007FFF @ +0x10
 	.4byte 0 @ +0x14
+.globl gSmellingSaltExclamationSpriteTemplate
+gSmellingSaltExclamationSpriteTemplate: @ 0x085AD69C
 	.4byte 0x280F280F @ +0x18
 	.4byte gOamData_AffineOff_ObjNormal_32x32 @ +0x1C
 	.4byte gDummySpriteAnimTable @ +0x20
@@ -397,6 +399,8 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte AnimSmellingSaltExclamation @ +0x2C
+.globl gHelpingHandClapSpriteTemplate
+gHelpingHandClapSpriteTemplate: @ 0x085AD6B4
 	.4byte 0x28072807 @ +0x30
 	.4byte gOamData_AffineOff_ObjNormal_32x32 @ +0x34
 	.4byte gDummySpriteAnimTable @ +0x38
@@ -404,6 +408,8 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x40
 	.4byte AnimHelpingHandClap @ +0x44
+.globl gForesightMagnifyingGlassSpriteTemplate
+gForesightMagnifyingGlassSpriteTemplate: @ 0x085AD6CC
 	.4byte 0x28122812 @ +0x48
 	.4byte gOamData_AffineOff_ObjBlend_32x32 @ +0x4C
 	.4byte gDummySpriteAnimTable @ +0x50
@@ -411,6 +417,8 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x58
 	.4byte AnimForesightMagnifyingGlass @ +0x5C
+.globl gMeteorMashStarSpriteTemplate
+gMeteorMashStarSpriteTemplate: @ 0x085AD6E4
 	.4byte 0x27F927F9 @ +0x60
 	.4byte gOamData_AffineOff_ObjNormal_16x16 @ +0x64
 	.4byte gDummySpriteAnimTable @ +0x68
@@ -418,6 +426,7 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x70
 	.4byte AnimMeteorMashStar @ +0x74
+sUnusedStarBurstSpriteTemplate: @ 0x085AD6FC
 	.4byte 0x27F927F9 @ +0x78
 	.4byte gOamData_AffineOff_ObjNormal_16x16 @ +0x7C
 	.4byte gDummySpriteAnimTable @ +0x80
@@ -425,6 +434,8 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0x88
 	.4byte AnimParticleBurst @ +0x8C
+.globl gBlockXSpriteTemplate
+gBlockXSpriteTemplate: @ 0x085AD714
 	.4byte 0x280A280A @ +0x90
 	.4byte gOamData_AffineOff_ObjNormal_64x64 @ +0x94
 	.4byte gDummySpriteAnimTable @ +0x98
@@ -432,6 +443,7 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0xA0
 	.4byte AnimBlockX @ +0xA4
+sUnusedItemBagStealSpriteTemplate: @ 0x085AD72C
 	.4byte 0x27F027F0 @ +0xA8
 	.4byte gOamData_AffineOff_ObjNormal_32x32 @ +0xAC
 	.4byte gDummySpriteAnimTable @ +0xB0
@@ -439,44 +451,62 @@ gBattleAnimEffects3Data_085AD684: @ 0x085AD684
 	.space 0x4, 0
 	.4byte gDummySpriteAffineAnimTable @ +0xB8
 	.4byte AnimUnusedItemBagSteal @ +0xBC
+.globl gKnockOffStrikeAnimCmds
+gKnockOffStrikeAnimCmds: @ 0x085AD744
 	.4byte 0x00040000 @ +0xC0
 	.4byte 0x00040040 @ +0xC4
 	.4byte 0x0000FFFF @ +0xC8
-	.4byte gBattleAnimEffects3Data_085AD684 + 0xC0 @ +0xCC
+.globl gKnockOffStrikeAnimTable
+gKnockOffStrikeAnimTable: @ 0x085AD750
+	.4byte gKnockOffStrikeAnimCmds @ +0xCC
+.globl gKnockOffStrikeAffineanimCmds1
+gKnockOffStrikeAffineanimCmds1: @ 0x085AD754
 	.4byte 0x01000100 @ +0xD0
 	.4byte 0 @ +0xD4
 	.4byte 0 @ +0xD8
 	.4byte 0x000008FC @ +0xDC
 	.4byte 0x00007FFF @ +0xE0
 	.4byte 0 @ +0xE4
+.globl gKnockOffStrikeAffineanimCmds2
+gKnockOffStrikeAffineanimCmds2: @ 0x085AD76C
 	.4byte 0x0100FF00 @ +0xE8
 	.4byte 0 @ +0xEC
 	.4byte 0 @ +0xF0
 	.4byte 0x00000804 @ +0xF4
 	.4byte 0x00007FFF @ +0xF8
 	.4byte 0 @ +0xFC
-	.4byte gBattleAnimEffects3Data_085AD684 + 0xD0 @ +0x100
-	.4byte gBattleAnimEffects3Data_085AD684 + 0xE8 @ +0x104
+.globl gKnockOffStrikeAffineAnimTable
+gKnockOffStrikeAffineAnimTable: @ 0x085AD784
+	.4byte gKnockOffStrikeAffineanimCmds1 @ +0x100
+	.4byte gKnockOffStrikeAffineanimCmds2 @ +0x104
+.globl gKnockOffStrikeSpriteTemplate
+gKnockOffStrikeSpriteTemplate: @ 0x085AD78C
 	.4byte 0x28252825 @ +0x108
 	.4byte gOamData_AffineNormal_ObjNormal_64x64 @ +0x10C
-	.4byte gBattleAnimEffects3Data_085AD684 + 0xCC @ +0x110
+	.4byte gKnockOffStrikeAnimTable @ +0x110
 	.4byte 0 @ +0x114
-	.4byte gBattleAnimEffects3Data_085AD684 + 0x100 @ +0x118
+	.4byte gKnockOffStrikeAffineAnimTable @ +0x118
 	.4byte AnimKnockOffStrike @ +0x11C
+.globl gRecycleSpriteAffineAnimCmds
+gRecycleSpriteAffineAnimCmds: @ 0x085AD7A4
 	.4byte 0 @ +0x120
 	.4byte 0x000040FC @ +0x124
 	.4byte 0x00007FFE @ +0x128
 	.4byte 0 @ +0x12C
-	.4byte gBattleAnimEffects3Data_085AD684 + 0x120 @ +0x130
+.globl gRecycleSpriteAffineAnimTable
+gRecycleSpriteAffineAnimTable: @ 0x085AD7B4
+	.4byte gRecycleSpriteAffineAnimCmds @ +0x130
+.globl gRecycleSpriteTemplate
+gRecycleSpriteTemplate: @ 0x085AD7B8
 	.4byte 0x28262826 @ +0x134
 	.4byte gOamData_AffineNormal_ObjBlend_64x64 @ +0x138
 	.4byte gDummySpriteAnimTable @ +0x13C
 	.4byte 0 @ +0x140
-	.4byte gBattleAnimEffects3Data_085AD684 + 0x130 @ +0x144
+	.4byte gRecycleSpriteAffineAnimTable @ +0x144
 	.4byte AnimRecycle @ +0x148
 	@ pret/pokeemerald-jp direct xref for 0x085AD7D0: battle_anim_effects_3.s: AnimTask_SlackOffSquish
-	.globl gBattleAnimEffects3Data_085AD7D0
-gBattleAnimEffects3Data_085AD7D0: @ 0x085AD7D0
+	.globl gSlackOffSquishAffineAnimCmds
+gSlackOffSquishAffineAnimCmds: @ 0x085AD7D0
 	@ analyzed canonical ROM range 0x085AD7D0-0x085AD99F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1D0 entries=232
