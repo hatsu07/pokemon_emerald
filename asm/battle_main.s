@@ -795,7 +795,7 @@ _08036C14:
 	.align 2, 0
 _08036C38: .4byte 0x020226A0
 _08036C3C: .4byte gEnigmaBerries
-_08036C40: .4byte 0x02022080
+_08036C40: .4byte gBlockRecvBufferData
 _08036C44:
 	movs r5, #0
 	ldr r4, _08036D04
@@ -898,7 +898,7 @@ _08036CF4:
 	bx r0
 	.align 2, 0
 _08036D04: .4byte gEnigmaBerries
-_08036D08: .4byte 0x02022080
+_08036D08: .4byte gBlockRecvBufferData
 	thumb_func_end SetAllPlayersBerryData
 
 	thumb_func_start FindLinkBattleMaster

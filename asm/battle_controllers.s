@@ -2149,7 +2149,7 @@ _080335D0:
 	bx r0
 	.align 2, 0
 _080335E0: .4byte gBitTable
-_080335E4: .4byte 0x02022080
+_080335E4: .4byte gBlockRecvBufferData
 _080335E8: .4byte 0x03005B60
 _080335EC: .4byte sLinkReceiveTaskId
 _080335F0: .4byte gLinkBattleRecvBuffer
