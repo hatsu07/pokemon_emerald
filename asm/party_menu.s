@@ -10349,9 +10349,9 @@ CursorCb_Trade1: @ 0x081B4E74
 	.align 2, 0
 _081B4F3C: .4byte gPartyMenu
 _081B4F40: .4byte gPlayerParty
-_081B4F44: .4byte 0x020228EC
-_081B4F48: .4byte 0x020228F0
-_081B4F4C: .4byte 0x020228F2
+_081B4F44: .4byte gRfuPartnerCompatibilityData
+_081B4F48: .4byte gUnionRoomOfferedSpecies
+_081B4F4C: .4byte gUnionRoomRequestedMonType
 _081B4F50: .4byte gStringVar4
 _081B4F54: .4byte gPartyMenuData_085E16C4
 _081B4F58: .4byte sPartyMenuInternal

@@ -7688,9 +7688,9 @@ _08016292:
 	.align 2, 0
 _080162E8: .4byte sText_WhichMonWillYouOffer
 _080162EC: .4byte sUnionRoomPlayerList
-_080162F0: .4byte 0x020228EC
-_080162F4: .4byte 0x020228F2
-_080162F8: .4byte 0x020228F0
+_080162F0: .4byte gRfuPartnerCompatibilityData
+_080162F4: .4byte gUnionRoomRequestedMonType
+_080162F8: .4byte gUnionRoomOfferedSpecies
 _080162FC: .4byte 0x03005B0C
 _08016300: .4byte FieldCB_ContinueScriptUnionRoom
 _08016304: .4byte CB2_ReturnToField
