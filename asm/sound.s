@@ -661,7 +661,7 @@ PlayCry1: @ 0x080A2B3C
 	.align 2, 0
 _080A2B7C: .4byte 0x030074D0
 _080A2B80: .4byte 0x0000FFFF
-_080A2B84: .4byte 0x0203808C
+_080A2B84: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry1
 
 	thumb_func_start PlayCry2
@@ -729,7 +729,7 @@ _080A2BF6:
 	.align 2, 0
 _080A2C00: .4byte 0x030074D0
 _080A2C04: .4byte 0x0000FFFF
-_080A2C08: .4byte 0x0203808C
+_080A2C08: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry3
 
 	thumb_func_start PlayCry4
@@ -827,7 +827,7 @@ _080A2CB6:
 	.align 2, 0
 _080A2CC0: .4byte 0x030074D0
 _080A2CC4: .4byte 0x0000FFFF
-_080A2CC8: .4byte 0x0203808C
+_080A2CC8: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry6
 
 	thumb_func_start PlayCry5
@@ -861,7 +861,7 @@ PlayCry5: @ 0x080A2CCC
 	.align 2, 0
 _080A2D08: .4byte 0x030074D0
 _080A2D0C: .4byte 0x0000FFFF
-_080A2D10: .4byte 0x0203808C
+_080A2D10: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry5
 
 	thumb_func_start PlayCryInternal
@@ -1134,7 +1134,7 @@ _080A2F26:
 	bx r0
 	.align 2, 0
 _080A2F38: .4byte gCryTable + 0x1200
-_080A2F3C: .4byte 0x02038088
+_080A2F3C: .4byte gMPlay_PokemonCry
 	thumb_func_end PlayCryInternal
 
 	thumb_func_start IsCryFinished
@@ -1169,7 +1169,7 @@ StopCryAndClearCrySongs: @ 0x080A2F64
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2F78: .4byte 0x02038088
+_080A2F78: .4byte gMPlay_PokemonCry
 	thumb_func_end StopCryAndClearCrySongs
 
 	thumb_func_start StopCry
@@ -1181,7 +1181,7 @@ StopCry: @ 0x080A2F7C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A2F8C: .4byte 0x02038088
+_080A2F8C: .4byte gMPlay_PokemonCry
 	thumb_func_end StopCry
 
 	thumb_func_start IsCryPlayingOrClearCrySongs
@@ -1196,7 +1196,7 @@ IsCryPlayingOrClearCrySongs: @ 0x080A2F90
 	movs r0, #0
 	b _080A2FAE
 	.align 2, 0
-_080A2FA8: .4byte 0x02038088
+_080A2FA8: .4byte gMPlay_PokemonCry
 _080A2FAC:
 	movs r0, #1
 _080A2FAE:
@@ -1216,7 +1216,7 @@ IsCryPlaying: @ 0x080A2FB4
 	movs r0, #0
 	b _080A2FCE
 	.align 2, 0
-_080A2FC8: .4byte 0x02038088
+_080A2FC8: .4byte gMPlay_PokemonCry
 _080A2FCC:
 	movs r0, #1
 _080A2FCE:
@@ -1238,7 +1238,7 @@ Task_DuckBGMForPokemonCry: @ 0x080A2FD4
 	strb r0, [r1]
 	b _080A300A
 	.align 2, 0
-_080A2FE8: .4byte 0x0203808C
+_080A2FE8: .4byte gPokemonCryBGMDuckingCounter
 _080A2FEC:
 	ldr r0, _080A3010
 	ldr r0, [r0]
@@ -1257,7 +1257,7 @@ _080A300A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080A3010: .4byte 0x02038088
+_080A3010: .4byte gMPlay_PokemonCry
 _080A3014: .4byte 0x030074D0
 _080A3018: .4byte 0x0000FFFF
 	thumb_func_end Task_DuckBGMForPokemonCry
