@@ -236,7 +236,7 @@ vsprintf: @ 0x08297E68
 	pop {r4, r5, pc}
 	.align 2, 0
 _08297E94: .4byte 0x7FFFFFFF
-_08297E98: .4byte 0x0203CF1C
+_08297E98: .4byte sLibcImpurePtr
 	thumb_func_end vsprintf
 
 	thumb_func_start __sprint
@@ -389,7 +389,7 @@ _08297F9A:
 	bl _08298E94
 	.align 2, 0
 _08297FAC: .4byte 0xFFFFFDE0
-_08297FB0: .4byte 0x0203CF1C
+_08297FB0: .4byte sLibcImpurePtr
 _08297FB4:
 	movs r0, #0x1a
 	ldr r1, [sp, #0x1e0]
@@ -520,8 +520,8 @@ _082980A0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_082980AC: .4byte 0x0203CF1C
-_082980B0: .4byte 0x0203CF20
+_082980AC: .4byte sLibcImpurePtr
+_082980B0: .4byte sLibcImpureData
 _082980B4: .4byte 0x000001C9
 _082980B8: .4byte .L_vfprintf_r_JumpTable
 .L_vfprintf_r_JumpTable: @ jump table
@@ -2574,7 +2574,7 @@ _08299026:
 	rsbs r0, r0, #0
 	b _082990B2
 	.align 2, 0
-_08299044: .4byte 0x0203CF1C
+_08299044: .4byte sLibcImpurePtr
 _08299048:
 	movs r0, #4
 	ands r0, r1
@@ -4474,7 +4474,7 @@ fflush: @ 0x08299F08
 	bl _fwalk
 	b _08299F9A
 	.align 2, 0
-_08299F1C: .4byte 0x0203CF1C
+_08299F1C: .4byte sLibcImpurePtr
 _08299F20: .4byte fflush
 _08299F24:
 	ldr r0, [r4, #0x54]
@@ -4510,7 +4510,7 @@ _08299F3E:
 	ldr r0, [r4, #0x14]
 	b _08299F78
 	.align 2, 0
-_08299F64: .4byte 0x0203CF1C
+_08299F64: .4byte sLibcImpurePtr
 _08299F68:
 	movs r0, #0x40
 	ldrh r1, [r4, #0xc]
@@ -4685,7 +4685,7 @@ _cleanup: @ 0x0829A088
 	bl _cleanup_r
 	pop {pc}
 	.align 2, 0
-_0829A094: .4byte 0x0203CF1C
+_0829A094: .4byte sLibcImpurePtr
 	thumb_func_end _cleanup
 
 	thumb_func_start __sinit
@@ -4797,9 +4797,9 @@ _0829A162:
 	bl __malloc_unlock
 	b _0829A2AE
 	.align 2, 0
-_0829A16C: .4byte 0x0203CF34
-_0829A170: .4byte 0x0203D33C
-_0829A174: .4byte 0x0203D340
+_0829A16C: .4byte sMallocArena
+_0829A170: .4byte sMallocTrimThreshold
+_0829A174: .4byte sMallocTopPad
 _0829A178:
 	str r4, [r7, #4]
 	movs r0, #0
@@ -4847,7 +4847,7 @@ _0829A1A4:
 	str r1, [r5, #8]
 	b _0829A1DC
 	.align 2, 0
-_0829A1D0: .4byte 0x0203CF3C
+_0829A1D0: .4byte sMallocBins
 _0829A1D4:
 	ldr r3, [r7, #0xc]
 	adds r2, r1, #0
@@ -4880,7 +4880,7 @@ _0829A1DC:
 	b _0829A2A0
 	.align 2, 0
 _0829A20C: .4byte 0x000001FF
-_0829A210: .4byte 0x0203CF34
+_0829A210: .4byte sMallocArena
 _0829A214:
 	lsrs r1, r6, #9
 	cmp r1, #0
@@ -4944,7 +4944,7 @@ _0829A266:
 	str r0, [r7, #4]
 	b _0829A2A0
 	.align 2, 0
-_0829A284: .4byte 0x0203CF34
+_0829A284: .4byte sMallocArena
 _0829A288:
 	ldr r0, [r2, #4]
 	movs r1, #4
@@ -5043,10 +5043,10 @@ _0829A336:
 	movs r0, #0
 	b _0829A36C
 	.align 2, 0
-_0829A340: .4byte 0x0203CF34
+_0829A340: .4byte sMallocArena
 _0829A344: .4byte 0x00000FEF
-_0829A348: .4byte 0x0203D350
-_0829A34C: .4byte 0x0203D344
+_0829A348: .4byte sMallocCurrentSbrkedMem
+_0829A34C: .4byte sMallocSbrkBase
 _0829A350:
 	mov r1, r8
 	ldr r2, [r1, #8]
@@ -5066,7 +5066,7 @@ _0829A36C:
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0829A374: .4byte 0x0203D350
+_0829A374: .4byte sMallocCurrentSbrkedMem
 	thumb_func_end _malloc_trim_r
 
 	thumb_func_start __sfvwrite
@@ -5465,7 +5465,7 @@ setlocale: @ 0x0829A628
 	bl _setlocale_r
 	pop {pc}
 	.align 2, 0
-_0829A63C: .4byte 0x0203CF1C
+_0829A63C: .4byte sLibcImpurePtr
 	thumb_func_end setlocale
 
 	thumb_func_start localeconv
@@ -5476,7 +5476,7 @@ localeconv: @ 0x0829A640
 	bl _localeconv_r
 	pop {pc}
 	.align 2, 0
-_0829A64C: .4byte 0x0203CF1C
+_0829A64C: .4byte sLibcImpurePtr
 	thumb_func_end localeconv
 
 	thumb_func_start __smakebuf
@@ -5659,12 +5659,12 @@ _0829A786:
 	str r2, [r1, #4]
 	b _0829A858
 	.align 2, 0
-_0829A7A0: .4byte 0x0203CF34
-_0829A7A4: .4byte 0x0203D340
-_0829A7A8: .4byte 0x0203D344
+_0829A7A0: .4byte sMallocArena
+_0829A7A4: .4byte sMallocTopPad
+_0829A7A8: .4byte sMallocSbrkBase
 _0829A7AC: .4byte 0x0000100F
 _0829A7B0: .4byte 0xFFFFF000
-_0829A7B4: .4byte 0x0203D350
+_0829A7B4: .4byte sMallocCurrentSbrkedMem
 _0829A7B8:
 	mov r3, sl
 	ldr r0, [r3]
@@ -5725,8 +5725,8 @@ _0829A7E0:
 	str r3, [r5, #4]
 	b _0829A870
 	.align 2, 0
-_0829A828: .4byte 0x0203D350
-_0829A82C: .4byte 0x0203CF34
+_0829A828: .4byte sMallocCurrentSbrkedMem
+_0829A82C: .4byte sMallocArena
 _0829A830:
 	subs r7, #0xc
 	movs r0, #8
@@ -5769,9 +5769,9 @@ _0829A870:
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0829A87C: .4byte 0x0203D350
-_0829A880: .4byte 0x0203D348
-_0829A884: .4byte 0x0203D34C
+_0829A87C: .4byte sMallocCurrentSbrkedMem
+_0829A880: .4byte sMallocMaxSbrkedMem
+_0829A884: .4byte sMallocMaxTotalMem
 	thumb_func_end malloc_extend_top
 
 	thumb_func_start _malloc_r
@@ -5833,7 +5833,7 @@ _0829A8D6:
 	b _0829AC2E
 	.align 2, 0
 _0829A8F4: .4byte 0x000001F7
-_0829A8F8: .4byte 0x0203CF34
+_0829A8F8: .4byte sMallocArena
 _0829A8FC:
 	movs r0, #2
 	add ip, r0
@@ -5912,7 +5912,7 @@ _0829A960:
 	add ip, r0
 	b _0829A9AA
 	.align 2, 0
-_0829A984: .4byte 0x0203CF34
+_0829A984: .4byte sMallocArena
 _0829A988:
 	cmp r3, #0
 	blt _0829A98E
@@ -5968,7 +5968,7 @@ _0829A9BA:
 	str r3, [r0]
 	b _0829AC2E
 	.align 2, 0
-_0829A9EC: .4byte 0x0203CF3C
+_0829A9EC: .4byte sMallocBins
 _0829A9F0:
 	mov r7, sl
 	str r7, [r7, #0xc]
@@ -6064,7 +6064,7 @@ _0829AA7A:
 	str r0, [r7, #4]
 	b _0829AAB4
 	.align 2, 0
-_0829AA98: .4byte 0x0203CF34
+_0829AA98: .4byte sMallocArena
 _0829AA9C:
 	ldr r0, [r4, #4]
 	movs r2, #4
@@ -6111,7 +6111,7 @@ _0829AAC4:
 	mov ip, r0
 	b _0829AAF0
 	.align 2, 0
-_0829AAE8: .4byte 0x0203CF34
+_0829AAE8: .4byte sMallocArena
 _0829AAEC:
 	movs r3, #4
 	add ip, r3
@@ -6193,7 +6193,7 @@ _0829AB68:
 	beq _0829AB68
 	b _0829AAFE
 	.align 2, 0
-_0829AB78: .4byte 0x0203CF34
+_0829AB78: .4byte sMallocArena
 _0829AB7C:
 	mov r1, sb
 	ldr r0, [r1, #4]
@@ -6233,7 +6233,7 @@ _0829ABBA:
 	movs r0, #0
 	b _0829AC38
 	.align 2, 0
-_0829ABC4: .4byte 0x0203CF34
+_0829ABC4: .4byte sMallocArena
 _0829ABC8:
 	ldr r6, [r5, #0xc]
 	ldr r4, [r5, #8]
@@ -6302,7 +6302,7 @@ _0829AC38:
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
 	.align 2, 0
-_0829AC44: .4byte 0x0203CF34
+_0829AC44: .4byte sMallocArena
 	thumb_func_end _malloc_r
 
 	thumb_func_start _mbtowc_r
@@ -8007,7 +8007,7 @@ remap_handle: @ 0x0829B7EC
 	ldr r0, _0829B804
 	b _0829B82E
 	.align 2, 0
-_0829B800: .4byte 0x0203CF1C
+_0829B800: .4byte sLibcImpurePtr
 _0829B804: .4byte 0x03001AA4
 _0829B808:
 	ldr r0, [r1, #8]
@@ -8736,7 +8736,7 @@ __errno: @ 0x0829BCE4
 	ldr r0, [r0]
 	bx lr
 	.align 2, 0
-_0829BCEC: .4byte 0x0203CF1C
+_0829BCEC: .4byte sLibcImpurePtr
 	thumb_func_end __errno
 
 	thumb_func_start _fstat_r
