@@ -1636,7 +1636,7 @@ _08146BD8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146BE0: .4byte gBattleTransitionData_0859E850
+_08146BE0: .4byte gBattleTransitionKyogreIntroPaletteFrames
 	thumb_func_end Phase2_Kyogre_Func4
 
 	thumb_func_start Phase2_Kyogre_Func5
@@ -1682,7 +1682,7 @@ _08146C2E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08146C38: .4byte gBattleTransitionData_0859E990
+_08146C38: .4byte gBattleTransitionKyogreFadePaletteFrames
 	thumb_func_end Phase2_Kyogre_Func5
 
 	thumb_func_start Phase2_WeatherDuo_Func6
@@ -6717,7 +6717,7 @@ _081492D8:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081492E0: .4byte gBattleTransitionData_0859EB50
+_081492E0: .4byte gBattleTransitionGroudonIntroPaletteFrames
 	thumb_func_end Phase2_Groudon_Func4
 
 	thumb_func_start Phase2_Groudon_Func5
@@ -6763,7 +6763,7 @@ _0814932E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149338: .4byte gBattleTransitionData_0859ED50
+_08149338: .4byte gBattleTransitionGroudonFadePaletteFrames
 	thumb_func_end Phase2_Groudon_Func5
 
 	thumb_func_start Phase2Task_Shards
@@ -6861,9 +6861,9 @@ _081493D6:
 	.align 2, 0
 _081493FC: .4byte 0x00009A08
 _08149400: .4byte 0x1000400
-_08149404: .4byte gBattleTransitionData_0859F150
+_08149404: .4byte gBattleTransitionRayquazaTilemap
 _08149408: .4byte sTransitionData
-_0814940C: .4byte gBattleTransitionData_0859EFF0
+_0814940C: .4byte gBattleTransitionRayquazaPaletteFrames_Frame5
 _08149410: .4byte gScanlineEffectRegBuffers
 _08149414: .4byte VBlankCB_Phase2_Rayquaza
 	thumb_func_end Phase2_Rayquaza_Func3
@@ -6936,7 +6936,7 @@ _0814948C:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149494: .4byte gBattleTransitionData_0859EF50
+_08149494: .4byte gBattleTransitionRayquazaPaletteFrames
 	thumb_func_end Phase2_Rayquaza_Func5
 
 	thumb_func_start Phase2_Rayquaza_Func6
@@ -7091,7 +7091,7 @@ _081495B0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081495B8: .4byte gBattleTransitionData_0859EF50
+_081495B8: .4byte gBattleTransitionRayquazaPaletteFrames
 _081495BC: .4byte sTransitionData
 _081495C0: .4byte VBlankCB1_Phase2_BigPokeball
 _081495C4: .4byte gScanlineEffectRegBuffers + 0x780
