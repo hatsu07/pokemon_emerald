@@ -55,6 +55,7 @@ void StartSpriteAnim(struct Sprite *sprite, u8 animNum);
 void FreeSpriteTilesByTag(u16 tag);
 void FreeSpritePaletteByTag(u16 tag);
 void DestroySprite(struct Sprite *sprite);
+void SpriteCallbackDummy(struct Sprite *sprite);
 
 void SpriteCB_SmokescreenImpactMain(struct Sprite *sprite);
 void SpriteCB_SmokescreenImpact(struct Sprite *sprite);
@@ -110,7 +111,7 @@ void SpriteCB_SmokescreenImpactMain(struct Sprite *sprite)
         if (sprite->data[1] == 0)
             DestroySprite(sprite);
         else
-            sprite->callback = (void (*)(struct Sprite *))0x08007141;
+            sprite->callback = SpriteCallbackDummy;
     }
 }
 

@@ -9,16 +9,22 @@ typedef unsigned int u32;
 #define TRUE 1
 #define MAX_MONEY 999999
 
-#define SAVE_BLOCK2_PTR (*(struct SaveBlock2JP **)0x03005AF0)
-#define SAVE_BLOCK1_PTR (*(struct SaveBlock1JP **)0x03005AEC)
+struct SaveBlock2JP;
+struct SaveBlock1JP;
+
+extern struct SaveBlock2JP *gSaveBlock2Ptr;
+extern struct SaveBlock1JP *gSaveBlock1Ptr;
 extern u16 gSpecialVar_0x8005;
 extern u8 gStringVar1[];
 extern u8 gStringVar4[];
 extern struct SpriteJP gSprites[];
+extern const u8 gText_PokedollarVar1[];
 
+#define SAVE_BLOCK2_PTR gSaveBlock2Ptr
+#define SAVE_BLOCK1_PTR gSaveBlock1Ptr
 #define STRING_VAR1 ((u8 *)gStringVar1)
 #define STRING_VAR4 ((u8 *)gStringVar4)
-#define TEXT_POKEDOLLAR_VAR1 ((const u8 *)0x085C9A9D)
+#define TEXT_POKEDOLLAR_VAR1 gText_PokedollarVar1
 extern u8 MONEY_BOX_WINDOW_ID;
 extern u8 MONEY_LABEL_SPRITE_ID;
 #define SPRITES ((struct SpriteJP *)gSprites)

@@ -12,14 +12,17 @@ typedef unsigned int u32;
 #define MAX_BERRY_POWDER 99999
 
 // セーブデータポインタと変数定義
-#define SAVE_BLOCK2_PTR (*(u8 **)0x03005AF0)
-#define SAVE2_ENCRYPTION_KEY (*(u32 *)(SAVE_BLOCK2_PTR + 0xAC))
-#define BERRY_POWDER_PTR ((u32 *)(SAVE_BLOCK2_PTR + 0x1F4))
+extern u8 *gSaveBlock2Ptr;
 extern u16 gSpecialVar_0x8004;
 extern u8 gStringVar1[];
+extern const u8 gText_Powder[];
+
+#define SAVE_BLOCK2_PTR gSaveBlock2Ptr
+#define SAVE2_ENCRYPTION_KEY (*(u32 *)(SAVE_BLOCK2_PTR + 0xAC))
+#define BERRY_POWDER_PTR ((u32 *)(SAVE_BLOCK2_PTR + 0x1F4))
 
 #define STRING_VAR1 ((u8 *)gStringVar1)
-#define TEXT_POWDER ((const u8 *)0x085CCCEE)
+#define TEXT_POWDER gText_Powder
 extern u8 BERRY_POWDER_VENDOR_WINDOW_ID;
 
 // ウィンドウテンプレート構造体
