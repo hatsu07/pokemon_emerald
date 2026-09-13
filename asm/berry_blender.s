@@ -567,7 +567,7 @@ _0807F64C:
 	bl SetVBlankCallback
 	b _0807F6D8
 	.align 2, 0
-_0807F654: .4byte gBerryBlenderData_0830F8B8
+_0807F654: .4byte sBerryBlenderPlayerArrowPositions
 _0807F658: .4byte sBerryBlender
 _0807F65C: .4byte gBerryBlenderData_0830F9C8
 _0807F660: .4byte gSprites
@@ -1197,7 +1197,7 @@ _0807FB7C:
 	bl CreateWirelessStatusIndicatorSprite
 	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
-_0807FB8C: .4byte gBerryBlenderData_0830F8B8
+_0807FB8C: .4byte sBerryBlenderPlayerArrowPositions
 _0807FB90: .4byte sBerryBlender
 _0807FB94: .4byte gBerryBlenderData_0830F9C8
 _0807FB98: .4byte gSprites
@@ -1417,7 +1417,7 @@ _0807FD3E:
 	b _0807FF04
 	.align 2, 0
 _0807FD5C: .4byte sBerryBlender
-_0807FD60: .4byte gBerryBlenderData_0830F8C0
+_0807FD60: .4byte sBerryBlenderPlayerIdMap
 .LCB2_StartBlenderLink_Case12:
 	ldr r3, [r2]
 	movs r0, #0x84
@@ -1461,8 +1461,8 @@ _0807FD78:
 	strh r1, [r2]
 	b _0807FDC6
 	.align 2, 0
-_0807FDB4: .4byte gBerryBlenderData_0830F8CC
-_0807FDB8: .4byte gBerryBlenderData_0830F8D4
+_0807FDB4: .4byte sBerryBlenderArrowStartPositions
+_0807FDB8: .4byte sBerryBlenderArrowStartPositionIds
 _0807FDBC: .4byte 0xFFFFA800
 _0807FDC0:
 	ldrb r0, [r3]
@@ -1570,8 +1570,8 @@ _0807FE94:
 	b _0807FEC6
 	.align 2, 0
 _0807FE98: .4byte sBerryBlender
-_0807FE9C: .4byte gBerryBlenderData_0830F8CC
-_0807FEA0: .4byte gBerryBlenderData_0830F8D4
+_0807FE9C: .4byte sBerryBlenderArrowStartPositions
+_0807FEA0: .4byte sBerryBlenderArrowStartPositionIds
 .LCB2_StartBlenderLink_Case15:
 	bl UpdateBlenderLandScreenShake
 	lsls r0, r0, #0x18
@@ -1783,7 +1783,7 @@ GetArrowProximity:
 	b _08080076
 	.align 2, 0
 _08080068: .4byte sBerryBlender
-_0808006C: .4byte gBerryBlenderData_0830F8D7
+_0808006C: .4byte sBerryBlenderArrowHitRangeStart
 _08080070:
 	movs r0, #1
 	b _08080076
@@ -1969,7 +1969,7 @@ _080801AA:
 	bx r0
 	.align 2, 0
 _080801BC: .4byte sBerryBlender
-_080801C0: .4byte gBerryBlenderData_0830F8C0
+_080801C0: .4byte sBerryBlenderPlayerIdMap
 	thumb_func_end SetPlayerIdMaps
 
 	thumb_func_start Blender_PrintPlayerNames
@@ -2281,7 +2281,7 @@ _08080426:
 	ble _08080426
 	b .LCB2_StartBlenderLocal_Case18_19_20
 	.align 2, 0
-_08080464: .4byte gBerryBlenderData_0830F8B8
+_08080464: .4byte sBerryBlenderPlayerArrowPositions
 _08080468: .4byte sBerryBlender
 _0808046C: .4byte gBerryBlenderData_0830F9C8
 _08080470: .4byte gSprites
@@ -2399,7 +2399,7 @@ _08080532:
 	adds r1, r1, r0
 	b _080806CE
 	.align 2, 0
-_08080550: .4byte gBerryBlenderData_0830F8C0
+_08080550: .4byte sBerryBlenderPlayerIdMap
 _08080554: .4byte sBerryBlender
 .LCB2_StartBlenderLocal_Case12:
 	ldr r3, [r2]
@@ -2441,8 +2441,8 @@ _0808056C:
 	adds r0, #1
 	b _080805B4
 	.align 2, 0
-_080805A4: .4byte gBerryBlenderData_0830F8CC
-_080805A8: .4byte gBerryBlenderData_0830F8D4
+_080805A4: .4byte sBerryBlenderArrowStartPositions
+_080805A8: .4byte sBerryBlenderArrowStartPositionIds
 _080805AC: .4byte 0xFFFFA800
 _080805B0:
 	ldrb r0, [r3]
@@ -2548,8 +2548,8 @@ _08080678:
 	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
 _08080688: .4byte sBerryBlender
-_0808068C: .4byte gBerryBlenderData_0830F8CC
-_08080690: .4byte gBerryBlenderData_0830F8D4
+_0808068C: .4byte sBerryBlenderArrowStartPositions
+_08080690: .4byte sBerryBlenderArrowStartPositionIds
 .LCB2_StartBlenderLocal_Case15:
 	bl UpdateBlenderLandScreenShake
 	lsls r0, r0, #0x18
@@ -2720,7 +2720,7 @@ _080807BA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08080804: .4byte gBerryBlenderData_0830F8DC
+_08080804: .4byte sBerryBlenderLocalOpponentTasks
 _08080808: .4byte gSpecialVar_0x8004
 _0808080C: .4byte sBerryBlender
 _08080810: .4byte 0x193
@@ -3037,7 +3037,7 @@ Task_HandleOpponent2:
 	.align 2, 0
 _08080A70: .4byte sBerryBlender
 _08080A74: .4byte 0x0000FFFF
-_08080A78: .4byte gBerryBlenderData_0830F8D7
+_08080A78: .4byte sBerryBlenderArrowHitRangeStart
 _08080A7C: .4byte gTasks
 _08080A80: .4byte 0x123
 _08080A84: .4byte 0x0000028F
@@ -3180,7 +3180,7 @@ Task_HandleOpponent3:
 	.align 2, 0
 _08080B94: .4byte sBerryBlender
 _08080B98: .4byte 0x0000FFFF
-_08080B9C: .4byte gBerryBlenderData_0830F8D7
+_08080B9C: .4byte sBerryBlenderArrowHitRangeStart
 _08080BA0: .4byte gTasks
 _08080BA4: .4byte 0x123
 _08080BA8: .4byte 0x0000028F
@@ -3368,8 +3368,8 @@ CreateScoreSymbolSprite:
 	b _08080D74
 	.align 2, 0
 _08080D18: .4byte gBerryBlenderData_0830FA30
-_08080D1C: .4byte gBerryBlenderData_0830F8B8
-_08080D20: .4byte gBerryBlenderData_0830F8B0
+_08080D1C: .4byte sBerryBlenderPlayerArrowPositions
+_08080D20: .4byte sBerryBlenderPlayerArrowQuadrants
 _08080D24: .4byte 0x4523
 _08080D28: .4byte gSprites
 _08080D2C: .4byte SpriteCB_ScoreSymbolBest

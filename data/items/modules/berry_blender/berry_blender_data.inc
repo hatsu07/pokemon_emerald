@@ -394,50 +394,50 @@ sBerryBlenderContinuePlayingWindowTemplate: @ 0x0830F8A8
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x1500, 0x0509, 0x0E04, 0x00B8
 	@ pret/pokeemerald-jp direct xref for 0x0830F8B0: berry_blender.s: CreateScoreSymbolSprite
-	.globl gBerryBlenderData_0830F8B0
-gBerryBlenderData_0830F8B0: @ 0x0830F8B0
+	.globl sBerryBlenderPlayerArrowQuadrants
+sBerryBlenderPlayerArrowQuadrants: @ 0x0830F8B0
 	@ analyzed canonical ROM range 0x0830F8B0-0x0830F8B7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xFF, 0xFF, 0x01, 0xFF, 0xFF, 0x01, 0x01, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x0830F8B8: berry_blender.s: CB2_LoadBerryBlender, CB2_StartBlenderLink, CB2_StartBlenderLocal, CreateScoreSymbolSprite
-	.globl gBerryBlenderData_0830F8B8
-gBerryBlenderData_0830F8B8: @ 0x0830F8B8
+	.globl sBerryBlenderPlayerArrowPositions
+sBerryBlenderPlayerArrowPositions: @ 0x0830F8B8
 	@ analyzed canonical ROM range 0x0830F8B8-0x0830F8BF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x48, 0x20, 0xA8, 0x20, 0x48, 0x80, 0xA8, 0x80
 	@ pret/pokeemerald-jp direct xref for 0x0830F8C0: berry_blender.s: CB2_StartBlenderLink, SetPlayerIdMaps, CB2_StartBlenderLocal
-	.globl gBerryBlenderData_0830F8C0
-gBerryBlenderData_0830F8C0: @ 0x0830F8C0
+	.globl sBerryBlenderPlayerIdMap
+sBerryBlenderPlayerIdMap: @ 0x0830F8C0
 	@ analyzed canonical ROM range 0x0830F8C0-0x0830F8CB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x00FF, 0xFF01, 0x00FF, 0x0201, 0x0100, 0x0302
 	@ pret/pokeemerald-jp direct xref for 0x0830F8CC: berry_blender.s: CB2_StartBlenderLink, CB2_StartBlenderLocal
-	.globl gBerryBlenderData_0830F8CC
-gBerryBlenderData_0830F8CC: @ 0x0830F8CC
+	.globl sBerryBlenderArrowStartPositions
+sBerryBlenderArrowStartPositions: @ 0x0830F8CC
 	@ analyzed canonical ROM range 0x0830F8CC-0x0830F8D3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0x00, 0x00, 0x00, 0xC0, 0x00, 0x40, 0x00, 0x80
 	@ pret/pokeemerald-jp direct xref for 0x0830F8D4: berry_blender.s: CB2_StartBlenderLink, CB2_StartBlenderLocal
-	.globl gBerryBlenderData_0830F8D4
-gBerryBlenderData_0830F8D4: @ 0x0830F8D4
+	.globl sBerryBlenderArrowStartPositionIds
+sBerryBlenderArrowStartPositionIds: @ 0x0830F8D4
 	@ analyzed canonical ROM range 0x0830F8D4-0x0830F8D6
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x01, 0x01, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0830F8D7: berry_blender.s: GetArrowProximity, Task_HandleOpponent2, Task_HandleOpponent3
-	.globl gBerryBlenderData_0830F8D7
-gBerryBlenderData_0830F8D7: @ 0x0830F8D7
+	.globl sBerryBlenderArrowHitRangeStart
+sBerryBlenderArrowHitRangeStart: @ 0x0830F8D7
 	@ analyzed canonical ROM range 0x0830F8D7-0x0830F8DB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x20, 0xE0, 0x60, 0xA0, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0830F8DC: berry_blender.s: CB2_StartBlenderLocal
-	.globl gBerryBlenderData_0830F8DC
-gBerryBlenderData_0830F8DC: @ 0x0830F8DC
+	.globl sBerryBlenderLocalOpponentTasks
+sBerryBlenderLocalOpponentTasks: @ 0x0830F8DC
 	@ analyzed canonical ROM range 0x0830F8DC-0x0830F9AF
 	@ semantic recovery: rodata; byte-verified against linked ROM
 
