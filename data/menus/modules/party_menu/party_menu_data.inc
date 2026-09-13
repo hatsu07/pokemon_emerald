@@ -408,8 +408,8 @@ sSpritePalette_MenuPokeball: @ 0x085E17B8
 	@ ANALYSIS: SOURCE_RANGE addr=0x085E17BC size=0x4
 	.2byte 0x4B0, 0 @ tag, padding
 	@ pret/pokeemerald-jp direct xref for 0x085E17C0: party_menu.s: party_menu_link_mon_pokeball_object, party_menu_pokeball_object, CreatePokeballButtonSprite
-	.globl gPartyMenuData_085E17C0
-gPartyMenuData_085E17C0: @ 0x085E17C0
+	.globl sSpriteTemplate_MenuPokeball
+sSpriteTemplate_MenuPokeball: @ 0x085E17C0
 	@ analyzed canonical ROM range 0x085E17C0-0x085E1827
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x68 entries=52

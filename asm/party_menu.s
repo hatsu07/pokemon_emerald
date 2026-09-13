@@ -11930,7 +11930,7 @@ _081B5B8A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5B90: .4byte gPartyMenuData_085E17C0
+_081B5B90: .4byte sSpriteTemplate_MenuPokeball
 	thumb_func_end party_menu_pokeball_object
 
 	thumb_func_start party_menu_link_mon_pokeball_object
@@ -11963,7 +11963,7 @@ _081B5BC4:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081B5BCC: .4byte gPartyMenuData_085E17C0
+_081B5BCC: .4byte sSpriteTemplate_MenuPokeball
 _081B5BD0: .4byte gSprites
 	thumb_func_end party_menu_link_mon_pokeball_object
 
@@ -11997,7 +11997,7 @@ CreatePokeballButtonSprite:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081B5C0C: .4byte gPartyMenuData_085E17C0
+_081B5C0C: .4byte sSpriteTemplate_MenuPokeball
 _081B5C10: .4byte gSprites
 	thumb_func_end CreatePokeballButtonSprite
 
