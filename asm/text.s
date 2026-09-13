@@ -28,7 +28,7 @@ _0800448C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08004498: .4byte 0x020201AC
+_08004498: .4byte gTextPrinters
 	thumb_func_end DeactivateAllTextPrinters
 
 	thumb_func_start AddTextPrinterParameterized
@@ -188,8 +188,8 @@ _0800457A:
 	stm r1!, {r4, r7}
 	b _08004616
 	.align 2, 0
-_080045CC: .4byte 0x0202018C
-_080045D0: .4byte 0x020201AC
+_080045CC: .4byte sTempTextPrinter
+_080045D0: .4byte gTextPrinters
 _080045D4:
 	ldr r1, _080045E0
 	movs r0, #0
@@ -198,7 +198,7 @@ _080045D4:
 	ldr r7, _080045E4
 	b _080045EE
 	.align 2, 0
-_080045E0: .4byte 0x0202018C
+_080045E0: .4byte sTempTextPrinter
 _080045E4: .4byte 0x000003FF
 _080045E8:
 	adds r0, r4, #1
@@ -235,8 +235,8 @@ _0800461E:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08004624: .4byte 0x0202018C
-_08004628: .4byte 0x020201AC
+_08004624: .4byte sTempTextPrinter
+_08004628: .4byte gTextPrinters
 _0800462C: .4byte 0x03003024
 	thumb_func_end AddTextPrinter
 
@@ -268,7 +268,7 @@ _0800463E:
 	b _08004698
 	.align 2, 0
 _08004660: .4byte 0x03003024
-_08004664: .4byte 0x020201AC
+_08004664: .4byte gTextPrinters
 _08004668:
 	cmp r4, #3
 	beq _08004676
@@ -290,7 +290,7 @@ _08004676:
 	bl _call_via_r2
 	b _08004698
 	.align 2, 0
-_08004690: .4byte 0x020201AC
+_08004690: .4byte gTextPrinters
 _08004694:
 	movs r0, #0
 	strb r0, [r5, #0x1b]
@@ -315,7 +315,7 @@ IsTextPrinterActive: @ 0x080046A8
 	ldrb r0, [r0, #0x1b]
 	bx lr
 	.align 2, 0
-_080046B4: .4byte 0x020201AC
+_080046B4: .4byte gTextPrinters
 	thumb_func_end IsTextPrinterActive
 
 	thumb_func_start RenderFont
@@ -610,7 +610,7 @@ _080048B0:
 	beq _080048D6
 	b _08004E38
 	.align 2, 0
-_080048C0: .4byte 0x02020004
+_080048C0: .4byte gWindows
 _080048C4: .4byte 0x03003030
 _080048C8:
 	cmp r1, #2
@@ -703,7 +703,7 @@ _08004960:
 	blt _080048E2
 	b _08004E38
 	.align 2, 0
-_0800496C: .4byte 0x02020004
+_0800496C: .4byte gWindows
 _08004970:
 	movs r2, #0
 	adds r1, r5, #0
@@ -865,7 +865,7 @@ _08004A90:
 	blt _08004A0C
 	b _08004E38
 	.align 2, 0
-_08004A9C: .4byte 0x02020004
+_08004A9C: .4byte gWindows
 _08004AA0: .4byte 0x03003050
 _08004AA4:
 	adds r1, r3, #0
@@ -1029,7 +1029,7 @@ _08004BC6:
 	blt _08004B48
 	b _08004E38
 	.align 2, 0
-_08004BD4: .4byte 0x02020004
+_08004BD4: .4byte gWindows
 _08004BD8: .4byte 0x03003070
 _08004BDC:
 	mov r2, r8
@@ -1191,7 +1191,7 @@ _08004CF4:
 	adds r1, #8
 	b _08004D92
 	.align 2, 0
-_08004D0C: .4byte 0x02020004
+_08004D0C: .4byte gWindows
 _08004D10: .4byte 0x03003050
 _08004D14: .4byte 0x03003070
 _08004D18:
@@ -1356,7 +1356,7 @@ _08004E38:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08004E48: .4byte 0x02020004
+_08004E48: .4byte gWindows
 _08004E4C: .4byte 0x03003090
 	thumb_func_end CopyGlyphToWindow
 
