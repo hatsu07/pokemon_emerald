@@ -275,6 +275,7 @@ sAccuracyStageRatios:
 	@ pret/pokeemerald-jp direct xref for 0x082ECAAC: battle_script_commands.s: atk04_critcalc
 	.globl gBattleScriptCommandsData_082ECAAC
 gBattleScriptCommandsData_082ECAAC: @ 0x082ECAAC
+.globl sCriticalHitChance
 sCriticalHitChance:
 	.2byte 16, 8, 4, 3, 2
 	.2byte 0 @ alignment

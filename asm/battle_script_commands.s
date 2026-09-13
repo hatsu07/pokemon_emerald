@@ -1664,7 +1664,7 @@ _08046940:
 _0804699C: .4byte gBattlerTarget
 _080469A0: .4byte gStatuses3
 _080469A4: .4byte gBattleTypeFlags
-_080469A8: .4byte gBattleScriptCommandsData_082ECAAC
+_080469A8: .4byte sCriticalHitChance
 _080469AC: .4byte gCritMultiplier
 _080469B0:
 	ldr r1, _080469C4
