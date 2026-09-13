@@ -118,8 +118,8 @@ p05: @ 0x0890F228
 	.4byte 25
 	.4byte 125
 	@ pret/pokeemerald-jp direct xref for 0x0890F234: libc.s: _dtoa_r, _mprec_log10
-	.globl gLibcData_0890F234
-gLibcData_0890F234: @ 0x0890F234
+	.globl sLibcMprecTens
+sLibcMprecTens: @ 0x0890F234
 	@ analyzed canonical ROM range 0x0890F234-0x0890F2FB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xC8 bytes=200
@@ -137,8 +137,8 @@ gLibcData_0890F234: @ 0x0890F234
 	.byte 0xCF, 0xF0, 0x80, 0x44, 0x92, 0xD5, 0x4D, 0x06, 0x02, 0x2D, 0xB5, 0x44, 0xF6, 0x4A, 0xE1, 0xC7
 	.byte 0x43, 0x78, 0xEA, 0x44, 0xB4, 0x9D, 0xD9, 0x79
 	@ pret/pokeemerald-jp direct xref for 0x0890F2FC: libc.s: _dtoa_r
-	.globl gLibcData_0890F2FC
-gLibcData_0890F2FC: @ 0x0890F2FC
+	.globl sLibcMprecBigAndTinyTens
+sLibcMprecBigAndTinyTens: @ 0x0890F2FC
 	@ analyzed canonical ROM range 0x0890F2FC-0x0890F34B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x50 bytes=80

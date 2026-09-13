@@ -3117,7 +3117,7 @@ _08299478: .4byte 0x3FD34413
 _0829947C: .4byte 0x509F79FB
 _08299480: .4byte 0x0
 _08299484: .4byte 0x0
-_08299488: .4byte gLibcData_0890F234
+_08299488: .4byte sLibcMprecTens
 _0829948C:
 	rsbs r4, r4, #0
 	str r4, [sp, #0x10]
@@ -3324,8 +3324,8 @@ _082995FC:
 	str r1, [sp, #0x44]
 	b _08299664
 	.align 2, 0
-_08299610: .4byte gLibcData_0890F234
-_08299614: .4byte gLibcData_0890F2FC
+_08299610: .4byte sLibcMprecTens
+_08299614: .4byte sLibcMprecBigAndTinyTens
 _08299618:
 	ldr r2, [sp, #0x24]
 	rsbs r6, r2, #0
@@ -3446,8 +3446,8 @@ _082996F0:
 _0829970A:
 	b _082998E0
 	.align 2, 0
-_0829970C: .4byte gLibcData_0890F234
-_08299710: .4byte gLibcData_0890F2FC
+_0829970C: .4byte sLibcMprecTens
+_08299710: .4byte sLibcMprecBigAndTinyTens
 _08299714: .4byte 0x3FF00000
 _08299718: .4byte 0x0
 _0829971C: .4byte 0x40240000
@@ -3480,7 +3480,7 @@ _08299738:
 	mov r8, r1
 	b _08299794
 	.align 2, 0
-_08299768: .4byte gLibcData_0890F234
+_08299768: .4byte sLibcMprecTens
 _0829976C: .4byte 0x3FE00000
 _08299770: .4byte 0x0
 _08299774:
@@ -3566,7 +3566,7 @@ _08299808:
 	mov r8, r2
 	b _08299840
 	.align 2, 0
-_08299828: .4byte gLibcData_0890F234
+_08299828: .4byte sLibcMprecTens
 _0829982C:
 	movs r3, #1
 	add r8, r3
@@ -3709,7 +3709,7 @@ _0829992E:
 _0829994C:
 	b _08299C6A
 	.align 2, 0
-_08299950: .4byte gLibcData_0890F234
+_08299950: .4byte sLibcMprecTens
 _08299954: .4byte 0x40140000
 _08299958: .4byte 0x0
 _0829995C:
@@ -7736,7 +7736,7 @@ _mprec_log10:
 	.align 2, 0
 _0829B62C: .4byte 0x3FF00000
 _0829B630: .4byte 0x0
-_0829B634: .4byte gLibcData_0890F234
+_0829B634: .4byte sLibcMprecTens
 _0829B638:
 	cmp r4, #0
 	ble _0829B64A
