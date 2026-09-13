@@ -33,8 +33,6 @@ gIntroCreditsMayGfx: @ 0x08D87C88
 	.error "Intro credits rider and Flygon graphics must retain their original size"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D88478: intro.s: Task_IntroLoadGroudonScene
-	.globl gIntroData_08D88478
-gIntroData_08D88478:
 	.globl gIntroGroudon_Gfx
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/groudon.png: compressed=0x8AC, decompressed=0x4000
 gIntroGroudon_Gfx:
@@ -44,8 +42,6 @@ gIntroGroudon_Gfx:
 	.error "gIntroGroudon_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D88D24: intro.s: Task_IntroLoadGroudonScene
-	.globl gIntroData_08D88D24
-gIntroData_08D88D24:
 	.globl gIntroGroudon_Tilemap
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/groudon.tilemap.u16: compressed=0x4E4, decompressed=0x2000
 gIntroGroudon_Tilemap:
@@ -55,8 +51,6 @@ gIntroGroudon_Tilemap:
 	.error "gIntroGroudon_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D89208: intro.s: Task_IntroLoadKyogreScene
-	.globl gIntroData_08D89208
-gIntroData_08D89208:
 	.globl gIntroKyogre_Gfx
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/kyogre.png: compressed=0x898, decompressed=0x4000
 gIntroKyogre_Gfx:
@@ -66,8 +60,6 @@ gIntroKyogre_Gfx:
 	.error "gIntroKyogre_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D89AA0: intro.s: Task_IntroLoadKyogreScene
-	.globl gIntroData_08D89AA0
-gIntroData_08D89AA0:
 	.globl gIntroKyogre_Tilemap
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/kyogre.tilemap.u16: compressed=0x4C0, decompressed=0x2000
 gIntroKyogre_Tilemap:
@@ -77,8 +69,6 @@ gIntroKyogre_Tilemap:
 	.error "gIntroKyogre_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D89F60: intro.s: Task_IntroLoadGroudonScene
-	.globl gIntroData_08D89F60
-gIntroData_08D89F60:
 	.globl gIntroLegendBg_Gfx
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/legend_bg.png: compressed=0x89C, decompressed=0x4000
 gIntroLegendBg_Gfx:
@@ -88,8 +78,6 @@ gIntroLegendBg_Gfx:
 	.error "gIntroLegendBg_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08D8A7FC: intro.s: Task_IntroLoadGroudonScene
-	.globl gIntroData_08D8A7FC
-gIntroData_08D8A7FC:
 	.globl gIntroGroudonBg_Tilemap
 	@ exact GBA LZ77 from editable graphics/intro/scene_3/groudon_bg.tilemap.u16: compressed=0x11C, decompressed=0x800
 gIntroGroudonBg_Tilemap:
