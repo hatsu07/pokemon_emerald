@@ -789,7 +789,7 @@ _081BF91C: .4byte 0x000038BC
 	b _081BF9AE
 	.align 2, 0
 _081BF940: .4byte gSummaryScreen_Pal
-_081BF944: .4byte gMoveSelectionPpPalette
+_081BF944: .4byte gPPTextPalette
 _081BF948: .4byte sMonSummaryScreen
 _081BF94C: .4byte 0x000040F0
 .LSummaryScreen_DecompressGraphics_Case7:
