@@ -1889,7 +1889,7 @@ _0816BAF4:
 	bx r1
 	.align 2, 0
 _0816BAFC: .4byte sItemStorageMenu
-_0816BB00: .4byte gPlayerPcData_085C0C40
+_0816BB00: .4byte sWindowTemplates_ItemStorage
 	thumb_func_end ItemStorage_AddWindow
 
 	thumb_func_start ItemStorage_RemoveWindow
@@ -2016,7 +2016,7 @@ _0816BBF4: .4byte sItemStorageMenu
 _0816BBF8: .4byte gSaveBlock1Ptr
 _0816BBFC: .4byte gText_Exit
 _0816BC00: .4byte sSaveAndFrontendWork24
-_0816BC04: .4byte gPlayerPcData_085C0C28
+_0816BC04: .4byte sListMenuTemplate_ItemStorage
 	thumb_func_end ItemStorage_RefreshListMenu
 
 	thumb_func_start CopyItemName_PlayerPC
@@ -2347,7 +2347,7 @@ _0816BE84:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0816BE8C: .4byte gPlayerPcData_085C0C70
+_0816BE8C: .4byte sSwapArrowTextColors
 _0816BE90: .4byte gText_MenuSelectorArrow
 	thumb_func_end ItemStorage_DrawSwapArrow
 
@@ -3537,7 +3537,7 @@ _0816C85C: .4byte gSaveBlock1Ptr
 _0816C860: .4byte gStringVar1
 _0816C864: .4byte gStringVar2
 _0816C868: .4byte 0x0000FFF8
-_0816C86C: .4byte gPlayerPcData_085C0C68
+_0816C86C: .4byte sWindowTemplates_ItemStorage + 0x28
 _0816C870: .4byte ItemTossYesNoFuncs
 _0816C874:
 	movs r0, #0

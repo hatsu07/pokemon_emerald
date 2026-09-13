@@ -170,8 +170,8 @@ ItemTossYesNoFuncs: @ 0x085C0C20
 	.4byte ItemStorage_ResumeInputFromYesToss
 	.4byte ItemStorage_ResumeInputFromNoToss
 	@ pret/pokeemerald-jp direct xref for 0x085C0C28: player_pc.s: ItemStorage_RefreshListMenu
-	.globl gPlayerPcData_085C0C28
-gPlayerPcData_085C0C28: @ 0x085C0C28
+	.globl sListMenuTemplate_ItemStorage
+sListMenuTemplate_ItemStorage: @ 0x085C0C28
 	@ analyzed canonical ROM range 0x085C0C28-0x085C0C3F
 	@ semantic recovery: rodata; byte-verified against linked ROM
 	@ ANALYSIS: ZERO_PADDING size=0x4
@@ -182,8 +182,8 @@ gPlayerPcData_085C0C28: @ 0x085C0C28
 	.4byte fish4_goto_x5_or_x6
 	.byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x2A, 0x31, 0x00, 0x01
 	@ pret/pokeemerald-jp direct xref for 0x085C0C40: player_pc.s: ItemStorage_AddWindow
-	.globl gPlayerPcData_085C0C40
-gPlayerPcData_085C0C40: @ 0x085C0C40
+	.globl sWindowTemplates_ItemStorage
+sWindowTemplates_ItemStorage: @ 0x085C0C40
 	@ analyzed canonical ROM range 0x085C0C40-0x085C0C67
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -191,15 +191,13 @@ gPlayerPcData_085C0C40: @ 0x085C0C40
 	.2byte 0x0100, 0x0308, 0x0F03, 0x01A7, 0x0100, 0x0901, 0x0F02, 0x0195
 	.2byte 0x0700, 0x0609, 0x0F02, 0x01B0
 	@ pret/pokeemerald-jp direct xref for 0x085C0C68: player_pc.s: ItemStorage_DoItemToss
-	.globl gPlayerPcData_085C0C68
-gPlayerPcData_085C0C68: @ 0x085C0C68
 	@ analyzed canonical ROM range 0x085C0C68-0x085C0C6F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0800, 0x0507, 0x0F04, 0x01BC
 	@ pret/pokeemerald-jp direct xref for 0x085C0C70: player_pc.s: ItemStorage_DrawSwapArrow
-	.globl gPlayerPcData_085C0C70
-gPlayerPcData_085C0C70: @ 0x085C0C70
+	.globl sSwapArrowTextColors
+sSwapArrowTextColors: @ 0x085C0C70
 	@ analyzed canonical ROM range 0x085C0C70-0x085C0C73
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
