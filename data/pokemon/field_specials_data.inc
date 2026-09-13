@@ -325,15 +325,15 @@ gFieldSpecialsData_0859274C: @ 0x0859274C
 	@ ANALYSIS: ZERO_PADDING size=0x24
 	.space 0x24, 0
 	@ pret/pokeemerald-jp direct xref for 0x08592A8C: field_specials.s: ScrollableMultichoice_UpdateScrollArrows
-	.globl gFieldSpecialsData_08592A8C
-gFieldSpecialsData_08592A8C: @ 0x08592A8C
+	.globl sScrollableMultichoice_ScrollArrowsTemplate
+sScrollableMultichoice_ScrollArrowsTemplate: @ 0x08592A8C
 	@ analyzed canonical ROM range 0x08592A8C-0x08592A9B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0002, 0x0300, 0x0000, 0x0000, 0x0000, 0x07D0, 0x0064, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x08592A9C: field_specials.s: ShowNatureGirlMessage
-	.globl gFieldSpecialsData_08592A9C
-gFieldSpecialsData_08592A9C: @ 0x08592A9C
+	.globl sNatureGirlMessages
+sNatureGirlMessages: @ 0x08592A9C
 	@ confirmed contiguous ROM pointer table: 25 entries from this address
 	@ analyzed canonical ROM range 0x08592A9C-0x08592AFF
 	@ pointer/nullable table
@@ -389,23 +389,23 @@ gBattleFrontierLounge3TextPointerTable:
 	.4byte gBattleFrontierLounge3TextPointerTable_Entry22
 	.4byte gBattleFrontierLounge3TextPointerTable_Entry23
 	@ pret/pokeemerald-jp direct xref for 0x08592B60: field_specials.s: FrontierGamblerSetWonOrLost
-	.globl gFieldSpecialsData_08592B60
-gFieldSpecialsData_08592B60: @ 0x08592B60
+	.globl sFrontierChallenges
+sFrontierChallenges: @ 0x08592B60
 	@ analyzed canonical ROM range 0x08592B60-0x08592B77
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0000, 0x0001, 0x0002, 0x0100, 0x0101, 0x0400, 0x0401, 0x0200
 	.2byte 0x0201, 0x0300, 0x0500, 0x0600
 	@ pret/pokeemerald-jp direct xref for 0x08592B78: field_specials.s: ShowBattlePointsWindow
-	.globl gFieldSpecialsData_08592B78
-gFieldSpecialsData_08592B78: @ 0x08592B78
+	.globl sBattlePoints_WindowTemplate
+sBattlePoints_WindowTemplate: @ 0x08592B78
 	@ analyzed canonical ROM range 0x08592B78-0x08592B7F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0100, 0x0901, 0x0F02, 0x0008
 	@ pret/pokeemerald-jp direct xref for 0x08592B80: field_specials.s: ShowFrontierExchangeCornerItemIconWindow
-	.globl gFieldSpecialsData_08592B80
-gFieldSpecialsData_08592B80: @ 0x08592B80
+	.globl sFrontierExchangeCorner_ItemIconWindowTemplate
+sFrontierExchangeCorner_ItemIconWindowTemplate: @ 0x08592B80
 	@ analyzed canonical ROM range 0x08592B80-0x08592B87
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

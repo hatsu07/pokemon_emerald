@@ -5524,7 +5524,7 @@ _0813A72C:
 	bx r0
 	.align 2, 0
 _0813A734: .4byte gTasks
-_0813A738: .4byte gFieldSpecialsData_08592A8C
+_0813A738: .4byte sScrollableMultichoice_ScrollArrowsTemplate
 _0813A73C: .4byte sScrollableMultichoice_ScrollOffset
 	thumb_func_end ScrollableMultichoice_UpdateScrollArrows
 
@@ -5629,7 +5629,7 @@ _0813A7CE:
 	.align 2, 0
 _0813A7F0: .4byte gSpecialVar_0x8004
 _0813A7F4: .4byte gPlayerParty
-_0813A7F8: .4byte gFieldSpecialsData_08592A9C
+_0813A7F8: .4byte sNatureGirlMessages
 	thumb_func_end ShowNatureGirlMessage
 
 	thumb_func_start UpdateFrontierGambler
@@ -5746,7 +5746,7 @@ _0813A8DC: .4byte 0x000040CE
 _0813A8E0: .4byte 0x4031
 _0813A8E4: .4byte 0x000040CF
 _0813A8E8: .4byte 0x4033
-_0813A8EC: .4byte gFieldSpecialsData_08592B60
+_0813A8EC: .4byte sFrontierChallenges
 _0813A8F0:
 	adds r0, r4, #0
 	movs r1, #3
@@ -5814,7 +5814,7 @@ ShowBattlePointsWindow:
 	bx r0
 	.align 2, 0
 _0813A974: .4byte sBattlePointsWindowId
-_0813A978: .4byte gFieldSpecialsData_08592B78
+_0813A978: .4byte sBattlePoints_WindowTemplate
 _0813A97C: .4byte gText_BP
 _0813A980: .4byte gStringVar1
 _0813A984: .4byte gSaveBlock2Ptr
@@ -5958,7 +5958,7 @@ ShowFrontierExchangeCornerItemIconWindow:
 	bx r0
 	.align 2, 0
 _0813AA88: .4byte sFrontierExchangeCorner_ItemIconWindowId
-_0813AA8C: .4byte gFieldSpecialsData_08592B80
+_0813AA8C: .4byte sFrontierExchangeCorner_ItemIconWindowTemplate
 	thumb_func_end ShowFrontierExchangeCornerItemIconWindow
 
 	thumb_func_start CloseFrontierExchangeCornerItemIconWindow
