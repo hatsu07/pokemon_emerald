@@ -28,7 +28,7 @@ SootopolisCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer: @ 0x082
 	waitmovement 0x0000
 	@ event command: special
 	special CopyEReaderTrainerGreeting
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	closemessage
 	setvar 0x8004, 0x0002

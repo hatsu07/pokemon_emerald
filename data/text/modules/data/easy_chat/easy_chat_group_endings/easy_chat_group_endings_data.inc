@@ -764,7 +764,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter: @ 0x082266
 	applymovement 0x0001, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	waitmessage
 	setvar 0x8004, 0x0007
@@ -775,7 +775,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter: @ 0x082266
 	applymovement 0x0004, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	waitmessage
 	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoTowerBattle
@@ -791,7 +791,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink: @ 0x
 	applymovement 0x0001, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
-	messageautoscroll 0x02021C7C
+	messageautoscroll gStringVar4
 	waitmessage
 	delay 0x0030
 	setvar 0x8004, 0x0007
@@ -802,7 +802,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoOpponentIntrosLink: @ 0x
 	applymovement 0x0004, BattleFrontier_BattleTowerMultiBattleRoom_Movement_WalkInPlaceLeft
 	@ event command: waitmovement
 	waitmovement 0x0000
-	messageautoscroll 0x02021C7C
+	messageautoscroll gStringVar4
 	waitmessage
 	delay 0x0030
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_DoTowerBattle: @ 0x0822671F

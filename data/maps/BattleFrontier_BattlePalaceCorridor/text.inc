@@ -133,7 +133,7 @@ BattleFrontier_BattlePalaceBattleRoom_EventScript_NextOpponentEnter: @ 0x0822B1F
 	setvar 0x8004, 0x0005
 	@ event command: special
 	special CallBattlePalaceFunction
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	waitmessage
 	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle

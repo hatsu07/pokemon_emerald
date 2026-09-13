@@ -104,7 +104,7 @@ BattleFrontier_BattleDomeBattleRoom_EventScript_BattleOpponent: @ 0x0822890E
 	setvar 0x8005, 0x0000
 	@ event command: special
 	special CallBattleTowerFunc
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	closemessage
 	setvar 0x8004, 0x0005

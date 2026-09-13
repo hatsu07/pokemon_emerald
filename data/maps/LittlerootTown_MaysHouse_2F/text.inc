@@ -2995,7 +2995,7 @@ FallarborTown_BattleTentBattleRoom_EventScript_NextOpponentEnter: @ 0x081F5990
 	setvar 0x8004, 0x0004
 	@ event command: special
 	special CallVerdanturfTentFunction
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	waitmessage
 	call 0x0823081C
@@ -4170,7 +4170,7 @@ VerdanturfTown_BattleTentBattleRoom_EventScript_NextOpponentEnter: @ 0x081F6D10
 	setvar 0x8004, 0x0004
 	@ event command: special
 	special CallVerdanturfTentFunction
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	waitmessage
 	call BattleFrontier_BattlePalaceBattleRoom_EventScript_DoPalaceBattle
@@ -7695,7 +7695,7 @@ SlateportCity_BattleTentBattleRoom_EventScript_EnterRoom: @ 0x081FBCB7
 	@ event command: special
 	special CallVerdanturfTentFunction
 	lockall
-	loadword 0x00, 0x02021C7C
+	loadword 0x00, gStringVar4
 	callstd 0x04
 	waitmessage
 	closemessage
