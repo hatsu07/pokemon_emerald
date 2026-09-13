@@ -184,7 +184,6 @@ add_linker_absolute_bindings("roamer" [=[
 ]=])
 
 add_linker_absolute_bindings("load save" [=[
-gObjectEvents = 0x02036FF0;
 ]=])
 
 add_linker_absolute_bindings("rotating gate" [=[
@@ -242,7 +241,6 @@ add_linker_absolute_bindings("Batch366" [=[
 sUnionRoomObjGfxIds = 0x082C2B7C;
 sUnionRoomPlayerCoords = 0x082C2B90;
 sUnionRoomGroupOffsets = 0x082C2BB0;
-gEventObjects = 0x02036FF0;
 sUnionRoomAssertFile = 0x082C2BDC;
 sUnionRoomAssertExpr = 0x082C2BF0;
 sUnionRoomLocalIds = 0x082C2BC4;
