@@ -7681,7 +7681,7 @@ _08028114:
 	.align 2, 0
 _08028128: .4byte sDodrioBerryPickingNormalSpritePalette
 _0802812C: .4byte sDodrioBerryPickingShinySpritePalette
-_08028130: .4byte gDodrioBerryPickingData_082CD148
+_08028130: .4byte gDodrioBerryPickingDodrioGfx
 	thumb_func_end LoadDodrioGfx
 
 	thumb_func_start CreateDodrioSprite
@@ -8201,7 +8201,7 @@ _080284F0:
 	bx r0
 	.align 2, 0
 _08028500: .4byte sDodrioBerryPickingStatusSpritePalette
-_08028504: .4byte gDodrioBerryPickingData_082CCF6C
+_08028504: .4byte gDodrioBerryPickingStatusGfx
 _08028508: .4byte sDodrioBerryPickingStatusSpriteTemplate
 _0802850C: .4byte sStatusBar
 	thumb_func_end CreateStatusBarSprites
@@ -9004,7 +9004,7 @@ _08028AFE:
 	bx r0
 	.align 2, 0
 _08028B14: .4byte sDodrioBerryPickingCloudSpritePalette
-_08028B18: .4byte gDodrioBerryPickingData_082CD000
+_08028B18: .4byte gDodrioBerryPickingCloudGfx
 _08028B1C: .4byte sDodrioBerryPickingCloudSpriteTemplate
 _08028B20: .4byte sDodrioBerryPickingCloudStartCoords
 _08028B24: .4byte sCloudSpriteIds
@@ -9772,9 +9772,9 @@ _080290BC: .4byte 0x3014
 	bl CopyBgTilemapBufferToVram
 	b _08029140
 	.align 2, 0
-_080290F8: .4byte gDodrioBerryPickingData_082CE364
-_080290FC: .4byte gDodrioBerryPickingData_082CE820
-_08029100: .4byte gDodrioBerryPickingData_082CE5D0
+_080290F8: .4byte gDodrioBerryPickingBgTilemap
+_080290FC: .4byte gDodrioBerryPickingTreeBorderLeftTilemap
+_08029100: .4byte gDodrioBerryPickingTreeBorderRightTilemap
 .LLoadGfx_Case3:
 	movs r0, #0
 	bl ShowBg
@@ -12297,7 +12297,7 @@ _0802A632:
 	movs r0, #3
 	b _0802A648
 	.align 2, 0
-_0802A63C: .4byte gDodrioBerryPickingData_082CB910
+_0802A63C: .4byte gDodrioBerryPickingBgGfx
 _0802A640:
 	ldr r1, _0802A654
 	movs r0, #0
@@ -12309,7 +12309,7 @@ _0802A648:
 	bl decompress_and_copy_tile_data_to_vram
 	b _0802A67E
 	.align 2, 0
-_0802A654: .4byte gDodrioBerryPickingData_082CC1A0
+_0802A654: .4byte gDodrioBerryPickingTreeBorderGfx
 _0802A658:
 	bl free_temp_tile_data_buffers_if_possible
 	lsls r0, r0, #0x18

@@ -1216,7 +1216,7 @@ LoadRainSpriteSheet:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080AC670: .4byte gFieldWeatherEffectData_0852A8F0
+_080AC670: .4byte gWeatherRainSpriteSheet
 	thumb_func_end LoadRainSpriteSheet
 
 	thumb_func_start CreateRainSprite

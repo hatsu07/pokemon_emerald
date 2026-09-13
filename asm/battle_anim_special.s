@@ -4791,7 +4791,7 @@ LaunchBallFadeMonTask:
 	.align 2, 0
 _08172830: .4byte Task_FadeMon_ToBallColor
 _08172834: .4byte gTasks
-_08172838: .4byte gBattleAnimSpecialData_085C63CC
+_08172838: .4byte gBallOpenFadeColors
 _0817283C:
 	lsls r0, r6, #0x14
 	movs r1, #0x80
@@ -4828,7 +4828,7 @@ _08172862:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08172884: .4byte gBattleAnimSpecialData_085C63CC
+_08172884: .4byte gBallOpenFadeColors
 _08172888: .4byte 0x0000FFFF
 _0817288C: .4byte Task_FadeMon_ToNormal
 _08172890: .4byte 0x00007FFF
@@ -4877,7 +4877,7 @@ Task_FadeMon_ToBallColor:
 	b _08172914
 	.align 2, 0
 _081728E4: .4byte gTasks
-_081728E8: .4byte gBattleAnimSpecialData_085C63CC
+_081728E8: .4byte gBallOpenFadeColors
 _081728EC:
 	ldr r0, _0817291C
 	ldrb r1, [r0, #7]
@@ -4989,7 +4989,7 @@ Task_FadeMon_ToNormal_Step:
 	b _081729CE
 	.align 2, 0
 _081729C0: .4byte gTasks
-_081729C4: .4byte gBattleAnimSpecialData_085C63CC
+_081729C4: .4byte gBallOpenFadeColors
 _081729C8:
 	adds r0, r2, #0
 	bl DestroyTask

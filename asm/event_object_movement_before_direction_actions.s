@@ -2511,7 +2511,7 @@ _0808E01C:
 	ldr r0, [r0]
 	b _0808E042
 	.align 2, 0
-_0808E030: .4byte gEventObjectMovementData_084DDE30
+_0808E030: .4byte gMauvilleOldManGraphicsInfoPointers
 _0808E034:
 	cmp r1, #0xee
 	bls _0808E03A

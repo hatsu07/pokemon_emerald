@@ -716,7 +716,7 @@ MoveCoords:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080928CC: .4byte gEventObjectMovementData_084E5FD0
+_080928CC: .4byte gMoveCoordOffsetsByDirection
 	thumb_func_end MoveCoords
 
 	thumb_func_start MoveCoordsInMapCoordIncrement
@@ -740,7 +740,7 @@ MoveCoordsInMapCoordIncrement:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080928F4: .4byte gEventObjectMovementData_084E5FD0
+_080928F4: .4byte gMoveCoordOffsetsByDirection
 	thumb_func_end MoveCoordsInMapCoordIncrement
 
 	thumb_func_start MoveCoordsInDirection
@@ -799,7 +799,7 @@ _08092954:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0809295C: .4byte gEventObjectMovementData_084E5FD0
+_0809295C: .4byte gMoveCoordOffsetsByDirection
 	thumb_func_end MoveCoordsInDirection
 
 	thumb_func_start GetMapCoordsFromSpritePos
