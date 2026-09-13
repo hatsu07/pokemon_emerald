@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085F15A8: pokenav_match_call_ui.s: PrintCheckPageTrainerName_Continue
-	.globl gPokenavMatchCallUiData_085F15A8
-gPokenavMatchCallUiData_085F15A8: @ 0x085F15A8
+	.globl sMatchCallCheckPageTrainerNameTextColors
+sMatchCallCheckPageTrainerNameTextColors: @ 0x085F15A8
 	@ analyzed canonical ROM range 0x085F15A8-0x085F15AB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
@@ -11,15 +11,15 @@ gPokenavMatchCallInfoLabelTexts:
 	.4byte gText_PokenavMatchCall_TrainerPokemon
 	.4byte gText_PokenavMatchCall_SelfIntroduction
 	@ pret/pokeemerald-jp direct xref for 0x085F15B8: pokenav_match_call_ui.s: PrintMatchCallFieldNames
-	.globl gPokenavMatchCallUiData_085F15B8
-gPokenavMatchCallUiData_085F15B8: @ 0x085F15B8
+	.globl sMatchCallFieldNameTextColors
+sMatchCallFieldNameTextColors: @ 0x085F15B8
 	@ analyzed canonical ROM range 0x085F15B8-0x085F15BA
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3 bytes=3
 	.byte 0x01, 0x04, 0x05
 	@ pret/pokeemerald-jp direct xref for 0x085F15BB: pokenav_match_call_ui.s: PrintMatchCallFlavorText
-	.globl gPokenavMatchCallUiData_085F15BB
-gPokenavMatchCallUiData_085F15BB: @ 0x085F15BB
+	.globl sMatchCallFlavorTextLineOffsets
+sMatchCallFlavorTextLineOffsets: @ 0x085F15BB
 	@ analyzed canonical ROM range 0x085F15BB-0x085F15BF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5

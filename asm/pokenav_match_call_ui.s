@@ -1540,7 +1540,7 @@ PrintCheckPageTrainerName_Continue:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C84F0: .4byte gPokenavMatchCallUiData_085F15A8
+_081C84F0: .4byte sMatchCallCheckPageTrainerNameTextColors
 	thumb_func_end PrintCheckPageTrainerName_Continue
 
 	thumb_func_start PrintMatchCallListTrainerName
@@ -1674,7 +1674,7 @@ PrintMatchCallFieldNames:
 	bx r0
 	.align 2, 0
 _081C85F4: .4byte gPokenavMatchCallInfoLabelTexts
-_081C85F8: .4byte gPokenavMatchCallUiData_085F15B8
+_081C85F8: .4byte sMatchCallFieldNameTextColors
 	thumb_func_end PrintMatchCallFieldNames
 
 	thumb_func_start PrintMatchCallFlavorText
@@ -1704,7 +1704,7 @@ PrintMatchCallFlavorText:
 	bl StringCopyPadded
 	b _081C8642
 	.align 2, 0
-_081C8630: .4byte gPokenavMatchCallUiData_085F15BB
+_081C8630: .4byte sMatchCallFlavorTextLineOffsets
 _081C8634:
 	adds r4, r5, #0
 	adds r4, #0x48
