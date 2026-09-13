@@ -79,7 +79,7 @@ BattleScript_ShakeBallThrow:
 	bs_printfromtable 0x085ABA7E
 	bs_waitmessage 0x0040
 	bs_jumpifword 0x05, 0x02022C90, 0x00000080, 0x0828A389
-	bs_jumpifbyte 0x01, 0x02039D18, 0x00, 0x0828A389
+	bs_jumpifbyte 0x01, gNumSafariBalls, 0x00, 0x0828A389
 	bs_printstring 0x0122
 	bs_waitmessage 0x0040
 	bs_setbyte gBattleOutcome, 0x08

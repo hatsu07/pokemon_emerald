@@ -232,7 +232,6 @@ gPostMenuFieldCallback = 0x0203CBB8;
 gFieldEffectArguments = 0x020388A8;
 gStringVar1 = 0x02021C40;
 EventScript_UseStrength = 0x08256797;
-gNumSafariBalls = 0x02039D18;
 sSafariZoneStepCounter = 0x02039D1A;
 sSafariZoneCaughtMons = 0x02039D1C;
 sSafariZonePkblkUses = 0x02039D1D;
