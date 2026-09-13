@@ -352,7 +352,6 @@ sPokemonStorageAnims_Waveform: @ 0x0854CB5C
 	.globl sPokemonStorageSpriteTemplate_Waveform
 sPokemonStorageSpriteTemplate_Waveform: @ 0x0854CB6C
 	@ analyzed canonical ROM range 0x0854CB6C-0x0854CB83
-sSpriteTemplate_0854CB6C: @ 0x0854CB6C
 	rodata_sprite_template 0x0005, 0xDACA, 0x0854CB24, 0x0854CB5C, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x0854CB84: pokemon_storage_system.s: RemoveSpeciesFromIconList
 	@ analyzed canonical ROM range 0x0854CB84-0x0854CBCB
