@@ -82,7 +82,7 @@ AddDecorationWindow:
 	bx r1
 	.align 2, 0
 _081269F0: .4byte sDecorMenuWindowIds
-_081269F4: .4byte gDecorationData_08581A74
+_081269F4: .4byte sDecorationWindowTemplates
 	thumb_func_end AddDecorationWindow
 
 	thumb_func_start RemoveDecorationWindow
@@ -553,7 +553,7 @@ SecretBasePC_PrepMenuForSelectingStoredDecors:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08126DC0: .4byte gDecorationData_08581A94
+_08126DC0: .4byte sDecorationMenuPalette
 	thumb_func_end SecretBasePC_PrepMenuForSelectingStoredDecors
 
 	thumb_func_start InitDecorationCategoriesWindow
@@ -1082,7 +1082,7 @@ ShowDecorationCategoriesWindow:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081271FC: .4byte gDecorationData_08581A94
+_081271FC: .4byte sDecorationMenuPalette
 _08127200: .4byte gTasks
 _08127204: .4byte sCurDecorationCategory
 	thumb_func_end ShowDecorationCategoriesWindow
@@ -1337,7 +1337,7 @@ _081273E8: .4byte sDecorationItemsMenu
 _081273EC: .4byte gCurDecorationItems
 _081273F0: .4byte sInfoText_ChoiceBack
 _081273F4: .4byte sSaveAndFrontendWork24
-_081273F8: .4byte gDecorationData_08581AB4
+_081273F8: .4byte sDecorationItemsListMenuTemplate
 _081273FC: .4byte sDecorMenuWindowIds
 _08127400: .4byte 0x000003D9
 	thumb_func_end PrintDecorationItemMenuItems
@@ -5028,7 +5028,7 @@ CopyPalette:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08129064: .4byte gDecorationData_083B8094
+_08129064: .4byte gTilesetPointer_SecretBase
 	thumb_func_end CopyPalette
 
 	thumb_func_start CopyTile
@@ -5062,7 +5062,7 @@ _0812907E:
 	b _0812917A
 	.align 2, 0
 _081290A0: .4byte 0x000003FF
-_081290A4: .4byte gDecorationData_083B8094
+_081290A4: .4byte gTilesetPointer_SecretBase
 _081290A8:
 	cmp r5, #2
 	beq _0812911E
@@ -5220,7 +5220,7 @@ GetMetatile:
 	ands r0, r1
 	bx lr
 	.align 2, 0
-_081291C0: .4byte gDecorationData_083B8098
+_081291C0: .4byte gTilesetPointer_SecretBaseRedCave
 _081291C4: .4byte 0x00000FFF
 	thumb_func_end GetMetatile
 
@@ -5458,7 +5458,7 @@ gpu_pal_decompress_alloc_tag_and_upload:
 _08129380: .4byte gDecorations
 _08129384: .4byte 0x00000BE5
 _08129388: .4byte 0x884
-_0812938C: .4byte gDecorationData_083B8098
+_0812938C: .4byte gTilesetPointer_SecretBaseRedCave
 _08129390: .4byte gDecorationData_085821A0
 _08129394: .4byte gDecorationData_08582170
 _08129398:
@@ -5691,7 +5691,7 @@ AddDecorationIconObjectFromEventObject:
 _08129570: .4byte sPlaceDecorationGraphicsDataBuffer
 _08129574: .4byte gDecorations
 _08129578: .4byte 0x884
-_0812957C: .4byte gDecorationData_083B8098
+_0812957C: .4byte gTilesetPointer_SecretBaseRedCave
 _08129580: .4byte gDecorationData_085821D8
 _08129584: .4byte 0xFFFF0000
 _08129588: .4byte gDecorationData_08582188

@@ -33,24 +33,24 @@ sSecretBasePC_SelectedDecorationActions: @ 0x08581A5C
 	.4byte DecorationItemsMenuAction_Trade
 	.4byte DecorationItemsMenuAction_Cancel
 	@ pret/pokeemerald-jp direct xref for 0x08581A74: decoration.s: AddDecorationWindow
-	.globl gDecorationData_08581A74
-gDecorationData_08581A74: @ 0x08581A74
+	.globl sDecorationWindowTemplates
+sDecorationWindowTemplates: @ 0x08581A74
 	@ analyzed canonical ROM range 0x08581A74-0x08581A93
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x0100, 0x0901, 0x0F08, 0x0001, 0x0100, 0x0D01, 0x0D12, 0x0049
 	.2byte 0x1200, 0x0B01, 0x0F02, 0x0133, 0x1100, 0x0C0D, 0x0F06, 0x0149
 	@ pret/pokeemerald-jp direct xref for 0x08581A94: decoration.s: SecretBasePC_PrepMenuForSelectingStoredDecors, ShowDecorationCategoriesWindow
-	.globl gDecorationData_08581A94
-gDecorationData_08581A94: @ 0x08581A94
+	.globl sDecorationMenuPalette
+sDecorationMenuPalette: @ 0x08581A94
 	@ analyzed canonical ROM range 0x08581A94-0x08581AB3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x2E, 0x53, 0xFF, 0x7F, 0x8C, 0x31, 0x5A, 0x67, 0x9C, 0x73, 0x18, 0x63, 0x00, 0x00, 0xBD, 0x77
 	.byte 0x18, 0x63, 0x52, 0x4A, 0x1F, 0x00, 0x16, 0x00, 0x1F, 0x63, 0x4A, 0x7D, 0xC6, 0x58, 0x18, 0x7F
 	@ pret/pokeemerald-jp direct xref for 0x08581AB4: decoration.s: PrintDecorationItemMenuItems
-	.globl gDecorationData_08581AB4
-gDecorationData_08581AB4: @ 0x08581AB4
+	.globl sDecorationItemsListMenuTemplate
+sDecorationItemsListMenuTemplate: @ 0x08581AB4
 	@ analyzed canonical ROM range 0x08581AB4-0x08581ACB
 	@ semantic recovery: rodata; byte-verified against linked ROM
 	@ ANALYSIS: ZERO_PADDING size=0x4

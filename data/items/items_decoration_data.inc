@@ -1,15 +1,15 @@
 	@ pret/pokeemerald-jp direct xref for 0x083B8094: decoration.s: CopyPalette, CopyTile
-	.globl gDecorationData_083B8094
-gDecorationData_083B8094: @ 0x083B8094
+	.globl gTilesetPointer_SecretBase
+gTilesetPointer_SecretBase: @ 0x083B8094
 	@ analyzed canonical ROM range 0x083B8094-0x083B8097
 	@ pass3: proven Tileset pointer
 	.4byte gTileset_SecretBase
 	@ pret/pokeemerald-jp direct xref for 0x083B8098: decoration.s: AddDecorationIconObjectFromEventObject, gpu_pal_decompress_alloc_tag_and_upload, GetMetatile
 .include "asm/macros/semantic_raw_structs.inc"
-	.globl gDecorationData_083B8098
-gDecorationData_083B8098: @ 0x083B8098
-	@ analyzed canonical ROM range 0x083B8098-0x0845A1F3
-	@ pass3: fully recovered Tileset + MapLayout region; byte-verified
+	.globl gTilesetPointer_SecretBaseRedCave
+gTilesetPointer_SecretBaseRedCave: @ 0x083B8098
+	@ exact pointer object range 0x083B8098-0x083B809B
+	@ following Tileset + MapLayout region is independently semanticized
 	.4byte gTileset_SecretBaseRedCave
 
 gTileset_EliteFour: @ 0x083B809C
