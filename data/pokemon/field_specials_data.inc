@@ -124,8 +124,8 @@ sElevatorLightCycles: @ 0x0859267D
 	@ ANALYSIS: U8_DATA size=0x9 bytes=9
 	.byte 0x03, 0x06, 0x09, 0x0C, 0x0F, 0x12, 0x15, 0x18, 0x1B
 	@ pret/pokeemerald-jp direct xref for 0x08592686: field_specials.s: warp0_in_pokecenter
-	.globl gFieldSpecialsData_08592686
-gFieldSpecialsData_08592686: @ 0x08592686
+	.globl sPokemonCenters_UsedWarp
+sPokemonCenters_UsedWarp: @ 0x08592686
 	@ analyzed canonical ROM range 0x08592686-0x085926AB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x26 entries=19
@@ -598,8 +598,8 @@ gFieldSpecialsData_08592E7C: @ 0x08592E7C
 	.2byte 0x010D, 0x070A, 0x0B01, 0x0107, 0x040C, 0x0E01, 0x0105, 0x040F
 	.2byte 0x1A01, 0x0137
 	@ pret/pokeemerald-jp direct xref for 0x08592EA0: field_specials.s: InPokemonCenter
-	.globl gFieldSpecialsData_08592EA0
-gFieldSpecialsData_08592EA0: @ 0x08592EA0
+	.globl sPokemonCenters_CurrentLocation
+sPokemonCenters_CurrentLocation: @ 0x08592EA0
 	@ analyzed canonical ROM range 0x08592EA0-0x08592ECB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x2C entries=22

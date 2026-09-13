@@ -4477,7 +4477,7 @@ _08139EE0:
 	b _08139F04
 	.align 2, 0
 _08139EEC: .4byte gLastUsedWarp
-_08139EF0: .4byte gFieldSpecialsData_08592686
+_08139EF0: .4byte sPokemonCenters_UsedWarp
 _08139EF4: .4byte 0x0000FFFF
 _08139EF8:
 	adds r1, #2
@@ -7946,7 +7946,7 @@ _0813BA1E:
 	b _0813BA40
 	.align 2, 0
 _0813BA28: .4byte gSaveBlock1Ptr
-_0813BA2C: .4byte gFieldSpecialsData_08592EA0
+_0813BA2C: .4byte sPokemonCenters_CurrentLocation
 _0813BA30: .4byte 0x0000FFFF
 _0813BA34:
 	adds r1, #2
