@@ -12,12 +12,16 @@ typedef unsigned int u32;
 #define SAVE_BLOCK2_PTR (*(struct SaveBlock2JP **)0x03005AF0)
 #define SAVE_BLOCK1_PTR (*(struct SaveBlock1JP **)0x03005AEC)
 extern u16 gSpecialVar_0x8005;
-#define STRING_VAR1 ((u8 *)0x02021C40)
-#define STRING_VAR4 ((u8 *)0x02021C7C)
+extern u8 gStringVar1[];
+extern u8 gStringVar4[];
+extern struct SpriteJP gSprites[];
+
+#define STRING_VAR1 ((u8 *)gStringVar1)
+#define STRING_VAR4 ((u8 *)gStringVar4)
 #define TEXT_POKEDOLLAR_VAR1 ((const u8 *)0x085C9A9D)
 extern u8 MONEY_BOX_WINDOW_ID;
 extern u8 MONEY_LABEL_SPRITE_ID;
-#define SPRITES ((struct SpriteJP *)0x020205AC)
+#define SPRITES ((struct SpriteJP *)gSprites)
 
 struct SaveBlock2JP
 {
