@@ -1927,7 +1927,7 @@ _0801EAF0:
 	b _0801EB12
 	.align 2, 0
 _0801EAF4: .4byte sWork
-_0801EAF8: .4byte gUnionRoomChatData_082C5180
+_0801EAF8: .4byte sUnionRoomKeyboardText
 _0801EAFC:
 	ldrb r1, [r5, #0x12]
 	lsls r0, r1, #2
@@ -4778,7 +4778,7 @@ _0801FFBC:
 	ble _0801FFBC
 	b _0802003A
 	.align 2, 0
-_0801FFF0: .4byte gUnionRoomChatData_082C5180
+_0801FFF0: .4byte sUnionRoomKeyboardText
 _0801FFF4:
 	movs r5, #0
 	movs r6, #0

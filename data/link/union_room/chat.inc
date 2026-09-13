@@ -43,6 +43,8 @@ gUnionRoomChatData_082C5091: @ 0x082C5091
 	.globl gUnionRoomChatData_082C5180
 gUnionRoomChatData_082C5180: @ 0x082C5180
 	@ confirmed contiguous ROM pointer table: 28 entries from this address
+	.globl sUnionRoomKeyboardText
+sUnionRoomKeyboardText: @ 0x082C5180
 sPointerTable_082C5180:
 	@ analyzed canonical ROM range 0x082C5180-0x082C521F
 	@ pointer/nullable table
