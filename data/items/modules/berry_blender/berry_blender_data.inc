@@ -102,8 +102,8 @@ sText_BerryBlenderStart: @ 0x0830F6AE
 	.string "カシコイ{EOS}"
 	.string "タクマシ{EOS}"
 	@ pret/pokeemerald-jp direct xref for 0x0830F6FB: berry_blender.s: Blender_PrintMadePokeblockString
-	.globl gBerryBlenderData_0830F6FB
-gBerryBlenderData_0830F6FB: @ 0x0830F6FB
+	.globl sBerryBlenderMadePokeblockEndTextControl
+sBerryBlenderMadePokeblockEndTextControl: @ 0x0830F6FB
 	@ analyzed canonical ROM range 0x0830F6FB-0x0830F6FC
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2 bytes=2
@@ -175,8 +175,8 @@ sText_CommunicationStandby: @ 0x0830F78E
 	.space 0xd - (. - sText_CommunicationStandby)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0830F79B: berry_blender.s: CB2_HandleBlenderEndGame
-	.globl gBerryBlenderData_0830F79B
-gBerryBlenderData_0830F79B: @ 0x0830F79B
+	.globl sBerryBlenderEndGameMessageJP
+sBerryBlenderEndGameMessageJP: @ 0x0830F79B
 	@ analyzed canonical ROM range 0x0830F79B-0x0830F7B1
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x17 bytes=23
@@ -318,8 +318,8 @@ gText_BerryBlenderCommaSeparator: @ 0x0830F847
 	.space 0x2 - (. - gText_BerryBlenderCommaSeparator)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x0830F849: berry_blender.s: Blender_PrintMadePokeblockString
-	.globl gBerryBlenderData_0830F849
-gBerryBlenderData_0830F849: @ 0x0830F849
+	.globl sBerryBlenderMadePokeblockTextControls
+sBerryBlenderMadePokeblockTextControls: @ 0x0830F849
 	@ analyzed canonical ROM range 0x0830F849-0x0830F84C
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
@@ -370,15 +370,15 @@ gText_BerryBlenderMadePokeblockCopulaDa: @ 0x0830F860
 	.endif
 	.space 0x2, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x0830F864: berry_blender.s: CB2_LoadBerryBlender, InitBlenderBgs
-	.globl gBerryBlenderData_0830F864
-gBerryBlenderData_0830F864: @ 0x0830F864
+	.globl sBerryBlenderBgTemplates
+sBerryBlenderBgTemplates: @ 0x0830F864
 	@ analyzed canonical ROM range 0x0830F864-0x0830F86F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x01FC, 0x0000, 0x10C9, 0x0000, 0x0A82, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0830F870: berry_blender.s: InitBerryBlenderWindows
-	.globl gBerryBlenderData_0830F870
-gBerryBlenderData_0830F870: @ 0x0830F870
+	.globl sBerryBlenderWindowTemplates
+sBerryBlenderWindowTemplates: @ 0x0830F870
 	@ analyzed canonical ROM range 0x0830F870-0x0830F8A7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x38 entries=28
@@ -387,8 +387,8 @@ gBerryBlenderData_0830F870: @ 0x0830F870
 	.2byte 0x0400, 0x160F, 0x0E04, 0x0060, 0x0500, 0x1503, 0x0E0E, 0x0060
 	.2byte 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x0830F8A8: berry_blender.s: CB2_HandleBlenderEndGame
-	.globl gBerryBlenderData_0830F8A8
-gBerryBlenderData_0830F8A8: @ 0x0830F8A8
+	.globl sBerryBlenderContinuePlayingWindowTemplate
+sBerryBlenderContinuePlayingWindowTemplate: @ 0x0830F8A8
 	@ analyzed canonical ROM range 0x0830F8A8-0x0830F8AF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

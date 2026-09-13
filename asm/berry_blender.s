@@ -377,7 +377,7 @@ _0807F4AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0807F4B4: .4byte gBerryBlenderData_0830F870
+_0807F4B4: .4byte sBerryBlenderWindowTemplates
 	thumb_func_end InitBerryBlenderWindows
 
 	thumb_func_start DoBerryBlending
@@ -509,7 +509,7 @@ _0807F520: .4byte .LCB2_LoadBerryBlender_JumpTable
 	bl UpdateBlenderCenter
 	b _0807F71A
 	.align 2, 0
-_0807F5D8: .4byte gBerryBlenderData_0830F864
+_0807F5D8: .4byte sBerryBlenderBgTemplates
 _0807F5DC: .4byte sBerryBlender
 _0807F5E0: .4byte 0x000009B4
 .LCB2_LoadBerryBlender_Case1:
@@ -1745,7 +1745,7 @@ InitBlenderBgs:
 	bx r0
 	.align 2, 0
 _0808001C: .4byte VBlankCB0_BerryBlender
-_08080020: .4byte gBerryBlenderData_0830F864
+_08080020: .4byte sBerryBlenderBgTemplates
 _08080024: .4byte sBerryBlender
 _08080028: .4byte 0x000009B4
 	thumb_func_end InitBlenderBgs
@@ -5432,7 +5432,7 @@ _08081CEE:
 	.align 2, 0
 _08081CF4: .4byte sBerryBlender
 _08081CF8: .4byte 0x000011B4
-_08081CFC: .4byte gBerryBlenderData_0830F79B
+_08081CFC: .4byte sBerryBlenderEndGameMessageJP
 .LCB2_HandleBlenderEndGame_Case8:
 	ldr r4, _08081D1C
 	ldr r0, [r4]
@@ -5448,7 +5448,7 @@ _08081CFC: .4byte gBerryBlenderData_0830F79B
 	b _08081E78
 	.align 2, 0
 _08081D1C: .4byte sBerryBlender
-_08081D20: .4byte gBerryBlenderData_0830F8A8
+_08081D20: .4byte sBerryBlenderContinuePlayingWindowTemplate
 .LCB2_HandleBlenderEndGame_Case9:
 	bl Menu_ProcessInputNoWrapClearOnChoose
 	lsls r0, r0, #0x18
@@ -8225,11 +8225,11 @@ Blender_PrintMadePokeblockString:
 	.align 2, 0
 _08083334: .4byte gPokeblockNames
 _08083338: .4byte sText_WasMade
-_0808333C: .4byte gBerryBlenderData_0830F849
+_0808333C: .4byte sBerryBlenderMadePokeblockTextControls
 _08083340: .4byte sText_BerryBlenderTheLevelIs
 _08083344: .4byte sText_TheFeelIs
 _08083348: .4byte gText_BerryBlenderMadePokeblockCopulaDa
-_0808334C: .4byte gBerryBlenderData_0830F6FB
+_0808334C: .4byte sBerryBlenderMadePokeblockEndTextControl
 	thumb_func_end Blender_PrintMadePokeblockString
 
 	thumb_func_start Blender_SortBasedOnPoints
