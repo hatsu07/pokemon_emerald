@@ -5762,7 +5762,7 @@ CopyPlayerListToBuffer: @ 0x080151B8
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080151CC: .4byte 0x0201FF00
+_080151CC: .4byte sUnionRoomPlayerNameBuffer
 	thumb_func_end CopyPlayerListToBuffer
 
 	thumb_func_start CopyPlayerListFromBuffer
@@ -5776,7 +5776,7 @@ CopyPlayerListFromBuffer: @ 0x080151D0
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080151E4: .4byte 0x0201FF00
+_080151E4: .4byte sUnionRoomPlayerNameBuffer
 	thumb_func_end CopyPlayerListFromBuffer
 
 	thumb_func_start Task_RunUnionRoom
