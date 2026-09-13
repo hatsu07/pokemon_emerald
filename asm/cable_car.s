@@ -2146,7 +2146,7 @@ _08150E18: .4byte gCableCarData_085AC9EC
 _08150E1C: .4byte gCableCarData_085AC9EE
 _08150E20: .4byte gCableCarData_085AC9F2
 _08150E24: .4byte gCableCarData_085AC9FA
-_08150E28: .4byte 0x085ACA00
+_08150E28: .4byte gCableCarData_085AC9FA + 0x6
 _08150E2C: .4byte gSpecialVar_0x8004
 _08150E30: .4byte 0x03005AF0
 _08150E34: .4byte SpriteCB_Player
