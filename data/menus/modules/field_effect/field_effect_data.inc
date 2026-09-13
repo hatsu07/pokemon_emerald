@@ -41,8 +41,6 @@ sHofMonitor_Pal: @ 0x08535ADC
 	@ pret/pokeemerald-jp direct xref for 0x08535AFC: field_effect.s: FieldMoveShowMonOutdoorsEffect_LoadGfx
 	.global sFieldMoveStreaksOutdoors_Gfx
 sFieldMoveStreaksOutdoors_Gfx:
-.globl gFieldEffectData_08535AFC
-gFieldEffectData_08535AFC: @ 0x08535AFC
 	@ analyzed canonical ROM range 0x08535AFC-0x08535CFB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x200 entries=256
@@ -89,8 +87,6 @@ sFieldMoveStreaksOutdoors_Pal:
 	@ pret/pokeemerald-jp direct xref for 0x08535D1C: field_effect.s: LoadFieldMoveOutdoorStreaksTilemap
 	.global sFieldMoveStreaksOutdoors_Tilemap
 sFieldMoveStreaksOutdoors_Tilemap:
-.globl gFieldEffectData_08535D1C
-gFieldEffectData_08535D1C: @ 0x08535D1C
 	@ analyzed canonical ROM range 0x08535D1C-0x08535F9B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x280 entries=320
@@ -137,8 +133,6 @@ gFieldEffectData_08535D1C: @ 0x08535D1C
 	@ pret/pokeemerald-jp direct xref for 0x08535F9C: field_effect.s: FieldMoveShowMonIndoorsEffect_LoadGfx
 .global sFieldMoveStreaksIndoors_Gfx
 sFieldMoveStreaksIndoors_Gfx:
-	.globl gFieldEffectData_08535F9C
-gFieldEffectData_08535F9C: @ 0x08535F9C
 	@ analyzed canonical ROM range 0x08535F9C-0x0853601B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x80 bytes=128
@@ -153,8 +147,6 @@ gFieldEffectData_08535F9C: @ 0x08535F9C
 	@ pret/pokeemerald-jp direct xref for 0x0853601C: field_effect.s: FieldMoveShowMonIndoorsEffect_LoadGfx
 .global sFieldMoveStreaksIndoors_Pal
 sFieldMoveStreaksIndoors_Pal:
-	.globl gFieldEffectData_0853601C
-gFieldEffectData_0853601C: @ 0x0853601C
 	@ analyzed canonical ROM range 0x0853601C-0x0853603B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
@@ -163,8 +155,6 @@ gFieldEffectData_0853601C: @ 0x0853601C
 	@ pret/pokeemerald-jp direct xref for 0x0853603C: field_effect.s: SlideIndoorBannerOnscreen
 .global sFieldMoveStreaksIndoors_Tilemap
 sFieldMoveStreaksIndoors_Tilemap:
-	.globl gFieldEffectData_0853603C
-gFieldEffectData_0853603C: @ 0x0853603C
 	@ analyzed canonical ROM range 0x0853603C-0x085362BB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x280 entries=320
@@ -209,20 +199,16 @@ gFieldEffectData_0853603C: @ 0x0853603C
 	.2byte 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802
 	.2byte 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802, 0x0802
 	@ pret/pokeemerald-jp direct xref for 0x085362BC: field_effect.s: FldEff_RayquazaSpotlight
-	.globl gFieldEffectData_085362BC
 .global sSpotlight_Pal
 sSpotlight_Pal:
-gFieldEffectData_085362BC: @ 0x085362BC
 	@ analyzed canonical ROM range 0x085362BC-0x085362DB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
 	.2byte 0x3DCE, 0x03FF, 0x037B, 0x03BD, 0x035A, 0x039C, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085362DC: field_effect.s: FldEff_RayquazaSpotlight
-	.globl gFieldEffectData_085362DC
 .global sSpotlight_Gfx
 sSpotlight_Gfx:
-gFieldEffectData_085362DC: @ 0x085362DC
 	@ analyzed canonical ROM range 0x085362DC-0x08536E9B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xBC0 bytes=3008
