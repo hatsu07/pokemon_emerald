@@ -2725,7 +2725,7 @@ _081769CC: .4byte gCreditsBikeRideSpritePalettes
 _081769D0: .4byte gTasks
 _081769D4: .4byte gSprites
 _081769D8: .4byte Credits_SpriteCB_Player
-_081769DC: .4byte gCreditsData_085C797C
+_081769DC: .4byte sCreditsAnims_Player
 _081769E0:
 	ldr r0, _08176A5C
 	bl LoadCompressedSpriteSheet
@@ -2792,9 +2792,9 @@ _08176A68: .4byte gCreditsBikeRideSpritePalettes
 _08176A6C: .4byte gTasks
 _08176A70: .4byte gSprites
 _08176A74: .4byte Credits_SpriteCB_Player
-_08176A78: .4byte gCreditsData_085C797C
+_08176A78: .4byte sCreditsAnims_Player
 _08176A7C: .4byte SpriteCB_Rival
-_08176A80: .4byte gCreditsData_085C79BC
+_08176A80: .4byte sCreditsAnims_Rival
 _08176A84: .4byte gMain
 _08176A88:
 	adds r0, r4, #0

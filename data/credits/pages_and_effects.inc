@@ -75,8 +75,8 @@ sCreditsMonSpritePos: @ 0x085C7928
 	.2byte 0x0180, 0x001E, 0x0140, 0x001E, 0x0100, 0x001E, 0x0100, 0x001E
 	.2byte 0xFFFF, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C797C: credits.s: LoadBikeScene
-	.globl gCreditsData_085C797C
-gCreditsData_085C797C: @ 0x085C797C
+	.globl sCreditsAnims_Player
+sCreditsAnims_Player: @ 0x085C797C
 	@ analyzed canonical ROM range 0x085C797C-0x085C79BB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x40 entries=32
@@ -85,14 +85,14 @@ gCreditsData_085C797C: @ 0x085C797C
 	.2byte 0xFFFE, 0x0000, 0x0000, 0x0004, 0x0040, 0x0004, 0x0080, 0x0004
 	.2byte 0x00C0, 0x0004, 0xFFFE, 0x0000, 0x0000, 0x0004, 0xFFFF, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085C79BC: credits.s: LoadBikeScene
-	.globl gCreditsData_085C79BC
-gCreditsData_085C79BC: @ 0x085C79BC
+	.globl sCreditsAnims_Rival
+sCreditsAnims_Rival: @ 0x085C79BC
 	@ analyzed canonical ROM range 0x085C79BC-0x085C79C7
 	@ pointer/nullable table
 	@ ANALYSIS: POINTER_TABLE entries=3 size=0xC
-	.4byte gCreditsData_085C797C + 0x10
-	.4byte gCreditsData_085C797C + 0x24
-	.4byte gCreditsData_085C797C + 0x38
+	.4byte sCreditsAnims_Player + 0x10
+	.4byte sCreditsAnims_Player + 0x24
+	.4byte sCreditsAnims_Player + 0x38
 	@ pret/pokeemerald-jp direct xref for 0x085C79C8: credits.s: Task_LoadShowMons
 	.globl gCreditsData_085C79C8
 gCreditsData_085C79C8: @ 0x085C79C8
