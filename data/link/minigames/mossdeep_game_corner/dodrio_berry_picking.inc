@@ -618,8 +618,8 @@ sDodrioBerryPickingGfxFuncs: @ 0x082CEC98
 	.4byte ABILITY_STATIC
 	.4byte GfxIdle
 	@ pret/pokeemerald-jp direct xref for 0x082CECE8: dodrio_berry_picking.s: PrintRankedScores
-	.globl gDodrioBerryPickingData_082CECE8
-gDodrioBerryPickingData_082CECE8: @ 0x082CECE8
+	.globl sDodrioBerryPickingInitialPlayerOrder
+sDodrioBerryPickingInitialPlayerOrder: @ 0x082CECE8
 	@ analyzed canonical ROM range 0x082CECE8-0x082CECEF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

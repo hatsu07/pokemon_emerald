@@ -10336,7 +10336,7 @@ _08029576:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08029588: .4byte gDodrioBerryPickingData_082CECE8
+_08029588: .4byte sDodrioBerryPickingInitialPlayerOrder
 _0802958C: .4byte 0x3009
 _08029590: .4byte sGfx
 _08029594: .4byte sDodrioBerryPickingRankingTexts
