@@ -6600,7 +6600,7 @@ blit_move_info_icon:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08199FD4: .4byte gMenuData_085D7B70
+_08199FD4: .4byte sMenuInfoIcons
 _08199FD8: .4byte gMenuData_085D7C38
 	thumb_func_end blit_move_info_icon
 

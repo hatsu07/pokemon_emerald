@@ -1058,8 +1058,8 @@ gText_SelectorArrow3: @ 0x085D7B6C
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0xEF, 0xFF, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085D7B70: menu.s: blit_move_info_icon
-	.globl gMenuData_085D7B70
-gMenuData_085D7B70: @ 0x085D7B70
+	.globl sMenuInfoIcons
+sMenuInfoIcons: @ 0x085D7B70
 	@ analyzed canonical ROM range 0x085D7B70-0x085D7BD7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x68 entries=52
