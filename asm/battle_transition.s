@@ -6890,7 +6890,7 @@ Phase2_Rayquaza_Func4:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08149444: .4byte gBattleTransitionData_085A6690
+_08149444: .4byte gBattleTransitionRayquazaScreenblockTilemap
 	thumb_func_end Phase2_Rayquaza_Func4
 
 	thumb_func_start Phase2_Rayquaza_Func5
@@ -9019,7 +9019,7 @@ Phase2_29_Func1:
 	.align 2, 0
 _0814A428: .4byte 0x1000400
 _0814A42C: .4byte sFrontierLogo_Tileset
-_0814A430: .4byte gBattleTransitionData_085A7690
+_0814A430: .4byte gBattleTransitionPhase29_30Palette
 	thumb_func_end Phase2_29_Func1
 
 	thumb_func_start Phase2_29_Func2
@@ -9187,7 +9187,7 @@ _0814A580: .4byte REG_BLDCNT
 _0814A584: .4byte REG_BLDALPHA
 _0814A588: .4byte 0x1000400
 _0814A58C: .4byte sFrontierLogo_Tileset
-_0814A590: .4byte gBattleTransitionData_085A7690
+_0814A590: .4byte gBattleTransitionPhase29_30Palette
 	thumb_func_end Phase2_30_Func1
 
 	thumb_func_start Phase2_30_Func2
@@ -9619,7 +9619,7 @@ Phase2_31_Func1:
 	bx r1
 	.align 2, 0
 _0814A8E0: .4byte sFrontierSquares_FilledBg_Tileset
-_0814A8E4: .4byte gBattleTransitionData_085A8028
+_0814A8E4: .4byte gBattleTransitionPhase31_32_33Palette
 	thumb_func_end Phase2_31_Func1
 
 	thumb_func_start Phase2_31_Func2
@@ -9678,7 +9678,7 @@ _0814A94A:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_0814A954: .4byte gBattleTransitionData_085A83D8
+_0814A954: .4byte gBattleTransitionPhase31_32_33TileIds
 	thumb_func_end Phase2_31_Func2
 
 	thumb_func_start Phase2_31_Func3
@@ -9857,7 +9857,7 @@ Phase2_33_Func1:
 	bx r1
 	.align 2, 0
 _0814AABC: .4byte sFrontierSquares_FilledBg_Tileset
-_0814AAC0: .4byte gBattleTransitionData_085A8028
+_0814AAC0: .4byte gBattleTransitionPhase31_32_33Palette
 	thumb_func_end Phase2_33_Func1
 
 	thumb_func_start Phase2_33_Func2
@@ -9920,7 +9920,7 @@ _0814AB30:
 	bx r1
 	.align 2, 0
 _0814AB3C: .4byte gBattleTransitionData_085A94E0
-_0814AB40: .4byte gBattleTransitionData_085A83D8
+_0814AB40: .4byte gBattleTransitionPhase31_32_33TileIds
 	thumb_func_end Phase2_33_Func2
 
 	thumb_func_start Phase2_33_Func3
@@ -10004,7 +10004,7 @@ Phase2_33_Func4:
 	bl CopyRectToBgTilemapBufferRect
 	b _0814AC38
 	.align 2, 0
-_0814ABE4: .4byte gBattleTransitionData_085A83D8
+_0814ABE4: .4byte gBattleTransitionPhase31_32_33TileIds
 _0814ABE8: .4byte gBattleTransitionData_085A94E0
 _0814ABEC:
 	movs r1, #0xc
@@ -10197,7 +10197,7 @@ Phase2_32_Func1:
 	b _0814ADDC
 	.align 2, 0
 _0814AD74: .4byte sFrontierSquares_FilledBg_Tileset
-_0814AD78: .4byte gBattleTransitionData_085A8028
+_0814AD78: .4byte gBattleTransitionPhase31_32_33Palette
 _0814AD7C: .4byte gBattle_BG0_X
 _0814AD80: .4byte gBattle_BG0_Y
 _0814AD84: .4byte Task_ScrollBg
@@ -10321,7 +10321,7 @@ _0814AE60:
 	bx r1
 	.align 2, 0
 _0814AE6C: .4byte gBattleTransitionData_085A9503
-_0814AE70: .4byte gBattleTransitionData_085A83D8
+_0814AE70: .4byte gBattleTransitionPhase31_32_33TileIds
 	thumb_func_end Phase2_32_Func2
 
 	thumb_func_start Phase2_32_Func3

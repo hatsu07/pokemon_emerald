@@ -1,7 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x085A6690: battle_transition.s: Phase2_Rayquaza_Func4
-	.globl gBattleTransitionData_085A6690
-gBattleTransitionData_085A6690: @ 0x085A6690
 	@ analyzed canonical ROM range 0x085A6690-0x085A768F
+.globl gBattleTransitionRayquazaScreenblockTilemap
 gBattleTransitionRayquazaScreenblockTilemap: @ 0x085A6690
 	@ ANALYSIS: SEMANTIC_NUMERIC_TILEMAP_ASSET
 	@ BG screenblock tilemap copied by Phase2_Rayquaza_Func4
@@ -262,9 +261,8 @@ gBattleTransitionRayquazaScreenblockTilemap: @ 0x085A6690
 	.byte 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0
 	.byte 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0, 0x00, 0xE0
 	@ pret/pokeemerald-jp direct xref for 0x085A7690: battle_transition.s: Phase2_29_Func1, Phase2_30_Func1
-	.globl gBattleTransitionData_085A7690
-gBattleTransitionData_085A7690: @ 0x085A7690
 	@ analyzed canonical ROM range 0x085A7690-0x085A76AF
+.globl gBattleTransitionPhase29_30Palette
 gBattleTransitionPhase29_30Palette: @ 0x085A7690
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	@ 16-color BGR555 palette loaded by Phase2_29_Func1 and Phase2_30_Func1
@@ -287,9 +285,8 @@ sFrontierLogo_Tilemap: @ 0x085A7D3C
 	.error "sFrontierLogo_Tilemap compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085A8028: battle_transition.s: Phase2_31_Func1, Phase2_32_Func1, Phase2_33_Func1
-	.globl gBattleTransitionData_085A8028
-gBattleTransitionData_085A8028: @ 0x085A8028
 	@ analyzed canonical ROM range 0x085A8028-0x085A8047
+.globl gBattleTransitionPhase31_32_33Palette
 gBattleTransitionPhase31_32_33Palette: @ 0x085A8028
 	@ ANALYSIS: SEMANTIC_NUMERIC_PALETTE_ASSET
 	@ 16-color BGR555 palette loaded by Phase2_31/32/33 setup
@@ -328,10 +325,8 @@ sFrontierSquares_Shrink2_Tileset: @ 0x085A8354
 	.error "sFrontierSquares_Shrink2_Tileset compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085A83D8: battle_transition.s: Phase2_31_Func2, Phase2_32_Func2, Phase2_33_Func2, Phase2_33_Func4
-	.globl gBattleTransitionData_085A83D8
-gBattleTransitionData_085A83D8: @ 0x085A83D8
 	.global gBattleTransitionTasksIntro
-	.set gBattleTransitionTasksIntro, gBattleTransitionData_085A83D8 + 0x20
+	.set gBattleTransitionTasksIntro, gBattleTransitionPhase31_32_33TileIds + 0x20
 	.global gBattleTransitionTasksMain
 	.set gBattleTransitionTasksMain, gBattleTransitionTasksIntro + 0xA8
 	.global gBattleTransitionTaskHandlers
@@ -361,6 +356,7 @@ gBattleTransitionData_085A83D8: @ 0x085A83D8
 	.global gBattleTransitionTrainerPicSlideSpeeds
 	.set gBattleTransitionTrainerPicSlideSpeeds, gBattleTransitionTasksIntro + 0x2F8
 	@ analyzed canonical ROM range 0x085A83D8-0x085A83F7
+.globl gBattleTransitionPhase31_32_33TileIds
 gBattleTransitionPhase31_32_33TileIds: @ 0x085A83D8
 	@ tile IDs used by the Phase2_31/32/33 animation routines
 	.2byte 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007, 0x0008, 0x0009
