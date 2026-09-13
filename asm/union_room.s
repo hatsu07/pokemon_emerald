@@ -310,7 +310,7 @@ BerryBlenderLinkBecomeLeader: @ 0x08012244
 	bx r0
 	.align 2, 0
 _08012274: .4byte Task_TryBecomeLinkLeader
-_08012278: .4byte 0x020228E4
+_08012278: .4byte sUnionRoomActivityState
 _0801227C: .4byte 0x03005B68
 _08012280: .4byte 0x03000DA0
 _08012284: .4byte gSpecialVar_Result
@@ -335,7 +335,7 @@ _0801229E:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080122A8: .4byte 0x020228E4
+_080122A8: .4byte sUnionRoomActivityState
 _080122AC: .4byte .LTask_TryBecomeLinkLeader_JumpTable
 .LTask_TryBecomeLinkLeader_JumpTable: @ jump table
 	.4byte .LTask_TryBecomeLinkLeader_Case0 @ case 0
@@ -1598,7 +1598,7 @@ ItemPrintFunc_PossibleGroupMembers: @ 0x08012D7C
 	beq _08012DB6
 	b _08012DB8
 	.align 2, 0
-_08012DA8: .4byte 0x020228E4
+_08012DA8: .4byte sUnionRoomActivityState
 _08012DAC:
 	ldrb r0, [r1, #0x1b]
 	cmp r0, #0
@@ -1672,7 +1672,7 @@ _08012DEC:
 	strh r1, [r0, #0x18]
 	b _08012E4C
 	.align 2, 0
-_08012E30: .4byte 0x020228E4
+_08012E30: .4byte sUnionRoomActivityState
 _08012E34:
 	ldr r2, [r5]
 	adds r2, r2, r6
@@ -1846,7 +1846,7 @@ _08012F58:
 	mov sl, r3
 	b _08012F98
 	.align 2, 0
-_08012F70: .4byte 0x020228E4
+_08012F70: .4byte sUnionRoomActivityState
 _08012F74: .4byte sUnionRoomPlayer_DummyRfu
 _08012F78:
 	adds r3, #1
@@ -1902,7 +1902,7 @@ BerryBlenderLinkJoinGroup: @ 0x08012FA8
 	bx r0
 	.align 2, 0
 _08012FD8: .4byte Task_TryJoinLinkGroup
-_08012FDC: .4byte 0x020228E4
+_08012FDC: .4byte sUnionRoomActivityState
 _08012FE0: .4byte 0x03005B68
 _08012FE4: .4byte 0x03000DA4
 _08012FE8: .4byte gSpecialVar_Result
@@ -1927,7 +1927,7 @@ _08013000:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_0801300C: .4byte 0x020228E4
+_0801300C: .4byte sUnionRoomActivityState
 _08013010: .4byte .LTask_TryJoinLinkGroup_JumpTable1
 .LTask_TryJoinLinkGroup_JumpTable1: @ jump table
 	.4byte _08013074 @ case 0
@@ -2740,7 +2740,7 @@ CreateTask_ListenToWireless: @ 0x08013748
 	bx r1
 	.align 2, 0
 _08013774: .4byte Task_ListenToWireless
-_08013778: .4byte 0x020228E4
+_08013778: .4byte sUnionRoomActivityState
 _0801377C: .4byte 0x03005B68
 _08013780: .4byte 0x03000DA4
 	thumb_func_end CreateTask_ListenToWireless
@@ -2761,7 +2761,7 @@ Task_ListenToWireless: @ 0x08013784
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080137A0: .4byte 0x020228E4
+_080137A0: .4byte sUnionRoomActivityState
 _080137A4: .4byte .LTask_ListenToWireless_JumpTable
 .LTask_ListenToWireless_JumpTable: @ jump table
 	.4byte .LTask_ListenToWireless_Case0 @ case 0
@@ -2967,7 +2967,7 @@ ListMenuItemPrintFunc_UnionRoomGroups: @ 0x080138FC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08013948: .4byte 0x020228E4
+_08013948: .4byte sUnionRoomActivityState
 	thumb_func_end ListMenuItemPrintFunc_UnionRoomGroups
 
 	thumb_func_start GetNewLeaderCandidate
@@ -3024,7 +3024,7 @@ _0801395C:
 	stm r1!, {r2, r4, r7}
 	b _080139E2
 	.align 2, 0
-_080139B4: .4byte 0x020228E4
+_080139B4: .4byte sUnionRoomActivityState
 _080139B8:
 	ldr r0, [r6]
 	adds r1, r0, r5
@@ -3180,7 +3180,7 @@ Task_StartUnionRoomTrade: @ 0x08013A98
 	beq _08013AE6
 	b _08013BC4
 	.align 2, 0
-_08013AD4: .4byte 0x020228F4
+_08013AD4: .4byte sUnionRoomPlayerList
 _08013AD8: .4byte 0x03005B60
 _08013ADC:
 	cmp r0, #2
@@ -4307,7 +4307,7 @@ MEvent_CreateTask_Leader: @ 0x08014508
 	bx r0
 	.align 2, 0
 _08014538: .4byte Task_SendMysteryGift
-_0801453C: .4byte 0x020228E4
+_0801453C: .4byte sUnionRoomActivityState
 _08014540: .4byte 0x03005B68
 _08014544: .4byte gSpecialVar_Result
 	thumb_func_end MEvent_CreateTask_Leader
@@ -4331,7 +4331,7 @@ _0801455C:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08014568: .4byte 0x020228E4
+_08014568: .4byte sUnionRoomActivityState
 _0801456C: .4byte .LTask_SendMysteryGift_JumpTable
 .LTask_SendMysteryGift_JumpTable: @ jump table
 	.4byte .LTask_SendMysteryGift_Case0 @ case 0
@@ -4884,7 +4884,7 @@ MEvent_CreateTask_CardOrNewsWithFriend: @ 0x08014A04
 	bx r0
 	.align 2, 0
 _08014A3C: .4byte Task_CardOrNewsWithFriend
-_08014A40: .4byte 0x020228E4
+_08014A40: .4byte sUnionRoomActivityState
 _08014A44: .4byte 0x03005B68
 _08014A48: .4byte 0x03000DA4
 _08014A4C: .4byte gSpecialVar_Result
@@ -4909,7 +4909,7 @@ _08014A64:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08014A70: .4byte 0x020228E4
+_08014A70: .4byte sUnionRoomActivityState
 _08014A74: .4byte .LTask_CardOrNewsWithFriend_JumpTable
 .LTask_CardOrNewsWithFriend_JumpTable: @ jump table
 	.4byte .LTask_CardOrNewsWithFriend_Case0 @ case 0
@@ -5299,7 +5299,7 @@ MEvent_CreateTask_CardOrNewsOverWireless: @ 0x08014DB0
 	bx r0
 	.align 2, 0
 _08014DE8: .4byte Task_CardOrNewsOverWireless
-_08014DEC: .4byte 0x020228E4
+_08014DEC: .4byte sUnionRoomActivityState
 _08014DF0: .4byte 0x03005B68
 _08014DF4: .4byte 0x03000DA4
 _08014DF8: .4byte gSpecialVar_Result
@@ -5324,7 +5324,7 @@ _08014E10:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08014E1C: .4byte 0x020228E4
+_08014E1C: .4byte sUnionRoomActivityState
 _08014E20: .4byte .LTask_CardOrNewsOverWireless_JumpTable
 .LTask_CardOrNewsOverWireless_JumpTable: @ jump table
 	.4byte .LTask_CardOrNewsOverWireless_Case0 @ case 0
@@ -5692,7 +5692,7 @@ UnionRoomSpecial: @ 0x08015114
 	bx r0
 	.align 2, 0
 _08015150: .4byte Task_RunUnionRoom
-_08015154: .4byte 0x020228E4
+_08015154: .4byte sUnionRoomActivityState
 _08015158: .4byte 0x03000DA8
 _0801515C: .4byte gSpecialVar_Result
 	thumb_func_end UnionRoomSpecial
@@ -5725,7 +5725,7 @@ _08015186:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_0801518C: .4byte 0x020228E4
+_0801518C: .4byte sUnionRoomActivityState
 _08015190: .4byte 0x02021C7C
 	thumb_func_end ScheduleFieldMessageWithFollowupState
 
@@ -5746,7 +5746,7 @@ _080151AC:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080151B0: .4byte 0x020228E4
+_080151B0: .4byte sUnionRoomActivityState
 _080151B4: .4byte 0x02021C7C
 	thumb_func_end ScheduleFieldMessageAndExit
 
@@ -5804,7 +5804,7 @@ _0801520A:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08015214: .4byte 0x020228E4
+_08015214: .4byte sUnionRoomActivityState
 _08015218: .4byte 0x03005B68
 _0801521C: .4byte .LTask_RunUnionRoom_JumpTable
 .LTask_RunUnionRoom_JumpTable: @ jump table
@@ -5945,7 +5945,7 @@ _0801537A:
 	movs r0, #3
 	bl _0801638A
 	.align 2, 0
-_080153C8: .4byte 0x020228F4
+_080153C8: .4byte sUnionRoomPlayerList
 _080153CC: .4byte gSpecialVar_Result
 .LTask_RunUnionRoom_Case3:
 	bl GetPartyMenuType
@@ -5973,7 +5973,7 @@ _080153E8:
 	beq _08015458
 	b _08015496
 	.align 2, 0
-_08015404: .4byte 0x020228F4
+_08015404: .4byte sUnionRoomPlayerList
 _08015408:
 	movs r0, #0x54
 	movs r1, #0
@@ -6044,7 +6044,7 @@ _08015496:
 	bl _0801638C
 	.align 2, 0
 _080154A0: .4byte 0x020228E0
-_080154A4: .4byte 0x020228F4
+_080154A4: .4byte sUnionRoomPlayerList
 _080154A8:
 	movs r0, #4
 	bl _0801638A
@@ -6512,7 +6512,7 @@ _080158A0: .4byte sText_WaitOrShowCardTexts
 	movs r0, #0x1d
 	bl _0801638A
 	.align 2, 0
-_080158D4: .4byte 0x020228F4
+_080158D4: .4byte sUnionRoomPlayerList
 .LTask_RunUnionRoom_Case29:
 	ldr r0, _080158F0
 	ldrb r0, [r0]
@@ -7194,7 +7194,7 @@ _08015EBA:
 	bl CreateTask_StartActivity
 	b _0801638C
 	.align 2, 0
-_08015ED4: .4byte 0x020228E4
+_08015ED4: .4byte sUnionRoomActivityState
 .LTask_RunUnionRoom_Case42:
 	bl GetHostRfuGameData
 	ldrh r1, [r0, #8]
@@ -7355,7 +7355,7 @@ _08016012:
 	b _0801638C
 	.align 2, 0
 _08016028: .4byte gPaletteFade
-_0801602C: .4byte 0x020228F4
+_0801602C: .4byte sUnionRoomPlayerList
 _08016030: .4byte 0x03005B0C
 _08016034: .4byte FieldCB_ContinueScriptUnionRoom
 _08016038: .4byte CB2_ReturnToField
@@ -7395,7 +7395,7 @@ _08016068:
 	.align 2, 0
 _08016080: .4byte sWindowTemplate_TradingBoardRequestType
 _08016084: .4byte sMenuTemplate_TradingBoardRequestType
-_08016088: .4byte 0x020228F4
+_08016088: .4byte sUnionRoomPlayerList
 _0801608C: .4byte sText_RegistrationCanceled
 _08016090:
 	ldr r0, _08016098
@@ -7403,7 +7403,7 @@ _08016090:
 	movs r0, #0x37
 	b _0801638A
 	.align 2, 0
-_08016098: .4byte 0x020228F4
+_08016098: .4byte sUnionRoomPlayerList
 .LTask_RunUnionRoom_Case55:
 	ldr r2, _080160B0
 	ldrh r0, [r2, #2]
@@ -7414,7 +7414,7 @@ _08016098: .4byte 0x020228F4
 	bl ScheduleFieldMessageAndExit
 	b _0801638C
 	.align 2, 0
-_080160B0: .4byte 0x020228F4
+_080160B0: .4byte sUnionRoomPlayerList
 _080160B4: .4byte sText_RegistrationCompleted
 .LTask_RunUnionRoom_Case44:
 	adds r0, r6, #0
@@ -7466,7 +7466,7 @@ _080160FE:
 	b _0801638A
 	.align 2, 0
 _08016118: .4byte sText_RegistrationCanceled2
-_0801611C: .4byte 0x020228F4
+_0801611C: .4byte sUnionRoomPlayerList
 .LTask_RunUnionRoom_Case45:
 	adds r0, r6, #0
 	adds r0, #0x16
@@ -7687,7 +7687,7 @@ _08016292:
 	b _0801638C
 	.align 2, 0
 _080162E8: .4byte sText_WhichMonWillYouOffer
-_080162EC: .4byte 0x020228F4
+_080162EC: .4byte sUnionRoomPlayerList
 _080162F0: .4byte 0x020228EC
 _080162F4: .4byte 0x020228F2
 _080162F8: .4byte 0x020228F0
@@ -7893,7 +7893,7 @@ InitUnionRoom: @ 0x08016448
 	.align 2, 0
 _08016480: .4byte 0x020228D8
 _08016484: .4byte Task_InitUnionRoom
-_08016488: .4byte 0x020228E4
+_08016488: .4byte sUnionRoomActivityState
 _0801648C: .4byte 0x03000DA8
 	thumb_func_end InitUnionRoom
 
@@ -7915,7 +7915,7 @@ _080164A2:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_080164AC: .4byte 0x020228E4
+_080164AC: .4byte sUnionRoomActivityState
 _080164B0: .4byte .LTask_InitUnionRoom_JumpTable
 .LTask_InitUnionRoom_JumpTable: @ jump table
 	.4byte .LTask_InitUnionRoom_Case0 @ case 0
@@ -8044,7 +8044,7 @@ _080165D8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080165E0: .4byte 0x020228E4
+_080165E0: .4byte sUnionRoomActivityState
 	thumb_func_end Task_InitUnionRoom
 
 	thumb_func_start sp182_move_string
@@ -8117,7 +8117,7 @@ _08016622:
 	movs r0, #4
 	b _080167A0
 	.align 2, 0
-_08016664: .4byte 0x020228E4
+_08016664: .4byte sUnionRoomActivityState
 _08016668: .4byte sUnionRoomPlayer_DummyRfu
 _0801666C:
 	adds r5, #0x1c
@@ -10336,7 +10336,7 @@ TradeBoardListMenuItemPrintFunc: @ 0x080176B0
 	bl TradeBoardPrintItemInfo
 	b _08017760
 	.align 2, 0
-_08017700: .4byte 0x020228E4
+_08017700: .4byte sUnionRoomActivityState
 _08017704: .4byte 0x000003FF
 _08017708: .4byte 0x03005AF0
 _0801770C:
@@ -10769,7 +10769,7 @@ _08017A20:
 	bl StringCopy
 	b _08017A70
 	.align 2, 0
-_08017A34: .4byte 0x020228F4
+_08017A34: .4byte sUnionRoomPlayerList
 _08017A38: .4byte gSpeciesNames
 _08017A3C: .4byte 0x03007630
 _08017A40: .4byte sText_OfferToTradeEgg
@@ -10937,7 +10937,7 @@ Script_ResetUnionRoomTrade: @ 0x08017B4C
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08017B58: .4byte 0x020228F4
+_08017B58: .4byte sUnionRoomPlayerList
 	thumb_func_end Script_ResetUnionRoomTrade
 
 	thumb_func_start RegisterTradeMonAndGetIsEgg
@@ -11094,5 +11094,5 @@ _08017C78:
 	bx r0
 	.align 2, 0
 _08017C80: .4byte 0x020228E0
-_08017C84: .4byte 0x020228F4
+_08017C84: .4byte sUnionRoomPlayerList
 	thumb_func_end HandleCancelActivity
