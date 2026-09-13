@@ -185,8 +185,6 @@ sSpriteTemplate_BallOpenParticle_085C630C: @ 0x085C630C
 	.4byte gDummySpriteAffineAnimTable @ +0xB8
 	.4byte SpriteCallbackDummy @ +0xBC
 	@ pret/pokeemerald-jp direct xref for 0x085C63CC: battle_anim_special.s: LaunchBallFadeMonTask, Task_FadeMon_ToBallColor, Task_FadeMon_ToNormal_Step
-	.globl gBattleAnimSpecialData_085C63CC
-gBattleAnimSpecialData_085C63CC: @ 0x085C63CC
 	@ analyzed canonical ROM range 0x085C63CC-0x085C642F
 	@ gBallOpenFadeColors followed by the start of gPokeblockSpriteTemplate.
 	@ 12 Poké Ball open-fade colors followed by 8 intentional garbage RGB555
@@ -221,7 +219,7 @@ gPokeblockSpriteTemplate: @ 0x085C63F4
 	.4byte gOamData_AffineOff_ObjNormal_16x16
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085C63FC size=0x4 source=v54_multi_pointer
 	.4byte gDummySpriteAnimTable
-	@ ANALYSIS: ZERO_BYTES size=0x4 addr=0x085C6400 parent=gBattleAnimSpecialData_085C63CC offset=0x34
+	@ ANALYSIS: ZERO_BYTES size=0x4 addr=0x085C6400 parent=gBallOpenFadeColors offset=0x34
 	@ ANALYSIS: SOURCE_RANGE addr=0x085C6400 size=0x4
 	.byte 0x00, 0x00, 0x00, 0x00
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x085C6404 size=0x4 source=v54_multi_pointer
