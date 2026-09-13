@@ -291,8 +291,8 @@ sShadow_Gfx: @ 0x08596E44
 sCursor_Gfx: @ 0x08596EDC
 	.incbin "build/graphics/roulette/cursor_rom_exact.4bpp.lz"
 	@ pret/pokeemerald-jp direct xref for 0x08596F38: roulette.s: LoadOrFreeMiscSpritePalettesAndSheets
-	.globl gRouletteData_08596F38
-gRouletteData_08596F38: @ 0x08596F38
+	.globl sRouletteSpritePalettes
+sRouletteSpritePalettes: @ 0x08596F38
 	@ analyzed canonical ROM range 0x08596F38-0x08596FCF
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x98 bytes=152
@@ -307,8 +307,8 @@ gRouletteData_08596F38: @ 0x08596F38
 	.byte 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0xB8, 0x6F, 0x59, 0x08, 0xFF, 0x7F, 0x00, 0x00
 	.byte 0x00, 0x00, 0x00, 0x00, 0xC4, 0x6F, 0x59, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x08596FD0: roulette.s: CreateWheelIconSprites
-	.globl gRouletteData_08596FD0
-gRouletteData_08596FD0: @ 0x08596FD0
+	.globl sRouletteSpriteSheetWheelIcons
+sRouletteSpriteSheetWheelIcons: @ 0x08596FD0
 	@ analyzed canonical ROM range 0x08596FD0-0x0859703B
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x6C bytes=108
@@ -320,15 +320,15 @@ gRouletteData_08596FD0: @ 0x08596FD0
 	.byte 0xEC, 0x6F, 0x59, 0x08, 0xF0, 0x6F, 0x59, 0x08, 0xF4, 0x6F, 0x59, 0x08, 0xF8, 0x6F, 0x59, 0x08
 	.byte 0xFC, 0x6F, 0x59, 0x08, 0x00, 0x70, 0x59, 0x08, 0x04, 0x70, 0x59, 0x08
 	@ pret/pokeemerald-jp direct xref for 0x0859703C: roulette.s: CreateGridSprites
-	.globl gRouletteData_0859703C
-gRouletteData_0859703C: @ 0x0859703C
+	.globl sRouletteSpriteSheetHeaders
+sRouletteSpriteSheetHeaders: @ 0x0859703C
 	@ analyzed canonical ROM range 0x0859703C-0x08597043
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
 	.byte 0xE0, 0xE0, 0xDB, 0x08, 0x00, 0x16, 0x04, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08597044: roulette.s: CreateGridSprites
-	.globl gRouletteData_08597044
-gRouletteData_08597044: @ 0x08597044
+	.globl sRouletteSpriteSheetGridIcons
+sRouletteSpriteSheetGridIcons: @ 0x08597044
 	@ analyzed canonical ROM range 0x08597044-0x085970BB
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x78 entries=60
@@ -341,183 +341,183 @@ gRouletteData_08597044: @ 0x08597044
 	.2byte 0x7070, 0x0859, 0x7074, 0x0859, 0x707C, 0x0859, 0x7080, 0x0859
 	.2byte 0x7084, 0x0859, 0x7088, 0x0859
 	@ pret/pokeemerald-jp direct xref for 0x085970BC: roulette.s: CreateGridSprites
-	.globl gRouletteData_085970BC
-gRouletteData_085970BC: @ 0x085970BC
+	.globl sRouletteSpriteTemplatesPokeHeaders
+sRouletteSpriteTemplatesPokeHeaders: @ 0x085970BC
 	@ analyzed canonical ROM range 0x085970BC-0x0859711B
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x0
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x4
-	.4byte gRouletteData_08597044 + 0x4C @ +0x8
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x4
+	.4byte sRouletteSpriteSheetGridIcons + 0x4C @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCB_GridSquare @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x18
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x1C
-	.4byte gRouletteData_08597044 + 0x50 @ +0x20
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x1C
+	.4byte sRouletteSpriteSheetGridIcons + 0x50 @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCB_GridSquare @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x30
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x34
-	.4byte gRouletteData_08597044 + 0x54 @ +0x38
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x34
+	.4byte sRouletteSpriteSheetGridIcons + 0x54 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
 	.4byte SpriteCB_GridSquare @ +0x44
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x48
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x4C
-	.4byte gRouletteData_08597044 + 0x58 @ +0x50
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x4C
+	.4byte sRouletteSpriteSheetGridIcons + 0x58 @ +0x50
 	.4byte 0 @ +0x54
 	.4byte gDummySpriteAffineAnimTable @ +0x58
 	.4byte SpriteCB_GridSquare @ +0x5C
 	@ pret/pokeemerald-jp direct xref for 0x0859711C: roulette.s: CreateGridSprites
-	.globl gRouletteData_0859711C
-gRouletteData_0859711C: @ 0x0859711C
+	.globl sRouletteSpriteTemplatesColorHeaders
+sRouletteSpriteTemplatesColorHeaders: @ 0x0859711C
 	@ analyzed canonical ROM range 0x0859711C-0x08597163
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x0
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x4
-	.4byte gRouletteData_08597044 + 0x5C @ +0x8
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x4
+	.4byte sRouletteSpriteSheetGridIcons + 0x5C @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCB_GridSquare @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x18
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x1C
-	.4byte gRouletteData_08597044 + 0x60 @ +0x20
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x1C
+	.4byte sRouletteSpriteSheetGridIcons + 0x60 @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCB_GridSquare @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080004 @ +0x30
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x34
-	.4byte gRouletteData_08597044 + 0x64 @ +0x38
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x34
+	.4byte sRouletteSpriteSheetGridIcons + 0x64 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
 	.4byte SpriteCB_GridSquare @ +0x44
 	@ pret/pokeemerald-jp direct xref for 0x08597164: roulette.s: CreateGridSprites
-	.globl gRouletteData_08597164
-gRouletteData_08597164: @ 0x08597164
+	.globl sRouletteSpriteTemplatesGridIcons
+sRouletteSpriteTemplatesGridIcons: @ 0x08597164
 	@ analyzed canonical ROM range 0x08597164-0x085971C3
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080005 @ +0x0
-	.4byte gRouletteData_08596F38 + 0x70 @ +0x4
-	.4byte gRouletteData_08597044 + 0x68 @ +0x8
+	.4byte sRouletteSpritePalettes + 0x70 @ +0x4
+	.4byte sRouletteSpriteSheetGridIcons + 0x68 @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCB_GridSquare @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080005 @ +0x18
-	.4byte gRouletteData_08596F38 + 0x70 @ +0x1C
-	.4byte gRouletteData_08597044 + 0x6C @ +0x20
+	.4byte sRouletteSpritePalettes + 0x70 @ +0x1C
+	.4byte sRouletteSpriteSheetGridIcons + 0x6C @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCB_GridSquare @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080005 @ +0x30
-	.4byte gRouletteData_08596F38 + 0x70 @ +0x34
-	.4byte gRouletteData_08597044 + 0x70 @ +0x38
+	.4byte sRouletteSpritePalettes + 0x70 @ +0x34
+	.4byte sRouletteSpriteSheetGridIcons + 0x70 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
 	.4byte SpriteCB_GridSquare @ +0x44
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00080005 @ +0x48
-	.4byte gRouletteData_08596F38 + 0x70 @ +0x4C
-	.4byte gRouletteData_08597044 + 0x74 @ +0x50
+	.4byte sRouletteSpritePalettes + 0x70 @ +0x4C
+	.4byte sRouletteSpriteSheetGridIcons + 0x74 @ +0x50
 	.4byte 0 @ +0x54
 	.4byte gDummySpriteAffineAnimTable @ +0x58
 	.4byte SpriteCB_GridSquare @ +0x5C
 	@ pret/pokeemerald-jp direct xref for 0x085971C4: roulette.s: CreateWheelIconSprites
-	.globl gRouletteData_085971C4
-gRouletteData_085971C4: @ 0x085971C4
+	.globl sRouletteSpriteTemplatesWheelIcons
+sRouletteSpriteTemplatesWheelIcons: @ 0x085971C4
 	@ analyzed canonical ROM range 0x085971C4-0x08597303
 	@ pointer/nullable table
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00090000 @ +0x0
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x4
-	.4byte gRouletteData_08596FD0 + 0x3C @ +0x8
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x4
+	.4byte sRouletteSpriteSheetWheelIcons + 0x3C @ +0x8
 	.4byte 0 @ +0xC
 	.4byte gDummySpriteAffineAnimTable @ +0x10
 	.4byte SpriteCB_WheelIcon @ +0x14
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000A0000 @ +0x18
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x1C
-	.4byte gRouletteData_08596FD0 + 0x40 @ +0x20
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x1C
+	.4byte sRouletteSpriteSheetWheelIcons + 0x40 @ +0x20
 	.4byte 0 @ +0x24
 	.4byte gDummySpriteAffineAnimTable @ +0x28
 	.4byte SpriteCB_WheelIcon @ +0x2C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000B0000 @ +0x30
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x34
-	.4byte gRouletteData_08596FD0 + 0x44 @ +0x38
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x34
+	.4byte sRouletteSpriteSheetWheelIcons + 0x44 @ +0x38
 	.4byte 0 @ +0x3C
 	.4byte gDummySpriteAffineAnimTable @ +0x40
 	.4byte SpriteCB_WheelIcon @ +0x44
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000C0000 @ +0x48
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x4C
-	.4byte gRouletteData_08596FD0 + 0x48 @ +0x50
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x4C
+	.4byte sRouletteSpriteSheetWheelIcons + 0x48 @ +0x50
 	.4byte 0 @ +0x54
 	.4byte gDummySpriteAffineAnimTable @ +0x58
 	.4byte SpriteCB_WheelIcon @ +0x5C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00090000 @ +0x60
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x64
-	.4byte gRouletteData_08596FD0 + 0x4C @ +0x68
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x64
+	.4byte sRouletteSpriteSheetWheelIcons + 0x4C @ +0x68
 	.4byte 0 @ +0x6C
 	.4byte gDummySpriteAffineAnimTable @ +0x70
 	.4byte SpriteCB_WheelIcon @ +0x74
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000A0000 @ +0x78
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x7C
-	.4byte gRouletteData_08596FD0 + 0x50 @ +0x80
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x7C
+	.4byte sRouletteSpriteSheetWheelIcons + 0x50 @ +0x80
 	.4byte 0 @ +0x84
 	.4byte gDummySpriteAffineAnimTable @ +0x88
 	.4byte SpriteCB_WheelIcon @ +0x8C
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000B0000 @ +0x90
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x94
-	.4byte gRouletteData_08596FD0 + 0x54 @ +0x98
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x94
+	.4byte sRouletteSpriteSheetWheelIcons + 0x54 @ +0x98
 	.4byte 0 @ +0x9C
 	.4byte gDummySpriteAffineAnimTable @ +0xA0
 	.4byte SpriteCB_WheelIcon @ +0xA4
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000C0000 @ +0xA8
-	.4byte gRouletteData_08596F38 + 0x78 @ +0xAC
-	.4byte gRouletteData_08596FD0 + 0x58 @ +0xB0
+	.4byte sRouletteSpritePalettes + 0x78 @ +0xAC
+	.4byte sRouletteSpriteSheetWheelIcons + 0x58 @ +0xB0
 	.4byte 0 @ +0xB4
 	.4byte gDummySpriteAffineAnimTable @ +0xB8
 	.4byte SpriteCB_WheelIcon @ +0xBC
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x00090000 @ +0xC0
-	.4byte gRouletteData_08596F38 + 0x78 @ +0xC4
-	.4byte gRouletteData_08596FD0 + 0x5C @ +0xC8
+	.4byte sRouletteSpritePalettes + 0x78 @ +0xC4
+	.4byte sRouletteSpriteSheetWheelIcons + 0x5C @ +0xC8
 	.4byte 0 @ +0xCC
 	.4byte gDummySpriteAffineAnimTable @ +0xD0
 	.4byte SpriteCB_WheelIcon @ +0xD4
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000A0000 @ +0xD8
-	.4byte gRouletteData_08596F38 + 0x78 @ +0xDC
-	.4byte gRouletteData_08596FD0 + 0x60 @ +0xE0
+	.4byte sRouletteSpritePalettes + 0x78 @ +0xDC
+	.4byte sRouletteSpriteSheetWheelIcons + 0x60 @ +0xE0
 	.4byte 0 @ +0xE4
 	.4byte gDummySpriteAffineAnimTable @ +0xE8
 	.4byte SpriteCB_WheelIcon @ +0xEC
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000B0000 @ +0xF0
-	.4byte gRouletteData_08596F38 + 0x78 @ +0xF4
-	.4byte gRouletteData_08596FD0 + 0x64 @ +0xF8
+	.4byte sRouletteSpritePalettes + 0x78 @ +0xF4
+	.4byte sRouletteSpriteSheetWheelIcons + 0x64 @ +0xF8
 	.4byte 0 @ +0xFC
 	.4byte gDummySpriteAffineAnimTable @ +0x100
 	.4byte SpriteCB_WheelIcon @ +0x104
 	@ ANALYSIS: U32_TABLE size=0x10 entries=4
 	.4byte 0x000C0000 @ +0x108
-	.4byte gRouletteData_08596F38 + 0x78 @ +0x10C
-	.4byte gRouletteData_08596FD0 + 0x68 @ +0x110
+	.4byte sRouletteSpritePalettes + 0x78 @ +0x10C
+	.4byte sRouletteSpriteSheetWheelIcons + 0x68 @ +0x110
 	.4byte 0 @ +0x114
 	.4byte gDummySpriteAffineAnimTable @ +0x118
 	.4byte SpriteCB_WheelIcon @ +0x11C
@@ -632,7 +632,7 @@ gRouletteData_085973F8: @ 0x085973F8
 	@ analyzed canonical ROM range 0x085973F8-0x08597417
 	@ pointer/nullable table
 	.4byte 0x0005000B @ +0x0
-	.4byte gRouletteData_08596F38 + 0x68 @ +0x4
+	.4byte sRouletteSpritePalettes + 0x68 @ +0x4
 	.4byte gDummySpriteAnimTable @ +0x8
 	@ ANALYSIS: ZERO_PADDING size=0x4
 	.space 0x4, 0

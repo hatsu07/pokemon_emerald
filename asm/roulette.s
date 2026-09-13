@@ -5169,7 +5169,7 @@ LoadOrFreeMiscSpritePalettesAndSheets:
 	bl LoadCompressedSpriteSheet
 	b _08142D26
 	.align 2, 0
-_08142D00: .4byte gRouletteData_08596F38
+_08142D00: .4byte sRouletteSpritePalettes
 _08142D04: .4byte gRouletteData_08597418
 _08142D08: .4byte gRouletteData_0859752C
 _08142D0C: .4byte gRouletteData_085975F4
@@ -5411,14 +5411,14 @@ _08142E98:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08142EE8: .4byte gRouletteData_0859703C
+_08142EE8: .4byte sRouletteSpriteSheetHeaders
 _08142EEC: .4byte gDecompressionBuffer
-_08142EF0: .4byte gRouletteData_08597044
+_08142EF0: .4byte sRouletteSpriteSheetGridIcons
 _08142EF4: .4byte gSprites
-_08142EF8: .4byte gRouletteData_08597164
+_08142EF8: .4byte sRouletteSpriteTemplatesGridIcons
 _08142EFC: .4byte sRoulette
-_08142F00: .4byte gRouletteData_085970BC
-_08142F04: .4byte gRouletteData_0859711C
+_08142F00: .4byte sRouletteSpriteTemplatesPokeHeaders
+_08142F04: .4byte sRouletteSpriteTemplatesColorHeaders
 	thumb_func_end CreateGridSprites
 
 	thumb_func_start DestroyGridSprites
@@ -5975,10 +5975,10 @@ _081432E2:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08143338: .4byte gRouletteData_08596FD0
+_08143338: .4byte sRouletteSpriteSheetWheelIcons
 _0814333C: .4byte gDecompressionBuffer
 _08143340: .4byte gSprites
-_08143344: .4byte gRouletteData_085971C4
+_08143344: .4byte sRouletteSpriteTemplatesWheelIcons
 _08143348: .4byte sRoulette
 	thumb_func_end CreateWheelIconSprites
 
