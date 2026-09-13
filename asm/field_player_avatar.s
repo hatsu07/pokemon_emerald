@@ -5539,7 +5539,7 @@ _0808CC6E:
 	strh r0, [r5, #0x10]
 	b _0808CCA2
 	.align 2, 0
-_0808CC88: .4byte gFieldPlayerAvatarData_0846FA13
+_0808CC88: .4byte sPlayerAvatarTransitionDirections
 _0808CC8C:
 	adds r1, r5, #2
 	adds r0, r4, #0
@@ -5641,7 +5641,7 @@ _0808CD18:
 	ldrb r0, [r0]
 	b _0808CD5A
 	.align 2, 0
-_0808CD50: .4byte gFieldPlayerAvatarData_0846FA13
+_0808CD50: .4byte sPlayerAvatarTransitionDirections
 _0808CD54:
 	ldrb r0, [r5, #0x18]
 	lsls r0, r0, #0x1c

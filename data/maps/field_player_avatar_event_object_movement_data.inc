@@ -1,6 +1,5 @@
 	@ pret/pokeemerald-jp direct xref for 0x0846FA13: field_player_avatar.s: Task_DoPlayerSpinEntrance, AdvancePlayerSpinHeldMovement
-	.globl gFieldPlayerAvatarData_0846FA13
-gFieldPlayerAvatarData_0846FA13: @ 0x0846FA13
+	.globl sPlayerAvatarTransitionDirections
 	@ analyzed canonical ROM range 0x0846FA13-0x0846FA17
 sPlayerAvatarTransitionDirections: @ 0x0846FA13
 	.byte 0x01, 0x03, 0x04, 0x02, 0x01
