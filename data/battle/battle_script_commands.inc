@@ -283,6 +283,7 @@ sCriticalHitChance:
 	@ pret/pokeemerald-jp direct xref for 0x082ECAB8: battle_script_commands.s: SetMoveEffect, atk18_clearstatusfromeffect
 	.globl gBattleScriptCommandsData_082ECAB8
 gBattleScriptCommandsData_082ECAB8: @ 0x082ECAB8
+.globl sStatusFlagsForMoveEffects
 sStatusFlagsForMoveEffects:
 	.4byte MOVE_POINTS_COMBO @ move effect 0
 	.4byte MOVE_POINTS_DMG @ move effect 1

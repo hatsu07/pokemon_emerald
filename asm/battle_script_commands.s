@@ -5180,7 +5180,7 @@ _08048558:
 	b _08048A34
 	.align 2, 0
 _08048568: .4byte gBattleCommunication
-_0804856C: .4byte gBattleScriptCommandsData_082ECAB8
+_0804856C: .4byte sStatusFlagsForMoveEffects
 _08048570:
 	cmp r0, #0x40
 	bne _08048576
@@ -5845,7 +5845,7 @@ _08048A3C:
 	.align 2, 0
 _08048A78: .4byte gMoveResultFlags
 _08048A7C: .4byte gBattlescriptCurrInstr
-_08048A80: .4byte gBattleScriptCommandsData_082ECAB8
+_08048A80: .4byte sStatusFlagsForMoveEffects
 _08048A84: .4byte gBattleCommunication
 _08048A88: .4byte gBattleMons
 _08048A8C: .4byte gEffectBattler
@@ -5988,7 +5988,7 @@ _08048BB0:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08048BBC: .4byte gBattleScriptCommandsData_082ECAB8
+_08048BBC: .4byte sStatusFlagsForMoveEffects
 _08048BC0: .4byte gBattleCommunication
 _08048BC4: .4byte .LSetMoveEffect_JumpTable
 .LSetMoveEffect_JumpTable: @ jump table
@@ -6160,7 +6160,7 @@ _08048D6A:
 	bl _080495D4
 	.align 2, 0
 _08048D90: .4byte gCurrentTurnActionNumber
-_08048D94: .4byte gBattleScriptCommandsData_082ECAB8
+_08048D94: .4byte sStatusFlagsForMoveEffects
 _08048D98: .4byte gBattleCommunication
 .LSetMoveEffect_Case3:
 	mov r3, sb
@@ -7360,7 +7360,7 @@ _0804975E:
 	bx r0
 	.align 2, 0
 _08049788: .4byte gBattleMons
-_0804978C: .4byte gBattleScriptCommandsData_082ECAB8
+_0804978C: .4byte sStatusFlagsForMoveEffects
 _08049790: .4byte gBattleCommunication
 _08049794: .4byte gBattlescriptCurrInstr
 _08049798: .4byte gBattleScripting
