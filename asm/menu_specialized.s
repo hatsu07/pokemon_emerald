@@ -3540,8 +3540,8 @@ _081D2D6A:
 	bx r0
 	.align 2, 0
 _081D2DA8: .4byte sLvlUpStatStrings
-_081D2DAC: .4byte gMenuSpecializedData_085FA9C7
-_081D2DB0: .4byte gMenuSpecializedData_085FA9C4
+_081D2DAC: .4byte gText_Dash
+_081D2DB0: .4byte gText_Plus
 	thumb_func_end DrawLevelUpWindowPg1
 
 	thumb_func_start DrawLevelUpWindowPg2
