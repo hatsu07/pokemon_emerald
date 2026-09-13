@@ -275,6 +275,8 @@ gContestCategoryNameTable: @ 0x08560CAC
 	.globl gContestData_08560CF4
 gContestData_08560CF4: @ 0x08560CF4
 	@ confirmed contiguous ROM pointer table: 32 entries from this address
+	.globl sRoundResultTexts
+sRoundResultTexts: @ 0x08560CF4
 sPointerTable_08560CF4:
 	@ analyzed canonical ROM range 0x08560CF4-0x08560D73
 	@ pointer/nullable table

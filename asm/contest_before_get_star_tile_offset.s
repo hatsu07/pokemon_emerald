@@ -5480,7 +5480,7 @@ _080D9C24: .4byte gContestPlayerMonIndex
 _080D9C28: .4byte gStringVar1
 _080D9C2C: .4byte gContestMons + 0x2
 _080D9C30: .4byte gStringVar4
-_080D9C34: .4byte gContestData_08560CF4
+_080D9C34: .4byte sRoundResultTexts
 _080D9C38:
 	bl Contest_RunTextPrinters
 	cmp r0, #0
