@@ -855,7 +855,7 @@ _081304E4:
 	ldr r0, _081304F8
 	b _08130538
 	.align 2, 0
-_081304F4: .4byte gContestPaintingData_085888AC
+_081304F4: .4byte sPictureFrameTiles_Cool
 _081304F8: .4byte gContestPaintingData_0858D784
 _081304FC:
 	ldr r0, _0813050C
@@ -865,7 +865,7 @@ _081304FC:
 	ldr r0, _08130510
 	b _08130538
 	.align 2, 0
-_0813050C: .4byte gContestPaintingData_08589930
+_0813050C: .4byte sPictureFrameTiles_Beauty
 _08130510: .4byte gContestPaintingData_0858DC90
 _08130514:
 	ldr r0, _08130524
@@ -875,7 +875,7 @@ _08130514:
 	ldr r0, _08130528
 	b _08130538
 	.align 2, 0
-_08130524: .4byte gContestPaintingData_0858A560
+_08130524: .4byte sPictureFrameTiles_Cute
 _08130528: .4byte gContestPaintingData_0858E19C
 _0813052C:
 	ldr r0, _08130544
@@ -889,7 +889,7 @@ _08130538:
 	bl RLUnCompWram
 	b _08130564
 	.align 2, 0
-_08130544: .4byte gContestPaintingData_0858B098
+_08130544: .4byte sPictureFrameTiles_Smart
 _08130548: .4byte sPictureFrameTilemap_Smart
 _0813054C: .4byte sTaskWork24
 _08130550:
@@ -970,7 +970,7 @@ _081305C8:
 	bls _081305C8
 	b _081306CE
 	.align 2, 0
-_081305E0: .4byte gContestPaintingData_0858C050
+_081305E0: .4byte sPictureFrameTiles_Tough
 _081305E4: .4byte sPictureFrameTilemap_Tough
 _081305E8: .4byte sTaskWork24
 _081305EC: .4byte VRAM + 0x6000
@@ -987,7 +987,7 @@ _081305FC:
 	ldr r0, _08130614
 	b _081306A8
 	.align 2, 0
-_08130610: .4byte gContestPaintingData_0858D180
+_08130610: .4byte sPictureFrameTiles_HallLobby
 _08130614: .4byte sPictureFrameTilemap_HallLobby
 _08130618:
 	ldr r0, _08130638
@@ -1021,7 +1021,7 @@ _08130654:
 	ldr r0, _08130668
 	b _081306A8
 	.align 2, 0
-_08130664: .4byte gContestPaintingData_085888AC
+_08130664: .4byte sPictureFrameTiles_Cool
 _08130668: .4byte gContestPaintingData_0858D784
 _0813066C:
 	ldr r0, _0813067C
@@ -1031,7 +1031,7 @@ _0813066C:
 	ldr r0, _08130680
 	b _081306A8
 	.align 2, 0
-_0813067C: .4byte gContestPaintingData_08589930
+_0813067C: .4byte sPictureFrameTiles_Beauty
 _08130680: .4byte gContestPaintingData_0858DC90
 _08130684:
 	ldr r0, _08130694
@@ -1041,7 +1041,7 @@ _08130684:
 	ldr r0, _08130698
 	b _081306A8
 	.align 2, 0
-_08130694: .4byte gContestPaintingData_0858A560
+_08130694: .4byte sPictureFrameTiles_Cute
 _08130698: .4byte gContestPaintingData_0858E19C
 _0813069C:
 	ldr r0, _081306B0
@@ -1054,7 +1054,7 @@ _081306A8:
 	bl RLUnCompVram
 	b _081306CE
 	.align 2, 0
-_081306B0: .4byte gContestPaintingData_0858B098
+_081306B0: .4byte sPictureFrameTiles_Smart
 _081306B4: .4byte sPictureFrameTilemap_Smart
 _081306B8: .4byte VRAM + 0x6000
 _081306BC:
@@ -1070,7 +1070,7 @@ _081306CE:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081306D4: .4byte gContestPaintingData_0858C050
+_081306D4: .4byte sPictureFrameTiles_Tough
 _081306D8: .4byte sPictureFrameTilemap_Tough
 _081306DC: .4byte VRAM + 0x6000
 	thumb_func_end LoadContestPaintingFrame

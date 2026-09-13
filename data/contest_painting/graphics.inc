@@ -37,56 +37,44 @@ sPictureFramePalettes: @ 0x085886AC
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	.2byte 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085888AC: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_085888AC
-gContestPaintingData_085888AC: @ 0x085888AC
+	.globl sPictureFrameTiles_Cool
+sPictureFrameTiles_Cool: @ 0x085888AC
 	@ confirmed GBA RLE stream: compressed=0x1083, decompressed=0x1600
-sRleBlock_085888AC:
-	@ analyzed canonical ROM range 0x085888AC-0x0858992F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ Contest picture-frame cool; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/cool.4bpp.rl"
 	@ pret/pokeemerald-jp direct xref for 0x08589930: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_08589930
-gContestPaintingData_08589930: @ 0x08589930
+	.globl sPictureFrameTiles_Beauty
+sPictureFrameTiles_Beauty: @ 0x08589930
 	@ confirmed GBA RLE stream: compressed=0xC30, decompressed=0x1600
-sRleBlock_08589930:
-	@ analyzed canonical ROM range 0x08589930-0x0858A55F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ Contest picture-frame beauty; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/beauty.4bpp.rl"
 	@ pret/pokeemerald-jp direct xref for 0x0858A560: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_0858A560
-gContestPaintingData_0858A560: @ 0x0858A560
+	.globl sPictureFrameTiles_Cute
+sPictureFrameTiles_Cute: @ 0x0858A560
 	@ confirmed GBA RLE stream: compressed=0xB36, decompressed=0x1600
-sRleBlock_0858A560:
-	@ analyzed canonical ROM range 0x0858A560-0x0858B097
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ Contest picture-frame cute; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/cute.4bpp.rl"
 	@ pret/pokeemerald-jp direct xref for 0x0858B098: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_0858B098
-gContestPaintingData_0858B098: @ 0x0858B098
+	.globl sPictureFrameTiles_Smart
+sPictureFrameTiles_Smart: @ 0x0858B098
 	@ confirmed GBA RLE stream: compressed=0xFB7, decompressed=0x1600
-sRleBlock_0858B098:
-	@ analyzed canonical ROM range 0x0858B098-0x0858C04F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ Contest picture-frame smart; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/smart.4bpp.rl"
 	@ pret/pokeemerald-jp direct xref for 0x0858C050: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_0858C050
-gContestPaintingData_0858C050: @ 0x0858C050
+	.globl sPictureFrameTiles_Tough
+sPictureFrameTiles_Tough: @ 0x0858C050
 	@ confirmed GBA RLE stream: compressed=0x112D, decompressed=0x1600
-sRleBlock_0858C050:
-	@ analyzed canonical ROM range 0x0858C050-0x0858D17F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ Contest picture-frame tough; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/tough.4bpp.rl"
 	@ pret/pokeemerald-jp direct xref for 0x0858D180: contest_painting.s: LoadContestPaintingFrame
-	.globl gContestPaintingData_0858D180
-gContestPaintingData_0858D180: @ 0x0858D180
+	.globl sPictureFrameTiles_HallLobby
+sPictureFrameTiles_HallLobby: @ 0x0858D180
 	@ confirmed GBA RLE stream: compressed=0x603, decompressed=0xAC0
-sRleBlock_0858D180:
-	@ analyzed canonical ROM range 0x0858D180-0x0858D783
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ Contest picture-frame lobby; exact GBA RLE rebuilt from editable asset.
 	.incbin "build/graphics/picture_frame/lobby.4bpp.rl"
