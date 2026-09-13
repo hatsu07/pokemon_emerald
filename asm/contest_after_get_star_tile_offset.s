@@ -4789,7 +4789,7 @@ _080DD140: .4byte gContestResources
 _080DD144: .4byte gSprites
 _080DD148: .4byte OBJ_VRAM0
 _080DD14C: .4byte REG_BG0CNT
-_080DD150: .4byte gContestData_08D8EBD8
+_080DD150: .4byte gContestApplauseMeterGfx
 	thumb_func_end UpdateApplauseMeter
 
 	thumb_func_start Contest_GetMoveExcitement
@@ -5738,14 +5738,14 @@ GetTurnOrderNumberGfx:
 	b _080DD886
 	.align 2, 0
 _080DD87C: .4byte gContestResources
-_080DD880: .4byte gContestData_08D8E97C
+_080DD880: .4byte gContestNextTurnNumbersGfx
 _080DD884:
 	ldr r0, _080DD88C
 _080DD886:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080DD88C: .4byte gContestData_08D8E9FC
+_080DD88C: .4byte gContestNextTurnRandomGfx
 	thumb_func_end GetTurnOrderNumberGfx
 
 	thumb_func_start DrawUnnervedSymbols

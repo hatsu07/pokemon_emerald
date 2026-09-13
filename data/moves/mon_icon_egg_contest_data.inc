@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x08D8E97C: contest.s: GetTurnOrderNumberGfx
-	.globl gContestData_08D8E97C
-gContestData_08D8E97C: @ 0x08D8E97C
+	.globl gContestNextTurnNumbersGfx
+gContestNextTurnNumbersGfx: @ 0x08D8E97C
 	@ analyzed canonical ROM range 0x08D8E97C-0x08D8E9FB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x80 bytes=128
@@ -13,8 +13,8 @@ gContestData_08D8E97C: @ 0x08D8E97C
 	.byte 0x77, 0x77, 0x77, 0x77, 0x88, 0xF8, 0xFF, 0x88, 0x88, 0xFF, 0xFF, 0x88, 0xF8, 0x8F, 0xFF, 0x88
 	.byte 0xFF, 0x88, 0xFF, 0x88, 0xFF, 0xFF, 0xFF, 0x8F, 0x88, 0x88, 0xFF, 0x88, 0x99, 0x99, 0x99, 0x99
 	@ pret/pokeemerald-jp direct xref for 0x08D8E9FC: contest.s: GetTurnOrderNumberGfx
-	.globl gContestData_08D8E9FC
-gContestData_08D8E9FC: @ 0x08D8E9FC
+	.globl gContestNextTurnRandomGfx
+gContestNextTurnRandomGfx: @ 0x08D8E9FC
 	@ analyzed canonical ROM range 0x08D8E9FC-0x08D8EBD7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 6 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
@@ -45,8 +45,8 @@ gLz77Asset_08D8EAAC: @ 0x08D8EAAC
 	.incbin "build/assets/lz77_raw/08D8EAAC.bin.lz"
 	.byte 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08D8EBD8: contest.s: UpdateApplauseMeter
-	.globl gContestData_08D8EBD8
-gContestData_08D8EBD8: @ 0x08D8EBD8
+	.globl gContestApplauseMeterGfx
+gContestApplauseMeterGfx: @ 0x08D8EBD8
 	@ analyzed canonical ROM range 0x08D8EBD8-0x08D8FB4F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: 14 exact LZ77 assets extracted from this former raw block; non-LZ residual bytes remain literal
