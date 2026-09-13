@@ -808,7 +808,7 @@ BerryBlender_CreateBerrySprite:
 	bx r0
 	.align 2, 0
 _0807F844: .4byte gSprites
-_0807F848: .4byte gBerryBlenderData_0830FB68
+_0807F848: .4byte sBerryBlenderBerrySpriteData
 	thumb_func_end BerryBlender_CreateBerrySprite
 
 	thumb_func_start Blender_CopyBerryData
@@ -1904,9 +1904,9 @@ _0808013C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08080148: .4byte gBerryBlenderData_0830FB90
+_08080148: .4byte sBerryBlenderOpponentBerrySets
 _0808014C: .4byte gSpecialVar_0x8004
-_08080150: .4byte gBerryBlenderData_0830FBAE
+_08080150: .4byte sBerryBlenderBerryMasterBerries
 	thumb_func_end Blender_SetOpponentsBerryData
 
 	thumb_func_start SetPlayerIdMaps
@@ -3467,7 +3467,7 @@ _08080DC0:
 	.align 2, 0
 _08080DF0: .4byte sBerryBlender
 _08080DF4: .4byte 0x000005DB
-_08080DF8: .4byte gBerryBlenderData_0830FBB3
+_08080DF8: .4byte sBerryBlenderNumPlayersToSpeedDivisor
 _08080DFC:
 	ldr r1, _08080E54
 	adds r0, r4, #0
@@ -3509,7 +3509,7 @@ _08080DFC:
 	bl ShakeBgCoordForHit
 	b _08080EBC
 	.align 2, 0
-_08080E54: .4byte gBerryBlenderData_0830FBB3
+_08080E54: .4byte sBerryBlenderNumPlayersToSpeedDivisor
 _08080E58:
 	ldr r0, _08080E84
 	ldr r2, [r0]
@@ -3535,7 +3535,7 @@ _08080E58:
 	.align 2, 0
 _08080E84: .4byte sBerryBlender
 _08080E88: .4byte 0x000005DB
-_08080E8C: .4byte gBerryBlenderData_0830FBB3
+_08080E8C: .4byte sBerryBlenderNumPlayersToSpeedDivisor
 _08080E90:
 	ldr r0, _08080EC4
 	ldr r0, [r0]
@@ -3565,7 +3565,7 @@ _08080EBC:
 	bx r0
 	.align 2, 0
 _08080EC4: .4byte sBerryBlender
-_08080EC8: .4byte gBerryBlenderData_0830FBB3
+_08080EC8: .4byte sBerryBlenderNumPlayersToSpeedDivisor
 	thumb_func_end UpdateSpeedFromHit
 
 	thumb_func_start CheckRecvCmdMatches
@@ -4760,7 +4760,7 @@ _080817A4: .4byte sDebug_PokeblockFactorFlavors
 _080817A8: .4byte 0x0000014D
 _080817AC: .4byte sDebug_PokeblockFactorRPM
 _080817B0: .4byte sDebug_PokeblockFactorFlavorsAfterRPM
-_080817B4: .4byte gBerryBlenderData_0830FBB8
+_080817B4: .4byte sBerryBlenderBlackPokeblockFlavorFlags
 _080817B8:
 	strh r2, [r1]
 _080817BA:

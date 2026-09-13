@@ -549,8 +549,8 @@ sBerryBlenderStartSpriteTemplate: @ 0x0830FB50
 	@ analyzed canonical ROM range 0x0830FB50-0x0830FB67
 	rodata_sprite_template 0x303A, 0xB5D2, 0x0830FB34, 0x0830FB44, 0, gDummySpriteAffineAnimTable, SpriteCB_Start
 	@ pret/pokeemerald-jp direct xref for 0x0830FB68: berry_blender.s: BerryBlender_CreateBerrySprite
-	.globl gBerryBlenderData_0830FB68
-gBerryBlenderData_0830FB68: @ 0x0830FB68
+	.globl sBerryBlenderBerrySpriteData
+sBerryBlenderBerrySpriteData: @ 0x0830FB68
 	@ analyzed canonical ROM range 0x0830FB68-0x0830FB8F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -558,30 +558,30 @@ gBerryBlenderData_0830FB68: @ 0x0830FB68
 	.2byte 0xFFFE, 0x0001, 0xFFF6, 0x008C, 0x000A, 0x0002, 0xFFFF, 0x00FA
 	.2byte 0x008C, 0x000A, 0xFFFE, 0xFFFF
 	@ pret/pokeemerald-jp direct xref for 0x0830FB90: berry_blender.s: Blender_SetOpponentsBerryData
-	.globl gBerryBlenderData_0830FB90
-gBerryBlenderData_0830FB90: @ 0x0830FB90
+	.globl sBerryBlenderOpponentBerrySets
+sBerryBlenderOpponentBerrySets: @ 0x0830FB90
 	@ analyzed canonical ROM range 0x0830FB90-0x0830FBAD
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x1E entries=15
 	.2byte 0x0304, 0x0002, 0x0304, 0x0001, 0x0204, 0x0001, 0x0203, 0x0001
 	.2byte 0x0302, 0x0301, 0x0204, 0x0004, 0x0003, 0x0401, 0x0201
 	@ pret/pokeemerald-jp direct xref for 0x0830FBAE: berry_blender.s: Blender_SetOpponentsBerryData
-	.globl gBerryBlenderData_0830FBAE
-gBerryBlenderData_0830FBAE: @ 0x0830FBAE
+	.globl sBerryBlenderBerryMasterBerries
+sBerryBlenderBerryMasterBerries: @ 0x0830FBAE
 	@ analyzed canonical ROM range 0x0830FBAE-0x0830FBB2
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x1E, 0x1F, 0x20, 0x21, 0x22
 	@ pret/pokeemerald-jp direct xref for 0x0830FBB3: berry_blender.s: UpdateSpeedFromHit
-	.globl gBerryBlenderData_0830FBB3
-gBerryBlenderData_0830FBB3: @ 0x0830FBB3
+	.globl sBerryBlenderNumPlayersToSpeedDivisor
+sBerryBlenderNumPlayersToSpeedDivisor: @ 0x0830FBB3
 	@ analyzed canonical ROM range 0x0830FBB3-0x0830FBB7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x5 bytes=5
 	.byte 0x01, 0x01, 0x02, 0x03, 0x04
 	@ pret/pokeemerald-jp direct xref for 0x0830FBB8: berry_blender.s: Blender_CalculatePokeblock
-	.globl gBerryBlenderData_0830FBB8
-gBerryBlenderData_0830FBB8: @ 0x0830FBB8
+	.globl sBerryBlenderBlackPokeblockFlavorFlags
+sBerryBlenderBlackPokeblockFlavorFlags: @ 0x0830FBB8
 	@ analyzed canonical ROM range 0x0830FBB8-0x0830FBC7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
