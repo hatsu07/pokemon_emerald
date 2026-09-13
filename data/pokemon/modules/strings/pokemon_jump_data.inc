@@ -10,16 +10,16 @@ gText_AwesomeWonF701F700: @ 0x085CCE36
 	.space 0x1c - (. - gText_AwesomeWonF701F700)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085CCE52: pokemon_jump.s: PrintPrizeFilledBagMessage
-	.globl gPokemonJumpData_085CCE52
-gPokemonJumpData_085CCE52: @ 0x085CCE52
+	.globl gText_FilledStorageSpace2
+gText_FilledStorageSpace2: @ 0x085CCE52
 	@ analyzed canonical ROM range 0x085CCE52-0x085CCE64
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x13 bytes=19
 	.byte 0xF7, 0x00, 0x37, 0x00, 0x02, 0x50, 0x4B, 0x02, 0x16, 0xFE, 0x15, 0x50, 0x13, 0x0C, 0x1F, 0x50
 	.byte 0x10, 0xAB, 0xFF
 	@ pret/pokeemerald-jp direct xref for 0x085CCE65: pokemon_jump.s: PrintNoRoomForPrizeMessage
-	.globl gPokemonJumpData_085CCE65
-gPokemonJumpData_085CCE65: @ 0x085CCE65
+	.globl gText_CantHoldMore
+gText_CantHoldMore: @ 0x085CCE65
 	@ analyzed canonical ROM range 0x085CCE65-0x085CCE70
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0xC bytes=12

@@ -6336,7 +6336,7 @@ PrintPrizeFilledBagMessage:
 	bx r0
 	.align 2, 0
 _0802D5E4: .4byte sPokemonJumpGfx
-_0802D5E8: .4byte gPokemonJumpData_085CCE52
+_0802D5E8: .4byte gText_FilledStorageSpace2
 	thumb_func_end PrintPrizeFilledBagMessage
 
 	thumb_func_start PrintNoRoomForPrizeMessage
@@ -6391,7 +6391,7 @@ PrintNoRoomForPrizeMessage:
 	bx r0
 	.align 2, 0
 _0802D65C: .4byte sPokemonJumpGfx
-_0802D660: .4byte gPokemonJumpData_085CCE65
+_0802D660: .4byte gText_CantHoldMore
 	thumb_func_end PrintNoRoomForPrizeMessage
 
 	thumb_func_start DoPrizeMessageAndFanfare
@@ -6724,7 +6724,7 @@ PrintScoreSuffixes:
 	.align 2, 0
 _0802D8E4: .4byte sPokeJumpScoreSuffixTextColors
 _0802D8E8: .4byte gText_SpacePoints2
-_0802D8EC: .4byte gPokemonJumpData_085CCDFB
+_0802D8EC: .4byte gText_SpaceTimes3
 	thumb_func_end PrintScoreSuffixes
 
 	thumb_func_start CreateJumpMonSprites
