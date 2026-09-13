@@ -7891,7 +7891,7 @@ InitUnionRoom: @ 0x08016448
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08016480: .4byte 0x020228D8
+_08016480: .4byte sUnionRoomTradeState
 _08016484: .4byte Task_InitUnionRoom
 _08016488: .4byte sUnionRoomActivityState
 _0801648C: .4byte 0x03000DA8
@@ -8010,7 +8010,7 @@ _08016582:
 	ble _0801655A
 	b _080165D8
 	.align 2, 0
-_0801658C: .4byte 0x020228D8
+_0801658C: .4byte sUnionRoomTradeState
 _08016590:
 	ldr r0, _080165A0
 	ldr r1, [r4]
@@ -8019,7 +8019,7 @@ _08016590:
 	bl StringCopy
 	b _080165D8
 	.align 2, 0
-_080165A0: .4byte 0x020228D8
+_080165A0: .4byte sUnionRoomTradeState
 .LTask_InitUnionRoom_Case4:
 	ldr r0, [r4, #8]
 	bl Free
@@ -8057,7 +8057,7 @@ sp182_move_string: @ 0x080165E4
 	movs r0, #0
 	b _08016606
 	.align 2, 0
-_080165F4: .4byte 0x020228D8
+_080165F4: .4byte sUnionRoomTradeState
 _080165F8:
 	ldr r0, _0801660C
 	adds r1, r4, #0
