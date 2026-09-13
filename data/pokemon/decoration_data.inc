@@ -306,28 +306,36 @@ sDecorTilemaps: @ 0x08582094
 	decor_tilemap sDecorTilemap_4x2_Tiles, sDecorTilemap_2x4_Y, sDecorTilemap_2x4_X, 32 @ DECORSHAPE_2x4
 	decor_tilemap sDecorTilemap_3x3_Tiles, sDecorTilemap_3x3_Y, sDecorTilemap_3x3_X, 36 @ DECORSHAPE_3x3
 	decor_tilemap sDecorTilemap_3x2_Tiles, sDecorTilemap_3x2_Y, sDecorTilemap_3x2_X, 24 @ DECORSHAPE_3x2
-	.globl gDecorationData_08582134
-gDecorationData_08582134: @ 0x08582134
+	.globl sDecorationMovementInfo
+sDecorationMovementInfo: @ 0x08582134
 	@ analyzed canonical ROM range 0x08582134-0x0858216F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x3C bytes=60
 	.byte 0x00, 0x01, 0x78, 0x4E, 0x01, 0x02, 0x80, 0x4E, 0x01, 0x03, 0x90, 0x56, 0x01, 0x03, 0x90, 0x46
 	.byte 0x00, 0x02, 0x80, 0x46, 0x02, 0x02, 0x78, 0x46, 0x02, 0x03, 0x80, 0x56, 0x02, 0x03, 0x80, 0x36
-	.byte 0x00, 0x03, 0x90, 0x46, 0x01, 0x03, 0x90, 0x46, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00
-	.byte 0x5C, 0x21, 0x58, 0x08, 0xE0, 0x9E, 0x03, 0x02, 0x00, 0x08, 0x00, 0x00
+	.byte 0x00, 0x03, 0x90, 0x46, 0x01, 0x03, 0x90, 0x46
+	.globl sDecorSelectorAnimCmd0
+sDecorSelectorAnimCmd0: @ 0x0858215C
+	.byte 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00
+	.globl sDecorSelectorAnimCmds
+sDecorSelectorAnimCmds: @ 0x08582164
+	.byte 0x5C, 0x21, 0x58, 0x08
+	.globl sDecorSelectorSpriteFrameImages
+sDecorSelectorSpriteFrameImages: @ 0x08582168
+	.byte 0xE0, 0x9E, 0x03, 0x02, 0x00, 0x08, 0x00, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x08582170: decoration.s: gpu_pal_decompress_alloc_tag_and_upload
-	.globl gDecorationData_08582170
-gDecorationData_08582170: @ 0x08582170
+	.globl sDecorationSelectorSpriteTemplate
+sDecorationSelectorSpriteTemplate: @ 0x08582170
 	@ analyzed canonical ROM range 0x08582170-0x08582187
-	rodata_sprite_template 0xFFFF, 0x0BE5, sDecorSelectorOam, 0x08582164, 0x08582168, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0xFFFF, 0x0BE5, sDecorSelectorOam, sDecorSelectorAnimCmds, sDecorSelectorSpriteFrameImages, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08582188: decoration.s: AddDecorationIconObjectFromEventObject
-	.globl gDecorationData_08582188
-gDecorationData_08582188: @ 0x08582188
+	.globl sDecorWhilePlacingSpriteTemplate
+sDecorWhilePlacingSpriteTemplate: @ 0x08582188
 	@ analyzed canonical ROM range 0x08582188-0x0858219F
-	rodata_sprite_template 0x0000, 0x0000, sDecorSelectorOam, 0x08582164, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+	rodata_sprite_template 0x0000, 0x0000, sDecorSelectorOam, sDecorSelectorAnimCmds, 0, gDummySpriteAffineAnimTable, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x085821A0: decoration.s: gpu_pal_decompress_alloc_tag_and_upload
-	.globl gDecorationData_085821A0
-gDecorationData_085821A0: @ 0x085821A0
+	.globl sSpritePal_PlaceDecoration
+sSpritePal_PlaceDecoration: @ 0x085821A0
 	@ analyzed canonical ROM range 0x085821A0-0x085821A7
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x8 bytes=8
@@ -347,29 +355,35 @@ sPlacePutAwayYesNoFunctions: @ 0x085821B8
 	.4byte AttemptPutAwayDecoration
 	.4byte AttemptCancelPutAwayDecoration
 	@ pret/pokeemerald-jp direct xref for 0x085821C8: decoration.s: GetDecorationElevation
-	.globl gDecorationData_085821C8
-gDecorationData_085821C8: @ 0x085821C8
+	.globl sDecorationStandElevations
+sDecorationStandElevations: @ 0x085821C8
 	@ analyzed canonical ROM range 0x085821C8-0x085821CF
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0404, 0x0404, 0x0300, 0x0003
 	@ pret/pokeemerald-jp direct xref for 0x085821D0: decoration.s: GetDecorationElevation
-	.globl gDecorationData_085821D0
-gDecorationData_085821D0: @ 0x085821D0
+	.globl sDecorationSlideElevation
+sDecorationSlideElevation: @ 0x085821D0
 	@ analyzed canonical ROM range 0x085821D0-0x085821D7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4
 	.2byte 0x0404, 0x0404, 0x0400, 0x0003
 	@ pret/pokeemerald-jp direct xref for 0x085821D8: decoration.s: AddDecorationIconObjectFromEventObject
-	.globl gDecorationData_085821D8
-gDecorationData_085821D8: @ 0x085821D8
+	.globl sDecorShapeSizes
+sDecorShapeSizes: @ 0x085821D8
 	@ analyzed canonical ROM range 0x085821D8-0x0858222B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x54 entries=42
 	.2byte 0x0004, 0x0008, 0x0010, 0x0020, 0x0010, 0x0008, 0x0010, 0x0020
-	.2byte 0x0040, 0x0020, 0x530E, 0x5B5F, 0x4B1F, 0x3A5B, 0x210F, 0x3D27
+	.2byte 0x0040, 0x0020
+	.globl sBrendanPalette
+sBrendanPalette: @ 0x085821EC
+	.2byte 0x530E, 0x5B5F, 0x4B1F, 0x3A5B, 0x210F, 0x3D27
 	.2byte 0x30E5, 0x28A3, 0x1C82, 0x779B, 0x2F1F, 0x2E77, 0x2D9F, 0x2118
-	.2byte 0x7FFF, 0x0000, 0x530E, 0x677F, 0x4A9B, 0x3A19, 0x296F, 0x398C
+	.2byte 0x7FFF, 0x0000
+	.globl sMayPalette
+sMayPalette: @ 0x0858220C
+	.2byte 0x530E, 0x677F, 0x4A9B, 0x3A19, 0x296F, 0x398C
 	.2byte 0x20E5, 0x29B4, 0x1CC9, 0x6F39, 0x2F1F, 0x2E77, 0x2D9F, 0x2118
 	.2byte 0x7FFF, 0x0000
     .globl sReturnDecorationYesNoFunctions

@@ -2279,7 +2279,7 @@ GetDecorationElevation:
 	b _08127B36
 	.align 2, 0
 _08127B24: .4byte 0x0000FFFF
-_08127B28: .4byte gDecorationData_085821C8
+_08127B28: .4byte sDecorationStandElevations
 _08127B2C:
 	ldr r0, _08127B3C
 	adds r0, r1, r0
@@ -2290,7 +2290,7 @@ _08127B36:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08127B3C: .4byte gDecorationData_085821D0
+_08127B3C: .4byte sDecorationSlideElevation
 	thumb_func_end GetDecorationElevation
 
 	thumb_func_start ShowDecorationOnMap_
@@ -3076,7 +3076,7 @@ _08128168: .4byte sDecor_CameraSpriteObjectIdx1
 _0812816C: .4byte gSprites
 _08128170: .4byte sRuntimeWork20
 _08128174: .4byte InitializePuttingAwayCursorSprite
-_08128178: .4byte gDecorationData_08582134
+_08128178: .4byte sDecorationMovementInfo
 	thumb_func_end ConfigureCameraObjectForPlacingDecoration
 
 	thumb_func_start SetUpPlacingDecorationPlayerAvatar
@@ -3127,7 +3127,7 @@ _081281BE:
 	b _081281E8
 	.align 2, 0
 _081281D0: .4byte gTasks
-_081281D4: .4byte gDecorationData_08582134
+_081281D4: .4byte sDecorationMovementInfo
 _081281D8: .4byte gSaveBlock2Ptr
 _081281DC: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _081281E0:
@@ -5340,7 +5340,7 @@ SetDecorSelectionBoxOamAttributes:
 	bx r0
 	.align 2, 0
 _081292A0: .4byte sDecorSelectorOam
-_081292A4: .4byte gDecorationData_08582134
+_081292A4: .4byte sDecorationMovementInfo
 _081292A8: .4byte 0xFFFFFE00
 _081292AC: .4byte 0xFFFFFC00
 	thumb_func_end SetDecorSelectionBoxOamAttributes
@@ -5459,8 +5459,8 @@ _08129380: .4byte gDecorations
 _08129384: .4byte 0x00000BE5
 _08129388: .4byte 0x884
 _0812938C: .4byte gTilesetPointer_SecretBaseRedCave
-_08129390: .4byte gDecorationData_085821A0
-_08129394: .4byte gDecorationData_08582170
+_08129390: .4byte sSpritePal_PlaceDecoration
+_08129394: .4byte sDecorationSelectorSpriteTemplate
 _08129398:
 	ldr r0, [r1, #0x18]
 	ldrh r0, [r0]
@@ -5692,9 +5692,9 @@ _08129570: .4byte sPlaceDecorationGraphicsDataBuffer
 _08129574: .4byte gDecorations
 _08129578: .4byte 0x884
 _0812957C: .4byte gTilesetPointer_SecretBaseRedCave
-_08129580: .4byte gDecorationData_085821D8
+_08129580: .4byte sDecorShapeSizes
 _08129584: .4byte 0xFFFF0000
-_08129588: .4byte gDecorationData_08582188
+_08129588: .4byte sDecorWhilePlacingSpriteTemplate
 _0812958C:
 	ldr r0, [r1, #0x18]
 	ldrh r0, [r0]
