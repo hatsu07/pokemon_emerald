@@ -957,7 +957,7 @@ _0807733C:
 	b _080774FE
 	.align 2, 0
 _0807736C: .4byte gSaveBlock2Ptr
-_08077370: .4byte gTradeData_083008A4
+_08077370: .4byte sTradeMenuTextSpriteTemplate
 _08077374: .4byte gLinkPlayers_Player0Name
 .LCB2_CreateTradeMenu_Case13:
 	add r1, sp, #0x10
@@ -1033,8 +1033,8 @@ _080773A2:
 	bl rbox_fill_rectangle
 	b _0807752A
 	.align 2, 0
-_08077410: .4byte gTradeData_083008A4
-_08077414: .4byte gTradeData_0830088C
+_08077410: .4byte sTradeMenuTextSpriteTemplate
+_08077414: .4byte sTradeCursorSpriteTemplate
 _08077418: .4byte gTradeData_08300A1C
 _0807741C: .4byte sTradeMenu
 _08077420: .4byte gMain
@@ -1610,7 +1610,7 @@ _080778E2:
 	b _08077AA0
 	.align 2, 0
 _08077918: .4byte gSaveBlock2Ptr
-_0807791C: .4byte gTradeData_083008A4
+_0807791C: .4byte sTradeMenuTextSpriteTemplate
 _08077920: .4byte gLinkPlayers_Player0Name
 _08077924: .4byte gMain
 .LCB2_ReturnToTradeMenu_Case13:
@@ -1668,7 +1668,7 @@ _08077952:
 	ldrb r0, [r0]
 	b _080779A6
 	.align 2, 0
-_08077994: .4byte gTradeData_083008A4
+_08077994: .4byte sTradeMenuTextSpriteTemplate
 _08077998: .4byte sTradeMenu
 _0807799C: .4byte gLastViewedMonIndex
 _080779A0:
@@ -1708,7 +1708,7 @@ _080779A6:
 	b .LCB2_ReturnToTradeMenu_Case14_15
 	.align 2, 0
 _080779E4: .4byte gLastViewedMonIndex
-_080779E8: .4byte gTradeData_0830088C
+_080779E8: .4byte sTradeCursorSpriteTemplate
 _080779EC: .4byte gTradeData_08300A1C
 _080779F0: .4byte gMain
 .LCB2_ReturnToTradeMenu_Case16:
@@ -6101,13 +6101,13 @@ _08079CE8: .4byte sTradeMenu
 	bl LoadSpritePalette
 	b _08079D0E
 	.align 2, 0
-_08079CF8: .4byte gTradeData_083008DC
+_08079CF8: .4byte sTradeMenuTextSpritePalette
 .LLoadUISpriteGfx_Case14:
 	ldr r0, _08079D04
 	bl LoadSpritePalette
 	b _08079D0E
 	.align 2, 0
-_08079D04: .4byte gTradeData_0830083C
+_08079D04: .4byte sTradeCursorSpritePalette
 .LLoadUISpriteGfx_Case15:
 	ldr r0, _08079D1C
 _08079D0A:
@@ -6122,7 +6122,7 @@ _08079D12:
 	strb r0, [r1]
 	b _08079D30
 	.align 2, 0
-_08079D1C: .4byte gTradeData_08300834
+_08079D1C: .4byte sTradeCursorSpriteSheet
 _08079D20: .4byte sTradeMenu
 .LLoadUISpriteGfx_Case16:
 	ldr r0, [r4]
