@@ -176,6 +176,8 @@ sPointerTable_085E1418:
 	.globl gPartyMenuData_085E14C0
 gPartyMenuData_085E14C0: @ 0x085E14C0
 	@ confirmed contiguous ROM pointer table: 66 entries from this address
+	.globl sCursorOptions
+sCursorOptions: @ 0x085E14C0
 sPointerTable_085E14C0:
 	@ analyzed canonical ROM range 0x085E14C0-0x085E15EF
 	@ pointer/nullable table

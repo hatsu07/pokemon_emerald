@@ -6482,7 +6482,7 @@ _081B2F74:
 	bx r1
 	.align 2, 0
 _081B2F84: .4byte gPartyMenuFontColorTable
-_081B2F88: .4byte gPartyMenuData_085E14C0
+_081B2F88: .4byte sCursorOptions
 _081B2F8C: .4byte sPartyMenuInternal
 	thumb_func_end DisplaySelectionWindow
 
@@ -7091,7 +7091,7 @@ _081B3418:
 	b _081B348E
 	.align 2, 0
 _081B3464: .4byte sPartyMenuInternal
-_081B3468: .4byte gPartyMenuData_085E14C0
+_081B3468: .4byte sCursorOptions
 _081B346C:
 	ldr r4, _081B3494
 	ldr r0, [r4]
@@ -7114,7 +7114,7 @@ _081B348E:
 	bx r0
 	.align 2, 0
 _081B3494: .4byte sPartyMenuInternal
-_081B3498: .4byte gPartyMenuData_085E14C0
+_081B3498: .4byte sCursorOptions
 	thumb_func_end HandleMenuInput
 
 	thumb_func_start CursorCb_Give
