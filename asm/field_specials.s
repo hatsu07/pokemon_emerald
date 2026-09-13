@@ -7125,7 +7125,7 @@ GetUnusualWeatherMapNameAndType:
 	.align 2, 0
 _0813B3D4: .4byte 0x4037
 _0813B3D8: .4byte gStringVar1
-_0813B3DC: .4byte gFieldSpecialsData_08592E5C
+_0813B3DC: .4byte sAbnormalWeatherMapNumbers_GetName
 _0813B3E0:
 	movs r0, #0
 _0813B3E2:
@@ -7220,7 +7220,7 @@ _0813B47C:
 	movs r0, #1
 	b _0813B4B6
 	.align 2, 0
-_0813B49C: .4byte gFieldSpecialsData_08592E6C
+_0813B49C: .4byte sAbnormalWeatherMapNumbers_HasExpired
 _0813B4A0:
 	ldr r0, _0813B4A8
 	movs r1, #0

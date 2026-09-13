@@ -575,15 +575,15 @@ sStoneMaxStepCounts: @ 0x08592E52
 	@ ANALYSIS: U16_TABLE size=0xA entries=5
 	.2byte 0x0804, 0x0808, 0x0404, 0x0604, 0x0303
 	@ pret/pokeemerald-jp direct xref for 0x08592E5C: field_specials.s: GetUnusualWeatherMapNameAndType
-	.globl gFieldSpecialsData_08592E5C
-gFieldSpecialsData_08592E5C: @ 0x08592E5C
+	.globl sAbnormalWeatherMapNumbers_GetName
+sAbnormalWeatherMapNumbers_GetName: @ 0x08592E5C
 	@ analyzed canonical ROM range 0x08592E5C-0x08592E6B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x1D1D, 0x1E1E, 0x1F1F, 0x2121, 0x1414, 0x2828, 0x2A2A, 0x2C2C
 	@ pret/pokeemerald-jp direct xref for 0x08592E6C: field_specials.s: UnusualWeatherHasExpired
-	.globl gFieldSpecialsData_08592E6C
-gFieldSpecialsData_08592E6C: @ 0x08592E6C
+	.globl sAbnormalWeatherMapNumbers_HasExpired
+sAbnormalWeatherMapNumbers_HasExpired: @ 0x08592E6C
 	@ analyzed canonical ROM range 0x08592E6C-0x08592E7B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
