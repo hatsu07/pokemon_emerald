@@ -24341,7 +24341,7 @@ _08051EF0:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08051F08: .4byte gBattleScriptCommandsData_082ECD64
+_08051F08: .4byte sMovesForbiddenToCopy
 _08051F0C: .4byte 0x0000FFFE
 	thumb_func_end IsMoveUncopyableByMimic
 
@@ -24649,7 +24649,7 @@ _0805212C:
 	bx r0
 	.align 2, 0
 _0805216C: .4byte gCurrentMove
-_08052170: .4byte gBattleScriptCommandsData_082ECD64
+_08052170: .4byte sMovesForbiddenToCopy
 _08052174: .4byte gBattlescriptCurrInstr
 _08052178: .4byte 0x000001FF
 _0805217C: .4byte 0x0000FFFF
@@ -31126,7 +31126,7 @@ _08055454: .4byte gPlayerParty
 _08055458: .4byte gEnemyParty
 _0805545C: .4byte gBattlerPartyIndexes
 _08055460: .4byte 0x0000FFFF
-_08055464: .4byte gBattleScriptCommandsData_082ECD64
+_08055464: .4byte sMovesForbiddenToCopy
 _08055468: .4byte gHitMarker
 _0805546C: .4byte 0xFFFFFBFF
 _08055470: .4byte gCalledMove

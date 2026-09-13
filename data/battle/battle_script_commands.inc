@@ -445,6 +445,7 @@ sProtectSuccessRates:
 	@ pret/pokeemerald-jp direct xref for 0x082ECD64: battle_script_commands.s: IsMoveUncopyableByMimic, atk9E_metronome, atkDE_assistattackselect
 	.globl gBattleScriptCommandsData_082ECD64
 gBattleScriptCommandsData_082ECD64: @ 0x082ECD64
+.globl sMovesForbiddenToCopy
 sMovesForbiddenToCopy:
 	.2byte MOVE_METRONOME @ 0x0076
 	.2byte MOVE_STRUGGLE @ 0x00A5
