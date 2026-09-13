@@ -1906,92 +1906,62 @@ gRaySceneCharges_Bg_Pal: @ 0x08DA912C
 	@ BEGIN RAYQUAZA SCENE 5 EXACT ASSETS
 	@ Chases Away: sprites, effects, palettes and tilemaps.
 	@ Editable sources -> exact original LZ77 artifacts.
-	.globl gRayquazaSceneData_08DA9180
-gRayquazaSceneData_08DA9180:
 sLz77Block_08DA9180:
 	.globl gRaySceneChasesAway_Groudon_Gfx
 gRaySceneChasesAway_Groudon_Gfx: @ 0x08DA9180
 	.incbin "build/graphics/rayquaza_scene/scene_5/groudon.4bpp.lz"
-	.globl gRayquazaSceneData_08DA9918
-gRayquazaSceneData_08DA9918:
 sLz77Block_08DA9918:
 	.globl gRaySceneChasesAway_GroudonTail_Gfx
 gRaySceneChasesAway_GroudonTail_Gfx: @ 0x08DA9918
 	.incbin "build/graphics/rayquaza_scene/scene_5/groudon_tail.4bpp.lz"
-	.globl gRayquazaSceneData_08DA995C
-gRayquazaSceneData_08DA995C:
 sLz77Block_08DA995C:
 	.globl gRaySceneChasesAway_Kyogre_Gfx
 gRaySceneChasesAway_Kyogre_Gfx: @ 0x08DA995C
 	.incbin "build/graphics/rayquaza_scene/scene_5/kyogre.4bpp.lz"
-	.globl gRayquazaSceneData_08DA9BA4
-gRayquazaSceneData_08DA9BA4:
 sLz77Block_08DA9BA4:
 	.globl gRaySceneChasesAway_Rayquaza_Gfx
 gRaySceneChasesAway_Rayquaza_Gfx: @ 0x08DA9BA4
 	.incbin "build/graphics/rayquaza_scene/scene_5/rayquaza.4bpp.lz"
-	.globl gRayquazaSceneData_08DAA84C
-gRayquazaSceneData_08DAA84C:
 sLz77Block_08DAA84C:
 	.globl gRaySceneChasesAway_RayquazaTail_Gfx
 gRaySceneChasesAway_RayquazaTail_Gfx: @ 0x08DAA84C
 	.incbin "build/graphics/rayquaza_scene/scene_5/rayquaza_tail.4bpp.lz"
-	.globl gRayquazaSceneData_08DAAA3C
-gRayquazaSceneData_08DAAA3C:
 sLz77Block_08DAAA3C:
 	.globl gRaySceneChasesAway_KyogreSplash_Gfx
 gRaySceneChasesAway_KyogreSplash_Gfx: @ 0x08DAAA3C
 	.incbin "build/graphics/rayquaza_scene/scene_5/kyogre_splash.4bpp.lz"
-	.globl gRayquazaSceneData_08DAAAD4
-gRayquazaSceneData_08DAAAD4:
 sLz77Block_08DAAAD4:
 	.globl gRaySceneChasesAway_Groudon_Pal
 gRaySceneChasesAway_Groudon_Pal: @ 0x08DAAAD4
 	.incbin "build/graphics/rayquaza_scene/scene_5/groudon.gbapal.lz"
-	.globl gRayquazaSceneData_08DAAAFC
-gRayquazaSceneData_08DAAAFC:
 sLz77Block_08DAAAFC:
 	.globl gRaySceneChasesAway_Kyogre_Pal
 gRaySceneChasesAway_Kyogre_Pal: @ 0x08DAAAFC
 	.incbin "build/graphics/rayquaza_scene/scene_5/kyogre.gbapal.lz"
-	.globl gRayquazaSceneData_08DAAB24
-gRayquazaSceneData_08DAAB24:
 sLz77Block_08DAAB24:
 	.globl gRaySceneChasesAway_Rayquaza_Pal
 gRaySceneChasesAway_Rayquaza_Pal: @ 0x08DAAB24
 	.incbin "build/graphics/rayquaza_scene/scene_5/rayquaza.gbapal.lz"
-	.globl gRayquazaSceneData_08DAAB4C
-gRayquazaSceneData_08DAAB4C:
 sLz77Block_08DAAB4C:
 	.globl gRaySceneChasesAway_KyogreSplash_Pal
 gRaySceneChasesAway_KyogreSplash_Pal: @ 0x08DAAB4C
 	.incbin "build/graphics/rayquaza_scene/scene_5/kyogre_splash.gbapal.lz"
-	.globl gRayquazaSceneData_08DAAB5C
-gRayquazaSceneData_08DAAB5C:
 sLz77Block_08DAAB5C:
 	.globl gRaySceneChasesAway_Light_Gfx
 gRaySceneChasesAway_Light_Gfx: @ 0x08DAAB5C
 	.incbin "build/graphics/rayquaza_scene/scene_5/light.4bpp.lz"
-	.globl gRayquazaSceneData_08DAADCC
-gRayquazaSceneData_08DAADCC:
 sLz77Block_08DAADCC:
 	.globl gRaySceneChasesAway_Ring_Gfx
 gRaySceneChasesAway_Ring_Gfx: @ 0x08DAADCC
 	.incbin "build/graphics/rayquaza_scene/scene_5/ring.8bpp.lz"
-	.globl gRayquazaSceneData_08DAAEC4
-gRayquazaSceneData_08DAAEC4:
 sLz77Block_08DAAEC4:
 	.globl gRaySceneChasesAway_Light_Tilemap
 gRaySceneChasesAway_Light_Tilemap: @ 0x08DAAEC4
 	.incbin "build/graphics/rayquaza_scene/scene_5/light.bin.lz"
-	.globl gRayquazaSceneData_08DAB0FC
-gRayquazaSceneData_08DAB0FC:
 sLz77Block_08DAB0FC:
 	.globl gRaySceneChasesAway_Bg_Tilemap
 gRaySceneChasesAway_Bg_Tilemap: @ 0x08DAB0FC
 	.incbin "build/graphics/rayquaza_scene/scene_5/bg.bin.lz"
-	.globl gRayquazaSceneData_08DAB240
-gRayquazaSceneData_08DAB240:
 sLz77Block_08DAB240:
 	.globl gRaySceneChasesAway_Ring_Tilemap
 gRaySceneChasesAway_Ring_Tilemap: @ 0x08DAB240
