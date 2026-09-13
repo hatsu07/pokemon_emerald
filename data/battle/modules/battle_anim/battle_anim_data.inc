@@ -294,8 +294,6 @@ gBattleAnimPicTable: @ 0x084FD250
 	@ Compatibility aliases into gBattleAnimPicTable.
 	.globl gBattleAnimData_084FD250
 	.set gBattleAnimData_084FD250, gBattleAnimPicTable + 0x0
-	.globl gIntroData_084FD420
-	.set gIntroData_084FD420, gBattleAnimPicTable + 0x1D0
 	.globl gBattleAnimStatusEffectsData_084FD690
 	.set gBattleAnimStatusEffectsData_084FD690, gBattleAnimPicTable + 0x440
 	.globl gBattleAnimSpecialData_084FD998
@@ -603,8 +601,6 @@ gBattleAnimPaletteTable: @ 0x084FDB58
 	.purgem battle_anim_palette_entry
 
 	@ Compatibility aliases into gBattleAnimPaletteTable.
-	.globl gIntroData_084FDD28
-	.set gIntroData_084FDD28, gBattleAnimPaletteTable + 0x1D0
 	.globl gBattleAnimStatusEffectsData_084FDF98
 	.set gBattleAnimStatusEffectsData_084FDF98, gBattleAnimPaletteTable + 0x440
 	.globl gBattleAnimSpecialData_084FE2A0

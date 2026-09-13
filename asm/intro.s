@@ -2126,8 +2126,8 @@ _0816DB94: .4byte gIntroLegendBg_Gfx
 _0816DB98: .4byte VRAM + 0x4000
 _0816DB9C: .4byte gIntroGroudonBg_Tilemap
 _0816DBA0: .4byte VRAM + 0xE000
-_0816DBA4: .4byte gIntroData_084FD420
-_0816DBA8: .4byte gIntroData_084FDD28
+_0816DBA4: .4byte (gBattleAnimPicTable + 0x1D0)
+_0816DBA8: .4byte (gBattleAnimPaletteTable + 0x1D0)
 _0816DBAC: .4byte gIntroData_08D85CB4
 _0816DBB0: .4byte gPlttBufferUnfaded
 _0816DBB4: .4byte gTasks
