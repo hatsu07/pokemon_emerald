@@ -82,7 +82,7 @@ _0814549E:
 	.align 2, 0
 _081454B8: .4byte sDexCryScreen
 _081454BC: .4byte sCryWaveformWindowTiledata
-_081454C0: .4byte gPokedexCryScreenData_085987C4
+_081454C0: .4byte sCryScreenBg_Gfx
 _081454C4:
 	movs r4, #0
 	ldr r1, _081454F8
@@ -131,7 +131,7 @@ _08145516:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_08145524: .4byte gPokedexCryScreenData_085987A4
+_08145524: .4byte sCryScreenBg_Pal
 	thumb_func_end LoadCryWaveformWindow
 
 	thumb_func_start UpdateCryWaveformWindow
@@ -436,7 +436,7 @@ _0814574A:
 	bx r0
 	.align 2, 0
 _0814576C: .4byte sDexCryScreen
-_08145770: .4byte gPokedexCryScreenData_085987C4
+_08145770: .4byte sCryScreenBg_Gfx
 	thumb_func_end AdvancePlayhead
 
 	thumb_func_start DrawWaveformSegment
@@ -538,7 +538,7 @@ _08145834: .4byte 0x0
 _08145838: .4byte sDexCryScreen
 _0814583C: .4byte gPokedexCryScreenData_085987E4
 _08145840: .4byte sCryWaveformWindowTiledata
-_08145844: .4byte gPokedexCryScreenData_08598324
+_08145844: .4byte sWaveformOffsets
 _08145848: .4byte gPokedexCryScreenData_085987E6
 _0814584C:
 	lsls r3, r6, #4
@@ -610,7 +610,7 @@ _081458B6:
 	bx r0
 	.align 2, 0
 _081458D0: .4byte sCryWaveformWindowTiledata
-_081458D4: .4byte gPokedexCryScreenData_08598324
+_081458D4: .4byte sWaveformOffsets
 _081458D8: .4byte gPokedexCryScreenData_085987E6
 _081458DC: .4byte sDexCryScreen
 	thumb_func_end DrawWaveformSegment
@@ -696,7 +696,7 @@ _08145950:
 	.align 2, 0
 _08145970: .4byte sCryMeterNeedle
 _08145974: .4byte sCryMeter_Gfx
-_08145978: .4byte gPokedexCryScreenData_08597FCC
+_08145978: .4byte sCryMeter_Pal
 _0814597C:
 	ldr r0, _081459D0
 	bl LoadSpriteSheets

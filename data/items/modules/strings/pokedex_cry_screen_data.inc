@@ -1,6 +1,6 @@
 	@ pret/pokeemerald-jp direct xref for 0x08597FCC: pokedex_cry_screen.s: LoadCryMeter
-	.globl gPokedexCryScreenData_08597FCC
-gPokedexCryScreenData_08597FCC: @ 0x08597FCC
+	.globl sCryMeter_Pal
+sCryMeter_Pal: @ 0x08597FCC
 	@ analyzed canonical ROM range 0x08597FCC-0x08597FEB
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
@@ -15,8 +15,8 @@ sCryMeter_Gfx: @ 0x08597FEC
 	.error "sCryMeter_Gfx compressed size mismatch"
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x08598324: pokedex_cry_screen.s: DrawWaveformSegment
-	.globl gPokedexCryScreenData_08598324
-gPokedexCryScreenData_08598324: @ 0x08598324
+	.globl sWaveformOffsets
+sWaveformOffsets: @ 0x08598324
 	@ analyzed canonical ROM range 0x08598324-0x085987A3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x480 entries=576
@@ -93,16 +93,16 @@ gPokedexCryScreenData_08598324: @ 0x08598324
 	.2byte 0x1C03, 0x1C07, 0x1C0B, 0x1C0F, 0x1C13, 0x1C17, 0x1C1B, 0x1C1F
 	.2byte 0x2003, 0x2007, 0x200B, 0x200F, 0x2013, 0x2017, 0x201B, 0x201F
 	@ pret/pokeemerald-jp direct xref for 0x085987A4: pokedex_cry_screen.s: LoadCryWaveformWindow
-	.globl gPokedexCryScreenData_085987A4
-gPokedexCryScreenData_085987A4: @ 0x085987A4
+	.globl sCryScreenBg_Pal
+sCryScreenBg_Pal: @ 0x085987A4
 	@ analyzed canonical ROM range 0x085987A4-0x085987C3
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x20 bytes=32
 	.byte 0x00, 0x00, 0x00, 0x48, 0x00, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	.byte 0x52, 0x7E, 0x73, 0x7E, 0xB5, 0x7E, 0xF7, 0x7E, 0x39, 0x7F, 0x7B, 0x7F, 0xBD, 0x7F, 0xFF, 0x7F
 	@ pret/pokeemerald-jp direct xref for 0x085987C4: pokedex_cry_screen.s: LoadCryWaveformWindow, AdvancePlayhead
-	.globl gPokedexCryScreenData_085987C4
-gPokedexCryScreenData_085987C4: @ 0x085987C4
+	.globl sCryScreenBg_Gfx
+sCryScreenBg_Gfx: @ 0x085987C4
 	@ analyzed canonical ROM range 0x085987C4-0x085987E3
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x20 entries=16
