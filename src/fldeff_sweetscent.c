@@ -34,10 +34,10 @@ struct PaletteFadeJP
     u8 activeByte;
 };
 
-extern void (*gIwram_JP_03005B10)(void);
+extern void (*gFieldCallback2)(void);
 extern void (*gPostMenuFieldCallback)(void);
 extern u32 gFieldEffectArguments[];
-extern struct TaskJP gIwram_JP_03005B60[];
+extern struct TaskJP gTasks[];
 extern u16 gPlttBufferUnfaded[];
 extern u16 gPlttBufferFaded[];
 extern u16 gPaletteDecompressionBuffer[];
@@ -45,8 +45,8 @@ extern struct SpriteJP gSprites[];
 extern struct PaletteFadeJP gPaletteFade;
 extern const u8 EventScript_FailSweetScent[];
 
-#define gFieldCallback2_JP gIwram_JP_03005B10
-#define gTasks_JP gIwram_JP_03005B60
+#define gFieldCallback2_JP gFieldCallback2
+#define gTasks_JP gTasks
 #define EventScript_FailSweetScent_JP EventScript_FailSweetScent
 
 void FieldCallback_PrepareFadeInFromMenu(void);

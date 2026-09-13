@@ -8,23 +8,23 @@ gAgbFlashData_0890ED54: @ 0x0890ED54
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED60 size=0x4 source=v54_multi_pointer
 	.4byte gAgbFlashData_0890ED54
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED64 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075F4
+	.4byte sAgbFlashWork10
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED68 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075EC
+	.4byte sAgbFlashWork8
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED6C size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075FC
+	.4byte sAgbFlashWork12
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED70 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_03007600
+	.4byte sAgbFlashWork13
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED74 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075E8
+	.4byte sAgbFlashWork7
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED78 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_03007604
+	.4byte sAgbFlashWork14
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED7C size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075F0
+	.4byte sAgbFlashWork9
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED80 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075E4
+	.4byte sAgbFlashWork6
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890ED84 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075E0
+	.4byte sAgbFlashWork5
 	@ Flash write timeout table used by MX29L010 and DefaultFlash.
 	.globl mxMaxTime
 mxMaxTime:

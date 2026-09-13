@@ -9,10 +9,10 @@ struct PaletteFadeJP
     u8 flags;
 };
 
-extern void (*gIwram_JP_03005B0C)(void);
+extern void (*gFieldCallback)(void);
 extern struct PaletteFadeJP gPaletteFade;
 
-#define gFieldCallback_JP gIwram_JP_03005B0C
+#define gFieldCallback_JP gFieldCallback
 
 void CB2_DoHallOfFamePC(void);
 void CB2_ReturnToField(void);

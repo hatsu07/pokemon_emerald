@@ -25,7 +25,7 @@ struct BardSoundEntryJP
 };
 
 extern const s16 *const gBardPitchPatternTable[];
-extern u8 gIwram_JP_03007510[];
+extern u8 gMPlayInfo_SE1[];
 
 // 音楽再生関数
 void m4aMPlayStop(void *mplayInfo);
@@ -55,7 +55,7 @@ void GetWordPhonemes(struct BardMusicStateJP *state, u8 soundIndex)
     songId = entry->songId;
 
     if ((s16)songId == -2) {
-        m4aMPlayStop(gIwram_JP_03007510);
+        m4aMPlayStop(gMPlayInfo_SE1);
         state->holdCounter++;
     } else if ((s16)songId >= -2 && (s16)songId <= 0) {
         state->holdCounter++;
@@ -73,12 +73,12 @@ void GetWordSounds(struct BardMusicStateJP *state)
         const s16 *pitchTable;
         s16 pitch;
 
-        m4aMPlayVolumeControl(gIwram_JP_03007510, 0xFFFF, state->volume);
+        m4aMPlayVolumeControl(gMPlayInfo_SE1, 0xFFFF, state->volume);
         pitchTable = gBardPitchPatternTable[
             state->pitchTableIndex * 5 + state->phonemeIndex
         ];
         pitch = pitchTable[state->pitchStep];
-        m4aMPlayPitchControl(gIwram_JP_03007510, 0xFFFF, pitch);
+        m4aMPlayPitchControl(gMPlayInfo_SE1, 0xFFFF, pitch);
     }
 
     state->pitchStep++;

@@ -36,7 +36,7 @@ struct MainJP
 };
 
 extern struct PaletteFadeJP gPaletteFade;
-extern struct TaskJP gIwram_JP_03005B60[];
+extern struct TaskJP gTasks[];
 extern struct MainJP gMain;
 extern u8 *sDiplomaTilemapPtr;
 extern u8 *gSaveBlock2Ptr;
@@ -53,7 +53,7 @@ extern const u8 gOptionMenuData_085C8C10[];
 extern const u8 gOptionMenuData_085C8C20[];
 extern const u16 gStandardMenuPalette[];
 
-#define gTasks_JP gIwram_JP_03005B60
+#define gTasks_JP gTasks
 #define gMain_JP gMain
 #define gSaveBlock2Ptr_JP gSaveBlock2Ptr
 

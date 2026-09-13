@@ -19,12 +19,12 @@ struct RematchTableEntryJP
     u8 padding[6];
 };
 
-extern struct SaveBlock1JP *gIwram_JP_03005AEC;
+extern struct SaveBlock1JP *gSaveBlock1Ptr;
 extern const u16 gGymLeaderRematches_AfterNewMauville[];
 extern const u16 gGymLeaderRematches_BeforeNewMauville[];
 extern const struct RematchTableEntryJP gRematchTable[];
 
-#define gSaveBlock1Ptr_JP gIwram_JP_03005AEC
+#define gSaveBlock1Ptr_JP gSaveBlock1Ptr
 
 u8 FlagGet(u16 flag);
 u16 Random(void);

@@ -17,10 +17,8 @@ struct SaveBlock2PlayTime
     u8 playTimeVBlanks;
 };
 
-extern u8 gIwram_JP_03000E08;
+extern u8 sPlayTimeCounterState;
 extern struct SaveBlock2PlayTime *gSaveBlock2Ptr;
-
-#define sPlayTimeCounterState gIwram_JP_03000E08
 
 void PlayTimeCounter_SetToMax(void);
 

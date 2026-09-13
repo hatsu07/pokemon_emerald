@@ -306,13 +306,9 @@ extern struct PaletteFade gPaletteFade;
 extern struct PokedexView *sPokedexView;
 extern u16 sLastSelectedPokemon;
 extern u8 sPokeBallRotation;
-extern u8 gIwram_JP_03005E10;
-extern u8 gIwram_JP_030030BC;
-extern u8 gIwram_JP_030074D0;
-
-#define gUnusedPokedexU8 gIwram_JP_03005E10
-#define gReservedSpritePaletteCount gIwram_JP_030030BC
-#define gMPlayInfo_BGM gIwram_JP_030074D0
+extern u8 gUnusedPokedexU8;
+extern u8 gReservedSpritePaletteCount;
+extern u8 gMPlayInfo_BGM;
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 extern struct SaveBlock1 *gSaveBlock1Ptr;

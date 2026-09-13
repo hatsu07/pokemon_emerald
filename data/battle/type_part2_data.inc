@@ -4,23 +4,23 @@
 	.byte 0x00, 0x00 @ terminator maker/device ID
 	.2byte 0x0000 @ alignment
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE00 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075F0
+	.4byte sAgbFlashWork9
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE04 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075E8
+	.4byte sAgbFlashWork7
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE08 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075F0
+	.4byte sAgbFlashWork9
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE0C size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075E8
+	.4byte sAgbFlashWork7
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE10 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075F0
+	.4byte sAgbFlashWork9
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE14 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075E8
+	.4byte sAgbFlashWork7
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE18 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075E8
+	.4byte sAgbFlashWork7
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE1C size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075F0
+	.4byte sAgbFlashWork9
 	@ ANALYSIS: PROVEN_GLOBAL_POINTER_FIELD addr=0x0890EE20 size=0x4 source=v54_multi_pointer
-	.4byte gIwram_JP_030075F8
+	.4byte sAgbFlashWork11
 	@ Flash write timeout table used by LE26FV10N1TS.
 	.globl leMaxTime
 leMaxTime:

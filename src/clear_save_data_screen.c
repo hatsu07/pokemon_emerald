@@ -23,12 +23,12 @@ struct WindowTemplateJP
     u8 data[8];              // ウィンドウデータ
 };
 
-extern struct TaskJP gIwram_JP_03005B60[];
+extern struct TaskJP gTasks[];
 extern const u8 gText_ClearAllSaveDataPrompt[];
 extern const u8 gText_ClearingSaveData[];
 extern const struct WindowTemplateJP gClearSaveDataMenuWindowTemplate;
 
-#define gTasks_JP gIwram_JP_03005B60
+#define gTasks_JP gTasks
 
 // セーブデータ削除画面セットアップ関数
 u8 SetupClearSaveDataScreen(void);

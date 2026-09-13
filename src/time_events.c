@@ -28,10 +28,10 @@ struct LocalTimeJP
 };
 
 extern struct PokemonJP gPlayerParty[PARTY_SIZE];
-extern struct LocalTimeJP gIwram_JP_03005A50;
+extern struct LocalTimeJP gLocalTime;
 extern const u8 gTimeEventsData_08592590[];
 
-#define gLocalTime_JP gIwram_JP_03005A50
+#define gLocalTime_JP gLocalTime
 
 u16 VarGet(u16 id);
 void VarSet(u16 id, u16 value);

@@ -109,11 +109,8 @@ extern struct Task gTasks[MAX_TASKS];
 extern struct ObjectEvent gObjectEvents[MAX_OBJECT_EVENTS];
 extern struct Sprite gSprites[MAX_SPRITES];
 extern s32 gFieldEffectArguments[8];
-extern s16 gIwram_JP_03005B4C;
-extern s16 gIwram_JP_03005B48;
-
-#define gTotalCameraPixelOffsetX gIwram_JP_03005B4C
-#define gTotalCameraPixelOffsetY gIwram_JP_03005B48
+extern s16 gTotalCameraPixelOffsetX;
+extern s16 gTotalCameraPixelOffsetY;
 
 extern bool8 TryGetEventObjectIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup, u8 *objectEventId);
 extern u8 CreateTask(TaskFunc func, u8 priority);

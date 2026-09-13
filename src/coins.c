@@ -36,10 +36,10 @@ extern u8 gStringVar1[];
 extern u8 gStringVar4[];
 extern const u8 gText_Coins[];
 extern u8 sCoinsWindowId;
-extern struct SaveBlock1CoinsJP *gIwram_JP_03005AEC;
+extern struct SaveBlock1CoinsJP *gSaveBlock1Ptr;
 extern struct SaveBlock2KeyJP *gSaveBlock2Ptr;
 
-#define gSaveBlock1Ptr_JP gIwram_JP_03005AEC
+#define gSaveBlock1Ptr_JP gSaveBlock1Ptr
 
 // 外部関数宣言
 u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, u8 mode, u8 n);

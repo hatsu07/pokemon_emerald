@@ -2,13 +2,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern u32 gIwram_JP_03005AE0;
-extern u32 gIwram_JP_03005AE4;
+extern u32 gRngValue;
+extern u32 gRng2Value;
 extern u8 sSeedRngResetByte;
 extern u32 sRandCount;
-
-#define gRngValue gIwram_JP_03005AE0
-#define gRng2Value gIwram_JP_03005AE4
 
 #define ISO_RANDOMIZE1(seed) (1103515245 * (seed) + 24691)
 

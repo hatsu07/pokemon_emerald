@@ -28,11 +28,11 @@ struct MainJP
 };
 
 extern u8 *gSaveBlock2Ptr;
-extern struct TimeJP gIwram_JP_03005A50;
+extern struct TimeJP gLocalTime;
 extern struct MainJP gMain;
 
 #define gSaveBlock2Ptr_JP gSaveBlock2Ptr
-#define gLocalTime_JP gIwram_JP_03005A50
+#define gLocalTime_JP gLocalTime
 #define gMain_JP gMain
 #define lastBerryTreeUpdate_JP (*(struct TimeJP *)(gSaveBlock2Ptr_JP + 0xA0))
 
