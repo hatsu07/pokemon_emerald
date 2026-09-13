@@ -109,23 +109,23 @@ gPokenavMatchCallDataData_085F7A94: @ 0x085F7A94
 	.4byte gText_MatchCallMay_Intro1 @ +0x58
 	.4byte gText_MatchCallMay_Intro2 @ +0x5C
 	@ pret/pokeemerald-jp direct xref for 0x085F7AF4: menu_specialized.s: MailboxMenu_AddWindow
-	.globl gMenuSpecializedData_085F7AF4
-gMenuSpecializedData_085F7AF4: @ 0x085F7AF4
+	.globl sWindowTemplates_MailboxMenu
+sWindowTemplates_MailboxMenu: @ 0x085F7AF4
 	@ analyzed canonical ROM range 0x085F7AF4-0x085F7B0B
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x18 entries=12
 	.2byte 0x0100, 0x0801, 0x0F02, 0x0008, 0x1500, 0x0801, 0x0F12, 0x0018
 	.2byte 0x0100, 0x0B01, 0x0F08, 0x0018
 	@ pret/pokeemerald-jp direct xref for 0x085F7B0C: menu_specialized.s: ConditionGraph_ResetScanline
-	.globl gMenuSpecializedData_085F7B0C
-gMenuSpecializedData_085F7B0C: @ 0x085F7B0C
+	.globl sConditionGraphScanline
+sConditionGraphScanline: @ 0x085F7B0C
 	@ analyzed canonical ROM range 0x085F7B0C-0x085F7B17
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0xC entries=6
 	.2byte 0x0040, 0x0400, 0x0001, 0xA660, 0x0001, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F7B18: menu_specialized.s: ConditionGraph_CalcPositions
-	.globl gMenuSpecializedData_085F7B18
-gMenuSpecializedData_085F7B18: @ 0x085F7B18
+	.globl sConditionToLineLength
+sConditionToLineLength: @ 0x085F7B18
 	@ analyzed canonical ROM range 0x085F7B18-0x085F7C17
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x100 entries=128
@@ -146,8 +146,8 @@ gMenuSpecializedData_085F7B18: @ 0x085F7B18
 	.2byte 0x2121, 0x2121, 0x2121, 0x2121, 0x2121, 0x2221, 0x2222, 0x2222
 	.2byte 0x2222, 0x2222, 0x2222, 0x2222, 0x2222, 0x2222, 0x2222, 0x2322
 	@ pret/pokeemerald-jp direct xref for 0x085F7C18: menu_specialized.s: InitMoveRelearnerWindows
-	.globl gMenuSpecializedData_085F7C18
-gMenuSpecializedData_085F7C18: @ 0x085F7C18
+	.globl sMoveRelearnerWindowTemplates
+sMoveRelearnerWindowTemplates: @ 0x085F7C18
 	@ analyzed canonical ROM range 0x085F7C18-0x085F7C47
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x30 entries=24
@@ -155,8 +155,8 @@ gMenuSpecializedData_085F7C18: @ 0x085F7C18
 	.2byte 0x1501, 0x0801, 0x0F0C, 0x01BA, 0x0401, 0x160F, 0x0F04, 0x021A
 	.2byte 0x1600, 0x0508, 0x0F04, 0x0272, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085F7C48: menu_specialized.s: MoveRelearnerCreateYesNoMenu
-	.globl gMenuSpecializedData_085F7C48
-gMenuSpecializedData_085F7C48: @ 0x085F7C48
+	.globl sMoveRelearnerYesNoMenuTemplate
+sMoveRelearnerYesNoMenuTemplate: @ 0x085F7C48
 	@ analyzed canonical ROM range 0x085F7C48-0x085F7C4F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

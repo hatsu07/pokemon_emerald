@@ -66,7 +66,7 @@ _081D13A4:
 	bx r1
 	.align 2, 0
 _081D13AC: .4byte sMailboxWindowIds
-_081D13B0: .4byte gMenuSpecializedData_085F7AF4
+_081D13B0: .4byte sWindowTemplates_MailboxMenu
 	thumb_func_end MailboxMenu_AddWindow
 
 	thumb_func_start MailboxMenu_RemoveWindow
@@ -562,7 +562,7 @@ _081D1744:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081D174C: .4byte gMenuSpecializedData_085F7B0C
+_081D174C: .4byte sConditionGraphScanline
 	thumb_func_end ConditionGraph_ResetScanline
 
 	thumb_func_start ConditionGraph_Draw
@@ -1498,7 +1498,7 @@ _081D1E1C:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D1E38: .4byte gMenuSpecializedData_085F7B18
+_081D1E38: .4byte sConditionToLineLength
 _081D1E3C: .4byte gSineTable
 	thumb_func_end ConditionGraph_CalcPositions
 
@@ -1539,7 +1539,7 @@ _081D1E66:
 	bl DrawStdFrameWithCustomTileAndPalette
 	b _081D1EAA
 	.align 2, 0
-_081D1E90: .4byte gMenuSpecializedData_085F7C18
+_081D1E90: .4byte sMoveRelearnerWindowTemplates
 _081D1E94: .4byte gStandardMenuPalette
 _081D1E98:
 	movs r0, #1
@@ -2008,7 +2008,7 @@ MoveRelearnerCreateYesNoMenu:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2278: .4byte gMenuSpecializedData_085F7C48
+_081D2278: .4byte sMoveRelearnerYesNoMenuTemplate
 	thumb_func_end MoveRelearnerCreateYesNoMenu
 
 	thumb_func_start GetBoxOrPartyMonData
