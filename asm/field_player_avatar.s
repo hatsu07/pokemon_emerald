@@ -1313,7 +1313,7 @@ _0808AC54:
 	b _0808AC82
 	.align 2, 0
 _0808AC70: .4byte sAcroBikeTrickMetatiles
-_0808AC74: .4byte gFieldPlayerAvatarData_0846F8D0
+_0808AC74: .4byte gAcroBikeMetatileCollisionTypeIds
 _0808AC78:
 	adds r0, r4, #1
 	lsls r0, r0, #0x18
@@ -2686,7 +2686,7 @@ GetPlayerAvatarGraphicsIdByStateIdAndGender:
 	ldrb r0, [r1]
 	bx lr
 	.align 2, 0
-_0808B6B4: .4byte gFieldPlayerAvatarData_0846F908
+_0808B6B4: .4byte gPlayerAvatarGraphicsIdsByStateAndGender
 	thumb_func_end GetPlayerAvatarGraphicsIdByStateIdAndGender
 
 	thumb_func_start GetRivalAvatarGraphicsIdByStateIdAndGender
@@ -2701,7 +2701,7 @@ GetRivalAvatarGraphicsIdByStateIdAndGender:
 	ldrb r0, [r1]
 	bx lr
 	.align 2, 0
-_0808B6CC: .4byte gFieldPlayerAvatarData_0846F918
+_0808B6CC: .4byte gPlayerAvatarGraphicsIdsByStateAndSaveGender
 	thumb_func_end GetRivalAvatarGraphicsIdByStateIdAndGender
 
 	thumb_func_start GetFRLGAvatarGraphicsIdByGender
@@ -2994,7 +2994,7 @@ _0808B8A6:
 	ldrb r0, [r0]
 	b _0808B8C8
 	.align 2, 0
-_0808B8B8: .4byte gFieldPlayerAvatarData_0846F92C
+_0808B8B8: .4byte gPlayerAvatarGraphicsIdToStateFlagTable
 _0808B8BC:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18
@@ -3034,7 +3034,7 @@ _0808B8E4:
 	b _0808B90C
 	.align 2, 0
 _0808B8F8: .4byte gPlayerAvatar
-_0808B8FC: .4byte gFieldPlayerAvatarData_0846F92C
+_0808B8FC: .4byte gPlayerAvatarGraphicsIdToStateFlagTable
 _0808B900:
 	adds r0, r2, #1
 	lsls r0, r0, #0x18

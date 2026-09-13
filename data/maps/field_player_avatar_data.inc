@@ -443,8 +443,7 @@ sAcroBikeTrickMetatiles: @ 0x0846F8BC
 	.4byte MetatileBehavior_IsVerticalRail
 	.4byte MetatileBehavior_IsHorizontalRail
 	@ pret/pokeemerald-jp direct xref for 0x0846F8D0: field_player_avatar.s: check_acro_bike_metatile
-	.globl gFieldPlayerAvatarData_0846F8D0
-gFieldPlayerAvatarData_0846F8D0: @ 0x0846F8D0
+	.globl gAcroBikeMetatileCollisionTypeIds
 gAcroBikeMetatileCollisionTypeIds: @ 0x0846F8D0
 	@ Indexed with the predicate table at sAcroBikeTrickMetatiles by check_acro_bike_metatile.
 	.byte 0x09 @ bumpy slope
@@ -470,8 +469,7 @@ sArrowWarpMetatileBehaviorChecks: @ 0x0846F8F8
 	.4byte MetatileBehavior_IsWestArrowWarp
 	.4byte MetatileBehavior_IsEastArrowWarp
 	@ pret/pokeemerald-jp direct xref for 0x0846F908: field_player_avatar.s: GetPlayerAvatarGraphicsIdByStateIdAndGender
-	.globl gFieldPlayerAvatarData_0846F908
-gFieldPlayerAvatarData_0846F908: @ 0x0846F908
+	.globl gPlayerAvatarGraphicsIdsByStateAndGender
 gPlayerAvatarGraphicsIdsByStateAndGender: @ 0x0846F908
 	@ state 0: normal
 	.byte 0x64, 0x69
@@ -490,8 +488,7 @@ gPlayerAvatarGraphicsIdsByStateAndGender: @ 0x0846F908
 	@ state 7: unused/dummy
 	.byte 0xBF, 0xC0
 	@ pret/pokeemerald-jp direct xref for 0x0846F918: field_player_avatar.s: GetRivalAvatarGraphicsIdByStateIdAndGender
-	.globl gFieldPlayerAvatarData_0846F918
-gFieldPlayerAvatarData_0846F918: @ 0x0846F918
+	.globl gPlayerAvatarGraphicsIdsByStateAndSaveGender
 gPlayerAvatarGraphicsIdsByStateAndSaveGender: @ 0x0846F918
 	@ state 0: normal
 	.byte 0x00, 0x59
@@ -518,8 +515,7 @@ gFRLGPlayerAvatarGraphicsIdsByGender: @ 0x0846F928
 gRSPlayerAvatarGraphicsIdsByGender: @ 0x0846F92A
 	.byte 0xEB, 0xEC
 	@ pret/pokeemerald-jp direct xref for 0x0846F92C: field_player_avatar.s: GetPlayerAvatarGraphicsIdByCurrentState, GetPlayerAvatarStateTransitionByGraphicsId
-	.globl gFieldPlayerAvatarData_0846F92C
-gFieldPlayerAvatarData_0846F92C: @ 0x0846F92C
+	.globl gPlayerAvatarGraphicsIdToStateFlagTable
 gPlayerAvatarGraphicsIdToStateFlagTable: @ 0x0846F92C
 	@ male save gender: graphicsId, state flag
 	.byte 0x00, 0x01 @ normal
