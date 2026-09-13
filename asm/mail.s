@@ -72,7 +72,7 @@ _081215DE:
 	b _08121600
 	.align 2, 0
 _081215EC: .4byte sMailRead
-_081215F0: .4byte gMailData_0857AFE0
+_081215F0: .4byte sMailLayouts_Wide
 _081215F4:
 	adds r2, r0, #0
 	adds r2, #0xe8
@@ -108,7 +108,7 @@ _08121600:
 	strb r0, [r1]
 	b _08121660
 	.align 2, 0
-_08121638: .4byte gMailData_0857B054
+_08121638: .4byte sMailLayouts_Tall
 _0812163C: .4byte 0xFFFF0000
 _08121640: .4byte sMailRead
 _08121644:
