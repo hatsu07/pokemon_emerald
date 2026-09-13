@@ -569,7 +569,7 @@ _0807F64C:
 	.align 2, 0
 _0807F654: .4byte sBerryBlenderPlayerArrowPositions
 _0807F658: .4byte sBerryBlender
-_0807F65C: .4byte gBerryBlenderData_0830F9C8
+_0807F65C: .4byte sBerryBlenderPlayerArrowSpriteTemplate
 _0807F660: .4byte gSprites
 _0807F664: .4byte sLinkWork37
 _0807F668: .4byte gWirelessCommType
@@ -1199,7 +1199,7 @@ _0807FB7C:
 	.align 2, 0
 _0807FB8C: .4byte sBerryBlenderPlayerArrowPositions
 _0807FB90: .4byte sBerryBlender
-_0807FB94: .4byte gBerryBlenderData_0830F9C8
+_0807FB94: .4byte sBerryBlenderPlayerArrowSpriteTemplate
 _0807FB98: .4byte gSprites
 _0807FB9C: .4byte sLinkWork37
 _0807FBA0: .4byte gWirelessCommType
@@ -1607,7 +1607,7 @@ _0807FED4: .4byte sBerryBlender
 	bl CreateSprite
 	b .LCB2_StartBlenderLink_Case18
 	.align 2, 0
-_0807FEE8: .4byte gBerryBlenderData_0830FB1C
+_0807FEE8: .4byte sBerryBlenderCountdownNumbersSpriteTemplate
 .LCB2_StartBlenderLink_Case19:
 	bl SetLinkStandbyCallback
 	b .LCB2_StartBlenderLink_Case18
@@ -2283,7 +2283,7 @@ _08080426:
 	.align 2, 0
 _08080464: .4byte sBerryBlenderPlayerArrowPositions
 _08080468: .4byte sBerryBlender
-_0808046C: .4byte gBerryBlenderData_0830F9C8
+_0808046C: .4byte sBerryBlenderPlayerArrowSpriteTemplate
 _08080470: .4byte gSprites
 .LCB2_StartBlenderLocal_Case3:
 	movs r0, #1
@@ -2586,7 +2586,7 @@ _080806CE:
 	strb r0, [r1]
 	b .LCB2_StartBlenderLocal_Case5_6_7_9_10_17
 	.align 2, 0
-_080806D8: .4byte gBerryBlenderData_0830FB1C
+_080806D8: .4byte sBerryBlenderCountdownNumbersSpriteTemplate
 _080806DC: .4byte sBerryBlender
 .LCB2_StartBlenderLocal_Case21:
 	bl ResetLinkCmds
@@ -3367,7 +3367,7 @@ CreateScoreSymbolSprite:
 	bl PlaySE
 	b _08080D74
 	.align 2, 0
-_08080D18: .4byte gBerryBlenderData_0830FA30
+_08080D18: .4byte sBerryBlenderScoreSymbolsSpriteTemplate
 _08080D1C: .4byte sBerryBlenderPlayerArrowPositions
 _08080D20: .4byte sBerryBlenderPlayerArrowQuadrants
 _08080D24: .4byte 0x4523
@@ -6969,7 +6969,7 @@ _0808295C:
 _0808296C: .4byte gSineTable
 _08082970: .4byte gSprites
 _08082974: .4byte sBerryBlender
-_08082978: .4byte gBerryBlenderData_0830FAD0
+_08082978: .4byte sBerryBlenderParticlesSpriteTemplate
 _0808297C: .4byte gSprites_Callback
 _08082980: .4byte SpriteCB_Particle
 	thumb_func_end CreateParticleSprites
@@ -7141,7 +7141,7 @@ _08082A82:
 	bl CreateSprite
 	b _08082ACE
 	.align 2, 0
-_08082AB8: .4byte gBerryBlenderData_0830FB50
+_08082AB8: .4byte sBerryBlenderStartSpriteTemplate
 _08082ABC:
 	movs r0, #0
 	strh r0, [r4, #0x2e]
@@ -8750,7 +8750,7 @@ _0808372C:
 	b _0808379C
 	.align 2, 0
 _0808374C: .4byte sText_Ranking
-_08083750: .4byte gBerryBlenderData_0830FA30
+_08083750: .4byte sBerryBlenderScoreSymbolsSpriteTemplate
 _08083754: .4byte sBerryBlender
 _08083758: .4byte gSprites
 _0808375C: .4byte gPriorityABattleAnimSpriteCallbackDummy

@@ -476,8 +476,8 @@ gBerryBlenderPlayerArrowSpritePalette: @ 0x0830F9C0
 	.4byte gBerryBlenderArrowPalette
 	.2byte 0x3018 @ tag
 	.2byte 0x0000 @ padding
-	.globl gBerryBlenderData_0830F9C8
-gBerryBlenderData_0830F9C8: @ 0x0830F9C8
+	.globl sBerryBlenderPlayerArrowSpriteTemplate
+sBerryBlenderPlayerArrowSpriteTemplate: @ 0x0830F9C8
 	@ analyzed canonical ROM range 0x0830F9C8-0x0830FA27
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x60 entries=48
@@ -493,8 +493,8 @@ gBerryBlenderScoreSymbolsSpriteSheet: @ 0x0830FA28
 	.4byte gBerryBlenderScoreSymbols_Gfx
 	.2byte 0x0200 @ size
 	.2byte 0xBEF8 @ tag
-	.globl gBerryBlenderData_0830FA30
-gBerryBlenderData_0830FA30: @ 0x0830FA30
+	.globl sBerryBlenderScoreSymbolsSpriteTemplate
+sBerryBlenderScoreSymbolsSpriteTemplate: @ 0x0830FA30
 	@ analyzed canonical ROM range 0x0830FA30-0x0830FAC7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x98 entries=76
@@ -514,8 +514,8 @@ gBerryBlenderParticlesSpriteSheet: @ 0x0830FAC8
 	.4byte gBerryBlenderParticles_Gfx
 	.2byte 0x00E0 @ size
 	.2byte 0x5BA0 @ tag
-	.globl gBerryBlenderData_0830FAD0
-gBerryBlenderData_0830FAD0: @ 0x0830FAD0
+	.globl sBerryBlenderParticlesSpriteTemplate
+sBerryBlenderParticlesSpriteTemplate: @ 0x0830FAD0
 	@ analyzed canonical ROM range 0x0830FAD0-0x0830FB13
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x44 bytes=68
@@ -530,8 +530,8 @@ gBerryBlenderCountdownNumbersSpriteSheet: @ 0x0830FB14
 	.4byte gBerryBlenderCountdownNumbers_Gfx
 	.2byte 0x0600 @ size
 	.2byte 0x3039 @ tag
-	.globl gBerryBlenderData_0830FB1C
-gBerryBlenderData_0830FB1C: @ 0x0830FB1C
+	.globl sBerryBlenderCountdownNumbersSpriteTemplate
+sBerryBlenderCountdownNumbersSpriteTemplate: @ 0x0830FB1C
 	@ analyzed canonical ROM range 0x0830FB1C-0x0830FB47
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2C bytes=44
@@ -544,8 +544,8 @@ gBerryBlenderStartSpriteSheet: @ 0x0830FB48
 	.4byte gBerryBlenderStart_Gfx
 	.2byte 0x0400 @ size
 	.2byte 0x303A @ tag
-	.globl gBerryBlenderData_0830FB50
-gBerryBlenderData_0830FB50: @ 0x0830FB50
+	.globl sBerryBlenderStartSpriteTemplate
+sBerryBlenderStartSpriteTemplate: @ 0x0830FB50
 	@ analyzed canonical ROM range 0x0830FB50-0x0830FB67
 	rodata_sprite_template 0x303A, 0xB5D2, 0x0830FB34, 0x0830FB44, 0, gDummySpriteAffineAnimTable, SpriteCB_Start
 	@ pret/pokeemerald-jp direct xref for 0x0830FB68: berry_blender.s: BerryBlender_CreateBerrySprite
