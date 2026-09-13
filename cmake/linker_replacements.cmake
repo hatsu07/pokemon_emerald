@@ -129,7 +129,7 @@ set(MATCHING_C_LINKER_TEXT_REPLACEMENTS
     field_message_box field_message_box
     fldeff_strength fldeff_strength
     safari_zone safari_zone
-    unk_pokedex_area_screen_helper pokedex_area_region_map
+    pokedex_area_region_map pokedex_area_region_map
     save_location save_location
     birch_pc birch_pc
     poison poison

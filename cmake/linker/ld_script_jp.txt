@@ -267,7 +267,7 @@ SECTIONS {
         asm/mirage_tower.o(.text);
         asm/berry_fix_program.o(.text);
         asm/pokemon_summary_screen.o(.text);
-        asm/unk_pokedex_area_screen_helper.o(.text);
+        asm/pokedex_area_region_map.o(.text);
         asm/battle_pyramid_bag.o(.text);
         asm/pokenav.o(.text);
         asm/pokenav_main_menu.o(.text);
