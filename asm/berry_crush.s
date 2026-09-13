@@ -804,7 +804,7 @@ _08020F44: .4byte gPaletteFade
 	bl CopyBgTilemapBufferToVram
 	b _08021028
 	.align 2, 0
-_08020F94: .4byte gBerryCrushData_082C5F84
+_08020F94: .4byte gBerryCrush_Crusher_Pal
 _08020F98: .4byte sCrusherTop_Tilemap
 _08020F9C: .4byte sContainerCap_Tilemap
 _08020FA0: .4byte sBg_Tilemap

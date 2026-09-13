@@ -108,8 +108,8 @@ sBerryCrushPressingSpeedConversionTable: @ 0x082C5F64
 	.4byte 50000000, 25000000, 12500000, 6250000
 	.4byte 3125000, 1562500, 781250, 390625
 	@ pret/pokeemerald-jp direct xref for 0x082C5F84: berry_crush.s: ShowGameDisplay
-	.globl gBerryCrushData_082C5F84
-gBerryCrushData_082C5F84: @ 0x082C5F84
+	.globl gBerryCrush_Crusher_Pal
+gBerryCrush_Crusher_Pal: @ 0x082C5F84
 	@ analyzed canonical ROM range 0x082C5F84-0x082C6103
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x180 bytes=384
