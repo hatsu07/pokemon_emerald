@@ -26308,7 +26308,7 @@ _08052E42:
 	.align 2, 0
 _08052E5C: .4byte gBattleMons
 _08052E60: .4byte gBattlerAttacker
-_08052E64: .4byte gBattleScriptCommandsData_082ECD8C
+_08052E64: .4byte sFlailHpScaleToPowerTable
 _08052E68: .4byte gDynamicBasePower
 _08052E6C: .4byte gBattlescriptCurrInstr
 	thumb_func_end atkAC_remaininghptopower

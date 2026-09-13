@@ -471,6 +471,7 @@ sMovesForbiddenToCopy:
 	@ pret/pokeemerald-jp direct xref for 0x082ECD8C: battle_script_commands.s: atkAC_remaininghptopower
 	.globl gBattleScriptCommandsData_082ECD8C
 gBattleScriptCommandsData_082ECD8C: @ 0x082ECD8C
+.globl sFlailHpScaleToPowerTable
 sFlailHpScaleToPowerTable:
 	.byte 1, 200
 	.byte 4, 150
