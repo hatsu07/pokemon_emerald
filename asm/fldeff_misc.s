@@ -485,7 +485,7 @@ SetCurrentSecretBase: @ 0x080FA7CC
 	pop {r0}
 	bx r0
 	.align 2, 0
-_080FA7E0: .4byte 0x0203A80C
+_080FA7E0: .4byte sFieldMovePosition
 _080FA7E4: .4byte gMapHeader
 	thumb_func_end SetCurrentSecretBase
 
@@ -614,7 +614,7 @@ SetUpFieldMove_SecretPower: @ 0x080FA874
 	b _080FA930
 	.align 2, 0
 _080FA8C8: .4byte gSpecialVar_Result
-_080FA8CC: .4byte 0x0203A80C
+_080FA8CC: .4byte sFieldMovePosition
 _080FA8D0: .4byte 0x03005B10
 _080FA8D4: .4byte FieldCallback_PrepareFadeInFromMenu
 _080FA8D8: .4byte gPostMenuFieldCallback
@@ -929,7 +929,7 @@ _080FAB26:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080FAB30: .4byte 0x0203A80C
+_080FAB30: .4byte sFieldMovePosition
 _080FAB34: .4byte 0x00000FFF
 _080FAB38: .4byte gFieldEffectArguments
 _080FAB3C: .4byte sSpriteTemplate_SecretPowerTree

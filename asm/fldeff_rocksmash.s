@@ -35,7 +35,7 @@ CheckObjectGraphicsInFrontOfPlayer: @ 0x08135478
 	movs r0, #1
 	b _081354C6
 	.align 2, 0
-_081354B8: .4byte 0x0203A80C
+_081354B8: .4byte sFieldMovePosition
 _081354BC: .4byte gObjectEvents
 _081354C0: .4byte gSpecialVar_LastTalked
 _081354C4:
@@ -60,7 +60,7 @@ oei_task_add: @ 0x081354CC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081354E8: .4byte 0x0203A80C
+_081354E8: .4byte sFieldMovePosition
 _081354EC: .4byte Task_DoFieldMove_Init
 	thumb_func_end oei_task_add
 

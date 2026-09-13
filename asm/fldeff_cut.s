@@ -54,7 +54,7 @@ _080D2FF4:
 	movs r1, #2
 	b _080D3042
 	.align 2, 0
-_080D3028: .4byte 0x0203A80C
+_080D3028: .4byte sFieldMovePosition
 _080D302C: .4byte gPlayerParty
 _080D3030: .4byte 0x03001100
 _080D3034: .4byte 0x03001101
@@ -178,7 +178,7 @@ _080D311C: .4byte 0x03001101
 _080D3120: .4byte 0x03001102
 _080D3124: .4byte 0x03001108
 _080D3128: .4byte 0x0000FFFF
-_080D312C: .4byte 0x0203A80C
+_080D312C: .4byte sFieldMovePosition
 _080D3130:
 	adds r0, r7, r6
 	adds r0, r0, r5
@@ -347,7 +347,7 @@ _080D325C:
 	str r4, [sp, #0x10]
 	b _080D32AC
 	.align 2, 0
-_080D3274: .4byte 0x0203A80C
+_080D3274: .4byte sFieldMovePosition
 _080D3278: .4byte 0x08557164
 _080D327C: .4byte sHyperCutStruct
 _080D3280: .4byte 0x03005B10
@@ -616,7 +616,7 @@ _080D3440:
 	pop {r1}
 	bx r1
 	.align 2, 0
-_080D3490: .4byte 0x0203A80C
+_080D3490: .4byte sFieldMovePosition
 _080D3494: .4byte 0x03001108
 _080D3498: .4byte 0x03001101
 _080D349C: .4byte 0x03001102
