@@ -2794,8 +2794,8 @@ LoadConditionMonPicTemplate:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D2840: .4byte gMenuSpecializedData_085FA898
-_081D2844: .4byte gMenuSpecializedData_085FA8A0
+_081D2840: .4byte sConditionMonPicSheet
+_081D2844: .4byte sConditionMonPicTemplate
 _081D2848: .4byte sConditionMonPicPalette
 	thumb_func_end LoadConditionMonPicTemplate
 
@@ -2871,9 +2871,9 @@ _081D28AA:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D28D4: .4byte gMenuSpecializedData_085FA8C0
-_081D28D8: .4byte gMenuSpecializedData_085FA8E0
-_081D28DC: .4byte gMenuSpecializedData_085FA8F8
+_081D28D4: .4byte sConditionSelectionIconSheets
+_081D28D8: .4byte sConditionSelectionIconPalettes
+_081D28DC: .4byte sConditionSelectionIconTemplate
 	thumb_func_end LoadConditionSelectionIcons
 
 	thumb_func_start LoadConditionSparkle
@@ -2893,8 +2893,8 @@ LoadConditionSparkle:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081D28FC: .4byte gMenuSpecializedData_085FA910
-_081D2900: .4byte gMenuSpecializedData_085FA918
+_081D28FC: .4byte sConditionSparkleSheet
+_081D2900: .4byte sConditionSparklePalette
 	thumb_func_end LoadConditionSparkle
 
 	thumb_func_start SpriteCB_ConditionSparkle_DoNextAfterDelay
