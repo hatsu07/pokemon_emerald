@@ -21,7 +21,7 @@ SendLinkData: @ 0x08076B78
 	lsrs r0, r0, #0x18
 	b _08076BAA
 	.align 2, 0
-_08076B98: .4byte 0x020228E0
+_08076B98: .4byte sUnionRoomMainState
 _08076B9C:
 	ldr r0, _08076BB0
 	ldrb r0, [r0]
@@ -68,7 +68,7 @@ IsLinkTradeTaskFinished: @ 0x08076BC4
 	movs r0, #1
 	b _08076C00
 	.align 2, 0
-_08076BE8: .4byte 0x020228E0
+_08076BE8: .4byte sUnionRoomMainState
 _08076BEC: .4byte 0x03007620
 _08076BF0: .4byte 0x030041E0
 _08076BF4:
@@ -156,7 +156,7 @@ IsWirelessTrade: @ 0x08076C68
 	b _08076C8A
 	.align 2, 0
 _08076C80: .4byte 0x0300319C
-_08076C84: .4byte 0x020228E0
+_08076C84: .4byte sUnionRoomMainState
 _08076C88:
 	movs r0, #0
 _08076C8A:

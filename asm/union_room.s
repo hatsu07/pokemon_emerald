@@ -418,7 +418,7 @@ _0801234C:
 _0801238C: .4byte gSpecialVar_0x8004
 _08012390: .4byte 0x03005AF0
 _08012394: .4byte 0x00000CA9
-_08012398: .4byte 0x020228E0
+_08012398: .4byte sUnionRoomMainState
 _0801239C: .4byte sLinkGroupToActivityAndCapacity
 _080123A0: .4byte 0x020228E1
 .LTask_TryBecomeLinkLeader_Case3:
@@ -577,7 +577,7 @@ _080124C8: .4byte sListMenuTemplate_PossibleGroupMembers
 	.align 2, 0
 _08012504: .4byte 0x02021C40
 _08012508: .4byte sLinkGroupActivityNameTexts
-_0801250C: .4byte 0x020228E0
+_0801250C: .4byte sUnionRoomMainState
 _08012510: .4byte 0x020228E1
 _08012514: .4byte 0x02021C7C
 _08012518: .4byte gText_UnionRoomWaitForPlayersStartMessage
@@ -735,7 +735,7 @@ _08012640:
 	bl RedrawListMenu
 	b _08012960
 	.align 2, 0
-_08012650: .4byte 0x020228E0
+_08012650: .4byte sUnionRoomMainState
 _08012654: .4byte sPlayerUnavailableTexts
 .LTask_TryBecomeLinkLeader_Case29:
 	ldr r0, _08012688
@@ -1248,7 +1248,7 @@ _08012A3E:
 	bx r0
 	.align 2, 0
 _08012A5C: .4byte 0x030031C4
-_08012A60: .4byte 0x020228E0
+_08012A60: .4byte sUnionRoomMainState
 	thumb_func_end Task_TryBecomeLinkLeader
 
 	thumb_func_start Leader_DestroyResources
@@ -1556,7 +1556,7 @@ _08012D28:
 	.align 2, 0
 _08012D54: .4byte 0x02021C54
 _08012D58: .4byte 0x02021C7C
-_08012D5C: .4byte 0x020228E0
+_08012D5C: .4byte sUnionRoomMainState
 _08012D60:
 	movs r0, #0
 	movs r1, #0
@@ -1999,7 +1999,7 @@ _08013094:
 _080130D0: .4byte gSpecialVar_0x8004
 _080130D4: .4byte 0x03005AF0
 _080130D8: .4byte 0x00000CA9
-_080130DC: .4byte 0x020228E0
+_080130DC: .4byte sUnionRoomMainState
 _080130E0: .4byte sLinkGroupToURoomActivity
 .LTask_TryJoinLinkGroup_Case1:
 	adds r0, r6, #0
@@ -2213,7 +2213,7 @@ _080132AA:
 	b _0801358A
 	.align 2, 0
 _080132BC: .4byte 0x02021C7C
-_080132C0: .4byte 0x020228E0
+_080132C0: .4byte sUnionRoomMainState
 _080132C4: .4byte 0x02021C40
 _080132C8:
 	ldr r0, _080132FC
@@ -2243,7 +2243,7 @@ _080132C8:
 	mov pc, r0
 	.align 2, 0
 _080132FC: .4byte 0x030031C4
-_08013300: .4byte 0x020228E0
+_08013300: .4byte sUnionRoomMainState
 _08013304: .4byte .LTask_TryJoinLinkGroup_JumpTable2
 .LTask_TryJoinLinkGroup_JumpTable2: @ jump table
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_4_5_6_8_9_10_12_13_14_15_22_23_24_25_26_27 @ case 0
@@ -2339,7 +2339,7 @@ _080133F4:
 	b .LTask_TryJoinLinkGroup_Case0_1_2_3_7_13_27
 	.align 2, 0
 _08013400: .4byte 0x02021C7C
-_08013404: .4byte 0x020228E0
+_08013404: .4byte sUnionRoomMainState
 _08013408:
 	movs r0, #7
 	movs r1, #0
@@ -2390,7 +2390,7 @@ _08013460:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08013474: .4byte 0x020228E0
+_08013474: .4byte sUnionRoomMainState
 _08013478: .4byte .LTask_TryJoinLinkGroup_JumpTable4
 .LTask_TryJoinLinkGroup_JumpTable4: @ jump table
 	.4byte .LTask_TryJoinLinkGroup_Case0_1_2_3_7_13_27 @ case 0
@@ -2650,7 +2650,7 @@ IsTryingToTradeAcrossVersionTooSoon: @ 0x08013690
 	movs r0, #1
 	b _080136D8
 	.align 2, 0
-_080136C0: .4byte 0x020228E0
+_080136C0: .4byte sUnionRoomMainState
 _080136C4: .4byte 0x03005AF0
 _080136C8:
 	ldrb r1, [r3]
@@ -3705,7 +3705,7 @@ Task_StartActivity: @ 0x08013F14
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08013F34: .4byte 0x020228E0
+_08013F34: .4byte sUnionRoomMainState
 _08013F38: .4byte .LTask_StartActivity_JumpTable1
 .LTask_StartActivity_JumpTable1: @ jump table
 	.4byte .LTask_StartActivity_Case0_1_2_3_8_9_10_12_14 @ case 0
@@ -3739,7 +3739,7 @@ _08013F88:
 	ldr r0, [r0]
 	mov pc, r0
 	.align 2, 0
-_08013F94: .4byte 0x020228E0
+_08013F94: .4byte sUnionRoomMainState
 _08013F98: .4byte .LTask_StartActivity_JumpTable2
 .LTask_StartActivity_JumpTable2: @ jump table
 	.4byte .LTask_StartActivity_Case0 @ case 0
@@ -4004,7 +4004,7 @@ _08014284:
 	.align 2, 0
 _0801428C: .4byte CB2_LoadMap
 _08014290: .4byte gSpecialVar_Result
-_08014294: .4byte 0x020228E0
+_08014294: .4byte sUnionRoomMainState
 	thumb_func_end Task_StartActivity
 
 	thumb_func_start Task_RunScriptAndFadeToActivity
@@ -4064,7 +4064,7 @@ _080142D0: .4byte .LTask_RunScriptAndFadeToActivity_JumpTable1
 	mov pc, r0
 	.align 2, 0
 _08014314: .4byte gSpecialVar_Result
-_08014318: .4byte 0x020228E0
+_08014318: .4byte sUnionRoomMainState
 _0801431C: .4byte .LTask_RunScriptAndFadeToActivity_JumpTable2
 .LTask_RunScriptAndFadeToActivity_JumpTable2: @ jump table
 	.4byte .LTask_RunScriptAndFadeToActivity_Case0_14 @ case 0
@@ -4162,7 +4162,7 @@ _080143BC: .4byte 0x03002360
 	b _080144BA
 	.align 2, 0
 _08014410: .4byte gPaletteFade
-_08014414: .4byte 0x020228E0
+_08014414: .4byte sUnionRoomMainState
 _08014418: .4byte CB2_StartCreateTradeMenu
 _0801441C:
 	bl SetLinkStandbyCallback
@@ -4374,7 +4374,7 @@ _0801456C: .4byte .LTask_SendMysteryGift_JumpTable
 	strb r0, [r5, #0xc]
 	b _080149FA
 	.align 2, 0
-_080145EC: .4byte 0x020228E0
+_080145EC: .4byte sUnionRoomMainState
 _080145F0: .4byte 0x020228E1
 .LTask_SendMysteryGift_Case1:
 	movs r0, #0x70
@@ -4483,7 +4483,7 @@ _080146C0: .4byte sListMenuTemplate_PossibleGroupMembers
 	.align 2, 0
 _080146E4: .4byte 0x02021C40
 _080146E8: .4byte sLinkGroupActivityNameTexts
-_080146EC: .4byte 0x020228E0
+_080146EC: .4byte sUnionRoomMainState
 _080146F0: .4byte 0x02021C7C
 .LTask_SendMysteryGift_Case3:
 	ldr r0, _08014700
@@ -5179,7 +5179,7 @@ _08014CCA:
 	b _08014CF0
 	.align 2, 0
 _08014CE4: .4byte 0x030031C4
-_08014CE8: .4byte 0x020228E0
+_08014CE8: .4byte sUnionRoomMainState
 _08014CEC:
 	cmp r0, #6
 	bne _08014DA8
@@ -5566,7 +5566,7 @@ _0801502A:
 	b _08015050
 	.align 2, 0
 _08015044: .4byte 0x030031C4
-_08015048: .4byte 0x020228E0
+_08015048: .4byte sUnionRoomMainState
 _0801504C:
 	cmp r0, #6
 	bne _0801510C
@@ -5899,7 +5899,7 @@ _0801521C: .4byte .LTask_RunUnionRoom_JumpTable
 	movs r0, #1
 	bl _0801638A
 	.align 2, 0
-_08015358: .4byte 0x020228E0
+_08015358: .4byte sUnionRoomMainState
 .LTask_RunUnionRoom_Case1:
 	adds r0, r6, #0
 	adds r0, #0x21
@@ -6043,7 +6043,7 @@ _08015496:
 	strh r0, [r1]
 	bl _0801638C
 	.align 2, 0
-_080154A0: .4byte 0x020228E0
+_080154A0: .4byte sUnionRoomMainState
 _080154A4: .4byte sUnionRoomPlayerList
 _080154A8:
 	movs r0, #4
@@ -6246,7 +6246,7 @@ _0801564C:
 	movs r0, #0x19
 	bl _0801638A
 	.align 2, 0
-_0801566C: .4byte 0x020228E0
+_0801566C: .4byte sUnionRoomMainState
 _08015670:
 	ldr r1, _0801567C
 	movs r0, #0x13
@@ -6303,7 +6303,7 @@ _080156D2:
 	bl _0801638A
 	.align 2, 0
 _080156E8: .4byte sText_TrainerAppearsBusy
-_080156EC: .4byte 0x020228E0
+_080156EC: .4byte sUnionRoomMainState
 _080156F0: .4byte 0x030031C4
 _080156F4: .4byte gBlockSendBuffer
 _080156F8: .4byte Task_ExchangeCards
@@ -6325,7 +6325,7 @@ _0801570C:
 	bl _0801638C
 	.align 2, 0
 _08015720: .4byte Task_ExchangeCards
-_08015724: .4byte 0x020228E0
+_08015724: .4byte sUnionRoomMainState
 _08015728: .4byte 0x082C0B80
 _0801572C:
 	movs r0, #5
@@ -6430,7 +6430,7 @@ _080157EC:
 	bl ScheduleFieldMessageWithFollowupState
 	bl _0801638C
 	.align 2, 0
-_08015814: .4byte 0x020228E0
+_08015814: .4byte sUnionRoomMainState
 _08015818: .4byte 0x020228E1
 _0801581C: .4byte sText_NeedTwoMonsOfLevel30OrLower1
 _08015820:
@@ -6445,7 +6445,7 @@ _08015820:
 	movs r0, #0x1b
 	bl _0801638A
 	.align 2, 0
-_08015838: .4byte 0x020228E0
+_08015838: .4byte sUnionRoomMainState
 .LTask_RunUnionRoom_Case28:
 	ldr r0, _0801584C
 	ldr r1, _08015850
@@ -6546,7 +6546,7 @@ _080158FC:
 	movs r0, #0x28
 	bl _0801638A
 	.align 2, 0
-_08015924: .4byte 0x020228E0
+_08015924: .4byte sUnionRoomMainState
 _08015928: .4byte 0x02021C7C
 _0801592C:
 	movs r0, #0xd
@@ -6571,7 +6571,7 @@ _0801593A:
 	bl _0801638C
 	.align 2, 0
 _08015958: .4byte 0x02021C7C
-_0801595C: .4byte 0x020228E0
+_0801595C: .4byte sUnionRoomMainState
 _08015960: .4byte 0x020226A0
 .LTask_RunUnionRoom_Case5_7:
 	movs r0, #2
@@ -6710,7 +6710,7 @@ _08015A64:
 	strh r5, [r7, #6]
 	bl _0801638C
 	.align 2, 0
-_08015A9C: .4byte 0x020228E0
+_08015A9C: .4byte sUnionRoomMainState
 _08015AA0:
 	movs r3, #2
 	ldrsh r0, [r7, r3]
@@ -7004,7 +7004,7 @@ _08015CFA:
 	bl UpdateGameData_SetActivity
 	b _08015D4A
 	.align 2, 0
-_08015D28: .4byte 0x020228E0
+_08015D28: .4byte sUnionRoomMainState
 _08015D2C:
 	movs r0, #0x40
 	adds r4, r1, #0
@@ -7042,7 +7042,7 @@ _08015D4A:
 	bl StringCopy
 	b _0801638C
 	.align 2, 0
-_08015D7C: .4byte 0x020228E0
+_08015D7C: .4byte sUnionRoomMainState
 _08015D80: .4byte 0x02021C7C
 _08015D84: .4byte sText_NeedTwoMonsOfLevel30OrLower2
 _08015D88:
@@ -7083,7 +7083,7 @@ _08015DBA:
 	b _0801638C
 	.align 2, 0
 _08015DD8: .4byte 0x02021C7C
-_08015DDC: .4byte 0x020228E0
+_08015DDC: .4byte sUnionRoomMainState
 .LTask_RunUnionRoom_Case10:
 	bl SetCloseLinkCallback
 	movs r0, #0x24
@@ -7114,7 +7114,7 @@ _08015DF2:
 	b _0801638C
 	.align 2, 0
 _08015E18: .4byte 0x030031C4
-_08015E1C: .4byte 0x020228E0
+_08015E1C: .4byte sUnionRoomMainState
 _08015E20: .4byte 0x02021C7C
 .LTask_RunUnionRoom_Case37:
 	movs r0, #2
@@ -7136,7 +7136,7 @@ _08015E20: .4byte 0x02021C7C
 	b _0801638C
 	.align 2, 0
 _08015E4C: .4byte 0x02021C7C
-_08015E50: .4byte 0x020228E0
+_08015E50: .4byte sUnionRoomMainState
 .LTask_RunUnionRoom_Case14:
 	bl SetLinkStandbyCallback
 	movs r0, #0xf
@@ -7721,7 +7721,7 @@ _08016304: .4byte CB2_ReturnToField
 	movs r0, #0x19
 	b _0801638A
 	.align 2, 0
-_08016340: .4byte 0x020228E0
+_08016340: .4byte sUnionRoomMainState
 _08016344: .4byte 0x02021C40
 _08016348: .4byte sCommunicatingWaitTexts
 .LTask_RunUnionRoom_Case26:
@@ -7846,7 +7846,7 @@ HandleContactFromOtherPlayer: @ 0x080163F0
 	.align 2, 0
 _08016424: .4byte 0x02021C7C
 _08016428: .4byte 0x020226A0
-_0801642C: .4byte 0x020228E0
+_0801642C: .4byte sUnionRoomMainState
 _08016430:
 	cmp r0, #2
 	bne _08016440
@@ -11093,6 +11093,6 @@ _08017C78:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08017C80: .4byte 0x020228E0
+_08017C80: .4byte sUnionRoomMainState
 _08017C84: .4byte sUnionRoomPlayerList
 	thumb_func_end HandleCancelActivity
