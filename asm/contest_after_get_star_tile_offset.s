@@ -1799,7 +1799,7 @@ _080DBA2C:
 _080DBA58: .4byte gContestData_085609D8
 _080DBA5C: .4byte gContestData_085609D0
 _080DBA60: .4byte gContestantTurnOrder
-_080DBA64: .4byte gContestData_08560A34
+_080DBA64: .4byte sSpriteTemplate_SliderHeart
 _080DBA68: .4byte gContestResources
 	thumb_func_end CreateSliderHeartSprites
 

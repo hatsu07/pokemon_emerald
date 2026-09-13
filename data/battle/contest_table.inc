@@ -28,6 +28,8 @@ gContestData_085609D8: @ 0x085609D8
 	.globl gContestData_08560A34
 gContestData_08560A34: @ 0x08560A34
 	@ analyzed canonical ROM range 0x08560A34-0x08560A4B
+	.globl sSpriteTemplate_SliderHeart
+sSpriteTemplate_SliderHeart: @ 0x08560A34
 sSpriteTemplate_08560A34: @ 0x08560A34
 	rodata_sprite_template 0x4E20, 0xABE0, 0x085609E0, gDummySpriteAnimTable, 0, 0x08560A28, SpriteCallbackDummy
 	@ pret/pokeemerald-jp direct xref for 0x08560A4C: contest.s: CreateNextTurnSprites
