@@ -2789,7 +2789,7 @@ _0814F840: .4byte gEnemyParty
 	ldr r1, [r0]
 	b _0814F862
 	.align 2, 0
-_0814F854: .4byte gBattleMessageData_085AB0D0
+_0814F854: .4byte gPokeblockWasTooXStringTable
 .LExpandBattleTextBuffPlaceholders_Case9:
 	adds r0, r5, r7
 	ldrb r1, [r0, #1]

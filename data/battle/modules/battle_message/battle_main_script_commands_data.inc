@@ -335,7 +335,7 @@ gBattleStringsTable: @ 0x085AB3DC
 	.4byte gBattleStringJP_NOPPLEFT @ +0x3CC
 	.4byte gBattleStringJP_BUTNOPPLEFT @ +0x3D0
 	@ ANALYSIS: POINTER_TABLE entries=2 size=0x8
-	.4byte gBattleMessageData_085AB0D0 + 0x14
+	.4byte sText_PlayerUsedItem
 	.4byte gBattleStringJP_WALLYUSEDITEM
 	.4byte gBattleStringJP_TRAINERBLOCKEDBALL @ +0x3DC
 	.4byte gBattleStringJP_DONTBEATHIEF @ +0x3E0

@@ -1294,14 +1294,19 @@ sText_PokeblockWasTooSour: @ 0x085AB0C8
 	.space 0x8 - (. - sText_PokeblockWasTooSour)
 	.endif
 	@ pret/pokeemerald-jp direct xref for 0x085AB0D0: battle_message.s: ExpandBattleTextBuffPlaceholders
-	.globl gBattleMessageData_085AB0D0
-gBattleMessageData_085AB0D0: @ 0x085AB0D0
-	@ confirmed contiguous ROM pointer table: 5 entries from this address
-	@ analyzed canonical ROM range 0x085AB0D0-0x085AB0E8
-	@ structured u8 payload; no safe higher-level semantic type was provable
-	.byte 0xAC, 0xB0, 0x5A, 0x08, 0xB3, 0xB0, 0x5A, 0x08, 0xBA, 0xB0, 0x5A, 0x08, 0xC1, 0xB0, 0x5A, 0x08
-	.byte 0xC8, 0xB0, 0x5A, 0x08, 0xFD, 0x23, 0x1A, 0x00, 0xFE
-.string "{B_LAST_ITEM}を つかった！{EOS}"
+	.globl gPokeblockWasTooXStringTable
+gPokeblockWasTooXStringTable: @ 0x085AB0D0
+	@ Pokeblock negative-flavor result strings (FLAVOR_COUNT = 5).
+	.4byte sText_PokeblockWasTooSpicy
+	.4byte sText_PokeblockWasTooDry
+	.4byte sText_PokeblockWasTooSweet
+	.4byte sText_PokeblockWasTooBitter
+	.4byte sText_PokeblockWasTooSour
+
+	.globl sText_PlayerUsedItem
+sText_PlayerUsedItem: @ 0x085AB0E4
+	.byte 0xFD, 0x23, 0x1A, 0x00, 0xFE
+	.string "{B_LAST_ITEM}を つかった！{EOS}"
 
 @ Proven resegmentation of Wally/trainer item-use chain 0x085AB0F3-0x085AB114
 .globl gBattleStringJP_WALLYUSEDITEM
