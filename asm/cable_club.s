@@ -1965,7 +1965,7 @@ _080B2BEC: .4byte gPaletteFade
 	strh r0, [r5]
 	b _080B2CDA
 	.align 2, 0
-_080B2C00: .4byte 0x02022684
+_080B2C00: .4byte gLocalLinkPlayer
 .LTask_StartWirelessCableClubBattle_Case3:
 	bl GetBlockReceivedStatus
 	adds r4, r0, #0

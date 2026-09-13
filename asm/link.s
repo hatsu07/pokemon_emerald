@@ -288,7 +288,7 @@ SetLocalLinkPlayerId: @ 0x080091C4
 	strh r0, [r1, #0x18]
 	bx lr
 	.align 2, 0
-_080091D0: .4byte 0x02022684
+_080091D0: .4byte gLocalLinkPlayer
 	thumb_func_end SetLocalLinkPlayerId
 
 	thumb_func_start InitLocalLinkPlayer
@@ -346,7 +346,7 @@ _0800923A:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08009240: .4byte 0x02022684
+_08009240: .4byte gLocalLinkPlayer
 _08009244: .4byte 0x03005AF0
 _08009248: .4byte 0x0202267E
 _0800924C: .4byte gGameLanguage
@@ -977,7 +977,7 @@ _08009704:
 	b _08009906
 	.align 2, 0
 _08009748: .4byte 0x030030D0
-_0800974C: .4byte 0x02022684
+_0800974C: .4byte gLocalLinkPlayer
 _08009750: .4byte sASCIIGameFreakInc
 _08009754:
 	ldr r1, _0800975C
@@ -4077,7 +4077,7 @@ LocalLinkPlayerToBlock: @ 0x0800AE24
 	bx r0
 	.align 2, 0
 _0800AE70: .4byte 0x030030D0
-_0800AE74: .4byte 0x02022684
+_0800AE74: .4byte gLocalLinkPlayer
 _0800AE78: .4byte sASCIIGameFreakInc
 _0800AE7C: .4byte gBlockSendBuffer
 	thumb_func_end LocalLinkPlayerToBlock
