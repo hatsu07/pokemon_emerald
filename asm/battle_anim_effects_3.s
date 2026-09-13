@@ -2871,7 +2871,7 @@ AnimTask_SpitUpDeformMon:
 	b _0815B5EA
 	.align 2, 0
 _0815B5D0: .4byte gTasks
-_0815B5D4: .4byte gBattleAnimEffects3Data_085AD1C0
+_0815B5D4: .4byte gStockpileDeformMonAffineAnimCmds
 _0815B5D8:
 	adds r0, r4, #0
 	bl RunAffineAnimFromTaskData
@@ -3017,7 +3017,7 @@ AnimTask_SwallowDeformMon:
 	b _0815B706
 	.align 2, 0
 _0815B6EC: .4byte gTasks
-_0815B6F0: .4byte gBattleAnimEffects3Data_085AD238
+_0815B6F0: .4byte gSwallowDeformMonAffineAnimCmds
 _0815B6F4:
 	adds r0, r4, #0
 	bl RunAffineAnimFromTaskData

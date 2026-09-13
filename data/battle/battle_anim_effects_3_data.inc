@@ -4,8 +4,8 @@
 gMiniTwinklingStarSpriteTemplate: @ 0x085AD1A8
 	rodata_sprite_template 0x27F9, 0x27F9, gOamData_AffineOff_ObjNormal_8x8, gDummySpriteAnimTable, 0, gDummySpriteAffineAnimTable, AnimMiniTwinklingStar
 	@ pret/pokeemerald-jp direct xref for 0x085AD1C0: battle_anim_effects_3.s: AnimTask_SpitUpDeformMon
-	.globl gBattleAnimEffects3Data_085AD1C0
-gBattleAnimEffects3Data_085AD1C0: @ 0x085AD1C0
+	.globl gStockpileDeformMonAffineAnimCmds
+gStockpileDeformMonAffineAnimCmds: @ 0x085AD1C0
 	@ analyzed canonical ROM range 0x085AD1C0-0x085AD1E7
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x28 entries=20
@@ -31,8 +31,8 @@ gSwallowBlueOrbSpriteTemplate: @ 0x085AD220
 	.4byte gDummySpriteAffineAnimTable
 	.4byte AnimSwallowBlueOrb
 	@ pret/pokeemerald-jp direct xref for 0x085AD238: battle_anim_effects_3.s: AnimTask_SwallowDeformMon
-	.globl gBattleAnimEffects3Data_085AD238
-gBattleAnimEffects3Data_085AD238: @ 0x085AD238
+	.globl gSwallowDeformMonAffineAnimCmds
+gSwallowDeformMonAffineAnimCmds: @ 0x085AD238
 	@ analyzed canonical ROM range 0x085AD238-0x085AD267
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x30 entries=24
