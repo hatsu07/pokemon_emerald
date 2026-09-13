@@ -48,8 +48,6 @@ sHallOfFameMonFullTeamPositions: @ 0x085C6470
 	@ ANALYSIS: U8_DATA size=0x6 bytes=6
 	.byte 0x78, 0x00, 0xD2, 0x00, 0x78, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085C6476: hall_of_fame.s: Task_HofPC_DrawSpritesPrintText
-	.globl gHallOfFameData_085C6476
-gHallOfFameData_085C6476: @ 0x085C6476
 	@ analyzed canonical ROM range 0x085C6476-0x085C649F
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x2A bytes=42

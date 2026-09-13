@@ -1901,7 +1901,7 @@ _08174288: .4byte gTasks
 _0817428C: .4byte sHofFadePalettes
 _08174290: .4byte 0x000001FF
 _08174294: .4byte sHallOfFameMonFullTeamPositions
-_08174298: .4byte gHallOfFameData_085C6476
+_08174298: .4byte (sHallOfFameMonFullTeamPositions + 0x6)
 _0817429C:
 	ldr r0, _08174314
 	lsls r2, r5, #3
