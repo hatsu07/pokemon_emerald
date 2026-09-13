@@ -47,7 +47,7 @@ _081C6852:
 	.align 2, 0
 _081C688C: .4byte Task_RunLoopedTask_LinkMode
 _081C6890: .4byte 0x03005B60
-_081C6894: .4byte 0x0203CC08
+_081C6894: .4byte gNextLoopedTaskId
 	thumb_func_end CreateLoopedTask
 
 	thumb_func_start IsLoopedTaskActive
@@ -261,7 +261,7 @@ CB2_InitPokeNav: @ 0x081C6A10
 	bl SetMainCallback2
 	b _081C6A52
 	.align 2, 0
-_081C6A28: .4byte 0x0203CC0C
+_081C6A28: .4byte gPokenavResources
 _081C6A2C: .4byte CB2_ReturnToFieldWithOpenMenu
 _081C6A30:
 	bl InitPokenavResources
@@ -320,7 +320,7 @@ CB2_InitPokenavForTutorial: @ 0x081C6A7C
 	b _081C6AE0
 	.align 2, 0
 _081C6AA4: .4byte gPaletteFade
-_081C6AA8: .4byte 0x0203CC0C
+_081C6AA8: .4byte gPokenavResources
 _081C6AAC: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _081C6AB0:
 	bl InitPokenavResources
@@ -369,7 +369,7 @@ _081C6AF8:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6B1C: .4byte 0x0203CC0C
+_081C6B1C: .4byte gPokenavResources
 	thumb_func_end FreePokenavResources
 
 	thumb_func_start InitPokenavResources
@@ -577,7 +577,7 @@ _081C6CA8:
 	.align 2, 0
 _081C6CB0: .4byte 0x0001869F
 _081C6CB4: .4byte PokenavMenuCallbacks
-_081C6CB8: .4byte 0x0203CC0C
+_081C6CB8: .4byte gPokenavResources
 _081C6CBC:
 	bl ShutdownPokenav
 	movs r0, #5
@@ -619,7 +619,7 @@ _081C6CC6:
 	bl SetMainCallback2
 	b _081C6D22
 	.align 2, 0
-_081C6D14: .4byte 0x0203CC0C
+_081C6D14: .4byte gPokenavResources
 _081C6D18: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 _081C6D1C:
 	ldr r0, _081C6D28
@@ -679,7 +679,7 @@ SetActivePokenavMenu: @ 0x081C6D48
 	.align 2, 0
 _081C6D80: .4byte 0xFFFE7960
 _081C6D84: .4byte PokenavMenuCallbacks
-_081C6D88: .4byte 0x0203CC0C
+_081C6D88: .4byte gPokenavResources
 _081C6D8C:
 	movs r0, #0
 _081C6D8E:
@@ -711,7 +711,7 @@ RunActivePokenavMenuCallback_Return: @ 0x081C6DAC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C6DB0: .4byte 0x0203CC0C
+_081C6DB0: .4byte gPokenavResources
 	thumb_func_end RunActivePokenavMenuCallback_Return
 
 	thumb_func_start SetVBlankCallback_
@@ -759,7 +759,7 @@ AllocSubstruct: @ 0x081C6DDC
 	pop {r1}
 	bx r1
 	.align 2, 0
-_081C6DF8: .4byte 0x0203CC0C
+_081C6DF8: .4byte gPokenavResources
 	thumb_func_end AllocSubstruct
 
 	thumb_func_start GetSubstructPtr
@@ -772,7 +772,7 @@ GetSubstructPtr: @ 0x081C6DFC
 	ldr r0, [r1]
 	bx lr
 	.align 2, 0
-_081C6E0C: .4byte 0x0203CC0C
+_081C6E0C: .4byte gPokenavResources
 	thumb_func_end GetSubstructPtr
 
 	thumb_func_start FreePokenavSubstruct
@@ -797,7 +797,7 @@ _081C6E30:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6E38: .4byte 0x0203CC0C
+_081C6E38: .4byte gPokenavResources
 	thumb_func_end FreePokenavSubstruct
 
 	thumb_func_start GetPokenavMode
@@ -807,7 +807,7 @@ GetPokenavMode: @ 0x081C6E3C
 	ldrh r0, [r0, #8]
 	bx lr
 	.align 2, 0
-_081C6E44: .4byte 0x0203CC0C
+_081C6E44: .4byte gPokenavResources
 	thumb_func_end GetPokenavMode
 
 	thumb_func_start SetPokenavMode
@@ -817,7 +817,7 @@ SetPokenavMode: @ 0x081C6E48
 	strh r0, [r1, #8]
 	bx lr
 	.align 2, 0
-_081C6E50: .4byte 0x0203CC0C
+_081C6E50: .4byte gPokenavResources
 	thumb_func_end SetPokenavMode
 
 	thumb_func_start SetSelectedConditionSearch
@@ -834,7 +834,7 @@ _081C6E5E:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_081C6E68: .4byte 0x0203CC0C
+_081C6E68: .4byte gPokenavResources
 	thumb_func_end SetSelectedConditionSearch
 
 	thumb_func_start GetSelectedConditionSearch
@@ -844,7 +844,7 @@ GetSelectedConditionSearch: @ 0x081C6E6C
 	ldrh r0, [r0, #0xa]
 	bx lr
 	.align 2, 0
-_081C6E74: .4byte 0x0203CC0C
+_081C6E74: .4byte gPokenavResources
 	thumb_func_end GetSelectedConditionSearch
 
 	thumb_func_start PokenavHasAnyRibbonMon
@@ -854,5 +854,5 @@ PokenavHasAnyRibbonMon: @ 0x081C6E78
 	ldr r0, [r0, #0xc]
 	bx lr
 	.align 2, 0
-_081C6E80: .4byte 0x0203CC0C
+_081C6E80: .4byte gPokenavResources
 	thumb_func_end PokenavHasAnyRibbonMon
