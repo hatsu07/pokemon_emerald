@@ -111,22 +111,22 @@ gStandardMenuPalette: @ 0x085D7B04
 	@ Editable palette PNG: 1 row(s), 16 colors per row.
 	.incbin "build/graphics/semantic_palettes/ui/gStandardMenuPalette.gbapal"
 	@ pret/pokeemerald-jp direct xref for 0x085D7B24: menu.s: GetPlayerTextSpeedDelay
-	.globl gMenuData_085D7B24
-gMenuData_085D7B24: @ 0x085D7B24
+	.globl sMenuTextSpeedFrameDelays
+sMenuTextSpeedFrameDelays: @ 0x085D7B24
 	@ analyzed canonical ROM range 0x085D7B24-0x085D7B27
 	@ structured u8 payload; no safe higher-level semantic type was provable
 	@ ANALYSIS: U8_DATA size=0x4 bytes=4
 	.byte 0x08, 0x04, 0x01, 0x00
 	@ pret/pokeemerald-jp direct xref for 0x085D7B28: menu.s: InitStandardTextBoxWindows
-	.globl gMenuData_085D7B28
-gMenuData_085D7B28: @ 0x085D7B28
+	.globl sMenuStandardTextBoxWindowTemplates
+sMenuStandardTextBoxWindowTemplates: @ 0x085D7B28
 	@ analyzed canonical ROM range 0x085D7B28-0x085D7B37
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x10 entries=8
 	.2byte 0x0400, 0x160F, 0x0F04, 0x01A8, 0x00FF, 0x0000, 0x0000, 0x0000
 	@ pret/pokeemerald-jp direct xref for 0x085D7B38: menu.s: DisplayYesNoMenuDefaultYes, DisplayYesNoMenuWithDefault
-	.globl gMenuData_085D7B38
-gMenuData_085D7B38: @ 0x085D7B38
+	.globl sMenuYesNoWindowTemplate
+sMenuYesNoWindowTemplate: @ 0x085D7B38
 	@ analyzed canonical ROM range 0x085D7B38-0x085D7B3F
 	@ structured u16 table (semantic role inferred only to scalar width)
 	@ ANALYSIS: U16_TABLE size=0x8 entries=4

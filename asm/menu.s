@@ -16,7 +16,7 @@ InitStandardTextBoxWindows:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08196DDC: .4byte gMenuData_085D7B28
+_08196DDC: .4byte sMenuStandardTextBoxWindowTemplates
 _08196DE0: .4byte sStartMenuWindowId
 _08196DE4: .4byte sMapNamePopupWindowId
 	thumb_func_end InitStandardTextBoxWindows
@@ -1201,7 +1201,7 @@ DisplayYesNoMenuDefaultYes:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197738: .4byte gMenuData_085D7B38
+_08197738: .4byte sMenuYesNoWindowTemplate
 	thumb_func_end DisplayYesNoMenuDefaultYes
 
 	thumb_func_start DisplayYesNoMenuWithDefault
@@ -1226,7 +1226,7 @@ DisplayYesNoMenuWithDefault:
 	pop {r0}
 	bx r0
 	.align 2, 0
-_08197764: .4byte gMenuData_085D7B38
+_08197764: .4byte sMenuYesNoWindowTemplate
 	thumb_func_end DisplayYesNoMenuWithDefault
 
 	thumb_func_start GetPlayerTextSpeed
@@ -1280,7 +1280,7 @@ _081977B0:
 	bx r1
 	.align 2, 0
 _081977C0: .4byte gSaveBlock2Ptr
-_081977C4: .4byte gMenuData_085D7B24
+_081977C4: .4byte sMenuTextSpeedFrameDelays
 	thumb_func_end GetPlayerTextSpeedDelay
 
 	thumb_func_start AddStartMenuWindow
