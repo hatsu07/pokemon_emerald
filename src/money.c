@@ -11,12 +11,12 @@ typedef unsigned int u32;
 
 #define SAVE_BLOCK2_PTR (*(struct SaveBlock2JP **)0x03005AF0)
 #define SAVE_BLOCK1_PTR (*(struct SaveBlock1JP **)0x03005AEC)
-#define SPECIAL_VAR_8005 (*(u16 *)0x02037282)
+extern u16 gSpecialVar_0x8005;
 #define STRING_VAR1 ((u8 *)0x02021C40)
 #define STRING_VAR4 ((u8 *)0x02021C7C)
 #define TEXT_POKEDOLLAR_VAR1 ((const u8 *)0x085C9A9D)
-#define MONEY_BOX_WINDOW_ID (*(u8 *)0x02039C38)
-#define MONEY_LABEL_SPRITE_ID (*(u8 *)0x02039C39)
+extern u8 MONEY_BOX_WINDOW_ID;
+extern u8 MONEY_LABEL_SPRITE_ID;
 #define SPRITES ((struct SpriteJP *)0x020205AC)
 
 struct SaveBlock2JP
@@ -134,12 +134,12 @@ void RemoveMoney(u32 *moneyPtr, u32 toSub)
 
 u8 IsEnoughForCostInVar0x8005(void)
 {
-    return IsEnoughMoney(&SAVE_BLOCK1_PTR->money, SPECIAL_VAR_8005);
+    return IsEnoughMoney(&SAVE_BLOCK1_PTR->money, gSpecialVar_0x8005);
 }
 
 void SubtractMoneyFromVar0x8005(void)
 {
-    RemoveMoney(&SAVE_BLOCK1_PTR->money, SPECIAL_VAR_8005);
+    RemoveMoney(&SAVE_BLOCK1_PTR->money, gSpecialVar_0x8005);
 }
 
 void PrintMoneyAmountInMoneyBox(u8 windowId, s32 amount, u8 speed)
@@ -172,7 +172,7 @@ void DrawMoneyBox(s32 amount, u8 x, u8 y)
     u8 *windowIdPtr;
 
     SetWindowTemplateFields(&template, 0, x + 1, y + 1, 12, 2, 15, 8);
-    windowIdPtr = (u8 *)0x02039C38;
+    windowIdPtr = &MONEY_BOX_WINDOW_ID;
     *windowIdPtr = AddWindow(&template);
     FillWindowPixelBuffer(*windowIdPtr, 0);
     PutWindowTilemap(*windowIdPtr);
