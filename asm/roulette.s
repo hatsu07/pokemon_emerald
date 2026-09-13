@@ -6426,7 +6426,7 @@ _08143698:
 	.align 2, 0
 _081436CC: .4byte 0x020205AC
 _081436D0: .4byte sRoulette
-_081436D4: .4byte 0x020205B4
+_081436D4: .4byte gSprites_Anims
 _081436D8: .4byte 0x000003FF
 _081436DC: .4byte 0xFFFFFC00
 	thumb_func_end SetCreditDigits

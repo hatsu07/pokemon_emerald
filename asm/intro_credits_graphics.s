@@ -810,7 +810,7 @@ _0817B60E:
 	.align 2, 0
 _0817B620: .4byte 0x020205AC
 _0817B624: .4byte gIntroCreditsSceneSpriteTemplate
-_0817B628: .4byte 0x020205B4
+_0817B628: .4byte gSprites_Anims
 	thumb_func_end CreateMovingScenerySprites
 
 	thumb_func_start CreateIntroCreditsCloudSprites
